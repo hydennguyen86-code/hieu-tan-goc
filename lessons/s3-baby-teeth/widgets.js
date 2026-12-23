@@ -82,8 +82,10 @@
       'font-weight': (opts && opts.weight) || 700,
       fill: (opts && opts.fill) || '#1b4d3e'
     };
-    svg.appendChild(S.el('text', Object.assign({}, base, { class: 'vi', text: vi })));
-    svg.appendChild(S.el('text', Object.assign({}, base, { class: 'en', text: en })));
+    var g = S.el('g', { class: 'bi-svg' });
+    g.appendChild(S.el('text', Object.assign({}, base, { class: 'vi', text: vi })));
+    g.appendChild(S.el('text', Object.assign({}, base, { class: 'en', y: y + 26, 'font-size': 21, text: en })));   // its own line: bilingual mode shows both
+    svg.appendChild(g);
   }
 
   function dentalArchWidget(host, ctx) {
@@ -112,8 +114,8 @@
       if (model.check('predict-replace', n)) {
         state.predicted = true;
         status.appendChild(ui.bi({
-          vi: 'Đoán chuẩn! Đúng 20 răng vĩnh viễn mọc thay vào vị trí 20 răng sữa cũ; các răng hàm phía sau là mọc thêm vào chỗ trống. Hãy bấm thử trên sơ đồ!',
-          en: 'Spot on! Exactly 20 grown-up teeth replace the 20 baby teeth; the back molars grow into new empty spaces. Try tapping teeth on the chart!'
+          vi: 'Đoán chuẩn! Mỗi chiếc răng sữa rụng đi có 1 răng vĩnh viễn mọc thay. Giờ con bấm thử trên sơ đồ nhé!',
+          en: 'Spot on! For each baby tooth that falls out, 1 grown-up tooth takes its place. Now try tapping the chart!'
         }, 'span'));
         if (ctx && ctx.done) ctx.done('predict-replace');
       } else {
@@ -129,32 +131,32 @@
       var counts = countSlots(state.slots);
       ui.clear(readout);
       readout.appendChild(ui.bi({
-        vi: 'Đang hiện: ' + counts.total + ' răng (Răng sữa: ' + counts.baby + ' · Thay chỗ cũ: ' + counts.replaced + ' · Mọc thêm phía sau: ' + counts.extra + ')',
-        en: 'Shown: ' + counts.total + ' teeth (Baby: ' + counts.baby + ' · Replaced: ' + counts.replaced + ' · Extra back: ' + counts.extra + ')'
+        vi: 'Đang hiện: ' + counts.total + ' răng (Răng sữa: ' + counts.baby + ' · Răng vĩnh viễn: ' + counts.adult + ')',
+        en: 'Shown: ' + counts.total + ' teeth (Baby: ' + counts.baby + ' · Grown-up: ' + counts.adult + ')'
       }, 'span'));
 
       ui.clear(svgWrap);
       var svg = S.el('svg', {
-        viewBox: '0 0 400 294',
+        viewBox: '0 0 400 346',
         role: 'group',
         'aria-label': 'Mô hình 4 góc hàm răng tương tác / Interactive 4-corner dental arch'
       });
 
-      svg.appendChild(S.el('rect', { x: 6, y: 6, width: 388, height: 282, rx: 14, fill: '#ffffff', stroke: '#9ec7b6', 'stroke-width': 2 }));
+      svg.appendChild(S.el('rect', { x: 6, y: 6, width: 388, height: 334, rx: 14, fill: '#ffffff', stroke: '#9ec7b6', 'stroke-width': 2 }));
       if (state.highlightQuarter) {
-        svg.appendChild(S.el('rect', { x: 14, y: 48, width: 184, height: 98, rx: 10, fill: '#fff3d6', stroke: '#d98a1c', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+        svg.appendChild(S.el('rect', { x: 14, y: 74, width: 184, height: 98, rx: 10, fill: '#fff3d6', stroke: '#d98a1c', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
       }
-      svg.appendChild(S.el('line', { x1: 200, y1: 44, x2: 200, y2: 250, stroke: '#8fb2a6', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
-      svg.appendChild(S.el('line', { x1: 14, y1: 148, x2: 386, y2: 148, stroke: '#8fb2a6', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
+      svg.appendChild(S.el('line', { x1: 200, y1: 70, x2: 200, y2: 276, stroke: '#8fb2a6', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
+      svg.appendChild(S.el('line', { x1: 14, y1: 174, x2: 386, y2: 174, stroke: '#8fb2a6', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
 
-      addBiText(S, svg, 200, 34, 'Hàm trên', 'Upper jaw', { size: 21, weight: 800, fill: '#1b4d3e' });
-      addBiText(S, svg, 200, 276, 'Hàm dưới', 'Lower jaw', { size: 21, weight: 700, fill: '#1b4d3e' });
+      addBiText(S, svg, 200, 34, 'Hàm trên', 'Upper jaw', { size: 22, weight: 800, fill: '#1b4d3e' });
+      addBiText(S, svg, 200, 304, 'Hàm dưới', 'Lower jaw', { size: 22, weight: 700, fill: '#1b4d3e' });
 
       var rows = [
-        { q: 0, dir: -1, y: 98 },
-        { q: 1, dir: 1, y: 98 },
-        { q: 2, dir: -1, y: 198 },
-        { q: 3, dir: 1, y: 198 }
+        { q: 0, dir: -1, y: 124 },
+        { q: 1, dir: 1, y: 124 },
+        { q: 2, dir: -1, y: 224 },
+        { q: 3, dir: 1, y: 224 }
       ];
 
       rows.forEach(function (cfg) {

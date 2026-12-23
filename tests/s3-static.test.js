@@ -45,7 +45,7 @@ const chains = () => steps.why.blocks.filter((b) => b.type === 'chain');
 /* ---------- (a) schema ---------- */
 test('lesson registers once, is version 3, grade 3 science, and passes the schema validator', () => {
   assert.ok(lesson, 'the lesson loaded');
-  assert.equal(lesson.version, 7, "review fixes: 4, later 5; 10/12 anh AI: 6; 12/12 nguồn mở đợt 3: 7");
+  assert.equal(lesson.version, 8, "NC-NEON-27 upgrade: version 8");
   assert.equal(lesson.owner, 'Qoder-dot9');
   assert.equal(lesson.minutes, 20);
   assert.equal(KL.nodes[ID].grade, 3);
@@ -101,7 +101,7 @@ test('the multi question has 4-5 options, at least two correct and at least one 
   const storm = multis.find((q) => q.id === 'p-storm');
   assert.ok(storm, 'p-storm exists');
   storm.options.forEach((o) => {
-    const risky = /cây cao|sào kim loại|tree|metal pole/i.test(o.text.vi + ' ' + o.text.en);
+    const risky = /cây cao|hiên nhà|tree|porch/i.test(o.text.vi + ' ' + o.text.en);
     assert.equal(o.correct, !risky, o.text.vi + ': a risky action can never be a correct answer');
   });
 });
@@ -308,38 +308,40 @@ test('the thunder question answer is computed from the numbers printed in its ow
     'distractors are "keep the seconds" and "multiply instead", so each one matches a real mistake');
 });
 
-test('the predict question about four rubs is answered by the model, and its feedback states the same counts', () => {
+test('a-more (socks on a rug): the rubbed child is the charged one, and the model contradicts both wrong options', () => {
   const q = steps.apply.questions.find((x) => x.id === 'a-more');
   assert.ok(q, 'a-more exists');
-  const from = Number(/cọ thước (\d+) lần/.exec(q.prompt.vi)[1]);   // "cọ thước 4 lần thay vì 3 lần"
-  const instead = Number(/thay vì (\d+) lần/.exec(q.prompt.vi)[1]);
-  assert.ok(from > instead, 'the question asks about rubbing more times');
+  const rubbed = /(\S+) đi tất len lê chân trên thảm/.exec(q.prompt.vi)[1], still = /(\S+) ngồi yên/.exec(q.prompt.vi)[1];
+  assert.notEqual(rubbed, still, 'the question compares a rubbed child with a still one');
+  /* rubbing is what charges: from 0 rubs to any rub count the model charge grows, and past the threshold it pulls more */
+  const from = model.rub.MAX, instead = model.rub.LIFT;
+  assert.ok(from > instead);
   assert.equal(model.rub.charge(from), from, 'both counts are inside the widget range');
-  const more = model.rub.lifted(from), fewer = model.rub.lifted(instead);
-  assert.ok(more > fewer, 'more rubbing lifts more paper, so "more bits jump up" is the right call');
+  assert.ok(model.rub.charge(from) > model.rub.charge(0), 'rubbing adds charge, it does not remove it');
+  assert.ok(model.rub.lifted(from) > model.rub.lifted(instead), 'more rubbing pulls more');
+  assert.equal(model.rub.charge(0), 0, 'sitting still gives no charge');
   const good = q.options.find((o) => o.correct);
-  assert.match(good.text.vi, /nhiều mẩu giấy/i, 'the keyed option is the one that says more bits rise');
-  const m = /Cọ (\d+) lần hút (\d+) mẩu, cọ (\d+) lần hút (\d+) mẩu/.exec(good.feedback.vi);
-  assert.ok(m, 'the feedback spells out both counts: ' + good.feedback.vi);
-  assert.equal(Number(m[1]), instead, 'feedback names the comparison count');
-  assert.equal(Number(m[2]), fewer, 'and its real lift from the model');
-  assert.equal(Number(m[3]), from);
-  assert.equal(Number(m[4]), more, 'feedback lift matches the model for 4 rubs');
-  /* every wrong option must be a claim the model actually contradicts */
+  assert.ok(good.text.vi.startsWith(rubbed + ','), 'the keyed option names the child who rubbed: ' + good.text.vi);
+  assert.match(good.text.vi, /cọ vào thảm/, 'and gives the rubbing as the reason');
   q.options.filter((o) => !o.correct).forEach((o) => {
-    if (/mất hết nhiễm điện/.test(o.text.vi)) assert.ok(model.rub.charge(from) > model.rub.charge(0), 'extra rubbing adds charge, it does not remove it');
-    if (/vẫn nằm im/.test(o.text.vi)) assert.ok(model.rub.lifted(from) > 0, 'past the threshold the paper does jump');
+    assert.ok(!o.text.vi.startsWith(rubbed + ','), 'only one option picks the rubbed child');
+    assert.match(o.feedback.vi, /không/, 'each wrong reason is denied');
   });
+  assert.match(q.explain.vi, /không nguy hiểm/, 'and the child is told the spark is harmless');
+  assert.doesNotMatch(JSON.stringify(steps.why.blocks), /tia lửa nhỏ|lách tách|crackle/, 'no callout gives a-sock or a-more away');
 });
 
-test('the cold-ruler question is keyed to the model answer of zero lifted bits', () => {
+test('p-cold: rubbing charge only lifts very light objects, and an un-rubbed ruler lifts nothing', () => {
   const q = steps.practice.questions.find((x) => x.id === 'p-cold');
+  assert.ok(q, 'p-cold exists');
   assert.equal(model.rub.lifted(0), 0, 'the model says an un-rubbed ruler lifts nothing');
-  const good = q.options.find((o) => o.correct);
-  assert.match(good.text.vi, /nằm im/, 'so the keyed answer is "the paper stays flat"');
-  assert.equal(q.options.filter((o) => /nhảy lên|đẩy ra xa/.test(o.text.vi) && o.correct).length, 0,
-    'no option may claim an uncharged ruler pulls or pushes');
   assert.equal(model.rub.word(0), 'none');
+  assert.ok(model.rub.lifted(model.rub.MAX) > 0, 'a rubbed one does lift the light bits');
+  assert.match(q.prompt.vi, /cọ/, 'the spoon in the question has been rubbed');
+  const good = q.options.find((o) => o.correct);
+  assert.match(good.text.vi, /^Chỉ vụn giấy.*rất nhẹ/, 'only the light paper is lifted');
+  assert.equal(q.options.filter((o) => /chìa khoá|Cả hai/.test(o.text.vi) && o.correct).length, 0, 'no option may claim the key is lifted');
+  assert.doesNotMatch(q.prompt.vi, /nặng|nhẹ/, 'the prompt does not name the property that decides');
 });
 
 test('only charged things attract: nothing in the lesson claims an ordinary object lifts paper by itself', () => {
@@ -353,18 +355,27 @@ test('only charged things attract: nothing in the lesson claims an ordinary obje
     if (c.id === 'cold') assert.match(c.back.vi, /Không\./, 'the deck repeats the rule for the cold ruler');
   });
   const err = steps.practice.questions.find((x) => x.id === 'p-error');
-  assert.match(err.options.find((o) => o.correct).text.vi, /phải cọ xát/i, 'the find-error fix is "rub it first"');
+  assert.match(err.options.find((o) => o.correct).text.vi, /mất nhiễm điện.*cọ lại/i, 'the find-error fix is "the charge is gone, rub it again"');
+  assert.match(err.explain.vi, /mất dần theo thời gian/);
 });
 
 test('the wet-hair and dry-day distractors match the model the lesson teaches', () => {
   const explain = steps.why.blocks.find((b) => b.type === 'check').question;
   assert.equal(explain.id, 'c-hair');
   const good = explain.options.find((o) => o.correct);
-  assert.match(good.text.vi, /cùng nhiễm điện/, 'like charges is the reason the hair fans out');
-  assert.ok(!/ướt/.test(good.text.vi), 'the keyed answer does not blame wet hair');
-  assert.match(good.feedback.vi, /đẩy nhau/, 'its feedback states the push');
+  assert.match(good.text.vi, /đẩy nhau/, 'like charges push apart');
+  assert.match(good.feedback.vi, /nhiễm điện giống nhau/, 'its feedback states the reason');
+  assert.match(explain.explain.vi, /giống nhau thì đẩy nhau/);
+  const askSvg = explain.figure.svg;
+  assert.equal(count(askSvg, 'rod'), 2, 'the picture shows the two rods');
+  assert.doesNotMatch(askSvg, /class="vi"/, 'and no caption that answers');
   const dry = steps.practice.questions.find((x) => x.id === 'p-dry');
-  assert.match(dry.options.find((o) => o.correct).text.vi, /trời khô/i, 'dry air keeps the charge');
+  assert.match(dry.options.find((o) => o.correct).text.vi, /hơi nước.*mất/i, 'damp air takes the charge');
+  assert.match(dry.explain.vi, /khô giữ nhiễm điện lâu hơn/i, 'dry air keeps the charge');
+  /* nothing the child meets before p-dry may say what damp or wet air does */
+  const src = fs.readFileSync(path.join(__dirname, '..', 'lessons', ID, 'widgets.js'), 'utf8');
+  assert.doesNotMatch(src, /trời ẩm|tóc ướt|damp|wet hair/i, 'the lab notes do not answer p-dry');
+  steps.why.blocks.filter((b) => b.type !== 'check').forEach((b) => assert.doesNotMatch(JSON.stringify(b), /ẩm|ướt|hơi nước|damp/i, 'the why step does not answer p-dry'));
   const fan = steps.apply.questions.find((x) => x.id === 'a-fan');
   assert.match(fan.options.find((o) => o.correct).text.vi, /cọ không khí/, 'the dusty fan blade is explained by rubbing the air');
   const sock = steps.apply.questions.find((x) => x.id === 'a-sock');
@@ -620,7 +631,7 @@ function everyFigureSvg() {
   add(steps.hook.figure, 'hook');
   steps.why.blocks.forEach((b, i) => {
     if (b.type === 'chain') b.items.forEach((it, k) => add(it, 'why ' + i + '/' + k));
-    if (b.type === 'check') add(b.question, 'check ' + b.question.id);
+    if (b.type === 'check') add(b.question.figure, 'check ' + b.question.id);
     if (b.type === 'figure') add(b, 'why ' + i);
   });
   add(steps.summary.figure, 'summary map');
@@ -688,7 +699,7 @@ test('the safety callout covers lightning and sockets, and the home mission keep
   const model = steps.why.blocks.filter((b) => b.type === 'callout' && b.kind === 'model');
   assert.equal(model.length, 1, 'the lesson admits which numbers are illustrative');
   assert.match(model[0].text.vi, /ví dụ/, 'it calls the counts examples');
-  assert.match(model[0].text.vi, /trời ẩm/, 'and warns a damp day spoils the test');
+  assert.match(model[0].text.vi, /làm thật, kết quả có thể khác/, 'and says a real try may differ');
 });
 
 test('videos are search links only, never invented watch URLs', () => {
@@ -749,4 +760,141 @@ test('nguồn mở đợt 3: a balloon rubbed on dry wool sticks to a dry wall; 
     if (/class="en"/.test(t[1])) return;
     assert.ok(+t[1].match(/font-size="([\d.]+)"/)[1] >= 22, t[0]);
   });
+});
+
+/* ---------- games and the own-words question ---------- */
+test('storm skill: p-storm-sort sorts indoor activities, a-own asks about thunder before rain, p-storm keeps the main rule', () => {
+  const P = steps.practice.questions, sort = P.find((x) => x.id === 'p-storm-sort'), own = steps.apply.questions.find((x) => x.id === 'a-own');
+  const wait = sort.buckets.find((b) => /Đợi/.test(b.label.vi)).id;
+  assert.equal(sort.items.length, 4);
+  sort.items.forEach((it) => assert.equal(it.bucket === wait, /vòi sen|ban công/i.test(it.text.vi), it.text.vi + ': water and open-air spots wait'));
+  assert.match(own.prompt.vi, /sấm nhưng chưa mưa/);
+  assert.match(own.points[1].vi, /Vào trong nhà ngay/);
+  allQuestions().forEach((q) => assert.doesNotMatch(JSON.stringify([q.prompt, q.options, q.points, q.model]), /ổ (cắm|điện)|socket/i, q.id + ' never describes touching a socket'));
+  P.find((x) => x.id === 'p-storm').options.forEach((o, i) => assert.equal(!!o.correct, i === 0 || i === 2));
+  [P.find((x) => x.id === 'p-storm').figure.svg, own.figure.svg].forEach((svg) => assert.deepEqual([...svg.matchAll(/<text[^>]*>([^<]*)</g)].map((m) => m[1]), ['?'], 'the storm pictures only ask'));
+  assert.doesNotMatch(own.figure.svg, /class="bolt"/);
+});
+
+test('p-static-order: rub, stick, wipe, fall; its feedback does not read the order out', () => {
+  const q = steps.practice.questions.find((x) => x.id === 'p-static-order');
+  const verbs = [/^Cọ thước/, /bám lên thước/, /^Lau thước/, /rơi xuống/];
+  assert.equal(q.items.length, 4);
+  q.items.forEach((it, i) => assert.match(it.text.vi, verbs[i]));
+  assert.doesNotMatch(q.wrongFeedback.vi, /cọ|lau|khăn|bám|trước|đầu tiên/i);
+  const dry = steps.practice.questions.find((x) => x.id === 'p-dry');
+  assert.ok(steps.practice.questions.indexOf(dry) < steps.practice.questions.indexOf(q));
+  assert.doesNotMatch(JSON.stringify(dry), /khăn|lau|cloth|wipe/i, 'p-dry does not give the wiping step away');
+});
+
+/* ---------- Luật 91, lớp 3 (mẫu lô 25): biên chữ theo text-anchor, khung lồng, <g transform>, khoảng cách VI/EN ---------- */
+function checkSvgTextBounds(svg, where, opts) {
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  assert.ok(vb, where + ': viewBox');
+  const W = +vb[1];
+  assert.doesNotMatch(svg, /&amp;amp;/, where + ': &amp;amp; hiện thành chữ &amp;');
+  assert.ok(W <= 400, where + ': viewBox width ' + W + ' > 400');
+  const attr = (tag, k) => { const m = tag.match(new RegExp('\\s' + k + '="([^"]*)"')); return m ? m[1] : null; };
+  const numOf = (tag, k, d) => { const v = parseFloat(attr(tag, k)); return Number.isNaN(v) ? d : v; };
+  const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+  const matrixOf = (tag) => {   // translate / scale / rotate, theo thứ tự viết
+    let m = [1, 0, 0, 1, 0, 0];
+    for (const t of (attr(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+      const v = t[2].trim().split(/[\s,]+/).map(Number);
+      if (t[1] === 'translate') m = mul(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+      else if (t[1] === 'scale') m = mul(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+      else if (t[1] === 'rotate') {
+        const a = v[0] * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), cx = v[1] || 0, cy = v[2] || 0;
+        m = mul(mul(mul(m, [1, 0, 0, 1, cx, cy]), [c, s, -s, c, 0, 0]), [1, 0, 0, 1, -cx, -cy]);
+      } else assert.fail(where + ': transform ' + t[1] + ' chưa được đo');
+    }
+    return m;
+  };
+  const at = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];
+  const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+  const rects = [], texts = [];
+  const stack = [{ m: [1, 0, 0, 1, 0, 0], bi: 0 }];
+  let biId = 0;
+  for (const tok of svg.matchAll(/<g\b([^>]*)>|<\/g>|<rect\b([^>]*)\/>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const top = stack[stack.length - 1];
+    if (tok[0] === '</g>') { stack.pop(); assert.ok(stack.length, where + ': thừa </g>'); }
+    else if (tok[1] !== undefined) stack.push({ m: mul(top.m, matrixOf(tok[1])), bi: /class="bi-svg/.test(tok[1]) ? ++biId : top.bi });
+    else if (tok[2] !== undefined) {
+      const a = tok[2], m = mul(top.m, matrixOf(a));
+      if (Math.abs(m[1]) > 1e-6 || Math.abs(m[2]) > 1e-6) continue;   // khung xoay không phải khung chữ
+      const p = at(m, numOf(a, 'x', 0), numOf(a, 'y', 0)), r = at(m, numOf(a, 'x', 0) + numOf(a, 'width', 0), numOf(a, 'y', 0) + numOf(a, 'height', 0));
+      rects.push({ x: Math.min(p[0], r[0]), y: Math.min(p[1], r[1]), w: Math.abs(r[0] - p[0]), h: Math.abs(r[1] - p[1]) });
+    } else {
+      const a = tok[3], m = mul(top.m, matrixOf(a));
+      const k = Math.hypot(m[0], m[1]), fs = numOf(a, 'font-size', 18), isEn = /\bclass="[^"]*\ben\b/.test(a);
+      const spans = [...tok[4].matchAll(/<tspan\b([^>]*)>([^<]*)<\/tspan>/g)].map((s) => ({ a: s[1], t: s[2] }));
+      let y = numOf(a, 'y', 0);
+      (spans.length ? spans : [{ a: '', t: tok[4] }]).forEach((s) => {
+        y += numOf(s.a, 'dy', 0);
+        const txt = plain(s.t);
+        if (!txt) return;
+        const p = at(m, numOf(s.a, 'x', numOf(a, 'x', 0)), y);
+        texts.push({ txt, x: p[0], y: p[1], fs: fs * k, isEn, bi: top.bi, anchor: attr(a, 'text-anchor') || 'start' });
+      });
+    }
+  }
+  assert.equal(stack.length, 1, where + ': thiếu </g>');
+  const boxes = rects.filter((r) => r.w > 24 && r.h >= 24 && r.w < W - 1);   // chỉ bỏ nền phủ hết khung
+  for (let id = 1; id <= biId; id++) {
+    const vis = texts.filter((t) => t.bi === id && !t.isEn), ens = texts.filter((t) => t.bi === id && t.isEn);
+    if (!vis.length || !ens.length) continue;
+    const v = vis[vis.length - 1], e = ens[0];
+    if (Math.abs(v.x - e.x) < 40) assert.ok(e.y - v.y >= 1.1 * v.fs - 1e-6, where + ' VI/EN gap ' + (e.y - v.y) + ' < 1.1 x ' + v.fs + ' "' + e.txt + '"');
+  }
+  texts.forEach(({ txt, x, y, fs, anchor, isEn }) => {
+    const min = isEn ? 18 : W < 400 ? (opts && opts.order ? 34 : 28) : 22;   // EN >= 18; VI >= 22 ở khung 400, >= 28 trong ô 200, >= 34 trong thẻ sắp thứ tự (chỉ rộng 84 px trên điện thoại)
+    assert.ok(fs >= min - 1e-6, where + ' font-size ' + fs + ' < ' + min + ' for "' + txt + '"');
+    const estW = txt.length * 0.55 * fs;
+    let left = x, right = x + estW;
+    if (anchor === 'middle') { left = x - estW / 2; right = x + estW / 2; }
+    else if (anchor === 'end') { left = x - estW; right = x; }
+    assert.ok(left >= 2 && right <= W - 2, where + ' canvas overflow "' + txt + '" [' + left.toFixed(1) + ',' + right.toFixed(1) + '] W=' + W);
+    assert.ok(y - 0.8 * fs >= 2 && y + 0.25 * fs <= +vb[2] - 2, where + ' canvas overflow (vertical) "' + txt + '" y=' + y.toFixed(1) + ' H=' + vb[2]);
+    const box = boxes.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 4)
+      .sort((a, b) => a.w * a.h - b.w * b.h)[0];
+    if (box) {
+      assert.ok(left >= box.x + 8 && right <= box.x + box.w - 8,
+        where + ' box overflow "' + txt + '" [' + left.toFixed(1) + ',' + right.toFixed(1) + '] in [' + box.x + ',' + (box.x + box.w) + ']');
+      assert.ok(y + 0.25 * fs <= box.y + box.h - 2, where + ' box bottom "' + txt + '" y=' + y.toFixed(1) + ' in box to ' + (box.y + box.h));
+    }
+  });
+}
+
+test('s3-static: Rule 91 on every figure, option tile, game tile and review card, with negative cases', () => {
+  const figs = everyFigureSvg().filter(([, svg]) => !isPhoto(svg));
+  assert.ok(figs.length >= 20, 'figures measured: ' + figs.length);
+  figs.forEach(([where, svg]) => checkSvgTextBounds(svg, where));
+  let tiles = 0;
+  allQuestions().forEach((q) => (q.options || []).concat(q.items || []).forEach((o, i) => {
+    if (!o.svg) return;
+    tiles++; assert.match(o.svg, /viewBox="0 0 200 140"/);
+    checkSvgTextBounds(o.svg, q.id + ' tile ' + i, { order: q.type === 'order' });
+    if (q.type !== 'mcq') assert.doesNotMatch(o.svg, /<text/, q.id + ' tile ' + i + ': the words are under the tile, not in it');
+  }));
+  assert.equal(tiles, 11, '3 distance signs + 4 sort cards + 4 order cards');
+
+  const svg = (w, inner) => '<svg viewBox="0 0 ' + w + ' 120">' + inner + '</svg>';
+  const pair = (enSize, enY) => '<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="22">Rừng</text><text class="en" x="100" y="' + enY + '" text-anchor="middle" font-size="' + enSize + '">Forest</text></g>';
+  // nhãn hợp lệ phải qua, để biết các ca dưới trượt đúng vì lỗi đã cài
+  checkSvgTextBounds(svg(400, '<rect x="100" y="20" width="200" height="80"/><g transform="translate(100 10)">' + pair(18, 65) + '</g>'), 'pos');
+  const bad = (w, inner, re) => assert.throws(() => checkSvgTextBounds(svg(w, inner), 'neg'), re);
+  bad(400, '<rect x="100" y="20" width="120" height="60" rx="8"/><text x="160" y="56" text-anchor="middle" font-size="22">Chuỗi chữ rất dài</text>', /box overflow/);
+  bad(400, '<rect x="20" y="20" width="220" height="60" rx="8"/><text x="190" y="56" text-anchor="middle" font-size="22">Lệch phải</text>', /box overflow/);
+  bad(400, '<text x="30" y="56" text-anchor="middle" font-size="22">Tràn mép</text>', /canvas overflow/);
+  bad(400, '<text x="370" y="56" text-anchor="middle" font-size="22">Lệch phải</text>', /canvas overflow/);
+  bad(400, '<g transform="translate(150 0)"><g transform="translate(200 0)"><text x="0" y="56" font-size="22">Rừng xanh</text></g></g>', /canvas overflow/);
+  bad(400, '<rect x="20" y="20" width="220" height="60" rx="8"/><text x="130" y="78" text-anchor="middle" font-size="22">Chạm đáy</text>', /box bottom/);
+  bad(400, '<text x="200" y="117" text-anchor="middle" font-size="22">Chạm đáy</text>', /vertical/);
+  bad(400, pair(17, 65), /font-size 17 < 18/);
+  bad(400, pair(18, 63), /VI\/EN gap/);
+  bad(400, '<g transform="scale(0.5)"><text x="200" y="56" font-size="22">Rừng</text></g>', /font-size 11 < 22/);
+  bad(200, '<text x="100" y="56" text-anchor="middle" font-size="22">Rừng</text>', /font-size 22 < 28/);
+  bad(480, '<text x="200" y="56" text-anchor="middle" font-size="22">Rừng</text>', /width 480/);
+  bad(400, '<text x="200" y="56" text-anchor="middle" font-size="22">Cơm &amp;amp; rau</text>', /amp/);
+  assert.throws(() => checkSvgTextBounds(svg(200, '<text x="100" y="56" text-anchor="middle" font-size="28">Rừng</text>'), 'neg', { order: true }), /font-size 28 < 34/);
 });
