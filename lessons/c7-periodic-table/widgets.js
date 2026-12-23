@@ -30,7 +30,7 @@
     var buttons = {};
     var result = h('div.wk-msg', { 'aria-live': 'polite' });
     KL.ui.addStyle('c7-periodic-table', '.c7-pt-grid{width:100%;text-align:center;border-spacing:2px}' +
-      '.c7-pt-grid th{font-size:.75rem;padding:0 .12rem}' +
+      '.c7-pt-grid th{font-size:.95rem;padding:0 .06rem}' +
       '.c7-pt-grid td{padding:0}.c7-pt-grid .wk-btn{width:100%;min-width:30px;padding:.3rem .18rem}' +
       '.c7-pt-grid button[aria-pressed="true"]{background:var(--subj-soft,var(--info-soft));border-color:var(--subj,var(--primary))}');
     var grid = h('table.c7-pt-grid', null, h('caption', null, bi({ vi: '20 nguyên tố đầu', en: 'First 20 elements' })));
