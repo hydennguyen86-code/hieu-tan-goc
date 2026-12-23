@@ -20,7 +20,7 @@
     },
     B: {
       id: 'B',
-      label: { vi: 'Chậu B: Thiếu nước + nắng + đất', en: 'Pot B: No water + sun + soil' },
+      label: { vi: 'Chậu B: Thiếu nước + nắng + đất', en: 'Pot B: Too little water + sun + soil' },
       short: { vi: 'Chậu B (Khô)', en: 'Pot B (Dry)' },
       heights: { 3: 2, 6: 4, 9: 5 },
       leafColor: '#ca8a04',
@@ -219,8 +219,9 @@
       /* Dashed height guide */
       svg.appendChild(S.el('line', { x1: 68, y1: topY, x2: 185, y2: topY, stroke: '#2563eb', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
       /* Height label (font-size >= 20) */
-      svg.appendChild(S.el('text', { x: 306, y: 96, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: '#1d4ed8', text: h + ' cm' }));
-      svg.appendChild(S.biText(306, 130, { vi: 'Chậu ' + pot + ' · N' + day, en: 'Pot ' + pot + ' · D' + day }, { size: 22, weight: 700, fill: '#334155' }));
+      svg.appendChild(S.el('text', { x: 306, y: 66, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: '#1d4ed8', text: h + ' cm' }));
+      svg.appendChild(S.biText(306, 106, { vi: 'Chậu ' + pot, en: 'Pot ' + pot }, { size: 22, gap: 25, weight: 700, fill: '#334155' }));
+      svg.appendChild(S.biText(306, 164, { vi: 'Ngày ' + day, en: 'Day ' + day }, { size: 22, gap: 25, weight: 700, fill: '#334155' }));
       svgHost.appendChild(svg);
     }
 
@@ -236,8 +237,9 @@
       drawSvg();
       var p = POTS[pot];
       var h = heightAt(pot, day);
-      var diff = day === 3 ? 0 : grew(pot, 3, day);
-      var showDiff = growSolved && day > 3;
+      var diff = grew(pot, 3, day);
+      /* Only the sum already solved in task 3: other pots and days would answer s3pn-c2 and s3pn-p1 */
+      var showDiff = growSolved && pot === 'A' && day === 9;
       ui.clear(readout);
       readout.appendChild(ui.bi({
         vi: p.label.vi + ' — Ngày ' + day + ': ' + h + ' cm' + (showDiff ? ' (tăng ' + diff + ' cm từ ngày 3). ' : '. ') + p.status.vi,

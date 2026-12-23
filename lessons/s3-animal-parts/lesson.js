@@ -7,7 +7,13 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL;
+  /* bilingual label: English at least 18 px and at least 1.1 x the Vietnamese size below it */
+  function T(x, y, vi, en, opts) {
+    var size = (opts && opts.size) || 16;
+    return KL.svg.t(x, y, vi, en, opts).replace(/(<text class="en"[^>]*) y="[^"]*" font-size="[^"]*"/,
+      '$1 y="' + (y + Math.ceil(size * 1.12)) + '" font-size="' + Math.max(18, Math.round(size * 0.8)) + '"');
+  }
   var D = KL.widgets['s3-animal-parts/animal-sort'].model.draw;
   var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', BLUE = '#1d4ed8', GREEN = '#15803d', AMBER = '#b45309';
 
@@ -68,7 +74,7 @@
     lab(300, 44, 'đầu', 'head', RED, 'start', at('sparrow', 'head', spX, spY, spS)) +
     lab(110, 56, 'cánh', 'wing', GREEN, 'end', at('sparrow', 'wing', spX, spY, spS)) +
     lab(300, 110, 'mình', 'body', BLUE, 'start', at('sparrow', 'body', spX, spY, spS)) +
-    lab(300, 170, 'chân', 'legs', GREEN, 'start', at('sparrow', 'legs', spX, spY, spS)));
+    lab(300, 164, 'chân', 'legs', GREEN, 'start', at('sparrow', 'legs', spX, spY, spS)));
   var fiX = 206, fiY = 104, fiS = 1.05;
   var picFishParts = pic(water(24) + D.fish(fiX, fiY, fiS) +
     lab(336, 186, 'đầu', 'head', RED, 'start', at('fish', 'head', fiX, fiY, fiS)) +
@@ -148,8 +154,8 @@
 
   /* ---------- summary map: body parts, coverings, ways of moving ---------- */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 400 760" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="760" rx="16" fill="#f8fafc"/>';
-    s += T(200, 36, 'CON VẬT', 'ANIMALS', lbl(INK, 24));
+    var s = '<svg viewBox="0 0 400 842" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="842" rx="16" fill="#f8fafc"/>';
+    s += T(200, 28, 'CON VẬT', 'ANIMALS', lbl(INK, 24));
     function box(y, h, fill, stroke) { return '<rect x="12" y="' + y + '" width="376" height="' + h + '" rx="16" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"/>'; }
     /* 1. three parts */
     s += box(66, 196, '#fff', MUTED) + T(200, 96, 'ba phần', 'three parts', lbl(INK));
@@ -159,16 +165,16 @@
       lab(110, 150, 'mình', 'body', BLUE, 'end', at('cat', 'body', cx, cy, cs)) +
       lab(96, 214, 'chân', 'legs', GREEN, 'end', at('cat', 'backLegs', cx, cy, cs));
     /* 2. coverings */
-    s += box(276, 250, '#fffbeb', AMBER) + T(200, 306, 'lớp bao phủ', 'body covering', lbl(AMBER));
+    s += box(276, 328, '#fffbeb', AMBER) + T(200, 306, 'lớp bao phủ', 'body covering', lbl(AMBER));
     [['fur', 76, 372, 'lông mao', 'fur'], ['feathers', 200, 372, 'lông vũ', 'feathers'], ['scales', 324, 372, 'vảy', 'scales'],
-      ['shell', 138, 462, 'mai', 'shell'], ['skin', 262, 462, 'da trần', 'bare skin']].forEach(function (c) {
-      s += D.closeUp(c[0], c[1], c[2] - 10, 26, 0) + T(c[1], c[2] + 34, c[3], c[4], lbl(INK));
+      ['shell', 138, 500, 'mai', 'shell'], ['skin', 262, 500, 'da trần', 'bare skin']].forEach(function (c) {
+      s += D.closeUp(c[0], c[1], c[2], 26, 0) + T(c[1], c[2] + 58, c[3], c[4], lbl(INK));
     });
     /* 3. moving */
-    s += box(540, 206, '#f0fdf4', GREEN) + T(200, 570, 'di chuyển', 'moving', lbl(GREEN));
-    s += D.icon('cat', 62, 640, 0.62) + D.swallow(156, 652, 0.62) + D.fish(250, 640, 0.48) + D.snake(342, 640, 0.32);
-    [[62, 'đi, chạy', 'walk, run'], [156, 'bay', 'fly'], [250, 'bơi', 'swim'], [342, 'trườn', 'slither']].forEach(function (m) {
-      s += T(m[0], 704, m[1], m[2], lbl(INK));
+    s += box(618, 210, '#f0fdf4', GREEN) + T(200, 648, 'di chuyển', 'moving', lbl(GREEN));
+    s += D.icon('cat', 69, 726, 0.6) + D.swallow(164, 738, 0.6) + D.fish(252, 726, 0.46) + D.snake(334, 726, 0.3);
+    [[69, 'đi, chạy', 'walk, run'], [164, 'bay', 'fly'], [252, 'bơi', 'swim'], [334, 'trườn', 'slither']].forEach(function (m) {
+      s += T(m[0], 788, m[1], m[2], lbl(INK));
     });
     return s + '</svg>';
   })();
@@ -193,7 +199,7 @@
 
   KL.registerLesson({
     id: 's3-animal-parts',
-    version: 6,
+    version: 7,
     minutes: 22,
     summary: q('Rắn không có lông, không có chân. Vậy mình rắn có gì che phủ? Con vật đi lại bằng gì?', 'A snake has no fur and no legs. So what covers its body? How do animals get around?'),
 
@@ -357,7 +363,7 @@
             text: q('Cá, rắn, giun không có chân.', 'Fish, snakes and worms have no legs.') }
         ],
         links: [
-          { lesson: 's3-plant-parts', note: q('Cây cũng có các bộ phận, mỗi bộ phận một việc. Cây đứng yên, tự làm thức ăn. Con vật phải đi tìm thức ăn.', 'Plants have parts too, each with a job. A plant stays put and makes its own food. An animal has to go and find food.') }
+          { lesson: 's3-plant-parts', note: q('Cây cũng có các bộ phận, mỗi bộ phận một việc. Con xem cây sống khác con vật thế nào nhé.', 'Plants have parts too, each with a job. See how a plant lives differently from an animal.') }
         ]
       },
 
@@ -395,13 +401,13 @@
             explain: q('Con xem con vật có gì: chân để đi, cánh để bay, vây để bơi. Không có chân thì bò hoặc trườn.', 'See what it has: legs to walk, wings to fly, fins to swim. With no legs, it crawls or slithers.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
-            prompt: q('Tí nói: “Giun đất không có chân, nên giun không đi lại được.” Tí sai ở đâu?', 'Ti says: “An earthworm has no legs, so it cannot get around.” What is wrong?'),
+            prompt: q('Tí nhìn con giun đất và nói: “Giun dài, không có chân, vậy giun là rắn nhỏ.” Con nghĩ sao?', 'Ti looks at an earthworm: “It is long with no legs, so it is a small snake.” What do you think?'),
             options: [
-              { text: q('Giun bò bằng cả thân', 'It crawls with its whole body'), correct: true, feedback: q('Đúng. Giun co duỗi thân để bò, như rắn trườn. Không có chân vẫn đi lại được.', 'Yes. It stretches and squeezes its body to crawl, like a snake slithers. No legs, but it still moves.') },
-              { text: q('Giun có nhiều chân rất nhỏ', 'It has many tiny legs'), feedback: q('Giun đất không có chân nào cả. Con vật nhiều chân là con rết.', 'An earthworm has no legs at all. The animal with many legs is the centipede.') },
-              { text: q('Tí đúng, giun chỉ nằm yên', 'Ti is right, worms stay still'), feedback: q('Con thử xem giun sau cơn mưa, giun bò khắp mặt đất. Giun đi lại bằng cả thân.', 'Look at worms after the rain: they crawl all over the ground, using the whole body.') }
+              { text: q('Giun có da trần, còn rắn có vảy', 'Worms have bare skin; snakes have scales'), correct: true, feedback: q('Đúng. Rắn có vảy khô xếp lớp. Giun có da trần, ẩm. Hai con khác nhau ở lớp bao phủ.', 'Yes. A snake has dry scales in rows. A worm has bare damp skin. Their coverings differ.') },
+              { text: q('Giun có chân nhỏ, rắn thì không có', 'A worm has tiny legs; a snake has none'), feedback: q('Giun đất không có chân nào cả, rắn cũng vậy.', 'An earthworm has no legs at all, and neither does a snake.') },
+              { text: q('Tí đúng: dài, không chân là rắn', 'Ti is right: long and legless is a snake'), feedback: q('Cá trê cũng không có chân mà không phải rắn. Con xem lớp bao phủ nhé.', 'Catfish have no legs either, and they are not snakes. Look at the covering.') }
             ],
-            explain: q('Không có chân, con vật vẫn đi lại bằng cách trườn, bò hoặc bơi.', 'With no legs, an animal still moves another way: slithering, crawling, swimming.') },
+            explain: q('Muốn biết hai con vật có giống nhau không, con xem cả lớp bao phủ, không chỉ xem chân.', 'To compare two animals, look at the covering too, not only the legs.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu con rùa không có mai thì sao?', 'What if a turtle had no shell?'),
@@ -414,7 +420,7 @@
 
           { id: 'p-legs', type: 'numeric', kind: 'compute',
             figure: { svg: figLegs, alt: q('Hai con gà và một con mèo đứng trên cỏ.', 'Two hens and a cat standing on the grass.') },
-            prompt: q('Trong sân có 2 con gà và 1 con mèo. Có tất cả bao nhiêu cái chân?', 'In the yard there are 2 hens and 1 cat. How many legs are there in all?'),
+            prompt: q('Bà nuôi 2 con gà mái và 1 con mèo mướp ngoài sân. Đếm được tất cả bao nhiêu chân?', 'Grandma keeps 2 hens and 1 cat in the yard. How many legs are there altogether?'),
             answer: 8, unit: q('chân', 'legs'),
             commonErrors: [
               { value: 12, feedback: q('Gà chỉ có 2 chân thôi, không phải 4. Hai cánh của gà không phải là chân.', 'A hen has only 2 legs, not 4. Its two wings are not legs.') },
@@ -425,16 +431,16 @@
             explain: q('2 + 2 + 4 = 8 chân.', '2 + 2 + 4 = 8 legs.') },
 
           { id: 'p-frog', type: 'mcq', kind: 'explain',
-            prompt: q('Vì sao ếch hay sống gần ao, chỗ ẩm ướt?', 'Why do frogs usually live near ponds, in damp places?'),
+            prompt: q('Buổi sáng nắng, đất khô ráo. Thằn lằn nằm phơi nắng, còn ếch trốn vào chỗ ẩm. Vì sao?', 'On a sunny morning the ground is dry. The lizard lies in the sun, but the frog hides in a damp place. Why?'),
             options: [
-              { text: q('Ếch có vảy cần ngâm nước', 'Frogs have scales to soak'), feedback: q('Ếch không có vảy. Ếch có da trần, trơn và ẩm.', 'Frogs have no scales. They have bare, smooth, damp skin.') },
-              { text: q('Da trần của ếch cần luôn ẩm', 'A frog’s bare skin must stay damp'), correct: true, feedback: q('Đúng. Da ếch không có lông, không có vảy che. Da khô lâu thì ếch yếu đi.', 'Yes. A frog’s skin has no fur or scales over it. If it stays dry too long, the frog gets weak.') },
-              { text: q('Ếch không có chân để đi xa', 'Frogs have no legs to go far'), feedback: q('Ếch có bốn chân, chân sau rất khoẻ. Ếch nhảy được rất xa.', 'A frog has four legs, and the back ones are strong. It can jump very far.') }
+              { text: q('Ếch có vảy nên nóng hơn thằn lằn', 'Frogs have scales, so they get hotter'), feedback: q('Ếch không có vảy. Thằn lằn mới có vảy khô.', 'Frogs have no scales. The lizard is the one with dry scales.') },
+              { text: q('Ếch có da trần, phơi nắng dễ bị khô', 'Frogs have bare skin; sun dries it out'), correct: true, feedback: q('Đúng. Vảy giúp thằn lằn đỡ mất nước. Da ếch không có gì che nên mau khô.', 'Yes. Scales help the lizard keep its water. A frog’s skin has no cover, so it dries fast.') },
+              { text: q('Ếch chậm quá, không kịp ra chỗ nắng', 'Frogs are too slow to reach the sun'), feedback: q('Ếch có bốn chân, nhảy rất nhanh và xa.', 'A frog has four legs and jumps fast and far.') }
             ],
             explain: q('Da trần không có gì che. Ếch cần chỗ ẩm để da khỏi khô.', 'Bare skin has nothing over it. A frog needs damp places so its skin does not dry out.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"48\" font-size=\"22\">Cây đứng yên</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Plants stay put</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"163\" font-size=\"22\">Lá làm thức ăn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Leaves make food</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"278\" font-size=\"22\">Vật đi tìm ăn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Animals move</text></g></svg>", alt: { vi: 'Sơ đồ so sánh cây tự tạo thức ăn với động vật di chuyển tìm thức ăn.', en: 'Diagram comparing plants making food with animals moving to find food.' } },
+            figure: { svg: "<svg viewBox=\"0 0 400 333\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"46\" font-size=\"22\">Cây đứng yên</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#2563eb\" font-weight=\"700\" y=\"71\" font-size=\"18\">Plants stay put</text></g><path d=\"M200,95 L200,123 M193,114 L200,123 L207,114\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"129\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0f766e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"161\" font-size=\"22\">Lá làm thức ăn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#0f766e\" font-weight=\"700\" y=\"186\" font-size=\"18\">Leaves make food</text></g><path d=\"M200,210 L200,238 M193,229 L200,238 L207,229\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"244\" width=\"372\" height=\"75\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"276\" font-size=\"22\">Con vật đi lại → ?</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#d97706\" font-weight=\"700\" y=\"301\" font-size=\"18\">Animals move → ?</text></g></svg>", alt: { vi: 'Sơ đồ so sánh cây đứng yên tự làm thức ăn với con vật đi lại kèm dấu hỏi.', en: 'Diagram comparing plants making food with animals moving around, marked with a question mark.' } },
             prompt: q('Ở bài trước, cây đứng yên một chỗ. Con vật thì đi lại. Con vật đi lại để làm gì?', 'In the plant lesson, plants stay in one place. Animals move around. Why do animals move?'),
             options: [
               { text: q('Để đón nắng, tự làm thức ăn', 'To catch sunlight and make food'), feedback: q('Đó là việc của lá cây. Con vật không tự làm thức ăn nhờ nắng.', 'That is what leaves do. Animals cannot make food from sunlight.') },
@@ -449,8 +455,8 @@
             prompt: q('Vịt bơi được trên ao nhờ bộ phận nào?', 'Which body part helps a duck swim on a pond?'),
             options: [
               { text: q('Hai chân có màng', 'Two webbed feet'), correct: true, feedback: q('Đúng! Màng nối giữa các ngón chân giúp vịt quạt nước, đẩy thân tiến lên trên mặt ao.', 'Right! Webbing between the toes helps the duck push water and move across the pond.') },
-              { text: q('Vây và đuôi', 'Fins and a tail'), feedback: q('Vịt không có vây. Vây và đuôi là bộ phận giúp cá bơi dưới nước.', 'Ducks do not have fins. Fins and a tail help fish swim underwater.') },
-              { text: q('Lớp lông vũ', 'A layer of feathers'), feedback: q('Lông vũ giúp vịt giữ ấm và không thấm nước, nhưng không đẩy vịt bơi đi được.', 'Feathers keep the duck warm and dry, but they do not push the duck forward.') }
+              { text: q('Đôi cánh quạt nước', 'Two paddling wings'), feedback: q('Khi bơi, vịt xếp cánh gọn trên lưng. Cánh dùng để bay.', 'When swimming, a duck folds its wings on its back. Wings are for flying.') },
+              { text: q('Lớp lông vũ nhẹ', 'Light feathers'), feedback: q('Lông vũ giúp vịt giữ ấm và không thấm nước, nhưng không đẩy vịt bơi đi được.', 'Feathers keep the duck warm and dry, but they do not push the duck forward.') }
             ],
             explain: q('Khác với cá bơi bằng vây và đuôi, vịt bơi trên mặt ao nhờ hai chân có màng quạt nước như mái chèo.', 'Unlike fish that swim with fins and a tail, ducks swim on a pond using two webbed feet like paddles.') }
         ]
@@ -470,11 +476,11 @@
             explain: q('Lông mao, lông vũ giữ ấm cho con vật.', 'Fur and feathers keep animals warm.') },
 
           { id: 'a-hen', type: 'mcq', kind: 'real-world',
-            prompt: q('Con gà mái bay lên đậu cành thấp, rồi lại nhảy xuống. Câu nào đúng?', 'The hen flies up to a low branch, then jumps down again. Which is true?'),
+            prompt: q('Vườn rau của bà có hàng rào thấp. Sáng nay, trong vườn có dấu chân gà. Bà nên làm gì?', 'Grandma’s vegetable garden has a low fence. This morning there are hen tracks inside. What should she do?'),
             options: [
-              { text: q('Gà bay cao, xa như chim én', 'Hens fly high and far like swallows'), feedback: q('Gà chỉ lên được cành thấp. Chim én mới bay cao, xa cả ngày.', 'The hen only reached a low branch. Swallows are the ones that fly high and far all day.') },
-              { text: q('Gà không bay được chút nào', 'Hens cannot fly at all'), feedback: q('Con gà vừa bay lên cành đấy thôi. Gà bay được, nhưng thấp và ngắn.', 'The hen just flew up to the branch. Hens can fly, but low and short.') },
-              { text: q('Gà bay được nhưng thấp, ngắn', 'Hens fly, but low and short'), correct: true, feedback: q('Đúng. Gà nặng, cánh ngắn, nên chỉ bay thấp, bay ngắn.', 'Yes. Hens are heavy with short wings, so they only fly low and short.') }
+              { text: q('Đào rãnh quanh vườn vì gà chỉ biết đi', 'Dig a ditch, because hens can only walk'), feedback: q('Gà có cánh, bay được một đoạn ngắn qua rãnh.', 'Hens have wings and can flutter over a ditch.') },
+              { text: q('Để yên vì gà không bay được qua rào', 'Do nothing: hens cannot fly over it'), feedback: q('Rào thấp nên gà vẫn bay được qua. Dấu chân gà cho thấy điều đó.', 'The fence is low, so hens can fly over it. The tracks show it.') },
+              { text: q('Làm rào cao hơn vì gà bay thấp, ngắn', 'Make it higher: hens fly low and short'), correct: true, feedback: q('Đúng. Gà nặng, cánh ngắn, khó bay qua rào cao.', 'Yes. Hens are heavy with short wings, so a high fence stops them.') }
             ],
             explain: q('Gà đi lại bằng chân là chính, chỉ bay thấp và ngắn.', 'Hens mostly get around on their legs and only fly low and short.') },
 
@@ -510,8 +516,8 @@
             back: q('Có. Rắn có vảy khô, nhỏ, xếp lớp như mái ngói.', 'Yes. A snake has small dry scales in rows, like roof tiles.') },
           { id: 'no-legs', front: q('Con vật nào cũng có chân phải không? Cho ví dụ.', 'Does every animal have legs? Give examples.'),
             back: q('Không. Cá bơi bằng vây; rắn, giun đất đi lại bằng cả thân.', 'No. Fish swim with fins; snakes and earthworms move with their whole body.') },
-          { id: 'hen-wings', front: q('Gà có cánh. Vì sao gà không bay xa như chim én?', 'A hen has wings. Why can’t it fly far like a swallow?'),
-            back: q('Thân gà nặng, cánh ngắn. Gà chỉ bay thấp, bay ngắn.', 'A hen’s body is heavy and its wings are short. It only flies low and short.') },
+          { id: 'hen-wings', front: q('Con vật có cánh có chắc bay giỏi không? Cho ví dụ.', 'Does having wings mean flying well? Give an example.'),
+            back: q('Không. Gà có cánh nhưng thân nặng, cánh ngắn nên chỉ bay thấp.', 'No. A hen has wings, but its heavy body and short wings let it fly only low.') },
           { id: 'dolphin', front: q('Cá heo có phải là cá không?', 'Is a dolphin a fish?'),
             back: q('Không. Cá heo không có vảy, phải ngoi lên mặt nước để thở.', 'No. A dolphin has no scales and must come up to the surface to breathe.') },
           { id: 'frog-skin', front: q('Da ếch có gì đặc biệt?', 'What is special about a frog’s skin?'),
@@ -529,10 +535,10 @@
 (function (root) { root.KL.extendLesson("s3-animal-parts", {
  "figures": {
   "p-error": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"16\" y=\"148\" width=\"368\" height=\"56\" rx=\"12\" fill=\"#d97706\" opacity=\"0.28\" stroke=\"#92400e\" stroke-width=\"2\"/><path d=\"M55,165 Q95,125 135,160 Q175,190 215,155 Q245,132 275,155\" fill=\"none\" stroke=\"#f472b6\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M55,165 Q95,125 135,160 Q175,190 215,155 Q245,132 275,155\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"2.5\" stroke-dasharray=\"6,8\"/><circle cx=\"278\" cy=\"153\" r=\"3\" fill=\"#1e293b\"/><rect x=\"24\" y=\"18\" width=\"286\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"167\" y=\"44\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Không chân = không đi?</text><text class=\"en\" x=\"167\" y=\"65\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">No legs = no moving?</text></g><circle cx=\"352\" cy=\"52\" r=\"24\" fill=\"#ea580c\"/><text x=\"352\" y=\"61\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fff1f2\"/><rect x=\"16\" y=\"148\" width=\"368\" height=\"56\" rx=\"12\" fill=\"#d97706\" opacity=\"0.28\" stroke=\"#92400e\" stroke-width=\"2\"/><path d=\"M55,165 Q95,125 135,160 Q175,190 215,155 Q245,132 275,155\" fill=\"none\" stroke=\"#f472b6\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M55,165 Q95,125 135,160 Q175,190 215,155 Q245,132 275,155\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"2.5\" stroke-dasharray=\"6,8\"/><circle cx=\"278\" cy=\"153\" r=\"3\" fill=\"#1e293b\"/><rect x=\"24\" y=\"18\" width=\"286\" height=\"68\" rx=\"12\" fill=\"#fff\" stroke=\"#dc2626\" stroke-width=\"2.2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"167\" y=\"42\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Dài, không chân = rắn?</text><text class=\"en\" x=\"167\" y=\"67\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Long, no legs = snake?</text></g><circle cx=\"352\" cy=\"52\" r=\"24\" fill=\"#ea580c\"/><text x=\"352\" y=\"61\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
-    "vi": "Con giun đất uốn mình bò trên luống đất nâu.",
-    "en": "An earthworm wriggling on brown soil with Ti asking if no legs means it cannot move."
+    "vi": "Con giun đất uốn mình trên luống đất nâu, kèm lời Tí hỏi: dài, không chân là rắn?",
+    "en": "An earthworm wriggling on brown soil, with Ti asking: long with no legs, is it a snake?"
    }
   },
   "p-whatif": {
@@ -557,15 +563,15 @@
    }
   },
   "a-hen": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M44,176 Q180,164 356,174\" fill=\"none\" stroke=\"#78350f\" stroke-width=\"10\" stroke-linecap=\"round\"/><path d=\"M292,168 Q316,144 338,150\" fill=\"none\" stroke=\"#78350f\" stroke-width=\"5\" stroke-linecap=\"round\"/><ellipse cx=\"342\" cy=\"146\" rx=\"16\" ry=\"9\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"1.8\"/><ellipse cx=\"188\" cy=\"116\" rx=\"48\" ry=\"30\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2.5\"/><path d=\"M168,108 Q196,94 226,114 Q212,136 174,130 Z\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.2\"/><path d=\"M180,116 Q198,112 214,120 M178,124 Q196,122 210,126\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.6\"/><circle cx=\"140\" cy=\"88\" r=\"18\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2.2\"/><path d=\"M132,70 Q138,56 146,68 Q152,58 154,72 Z\" fill=\"#ef4444\"/><polygon points=\"122,88 108,94 122,98\" fill=\"#f59e0b\"/><circle cx=\"134\" cy=\"85\" r=\"2.5\" fill=\"#1e293b\"/><path d=\"M232,104 L264,84 L256,116 L268,120 L232,126 Z\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"176\" y1=\"146\" x2=\"172\" y2=\"170\" stroke=\"#d97706\" stroke-width=\"3.5\"/><line x1=\"202\" y1=\"146\" x2=\"206\" y2=\"170\" stroke=\"#d97706\" stroke-width=\"3.5\"/><circle cx=\"324\" cy=\"58\" r=\"24\" fill=\"#ea580c\"/><text x=\"324\" y=\"68\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><path d=\"M0,104 H400 V204 Q400,220 384,220 H16 Q0,220 0,204 Z\" fill=\"#d6a06b\"/><g fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M14,112 V76 L22,68 L30,76 V112 Z\"/><path d=\"M46,112 V76 L54,68 L62,76 V112 Z\"/><path d=\"M78,112 V76 L86,68 L94,76 V112 Z\"/><path d=\"M110,112 V76 L118,68 L126,76 V112 Z\"/><path d=\"M142,112 V76 L150,68 L158,76 V112 Z\"/><path d=\"M174,112 V76 L182,68 L190,76 V112 Z\"/><path d=\"M206,112 V76 L214,68 L222,76 V112 Z\"/><path d=\"M238,112 V76 L246,68 L254,76 V112 Z\"/><path d=\"M270,112 V76 L278,68 L286,76 V112 Z\"/><path d=\"M302,112 V76 L310,68 L318,76 V112 Z\"/><path d=\"M334,112 V76 L342,68 L350,76 V112 Z\"/><path d=\"M366,112 V76 L374,68 L382,76 V112 Z\"/><rect x=\"4\" y=\"86\" width=\"392\" height=\"9\" rx=\"3\"/></g><g stroke=\"#15803d\" stroke-width=\"2.5\"><ellipse cx=\"39\" cy=\"140\" rx=\"15\" ry=\"11\" fill=\"#4ade80\"/><ellipse cx=\"65\" cy=\"140\" rx=\"15\" ry=\"11\" fill=\"#4ade80\"/><circle cx=\"52\" cy=\"135\" r=\"13\" fill=\"#86efac\"/></g><g stroke=\"#15803d\" stroke-width=\"2.5\"><ellipse cx=\"115\" cy=\"140\" rx=\"15\" ry=\"11\" fill=\"#4ade80\"/><ellipse cx=\"141\" cy=\"140\" rx=\"15\" ry=\"11\" fill=\"#4ade80\"/><circle cx=\"128\" cy=\"135\" r=\"13\" fill=\"#86efac\"/></g><g stroke=\"#15803d\" stroke-width=\"2.5\"><ellipse cx=\"191\" cy=\"140\" rx=\"15\" ry=\"11\" fill=\"#4ade80\"/><ellipse cx=\"217\" cy=\"140\" rx=\"15\" ry=\"11\" fill=\"#4ade80\"/><circle cx=\"204\" cy=\"135\" r=\"13\" fill=\"#86efac\"/></g><g stroke=\"#15803d\" stroke-width=\"2.5\"><ellipse cx=\"39\" cy=\"196\" rx=\"15\" ry=\"11\" fill=\"#4ade80\"/><ellipse cx=\"65\" cy=\"196\" rx=\"15\" ry=\"11\" fill=\"#4ade80\"/><circle cx=\"52\" cy=\"191\" r=\"13\" fill=\"#86efac\"/></g><g stroke=\"#15803d\" stroke-width=\"2.5\"><ellipse cx=\"335\" cy=\"196\" rx=\"15\" ry=\"11\" fill=\"#4ade80\"/><ellipse cx=\"361\" cy=\"196\" rx=\"15\" ry=\"11\" fill=\"#4ade80\"/><circle cx=\"348\" cy=\"191\" r=\"13\" fill=\"#86efac\"/></g><g class=\"track\" transform=\"translate(350 132) rotate(-125)\"><path d=\"M0,8 V-12 M0,2 L-9,-8 M0,2 L9,-8\" fill=\"none\" stroke=\"#431407\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><g class=\"track\" transform=\"translate(316 152) rotate(-115)\"><path d=\"M0,8 V-12 M0,2 L-9,-8 M0,2 L9,-8\" fill=\"none\" stroke=\"#431407\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><g class=\"track\" transform=\"translate(278 164) rotate(-105)\"><path d=\"M0,8 V-12 M0,2 L-9,-8 M0,2 L9,-8\" fill=\"none\" stroke=\"#431407\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><g class=\"track\" transform=\"translate(238 178) rotate(-95)\"><path d=\"M0,8 V-12 M0,2 L-9,-8 M0,2 L9,-8\" fill=\"none\" stroke=\"#431407\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><g class=\"track\" transform=\"translate(196 180) rotate(-90)\"><path d=\"M0,8 V-12 M0,2 L-9,-8 M0,2 L9,-8\" fill=\"none\" stroke=\"#431407\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><g class=\"track\" transform=\"translate(152 186) rotate(-95)\"><path d=\"M0,8 V-12 M0,2 L-9,-8 M0,2 L9,-8\" fill=\"none\" stroke=\"#431407\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><g class=\"track\" transform=\"translate(108 180) rotate(-90)\"><path d=\"M0,8 V-12 M0,2 L-9,-8 M0,2 L9,-8\" fill=\"none\" stroke=\"#431407\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><circle cx=\"352\" cy=\"36\" r=\"24\" fill=\"#ea580c\"/><text x=\"352\" y=\"46\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
    "alt": {
-    "vi": "Con gà mái vỗ đôi cánh ngắn bay là là lên cành cây thấp rồi hạ xuống sân.",
-    "en": "A hen flapping short wings to hop up to a low branch and back down with a question mark."
+    "vi": "Vườn rau có hàng rào thấp. Trên đất giữa các cây rau có một hàng dấu chân gà, kèm dấu hỏi.",
+    "en": "A vegetable garden with a low fence. A line of hen tracks runs between the vegetables, with a question mark."
    }
   }
  },
  "prompts": {
-  "p-error": "Nhìn con giun đất. Tí nói giun không có chân nên không đi lại được. Tí sai ở đâu?"
+  "p-error": "Tí nhìn con giun đất và nói: “Giun dài, không có chân, vậy giun là rắn nhỏ.” Con nghĩ sao?"
  },
  "optionPics": {
   "a-cat-winter": [
@@ -579,53 +585,53 @@
    {
     "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"100\" cy=\"80\" rx=\"68\" ry=\"44\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"3\" stroke-dasharray=\"7,5\"/><g transform=\"translate(100,72) scale(1.05)\"><ellipse cx=\"0\" cy=\"12\" rx=\"34\" ry=\"20\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><circle cx=\"-18\" cy=\"2\" r=\"15\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><polygon points=\"-30,-8 -26,-22 -16,-11\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"-8,-11 -4,-22 -16,-10\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M-24,2 Q-20,5 -16,2 M-14,2 Q-10,5 -6,2\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M26,20 Q42,10 34,-4\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/></g></svg>",
     "alt": {
-     "vi": "Chú mèo cuộn tròn có vòng hơi ấm màu cam bao quanh bộ lông.",
-     "en": "A curled cat surrounded by a warm orange glow around its fur."
+     "vi": "Chú mèo nằm cuộn tròn, quanh mình có một vòng nét đứt.",
+     "en": "A curled cat with a dashed ring around its body."
     }
    },
    {
-    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"160\" cy=\"32\" r=\"14\" fill=\"#facc15\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"178.0\" y1=\"32.0\" x2=\"185.0\" y2=\"32.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"172.7\" y1=\"44.7\" x2=\"177.7\" y2=\"49.7\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"50.0\" x2=\"160.0\" y2=\"57.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"147.3\" y1=\"44.7\" x2=\"142.3\" y2=\"49.7\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"32.0\" x2=\"135.0\" y2=\"32.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"147.3\" y1=\"19.3\" x2=\"142.3\" y2=\"14.3\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"14.0\" x2=\"160.0\" y2=\"7.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"172.7\" y1=\"19.3\" x2=\"177.7\" y2=\"14.3\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><g transform=\"translate(92,82) scale(0.95)\"><ellipse cx=\"6\" cy=\"14\" rx=\"26\" ry=\"16\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><circle cx=\"-22\" cy=\"-2\" r=\"15\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><polygon points=\"-34,-12 -30,-25 -20,-15\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"-14,-15 -10,-25 -22,-13\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"-27\" cy=\"-4\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"-17\" cy=\"-4\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M-25,3 Q-22,6 -19,3\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"-10\" y1=\"26\" x2=\"-10\" y2=\"38\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"2\" y1=\"28\" x2=\"2\" y2=\"38\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"28\" x2=\"16\" y2=\"38\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M30,8 Q44,-6 36,-18\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><line x1=\"68\" y1=\"68\" x2=\"54\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",
+    "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"160\" cy=\"32\" r=\"14\" fill=\"#facc15\" stroke=\"#64748b\" stroke-width=\"2\"/><line x1=\"178.0\" y1=\"32.0\" x2=\"185.0\" y2=\"32.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"172.7\" y1=\"44.7\" x2=\"177.7\" y2=\"49.7\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"50.0\" x2=\"160.0\" y2=\"57.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"147.3\" y1=\"44.7\" x2=\"142.3\" y2=\"49.7\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"142.0\" y1=\"32.0\" x2=\"135.0\" y2=\"32.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"147.3\" y1=\"19.3\" x2=\"142.3\" y2=\"14.3\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"14.0\" x2=\"160.0\" y2=\"7.0\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"172.7\" y1=\"19.3\" x2=\"177.7\" y2=\"14.3\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><g transform=\"translate(92,82) scale(0.95)\"><ellipse cx=\"6\" cy=\"14\" rx=\"26\" ry=\"16\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><circle cx=\"-22\" cy=\"-2\" r=\"15\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><polygon points=\"-34,-12 -30,-25 -20,-15\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"-14,-15 -10,-25 -22,-13\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"-27\" cy=\"-4\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"-17\" cy=\"-4\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M-25,3 Q-22,6 -19,3\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><g class=\"legs\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"><path class=\"leg\" d=\"M-12,26 V38\"/><path class=\"leg\" d=\"M-3,26 V38\"/><path class=\"leg\" d=\"M13,26 V38\"/><path class=\"leg\" d=\"M22,26 V38\"/></g><path d=\"M30,8 Q44,-6 36,-18\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g></svg>",
     "alt": {
-     "vi": "Chú mèo đứng dưới nắng gắt lấy chân che nắng.",
-     "en": "A cat under bright hot sun shielding its eyes with a paw."
+     "vi": "Chú mèo đứng bằng bốn chân dưới nắng gắt.",
+     "en": "A cat standing on four legs under bright hot sun."
     }
    }
   ]
  },
  "cards": {
   "three-parts": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(200,116)\"><ellipse cx=\"8\" cy=\"6\" rx=\"46\" ry=\"24\" fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><circle cx=\"-46\" cy=\"-14\" r=\"22\" fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><ellipse cx=\"-62\" cy=\"-6\" rx=\"8\" ry=\"14\" fill=\"#92400e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"-50\" cy=\"-18\" r=\"3\" fill=\"#1e293b\"/><rect x=\"-24\" y=\"24\" width=\"12\" height=\"28\" rx=\"5\" fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect x=\"26\" y=\"24\" width=\"12\" height=\"28\" rx=\"5\" fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M52,0 Q70,-16 62,-26\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"76\" y=\"36\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đầu</text><text class=\"en\" x=\"76\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Head</text></g><line x1=\"104\" y1=\"52\" x2=\"130.2\" y2=\"76.5\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polygon points=\"136,82 127.7,79.2 132.6,73.9\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"258\" y=\"36\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Mình</text><text class=\"en\" x=\"258\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Body</text></g><line x1=\"252\" y1=\"66\" x2=\"229.7\" y2=\"86.9\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polygon points=\"226,94 226.5,85.2 232.9,88.6\" fill=\"#15803d\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chân</text><text class=\"en\" x=\"300\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Legs</text></g><line x1=\"262\" y1=\"184\" x2=\"247.4\" y2=\"167.9\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polygon points=\"242,162 250,165.5 244.7,170.3\" fill=\"#ea580c\"/></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(200,116)\"><rect class=\"leg\" x=\"-38\" y=\"12\" width=\"12\" height=\"38\" rx=\"5\" fill=\"#b45309\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect class=\"leg\" x=\"11\" y=\"14\" width=\"12\" height=\"36\" rx=\"5\" fill=\"#b45309\" stroke=\"#1e293b\" stroke-width=\"2\"/><ellipse cx=\"8\" cy=\"6\" rx=\"46\" ry=\"24\" fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><circle cx=\"-46\" cy=\"-14\" r=\"22\" fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><ellipse cx=\"-62\" cy=\"-6\" rx=\"8\" ry=\"14\" fill=\"#92400e\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"-50\" cy=\"-18\" r=\"3\" fill=\"#1e293b\"/><rect class=\"leg\" x=\"-24\" y=\"24\" width=\"12\" height=\"28\" rx=\"5\" fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"2\"/><rect class=\"leg\" x=\"26\" y=\"24\" width=\"12\" height=\"28\" rx=\"5\" fill=\"#d97706\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M52,0 Q70,-16 62,-26\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"76\" y=\"35\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đầu</text><text class=\"en\" x=\"76\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Head</text></g><line x1=\"104\" y1=\"52\" x2=\"130.2\" y2=\"76.5\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polygon points=\"136,82 127.7,79.2 132.6,73.9\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"258\" y=\"35\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Mình</text><text class=\"en\" x=\"258\" y=\"60\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Body</text></g><line x1=\"252\" y1=\"66\" x2=\"229.7\" y2=\"86.9\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polygon points=\"226,94 226.5,85.2 232.9,88.6\" fill=\"#15803d\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"181\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chân</text><text class=\"en\" x=\"300\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Legs</text></g><line x1=\"262\" y1=\"184\" x2=\"247.4\" y2=\"167.9\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polygon points=\"242,162 250,165.5 244.7,170.3\" fill=\"#ea580c\"/></svg>",
    "alt": {
-    "vi": "Chú chó thân thiện với ba nhãn mũi tên chỉ Đầu, Mình và Chân di chuyển.",
-    "en": "A friendly dog with three arrow labels pointing to Head, Body, and Legs for moving."
+    "vi": "Chú chó bốn chân có ba nhãn mũi tên chỉ Đầu, Mình và Chân.",
+    "en": "A four-legged dog with three arrow labels pointing to Head, Body and Legs."
    }
   },
   "fur-job": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M24,44 Q64,34 104,44 M296,44 Q336,34 376,44\" fill=\"none\" stroke=\"#60a5fa\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"200\" cy=\"96\" rx=\"76\" ry=\"50\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"7,5\"/><g transform=\"translate(200,86) scale(1.15)\"><ellipse cx=\"0\" cy=\"12\" rx=\"34\" ry=\"20\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><circle cx=\"-18\" cy=\"2\" r=\"15\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><polygon points=\"-30,-8 -26,-22 -16,-11\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"-8,-11 -4,-22 -16,-10\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M-24,2 Q-20,5 -16,2 M-14,2 Q-10,5 -6,2\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M26,20 Q42,10 34,-4\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lông mao giữ ấm</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Fur keeps warm</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M24,44 Q64,34 104,44 M296,44 Q336,34 376,44\" fill=\"none\" stroke=\"#60a5fa\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"200\" cy=\"96\" rx=\"76\" ry=\"50\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"7,5\"/><g transform=\"translate(200,86) scale(1.15)\"><ellipse cx=\"0\" cy=\"12\" rx=\"34\" ry=\"20\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><circle cx=\"-18\" cy=\"2\" r=\"15\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><polygon points=\"-30,-8 -26,-22 -16,-11\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"-8,-11 -4,-22 -16,-10\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M-24,2 Q-20,5 -16,2 M-14,2 Q-10,5 -6,2\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M26,20 Q42,10 34,-4\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4\" stroke-linecap=\"round\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"181\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lông mao giữ ấm</text><text class=\"en\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Fur keeps warm</text></g></svg>",
    "alt": {
-    "vi": "Chú mèo lông dày giữa gió lạnh có vòng nhiệt ấm quanh thân, ghi Lông mao giữ ấm.",
-    "en": "A furry cat in cold wind with a warm orange ring around its body, labeled Fur keeps warm."
+    "vi": "Chú mèo cuộn tròn giữa gió lạnh, quanh mình có vòng nét đứt, ghi Lông mao giữ ấm.",
+    "en": "A curled cat in cold wind with a dashed ring around its body, labelled Fur keeps warm."
    }
   },
   "feather-job": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"132\" rx=\"14\" fill=\"#ffffff\"/><g transform=\"translate(200,82)\"><path d=\"M-90,-18 Q-40,-42 0,-6 Q40,-42 90,-18 Q45,8 0,14 Q-45,8 -90,-18 Z\" fill=\"#38bdf8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><ellipse cx=\"0\" cy=\"4\" rx=\"22\" ry=\"14\" fill=\"#0284c7\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"24\" cy=\"-2\" r=\"10\" fill=\"#0284c7\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"34,-2 45,2 34,6\" fill=\"#facc15\"/><circle cx=\"27\" cy=\"-4\" r=\"2\" fill=\"#fff\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lông vũ: giữ ấm, giúp bay</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Feathers: warmth &amp; flight</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"16\" width=\"368\" height=\"132\" rx=\"14\" fill=\"#ffffff\"/><g transform=\"translate(200,82)\"><path d=\"M-90,-18 Q-40,-42 0,-6 Q40,-42 90,-18 Q45,8 0,14 Q-45,8 -90,-18 Z\" fill=\"#38bdf8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><ellipse cx=\"0\" cy=\"4\" rx=\"22\" ry=\"14\" fill=\"#0284c7\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"24\" cy=\"-2\" r=\"10\" fill=\"#0284c7\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"34,-2 45,2 34,6\" fill=\"#facc15\"/><circle cx=\"27\" cy=\"-4\" r=\"2\" fill=\"#fff\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"181\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Lông vũ: giữ ấm, giúp bay</text><text class=\"en\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Feathers: warmth &amp; flight</text></g></svg>",
    "alt": {
-    "vi": "Chú chim sải đôi cánh phủ lông vũ bay cao trên trời xanh.",
-    "en": "A bird spreading feathered wings flying in the blue sky, labeled Feathers keep warm and help fly."
+    "vi": "Chú chim sải đôi cánh phủ lông vũ, ghi Lông vũ: giữ ấm, giúp bay.",
+    "en": "A bird spreading its feathered wings, labelled Feathers: warmth & flight."
    }
   },
   "snake-scales": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M120,136 C162,76 212,158 264,98 C294,64 316,96 336,96\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"26\" stroke-linecap=\"round\"/><path d=\"M138,118 Q146,108 154,118 M152,110 Q160,100 168,110 M168,114 Q176,104 184,114 M186,124 Q194,114 202,124 M206,130 Q214,120 222,130 M228,124 Q236,114 244,124 M248,110 Q256,100 264,110 M268,94 Q276,84 284,94 M288,88 Q296,78 304,88\" fill=\"none\" stroke=\"#14532d\" stroke-width=\"2.2\"/><ellipse cx=\"342\" cy=\"96\" rx=\"20\" ry=\"13\" fill=\"#15803d\"/><circle cx=\"348\" cy=\"91\" r=\"3\" fill=\"#fef08a\"/><circle cx=\"348\" cy=\"91\" r=\"1.5\" fill=\"#1e293b\"/><path d=\"M362,96 L378,96 M378,96 L386,90 M378,96 L386,102\" stroke=\"#dc2626\" stroke-width=\"2.2\" fill=\"none\"/><line x1=\"162\" y1=\"106\" x2=\"98\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"66\" cy=\"64\" r=\"36\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.5\"/><path d=\"M38,52 Q48,66 58,52 Q68,66 78,52 Q88,66 96,52 M36,68 Q46,82 56,68 Q66,82 76,68 Q86,82 96,68 M44,82 Q54,94 64,82 Q74,94 84,82\" fill=\"#4ade80\" stroke=\"#14532d\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Rắn: da khô có vảy xếp lớp</text><text class=\"en\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"15\" fill=\"#1e293b\">Snake: dry overlapping scales</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M120,136 C162,76 212,158 264,98 C294,64 316,96 336,96\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"26\" stroke-linecap=\"round\"/><path d=\"M138,118 Q146,108 154,118 M152,110 Q160,100 168,110 M168,114 Q176,104 184,114 M186,124 Q194,114 202,124 M206,130 Q214,120 222,130 M228,124 Q236,114 244,124 M248,110 Q256,100 264,110 M268,94 Q276,84 284,94 M288,88 Q296,78 304,88\" fill=\"none\" stroke=\"#14532d\" stroke-width=\"2.2\"/><ellipse cx=\"342\" cy=\"96\" rx=\"20\" ry=\"13\" fill=\"#15803d\"/><circle cx=\"348\" cy=\"91\" r=\"3\" fill=\"#fef08a\"/><circle cx=\"348\" cy=\"91\" r=\"1.5\" fill=\"#1e293b\"/><path d=\"M362,96 L378,96 M378,96 L386,90 M378,96 L386,102\" stroke=\"#dc2626\" stroke-width=\"2.2\" fill=\"none\"/><line x1=\"162\" y1=\"106\" x2=\"98\" y2=\"74\" stroke=\"#475569\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"66\" cy=\"64\" r=\"36\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.5\"/><path d=\"M38,52 Q48,66 58,52 Q68,66 78,52 Q88,66 96,52 M36,68 Q46,82 56,68 Q66,82 76,68 Q86,82 96,68 M44,82 Q54,94 64,82 Q74,94 84,82\" fill=\"#4ade80\" stroke=\"#14532d\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"181\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Rắn: da khô có vảy xếp lớp</text><text class=\"en\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Snake: dry overlapping scales</text></g></svg>",
    "alt": {
-    "vi": "Con rắn hiền kèm vòng tròn phóng to lớp vảy khô xếp chồng đều, ghi Vảy khô xếp lớp.",
-    "en": "A gentle snake with a zoomed circle showing neat overlapping dry scales, labeled Overlapping dry scales."
+    "vi": "Con rắn kèm vòng tròn phóng to lớp vảy, ghi Rắn: da khô có vảy xếp lớp.",
+    "en": "A snake with a zoomed circle showing its scales, labelled Snake: dry overlapping scales."
    }
   },
   "frog-skin": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"200\" cy=\"118\" rx=\"52\" ry=\"34\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2.5\"/><circle cx=\"172\" cy=\"82\" r=\"12\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"172\" cy=\"82\" r=\"5\" fill=\"#1e293b\"/><circle cx=\"228\" cy=\"82\" r=\"12\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"228\" cy=\"82\" r=\"5\" fill=\"#1e293b\"/><path d=\"M188,108 Q193,118 188,122 Q183,118 188,108 Z\" fill=\"#38bdf8\"/><path d=\"M214,114 Q219,124 214,128 Q209,124 214,114 Z\" fill=\"#38bdf8\"/><path d=\"M200,124 Q205,134 200,138 Q195,134 200,124 Z\" fill=\"#38bdf8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ếch: da trần ẩm ướt</text><text class=\"en\" x=\"200\" y=\"204\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Frog: moist bare skin</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(0 -16)\"><g class=\"leg\" stroke=\"#15803d\" stroke-width=\"2.5\" fill=\"#22c55e\"><ellipse cx=\"140\" cy=\"150\" rx=\"20\" ry=\"6\"/><ellipse cx=\"148\" cy=\"132\" rx=\"22\" ry=\"15\"/></g><g class=\"leg\" stroke=\"#15803d\" stroke-width=\"2.5\" fill=\"#22c55e\"><ellipse cx=\"260\" cy=\"150\" rx=\"20\" ry=\"6\"/><ellipse cx=\"252\" cy=\"132\" rx=\"22\" ry=\"15\"/></g><ellipse cx=\"200\" cy=\"118\" rx=\"52\" ry=\"34\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2.5\"/><circle cx=\"172\" cy=\"82\" r=\"12\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"172\" cy=\"82\" r=\"5\" fill=\"#1e293b\"/><circle cx=\"228\" cy=\"82\" r=\"12\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"228\" cy=\"82\" r=\"5\" fill=\"#1e293b\"/><path d=\"M188,108 Q193,118 188,122 Q183,118 188,108 Z\" fill=\"#38bdf8\"/><path d=\"M214,114 Q219,124 214,128 Q209,124 214,114 Z\" fill=\"#38bdf8\"/><path d=\"M200,124 Q205,134 200,138 Q195,134 200,124 Z\" fill=\"#38bdf8\"/><g class=\"leg\" stroke=\"#15803d\" stroke-width=\"2.5\" fill=\"#4ade80\"><path d=\"M174,130 L170,150 L182,150 L186,132 Z\" stroke-linejoin=\"round\"/><ellipse cx=\"175\" cy=\"153\" rx=\"11\" ry=\"4.5\"/></g><g class=\"leg\" stroke=\"#15803d\" stroke-width=\"2.5\" fill=\"#4ade80\"><path d=\"M226,130 L230,150 L218,150 L214,132 Z\" stroke-linejoin=\"round\"/><ellipse cx=\"225\" cy=\"153\" rx=\"11\" ry=\"4.5\"/></g></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"181\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Ếch: da trần ẩm ướt</text><text class=\"en\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Frog: moist bare skin</text></g></svg>",
    "alt": {
-    "vi": "Con ếch xanh bên bờ ao với những giọt nước trên lưng, ghi Da trần luôn cần ẩm.",
-    "en": "A green frog by a pond with water droplets on its back, labeled Bare skin must stay moist."
+    "vi": "Con ếch xanh bốn chân, trên mình có giọt nước, ghi Ếch: da trần ẩm ướt.",
+    "en": "A green four-legged frog with water drops on its body, labelled Frog: moist bare skin."
    }
   }
  },
@@ -634,32 +640,32 @@
   "type": "open",
   "kind": "connect",
   "prompt": {
-   "vi": "Cây xanh và con mèo đều là sinh vật sống. Con nêu hai điểm khác nhau rõ nhất giữa chúng.",
-   "en": "A green plant and a cat are both living things. Name two clear differences between them."
+   "vi": "Con tưởng tượng một con vật sống ở nơi rất lạnh và phải bơi để tìm thức ăn. Con cho nó lớp bao phủ và bộ phận di chuyển nào? Vì sao?",
+   "en": "Imagine an animal that lives in a very cold place and must swim to find food. Which covering and which moving parts would you give it? Why?"
   },
   "points": [
    {
-    "vi": "Cây đứng yên một chỗ, còn mèo đi lại được nhờ có chân.",
-    "en": "Plants stay in one place, while cats walk using legs."
+    "vi": "Lớp bao phủ giữ ấm, như lông mao hoặc lông vũ dày.",
+    "en": "A covering that keeps it warm, such as thick fur or feathers."
    },
    {
-    "vi": "Cây tự làm thức ăn bằng lá, còn mèo phải đi tìm thức ăn.",
-    "en": "Plants make food in leaves, while cats must find food."
+    "vi": "Bộ phận giúp bơi, như vây hoặc chân có màng.",
+    "en": "Parts for swimming, such as fins or webbed feet."
    }
   ],
   "model": {
-   "vi": "Cây đứng yên một chỗ và tự làm thức ăn nhờ lá dưới ánh nắng. Con mèo đi lại được bằng chân để tìm thức ăn.",
-   "en": "A plant stays in one spot and makes food with its leaves. A cat walks with legs to find food."
+   "vi": "Con cho nó bộ lông dày để giữ ấm và bốn chân có màng để quạt nước khi bơi.",
+   "en": "I give it thick fur to keep warm and four webbed feet to push the water."
   },
   "explain": {
-   "vi": "Cách di chuyển và cách lấy thức ăn là điểm khác biệt lớn nhất giữa thực vật và động vật.",
-   "en": "How they move and get food are the biggest differences between plants and animals."
+   "vi": "Lớp bao phủ và bộ phận di chuyển phù hợp giúp con vật sống được ở nơi của nó.",
+   "en": "The right covering and moving parts help an animal live in its place."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"16\" y=\"20\" width=\"152\" height=\"180\" rx=\"12\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2\"/><circle cx=\"54\" cy=\"48\" r=\"13\" fill=\"#facc15\" stroke=\"#d97706\" stroke-width=\"2\"/><g transform=\"translate(92,126) scale(1.15)\"><polygon points=\"-22,6 22,6 16,34 -16,34\" fill=\"#ea580c\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"0\" y1=\"6\" x2=\"0\" y2=\"-28\" stroke=\"#15803d\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"-14\" cy=\"-14\" rx=\"13\" ry=\"7\" transform=\"rotate(-25 -14 -14)\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"14\" cy=\"-18\" rx=\"13\" ry=\"7\" transform=\"rotate(25 14 -18)\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><ellipse cx=\"0\" cy=\"-32\" rx=\"10\" ry=\"7\" fill=\"#22c55e\" stroke=\"#1e293b\" stroke-width=\"1.8\"/></g><rect x=\"232\" y=\"20\" width=\"152\" height=\"180\" rx=\"12\" fill=\"#fff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g transform=\"translate(294,102) scale(0.95)\"><ellipse cx=\"6\" cy=\"14\" rx=\"26\" ry=\"16\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><circle cx=\"-22\" cy=\"-2\" r=\"15\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><polygon points=\"-34,-12 -30,-25 -20,-15\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2\"/><polygon points=\"-14,-15 -10,-25 -22,-13\" fill=\"#fbbf24\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"-27\" cy=\"-4\" r=\"2.2\" fill=\"#1e293b\"/><circle cx=\"-17\" cy=\"-4\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M-25,3 Q-22,6 -19,3\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"1.8\"/><line x1=\"-10\" y1=\"26\" x2=\"-10\" y2=\"38\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"2\" y1=\"28\" x2=\"2\" y2=\"38\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"28\" x2=\"16\" y2=\"38\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M30,8 Q44,-6 36,-18\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/></g><path d=\"M332,158 L370,158 L364,174 L338,174 Z\" fill=\"#2563eb\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"110\" r=\"22\" fill=\"#ea580c\"/><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#e0f2fe\"/><path d=\"M0,130 L46,72 L78,104 L120,56 L176,130 Z\" fill=\"#ffffff\" stroke=\"#93c5fd\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M0,128 H400 V204 Q400,220 384,220 H16 Q0,220 0,204 Z\" fill=\"#38bdf8\"/><path d=\"M0,128 q25,-8 50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"3\"/><path d=\"M206,150 L222,112 L352,106 L376,150 Z\" fill=\"#ffffff\" stroke=\"#93c5fd\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M206,150 L376,150 L350,184 L240,180 Z\" fill=\"#bae6fd\" stroke=\"#93c5fd\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M40,176 q14,-7 28,0 t28,0 M116,200 q14,-7 28,0 t28,0\" fill=\"none\" stroke=\"#e0f2fe\" stroke-width=\"3\" stroke-linecap=\"round\"/><g stroke=\"#60a5fa\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M26,30 H42 M30,23 L38,37 M38,23 L30,37\"/><path d=\"M142,26 H158 M146,19 L154,33 M154,19 L146,33\"/><path d=\"M208,60 H224 M212,53 L220,67 M220,53 L212,67\"/><path d=\"M354,34 H370 M358,27 L366,41 M366,27 L358,41\"/><path d=\"M364,84 H380 M368,77 L376,91 M376,77 L368,91\"/></g><circle cx=\"287\" cy=\"70\" r=\"24\" fill=\"#ea580c\"/><text x=\"287\" y=\"80\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ffffff\">?</text></svg>",
    "alt": {
-    "vi": "Bên trái cây xanh cắm rễ dưới nắng, bên phải chú mèo bước đi tìm bát thức ăn.",
-    "en": "Left shows a rooted green plant in sunlight; right shows a cat walking to a food bowl, with a question mark between."
+    "vi": "Núi băng, tảng băng trôi trên mặt nước lạnh, tuyết rơi và một dấu hỏi trên tảng băng.",
+    "en": "An icy mountain, an ice floe on cold water, falling snow and a question mark above the floe."
    }
   }
  }
@@ -710,15 +716,6 @@
   "alt": {
    "vi": "Một con mèo vàng trắng lông xù nằm cuộn tròn trong chiếc ổ đan bằng tre vào buổi sáng lạnh.",
    "en": "A fluffy yellow-and-white cat curled up tightly inside a woven bamboo basket on a chilly morning."
-  }
- },
- {
-  "q": "a-hen",
-  "img": "hen-low-branch",
-  "h": 225,
-  "alt": {
-   "vi": "Một con gà mái lông nâu đang vỗ cánh bay lên đậu trên cành cây thấp trong sân nhà.",
-   "en": "A brown hen flapping its wings as it flutters onto a low tree branch in a sunny yard."
   }
  },
  {

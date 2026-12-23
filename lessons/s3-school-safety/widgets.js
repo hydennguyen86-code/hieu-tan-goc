@@ -19,7 +19,7 @@
         { id: 'walk', safe: true, text: q('Đi từng bậc, bám tay vịn', 'Walk one step at a time, hold rail'),
           reason: q('An toàn! Đi chậm bên phải và vịn tay giúp con không trượt ngã.', 'Safe! Walking slowly and holding the rail prevents falls.') },
         { id: 'slide', safe: false, text: q('Trượt trên lan can cho nhanh', 'Slide down the railing fast'),
-          reason: q('Nguy hiểm! Trượt lan can rất dễ mất thăng bằng và ngã từ trên cao.', 'Unsafe! Sliding on railings easily causes a bad fall.') },
+          reason: q('Nguy hiểm! Lan can trơn và hẹp, trượt lên đó rất dễ lộn nhào xuống bậc đá.', 'Unsafe! Narrow, slick rails make it easy to tumble onto the steps.') },
         { id: 'push', safe: false, text: q('Chạy đuổi và chen lấn bạn', 'Run and push classmates'),
           reason: q('Nguy hiểm! Chen lấn trên cầu thang dễ làm cả nhóm ngã dây chuyền.', 'Unsafe! Pushing on stairs can cause a chain-reaction fall.') }
       ]
@@ -55,9 +55,9 @@
         { id: 'tidy-bin', safe: true, text: q('Bỏ rác đúng thùng, ngồi xa cửa sổ', 'Use trash bin, stay back from window'),
           reason: q('Sạch và an toàn! Lớp gọn gàng và không leo trèo cửa sổ tầng cao.', 'Clean and safe! A tidy room and staying off windowsills keep everyone safe.') },
         { id: 'lean-window', safe: false, text: q('Chồm người ra ngoài cửa sổ tầng 2', 'Lean out of the second-floor window'),
-          reason: q('Rất nguy hiểm! Chồm ra cửa sổ tầng cao dễ bị rơi xuống sân.', 'Very unsafe! Leaning out of upper windows risks a serious fall.') },
+          reason: q('Rất nguy hiểm! Con lùi lại, đứng xa cửa sổ nhé.', 'Very unsafe! Step back and stay away from the window.') },
         { id: 'fix-broken', safe: false, text: q('Tự sửa chốt cửa sổ bị gãy', 'Try to fix a broken window latch yourself'),
-          reason: q('Nguy hiểm! Thấy đồ hỏng con cần báo thầy cô, không tự sửa kẻo kẹt tay.', 'Unsafe! Report broken fixtures to teachers instead of fixing them yourself.') }
+          reason: q('Nguy hiểm! Thấy đồ hỏng, con báo thầy cô, không tự sửa.', 'Unsafe! Report broken fixtures to teachers instead of fixing them yourself.') }
       ]
     }
   ];
