@@ -5,11 +5,19 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, onCircle = KL.svg.onCircle;
+  var KL = root.KL, onCircle = KL.svg.onCircle;
   var M = KL.widgets['b7-responses/stimulus-box'].model, D = M.draw;
   var INK = '#1e293b', MUTED = '#64748b', TEAL = '#0f766e', GREEN = '#15803d', RED = '#dc2626', ORANGE = '#c2410c', BLUE = '#2563eb', PURPLE = '#7c3aed',
     AMBER = '#b45309', SKIN = '#fcd9b6', SKINLINE = '#b45309';
 
+  /** bilingual label: like KL.svg.t, but the English line is never smaller than 18 and sits at least 1.2 x its size below */
+  function T(x, y, vi, en, opts) {
+    var o = opts || {}, size = o.size || 18, enSize = Math.max(18, Math.round(size * 0.8));
+    var a = ' x="' + x + '" text-anchor="' + (o.anchor || 'middle') + '"' + (o.fill ? ' fill="' + o.fill + '"' : '') + (o.weight ? ' font-weight="' + o.weight + '"' : '');
+    if (vi === en) return '<g class="bi-svg"><text' + a + ' y="' + y + '" font-size="' + size + '">' + vi + '</text></g>';
+    return '<g class="bi-svg"><text class="vi"' + a + ' y="' + y + '" font-size="' + size + '">' + vi + '</text>' +
+      '<text class="en"' + a + ' y="' + (y + Math.max(22, Math.ceil(size * 1.15))) + '" font-size="' + enSize + '">' + en + '</text></g>';
+  }
   function pic(inner, h) {
     h = h || 220;
     return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
@@ -171,7 +179,7 @@
     crop(D.scene({ light: 'top', water: 'even', support: 'none' }, 5, { noBg: true, noLight: true, noTendril: true }), 80, 40, 240, 256, 12, 44, 180, 192) +
     crop(D.scene({ light: 'top', water: 'right', support: 'none' }, 5, { noBg: true, noLight: true, noTendril: true }), 80, 40, 240, 256, 208, 44, 180, 192) +
     '<line x1="200" y1="10" x2="200" y2="236" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
-    lab(102, 258, 'rễ mọc thẳng xuống', 'roots go straight down', TEAL, 18) + lab(298, 258, 'rễ mọc về phía nước', 'roots grow to the water', BLUE, 18), 290);
+    lab(102, 258, 'rễ mọc thẳng xuống', 'straight down', TEAL, 18) + lab(298, 258, 'rễ mọc về phía nước', 'toward the water', BLUE, 18), 290);
 
   /* Added 11/12/2026 (Tự soạn theo picWater của bài; words and pictures our own) */
   var picTwoJars = (function () {
@@ -185,9 +193,9 @@
 
   var picTendril = pic(
     lab(100, 24, 'Chưa chạm cọc', 'Not touching yet', INK, 18) + lab(300, 24, 'Chạm cọc', 'Touching the stake', INK, 18) +
-    tendrilPanel(6, 44, false) + tendrilPanel(206, 44, true) +
-    '<line x1="200" y1="10" x2="200" y2="226" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
-    lab(100, 200, 'tua cuốn', 'tendril', GREEN, 18) + lab(296, 200, 'quấn cọc', 'coils round', GREEN, 18), 236);
+    tendrilPanel(6, 56, false) + tendrilPanel(206, 56, true) +
+    '<line x1="200" y1="10" x2="200" y2="238" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
+    lab(94, 212, 'tua cuốn', 'tendril', GREEN, 18) + lab(290, 212, 'quấn cọc', 'coils', GREEN, 18), 248);
 
   var picMimosa = pic(
     lab(100, 24, 'Trước khi chạm', 'Before the touch', INK, 18) + lab(300, 24, 'Sau khi chạm', 'After the touch', INK, 18) +
@@ -216,8 +224,8 @@
 
   /* ---------------- why: check figure: roots bent to the left, water not shown ---------------- */
   var picRootsLeft = (function () {
-    var p = D.plant({ x: 200, y: 92, len: 70, angle: 0, rootLen: 90, rootAngle: -32, leafScale: 0.7 });
-    return pic(D.pot(200, 92, 120, 110) + p.roots + D.potRim(200, 92, 120) + p.stem, 216);
+    var p = D.plant({ x: 200, y: 102, len: 70, angle: 0, rootLen: 90, rootAngle: -32, leafScale: 0.7 });
+    return pic(D.pot(200, 102, 120, 110) + p.roots + D.potRim(200, 102, 120) + p.stem, 226);
   })();
 
   /* ---------------- why: chain 2 (animals respond fast) ---------------- */
@@ -229,7 +237,7 @@
   var picChicks = pic(
     '<path d="M16,182 L384,182" stroke="#a8a29e" stroke-width="3"/>' + hen(96, 134) +
     '<path d="M172,82 q8,10 0,20 M184,74 q14,18 0,36" fill="none" stroke="' + ORANGE + '" stroke-width="3" stroke-linecap="round"/>' +
-    lab(232, 66, 'cục cục', 'cluck cluck', ORANGE, 18) +
+    lab(262, 54, 'cục cục', 'cluck cluck', ORANGE, 18) +
     chickLeft(236, 150, 0.7) + chickLeft(292, 144, 0.7) + chickLeft(348, 152, 0.7) +
     D.arrow(258, 108, 214, 108, MUTED, 3.5) + D.arrow(318, 104, 274, 104, MUTED, 3.5) + D.arrow(378, 112, 334, 112, MUTED, 3.5) +
     lab(200, 212, 'Mẹ gọi, đàn con chạy lại', 'Mum calls, the chicks run over', INK, 18), 242);
@@ -245,7 +253,7 @@
       lab(42, 190, 'Người', 'Human', RED, 18) +
       hand(124, 184, 0.5, false) + mug(156, 184, 0.45) +
       D.arrow(184, 184, 222, 184, MUTED, 4) + lab(200, 216, 'chớp mắt', 'a blink', RED, 18) +
-      hand(278, 184, 0.5, false) + mug(372, 184, 0.45) + D.arrow(318, 212, 282, 212, RED, 3), 240);
+      hand(278, 184, 0.5, false) + mug(372, 184, 0.45) + D.arrow(318, 212, 282, 212, RED, 3), 246);
   })();
 
   var picRole = pic(
@@ -259,12 +267,12 @@
   var picSwallow = pic(
     '<rect x="8" y="8" width="192" height="196" rx="12" fill="#e2e8f0"/><rect x="200" y="8" width="192" height="196" rx="12" fill="#fef9c3"/>' +
     bareTree(56, 196) + snowflake(96, 70, 9) + snowflake(28, 150, 8) + snowflake(122, 192, 7) + D.sun(338, 112, 18) +
-    lab(104, 34, 'cuối thu, lạnh dần', 'late autumn, colder', BLUE, 18) + lab(296, 34, 'phương nam ấm', 'the warm south', AMBER, 18) +
+    lab(104, 34, 'cuối thu lạnh', 'cold late autumn', BLUE, 18) + lab(296, 34, 'phương nam ấm', 'the warm south', AMBER, 18) +
     swallow(150, 116, 0.9) + swallow(206, 140, 0.9) + swallow(178, 172, 0.9) +
     '<path d="M70,118 Q200,90 300,138" fill="none" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="7 6"/>' + D.arrow(286, 130, 304, 140, MUTED, 3), 212);
 
   var picChickPeck = pic(at(20, 6, 0.9, D.ICON['chick-peck']()), 192);
-  var picDog = pic(at(20, 6, 0.9, D.ICON['dog-sit']()), 192);
+  var picDog = pic(D.ICON['dog-sit'](), 200);
 
   /* ---------------- why: chain 4 (using it) ---------------- */
   var picTrellis = (function () {
@@ -283,17 +291,17 @@
   })();
 
   var picLampScare = (function () {
-    var s = '<rect x="8" y="8" width="188" height="226" rx="12" fill="#1e293b"/>' +
+    var s = '<rect x="8" y="8" width="188" height="176" rx="12" fill="#1e293b"/>' +
       '<path d="M102,8 L102,52" stroke="#94a3b8" stroke-width="3"/><circle cx="102" cy="72" r="34" fill="#fde68a" opacity="0.25"/><circle cx="102" cy="72" r="18" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>' +
       '<ellipse cx="102" cy="164" rx="62" ry="14" fill="#60a5fa" stroke="#bfdbfe" stroke-width="2"/>' +
       moth(34, 46) + moth(170, 40) + moth(40, 128) + moth(168, 120) +
       D.arrow(46, 52, 74, 64, '#fde68a', 3) + D.arrow(158, 46, 130, 60, '#fde68a', 3) + D.arrow(52, 122, 78, 96, '#fde68a', 3) + D.arrow(156, 114, 128, 92, '#fde68a', 3) +
-      lab(102, 204, 'đèn bẫy côn trùng', 'insect light trap', '#fde68a', 18);
-    s += '<rect x="204" y="8" width="188" height="226" rx="12" fill="#ecfccb"/><rect x="204" y="150" width="188" height="84" fill="#bbf7d0"/>';
+      lab(102, 206, 'đèn bẫy côn trùng', 'insect light trap', AMBER, 18);
+    s += '<rect x="204" y="8" width="188" height="176" rx="12" fill="#ecfccb"/><rect x="204" y="150" width="188" height="34" rx="8" fill="#bbf7d0"/>';
     for (var x = 216; x < 390; x += 22) s += '<path d="M' + x + ',176 l-5,-14 M' + x + ',176 l0,-16 M' + x + ',176 l5,-14" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>';
     s += scarecrow(298, 176) + bird(236, 52) + bird(362, 40) + D.arrow(236, 60, 214, 76, MUTED, 2.5) + D.arrow(366, 50, 386, 66, MUTED, 2.5) +
-      lab(298, 204, 'bù nhìn đuổi chim', 'scarecrow', INK, 18);
-    return pic(s, 242);
+      lab(298, 206, 'bù nhìn đuổi chim', 'scarecrow', INK, 18);
+    return pic(s, 240);
   })();
 
   var picFish = pic(at(20, 6, 0.9, D.ICON['fish-clap']()), 192);
@@ -313,14 +321,14 @@
   var stWater = { light: 'top', water: 'right', support: 'none' }, stStake = { light: 'top', water: 'even', support: 'right' };
   var picTropisms = pic(
     sceneCrop(stLight, 5, 6, 10, 126, { noTendril: true }) + sceneCrop(stWater, 5, 137, 10, 126, { noLight: true, noTendril: true }) + sceneCrop(stStake, 4, 268, 10, 126, { noLight: true }) +
-    lab(69, 146, 'hướng sáng', 'to light', AMBER, 18) + lab(200, 146, 'hướng nước', 'to water', BLUE, 18) + lab(331, 146, 'hướng tiếp xúc', 'to touch', GREEN, 18), 176);
+    lab(69, 146, 'hướng sáng', 'to light', AMBER, 18) + lab(200, 146, 'hướng nước', 'to water', BLUE, 18) + lab(323, 146, 'hướng tiếp xúc', 'to touch', GREEN, 18), 176);
 
   var mapPic = (function () {
     var s = '<svg viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="700" rx="16" fill="#f8fafc"/>' +
       '<g stroke="#94a3b8" stroke-width="4"><path d="M200,214 L200,236 M200,348 L200,366 M200,496 L200,516"/></g>';
     s += box(8, 8, 384, 206, GREEN) + lab(200, 34, 'Thực vật: chậm, giờ đến ngày', 'Plants: slow, hours to days', GREEN, 18) +
       sceneCrop(stLight, 5, 14, 60, 118, { noTendril: true }) + sceneCrop(stWater, 5, 141, 60, 118, { noLight: true, noTendril: true }) + sceneCrop(stStake, 4, 268, 60, 118, { noLight: true }) +
-      lab(73, 186, 'hướng sáng', 'to light', AMBER, 18) + lab(200, 186, 'hướng nước', 'to water', BLUE, 18) + lab(327, 186, 'hướng tiếp xúc', 'to touch', GREEN, 18);
+      lab(73, 186, 'hướng sáng', 'to light', AMBER, 18) + lab(193, 186, 'hướng nước', 'to water', BLUE, 18) + lab(314, 186, 'hướng tiếp xúc', 'to touch', GREEN, 18);
     s += '<rect x="60" y="236" width="280" height="112" rx="18" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="4"/>' +
       T(200, 268, 'CẢM ỨNG', 'RESPONSE', { size: 24, weight: 800, fill: '#134e4a' }) +
       lab(200, 318, 'phản ứng với kích thích', 'reacting to a stimulus', TEAL, 18);
@@ -329,17 +337,28 @@
       '<path d="M210,486 L386,486" stroke="#a8a29e" stroke-width="2"/>' + at(250, 454, 0.5, hen(0, 0)) + chickLeft(316, 464, 0.42) + chickLeft(360, 464, 0.42);
     s += box(8, 516, 384, 176, PURPLE) + lab(200, 542, 'TẬP TÍNH', 'BEHAVIOUR', PURPLE, 18) +
       at(14, 566, 0.42, D.ICON['chick-peck']()) + at(218, 566, 0.42, D.ICON['dog-sit'](true)) +
-      '<line x1="200" y1="562" x2="200" y2="686" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>' +
-      lab(100, 666, 'bẩm sinh', 'innate', PURPLE, 18) + lab(300, 666, 'học được', 'learned', PURPLE, 18);
+      '<line x1="200" y1="574" x2="200" y2="686" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>' +
+      lab(100, 662, 'bẩm sinh', 'innate', PURPLE, 18) + lab(300, 662, 'học được', 'learned', PURPLE, 18);
     return s + '</svg>';
   })();
+
+  /* ---------------- practice: a seedling in the shade of a big tree; no answer in the picture ---------------- */
+  var picShade = pic(
+    '<path d="M14,198 L386,198" stroke="#a8a29e" stroke-width="3"/><path d="M14,200 L238,200" stroke="#64748b" stroke-width="8" opacity="0.45"/>' +
+    '<path d="M58,198 C66,160 66,130 62,96 L88,96 C84,130 84,160 94,198 Z" fill="#92400e" stroke="#78350f" stroke-width="2.5"/>' +
+    '<path d="M22,88 C6,60 34,28 66,32 C84,8 134,6 152,26 C186,16 232,44 224,76 C232,104 196,122 168,112 C146,128 104,126 88,112 C62,124 28,114 22,88 Z" fill="#bbf7d0" stroke="' + GREEN + '" stroke-width="3"/>' +
+    '<path d="M130,198 L130,170" stroke="#4d7c0f" stroke-width="4" stroke-linecap="round"/>' + D.leaf(130, 170, -46, 0.5) + D.leaf(130, 170, 46, 0.5) +
+    T(130, 146, '?', '?', { size: 26, weight: 800, fill: ORANGE }) +
+    D.sun(356, 36, 14) + D.rays([[336, 66, 262, 186], [356, 70, 306, 186]]) +
+    T(122, 62, 'Tán cây to', 'Big tree', { size: 21, weight: 700, fill: '#14532d' }) + T(200, 150, 'Cây non', 'Seedling', { size: 21, weight: 700, fill: INK }) +
+    T(283, 34, 'Nắng', 'Sunlight', { size: 21, weight: 700, fill: AMBER }), 220);
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(s) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s); }
 
   KL.registerLesson({
     id: 'b7-responses',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: q('Cây không có mắt, không có thần kinh, vậy mà ngọn cây đặt cạnh cửa sổ vẫn cong về phía có ánh sáng. Cây “biết” bằng cách nào?',
       'A plant has no eyes and no nerves, yet a plant by a window bends toward the light. How does it “know”?'),
@@ -422,17 +441,17 @@
           { type: 'callout', kind: 'myth', text: q('**“Cây không có thần kinh nên không có cảm ứng.”** Không đúng. Cây vẫn nhận biết ánh sáng, nước, va chạm và phản ứng lại. Chỉ là cây thường phản ứng chậm, mất nhiều giờ đến vài ngày, nên ta ít để ý.',
             '**“Plants have no nerves, so they cannot respond.”** Not true. Plants sense light, water and touch and react to them. They usually react slowly, over hours or days, so we rarely notice.') },
           { type: 'check', question: { id: 'c-roots-left', type: 'mcq', kind: 'explain',
-            prompt: q('Rễ cây trong chậu này mọc lệch hẳn sang bên trái. Nhiều khả năng chỗ đất ẩm nằm ở phía nào?', 'The roots in this pot grow clearly to the left. Where is the damp soil most likely to be?'),
-            figure: { svg: picRootsLeft, alt: q('Chậu cây cắt dọc, rễ chính và các rễ con mọc lệch về bên trái.', 'A cut-away pot; the main root and side roots grow to the left.') },
+            prompt: q('Sau 5 ngày, chậu của Lan trông như hình: rễ lệch sang trái, ngọn vẫn thẳng. Lan đã đặt nước và đèn ở đâu?', 'After 5 days, Lan’s pot looks like the picture: roots off to the left, shoot straight. Where did Lan put the water and the lamp?'),
+            figure: { svg: picRootsLeft, alt: q('Chậu cây cắt dọc: rễ chính và các rễ con mọc lệch về bên trái, ngọn mọc thẳng.', 'A cut-away pot: the main root and side roots grow to the left, the shoot grows straight up.') },
             options: [
-              { text: q('Bên trái, vì rễ mọc về phía có nước', 'On the left, because roots grow toward water'), correct: true,
-                feedback: q('Rễ có tính hướng nước nên mọc dài về phía đất ẩm, giống thí nghiệm với bình nước nhỏ giọt.', 'Roots show hydrotropism, so they grow toward damp soil, as in the dripping-jar test.') },
-              { text: q('Bên phải, vì rễ mọc tránh xa chỗ ướt', 'On the right, because roots avoid wet places'),
-                feedback: q('Rễ cần nước nên mọc về phía có nước chứ không tránh đi. Trong hộp kích thích, rễ luôn mọc về phía bình nước.', 'Roots need water, so they grow toward it, not away. In the stimulus box the root always grew toward the jar.') },
-              { text: q('Không biết được, rễ mọc lệch là ngẫu nhiên', 'No way to tell: roots grow crooked by chance'),
-                feedback: q('Rễ không mọc lệch ngẫu nhiên. Ở chậu tưới đều, rễ mọc thẳng xuống; chỉ khi nước ở một bên, rễ mới lệch về phía đó.', 'Roots do not bend by chance. With even watering they grow straight down; they only bend when water is on one side.') }
+              { text: q('Nước ở bên trái, đèn ở ngay phía trên cây', 'Water on the left, lamp right above the plant'), correct: true,
+                feedback: q('Đúng! Rễ cho biết chỗ có nước, ngọn cho biết hướng có ánh sáng. Ngọn thẳng tức là sáng từ trên xuống.', 'Right! The roots point to the water and the shoot points to the light. A straight shoot means light from above.') },
+              { text: q('Nước ở bên phải, đèn ở ngay phía trên cây', 'Water on the right, lamp right above the plant'),
+                feedback: q('Phần đèn đúng rồi. Con nhìn lại xem rễ đang lệch về phía nào.', 'The lamp part is right. Look again at which way the roots lean.') },
+              { text: q('Nước tưới đều quanh gốc, đèn ở bên phải cây', 'Water all around the base, lamp to the right'),
+                feedback: q('Nếu vậy thì ngọn phải cong về phía đèn, còn rễ không lệch hẳn một phía.', 'Then the shoot would bend to the lamp, and the roots would not lean to one side.') }
             ],
-            explain: q('Hướng mọc của rễ cho ta biết kích thích nằm ở đâu, vì rễ luôn mọc về phía có nước.', 'The way a root grows tells us where the stimulus is: roots grow toward water.') } },
+            explain: q('Đọc hai dấu vết riêng: rễ chỉ chỗ có nước, ngọn chỉ hướng ánh sáng.', 'Read two separate clues: the roots show where the water is, the shoot shows where the light comes from.') } },
           { type: 'chain', title: q('Động vật phản ứng nhanh hơn', 'Animals respond faster'), items: [
             { svg: picHotHand, alt: q('Cốc nước nóng bốc hơi. Bàn tay vừa chạm vào cốc đã rụt lại ngay, mũi tên đỏ chỉ tay rút ra xa.', 'A steaming hot mug. A hand that touched it pulls back at once; a red arrow shows the hand moving away.'),
               text: q('Lỡ chạm tay vào cốc nước nóng, con rụt tay lại ngay, chưa kịp nghĩ gì. Người cũng có cảm ứng.', 'If you touch a hot mug by accident, you pull your hand back before you even think. People respond too.') },
@@ -519,14 +538,14 @@
             items: [
               { text: q('Cây trồng sát tường cao mọc nghiêng ra chỗ có nắng', 'A plant by a high wall leans out to where the sun is'), bucket: 'light',
                 feedback: q('Bức tường che mất ánh sáng một phía, nên thân cây nghiêng về phía còn nắng.', 'The wall blocks the light on one side, so the stem leans toward the sunny side.') },
-              { text: q('Cây cảnh trong nhà có ngọn chĩa về phía cửa sổ', 'A house plant\'s shoot points at the window'), bucket: 'light',
-                feedback: q('Trong nhà, ánh sáng chủ yếu đến từ cửa sổ, nên ngọn cong về phía đó.', 'Indoors, most light comes through the window, so the shoot bends that way.') },
+              { text: q('Khay mạ cạnh bóng đèn ngả ngọn về phía đèn', 'Rice seedlings beside a lamp lean toward the lamp'), bucket: 'light',
+                feedback: q('Đèn chiếu từ một phía, nên ngọn mạ cong về phía đèn.', 'The lamp shines from one side, so the seedlings bend that way.') },
               { text: q('Rễ cây mọc dài về phía con mương gần đó', 'A tree\'s roots grow long toward a nearby ditch'), bucket: 'water',
                 feedback: q('Đất gần mương ẩm hơn, rễ mọc về phía có nước.', 'Soil near the ditch is damper, and roots grow toward water.') },
               { text: q('Rễ cây xanh luồn tới chỗ ống nước bị rò', 'Tree roots reach a leaking water pipe'), bucket: 'water',
                 feedback: q('Chỗ ống rò, đất luôn ẩm nên rễ mọc về đó. Vì vậy người ta không trồng cây to sát đường ống.', 'The soil by a leak is always damp, so roots grow there. That is why big trees are not planted right next to pipes.') },
-              { text: q('Tua cuốn của cây bí quấn quanh sợi dây', 'A squash tendril coils round a string'), bucket: 'touch',
-                feedback: q('Tua cuốn chạm vào sợi dây rồi quấn quanh sợi dây, đó là hướng tiếp xúc.', 'The tendril touches the string and coils round it: a response to touch.') },
+              { text: q('Dây chanh leo cuốn chặt vào lưới thép hàng rào', 'A passion-fruit vine coils tightly onto a wire fence'), bucket: 'touch',
+                feedback: q('Tua cuốn của chanh leo chạm lưới thép rồi quấn quanh, đó là hướng tiếp xúc.', 'The vine\'s tendrils touch the wire and coil round it: a response to touch.') },
               { text: q('Cây hồ tiêu bám quanh trụ để leo lên', 'A pepper vine clings round its post to climb'), bucket: 'touch',
                 feedback: q('Cây hồ tiêu bám vào trụ khi chạm vào. Người trồng dựng trụ để cây leo cao, cho nhiều quả.', 'The pepper vine holds on to the post it touches. Growers set up posts so it climbs high and bears more fruit.') }
             ],
@@ -555,60 +574,60 @@
             explain: q('Có sẵn từ khi sinh, cả loài đều giống nhau là bẩm sinh. Phải dạy, phải lặp lại mới có là học được.', 'There from birth and the same in the whole species: innate. Needs teaching and repetition: learned.') },
 
           { id: 'p-no-nerves', type: 'mcq', kind: 'find-error',
-            prompt: q('Minh nói: “Cây không có hệ thần kinh nên không cảm nhận được gì từ môi trường.” Minh sai ở đâu?', 'Minh says: “Plants have no nervous system, so they cannot sense anything around them.” Where is Minh wrong?'),
+            prompt: q('Chậu cây quên tưới, lá rũ xuống sát đất. Minh nói: “Lá đang vươn xuống tìm nước, đó là tính hướng nước.” Minh sai ở đâu?', 'A pot was not watered and its leaves hang down to the soil. Minh says: “The leaves are reaching for water. That is hydrotropism.” Where is Minh wrong?'),
             options: [
-              { text: q('Cây vẫn phản ứng với ánh sáng, nước, va chạm', 'Plants do react to light, water and touch'), correct: true,
-                feedback: q('Ngọn cong về phía sáng, rễ mọc về phía nước, lá trinh nữ cụp khi chạm. Không có thần kinh, cây vẫn có cảm ứng.', 'Shoots bend to light, roots grow to water, mimosa leaves fold when touched. Without nerves, plants still respond.') },
-              { text: q('Minh đúng, chỉ động vật mới có cảm ứng', 'Minh is right: only animals respond'),
-                feedback: q('Ở hộp kích thích con đã thấy ngọn, rễ, tua cuốn đều phản ứng với kích thích. Thực vật cũng có cảm ứng.', 'In the stimulus box you saw the shoot, root and tendril all react to stimuli. Plants respond too.') },
-              { text: q('Cây có hệ thần kinh, chỉ là rất nhỏ thôi', 'Plants do have a nervous system, just a tiny one'),
-                feedback: q('Cây không có hệ thần kinh. Cây phản ứng theo cách khác, thường là mọc lệch về một phía.', 'Plants have no nervous system. They respond in other ways, usually by growing toward one side.') },
-              { text: q('Cây chỉ phản ứng với nước, không với ánh sáng', 'Plants react only to water, not to light'),
-                feedback: q('Ngọn cây cong về phía cửa sổ chính là phản ứng với ánh sáng.', 'A shoot bending toward a window is exactly a response to light.') }
+              { text: q('Lá rũ vì thiếu nước, không phải mọc tới nước', 'The leaves droop from thirst, not to reach water'), correct: true,
+                feedback: q('Đúng! Tính hướng nước là rễ mọc về phía có nước. Lá rũ là dấu hiệu cây đang thiếu nước.', 'Right! Hydrotropism is roots growing toward water. Drooping leaves are a sign the plant lacks water.') },
+              { text: q('Lá rũ là hướng tiếp xúc, vì lá chạm mặt đất', 'Drooping is a touch response, as leaves meet soil'),
+                feedback: q('Lá rũ trước rồi mới chạm đất. Hướng tiếp xúc thì phải chạm trước, như tua cuốn gặp cọc.', 'The leaves drooped first and touched later. In a touch response the contact comes first, like a tendril meeting a stake.') },
+              { text: q('Lá rũ là hướng sáng, vì lá đang tránh ánh nắng', 'Drooping is a light response, as leaves avoid sun'),
+                feedback: q('Tính hướng sáng làm ngọn cong về phía sáng. Ở đây lá mềm đi và rũ xuống.', 'Phototropism bends the shoot toward light. Here the leaves went limp and hung down.') },
+              { text: q('Minh đúng, vì mọi thứ rũ xuống đều tìm nước', 'Minh is right: whatever hangs down seeks water'),
+                feedback: q('Lá không lấy nước từ mặt đất. Rễ mới là phần mọc về phía nước.', 'Leaves do not take water from the soil surface. Roots are the part that grows to water.') }
             ],
-            explain: q('Cảm ứng không cần hệ thần kinh. Mọi sinh vật đều phản ứng với kích thích, chỉ khác nhau ở cách và tốc độ.', 'Responding does not need a nervous system. All living things react to stimuli; they differ in how and how fast.') },
+            explain: q('Muốn gọi tên một tính hướng, hỏi hai điều: kích thích là gì, và phần nào của cây mọc về phía đó.', 'To name a tropism, ask two things: what is the stimulus, and which part of the plant grows toward it?') },
 
           { id: 'p-turn-pot', type: 'mcq', kind: 'what-if',
-            prompt: q('Chậu cây đặt cạnh cửa sổ. Nếu ngày nào con cũng xoay chậu sang một hướng khác thì ngọn cây sẽ mọc thế nào?', 'A pot stands by a window. If you turn it to face a different way every day, how will the shoot grow?'),
+            prompt: q('Trong thí nghiệm hướng sáng cạnh cửa sổ, nếu một bạn lại xoay chậu sang hướng mới mỗi ngày (như hình), ngọn cây sẽ mọc thế nào?', 'In a windowsill phototropism test, if a student turns the pot to a new side every day (as shown), how will the shoot grow?'),
             options: [
               { text: q('Gần như thẳng, vì phía được chiếu luôn đổi', 'Almost straight, as the lit side keeps changing'), correct: true,
-                feedback: q('Hôm nay ngọn cong một chút về phía này, mai lại cong về phía khác, nên tính chung cây mọc gần như thẳng.', 'Today it bends a little one way, tomorrow another way, so overall it grows nearly straight.') },
-              { text: q('Cong mạnh hơn hẳn, vì cây bị xoay qua lại nhiều lần', 'Much more bent, because it is turned so often'),
+                feedback: q('Hôm nay ngọn cong một chút về phía này, mai lại cong về phía khác, nên tính chung cây mọc gần như thẳng; vì vậy thí nghiệm hướng sáng cần giữ cố định chậu.', 'Today it bends a little one way, tomorrow another way, so overall it stays nearly straight; a phototropism test must keep the pot fixed.') },
+              { text: q('Cong mạnh hơn hẳn, vì chậu bị xoay nhiều lần', 'Much more bent, because it is turned so often'),
                 feedback: q('Xoay chậu không làm cây cong thêm. Cây chỉ cong về phía có ánh sáng, mà phía đó đổi liên tục.', 'Turning does not add bending. The plant bends toward the light, and that side keeps changing.') },
-              { text: q('Ngừng mọc hẳn, vì cây bị xoay nên bị thương', 'It stops growing, because turning hurts it'),
+              { text: q('Ngừng mọc hẳn, vì xoay nhẹ làm cây bị thương', 'It stops growing, because turning hurts it'),
                 feedback: q('Xoay nhẹ chậu không làm hại cây. Người trồng cây cảnh hay xoay chậu để cây mọc đều.', 'Gently turning a pot does not harm the plant. People often turn house plants so they grow evenly.') },
-              { text: q('Vẫn cong về phía cũ, vì cây nhớ hướng ban đầu', 'Still bent the old way: it remembers the first side'),
+              { text: q('Vẫn cong về phía cũ, vì cây nhớ hướng ban đầu', 'Still bent the old way: it recalls day one'),
                 feedback: q('Ngọn luôn cong về phía đang có ánh sáng, không giữ theo hướng ngày đầu.', 'The shoot always bends toward where the light is now, not where it was on day one.') }
             ],
-            explain: q('Ngọn cong về phía ánh sáng đang chiếu tới. Muốn cây cảnh mọc thẳng, đều, ta xoay chậu thường xuyên.', 'The shoot bends toward wherever the light is now. To keep a house plant straight and even, turn the pot often.') },
+            explain: q('Muốn chứng minh tính hướng sáng phải giữ cố định hướng chiếu sáng; xoay chậu mỗi ngày lại giúp cây cảnh mọc thẳng đều.', 'To demonstrate phototropism, keep the light direction fixed; turning the pot daily keeps house plants straight and even.') },
 
           /* Added 11/12/2026 (Tự soạn theo nội dung bài, nguồn mở đợt 3 nhóm G; words and pictures our own) */
           { id: 'b7-res-whatif-water-both-sides', type: 'mcq', kind: 'what-if',
-            prompt: q('Ở thí nghiệm bình nước nhỏ giọt bên phải, nếu đặt thêm một bình giống hệt bên trái để đất hai bên ẩm như nhau, rễ sẽ mọc thế nào?', 'In the pot experiment with a drip bottle on the right, if you add an identical drip bottle on the left so both sides stay equally moist, how will the roots grow?'),
+            prompt: q('Chậu có bình nhỏ giọt bên phải, rễ đang lệch sang phải. Con đặt thêm một bình giống hệt ở bên trái. Phần rễ mới sẽ mọc thế nào?', 'A pot has a drip jar on the right and its roots lean right. You add an identical jar on the left. How will the new roots grow?'),
             figure: { svg: picTwoJars, alt: q('Mặt cắt chậu cây có hai bình nước nhỏ giọt đặt đối xứng hai bên trái và phải, phía dưới đất chỗ rễ cây có dấu hỏi.', 'Cutaway pot with two identical drip bottles placed symmetrically on the left and right sides, and a question mark in the soil below the plant.') },
             options: [
               { text: q('Gần như thẳng xuống, toả đều sang hai bên', 'Mostly straight down, spreading evenly to both sides'), correct: true,
                 feedback: q('Đúng. Rễ chỉ mọc lệch khi độ ẩm lệch về một phía; khi đất hai bên ẩm đều như nhau, rễ mọc gần như thẳng xuống và toả đều sang hai bên.', 'Right. Roots bend to one side only when moisture is uneven; when both sides are equally moist, roots grow mostly straight down and spread evenly.') },
-              { text: q('Vẫn lệch hẳn sang phải, vì bình bên phải đặt trước', 'Still bends sharply right, because the right bottle was placed first'),
+              { text: q('Vẫn lệch hẳn sang phải vì bình đó đặt trước', 'Still bends right because that bottle came first'),
                 feedback: q('Rễ phản ứng với độ ẩm thực tế quanh rễ chứ không nhớ bình nào đặt trước; khi hai bên ẩm bằng nhau, rễ không còn lệch hẳn sang một phía.', 'Roots respond to current soil moisture rather than which bottle arrived first; with equal moisture on both sides, they stop bending to one side.') },
-              { text: q('Ngừng mọc, vì nước ở hai bên làm rễ không biết chọn', 'Stops growing, because water on both sides confuses the roots'),
+              { text: q('Ngừng mọc vì nước ở hai bên làm rễ rối hướng', 'Stops growing because equal moisture confuses the roots'),
                 feedback: q('Có đủ nước đều hai bên giúp rễ sinh trưởng thuận lợi hơn chứ không ngừng mọc; rễ sẽ mọc thẳng xuống và toả đều để hút nước.', 'Even moisture on both sides supports healthy root growth instead of stopping it; roots simply grow straight down and branch evenly.') }
             ],
-            explain: q('Tính hướng nước làm rễ cong về phía ẩm hơn khi nước phân bố lệch một bên; nếu đất hai bên ẩm như nhau, rễ mọc gần như thẳng xuống và toả đều.', 'Hydrotropism bends roots toward the wetter side when water is uneven; when both sides are equally moist, roots grow mostly straight down and spread evenly.') },
+            explain: q('Chậu đối chứng có độ ẩm cân bằng hai bên giúp chứng minh rễ chỉ lệch khi nước phân bố không đều.', 'A balanced control pot confirms that roots bend to one side only when soil moisture is uneven.') },
 
           { id: 'p-opposite', type: 'mcq', kind: 'predict',
-            prompt: q('Trong hộp kích thích, đèn đặt bên trái, nước đặt bên phải. Sau 5 ngày, ngọn và rễ mọc về đâu?', 'In the stimulus box, the light is on the left and the water on the right. After 5 days, where do the shoot and root go?'),
+            prompt: q('Lúc đầu đèn ở bên trái, nước ở bên phải. Sau 5 ngày, An chuyển đèn sang bên phải, giữ nguyên chỗ nước. Phần mới mọc sẽ hướng về đâu?', 'At first the light is on the left and the water on the right. After 5 days, An moves only the lamp to the right. Which way will the new growth head?'),
             options: [
-              { text: q('Ngọn sang trái, rễ sang phải', 'Shoot left, root right'), correct: true,
-                feedback: q('Mỗi bộ phận phản ứng với kích thích riêng, ngọn theo ánh sáng còn rễ theo nước.', 'Each part reacts to its own stimulus: the shoot follows light, the root follows water.') },
+              { text: q('Cả ngọn và rễ cùng sang phải', 'Shoot and root both right'), correct: true,
+                feedback: q('Đúng! Đèn đổi chỗ thì ngọn đổi hướng, còn rễ vẫn mọc về phía nước như cũ.', 'Right! The lamp moved, so the shoot changes direction. The root keeps growing to the water.') },
+              { text: q('Ngọn sang trái, rễ sang phải', 'Shoot left, root right'),
+                feedback: q('Đó là lúc đèn còn ở bên trái. Con xem đèn bây giờ ở đâu.', 'That was when the lamp was on the left. Check where the lamp is now.') },
               { text: q('Cả ngọn và rễ cùng sang trái', 'Shoot and root both left'),
-                feedback: q('Rễ không mọc theo ánh sáng mà mọc về phía có nước, tức là bên phải.', 'The root does not follow the light; it grows toward the water, on the right.') },
-              { text: q('Cả ngọn và rễ cùng sang phải', 'Shoot and root both right'),
-                feedback: q('Ngọn không mọc theo nước mà cong về phía ánh sáng, tức là bên trái.', 'The shoot does not follow the water; it bends toward the light, on the left.') },
+                feedback: q('Bên trái bây giờ không còn đèn và cũng không có nước.', 'The left side now has neither the lamp nor the water.') },
               { text: q('Ngọn sang phải, rễ sang trái', 'Shoot right, root left'),
-                feedback: q('Con đảo ngược rồi. Ngọn mọc về phía ánh sáng, rễ mọc về phía nước.', 'That is the wrong way round. The shoot grows to the light and the root to the water.') }
+                feedback: q('Ngọn đúng rồi. Rễ mọc theo nước, mà chỗ nước không đổi.', 'The shoot is right. The root follows the water, and the water did not move.') }
             ],
-            explain: q('Ngọn và rễ phản ứng với những kích thích khác nhau, nên có thể mọc về hai phía ngược nhau.', 'Shoot and root react to different stimuli, so they can grow in opposite directions.') },
+            explain: q('Ngọn và rễ phản ứng với hai kích thích riêng. Đổi một kích thích thì chỉ cơ quan phản ứng với nó đổi hướng.', 'Shoot and root react to separate stimuli. Change one stimulus and only the organ that reacts to it changes direction.') },
 
           { id: 'p-light-test', type: 'order', kind: 'explain',
             prompt: q('Xếp các bước thí nghiệm chứng minh tính hướng sáng theo đúng thứ tự.', 'Put the steps of the phototropism experiment in order.'),
@@ -623,28 +642,18 @@
 
           { id: 'p-shade', type: 'mcq', kind: 'connect',
             figure: {
-              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
-                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
-                KL.svg.t(200, 45, 'Ánh sáng là kích thích', 'Light is the stimulus', { size: 22, weight: 700, fill: '#d97706' }) +
-                KL.svg.arrow(200, 86, 200, 108, '#0369a1', 4) +
-                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
-                KL.svg.t(200, 143, 'Ngọn vươn về phía sáng', 'The shoot bends to the light', { size: 22, weight: 700, fill: '#0369a1' }) +
-                KL.svg.arrow(200, 184, 200, 206, '#15803d', 4) +
-                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
-                KL.svg.t(200, 241, 'Lá đón nắng, quang hợp', 'Leaves catch light, photosynthesise', { size: 22, weight: 700, fill: '#15803d' }) +
-                KL.svg.t(200, 316, 'Hướng sáng giúp cây có thức ăn', 'Phototropism helps the plant make food', { size: 22, weight: 700, fill: '#1e293b' }) +
-                '</svg>',
-              alt: q('Sơ đồ nối bài Quang hợp: nhờ tính hướng sáng, ngọn cây vươn về phía ánh sáng giúp lá quang hợp tạo chất hữu cơ nuôi cây.', 'Bridge diagram to Photosynthesis: phototropism guides the shoot toward sunlight so leaves can photosynthesise and feed the plant.')
+              svg: picShade,
+              alt: q('Cây non mọc dưới tán cây to, nắng chỉ chiếu tới mép tán bên phải, cạnh cây non có dấu hỏi.', 'A seedling under a big tree; sunlight reaches only the right edge of the shade; a question mark beside the seedling.')
             },
             prompt: q('Một cây non mọc dưới tán cây to. Nếu ngọn cây không biết hướng về phía ánh sáng thì sao?', 'A seedling grows under a big tree. What if its shoot could not turn toward the light?'),
             options: [
-              { text: q('Lá nhận ít ánh sáng nên cây yếu dần', 'Its leaves get little light, so it weakens'), correct: true,
+              { text: q('Lá nhận quá ít ánh sáng nên cây yếu dần đi', 'Its leaves receive too little light, so it weakens'), correct: true,
                 feedback: q('Lá cần ánh sáng để quang hợp, tạo chất nuôi cây. Thiếu sáng thì cây yếu dần.', 'Leaves need light for photosynthesis, which makes the plant\'s food. Without enough light it weakens.') },
               { text: q('Cây mọc nhanh hơn vì đỡ tốn sức để cong', 'It grows faster, saving the effort of bending'),
                 feedback: q('Cong về phía sáng giúp cây lấy được ánh sáng, chứ không làm cây chậm lớn.', 'Bending to the light lets the plant get light; it does not slow it down.') },
               { text: q('Không sao, vì cây lấy thức ăn chủ yếu từ đất', 'No problem: plants get their food from the soil'),
                 feedback: q('Đất chỉ cho nước và muối khoáng. Chất hữu cơ nuôi cây do lá tạo ra nhờ ánh sáng.', 'Soil only gives water and minerals. The plant\'s food is made in the leaves using light.') },
-              { text: q('Rễ sẽ mọc lên để đón ánh sáng thay cho lá', 'The roots grow up to catch the light instead'),
+              { text: q('Rễ sẽ mọc lên trên để đón nắng thay cho lá', 'The roots grow upward to catch the sunlight instead'),
                 feedback: q('Rễ không quang hợp và không mọc về phía ánh sáng. Rễ mọc về phía nước.', 'Roots do not photosynthesise and do not grow toward light. They grow toward water.') }
             ],
             explain: q('Cảm ứng giúp sinh vật thích ứng với môi trường. Hướng sáng giúp lá đón đủ ánh sáng để cây sống và lớn lên.', 'Responses help living things adapt. Phototropism lets the leaves catch enough light for the plant to live and grow.') }
@@ -657,37 +666,37 @@
         figure: { svg: picLampScare, alt: q('Bên trái là đèn bẫy côn trùng ban đêm, côn trùng bay về phía đèn. Bên phải là bù nhìn giữa ruộng, chim bay đi.', 'Left: an insect light trap at night, insects flying to the lamp. Right: a scarecrow in the field, birds flying away.') },
         questions: [
           { id: 'a-trellis', type: 'mcq', kind: 'real-world',
-            prompt: q('Vì sao trồng mướp, bầu, bí người ta phải làm giàn?', 'Why do people build trellises for luffa, gourds and squash?'),
+            prompt: q('Mướp leo lên giàn thanh tre mảnh như hình thì dễ, leo tấm ván phẳng, trơn, rộng thì cứ tuột xuống. Vì sao?', 'Luffa climbs a trellis of thin bamboo bars like this easily, but keeps slipping off a wide, flat, smooth board. Why?'),
             options: [
-              { text: q('Để tua cuốn bám vào, giúp cây leo cao', 'So the tendrils can hold on and the plant climbs'), correct: true,
-                feedback: q('Tua cuốn có tính hướng tiếp xúc, chạm giàn là quấn. Cây leo cao, lá đón nhiều ánh sáng, cho nhiều quả.', 'Tendrils coil round what they touch. The plant climbs, its leaves get more light, and it bears more fruit.') },
-              { text: q('Để giàn che bớt nắng, cây khỏi bị héo', 'So the trellis shades the plant from the sun'),
-                feedback: q('Giàn thưa nên không che nắng được bao nhiêu. Cây leo lên giàn chính là để đón nhiều ánh sáng hơn.', 'A trellis is open and gives little shade. The plant climbs it precisely to get more light.') },
-              { text: q('Để rễ bám vào giàn, hút thêm nước', 'So the roots can cling to it and take up water'),
-                feedback: q('Thứ bám vào giàn là tua cuốn, không phải rễ. Rễ vẫn ở trong đất để hút nước.', 'It is the tendrils that hold the trellis, not the roots. Roots stay in the soil to take up water.') },
-              { text: q('Để quả không chạm đất, đỡ bị chuột ăn', 'To keep the fruit off the ground, away from rats'),
-                feedback: q('Quả treo trên giàn đúng là sạch hơn, nhưng lí do chính là cây có tua cuốn, cần chỗ bám để leo lên.', 'Hanging fruit is cleaner, true, but the main reason is that the plant has tendrils and needs something to climb.') }
+              { text: q('Tua cuốn có vật để quấn vòng quanh mà bám', 'Its tendrils have something to coil round'), correct: true,
+                feedback: q('Đúng! Tua chạm vật mảnh thì quấn quanh. Tấm ván rộng không có gì để quấn.', 'Right! A tendril coils round a thin thing it touches. A wide board gives nothing to coil round.') },
+              { text: q('Rễ mướp bám lên giàn tre để hút thêm nước', 'Its roots grip the bamboo to take up water'),
+                feedback: q('Rễ mướp ở trong đất. Phần bám vào giàn là tua cuốn.', 'Luffa roots stay in the soil. The parts that hold the trellis are tendrils.') },
+              { text: q('Thanh tre toả mùi thơm hút ngọn mướp tới gần', 'The bamboo has a scent that draws the shoot'),
+                feedback: q('Tua cuốn phản ứng với va chạm, không phải với mùi tre.', 'Tendrils react to touch, not to the smell of bamboo.') },
+              { text: q('Tấm ván làm đất khô đi nên mướp không lớn nổi', 'The board dries the soil so luffa cannot grow'),
+                feedback: q('Cây vẫn lớn, chỉ là không bám được vào ván.', 'The plant still grows. It just cannot hold on to the board.') }
             ],
-            explain: q('Làm giàn là vận dụng tính hướng tiếp xúc của cây có tua cuốn.', 'A trellis puts the tendrils\' response to touch to work.') },
+            explain: q('Tính hướng tiếp xúc chỉ giúp cây leo khi có vật vừa để tua quấn quanh.', 'The response to touch helps a plant climb only when there is something the right size to coil round.') },
 
           { id: 'a-light-trap', type: 'mcq', kind: 'real-world',
-            prompt: q('Đèn bẫy côn trùng ngoài đồng dựa vào điều gì?', 'What does a light trap in the fields rely on?'),
+            prompt: q('Tối nay nhà nông thắp đèn bẫy côn trùng ngoài ruộng. Vì sao nên tắt bớt các đèn khác ở gần đó?', 'Tonight a farmer lights an insect trap in the field. Why is it better to switch off other lamps nearby?'),
             options: [
-              { text: q('Nhiều côn trùng có tập tính bay về phía ánh đèn', 'Many insects tend to fly toward lamps'), correct: true,
-                feedback: q('Ban đêm nhiều loài bướm, rầy bay về phía đèn, rơi vào chậu nước bên dưới.', 'At night many moths and plant hoppers fly to the lamp and fall into the water below.') },
-              { text: q('Ánh đèn làm côn trùng bị mù nên dễ bắt', 'The lamp blinds the insects so they are easy to catch'),
-                feedback: q('Côn trùng không bị mù vì đèn. Chúng tự bay tới vì phản ứng với ánh sáng.', 'The lamp does not blind them. They fly to it themselves, responding to the light.') },
-              { text: q('Cây lúa gần đèn toả mùi thơm hút côn trùng', 'Rice near the lamp gives off a smell that draws insects'),
-                feedback: q('Thứ thu hút côn trùng ở đây là ánh sáng, không phải mùi của cây.', 'What draws the insects here is the light, not a smell from the plants.') }
+              { text: q('Côn trùng bay về phía đèn, nhiều đèn thì tản ra', 'Insects fly toward lamps, so extra lamps split them'), correct: true,
+                feedback: q('Đúng! Chỉ còn đèn bẫy sáng thì côn trùng dồn về một chỗ.', 'Right! With only the trap lit, the insects gather in one place.') },
+              { text: q('Côn trùng sợ đèn, nhiều đèn thì chúng trốn hết', 'Insects fear lamps, so extra lamps make them hide'),
+                feedback: q('Nếu sợ đèn thì chúng đã không bay vào đèn bẫy.', 'If they feared lamps, they would not fly to the trap.') },
+              { text: q('Đèn khác làm nước nóng lên, côn trùng tránh xa', 'Extra lamps warm the water, so insects keep away'),
+                feedback: q('Đèn ở xa không làm nóng chậu nước. Điều chúng phản ứng là ánh sáng.', 'Lamps farther off do not heat the basin. What the insects react to is light.') }
             ],
-            explain: q('Hiểu tập tính của sâu hại, con người tìm được cách bắt chúng mà không cần nhiều thuốc trừ sâu.', 'Knowing how pests behave lets people catch them without using much pesticide.') },
+            explain: q('Biết côn trùng phản ứng với kích thích nào thì con người sắp đặt kích thích ấy cho có lợi.', 'Knowing which stimulus insects react to lets people arrange that stimulus usefully.') },
 
           { id: 'a-scarecrow', type: 'mcq', kind: 'explain',
             prompt: q('Bù nhìn mới cắm thì chim sợ. Vài tuần sau, chim lại sà xuống ngay cạnh bù nhìn. Vì sao?', 'At first the birds fear the new scarecrow. A few weeks later they land right next to it. Why?'),
             options: [
-              { text: q('Chim đã học được bù nhìn không làm hại chúng', 'The birds have learned it never harms them'), correct: true,
+              { text: q('Chim đã học được bù nhìn không làm hại chúng', 'The birds have learned it causes them no harm'), correct: true,
                 feedback: q('Ngày nào bù nhìn cũng đứng im, chẳng làm gì. Chim rút kinh nghiệm và hết sợ. Đây là tập tính học được.', 'Day after day the scarecrow just stands there. The birds learn from experience and stop being afraid: learned behaviour.') },
-              { text: q('Bù nhìn cũ đi nên chim không còn nhìn thấy', 'The scarecrow got old so the birds cannot see it'),
+              { text: q('Bù nhìn cũ đi nhiều nên chim không nhìn thấy', 'The scarecrow got old so the birds cannot see it'),
                 feedback: q('Chim vẫn nhìn thấy bù nhìn, vì chúng đậu ngay bên cạnh. Chúng chỉ không còn sợ nữa.', 'The birds can still see it: they land right beside it. They just are not afraid any more.') },
               { text: q('Chim sinh ra đã biết bù nhìn chỉ là đồ giả', 'Birds are born knowing scarecrows are fake'),
                 feedback: q('Nếu chim sinh ra đã biết thì ngay từ đầu chúng đã không sợ. Chim chỉ hết sợ sau vài tuần.', 'If they were born knowing, they would not have been afraid at first. They lost their fear only after weeks.') }
@@ -695,18 +704,18 @@
             explain: q('Vì chim học rất nhanh, nhà nông hay đổi chỗ, đổi kiểu bù nhìn hoặc treo thêm vật kêu, vật lấp lánh.', 'Because birds learn fast, farmers often move the scarecrow, change it, or add things that rattle or flash.') },
 
           { id: 'a-habit', type: 'mcq', kind: 'real-world',
-            prompt: q('Con muốn tập thói quen dậy lúc 6 giờ sáng. Cách nào hợp lí nhất?', 'You want to get into the habit of waking at 6 a.m. Which plan makes most sense?'),
+            prompt: q('Huy dậy lúc 6 giờ vào ngày đi học, nhưng hai ngày nghỉ ngủ tới 10 giờ. Sáng thứ Hai nào cũng rất khó dậy. Huy nên đổi điều gì?', 'Huy gets up at 6 on school days but sleeps until 10 on both days off. Every Monday it is hard to get up. What should Huy change?'),
             options: [
-              { text: q('Dậy đúng giờ mỗi ngày, kể cả ngày nghỉ', 'Get up on time every day, weekends too'), correct: true,
-                feedback: q('Thói quen là tập tính học được. Lặp lại đều đặn mỗi ngày thì nếp mới hình thành.', 'A habit is learned behaviour. It forms only through steady, daily repetition.') },
-              { text: q('Cố dậy sớm thật quyết tâm một lần là đủ', 'Make one big effort to wake early, and that is enough'),
-                feedback: q('Một lần chưa thành thói quen. Tập tính học được cần lặp lại nhiều lần.', 'Once is not a habit. Learned behaviour needs many repeats.') },
-              { text: q('Đợi lớn hơn, thói quen sẽ tự có', 'Wait until you are older: the habit comes by itself'),
-                feedback: q('Dậy sớm không phải tập tính bẩm sinh nên không tự có. Con phải tập.', 'Waking early is not innate, so it will not appear by itself. You have to practise.') },
-              { text: q('Hôm nào khoẻ thì dậy sớm, mệt thì thôi', 'Wake early on good days, skip it on tired days'),
-                feedback: q('Lúc làm lúc không thì khó thành nếp. Thói quen cần lặp lại đều đặn.', 'On and off rarely sticks. A habit needs regular repetition.') }
+              { text: q('Giữ giờ dậy gần như nhau, kể cả ngày nghỉ', 'Get up at about the same time every day'), correct: true,
+                feedback: q('Đúng! Hai ngày dậy muộn làm nếp dậy sớm bị đứt, thứ Hai phải tập lại.', 'Right! Two late mornings break the pattern, so on Monday it has to be built again.') },
+              { text: q('Đặt thêm vài chuông báo riêng cho thứ Hai', 'Set several extra alarms for Monday only'),
+                feedback: q('Chuông giúp tỉnh hôm đó, nhưng giờ dậy vẫn thất thường nên tuần sau lại khó.', 'Alarms help that day, but the times still jump about, so next week is just as hard.') },
+              { text: q('Tối Chủ nhật thức khuya cho dễ ngủ say hơn', 'Stay up late on Sunday to sleep more deeply'),
+                feedback: q('Thức khuya thì ngủ ít hơn, sáng thứ Hai càng khó dậy.', 'Staying up late means less sleep, so Monday is even harder.') },
+              { text: q('Ngày nghỉ ngủ bù lâu hơn nữa để dự trữ sức', 'Sleep even longer on days off to store energy'),
+                feedback: q('Càng ngủ muộn ngày nghỉ thì giờ dậy càng lệch với ngày đi học.', 'The later the days off, the further they drift from school mornings.') }
             ],
-            explain: q('Muốn tạo thói quen tốt, con lặp lại việc đó mỗi ngày. Muốn bỏ thói quen xấu, con làm đều đặn việc ngược lại.', 'To build a good habit, repeat it every day. To drop a bad one, steadily do the opposite.') }
+            explain: q('Thói quen là tập tính học được. Lặp lại lúc có lúc không thì nếp khó giữ.', 'A habit is learned behaviour. If it is repeated only now and then, it is hard to keep.') }
         ],
         mission: q('**Thí nghiệm hướng sáng (làm cùng bố mẹ):** gieo 4–5 hạt đậu xanh vào cốc đất ẩm. Khi cây nhú lên, úp một hộp giấy có khoét một lỗ ở bên cạnh (nhờ bố mẹ khoét), đặt gần cửa sổ. Sau 3–5 ngày, con nhấc hộp ra xem ngọn cây chĩa về đâu, rồi vẽ lại.',
           '**Light experiment (with a parent):** sow 4–5 mung beans in a cup of damp soil. When they come up, cover them with a box that has one hole cut in its side (ask a parent to cut it) and put it near a window. After 3–5 days, lift the box, see where the shoots point, and draw them.')
@@ -741,10 +750,10 @@
 (function (root) { root.KL.extendLesson("b7-responses", {
  "figures": {
   "p-no-nerves": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"52\" cy=\"46\" r=\"16\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"71\" y1=\"46\" x2=\"77\" y2=\"46\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"65\" y1=\"59\" x2=\"70\" y2=\"64\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"52\" y1=\"65\" x2=\"52\" y2=\"71\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"39\" y1=\"59\" x2=\"34\" y2=\"64\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"33\" y1=\"46\" x2=\"27\" y2=\"46\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"39\" y1=\"33\" x2=\"34\" y2=\"28\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"52\" y1=\"27\" x2=\"52\" y2=\"21\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"65\" y1=\"33\" x2=\"70\" y2=\"28\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"112\" y1=\"186\" x2=\"104\" y2=\"106\" stroke=\"#15803d\" stroke-width=\"5\"/><circle cx=\"100\" cy=\"96\" r=\"24\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><circle cx=\"96\" cy=\"94\" r=\"12\" fill=\"#78350f\"/><rect x=\"158\" y=\"42\" width=\"224\" height=\"66\" rx=\"12\" fill=\"#ffffff\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"270\" y=\"70\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Không có thần kinh?</text><text class=\"en\" x=\"270\" y=\"89\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">No nervous system?</text></g><circle cx=\"270\" cy=\"154\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"270\" y=\"162\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 230\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"230\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M128,150 L292,150 L272,214 L148,214 Z\" fill=\"#c2410c\" stroke=\"#7c2d12\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><ellipse cx=\"210\" cy=\"150\" rx=\"84\" ry=\"15\" fill=\"#d6b48a\" stroke=\"#7c2d12\" stroke-width=\"2.5\"/><path d=\"M150,148 l14,5 l8,-6 l14,6 M196,158 l10,-7 l14,5 l10,-8 M240,155 l12,-6 l14,4\" fill=\"none\" stroke=\"#78350f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M210,150 C208,116 206,92 210,66\" fill=\"none\" stroke=\"#84a83a\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M209,96 C182.1,80 154.1,102 160,148 C174.7,122 184.5,118 209,96 Z\" fill=\"#bef264\" stroke=\"#65a30d\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M209,96 C236,80 263.9,102 258,150 C243.3,124 233.5,118 209,96 Z\" fill=\"#bef264\" stroke=\"#65a30d\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M210,66 C174.8,32 138.3,72 146,142 C165.2,116 178,88 210,66 Z\" fill=\"#bef264\" stroke=\"#65a30d\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M210,66 C245.2,32 281.7,72 274,144 C254.8,118 242,88 210,66 Z\" fill=\"#bef264\" stroke=\"#65a30d\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"92\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#9a3412\">Quên tưới</text><text class=\"en\" x=\"68\" y=\"117\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Not watered</text></g><circle cx=\"344\" cy=\"86\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"344\" y=\"95\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
-    "vi": "Hoa hướng dương quay về phía nắng bên cạnh câu hỏi của Minh về hệ thần kinh.",
-    "en": "Sunflower facing the sun beside Minh asking if plants cannot sense without nerves."
+    "vi": "Chậu cây đất khô, lá mềm rũ xuống sát mặt đất, bên cạnh có dấu hỏi.",
+    "en": "A pot with dry soil and limp leaves hanging to the ground, with a question mark."
    }
   },
   "p-turn-pot": {
@@ -755,17 +764,17 @@
    }
   },
   "p-opposite": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"82\" y=\"34\" width=\"224\" height=\"148\" rx=\"10\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"42\" cy=\"96\" r=\"18\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/><line x1=\"64\" y1=\"96\" x2=\"94\" y2=\"96\" stroke=\"#eab308\" stroke-width=\"3\"/><polygon points=\"100,96 92,100 92,92\" fill=\"#eab308\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"42\" y=\"138\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Đèn</text><text class=\"en\" x=\"42\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" fill=\"#854d0e\">Lamp</text></g><rect x=\"266\" y=\"136\" width=\"32\" height=\"36\" rx=\"4\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"352\" y=\"146\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Khay ẩm</text><text class=\"en\" x=\"352\" y=\"163\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0369a1\">Moist tray</text></g><line x1=\"194\" y1=\"154\" x2=\"194\" y2=\"104\" stroke=\"#15803d\" stroke-width=\"4\"/><ellipse cx=\"184\" cy=\"108\" rx=\"10\" ry=\"6\" fill=\"#22c55e\"/><ellipse cx=\"204\" cy=\"108\" rx=\"10\" ry=\"6\" fill=\"#22c55e\"/><path d=\"M194,154 L186,172 M194,154 L202,172\" stroke=\"#78350f\" stroke-width=\"2.5\"/><circle cx=\"194\" cy=\"68\" r=\"16\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"194\" y=\"75\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"82\" y=\"34\" width=\"208\" height=\"148\" rx=\"10\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"42\" cy=\"96\" r=\"18\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/><line x1=\"64\" y1=\"96\" x2=\"94\" y2=\"96\" stroke=\"#eab308\" stroke-width=\"3\"/><polygon points=\"100,96 92,100 92,92\" fill=\"#eab308\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"42\" y=\"142\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#854d0e\">Đèn</text><text class=\"en\" x=\"42\" y=\"167\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Lamp</text></g><rect x=\"250\" y=\"136\" width=\"32\" height=\"36\" rx=\"4\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"346\" y=\"142\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#0369a1\">Khay ẩm</text><text class=\"en\" x=\"346\" y=\"167\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Wet tray</text></g><line x1=\"194\" y1=\"154\" x2=\"194\" y2=\"104\" stroke=\"#15803d\" stroke-width=\"4\"/><ellipse cx=\"184\" cy=\"108\" rx=\"10\" ry=\"6\" fill=\"#22c55e\"/><ellipse cx=\"204\" cy=\"108\" rx=\"10\" ry=\"6\" fill=\"#22c55e\"/><path d=\"M194,154 L186,172 M194,154 L202,172\" stroke=\"#78350f\" stroke-width=\"2.5\"/><circle cx=\"194\" cy=\"68\" r=\"16\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"194\" y=\"76\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
-    "vi": "Hộp thí nghiệm có đèn bên trái, khay ẩm bên phải và cây non ở giữa dấu hỏi.",
-    "en": "Experiment box with lamp on the left, moist tray on the right, and seedling in the middle with ?."
+    "vi": "Lúc đầu: hộp thí nghiệm có đèn bên trái, khay ẩm bên phải và cây non ở giữa dấu hỏi.",
+    "en": "At first: experiment box with lamp on the left, wet tray on the right, and seedling in the middle with ?."
    }
   },
   "p-light-test": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"34\" width=\"84\" height=\"152\" rx=\"10\" fill=\"#fefce8\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"110\" y=\"34\" width=\"84\" height=\"152\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"206\" y=\"34\" width=\"84\" height=\"152\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"300\" y=\"34\" width=\"84\" height=\"152\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"34\" y=\"64\" width=\"48\" height=\"44\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"82\" cy=\"84\" r=\"6\" fill=\"#f8fafc\"/><line x1=\"152\" y1=\"108\" x2=\"152\" y2=\"74\" stroke=\"#16a34a\" stroke-width=\"4\"/><circle cx=\"248\" cy=\"84\" r=\"14\" fill=\"#fde047\" stroke=\"#eab308\" stroke-width=\"2\"/><line x1=\"265\" y1=\"84\" x2=\"271\" y2=\"84\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"96\" x2=\"264\" y2=\"100\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"248\" y1=\"101\" x2=\"248\" y2=\"107\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"236\" y1=\"96\" x2=\"232\" y2=\"100\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"231\" y1=\"84\" x2=\"225\" y2=\"84\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"236\" y1=\"72\" x2=\"232\" y2=\"68\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"248\" y1=\"67\" x2=\"248\" y2=\"61\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"72\" x2=\"264\" y2=\"68\" stroke=\"#eab308\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M332,112 Q336,78 364,74\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"58\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Khoét lỗ</text><text class=\"en\" x=\"58\" y=\"167\" text-anchor=\"middle\" font-size=\"13\" fill=\"#854d0e\">Cut hole</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"152\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Đặt mầm</text><text class=\"en\" x=\"152\" y=\"167\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#166534\">Place seedling</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"248\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Để sáng</text><text class=\"en\" x=\"248\" y=\"167\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e40af\">Add light</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"342\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">5 ngày</text><text class=\"en\" x=\"342\" y=\"167\" text-anchor=\"middle\" font-size=\"13\" fill=\"#9a3412\">5 days</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 328\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"328\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"12\" y=\"10\" width=\"182\" height=\"150\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"206\" y=\"10\" width=\"182\" height=\"150\" rx=\"10\" fill=\"#fefce8\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"12\" y=\"168\" width=\"182\" height=\"150\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"206\" y=\"168\" width=\"182\" height=\"150\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M76,72 L120,72 L110,96 L86,96 Z\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M98,72 Q98,48 116,34\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"4\" stroke-linecap=\"round\"/><g transform=\"translate(116 34) rotate(10) scale(0.45)\"><path d=\"M0,0 C-12,-9 -14,-28 0,-40 C14,-28 12,-9 0,0 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"5.6\" stroke-linejoin=\"round\"/><path d=\"M0,-3 L0,-32\" stroke=\"#15803d\" stroke-width=\"3.3\"/></g><g transform=\"translate(116 34) rotate(88) scale(0.45)\"><path d=\"M0,0 C-12,-9 -14,-28 0,-40 C14,-28 12,-9 0,0 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"5.6\" stroke-linejoin=\"round\"/><path d=\"M0,-3 L0,-32\" stroke=\"#15803d\" stroke-width=\"3.3\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"124\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#9a3412\">5 ngày</text><text class=\"en\" x=\"103\" y=\"149\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">5 days</text></g><rect x=\"258\" y=\"30\" width=\"60\" height=\"62\" fill=\"#d6a96a\" stroke=\"#92400e\" stroke-width=\"2.5\"/><path d=\"M318,30 l16,-9 l0,62 l-16,9 Z\" fill=\"#b98545\" stroke=\"#92400e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M258,30 l16,-9 l60,0 l-16,9 Z\" fill=\"#e7c48f\" stroke=\"#92400e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><ellipse cx=\"326\" cy=\"52\" rx=\"4.5\" ry=\"8\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"124\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#854d0e\">Khoét lỗ</text><text class=\"en\" x=\"297\" y=\"149\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Cut hole</text></g><path d=\"M81,230 L125,230 L115,254 L91,254 Z\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M103,230 L103,196\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"4\" stroke-linecap=\"round\"/><g transform=\"translate(103 196) rotate(-46) scale(0.5)\"><path d=\"M0,0 C-12,-9 -14,-28 0,-40 C14,-28 12,-9 0,0 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M0,-3 L0,-32\" stroke=\"#15803d\" stroke-width=\"3\"/></g><g transform=\"translate(103 196) rotate(46) scale(0.5)\"><path d=\"M0,0 C-12,-9 -14,-28 0,-40 C14,-28 12,-9 0,0 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M0,-3 L0,-32\" stroke=\"#15803d\" stroke-width=\"3\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"103\" y=\"282\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#166534\">Nảy mầm</text><text class=\"en\" x=\"103\" y=\"307\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Sprouting</text></g><rect x=\"236\" y=\"188\" width=\"60\" height=\"62\" fill=\"#d6a96a\" stroke=\"#92400e\" stroke-width=\"2.5\"/><path d=\"M296,188 l16,-9 l0,62 l-16,9 Z\" fill=\"#b98545\" stroke=\"#92400e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M236,188 l16,-9 l60,0 l-16,9 Z\" fill=\"#e7c48f\" stroke=\"#92400e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><ellipse cx=\"304\" cy=\"210\" rx=\"4.5\" ry=\"8\" fill=\"#1e293b\"/><line x1=\"366\" y1=\"206\" x2=\"374\" y2=\"206\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"363.3\" y1=\"214.2\" x2=\"369.8\" y2=\"218.9\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"356.3\" y1=\"219.3\" x2=\"358.8\" y2=\"226.9\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"347.7\" y1=\"219.3\" x2=\"345.2\" y2=\"226.9\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"340.7\" y1=\"214.2\" x2=\"334.2\" y2=\"218.9\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"338\" y1=\"206\" x2=\"330\" y2=\"206\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"340.7\" y1=\"197.8\" x2=\"334.2\" y2=\"193.1\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"347.7\" y1=\"192.7\" x2=\"345.2\" y2=\"185.1\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"356.3\" y1=\"192.7\" x2=\"358.8\" y2=\"185.1\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"363.3\" y1=\"197.8\" x2=\"369.8\" y2=\"193.1\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"352\" cy=\"206\" r=\"9\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"3\"/><path d=\"M334,208 L318,209 M329,202.1 L318,209 L329.8,214.5\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"297\" y=\"282\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#1e40af\">Để nơi sáng</text><text class=\"en\" x=\"297\" y=\"307\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">In daylight</text></g></svg>",
    "alt": {
-    "vi": "Bốn hình nhỏ rời nhau của thí nghiệm hướng sáng không đánh số thứ tự.",
-    "en": "Four unnumbered mini panels of the phototropism experiment."
+    "vi": "Bốn hình nhỏ của thí nghiệm hướng sáng, xếp lộn xộn, không đánh số thứ tự.",
+    "en": "Four unnumbered mini panels of the phototropism experiment, in mixed order."
    }
   },
   "a-trellis": {
@@ -785,21 +794,21 @@
  },
  "cards": {
   "what": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"54\" width=\"152\" height=\"112\" rx=\"14\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><rect x=\"230\" y=\"54\" width=\"152\" height=\"112\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><line x1=\"174\" y1=\"110\" x2=\"217\" y2=\"110\" stroke=\"#2563eb\" stroke-width=\"4\"/><polygon points=\"226,110 217,114.1 217,106\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"94\" y=\"104\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#92400e\">Kích thích</text><text class=\"en\" x=\"94\" y=\"125\" text-anchor=\"middle\" font-size=\"16\" fill=\"#92400e\">Stimulus</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"306\" y=\"104\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#166534\">Phản ứng</text><text class=\"en\" x=\"306\" y=\"125\" text-anchor=\"middle\" font-size=\"16\" fill=\"#166534\">Response</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"24\" width=\"152\" height=\"172\" rx=\"14\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2.5\"/><rect x=\"232\" y=\"24\" width=\"152\" height=\"172\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><line x1=\"117\" y1=\"82\" x2=\"125\" y2=\"82\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"112.2\" y1=\"96.7\" x2=\"118.7\" y2=\"101.4\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"99.7\" y1=\"105.8\" x2=\"102.2\" y2=\"113.4\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"84.3\" y1=\"105.8\" x2=\"81.8\" y2=\"113.4\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"71.8\" y1=\"96.7\" x2=\"65.3\" y2=\"101.4\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"67\" y1=\"82\" x2=\"59\" y2=\"82\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"71.8\" y1=\"67.3\" x2=\"65.3\" y2=\"62.6\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"84.3\" y1=\"58.2\" x2=\"81.8\" y2=\"50.6\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"99.7\" y1=\"58.2\" x2=\"102.2\" y2=\"50.6\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><line x1=\"112.2\" y1=\"67.3\" x2=\"118.7\" y2=\"62.6\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"92\" cy=\"82\" r=\"20\" fill=\"#fbbf24\" stroke=\"#f59e0b\" stroke-width=\"3\"/><path d=\"M174,96 L226,96 M214.6,102.2 L226,96 L214.6,89.8\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M270,106 L322,106 L312,132 L280,132 Z\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M296,106 Q296,78 274,62\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"5\" stroke-linecap=\"round\"/><g transform=\"translate(274 62) rotate(-10) scale(0.6)\"><path d=\"M0,0 C-12,-9 -14,-28 0,-40 C14,-28 12,-9 0,0 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"4.2\" stroke-linejoin=\"round\"/><path d=\"M0,-3 L0,-32\" stroke=\"#15803d\" stroke-width=\"2.5\"/></g><g transform=\"translate(274 62) rotate(-88) scale(0.6)\"><path d=\"M0,0 C-12,-9 -14,-28 0,-40 C14,-28 12,-9 0,0 Z\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"4.2\" stroke-linejoin=\"round\"/><path d=\"M0,-3 L0,-32\" stroke=\"#15803d\" stroke-width=\"2.5\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"92\" y=\"156\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#92400e\">Kích thích</text><text class=\"en\" x=\"92\" y=\"181\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Stimulus</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"308\" y=\"156\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#166534\">Phản ứng</text><text class=\"en\" x=\"308\" y=\"181\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Response</text></g></svg>",
    "alt": {
-    "vi": "Sơ đồ 2 bước cảm ứng: kích thích môi trường dẫn tới phản ứng của sinh vật.",
-    "en": "Two-step response diagram: environmental stimulus leads to organism reaction."
+    "vi": "Mặt Trời là kích thích, mũi tên chỉ sang cây non cong về phía Mặt Trời là phản ứng.",
+    "en": "The Sun is the stimulus; an arrow leads to a seedling bending toward the Sun, the response."
    }
   },
   "mimosa": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"100\" y1=\"154\" x2=\"100\" y2=\"62\" stroke=\"#15803d\" stroke-width=\"4\"/><ellipse cx=\"74\" cy=\"86\" rx=\"22\" ry=\"7\" fill=\"#22c55e\"/><ellipse cx=\"126\" cy=\"86\" rx=\"22\" ry=\"7\" fill=\"#22c55e\"/><ellipse cx=\"74\" cy=\"116\" rx=\"22\" ry=\"7\" fill=\"#22c55e\"/><ellipse cx=\"126\" cy=\"116\" rx=\"22\" ry=\"7\" fill=\"#22c55e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Lá mở xoè</text><text class=\"en\" x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Open leaves</text></g><line x1=\"300\" y1=\"154\" x2=\"300\" y2=\"62\" stroke=\"#15803d\" stroke-width=\"4\"/><ellipse cx=\"292\" cy=\"96\" rx=\"7\" ry=\"18\" fill=\"#16a34a\"/><ellipse cx=\"308\" cy=\"96\" rx=\"7\" ry=\"18\" fill=\"#16a34a\"/><line x1=\"356\" y1=\"86\" x2=\"324.8\" y2=\"94.2\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"318,96 324,91.2 325.6,97.3\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Chạm: cụp lại</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#c2410c\">Touch: folds</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"100\" y1=\"154\" x2=\"100\" y2=\"62\" stroke=\"#15803d\" stroke-width=\"4\"/><ellipse cx=\"74\" cy=\"86\" rx=\"22\" ry=\"7\" fill=\"#22c55e\"/><ellipse cx=\"126\" cy=\"86\" rx=\"22\" ry=\"7\" fill=\"#22c55e\"/><ellipse cx=\"74\" cy=\"116\" rx=\"22\" ry=\"7\" fill=\"#22c55e\"/><ellipse cx=\"126\" cy=\"116\" rx=\"22\" ry=\"7\" fill=\"#22c55e\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"180\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#15803d\">Lá mở xoè</text><text class=\"en\" x=\"100\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Open leaves</text></g><line x1=\"300\" y1=\"154\" x2=\"300\" y2=\"62\" stroke=\"#15803d\" stroke-width=\"4\"/><ellipse cx=\"292\" cy=\"96\" rx=\"7\" ry=\"18\" fill=\"#16a34a\"/><ellipse cx=\"308\" cy=\"96\" rx=\"7\" ry=\"18\" fill=\"#16a34a\"/><line x1=\"356\" y1=\"86\" x2=\"324.8\" y2=\"94.2\" stroke=\"#ea580c\" stroke-width=\"3\"/><polygon points=\"318,96 324,91.2 325.6,97.3\" fill=\"#ea580c\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"180\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#c2410c\">Chạm: cụp lại</text><text class=\"en\" x=\"300\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#c2410c\">Touch: folds</text></g></svg>",
    "alt": {
     "vi": "Cây xấu hổ: bên trái lá mở xoè khi chưa chạm, bên phải lá cụp lại khi ngón tay chạm.",
     "en": "Mimosa plant: left leaves open untouched; right leaves fold immediately when touched."
    }
   },
   "innate-learned": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><circle cx=\"100\" cy=\"92\" r=\"40\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"92\" r=\"22\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"92\" x2=\"140\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"52\" x2=\"100\" y2=\"132\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"100\" cy=\"92\" r=\"7\" fill=\"#1e293b\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Bẩm sinh</text><text class=\"en\" x=\"100\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Innate</text></g><ellipse cx=\"300\" cy=\"112\" rx=\"28\" ry=\"20\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><circle cx=\"318\" cy=\"84\" r=\"14\" fill=\"#d97706\" stroke=\"#92400e\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"174\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Học được</text><text class=\"en\" x=\"300\" y=\"193\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Learned</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"100\" y1=\"82\" x2=\"100\" y2=\"24\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"82\" x2=\"141\" y2=\"41\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"82\" x2=\"158\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"82\" x2=\"141\" y2=\"123\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"82\" x2=\"100\" y2=\"140\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"82\" x2=\"59\" y2=\"123\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"82\" x2=\"42\" y2=\"82\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"82\" x2=\"59\" y2=\"41\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><path d=\"M100,68.8 L109.3,72.7 L113.2,82 L109.3,91.3 L100,95.2 L90.7,91.3 L86.8,82 L90.7,72.7 L100,68.8\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><path d=\"M100,55.6 L118.6,63.4 L126.4,82 L118.6,100.6 L100,108.4 L81.4,100.6 L73.6,82 L81.4,63.4 L100,55.6\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><path d=\"M100,42.5 L128,54 L139.5,82 L128,110 L100,121.5 L72,110 L60.5,82 L72,54 L100,42.5\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><path d=\"M100,29.3 L137.3,44.7 L152.7,82 L137.3,119.3 L100,134.7 L62.7,119.3 L47.3,82 L62.7,44.7 L100,29.3\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/><g transform=\"translate(100 76) scale(0.75)\"><path d=\"M0,4 L-13,-20 L-26,-14\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M0,4 L-15,-6 L-30,0\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M0,4 L-14,8 L-28,14\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M0,4 L-11,20 L-22,26\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M0,4 L13,-20 L26,-14\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M0,4 L15,-6 L30,0\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M0,4 L14,8 L28,14\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M0,4 L11,20 L22,26\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><circle cx=\"0\" cy=\"-6\" r=\"8\" fill=\"#1e293b\"/><ellipse cx=\"0\" cy=\"10\" rx=\"11\" ry=\"13\" fill=\"#334155\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"176\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#1e40af\">Bẩm sinh</text><text class=\"en\" x=\"100\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Innate</text></g><path d=\"M228,146 L380,146\" stroke=\"#a8a29e\" stroke-width=\"3\"/><path d=\"M330,132 q22,-6 20,-30\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/><ellipse cx=\"312\" cy=\"112\" rx=\"28\" ry=\"34\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"3\"/><rect x=\"288\" y=\"106\" width=\"12\" height=\"40\" rx=\"6\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"3\"/><ellipse cx=\"322\" cy=\"140\" rx=\"20\" ry=\"8\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"3\"/><circle cx=\"294\" cy=\"66\" r=\"22\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"3\"/><ellipse cx=\"274\" cy=\"72\" rx=\"12\" ry=\"9\" fill=\"#fbbf24\" stroke=\"#92400e\" stroke-width=\"2.5\"/><circle cx=\"264\" cy=\"70\" r=\"4\" fill=\"#1e293b\"/><circle cx=\"288\" cy=\"60\" r=\"3\" fill=\"#1e293b\"/><path d=\"M304,48 q16,4 12,30 q-12,-6 -14,-26 Z\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"176\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#15803d\">Học được</text><text class=\"en\" x=\"300\" y=\"201\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Learned</text></g></svg>",
    "alt": {
     "vi": "Trái: tập tính bẩm sinh như nhện giăng tơ; phải: tập tính học được như chó ngồi theo lệnh.",
     "en": "Left: innate behaviour like spider spinning web; right: learned behaviour like dog sitting on command."
@@ -811,36 +820,36 @@
   "type": "open",
   "kind": "connect",
   "prompt": {
-   "vi": "Người ta cắm bù nhìn ngoài ruộng lúa để đuổi chim, nhưng sau vài tuần chim lại sà xuống ngay cạnh bù nhìn. Hiện tượng này thuộc loại tập tính nào và giúp chim thích nghi ra sao?",
-   "en": "Farmers place a scarecrow in rice fields to scare birds, yet after a few weeks birds land right next to it. Which type of behaviour is this, and how does it help birds adapt?"
+   "vi": "Tằm chín nhả tơ đóng kén. Ngựa kéo xe dừng lại khi người đánh xe kéo dây cương. Mỗi tập tính thuộc loại nào? Nêu căn cứ và ích lợi của từng tập tính.",
+   "en": "Mature silkworms spin cocoons. A cart horse stops when the driver pulls the reins. Which type is each behaviour? Give your reason and say how each one is useful."
   },
   "points": [
    {
-    "vi": "Đây là tập tính học được (quen nhờn), hình thành qua trải nghiệm lặp lại trong đời sống.",
-    "en": "This is learned behaviour (habituation), formed through repeated experience."
+    "vi": "Tằm đóng kén là bẩm sinh: con tằm nào đến lúc chín cũng làm, không cần học.",
+    "en": "Spinning a cocoon is innate: every mature silkworm does it without learning."
    },
    {
-    "vi": "Thấy bù nhìn đứng yên nhiều lần mà vô hại, chim học được rằng nó không nguy hiểm.",
-    "en": "Seeing the scarecrow never move and cause no harm teaches birds it is safe."
+    "vi": "Ngựa dừng theo dây cương là học được: phải tập nhiều lần mới có.",
+    "en": "Stopping at the reins is learned: it takes many training sessions."
    },
    {
-    "vi": "Nhờ đó chim không tốn năng lượng bay trốn vô ích và tìm được thức ăn hiệu quả hơn.",
-    "en": "This saves energy from useless escapes and helps birds feed more efficiently."
+    "vi": "Kén che chở con nhộng; ngựa dừng đúng lúc giúp xe đi an toàn.",
+    "en": "The cocoon protects the pupa; a horse that stops on time keeps the cart safe."
    }
   ],
   "model": {
-   "vi": "Đây là tập tính học được. Ban đầu chim sợ vật lạ, nhưng sau nhiều lần thấy bù nhìn đứng yên và không gây nguy hiểm, chim học được rằng nó vô hại nên không sợ nữa. Tập tính này giúp chim tiết kiệm năng lượng, không bay trốn vô ích.",
-   "en": "This is a learned behaviour. Birds fear the unfamiliar object at first, but after seeing it stay still and harmless many times, they learn it poses no threat. This saves energy from unnecessary escapes."
+   "vi": "Tằm đóng kén là tập tính bẩm sinh, vì cả loài đều làm mà không cần học. Kén che chở con nhộng. Ngựa dừng khi kéo dây cương là tập tính học được, vì phải tập nhiều lần. Nhờ vậy người đánh xe điều khiển xe an toàn.",
+   "en": "Spinning a cocoon is innate, because the whole species does it without learning. The cocoon protects the pupa. Stopping at the reins is learned, because it takes many training sessions. It lets the driver control the cart safely."
   },
   "explain": {
-   "vi": "Tập tính học được giúp động vật điều chỉnh phản ứng linh hoạt theo môi trường thực tế.",
-   "en": "Learned behaviour lets animals adjust their responses flexibly to real-world conditions."
+   "vi": "Muốn phân loại, hỏi hai điều: cả loài có làm giống nhau không, và có cần tập mới biết không.",
+   "en": "To classify, ask two things: does the whole species do it the same way, and does it need training?"
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><line x1=\"86\" y1=\"152\" x2=\"86\" y2=\"76\" stroke=\"#78350f\" stroke-width=\"5\"/><line x1=\"56\" y1=\"102\" x2=\"116\" y2=\"102\" stroke=\"#78350f\" stroke-width=\"4\"/><circle cx=\"86\" cy=\"64\" r=\"12\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"2\"/><line x1=\"126\" y1=\"74\" x2=\"165.9\" y2=\"51.4\" stroke=\"#2563eb\" stroke-width=\"3\"/><polygon points=\"172,48 167.5,54.2 164.4,48.7\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Ngày 1: bay đi</text><text class=\"en\" x=\"100\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Day 1: flees</text></g><line x1=\"296\" y1=\"152\" x2=\"296\" y2=\"76\" stroke=\"#78350f\" stroke-width=\"5\"/><line x1=\"266\" y1=\"102\" x2=\"326\" y2=\"102\" stroke=\"#78350f\" stroke-width=\"4\"/><circle cx=\"296\" cy=\"64\" r=\"12\" fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\"2\"/><ellipse cx=\"322\" cy=\"92\" rx=\"10\" ry=\"6\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#15803d\">Tuần 3: đậu gần</text><text class=\"en\" x=\"300\" y=\"203\" text-anchor=\"middle\" font-size=\"14\" fill=\"#15803d\">Week 3: stays</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"204\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-dasharray=\"5 5\"/><path d=\"M10,116 C40,104 70,112 106,108 C140,104 172,108 190,122 C160,136 60,140 10,116 Z\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2.5\"/><path d=\"M27,103 l-2,8\" stroke=\"#78716c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M32,103 l-2,8\" stroke=\"#78716c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M37,103 l-2,8\" stroke=\"#78716c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M52,103 l0,8\" stroke=\"#a8a29e\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M60,103 l0,8\" stroke=\"#a8a29e\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M68,103 l0,8\" stroke=\"#a8a29e\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M76,103 l0,8\" stroke=\"#a8a29e\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M90,103 l0,8\" stroke=\"#a8a29e\" stroke-width=\"5\" stroke-linecap=\"round\"/><ellipse cx=\"30\" cy=\"96\" rx=\"8\" ry=\"10\" fill=\"#f5f5f4\" stroke=\"#78716c\" stroke-width=\"2\"/><ellipse cx=\"38.5\" cy=\"94.7\" rx=\"8\" ry=\"10\" fill=\"#f5f5f4\" stroke=\"#78716c\" stroke-width=\"2\"/><ellipse cx=\"47\" cy=\"93.7\" rx=\"8\" ry=\"10\" fill=\"#f5f5f4\" stroke=\"#78716c\" stroke-width=\"2\"/><ellipse cx=\"55.5\" cy=\"93.1\" rx=\"8\" ry=\"10\" fill=\"#f5f5f4\" stroke=\"#78716c\" stroke-width=\"2\"/><ellipse cx=\"64\" cy=\"93.1\" rx=\"8\" ry=\"10\" fill=\"#f5f5f4\" stroke=\"#78716c\" stroke-width=\"2\"/><ellipse cx=\"72.5\" cy=\"93.7\" rx=\"8\" ry=\"10\" fill=\"#f5f5f4\" stroke=\"#78716c\" stroke-width=\"2\"/><ellipse cx=\"81\" cy=\"94.7\" rx=\"8\" ry=\"10\" fill=\"#f5f5f4\" stroke=\"#78716c\" stroke-width=\"2\"/><ellipse cx=\"89.5\" cy=\"96\" rx=\"8\" ry=\"10\" fill=\"#f5f5f4\" stroke=\"#78716c\" stroke-width=\"2\"/><circle cx=\"23\" cy=\"93\" r=\"7.5\" fill=\"#d6d3d1\" stroke=\"#78716c\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"92\" r=\"1.8\" fill=\"#1e293b\"/><ellipse cx=\"146\" cy=\"88\" rx=\"35\" ry=\"22\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><path d=\"M116,82 Q146,64 176,82 M113,90 Q146,76 179,90 M116,98 Q146,88 176,98 M126,72 Q134,90 128,105 M150,67 Q160,88 150,109\" fill=\"none\" stroke=\"#eab308\" stroke-width=\"1.6\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"172\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#334155\">Tằm đóng kén</text><text class=\"en\" x=\"100\" y=\"197\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">Silkworm</text></g><path d=\"M382,146 C380,96 366,58 340,38 L338,16 L326,32 C308,40 290,64 266,84 C254,94 250,108 258,115 C268,122 284,116 294,108 C306,107 318,102 326,94 C328,114 322,132 314,146 Z\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M340,36 C366,52 384,90 386,146 L372,146 C372,104 358,68 336,48 Z\" fill=\"#451a03\"/><circle cx=\"310\" cy=\"60\" r=\"4\" fill=\"#1e293b\"/><circle cx=\"264\" cy=\"100\" r=\"2.8\" fill=\"#451a03\"/><path d=\"M258,110 q10,1 18,-6\" fill=\"none\" stroke=\"#451a03\" stroke-width=\"2\"/><path d=\"M276,76 L290,110 M283,93 L334,46 M326,94 L334,46\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"289\" cy=\"107\" r=\"5\" fill=\"#fde047\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M291,111 Q330,138 392,122\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"4\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"172\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#334155\">Ngựa kéo xe</text><text class=\"en\" x=\"300\" y=\"197\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#334155\">Cart horse</text></g></svg>",
    "alt": {
-    "vi": "Trái: ngày 1 chim bay vội tránh bù nhìn; phải: tuần 3 chim đậu gần bù nhìn.",
-    "en": "Left: Day 1 bird flees scarecrow; right: Week 3 bird perches near scarecrow."
+    "vi": "Trái: con tằm cạnh chiếc kén. Phải: đầu ngựa đeo dây cương.",
+    "en": "Left: a silkworm beside its cocoon. Right: a horse’s head with reins."
    }
   }
  }
@@ -863,7 +872,7 @@
   "h": 225,
   "alt": {
    "vi": "Đôi tay học sinh nhẹ nhàng xoay chậu cây đậu non trên bệ cửa sổ có nắng chiếu xiên từ một bên.",
-   "en": "A teenager hands gently rotating a small potted green bean sprout on a wooden windowsill with sunlight from one side."
+   "en": "A student’s hands gently turning a small pot with a bean seedling on a sunny windowsill."
   }
  },
  {
@@ -880,8 +889,8 @@
   "img": "rice-field-light-trap",
   "h": 225,
   "alt": {
-   "vi": "Một bóng đèn bẫy côn trùng sáng rực treo trên khung gỗ phía trên chậu nước rộng bên bờ ruộng lúa ban đêm.",
-   "en": "A bright electric insect trap lamp hanging on a wooden stand above a shallow water basin beside a rice field at night."
+   "vi": "Một bóng đèn bẫy côn trùng sáng rực treo trên khung gỗ phía trên chậu nước rộng bên bờ ruộng lúa.",
+   "en": "A bright electric insect trap lamp hanging on a wooden stand above a shallow water basin beside a rice field."
   }
  },
  {

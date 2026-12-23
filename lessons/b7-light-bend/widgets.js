@@ -4,8 +4,8 @@
   const ID = 'b7-light-bend';
   const WNAME = ID + '/phototropism-angle';
 
-  // Unified assumed tilt from vertical (degrees) after 0, 2, 4, 6 days toward window light
-  const ANGLES = { 0: 0, 2: 12, 4: 24, 6: 35 };
+  // Unified assumed tilt from vertical (degrees) after 0, 2, 4, 5, 6 days toward window light
+  const ANGLES = { 0: 0, 2: 12, 4: 24, 5: 30, 6: 35 };
 
   function angleAt(day, side) {
     const a = ANGLES[Number(day)] != null ? ANGLES[Number(day)] : 0;
@@ -51,7 +51,7 @@
       '.b7lb-stage svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}'
     );
 
-    // Initial state: day 0, right window (0 deg) — hides 66 deg and 125 deg
+    // Initial state: day 0, right window (0 deg) — hides 60 deg and 125 deg
     let day = 0;
     let side = 'right';
     let compSolved = false;
@@ -75,6 +75,23 @@
     wrap.appendChild(q2Box);
     host.appendChild(wrap);
 
+    function biSvgText(x, y, vi, en, o) {
+      const cfg = o || {};
+      const fs = cfg.size || 21;
+      const enFs = cfg.enSize || 18;
+      const gap = Math.max(25, Math.ceil(fs * 1.15));
+      const g = S.el('g', { class: 'bi-svg' });
+      g.appendChild(S.el('text', {
+        class: 'vi', x, y, 'text-anchor': cfg.anchor || 'middle',
+        'font-size': fs, 'font-weight': cfg.weight || 800, fill: cfg.fill || '#0f172a', text: vi
+      }));
+      g.appendChild(S.el('text', {
+        class: 'en', x, y: y + gap, 'text-anchor': cfg.anchor || 'middle',
+        'font-size': enFs, 'font-weight': 700, fill: cfg.fill || '#0f172a', opacity: 0.85, text: en
+      }));
+      return g;
+    }
+
     function drawPlant() {
       ui.clear(stage);
       const st = angleAt(day, side);
@@ -83,29 +100,26 @@
       const rad = (deg * Math.PI) / 180;
 
       const svg = S.el('svg', {
-        viewBox: '0 0 400 296',
+        viewBox: '0 0 400 310',
         role: 'img',
         'aria-label': 'Thước đo góc độ nghiêng thân cây / Phototropism stem tilt protractor'
       });
-      svg.appendChild(S.el('rect', { x: 6, y: 6, width: 388, height: 284, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      svg.appendChild(S.biText(200, 30, {
-        vi: 'Thước đo góc thân cây (giả sử)',
-        en: 'Stem tilt protractor (assumed)'
-      }, { size: 22, weight: 700, fill: '#0f172a' }));
+      svg.appendChild(S.el('rect', { x: 6, y: 6, width: 388, height: 298, rx: 14, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      svg.appendChild(biSvgText(200, 32, 'Thước đo góc thân cây (giả sử)', 'Stem tilt protractor (assumed)', { size: 21, enSize: 18, weight: 800, fill: '#0f172a' }));
 
-      const cx = 200, cy = 232, len = 110;
+      const cx = 200, cy = 248, len = 104;
 
       // Window light box on chosen side
-      const wx = side === 'right' ? 314 : 16;
-      svg.appendChild(S.el('rect', { x: wx, y: 80, width: 70, height: 96, rx: 10, fill: '#fef3c7', stroke: '#f59e0b', 'stroke-width': 2.5 }));
-      svg.appendChild(S.biText(wx + 35, 122, { vi: 'Cửa sổ', en: 'Window' }, { size: 22, weight: 700, fill: '#b45309' }));
+      const wx = side === 'right' ? 304 : 14;
+      svg.appendChild(S.el('rect', { x: wx, y: 122, width: 82, height: 84, rx: 10, fill: '#fef3c7', stroke: '#f59e0b', 'stroke-width': 2.5 }));
+      svg.appendChild(biSvgText(wx + 41, 156, 'Cửa sổ', 'Window', { size: 21, enSize: 18, weight: 800, fill: '#b45309' }));
 
       // Ground line & vertical dashed reference
-      svg.appendChild(S.el('line', { x1: 92, y1: cy, x2: 308, y2: cy, stroke: '#475569', 'stroke-width': 3 }));
-      svg.appendChild(S.el('line', { x1: cx, y1: cy, x2: cx, y2: 102, stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '6,5' }));
+      svg.appendChild(S.el('line', { x1: 100, y1: cy, x2: 300, y2: cy, stroke: '#475569', 'stroke-width': 3 }));
+      svg.appendChild(S.el('line', { x1: cx, y1: cy, x2: cx, y2: 128, stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '6,5' }));
 
       // Protractor arc
-      svg.appendChild(S.el('path', { d: 'M98,232 A102,102 0 0,1 302,232', fill: 'none', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      svg.appendChild(S.el('path', { d: 'M104,248 A96,96 0 0,1 296,248', fill: 'none', stroke: '#cbd5e1', 'stroke-width': 2 }));
 
       // Pot
       svg.appendChild(S.el('rect', { x: cx - 30, y: cy, width: 60, height: 38, rx: 6, fill: '#fed7aa', stroke: '#c2410c', 'stroke-width': 2 }));
@@ -116,11 +130,8 @@
       svg.appendChild(S.el('line', { x1: cx, y1: cy, x2: tx, y2: ty, stroke: '#15803d', 'stroke-width': 6, 'stroke-linecap': 'round' }));
       svg.appendChild(S.el('circle', { cx: tx, cy: ty, r: 9, fill: '#22c55e', stroke: '#15803d', 'stroke-width': 2 }));
 
-      // Show tilt from vertical (deg) — does NOT leak complement (66) or supplement (125)
-      svg.appendChild(S.biText(200, 78, {
-        vi: `Ngày ${day}: nghiêng ${deg}°`,
-        en: `Day ${day}: tilt ${deg}°`
-      }, { size: 22, weight: 800, fill: '#1d4ed8' }));
+      // Show tilt from vertical (deg) — does NOT leak complement (60) or supplement (125)
+      svg.appendChild(biSvgText(200, 88, `Ngày ${day}: nghiêng ${deg}°`, `Day ${day}: tilt ${deg}°`, { size: 21, enSize: 18, weight: 800, fill: '#1d4ed8' }));
 
       stage.appendChild(svg);
     }
@@ -144,7 +155,7 @@
 
       ui.clear(dayBar);
       dayBar.appendChild(ui.bi({ vi: 'Số ngày đặt cạnh cửa sổ:', en: 'Days by window:' }));
-      [0, 2, 4, 6].forEach((d) => {
+      [0, 2, 4, 5, 6].forEach((d) => {
         dayBar.appendChild(ui.h('button.b7lb-btn' + (day === d ? '.on' : ''), {
           'data-day': String(d),
           onclick: () => {
@@ -161,13 +172,13 @@
       const deg = angleAt(day, side).deg;
       const comp = complement(deg);
       const supp = supplement(comp);
-      const hideComp = !compSolved && day === 4;
+      const hideComp = !compSolved && day === 5;
       const hideSupp = !suppSolved && day === 6;
 
       if (hideComp) {
         readout.appendChild(ui.bi({
-          vi: 'Ngày thứ 4: thân cây nghiêng 24° so với phương thẳng đứng. Hãy tính góc với mặt đất nằm ngang (hai góc có tổng 90°) ở Nhiệm vụ 1 nhé.',
-          en: 'Day 4: stem tilts 24° from vertical. Work out the angle with the level ground (the two sum to 90°) in Task 1.'
+          vi: 'Ngày thứ 5: thân cây nghiêng 30° so với phương thẳng đứng. Hãy tính góc với mặt đất nằm ngang (hai góc có tổng 90°) ở Nhiệm vụ 1 nhé.',
+          en: 'Day 5: stem tilts 30° from vertical. Work out the angle with the level ground (the two sum to 90°) in Task 1.'
         }));
       } else if (hideSupp) {
         readout.appendChild(ui.bi({
@@ -177,7 +188,7 @@
       } else {
         let extraVi = '.';
         let extraEn = '.';
-        if (day === 4 && compSolved) {
+        if (day === 5 && compSolved) {
           extraVi = ` · Góc với mặt đất: ${comp}°.`;
           extraEn = ` · Ground angle: ${comp}°.`;
         } else if (day === 6 && suppSolved) {
@@ -190,24 +201,24 @@
         }));
       }
 
-      // Task 1: Day 4 (24 deg from vertical) -> complement = 66 deg
+      // Task 1: Day 5 (30 deg from vertical) -> complement = 60 deg (distinct from Day 4 in apply)
       ui.clear(q1Box);
       q1Box.appendChild(ui.bi({
-        vi: 'Nhiệm vụ 1: Ở ngày thứ 4, góc giữa thân cây và phương thẳng đứng là 24°. Góc giữa thân cây và mặt đất phía cửa sổ là bao nhiêu độ?',
-        en: 'Task 1: On Day 4, the stem tilts 24° from vertical. What is the angle between the stem and the ground on the window side?'
+        vi: 'Nhiệm vụ 1: Ở ngày thứ 5, góc giữa thân cây và phương thẳng đứng là 30°. Góc giữa thân cây và mặt đất phía cửa sổ là bao nhiêu độ?',
+        en: 'Task 1: On Day 5, the stem tilts 30° from vertical. What is the angle between the stem and the ground on the window side?'
       }));
       const q1Row = ui.h('div.b7lb-bar');
-      ['24', '66', '156'].forEach((v) => {
-        const cls = compSolved && v === '66' ? '.ok' : '';
+      ['30', '60', '150'].forEach((v) => {
+        const cls = compSolved && v === '60' ? '.ok' : '';
         q1Row.appendChild(ui.h('button.b7lb-btn' + cls, {
           'data-q1': v,
           onclick: () => {
-            if (check({ kind: 'comp', day: 4 }, v)) {
+            if (check({ kind: 'comp', day: 5 }, v)) {
               compSolved = true;
-              q1Msg = { vi: 'Đúng! Hai góc này có tổng 90° nên 90° − 24° = 66°.', en: 'Right! The two angles sum to 90°, so 90° − 24° = 66°.' };
+              q1Msg = { vi: 'Đúng! Hai góc này có tổng 90° nên 90° − 30° = 60°.', en: 'Right! The two angles sum to 90°, so 90° − 30° = 60°.' };
               done('check-comp');
             } else {
-              q1Msg = { vi: 'Mặt đất nằm ngang nên phương thẳng đứng vuông góc với nó (90°); lấy 90° trừ 24° nhé.', en: 'The ground is level, so the vertical is perpendicular to it (90°); subtract 24° from 90°.' };
+              q1Msg = { vi: 'Mặt đất nằm ngang nên phương thẳng đứng vuông góc với nó (90°); lấy 90° trừ 30° nhé.', en: 'The ground is level, so the vertical is perpendicular to it (90°); subtract 30° from 90°.' };
             }
             render();
           }

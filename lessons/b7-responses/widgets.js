@@ -397,7 +397,8 @@
       ' M' + (x + 22) + ',' + (y - 30) + ' L' + (x + 18) + ',' + (y - 44) + ' L' + (x + 30) + ',' + (y - 46) + ' M' + (x - 12) + ',' + (y - 36) + ' L' + (x - 2) + ',' + (y - 36) + '" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
   }
   function speech(x, y, w, vi, en, tailX, tailY) {
-    return bubble(x, y, w, 60, tailX, tailY) + KL.svg.t(x + w / 2, y + 27, vi, en, { size: 20, weight: 800, fill: INK });
+    var a = ' x="' + (x + w / 2) + '" text-anchor="middle" fill="' + INK + '" font-weight="800"';   // English at least 18 units high (KL.svg.t would draw it at 16)
+    return bubble(x, y, w, 60, tailX, tailY) + '<g class="bi-svg"><text class="vi"' + a + ' y="' + (y + 25) + '" font-size="21">' + vi + '</text><text class="en"' + a + ' y="' + (y + 50) + '" font-size="18">' + en + '</text></g>';
   }
 
   var ICON = {

@@ -746,6 +746,11 @@ test('c-roots-left: roots bent left means the damp soil is on the left (agrees w
   assert.match(q.options.find((o) => o.correct).text.en, /left/i);
   assert.ok(M.rootAngle({ water: 'left' }, 5) < 0, 'water on the left bends the root left');
   assert.equal(q.options.filter((o) => !o.correct).filter((o) => /left/i.test(o.text.en) && !/right/i.test(o.text.en)).length, 0, 'no wrong option says left');
+  /* second clue: the shoot is straight, so the lamp is right above */
+  assert.match(q.options.find((o) => o.correct).text.en, /Water on the left, lamp right above/);
+  assert.equal(M.shootAngle({ light: 'top' }, 5), 0, 'light from above keeps the shoot straight');
+  assert.ok(M.shootAngle({ light: 'right' }, 5) > 0, 'a lamp on the right would bend it');
+  assert.match(q.figure.alt.en, /shoot grows straight up/);
 });
 
 test('c-buffalo: learned behaviour', () => {
@@ -754,12 +759,15 @@ test('c-buffalo: learned behaviour', () => {
   q.options.filter((o) => !o.correct).forEach((o) => assert.ok(!/^Learned/.test(o.text.en)));
 });
 
-test('p-opposite: light left and water right gives shoot left, root right (the model agrees)', () => {
+test('p-opposite: the lamp moves to the right, the water stays right: shoot and root both right (the model agrees)', () => {
   const q = practice.find((x) => x.id === 'p-opposite');
-  const st = { light: 'left', water: 'right', support: 'none' };
-  assert.ok(M.shootAngle(st, 5) < 0 && M.rootAngle(st, 5) > 0);
+  const before = { light: 'left', water: 'right', support: 'none' }, st = { light: 'right', water: 'right', support: 'none' };
+  assert.ok(M.shootAngle(before, 5) < 0 && M.rootAngle(before, 5) > 0);
+  assert.ok(M.shootAngle(st, 5) > 0 && M.rootAngle(st, 5) > 0);
   assert.match(q.prompt.en, /light is on the left and the water on the right/);
-  assert.match(q.options.find((o) => o.correct).text.en, /Shoot left, root right/);
+  assert.match(q.prompt.en, /moves only the lamp to the right/);
+  assert.match(q.figure.alt.en, /^At first: .*lamp on the left, wet tray on the right/, 'the picture is the starting set-up');
+  assert.match(q.options.find((o) => o.correct).text.en, /^Shoot and root both right$/);
   /* the four combinations are all present exactly once */
   same(q.options.map((o) => o.text.en).sort(), ['Shoot and root both left', 'Shoot and root both right', 'Shoot left, root right', 'Shoot right, root left']);
 });
@@ -773,9 +781,9 @@ test('p-tropism: classify into light / water / touch, each bucket has items, ids
   q.items.forEach((it, i) => { bi(it.text, 'item ' + i); bi(it.feedback, 'item feedback ' + i); assert.ok(q.buckets.some((b) => b.id === it.bucket)); });
   q.buckets.forEach((b) => assert.equal(q.items.filter((it) => it.bucket === b.id).length, 2, b.id + ' has 2 items'));
   const by = (id) => q.items.filter((it) => it.bucket === id).map((it) => it.text.en).join(' | ');
-  assert.match(by('light'), /sun/); assert.match(by('light'), /window/);
+  assert.match(by('light'), /sun/); assert.match(by('light'), /lamp/);
   assert.match(by('water'), /ditch/); assert.match(by('water'), /pipe/);
-  assert.match(by('touch'), /tendril/); assert.match(by('touch'), /pepper/);
+  assert.match(by('touch'), /vine coils/); assert.match(by('touch'), /pepper/);
 });
 
 test('p-behaviour: classify into innate / learned, matches the card model', () => {
@@ -884,7 +892,7 @@ test('the widget wires day button, reset, three segmented controls and the sort 
 
 /* ================= nguồn mở đợt 3 (11/12/2026, tự soạn theo picWater) ================= */
 test('nguồn mở đợt 3: two drip jars, one each side -> roots grow straight down; the picture does not show the roots', () => {
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   const ids = practice.map((x) => x.id);
   assert.equal(ids[ids.indexOf('p-turn-pot') + 1], 'b7-res-whatif-water-both-sides');
   assert.ok(practice.length <= 8);
@@ -901,4 +909,172 @@ test('nguồn mở đợt 3: two drip jars, one each side -> roots grow straight
   assert.equal(rootsOf(s).length, 0, 'no root drawn: the answer is not shown');
   assert.match(s, />\?</);
   [...s.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].forEach((f) => assert.ok(+f[1] >= 18, 'font ' + f[1]));
+});
+
+/* ================= NC-NEON-33 ================= */
+/* ================= Rule 91: EVERY figure of the lesson. ViewBox <= 400 wide; VI >= minVi, EN >= 18; estimated text width 0.55 x size x characters;
+ * four edges of the canvas (2 px) and of the box around the label (16 px in all = 8 px a side); no two labels on top of each other in VI, EN or VI+EN mode;
+ * nested <g transform> and nested <svg> measured (text under a rotation fails); VI/EN lines >= 1.1 x size apart; words and decimals always as a vi/en pair;
+ * EN text (painted grey by css/app.css) never on a dark box ================= */
+const VN91 = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
+const lum = (hex) => { const c = hex.length === 4 ? hex.replace(/#(.)(.)(.)/, '#$1$1$2$2$3$3') : hex; const v = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return (0.299 * v[0] + 0.587 * v[1] + 0.114 * v[2]) / 255; };
+function checkRule91Svg(svg, where, minVi) {
+  minVi = minVi || 21;
+  const vb = svg.match(/^<svg[^>]*viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  assert.ok(vb, where + ': missing viewBox');
+  const W = +vb[1], H = +vb[2];
+  assert.doesNotMatch(svg, /&amp;amp;/, where + ': contains &amp;amp;');
+  assert.ok(W <= 400, where + ': viewBox width ' + W + ' > 400');
+  const attr = (tag, k) => { const x = tag.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return x ? x[1] : null; };
+  const num = (tag, k, d) => { const v = parseFloat(attr(tag, k)); return Number.isNaN(v) ? d : v; };
+  const shift = (top, tag) => {
+    const r = { k: top.k, x: top.x, y: top.y, odd: top.odd };
+    for (const t of (attr(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+      const v = t[2].trim().split(/[\s,]+/).map(Number);
+      if (t[1] === 'translate') { r.x += r.k * v[0]; r.y += r.k * (v[1] || 0); }
+      else if (t[1] === 'scale' && v.length === 1 && v[0] > 0) r.k *= v[0];
+      else r.odd = t[0];   // a rotation or a mirror: allowed for drawings, never for text
+    }
+    return r;
+  };
+  const inner = (top, tag) => {
+    const b = attr(tag, 'viewBox').split(/\s+/).map(Number), k = Math.min(num(tag, 'width', b[2]) / b[2], num(tag, 'height', b[3]) / b[3]);
+    return { k: top.k * k, x: top.x + top.k * (num(tag, 'x', 0) - b[0] * k), y: top.y + top.k * (num(tag, 'y', 0) - b[1] * k), odd: top.odd, bi: top.bi };
+  };
+  const rects = [], texts = [], stack = [{ k: 1, x: 0, y: 0, bi: 0, odd: '' }];
+  let biId = 0;
+  for (const tok of svg.slice(vb[0].length).matchAll(/<g\b([^>]*)>|<\/(?:g|svg)>|<rect\b([^>]*)\/>|<text\b([^>]*)>([\s\S]*?)<\/text>|<svg\b([^>]*)>/g)) {
+    const top = stack[stack.length - 1];
+    if (tok[0] === '</g>' || tok[0] === '</svg>') stack.pop();
+    else if (tok[1] !== undefined) stack.push(Object.assign(shift(top, tok[1]), { bi: /class="bi-svg/.test(tok[1]) ? ++biId : top.bi }));
+    else if (tok[5] !== undefined) stack.push(inner(top, tok[5]));
+    else if (tok[2] !== undefined) {
+      const t = shift(top, tok[2]);
+      if (!t.odd) rects.push({ x: t.x + t.k * num(tok[2], 'x', 0), y: t.y + t.k * num(tok[2], 'y', 0), w: t.k * num(tok[2], 'width', 0), h: t.k * num(tok[2], 'height', 0), fill: attr(tok[2], 'fill') });
+    } else {
+      const a = tok[3], t = shift(top, a), txt = tok[4].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+      assert.doesNotMatch(tok[4], /<tspan/, where + ': tspan is not measured');
+      if (!txt) continue;
+      assert.ok(!t.odd, where + ': transform ' + t.odd + ' is not measured');
+      const cls = (attr(a, 'class') || '').split(' '), fs = t.k * num(a, 'font-size', 0), w = txt.length * 0.55 * fs, x = t.x + t.k * num(a, 'x', 0), y = t.y + t.k * num(a, 'y', 0);
+      const anchor = attr(a, 'text-anchor') || 'start', l = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+      texts.push({ txt, x, y, fs, l, r: l + w, t: y - 0.76 * fs, b: y + 0.2 * fs, vi: cls.includes('vi'), en: cls.includes('en'), bi: top.bi });
+    }
+  }
+  assert.equal(stack.length, 0, where + ': unbalanced groups');
+  for (let id = 1; id <= biId; id++) {
+    const vis = texts.filter((t) => t.bi === id && t.vi), ens = texts.filter((t) => t.bi === id && t.en);
+    if (!vis.length && !ens.length) { texts.filter((t) => t.bi === id).forEach((t) => assert.match(t.txt, /^[\d\W]+$/, where + ': bi-svg group without both languages')); continue; }
+    assert.ok(vis.length && ens.length, where + ': bi-svg group without both languages');
+    const v = vis[vis.length - 1], e = ens[0];
+    assert.ok(e.y - v.y >= 1.1 * v.fs - 1e-6, where + ': VI-EN gap ' + (e.y - v.y) + ' "' + e.txt + '"');
+  }
+  const boxes = rects.filter((r) => r.w > 24 && r.h >= 24 && r.w < W - 1);
+  texts.forEach((t) => {
+    const name = where + ' "' + t.txt + '"';
+    assert.ok(t.fs >= (t.en ? 18 : minVi) - 1e-6, name + ': font-size ' + t.fs);
+    assert.ok(t.vi || t.en ? t.bi : true, name + ': vi/en class outside bi-svg');
+    if (!t.vi && !t.en) assert.ok(!(VN91.test(t.txt) || /\d,\d/.test(t.txt) || /[a-z]{2}/i.test(t.txt)), name + ': no vi/en class');
+    if (t.en) assert.ok(!VN91.test(t.txt) && !/\d,\d/.test(t.txt), name + ': Vietnamese or decimal comma in EN');
+    assert.ok(t.l >= 2 && t.r <= W - 2, name + ': canvas overflow [' + t.l.toFixed(1) + ', ' + t.r.toFixed(1) + ']');
+    assert.ok(t.t >= 2 && t.b <= H - 2, name + ': vertical overflow y=' + t.y);
+    const box = boxes.filter((r) => t.x >= r.x && t.x <= r.x + r.w && t.y >= r.y && t.y <= r.y + r.h).sort((a, b) => a.w * a.h - b.w * b.h)[0];
+    if (box) {
+      assert.ok(t.l >= box.x + 8 && t.r <= box.x + box.w - 8, name + ': box overflow [' + t.l.toFixed(1) + ', ' + t.r.toFixed(1) + '] in [' + box.x + ', ' + (box.x + box.w) + ']');
+      assert.ok(t.t >= box.y + 2 && t.b <= box.y + box.h - 2, name + ': box top/bottom');
+      if (t.en && /^#/.test(box.fill || '')) assert.ok(lum(box.fill) > 0.6, name + ': EN text on a dark box ' + box.fill);
+    }
+  });
+  const modes = { vi: (t) => !t.en, en: (t) => !t.vi, both: () => true };
+  for (const m of Object.keys(modes)) {
+    const on = texts.filter(modes[m]);
+    on.forEach((a, i) => on.slice(i + 1).forEach((b) => assert.ok(a.r <= b.l + 1 || b.r <= a.l + 1 || a.b <= b.t + 1 || b.b <= a.t + 1, where + ' (' + m + '): label overlap "' + a.txt + '" x "' + b.txt + '"')));
+  }
+  return texts;
+}
+function allSvgs91() {
+  const figs = [];
+  (function walk(v, trail) {
+    if (!v || typeof v !== 'object') return;
+    for (const [k, c] of Object.entries(v)) {
+      if (k === 'svg' && typeof c === 'string') figs.push([trail, c]); else walk(c, trail + '.' + ((c && c.id) || k));
+    }
+  })(lesson.steps, 'steps');
+  return figs;
+}
+function rule91Negatives() {
+  const svg = (inner, w) => '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>';
+  const text = (x, y, s, extra) => '<text x="' + x + '" y="' + y + '" ' + (extra || 'text-anchor="middle"') + ' font-size="21">' + s + '</text>';
+  const pair = (enSize, enY) => '<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="21">Nước</text><text class="en" x="100" y="' + enY + '" text-anchor="middle" font-size="' + enSize + '">Water</text></g>';
+  checkRule91Svg(svg('<rect x="100" y="12" width="200" height="90" fill="#fff"/><g transform="translate(100 10)">' + pair(18, 65) + '</g><g transform="rotate(20)"><path d="M0,0"/></g>'), 'pos');
+  const bad = (s, re) => assert.throws(() => checkRule91Svg(s, 'neg'), re);
+  bad(svg(text(385, 56, '1234')), /canvas overflow/);                                  // right edge, centred label
+  bad(svg(text(15, 56, '1234')), /canvas overflow/);                                   // left edge
+  bad(svg(text(30, 56, '1234', 'text-anchor="end"')), /canvas overflow/);              // off-centre anchor
+  bad(svg(text(200, 14, '1234')), /vertical overflow/);
+  bad(svg(text(200, 117, '1234')), /vertical overflow/);
+  bad(svg('<rect x="20" y="20" width="100" height="60"/>' + text(93, 56, '1234')), /box overflow/);
+  bad(svg('<rect x="20" y="20" width="100" height="60"/>' + text(70, 78, '1234')), /box top\/bottom/);
+  bad(svg('<g transform="translate(180 0)"><g transform="translate(190 0)">' + text(5, 56, '1234', 'text-anchor="start"') + '</g></g>'), /canvas overflow/);
+  bad(svg('<g transform="scale(0.8)">' + text(200, 56, '1234') + '</g>'), /font-size/);
+  bad(svg('<svg x="0" y="0" width="200" height="60" viewBox="0 0 400 120">' + text(200, 56, '1234') + '</svg>'), /font-size/);
+  bad(svg('<g transform="rotate(20)">' + text(200, 56, '1234') + '</g>'), /not measured/);
+  bad(svg(text(200, 56, '1234') + text(220, 62, '5678')), /label overlap/);
+  bad(svg(pair(16, 65)), /font-size 16/);
+  bad(svg(pair(18, 60)), /VI-EN gap/);
+  bad(svg(text(200, 56, 'S = dài × rộng')), /no vi\/en class/);
+  bad(svg(text(200, 56, 'light')), /no vi\/en class/);
+  bad(svg(text(200, 56, '2,5')), /no vi\/en class/);
+  bad(svg('<g class="bi-svg"><text class="vi" x="200" y="40" text-anchor="middle" font-size="21">Nước</text></g>'), /without both languages/);
+  bad(svg('<rect x="20" y="10" width="200" height="90" fill="#1e293b"/>' + pair(18, 65)), /dark box/);
+  bad(svg(text(200, 56, '1234'), 480), /width 480/);
+  bad(svg(text(200, 56, '1 &amp;amp; 2')), /amp/);
+}
+
+/* labels written before this lot are 18 units high; new or redrawn figures use 21 */
+const NEW21 = /\.(p-no-nerves|p-opposite|p-light-test|p-shade|a-own|what|mimosa|innate-learned)\.figure$/;
+test('rule 91: every drawn figure of the lesson (labels inside the canvas and their box, English >= 18, no overlap in three modes)', () => {
+  rule91Negatives();
+  const figs = allSvgs91(), drawn = figs.filter(([, s]) => !isPhoto(s));
+  assert.equal(figs.length - drawn.length, 6, 'six photos are skipped, nothing else');
+  assert.ok(drawn.length >= 28, 'all drawings are walked: ' + drawn.length);
+  assert.equal(drawn.filter(([w]) => NEW21.test(w)).length, 8, 'eight figures are held to 21');
+  drawn.forEach(([w, s]) => checkRule91Svg(s, w, NEW21.test(w) ? 21 : 18));
+  drawn.forEach(([w, s]) => assert.ok(count(s, /<(path|line|circle|ellipse|polygon)\b/g) >= 4, w + ' is a picture, not only text'));
+});
+
+test('a-own: silkworm and cart horse, not the scarecrow again; the figure does not name the type', () => {
+  const q = apply.find((x) => x.id === 'a-own');
+  assert.ok(!/scarecrow/i.test(q.prompt.en), 'a-own does not repeat a-scarecrow');
+  assert.match(q.prompt.en, /silkworms/); assert.match(q.prompt.en, /cart horse/i);
+  const seen = q.figure.svg + q.figure.alt.vi + q.figure.alt.en + q.prompt.vi + q.prompt.en;
+  assert.doesNotMatch(seen, /bẩm sinh|học được|innate|learned|không cần ai dạy|training|tập luyện/i);
+  assert.equal(q.points.length, 3);
+  assert.match(q.points[0].en, /innate/); assert.match(q.points[1].en, /learned/);
+});
+
+test('figures do not print the answer to their own question', () => {
+  const p = (id) => practice.find((x) => x.id === id);
+  const shade = p('p-shade').figure, words = (f) => f.svg.replace(/<[^>]+>/g, ' ') + ' ' + f.alt.vi + ' ' + f.alt.en;
+  assert.doesNotMatch(words(shade), /quang hợp|thức ăn|hướng sáng|photosynthesis|food|phototropism|bend|cong/i);
+  assert.match(shade.svg, />\?</);
+  assert.doesNotMatch(words(p('p-no-nerves').figure), /thiếu nước|hướng nước|thirst|hydrotropism|thần kinh|nerve/i);
+  /* p-light-test: panels are read left to right, top to bottom; that order is not the order of the steps */
+  const labels = [...p('p-light-test').figure.svg.matchAll(/<text class="en" x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]+)</g)].sort((a, b) => a[2] - b[2] || a[1] - b[1]).map((m) => m[3]);
+  same(labels, ['5 days', 'Cut hole', 'Sprouting', 'In daylight']);
+  const step = { Sprouting: 0, 'Cut hole': 1, 'In daylight': 2, '5 days': 3 };
+  const order = labels.map((l) => step[l]);
+  assert.ok(order[0] !== 0 && order.some((v, i) => i && v < order[i - 1]), 'mixed order');
+  assert.match(p('p-light-test').figure.alt.en, /mixed order/);
+});
+
+test('prompts <= 35 words; options of a question are of similar length; EN has no he/she for named people', () => {
+  const words = (s) => s.trim().split(/\s+/).length, all = checks.concat(practice, apply);
+  const NEW = ['c-roots-left', 'p-no-nerves', 'p-opposite', 'a-trellis', 'a-light-trap', 'a-habit', 'b7-res-whatif-water-both-sides', 'a-own'];
+  all.filter((q) => NEW.includes(q.id)).forEach((q) => ['vi', 'en'].forEach((l) => assert.ok(words(q.prompt[l]) <= 35, q.id + ' ' + l + ': ' + words(q.prompt[l]) + ' words')));
+  all.filter((q) => q.options && NEW.includes(q.id) && !/whatif/.test(q.id)).forEach((q) => ['vi', 'en'].forEach((l) => {
+    const n = q.options.map((o) => o.text[l].length);
+    assert.ok(Math.min(...n) >= 0.75 * Math.max(...n), q.id + ' ' + l + ' lengths ' + n);
+  }));
+  all.filter((q) => NEW.includes(q.id)).forEach((q) => assert.doesNotMatch(q.prompt.en, /\b(he|she|his|her)\b/i, q.id));
 });
