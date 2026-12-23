@@ -68,8 +68,25 @@
     var q2Row = ui.h('div.kl-row');
     var msgBox = ui.h('div.kl-msg');
 
-    function xOf(i) { return 58 + i * 58; }
-    function yOf(cm) { return 188 - ((cm - 130) / 45) * 124; }
+    function xOf(i) { return 62 + i * 56; }
+    function yOf(cm) { return 192 - (cm - 130) * 3; }
+
+    function biSvgText(x, y, vi, en, opts) {
+      var o = opts || {};
+      var fs = o.size || 21;
+      var enFs = o.enSize || 18;
+      var gap = Math.max(25, Math.ceil(fs * 1.15));
+      var g = S.el('g', { class: 'bi-svg' });
+      g.appendChild(S.el('text', {
+        class: 'vi', x: x, y: y, 'text-anchor': o.anchor || 'middle',
+        'font-size': fs, 'font-weight': o.weight || 800, fill: o.fill || '#1d4ed8', text: vi
+      }));
+      g.appendChild(S.el('text', {
+        class: 'en', x: x, y: y + gap, 'text-anchor': o.anchor || 'middle',
+        'font-size': enFs, 'font-weight': 700, fill: o.fill || '#1d4ed8', opacity: 0.85, text: en
+      }));
+      return g;
+    }
 
     function render() {
       var curRows = ROWS.map(function (r) {
@@ -102,14 +119,14 @@
       }, ui.bi({ vi: '+2 cm', en: '+2 cm' }, 'span')));
 
       ui.clear(stage);
-      var svg = S.el('svg', { viewBox: '0 0 380 232', width: '100%' });
-      svg.appendChild(S.el('rect', { x: 4, y: 4, width: 372, height: 224, rx: 12, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      svg.appendChild(S.biText(190, 24, { vi: 'Chiều cao của Minh (cm, giả sử)', en: 'Minh’s height (cm, assumed)' }, { size: 22, weight: 800, fill: '#1d4ed8' }));
+      var svg = S.el('svg', { viewBox: '0 0 380 236', width: '100%' });
+      svg.appendChild(S.el('rect', { x: 4, y: 4, width: 372, height: 228, rx: 12, fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      svg.appendChild(biSvgText(190, 26, 'Chiều cao Minh (cm, giả sử)', 'Minh height (cm, assumed)', { size: 21, enSize: 18, weight: 800, fill: '#1d4ed8' }));
 
-      svg.appendChild(S.el('line', { x1: 48, y1: 60, x2: 48, y2: 188, stroke: '#475569', 'stroke-width': 2 }));
-      svg.appendChild(S.el('line', { x1: 48, y1: 188, x2: 360, y2: 188, stroke: '#475569', 'stroke-width': 2 }));
-      svg.appendChild(S.el('text', { x: 42, y: 192, 'text-anchor': 'end', 'font-size': 18, 'font-weight': 700, fill: '#475569', text: '130' }));
-      svg.appendChild(S.el('text', { x: 42, y: 82, 'text-anchor': 'end', 'font-size': 18, 'font-weight': 700, fill: '#475569', text: '170' }));
+      svg.appendChild(S.el('line', { x1: 50, y1: 68, x2: 50, y2: 192, stroke: '#475569', 'stroke-width': 2 }));
+      svg.appendChild(S.el('line', { x1: 50, y1: 192, x2: 364, y2: 192, stroke: '#475569', 'stroke-width': 2 }));
+      svg.appendChild(S.el('text', { x: 44, y: 196, 'text-anchor': 'end', 'font-size': 21, 'font-weight': 700, fill: '#475569', text: '130' }));
+      svg.appendChild(S.el('text', { x: 44, y: 78, 'text-anchor': 'end', 'font-size': 21, 'font-weight': 700, fill: '#475569', text: '170' }));
 
       var pts = curRows.map(function (r, i) { return xOf(i) + ',' + Math.round(yOf(r.cm) * 10) / 10; }).join(' ');
       svg.appendChild(S.el('polyline', { points: pts, fill: 'none', stroke: '#1d4ed8', 'stroke-width': 3.5 }));
@@ -130,7 +147,7 @@
           fill: isTarget ? '#c2410c' : '#1d4ed8',
           'data-point': String(r.age)
         }));
-        svg.appendChild(S.el('text', { x: cx, y: 214, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: '#1e293b', text: String(r.age) }));
+        svg.appendChild(S.el('text', { x: cx, y: 220, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 800, fill: '#1e293b', text: String(r.age) }));
       });
       stage.appendChild(svg);
 
@@ -169,7 +186,7 @@
       ui.clear(q2Row);
       q2Row.appendChild(ui.bi({ vi: '2) Trong năm lớn nhanh nhất đó, Minh cao thêm mấy cm?', en: '2) During that fastest year, how many cm did Minh grow?' }, 'span'));
       [
-        { v: 6, vi: '6 cm', en: '6 cm' },
+        { v: 7, vi: '7 cm', en: '7 cm' },
         { v: 10, vi: '10 cm', en: '10 cm' },
         { v: 14, vi: '14 cm', en: '14 cm' }
       ].forEach(function (o) {
