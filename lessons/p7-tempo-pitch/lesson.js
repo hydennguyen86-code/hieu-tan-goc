@@ -1,22 +1,41 @@
 /* Lesson: p7-tempo-pitch — Tốc độ phách BPM và tần số âm Hz
  * Liên môn: KHTN 7 (Bài 13 Độ to và độ cao của âm — KNTT) × Âm nhạc (tốc độ phách BPM) × Toán 7 (đổi đơn vị thời gian, tỉ số).
  * Chủ đề: Ban nhạc lớp em — phân biệt tốc độ phách BPM (thang giây/phút) và tần số âm đơn Hz (thang ms),
- * thay từng biến độc lập so với mẫu gốc, tránh nhầm tăng nhịp là tăng cao độ.
- * Luật 77: mọi SVG dùng viewBox 400, size 21 (>= 17.5 px trên điện thoại 390 px).
+ * thay từng biến độc lập so với mẫu gốc, đọc đồ thị sóng và dự đoán khi đổi cả hai biến.
+ * Luật 91: mọi SVG dùng viewBox width <= 400, VI >= 21, EN >= 18, bi-svg gap >= 24, không chồng chữ.
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL;
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
   function opt(vi, en, correct, feedback) {
     return { text: { vi: vi, en: en }, correct: !!correct, feedback: feedback };
   }
+  function T(x, y, vi, en, opts) {
+    var fs = (opts && opts.size) || 21;
+    var enFs = Math.max(18, fs - 3);
+    var gap = Math.max(24, Math.ceil(fs * 1.15));
+    var anchor = (opts && opts.anchor) || 'middle';
+    var weight = (opts && opts.weight) || '700';
+    var fill = (opts && opts.fill) || '#0f172a';
+    return '<g class="bi-svg">' +
+      '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '" class="vi">' + vi + '</text>' +
+      '<text x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="' + weight + '" fill="' + fill + '" class="en">' + en + '</text>' +
+      '</g>';
+  }
+  function P(x, y, text, opts) {
+    var fs = (opts && opts.size) || 21;
+    var anchor = (opts && opts.anchor) || 'middle';
+    var weight = (opts && opts.weight) || '700';
+    var fill = (opts && opts.fill) || '#475569';
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + text + '</text>';
+  }
 
   function sinePoints(x0, yMid, width, amp, cycles) {
     var pts = [];
-    var steps = 60;
+    var steps = 96;
     for (var i = 0; i <= steps; i++) {
       var frac = i / steps;
       var x = (x0 + frac * width).toFixed(1);
@@ -26,149 +45,133 @@
     return pts.join(' ');
   }
 
+  function line(x1, y1, x2, y2, color, w, extra) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + (w || 2) + '" stroke-linecap="round"' + (extra || '') + '/>';
+  }
+  function panel(x, y, w, h, stroke, fill) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="' + (fill || '#ffffff') + '" stroke="' + stroke + '" stroke-width="2"/>';
+  }
+  /* Beat strip: a time axis of `seconds` seconds, one dot at the start of every beat (true to scale) */
+  function beatStrip(name, x0, y, w, bpm, seconds, color) {
+    var n = bpm / 60 * seconds, out = line(x0, y, x0 + w, y, '#64748b', 2) + line(x0, y - 9, x0, y + 9, '#64748b', 2) + line(x0 + w, y - 9, x0 + w, y + 9, '#64748b', 2);
+    for (var k = 0; k < n; k++) out += '<circle data-beat="' + name + '" cx="' + (x0 + k / n * w).toFixed(1) + '" cy="' + y + '" r="8" fill="' + color + '"/>';
+    return out;
+  }
+  /* Wave strip: `cycles` whole cycles over the width, with its mid line */
+  function waveStrip(name, x0, y, w, amp, cycles, color) {
+    return line(x0, y, x0 + w, y, '#cbd5e1', 1.5) + '<polyline data-wave="' + name + '" points="' + sinePoints(x0, y, w, amp, cycles) + '" fill="none" stroke="' + color + '" stroke-width="3"/>';
+  }
+  function card(h, body, stroke, fill) {
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="392" height="' + (h - 8) + '" rx="14" fill="' + (fill || '#f8fafc') + '" stroke="' + (stroke || '#cbd5e1') + '" stroke-width="1.5"/>' + body.join('') + '</svg>';
+  }
+  var GREY = { fill: '#475569', weight: '600' };
+
   function hookSvg() {
-    return [
-      '<svg viewBox="0 0 400 245" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="237" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>',
-      T(200, 28, 'Cùng nốt 300 Hz: 60 BPM → 120 BPM', 'Same 300 Hz note: 60 → 120 BPM', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      '<rect x="18" y="54" width="174" height="122" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>',
-      T(105, 82, '60 BPM (1/s)', '60 BPM (1/s)', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '700' }),
-      '<circle cx="65" cy="116" r="9" fill="#0284c7"/>',
-      '<circle cx="145" cy="116" r="9" fill="#0284c7"/>',
-      T(105, 156, 'Nốt 300 Hz', '300 Hz note', { size: 21, anchor: 'middle', fill: '#15803d', weight: '600' }),
-      '<rect x="208" y="54" width="174" height="122" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>',
-      T(295, 82, '120 BPM (2/s)', '120 BPM (2/s)', { size: 21, anchor: 'middle', fill: '#b45309', weight: '700' }),
-      '<circle cx="235" cy="116" r="9" fill="#d97706"/>',
-      '<circle cx="275" cy="116" r="9" fill="#d97706"/>',
-      '<circle cx="315" cy="116" r="9" fill="#d97706"/>',
-      '<circle cx="355" cy="116" r="9" fill="#d97706"/>',
-      T(295, 156, 'Độ cao đổi?', 'Pitch changes?', { size: 21, anchor: 'middle', fill: '#b45309', weight: '700' }),
-      T(200, 212, 'Nhịp nhanh gấp đôi: nốt có bổng hơn?', 'Twice as fast: does the note go higher?', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '600' }),
-      '</svg>'
-    ].join('');
+    return card(306, [
+      T(200, 30, 'Cùng nốt 300 Hz: 60 → 120 BPM', 'Same 300 Hz note: 60 → 120 BPM', { fill: '#0c4a6e' }),
+      panel(12, 72, 184, 172, '#0284c7'),
+      P(104, 102, '60 BPM', { fill: '#0369a1' }),
+      beatStrip('hook60', 32, 132, 144, 60, 2, '#0284c7'),
+      P(32, 168, '0', GREY), P(188, 168, '2 s', { fill: '#475569', weight: '600', anchor: 'end' }),
+      T(104, 204, 'Nốt 300 Hz', '300 Hz note', { fill: '#15803d', weight: '600' }),
+      panel(204, 72, 184, 172, '#d97706'),
+      P(296, 102, '120 BPM', { fill: '#b45309' }),
+      beatStrip('hook120', 224, 132, 144, 120, 2, '#d97706'),
+      P(224, 168, '0', GREY), P(380, 168, '2 s', { fill: '#475569', weight: '600', anchor: 'end' }),
+      T(296, 204, 'Độ cao đổi?', 'Pitch changes?', { fill: '#b45309' }),
+      T(200, 268, 'Con nghe nốt sáo thế nào?', 'How does the note sound?', { weight: '600' })
+    ], '#bae6fd', '#f0f9ff');
   }
 
   function whyCard1Svg() {
-    return [
-      '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="217" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 28, '1. Tốc độ phách BPM ở thang giây', '1. Tempo BPM lives on seconds', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      '<rect x="16" y="68" width="144" height="96" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
-      T(88, 106, 'Tăng BPM', 'Raise BPM', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      T(88, 142, 'phách/phút', 'beats/min', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '600' }),
-      '<line x1="166" y1="116" x2="216" y2="116" stroke="#0284c7" stroke-width="3"/>',
-      '<polygon points="216,109 228,116 216,123" fill="#0284c7"/>',
-      T(192, 92, 'Đổi', 'Shifts', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '700' }),
-      '<rect x="234" y="68" width="150" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>',
-      T(309, 106, 'Phách dày hơn', 'Closer beats', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-      T(309, 142, 'cao độ giữ', 'pitch stays', { size: 21, anchor: 'middle', fill: '#166534', weight: '600' }),
-      '</svg>'
-    ].join('');
+    return card(256, [
+      T(200, 32, 'Thang giây: đếm phách', 'Seconds scale: count beats', {}),
+      P(16, 102, '90 BPM', { fill: '#0369a1', anchor: 'start' }), beatStrip('why90', 134, 95, 224, 90, 2, '#0284c7'),
+      P(16, 148, '150 BPM', { fill: '#b45309', anchor: 'start' }), beatStrip('why150', 134, 141, 224, 150, 2, '#d97706'),
+      P(134, 180, '0', GREY), P(246, 180, '1 s', GREY), P(358, 180, '2 s', GREY),
+      T(200, 214, 'Nhịp nhanh hơn, độ cao như cũ', 'Faster beat, same pitch', { fill: '#14532d' })
+    ]);
   }
 
   function whyCard2Svg() {
-    return [
-      '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="217" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 28, '2. Tần số Hz ở thang mili-giây', '2. Frequency Hz lives on ms', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      '<rect x="16" y="68" width="144" height="96" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(88, 106, 'Tăng tần số', 'Raise Hz', { size: 21, anchor: 'middle', fill: '#92400e', weight: '700' }),
-      T(88, 142, 'dao động/s', 'cycles/sec', { size: 21, anchor: 'middle', fill: '#b45309', weight: '600' }),
-      '<line x1="166" y1="116" x2="216" y2="116" stroke="#d97706" stroke-width="3"/>',
-      '<polygon points="216,109 228,116 216,123" fill="#d97706"/>',
-      T(192, 92, 'Đổi', 'Shifts', { size: 21, anchor: 'middle', fill: '#92400e', weight: '700' }),
-      '<rect x="234" y="68" width="150" height="96" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
-      T(309, 106, 'Âm bổng hơn', 'Higher pitch', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      T(309, 142, 'nhịp BPM giữ', 'BPM stays', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '600' }),
-      '</svg>'
-    ].join('');
+    return card(272, [
+      T(200, 32, 'Thang mili-giây: đếm chu kì', 'Milliseconds: count cycles', {}),
+      P(16, 104, '200 Hz', { fill: '#0369a1', anchor: 'start' }), waveStrip('why200', 112, 97, 240, 17, 2, '#0284c7'),
+      P(16, 156, '500 Hz', { fill: '#15803d', anchor: 'start' }), waveStrip('why500', 112, 149, 240, 17, 5, '#15803d'),
+      P(112, 194, '0', GREY), P(232, 194, '5 ms', GREY), P(352, 194, '10 ms', GREY),
+      T(200, 230, 'Nhiều chu kì hơn, âm bổng hơn', 'More cycles, higher pitch', { fill: '#14532d' })
+    ]);
   }
 
   function whyCard3Svg() {
-    return [
-      '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="217" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 28, '3. So sánh công bằng: đổi từng biến', '3. Fair test: vary one at a time', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      '<rect x="16" y="68" width="144" height="96" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
-      T(88, 106, 'Giữ mẫu gốc', 'Keep base', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      T(88, 142, 'đổi 1 biến', 'change 1 var', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '600' }),
-      '<line x1="166" y1="116" x2="216" y2="116" stroke="#15803d" stroke-width="3"/>',
-      '<polygon points="216,109 228,116 216,123" fill="#15803d"/>',
-      T(192, 92, 'Thấy', 'Shows', { size: 21, anchor: 'middle', fill: '#15803d', weight: '700' }),
-      '<rect x="234" y="68" width="150" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>',
-      T(309, 106, 'BPM ≠ Hz', 'BPM ≠ Hz', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-      T(309, 142, 'độc lập nhau', 'independent', { size: 21, anchor: 'middle', fill: '#166534', weight: '600' }),
-      '</svg>'
-    ].join('');
+    var rows = [['Mẫu gốc', 'Baseline', 90, 3, '#0f172a'], ['Đổi BPM', 'BPM only', 150, 3, '#b45309'], ['Đổi Hz', 'Hz only', 90, 5, '#15803d']];
+    var out = [T(178, 32, 'Phách', 'Beats', { fill: '#0369a1' }), T(318, 32, 'Sóng', 'Wave', { fill: '#0369a1' })];
+    rows.forEach(function (r, i) {
+      var y = 96 + 64 * i;
+      if (i) out.push(line(16, y - 32, 384, y - 32, '#e2e8f0', 1.5));
+      out.push(T(56, y, r[0], r[1], { fill: r[4] }));
+      out.push(beatStrip('fair' + i, 122, y + 4, 112, r[2], 2, i === 1 ? '#d97706' : '#94a3b8'));
+      out.push(waveStrip('fair' + i, 262, y + 4, 112, 16, r[3], i === 2 ? '#15803d' : '#94a3b8'));
+    });
+    return card(266, out);
   }
 
   function connectP2Svg() {
-    var wA = sinePoints(64, 96, 280, 18, 3);
-    var wB = sinePoints(64, 174, 280, 18, 6);
-    return [
-      '<svg viewBox="0 0 400 245" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="237" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 26, 'Hai âm cùng 80 BPM · khung 10 ms', 'Two tones · 80 BPM · 10 ms', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      '<line x1="64" y1="96" x2="344" y2="96" stroke="#cbd5e1" stroke-width="1.5"/>',
-      '<polyline points="' + wA + '" fill="none" stroke="#0284c7" stroke-width="3"/>',
-      T(32, 102, 'Âm A', 'A', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '700' }),
-      '<line x1="64" y1="174" x2="344" y2="174" stroke="#cbd5e1" stroke-width="1.5"/>',
-      '<polyline points="' + wB + '" fill="none" stroke="#15803d" stroke-width="3"/>',
-      T(32, 180, 'Âm B', 'B', { size: 21, anchor: 'middle', fill: '#15803d', weight: '700' }),
-      T(64, 222, '0', '0', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      T(204, 222, '5 ms', '5 ms', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      T(344, 222, '10 ms', '10 ms', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      '</svg>'
-    ].join('');
+    return card(264, [
+      T(200, 30, 'Cùng 80 BPM · khung 10 ms', 'Same 80 BPM · 10 ms window', {}),
+      waveStrip('A', 78, 116, 274, 18, 4, '#0284c7'), T(41, 114, 'Âm A', 'Tone A', { fill: '#0369a1' }),
+      waveStrip('B', 78, 190, 274, 18, 8, '#15803d'), T(41, 188, 'Âm B', 'Tone B', { fill: '#15803d' }),
+      P(78, 242, '0', GREY), P(215, 242, '5 ms', GREY), P(352, 242, '10 ms', GREY)
+    ]);
   }
 
   function summarySvg() {
-    return [
-      '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="217" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>',
-      T(200, 28, 'Phân biệt BPM (s) và tần số Hz (ms)', 'BPM (s) vs frequency Hz (ms)', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      '<rect x="14" y="68" width="112" height="84" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>',
-      T(70, 100, 'BPM', 'BPM', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      T(70, 134, 'nhịp (s)', 'pace (s)', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      '<line x1="130" y1="110" x2="156" y2="110" stroke="#0284c7" stroke-width="3"/>',
-      '<polygon points="156,103 166,110 156,117" fill="#0284c7"/>',
-      '<rect x="170" y="68" width="102" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>',
-      T(221, 100, 'Độc lập', 'Separate', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-      T(221, 134, 'so gốc', 'vs base', { size: 21, anchor: 'middle', fill: '#166534', weight: '600' }),
-      '<line x1="276" y1="110" x2="298" y2="110" stroke="#d97706" stroke-width="3"/>',
-      '<polygon points="298,103 308,110 298,117" fill="#d97706"/>',
-      '<rect x="312" y="68" width="76" height="84" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(350, 100, 'Hz', 'Hz', { size: 21, anchor: 'middle', fill: '#92400e', weight: '700' }),
-      T(350, 134, 'cao độ', 'pitch', { size: 21, anchor: 'middle', fill: '#b45309', weight: '600' }),
-      T(200, 194, 'Âm đơn · Tai nghe 20–20 000 Hz', 'Pure tone · Hearing 20–20,000 Hz', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '600' }),
-      '</svg>'
-    ].join('');
+    return card(284, [
+      T(200, 30, 'Hai thang thời gian khác nhau', 'Two different time scales', { fill: '#0c4a6e' }),
+      panel(12, 72, 184, 142, '#0284c7'),
+      P(104, 102, 'BPM', { fill: '#0c4a6e' }), beatStrip('sum', 32, 134, 144, 90, 2, '#0284c7'),
+      T(104, 176, 'Nhịp: giây', 'Tempo: s', { fill: '#0369a1' }),
+      panel(204, 72, 184, 142, '#d97706'),
+      P(296, 102, 'Hz', { fill: '#92400e' }), waveStrip('sum', 224, 134, 144, 16, 3, '#d97706'),
+      T(296, 176, 'Độ cao: ms', 'Pitch: ms', { fill: '#b45309' }),
+      T(200, 244, 'Tai nghe được 20–20 000 Hz', 'We hear 20–20,000 Hz', { fill: '#0369a1', weight: '600' })
+    ], '#bae6fd', '#f0f9ff');
   }
 
-  function kpSvg(titleVi, titleEn, subVi, subEn, bg, stroke) {
-    return [
-      '<svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="6" y="6" width="388" height="118" rx="12" fill="' + bg + '" stroke="' + stroke + '" stroke-width="2"/>',
-      T(200, 44, titleVi, titleEn, { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      T(200, 92, subVi, subEn, { size: 21, anchor: 'middle', fill: '#334155', weight: '600' }),
-      '</svg>'
-    ].join('');
+  /* Key point 1: one minute cut into 60 equal seconds, the first one coloured */
+  function kpBpmSvg() {
+    var out = [T(200, 34, '1 phút = 60 giây', '1 minute = 60 seconds', { fill: '#0c4a6e' }), '<rect data-second="1" x="35" y="78" width="5.5" height="24" fill="#d97706"/>'];
+    for (var i = 0; i <= 60; i++) out.push(line(35 + 5.5 * i, i % 10 ? 84 : 78, 35 + 5.5 * i, 102, '#0284c7', i % 10 ? 1 : 2.5, ' data-tick="1"'));
+    out.push(line(35, 102, 365, 102, '#0284c7', 2.5), T(200, 134, 'Phách mỗi giây = BPM / 60', 'Beats per second = BPM / 60', { fill: '#334155' }));
+    return card(172, out, '#0284c7', '#e0f2fe');
+  }
+  function kpHzSvg() {
+    return card(156, [T(60, 44, 'Trầm', 'Low', { fill: '#b45309' }), waveStrip('low', 120, 46, 250, 22, 2, '#d97706'),
+      T(60, 110, 'Bổng', 'High', { fill: '#15803d' }), waveStrip('high', 120, 112, 250, 22, 6, '#15803d')], '#d97706', '#fffbeb');
+  }
+  /* Key point 3: two separate sliders */
+  function kpFreeSvg() {
+    function slider(y, name, knob, vi, en, color) {
+      return P(20, y + 7, name, { fill: color, anchor: 'start' }) + line(84, y, 214, y, '#94a3b8', 6) + '<circle cx="' + knob + '" cy="' + y + '" r="12" fill="' + color + '"/>' +
+        line(228, y, 262, y, color, 3) + '<polygon points="272,' + y + ' 260,' + (y - 6) + ' 260,' + (y + 6) + '" fill="' + color + '"/>' + T(332, y + 1, vi, en, { fill: color });
+    }
+    return card(152, [slider(42, 'BPM', 180, 'Nhịp', 'Tempo', '#0369a1'), slider(108, 'Hz', 112, 'Độ cao', 'Pitch', '#15803d')], '#15803d', '#f0fdf4');
   }
 
   KL.registerLesson({
     id: 'p7-tempo-pitch',
-    version: 1,
+    version: 2,
     minutes: 25,
     grade: 7,
     subject: 'physics',
     summary: q(
-      'Phân biệt tốc độ phách (BPM, thang giây) với tần số âm đơn (Hz, thang mili-giây); thay từng biến độc lập so với mẫu gốc để tránh nhầm tăng nhịp là tăng cao độ.',
-      'Distinguish beat tempo (BPM, seconds scale) from pure-tone frequency (Hz, milliseconds scale); vary one variable at a time against a baseline to avoid confusing faster tempo with higher pitch.'
+      'Phân biệt tốc độ phách (BPM, thang giây) với tần số âm đơn (Hz, thang mili-giây); đọc đồ thị sóng, kiểm soát biến và dự đoán khi đổi một hoặc cả hai biến.',
+      'Distinguish beat tempo (BPM, seconds scale) from pure-tone frequency (Hz, milliseconds scale); read waveforms, control variables, and predict single- or dual-variable changes.'
     ),
     terms: [
       { vi: 'tốc độ phách (BPM)', en: 'tempo (BPM)', note: q('số phách lặp lại trong một phút (beats per minute); chia cho 60 để ra số phách mỗi giây', 'number of beats per minute; divide by 60 to get beats per second') },
       { vi: 'tần số âm (Hz)', en: 'sound frequency (Hz)', note: q('số dao động nguồn âm thực hiện trong một giây; quyết định độ cao (trầm hay bổng) của âm', 'number of vibrations per second; determines the pitch (low or high) of a sound') },
-      { vi: 'âm đơn', en: 'pure tone', note: q('âm thanh dao động điều hòa với một tần số xác định, biểu diễn bằng một đường hình sin đều', 'a sound oscillating at one single frequency, represented by a regular sine wave') },
+      { vi: 'âm đơn', en: 'pure tone', note: q('âm chỉ có một tần số xác định; đồ thị là đường sóng lặp lại đều đặn', 'a sound with one single frequency; its graph is a wave that repeats evenly') },
       { vi: 'mẫu gốc đối chiếu', en: 'baseline reference', note: q('trạng thái ban đầu giữ cố định (ví dụ 90 BPM · 300 Hz) để so sánh công bằng khi chỉ đổi một biến mỗi lần', 'a fixed starting reference (e.g., 90 BPM · 300 Hz) used for fair comparison when changing one variable at a time') }
     ],
     videos: [
@@ -178,22 +181,22 @@
     steps: {
       hook: {
         scenario: q(
-          'Giả sử trong buổi tập ban nhạc lớp em, bạn Minh thổi một nốt sáo âm đơn 300 Hz theo nhịp 60 BPM (1 phách mỗi giây). Thầy giáo hô: "Giữ nguyên đúng nốt sáo đó, nhưng thổi nhanh nhịp gấp đôi lên 120 BPM!"',
-          'Suppose in class band practice, Minh plays a 300 Hz pure flute note at 60 BPM (1 beat per second). The teacher calls: "Keep that exact same note, but play twice as fast at 120 BPM!"'
+          'Giả sử trong buổi tập ban nhạc, Minh thổi nốt sáo 300 Hz theo nhịp 60 BPM (1 phách mỗi giây). Thầy hô: "Vẫn nốt đó, nhưng nhanh gấp đôi: 120 BPM!"',
+          'Suppose in band practice Minh plays a 300 Hz flute note at 60 BPM (1 beat per second). The teacher calls: "Same note, but twice as fast: 120 BPM!"'
         ),
         prompt: q(
-          'Khi tăng tốc độ nhịp từ 60 BPM lên 120 BPM mà giữ nguyên nốt sáo 300 Hz, độ cao (trầm/bổng) của nốt nhạc thay đổi thế nào?',
-          'When tempo doubles from 60 BPM to 120 BPM while keeping the 300 Hz note, how does the pitch of the note change?'
+          'Nhịp tăng từ 60 lên 120 BPM, nốt sáo vẫn 300 Hz. Độ cao (trầm hay bổng) của nốt nghe thế nào?',
+          'Tempo goes from 60 to 120 BPM while the flute note is still 300 Hz. How does the pitch (low or high) of the note sound?'
         ),
         figure: {
           svg: hookSvg(),
-          alt: q('Hai khung so sánh 60 BPM (1 phách/s) và 120 BPM (2 phách/s) cùng chơi nốt 300 Hz, đặt câu hỏi độ cao có đổi không.', 'Two panels comparing 60 BPM (1 beat/s) and 120 BPM (2 beats/s) on the same 300 Hz note, asking whether pitch changes.')
+          alt: q('Hai khung cùng nốt 300 Hz trong 2 giây: 60 BPM có 2 phách, 120 BPM có 4 phách; câu hỏi là độ cao có đổi không.', 'Two panels with the same 300 Hz note over 2 seconds: 60 BPM has 2 beats, 120 BPM has 4; the question is whether pitch changes.')
         },
         options: [
-          opt('Bổng lên gấp đôi vì tốc độ nhịp đã tăng gấp đôi lên 120 BPM', 'Becomes twice as high in pitch because tempo doubled to 120 BPM', false, q('Tăng BPM chỉ làm các phách đến nhanh hơn, không làm nguồn âm dao động nhanh hơn trong mỗi giây.', 'Raising BPM brings beats closer together without increasing the wave frequency.')),
-          opt('Giữ nguyên độ cao vì tần số dao động của nốt vẫn là 300 Hz', 'Pitch stays unchanged because the note frequency remains 300 Hz', true, q('Đúng rồi! Tốc độ phách BPM và tần số dao động Hz là hai đại lượng độc lập; giữ 300 Hz thì độ cao giữ nguyên.', 'Right! Beat tempo (BPM) and wave frequency (Hz) are independent; keeping 300 Hz keeps the pitch unchanged.')),
-          opt('Trầm đi một nửa vì mỗi phách ngắn lại còn nửa giây', 'Drops to half the pitch because each beat lasts half a second', false, q('Thời gian mỗi phách ngắn lại chỉ là nhịp nhanh hơn, không làm giảm tần số 300 Hz.', 'Shorter beat intervals only speed up the rhythm; they do not lower the 300 Hz frequency.')),
-          opt('Bổng hơn một chút vì gõ dồn dập nghe căng hơn', 'Slightly higher because rapid beats sound tenser', false, q('Nhịp dồn dập chỉ làm bản nhạc nghe gấp gáp hơn; độ cao do tần số quyết định, mà nốt vẫn là 300 Hz nên không bổng lên chút nào.', 'Rapid beats only make the music feel more urgent; pitch is set by frequency, and the note is still 300 Hz, so it is not higher at all.'))
+          opt('Bổng gấp đôi, vì nhịp nhanh gấp đôi', 'Twice as high, since the beat is twice as fast', false, q('Tăng BPM chỉ làm các phách đến nhanh hơn, không làm nguồn âm dao động nhanh hơn trong mỗi giây.', 'Raising BPM brings beats closer together without increasing the wave frequency.')),
+          opt('Không đổi, vì sáo rung không nhanh hơn', 'No change, since the flute vibrates no faster', true, q('Đúng rồi! Tốc độ phách BPM và tần số dao động Hz là hai đại lượng độc lập; giữ 300 Hz thì độ cao giữ nguyên.', 'Right! Beat tempo (BPM) and wave frequency (Hz) are independent; keeping 300 Hz keeps the pitch unchanged.')),
+          opt('Trầm hơn, vì mỗi phách ngắn đi một nửa', 'Lower, since each beat is only half as long', false, q('Thời gian mỗi phách ngắn lại chỉ là nhịp nhanh hơn, không làm giảm tần số 300 Hz.', 'Shorter beat intervals only speed up the rhythm; they do not lower the 300 Hz frequency.')),
+          opt('Bổng hơn một chút, vì nhịp dồn nghe căng', 'Slightly higher, since rapid beats sound tense', false, q('Nhịp dồn dập chỉ làm bản nhạc nghe gấp gáp hơn; độ cao do tần số quyết định, mà nốt vẫn là 300 Hz nên không bổng lên chút nào.', 'Rapid beats only make the music feel more urgent; pitch is set by frequency, and the note is still 300 Hz, so it is not higher at all.'))
         ],
         answer: 1,
         reveal: q(
@@ -204,14 +207,14 @@
 
       explore: {
         intro: q(
-          'Đi đủ 4 chặng: Dự đoán → Thử đổi từng biến BPM và Hz độc lập so với mẫu gốc trên 2 thang thời gian (s và ms) → Giải thích → Tự giải câu mới.',
-          'Complete all 4 stages: Predict → Vary BPM and Hz independently vs baseline on two timescales (s and ms) → Explain → Solve a new case.'
+          'Đi đủ 4 chặng: Dự đoán → Thử đổi từng biến BPM và Hz độc lập so với mẫu gốc trên 2 thang thời gian (s và ms) → Giải thích phép thử công bằng → Đọc đồ thị sóng mới.',
+          'Complete all 4 stages: Predict → Vary BPM and Hz independently vs baseline on two timescales (s and ms) → Explain the fair test → Read a new waveform.'
         ),
         widget: 'p7-tempo-pitch/tempo-pitch-lab',
         tasks: [
           { id: 'predict', auto: true, text: q('Dự đoán thang nào thay đổi khi giữ 300 Hz và tăng nhịp từ 90 BPM lên 120 BPM.', 'Predict which timescale changes when keeping 300 Hz and raising tempo from 90 to 120 BPM.') },
           { id: 'try', auto: true, text: q('Thử hai phép thử độc lập so với mẫu gốc (90 BPM · 300 Hz): đổi riêng BPM và đổi riêng Hz.', 'Run two independent trials against baseline (90 BPM · 300 Hz): change BPM only, then change Hz only.') },
-          { id: 'explain', auto: true, text: q('Giải thích vì sao tăng BPM không làm tăng độ cao (Hz) của nốt nhạc.', 'Explain why raising BPM does not raise the pitch (Hz) of the note.') },
+          { id: 'explain', auto: true, text: q('Giải thích vì sao cần về mẫu gốc để đổi từng biến một.', 'Explain why resetting to baseline isolates one variable at a time.') },
           { id: 'solve', auto: true, text: q('Đọc đồ thị sóng thang ms của Lan để tìm ra Lan đã đổi đại lượng nào.', 'Read Lan’s ms-scale wave graph to find which quantity she changed.') }
         ]
       },
@@ -224,17 +227,17 @@
             items: [
               {
                 svg: whyCard1Svg(),
-                alt: q('Tăng tốc độ phách BPM làm phách dày hơn trên thang giây nhưng không đổi cao độ.', 'Raising BPM packs beats closer on the seconds scale while pitch stays unchanged.'),
+                alt: q('Hai dải phách trong 2 giây: 90 BPM có 3 chấm, 150 BPM có 5 chấm nằm sát nhau hơn.', 'Two beat strips over 2 seconds: 90 BPM has 3 dots, 150 BPM has 5 dots set closer together.'),
                 text: q('BPM (phách/phút) đo tốc độ lặp nhịp trên thang giây (1 phút = 60 s); tăng BPM không làm đổi độ cao nốt.', 'BPM (beats/min) measures rhythm pace on the seconds scale (1 min = 60 s); raising BPM does not change pitch.')
               },
               {
                 svg: whyCard2Svg(),
-                alt: q('Tăng tần số Hz làm sóng âm dày hơn trên thang mili-giây và âm nghe bổng hơn, không đổi BPM.', 'Raising Hz packs more wave cycles on the millisecond scale for higher pitch without changing BPM.'),
+                alt: q('Hai sóng trong 10 ms: âm 200 Hz có 2 chu kì, âm 500 Hz có 5 chu kì.', 'Two waves over 10 ms: the 200 Hz tone has 2 cycles, the 500 Hz tone has 5.'),
                 text: q('Tần số f (Hz = dao động/s) đo tốc độ rung nguồn âm trên thang ms và quyết định độ cao.', 'Frequency f (Hz = cycles/s) measures vibration rate on the ms scale and sets pitch.')
               },
               {
                 svg: whyCard3Svg(),
-                alt: q('Giữ mẫu gốc và đổi từng biến một cho thấy BPM và Hz độc lập nhau.', 'Keeping a baseline and changing one variable at a time shows BPM and Hz are independent.'),
+                alt: q('Ba hàng: mẫu gốc 3 phách, 3 chu kì; đổi BPM thì 5 phách, vẫn 3 chu kì; đổi Hz thì vẫn 3 phách, 5 chu kì.', 'Three rows: baseline 3 beats, 3 cycles; changing BPM gives 5 beats, still 3 cycles; changing Hz gives still 3 beats, 5 cycles.'),
                 text: q('Muốn kết luận nguyên nhân công bằng, phải giữ mẫu gốc và chỉ đổi từng biến một (BPM riêng, Hz riêng).', 'For a fair comparison, keep a baseline and change only one variable at a time (BPM alone, then Hz alone).')
               }
             ]
@@ -244,7 +247,7 @@
             kind: 'model',
             text: q(
               'Nguồn & mô hình: Theo KHTN 7 KNTT Bài 13, tần số là số dao động/s (Hz), tai người nghe khoảng 20–20 000 Hz. Số liệu bài là ví dụ giả sử với âm đơn và nhịp đều.',
-              'Source & model note: Frequency is cycles/s (Hz) and human hearing spans about 20–20,000 Hz (Science 7 KNTT Lesson 13; OpenStax Physics 13.2 & 14.1). Numbers are assumed pure-tone, steady-tempo examples.'
+              'Source and model: In Science 7 KNTT Lesson 13, frequency is the number of vibrations per second (Hz), and people hear about 20–20,000 Hz. The numbers here are assumed examples with pure tones and steady beats.'
             )
           },
           {
@@ -257,10 +260,10 @@
                 'Suppose a lively piece runs at 180 BPM. Converted to seconds, how many beats occur each second?'
               ),
               options: [
-                opt('180 phách/s vì BPM đã tính theo giây', '180 beats/s because BPM is already per second', false, q('BPM là phách mỗi phút (60 giây), nên cần chia 180 cho 60.', 'BPM is beats per minute (60 s), so divide 180 by 60.')),
-                opt('3 phách/s vì lấy 180 chia cho 60', '3 beats/s from dividing 180 by 60', true, q('Đúng! 1 phút = 60 s, nên 180 BPM = 180 / 60 = 3 phách mỗi giây.', 'Correct! 1 min = 60 s, so 180 BPM = 180 / 60 = 3 beats per second.')),
-                opt('30 phách/s vì lấy 180 chia cho 6', '30 beats/s from dividing 180 by 6', false, q('1 phút có 60 giây, không phải 6 giây: 180 / 60 = 3 phách/s.', '1 minute has 60 seconds, not 6: 180 / 60 = 3 beats/s.')),
-                opt('0,3 phách/s vì lấy 60 chia cho 180', '0.3 beats/s from dividing 60 by 180', false, q('Phải lấy số phách (180) chia cho 60 giây để ra 3 phách/s.', 'Divide beats (180) by 60 seconds to get 3 beats/s.'))
+                opt('180 phách/s vì BPM đã tính theo giây', '180 beats/s as BPM is already per second', false, q('BPM là số phách trong một phút. Một phút dài bao nhiêu giây?', 'BPM is the number of beats in one minute. How many seconds is that?')),
+                opt('3 phách/s vì lấy 180 chia cho 60 giây', '3 beats/s from dividing 180 beats by 60 s', true, q('Đúng! 1 phút = 60 s, nên 180 BPM = 180 / 60 = 3 phách mỗi giây.', 'Correct! 1 min = 60 s, so 180 BPM = 180 / 60 = 3 beats per second.')),
+                opt('30 phách/s vì lấy 180 chia cho 6 giây', '30 beats/s from dividing 180 beats by 6 s', false, q('Kiểm lại: 1 phút có 6 giây hay nhiều hơn?', 'Check again: does 1 minute have 6 seconds, or more?')),
+                opt('0,3 phách/s vì lấy 60 chia cho 180', '0.3 beats/s from dividing 60 s by 180', false, q('Phép chia bị ngược: hỏi số phách mỗi giây thì lấy số phách chia cho số giây.', 'The division is upside down: beats per second means beats divided by seconds.'))
               ],
               explain: q('Đổi từ phách/phút (BPM) sang phách/giây: lấy số BPM chia cho 60. Vậy 180 / 60 = 3 phách/s.', 'Convert beats/min (BPM) to beats/s by dividing by 60: 180 / 60 = 3 beats/s.')
             }
@@ -271,16 +274,16 @@
               id: 'p7tp-w2',
               type: 'mcq',
               prompt: q(
-                'Giả sử phím đàn âm đơn 250 Hz được bấm tăng nhịp từ 60 BPM lên 120 BPM trên đúng phím đó. Cặp (dao động/s, phách/s) lúc sau là gì?',
-                'Suppose a 250 Hz pure-tone key is played faster from 60 to 120 BPM on the exact same key. What is (vibrations/s, beats/s) afterward?'
+                'Bốn lần thử: (1) 60 BPM, 250 Hz; (2) 120 BPM, 250 Hz; (3) 60 BPM, 500 Hz; (4) 120 BPM, 500 Hz. Cặp nào cho biết BPM có đổi độ cao không?',
+                'Four trials: (1) 60 BPM, 250 Hz; (2) 120 BPM, 250 Hz; (3) 60 BPM, 500 Hz; (4) 120 BPM, 500 Hz. Which pair shows whether BPM changes pitch?'
               ),
               options: [
-                opt('500 dao động/s và 2 phách/s vì cả hai cùng gấp đôi', '500 vibrations/s and 2 beats/s because both double', false, q('Đúng phím đàn đó nên tần số vẫn là 250 Hz (250 dao động/s), không tăng lên 500.', 'Same key means frequency stays 250 Hz (250 vibrations/s), not 500.')),
-                opt('250 dao động/s và 120 phách/s', '250 vibrations/s and 120 beats/s', false, q('120 BPM là 120 phách mỗi phút, tức 120 / 60 = 2 phách mỗi giây.', '120 BPM is per minute, which is 120 / 60 = 2 beats per second.')),
-                opt('250 dao động/s và 2 phách/s', '250 vibrations/s and 2 beats/s', true, q('Chuẩn! Tần số giữ nguyên 250 dao động/s (250 Hz), còn 120 BPM = 120 / 60 = 2 phách/s.', 'Spot on! Frequency remains 250 vibrations/s (250 Hz), while 120 BPM = 120 / 60 = 2 beats/s.')),
-                opt('125 dao động/s và 2 phách/s', '125 vibrations/s and 2 beats/s', false, q('Tăng nhịp bấm phím không làm giảm tần số 250 Hz của phím đàn.', 'Playing faster does not halve the key frequency of 250 Hz.'))
+                opt('Lần 1 và 4', 'Trials 1 and 4', false, q('Giữa hai lần này có mấy đại lượng thay đổi?', 'How many quantities change between these two?')),
+                opt('Lần 2 và 3', 'Trials 2 and 3', false, q('Ở đây BPM giảm còn Hz tăng. Có biết được cái nào gây ra thay đổi không?', 'Here BPM falls while Hz rises. Can you tell which one caused the change?')),
+                opt('Lần 1 và 2', 'Trials 1 and 2', true, q('Đúng! Chỉ BPM thay đổi, còn tần số giữ nguyên.', 'Right! Only BPM changes; the frequency stays the same.')),
+                opt('Lần 1 và 3', 'Trials 1 and 3', false, q('Hai lần này cùng BPM. Vậy có thử được tác dụng của BPM không?', 'These share the same BPM. Can they test what BPM does?'))
               ],
-              explain: q('Phím đàn không đổi nên tần số vẫn là 250 Hz (250 dao động/s); nhịp 120 BPM tương ứng 120 / 60 = 2 phách/s.', 'Same key keeps frequency at 250 Hz (250 vibrations/s); 120 BPM equals 120 / 60 = 2 beats/s.')
+              explain: q('Muốn thử BPM thì chỉ được đổi BPM. Lần 1 và 2 cùng 250 Hz nên so công bằng; lần 3 và 4 cũng dùng được.', 'To test BPM, change only BPM. Trials 1 and 2 share 250 Hz, so the test is fair; trials 3 and 4 would work too.')
             }
           }
         ]
@@ -289,23 +292,23 @@
       summary: {
         figure: {
           svg: summarySvg(),
-          alt: q('Sơ đồ tổng hợp: BPM đo nhịp trên thang giây, độc lập với tần số Hz đo cao độ trên thang mili-giây.', 'Summary diagram: BPM measures tempo on the seconds scale, independent of frequency Hz setting pitch on the ms scale.')
+          alt: q('Bên trái: dải phách BPM trên thang giây. Bên phải: đường sóng Hz trên thang mili-giây. Tai nghe được khoảng 20–20 000 Hz.', 'Left: a BPM beat strip on the seconds scale. Right: an Hz wave on the millisecond scale. We hear about 20–20,000 Hz.')
         },
         keyPoints: [
           {
-            svg: kpSvg('BPM = phách / phút (thang s)', 'BPM = beats / min (s scale)', 'Đổi sang giây: lấy BPM : 60', 'Per second: divide BPM by 60', '#e0f2fe', '#0284c7'),
-            alt: q('BPM là số phách mỗi phút trên thang giây; đổi ra phách/giây bằng cách chia cho 60.', 'BPM is beats per minute on the seconds scale; divide by 60 for beats per second.'),
+            svg: kpBpmSvg(),
+            alt: q('Một phút chia thành 60 giây; số phách mỗi giây bằng BPM chia cho 60.', 'One minute cut into 60 seconds; beats per second equal BPM divided by 60.'),
             text: q('BPM đo tốc độ phách (thang giây): số phách/s = BPM / 60.', 'BPM measures beat tempo (seconds scale): beats/s = BPM / 60.')
           },
           {
-            svg: kpSvg('Hz = dao động / s (thang ms)', 'Hz = cycles / s (ms scale)', 'Tần số càng lớn, âm càng bổng', 'Higher frequency, higher pitch', '#fef3c7', '#d97706'),
-            alt: q('Tần số Hz là số dao động trong 1 giây, quyết định độ cao âm và quan sát trên thang mili-giây.', 'Frequency in Hz is cycles per second, determining pitch on the millisecond scale.'),
+            svg: kpHzSvg(),
+            alt: q('Âm trầm có sóng thưa, âm bổng có sóng dày trong cùng khoảng thời gian.', 'A low tone has a spread-out wave, a high tone a dense wave over the same time.'),
             text: q('Tần số Hz quyết định độ cao của âm (thang ms).', 'Frequency in Hz determines pitch (millisecond scale).')
           },
           {
-            svg: kpSvg('BPM và Hz độc lập nhau', 'BPM and Hz are independent', 'Nhịp: giây · Sóng: ms', 'Beats: s · Waves: ms', '#dcfce7', '#15803d'),
-            alt: q('Tốc độ phách BPM và tần số Hz độc lập nhau; tăng nhịp không làm tăng cao độ.', 'Tempo BPM and frequency Hz are independent; faster tempo does not raise pitch.'),
-            text: q('Mỗi đại lượng đọc trên thang thời gian riêng.', 'Read each quantity on its own time scale.')
+            svg: kpFreeSvg(),
+            alt: q('Hai thanh trượt riêng: thanh BPM chỉ chỉnh nhịp, thanh Hz chỉ chỉnh độ cao.', 'Two separate sliders: the BPM slider sets tempo only, the Hz slider sets pitch only.'),
+            text: q('Đọc từng đại lượng trên thang thời gian riêng và kiểm soát biến.', 'Read each quantity on its own timescale and control variables.')
           }
         ],
         links: [
@@ -328,7 +331,7 @@
             answer: 24,
             unit: q('phách', 'beats'),
             tolerance: 0,
-            wrongFeedback: q('15 giây bằng 1/4 phút (15 / 60 = 0,25 phút), nên số phách là 96 × 15 / 60 = 24 phách.', '15 seconds is 1/4 of a minute (15 / 60 = 0.25 min), so beats = 96 × 15 / 60 = 24 beats.'),
+            wrongFeedback: q('15 giây là mấy phần của 1 phút? Số phách cũng giảm theo như vậy.', 'What fraction of a minute is 15 seconds? The number of beats shrinks the same way.'),
             explain: q('Đổi 15 s = 15 / 60 = 0,25 phút (hoặc 96 / 60 = 1,6 phách/s). Số phách trong 15 s là 96 × 0,25 = 24 phách.', '15 s = 15 / 60 = 0.25 min (or 96 / 60 = 1.6 beats/s). Beats in 15 s = 96 × 0.25 = 24 beats.')
           },
           {
@@ -338,32 +341,32 @@
             skills: ['visual', 'concept'],
             figure: {
               svg: connectP2Svg(),
-              alt: q('Hai đường sóng âm đơn trong khung 10 ms ở cùng nhịp 80 BPM: Âm A có 3 chu kì, Âm B có 6 chu kì.', 'Two pure-tone waveforms in a 10 ms window at the same 80 BPM: Sound A shows 3 cycles, Sound B shows 6 cycles.')
+              alt: q('Hai đường sóng âm đơn trong khung 10 ms ở cùng nhịp 80 BPM: Âm A có 4 chu kì, Âm B có 8 chu kì.', 'Two pure-tone waveforms in a 10 ms window at the same 80 BPM: Tone A shows 4 cycles, Tone B shows 8 cycles.')
             },
             prompt: q(
-              'Quan sát hai đường sóng âm đơn trong khung 10 ms ở trên (cả hai đều chơi ở cùng nhịp 80 BPM). Nhận xét nào đúng về tần số và độ cao?',
-              'Inspect the two pure-tone waves in the 10 ms window above (both played at 80 BPM). Which statement about frequency and pitch is right?'
+              'Quan sát hai đường sóng âm đơn trong khung 10 ms ở trên (cùng nhịp 80 BPM). Nhận xét nào đúng về tần số và độ cao?',
+              'Look at the two pure-tone waves in the 10 ms window above (both at 80 BPM). Which statement about frequency and pitch is right?'
             ),
             options: [
-              opt('Âm A là 300 Hz, Âm B là 600 Hz; Âm B bổng hơn còn tốc độ nhịp như nhau', 'Sound A is 300 Hz, Sound B is 600 Hz; B is higher in pitch at the same tempo', true, q('Đúng! 10 ms = 0,01 s: Âm A có 3 / 0,01 = 300 Hz, Âm B có 6 / 0,01 = 600 Hz (bổng hơn), còn nhịp cùng 80 BPM.', 'Correct! 10 ms = 0.01 s: A has 3 / 0.01 = 300 Hz, B has 6 / 0.01 = 600 Hz (higher pitch), both at 80 BPM.')),
-              opt('Âm A là 30 Hz, Âm B là 60 Hz; Âm B có nhịp nhanh gấp đôi Âm A', 'Sound A is 30 Hz, Sound B is 60 Hz; B has twice the tempo of A', false, q('10 ms = 0,01 s nên phải chia cho 0,01 (ra 300 Hz và 600 Hz), và đề nêu cả hai cùng 80 BPM.', '10 ms = 0.01 s gives 300 Hz and 600 Hz, and both share 80 BPM.')),
-              opt('Âm A và Âm B có cùng độ cao vì cùng chơi ở nhịp 80 BPM', 'Sound A and Sound B have the same pitch because both play at 80 BPM', false, q('Cùng BPM chỉ là cùng tốc độ nhịp; Âm B có số chu kì gấp đôi trong 10 ms nên bổng hơn.', 'Same BPM means same tempo; B has twice as many cycles in 10 ms so it is higher in pitch.')),
-              opt('Âm A bổng hơn Âm B vì sóng của Âm A thưa hơn trong 10 ms', 'Sound A is higher in pitch because its wave is more spread out in 10 ms', false, q('Sóng càng thưa thì tần số càng nhỏ và âm càng trầm, không phải bổng hơn.', 'More spread-out waves mean lower frequency and lower pitch, not higher.'))
+              opt('Âm A là 400 Hz, Âm B là 800 Hz; B bổng hơn', 'A is 400 Hz, B is 800 Hz; B is higher in pitch', true, q('Đúng! 10 ms = 0,01 s: Âm A có 4 / 0,01 = 400 Hz, Âm B có 8 / 0,01 = 800 Hz nên bổng hơn.', 'Right! 10 ms = 0.01 s: A has 4 / 0.01 = 400 Hz and B has 8 / 0.01 = 800 Hz, so B is higher.')),
+              opt('Âm A là 40 Hz, Âm B là 80 Hz; B có nhịp nhanh hơn', 'A is 40 Hz, B is 80 Hz; B has a faster tempo', false, q('10 ms là mấy phần của 1 giây? Và đề cho nhịp của hai âm thế nào?', 'What part of 1 second is 10 ms? And what does the question say about the two tempos?')),
+              opt('Hai âm có cùng độ cao vì đều chơi ở 80 BPM', 'Both have the same pitch as both are at 80 BPM', false, q('Cùng BPM chỉ là cùng nhịp. Hãy đếm số chu kì của mỗi sóng trong 10 ms.', 'The same BPM only means the same tempo. Count the cycles of each wave in 10 ms.')),
+              opt('Âm A bổng hơn B vì sóng A thưa hơn trong 10 ms', 'A is higher as its wave is wider in 10 ms', false, q('Sóng thưa nghĩa là ít dao động hơn trong cùng thời gian. Âm như thế trầm hay bổng?', 'A spread-out wave means fewer vibrations in the same time. Is such a tone low or high?'))
             ],
-            explain: q('Trong 10 ms = 0,01 s, Âm A thực hiện 3 chu kì (300 Hz) và Âm B thực hiện 6 chu kì (600 Hz), nên Âm B bổng hơn dù cùng nhịp 80 BPM.', 'In 10 ms = 0.01 s, A completes 3 cycles (300 Hz) and B completes 6 cycles (600 Hz), so B is higher in pitch at the same 80 BPM.'),
+            explain: q('Trong 10 ms = 0,01 s, Âm A có 4 chu kì (400 Hz), Âm B có 8 chu kì (800 Hz). Âm B bổng hơn dù cùng nhịp 80 BPM.', 'In 10 ms = 0.01 s, A has 4 cycles (400 Hz) and B has 8 cycles (800 Hz). B is higher in pitch even at the same 80 BPM.'),
             variants: [
               {
                 prompt: q(
-                  'Cũng với khung thời gian 10 ms (0,01 s) như hình trên, nếu một âm đơn khác vẽ được đúng 5 chu kì trọn vẹn thì tần số của nó là bao nhiêu?',
-                  'Using the same 10 ms (0.01 s) window as above, if another pure tone completes exactly 5 full cycles, what is its frequency?'
+                  'Cũng với khung thời gian 10 ms (0,01 s) như hình trên, nếu một âm đơn khác vẽ được đúng 7 chu kì trọn vẹn thì tần số của nó là bao nhiêu?',
+                  'Using the same 10 ms (0.01 s) window as above, if another pure tone completes exactly 7 full cycles, what is its frequency?'
                 ),
                 options: [
-                  opt('50 Hz vì lấy 5 × 10', '50 Hz from 5 × 10', false, q('10 ms = 0,01 s, nên trong 1 giây (1 000 ms) có 5 × 100 = 500 chu kì (500 Hz).', '10 ms = 0.01 s, so 1 second (1,000 ms) holds 5 × 100 = 500 cycles (500 Hz).')),
-                  opt('500 Hz vì 5 chu kì trong 0,01 s ứng với 500 chu kì trong 1 s', '500 Hz because 5 cycles in 0.01 s equals 500 cycles in 1 s', true, q('Chính xác! f = 5 / 0,01 s = 500 Hz.', 'Exact! f = 5 / 0.01 s = 500 Hz.')),
-                  opt('5 Hz vì đếm được 5 chu kì trên hình', '5 Hz because there are 5 cycles shown', false, q('5 là số chu kì trong 10 ms, không phải trong 1 giây.', '5 is the cycles in 10 ms, not in 1 second.')),
-                  opt('5 000 Hz vì lấy 5 × 1 000', '5,000 Hz from 5 × 1,000', false, q('1 giây gấp 100 lần 10 ms (1 000 / 10 = 100), nên 5 × 100 = 500 Hz.', '1 second is 100 times 10 ms (1,000 / 10 = 100), giving 5 × 100 = 500 Hz.'))
+                  opt('70 Hz', '70 Hz', false, q('Con đang nhân 7 với 10. Trong 1 giây có bao nhiêu khung 10 ms?', 'You multiplied 7 by 10. How many 10 ms windows fit in 1 second?')),
+                  opt('700 Hz', '700 Hz', true, q('Đúng! f = 7 / 0,01 s = 700 Hz.', 'Right! f = 7 / 0.01 s = 700 Hz.')),
+                  opt('7 Hz', '7 Hz', false, q('7 là số chu kì trong 10 ms, không phải trong 1 giây.', '7 is the number of cycles in 10 ms, not in 1 second.')),
+                  opt('7 000 Hz', '7,000 Hz', false, q('Con đang nhân 7 với 1 000. 1 giây gấp mấy lần 10 ms?', 'You multiplied 7 by 1,000. How many times longer than 10 ms is 1 second?'))
                 ],
-                explain: q('Vì 1 s = 1 000 ms = 100 × 10 ms, nên 5 chu kì trong 10 ms tương ứng 5 × 100 = 500 dao động/s = 500 Hz.', 'Since 1 s = 1,000 ms = 100 × 10 ms, 5 cycles in 10 ms equal 5 × 100 = 500 cycles/s = 500 Hz.')
+                explain: q('Vì 1 s = 1 000 ms = 100 × 10 ms, nên 7 chu kì trong 10 ms ứng với 7 × 100 = 700 dao động/s = 700 Hz.', 'Since 1 s = 1,000 ms = 100 × 10 ms, 7 cycles in 10 ms equal 7 × 100 = 700 cycles/s = 700 Hz.')
               }
             ]
           },
@@ -373,29 +376,29 @@
             type: 'mcq',
             skills: ['reason', 'concept'],
             prompt: q(
-              'Bạn Huy gõ một thanh kim loại phát âm đơn 500 Hz nhanh dần từ 70 BPM lên 140 BPM rồi kết luận: "Vì mình gõ nhanh gấp đôi nên tần số âm tăng lên 1 000 Hz và tiếng kêu bổng hơn." Huy sai ở điểm nào?',
-              'Huy taps a 500 Hz metal bar faster from 70 BPM to 140 BPM and concludes: "Since I tapped twice as fast, the frequency doubled to 1,000 Hz and the pitch rose." Where is Huy wrong?'
+              'Lần 1: 90 BPM, 6 chu kì trong 20 ms. Lần 2: 120 BPM, 6 chu kì trong 20 ms. Lan nói lần 2 bổng hơn vì nhanh hơn. Điều gì cho thấy Lan sai?',
+              'Trial 1: 90 BPM, 6 cycles in 20 ms. Trial 2: 120 BPM, 6 cycles in 20 ms. Lan says trial 2 is higher because it is faster. Which fact shows Lan is wrong?'
             ),
             options: [
-              opt('Huy nhầm BPM với tần số Hz; thanh vẫn rung 500 Hz', 'Huy mixed up BPM and Hz; the bar stays at 500 Hz', true, q('Đúng! Gõ nhanh hơn chỉ tăng BPM (số lần gõ/phút), còn tần số dao động riêng của thanh kim loại vẫn giữ 500 Hz.', 'Right! Tapping faster raises BPM only; the metal bar still vibrates at 500 Hz.')),
-              opt('Huy nhân sai số học vì 140 không gấp đôi 70', 'Huy made an arithmetic mistake because 140 is not twice 70', false, q('140 đúng bằng 2 × 70; lỗi của Huy là cho rằng tăng BPM làm tăng tần số Hz.', '140 is indeed 2 × 70; Huy\'s error is thinking higher BPM raises Hz.')),
-              opt('Huy quên rằng thanh kim loại 500 Hz nằm ngoài ngưỡng nghe của người', 'Huy forgot that a 500 Hz metal bar is outside human hearing', false, q('500 Hz nằm hoàn toàn trong ngưỡng nghe của người (20 Hz – 20 000 Hz).', '500 Hz sits well inside human hearing (20 Hz – 20,000 Hz).')),
-              opt('Huy đúng vì gõ nhanh làm thanh rung mạnh nên bổng hơn', 'Huy is right: faster hits vibrate harder, so higher', false, q('Rung mạnh hơn (biên độ lớn) chỉ làm tiếng to hơn, không làm bổng hơn; thanh vẫn rung 500 Hz nên Huy chưa đúng.', 'Harder vibration (bigger amplitude) only makes it louder, not higher; the bar still vibrates at 500 Hz, so Huy is wrong.'))
+              opt('Số chu kì trong 20 ms không đổi', 'The cycles in 20 ms stay the same', true, q('Đúng! Số chu kì không đổi nên tần số và độ cao cũng không đổi.', 'Right! The same cycle count means the same frequency and pitch.')),
+              opt('Nhịp chỉ tăng thêm có 30 BPM', 'The tempo rises by only 30 BPM', false, q('Tăng nhiều hay ít thì BPM vẫn là số phách. Độ cao xem ở đâu?', 'Large or small, BPM counts beats. Where do you read pitch?')),
+              opt('Khung 20 ms ngắn hơn một phách', '20 ms is shorter than one beat', false, q('Điều này đúng, nhưng nó có cho biết nốt nào bổng hơn không?', 'True, but does it tell you which note is higher?')),
+              opt('Mỗi phút, lần 2 có nhiều phách hơn', 'Trial 2 has more beats per minute', false, q('Nhiều phách hơn nghĩa là nhanh hơn. Lan đã nói điều đó rồi.', 'More beats means faster. Lan has already said that.'))
             ],
-            explain: q('Tốc độ gõ (BPM) chỉ đổi khoảng thời gian giữa các tiếng gõ; tần số dao động riêng (500 Hz) và độ cao của thanh kim loại không đổi.', 'Tapping tempo (BPM) changes only the gap between taps; the bar\'s natural frequency (500 Hz) and pitch stay unchanged.'),
+            explain: q('Cả hai lần đều có 6 chu kì trong 0,02 s, tức 300 Hz. Nhịp nhanh lên mà độ cao vẫn vậy.', 'Both trials show 6 cycles in 0.02 s, which is 300 Hz. The tempo goes up but the pitch stays put.'),
             variants: [
               {
                 prompt: q(
-                  'Bạn Mai so sánh đoạn nhạc 1 (80 BPM, nốt 260 Hz) với đoạn nhạc 2 (120 BPM, nốt 520 Hz) rồi kết luận: "Tăng nhịp BPM làm nốt nhạc bổng hơn." Cách thí nghiệm của Mai sai ở chỗ nào?',
-                  'Mai compares Clip 1 (80 BPM, 260 Hz) with Clip 2 (120 BPM, 520 Hz) and concludes: "Faster BPM makes notes higher in pitch." What is wrong with Mai\'s test?'
+                  'Lần 1: 80 BPM, 4 chu kì trong 10 ms. Lần 2: 160 BPM, 4 chu kì trong 10 ms. Huy nói lần 2 bổng hơn vì nhanh gấp đôi. Điều gì cho thấy Huy sai?',
+                  'Trial 1: 80 BPM, 4 cycles in 10 ms. Trial 2: 160 BPM, 4 cycles in 10 ms. Huy says trial 2 is higher because it is twice as fast. Which fact shows Huy is wrong?'
                 ),
                 options: [
-                  opt('Mai đổi đồng thời cả BPM lẫn Hz nên không thể quy kết cao độ đổi do BPM', 'Mai changed both BPM and Hz together, so she cannot blame BPM for the pitch change', true, q('Chính xác! Muốn kiểm tra tác dụng của BPM, phải giữ nguyên 260 Hz và chỉ đổi BPM từ 80 lên 120.', 'Exact! To test BPM fairly, keep 260 Hz fixed and vary only BPM from 80 to 120.')),
-                  opt('Mai chọn 80 BPM quá chậm nên không đo được độ cao của âm', 'Mai chose 80 BPM which is too slow to measure pitch', false, q('Độ cao phụ thuộc tần số Hz (260 Hz đo rất rõ), không phụ thuộc BPM chậm hay nhanh.', 'Pitch depends on Hz (260 Hz is easy to hear), not on slow or fast BPM.')),
-                  opt('Mai quên đổi tần số 260 Hz sang đơn vị BPM trước khi so sánh', 'Mai forgot to convert 260 Hz into BPM before comparing', false, q('Lỗi cốt lõi là đổi cùng lúc hai biến độc lập khiến thí nghiệm không công bằng.', 'The core flaw is changing two independent variables at once, making the comparison unfair.')),
-                  opt('Mai cần tăng BPM lên 260 BPM để khớp số 260 Hz', 'Mai must raise BPM to 260 BPM to match 260 Hz', false, q('BPM và Hz là hai đại lượng khác nhau, không cần có cùng con số.', 'BPM and Hz measure different things and do not need the same numerical value.'))
+                  opt('Số chu kì trong 10 ms không đổi', 'The cycles in 10 ms stay the same', true, q('Đúng! Số chu kì không đổi nên tần số và độ cao cũng không đổi.', 'Right! The same cycle count means the same frequency and pitch.')),
+                  opt('Nhịp chỉ tăng thêm có 80 BPM', 'The tempo rises by only 80 BPM', false, q('Tăng nhiều hay ít thì BPM vẫn là số phách. Độ cao xem ở đâu?', 'Large or small, BPM counts beats. Where do you read pitch?')),
+                  opt('Khung 10 ms ngắn hơn một phách', '10 ms is shorter than one beat', false, q('Điều này đúng, nhưng nó có cho biết nốt nào bổng hơn không?', 'True, but does it tell you which note is higher?')),
+                  opt('Mỗi phút, lần 2 có nhiều phách hơn', 'Trial 2 has more beats per minute', false, q('Nhiều phách hơn nghĩa là nhanh hơn. Huy đã nói điều đó rồi.', 'More beats means faster. Huy has already said that.'))
                 ],
-                explain: q('Khi hai biến (BPM và Hz) cùng thay đổi một lúc, không thể kết luận biến nào gây ra sự thay đổi độ cao; cần giữ nguyên một biến để so với mẫu gốc.', 'Changing both BPM and Hz simultaneously prevents isolating which variable caused the pitch change; keep one fixed against baseline.')
+                explain: q('Cả hai lần đều có 4 chu kì trong 0,01 s, tức 400 Hz. Nhịp nhanh lên mà độ cao vẫn vậy.', 'Both trials show 4 cycles in 0.01 s, which is 400 Hz. The tempo goes up but the pitch stays put.')
               }
             ]
           },
@@ -405,16 +408,16 @@
             type: 'mcq',
             skills: ['reason', 'concept'],
             prompt: q(
-              'Giả sử trên đàn phím điện tử, em giữ nguyên máy đếm nhịp ở 100 BPM nhưng chuyển tay từ phím 262 Hz sang phím 524 Hz. Hai thang thời gian (s và ms) thay đổi thế nào?',
-              'Suppose on a keyboard you keep the metronome fixed at 100 BPM but move from a 262 Hz key to a 524 Hz key. How do the two timescales (s and ms) change?'
+              'Từ mẫu gốc (60 BPM · 300 Hz), bạn An vừa tăng nhịp lên 120 BPM vừa chuyển sang phím 150 Hz. Hai thang thời gian (0–2 s và 0–10 ms) đổi thế nào?',
+              'From a baseline (60 BPM · 300 Hz), An both raises tempo to 120 BPM and switches to a 150 Hz key. How do the two scales (0–2 s and 0–10 ms) change?'
             ),
             options: [
-              opt('Khoảng cách phách trên thang s giảm nửa; sóng trên thang ms giữ nguyên', 'Beat spacing on the s scale halves; the wave on the ms scale stays unchanged', false, q('Máy đếm nhịp giữ nguyên 100 BPM nên thang phách (s) không đổi; chính thang sóng (ms) mới dày gấp đôi.', 'Metronome stays at 100 BPM so the s beat scale is unchanged; the ms wave doubles in density.')),
-              opt('Sóng trên thang ms dày gấp đôi; khoảng phách trên thang s giữ nguyên', 'Wave cycles on ms double; beat spacing on s stays fixed', true, q('Đúng! 524 Hz gấp đôi 262 Hz nên sóng trong 10 ms dày gấp đôi (bổng hơn), còn 100 BPM giữ nguyên nhịp phách.', 'Right! 524 Hz is twice 262 Hz, doubling wave cycles in 10 ms (higher pitch), while 100 BPM keeps beat spacing fixed.')),
-              opt('Cả số phách trên thang s lẫn số chu kì trên thang ms đều tăng gấp đôi', 'Both beats on the s scale and wave cycles on the ms scale double', false, q('Chỉ tần số tăng gấp đôi, còn BPM giữ nguyên 100 BPM.', 'Only frequency doubled; BPM stayed fixed at 100 BPM.')),
-              opt('Cả hai thang s và ms đều giữ nguyên vì máy đếm nhịp không đổi', 'Both s and ms scales stay fixed because the metronome did not change', false, q('Đổi phím từ 262 Hz sang 524 Hz làm tần số sóng âm tăng gấp đôi trên thang ms.', 'Switching from 262 Hz to 524 Hz doubles the wave frequency on the ms scale.'))
+              opt('Cả số phách trong 2 s lẫn chu kì 10 ms tăng đôi', 'Both beats in 2 s and cycles in 10 ms double', false, q('Tần số giảm từ 300 Hz xuống 150 Hz nên số chu kì trên thang 10 ms giảm một nửa, không tăng đôi.', 'Frequency dropped from 300 to 150 Hz, so cycles in 10 ms halve rather than double.')),
+              opt('Phách trong 2 s tăng đôi; sóng 10 ms giảm nửa', 'Beats in 2 s double; wave cycles in 10 ms halve', true, q('Đúng! Nhịp 60 → 120 BPM làm số phách trong 2 s tăng đôi (2 → 4), còn 300 → 150 Hz làm chu kì trong 10 ms giảm nửa (3 → 1,5).', 'Right! 60 → 120 BPM doubles beats in 2 s (2 → 4), while 300 → 150 Hz halves cycles in 10 ms (3 → 1.5).')),
+              opt('Phách trong 2 s giảm nửa; sóng 10 ms tăng đôi', 'Beats in 2 s halve; wave cycles in 10 ms double', false, q('Ngược rồi: BPM tăng gấp đôi (phách nhiều gấp đôi) còn Hz giảm một nửa (sóng thưa hơn).', 'Reversed: BPM doubled (twice the beats) while Hz halved (half the wave cycles).')),
+              opt('Cả số phách trong 2 s lẫn chu kì 10 ms giảm nửa', 'Both beats in 2 s and cycles in 10 ms halve', false, q('Nhịp tăng từ 60 lên 120 BPM nên số phách trong 2 s tăng gấp đôi chứ không giảm.', 'Tempo rose from 60 to 120 BPM, so beats in 2 s double rather than halve.'))
             ],
-            explain: q('Giữ nguyên 100 BPM thì khoảng cách phách trên thang giây không đổi; tăng tần số từ 262 Hz lên 524 Hz làm số chu kì trong 10 ms tăng gấp đôi nên âm bổng hơn.', 'Fixed 100 BPM keeps beat spacing on the s scale unchanged; doubling frequency from 262 to 524 Hz doubles cycles in 10 ms for higher pitch.')
+            explain: q('Khi đổi cả hai biến độc lập: 120 BPM làm phách trong 2 s gấp đôi, còn 150 Hz làm chu kì sóng trong 10 ms giảm nửa.', 'With both variables changed: 120 BPM doubles beats in 2 s, while 150 Hz halves wave cycles in 10 ms.')
           },
           {
             id: 'p7tp-p5',
@@ -422,22 +425,22 @@
             type: 'mcq',
             skills: ['concept', 'reason'],
             prompt: q(
-              'Đoạn nhạc X có nhịp 120 BPM (nhanh hơn đoạn nhạc Y có nhịp 60 BPM). Có thể kết luận chắc chắn các nốt nhạc của đoạn X luôn bổng hơn đoạn Y không?',
-              'Clip X runs at 120 BPM (faster than Clip Y at 60 BPM). Can we conclude with certainty that the notes in Clip X are always higher in pitch than in Clip Y?'
+              'Đoạn X chơi 120 BPM, đoạn Y chơi 60 BPM. Cần biết thêm điều gì để biết đoạn nào có nốt bổng hơn?',
+              'Clip X plays at 120 BPM and Clip Y at 60 BPM. What else do you need to know to tell which has the higher note?'
             ),
             options: [
-              opt('Có, vì nhịp 120 BPM nhanh gấp đôi 60 BPM nên nốt luôn bổng hơn', 'Yes, because 120 BPM is twice 60 BPM so its notes are always higher', false, q('BPM chỉ cho biết nhịp nhanh hay chậm, không quy định tần số Hz của các nốt nhạc.', 'BPM tells rhythm pace only, not the Hz frequency of the notes.')),
-              opt('Không: đoạn 120 BPM có thể thấp hơn hoặc bằng tần số đoạn 60 BPM', 'No: 120 BPM can have lower or equal Hz than 60 BPM', true, q('Chuẩn! Phản ví dụ: trống trầm 150 Hz ở 120 BPM thấp hơn sáo 600 Hz ở 60 BPM, hoặc cả hai cùng chơi 300 Hz (bằng nhau).', 'Spot on! Counterexample: a 150 Hz low drum at 120 BPM is lower than a 600 Hz flute at 60 BPM, or both can share 300 Hz (equal).')),
-              opt('Có, trừ khi đoạn Y được chơi to hơn đoạn X nhiều lần', 'Yes, unless Clip Y is played much louder than Clip X', false, q('Độ to (biên độ) cũng không quyết định độ cao; chỉ tần số Hz mới quyết định độ cao.', 'Loudness (amplitude) does not set pitch either; only frequency in Hz does.')),
-              opt('Không, vì đoạn có nhịp nhanh hơn thì nốt nhạc luôn trầm hơn', 'No, because a faster tempo always produces lower-pitched notes', false, q('BPM và Hz độc lập nhau: đoạn nhanh có thể cao hơn, bằng hoặc thấp hơn đoạn chậm.', 'BPM and Hz are independent: a faster clip can be higher, equal, or lower in pitch.'))
+              opt('Số phách mỗi giây của hai đoạn', 'Beats per second in each clip', false, q('Số này suy ra được ngay từ BPM. Nó nói về nhịp hay về độ cao?', 'You can already get this from BPM. Is it about tempo or pitch?')),
+              opt('Tần số Hz của nốt ở hai đoạn', 'The note’s frequency in each clip', true, q('Đúng! Nốt nào có tần số lớn hơn thì bổng hơn, bất kể nhịp.', 'Right! The note with the larger frequency is higher, whatever the tempo.')),
+              opt('Độ to tính bằng dB ở hai đoạn', 'The loudness in dB of each clip', false, q('Độ to cho biết nghe mạnh hay nhẹ, không cho biết bổng hay trầm.', 'Loudness tells strong or soft, not high or low.')),
+              opt('Thời lượng tính bằng giây hai đoạn', 'The length in seconds of each clip', false, q('Nghe lâu hay ngắn có làm nốt bổng lên không?', 'Does playing longer make a note higher?'))
             ],
-            explain: q('Vì BPM và tần số Hz độc lập nhau, đoạn 120 BPM hoàn toàn có thể có tần số thấp hơn (ví dụ 150 Hz < 600 Hz) hoặc bằng (cùng 300 Hz) đoạn 60 BPM.', 'Because BPM and Hz are independent, a 120 BPM clip can have lower (e.g., 150 Hz < 600 Hz) or equal (both 300 Hz) frequency compared to a 60 BPM clip.')
+            explain: q('BPM chỉ cho biết nhịp. Đoạn 120 BPM có thể có nốt cao hơn, thấp hơn hoặc bằng đoạn 60 BPM, tuỳ tần số.', 'BPM only tells the tempo. The 120 BPM clip may have a higher, lower or equal note, depending on frequency.')
           }
         ]
       },
 
       apply: {
-        intro: q('Vận dụng việc tách biệt tốc độ phách BPM và tần số âm Hz để thiết kế thí nghiệm và đọc đúng thang thời gian trong phòng tập ban nhạc.', 'Apply the distinction between BPM and Hz to fair experiments and timescales in band practice.'),
+        intro: q('Vận dụng việc tách biệt tốc độ phách BPM và tần số âm Hz vào tình huống phòng tập ban nhạc và phát lại bản thu.', 'Apply the distinction between BPM and Hz to band practice and audio playback.'),
         questions: [
           {
             id: 'p7tp-a1',
@@ -445,14 +448,14 @@
             type: 'mcq',
             skills: ['apply', 'compute'],
             prompt: q(
-              'Trong phòng tập, tay trống giữ nhịp 120 BPM (2 phách/s) trong khi bạn sáo thổi nốt âm đơn 440 Hz. So sánh số lần lặp mỗi giây của sóng âm sáo với tốc độ phách của trống?',
-              'In band practice, the drummer keeps 120 BPM (2 beats/s) while the flute plays a 440 Hz pure note. Compare the flute\'s sound cycles per second to the drum\'s beats per second.'
+              'Tay trống giữ nhịp 120 BPM, bạn sáo thổi nốt 440 Hz. Mỗi giây, số lần lặp của sóng sáo so với số phách trống thế nào?',
+              'A drummer keeps 120 BPM while a flute plays a 440 Hz note. Each second, how do the flute’s cycles compare with the drum’s beats?'
             ),
             options: [
-              opt('Sóng âm sáo lặp 440 lần/s, gấp 220 lần tốc độ phách 2 phách/s', 'The flute wave repeats 440 times/s, which is 220 times the 2 beats/s tempo', true, q('Đúng! 440 / 2 = 220 lần — đó là lý do sóng âm phải quan sát trên thang mili-giây còn phách trên thang giây.', 'Right! 440 / 2 = 220 times — which is why waves use a millisecond scale while beats use a seconds scale.')),
-              opt('Sóng âm sáo lặp 440 lần/s, gấp khoảng 3,7 lần tốc độ trống 120', 'The flute repeats 440 times/s, about 3.7 times the drum\'s 120', false, q('120 BPM tính theo phút, còn 440 Hz tính theo giây; phải đổi 120 BPM = 2 phách/s trước khi chia.', '120 BPM is per minute while 440 Hz is per second; convert 120 BPM = 2 beats/s first.')),
-              opt('Hai đại lượng bằng nhau vì trống và sáo chơi cùng một bản nhạc', 'Both are equal because the drum and flute play in the same song', false, q('Cùng bản nhạc là cùng nhịp BPM (2 phách/s), còn sóng âm sáo rung 440 lần/s.', 'Playing together means sharing BPM (2 beats/s), while the flute wave vibrates 440 times/s.')),
-              opt('Tốc độ phách của trống lớn hơn vì 120 phách kéo dài cả một phút', 'The drum beat rate is larger because 120 beats span a whole minute', false, q('Quy về cùng 1 giây: trống có 2 phách/s, nhỏ hơn rất nhiều so với 440 dao động/s của sáo.', 'In the same 1 second: 2 beats/s is far smaller than the flute\'s 440 cycles/s.'))
+              opt('Sóng sáo lặp 440 lần/s, gấp 220 lần nhịp 2 phách/s', 'Flute repeats 440/s, 220 times the 2 beats/s pace', true, q('Đúng! 440 / 2 = 220 lần.', 'Right! 440 / 2 = 220 times.')),
+              opt('Sóng sáo lặp 440 lần/s, gấp 3,7 lần số 120 BPM', 'Flute repeats 440/s, about 3.7 times the 120 BPM', false, q('120 BPM tính theo phút, còn 440 Hz tính theo giây; phải đổi 120 BPM = 2 phách/s trước khi chia.', '120 BPM is per minute while 440 Hz is per second; convert 120 BPM = 2 beats/s first.')),
+              opt('Hai đại lượng bằng nhau vì chơi chung một bản nhạc', 'Both are equal because they play the exact same song', false, q('Cùng bản nhạc là cùng nhịp BPM (2 phách/s), còn sóng âm sáo rung 440 lần/s.', 'Playing together means sharing BPM (2 beats/s), while the flute wave vibrates 440 times/s.')),
+              opt('Tốc độ trống lớn hơn vì 120 phách kéo dài cả phút', 'Drum rate is larger since 120 beats fill a minute', false, q('Quy về cùng 1 giây: trống có 2 phách/s, nhỏ hơn rất nhiều so với 440 dao động/s của sáo.', 'In the same 1 second: 2 beats/s is far smaller than the flute’s 440 cycles/s.'))
             ],
             explain: q('Đổi về cùng đơn vị giây: 120 BPM = 2 phách/s; sóng âm sáo có 440 dao động/s, gấp 440 / 2 = 220 lần tốc độ phách.', 'In the same 1 s unit: 120 BPM = 2 beats/s; the flute wave has 440 cycles/s, which is 440 / 2 = 220 times faster.')
           },
@@ -462,16 +465,16 @@
             type: 'mcq',
             skills: ['apply', 'reason'],
             prompt: q(
-              'Một học sinh muốn làm thí nghiệm chứng minh cho cả lớp thấy tăng nhịp BPM không làm tăng độ cao của nốt nhạc. Cách bố trí nào dưới đây là công bằng nhất?',
-              'A student wants to demonstrate to the class that raising BPM does not raise note pitch. Which experimental setup is fairest?'
+              'Khi tua nhanh gấp đôi một băng ghi âm bài hát (từ 1× lên 2×), giọng ca sĩ vừa hát nhanh hơn vừa nghe the thé (bổng hơn). Vì sao xảy ra hiện tượng này?',
+              'When an audio tape is played at double speed (2×), the singer’s voice sounds both faster and higher-pitched. Why does this happen?'
             ),
             options: [
-              opt('Dùng âm thoa 440 Hz gõ 60 BPM, rồi đổi sang sáo 660 Hz thổi 120 BPM', 'Strike a 440 Hz tuning fork at 60 BPM, then play a 660 Hz flute at 120 BPM', false, q('Cách này đổi cả nguồn âm (440 → 660 Hz) lẫn BPM nên không tách được nguyên nhân.', 'Changing both source frequency (440 → 660 Hz) and BPM confounds the test.')),
-              opt('Giữ âm thoa 440 Hz, chỉ đổi 60 → 120 BPM và giữ mẫu gốc để so', 'Keep 440 Hz fixed, vary 60 → 120 BPM only, keep baseline', true, q('Chính xác! Giữ cố định tần số 440 Hz, chỉ đổi biến BPM và đối chiếu với mẫu gốc 60 BPM là phép thử công bằng.', 'Exact! Keeping 440 Hz fixed, varying only BPM, and comparing against the 60 BPM baseline is a fair test.')),
-              opt('Gõ trống mạnh dần lên ở cùng nhịp 90 BPM để xem tiếng có bổng hơn không', 'Hit a drum harder and harder at 90 BPM to see if the pitch rises', false, q('Gõ mạnh hơn chỉ đổi biên độ (độ to), không thử nghiệm việc tăng BPM.', 'Hitting harder changes amplitude (loudness), not tempo BPM.')),
-              opt('Phát nhanh gấp đôi một băng ghi âm cũ rồi nghe độ cao thay đổi', 'Play back an audio tape at double speed and listen to the pitch change', false, q('Tua nhanh băng ghi âm nén cả sóng âm trong từng giây nên làm đổi đồng thời cả BPM lẫn tần số Hz.', 'Speeding up tape playback compresses the waveform itself, changing both BPM and Hz together.'))
+              opt('Tua nhanh chỉ tăng BPM và độ cao luôn tăng theo', 'Speeding only raises BPM, and pitch always follows', false, q('BPM không tự làm tăng độ cao; tua băng làm thay đổi trực tiếp cả tần số sóng phát ra.', 'BPM does not inherently raise pitch; tape speed-up directly doubles the emitted wave frequency too.')),
+              opt('Tua nhanh nén thời gian nên cả BPM lẫn Hz gấp đôi', 'Speeding compresses time, doubling both BPM and Hz', true, q('Đúng! Tua nhanh băng nén toàn bộ tín hiệu vào nửa thời gian nên đồng thời tăng đôi cả số phách/phút lẫn số dao động/s.', 'Right! Double-speed playback packs the whole waveform into half the time, doubling both beats/min and cycles/s.')),
+              opt('Tua nhanh chỉ tăng tần số Hz còn nhịp BPM không đổi', 'Speeding only raises Hz while tempo BPM stays fixed', false, q('Khi tua băng 2×, bản nhạc cũng chạy hết trong nửa thời gian nên nhịp BPM cũng tăng gấp đôi.', 'At 2× playback, the song finishes in half the time, so tempo BPM also doubles.')),
+              opt('Tua nhanh làm tăng biên độ nên giọng nghe bổng hơn', 'Speeding raises amplitude so the voice sounds high', false, q('Biên độ chỉ quyết định độ to, không quyết định độ cao; giọng bổng lên là do tần số Hz tăng gấp đôi.', 'Amplitude sets loudness, not pitch; higher pitch comes from doubled frequency Hz.'))
             ],
-            explain: q('Phép thử công bằng chỉ đổi một biến (BPM: 60 → 120), giữ nguyên nguồn âm 440 Hz và giữ mẫu gốc để cả lớp đối chiếu trực tiếp.', 'A fair test changes only one variable (BPM: 60 → 120), keeps the 440 Hz source fixed, and retains the baseline for direct comparison.')
+            explain: q('Tua nhanh băng ghi âm nén toàn bộ đường sóng theo thời gian nên cả tốc độ phách (BPM) lẫn tần số âm (Hz) cùng tăng gấp đôi.', 'Speeding up a recording compresses the waveform in time, doubling both tempo (BPM) and frequency (Hz) together.')
           },
           {
             id: 'p7tp-a3',
@@ -490,7 +493,7 @@
               'Nhịp phách BPM chỉ lặp khoảng 1–3 lần mỗi giây nên vẽ trên thang giây (0–2 s) sẽ thấy rõ từng phách. Ngược lại, âm đơn nghe được dao động hàng trăm lần mỗi giây (ví dụ 300 Hz), nên phải phóng to sang thang mili-giây (0–10 ms) mới nhìn rõ từng chu kì sóng.',
               'Beat tempo repeats only about 1–3 times per second, so a seconds scale (0–2 s) shows each beat clearly. Audible pure tones vibrate hundreds of times per second (e.g., 300 Hz), so a millisecond scale (0–10 ms) is needed to see individual wave cycles.'
             ),
-            explain: q('Hai thang thời gian chênh nhau hàng trăm lần giúp phân biệt rõ nhịp phách vĩ mô (s) và dao động sóng âm vi mô (ms).', 'Two timescales differing by hundreds of times clearly separate macroscopic beat rhythm (s) from microscopic sound vibrations (ms).')
+            explain: q('Mỗi giây chỉ có vài phách nhưng có hàng trăm dao động. Mỗi thứ cần một thang thời gian vừa với nó.', 'Each second holds only a few beats but hundreds of vibrations. Each needs a time scale that fits it.')
           }
         ],
         mission: q(
@@ -503,9 +506,9 @@
         cards: [
           { id: 'p7tp-r1', front: q('Đơn vị BPM đo đại lượng gì và đổi sang phách/giây như thế nào?', 'What does BPM measure and how do you convert it to beats per second?'), back: q('BPM đo tốc độ phách (số phách mỗi phút); chia cho 60 để ra số phách mỗi giây.', 'BPM measures beat tempo (beats per minute); divide by 60 to get beats per second.') },
           { id: 'p7tp-r2', front: q('Tần số âm (Hz) đo đại lượng gì và quyết định đặc trưng nào của âm?', 'What does sound frequency (Hz) measure and which sound property does it set?'), back: q('Hz là số dao động nguồn âm thực hiện trong 1 giây; tần số quyết định độ cao (trầm/bổng) của âm.', 'Hz is vibrations per second of the sound source; frequency determines pitch (low/high).') },
-          { id: 'p7tp-r3', front: q('Khi giữ nguyên một nốt nhạc và tăng tốc độ phách BPM, độ cao nốt có đổi không?', 'When keeping the same note and raising BPM, does its pitch change?'), back: q('Không: BPM và Hz độc lập nhau, tăng BPM chỉ làm phách đến nhanh hơn chứ không làm âm bổng lên.', 'No: BPM and Hz are independent; raising BPM brings beats faster without raising pitch.') },
+          { id: 'p7tp-r3', front: q('Đếm được 4 chu kì sóng trong khung 10 ms (0,01 s) thì tần số âm bằng bao nhiêu?', 'If a wave completes 4 cycles in a 10 ms (0.01 s) window, what is its frequency?'), back: q('400 Hz (lấy 4 chu kì chia cho 0,01 giây = 400 dao động/s).', '400 Hz (4 cycles divided by 0.01 s = 400 cycles/s).') },
           { id: 'p7tp-r4', front: q('Muốn chứng minh tăng BPM không làm đổi độ cao, cần kiểm soát biến thế nào?', 'How should you control variables to show raising BPM does not change pitch?'), back: q('Giữ nguyên một nguồn âm cố định (cùng Hz), chỉ đổi BPM và giữ mẫu gốc để đối chiếu trực tiếp.', 'Keep one sound source fixed (same Hz), vary only BPM, and keep the baseline to compare directly.') },
-          { id: 'p7tp-r5', front: q('Vì sao thang đo sóng âm dùng mili-giây (ms) còn thang đo nhịp phách dùng giây (s)?', 'Why do sound waves use milliseconds (ms) while beat timelines use seconds (s)?'), back: q('Vì sóng âm nghe được dao động hàng trăm đến hàng nghìn lần/s, nhanh gấp hàng trăm lần nhịp phách (vài phách/s).', 'Because audible waves vibrate hundreds to thousands of times per second, hundreds of times faster than beats per second.') }
+          { id: 'p7tp-r5', front: q('Vì sao tua nhanh băng ghi âm 2× làm giọng ca sĩ vừa nhanh hơn vừa bổng hơn?', 'Why does 2× tape playback make a voice both faster and higher-pitched?'), back: q('Vì tua nhanh nén toàn bộ tín hiệu theo thời gian nên cả tốc độ phách (BPM) lẫn tần số sóng (Hz) đều tăng gấp đôi.', 'Because speeding compresses the waveform in time, doubling both tempo (BPM) and wave frequency (Hz).') }
         ]
       }
     }

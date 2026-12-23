@@ -1,163 +1,199 @@
 /* p7-periscope - Làm kính tiềm vọng: đặt gương nghiêng bao nhiêu độ?
  * (Liên môn KHTN 7 Phản xạ ánh sáng x Toán 7 Góc, đường thẳng song song).
- * Original text, problems and exact-angle SVG figures; aligned with KHTN 7 KNTT & Toán 7 KNTT.
+ * Original text, problems and exact-angle SVG figures (Luat 91); aligned with KHTN 7 KNTT & Toán 7 KNTT.
  * All mirror angles in student cardboard builds are assumed (số liệu giả sử).
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var KL = root.KL, card = KL.svg.card;
   var INK = '#1e293b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', TEAL = '#0f766e';
-  var FILL = { blue: '#dbeafe', orange: '#ffedd5', green: '#dcfce7', purple: '#ede9fe', yellow: '#fef3c7', grey: '#f1f5f9', red: '#fee2e2' };
+  var FILL = { green: '#dcfce7' };
 
   function r1(v) { return Math.round(v * 10) / 10; }
-  function F(x, y, text, color, size, anchor) {
-    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 20) + '" font-weight="800" fill="' + (color || INK) + '">' + text + '</text>';
+  function T(x, y, vi, en, opts) {
+    var fs = (opts && opts.size) || 21;
+    var enFs = Math.max(18, fs - 3);
+    var gap = Math.max(24, Math.ceil(fs * 1.15));
+    var anchor = (opts && opts.anchor) || 'middle';
+    var weight = (opts && opts.weight) || 800;
+    var fill = (opts && opts.fill) || INK;
+    return '<g class="bi-svg">' +
+      '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '" class="vi">' + vi + '</text>' +
+      '<text x="' + r1(x) + '" y="' + r1(y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="' + weight + '" fill="' + fill + '" class="en">' + en + '</text>' +
+      '</g>';
   }
-  function B(x, y, vi, en, size, color) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: color || INK }); }
+  function F(x, y, text, color, size, anchor) {
+    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 21) + '" font-weight="800" fill="' + (color || INK) + '">' + text + '</text>';
+  }
+  function B(x, y, vi, en, size, color) { return T(x, y, vi, en, { size: size || 21, weight: 800, fill: color || INK }); }
   function line(x1, y1, x2, y2, color, w, extra) {
     return '<line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(x2) + '" y2="' + r1(y2) + '" stroke="' + color + '" stroke-width="' + (w || 3) + '" stroke-linecap="round"' + (extra ? ' ' + extra : '') + '/>';
   }
-  function cross(x, y) { return '<path d="M' + x + ',' + y + ' l16,16 M' + (x + 16) + ',' + y + ' l-16,16" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>'; }
   function mPts(cx, cy, deg, halfL) {
     var rad = (deg * Math.PI) / 180;
     return { x1: r1(cx - halfL * Math.cos(rad)), y1: r1(cy - halfL * Math.sin(rad)), x2: r1(cx + halfL * Math.cos(rad)), y2: r1(cy + halfL * Math.sin(rad)) };
   }
 
-  /* Hook figure (400 x 268): 30° mirror (exact 60° reflected ray) vs 45° mirror (exact 90° straight down). No answer text! */
+  /* Arc of radius r around (cx, cy) from direction a to direction b (degrees, clockwise from "right" as on screen). */
+  function arcAt(cx, cy, r, a, b, color) {
+    var p = a * Math.PI / 180, q = b * Math.PI / 180;
+    return '<path d="M' + r1(cx + r * Math.cos(p)) + ',' + r1(cy + r * Math.sin(p)) + ' A' + r + ',' + r + ' 0 0 1 ' + r1(cx + r * Math.cos(q)) + ',' + r1(cy + r * Math.sin(q)) + '" fill="none" stroke="' + (color || RED) + '" stroke-width="2.5"/>';
+  }
+
+  /* Hook figure (400 x 292): 30° mirror vs 45° mirror. No reflected ray drawn (Rule 51). */
   var figHook = (function () {
-    var m30 = mPts(132, 114, 30, 26);
-    var m45 = mPts(326, 114, 45, 26);
+    var m30 = mPts(134, 126, 30, 26);
+    var m45 = mPts(330, 126, 45, 26);
     return card(
-      '<rect x="10" y="10" width="184" height="244" rx="12" fill="#fff" stroke="#fca5a5" stroke-width="2"/>' +
-      B(102, 34, 'Gương trên 30°', 'Top mirror 30°', 18, RED) +
-      '<path d="M24,94 L162,94 L162,210 M24,134 L102,134 L102,210" fill="none" stroke="#94a3b8" stroke-width="3"/>' +
-      line(28, 114, 132, 114, '#eab308', 3.5, 'data-hook-in30="1"') +
+      '<rect x="8" y="8" width="186" height="276" rx="12" fill="#fff" stroke="#fca5a5" stroke-width="2"/>' +
+      B(101, 34, 'Gương trên 30°', 'Top mirror 30°', 21, RED) +
+      '<path d="M24,106 L162,106 L162,216 M24,146 L102,146 L102,216" fill="none" stroke="#94a3b8" stroke-width="3"/>' +
+      line(28, 126, 134, 126, '#eab308', 3.5, 'data-hook-in30="1"') +
       line(m30.x1, m30.y1, m30.x2, m30.y2, BLUE, 6, 'data-hook-m30="1"') +
-      B(102, 232, 'Ống thử 1 (giả sử)', 'Test 1 (assumed)', 18, INK) +
+      B(101, 246, 'Ống 1 (giả sử)', 'Test 1 (assumed)', 21, INK) +
 
-      '<rect x="206" y="10" width="184" height="244" rx="12" fill="#fff" stroke="#86efac" stroke-width="2"/>' +
-      B(298, 34, 'Gương trên 45°', 'Top mirror 45°', 18, GREEN) +
-      '<path d="M220,94 L356,94 L356,210 M220,134 L296,134 L296,210" fill="none" stroke="#94a3b8" stroke-width="3"/>' +
-      line(224, 114, 326, 114, '#eab308', 3.5, 'data-hook-in45="1"') +
+      '<rect x="206" y="8" width="186" height="276" rx="12" fill="#fff" stroke="#86efac" stroke-width="2"/>' +
+      B(299, 34, 'Gương trên 45°', 'Top mirror 45°', 21, GREEN) +
+      '<path d="M220,106 L358,106 L358,216 M220,146 L298,146 L298,216" fill="none" stroke="#94a3b8" stroke-width="3"/>' +
+      line(224, 126, 330, 126, '#eab308', 3.5, 'data-hook-in45="1"') +
       line(m45.x1, m45.y1, m45.x2, m45.y2, BLUE, 6, 'data-hook-m45="1"') +
-      B(298, 232, 'Ống thử 2 (giả sử)', 'Test 2 (assumed)', 18, INK),
-      268
+      B(299, 246, 'Ống 2 (giả sử)', 'Test 2 (assumed)', 21, INK),
+      292
     );
   })();
 
-  /* Why picture 1: Two-mirror periscope path (M1 = 45° down to M2 = 45° out horizontally) */
+  /* Why picture 1 (400 x 286): Two-mirror periscope path (M1 = 45° down to M2 = 45° out horizontally) */
   var picMirror45 = (function () {
-    var m1 = mPts(196, 86, 45, 32);
-    var m2 = mPts(196, 186, 45, 32);
+    var m1 = mPts(196, 102, 45, 32);
+    var m2 = mPts(196, 196, 45, 32);
     return card(
-      '<rect x="12" y="12" width="376" height="236" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-      B(200, 36, 'Đường tia qua hai gương 45°', 'Ray path across two 45° mirrors', 18, BLUE) +
-      line(42, 86, 196, 86, '#eab308', 3.5) +
-      line(196, 86, 196, 186, '#f59e0b', 3.5) +
-      line(196, 186, 354, 186, GREEN, 3.5) +
-      line(m1.x1, m1.y1, m1.x2, m1.y2, BLUE, 6) +
-      line(m2.x1, m2.y1, m2.x2, m2.y2, TEAL, 6) +
-      F(286, 92, 'M1: 45°', BLUE, 18) +
-      F(108, 192, 'M2: 45°', TEAL, 18) +
-      B(200, 224, 'Phản xạ hai lần liên tiếp', 'Two consecutive reflections', 18, INK),
-      262
+      '<rect x="8" y="8" width="384" height="270" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+      B(200, 34, 'Đường tia 2 gương 45°', 'Two 45° mirrors ray path', 21, BLUE) +
+      line(44, 102, 196, 102, '#eab308', 3.5, 'data-m45-in="1"') +
+      line(196, 102, 196, 196, '#f59e0b', 3.5, 'data-m45-mid="1"') +
+      line(196, 196, 356, 196, GREEN, 3.5, 'data-m45-out="1"') +
+      line(m1.x1, m1.y1, m1.x2, m1.y2, BLUE, 6, 'data-m45-m1="1"') +
+      line(m2.x1, m2.y1, m2.x2, m2.y2, TEAL, 6, 'data-m45-m2="1"') +
+      F(292, 108, 'M1: 45°', BLUE, 21) +
+      F(104, 202, 'M2: 45°', TEAL, 21) +
+      B(200, 244, 'Phản xạ hai lần liên tiếp', 'Two consecutive reflections', 21, INK),
+      286
     );
   })();
 
-  /* Why picture 2: Mirror tilt x° shifts exit ray by 2x° */
+  /* Why picture 2 (400 x 292): Mirror tilt x° shifts exit ray by 2x° (M2 = 55° -> exit tilts 20°) */
   var picParallel = (function () {
-    var cx = 196, cy = 176;
-    var m2 = mPts(cx, cy, 55, 34); // M2 off by 10° -> exit tilts 20°
+    var cx = 196, cy = 180;
+    var m2 = mPts(cx, cy, 55, 34);
     var rad20 = (20 * Math.PI) / 180;
     var ox = r1(cx + 136 * Math.cos(rad20));
     var oy = r1(cy + 136 * Math.sin(rad20));
     return card(
-      '<rect x="12" y="12" width="376" height="236" rx="12" fill="#fff" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
-      B(200, 36, 'Gương lệch x° → tia ló lệch 2x°', 'Mirror off x° -> exit off 2x°', 18, ORANGE) +
-      line(cx, 72, cx, cy, '#f59e0b', 3.5) +
+      '<rect x="8" y="8" width="384" height="276" rx="12" fill="#fff" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
+      B(200, 34, 'Gương lệch x° → tia 2x°', 'Mirror off x° → exit 2x°', 21, ORANGE) +
+      line(cx, 84, cx, cy, '#f59e0b', 3.5, 'data-par-in="1"') +
       line(cx, cy, 348, cy, '#94a3b8', 2, 'stroke-dasharray="5 4"') +
-      line(cx, cy, ox, oy, RED, 3.5) +
-      line(m2.x1, m2.y1, m2.x2, m2.y2, TEAL, 6) +
-      B(112, 150, 'M2 lệch x°', 'M2 off x°', 18, TEAL) +
-      F(318, 200, '2x°', RED, 18) +
-      B(200, 224, 'Song song thì độ lệch = 0°', 'Parallel gives 0° tilt', 18, INK),
-      262
+      line(cx, cy, ox, oy, RED, 3.5, 'data-par-out="1"') +
+      line(m2.x1, m2.y1, m2.x2, m2.y2, TEAL, 6, 'data-par-m2="1"') +
+      B(96, 148, 'M2 lệch x°', 'M2 off x°', 21, TEAL) +
+      F(330, 198, '2x°', RED, 21) +
+      B(200, 252, 'Song song: độ lệch = 0°', 'Parallel: 0° tilt', 21, INK),
+      292
     );
   })();
 
-  /* Connect figure for p7ps-p1: M1 // M2 both at 49° -> reflected ray at 98° (exact 82° inside Z-turn!) */
+  /* Connect figure for p7ps-p1 (400 x 272): M1 // M2 both at 49° -> reflected ray at 98° (82° interior Z-turn) */
   var picConnect = (function () {
-    var c1x = 204, c1y = 84;
+    var c1x = 204, c1y = 102;
     var rad98 = (98 * Math.PI) / 180;
-    var c2x = r1(c1x + 102 * Math.cos(rad98)); // 189.8
-    var c2y = r1(c1y + 102 * Math.sin(rad98)); // 185.0
+    var c2x = r1(c1x + 102 * Math.cos(rad98));
+    var c2y = r1(c1y + 102 * Math.sin(rad98));
     var m1 = mPts(c1x, c1y, 49, 30);
     var m2 = mPts(c2x, c2y, 49, 30);
     return card(
-      '<rect x="12" y="12" width="376" height="224" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-      B(200, 36, 'Phản xạ & Đường song song', 'Reflection & Parallel Lines', 18, BLUE) +
-      line(46, c1y, c1x, c1y, '#eab308', 3.5) +
+      '<rect x="8" y="8" width="384" height="256" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
+      B(200, 34, 'Phản xạ · Song song', 'Reflection · Parallel', 21, BLUE) +
+      line(44, c1y, c1x, c1y, '#eab308', 3.5, 'data-conn-in="1"') +
       line(c1x, c1y, c2x, c2y, '#f59e0b', 3.5, 'data-conn-mid="1"') +
-      line(c2x, c2y, 354, c2y, GREEN, 3.5) +
-      line(m1.x1, m1.y1, m1.x2, m1.y2, BLUE, 6) +
-      line(m2.x1, m2.y1, m2.x2, m2.y2, TEAL, 6) +
-      F(166, 114, '?°', RED, 18) +
-      F(228, 168, '?°', RED, 18) +
-      B(304, 86, 'M1 // M2 (49°)', 'M1 // M2 (49°)', 18, BLUE),
-      250
+      line(c2x, c2y, 356, c2y, GREEN, 3.5, 'data-conn-out="1"') +
+      line(m1.x1, m1.y1, m1.x2, m1.y2, BLUE, 6, 'data-conn-m1="1"') +
+      line(m2.x1, m2.y1, m2.x2, m2.y2, TEAL, 6, 'data-conn-m2="1"') +
+      arcAt(c1x, c1y, 26, 98, 180) + arcAt(c2x, c2y, 26, -82, 0) +
+      F(156, 134, '?°', RED, 21) +
+      F(232, 186, '?°', RED, 21) +
+      F(304, 150, 'M1 // M2 (49°)', BLUE, 21),
+      272
     );
   })();
 
-  /* Apply figure: 3 assumed cardboard periscopes (Mẫu 1: 45°/45°, Mẫu 2: 35°/35°, Mẫu 3: 45°/50°) */
-  var figApply = card(
-    '<rect x="12" y="12" width="376" height="240" rx="12" fill="#fff" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    '<rect x="12" y="12" width="376" height="54" rx="10" fill="' + FILL.green + '"/>' +
-    B(200, 36, '3 mẫu kính tiềm vọng (giả sử)', '3 periscope builds (assumed)', 18, GREEN) +
-    line(12, 66, 388, 66, GREEN, 2) +
-    line(12, 130, 388, 130, '#cbd5e1', 1.5) +
-    line(12, 192, 388, 192, '#cbd5e1', 1.5) +
-    B(200, 92, 'Mẫu 1: M1 = 45° · M2 = 45°', 'Build 1: M1 = 45° · M2 = 45°', 18, GREEN) +
-    B(200, 154, 'Mẫu 2: M1 = 35° · M2 = 35°', 'Build 2: M1 = 35° · M2 = 35°', 18, ORANGE) +
-    B(200, 216, 'Mẫu 3: M1 = 45° · M2 = 50°', 'Build 3: M1 = 45° · M2 = 50°', 18, RED),
-    264
-  );
+  /* Small pictures without words, drawn in a 160 x 104 frame. Mirrors and rays are computed, never placed by eye. */
+  function at(x, y, k, inner) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + inner + '</g>'; }
+  function ray(x1, y1, deg, len, color, key) {   // a ray with an arrowhead just past its middle
+    var c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180), hx = x1 + c * len * 0.62, hy = y1 + s * len * 0.62;
+    return line(x1, y1, x1 + c * len, y1 + s * len, color, 3, 'data-' + key + '="1"') +
+      '<polygon points="' + r1(hx + 6 * c) + ',' + r1(hy + 6 * s) + ' ' + r1(hx - 5 * c - 5 * s) + ',' + r1(hy - 5 * s + 5 * c) + ' ' + r1(hx - 5 * c + 5 * s) + ',' + r1(hy - 5 * s - 5 * c) + '" fill="' + color + '"/>';
+  }
+  function mirror(x, y, deg, half, color, key) { var p = mPts(x, y, deg, half); return line(p.x1, p.y1, p.x2, p.y2, color, 5, 'data-' + key + '="1"'); }
+  var tube = '<path d="M8 8 H96 V68 H152 M8 36 H64 V96 H152" fill="none" stroke="#94a3b8" stroke-width="2.5"/>';
+  function twoMirrors(d1, d2, half) { return mirror(80, 22, d1, half, BLUE, 'mini-m1') + mirror(80, 82, d2, half, TEAL, 'mini-m2'); }
+  var pathRays = ray(8, 22, 0, 72, '#ca8a04', 'mini-in') + ray(80, 22, 90, 60, '#d97706', 'mini-mid') + ray(80, 82, 0, 72, GREEN, 'mini-out');
+  var miniPath = tube + pathRays + twoMirrors(45, 45, 14);
+  var miniPar = pathRays + arcAt(80, 22, 15, 90, 180) + arcAt(80, 82, 15, -90, 0) + twoMirrors(45, 45, 20);
+  var miniTurn = ray(8, 28, 0, 72, '#ca8a04', 'turn-in') + ray(80, 28, 90, 72, '#d97706', 'turn-out') +
+    '<path d="M68 28 V40 H80" fill="none" stroke="' + RED + '" stroke-width="2.5"/>' + mirror(80, 28, 45, 26, BLUE, 'turn-m');
+  var miniTilt = line(56, 50, 152, 50, '#94a3b8', 2, 'stroke-dasharray="5 4"') + mirror(56, 50, 45, 26, '#cbd5e1', 'tilt-ref') +
+    ray(56, 2, 90, 48, '#d97706', 'tilt-in') + ray(56, 50, 20, 96, RED, 'tilt-out') + arcAt(56, 50, 74, 0, 20) + mirror(56, 50, 55, 26, TEAL, 'tilt-m');
+  function noSun(x, y) {   // the Sun crossed out
+    var s = '<circle cx="' + x + '" cy="' + y + '" r="10" fill="#facc15"/>', i, a;
+    for (i = 0; i < 8; i++) { a = i * Math.PI / 4; s += line(x + 13 * Math.cos(a), y + 13 * Math.sin(a), x + 18 * Math.cos(a), y + 18 * Math.sin(a), '#eab308', 3); }
+    return s + line(x - 15, y - 15, x + 15, y + 15, RED, 4) + line(x + 15, y - 15, x - 15, y + 15, RED, 4);
+  }
 
-  /* Summary concept map (480 x 620) */
+  /* Apply figure (400 x 330): 3 assumed cardboard periscopes, mirrors at their true angles; no reflected ray is drawn (it is asked) */
+  var figApply = (function () {
+    function build(i, d1, d2, vi, en, color) {
+      var x = 10 + i * 128, p = '<rect x="' + x + '" y="84" width="124" height="236" rx="10" fill="#fff" stroke="' + color + '" stroke-width="2"/>';
+      return p + B(x + 62, 112, vi, en, 21, color) + F(x + 62, 172, 'M1: ' + d1 + '°', BLUE, 21) +
+        at(x + 3, 188, 0.74, tube + ray(8, 22, 0, 72, '#ca8a04', 'build-in') + mirror(80, 22, d1, 16, BLUE, 'build' + (i + 1) + '-m1') + mirror(80, 82, d2, 16, TEAL, 'build' + (i + 1) + '-m2')) +
+        F(x + 62, 294, 'M2: ' + d2 + '°', TEAL, 21);
+    }
+    return card(
+      '<rect x="10" y="8" width="380" height="68" rx="10" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2"/>' +
+      B(200, 36, '3 mẫu kính (giả sử)', '3 builds (assumed)', 21, GREEN) +
+      build(0, 45, 45, 'Mẫu 1', 'Build 1', GREEN) + build(1, 35, 35, 'Mẫu 2', 'Build 2', ORANGE) + build(2, 45, 50, 'Mẫu 3', 'Build 3', RED),
+      330);
+  })();
+
+  /* Summary concept map (400 x 548, Rule 91): four small pictures and the eye-safety line */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 480 620" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="620" fill="#f8fafc"/>';
-    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="208" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    s += '<rect x="26" y="10" width="428" height="76" rx="18" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="4"/>' +
-      T(240, 42, 'KÍNH TIỀM VỌNG: PHẢN XẠ & SONG SONG', 'PERISCOPE: REFLECTION & PARALLEL LINES', { size: 18, weight: 800, fill: '#1e3a8a' });
-    s += cell(10, 100, BLUE) + B(122, 140, 'Đường tia 2 gương', 'Two-mirror path', 18, BLUE) +
-      B(122, 196, 'Phản xạ tại M1, M2', 'Reflects at M1, M2', 18, INK) +
-      B(122, 252, 'Đi thẳng dọc ống', 'Goes down the tube', 18, BLUE);
-    s += cell(245, 100, GREEN) + B(357, 140, 'Gương nghiêng 45°', '45° tilted mirror', 18, GREEN) +
-      B(357, 196, 'Đưa tia thẳng xuống', 'Sends ray straight', 18, INK) +
-      B(357, 252, 'Không đập thành ống', 'Clears tube walls', 18, GREEN);
-    s += cell(10, 322, TEAL) + B(122, 362, 'Hai gương song song', 'Parallel mirrors', 18, TEAL) +
-      B(122, 418, 'So le trong bằng nhau', 'Equal alt. interior', 18, INK) +
-      B(122, 474, 'Tia ló // tia tới', 'Exit // incoming', 18, TEAL);
-    s += cell(245, 322, ORANGE) + B(357, 362, 'Khi gương đặt lệch', 'When mirror tilts', 18, ORANGE) +
-      B(357, 418, 'Gương lệch x độ', 'Mirror off by x°', 18, INK) +
-      B(357, 474, 'Tia ló lệch 2x độ', 'Exit tilts 2x°', 18, RED);
-    s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(38, 569) + B(258, 572, 'Gương lệch x° làm tia lệch 2x°, không x°!', 'Mirror off x° tilts ray 2x°, not x°!', 18, RED);
+    var s = '<svg viewBox="0 0 400 548" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="548" fill="#f8fafc"/>';
+    function cell(x, y, stroke, pic, vi, en) {
+      return '<rect x="' + x + '" y="' + y + '" width="186" height="174" rx="14" fill="#fff" stroke="' + stroke + '" stroke-width="2.5"/>' +
+        at(x + 13, y + 10, 1, pic) + B(x + 93, y + 138, vi, en, 21, stroke);
+    }
+    s += '<rect x="10" y="10" width="380" height="70" rx="14" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
+      B(200, 38, 'KÍNH TIỀM VỌNG', 'PERISCOPE', 21, '#1e3a8a');
+    s += cell(10, 90, BLUE, miniPath, 'Phản xạ 2 lần', 'Reflects twice') + cell(204, 90, GREEN, miniTurn, 'Gương 45°', '45° mirror');
+    s += cell(10, 274, TEAL, miniPar, 'Hai gương //', 'Parallel mirrors') + cell(204, 274, ORANGE, miniTilt, 'Lệch x° → 2x°', 'Off x° → 2x°');
+    s += '<rect x="10" y="458" width="380" height="80" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="2.5"/>' +
+      noSun(46, 498) + B(222, 490, 'Không nhìn vào Mặt Trời!', 'Never look at the Sun!', 21, RED);
     return s + '</svg>';
   })();
 
-  /* Key point cards (all fonts >= 18) */
-  var kp45 = card(B(200, 64, 'Gương 45° đưa tia thẳng xuống', '45° mirror sends light down', 18, BLUE) +
-    B(200, 134, 'Không để tia đập thành ống', 'Keeps rays off tube walls', 18, INK), 210);
-  var kpPar = card(B(200, 64, 'Hai gương M1 và M2 song song', 'Mirrors M1 and M2 parallel', 18, TEAL) +
-    B(200, 134, 'Giữ tia ló song song tia vào', 'Keeps exit ray parallel', 18, INK), 210);
-  var kpRay = card(B(200, 64, 'Tia sáng phản xạ qua 2 gương', 'Light reflects off 2 mirrors', 18, GREEN) +
-    B(200, 134, 'Gương trên M1 xuống gương M2', 'Top mirror M1 down to M2', 18, INK), 210);
-  var kpTilt = card(B(200, 64, 'Gương lệch x° → tia lệch 2x°', 'Mirror off x° -> ray off 2x°', 18, ORANGE) +
-    B(200, 134, 'Lệch góc làm ảnh nhìn bị nghiêng', 'Tilt shifts the exit view', 18, INK), 210);
+  /* Key point cards (400 x 236, the last one 296): one picture, one short line */
+  function kpCard(st, pic, vi, en, h, extra) {
+    return card('<rect x="6" y="6" width="388" height="' + (h - 12) + '" rx="12" fill="#fff" stroke="' + st + '" stroke-width="2.2"/>' +
+      at(88, 20, 1.4, pic) + (extra || '') + B(200, 196, vi, en, 21, st), h);
+  }
+  var kp45 = kpCard(BLUE, miniTurn, 'Gương 45° bẻ tia 90°', '45° mirror turns light 90°', 236, F(250, 56, '45°', BLUE, 21) + F(166, 98, '90°', RED, 21));
+  var kpPar = kpCard(TEAL, miniPar, 'Tia ló // tia tới', 'Exit ray // entering ray', 236, F(262, 58, 'M1', BLUE, 21) + F(146, 140, 'M2', TEAL, 21));
+  var kpRay = kpCard(GREEN, miniPath, 'Phản xạ ở M1 rồi ở M2', 'Reflects at M1, then at M2', 236, F(252, 58, 'M1', BLUE, 21) + F(150, 140, 'M2', TEAL, 21));
+  var kpTilt = kpCard(ORANGE, miniTilt, 'Gương lệch x° → tia lệch 2x°', 'Mirror off x° → ray off 2x°', 296,
+    F(326, 116, '2x°', RED, 21) + noSun(56, 258) + B(222, 250, 'Không nhìn Mặt Trời!', 'Never look at the Sun!', 21, RED));
 
   KL.registerLesson({
     id: 'p7-periscope',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: {
       vi: 'Vì sao kính tiềm vọng dùng hai gương phẳng nghiêng 45° và song song nhau để nhìn qua bức tường cao?',
@@ -200,9 +236,9 @@
         },
         prompt: { vi: 'Vì sao gương trên đặt 30° lại khiến người nhìn ở dưới không thấy ảnh?', en: 'Why did placing the top mirror at 30° leave the bottom eyepiece dark?' },
         options: [
-          { text: { vi: 'Gương nghiêng 30° không thể phản xạ tia sáng mặt trời', en: 'A 30° mirror cannot reflect incoming sunlight at all' } },
-          { text: { vi: 'Ánh sáng bị chặn ngay trước khi chạm tới gương phía trên', en: 'Light gets blocked before it reaches the upper mirror' } },
-          { text: { vi: 'Tia phản xạ không đi thẳng xuống mà chạm vào thành ống', en: 'The reflected ray misses straight down and hits the wall' } }
+          { text: { vi: 'Gương nghiêng 30° không thể phản xạ tia sáng tới', en: 'A 30° mirror cannot reflect incoming light rays' } },
+          { text: { vi: 'Ánh sáng bị chặn ngay trước khi chạm tới gương trên', en: 'Light gets blocked before hitting the top mirror' } },
+          { text: { vi: 'Tia phản xạ đi chéo và đập thẳng vào thành ống', en: 'The reflected ray tilts and hits the tube wall' } }
         ],
         answer: 2,
         reveal: {
@@ -213,14 +249,14 @@
 
       explore: {
         intro: {
-          vi: 'Xoay gương trên M1 và gương dưới M2 (bấm trực tiếp vào gương hoặc nút ±5°) để đưa tia sáng đi thẳng dọc ống rồi ló ra ngang, sau đó làm hai nhiệm vụ.',
-          en: 'Rotate top mirror M1 and bottom mirror M2 (click the mirrors or ±5° buttons) to send light straight down and out horizontally, then complete both tasks.'
+          vi: 'Xoay gương trên M1 và gương dưới M2 (bấm vào gương hoặc nút ±5°) để đưa tia sáng đi thẳng dọc ống rồi ló ra ngang, sau đó làm hai nhiệm vụ.',
+          en: 'Rotate top mirror M1 and bottom mirror M2 (click the mirrors or ±5° buttons) to send light straight down and out horizontally, then finish both tasks.'
         },
         widget: 'p7-periscope/periscope-lab',
         tasks: [
           { id: 'try-m1', auto: true, text: { vi: 'Thử xoay gương trên M1 để quan sát tia phản xạ đổi hướng.', en: 'Rotate top mirror M1 to see the reflected ray shift direction.' } },
           { id: 'try-align', auto: true, text: { vi: 'Xoay hai gương để tia sáng đi thẳng dọc ống và ló ra ngang.', en: 'Rotate both mirrors so light goes straight down and exits level.' } },
-          { id: 'check-inc', auto: true, text: { vi: 'Hoàn thành Nhiệm vụ 1: tính độ lệch tia ló khi M2 lệch 10°.', en: 'Finish Task 1: find the exit ray tilt when M2 is off by 10°.' } },
+          { id: 'check-inc', auto: true, text: { vi: 'Hoàn thành Nhiệm vụ 1: xác định góc tới i khi M1 đặt 60°.', en: 'Finish Task 1: find the incidence angle i when M1 is at 60°.' } },
           { id: 'check-par', auto: true, text: { vi: 'Hoàn thành Nhiệm vụ 2: chọn cách đặt hai gương cho kính tiềm vọng.', en: 'Finish Task 2: choose how both mirrors must be placed.' } }
         ]
       },
@@ -238,45 +274,45 @@
               text: { vi: 'Nếu một gương lệch **x°**, tia ló lệch **2x°**; hai gương **song song** có độ lệch **0°**.', en: 'A mirror off by **x°** tilts the exit ray **2x°**; **parallel** mirrors give **0°** tilt.' } }
           ] },
           { type: 'check', question: { id: 'p7ps-c1', type: 'mcq',
-            prompt: { vi: 'Trong kính tiềm vọng giả sử, gương trên M1 đặt 45° nhưng gương dưới M2 bị đặt lệch 7° so với M1. Tia ló lệch khỏi phương ngang bao nhiêu?', en: 'In an assumed periscope, M1 is at 45° but M2 is tilted 7° away from M1. By how much does the exit ray tilt from horizontal?' },
+            prompt: { vi: 'Tia sáng qua M1 đi thẳng xuống đúng tâm M2, nhưng tia ló lại chếch lên thay vì ngang. Gương nào đang đặt lệch góc?', en: 'Light from M1 drops straight onto M2’s center, yet the exit ray tilts upward instead of level. Which mirror is off?' },
             options: [
-              { text: { vi: '14°', en: '14°' }, correct: true, feedback: { vi: 'Chính xác! Gương lệch 7° làm cả góc tới và góc phản xạ cùng đổi 7°, nên tia ló lệch 2 × 7° = 14°.', en: 'Exact! A 7° mirror offset shifts both incidence and reflection angles by 7°, tilting the exit ray 2 × 7° = 14°.' } },
-              { text: { vi: '7°', en: '7°' }, feedback: { vi: 'Tia ló luôn lệch gấp đôi độ lệch của gương (2 × 7°), không phải 7°.', en: 'The exit ray tilts twice the mirror offset (2 × 7°), not 7°.' } },
-              { text: { vi: '21°', en: '21°' }, feedback: { vi: 'Tia ló lệch gấp đôi độ lệch gương (2 × 7° = 14°), không phải gấp ba.', en: 'The exit ray tilts twice the mirror offset (2 × 7° = 14°), not three times.' } },
-              { text: { vi: '45°', en: '45°' }, feedback: { vi: '45° là góc đặt gương chuẩn, còn độ lệch tia ló chỉ phụ thuộc phần gương đặt lệch (7°).', en: '45° is the standard mirror angle; exit tilt depends on the 7° offset.' } }
+              { text: { vi: 'Chỉ gương dưới M2 đặt lệch khỏi 45°', en: 'Only bottom mirror M2 is off from 45°' }, correct: true, feedback: { vi: 'Chính xác! Tia đi thẳng đứng xuống tâm M2 chứng tỏ M1 đã đúng 45°; chỉ M2 bị lệch nên tia ló mới chếch lên.', en: 'Right! A vertical beam hitting M2 center proves M1 is at 45°; only M2 is tilted, causing the upward exit ray.' } },
+              { text: { vi: 'Chỉ gương trên M1 đặt lệch khỏi 45°', en: 'Only top mirror M1 is off from 45°' }, feedback: { vi: 'Nếu M1 đặt lệch khỏi 45° thì tia đã đi chéo và không thể rơi thẳng đứng xuống đúng tâm M2.', en: 'If M1 were off 45°, the beam would slant instead of dropping straight onto the center of M2.' } },
+              { text: { vi: 'Cả hai gương đều đặt lệch khỏi 45°', en: 'Both mirrors are tilted off from 45°' }, feedback: { vi: 'M1 đã bẻ tia đúng 90° thẳng xuống nên M1 đúng góc chuẩn, chỉ cần chỉnh lại M2.', en: 'M1 already turns the beam 90° straight down, so M1 is right and only M2 needs adjustment.' } },
+              { text: { vi: 'Không gương nào lệch, do ống quá dài', en: 'Neither mirror is off; the tube is long' }, feedback: { vi: 'Chiều dài ống không làm lệch góc tia sáng; tia chếch lên chắc chắn do gương dưới M2 lệch góc.', en: 'Tube length does not tilt light rays; an upward exit ray means bottom mirror M2 is off 45°.' } }
             ],
-            explain: { vi: 'Một gương đặt lệch 7° làm tia ló lệch khỏi phương ngang 2 × 7° = 14°.', en: 'A 7° mirror offset tilts the exit ray from horizontal by 2 × 7° = 14°.' } } },
+            explain: { vi: 'Tia giữa thẳng đứng chứng tỏ M1 đúng 45°, nên lỗi chỉ nằm ở gương dưới M2.', en: 'A vertical middle ray shows M1 is at 45°, so only bottom mirror M2 is misaligned.' } } },
           { type: 'callout', kind: 'tip', text: {
-            vi: '**Mẹo lắp ráp:** Dùng thước đo góc vạch hai khe **song song nhau** ở góc 45° trước khi dán gương để ảnh nhìn không bị nghiêng lên trời hay chúi xuống đất.',
-            en: '**Build tip:** Mark two **parallel** 45° slots with a protractor before gluing mirrors so your view never tilts skyward or downward.'
+            vi: '**An toàn mắt:** **Tuyệt đối không bao giờ** dùng kính tiềm vọng nhìn trực tiếp vào Mặt Trời — ánh sáng mạnh phản xạ qua hai gương phẳng vẫn làm tổn thương mắt nghiêm trọng.',
+            en: '**Eye safety:** **Never** use a periscope to look directly at the Sun — intense sunlight reflected by two plane mirrors can still cause serious eye damage.'
           } },
           { type: 'check', question: { id: 'p7ps-c2', type: 'mcq',
-            prompt: { vi: 'Trong kính tiềm vọng, vì sao cần đặt hai gương phẳng song song với nhau?', en: 'In a periscope, why must the two plane mirrors be placed parallel to each other?' },
+            prompt: { vi: 'Trong kính tiềm vọng, vì sao hai gương phẳng cần đặt song song với nhau?', en: 'In a periscope, why must the two plane mirrors be placed parallel?' },
             options: [
-              { text: { vi: 'Để hướng nhìn ra khớp hướng vào', en: 'Match exit direction with entry' }, correct: true, feedback: { vi: 'Đúng! Hai gương song song tạo cặp góc so le trong bằng nhau nên tia ló song song tia vào.', en: 'Right! Parallel mirrors make equal alternate interior angles, keeping the exit ray parallel to the incoming ray.' } },
-              { text: { vi: 'Để ánh sáng xuyên thẳng qua mặt gương', en: 'Let light pass straight through mirrors' }, feedback: { vi: 'Gương phẳng phản xạ ánh sáng chứ không cho ánh sáng đi xuyên qua.', en: 'Plane mirrors reflect light rather than letting it pass through.' } },
-              { text: { vi: 'Để phóng đại vật lên gấp đôi kích thước', en: 'Magnify the object to double its real size' }, feedback: { vi: 'Gương phẳng tạo ảnh ảo bằng vật, không phóng đại ảnh.', en: 'Plane mirrors form same-sized virtual images, not magnified ones.' } },
-              { text: { vi: 'Để ánh sáng chỉ cần phản xạ đúng một lần', en: 'Make light reflect only one time inside' }, feedback: { vi: 'Kính tiềm vọng luôn cần hai lần phản xạ ở gương trên và gương dưới.', en: 'A periscope always uses two reflections, one at each mirror.' } }
+              { text: { vi: 'Để tia ra khỏi ống giữ đúng hướng tia vào', en: 'So the ray leaves in the direction it entered' }, correct: true, feedback: { vi: 'Đúng! Gương thứ hai bẻ tia ngược lại đúng bằng góc mà gương thứ nhất đã bẻ.', en: 'Right! The second mirror turns the ray back by exactly the angle the first one turned it.' } },
+              { text: { vi: 'Để ảnh to đúng bằng vật khi nhìn qua ống', en: 'So the image is the same size as the object' }, feedback: { vi: 'Mỗi gương phẳng đã cho ảnh bằng vật, dù đặt thế nào.', en: 'Each flat mirror does that however it is placed.' } },
+              { text: { vi: 'Để ánh sáng chỉ phản xạ một lần trong ống', en: 'So light reflects only once inside the tube' }, feedback: { vi: 'Tia gặp gương trên rồi gương dưới. Vậy có mấy lần phản xạ?', en: 'The ray meets the top mirror, then the bottom one. How many reflections is that?' } },
+              { text: { vi: 'Để ảnh sáng gấp đôi nhờ có thêm một gương', en: 'So the extra mirror makes it twice as bright' }, feedback: { vi: 'Mỗi lần phản xạ lại mất đi một ít ánh sáng, nên thêm gương không làm ảnh sáng hơn.', en: 'A little light is lost at each reflection, so an extra mirror does not make the image brighter.' } }
             ],
-            explain: { vi: 'Hai gương song song tạo hai góc so le trong bằng nhau, nhờ đó tia ló ra mắt song song với tia tới ban đầu.', en: 'Parallel mirrors form equal alternate interior angles, ensuring the exit ray is parallel to the incoming ray.' } } }
+            explain: { vi: 'Hai gương song song tạo hai góc so le trong bằng nhau, nên tia ló song song với tia tới ban đầu.', en: 'Parallel mirrors form equal alternate interior angles, so the exit ray is parallel to the incoming ray.' }} }
         ]
       },
 
       summary: {
         figure: {
           svg: figMap,
-          alt: { vi: 'Sơ đồ 4 ô: Đường tia 2 gương, Gương nghiêng 45 độ, Hai gương song song, và Khi gương đặt lệch.', en: 'Four-box map: Two-mirror path, 45-degree mirror, Parallel mirrors, and Tilted mirror effect.' },
-          caption: { vi: 'Tóm tắt đường truyền ánh sáng và hình học song song của kính tiềm vọng.', en: 'Summary of light path and parallel-line geometry in a periscope.' }
+          alt: { vi: 'Bốn hình nhỏ: tia phản xạ hai lần trong ống, gương 45 độ, hai gương song song, gương lệch x độ; bên dưới là Mặt Trời bị gạch chéo.', en: 'Four small pictures: a ray reflecting twice in the tube, a 45-degree mirror, two parallel mirrors, a mirror off by x degrees; below them the Sun crossed out.' },
+          caption: { vi: 'Tóm tắt đường truyền ánh sáng, hình học song song và an toàn mắt khi dùng kính tiềm vọng.', en: 'Summary of light path, parallel geometry, and eye safety for a periscope.' }
         },
         keyPoints: [
-          { svg: kp45, alt: { vi: 'Gương 45 độ đưa tia thẳng xuống.', en: 'A 45-degree mirror sends light straight down.' },
+          { svg: kp45, alt: { vi: 'Gương 45 độ bẻ tia 90 độ đi thẳng xuống.', en: 'A 45-degree mirror turns light 90 degrees straight down.' },
             text: { vi: 'Gương 45° đưa tia nằm ngang đi thẳng xuống dọc ống.', en: 'A 45° mirror sends horizontal light straight down.' } },
           { svg: kpPar, alt: { vi: 'Hai gương song song giữ tia ló ngang.', en: 'Parallel mirrors keep the exit ray horizontal.' },
             text: { vi: 'Hai gương song song giữ tia ló song song tia vào.', en: 'Parallel mirrors keep the exit ray parallel to entry.' } },
-          { svg: kpRay, alt: { vi: 'Tia sáng phản xạ qua 2 gương.', en: 'Light reflects across two mirrors.' },
+          { svg: kpRay, alt: { vi: 'Tia sáng đi trong ống, phản xạ ở gương M1 rồi ở gương M2.', en: 'Light travels inside the tube, reflecting at mirror M1 and then at mirror M2.' },
             text: { vi: 'Tia sáng phản xạ liên tiếp qua gương trên và dưới.', en: 'Light reflects sequentially off top and bottom mirrors.' } },
-          { svg: kpTilt, alt: { vi: 'Gương lệch x độ làm tia lệch 2x độ.', en: 'Mirror off x degrees tilts exit ray 2x degrees.' },
-            text: { vi: 'Một gương đặt lệch x° làm tia ló lệch khỏi ngang 2x°.', en: 'Tilting one mirror by x° shifts the exit ray by 2x°.' } }
+          { svg: kpTilt, alt: { vi: 'Gương lệch x độ, tia ló lệch 2x độ khỏi đường ngang; Mặt Trời bị gạch chéo.', en: 'A mirror off by x degrees, the exit ray 2x degrees from level; the Sun crossed out.' },
+            text: { vi: 'Gương lệch x° làm tia lệch 2x°; tuyệt đối không nhìn Mặt Trời.', en: 'A mirror off x° shifts the ray 2x°; never look at the Sun.' } }
         ],
         links: [
           { lesson: 'p7-reflection', note: { vi: 'Bài Phản xạ ánh sáng ôn lại định luật phản xạ trên gương phẳng.', en: 'Reflection of light reviews the law of reflection on plane mirrors.' } },
@@ -289,52 +325,52 @@
           { id: 'p7ps-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: { vi: 'Sơ đồ nối Phản xạ ánh sáng và Đường thẳng song song: hai gương song song cùng nghiêng 49 độ tạo cặp góc so le trong bằng nhau đánh dấu hỏi độ.', en: 'Linked diagram: two parallel mirrors at 49 degrees form equal alternate interior angles marked with question marks.' }
+              alt: { vi: 'Hai gương song song cùng nghiêng 49 độ; tia ngang tới gương trên, xuống gương dưới rồi ra ngang; hai góc giữa các tia ghi dấu hỏi.', en: 'Two parallel mirrors tilted 49 degrees; a level ray meets the top one, goes to the bottom one and leaves level; the two angles between the rays show question marks.' }
             },
-            prompt: { vi: 'Nhìn sơ đồ nối bài Phản xạ ánh sáng và Đường thẳng song song (giả sử): hai gương song song cùng nghiêng 49° (tăng 4° so với 45°). Biết mỗi 1° tăng thêm làm góc trong giữa hai tia giảm 2° từ 90°. Mỗi góc ?° ở vị trí so le trong bằng bao nhiêu?', en: 'Look at the linked diagram (assumed): two parallel mirrors both tilt 49° (4° above 45°). Each 1° increase reduces the interior angle between rays by 2° from 90°. What is each ?° alternate interior angle?' },
+            prompt: { vi: 'Hai gương song song cùng nghiêng 49° (giả sử). Khi gương nghiêng 45°, góc giữa hai tia là 90°. Mỗi góc ?° trong hình bằng bao nhiêu?', en: 'Two parallel mirrors both tilt 49° (assumed). When the tilt is 45°, the angle between the rays is 90°. What is each ?° angle in the diagram?' },
             options: [
-              { text: { vi: '82°', en: '82°' }, correct: true, feedback: { vi: 'Chuẩn! Gương tăng 4° nên góc trong giảm 2 × 4° = 8°, còn 90° − 8° = 82° ở cả hai gương song song.', en: 'Spot on! Increasing mirror tilt by 4° reduces the interior angle by 8°, giving 90° − 8° = 82° at both parallel mirrors.' } },
-              { text: { vi: '86°', en: '86°' }, feedback: { vi: '90° − 4° = 86° mới trừ một lần 4°; tia phản xạ giảm góc gấp đôi độ tăng của gương.', en: '90° − 4° = 86° subtracts 4° once; the reflected ray shifts twice the mirror change.' } },
+              { text: { vi: '82°', en: '82°' }, correct: true, feedback: { vi: 'Chuẩn! Gương tăng 4° nên góc trong giảm 2 × 4° = 8°, còn 90° − 8° = 82° ở cả hai gương song song.', en: 'Right! Increasing mirror tilt by 4° reduces the interior angle by 8°, giving 90° − 8° = 82° at both parallel mirrors.' } },
+              { text: { vi: '86°', en: '86°' }, feedback: { vi: 'Con mới trừ độ tăng của gương. Gương xoay thì tia phản xạ đổi hướng nhiều hơn hay ít hơn gương?', en: 'You only took away the change in the mirror. Does the reflected ray turn more or less than the mirror?' } },
               { text: { vi: '94°', en: '94°' }, feedback: { vi: 'Góc trong giảm đi chứ không tăng lên so với 90° khi gương dốc hơn 45°.', en: 'The interior angle decreases below 90° when the mirror is steeper than 45°.' } },
-              { text: { vi: '98°', en: '98°' }, feedback: { vi: '98° là góc kề bù phía ngoài (180° − 82°), không phải góc nhọn ?° đánh dấu bên trong.', en: '98° is the obtuse supplementary angle (180° − 82°), not the acute ?° angle marked inside.' } }
+              { text: { vi: '98°', en: '98°' }, feedback: { vi: 'Đó là góc kề bù ở phía ngoài. Góc ?° nằm giữa tia tới và tia phản xạ.', en: 'That is the supplementary angle outside. The ?° angle lies between the incoming and reflected rays.' } }
             ],
             explain: { vi: 'Mỗi góc ở vị trí so le trong bằng 90° − 2 × 4° = 82°, và vì hai góc bằng nhau nên tia ló song song tia vào.', en: 'Each alternate interior angle is 90° − 2 × 4° = 82°, keeping the exit ray parallel to the incoming ray.' } },
 
           { id: 'p7ps-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Trong một ống kính tiềm vọng giả sử, gương trên M1 đặt 45° nhưng gương dưới M2 đặt 39° (lệch 6°). Tia ló ra khỏi ống bị lệch khỏi phương ngang bao nhiêu độ?', en: 'In an assumed periscope, top mirror M1 is at 45° but bottom mirror M2 is at 39° (off by 6°). By how many degrees does the exit ray tilt from horizontal?' },
+            prompt: { vi: 'Trong một kính tiềm vọng (giả sử), gương trên M1 đặt 45° nhưng gương dưới M2 đặt 39°. Tia ló ra khỏi ống lệch khỏi phương ngang bao nhiêu độ?', en: 'In an assumed periscope, top mirror M1 is at 45° but bottom mirror M2 is at 39°. By how many degrees does the exit ray tilt from horizontal?' },
             answer: 12, tolerance: 0, unit: { vi: 'độ', en: 'degrees' },
             commonErrors: [
-              { value: 6, feedback: { vi: '6° là độ lệch của mặt gương; tia ló luôn lệch gấp đôi độ lệch gương.', en: '6° is the mirror offset; the exit ray tilts twice the mirror offset.' } }
+              { value: 6, feedback: { vi: 'Đó là độ lệch của mặt gương. Tia ló lệch nhiều hơn gương.', en: 'That is how far the mirror is off. The exit ray is off by more.' } }
             ],
-            wrongFeedback: { vi: 'Gương M2 lệch 45° − 39° = 6°; nhân đôi độ lệch gương để ra độ lệch tia ló.', en: 'Mirror M2 is off by 45° − 39° = 6°; double that for the exit ray tilt.' },
-            explain: { vi: 'Độ lệch gương = 45° − 39° = 6° → độ lệch tia ló = 2 × 6° = 12°.', en: 'Mirror offset = 45° − 39° = 6° -> exit ray tilt = 2 × 6° = 12°.' } },
+            wrongFeedback: { vi: 'Gương M2 lệch bao nhiêu so với góc chuẩn? Tia ló lệch nhiều hơn gương.', en: 'How far is M2 from the correct angle? The exit ray is off by more than the mirror.' },
+            explain: { vi: 'Độ lệch gương = 45° − 39° = 6°, nên tia ló lệch 2 × 6° = 12°.', en: 'Mirror offset = 45° − 39° = 6°, so the exit ray tilts 2 × 6° = 12°.' }},
 
           { id: 'p7ps-p3', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Nam lắp gương trên M1 = 45° và gương dưới M2 = 49° (lệch 4°), rồi đoán tia ló chỉ lệch đúng 4° khỏi phương ngang. Lỗi sai của Nam là gì?', en: 'Nam sets M1 = 45° and M2 = 49° (off by 4°), then predicts the exit ray tilts by 4° from horizontal. What is Nam’s mistake?' },
+            prompt: { vi: 'Gương dưới M2 lệch 2° nên tia ló chếch lên 4°. Hà nói: “Tia lệch 4° thì xoay M2 ngược lại 4° là xong.” Làm theo Hà thì sao?', en: 'Bottom mirror M2 is off by 2°, so the exit ray tilts up 4°. Ha says: “The ray is off 4°, so turn M2 back 4°.” What happens then?' },
             options: [
-              { text: { vi: 'Chưa nhân đôi góc lệch của gương dưới', en: 'Did not double the bottom mirror offset' }, correct: true, feedback: { vi: 'Chính xác! Gương lệch 4° làm cả góc tới và góc phản xạ cùng đổi 4°, nên tia ló lệch gấp đôi (8°).', en: 'Exact! A 4° mirror offset changes both incidence and reflection by 4°, tilting the exit ray by 8°.' } },
-              { text: { vi: 'Chưa cộng thêm góc 45° của gương trên vào kết quả', en: 'Forgot to add the 45° top mirror angle to the result' }, feedback: { vi: 'Độ lệch tia ló chỉ phụ thuộc độ lệch giữa hai gương, không cộng thêm 45°.', en: 'Exit tilt depends only on the angle difference between mirrors, not adding 45°.' } },
-              { text: { vi: 'Dùng gương phẳng thay vì thấu kính hội tụ ở đáy ống', en: 'Used a plane mirror instead of a lens at the bottom' }, feedback: { vi: 'Kính tiềm vọng dùng hai gương phẳng là đúng; lỗi ở chỗ chưa nhân đôi độ lệch gương.', en: 'Plane mirrors are right; the error is forgetting to double the mirror tilt.' } },
-              { text: { vi: 'Chưa đo chiều dài thân ống kính tiềm vọng trước khi tính', en: 'Did not measure the length of the periscope tube first' }, feedback: { vi: 'Chiều dài thân ống không làm đổi độ lệch góc của tia ló.', en: 'Tube length does not change the angular tilt of the exit ray.' } }
+              { text: { vi: 'Tia ló chếch xuống 4°', en: 'The ray tilts down 4°' }, correct: true, feedback: { vi: 'Đúng! Hà xoay quá tay, M2 lại lệch 2° về phía kia.', en: 'Right! Ha overshoots, so M2 is now 2° off the other way.' } },
+              { text: { vi: 'Tia ló nằm ngang hẳn', en: 'The ray is exactly level' }, feedback: { vi: 'M2 chỉ lệch 2°. Xoay ngược 4° thì M2 dừng ở đâu?', en: 'M2 is only 2° off. Where does it end up after turning back 4°?' } },
+              { text: { vi: 'Tia ló vẫn chếch lên 4°', en: 'The ray still tilts up 4°' }, feedback: { vi: 'M2 đã đổi góc thì tia ló phải đổi hướng theo.', en: 'M2 has turned, so the exit ray must change direction too.' } },
+              { text: { vi: 'Tia ló chếch xuống 8°', en: 'The ray tilts down 8°' }, feedback: { vi: 'Tính độ lệch còn lại của M2 trước, rồi mới suy ra tia ló.', en: 'Find how far off M2 is now, then work out the exit ray.' } }
             ],
-            explain: { vi: 'Khi một gương lệch x°, tia phản xạ luôn lệch 2x° chứ không phải x°.', en: 'When a mirror tilts by x°, the reflected ray tilts by 2x°, not x°.' } },
+            explain: { vi: 'M2 lệch 2°, xoay ngược 4° thành lệch 2° về phía kia, nên tia ló chếch xuống 2 × 2° = 4°. Chỉ cần xoay 2°.', en: 'M2 was 2° off; turning back 4° leaves it 2° off the other way, so the ray tilts down 2 × 2° = 4°. Turning 2° was enough.' }},
 
           { id: 'p7ps-p4', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Trong một ống kính tiềm vọng (giả sử), gương trên đặt đúng 45° nhưng gương dưới bị đặt lệch thành 54°. Tia ló sẽ lệch khỏi phương ngang bao nhiêu độ?', en: 'In an assumed periscope, the top mirror is at 45° but the bottom mirror is tilted to 54°. By how many degrees does the exit ray tilt from horizontal?' },
+            prompt: { vi: 'Tia phản xạ từ gương trên M1 bị lệch 36° so với phương thẳng đứng (giả sử). Cần xoay M1 bao nhiêu độ để tia đi thẳng xuống gương dưới?', en: 'The ray from top mirror M1 is 36° away from straight down (assumed). By how many degrees must M1 turn so the ray goes straight down to the lower mirror?' },
             answer: 18, tolerance: 0, unit: { vi: 'độ', en: 'degrees' },
             commonErrors: [
-              { value: 9, feedback: { vi: 'Gương dưới lệch 9° làm cả góc tới và góc phản xạ cùng đổi 9°, nên tia ló lệch gấp đôi.', en: 'A 9° mirror tilt shifts both incidence and reflection angles by 9°, doubling the exit tilt.' } }
+              { value: 36, feedback: { vi: 'Đó là độ lệch của tia. Gương xoay 1° thì tia đổi hướng mấy độ?', en: 'That is how far the ray is off. If the mirror turns 1°, how many degrees does the ray turn?' } }
             ],
-            wrongFeedback: { vi: 'Gương lệch 54° − 45° = 9°; nhân đôi độ lệch gương để ra độ lệch tia ló.', en: 'The mirror is off by 54° − 45° = 9°; double that offset for the exit ray.' },
-            explain: { vi: 'Độ lệch gương = 54° − 45° = 9° → độ lệch tia ló = 2 × 9° = 18°.', en: 'Mirror offset = 54° − 45° = 9° -> exit ray tilt = 2 × 9° = 18°.' } },
+            wrongFeedback: { vi: 'Gương xoay 1° thì tia đổi hướng mấy độ?', en: 'If the mirror turns 1°, how many degrees does the ray turn?' },
+            explain: { vi: 'Vì gương xoay x° làm tia lệch 2x°, góc cần xoay gương M1 là 36° ÷ 2 = 18°.', en: 'Since a mirror tilt of x° shifts the ray by 2x°, rotate M1 by 36° ÷ 2 = 18°.' } },
 
           { id: 'p7ps-p5', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Nếu ta nối thân ống kính tiềm vọng dài gấp đôi nhưng vẫn giữ nguyên hai gương phẳng nghiêng 45° và song song nhau, tia ló sẽ thay đổi thế nào?', en: 'If you double the length of the periscope tube while keeping both mirrors at 45° and parallel, what happens to the exit ray?' },
+            prompt: { vi: 'Nếu nối thân ống kính tiềm vọng dài gấp đôi nhưng vẫn giữ nguyên hai gương nghiêng 45° và song song nhau, tia ló sẽ thay đổi thế nào?', en: 'If you double the length of the periscope tube while keeping both mirrors at 45° and parallel, what happens to the exit ray?' },
             options: [
-              { text: { vi: 'Tia ló vẫn ngang và song song tia vào', en: 'Exit ray stays level and parallel' }, correct: true, feedback: { vi: 'Đúng! Ánh sáng truyền thẳng dọc thân ống nên chiều dài ống không làm đổi các góc 45° hay tính song song.', en: 'Right! Light travels straight down the tube, so tube length does not change the 45° angles or parallelism.' } },
-              { text: { vi: 'Tia ló bị lệch xuống dưới một góc 45° so với ngang', en: 'Exit ray tilts downward by 45° from horizontal' }, feedback: { vi: 'Chiều dài ống không làm đổi góc tới trên gương dưới nên tia ló không bị lệch.', en: 'Tube length does not change the incidence angle on M2, so the ray does not tilt.' } },
-              { text: { vi: 'Ánh sáng tự dừng lại trước khi chạm vào gương dưới', en: 'Light stops halfway before reaching mirror M2' }, feedback: { vi: 'Trong không khí trong suốt, ánh sáng vẫn truyền thẳng xuống tới gương dưới.', en: 'In clear air, light continues straight down to the bottom mirror.' } },
-              { text: { vi: 'Phải đổi cả hai gương sang 30° mới nhìn thấy ảnh', en: 'Both mirrors must change to 30° to see an image' }, feedback: { vi: 'Đổi sang 30° sẽ làm tia phản xạ đập vào thành ống; vẫn phải giữ 45°.', en: 'Switching to 30° sends the ray into the wall; 45° is still required.' } }
+              { text: { vi: 'Tia ló vẫn nằm ngang và song song với tia vào', en: 'The exit ray stays level and parallel to entry' }, correct: true, feedback: { vi: 'Đúng! Ánh sáng truyền thẳng dọc thân ống nên chiều dài ống không làm đổi các góc 45° hay tính song song.', en: 'Right! Light travels straight down the tube, so tube length does not change the 45° angles or parallelism.' } },
+              { text: { vi: 'Tia ló bị lệch xuống dưới một góc đúng 45°', en: 'The exit ray tilts downward by exactly 45°' }, feedback: { vi: 'Chiều dài ống không làm đổi góc tới trên gương dưới nên tia ló không bị lệch.', en: 'Tube length does not change the incidence angle on M2, so the ray does not tilt.' } },
+              { text: { vi: 'Ánh sáng tự dừng lại trước khi chạm gương dưới', en: 'Light stops halfway before reaching mirror M2' }, feedback: { vi: 'Trong không khí trong suốt, ánh sáng vẫn truyền thẳng xuống tới gương dưới.', en: 'In clear air, light continues straight down to the bottom mirror.' } },
+              { text: { vi: 'Phải xoay cả hai gương về 30° mới thấy ảnh', en: 'Both mirrors must tilt to 30° to show an image' }, feedback: { vi: 'Đổi sang 30° sẽ làm tia phản xạ đập vào thành ống; vẫn phải giữ 45°.', en: 'Switching to 30° sends the ray into the wall; 45° is still required.' } }
             ],
             explain: { vi: 'Vì ánh sáng truyền thẳng trong không khí, kéo dài ống không đổi góc 45° nên tia ló vẫn ngang và song song tia vào.', en: 'Because light travels straight in air, lengthening the tube preserves the 45° geometry and parallel exit ray.' } }
         ]
@@ -342,7 +378,7 @@
 
       apply: {
         intro: {
-          vi: 'Quan sát số liệu ba mẫu kính tiềm vọng bìa cứng giả sử trên hình rồi trả lời 3 câu hỏi.',
+          vi: 'Quan sát ba mẫu kính tiềm vọng bìa cứng (giả sử) trên hình rồi trả lời 3 câu hỏi.',
           en: 'Inspect the three assumed cardboard periscope builds above and answer 3 questions.'
         },
         figure: {
@@ -354,33 +390,33 @@
             prompt: { vi: 'Ở Mẫu 2, tia tới nằm ngang gặp gương trên M1 nghiêng 35° so với phương ngang. Tia phản xạ từ M1 hợp với phương ngang một góc bao nhiêu độ?', en: 'In Build 2, a horizontal ray hits top mirror M1 tilted 35° below horizontal. What angle does the reflected ray from M1 make with the horizontal?' },
             answer: 70, tolerance: 0, unit: { vi: 'độ', en: 'degrees' },
             commonErrors: [
-              { value: 35, feedback: { vi: 'Tia phản xạ bẻ gấp đôi góc nghiêng của gương so với phương ngang (2 × 35°), không phải 35°.', en: 'The reflected ray turns by twice the mirror tilt from horizontal (2 × 35°), not 35°.' } }
+              { value: 35, feedback: { vi: 'Vẽ pháp tuyến: tia tới và tia phản xạ nằm đối xứng hai bên pháp tuyến.', en: 'Draw the normal: the incoming and reflected rays are symmetric about it.' } }
             ],
-            wrongFeedback: { vi: 'Góc giữa tia phản xạ từ M1 và phương ngang bằng 2 × 35°.', en: 'The angle of the reflected ray below horizontal is 2 × 35°.' },
+            wrongFeedback: { vi: 'Vẽ pháp tuyến: tia tới và tia phản xạ nằm đối xứng hai bên pháp tuyến.', en: 'Draw the normal: the incoming and reflected rays are symmetric about it.' },
             explain: { vi: '2 × 35° = 70° (chưa đạt 90° nên tia đập vào thành ống thay vì đi thẳng xuống M2).', en: '2 × 35° = 70° (short of 90°, so the ray hits the tube wall instead of going straight down).' } },
 
           { id: 'p7ps-a2', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Ở Mẫu 3 (M1 = 45°, M2 = 50°), tia ló ra khỏi gương dưới bị lệch khỏi phương ngang bao nhiêu độ?', en: 'In Build 3 (M1 = 45°, M2 = 50°), by how many degrees does the exit ray tilt away from horizontal?' },
+            prompt: { vi: 'Ở Mẫu 3 (45°/50°), An không sửa M2 mà xoay M1 thành 50° cho hai gương song song. Tia từ M1 xuống lệch phương thẳng đứng bao nhiêu độ?', en: 'In Build 3 (45°/50°), An leaves M2 alone and turns M1 to 50° so the mirrors are parallel. By how many degrees does the ray from M1 miss straight down?' },
             answer: 10, tolerance: 0, unit: { vi: 'độ', en: 'degrees' },
             commonErrors: [
-              { value: 5, feedback: { vi: 'Gương M2 lệch 5° so với 45°, nên tia ló lệch gấp đôi độ lệch gương.', en: 'Mirror M2 is off by 5° from 45°, so the exit ray tilts by twice that offset.' } }
+              { value: 5, feedback: { vi: 'Đó là độ lệch của gương. Tia phản xạ lệch nhiều hơn gương.', en: 'That is how far the mirror is off. The reflected ray is off by more.' } }
             ],
-            wrongFeedback: { vi: 'Gương M2 lệch 50° − 45° = 5°; nhân đôi độ lệch gương để tìm độ lệch tia ló.', en: 'Mirror M2 is off by 50° − 45° = 5°; double that for the exit tilt.' },
-            explain: { vi: 'Độ lệch gương M2 = 50° − 45° = 5° → tia ló lệch 2 × 5° = 10°.', en: 'Mirror M2 offset = 50° − 45° = 5° -> exit ray tilts 2 × 5° = 10°.' } },
+            wrongFeedback: { vi: 'M1 bây giờ lệch bao nhiêu so với góc chuẩn? Tia lệch gấp mấy lần gương?', en: 'How far is M1 from the correct angle now? How many times more does the ray shift?' },
+            explain: { vi: 'M1 lệch 50° − 45° = 5° nên tia lệch 2 × 5° = 10°. Song song thôi chưa đủ, cả hai gương phải ở 45°.', en: 'M1 is off by 50° − 45° = 5°, so the ray is off by 2 × 5° = 10°. Parallel is not enough: both mirrors must be at 45°.' }},
 
           { id: 'p7ps-a3', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Mẫu kính tiềm vọng nào giúp người quan sát nhìn thẳng ngang qua bức tường rõ và chuẩn nhất?', en: 'Which periscope build lets the observer look straight horizontally over the wall most clearly?' },
+            prompt: { vi: 'Mẫu 1 (45°/45°) dùng nhìn qua tường rất tốt. An muốn nhìn xuống gầm bàn mà không phải cúi. Dùng lại Mẫu 1 thế nào?', en: 'Build 1 (45°/45°) works well over a wall. An wants to look under a table without bending down. How can An reuse Build 1?' },
             options: [
-              { text: { vi: 'Mẫu 1, vì hai gương đều 45° và song song', en: 'Build 1, since both mirrors are parallel at 45°' }, correct: true, feedback: { vi: 'Chính xác! Mẫu 1 có hai gương cùng nghiêng 45° và song song nhau nên tia đi thẳng xuống rồi ló ra ngang.', en: 'Exact! Build 1 has both mirrors parallel at 45°, sending light straight down and out horizontally.' } },
-              { text: { vi: 'Mẫu 2, vì hai gương đều nghiêng 35° và song song', en: 'Build 2, since both mirrors are parallel at 35°' }, feedback: { vi: 'Mẫu 2 đặt M1 ở 35° khiến tia phản xạ lệch 70° đập vào thành ống.', en: 'Build 2 tilts M1 at 35°, sending the reflected ray at 70° into the wall.' } },
-              { text: { vi: 'Mẫu 3, vì gương trên đã đặt đúng góc 45° chuẩn', en: 'Build 3, since the top mirror sits at the exact 45°' }, feedback: { vi: 'Mẫu 3 có M2 lệch 50° nên tia ló bị nghiêng khỏi phương ngang.', en: 'Build 3 tilts M2 to 50°, angling the exit ray away from horizontal.' } },
-              { text: { vi: 'Cả ba mẫu đều cho ảnh ngang rõ như nhau cả', en: 'All three builds give equally clear horizontal views' }, feedback: { vi: 'Chỉ mẫu đặt hai gương đúng 45° và song song mới đưa ảnh ngang thẳng vào mắt.', en: 'Only parallel 45° mirrors deliver a straight horizontal view.' } }
+              { text: { vi: 'Lật ngược ống, mắt đặt ở đầu trên', en: 'Flip the tube, eye at the top end' }, correct: true, feedback: { vi: 'Đúng! Tia từ gầm bàn gặp gương dưới trước, đi dọc ống rồi tới mắt.', en: 'Right! Light from under the table hits the lower mirror first, then goes up the tube to the eye.' } },
+              { text: { vi: 'Giữ nguyên ống, mắt ở đầu dưới', en: 'Keep the tube, eye at the bottom end' }, feedback: { vi: 'Như vậy mắt vẫn phải ở dưới thấp. An muốn tránh điều đó.', en: 'Then the eye is still down low, which An wants to avoid.' } },
+              { text: { vi: 'Xoay cả hai gương còn 30° rồi nhìn', en: 'Turn both mirrors to 30°, then look' }, feedback: { vi: 'Ở 30° tia có đi dọc thân ống được nữa không?', en: 'At 30°, can the ray still travel along the tube?' } },
+              { text: { vi: 'Bỏ gương dưới, chỉ để gương trên', en: 'Remove the lower mirror, keep the top' }, feedback: { vi: 'Tia cần đổi hướng mấy lần để từ gầm bàn lên tới mắt?', en: 'How many times must the ray turn to get from under the table to the eye?' } }
             ],
-            explain: { vi: 'Mẫu 1 đặt M1 = 45° và M2 = 45° (song song nhau) nên tia sáng đi thẳng dọc ống và ló ra ngang.', en: 'Build 1 sets M1 = 45° and M2 = 45° (parallel), sending light straight down and out horizontally.' } }
+            explain: { vi: 'Hai gương 45° song song dẫn tia dọc ống theo cả hai chiều. Lật ngược ống thì đầu thu ánh sáng nằm dưới, mắt nằm trên.', en: 'Two parallel 45° mirrors guide light along the tube either way. Flipped over, the tube takes in light at the bottom and the eye is at the top.' }}
         ],
         mission: {
-          vi: 'Con có thể tận dụng vỏ hộp sữa dài và hai chiếc gương nhỏ (dùng thước đo góc vạch khe 45°) để tự làm một ống kính tiềm vọng nhìn qua bàn học nhé.',
-          en: 'Try reusing a tall milk carton and two small mirrors (marking 45° slots with a protractor) to build your own desktop periscope.'
+          vi: 'Con có thể tận dụng vỏ hộp sữa dài và hai gương nhỏ (vạch khe 45° bằng thước đo góc) để làm kính tiềm vọng nhìn qua bàn học — nhớ tuyệt đối không bao giờ chĩa ống nhìn vào Mặt Trời nhé.',
+          en: 'Try reusing a tall milk carton and two small mirrors (marking 45° slots with a protractor) to build a desktop periscope — and remember never to aim it at the Sun.'
         }
       },
 
@@ -392,10 +428,10 @@
             back: { vi: '4° (gấp đôi độ lệch của gương: 2 × 2° = 4°).', en: '4° (twice the mirror offset: 2 × 2° = 4°).' } },
           { id: 'p7ps-r3', front: { vi: 'Vì sao hai gương trong kính tiềm vọng phải đặt song song nhau?', en: 'Why must the two mirrors inside a periscope be parallel?' },
             back: { vi: 'Để hai cặp góc so le trong bằng nhau, giữ cho tia ló song song với tia tới ban đầu.', en: 'So the alternate interior angles match, keeping the exit ray parallel to the incoming ray.' } },
-          { id: 'p7ps-r4', front: { vi: 'Kính tiềm vọng thường được ứng dụng ở đâu ngoài đời thực?', en: 'Where are periscopes used in real life?' },
-            back: { vi: 'Trên tàu ngầm để quan sát mặt biển, trong hầm quan sát, hoặc nhìn qua tường cao và đám đông.', en: 'On submarines to view the surface, in observation posts, or to see over walls and crowds.' } },
-          { id: 'p7ps-r5', front: { vi: 'Muốn tia ló song song tia vào, hai gương M1 và M2 phải thoả điều kiện gì?', en: 'What condition on M1 and M2 keeps the exit ray parallel to the incoming ray?' },
-            back: { vi: 'Hai gương phải song song nhau (cùng góc nghiêng so với phương ngang).', en: 'Both mirrors must be parallel (identical tilt angle relative to horizontal).' } }
+          { id: 'p7ps-r4', front: { vi: 'Vì sao tuyệt đối không được dùng kính tiềm vọng nhìn vào Mặt Trời?', en: 'Why must you never use a periscope to look at the Sun?' },
+            back: { vi: 'Ánh sáng Mặt Trời phản xạ qua hai gương phẳng vẫn cực mạnh, có thể gây tổn thương võng mạc nghiêm trọng.', en: 'Sunlight reflected by two plane mirrors remains intense enough to cause serious eye injury.' } },
+          { id: 'p7ps-r5', front: { vi: 'Muốn tia đi thẳng dọc ống và ló ra ngang, hai gương M1 và M2 phải thoả điều kiện gì?', en: 'What condition on M1 and M2 sends light straight down and out horizontally?' },
+            back: { vi: 'Cả hai gương đều nghiêng 45° so với phương ngang và đặt song song với nhau.', en: 'Both mirrors must be tilted at 45° to horizontal and placed parallel to each other.' } }
         ]
       }
     }

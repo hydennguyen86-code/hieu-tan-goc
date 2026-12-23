@@ -4,12 +4,11 @@
  * Two distinct time scales with explicit units: Beat strip (0..2 s) and Sound wave strip (0..10 ms).
  * Control-of-variables enforcement: requires testing BPM-only and Hz-only changes separately (Rule 38).
  * Optional Web Audio plays ONLY on user tap, has Stop button, and works 100% silently.
- * Progressive DOM stage hiding + strict callback gating + KL.i18n.node + ctx.done only (Rules 78, 81).
+ * Rule 91 SVG: viewBox width <= 400, VI >= 21, EN >= 18, bi-svg gap >= 24, zero overlap.
  */
 (function () {
   'use strict';
   const SVG_NS = 'http://www.w3.org/2000/svg';
-
   const BASELINE = { bpm: 90, hz: 300 };
 
   function computeMetrics(bpm, hz) {
@@ -32,7 +31,7 @@
   }
 
   function buildSinePath(x0, yMid, width, amp, cycles) {
-    const steps = 64;
+    const steps = 96;
     const pts = [];
     for (let i = 0; i <= steps; i++) {
       const frac = i / steps;
@@ -41,6 +40,24 @@
       pts.push(`${x},${y}`);
     }
     return pts.join(' ');
+  }
+
+  function biSvg(x, y, vi, en, opts) {
+    const fs = (opts && opts.size) || 21;
+    const enFs = Math.max(18, fs - 3);
+    const gap = Math.max(24, Math.ceil(fs * 1.15));
+    const anchor = (opts && opts.anchor) || 'middle';
+    const weight = (opts && opts.weight) || '700';
+    const fill = (opts && opts.fill) || '#0f172a';
+    return `<g class="bi-svg"><text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${fs}" font-weight="${weight}" fill="${fill}" class="vi">${vi}</text><text x="${x}" y="${y + gap}" text-anchor="${anchor}" font-size="${enFs}" font-weight="${weight}" fill="${fill}" class="en">${en}</text></g>`;
+  }
+
+  function plainSvg(x, y, text, opts) {
+    const fs = (opts && opts.size) || 21;
+    const anchor = (opts && opts.anchor) || 'middle';
+    const weight = (opts && opts.weight) || '600';
+    const fill = (opts && opts.fill) || '#475569';
+    return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${fs}" font-weight="${weight}" fill="${fill}">${text}</text>`;
   }
 
   function setBi(el, bi) {
@@ -74,8 +91,7 @@
     const cur = computeMetrics(state.bpm, state.hz);
     const base = computeMetrics(BASELINE.bpm, BASELINE.hz);
 
-    /* Strip 1: Beat tempo timeline 0..2 s */
-    const sx0 = 30, sw = 290, syTop = 108;
+    const sx0 = 28, sw = 282, syTop = 174;
     const baseBeatTicks = [];
     for (let k = 0; k < base.beatsIn2s; k++) {
       const x = Math.round(sx0 + (k / base.beatsIn2s) * sw);
@@ -88,62 +104,56 @@
       curBeatDots.push(`<circle cx="${x}" cy="${syTop + 10}" r="${active ? 8 : 6.5}" fill="${active ? '#d97706' : '#0284c7'}" stroke="#0c4a6e" stroke-width="1.5"/>`);
     }
 
-    /* Strip 2: Sound wave timeline 0..10 ms */
-    const wyMid = 224, wAmp = 20;
+    const wyMid = 318, wAmp = 20;
     const baseWave = buildSinePath(sx0, wyMid, sw, wAmp - 3, base.cyclesIn10ms);
     const curWave = buildSinePath(sx0, wyMid, sw, wAmp, cur.cyclesIn10ms);
 
     return [
-      '<rect x="4" y="4" width="392" height="296" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      KL.svg.t(200, 26, `Thử: ${cur.bpm} BPM · ${cur.hz} Hz`, `Test: ${cur.bpm} BPM · ${cur.hz} Hz`, {
-        size: 21, anchor: 'middle', fill: '#0f172a', weight: '700'
-      }),
-      KL.svg.t(200, 50, 'Mẫu gốc: 90 BPM · 300 Hz', 'Baseline: 90 BPM · 300 Hz', {
-        size: 21, anchor: 'middle', fill: '#64748b', weight: '600'
-      }),
-      /* Top strip: 0..2 s */
-      KL.svg.t(200, 78, `Thang phách (0–2 s): ${fmtVi(cur.beatsIn2s)} phách`, `Beat scale (0–2 s): ${fmtEn(cur.beatsIn2s)} beats`, {
-        size: 21, anchor: 'middle', fill: '#0369a1', weight: '700'
-      }),
+      '<rect x="4" y="4" width="392" height="374" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
+      biSvg(200, 28, `Thử: ${cur.bpm} BPM · ${cur.hz} Hz`, `Test: ${cur.bpm} BPM · ${cur.hz} Hz`, { fill: '#0f172a', weight: '700' }),
+      biSvg(200, 76, 'Gốc: 90 BPM · 300 Hz', 'Base: 90 BPM · 300 Hz', { fill: '#64748b', weight: '600' }),
+      biSvg(200, 124, `Phách 0–2 s: ${fmtVi(cur.beatsIn2s)}`, `Beats 0–2 s: ${fmtEn(cur.beatsIn2s)}`, { fill: '#0369a1', weight: '700' }),
       `<line x1="${sx0}" y1="${syTop + 10}" x2="${sx0 + sw + 10}" y2="${syTop + 10}" stroke="#334155" stroke-width="2"/>`,
       baseBeatTicks.join(''),
       curBeatDots.join(''),
-      KL.svg.t(364, syTop + 16, 't (s)', 't (s)', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      KL.svg.t(sx0, syTop + 38, '0 s', '0 s', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      KL.svg.t(sx0 + sw / 2, syTop + 38, '1 s', '1 s', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      KL.svg.t(sx0 + sw, syTop + 38, '2 s', '2 s', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      /* Bottom strip: 0..10 ms */
-      KL.svg.t(200, 186, `Thang sóng (0–10 ms): ${fmtVi(cur.cyclesIn10ms)} chu kì`, `Wave scale (0–10 ms): ${fmtEn(cur.cyclesIn10ms)} cycles`, {
-        size: 21, anchor: 'middle', fill: '#15803d', weight: '700'
-      }),
+      plainSvg(360, syTop + 16, 't (s)', { fill: '#0f172a', weight: '700' }),
+      plainSvg(sx0, syTop + 38, '0 s', { fill: '#475569' }),
+      plainSvg(sx0 + sw / 2, syTop + 38, '1 s', { fill: '#475569' }),
+      plainSvg(sx0 + sw, syTop + 38, '2 s', { fill: '#475569' }),
+      biSvg(200, 250, `Sóng 0–10 ms: ${fmtVi(cur.cyclesIn10ms)}`, `Wave 0–10 ms: ${fmtEn(cur.cyclesIn10ms)}`, { fill: '#15803d', weight: '700' }),
       `<line x1="${sx0}" y1="${wyMid}" x2="${sx0 + sw + 10}" y2="${wyMid}" stroke="#cbd5e1" stroke-width="1.5"/>`,
-      `<polyline points="${baseWave}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3"/>`,
-      `<polyline points="${curWave}" fill="none" stroke="#15803d" stroke-width="3"/>`,
-      KL.svg.t(360, wyMid + 6, 't (ms)', 't (ms)', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      KL.svg.t(sx0, 272, '0', '0', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      KL.svg.t(sx0 + sw / 2, 272, '5 ms', '5 ms', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      KL.svg.t(sx0 + sw, 272, '10 ms', '10 ms', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' })
+      `<polyline data-wave="base" points="${baseWave}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3"/>`,
+      `<polyline data-wave="cur" points="${curWave}" fill="none" stroke="#15803d" stroke-width="3"/>`,
+      plainSvg(355, wyMid + 6, 't (ms)', { fill: '#0f172a', weight: '700' }),
+      plainSvg(sx0, 364, '0', { fill: '#475569' }),
+      plainSvg(sx0 + sw / 2, 364, '5 ms', { fill: '#475569' }),
+      plainSvg(sx0 + sw, 364, '10 ms', { fill: '#475569' })
     ].join('');
   }
 
   /* Stage 4 graph: Lan's wave (600 Hz = 6 cycles) vs dashed baseline (300 Hz = 3 cycles) on 0..10 ms */
   function renderLanSvg() {
-    const x0 = 30, w = 290, yMid = 82;
+    const x0 = 28, w = 282, yMid = 104;
     return [
-      '<rect x="4" y="4" width="392" height="142" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      KL.svg.t(200, 28, 'Sóng của Lan · 0–10 ms', 'Lan’s wave · 0–10 ms', { size: 21, anchor: 'middle', fill: '#15803d', weight: '700' }),
+      '<rect x="4" y="4" width="392" height="162" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
+      biSvg(200, 30, 'Sóng của Lan · 0–10 ms', 'Lan’s wave · 0–10 ms', { fill: '#15803d', weight: '700' }),
       `<line x1="${x0}" y1="${yMid}" x2="${x0 + w + 10}" y2="${yMid}" stroke="#cbd5e1" stroke-width="1.5"/>`,
-      `<polyline points="${buildSinePath(x0, yMid, w, 15, 3)}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3"/>`,
-      `<polyline points="${buildSinePath(x0, yMid, w, 18, 6)}" fill="none" stroke="#15803d" stroke-width="3"/>`,
-      KL.svg.t(x0, 130, '0', '0', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      KL.svg.t(x0 + w / 2, 130, '5 ms', '5 ms', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      KL.svg.t(x0 + w, 130, '10 ms', '10 ms', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' })
+      `<polyline data-wave="lan-base" points="${buildSinePath(x0, yMid, w, 15, 3)}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3"/>`,
+      `<polyline data-wave="lan-cur" points="${buildSinePath(x0, yMid, w, 18, 6)}" fill="none" stroke="#15803d" stroke-width="3"/>`,
+      plainSvg(x0, 152, '0', { fill: '#475569' }),
+      plainSvg(x0 + w / 2, 152, '5 ms', { fill: '#475569' }),
+      plainSvg(x0 + w, 152, '10 ms', { fill: '#475569' })
     ].join('');
   }
 
   function mount(host, ctx) {
     const doc = host.ownerDocument || document;
-    const done = (id) => { if (ctx && typeof ctx.done === 'function') ctx.done(id); };
+    const reported = {};
+    const done = (id) => {
+      if (reported[id]) return;
+      reported[id] = true;
+      if (ctx && typeof ctx.done === 'function') ctx.done(id);
+    };
 
     const state = {
       bpm: BASELINE.bpm,
@@ -224,7 +234,7 @@
     const predRow = mk(doc, 'div', 'kl-btn-row');
     const predMsg = mk(doc, 'p', 'kl-msg');
 
-    /* Stage 2: Try controlling one variable at a time (hidden until Stage 1 done) */
+    /* Stage 2: Try controlling one variable at a time */
     const s2 = mk(doc, 'div', 'kl-stage kl-stage-try');
     s2.appendChild(mk(doc, 'p', 'kl-stage-title', {
       vi: 'Bước 2 · Thử đổi từng biến độc lập so với mẫu gốc (90 BPM · 300 Hz): (1) Chỉ đổi BPM (giữ 300 Hz), rồi (2) Về mẫu gốc và chỉ đổi Hz (giữ 90 BPM). Âm thanh chỉ phát khi chạm, có nút Dừng và học trọn vẹn khi im lặng.',
@@ -232,7 +242,7 @@
     }));
 
     const svg = doc.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 400 304');
+    svg.setAttribute('viewBox', '0 0 400 382');
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'Two-scale comparison: beat tempo in seconds and sound wave frequency in milliseconds');
     s2.appendChild(svg);
@@ -242,25 +252,25 @@
     const utilRow = mk(doc, 'div', 'kl-btn-row');
     const statusMsg = mk(doc, 'p', 'kl-msg');
 
-    /* Stage 3: Explain (hidden until both single-variable trials done) */
+    /* Stage 3: Explain control-of-variables */
     const s3 = mk(doc, 'div', 'kl-stage kl-stage-explain');
     s3.appendChild(mk(doc, 'p', 'kl-stage-title', {
-      vi: 'Bước 3 · Giải thích: Sau hai phép thử độc lập so với mẫu gốc (90 BPM · 300 Hz), vì sao tăng nhịp lên 120 BPM làm phách gõ dày hơn nhưng nốt nhạc không bổng lên?',
-      en: 'Step 3 · Explain: After both single-variable trials vs baseline (90 BPM · 300 Hz), why does raising tempo to 120 BPM pack more beats into 2 s without raising pitch?'
+      vi: 'Bước 3 · Giải thích phép thử: Ở Bước 2, vì sao phải bấm "Về mẫu gốc" rồi mới đổi Hz sang 500 Hz thay vì đổi cả BPM lẫn Hz cùng lúc?',
+      en: 'Step 3 · Explain the fair test: In Step 2, why did you reset to baseline before changing Hz to 500 Hz instead of changing both BPM and Hz at once?'
     }));
     const expRow = mk(doc, 'div', 'kl-btn-row');
     const expMsg = mk(doc, 'p', 'kl-msg');
 
-    /* Stage 4: Solve new problem (hidden until Stage 3 done) */
+    /* Stage 4: Read Lan's graph */
     const s4 = mk(doc, 'div', 'kl-stage kl-stage-solve');
     s4.appendChild(mk(doc, 'p', 'kl-stage-title', {
-      vi: 'Bước 4 · Đọc đồ thị: Lan bắt đầu từ mẫu gốc 90 BPM · 300 Hz rồi đổi một đại lượng. Trên thang sóng (0–10 ms), sóng của Lan có số chu kì gấp đôi đường nét đứt mẫu gốc. Lan đã đổi gì?',
-      en: 'Step 4 · Read the graph: Lan starts from the 90 BPM · 300 Hz baseline and changes one quantity. On the 0–10 ms wave scale, her wave shows twice as many cycles as the dashed baseline. What did Lan change?'
+      vi: 'Bước 4 · Đọc đồ thị: Lan bắt đầu từ mẫu gốc 90 BPM · 300 Hz rồi đổi một đại lượng. Đếm số chu kì của sóng Lan (nét liền) và mẫu gốc (nét đứt) trong 0–10 ms. Lan đã đổi gì?',
+      en: 'Step 4 · Read the graph: Lan starts from the 90 BPM · 300 Hz baseline and changes one quantity. Count the cycles of Lan’s wave (solid) and the baseline (dashed) over 0–10 ms. What did Lan change?'
     }));
     const lanSvg = doc.createElementNS(SVG_NS, 'svg');
-    lanSvg.setAttribute('viewBox', '0 0 400 150');
+    lanSvg.setAttribute('viewBox', '0 0 400 170');
     lanSvg.setAttribute('role', 'img');
-    lanSvg.setAttribute('aria-label', 'Lan wave on the 0-10 ms scale: 6 cycles versus the 3-cycle dashed baseline');
+    lanSvg.setAttribute('aria-label', 'Lan wave (solid) and the dashed baseline on the 0-10 ms scale');
     lanSvg.innerHTML = renderLanSvg();
     s4.appendChild(lanSvg);
     const solveRow = mk(doc, 'div', 'kl-btn-row');
@@ -281,9 +291,14 @@
       if (!bpmChanged && hzChanged) state.testedHzOnly = true;
       if (state.testedBpmOnly && state.testedHzOnly && !state.testedBothSingle) {
         state.testedBothSingle = true;
-        done('try');
         syncStages();
       }
+    }
+
+    function showTrial() {
+      recordTrial();
+      redraw();
+      if (state.testedBothSingle) done('try');   // after the second trial is drawn
     }
 
     function redraw() {
@@ -300,15 +315,9 @@
         return;
       }
       if (state.testedBothSingle) {
-        const matchVi = state.prediction === 'beat-only'
-          ? 'Khớp dự đoán: đổi BPM chỉ đổi thang phách (s), không đổi thang sóng âm (ms)!'
-          : 'Đối chiếu dự đoán: đổi BPM chỉ đổi thang phách (0–2 s), còn thang sóng âm (0–10 ms) giữ nguyên 3 chu kì!';
-        const matchEn = state.prediction === 'beat-only'
-          ? 'Matches your prediction: changing BPM shifts only the beat scale (s), not the wave scale (ms)!'
-          : 'Compare with your prediction: changing BPM shifts only the 0–2 s beat scale, while the 0–10 ms wave stays at 3 cycles!';
         setBi(statusMsg, {
-          vi: `Đã hoàn tất cả 2 phép thử độc lập (đổi riêng BPM và đổi riêng Hz). ${matchVi} Bước 3 đã mở!`,
-          en: `Both independent trials completed (BPM-only and Hz-only). ${matchEn} Step 3 is open!`
+          vi: 'Đã hoàn tất cả 2 phép thử độc lập (đổi riêng BPM và đổi riêng Hz). Bước 3 đã mở!',
+          en: 'Both independent trials completed (BPM-only and Hz-only). Step 3 is open!'
         });
       } else if (!state.testedBpmOnly) {
         setBi(statusMsg, {
@@ -317,13 +326,12 @@
         });
       } else {
         setBi(statusMsg, {
-          vi: `Đã thử đổi riêng BPM! Nay hãy giữ 90 BPM và đổi tần số sang 200 Hz hoặc 500 Hz để xem thang sóng (0–10 ms).`,
-          en: `BPM-only trial done! Now keep 90 BPM and change frequency to 200 Hz or 500 Hz to inspect the 0–10 ms wave scale.`
+          vi: `Đã thử đổi riêng BPM: số phách đổi, còn sóng vẫn ${fmtVi(computeMetrics(BASELINE.bpm, BASELINE.hz).cyclesIn10ms)} chu kì trong 10 ms. Nay hãy giữ 90 BPM và đổi tần số sang 200 Hz hoặc 500 Hz.`,
+          en: `BPM-only trial done: the beats changed, but the wave still has ${fmtEn(computeMetrics(BASELINE.bpm, BASELINE.hz).cyclesIn10ms)} cycles in 10 ms. Now keep 90 BPM and change frequency to 200 Hz or 500 Hz.`
         });
       }
     }
 
-    /* Stage 1: record any prediction without grading prematurely */
     const predOpts = [
       { id: 'both', vi: 'Cả thang phách (s) lẫn thang sóng âm (ms) đều dày hơn', en: 'Both the beat scale (s) and the sound wave scale (ms) get denser' },
       { id: 'beat-only', vi: 'Chỉ thang phách (0–2 s) dày hơn; thang sóng âm (0–10 ms) giữ nguyên', en: 'Only the beat scale (0–2 s) gets denser; the 0–10 ms wave stays the same' },
@@ -335,20 +343,19 @@
       b.addEventListener('click', () => {
         state.prediction = opt.id;
         state.predicted = true;
-        done('predict');
         syncStages();
         redraw();
         setBi(predMsg, {
           vi: 'Đã ghi nhận dự đoán! Bước 2 đã mở — hãy thử đổi từng biến BPM và Hz riêng biệt so với mẫu gốc.',
           en: 'Prediction recorded! Step 2 is open — test BPM and Hz separately against the baseline.'
         });
+        done('predict');
       });
       predRow.appendChild(b);
     });
     s1.appendChild(predRow);
     s1.appendChild(predMsg);
 
-    /* Stage 2 controls */
     [60, 90, 120].forEach((val) => {
       const b = mk(doc, 'button', 'kl-btn', {
         vi: val === 90 ? '90 BPM (gốc)' : `${val} BPM`,
@@ -359,8 +366,7 @@
         if (!state.predicted) return;
         stopSound();
         state.bpm = val;
-        recordTrial();
-        redraw();
+        showTrial();
       });
       bpmRow.appendChild(b);
     });
@@ -375,8 +381,7 @@
         if (!state.predicted) return;
         stopSound();
         state.hz = val;
-        recordTrial();
-        redraw();
+        showTrial();
       });
       hzRow.appendChild(b);
     });
@@ -422,11 +427,11 @@
     s2.appendChild(utilRow);
     s2.appendChild(statusMsg);
 
-    /* Stage 3: Explain */
+    /* Stage 3: Explain why single-variable control matters */
     const expOpts = [
-      { ok: false, vi: 'Vì 120 BPM lớn hơn 90 BPM nên tần số dao động cũng tăng theo tỉ lệ', en: 'Because 120 BPM exceeds 90 BPM so sound frequency rises proportionally' },
-      { ok: true, vi: 'Vì BPM là số phách mỗi phút (thang giây), còn độ cao phụ thuộc tần số dao động nguồn âm (300 Hz trên thang ms) không đổi', en: 'Because BPM counts beats per minute (seconds scale), while pitch depends on source frequency (300 Hz on the ms scale), which stayed fixed' },
-      { ok: false, vi: 'Vì thang mili-giây không vẽ được sóng của âm có nhịp 120 BPM', en: 'Because the millisecond scale cannot display waves at 120 BPM' }
+      { ok: false, vi: 'Vì nốt 500 Hz không thể chơi cùng nhịp 120 BPM', en: 'Because a 500 Hz note cannot be played at 120 BPM' },
+      { ok: true, vi: 'Vì giữ nguyên BPM thì mới rõ sóng đổi là do Hz', en: 'Because with BPM fixed, a new wave must come from Hz' },
+      { ok: false, vi: 'Vì đồ thị chỉ vẽ được 3 chu kì nếu chưa về mẫu gốc', en: 'Because the graph can only draw 3 cycles until reset' }
     ];
     expOpts.forEach((opt) => {
       const b = mk(doc, 'button', 'kl-btn', { vi: opt.vi, en: opt.en });
@@ -435,16 +440,16 @@
         if (!state.testedBothSingle) return;
         if (opt.ok) {
           state.explained = true;
-          done('explain');
           syncStages();
           setBi(expMsg, {
-            vi: 'Chính xác! BPM và Hz là hai đại lượng độc lập ở hai thang thời gian khác nhau: đổi BPM chỉ đổi nhịp gõ (s), còn đổi Hz mới đổi độ cao âm (ms). Bước 4 đã mở!',
-            en: 'Exact! BPM and Hz are independent quantities on different timescales: BPM changes beat pace (s), while Hz changes pitch (ms). Step 4 is open!'
+            vi: 'Đúng! Chỉ đổi từng biến một giúp ta quy kết công bằng: BPM chi phối thang giây (s), còn Hz chi phối thang sóng (ms). Bước 4 đã mở!',
+            en: 'Right! Varying one variable at a time shows fairly that BPM governs the seconds scale (s) and Hz governs the wave scale (ms). Step 4 is open!'
           });
+          done('explain');
         } else {
           setBi(expMsg, {
-            vi: 'Chưa đúng. Hãy nhìn lại hai dải đồ thị ở Bước 2: khi tăng BPM, đường sóng xanh 300 Hz vẫn trùng khít 3 chu kì của đường nét đứt mẫu gốc.',
-            en: 'Not quite. Check both strips in Step 2: raising BPM leaves the green 300 Hz wave matching the 3-cycle dashed baseline.'
+            vi: 'Chưa đúng. Nếu đổi cả BPM lẫn Hz cùng lúc thì cả hai dải đều đổi nên không biết biến nào gây ra sự thay đổi của thang sóng.',
+            en: 'Not quite. Changing both BPM and Hz at once shifts both strips, hiding which variable changed the wave scale.'
           });
         }
       });
@@ -453,7 +458,7 @@
     s3.appendChild(expRow);
     s3.appendChild(expMsg);
 
-    /* Stage 4: Read Lan's graph: 6 cycles in 10 ms (baseline 3) -> Hz raised 300 -> 600 Hz */
+    /* Stage 4: Read Lan's graph */
     const solveOpts = [
       { ok: false, vi: 'Đổi nhịp lên 180 BPM', en: 'Raised tempo to 180 BPM' },
       { ok: true, vi: 'Đổi Hz lên 600 Hz', en: 'Raised Hz to 600 Hz' },
@@ -466,15 +471,15 @@
         if (!state.explained) return;
         if (opt.ok) {
           state.solved = true;
-          done('solve');
           setBi(solveMsg, {
             vi: 'Tuyệt vời! Trong 10 ms có 6 chu kì thay vì 3, nên tần số gấp đôi: 300 Hz → 600 Hz. Thang sóng (ms) đổi do Hz, không do BPM.',
             en: 'Great! 6 cycles in 10 ms instead of 3 means the frequency doubled: 300 Hz → 600 Hz. The ms wave scale changes with Hz, not BPM.'
           });
+          done('solve');
         } else {
           setBi(solveMsg, {
-            vi: 'Thử lại nhé: đổi BPM chỉ làm thay đổi thang phách (s). Sóng của Lan dày gấp đôi trên thang ms, tức số dao động mỗi giây tăng gấp đôi.',
-            en: 'Try again: changing BPM only alters the beat scale (s). Lan’s wave is twice as dense on the ms scale, so vibrations per second doubled.'
+            vi: 'Thử lại nhé: BPM chỉ làm đổi thang phách (s). Trong cùng 10 ms, sóng của Lan có nhiều hay ít chu kì hơn mẫu gốc?',
+            en: 'Try again: BPM only alters the beat scale (s). In the same 10 ms, does Lan’s wave have more or fewer cycles than the baseline?'
           });
         }
       });
