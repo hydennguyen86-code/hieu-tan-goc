@@ -594,7 +594,7 @@
        "vi": "48 : 6 = 8, viết 8",
        "en": "48 ÷ 6 = 8, write 8"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"172\" height=\"92\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">48 : 6 = 8</text><text x=\"100\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">48 − 48 = 0</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"4\" y=\"20\" width=\"192\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">48 : 6 = 8</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#64748b\">48 − 48 = 0</text></svg>",
       "alt": {
        "vi": "48 : 6 = 8, 48 − 48 = 0",
        "en": "48 ÷ 6 = 8, 48 − 48 = 0"
@@ -605,7 +605,7 @@
        "vi": "Hạ 3; 3 : 6 = 0, viết 0",
        "en": "Bring down 3; 3 ÷ 6 = 0, write 0"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"172\" height=\"92\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">3 : 6 = 0</text><text x=\"100\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">3 − 0 = 3</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"4\" y=\"20\" width=\"192\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">3 : 6 = 0</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#64748b\">3 − 0 = 3</text></svg>",
       "alt": {
        "vi": "3 : 6 = 0, 3 − 0 = 3",
        "en": "3 ÷ 6 = 0, 3 − 0 = 3"
@@ -616,7 +616,7 @@
        "vi": "Hạ 1; 31 : 6 = 5 dư 1",
        "en": "Bring down 1; 31 ÷ 6 = 5 r 1"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"172\" height=\"92\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">31 : 6 = 5</text><text x=\"100\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">31 − 30 = 1</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"4\" y=\"20\" width=\"192\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">31 : 6 = 5</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#64748b\">31 − 30 = 1</text></svg>",
       "alt": {
        "vi": "31 : 6 = 5, 31 − 30 = 1",
        "en": "31 ÷ 6 = 5, 31 − 30 = 1"
@@ -627,7 +627,7 @@
        "vi": "Hạ 2; 12 : 6 = 2. Thử 8 052 × 6",
        "en": "Bring down 2; 12 ÷ 6 = 2. Check 8 052 × 6"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"24\" width=\"172\" height=\"92\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#1e293b\">12 : 6 = 2</text><text x=\"100\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">8 052 × 6</text></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"4\" y=\"20\" width=\"192\" height=\"100\" rx=\"12\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"100\" y=\"62\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">12 : 6 = 2</text><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#64748b\">8 052 × 6</text></svg>",
       "alt": {
        "vi": "12 : 6 = 2, rồi thử 8 052 × 6",
        "en": "12 ÷ 6 = 2, then check 8 052 × 6"

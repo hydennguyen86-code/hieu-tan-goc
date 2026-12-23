@@ -57,9 +57,9 @@
 
     function render() {
       var res = check(placement);
-      if (ctx && ctx.onTask) {
+      if (ctx && ctx.done) {
         var done = tasksDone(placement);
-        Object.keys(done).forEach(function (tid) { ctx.onTask(tid); });
+        Object.keys(done).forEach(function (tid) { ctx.done(tid); });
       }
       var rows = CARDS.map(function (c) {
         var cur = placement[c.id];

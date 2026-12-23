@@ -77,7 +77,7 @@
       return shape + path.map(function (p, i) {
         var dist = Math.hypot(p[0] - mid[0], p[1] - mid[1]);
         return S.t(p[0] + 15 * (p[0] - mid[0]) / dist, p[1] + 15 * (p[1] - mid[1]) / dist + 5, names[i], names[i],
-          { size: 18, fill: color, weight: 800 });
+          { size: 22, fill: color, weight: 800 });
       }).join('');
     }
 

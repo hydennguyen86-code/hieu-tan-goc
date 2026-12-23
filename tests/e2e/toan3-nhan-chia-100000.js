@@ -45,19 +45,19 @@ async function exploreMulDiv(page) {
   await pad(6);
   await tap(page, '[data-role="pad"] [data-role="pad-write"]');
   await check(/= 64 281/.test(await out()), 'self mode: 64 281 written by the child');
-  // a two-digit last place does not give itself away: 3 052 × 6 = 18 312 (wheel 1 -> 0 on 13 052)
-  await tap(page, '[data-role="example"] button[data-value="1"]');  // 13 052 × 6
-  await tap(page, '[data-role="a-down-4"]');                        // 03 052
-  for (const d of [2, 1, 3]) await pad(d);                          // 12 -> 2, 31 -> 1, 3
-  await check(!(await page.$('[data-role="pad"] button[data-digit="18"]')), 'no "18" key on the pad gives the answer away');
+  // a two-digit last place does not give itself away: 4 263 × 5 = 21 315 (wheel 1 -> 0 on 14 263)
+  await tap(page, '[data-role="example"] button[data-value="1"]');  // 14 263 × 5
+  await tap(page, '[data-role="a-down-4"]');                        // 04 263
+  for (const d of [5, 1, 3]) await pad(d);                          // 15 -> 5, 31 -> 1, 13 -> 3
+  await check(!(await page.$('[data-role="pad"] button[data-digit="21"]')), 'no "21" key on the pad gives the answer away');
   await check((await page.$$('[data-role="pad"] button[data-digit]')).length === 10, 'the last place shows the same ten digit keys');
-  await pad(8);
-  await tap(page, '[data-role="pad"] [data-role="pad-write"]');     // only the ones digit of 18
-  await check((await oops()) === 'last-ones' && /viết cả hai chữ số/.test(await msg()), 'writing only 8 of 18 is named');
-  await pad(1); await pad(8);
-  await check((await page.textContent('[data-role="pad"] [data-role="entry"]')).trim() === '18', 'the entry shows 18');
+  await pad(1);
+  await tap(page, '[data-role="pad"] [data-role="pad-write"]');     // only the ones digit of 21
+  await check((await oops()) === 'last-ones' && /viết cả hai chữ số/.test(await msg()), 'writing only 1 of 21 is named');
+  await pad(2); await pad(1);
+  await check((await page.textContent('[data-role="pad"] [data-role="entry"]')).trim() === '21', 'the entry shows 21');
   await tap(page, '[data-role="pad"] [data-role="pad-write"]');
-  await check(/3 052 × 6 = 18 312/.test(await out()), 'self mode: 18 312 written by the child, got ' + await out());
+  await check(/4 263 × 5 = 21 315/.test(await out()), 'self mode: 21 315 written by the child, got ' + await out());
   await L.shot(page, 'toan3-nhan-chia-widget-self-mul');
   // "Con tự làm": ÷ with a too small and a too big quotient digit, and the 0
   await tap(page, '[data-role="op"] button[data-value=":"]');      // 36 248 : 4

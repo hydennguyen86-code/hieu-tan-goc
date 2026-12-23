@@ -133,10 +133,12 @@
 
   /* ---------------------------------------------------------------- SVG as strings (lesson.js reuses them) */
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  /* the boards are 640 wide: 29 here is 18 on a 400-wide screen, so no label, Vietnamese or English, goes below it */
   function T(x, y, vi, en, size, fill, anchor, weight) {
+    size = Math.max(29, size);
     var a = ' x="' + x + '" text-anchor="' + (anchor || 'middle') + '" fill="' + (fill || INK) + '" font-weight="' + (weight || 800) + '"';
     var out = '<g class="bi-svg"><text' + (en && en !== vi ? ' class="vi"' : '') + a + ' y="' + y + '" font-size="' + size + '">' + esc(vi) + '</text>';
-    if (en && en !== vi) out += '<text class="en"' + a + ' y="' + (y + Math.round(size * 1.1)) + '" font-size="' + Math.round(size * 0.8) + '">' + esc(en) + '</text>';
+    if (en && en !== vi) out += '<text class="en"' + a + ' y="' + (y + Math.ceil(size * 1.1)) + '" font-size="29">' + esc(en) + '</text>';
     return out + '</g>';
   }
   function rect(x, y, w, h, fill, stroke, rx, sw) {
@@ -189,7 +191,7 @@
     PLAN_ROWS.forEach(function (r) {
       var diff = A[r.id] !== B[r.id], cy = r.y - 4;
       if (diff) s += '<rect x="12" y="' + (r.y - 34) + '" width="616" height="68" rx="10" fill="none" stroke="' + NO + '" stroke-width="2.5" stroke-dasharray="8 5"/>';
-      s += T(24, cy, factorName(r.id, 'vi'), factorName(r.id, 'en'), 28, diff ? NO : MUTED, 'start');
+      s += T(24, cy - 1, factorName(r.id, 'vi'), factorName(r.id, 'en'), 28, diff ? NO : MUTED, 'start');
       if (r.id === 'light') {
         s += (A.light === 0 ? sun(ax, cy, 14) : moon(ax, cy, 16));
         s += (B.light === 0 ? sun(bx, cy, 14) : moon(bx, cy, 16));
