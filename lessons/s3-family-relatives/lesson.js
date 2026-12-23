@@ -1,111 +1,157 @@
 /* Lesson: s3-family-relatives — Họ hàng và những ngày kỉ niệm của gia đình (TN&XH 3 · Bài 1) */
 (function (root) {
   'use strict';
-  var KL = root.KL, card = KL.svg.card, t = KL.svg.t;
+  var KL = root.KL, card = KL.svg.card;
   var INK = '#1e293b', BLUE = '#1d4ed8', GREEN = '#15803d', ORANGE = '#c2410c', PURPLE = '#6d28d9';
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(term) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term); }
+  /* Nhãn song ngữ: VI >= 22, EN 18, dòng EN cách dòng VI 26. */
+  function bi(x, y, vi, en, opt) {
+    opt = opt || {};
+    var fs = Math.max(22, opt.size || 22), gap = Math.max(26, Math.ceil(fs * 1.15));
+    var fill = opt.fill || INK, anc = opt.anchor || 'middle';
+    return '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anc + '" font-size="' + fs + '" font-weight="800" fill="' + fill + '">' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anc + '" font-size="18" font-weight="700" fill="' + fill + '">' + en + '</text></g>';
+  }
+  function mark(x, y, size) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (size || 40) + '" font-weight="800" fill="' + ORANGE + '">?</text>';
+  }
 
-  function person(cx, cy, color) {
-    return '<circle cx="' + cx + '" cy="' + (cy - 10) + '" r="10" fill="' + color + '"/>' +
-      '<path d="M' + (cx - 14) + ',' + (cy + 14) + ' Q' + cx + ',' + (cy - 2) + ' ' + (cx + 14) + ',' + (cy + 14) + ' Z" fill="' + color + '"/>';
+  /* Người nhìn từ đầu tới ngực; o.f: nữ, o.old: tóc bạc, o.s: tỉ lệ. Tâm đầu ở (x, y), thân dài 36 x tỉ lệ. */
+  function person(x, y, color, o) {
+    o = o || {};
+    var hair = o.old ? '#cbd5e1' : '#3f2a1d';
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (o.s || 1) + ')">' +
+      (o.f ? '<path d="M-14,7 Q-16,-15 0,-15 Q16,-15 14,7 Z" fill="' + hair + '" stroke="#64748b" stroke-width="0.8"/>' : '') +
+      (o.f ? '<path d="M-7,10 L7,10 L17,36 L-17,36 Z" fill="' + color + '"/>' : '<path d="M-16,36 L-16,22 Q-15,10 0,10 Q15,10 16,22 L16,36 Z" fill="' + color + '"/>') +
+      '<circle cx="0" cy="0" r="11" fill="#fcd9b6"/>' +
+      '<path d="M-11,-1 Q-11,-14 0,-14 Q11,-14 11,-1 Q0,-9 -11,-1 Z" fill="' + hair + '" stroke="#64748b" stroke-width="0.8"/>' +
+      '<circle cx="-4" cy="1" r="1.4" fill="' + INK + '"/><circle cx="4" cy="1" r="1.4" fill="' + INK + '"/>' +
+      '<path d="M-4,5 Q0,8 4,5" fill="none" stroke="' + INK + '" stroke-width="1.3"/></g>';
+  }
+  function line(x1, y1, x2, y2, c) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + c + '" stroke-width="3"/>';
+  }
+  function cake(x, y) {
+    return '<rect x="' + (x - 26) + '" y="' + y + '" width="52" height="22" rx="4" fill="#f9a8d4"/><path d="M' + (x - 26) + ',' + (y + 6) + ' q6.5,9 13,0 q6.5,9 13,0 q6.5,9 13,0 q6.5,9 13,0" fill="#ffffff"/>' +
+      [-13, 0, 13].map(function (d) { return '<rect x="' + (x + d - 1.5) + '" y="' + (y - 14) + '" width="3" height="14" fill="' + BLUE + '"/><circle cx="' + (x + d) + '" cy="' + (y - 18) + '" r="3.5" fill="#f59e0b"/>'; }).join('');
+  }
+  function incense(x, y) {
+    return [-7, 0, 7].map(function (d) { return '<line x1="' + (x + d * 0.6) + '" y1="' + y + '" x2="' + (x + d) + '" y2="' + (y - 26) + '" stroke="#b45309" stroke-width="2.5"/><circle cx="' + (x + d) + '" cy="' + (y - 27) + '" r="2.6" fill="#ef4444"/>'; }).join('') +
+      '<path d="M' + x + ',' + (y - 33) + ' q-6,-7 0,-13 q6,-6 0,-12" fill="none" stroke="#94a3b8" stroke-width="2"/>' +
+      '<path d="M' + (x - 17) + ',' + (y - 2) + ' h34 l-5,18 h-24 Z" fill="' + BLUE + '"/>';
   }
 
   function figHook() {
     return card(
-      '<rect x="10" y="10" width="380" height="222" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
-      '<rect x="26" y="28" width="164" height="122" rx="12" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-      person(76, 66, BLUE) + person(140, 66, '#3b82f6') +
-      t(108, 108, 'BÊN BỐ', 'DAD’S SIDE', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
-      '<rect x="210" y="28" width="164" height="122" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-      person(260, 66, GREEN) + person(324, 66, '#22c55e') +
-      t(292, 108, 'BÊN MẸ', 'MOM’S SIDE', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
-      t(200, 182, 'CÔ HAY DÌ?', 'AUNT CO OR DI?', { size: 22, weight: 800, fill: ORANGE, anchor: 'middle' }),
-      242
+      '<rect x="10" y="10" width="380" height="236" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
+      '<rect x="22" y="24" width="170" height="140" rx="12" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+      person(74, 56, BLUE, { s: 1.2 }) + person(140, 56, '#3b82f6', { f: 1, s: 1.2 }) +
+      bi(107, 126, 'BÊN BỐ', 'DAD’S SIDE', { fill: BLUE }) +
+      '<rect x="208" y="24" width="170" height="140" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
+      person(260, 56, GREEN, { f: 1, s: 1.2 }) + person(326, 56, '#22c55e', { f: 1, s: 1.2 }) +
+      bi(293, 126, 'BÊN MẸ', 'MOM’S SIDE', { fill: GREEN }) +
+      bi(200, 200, 'CÔ HAY DÌ?', 'CO OR DI?', { size: 24, fill: ORANGE }),
+      256
     );
   }
 
+  /* Ông bà ở trên, ba người con ở dưới: kids = [[vi, en, nữ?], ...], người đầu là bố hoặc mẹ. */
+  function figBranch(c, light, bg, border, top, kids) {
+    var xs = [76, 200, 324];
+    return card(
+      '<rect x="10" y="10" width="380" height="256" rx="14" fill="' + bg + '" stroke="' + border + '" stroke-width="2"/>' +
+      person(54, 48, c, { old: 1, s: 1.2 }) + person(98, 48, light, { old: 1, f: 1, s: 1.2 }) +
+      bi(252, 56, top[0], top[1], { fill: c }) +
+      line(76, 94, 76, 112, c) + line(76, 112, 324, 112, c) +
+      xs.map(function (x, i) {
+        return line(x, 111, x, 126, c) + person(x, 146, i ? light : INK, { f: kids[i][2], s: 1.2 }) + bi(x, 214, kids[i][0], kids[i][1], { fill: i ? c : INK });
+      }).join(''),
+      276
+    );
+  }
   function figChainPaternal() {
-    return card(
-      '<rect x="10" y="10" width="380" height="212" rx="14" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>' +
-      person(100, 52, BLUE) + person(300, 52, BLUE) +
-      '<line x1="100" y1="74" x2="100" y2="100" stroke="' + BLUE + '" stroke-width="3"/>' +
-      '<line x1="300" y1="74" x2="300" y2="100" stroke="' + BLUE + '" stroke-width="3"/>' +
-      '<line x1="100" y1="100" x2="300" y2="100" stroke="' + BLUE + '" stroke-width="3"/>' +
-      t(200, 58, 'ÔNG BÀ NỘI', 'DAD’S PARENTS', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
-      t(100, 134, 'BỐ', 'DAD', { size: 20, weight: 800, fill: INK, anchor: 'middle' }) +
-      t(296, 134, 'CÔ · CHÚ · BÁC', 'AUNT · UNCLE', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }),
-      232
-    );
+    return figBranch(BLUE, '#3b82f6', '#eff6ff', '#60a5fa', ['ÔNG BÀ NỘI', 'DAD’S PARENTS'], [['BỐ', 'DAD', 0], ['CÔ', 'AUNT CO', 1], ['CHÚ', 'UNCLE CHU', 0]]);
   }
-
   function figChainMaternal() {
-    return card(
-      '<rect x="10" y="10" width="380" height="212" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>' +
-      person(100, 52, GREEN) + person(300, 52, GREEN) +
-      '<line x1="100" y1="74" x2="100" y2="100" stroke="' + GREEN + '" stroke-width="3"/>' +
-      '<line x1="300" y1="74" x2="300" y2="100" stroke="' + GREEN + '" stroke-width="3"/>' +
-      '<line x1="100" y1="100" x2="300" y2="100" stroke="' + GREEN + '" stroke-width="3"/>' +
-      t(200, 58, 'ÔNG BÀ NGOẠI', 'MOM’S PARENTS', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
-      t(100, 134, 'MẸ', 'MOM', { size: 20, weight: 800, fill: INK, anchor: 'middle' }) +
-      t(296, 134, 'DÌ · CẬU · BÁC', 'AUNT · UNCLE', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }),
-      232
-    );
+    return figBranch(GREEN, '#22a65a', '#f0fdf4', '#4ade80', ['ÔNG BÀ NGOẠI', 'MOM’S PARENTS'], [['MẸ', 'MOM', 1], ['DÌ', 'AUNT DI', 1], ['CẬU', 'UNCLE CAU', 0]]);
   }
 
   function figChainDays() {
     return card(
-      '<rect x="10" y="10" width="380" height="212" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>' +
-      '<rect x="34" y="34" width="152" height="92" rx="12" fill="#ffffff" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-      t(110, 72, 'SINH NHẬT', 'BIRTHDAY', { size: 20, weight: 800, fill: ORANGE, anchor: 'middle' }) +
-      '<rect x="214" y="34" width="152" height="92" rx="12" fill="#ffffff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
-      t(290, 72, 'NGÀY TẾT · GIỖ', 'TET · MEMORIAL', { size: 18, weight: 800, fill: PURPLE, anchor: 'middle' }) +
-      t(200, 166, 'LÀM THIỆP · HỎI THĂM', 'CARDS · KIND WORDS', { size: 20, weight: 800, fill: INK, anchor: 'middle' }),
-      232
+      '<rect x="10" y="10" width="380" height="236" rx="14" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>' +
+      cake(78, 58) +
+      '<path d="M176,82 Q196,62 226,30 M196,63 Q188,46 190,34 M208,50 Q222,50 232,56" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>' +
+      [[226, 30], [190, 33], [232, 57], [203, 55], [184, 74]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="8" fill="#f472b6"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.6" fill="#fde047"/>'; }).join('') +
+      incense(322, 71) +
+      bi(78, 114, 'Sinh nhật', 'Birthday', { fill: ORANGE }) +
+      bi(200, 114, 'Tết', 'Tet', { fill: ORANGE }) +
+      bi(322, 114, 'Ngày giỗ', 'Memorial', { fill: PURPLE }) +
+      line(30, 156, 370, 156, '#fdba74') +
+      '<rect x="42" y="176" width="62" height="46" rx="4" fill="#ffffff" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
+      '<path d="M73,212 l-13,-13 a7.5,7.5 0 0 1 13,-8 a7.5,7.5 0 0 1 13,8 Z" fill="#ef4444"/>' +
+      bi(236, 192, 'THIỆP · LỜI CHÚC', 'CARDS · KIND WORDS', { fill: INK }),
+      256
     );
   }
 
   function figSummary() {
     return card(
-      '<rect x="10" y="10" width="380" height="236" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
-      '<rect x="26" y="28" width="164" height="86" rx="12" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-      t(108, 66, 'HỌ NỘI (BỐ)', 'DAD’S SIDE', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
-      '<rect x="210" y="28" width="164" height="86" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-      t(292, 66, 'HỌ NGOẠI (MẸ)', 'MOM’S SIDE', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
-      '<rect x="26" y="134" width="348" height="88" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-      t(200, 170, 'KỈ NIỆM GIA ĐÌNH · YÊU THƯƠNG', 'SPECIAL DAYS · CARE', { size: 18, weight: 800, fill: ORANGE, anchor: 'middle' }),
-      256
+      '<rect x="10" y="10" width="380" height="256" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>' +
+      '<rect x="22" y="24" width="170" height="138" rx="12" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
+      person(80, 54, BLUE, { old: 1, s: 1.2 }) + person(134, 54, '#3b82f6', { old: 1, f: 1, s: 1.2 }) +
+      bi(107, 124, 'HỌ NỘI', 'DAD’S SIDE', { fill: BLUE }) +
+      '<rect x="208" y="24" width="170" height="138" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
+      person(266, 54, GREEN, { old: 1, s: 1.2 }) + person(320, 54, '#22a65a', { old: 1, f: 1, s: 1.2 }) +
+      bi(293, 124, 'HỌ NGOẠI', 'MOM’S SIDE', { fill: GREEN }) +
+      '<rect x="22" y="176" width="356" height="76" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
+      cake(72, 214) +
+      bi(236, 208, 'NGÀY KỈ NIỆM', 'SPECIAL DAYS', { fill: ORANGE }),
+      276
     );
   }
 
+  /* Phòng khách bừa đồ chơi, cô chú đứng ngoài cổng. Không ghi chữ để khỏi lộ đáp án. */
   function figConnectHygiene() {
     return card(
-      '<rect x="10" y="10" width="380" height="202" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>' +
-      '<rect x="30" y="34" width="154" height="90" rx="12" fill="#ffffff" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-      t(107, 72, 'QUÉT NHÀ', 'SWEEP FLOOR', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
-      '<rect x="216" y="34" width="154" height="90" rx="12" fill="#ffffff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-      t(293, 72, 'ĐÓN HỌ HÀNG', 'WELCOME KIN', { size: 18, weight: 800, fill: BLUE, anchor: 'middle' }) +
-      t(200, 162, 'NHÀ SẠCH ĐÓN NGÀY VUI', 'TIDY HOME FOR GUESTS', { size: 18, weight: 800, fill: INK, anchor: 'middle' }),
-      222
+      '<rect x="10" y="10" width="380" height="156" rx="12" fill="#fef9c3"/><rect x="10" y="164" width="380" height="66" rx="12" fill="#e7c9a0"/><rect x="10" y="164" width="380" height="14" fill="#e7c9a0"/>' +
+      '<rect x="248" y="26" width="128" height="140" fill="#bae6fd" stroke="#92400e" stroke-width="5"/>' +
+      '<rect x="251" y="130" width="122" height="34" fill="#86efac"/>' +
+      person(286, 78, PURPLE, { f: 1, s: 1.25 }) + person(338, 78, BLUE, { s: 1.25 }) +
+      [258, 276, 294, 312, 330, 348, 366].map(function (x) { return '<line x1="' + x + '" y1="112" x2="' + x + '" y2="164" stroke="#475569" stroke-width="4"/>'; }).join('') +
+      '<line x1="251" y1="122" x2="373" y2="122" stroke="#475569" stroke-width="4"/><line x1="251" y1="152" x2="373" y2="152" stroke="#475569" stroke-width="4"/>' +
+      '<rect x="34" y="84" width="146" height="52" rx="14" fill="#fb923c"/><rect x="24" y="112" width="166" height="44" rx="12" fill="#f97316"/><rect x="38" y="154" width="10" height="14" fill="#78350f"/><rect x="166" y="154" width="10" height="14" fill="#78350f"/>' +
+      '<g class="toy"><circle cx="62" cy="200" r="16" fill="#ef4444"/><path d="M47,196 Q62,206 77,196" fill="none" stroke="#ffffff" stroke-width="3"/></g>' +
+      '<g class="toy"><path d="M112,204 v-10 h12 l8,-12 h22 l8,12 h12 v10 Z" fill="' + BLUE + '"/><circle cx="126" cy="206" r="7" fill="' + INK + '"/><circle cx="160" cy="206" r="7" fill="' + INK + '"/></g>' +
+      '<g class="toy"><rect x="206" y="192" width="20" height="20" fill="#22c55e"/><rect x="228" y="196" width="20" height="20" fill="#facc15" transform="rotate(14 238 206)"/></g>' +
+      '<g class="toy"><rect x="300" y="190" width="22" height="22" fill="#a855f7" transform="rotate(-12 311 201)"/></g>' +
+      mark(214, 72),
+      240
     );
   }
 
+  /* Bàn thờ có hương đang cháy, em nhỏ kiễng chân với đĩa cam. Không ghi chữ. */
   function figConnectFire() {
     return card(
-      '<rect x="10" y="10" width="380" height="202" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>' +
-      '<rect x="34" y="34" width="150" height="86" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>' +
-      t(109, 70, 'NẾN · BẾP', 'CANDLES · STOVE', { size: 18, weight: 800, fill: '#dc2626', anchor: 'middle' }) +
-      '<rect x="216" y="34" width="150" height="86" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-      t(291, 70, 'NGƯỜI LỚN', 'ADULT HELP', { size: 18, weight: 800, fill: GREEN, anchor: 'middle' }) +
-      t(200, 158, 'AN TOÀN NGÀY KỈ NIỆM', 'SAFE CELEBRATION', { size: 18, weight: 800, fill: INK, anchor: 'middle' }),
-      222
+      '<rect x="10" y="10" width="380" height="220" rx="14" fill="#fef3c7"/><rect x="10" y="206" width="380" height="24" rx="10" fill="#d6b48a"/>' +
+      '<rect x="176" y="104" width="196" height="14" rx="3" fill="#7f1d1d"/><rect x="188" y="118" width="172" height="26" fill="#991b1b"/><rect x="190" y="144" width="14" height="64" fill="#7f1d1d"/><rect x="344" y="144" width="14" height="64" fill="#7f1d1d"/>' +
+      incense(306, 88) +
+      '<circle cx="204" cy="88" r="10" fill="#fb923c"/><circle cx="224" cy="88" r="10" fill="#fb923c"/><circle cx="214" cy="73" r="10" fill="#f97316"/><path d="M190,96 h48 l-8,8 h-32 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>' +
+      /* em nhỏ */
+      '<path d="M122,176 L120,198 M138,176 L140,198" stroke="#fcd9b6" stroke-width="8" stroke-linecap="round"/>' +
+      '<path d="M116,199 q2,-5 8,-3 l5,8 h-6 Z M136,199 q2,-5 8,-3 l5,8 h-6 Z" fill="' + BLUE + '"/>' +
+      '<path d="M142,142 L184,100" stroke="#fcd9b6" stroke-width="8" stroke-linecap="round"/><path d="M118,144 L104,164" stroke="#fcd9b6" stroke-width="8" stroke-linecap="round"/>' +
+      '<path d="M118,136 h24 l6,42 h-36 Z" fill="#22a65a"/><circle cx="130" cy="118" r="17" fill="#fcd9b6"/>' +
+      '<path d="M113,116 Q113,97 130,97 Q147,97 147,114 Q130,104 113,116 Z" fill="#3f2a1d"/><circle cx="133" cy="118" r="2" fill="' + INK + '"/><circle cx="143" cy="117" r="2" fill="' + INK + '"/><path d="M134,126 q4,3 8,0" fill="none" stroke="' + INK + '" stroke-width="1.6"/>' +
+      mark(56, 74, 44),
+      240
     );
   }
 
   KL.registerLesson({
     id: 's3-family-relatives',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: q(
       'Em gái của bố gọi là cô, còn em gái của mẹ gọi là gì? Con cùng khám phá họ nội, họ ngoại nhé!',
@@ -156,24 +202,24 @@
       },
       why: {
         blocks: [
-          { type: 'text', text: q('Bên bố là **họ nội**, bên mẹ là **họ ngoại**. Mọi thế hệ cùng yêu thương nhau.', 'Dad’s relatives are **paternal**, Mom’s are **maternal**. Families vary in who lives together, yet all share care.') },
+          { type: 'text', text: q('Bên bố là **họ nội**, bên mẹ là **họ ngoại**. Mỗi nhà một khác, nhà nào cũng đáng quý.', 'Dad’s relatives are **paternal**, Mom’s are **maternal**. Every family is different, and each one matters.') },
           {
             type: 'chain',
             title: q('Họ nội, họ ngoại và ngày kỉ niệm gia đình', 'Both sides of the family and special days'),
             items: [
               {
                 svg: figChainPaternal(),
-                alt: q('Sơ đồ nhánh họ nội gồm ông bà nội, bố và cô, chú, bác.', 'Diagram of father’s side with paternal grandparents, dad, aunts and uncles.'),
+                alt: q('Sơ đồ họ nội: ông bà nội ở trên, bố, cô và chú ở dưới.', 'Dad’s side: his parents on top, then Dad, Aunt Co and Uncle Chu below.'),
                 text: q('Họ nội gồm ông bà nội và cô, chú, bác bên bố.', 'Dad’s side includes paternal grandparents, aunts and uncles.')
               },
               {
                 svg: figChainMaternal(),
-                alt: q('Sơ đồ nhánh họ ngoại gồm ông bà ngoại, mẹ và dì, cậu, bác.', 'Diagram of mother’s side with maternal grandparents, mom, aunts and uncles.'),
+                alt: q('Sơ đồ họ ngoại: ông bà ngoại ở trên, mẹ, dì và cậu ở dưới.', 'Mom’s side: her parents on top, then Mom, Aunt Di and Uncle Cau below.'),
                 text: q('Họ ngoại gồm ông bà ngoại và dì, cậu, bác bên mẹ.', 'Mom’s side includes maternal grandparents, aunts and uncles.')
               },
               {
                 svg: figChainDays(),
-                alt: q('Các ngày kỉ niệm như sinh nhật, ngày Tết, ngày giỗ cùng việc làm thiệp và hỏi thăm.', 'Celebration cards for birthdays, Tet and memorials with making cards and kind greetings.'),
+                alt: q('Bánh sinh nhật, cành đào ngày Tết, bát hương ngày giỗ và một tấm thiệp có trái tim.', 'A birthday cake, a Tet peach branch, memorial incense, and a card with a heart.'),
                 text: q('Ngày kỉ niệm là dịp con làm thiệp và hỏi thăm người thân.', 'Special days are times to make cards and send kind wishes.')
               }
             ]
@@ -189,25 +235,25 @@
               id: 's3fr-c1',
               type: 'mcq',
               kind: 'explain',
-              prompt: q('Em trai ruột của mẹ thuộc họ nào và thường được gọi là gì?', 'Which side is Mom’s younger brother on, and what is he called?'),
+              prompt: q('Lan và em họ An có chung ông bà ngoại. Mẹ hai bạn là gì của nhau?', 'Lan and her cousin An share the same maternal grandparents. How are their moms related?'),
               options: [
                 {
-                  text: q('Họ ngoại, gọi là cậu.', 'Mother’s side, called Uncle Cau.'),
-                  feedback: q('Đúng rồi! Em trai của mẹ thuộc họ ngoại và gọi là cậu.', 'Right! Mom’s younger brother is on the maternal side and called Cau.'),
+                  text: q('Là chị em ruột.', 'They are sisters.'),
+                  feedback: q('Hai mẹ đều là con của ông bà ngoại.', 'Both moms are children of the same grandparents.'),
                   correct: true
                 },
                 {
-                  text: q('Họ nội, gọi là chú.', 'Father’s side, called Uncle Chu.'),
-                  feedback: q('Chú là em trai của bố (họ nội); em trai của mẹ thuộc họ ngoại và gọi là cậu.', 'Chu is Dad’s younger brother; Mom’s younger brother is Cau.'),
+                  text: q('Là cô và cháu.', 'Aunt and niece.'),
+                  feedback: q('Cô và cháu thuộc hai thế hệ. Hai mẹ cùng một thế hệ.', 'An aunt and a niece are from two generations. The moms are from one.'),
                   correct: false
                 },
                 {
-                  text: q('Họ ngoại, gọi là chú.', 'Mother’s side, called Uncle Chu.'),
-                  feedback: q('Đúng là họ ngoại nhưng em trai của mẹ thường gọi là cậu, không gọi là chú.', 'Right side, but Mom’s younger brother is called Cau, not Chu.'),
+                  text: q('Là hai mẹ con.', 'Mother and child.'),
+                  feedback: q('Mẹ của cả hai người là bà ngoại.', 'Grandma is the mother of both of them.'),
                   correct: false
                 }
               ],
-              explain: q('Em trai của mẹ thuộc họ ngoại và gọi là cậu; em trai của bố thuộc họ nội và gọi là chú.', 'Mom’s younger brother is maternal (Cau); Dad’s younger brother is paternal (Chu).')
+              explain: q('Ông bà ngoại sinh ra cả hai mẹ, nên hai mẹ là chị em ruột.', 'The same grandparents had both moms, so the moms are sisters.')
             }
           }
         ]
@@ -215,7 +261,7 @@
       summary: {
         figure: {
           svg: figSummary(),
-          alt: q('Tóm tắt ba mảng: họ nội bên bố, họ ngoại bên mẹ, và giữ gìn tình cảm vào ngày kỉ niệm gia đình.', 'Summary showing paternal side, maternal side, and caring during family special days.')
+          alt: q('Tóm tắt ba phần: họ nội bên bố, họ ngoại bên mẹ và ngày kỉ niệm của gia đình.', 'Summary in three parts: Dad’s side, Mom’s side, and family special days.')
         },
         links: [
           {
@@ -224,7 +270,7 @@
           },
           {
             lesson: 's3-fire-safety',
-            note: q('Khi chuẩn bị tiệc, thắp nến hay nấu ăn dịp kỉ niệm, luôn để người lớn phụ trách nguồn lửa.', 'During celebrations with candles or cooking, always let adults handle fire.')
+            note: q('Ngày kỉ niệm hay có nến, hương và bếp nóng. Bài Phòng cháy giúp con giữ an toàn.', 'Family days often bring candles, incense and hot stoves. The Fire Safety lesson helps you stay safe.')
           }
         ],
         keyPoints: [
@@ -239,97 +285,97 @@
             id: 's3fr-p1',
             type: 'mcq',
             kind: 'explain',
-            prompt: q('Bố của bố và mẹ của bố được gọi là gì trong gia đình?', 'What do we call Dad’s father and Dad’s mother?'),
+            prompt: q('Ví dụ chú của bé (em trai bố) có con là em Bi. Vậy ông nội của bé là gì của em Bi?', 'For example, Dad’s younger brother has a child named Bi. Who is your paternal grandpa to Bi?'),
             options: [
               {
-                text: q('Ông nội và bà nội.', 'Paternal grandfather and grandmother.'),
-                feedback: q('Đúng! Người sinh ra bố là ông nội và bà nội (thuộc họ nội).', 'Right! Dad’s parents are paternal grandparents.'),
+                text: q('Cũng là ông nội của em Bi.', 'He is also Bi’s paternal grandpa.'),
+                feedback: q('Đúng! Ông nội sinh ra cả bố và chú, nên ông cũng là ông nội của em Bi.', 'Right! He is father to both your dad and uncle, so he is Bi’s paternal grandpa too.'),
                 correct: true
               },
               {
-                text: q('Ông ngoại và bà ngoại.', 'Maternal grandfather and grandmother.'),
-                feedback: q('Ông bà ngoại là người sinh ra mẹ, còn người sinh ra bố là ông bà nội.', 'Maternal grandparents are Mom’s parents, not Dad’s.'),
+                text: q('Là ông ngoại của em Bi.', 'He is Bi’s maternal grandpa.'),
+                feedback: q('Chú là bố của Bi; bố của chú thuộc họ nội nên là ông nội của Bi.', 'Uncle is Bi’s father, so his dad is Bi’s paternal grandfather, not maternal.'),
                 correct: false
               },
               {
-                text: q('Bác trai và bác gái.', 'Older uncle and older aunt.'),
-                feedback: q('Bác là anh, chị của bố hoặc mẹ; người sinh ra bố là ông bà nội.', 'Older siblings of parents are uncles/aunts; Dad’s parents are grandparents.'),
+                text: q('Là bác ruột của em Bi.', 'He is Bi’s older uncle.'),
+                feedback: q('Ông thuộc thế hệ sinh ra bố và chú, nên em Bi gọi là ông nội.', 'He belongs to the grandparent generation, so Bi calls him grandpa.'),
                 correct: false
               }
             ],
-            explain: q('Ông nội và bà nội là bố mẹ của bố (họ nội).', 'Paternal grandparents are Dad’s parents.')
+            explain: q('Bố và chú có chung bố ruột, nên ông nội của bé cũng là ông nội của con chú.', 'Dad and his brother share the same father, so your paternal grandpa is Bi’s paternal grandpa too.')
           },
           {
             id: 's3fr-p2',
             type: 'mcq',
             kind: 'find-error',
-            prompt: q('Nam nói: “Nhà cậu ở tỉnh khác, không ở cùng nhà tớ nên cậu không phải họ hàng của tớ.” Nam hiểu sai ở đâu?', 'Nam says: “My Uncle Cau lives in another province, so he is not my relative.” What is Nam’s mistake?'),
+            prompt: q('Hà nói: “Cứ là phụ nữ thì thuộc họ ngoại.” Người nào cho thấy Hà nói sai?', 'Ha says: “Every woman in the family is on Mom’s side.” Who shows that Ha is wrong?'),
             options: [
               {
-                text: q('Họ hàng gắn kết bởi quan hệ ruột thịt, không phụ thuộc khoảng cách.', 'Relatives are family by kinship regardless of distance.'),
-                feedback: q('Chính xác! Cậu là em trai của mẹ nên dù ở xa vẫn là họ hàng bên ngoại.', 'Right! Uncle Cau is Mom’s brother, so he is a maternal relative no matter how far away.'),
+                text: q('Cô, vì cô là em gái của bố.', 'Aunt Co, because she is Dad’s sister.'),
+                feedback: q('Cô là phụ nữ nhưng thuộc họ nội.', 'Aunt Co is a woman, yet she is on Dad’s side.'),
                 correct: true
               },
               {
-                text: q('Chỉ khi ở cùng một thành phố thì mới được tính là họ hàng.', 'Only people in the same city count as relatives.'),
-                feedback: q('Khoảng cách địa lí không làm thay đổi mối quan hệ họ hàng.', 'Distance never changes family ties.'),
+                text: q('Dì, vì dì là em gái của mẹ.', 'Aunt Di, because she is Mom’s sister.'),
+                feedback: q('Dì đúng là họ ngoại, nên chưa cho thấy Hà sai.', 'Aunt Di is on Mom’s side, so she does not show Ha is wrong.'),
                 correct: false
               },
               {
-                text: q('Nam nói đúng vì chỉ người sống chung nhà mới là họ hàng.', 'Nam is right because only housemates are relatives.'),
-                feedback: q('Người sống chung nhà là gia đình gần, còn họ hàng bao gồm cả ông bà, cô chú, cậu dì ở nơi khác.', 'Relatives include grandparents, aunts and uncles even when they live elsewhere.'),
+                text: q('Bà ngoại, vì bà là mẹ của mẹ.', 'Maternal grandma: she is Mom’s mother.'),
+                feedback: q('Bà ngoại đúng là họ ngoại, nên chưa cho thấy Hà sai.', 'Grandma is on Mom’s side, so she does not show Ha is wrong.'),
                 correct: false
               }
             ],
-            explain: q('Họ hàng nội, ngoại luôn là người thân của mình dù sống gần hay ở xa.', 'Relatives remain part of our family whether they live nearby or far away.')
+            explain: q('Họ nội hay họ ngoại là theo bên bố hay bên mẹ, không theo nam hay nữ.', 'Which side depends on Dad or Mom, not on being a man or a woman.')
           },
           {
             id: 's3fr-p3',
             type: 'mcq',
             kind: 'what-if',
-            prompt: q('Dịp sinh nhật bà ngoại, ông bà ở xa nên cả nhà không thể về thăm trực tiếp. Con có thể làm gì để thể hiện sự quan tâm?', 'On maternal grandma’s birthday, she lives far away so you cannot visit in person. How can you show you care?'),
+            prompt: q('Ngày giỗ cụ (ông cố), mọi người kể chuyện cũ về cụ. Bin chưa gặp cụ bao giờ. Bin nên làm gì?', 'On Great-Grandpa’s memorial day, everyone shares old stories about him. Bin never met him. What should Bin do?'),
             options: [
               {
-                text: q('Gọi điện chúc mừng hoặc vẽ thiệp gửi ảnh cho bà.', 'Call to wish her well or draw a card to send.'),
-                feedback: q('Đúng! Lời hỏi thăm và tấm thiệp tự vẽ luôn làm ông bà rất vui.', 'Right! A kind phone call or handmade card makes grandparents feel loved.'),
+                text: q('Ngồi nghe và hỏi thêm chuyện về cụ.', 'Sit, listen and ask to hear more.'),
+                feedback: q('Nghe chuyện, Bin hiểu thêm về cụ và gia đình.', 'The stories help Bin know him and the family.'),
                 correct: true
               },
               {
-                text: q('Bỏ qua vì ở xa thì không thể chúc mừng sinh nhật được.', 'Skip it because you cannot wish her from far away.'),
-                feedback: q('Dù ở xa, con vẫn có thể gọi điện hoặc gửi lời chúc cùng người lớn.', 'Even from far away, you can call or send warm greetings with an adult.'),
+                text: q('Ra ngoài chơi vì Bin chưa gặp cụ.', 'Go and play, as Bin never met him.'),
+                feedback: q('Chưa gặp cụ thì những câu chuyện lại càng quý.', 'If Bin never met him, the stories matter even more.'),
                 correct: false
               },
               {
-                text: q('Tự bắt xe đi một mình sang nhà bà mà không báo người lớn.', 'Travel alone to Grandma’s house without telling an adult.'),
-                feedback: q('Trẻ em tuyệt đối không tự đi xa một mình; rất nguy hiểm.', 'Children must never travel alone; it is unsafe.'),
+                text: q('Nhắc mọi người nói sang chuyện khác.', 'Ask everyone to change the subject.'),
+                feedback: q('Ngày giỗ là dịp cả nhà cùng nhớ về cụ.', 'A memorial day is for remembering him together.'),
                 correct: false
               }
             ],
-            explain: q('Gọi điện hỏi thăm, vẽ thiệp chúc mừng là cách thể hiện tình cảm ấm áp và an toàn khi ở xa.', 'Calling or drawing a card is a warm, safe way to show care from afar.')
+            explain: q('Ngày giỗ là dịp cả nhà nhớ người đã mất.', 'A memorial day is when the family remembers someone who has died.')
           },
           {
             id: 's3fr-p4',
             type: 'mcq',
             kind: 'compute',
-            prompt: q('Trong buổi họp mặt cuối năm có 4 người bên họ nội (ông bà nội, cô, chú) và 3 người bên họ ngoại (ông bà ngoại, dì) cùng đến thăm. Tổng cộng có bao nhiêu người họ hàng đến thăm?', 'At a year-end gathering, 4 paternal relatives and 3 maternal relatives visit. How many relatives visit in total?'),
+            prompt: q('Giả sử khách đến nhà có ông bà nội, ba cô, ông bà ngoại và một cậu. Bố chụp một tấm ảnh chỉ có khách họ nội. Trong ảnh có mấy người?', 'Suppose the guests are Dad’s parents, three Aunts Co, Mom’s parents and one Uncle Cau. Dad takes a photo of only the guests on his side. How many people are in it?'),
             options: [
               {
-                text: q('6 người.', '6 relatives.'),
-                feedback: q('Con đếm lại nhé: 4 + 3 = 7 người.', 'Count again: 4 + 3 = 7 relatives.'),
+                text: q('3 người.', '3 people.'),
+                feedback: q('Ông bà ngoại và cậu là 3 khách họ ngoại. Khách họ nội có ông bà nội và ba cô.', 'Mom’s parents and Uncle Cau are the 3 guests on Mom’s side. Dad’s side has his parents and three aunts.'),
                 correct: false
               },
               {
-                text: q('7 người.', '7 relatives.'),
-                feedback: q('Đúng! 4 người bên họ nội cộng 3 người bên họ ngoại bằng 7 người.', 'Right! 4 paternal plus 3 maternal equals 7 relatives.'),
+                text: q('5 người.', '5 people.'),
+                feedback: q('Ông bà nội 2 người, cô 3 người.', 'Two grandparents and three Aunts Co.'),
                 correct: true
               },
               {
-                text: q('8 người.', '8 relatives.'),
-                feedback: q('4 + 3 = 7, chưa tới 8 người.', '4 + 3 = 7, not 8.'),
+                text: q('8 người.', '8 people.'),
+                feedback: q('Đó là tất cả khách của hai bên.', 'That counts all the guests from both sides.'),
                 correct: false
               }
             ],
-            explain: q('Tổng số người họ hàng đến thăm là 4 + 3 = 7 người.', 'Total visiting relatives: 4 + 3 = 7.')
+            explain: q('2 + 3 = 5 người họ nội.', '2 + 3 = 5 relatives on Dad’s side.')
           },
           {
             id: 's3fr-p5',
@@ -338,26 +384,26 @@
             prompt: q('Kết nối bài Giữ vệ sinh xung quanh nhà: trước khi cô chú sang chơi dịp Tết, việc nào vừa sức để con giúp gia đình chuẩn bị?', 'Connecting to Home Hygiene: before relatives visit for Tet, which chore is right for a Grade 3 child to help with?'),
             figure: {
               svg: figConnectHygiene(),
-              alt: q('Quét dọn nhà cửa sạch sẽ để đón họ hàng đến chơi dịp kỉ niệm.', 'Sweeping and tidying the home to welcome visiting relatives.')
+              alt: q('Phòng khách có đồ chơi bừa trên sàn, khách sắp đến ngoài cổng, kèm dấu hỏi.', 'A living room with toys on the floor, guests arriving at the gate, and a question mark.')
             },
             options: [
               {
-                text: q('Xếp gọn đồ chơi, lau bàn và quét nhà cùng người lớn.', 'Tidy toys, wipe the table, and sweep with adults.'),
-                feedback: q('Đúng! Đây là những việc vừa sức, giúp nhà sạch đẹp khi đón khách.', 'Right! These age-appropriate chores keep the home neat for guests.'),
+                text: q('Xếp gọn đồ chơi rồi quét phòng khách.', 'Tidy the toys, then sweep the living room.'),
+                feedback: q('Việc này vừa sức và giúp nhà gọn gàng.', 'This suits your age and makes the home tidy.'),
                 correct: true
               },
               {
-                text: q('Tự trèo lên mái nhà dọn lá cây và lau cửa sổ tầng cao.', 'Climb onto the roof alone to clear leaves and wipe high windows.'),
-                feedback: q('Trèo cao rất dễ trượt ngã nguy hiểm; việc đó phải để người lớn làm.', 'Climbing high places risks serious falls; leave that to adults.'),
+                text: q('Bưng nồi canh nóng ra bàn giúp mẹ.', 'Carry the hot soup pot to the table for Mom.'),
+                feedback: q('Canh nóng dễ gây bỏng. Việc này để người lớn làm.', 'Hot soup can burn you. Leave it to an adult.'),
                 correct: false
               },
               {
-                text: q('Tự pha hoá chất tẩy rửa mạnh để cọ sàn nhà một mình.', 'Mix strong chemical cleaners alone to scrub the floor.'),
-                feedback: q('Hoá chất tẩy rửa có thể gây bỏng da, hại mắt; trẻ em không tự dùng.', 'Strong cleaners can burn skin or eyes; children must not handle them.'),
+                text: q('Cho nhiều nước tẩy vào xô để lau sàn.', 'Pour lots of cleaner in a bucket to mop.'),
+                feedback: q('Nước tẩy có thể hại da và mắt. Con không tự pha.', 'Cleaner can hurt skin and eyes. Do not mix it yourself.'),
                 correct: false
               }
             ],
-            explain: q('Con nên chọn việc vừa sức và an toàn như xếp đồ gọn gàng, lau bàn, quét nhà cùng người lớn.', 'Choose safe, age-appropriate chores like tidying toys, wiping tables, and sweeping.')
+            explain: q('Con chọn việc vừa sức và an toàn, như xếp đồ, lau bàn, quét nhà.', 'Choose safe chores that suit you, like tidying, wiping tables and sweeping.')
           }
         ]
       },
@@ -368,53 +414,53 @@
             id: 's3fr-a1',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q('Trong buổi tiệc sinh nhật ở nhà, bánh kem có nến cần thắp và bếp đang nấu nước sôi. Con nên làm gì để giữ an toàn?', 'At a home birthday party, cake candles need lighting and water is boiling on the stove. What should you do to stay safe?'),
+            prompt: q('Dịp Tết, ông bà ngoại và gia đình cậu từ xa ghé thăm nhà bé. Cách chào đón nào thể hiện sự lễ phép?', 'At Tet, maternal grandparents and Uncle Cau’s family visit from afar. Which greeting shows warm respect?'),
             options: [
               {
-                text: q('Để người lớn châm nến, giữ khoảng cách với bếp nóng và phụ bưng khăn giấy.', 'Let adults light candles, stay away from the hot stove, and help pass napkins.'),
-                feedback: q('Đúng! Tránh xa nguồn lửa, nước sôi và chỉ làm việc an toàn là khuyến cáo phòng chống bỏng.', 'Right! Staying clear of fire and hot water prevents burns.'),
+                text: q('Chào ông bà và cậu, mời vào nhà rồi phụ bày bánh.', 'Greet them all, invite them in, and help set out cakes.'),
+                feedback: q('Đúng! Lễ phép chào hỏi và cùng bố mẹ đón khách giúp ngày đoàn tụ thêm ấm áp.', 'Right! Polite greetings and helping welcome guests make family reunions warm.'),
                 correct: true
               },
               {
-                text: q('Tự lấy bật lửa châm nến thật nhanh trước khi người lớn vào phòng.', 'Grab a lighter and light the candles quickly before adults arrive.'),
-                feedback: q('Trẻ em không tự dùng bật lửa, diêm để tránh bỏng và nguy cơ cháy nổ.', 'Children must not use lighters or matches to avoid burns and fire.'),
+                text: q('Ngồi trong phòng xem ti vi vì đã có bố mẹ tiếp khách.', 'Stay inside watching TV while Mom and Dad greet them.'),
+                feedback: q('Ra chào hỏi người thân là phép lịch sự cơ bản và thể hiện tình cảm gia đình.', 'Coming out to greet relatives shows good manners and family affection.'),
                 correct: false
               },
               {
-                text: q('Chạy đuổi nhau quanh khu vực bếp đang nấu nướng cho vui.', 'Play tag right around the hot kitchen stove for fun.'),
-                feedback: q('Chạy gần bếp dễ va đổ nước sôi gây bỏng nặng.', 'Running near a stove risks spilling boiling water and severe burns.'),
+                text: q('Chỉ chào ông bà vì cậu ở xa, ít gặp nên không cần chào.', 'Greet only your grandparents because Uncle Cau visits rarely.'),
+                feedback: q('Cậu là họ hàng bên ngoại; dù ít gặp vẫn cần chào hỏi lễ phép như ông bà.', 'Uncle Cau is a maternal relative; greet him politely even if you meet rarely.'),
                 correct: false
               }
             ],
-            explain: q('Trong ngày vui gia đình, luôn để người lớn phụ trách bật lửa và bếp nóng; con phụ các việc nhẹ an toàn.', 'Always let adults handle lighters and hot stoves; children help with safe light tasks.')
+            explain: q('Chủ động chào hỏi lễ phép mọi người thân và phụ việc nhẹ giúp buổi họp mặt họ hàng thêm vui.', 'Greeting all relatives politely and helping with light tasks makes family visits joyful.')
           },
           {
             id: 's3fr-a2',
             type: 'mcq',
             kind: 'connect',
-            prompt: q('Kết nối bài Phòng cháy khi ở nhà: nếu thấy nến sinh nhật đặt quá gần rèm cửa hoặc khăn giấy dễ cháy, con nên làm gì?', 'Connecting to Fire Safety: if you spot lit candles placed too close to curtains or paper napkins, what should you do?'),
+            prompt: q('Kết nối bài Phòng cháy khi ở nhà: ngày giỗ, bàn thờ đang thắp hương. Em nhỏ kiễng chân lấy quả cam trên đó. Con nên làm gì?', 'Connecting to Fire Safety at Home: on a memorial day, incense is burning on the altar. A small child reaches up for an orange there. What should you do?'),
             figure: {
               svg: figConnectFire(),
-              alt: q('Biểu tượng nến và bếp cần có người lớn xử lí để giữ an toàn ngày kỉ niệm.', 'Candles and stove icon paired with adult help for safe family celebrations.')
+              alt: q('Bàn thờ có hương đang cháy và đĩa cam, một em nhỏ kiễng chân với lên, kèm dấu hỏi.', 'An altar with burning incense and oranges, a small child reaching up, and a question mark.')
             },
             options: [
               {
-                text: q('Báo ngay cho người lớn đến dời nến ra chỗ thoáng an toàn.', 'Tell an adult right away to move the candles to a safe spot.'),
-                feedback: q('Chính xác! Báo người lớn xử lí kịp thời giúp phòng tránh cháy lan rất hiệu quả.', 'Right! Alerting an adult promptly prevents fire hazards safely.'),
+                text: q('Gọi em lùi ra, nhờ người lớn lấy giúp.', 'Call them back and ask an adult to get it.'),
+                feedback: q('Em tránh xa chỗ có lửa, người lớn lấy cam an toàn.', 'The child stays away from the fire and an adult gets it safely.'),
                 correct: true
               },
               {
-                text: q('Mặc kệ vì nến nhỏ xíu không thể làm cháy rèm cửa được.', 'Ignore it because small candles cannot ignite curtains.'),
-                feedback: q('Ngọn lửa nhỏ vẫn có thể bén sang vải, giấy rất nhanh gây hỏa hoạn.', 'Even a small flame can ignite cloth or paper rapidly.'),
+                text: q('Bế em lên cao để em với tới cho nhanh.', 'Lift them up so they can reach it quickly.'),
+                feedback: q('Bế lên thì tay và áo em càng gần nén hương.', 'Lifting brings the child’s hands and clothes closer to the incense.'),
                 correct: false
               },
               {
-                text: q('Tự lấy tay không bưng cây nến đang cháy chạy sang phòng khác.', 'Carry the burning candle bare-handed while running to another room.'),
-                feedback: q('Cầm nến đang cháy chạy dễ làm sáp nóng nhỏ vào tay gây bỏng hoặc rơi lửa.', 'Carrying a lit candle risks hot wax burns or dropping flames.'),
+                text: q('Tự với tay qua nén hương lấy quả cho em.', 'Reach over the incense and get it for them.'),
+                feedback: q('Với qua hương đang cháy, con có thể bị bỏng.', 'Reaching over burning incense can burn you.'),
                 correct: false
               }
             ],
-            explain: q('Luôn giữ nguồn lửa xa vật dễ cháy và báo ngay cho người lớn xử lí an toàn.', 'Keep flames away from flammable items and alert an adult immediately.')
+            explain: q('Hương đang cháy có thể gây bỏng và bén lửa, nên để người lớn xử lí.', 'Burning incense can burn skin or start a fire, so let an adult handle it.')
           },
           {
             id: 's3fr-a3',

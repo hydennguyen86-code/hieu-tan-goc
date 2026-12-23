@@ -182,9 +182,9 @@
   function steam(v, on) {
     if (!on) return '';
     var s = '', cx = v.x + v.w / 2;
-    for (var i = 0; i < 3; i++) {
-      var x = cx - 56 + i * 56;
-      s += '<path d="M' + x + ',' + (v.top - 4) + ' q12,-12 0,-22 q-12,-10 0,-14" fill="none" stroke="' + MUTED + '" stroke-width="4" stroke-linecap="round" opacity="0.7"/>';
+    /* hơi nước mắt không thấy: vòng nét đứt, không vẽ làn sóng */
+    for (var i = 0; i < 6; i++) {
+      s += '<ellipse class="vapour" cx="' + (cx - 60 + i * 24) + '" cy="' + (v.top - 6) + '" rx="5" ry="5" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="4 3"/>';
     }
     return s;
   }

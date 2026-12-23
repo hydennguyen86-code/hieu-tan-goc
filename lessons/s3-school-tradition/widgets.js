@@ -6,7 +6,7 @@
   var EVENTS = [
     { id: 'khai-giang', month: 9, vi: 'Lễ Khai giảng năm học mới', en: 'Opening Ceremony (new school year)' },
     { id: 'nha-giao', month: 11, vi: 'Ngày Nhà giáo Việt Nam (20/11)', en: 'Vietnamese Teachers’ Day (Nov 20)' },
-    { id: 'hoi-khoe', month: 3, vi: 'Hội khoẻ Phù Đổng / Thể thao', en: 'School Sports Day (Spring)' },
+    { id: 'hoi-khoe', month: 3, vi: 'Hội khoẻ Phù Đổng (ví dụ: vào mùa xuân)', en: 'School Sports Day (e.g. in spring)' },
     { id: 'ngay-sach', month: 4, vi: 'Ngày hội Đọc sách (21/4)', en: 'School Book Day (Apr 21)' },
     { id: 'tong-ket', month: 5, vi: 'Lễ Tổng kết năm học', en: 'End-of-Year Closing Ceremony' }
   ];
@@ -56,9 +56,9 @@
 
     function render() {
       var res = check(placement);
-      if (ctx && ctx.onTask) {
+      if (ctx && ctx.done) {
         var done = tasksDone(placement);
-        Object.keys(done).forEach(function (tid) { ctx.onTask(tid); });
+        Object.keys(done).forEach(function (tid) { ctx.done(tid); });
       }
       var rows = EVENTS.map(function (e) {
         var cur = placement[e.id];
