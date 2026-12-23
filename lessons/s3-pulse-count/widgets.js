@@ -95,17 +95,17 @@
 
     var q1Row = ui.h('div.s3pc-row');
     var q1Msg = ui.h('div');
-    [22, 44, 88].forEach(function (val) {
+    [42, 84, 25].forEach(function (val) {
       var b = ui.h('button.s3pc-btn', {
         type: 'button', 'data-q1': String(val),
         onclick: function () {
-          var r = check({ kind: 'perMinute', count15: 22 }, val);
+          var r = check({ kind: 'perMinute', count15: 21 }, val);
           ui.clear(q1Msg);
           if (r.ok) {
             api.done('check-mul');
-            q1Msg.appendChild(ui.bi({ vi: 'Đúng! 22 × 4 = 88 lần/phút.', en: 'Right! 22 × 4 = 88 bpm.' }, 'span', 's3pc-ok'));
+            q1Msg.appendChild(ui.bi({ vi: 'Đúng! 21 × 4 = 84 lần/phút.', en: 'Right! 21 × 4 = 84 bpm.' }, 'span', 's3pc-ok'));
           } else {
-            q1Msg.appendChild(ui.bi({ vi: 'Nhớ nhân 4: 22 × 4 = 88 lần/phút.', en: 'Remember × 4: 22 × 4 = 88 bpm.' }, 'span', 's3pc-no'));
+            q1Msg.appendChild(ui.bi({ vi: 'Nhớ nhân 4: 21 × 4 = 84 lần/phút.', en: 'Remember × 4: 21 × 4 = 84 bpm.' }, 'span', 's3pc-no'));
           }
         }
       }, String(val));
@@ -114,17 +114,17 @@
 
     var q2Row = ui.h('div.s3pc-row');
     var q2Msg = ui.h('div');
-    [24, 36, 48].forEach(function (val) {
+    [24, 32, 44].forEach(function (val) {
       var b = ui.h('button.s3pc-btn', {
         type: 'button', 'data-q2': String(val),
         onclick: function () {
-          var r = check({ kind: 'diff', rest: 84, run: 120 }, val);
+          var r = check({ kind: 'diff', rest: 80, run: 112 }, val);
           ui.clear(q2Msg);
           if (r.ok) {
             api.done('check-diff');
-            q2Msg.appendChild(ui.bi({ vi: 'Chuẩn! 120 − 84 = 36 lần/phút.', en: 'Spot on! 120 − 84 = 36 bpm.' }, 'span', 's3pc-ok'));
+            q2Msg.appendChild(ui.bi({ vi: 'Chuẩn! 112 − 80 = 32 lần/phút.', en: 'Spot on! 112 − 80 = 32 bpm.' }, 'span', 's3pc-ok'));
           } else {
-            q2Msg.appendChild(ui.bi({ vi: 'Lấy 120 trừ 84 nhé.', en: 'Subtract 84 from 120.' }, 'span', 's3pc-no'));
+            q2Msg.appendChild(ui.bi({ vi: 'Lấy 112 trừ 80 nhé.', en: 'Subtract 80 from 112.' }, 'span', 's3pc-no'));
           }
         }
       }, String(val));
@@ -136,10 +136,10 @@
     rootEl.appendChild(ctrlRow);
     rootEl.appendChild(readout);
     rootEl.appendChild(tableWrap);
-    rootEl.appendChild(ui.bi({ vi: '2. Đếm 15 giây được 22 nhịp → 1 phút bao nhiêu?', en: '2. 22 beats in 15 s → how many bpm?' }, 'div'));
+    rootEl.appendChild(ui.bi({ vi: '2. Đếm 15 giây được 21 nhịp → 1 phút bao nhiêu?', en: '2. 21 beats in 15 s → how many bpm?' }, 'div'));
     rootEl.appendChild(q1Row);
     rootEl.appendChild(q1Msg);
-    rootEl.appendChild(ui.bi({ vi: '3. Nghỉ 84, sau chạy 120 → tăng bao nhiêu lần/phút?', en: '3. Rest 84, after jog 120 → increase by?' }, 'div'));
+    rootEl.appendChild(ui.bi({ vi: '3. Nghỉ 80, sau chạy 112 → tăng bao nhiêu lần/phút?', en: '3. Rest 80, after jog 112 → increase by?' }, 'div'));
     rootEl.appendChild(q2Row);
     rootEl.appendChild(q2Msg);
     host.appendChild(rootEl);

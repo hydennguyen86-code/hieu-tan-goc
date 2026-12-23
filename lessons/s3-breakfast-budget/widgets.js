@@ -6,7 +6,7 @@
   var KL = root.KL;
 
   var MENU = {
-    'banh-mi':   { vi: 'Bánh mì trứng', en: 'Egg bread',    price: 15000, groups: ['carb', 'protein'] },
+    'banh-mi':   { vi: 'Bánh bao',      en: 'Steamed bun',  price: 14000, groups: ['carb', 'protein'] },
     'xoi':       { vi: 'Xôi đậu xanh',  en: 'Sticky rice',  price: 12000, groups: ['carb', 'protein'] },
     'sua':       { vi: 'Sữa tươi',      en: 'Fresh milk',   price: 8000,  groups: ['protein', 'mineral'] },
     'chuoi':     { vi: 'Chuối chín',    en: 'Ripe banana',  price: 5000,  groups: ['vitamin'] },

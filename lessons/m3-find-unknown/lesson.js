@@ -55,17 +55,17 @@
   }
 
   function figChainMulDiv() {
-    /* ? : 4 = 8 -> 4 equal bars of 70 px = 280 px */
+    /* ? : 4 = 6 -> 4 equal bars of 70 px = 280 px */
     var x0 = 60, u = 70;
     return card(
       '<rect x="10" y="10" width="380" height="218" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>' +
-      t(200, 34, 'SỐ BỊ CHIA: ? : 4 = 8', 'DIVIDEND: ? ÷ 4 = 8', { size: 19, weight: 800, fill: GREEN, anchor: 'middle' }) +
-      bar(x0, 88, u, 40, '#bbf7d0', GREEN, '8', GREEN) +
-      bar(x0 + u, 88, u, 40, '#bbf7d0', GREEN, '8', GREEN) +
-      bar(x0 + 2 * u, 88, u, 40, '#bbf7d0', GREEN, '8', GREEN) +
-      bar(x0 + 3 * u, 88, u, 40, '#bbf7d0', GREEN, '8', GREEN) +
+      t(200, 34, 'SỐ BỊ CHIA: ? : 4 = 6', 'DIVIDEND: ? ÷ 4 = 6', { size: 19, weight: 800, fill: GREEN, anchor: 'middle' }) +
+      bar(x0, 88, u, 40, '#bbf7d0', GREEN, '6', GREEN) +
+      bar(x0 + u, 88, u, 40, '#bbf7d0', GREEN, '6', GREEN) +
+      bar(x0 + 2 * u, 88, u, 40, '#bbf7d0', GREEN, '6', GREEN) +
+      bar(x0 + 3 * u, 88, u, 40, '#bbf7d0', GREEN, '6', GREEN) +
       '<path d="M' + x0 + ',136 V146 H' + (x0 + 4 * u) + ' V136" fill="none" stroke="' + GREEN + '" stroke-width="3"/>' +
-      '<text x="200" y="178" text-anchor="middle" font-size="22" font-weight="800" fill="' + GREEN + '">? = 8 × 4 = 32</text>',
+      '<text x="200" y="178" text-anchor="middle" font-size="22" font-weight="800" fill="' + GREEN + '">? = 6 × 4 = 24</text>',
       238
     );
   }
@@ -136,7 +136,7 @@
 
   KL.registerLesson({
     id: 'm3-find-unknown',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q(
       'Khi một con số bị che mất trong phép cộng, trừ, nhân hay chia, làm sao con tìm ra nó và chắc chắn đúng?',
@@ -217,15 +217,15 @@
               },
               {
                 svg: figChainMulDiv(),
-                alt: q('Sơ đồ số bị chia: 4 phần bằng nhau mỗi phần 8 ghép lại thành 32.', 'Dividend bar model: 4 equal parts of 8 combine to 32.'),
-                text: q('Số bị chia là tổng các phần: 8 × 4 = 32.', 'Dividend is all parts combined: 8 × 4 = 32.')
+                alt: q('Sơ đồ số bị chia: 4 phần bằng nhau mỗi phần 6 ghép lại thành 24.', 'Dividend bar model: 4 equal parts of 6 combine to 24.'),
+                text: q('Số bị chia là tổng các phần: 6 × 4 = 24.', 'Dividend is all parts combined: 6 × 4 = 24.')
               }
             ]
           },
           {
             type: 'callout',
             kind: 'myth',
-            text: q('**“Thấy dấu chia là luôn nhân ngược.”** Sai! Số bị chia thì nhân, nhưng **số chia** phải chia: 56 : 7 = 8.', '**“Division always flips to multiply.”** No! Dividend multiplies, but **divisor** divides: 56 ÷ 7 = 8.')
+            text: q('**“Thấy dấu chia là luôn nhân ngược.”** Sai! Số bị chia thì nhân, nhưng **số chia** phải chia: 42 : 7 = 6.', '**“Division always flips to multiply.”** No! Dividend multiplies, but **divisor** divides: 42 ÷ 7 = 6.')
           },
           {
             type: 'check',
@@ -283,25 +283,25 @@
             id: 'm3fu-p1',
             type: 'mcq',
             kind: 'find-error',
-            prompt: q('Nam làm bài “Tìm số chia: 48 : ? = 6”. Nam tính 48 × 6 = 288 rồi kết luận số cần tìm là 288. Nam sai ở đâu?', 'Nam solves “48 ÷ ? = 6” by computing 48 × 6 = 288. Where did Nam go wrong?'),
+            prompt: q('Nam làm bài “Tìm số chia: 18 : ? = 6”. Nam tính 18 × 6 = 108 rồi kết luận số cần tìm là 108. Nam sai ở đâu?', 'Nam solves “18 ÷ ? = 6” by computing 18 × 6 = 108. Where did Nam go wrong?'),
             options: [
               {
-                text: q('Nam nhầm quy tắc số chia với số bị chia; đúng phải lấy 48 : 6 = 8.', 'Nam mixed up divisor with dividend; he should divide 48 ÷ 6 = 8.'),
-                feedback: q('Chính xác! Thử lại: 48 : 8 = 6 (đúng). Còn 48 không thể chia hết cho 288 để ra 6.', 'Right! Check: 48 ÷ 8 = 6. Dividing 48 by 288 cannot give 6.'),
+                text: q('Nhầm quy tắc số chia; đúng ra phải lấy 18 : 6 = 3.', 'Mixed up divisor rule; should divide 18 ÷ 6 = 3.'),
+                feedback: q('Chính xác! Thử lại: 18 : 3 = 6 (đúng). Còn 18 không thể chia cho 108 để ra 6.', 'Right! Check: 18 ÷ 3 = 6. Dividing 18 by 108 cannot give 6.'),
                 correct: true
               },
               {
-                text: q('Nam nhân sai 48 × 6; đúng phải là 248.', 'Nam multiplied 48 × 6 wrong; it should be 248.'),
-                feedback: q('48 × 6 = 288 không sai phép nhân, mà sai ở việc chọn phép nhân thay vì phép chia.', '48 × 6 = 288 is right arithmetically, but the wrong operation was chosen.'),
+                text: q('Nam nhân sai 18 × 6; đúng phải là 98 chứ không phải 108.', 'Nam multiplied 18 × 6 wrong; it should be 98 instead.'),
+                feedback: q('18 × 6 = 108 không sai phép nhân, mà sai ở việc chọn phép nhân thay vì phép chia.', '18 × 6 = 108 is right arithmetically, but the wrong operation was chosen.'),
                 correct: false
               },
               {
-                text: q('Nam nên lấy 48 − 6 = 42 để tìm số chia.', 'Nam should have subtracted 48 − 6 = 42.'),
-                feedback: q('Thử lại: 48 : 42 không bằng 6. Muốn tìm số chia, ta lấy số bị chia chia cho thương.', 'Check: 48 ÷ 42 is not 6. To find the divisor, divide dividend by quotient.'),
+                text: q('Nam nên lấy 18 − 6 = 12 để tìm số chia mới đúng.', 'Nam should have subtracted 18 − 6 = 12 instead.'),
+                feedback: q('Thử lại: 18 : 12 không bằng 6. Muốn tìm số chia, ta lấy số bị chia chia cho thương.', 'Check: 18 ÷ 12 is not 6. To find the divisor, divide dividend by quotient.'),
                 correct: false
               }
             ],
-            explain: q('Muốn tìm số chia, lấy số bị chia chia cho thương: 48 : 6 = 8. Thử lại: 48 : 8 = 6.', 'Divisor = Dividend ÷ Quotient: 48 ÷ 6 = 8. Check: 48 ÷ 8 = 6.')
+            explain: q('Muốn tìm số chia, lấy số bị chia chia cho thương: 18 : 6 = 3. Thử lại: 18 : 3 = 6.', 'Divisor = Dividend ÷ Quotient: 18 ÷ 6 = 3. Check: 18 ÷ 3 = 6.')
           },
           {
             id: 'm3fu-p2',
@@ -354,7 +354,7 @@
                 correct: false
               },
               {
-                text: q('Vẫn giữ nguyên là 45.', 'It stays at 45.'),
+                text: q('Không đổi, vẫn là 45.', 'It stays the same at 45.'),
                 feedback: q('Nếu giữ 45 thì 80 − 45 vẫn là 35, không thể thành 40.', 'Keeping 45 still gives 80 − 45 = 35, not 40.'),
                 correct: false
               }

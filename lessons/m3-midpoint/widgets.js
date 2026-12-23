@@ -4,15 +4,15 @@
   var KL = root.KL;
 
   var SEGMENTS = [
-    { id: 'ab8', labelA: 'A', labelB: 'B', a: 2, b: 10 },
-    { id: 'cd12', labelA: 'C', labelB: 'D', a: 1, b: 13 },
-    { id: 'ef6', labelA: 'E', labelB: 'F', a: 4, b: 10 }
+    { id: 'ab8', labelA: 'A', labelB: 'B', a: 0, b: 10 },
+    { id: 'cd12', labelA: 'C', labelB: 'D', a: 4, b: 14 },
+    { id: 'ef6', labelA: 'E', labelB: 'F', a: 2, b: 8 }
   ];
 
   var TASKS = [
     { id: 't-between', text: { vi: 'Đặt M nằm giữa A và B nhưng không phải trung điểm', en: 'Place M between A and B but not at the midpoint' } },
-    { id: 't-mid8', text: { vi: 'Tìm đúng trung điểm của đoạn AB dài 8 cm', en: 'Find the exact midpoint of 8 cm segment AB' } },
-    { id: 't-mid12', text: { vi: 'Chuyển sang đoạn CD dài 12 cm và tìm trung điểm', en: 'Switch to 12 cm segment CD and find its midpoint' } },
+    { id: 't-mid8', text: { vi: 'Tìm đúng trung điểm của đoạn AB dài 10 cm', en: 'Find the exact midpoint of 10 cm segment AB' } },
+    { id: 't-mid12', text: { vi: 'Chuyển sang đoạn CD dài 10 cm, đặt chỗ khác, và tìm trung điểm', en: 'Switch to 10 cm segment CD, placed elsewhere, and find its midpoint' } },
     { id: 't-off', text: { vi: 'Thử đưa M ra ngoài đoạn hoặc nhấc M lệch khỏi đường thẳng', en: 'Try moving M outside the segment or off the straight line' } }
   ];
 
@@ -75,7 +75,7 @@
 
   function widget(container, ctx) {
     var segIdx = 0;
-    var mPos = 4;
+    var mPos = 1;
     var collinear = true;
     var log = { testedBetween: false, foundAb8: false, foundCd12: false, testedOff: false };
 
@@ -107,7 +107,7 @@
 
       var statusText = {
         midpoint: { vi: 'TRUNG ĐIỂM! ' + seg.labelA + 'M = M' + seg.labelB + ' = ' + d.left + ' cm', en: 'MIDPOINT! ' + seg.labelA + 'M = M' + seg.labelB + ' = ' + d.left + ' cm', color: '#15803d', bg: '#dcfce7' },
-        between: { vi: 'Điểm ở giữa (chưa cách đều: ' + d.left + ' cm ≠ ' + d.right + ' cm)', en: 'In between, not equal yet (' + d.left + ' cm ≠ ' + d.right + ' cm)', color: '#b45309', bg: '#fef3c7' },
+        between: { vi: 'Điểm ở giữa (chưa cách đều: ' + d.left + ' cm và ' + d.right + ' cm)', en: 'In between, not equal yet (' + d.left + ' cm and ' + d.right + ' cm)', color: '#b45309', bg: '#fef3c7' },
         'not-collinear': { vi: 'Không thẳng hàng! M bị nhấc lệch khỏi đoạn thẳng.', en: 'Not collinear! M is lifted off the straight line.', color: '#dc2626', bg: '#fee2e2' },
         outside: { vi: 'Không nằm giữa hai đầu đoạn thẳng.', en: 'Not between the two endpoints.', color: '#dc2626', bg: '#fee2e2' }
       }[st];
@@ -145,7 +145,7 @@
       container.querySelectorAll('[data-seg]').forEach(function (btn) {
         btn.onclick = function () {
           segIdx = Number(btn.getAttribute('data-seg'));
-          mPos = SEGMENTS[segIdx].a + 2;
+          mPos = SEGMENTS[segIdx].a + 1;
           collinear = true;
           render();
         };

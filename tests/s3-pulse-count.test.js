@@ -70,11 +70,11 @@ test('s3-pulse-count: pure model perMinute, diff, maxRow, minRow and check', () 
   assert.equal(m.perMinute(21), 84);
   assert.equal(m.perMinute(23), 92);
   assert.equal(m.diff(84, 120), 36);
-  assert.equal(m.diff(92, 132), 40);
-  const sample = [{ name: 'An', bpm: 120 }, { name: 'Binh', bpm: 132 }, { name: 'Chi', bpm: 116 }];
+  assert.equal(m.diff(100, 140), 40);
+  const sample = [{ name: 'An', bpm: 120 }, { name: 'Binh', bpm: 140 }, { name: 'Chi', bpm: 116 }];
   assert.equal(m.maxRow(sample, 'bpm').name, 'Binh');
   assert.equal(m.minRow(sample, 'bpm').name, 'Chi');
-  assert.equal(m.check({ kind: 'perMinute', count15: 22 }, 88).ok, true);
+  assert.equal(m.check({ kind: 'perMinute', count15: 21 }, 84).ok, true);
   assert.equal(m.check({ kind: 'diff', rest: 88, run: 124 }, 36).ok, true);
 });
 
@@ -82,7 +82,7 @@ test('s3-pulse-count: independently recompute numeric answers, figure numbers an
   const pq = lesson.steps.practice.questions;
   const aq = lesson.steps.apply.questions;
   assert.equal(pq.find((q) => q.id === 's3pc-p2').answer, 23 * 4);
-  assert.equal(pq.find((q) => q.id === 's3pc-p4').answer, 132 - 92);
+  assert.equal(pq.find((q) => q.id === 's3pc-p4').answer, 140 - 100);
   assert.equal(aq.find((q) => q.id === 's3pc-a2').answer, 96 - 76);
   assert.equal(aq.find((q) => q.id === 's3pc-a3').answer, 124 - 88);
 
@@ -105,11 +105,50 @@ test('s3-pulse-count: widget runs in fake DOM and ticks all 4 explore tasks', ()
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-action'] === 'add')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-mode'] === 'run')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-action'] === 'add')[0].click();
-  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-q1'] === '88')[0].click();
-  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-q2'] === '36')[0].click();
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-q1'] === '84')[0].click();
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-q2'] === '32')[0].click();
 
   assert.equal(done['add-rest'], true);
   assert.equal(done['add-run'], true);
   assert.equal(done['check-mul'], true);
   assert.equal(done['check-diff'], true);
+});
+
+test('s3-pulse-count: version >= 2 and Rule 91 SVG text fits boxes', () => {
+  assert.equal(lesson.version, 2);
+  function checkSvg(svg) {
+    const num = (s, k) => {
+      const m = s.match(new RegExp(k + '="([\\d.]+)"'));
+      return m ? +m[1] : null;
+    };
+    const rects = [...svg.matchAll(/<rect\b([^>]*)\/?>/g)].map((m) => ({
+      x: num(m[1], 'x') || 0, y: num(m[1], 'y') || 0,
+      w: num(m[1], 'width') || 0, h: num(m[1], 'height') || 0
+    })).filter((r) => r.w > 0 && r.w < 380 && r.h > 10);
+    const bad = [];
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const x = num(m[1], 'x'), y = num(m[1], 'y');
+      const fs = num(m[1], 'font-size') || 16;
+      const isEn = /class="[^"]*\ben\b/.test(m[1]) || /<tspan[^>]*class="[^"]*\ben\b/.test(m[2]);
+      const raw = m[2].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+      if (x == null || y == null || !raw) continue;
+      const boxes = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 8)
+        .sort((a, b) => a.w * a.h - b.w * b.h);
+      if (!boxes.length) continue;
+      const est = raw.length * 0.55 * fs * (isEn ? 0.8 : 1);
+      if (est >= boxes[0].w - 16) bad.push({ raw, fs, w: boxes[0].w, est });
+    }
+    return bad;
+  }
+  const badSynth = checkSvg('<svg viewBox="0 0 400 200"><rect x="10" y="10" width="80" height="40"/><text x="50" y="36" font-size="20">Nhãn quá dài tràn khung</text></svg>');
+  assert.ok(badSynth.length > 0, 'negative self-test must catch overflowing box');
+  const svgs = [];
+  (function walk(o) {
+    if (!o) return;
+    if (typeof o === 'string') { if (o.includes('<svg')) svgs.push(o); return; }
+    if (Array.isArray(o)) o.forEach(walk);
+    else if (typeof o === 'object') Object.values(o).forEach(walk);
+  })(lesson);
+  assert.ok(svgs.length > 0);
+  for (const s of svgs) assert.deepEqual(checkSvg(s), []);
 });

@@ -21,16 +21,16 @@
 
   /* Hook figure: Two 30,000-dong breakfast trays (Tray A junk 20k vs Tray B balanced 25k) */
   var figHook = card(
-    '<rect x="12" y="10" width="182" height="224" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
-    B(103, 38, 'Khay A: 20 000 đ', 'Tray A: 20,000 VND', 18, RED) +
-    B(103, 100, 'Nước ngọt (10k)', 'Soda (10k)', 18, INK) +
-    B(103, 152, 'Bim bim (10k)', 'Chips (10k)', 18, INK) +
-    B(103, 202, 'Thiếu đạm, vitamin', 'Lacks protein/vit.', 18, RED) +
-    '<rect x="206" y="10" width="182" height="224" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    B(297, 38, 'Khay B: 25 000 đ', 'Tray B: 25,000 VND', 18, GREEN) +
-    B(297, 100, 'Xôi (12k) + Sữa (8k)', 'Rice + Milk (20k)', 18, INK) +
-    B(297, 152, 'Chuối chín (5k)', 'Banana (5k)', 18, INK) +
-    B(297, 202, 'Đủ chất, dư 5 000 đ', 'Balanced, 5k left', 18, GREEN), 246);
+    '<rect x="8" y="10" width="188" height="224" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
+    B(102, 38, 'Khay A: 20 000 đ', 'Tray A: 20,000 VND', 18, RED) +
+    B(102, 100, 'Nước ngọt (10k)', 'Soda (10k)', 18, INK) +
+    B(102, 152, 'Bim bim (10k)', 'Chips (10k)', 18, INK) +
+    B(102, 202, 'Thiếu đạm, quả', 'Lacks protein, fruit', 18, RED) +
+    '<rect x="204" y="10" width="188" height="224" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
+    B(298, 38, 'Khay B: 25 000 đ', 'Tray B: 25,000 VND', 18, GREEN) +
+    B(298, 100, 'Xôi 12k + Sữa 8k', 'Rice + Milk (20k)', 18, INK) +
+    B(298, 152, 'Chuối chín (5k)', 'Banana (5k)', 18, INK) +
+    B(298, 202, 'Đủ chất, dư 5k', 'Balanced, 5k left', 18, GREEN), 246);
 
   /* Why chain 1: Food groups for healthy digestion */
   var picGroups = card(
@@ -83,7 +83,7 @@
       B(122, 252, 'Thêm trái cây', 'Plus fresh fruit', 18, GREEN);
     s += cell(245, 100, BLUE) + B(357, 140, 'Cộng giá tiền', 'Add prices', 18, BLUE) +
       B(357, 196, 'Không vượt ngân sách', 'Stay in budget', 18, INK) +
-      F(357, 256, '≤ 30 000 đ', BLUE, 20);
+      B(357, 252, 'Không quá 30 000 đ', 'Up to 30,000 VND', 18, BLUE);
     s += cell(10, 322, ORANGE) + B(122, 362, 'Tính tiền thừa', 'Count change', 18, ORANGE) +
       B(122, 418, 'Tiền đưa − Tổng', 'Paid − Total', 18, INK) +
       B(122, 474, 'Kiểm lại tờ tiền', 'Check banknotes', 18, ORANGE);
@@ -107,7 +107,7 @@
 
   KL.registerLesson({
     id: 's3-breakfast-budget',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: {
       vi: 'Có 30 000 đồng ở căng tin, con chọn món nào để vừa đủ chất cho bụng khoẻ vừa tính đúng tiền thừa?',
@@ -191,10 +191,10 @@
           { type: 'check', question: { id: 's3bb-c1', type: 'mcq',
             prompt: { vi: 'Nhóm đồ uống nào cung cấp đạm và canxi tốt cho cơ thể hơn?', en: 'Which drink gives better protein and calcium for a growing body?' },
             options: [
-              { text: { vi: 'Sữa tươi không đường', en: 'Plain fresh milk' }, correct: true, feedback: { vi: 'Chuẩn! Sữa cung cấp đạm và canxi, tốt hơn nhiều so với nước ngọt có ga.', en: 'Right! Milk supplies protein and calcium.' } },
+              { text: { vi: 'Một hộp sữa tươi không đường', en: 'A carton of plain fresh milk' }, correct: true, feedback: { vi: 'Chuẩn! Sữa cung cấp đạm và canxi, tốt hơn nhiều so với nước ngọt có ga.', en: 'Right! Milk supplies protein and calcium.' } },
               { text: { vi: 'Nước ngọt có ga nhiều đường', en: 'Sugary carbonated soda drink' }, feedback: { vi: 'Nước ngọt chủ yếu là đường và ga, không thay được sữa.', en: 'Soda is mostly sugar and cannot replace milk.' } },
-              { text: { vi: 'Hai loại bổ dưỡng hoàn toàn như nhau', en: 'Both drinks are equally nutritious' }, feedback: { vi: 'Sữa giàu dưỡng chất, còn nước ngọt có ga nên hạn chế.', en: 'Milk is rich in nutrients while soda should be limited.' } },
-              { text: { vi: 'Nước ngọt đắt hơn nên bổ hơn sữa', en: 'Soda is pricier so it is healthier' }, feedback: { vi: 'Giá đắt hơn không có nghĩa là nhiều chất bổ hơn.', en: 'Higher price does not mean better nutrition.' } }
+              { text: { vi: 'Hai loại bổ dưỡng như nhau', en: 'Both are equally nutritious' }, feedback: { vi: 'Sữa giàu dưỡng chất, còn nước ngọt có ga nên hạn chế.', en: 'Milk is rich in nutrients while soda should be limited.' } },
+              { text: { vi: 'Nước ngọt đắt hơn nên bổ hơn', en: 'Pricier soda is healthier' }, feedback: { vi: 'Giá đắt hơn không có nghĩa là nhiều chất bổ hơn.', en: 'Higher price does not mean better nutrition.' } }
             ],
             explain: { vi: 'Sữa tươi giàu chất đạm và khoáng chất; nước ngọt có ga nhiều đường, không thay thế được sữa.', en: 'Milk supplies protein and minerals; sugary soda cannot replace milk.' } } },
           { type: 'callout', kind: 'tip', text: {
@@ -205,9 +205,9 @@
             prompt: { vi: 'An mua hết 24 000 đồng và đưa 30 000 đồng. Tiền thừa là mấy đồng?', en: 'An spends 24,000 VND and pays 30,000 VND. How much change should An get?' },
             options: [
               { text: { vi: '6 000 đồng', en: '6,000 dong' }, correct: true, feedback: { vi: 'Đúng! 30 000 − 24 000 = 6 000 đồng.', en: 'Right! 30,000 − 24,000 = 6,000 dong.' } },
-              { text: { vi: '16 000 đồng (trừ nhầm hàng chục)', en: '16,000 dong (borrowing error)' }, feedback: { vi: 'Đặt tính có nhớ cẩn thận: 30 − 24 = 6 (nghìn đồng).', en: 'Check borrowing: 30,000 − 24,000 = 6,000.' } },
-              { text: { vi: '54 000 đồng (cộng hai số lại)', en: '54,000 dong (added both sums)' }, feedback: { vi: 'Tìm tiền thừa phải trừ, không cộng 30 000 + 24 000.', en: 'Subtract to find change; do not add.' } },
-              { text: { vi: '4 000 đồng (thiếu mất 2 000 đồng)', en: '4,000 dong (short by 2,000)' }, feedback: { vi: 'Thử lại: 24 000 + 6 000 = 30 000 đồng mới khớp.', en: 'Check back: 24,000 + 6,000 = 30,000.' } }
+              { text: { vi: '16 000 đồng', en: '16,000 dong' }, feedback: { vi: 'Đặt tính có nhớ cẩn thận: 30 − 24 = 6 (nghìn đồng).', en: 'Check borrowing: 30,000 − 24,000 = 6,000.' } },
+              { text: { vi: '54 000 đồng', en: '54,000 dong' }, feedback: { vi: 'Tìm tiền thừa phải trừ, không cộng 30 000 + 24 000.', en: 'Subtract to find change; do not add.' } },
+              { text: { vi: '4 000 đồng', en: '4,000 dong' }, feedback: { vi: 'Thử lại: 24 000 + 6 000 = 30 000 đồng mới khớp.', en: 'Check back: 24,000 + 6,000 = 30,000.' } }
             ],
             explain: { vi: '30 000 − 24 000 = 6 000 đồng.', en: '30,000 − 24,000 = 6,000 dong.' } } }
         ]
@@ -244,12 +244,12 @@
             },
             prompt: { vi: 'Nhìn bảng giá giả sử trên. Suất ăn nào vừa đủ 3 nhóm chất vừa KHÔNG vượt quá 30 000 đồng?', en: 'From the assumed menu above, which meal covers all 3 nutrient groups within 30,000 VND?' },
             options: [
-              { text: { vi: 'Bánh mì + Sữa + Chuối', en: 'Bread + Milk + Banana' }, correct: true, feedback: { vi: 'Chuẩn! Tổng 15 + 8 + 5 = 28 000 đ (≤ 30 000 đ) và đủ bột đường, đạm, vitamin.', en: 'Right! 15k + 8k + 5k = 28,000 VND and balanced.' } },
-              { text: { vi: 'Bánh mì + Nước ngọt + Bim bim', en: 'Bread + Soda + Chips' }, feedback: { vi: 'Tổng 35 000 đ (vượt 30 000 đ) và thiếu trái cây, sữa.', en: 'Total is 35,000 VND (over budget) and lacks fruit/milk.' } },
+              { text: { vi: 'Bánh mì + Sữa tươi + Chuối', en: 'Bread + Fresh milk + Banana' }, correct: true, feedback: { vi: 'Chuẩn! Suất này đủ bột đường (bánh mì), đạm (sữa) và vitamin (chuối), tổng không quá 30 000 đ.', en: 'Right! It covers carbs, protein, and vitamins while staying under 30,000 VND.' } },
+              { text: { vi: 'Bánh mì + Nước ngọt + Bim bim', en: 'Bread + Fizzy soda + Chips' }, feedback: { vi: 'Tổng vượt quá 30 000 đ và thiếu trái cây, sữa.', en: 'Over 30,000 VND and lacks fruit and milk.' } },
               { text: { vi: 'Hai gói bim bim + Nước ngọt', en: 'Two packs of chips + Soda' }, feedback: { vi: 'Đủ 30 000 đ nhưng toàn đồ nhiều đường, dầu muối, thiếu chất bổ.', en: '30,000 VND but lacks protein and vitamins.' } },
-              { text: { vi: 'Bánh mì + Xôi + Nước ngọt', en: 'Bread + Sticky rice + Soda' }, feedback: { vi: 'Tổng 37 000 đ (vượt tiền) và thiếu trái cây.', en: 'Total is 37,000 VND (over budget) and lacks fruit.' } }
+              { text: { vi: 'Bánh mì + Xôi + Nước ngọt', en: 'Bread + Sticky rice + Soda' }, feedback: { vi: 'Tổng vượt quá 30 000 đ và thiếu trái cây.', en: 'Over 30,000 VND and lacks fruit.' } }
             ],
-            explain: { vi: 'Bánh mì (15 000) + Sữa (8 000) + Chuối (5 000) = 28 000 đ ≤ 30 000 đ và đủ nhóm chất.', en: 'Bread + Milk + Banana costs 28,000 VND and covers all groups.' } },
+            explain: { vi: 'Bánh mì, Sữa tươi và Chuối đủ cả 3 nhóm chất và tổng không quá 30 000 đ.', en: 'Bread, Fresh milk, and Banana cover all 3 groups and stay within 30,000 VND.' } },
 
           { id: 's3bb-p2', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Theo bảng giá giả sử trên, suất gồm Bánh mì (15 000 đ), Sữa tươi (8 000 đ) và Chuối (5 000 đ) hết tất cả bao nhiêu đồng?', en: 'From the assumed menu, how much do Bread (15,000 VND), Milk (8,000 VND), and Banana (5,000 VND) cost together?' },
@@ -266,7 +266,7 @@
               { text: { vi: 'Quên tính tờ 10 000 đ đã đưa', en: 'Forgot the extra 10,000 VND bill' }, correct: true, feedback: { vi: 'Chính xác! Nam đưa tất cả 30 000 đ mà mua 20 000 đ, nên được trả lại 10 000 đ.', en: 'Exact! Nam paid 30,000 VND for 20,000 VND, so change is 10,000 VND.' } },
               { text: { vi: 'Cộng sai phép tính 12 000 + 8 000', en: 'Added 12,000 + 8,000 incorrectly' }, feedback: { vi: '12 000 + 8 000 = 20 000 đúng rồi; Nam quên tính tờ 10 000 đ mình đã đưa.', en: '12k + 8k = 20k is right; Nam forgot the extra 10k paid.' } },
               { text: { vi: 'Phải đưa thêm cho cô 10 000 đ nữa', en: 'Must pay 10,000 VND more to seller' }, feedback: { vi: 'Nam đã đưa 30 000 đ (> 20 000 đ) nên phải nhận lại tiền thừa.', en: 'Nam already paid 30,000 VND (> 20,000 VND).' } },
-              { text: { vi: 'Không sai vì cô bán hàng giữ hộ', en: 'No mistake, seller keeps the rest' }, feedback: { vi: 'Khi đưa tiền nhiều hơn tổng mua, người mua nhận lại tiền thừa.', en: 'When you pay more than the total, you get change back.' } }
+              { text: { vi: 'Cô bán hàng được giữ tiền dư', en: 'The seller may keep the extra' }, feedback: { vi: 'Khi đưa tiền nhiều hơn tổng mua, người mua nhận lại tiền thừa.', en: 'When you pay more than the total, you get change back.' } }
             ],
             explain: { vi: 'Tổng tiền đưa là 20 000 + 10 000 = 30 000 đ; tiền thừa là 30 000 − 20 000 = 10 000 đ.', en: 'Paid 30,000 VND minus 20,000 VND leaves 10,000 VND change.' } },
 
@@ -284,10 +284,10 @@
             options: [
               { text: { vi: 'Đủ, tổng 28 000 đ, dư 2 000 đ', en: 'Yes, total 28k with 2k left' }, correct: true, feedback: { vi: 'Chuẩn! 12 000 + 11 000 + 5 000 = 28 000 đ, vẫn dư 2 000 đ.', en: 'Right! 12k + 11k + 5k = 28,000 VND, leaving 2,000 VND.' } },
               { text: { vi: 'Không đủ vì vượt quá 30 000 đồng', en: 'No, it goes over 30,000 dong' }, feedback: { vi: 'Thử cộng lại: 12 + 11 + 5 = 28 (nghìn đồng), nhỏ hơn 30 nghìn đồng.', en: 'Add again: 12 + 11 + 5 = 28k < 30k.' } },
-              { text: { vi: 'Vừa khít 30 000 đồng, không dư', en: 'Exactly 30,000 dong, zero left' }, feedback: { vi: 'Tổng là 28 000 đ nên vẫn còn thừa 2 000 đ.', en: 'Total is 28,000 VND, so 2,000 VND stays left.' } },
+              { text: { vi: 'Vừa hết 30 000 đ, không dư', en: 'Exactly 30k, nothing left over' }, feedback: { vi: 'Tổng là 28 000 đ nên vẫn còn thừa 2 000 đ.', en: 'Total is 28,000 VND, so 2,000 VND stays left.' } },
               { text: { vi: 'Phải bỏ chuối đi mới đủ tiền mua', en: 'Must drop banana to afford it' }, feedback: { vi: 'Giữ cả chuối vẫn chỉ hết 28 000 đ, đủ 3 nhóm chất.', en: 'Keeping the banana still costs only 28,000 VND.' } }
             ],
-            explain: { vi: '12 000 + 11 000 + 5 000 = 28 000 đ ≤ 30 000 đ, còn thừa 2 000 đ.', en: '12k + 11k + 5k = 28k, leaving 2,000 VND change.' } }
+            explain: { vi: '12 000 + 11 000 + 5 000 = 28 000 đ, không quá 30 000 đ nên còn thừa 2 000 đ.', en: '12k + 11k + 5k = 28k, within 30k and leaving 2,000 VND change.' } }
         ]
       },
 
@@ -323,8 +323,8 @@
             prompt: { vi: 'Vì sao suất ăn Bún riêu nhỏ + Sữa đậu nành + Quýt tươi lại tốt cho buổi sáng đi học?', en: 'Why is Small noodle bowl + Soy milk + Tangerine a good breakfast for school?' },
             options: [
               { text: { vi: 'Đủ bột đường, đạm và vitamin', en: 'Has carbs, protein, and vitamins' }, correct: true, feedback: { vi: 'Đúng! Bún cho bột đường, thịt/đậu và sữa cho đạm, quýt cho vitamin và chất xơ.', en: 'Right! Noodles give carbs, broth/soy milk give protein, tangerine gives vitamins.' } },
-              { text: { vi: 'Vì có giá gần đúng 30 000 đồng', en: 'Because its price is near 30,000 VND' }, feedback: { vi: 'Đắt hay sát 30 000 đ không quyết định độ bổ; quan trọng là đủ nhóm chất.', en: 'Price alone does not make a meal healthy; balanced nutrients do.' } },
-              { text: { vi: 'Vì không cần ăn thêm bữa trưa', en: 'Because you can skip lunch later' }, feedback: { vi: 'Cơ thể vẫn cần ăn đủ các bữa trong ngày.', en: 'You still need lunch and dinner.' } },
+              { text: { vi: 'Vì có giá gần đúng 30 000 đồng', en: 'Because it costs near 30,000' }, feedback: { vi: 'Đắt hay sát 30 000 đ không quyết định độ bổ; quan trọng là đủ nhóm chất.', en: 'Price alone does not make a meal healthy; balanced nutrients do.' } },
+              { text: { vi: 'Vì không cần ăn bữa trưa', en: 'Because you can skip lunch' }, feedback: { vi: 'Cơ thể vẫn cần ăn đủ các bữa trong ngày.', en: 'You still need lunch and dinner.' } },
               { text: { vi: 'Vì ăn càng nhiều đường càng khoẻ', en: 'Because extra sugar gives health' }, feedback: { vi: 'Ăn nhiều đường không tốt cho răng và tiêu hoá.', en: 'Too much sugar is unhealthy for teeth and digestion.' } }
             ],
             explain: { vi: 'Suất ăn kết hợp đủ nhóm bột đường, chất đạm và vitamin giúp cơ thể khoẻ mạnh, học tốt.', en: 'It balances carbs, protein, and vitamins for energy and focus.' } }
