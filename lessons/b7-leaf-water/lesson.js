@@ -4,7 +4,19 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var KL = root.KL, card = KL.svg.card;
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var size = Math.max(18, opts.size || 18);
+    var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    var a = ' x="' + x + '" text-anchor="' + (opts.anchor || 'middle') + '"' + (opts.fill ? ' fill="' + opts.fill + '"' : '') + (opts.weight ? ' font-weight="' + opts.weight + '"' : '');
+    var two = !!en && en !== vi, enSize = Math.max(18, Math.round(size * 0.8));
+    var lines = function (s, px) { return Array.isArray(s) ? s.map(function (line, i) { return '<tspan x="' + x + '"' + (i ? ' dy="' + Math.round(px * 1.15) + '"' : '') + '>' + esc(line) + '</tspan>'; }).join('') : esc(s); };
+    var below = Array.isArray(vi) ? (vi.length - 1) * Math.round(size * 1.15) : 0;
+    var out = '<g class="bi-svg"><text' + (two ? ' class="vi"' : '') + a + ' y="' + y + '" font-size="' + size + '">' + lines(vi, size) + '</text>';
+    if (two) out += '<text class="en"' + a + ' y="' + (y + below + Math.round(enSize * 1.18)) + '" font-size="' + enSize + '">' + lines(en, enSize) + '</text>';
+    return out + '</g>';
+  }
   var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9';
   var FILL = { blue: '#dbeafe', orange: '#ffedd5', green: '#dcfce7', purple: '#ede9fe', yellow: '#fef3c7', grey: '#f1f5f9', red: '#fee2e2' };
 
@@ -45,7 +57,7 @@
   var picProp = card(
     '<rect x="12" y="10" width="376" height="104" rx="12" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
     B(200, 36, 'Cùng điều kiện nắng (giả định):', 'Same sunny setup (assumed):', 18, PURPLE) +
-    F(200, 92, '5 / 10 = x / 24  ⇒  x = 12 mL', PURPLE, 18) +
+    F(200, 92, '5 / 10 = x / 18  ⇒  x = 9 mL', PURPLE, 18) +
     '<rect x="12" y="124" width="376" height="104" rx="12" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.2"/>' +
     B(200, 150, 'Giới hạn tỉ lệ thức:', 'Proportion limit:', 18, RED) +
     B(200, 200, 'Khác nắng, gió thì tỉ số sẽ đổi!', 'Different sun/wind changes ratio!', 18, INK), 242);
@@ -70,36 +82,36 @@
     seg(220, 70, 220, 234, '#cbd5e1', 1.8) +
     B(116, 92, 'Cành 1: 15 lá', 'Branch 1: 15 leaves', 18, GREEN) + F(304, 105, '9 mL', BLUE, 19) +
     B(116, 146, 'Cành 2: 25 lá', 'Branch 2: 25 leaves', 18, GREEN) + F(304, 159, '15 mL', BLUE, 19) +
-    B(116, 200, 'Cành 3 (râm): 35 lá', 'Branch 3 (shade)', 18, BLUE) + F(304, 213, '7 mL', ORANGE, 19), 248);
+    B(116, 200, 'Cành 3 (râm): 35 lá', 'Br. 3 (shade): 35', 18, BLUE) + F(304, 213, '7 mL', ORANGE, 19), 248);
 
-  /* Summary concept map (480 x 620) */
+  /* Summary concept map (400 x 650) */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 480 620" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="620" fill="#f8fafc"/>';
-    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="208" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    s += '<rect x="24" y="10" width="432" height="76" rx="18" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="4"/>' +
-      T(240, 42, 'THOÁT HƠI NƯỚC & TỈ LỆ THỨC', 'TRANSPIRATION & PROPORTION', { size: 19, weight: 800, fill: '#14532d' });
-    s += cell(10, 100, GREEN) + B(122, 140, 'Đường đi của nước', 'Water path', 18, GREEN) +
-      B(122, 196, 'Rễ → Thân → Lá', 'Root → Stem → Leaf', 18, INK) +
-      B(122, 252, 'Thoát qua khí khổng', 'Exits via stomata', 18, GREEN);
-    s += cell(245, 100, BLUE) + B(357, 140, 'Vai trò sinh học', 'Biological role', 18, BLUE) +
-      B(357, 196, 'Tạo lực hút nước', 'Pulls water upward', 18, INK) +
-      B(357, 252, 'Giúp làm mát lá', 'Cools the leaves', 18, BLUE);
-    s += cell(10, 322, PURPLE) + B(122, 362, 'Lập tỉ lệ thức', 'Set proportion', 18, PURPLE) +
-      F(122, 422, 'a/b = c/d', PURPLE, 21) +
-      B(122, 474, 'Nhân chéo: a·d = b·c', 'Cross-multiply', 18, INK);
-    s += cell(245, 322, ORANGE) + B(357, 362, 'Yếu tố môi trường', 'Environment', 18, ORANGE) +
-      B(357, 418, 'Nắng, gió: tăng mạnh', 'Sun/wind: faster', 18, RED) +
-      B(357, 474, 'Râm, ẩm: giảm mạnh', 'Shade/humid: slower', 18, BLUE);
-    s += '<rect x="24" y="548" width="432" height="58" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(40, 569) + B(258, 572, 'Khác nắng/râm thì không tỉ lệ!', 'Sun vs shade breaks proportion!', 18, RED);
+    var s = '<svg viewBox="0 0 400 650" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="650" fill="#f8fafc"/>';
+    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="188" height="218" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="2.5"/>'; }
+    s += '<rect x="10" y="10" width="380" height="72" rx="16" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>' +
+      T(200, 38, 'THOÁT HƠI NƯỚC & TỈ LỆ THỨC', 'TRANSPIRATION & PROPORTION', { size: 18, weight: 800, fill: '#14532d' });
+    s += cell(8, 94, GREEN) + B(102, 126, 'Đường đi nước', 'Water path', 18, GREEN) +
+      B(102, 186, 'Rễ → Thân → Lá', 'Root→Stem→Leaf', 18, INK) +
+      B(102, 248, 'Qua khí khổng', 'Via stomata', 18, GREEN);
+    s += cell(204, 94, BLUE) + B(298, 126, 'Vai trò lá', 'Leaf role', 18, BLUE) +
+      B(298, 186, 'Tạo lực hút', 'Pulls water up', 18, INK) +
+      B(298, 248, 'Làm mát lá', 'Cools leaves', 18, BLUE);
+    s += cell(8, 324, PURPLE) + B(102, 356, 'Lập tỉ lệ thức', 'Proportion', 18, PURPLE) +
+      F(102, 422, 'a/b = c/d', PURPLE, 20) +
+      B(102, 474, 'a·d = b·c', 'Cross-multiply', 18, INK);
+    s += cell(204, 324, ORANGE) + B(298, 356, 'Môi trường', 'Environment', 18, ORANGE) +
+      B(298, 416, 'Nắng, gió: tăng', 'Sun/wind: up', 18, RED) +
+      B(298, 478, 'Râm, ẩm: giảm', 'Shade, damp: down', 18, BLUE);
+    s += '<rect x="10" y="556" width="380" height="80" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="2.5"/>' +
+      cross(22, 588) + B(216, 586, 'Khác nắng/râm: không tỉ lệ!', 'Sun vs shade breaks ratio!', 18, RED);
     return s + '</svg>';
   })();
 
   /* Key point cards (Grade 7: keyPoint <= 10 words) */
   var kpLeaf = card(B(200, 62, 'Nước thoát chủ yếu qua khí khổng lá', 'Water exits mainly via leaf stomata', 18, GREEN) +
     B(200, 134, 'Không phải thoát ra ở rễ cây', 'Not released out of the roots', 18, INK), 210);
-  var kpRole = card(B(200, 62, 'Thoát hơi nước kéo nước và làm mát lá', 'Transpiration pulls water and cools leaves', 18, BLUE) +
-    B(200, 134, 'Cây rất cần quá trình này để sống', 'Plants rely on it to survive', 18, INK), 210);
+  var kpRole = card(B(200, 44, ['Thoát hơi nước kéo nước', 'và làm mát lá'], ['Transpiration pulls water', 'and cools leaves'], 18, BLUE) +
+    B(200, 148, 'Cây rất cần quá trình này để sống', 'Plants rely on it to survive', 18, INK), 220);
   var kpProp = card(F(200, 68, 'a / b = c / d  ⇒  a · d = b · c', PURPLE, 19) +
     B(200, 134, 'Dùng khi cùng điều kiện nắng, gió', 'Valid only under identical conditions', 18, INK), 210);
   var kpEnv = card(B(200, 62, 'Nắng, gió mạnh làm thoát nước nhanh', 'Sun and wind speed up water loss', 18, ORANGE) +
@@ -107,7 +119,7 @@
 
   KL.registerLesson({
     id: 'b7-leaf-water',
-    version: 1,
+    version: 2,
     minutes: 22,
     summary: {
       vi: 'Bọc túi ni lông quanh cành lá đo lượng nước đọng: lập tỉ lệ thức tính thế nào và khi nào tỉ lệ đó không còn đúng?',
@@ -153,7 +165,7 @@
         options: [
           { text: { vi: 'Sai, nắng hay râm làm đổi tỉ lệ', en: 'False, sun vs shade changes the ratio' } },
           { text: { vi: 'Đúng, cành B chắc chắn đo sai', en: 'True, Branch B must be mismeasured' } },
-          { text: { vi: 'Lá không thoát nước mà rễ mới thoát', en: 'Roots lose water instead of leaves' } }
+          { text: { vi: 'Lá không thoát nước mà rễ mới thoát', en: 'Roots lose the water, not leaves' } }
         ],
         answer: 0,
         reveal: {
@@ -185,13 +197,13 @@
           { type: 'chain', title: { vi: 'Thoát hơi nước ở lá và tỉ lệ thức', en: 'Leaf transpiration & proportions' }, items: [
             { svg: picLeaf, alt: { vi: 'Nước đi từ rễ qua mạch gỗ lên lá rồi thoát qua khí khổng; nắng gió tăng, râm ẩm giảm.', en: 'Water moves roots -> xylem -> leaf stomata; sun/wind speeds it up, shade slows it.' },
               text: { vi: 'Nước được rễ hút, lên theo mạch gỗ và thoát hơi qua **khí khổng ở lá**.', en: 'Roots absorb water, xylem lifts it, and **leaf stomata** release vapor.' } },
-            { svg: picProp, alt: { vi: 'Cùng điều kiện nắng: 5/10 = x/24 suy ra x = 12 mL; khác nắng gió thì tỉ số đổi.', en: 'Same sun: 5/10 = x/24 gives 12 mL; changing sun or wind changes the ratio.' },
+            { svg: picProp, alt: { vi: 'Cùng điều kiện nắng: 5/10 = x/18 suy ra x = 9 mL; khác nắng gió thì tỉ số đổi.', en: 'Same sun: 5/10 = x/18 gives 9 mL; changing sun or wind changes the ratio.' },
               text: { vi: 'Cùng điều kiện thì lập `a/b = c/d` (giả định gần đúng); **khác nắng/gió thì tỉ số đổi**.', en: 'Under matching conditions use `a/b = c/d`; **changing sun/wind breaks the ratio**.' } }
           ] },
           { type: 'check', question: { id: 'b7lw-c1', type: 'mcq',
             prompt: { vi: 'Phần lớn lượng nước mà cây hút vào từ đất thoát ra ngoài không khí qua bộ phận nào?', en: 'Through which plant part does most absorbed water escape into the air as vapor?' },
             options: [
-              { text: { vi: 'Khí khổng ở lá cây', en: 'Stomata on the leaves' }, correct: true, feedback: { vi: 'Chuẩn! Thoát hơi nước diễn ra chủ yếu qua các khí khổng ở lá.', en: 'Right! Transpiration occurs mainly through leaf stomata.' } },
+              { text: { vi: 'Các lỗ khí khổng nhỏ ở lá cây', en: 'Tiny stomata pores on the leaves' }, correct: true, feedback: { vi: 'Chuẩn! Thoát hơi nước diễn ra chủ yếu qua các khí khổng ở lá.', en: 'Right! Transpiration occurs mainly through leaf stomata.' } },
               { text: { vi: 'Lông hút ở đầu rễ dưới đất', en: 'Root hairs underground in soil' }, feedback: { vi: 'Lông hút ở rễ làm nhiệm vụ hút nước từ đất, không phải nơi thoát hơi nước.', en: 'Root hairs absorb water from soil; they do not transpire it.' } },
               { text: { vi: 'Cây giữ lại 100%, không thoát nước', en: 'Plants keep 100% and lose none' }, feedback: { vi: 'Cây thoát phần lớn nước qua lá để tạo động lực hút nước và làm mát lá.', en: 'Plants release most water as vapor to pull water up and cool leaves.' } },
               { text: { vi: 'Chỉ thoát ra ở phần vỏ rễ già', en: 'Only through thick old root bark' }, feedback: { vi: 'Hơi nước thoát chủ yếu qua khí khổng trên lá.', en: 'Water vapor exits primarily through leaf stomata.' } }
@@ -205,9 +217,9 @@
             prompt: { vi: 'Từ tỉ lệ thức 5 / 10 = x / 16, giá trị của x bằng bao nhiêu?', en: 'In the proportion 5 / 10 = x / 16, what is the value of x?' },
             options: [
               { text: { vi: 'x = 8', en: 'x = 8' }, correct: true, feedback: { vi: 'Đúng! Nhân chéo: 10x = 5 × 16 = 80 → x = 8.', en: 'Right! 10x = 80 → x = 8.' } },
-              { text: { vi: 'x = 32 (lấy 16 nhân 2 thay vì chia 2)', en: 'x = 32 (multiplied 16 by 2 instead)' }, feedback: { vi: '5/10 = 1/2 nên x bằng một nửa của 16 là 8, không phải gấp đôi.', en: '5/10 = 1/2, so x is half of 16 (8), not double.' } },
-              { text: { vi: 'x = 11 (lấy 16 trừ đi 5)', en: 'x = 11 (subtracted 5 from 16)' }, feedback: { vi: 'Tỉ lệ thức giải bằng nhân chéo (a·d = b·c), không trừ 16 − 5.', en: 'Solve proportions by cross-multiplying, not subtracting.' } },
-              { text: { vi: 'x = 10 (bằng luôn mẫu số bên trái)', en: 'x = 10 (copied the left denominator)' }, feedback: { vi: 'Thử lại: 10/16 ≠ 5/10; đúng phải là 8/16 = 5/10.', en: 'Check: 10/16 ≠ 5/10; 8/16 = 5/10.' } }
+              { text: { vi: 'x = 32', en: 'x = 32' }, feedback: { vi: '5/10 = 1/2 nên x bằng một nửa của 16 là 8, không phải gấp đôi.', en: '5/10 = 1/2, so x is half of 16 (8), not double.' } },
+              { text: { vi: 'x = 11', en: 'x = 11' }, feedback: { vi: 'Tỉ lệ thức giải bằng nhân chéo (a·d = b·c), không trừ 16 − 5.', en: 'Solve proportions by cross-multiplying, not subtracting.' } },
+              { text: { vi: 'x = 10', en: 'x = 10' }, feedback: { vi: 'Thử lại: 10/16 ≠ 5/10; đúng phải là 8/16 = 5/10.', en: 'Check: 10/16 ≠ 5/10; 8/16 = 5/10.' } }
             ],
             explain: { vi: '5 · 16 = 10 · x ⇒ x = 80 / 10 = 8.', en: 'x = (5 × 16) / 10 = 8.' } } }
         ]
@@ -245,28 +257,28 @@
             prompt: { vi: 'Nhìn bảng số liệu giả sử ngoài nắng trên. Cặp tỉ số nào lập thành một tỉ lệ thức đúng?', en: 'From the assumed sunny table above, which pair of ratios forms a valid proportion?' },
             options: [
               { text: { vi: '5 / 10 = 15 / 30', en: '5 / 10 = 15 / 30' }, correct: true, feedback: { vi: 'Chuẩn! Cả hai tỉ số đều bằng 0,5 (và tích chéo 5 × 30 = 10 × 15 = 150).', en: 'Right! Both equal 0.5 and cross-products equal 150.' } },
-              { text: { vi: '5 / 10 = 30 / 15 (viết ngược tỉ số phải)', en: '5 / 10 = 30 / 15 (flipped right ratio)' }, feedback: { vi: '5/10 = 0,5 còn 30/15 = 2, không bằng nhau.', en: '5/10 = 0.5 whereas 30/15 = 2.' } },
-              { text: { vi: '10 / 5 = 15 / 30 (viết ngược tỉ số trái)', en: '10 / 5 = 15 / 30 (flipped left ratio)' }, feedback: { vi: '10/5 = 2 còn 15/30 = 0,5; phải đặt cùng đơn vị ở tử và mẫu.', en: '10/5 = 2 while 15/30 = 0.5; align matching units.' } },
-              { text: { vi: '5 / 20 = 10 / 30 (ghép chéo sai hàng)', en: '5 / 20 = 10 / 30 (mismatched rows)' }, feedback: { vi: '5 mL là của 10 lá (không phải 20 lá); 5/20 = 0,25 ≠ 10/30.', en: '5 mL belongs to 10 leaves, not 20.' } }
+              { text: { vi: '5 / 10 = 30 / 15', en: '5 / 10 = 30 / 15' }, feedback: { vi: '5/10 = 0,5 còn 30/15 = 2, không bằng nhau.', en: '5/10 = 0.5 whereas 30/15 = 2.' } },
+              { text: { vi: '10 / 5 = 15 / 30', en: '10 / 5 = 15 / 30' }, feedback: { vi: '10/5 = 2 còn 15/30 = 0,5; phải đặt cùng đơn vị ở tử và mẫu.', en: '10/5 = 2 while 15/30 = 0.5; align matching units.' } },
+              { text: { vi: '5 / 20 = 10 / 30', en: '5 / 20 = 10 / 30' }, feedback: { vi: '5 mL là của 10 lá (không phải 20 lá); 5/20 = 0,25 ≠ 10/30.', en: '5 mL belongs to 10 leaves, not 20.' } }
             ],
             explain: { vi: '5 / 10 = 0,5 và 15 / 30 = 0,5 nên 5 / 10 = 15 / 30 là tỉ lệ thức đúng.', en: 'Both 5/10 and 15/30 equal 0.5.' } },
 
           { id: 'b7lw-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Trong cùng điều kiện nắng (giả sử 10 lá thoát 5 mL), lập tỉ lệ thức 5 / 10 = x / 24 để ước tính lượng nước (mL) của cành 24 lá.', en: 'Under the same sunny setup (10 leaves → 5 mL, assumed), solve 5 / 10 = x / 24 to estimate mL for 24 leaves.' },
-            answer: 12, tolerance: 0, unit: { vi: 'mL', en: 'mL' },
+            prompt: { vi: 'Trong cùng điều kiện nắng (giả sử 10 lá thoát 5 mL), lập tỉ lệ thức 5 / 10 = x / 26 để ước tính lượng nước (mL) của cành 26 lá.', en: 'Under the same sunny setup (10 leaves → 5 mL, assumed), solve 5 / 10 = x / 26 to estimate mL for 26 leaves.' },
+            answer: 13, tolerance: 0, unit: { vi: 'mL', en: 'mL' },
             commonErrors: [
-              { value: 48, feedback: { vi: 'x = (5 × 24) ÷ 10 = 12 mL, không nhân 24 × 2.', en: 'x = (5 × 24) ÷ 10 = 12 mL, do not double 24.' } }
+              { value: 52, feedback: { vi: 'x = (5 × 26) ÷ 10 = 13 mL, không nhân 26 × 2.', en: 'x = (5 × 26) ÷ 10 = 13 mL, do not double 26.' } }
             ],
-            wrongFeedback: { vi: 'Giải 10 · x = 5 · 24 → x = 120 ÷ 10.', en: 'Solve 10x = 5 × 24.' },
-            explain: { vi: 'x = (5 × 24) ÷ 10 = 12 (mL).', en: 'x = (5 × 24) ÷ 10 = 12 mL.' } },
+            wrongFeedback: { vi: 'Giải 10 · x = 5 · 26 = 130 → x = 130 ÷ 10.', en: 'Solve 10x = 5 × 26 = 130 → x = 130 ÷ 10.' },
+            explain: { vi: 'x = (5 × 26) ÷ 10 = 130 ÷ 10 = 13 (mL).', en: 'x = (5 × 26) ÷ 10 = 130 ÷ 10 = 13 mL.' } },
 
           { id: 'b7lw-p3', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Nam đo 10 lá ngoài nắng được 5 mL rồi kết luận: "Cành 20 lá đặt trong phòng râm kín gió chắc chắn thoát 10 mL theo tỉ lệ thức." Nam sai ở đâu?', en: 'Nam measures 10 sunny leaves (5 mL) and claims "20 leaves in a shady, still room must lose 10 mL by proportion." What is the mistake?' },
             options: [
-              { text: { vi: 'Áp dụng tỉ lệ khi nắng và gió đã đổi', en: 'Used proportion after sun & wind changed' }, correct: true, feedback: { vi: 'Chính xác! Trong râm và kín gió, khí khổng mở hẹp hơn và hơi nước khuếch tán chậm hơn nên lượng nước ít hơn 10 mL nhiều.', en: 'Exact! Shade and still air lower transpiration per leaf, breaking the sunny ratio.' } },
+              { text: { vi: 'Áp dụng tỉ lệ khi nắng và gió đã đổi', en: 'Used ratio after sun and wind changed' }, correct: true, feedback: { vi: 'Chính xác! Trong râm và kín gió, khí khổng mở hẹp hơn và hơi nước khuếch tán chậm hơn nên lượng nước ít hơn 10 mL nhiều.', en: 'Exact! Shade and still air lower transpiration per leaf, breaking the sunny ratio.' } },
               { text: { vi: 'Nhân sai phép tính 5 × 2 = 10', en: 'Made an error multiplying 5 × 2 = 10' }, feedback: { vi: '5 × 2 = 10 đúng số học, nhưng điều kiện môi trường đã thay đổi.', en: '5 × 2 = 10 is fine arithmetic, but conditions changed.' } },
               { text: { vi: 'Vì 20 lá trong râm sẽ thoát 20 mL', en: 'Because 20 shaded leaves lose 20 mL' }, feedback: { vi: 'Ngược lại, bóng râm làm lượng nước thoát giảm xuống chứ không tăng.', en: 'Shade decreases transpiration rather than increasing it.' } },
-              { text: { vi: 'Không sai, cây không chịu ảnh hưởng nắng', en: 'No mistake, sunlight does not matter' }, feedback: { vi: 'Ánh sáng, gió và độ ẩm ảnh hưởng rất mạnh đến sự thoát hơi nước.', en: 'Light, wind, and humidity strongly affect transpiration.' } }
+              { text: { vi: 'Không sai, cây không chịu ảnh hưởng nắng', en: 'No mistake, sunlight does not affect loss' }, feedback: { vi: 'Ánh sáng, gió và độ ẩm ảnh hưởng rất mạnh đến sự thoát hơi nước.', en: 'Light, wind, and humidity strongly affect transpiration.' } }
             ],
             explain: { vi: 'Tỉ lệ theo số lá chỉ gần đúng khi cùng điều kiện ánh sáng, gió và độ ẩm.', en: 'Leaf-count proportionality only applies under identical light, wind, and humidity.' } },
 
@@ -282,8 +294,8 @@
           { id: 'b7lw-p5', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Vì sao khi trồng cây non mới bứng rễ, người làm vườn thường tỉa bớt lá và che nắng trong vài ngày đầu?', en: 'Why do gardeners often trim some leaves and shade newly transplanted saplings for a few days?' },
             options: [
-              { text: { vi: 'Giảm thoát hơi nước để cây khỏi héo', en: 'Cut water loss so saplings do not wilt' }, correct: true, feedback: { vi: 'Đúng! Rễ mới bứng hút nước còn yếu; giảm số lá và che nắng giúp hạn chế mất nước qua khí khổng.', en: 'Right! Damaged roots absorb weakly, so fewer leaves and shade prevent wilting.' } },
-              { text: { vi: 'Để cây ngừng hẳn việc hút nước bằng rễ', en: 'To stop the roots from absorbing water' }, feedback: { vi: 'Cây vẫn cần rễ hút nước; tỉa lá chỉ để giảm tốc độ mất nước quá nhanh.', en: 'Roots still need to absorb water; trimming prevents excessive water loss.' } },
+              { text: { vi: 'Giảm thoát hơi nước để cây non khỏi héo', en: 'Cut water loss so saplings do not wilt' }, correct: true, feedback: { vi: 'Đúng! Rễ mới bứng hút nước còn yếu; giảm số lá và che nắng giúp hạn chế mất nước qua khí khổng.', en: 'Right! Damaged roots absorb weakly, so fewer leaves and shade prevent wilting.' } },
+              { text: { vi: 'Để cây ngừng hẳn việc hút nước bằng bộ rễ', en: 'To stop the roots from absorbing water' }, feedback: { vi: 'Cây vẫn cần rễ hút nước; tỉa lá chỉ để giảm tốc độ mất nước quá nhanh.', en: 'Roots still need to absorb water; trimming prevents excessive water loss.' } },
               { text: { vi: 'Vì lá cây không có ích gì cho cây non', en: 'Because leaves are useless to saplings' }, feedback: { vi: 'Lá quang hợp tạo chất hữu cơ nên chỉ tỉa bớt vừa phải, không vặt sạch.', en: 'Leaves do photosynthesis, so gardeners only trim partly.' } },
               { text: { vi: 'Để túi ni lông bọc quanh thân dễ hơn', en: 'To make bagging the stem much easier' }, feedback: { vi: 'Mục đích sinh học là cân bằng giữa lượng nước rễ hút vào và lá thoát ra.', en: 'The biological reason is balancing water uptake and transpiration.' } }
             ],
@@ -302,7 +314,7 @@
         },
         questions: [
           { id: 'b7lw-a1', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Theo tỉ lệ ngoài nắng trên bảng (9 / 15 = 15 / 25), ước tính cành 35 lá nếu đặt NGOÀI NẮNG sẽ thoát bao nhiêu mL nước?', en: 'Using the sunny ratio above (9 / 15 = 15 / 25), estimate mL lost by 35 leaves if placed IN THE SUN.' },
+            prompt: { vi: 'Theo tỉ lệ của các cành ngoài nắng trên bảng, ước tính cành 35 lá nếu đặt NGOÀI NẮNG sẽ thoát bao nhiêu mL nước?', en: 'Using the ratio of the sunny branches in the table, estimate mL lost by 35 leaves if placed IN THE SUN.' },
             answer: 21, tolerance: 0, unit: { vi: 'mL', en: 'mL' },
             commonErrors: [
               { value: 7, feedback: { vi: '7 mL là khi đặt trong râm; ngoài nắng tính 9 / 15 = x / 35 ⇒ x = 21 mL.', en: '7 mL is in shade; in sun, x = (9 × 35) ÷ 15 = 21 mL.' } }
@@ -322,10 +334,10 @@
           { id: 'b7lw-a3', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Từ bảng thí nghiệm trên, hai cành nào có tỉ số nước/lá bằng nhau (0,6 mL/lá)?', en: 'From the table above, which two branches share the same water-per-leaf ratio (0.6 mL/leaf)?' },
             options: [
-              { text: { vi: 'Cành 1 và Cành 2 (cùng nắng)', en: 'Branch 1 and Branch 2 (both sunny)' }, correct: true, feedback: { vi: 'Chuẩn! 9/15 = 15/25 = 0,6 mL/lá vì cùng điều kiện nắng; Cành 3 trong râm chỉ 7/35 = 0,2 mL/lá.', en: 'Right! 9/15 = 15/25 = 0.6 mL/leaf in sun; shaded Branch 3 is only 0.2.' } },
-              { text: { vi: 'Cành 1 và Cành 3 (nắng và râm)', en: 'Branch 1 and Branch 3 (sun and shade)' }, feedback: { vi: '9/15 = 0,6 còn 7/35 = 0,2, không bằng nhau.', en: '9/15 = 0.6 whereas 7/35 = 0.2.' } },
+              { text: { vi: 'Cành 1 và Cành 2 (15 lá và 25 lá)', en: 'Branch 1 and Branch 2 (15 and 25 leaves)' }, correct: true, feedback: { vi: 'Chuẩn! 9/15 = 15/25 = 0,6 mL/lá vì cùng điều kiện nắng; Cành 3 trong râm chỉ 7/35 = 0,2 mL/lá.', en: 'Right! 9/15 = 15/25 = 0.6 mL/leaf in sun; shaded Branch 3 is only 0.2.' } },
+              { text: { vi: 'Cành 1 và Cành 3 (15 lá và 35 lá)', en: 'Branch 1 and Branch 3 (15 and 35 leaves)' }, feedback: { vi: '9/15 = 0,6 còn 7/35 = 0,2, không bằng nhau.', en: '9/15 = 0.6 whereas 7/35 = 0.2.' } },
               { text: { vi: 'Cành 2 và Cành 3 (25 lá và 35 lá)', en: 'Branch 2 and Branch 3 (25 and 35 leaves)' }, feedback: { vi: '15/25 = 0,6 còn 7/35 = 0,2, khác nhau rõ rệt.', en: '15/25 = 0.6 whereas 7/35 = 0.2.' } },
-              { text: { vi: 'Cả ba cành đều có cùng tỉ số 0,6', en: 'All three branches share the ratio 0.6' }, feedback: { vi: 'Cành 3 đặt trong râm nên tỉ số giảm xuống 0,2 mL/lá.', en: 'Branch 3 is in shade so its ratio drops to 0.2 mL/leaf.' } }
+              { text: { vi: 'Cả ba cành đều có cùng tỉ số 0,6 mL/lá', en: 'All three share the ratio 0.6 mL/leaf' }, feedback: { vi: 'Cành 3 đặt trong râm nên tỉ số giảm xuống 0,2 mL/lá.', en: 'Branch 3 is in shade so its ratio drops to 0.2 mL/leaf.' } }
             ],
             explain: { vi: 'Cành 1 (9/15 = 0,6) và Cành 2 (15/25 = 0,6) cùng đặt ngoài nắng nên lập thành tỉ lệ thức.', en: 'Branch 1 (9/15) and Branch 2 (15/25) both equal 0.6 mL/leaf.' } }
         ],
@@ -345,8 +357,8 @@
             back: { vi: 'a · d = b · c (tích ngoại tỉ bằng tích trung tỉ).', en: 'a · d = b · c (cross products are equal).' } },
           { id: 'b7lw-r4', front: { vi: 'Vì sao không thể luôn dùng tỉ lệ thức theo số lá khi so cành ngoài nắng với cành trong râm?', en: 'Why can\'t you use leaf-count proportions between a sunny branch and a shaded branch?' },
             back: { vi: 'Vì ánh sáng, gió và độ ẩm khác nhau làm thay đổi lượng nước thoát trên mỗi lá.', en: 'Different sunlight, wind, and humidity change the water lost per leaf.' } },
-          { id: 'b7lw-r5', front: { vi: 'Giải nhanh tỉ lệ thức 9 / 15 = x / 35.', en: 'Quickly solve the proportion 9 / 15 = x / 35.' },
-            back: { vi: 'x = (9 × 35) ÷ 15 = 21.', en: 'x = (9 × 35) ÷ 15 = 21.' } }
+          { id: 'b7lw-r5', front: { vi: 'Giải nhanh tỉ lệ thức 6 / 10 = x / 25.', en: 'Quickly solve the proportion 6 / 10 = x / 25.' },
+            back: { vi: 'x = (6 × 25) ÷ 10 = 15.', en: 'x = (6 × 25) ÷ 10 = 15.' } }
         ]
       }
     }

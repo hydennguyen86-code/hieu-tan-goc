@@ -135,20 +135,20 @@
       evalRow.appendChild(b);
     });
 
-    /* Check 2: solveFat E = 490, p = 25, c = 75 -> f = 10 */
+    /* Check 2: solveFat E = 365, p = 20, c = 60 -> f = 5 */
     var solveRow = ui.h('div.b7me-row');
     var solveMsg = ui.h('div');
-    [10, 15, 22].forEach(function (val) {
+    [5, 11, 45].forEach(function (val) {
       var b = ui.h('button.b7me-btn', {
         type: 'button', 'data-solve': String(val),
         onclick: function () {
-          var ok = check({ kind: 'solveFat', E: 490, p: 25, c: 75 }, val);
+          var ok = check({ kind: 'solveFat', E: 365, p: 20, c: 60 }, val);
           ui.clear(solveMsg);
           if (ok) {
             api.done('check-solve');
-            solveMsg.appendChild(ui.bi({ vi: 'Chuẩn! (490 − 400) ÷ 9 = 10 g chất béo.', en: 'Exact! (490 − 400) ÷ 9 = 10 g fat.' }, 'span', 'b7me-ok'));
+            solveMsg.appendChild(ui.bi({ vi: 'Chuẩn! (365 − 320) ÷ 9 = 5 g chất béo.', en: 'Exact! (365 − 320) ÷ 9 = 5 g fat.' }, 'span', 'b7me-ok'));
           } else {
-            solveMsg.appendChild(ui.bi({ vi: 'Tính 4(25) + 4(75) = 400 rồi lấy (490 − 400) ÷ 9.', en: 'Compute (490 − 400) ÷ 9.' }, 'span', 'b7me-no'));
+            solveMsg.appendChild(ui.bi({ vi: 'Tính 4(20) + 4(60) = 320 rồi lấy (365 − 320) ÷ 9.', en: 'Compute 4(20) + 4(60) = 320, then (365 − 320) ÷ 9.' }, 'span', 'b7me-no'));
           }
         }
       }, val + ' g');
@@ -163,7 +163,7 @@
     rootEl.appendChild(ui.bi({ vi: '2. Tính nhanh: p = 15 g, c = 50 g, f = 10 g → bao nhiêu kcal?', en: '2. Quick eval: p = 15 g, c = 50 g, f = 10 g → kcal?' }, 'div'));
     rootEl.appendChild(evalRow);
     rootEl.appendChild(evalMsg);
-    rootEl.appendChild(ui.bi({ vi: '3. Tìm ngược: E = 490 kcal, p = 25 g, c = 75 g → f bằng mấy gam?', en: '3. Solve backwards: E = 490 kcal, p = 25 g, c = 75 g → f (g)?' }, 'div'));
+    rootEl.appendChild(ui.bi({ vi: '3. Tìm ngược: E = 365 kcal, p = 20 g, c = 60 g → f bằng mấy gam?', en: '3. Solve backwards: E = 365 kcal, p = 20 g, c = 60 g → f (g)?' }, 'div'));
     rootEl.appendChild(solveRow);
     rootEl.appendChild(solveMsg);
     host.appendChild(rootEl);

@@ -71,14 +71,14 @@ test('b7-meal-energy: pure model energy, solveFat, compare and check', () => {
   assert.equal(m.energy(20, 90, 12), 548);
   assert.equal(m.energy(8, 60, 16), 416);
   assert.equal(m.solveFat(528, 25, 80), 12);
-  assert.equal(m.solveFat(490, 25, 75), 10);
+  assert.equal(m.solveFat(365, 20, 60), 5);
   const cmp = m.compare({ p: 25, c: 75, f: 10 }, { p: 15, c: 65, f: 25 });
   assert.equal(cmp.energyA, 490);
   assert.equal(cmp.energyB, 545);
   assert.equal(cmp.higher, 'b');
   assert.equal(m.check({ kind: 'eval', p: 15, c: 50, f: 10 }, 350), true);
   assert.equal(m.check({ kind: 'eval', p: 15, c: 50, f: 10 }, 300), false);
-  assert.equal(m.check({ kind: 'solveFat', E: 490, p: 25, c: 75 }, 10), true);
+  assert.equal(m.check({ kind: 'solveFat', E: 365, p: 20, c: 60 }, 5), true);
   assert.equal(m.check({ kind: 'compare', a: { p: 25, c: 75, f: 10 }, b: { p: 15, c: 65, f: 25 } }, 'b'), true);
 });
 
@@ -88,7 +88,7 @@ test('b7-meal-energy: independently recompute numeric answers and cross-subject 
   assert.equal(pq.find((q) => q.id === 'b7me-p2').answer, 4 * 20 + 4 * 90 + 9 * 12);
   assert.equal(pq.find((q) => q.id === 'b7me-p4').answer, (528 - 4 * 25 - 4 * 80) / 9);
   assert.equal(aq.find((q) => q.id === 'b7me-a1').answer, 4 * 8 + 4 * 60 + 9 * 16);
-  assert.equal(aq.find((q) => q.id === 'b7me-a2').answer, 9 * 16);
+  assert.equal(aq.find((q) => q.id === 'b7me-a2').answer, 416 - 9 * 4);
 
   const linked = lesson.steps.summary.links.map((l) => l.lesson);
   assert.ok(linked.includes('b7-water-nutrients'));
@@ -108,10 +108,55 @@ test('b7-meal-energy: widget runs in fake DOM and ticks all 4 explore tasks', ()
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-preset'] === 'lunch')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-preset'] === 'highfat')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-eval'] === '350')[0].click();
-  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-solve'] === '10')[0].click();
+  findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-solve'] === '5')[0].click();
 
   assert.equal(done['set-lunch'], true);
   assert.equal(done['boost-fat'], true);
   assert.equal(done['check-eval'], true);
   assert.equal(done['check-solve'], true);
+});
+
+test('b7-meal-energy: version is 2 and all SVGs satisfy Rule 91 (viewBox<=400, font-size>=18, text fits box)', () => {
+  assert.equal(lesson.version, 2);
+  function checkSvg(svg, label) {
+    const vb = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+    assert.ok(vb, label + ' has viewBox');
+    const W = +vb[1];
+    assert.ok(W <= 400, label + ' viewBox width ' + W + ' <= 400');
+    const rects = [...svg.matchAll(/<rect[^>]*x="([\d.]+)"[^>]*y="([\d.]+)"[^>]*width="([\d.]+)"[^>]*height="([\d.]+)"[^>]*>/g)]
+      .map((r) => ({ x: +r[1], y: +r[2], w: +r[3], h: +r[4] }))
+      .filter((r) => r.w >= 40 && r.h >= 24 && r.w < W - 4);
+    for (const m of svg.matchAll(/<text([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const attrs = m[1], inner = m[2];
+      const fsMatch = attrs.match(/font-size="([\d.]+)"/);
+      assert.ok(fsMatch && +fsMatch[1] >= 18, label + ' font-size >= 18: ' + m[0]);
+      const fs = +fsMatch[1];
+      const x = +(attrs.match(/x="([\d.]+)"/)?.[1] || 0);
+      const y = +(attrs.match(/y="([\d.]+)"/)?.[1] || 0);
+      const anc = attrs.match(/text-anchor="(\w+)"/)?.[1] || 'start';
+      const lines = inner.includes('<tspan')
+        ? [...inner.matchAll(/<tspan[^>]*>([^<]*)<\/tspan>/g)].map((t) => t[1])
+        : [inner];
+      for (const line of lines) {
+        const txt = line.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+        const est = txt.length * 0.55 * fs;
+        const left = anc === 'middle' ? x - est / 2 : anc === 'end' ? x - est : x;
+        const right = anc === 'middle' ? x + est / 2 : anc === 'end' ? x : x + est;
+        assert.ok(left >= 0 && right <= W, label + ' text within viewBox: "' + txt + '" [' + left.toFixed(1) + ',' + right.toFixed(1) + ']');
+        const box = rects.filter((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h + 10).sort((a, b) => a.w - b.w)[0];
+        if (box) {
+          assert.ok(est < box.w - 16, label + ' text fits box(' + box.w + '): "' + txt + '" est=' + est.toFixed(1));
+        }
+      }
+    }
+  }
+  const seen = new Set();
+  (function walk(o, w) {
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.svg === 'string' && !seen.has(o.svg)) { seen.add(o.svg); checkSvg(o.svg, w); }
+    Object.keys(o).forEach((k) => walk(o[k], w + '.' + k));
+  })(lesson.steps, 'steps');
+  assert.ok(seen.size >= 4, 'checked multiple SVGs');
+  // Negative self-test: overflowing label inside box must throw
+  assert.throws(() => checkSvg('<svg viewBox="0 0 400 100"><rect x="10" y="10" width="100" height="60"/><text x="60" y="45" text-anchor="middle" font-size="18">Text Qua Dai Tran Khung</text></svg>', 'neg-test'));
 });
