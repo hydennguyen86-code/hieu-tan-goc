@@ -1,12 +1,144 @@
 /* Lesson: m7-paper-stack — Độ dày chồng giấy: tỉ lệ thuận và bìa cố định
  * Liên môn: Toán 7 (Chương 6 Bài 22 Đại lượng tỉ lệ thuận — KNTT) × Đo lường (KHTN 6 Bài 5 Đo chiều dài, thước mm).
- * Chủ đề: Xưởng sách mini — đo chồng giấy cùng loại để ước lượng 1 tờ, so sánh tỉ lệ thuận thuần với thêm 2 bìa dày cố định,
+ * Chủ đề: Xưởng sách mini — đo chồng giấy cùng loại để ước lượng 1 tờ, so sánh chồng không bìa (tỉ lệ thuận) với thêm 2 bìa dày cố định,
  * giữ mẫu gốc, hiện thước đúng đơn vị mm, xét thiếu dữ kiện và sai số đo.
- * Luật 77: mọi SVG dùng viewBox 400, size 21 (>= 17.5 px trên điện thoại 390 px).
+ * Luật 91: mọi SVG dùng viewBox <= 400, cỡ chữ VI >= 21, EN >= 18, khoảng cách VI-EN >= 25; chồng giấy vẽ đúng tỉ lệ (data-h), chữ giống nhau ở hai tiếng thì không gắn lớp.
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL;
+
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var sz = opts.size || 21, gap = 25;
+    var common = ' x="' + x + '" text-anchor="' + (opts.anchor || 'middle') + '" font-weight="' + (opts.weight || '700') + '" fill="' + (opts.fill || '#0f172a') + '"';
+    // same text in both languages: no vi/en class, so css/app.css never hides it
+    if (vi === en) return '<g class="bi-svg bi-same"><text y="' + y + '" font-size="' + sz + '"' + common + '>' + vi + '</text></g>';
+    return '<g class="bi-svg"><text class="vi" y="' + y + '" font-size="' + sz + '"' + common + '>' + vi + '</text>' +
+      '<text class="en" y="' + (y + gap) + '" font-size="18"' + common + '>' + en + '</text></g>';
+  }
+
+  /* ---- drawing parts ---- */
+  function r2(v) { return Math.round(v * 100) / 100; }
+  function frame(h, fill, stroke, body) {
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="4" y="4" width="392" height="' + (h - 8) + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5"/>' + body.join('') + '</svg>';
+  }
+  /** Block of paper, bottom edge at y = base. Thin lines inside suggest sheets; data-h is the drawn height. */
+  function paper(x, base, w, h, role) {
+    var s = '<rect data-part="' + (role || 'paper') + '" data-h="' + r2(h) + '" x="' + x + '" y="' + r2(base - h) + '" width="' + w + '" height="' + r2(h) + '" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>';
+    for (var y = base - 5; y > base - h + 3; y -= 5) s += '<line data-sheet="1" x1="' + (x + 3) + '" y1="' + r2(y) + '" x2="' + (x + w - 3) + '" y2="' + r2(y) + '" stroke="#7dd3fc" stroke-width="1"/>';
+    return s;
+  }
+  function cover(x, bottom, w, h, role) {
+    return '<rect data-part="' + role + '" data-h="' + r2(h) + '" x="' + x + '" y="' + r2(bottom - h) + '" width="' + w + '" height="' + r2(h) + '" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>';
+  }
+  /** Book: cover (c) + paper (h) + cover (c). */
+  function book(x, base, w, h, c) {
+    return cover(x, base, w, c, 'cover-bot') + paper(x, base - c, w, h, 'book-paper') + cover(x, base - c - h, w, c, 'cover-top');
+  }
+  function floor(x1, x2, y) { return '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="#64748b" stroke-width="2"/>'; }
+  function dash(x1, x2, y, color) { return '<line data-dash="1" x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="' + color + '" stroke-width="2" stroke-dasharray="6 4"/>'; }
+  function arrowRight(x1, x2, y, color) {
+    return '<line x1="' + x1 + '" y1="' + y + '" x2="' + (x2 - 10) + '" y2="' + y + '" stroke="' + color + '" stroke-width="3"/>' +
+      '<polygon points="' + (x2 - 10) + ',' + (y - 7) + ' ' + x2 + ',' + y + ' ' + (x2 - 10) + ',' + (y + 7) + '" fill="' + color + '"/>';
+  }
+  /** Ruler with its scale edge at x, from 0 up to max mm. labels: the mm values that get a number. */
+  function ruler(x, base, pxPerMm, max, labels) {
+    var s = '<rect data-part="ruler" x="' + (x - 20) + '" y="' + (base - max * pxPerMm - 4) + '" width="20" height="' + (max * pxPerMm + 4) + '" fill="#fef9c3" stroke="#334155" stroke-width="1.5"/>';
+    for (var mm = 0; mm <= max; mm++) {
+      var big = mm % 5 === 0 || labels.indexOf(mm) >= 0, y = base - mm * pxPerMm;
+      s += '<line data-tick="' + mm + '" x1="' + (x - (big ? 16 : 9)) + '" y1="' + y + '" x2="' + x + '" y2="' + y + '" stroke="#334155" stroke-width="' + (big ? 2 : 1.2) + '"/>';
+    }
+    return s + labels.map(function (v) { return T(x - 26, base - v * pxPerMm + 7, String(v), String(v), { anchor: 'end', fill: '#334155' }); }).join('');
+  }
+  var BLUE = '#0c4a6e', BROWN = '#92400e', GREEN = '#14532d', RED = '#b91c1c';
+
+  function hookSvg() {
+    var base = 210, px = 6;   // 6 px = 1 mm; one sheet is 0.12 mm thick
+    return frame(302, '#f0f9ff', '#bae6fd', [
+      T(200, 32, 'Đo vật nào để tính 1 tờ?', 'Which one to measure?', { fill: BLUE }),
+      T(36, 72, 'mm', 'mm', { fill: '#334155' }),
+      ruler(70, base, px, 20, [0, 5, 10, 15, 20]), floor(70, 388, base),
+      '<rect data-part="one" data-h="' + r2(0.12 * px) + '" x="88" y="' + r2(base - 0.12 * px) + '" width="56" height="' + r2(0.12 * px) + '" fill="#0284c7"/>',
+      '<rect data-part="ten" data-h="' + r2(1.2 * px) + '" x="160" y="' + r2(base - 1.2 * px) + '" width="60" height="' + r2(1.2 * px) + '" fill="#bae6fd" stroke="#0284c7" stroke-width="1"/>',
+      paper(238, base, 60, 12 * px, 'hundred'),
+      book(316, base, 60, 12 * px, 2 * px),
+      '<circle cx="346" cy="162" r="16" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>', T(346, 169.5, '?', '?', { fill: BROWN }),
+      T(114, 238, '1 tờ', '1 sheet'), T(190, 238, '10 tờ', '10'), T(268, 238, '100 tờ', '100'), T(346, 238, 'Vở', 'Book', { fill: BROWN })
+    ]);
+  }
+
+  function whyCard1Svg() {
+    var base = 200, h = 34;
+    return frame(300, '#f8fafc', '#cbd5e1', [
+      T(200, 32, '1. Không bìa: tỉ lệ thuận', '1. No covers: proportional'),
+      paper(36, base, 88, h), paper(156, base, 88, 2 * h), paper(276, base, 88, 3 * h), floor(20, 380, base),
+      T(80, base - h - 8, 'H', 'H', { fill: BLUE }), T(200, base - 2 * h - 8, '2H', '2H', { fill: BLUE }), T(320, base - 3 * h - 5, '3H', '3H', { fill: BLUE }),
+      T(80, 226, 'n tờ', 'n sheets'), T(200, 226, '2n tờ', '2n sheets'), T(320, 226, '3n tờ', '3n sheets'),
+      T(200, 280, 'H = t × n', 'H = t × n', { fill: BLUE })
+    ]);
+  }
+
+  function whyCard2Svg() {
+    var base = 210, h = 40, c = 11, one = h + 2 * c;
+    return frame(306, '#f8fafc', '#cbd5e1', [
+      T(200, 32, '2. Có 2 bìa: không tỉ lệ thuận', '2. With 2 covers: not proportional'),
+      book(48, base, 104, h, c), book(212, base, 104, 2 * h, c), floor(20, 380, base),
+      T(100, base - one - 8, 'H', 'H', { fill: BROWN }),
+      dash(204, 324, base - 2 * one, RED), T(352, base - 2 * one + 7, '2H', '2H', { fill: RED }),
+      T(100, 236, 'n tờ + bìa', 'n + covers'), T(264, 236, '2n tờ + bìa', '2n + covers'),
+      T(200, 288, 'H = t × n + 2c', 'H = t × n + 2c', { fill: BROWN })
+    ]);
+  }
+
+  function whyCard3Svg() {
+    var base = 214;
+    return frame(284, '#f8fafc', '#cbd5e1', [
+      T(200, 32, '3. Sai số đọc chia đều cho n tờ', '3. n sheets share the reading error'),
+      paper(40, base, 110, 96), '<rect data-part="err-stack" x="34" y="106" width="122" height="24" fill="#fca5a5" fill-opacity="0.75" stroke="#b91c1c" stroke-width="1.5"/>',
+      arrowRight(168, 238, 166, GREEN), T(202, 150, '÷ n', '÷ n', { fill: GREEN }),
+      '<rect data-part="one-sheet" x="250" y="' + (base - 3) + '" width="110" height="3" fill="#0284c7"/>',
+      '<rect data-part="err-one" x="244" y="' + (base - 4) + '" width="122" height="2" fill="#fca5a5" stroke="#b91c1c" stroke-width="0.8"/>',
+      floor(24, 376, base),
+      T(95, 240, 'Cả chồng', 'Whole stack'), T(305, 240, 'Mỗi tờ', 'Each sheet')
+    ]);
+  }
+
+  function connectP2Svg() {
+    var base = 214, px = 7;   // 7 px = 1 mm: A = 7 mm, B = 12 mm = 2.5 + 7 + 2.5
+    return frame(286, '#f8fafc', '#cbd5e1', [
+      T(200, 32, 'Cùng một loại giấy', 'Same kind of paper'),
+      T(44, 92, 'mm', 'mm', { fill: '#334155' }),
+      ruler(78, base, px, 15, [0, 7, 12]), floor(78, 380, base),
+      paper(104, base, 110, 7 * px, 'A'), book(250, base, 110, 7 * px, 2.5 * px),
+      dash(78, 104, base - 7 * px, '#0284c7'), dash(78, 250, base - 12 * px, '#b45309'),
+      T(159, 240, 'A: 100 tờ', 'A: 100 sheets', { fill: BLUE }), T(305, 240, 'B: có bìa', 'B: + covers', { fill: BROWN })
+    ]);
+  }
+
+  function summarySvg() {
+    var base = 170;
+    return frame(284, '#f0f9ff', '#bae6fd', [
+      T(92, 32, 'Không bìa', 'No covers', { fill: BLUE }), T(288, 32, 'Có 2 bìa', 'With 2 covers', { fill: BROWN }),
+      '<line x1="180" y1="20" x2="180" y2="264" stroke="#94a3b8" stroke-width="1.5"/>',
+      paper(48, base, 88, 80), book(244, base, 88, 60, 10), floor(18, 166, base), floor(206, 370, base),
+      T(92, 202, 'H = t × n', 'H = t × n', { fill: BLUE }), T(288, 202, 'H = t × n + 2c', 'H = t × n + 2c', { fill: BROWN }),
+      T(92, 236, 'Tỉ lệ thuận', 'Proportional'), T(288, 236, 'Không tỉ lệ thuận', 'Not proportional')
+    ]);
+  }
+
+  function kpSvg(i) {
+    var art = [
+      paper(24, 122, 44, 36) + paper(80, 122, 44, 72) + floor(16, 132, 122),
+      book(36, 122, 76, 56, 11) + floor(16, 132, 122),
+      paper(24, 122, 54, 76) + '<rect x="19" y="38" width="64" height="16" fill="#fca5a5" fill-opacity="0.75" stroke="#b91c1c" stroke-width="1.5"/>' +
+        '<rect x="94" y="119" width="36" height="3" fill="#0284c7"/>' + floor(14, 136, 122)
+    ][i];
+    var t = [['Không bìa: tỉ lệ thuận', 'No covers: proportional'], ['Không tỉ lệ thuận', 'Not proportional'], ['Nhiều tờ, sai số nhỏ', 'More sheets, less error']][i];
+    var c = [['#e0f2fe', '#0284c7'], ['#fef3c7', '#d97706'], ['#dcfce7', '#15803d']][i];
+    return frame(148, c[0], c[1], [art, T(262, i === 2 ? 70 : 54, t[0], t[1])].concat(i === 0 ? T(262, 118, 'H = t × n', 'H = t × n', { fill: BLUE }) : i === 1 ? T(262, 118, 'H = t × n + 2c', 'H = t × n + 2c', { fill: BROWN }) : ''));
+  }
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
@@ -14,144 +146,9 @@
     return { text: { vi: vi, en: en }, correct: !!correct, feedback: feedback };
   }
 
-  function hookSvg() {
-    return [
-      '<svg viewBox="0 0 400 232" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="224" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>',
-      T(200, 28, 'Đo chồng 100 tờ giấy (không bìa)', 'Measuring 100 sheets (no cover)', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      '<line x1="88" y1="68" x2="88" y2="168" stroke="#334155" stroke-width="2.5"/>',
-      '<line x1="78" y1="168" x2="96" y2="168" stroke="#334155" stroke-width="2"/>',
-      '<line x1="78" y1="96" x2="96" y2="96" stroke="#0284c7" stroke-width="2.5"/>',
-      T(68, 174, '0', '0', { size: 21, anchor: 'end', fill: '#334155', weight: '600' }),
-      T(68, 102, '12', '12', { size: 21, anchor: 'end', fill: '#0369a1', weight: '700' }),
-      T(58, 66, 'mm', 'mm', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '700' }),
-      '<rect x="112" y="96" width="128" height="72" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>',
-      T(176, 138, '100 tờ', '100 sh', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      '<line x1="250" y1="132" x2="282" y2="132" stroke="#d97706" stroke-width="3"/>',
-      '<polygon points="282,125 294,132 282,139" fill="#d97706"/>',
-      '<rect x="300" y="96" width="84" height="72" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(342, 126, '1 tờ', '1 sh', { size: 21, anchor: 'middle', fill: '#92400e', weight: '700' }),
-      T(342, 156, '? mm', '? mm', { size: 21, anchor: 'middle', fill: '#b45309', weight: '700' }),
-      T(200, 206, 'Mỗi tờ giấy dày khoảng mấy mm?', 'About how thick is 1 sheet (mm)?', { size: 21, anchor: 'middle', fill: '#15803d', weight: '700' }),
-      '</svg>'
-    ].join('');
-  }
-
-  function whyCard1Svg() {
-    return [
-      '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="217" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 28, '1. Chồng giấy thuần: tỉ lệ thuận', '1. Pure stack: direct proportion', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      '<rect x="16" y="68" width="144" height="96" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
-      T(88, 106, 'H = t × n', 'H = t × n', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      T(88, 142, 'không bìa', 'no covers', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '600' }),
-      '<line x1="166" y1="116" x2="216" y2="116" stroke="#0284c7" stroke-width="3"/>',
-      '<polygon points="216,109 228,116 216,123" fill="#0284c7"/>',
-      T(192, 92, 'Nên', 'So', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '700' }),
-      '<rect x="234" y="68" width="150" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>',
-      T(309, 106, 'H / n = t', 'H / n = t', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-      T(309, 142, 'không đổi', 'constant', { size: 21, anchor: 'middle', fill: '#166534', weight: '600' }),
-      '</svg>'
-    ].join('');
-  }
-
-  function whyCard2Svg() {
-    return [
-      '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="217" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 28, '2. Thêm 2 bìa dày cố định (2c)', '2. Adding 2 fixed covers (2c)', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      '<rect x="16" y="68" width="144" height="96" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(88, 106, 'H = tn + 2c', 'H = tn + 2c', { size: 21, anchor: 'middle', fill: '#92400e', weight: '700' }),
-      T(88, 142, '2c cố định', '2c fixed', { size: 21, anchor: 'middle', fill: '#b45309', weight: '600' }),
-      '<line x1="166" y1="116" x2="216" y2="116" stroke="#d97706" stroke-width="3"/>',
-      '<polygon points="216,109 228,116 216,123" fill="#d97706"/>',
-      T(192, 92, 'Nên', 'So', { size: 21, anchor: 'middle', fill: '#92400e', weight: '700' }),
-      '<rect x="234" y="68" width="150" height="96" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>',
-      T(309, 106, 'Không TL thuận', 'Not prop.', { size: 21, anchor: 'middle', fill: '#991b1b', weight: '700' }),
-      T(309, 142, 'H/n thay đổi', 'H/n varies', { size: 21, anchor: 'middle', fill: '#b91c1c', weight: '600' }),
-      '</svg>'
-    ].join('');
-  }
-
-  function whyCard3Svg() {
-    return [
-      '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="217" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 28, '3. Đo nhiều tờ giảm sai số chia', '3. More sheets shrink unit error', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      '<rect x="16" y="68" width="144" height="96" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
-      T(88, 106, 'Đo n lớn', 'Large n', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      T(88, 142, 'trừ bìa 2c', 'minus 2c', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '600' }),
-      '<line x1="166" y1="116" x2="216" y2="116" stroke="#15803d" stroke-width="3"/>',
-      '<polygon points="216,109 228,116 216,123" fill="#15803d"/>',
-      T(192, 92, 'Giúp', 'Gives', { size: 21, anchor: 'middle', fill: '#15803d', weight: '700' }),
-      '<rect x="234" y="68" width="150" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>',
-      T(309, 106, 'Sai số ÷ n', 'Error ÷ n', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-      T(309, 142, 'ước lượng tốt', 'better est.', { size: 21, anchor: 'middle', fill: '#166534', weight: '600' }),
-      '</svg>'
-    ].join('');
-  }
-
-  function connectP2Svg() {
-    // Ruler 0..16 mm (y=176 is 0 mm, 6 px/mm -> 10 mm at y=116, 14 mm at y=92)
-    return [
-      '<svg viewBox="0 0 400 228" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="220" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 28, 'So Chồng A (không bìa) và Sách B', 'Stack A (no cover) vs Book B', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      '<line x1="70" y1="68" x2="70" y2="176" stroke="#334155" stroke-width="2.5"/>',
-      '<line x1="60" y1="176" x2="78" y2="176" stroke="#334155" stroke-width="2"/>',
-      '<line x1="60" y1="116" x2="78" y2="116" stroke="#0284c7" stroke-width="2"/>',
-      '<line x1="60" y1="92" x2="78" y2="92" stroke="#b45309" stroke-width="2"/>',
-      T(54, 182, '0', '0', { size: 21, anchor: 'end', fill: '#334155', weight: '600' }),
-      T(54, 122, '10', '10', { size: 21, anchor: 'end', fill: '#0369a1', weight: '700' }),
-      T(54, 98, '14', '14', { size: 21, anchor: 'end', fill: '#b45309', weight: '700' }),
-      T(44, 66, 'mm', 'mm', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '700' }),
-      '<rect x="104" y="116" width="104" height="60" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>',
-      T(156, 152, 'A: 100 tờ', 'A: 100 sh', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      '<rect x="242" y="164" width="114" height="12" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>',
-      '<rect x="242" y="104" width="114" height="60" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>',
-      '<rect x="242" y="92" width="114" height="12" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>',
-      T(299, 140, 'B: 100+2b', 'B: 100+2c', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      T(200, 208, 'Tìm độ dày 1 tờ và tổng 2 bìa', 'Find 1 sheet & total 2 covers', { size: 21, anchor: 'middle', fill: '#15803d', weight: '600' }),
-      '</svg>'
-    ].join('');
-  }
-
-  function summarySvg() {
-    return [
-      '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="217" rx="14" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>',
-      T(200, 28, 'Tỉ lệ thuận thuần vs thêm 2 bìa', 'Pure proportion vs 2 fixed covers', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      '<rect x="14" y="68" width="112" height="84" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>',
-      T(70, 100, 'Thuần', 'Pure', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      T(70, 134, 'H = tn', 'H = tn', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      '<line x1="130" y1="110" x2="156" y2="110" stroke="#0284c7" stroke-width="3"/>',
-      '<polygon points="156,103 166,110 156,117" fill="#0284c7"/>',
-      '<rect x="170" y="68" width="102" height="84" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(221, 100, 'Có bìa', 'Covers', { size: 21, anchor: 'middle', fill: '#92400e', weight: '700' }),
-      T(221, 134, 'tn + 2c', 'tn + 2c', { size: 21, anchor: 'middle', fill: '#b45309', weight: '600' }),
-      '<line x1="276" y1="110" x2="298" y2="110" stroke="#15803d" stroke-width="3"/>',
-      '<polygon points="298,103 308,110 298,117" fill="#15803d"/>',
-      '<rect x="312" y="68" width="76" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>',
-      T(350, 100, 'Tìm t', 'Find t', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-      T(350, 134, 'trừ 2c', 'sub 2c', { size: 21, anchor: 'middle', fill: '#166534', weight: '600' }),
-      T(200, 194, 'Đo n lớn giúp chia nhỏ sai số đọc', 'Large n divides reading error', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '600' }),
-      '</svg>'
-    ].join('');
-  }
-
-  function kpSvg(titleVi, titleEn, subVi, subEn, bg, stroke) {
-    return [
-      '<svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="6" y="6" width="388" height="118" rx="12" fill="' + bg + '" stroke="' + stroke + '" stroke-width="2"/>',
-      T(200, 44, titleVi, titleEn, { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      T(200, 92, subVi, subEn, { size: 21, anchor: 'middle', fill: '#334155', weight: '600' }),
-      '</svg>'
-    ].join('');
-  }
-
   KL.registerLesson({
     id: 'm7-paper-stack',
-    version: 1,
+    version: 2,
     minutes: 25,
     grade: 7,
     subject: 'math',
@@ -172,41 +169,41 @@
     steps: {
       hook: {
         scenario: q(
-          'Giả sử trong xưởng sách mini, một tờ giấy quá mỏng không đọc trực tiếp bằng thước milimét (ĐCNN 1 mm). Em xếp phẳng 100 tờ giấy cùng loại (không bìa) rồi đo cả chồng được đúng 12 mm.',
-          'Suppose in our mini-book workshop, one sheet is too thin to read directly on a 1-mm ruler. You stack 100 identical sheets (no covers) and measure 12 mm.'
+          'Một tờ giấy in quá mỏng, không đọc trực tiếp bằng thước milimét (ĐCNN 1 mm). Trên bàn xưởng sách có 1 tờ lẻ, chồng 10 tờ, chồng 100 tờ (không bìa) và quyển vở bọc bìa cứng chưa biết độ dày bìa.',
+          'One sheet of paper is too thin to read directly on a 1-mm ruler. On the workshop table sit 1 loose sheet, 10 sheets, 100 sheets (no covers), and a hardcover book with unknown cover thickness.'
         ),
         prompt: q(
-          'Ước lượng độ dày trung bình của 1 tờ giấy bằng bao nhiêu milimét?',
-          'What is the estimated average thickness of 1 sheet in millimeters?'
+          'Để ước lượng độ dày 1 tờ giấy (mm) chính xác nhất chỉ bằng một lần đo thước mm, em chọn đo vật nào?',
+          'To estimate 1-sheet thickness (mm) most accurately with a single 1-mm ruler reading, which item should you measure?'
         ),
         figure: {
           svg: hookSvg(),
-          alt: q('Chồng 100 tờ giấy không bìa đặt cạnh thước mm chỉ vạch 12 mm, hỏi độ dày 1 tờ.', 'Stack of 100 sheets (no cover) beside a mm ruler reading 12 mm, asking for 1 sheet thickness.')
+          alt: q('Bốn vật cạnh thước chia 1 mm: 1 tờ lẻ gần như không thấy bề dày, chồng 10 tờ hơn 1 mm, chồng 100 tờ cao 12 mm và quyển vở có 2 bìa, ghi dấu hỏi vì chưa biết bìa dày bao nhiêu.', 'Four items beside a 1-mm ruler: 1 loose sheet with almost no visible thickness, 10 sheets just over 1 mm, 100 sheets 12 mm high, and a book with 2 covers, marked ? because the cover thickness is unknown.')
         },
         options: [
-          opt('1,2 mm vì lấy 12 chia cho 10', '1.2 mm from dividing 12 by 10', false, q('Chồng có 100 tờ chứ không phải 10 tờ; 12 : 100 = 0,12 mm.', 'The stack has 100 sheets, not 10; 12 ÷ 100 = 0.12 mm.')),
-          opt('0,012 mm vì chia nhầm cho 1 000 tờ', '0.012 mm from dividing by 1,000', false, q('Chỉ chia cho 100 tờ: 12 : 100 = 0,12 mm.', 'Divide by 100 sheets, not 1,000: 12 ÷ 100 = 0.12 mm.')),
-          opt('0,12 mm vì lấy 12 mm chia đều cho 100 tờ', '0.12 mm from dividing 12 mm by 100 sheets', true, q('Đúng rồi! Vì chồng giấy cùng loại không bìa nên H = t × n ⇒ t = 12 : 100 = 0,12 mm/tờ.', 'Right! For a pure stack of identical sheets, H = t × n ⇒ t = 12 ÷ 100 = 0.12 mm/sheet.')),
-          opt('1 200 mm vì lấy 12 nhân với 100 tờ', '1,200 mm from multiplying 12 by 100 sheets', false, q('Phải chia chứ không nhân: 12 : 100 = 0,12 mm.', 'Divide, do not multiply: 12 ÷ 100 = 0.12 mm.'))
+          opt('Đo trực tiếp 1 tờ lẻ để khỏi phải chia cho số tờ', 'Measure 1 loose sheet directly to skip dividing', false, q('Một tờ (~0,1 mm) mỏng hơn nhiều so với ĐCNN 1 mm nên thước không đọc trực tiếp được.', 'One sheet (~0.1 mm) is far thinner than the 1-mm division, so the ruler cannot resolve it.')),
+          opt('Đo chồng 10 tờ không bìa rồi chia kết quả cho 10', 'Measure 10 loose sheets and divide the reading by 10', false, q('Chồng 10 tờ chỉ hơn 1 mm một chút, nên đọc lệch một chút là kết quả đã sai nhiều.', 'Ten sheets are only just over 1 mm, so a small misreading already spoils the result.')),
+          opt('Đo chồng 100 tờ không bìa rồi chia kết quả cho 100', 'Measure 100 loose sheets and divide the reading by 100', true, q('Đúng rồi! Chồng 100 tờ không bìa đọc rõ 12 mm (0,12 mm/tờ), không vướng bìa và chia nhỏ sai số đọc đi 100 lần.', 'Right! 100 sheets without covers read cleanly at 12 mm (0.12 mm/sheet), avoid unknown covers, and divide reading error by 100.')),
+          opt('Đo quyển vở 100 tờ có bìa cứng để khỏi phải đếm tờ', 'Measure the 100-sheet hardcover book to skip counting', false, q('Chưa biết độ dày 2 bìa cứng nên đo cả quyển sẽ làm số ước lượng mỗi tờ bị lớn hơn thực tế.', 'Without knowing the 2 covers’ thickness, measuring the whole book overestimates each sheet.')),
         ],
         answer: 2,
         reveal: q(
-          'Với chồng giấy thuần cùng loại (không bìa), độ dày tỉ lệ thuận với số tờ: t = 12 mm : 100 = 0,12 mm/tờ.',
-          'For a pure stack of identical sheets (no covers), thickness is directly proportional to sheets: t = 12 mm ÷ 100 = 0.12 mm/sheet.'
+          'Đo chồng lớn không bìa (100 tờ = 12 mm ⇒ 0,12 mm/tờ) vừa loại bỏ ảnh hưởng của bìa cứng vừa chia nhỏ sai số đọc thước 1 mm đi 100 lần.',
+          'Measuring a large stack without covers (100 sheets = 12 mm ⇒ 0.12 mm/sheet) avoids unknown covers and divides 1-mm ruler error by 100.'
         )
       },
 
       explore: {
         intro: q(
-          'Đi đủ 4 chặng: Dự đoán → Đo chồng 50, 100, 200 tờ cạnh mẫu gốc trên thước mm (có/không 2 bìa cứng) → Giải thích → Tự giải câu mới.',
-          'Complete all 4 stages: Predict → Measure 50, 100, 200 sheets beside the base on a mm ruler (with/without 2 covers) → Explain → Solve a new case.'
+          'Đi đủ 4 chặng: Dự đoán → Đo chồng 50, 100, 200 tờ cạnh mẫu gốc trên thước mm (có/không 2 bìa cứng) → Giải thích → So sánh hai loại giấy.',
+          'Complete all 4 stages: Predict → Measure 50, 100, 200 sheets beside the base on a mm ruler (with/without 2 covers) → Explain → Compare two paper types.'
         ),
         widget: 'm7-paper-stack/stack-gauge',
         tasks: [
           { id: 'predict', auto: true, text: q('Dự đoán độ dày khi tăng từ 50 lên 100 tờ VÀ thêm 2 bìa cứng tổng 4,0 mm so với mẫu gốc 5,0 mm.', 'Predict thickness when going from 50 to 100 sheets PLUS 2 fixed covers (4.0 mm) vs the 5.0 mm base.') },
           { id: 'try', auto: true, text: q('Thử đổi số tờ (50, 100, 200) và bật chế độ thêm 2 bìa cứng (4,0 mm) để so H và thương H/n.', 'Switch sheet counts (50, 100, 200) and turn on 2 fixed covers (4.0 mm) to compare H and H/n.') },
           { id: 'explain', auto: true, text: q('Giải thích vì sao độ dày cả quyển có 2 bìa cứng cố định không tỉ lệ thuận với số tờ n.', 'Explain why total thickness with 2 fixed covers is not directly proportional to n.') },
-          { id: 'solve', auto: true, text: q('Tự tính độ dày 1 tờ của quyển sổ 80 tờ + 2 bìa (3,0 mm) đo được 11,0 mm.', 'Compute 1-sheet thickness for an 80-sheet book + 2 covers (3.0 mm) measuring 11.0 mm.') }
+          { id: 'solve', auto: true, text: q('So sánh độ dày 1 tờ của hai quyển 100 tờ cùng bộ 2 bìa 4,0 mm (13,0 mm so với 15,0 mm).', 'Compare 1-sheet thickness of two 100-sheet books sharing 4.0 mm covers (13.0 mm vs 15.0 mm).') }
         ]
       },
 
@@ -218,18 +215,18 @@
             items: [
               {
                 svg: whyCard1Svg(),
-                alt: q('Chồng giấy thuần không bìa có H = t nhân n tỉ lệ thuận với n, thương H/n không đổi.', 'Pure stack without covers follows H = t times n, directly proportional with constant H/n.'),
-                text: q('Chồng giấy thuần không bìa: H = t × n tỉ lệ thuận với n, thương H/n không đổi.', 'Pure stack (no covers): H = t × n is directly proportional to n with constant H/n.')
+                alt: q('Ba chồng giấy không bìa n tờ, 2n tờ, 3n tờ cao lần lượt H, 2H, 3H.', 'Three stacks without covers, n, 2n and 3n sheets, are H, 2H and 3H high.'),
+                text: q('Chồng giấy không bìa: H = t × n tỉ lệ thuận với n, thương H/n không đổi.', 'Stack without covers: H = t × n is directly proportional to n; H/n stays constant.')
               },
               {
                 svg: whyCard2Svg(),
-                alt: q('Thêm hai bìa dày cố định 2c làm H = t nhân n cộng 2c không tỉ lệ thuận với n.', 'Adding 2 fixed covers 2c gives H = t times n plus 2c, not directly proportional to n.'),
+                alt: q('Hai quyển cùng bộ bìa: quyển n tờ cao H, quyển 2n tờ thấp hơn vạch 2H.', 'Two books with the same covers: the n-sheet book is H high, the 2n-sheet book stays below the 2H line.'),
                 text: q('Thêm 2 bìa cố định 2c: H = t × n + 2c không tỉ lệ thuận với n vì H/n đổi.', 'With 2 fixed covers 2c: H = t × n + 2c is not proportional to n because H/n varies.')
               },
               {
                 svg: whyCard3Svg(),
-                alt: q('Một tờ giấy mỏng hơn nhiều so với ĐCNN 1 mm của thước.', 'One sheet is far thinner than the ruler’s 1 mm division.'),
-                text: q('Một tờ giấy mỏng hơn nhiều so với ĐCNN 1 mm của thước kẻ.', 'One sheet is much thinner than the ruler’s 1 mm smallest division.')
+                alt: q('Dải đỏ sai số đọc trên cả chồng giấy rộng; chia cho n tờ, dải đỏ của mỗi tờ rất hẹp.', 'The red error band on the whole stack is wide; shared by n sheets, the band for each sheet is very thin.'),
+                text: q('Một tờ mỏng hơn vạch 1 mm. Đo chồng nhiều tờ thì sai số đọc chia đều cho các tờ.', 'One sheet is thinner than 1 mm. In a tall stack, all sheets share the reading error.')
               }
             ]
           },
@@ -237,8 +234,8 @@
             type: 'callout',
             kind: 'model',
             text: q(
-              'Nguồn & mô hình: Toán 7 KNTT Bài 22 (Đại lượng tỉ lệ thuận) và KHTN 6 KNTT Bài 5 (Đo chiều dài, ĐCNN thước mm — tra mục lục web). Mọi số đo mm trong bài là số giả sử.',
-              'Source & model note: Maths 7 KNTT Lesson 22 (Direct Proportion) and Science 6 Lesson 5 (Length measurement, mm ruler — web TOC). All mm values are assumed.'
+              'Toán 7 KNTT Bài 22, KHTN 6 Bài 5. Các số đo đều giả sử. Kết quả 1 tờ được làm tròn cho hợp với thước chia 1 mm.',
+              'Maths 7 KNTT L22, Science 6 L5. All measurements are assumed. One-sheet results are rounded to suit a 1-mm ruler.'
             )
           },
           {
@@ -248,13 +245,13 @@
               type: 'mcq',
               prompt: q(
                 'Chồng 200 tờ giấy cùng loại (không bìa) dày 18 mm. Nếu chỉ lấy 50 tờ giấy đó (không bìa), chồng dày bao nhiêu mm?',
-                'A pure stack of 200 identical sheets measures 18 mm. How thick is a pure stack of 50 of the same sheets?'
+                'A stack of 200 identical sheets without covers measures 18 mm. How thick is a stack of 50 of the same sheets?'
               ),
               options: [
-                opt('9 mm vì giảm số tờ đi một nửa', '9 mm from halving the stack', false, q('50 tờ bằng 1/4 của 200 tờ (không phải 1/2), nên độ dày là 18 : 4 = 4,5 mm.', '50 is 1/4 of 200 (not 1/2), so thickness is 18 ÷ 4 = 4.5 mm.')),
-                opt('4,5 mm (bằng 1/4 của 18 mm)', '4.5 mm (1/4 of 200 sheets)', true, q('Đúng! Vì tỉ lệ thuận nên 50 tờ dày 18 : 4 = 4,5 mm (mỗi tờ 0,09 mm).', 'Correct! By direct proportion, 50 sheets measure 18 ÷ 4 = 4.5 mm (0.09 mm/sheet).')),
-                opt('3,6 mm vì lấy 18 chia cho 5', '3.6 mm from dividing 18 by 5', false, q('200 : 50 = 4 lần nên phải chia 18 cho 4 được 4,5 mm.', '200 ÷ 50 = 4, so divide 18 by 4 to get 4.5 mm.')),
-                opt('6 mm vì trừ đi 12 mm giấy thừa', '6 mm by subtracting 12 mm', false, q('Độ dày tỉ lệ thuận theo thương số (18 : 4 = 4,5 mm), không trừ cố định.', 'Thickness scales proportionally (18 ÷ 4 = 4.5 mm), not by subtracting a fixed number.'))
+                opt('9,0 mm vì giảm số tờ đi một nửa chồng', '9.0 mm from halving the stack height', false, q('50 tờ có phải là một nửa của 200 tờ không?', 'Is 50 sheets really half of 200 sheets?')),
+                opt('4,5 mm vì 50 tờ bằng 1/4 của 200 tờ', '4.5 mm since 50 is 1/4 of 200 sheets', true, q('Đúng! Vì tỉ lệ thuận nên 50 tờ dày 18 : 4 = 4,5 mm (mỗi tờ 0,09 mm).', 'Right! By direct proportion, 50 sheets measure 18 ÷ 4 = 4.5 mm (0.09 mm/sheet).')),
+                opt('3,6 mm vì lấy độ dày 18 mm chia cho 5', '3.6 mm from dividing 18 mm by five', false, q('200 tờ gấp mấy lần 50 tờ? Độ dày cũng gấp từng ấy lần.', 'How many times 50 is 200? The thickness scales by the same number.')),
+                opt('6,0 mm vì trừ đi 12 mm giấy lấy bớt', '6.0 mm by subtracting 12 mm removed', false, q('Bớt tờ thì độ dày giảm theo số lần, không phải trừ một số tự chọn.', 'Fewer sheets shrink the thickness by a factor, not by a chosen amount.'))
               ],
               explain: q('Vì không có bìa nên độ dày tỉ lệ thuận với số tờ: 50 tờ bằng 1/4 của 200 tờ nên dày 18 : 4 = 4,5 mm.', 'Without covers, thickness is proportional to sheet count: 50 is 1/4 of 200, giving 18 ÷ 4 = 4.5 mm.')
             }
@@ -265,23 +262,23 @@
       summary: {
         figure: {
           svg: summarySvg(),
-          alt: q('Sơ đồ tổng hợp: chồng thuần H = tn tỉ lệ thuận; có 2 bìa H = tn + 2c cần trừ 2c để tìm t; đo n lớn chia nhỏ sai số.', 'Summary diagram: pure stack H = tn; with 2 covers H = tn + 2c (subtract 2c to find t); large n shrinks error.')
+          alt: q('Bên trái: chồng giấy không bìa, H = t × n, tỉ lệ thuận. Bên phải: quyển có 2 bìa, H = t × n + 2c, không tỉ lệ thuận.', 'Left: a stack without covers, H = t × n, proportional. Right: a book with 2 covers, H = t × n + 2c, not proportional.')
         },
         keyPoints: [
           {
-            svg: kpSvg('Không bìa: H = t × n', 'No covers: H = t × n', 'Tỉ lệ thuận, H/n không đổi', 'Proportional, constant H/n', '#e0f2fe', '#0284c7'),
-            alt: q('Không bìa thì H = t nhân n tỉ lệ thuận với số tờ n.', 'Without covers, H = t times n is directly proportional to n.'),
+            svg: kpSvg(0),
+            alt: q('Hai chồng giấy không bìa: gấp đôi số tờ thì cao gấp đôi.', 'Two stacks without covers: twice the sheets, twice the height.'),
             text: q('Không bìa: H = tn tỉ lệ thuận với n.', 'No covers: H = tn is proportional to n.')
           },
           {
-            svg: kpSvg('Có 2 bìa: H = t × n + 2c', 'With 2 covers: H = t × n + 2c', 'Không tỉ lệ thuận, trừ 2c trước', 'Not proportional; subtract 2c', '#fef3c7', '#d97706'),
-            alt: q('Có 2 bìa cố định thì H = t nhân n cộng 2c, không tỉ lệ thuận.', 'With 2 fixed covers, H = t times n plus 2c is not proportional.'),
+            svg: kpSvg(1),
+            alt: q('Quyển sách gồm giấy ở giữa và hai bìa cứng trên, dưới.', 'A book: paper in the middle, a hard cover above and below.'),
             text: q('Có 2 bìa: H = tn + 2c, không tỉ lệ thuận.', '2 fixed covers: H = tn + 2c, not proportional.')
           },
           {
-            svg: kpSvg('Đo n lớn & đủ dữ kiện', 'Large n & complete data', 'Sai số ÷ n; thiếu 2c chưa tìm t', 'Error ÷ n; missing 2c blocks t', '#dcfce7', '#15803d'),
-            alt: q('Trước khi tính, xem chồng giấy có bìa hay không.', 'Before calculating, check whether the stack has covers.'),
-            text: q('Tính trước: chồng có bìa hay không?', 'First check: covers or no covers?')
+            svg: kpSvg(2),
+            alt: q('Chồng giấy cao có dải sai số đọc ở mép trên, cạnh một tờ rất mỏng.', 'A tall stack with an error band at its top edge, next to one very thin sheet.'),
+            text: q('Đo càng nhiều tờ, sai số tính cho mỗi tờ càng nhỏ.', 'The more sheets you measure, the smaller the error per sheet.')
           }
         ],
         links: [
@@ -298,14 +295,14 @@
             type: 'numeric',
             skills: ['compute', 'concept'],
             prompt: q(
-              'Giả sử xưởng sách mini đo một chồng 300 tờ giấy cùng loại (không bìa) bằng thước mm được đúng 39 mm. Ước lượng độ dày trung bình của 1 tờ giấy bằng bao nhiêu mm?',
-              'Suppose the workshop measures a pure stack of 300 identical sheets (no covers) as 39 mm. What is the estimated average thickness of 1 sheet in mm?'
+              'Xưởng sách đo một chồng 300 tờ giấy cùng loại (không bìa) bằng thước ĐCNN 1 mm được 39 mm. Ước lượng độ dày trung bình 1 tờ (làm tròn tới 0,01 mm)?',
+              'The workshop measures 300 identical sheets (no covers) on a 1-mm ruler as 39 mm. Estimate 1-sheet thickness in mm (to the nearest 0.01 mm).'
             ),
             answer: 0.13,
             unit: q('mm', 'mm'),
             tolerance: 0.001,
-            wrongFeedback: q('Lấy độ dày cả chồng chia cho số tờ: 39 : 300 = 0,13 mm.', 'Divide total stack thickness by sheet count: 39 ÷ 300 = 0.13 mm.'),
-            explain: q('Vì chồng giấy thuần cùng loại nên độ dày 1 tờ là t = 39 : 300 = 0,13 mm.', 'For a pure stack of identical sheets, 1-sheet thickness is t = 39 ÷ 300 = 0.13 mm.')
+            wrongFeedback: q('Chồng này không có bìa. Mỗi tờ chiếm một phần bằng nhau của cả chồng.', 'This stack has no covers. Each sheet takes an equal share of it.'),
+            explain: q('Chồng không có bìa nên mỗi tờ dày 39 : 300 = 0,13 mm. Thước chia 1 mm nên chỉ làm tròn tới 0,01 mm.', 'The stack has no covers, so one sheet is 39 ÷ 300 = 0.13 mm. With a 1-mm ruler, rounding to 0.01 mm is enough.')
           },
           {
             id: 'm7pk-p2',
@@ -314,62 +311,57 @@
             skills: ['visual', 'concept'],
             figure: {
               svg: connectP2Svg(),
-              alt: q('Thước mm so Chồng A (100 tờ không bìa, 10 mm) với Sách B (100 tờ cùng loại + 2 bìa cứng, 14 mm).', 'mm ruler comparing Stack A (100 sheets no cover, 10 mm) with Book B (100 same sheets + 2 covers, 14 mm).')
+              alt: q('Thước mm đúng tỉ lệ: Chồng A có 100 tờ không bìa, cao 7 mm; Sách B có 100 tờ cùng loại và 2 bìa cứng, cao 12 mm.', 'To-scale mm ruler: Stack A has 100 sheets without covers, 7 mm high; Book B has 100 sheets of the same paper and 2 hard covers, 12 mm high.')
             },
-            prompt: q(
-              'Quan sát thước mm ở trên (Chồng A và Sách B dùng cùng loại giấy): độ dày 1 tờ giấy và tổng độ dày 2 bìa cứng của Sách B là bao nhiêu?',
-              'Look at the mm ruler above (Stack A and Book B use the same paper): what is 1-sheet thickness and total thickness of both covers in Book B?'
-            ),
+            prompt: q('Cùng một loại giấy: Chồng A có 100 tờ không bìa, dày 7 mm. Sách B có 100 tờ và 2 bìa cứng, dày 12 mm. Mỗi tờ và cả 2 bìa dày bao nhiêu?',
+              'Same paper: Stack A has 100 sheets, no covers, 7 mm thick. Book B has 100 sheets plus 2 hard covers, 12 mm thick. How thick are one sheet and both covers?'),
             options: [
-              opt('Mỗi tờ 0,14 mm; hai bìa cộng lại dày 10 mm', '0.14 mm per sheet; both covers total 10 mm', false, q('10 mm là phần giấy ruột 100 tờ (0,10 mm/tờ), còn hiệu 14 − 10 = 4 mm là tổng 2 bìa.', '10 mm is the 100 paper sheets (0.10 mm/sheet); 14 − 10 = 4 mm is both covers.')),
-              opt('Mỗi tờ 0,10 mm; hai bìa cộng lại dày 4 mm', '0.10 mm per sheet; both covers total 4 mm', true, q('Đúng! Từ Chồng A: 10 : 100 = 0,10 mm/tờ. Hiệu Sách B − Chồng A = 14 − 10 = 4 mm cho cả 2 bìa.', 'Correct! From Stack A: 10 ÷ 100 = 0.10 mm/sheet; Book B − Stack A = 14 − 10 = 4 mm for both covers.')),
-              opt('Mỗi tờ 0,10 mm; hai bìa cộng lại dày 14 mm', '0.10 mm per sheet; both covers total 14 mm', false, q('14 mm là cả quyển gồm 100 tờ giấy cộng 2 bìa; riêng 2 bìa dày 14 − 10 = 4 mm.', '14 mm is the whole book; both covers alone are 14 − 10 = 4 mm.')),
-              opt('Mỗi tờ 0,04 mm; hai bìa cộng lại dày 10 mm', '0.04 mm per sheet; both covers total 10 mm', false, q('Em đã đổi ngược phần giấy ruột (10 mm cho 100 tờ) với phần 2 bìa (4 mm).', 'That swapped the 100 paper sheets (10 mm) with the 2 covers (4 mm).'))
+              opt('Mỗi tờ 0,12 mm; tổng 2 bìa dày 7 mm', '0.12 mm per sheet; both covers 7 mm', false, q('Độ dày của Sách B gồm cả bìa. Chồng nào chỉ có giấy?', 'Book B’s thickness includes covers. Which stack is paper only?')),
+              opt('Mỗi tờ 0,07 mm; tổng 2 bìa dày 5 mm', '0.07 mm per sheet; both covers 5 mm', true, q('Đúng! Chồng A cho độ dày mỗi tờ, phần Sách B dày hơn là của 2 bìa.', 'Right! Stack A gives the sheet, and the extra in Book B is the covers.')),
+              opt('Mỗi tờ 0,07 mm; tổng 2 bìa dày 12 mm', '0.07 mm per sheet; both covers 12 mm', false, q('Con số cho bìa đang là của cả quyển, gồm cả giấy.', 'The cover value is the whole book, paper included.')),
+              opt('Mỗi tờ 0,05 mm; tổng 2 bìa dày 7 mm', '0.05 mm per sheet; both covers 7 mm', false, q('Hai phần bị đổi chỗ cho nhau: xem lại phần nào là giấy, phần nào là bìa.', 'The two parts are swapped: check which is paper and which is cover.'))
             ],
-            explain: q('Chồng A (100 tờ thuần = 10 mm) cho t = 0,10 mm/tờ; Sách B (14 mm) hơn Chồng A đúng 14 − 10 = 4 mm là tổng độ dày 2 bìa.', 'Stack A (100 pure sheets = 10 mm) gives t = 0.10 mm/sheet; Book B (14 mm) exceeds A by 4 mm for both covers.'),
-            variants: [
-              {
-                prompt: q(
-                  'Cũng với loại giấy và bộ 2 bìa cứng của Sách B ở trên (100 tờ + 2 bìa = 14 mm), nếu tăng ruột lên 200 tờ thì cả quyển dày bao nhiêu mm?',
-                  'Using the same paper and 2 covers as Book B above (100 sheets + 2 covers = 14 mm), if the book has 200 sheets, how thick is it?'
-                ),
-                options: [
-                  opt('24 mm (200 tờ dày 20 mm cộng 4 mm của 2 bìa)', '24 mm (200 sheets = 20 mm plus 4 mm covers)', true, q('Chính xác! Chỉ phần giấy ruột nhân đôi thành 20 mm, còn 2 bìa giữ 4 mm → 24 mm.', 'Exact! Only the paper doubles to 20 mm while covers stay 4 mm → 24 mm.')),
-                  opt('28 mm vì số tờ gấp đôi nên độ dày cả quyển gấp đôi', '28 mm because doubling sheets doubles total height', false, q('Nhân đôi 14 mm thành 28 mm là nhân nhầm cả 2 bìa lên thành 4 bìa! Đúng là 20 + 4 = 24 mm.', 'Doubling 14 mm to 28 mm wrongly doubles the covers too! Correct total is 20 + 4 = 24 mm.')),
-                  opt('20 mm vì chỉ tính riêng độ dày 200 tờ giấy', '20 mm counting only the 200 paper sheets', false, q('Đừng quên cộng thêm 4 mm của 2 bìa cứng: 20 + 4 = 24 mm.', 'Do not forget to add the 4 mm covers: 20 + 4 = 24 mm.')),
-                  opt('18 mm vì cộng thêm 4 mm vào độ dày 14 mm cũ', '18 mm by adding 4 mm to the old 14 mm', false, q('Thêm 100 tờ giấy là thêm 10 mm (không phải 4 mm), nên 14 + 10 = 24 mm.', 'Adding 100 sheets adds 10 mm (not 4 mm), so 14 + 10 = 24 mm.'))
-                ],
-                explain: q('Khi tăng từ 100 lên 200 tờ, phần giấy tăng gấp đôi từ 10 mm lên 20 mm, còn 2 bìa giữ nguyên 4 mm nên cả quyển dày 20 + 4 = 24 mm.', 'Doubling sheets from 100 to 200 doubles paper from 10 to 20 mm while covers stay 4 mm, giving 24 mm.')
-              }
-            ]
+            explain: q('Chồng A: 7 : 100 = 0,07 mm mỗi tờ. Sách B dày hơn 12 − 7 = 5 mm, đó là 2 bìa.',
+              'Stack A: 7 ÷ 100 = 0.07 mm per sheet. Book B is 12 − 7 = 5 mm thicker, which is the 2 covers.'),
+            variants: [{
+            prompt: q('Sách B có 100 tờ và 2 bìa cứng, dày 12 mm; riêng 100 tờ giấy dày 7 mm. Nếu ruột có 200 tờ cùng loại thì cả quyển dày bao nhiêu?',
+              'Book B has 100 sheets plus 2 hard covers, 12 mm thick; the 100 sheets alone are 7 mm. With 200 such sheets inside, how thick is the book?'),
+            options: [
+              opt('19 mm, vì giấy dày gấp đôi, bìa giữ nguyên', '19 mm, as paper doubles and covers stay', true, q('Đúng! Chỉ phần giấy thay đổi theo số tờ.', 'Right! Only the paper part changes with the sheet count.')),
+              opt('24 mm, vì số tờ gấp đôi thì sách dày gấp đôi', '24 mm, as twice the sheets doubles the book', false, q('Khi thêm giấy, sách có thêm bìa không?', 'When you add paper, does the book gain covers?')),
+              opt('14 mm, vì chỉ cần tính phần giấy bên trong', '14 mm, as only the paper inside counts', false, q('Đề hỏi cả quyển, không chỉ phần ruột.', 'The question asks for the whole book, not only the inside.')),
+              opt('17 mm, vì thêm giấy thì cộng thêm phần bìa', '17 mm, as adding paper adds the cover part', false, q('Phần thêm vào là 100 tờ giấy, không phải bìa.', 'What is added is 100 sheets of paper, not covers.'))
+            ],
+            explain: q('Giấy 200 × 0,07 = 14 mm, cộng 5 mm bìa được 19 mm.',
+              'Paper is 200 × 0.07 = 14 mm; plus 5 mm of covers makes 19 mm.')
+            }]
           },
           {
             id: 'm7pk-p3',
             kind: 'find-error',
             type: 'mcq',
             skills: ['reason', 'concept'],
-            prompt: q(
-              'Quyển vở gồm 100 tờ giấy cùng loại và 2 bìa cứng tổng dày 3 mm. Bạn Minh đo cả quyển được 15 mm rồi tính độ dày 1 tờ là 15 : 100 = 0,15 mm. Minh sai ở điểm nào?',
-              'A notebook has 100 identical sheets plus 2 covers totaling 3 mm. Minh measures the whole book as 15 mm and computes 15 ÷ 100 = 0.15 mm per sheet. Where is Minh wrong?'
-            ),
+            prompt: q('Quyển vở vẽ 100 tờ dày 21 mm. Minh đo một tấm bìa được 2 mm rồi tính (21 − 2) : 100 = 0,19 mm mỗi tờ. Minh sai ở đâu?',
+              'A 100-sheet drawing book is 21 mm thick. Minh measures one cover as 2 mm and computes (21 − 2) ÷ 100 = 0.19 mm per sheet. What is wrong?'),
             options: [
-              opt('Minh chia sai phép tính; 15 chia 100 phải ra 1,5 mm', 'Minh divided wrongly; 15 ÷ 100 equals 1.5 mm', false, q('15 : 100 = 0,15 là phép chia đúng; lỗi là Minh chưa trừ độ dày 2 bìa (3 mm) trước khi chia.', '15 ÷ 100 = 0.15 is arithmetically right; the error is not subtracting the 3 mm covers first.')),
-              opt('Chưa trừ 3 mm bìa trước khi chia (đúng 0,12 mm)', 'Forgot to subtract 3 mm covers first (0.12 mm)', true, q('Đúng! Phần giấy ruột chỉ dày 15 − 3 = 12 mm, nên mỗi tờ dày 12 : 100 = 0,12 mm.', 'Right! The paper body is 15 − 3 = 12 mm, giving 12 ÷ 100 = 0.12 mm per sheet.')),
-              opt('Minh phải cộng thêm 3 mm bìa thành 18 mm rồi mới chia 100', 'Minh should add 3 mm covers to get 18 mm before dividing', false, q('15 mm đã bao gồm cả 2 bìa nên phải trừ 3 mm chứ không cộng thêm.', '15 mm already includes both covers, so subtract 3 mm instead of adding.')),
-              opt('Minh cần chia cho 200 trang thay vì 100 tờ để ra 0,075 mm', 'Minh should divide by 200 pages instead of 100 sheets', false, q('Một tờ giấy gồm 2 trang; muốn tìm độ dày 1 tờ phải chia độ dày phần giấy (12 mm) cho 100 tờ.', 'One sheet has 2 pages; to find 1-sheet thickness, divide paper thickness (12 mm) by 100 sheets.'))
+              opt('Không được trừ bìa, phải lấy 21 chia cho 100', 'Covers must stay in: divide 21 by 100 instead', false, q('21 mm có cả phần không phải giấy ruột, nên không chia thẳng được.', '21 mm includes parts that are not paper, so do not divide it directly.')),
+              opt('Mới trừ một tấm bìa, trong khi sách có hai tấm', 'Only one cover was removed, but there are two', true, q('Đúng! Bìa trước và bìa sau đều nằm trong số đo 21 mm.', 'Right! Front and back covers are both inside the 21 mm.')),
+              opt('Phải cộng thêm 2 mm bìa vào 21 mm rồi chia', 'Add the 2 mm cover to 21 mm before dividing', false, q('Số đo 21 mm đã gồm bìa rồi. Cộng thêm thì phần giấy càng dày sai.', 'The 21 mm already includes covers. Adding more makes the paper too thick.')),
+              opt('Phải chia cho 200, vì mỗi tờ giấy có hai trang', 'Divide by 200, as each sheet has two pages', false, q('Đề hỏi độ dày mỗi tờ, không hỏi mỗi trang.', 'The question is about each sheet, not each page.'))
             ],
-            explain: q('Phải trừ tổng độ dày 2 bìa (3 mm) khỏi 15 mm để lấy độ dày 100 tờ giấy ruột (12 mm), rồi chia 100 được 0,12 mm/tờ.', 'Subtract total cover thickness (3 mm) from 15 mm to get 12 mm of paper, then divide by 100 for 0.12 mm/sheet.'),
+            explain: q('Bỏ cả hai bìa: 21 − 2 × 2 = 17 mm giấy, 17 : 100 = 0,17 mm mỗi tờ.',
+              'Remove both covers: 21 − 2 × 2 = 17 mm of paper, and 17 ÷ 100 = 0.17 mm per sheet.'),
             variants: [
               {
                 prompt: q(
-                  'Bạn Lan dùng thước thẳng có ĐCNN 1 mm đo trực tiếp 1 tờ giấy lẻ, thấy mép giấy chưa tới vạch 1 mm nên ghi: "Độ dày 1 tờ giấy bằng 0 mm." Lan sai ở điểm nào?',
-                  'Lan uses a 1-mm ruler directly on 1 loose sheet, sees it is well under 1 mm, and writes: "1 sheet is 0 mm thick." Where is Lan wrong?'
+                  'Lan dùng thước ĐCNN 1 mm đo trực tiếp 1 tờ giấy lẻ, thấy mép chưa tới vạch 1 mm nên ghi: "Độ dày 1 tờ bằng 0 mm." Lan sai ở đâu?',
+                  'Lan measures 1 loose sheet directly on a 1-mm ruler, sees it under 1 mm, and writes: "1 sheet is 0 mm thick." Where is Lan wrong?'
                 ),
                 options: [
-                  opt('Độ dày 1 tờ nhỏ hơn ĐCNN 1 mm; cần đo chồng nhiều tờ rồi chia', '1 sheet is thinner than the 1 mm division; measure a stack and divide', true, q('Chính xác! Thước ĐCNN 1 mm không đọc trực tiếp được vật dày khoảng 0,1 mm; phải đo chồng n tờ lớn rồi chia cho n.', 'Exact! A 1-mm ruler cannot directly resolve ~0.1 mm; stack many sheets, measure, and divide by n.')),
-                  opt('Lan đặt nhầm đầu vạch 0; chỉ cần dịch sang vạch 1 cm là đọc được', 'Lan misplaced the 0 mark; shifting to 1 cm lets her read 1 sheet', false, q('Dịch vạch đầu không làm ĐCNN của thước nhỏ hơn 1 mm; vẫn cần xếp chồng nhiều tờ.', 'Shifting the starting tick does not shrink the 1-mm division; you still need a stack.')),
-                  opt('Lan nên ghi 0,5 mm vì mép giấy ở giữa vạch 0 và 1', 'Lan should record 0.5 mm as the edge is midway between 0 and 1', false, q('Một tờ chỉ dày khoảng 0,1 mm; thước 1 mm không đọc được độ dày đó.', 'A sheet is about 0.1 mm; a 1-mm ruler cannot resolve it.')),
-                  opt('Lan cần ghi kết quả là 1 mm vì thước có vạch nhỏ nhất là 1 mm', 'Lan should record 1 mm since that is the smallest ruler tick', false, q('Ghi 1 mm cho 1 tờ giấy sẽ phóng đại độ dày thật lên gần 10 lần.', 'Recording 1 mm for 1 sheet overestimates its true thickness by nearly 10×.'))
+                  opt('1 tờ nhỏ hơn ĐCNN 1 mm; cần đo chồng nhiều tờ rồi chia', '1 sheet is under 1 mm; measure a large stack and divide', true, q('Chính xác! Thước ĐCNN 1 mm không đọc trực tiếp được vật dày khoảng 0,1 mm; phải đo chồng n tờ lớn rồi chia cho n.', 'Right! A 1-mm ruler cannot directly resolve ~0.1 mm; stack many sheets, measure, and divide by n.')),
+                  opt('Đặt nhầm vạch 0; chỉ cần dịch sang vạch 1 cm là đọc được', 'Misplaced zero; shifting to 1 cm lets you read 1 sheet', false, q('Dịch vạch đầu không làm ĐCNN của thước nhỏ hơn 1 mm; vẫn cần xếp chồng nhiều tờ.', 'Shifting the starting tick does not shrink the 1-mm division; you still need a stack.')),
+                  opt('Nên ghi 0,5 mm vì mép giấy nằm giữa vạch 0 và vạch 1 mm', 'Should write 0.5 mm as the edge lies between 0 and 1 mm', false, q('Một tờ chỉ dày khoảng 0,1 mm; thước 1 mm không đọc được độ dày đó.', 'A sheet is about 0.1 mm; a 1-mm ruler cannot resolve it.')),
+                  opt('Cần ghi kết quả 1 mm vì vạch nhỏ nhất trên thước là 1 mm', 'Should write 1 mm since that is the smallest ruler tick', false, q('Ghi 1 mm cho 1 tờ giấy sẽ phóng đại độ dày thật lên gần 10 lần.', 'Recording 1 mm for 1 sheet overestimates its true thickness by nearly 10×.'))
                 ],
                 explain: q('Vì độ dày 1 tờ nhỏ hơn nhiều so với ĐCNN 1 mm của thước thẳng, ta phải đo gián tiếp cả chồng nhiều tờ cùng loại rồi chia cho số tờ.', 'Because 1 sheet is far thinner than a 1-mm ruler division, measure a large stack of identical sheets and divide by n.')
               }
@@ -380,17 +372,16 @@
             kind: 'what-if',
             type: 'mcq',
             skills: ['reason', 'compute'],
-            prompt: q(
-              'Giả sử sai số đọc trên thước mm là ±0,5 mm khi đo một chồng giấy thuần (không bìa). Nếu em tăng số tờ đem đo từ 20 tờ lên 200 tờ, sai số ước lượng trên mỗi tờ thay đổi thế nào?',
-              'Suppose a mm ruler has a ±0.5 mm reading uncertainty on a pure stack (no covers). If you measure 200 sheets instead of 20 sheets, how does the per-sheet uncertainty change?'
-            ),
+            prompt: q('Thước chia 1 mm có sai số đọc ±0,5 mm. Muốn sai số tính cho mỗi tờ chỉ còn ±0,001 mm, cần xếp chồng khoảng bao nhiêu tờ?',
+              'A 1-mm ruler has a reading error of ±0.5 mm. To bring the error per sheet down to ±0.001 mm, about how many sheets should you stack?'),
             options: [
-              opt('Tăng gấp 10 lần vì số tờ đem đo tăng gấp 10 lần', 'Increases 10× because 10× more sheets are measured', false, q('Sai số đọc ±0,5 mm được chia đều cho số tờ n nên n càng lớn, sai số mỗi tờ càng nhỏ.', 'The ±0.5 mm reading error is divided by n, so a larger n shrinks per-sheet error.')),
-              opt('Giảm 10 lần (từ ±0,025 mm xuống ±0,0025 mm mỗi tờ)', 'Decreases 10× (from ±0.025 mm down to ±0.0025 mm/sheet)', true, q('Đúng! Sai số mỗi tờ là ±0,5 / n: với n = 20 là ±0,025 mm, với n = 200 chỉ còn ±0,0025 mm (giảm 10 lần).', 'Right! Per-sheet error is ±0.5 / n: ±0.025 mm at n = 20 drops 10× to ±0.0025 mm at n = 200.')),
-              opt('Giữ nguyên ±0,5 mm vì em vẫn dùng đúng cây thước đó', 'Stays at ±0.5 mm since the same ruler is used', false, q('±0,5 mm là sai số cho cả chồng; khi chia cho n tờ, sai số trên 1 tờ nhỏ đi n lần.', '±0.5 mm is the error on the whole stack; dividing by n shrinks the per-sheet error by n.')),
-              opt('Giảm 180 lần vì đo thêm 180 tờ', 'Shrinks 180× because 180 more sheets are measured', false, q('Sai số mỗi tờ là ±0,5 : n; n gấp 200 : 20 = 10 lần, không tính theo hiệu 180.', 'Per-sheet error is ±0.5/n; n grows 10×, not by the difference 180.'))
+              opt('Khoảng 50 tờ', 'About 50 sheets', false, q('Với chừng này tờ, sai số mỗi tờ vẫn còn lớn hơn mức cần.', 'With this many, the error per sheet is still above the target.')),
+              opt('Khoảng 500 tờ', 'About 500 sheets', true, q('Đúng! Đó cũng là số tờ của một ram giấy in.', 'Right! That is also one ream of printer paper.')),
+              opt('Khoảng 1 000 tờ', 'About 1,000 sheets', false, q('Nhiều hơn mức cần. Tính thử sai số của mỗi tờ khi xếp chừng này.', 'More than needed. Work out the error per sheet for this many.')),
+              opt('Khoảng 5 000 tờ', 'About 5,000 sheets', false, q('Thừa rất nhiều. Tính thử sai số của mỗi tờ khi xếp chừng này.', 'Far more than needed. Work out the error per sheet for this many.'))
             ],
-            explain: q('Khi chia độ dày đo được cho n tờ, sai số đọc ±0,5 mm cũng chia cho n: tăng n từ 20 lên 200 (gấp 10 lần) làm sai số mỗi tờ giảm 10 lần.', 'Dividing stack thickness by n also divides the ±0.5 mm reading error by n: increasing n from 20 to 200 cuts per-sheet error by 10×.')
+            explain: q('Sai số chia đều cho số tờ, nên số tờ là 0,5 : 0,001 = 500.',
+              'The error is shared by all sheets, so the number needed is 0.5 ÷ 0.001 = 500.')
           },
           {
             id: 'm7pk-p5',
@@ -398,14 +389,14 @@
             type: 'mcq',
             skills: ['concept', 'reason'],
             prompt: q(
-              'Bạn Dũng đo một quyển sách đóng bìa (100 tờ giấy cùng loại + 2 bìa cứng) dày đúng 16 mm, nhưng không biết độ dày 2 bìa và không có quyển thứ hai. Dũng có tính chắc chắn độ dày 1 tờ giấy được không?',
-              'Dung measures one bound book (100 identical sheets + 2 covers) as 16 mm, without knowing cover thickness or having a second book. Can Dung uniquely determine 1-sheet thickness?'
+              'Dũng đo một quyển sách 100 tờ có 2 bìa cứng, dày 16 mm. Dũng không biết bìa dày bao nhiêu. Có tính chắc chắn được độ dày mỗi tờ không?',
+              'Dung measures a 100-sheet book with 2 hard covers: 16 mm. The cover thickness is unknown. Can the thickness of one sheet be found for certain?'
             ),
             options: [
               opt('Có, chắc chắn mỗi tờ dày 0,16 mm bằng 16 : 100', 'Yes, each sheet is definitely 0.16 mm from 16 ÷ 100', false, q('16 mm gồm cả 2 bìa chưa biết độ dày nên không thể chia trực tiếp cho 100.', '16 mm includes both unknown covers, so dividing by 100 overestimates sheet thickness.')),
-              opt('Không: thiếu độ dày bìa (4 mm → 0,12; 6 mm → 0,10)', 'No: covers missing (4 mm → 0.12; 6 mm → 0.10 mm)', true, q('Chuẩn! Cùng tổng 16 mm cho 100 tờ nhưng nếu 2 bìa dày 4 mm thì t = 0,12 mm, còn 2 bìa dày 6 mm thì t = 0,10 mm.', 'Spot on! Both (4 mm covers, 0.12 mm/sheet) and (6 mm covers, 0.10 mm/sheet) give the exact same 16 mm total.')),
-              opt('Có, chỉ cần tự trừ đi 2 mm mặc định cho mọi loại bìa', 'Yes, just subtract a default 2 mm for any cover', false, q('Các loại bìa cứng có độ dày rất khác nhau; không được tự bịa số đo khi thiếu dữ kiện.', 'Book covers vary widely in thickness; never invent an unmeasured cover value.')),
-              opt('Không, vì không bao giờ tính được độ dày 1 tờ từ 100 tờ', 'No, because 1-sheet thickness can never come from 100 sheets', false, q('Nếu biết độ dày 2 bìa (hoặc đo thêm quyển thứ hai cùng loại), ta hoàn toàn tính được t.', 'If cover thickness is known (or a second matching book is measured), t can be found easily.'))
+              opt('Không: thiếu độ dày bìa (4 mm → 0,12; 6 mm → 0,10)', 'No: covers unknown (4 mm → 0.12; 6 mm → 0.10 mm)', true, q('Đúng! Cùng tổng 16 mm cho 100 tờ nhưng nếu 2 bìa dày 4 mm thì t = 0,12 mm, còn 2 bìa dày 6 mm thì t = 0,10 mm.', 'Right! Both (4 mm covers, 0.12 mm/sheet) and (6 mm covers, 0.10 mm/sheet) give the exact same 16 mm total.')),
+              opt('Có, chỉ cần tự trừ 2 mm mặc định cho mọi loại bìa', 'Yes, just subtract a default 2 mm for any covers', false, q('Các loại bìa cứng có độ dày rất khác nhau; không được tự bịa số đo khi thiếu dữ kiện.', 'Book covers vary widely in thickness; never invent an unmeasured cover value.')),
+              opt('Không, vì không bao giờ tính được 1 tờ từ 100 tờ', 'No, because 1-sheet thickness never comes from 100', false, q('Nếu biết độ dày 2 bìa (hoặc đo thêm quyển thứ hai cùng loại), ta hoàn toàn tính được t.', 'If cover thickness is known (or a second matching book is measured), t can be found easily.'))
             ],
             explain: q('Thiếu dữ kiện độ dày 2 bìa (2c): từ 100t + 2c = 16 có nhiều cặp nghiệm khác nhau (ví dụ 2c = 4 mm ⇒ t = 0,12 mm; 2c = 6 mm ⇒ t = 0,10 mm).', 'Missing cover thickness (2c): 100t + 2c = 16 has multiple solutions (e.g. 2c = 4 mm ⇒ t = 0.12 mm; 2c = 6 mm ⇒ t = 0.10 mm).')
           },
@@ -415,54 +406,52 @@
             type: 'numeric',
             skills: ['compute', 'concept'],
             prompt: q(
-              'Giả sử hai quyển vở dùng cùng một loại giấy và cùng một bộ 2 bìa cứng giống hệt nhau: quyển 60 tờ dày 9,8 mm, quyển 140 tờ dày 16,2 mm. Tính độ dày trung bình của 1 tờ giấy (mm)?',
-              'Suppose two notebooks use identical paper and the exact same pair of covers: a 60-sheet book is 9.8 mm thick and a 140-sheet book is 16.2 mm thick. Find the thickness of 1 sheet (mm).'
+              'Hai quyển vở cùng loại giấy, cùng bộ bìa: quyển 60 tờ dày 9,8 mm, quyển 140 tờ dày 16,2 mm. Mỗi tờ giấy dày bao nhiêu mi-li-mét?',
+              'Two notebooks share the same paper and covers: 60 sheets measure 9.8 mm, 140 sheets measure 16.2 mm. How thick is one sheet in millimetres?'
             ),
             answer: 0.08,
             unit: q('mm', 'mm'),
             tolerance: 0.001,
-            wrongFeedback: q('Lấy hiệu độ dày hai quyển để triệt tiêu 2 bìa: (16,2 − 9,8) : (140 − 60) = 6,4 : 80 = 0,08 mm.', 'Subtract the two books to cancel the identical covers: (16.2 − 9.8) ÷ (140 − 60) = 6.4 ÷ 80 = 0.08 mm.'),
+            wrongFeedback: q('Hai quyển giống nhau ở phần nào? Phần dày thêm là do đâu?', 'What do the two books share? What makes one thicker?'),
             explain: q('Hai quyển có cùng 2 bìa nên phần chênh lệch 16,2 − 9,8 = 6,4 mm đúng bằng độ dày của 140 − 60 = 80 tờ giấy ⇒ t = 6,4 : 80 = 0,08 mm/tờ (và 2 bìa dày 5,0 mm).', 'Subtracting cancels the identical covers: 16.2 − 9.8 = 6.4 mm equals 140 − 60 = 80 sheets ⇒ t = 6.4 ÷ 80 = 0.08 mm/sheet (covers = 5.0 mm).')
           }
         ]
       },
 
       apply: {
-        intro: q('Vận dụng mô hình chồng giấy thuần, bìa dày cố định và sai số thước mm vào xưởng đóng sách thực tế.', 'Apply pure stacks, fixed covers, and mm-ruler uncertainty to real bookbinding situations.'),
+        intro: q('Vận dụng tỉ lệ thuận, kiểm tra số đo bất hợp lý và làm tròn đúng ĐCNN 1 mm vào xưởng đóng sách.', 'Apply direct proportion, spot impossible readings, and round properly for a 1-mm ruler in bookbinding.'),
         questions: [
           {
             id: 'm7pk-a1',
             kind: 'real-world',
             type: 'mcq',
-            skills: ['apply', 'compute'],
-            prompt: q(
-              'Xưởng sách mini đo một tập 500 tờ giấy (không bìa) dày 55 mm. Nếu đóng một cuốn sách gồm 120 tờ giấy đó kèm 2 bìa cứng tổng dày 3,2 mm, thì 1 tờ dày mấy mm và cả cuốn sách dày mấy mm?',
-              'The workshop measures a pure ream of 500 sheets as 55 mm. For a bound book of 120 of those sheets plus 2 covers totaling 3.2 mm, what are 1-sheet thickness and total book thickness?'
-            ),
+            skills: ['apply', 'reason'],
+            prompt: q('Bốn quyển vở cùng loại giấy, cùng bộ bìa: 50 tờ dày 10 mm, 100 tờ dày 17 mm, 150 tờ dày 24 mm, 200 tờ dày 34 mm. Số đo nào đáng ngờ?',
+              'Four notebooks share the same paper and covers: 50 sheets 10 mm, 100 sheets 17 mm, 150 sheets 24 mm, 200 sheets 34 mm. Which reading looks wrong?'),
             options: [
-              opt('0,11 mm/tờ và cả cuốn dày 13,2 mm', '0.11 mm/sheet and 13.2 mm total', false, q('13,2 mm mới là phần 120 tờ giấy ruột; nhớ cộng thêm 3,2 mm của 2 bìa để ra 16,4 mm.', '13.2 mm is only the 120 sheets; add the 3.2 mm covers to get 16.4 mm.')),
-              opt('0,11 mm/tờ và cả cuốn dày 16,4 mm', '0.11 mm/sheet and 16.4 mm total', true, q('Đúng! 1 tờ dày 55 : 500 = 0,11 mm; 120 tờ dày 13,2 mm, cộng 3,2 mm bìa được 16,4 mm.', 'Right! 1 sheet is 55 ÷ 500 = 0.11 mm; 120 sheets = 13.2 mm plus 3.2 mm covers = 16.4 mm.')),
-              opt('0,09 mm/tờ và cả cuốn dày 14,0 mm', '0.09 mm/sheet and 14.0 mm total', false, q('55 : 500 = 0,11 mm/tờ (không phải 0,09 mm/tờ).', '55 ÷ 500 = 0.11 mm/sheet (not 0.09 mm/sheet).')),
-              opt('0,11 mm/tờ và cả cuốn dày 19,6 mm', '0.11 mm/sheet and 19.6 mm total', false, q('Em đã cộng 2 lần độ dày tổng 2 bìa (3,2 mm đã là tổng cả hai bìa rồi).', '3.2 mm is already the total of both covers, so add 3.2 mm once to get 16.4 mm.'))
+              opt('50 tờ dày 10 mm, vì phải bằng nửa của 17 mm', '50 sheets at 10 mm, as it must be half of 17', false, q('Vở có bìa. Bớt nửa số tờ thì bìa có mỏng đi một nửa không?', 'These have covers. Do covers halve when the sheets halve?')),
+              opt('200 tờ dày 34 mm, vì mỗi 50 tờ chỉ thêm 7 mm', '200 sheets at 34 mm, as 50 sheets add only 7', true, q('Đúng! Ba quyển đầu tăng đều 7 mm, quyển cuối lại nhảy 10 mm.', 'Right! The first three rise by 7 mm each, but the last jumps by 10 mm.')),
+              opt('150 tờ dày 24 mm, vì phải gấp ba lần 10 mm', '150 sheets at 24 mm, as it must be triple 10', false, q('Gấp ba chỉ đúng khi không có bìa. So mức tăng giữa các quyển.', 'Tripling only works without covers. Compare the steps between books.')),
+              opt('Không số nào sai, vì 34 mm gấp đôi 17 mm', 'None is wrong, as 34 mm is exactly twice 17', false, q('Có bìa thì gấp đôi số tờ có làm cả quyển dày gấp đôi không?', 'With covers, does doubling the sheets double the whole book?'))
             ],
-            explain: q('Độ dày 1 tờ là 55 : 500 = 0,11 mm. Cuốn sách 120 tờ + 2 bìa dày 120 × 0,11 + 3,2 = 13,2 + 3,2 = 16,4 mm.', '1 sheet = 55 ÷ 500 = 0.11 mm. Bound book = 120 × 0.11 + 3.2 = 13.2 + 3.2 = 16.4 mm.')
+            explain: q('Cùng bìa thì chỉ phần giấy tăng: cứ 50 tờ thêm 7 mm. Quyển 200 tờ phải dày khoảng 24 + 7 = 31 mm.',
+              'With the same covers only paper grows: 7 mm per 50 sheets. The 200-sheet book should be about 24 + 7 = 31 mm.')
           },
           {
             id: 'm7pk-a2',
             kind: 'real-world',
             type: 'mcq',
-            skills: ['apply', 'reason'],
-            prompt: q(
-              'Em đo chồng 100 tờ giấy (không bìa) bằng thước mm (ĐCNN 1 mm), thấy mép chồng nằm giữa vạch 11 mm và 12 mm (giả sử ghi 11,5 ± 0,5 mm). Kết luận nào hợp lý nhất về độ dày 1 tờ?',
-              'You measure 100 sheets (no covers) on a 1-mm ruler between 11 mm and 12 mm (recorded as 11.5 ± 0.5 mm). Which conclusion about 1-sheet thickness is most reasonable?'
-            ),
+            skills: ['apply', 'compute'],
+            prompt: q('Đo hai chồng giấy không bìa bằng thước chia 1 mm: 120 tờ loại A dày 18 mm, 250 tờ loại B dày 26 mm. Kết luận nào hợp lí nhất?',
+              'Two stacks without covers are measured with a 1-mm ruler: 120 sheets of A are 18 mm, 250 sheets of B are 26 mm. Which conclusion is most sensible?'),
             options: [
-              opt('Độ dày 1 tờ ước lượng khoảng 0,115 ± 0,005 mm (từ 0,110 đến 0,120 mm)', 'Estimated at about 0.115 ± 0.005 mm (between 0.110 and 0.120 mm)', true, q('Chính xác! Chia cả giá trị đo lẫn sai số cho 100 tờ ta được khoảng 0,110–0,120 mm (0,115 ± 0,005 mm).', 'Exact! Dividing both reading and uncertainty by 100 gives 0.110–0.120 mm (0.115 ± 0.005 mm).')),
-              opt('Khoảng 0,12 ± 0,01 mm vì làm tròn số đo lên 12 mm', 'About 0.12 ± 0.01 mm after rounding the reading up to 12 mm', false, q('Ghi 11,5 ± 0,5 mm rồi chia 100 được 0,115 ± 0,005 mm.', 'Record 11.5 ± 0.5 mm and divide by 100: 0.115 ± 0.005 mm.')),
-              opt('Độ dày 1 tờ nằm trong khoảng 0,115 ± 0,5 mm (lớn tới 0,615 mm)', 'Lies within 0.115 ± 0.5 mm (up to 0.615 mm per sheet)', false, q('Sai số ±0,5 mm là cho cả chồng 100 tờ; khi chia 100 thì sai số mỗi tờ giảm xuống ±0,005 mm.', '±0.5 mm applies to all 100 sheets; dividing by 100 reduces per-sheet error to ±0.005 mm.')),
-              opt('Không ước lượng được vì thước chỉ đọc được số nguyên milimét', 'Cannot be estimated because the ruler only marks whole millimeters', false, q('Chính nhờ đo 100 tờ rồi chia 100, ta ước lượng được tới phần nghìn mm (0,110–0,120 mm).', 'Measuring 100 sheets and dividing by 100 lets us estimate to thousandths of a mm (0.110–0.120 mm).'))
+              opt('Giấy A dày hơn: khoảng 0,15 so với 0,10 mm', 'A is thicker: about 0.15 against 0.10 mm', true, q('Đúng! So độ dày từng tờ, không so chiều cao cả chồng.', 'Right! Compare single sheets, not whole stacks.')),
+              opt('Giấy B dày hơn: 26 mm so với chỉ có 18 mm', 'B is thicker: 26 mm against only 18 mm', false, q('Hai chồng có số tờ khác nhau, nên chưa so thẳng được.', 'The stacks have different sheet counts, so do not compare them directly.')),
+              opt('Chưa so được, vì hai chồng khác số tờ nhau', 'No comparison, as the sheet counts differ', false, q('Khác số tờ vẫn so được, nếu so cùng một thứ. Đề đang hỏi về cái gì của mỗi loại giấy?', 'Different counts can still be compared if you compare like with like. What does the question ask about each paper?')),
+              opt('Giấy B dày đúng 0,104 mm, tới từng 0,001 mm', 'B is exactly 0.104 mm, right to 0.001 mm', false, q('Thước chia 1 mm có cho phép chắc chắn tới mức ấy không?', 'Can a 1-mm ruler make you that certain?'))
             ],
-            explain: q('Chia cả độ dày đo (11,5 mm) và sai số đọc (±0,5 mm) cho 100 tờ ta được ước lượng 0,115 ± 0,005 mm (từ 0,110 đến 0,120 mm).', 'Dividing both 11.5 mm and ±0.5 mm by 100 sheets yields 0.115 ± 0.005 mm (0.110 to 0.120 mm).')
+            explain: q('A: 18 : 120 = 0,15 mm. B: 26 : 250 = 0,104, viết khoảng 0,10 mm. Giấy A dày hơn dù chồng A thấp hơn.',
+              'A: 18 ÷ 120 = 0.15 mm. B: 26 ÷ 250 = 0.104, so about 0.10 mm. Paper A is thicker though its stack is shorter.')
           },
           {
             id: 'm7pk-a3',

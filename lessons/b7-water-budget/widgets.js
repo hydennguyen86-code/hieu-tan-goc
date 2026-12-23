@@ -14,6 +14,7 @@
       id: 'mild',
       label: { vi: 'Nắng nhẹ, ít gió (4 giờ)', en: 'Mild sun, light breeze (4 h)' },
       short: { vi: 'Nắng nhẹ · 4 giờ', en: 'Mild sun · 4 h' },
+      weather: { vi: 'nắng nhẹ', en: 'mild sun' },
       pot1Start: 1200, pot1Loss: 32, // Plant + covered soil -> leaf transpiration
       pot2Start: 1050, pot2Loss: 12, // Bare moist soil -> soil evaporation
       pot3Start: 1200, pot3Loss: 44  // Idealised sum (assumes soil under canopy evaporates like bare soil)
@@ -22,11 +23,76 @@
       id: 'windy',
       label: { vi: 'Nắng gắt, có gió (4 giờ)', en: 'Strong sun, breezy (4 h)' },
       short: { vi: 'Nắng gắt + gió · 4 giờ', en: 'Strong sun + wind · 4 h' },
+      weather: { vi: 'nắng gắt + gió', en: 'strong sun + wind' },
       pot1Start: 1200, pot1Loss: 54,
       pot2Start: 1050, pot2Loss: 22,
       pot3Start: 1200, pot3Loss: 76
     }
   };
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function T(x, y, vi, en, o) {
+    var opts = o || {}, fs = opts.size || 21, gap = opts.gap || 25;
+    var common = ' text-anchor="' + (opts.anchor || 'middle') + '" fill="' + (opts.fill || '#0f172a') + '" font-weight="' + (opts.weight || '700') + '"';
+    if (vi === en) return '<text x="' + x + '" y="' + y + '" font-size="' + fs + '"' + common + '>' + esc(vi) + '</text>';
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" font-size="' + fs + '"' + common + '>' + esc(vi) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" font-size="18"' + common + '>' + esc(en) + '</text></g>';
+  }
+
+  /* ---- drawing parts: every length is k times the full-size pot (84 wide, 50 high) ---- */
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function pts(list) { return list.map(function (p) { return r1(p[0]) + ',' + r1(p[1]); }).join(' '); }
+  function leaf(x, y, dx, dy, w) {
+    var len = Math.sqrt(dx * dx + dy * dy), nx = -dy / len * w, ny = dx / len * w, mx = x + dx / 2, my = y + dy / 2;
+    return '<path d="M' + r1(x) + ' ' + r1(y) + ' Q' + r1(mx + nx) + ' ' + r1(my + ny) + ' ' + r1(x + dx) + ' ' + r1(y + dy) +
+      ' Q' + r1(mx - nx) + ' ' + r1(my - ny) + ' ' + r1(x) + ' ' + r1(y) + ' Z" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>';
+  }
+  function plant(cx, soilY, k) {
+    var s = '<line x1="' + cx + '" y1="' + r1(soilY) + '" x2="' + cx + '" y2="' + r1(soilY - 62 * k) + '" stroke="#15803d" stroke-width="' + r1(5 * k) + '" stroke-linecap="round"/>';
+    [24, 42, 58].forEach(function (h) {
+      s += leaf(cx, soilY - h * k, -34 * k, -12 * k, 11 * k) + leaf(cx, soilY - h * k, 34 * k, -12 * k, 11 * k);
+    });
+    return s + leaf(cx, soilY - 62 * k, 0, -24 * k, 10 * k);
+  }
+  /** o: { k, plant, wrap, tag } — wrap = clear film over the soil, tied round the stem; no wrap = open wet soil. */
+  function pot(cx, top, o) {
+    var k = o.k || 1, s = '';
+    s += '<polygon data-role="pot" points="' + pts([[cx - 38 * k, top + 8 * k], [cx + 38 * k, top + 8 * k], [cx + 28 * k, top + 50 * k], [cx - 28 * k, top + 50 * k]]) + '" fill="#fdba74" stroke="#9a3412" stroke-width="1.5"/>';
+    s += '<rect x="' + r1(cx - 42 * k) + '" y="' + r1(top) + '" width="' + r1(84 * k) + '" height="' + r1(10 * k) + '" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>';
+    s += '<ellipse data-role="soil" cx="' + cx + '" cy="' + r1(top) + '" rx="' + r1(37 * k) + '" ry="' + r1(7 * k) + '" fill="#78350f"/>';
+    if (o.plant) s += plant(cx, top, k);
+    if (o.wrap) {
+      s += '<path data-role="film" d="M' + r1(cx - 44 * k) + ' ' + r1(top + 14 * k) + ' L' + r1(cx - 44 * k) + ' ' + r1(top - 3 * k) + ' Q' + r1(cx - 24 * k) + ' ' + r1(top - 15 * k) + ' ' + r1(cx - 4 * k) + ' ' + r1(top - 16 * k) +
+        ' L' + r1(cx + 4 * k) + ' ' + r1(top - 16 * k) + ' Q' + r1(cx + 24 * k) + ' ' + r1(top - 15 * k) + ' ' + r1(cx + 44 * k) + ' ' + r1(top - 3 * k) + ' L' + r1(cx + 44 * k) + ' ' + r1(top + 14 * k) + ' Z" fill="#dbeafe" fill-opacity="0.82" stroke="#2563eb" stroke-width="1.8"/>' +
+        '<line x1="' + r1(cx - 7 * k) + '" y1="' + r1(top - 15 * k) + '" x2="' + r1(cx + 7 * k) + '" y2="' + r1(top - 15 * k) + '" stroke="#dc2626" stroke-width="' + r1(4 * k) + '"/>';
+    }
+    if (o.tag) s += '<circle cx="' + cx + '" cy="' + r1(top + 29 * k) + '" r="16" fill="#ffffff" stroke="#9a3412" stroke-width="1.5"/>' + T(cx, r1(top + 29 * k + 7.5), o.tag, o.tag, { fill: '#7c2d12' });
+    return s;
+  }
+  function scale(cx, y, txt, k) {
+    k = k || 1;
+    var s = '<rect x="' + r1(cx - 50 * k) + '" y="' + r1(y) + '" width="' + r1(100 * k) + '" height="' + r1(6 * k) + '" fill="#64748b"/>' +
+      '<rect x="' + r1(cx - 54 * k) + '" y="' + r1(y + 6 * k) + '" width="' + r1(108 * k) + '" height="' + r1(46 * k) + '" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>' +
+      '<rect x="' + r1(cx - 46 * k) + '" y="' + r1(y + 12 * k) + '" width="' + r1(92 * k) + '" height="' + r1(34 * k) + '" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>';
+    return txt ? s + T(cx, y + 36, txt, txt) : s;
+  }
+  function sun(cx, cy, r) {
+    var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>';
+    for (var i = 0; i < 8; i++) {
+      var c = Math.cos(i * Math.PI / 4), d = Math.sin(i * Math.PI / 4);
+      s += '<line x1="' + r1(cx + c * (r + 3)) + '" y1="' + r1(cy + d * (r + 3)) + '" x2="' + r1(cx + c * (r + 9)) + '" y2="' + r1(cy + d * (r + 9)) + '" stroke="#ca8a04" stroke-width="2.5"/>';
+    }
+    return s;
+  }
+  function wind(x, y) {
+    return [0, 12, 24].map(function (d, i) {
+      return '<path d="M' + x + ' ' + (y + d) + ' Q' + (x + 11) + ' ' + (y + d - 8) + ' ' + (x + 22) + ' ' + (y + d) + ' Q' + (x + 32) + ' ' + (y + d + 7) + ' ' + (x + 40 - i * 4) + ' ' + (y + d) + '" fill="none" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/>';
+    }).join('');
+  }
 
   function evaluateBalance(state) {
     const c = CONDITIONS[state.condition] || CONDITIONS.mild;
@@ -35,7 +101,7 @@
     const p2 = { start: c.pot2Start, end: weighed ? c.pot2Start - c.pot2Loss : c.pot2Start, loss: weighed ? c.pot2Loss : 0 };
     const p3 = { start: c.pot3Start, end: weighed ? c.pot3Start - c.pot3Loss : c.pot3Start, loss: weighed ? c.pot3Loss : 0 };
     const leafSharePct = weighed ? Math.round((c.pot1Loss / c.pot3Loss) * 100) : 0;
-    return { condition: c.id, short: c.short, weighed, p1, p2, p3, leafSharePct };
+    return { condition: c.id, short: c.short, weather: c.weather, weighed, p1, p2, p3, leafSharePct };
   }
 
   function setBi(el, bi) {
@@ -57,42 +123,19 @@
   }
 
   function renderSvg(res) {
-    const statusVi = res.weighed ? `Sau 4 giờ (${res.short.vi})` : `Trước cân (${res.short.vi})`;
-    const statusEn = res.weighed ? `After 4 h (${res.short.en})` : `Before (${res.short.en})`;
+    const at = res.weighed ? { vi: 'Sau 4 giờ', en: 'After 4 h' } : { vi: 'Trước khi cân', en: 'Before' };
+    const mass = (p) => (res.weighed ? `−${p.loss} g` : `${p.start} g`);
+    const top = 152;
+    const column = (cx, tag, p, o, vi, en, fill) => pot(cx, top, Object.assign({ tag }, o)) + scale(cx, top + 50, mass(p)) + T(cx, 280, vi, en, { fill });
     return [
-      `<rect x="4" y="4" width="392" height="247" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>`,
-      KL.svg.t(200, 26, statusVi, statusEn, { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-
-      /* Pot 1: Plant + covered soil */
-      `<rect x="14" y="64" width="118" height="148" rx="10" fill="#ecfdf5" stroke="#15803d" stroke-width="2"/>`,
-      KL.svg.t(73, 88, 'Chậu 1', 'Pot 1', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-      KL.svg.t(73, 122, 'Cây · Che', 'Plant · Wrap', { size: 21, anchor: 'middle', fill: '#166534', weight: '600' }),
-      res.weighed ? `<line x1="73" y1="154" x2="73" y2="140" stroke="#0284c7" stroke-width="3"/><polygon points="67,142 73,132 79,142" fill="#0284c7"/>` : '',
-      KL.svg.t(73, 182, res.weighed ? `−${res.p1.loss} g` : `${res.p1.start} g`, res.weighed ? `−${res.p1.loss} g` : `${res.p1.start} g`, {
-        size: 21, anchor: 'middle', fill: '#0f172a', weight: '700'
-      }),
-
-      /* Pot 2: Soil only, uncovered */
-      `<rect x="141" y="64" width="118" height="148" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>`,
-      KL.svg.t(200, 88, 'Chậu 2', 'Pot 2', { size: 21, anchor: 'middle', fill: '#854d0e', weight: '700' }),
-      KL.svg.t(200, 122, 'Đất hở', 'Bare soil', { size: 21, anchor: 'middle', fill: '#a16207', weight: '600' }),
-      res.weighed ? `<line x1="200" y1="154" x2="200" y2="140" stroke="#ca8a04" stroke-width="3"/><polygon points="194,142 200,132 206,142" fill="#ca8a04"/>` : '',
-      KL.svg.t(200, 182, res.weighed ? `−${res.p2.loss} g` : `${res.p2.start} g`, res.weighed ? `−${res.p2.loss} g` : `${res.p2.start} g`, {
-        size: 21, anchor: 'middle', fill: '#0f172a', weight: '700'
-      }),
-
-      /* Pot 3: Plant + uncovered soil */
-      `<rect x="268" y="64" width="118" height="148" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>`,
-      KL.svg.t(327, 88, 'Chậu 3', 'Pot 3', { size: 21, anchor: 'middle', fill: '#4c1d95', weight: '700' }),
-      KL.svg.t(327, 122, 'Cây + Hở', 'Both open', { size: 21, anchor: 'middle', fill: '#6d28d9', weight: '600' }),
-      res.weighed ? `<line x1="327" y1="154" x2="327" y2="140" stroke="#7c3aed" stroke-width="3"/><polygon points="321,142 327,132 333,142" fill="#7c3aed"/>` : '',
-      KL.svg.t(327, 182, res.weighed ? `−${res.p3.loss} g` : `${res.p3.start} g`, res.weighed ? `−${res.p3.loss} g` : `${res.p3.start} g`, {
-        size: 21, anchor: 'middle', fill: '#0f172a', weight: '700'
-      }),
-
-      KL.svg.t(200, 232, 'Số liệu giả sử · Cân cả hệ', 'Hypothetical · Whole-pot scale', {
-        size: 21, anchor: 'middle', fill: '#475569', weight: '600'
-      })
+      '<rect x="4" y="4" width="392" height="366" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
+      T(200, 30, `${at.vi} (${res.weather.vi})`, `${at.en} (${res.weather.en})`),
+      sun(200, 96, res.condition === 'windy' ? 15 : 9),
+      res.condition === 'windy' ? wind(236, 82) : '',
+      column(72, '1', res.p1, { plant: true, wrap: true }, 'Đất bọc', 'Sealed soil', '#166534'),
+      column(200, '2', res.p2, {}, 'Đất hở', 'Open soil', '#854d0e'),
+      column(328, '3', res.p3, { plant: true }, 'Đất hở', 'Open soil', '#6d28d9'),
+      T(200, 335, 'Số liệu giả sử · Cân cả hệ', 'Assumed data · Whole-pot scale', { fill: '#475569' })
     ].join('');
   }
 
@@ -128,7 +171,7 @@
     }));
 
     const svg = doc.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 400 255');
+    svg.setAttribute('viewBox', '0 0 400 374');
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'Control pots mass balance simulator');
     s2.appendChild(svg);
@@ -146,11 +189,11 @@
     const expRow = mk(doc, 'div', 'kl-btn-row');
     const expMsg = mk(doc, 'p', 'kl-msg');
 
-    /* Stage 4: Solve a new problem (hidden until Stage 3 complete) */
+    /* Stage 4: Choose a fair control setup (avoids duplicating b7wb-p2 subtraction) */
     const s4 = mk(doc, 'div', 'kl-stage kl-stage-solve');
     s4.appendChild(mk(doc, 'p', 'kl-stage-title', {
-      vi: 'Bước 4 · Tự giải câu mới (số liệu giả sử): Sau 5 giờ cùng điều kiện, chậu có cây + đất hở giảm 60 g; chậu đối chứng đất ẩm để hở giảm 18 g. Giả định đơn giản mặt đất dưới tán bay hơi gần bằng chậu đất hở, ước tính nước thoát qua cây là bao nhiêu gam?',
-      en: 'Step 4 · Solve new (hypothetical): After 5 h under the same conditions, a pot with plant + bare soil loses 60 g; a bare-soil control pot loses 18 g. Assuming soil under the canopy evaporates similarly to bare soil, estimate leaf transpiration.'
+      vi: 'Bước 4 · Chọn cách bố trí đối chứng: Muốn tách riêng phần nước thoát qua lá của cây húng quế trong 4 giờ, cần ghép cặp chậu nào đặt cạnh nhau?',
+      en: 'Step 4 · Pick the fair control pair: To isolate leaf transpiration of a basil plant over 4 hours, which pair of pots should sit side by side?'
     }));
     const solveRow = mk(doc, 'div', 'kl-btn-row');
     const solveMsg = mk(doc, 'p', 'kl-msg');
@@ -193,8 +236,8 @@
           syncStages();
         }
         setBi(statusMsg, {
-          vi: `Số liệu giả sử (${res.short.vi}): Chậu 1 −${res.p1.loss} g, Chậu 2 −${res.p2.loss} g, Chậu 3 −${res.p3.loss} g (cộng thẳng giả định đất dưới tán bay hơi như đất hở; thực tế tán lá che nắng gió nên bay hơi đất dưới tán có thể khác). ${comparePredictionVi(res)}`,
-          en: `Hypothetical (${res.short.en}): Pot 1 −${res.p1.loss} g, Pot 2 −${res.p2.loss} g, Pot 3 −${res.p3.loss} g (adding them assumes soil under the canopy evaporates like bare soil; in reality canopy shade/shelter can alter soil evaporation). ${comparePredictionEn(res)}`
+          vi: `Số liệu giả sử (${res.short.vi}): Chậu 1 −${res.p1.loss} g, Chậu 2 −${res.p2.loss} g, Chậu 3 −${res.p3.loss} g (giả định đất dưới tán bay hơi như đất hở; thực tế tán lá che nắng gió nên bay hơi đất có thể khác). ${comparePredictionVi(res)}`,
+          en: `Hypothetical (${res.short.en}): Pot 1 −${res.p1.loss} g, Pot 2 −${res.p2.loss} g, Pot 3 −${res.p3.loss} g (assuming soil under the canopy evaporates like bare soil; in reality canopy shade/shelter can alter soil evaporation). ${comparePredictionEn(res)}`
         });
       } else {
         setBi(statusMsg, {
@@ -268,8 +311,8 @@
           done('explain');
           syncStages();
           setBi(expMsg, {
-            vi: 'Chuẩn xác! Chậu 3 mất nước theo hai đường: thoát hơi qua lá (như Chậu 1) và bay hơi ở mặt đất hở (như Chậu 2). Bước 4 đã mở!',
-            en: 'Spot on! Pot 3 loses water two ways: leaf transpiration (like Pot 1) and bare-soil evaporation (like Pot 2). Step 4 is open!'
+            vi: 'Đúng! Chậu 3 mất nước theo hai đường: thoát hơi qua lá (như Chậu 1) và bay hơi ở mặt đất hở (như Chậu 2). Bước 4 đã mở!',
+            en: 'Right! Pot 3 loses water two ways: leaf transpiration (like Pot 1) and bare-soil evaporation (like Pot 2). Step 4 is open!'
           });
         } else {
           setBi(expMsg, {
@@ -283,22 +326,28 @@
     s3.appendChild(expRow);
     s3.appendChild(expMsg);
 
-    [18, 42, 60, 78].forEach((val) => {
-      const b = mk(doc, 'button', 'kl-btn', { vi: `${val} g`, en: `${val} g` });
+    const solveOpts = [
+      { ok: false, vi: 'Hai chậu húng quế: một đặt nắng, một đặt râm', en: 'Two basil pots: one in sun, one in shade' },
+      { ok: true, vi: 'Chậu húng quế bọc đất + chậu đất ẩm hở cùng nơi', en: 'Wrapped-soil basil pot + bare moist soil pot' },
+      { ok: false, vi: 'Chậu húng quế đất hở + chậu rỗng không đất', en: 'Open-soil basil pot + empty pot without soil' },
+      { ok: false, vi: 'Chậu bọc kín cả lá lẫn đất + chậu đất khô', en: 'Pot wrapping both leaves and soil + dry soil' }
+    ];
+    solveOpts.forEach((opt) => {
+      const b = mk(doc, 'button', 'kl-btn', { vi: opt.vi, en: opt.en });
       b.setAttribute('type', 'button');
       b.addEventListener('click', () => {
         if (!state.explained) return;
-        if (val === 42) {
+        if (opt.ok) {
           state.solved = true;
           done('solve');
           setBi(solveMsg, {
-            vi: 'Chính xác! Lấy 60 g − 18 g = 42 g ước tính thoát qua cây (theo giả định đơn giản đất dưới tán bay hơi như đất hở; thực tế tán lá che nên bay hơi đất có thể nhỏ hơn).',
-            en: 'Exact! 60 g − 18 g = 42 g estimated plant loss (under the simplifying assumption that soil under the canopy evaporates like bare soil; in reality canopy shade can lower soil evaporation).'
+            vi: 'Chính xác! Chậu bọc đất đo riêng thoát hơi qua lá, còn chậu đất ẩm hở đặt cạnh nhau đo phần bay hơi từ đất trong cùng điều kiện.',
+            en: 'Right! The wrapped-soil pot isolates leaf transpiration, while the bare moist soil pot beside it measures soil evaporation under matching weather.'
           });
         } else {
           setBi(solveMsg, {
-            vi: 'Thử lại nhé: lấy tổng độ giảm của chậu có cây + đất hở trừ đi độ giảm của chậu đối chứng đất hở.',
-            en: 'Try again: subtract the bare-soil control loss from the total loss of the plant + bare-soil pot.'
+            vi: 'Chưa hợp lí: cần giữ cùng nắng gió và tách được phần thoát hơi qua lá khỏi bay hơi từ mặt đất ẩm.',
+            en: 'Not quite: keep weather identical and separate leaf transpiration from moist-soil evaporation.'
           });
         }
       });

@@ -2,11 +2,193 @@
  * Liên môn: KHTN 7 (Trao đổi nước ở thực vật — KNTT Bài 30/32) × Toán 7 (Hiệu số, tỉ số phần trăm).
  * Chủ đề: Hành trình một giọt nước — cân cả hệ hai chậu đối chứng giả định; tách thoát hơi lá với bay hơi đất; không đồng nhất nước hút với nước thoát; giới hạn suy luận.
  * Nguồn: Britannica Transpiration (cập nhật 22/11/2026), CID Bio-Science (07/10/2021), SGK KHTN 7 KNTT Bài 30 & 32.
- * Luật 77: mọi SVG dùng viewBox 400, size 21 (17,85 px >= 17,5 px trên điện thoại 390 px).
+ * Luật 91: mọi SVG dùng viewBox rộng 400, chữ VI 21, EN 18, cách nhau >= 25 px. Hình vẽ chậu, cây, cân thật; phần tử chung ở đầu tệp.
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL;
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function T(x, y, vi, en, o) {
+    var opts = o || {}, fs = opts.size || 21, gap = opts.gap || 25;
+    var common = ' text-anchor="' + (opts.anchor || 'middle') + '" fill="' + (opts.fill || '#0f172a') + '" font-weight="' + (opts.weight || '700') + '"';
+    if (vi === en) return '<text x="' + x + '" y="' + y + '" font-size="' + fs + '"' + common + '>' + esc(vi) + '</text>';
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" font-size="' + fs + '"' + common + '>' + esc(vi) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" font-size="18"' + common + '>' + esc(en) + '</text></g>';
+  }
+
+  /* ---- drawing parts: every length is k times the full-size pot (84 wide, 50 high) ---- */
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function pts(list) { return list.map(function (p) { return r1(p[0]) + ',' + r1(p[1]); }).join(' '); }
+  function frame(h, fill, stroke, body) {
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="4" y="4" width="392" height="' + (h - 8) + '" rx="14" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5"/>' + body.join('') + '</svg>';
+  }
+  function leaf(x, y, dx, dy, w) {
+    var len = Math.sqrt(dx * dx + dy * dy), nx = -dy / len * w, ny = dx / len * w, mx = x + dx / 2, my = y + dy / 2;
+    return '<path d="M' + r1(x) + ' ' + r1(y) + ' Q' + r1(mx + nx) + ' ' + r1(my + ny) + ' ' + r1(x + dx) + ' ' + r1(y + dy) +
+      ' Q' + r1(mx - nx) + ' ' + r1(my - ny) + ' ' + r1(x) + ' ' + r1(y) + ' Z" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>';
+  }
+  function plant(cx, soilY, k) {
+    var s = '<line x1="' + cx + '" y1="' + r1(soilY) + '" x2="' + cx + '" y2="' + r1(soilY - 62 * k) + '" stroke="#15803d" stroke-width="' + r1(5 * k) + '" stroke-linecap="round"/>';
+    [24, 42, 58].forEach(function (h) {
+      s += leaf(cx, soilY - h * k, -34 * k, -12 * k, 11 * k) + leaf(cx, soilY - h * k, 34 * k, -12 * k, 11 * k);
+    });
+    return s + leaf(cx, soilY - 62 * k, 0, -24 * k, 10 * k);
+  }
+  function cactus(cx, soilY, k) {
+    var g = ' fill="none" stroke="#15803d" stroke-linecap="round" stroke-width="';
+    return '<path d="M' + cx + ' ' + r1(soilY) + ' L' + cx + ' ' + r1(soilY - 60 * k) + '"' + g + r1(20 * k) + '"/>' +
+      '<path d="M' + cx + ' ' + r1(soilY - 22 * k) + ' L' + r1(cx + 24 * k) + ' ' + r1(soilY - 22 * k) + ' L' + r1(cx + 24 * k) + ' ' + r1(soilY - 42 * k) + '"' + g + r1(10 * k) + '"/>';
+  }
+  /** o: { k, plant, cactus, wrap, tag } — wrap = clear film over the soil, tied round the stem; no wrap = open wet soil. */
+  function pot(cx, top, o) {
+    var k = o.k || 1, s = '';
+    s += '<polygon data-role="pot" points="' + pts([[cx - 38 * k, top + 8 * k], [cx + 38 * k, top + 8 * k], [cx + 28 * k, top + 50 * k], [cx - 28 * k, top + 50 * k]]) + '" fill="#fdba74" stroke="#9a3412" stroke-width="1.5"/>';
+    s += '<rect x="' + r1(cx - 42 * k) + '" y="' + r1(top) + '" width="' + r1(84 * k) + '" height="' + r1(10 * k) + '" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>';
+    s += '<ellipse data-role="soil" cx="' + cx + '" cy="' + r1(top) + '" rx="' + r1(37 * k) + '" ry="' + r1(7 * k) + '" fill="#78350f"/>';
+    if (o.plant) s += plant(cx, top, k);
+    if (o.cactus) s += cactus(cx, top, k);
+    if (o.wrap) {
+      s += '<path data-role="film" d="M' + r1(cx - 44 * k) + ' ' + r1(top + 14 * k) + ' L' + r1(cx - 44 * k) + ' ' + r1(top - 3 * k) + ' Q' + r1(cx - 24 * k) + ' ' + r1(top - 15 * k) + ' ' + r1(cx - 4 * k) + ' ' + r1(top - 16 * k) +
+        ' L' + r1(cx + 4 * k) + ' ' + r1(top - 16 * k) + ' Q' + r1(cx + 24 * k) + ' ' + r1(top - 15 * k) + ' ' + r1(cx + 44 * k) + ' ' + r1(top - 3 * k) + ' L' + r1(cx + 44 * k) + ' ' + r1(top + 14 * k) + ' Z" fill="#dbeafe" fill-opacity="0.82" stroke="#2563eb" stroke-width="1.8"/>' +
+        '<line x1="' + r1(cx - 7 * k) + '" y1="' + r1(top - 15 * k) + '" x2="' + r1(cx + 7 * k) + '" y2="' + r1(top - 15 * k) + '" stroke="#dc2626" stroke-width="' + r1(4 * k) + '"/>';
+    }
+    if (o.tag) s += '<circle cx="' + cx + '" cy="' + r1(top + 29 * k) + '" r="16" fill="#ffffff" stroke="#9a3412" stroke-width="1.5"/>' + T(cx, r1(top + 29 * k + 7.5), o.tag, o.tag, { fill: '#7c2d12' });
+    return s;
+  }
+  function scale(cx, y, txt, k) {
+    k = k || 1;
+    var s = '<rect x="' + r1(cx - 50 * k) + '" y="' + r1(y) + '" width="' + r1(100 * k) + '" height="' + r1(6 * k) + '" fill="#64748b"/>' +
+      '<rect x="' + r1(cx - 54 * k) + '" y="' + r1(y + 6 * k) + '" width="' + r1(108 * k) + '" height="' + r1(46 * k) + '" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>' +
+      '<rect x="' + r1(cx - 46 * k) + '" y="' + r1(y + 12 * k) + '" width="' + r1(92 * k) + '" height="' + r1(34 * k) + '" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>';
+    return txt ? s + T(cx, y + 36, txt, txt) : s;
+  }
+  function drops(list) {
+    return list.map(function (p) {
+      var x = p[0], y = p[1];
+      return '<path data-role="drop" d="M' + x + ' ' + (y - 9) + ' Q' + (x + 8) + ' ' + (y + 3) + ' ' + x + ' ' + (y + 6) + ' Q' + (x - 8) + ' ' + (y + 3) + ' ' + x + ' ' + (y - 9) + ' Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.3"/>';
+    }).join('');
+  }
+  function arrow(x1, y1, x2, y2, color) {
+    var len = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)), ux = (x2 - x1) / len, uy = (y2 - y1) / len, bx = x2 - ux * 10, by = y2 - uy * 10;
+    return '<line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(bx) + '" y2="' + r1(by) + '" stroke="' + color + '" stroke-width="3"/>' +
+      '<polygon points="' + pts([[x2, y2], [bx - uy * 6, by + ux * 6], [bx + uy * 6, by - ux * 6]]) + '" fill="' + color + '"/>';
+  }
+  /** Water vapour going up: one short arrow for each [x, y of the tail]. */
+  function vapour(list) { return list.map(function (p) { return arrow(p[0], p[1], p[0], p[1] - 24, '#38bdf8'); }).join(''); }
+  function sun(cx, cy, r) {
+    var s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>';
+    for (var i = 0; i < 8; i++) {
+      var c = Math.cos(i * Math.PI / 4), d = Math.sin(i * Math.PI / 4);
+      s += '<line x1="' + r1(cx + c * (r + 3)) + '" y1="' + r1(cy + d * (r + 3)) + '" x2="' + r1(cx + c * (r + 9)) + '" y2="' + r1(cy + d * (r + 9)) + '" stroke="#ca8a04" stroke-width="2.5"/>';
+    }
+    return s;
+  }
+  function wind(x, y) {
+    return [0, 12, 24].map(function (d, i) {
+      return '<path d="M' + x + ' ' + (y + d) + ' Q' + (x + 11) + ' ' + (y + d - 8) + ' ' + (x + 22) + ' ' + (y + d) + ' Q' + (x + 32) + ' ' + (y + d + 7) + ' ' + (x + 40 - i * 4) + ' ' + (y + d) + '" fill="none" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/>';
+    }).join('');
+  }
+  /** Roots below (cx, y): one main root and three pairs, reach = half width. */
+  function roots(cx, y, reach, depth) {
+    var g = '" fill="none" stroke="#a16207" stroke-width="3" stroke-linecap="round"/>', s = '<path d="M' + cx + ' ' + y + ' L' + cx + ' ' + r1(y + depth) + g;
+    [0.15, 0.4, 0.65].forEach(function (f) {
+      [-1, 1].forEach(function (d) {
+        s += '<path d="M' + cx + ' ' + r1(y + depth * f) + ' Q' + r1(cx + d * reach * 0.6) + ' ' + r1(y + depth * (f + 0.08)) + ' ' + r1(cx + d * reach) + ' ' + r1(y + depth * (f + 0.32)) + g;
+      });
+    });
+    return s;
+  }
+  var BLUE = '#0369a1', GREEN = '#14532d';
+
+  function hookSvg() {
+    return frame(290, '#ecfdf5', '#86efac', [
+      T(200, 32, 'Cân sau 6 giờ (giả sử)', 'Weighed after 6 h (assumed)', { fill: GREEN }),
+      sun(200, 104, 15),
+      pot(110, 172, { plant: true, wrap: true, tag: 'A' }), scale(110, 222, '−45 g'),
+      pot(290, 172, { tag: 'B' }), scale(290, 222, '−15 g')
+    ]);
+  }
+
+  function whyCard1Svg() {
+    return frame(290, '#f8fafc', '#cbd5e1', [
+      T(200, 32, '1. Hai đường mất nước', '1. Two ways to lose water'),
+      pot(104, 172, { plant: true, wrap: true }), pot(296, 172, {}),
+      vapour([[56, 112], [80, 98], [128, 98], [152, 112]]), vapour([[270, 158], [296, 154], [322, 158]]),
+      T(104, 248, 'Chỉ qua lá', 'Leaves only', { fill: GREEN }),
+      T(296, 248, 'Chỉ từ mặt đất', 'Soil surface only', { fill: '#854d0e' })
+    ]);
+  }
+
+  function whyCard2Svg() {
+    return frame(304, '#f8fafc', '#cbd5e1', [
+      T(200, 32, '2. Nước hút ≠ nước thoát', '2. Uptake ≠ transpiration'),
+      '<rect x="112" y="204" width="176" height="84" rx="8" fill="#e7d3b1" stroke="#92400e" stroke-width="1.5"/>',
+      roots(200, 204, 44, 66),
+      leaf(194, 140, -46, -16, 14), leaf(206, 140, 46, -16, 14), leaf(194, 176, -46, -14, 14), leaf(206, 176, 46, -14, 14), leaf(200, 112, 0, -30, 12),
+      '<rect x="192" y="108" width="16" height="96" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>',
+      drops([[200, 130], [200, 158], [200, 186]]),
+      arrow(120, 230, 152, 236, '#0284c7'), arrow(120, 270, 152, 262, '#0284c7'), arrow(280, 230, 248, 236, '#0284c7'), arrow(280, 270, 248, 262, '#0284c7'),
+      arrow(150, 118, 140, 88, '#7dd3fc'), arrow(168, 122, 166, 84, '#7dd3fc'), arrow(232, 122, 234, 84, '#7dd3fc'), arrow(250, 118, 260, 88, '#7dd3fc'),
+      T(70, 104, 'Lá thoát', 'Leaves lose', { fill: BLUE }),
+      T(56, 244, 'Rễ hút', 'Uptake', { fill: BLUE }),
+      '<line x1="212" y1="184" x2="242" y2="184" stroke="#15803d" stroke-width="2"/>',
+      T(318, 172, 'Giữ lại ít', 'A little stays', { fill: GREEN })
+    ]);
+  }
+
+  function whyCard3Svg() {
+    return frame(290, '#f8fafc', '#cbd5e1', [
+      T(200, 32, '3. Đổi điều kiện, số đo đổi', '3. New conditions, new readings'),
+      sun(28, 88, 9), pot(84, 176, { plant: true, wrap: true }), vapour([[60, 104], [106, 104], [126, 114]]),
+      wind(140, 78), pot(214, 176, { plant: true, wrap: true }), vapour([[196, 96], [232, 96], [250, 104], [262, 122]]),
+      pot(328, 176, { cactus: true, wrap: true }), vapour([[328, 104]]),
+      T(84, 250, 'Nắng', 'Sun', { fill: '#92400e' }), T(214, 250, 'Gió', 'Wind', { fill: BLUE }), T(328, 250, 'Loài khác', 'Other plant', { fill: GREEN })
+    ]);
+  }
+
+  function connectP2Svg() {
+    return frame(290, '#f8fafc', '#cbd5e1', [
+      T(200, 32, 'Cân sau 6 giờ (giả sử)', 'Weighed after 6 h (assumed)'),
+      pot(96, 172, { plant: true, tag: 'M' }), scale(96, 222, '−80 g'),
+      pot(300, 172, { tag: 'N' }), scale(300, 222, '−20 g'),
+      vapour([[46, 116], [68, 102], [122, 98], [44, 166], [148, 166]]), vapour([[276, 158], [324, 158]]),
+      arrow(136, 116, 158, 104, '#15803d'),
+      T(216, 100, 'Lá: ? %', 'Leaves: ? %', { fill: GREEN })
+    ]);
+  }
+
+  function summarySvg() {
+    return frame(334, '#ecfdf5', '#86efac', [
+      T(200, 32, 'Nước đi qua chậu cây', 'Water through a potted plant', { fill: GREEN }),
+      '<polygon points="148,158 252,158 238,222 162,222" fill="#e7d3b1" stroke="#9a3412" stroke-width="2"/>',
+      roots(200, 158, 34, 50), plant(200, 158, 1), scale(200, 222, ''),
+      arrow(136, 184, 166, 190, '#0284c7'), arrow(264, 184, 234, 190, '#0284c7'),
+      vapour([[172, 98], [228, 98]]),
+      T(86, 96, 'Lá thoát hơi', 'Leaf vapour out', { fill: BLUE }),
+      T(318, 96, 'Thân giữ ít', 'Kept in stem', { fill: GREEN }),
+      '<line x1="206" y1="146" x2="272" y2="128" stroke="#15803d" stroke-width="2"/>',
+      T(70, 186, 'Rễ hút', 'Root uptake', { fill: BLUE }),
+      T(200, 296, 'Cân cho biết nước đã rời chậu', 'The scale shows water that left', { fill: GREEN })
+    ]);
+  }
+
+  function kpSvg(i) {
+    var art = [
+      pot(72, 78, { k: 0.72, plant: true, wrap: true }) + scale(72, 78 + 36, '', 0.5) + vapour([[30, 56], [50, 42], [94, 42], [114, 56]]),
+      '<rect x="24" y="86" width="96" height="48" rx="6" fill="#e7d3b1" stroke="#92400e" stroke-width="1.5"/>' + roots(72, 86, 24, 38) + plant(72, 86, 0.8) +
+        arrow(28, 100, 48, 104, '#0284c7') + arrow(116, 100, 96, 104, '#0284c7') + arrow(38, 48, 28, 24, '#7dd3fc') + arrow(106, 48, 116, 24, '#7dd3fc'),
+      sun(38, 42, 11) + wind(78, 30) + leaf(20, 118, 40, -24, 20) + pot(106, 104, { k: 0.5, cactus: true })
+    ][i];
+    var t = [['Cân: nước rời chậu', 'Scale: water that left'], ['Nước hút ≠ nước thoát', 'Uptake ≠ transpiration'], ['Nắng, gió, lá, loài', 'Sun, wind, leaf, species']][i];
+    var c = [['#ecfdf5', '#15803d'], ['#e0f2fe', '#0284c7'], ['#fef3c7', '#d97706']][i];
+    return frame(148, c[0], c[1], [art, T(266, 70, t[0], t[1])]);
+  }
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
@@ -14,151 +196,9 @@
     return { text: { vi: vi, en: en }, correct: !!correct, feedback: feedback };
   }
 
-  function hookSvg() {
-    return [
-      '<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="242" rx="14" fill="#ecfdf5" stroke="#86efac" stroke-width="1.5"/>',
-      T(200, 28, 'Hai chậu đối chứng · Cùng 6 giờ', 'Two control pots · Same 6 h', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-
-      '<rect x="20" y="64" width="168" height="138" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="2"/>',
-      T(104, 90, 'Chậu A: Có cây', 'Pot A: Plant', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-      T(104, 128, 'Đất bọc kín', 'Soil wrapped', { size: 21, anchor: 'middle', fill: '#166534', weight: '600' }),
-      '<line x1="104" y1="158" x2="104" y2="144" stroke="#0284c7" stroke-width="3"/>',
-      '<polygon points="98,146 104,136 110,146" fill="#0284c7"/>',
-      T(104, 182, 'Giảm 45 g (?)', 'Lost 45 g (?)', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-
-      '<rect x="212" y="64" width="168" height="138" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>',
-      T(296, 90, 'Chậu B: Đất ẩm', 'Pot B: Moist soil', { size: 21, anchor: 'middle', fill: '#854d0e', weight: '700' }),
-      T(296, 128, 'Không cây, hở', 'No plant, open', { size: 21, anchor: 'middle', fill: '#a16207', weight: '600' }),
-      '<line x1="296" y1="158" x2="296" y2="144" stroke="#ca8a04" stroke-width="3"/>',
-      '<polygon points="290,146 296,136 302,146" fill="#ca8a04"/>',
-      T(296, 182, 'Giảm 15 g', 'Lost 15 g', { size: 21, anchor: 'middle', fill: '#92400e', weight: '700' }),
-
-      T(200, 228, 'Số liệu giả sử · Cân cả hệ', 'Hypothetical · Whole-pot scale', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      '</svg>'
-    ].join('');
-  }
-
-  function whyCard1Svg() {
-    return [
-      '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="217" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 28, '1. Tách hai đường mất nước', '1. Split two water losses', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      '<rect x="16" y="66" width="134" height="52" rx="10" fill="#ecfdf5" stroke="#15803d" stroke-width="2"/>',
-      T(83, 96, 'Cây + bọc', 'Plant + wrap', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-      '<line x1="154" y1="92" x2="210" y2="92" stroke="#15803d" stroke-width="3"/>',
-      '<polygon points="210,85 222,92 210,99" fill="#15803d"/>',
-      '<rect x="226" y="66" width="158" height="52" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>',
-      T(305, 96, 'Thoát hơi lá', 'Transpiration', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-
-      '<rect x="16" y="132" width="134" height="52" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>',
-      T(83, 162, 'Đất hở', 'Bare soil', { size: 21, anchor: 'middle', fill: '#854d0e', weight: '700' }),
-      '<line x1="154" y1="158" x2="210" y2="158" stroke="#ca8a04" stroke-width="3"/>',
-      '<polygon points="210,151 222,158 210,165" fill="#ca8a04"/>',
-      '<rect x="226" y="132" width="158" height="52" rx="10" fill="#fef3c7" stroke="#ca8a04" stroke-width="2"/>',
-      T(305, 162, 'Bay hơi đất', 'Soil evap.', { size: 21, anchor: 'middle', fill: '#854d0e', weight: '700' }),
-      '</svg>'
-    ].join('');
-  }
-
-  function whyCard2Svg() {
-    return [
-      '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="217" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 28, '2. Nước rễ hút ≠ nước thoát hơi', '2. Root uptake ≠ transpiration', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      '<rect x="16" y="84" width="108" height="78" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
-      T(70, 114, 'Rễ hút', 'Root', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      T(70, 146, '100%', '100%', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '700' }),
-      '<line x1="128" y1="108" x2="188" y2="92" stroke="#0284c7" stroke-width="3"/>',
-      '<polygon points="186,85 198,89 190,98" fill="#0284c7"/>',
-      '<line x1="128" y1="138" x2="188" y2="156" stroke="#15803d" stroke-width="3"/>',
-      '<polygon points="190,150 198,159 186,163" fill="#15803d"/>',
-
-      '<rect x="202" y="64" width="182" height="52" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
-      T(293, 94, 'Đa số thoát lá', 'Most transpires', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      '<rect x="202" y="130" width="182" height="52" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>',
-      T(293, 160, 'Ít giữ lại', 'Little kept', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-      '</svg>'
-    ].join('');
-  }
-
-  function whyCard3Svg() {
-    return [
-      '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="217" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 28, '3. Giới hạn suy luận khi cân chậu', '3. Inference limits of pot weighing', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      '<rect x="18" y="66" width="150" height="114" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(93, 100, 'Yếu tố đổi:', 'Variables:', { size: 21, anchor: 'middle', fill: '#92400e', weight: '700' }),
-      T(93, 140, 'Nắng·Gió·Lá', 'Sun·Wind·Leaf', { size: 21, anchor: 'middle', fill: '#b45309', weight: '600' }),
-      '<line x1="172" y1="122" x2="218" y2="122" stroke="#d97706" stroke-width="3"/>',
-      '<polygon points="218,115 230,122 218,129" fill="#d97706"/>',
-      '<rect x="234" y="66" width="150" height="114" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>',
-      T(309, 100, 'Không suy', 'Do not', { size: 21, anchor: 'middle', fill: '#991b1b', weight: '700' }),
-      T(309, 140, 'ra mọi loài', 'to all species', { size: 21, anchor: 'middle', fill: '#b91c1c', weight: '600' }),
-      '</svg>'
-    ].join('');
-  }
-
-  function connectP2Svg() {
-    return [
-      '<svg viewBox="0 0 400 235" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="227" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-      T(200, 28, 'Tách nước mất sau 6 giờ (giả sử)', 'Split 6 h water loss (sample)', { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      '<rect x="16" y="74" width="124" height="92" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>',
-      T(78, 108, 'Chậu M', 'Pot M', { size: 21, anchor: 'middle', fill: '#4c1d95', weight: '700' }),
-      T(78, 144, 'Giảm 80 g', 'Lost 80 g', { size: 21, anchor: 'middle', fill: '#6d28d9', weight: '700' }),
-
-      '<line x1="144" y1="104" x2="204" y2="88" stroke="#ca8a04" stroke-width="3"/>',
-      '<polygon points="202,81 214,85 206,94" fill="#ca8a04"/>',
-      '<line x1="144" y1="136" x2="204" y2="152" stroke="#15803d" stroke-width="3"/>',
-      '<polygon points="206,146 214,155 202,159" fill="#15803d"/>',
-
-      '<rect x="218" y="62" width="166" height="50" rx="10" fill="#fef3c7" stroke="#ca8a04" stroke-width="2"/>',
-      T(301, 91, 'Đất (N): 20 g', 'Soil (N): 20 g', { size: 21, anchor: 'middle', fill: '#854d0e', weight: '700' }),
-      '<rect x="218" y="124" width="166" height="50" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>',
-      T(301, 153, 'Qua lá: ? %', 'Leaves: ? %', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-
-      T(200, 206, 'Cùng thời gian · Cùng nắng gió', 'Same time · Same weather', { size: 21, anchor: 'middle', fill: '#475569', weight: '600' }),
-      '</svg>'
-    ].join('');
-  }
-
-  function summarySvg() {
-    return [
-      '<svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="4" y="4" width="392" height="217" rx="14" fill="#ecfdf5" stroke="#86efac" stroke-width="1.5"/>',
-      T(200, 28, 'Hành trình giọt nước trong chậu cây', 'Water budget in a potted plant', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-      '<rect x="14" y="70" width="98" height="84" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>',
-      T(63, 102, 'Đất ẩm', 'Moist soil', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      T(63, 136, 'Rễ hút', 'Roots', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '600' }),
-      '<line x1="116" y1="112" x2="152" y2="112" stroke="#15803d" stroke-width="3"/>',
-      '<polygon points="152,105 162,112 152,119" fill="#15803d"/>',
-      '<rect x="166" y="70" width="94" height="84" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>',
-      T(213, 102, 'Thân lá', 'Stem/leaf', { size: 21, anchor: 'middle', fill: '#14532d', weight: '700' }),
-      T(213, 136, 'Giữ ít', 'Keep part', { size: 21, anchor: 'middle', fill: '#166534', weight: '600' }),
-      '<line x1="264" y1="112" x2="294" y2="112" stroke="#0284c7" stroke-width="3"/>',
-      '<polygon points="294,105 304,112 294,119" fill="#0284c7"/>',
-      '<rect x="308" y="70" width="80" height="84" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
-      T(348, 102, 'Thoát', 'Vapour', { size: 21, anchor: 'middle', fill: '#0c4a6e', weight: '700' }),
-      T(348, 136, 'hơi lá', 'out', { size: 21, anchor: 'middle', fill: '#0369a1', weight: '600' }),
-      T(200, 194, 'Cân đo phần nước thoát ra khí', 'Scale tracks water lost to air', { size: 21, anchor: 'middle', fill: '#166534', weight: '600' }),
-      '</svg>'
-    ].join('');
-  }
-
-  function kpSvg(titleVi, titleEn, subVi, subEn, bg, stroke) {
-    return [
-      '<svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">',
-      '<rect x="6" y="6" width="388" height="118" rx="12" fill="' + bg + '" stroke="' + stroke + '" stroke-width="2"/>',
-      T(200, 44, titleVi, titleEn, { size: 21, anchor: 'middle', fill: '#0f172a', weight: '700' }),
-      T(200, 92, subVi, subEn, { size: 21, anchor: 'middle', fill: '#334155', weight: '600' }),
-      '</svg>'
-    ].join('');
-  }
-
   KL.registerLesson({
     id: 'b7-water-budget',
-    version: 1,
+    version: 2,
     minutes: 25,
     grade: 7,
     subject: 'biology',
@@ -187,12 +227,12 @@
         ),
         figure: {
           svg: hookSvg(),
-          alt: q('Hai chậu đối chứng cân sau 6 giờ: Chậu A có cây và đất bọc kín giảm 45 g, Chậu B chỉ có đất ẩm để hở giảm 15 g.', 'Two control pots weighed after 6 hours: Pot A (plant, wrapped soil) lost 45 g; Pot B (bare moist soil) lost 15 g.')
+          alt: q('Hai chậu trên hai cân sau 6 giờ: Chậu A có cây, đất bọc kín, giảm 45 g; Chậu B chỉ có đất ẩm để hở, giảm 15 g.', 'Two pots on two scales after 6 hours: Pot A (plant, wrapped soil) lost 45 g; Pot B (bare moist soil) lost 15 g.')
         },
         options: [
           opt('Đất trong chậu tự mất chất khoáng bay lên không khí', 'Minerals in the soil evaporated straight into the air', false, q('Muối khoáng hòa tan không bay hơi ở nhiệt độ thường như nước.', 'Dissolved minerals do not evaporate at room temperature like water.')),
           opt('Màng bọc nhựa đã hút toàn bộ nước trong chậu ra ngoài', 'The plastic wrap absorbed all the water out of the pot', false, q('Màng bọc kín ngăn nước bay hơi từ mặt đất, không hút nước ra không khí.', 'Plastic wrap blocks soil evaporation rather than pumping water out.')),
-          opt('Rễ hút nước từ đất rồi lá thoát hơi nước ra không khí', 'Roots absorbed soil water and leaves transpired vapour out', true, q('Chính xác! Nước đi từ đất vào rễ, theo mạch gỗ lên lá rồi thoát hơi qua khí khổng ra không khí.', 'Exact! Water moves from soil to roots, up xylem to leaves, and escapes as vapour through stomata.')),
+          opt('Rễ hút nước từ đất rồi lá thoát hơi nước ra không khí', 'Roots absorbed soil water and leaves transpired vapour out', true, q('Chính xác! Nước đi từ đất vào rễ, theo mạch gỗ lên lá rồi thoát hơi qua khí khổng ra không khí.', 'Right! Water moves from soil to roots, up xylem to leaves, and escapes as vapour through stomata.')),
           opt('Cây dùng hết toàn bộ nước để tạo thân nên cân nhẹ đi', 'The plant turned all the water into stem so mass dropped', false, q('Nếu nước chỉ chuyển thành mô thân cây thì khối lượng vẫn nằm trên đĩa cân.', 'Water kept inside the stem stays on the scale, so total mass would not drop.'))
         ],
         answer: 2,
@@ -204,15 +244,15 @@
 
       explore: {
         intro: q(
-          'Thực hiện đủ 4 chặng với số liệu giả sử: Dự đoán → Thử nghiệm cả hai điều kiện thời tiết → Giải thích → Tự giải câu mới.',
-          'Complete all 4 stages with hypothetical data: Predict → Test both weather conditions → Explain → Solve a new problem.'
+          'Thực hiện đủ 4 chặng với số liệu giả sử: Dự đoán → Thử nghiệm cả hai điều kiện thời tiết → Giải thích → Chọn cặp chậu đối chứng.',
+          'Complete all 4 stages with hypothetical data: Predict → Test both weather conditions → Explain → Pick the fair control pair.'
         ),
         widget: 'b7-water-budget/pot-balance',
         tasks: [
           { id: 'predict', auto: true, text: q('Ghi nhận dự đoán trước khi cân rồi đối chiếu với số liệu giả sử ở Bước 2.', 'Record your hypothesis before weighing, then compare with hypothetical data in Step 2.') },
           { id: 'test', auto: true, text: q('Thử cân cả hai điều kiện: nắng nhẹ và nắng gắt + gió.', 'Weigh under both mild sun and strong sun + wind.') },
-          { id: 'explain', auto: true, text: q('Giải thích vì sao độ giảm cân không bằng tổng nước rễ hút.', 'Explain why mass loss is not total root uptake.') },
-          { id: 'solve', auto: true, text: q('Tự tính lượng nước thoát qua cây từ số liệu đối chứng mới.', 'Estimate leaf transpiration from the new control data.') }
+          { id: 'explain', auto: true, text: q('Giải thích vì sao Chậu 3 giảm khối lượng nhiều nhất.', 'Explain why Pot 3 loses the most mass.') },
+          { id: 'solve', auto: true, text: q('Chọn cặp chậu đối chứng đúng để tách thoát hơi nước ở lá.', 'Choose the fair control pair to isolate leaf transpiration.') }
         ]
       },
 
@@ -220,21 +260,21 @@
         blocks: [
           {
             type: 'chain',
-            title: q('Ba nguyên tắc đọc thí nghiệm cân chậu', 'Three principles for reading pot-weighing trials'),
+            title: q('Ba điều cần nhớ khi cân chậu cây', 'Three things to remember when weighing pots'),
             items: [
               {
                 svg: whyCard1Svg(),
-                alt: q('Sơ đồ mũi tên: chậu có cây và che đất tách riêng thoát hơi lá; chậu đất ẩm để hở tách riêng bay hơi đất.', 'Arrow diagram: plant + wrapped soil isolates leaf transpiration; bare moist soil isolates soil evaporation.'),
-                text: q('Cân cả hệ cùng thời gian, nắng, gió giúp tách thoát hơi lá với bay hơi đất.', 'Keeping time and weather identical separates leaf transpiration from soil evaporation.')
+                alt: q('Chậu có cây, đất bọc kín: mũi tên hơi nước đi lên từ lá. Chậu chỉ có đất ẩm để hở: mũi tên đi lên từ mặt đất.', 'Pot with a plant and sealed soil: vapour arrows rise from the leaves. Pot with open moist soil only: arrows rise from the soil surface.'),
+                text: q('Cân hai chậu cùng thời gian, nắng, gió giúp tách thoát hơi lá với bay hơi đất.', 'Keeping time and weather identical separates leaf transpiration from soil evaporation.')
               },
               {
                 svg: whyCard2Svg(),
-                alt: q('Sơ đồ mũi tên: 100% nước rễ hút tách thành phần lớn thoát qua lá và một phần nhỏ giữ lại trong cây.', 'Arrow diagram: 100% root uptake splits into most transpiring via leaves and a small share retained in the plant.'),
-                text: q('Phần lớn nước hút thoát qua lá (thường ~97–99% tùy loài), phần nhỏ giữ lại nên nước hút khác nước thoát.', 'Most absorbed water transpires (often ~97–99% by species), while a small share stays, so uptake differs from loss.')
+                alt: q('Một cây có mũi tên nước đi vào rễ, mũi tên nước đi ra từ lá và vài giọt nước ở trong thân.', 'A plant with water arrows going into the roots, water arrows leaving the leaves and a few drops inside the stem.'),
+                text: q('Phần lớn nước rễ hút thoát qua lá, phần nhỏ giữ lại. Trong từng giờ, nước hút và nước thoát có thể khác nhau.', 'Most water taken up leaves through the leaves and a little stays. In any one hour, uptake and loss can differ.')
               },
               {
                 svg: whyCard3Svg(),
-                alt: q('Sơ đồ mũi tên giới hạn suy luận: nắng, gió, diện tích lá thay đổi nên không suy cho mọi loài cây.', 'Arrow diagram of inference limits: sun, wind, and leaf area vary, so do not generalise to all species.'),
+                alt: q('Ba chậu bọc kín đất: một chậu ngoài nắng, một chậu trước gió, một chậu trồng xương rồng; số mũi tên hơi nước khác nhau.', 'Three pots with sealed soil: one in the sun, one in the wind, one with a cactus; different numbers of vapour arrows rise from them.'),
                 text: q('Giới hạn suy luận: tốc độ đổi theo nắng, gió, độ ẩm, diện tích lá và loài cây.', 'Inference limit: rates shift with sun, wind, humidity, leaf area, and species.')
               }
             ]
@@ -243,7 +283,7 @@
             type: 'callout',
             kind: 'model',
             text: q(
-              'Nguồn: Britannica (22/11/2026), CID Bio-Science (07/10/2021), KHTN 7 KNTT Bài 30 & 32. Khối lượng chậu đều giả sử.',
+              'Nguồn tham khảo: Britannica (22/11/2026), CID Bio-Science (07/10/2021), KHTN 7 KNTT Bài 30 và 32. Khối lượng chậu đều giả sử.',
               'Sources: Britannica (Nov 22, 2026), CID Bio-Science (Oct 7, 2021), Science 7 KNTT. All pot masses are hypothetical.'
             )
           },
@@ -252,17 +292,16 @@
             question: {
               id: 'b7wb-w1',
               type: 'mcq',
-              prompt: q(
-                'Giả sử chậu bọc kín đất có rễ hút 100 g nước, giữ lại 2 g trong cây và 98 g thoát hơi qua lá. Cân cả hệ giảm bao nhiêu gam?',
-                'Suppose a wrapped-soil pot absorbs 100 g of water, keeps 2 g in the plant, and transpires 98 g. How much does the scale drop?'
-              ),
+              prompt: q('Trong 1 giờ nắng trưa (giả sử), rễ hút 35 g nước còn lá thoát 52 g. Lượng nước trong cây thay đổi thế nào?',
+                'In one hour of midday sun (assumed), roots take in 35 g of water while leaves lose 52 g. How does the water inside the plant change?'),
               options: [
-                opt('Giảm 100 g vì đó là toàn bộ nước rễ đã hút', 'Loses 100 g, equal to all water absorbed', false, q('2 g nước giữ lại trong tế bào cây vẫn nằm trên đĩa cân.', 'The 2 g retained in plant cells still sit on the scale.')),
-                opt('Giảm 98 g vì chỉ phần hơi thoát ra mới rời cân', 'Loses 98 g, as only vapour leaving exits the scale', true, q('Đúng! Chỉ 98 g nước thoát ra không khí làm giảm khối lượng cả hệ.', 'Right! Only the 98 g escaping to air reduces whole-system mass.')),
-                opt('Giảm 2 g vì cây chỉ sử dụng 2 g cho sinh trưởng', 'Loses 2 g, as the plant uses 2 g for growth', false, q('2 g vẫn ở lại trong cây, còn 98 g đã bay ra ngoài không khí.', 'The 2 g remain inside the plant while 98 g escaped.')),
-                opt('Giảm 102 g vì cộng phần thoát hơi và phần giữ lại', 'Loses 102 g, adding transpired and retained water', false, q('Tổng nước rễ hút là 100 g, không thể mất nhiều hơn lượng nước đó.', 'Total uptake is 100 g; the pot cannot lose more than that.'))
+                opt('Tăng 17 g, vì rễ vẫn đang hút nước vào', 'It rises by 17 g, as roots still take water in', false, q('Rễ có hút vào, nhưng hãy so với lượng thoát ra trong cùng giờ đó.', 'Roots do take water in, but compare that with the loss in the same hour.')),
+                opt('Giảm 17 g, vì lá thoát nhiều hơn rễ hút', 'It falls by 17 g, as loss exceeds root uptake', true, q('Đúng! Phần thiếu lấy từ nước trữ trong thân lá, nên trưa nắng lá có thể rũ xuống.', 'Right! The gap comes from water stored in stem and leaves, so leaves may droop at midday.')),
+                opt('Không đổi, vì nước hút bù nước thoát ra', 'No change, as uptake makes up for the loss', false, q('So hai con số: lượng vào có đủ bù lượng ra không?', 'Compare the two numbers: is the intake enough to cover the loss?')),
+                opt('Giảm 52 g, vì nước thoát đi là mất luôn', 'It falls by 52 g, as lost water never returns', false, q('Con số này mới tính nước ra, chưa tính nước rễ vừa hút vào.', 'That counts only water going out, not the water roots just took in.'))
               ],
-              explain: q('Cân cả hệ chỉ ghi nhận khối lượng rời khỏi chậu ra không khí (98 g); phần nước giữ lại trong cây (2 g) vẫn nằm trên cân nên không làm cân giảm.', 'Whole-system weighing records only mass leaving into the air (98 g); water retained inside the plant (2 g) stays on the scale.')
+              explain: q('Nước trong cây thay đổi bằng nước hút trừ nước thoát: 35 − 52 = −17 g. Nước hút và nước thoát không nhất thiết bằng nhau.',
+                'The change equals uptake minus loss: 35 − 52 = −17 g. Uptake and loss need not be equal.')
             }
           },
           {
@@ -271,16 +310,16 @@
               id: 'b7wb-w2',
               type: 'mcq',
               prompt: q(
-                'Trong thí nghiệm đối chứng, vì sao hai chậu bắt buộc phải đặt cạnh nhau và cân trong cùng một khoảng thời gian?',
-                'In the control trial, why must both pots be placed side by side and weighed over the exact same time interval?'
+                'Minh cân chậu cây bọc kín đất ngoài nắng nhưng tưới thêm 30 g nước giữa buổi mà quên ghi lại. Độ giảm trên cân sẽ lệch thế nào?',
+                'Minh weighs a wrapped-soil pot in sun but adds 30 g of water midway without recording it. How will the scale drop be biased?'
               ),
               options: [
-                opt('Để giữ giống nhau ánh sáng, gió, nhiệt độ và độ ẩm', 'To keep light, wind, temperature, and humidity equal', true, q('Chuẩn! Giữ cố định điều kiện môi trường giúp so sánh công bằng giữa lá và đất.', 'Spot on! Holding weather constant makes the leaf-vs-soil comparison fair.')),
-                opt('Để lá của chậu có cây che bớt ánh nắng cho chậu đất', 'So leaves of the planted pot shade the bare-soil pot', false, q('Nếu chậu này che nắng chậu kia thì điều kiện sáng lại không còn giống nhau.', 'If one pot shades the other, light conditions are no longer equal.')),
-                opt('Để nước bay hơi từ chậu đất ngưng tụ sang chậu cây', 'So vapour from bare soil condenses onto the planted pot', false, q('Mục tiêu là giữ điều kiện môi trường giống nhau, không trao đổi nước giữa hai chậu.', 'The goal is matching ambient conditions, not transferring water between pots.')),
-                opt('Để khối lượng ban đầu hai chậu tự động bằng nhau', 'So both pots automatically start at the same mass', false, q('Đặt cạnh nhau không làm thay đổi khối lượng ban đầu; ta tính hiệu độ giảm của từng chậu.', 'Placement does not equalise starting mass; we compare each pot’s mass change.'))
+                opt('Nhỏ hơn lượng thoát hơi thật đi đúng 30 g', 'Smaller than true transpiration by exactly 30 g', true, q('Đúng! 30 g nước thêm vào làm cân nặng lên, che bớt 30 g nước đã thoát hơi.', 'Right! The unrecorded 30 g adds mass back, hiding 30 g of real transpiration.')),
+                opt('Lớn hơn lượng thoát hơi thật đi đúng 30 g', 'Larger than true transpiration by exactly 30 g', false, q('Tưới thêm nước làm khối lượng sau cân tăng lên, nên độ giảm đo được nhỏ đi.', 'Adding water raises the final mass, making the measured drop smaller.')),
+                opt('Không bị lệch vì nước tưới thấm ngay vào đất', 'Unbiased because added water soaks into the soil', false, q('Nước thấm trong đất vẫn nằm trên đĩa cân nên làm sai lệch hiệu khối lượng.', 'Water inside the soil still sits on the scale and biases the mass difference.')),
+                opt('Bằng đúng 30 g bất kể cây thoát hơi bao nhiêu', 'Equals exactly 30 g regardless of plant water loss', false, q('Độ giảm phụ thuộc vào cả lượng thoát hơi thật lẫn 30 g đã tưới thêm.', 'The measured drop depends on both actual transpiration and the 30 g added.'))
               ],
-              explain: q('Kiểm soát biến môi trường (ánh sáng, nhiệt độ, độ ẩm, gió và thời gian) là điều kiện bắt buộc để phép đối chứng có ý nghĩa.', 'Controlling ambient variables (light, temperature, humidity, wind, and time) is essential for a valid control comparison.')
+              explain: q('Khi cân cả hệ, mọi lượng nước tưới thêm giữa chừng đều phải trừ ra; quên ghi 30 g nước tưới làm độ giảm trên cân nhỏ hơn thực tế đúng 30 g.', 'In whole-pot weighing, any water added midway must be accounted for; omitting 30 g reduces the apparent mass drop by 30 g.')
             }
           }
         ]
@@ -289,23 +328,23 @@
       summary: {
         figure: {
           svg: summarySvg(),
-          alt: q('Sơ đồ mũi tên hành trình nước trong chậu cây: rễ hút từ đất ẩm, thân lá giữ một phần nhỏ, phần lớn thoát hơi qua lá ra không khí.', 'Arrow map of potted plant water budget: roots absorb from moist soil, stem/leaves keep a small share, most transpires into air.')
+          alt: q('Chậu cây trên cân: nước từ đất vào rễ, thân giữ một phần nhỏ, lá thoát hơi ra không khí; cân cho biết nước đã rời chậu.', 'Potted plant on a scale: water goes from soil into roots, the stem keeps a small part, leaves release vapour; the scale shows water that left.')
         },
         keyPoints: [
           {
-            svg: kpSvg('Cân cả hệ + Đối chứng', 'Whole-pot controls', 'Tách lá với bay hơi đất', 'Split leaves vs soil', '#ecfdf5', '#15803d'),
-            alt: q('Cân cả hệ kết hợp chậu đối chứng giúp tách thoát hơi lá với bay hơi đất.', 'Whole-pot weighing with controls separates leaf transpiration from soil evaporation.'),
+            svg: kpSvg(0),
+            alt: q('Chậu cây bọc kín đất đặt trên cân, mũi tên hơi nước đi lên từ lá.', 'A potted plant with sealed soil on a scale, vapour arrows rising from the leaves.'),
             text: q('Cân cả hệ chỉ đo phần nước rời khỏi chậu.', 'Whole-pot weighing tracks only water leaving the pot.')
           },
           {
-            svg: kpSvg('Nước hút > Nước thoát', 'Uptake > Transpiration', 'Giữ lại ít cho cây lớn', 'Small share stays in plant', '#e0f2fe', '#0284c7'),
-            alt: q('Không đồng nhất nước rễ hút với nước thoát hơi vì cây giữ lại một phần nhỏ.', 'Do not equate root uptake with transpiration since a small share stays in the plant.'),
-            text: q('Phần lớn thoát hơi lá, phần nhỏ giữ lại (tỉ lệ đổi theo loài).', 'Most transpires via leaves; a small share stays (varies by species).')
+            svg: kpSvg(1),
+            alt: q('Một cây có mũi tên nước vào rễ và mũi tên nước ra từ lá.', 'A plant with water arrows into the roots and out of the leaves.'),
+            text: q('Nước rễ hút và nước lá thoát không nhất thiết bằng nhau.', 'Root uptake and leaf water loss need not be equal.')
           },
           {
-            svg: kpSvg('Giới hạn suy luận', 'Inference limits', 'Đổi theo thời tiết & loài', 'Varies by weather & species', '#fef3c7', '#d97706'),
-            alt: q('Giới hạn suy luận: kết quả thay đổi theo thời tiết, diện tích lá và loài cây.', 'Inference limits: results vary with weather, leaf area, and plant species.'),
-            text: q('Tốc độ đổi theo nắng, gió, ẩm, diện tích lá và loài cây.', 'Rates shift with sun, wind, humidity, leaf area, and species.')
+            svg: kpSvg(2),
+            alt: q('Mặt trời, gió, một chiếc lá rộng và một chậu xương rồng.', 'The sun, wind, a broad leaf and a potted cactus.'),
+            text: q('Tốc độ đổi theo nắng, gió, độ ẩm, diện tích lá và loài cây.', 'Rates shift with sun, wind, humidity, leaf area, and species.')
           }
         ],
         links: [
@@ -329,8 +368,8 @@
             answer: 7.5,
             unit: q('g', 'g'),
             tolerance: 0.1,
-            wrongFeedback: q('Chậu A giảm 1 250 − 1 190 = 60 g; 60 : 8 = 7,5 g mỗi giờ.', 'Pot A lost 1,250 − 1,190 = 60 g; 60 ÷ 8 = 7.5 g per hour.'),
-            explain: q('60 : 8 = 7,5 g mỗi giờ.', '60 ÷ 8 = 7.5 g per hour.')
+            wrongFeedback: q('Hai số cân cho biết cả buổi. Đề đang hỏi cho bao lâu?', 'The two weights cover the whole trial. How long does the question ask about?'),
+            explain: q('Chậu A giảm 1 250 − 1 190 = 60 g; 60 : 8 = 7,5 g mỗi giờ.', 'Pot A lost 1,250 − 1,190 = 60 g; 60 ÷ 8 = 7.5 g per hour.')
           },
           {
             id: 'b7wb-p2',
@@ -339,29 +378,29 @@
             skills: ['visual', 'compute'],
             figure: {
               svg: connectP2Svg(),
-              alt: q('Sơ đồ mũi tên tách 80 g nước mất của Chậu M thành 20 g bay hơi đất ở Chậu N và phần thoát hơi qua lá.', 'Arrow diagram splitting Pot M’s 80 g loss into 20 g soil evaporation (Pot N) and leaf transpiration.')
+              alt: q('Hai chậu trên cân sau 6 giờ: Chậu M có cây, đất hở, giảm 80 g; Chậu N chỉ có đất hở, giảm 20 g. Phần qua lá ghi dấu hỏi.', 'Two pots on scales after 6 hours: Pot M (plant, open soil) lost 80 g; Pot N (open soil only) lost 20 g. The leaves’ share shows a question mark.')
             },
             prompt: q(
-              'Quan sát sơ đồ mũi tên (số liệu giả sử sau 6 giờ cùng điều kiện): Chậu M (có cây, đất hở) giảm 80 g; Chậu N (chỉ có đất ẩm để hở) giảm 20 g. Giả định đơn giản mặt đất dưới tán ở Chậu M bay hơi gần bằng Chậu N, ước tính phần nước mất qua lá chiếm bao nhiêu phần trăm tổng lượng nước mất của Chậu M?',
-              'Look at the arrow diagram (hypothetical 6 h data under identical conditions): Pot M (plant + bare soil) lost 80 g; Pot N (bare soil only) lost 20 g. Under the simplifying assumption that soil under Pot M’s canopy evaporates like Pot N, estimate what percentage of Pot M’s total loss came from leaves.'
+              'Sau 6 giờ (giả sử): Chậu M (cây, đất hở) giảm 80 g; Chậu N (đất hở) giảm 20 g. Giả định đất dưới tán bay hơi như N, lá chiếm mấy phần trăm?',
+              'After 6 h (sample): Pot M (plant, bare soil) lost 80 g; Pot N (bare soil) lost 20 g. Assuming canopy soil evaporates like N, what percent came from leaves?'
             ),
             options: [
-              opt('Chiếm 25% tổng lượng nước mất của Chậu M', 'Accounts for 25% of Pot M’s total loss', false, q('25% (20/80) là phần bay hơi trực tiếp từ đất, không phải phần qua lá.', '25% (20/80) is direct soil evaporation, not leaf transpiration.')),
-              opt('Chiếm 75% tổng lượng nước mất của Chậu M', 'Accounts for 75% of Pot M’s total loss', true, q('Chính xác! Phần qua lá ước tính là 80 − 20 = 60 g; 60 / 80 = 75% (theo giả định đất dưới tán bay hơi như Chậu N).', 'Exact! Leaf loss is estimated at 80 − 20 = 60 g; 60 / 80 = 75% (assuming canopy-shaded soil evaporates like Pot N).')),
-              opt('Chiếm 60% tổng lượng nước mất của Chậu M', 'Accounts for 60% of Pot M’s total loss', false, q('60 g là khối lượng nước mất qua lá, không phải 60% vì mẫu số là 80 g.', '60 g is the mass lost via leaves, not 60%, since total loss is 80 g.')),
-              opt('Chiếm 80% tổng lượng nước mất của Chậu M', 'Accounts for 80% of Pot M’s total loss', false, q('80 g là tổng độ giảm của cả đất và lá, chưa trừ 20 g bay hơi đất.', '80 g is total loss from soil plus leaves before subtracting 20 g.'))
+              opt('Chiếm 25% tổng lượng nước mất của Chậu M', 'Accounts for 25% of Pot M’s total loss', false, q('Đây là phần của đất. Đề hỏi phần qua lá.', 'This is the soil’s share. The question asks for the leaves’ share.')),
+              opt('Chiếm 75% tổng lượng nước mất của Chậu M', 'Accounts for 75% of Pot M’s total loss', true, q('Chính xác! Phần qua lá ước tính là 80 − 20 = 60 g; 60 / 80 = 75% (theo giả định đất dưới tán bay hơi như Chậu N).', 'Right! Leaf loss is estimated at 80 − 20 = 60 g; 60 / 80 = 75% (assuming canopy-shaded soil evaporates like Pot N).')),
+              opt('Chiếm 60% tổng lượng nước mất của Chậu M', 'Accounts for 60% of Pot M’s total loss', false, q('60 là số gam, không phải số phần trăm. Hãy so với tổng lượng mất.', '60 is a number of grams, not a percentage. Compare it with the total loss.')),
+              opt('Chiếm 80% tổng lượng nước mất của Chậu M', 'Accounts for 80% of Pot M’s total loss', false, q('80 là số gam mất của cả đất lẫn lá. Hãy tách riêng phần của lá.', '80 is the grams lost from soil and leaves together. Separate the leaves’ part.'))
             ],
             explain: q('Phép trừ 80 − 20 = 60 g (60/80 = 75%) dựa trên giả định đơn giản đất dưới tán bay hơi gần bằng chậu đất hở N; thực tế tán lá che nắng gió nên bay hơi đất dưới tán có thể khác.', 'Subtracting 80 − 20 = 60 g (75%) uses the simplifying assumption that soil under the canopy evaporates like bare Pot N; in reality canopy shade and shelter can alter soil evaporation.'),
             variants: [
               {
                 prompt: q(
-                  'Số liệu giả sử sau 6 giờ cùng điều kiện: Chậu M (có cây, đất hở) giảm 100 g; Chậu N (chỉ có đất ẩm để hở) giảm 20 g. Giả định đơn giản mặt đất dưới tán bay hơi gần bằng Chậu N, ước tính phần thoát hơi qua lá chiếm bao nhiêu phần trăm tổng lượng nước mất của Chậu M?',
-                  'Hypothetical 6 h data under identical conditions: Pot M (plant + bare soil) lost 100 g; Pot N (bare soil only) lost 20 g. Assuming soil under the canopy evaporates like Pot N, estimate what percentage of Pot M’s total loss came from leaves.'
+                  'Sau 6 giờ (giả sử): Chậu M (cây, đất hở) giảm 100 g; Chậu N (đất hở) giảm 20 g. Giả định đất dưới tán bay hơi như N, lá chiếm mấy phần trăm?',
+                  'After 6 h (sample): Pot M (plant, bare soil) lost 100 g; Pot N (bare soil) lost 20 g. Assuming canopy soil evaporates like N, what percent came from leaves?'
                 ),
                 options: [
                   opt('Chiếm 20% tổng lượng nước mất của Chậu M', 'Accounts for 20% of Pot M’s total loss', false, q('20% là phần bay hơi từ mặt đất.', '20% is direct soil evaporation.')),
                   opt('Chiếm 80% tổng lượng nước mất của Chậu M', 'Accounts for 80% of Pot M’s total loss', true, q('Đúng! (100 − 20) / 100 = 80% (theo giả định đất dưới tán bay hơi gần bằng Chậu N).', 'Right! (100 − 20) / 100 = 80% (assuming shaded soil evaporates like Pot N).')),
-                  opt('Chiếm 75% tổng lượng nước mất của Chậu M', 'Accounts for 75% of Pot M’s total loss', false, q('Hãy chia 80 g cho tổng 100 g.', 'Divide 80 g by the 100 g total.')),
+                  opt('Chiếm 75% tổng lượng nước mất của Chậu M', 'Accounts for 75% of Pot M’s total loss', false, q('Xem lại: phần qua lá chiếm bao nhiêu trong tổng của Chậu M?', 'Check again: how much of Pot M’s total went through the leaves?')),
                   opt('Chiếm 100% tổng lượng nước mất của Chậu M', 'Accounts for 100% of Pot M’s total loss', false, q('Chậu M để hở đất nên vẫn có phần bay hơi từ đất.', 'Pot M has bare soil, so soil evaporation still occurs.'))
                 ],
                 explain: q('Phần qua lá ước tính là 100 − 20 = 80 g (80%) với giả định đất dưới tán bay hơi gần bằng Chậu N; thực tế đất dưới tán có thể bay hơi khác do được che bớt nắng gió.', 'Estimated leaf loss is 100 − 20 = 80 g (80%) assuming canopy soil evaporates like Pot N; in reality canopy shade can change soil evaporation.')
@@ -373,30 +412,28 @@
             kind: 'find-error',
             type: 'mcq',
             skills: ['reason', 'concept'],
-            prompt: q(
-              'Nam cân Chậu A (có cây, đất bọc kín) thấy sau 5 giờ giảm 50 g nên kết luận: "Rễ cây đã hút đúng 50 g nước và toàn bộ 50 g đó thoát hết qua lá." Kết luận của Nam sai ở điểm nào?',
-              'Nam weighs Pot A (plant, wrapped soil), sees a 50 g drop after 5 h, and concludes: "The roots absorbed exactly 50 g of water and all 50 g transpired through the leaves." Where is Nam wrong?'
-            ),
-            options: [
-              opt('Đồng nhất nước thoát hơi với tổng nước rễ hút', 'Equates transpired water with total root uptake', true, q('Đúng! Cây còn giữ lại một phần nhỏ nước cho quang hợp và sinh trưởng; phần đó vẫn nằm trên cân nên nước rễ hút lớn hơn 50 g một ít.', 'Right! A small fraction stays in the plant for photosynthesis and growth on the scale, so total root uptake slightly exceeds 50 g.')),
-              opt('Quên trừ khối lượng đất khô bị gió thổi bay', 'Forgot to subtract dry soil blown away by wind', false, q('Đất của Chậu A đã được bọc kín nên gió không thổi bay đất.', 'Pot A’s soil is wrapped, so wind does not blow soil away.')),
-              opt('Cân cả hệ không bao giờ phát hiện được hơi nước', 'Whole-pot weighing can never detect water vapour loss', false, q('Cân cả hệ đo được độ giảm khối lượng do hơi nước thoát ra không khí.', 'Whole-pot weighing does detect mass lost as water vapour.')),
-              opt('Rễ cây chỉ hút nước vào ban đêm chứ không hút ban ngày', 'Plant roots absorb water only at night, not by day', false, q('Rễ hút nước mạnh vào ban ngày khi lá thoát hơi nước tạo lực kéo.', 'Roots absorb water strongly by day as transpiration pulls water up.'))
-            ],
-            explain: q('Không được đồng nhất nước rễ hút với nước thoát hơi: phần nước giữ lại trong cơ thể cây vẫn nằm trên đĩa cân, nên độ giảm 50 g phản ánh lượng nước thoát ra không khí.', 'Do not equate uptake with transpiration: water retained inside the plant remains on the scale, so the 50 g loss reflects water leaving to air.'),
+              prompt: q('Nam tưới 90 g nước, bọc kín đất chậu cây rồi cân. Sau 5 giờ, cân giảm 63 g. Nam kết luận: “Cây đã giữ 27 g nước trong thân lá.” Nam sai ở đâu?',
+                'Nam adds 90 g of water, seals the soil of a potted plant and weighs it. After 5 hours the scale drops 63 g. Nam says: “The plant kept 27 g in its stem and leaves.” What is wrong?'),
+              options: [
+                opt('Nam chưa xét phần nước còn nằm lại trong đất', 'Nam ignored the water still lying in the soil', true, q('Đúng! Cân cả chậu không cho biết nước còn lại nằm ở đất hay ở cây.', 'Right! Weighing the whole pot cannot tell whether the remaining water is in soil or plant.')),
+                opt('Nam chưa xét phần nước lọt qua lớp bọc đất', 'Nam ignored the water that leaked past the wrap', false, q('Nước đã lọt ra ngoài thì nằm trong 63 g cân giảm, không nằm trong phần còn lại.', 'Water that leaked out is part of the 63 g drop, not part of what remains.')),
+                opt('Nam trừ sai, nước còn lại phải là 153 g', 'Nam subtracted wrongly: 153 g must remain', false, q('Phép trừ không sai. Hãy nghĩ xem nước còn lại đang ở chỗ nào.', 'The subtraction is fine. Think about where the remaining water is.')),
+                opt('Nam quên rằng rễ chỉ hút được 63 g nước', 'Nam forgot that roots took up only 63 g', false, q('Độ giảm cho biết nước đã rời chậu, không cho biết rễ hút bao nhiêu.', 'The drop shows water that left the pot, not how much the roots took up.'))
+              ],
+              explain: q('Cân đo cả hệ. Còn lại 27 g trong chậu, nhưng cân không tách được phần ở đất với phần ở trong cây.',
+                'The scale weighs the whole system. 27 g stays in the pot, but the scale cannot split soil water from plant water.'),
             variants: [
               {
-                prompt: q(
-                  'Lan cân chậu cây có đất bọc kín thấy sau 4 giờ giảm 36 g rồi ghi vào báo cáo: "Cây không giữ lại giọt nước nào, mọi giọt nước rễ hút đều thoát hơi hết." Nhận xét nào chỉ đúng lỗi sai của Lan?',
-                  'Lan weighs a covered-soil plant pot, sees a 36 g drop after 4 h, and writes: "The plant kept zero water; every drop roots absorbed transpired." Which statement identifies Lan’s error?'
-                ),
-                options: [
-                  opt('Đồng nhất nước thoát hơi với tổng nước rễ hút', 'Equates transpired water with total root uptake', true, q('Chính xác! Một phần nhỏ nước rễ hút được giữ lại cho quang hợp, sức trương và lớn lên.', 'Exact! A small share of absorbed water is retained for photosynthesis, turgor, and growth.')),
-                  opt('Phải trừ khối lượng chậu rỗng mới ra nước thoát', 'Must subtract the empty pot’s mass first', false, q('Chậu rỗng nặng như nhau trước và sau khi cân, nên độ giảm 36 g đã là nước thoát; không cần trừ khối lượng chậu.', 'The empty pot weighs the same before and after, so the 36 g drop is already the water lost; no subtraction needed.')),
-                  opt('Màng bọc kín làm lá ngừng thoát hơi hoàn toàn', 'Plastic wrap stopped leaf transpiration completely', false, q('Màng bọc chỉ che đất, không bọc lá.', 'The wrap covers only the soil, not the leaves.')),
-                  opt('Thời gian 4 giờ quá dài nên cân bị sai số hoàn toàn', 'Four hours is too long so scales fail completely', false, q('4 giờ là khoảng thời gian hợp lý cho thí nghiệm cân chậu.', 'Four hours is a reasonable duration for a pot-weighing trial.'))
-                ],
-                explain: q('Phần lớn nước rễ hút thoát hơi qua lá (thường ~97–99% ở nhiều loài), nhưng một phần nhỏ được giữ lại cho quang hợp, sức trương và sinh trưởng (tỉ lệ đổi theo loài và điều kiện) nên vẫn nằm trên cân.', 'Most absorbed water transpires (often ~97–99% in many plants), yet a small share stays for photosynthesis, turgor, and growth (varying by species and conditions) and remains on the scale.')
+              prompt: q('Lan tưới 70 g nước, bọc kín đất chậu cây rồi cân. Sau 4 giờ, cân giảm 41 g. Lan ghi: “Rễ đã hút hết 70 g.” Lan sai ở đâu?',
+                'Lan adds 70 g of water, seals the soil of a potted plant and weighs it. After 4 hours the scale drops 41 g. Lan writes: “The roots took up all 70 g.” What is wrong?'),
+              options: [
+                opt('Số cân không cho biết rễ đã hút bao nhiêu', 'The scale does not show how much roots took up', true, q('Đúng! Phần nước còn lại có thể vẫn nằm trong đất, chưa vào rễ.', 'Right! The remaining water may still be in the soil, not yet in the roots.')),
+                opt('Nước tưới đã bay hơi hết qua lớp bọc đất', 'All the added water escaped through the wrap', false, q('Nếu vậy cân phải giảm đủ 70 g.', 'Then the scale would have dropped the full 70 g.')),
+                opt('Phép trừ sai, nước còn lại phải là 111 g', 'The subtraction is off: 111 g must remain', false, q('Nước còn lại không thể nhiều hơn nước đã tưới.', 'What remains cannot exceed what was added.')),
+                opt('Cân giảm 41 g là do nước đọng ngoài chậu', 'The 41 g drop is water stuck outside the pot', false, q('Nước đọng trên chậu vẫn được cân, không làm cân giảm.', 'Water stuck on the pot is still weighed, so it causes no drop.'))
+              ],
+              explain: q('Còn 70 − 41 = 29 g ở trong chậu, có thể ở đất, ở rễ hoặc ở thân lá.',
+                '70 − 41 = 29 g stays in the pot, in soil, roots, stem or leaves.')
               }
             ]
           },
@@ -405,17 +442,16 @@
             kind: 'what-if',
             type: 'mcq',
             skills: ['reason', 'apply'],
-            prompt: q(
-              'Giả sử giữ nguyên hai chậu đối chứng nhưng chuyển từ góc râm mát sang nơi có nắng ấm và gió nhẹ (không khí khô hơn). Độ giảm khối lượng sau cùng 6 giờ nhiều khả năng đổi thế nào?',
-              'Suppose both control pots are moved from cool shade to a warm, sunny spot with a light dry breeze. How will mass loss over the same 6 hours likely change?'
-            ),
-            options: [
-              opt('Cả hai chậu đều giảm khối lượng nhiều hơn trước', 'Both pots likely lose more mass than before', true, q('Đúng! Nắng ấm, gió nhẹ và không khí khô thúc đẩy cả thoát hơi qua lá lẫn bay hơi ở đất.', 'Right! Warm sun, breeze, and drier air boost both leaf transpiration and soil evaporation.')),
-              opt('Chỉ chậu đất hở tăng, còn chậu có cây đứng yên', 'Only bare soil increases while the plant stays flat', false, q('Ánh sáng, nhiệt độ và gió cũng làm tăng mạnh thoát hơi nước qua khí khổng.', 'Light, warmth, and wind also strongly increase stomatal transpiration.')),
-              opt('Cả hai chậu đều giảm khối lượng ít hơn trước', 'Both pots likely lose less mass than before', false, q('Nắng ấm và gió khô làm hơi nước khuếch tán nhanh hơn, không chậm đi.', 'Warm sun and dry breeze speed up vapour diffusion rather than slowing it.')),
-              opt('Chỉ chậu có cây tăng, còn chậu đất hở không đổi', 'Only the planted pot rises while bare soil is flat', false, q('Nắng ấm và gió cũng làm nước trên bề mặt đất hở bay hơi nhanh hơn.', 'Warm sun and breeze also speed up evaporation from bare soil.'))
-            ],
-            explain: q('Ánh sáng, nhiệt độ cao hơn, độ ẩm thấp hơn và gió nhẹ đều có xu hướng làm tăng cả thoát hơi nước qua lá và bay hơi mặt đất.', 'Higher light, warmer air, lower humidity, and light wind all tend to increase both transpiration and soil evaporation.')
+              prompt: q('Chậu A (có cây) bọc kín đất, chậu B (không cây) để hở đất ẩm. Đổi cả hai sang chậu miệng rộng gấp đôi, cây và đất như cũ. Độ giảm cân đổi thế nào?',
+                'Pot A (plant) has sealed soil; Pot B (no plant) has open moist soil. Both move to pots with twice the opening; plant and soil stay the same. How do the losses change?'),
+              options: [
+                opt('Chậu B giảm nhiều hơn, chậu A gần như cũ', 'Pot B loses more; Pot A hardly changes', true, q('Đúng! Mặt đất hở rộng hơn chỉ làm chậu B bay hơi nhiều hơn; chậu A đã bọc kín.', 'Right! A wider open surface only speeds up Pot B; Pot A is sealed.')),
+                opt('Chậu A giảm nhiều hơn, chậu B gần như cũ', 'Pot A loses more; Pot B hardly changes', false, q('Chậu A bọc kín đất. Vậy mặt đất rộng hơn có tác dụng gì với chậu A không?', 'Pot A’s soil is sealed. Would a wider soil surface matter to it?')),
+                opt('Cả hai chậu đều giảm nhiều gấp đôi trước', 'Both pots lose twice as much as before', false, q('Cây ở chậu A vẫn chừng ấy lá. Xem lại nước chậu A đi ra bằng đường nào.', 'Pot A’s plant has the same leaves. Check which way its water leaves.')),
+                opt('Cả hai chậu vẫn giữ nguyên độ giảm cũ', 'Both pots keep the same loss as before', false, q('Chậu B mất nước qua mặt đất hở, mà mặt đất ấy vừa rộng thêm.', 'Pot B loses water through its open soil, and that surface just got wider.'))
+              ],
+              explain: q('Mỗi chậu mất nước theo một đường: A qua lá, B qua mặt đất hở. Miệng chậu rộng chỉ tác động tới B.',
+                'Each pot loses water one way: A through leaves, B through open soil. A wider opening affects only B.')
           },
           {
             id: 'b7wb-p5',
@@ -423,14 +459,14 @@
             type: 'mcq',
             skills: ['reason', 'concept'],
             prompt: q(
-              'Nếu màng bọc đất ở Chậu A (chậu có cây) bị rách một lỗ lớn trong suốt thí nghiệm, ước lượng lượng nước thoát qua lá từ độ giảm khối lượng của Chậu A sẽ lệch theo hướng nào?',
-              'If the soil wrap on Pot A (planted pot) tears open during the trial, how will that bias the estimate of leaf transpiration from Pot A’s mass loss?'
+              'Nếu màng bọc đất ở Chậu A (có cây) bị rách lỗ lớn khi thí nghiệm, ước lượng nước thoát qua lá từ độ giảm cân sẽ lệch hướng nào?',
+              'If Pot A’s soil wrap tears wide open during the trial, how will that bias the leaf transpiration estimate from Pot A’s scale drop?'
             ),
             options: [
-              opt('Ước lượng bị cao hơn thực tế do cộng thêm bay hơi đất', 'Overestimates leaf loss by adding soil evaporation', true, q('Chuẩn! Nước bay hơi qua chỗ rách làm cân giảm thêm, khiến phần gán cho lá bị thổi phồng.', 'Spot on! Extra soil evaporation escapes through the tear, inflating the loss attributed to leaves.')),
-              opt('Ước lượng bị thấp hơn thực tế vì đất hút thêm không khí', 'Underestimates leaf loss as soil pulls in extra air', false, q('Chỗ rách khiến hơi nước thoát thêm ra ngoài chứ không làm chậu nặng thêm.', 'A tear lets extra water vapour escape rather than adding mass.')),
-              opt('Ước lượng không đổi vì đất có cây không bao giờ bay hơi', 'Unchanged because soil with a plant never evaporates', false, q('Mặt đất ẩm vẫn bay hơi trực tiếp nếu không được che kín.', 'Moist soil still evaporates directly whenever exposed.')),
-              opt('Ước lượng giảm về 0 g vì rễ cây ngừng hút nước ngay lập tức', 'Drops to 0 g because roots stop absorbing water at once', false, q('Màng bọc rách không làm rễ cây ngừng hút nước.', 'A torn wrap does not stop roots from absorbing water.'))
+              opt('Cao hơn thực tế do cộng thêm bay hơi đất', 'Overestimates leaf loss by adding soil evaporation', true, q('Đúng! Nước bay hơi qua chỗ rách làm cân giảm thêm, khiến phần gán cho lá bị thổi phồng.', 'Right! Extra soil evaporation escapes through the tear, inflating the loss attributed to leaves.')),
+              opt('Thấp hơn thực tế vì đất hút thêm không khí', 'Underestimates leaf loss as soil pulls in extra air', false, q('Chỗ rách khiến hơi nước thoát thêm ra ngoài chứ không làm chậu nặng thêm.', 'A tear lets extra water vapour escape rather than adding mass.')),
+              opt('Không đổi vì đất có cây không bao giờ bay hơi', 'Unchanged because soil with a plant never evaporates', false, q('Mặt đất ẩm vẫn bay hơi trực tiếp nếu không được che kín.', 'Moist soil still evaporates directly whenever exposed.')),
+              opt('Giảm về 0 g vì rễ cây ngừng hút nước ngay', 'Drops to 0 g because roots stop absorbing at once', false, q('Màng bọc rách không làm rễ cây ngừng hút nước.', 'A torn wrap does not stop roots from absorbing water.'))
             ],
             explain: q('Độ kín của màng bọc là điều kiện quan trọng: nếu hở, độ giảm khối lượng gồm cả bay hơi đất nên ước lượng thoát hơi ở lá sẽ cao hơn thực tế.', 'An intact wrap is critical: any opening adds soil evaporation to the scale drop, overestimating leaf transpiration.')
           }
@@ -445,17 +481,16 @@
             kind: 'real-world',
             type: 'mcq',
             skills: ['reason', 'apply'],
-            prompt: q(
-              'Số liệu giả sử: một nhóm học sinh cân chậu cà chua (đất che) thấy giảm 48 g trong 4 giờ nắng trưa, rồi kết luận mọi cây trong vườn trường đều mất đúng 12 g nước mỗi giờ suốt cả ngày đêm. Nhận xét nào nêu đúng giới hạn suy luận của kết luận đó?',
-              'Hypothetical data: students weigh a covered tomato pot, see a 48 g drop over 4 midday hours, and claim every plant in the school garden loses 12 g per hour day and night. Which critique states the inference limit accurately?'
-            ),
-            options: [
-              opt('Nhóm chia sai 48 cho 4 vì kết quả phải là 14 g mỗi giờ', 'They misdivided 48 by 4, which should be 14 g/h', false, q('48 : 4 = 12 đúng về số học; lỗi nằm ở việc suy rộng quá phạm vi thí nghiệm.', '48 ÷ 4 = 12 is arithmetically fine; the error is overgeneralising.')),
-              opt('Không thể suy rộng vì tốc độ đổi theo loài, lá và buổi trong ngày', 'Rates vary by species, leaf area, and time of day', true, q('Chính xác! Nắng trưa khác ban đêm, và mỗi loài có diện tích lá, mật độ khí khổng khác nhau.', 'Exact! Midday sun differs from night, and species vary in leaf area and stomata.')),
-              opt('Kết luận hoàn toàn đúng miễn là mọi chậu đều dùng cùng loại đất', 'Fully valid as long as every pot uses the same soil type', false, q('Ngay cả cùng loại đất, tốc độ thoát hơi vẫn thay đổi mạnh theo loài cây và thời tiết.', 'Even with identical soil, transpiration still shifts sharply with species and weather.')),
-              opt('Chỉ cần cân thêm 1 giờ nữa vào buổi trưa là suy được cho cả đêm', 'Weighing 1 extra midday hour lets you predict night loss', false, q('Ban đêm nhiều loài đóng bớt khí khổng và trời mát hơn nên tốc độ khác hẳn buổi trưa.', 'At night many plants narrow stomata in cooler air, so rates differ sharply from midday.'))
-            ],
-            explain: q('Phép đo ở một loài cây trong 4 giờ nắng trưa chỉ phản ánh đúng điều kiện đó; không được suy rộng tuyến tính cho cả ngày đêm hay cho mọi loài cây khác.', 'A 4-hour midday trial on one species reflects only those conditions and cannot be extrapolated linearly to night-time or other species.')
+              prompt: q('Chậu cà chua bọc kín đất giảm 48 g trong 4 giờ trưa (giả sử). Muốn biết cây mất bao nhiêu nước trong cả ngày đêm, nên làm gì?',
+                'A tomato pot with sealed soil loses 48 g over 4 midday hours (assumed). To find the plant’s water loss over a full day and night, what should you do?'),
+              options: [
+                opt('Lấy 12 g mỗi giờ rồi nhân với 24 giờ', 'Take 12 g per hour and multiply by 24 hours', false, q('Cách này coi ban đêm cũng nắng nóng như buổi trưa.', 'This treats the night as if it were as hot and sunny as midday.')),
+                opt('Cân tiếp cả sáng, chiều, đêm rồi cộng lại', 'Weigh morning, evening and night too, then add', true, q('Đúng! Mỗi buổi cây mất nước một mức khác nhau, nên phải đo từng buổi.', 'Right! The loss differs through the day, so measure each part.')),
+                opt('Cân lại 4 giờ trưa hôm sau rồi nhân với 6', 'Weigh 4 midday hours again, then multiply by 6', false, q('Đo lại buổi trưa vẫn chưa cho biết gì về ban đêm.', 'Repeating midday still says nothing about the night.')),
+                opt('Cân thêm một cây khác loài vào giờ trưa', 'Weigh a different species at midday as well', false, q('Cây khác loài không cho biết ban đêm cây cà chua này mất bao nhiêu.', 'Another species does not show what this tomato loses at night.'))
+              ],
+              explain: q('Số đo chỉ đúng cho lúc đo. Muốn biết cả ngày đêm thì phải cân đủ các buổi của chính cây đó.',
+                'A reading only holds for the time it was taken. For a full day, weigh that same plant through every part of it.')
           },
           {
             id: 'b7wb-a2',
@@ -463,16 +498,16 @@
             type: 'mcq',
             skills: ['apply', 'concept'],
             prompt: q(
-              'Trong vườn rau, nông dân thường phủ lớp rơm khô lên mặt đất quanh gốc (che đất nhưng để thân lá đón nắng). Biện pháp này giảm chủ yếu phần nước mất nào?',
-              'In vegetable gardens, farmers often lay dry straw mulch over soil around stems while leaving leaves in the sun. Which water loss does this mainly reduce?'
+              'Lan muốn kiểm tra xem đặt cây trước quạt gió có làm cây thoát hơi nhanh hơn không. Cặp chậu nào (đều bọc kín đất) cho phép so sánh công bằng?',
+              'Lan wants to test whether placing a plant in front of a fan speeds up transpiration. Which pair of wrapped-soil pots makes a fair test?'
             ),
             options: [
-              opt('Giảm bay hơi trực tiếp từ mặt đất, cây vẫn thoát hơi qua lá', 'Cuts direct soil evaporation while leaves keep transpiring', true, q('Đúng! Lớp rơm giữ ẩm mặt đất giống màng bọc, giúp nước dành nhiều hơn cho rễ cây.', 'Right! Straw slows soil evaporation like a cover, saving more moisture for roots.')),
-              opt('Chặn hoàn toàn thoát hơi nước qua lá để cây không cần tưới', 'Blocks all leaf transpiration so plants need zero water', false, q('Lớp rơm chỉ che đất, không che lá; cây vẫn cần thoát hơi để kéo nước và khoáng.', 'Straw covers soil, not leaves; plants still need transpiration to pull water and minerals.')),
-              opt('Ngăn rễ cây hút nước từ đất để đất luôn giữ nguyên độ ẩm', 'Stops roots from absorbing soil water so soil stays wet', false, q('Ngược lại, phủ rơm giúp giữ nước trong đất cho rễ cây hút hiệu quả hơn.', 'On the contrary, mulch conserves soil water so roots can absorb it more effectively.')),
-              opt('Làm tăng bay hơi ở đất để kéo thêm hơi nước từ không khí xuống', 'Boosts soil evaporation to pull extra vapour down from air', false, q('Phủ rơm làm giảm bay hơi mặt đất, không làm tăng.', 'Mulch reduces soil evaporation rather than increasing it.'))
+              opt('Hai cây cùng loài, cùng cỡ: một trước quạt, một lặng gió', 'Two matching plants: one by the fan, one in still air', true, q('Đúng! Chỉ thay đổi yếu tố gió và giữ giống nhau loài, cỡ cây, nắng và thời gian.', 'Right! Only wind changes while species, plant size, light, and duration stay equal.')),
+              opt('Một cây lớn trước quạt và một cây nhỏ trong phòng kín', 'One large plant by the fan and one small plant indoors', false, q('Khác cả cỡ cây lẫn môi trường nên không biết chênh lệch do gió hay do diện tích lá.', 'Both plant size and room conditions differ, confounding the effect of wind.')),
+              opt('Một cây trước quạt ngoài nắng và một cây trong bóng râm', 'One plant by the fan in sun and one in deep shade', false, q('Ánh sáng khác nhau cũng làm đổi tốc độ thoát hơi nên không tách riêng được tác dụng của gió.', 'Different light levels also change transpiration, so wind cannot be isolated.')),
+              opt('Một cây trước quạt suốt 4 giờ và một cây cân trong 2 giờ', 'One plant by the fan for 4 hours and one weighed for 2 h', false, q('Thời gian đo khác nhau làm tổng lượng nước mất không so trực tiếp được.', 'Different durations prevent a direct comparison of total water loss.'))
             ],
-            explain: q('Phủ rơm rạ hạn chế nắng và gió tiếp xúc trực tiếp với mặt đất nên giảm bay hơi ở đất, trong khi cây vẫn tiếp tục trao đổi nước bình thường qua lá.', 'Straw mulch shields soil from sun and wind to cut soil evaporation while allowing normal water transport and transpiration through leaves.')
+            explain: q('Muốn kiểm tra tác động của gió, chỉ thay đổi yếu tố gió và giữ cố định loài cây, cỡ tán lá, ánh sáng, nhiệt độ và thời gian đo.', 'To test wind alone, change only airflow while keeping species, leaf area, light, temperature, and duration identical.')
           },
           {
             id: 'b7wb-a3',
@@ -480,12 +515,12 @@
             type: 'open',
             skills: ['apply', 'reason'],
             prompt: q(
-              'Nếu em tự thiết kế thí nghiệm cân hai chậu cây ở nhà để kiểm tra xem phủ rơm khô lên mặt đất có giúp tiết kiệm nước không, em sẽ giữ cố định những yếu tố nào và nêu giới hạn gì khi rút kết luận?',
-              'If you design a home two-pot weighing trial to test whether dry straw mulch saves water, which variables will you hold constant and what inference limit will you note?'
+              'Em cân hai chậu cây để xem phủ rơm khô có làm đất bớt bay hơi không. Em giữ giống nhau những gì? Kết quả chưa cho phép kết luận điều gì?',
+              'You weigh two plant pots to see whether dry straw makes soil lose less water. What do you keep the same? What can the result not tell you?'
             ),
             points: [
               q('Giữ cố định loài cây, cỡ chậu, lượng nước tưới, thời gian và điều kiện nắng gió.', 'Hold species, pot size, watering, duration, and sun/wind constant.'),
-              q('Nêu giới hạn suy luận và không đồng nhất độ giảm cân với tổng nước rễ hút.', 'State inference limits and do not equate mass loss with total root uptake.')
+              q('Nêu giới hạn: chỉ đúng cho điều kiện đã thử; độ giảm cân không phải tổng nước rễ hút.', 'State the limits: only for the tested conditions; mass loss is not total root uptake.')
             ],
             model: q(
               'Em dùng hai chậu cùng cỡ, cùng loài cây có tán lá tương đương, tưới cùng lượng nước, đặt cạnh nhau cùng nắng gió và cân cùng khoảng thời gian (một chậu phủ rơm, một chậu để hở). Kết luận chỉ áp dụng cho điều kiện đã thử và không đồng nhất độ giảm cân với tổng nước rễ hút.',
@@ -505,7 +540,7 @@
           { id: 'b7wb-r1', front: q('Vì sao chậu cây vẫn giảm khối lượng khi mặt đất đã bọc kín?', 'Why does a plant pot still lose mass when soil is sealed?'), back: q('Vì rễ vẫn hút nước trong đất, mạch gỗ đưa lên lá và hơi nước thoát ra không khí qua khí khổng.', 'Roots still absorb soil water, xylem carries it to leaves, and vapour escapes via stomata.') },
           { id: 'b7wb-r2', front: q('Vai trò của chậu đối chứng chỉ có đất ẩm để hở là gì?', 'What is the role of the bare-soil control pot?'), back: q('Đo riêng phần nước bay hơi trực tiếp từ đất trong cùng thời gian và điều kiện để tách khỏi thoát hơi ở lá.', 'It measures direct soil evaporation under the same time and weather to separate it from leaf transpiration.') },
           { id: 'b7wb-r3', front: q('Cân cả hệ đo được lượng nước nào?', 'Which water flow does whole-pot weighing measure?'), back: q('Đo gần đúng lượng nước thoát ra không khí (nếu không rơi vãi); không đo trực tiếp phần nước giữ lại bên trong cây.', 'It approximates water escaping into the air (with no spills), not the water retained inside the plant.') },
-          { id: 'b7wb-r4', front: q('Vì sao không đồng nhất nước rễ hút với nước thoát hơi?', 'Why not equate root water uptake with transpiration?'), back: q('Phần lớn nước rễ hút thoát qua lá (thường ~97–99% tùy loài và điều kiện), còn một phần nhỏ được giữ lại cho quang hợp, sức trương và sinh trưởng.', 'Most absorbed water transpires (often ~97–99% depending on species and conditions), while a small share stays for photosynthesis, turgor, and growth.') },
+          { id: 'b7wb-r4', front: q('Vì sao không đồng nhất nước rễ hút với nước thoát hơi?', 'Why not equate root water uptake with transpiration?'), back: q('Phần lớn nước rễ hút thoát qua lá, một phần nhỏ giữ lại cho quang hợp và sinh trưởng. Có lúc trưa nắng, lá thoát nhiều hơn rễ hút.', 'Most absorbed water transpires and a small share stays for photosynthesis and growth. At hot midday, leaves may lose more than roots take up.') },
           { id: 'b7wb-r5', front: q('Giới hạn suy luận của một lần cân chậu là gì?', 'What are the inference limits of a single pot trial?'), back: q('Kết quả thay đổi theo ánh sáng, nhiệt độ, độ ẩm, gió, diện tích lá, loài cây và độ kín màng bọc nên không suy rộng tùy tiện.', 'Results depend on light, heat, humidity, wind, leaf area, species, and wrap seal, so avoid broad extrapolation.') }
         ]
       }

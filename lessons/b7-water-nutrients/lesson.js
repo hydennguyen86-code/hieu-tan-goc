@@ -16,7 +16,15 @@
   var ORANGE = '#ea580c', PURPLE = '#7c3aed', TEAL = '#0d9488', AMBER = '#f59e0b', YELLOW = '#eab308';
   var SOIL = '#d6a76c', SOIL_D = '#92400e', GLASS = '#0284c7';
 
-  function T(x, y, vi, en, o) { return S.t(x, y, vi, en, Object.assign({ size: 22, weight: 700, fill: INK }, o || {})); }
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var sz = o.size || 22, anchor = o.anchor || 'middle', fill = o.fill || INK, w = o.weight || 700;
+    var enSz = Math.min(18, sz - 2), gap = Math.max(25, Math.round(sz * 1.15));
+    var viEl = '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + sz + '" font-weight="' + w + '" fill="' + fill + '">' + vi + '</text>';
+    /* same words in both languages: no class, or English mode would hide the label */
+    if (!en || en === vi) return '<g class="bi-svg">' + viEl.replace(' class="vi"', '') + '</g>';
+    return '<g class="bi-svg">' + viEl + '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + enSz + '" font-weight="600" fill="' + fill + '">' + en + '</text></g>';
+  }
   function rect(x, y, w, h, fill, stroke, rx, sw) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + (rx ? ' rx="' + rx + '"' : '') +
       ' fill="' + (fill || 'none') + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 2.5) + '"' : '') + '/>';
@@ -55,6 +63,37 @@
     return s;
   }
 
+  /* ---- small food drawings, each about 44 px wide around (0,0); at(x, y, k, drawing) puts one on the picture ---- */
+  function at(x, y, k, s) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + s + '</g>'; }
+  function dish(x, y, r) { return circ(x, y, r, '#ffffff', '#94a3b8', 2.5) + circ(x, y, r - 7, null, '#e2e8f0', 2); }
+  function dots(list, r, fill) { return list.map(function (p) { return circ(p[0], p[1], r, fill, null, 0); }).join(''); }
+  var BOWL = path('M-22,-1 Q-19,20 -8,20 L8,20 Q19,20 22,-1 Z', '#bfdbfe', '#1e40af', 2);
+  var FOOD = {
+    rice: path('M-20,-1 Q-14,-20 0,-20 Q14,-20 20,-1 Z', '#ffffff', '#94a3b8', 2) + dots([[-8, -8], [0, -13], [8, -8], [1, -5]], 1.6, '#cbd5e1') + BOWL,
+    sticky: path('M-22,14 Q-20,-16 0,-16 Q20,-16 22,14 Z', '#f8fafc', '#94a3b8', 2) + dots([[-12, 4], [-5, -6], [5, -8], [12, 3], [0, 4], [-6, 9], [8, 9]], 2.2, '#cbd5e1'),
+    friedRice: path('M-22,14 Q-20,-16 0,-16 Q20,-16 22,14 Z', '#fcd34d', '#b45309', 2) + dots([[-12, 4], [-5, -6], [5, -8], [12, 3], [0, 4], [-6, 9], [8, 9]], 2.2, '#b45309'),
+    potato: path('M-21,3 C-23,-12 -7,-17 5,-13 C19,-13 25,1 19,10 C9,19 -17,17 -21,3 Z', '#d6a76c', '#92400e', 2) + dots([[-9, -2], [3, 6], [9, -4]], 1.8, '#92400e'),
+    fries: [[-14, -10], [-5, -13], [4, -9], [12, -12]].map(function (p, i) { return '<g transform="rotate(' + (i * 12 - 18) + ' ' + p[0] + ' 0)">' + rect(p[0] - 4, p[1], 8, 27, '#fde047', '#a16207', 1.5, 1.8) + '</g>'; }).join(''),
+    bread: path('M-23,6 C-23,-12 23,-12 23,6 C23,14 -23,14 -23,6 Z', '#f59e0b', '#92400e', 2) + path('M-13,-5 L-8,3 M-2,-6 L3,2 M9,-5 L14,3', null, '#fef3c7', 2.5),
+    fish: path('M-22,0 Q-4,-17 12,0 Q-4,17 -22,0 Z', '#93c5fd', '#1e40af', 2) + path('M11,0 L23,-10 L23,10 Z', '#60a5fa', '#1e40af', 2) + circ(-13, -3, 2.2, INK, null, 0) + path('M-6,-6 Q-3,0 -6,6', null, '#1e40af', 1.6),
+    egg: path('M-21,2 C-22,-11 -8,-9 -2,-15 C10,-18 14,-7 20,-3 C25,9 10,10 4,15 C-8,18 -20,13 -21,2 Z', '#ffffff', '#94a3b8', 2) + circ(0, 0, 7.5, '#facc15', '#ca8a04', 1.8),
+    meat: path('M-22,2 C-22,-15 4,-19 16,-9 C26,0 19,15 1,16 C-13,17 -22,13 -22,2 Z', '#ef4444', '#991b1b', 2) + circ(-6, 1, 5.5, '#ffffff', '#991b1b', 1.6) + path('M5,-9 Q12,-4 11,4', null, '#fecaca', 3),
+    pork: [-12, 1, 14].map(function (x) { return path('M' + (x - 8) + ',14 L' + (x - 5) + ',-14 L' + (x + 6) + ',-14 L' + (x + 3) + ',14 Z', '#e58a6b', '#7c2d12', 2) + path('M' + (x - 5.5) + ',-7 L' + (x + 4.5) + ',-7 M' + (x - 6.5) + ',2 L' + (x + 3.5) + ',2', null, '#fff1e6', 4) + path('M' + (x - 5) + ',-14 L' + (x + 6) + ',-14', null, '#9a3412', 4); }).join(''),
+    chicken: path('M-20,-4 C-20,-18 0,-19 8,-7 C12,-1 11,4 7,7 C-5,13 -20,10 -20,-4 Z', '#d97706', '#7c2d12', 2) + path('M9,5 L18,12', null, '#e7e5e4', 6) + dots([[19, 10], [17, 15]], 3.6, '#e7e5e4') + dots([[-11, -5], [-2, -8], [-3, 2]], 1.7, '#7c2d12'),
+    squid: [[-13, -4], [3, -8], [14, 5], [-3, 8]].map(function (p) { return circ(p[0], p[1], 7, null, '#f0abfc', 5) + circ(p[0], p[1], 9.6, null, '#a21caf', 1) + circ(p[0], p[1], 4.4, null, '#a21caf', 1); }).join(''),
+    cucumber: [[-12, -6], [7, -8], [-3, 8], [14, 7]].map(function (p) { return circ(p[0], p[1], 9, '#dcfce7', '#15803d', 2.6) + dots([[p[0] - 3, p[1]], [p[0] + 3, p[1]], [p[0], p[1] - 3.4], [p[0], p[1] + 3.4]], 1.2, '#4ade80'); }).join(''),
+    squash: [[-19, -10], [-5, -15], [8, -8], [-13, 3], [2, 4]].map(function (p) { return rect(p[0], p[1], 13, 11, '#dcfce7', '#65a30d', 2, 1.6) + path('M' + p[0] + ',' + p[1] + ' L' + (p[0] + 13) + ',' + p[1], null, '#166534', 3.4); }).join(''),
+    greens: [[-28, -1], [28, 1], [0, 0]].map(function (a) { return '<g transform="rotate(' + a[0] + ' 0 18)">' + path('M0,18 L0,-4', null, '#bbf7d0', 4) + path('M0,3 C-13,-1 -10,-19 0,-20 C10,-19 13,-1 0,3 Z', LEAF, LEAF_D, 2) + path('M0,2 L0,-13', null, '#dcfce7', 1.6) + '</g>'; }).join(''),
+    lettuce: path('M-21,6 Q-26,-3 -18,-7 Q-18,-17 -8,-15 Q0,-22 8,-15 Q18,-17 18,-7 Q26,-3 21,6 Q15,17 0,16 Q-15,17 -21,6 Z', '#86efac', LEAF_D, 2) + path('M0,14 L0,-9 M0,5 L-11,-4 M0,5 L11,-4', null, '#15803d', 1.8),
+    soup: ell(0, -2, 22, 7, '#bbf7d0', '#1e40af', 0, 2) + ell(-8, -3, 7, 3, LEAF, LEAF_D, -12, 1.4) + ell(6, -2, 7, 3, LEAF, LEAF_D, 14, 1.4) + path('M-22,-1 Q-19,20 -8,20 L8,20 Q19,20 22,-1 Q0,11 -22,-1 Z', '#bfdbfe', '#1e40af', 2),
+    apple: path('M0,-9 C-9,-16 -20,-9 -18,4 C-16,17 -6,19 0,15 C6,19 16,17 18,4 C20,-9 9,-16 0,-9 Z', '#ef4444', '#991b1b', 2) + path('M0,-9 Q1,-16 5,-19', null, SOIL_D, 2.4),
+    oil: rect(-5, -23, 10, 9, '#ea580c', '#9a3412', 2, 1.6) + path('M-5,-14 L-5,-10 Q-13,-7 -13,0 L-13,18 Q-13,21 -10,21 L10,21 Q13,21 13,18 L13,0 Q13,-7 5,-10 L5,-14 Z', '#fef9c3', '#a16207', 2) + path('M-11,1 L11,1 L11,18 L-11,18 Z', '#facc15', null, 0),
+    lard: path('M-20,-4 L-10,-13 L20,-13 L12,-4 Z', '#fffbeb', '#a8a29e', 2) + rect(-20, -4, 32, 17, '#fef3c7', '#a8a29e', 1, 2) + path('M12,-4 L20,-13 L20,4 L12,13 Z', '#e7e5e4', '#a8a29e', 2),
+    butter: path('M-20,-4 L-10,-13 L20,-13 L12,-4 Z', '#fef08a', '#a16207', 2) + rect(-20, -4, 32, 17, '#fde047', '#a16207', 1, 2) + path('M12,-4 L20,-13 L20,4 L12,13 Z', '#facc15', '#a16207', 2),
+    cheese: path('M-21,4 L16,-15 L21,4 Z', '#fcd34d', '#b45309', 2) + rect(-21, 4, 42, 12, '#fbbf24', '#b45309', 1, 2) + dots([[-8, 10], [6, 11], [9, -4]], 3, '#b45309'),
+    milk: path('M-12,-19 L12,-19 L9,19 L-9,19 Z', '#f1f5f9', '#475569', 2) + path('M-11,-9 L11,-9 L9,18 L-9,18 Z', '#ffffff', '#cbd5e1', 1.5)
+  };
+
   /* ---------------------------------------------------------------- 1. hook: two glasses of water */
   function glass(x, ok) {
     var s = rect(x, 150, 100, 120, '#e0f2fe', GLASS, 8, 3);
@@ -75,19 +114,18 @@
     T(200, 34, 'Sau một tuần', 'After one week', { weight: 800 }) +
     glass(46, false) + sprig(96, 104, false) +
     glass(254, true) + sprig(304, 84, true) +
-    T(96, 300, 'Cốc A: nước sạch', 'Glass A: plain water', { weight: 800 }) +
-    T(304, 300, 'Cốc B: có khoáng', 'B: with minerals', { weight: 800 }), 340);
+    T(102, 298, 'Cốc A: nước', 'Glass A: water', { weight: 800 }) +
+    T(298, 298, 'Cốc B: khoáng', 'B: minerals', { weight: 800 }), 342);
 
   /* ---------------------------------------------------------------- 2. the water molecule */
   var figMolecule = (function () {
     var ox = 200, oy = 112, k = 1, phi = 0;
     var a = 52.25 * Math.PI / 180, L = 66, R = 58;
-    var h1x = +(ox + L * Math.sin(a)).toFixed(1), hy = +(oy + L * Math.cos(a)).toFixed(1), h2x = +(ox - L * Math.sin(a)).toFixed(1);
     var s = mol(ox, oy, k, phi, true);
     s += path('M' + +(ox + R * Math.sin(a)).toFixed(1) + ',' + +(oy + R * Math.cos(a)).toFixed(1) + ' A' + R + ',' + R + ' 0 0 1 ' + +(ox - R * Math.sin(a)).toFixed(1) + ',' + +(oy + R * Math.cos(a)).toFixed(1), null, TEAL, 3);
     s += T(ox, 210, '104,5° (mở rộng)', '104.5° (extra)', { weight: 800, fill: TEAL });
     s += T(ox, 268, 'Hai đầu nhiễm điện trái dấu', 'Two ends, opposite charges', { weight: 800 });
-    return pic(s + '', 300);
+    return pic(s + '', 310);
   })();
 
   /* ---------------------------------------------------------------- 3. chain: why water dissolves things */
@@ -107,7 +145,7 @@
       s += T(o[0] + DIP.dx, o[1] + DIP.dy + 38, '+', '+', { size: 30, weight: 800, fill: ORANGE });
     });
     return s + T(200, 218, 'Đầu dương hút đầu âm', 'Opposite ends pull together', { weight: 800 });
-  })(), 250);
+  })(), 262);
 
   var figSalt = pic(
     rect(28, 46, 150, 120, '#e0f2fe', GLASS, 6, 3) + line(28, 66, 178, 66, GLASS, 2.5) +
@@ -117,14 +155,14 @@
     circ(286, 74, 26, '#fecaca', RED, 2.5) + circ(352, 128, 26, '#bfdbfe', BLUE, 2.5) +
     T(286, 82, 'Na', 'Na', { size: 24, weight: 800, fill: '#7f1d1d' }) + T(352, 136, 'Cl', 'Cl', { size: 24, weight: 800, fill: '#1e3a8a' }) +
     circ(252, 62, 9, AQUA, BLUE, 1.5) + circ(262, 108, 9, AQUA, BLUE, 1.5) + circ(322, 116, 9, AQUA, BLUE, 1.5) + circ(382, 148, 9, AQUA, BLUE, 1.5) +
-    T(200, 196, 'Muối tách ra, tan đều trong nước', 'Salt spreads out in the water', { weight: 800 }), 226);
+    T(200, 196, 'Muối tách ra, tan đều', 'Salt spreads in water', { weight: 800 }), 238);
 
   var figSpread = pic(
     T(200, 40, 'Ống dẫn trong cơ thể', 'A vessel inside the body', { weight: 800 }) +
     rect(24, 78, 352, 56, '#dbeafe', BLUE, 28, 3) +
     [0, 1, 2, 3, 4, 5, 6].map(function (i) { return circ(52 + i * 48, 100 + (i % 3) * 9 - 9, 8, [RED, AMBER, PURPLE][i % 3], '#fff', 1.5); }).join('') +
     chev(124, 106, 1, BLUE) + chev(220, 106, 1, BLUE) + chev(316, 106, 1, BLUE) +
-    T(200, 170, 'Chất đã hoà tan đi theo dòng nước', 'Dissolved things ride the water', { weight: 800 }), 204);
+    T(200, 170, 'Chất tan đi theo dòng nước', 'Dissolved stuff rides water', { weight: 800 }), 214);
 
   /* ---------------------------------------------------------------- 4. four roles of water */
   function roleIcon(kind, x, y) {
@@ -142,9 +180,9 @@
     { k: 'heat', vi: 'Điều hoà nhiệt độ', en: 'Keeps temperature steady' }
   ];
   var figRoles = pic(ROLE_ROWS.map(function (r, i) {
-    var y = 76 + i * 70;
-    return roleIcon(r.k, 52, y - 8) + T(92, y, r.vi, r.en, { anchor: 'start', weight: 800 }) + line(28, y + 26, 372, y + 26, '#e2e8f0', 2);
-  }).join(''), 390);
+    var y = 64 + i * 76;
+    return roleIcon(r.k, 52, y) + T(92, y, r.vi, r.en, { anchor: 'start', weight: 800 }) + line(28, y + 36, 372, y + 36, '#e2e8f0', 2);
+  }).join(''), 418);
 
   /* ---------------------------------------------------------------- 5. how much water: bars drawn to scale */
   var PCT = [
@@ -155,95 +193,98 @@
   var figPercent = (function () {
     var s = T(200, 34, 'Phần nước trong cơ thể', 'Share of water in the body', { weight: 800 });
     PCT.forEach(function (r, i) {
-      var y = 88 + i * 108, w = Math.round(360 * r.p / 100);
+      var y = 94 + i * 112, w = Math.round(360 * r.p / 100);
       s += T(20, y, r.vi, r.en, { anchor: 'start', weight: 800 });
-      s += rect(20, y + 30, 360, 36, '#e2e8f0', null, 12, 0) + rect(20, y + 30, w, 36, r.color, null, 12, 0);
-      s += T(20 + w - 10, y + 56, r.label, r.label, { anchor: 'end', size: 26, weight: 800, fill: '#fff' });
+      s += rect(20, y + 34, 360, 36, '#e2e8f0', null, 12, 0) + rect(20, y + 34, w, 36, r.color, null, 12, 0);
+      s += T(20 + w - 10, y + 60, r.label, r.label, { anchor: 'end', size: 24, weight: 800, fill: '#fff' });
     });
-    return pic(s, 400);
+    return pic(s, 412);
   })();
 
   /* ---------------------------------------------------------------- 6. the five food groups */
   var FOOD_ROWS = [
-    { vi: 'Chất đạm', en: 'Protein', ex: 'thịt, cá, trứng', exEn: 'meat, fish, egg', color: RED },
-    { vi: 'Chất bột đường', en: 'Carbohydrates', ex: 'cơm, khoai', exEn: 'rice, potato', color: AMBER },
-    { vi: 'Chất béo', en: 'Fats', ex: 'dầu, mỡ', exEn: 'oil, lard', color: PURPLE },
-    { vi: 'Vitamin', en: 'Vitamins', ex: 'rau, quả chín', exEn: 'veg, ripe fruit', color: TEAL },
-    { vi: 'Chất khoáng', en: 'Minerals', ex: 'sữa, rau', exEn: 'milk, greens', color: BLUE }
+    { vi: 'Chất đạm', en: 'Protein', pics: ['meat', 'fish', 'egg'], color: RED },
+    { vi: 'Chất bột đường', en: 'Carbohydrates', pics: ['rice', 'potato'], color: AMBER },
+    { vi: 'Chất béo', en: 'Fats', pics: ['oil', 'lard'], color: PURPLE },
+    { vi: 'Vitamin', en: 'Vitamins', pics: ['greens', 'apple'], color: TEAL },
+    { vi: 'Chất khoáng', en: 'Minerals', pics: ['milk', 'greens'], color: BLUE }
   ];
   var figFoods = pic(
-    T(200, 38, 'Năm nhóm chất dinh dưỡng', 'The five nutrient groups', { weight: 800 }) +
+    T(200, 36, 'Năm nhóm chất dinh dưỡng', 'The five nutrient groups', { weight: 800 }) +
     FOOD_ROWS.map(function (r, i) {
-      var y = 116 + i * 72;
-      return circ(44, y - 8, 14, r.color, null, 0) + T(72, y, r.vi, r.en, { anchor: 'start', weight: 800 }) + T(384, y, r.ex, r.exEn, { anchor: 'end' });
-    }).join(''), 442);
+      var y = 108 + i * 72;
+      return rect(12, y - 20, 6, 48, r.color, null, 3, 0) + T(28, y, r.vi, r.en, { anchor: 'start', weight: 800 }) +
+        r.pics.map(function (p, k) { return at(248 + k * 58, y + 4, 1.12, FOOD[p]); }).join('') +
+        (i < 4 ? line(28, y + 38, 388, y + 38, '#e2e8f0', 2) : '');
+    }).join(''), 440);
 
   /* ---------------------------------------------------------------- 7. minerals for a plant */
   var figMinerals = pic(
-    rect(8, 92, 184, 2, LINE, null, 0, 0) +
     line(100, 150, 100, 60, LEAF_D, 5) + ell(78, 78, 22, 10, LEAF, LEAF_D, -25) + ell(122, 66, 22, 10, LEAF, LEAF_D, 25) +
     path('M100,150 L74,186 M100,150 L100,190 M100,150 L126,186', null, SOIL_D, 4) +
     rect(30, 150, 140, 46, SOIL, SOIL_D, 6, 2) +
     circ(56, 172, 15, RED, null, 0) + circ(100, 178, 15, AMBER, null, 0) + circ(144, 172, 15, BLUE, null, 0) +
     T(56, 179, 'N', 'N', { size: 22, weight: 800, fill: '#fff' }) + T(100, 185, 'P', 'P', { size: 22, weight: 800, fill: '#fff' }) + T(144, 179, 'K', 'K', { size: 22, weight: 800, fill: '#fff' }) +
     arr(60, 156, 88, 128, BLUE, 3.5) + arr(104, 162, 102, 138, BLUE, 3.5) + arr(142, 156, 116, 130, BLUE, 3.5) +
-    T(286, 52, 'Rễ hút khoáng', 'Roots take minerals', { weight: 800 }) +
-    line(200, 96, 200, 300, LINE, 2) +
+    T(292, 52, 'Rễ hút khoáng', 'Roots take minerals', { weight: 800 }) +
+    line(188, 40, 188, 300, LINE, 2) +
     ell(100, 232, 58, 26, LEAF, LEAF_D, -8) + path('M48,244 L152,222', null, LEAF_D, 2) + ell(128, 228, 26, 15, '#fde047', '#a16207', -8) +
-    T(296, 216, 'Thiếu khoáng', 'Too few minerals', { weight: 800 }) +
-    T(296, 274, 'Chậm lớn', 'Stunted', { weight: 800 }) +
-    line(200, 300, 200, 412, LINE, 2) +
-    path('M40,350 L150,350', null, SOIL_D, 6) + circ(62, 336, 11, '#a3e635', SOIL_D, 2) + circ(92, 366, 11, '#a3e635', SOIL_D, 2) + circ(126, 340, 11, '#a3e635', SOIL_D, 2) +
-    T(286, 340, 'Nốt sần rễ đậu', 'Bean root nodules', { weight: 800 }) +
-    T(298, 392, 'Thêm đạm cho đất', 'Add nitrogen to soil', { weight: 800 }), 430);
+    T(296, 212, 'Thiếu khoáng', 'Few minerals', { weight: 800 }) +
+    T(296, 272, 'Chậm lớn', 'Stunted', { weight: 800 }) +
+    line(188, 300, 188, 424, LINE, 2) +
+    path('M40,358 L150,358', null, SOIL_D, 6) + circ(62, 344, 11, '#a3e635', SOIL_D, 2) + circ(92, 374, 11, '#a3e635', SOIL_D, 2) + circ(126, 348, 11, '#a3e635', SOIL_D, 2) +
+    T(292, 338, 'Nốt sần rễ đậu', 'Bean root nodules', { weight: 800 }) +
+    T(294, 398, 'Thêm đạm cho đất', 'Add soil nitrogen', { weight: 800 }), 444);
 
   /* ---------------------------------------------------------------- 8. summary map (block diagram, computed) */
+  function drop(x, y, k) { return at(x, y, k, path('M0,-13 C3,-7 9,-1 9,4 C9,9 5,12 0,12 C-5,12 -9,9 -9,4 C-9,-1 -3,-7 0,-13 Z', AQUA, BLUE, 1.8)); }
   var SUM_ROWS = [
-    { vi: 'Nước, thức ăn bên ngoài', en: 'Water and food outside', color: MUTED },
-    { vi: 'Cây và động vật lấy vào', en: 'Plants and animals take it in', color: TEAL },
-    { vi: 'Nước chở chất tới tế bào', en: 'Water carries it to the cells', color: BLUE },
-    { vi: 'Tế bào hoạt động, lớn lên', en: 'Cells work and grow', color: LEAF_D },
-    { vi: 'Trả chất thải ra ngoài', en: 'Waste goes back out', color: ORANGE }
+    { vi: 'Nước, thức ăn ngoài', en: 'Water, food outside', color: MUTED, pic: function (y) { return drop(34, y, 1) + at(60, y, 0.72, FOOD.rice); } },
+    { vi: 'Sinh vật lấy chất vào', en: 'Organisms take them in', color: TEAL, pic: function (y) {
+      return line(50, y + 6, 50, y - 14, LEAF_D, 3.5) + ell(40, y - 14, 10, 5, LEAF, LEAF_D, -24) + ell(60, y - 14, 10, 5, LEAF, LEAF_D, 24) +
+        path('M50,' + (y + 6) + ' L38,' + (y + 22) + ' M50,' + (y + 6) + ' L50,' + (y + 24) + ' M50,' + (y + 6) + ' L62,' + (y + 22), null, SOIL_D, 2.5) + dots([[30, y + 14], [70, y + 14]], 3.5, BLUE); } },
+    { vi: 'Nước chở tới tế bào', en: 'Water carries to cells', color: BLUE, pic: function (y) { return rect(26, y - 12, 48, 24, '#dbeafe', BLUE, 12, 2.5) + dots([[37, y - 2], [48, y + 4]], 3.6, RED) + chev(61, y, 1, BLUE); } },
+    { vi: 'Tế bào lớn, hoạt động', en: 'Cells work and grow', color: LEAF_D, pic: function (y) { return circ(35, y + 5, 10, '#dcfce7', LEAF_D, 2.5) + circ(35, y + 5, 3.5, LEAF_D, null, 0) + circ(62, y, 16, '#dcfce7', LEAF_D, 2.5) + circ(62, y, 5.5, LEAF_D, null, 0); } },
+    { vi: 'Trả chất thải ra ngoài', en: 'Waste goes back out', color: ORANGE, pic: function (y) { return circ(37, y, 13, '#ffedd5', ORANGE, 2.5) + dots([[33, y - 3], [39, y + 4]], 2.8, SOIL_D) + arr(46, y, 72, y, ORANGE, 3); } }
   ];
   var figSummary = (function () {
-    var s = '<svg viewBox="0 0 400 528" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="528" rx="16" fill="#f8fafc"/>';
+    var s = '<svg viewBox="0 0 400 504" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="504" rx="16" fill="#f8fafc"/>';
     SUM_ROWS.forEach(function (r, i) {
-      var y = 60 + i * 96;
-      s += rect(16, y, 344, 64, '#ffffff', r.color, 16, 3) + circ(46, y + 32, 13, r.color, null, 0) + T(74, y + 30, r.vi, r.en, { anchor: 'start', weight: 800 });
+      var y = 32 + i * 96;
+      s += rect(16, y, 344, 64, '#ffffff', r.color, 16, 3) + r.pic(y + 32) + T(84, y + 28, r.vi, r.en, { anchor: 'start', weight: 800 });
       if (i < SUM_ROWS.length - 1) s += arr(200, y + 68, 200, y + 92, r.color, 4);
     });
     /* the return path: waste goes back to the environment, drawn outside the boxes */
-    s += line(364, 468, 388, 468, MUTED, 3, '8 6') + line(388, 468, 388, 84, MUTED, 3, '8 6') + arr(388, 84, 366, 84, MUTED, 4);
+    s += line(364, 448, 388, 448, MUTED, 3, '8 6') + line(388, 448, 388, 64, MUTED, 3, '8 6') + arr(388, 64, 366, 64, MUTED, 4);
     return s + '</svg>';
   })();
 
   /* ---------------------------------------------------------------- practice figures */
+  /* only the foods are drawn: naming the groups here would answer the question */
   var PLATES = [
-    { id: 'A', items: [AMBER, AMBER, AMBER], note: 'một nhóm', noteEn: 'one group' },
-    { id: 'B', items: [AMBER, RED, LEAF, PURPLE], note: 'đủ nhóm', noteEn: 'all groups' },
-    { id: 'C', items: [RED, PURPLE, PURPLE], note: 'đạm, béo', noteEn: 'protein, fat' }
+    { id: 'A', foods: ['rice', 'potato', 'bread'] },
+    { id: 'B', foods: ['rice', 'fish', 'greens', 'oil'] },
+    { id: 'C', foods: ['meat', 'butter', 'cheese'] }
   ];
   var figPlates = pic(PLATES.map(function (p, i) {
-    var cx = 72 + i * 128;
-    var s = circ(cx, 92, 54, '#ffffff', '#94a3b8', 3);
-    /* one food = one dot, in a row across the plate */
-    p.items.forEach(function (col, k) {
-      s += circ(cx - (p.items.length - 1) * 12 + k * 24, 92, 11, col, '#ffffff', 1.5);
-    });
-    s += T(cx, 30, p.id, p.id, { size: 26, weight: 800, fill: INK });
-    return s + T(cx, 172, p.note, p.noteEn, { weight: 800 });
-  }).join(''), 210);
+    var cx = 70 + i * 130, cy = 106, spots = p.foods.length === 4 ? [[-24, -24], [24, -24], [-24, 25], [25, 24]] : [[-24, -21], [25, -21], [0, 26]];
+    return T(cx, 32, p.id, p.id, { size: 26, weight: 800 }) + dish(cx, cy, 62) +
+      p.foods.map(function (f, k) { return '<g data-food="' + p.id + '-' + f + '">' + at(cx + spots[k][0], cy + spots[k][1], 0.95, FOOD[f]) + '</g>'; }).join('');
+  }).join(''), 180);
 
-  var figPots = pic(
-    rect(18, 40, 160, 150, '#e0f2fe', GLASS, 10, 3) + rect(222, 40, 160, 150, '#e0f2fe', GLASS, 10, 3) +
-    line(18, 70, 178, 70, GLASS, 2.5) + line(222, 70, 382, 70, GLASS, 2.5) +
-    line(98, 150, 98, 84, LEAF_D, 5) + ell(78, 100, 20, 9, LEAF, LEAF_D, -22) + ell(118, 92, 20, 9, LEAF, LEAF_D, 22) +
-    line(302, 150, 302, 116, LEAF_D, 4) + ell(286, 128, 14, 6, LEAF, LEAF_D, -24) + ell(318, 124, 14, 6, LEAF, LEAF_D, 24) +
-    T(98, 224, 'Đủ khoáng', 'All minerals', { weight: 800 }) + T(302, 224, 'Thiếu kali', 'Too little K', { weight: 800 }), 266);
+  /* the start of the experiment: two equal seedlings; the later difference is the question */
+  function tank(x) {
+    var c = x + 80;
+    return rect(x, 86, 160, 104, '#e0f2fe', GLASS, 10, 3) + rect(x + 16, 80, 128, 14, '#fef3c7', '#a16207', 5, 2) +
+      '<g data-seedling="' + x + '">' + path('M' + c + ',94 L' + (c - 18) + ',134 M' + c + ',94 L' + c + ',144 M' + c + ',94 L' + (c + 18) + ',134', null, SOIL_D, 2.5) +
+      line(c, 94, c, 44, LEAF_D, 5) + ell(c - 20, 60, 20, 9, LEAF, LEAF_D, -22) + ell(c + 20, 52, 20, 9, LEAF, LEAF_D, 22) + '</g>';
+  }
+  var figPots = pic(tank(18) + tank(222) + T(364, 52, '?', '?', { size: 30, weight: 800, fill: RED }) +
+    T(98, 224, 'A: đủ khoáng', 'A: all minerals', { weight: 800 }) + T(302, 224, 'B: thiếu kali', 'B: lacks potassium', { weight: 800 }), 266);
 
   var figApply = (function () {
     var s = T(200, 34, 'Một ngày uống nước', 'A day of drinking water', { weight: 800 }) + line(28, 200, 372, 200, MUTED, 2.5);
-    [[70, 'Sáng', 'Morning', 2], [200, 'Trưa', 'Noon', 2], [330, 'Chiều', 'Evening', 2]].forEach(function (c) {
+    [[70, 'Sáng', 'Morning', 2], [200, 'Trưa', 'Noon', 2], [330, 'Chiều', 'Afternoon', 2]].forEach(function (c) {
       for (var i = 0; i < c[3]; i++) {
         var x = c[0] - 18 + i * 34;
         s += path('M' + (x - 13) + ',' + (142 - i * 4) + ' L' + (x + 13) + ',' + (142 - i * 4) + ' L' + (x + 10) + ',' + 198 + ' L' + (x - 10) + ',' + 198 + ' Z', '#dbeafe', GLASS, 2.5);
@@ -251,7 +292,7 @@
       }
       s += T(c[0], 232, c[1], c[2], { weight: 800 });
     });
-    return pic(s, 274);
+    return pic(s, 276);
   })();
 
   /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
@@ -261,14 +302,14 @@
       '<rect class="water-gauge" data-p="' + p + '" x="' + x + '" y="' + (140 - p) + '" width="26" height="' + p + '" rx="6" fill="' + AQUA + '"/>';
   }
   var figJellyfish = pic(
-    line(200, 24, 200, 312, LINE, 2, '6 6') +
+    line(200, 24, 200, 330, LINE, 2, '6 6') +
     waterGauge(26, 70) + circ(118, 56, 16, '#fde68a', '#b45309', 2.5) +
     path('M118,74 L118,118 M118,84 L96,104 M118,84 L140,104 M118,118 L104,148 M118,118 L132,148', null, TEAL, 7) +
     waterGauge(214, 95) + path('M262,100 Q300,26 338,100 Q300,92 262,100 Z', '#bfdbfe', BLUE, 2.5) +
     [272, 288, 304, 320, 334].map(function (x) { return path('M' + x + ',100 q-6,12 0,24 q6,12 0,24', null, '#60a5fa', 3); }).join('') +
-    T(102, 186, 'Người: 40 kg', 'Human: 40 kg', { weight: 800 }) + T(102, 240, '70 % nước', '70 % water', { weight: 800, fill: TEAL }) +
-    T(298, 186, 'Sứa: 40 kg', 'Jellyfish: 40 kg', { weight: 800 }) + T(298, 240, '95 % nước', '95 % water', { weight: 800, fill: BLUE }) +
-    T(298, 296, '? kg nước', '? kg of water', { weight: 800, fill: RED }), 332);
+    T(100, 186, 'Người: 40 kg', 'Human: 40 kg', { weight: 800 }) + T(100, 244, '70 % nước', '70 % water', { weight: 800, fill: TEAL }) +
+    T(300, 186, 'Sứa: 40 kg', 'Jellyfish: 40 kg', { weight: 800 }) + T(300, 244, 'Khô: còn 5 %', 'Dry: 5 % left', { weight: 800, fill: BLUE }) +
+    T(300, 302, '? kg nước', '? kg of water', { weight: 800, fill: RED }), 346);
 
   /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
   /* apply: season 1 soybeans (plain roots, no nodules drawn: that is the answer), arrow, season 2 rice with "?" */
@@ -285,12 +326,23 @@
     arr(190, 110, 212, 110, MUTED, 4) +
     rect(216, 128, 170, 46, SOIL, null, 6) + rect(216, 126, 170, 10, AQUA, null, 4) + [240, 274, 308, 342].map(riceTuft).join('') +
     T(374, 56, '?', '?', { size: 30, weight: 800, fill: RED }) +
-    T(100, 214, 'Vụ 1: đậu tương', 'Season 1: soybeans', { weight: 800, fill: LEAF_D }) +
-    T(300, 214, 'Vụ 2: trồng lúa', 'Season 2: rice', { weight: 800, fill: LEAF_D }), 252);
+    T(100, 214, 'Vụ 1: đậu tương', 'Season 1: soy', { weight: 800, fill: LEAF_D }) +
+    T(300, 214, 'Vụ 2: trồng lúa', 'Season 2: rice', { weight: 800, fill: LEAF_D }), 258);
+
+  /* connect: light and carbon dioxide reach the leaf, the soil is dry; how much the leaf makes is the question */
+  var figConnect = pic(
+    circ(60, 56, 22, '#fde047', '#ca8a04', 2.5) + [0, 45, 90, 135, 180, 225, 270, 315].map(function (d) {
+      var a = d * Math.PI / 180; return line(+(60 + 28 * Math.cos(a)).toFixed(1), +(56 + 28 * Math.sin(a)).toFixed(1), +(60 + 36 * Math.cos(a)).toFixed(1), +(56 + 36 * Math.sin(a)).toFixed(1), '#ca8a04', 3);
+    }).join('') + arr(96, 66, 146, 86, '#ca8a04', 4) + T(76, 124, 'Nắng: đủ', 'Light: enough', { weight: 800, fill: '#854d0e' }) +
+    T(76, 200, 'CO₂: đủ', 'CO₂: enough', { weight: 800, fill: '#334155' }) + arr(124, 180, 158, 134, MUTED, 4) +
+    line(200, 214, 200, 84, LEAF_D, 5) + ell(172, 112, 28, 12, LEAF, LEAF_D, -20) + ell(228, 100, 28, 12, LEAF, LEAF_D, 20) + ell(200, 80, 9, 16, LEAF, LEAF_D, 0) +
+    path('M152,214 L248,214 L238,266 L162,266 Z', '#e7c9a0', SOIL_D, 2.5) + path('M170,214 L178,228 L172,240 M204,214 L198,230 L208,244 M232,214 L226,226', null, SOIL_D, 2) +
+    arr(264, 98, 304, 98, LEAF_D, 4) + T(302, 46, 'Chất hữu cơ: ?', 'Organic matter: ?', { weight: 800, fill: LEAF_D }) +
+    drop(276, 226, 1.3) + line(262, 242, 292, 210, RED, 3.5) + T(306, 176, 'Nước: thiếu', 'Water: too little', { weight: 800, fill: '#b91c1c' }), 284);
 
   KL.registerLesson({
     id: 'b7-water-nutrients',
-    version: 6,
+    version: 7,
     owner: 'Qoder-dot9',
     minutes: 40,
     summary: q('Cành rau trong cốc nước sạch vẫn vàng dù đủ nắng. Nước làm được gì cho cơ thể, và chất dinh dưỡng góp phần nào?',
@@ -383,13 +435,13 @@
                 'The dissolved stuff is spread evenly in the water and carried around the body by the stream.') }
           ] },
           { type: 'check', question: { id: 'c-solvent', type: 'mcq',
-            prompt: q('Vì sao nước hoà tan được nhiều chất dinh dưỡng?', 'Why does water dissolve so many nutrients?'),
+            prompt: q('Nước kéo được các hạt muối rời nhau ra. Đặc điểm nào của phân tử nước giúp làm việc đó?', 'Water can pull salt particles apart. Which feature of a water molecule lets it do so?'),
             options: [
-              { text: q('Vì nước nặng hơn các chất đó', 'Because water is heavier than they are'),
+              { text: q('Phân tử nước nặng hơn hạt muối', 'It is heavier than salt particles'),
                 feedback: q('Nặng hay nhẹ không quyết định. Đường vẫn tan dù nhẹ hay nặng.', 'Weight decides nothing here. Sugar dissolves whatever it weighs.') },
-              { text: q('Vì phân tử nước bị phân cực', 'Because a water molecule is polar'), correct: true,
+              { text: q('Phân tử nước có hai đầu trái dấu', 'It has two oppositely charged ends'), correct: true,
                 feedback: q('Đúng. Hai đầu trái dấu của nước hút các phân tử chất tan và kéo chúng tách ra.', 'Right. The two opposite ends of water pull at the solute particles and separate them.') },
-              { text: q('Vì nước lúc nào cũng ấm', 'Because water is always warm'),
+              { text: q('Phân tử nước luôn ấm hơn muối', 'It is always warmer than the salt'),
                 feedback: q('Nước lạnh vẫn pha được đường. Nhiệt độ chỉ làm tan nhanh hơn thôi.', 'Cold water still dissolves sugar. Warmth only makes it faster.') }
             ],
             explain: q('Nhờ tính phân cực, nước hút và tách nhiều chất ra khỏi nhau, nên được gọi là dung môi.', 'Because it is polar, water pulls many substances apart, so we call it a solvent.') } },
@@ -406,10 +458,10 @@
           { type: 'text', text: q('Ngoài nước, cơ thể còn cần chất dinh dưỡng. Có năm nhóm lớn: chất đạm, chất bột đường, chất béo, vitamin và chất khoáng.',
             'Besides water, a body needs nutrients. There are five large groups: protein, carbohydrate, lipid, vitamins and minerals.') },
           { type: 'figure', svg: figFoods,
-            alt: q('Năm hàng: chất đạm kèm thịt cá trứng, chất bột đường kèm cơm khoai, chất béo kèm dầu mỡ, vitamin kèm rau quả chín, chất khoáng kèm sữa rau.',
-              'Five rows: protein with meat, fish, egg; starches with rice and potato; fats with oil and lard; vitamins with vegetables and ripe fruit; minerals with milk and greens.'),
-            caption: q('Mỗi nhóm có việc riêng.', 'Each group has its own job.') },
-          { type: 'callout', kind: 'myth', text: q('**“Chất béo chỉ có hại.”** Sai. Chất béo dự trữ năng lượng, chống mất nhiệt và hoà tan một số vitamin. Chỉ khi ăn thừa quá mức mới gây béo phì.',
+            alt: q('Năm hàng, mỗi hàng một nhóm chất và hình món ăn: chất đạm có thịt, cá, trứng; chất bột đường có cơm, khoai; chất béo có dầu, mỡ; vitamin có rau, quả chín; chất khoáng có sữa, rau.',
+              'Five rows, each with a nutrient group and pictures of foods: protein with meat, fish, egg; carbohydrates with rice, potato; fats with oil, lard; vitamins with greens, ripe fruit; minerals with milk, greens.'),
+            caption: q('Mỗi nhóm có việc riêng. Ví dụ: thịt, cá, trứng; cơm, khoai; dầu, mỡ; rau, quả chín; sữa, rau.', 'Each group has its own job. Examples: meat, fish, egg; rice, potato; oil, lard; greens, ripe fruit; milk, greens.') },
+          { type: 'callout', kind: 'myth', text: q('**“Chất béo chỉ có hại.”** Sai. Chất béo dự trữ năng lượng, chống mất nhiệt và hoà tan một số vitamin. Chỉ khi ăn thừa quá mức mới dễ tích mỡ, không tốt cho sức khoẻ.',
             '"Fat is only harmful." Wrong. Fat stores energy, slows heat loss and dissolves some vitamins. Trouble starts only when there is far too much of it.') },
           { type: 'callout', kind: 'myth', text: q('**“Uống nhiều vitamin là có năng lượng.”** Sai. Vitamin không cung cấp năng lượng; nó tham gia các hoạt động trao đổi chất. Thiếu hay thừa đều làm cơ thể bất thường.',
             '"Lots of vitamins give you energy." Wrong. Vitamins supply no energy; they take part in the chemistry of the body. Too little or too much both disturb growth.') },
@@ -427,8 +479,8 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figSummary,
-          alt: q('Sơ đồ khối năm ô nối nhau bằng mũi tên xuống: môi trường cung cấp nước và thức ăn; cây và động vật lấy vào; nước chở chất tới tế bào; tế bào hoạt động và lớn lên; chất thải trả ra ngoài. Một mũi tên nét đứt vòng bên phải từ ô cuối về ô đầu.',
-            'A block diagram of five boxes joined by downward arrows: the environment gives water and food; plants and animals take it in; water carries it to the cells; the cells work and grow; waste goes back out. A dashed arrow on the right returns from the last box to the first.') },
+          alt: q('Sơ đồ năm ô có hình nhỏ, nối nhau bằng mũi tên xuống: giọt nước và bát cơm ở môi trường; cây hút chất vào; nước chở chất tới tế bào; tế bào hoạt động và lớn lên; chất thải trả ra ngoài. Một mũi tên nét đứt vòng bên phải từ ô cuối về ô đầu.',
+            'Five boxes with small pictures, joined by downward arrows: a water drop and a bowl of rice in the environment; a plant takes substances in; water carries them to the cells; the cells work and grow; waste goes back out. A dashed arrow on the right returns from the last box to the first.') },
         keyPoints: [
           { svg: figMolecule, alt: q('Phân tử nước với hai đầu trái dấu.', 'A water molecule with two opposite ends.'),
             text: q('Phân tử nước phân cực nên hoà tan được nhiều chất.', 'A polar water molecule dissolves many substances.') },
@@ -456,21 +508,21 @@
             prompt: q('Giờ thể dục xong, áo con ướt đẫm mồ hôi. Nước trong mồ hôi bay hơi mang theo thứ gì?',
               'After PE your shirt is soaked with sweat. When that water evaporates, what does it take with it?'),
             options: [
-              { text: q('Nhiệt thừa của cơ thể', 'Surplus body heat'), correct: true,
+              { text: q('Nhiệt thừa của cơ thể', 'Extra heat from the body'), correct: true,
                 feedback: q('Đúng. Nước bay hơi mang nhiệt đi nên da mát dần.', 'Right. Evaporating water carries heat off the skin.') },
-              { text: q('Chất béo dưới da', 'Fat under the skin'),
+              { text: q('Chất béo ở dưới da', 'Fat from under the skin'),
                 feedback: q('Mồ hôi là nước và một ít muối, không mang chất béo đi.', 'Sweat is water with a little salt; it does not remove fat.') },
-              { text: q('Khí oxygen vừa hít vào', 'The oxygen just breathed in'),
+              { text: q('Khí oxygen mới hít', 'Oxygen just breathed in'),
                 feedback: q('Oxygen vào phổi, còn mồ hôi ra qua tuyến mồ hôi trên da.', 'Oxygen goes into the lungs; sweat leaves through glands in the skin.') },
-              { text: q('Chất đạm trong cơ', 'The protein in muscle'),
-                feedback: q('Cơ thể không mất chất đạm qua mồ hôi. Đạm bị mất khi thương tổn hoặc bệnh.', 'Muscle protein is not lost in sweat.') }
+              { text: q('Chất đạm trong cơ', 'Protein from the muscles'),
+                feedback: q('Chất đạm trong cơ không theo mồ hôi ra ngoài.', 'Muscle protein is not lost in sweat.') }
             ],
             explain: q('Bay hơi nước là cách cơ thể thải nhiệt, nên ngày nắng con cần uống bù nhiều hơn.', 'Evaporating water is how the body dumps heat, so on hot days you must drink more.') },
 
           { id: 'p-plate', type: 'mcq', kind: 'real-world',
             figure: { svg: figPlates,
-              alt: q('Ba chiếc đĩa gắn nhãn A, B, C. Đĩa A ba chấm màu cam. Đĩa B bốn chấm đỏ, cam, xanh lá, tím. Đĩa C một chấm đỏ và hai chấm tím.',
-                'Three plates labelled A, B and C. Plate A has three orange dots. Plate B has red, orange, green and purple dots. Plate C has one red and two purple dots.') },
+              alt: q('Ba đĩa A, B, C. Đĩa A có cơm, khoai, bánh mì. Đĩa B có cơm, cá, rau và dầu. Đĩa C có thịt, bơ, phô mai.',
+                'Three plates A, B and C. Plate A has rice, potato and bread. Plate B has rice, fish, greens and oil. Plate C has meat, butter and cheese.') },
             prompt: q('Bữa nào trong ba bữa dưới đây đủ cả năm nhóm chất nhất?', 'Which of the three meals covers all five nutrient groups best?'),
             options: [
               { text: q('Bữa A: cơm, khoai, bánh mì', 'Meal A: rice, potato, bread'),
@@ -483,99 +535,84 @@
             explain: q('Bữa ăn cân đối là bữa có mặt cả năm nhóm chất, không nhất thiết nhóm nào cũng nhiều.', 'A balanced meal contains all five groups; no group has to dominate.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
-            prompt: q('Bạn Ngân nói: “Không khát thì cơ thể không mất nước, khỏi uống.” Ngân sai ở đâu?',
-              'Ngan said: "If I am not thirsty my body loses no water, so I need not drink." Where is Ngan wrong?'),
+            prompt: q('Ngân ngồi học cả buổi trong phòng mát, không khát, không thấy mồ hôi. Bạn ghi: “Nước ra khỏi cơ thể: 0 ml.” Ngân bỏ sót điều gì?', 'Ngan studies all morning in a cool room, feels no thirst and sees no sweat. Ngan writes: “Water leaving my body: 0 mL.” What did Ngan miss?'),
             options: [
-              { text: q('Vẫn mất nước khi thở và toát mồ hôi', 'Breathing and sweat take water out'), correct: true,
-                feedback: q('Đúng. Ngay khi ngồi yên, hơi thở và da vẫn làm mất nước.', 'Right. Even sitting still, breathing and skin keep losing water.') },
-              { text: q('Không khát tức là thật sự chưa mất nước', 'No thirst really means no water has been lost'),
-                feedback: q('Nhầm. Khát là tín hiệu muộn, xuất hiện khi cơ thể đã thiếu nước.', 'No. Thirst is a late signal that arrives after water is already short.') },
-              { text: q('Chỉ khi chạy hoặc trời nắng mới mất nước', 'Only running or hot sun loses water'),
-                feedback: q('Chạy và nắng làm mất nhiều hơn, nhưng mất nước xảy ra suốt ngày.', 'Running and sun lose more, but water leaves the body all day long.') }
+              { text: q('Mỗi lần thở ra đều có hơi nước đi theo', 'Every breath out carries some water vapour'), correct: true,
+                feedback: q('Đúng! Hà hơi vào gương sẽ thấy mờ: đó là hơi nước từ hơi thở.', 'Right! Breathe on a mirror and it fogs: that is water from your breath.') },
+              { text: q('Nước chỉ ra khi đã thấy khát thật sự', 'Water only leaves once you feel real thirst'),
+                feedback: q('Khát là tín hiệu báo thiếu nước, không phải lúc nước bắt đầu ra.', 'Thirst signals a shortage; it is not when water starts leaving.') },
+              { text: q('Nước chỉ ra khi chạy nhảy ngoài nắng', 'Water only leaves when you run in the sun'),
+                feedback: q('Chạy nhảy làm nước ra nhiều hơn. Lúc ngồi yên thì sao?', 'Running makes more water leave. What about when you sit still?') }
             ],
-            explain: q('Cơ thể mất nước liên tục, nên cần uống đều chứ không đợi khát.', 'The body loses water constantly, so drink regularly instead of waiting for thirst.') },
+            explain: q('Ngồi yên vẫn thở, nên nước vẫn rời cơ thể dù không khát và không thấy mồ hôi.', 'You still breathe while sitting, so water still leaves even with no thirst and no visible sweat.') },
 
           { id: 'p-lowfat', type: 'mcq', kind: 'what-if',
-            prompt: q('Một bạn cắt bỏ hoàn toàn chất béo khỏi bữa ăn suốt nhiều tháng. Chuyện gì có thể xảy ra?',
-              'A student removes all fat from meals for months. What is likely to happen?'),
+            prompt: q('Bữa cơm chỉ có cơm và rau luộc như trong ảnh. Nhà An không muốn xào rán. Thêm món nào thì bữa ăn có thêm nhóm chất béo?', 'The meal is only rice and boiled greens, as in the photo. An’s family does not want fried food. Which addition brings in the fat group?'),
             options: [
-              { text: q('Hấp thụ một số vitamin kém đi', 'Some vitamins are absorbed poorly'), correct: true,
-                feedback: q('Đúng. Vitamin tan trong chất béo cần chút dầu mỡ để đi vào cơ thể.', 'Right. Fat-soluble vitamins need some fat to be taken up.') },
-              { text: q('Không sao vì chất béo chẳng có vai trò gì', 'Nothing, since fat has no job at all'),
-                feedback: q('Chất béo dự trữ năng lượng và chống mất nhiệt, bỏ hết sẽ thiếu cả hai.', 'Fat stores energy and slows heat loss; cutting it removes both.') },
-              { text: q('Xương chắc hơn vì ít mỡ', 'Bones get stronger with less fat'),
-                feedback: q('Xương cần chất khoáng và vitamin, không phải do bỏ béo mà chắc hơn.', 'Bones need minerals and vitamins; dropping fat does not strengthen them.') }
+              { text: q('Một đĩa lạc rang hoặc muối vừng', 'A dish of roasted peanuts or sesame'), correct: true,
+                feedback: q('Đúng! Lạc và vừng là hạt chứa nhiều dầu, không cần xào rán.', 'Right! Peanuts and sesame are oily seeds, so no frying is needed.') },
+              { text: q('Một bát cơm trắng đầy hơn trước', 'A fuller bowl of plain white rice'),
+                feedback: q('Cơm đã có sẵn trong bữa. Nó thuộc nhóm nào?', 'Rice is already in the meal. Which group is it in?') },
+              { text: q('Một đĩa dưa chuột thái lát mỏng', 'A plate of thinly sliced cucumber'),
+                feedback: q('Dưa chuột cùng nhóm với món rau đã có.', 'Cucumber is in the same group as the greens already there.') }
             ],
-            explain: q('Ăn quá ít chất béo làm mất năng lượng dự trữ, giảm giữ nhiệt và hạn chế hấp thụ một số vitamin.', 'Very little fat costs stored energy, warmth and the uptake of some vitamins.') },
+            explain: q('Hạt có dầu như lạc, vừng cho chất béo và cả một phần chất đạm. Chất béo không chỉ có trong món xào rán. Ai dị ứng lạc hoặc vừng thì chọn món khác.', 'Oily seeds such as peanuts and sesame give fat and some protein too. Fat is not found only in fried food. Anyone allergic to peanuts or sesame picks another food.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
             figure: {
-              svg: '<svg viewBox="0 0 400 356" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="356" rx="16" fill="#f8fafc"/>' +
-                '<rect x="14" y="14" width="372" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>' +
-                KL.svg.t(200, 45, 'Nước (H₂O) từ rễ lên lá', 'Water (H₂O): root to leaf', { size: 22, weight: 700, fill: '#0369a1' }) +
-                KL.svg.arrow(200, 86, 200, 108, '#15803d', 4) +
-                '<rect x="14" y="112" width="372" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>' +
-                KL.svg.t(200, 143, 'Quang hợp: + CO₂, ánh sáng', 'Photosynthesis: + CO₂, light', { size: 22, weight: 700, fill: '#15803d' }) +
-                KL.svg.arrow(200, 184, 200, 206, '#b45309', 4) +
-                '<rect x="14" y="210" width="372" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
-                KL.svg.t(200, 241, 'Tạo chất hữu cơ và O₂', 'Makes organic matter and O₂', { size: 22, weight: 700, fill: '#b45309' }) +
-                KL.svg.t(200, 316, 'Nước đi vào quá trình quang hợp', 'Water goes into photosynthesis', { size: 22, weight: 700, fill: '#1e293b' }) +
-                '</svg>',
-              alt: q('Sơ đồ nối bài Quang hợp: nước từ rễ lên lá kết hợp với CO2 và ánh sáng làm nguyên liệu tạo chất hữu cơ và oxygen.', 'Bridge diagram to Photosynthesis: water moves from roots to leaves as a raw material with CO2 and light to make organic matter and oxygen.')
+              svg: figConnect,
+              alt: q('Một cây trong chậu đất khô nứt. Mặt Trời ghi "đủ", khí CO₂ ghi "đủ", giọt nước bị gạch ghi "thiếu". Mũi tên từ lá chỉ tới "Chất hữu cơ" kèm dấu hỏi.', 'A plant in a pot of dry cracked soil. The Sun is marked "enough", CO₂ "enough", a crossed-out water drop "too little". An arrow from the leaves points to "Organic matter" with a question mark.')
             },
-            prompt: q('Bài Quang hợp: lá dùng nước và carbon dioxide để tạo chất hữu cơ. Ở đó nước đóng vai trò nào?',
-              'In the photosynthesis lesson a leaf uses water and carbon dioxide to make organic matter. Which job does water do there?'),
+            prompt: q('Bài Quang hợp: một cây đủ nắng, đủ khí carbon dioxide nhưng thiếu nước nhiều ngày. Lượng chất hữu cơ lá làm ra thay đổi thế nào?', 'Photosynthesis lesson: a plant has enough light and carbon dioxide but too little water for days. How does the organic matter its leaves make change?'),
             options: [
-              { text: q('Là nguyên liệu của quá trình sống', 'A raw material of a life process'), correct: true,
-                feedback: q('Đúng. SGK nêu nước là nguyên liệu của quang hợp ở thực vật.', 'Right. The book names water as a raw material of photosynthesis.') },
-              { text: q('Là chất thải của lá thải ra', 'A waste product the leaf gets rid of'),
-                feedback: q('Trong quang hợp, nước được lá lấy vào để dùng, không phải thứ lá thải ra.', 'In photosynthesis the leaf takes water in and uses it; it is not what the leaf throws out.') },
-              { text: q('Chỉ để làm mát cho lá', 'Only to cool the leaf down'),
-                feedback: q('Điều hoà nhiệt độ là một vai trò khác của nước. Câu hỏi này nói về nước bị dùng để tạo chất.', 'Cooling is a different job of water. This question is about water used up to make matter.') }
+              { text: q('Giảm, vì thiếu một thứ để làm ra nó', 'It falls, as one input is missing'), correct: true,
+                feedback: q('Đúng! Nắng và khí có đủ mà thiếu nước thì lá vẫn không làm được nhiều.', 'Right! Even with light and gas, leaves cannot make much without water.') },
+              { text: q('Tăng, vì nắng nhiều hơn mọi ngày', 'It rises, as there is so much sun'),
+                feedback: q('Nắng chỉ là một điều kiện. Kiểm tra xem các thứ khác đã đủ chưa.', 'Light is only one condition. Check whether the others are met.') },
+              { text: q('Không đổi, vì nước chỉ làm mát lá', 'No change, as water only cools leaves'),
+                feedback: q('Làm mát chỉ là một việc của nước. Trong quang hợp nước còn dùng để làm gì?', 'Cooling is only one job of water. What else is it used for in photosynthesis?') }
             ],
-            explain: q('Nước vừa là nguyên liệu, vừa là môi trường của nhiều quá trình sống: quang hợp ở cây, tiêu hoá và hấp thụ ở động vật.', 'Water is both a raw material and the setting of many life processes: photosynthesis in plants, digestion and absorption in animals.') },
+            explain: q('Quang hợp cần nước, carbon dioxide và ánh sáng. Thiếu nước, lá còn khép khí khổng nên càng làm được ít.', 'Photosynthesis needs water, carbon dioxide and light. Short of water, leaves also close their pores and make even less.') },
 
           { id: 'p-bodywater', type: 'numeric', kind: 'compute',
             prompt: q('Một bạn nặng 40 kg, nước chiếm khoảng 70 % khối lượng cơ thể. Bạn đó có bao nhiêu ki-lô-gam nước?',
               'A student weighs 40 kg and water is about 70 per cent of body mass. How many kilograms of water is that?'),
             answer: 28, tolerance: 1, unit: q('kg', 'kg'),
-            wrongFeedback: q('Lấy 70 % của 40 kg, tức 40 nhân với 0,7.', 'Take 70 per cent of 40 kg, that is 40 times 0.7.'),
+            wrongFeedback: q('70 % nghĩa là bao nhiêu phần trong 100 phần? Tìm chừng ấy phần của 40 kg.', '70 per cent means how many parts out of 100? Find that share of 40 kg.'),
             commonErrors: [
               { value: 40, feedback: q('40 kg là cả cơ thể, còn nước chỉ chiếm khoảng 70 % thôi.', '40 kg is the whole body; water is only about 70 per cent of it.') },
-              { value: 2800, feedback: q('Con nhân 70 với 40 mà quên 70 % tức là 0,7.', 'You multiplied by 70 instead of by 0.7.') },
-              { value: 12, feedback: q('Đó là 30 % của 40 kg, tức phần còn lại gần đúng của cơ thể.', 'That is 30 per cent of 40 kg, the non-water part.') }
+              { value: 2800, feedback: q('Kết quả này nặng hơn cả bạn ấy. 70 % là 70 phần trong bao nhiêu phần?', 'This is heavier than the whole student. 70 per cent is 70 parts out of how many?') },
+              { value: 12, feedback: q('Đó là phần không phải nước. Đề hỏi phần nước.', 'That is the part that is not water. The question asks for the water.') }
             ],
             explain: q('40 × 0,7 = 28 kg nước. Vì vậy cơ thể mất vài lít nước là đã ảnh hưởng rõ rệt.', '40 × 0.7 = 28 kg of water, so losing a few litres is already serious.') },
 
           /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
           { id: 'b7-wn-whatif-jellyfish', type: 'mcq', kind: 'what-if',
-            figure: { svg: figJellyfish, alt: q('So sánh cùng khối lượng 40 kg giữa người có 70 phần trăm nước và sứa biển có 95 phần trăm nước kèm dấu hỏi số ki-lô-gam nước.', 'Comparison at 40 kg mass between a human at 70% water and a jellyfish at 95% water with a question mark for kilograms of water.') },
-            prompt: q('Ở câu tính nước, bạn 40 kg có khoảng 70 % là nước. Nếu thay bằng một con sứa biển 40 kg (khoảng 95 % nước), sứa có bao nhiêu ki-lô-gam nước?', 'In the water problem, a 40 kg student is about 70% water. If replaced by a 40 kg jellyfish (about 95% water), how many kilograms of water does it contain?'),
+            figure: { svg: figJellyfish, alt: q('Hai cột đo cạnh nhau: người 40 kg có 70 phần trăm nước; sứa biển 40 kg, khi khô chỉ còn 5 phần trăm, kèm dấu hỏi số ki-lô-gam nước.', 'Two gauges side by side: a 40 kg human with 70% water; a 40 kg jellyfish, only 5% left when dry, with a question mark for the kilograms of water.') },
+            prompt: q('Một con sứa biển 40 kg bị phơi khô, chỉ còn khoảng 5 % khối lượng (giả sử). Nước đã mất khoảng bao nhiêu ki-lô-gam?', 'A 40 kg jellyfish dries out until only about 5% of its mass is left (sample). About how many kilograms of water did it lose?'),
             options: [
               { text: q('38 kg', '38 kg'), correct: true,
-                feedback: q('Đúng. 95 % của 40 kg là 40 × 0,95 = 38 kg nước; cơ thể sứa biển gần như toàn là nước, chỉ còn khoảng 2 kg là chất khác.', 'Right. 95% of 40 kg is 40 × 0.95 = 38 kg of water; a jellyfish is mostly water, with only about 2 kg of other matter.') },
+                feedback: q('Đúng! Sứa biển gần như toàn nước, nên khô đi thì còn rất ít.', 'Right! A jellyfish is almost all water, so little is left once it dries.') },
               { text: q('28 kg', '28 kg'),
-                feedback: q('28 kg là 70 % của 40 kg (tỉ lệ nước ở người). Con sứa biển có tỉ lệ nước tới 95 % nên cần tính 40 × 0,95 = 38 kg.', '28 kg is 70% of 40 kg (the human figure). A jellyfish is about 95% water, so calculate 40 × 0.95 = 38 kg.') },
+                feedback: q('Con đang dùng tỉ lệ nước của người. Đọc lại tỉ lệ của sứa.', 'That uses the human share of water. Reread the jellyfish share.') },
               { text: q('2 kg', '2 kg'),
-                feedback: q('2 kg là phần không phải nước (5 % của 40 kg). Đề hỏi lượng nước (95 %), tức là 40 − 2 = 38 kg.', '2 kg is the non-water part (5% of 40 kg). The question asks for water (95%), which is 40 − 2 = 38 kg.') }
+                feedback: q('Đó là phần còn lại sau khi khô. Đề hỏi phần đã mất.', 'That is what remains after drying. The question asks what was lost.') }
             ],
-            explain: q('Cùng khối lượng 40 kg nhưng tỉ lệ nước ở sứa biển là khoảng 95 %, nên lượng nước là 40 × 0,95 = 38 kg, lớn hơn nhiều so với ở người (28 kg).', 'At the same 40 kg mass, a jellyfish\'s 95% water share equals 40 × 0.95 = 38 kg, much more than a human\'s 28 kg.') },
+            explain: q('Còn lại 5 % của 40 kg là 2 kg, nên nước mất khoảng 40 − 2 = 38 kg.', 'What remains is 5% of 40 kg, or 2 kg, so about 40 − 2 = 38 kg of water was lost.') },
 
           { id: 'p-hydro', type: 'mcq', kind: 'predict',
             figure: { svg: figPots,
-              alt: q('Hai hộp nước trong suốt có cây cắm xuống. Hộp bên trái cây cao, lá xanh. Hộp bên phải thiếu kali, cây nhỏ hơn hẳn (như hình thuỷ canh trong SGK).',
-                'Two clear tanks with a plant in each. The left tank plant is tall with green leaves. The right tank lacks potassium and its plant is much smaller (as in the book, Fig. 29.4).') },
-            prompt: q('Chậu B trong thí nghiệm thủy canh không được cung cấp kali. Sau vài tuần, chậu B thế nào?',
-              'Tank B in the hydroponic experiment gets no potassium. After a few weeks, how does it look?'),
+              alt: q('Hai hộp nước giống nhau, mỗi hộp có một cây con cao bằng nhau. Hộp A đủ khoáng, hộp B thiếu kali và có dấu hỏi.', 'Two identical water tanks, each with a seedling of the same height. Tank A has all minerals; tank B lacks potassium and has a question mark.') },
+            prompt: q('Hai chậu thuỷ canh có cây con giống nhau, riêng chậu B thiếu kali. Ngày nào Hà cũng thay nước sạch cho chậu B. Vài tuần sau, chậu B thế nào?', 'Two hydroponic tanks hold identical seedlings, but tank B lacks potassium. Ha gives tank B fresh clean water every day. A few weeks later, how is tank B?'),
             options: [
-              { text: q('Cây nhỏ, chậm lớn hơn chậu A', 'Smaller, slower than tank A'), correct: true,
-                feedback: q('Đúng. Thiếu một chất khoáng thôi cũng làm cây rối loạn, dù nước vẫn đủ.', 'Right. One missing mineral is enough to trouble a plant, even with plenty of water.') },
-              { text: q('Lớn nhanh hơn chậu A', 'Grows faster than tank A'),
-                feedback: q('Thiếu khoáng thì cây không thể tốt hơn chậu đủ khoáng.', 'Short of a mineral it cannot beat the complete tank.') },
-              { text: q('Không đổi vì đã đủ nước', 'No change, it has enough water'),
-                feedback: q('Nước chỉ là dung môi và thành phần. Cây cần cả chất khoáng hoà tan trong nước.', 'Water is the solvent and the material. A plant also needs minerals dissolved in it.') }
+              { text: q('Kém chậu A, vì vẫn không có thêm kali', 'Behind tank A, as it still gets no potassium'), correct: true,
+                feedback: q('Đúng! Nước sạch không mang theo chất khoáng đang thiếu.', 'Right! Clean water does not bring the missing mineral.') },
+              { text: q('Bằng chậu A, vì nước luôn được thay mới', 'Level with tank A, as its water stays fresh'),
+                feedback: q('Nước mới có thêm được chất khoáng đang thiếu không?', 'Does fresh water add the mineral that is missing?') },
+              { text: q('Hơn chậu A, vì được chăm mỗi ngày kĩ hơn', 'Ahead of tank A, as it gets more daily care'),
+                feedback: q('Chăm mỗi ngày nhưng thứ cây thiếu đã được bù chưa?', 'It gets daily care, but has the missing thing been supplied?') }
             ],
-            explain: q('Dung dịch thủy canh phải đủ khoáng; thiếu một nguyên tố, cây vẫn héo vàng dù ngập nước.', 'Hydroponic solution must contain minerals; without one element a plant yellows even while soaked.') }
+            explain: q('Cây cần cả nước lẫn chất khoáng hoà tan. Thiếu một chất khoáng thì thêm nước không bù được.', 'A plant needs both water and dissolved minerals. Extra water cannot replace a missing mineral.') }
         ]
       },
 
@@ -585,23 +622,23 @@
           'Today watch the family meals and the water glasses. Each time you spot a nutrient group, or a place where the body is losing water, write it down.'),
         figure: { svg: figApply,
           alt: q('Trục thời gian với ba nhóm cốc: sáng hai cốc, trưa hai cốc, chiều hai cốc. Mỗi cốc có mực nước xanh.',
-            'A timeline with three groups of glasses: two in the morning, two at noon, two in the evening. Each glass holds a blue water level.') },
+            'A timeline with three groups of glasses: two in the morning, two at noon, two in the afternoon. Each glass holds a blue water level.') },
         questions: [
           { id: 'a-thirst', type: 'mcq', kind: 'real-world',
-            prompt: q('Em con mải chơi cả buổi chiều, tối mới chịu uống nước. Cách nào hợp lí nhất?',
-              'Your little brother plays all afternoon and only drinks at night. What is the best plan?'),
+            prompt: q('Em con đá cầu ngoài sân nắng suốt buổi chiều, mồ hôi ra nhiều. Cách bù nước nào phù hợp nhất?',
+              'A younger child in your family plays shuttlecock in the sunny yard all afternoon and sweats a lot. What is the best way to replace water?'),
             options: [
-              { text: q('Nhắc em uống vài ngụm suốt buổi chơi', 'A few sips during play each time'), correct: true,
-                feedback: q('Đúng. Uống rải ra trong ngày bù dần lượng mất liên tục.', 'Right. Sipping through the day replaces what is lost all the time.') },
-              { text: q('Đợi em khát rồi cho uống thật no một lúc', 'Wait until he is thirsty, then a big drink'),
-                feedback: q('Khát đến muộn và uống một lúc quá nhiều làm bụng khó chịu.', 'Thirst is late, and one very big drink upsets the stomach.') },
-              { text: q('Cho em uống nước ngọt thay nước lọc', 'Give fizzy drink instead of water'),
-                feedback: q('Nước ngọt nhiều đường, thừa năng lượng và dễ sâu răng.', 'Fizzy drinks carry lots of sugar, extra energy and tooth decay.') }
+              { text: q('Cho em uống từng ngụm nước lọc lúc nghỉ giữa hiệp', 'Give plain water sips during short play breaks'), correct: true,
+                feedback: q('Đúng. Vận động ngoài nắng làm mồ hôi thoát nhiều; uống nước lọc từng ngụm lúc nghỉ giúp bù kịp và dịu bụng.', 'Right. Active play in the sun loses sweat fast; sipping plain water on breaks replaces it steadily and comfortably.') },
+              { text: q('Chờ chơi xong hẳn rồi uống liền một chai thật đầy', 'Wait until play ends, then gulp a whole bottle at once'),
+                feedback: q('Đợi xong buổi mới uống khiến cơ thể thiếu nước suốt lúc chơi, còn uống dồn quá nhiều dễ tức bụng.', 'Waiting leaves the body short of water during play, and gulping too much at once can upset the stomach.') },
+              { text: q('Đưa em chai nước ngọt có ga để uống cho mát nhanh', 'Hand them a bottle of fizzy soda to cool down fast'),
+                feedback: q('Nước ngọt chứa nhiều đường, không thay nước lọc để bù mồ hôi và dễ làm sâu răng.', 'Soda carries lots of sugar, does not replace plain water well for sweat loss, and harms teeth.') }
             ],
-            explain: q('Uống đều trong ngày giúp nước vào bù lượng mất qua thở, mồ hôi và nước tiểu.', 'Drinking through the day replaces what breathing, sweat and urine take out.') },
+            explain: q('Vận động ngoài trời làm mất nước nhanh qua mồ hôi và hơi thở, nên cần bù bằng nước lọc chia thành nhiều ngụm nhỏ.', 'Outdoor play loses water fast through sweat and breath, so replace it with small sips of plain water.') },
 
           { id: 'a-group', type: 'classify', kind: 'explain',
-            prompt: q('Mỗi món dưới đây thuộc nhóm chất dinh dưỡng nào?', 'Which nutrient group does each food belong to?'),
+            prompt: q('Mỗi món ăn mới dưới đây giàu nhóm chất dinh dưỡng nào nhất?', 'Which nutrient group is strongest in each new food below?'),
             buckets: [
               { id: 'dam', label: q('Chất đạm', 'Protein') },
               { id: 'duong', label: q('Chất bột đường', 'Carbohydrates') },
@@ -609,41 +646,41 @@
               { id: 'vitamin', label: q('Vitamin, khoáng', 'Vitamins, minerals') }
             ],
             items: [
-              { text: q('Con cá', 'A fish'), bucket: 'dam', feedback: q('Thịt cá giàu đạm, dùng để xây tế bào và cơ.', 'Fish flesh is rich in protein, used to build cells and muscle.') },
-              { text: q('Củ khoai lang', 'A sweet potato'), bucket: 'duong', feedback: q('Khoai chứa nhiều tinh bột, tức nhóm chất bột đường.', 'Potato is mostly starch: the carbohydrate group.') },
-              { text: q('Thìa dầu ăn', 'A spoon of cooking oil'), bucket: 'beo', feedback: q('Dầu là chất béo, dự trữ năng lượng và hoà tan một số vitamin.', 'Oil is lipid: it stores energy and dissolves some vitamins.') },
-              { text: q('Bó rau cải', 'A bunch of greens'), bucket: 'vitamin', feedback: q('Rau xanh thuộc nhóm thức ăn giàu vitamin và chất khoáng.', 'Green vegetables belong to the vitamin and mineral group.') },
-              { text: q('Quả cà chua', 'A tomato'), bucket: 'vitamin', feedback: q('Cà chua giàu vitamin và khoáng, ít đạm và béo.', 'Tomatoes give vitamins and minerals, little protein or fat.') },
-              { text: q('Miếng thịt nạc', 'A piece of lean meat'), bucket: 'dam', feedback: q('Thịt nạc giàu chất đạm (protein), ít mỡ.', 'Lean meat is rich in protein and low in fat.') }
+              { text: q('Tôm hấp', 'Steamed shrimp'), bucket: 'dam', feedback: q('Tôm giàu chất đạm, cung cấp nguyên liệu xây dựng tế bào và cơ.', 'Shrimp is rich in protein, supplying material to build cells and muscle.') },
+              { text: q('Bún gạo', 'Rice noodles'), bucket: 'duong', feedback: q('Bún làm từ gạo chứa nhiều tinh bột, thuộc nhóm chất bột đường.', 'Rice noodles are rich in starch, belonging to carbohydrates.') },
+              { text: q('Dầu mè', 'Sesame oil'), bucket: 'beo', feedback: q('Dầu mè thuộc nhóm chất béo, dự trữ năng lượng và hoà tan một số vitamin.', 'Sesame oil is a fat that stores energy and dissolves certain vitamins.') },
+              { text: q('Rau muống', 'Water spinach'), bucket: 'vitamin', feedback: q('Rau muống cung cấp nhiều vitamin và chất khoáng cho cơ thể.', 'Water spinach supplies abundant vitamins and minerals.') },
+              { text: q('Quả ổi chín', 'Ripe guava'), bucket: 'vitamin', feedback: q('Ổi chín giàu vitamin và khoáng, ít đạm và chất béo.', 'Ripe guava is rich in vitamins and minerals, low in protein and fat.') },
+              { text: q('Thịt gà luộc', 'Boiled chicken'), bucket: 'dam', feedback: q('Thịt gà luộc giàu chất đạm (protein), giúp cơ thể lớn lên.', 'Boiled chicken is high in protein, supporting body growth.') }
             ],
-            explain: q('Mỗi món thường có vài nhóm, nhưng luôn có một nhóm nổi bật nhất.', 'Foods usually mix groups, but one group dominates.') },
+            explain: q('Mỗi thực phẩm thường có vài nhóm chất, nhưng ta xếp theo nhóm chiếm tỉ lệ nổi bật nhất.', 'Most foods hold several groups, and we sort them by the dominant one.') },
 
           { id: 'a-breakfast', type: 'mcq', kind: 'what-if',
-            prompt: q('Bữa sáng của con chỉ có một ổ bánh mì. Thêm thứ nào hợp lí nhất để bữa ăn đủ nhóm?',
-              'Breakfast is one loaf of bread only. What best completes it?'),
+            prompt: q('Ổ bánh mì trắng trên đĩa đã cho chất bột đường. Nếu chỉ ăn mỗi ổ đó, bữa sáng đang thiếu vai trò nào cần bổ sung trước?',
+              'The plain baguette on the plate already gives carbohydrates. Eating only that loaf, which missing roles should you add first?'),
             options: [
-              { text: q('Thêm hai ổ bánh mì nữa cho thật no', 'Two more loaves to feel full'),
-                feedback: q('Chỉ thêm chất bột đường, bữa ăn vẫn thiếu đạm, béo, vitamin và khoáng.', 'That only adds starch; protein, fat, vitamins and minerals are still missing.') },
-              { text: q('Một ít trứng và vài lát chuối', 'Some egg and banana slices'), correct: true,
-                feedback: q('Đúng. Trứng bù đạm, chuối bù vitamin và khoáng, lòng đỏ trứng có chút chất béo.', 'Right. Egg brings protein, banana vitamins and minerals, and the egg yolk a little fat.') },
-              { text: q('Kẹo và một cốc nước ngọt', 'Sweets and a fizzy drink'),
-                feedback: q('Kẹo và nước ngọt chỉ thêm đường, thừa năng lượng mà vẫn thiếu chất.', 'Sweets and soda add only sugar: extra energy, still short of nutrients.') }
+              { text: q('Thêm nguồn tinh bột khác để no lâu hơn suốt buổi sáng', 'More starch sources so breakfast keeps you full longer'),
+                feedback: q('Bánh mì đã thuộc nhóm chất bột đường; ăn thêm tinh bột vẫn bỏ trống nhóm đạm, béo và vitamin.', 'Bread is already carbohydrate; adding more starch still leaves protein, fat and vitamins missing.') },
+              { text: q('Thêm đạm xây tế bào cùng vitamin, khoáng từ rau quả', 'Protein to build cells plus vitamins and minerals from fruit'), correct: true,
+                feedback: q('Đúng. Bánh mì mới cho năng lượng từ tinh bột; thêm trứng hoặc thịt và rau quả sẽ bổ sung đạm, chút béo cùng vitamin, khoáng.', 'Right. Bread gives starch energy; adding egg or lean meat plus greens or fruit brings protein, a little fat, vitamins and minerals.') },
+              { text: q('Thêm kẹo ngọt hoặc nước có ga để tăng vị ngon cho bữa', 'Sweets or fizzy soda to make the plain meal taste sweeter'),
+                feedback: q('Kẹo và nước ngọt chỉ thêm đường đơn, không bù được đạm, chất béo hay vitamin và khoáng.', 'Sweets and soda add only simple sugar, without supplying protein, fat, vitamins or minerals.') }
             ],
-            explain: q('Bữa ăn đủ nhóm cần thêm món thuộc nhóm đang thiếu, không phải thêm cùng loại cho no.', 'A balanced meal adds the missing groups, not more of the same to feel full.') },
+            explain: q('Bổ sung bữa ăn cân đối là chọn món mang vai trò còn thiếu (xây tế bào, hỗ trợ trao đổi chất), không phải lặp lại nhóm đã có.', 'Balancing a meal means adding the missing roles (cell building, metabolism support), not repeating the same group.') },
 
           /* Added 11/12/2026 (Tự soạn theo nội dung bài; words and pictures our own) */
           { id: 'b7-wn-apply-nodules', type: 'mcq', kind: 'real-world',
-            figure: { svg: figNodules, alt: q('Vụ 1 trồng ruộng đậu tương bên trái, nối mũi tên sang vụ 2 trồng ruộng lúa xanh tốt kèm dấu hỏi bên phải.', 'Season 1 soybean field on the left, arrow leading to season 2 thriving rice field with a question mark on the right.') },
-            prompt: q('Ruộng trồng đậu tương một vụ, vụ sau trồng lúa thì lúa tốt hơn dù bón ít phân đạm. Vì sao?', 'After a field grows soybeans for one season, the next rice crop grows better even with less nitrogen fertiliser. Why?'),
+            figure: { svg: figNodules, alt: q('Vụ 1 là ruộng đậu tương bên trái, mũi tên nối sang vụ 2 là ruộng lúa bên phải kèm dấu hỏi.', 'Season 1 is a soybean field on the left; an arrow leads to season 2, a rice field on the right with a question mark.') },
+            prompt: q('Bác nông dân vừa thu hoạch đậu tương và muốn vụ lúa sau bón ít phân đạm hơn. Bác nên làm gì với phần cây còn lại?', 'A farmer has just harvested soybeans and wants to use less nitrogen fertiliser on the next rice crop. What should be done with the remaining plants?'),
             options: [
-              { text: q('Nốt sần ở rễ đậu có vi khuẩn làm đất thêm đạm', 'Root nodules on soybeans house bacteria that add nitrogen to the soil'), correct: true,
-                feedback: q('Đúng. Nốt sần trên rễ cây họ đậu chứa vi khuẩn làm đất thêm đạm, nên vụ lúa kế tiếp có thêm chất khoáng đạm để phát triển tốt.', 'Right. Nodules on legume roots contain bacteria that add nitrogen to the soil, giving the next rice crop more mineral nitrogen to grow well.') },
-              { text: q('Rễ đậu hút hết chất độc trong đất trước khi trồng lúa', 'Soybean roots suck all poisons out of the soil before rice is planted'),
-                feedback: q('Nguyên nhân chính không phải hút chất độc, mà là nốt sần ở rễ đậu giúp bổ sung thêm chất khoáng đạm vào đất cho vụ sau.', 'The main reason is not removing poisons, but root nodules on soybeans adding nitrogen minerals to the soil for the next crop.') },
-              { text: q('Lá đậu rụng xuống tự biến thành phân lân cho lúa', 'Fallen soybean leaves turn directly into phosphorus fertiliser for rice'),
-                feedback: q('Đề đang nói tới việc bón ít phân đạm hơn; nguồn đạm tăng thêm trong đất chủ yếu nhờ vi khuẩn trong nốt sần ở rễ cây đậu tương.', 'The question highlights needing less nitrogen fertiliser; the extra soil nitrogen comes mainly from bacteria in soybean root nodules.') }
+              { text: q('Cắt thân, để lại rễ có nốt sần trong đất', 'Cut the stems, leave roots and nodules in the soil'), correct: true,
+                feedback: q('Đúng! Rễ và nốt sần mục ra sẽ để lại đạm cho vụ sau.', 'Right! As roots and nodules rot, they leave nitrogen for the next crop.') },
+              { text: q('Nhổ sạch cả rễ rồi chở hết ra khỏi ruộng', 'Pull up every root and cart it all off the field'),
+                feedback: q('Làm vậy là mang đi luôn phần có ích cho đất. Phần đó nằm ở đâu trên cây đậu?', 'That takes away the useful part. Where on the plant is it?') },
+              { text: q('Phơi khô cả cây rồi đốt hết ngay tại ruộng', 'Dry the whole plants and burn them on the field'),
+                feedback: q('Đốt làm phần lớn đạm bay đi và gây khói bụi.', 'Burning drives off most of the nitrogen and makes smoke.') }
             ],
-            explain: q('Vi khuẩn trong nốt sần rễ cây họ đậu làm tăng lượng đạm cho đất, giúp vụ lúa tiếp theo phát triển tốt dù giảm lượng phân đạm bón thêm.', 'Bacteria in legume root nodules enrich soil nitrogen, helping the next rice crop thrive with less added nitrogen fertiliser.') }
+            explain: q('Vi khuẩn trong nốt sần giúp cây đậu có đạm. Để rễ lại, đạm ấy trở về đất cho cây lúa.', 'Bacteria in the nodules supply the bean plant with nitrogen. Leaving the roots returns it to the soil for rice.') }
         ],
         mission: q('Trong ba ngày, con đếm số cốc nước mình uống và ghi theo buổi: sáng, trưa, chiều, tối. Ngày nào buổi nào cũng có uống thì đánh dấu một sao. Cùng bố mẹ xem lại bữa ăn xem hôm nào thiếu nhóm chất nào. Chỉ uống nước đun sôi để nguội, không uống nước ở bình lạ hoặc ngoài ao hồ.',
           'For three days count the glasses of water you drink, by morning, noon, afternoon and night, and mark a star on every day with water at every part of the day. With a parent, check which nutrient group was missing from each meal. Drink only boiled, cooled water, never water from an unknown container or from a pond.')
@@ -674,8 +711,8 @@
             back: q('Chất bột đường. Chất béo dự trữ năng lượng, còn vitamin và chất khoáng tham gia cấu tạo enzyme, xương, răng và các hoạt động trao đổi chất.',
               'Carbohydrate. Fat stores energy, while vitamins and minerals help build enzymes, bones and teeth and take part in the chemistry of the body.') },
           { id: 'fat', front: q('Vì sao không nên cắt hết chất béo?', 'Why not cut out all fat?'),
-            back: q('Vì chất béo dự trữ năng lượng, chống mất nhiệt và hoà tan một số vitamin. Ăn thừa mới gây béo phì.',
-              'Fat stores energy, slows heat loss and dissolves some vitamins. Only eating too much causes obesity.') },
+            back: q('Vì chất béo dự trữ năng lượng, chống mất nhiệt và hoà tan một số vitamin. Chỉ khi ăn thừa quá mức mới không tốt cho sức khoẻ.',
+              'Fat stores energy, slows heat loss and dissolves some vitamins. Only eating far too much causes health trouble.') },
           { id: 'minerals', front: q('Cây lấy chất dinh dưỡng từ đâu?', 'Where does a plant get its nutrients?'),
             back: q('Từ đất: các chất khoáng như N, P, K, S, B, Mo tan trong nước và vào rễ. Thiếu khoáng, cây chậm lớn và lá vàng.',
               'From the soil: minerals such as N, P, K, S, B and Mo dissolve in water and enter the roots. Short of them a plant grows slowly and yellows.') },
@@ -691,61 +728,61 @@
 (function (root) { root.KL.extendLesson("b7-water-nutrients", {
  "figures": {
   "p-sweat": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"108\" cy=\"76\" r=\"30\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><rect x=\"74\" y=\"110\" width=\"68\" height=\"72\" rx=\"16\" fill=\"#3b82f6\"/><circle cx=\"152\" cy=\"60\" r=\"5\" fill=\"#38bdf8\"/><circle cx=\"162\" cy=\"78\" r=\"5\" fill=\"#38bdf8\"/><line x1=\"168\" y1=\"66\" x2=\"212\" y2=\"48\" stroke=\"#0284c7\" stroke-width=\"3\"/><polygon points=\"220,45 213,52 210,45\" fill=\"#0284c7\"/><line x1=\"172\" y1=\"86\" x2=\"218\" y2=\"86\" stroke=\"#0284c7\" stroke-width=\"3\"/><polygon points=\"226,86 218,90 218,82\" fill=\"#0284c7\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Mồ hôi</text><text class=\"en\" x=\"296\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Sweat</text></g><circle cx=\"296\" cy=\"112\" r=\"22\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"296\" y=\"120\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">Mất nước?</text><text class=\"en\" x=\"296\" y=\"196\" text-anchor=\"middle\" font-size=\"16\" fill=\"#c2410c\">Water loss?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 236\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"236\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"110\" y1=\"150\" x2=\"96\" y2=\"206\" stroke=\"#1d4ed8\" stroke-width=\"14\" stroke-linecap=\"round\"/><line x1=\"130\" y1=\"150\" x2=\"150\" y2=\"200\" stroke=\"#1d4ed8\" stroke-width=\"14\" stroke-linecap=\"round\"/><rect x=\"96\" y=\"96\" width=\"48\" height=\"62\" rx=\"14\" fill=\"#3b82f6\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"100\" y1=\"106\" x2=\"72\" y2=\"138\" stroke=\"#f2c08d\" stroke-width=\"11\" stroke-linecap=\"round\"/><line x1=\"140\" y1=\"106\" x2=\"168\" y2=\"132\" stroke=\"#f2c08d\" stroke-width=\"11\" stroke-linecap=\"round\"/><circle cx=\"120\" cy=\"62\" r=\"30\" fill=\"#fde2bf\" stroke=\"#92400e\" stroke-width=\"2.5\"/><path d=\"M91,56 Q94,28 120,30 Q148,28 149,56 Q136,44 120,46 Q104,44 91,56 Z\" fill=\"#334155\"/><circle cx=\"110\" cy=\"64\" r=\"3\" fill=\"#1e293b\"/><circle cx=\"130\" cy=\"64\" r=\"3\" fill=\"#1e293b\"/><path d=\"M111,76 Q120,83 129,76\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(84 84) scale(0.55)\"><path d=\"M0,-13 C3,-7 9,-1 9,4 C9,9 5,12 0,12 C-5,12 -9,9 -9,4 C-9,-1 -3,-7 0,-13 Z\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(158 82) scale(0.55)\"><path d=\"M0,-13 C3,-7 9,-1 9,4 C9,9 5,12 0,12 C-5,12 -9,9 -9,4 C-9,-1 -3,-7 0,-13 Z\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(74 122) scale(0.55)\"><path d=\"M0,-13 C3,-7 9,-1 9,4 C9,9 5,12 0,12 C-5,12 -9,9 -9,4 C-9,-1 -3,-7 0,-13 Z\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M166,66 L204,50 M195.3,61.0 L204,50 L190.1,48.6\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M172,92 L214,92 M201.7,98.7 L214,92 L201.7,85.3\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"72\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Mồ hôi bay hơi</text><text class=\"en\" x=\"300\" y=\"97\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#0369a1\">Sweat evaporates</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">Mang theo gì?</text><text class=\"en\" x=\"300\" y=\"175\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#c2410c\">What goes with it?</text></g><g class=\"bi-svg\"><text x=\"300\" y=\"214\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"800\" fill=\"#dc2626\">?</text></g></svg>",
    "alt": {
-    "vi": "Bạn học sinh sau giờ thể dục có giọt mồ hôi bốc hơi ra ngoài kèm dấu hỏi.",
-    "en": "Student after PE with sweat drops evaporating outward and a question mark."
+    "vi": "Bạn học sinh sau giờ thể dục, mồ hôi trên da bay hơi ra ngoài, kèm câu hỏi mồ hôi mang theo gì.",
+    "en": "A student after PE; sweat on the skin evaporates outward, with the question of what goes with it."
    }
   },
   "p-error": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"14\" y=\"18\" width=\"372\" height=\"74\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"48\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9a3412\">Không khát = không mất nước?</text><text class=\"en\" x=\"200\" y=\"72\" text-anchor=\"middle\" font-size=\"16\" fill=\"#9a3412\">No thirst = no water loss?</text></g><rect x=\"22\" y=\"112\" width=\"166\" height=\"86\" rx=\"12\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Hơi thở</text><text class=\"en\" x=\"105\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Breath</text></g><rect x=\"212\" y=\"112\" width=\"166\" height=\"86\" rx=\"12\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">Mồ hôi</text><text class=\"en\" x=\"295\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e40af\">Sweat</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"240\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"166\" width=\"190\" height=\"12\" rx=\"4\" fill=\"#d6a76c\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"36\" y1=\"178\" x2=\"36\" y2=\"222\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"190\" y1=\"178\" x2=\"190\" y2=\"222\" stroke=\"#92400e\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"78\" y=\"102\" width=\"56\" height=\"64\" rx=\"14\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"84\" y1=\"120\" x2=\"68\" y2=\"152\" stroke=\"#fde2bf\" stroke-width=\"11\" stroke-linecap=\"round\"/><line x1=\"68\" y1=\"152\" x2=\"96\" y2=\"160\" stroke=\"#fde2bf\" stroke-width=\"11\" stroke-linecap=\"round\"/><line x1=\"128\" y1=\"120\" x2=\"142\" y2=\"152\" stroke=\"#fde2bf\" stroke-width=\"11\" stroke-linecap=\"round\"/><line x1=\"142\" y1=\"152\" x2=\"118\" y2=\"160\" stroke=\"#fde2bf\" stroke-width=\"11\" stroke-linecap=\"round\"/><path d=\"M74,100 Q68,34 106,34 Q144,34 138,100 Z\" fill=\"#334155\"/><circle cx=\"106\" cy=\"70\" r=\"26\" fill=\"#fde2bf\" stroke=\"#92400e\" stroke-width=\"2\"/><path d=\"M80,62 Q90,42 106,46 Q124,42 132,62 Q118,54 106,55 Q92,54 80,62 Z\" fill=\"#334155\"/><circle cx=\"97\" cy=\"72\" r=\"2.8\" fill=\"#1e293b\"/><circle cx=\"115\" cy=\"72\" r=\"2.8\" fill=\"#1e293b\"/><path d=\"M99,84 Q106,88 113,84\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"84\" y=\"158\" width=\"46\" height=\"8\" rx=\"2\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2\"/><rect x=\"224\" y=\"44\" width=\"160\" height=\"140\" rx=\"10\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"2.5\"/><line x1=\"238\" y1=\"150\" x2=\"370\" y2=\"150\" stroke=\"#cbd5e1\" stroke-width=\"2\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"82\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nước ra:</text><text class=\"en\" x=\"304\" y=\"107\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Water out:</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">0 ml</text><text class=\"en\" x=\"304\" y=\"172\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#2563eb\">0 mL</text></g><g class=\"bi-svg\"><text x=\"364\" y=\"30\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#dc2626\">?</text></g></svg>",
    "alt": {
-    "vi": "Bảng lời Ngân hỏi không khát có mất nước không, bên cạnh thẻ hơi thở và mồ hôi.",
-    "en": "Board with Ngan asking if no thirst means no water loss beside breath and sweat cards."
+    "vi": "Ngân ngồi học bên bàn trong phòng mát. Trang vở ghi nước ra: 0 ml, kèm dấu hỏi.",
+    "en": "Ngan studies at a desk in a cool room. The notebook says water out: 0 mL, with a question mark."
    }
   },
   "a-thirst": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"22\" y=\"64\" width=\"42\" height=\"56\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"18\" y1=\"60\" x2=\"68\" y2=\"124\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><rect x=\"100\" y=\"64\" width=\"42\" height=\"56\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"96\" y1=\"60\" x2=\"146\" y2=\"124\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><rect x=\"178\" y=\"64\" width=\"42\" height=\"56\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><line x1=\"174\" y1=\"60\" x2=\"224\" y2=\"124\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><rect x=\"276\" y=\"34\" width=\"64\" height=\"104\" rx=\"12\" fill=\"#38bdf8\" stroke=\"#0369a1\" stroke-width=\"2.5\"/><text x=\"366\" y=\"92\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"128\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Sáng – Trưa – Chiều</text><text class=\"en\" x=\"128\" y=\"198\" text-anchor=\"middle\" font-size=\"16\" fill=\"#dc2626\">Daytime skipped</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Tối uống bù</text><text class=\"en\" x=\"322\" y=\"198\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Night</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 226\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"226\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M31,86 L65,86 L60,136 L36,136 Z\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M33,104 L63,104 L60,135 L36,135 Z\" fill=\"#93c5fd\"/><line x1=\"24\" y1=\"80\" x2=\"72\" y2=\"142\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M91,86 L125,86 L120,136 L96,136 Z\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M93,104 L123,104 L120,135 L96,135 Z\" fill=\"#93c5fd\"/><line x1=\"84\" y1=\"80\" x2=\"132\" y2=\"142\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M151,86 L185,86 L180,136 L156,136 Z\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M153,104 L183,104 L180,135 L156,135 Z\" fill=\"#93c5fd\"/><line x1=\"144\" y1=\"80\" x2=\"192\" y2=\"142\" stroke=\"#dc2626\" stroke-width=\"4\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"108\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Bỏ qua cả buổi</text><text class=\"en\" x=\"108\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Skipped all afternoon</text></g><path d=\"M212,110 L254,110 M241.7,116.7 L254,110 L241.7,103.3\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"300\" y=\"28\" width=\"28\" height=\"18\" rx=\"4\" fill=\"#1d4ed8\" stroke=\"#1e3a8a\" stroke-width=\"2\"/><path d=\"M302,46 L302,58 Q280,64 280,80 L280,140 Q280,148 288,148 L340,148 Q348,148 348,140 L348,80 Q348,64 326,58 L326,46 Z\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M282,84 L346,84 L346,140 Q346,146 340,146 L288,146 Q282,146 282,140 Z\" fill=\"#93c5fd\"/><g class=\"bi-svg\"><text x=\"374\" y=\"66\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"800\" fill=\"#dc2626\">?</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"308\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Uống dồn</text><text class=\"en\" x=\"308\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">All at once</text></g></svg>",
    "alt": {
-    "vi": "Sáng, trưa, chiều đều gạch chéo cốc nước, đến tối mới uống bình lớn kèm dấu hỏi.",
-    "en": "Morning, noon, and afternoon cups crossed out, followed by a huge bottle at night with ?."
+    "vi": "Ba cốc nước buổi chiều bị gạch chéo, bên phải là bình lớn uống dồn một lúc kèm dấu hỏi.",
+    "en": "Three afternoon cups crossed out; on the right a large bottle drunk all at once, with a question mark."
    }
   },
   "a-breakfast": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"18\" width=\"360\" height=\"184\" rx=\"16\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2.5\"/><ellipse cx=\"122\" cy=\"84\" rx=\"54\" ry=\"26\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"122\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#92400e\">Chỉ có bánh mì</text><text class=\"en\" x=\"122\" y=\"174\" text-anchor=\"middle\" font-size=\"16\" fill=\"#92400e\">Bread only</text></g><rect x=\"230\" y=\"28\" width=\"132\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><rect x=\"230\" y=\"72\" width=\"132\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><rect x=\"230\" y=\"116\" width=\"132\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"296\" y=\"54\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"296\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><text x=\"296\" y=\"142\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#c2410c\">Thiếu chất?</text><text class=\"en\" x=\"296\" y=\"196\" text-anchor=\"middle\" font-size=\"16\" fill=\"#c2410c\">Missing food?</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"18\" width=\"364\" height=\"184\" rx=\"18\" fill=\"#e2e8f0\" stroke=\"#64748b\" stroke-width=\"2.5\"/><circle cx=\"116\" cy=\"110\" r=\"72\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"116\" cy=\"110\" r=\"65\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><g transform=\"translate(116 112) scale(2.4)\"><path d=\"M-23,6 C-23,-12 23,-12 23,6 C23,14 -23,14 -23,6 Z\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-13,-5 L-8,3 M-2,-6 L3,2 M9,-5 L14,3\" fill=\"none\" stroke=\"#fef3c7\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><circle cx=\"260\" cy=\"66\" r=\"33\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text x=\"260\" y=\"76\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"800\" fill=\"#dc2626\">?</text></g><circle cx=\"336\" cy=\"66\" r=\"33\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text x=\"336\" y=\"76\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"800\" fill=\"#dc2626\">?</text></g><circle cx=\"298\" cy=\"146\" r=\"33\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text x=\"298\" y=\"156\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"800\" fill=\"#dc2626\">?</text></g></svg>",
    "alt": {
-    "vi": "Khay ăn sáng chỉ có một ổ bánh mì ở giữa và 3 ô trống gắn dấu hỏi xung quanh.",
-    "en": "Breakfast tray with only a bread loaf in the middle and three empty question-mark slots."
+    "vi": "Khay ăn sáng chỉ có một ổ bánh mì và ba đĩa trống có dấu hỏi.",
+    "en": "A breakfast tray with only a bread loaf and three empty plates with question marks."
    }
   }
  },
  "cards": {
   "roles": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M200,66 Q230,112 200,144 Q170,112 200,66 Z\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><line x1=\"174\" y1=\"88\" x2=\"133\" y2=\"61.3\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"128,58 134.5,59 131.6,63.5\" fill=\"#0284c7\"/><line x1=\"226\" y1=\"88\" x2=\"267\" y2=\"61.3\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"272,58 268.4,63.5 265.5,59\" fill=\"#0284c7\"/><line x1=\"174\" y1=\"126\" x2=\"132.9\" y2=\"154.6\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"128,158 131.4,152.4 134.5,156.8\" fill=\"#0284c7\"/><line x1=\"226\" y1=\"126\" x2=\"267.1\" y2=\"154.6\" stroke=\"#0284c7\" stroke-width=\"2.5\"/><polygon points=\"272,158 265.5,156.8 268.6,152.4\" fill=\"#0284c7\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"76\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Hoà tan chất</text><text class=\"en\" x=\"76\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Dissolves</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"46\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Vận chuyển</text><text class=\"en\" x=\"322\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Transports</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"78\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Điều hoà nhiệt</text><text class=\"en\" x=\"78\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Cools body</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"322\" y=\"178\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#0369a1\">Môi trường</text><text class=\"en\" x=\"322\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0369a1\">Medium</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 264\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"264\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(200 112) scale(3.6)\"><path d=\"M0,-13 C3,-7 9,-1 9,4 C9,9 5,12 0,12 C-5,12 -9,9 -9,4 C-9,-1 -3,-7 0,-13 Z\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M36,32 L39,76 L73,76 L76,32\" fill=\"#ffffff\" stroke=\"#0284c7\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M37,46 L75,46 L73,75 L39,75 Z\" fill=\"#dbeafe\"/><circle cx=\"47\" cy=\"54\" r=\"3.2\" fill=\"#ea580c\"/><circle cx=\"63\" cy=\"57\" r=\"3.2\" fill=\"#ea580c\"/><circle cx=\"52\" cy=\"66\" r=\"3.2\" fill=\"#ea580c\"/><circle cx=\"67\" cy=\"68\" r=\"3.2\" fill=\"#ea580c\"/><rect x=\"314\" y=\"40\" width=\"60\" height=\"28\" rx=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><circle cx=\"326\" cy=\"51\" r=\"4\" fill=\"#dc2626\"/><circle cx=\"338\" cy=\"59\" r=\"4\" fill=\"#dc2626\"/><path d=\"M350,47 L359,54 L350,61\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"50\" y=\"150\" width=\"12\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><circle cx=\"56\" cy=\"192\" r=\"11\" fill=\"#dc2626\" stroke=\"#991b1b\" stroke-width=\"2\"/><line x1=\"56\" y1=\"186\" x2=\"56\" y2=\"166\" stroke=\"#dc2626\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"344\" cy=\"176\" r=\"23\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.5\"/><circle cx=\"342\" cy=\"176\" r=\"7\" fill=\"#15803d\"/><circle cx=\"354\" cy=\"167\" r=\"2.6\" fill=\"#ea580c\"/><circle cx=\"356\" cy=\"182\" r=\"2.6\" fill=\"#ea580c\"/><path d=\"M348,190 L334,189\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"168\" y1=\"92\" x2=\"92\" y2=\"64\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/><line x1=\"232\" y1=\"92\" x2=\"306\" y2=\"64\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/><line x1=\"166\" y1=\"134\" x2=\"86\" y2=\"168\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"134\" x2=\"312\" y2=\"166\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"5 5\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"12\" y=\"104\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hoà tan</text><text class=\"en\" x=\"12\" y=\"129\" text-anchor=\"start\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Dissolves</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"388\" y=\"104\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Vận chuyển</text><text class=\"en\" x=\"388\" y=\"129\" text-anchor=\"end\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Carries</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"12\" y=\"226\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Giữ thân nhiệt</text><text class=\"en\" x=\"12\" y=\"251\" text-anchor=\"start\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Body temperature</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"388\" y=\"226\" text-anchor=\"end\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nơi phản ứng</text><text class=\"en\" x=\"388\" y=\"251\" text-anchor=\"end\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Reaction site</text></g></svg>",
    "alt": {
-    "vi": "Giọt nước lớn ở giữa nối 4 vai trò: hoà tan, vận chuyển, điều hoà nhiệt, môi trường.",
-    "en": "Central water drop linked to four roles: dissolving, transport, temperature control, reaction medium."
+    "vi": "Giọt nước lớn ở giữa nối bốn hình: cốc có hạt tan, mạch chở chất, nhiệt kế và tế bào.",
+    "en": "A large water drop linked to four pictures: a cup with dissolved grains, a vessel carrying substances, a thermometer and a cell."
    }
   },
   "percent": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"136\" y=\"34\" width=\"76\" height=\"156\" rx=\"22\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2.5\"/><rect x=\"136\" y=\"80\" width=\"76\" height=\"110\" rx=\"14\" fill=\"#38bdf8\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"174\" y=\"146\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#ffffff\">70%</text><text x=\"174\" y=\"64\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#475569\">30%</text><g class=\"bi-svg\"><text class=\"vi\" x=\"304\" y=\"134\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#0369a1\">Khoảng 70% nước</text><text class=\"en\" x=\"304\" y=\"155\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">About 70% water</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 228\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"228\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"110\" cy=\"45\" r=\"21\" fill=\"#cbd5e1\" stroke=\"#475569\" stroke-width=\"2.5\"/><path d=\"M110,68 C132,68 146,74 148,90 L148,134 Q148,141 141,141 Q134,141 134,134 L134,102 L134,204 L114,204 L114,146 L106,146 L106,204 L86,204 L86,102 L86,134 Q86,141 79,141 Q72,141 72,134 L72,90 C74,74 88,68 110,68 Z\" fill=\"#cbd5e1\"/><path d=\"M76.4,78 L143.6,78 Q147.5,83 148,90 L148,134 Q148,141 141,141 Q134,141 134,134 L134,102 L134,204 L114,204 L114,146 L106,146 L106,204 L86,204 L86,102 L86,134 Q86,141 79,141 Q72,141 72,134 L72,90 Q72.5,83 76.4,78 Z\" fill=\"#60a5fa\"/><path d=\"M110,68 C132,68 146,74 148,90 L148,134 Q148,141 141,141 Q134,141 134,134 L134,102 L134,204 L114,204 L114,146 L106,146 L106,204 L86,204 L86,102 L86,134 Q86,141 79,141 Q72,141 72,134 L72,90 C74,74 88,68 110,68 Z\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><line x1=\"160\" y1=\"78\" x2=\"186\" y2=\"78\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"160\" y1=\"24\" x2=\"186\" y2=\"24\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"160\" y1=\"204\" x2=\"186\" y2=\"204\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"180\" y1=\"24\" x2=\"180\" y2=\"204\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"198\" y=\"50\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#334155\">30 % chất khác</text><text class=\"en\" x=\"198\" y=\"75\" text-anchor=\"start\" font-size=\"18\" font-weight=\"600\" fill=\"#334155\">30% other matter</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"198\" y=\"140\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1d4ed8\">70 % là nước</text><text class=\"en\" x=\"198\" y=\"165\" text-anchor=\"start\" font-size=\"18\" font-weight=\"600\" fill=\"#1d4ed8\">70% is water</text></g></svg>",
    "alt": {
-    "vi": "Hình cơ thể người tô xanh dương phần nước chiếm khoảng 70%, phần còn lại 30%.",
-    "en": "Human body silhouette shaded 70% blue for water and 30% light grey."
+    "vi": "Hình bóng người tô xanh 70 phần trăm từ chân lên là nước; 30 phần trăm còn lại màu xám là chất khác.",
+    "en": "A body silhouette: 70 per cent from the feet up is blue for water; the remaining 30 per cent is grey for other matter."
    }
   },
   "groups": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"18\" y=\"24\" width=\"174\" height=\"80\" rx=\"12\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><rect x=\"208\" y=\"24\" width=\"174\" height=\"80\" rx=\"12\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2\"/><rect x=\"18\" y=\"116\" width=\"174\" height=\"80\" rx=\"12\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><rect x=\"208\" y=\"116\" width=\"174\" height=\"80\" rx=\"12\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#92400e\">Chất bột đường</text><text class=\"en\" x=\"105\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" fill=\"#92400e\">Carbohydrates</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"58\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#991b1b\">Chất đạm</text><text class=\"en\" x=\"295\" y=\"77\" text-anchor=\"middle\" font-size=\"14\" fill=\"#991b1b\">Proteins</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"105\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#9a3412\">Chất béo</text><text class=\"en\" x=\"105\" y=\"169\" text-anchor=\"middle\" font-size=\"14\" fill=\"#9a3412\">Fats &amp; lipids</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"295\" y=\"150\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Vitamin &amp; khoáng</text><text class=\"en\" x=\"295\" y=\"169\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Vitamins &amp; minerals</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 322\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"322\" rx=\"16\" fill=\"#f8fafc\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"32\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chất bột đường</text><text class=\"en\" x=\"100\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Carbohydrates</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"300\" y=\"32\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chất đạm</text><text class=\"en\" x=\"300\" y=\"57\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Protein</text></g><circle cx=\"200\" cy=\"162\" r=\"92\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><line x1=\"200\" y1=\"72\" x2=\"200\" y2=\"252\" stroke=\"#e2e8f0\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"110\" y1=\"162\" x2=\"290\" y2=\"162\" stroke=\"#e2e8f0\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><g transform=\"translate(172 112) scale(1)\"><path d=\"M-20,-1 Q-14,-20 0,-20 Q14,-20 20,-1 Z\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"-8\" cy=\"-8\" r=\"1.6\" fill=\"#cbd5e1\"/><circle cx=\"0\" cy=\"-13\" r=\"1.6\" fill=\"#cbd5e1\"/><circle cx=\"8\" cy=\"-8\" r=\"1.6\" fill=\"#cbd5e1\"/><circle cx=\"1\" cy=\"-5\" r=\"1.6\" fill=\"#cbd5e1\"/><path d=\"M-22,-1 Q-19,20 -8,20 L8,20 Q19,20 22,-1 Z\" fill=\"#bfdbfe\" stroke=\"#1e40af\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(144 142) scale(0.85)\"><path d=\"M-21,3 C-23,-12 -7,-17 5,-13 C19,-13 25,1 19,10 C9,19 -17,17 -21,3 Z\" fill=\"#d6a76c\" stroke=\"#92400e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"-9\" cy=\"-2\" r=\"1.8\" fill=\"#92400e\"/><circle cx=\"3\" cy=\"6\" r=\"1.8\" fill=\"#92400e\"/><circle cx=\"9\" cy=\"-4\" r=\"1.8\" fill=\"#92400e\"/></g><g transform=\"translate(228 112) scale(1)\"><path d=\"M-22,0 Q-4,-17 12,0 Q-4,17 -22,0 Z\" fill=\"#93c5fd\" stroke=\"#1e40af\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M11,0 L23,-10 L23,10 Z\" fill=\"#60a5fa\" stroke=\"#1e40af\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"-13\" cy=\"-3\" r=\"2.2\" fill=\"#1e293b\"/><path d=\"M-6,-6 Q-3,0 -6,6\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(256 140) scale(0.9)\"><path d=\"M-21,2 C-22,-11 -8,-9 -2,-15 C10,-18 14,-7 20,-3 C25,9 10,10 4,15 C-8,18 -20,13 -21,2 Z\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"0\" cy=\"0\" r=\"7.5\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.8\"/></g><g transform=\"translate(150 196) scale(1.05)\"><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#ea580c\" stroke=\"#9a3412\" stroke-width=\"1.6\"/><path d=\"M-5,-14 L-5,-10 Q-13,-7 -13,0 L-13,18 Q-13,21 -10,21 L10,21 Q13,21 13,18 L13,0 Q13,-7 5,-10 L5,-14 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-11,1 L11,1 L11,18 L-11,18 Z\" fill=\"#facc15\"/></g><g transform=\"translate(182 212) scale(0.8)\"><path d=\"M-20,-4 L-10,-13 L20,-13 L12,-4 Z\" fill=\"#fffbeb\" stroke=\"#a8a29e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"-20\" y=\"-4\" width=\"32\" height=\"17\" rx=\"1\" fill=\"#fef3c7\" stroke=\"#a8a29e\" stroke-width=\"2\"/><path d=\"M12,-4 L20,-13 L20,4 L12,13 Z\" fill=\"#e7e5e4\" stroke=\"#a8a29e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(228 212) scale(1)\"><g transform=\"rotate(-28 0 18)\"><path d=\"M0,18 L0,-4\" fill=\"none\" stroke=\"#bbf7d0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0,3 C-13,-1 -10,-19 0,-20 C10,-19 13,-1 0,3 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0,2 L0,-13\" fill=\"none\" stroke=\"#dcfce7\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"rotate(28 0 18)\"><path d=\"M0,18 L0,-4\" fill=\"none\" stroke=\"#bbf7d0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0,3 C-13,-1 -10,-19 0,-20 C10,-19 13,-1 0,3 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0,2 L0,-13\" fill=\"none\" stroke=\"#dcfce7\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"rotate(0 0 18)\"><path d=\"M0,18 L0,-4\" fill=\"none\" stroke=\"#bbf7d0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0,3 C-13,-1 -10,-19 0,-20 C10,-19 13,-1 0,3 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0,2 L0,-13\" fill=\"none\" stroke=\"#dcfce7\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></g><g transform=\"translate(256 186) scale(0.9)\"><path d=\"M0,-9 C-9,-16 -20,-9 -18,4 C-16,17 -6,19 0,15 C6,19 16,17 18,4 C20,-9 9,-16 0,-9 Z\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0,-9 Q1,-16 5,-19\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"282\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chất béo</text><text class=\"en\" x=\"100\" y=\"307\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Fats</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"299\" y=\"282\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Vitamin, khoáng</text><text class=\"en\" x=\"299\" y=\"307\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Vitamins, minerals</text></g></svg>",
    "alt": {
-    "vi": "Đĩa thức ăn cân đối chia 4 phần: bột đường, đạm, béo và vitamin chất khoáng.",
-    "en": "Balanced food plate divided into four groups: carbs, protein, fats, vitamins and minerals."
+    "vi": "Đĩa ăn chia bốn phần: cơm, khoai; cá, trứng; dầu, mỡ; rau, quả.",
+    "en": "A plate in four parts: rice, potato; fish, egg; oil, lard; greens, fruit."
    }
   },
   "fat": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M72,56 Q100,104 72,134 Q44,104 72,56 Z\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><ellipse cx=\"72\" cy=\"168\" rx=\"22\" ry=\"16\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"168\" r=\"8\" fill=\"#92400e\"/><rect x=\"142\" y=\"26\" width=\"238\" height=\"48\" rx=\"10\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2\"/><rect x=\"142\" y=\"86\" width=\"238\" height=\"48\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"142\" y=\"146\" width=\"238\" height=\"48\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"261\" y=\"48\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#854d0e\">Dự trữ năng lượng</text><text class=\"en\" x=\"261\" y=\"67\" text-anchor=\"middle\" font-size=\"14\" fill=\"#854d0e\">Stores energy</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"261\" y=\"108\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#166534\">Cấu tạo tế bào</text><text class=\"en\" x=\"261\" y=\"127\" text-anchor=\"middle\" font-size=\"14\" fill=\"#166534\">Builds cells</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"261\" y=\"168\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e40af\">Hấp thu vitamin A, D, E, K</text><text class=\"en\" x=\"261\" y=\"187\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e40af\">Absorbs vit. A, D, E, K</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 252\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"252\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(62 82) scale(2.4)\"><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#ea580c\" stroke=\"#9a3412\" stroke-width=\"1.6\"/><path d=\"M-5,-14 L-5,-10 Q-13,-7 -13,0 L-13,18 Q-13,21 -10,21 L10,21 Q13,21 13,18 L13,0 Q13,-7 5,-10 L5,-14 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-11,1 L11,1 L11,18 L-11,18 Z\" fill=\"#facc15\"/></g><g transform=\"translate(62 190) scale(1.9)\"><path d=\"M0,-22 C-9,-22 -10,-8 -15,0 C-20,12 -12,22 0,22 C12,22 20,12 15,0 C10,-8 9,-22 0,-22 Z\" fill=\"#bef264\" stroke=\"#3f6212\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"0\" cy=\"8\" r=\"8\" fill=\"#92400e\" stroke=\"#78350f\" stroke-width=\"1.8\"/></g><rect x=\"134\" y=\"34\" width=\"30\" height=\"42\" rx=\"6\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/><rect x=\"142\" y=\"28\" width=\"14\" height=\"7\" fill=\"#7c3aed\"/><rect x=\"139\" y=\"54\" width=\"20\" height=\"17\" rx=\"2\" fill=\"#7c3aed\"/><circle cx=\"149\" cy=\"128\" r=\"22\" fill=\"#fde68a\" stroke=\"#7c3aed\" stroke-width=\"6\"/><circle cx=\"149\" cy=\"128\" r=\"8\" fill=\"#dc2626\"/><g transform=\"translate(149 204) scale(1.7)\"><path d=\"M0,-13 C3,-7 9,-1 9,4 C9,9 5,12 0,12 C-5,12 -9,9 -9,4 C-9,-1 -3,-7 0,-13 Z\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"-3\" cy=\"3\" r=\"1.8\" fill=\"#0d9488\"/><circle cx=\"3\" cy=\"1\" r=\"1.8\" fill=\"#0d9488\"/><circle cx=\"0\" cy=\"7\" r=\"1.8\" fill=\"#0d9488\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"184\" y=\"52\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Dự trữ năng lượng</text><text class=\"en\" x=\"184\" y=\"77\" text-anchor=\"start\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Stores energy</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"184\" y=\"126\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chống mất nhiệt</text><text class=\"en\" x=\"184\" y=\"151\" text-anchor=\"start\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Keeps heat in</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"184\" y=\"200\" text-anchor=\"start\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hoà tan vitamin</text><text class=\"en\" x=\"184\" y=\"225\" text-anchor=\"start\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Dissolves vitamins</text></g></svg>",
    "alt": {
-    "vi": "Dầu thực vật và quả bơ kèm 3 vai trò năng lượng, cấu tạo, hấp thu vitamin.",
-    "en": "Vegetable oil drop and avocado with three roles: energy storage, cell structure, vitamin uptake."
+    "vi": "Chai dầu và quả bơ bên trái; bên phải là ba việc: dự trữ năng lượng, chống mất nhiệt, hoà tan một số vitamin.",
+    "en": "An oil bottle and an avocado on the left; on the right three jobs: storing energy, keeping heat in, dissolving some vitamins."
    }
   }
  },
@@ -758,131 +795,131 @@
     "type": "classify",
     "kind": "connect",
     "prompt": {
-     "vi": "Xếp mỗi thực phẩm quen thuộc vào đúng vai trò chính của nhóm chất dinh dưỡng trong cơ thể.",
-     "en": "Sort each everyday food under the main role of its nutrient group in the body."
+     "vi": "Mỗi bữa dưới đây thiếu rõ một nhóm chất. Xếp từng bữa vào nhóm đang thiếu.",
+     "en": "Each meal below clearly lacks one nutrient group. Sort each meal by the group it is missing."
     },
     "explain": {
-     "vi": "Một bữa ăn đủ chất cần phối hợp chất bột đường (năng lượng), chất đạm (xây dựng cơ thể), chất béo và vitamin – khoáng chất (bảo vệ cơ thể).",
-     "en": "A balanced meal combines carbohydrates (energy), proteins (body building), fats, and vitamins and minerals (protection)."
+     "vi": "Nhìn từng món xem thuộc nhóm nào, rồi tìm nhóm chưa có món nào. Thêm đúng nhóm ấy là bữa ăn cân đối hơn.",
+     "en": "Name the group of each dish, then find the group with no dish. Adding that group balances the meal."
     },
     "buckets": [
      {
       "id": "b1",
       "label": {
-       "vi": "Nguồn năng lượng chính",
-       "en": "Main energy source"
+       "vi": "Thiếu chất bột đường",
+       "en": "Lacks carbohydrate"
       }
      },
      {
       "id": "b2",
       "label": {
-       "vi": "Xây dựng cơ bắp",
-       "en": "Muscle building"
+       "vi": "Thiếu chất đạm",
+       "en": "Lacks protein"
       }
      },
      {
       "id": "b3",
       "label": {
-       "vi": "Tăng sức đề kháng",
-       "en": "Immunity support"
+       "vi": "Thiếu rau quả",
+       "en": "Lacks vegetables or fruit"
       }
      }
     ],
     "items": [
      {
       "text": {
-       "vi": "Cơm trắng và khoai lang",
-       "en": "White rice and sweet potatoes"
+       "vi": "Mực xào dầu, dưa chuột",
+       "en": "Stir-fried squid, cucumber"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><path d=\"M26,74 Q58,116 90,74 Z\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2.2\"/><path d=\"M30,74 Q58,42 86,74 Z\" fill=\"#f1f5f9\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><circle cx=\"48\" cy=\"64\" r=\"2\" fill=\"#cbd5e1\"/><circle cx=\"62\" cy=\"58\" r=\"2\" fill=\"#cbd5e1\"/><circle cx=\"70\" cy=\"67\" r=\"2\" fill=\"#cbd5e1\"/><line x1=\"46\" y1=\"96\" x2=\"70\" y2=\"96\" stroke=\"#334155\" stroke-width=\"2.5\"/><path d=\"M112,84 C122,52 158,44 176,66 C168,94 134,102 112,84 Z\" fill=\"#c2410c\" stroke=\"#7c2d12\" stroke-width=\"2\"/><ellipse cx=\"144\" cy=\"74\" rx=\"14\" ry=\"10\" fill=\"#fde047\" stroke=\"#d97706\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Cơm, khoai</text><text class=\"en\" x=\"100\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Rice, yam</text></g></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"54\" cy=\"72\" r=\"44\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"54\" cy=\"72\" r=\"37\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"72\" r=\"44\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"146\" cy=\"72\" r=\"37\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><g transform=\"translate(54 72) scale(1.35)\"><circle cx=\"-13\" cy=\"-4\" r=\"7\" fill=\"none\" stroke=\"#f0abfc\" stroke-width=\"5\"/><circle cx=\"-13\" cy=\"-4\" r=\"9.6\" fill=\"none\" stroke=\"#a21caf\" stroke-width=\"1\"/><circle cx=\"-13\" cy=\"-4\" r=\"4.4\" fill=\"none\" stroke=\"#a21caf\" stroke-width=\"1\"/><circle cx=\"3\" cy=\"-8\" r=\"7\" fill=\"none\" stroke=\"#f0abfc\" stroke-width=\"5\"/><circle cx=\"3\" cy=\"-8\" r=\"9.6\" fill=\"none\" stroke=\"#a21caf\" stroke-width=\"1\"/><circle cx=\"3\" cy=\"-8\" r=\"4.4\" fill=\"none\" stroke=\"#a21caf\" stroke-width=\"1\"/><circle cx=\"14\" cy=\"5\" r=\"7\" fill=\"none\" stroke=\"#f0abfc\" stroke-width=\"5\"/><circle cx=\"14\" cy=\"5\" r=\"9.6\" fill=\"none\" stroke=\"#a21caf\" stroke-width=\"1\"/><circle cx=\"14\" cy=\"5\" r=\"4.4\" fill=\"none\" stroke=\"#a21caf\" stroke-width=\"1\"/><circle cx=\"-3\" cy=\"8\" r=\"7\" fill=\"none\" stroke=\"#f0abfc\" stroke-width=\"5\"/><circle cx=\"-3\" cy=\"8\" r=\"9.6\" fill=\"none\" stroke=\"#a21caf\" stroke-width=\"1\"/><circle cx=\"-3\" cy=\"8\" r=\"4.4\" fill=\"none\" stroke=\"#a21caf\" stroke-width=\"1\"/></g><g transform=\"translate(146 72) scale(1.35)\"><circle cx=\"-12\" cy=\"-6\" r=\"9\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.6\"/><circle cx=\"-15\" cy=\"-6\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"-9\" cy=\"-6\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"-12\" cy=\"-9.4\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"-12\" cy=\"-2.6\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"7\" cy=\"-8\" r=\"9\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.6\"/><circle cx=\"4\" cy=\"-8\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"10\" cy=\"-8\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"7\" cy=\"-11.4\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"7\" cy=\"-4.6\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"-3\" cy=\"8\" r=\"9\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.6\"/><circle cx=\"-6\" cy=\"8\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"0\" cy=\"8\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"-3\" cy=\"4.6\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"-3\" cy=\"11.4\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"14\" cy=\"7\" r=\"9\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.6\"/><circle cx=\"11\" cy=\"7\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"17\" cy=\"7\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"14\" cy=\"3.6\" r=\"1.2\" fill=\"#4ade80\"/><circle cx=\"14\" cy=\"10.4\" r=\"1.2\" fill=\"#4ade80\"/></g></svg>",
       "alt": {
-       "vi": "Bát cơm trắng và củ khoai lang vàng.",
-       "en": "Bowl of white rice and a sweet potato."
+       "vi": "Một đĩa mực xào và một đĩa dưa chuột.",
+       "en": "A plate of stir-fried squid and a plate of cucumber."
       },
       "bucket": "b1",
       "feedback": {
-       "vi": "Cơm và khoai giàu chất bột đường, là nguồn cung cấp năng lượng chính cho cơ thể hoạt động.",
-       "en": "Rice and sweet potatoes are rich in carbohydrates, the body's main energy source."
+       "vi": "Bữa này có món nào giống cơm, bún, khoai không?",
+       "en": "Is there anything here like rice, noodles or potato?"
       }
      },
      {
       "text": {
-       "vi": "Cá, trứng và đậu phụ",
-       "en": "Fish, eggs, and tofu"
+       "vi": "Cơm trắng, bí xanh xào dầu",
+       "en": "White rice, stir-fried squash"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><path d=\"M20,66 Q48,40 82,66 Q48,92 20,66 Z\" fill=\"#93c5fd\" stroke=\"#1e40af\" stroke-width=\"2\"/><polygon points=\"80,66 96,52 96,80\" fill=\"#60a5fa\" stroke=\"#1e40af\" stroke-width=\"2\"/><circle cx=\"34\" cy=\"62\" r=\"3\" fill=\"#1e293b\"/><path d=\"M48,56 Q52,66 48,76\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"1.5\"/><ellipse cx=\"122\" cy=\"68\" rx=\"14\" ry=\"18\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"148\" y=\"54\" width=\"32\" height=\"28\" rx=\"4\" fill=\"#fffbeb\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"156\" y1=\"68\" x2=\"172\" y2=\"68\" stroke=\"#fcd34d\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Cá, trứng, đậu</text><text class=\"en\" x=\"100\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Fish, egg, tofu</text></g></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"54\" cy=\"72\" r=\"44\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"54\" cy=\"72\" r=\"37\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"72\" r=\"44\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"146\" cy=\"72\" r=\"37\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><g transform=\"translate(54 72) scale(1.35)\"><path d=\"M-20,-1 Q-14,-20 0,-20 Q14,-20 20,-1 Z\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"-8\" cy=\"-8\" r=\"1.6\" fill=\"#cbd5e1\"/><circle cx=\"0\" cy=\"-13\" r=\"1.6\" fill=\"#cbd5e1\"/><circle cx=\"8\" cy=\"-8\" r=\"1.6\" fill=\"#cbd5e1\"/><circle cx=\"1\" cy=\"-5\" r=\"1.6\" fill=\"#cbd5e1\"/><path d=\"M-22,-1 Q-19,20 -8,20 L8,20 Q19,20 22,-1 Z\" fill=\"#bfdbfe\" stroke=\"#1e40af\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(146 72) scale(1.35)\"><rect x=\"-19\" y=\"-10\" width=\"13\" height=\"11\" rx=\"2\" fill=\"#dcfce7\" stroke=\"#65a30d\" stroke-width=\"1.6\"/><path d=\"M-19,-10 L-6,-10\" fill=\"none\" stroke=\"#166534\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"-5\" y=\"-15\" width=\"13\" height=\"11\" rx=\"2\" fill=\"#dcfce7\" stroke=\"#65a30d\" stroke-width=\"1.6\"/><path d=\"M-5,-15 L8,-15\" fill=\"none\" stroke=\"#166534\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"-8\" width=\"13\" height=\"11\" rx=\"2\" fill=\"#dcfce7\" stroke=\"#65a30d\" stroke-width=\"1.6\"/><path d=\"M8,-8 L21,-8\" fill=\"none\" stroke=\"#166534\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"-13\" y=\"3\" width=\"13\" height=\"11\" rx=\"2\" fill=\"#dcfce7\" stroke=\"#65a30d\" stroke-width=\"1.6\"/><path d=\"M-13,3 L0,3\" fill=\"none\" stroke=\"#166534\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"2\" y=\"4\" width=\"13\" height=\"11\" rx=\"2\" fill=\"#dcfce7\" stroke=\"#65a30d\" stroke-width=\"1.6\"/><path d=\"M2,4 L15,4\" fill=\"none\" stroke=\"#166534\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>",
       "alt": {
-       "vi": "Miếng cá, quả trứng và bìa đậu phụ.",
-       "en": "Fish fillet, an egg, and a tofu block."
+       "vi": "Một bát cơm trắng và một đĩa bí xanh xào.",
+       "en": "A bowl of white rice and a plate of stir-fried squash."
       },
       "bucket": "b2",
       "feedback": {
-       "vi": "Cá, trứng và đậu phụ giàu chất đạm, giúp xây dựng và sửa chữa tế bào, cơ bắp.",
-       "en": "Fish, eggs, and tofu are rich in protein, which builds and repairs body tissues."
+       "vi": "Tìm món thịt, cá, trứng hoặc đậu trong bữa này.",
+       "en": "Look for meat, fish, egg or beans in this meal."
       }
      },
      {
       "text": {
-       "vi": "Rau cải xanh và cam",
-       "en": "Green cabbage and oranges"
+       "vi": "Xôi trắng, trứng rán",
+       "en": "Plain sticky rice, fried egg"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><path d=\"M44,90 Q36,68 46,42 Q60,30 74,42 Q84,68 74,90 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"2\"/><path d=\"M52,90 Q59,66 59,42\" fill=\"none\" stroke=\"#dcfce7\" stroke-width=\"3\"/><path d=\"M66,90 Q59,66 59,46\" fill=\"none\" stroke=\"#dcfce7\" stroke-width=\"2\"/><circle cx=\"136\" cy=\"68\" r=\"24\" fill=\"#fb923c\" stroke=\"#c2410c\" stroke-width=\"2\"/><path d=\"M136,44 Q146,32 154,38 Q148,46 136,44 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><circle cx=\"128\" cy=\"62\" r=\"2\" fill=\"#fed7aa\"/><circle cx=\"144\" cy=\"74\" r=\"2\" fill=\"#fed7aa\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Rau cải, cam</text><text class=\"en\" x=\"100\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Greens, orange</text></g></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"54\" cy=\"72\" r=\"44\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"54\" cy=\"72\" r=\"37\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"72\" r=\"44\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"146\" cy=\"72\" r=\"37\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><g transform=\"translate(54 72) scale(1.35)\"><path d=\"M-22,14 Q-20,-16 0,-16 Q20,-16 22,14 Z\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"-12\" cy=\"4\" r=\"2.2\" fill=\"#cbd5e1\"/><circle cx=\"-5\" cy=\"-6\" r=\"2.2\" fill=\"#cbd5e1\"/><circle cx=\"5\" cy=\"-8\" r=\"2.2\" fill=\"#cbd5e1\"/><circle cx=\"12\" cy=\"3\" r=\"2.2\" fill=\"#cbd5e1\"/><circle cx=\"0\" cy=\"4\" r=\"2.2\" fill=\"#cbd5e1\"/><circle cx=\"-6\" cy=\"9\" r=\"2.2\" fill=\"#cbd5e1\"/><circle cx=\"8\" cy=\"9\" r=\"2.2\" fill=\"#cbd5e1\"/></g><g transform=\"translate(146 72) scale(1.35)\"><path d=\"M-21,2 C-22,-11 -8,-9 -2,-15 C10,-18 14,-7 20,-3 C25,9 10,10 4,15 C-8,18 -20,13 -21,2 Z\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"0\" cy=\"0\" r=\"7.5\" fill=\"#facc15\" stroke=\"#ca8a04\" stroke-width=\"1.8\"/></g></svg>",
       "alt": {
-       "vi": "Bó rau cải xanh và quả cam tươi.",
-       "en": "Bunch of green leafy greens and a fresh orange."
+       "vi": "Một đĩa xôi trắng và một đĩa trứng rán.",
+       "en": "A plate of plain sticky rice and a plate of fried egg."
       },
       "bucket": "b3",
       "feedback": {
-       "vi": "Rau xanh và trái cây giàu vitamin và chất khoáng, giúp điều hoà hoạt động và tăng sức đề kháng.",
-       "en": "Vegetables and fruit supply vitamins and minerals that support immunity and regulation."
+       "vi": "Bữa này có gì từ vườn rau hay cây ăn quả không?",
+       "en": "Is there anything here from a vegetable garden or fruit tree?"
       }
      },
      {
       "text": {
-       "vi": "Bánh mì và ngô luộc",
-       "en": "Bread and boiled corn"
+       "vi": "Thịt lợn rán, canh mồng tơi",
+       "en": "Fried pork, spinach soup"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><path d=\"M22,78 C22,50 94,50 94,78 C94,90 22,90 22,78 Z\" fill=\"#f59e0b\" stroke=\"#92400e\" stroke-width=\"2\"/><line x1=\"40\" y1=\"58\" x2=\"48\" y2=\"70\" stroke=\"#fef3c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"58\" y1=\"56\" x2=\"66\" y2=\"68\" stroke=\"#fef3c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"74\" y1=\"58\" x2=\"80\" y2=\"70\" stroke=\"#fef3c7\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><ellipse cx=\"144\" cy=\"64\" rx=\"16\" ry=\"26\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/><path d=\"M128,74 Q124,94 144,94 Q164,94 160,74 Q152,86 144,88 Q136,86 128,74 Z\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.5\"/><line x1=\"136\" y1=\"48\" x2=\"152\" y2=\"48\" stroke=\"#ca8a04\" stroke-width=\"1\"/><line x1=\"132\" y1=\"60\" x2=\"156\" y2=\"60\" stroke=\"#ca8a04\" stroke-width=\"1\"/><line x1=\"132\" y1=\"72\" x2=\"156\" y2=\"72\" stroke=\"#ca8a04\" stroke-width=\"1\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Bánh mì, ngô</text><text class=\"en\" x=\"100\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Bread, corn</text></g></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"54\" cy=\"72\" r=\"44\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"54\" cy=\"72\" r=\"37\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"72\" r=\"44\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"146\" cy=\"72\" r=\"37\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><g transform=\"translate(54 72) scale(1.35)\"><path d=\"M-20,14 L-17,-14 L-6,-14 L-9,14 Z\" fill=\"#e58a6b\" stroke=\"#7c2d12\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-17.5,-7 L-7.5,-7 M-18.5,2 L-8.5,2\" fill=\"none\" stroke=\"#fff1e6\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-17,-14 L-6,-14\" fill=\"none\" stroke=\"#9a3412\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-7,14 L-4,-14 L7,-14 L4,14 Z\" fill=\"#e58a6b\" stroke=\"#7c2d12\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-4.5,-7 L5.5,-7 M-5.5,2 L4.5,2\" fill=\"none\" stroke=\"#fff1e6\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-4,-14 L7,-14\" fill=\"none\" stroke=\"#9a3412\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6,14 L9,-14 L20,-14 L17,14 Z\" fill=\"#e58a6b\" stroke=\"#7c2d12\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8.5,-7 L18.5,-7 M7.5,2 L17.5,2\" fill=\"none\" stroke=\"#fff1e6\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9,-14 L20,-14\" fill=\"none\" stroke=\"#9a3412\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"translate(146 72) scale(1.35)\"><ellipse cx=\"0\" cy=\"-2\" rx=\"22\" ry=\"7\" fill=\"#bbf7d0\" stroke=\"#1e40af\" stroke-width=\"2\"/><ellipse cx=\"-8\" cy=\"-3\" rx=\"7\" ry=\"3\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.4\" transform=\"rotate(-12 -8 -3)\"/><ellipse cx=\"6\" cy=\"-2\" rx=\"7\" ry=\"3\" fill=\"#22c55e\" stroke=\"#15803d\" stroke-width=\"1.4\" transform=\"rotate(14 6 -2)\"/><path d=\"M-22,-1 Q-19,20 -8,20 L8,20 Q19,20 22,-1 Q0,11 -22,-1 Z\" fill=\"#bfdbfe\" stroke=\"#1e40af\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>",
       "alt": {
-       "vi": "Ổ bánh mì vàng và bắp ngô ngọt.",
-       "en": "Golden bread loaf and an ear of yellow corn."
+       "vi": "Một đĩa thịt lợn rán và một bát canh mồng tơi.",
+       "en": "A plate of fried pork and a bowl of spinach soup."
       },
       "bucket": "b1",
       "feedback": {
-       "vi": "Bánh mì và ngô chứa nhiều tinh bột (chất bột đường), cung cấp năng lượng nhanh.",
-       "en": "Bread and corn are rich in starch (carbohydrates), providing primary energy."
+       "vi": "Thịt và rau đã có. Món nào cho nhiều tinh bột?",
+       "en": "Meat and greens are here. Which dish gives plenty of starch?"
       }
      },
      {
       "text": {
-       "vi": "Thịt nạc và sữa tươi",
-       "en": "Lean meat and fresh milk"
+       "vi": "Khoai tây rán, xà lách trộn dầu",
+       "en": "Fried potato, lettuce with oil"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><path d=\"M24,66 C24,46 66,42 86,58 C96,68 88,88 64,90 C38,92 24,82 24,66 Z\" fill=\"#f87171\" stroke=\"#991b1b\" stroke-width=\"2\"/><circle cx=\"48\" cy=\"68\" r=\"7\" fill=\"#fef2f2\" stroke=\"#991b1b\" stroke-width=\"1.5\"/><polygon points=\"124,42 164,42 158,92 130,92\" fill=\"#ffffff\" stroke=\"#475569\" stroke-width=\"2\"/><polygon points=\"126,54 162,54 157,90 131,90\" fill=\"#e0f2fe\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Thịt, sữa</text><text class=\"en\" x=\"100\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Meat, milk</text></g></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"54\" cy=\"72\" r=\"44\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"54\" cy=\"72\" r=\"37\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"72\" r=\"44\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"146\" cy=\"72\" r=\"37\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><g transform=\"translate(54 72) scale(1.35)\"><g transform=\"rotate(-18 -14 0)\"><rect x=\"-18\" y=\"-10\" width=\"8\" height=\"27\" rx=\"1.5\" fill=\"#fde047\" stroke=\"#a16207\" stroke-width=\"1.8\"/></g><g transform=\"rotate(-6 -5 0)\"><rect x=\"-9\" y=\"-13\" width=\"8\" height=\"27\" rx=\"1.5\" fill=\"#fde047\" stroke=\"#a16207\" stroke-width=\"1.8\"/></g><g transform=\"rotate(6 4 0)\"><rect x=\"0\" y=\"-9\" width=\"8\" height=\"27\" rx=\"1.5\" fill=\"#fde047\" stroke=\"#a16207\" stroke-width=\"1.8\"/></g><g transform=\"rotate(18 12 0)\"><rect x=\"8\" y=\"-12\" width=\"8\" height=\"27\" rx=\"1.5\" fill=\"#fde047\" stroke=\"#a16207\" stroke-width=\"1.8\"/></g></g><g transform=\"translate(146 72) scale(1.35)\"><path d=\"M-21,6 Q-26,-3 -18,-7 Q-18,-17 -8,-15 Q0,-22 8,-15 Q18,-17 18,-7 Q26,-3 21,6 Q15,17 0,16 Q-15,17 -21,6 Z\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0,14 L0,-9 M0,5 L-11,-4 M0,5 L11,-4\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>",
       "alt": {
-       "vi": "Miếng thịt nạc hồng và ly sữa tươi trắng.",
-       "en": "Lean meat cut and a glass of fresh milk."
+       "vi": "Một đĩa khoai tây rán và một đĩa xà lách.",
+       "en": "A plate of fried potato and a plate of lettuce."
       },
       "bucket": "b2",
       "feedback": {
-       "vi": "Thịt nạc và sữa giàu chất đạm (protein), cần cho sự lớn lên của cơ thể tuổi dậy thì.",
-       "en": "Lean meat and milk are high in protein, essential for adolescent growth."
+       "vi": "Khoai và rau đã có. Món nào giúp xây cơ bắp?",
+       "en": "Potato and greens are here. Which dish helps build muscle?"
       }
      },
      {
       "text": {
-       "vi": "Cà rốt và quả ổi",
-       "en": "Carrots and guava fruit"
+       "vi": "Cơm rang, thịt gà rán",
+       "en": "Fried rice, fried chicken"
       },
-      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><polygon points=\"34,54 78,44 68,94\" fill=\"#f97316\" stroke=\"#c2410c\" stroke-width=\"2\"/><path d=\"M56,48 L48,30 M56,48 L58,28 M56,48 L68,32\" stroke=\"#16a34a\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"48\" y1=\"62\" x2=\"62\" y2=\"59\" stroke=\"#fed7aa\" stroke-width=\"1.5\"/><line x1=\"56\" y1=\"74\" x2=\"67\" y2=\"71\" stroke=\"#fed7aa\" stroke-width=\"1.5\"/><circle cx=\"136\" cy=\"68\" r=\"23\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><path d=\"M136,45 Q148,34 156,40 Q146,48 136,45 Z\" fill=\"#16a34a\" stroke=\"#15803d\" stroke-width=\"1.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"118\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#1e293b\">Cà rốt, ổi</text><text class=\"en\" x=\"100\" y=\"133\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1e293b\">Carrot, guava</text></g></svg>",
+      "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"12\" fill=\"#f8fafc\"/><circle cx=\"54\" cy=\"72\" r=\"44\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"54\" cy=\"72\" r=\"37\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><circle cx=\"146\" cy=\"72\" r=\"44\" fill=\"#ffffff\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><circle cx=\"146\" cy=\"72\" r=\"37\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"2\"/><g transform=\"translate(54 72) scale(1.35)\"><path d=\"M-22,14 Q-20,-16 0,-16 Q20,-16 22,14 Z\" fill=\"#fcd34d\" stroke=\"#b45309\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"-12\" cy=\"4\" r=\"2.2\" fill=\"#b45309\"/><circle cx=\"-5\" cy=\"-6\" r=\"2.2\" fill=\"#b45309\"/><circle cx=\"5\" cy=\"-8\" r=\"2.2\" fill=\"#b45309\"/><circle cx=\"12\" cy=\"3\" r=\"2.2\" fill=\"#b45309\"/><circle cx=\"0\" cy=\"4\" r=\"2.2\" fill=\"#b45309\"/><circle cx=\"-6\" cy=\"9\" r=\"2.2\" fill=\"#b45309\"/><circle cx=\"8\" cy=\"9\" r=\"2.2\" fill=\"#b45309\"/></g><g transform=\"translate(146 72) scale(1.35)\"><path d=\"M-20,-4 C-20,-18 0,-19 8,-7 C12,-1 11,4 7,7 C-5,13 -20,10 -20,-4 Z\" fill=\"#d97706\" stroke=\"#7c2d12\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9,5 L18,12\" fill=\"none\" stroke=\"#e7e5e4\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"19\" cy=\"10\" r=\"3.6\" fill=\"#e7e5e4\"/><circle cx=\"17\" cy=\"15\" r=\"3.6\" fill=\"#e7e5e4\"/><circle cx=\"-11\" cy=\"-5\" r=\"1.7\" fill=\"#7c2d12\"/><circle cx=\"-2\" cy=\"-8\" r=\"1.7\" fill=\"#7c2d12\"/><circle cx=\"-3\" cy=\"2\" r=\"1.7\" fill=\"#7c2d12\"/></g></svg>",
       "alt": {
-       "vi": "Củ cà rốt cam và quả ổi xanh.",
-       "en": "Orange carrot and a green guava."
+       "vi": "Một đĩa cơm rang và một đùi gà rán.",
+       "en": "A plate of fried rice and a fried chicken leg."
       },
       "bucket": "b3",
       "feedback": {
-       "vi": "Cà rốt giàu tiền vitamin A và ổi giàu vitamin C, giúp bảo vệ mắt và tăng sức đề kháng.",
-       "en": "Carrots provide vitamin A and guava provides vitamin C to protect eyes and immunity."
+       "vi": "Cơm và thịt đã có. Còn món nào nhiều vitamin không?",
+       "en": "Rice and meat are here. Is anything rich in vitamins?"
       }
      }
     ]
@@ -894,32 +931,32 @@
   "type": "open",
   "kind": "what-if",
   "prompt": {
-   "vi": "Trong ngày hè nóng bức, một bạn chỉ uống nước ngọt có ga thay cho nước lọc và đợi đến lúc thật khát mới uống. Thói quen này có hai điểm chưa hợp lí nào?",
-   "en": "On a hot summer day, a student drinks only fizzy soda instead of plain water and waits until feeling very thirsty. What two things are unhealthy about this habit?"
+   "vi": "Một bạn rắc hạt phân khoáng lên chậu đất khô nứt nhưng quên tưới nước suốt nhiều ngày. Vì sao cây vẫn có dấu hiệu thiếu khoáng dù phân nằm ngay trên mặt đất?",
+   "en": "A student sprinkles granular mineral fertiliser onto dry cracked soil but forgets to water for days. Why does the plant still show mineral deficiency even with fertiliser right on the soil?"
   },
   "points": [
    {
-    "vi": "Đợi thật khát mới uống nghĩa là cơ thể đã bắt đầu thiếu nước; nên uống rải đều trong ngày.",
-    "en": "Waiting until very thirsty means the body is already dehydrated; drink regularly all day."
+    "vi": "Rễ cây chỉ hấp thụ được chất khoáng khi chúng đã hoà tan trong nước thành dung dịch.",
+    "en": "Plant roots can only absorb mineral salts once they dissolve in water."
    },
    {
-    "vi": "Nước ngọt có ga chứa nhiều đường, không thay thế tốt cho nước lọc và dễ gây thừa cân.",
-    "en": "Fizzy soda is high in sugar, cannot replace plain water well, and risks weight gain."
+    "vi": "Đất khô thiếu nước làm dung môi nên hạt phân không tan để thấm vào rễ và lên lá.",
+    "en": "Dry soil lacks water as a solvent, so granules cannot dissolve to enter roots and leaves."
    }
   ],
   "model": {
-   "vi": "Thứ nhất, khi thấy thật khát thì cơ thể đã thiếu nước rồi, nên cần uống từng ngụm đều đặn cả ngày. Thứ hai, nước ngọt có ga chứa nhiều đường, uống thay nước lọc không tốt cho sức khoẻ và dễ gây béo phì, sâu răng.",
-   "en": "First, feeling very thirsty means the body is already short of water, so we should sip water steadily all day. Second, soda contains lots of sugar, making it a poor replacement for plain water and raising obesity and tooth-decay risks."
+   "vi": "Cây không hút trực tiếp hạt phân khô được vì nước đóng vai trò dung môi và phương tiện vận chuyển. Không tưới nước, chất khoáng không hoà tan để thấm vào rễ và đi theo dòng nước lên lá, nên cây vẫn thiếu khoáng.",
+   "en": "Plants cannot absorb dry fertiliser grains directly because water acts as both solvent and transport stream. Without watering, minerals do not dissolve to enter the roots and travel to the leaves, so the plant stays mineral-short."
   },
   "explain": {
-   "vi": "Cơ thể mất nước liên tục qua hơi thở, mồ hôi và nước tiểu nên cần bổ sung nước lọc đều đặn.",
-   "en": "The body loses water steadily via breath, sweat, and urine, so plain water must be replenished regularly."
+   "vi": "Tính phân cực giúp nước hoà tan nhiều muối khoáng; vì vậy bón phân cho cây luôn cần đi kèm đủ ẩm.",
+   "en": "Polarity lets water dissolve mineral salts, which is why fertilising plants always requires enough soil moisture."
   },
   "figure": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"88\" cy=\"60\" r=\"22\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"64\" y=\"86\" width=\"48\" height=\"70\" rx=\"12\" fill=\"#3b82f6\"/><rect x=\"172\" y=\"64\" width=\"38\" height=\"84\" rx=\"8\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"191\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Nước ngọt</text><text class=\"en\" x=\"191\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" fill=\"#dc2626\">Soda</text></g><rect x=\"296\" y=\"86\" width=\"46\" height=\"62\" rx=\"6\" fill=\"#bae6fd\" stroke=\"#0284c7\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"319\" y=\"180\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0369a1\">Nước lọc</text><text class=\"en\" x=\"319\" y=\"202\" text-anchor=\"middle\" font-size=\"16\" fill=\"#0369a1\">Plain water</text></g></svg>",
+   "svg": "<svg viewBox=\"0 0 400 236\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"236\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"200\" y1=\"140\" x2=\"200\" y2=\"64\" stroke=\"#a3a35b\" stroke-width=\"6\" stroke-linecap=\"round\"/><ellipse cx=\"174\" cy=\"86\" rx=\"28\" ry=\"12\" fill=\"#fde047\" stroke=\"#a16207\" stroke-width=\"2\" transform=\"rotate(28 174 86)\"/><ellipse cx=\"228\" cy=\"74\" rx=\"28\" ry=\"12\" fill=\"#d9f99d\" stroke=\"#65a30d\" stroke-width=\"2\" transform=\"rotate(18 228 74)\"/><ellipse cx=\"200\" cy=\"52\" rx=\"10\" ry=\"16\" fill=\"#fde047\" stroke=\"#a16207\" stroke-width=\"2\"/><path d=\"M112,140 L288,140 L266,222 L134,222 Z\" fill=\"#c2703d\" stroke=\"#7c2d12\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M118,140 L282,140 L278,158 L122,158 Z\" fill=\"#e7c9a0\" stroke=\"#92400e\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M140,142 L148,150 L144,157 M176,142 L170,149 L178,157 M222,142 L228,150 L222,157 M256,142 L250,150 L256,157\" fill=\"none\" stroke=\"#92400e\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"132\" cy=\"135\" r=\"4.5\" fill=\"#64748b\"/><circle cx=\"150\" cy=\"135\" r=\"4.5\" fill=\"#64748b\"/><circle cx=\"164\" cy=\"136\" r=\"4.5\" fill=\"#64748b\"/><circle cx=\"184\" cy=\"135\" r=\"4.5\" fill=\"#64748b\"/><circle cx=\"218\" cy=\"135\" r=\"4.5\" fill=\"#64748b\"/><circle cx=\"236\" cy=\"136\" r=\"4.5\" fill=\"#64748b\"/><circle cx=\"252\" cy=\"135\" r=\"4.5\" fill=\"#64748b\"/><circle cx=\"268\" cy=\"135\" r=\"4.5\" fill=\"#64748b\"/><g class=\"bi-svg\"><text x=\"318\" y=\"84\" text-anchor=\"middle\" font-size=\"38\" font-weight=\"800\" fill=\"#dc2626\">?</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"56\" y=\"110\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Hạt phân</text><text class=\"en\" x=\"56\" y=\"135\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Fertiliser</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"342\" y=\"172\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đất khô</text><text class=\"en\" x=\"342\" y=\"197\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"600\" fill=\"#1e293b\">Dry soil</text></g></svg>",
    "alt": {
-    "vi": "Bạn nhỏ mồ hôi nhễ nhại cầm chai nước ngọt có ga, đẩy ly nước lọc sang một bên.",
-    "en": "Sweaty child holding a fizzy soda bottle while pushing a glass of plain water aside."
+    "vi": "Chậu đất khô nứt, hạt phân nằm trên mặt đất, cây có lá vàng và một dấu hỏi.",
+    "en": "A pot of dry cracked soil with fertiliser grains on top, a plant with a yellow leaf and a question mark."
    }
   }
  }
