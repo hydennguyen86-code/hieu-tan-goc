@@ -49,7 +49,7 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 - Liên kết · `c7-bond-ion` · c7-bonds/check-ion: Nguyên tử S nhận 2 electron. S trở thành hạt nào?
 - Liên kết · `c7-bond-share` · c7-bonds/p-molecule: Mỗi nguyên tử F có 7 electron lớp ngoài cùng. Trong phân tử F₂, hai n…
 - Công thức hóa học · `c7-valence-from-formula` · c7-valence-read/c-mgo: Trong MgO, O có hoá trị II. Mg có hoá trị mấy?
-- Công thức hóa học · `c7-formula-write-ratio` · c7-formula-write/c-calcium: Ca hoá trị II, Cl hoá trị I. Công thức nào phù hợp?
+- Công thức hóa học · `c7-formula-write-ratio` · c7-formula-write/c-calcium: Calcium có hoá trị II và chlorine có hoá trị I. Cứ 1 nguyên tử Ca cần…
 
 ### Vùng thiếu
 
