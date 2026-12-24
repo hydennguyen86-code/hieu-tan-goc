@@ -1,12 +1,9 @@
 /* b8-excretion widgets: "b8-excretion/kidney-lab" (Science 8, Chapter VII, Lesson 35: Human excretory system).
  * Three interactive views with Predict -> Manipulate -> Explain flow, all driven by buttons:
- *   filter  - glomerulus filtration (30-40 A pores) & tubular reabsorption: red blood cells and large proteins stay
- *             in blood while water, glucose, mineral salts and urea enter glomerular filtrate; then the renal tubule
- *             reabsorbs needed water, glucose and salts back into blood, leaving final urine.
- *   pathway - urine pathway: step through kidney -> ureter -> bladder -> urethra, contrasting kidney (filters blood)
- *             with bladder (stores urine temporarily).
- *   water   - drinking water & kidney stones: compare low water (concentrated urine, crystals form) vs enough water
- *             (dilute urine, salts flushed out).
+ *   filter  - glomerulus filtration: red blood cells and large proteins stay in blood while part of the water, glucose,
+ *             mineral salts and urea enters the filtrate (the rest stays in blood). What happens next is left to the questions.
+ *   pathway - urine pathway: explore kidney, ureter, bladder, urethra (shuffled buttons so order is not spoiled).
+ *   water   - drinking water & kidney stones: compare low water vs enough water visually without spoiling answers.
  * Pure model & drawing helpers exported at KL.widgets['b8-excretion/kidney-lab'].model so lesson.js reuses them.
  */
 (function (root) {
@@ -15,22 +12,25 @@
 
   var INK = '#1e293b', MUTED = '#64748b', KIDNEY = '#b91c1c', KIDNEY_SOFT = '#fecaca',
     BLOOD = '#dc2626', URINE = '#eab308', URINE_DARK = '#b45309', URINE_PALE = '#fef08a',
-    TUBE = '#fde68a', TUBE_EDGE = '#ca8a04', BLADDER = '#fef3c7', BLADDER_EDGE = '#d97706',
+    TUBE_EDGE = '#ca8a04', BLADDER = '#fef3c7', BLADDER_EDGE = '#d97706',
     WATER = '#0284c7', UREA = '#7c3aed', PROT = '#0f766e', SKIN = '#fde7d4', SKIN_EDGE = '#d6a77a',
-    GREEN = '#15803d';
+    GREEN = '#15803d', VEIN = '#2563eb', TUBE_TEXT = '#a16207';
 
   var PATH_STEPS = [
-    { id: 'kidney', name: { vi: 'Thận', en: 'Kidneys' }, role: { vi: 'Lọc máu, tạo ra nước tiểu', en: 'Filter blood and make urine' } },
-    { id: 'ureter', name: { vi: 'Ống dẫn nước tiểu', en: 'Ureters' }, role: { vi: 'Dẫn nước tiểu từ thận xuống bóng đái', en: 'Carry urine from kidneys to bladder' } },
-    { id: 'bladder', name: { vi: 'Bóng đái (bàng quang)', en: 'Bladder' }, role: { vi: 'Chứa tạm nước tiểu, không lọc máu', en: 'Stores urine temporarily, does not filter blood' } },
-    { id: 'urethra', name: { vi: 'Ống đái', en: 'Urethra' }, role: { vi: 'Đưa nước tiểu ra ngoài cơ thể', en: 'Carries urine out of the body' } }
+    { id: 'kidney', name: { vi: 'Thận', en: 'Kidneys' }, role: { vi: 'Hai cơ quan hình hạt đậu nằm hai bên cột sống, nhận máu để lọc và tạo dịch lọc ban đầu', en: 'Two bean-shaped organs on either side of the spine that receive blood and filter it' } },
+    { id: 'ureter', name: { vi: 'Ống dẫn nước tiểu', en: 'Ureters' }, role: { vi: 'Hai ống mảnh nối từ mỗi quả thận đi xuống phía dưới', en: 'Two narrow tubes running downward from each kidney' } },
+    { id: 'bladder', name: { vi: 'Bóng đái (bàng quang)', en: 'Bladder' }, role: { vi: 'Túi cơ co giãn nằm ở bụng dưới, chứa tạm nước tiểu trước khi đi tiểu', en: 'A stretchy muscular sac in the lower abdomen that holds urine temporarily' } },
+    { id: 'urethra', name: { vi: 'Ống đái', en: 'Urethra' }, role: { vi: 'Ống ngắn dẫn nước tiểu từ túi chứa ra ngoài cơ thể', en: 'Short tube carrying urine from the storage sac out of the body' } }
   ];
+
+  /* Shuffled button display order in pane 2 so it does not spoil p-path */
+  var PATH_BUTTON_ORDER = [2, 0, 3, 1];
 
   var PARTICLES = [
     { id: 'rbc', passes: false, vi: 'Tế bào máu đỏ', en: 'Red blood cell', r: 10, fill: BLOOD },
     { id: 'protein', passes: false, vi: 'Protein lớn', en: 'Large protein', r: 9, fill: PROT },
     { id: 'water', passes: true, vi: 'Nước', en: 'Water', r: 5, fill: WATER },
-    { id: 'glucose', passes: true, vi: 'Glucose (tái hấp thụ ở ống thận)', en: 'Glucose (reabsorbed in tubule)', r: 4.5, fill: GREEN },
+    { id: 'glucose', passes: true, vi: 'Glucose', en: 'Glucose', r: 4.5, fill: GREEN },
     { id: 'urea', passes: true, vi: 'Urea và chất thải', en: 'Urea and waste', r: 5, fill: UREA },
     { id: 'salt', passes: true, vi: 'Muối khoáng', en: 'Mineral salts', r: 4.5, fill: URINE_DARK }
   ];
@@ -38,7 +38,7 @@
   var model = {
     PATH_STEPS: PATH_STEPS,
     PARTICLES: PARTICLES,
-    colors: { ink: INK, muted: MUTED, kidney: KIDNEY, kidneySoft: KIDNEY_SOFT, blood: BLOOD, urine: URINE, urineDark: URINE_DARK, urinePale: URINE_PALE, bladder: BLADDER, bladderEdge: BLADDER_EDGE, water: WATER, urea: UREA, prot: PROT, skin: SKIN, skinEdge: SKIN_EDGE },
+    colors: { ink: INK, muted: MUTED, kidney: KIDNEY, kidneySoft: KIDNEY_SOFT, blood: BLOOD, urine: URINE, urineDark: URINE_DARK, urinePale: URINE_PALE, bladder: BLADDER, bladderEdge: BLADDER_EDGE, water: WATER, urea: UREA, prot: PROT, skin: SKIN, skinEdge: SKIN_EDGE, vein: VEIN, tubeText: TUBE_TEXT },
     pathOrder: function () { return PATH_STEPS.map(function (s) { return s.id; }); },
     passesFilter: function (id) {
       var p = PARTICLES.filter(function (x) { return x.id === id; })[0];
@@ -52,123 +52,127 @@
   };
 
   function T(x, y, vi, en, size, fill, anchor) {
-    return KL.svg.t(x, y, vi, en, { size: size || 18, weight: 700, fill: fill || INK, anchor: anchor });
+    return KL.svg.t(x, y, vi, en, { size: size || 23, weight: 700, fill: fill || INK, anchor: anchor });
   }
   function arrow(x1, y1, x2, y2, color, w) { return KL.svg.arrow(x1, y1, x2, y2, color, w || 4); }
   function ln(d, color, w, extra) { return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + (w || 2.5) + '" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '/>'; }
 
-  /* Full urinary system front view (400 x 320). o: { active: 'kidney'|'ureter'|'bladder'|'urethra'|null, labels: bool } */
+  /* One kidney, hilum towards the spine. side 1: on the left of the picture, side -1: on the right. */
+  function kidney(x, y, side, scale, look) {
+    function X(v) { return +(x + v * side * scale).toFixed(1); }
+    function Y(v) { return +(y + v * scale).toFixed(1); }
+    return '<path class="kidney" d="M' + X(12) + ',' + Y(-34) + ' C' + X(-34) + ',' + Y(-46) + ' ' + X(-38) + ',' + Y(46) + ' ' + X(12) + ',' + Y(34) +
+      ' C' + X(28) + ',' + Y(28) + ' ' + X(10) + ',' + Y(12) + ' ' + X(10) + ',' + Y(0) + ' C' + X(10) + ',' + Y(-12) + ' ' + X(28) + ',' + Y(-28) + ' ' + X(12) + ',' + Y(-34) + ' Z" ' +
+      (look || 'fill="' + KIDNEY_SOFT + '" stroke="' + KIDNEY + '" stroke-width="3"') + '/>';
+  }
+
+  /* Urinary system seen from the front (400 x 318), so the person's right side is on the left of the picture:
+   * vena cava (blue) left, aorta (red) right; each kidney has one artery and one vein. The artery to the kidney on the left
+   * passes behind the vena cava, the vein from the kidney on the right passes in front of the aorta.
+   * o: { active: 'kidney'|'ureter'|'bladder'|'urethra'|null, labels: bool } */
   function system(o) {
     o = o || {};
-    var act = o.active || null;
-    var hl = function (id, base, w) { return act === id ? ' stroke="#0284c7" stroke-width="' + (w + 2) + '"' : ' stroke="' + base + '" stroke-width="' + w + '"'; };
-    var s = '<path d="M56,320 L56,56 Q56,16 116,14 L284,14 Q344,16 344,56 L344,320 Z" fill="' + SKIN + '" stroke="' + SKIN_EDGE + '" stroke-width="3"/>';
-    /* blood vessels to kidneys */
-    s += ln('M192,18 L192,130 M208,18 L208,130', BLOOD, 5) + ln('M192,86 L152,86 M208,86 L248,86', BLOOD, 4);
-    /* left & right kidneys (bean-shaped) */
-    s += '<g class="organ" data-organ="kidney">' +
-      '<path d="M150,52 C112,52 106,120 150,120 C166,120 166,102 158,92 C152,86 158,76 164,68 C168,58 162,52 150,52 Z" fill="' + KIDNEY_SOFT + '"' + hl('kidney', KIDNEY, 3.5) + '/>' +
-      '<path d="M250,52 C288,52 294,120 250,120 C234,120 234,102 242,92 C248,86 242,76 236,68 C232,58 238,52 250,52 Z" fill="' + KIDNEY_SOFT + '"' + hl('kidney', KIDNEY, 3.5) + '/>' +
-      '</g>';
-    /* ureters */
+    var act = o.active || null, s = '', i;
+    function on(id, base, width) { return act === id ? 'stroke="#0284c7" stroke-width="' + (width + 2.5) + '"' : 'stroke="' + base + '" stroke-width="' + width + '"'; }
+    function vessel(cls, d, color, width) { return '<path class="' + cls + '" d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + width + '" stroke-linecap="round"/>'; }
+    for (i = 0; i < 7; i++) s += '<rect class="vertebra" x="126" y="' + (16 + i * 25) + '" width="48" height="19" rx="6" fill="#e7e5e4" stroke="#a8a29e" stroke-width="1.5"/>';
+    s += vessel('aorta', 'M160,14 L160,190', BLOOD, 9) + vessel('artery', 'M156,82 L104,82', BLOOD, 4) +
+      vessel('vena-cava', 'M140,14 L140,190', VEIN, 9) + vessel('vein', 'M136,96 L104,96', VEIN, 5) +
+      vessel('artery', 'M164,76 L196,76', BLOOD, 4) + vessel('vein', 'M144,90 L196,90', VEIN, 5);
     s += '<g class="organ" data-organ="ureter">' +
-      '<path d="M158,96 Q162,158 182,212" fill="none"' + hl('ureter', TUBE_EDGE, 6) + ' stroke-linecap="round"/>' +
-      '<path d="M242,96 Q238,158 218,212" fill="none"' + hl('ureter', TUBE_EDGE, 6) + ' stroke-linecap="round"/>' +
-      '</g>';
-    /* bladder */
-    var bFill = act === 'bladder' || act === 'urethra' ? '#fde047' : BLADDER;
-    s += '<g class="organ" data-organ="bladder">' +
-      '<path d="M162,226 Q162,194 200,194 Q238,194 238,226 Q238,264 200,268 Q162,264 162,226 Z" fill="' + bFill + '"' + hl('bladder', BLADDER_EDGE, 3.5) + '/>' +
-      '</g>';
-    /* urethra */
-    s += '<g class="organ" data-organ="urethra">' +
-      '<path d="M200,268 L200,308" fill="none"' + hl('urethra', TUBE_EDGE, 7) + ' stroke-linecap="round"/>' +
-      '</g>';
-    /* urine flow arrows */
-    if (act === 'kidney') s += arrow(192, 46, 158, 74, BLOOD, 4) + arrow(208, 46, 242, 74, BLOOD, 4);
-    if (act === 'ureter') s += arrow(162, 132, 174, 184, URINE_DARK, 4) + arrow(238, 132, 226, 184, URINE_DARK, 4);
-    if (act === 'bladder') s += arrow(180, 184, 192, 212, URINE_DARK, 4) + arrow(220, 184, 208, 212, URINE_DARK, 4);
-    if (act === 'urethra') s += arrow(200, 266, 200, 304, URINE_DARK, 5);
+      '<path class="ureter" d="M104,106 C116,150 128,192 138,216" fill="none" ' + on('ureter', TUBE_EDGE, 6) + ' stroke-linecap="round"/>' +
+      '<path class="ureter" d="M196,100 C186,150 172,192 162,216" fill="none" ' + on('ureter', TUBE_EDGE, 6) + ' stroke-linecap="round"/></g>';
+    var look = 'fill="' + KIDNEY_SOFT + '" ' + on('kidney', KIDNEY, 3);
+    s += '<g class="organ" data-organ="kidney">' + kidney(92, 90, 1, 1, look) + kidney(208, 84, -1, 1, look) + '</g>';
+    s += '<g class="organ" data-organ="urethra"><path class="urethra" d="M150,262 L150,298" fill="none" ' + on('urethra', TUBE_EDGE, 7) + ' stroke-linecap="round"/></g>';
+    s += '<g class="organ" data-organ="bladder"><ellipse class="bladder" cx="150" cy="236" rx="34" ry="27" fill="' + (act === 'bladder' ? '#fde047' : BLADDER) + '" ' + on('bladder', BLADDER_EDGE, 3) + '/></g>';
     if (o.labels !== false) {
-      s += T(94, 72, 'thận', 'kidney', 18, KIDNEY, 'end') + ln('M98,66 L124,78', MUTED, 2) +
-        T(122, 158, 'ống dẫn', 'ureter', 18, TUBE_EDGE, 'end') + ln('M126,152 L166,152', MUTED, 2) +
-        T(264, 232, 'bóng đái', 'bladder', 18, BLADDER_EDGE, 'start') + ln('M260,226 L238,226', MUTED, 2) +
-        T(264, 294, 'ống đái', 'urethra', 18, TUBE_EDGE, 'start') + ln('M260,288 L206,288', MUTED, 2);
+      s += ln('M235,80 L262,62', KIDNEY, 2) + T(268, 58, 'Thận', 'Kidneys', 23, KIDNEY, 'start') +
+        ln('M184,150 L262,138', TUBE_TEXT, 2) + T(268, 132, 'Ống dẫn', 'Ureters', 23, TUBE_TEXT, 'start') +
+        ln('M186,234 L262,212', TUBE_TEXT, 2) + T(268, 206, 'Bóng đái', 'Bladder', 23, TUBE_TEXT, 'start') +
+        ln('M157,286 L262,286', TUBE_TEXT, 2) + T(268, 280, 'Ống đái', 'Urethra', 23, TUBE_TEXT, 'start');
     }
     return s;
   }
 
-  /* Filtration sieve diagram (400 x 260). o: { filtered: bool } */
+  /* Filter of the glomerulus (400 x 356). o: { filtered: bool }. Two of each small particle: before, all are in the blood;
+   * after, one of each has gone down and one of each is still in the blood. Cells and proteins never move down. */
   function filterSvg(o) {
     o = o || {};
-    var done = !!o.filtered;
-    var s = '';
-    /* upper blood vessel */
-    s += '<rect x="18" y="30" width="364" height="68" rx="14" fill="#fee2e2" stroke="' + BLOOD + '" stroke-width="3"/>';
-    /* sieve membrane with 30-40 A pores */
-    s += '<rect x="64" y="98" width="188" height="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>';
-    for (var x = 80; x <= 232; x += 28) s += '<rect x="' + x + '" y="98" width="10" height="14" fill="#f8fafc"/>';
-    /* lower glomerular filtrate / renal tubule chamber */
-    s += '<rect x="44" y="112" width="228" height="84" rx="16" fill="' + URINE_PALE + '" stroke="' + TUBE_EDGE + '" stroke-width="3"/>';
-    /* particles: large stay in blood, small pass into glomerular filtrate */
-    var largePos = done ? [[274, 54], [312, 72], [344, 54], [240, 74]] : [[74, 54], [118, 72], [164, 54], [202, 74]];
-    largePos.forEach(function (p, i) {
-      var isRbc = i % 2 === 0;
-      s += '<circle class="particle particle-' + (isRbc ? 'rbc' : 'protein') + '" data-side="blood" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (isRbc ? 11 : 9) + '" fill="' + (isRbc ? BLOOD : PROT) + '" stroke="#fff" stroke-width="1.5"/>';
-    });
-    var smallPos = done
-      ? [[88, 144], [120, 168], [156, 146], [192, 168], [224, 148], [164, 176]]
-      : [[102, 54], [142, 62], [184, 56], [224, 62], [254, 56], [280, 68]];
-    smallPos.forEach(function (p, i) {
-      var cols = [WATER, GREEN, UREA, URINE_DARK];
-      s += '<circle class="particle particle-small" data-side="' + (done ? 'filtrate' : 'blood') + '" cx="' + p[0] + '" cy="' + p[1] + '" r="5.5" fill="' + cols[i % 4] + '" stroke="#fff" stroke-width="1"/>';
-    });
-    s += arrow(26, 64, 64, 64, BLOOD, 4) + arrow(332, 64, 374, 64, BLOOD, 4);
-    if (done) {
-      s += arrow(120, 92, 120, 132, WATER, 4) + arrow(196, 92, 196, 132, UREA, 4);
-      /* renal tubule reabsorption arrow returning glucose/water/salts to blood */
-      s += arrow(284, 168, 284, 96, GREEN, 5);
-      s += T(334, 136, 'tái hấp thụ', 'reabsorbed', 18, GREEN);
+    var done = !!o.filtered, s = '', x;
+    function dot(id, cx, cy, side) {
+      var p = PARTICLES.filter(function (q) { return q.id === id; })[0], look = ' data-side="' + side + '" fill="' + p.fill + '" stroke="' + (id === 'rbc' ? '#7f1d1d' : id === 'protein' ? '#134e4a' : '#fff') + '" stroke-width="' + (p.passes ? 1 : 2) + '"/>';
+      return id === 'protein'
+        ? '<rect class="particle p-protein" x="' + (cx - 9) + '" y="' + (cy - 8) + '" width="18" height="16" rx="4"' + look
+        : '<circle class="particle p-' + id + '" cx="' + cx + '" cy="' + cy + '" r="' + (p.r + 1) + '"' + look;
     }
-    s += T(200, 22, 'Máu qua cầu thận', 'Blood in glomerulus', 18, BLOOD) +
-      T(200, 224, done ? 'Dịch lọc -> ống thận tái hấp thụ' : 'Màng lọc cầu thận (30-40 Å)', done ? 'Filtrate -> tubule reabsorbs' : 'Glomerular filter (30-40 Å)', 18, INK);
+    s += T(200, 24, 'Máu ở cầu thận', 'Blood in the glomerulus', 23, KIDNEY);
+    s += '<path d="M36,134 L364,134 C360,206 300,236 200,236 C100,236 40,206 36,134 Z" fill="#fef9c3" stroke="' + TUBE_EDGE + '" stroke-width="3"/>';
+    s += '<rect x="16" y="58" width="368" height="66" rx="14" fill="#fee2e2" stroke="' + KIDNEY + '" stroke-width="2.5"/>';
+    for (x = 40; x <= 340; x += 27) s += '<rect class="filter-wall" x="' + x + '" y="122" width="19" height="11" rx="2" fill="#64748b"/>';
+    [[62, 78], [168, 104], [262, 78], [346, 104]].forEach(function (p) { s += dot('rbc', p[0], p[1], 'blood'); });
+    [[110, 100], [214, 78], [306, 104]].forEach(function (p) { s += dot('protein', p[0], p[1], 'blood'); });
+    [['water', 88, 76], ['glucose', 138, 76], ['salt', 140, 106], ['urea', 190, 86]].forEach(function (p) { s += dot(p[0], p[1], p[2], 'blood'); });
+    [['water', 238, 106, 100, 160], ['glucose', 286, 78, 166, 178], ['salt', 326, 76, 232, 160], ['urea', 86, 108, 298, 172]].forEach(function (p) {
+      s += done ? dot(p[0], p[3], p[4], 'filtrate') : dot(p[0], p[1], p[2], 'blood');
+    });
+    s += done ? T(200, 206, 'Dịch lọc', 'Filtrate', 23, TUBE_TEXT) : T(200, 192, '?', '?', 34, TUBE_TEXT);
+    s += dot('rbc', 30, 262, 'key') + T(48, 270, 'Tế bào máu', 'Blood cell', 23, INK, 'start') + dot('protein', 222, 262, 'key') + T(240, 270, 'Protein', 'Protein', 23, INK, 'start');
+    [['water', 28, 'Nước', 'Water'], ['glucose', 112, 'Glucose', 'Glucose'], ['salt', 230, 'Muối', 'Salts'], ['urea', 312, 'Urea', 'Urea']].forEach(function (p) {
+      s += dot(p[0], p[1], 311, 'key') + T(p[1] + 12, 319, p[2], p[3], 23, INK, 'start');
+    });
     return s;
   }
 
-  /* Hydration vs kidney stone crystals (400 x 230). level: 'low'|'enough' */
+  /* Hydration vs kidney stone crystals (400 x 256). level: 'low'|'enough'; nothing chosen yet: an empty beaker without a label */
   function waterSvg(level) {
-    var h = model.hydration(level || 'low');
-    var s = '<rect x="116" y="24" width="168" height="156" rx="26" fill="' + h.urineColor + '" stroke="' + TUBE_EDGE + '" stroke-width="3.5"/>';
-    var pts = [[154, 152], [180, 162], [206, 156], [232, 162], [250, 148], [192, 140], [220, 138]];
+    var h = model.hydration(level), s = '';
+    /* beaker / glass of urine */
+    s += '<path d="M132,32 L144,174 Q146,184 156,184 L244,184 Q254,184 256,174 L268,32 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>';
+    if (!h) return s;
+    s += '<path d="M138,72 L144,174 Q146,182 156,182 L244,182 Q254,182 256,174 L262,72 Z" fill="' + h.urineColor + '" stroke="' + TUBE_EDGE + '" stroke-width="2"/>';
+    s += '<ellipse cx="200" cy="72" rx="62" ry="8" fill="' + (level === 'enough' ? '#fef9c3' : '#f59e0b') + '" stroke="' + TUBE_EDGE + '" stroke-width="1.5"/>';
+    /* salt crystals settled at bottom */
+    var pts = [[162, 166], [182, 172], [202, 168], [222, 172], [240, 164], [190, 154], [216, 152]];
     for (var i = 0; i < h.crystals; i++) {
       var p = pts[i];
-      s += '<polygon class="crystal" points="' + p[0] + ',' + (p[1] - 8) + ' ' + (p[0] + 7) + ',' + p[1] + ' ' + p[0] + ',' + (p[1] + 8) + ' ' + (p[0] - 7) + ',' + p[1] + '" fill="#78350f" stroke="#fef3c7" stroke-width="1.5"/>';
+      s += '<polygon class="crystal" points="' + p[0] + ',' + (p[1] - 7) + ' ' + (p[0] + 6) + ',' + p[1] + ' ' + p[0] + ',' + (p[1] + 7) + ' ' + (p[0] - 6) + ',' + p[1] + '" fill="#78350f" stroke="#fef3c7" stroke-width="1.5"/>';
     }
     if (level === 'enough') {
-      s += arrow(74, 54, 114, 74, WATER, 5) + T(58, 44, 'uống đủ', 'enough', 18, WATER) +
-        T(200, 208, 'Nước tiểu loãng, muối dễ trôi', 'Dilute urine, salts flush out', 18, WATER);
+      /* a glass of water beside the sample (nothing is poured into it) */
+      s += '<path d="M36,42 L44,90 L76,90 L84,42 Z" fill="#bae6fd" stroke="' + WATER + '" stroke-width="2.5"/>';
+      s += T(200, 218, 'Nước tiểu loãng, ít tinh thể', 'Dilute urine, few crystals', 23, WATER);
     } else {
-      s += T(200, 208, 'Nước tiểu đặc, muối dễ đóng sỏi', 'Concentrated urine, salts form stones', 18, URINE_DARK);
+      s += T(200, 218, 'Nước tiểu đặc, nhiều tinh thể', 'Dark urine, many crystals', 23, URINE_DARK);
     }
     return s;
   }
 
-  model.draw = { system: system, filterSvg: filterSvg, waterSvg: waterSvg };
+  model.draw = { kidney: kidney, system: system, filterSvg: filterSvg, waterSvg: waterSvg };
 
   /* ---------------------------------- DOM widget ---------------------------------- */
   function kidneyLab(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
-    var st = { view: 'filter', predicted: null, filtered: false, step: 0, seenSteps: { 0: true }, water: 'low', seenWater: { low: true } };
-    KL.ui.addStyle('b8-excretion', '.ex8-lab .wk-seg button{min-height:46px}.ex8-pane[hidden]{display:none}.ex8-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}' +
-      '.ex8-row .wk-btn{min-height:48px;font-size:1rem}.ex8-row .wk-btn[aria-pressed="true"]{outline:3px solid #0284c7;outline-offset:1px}' +
+    var st = { view: 'filter', predicted: null, filtered: false, step: null, seenSteps: {}, water: null, seenWater: {} };
+    var reported = {};
+    function markDone(id) {
+      if (!reported[id]) {
+        reported[id] = true;
+        ctx.done(id);
+      }
+    }
+
+    KL.ui.addStyle('b8-excretion', '.ex8-lab .wk-seg button{min-height:46px}.ex8-pane[hidden]{display:none}.ex8-row{gap:.5rem;margin-top:.6rem}' +
+      '.ex8-lab .ex8-row button,.ex8-lab .ex8-run{min-height:48px;font-size:1rem}.ex8-lab .ex8-run{margin-top:.6rem}' +
       '.ex8-lab .kl-svg{max-width:440px;display:block;margin:0 auto}.ex8-pred{background:#eff6ff;border:2px solid #93c5fd;border-radius:12px;padding:.75rem;margin-bottom:.75rem}');
     var wrap = h('div.ex8-lab');
     host.appendChild(wrap);
 
-    function btn(role, label, fn) { return h('button.wk-btn', { type: 'button', 'data-role': role, onclick: fn }, bi(label)); }
+    function btn(role, label, fn) { return h('button', { type: 'button', 'data-role': role, 'aria-pressed': 'false', onclick: fn }, bi(label)); }
+    function row(label, buttons) { return h('div.wk-seg.ex8-row', { role: 'group', 'aria-label': label.vi + ' / ' + label.en }, buttons); }
     function g(markup) { var n = el('g'); n.innerHTML = markup; return n; }
     function seg(label, role, options, get, set) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role });
+      var box = h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label.vi + ' / ' + label.en });
       function draw() {
         KL.ui.clear(box);
         options.forEach(function (o) {
@@ -182,84 +186,110 @@
 
     wrap.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn phần', en: 'Choose a part' }, 'view', [
       { value: 'filter', label: { vi: '1. Lọc máu ở thận', en: '1. Kidney filter' } },
-      { value: 'pathway', label: { vi: '2. Đường đi nước tiểu', en: '2. Urine pathway' } },
-      { value: 'water', label: { vi: '3. Uống nước và sỏi thận', en: '3. Water & stones' } }
+      { value: 'pathway', label: { vi: '2. Các cơ quan bài tiết', en: '2. Urinary organs' } },
+      { value: 'water', label: { vi: '3. Lượng nước uống', en: '3. Water intake' } }
     ], function () { return st.view; }, function (v) { st.view = v; show(); })]));
 
-    /* ---------- Pane 1: Predict -> Manipulate -> Explain (Filter) ---------- */
+    /* ---------- Pane 1: Predict -> Manipulate -> Observe (Filter) ---------- */
     var fPane = h('div.ex8-pane');
     var predBox = h('div.ex8-pred', { 'data-role': 'predict-box' });
     var predMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'predict-msg' });
     var bPredYes = btn('pred-yes', { vi: 'Có, lọt vào dịch lọc cầu thận', en: 'Yes, into glomerular filtrate' }, function () { choosePred('yes'); });
     var bPredNo = btn('pred-no', { vi: 'Không, bị giữ lại trong máu', en: 'No, they stay in blood' }, function () { choosePred('no'); });
     predBox.appendChild(bi({ vi: 'Dự đoán trước khi lọc: tế bào máu đỏ có đi qua màng lọc cầu thận vào dịch lọc không?', en: 'Predict first: do red blood cells pass through the glomerular filter into the filtrate?' }, 'p', 'wk-label'));
-    predBox.appendChild(h('div.ex8-row', null, [bPredYes, bPredNo]));
+    predBox.appendChild(row({ vi: 'Dự đoán của con', en: 'Your prediction' }, [bPredYes, bPredNo]));
     predBox.appendChild(predMsg);
 
-    var fSvg = S.create(400, 260, { alt: { vi: 'Sơ đồ màng lọc cầu thận và ống thận tái hấp thụ', en: 'Glomerular filter membrane and renal tubule reabsorption' } });
-    var bFilter = btn('run-filter', { vi: 'Bắt đầu lọc máu', en: 'Run blood filtration' }, function () { st.filtered = !st.filtered; drawFilter(); });
+    var fSvg = S.create(400, 356, { alt: { vi: 'Mạch máu có các hạt lớn nhỏ, bên dưới là màng lọc cầu thận và túi hứng dịch lọc', en: 'A blood vessel with large and small particles above the glomerular filter and the sac that collects the filtrate' } });
+    var bFilter = h('button.wk-btn.ex8-run', { type: 'button', 'data-role': 'run-filter', onclick: function () {
+      if (!st.predicted) {
+        KL.ui.clear(fMsg).appendChild(bi({ vi: 'Con hãy chọn dự đoán ở khung phía trên trước khi bấm lọc máu nhé.', en: 'Pick your prediction in the box above before running filtration.' }));
+        return;
+      }
+      st.filtered = !st.filtered;
+      drawFilter();
+      if (st.filtered) markDone('filter');
+    } }, bi({ vi: 'Bắt đầu lọc máu', en: 'Run blood filtration' }));
     var fMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'filter-msg' });
-    fPane.appendChild(predBox); fPane.appendChild(fSvg); fPane.appendChild(h('div.ex8-row', null, [bFilter])); fPane.appendChild(fMsg);
+    fPane.appendChild(predBox); fPane.appendChild(fSvg); fPane.appendChild(bFilter); fPane.appendChild(fMsg);
 
     function choosePred(val) {
       st.predicted = val;
       bPredYes.setAttribute('aria-pressed', val === 'yes' ? 'true' : 'false');
       bPredNo.setAttribute('aria-pressed', val === 'no' ? 'true' : 'false');
-      KL.ui.clear(predMsg).appendChild(bi(val === 'no'
-        ? { vi: 'Ghi nhận dự đoán của con. Giờ bấm "Bắt đầu lọc máu" để kiểm chứng.', en: 'Prediction noted. Now press "Run blood filtration" to check.' }
-        : { vi: 'Ghi nhận dự đoán của con. Con bấm "Bắt đầu lọc máu" xem chuyện gì thật sự xảy ra nhé.', en: 'Prediction noted. Press "Run blood filtration" to see what really happens.' }));
-      ctx.done('predict');
+      KL.ui.clear(predMsg).appendChild(bi({ vi: 'Đã ghi nhận dự đoán. Giờ con bấm "Bắt đầu lọc máu" để quan sát kết quả.', en: 'Prediction noted. Now press "Run blood filtration" to observe what happens.' }));
+      markDone('predict');
     }
 
     function drawFilter() {
-      S.clear(fSvg); fSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 260, rx: 16, fill: '#f8fafc' }));
+      S.clear(fSvg); fSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 356, rx: 16, fill: '#f8fafc' }));
       fSvg.appendChild(g(filterSvg({ filtered: st.filtered })));
       KL.ui.clear(bFilter).appendChild(bi(st.filtered ? { vi: 'Đặt lại trước khi lọc', en: 'Reset before filtering' } : { vi: 'Bắt đầu lọc máu', en: 'Run blood filtration' }));
       KL.ui.clear(fMsg).appendChild(bi(st.filtered
-        ? { vi: 'Giải thích: lỗ màng lọc (30-40 Å) giữ tế bào máu đỏ và protein lớn trong máu. Nước, glucose, muối khoáng và urea lọt qua tạo dịch lọc cầu thận; sau đó ống thận tái hấp thụ nước, glucose và muối cần thiết về máu, phần còn lại mới thành nước tiểu.', en: 'Explanation: tiny pores (30-40 Å) keep red blood cells and large proteins in blood. Water, glucose, salts and urea enter glomerular filtrate; the renal tubule then reabsorbs needed water, glucose and salts into blood, leaving final urine.' }
-        : { vi: 'Máu mang tế bào máu, protein, nước, glucose và chất thải tới cầu thận. Bấm nút để lọc máu.', en: 'Blood brings blood cells, proteins, water, glucose and wastes to the glomerulus. Press the button to filter.' }));
-      if (st.filtered) ctx.done('filter');
+        ? { vi: 'Con nhìn xem hạt nào còn ở mạch máu, hạt nào đã xuống túi dưới. So với dự đoán của con thì sao?', en: 'See which particles stay in the vessel and which reach the sac below. How does that compare with your prediction?' }
+        : { vi: 'Máu mang các hạt lớn nhỏ khác nhau tới cầu thận. Con dự đoán rồi bấm nút để lọc máu.', en: 'Blood brings particles of different sizes to the glomerulus. Make a prediction, then press the button to filter.' }));
     }
 
-    /* ---------- Pane 2: Urine pathway ---------- */
+    /* ---------- Pane 2: Urinary organs (shuffled buttons so order is not spoiled) ---------- */
     var pPane = h('div.ex8-pane');
-    var pSvg = S.create(400, 320, { alt: { vi: 'Các cơ quan của hệ bài tiết nước tiểu', en: 'Organs of the human urinary system' } });
-    var pBtns = PATH_STEPS.map(function (s2, idx) {
-      return btn('step-' + s2.id, { vi: (idx + 1) + '. ' + s2.name.vi, en: (idx + 1) + '. ' + s2.name.en }, function () {
-        st.step = idx; st.seenSteps[idx] = true; drawPath();
-      });
+    var pSvg = S.create(400, 318, { alt: { vi: 'Các cơ quan của hệ bài tiết nước tiểu', en: 'Organs of the human urinary system' } });
+    var pBtns = PATH_BUTTON_ORDER.map(function (stepIdx) {
+      var s2 = PATH_STEPS[stepIdx];
+      return {
+        idx: stepIdx,
+        el: btn('step-' + s2.id, { vi: s2.name.vi, en: s2.name.en }, function () {
+          st.step = stepIdx;
+          st.seenSteps[s2.id] = true;
+          drawPath();
+          if (Object.keys(st.seenSteps).length >= 4) markDone('pathway');
+        })
+      };
     });
     var pMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'path-msg' });
-    pPane.appendChild(pSvg); pPane.appendChild(h('div.ex8-row', null, pBtns)); pPane.appendChild(pMsg);
+    pPane.appendChild(pSvg);
+    pPane.appendChild(row({ vi: 'Chọn cơ quan', en: 'Choose an organ' }, pBtns.map(function (b) { return b.el; })));
+    pPane.appendChild(pMsg);
 
     function drawPath() {
-      var cur = PATH_STEPS[st.step];
-      S.clear(pSvg); pSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 320, rx: 16, fill: '#f8fafc' }));
-      pSvg.appendChild(g(system({ active: cur.id, labels: true })));
-      pBtns.forEach(function (b, idx) { b.setAttribute('aria-pressed', idx === st.step ? 'true' : 'false'); });
-      KL.ui.clear(pMsg).appendChild(bi({ vi: cur.name.vi + ': ' + cur.role.vi + '.', en: cur.name.en + ': ' + cur.role.en + '.' }));
-      if (Object.keys(st.seenSteps).length >= 4) ctx.done('pathway');
+      var cur = st.step !== null ? PATH_STEPS[st.step] : null;
+      S.clear(pSvg); pSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 318, rx: 16, fill: '#f8fafc' }));
+      pSvg.appendChild(g(system({ active: cur ? cur.id : null, labels: true })));
+      pBtns.forEach(function (b) { b.el.setAttribute('aria-pressed', b.idx === st.step ? 'true' : 'false'); });
+      KL.ui.clear(pMsg).appendChild(bi(cur
+        ? { vi: cur.name.vi + ': ' + cur.role.vi + '. Con bấm đủ 4 cơ quan để lần theo hình xem nước tiểu đi đường nào.', en: cur.name.en + ': ' + cur.role.en + '. Tap all 4 organs and use the picture to trace how urine travels.' }
+        : { vi: 'Bấm vào từng cơ quan (các nút đang xếp ngẫu nhiên) để xem nó nằm ở đâu và nối với phần nào.', en: 'Tap each organ (buttons are in shuffled order) to see where it is and what it joins.' }));
     }
 
-    /* ---------- Pane 3: Water & kidney stones ---------- */
+    /* ---------- Pane 3: Water intake comparison (observation-only) ---------- */
     var wPane = h('div.ex8-pane');
-    var wSvg = S.create(400, 230, { alt: { vi: 'So sánh nước tiểu khi uống ít nước và khi uống đủ nước', en: 'Comparing urine when drinking little water vs enough water' } });
+    var wSvg = S.create(400, 256, { alt: { vi: 'So sánh nước tiểu khi uống ít nước và khi uống đủ nước', en: 'Comparing urine when drinking little water vs enough water' } });
     var wBtns = [
-      btn('water-low', { vi: 'Uống ít nước', en: 'Little water' }, function () { st.water = 'low'; st.seenWater.low = true; drawWater(); }),
-      btn('water-enough', { vi: 'Uống đủ nước', en: 'Enough water' }, function () { st.water = 'enough'; st.seenWater.enough = true; drawWater(); })
+      btn('water-low', { vi: 'Uống ít nước', en: 'Little water' }, function () {
+        st.water = 'low';
+        st.seenWater.low = true;
+        drawWater();
+        if (st.seenWater.low && st.seenWater.enough) markDone('water');
+      }),
+      btn('water-enough', { vi: 'Uống đủ nước', en: 'Enough water' }, function () {
+        st.water = 'enough';
+        st.seenWater.enough = true;
+        drawWater();
+        if (st.seenWater.low && st.seenWater.enough) markDone('water');
+      })
     ];
     var wMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'water-msg' });
-    wPane.appendChild(wSvg); wPane.appendChild(h('div.ex8-row', null, wBtns)); wPane.appendChild(wMsg);
+    wPane.appendChild(wSvg); wPane.appendChild(row({ vi: 'Chọn mức uống nước', en: 'Choose a water level' }, wBtns)); wPane.appendChild(wMsg);
 
     function drawWater() {
-      S.clear(wSvg); wSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 230, rx: 16, fill: '#f8fafc' }));
+      S.clear(wSvg); wSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 256, rx: 16, fill: '#f8fafc' }));
       wSvg.appendChild(g(waterSvg(st.water)));
       wBtns[0].setAttribute('aria-pressed', st.water === 'low' ? 'true' : 'false');
       wBtns[1].setAttribute('aria-pressed', st.water === 'enough' ? 'true' : 'false');
       KL.ui.clear(wMsg).appendChild(bi(st.water === 'low'
-        ? { vi: 'Uống ít nước làm nước tiểu đặc, các muối như calcium oxalate dễ kết tinh tạo sỏi thận.', en: 'Drinking too little water makes urine concentrated, so salts like calcium oxalate can crystallise into kidney stones.' }
-        : { vi: 'Uống đủ nước giúp nước tiểu loãng, cuốn trôi muối cặn ra ngoài và giảm nguy cơ sỏi thận.', en: 'Drinking enough water keeps urine dilute, flushing out extra salts and lowering the risk of kidney stones.' }));
-      if (st.seenWater.low && st.seenWater.enough) ctx.done('water');
+        ? { vi: 'Quan sát mẫu nước tiểu: màu vàng sẫm và có nhiều hạt tinh thể lắng dưới đáy cốc. Thử bấm mức còn lại để so sánh.', en: 'Observe the sample: dark yellow colour with many crystal specks at the bottom. Try the other level to compare.' }
+        : st.water === 'enough'
+          ? { vi: 'Quan sát mẫu nước tiểu: màu vàng nhạt và chỉ thấy rất ít hạt tinh thể. Con rút ra nhận xét gì về lượng nước uống?', en: 'Observe the sample: pale yellow colour with very few crystal specks. What do you notice about water intake?' }
+          : { vi: 'Bấm lần lượt hai nút để so sánh màu sắc và số hạt tinh thể lắng ở đáy cốc.', en: 'Press both buttons to compare the colour and number of crystal specks at the bottom.' }));
     }
 
     wrap.appendChild(fPane); wrap.appendChild(pPane); wrap.appendChild(wPane);

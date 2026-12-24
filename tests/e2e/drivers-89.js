@@ -516,10 +516,26 @@ D['b8-excretion'] = async function (page) {
   await waitAll(page, 'b8-excretion', ['predict', 'filter', 'pathway', 'water']);
 };
 
+/* Lab report: fasting glucose inside the band, then 7.4 (7.0 or more), then a female uric acid reading above the band. */
+D['b8-homeostasis'] = async function (page) {
+  const range = page.locator(EX + '[data-role="value-slider"]');
+  await tap(page, '[data-role="test-glucose"]');
+  await slideTo(page, range, 5);
+  await waitTask(page, 'normal-glucose');
+  await slideTo(page, range, 7.4);
+  await waitTask(page, 'high-glucose');
+  await tap(page, '[data-role="test-uric"]');
+  await tap(page, '[data-role="sex-female"]');
+  await slideTo(page, range, 400);
+  await waitAll(page, 'b8-homeostasis', ['normal-glucose', 'high-glucose', 'female-uric']);
+};
+
 D['b8-nerves-senses'] = async function (page) {
   await pick(page, 'view', 'signal');
   await tap(page, '[data-role="pred-cns"]');
   await waitTask(page, 'predict');
+  await taps(page, '[data-role="sig-next"]', 4);
+  await tap(page, '[data-role="sig-stim"]');
   await taps(page, '[data-role="sig-next"]', 4);
   await waitTask(page, 'signal');
   await pick(page, 'view', 'eye');
