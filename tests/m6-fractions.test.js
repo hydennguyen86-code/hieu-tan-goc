@@ -3,6 +3,9 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
 const { load } = require('./helpers');
 
 const ID = 'm6-fractions';
@@ -343,14 +346,14 @@ test('figures: there are 19 fraction bars in the lesson body (plus 6 repeated in
   assert.equal(inKeyPoints, 6);
   assert.equal(total - inKeyPoints, 19);
   sameData(barsAt('steps.hook.figure'), [[0, 3], [0, 6]]);                       // cut but not yet shaded: the question is who gets more
-  sameData(barsAt('steps.why.blocks.0.items.0'), [[2, 3], [4, 6]]);
-  sameData(barsAt('steps.why.blocks.0.items.1'), [[2, 3], [4, 6]]);
+  sameData(barsAt('steps.why.blocks.0.items.0'), [[2, 5], [4, 10]]);
+  sameData(barsAt('steps.why.blocks.0.items.1'), [[2, 5], [4, 10]]);
   sameData(barsAt('steps.why.blocks.1.question.figure'), [[3, 4]]);
   sameData(barsAt('steps.why.blocks.3'), [[1, 2], [2, 3]]);
   sameData(barsAt('steps.why.blocks.6.items.0'), [[12, 18], [2, 3]]);
-  sameData(barsAt('steps.why.blocks.8.items.1'), [[8, 12], [9, 12]]);
+  sameData(barsAt('steps.why.blocks.8.items.1'), [[5, 20], [8, 20]]);
   sameData(barsAt('steps.why.blocks.8.items.2'), [[2, 3], [2, 5]]);
-  sameData(barsAt('steps.summary.figure'), [[2, 3], [4, 6], [8, 12], [9, 12]]);
+  sameData(barsAt('steps.summary.figure'), [[2, 5], [4, 10], [5, 20], [8, 20]]);
 });
 
 test('figures: every fbar has data-b cells, data-a shaded, the first data-a ones; shading is a/b of the bar', () => {
@@ -390,7 +393,7 @@ test('figures: bars drawn in one figure have equal total length (and the same le
       lengths.add(b.outline[0].w);
     });
   }
-  sameData([...lengths].sort((x, y) => x - y), [150, 200, 264, 270]);
+  sameData([...lengths].sort((x, y) => x - y), [150, 200, 260, 270]);
 });
 
 test('figures: the fraction written beside each bar is the bar (denominator always, numerator once shaded)', () => {
@@ -406,27 +409,27 @@ test('figures: the fraction written beside each bar is the bar (denominator alwa
   }
   // the hook shows the bars cut and labelled 2/3 and 4/6, shading left out on purpose
   sameData(labelsBeforeBars(SVGS.find((s) => s.path === 'steps.hook.figure').svg), [[2, 3], [4, 6]]);
-  // the 8/12, 9/12 picture writes 2/3 = 8/12 and 3/4 = 9/12
+  // the 5/20, 8/20 picture writes 1/4 = 5/20 and 2/5 = 8/20
   for (const p of ['steps.why.blocks.8.items.1', 'steps.summary.keyPoints.4']) {
     const t = sequence(SVGS.find((s) => s.path === p).svg).filter((e) => e.text !== undefined).map((e) => e.text).slice(0, 10);
-    sameData(t, ['2', '3', '=', '8', '12', '3', '4', '=', '9', '12'], p);
+    sameData(t, ['1', '4', '=', '5', '20', '2', '5', '=', '8', '20'], p);
   }
 });
 
 test('figures: bar ends line up: equal fractions stop at the same place, 1/2 and 2/3 do not', () => {
   const end = (f, i) => { const b = bars(SVGS.find((s) => s.path === f).svg)[i]; return b.cells.filter((c) => c.on).reduce((s, c) => s + c.w, 0) / b.outline[0].w; };
-  assert.ok(Math.abs(end('steps.why.blocks.0.items.0', 0) - end('steps.why.blocks.0.items.0', 1)) < 1e-3, '2/3 and 4/6');
+  assert.ok(Math.abs(end('steps.why.blocks.0.items.0', 0) - end('steps.why.blocks.0.items.0', 1)) < 1e-3, '2/5 and 4/10');
   assert.ok(Math.abs(end('steps.why.blocks.6.items.0', 0) - end('steps.why.blocks.6.items.0', 1)) < 1e-3, '12/18 and 2/3');
   assert.ok(Math.abs(end('steps.why.blocks.3', 1) - end('steps.why.blocks.3', 0) - 1 / 6) < 1e-3, '2/3 is 1/6 longer than 1/2');
-  assert.ok(end('steps.why.blocks.8.items.1', 0) < end('steps.why.blocks.8.items.1', 1), '8/12 < 9/12');
-  assert.ok(Math.abs(end('steps.why.blocks.8.items.1', 1) - end('steps.why.blocks.8.items.1', 0) - 1 / 12) < 1e-3, 'differ by one twelfth');
+  assert.ok(end('steps.why.blocks.8.items.1', 0) < end('steps.why.blocks.8.items.1', 1), '5/20 < 8/20');
+  assert.ok(Math.abs(end('steps.why.blocks.8.items.1', 1) - end('steps.why.blocks.8.items.1', 0) - 3 / 20) < 1e-3, 'differ by three twentieths');
   assert.ok(end('steps.why.blocks.8.items.2', 1) < end('steps.why.blocks.8.items.2', 0), '2/5 < 2/3');
 });
 
 test('figures: the dashed marker lines sit at the end of the shading', () => {
   const marker = (svg, colour) => { const l = svg.match(new RegExp('<line x1="([\\d.]+)" y1="\\d+" x2="\\1"[^>]*stroke="' + colour + '"[^>]*stroke-dasharray')); return l ? +l[1] : null; };
-  // 2/3 vs 4/6: one green line where both stop (x = 100 + 270 · 2/3 = 280)
-  assert.equal(marker(SVGS.find((s) => s.path === 'steps.why.blocks.0.items.0').svg, '#15803d'), 280);
+  // 2/5 vs 4/10: one green line where both stop (x = 100 + 270 · 2/5 = 208)
+  assert.equal(marker(SVGS.find((s) => s.path === 'steps.why.blocks.0.items.0').svg, '#15803d'), 208);
   // 12/18 and 2/3: 110 + 270 · 2/3 = 290
   assert.equal(marker(SVGS.find((s) => s.path === 'steps.why.blocks.6.items.0').svg, '#15803d'), 290);
   // 1/2 (blue) at 100 + 135 = 235 and 2/3 (orange) at 280
@@ -437,10 +440,10 @@ test('figures: the dashed marker lines sit at the end of the shading', () => {
   const same = SVGS.find((s) => s.path === 'steps.why.blocks.8.items.2').svg;
   assert.equal(marker(same, '#1d4ed8'), 280);
   assert.equal(marker(same, '#c2410c'), 208);
-  // 8/12: 130 + 264 · 8/12 = 306 ; 9/12: 130 + 198 = 328
+  // 5/20: 130 + 260 · 5/20 = 195 ; 8/20: 130 + 104 = 234
   const common = SVGS.find((s) => s.path === 'steps.why.blocks.8.items.1').svg;
-  assert.equal(marker(common, '#1d4ed8'), 306);
-  assert.equal(marker(common, '#c2410c'), 328);
+  assert.equal(marker(common, '#1d4ed8'), 195);
+  assert.equal(marker(common, '#c2410c'), 234);
 });
 
 /** round shapes: group slices by their centre */
@@ -490,8 +493,7 @@ test('figures: number-line points sit on tick marks at the right value', () => {
   const ticks = (svg, y) => [...svg.matchAll(/<line x1="([-\d.]+)" y1="([-\d.]+)" x2="\1" y2="([-\d.]+)"/g)].filter((l) => +l[2] < y && +l[3] > y).map((l) => +l[1]);
   const cases = [
     ['steps.why.blocks.4.items.0', -1, 1, 5, [-2 / 5], 11],
-    ['steps.why.blocks.8.items.0', -1, 1, 7, [-4 / 7, -1 / 7, 3 / 7], 15],
-    ['steps.why.blocks.9.question.figure', -1, 0, 12, [-3 / 4, -2 / 3], 13]
+    ['steps.why.blocks.8.items.0', -1, 1, 7, [-4 / 7, -1 / 7, 3 / 7], 15]
   ];
   for (const [p, v0, v1, sub, values, tickCount] of cases) {
     const svg = SVGS.find((s) => s.path === p).svg;
@@ -506,10 +508,16 @@ test('figures: number-line points sit on tick marks at the right value', () => {
       assert.ok(ts.some((t) => Math.abs(t - x) < 0.01), `${p}: dot ${i} on a tick`);
     });
   }
-  // −3/4 is further left than −2/3, and the figure's three points are ordered −4/7 < −1/7 < 3/7
-  const c = dots(SVGS.find((s) => s.path === 'steps.why.blocks.9.question.figure').svg);
-  assert.ok(c[0].x < c[1].x);
-  assert.ok(Math.abs((c[1].x - c[0].x) - 320 / 12) < 0.01, 'one twelfth apart');
+  // c-compare: 13 marks one twelfth of the unit apart, from −1 (x = 40) to 0 (x = 352); no point is placed and neither fraction is written, so the picture does not answer
+  const empty = SVGS.find((s) => s.path === 'steps.why.blocks.9.question.figure');
+  assert.equal(dots(empty.svg).length, 0);
+  assert.doesNotMatch(empty.svg, /<circle|3\/4|2\/3/);
+  const marks = ticks(empty.svg, 66);
+  sameData(marks, Array.from({ length: 13 }, (_, i) => 40 + i * 26));
+  assert.equal(marks.indexOf(40 + 312 * (1 - 3 / 4)), 3, '−3/4 has its own mark');
+  assert.equal(marks.indexOf(40 + 312 * (1 - 2 / 3)), 4, '−2/3 is the next mark to the right');
+  assert.equal(empty.alt.vi, 'Trục số từ −1 đến 0 chia 12 vạch nhỏ, chưa đặt điểm nào.');
+  assert.equal(empty.alt.en, 'A number line from −1 to 0 in 12 small steps, with no points marked.');
   const s7 = dots(SVGS.find((s) => s.path === 'steps.why.blocks.8.items.0').svg);
   assert.ok(s7[0].x < s7[1].x && s7[1].x < s7[2].x);
 });
@@ -597,7 +605,7 @@ test('c-mixed: 11/4 = 2 3/4; of the three options only one is a proper mixed num
 test('p-equal: every item sits in the bucket of its value against 2/3', () => {
   const q = practiceOf('p-equal');
   sameData(q.buckets.map((b) => b.id), ['eq', 'ne']);
-  const expected = { '4/6': 'eq', '10/15': 'eq', [MINUS + '2/' + MINUS + '3']: 'eq', '3/4': 'ne', '2/5': 'ne', [MINUS + '2/3']: 'ne' };
+  const expected = { '6/9': 'eq', '14/21': 'eq', [MINUS + '2/' + MINUS + '3']: 'eq', '3/4': 'ne', '4/9': 'ne', [MINUS + '2/3']: 'ne' };
   assert.equal(q.items.length, 6);
   q.items.forEach((it) => {
     const f = frac(it.text.en);
@@ -610,32 +618,48 @@ test('p-equal: every item sits in the bucket of its value against 2/3', () => {
   assert.equal(q.items.filter((i) => i.bucket === 'eq').length, 3);
   assert.equal(q.items.filter((i) => i.bucket === 'ne').length, 3);
   assert.equal(2 * 4, 8); assert.equal(3 * 3, 9);                   // the 3/4 feedback
+  sameData([2 * 7, 3 * 7], [14, 21]);
+  assert.equal(q.items[1].feedback.vi, 'Nhân cả tử và mẫu của 2/3 với 7 được 14/21.');
+  sameData([2 * 2, 3 * 3], [4, 9]); assert.equal(2 * 9, 18); assert.equal(3 * 4, 12);
+  assert.equal(q.items[4].feedback.vi, 'Tử nhân 2 mà mẫu nhân 3. Nhân chéo: 2 · 9 = 18 nhưng 3 · 4 = 12.');
 });
 
-test('p-error: 12/24 = 1/2 (GCD 12), not 1/4; the correct option says to divide by a common divisor', () => {
+test('p-error: 12/24 = 1/2 (GCD 12), not 1/4; the sign of the mistake is the size, not the smaller numbers', () => {
   const q = practiceOf('p-error');
+  assert.equal(q.prompt.vi, 'Bình rút gọn 12/24 bằng cách gạch chữ số 2 ở cả tử và mẫu, được 1/4. Điều nào cho thấy ngay kết quả ấy sai?');
   assert.equal(m.gcd(12, 24), 12);
   sameData(plain(m.simplify(12, 24)), { num: 1, den: 2, by: 12 });
   assert.equal(m.equal(12, 24, 1, 4), false);
   assert.equal(1 * 24, 24); assert.equal(4 * 12, 48);
+  sameData(['12', '24'].map((x) => x.replace('2', '')), ['1', '4']);  // crossing out the digit 2 gives 1/4
   assert.equal(correct(q), 0);
-  assert.match(q.options[0].text.en, /divided by a common divisor/);
-  assert.match(q.options[0].feedback.vi, /1 · 24 = 24 còn 4 · 12 = 48/);
-  assert.equal(12 / 12, 1); assert.equal(12 / 24 / (1 / 24), 12);   // dividing only the top gives 1/24, twelve times smaller
-  assert.match(q.options[2].feedback.en, /1\/24/);
+  assert.ok(2 * 12 === 24 && 2 * 1 !== 4);                          // option 1: 12 is half of 24, 1 is not half of 4
+  assert.equal(q.options[0].text.vi, '12 bằng nửa 24, còn 1 không bằng nửa 4');
+  assert.equal(q.options[0].text.en, '12 is half of 24, but 1 is not half of 4');
+  assert.match(q.options[0].feedback.vi, /Chia cả tử và mẫu cho 12 mới được 1\/2/);
+  assert.ok(1 < 12 && 4 < 24);                                       // option 2 is true, but so it is for the right answer 1/2: it shows nothing
+  assert.ok(1 < 12 && 2 < 24);
+  assert.equal(m.isLowest(1, 4), true);                              // option 3 is false
+  q.options.slice(1).forEach((o) => assert.doesNotMatch(o.feedback.vi + o.feedback.en, /1\/2/, 'a wrong option does not print 1/2'));
 });
 
-test('p-whatif: adding 1 to top and bottom of 2/3 gives 3/4, which is not equal (8 vs 9)', () => {
+test('p-whatif: adding 1 to top and bottom of 5/3 gives 6/4, which is less than 5/3 (18/12 < 20/12)', () => {
   const q = practiceOf('p-whatif');
-  sameData([2 + 1, 3 + 1], [3, 4]);
-  assert.equal(m.equal(2, 3, 3, 4), false);
-  assert.equal(2 * 4, 8); assert.equal(3 * 3, 9);
+  sameData([5 + 1, 3 + 1], [6, 4]);
+  assert.equal(m.equal(5, 3, 6, 4), false);
+  assert.equal(5 * 4, 20); assert.equal(6 * 3, 18);
   assert.equal(correct(q), 0);
-  assert.match(q.options[0].text.en, /^No/);
-  assert.match(q.options[1].text.en, /^Yes/);
-  assert.match(q.options[2].text.en, /^Yes/);
-  assert.equal(m.compare(2, 3, 3, 4), -1);                           // "2/3 is further from 1: 2/3 < 3/4"
-  assert.ok(1 - 2 / 3 > 1 - 3 / 4);
+  sameData(q.options.map((o) => o.text.vi), ['Bé hơn 5/3', 'Bằng 5/3', 'Lớn hơn 5/3']);
+  sameData(q.options.map((o) => o.text.en), ['Less than 5/3', 'Equal to 5/3', 'Greater than 5/3']);
+  assert.equal(m.compare(6, 4, 5, 3), -1);
+  sameData(plain(m.toCommon([[6, 4], [5, 3]])).fracs, [[18, 12], [20, 12]]);
+  assert.match(q.options[0].feedback.vi, /6\/4 = 18\/12 và 5\/3 = 20\/12/);
+  assert.ok(5 / 3 - 1 > 6 / 4 - 1 && 6 / 4 > 1, 'both above 1, and 6/4 is nearer to 1');
+  sameData([m.mixedText(m.toMixed(5, 3)), m.mixedText(m.toMixed(6, 4))], ['1 2/3', '1 2/4']);
+  assert.match(q.explain.vi, /5\/3 = 1 2\/3 và 6\/4 = 1 2\/4/);
+  // "pulls towards 1": true for every positive fraction, both below and above 1
+  for (let a = 1; a <= 9; a++) for (let b = 1; b <= 9; b++) if (a !== b) assert.ok(Math.abs((a + 1) / (b + 1) - 1) < Math.abs(a / b - 1));
+  q.options.slice(1).forEach((o) => assert.doesNotMatch(o.feedback.vi + o.feedback.en, /18\/12|bé hơn 5\/3|less than 5\/3/i));
 });
 
 test('p-order: the five numbers are listed from smallest to largest, in common denominator 12', () => {
@@ -650,8 +674,8 @@ test('p-order: the five numbers are listed from smallest to largest, in common d
   const t = plain(m.toCommon(fs));
   assert.equal(t.den, 12);
   sameData(t.fracs.map((f) => f[0]), [-10, -6, 4, 9, 15]);
-  const joined = q.wrongFeedback.en + ' ' + q.explain.en;
-  assert.ok(joined.includes(['−10/12', '−6/12', '4/12', '9/12', '15/12'].join(', ')));
+  assert.equal(q.wrongFeedback.vi, 'Số âm luôn nhỏ hơn số dương. Với các số cùng dấu, con quy đồng về mẫu dương 12 rồi so tử.');
+  assert.doesNotMatch(q.wrongFeedback.vi + q.wrongFeedback.en, /\/|−\d/, 'the hint lists none of the five numbers');
   assert.ok(q.explain.en.includes('−10 < −6 < 4 < 9 < 15'));
   assert.ok(q.explain.vi.includes('−10 < −6 < 4 < 9 < 15'));
 });
@@ -671,19 +695,21 @@ test('p-simplify: 18/24 = 3/4, numerator 3; the common errors 9 and 6 are not ye
     assert.equal(m.isLowest(a, b), false, `${a}/${b} can be simplified further`);
     assert.ok(e.feedback.vi && e.feedback.en);
   });
+  assert.equal(q.wrongFeedback.vi, 'Con tìm ƯCLN của 18 và 24, rồi chia cả tử và mẫu cho số đó.');
+  assert.doesNotMatch(q.wrongFeedback.vi + q.wrongFeedback.en, /(?<!\d)[36](?!\d)/, 'the hint gives neither the GCD nor the answer');
   assert.equal(refGcd(9, 12), 3); assert.equal(refGcd(6, 8), 2);    // the feedback "still share 3 / 2"
 });
 
-test('p-sign: 3/−4 = −3/4; −3/−4 = 3/4 and −4/3 are different', () => {
+test('p-sign: 6/−8 = −6/8; −6/−8 = 6/8 and −8/6 are different', () => {
   const q = practiceOf('p-sign');
   const opts = q.options.map((o) => frac(o.text.en));
-  sameData(opts, [[3, -4], [-3, -4], [-4, 3]]);
-  sameData(opts.map((f) => eq(f, [-3, 4])), [true, false, false]);
+  sameData(opts, [[6, -8], [-6, -8], [-8, 6]]);
+  sameData(opts.map((f) => eq(f, [-6, 8])), [true, false, false]);
   sameData(opts.map((f) => val(f[0], f[1]) === -0.75), [true, false, false]);
   assert.equal(correct(q), 0);
-  assert.equal(3 * 4, 12); assert.equal((-4) * (-3), 12);
-  assert.ok(-4 / 3 < -1 && -3 / 4 > -1 && -3 / 4 < 0);              // "−4/3 is below −1, −3/4 between −1 and 0"
-  assert.equal(val(-3, -4), 0.75);
+  assert.equal(6 * 8, 48); assert.equal((-8) * (-6), 48);
+  assert.ok(-8 / 6 < -1 && -6 / 8 > -1 && -6 / 8 < 0);
+  assert.equal(val(-6, -8), 0.75);
 });
 
 test('p-mixed: 3 2/5 = 17/5, numerator 17; the common errors 32 and 11 are the typical slips', () => {
@@ -694,7 +720,10 @@ test('p-mixed: 3 2/5 = 17/5, numerator 17; the common errors 32 and 11 are the t
   assert.equal(q.tolerance, 0);
   sameData(q.commonErrors.map((e) => e.value).sort((x, y) => x - y), [11, 32]);
   q.commonErrors.forEach((e) => assert.notEqual(e.value, 17));
-  assert.equal(3 * 2 + 5, 11);                                       // "3 · 2 + 5"
+  assert.equal(3 * 2 + 5, 11);                                       // the whole part times the top, plus 5
+  assert.equal(q.commonErrors.find((e) => e.value === 11).feedback.vi, 'Con nhân phần nguyên 3 với tử 2. Mỗi đơn vị có mấy phần năm?');
+  assert.equal(q.wrongFeedback.vi, 'Mỗi đơn vị có mấy phần năm? Con đổi 3 đơn vị trước, rồi thêm 2 phần năm.');
+  q.commonErrors.map((e) => e.feedback).concat([q.wrongFeedback]).forEach((f) => assert.doesNotMatch(f.vi + f.en, /15|17|3 · 5/));
   assert.equal(Number('3' + '2'), 32);                               // "32/5"
   assert.equal(m.mixedText({ whole: 3, num: 2, den: 5 }), '3 2/5');
   sameData(plain(m.toMixed(17, 5)), { whole: 3, num: 2, den: 5 });
@@ -707,6 +736,7 @@ test('a-pizza: 3/8 > 1/3 (9/24 > 8/24), so An\'s group (index 0) has more', () =
   assert.equal(correct(q), 0);
   assert.match(q.options[0].text.en, /An/); assert.match(q.options[1].text.en, /Binh/); assert.match(q.options[2].text.en, /same/);
   assert.equal(3 * 3, 9); assert.equal(8 * 1, 8);
+  assert.doesNotMatch(q.options[1].feedback.vi + q.options[1].feedback.en, /24/, 'the wrong option leaves the common denominator to the child');
   assert.ok(1 / 3 > 1 / 8);                                          // "a third is bigger than an eighth"
 });
 
@@ -724,15 +754,20 @@ test('a-time: 20 minutes = 20/60 = 1/3 hour; 1/5 hour is 12 minutes and 2/6 is e
   assert.equal(20 / 100, 1 / 5);                                     // treating an hour as 100 minutes
 });
 
-test('a-share: 7 cakes for 2 friends = 7/2 = 3 1/2 each', () => {
+test('a-share: 9 m of ribbon and 9 balloons for 4 friends: 9/4 = 2 1/4 m can be cut, 9 = 4 · 2 + 1 balloons cannot', () => {
   const q = applyOf('a-share');
-  sameData(plain(m.toMixed(7, 2)), { whole: 3, num: 1, den: 2 });
+  sameData(plain(m.toMixed(9, 4)), { whole: 2, num: 1, den: 4 });
   assert.equal(correct(q), 0);
-  assert.equal(q.options[0].text.en, '3 1/2 cakes');
-  sameData(frac(q.options[0].text.en.replace(/ cakes$/, '')), [7, 2]);
-  sameData(frac(q.options[1].text.en.replace(/ cake$/, '')), [2, 7]);
-  assert.notEqual(val(2, 7), val(7, 2));
-  assert.match(q.options[2].text.en, /3 each, 1 left over/);
+  const opts = q.options.map((o) => o.text.en.match(/^(.+) m of ribbon, (.+) balloons$/).slice(1));
+  sameData(opts, [['2 1/4', '2'], ['2', '2'], ['2 1/4', '2 1/4']]);
+  sameData(q.options.map((o) => o.text.vi), ['2 1/4 m dây và 2 quả bóng', '2 m dây và 2 quả bóng', '2 1/4 m dây và 2 1/4 quả bóng']);
+  const size = (t) => (/\//.test(t) ? frac(t) : [Number(t), 1]);
+  const all = opts.map(([r]) => eq(size(r), [9, 4])), whole = opts.map(([, b]) => size(b)[1] === 1 && 4 * size(b)[0] <= 9 && 4 * (size(b)[0] + 1) > 9);
+  sameData(all, [true, false, true]); sameData(whole, [true, true, false]);
+  sameData(all.map((x, i) => x && whole[i]), [true, false, false]);
+  assert.equal(4 * 2 + 1, 9); assert.ok(eq([4 * 1, 4], [1, 1]));     // 1 m left = four pieces of 1/4 m
+  assert.match(q.prompt.vi, /9 m dây ruy băng và 9 quả bóng bay.*Dây thì cắt được, bóng thì không/);
+  assert.doesNotMatch(q.prompt.vi + q.prompt.en, /hỗn số|mixed/, 'the prompt does not say which form to use');
 });
 
 test('review cards: the worked numbers are right', () => {
@@ -748,6 +783,8 @@ test('review cards: the worked numbers are right', () => {
   sameData(plain(m.toMixed(7, 3)), { whole: 2, num: 1, den: 3 });
   assert.match(card('equal-rule').back.en, /6 · 3 = 18 and 9 · 2 = 18/);
   assert.match(card('compare-steps').back.en, /9\/24 and 8\/24/);
+  assert.equal(card('equal-rule').figure.alt.vi, 'Nhân chéo 2/5 và 4/10: 2 · 10 = 5 · 4 = 20.');   // the picture shows these two fractions
+  assert.match(card('equal-rule').figure.svg, />2\/5 = 4\/10</);
   assert.equal((-3) / 4, -0.75);
 });
 
@@ -755,17 +792,17 @@ test('the why-chains: worked equations are true', () => {
   const t = (b, i) => chains[b].items[i].text.en;
   assert.equal(chains.length, 5);
   sameData(chains.map((c) => c.items.length), [3, 3, 2, 3, 2]);
-  assert.equal(2 * 6, 3 * 4);
-  assert.ok(t(0, 2).includes('2 · 6 = 3 · 4 = 12'));
+  assert.equal(2 * 10, 5 * 4);
+  assert.ok(t(0, 2).includes('2 · 10 = 5 · 4 = 20'));
   sameData([...m.act.negate(2, -5)], [-2, 5]);
   assert.ok(t(1, 1).includes('2/−5 = −2/5'));
   assert.ok(m.equal(-2, 5, 4, -10)); assert.equal(-2 * -10, 20); assert.equal(5 * 4, 20);
   assert.ok(t(1, 2).includes('(−2) · (−10) = 5 · 4 = 20'));
   sameData(plain(m.simplify(12, 18)), { num: 2, den: 3, by: 6 });
   assert.ok(t(2, 0).includes('12/18 = 2/3'));
-  sameData(plain(m.toCommon([[2, 3], [3, 4]])).fracs, [[8, 12], [9, 12]]);
-  assert.equal(m.lcm(3, 4), 12);
-  assert.ok(t(3, 1).includes('12 = LCM(3, 4). 2/3 = 8/12, 3/4 = 9/12'));
+  sameData(plain(m.toCommon([[1, 4], [2, 5]])).fracs, [[5, 20], [8, 20]]);
+  assert.equal(m.lcm(4, 5), 20);
+  assert.ok(t(3, 1).includes('20 = LCM(4, 5). 1/4 = 5/20, 2/5 = 8/20'));
   sameData(plain(m.toCommon([[2, 3], [2, 5]])).fracs, [[10, 15], [6, 15]]);
   assert.ok(t(3, 2).includes('2/5 = 6/15 < 10/15 = 2/3'));
   assert.ok(-4 < -1 && -1 < 3);
@@ -778,7 +815,11 @@ test('the why-chains: worked equations are true', () => {
   assert.equal(m.equal(-2, 5, 2, -5), true);
   assert.equal((-2) * (-5), 10); assert.equal(5 * 2, 10);
   assert.equal(m.compare(2, 3, 2, 5), 1);                            // 2/5 < 2/3
-  assert.equal(m.equal(12, 24, 1, 4), false);
+  const simplify = blocks[7].text;                                   // smaller numbers, same value; the digit mistake is left to p-error
+  assert.ok(simplify.vi.startsWith('**“Rút gọn xong thì phân số bé đi.”** Sai. 12/18 = 2/3: tử và mẫu bé đi, nhưng phần tô trên thanh vẫn dài như cũ.'));
+  assert.ok(m.equal(12, 18, 2, 3)); assert.ok(2 < 12 && 3 < 18);
+  assert.doesNotMatch(JSON.stringify(blocks), /gạch chữ số|crossing out/);
+  assert.ok(chains[0].items[2].text.vi.startsWith('Hai tích 2 · 10 = 5 · 4 = 20 (nhân chéo).'));
   const myths = blocks.filter((b) => b.type === 'callout' && b.kind === 'myth');
   assert.equal(myths.length, 4);
 });
@@ -853,8 +894,8 @@ test('wording: negative numbers use the minus sign U+2212, never a hyphen or en 
   assert.match(checkOf('c-compare').prompt.en, /−3\/4 and −2\/3/);
   assert.equal(practiceOf('p-order').items[0].text.vi, '−5/6');
   assert.equal(practiceOf('p-order').items[0].text.en, '−5/6');
-  assert.equal(practiceOf('p-sign').options[1].text.vi, '−3/−4');
-  assert.equal(practiceOf('p-sign').options[0].text.en, '3/−4');
+  assert.equal(practiceOf('p-sign').options[1].text.vi, '−6/−8');
+  assert.equal(practiceOf('p-sign').options[0].text.en, '6/−8');
   assert.match(blocks.filter((b) => b.type === 'callout' && b.kind === 'myth')[1].text.vi, /−2\/5 và 2\/−5/);
   assert.match(blocks.filter((b) => b.type === 'callout' && b.kind === 'myth')[1].text.en, /−2\/5 and 2\/−5/);
 });
@@ -918,18 +959,23 @@ function fakeDocument() {
 }
 function walkNodes(node, fn) { fn(node); (node.children || []).forEach((c) => walkNodes(c, fn)); }
 function findAll(root, pred) { const out = []; walkNodes(root, (n) => { if (n.tag !== '#text' && pred(n)) out.push(n); }); return out; }
+function shown(node) { for (let n = node; n; n = n.parent) if (n.hidden) return false; return true; }
 function click(node) {
+  assert.ok(shown(node), 'the button is on screen');
   if (node.disabled) return;
   const ev = { target: node, type: 'click' };
   for (let n = node; n; n = n.parent) (n.listeners.click || []).forEach((fn) => fn(ev));
 }
 
 /** Mounts the widget in a fresh fake DOM. */
-function mount() {
+function mount(edit) {   // edit(source): a negative case breaks the file first
   const { load: loadAgain } = require('./helpers');
   const env = loadAgain({});
   env.ctx.document = fakeDocument();
-  ['js/i18n.js', 'js/svg.js', 'js/components.js', 'lessons/' + ID + '/widgets.js'].forEach((f) => env.run(f));
+  ['js/i18n.js', 'js/svg.js', 'js/components.js'].forEach((f) => env.run(f));
+  const source = fs.readFileSync(path.join(env.ROOT, 'lessons', ID, 'widgets.js'), 'utf8'), used = edit ? edit(source) : source;
+  if (edit) assert.notEqual(used, source, 'the negative case edits the file');
+  vm.runInContext(used, env.ctx, { filename: 'widgets.js' });
   const done = [];
   const host = env.ctx.document.createElement('div');
   const inst = env.ctx.KL.ui.mountWidget(WIDGET, host, { lessonId: ID, done: (id) => done.push(id) });
@@ -941,6 +987,17 @@ function mount() {
     host, done, role, warnings: env.warnings,
     text: (r) => norm(role(r).textContent),
     press: (r) => { const b = role(r); assert.ok(b, 'button ' + r + ' exists'); click(b); },
+    /** seg: guess (which is longer), guess-top, guess-both; v: A, B, same, short, long, left, right */
+    guess: (v, seg) => { const b = findAll(role(seg || 'guess'), (n) => n.tag === 'button' && n.attrs['data-guess'] === v)[0]; assert.ok(b, 'guess ' + v + ' exists'); click(b); },
+    /** the i-th button of a row of guesses, whatever is written on it */
+    place: (i, seg) => click(findAll(role(seg || 'guess'), (n) => n.tag === 'button')[i]),
+    words: (seg) => findAll(role(seg || 'guess'), (n) => n.tag === 'button').map((b) => b.attrs['data-guess']),
+    pressed: (seg) => findAll(role(seg || 'guess'), (n) => n.tag === 'button' && n.attrs['aria-pressed'] === 'true').map((b) => b.attrs['data-guess']),
+    open: () => role('check').attrs['aria-disabled'] === 'false',
+    check: () => { const b = role('check'); assert.ok(b, 'check button exists'); click(b); },
+    /** both predictions for Simplify or × (−1), then the check */
+    act: (r, top, both) => { w.press(r); w.guess(top, 'guess-top'); w.guess(both, 'guess-both'); w.check(); },
+    ends: () => findAll(host, (n) => /^end-/.test(n.attrs['data-role'] || '')).length,
     enabled: (r) => !role(r).disabled,
     /** drawn bars: for row A or B, the cells as {x, w, on} */
     cells: (row) => findAll(host, (n) => n.tag === 'rect' && n.attrs['data-row'] === row).map((n) => ({ x: +n.attrs.x, w: +n.attrs.width, on: n.attrs['data-role'] === 'cell-on' })),
@@ -948,106 +1005,319 @@ function mount() {
   };
   return w;
 }
-const ZERO = 320, U = 140;
+const ZERO = 228, U = 74;
 
-test('widget: mounts with A = 2/3 and B = 1/6, no task done yet, and says so in both languages', () => {
+const one = (s) => s.replace(/\s+/g, ' ');
+const PRESETS = [[[2, 5], [4, 10]], [[2, 3], [2, 5]], [[2, 7], [2, 5]], [[-2, 5], [2, -5]], [[7, 5], [4, 3]]];
+const RIGHT = 'Dự đoán của con đúng.', AGAIN = 'Con được thử lại trường hợp này.', OTHER = 'Con thử một trường hợp khác rồi hãy quay lại.';
+/** the longer shaded part, worked out from the real values */
+const refLonger = (A, B) => { const x = Math.abs(val(...A)), y = Math.abs(val(...B)); return x > y ? 'A' : x < y ? 'B' : 'same'; };
+const fractionOf = (w, tag) => frac(w.text('val-' + tag).replace(/^[AB] = /, ''));
+/** nothing on screen tells the result: no shading, no end marker, no comparison, no products, no common denominator */
+function nothingShown(w, label) {
+  ['A', 'B'].forEach((t) => assert.equal(w.cells(t).filter((c) => c.on).length, 0, label + ': bar ' + t + ' is not shaded'));
+  assert.equal(w.ends(), 0, label + ': no end marker');
+  assert.equal(w.text('cmp'), '', label + ': no comparison'); assert.equal(w.text('readout'), '', label + ': no products');
+  assert.doesNotMatch(w.text('msg'), /lớn hơn|bé hơn|greater|smaller|tối giản|equal|mẫu chung| = /, label + ': the message keeps the secret');
+}
+
+test('widget: mounts with A = 2/5 and B = 1/10, no task done yet, and shows no result in either language', () => {
   const w = mount();
-  assert.equal(w.text('val-A'), 'A = 2/3');
-  assert.equal(w.text('val-B'), 'B = 1/6');
+  assert.equal(w.text('val-A'), 'A = 2/5');
+  assert.equal(w.text('val-B'), 'B = 1/10');
   sameData(w.done, []);
-  assert.equal(w.cells('A').length, 3); assert.equal(w.cells('A').filter((c) => c.on).length, 2);
-  assert.equal(w.cells('B').length, 6); assert.equal(w.cells('B').filter((c) => c.on).length, 1);
-  assert.equal(w.text('cmp').replace(/\s+/g, ' '), '2/3 > 1/6');
+  assert.equal(w.cells('A').length, 5);
+  assert.equal(w.cells('B').length, 10);
+  nothingShown(w, 'start');
+  assert.match(w.text('msg'), /Con đoán trước\. Phần tô chỉ hiện sau khi kiểm tra\./);
+  assert.match(w.text('msg'), /Predict first\. The shading appears only after the check\./);
+  // a check without a guess does nothing
+  w.check();
+  nothingShown(w, 'no guess'); sameData(w.done, []);
+  assert.match(w.text('msg'), /Con chọn một dự đoán rồi hãy kiểm tra\./);
+  // choosing alone shows nothing either, and the choice may still change
+  w.guess('B'); nothingShown(w, 'chosen'); w.guess('A'); sameData(w.pressed(), ['A']); nothingShown(w, 'chosen again');
+  w.check();
+  assert.equal(w.cells('A').filter((c) => c.on).length, 2);
+  assert.equal(w.cells('B').filter((c) => c.on).length, 1);
+  assert.equal(one(w.text('cmp')), '2/5 > 1/10');
   const readout = w.text('readout');
-  assert.match(readout, /Nhân chéo: 2 · 6 = 12 và 3 · 1 = 3 \(khác nhau\)/);
-  assert.match(readout, /Cross products: 2 · 6 = 12 and 3 · 1 = 3 \(different\)/);
-  assert.match(readout, /mẫu chung 6: 4\/6 và 1\/6, so hai tử 4 và 1/);
-  assert.match(readout, /Common positive denominator 6: 4\/6 and 1\/6, compare the tops 4 and 1/);
-  assert.doesNotMatch(readout, /hỗn số/, '2/3 and 1/6 are below 1: no mixed number');
+  assert.match(readout, /Nhân chéo: 2 · 10 = 20 và 5 · 1 = 5 \(khác nhau\)/);
+  assert.match(readout, /Cross products: 2 · 10 = 20 and 5 · 1 = 5 \(different\)/);
+  assert.match(readout, /mẫu chung 10: 4\/10 và 1\/10, so hai tử 4 và 1/);
+  assert.match(readout, /Common positive denominator 10: 4\/10 and 1\/10, compare the tops 4 and 1/);
+  assert.doesNotMatch(readout, /hỗn số/, '2/5 and 1/10 are below 1: no mixed number');
+  sameData(w.done, []);
 });
 
 test('widget: buttons are disabled exactly when the action is not allowed', () => {
   const w = mount();
   const expected = (f) => ({ numUp: m.fits(f[0] + 1, f[1]), numDown: m.fits(f[0] - 1, f[1]), times2: m.fits(2 * f[0], 2 * f[1]), reduce: refGcd(f[0], f[1]) > 1 });
   const check = (tag, f) => Object.entries(expected(f)).forEach(([k, ok]) => assert.equal(w.enabled(k + '-' + tag), ok, `${tag} = ${f[0]}/${f[1]}: ${k}`));
-  check('A', [2, 3]); check('B', [1, 6]);
+  check('A', [2, 5]); check('B', [1, 10]);
   assert.equal(w.enabled('reduce-A'), false);
   assert.equal(w.enabled('negate-A'), true);
-  // 2/6 -> reduce enabled
+  // 2/10 -> reduce enabled
   w.press('numUp-B');
-  assert.equal(w.text('val-B'), 'B = 2/6');
-  check('B', [2, 6]);
+  assert.equal(w.text('val-B'), 'B = 2/10');
+  check('B', [2, 10]);
   assert.equal(w.enabled('reduce-B'), true);
-  // the denominator is never 0: 2/1 -> denDown -> 2/−1
   w.press('reduce-B');
-  assert.equal(w.text('val-B'), 'B = 1/3');
+  assert.equal(w.text('val-B'), 'B = 2/10', 'Simplify asks first');
+  w.guess('short', 'guess-top'); w.guess('same', 'guess-both'); w.check();
+  assert.equal(w.text('val-B'), 'B = 1/5');
 });
 
 test('widget: the four tasks tick through ctx.done when the child does what the task says', () => {
   const w = mount();
-  // B = 1/6 -> 2/6 has the same top 2 as A = 2/3: that is already the "same-num" task
-  w.press('numUp-B');
-  assert.equal(w.text('val-B'), 'B = 2/6');
-  sameData(w.done, ['same-num']);
-  // task "equal": B must stop where A = 2/3 stops, with B not written 2/3 itself
-  w.press('numUp-B');                                              // 3/6 = 1/2
-  assert.equal(w.text('cmp').replace(/\s+/g, ' '), '2/3 > 3/6');
-  sameData(w.done, ['same-num']);
-  w.press('numUp-B');                                              // 4/6
-  assert.equal(w.text('val-B'), 'B = 4/6');
-  sameData(w.done, ['same-num', 'equal']);
-  assert.equal(w.text('cmp').replace(/\s+/g, ' '), '2/3 = 4/6');
-  assert.match(w.text('readout'), /Nhân chéo: 2 · 6 = 12 và 3 · 4 = 12 \(bằng nhau\)/);
-  assert.match(w.text('readout'), /Cross products: 2 · 6 = 12 and 3 · 4 = 12 \(equal\)/);
+  // task "equal": A is 2/5; change B to 4/10 with the buttons
+  w.press('numUp-B'); w.press('numUp-B');                          // 3/10
+  assert.equal(w.text('val-B'), 'B = 3/10');
+  w.press('numUp-B');                                              // 4/10
+  assert.equal(w.text('val-B'), 'B = 4/10');
+  nothingShown(w, '4/10'); sameData(w.done, []);
+  w.guess('same'); w.check();
+  sameData(w.done, ['equal']);
+  assert.equal(one(w.text('cmp')), '2/5 = 4/10');
+  assert.match(w.text('msg'), /^Dự đoán của con đúng\. Hai phần tô dừng ở cùng một chỗ: hai phân số bằng nhau\./);
+  assert.match(w.text('msg'), /Your prediction is right\. Both shaded parts stop at the same place: the fractions are equal\./);
+  assert.match(w.text('readout'), /Nhân chéo: 2 · 10 = 20 và 5 · 4 = 20 \(bằng nhau\)/);
+  assert.match(w.text('readout'), /Cross products: 2 · 10 = 20 and 5 · 4 = 20 \(equal\)/);
   assert.equal(w.end('A'), w.end('B'), 'both shaded parts stop at the same place');
-  // task "reduce": press Simplify on 4/6
+  // task "reduce": 6/10, both predictions
+  w.press('numUp-B'); w.press('numUp-B');
+  assert.equal(w.text('val-B'), 'B = 6/10');
   w.press('reduce-B');
-  assert.equal(w.text('val-B'), 'B = 2/3');
-  sameData(w.done, ['same-num', 'equal', 'reduce']);
-  assert.match(w.text('msg'), /ƯCLN = 2: 4\/6 = 2\/3/);
-  assert.match(w.text('msg'), /GCD 2: 4\/6 = 2\/3/);
-  assert.match(w.text('msg'), /Đây là phân số tối giản/);
-  // task "sign": top and bottom times −1
-  w.press('negate-A');
-  assert.equal(w.text('val-A'), 'A = ' + MINUS + '2/' + MINUS + '3');
-  sameData([...new Set(w.done)], ['same-num', 'equal', 'reduce', 'sign']);   // −2/−3 is written differently from 2/3 and equal to it: "equal" repeats, harmlessly
-  assert.match(w.text('msg'), /Nhân cả tử và mẫu với −1: 2\/3 = −2\/−3/);
-  assert.equal(w.end('A'), w.end('B'), 'the bar does not move');
-  // task "same-num": A = 2/3, B = 2/5 (preset)
+  assert.match(one(w.text('ask')), /Thanh B: chỉ chia tử cho 2, 6\/10 thành 3\/10\. Phần tô sẽ thế nào\?/);
+  assert.match(one(w.text('ask')), /Chia cả tử và mẫu cho 2, 6\/10 thành 3\/5\. Phần tô sẽ thế nào\?/);
+  assert.equal(w.ends(), 0);
+  w.guess('short', 'guess-top'); w.check();
+  assert.match(w.text('msg'), /Con chọn một dự đoán ở mỗi dòng rồi hãy kiểm tra\./); sameData(w.done, ['equal']);
+  w.guess('same', 'guess-both'); w.check();
+  assert.equal(w.text('val-B'), 'B = 3/5');
+  sameData(w.done, ['equal', 'reduce']);
+  assert.match(w.text('msg'), /^Dự đoán của con đúng\. Chỉ chia tử: 3\/10, phần tô ngắn lại\. Chia cả tử và mẫu cho ƯCLN là 2: 6\/10 = 3\/5, phần tô như cũ\. Đây là phân số tối giản\./);
+  assert.match(w.text('msg'), /Top and bottom divided by the GCD 2: 6\/10 = 3\/5, the shaded part stays the same\. It is in lowest terms\./);
+  assert.equal(w.end('was'), w.end('both'), 'dividing both keeps the length');
+  assert.ok(Math.abs((w.end('was') - ZERO) - 2 * (w.end('top') - ZERO)) < 0.02, 'dividing only the top by 2 halves it');
+  // task "same-num": the pair of the task text
   w.press('preset-1');
   assert.equal(w.text('val-A'), 'A = 2/3'); assert.equal(w.text('val-B'), 'B = 2/5');
-  sameData([...new Set(w.done)].sort(), ['equal', 'reduce', 'same-num', 'sign']);
+  w.guess('A'); w.check();
+  sameData(w.done, ['equal', 'reduce', 'same-num']);
+  // task "sign": × (−1) on a bar
+  w.act('negate-A', 'left', 'same');
+  assert.equal(w.text('val-A'), 'A = ' + MINUS + '2/' + MINUS + '3');
+  sameData(w.done, ['equal', 'reduce', 'same-num', 'sign']);
+  assert.match(w.text('msg'), /Chỉ nhân tử với −1: −2\/3, phần tô đổi sang bên trái 0\. Nhân cả tử và mẫu với −1: 2\/3 = −2\/−3, phần tô như cũ\./);
+  assert.equal(w.end('was'), w.end('both'), 'the bar does not move');
+  assert.ok(Math.abs(w.end('top') + w.end('was') - 2 * ZERO) < 0.02, 'only the top: the mirror image on the other side of 0');
   steps.explore.tasks.forEach((t) => assert.ok(w.done.includes(t.id), 'task ' + t.id + ' ticked'));
+  // the texts name exactly these buttons and numbers
+  const T = steps.explore.tasks.map((t) => t.text.vi);
+  assert.equal(T[0], 'Thanh A là 2/5. Đổi thanh B (khác 2/5) để hai phần tô sẽ dài bằng nhau. Con đoán phần tô nào dài hơn rồi bấm “Kiểm tra dự đoán”.');
+  assert.equal(T[1], 'Đặt một phân số chưa tối giản, ví dụ 6/10, rồi bấm “Rút gọn”. Con đoán phần tô khi chỉ chia tử và khi chia cả tử lẫn mẫu, rồi kiểm tra.');
+  assert.equal(T[2], 'Đặt hai phân số dương cùng tử, khác mẫu, ví dụ A = 2/3 và B = 2/5. Con đoán phần tô nào dài hơn rồi kiểm tra.');
+  assert.equal(T[3], 'Bấm “× (−1)” ở một thanh. Con đoán phần tô khi chỉ nhân tử và khi nhân cả tử lẫn mẫu với −1, rồi kiểm tra.');
 });
 
 test('widget: each task can also be done on its own, and not by accident', () => {
-  const fresh = (...pressed) => { const w = mount(); pressed.forEach((p) => w.press(p)); return w.done; };
+  /** moves with right predictions only: 'x' = check the pair on screen, 'reduce-…' and 'negate-…' = both predictions */
+  const fresh = (...moves) => {
+    const w = mount();
+    moves.forEach((p) => {
+      if (p === 'x') { w.guess(refLonger(fractionOf(w, 'A'), fractionOf(w, 'B'))); w.check(); } else if (/^reduce/.test(p)) { if (w.enabled(p)) w.act(p, 'short', 'same'); else w.press(p); } else if (/^negate/.test(p)) w.act(p, val(...fractionOf(w, p.slice(-1))) < 0 ? 'right' : 'left', 'same');
+      else w.press(p);
+    });
+    return w.done;
+  };
   sameData(fresh('negate-B'), ['sign']);
-  sameData(fresh('times2-B'), ['same-num']);                // 1/6 -> 2/12: top 2 like A, still not equal to 2/3
-  sameData(fresh('preset-0'), ['equal']);                   // 2/3 ; 4/6
-  sameData(fresh('preset-1'), ['same-num']);
-  sameData(fresh('preset-2'), []);                          // 2/3 ; 3/4
-  sameData(fresh('preset-3'), ['equal']);                   // −2/5 ; 2/−5
-  sameData(fresh('preset-4'), []);
-  sameData(fresh('times2-A', 'reduce-A'), ['reduce']);      // A: 2/3 -> 4/6 -> 2/3
+  sameData(fresh('times2-A', 'x'), []);                     // 4/10 and 1/10
+  sameData(fresh('numUp-B', 'x'), ['same-num']);            // 2/5 and 2/10: top 2 like A, not equal
+  sameData(fresh('preset-0', 'x'), ['equal']);              // 2/5 ; 4/10
+  sameData(fresh('preset-1', 'x'), ['same-num']);
+  sameData(fresh('preset-2', 'x'), ['same-num']);           // 2/7 ; 2/5
+  sameData(fresh('preset-3', 'x'), ['equal']);              // −2/5 ; 2/−5
+  sameData(fresh('preset-4', 'x'), []);                     // 7/5 ; 4/3
+  sameData(fresh('times2-A', 'reduce-A'), ['reduce']);      // A: 2/5 -> 4/10 -> 2/5
+  // nothing is ticked without a check: presets and changes alone
+  sameData(fresh('preset-0', 'preset-1', 'preset-3', 'numUp-B', 'times2-A'), []);
   // reduce on a fraction already in lowest terms does nothing
   sameData(fresh('reduce-A'), []);
-  // identical fractions are not an "equal" success: B = 2/3 written the same as A
+  // identical fractions are not an "equal" success: B = 2/5 written the same as A
   const w = mount();
-  w.press('numUp-B'); w.press('numUp-B'); w.press('numUp-B'); w.press('reduce-B');
-  sameData(w.done.filter((x) => x === 'equal').length, 1);
-  const v = mount();
-  v.press('preset-2'); v.press('numUp-B');                          // 2/3 ; 4/4: nothing to tick
-  sameData(v.done, []);
+  ['numUp-B', 'numUp-B', 'numUp-B'].forEach((p) => w.press(p));
+  w.act('reduce-B', 'short', 'same');
+  w.press('two-bars');
+  assert.equal(w.text('val-A').slice(4), w.text('val-B').slice(4));
+  assert.equal(w.open(), false, 'nothing to predict for twins');
+  assert.match(w.text('msg'), /Hai phân số viết giống hệt nhau nên không có gì để đoán\./);
+  sameData(w.done, ['reduce']);
+  // 2/3 with 4/4: nothing to tick, whatever is predicted
+  for (const g of ['A', 'B', 'same']) {
+    const v = mount();
+    v.press('preset-1'); ['numUp-B', 'numUp-B', 'denDown-B'].forEach((p) => v.press(p));
+    assert.equal(v.text('val-A') + ' ' + v.text('val-B'), 'A = 2/3 B = 4/4');
+    v.guess(g); v.check();
+    sameData(v.done, []);
+  }
+  // the same lengths on the two sides of 0 are not equal fractions: −2/5 and 2/5
+  const s = mount();
+  s.press('preset-3'); while (fractionOf(s, 'B')[1] < 5) s.press('denUp-B');
+  assert.equal(s.text('val-A') + ' ' + s.text('val-B'), 'A = −2/5 B = 2/5');
+  s.guess('same'); s.check();
+  sameData(s.done, []);
+  assert.match(s.text('msg'), /Dự đoán của con đúng\. Hai phần tô nằm ở hai bên số 0\. B ở bên phải nên B lớn hơn\./);
+  assert.equal(one(s.text('cmp')), '−2/5 < 2/5');
+});
+
+test('widget: only the first prediction of a case counts; another case must be right before it opens again', () => {
+  const w = mount();
+  const locked = (label) => { assert.equal(w.open(), false, label + ': locked'); };
+  // the pair, missed
+  w.press('preset-0'); w.guess('A'); w.check();
+  sameData(w.done, []);
+  assert.match(w.text('msg'), /^Con đoán “A dài hơn”, kết quả là “dài bằng nhau”\. Con thử một trường hợp khác rồi hãy quay lại\. Hai phần tô dừng ở cùng một chỗ/);
+  assert.match(w.text('msg'), /You predicted “A is longer”; the result is “the same length”\. Try another case, then come back\./);
+  locked('missed'); sameData(w.pressed(), ['A']);
+  w.guess('same'); w.check(); sameData(w.done, []); sameData(w.pressed(), ['A']);
+  // choosing the same pair again, building it by hand or swapping the bars does not clear the mark
+  w.press('preset-0'); locked('same preset'); w.guess('same'); w.check(); sameData(w.done, []);
+  w.press('numUp-B'); assert.equal(w.open(), true); w.press('numDown-B'); locked('changed and back');
+  w.press('times2-A'); ['numDown-B', 'numDown-B'].forEach((p) => w.press(p)); while (fractionOf(w, 'B')[1] > 5) w.press('denDown-B');
+  assert.equal(w.text('val-A') + ' ' + w.text('val-B'), 'A = 4/10 B = 2/5'); locked('bars swapped');
+  sameData(w.pressed(), ['B'], 'the guess still names 2/5');
+  assert.match(w.text('msg'), /Con đoán “B dài hơn”/);
+  // wrong at another pair, then back: still locked
+  w.press('preset-1'); w.guess('B'); w.check(); w.press('preset-0'); locked('wrong at another pair too'); w.guess('same'); w.check(); sameData(w.done, []);
+  // right at a third pair: both open again
+  w.press('preset-4'); w.guess('A'); w.check(); assert.ok(w.text('msg').startsWith(RIGHT)); sameData(w.done, []);
+  w.press('preset-0'); assert.equal(w.open(), true); assert.ok(w.text('msg').startsWith(AGAIN)); nothingShown(w, 'opened again');
+  w.guess('same'); w.check(); sameData(w.done, ['equal']); assert.ok(w.text('msg').startsWith(RIGHT));
+  // coming back to a case that was right shows it again and stays true
+  w.press('preset-1'); w.press('preset-0'); assert.ok(w.text('msg').startsWith(RIGHT)); locked('right before'); sameData(w.done, ['equal']);
+
+  // × (−1): wrong, then the same button again and again on the same number
+  const s = mount();
+  for (let i = 0; i < 4; i++) {
+    s.press('negate-A');
+    if (i) assert.equal(s.open(), false, 'seen before'); else { s.guess('same', 'guess-top'); s.guess('same', 'guess-both'); s.check(); }
+    assert.match(s.text('msg'), /Con đoán “như cũ” và “như cũ”, kết quả là “đổi sang bên trái 0” và “như cũ”\. Con thử một trường hợp khác rồi hãy quay lại\./);
+  }
+  sameData(s.done, []);
+  s.act('negate-B', 'left', 'same'); sameData(s.done, ['sign']);
+  // Simplify: wrong at 6/10; the same number on the other bar is the same case
+  const r = mount();
+  r.press('preset-0'); ['numUp-B', 'numUp-B'].forEach((p) => r.press(p));
+  r.act('reduce-B', 'same', 'same'); sameData(r.done, []);
+  assert.match(r.text('msg'), /Con đoán “như cũ” và “như cũ”, kết quả là “ngắn lại” và “như cũ”\./);
+  r.press('numUp-A'); r.press('times2-A'); assert.equal(r.text('val-A'), 'A = 6/10');
+  r.press('reduce-A'); assert.equal(r.open(), false); assert.ok(r.text('msg').includes(OTHER)); sameData(r.done, []);
+  // a prediction that is not checked is dropped with the next move and costs nothing
+  const d = mount();
+  d.press('negate-A'); d.guess('left', 'guess-top'); d.press('two-bars'); assert.equal(d.text('val-A'), 'A = 2/5');
+  d.press('negate-A'); sameData(d.pressed('guess-top'), []); d.guess('left', 'guess-top'); d.guess('same', 'guess-both'); d.check(); sameData(d.done, ['sign']);
+});
+
+test('widget: a result seen before predicting uses the case up', () => {
+  // Simplify writes 4/10 = 2/5, so the pair 2/5 ; 4/10 is no longer a prediction
+  const w = mount();
+  w.press('times2-A'); w.act('reduce-A', 'short', 'same');
+  assert.match(w.text('msg'), /4\/10 = 2\/5/);
+  w.press('preset-0');
+  assert.equal(w.open(), false);
+  assert.match(w.text('msg'), /^Con đã xem kết quả của trường hợp này trước khi đoán nên nó không tính\. Con thử một trường hợp khác rồi hãy quay lại\./);
+  w.guess('same'); w.check(); sameData(w.done, ['reduce']);
+  w.press('preset-3'); w.guess('same'); w.check(); sameData(w.done, ['reduce', 'equal']);
+  // so does × (−1): 2/−5 = −2/5
+  const s = mount();
+  s.press('preset-3'); s.act('negate-B', 'right', 'same'); s.press('preset-3'); assert.equal(s.open(), false); sameData(s.done, ['sign']);
+  // × 2 does not say whether the value changes
+  const t = mount();
+  t.press('times2-A');
+  assert.match(t.text('msg'), /Đã nhân cả tử và mẫu với 2: 2\/5 thành 4\/10\. Phần tô có thay đổi không\?/);
+  nothingShown(t, '× 2'); assert.equal(t.open(), true);
+  // zero has no shaded part: no question and no tick
+  const z = mount();
+  z.press('numDown-B'); z.press('negate-B'); assert.equal(z.text('val-B'), 'B = 0/−10'); sameData(z.done, []);
+  assert.match(z.text('msg'), /Tử bằng 0 nên thanh không có phần tô nào để đoán\./);
+});
+
+/** Plays every quick pair, then × (−1) and Simplify on several numbers; choose(words, slot, turn) names the guess. */
+function playAll(choose, edit) {
+  const w = mount(edit); let turn = 0;
+  const pair = () => { if (w.open()) { w.guess(choose(w.words(), 'pair', turn++)); w.check(); } };
+  const act = (r) => { w.press(r); if (w.open()) { w.guess(choose(w.words('guess-top'), 'top', turn), 'guess-top'); w.guess(choose(w.words('guess-both'), 'both', turn++), 'guess-both'); w.check(); } w.press('two-bars'); };
+  for (let round = 0; round < 2; round++) {
+    PRESETS.forEach((_, i) => { w.press('preset-' + i); pair(); });
+    PRESETS.forEach((_, i) => { w.press('preset-' + i); act('negate-A'); act('negate-B'); });
+    [[4, 10], [6, 10], [9, 12], [8, 12], [2, 4], [3, 9]].forEach((f) => {
+      w.press('preset-0'); let g = fractionOf(w, 'B');
+      while (g[0] !== f[0] || g[1] !== f[1]) {
+        const step = g[1] > f[1] && m.fits(g[0], g[1] - 1) ? 'denDown-B' : g[1] < f[1] ? 'denUp-B' : g[0] < f[0] ? 'numUp-B' : 'numDown-B';
+        w.press(step); g = fractionOf(w, 'B');
+      }
+      act('reduce-B');
+    });
+  }
+  return [...new Set(w.done)].sort();
+}
+test('widget: one fixed button or one fixed word never finishes all tasks', () => {
+  for (const i of [0, 1, 2]) {
+    const done = playAll((words) => words[i]);
+    assert.ok(!done.includes('reduce') && !done.includes('sign') && done.length < 4, 'always button ' + (i + 1) + ': ' + done);
+  }
+  // always "như cũ / dài bằng nhau": two answers out of three rows, but neither Simplify nor × (−1)
+  sameData(playAll(() => 'same'), ['equal']);
+  // predicting well finishes everything
+  const well = (words, slot) => (slot === 'both' ? 'same' : slot === 'top' ? words.find((x) => ['short', 'left', 'right'].includes(x) && !(x === 'short' && words.some((y) => y === 'left' || y === 'right'))) : null);
+  assert.equal(well(['short', 'right', 'same'], 'top'), 'right');
+  // negative case: with a single question about "both", the fixed word would finish Simplify and × (−1)
+  const loose = playAll(() => 'same', (src) => src.replace("ok = st.pick.top === a.c.effects.top && st.pick.both === a.c.effects.both;", 'ok = st.pick.both === a.c.effects.both;'));
+  sameData(loose, ['equal', 'reduce', 'sign']);
+  // negative case: without the book a second try at the same pair would count
+  const v = mount((src) => src.replace("if (b.state[key]) return false;\n      b.state[key] = ok", "b.state[key] = ok").replace("bookOpen: function (b, key) { return !b.state[key]; }", "bookOpen: function (b, key) { return b.state[key] !== 'right'; }"));
+  v.press('preset-0'); v.guess('A'); v.check(); v.guess('same'); v.check(); sameData(v.done, ['equal']);
+  // negative case: a spelling the app's h() does not listen to leaves the buttons dead
+  const dead = mount((src) => src.replace(/onclick:/g, 'onClick:'));
+  dead.press('preset-0'); assert.equal(dead.text('val-B'), 'B = 1/10');
+});
+
+test('model: the guesses hold the right one once, at the places of the plan, and the place changes between cases', () => {
+  const at = (A, B) => { const g = [...m.pairGuesses(...A, ...B)]; assert.equal(new Set(g).size, 3); return [g.join(' '), g.indexOf(refLonger(A, B))]; };
+  sameData(at([2, 5], [4, 10]), ['A B same', 2]);
+  sameData(at([-2, 5], [2, -5]), ['A same B', 1]);
+  sameData(at([2, 3], [2, 5]), ['A B same', 0]);
+  sameData(at([2, 7], [2, 5]), ['A B same', 1]);
+  const seen = [0, 0, 0];
+  ALL.filter(([a, b]) => m.fits(a, b)).forEach(([a, b], i, L) => { const f = L[(i * 7 + 3) % L.length]; assert.equal(m.longer(a, b, ...f), refLonger([a, b], f)); seen[at([a, b], f)[1]]++; });
+  assert.ok(seen.every((n) => n > 40), 'places used: ' + seen);
+  const act = (k, a, b) => { const c = m.actCase(k, a, b); return [[...c.guesses].join(' '), c.effects.top, c.effects.both]; };
+  sameData(act('reduce', 4, 10), ['same short long', 'short', 'same']);
+  sameData(act('reduce', 6, 10), ['short long same', 'short', 'same']);
+  sameData(act('negate', 2, -5), ['right same long', 'right', 'same']);
+  sameData(act('negate', -1, 3), ['same right short', 'right', 'same']);
+  // the effects are true for every fraction of the lab, and the two rows never share a button place
+  ALL.filter(([a, b]) => a !== 0 && m.fits(a, b)).forEach(([a, b]) => ['reduce', 'negate'].forEach((k) => {
+    if (k === 'reduce' && refGcd(a, b) === 1) return;
+    const c = m.actCase(k, a, b), v = val(a, b), t = val(...c.top);
+    assert.equal(val(...c.both), v);
+    const what = Math.sign(t) !== Math.sign(v) ? (t > 0 ? 'right' : 'left') : Math.abs(t) < Math.abs(v) ? 'short' : Math.abs(t) > Math.abs(v) ? 'long' : 'same';
+    assert.equal(c.effects.top, what, `${k} ${a}/${b}`);
+    assert.equal(c.effects.both, 'same');
+    assert.equal(new Set(c.guesses).size, 3); assert.ok(c.guesses.includes(what) && c.guesses.includes('same') && what !== 'same');
+    assert.equal(m.actKey(a, b), m.actKey(-a, -b));
+  }));
 });
 
 test('widget: the quick pairs, the bars on the number line and the readout agree with the maths', () => {
-  const presets = [[[2, 3], [4, 6]], [[2, 3], [2, 5]], [[2, 3], [3, 4]], [[-2, 5], [2, -5]], [[5, 3], [7, 4]]];
-  presets.forEach(([A, B], i) => {
+  PRESETS.forEach(([A, B], i) => {
     const w = mount();
     w.press('preset-' + i);
     assert.equal(w.text('val-A'), 'A = ' + m.fmt(A[0], A[1]));
     assert.equal(w.text('val-B'), 'B = ' + m.fmt(B[0], B[1]));
+    nothingShown(w, 'preset ' + i);
+    w.guess(refLonger(A, B)); w.check();
     [['A', A], ['B', B]].forEach(([tag, f]) => {
       const cells = w.cells(tag);
       const d = Math.abs(f[1]), n = f[1] < 0 ? -f[0] : f[0];
@@ -1066,49 +1336,70 @@ test('widget: the quick pairs, the bars on the number line and the readout agree
       assert.ok(Math.abs((n < 0 ? Math.max(...xe) : Math.min(...xs)) - ZERO) < 0.1, `${tag} ${f}: starts at 0`);
     });
     const c = refCmp(A[0], A[1], B[0], B[1]);
-    assert.equal(w.text('cmp').replace(/\s+/g, ' '), `${m.fmt(A[0], A[1])} ${c < 0 ? '<' : c > 0 ? '>' : '='} ${m.fmt(B[0], B[1])}`);
+    assert.equal(one(w.text('cmp')), `${m.fmt(A[0], A[1])} ${c < 0 ? '<' : c > 0 ? '>' : '='} ${m.fmt(B[0], B[1])}`);
     assert.equal(c === 0, Math.abs(w.end('A') - w.end('B')) < 0.01, 'equal exactly when the bars end at the same place');
   });
-});
-
-test('widget: the readout for −2/5 ; 2/−5 and 5/3 ; 7/4 (negatives, common denominator, mixed numbers)', () => {
+  // before the prediction a fraction with a minus sign has cells on both sides of 0, so the empty bar does not tell the side
   const w = mount();
   w.press('preset-3');
-  let r = w.text('readout');
+  ['A', 'B'].forEach((t) => { const c = w.cells(t); assert.equal(c.length, 10); assert.equal(c.filter((x) => x.x < ZERO - 0.1).length, 5); });
+});
+
+test('widget: the readout for −2/5 ; 2/−5 and 7/5 ; 4/3 (negatives, common denominator, mixed numbers)', () => {
+  const play = (p, g) => { const w = mount(); w.press(p); w.guess(g); w.check(); return w; };
+  let w = play('preset-3', 'same'), r = w.text('readout');
   assert.match(r, /Nhân chéo: \(−2\) · \(−5\) = 10 và 5 · 2 = 10 \(bằng nhau\)/);
   assert.match(r, /Cross products: \(−2\) · \(−5\) = 10 and 5 · 2 = 10 \(equal\)/);
   assert.match(r, /mẫu chung 5: −2\/5 và −2\/5, so hai tử −2 và −2/);
   assert.match(w.text('msg'), /bằng nhau/);
   assert.match(w.text('msg'), /fractions are equal/);
-  w.press('preset-4');
-  r = w.text('readout');
-  assert.match(r, /mẫu chung 12: 20\/12 và 21\/12, so hai tử 20 và 21/);
-  assert.match(r, /A = 5\/3 = 1 2\/3 \(hỗn số: 1 và 2\/3\)/);
-  assert.match(r, /B = 7\/4 = 1 3\/4 \(hỗn số: 1 và 3\/4\)/);
-  assert.match(r, /A = 5\/3 = 1 2\/3 \(mixed number: 1 and 2\/3\)/);
-  assert.match(w.text('msg'), /B lớn hơn/);
-  assert.match(w.text('msg'), /B is greater/);
-  assert.equal(w.text('cmp').replace(/\s+/g, ' '), '5/3 < 7/4');
-  w.press('preset-1');
+  w = play('preset-4', 'A'); r = w.text('readout');
+  assert.match(r, /mẫu chung 15: 21\/15 và 20\/15, so hai tử 21 và 20/);
+  assert.match(r, /A = 7\/5 = 1 2\/5 \(hỗn số: 1 và 2\/5\)/);
+  assert.match(r, /B = 4\/3 = 1 1\/3 \(hỗn số: 1 và 1\/3\)/);
+  assert.match(r, /A = 7\/5 = 1 2\/5 \(mixed number: 1 and 2\/5\)/);
+  assert.match(w.text('msg'), /A lớn hơn/);
+  assert.match(w.text('msg'), /A is greater/);
+  assert.equal(one(w.text('cmp')), '7/5 > 4/3');
+  w = play('preset-1', 'A');
   assert.match(w.text('msg'), /Cùng tử 2.*A lớn hơn/);
   assert.match(w.text('msg'), /Same top 2.*A is greater/);
-  w.press('preset-2');
-  assert.match(w.text('readout'), /mẫu chung 12: 8\/12 và 9\/12, so hai tử 8 và 9/);
-  assert.match(w.text('msg'), /B lớn hơn.*Quy đồng/);
-  // Simplify message for 4/6 and the text after times 2
-  w.press('preset-0');
-  w.press('times2-A');
-  assert.equal(w.text('val-A'), 'A = 4/6');
-  assert.match(w.text('msg'), /Mỗi ô bị cắt đôi/);
-  assert.match(w.text('msg'), /Each cell is cut in two/);
+  w = play('preset-2', 'B');
+  assert.match(w.text('readout'), /mẫu chung 35: 10\/35 và 14\/35, so hai tử 10 và 14/);
+  assert.match(w.text('msg'), /Cùng tử 2.*B lớn hơn/);
+});
+
+test('widget: for every pair of a wide sample the message after the check is true, with a right and with a wrong guess', () => {
+  const list = [[0, 4], [2, 5], [4, 10], [3, 4], [-3, 4], [3, -4], [-2, -3], [-1, 3], [7, 5], [2, -5]];
+  const setTo = (w, tag, f) => {
+    let g = fractionOf(w, tag);
+    for (let i = 0; g[0] !== 0 && i < 40; i++) { w.press((g[0] > 0 ? 'numDown-' : 'numUp-') + tag); g = fractionOf(w, tag); }
+    for (let i = 0; g[1] !== f[1] && i < 40; i++) { w.press((g[1] < f[1] ? 'denUp-' : 'denDown-') + tag); g = fractionOf(w, tag); }
+    for (let i = 0; g[0] !== f[0] && i < 40; i++) { w.press((g[0] < f[0] ? 'numUp-' : 'numDown-') + tag); g = fractionOf(w, tag); }
+    sameData(g, f);
+  };
+  list.forEach((A, i) => list.forEach((B, j) => {
+    if (i >= j) return;
+    const w = mount(); setTo(w, 'A', A); setTo(w, 'B', B);
+    nothingShown(w, A + ' ' + B);
+    const long = refLonger(A, B), wrong = (i + j) % 2 === 1, g = wrong ? ['A', 'B', 'same'].find((x) => x !== long) : long, c = refCmp(...A, ...B), t = `${A} ; ${B}`;
+    w.guess(g); w.check();
+    const msg = w.text('msg'), name = { A: 'A dài hơn', B: 'B dài hơn', same: 'dài bằng nhau' };
+    if (wrong) assert.ok(msg.startsWith(`Con đoán “${name[g]}”, kết quả là “${name[long]}”. ${OTHER}`), t + msg); else assert.ok(msg.startsWith(RIGHT), t);
+    const big = c > 0 ? 'A' : 'B', small = c > 0 ? 'B' : 'A';
+    if (c === 0) assert.match(msg, /hai phân số bằng nhau/, t);
+    else { assert.ok(msg.includes(big + ' lớn hơn') || msg.includes(small + ' bé hơn'), t + ': ' + msg); assert.ok(!msg.includes(small + ' lớn hơn') && !msg.includes(big + ' bé hơn'), t + ': ' + msg); }
+    if (/Phần tô của ([AB]) dài hơn/.test(msg)) assert.equal(RegExp.$1, long, t);
+    if (/([AB]) bằng 0/.test(msg)) assert.equal((RegExp.$1 === 'A' ? A : B)[0], 0, t);
+  }));
 });
 
 test('widget: every shown text uses the minus sign U+2212 for negative numbers, in both languages', () => {
   const w = mount();
-  for (const p of ['preset-3', 'preset-4']) w.press(p);
-  w.press('preset-3');
-  w.press('negate-A');
-  const everything = [w.text('val-A'), w.text('val-B'), w.text('cmp'), w.text('readout'), w.text('msg')].join(' | ');
+  w.press('preset-3'); w.guess('same'); w.check();
+  const pair = [w.text('val-A'), w.text('val-B'), w.text('cmp'), w.text('readout'), w.text('msg')].join(' | ');
+  w.act('negate-A', 'right', 'same');
+  const everything = pair + ' | ' + [w.text('val-A'), w.text('ask'), w.text('msg')].join(' | ');
   assert.match(everything, /−/);
   assert.doesNotMatch(everything, /(^|[\s(\/])-\d/, 'no hyphen used as a minus sign');
   assert.doesNotMatch(everything, /undefined|NaN/);
@@ -1116,7 +1407,7 @@ test('widget: every shown text uses the minus sign U+2212 for negative numbers, 
   const texts = findAll(w.host, () => true).filter((n) => n.tag !== 'svg').map((n) => n.attrs['aria-label'] || '').join(' ');
   assert.doesNotMatch(texts, /(^|[\s(\/])-\d/);
   const buttons = findAll(w.host, (n) => n.tag === 'button').map((b) => b.textContent);
-  assert.ok(buttons.some((t) => t.includes('× (−1) cả hai')) && buttons.some((t) => t.includes('× (−1) both')));
+  assert.equal(buttons.filter((t) => t === '× (' + MINUS + '1)').length, 2, 'one × (−1) button for each bar');
   assert.ok(buttons.some((t) => t.includes('Rút gọn')) && buttons.some((t) => t.includes('Simplify')));
   assert.ok(buttons.includes(MINUS + '2/5 ; 2/' + MINUS + '5'), 'quick pair −2/5 ; 2/−5');
   assert.equal(buttons.filter((t) => / ; /.test(t)).length, 5, 'five quick pairs');
@@ -1124,8 +1415,9 @@ test('widget: every shown text uses the minus sign U+2212 for negative numbers, 
 
 test('widget: the number line labels run from −2 to 2 with the minus sign', () => {
   const w = mount();
-  const labels = findAll(w.host, (n) => n.tag === 'text' && /^[−]?\d$/.test(n.textContent)).map((n) => n.textContent).filter((t) => t !== 'A' && t !== 'B');
-  sameData(labels, [MINUS + '2', MINUS + '1', '0', '1', '2']);
+  const axis = findAll(w.host, (n) => n.tag === 'text' && +n.attrs.y > 208);
+  sameData(axis.map((n) => n.textContent), [MINUS + '2', MINUS + '1', '0', '1', '2']);
+  axis.forEach((n, i) => assert.equal(+n.attrs.x, ZERO + U * (i - 2)));
   const text = findAll(w.host, (n) => n.tag === 'svg')[0];
   assert.ok(text.attrs['aria-label'].includes('−2') && text.attrs['aria-label'].includes('2'));
 });
@@ -1139,14 +1431,448 @@ test('widget: after any button the picture still matches the fractions (all sing
     const before = w.text('val-' + tag).replace(/^[AB] = /, '');
     const f0 = frac(before);
     const allowed = w.enabled(mv + '-' + tag);
-    w.press(mv + '-' + tag);
+    const ask = allowed && (mv === 'negate' || mv === 'reduce');
+    if (ask) { w.act(mv + '-' + tag, mv === 'reduce' ? 'short' : val(...f0) < 0 ? 'right' : 'left', 'same'); } else w.press(mv + '-' + tag);
     const after = frac(w.text('val-' + tag).replace(/^[AB] = /, ''));
     const label = `${p} ${tag} ${mv} from ${before}`;
     if (!allowed) { sameData(after, f0, label + ': disabled button does nothing'); continue; }
     assert.ok(m.fits(after[0], after[1]), label + ': still inside the lab');
     if (['times2', 'negate', 'reduce'].includes(mv)) assert.ok(eq(f0, after), label + ': same value');
+    if (ask) assert.ok(Math.abs(w.end('both') - (ZERO + U * after[0] / after[1])) < 0.01, label + ': marker of the new fraction');
+    if (ask) w.press('two-bars');
+    if (w.open()) { w.guess(refLonger(fractionOf(w, 'A'), fractionOf(w, 'B'))); w.check(); }
+    if (w.ends() === 0) continue;                                    // the two bars are written alike now
     const cells = w.cells(tag);
     assert.equal(cells.filter((c) => c.on).length, Math.abs(after[0]), label + ': shaded cells');
     assert.ok(Math.abs(w.end(tag) - (ZERO + U * after[0] / after[1])) < 0.01, label + ': marker');
   }
+});
+
+/* ============================================================ rule 91 and reading order */
+const H = (function () {
+/* ================= Rule 91 on every figure and widget state. Text width = 0.55 x size x characters; VI and shared text >= 21, EN >= 18
+ * at width 400; 2 px from all four edges; nested <g translate/scale> measured; no two labels on top of each other in VI, EN or VI+EN mode;
+ * no drawn stroke or shape edge through a label; text shared by both languages carries no vi/en class (css hides it otherwise).
+ * Lines with class "strike" cross a number out on purpose: they may run over a bare number, never over words. ===== */
+var VN = /[ăâđêôơưáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
+function attr(tag, k) { var x = tag.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return x ? x[1] : null; }
+function num(tag, k, d) { var v = parseFloat(attr(tag, k)); return Number.isNaN(v) ? d : v; }
+function segment(a, b) {
+  var n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
+  return Array.from({ length: n + 1 }, function (_, i) { return [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]; });
+}
+function pts(tag) { return attr(tag, 'points').trim().split(/\s+/).map(function (s) { return s.split(',').map(Number); }); }
+/** Points along a path (M L H V Q C A Z, capital or small letters): one list for each stroke piece. Arcs are measured as circles. */
+function pathPoints(d) {
+  assert.match(d, /^(?:[MLHVQCAZmlhvqcaz]|-?[\d.]+|[\s,])+$/, 'path command not measured: ' + d);
+  var out = [], at = [0, 0], start = [0, 0], SIZE = { M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6, A: 7 };
+  Array.from(d.matchAll(/([MLHVQCAZ])([^MLHVQCAZ]*)/gi)).forEach(function (c) {
+    var up = c[1].toUpperCase(), rel = c[1] !== up, all = (c[2].match(/-?(?:\d+\.?\d*|\.\d+)/g) || []).map(Number);
+    if (up === 'Z') { out.push(segment(at, start)); at = start; return; }
+    assert.ok(all.length && all.length % SIZE[up] === 0, 'path numbers: ' + c[0]);
+    for (var n = 0; n < all.length; n += SIZE[up]) {
+      var v = all.slice(n, n + SIZE[up]), a = at, q = [], k = up === 'M' && n ? 'L' : up;
+      if (k === 'H') v = [v[0] + (rel ? a[0] : 0), a[1]];
+      else if (k === 'V') v = [a[0], v[0] + (rel ? a[1] : 0)];
+      else if (k === 'A') { if (rel) { v[5] += a[0]; v[6] += a[1]; } }
+      else if (rel) v = v.map(function (z, i) { return z + a[i % 2]; });
+      if (k === 'M') { at = start = v; continue; }
+      if (k === 'L' || k === 'H' || k === 'V') { out.push(segment(a, v)); at = v; continue; }
+      if (k === 'A') { out.push(arcPoints(a, v)); at = [v[5], v[6]]; continue; }
+      for (var i = 0; i <= 100; i++) {
+        var u = i / 100, w = 1 - u;
+        q.push([0, 1].map(function (z) { return k === 'Q' ? w * w * a[z] + 2 * u * w * v[z] + u * u * v[2 + z] : w * w * w * a[z] + 3 * u * w * w * v[z] + 3 * u * u * w * v[2 + z] + u * u * u * v[4 + z]; }));
+      }
+      out.push(q); at = v.slice(-2);
+    }
+  });
+  return out;
+}
+function arcPoints(a, v) {
+  var r = v[0], b = [v[5], v[6]], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
+  assert.equal(v[0], v[1], 'only round arcs are measured');
+  r = Math.max(r, d / 2);
+  var h = Math.sqrt(r * r - d * d / 4) * (v[3] === v[4] ? -1 : 1), c = [(a[0] + b[0]) / 2 - h * dy / d, (a[1] + b[1]) / 2 + h * dx / d];
+  var s = Math.atan2(a[1] - c[1], a[0] - c[0]), e = Math.atan2(b[1] - c[1], b[0] - c[0]);
+  if (v[4] && e < s) e += 2 * Math.PI; if (!v[4] && e > s) e -= 2 * Math.PI;
+  return Array.from({ length: 101 }, function (_, i) { var t = s + (e - s) * i / 100; return [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]; });
+}
+function outline(kind, tag) {   // points every 2 px along the drawn stroke
+  if (kind === 'line') return segment([num(tag, 'x1', 0), num(tag, 'y1', 0)], [num(tag, 'x2', 0), num(tag, 'y2', 0)]);
+  if (kind === 'rect') {
+    var x = num(tag, 'x', 0), y = num(tag, 'y', 0), w = num(tag, 'width', 0), h = num(tag, 'height', 0);
+    var c = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+    return c.flatMap(function (a, i) { return segment(a, c[(i + 1) % 4]); });
+  }
+  if (kind === 'path') return pathPoints(attr(tag, 'd')).flat();
+  if (kind === 'circle' || kind === 'ellipse') {
+    var rx = num(tag, kind === 'circle' ? 'r' : 'rx', 0), ry = num(tag, kind === 'circle' ? 'r' : 'ry', 0);
+    return Array.from({ length: 180 }, function (_, i) { return [num(tag, 'cx', 0) + rx * Math.cos(i * Math.PI / 90), num(tag, 'cy', 0) + ry * Math.sin(i * Math.PI / 90)]; });
+  }
+  var p = pts(tag);
+  return p.flatMap(function (a, i) { return i + 1 < p.length ? segment(a, p[i + 1]) : kind === 'polygon' ? segment(a, p[0]) : [a]; });
+}
+function checkRule91Svg(svg, where) {
+  var vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  assert.ok(vb, where + ': missing viewBox');
+  var W = +vb[1], H = +vb[2];
+  assert.doesNotMatch(svg, /NaN|undefined|&amp;amp;|<tspan/, where + ': broken or unmeasured markup');
+  assert.ok(W <= 400, where + ': viewBox width ' + W);
+  /** m = [a, b, c, d, e, f] as in SVG matrix(); k = size factor */
+  function shift(top, tag) {
+    var m = top.m;
+    function mul(p, q) { return [p[0] * q[0] + p[2] * q[1], p[1] * q[0] + p[3] * q[1], p[0] * q[2] + p[2] * q[3], p[1] * q[2] + p[3] * q[3], p[0] * q[4] + p[2] * q[5] + p[4], p[1] * q[4] + p[3] * q[5] + p[5]]; }
+    Array.from((attr(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)).forEach(function (t) {
+      var v = t[2].trim().split(/[\s,]+/).map(Number);
+      assert.ok(v.every(Number.isFinite), where + ': ' + t[0]);
+      if (t[1] === 'translate') m = mul(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+      else if (t[1] === 'scale') m = mul(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+      else if (t[1] === 'rotate') { var g = v[0] * Math.PI / 180, x = v[1] || 0, y = v[2] || 0; m = mul(mul(mul(m, [1, 0, 0, 1, x, y]), [Math.cos(g), Math.sin(g), -Math.sin(g), Math.cos(g), 0, 0]), [1, 0, 0, 1, -x, -y]); }
+      else assert.fail(where + ': ' + t[0] + ' is not measured');
+    });
+    return { m: m, k: Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) };
+  }
+  function place(t, q) { return [t.m[0] * q[0] + t.m[2] * q[1] + t.m[4], t.m[1] * q[0] + t.m[3] * q[1] + t.m[5]]; }
+  var shapes = [], texts = [], stack = [{ m: [1, 0, 0, 1, 0, 0], k: 1, bi: 0 }], biId = 0, order = 0;
+  Array.from(svg.matchAll(/<g\b([^>]*)>|<\/g>|<(rect|line|circle|ellipse|polygon|polyline|path)\b([^>]*)\/>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)).forEach(function (tok) {
+    var top = stack[stack.length - 1], t;
+    order++;
+    if (tok[0] === '</g>') { stack.pop(); assert.ok(stack.length, where + ': extra </g>'); return; }
+    if (tok[1] !== undefined) {
+      t = shift(top, tok[1]);
+      t.bi = (attr(tok[1], 'class') || '').split(' ').includes('bi-svg') ? ++biId : top.bi;
+      stack.push(t); return;
+    }
+    if (tok[2]) {
+      t = shift(top, tok[3]);
+      var p = outline(tok[2], tok[3]).map(function (q) { return place(t, q); });
+      var xs = p.map(function (v) { return v[0]; }), ys = p.map(function (v) { return v[1]; }), fill = attr(tok[3], 'fill');
+      shapes.push({ order: order, strike: attr(tok[3], 'class') === 'strike', kind: tok[2], p: p, l: Math.min.apply(null, xs), r: Math.max.apply(null, xs), t: Math.min.apply(null, ys), b: Math.max.apply(null, ys),
+        solid: tok[2] === 'rect' && fill && fill !== 'none' && attr(tok[3], 'fill-opacity') === null });
+      return;
+    }
+    t = shift(top, tok[4]);
+    var txt = tok[5].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (!txt) return;
+    var cls = (attr(tok[4], 'class') || '').split(' '), size = t.k * num(tok[4], 'font-size', 0), w = txt.length * 0.55 * size;
+    assert.ok(Math.abs(t.m[1]) < 1e-9 && t.m[0] > 0 && Math.abs(t.m[0] - t.m[3]) < 1e-9, where + ': turned or mirrored label');
+    var xy = place(t, [num(tok[4], 'x', 0), num(tok[4], 'y', 0)]), x = xy[0], y = xy[1], anchor = attr(tok[4], 'text-anchor') || 'start';
+    var l = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    texts.push({ txt: txt, y: y, fs: size, l: l, r: l + w, t: y - 0.76 * size, b: y + 0.2 * size, vi: cls.includes('vi'), en: cls.includes('en'), bi: top.bi });
+  });
+  assert.equal(stack.length, 1, where + ': missing </g>');
+  for (var id = 1; id <= biId; id++) {
+    var mine = texts.filter(function (t) { return t.bi === id; }), v = mine.find(function (t) { return t.vi; }), e = mine.find(function (t) { return t.en; });
+    if (mine.length === 1 && !v && !e) continue;   // the same text in both languages: one line without a class, always visible
+    assert.ok(v && e, where + ': bi-svg group without both languages');
+    assert.notEqual(v.txt, e.txt, where + ': same text twice');
+    assert.ok(e.y - v.y >= 0.98 * v.fs, where + ': VI-EN gap "' + e.txt + '"');
+  }
+  texts.forEach(function (t) {
+    var name = where + ' "' + t.txt + '"';
+    assert.ok(t.fs >= (t.en ? 18 : 21) - 1e-6, name + ': font-size ' + t.fs);
+    if (t.vi || t.en) assert.ok(t.bi, name + ': vi/en class outside bi-svg');
+    else { var same = t.txt.replace(/(?<![a-zà-ỹ])[ck]?m(?![a-zà-ỹ])/g, '');   // cm, m, km are the same in both languages
+      assert.ok(!(VN.test(same) || /\d[,.]\d/.test(same) || /[a-z]{2}/.test(same)), name + ': no vi/en class'); }
+    if (t.en) assert.ok(!VN.test(t.txt) && !/\d,\d(?!\d\d(?!\d))/.test(t.txt), name + ': Vietnamese in EN');
+    assert.ok(t.l >= 2 && t.r <= W - 2, name + ': canvas overflow [' + t.l.toFixed(1) + ', ' + t.r.toFixed(1) + ']');
+    assert.ok(t.t >= 2 && t.b <= H - 2, name + ': vertical overflow [' + t.t.toFixed(1) + ', ' + t.b.toFixed(1) + '] of ' + H);
+    var back = Math.max.apply(null, [0].concat(shapes.filter(function (s) { return s.solid && s.l <= t.l && s.r >= t.r && s.t <= t.t && s.b >= t.b; }).map(function (s) { return s.order; })));
+    var hit = shapes.find(function (s) { return s.order > back && !(s.strike && /^\d+$/.test(t.txt)) && s.p.some(function (q) { return q[0] > t.l + 1 && q[0] < t.r - 1 && q[1] > t.t + 1 && q[1] < t.b - 1; }); });
+    assert.ok(!hit, name + ': text over a drawn ' + (hit && hit.kind));
+  });
+  var modes = { vi: function (t) { return !t.en; }, en: function (t) { return !t.vi; }, both: function () { return true; } };
+  Object.keys(modes).forEach(function (m) {
+    var on = texts.filter(modes[m]);
+    on.forEach(function (a, i) {
+      on.slice(i + 1).forEach(function (b) {
+        assert.ok(a.r <= b.l + 1 || b.r <= a.l + 1 || a.b <= b.t + 1 || b.b <= a.t + 1, where + ' (' + m + '): label overlap "' + a.txt + '" x "' + b.txt + '"');
+      });
+    });
+  });
+  return texts;
+}
+function rule91Negatives() {
+  function svg(inner, w) { return '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>'; }
+  function text(x, y, s, extra, size) { return '<text x="' + x + '" y="' + y + '" ' + (extra || 'text-anchor="middle"') + ' font-size="' + (size || 23) + '">' + s + '</text>'; }
+  function pair(enSize, enY, viSize, vi, en) {
+    return '<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="' + (viSize || 23) + '">' + (vi || 'Cạnh đáy') + '</text><text class="en" x="100" y="' + enY + '" text-anchor="middle" font-size="' + enSize + '">' + (en || 'Base side') + '</text></g>';
+  }
+  function bad(s, re) { assert.throws(function () { checkRule91Svg(s, 'neg'); }, re); }
+  checkRule91Svg(svg('<rect width="400" height="120" fill="#fff"/><g transform="translate(100 10)">' + pair(18, 65) + '</g>' + text(40, 40, 'AB')), 'pos');
+  bad(svg(text(385, 56, 'ABCD')), /canvas overflow/);
+  bad(svg(text(15, 56, 'ABCD')), /canvas overflow/);
+  bad(svg(text(200, 15, 'ABCD')), /vertical overflow/);
+  bad(svg(text(200, 117, 'ABCD')), /vertical overflow/);
+  bad(svg('<g transform="translate(180,0)"><g transform="translate(190 0)">' + text(5, 56, 'ABCD', 'text-anchor="start"') + '</g></g>'), /canvas overflow/);
+  bad(svg('<g transform="scale(0.8)">' + text(200, 56, 'AB') + '</g>'), /font-size/);
+  bad(svg(text(200, 56, 'AB', '', 20)), /font-size 20/);
+  bad(svg(pair(17, 65)), /font-size 17/);
+  bad(svg(pair(18, 65, 20)), /font-size 20/);
+  checkRule91Svg(svg(text(200, 56, '42') + '<line class="strike" x1="180" y1="60" x2="220" y2="40"/>'), 'strike');
+  bad(svg(text(200, 56, 'AB') + '<line class="strike" x1="180" y1="60" x2="220" y2="40"/>'), /over a drawn line/);
+  bad(svg(text(200, 56, 'AB') + text(210, 62, 'CD')), /\(vi\): label overlap/);
+  bad(svg(pair(18, 65) + text(100, 72, 'AB')), /\(en\): label overlap/);
+  bad(svg(pair(18, 65) + '<g class="bi-svg"><text class="vi" x="100" y="68" text-anchor="middle" font-size="23">Đường cao</text><text class="en" x="100" y="100" text-anchor="middle" font-size="18">Height</text></g>'), /\(both\): label overlap/);
+  bad(svg(text(200, 56, 'AB') + '<line x1="180" y1="20" x2="220" y2="90"/>'), /over a drawn line/);
+  bad(svg('<polygon points="200,10 100,110 300,110"/>' + text(160, 56, 'D')), /over a drawn polygon/);
+  bad(svg('<polyline points="180,20 200,50 180,90"/>' + text(200, 56, 'AB')), /over a drawn polyline/);
+  bad(svg('<path d="M180,50 H230 V90"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<path d="M 180 20 Q 200 20 210 90"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<rect x="150" y="20" width="60" height="60" fill="#fff"/>' + text(200, 56, 'ABCD')), /over a drawn rect/);
+  bad(svg('<path d="m180 50 h50 v40"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<path d="M180,50 a20,20 0 0 1 40,0" fill="none"/>' + text(200, 46, 'AB')), /over a drawn path/);
+  bad(svg('<g transform="translate(220 50) scale(-1 1) rotate(90)"><line x1="0" y1="-20" x2="0" y2="60"/></g>' + text(200, 56, 'AB')), /over a drawn line/);
+  bad(svg('<g transform="translate(200 50) scale(-1 1)">' + text(0, 0, 'AB') + '</g>'), /mirrored/);
+  bad(svg(text(200, 56, '1,2 N')), /no vi\/en class/);
+  bad(svg(pair(18, 65, 23, '1,2 N', '1,2 N')), /same text twice/);
+  bad(svg(pair(18, 65, 23, 'nặng 1,2 N', 'weighs 1,2 N')), /Vietnamese in EN/);
+  bad(svg(pair(18, 65, 23, 'DE // BC', 'DE // BC')), /same text twice/);
+  bad(svg('<text class="vi" x="200" y="56" text-anchor="middle" font-size="23">DE</text>'), /outside bi-svg/);
+  bad(svg('<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="23">3 N</text></g>'), /without both languages/);
+  bad(svg(text(200, 56, 'Kênh')), /no vi\/en class/);
+  bad(svg(text(200, 56, 'AB'), 480), /width 480/);
+}
+function allSvgs(root) {
+  var figs = [];
+  (function walk(v, trail) {
+    if (!v || typeof v !== 'object') return;
+    Object.keys(v).forEach(function (k) {
+      if (typeof v[k] === 'string' && v[k].indexOf('<svg') === 0) figs.push([trail + '.' + k, v[k]]);
+      else walk(v[k], trail + '.' + ((v[k] && v[k].id) || k));
+    });
+  })(root, 'steps');
+  return figs;
+}
+
+/* ================= The widget with the app's own KL.ui (js/components.js listens to addEventListener(k.slice(2))) on a small DOM ===== */
+function makeDoc() {
+  function El(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.ls = {}; this.className = ''; this.own = ''; this.html = ''; this.value = ''; this.parentNode = null; this.hidden = false; this.disabled = false; this.style = {}; }
+  El.prototype = {
+    get firstChild() { return this.children[0] || null; },
+    get textContent() { return this.own + this.children.map(function (c) { return c.textContent; }).join(''); },
+    set textContent(v) { this.own = String(v); this.children = []; },
+    get innerHTML() { return this.html; },
+    set innerHTML(v) { this.html = String(v); this.children = []; },
+    setAttribute: function (k, v) { this.attrs[k] = String(v); if (k === 'class') this.className = String(v); if (k === 'value') this.value = String(v); },
+    getAttribute: function (k) { return k in this.attrs ? this.attrs[k] : null; },
+    addEventListener: function (k, f) { (this.ls[k] = this.ls[k] || []).push(f); },   // case-sensitive, as in a browser
+    appendChild: function (c) {
+      if (c.tag === '#frag') { c.children.slice().forEach(this.appendChild, this); return c; }
+      this.children.push(c); c.parentNode = this; return c;
+    },
+    removeChild: function (c) { this.children = this.children.filter(function (x) { return x !== c; }); c.parentNode = null; return c; },
+    focus: function () { El.focused = this; },
+    dispatch: function (type) { var me = this; if (me.disabled) return; (this.ls[type] || []).forEach(function (f) { f({ type: type, target: me, currentTarget: me }); }); },
+    all: function (pred, out) { out = out || []; if (pred(this)) out.push(this); this.children.forEach(function (c) { c.all(pred, out); }); return out; },
+    text: function (lang) { return this.hidden || this.className === (lang === 'vi' ? 'en' : 'vi') ? '' : this.own + this.children.map(function (c) { return c.text(lang); }).join(''); }
+  };
+  return {
+    createElement: function (t) { return new El(t); },
+    createElementNS: function (_, t) { return new El(t); },
+    createTextNode: function (s) { var n = new El('#text'); n.own = String(s); return n; },
+    createDocumentFragment: function () { return new El('#frag'); },
+    getElementById: function () { return null; }, head: new El('head'), body: new El('body'), documentElement: new El('html')
+  };
+}
+/** Any node built with KL.svg.el, as markup (for the rule-91 measure of widget states). */
+function markup(n) {
+  if (n.tag === '#text') return esc(n.own);
+  var a = Object.keys(n.attrs).map(function (k) { return ' ' + k + '="' + esc(n.attrs[k]) + '"'; }).join(''), inner = esc(n.own) + n.children.map(markup).join('');
+  return '<' + n.tag + a + (inner || n.tag === 'g' || n.tag === 'text' ? '>' + inner + '</' + n.tag + '>' : '/>');
+}
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+/** The lesson as plain data of this realm. */
+function readLesson() { return JSON.parse(JSON.stringify(load({ lessons: [ID] }).KL.lessons[ID])); }
+/** Mounts the lesson's widget; edit(source) lets a negative case break the file first. */
+function mount(edit) {
+  var env = load({ lessons: [ID] }), KL = env.KL, calls = [];
+  env.ctx.document = makeDoc();
+  env.run('js/i18n.js');
+  env.run('js/svg.js');   // keeps its document from loading time
+  env.run('js/components.js');
+  var src = fs.readFileSync(path.join(env.ROOT, 'lessons', ID, 'widgets.js'), 'utf8');
+  if (edit) { var changed = edit(src); assert.notEqual(changed, src, 'the negative case edits the file'); src = changed; }
+  delete KL.widgets[KL.lessons[ID].steps.explore.widget];   // registerWidget keeps the first one
+  vm.runInContext(src, env.ctx, { filename: 'widgets.js' });
+  var root = env.ctx.document.createElement('div');
+  KL.widgets[KL.lessons[ID].steps.explore.widget](root, { done: function (t) { calls.push(t); } });
+  function byTag(t) { return root.all(function (e) { return e.tag === t; }); }
+  return {
+    root: root, calls: calls, model: KL.widgets[KL.lessons[ID].steps.explore.widget].model, KL: KL,
+    buttons: function () { return byTag('button'); },
+    slider: function () { return byTag('input')[0]; },
+    /** a button found by its data-* values, clicked like a mouse or the space key does */
+    press: function (data) {
+      var b = byTag('button').filter(function (x) { return Object.keys(data).every(function (k) { return x.getAttribute('data-' + k) === data[k]; }); });
+      assert.equal(b.length, 1, 'one button ' + JSON.stringify(data)); b[0].dispatch('click'); return b[0];
+    },
+    role: function (r) { return root.all(function (e) { return e.getAttribute && e.getAttribute('data-role') === r; })[0]; },
+    shown: function (e) { for (; e; e = e.parentNode) if (e.hidden) return false; return true; },
+    /** the picture on screen, as an svg string */
+    svg: function () { var me = this, p = root.all(function (e) { return e.getAttribute && e.getAttribute('data-role') === 'picture' && me.shown(e); })[0]; return '<svg viewBox="' + p.getAttribute('viewBox') + '">' + p.innerHTML + '</svg>'; },
+    says: function (lang) { return root.children.map(function (e) { return e.text(lang); }).filter(Boolean).join(' | '); }
+  };
+}
+/* ================= Reading order: what a pupil has already seen before each question ================= */
+function svgWords(svg, lang) {
+  return Array.from(svg.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)).filter(function (m) { return attr(m[1], 'class') !== (lang === 'vi' ? 'en' : 'vi'); }).map(function (m) { return m[2]; }).join(' · ');
+}
+function wordsIn(v, lang) {
+  var out = [];
+  (function walk(o) {
+    if (o == null) return;
+    if (typeof o === 'string') { if (o.indexOf('<svg') === 0) out.push(svgWords(o, lang)); return; }
+    if (typeof o !== 'object') return;
+    if (typeof o[lang] === 'string') { out.push(o[lang]); return; }
+    Object.keys(o).forEach(function (k) { walk(o[k]); });
+  })(v);
+  return out.join(' · ');
+}
+/** Scenes in the order of the app: hook, explore + widget states, chain links, callout, check, summary, practice, apply. */
+function scenes(lesson, states, lang) {
+  var S = lesson.steps, out = [];
+  function add(name, v, q) { out.push({ name: name, text: typeof v === 'string' ? v : wordsIn(v, lang), q: q || null }); }
+  add('hook', S.hook);
+  add('explore', [S.explore.intro, S.explore.tasks]);
+  states.forEach(function (s, i) { add('widget state ' + i, s[lang]); });
+  S.why.blocks.forEach(function (b, i) {
+    if (b.type === 'chain') b.items.forEach(function (it, j) { add('chain ' + (j + 1), it); });
+    else add(b.question ? b.question.id : 'why ' + i, b.question || b, b.question);
+  });
+  S.summary.keyPoints.forEach(function (k, i) { add('key point ' + (i + 1), k); });
+  add('summary', [S.summary.figure, S.summary.links]);
+  S.practice.questions.concat(S.apply.questions).forEach(function (q) { add(q.id, q, q); });
+  return out;
+}
+function plain(s) { return s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1').replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/(\d),(\d)/g, '$1.$2').replace(/\s+/g, ' ').toLowerCase(); }
+function numbersIn(s) {   // "1 000" is a thousand in VI, "1,000" in EN; any other comma is the Vietnamese decimal comma
+  s = s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
+  return Array.from(plain(s).matchAll(/(?<![\d.])\d+(?:\.\d+)?/g), function (m) { return Number(m[0]); });
+}
+function right(q, lang) { return q.options.find(function (o) { return o.correct; }).text[lang]; }
+function grams(s) { var w = plain(s).replace(/[.,:;?!“”"()]/g, ' ').split(/\s+/).filter(Boolean); return w.slice(2).map(function (_, i) { return w.slice(i, i + 3).join(' '); }); }
+var UNIT = { vi: '%', en: '%' };
+/** Lists every question whose result, or whose whole set of given numbers, was already seen earlier (a figure, a widget state, a chain
+ *  line, a callout, another question with its feedback and explanation), or whose right option copies a sentence already read. */
+function seenBefore(lesson, states, skipData) {   // skipData(scene, question): pairs whose shared numbers mean nothing
+  var bad = [];
+  ['vi', 'en'].forEach(function (lang) {
+    var list = scenes(lesson, states, lang);
+    list.forEach(function (sc, i) {
+      var q = sc.q; if (!q || !(q.type === 'mcq' || q.type === 'numeric')) return;
+      var fig = q.figure ? svgWords(q.figure.svg, lang) + ' ' + q.figure.alt[lang] : '', own = plain(q.prompt[lang] + ' ' + fig), given = Array.from(new Set(numbersIn(q.prompt[lang])));
+      var ans = q.type === 'numeric' ? String(q.answer) : plain(right(q, lang)), g = q.type === 'numeric' ? [] : grams(ans);
+      var re = q.type === 'numeric' ? new RegExp('(?:[=≈] ?' + ans.replace('.', '\\.') + '(?![\\d.])|(?<![\\d.])' + ans.replace('.', '\\.') + ' ?' + (q.unit || UNIT)[lang].toLowerCase() + '(?![a-zà-ỹ/]))') : null;
+      function has(t) { return re ? re.test(t) : t.includes(ans); }
+      if (has(own)) bad.push(lang + ' ' + q.id + ' prints its own answer');
+      list.slice(0, i).forEach(function (old) {
+        var t = plain(old.text), nums = numbersIn(old.text), og = grams(old.text);
+        if (has(t)) bad.push(lang + ' ' + q.id + ': "' + ans + '" already in ' + old.name);
+        else if (g.length >= 3 && g.filter(function (x) { return og.includes(x); }).length / g.length >= 0.6) bad.push(lang + ' ' + q.id + ': option copied from ' + old.name);
+        if (!(skipData && skipData(old.name, q.id)) && given.length >= 2 && given.every(function (n) { return nums.includes(n); })) bad.push(lang + ' ' + q.id + ': data ' + given.join(', ') + ' already in ' + old.name);
+      });
+    });
+  });
+  return bad;
+}
+function checkSeenBefore(lesson, states, id, skipData, allowed) {
+  assert.deepEqual(seenBefore(lesson, states, skipData).filter(function (m) { return !(allowed && allowed.test(m)); }), []);   // allowed: a named coincidence of numbers
+  /* negative cases: a result in a widget line, the right option in a chain line */
+  var Q = questions(lesson), ans = { vi: right(Q[id], 'vi'), en: right(Q[id], 'en') };
+  assert.ok(seenBefore(lesson, states.concat([ans])).some(function (m) { return m.includes(id) && /already in widget/.test(m); }), 'negative: result shown by the widget');
+  var copy = JSON.parse(JSON.stringify(lesson));
+  copy.steps.why.blocks.find(function (b) { return b.items; }).items[0].text = ans;
+  assert.ok(seenBefore(copy, states).some(function (m) { return m.includes(id) && /already in chain 1/.test(m); }), 'negative: right option printed in the chain');
+}
+
+function questions(lesson) {
+  var all = lesson.steps.why.blocks.filter(function (b) { return b.question; }).map(function (b) { return b.question; }).concat(lesson.steps.practice.questions, lesson.steps.apply.questions), by = {};
+  all.forEach(function (q) { by[q.id] = q; });
+  return by;
+}
+/** Sorted numbers of a text; "9 giờ" and "9:00", "10 giờ 17 phút" and "10:17" are the same time. */
+function clocks(s) { return numbersIn(s.replace(/(\d+):00/g, '$1').replace(/(\d+):(\d\d)/g, '$1 h $2')).sort(function (a, b) { return a - b; }); }
+function wordCount(s) { return s.split(/\s+/).filter(Boolean).length; }
+/** One correct option at its fixed place, options all different, numbers equal in VI and EN, prompts and lines short. */
+function checkQuestions(lesson, places) {
+  var Q = questions(lesson);
+  Object.keys(places).forEach(function (id) {
+    var q = Q[id];
+    assert.deepEqual(q.options.map(function (o) { return !!o.correct; }), q.options.map(function (_, i) { return i === places[id]; }), id + ' correct place');
+    ['vi', 'en'].forEach(function (l) { assert.equal(new Set(q.options.map(function (o) { return o.text[l]; })).size, q.options.length, id + ' options differ'); });
+  });
+  Object.keys(Q).forEach(function (id) {
+    var q = Q[id];
+    assert.deepEqual(clocks(q.prompt.vi), clocks(q.prompt.en), id + ' same numbers in VI and EN');
+    (q.options || []).forEach(function (o, i) { assert.deepEqual(clocks(o.text.vi), clocks(o.text.en), id + ' option ' + i); });
+    assert.ok(wordCount(q.prompt.vi) <= 45 && wordCount(q.prompt.en) <= 45, id + ' prompt ' + wordCount(q.prompt.vi) + '/' + wordCount(q.prompt.en));
+  });
+  lesson.steps.why.blocks.forEach(function (b) { (b.items || []).forEach(function (it) { assert.ok(wordCount(it.text.vi) <= 24 && wordCount(it.text.en) <= 26, 'chain line: ' + it.text.vi); }); });
+  return Q;
+}
+/** Correct option the only longest in at most half of the questions, the only shortest in at most a third, in each language. */
+function checkBalance(lesson) {
+  var Q = questions(lesson), qs = Object.keys(Q).map(function (k) { return Q[k]; }).filter(function (q) { return q.type === 'mcq'; });
+  ['vi', 'en'].forEach(function (l) {
+    var long = 0, short = 0;
+    qs.forEach(function (q) {
+      var len = right(q, l).length, rest = q.options.filter(function (o) { return !o.correct; }).map(function (o) { return o.text[l].length; });
+      if (rest.every(function (r) { return r < len; })) long++;
+      if (rest.every(function (r) { return r > len; })) short++;
+    });
+    assert.ok(long <= qs.length / 2 && short <= qs.length / 3, l + ' option lengths: longest ' + long + ', shortest ' + short + ' of ' + qs.length);
+  });
+}
+
+
+  return { attr, num, checkRule91Svg, rule91Negatives, allSvgs, markup, readLesson, mount, seenBefore, checkSeenBefore, checkQuestions, checkBalance, questions, wordCount, numbersIn, plain, svgWords, right };
+}());
+test('rule 91: version 4; every figure and the widget pictures fit, at 21 / 18 units or more, with no label over a label, frame or stroke', () => {
+  assert.equal(lesson.version, 4);
+  H.rule91Negatives();
+  const figs = H.allSvgs(H.readLesson().steps);
+  assert.equal(figs.length, SVGS.length);
+  figs.forEach(([where, svg]) => H.checkRule91Svg(svg, where));
+  // the widget: before and after the check for every quick pair, the widest numbers, and the three bars after Simplify and × (−1)
+  const states = [];
+  const shot = (w, name) => { const s = H.markup(w.role('bars-svg')); states.push(s); H.checkRule91Svg(s, 'widget ' + name); };
+  const go = (w, r) => w.role(r).dispatch('click'), pickG = (w, r, v) => w.role(r).children.find((b) => b.getAttribute('data-guess') === v).dispatch('click');
+  PRESETS.forEach(([A, B], i) => {
+    const w = H.mount(); go(w, 'preset-' + i); shot(w, 'preset ' + i + ' before');
+    pickG(w, 'guess', refLonger(A, B)); go(w, 'check'); shot(w, 'preset ' + i + ' after');
+    go(w, 'negate-B'); shot(w, 'preset ' + i + ' asking'); pickG(w, 'guess-top', 'same'); pickG(w, 'guess-both', 'same'); go(w, 'check'); shot(w, 'preset ' + i + ' × (−1)');
+  });
+  const w = H.mount();
+  for (let i = 0; i < 9; i++) { go(w, 'numUp-B'); } go(w, 'denUp-B'); go(w, 'denUp-B'); shot(w, '10/12');
+  go(w, 'reduce-B'); pickG(w, 'guess-top', 'short'); pickG(w, 'guess-both', 'same'); go(w, 'check'); shot(w, '10/12 simplified');
+  assert.equal(new Set(states).size > 15, true);
+  // negative case: the end markers drawn through the column of the fractions are caught
+  assert.throws(() => { const b = H.mount((src) => src.replace('x: tag ? 47 : 40', 'x: tag ? 47 : 40').replace("x = tag ? 47 : 40", 'x = tag ? 250 : 40')); go(b, 'preset-0'); shot(b, 'broken'); }, /over a drawn|overlap/);
+});
+
+test('reading order: no question is answered by the widget, the chain, a callout or an earlier question; wording limits; option balance', () => {
+  const L = H.readLesson(), states = [];
+  const look = (w) => states.push({ vi: w.says('vi'), en: w.says('en') });
+  const go = (w, r) => w.role(r).dispatch('click'), pickG = (w, r, v) => w.role(r).children.find((b) => b.getAttribute('data-guess') === v).dispatch('click');
+  PRESETS.forEach(([A, B], i) => { const w = H.mount(); go(w, 'preset-' + i); look(w); pickG(w, 'guess', refLonger(A, B)); go(w, 'check'); look(w); go(w, 'negate-A'); look(w); pickG(w, 'guess-top', 'same'); pickG(w, 'guess-both', 'same'); go(w, 'check'); look(w); });
+  // single digits meet everywhere in this lesson, so given data are compared as whole fractions below. Named coincidences: the groups are named in the prompt, "3 · 3 = 9" is a product
+  H.checkSeenBefore(L, states, 'p-whatif', () => true, /a-pizza prints its own answer|p-simplify: "3" already in p-equal/);
+  /* the fractions of a question (given or worked out) appear nowhere before it */
+  const NEW = { 'c-equal': ['6/8'], 'c-compare': ['−3/4', '−9/12', '−8/12'], 'c-mixed': ['11/4', '2 3/4'], 'p-equal': ['6/9', '14/21', '4/9'], 'p-error': ['12/24'], 'p-whatif': ['5/3', '6/4', '18/12', '20/12', '1 2/3', '1 2/4'],
+    'p-order': ['−5/6', '−10/12', '−6/12', '15/12', '5/4'], 'p-simplify': ['18/24', '9/12'], 'p-sign': ['6/−8', '−6/−8', '−8/6'], 'p-mixed': ['3 2/5', '17/5', '32/5'], 'a-pizza': ['3/8 chiếc', '9/24', '8/24'], 'a-time': ['20/60', '1/3 giờ', '20 phút'], 'a-share': ['9/4', '2 1/4'] };
+  const early = (lesson2, extra) => {
+    const S2 = lesson2.steps, bad = [], qs = [...S2.practice.questions, ...S2.apply.questions], order = [S2.hook, S2.explore, extra, ...S2.why.blocks.map((b) => b.question || b), S2.summary, ...qs], pic = (x) => JSON.stringify(x).replace(/ (?:d|points|viewBox)=\\"[^"]*"/g, '');
+    order.forEach((x, i) => { if (x && NEW[x.id]) { const before = pic(order.slice(0, i)); NEW[x.id].forEach((t) => { if (new RegExp('(?<![\\d/−.,])(?<!\\d )' + t + '(?![\\d/])').test(before)) bad.push(x.id + ' ' + t); }); } });
+    return bad;
+  };
+  sameData(Object.keys(NEW), Object.keys(H.questions(L)));
+  sameData(early(L, states), []);
+  assert.ok(early(L, [{ vi: 'A = 5/3', en: 'A = 5/3' }]).includes('p-whatif 5/3'), 'negative: a widget state with 5/3 is caught');
+  const Q = H.checkQuestions(L, { 'c-equal': 0, 'c-compare': 0, 'c-mixed': 0, 'p-error': 0, 'p-whatif': 0, 'p-sign': 0, 'a-pizza': 0, 'a-time': 0, 'a-share': 0 });
+  H.checkBalance(L);
+  ['c-equal', 'c-compare', 'c-mixed'].forEach((id) => assert.ok(H.wordCount(Q[id].prompt.vi) <= 35));
+  L.steps.why.blocks.forEach((b) => { if (b.type === 'callout') assert.ok(H.wordCount(b.text.vi) <= 45, b.text.vi); });
+  L.steps.summary.keyPoints.forEach((k) => assert.ok(H.wordCount(k.text.vi) <= 14, k.text.vi));
+  L.steps.explore.tasks.concat([{ text: L.steps.explore.intro }]).forEach((t) => assert.ok(H.wordCount(t.text.vi) <= 40, t.text.vi));
 });
