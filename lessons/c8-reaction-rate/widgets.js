@@ -16,6 +16,18 @@
     return cf * tf * sf * catf;
   }
 
+  /* Lưu ý: hệ số × chỉ là mô hình minh hoạ chiều tăng giảm theo SGK, không phải số đo cố định cho mọi phản ứng.
+   * The factors only put the 24 settings in order; no number of times is ever shown to the pupil. */
+  var LEVELS = (function () {
+    var seen = [];
+    [1, 2].forEach(function (c) { [1, 2, 3].forEach(function (t) { [1, 2].forEach(function (p) { [1, 3].forEach(function (k) {
+      if (seen.indexOf(c * t * p * k) < 0) seen.push(c * t * p * k);
+    }); }); }); });
+    return seen.sort(function (a, b) { return a - b; });
+  })();
+  /** Bubbles drawn in a tube: one rule for both tubes, the same contents give the same number, a faster setting gives more. */
+  function bubbles(cond) { return 3 + Math.round(LEVELS.indexOf(rate(cond)) * 1.5); }
+
   function compare(a, b) {
     var ra = rate(a);
     var rb = rate(b);
@@ -26,9 +38,9 @@
 
   function tasksDone(state) {
     var out = {};
-    if (state.testedConc) out['t-conc'] = true;
-    if (state.testedSurface) out['t-surface'] = true;
-    if (state.testedCatalyst) out['t-cat'] = true;
+    if (state && state.testedConc) out['t-conc'] = true;
+    if (state && state.testedSurface) out['t-surface'] = true;
+    if (state && state.testedCatalyst) out['t-cat'] = true;
     return out;
   }
 
@@ -44,121 +56,100 @@
       testedSurface: false,
       testedCatalyst: false
     };
+    var reported = {};
 
-    var board = svg.create(420, 260, {
+    var board = svg.create(400, 282, {
       alt: {
-        vi: 'Hai ống nghiệm so sánh tốc độ thoát bọt khí minh hoạ giữa ống chuẩn và ống thay đổi nồng độ, nhiệt độ, diện tích bề mặt và chất xúc tác',
-        en: 'Two test tubes comparing illustrative bubble rates between a baseline tube and an experimental tube with adjustable concentration, temperature, surface area, and catalyst'
+        vi: 'Hai ống nghiệm hở miệng đặt cạnh nhau: ống chuẩn không đổi, ống thử đổi theo các nút. Số bọt khí minh hoạ tốc độ phản ứng.',
+        en: 'Two open test tubes side by side: the baseline tube stays the same, the test tube follows the buttons. The bubbles illustrate the reaction rate.'
       }
     });
-    var readout = h('p.wk-readout', { 'aria-live': 'polite' });
-    var note = h('p.wk-msg', { 'aria-live': 'polite' });
+    var readout = h('p.wk-msg', { 'aria-live': 'polite' });
+    var note = h('p.wk-label', { style: 'margin-top:.5rem' }, [bi({
+      vi: 'Đây là mô hình chung, chỉ cho thấy nhanh lên hay chậm đi, không phải số đo của một phản ứng. Thí nghiệm thật với HCl, H₂O₂ do thầy cô thực hiện.',
+      en: 'This is a general model: it only shows faster or slower, not measurements of one reaction. Real HCl and H₂O₂ experiments are done by the teacher.'
+    })]);
+    var TEMP = { cold: { vi: 'Lạnh', en: 'Cold' }, warm: { vi: 'Ấm', en: 'Warm' }, hot: { vi: 'Nóng', en: 'Hot' } };
+    var LIQUID = { cold: '#bae6fd', warm: '#fef08a', hot: '#fed7aa' };
 
     function checkTasks() {
       var done = tasksDone(state);
-      Object.keys(done).forEach(function (id) { if (done[id]) ctx.done(id); });
+      Object.keys(done).forEach(function (id) {
+        if (done[id] && !reported[id]) {
+          reported[id] = true;
+          ctx.done(id);
+        }
+      });
     }
 
-    function drawTube(cx, liquidFill, bubbleCount, cond) {
-      /* Glass tube */
-      board.appendChild(el('rect', { x: cx - 34, y: 66, width: 68, height: 130, rx: 24, fill: '#f8fafc', stroke: '#475569', 'stroke-width': 2.5 }));
-      /* Liquid */
-      board.appendChild(el('rect', { x: cx - 31, y: 108, width: 62, height: 85, rx: 18, fill: liquidFill }));
-      /* Solid reactant at bottom */
+    function drawTube(cx, cond) {
+      var l = cx - 48, r = cx + 48, i;
+      board.appendChild(el('path', { d: 'M' + l + ' 100 V184 Q' + l + ' 212 ' + cx + ' 212 Q' + r + ' 212 ' + r + ' 184 V100 Z', fill: LIQUID[cond.temp] }));
+      board.appendChild(el('path', { d: 'M' + (l - 7) + ' 62 H' + l + ' V184 Q' + l + ' 212 ' + cx + ' 212 Q' + r + ' 212 ' + r + ' 184 V62 H' + (r + 7), fill: 'none', stroke: '#475569', 'stroke-width': 3 }));
+      /* the solid: one lump of 32 x 18, or 16 grains of 6 x 6 with the same total area */
       if (cond.surface === 'powder') {
-        for (var i = 0; i < 7; i++) {
-          board.appendChild(el('circle', { cx: cx - 18 + i * 6, cy: 184 - (i % 2) * 4, r: 3.5, fill: '#64748b' }));
-        }
+        for (i = 0; i < 16; i++) board.appendChild(el('rect', { class: 'solid', x: cx - 28 + (i % 8) * 7, y: 201 - Math.floor(i / 8) * 7, width: 6, height: 6, fill: '#64748b' }));
       } else {
-        board.appendChild(el('rect', { x: cx - 14, y: 170, width: 28, height: 16, rx: 4, fill: '#64748b', stroke: '#334155', 'stroke-width': 1.5 }));
+        board.appendChild(el('rect', { class: 'solid', x: cx - 16, y: 189, width: 32, height: 18, fill: '#64748b' }));
       }
-      /* Catalyst grains (unchanged amber dots) */
-      if (cond.catalyst) {
-        board.appendChild(el('circle', { cx: cx - 22, cy: 178, r: 4, fill: '#d97706', stroke: '#92400e', 'stroke-width': 1 }));
-        board.appendChild(el('circle', { cx: cx + 22, cy: 178, r: 4, fill: '#d97706', stroke: '#92400e', 'stroke-width': 1 }));
-      }
-      /* Illustrative gas bubbles */
-      var n = Math.min(bubbleCount, 12);
-      for (var b = 0; b < n; b++) {
-        var bx = cx - 18 + ((b * 13) % 36);
-        var by = 160 - Math.floor((b * 46) / Math.max(n, 1)) - (b % 2) * 6;
-        board.appendChild(el('circle', { cx: bx, cy: by, r: 3.8, fill: '#ffffff', stroke: '#0284c7', 'stroke-width': 1.4 }));
+      /* catalyst: black grains, always the same four */
+      if (cond.catalyst) [[-36, 190], [-33, 180], [36, 190], [33, 180]].forEach(function (p) {
+        board.appendChild(el('circle', { class: 'catalyst', cx: cx + p[0], cy: p[1], r: 4, fill: '#111827' }));
+      });
+      /* bubbles: always the first n places of one list, so equal tubes look equal */
+      for (i = 0; i < bubbles(cond); i++) {
+        board.appendChild(el('circle', { class: 'bubble', cx: cx - 36 + Math.round((0.1 + i * 0.7549) % 1 * 72), cy: 172 - Math.round((0.2 + i * 0.5698) % 1 * 64), r: 4, fill: '#ffffff', stroke: '#0284c7', 'stroke-width': 1.5 }));
       }
     }
 
     function draw() {
-      var rBase = rate(baseCond);
-      var rExp = rate(state);
-      var rel = compare(state, baseCond);
-      var liqColor = state.temp === 'hot' ? '#fed7aa' : (state.temp === 'warm' ? '#fef08a' : '#bae6fd');
-
+      var faster = compare(state, baseCond) === 'faster';
       KL.ui.clear(board);
-      board.appendChild(el('rect', { width: 420, height: 260, rx: 14, fill: '#f8fafc' }));
+      board.appendChild(el('rect', { width: 400, height: 282, rx: 14, fill: '#f8fafc' }));
+      board.appendChild(svg.biText(105, 26, { vi: 'Ống chuẩn', en: 'Baseline' }, { size: 23, weight: 700, fill: '#334155' }));
+      board.appendChild(svg.biText(295, 26, { vi: 'Ống thử', en: 'Test tube' }, { size: 23, weight: 700, fill: '#0369a1' }));
+      drawTube(105, baseCond);
+      drawTube(295, state);
+      board.appendChild(svg.biText(200, 244, faster ? { vi: 'Nhanh hơn ống chuẩn', en: 'Faster than the baseline' } : { vi: 'Bằng ống chuẩn', en: 'Same as the baseline' },
+        { size: 23, weight: 700, fill: faster ? '#15803d' : '#475569' }));
 
-      board.appendChild(svg.biText(115, 24, { vi: 'Ống chuẩn (×1)', en: 'Baseline (×1)' }, { size: 18, weight: 700, fill: '#334155' }));
-      board.appendChild(svg.biText(305, 24, { vi: 'Ống thử (×' + rExp + ')', en: 'Test tube (×' + rExp + ')' }, { size: 18, weight: 700, fill: '#0369a1' }));
-
-      drawTube(115, '#bae6fd', 2, baseCond);
-      drawTube(305, liqColor, Math.min(2 + Math.round(rExp * 0.5), 12), state);
-
-      var statusVi = rel === 'faster' ? ('Nhanh gấp ' + rExp + ' lần (minh hoạ)') : 'Bằng ống chuẩn (×1)';
-      var statusEn = rel === 'faster' ? (rExp + '× faster (illustrative)') : 'Same as baseline (×1)';
-      board.appendChild(svg.biText(210, 224, { vi: statusVi, en: statusEn }, { size: 18, weight: 700, fill: rel === 'faster' ? '#15803d' : '#475569' }));
+      concBtn.setAttribute('aria-pressed', state.conc === 'high' ? 'true' : 'false');
+      tempBtn.setAttribute('aria-pressed', state.temp !== 'cold' ? 'true' : 'false');
+      surfBtn.setAttribute('aria-pressed', state.surface === 'powder' ? 'true' : 'false');
+      catBtn.setAttribute('aria-pressed', state.catalyst ? 'true' : 'false');
+      KL.ui.clear(tempBtn);
+      tempBtn.appendChild(bi({ vi: 'Nhiệt độ: ' + TEMP[state.temp].vi, en: 'Temperature: ' + TEMP[state.temp].en }));
 
       KL.ui.clear(readout);
       readout.appendChild(bi({
-        vi: 'Mức tốc độ minh hoạ: ×' + rExp + ' so với ống chuẩn (×' + rBase + '). ' + (state.catalyst ? 'Hạt xúc tác (màu cam) giúp tăng tốc độ nhưng vẫn còn nguyên sau phản ứng.' : 'Chưa thêm chất xúc tác.'),
-        en: 'Illustrative rate level: ×' + rExp + ' vs baseline (×' + rBase + '). ' + (state.catalyst ? 'Catalyst grains (amber) speed up the reaction and remain unchanged afterward.' : 'No catalyst added yet.')
-      }));
-
-      KL.ui.clear(note);
-      note.appendChild(bi({
-        vi: 'Lưu ý: hệ số × chỉ là mô hình minh hoạ chiều tăng giảm theo SGK, không phải số đo cố định cho mọi phản ứng.',
-        en: 'Note: the × multiplier is an illustrative model showing direction of change, not a fixed measurement for every reaction.'
+        vi: 'Ống chuẩn: 0,2 M, lạnh, dạng viên, không có chất xúc tác. Ống thử: ' + (state.conc === 'high' ? '2 M' : '0,2 M') + ', ' + TEMP[state.temp].vi.toLowerCase() + ', ' +
+          (state.surface === 'powder' ? 'dạng bột mịn' : 'dạng viên') + '. ' + (state.catalyst ? 'Đã thêm chất xúc tác (hạt đen).' : 'Chưa thêm chất xúc tác.'),
+        en: 'Baseline tube: 0.2 M, cold, lump, no catalyst. Test tube: ' + (state.conc === 'high' ? '2 M' : '0.2 M') + ', ' + TEMP[state.temp].en.toLowerCase() + ', ' +
+          (state.surface === 'powder' ? 'fine powder' : 'lump') + '. ' + (state.catalyst ? 'Catalyst added (black grains).' : 'No catalyst added yet.')
       }));
     }
 
-    var concBtn = h('button.wk-btn', {
-      type: 'button',
-      onclick: function () {
-        state.conc = state.conc === 'low' ? 'high' : 'low';
-        if (state.conc === 'high') state.testedConc = true;
-        checkTasks();
-        draw();
-      }
-    }, [bi({ vi: 'Đổi nồng độ (0,1 M ↔ 1 M)', en: 'Toggle conc. (0.1 M ↔ 1 M)' })]);
-
-    var tempBtn = h('button.wk-btn', {
-      type: 'button',
-      onclick: function () {
-        state.temp = state.temp === 'cold' ? 'warm' : (state.temp === 'warm' ? 'hot' : 'cold');
-        checkTasks();
-        draw();
-      }
-    }, [bi({ vi: 'Đổi nhiệt độ (Lạnh → Ấm → Nóng)', en: 'Cycle temp (Cold → Warm → Hot)' })]);
-
-    var surfBtn = h('button.wk-btn', {
-      type: 'button',
-      onclick: function () {
-        state.surface = state.surface === 'chunk' ? 'powder' : 'chunk';
-        if (state.surface === 'powder') state.testedSurface = true;
-        checkTasks();
-        draw();
-      }
-    }, [bi({ vi: 'Đổi dạng hạt (Viên ↔ Bột mịn)', en: 'Toggle form (Lump ↔ Powder)' })]);
-
-    var catBtn = h('button.wk-btn', {
-      type: 'button',
-      onclick: function () {
-        state.catalyst = !state.catalyst;
-        if (state.catalyst) state.testedCatalyst = true;
-        checkTasks();
-        draw();
-      }
-    }, [bi({ vi: 'Thêm / bỏ chất xúc tác', en: 'Add / remove catalyst' })]);
+    function button(role, label, change) {
+      return h('button.wk-btn', { type: 'button', 'data-factor': role, 'aria-pressed': 'false', onclick: function () { change(); checkTasks(); draw(); } }, label ? [bi(label)] : null);
+    }
+    var concBtn = button('conc', { vi: 'Nồng độ 2 M', en: 'Concentration 2 M' }, function () {
+      state.conc = state.conc === 'low' ? 'high' : 'low';
+      if (state.conc === 'high') state.testedConc = true;
+    });
+    var tempBtn = button('temp', null, function () {
+      state.temp = state.temp === 'cold' ? 'warm' : (state.temp === 'warm' ? 'hot' : 'cold');
+    });
+    var surfBtn = button('surface', { vi: 'Dạng bột mịn', en: 'Fine powder' }, function () {
+      state.surface = state.surface === 'chunk' ? 'powder' : 'chunk';
+      if (state.surface === 'powder') state.testedSurface = true;
+    });
+    var catBtn = button('catalyst', { vi: 'Chất xúc tác', en: 'Catalyst' }, function () {
+      state.catalyst = !state.catalyst;
+      if (state.catalyst) state.testedCatalyst = true;
+    });
 
     host.appendChild(board);
-    host.appendChild(h('div.wk-controls', null, [concBtn, tempBtn, surfBtn, catBtn]));
+    host.appendChild(h('div.wk-seg', { role: 'group', 'aria-label': 'Điều kiện của ống thử / Conditions of the test tube' }, [concBtn, tempBtn, surfBtn, catBtn]));
     host.appendChild(readout);
     host.appendChild(note);
     draw();
@@ -166,6 +157,7 @@
 
   rateLab.model = {
     rate: rate,
+    bubbles: bubbles,
     compare: compare,
     tasksDone: tasksDone
   };

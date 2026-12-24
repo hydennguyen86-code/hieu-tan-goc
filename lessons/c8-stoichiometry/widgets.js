@@ -63,133 +63,114 @@
 
   function tasksDone(state) {
     var out = {};
-    if (state.seenZn) out['t-zn'] = true;
-    if (state.seenFe) out['t-fe'] = true;
-    if (state.seenYield) out['t-yield'] = true;
+    if (state && state.seenZn) out['t-zn'] = true;
+    if (state && state.seenFe) out['t-fe'] = true;
+    if (state && state.seenYield) out['t-yield'] = true;
     return out;
   }
 
-  function stoichCalc(host, ctx) {
-    var h = KL.ui.h, bi = KL.ui.bi, svg = KL.svg, el = svg.el;
-    var state = {
-      rxnId: 'zn-hcl',
-      nA: 0.1,
-      H: 100,
-      seenZn: false,
-      seenFe: false,
-      seenYield: false
-    };
+  /** Exact amounts (up to 3 decimals) as they are, others rounded to 1 decimal with "≈"; comma in VI, point in EN. */
+  function amount(x, unit) {
+    var exact = Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-6;
+    var s = exact ? String(Math.round(x * 1000) / 1000) : '≈ ' + (Math.round(x * 10) / 10);
+    return { vi: s.replace('.', ',') + ' ' + unit, en: s + ' ' + unit };
+  }
 
-    var board = svg.create(400, 238, {
+  /** Keeps a number and its unit on one line. */
+  function glue(s) { return s.replace(/([\d≈]) (?=\d|g |g\.|L |L\.|mol)/g, '$1\u00a0'); }
+
+  function stoichCalc(host, ctx) {
+    var h = KL.ui.h, bi = KL.ui.bi, svg = KL.svg, el = svg.el, plain = KL.i18n.plain;
+    var state = { rxnId: 'zn-hcl', nA: 0.3, H: 100, seenZn: false, seenFe: false, seenYield: false };
+    var reported = {};
+
+    var board = svg.create(400, 270, {
       alt: {
         vi: 'Sơ đồ 3 bước tính theo phương trình hoá học: đổi sang mol, nhân tỉ lệ hệ số và tính lượng thực tế theo hiệu suất H%',
         en: 'Three-step stoichiometry calculator: convert to moles, apply mole ratio, and compute actual yield from H%'
       }
     });
-    var readout = h('p.wk-readout', { 'aria-live': 'polite' });
-    var note = h('p.wk-msg', { 'aria-live': 'polite' });
+    var result = h('span.wk-value');
+    var note = h('div.wk-msg');
 
     function checkTasks() {
-      var done = tasksDone(state);
-      Object.keys(done).forEach(function (id) { if (done[id]) ctx.done(id); });
-    }
-
-    function draw() {
-      var r = getRxn(state.rxnId);
-      var mA = fromMol(state.nA, 'g', r.aM);
-      var nB = byRatio(state.nA, r.aCoeff, r.bCoeff);
-      var unitB = r.bIsGas ? 'L' : 'g';
-      var theoryB = fromMol(nB, unitB, r.bM);
-      var actualB = actualAmount(theoryB, state.H);
-
-      KL.ui.clear(board);
-      board.appendChild(el('rect', { width: 400, height: 238, rx: 14, fill: '#f8fafc' }));
-
-      /* Top equation bar */
-      board.appendChild(el('rect', { x: 16, y: 12, width: 368, height: 38, rx: 10, fill: '#eff6ff', stroke: '#2563eb', 'stroke-width': 2 }));
-      board.appendChild(el('text', { x: 200, y: 37, 'text-anchor': 'middle', fill: '#1d4ed8', 'font-size': 18, 'font-weight': 800 }, [r.eq]));
-
-      /* 3-step boxes */
-      board.appendChild(el('rect', { x: 16, y: 62, width: 114, height: 76, rx: 10, fill: '#fff', stroke: '#94a3b8', 'stroke-width': 2 }));
-      board.appendChild(svg.biText(73, 84, { vi: '1. n(' + r.aName + ')', en: '1. n(' + r.aName + ')' }, { size: 18, weight: 700, fill: '#334155' }));
-      board.appendChild(el('text', { x: 73, y: 126, 'text-anchor': 'middle', fill: '#0369a1', 'font-size': 18, 'font-weight': 800 }, [state.nA + ' mol']));
-
-      board.appendChild(el('rect', { x: 143, y: 62, width: 114, height: 76, rx: 10, fill: '#fff7ed', stroke: '#ea580c', 'stroke-width': 2 }));
-      board.appendChild(svg.biText(200, 84, { vi: '2. Tỉ lệ ' + r.aCoeff + ':' + r.bCoeff, en: '2. Ratio ' + r.aCoeff + ':' + r.bCoeff }, { size: 18, weight: 700, fill: '#c2410c' }));
-      board.appendChild(el('text', { x: 200, y: 126, 'text-anchor': 'middle', fill: '#c2410c', 'font-size': 18, 'font-weight': 800 }, [nB + ' mol']));
-
-      board.appendChild(el('rect', { x: 270, y: 62, width: 114, height: 76, rx: 10, fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 2 }));
-      board.appendChild(svg.biText(327, 84, { vi: '3. ' + r.bName, en: '3. ' + r.bName }, { size: 18, weight: 700, fill: '#15803d' }));
-      board.appendChild(el('text', { x: 327, y: 126, 'text-anchor': 'middle', fill: '#15803d', 'font-size': 18, 'font-weight': 800 }, [actualB + ' ' + unitB]));
-
-      /* Yield comparison bar */
-      var barW = Math.round(240 * (state.H / 100));
-      board.appendChild(el('rect', { x: 80, y: 156, width: 240, height: 18, rx: 6, fill: '#e2e8f0' }));
-      board.appendChild(el('rect', { x: 80, y: 156, width: barW, height: 18, rx: 6, fill: state.H < 100 ? '#f59e0b' : '#16a34a' }));
-      board.appendChild(svg.biText(200, 198,
-        { vi: 'Hiệu suất H = ' + state.H + '% (lí thuyết: ' + theoryB + ' ' + unitB + ')', en: 'Yield H = ' + state.H + '% (theory: ' + theoryB + ' ' + unitB + ')' },
-        { size: 18, weight: 700, fill: '#1e293b' }
-      ));
-
-      KL.ui.clear(readout);
-      readout.appendChild(bi({
-        vi: 'Từ ' + mA + ' g ' + r.aName + ' (' + state.nA + ' mol) → lí thuyết thu ' + theoryB + ' ' + unitB + ' ' + r.bName + '; với H = ' + state.H + '% thu thực tế ' + actualB + ' ' + unitB + '.',
-        en: 'From ' + mA + ' g ' + r.aName + ' (' + state.nA + ' mol) → theory ' + theoryB + ' ' + unitB + ' ' + r.bName + '; at H = ' + state.H + '% actual is ' + actualB + ' ' + unitB + '.'
-      }));
-
-      KL.ui.clear(note);
-      note.appendChild(bi({
-        vi: 'Ở điều kiện chuẩn 25 °C, 1 bar: 1 mol khí chiếm đúng 24,79 L.',
-        en: 'At standard conditions (25 °C, 1 bar): 1 mol of any gas occupies 24.79 L.'
-      }));
+      Object.keys(tasksDone(state)).forEach(function (id) {
+        if (!reported[id]) { reported[id] = true; ctx.done(id); }
+      });
     }
 
     var rxnBtns = REACTIONS.map(function (r) {
-      return h('button.wk-btn', {
-        type: 'button',
-        onclick: function () {
-          state.rxnId = r.id;
-          if (r.id === 'zn-hcl') state.seenZn = true;
-          if (r.id === 'fe2o3-h2') state.seenFe = true;
-          checkTasks();
-          draw();
-        }
-      }, [r.aName + ' → ' + r.bName]);
+      return h('button.wk-btn', { type: 'button', 'data-value': r.id, onclick: function () { state.rxnId = r.id; draw(); } }, [r.aName + ' → ' + r.bName]);
     });
 
-    var yieldSlider = h('input', {
-      type: 'range', min: '50', max: '100', step: '5', value: '100',
-      'aria-label': 'Reaction yield percent',
-      oninput: function () {
-        state.H = Number(yieldSlider.value);
-        if (state.H <= 85) state.seenYield = true;
-        if (state.rxnId === 'zn-hcl') state.seenZn = true;
-        checkTasks();
-        draw();
-      }
-    });
-
-    var molSlider = h('input', {
-      type: 'range', min: '1', max: '5', step: '1', value: '1',
-      'aria-label': 'Reactant tenths of mole',
-      oninput: function () {
-        state.nA = Number(molSlider.value) / 10;
+    /* Tasks are checked on "change" (the slider is let go, or an arrow key is pressed), never while it only passes a value.
+     * Amounts go 0.3 to 1.5 mol in steps of 0.3: with H from 50% to 100% no state shows 44.8 g or 4.958 L, the answers of a1 and p4. */
+    var molSlider = h('input.wk-range', {
+      type: 'range', min: '3', max: '15', step: '3', value: '3', 'aria-label': 'Số mol chất đầu / Moles of reactant',
+      oninput: function () { state.nA = Number(molSlider.value) / 10; draw(); },
+      onchange: function () {
         if (state.rxnId === 'zn-hcl') state.seenZn = true;
         if (state.rxnId === 'fe2o3-h2') state.seenFe = true;
         checkTasks();
-        draw();
+      }
+    });
+    var yieldSlider = h('input.wk-range', {
+      type: 'range', min: '50', max: '100', step: '5', value: '100', 'aria-label': 'Hiệu suất phản ứng (%) / Percent yield',
+      oninput: function () { state.H = Number(yieldSlider.value); draw(); },
+      onchange: function () {
+        if (Number(yieldSlider.value) <= 85) state.seenYield = true;
+        checkTasks();
       }
     });
 
+    function box(x, fill, stroke, ink, title, value) {
+      board.appendChild(el('rect', { x: x, y: 64, width: 118, height: 98, rx: 10, fill: fill, stroke: stroke, 'stroke-width': 2 }));
+      board.appendChild(svg.biText(x + 59, 92, title, { size: 23, weight: 700, fill: ink }));
+      board.appendChild(svg.biText(x + 59, 126, value, { size: 23, weight: 800, fill: ink }));
+    }
+
+    function draw() {
+      var r = getRxn(state.rxnId), unitB = r.bIsGas ? 'L' : 'g';
+      var nB = byRatio(state.nA, r.aCoeff, r.bCoeff), theory = fromMol(nB, unitB, r.bM);
+      var nText = amount(state.nA, 'mol'), mText = amount(fromMol(state.nA, 'g', r.aM), 'g');
+      var tText = amount(theory, unitB), aText = amount(theory * state.H / 100, unitB);
+
+      rxnBtns.forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.getAttribute('data-value') === state.rxnId)); });
+      molSlider.setAttribute('aria-valuetext', plain(nText));
+      yieldSlider.setAttribute('aria-valuetext', state.H + '%');
+
+      KL.ui.clear(board);
+      board.appendChild(el('rect', { width: 400, height: 270, rx: 14, fill: '#f8fafc' }));
+      board.appendChild(el('rect', { x: 10, y: 12, width: 380, height: 40, rx: 10, fill: '#eff6ff', stroke: '#2563eb', 'stroke-width': 2 }));
+      board.appendChild(svg.biText(200, 40, r.eq, { size: 21, weight: 800, fill: '#1d4ed8' }));
+      box(10, '#ffffff', '#94a3b8', '#334155', '1. ' + r.aName, nText);
+      box(141, '#fff7ed', '#ea580c', '#c2410c', '2. ' + r.aCoeff + ' : ' + r.bCoeff, amount(nB, 'mol'));
+      box(272, '#dcfce7', '#15803d', '#15803d', '3. ' + r.bName, aText);
+      /* theory = the whole grey bar, actual = the coloured part */
+      board.appendChild(el('rect', { x: 70, y: 180, width: 260, height: 20, rx: 6, fill: '#e2e8f0' }));
+      board.appendChild(el('rect', { x: 70, y: 180, width: 2.6 * state.H, height: 20, rx: 6, fill: state.H < 100 ? '#f59e0b' : '#16a34a' }));
+      board.appendChild(svg.biText(200, 230, { vi: 'H = ' + state.H + '% · lí thuyết ' + tText.vi, en: 'H = ' + state.H + '% · theory ' + tText.en }, { size: 23, weight: 700, fill: '#1e293b' }));
+
+      KL.ui.clear(result).appendChild(bi({
+        vi: glue('Từ ' + mText.vi + ' ' + r.aName + ' (' + nText.vi + '), lí thuyết thu ' + tText.vi + ' ' + r.bName + '. Với H = ' + state.H + '%, thực tế thu ' + aText.vi + '.'),
+        en: glue('From ' + mText.en + ' of ' + r.aName + ' (' + nText.en + '), theory gives ' + tText.en + ' of ' + r.bName + '. At H = ' + state.H + '%, the actual amount is ' + aText.en + '.')
+      }));
+    }
+
+    note.appendChild(bi({
+      vi: 'Chất khí ở điều kiện chuẩn (25 °C, 1 bar): 1 mol chiếm 24,79 L. Chất rắn thì tính ra gam.',
+      en: 'For a gas at standard conditions (25 °C, 1 bar), 1 mol takes up 24.79 L. Solids are given in grams.'
+    }));
     host.appendChild(board);
-    host.appendChild(h('div.wk-controls', null, rxnBtns));
+    host.appendChild(h('div.wk-seg', { role: 'group', 'data-role': 'reaction', 'aria-label': 'Chọn phản ứng / Choose a reaction' }, rxnBtns));
     host.appendChild(h('div.wk-controls', null, [
-      h('span.wk-label', null, [bi({ vi: 'Số mol: ', en: 'Moles: ' })]), molSlider,
-      h('span.wk-label', null, [bi({ vi: ' Hiệu suất H%: ', en: ' Yield H%: ' })]), yieldSlider
+      h('div.wk-group', null, [h('span.wk-label', null, [bi({ vi: 'Số mol chất đầu', en: 'Moles of reactant' })]), molSlider]),
+      h('div.wk-group', null, [h('span.wk-label', null, [bi({ vi: 'Hiệu suất phản ứng (%)', en: 'Percent yield' })]), yieldSlider])
     ]));
-    host.appendChild(readout);
+    host.appendChild(h('div.wk-readout', { 'aria-live': 'polite' }, [result]));
     host.appendChild(note);
     draw();
+    return { destroy: function () {} };
   }
 
   stoichCalc.model = {
@@ -200,6 +181,7 @@
     fromMol: fromMol,
     yieldPct: yieldPct,
     actualAmount: actualAmount,
+    amount: amount,
     tasksDone: tasksDone
   };
 
