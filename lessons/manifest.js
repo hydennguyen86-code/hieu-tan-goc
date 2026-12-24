@@ -410,7 +410,7 @@ KL.defineManifest({
       ref: { vi: 'Liên môn KHTN 8 Hô hấp, Môi trường · Toán 8 Đọc biểu đồ', en: 'Cross-subject: Science 8 Breathing, Environment · Maths 8 reading charts' },
       prerequisites: [], related: ['b8-breathing', 'b8-environment'] },
     { id: 'b8-uv-index', grade: 8, subject: 'biology', owner: 'Gemini-SGK',
-      title: { vi: 'Chỉ số UV giữa trưa: ra nắng bao lâu thì da cần che?', en: 'Midday UV index: when does skin need cover?' },
+      title: { vi: 'Chỉ số UV giữa trưa: lúc nào da và mắt cần che?', en: 'Midday UV Index: when do skin and eyes need cover?' },
       ref: { vi: 'Liên môn KHTN 8 Da · Toán 8 Đồ thị hàm số', en: 'Cross-subject: Science 8 Skin · Maths 8 function graphs' },
       prerequisites: [], related: ['b8-skin-temperature', 'm8-functions-graphs'] },
     { id: 'm5-decimals', grade: 5, subject: 'math', owner: 'Opus',
