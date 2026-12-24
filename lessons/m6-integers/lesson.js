@@ -28,7 +28,7 @@
     return '<path d="M' + r1(x1) + ',' + r1(y1) + ' L' + r1(x2) + ',' + r1(y2) + ' M' + hd(0.5) + ' L' + r1(x2) + ',' + r1(y2) + ' L' + hd(-0.5) + '" fill="none" stroke="' + (color || MUTED) + '" stroke-width="' + (w || 4) + '" stroke-linecap="round" stroke-linejoin="round"/>';
   }
   /** Number line from v0 to v1 drawn from x0 to x1 at height y, a tick at every integer (to scale).
-   *  o.labels: array of values to label (default: all); o.ray: start exactly at v0 (a ray, no left overhang). */
+   *  o.labels: array of values to label (default: all; where a unit is under 34 px the numbers would touch, so only some are written); o.ray: start exactly at v0 (a ray, no left overhang). */
   function nl(x0, x1, y, v0, v1, o) {
     o = o || {};
     var X = function (v) { return r1(x0 + (v - v0) * (x1 - x0) / (v1 - v0)); }, s = '';
@@ -147,7 +147,7 @@
 
   /* ---------- Chain 2: the number line and order ---------- */
   var picAxis = (function () {
-    var n = nl(40, 350, 136, -5, 5), s = n.s;
+    var n = nl(40, 350, 136, -5, 5, { labels: [-4, -2, 0, 2, 4] }), s = n.s;
     s += L(n.X(0), 112, 'O', MUTED, 21);
     s += arrowR(n.X(0) + 10, 80, 360, 80, GREEN, 4) + arrowR(n.X(0) - 10, 80, 40, 80, RED, 4);
     s += T(290, 34, 'chiều dương', 'positive direction', { size: 23, weight: 800, fill: GREEN });
@@ -172,7 +172,7 @@
   })();
 
   var picOpp = (function () {
-    var n = nl(40, 350, 136, -5, 5), s = n.s;
+    var n = nl(40, 350, 136, -5, 5, { labels: [-4, 0, 4] }), s = n.s;
     s += '<path d="M' + n.X(-4) + ',106 v-8 H' + n.X(0) + ' v8" fill="none" stroke="' + PURPLE + '" stroke-width="3"/><path d="M' + n.X(0) + ',106 v-8 H' + n.X(4) + ' v8" fill="none" stroke="' + PURPLE + '" stroke-width="3"/>';
     s += L(r1((n.X(-4) + n.X(0)) / 2), 90, '4', PURPLE, 21) + L(r1((n.X(4) + n.X(0)) / 2), 90, '4', PURPLE, 21);
     s += dot(n.X(-4), 136, 8, BLUE) + dot(n.X(4), 136, 8, BLUE);
@@ -190,7 +190,7 @@
     return pic(s, 186);
   })();
   var picAddNeg = (function () {
-    var n = nl(40, 350, 90, -9, 1), s = n.s;
+    var n = nl(40, 350, 90, -9, 1, { labels: [-8, -6, -4, -2, 0] }), s = n.s;
     s += mv(n, 0, -2, 50, 90, BLUE, f(-2)) + mv(n, -2, -8, 50, 90, RED, f(-6));
     s += ring(n.X(-8), 90, 10, RED);
     s += L(200, 168, '(' + f(-2) + ') + (' + f(-6) + ') = ' + f(-8), INK, 25);
@@ -215,14 +215,14 @@
     return pic(s, 230);
   })();
   var picDiff1 = (function () {
-    var n = nl(40, 350, 136, -6, 4), s = n.s;
+    var n = nl(40, 350, 136, -6, 4, { labels: [-5, -2, 0, 3] }), s = n.s;
     s += mv(n, 0, -5, 96, 136, RED, f(-5), -3.5) + mv(n, -5, -2, 46, 136, GREEN, '+3');
     s += ring(n.X(-2), 136, 10, GREEN);
     s += L(200, 212, '(' + f(-5) + ') + 3 = ' + f(-2), INK, 25);
     return pic(s, 230);
   })();
   var picDiff2 = (function () {
-    var n = nl(40, 350, 136, -6, 4), s = n.s;
+    var n = nl(40, 350, 136, -6, 4, { labels: [-5, -2, 0, 3] }), s = n.s;
     s += mv(n, 0, -5, 96, 136, RED, f(-5)) + mv(n, -5, 3, 46, 136, GREEN, '+8');
     s += ring(n.X(3), 136, 10, GREEN);
     s += L(200, 212, '(' + f(-5) + ') + 8 = 3', INK, 25);
@@ -291,7 +291,7 @@
       f(-5) + ' &lt; ' + f(-2), 'Trái: nhỏ hơn', 'Left is smaller', '#1d4ed8');
     s += row(1, PURPLE, function (y) { var b = nl(36, 140, y, -5, 5, { labels: [-4, 0, 4] }); return b.s + dot(b.X(-4), y, 6, BLUE) + dot(b.X(4), y, 6, BLUE); },
       '4 + (' + f(-4) + ') = 0', 'Hai số đối', 'Opposites', '#4c1d95');
-    s += row(2, ORANGE, function (y) { var c = nl(36, 140, y, -9, 0, { labels: [-8, -2, 0] }); return c.s + mv(c, 0, -2, y - 27, y, BLUE) + mv(c, -2, -8, y - 27, y, RED); },
+    s += row(2, ORANGE, function (y) { var c = nl(36, 140, y, -9, 0, { labels: [-8, 0] }); return c.s + mv(c, 0, -2, y - 27, y, BLUE) + mv(c, -2, -8, y - 27, y, RED); },
       '(' + f(-2) + ') + (' + f(-6) + ') = ' + f(-8), 'Cùng dấu: cộng', 'Same signs: add', '#c2410c');
     s += row(3, ORANGE, function (y) { var d = nl(36, 140, y, -6, 4, { labels: [-5, 0, 3] }); return d.s + mv(d, 0, -5, y - 23, y, RED) + mv(d, -5, 3, y - 40, y, GREEN); },
       '(' + f(-5) + ') + 8 = 3', 'Khác dấu: trừ', 'Different: subtract', '#c2410c');

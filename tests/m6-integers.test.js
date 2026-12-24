@@ -277,6 +277,8 @@ test('figures: the lesson has the expected blocks and every figure is an svg wit
 });
 
 /* ---------- number lines: ticks evenly spaced, labels in order, 0 at the right place, arrows read from pixels ---------- */
+// Lines whose unit is too short for a number under every tick: which numbers are written.
+const WRITTEN = { axis: [-4, -2, 0, 2, 4], opp: [-4, 0, 4], addNeg: [-8, -6, -4, -2, 0], diff1: [-5, -2, 0, 3], diff2: [-5, -2, 0, 3] };
 const LINES = [
   { name: 'axis', v0: -5, v1: 5 },
   { name: 'compare', v0: -6, v1: 1 },
@@ -294,7 +296,7 @@ LINES.forEach(({ name, v0, v1 }) => {
   test('figure ' + name + ': ticks at every integer ' + F(v0) + '..' + F(v1) + ', evenly spaced, labelled in order, 0 where it belongs', () => {
     const svg = FIG[name], axes = axesOf(svg);
     assert.equal(axes.length, 1, 'one axis');
-    const rd = readLine(svg, axes[0], v0, v1);
+    const rd = readLine(svg, axes[0], v0, v1, WRITTEN[name]);
     // the long 0 tick is the one and only, at the pixel the scale gives for 0
     const long = axes[0].ticks.filter((t) => Math.abs(t.y1 - axes[0].y) === 11);
     assert.equal(long.length, 1);
@@ -305,7 +307,7 @@ LINES.forEach(({ name, v0, v1 }) => {
 });
 
 test('figure axis: O under 0, green arrow runs right (positive), red arrow runs left (negative)', () => {
-  const svg = FIG.axis, rd = readLine(svg, axesOf(svg)[0], -5, 5);
+  const svg = FIG.axis, rd = readLine(svg, axesOf(svg)[0], -5, 5, WRITTEN.axis);
   const O = textsOf(svg).filter((t) => t.content === 'O');
   assert.equal(O.length, 1); near(rd.val(num(O[0].x)), 0, 0.05, 'O is under the point 0');
   const arrows = arrowsOf(svg);
@@ -350,7 +352,7 @@ test('figure zero: the red zone ends at the 0 tick and the green zone starts the
 });
 
 test('figure opp: 4 and −4 are 4 units from O on opposite sides, each bracket spans 4 units', () => {
-  const svg = FIG.opp, rd = readLine(svg, axesOf(svg)[0], -5, 5);
+  const svg = FIG.opp, rd = readLine(svg, axesOf(svg)[0], -5, 5, WRITTEN.opp);
   const dots = circlesAt(svg, rd.y).filter((c) => num(c.r) === 8).map((c) => rd.val(num(c.cx)));
   assert.equal(dots.length, 2); near(dots[0], -4, 0.02); near(dots[1], 4, 0.02);
   const br = []; svg.replace(/d="M([\d.-]+),[\d.-]+ v-8 H([\d.-]+) v8"/g, (_, a, b) => { br.push([num(a), num(b)]); return ''; });
@@ -372,7 +374,7 @@ const ARROWS = [
 ];
 ARROWS.forEach(([name, v0, v1, moves, land, over]) => {
   test('figure ' + name + ': arrows ' + moves.map((x) => F(x[0]) + '→' + F(x[1])).join(', ') + ', ring at ' + F(land), () => {
-    const svg = FIG[name], rd = readLine(svg, axesOf(svg)[0], v0, v1);
+    const svg = FIG[name], rd = readLine(svg, axesOf(svg)[0], v0, v1, WRITTEN[name]);
     checkArrows(svg, rd, moves, { over });
     // each move starts where the previous one ended
     assert.equal(moves[0][0], 0); assert.equal(moves[1][0], moves[0][1]);
@@ -397,6 +399,31 @@ test('figures: the equation written under each arrow figure is true and matches 
   assert.equal(-5 + 8, 3); assert.equal(2 - 6, -4); assert.equal(4 - -2, 6);
 });
 
+// The app's font is wide: a number of n characters takes about 0.62·n of its size. "−2" and "0" 23 px apart read as "−20".
+function crowded(svg) {
+  const out = [];
+  axesOf(svg).forEach((ax) => {
+    const row = textsOf(svg).filter((x) => num(x.y) === ax.y + 32 && num(x.x) >= ax.x1 - 1 && num(x.x) <= ax.x2 + 1 && /^−?\d+$/.test(x.content)).sort((p, q) => num(p.x) - num(q.x));
+    for (let i = 1; i < row.length; i++) {
+      const w = (x) => x.content.length * 0.62 * num(x['font-size'] || x.size);
+      const gap = num(row[i].x) - num(row[i - 1].x) - (w(row[i]) + w(row[i - 1])) / 2;
+      if (!(gap >= 7)) out.push(row[i - 1].content + ' ' + row[i].content + ' ' + gap);
+    }
+  });
+  return out;
+}
+test('number lines: neighbouring numbers never run together ("−2" beside "0" must not read "−20")', () => {
+  let n = 0;
+  Object.keys(FIG).forEach((k) => { n += axesOf(FIG[k]).length; assert.deepEqual(crowded(FIG[k]), [], k); });
+  assert.ok(n >= LINES.length + 4, 'found the lines: ' + n);
+  // negative case: the same summary with −2 written under its tick is caught
+  const ax = axesOf(FIG.map).sort((p, q) => p.y - q.y)[2];
+  const zero = textsOf(FIG.map).find((x) => x.content === '0' && num(x.y) === ax.y + 32);
+  const src = FIG.map.split('<text').find((x) => x.includes('x="' + zero.x + '"') && x.includes('y="' + zero.y + '"'));
+  const extra = '<text' + src.slice(0, src.indexOf('</text>') + 7).replace('x="' + zero.x + '"', 'x="' + ax.ticks[7].x1 + '"').replace('>0<', '>−2<');
+  assert.equal(crowded(FIG.map.replace('</svg>', extra + '</svg>')).length, 1);
+});
+
 test('figure map (summary): four number lines, each with ticks at every integer, right labels, right arrows', () => {
   const svg = FIG.map, axes = axesOf(svg);
   assert.equal(axes.length, 4);
@@ -405,7 +432,7 @@ test('figure map (summary): four number lines, each with ticks at every integer,
   axes.slice(1).forEach((ax, i) => { assert.equal(ax.y - axes[i].y, 114, 'four rows, evenly spaced'); assert.equal(ax.x1, a.x1); });
   const ra = readLine(svg, a, -6, 1, [-5, -2, 0]);
   const rb = readLine(svg, b, -5, 5, [-4, 0, 4]);
-  const rc = readLine(svg, c, -9, 0, [-8, -2, 0]);
+  const rc = readLine(svg, c, -9, 0, [-8, 0]);
   const rdd = readLine(svg, d, -6, 4, [-5, 0, 3]);
   // dots in (a): −5 and −2; in (b): −4 and 4
   assert.deepEqual(circlesAt(svg, ra.y).filter((x) => num(x.r) === 6).map((x) => Math.round(ra.val(num(x.cx)))), [-5, -2]);
