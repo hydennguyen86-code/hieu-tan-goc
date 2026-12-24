@@ -9,107 +9,103 @@
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
+  /* Small drawing helpers: a block of a time strip, a number shared by both languages, a real clock face */
+  function blk(cls, x, y, w, h, fill, stroke) {
+    return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>';
+  }
+  function num(x, y, s, fill, size) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (size || 23) + '" font-weight="800" fill="' + fill + '">' + s + '</text>';
+  }
+  function lab(x, y, vi, en, fill) { return T(x, y, vi, en, { size: 23, weight: 800, fill: fill }); }
+  /** Both hands are worked out from the hour and the minute. */
+  function clock(x, y, r, h, m) {
+    var s = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#ffffff" stroke="' + INK + '" stroke-width="4"/>';
+    function ray(cls, a, r1, r2, w, c) {
+      return '<line class="' + cls + '" x1="' + (x + Math.sin(a) * r1).toFixed(2) + '" y1="' + (y - Math.cos(a) * r1).toFixed(2) + '" x2="' + (x + Math.sin(a) * r2).toFixed(2) + '" y2="' + (y - Math.cos(a) * r2).toFixed(2) + '" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/>';
+    }
+    for (var i = 0; i < 12; i++) s += ray('clock-tick', i * Math.PI / 6, r - (i % 3 ? 9 : 14), r - 5, i % 3 ? 2 : 3.5, INK);
+    s += ray('hand-hour', (h % 12 + m / 60) * Math.PI / 6, 0, r * 0.5, 6, INK) + ray('hand-minute', m * Math.PI / 30, 0, r * 0.74, 4, BLUE);
+    return s + '<circle cx="' + x + '" cy="' + y + '" r="4" fill="' + INK + '"/>';
+  }
+
   /* ---------- Hook: 1 h 20 min x 3 = ? (does NOT reveal 4 h) ---------- */
-  // 3 equal session bars of 80 px each (1 px = 1 min)
+  // 3 equal session bars of 80 px each (1 px = 1 min), numbered 1, 2, 3
   var picHook = card(
-    T(200, 32, '3 buổi bơi giống nhau', '3 equal swim sessions', { size: 22, weight: 800, fill: INK }) +
-    '<rect class="hook-bar" x="40" y="76" width="80" height="44" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-    '<rect class="hook-bar" x="128" y="76" width="80" height="44" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-    '<rect class="hook-bar" x="216" y="76" width="80" height="44" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-    '<text x="80" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">1h20</text>' +
-    '<text x="168" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">1h20</text>' +
-    '<text x="256" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">1h20</text>' +
-    '<text x="342" y="108" text-anchor="middle" font-size="28" font-weight="800" fill="' + ORANGE + '">= ?</text>' +
-    T(200, 168, '1 giờ 20 phút × 3', '1 h 20 min × 3', { size: 24, weight: 800, fill: PURPLE }),
-    218
+    lab(200, 32, '3 buổi bơi giống nhau', '3 equal swim sessions', INK) +
+    [0, 1, 2].map(function (i) { return blk('hook-bar', 40 + 88 * i, 76, 80, 44, '#dbeafe', BLUE) + num(80 + 88 * i, 106, String(i + 1), BLUE); }).join('') +
+    num(342, 108, '= ?', ORANGE, 28) +
+    lab(200, 160, 'Mỗi buổi 1 giờ 20 phút', '1 h 20 min each', PURPLE),
+    204
   );
 
   /* ---------- Chain 1: Multiply time (1 h 35 min x 2 = 3 h 10 min; 2 min 40 s x 2 = 5 min 20 s) ---------- */
-  // Scale: 1.5 px per min -> 60 min = 90 px, 35 min = 52.5 px (bar total = 142.5 px each)
+  // 1.6 px per min: 60 min = 96 px, 35 min = 56 px
   var picMulSplit = card(
-    T(200, 32, '1 giờ 35 phút × 2', '1 h 35 min × 2', { size: 24, weight: 800, fill: INK }) +
-    '<rect class="mul-h" x="30" y="74" width="90" height="38" rx="6" fill="#bfdbfe" stroke="' + BLUE + '" stroke-width="2"/>' +
-    '<rect class="mul-m" x="120" y="74" width="52.5" height="38" rx="6" fill="#fed7aa" stroke="' + ORANGE + '" stroke-width="2"/>' +
-    '<rect class="mul-h" x="190" y="74" width="90" height="38" rx="6" fill="#bfdbfe" stroke="' + BLUE + '" stroke-width="2"/>' +
-    '<rect class="mul-m" x="280" y="74" width="52.5" height="38" rx="6" fill="#fed7aa" stroke="' + ORANGE + '" stroke-width="2"/>' +
-    '<text x="75" y="101" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">1h</text>' +
-    '<text x="146" y="101" text-anchor="middle" font-size="22" font-weight="800" fill="' + ORANGE + '">35</text>' +
-    '<text x="235" y="101" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">1h</text>' +
-    '<text x="306" y="101" text-anchor="middle" font-size="22" font-weight="800" fill="' + ORANGE + '">35</text>' +
-    T(200, 158, 'Ra 2 giờ 70 phút', 'Gives 2 h 70 min', { size: 24, weight: 800, fill: PURPLE }),
-    210
+    lab(200, 32, '1 giờ 35 phút × 2', '1 h 35 min × 2', INK) +
+    [40, 208].map(function (x) {
+      return blk('mul-h', x, 74, 96, 60, '#bfdbfe', BLUE) + lab(x + 48, 100, '1 giờ', '1 h', BLUE) + blk('mul-m', x + 96, 74, 56, 60, '#fed7aa', ORANGE) + num(x + 124, 112, '35', ORANGE);
+    }).join('') +
+    lab(200, 170, 'Ra 2 giờ 70 phút', 'Gives 2 h 70 min', PURPLE),
+    212
   );
 
-  // Carry: 70 min = 60 min (216 px) + 10 min (36 px) -> exact 6:1 ratio
+  // Carry: 70 min = 60 min (252 px) + 10 min (42 px) -> exact 6:1 ratio
   var picMulCarry = card(
-    T(200, 32, 'Gom 60 phút thành 1 giờ', 'Trade 60 min for 1 h', { size: 22, weight: 800, fill: INK }) +
-    '<rect class="carry-60" x="28" y="76" width="216" height="52" rx="6" fill="#bbf7d0" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-    '<rect class="carry-10" x="250" y="76" width="36" height="52" rx="6" fill="#fed7aa" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-    T(136, 102, '60 phút = 1 giờ', '60 min = 1 h', { size: 22, weight: 800, fill: GREEN }) +
-    T(340, 102, '+ 10p', '+ 10m', { size: 22, weight: 800, fill: ORANGE }) +
-    T(200, 168, 'Đổi thành 3 giờ 10 phút', 'Becomes 3 h 10 min', { size: 24, weight: 800, fill: BLUE }),
-    220
+    lab(200, 32, 'Gom 60 phút thành 1 giờ', 'Trade 60 min for 1 h', INK) +
+    blk('carry-60', 26, 76, 252, 62, '#bbf7d0', GREEN) + lab(152, 102, '60 phút = 1 giờ', '60 min = 1 h', GREEN) +
+    blk('carry-10', 286, 76, 42, 62, '#fed7aa', ORANGE) + lab(307, 168, '10 phút', '10 min', ORANGE) +
+    lab(140, 168, '2 giờ 70 phút', '2 h 70 min', MUTED) +
+    lab(200, 226, 'Thành 3 giờ 10 phút', 'Becomes 3 h 10 min', BLUE),
+    268
   );
 
-  // Seconds carry: 2 min 40 s x 2 = 4 min 80 s = 5 min 20 s
+  // Seconds: 1.1 px per second. Top strip 2 x (2 min + 40 s), bottom strip 5 whole minutes + 20 s: the same 352 px
   var picMulSec = card(
-    T(200, 32, 'Phút và giây: đổi theo 60', 'Min & sec: base 60', { size: 22, weight: 800, fill: INK }) +
-    '<rect x="24" y="74" width="352" height="60" rx="10" fill="#ffffff" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
-    T(200, 104, '2 phút 40 giây × 2', '2 min 40 s × 2', { size: 22, weight: 800, fill: INK }) +
-    T(200, 166, '= 4p 80s → 5 phút 20 giây', '= 4m 80s → 5 min 20 s', { size: 22, weight: 800, fill: PURPLE }),
-    222
+    lab(200, 32, '2 phút 40 giây × 2', '2 min 40 s × 2', INK) +
+    [24, 200].map(function (x) {
+      return blk('sec-min', x, 72, 132, 60, '#ede9fe', PURPLE) + lab(x + 66, 98, '2 phút', '2 min', PURPLE) + blk('sec-40', x + 132, 72, 44, 60, '#fed7aa', ORANGE) + num(x + 154, 110, '40', ORANGE);
+    }).join('') +
+    lab(200, 166, '80 giây = 1 phút 20 giây', '80 s = 1 min 20 s', ORANGE) +
+    [0, 1, 2, 3, 4].map(function (i) { return blk('sec-one', 24 + 66 * i, 206, 66, 44, i < 4 ? '#ede9fe' : '#fed7aa', i < 4 ? PURPLE : ORANGE) + num(57 + 66 * i, 236, String(i + 1), i < 4 ? PURPLE : ORANGE); }).join('') +
+    blk('sec-20', 354, 206, 22, 44, '#fed7aa', ORANGE) +
+    lab(200, 286, 'Thành 5 phút 20 giây', 'Becomes 5 min 20 s', BLUE),
+    328
   );
 
   /* ---------- Chain 2: Divide time (5 h 24 min : 4 = 1 h 21 min) ---------- */
+  // 5 equal hour blocks: one for each of the 4 parts, 1 left over
   var picDivHours = card(
-    T(200, 32, '5 giờ 24 phút : 4', '5 h 24 min ÷ 4', { size: 24, weight: 800, fill: INK }) +
-    // 4 equal hour blocks (54 px each) + 1 leftover hour block (54 px)
-    '<rect class="dh-blk" x="30" y="76" width="54" height="44" rx="5" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2"/>' +
-    '<rect class="dh-blk" x="88" y="76" width="54" height="44" rx="5" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2"/>' +
-    '<rect class="dh-blk" x="146" y="76" width="54" height="44" rx="5" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2"/>' +
-    '<rect class="dh-blk" x="204" y="76" width="54" height="44" rx="5" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2"/>' +
-    '<rect class="dh-rem" x="282" y="76" width="54" height="44" rx="5" fill="#fee2e2" stroke="' + RED + '" stroke-width="2.5"/>' +
-    '<text x="144" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">4 × 1h</text>' +
-    '<text x="309" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="' + RED + '">1h</text>' +
-    T(200, 166, '5 giờ : 4 = 1 giờ, dư 1 giờ', '5 h ÷ 4 = 1 h, 1 h left', { size: 22, weight: 800, fill: RED }),
-    216
+    lab(200, 32, '5 giờ 24 phút : 4', '5 h 24 min ÷ 4', INK) +
+    [16, 88, 160, 232].map(function (x) { return blk('dh-blk', x, 76, 68, 60, '#dbeafe', BLUE) + lab(x + 34, 102, '1 giờ', '1 h', BLUE); }).join('') +
+    blk('dh-rem', 316, 76, 68, 60, '#fee2e2', RED) + lab(350, 102, '1 giờ', '1 h', RED) +
+    lab(158, 170, '4 phần, mỗi phần 1 giờ', '4 parts, 1 h each', BLUE) + lab(350, 170, 'dư', 'left', RED),
+    212
   );
 
+  // 4 px per min: the leftover hour = 60 min = 240 px, 24 min = 96 px
   var picDivTrade = card(
-    T(200, 30, 'Đổi giờ dư sang phút', 'Trade left hour to min', { size: 22, weight: 800, fill: INK }) +
-    '<rect x="30" y="68" width="340" height="54" rx="10" fill="#fee2e2" stroke="' + RED + '" stroke-width="2.5"/>' +
-    T(200, 96, '1 giờ dư = 60 phút', '1 h left = 60 min', { size: 22, weight: 800, fill: RED }) +
-    '<rect x="30" y="132" width="340" height="54" rx="10" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-    T(200, 160, '60 + 24 = 84 phút', '60 + 24 = 84 min', { size: 22, weight: 800, fill: ORANGE }),
-    206
+    lab(200, 32, 'Đổi giờ dư ra phút', 'Trade the leftover hour', INK) +
+    blk('dt-60', 32, 76, 240, 62, '#fee2e2', RED) + lab(152, 102, '1 giờ = 60 phút', '1 h = 60 min', RED) +
+    blk('dt-24', 272, 76, 96, 62, '#ffedd5', ORANGE) + num(320, 115, '24', ORANGE) +
+    lab(200, 174, '60 + 24 = 84 phút', '60 + 24 = 84 min', PURPLE),
+    216
   );
 
   var picDivDone = card(
-    T(200, 32, 'Chia nốt phần phút', 'Divide the minutes', { size: 22, weight: 800, fill: INK }) +
-    '<rect class="dm-part" x="28" y="76" width="82" height="44" rx="6" fill="#bbf7d0" stroke="' + GREEN + '" stroke-width="2"/>' +
-    '<rect class="dm-part" x="114" y="76" width="82" height="44" rx="6" fill="#bbf7d0" stroke="' + GREEN + '" stroke-width="2"/>' +
-    '<rect class="dm-part" x="200" y="76" width="82" height="44" rx="6" fill="#bbf7d0" stroke="' + GREEN + '" stroke-width="2"/>' +
-    '<rect class="dm-part" x="286" y="76" width="82" height="44" rx="6" fill="#bbf7d0" stroke="' + GREEN + '" stroke-width="2"/>' +
-    '<text x="69" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="' + GREEN + '">21</text>' +
-    '<text x="155" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="' + GREEN + '">21</text>' +
-    '<text x="241" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="' + GREEN + '">21</text>' +
-    '<text x="327" y="106" text-anchor="middle" font-size="22" font-weight="800" fill="' + GREEN + '">21</text>' +
-    T(200, 168, '84 : 4 = 21 → 1 giờ 21 phút', '84 ÷ 4 = 21 → 1 h 21 min', { size: 22, weight: 800, fill: GREEN }),
-    216
+    lab(200, 32, 'Chia nốt phần phút', 'Divide the minutes', INK) +
+    [28, 114, 200, 286].map(function (x) { return blk('dm-part', x, 76, 82, 44, '#bbf7d0', GREEN) + num(x + 41, 106, '21', GREEN); }).join('') +
+    lab(200, 160, '84 : 4 = 21 → 1 giờ 21 phút', '84 ÷ 4 = 21 → 1 h 21 min', GREEN),
+    204
   );
 
-  /* ---------- Connect figure (m5tc-p4): 2 equal runs of 38 min 45 s ---------- */
-  // Two equal proportional bars (155 px each)
+  /* ---------- Connect figure (m5tc-p4): two equal films, start 9:00, room free 10:17 (no finishing time) ---------- */
   var picConnect = card(
-    T(200, 32, '2 lượt xem phim bằng nhau', '2 equal film screenings', { size: 22, weight: 800, fill: INK }) +
-    '<rect class="conn-bar" x="32" y="76" width="155" height="54" rx="8" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-    '<rect class="conn-bar" x="213" y="76" width="155" height="54" rx="8" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-    T(109.5, 102, '38p 45s', '38m 45s', { size: 22, weight: 800, fill: BLUE }) +
-    T(290.5, 102, '38p 45s', '38m 45s', { size: 22, weight: 800, fill: BLUE }) +
-    '<text x="200" y="108" text-anchor="middle" font-size="24" font-weight="800" fill="' + INK + '">+</text>' +
-    '<path d="M32,138 V148 H368 V138" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>' +
-    T(200, 178, 'Tổng thời gian = ?', 'Total time = ?', { size: 24, weight: 800, fill: ORANGE }),
-    224
+    blk('film', 24, 16, 352, 58, '#dbeafe', BLUE) + lab(200, 42, 'Phim 1: 38 phút 45 giây', 'Film 1: 38 min 45 s', BLUE) +
+    blk('film', 24, 82, 352, 58, '#ede9fe', PURPLE) + lab(200, 108, 'Phim 2: 38 phút 45 giây', 'Film 2: 38 min 45 s', PURPLE) +
+    clock(100, 204, 46, 9, 0) + clock(300, 204, 46, 10, 17) +
+    '<path d="M166,204 H232 M222,196 L232,204 L222,212" fill="none" stroke="' + MUTED + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    lab(100, 280, 'Bắt đầu 9:00', 'Start 9:00', BLUE) + lab(294, 280, 'Trả phòng 10:17', 'Room free 10:17', ORANGE),
+    320
   );
 
   /* ---------- Summary map: 3 stacked horizontal bands (400 x 460) ---------- */
@@ -117,36 +113,36 @@
     var s = '<svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="460" rx="16" fill="#f8fafc"/>';
     // Band 1: Multiply
     s += '<rect class="sum-band" x="14" y="14" width="372" height="128" rx="14" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.5"/>';
-    s += T(200, 44, '1. Nhân thời gian', '1. Multiply time', { size: 22, weight: 800, fill: BLUE });
-    s += T(200, 96, 'Nhân từng đơn vị → đổi 60', 'Multiply parts → trade 60', { size: 22, weight: 700, fill: INK });
+    s += T(200, 44, '1. Nhân thời gian', '1. Multiply time', { size: 23, weight: 800, fill: BLUE });
+    s += T(200, 96, 'Nhân từng đơn vị → đổi 60', 'Multiply parts → trade 60', { size: 23, weight: 700, fill: INK });
     // Band 2: Divide
     s += '<rect class="sum-band" x="14" y="156" width="372" height="128" rx="14" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2.5"/>';
-    s += T(200, 186, '2. Chia thời gian', '2. Divide time', { size: 22, weight: 800, fill: GREEN });
-    s += T(200, 238, 'Chia giờ → đổi dư × 60', 'Divide h → trade left × 60', { size: 22, weight: 700, fill: INK });
-    // Band 3: Split 2 bottom boxes (24 h = 1 day | decimal trap)
+    s += T(200, 186, '2. Chia thời gian', '2. Divide time', { size: 23, weight: 800, fill: GREEN });
+    s += T(200, 238, 'Chia giờ → đổi dư × 60', 'Divide h → trade left × 60', { size: 23, weight: 700, fill: INK });
+    // Band 3: Split 2 bottom boxes (24 h = 1 day | 3 h 60 min = 4 h)
     s += '<rect class="sum-box" x="14" y="298" width="178" height="148" rx="14" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5"/>';
-    s += T(103, 332, 'Ngày – giờ', 'Day – hour', { size: 22, weight: 800, fill: ORANGE });
-    s += T(103, 392, '24h = 1 ngày', '24h = 1 day', { size: 22, weight: 800, fill: INK });
+    s += T(103, 346, '24 giờ', '24 hours', { size: 23, weight: 800, fill: ORANGE });
+    s += T(103, 402, 'là 1 ngày', 'make 1 day', { size: 23, weight: 800, fill: INK });
 
     s += '<rect class="sum-box" x="208" y="298" width="178" height="148" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="2.5"/>';
-    s += T(297, 332, 'Tránh bẫy', 'Watch out', { size: 22, weight: 800, fill: RED });
-    s += T(297, 392, '3h60 → 4h', '3h60 → 4h', { size: 22, weight: 800, fill: INK });
+    s += T(297, 346, '3 giờ 60 phút', '3 h 60 min', { size: 23, weight: 800, fill: RED });
+    s += T(297, 402, 'là 4 giờ', 'is 4 hours', { size: 23, weight: 800, fill: INK });
     return s + '</svg>';
   })();
 
-  /* Key point badges (viewBox 400x160, size 22) */
+  /* Key point badges (viewBox 400x160, size 23) */
   var kpMul = card(T(200, 56, '60 phút = 1 giờ', '60 min = 1 h', { size: 24, weight: 800, fill: BLUE }) +
     T(200, 114, '60 giây = 1 phút', '60 s = 1 min', { size: 24, weight: 800, fill: PURPLE }), 160);
   var kpDiv = card(T(200, 56, 'Chia giờ trước', 'Divide hours first', { size: 24, weight: 800, fill: GREEN }) +
     T(200, 114, 'Dư giờ → đổi phút', 'Left hours → min', { size: 24, weight: 800, fill: ORANGE }), 160);
   var kpDay = card(T(200, 56, '1 ngày = 24 giờ', '1 day = 24 hours', { size: 24, weight: 800, fill: ORANGE }) +
-    T(200, 114, 'Không đổi theo 60', 'Never by 60', { size: 22, weight: 700, fill: MUTED }), 160);
+    T(200, 114, 'Không đổi theo 60', 'Never by 60', { size: 23, weight: 700, fill: MUTED }), 160);
   var kpEst = card(T(200, 56, 'Ước lượng trước', 'Estimate first', { size: 24, weight: 800, fill: PURPLE }) +
-    T(200, 114, 'Sát mốc → tính đúng', 'Close → exact', { size: 22, weight: 700, fill: RED }), 160);
+    T(200, 114, 'Sát mốc → tính đúng', 'Close → exact', { size: 23, weight: 700, fill: RED }), 160);
 
   KL.registerLesson({
     id: 'm5-time-calc',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q(
       'Nhân hay chia giờ, phút, ngày thế nào để không nhầm mốc 60 và 24 khi lập lịch?',
@@ -184,7 +180,7 @@
         ),
         figure: {
           svg: picHook,
-          alt: q('Ba thanh bằng nhau ghi 1 giờ 20 phút nối tiếp nhau, bên cạnh là dấu hỏi.', 'Three equal bars labelled 1 h 20 min joined in a row with a question mark.')
+          alt: q('Ba thanh bằng nhau đánh số 1, 2, 3, mỗi buổi 1 giờ 20 phút, bên cạnh là dấu hỏi.', 'Three equal bars numbered 1, 2, 3, each session 1 h 20 min, beside a question mark.')
         },
         prompt: q('Tổng thời gian tập bơi trong tuần là bao nhiêu?', 'What is the total swim time for the week?'),
         options: [
@@ -202,38 +198,38 @@
 
       explore: {
         intro: q(
-          'Dùng **Băng giờ xếp khối** dưới đây để xếp nhiều buổi nối tiếp nhau (Nhân) hoặc cắt băng giờ thành các phần đều nhau (Chia).',
-          'Use the **Time Strip** below to place sessions end to end (Multiply) or cut a strip into equal parts (Divide).'
+          'Dùng **Băng giờ xếp khối** để xếp nhiều buổi nối nhau (Nhân) hoặc cắt băng thành các phần đều nhau (Chia). Con đoán trước rồi băng giờ mới hiện kết quả.',
+          'Use the **Time Strip** to join sessions end to end (Multiply) or cut a strip into equal parts (Divide). Predict first, then the strip shows the result.'
         ),
         widget: 'm5-time-calc/time-strip',
         tasks: [
-          { id: 't-mul-carry', auto: true, text: q('Ở chế độ Nhân, chỉnh số buổi hoặc độ dài buổi để số phút vượt 60 và gom thành giờ mới.', 'In Multiply mode, adjust sessions or length so minutes reach 60 and bundle into an hour.') },
-          { id: 't-div-rem', auto: true, text: q('Chuyển sang chế độ Chia rồi đổi số phần để xuất hiện giờ dư phải đổi ra phút.', 'Switch to Divide mode and change the divisor to see leftover hours converted to minutes.') }
+          { id: 't-mul-carry', auto: true, text: q('Ở chế độ **Nhân**, chỉnh để số phút đạt từ 60 trở lên, rồi đoán gom được mấy giờ.', 'In **Multiply** mode, make the minutes reach 60 or more, then predict how many hours they make.') },
+          { id: 't-div-rem', auto: true, text: q('Sang chế độ **Chia**, chỉnh để có giờ dư, rồi đoán mỗi phần có mấy phút lẻ.', 'In **Divide** mode, make some hours left over, then predict the extra minutes in each part.') }
         ]
       },
 
       why: {
         blocks: [
-          { type: 'text', text: q('Thời gian không theo hệ 100. Phút, giây đổi theo 60; giờ sang ngày đổi theo 24.', 'Time does not use base 100. Minutes and seconds trade by 60; hours to days by 24.') },
+          { type: 'text', text: q('Thời gian không đổi theo 100. Phút, giây đổi theo 60; giờ sang ngày đổi theo 24.', 'Time does not trade by 100. Minutes and seconds trade by 60; hours to days by 24.') },
 
           { type: 'chain', title: q('Nhân thời gian rồi gom theo mốc 60', 'Multiply time and regroup by 60'), items: [
             { svg: picMulSplit, alt: q('Hai thanh 1 giờ 35 phút gộp thành 2 giờ 70 phút.', 'Two bars of 1 h 35 min combine into 2 h 70 min.'),
               text: q('1 giờ 35 phút × 2 cho ra 2 giờ 70 phút.', '1 h 35 min × 2 gives 2 h 70 min.') },
             { svg: picMulCarry, alt: q('Tách 70 phút thành 60 phút bằng 1 giờ và 10 phút lẻ, được 3 giờ 10 phút.', 'Split 70 min into 60 min (1 h) and 10 min left, giving 3 h 10 min.'),
               text: q('Đổi 60 phút thành 1 giờ: được 3 giờ 10 phút.', 'Trade 60 min for 1 h to get 3 h 10 min.') },
-            { svg: picMulSec, alt: q('2 phút 40 giây nhân 2 bằng 4 phút 80 giây, đổi thành 5 phút 20 giây.', '2 min 40 s times 2 is 4 min 80 s, traded to 5 min 20 s.'),
+            { svg: picMulSec, alt: q('Hai đoạn 2 phút 40 giây dài bằng 5 đoạn 1 phút và thêm 20 giây.', 'Two strips of 2 min 40 s are as long as 5 one-minute blocks plus 20 s.'),
               text: q('Phút và giây cũng vậy: 80 giây thành 1 phút 20 giây.', 'Minutes and seconds work the same: 80 s becomes 1 min 20 s.') }
           ] },
 
           { type: 'check', question: { id: 'm5tc-c1', type: 'mcq',
-            prompt: q('Giả sử lớp tập hát 3 buổi, mỗi buổi 1 giờ 45 phút. Bảng nào ghi đúng tổng thời gian?', 'Suppose a choir practises 3 sessions of 1 h 45 min each. Which board shows the right total?'),
+            prompt: q('Ba buổi hát, mỗi buổi 1 giờ 45 phút. An nhân được 3 giờ 135 phút. Đổi thế nào cho gọn nhất?', 'Three choir sessions last 1 h 45 min each. An gets 3 h 135 min. Which trade finishes the job?'),
             options: [
-              { text: q('5 giờ 15 phút', '5 hours 15 minutes'), correct: true, feedback: q('Đúng rồi. 1 giờ × 3 = 3 giờ, 45 phút × 3 = 135 phút = 2 giờ 15 phút, tổng là 5 giờ 15 phút.', 'Yes! 1 h × 3 = 3 h, 45 min × 3 = 135 min = 2 h 15 min, totalling 5 h 15 min.') },
-              { text: q('4 giờ 35 phút', '4 hours 35 minutes'), feedback: q('Con đổi 135 phút theo hệ 100 rồi. 1 giờ là 60 phút, nên 135 phút bằng 2 giờ 15 phút.', 'You traded 135 min by 100. One hour is 60 min, so 135 min is 2 h 15 min.') },
-              { text: q('3 giờ 45 phút', '3 hours 45 minutes'), feedback: q('Con mới nhân 1 giờ × 3 mà quên nhân 45 phút với 3 buổi.', 'You multiplied 1 h × 3 but forgot to multiply 45 min by 3.') },
-              { text: q('5 giờ 35 phút', '5 hours 35 minutes'), feedback: q('2 giờ bằng 120 phút, lấy 135 − 120 còn 15 phút chứ không phải 35 phút.', '2 hours is 120 min, so 135 − 120 leaves 15 min, not 35 min.') }
+              { text: q('Đổi 120 phút thành 2 giờ, còn 15 phút', 'Trade 120 min for 2 h, leaving 15 min'), correct: true, feedback: q('Đúng rồi. 135 phút có 2 lần 60 phút, nên tổng là 5 giờ 15 phút.', 'Right. 135 min holds two lots of 60 min, so the total is 5 h 15 min.') },
+              { text: q('Đổi 100 phút thành 1 giờ, còn 35 phút', 'Trade 100 min for 1 h, leaving 35 min'), feedback: q('Một giờ không phải 100 phút. Con nhớ lại một giờ có bao nhiêu phút.', 'One hour is not 100 min. Recall how many minutes make an hour.') },
+              { text: q('Đổi 60 phút thành 1 giờ, còn 75 phút', 'Trade 60 min for 1 h, leaving 75 min'), feedback: q('Đổi vậy không sai nhưng chưa gọn nhất: 75 phút vẫn nhiều hơn 60 phút.', 'That trade is allowed but not finished: 75 min is still more than 60 min.') },
+              { text: q('Để nguyên 135 phút, vì nhân đã xong rồi', 'Leave 135 min, as multiplying is done'), feedback: q('Nhân đúng rồi, nhưng số phút phải nhỏ hơn 60 thì số đo mới gọn.', 'The multiplying is right, but the minutes should end up below 60.') }
             ],
-            explain: q('Nhân từng đơn vị được 3 giờ 135 phút; vì 135 = 60 × 2 + 15 nên đổi thành 5 giờ 15 phút.', 'Multiplying gives 3 h 135 min; since 135 = 60 × 2 + 15, this becomes 5 h 15 min.') } },
+            explain: q('135 phút = 120 phút + 15 phút = 2 giờ 15 phút. Tổng: 3 giờ + 2 giờ 15 phút = 5 giờ 15 phút.', '135 min = 120 min + 15 min = 2 h 15 min. Total: 3 h + 2 h 15 min = 5 h 15 min.') } },
 
           { type: 'chain', title: q('Chia thời gian khi có giờ dư', 'Divide time when hours remain'), items: [
             { svg: picDivHours, alt: q('5 giờ chia 4 được 4 khối 1 giờ và dư 1 khối giờ màu đỏ.', '5 h divided by 4 gives four 1 h blocks and 1 red leftover hour.'),
@@ -245,16 +241,16 @@
           ] },
 
           { type: 'check', question: { id: 'm5tc-c2', type: 'mcq',
-            prompt: q('Giả sử nhóm có 5 giờ 30 phút chia đều cho 3 tiết thực hành. Mỗi tiết dài bao lâu?', 'Suppose a group splits 5 h 30 min equally into 3 lab sessions. How long is each session?'),
+            prompt: q('Lan chia 5 giờ 30 phút cho 3 tiết, ra mỗi tiết 1 giờ 10 phút. Nhân thử lại, con thấy gì?', 'Lan splits 5 h 30 min into 3 sessions and gets 1 h 10 min each. Multiply back: what do you see?'),
             options: [
-              { text: q('1 giờ 10 phút', '1 hour 10 minutes'), feedback: q('Con bỏ quên 2 giờ dư rồi. Đổi 2 giờ = 120 phút, cộng 30 phút được 150 phút rồi mới chia 3.', 'You skipped the 2 leftover hours. Trade 2 h = 120 min, add 30 min to get 150 min, then divide by 3.') },
-              { text: q('1 giờ 50 phút', '1 hour 50 minutes'), correct: true, feedback: q('Chuẩn rồi. 5 : 3 được 1 giờ dư 2 giờ; đổi thành 120 + 30 = 150 phút; 150 : 3 = 50 phút.', 'Spot on! 5 ÷ 3 = 1 h rem 2 h; trade to 120 + 30 = 150 min; 150 ÷ 3 = 50 min.') },
-              { text: q('1 giờ 40 phút', '1 hour 40 minutes'), feedback: q('120 : 3 = 40 phút mới là phần từ 2 giờ dư; con quên cộng thêm 30 phút sẵn có.', '120 ÷ 3 = 40 min is only from the 2 leftover hours; add the 30 min first.') },
-              { text: q('2 giờ 10 phút', '2 hours 10 minutes'), feedback: q('Thử lại: 2 giờ 10 phút × 3 = 6 giờ 30 phút, lớn hơn 5 giờ 30 phút.', 'Check: 2 h 10 min × 3 = 6 h 30 min, which is more than 5 h 30 min.') }
+              { text: q('Ra 3 giờ 10 phút, Lan quên chia số phút', 'It gives 3 h 10 min; Lan forgot the minutes'), feedback: q('Con mới nhân số giờ. Số phút cũng phải nhân với 3.', 'You multiplied only the hours. The minutes must be multiplied by 3 too.') },
+              { text: q('Ra 3 giờ 30 phút, Lan bỏ quên giờ dư', 'It gives 3 h 30 min; Lan lost leftover hours'), correct: true, feedback: q('Đúng rồi. Thiếu 2 giờ so với 5 giờ 30 phút: đó là 2 giờ dư chưa được chia.', 'Right. It is 2 h short of 5 h 30 min: those are the leftover hours Lan never shared.') },
+              { text: q('Ra 5 giờ 30 phút, vậy là Lan chia đúng rồi', 'It gives 5 h 30 min, so Lan divided correctly'), feedback: q('Con nhân thử 1 giờ 10 phút với 3 xem có ra 5 giờ 30 phút không.', 'Try multiplying 1 h 10 min by 3 and see whether it makes 5 h 30 min.') },
+              { text: q('Ra 4 giờ 30 phút, Lan chia thiếu một giờ', 'It gives 4 h 30 min; Lan is short by one hour'), feedback: q('10 phút × 3 chưa đủ 60 phút, nên không nhớ thêm giờ nào.', '10 min × 3 does not reach 60 min, so no extra hour is carried.') }
             ],
-            explain: q('5 giờ : 3 = 1 giờ dư 2 giờ (= 120 phút); gộp 150 phút : 3 = 50 phút → 1 giờ 50 phút.', '5 h ÷ 3 = 1 h rem 2 h (120 min); 150 min ÷ 3 = 50 min → 1 h 50 min.') } },
+            explain: q('5 giờ : 3 được 1 giờ, dư 2 giờ = 120 phút. (120 + 30) : 3 = 50 phút. Mỗi tiết 1 giờ 50 phút.', '5 h ÷ 3 gives 1 h, 2 h left = 120 min. (120 + 30) ÷ 3 = 50 min. Each session lasts 1 h 50 min.') } },
 
-          { type: 'callout', kind: 'tip', text: q('Với **ngày và giờ**, nhớ mốc **24 giờ = 1 ngày**, không phải 60. Ví dụ 16 giờ × 2 = 32 giờ = 1 ngày 8 giờ.', 'For **days and hours**, trade by **24 h = 1 day**, never 60. For example, 16 h × 2 = 32 h = 1 day 8 h.') },
+          { type: 'callout', kind: 'tip', text: q('Với **ngày và giờ**, nhớ mốc **24 giờ = 1 ngày**, không phải 60. Ví dụ 20 giờ × 2 = 40 giờ = 1 ngày 16 giờ.', 'For **days and hours**, trade by **24 h = 1 day**, never 60. For example, 20 h × 2 = 40 h = 1 day 16 h.') },
 
         ]
       },
@@ -280,49 +276,49 @@
       practice: {
         questions: [
           { id: 'm5tc-p1', type: 'mcq', kind: 'find-error',
-            prompt: q('Giả sử có 4 tiết đọc sách, mỗi tiết 2 giờ 15 phút. Minh đổi thành 2,15 giờ rồi nhân 4 được 8,6 giờ. Minh sai ở bước nào?', 'Suppose there are 4 reading sessions of 2 h 15 min each. Minh converts to 2.15 h and multiplies by 4 to get 8.6 h. Where is Minh wrong?'),
+            prompt: q('Giả sử có 4 tiết đọc sách, mỗi tiết 2 giờ 15 phút. Minh đổi thành 2,15 giờ rồi nhân 4 ra 8,6 giờ. Minh sai ở đâu?', 'Suppose 4 reading sessions take 2 h 15 min each. Minh writes 2.15 h × 4 = 8.6 h. Where is Minh wrong?'),
             options: [
               { text: q('Đổi 2 giờ 15 phút thành 2,15 giờ là sai, vì 1 giờ có 60 phút', 'Writing 2 h 15 min as 2.15 h is wrong since 1 h has 60 min'), correct: true, feedback: q('Chính xác. 15 phút là 1/4 giờ (0,25 giờ), nên 2 giờ 15 phút = 2,25 giờ. Nhân 4 đúng bằng 9 giờ.', 'Exactly! 15 min is a quarter hour (0.25 h), so 2 h 15 min = 2.25 h, and × 4 gives 9 hours.') },
-              { text: q('Nhân nhầm 2,15 với 4 thành 8,6; đúng ra tích đó bằng 8,4 giờ', 'Multiplied 2.15 × 4 wrongly as 8.6; the product should be 8.4'), feedback: q('Phép nhân 2,15 × 4 = 8,6 không sai; chỗ sai nằm ở bước viết 15 phút thành 0,15 giờ.', '2.15 × 4 = 8.6 is right arithmetic; the mistake was turning 15 min into 0.15 h.') },
-              { text: q('Không được nhân số đo thời gian với 4 mà phải cộng bốn lần', 'You cannot multiply time by 4 and must add four times instead'), feedback: q('Nhân từng đơn vị với 4 rất nhanh và đúng: 8 giờ 60 phút = 9 giờ.', 'Multiplying each unit by 4 works cleanly: 8 h 60 min = 9 h.') },
-              { text: q('Đổi đúng 2,15 giờ, chỉ sai vì quên cộng thêm 15 phút vào cuối', '2.15 h is right; the mistake was forgetting to add 15 min at the end'), feedback: q('Sai ngay từ bước đổi: số đo hai đơn vị giờ–phút không đổi theo hệ 100.', 'The conversion itself was wrong because hours and minutes do not use base 100.') }
+              { text: q('Nhân nhầm 2,15 với 4 thành 8,6; đúng ra tích đó bằng 8,4 giờ', 'Multiplied 2.15 × 4 wrongly as 8.6; the product should be 8.4'), feedback: q('Con nhân lại 2,15 × 4 xem. Phép nhân ấy không sai, con tìm ở bước trước đó.', 'Work out 2.15 × 4 again. That product is fine, so look at the step before it.') },
+              { text: q('Không được nhân số đo thời gian với 4 mà phải cộng bốn lần', 'You cannot multiply time by 4 and must add four times instead'), feedback: q('Nhân với 4 cũng chính là cộng bốn lần. Số đo thời gian vẫn nhân được.', 'Multiplying by 4 is the same as adding four times. Times can be multiplied.') },
+              { text: q('Đổi đúng 2,15 giờ, chỉ sai vì quên cộng thêm 15 phút vào cuối', '2.15 h is right; the mistake was forgetting to add 15 min at the end'), feedback: q('Trước khi cộng thêm, con xem lại bước đổi: phần “,15” có đúng là 15 phút không?', 'Before adding more, check the first step: is the “.15” really 15 min?') }
             ],
             explain: q('2 giờ 15 phút không bằng 2,15 giờ. Nhân trực tiếp từng đơn vị: 2 giờ 15 phút × 4 = 8 giờ 60 phút = 9 giờ.', '2 h 15 min is not 2.15 h. Multiply each unit: 2 h 15 min × 4 = 8 h 60 min = 9 h.') },
 
           { id: 'm5tc-p2', type: 'mcq', kind: 'what-if',
-            prompt: q('Giả sử máy bơm tưới vườn chạy 18 giờ mỗi tuần. Nếu cho chạy đều 3 tuần như vậy để hẹn mốc bảo dưỡng, tổng thời gian máy chạy đổi ra ngày và giờ là bao nhiêu?', 'Suppose a garden pump runs 18 hours per week. Over 3 weeks to set a maintenance check, what is the total run time in days and hours?'),
+            prompt: q('Giả sử máy bơm chạy 18 giờ mỗi tuần. Tổng thời gian chạy đủ 2 ngày đêm thì phải kiểm tra máy. Sau 3 tuần đã tới lúc chưa?', 'Suppose a pump runs 18 h a week. It needs a check once its running time reaches 2 full days. Is it due after 3 weeks?'),
             options: [
-              { text: q('4 ngày 6 giờ', '4 days 6 hours'), feedback: q('Con đổi 1 ngày = 12 giờ rồi (54 : 12 = 4 dư 6). Một ngày đêm có đủ 24 giờ.', 'You used 12 hours per day (54 ÷ 12 = 4 rem 6). A full day has 24 hours.') },
-              { text: q('2 ngày 6 giờ', '2 days 6 hours'), correct: true, feedback: q('Chuẩn rồi. 18 × 3 = 54 giờ; vì 54 = 24 × 2 + 6 nên tổng là 2 ngày 6 giờ.', 'Right! 18 × 3 = 54 hours; since 54 = 24 × 2 + 6, that is 2 days 6 hours.') },
-              { text: q('Chưa đủ 1 ngày', 'Under 1 day'), feedback: q('Con đang lấy mốc 60 của phút. Chỉ cần đủ 24 giờ là đã thành 1 ngày rồi.', 'You used the 60-minute rule. Just 24 hours already make 1 day.') },
-              { text: q('1 ngày 30 giờ', '1 day 30 hours'), feedback: q('30 giờ vẫn lớn hơn 24 giờ, nên con cần đổi tiếp 24 giờ nữa thành 2 ngày 6 giờ.', '30 hours is still over 24 hours, so trade another 24 hours to get 2 days 6 hours.') }
+              { text: q('Chưa, 54 giờ chưa đủ 60 giờ của một ngày', 'No, 54 h is short of the 60 h in one day'), feedback: q('Con lấy mốc 60 của phút. Một ngày đêm có bao nhiêu giờ?', 'You used the 60 from minutes. How many hours are in a full day?') },
+              { text: q('Rồi, máy đã chạy 2 ngày và 6 giờ', 'Yes, it has run for 2 days and 6 h'), correct: true, feedback: q('Đúng rồi. 18 × 3 = 54 giờ, nhiều hơn 48 giờ của 2 ngày đêm.', 'Right. 18 × 3 = 54 h, more than the 48 h in 2 full days.') },
+              { text: q('Chưa, máy mới chạy 1 ngày 30 giờ', 'No, it has only run for 1 day 30 h'), feedback: q('30 giờ vẫn còn đủ để đổi thêm một ngày nữa.', '30 h is still enough to trade for one more day.') },
+              { text: q('Rồi, máy đã chạy 4 ngày và 6 giờ', 'Yes, it has run for 4 days and 6 h'), feedback: q('Con đổi 12 giờ thành 1 ngày. “Ngày đêm” gồm cả ban ngày và ban đêm.', 'You traded 12 h for 1 day. A full day includes both daytime and night.') }
             ],
-            explain: q('18 giờ × 3 = 54 giờ; chia cho 24 được 2 ngày, dư 6 giờ.', '18 h × 3 = 54 h; dividing by 24 gives 2 days with 6 hours left.') },
+            explain: q('18 × 3 = 54 giờ. 54 = 24 × 2 + 6, tức 2 ngày 6 giờ, nên đã tới lúc kiểm tra.', '18 × 3 = 54 h. 54 = 24 × 2 + 6, which is 2 days 6 h, so the check is due.') },
 
           { id: 'm5tc-p3', type: 'numeric', kind: 'compute',
-            prompt: q('Giả sử nhóm 4 bạn có 11 phút 16 giây chia đều để thuyết trình. Mỗi bạn được nói 2 phút và tối đa bao nhiêu giây?', 'Suppose a group of 4 shares 11 min 16 s equally to present. Each pupil gets 2 minutes and how many seconds at most?'),
+            prompt: q('Bốn bạn chia đều 11 phút 16 giây để thuyết trình. Mỗi bạn được 2 phút và bao nhiêu giây?', 'Four pupils share 11 min 16 s equally for a talk. Each gets 2 minutes and how many seconds?'),
             answer: 49, tolerance: 0, unit: q('giây', 'seconds'),
             commonErrors: [
-              { value: 4, feedback: q('Con quên đổi 3 phút dư ra giây nên chỉ lấy 16 : 4 = 4. Đổi 3 phút = 180 giây rồi gộp 196 : 4.', 'You skipped the 3 leftover minutes and only did 16 ÷ 4 = 4. Convert 3 min = 180 s, then divide 196 ÷ 4.') },
-              { value: 79, feedback: q('Con đổi 3 phút thành 300 giây theo hệ 100 rồi (316 : 4 = 79). Đúng là 3 × 60 = 180 giây.', 'You used 300 s for 3 min (316 ÷ 4 = 79). Use 3 × 60 = 180 s instead.') },
-              { value: 19, feedback: q('11 : 4 được 2 dư 3 phút (180 giây), không phải dư 1 phút (60 giây).', '11 ÷ 4 = 2 with 3 min left (180 s), not 1 min left (60 s).') }
+              { value: 4, feedback: q('Con mới chia 16 giây cho 4. Còn mấy phút dư chưa chia? Đổi ra giây rồi gộp vào.', 'You only divided the 16 s by 4. How many minutes are left over? Trade them for seconds and add.') },
+              { value: 79, feedback: q('Con đổi 1 phút thành 100 giây rồi. Một phút có bao nhiêu giây?', 'You traded 1 min for 100 s. How many seconds are in a minute?') },
+              { value: 19, feedback: q('Con mới đổi 1 phút dư. Chia 11 phút cho 4 thì dư mấy phút?', 'You traded only 1 leftover minute. How many minutes are left when you divide 11 min by 4?') }
             ],
-            wrongFeedback: q('Chia 11 phút : 4 được 2 phút dư 3 phút; đổi 3 phút = 180 giây, cộng 16 giây rồi chia 4.', 'Divide 11 min ÷ 4 = 2 min rem 3 min; trade 3 min = 180 s, add 16 s, then divide by 4.'),
+            wrongFeedback: q('Chia số phút trước. Phần phút dư con đổi ra giây, gộp với 16 giây rồi chia tiếp.', 'Divide the minutes first. Trade the leftover minutes for seconds, add the 16 s, then divide again.'),
             explain: q('11 phút : 4 = 2 phút dư 3 phút (= 180 giây); (180 + 16) : 4 = 196 : 4 = 49 giây.', '11 min ÷ 4 = 2 min rem 3 min (180 s); (180 + 16) ÷ 4 = 49 s.') },
 
           { id: 'm5tc-p4', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: q('Hai thanh bằng nhau ghi 38 phút 45 giây ghép nối tiếp với dấu hỏi tổng thời gian.', 'Two equal bars labelled 38 min 45 s joined with a question mark for total time.')
+              alt: q('Phòng chiếu: hai phim nối nhau, mỗi phim 38 phút 45 giây; bắt đầu 9 giờ, trả phòng 10 giờ 17 phút.', 'Screening room: two films in a row, 38 min 45 s each; start 9:00, room free at 10:17.')
             },
-            prompt: q('Nối bài Thăm di tích và Đo thời gian: giả sử hai lượt chiếu phim ở bảo tàng kéo dài 2 lần, mỗi lần 38 phút 45 giây. Chọn mốc đúng để hẹn chuông báo hết cả hai lượt.', 'Linking Heritage Visits and Time: suppose two museum film runs take 38 min 45 s each. Pick the right total duration to set the timer.'),
+            prompt: q('Hai phim ngắn, mỗi phim 38 phút 45 giây, chiếu liền nhau từ 9 giờ. Phòng phải trả lúc 10 giờ 17 phút. Có kịp không?', 'Two short films, 38 min 45 s each, run back to back from 9:00. The room must be free at 10:17. Do they finish in time?'),
             options: [
-              { text: q('1 giờ 16 phút 90 giây', '1 h 16 min 90 s'), feedback: q('90 giây lớn hơn 60 giây nên phải đổi thành 1 phút 30 giây rồi cộng vào 16 phút.', '90 s is over 60 s, so trade it for 1 min 30 s and add to 16 min.') },
-              { text: q('1 giờ 16 phút 45 giây', '1 h 16 min 45 s'), feedback: q('Con mới nhân 38 phút × 2 = 76 phút mà quên nhân 45 giây với 2.', 'You multiplied 38 min × 2 = 76 min but forgot to multiply 45 s by 2.') },
-              { text: q('1 giờ 17 phút 30 giây', '1 h 17 min 30 s'), correct: true, feedback: q('Đúng rồi. 76 phút 90 giây đổi 90 giây thành 1 phút 30 giây được 77 phút 30 giây = 1 giờ 17 phút 30 giây.', 'Right! 76 min 90 s becomes 77 min 30 s, which trades to 1 h 17 min 30 s.') },
-              { text: q('1 giờ 16 phút 30 giây', '1 h 16 min 30 s'), feedback: q('Con lấy phần lẻ 30 giây từ 90 giây nhưng quên nhớ 1 phút sang cột phút.', 'You kept the 30 s from 90 s but forgot to carry 1 minute into the minutes.') }
+              { text: q('Kịp, vì hết lúc 10 giờ 16 phút 45 giây', 'Yes, they end at 10:16 and 45 seconds'), feedback: q('Con nhân 38 phút với 2 rồi nhưng để nguyên 45 giây. Có hai phim nên giây cũng nhân 2.', 'You doubled 38 min but left 45 s as it was. There are two films, so double the seconds too.') },
+              { text: q('Kịp, vì hết lúc 10 giờ 16 phút 30 giây', 'Yes, they end at 10:16 and 30 seconds'), feedback: q('90 giây có một phút trong đó. Con nhớ cộng phút ấy vào số phút.', '90 s contains one minute. Remember to add it to the minutes.') },
+              { text: q('Trễ, vì hết lúc 10 giờ 17 phút 30 giây', 'No, they end at 10:17 and 30 seconds'), correct: true, feedback: q('Đúng rồi. 76 phút 90 giây = 1 giờ 17 phút 30 giây, trễ 30 giây.', 'Right. 76 min 90 s = 1 h 17 min 30 s, which is 30 seconds late.') },
+              { text: q('Trễ, vì tới đúng 10 giờ 18 phút mới hết', 'No, they end at exactly 10:18 sharp'), feedback: q('Con làm tròn mỗi phim lên 39 phút. Khi sát giờ thì phải tính cả giây.', 'You rounded each film up to 39 min. When it is this close, count the seconds.') }
             ],
-            explain: q('38 phút 45 giây × 2 = 76 phút 90 giây = 77 phút 30 giây = 1 giờ 17 phút 30 giây.', '38 min 45 s × 2 = 76 min 90 s = 77 min 30 s = 1 h 17 min 30 s.') },
+            explain: q('38 phút 45 giây × 2 = 76 phút 90 giây = 1 giờ 17 phút 30 giây. Bắt đầu 9 giờ thì hết lúc 10 giờ 17 phút 30 giây, trễ 30 giây.', '38 min 45 s × 2 = 76 min 90 s = 1 h 17 min 30 s. Starting at 9:00, they end at 10:17:30, 30 seconds late.') },
 
           { id: 'm5tc-p5', type: 'order', kind: 'explain',
             prompt: q('Xếp 4 bước chia 7 giờ 40 phút : 4 theo đúng thứ tự.', 'Put the 4 steps for dividing 7 h 40 min ÷ 4 in the right order.'),
@@ -332,45 +328,45 @@
               { text: q('Gộp số phút: 180 phút + 40 phút = 220 phút', 'Add minutes: 180 min + 40 min = 220 min') },
               { text: q('Chia số phút: 220 : 4 = 55 phút (được 1 giờ 55 phút)', 'Divide minutes: 220 ÷ 4 = 55 min (gives 1 h 55 min)') }
             ],
-            wrongFeedback: q('Luôn chia giờ trước, đổi giờ dư sang phút, cộng vào số phút sẵn có rồi mới chia phút.', 'Always divide hours first, convert leftover hours to minutes, add the existing minutes, then divide.'),
+            wrongFeedback: q('Con xem lại: mỗi bước dùng con số vừa tìm được ở bước nào? Phần dư phải có trước rồi mới đổi được.', 'Look again: which step produces the number each line uses? You need the leftover before you can trade it.'),
             explain: q('Bốn bước: chia giờ → đổi giờ dư ra phút → cộng số phút → chia tiếp cho 4.', 'Four steps: divide hours → convert leftover hours → add minutes → divide by 4.') }
         ]
       },
 
       apply: {
         intro: q(
-          'Từ chọn lịch tập, hẹn mốc bảo dưỡng máy tưới đến chia giờ thuyết trình, con hãy tính thật chuẩn để quyết định nhé.',
-          'From picking practice plans to setting pump checks and sharing presentation time, calculate cleanly to decide.'
+          'Từ chọn lịch tập, hẹn giờ tưới cây đến chia giờ thuyết trình, con hãy tính thật chuẩn để quyết định nhé.',
+          'From picking practice plans to timing the garden watering and sharing presentation time, calculate carefully, then decide.'
         ),
         questions: [
           { id: 'm5tc-a1', type: 'mcq', kind: 'real-world',
-            prompt: q('Giả sử cuối tuần con có đúng 7 giờ để tập đàn. Lịch A gồm 5 buổi, mỗi buổi 1 giờ 26 phút; lịch B gồm 4 buổi, mỗi buổi 1 giờ 44 phút. Ước lượng thấy cả hai đều gần 7 giờ. Tính đúng thì chọn lịch nào để không vượt 7 giờ?', 'Suppose you have 7 hours to practise music. Plan A is 5 sessions of 1 h 26 min; Plan B is 4 sessions of 1 h 44 min. Both estimate near 7 h. Compute accurately: which plan fits within 7 hours?'),
+            prompt: q('Giả sử con có 7 giờ tập đàn. Lịch A: 5 buổi, mỗi buổi 1 giờ 26 phút. Lịch B: 4 buổi, mỗi buổi 1 giờ 44 phút. Lịch nào không quá 7 giờ?', 'Suppose you have 7 h for music. Plan A: 5 sessions of 1 h 26 min. Plan B: 4 sessions of 1 h 44 min. Which plan stays within 7 h?'),
             options: [
-              { text: q('Chọn lịch A (6 giờ 30 phút), vì 130 phút đổi ra 1 giờ 30 phút', 'Pick Plan A (6 h 30 min), as 130 min is 1 h 30 min'), feedback: q('Con đổi 130 phút theo hệ 100 rồi. 130 phút = 2 giờ 10 phút, nên lịch A dài tới 7 giờ 10 phút (vượt mốc).', 'You converted 130 min by 100. 130 min = 2 h 10 min, so Plan A is 7 h 10 min (over the limit).') },
+              { text: q('Chọn lịch A (6 giờ 30 phút), vì 130 phút đổi ra 1 giờ 30 phút', 'Pick Plan A (6 h 30 min), as 130 min is 1 h 30 min'), feedback: q('130 phút có mấy lần 60 phút? Con đổi lại rồi cộng với 5 giờ.', 'How many lots of 60 min are in 130 min? Trade again, then add 5 h.') },
               { text: q('Chọn lịch nào cũng được, vì cả hai đều ước lượng tròn 7 giờ', 'Either plan works, since both estimate around 7 hours'), feedback: q('Khi hai kết quả rất sát mốc 7 giờ, ước lượng không đủ để quyết; phải tính chính xác từng phút.', 'When two totals are very close to 7 h, estimation cannot decide; you must calculate exactly.') },
               { text: q('Chọn lịch B (6 giờ 56 phút), vì lịch A ra tới 7 giờ 10 phút', 'Plan B (6 h 56 min), because Plan A totals 7 h 10 min'), correct: true, feedback: q('Chính xác. Lịch A = 5 giờ 130 phút = 7 giờ 10 phút (quá 10 phút); lịch B = 4 giờ 176 phút = 6 giờ 56 phút (vừa đủ).', 'Exact! Plan A = 5 h 130 min = 7 h 10 min (10 min over); Plan B = 4 h 176 min = 6 h 56 min (fits).') },
-              { text: q('Cả hai đều vượt 7 giờ, vì lịch B làm tròn ra 8 giờ', 'Both exceed 7 hours, because Plan B rounds up to 8 h'), feedback: q('Làm tròn 1 giờ 44 phút lên 2 giờ làm tổng to ra. Tính đúng: 4 giờ 176 phút = 6 giờ 56 phút.', 'Rounding 1 h 44 min up to 2 h inflates it. Exactly: 4 h 176 min = 6 h 56 min.') }
+              { text: q('Cả hai đều vượt 7 giờ, vì lịch B làm tròn ra 8 giờ', 'Both exceed 7 hours, because Plan B rounds up to 8 h'), feedback: q('Làm tròn 1 giờ 44 phút lên 2 giờ thì tổng to ra nhiều. Con tính đúng từng phút.', 'Rounding 1 h 44 min up to 2 h adds a lot. Work out the exact minutes.') }
             ],
             explain: q('Lịch A = 7 giờ 10 phút > 7 giờ; lịch B = 6 giờ 56 phút < 7 giờ. Hai số sát nhau nên cần tính chính xác.', 'Plan A = 7 h 10 min > 7 h; Plan B = 6 h 56 min < 7 h. Close numbers need exact calculation.') },
 
           { id: 'm5tc-a2', type: 'numeric', kind: 'real-world',
-            prompt: q('Giả sử hệ thống tưới nhỏ giọt ở vườn trường chạy 5 giờ 50 phút mỗi ngày. Sau 6 ngày liên tiếp, tổng thời gian máy đã hoạt động là 1 ngày và bao nhiêu giờ?', 'Suppose the school drip-irrigation system runs 5 h 50 min each day. After 6 straight days, total run time is 1 day and how many hours?'),
+            prompt: q('Giả sử máy tưới cây chạy 5 giờ 50 phút mỗi ngày. Sau 6 ngày, máy chạy tổng cộng 1 ngày và bao nhiêu giờ?', 'Suppose a garden sprinkler runs 5 h 50 min every day. After 6 days it has run for 1 day and how many hours in total?'),
             answer: 11, tolerance: 0, unit: q('giờ', 'hours'),
             commonErrors: [
-              { value: 6, feedback: q('Con mới tính 5 × 6 = 30 giờ rồi trừ 24, quên nhân 50 phút × 6 = 300 phút = 5 giờ.', 'You did 5 × 6 = 30 h minus 24 and forgot 50 min × 6 = 300 min = 5 h.') },
-              { value: 9, feedback: q('300 phút = 5 giờ (300 : 60), không phải 3 giờ theo hệ 100. Tổng 35 giờ = 1 ngày 11 giờ.', '300 min = 5 h (300 ÷ 60), not 3 h by 100. Total 35 h = 1 day 11 h.') },
-              { value: 35, feedback: q('35 giờ là tổng số giờ; đề hỏi “1 ngày và bao nhiêu giờ”, con trừ đi 24 giờ của 1 ngày.', '35 h is the total hours; subtract 24 hours for 1 day to get 11 hours.') }
+              { value: 6, feedback: q('Con mới nhân số giờ. Mỗi ngày còn 50 phút nữa: 6 ngày được thêm mấy giờ?', 'You multiplied only the hours. Each day has 50 min more: how many extra hours is that in 6 days?') },
+              { value: 9, feedback: q('Con đổi 300 phút như thể 100 phút là một giờ. Một giờ có 60 phút, con đổi lại rồi cộng.', 'You traded 300 min as if 100 min made an hour. An hour has 60 min: trade again, then add.') },
+              { value: 35, feedback: q('Đó là tổng số giờ. Đề hỏi “1 ngày và bao nhiêu giờ”: một ngày có mấy giờ?', 'That is the total in hours. The question says “1 day and how many hours”: how many hours are in a day?') }
             ],
-            wrongFeedback: q('Tính 5 giờ 50 phút × 6 = 30 giờ 300 phút = 35 giờ, rồi đổi 24 giờ thành 1 ngày.', 'Compute 5 h 50 min × 6 = 30 h 300 min = 35 h, then trade 24 h for 1 day.'),
+            wrongFeedback: q('Nhân cả giờ lẫn phút với 6, đổi phút ra giờ, rồi tách riêng 1 ngày ra khỏi tổng số giờ.', 'Multiply both hours and minutes by 6, trade minutes for hours, then take 1 day out of the total hours.'),
             explain: q('5 giờ 50 phút × 6 = 30 giờ 300 phút = 35 giờ = 1 ngày 11 giờ.', '5 h 50 min × 6 = 30 h 300 min = 35 h = 1 day 11 h.') },
 
           { id: 'm5tc-a3', type: 'mcq', kind: 'real-world',
-            prompt: q('Giả sử buổi sinh hoạt dành 3 giờ 15 phút chia đều cho 5 tổ thuyết trình. Tổ 3 dự kiến nói 42 phút, tổ 4 dự kiến nói 36 phút. Tổ nào cần rút ngắn bài và rút ít nhất mấy phút?', 'Suppose 3 h 15 min is shared equally among 5 teams to present. Team 3 plans 42 min and Team 4 plans 36 min. Which team must shorten its talk, and by at least how many minutes?'),
+            prompt: q('Giả sử 3 giờ 15 phút chia đều cho 5 tổ thuyết trình. Tổ 3 định nói 42 phút, tổ 4 định nói 36 phút. Tổ nào phải rút, ít nhất mấy phút?', 'Suppose 3 h 15 min is shared equally by 5 teams. Team 3 plans 42 min, Team 4 plans 36 min. Who must cut, and by at least how much?'),
             options: [
               { text: q('Tổ 3 rút ít nhất 6 phút, vì mỗi tổ chỉ được 36 phút', 'Team 3 cuts at least 6 min, as each gets 36 min'), feedback: q('36 phút mới là 180 : 5, con quên cộng thêm 15 phút vào trước khi chia 5.', '36 min is only 180 ÷ 5; remember to add the extra 15 min before dividing by 5.') },
-              { text: q('Không tổ nào cần rút, vì mỗi tổ có tới 63 phút nói', 'Neither team needs to cut, as each gets 63 min'), feedback: q('63 phút là đổi nhầm 3 giờ 15 phút thành 315 phút theo hệ 100 rồi chia 5.', '63 min came from turning 3 h 15 min into 315 min by base 100 and dividing by 5.') },
+              { text: q('Không tổ nào cần rút, vì mỗi tổ có tới 63 phút nói', 'Neither team needs to cut, as each gets 63 min'), feedback: q('Con đổi 3 giờ thành 300 phút rồi. Một giờ có bao nhiêu phút?', 'You turned 3 h into 300 min. How many minutes are in an hour?') },
               { text: q('Tổ 3 rút ít nhất 3 phút, vì mỗi tổ chỉ được 39 phút', 'Team 3 cuts at least 3 min, as each gets 39 min'), correct: true, feedback: q('Đúng rồi. 3 giờ 15 phút = 195 phút; 195 : 5 = 39 phút mỗi tổ. Tổ 3 nói 42 phút nên cần rút ít nhất 42 − 39 = 3 phút.', 'Yes! 3 h 15 min = 195 min; 195 ÷ 5 = 39 min per team. Team 3 at 42 min must cut at least 3 min.') },
-              { text: q('Cả hai tổ đều vượt giờ, vì bỏ 3 giờ dư chỉ còn 3 phút', 'Both teams exceed time, as skipping 3 h leaves 3 min'), feedback: q('Không được bỏ 3 giờ dư! Phải đổi 3 giờ = 180 phút rồi gộp với 15 phút thành 195 phút.', 'Never drop the 3 leftover hours! Trade 3 h = 180 min and add 15 min to get 195 min.') }
+              { text: q('Cả hai tổ đều vượt giờ, vì bỏ 3 giờ dư chỉ còn 3 phút', 'Both teams exceed time, as skipping 3 h leaves 3 min'), feedback: q('Không được bỏ 3 giờ! Con đổi 3 giờ ra phút rồi gộp với 15 phút, sau đó mới chia.', 'Never drop the 3 hours! Trade them for minutes, add the 15 min, and only then divide.') }
             ],
             explain: q('3 giờ 15 phút = 195 phút; 195 : 5 = 39 phút/tổ. Chỉ tổ 3 (42 phút) vượt 3 phút nên cần rút ngắn.', '3 h 15 min = 195 min; 195 ÷ 5 = 39 min/team. Only Team 3 (42 min) is 3 min over.') }
         ],
