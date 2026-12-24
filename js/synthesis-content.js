@@ -37822,8 +37822,8 @@ window.KL.synthesisContent = [
     }
   },
   "apply": {
-    "vi": "Khi đi trên nền đất bùn mềm, bước bằng một chân tạo áp suất gấp đôi lúc đứng vững cả hai chân nên bàn chân dễ bị lún sâu hơn.",
-    "en": "When walking on soft mud, standing on one foot doubles the pressure compared to standing on both feet, causing your foot to sink deeper."
+    "vi": "Trên nền bùn mềm, đứng yên một chân (hai bàn chân rộng như nhau) tạo áp suất gấp đôi lúc đứng yên hai chân nên bàn chân dễ lún sâu hơn.",
+    "en": "On soft mud, standing still on one foot (both feet the same size) doubles the pressure of standing still on two, so your foot sinks deeper."
   },
   "video": {
     "title": {

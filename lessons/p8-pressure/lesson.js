@@ -535,16 +535,16 @@
             explain: q('S = 30 × 20 = 600 cm² = 0,06 m². p = 60 : 0,06 = 1000 Pa.', 'S = 30 × 20 = 600 cm² = 0.06 m². p = 60 / 0.06 = 1000 Pa.') },
 
           { id: 'p-foot', type: 'mcq', kind: 'predict',
-            prompt: q('Con đang đứng trên cát bằng hai chân rồi co một chân lên. Áp suất lên cát thay đổi thế nào?', 'You stand on sand on both feet, then lift one foot. How does the pressure on the sand change?'),
+            prompt: q('Con đứng yên trên cát bằng hai chân, rồi co một chân và lại đứng yên. Giả sử hai bàn chân chạm cát rộng như nhau. Áp suất lên cát thay đổi thế nào?', 'You stand still on sand on both feet, then lift one foot and stand still again. Assume both feet touch the same area. How does the pressure on the sand change?'),
             options: [
               { text: q('Tăng gấp đôi', 'It doubles'), correct: true,
-                feedback: q('Đúng. Lực ép vẫn bằng trọng lượng của con, nhưng diện tích bị ép chỉ còn một nửa, nên áp suất gấp đôi.', 'Right. The force is still your weight, but the area pressed is halved, so the pressure doubles.') },
+                feedback: q('Đúng. Con đứng yên nên lực ép vẫn bằng trọng lượng, còn diện tích bị ép giảm đúng một nửa, nên áp suất gấp đôi.', 'Right. You stand still, so the force is still your weight, while the area is exactly halved, so the pressure doubles.') },
               { text: q('Giữ nguyên, vì cân nặng không đổi', 'It stays the same: your weight has not changed'),
                 feedback: q('Lực ép đúng là không đổi, nhưng S chỉ còn một bàn chân. Áp suất còn phụ thuộc vào S.', 'The force is indeed the same, but S is now just one foot. Pressure depends on S as well.') },
               { text: q('Giảm một nửa, vì chỉ còn một chân', 'It halves: only one foot is down'),
                 feedback: q('Một chân chạm cát thì S nhỏ đi, mà S nhỏ thì p lớn lên chứ không nhỏ đi.', 'With one foot down S gets smaller, and a smaller S makes p bigger, not smaller.') }
             ],
-            explain: q('Cùng F, S giảm một nửa thì p tăng gấp đôi. Vì thế đứng một chân trên cát sẽ lún sâu hơn.', 'Same F, half the S: p doubles. That is why standing on one foot sinks deeper into sand.') },
+            explain: q('Cùng F, S giảm đúng một nửa thì p tăng gấp đôi. Nếu chỉ nhón gót, S giảm khác đi thì p không còn đúng gấp đôi.', 'Same F, exactly half the S: p doubles. On tiptoe S shrinks by a different amount, so p is no longer exactly double.') },
 
           { id: 'p-friction', type: 'mcq', kind: 'connect',
             figure: {
@@ -658,7 +658,7 @@
           { id: 'lower', front: q('Muốn giảm áp suất thì làm thế nào? Cho ví dụ.', 'How can you lower the pressure? Give examples.'),
             back: q('Giảm F hoặc tăng S. Ví dụ ván trượt tuyết, bánh xích xe tăng, quai ba lô bản rộng, móng nhà rộng.', 'Reduce F or increase S. For example skis, tank tracks, wide backpack straps and wide house foundations.') },
           { id: 'one-foot', front: q('Đứng một chân hay hai chân trên cát thì lún sâu hơn? Vì sao?', 'Do you sink deeper into sand on one foot or on two? Why?'),
-            back: q('Đứng một chân lún sâu hơn. Lực ép như nhau nhưng S chỉ còn một nửa, nên áp suất gấp đôi.', 'On one foot. The force is the same but S is halved, so the pressure doubles.') }
+            back: q('Đứng yên một chân lún sâu hơn. Lực ép như nhau, S chỉ còn khoảng một nửa, nên áp suất tăng khoảng gấp đôi.', 'Standing still on one foot. The force is the same but S is about half, so the pressure about doubles.') }
         ]
       }
     }

@@ -608,13 +608,13 @@
             explain: q('Trong thí nghiệm của bài, lá thiếu sáng thì không có tinh bột. Ở đây lá đủ sáng nhưng thiếu nguyên liệu CO₂, kết quả cũng vậy.', 'In the practical, a leaf without light made no starch. Here there is light but no CO₂, and the result is the same.') },
 
           { id: 'p-lamp', type: 'mcq', kind: 'what-if',
-            prompt: q('Đèn chiếu vào cành rong trong cốc nước, rong nhả bọt khí đều đều. Nếu dời đèn ra xa dần thì số bọt khí mỗi phút sẽ thế nào?', 'A lamp shines on pondweed in a glass of water and it gives off a steady stream of bubbles. If the lamp is moved further and further away, what happens to the bubbles per minute?'),
+            prompt: q('Đèn chiếu vào cành rong, rong nhả bọt khí đều đều. Nước giữ nguyên nhiệt độ và đủ CO₂, chỉ ánh sáng còn thiếu. Dời đèn ra xa dần thì số bọt khí mỗi phút thế nào?', 'A lamp shines on pondweed, which bubbles steadily. The water stays at the same temperature with enough CO₂; only light is in short supply. As the lamp moves away, what happens to the bubbles per minute?'),
             options: [
               { text: q('Ít dần đi, vì lá nhận ít ánh sáng hơn', 'Fewer bubbles, as leaves receive less light'), correct: true, feedback: q('Đèn càng xa, ánh sáng tới lá càng yếu nên quang hợp chậm lại và ít oxygen hơn.', 'The further the lamp, the weaker the light on the leaves, so photosynthesis slows and less oxygen forms.') },
-              { text: q('Nhiều lên, vì rong không bị đèn làm nóng', 'More bubbles, as the lamp heats water less'), feedback: q('Cốc nước ở nhiệt độ phòng thì ánh sáng đang là yếu tố thiếu. Bớt ánh sáng thì quang hợp chậm lại.', 'At room temperature, light is the factor in short supply. Less light means slower photosynthesis.') },
+              { text: q('Nhiều lên, vì rong không bị đèn làm nóng', 'More bubbles, as the lamp heats water less'), feedback: q('Đề cho nhiệt độ nước giữ nguyên và ánh sáng đang thiếu. Bớt ánh sáng nữa thì quang hợp chậm lại.', 'The water temperature stays the same and light is already short. Even less light means slower photosynthesis.') },
               { text: q('Giữ nguyên, vì cành rong vẫn ngập đủ nước', 'No change, as pondweed still has enough water'), feedback: q('Chỉ đủ nước thôi chưa đủ. Ở nhà máy lá, giảm ánh sáng thì số bọt giảm ngay dù nước vẫn đủ.', 'Water alone is not enough. In the leaf factory, less light meant fewer bubbles even with enough water.') }
             ],
-            explain: q('Khi ánh sáng là yếu tố thiếu nhất, ánh sáng càng yếu thì quang hợp càng chậm.', 'When light is the factor in shortest supply, weaker light means slower photosynthesis.') },
+            explain: q('Khi ánh sáng là yếu tố thiếu nhất, ánh sáng càng yếu thì quang hợp càng chậm. Nếu CO₂ mới là thứ thiếu nhất, dời đèn một chút có thể chưa làm số bọt đổi.', 'When light is the factor in shortest supply, weaker light means slower photosynthesis. If CO₂ were the shortest instead, moving the lamp a little might not change the bubbles.') },
 
           /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.4 "Matter Cycling and Photosynthesis", CC BY-NC 4.0; words and pictures our own) */
           { id: 'b7-pho-whatif-glass-cover', type: 'mcq', kind: 'what-if',
