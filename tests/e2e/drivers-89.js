@@ -181,6 +181,48 @@ D['p9-mechanical-energy'] = async function (page) {
   await waitAll(page, 'p9-mechanical-energy', ['bottom', 'mass', 'double', 'friction']);
 };
 
+D['p8-lever'] = async function (page) {
+  const arm = (v) => tap(page, '[data-arm="' + v + '"]');
+  const force = (v) => tap(page, '[data-force="' + v + '"]');
+  await arm('0'); await waitTask(page, 'zero');
+  await force('8'); await arm('0.4'); await waitTask(page, 'far');
+  await force('5'); await waitTask(page, 'balance');   // 5 N at 0.4 m against 10 N at 0.2 m
+  await waitAll(page, 'p8-lever', ['zero', 'far', 'balance']);
+};
+
+D['p8-circuits'] = async function (page) {
+  const press = (v) => tap(page, '[data-control="' + v + '"]');
+  await press('switch'); await waitTask(page, 'light');
+  await press('wire'); await waitTask(page, 'gap');
+  await press('wire'); await press('cell'); await waitTask(page, 'reverse');   // reconnect first, then reverse the cell
+  await waitAll(page, 'p8-circuits', ['light', 'gap', 'reverse']);
+};
+
+D['p8-charges'] = async function (page) {
+  const rub = () => tap(page, '[data-role="rub"]');
+  await pick(page, 'pair', 'plastic-wool'); await rub(); await waitTask(page, 't-plastic');
+  await pick(page, 'pair', 'glass-silk'); await rub(); await waitTask(page, 't-glass');
+  await pick(page, 'test', 'same'); await waitTask(page, 't-repel');
+  await pick(page, 'test', 'diff');
+  await waitAll(page, 'p8-charges', ['t-plastic', 't-glass', 't-repel', 't-attract']);
+};
+
+D['p8-current-effects'] = async function (page) {
+  for (const [device, task] of [['kettle', 't-thermal'], ['led', 't-light'], ['plating', 't-chemical'], ['therapy', 't-physio']]) {
+    await pick(page, 'device', device); await tap(page, '[data-role="switch"]'); await waitTask(page, task);   // choosing a device opens the switch
+  }
+  await waitAll(page, 'p8-current-effects', ['t-thermal', 't-light', 't-chemical', 't-physio']);
+};
+
+D['p8-meters'] = async function (page) {
+  const close = () => tap(page, '[data-role="switch"]');                       // any change of the setup opens the switch
+  await pick(page, 'meter', 'ammeter'); await pick(page, 'position', 'series'); await close(); await waitTask(page, 't-ammeter-series');
+  await pick(page, 'meter', 'voltmeter'); await pick(page, 'position', 'parallel'); await close(); await waitTask(page, 't-voltmeter-parallel');
+  await pick(page, 'voltage', '4.5'); await close(); await waitTask(page, 't-voltage-6');      // the id is old, the source is 4.5 V
+  await pick(page, 'position', 'series'); await close();                                       // voltmeter in series, simulator only
+  await waitAll(page, 'p8-meters', ['t-ammeter-series', 't-voltmeter-parallel', 't-voltage-6', 't-wrong-place']);
+};
+
 D['p9-refraction'] = async function (page) {
   const angle = async () => +(await page.locator(EX + '[data-role="incident"]').getAttribute('data-deg'));
   const turn = (d) => tap(page, '[data-role="turn"] [data-delta="' + d + '"]');
