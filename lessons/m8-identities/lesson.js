@@ -1,16 +1,32 @@
-/* [Opus] m8-identities - Hằng đẳng thức: (a + b)², (a − b)², a² − b² (Toán 8 KNTT, Chương II, Bài 6).
- * Original text and figures; the textbook is used only for scope, order and terminology.
+/* [Opus] m8-identities - Hằng đẳng thức: (a + b)², (a − b)², a² − b² (Chương trình GDPT 2018 lớp 8).
+ * Original text and figures; aligned with Chương trình GDPT 2018 lớp 8.
  * Every area picture is drawn to scale on a unit grid: one unit = u pixels in BOTH directions.
  * Colour code: BLUE = a², ORANGE = ab, GREEN = b², PURPLE = (a − b)², TEAL = the piece that moves, RED = mistake / cut.
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
+  var KL = root.KL, card = KL.svg.card, arrow = KL.svg.arrow;
   var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9', TEAL = '#0f766e';
   var FILL = { a2: '#bfdbfe', ab: '#fed7aa', b2: '#bbf7d0', inner: '#ddd6fe', low: '#99f6e4', grey: '#f1f5f9' };
   var EDGE = { a2: BLUE, ab: ORANGE, b2: GREEN, inner: PURPLE, low: TEAL, grey: '#94a3b8' };
 
   function r1(v) { return Math.round(v * 10) / 10; }
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var fs = Math.max(21, opts.size || 21);
+    var anchor = opts.anchor || 'middle';
+    var weight = opts.weight || 800;
+    var fill = opts.fill || INK;
+    if (String(vi) === String(en)) {
+      return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + KL.svg.esc(String(vi)) + '</text>';
+    }
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + KL.svg.esc(String(vi)) + '</text>' +
+      '<text class="en" x="' + r1(x) + '" y="' + r1(y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="600" fill="' + fill + '" opacity="0.82">' + KL.svg.esc(String(en)) + '</text>' +
+      '</g>';
+  }
   /** A piece: grid units (x, y, w, h) from origin (x0, y0), u px per unit; k = colour key; grid = draw the unit cells */
   function piece(x0, y0, u, p, k, grid) {
     var X = r1(x0 + p.x * u), Y = r1(y0 + p.y * u), W = r1(p.w * u), H = r1(p.h * u), s = '';
@@ -112,10 +128,10 @@
     F(166, 108, '?', RED, 24) + F(96, 178, '?', RED, 24) + F(96, 108, 'a²', BLUE, 24) + F(166, 177, 'b²', GREEN, 18) +
     F(298, 76, 'a² + b²', INK, 28) + F(298, 120, '≠ (a + b)²', RED, 28) +
     T(298, 168, 'thiếu 2 mảnh ab', '2 ab pieces missing', { size: 21, weight: 800, fill: RED }), 220);
-  var picTable = card(plusSquare(56, 56, 20, 5, 2, ['a·a', 'a·b', 'b·a', 'b·b'], false, 18) +
-    topBars(56, 42, 20, [[5, 'a', BLUE], [2, '+ b', ORANGE]]) + leftBars(42, 56, 20, [[5, 'a', BLUE], [2, '+ b', ORANGE]]) +
-    F(302, 62, '(a + b)(a + b)', INK, 22) + F(302, 104, '= a² + ab + ba + b²', INK, 18) +
-    F(302, 146, 'ab + ba = 2ab', ORANGE, 21) + F(302, 192, [['= ', INK], ['a²', BLUE], [' + ', INK], ['2ab', ORANGE], [' + ', INK], ['b²', GREEN]], INK, 22), 220);
+  var picTable = card(plusSquare(62, 56, 20, 5, 2, ['a·a', 'a·b', 'b·a', 'b·b'], false, 18) +
+    topBars(62, 42, 20, [[5, 'a', BLUE], [2, '+ b', ORANGE]]) + leftBars(48, 56, 20, [[5, 'a', BLUE], [2, '+ b', ORANGE]]) +
+    F(298, 62, '(a + b)(a + b)', INK, 22) + F(298, 104, '= a² + ab + ba + b²', INK, 18) +
+    F(298, 146, 'ab + ba = 2ab', ORANGE, 21) + F(298, 192, [['= ', INK], ['a²', BLUE], [' + ', INK], ['2ab', ORANGE], [' + ', INK], ['b²', GREEN]], INK, 22), 220);
 
   /* ---------- chain 2: (a − b)², a = 5, b = 2 units (u = 24) ---------- */
   var MX = 74, MY = 46, MU = 24;
@@ -124,8 +140,8 @@
     topBars(MX, MY + 134, MU, [[5, '', BLUE]]) + F(MX + 60, MY + 160, 'a', BLUE, 20) +
     F(305, 84, '(a − b)²', PURPLE, 30) + T(305, 132, 'hình vuông tím', 'the purple square', { size: 21, weight: 800, fill: INK }) + F(305, 196, '= ?', INK, 28), 220);
   var picStrips = card(minusSquare(MX, MY, MU, 5, 2, { strips: true }) + minusBars + F(MX + 96, MY + 104, 'b²', GREEN, 18) +
-    F(305, 66, 'a² − ab − ab', INK, 24) + T(298, 112, 'góc b² bị bỏ 2 lần', 'corner b² removed twice', { size: 20, weight: 800, fill: RED }) +
-    F(305, 186, '+ b²', GREEN, 30), 220);
+    F(305, 66, 'a² − ab − ab', INK, 24) + T(302, 110, 'b² bị bỏ 2 lần', 'b² cut twice', { size: 21, weight: 800, fill: RED }) +
+    F(305, 188, '+ b²', GREEN, 30), 220);
   var picMinusNum = card(minusSquare(MX, MY, MU, 5, 2, { strips: true, grid: true }) +
     topBars(MX, MY - 12, MU, [[3, '3', PURPLE], [2, '2', ORANGE]]) + leftBars(MX - 12, MY, MU, [[3, '3', PURPLE], [2, '2', ORANGE]]) +
     F(MX + 36, MY + 43, '9', PURPLE, 26) + F(MX + 96, MY + 103, '4', GREEN, 18) +
@@ -147,10 +163,10 @@
   })();
 
   /* ---------- chain 3: a² − b², a = 5, b = 2 units (u = 22) ---------- */
-  var DX = 64, DY = 50, DU = 22;
+  var DX = 74, DY = 50, DU = 22;
   var picL = card(diffShape(DX, DY, DU, 5, 2, false, { oneColour: true, grid: true }) + F(DX + 88, DY + 95, 'b²', RED, 20) +
     topBars(DX, DY - 12, DU, [[5, 'a', BLUE]]) + leftBars(DX - 12, DY, DU, [[5, 'a', BLUE]]) +
-    F(300, 88, 'a² − b²', INK, 30) + T(300, 136, 'phần chữ L còn lại', 'the L that is left', { size: 20, weight: 800, fill: INK }), 220);
+    F(300, 88, 'a² − b²', INK, 30) + T(300, 136, 'phần chữ L', 'the L left', { size: 21, weight: 800, fill: INK }), 220);
   var picCut = card(diffShape(DX, DY, DU, 5, 2, false, { grid: true }) +
     '<line x1="' + DX + '" y1="' + (DY + 66) + '" x2="' + (DX + 66) + '" y2="' + (DY + 66) + '" stroke="' + RED + '" stroke-width="3.5" stroke-dasharray="6 4"/>' +
     '<rect x="' + (DX + 110) + '" y="' + DY + '" width="44" height="66" fill="none" stroke="' + TEAL + '" stroke-width="3" stroke-dasharray="6 5"/>' +
@@ -158,8 +174,8 @@
     arrow(DX + 140, DY + 88, DX + 134, DY + 72, TEAL, 4) +
     topBars(DX, DY - 12, DU, [[5, 'a', BLUE]]) + leftBars(DX - 12, DY, DU, [[3, 'a − b', BLUE, 18], [2, 'b', TEAL, 18]]) +
     F(DX + 33, DY + 136, 'a − b', TEAL, 18) +
-    T(316, 96, 'xoay mảnh dưới', 'turn the lower piece', { size: 20, weight: 800, fill: TEAL }) +
-    T(316, 150, 'ghép sang phải', 'move it to the right', { size: 20, weight: 800, fill: TEAL }), 220);
+    T(312, 90, 'xoay mảnh', 'turn piece', { size: 21, weight: 800, fill: TEAL }) +
+    T(312, 154, 'ghép sang phải', 'move it right', { size: 21, weight: 800, fill: TEAL }), 220);
   var picRect = card(diffShape(84, 48, 22, 5, 2, true, { grid: true }) +
     topBars(84, 36, 22, [[5, 'a', BLUE], [2, 'b', TEAL]]) + leftBars(72, 48, 22, [[3, 'a − b', INK, 18]]) +
     topBars(84, 128, 22, [[7, '', INK]]) + F(161, 154, 'a + b', INK, 20) +
@@ -170,37 +186,37 @@
     F(200, 200, '= a² − b²', GREEN, 30), 220);
 
   /* ---------- chain 4: mental maths ---------- */
-  function mental(head, t1, t2, t3, l2, res) {
+  function mental(head, t1, t2, t3, l2, l3, res) {
     return card(F(200, 50, head, INK, 26) +
       F(98, 112, t1, BLUE, 30) + F(232, 112, t2, ORANGE, 30) + F(326, 112, t3, GREEN, 30) +
-      F(98, 146, '100²', MUTED, 18) + F(232, 146, l2, MUTED, 18) + F(326, 146, '1²', MUTED, 18) +
+      F(98, 146, '100²', MUTED, 18) + F(232, 146, l2, MUTED, 18) + F(326, 146, l3, MUTED, 18) +
       F(200, 198, res, GREEN, 32), 220);
   }
-  var pic101 = mental('101² = (100 + 1)²', '10 000', '+ 200', '+ 1', '2 · 100 · 1', '= 10 201');
-  var pic99 = mental('99² = (100 − 1)²', '10 000', '− 200', '+ 1', '2 · 100 · 1', '= 9 801');
-  var pic4951 = card(F(200, 48, '49 · 51', INK, 30) + F(200, 96, [['= (50 − 1)', INK], ['(50 + 1)', INK]], INK, 26) +
-    F(200, 144, '= 50² − 1²', PURPLE, 26) + F(200, 196, '= 2 500 − 1 = 2 499', GREEN, 26), 220);
+  var pic101 = mental('101² = (100 + 1)²', '10 000', '+ 200', '+ 1', '2 · 100 · 1', '1²', '= 10 201');
+  var pic97 = mental('97² = (100 − 3)²', '10 000', '− 600', '+ 9', '2 · 100 · 3', '3²', '= 9 409');
+  var pic3941 = card(F(200, 48, '39 · 41', INK, 30) + F(200, 96, [['= (40 − 1)', INK], ['(40 + 1)', INK]], INK, 26) +
+    F(200, 144, '= 40² − 1²', PURPLE, 26) + F(200, 196, '= 1 600 − 1 = 1 599', GREEN, 26), 220);
 
   /* ---------- summary map ---------- */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 480 640" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="640" fill="#f8fafc"/>';
-    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="225" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M180,92 L122,110"/><path d="M300,92 L358,110"/><path d="M200,92 L122,345"/><path d="M280,92 L358,345"/></g>';
-    s += '<rect x="110" y="10" width="260" height="82" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
-      T(240, 44, 'HẰNG ĐẲNG THỨC', 'IDENTITIES', { size: 24, weight: 800, fill: '#4c1d95' });
-    /* (a + b)²: u = 15, side 7 units = 105 px */
-    s += cell(10, 110, BLUE) + plusSquare(59, 124, 18, 5, 2, ['a²', 'ab', 'ab', 'b²'], false, 19) +
-      F(122, 280, '(a + b)²', INK, 22) + F(122, 312, [['= ', INK], ['a²', BLUE], [' + ', INK], ['2ab', ORANGE], [' + ', INK], ['b²', GREEN]], INK, 20);
-    /* (a − b)²: u = 21, side 5 units = 105 px */
-    s += cell(245, 110, PURPLE) + minusSquare(296, 124, 25, 5, 2, { strips: true }) +
-      F(358, 280, '(a − b)²', PURPLE, 22) + F(358, 312, [['= ', INK], ['a²', BLUE], [' − ', INK], ['2ab', ORANGE], [' + ', INK], ['b²', GREEN]], INK, 20);
-    /* a² − b²: L (u = 13) -> rectangle (a + b) × (a − b) */
-    s += cell(10, 345, TEAL) + diffShape(20, 390, 14, 5, 2, false) + arrow(96, 422, 118, 422, TEAL, 4) + diffShape(126, 406, 14, 5, 2, true) +
-      F(122, 503, 'a² − b²', INK, 22) + F(122, 535, '= (a + b)(a − b)', INK, 20);
-    s += cell(245, 345, GREEN) + F(358, 396, '101² = 10 201', INK, 20) + F(358, 432, '99² = 9 801', INK, 20) + F(358, 468, '49 · 51 = 2 499', INK, 20) +
-      T(358, 522, 'Tính nhẩm', 'Mental maths', { size: 21, weight: 800, fill: GREEN });
-    s += '<rect x="40" y="584" width="400" height="48" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' + cross(60, 598) +
-      F(256, 616, '(a + b)² ≠ a² + b²', RED, 22);
+    var s = '<svg viewBox="0 0 400 636" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="636" fill="#f8fafc"/>';
+    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="188" height="226" rx="16" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
+    s += '<g stroke="#94a3b8" stroke-width="3" fill="none"><path d="M150,90 L102,108"/><path d="M250,90 L298,108"/><path d="M170,90 L102,344"/><path d="M230,90 L298,344"/></g>';
+    s += '<rect x="70" y="8" width="260" height="82" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
+      T(200, 42, 'HẰNG ĐẲNG THỨC', 'IDENTITIES', { size: 22, weight: 800, fill: '#4c1d95' });
+    /* (a + b)²: u = 16, side 7 units = 112 px */
+    s += cell(8, 108, BLUE) + plusSquare(46, 122, 16, 5, 2, ['a²', 'ab', 'ab', 'b²'], false, 18) +
+      F(102, 276, '(a + b)²', INK, 20) + F(102, 308, [['= ', INK], ['a²', BLUE], [' + ', INK], ['2ab', ORANGE], [' + ', INK], ['b²', GREEN]], INK, 18);
+    /* (a − b)²: u = 22, side 5 units = 110 px */
+    s += cell(204, 108, PURPLE) + minusSquare(243, 122, 22, 5, 2, { strips: true }) +
+      F(298, 276, '(a − b)²', PURPLE, 20) + F(298, 308, [['= ', INK], ['a²', BLUE], [' − ', INK], ['2ab', ORANGE], [' + ', INK], ['b²', GREEN]], INK, 18);
+    /* a² − b²: L (u = 11) -> rectangle (a + b) × (a − b) */
+    s += cell(8, 344, TEAL) + diffShape(16, 392, 11, 5, 2, false) + arrow(78, 418, 100, 418, TEAL, 4) + diffShape(106, 404, 11, 5, 2, true) +
+      F(102, 502, 'a² − b²', INK, 20) + F(102, 534, '= (a + b)(a − b)', INK, 18);
+    s += cell(204, 344, GREEN) + F(298, 384, '101² = 10 201', INK, 18) + F(298, 418, '97² = 9 409', INK, 18) + F(298, 452, '39 · 41 = 1 599', INK, 18) +
+      T(298, 514, 'Tính nhẩm', 'Mental maths', { size: 21, weight: 800, fill: GREEN });
+    s += '<rect x="24" y="580" width="352" height="48" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' + cross(44, 594) +
+      F(214, 612, '(a + b)² ≠ a² + b²', RED, 22);
     return s + '</svg>';
   })();
 
@@ -211,8 +227,8 @@
     F(290, 96, '(a − b)²', PURPLE, 28) + F(290, 146, [['= ', INK], ['a²', BLUE], [' − ', INK], ['2ab', ORANGE], [' + ', INK], ['b²', GREEN]], INK, 23), 220);
   var kpDiff = card(diffShape(30, 54, 18, 5, 2, false, { grid: true }) + arrow(130, 90, 168, 90, TEAL, 4) + diffShape(180, 64, 18, 5, 2, true, { grid: true }) +
     F(200, 196, 'a² − b² = (a + b)(a − b)', INK, 24), 220);
-  var kpMental = card(F(200, 62, '101² = 10 000 + 200 + 1', INK, 23) + F(200, 118, '99² = 10 000 − 200 + 1', INK, 23) +
-    F(200, 174, '49 · 51 = 2 500 − 1', INK, 23), 220);
+  var kpMental = card(F(200, 62, '101² = 10 000 + 200 + 1', INK, 23) + F(200, 118, '97² = 10 000 − 600 + 9', INK, 23) +
+    F(200, 174, '39 · 41 = 1 600 − 1', INK, 23), 220);
   var kpTrap = card(F(170, 74, '(a + b)² = a² + b²', RED, 26) + cross(318, 54) +
     F(170, 160, '(a − b)² = a² − b²', RED, 26) + cross(318, 140), 220);
 
@@ -223,8 +239,8 @@
       piece(x0, y0, u, { x: 0, y: 20, w: 20, h: 1 }, 'ab') + piece(x0, y0, u, { x: 20, y: 20, w: 1, h: 1 }, 'low');
     s += topBars(x0, y0 - 12, u, [[20, '20 m', GREEN, 18]]) + leftBars(x0 - 12, y0, u, [[20, '20 m', GREEN, 18]]);
     s += '<path d="M' + (x0 + 148) + ',' + (y0 + 150) + ' L' + (x0 + 156) + ',' + (y0 + 158) + '" stroke="' + ORANGE + '" stroke-width="2.5"/>' + F(x0 + 158, y0 + 172, '1 m', ORANGE, 18, 'start');
-    s += T(308, 72, 'thêm 1 m', '1 m added', { size: 20, weight: 800, fill: ORANGE }) + T(308, 122, 'mỗi cạnh', 'on each side', { size: 20, weight: 800, fill: ORANGE });
-    s += F(308, 172, '+ ? m²', INK, 26);
+    s += T(308, 60, 'thêm 1 m', '1 m added', { size: 21, weight: 800, fill: ORANGE }) + T(308, 118, 'mỗi cạnh', 'on each side', { size: 21, weight: 800, fill: ORANGE });
+    s += F(308, 192, '+ ? m²', INK, 26);
     return s + '</svg>';
   })();
   /* apply: square pond 8 m inside a square yard 12 m (1 m = 12 px), path 2 m wide all round */
@@ -232,21 +248,30 @@
     var s = '<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="230" rx="16" fill="#f8fafc"/>';
     s += piece(40, 36, 12, { x: 0, y: 0, w: 12, h: 12 }, 'ab') + '<rect class="pond" data-w="8" data-h="8" x="64" y="60" width="96" height="96" fill="#bae6fd" stroke="#0369a1" stroke-width="2.5"/>';
     s += topBars(40, 26, 12, [[12, '12 m', ORANGE, 18]]) + F(112, 114, '8 m', '#0369a1', 18);
-    s += T(290, 90, 'sân quanh bể', 'yard around the pond', { size: 20, weight: 800, fill: ORANGE }) + F(290, 160, '? m²', INK, 28);
+    s += T(290, 90, 'sân quanh bể', 'yard around pond', { size: 21, weight: 800, fill: ORANGE }) + F(290, 166, '? m²', INK, 28);
     return s + '</svg>';
   })();
 
-  /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương II, Bài 6, nguồn mở đợt 3 nhóm N; words and pictures our own) */
-  /* practice what-if: the same 20 m plot, each side 2 m longer, drawn to scale (1 m = 6 px); the added area is left as "?" */
+  /* practice what-if: a 10 m square plot, 3 m added (solid orange) against 6 m added (dashed purple); one scale, 1 m = 8 px; no area is written */
   var figPlot2 = (function () {
-    var x0 = 76, y0 = 44, u = 6, s = '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>';
-    s += piece(x0, y0, u, { x: 0, y: 0, w: 20, h: 20 }, 'b2') + piece(x0, y0, u, { x: 20, y: 0, w: 2, h: 20 }, 'ab') +
-      piece(x0, y0, u, { x: 0, y: 20, w: 20, h: 2 }, 'ab') + piece(x0, y0, u, { x: 20, y: 20, w: 2, h: 2 }, 'low');
-    s += topBars(x0, y0 - 10, u, [[20, '20 m', GREEN, 18], [2, '2 m', ORANGE, 18]]) + leftBars(x0 - 10, y0, u, [[20, '20 m', GREEN, 18], [2, '2 m', ORANGE, 18]]);
-    s += '<rect x="228" y="78" width="164" height="72" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 5"/>' +
-      T(310, 108, 'Tăng thêm: ? m²', 'Added: ? m²', { size: 19, weight: 800, fill: ORANGE });
+    var x0 = 66, y0 = 50, u = 8, s = '<svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="200" rx="16" fill="#f8fafc"/>';
+    s += '<rect class="more" data-w="16" data-h="16" x="' + x0 + '" y="' + y0 + '" width="' + 16 * u + '" height="' + 16 * u + '" fill="#f5f3ff" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="7 5"/>';
+    s += piece(x0, y0, u, { x: 0, y: 0, w: 10, h: 10 }, 'a2') + piece(x0, y0, u, { x: 10, y: 0, w: 3, h: 10 }, 'ab') +
+      piece(x0, y0, u, { x: 0, y: 10, w: 10, h: 3 }, 'ab') + piece(x0, y0, u, { x: 10, y: 10, w: 3, h: 3 }, 'ab');
+    /* the 6 m strips end where the 6 m by 6 m corner begins */
+    s += '<path d="M' + (x0 + 10 * u) + ',' + (y0 + 13 * u + 2) + ' V' + (y0 + 16 * u) + ' M' + (x0 + 13 * u + 2) + ',' + (y0 + 10 * u) + ' H' + (x0 + 16 * u) + '" fill="none" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="7 5"/>';
+    s += topBars(x0, y0 - 10, u, [[10, '10 m', BLUE, 18]]) + leftBars(x0 - 10, y0, u, [[10, '10 m', BLUE, 18]]);
+    s += T(292, 80, 'thêm 3 m', '3 m more', { size: 21, weight: 800, fill: ORANGE }) + T(292, 150, 'thêm 6 m', '6 m more', { size: 21, weight: 800, fill: PURPLE });
     return s + '</svg>';
   })();
+  /* practice p-like: 3x by y and y by 3x (3x = 6 units, y = 2 units, 1 unit = 18 px in both pictures); the sum is left as "?" */
+  var figLike = card(piece(50, 84, 18, { x: 0, y: 0, w: 6, h: 2 }, 'ab') + F(104, 109, '3xy', ORANGE, 22) +
+    topBars(50, 72, 18, [[6, '3x', BLUE, 18]]) + leftBars(40, 84, 18, [[2, 'y', GREEN, 18]]) +
+    F(182, 110, '+', INK, 26) +
+    piece(206, 48, 18, { x: 0, y: 0, w: 2, h: 6 }, 'ab') + F(224, 109, '3yx', ORANGE, 18) +
+    topBars(206, 36, 18, [[2, 'y', GREEN, 18]]) +   // the 3x bar stands on the right, so that "+ 3x" is not read as one term
+    '<line x1="254" y1="51" x2="254" y2="153" stroke="' + BLUE + '" stroke-width="3" stroke-linecap="round"/>' + F(262, 109, '3x', BLUE, 18, 'start') +
+    arrow(298, 102, 332, 102, TEAL, 4) + F(362, 112, '?', GREEN, 32), 176);
   /* apply: a 10 m square tarp becomes 12 m by 8 m, both drawn to scale (1 m = 10 px); the new area is left as "?" */
   var figTarp = (function () {
     var s = '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="220" rx="16" fill="#f8fafc"/>';
@@ -259,9 +284,9 @@
 
   KL.registerLesson({
     id: 'm8-identities',
-    version: 5,
+    version: 6,
     minutes: 32,
-    summary: { vi: 'Vì sao (a + b)² không bằng a² + b², và cách tính nhẩm 101² hay 49 · 51 chỉ trong vài giây.', en: 'Why (a + b)² is not a² + b², and how to work out 101² or 49 · 51 in your head in seconds.' },
+    summary: { vi: 'Vì sao (a + b)² không bằng a² + b², và cách tính nhẩm 101² hay 39 · 41 chỉ trong vài giây.', en: 'Why (a + b)² is not a² + b², and how to work out 101² or 39 · 41 in your head in seconds.' },
 
     terms: [
       { vi: 'hằng đẳng thức', en: 'identity', note: { vi: 'đẳng thức mà hai vế luôn bằng nhau với mọi giá trị của biến', en: 'an equation whose two sides are equal for every value of the variables' } },
@@ -313,9 +338,9 @@
         widget: 'm8-identities/square-lab',
         tasks: [
           { id: 'plus-pieces', auto: true, text: { vi: 'Ở mục (a + b)², con đổi a và b ít nhất 3 lần. Hình vuông luôn gồm những mảnh nào? a² + b² bị thiếu bao nhiêu ô?', en: 'In (a + b)², change a and b at least 3 times. Which pieces does the square always have? How many cells does a² + b² miss?' } },
-          { id: 'minus-corner', auto: true, text: { vi: 'Ở mục (a − b)², con tìm góc xanh lá nằm trong cả hai dải viền đỏ. Vì sao phải cộng lại b²?', en: 'In (a − b)², find the green corner that lies in both red-outlined strips. Why must b² be added back?' } },
+          { id: 'minus-corner', auto: true, text: { vi: 'Ở mục (a − b)², con thử 2 cặp a, b và tìm góc xanh lá nằm trong cả hai dải viền đỏ. Vì sao phải cộng lại b²?', en: 'In (a − b)², try 2 pairs a, b and find the green corner that lies in both red-outlined strips. Why must b² be added back?' } },
           { id: 'cut-move', auto: true, text: { vi: 'Ở mục a² − b², con bấm nút cắt ghép. Hình chữ nhật mới dài bao nhiêu, rộng bao nhiêu?', en: 'In a² − b², press the button to cut and move. How long and how wide is the new rectangle?' } },
-          { id: 'mental', auto: true, text: { vi: 'Ở mục Tính nhẩm, con thử 99² và 49 · 51.', en: 'In Mental maths, try 99² and 49 · 51.' } }
+          { id: 'mental', auto: true, text: { vi: 'Ở mục Tính nhẩm, con thử 97² và 39 · 41.', en: 'In Mental maths, try 97² and 39 · 41.' } }
         ]
       },
 
@@ -377,17 +402,17 @@
           { type: 'chain', title: { vi: 'Tính nhẩm nhờ hằng đẳng thức', en: 'Mental maths with identities' }, items: [
             { svg: pic101, alt: { vi: '101² = (100 + 1)² = 10 000 + 200 + 1 = 10 201.', en: '101² = (100 + 1)² = 10 000 + 200 + 1 = 10 201.' },
               text: { vi: '101 = 100 + 1. Dùng (a + b)² với a = 100, b = 1, nhẩm được ngay.', en: '101 = 100 + 1. Use (a + b)² with a = 100, b = 1 and it is quick.' } },
-            { svg: pic99, alt: { vi: '99² = (100 − 1)² = 10 000 − 200 + 1 = 9 801.', en: '99² = (100 − 1)² = 10 000 − 200 + 1 = 9 801.' },
-              text: { vi: 'Tách 99 = 100 − 1 rồi dùng (a − b)², ta trừ 200 nhưng vẫn cộng 1.', en: '99 = 100 − 1. Use (a − b)²: subtract 200 but still add 1.' } },
-            { svg: pic4951, alt: { vi: '49 · 51 = (50 − 1)(50 + 1) = 50² − 1² = 2 500 − 1 = 2 499.', en: '49 · 51 = (50 − 1)(50 + 1) = 50² − 1² = 2 500 − 1 = 2 499.' },
-              text: { vi: '49 và 51 cách đều 50. Dùng hiệu hai bình phương: 2 500 − 1 = 2 499.', en: '49 and 51 are the same distance from 50. Use the difference of two squares: 2 500 − 1 = 2 499.' } }
+            { svg: pic97, alt: { vi: '97² = (100 − 3)² = 10 000 − 600 + 9 = 9 409.', en: '97² = (100 − 3)² = 10 000 − 600 + 9 = 9 409.' },
+              text: { vi: 'Tách 97 = 100 − 3 rồi dùng (a − b)², ta trừ 600 nhưng vẫn cộng 9.', en: '97 = 100 − 3. Use (a − b)²: subtract 600 but still add 9.' } },
+            { svg: pic3941, alt: { vi: '39 · 41 = (40 − 1)(40 + 1) = 40² − 1² = 1 600 − 1 = 1 599.', en: '39 · 41 = (40 − 1)(40 + 1) = 40² − 1² = 1 600 − 1 = 1 599.' },
+              text: { vi: '39 và 41 cách đều 40. Dùng hiệu hai bình phương: 1 600 − 1 = 1 599.', en: '39 and 41 are the same distance from 40. Use the difference of two squares: 1 600 − 1 = 1 599.' } }
           ] },
           { type: 'check', question: { id: 'c-mental', type: 'mcq',
             prompt: { vi: 'Cách tính nhẩm nào cho đúng 98²?', en: 'Which mental calculation gives 98² correctly?' },
             options: [
-              { text: { vi: '10 000 − 400 + 4 = 9 604', en: '10 000 − 400 + 4 = 9 604' }, correct: true, feedback: { vi: 'Chuẩn rồi. Với 98 = 100 − 2, ta có a² = 10 000, 2ab = 400, b² = 4.', en: 'Right. 98 = 100 − 2: a² = 10 000, 2ab = 400, b² = 4.' } },
-              { text: { vi: '10 000 − 4 = 9 996', en: '10 000 − 4 = 9 996' }, feedback: { vi: 'Đây là lỗi viết (a − b)² = a² − b², quên mất −2ab = −400.', en: 'This is the mistake (a − b)² = a² − b²: it forgets −2ab = −400.' } },
-              { text: { vi: '10 000 − 400 − 4 = 9 596', en: '10 000 − 400 − 4 = 9 596' }, feedback: { vi: 'Con nhầm dấu của b² rồi, vì (−2)² = +4 nên phải cộng 4.', en: 'The sign of b² is wrong: (−2)² = +4, so add 4.' } }
+              { text: { vi: '10 000 − 400 + 4', en: '10 000 − 400 + 4' }, correct: true, feedback: { vi: 'Chuẩn rồi. Với 98 = 100 − 2, ta có 10 000 − 400 + 4 = 9 604.', en: 'Right. 98 = 100 − 2 gives 10 000 − 400 + 4 = 9 604.' } },
+              { text: { vi: '10 000 − 4', en: '10 000 − 4' }, feedback: { vi: 'Đây là lỗi viết (a − b)² = a² − b², quên mất −2ab.', en: 'This is the mistake (a − b)² = a² − b²: it forgets −2ab.' } },
+              { text: { vi: '10 000 − 400 − 4', en: '10 000 − 400 − 4' }, feedback: { vi: 'Con nhầm dấu của b² rồi, vì (−2)² = +4.', en: 'The sign of b² is wrong: (−2)² = +4.' } }
             ],
             explain: { vi: 'Gặp số kém số tròn một chút, con dùng (a − b)² để trừ 2ab rồi cộng b².', en: 'For a number a little below a round number, use (a − b)²: minus 2ab, plus b².' } } },
           { type: 'callout', kind: 'tip', text: { vi: 'Hằng đẳng thức dùng được hai chiều. Từ trái sang phải là khai triển: (x + 3)² = x² + 6x + 9. Từ phải sang trái là viết gọn: x² + 6x + 9 = (x + 3)².', en: 'Identities work both ways. Left to right is expanding: (x + 3)² = x² + 6x + 9. Right to left is writing it compactly: x² + 6x + 9 = (x + 3)².' } }
@@ -397,7 +422,7 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: { vi: 'Sơ đồ: giữa là Hằng đẳng thức. Bốn ô: hình vuông cạnh a + b chia 4 mảnh, (a + b)² = a² + 2ab + b²; hình vuông tím trong hình vuông a với hai dải đỏ, (a − b)² = a² − 2ab + b²; chữ L ghép thành hình chữ nhật, a² − b² = (a + b)(a − b); tính nhẩm 101² = 10 201, 99² = 9 801, 49 · 51 = 2 499. Dưới cùng, ô đỏ: (a + b)² ≠ a² + b².', en: 'Map: Identities in the middle. Four boxes: the square of side a + b in 4 pieces, (a + b)² = a² + 2ab + b²; the purple square inside the square a with two red strips, (a − b)² = a² − 2ab + b²; the L rebuilt into a rectangle, a² − b² = (a + b)(a − b); mental maths 101² = 10 201, 99² = 9 801, 49 · 51 = 2 499. At the bottom, in red: (a + b)² ≠ a² + b².' },
+          alt: { vi: 'Sơ đồ: giữa là Hằng đẳng thức. Bốn ô: hình vuông cạnh a + b chia 4 mảnh, (a + b)² = a² + 2ab + b²; hình vuông tím trong hình vuông a với hai dải đỏ, (a − b)² = a² − 2ab + b²; chữ L ghép thành hình chữ nhật, a² − b² = (a + b)(a − b); tính nhẩm 101² = 10 201, 97² = 9 409, 39 · 41 = 1 599. Dưới cùng, ô đỏ: (a + b)² ≠ a² + b².', en: 'Map: Identities in the middle. Four boxes: the square of side a + b in 4 pieces, (a + b)² = a² + 2ab + b²; the purple square inside the square a with two red strips, (a − b)² = a² − 2ab + b²; the L rebuilt into a rectangle, a² − b² = (a + b)(a − b); mental maths 101² = 10 201, 97² = 9 409, 39 · 41 = 1 599. At the bottom, in red: (a + b)² ≠ a² + b².' },
           caption: { vi: 'Cả bài trong một hình.', en: 'The whole lesson in one picture.' } },
         keyPoints: [
           { svg: kpPlus, alt: { vi: 'Hình vuông cạnh a + b gồm a², hai mảnh ab, b². (a + b)² = a² + 2ab + b².', en: 'The square of side a + b is a², two ab pieces and b². (a + b)² = a² + 2ab + b².' },
@@ -406,7 +431,7 @@
             text: { vi: 'Bình phương của một hiệu: trừ 2ab nhưng vẫn cộng b².', en: 'The square of a difference: minus 2ab but still plus b².' } },
           { svg: kpDiff, alt: { vi: 'Chữ L (hình vuông a bỏ góc b²) ghép lại thành hình chữ nhật (a + b) × (a − b).', en: 'The L (square a without the corner b²) rebuilt into an (a + b) × (a − b) rectangle.' },
             text: { vi: 'Hiệu hai bình phương bằng tổng nhân với hiệu.', en: 'A difference of two squares is the sum times the difference.' } },
-          { svg: kpMental, alt: { vi: '101² = 10 000 + 200 + 1; 99² = 10 000 − 200 + 1; 49 · 51 = 2 500 − 1.', en: '101² = 10 000 + 200 + 1; 99² = 10 000 − 200 + 1; 49 · 51 = 2 500 − 1.' },
+          { svg: kpMental, alt: { vi: '101² = 10 000 + 200 + 1; 97² = 10 000 − 600 + 9; 39 · 41 = 1 600 − 1.', en: '101² = 10 000 + 200 + 1; 97² = 10 000 − 600 + 9; 39 · 41 = 1 600 − 1.' },
             text: { vi: 'Số gần số tròn thì tách ra rồi dùng hằng đẳng thức để nhẩm.', en: 'For a number near a round one, split it and use an identity.' } },
           { svg: kpTrap, alt: { vi: 'Hai đẳng thức sai bị gạch: (a + b)² = a² + b² và (a − b)² = a² − b².', en: 'Two wrong equations crossed out: (a + b)² = a² + b² and (a − b)² = a² − b².' },
             text: { vi: 'Đừng quên 2ab, và đừng nhầm (a − b)² với a² − b².', en: 'Do not forget 2ab, and do not mix up (a − b)² with a² − b².' } }
@@ -421,14 +446,14 @@
       practice: {
         questions: [
           { id: 'p-forget', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Lan viết (x + 3)² = x² + 9. Bạn ấy sai ở đâu?', en: 'Lan writes (x + 3)² = x² + 9. What did she get wrong?' },
+            prompt: { vi: 'Lan viết (3x + 2)² = 3x² + 12x + 4. Bạn ấy viết sai hạng tử nào?', en: 'Lan writes (3x + 2)² = 3x² + 12x + 4. Which term is wrong?' },
             options: [
-              { text: { vi: 'Quên 2 · x · 3; đúng là x² + 6x + 9', en: 'She forgot 2 · x · 3; it is x² + 6x + 9' }, correct: true, feedback: { vi: 'Đúng rồi. Hình vuông cạnh x + 3 có hai mảnh x · 3 mà Lan bỏ sót. Thử x = 1 sẽ thấy 16 khác 10.', en: 'Right. The square of side x + 3 has two x · 3 pieces that Lan left out. Try x = 1: 16 is not 10.' } },
-              { text: { vi: 'Không sai, bình phương từng số rồi cộng lại', en: 'Nothing: square each number, then add' }, feedback: { vi: 'Bình phương từng số thì chỉ lấy hai mảnh ở góc thôi. Thử x = 1 sẽ thấy (1 + 3)² = 16 nhưng 1 + 9 = 10.', en: 'Squaring each number only takes the two corner pieces. Try x = 1: (1 + 3)² = 16 but 1 + 9 = 10.' } },
-              { text: { vi: 'Thiếu 3x; đúng là x² + 3x + 9', en: 'She left out 3x; it is x² + 3x + 9' }, feedback: { vi: 'Con mới cộng thêm một mảnh x · 3. Hình vuông có hai mảnh như thế nên phải là 6x.', en: 'You added only one x · 3 piece. The square has two of them, so it is 6x.' } },
-              { text: { vi: 'Sai dấu; đúng là x² − 9', en: 'Wrong sign; it is x² − 9' }, feedback: { vi: 'x² − 9 là hiệu hai bình phương, bằng (x + 3)(x − 3), không phải (x + 3)².', en: 'x² − 9 is a difference of two squares, (x + 3)(x − 3), not (x + 3)².' } }
+              { text: { vi: 'Hạng tử đầu 3x²', en: 'The first term 3x²' }, correct: true, feedback: { vi: 'Đúng rồi. Vì a = 3x nên a² = (3x)² = 9x². Thử x = 1: (3 + 2)² = 25, còn 3 + 12 + 4 = 19.', en: 'Right. With a = 3x, a² = (3x)² = 9x². Try x = 1: (3 + 2)² = 25, while 3 + 12 + 4 = 19.' } },
+              { text: { vi: 'Không sai hạng tử nào', en: 'No term is wrong' }, feedback: { vi: 'Thử x = 1 thì vế trái là 5² = 25, còn vế phải là 3 + 12 + 4 = 19. Có một hạng tử sai.', en: 'Try x = 1: the left side is 5² = 25, the right side 3 + 12 + 4 = 19. One term is wrong.' } },
+              { text: { vi: 'Hạng tử giữa 12x', en: 'The middle term 12x' }, feedback: { vi: '2ab = 2 · 3x · 2 = 12x là đúng. Con kiểm tra hai hạng tử kia nhé.', en: '2ab = 2 · 3x · 2 = 12x is right. Check the other two terms.' } },
+              { text: { vi: 'Hạng tử cuối 4', en: 'The last term 4' }, feedback: { vi: 'b² = 2² = 4 là đúng. Con kiểm tra hai hạng tử kia nhé.', en: 'b² = 2² = 4 is right. Check the other two terms.' } }
             ],
-            explain: { vi: '(a + b)² có ba hạng tử a², 2ab, b². Viết thiếu 2ab là lỗi hay gặp nhất.', en: '(a + b)² has three terms: a², 2ab, b². Leaving out 2ab is the most common mistake.' } },
+            explain: { vi: 'Khi a có hệ số thì bình phương cả hệ số: (3x + 2)² = 9x² + 12x + 4.', en: 'When a has a coefficient, square the coefficient too: (3x + 2)² = 9x² + 12x + 4.' } },
 
           { id: 'p-minus', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Khai triển (2x − 1)² được biểu thức nào?', en: 'What do you get when you expand (2x − 1)²?' },
@@ -436,7 +461,7 @@
               { text: { vi: '4x² − 4x + 1', en: '4x² − 4x + 1' }, correct: true, feedback: { vi: 'Chính xác. Với a = 2x, b = 1, ta có a² = 4x², 2ab = 4x, b² = 1 và chỉ 2ab mang dấu trừ.', en: 'Right. a = 2x, b = 1: a² = 4x², 2ab = 4x, b² = 1. Only 2ab has a minus sign.' } },
               { text: { vi: '4x² − 1', en: '4x² − 1' }, feedback: { vi: 'Đây là a² − b², tức (2x + 1)(2x − 1). Con đã quên hạng tử −2ab = −4x.', en: 'That is a² − b², which is (2x + 1)(2x − 1). You forgot the term −2ab = −4x.' } },
               { text: { vi: '4x² − 4x − 1', en: '4x² − 4x − 1' }, feedback: { vi: 'Vì (−1) · (−1) = +1 nên b² luôn mang dấu cộng.', en: '(−1) · (−1) = +1, so b² always has a plus sign.' } },
-              { text: { vi: '2x² − 4x + 1', en: '2x² − 4x + 1' }, feedback: { vi: 'Bình phương của 2x là 2x · 2x = 4x². Con nhớ bình phương cả hệ số 2 nhé.', en: 'The square of 2x is 2x · 2x = 4x². The coefficient 2 must be squared too.' } }
+              { text: { vi: '4x² − 2x + 1', en: '4x² − 2x + 1' }, feedback: { vi: '2ab = 2 · 2x · 1. Con mới lấy một lần ab.', en: '2ab = 2 · 2x · 1. You took ab only once.' } }
             ],
             explain: { vi: 'Ta có (a − b)² = a² − 2ab + b². Khi a có hệ số thì bình phương cả hệ số, nên (2x)² = 4x².', en: '(a − b)² = a² − 2ab + b². When a has a coefficient, square it too: (2x)² = 4x².' } },
 
@@ -458,35 +483,35 @@
             explain: { vi: 'Có hạng tử 2ab là bình phương của một tổng hay một hiệu. Tích của tổng với hiệu là a² − b².', en: 'A 2ab term means the square of a sum or of a difference. The sum times the difference is a² − b².' } },
 
           { id: 'p-negative', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Nếu a = 2 và b = 5, tức b lớn hơn a, thì (a − b)² bằng bao nhiêu?', en: 'If a = 2 and b = 5, so b is bigger than a, what is (a − b)²?' },
+            prompt: { vi: 'Nếu a = 3 và b = 7, tức b lớn hơn a, thì (a − b)² bằng bao nhiêu?', en: 'If a = 3 and b = 7, so b is bigger than a, what is (a − b)²?' },
             options: [
-              { text: { vi: '9, vì (−3)² = 9', en: '9, because (−3)² = 9' }, correct: true, feedback: { vi: 'Đúng thế. Ta có a − b = −3 và (−3)² = 9. Dùng hằng đẳng thức cũng ra 4 − 20 + 25 = 9.', en: 'Right. a − b = −3 and (−3)² = 9. The identity also gives 4 − 20 + 25 = 9.' } },
-              { text: { vi: '−9, vì a − b là số âm', en: '−9, because a − b is negative' }, feedback: { vi: 'Bình phương của mọi số đều không âm, vì (−3) · (−3) = +9.', en: 'The square of any number is never negative: (−3) · (−3) = +9.' } },
-              { text: { vi: 'Không tính được, vì không vẽ được hình', en: 'It cannot be done: there is no picture' }, feedback: { vi: 'Hình vẽ chỉ giúp nhìn rõ khi b < a, còn phép nhân thì đúng với mọi số nên vẫn tính được.', en: 'The picture only helps when b < a. Multiplication works for every number, so it can still be done.' } },
-              { text: { vi: '21, vì b² − a² = 25 − 4', en: '21, because b² − a² = 25 − 4' }, feedback: { vi: 'Con nhầm sang hiệu hai bình phương rồi. Trong (a − b)² còn có hạng tử −2ab nữa.', en: 'You switched to a difference of two squares. (a − b)² also has the term −2ab.' } }
+              { text: { vi: '16', en: '16' }, correct: true, feedback: { vi: 'Đúng thế. a − b = −4 và (−4)² = 16. Dùng hằng đẳng thức cũng ra 9 − 42 + 49 = 16.', en: 'Right. a − b = −4 and (−4)² = 16. The identity also gives 9 − 42 + 49 = 16.' } },
+              { text: { vi: '−16', en: '−16' }, feedback: { vi: 'Bình phương của một số không bao giờ âm, vì âm nhân âm ra dương.', en: 'A square is never negative, because a negative times a negative is positive.' } },
+              { text: { vi: 'Không tính được', en: 'It cannot be done' }, feedback: { vi: 'Hình vẽ chỉ giúp khi b < a. Phép nhân thì đúng với mọi số.', en: 'The picture only helps when b < a. Multiplication works for every number.' } },
+              { text: { vi: '40', en: '40' }, feedback: { vi: 'Con lấy 49 − 9 rồi. Đó là hiệu hai bình phương, không phải bình phương của một hiệu.', en: 'You took 49 − 9. That is a difference of two squares, not the square of a difference.' } }
             ],
-            explain: { vi: '(a − b)² không bao giờ âm, và (a − b)² = (b − a)². Hằng đẳng thức đúng với mọi số, kể cả khi không vẽ được hình.', en: '(a − b)² is never negative, and (a − b)² = (b − a)². An identity holds for all numbers, even when no picture can be drawn.' } },
+            explain: { vi: '(a − b)² = (b − a)², không bao giờ âm. Hằng đẳng thức đúng với mọi số, kể cả khi không vẽ được hình.', en: '(a − b)² = (b − a)², and it is never negative. An identity holds for all numbers, even when no picture can be drawn.' } },
 
           { id: 'p-like', type: 'mcq', kind: 'connect',
-            prompt: { vi: 'Nhân (x + y)(x + y), con được x² + xy + yx + y². Vì sao gộp được xy và yx thành 2xy?', en: 'Multiplying (x + y)(x + y) gives x² + xy + yx + y². Why can xy and yx be combined into 2xy?' },
+            prompt: { vi: 'Nhân (3x + y)(3x + y) được 9x² + 3xy + 3yx + y². Gộp đơn thức đồng dạng như bài trước thì được gì?', en: 'Multiplying (3x + y)(3x + y) gives 9x² + 3xy + 3yx + y². Combine like terms as in the earlier lesson. What do you get?' },
             figure: {
-              svg: "<svg viewBox=\"0 0 400 449\" role=\"img\" aria-label=\"Sơ đồ nối đơn thức đồng dạng với hằng đẳng thức (x + y)²\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Đơn thức đồng</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"76\" font-size=\"22\">dạng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"99\" font-size=\"18\">Earlier: Like terms</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"133\" font-size=\"24\">xy  và  yx</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"158\" font-size=\"19\">xy  and  yx</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"190\" font-size=\"22\">Cùng phần biến (yx = xy)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"213\" font-size=\"18\">Same variable part (yx = xy)</text></g><path d=\"M200,237 L200,265 M193,256 L200,265 L207,256\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"271\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"305\" font-size=\"22\">Hằng đẳng thức (x + y)²</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"328\" font-size=\"18\">Identity (x + y)²</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"362\" font-size=\"24\">x² + 2xy + y²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"394\" font-size=\"22\">4 hạng tử → gộp còn 3</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"417\" font-size=\"18\">4 terms → combine to 3</text></g></svg>",
-              alt: { vi: 'Nhờ quy tắc gộp đơn thức đồng dạng ở bài Đa thức, xy + yx thu gọn thành 2xy.', en: 'Using like terms from the Polynomials lesson, xy + yx combines into 2xy.' }
+              svg: figLike,
+              alt: { vi: 'Hai hình chữ nhật cam, một mảnh rộng 3x cao y, một mảnh rộng y cao 3x, mũi tên chỉ tới dấu hỏi.', en: 'Two orange rectangles, one 3x wide and y high, the other y wide and 3x high, with an arrow to a question mark.' }
             },
             options: [
-              { text: { vi: 'Vì xy và yx là hai đơn thức đồng dạng', en: 'Because xy and yx are like terms' }, correct: true, feedback: { vi: 'Chuẩn rồi. Vì yx = xy có cùng phần biến nên ta cộng hệ số 1 + 1 = 2, được 2xy.', en: 'Right. yx = xy, the same variable part, so add the coefficients: 1 + 1 = 2, giving 2xy.' } },
-              { text: { vi: 'Vì x và y đều là biến có bậc 1', en: 'Because x and y both have degree 1' }, feedback: { vi: 'Cùng bậc vẫn chưa đủ, chẳng hạn x và y cùng bậc 1 nhưng x + y không gộp được. Hai đơn thức phải có cùng phần biến.', en: 'Same degree is not enough: x and y both have degree 1, yet x + y cannot be combined. The variable part must match.' } },
-              { text: { vi: 'Không gộp được, vì thứ tự biến khác nhau', en: 'They cannot: the letters are in a different order' }, feedback: { vi: 'Phép nhân đổi chỗ được nên yx = xy. Phần biến giống nhau nên hai đơn thức này đồng dạng.', en: 'Multiplication can be swapped: yx = xy. The variable parts match, so they are like terms.' } },
-              { text: { vi: 'Gộp được, kết quả là x²y²', en: 'Yes, and the result is x²y²' }, feedback: { vi: 'Khi cộng hai đơn thức đồng dạng, ta cộng hệ số và giữ nguyên phần biến nên xy + xy = 2xy.', en: 'Adding like terms adds the coefficients and keeps the variable part: xy + xy = 2xy.' } }
+              { text: { vi: '9x² + 6xy + y²', en: '9x² + 6xy + y²' }, correct: true, feedback: { vi: 'Chuẩn rồi. yx = xy nên 3xy + 3yx = 6xy, đúng bằng 2ab với a = 3x, b = y.', en: 'Right. yx = xy, so 3xy + 3yx = 6xy, which is 2ab with a = 3x, b = y.' } },
+              { text: { vi: '9x² + 9xy + y²', en: '9x² + 9xy + y²' }, feedback: { vi: 'Con nhân hai hệ số 3 rồi. Gộp đơn thức đồng dạng thì cộng hệ số.', en: 'You multiplied the two 3s. To combine like terms, add the coefficients.' } },
+              { text: { vi: 'Không gộp được nữa', en: 'Nothing can be combined' }, feedback: { vi: 'Phép nhân đổi chỗ được nên yx = xy. Vậy 3xy và 3yx có cùng phần biến.', en: 'Multiplication can be swapped, so yx = xy. That means 3xy and 3yx have the same variable part.' } },
+              { text: { vi: '9x² + 6x²y² + y²', en: '9x² + 6x²y² + y²' }, feedback: { vi: 'Cộng đơn thức đồng dạng thì giữ nguyên phần biến, không cộng số mũ.', en: 'Adding like terms keeps the variable part; the exponents are not added.' } }
             ],
-            explain: { vi: 'Gom đơn thức đồng dạng ở bài trước chính là bước biến ab + ba thành 2ab trong hằng đẳng thức.', en: 'Combining like terms from the last lesson is exactly the step that turns ab + ba into 2ab.' } },
+            explain: { vi: 'Gộp hai tích chéo bằng nhau chính là chỗ sinh ra 2ab trong hằng đẳng thức.', en: 'Combining the two equal cross products is exactly where 2ab comes from in the identity.' } },
 
           { id: 'p-99', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Tính nhẩm 99² bằng hằng đẳng thức. Kết quả là bao nhiêu?', en: 'Work out 99² in your head with an identity. What is it?' },
             answer: 9801, tolerance: 0,
             commonErrors: [
-              { value: 9999, feedback: { vi: 'Con nhầm (a − b)² = a² − b² nên quên mất −2ab. Phải tính là 10 000 − 200 + 1.', en: 'You used (a − b)² = a² − b² and forgot −2ab. It is 10 000 − 200 + 1.' } },
-              { value: 9799, feedback: { vi: 'Dấu của b² luôn là dấu cộng vì (−1)² = +1. Phải tính là 10 000 − 200 + 1.', en: 'b² always has a plus sign: (−1)² = +1. It is 10 000 − 200 + 1.' } },
+              { value: 9999, feedback: { vi: 'Con nhầm (a − b)² = a² − b² nên quên mất −2ab.', en: 'You used (a − b)² = a² − b² and forgot −2ab.' } },
+              { value: 9799, feedback: { vi: 'Dấu của b² luôn là dấu cộng vì (−1)² = +1.', en: 'b² always has a plus sign: (−1)² = +1.' } },
               { value: 9800, feedback: { vi: 'Con quên cộng b² = 1.', en: 'You forgot to add b² = 1.' } },
               { value: 10201, feedback: { vi: 'Đó là 101². Vì 99 = 100 − 1 nên 2ab phải mang dấu trừ.', en: 'That is 101². Since 99 = 100 − 1, the 2ab term has a minus sign.' } }
             ],
@@ -504,16 +529,15 @@
             wrongFeedback: { vi: 'Con tách số trước thì mới biết a, b là bao nhiêu. Sau đó mới áp dụng hằng đẳng thức, tính từng hạng tử rồi cộng lại.', en: 'Split the number first, so you know a and b. Then apply the identity, work out each term and add.' },
             explain: { vi: 'Tách thành số tròn cộng phần lẻ, áp dụng (a + b)², tính ba hạng tử rồi cộng lại, ta được 102² = 10 404.', en: 'Split into a round number plus a bit, apply (a + b)², work out three terms, add: 102² = 10 404.' } },
 
-          /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương II, Bài 6, nguồn mở đợt 3 nhóm N; words and pictures our own) */
           { id: 'm8-id-whatif-plot-2m', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Mảnh đất hình vuông cạnh 20 m trong bài: nếu mỗi cạnh mở rộng thêm 2 m thay vì 1 m, diện tích tăng thêm bao nhiêu mét vuông?', en: 'For the 20 m square plot in the lesson, if each side is extended by 2 m instead of 1 m, by how many square metres does the area increase?' },
-            figure: { svg: figPlot2, alt: { vi: 'Mảnh đất hình vuông cạnh 20 m vẽ đúng tỉ lệ, mở rộng thêm 2 m ở hai cạnh kèm ô góc 2 m nhân 2 m và dấu hỏi phần diện tích tăng thêm.', en: 'A 20 m square plot drawn to scale, extended by 2 m along two sides with a 2 m by 2 m corner square and a question mark for the added area.' } },
+            prompt: { vi: 'Mảnh đất vuông cạnh 10 m, mỗi cạnh định nới thêm 3 m. Nếu nới gấp đôi, tức thêm 6 m, thì phần nào có diện tích gấp 4 lần?', en: 'A square plot of side 10 m was going to grow 3 m on each side. If it grows twice as much, 6 m, which part becomes 4 times as large?' },
+            figure: { svg: figPlot2, alt: { vi: 'Mảnh đất vuông cạnh 10 m vẽ đúng tỉ lệ. Nét liền là phần nới thêm 3 m, nét đứt là phần nới thêm 6 m.', en: 'A 10 m square plot drawn to scale. Solid lines show 3 m added to each side, dashed lines 6 m added.' } },
             options: [
-              { text: { vi: '84 m²', en: '84 m²' }, correct: true, feedback: { vi: 'Đúng! Phần tăng gồm hai dải 20 × 2 và ô góc 2 × 2: 2·20·2 + 2² = 80 + 4 = 84 m².', en: 'Right! The added area has two 20 × 2 strips plus a 2 × 2 corner: 2·20·2 + 2² = 80 + 4 = 84 m².' } },
-              { text: { vi: '80 m²', en: '80 m²' }, feedback: { vi: '80 m² mới là hai dải bên (2·20·2 = 80), còn thiếu ô vuông góc 2 × 2 = 4 m² ở góc mở rộng.', en: '80 m² only counts the two side strips (2·20·2 = 80) and misses the 2 × 2 = 4 m² corner square.' } },
-              { text: { vi: '44 m²', en: '44 m²' }, feedback: { vi: '44 m² mới cộng một dải 20 × 2 và góc 2 × 2, quên mất dải mở rộng ở cạnh vuông góc còn lại.', en: '44 m² counts only one 20 × 2 strip plus the 2 × 2 corner, missing the second strip along the other side.' } }
+              { text: { vi: 'Ô vuông ở góc', en: 'The corner square' }, correct: true, feedback: { vi: 'Đúng! Ô góc có cả hai cạnh cùng gấp đôi: 3² = 9 m² thành 6² = 36 m².', en: 'Right! Both sides of the corner square double: 3² = 9 m² becomes 6² = 36 m².' } },
+              { text: { vi: 'Hai dải dọc hai cạnh', en: 'The two side strips' }, feedback: { vi: 'Mỗi dải vẫn dài 10 m, chỉ bề rộng gấp đôi. Con thử tính diện tích một dải trước và sau.', en: 'Each strip is still 10 m long; only its width doubles. Work out one strip before and after.' } },
+              { text: { vi: 'Toàn bộ phần nới thêm', en: 'The whole added part' }, feedback: { vi: 'Phần nới thêm có nhiều mảnh, các mảnh không tăng như nhau. Con tính riêng từng mảnh nhé.', en: 'The added part has several pieces, and they do not grow equally. Work out each piece separately.' } }
             ],
-            explain: { vi: 'Cạnh mới là 20 + 2 = 22 m. Phần diện tích tăng là (20 + 2)² − 20² = 2·20·2 + 2² = 80 + 4 = 84 m².', en: 'The new side is 20 + 2 = 22 m. The increase is (20 + 2)² − 20² = 2·20·2 + 2² = 80 + 4 = 84 m².' } }
+            explain: { vi: 'Phần nới thêm là 2ab + b². Khi b gấp đôi, 2ab chỉ gấp đôi (60 → 120 m²), còn b² gấp 4 (9 → 36 m²).', en: 'The added part is 2ab + b². When b doubles, 2ab only doubles (60 → 120 m²), but b² is 4 times as large (9 → 36 m²).' } }
         ]
       },
 
@@ -529,7 +553,7 @@
               { value: 1, feedback: { vi: '1 m² chỉ là góc nhỏ b² thôi. Con còn thiếu hai dải 20 × 1 dọc hai cạnh nữa.', en: '1 m² is only the small corner b². There are also two 20 × 1 strips along two sides.' } },
               { value: 40, feedback: { vi: 'Con tính được hai dải 20 × 1 rồi, nhưng quên mất góc 1 × 1.', en: 'You counted the two 20 × 1 strips but forgot the 1 × 1 corner.' } },
               { value: 21, feedback: { vi: 'Con mới tính một dải 20 × 1 và góc nhỏ, trong khi có tới hai dải như thế.', en: 'You counted only one 20 × 1 strip and the corner. There are two strips.' } },
-              { value: 441, feedback: { vi: '441 m² là diện tích cả mảnh đất mới (21²), còn đề hỏi phần tăng thêm là 441 − 400.', en: '441 m² is the whole new plot (21²). The question asks how much it grew: 441 − 400.' } }
+              { value: 441, feedback: { vi: '441 m² là diện tích cả mảnh đất mới (21²), còn đề chỉ hỏi phần tăng thêm.', en: '441 m² is the whole new plot (21²). The question asks only how much it grew.' } }
             ],
             wrongFeedback: { vi: 'Phần tăng thêm là 2ab + b² với a = 20, b = 1.', en: 'The extra part is 2ab + b² with a = 20, b = 1.' },
             explain: { vi: '21² − 20² = 2 · 20 · 1 + 1² = 41 m².', en: '21² − 20² = 2 · 20 · 1 + 1² = 41 m².' } },
@@ -538,10 +562,10 @@
             figure: { svg: figPond, alt: { vi: 'Sân hình vuông cạnh 12 m, giữa sân là bể nước hình vuông cạnh 8 m, lối đi rộng 2 m bao quanh, vẽ đúng tỉ lệ.', en: 'A square yard of side 12 m with a square pond of side 8 m in the middle and a 2 m path all round, drawn to scale.' } },
             prompt: { vi: 'Bể nước hình vuông cạnh 8 m nằm giữa sân hình vuông cạnh 12 m. Phép tính nào cho đúng diện tích phần sân quanh bể?', en: 'A square pond of side 8 m sits in the middle of a square yard of side 12 m. Which calculation gives the area of the yard around the pond?' },
             options: [
-              { text: { vi: '(12 + 8)(12 − 8) = 80 m²', en: '(12 + 8)(12 − 8) = 80 m²' }, correct: true, feedback: { vi: 'Đúng rồi. Phần sân là 12² − 8², mà hiệu hai bình phương bằng tổng nhân hiệu nên là 20 · 4 = 80.', en: 'Right. The yard is 12² − 8², and a difference of two squares is the sum times the difference: 20 · 4 = 80.' } },
-              { text: { vi: '(12 − 8)² = 16 m²', en: '(12 − 8)² = 16 m²' }, feedback: { vi: '(12 − 8)² là hình vuông cạnh 4 m, không phải phần sân. Con nhầm a² − b² với (a − b)².', en: '(12 − 8)² is a square of side 4 m, not the yard. You mixed up a² − b² with (a − b)².' } },
-              { text: { vi: '12² + 8² = 208 m²', en: '12² + 8² = 208 m²' }, feedback: { vi: 'Phần sân là cả sân bớt đi bể nước nên con phải trừ, tức 144 − 64.', en: 'The yard part is the whole yard minus the pond, so subtract: 144 − 64.' } },
-              { text: { vi: '4 · 12 · 2 = 96 m²', en: '4 · 12 · 2 = 96 m²' }, feedback: { vi: 'Bốn dải 12 × 2 chồng lên nhau ở bốn góc, mỗi góc 4 m² bị tính hai lần nên thừa 16 m².', en: 'The four 12 × 2 strips overlap at the four corners; each 4 m² corner is counted twice. That is 16 m² too many.' } }
+              { text: { vi: '(12 + 8)(12 − 8)', en: '(12 + 8)(12 − 8)' }, correct: true, feedback: { vi: 'Đúng rồi. Phần sân là 12² − 8² = (12 + 8)(12 − 8) = 20 · 4 = 80 m².', en: 'Right. The yard is 12² − 8² = (12 + 8)(12 − 8) = 20 · 4 = 80 m².' } },
+              { text: { vi: '(12 − 8)(12 − 8)', en: '(12 − 8)(12 − 8)' }, feedback: { vi: '(12 − 8)² = 16 m² là hình vuông cạnh 4 m, không phải phần sân. Con nhầm a² − b² với (a − b)².', en: '(12 − 8)² = 16 m² is a square of side 4 m, not the yard. You mixed up a² − b² with (a − b)².' } },
+              { text: { vi: '12² + 8²', en: '12² + 8²' }, feedback: { vi: 'Phần sân là cả sân bớt đi bể nước nên phải trừ (144 − 64 = 80 m²), không cộng thành 208 m².', en: 'The yard is the whole yard minus the pond, so subtract (144 − 64 = 80 m²) instead of adding to 208 m².' } },
+              { text: { vi: '4 · 12 · 2', en: '4 · 12 · 2' }, feedback: { vi: 'Bốn dải 12 × 2 cho 96 m² vì bốn góc 4 m² bị tính hai lần nên thừa 16 m².', en: 'Four 12 × 2 strips give 96 m² because the four 4 m² corners are counted twice, adding 16 m² too much.' } }
             ],
             explain: { vi: 'Khoét một hình vuông khỏi một hình vuông thì phần còn lại là a² − b² = (a + b)(a − b).', en: 'Cutting one square out of another leaves a² − b² = (a + b)(a − b).' } },
 
@@ -555,7 +579,6 @@
             wrongFeedback: { vi: '49 và 51 cách đều 50. Dùng (a − b)(a + b) = a² − b² với a = 50, b = 1.', en: '49 and 51 are the same distance from 50. Use (a − b)(a + b) = a² − b² with a = 50, b = 1.' },
             explain: { vi: '49 · 51 = (50 − 1)(50 + 1) = 2 500 − 1 = 2 499 nghìn đồng.', en: '49 · 51 = (50 − 1)(50 + 1) = 2 500 − 1 = 2 499 thousand dong.' } },
 
-          /* Added 12/12/2026 (Tự soạn theo SGK Toán 8 KNTT, Chương II, Bài 6, nguồn mở đợt 3 nhóm N; words and pictures our own) */
           { id: 'm8-id-apply-tarp-area', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Tấm bạt hình vuông cạnh 10 m được sửa thành hình chữ nhật dài thêm 2 m và rộng bớt 2 m. Diện tích tấm bạt mới thay đổi thế nào?', en: 'A 10 m square tarp is reshaped into a rectangle 2 m longer and 2 m narrower. How does its area change?' },
             figure: { svg: figTarp, alt: { vi: 'Hình vuông cạnh 10 m bên trái biến đổi sang hình chữ nhật dài 12 m, rộng 8 m bên phải kèm dấu hỏi so sánh diện tích.', en: 'A 10 m square on the left reshaped into a 12 m by 8 m rectangle on the right with a question mark comparing areas.' } },
@@ -580,8 +603,8 @@
             back: { vi: 'Cắt góc b² khỏi hình vuông a², cắt chữ L làm hai rồi ghép lại, ta được hình chữ nhật dài a + b, rộng a − b.', en: 'Cut the corner b² from the square a², cut the L in two and rebuild it. You get a rectangle a + b long and a − b wide.' } },
           { id: 'myth-minus', front: { vi: 'Một bạn viết (a − b)² = a² − b². Con hãy lấy một ví dụ chứng tỏ bạn ấy sai.', en: 'A friend writes (a − b)² = a² − b². Give an example that shows it is wrong.' },
             back: { vi: 'Với a = 5, b = 2, ta có (5 − 2)² = 9, còn 25 − 4 = 21.', en: 'Take a = 5, b = 2: (5 − 2)² = 9, but 25 − 4 = 21.' } },
-          { id: 'mental', front: { vi: 'Tính nhẩm 101² và 49 · 51 như thế nào?', en: 'How do you work out 101² and 49 · 51 in your head?' },
-            back: { vi: '101² = 10 000 + 200 + 1 = 10 201. 49 · 51 = 50² − 1² = 2 499.', en: '101² = 10 000 + 200 + 1 = 10 201. 49 · 51 = 50² − 1² = 2 499.' } },
+          { id: 'mental', front: { vi: 'Tính nhẩm 101² và 39 · 41 như thế nào?', en: 'How do you work out 101² and 39 · 41 in your head?' },
+            back: { vi: '101² = 10 000 + 200 + 1 = 10 201. 39 · 41 = 40² − 1² = 1 599.', en: '101² = 10 000 + 200 + 1 = 10 201. 39 · 41 = 40² − 1² = 1 599.' } },
           { id: 'swap', front: { vi: 'Vì sao (b − a)² = (a − b)²?', en: 'Why is (b − a)² = (a − b)²?' },
             back: { vi: 'b − a và a − b là hai số đối, mà hai số đối có cùng bình phương.', en: 'b − a and a − b are opposites, and opposites have the same square.' } },
           { id: 'link-like', front: { vi: 'Đơn thức đồng dạng giúp gì khi khai triển (a + b)²?', en: 'How do like terms help when you expand (a + b)²?' },

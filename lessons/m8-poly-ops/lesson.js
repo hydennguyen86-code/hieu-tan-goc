@@ -1,5 +1,4 @@
-/* [Opus] m8-poly-ops - Cộng, trừ, nhân, chia đa thức (Toán 8 KNTT, Chương I). Original text and figures;
- * the textbook is used only for scope, order and terminology.
+/* [Opus] m8-poly-ops - Cộng, trừ, nhân, chia đa thức (Chương trình GDPT 2018 lớp 8). Original text and figures.
  * Same picture language as m8-polynomials: algebra tiles x² (blue), x (teal), 1 (yellow), a red tile is negative.
  *   tiles   : <rect class="tile k-x2|k-x|k-one pos|neg[ ghost]">, side x = 3.2 units (x is unknown, not a whole number)
  *   regions : <rect class="region" data-term="3x" data-w=".." data-h=".."> outline one product of an area model (w, h in units)
@@ -8,7 +7,7 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
+  var KL = root.KL, card = KL.svg.card, arrow = KL.svg.arrow;
   var M = KL.widgets['m8-poly-ops/mul-grid'].model;
   var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9', TEAL = '#0f766e', AMBER = '#f59e0b';
   var RX = 3.2;                                  // side x of a tile, in units (same as m8-polynomials)
@@ -17,13 +16,30 @@
   function q(vi, en) { return { vi: vi, en: en }; }
   function r1(v) { return Math.round(v * 10) / 10; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var fs = Math.max(21, opts.size || 21);
+    var anchor = opts.anchor || 'middle';
+    var weight = opts.weight || 800;
+    var fill = opts.fill || INK;
+    if (String(vi) === String(en)) {
+      return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + KL.svg.esc(String(vi)) + '</text>';
+    }
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + KL.svg.esc(String(vi)) + '</text>' +
+      '<text class="en" x="' + r1(x) + '" y="' + r1(y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="600" fill="' + fill + '" opacity="0.82">' + KL.svg.esc(String(en)) + '</text>' +
+      '</g>';
+  }
   /** One-line label (formulas read the same in both languages). parts: string or [[text, colour], ...] */
   function F(x, y, parts, size, color, anchor) {
+    var fs = Math.max(18, size || 22);
     var inner = typeof parts === 'string' ? parts : parts.map(function (p) { return '<tspan fill="' + (p[1] || INK) + '">' + p[0] + '</tspan>'; }).join('');
-    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 22) + '" font-weight="800" fill="' + (color || INK) +
+    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + fs + '" font-weight="800" fill="' + (color || INK) +
       '" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + inner + '</text>';
   }
-  function L(x, y, vi, en, size, fill) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: fill || INK }); }
+  function L(x, y, vi, en, size, fill) { return T(x, y, vi, en, { size: Math.max(21, size || 21), weight: 800, fill: fill || INK }); }
   function tick(x, y, k) { k = k || 1; return '<path d="M' + x + ',' + y + ' l' + 10 * k + ',' + 12 * k + ' l' + 20 * k + ',-' + 26 * k + '" fill="none" stroke="' + GREEN + '" stroke-width="' + 5 * k + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
   function cross(x, y, k) { k = k || 1; var d = 22 * k; return '<path d="M' + x + ',' + y + ' l' + d + ',' + d + ' M' + (x + d) + ',' + y + ' l-' + d + ',' + d + '" stroke="' + RED + '" stroke-width="' + 5 * k + '" stroke-linecap="round"/>'; }
 
@@ -37,9 +53,9 @@
     var s = '<rect class="tile k-' + kind + (neg ? ' neg' : ' pos') + (opts.ghost ? ' ghost' : '') + '" x="' + r1(px) + '" y="' + r1(py) + '" width="' + w + '" height="' + h +
       '" rx="3" fill="' + (opts.ghost ? '#fff' : fill) + '" stroke="' + edge + '" stroke-width="2.5"' + (opts.ghost ? ' stroke-dasharray="5 4" opacity="0.8"' : '') + '/>';
     if (opts.label !== false) {
-      var f = Math.min(opts.font || 18, w < 30 ? 18 : 99);   // 18 everywhere; a wide label on a narrow tile is squeezed below
+      var f = Math.min(Math.max(18, opts.font || 18), w < 30 ? 18 : 99);
       s += '<text x="' + r1(px + w / 2) + '" y="' + r1(py + h / 2 + f * 0.36) + '" text-anchor="middle" font-size="' + f + '" font-weight="800" fill="' + (neg ? '#7f1d1d' : INK) + '"' +
-        (0.6 * f * ((neg ? '−' : '') + LAB[kind]).length > w - 3 ? ' textLength="' + r1(w - 3) + '" lengthAdjust="spacingAndGlyphs"' : '') +   // a label wider than its tile ('−x') is squeezed, same height
+        (0.6 * f * ((neg ? '−' : '') + LAB[kind]).length > w - 3 ? ' textLength="' + r1(w - 3) + '" lengthAdjust="spacingAndGlyphs"' : '') +
         (opts.ghost ? ' opacity="0.6"' : '') + '>' + (neg ? '−' : '') + LAB[kind] + '</text>';
     }
     if (opts.ghost) s += '<path d="M' + r1(px) + ',' + r1(py) + ' L' + r1(px + w) + ',' + r1(py + h) + '" stroke="#b91c1c" stroke-width="2" opacity="0.7"/>';
@@ -101,7 +117,7 @@
     return card('<rect x="' + x0 + '" y="' + y0 + '" width="' + (X + 3 * u) + '" height="' + (X + 2 * u) + '" fill="#fff" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="7 5"/>' +
       tile('x2', 1, x0, y0, u, { font: 22 }) + F(x0 + X + 30, y0 + 40, '?', 28, PURPLE) + F(x0 + 32, y0 + X + 30, '?', 24, PURPLE) +
       barsTop(x0, y0 - 12, [[X, 'x', BLUE], [3 * u, '3', ORANGE]]) + barsLeft(x0 - 12, y0, [[X, 'x', BLUE], [2 * u, '2', ORANGE]]) +
-      F(292, 76, '(x + 2)(x + 3)', 22) + F(292, 124, '= x² + 6 ?', 26, RED) + L(292, 176, 'Minh tính thế', 'Minh says so', 18, MUTED), 220);
+      F(292, 76, '(x + 2)(x + 3)', 22) + F(292, 124, '= x² + 6 ?', 26, RED) + L(292, 178, 'Minh tính thế', 'Minh says so', 21, MUTED), 232);
   })();
 
   /* ================= chain A: add and subtract ================= */
@@ -115,24 +131,24 @@
     var b = tileRow([['x2', 1], ['x2', 1], ['x', 1]], 40, 252, u, 18);
     var c = tileRow([['x', 1, true], ['x', -1, true]], b.end + 40, 252, u, 18);
     s += b.svg + c.svg + F(c.end + 30, 222, '= 0', 20, RED);
-    return card(s + F(200, 284, '= 2x² + x', 26, GREEN), 298);
+    return card(s + F(200, 286, '= 2x² + x', 26, GREEN), 302);
   })();
   /* −(x² − 2x + 1): every tile turns over: −x², +x, +x, −1 */
   var picFlip = (function () {
-    var u = 24, s = F(200, 34, '−(x² − 2x + 1)', 26), xs = [], x = 80, list = [['x2', 1], ['x', -1], ['x', -1], ['one', 1]];
-    s += '<rect x="66" y="44" width="' + r1(RX * u + 3 * u + 3 * 8 + 28) + '" height="96" rx="10" fill="none" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="7 5"/>' + F(44, 104, '−', 40, RED);
+    var u = 24, s = F(200, 34, '−(x² − 2x + 1)', 26), xs = [], x = 64, list = [['x2', 1], ['x', -1], ['x', -1], ['one', 1]];
+    s += '<rect x="52" y="44" width="' + r1(RX * u + 3 * u + 3 * 8 + 24) + '" height="96" rx="10" fill="none" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="7 5"/>' + F(32, 104, '−', 40, RED);
     list.forEach(function (t) { xs.push(x); s += tileOn(t[0], t[1], x, 130, u, { font: 18 }); x += tileSize(t[0]).w * u + 8; });
     list.forEach(function (t, i) {
       var cx = r1(xs[i] + tileSize(t[0]).w * u / 2);
       s += arrow(cx, 146, cx, 170, AMBER, 3.5) + tileOn(t[0], -t[1], xs[i], 256, u, { font: 18 });
     });
-    s += L(330, 160, 'lật mặt mọi thẻ', 'turn every tile over', 18, ORANGE);
-    return card(s + F(200, 290, '= −x² + 2x − 1', 26, GREEN), 304);
+    s += L(320, 166, 'lật mọi thẻ', 'flip all tiles', 21, ORANGE);
+    return card(s + F(200, 290, '= −x² + 2x − 1', 26, GREEN), 308);
   })();
   var picSub = card(F(200, 46, '(3x² + 2x − 1) − (x² − 2x + 1)', 21) +
-    F(194, 110, '= 3x² + 2x − 1', 20, INK, 'end') + '<rect x="200" y="84" width="164" height="38" rx="8" fill="#fff7ed" stroke="' + AMBER + '" stroke-width="3" stroke-dasharray="6 4"/>' +
-    F(206, 110, '− x² + 2x − 1', 20, ORANGE, 'start') +
-    L(282, 150, 'đổi dấu cả 3 hạng tử', 'all 3 terms change sign', 18, ORANGE) + F(200, 204, '= 2x² + 4x − 2', 28, GREEN), 220);
+    F(194, 106, '= 3x² + 2x − 1', 20, INK, 'end') + '<rect x="200" y="80" width="164" height="38" rx="8" fill="#fff7ed" stroke="' + AMBER + '" stroke-width="3" stroke-dasharray="6 4"/>' +
+    F(206, 106, '− x² + 2x − 1', 20, ORANGE, 'start') +
+    L(246, 152, 'đổi dấu cả 3 hạng tử', 'all 3 change sign', 21, ORANGE) + F(200, 218, '= 2x² + 4x − 2', 28, GREEN), 236);
 
   /* ================= chain B: monomial times monomial ================= */
   var picXX = (function () {
@@ -140,7 +156,7 @@
     s += tile('x2', 1, 40, 36, u, { font: 24 }) + barsTop(40, 26, [[X, 'x', BLUE]], 18) + barsLeft(30, 36, [[X, 'x', BLUE]], 18);
     s += tile('x', 1, 236, 36, u, { font: 18 }) + tile('x', 1, 268, 36, u, { font: 18 }) + barsLeft(226, 36, [[X, 'x', TEAL]], 18);
     s += F(78, 150, 'x · x = x²', 24, BLUE) + F(266, 150, 'x + x = 2x', 24, TEAL) + F(172, 82, '≠', 34, RED);
-    return card(s + L(200, 192, 'nhân: hình vuông; cộng: ghép dài', 'times: a square; plus: a longer strip', 18, MUTED), 220);
+    return card(s + L(200, 192, 'nhân: vuông; cộng: ghép dài', 'times: square; plus: strip', 21, MUTED), 238);
   })();
   var picPow = (function () {
     var s = F(71, 36, 'x²', 24, BLUE) + F(200, 36, 'x³', 24, BLUE);
@@ -151,12 +167,13 @@
     s += arrow(148, 100, 148, 124, MUTED, 4);
     [64, 106, 148, 190, 232].forEach(function (cx) { s += xx(cx, 150, 'f5'); });
     s += F(330, 84, '2 + 3 = 5', 22, GREEN) + F(330, 160, '= x⁵', 32, GREEN);
-    return card(s + L(200, 192, 'không phải x⁶', 'not x⁶', 20, RED), 220);
+    return card(s + L(200, 198, 'không phải x⁶', 'not x⁶', 21, RED), 242);
   })();
-  var picMono = card(F(200, 50, '2x · 3x²', 32) + arrow(200, 62, 200, 84, MUTED, 4) +
-    F(200, 114, [['(2 · 3)', ORANGE], [' · ', INK], ['(x · x²)', BLUE]], 26) + arrow(200, 126, 200, 150, MUTED, 4) +
-    L(78, 150, 'nhân hệ số', 'multiply numbers', 18, ORANGE) + L(322, 150, 'cộng số mũ', 'add exponents', 18, BLUE) +
-    F(200, 196, '= 6x³', 36, GREEN), 220);
+  /* 3x · 4x² = 12x³ (changed from 2x · 3x² = 6x³ so "= 6" is not leaked to p-expand) */
+  var picMono = card(F(200, 44, '3x · 4x²', 32) + arrow(200, 56, 200, 78, MUTED, 4) +
+    F(200, 108, [['(3 · 4)', ORANGE], [' · ', INK], ['(x · x²)', BLUE]], 26) + arrow(200, 120, 200, 144, MUTED, 4) +
+    L(112, 172, 'nhân hệ số', 'multiply coefficients', 21, ORANGE) + L(310, 172, 'cộng số mũ', 'add exponents', 21, BLUE) +
+    F(200, 238, '= 12x³', 34, GREEN), 256);
 
   /* ================= chain C: polynomial times polynomial ================= */
   /* x(x + 3): one x² tile and 3 x tiles standing, height x (u = 22) */
@@ -166,7 +183,7 @@
     s += region(x0, y0, X, X, 'x²', RX, RX) + region(x0 + X, y0, 3 * u, X, '3x', 3, RX);
     s += barsTop(x0, y0 - 10, [[X, 'x', BLUE], [3 * u, '3', ORANGE]], 18) + barsLeft(x0 - 10, y0, [[X, 'x', BLUE]], 18);
     s += F(306, 80, 'x(x + 3)', 26) + F(306, 128, '= x² + 3x', 26, GREEN);
-    return card(s + L(200, 172, 'x nhân với từng hạng tử', 'x times each term', 19, INK), 220);
+    return card(s + L(200, 174, 'x nhân với từng hạng tử', 'x times each term', 21, INK), 224);
   })();
   /* (x + 2)(x + 3): x² | 3 x tiles standing / 2 x tiles lying | 6 unit tiles (u = 24, x = 76.8 px) */
   function rectXp2Xp3(x0, y0, u, big) {
@@ -175,7 +192,7 @@
     for (j = 0; j < 2; j++) s += tile('x', 1, x0, y0 + X + j * u, u, { turn: true, label: false });
     for (i = 0; i < 3; i++) for (j = 0; j < 2; j++) s += tile('one', 1, x0 + X + i * u, y0 + X + j * u, u, { label: false });
     s += region(x0, y0, X, X, 'x²', RX, RX) + region(x0 + X, y0, 3 * u, X, '3x', 3, RX) + region(x0, y0 + X, X, 2 * u, '2x', RX, 2) + region(x0 + X, y0 + X, 3 * u, 2 * u, '6', 3, 2);
-    var f = big || 22;
+    var f = Math.max(18, big || 22);
     s += F(r1(x0 + X / 2), r1(y0 + X / 2 + 8), 'x²', f + 2, BLUE) + F(r1(x0 + X + 1.5 * u), r1(y0 + X / 2 + 8), '3x', f, TEAL) +
       (u >= 22 ? F(r1(x0 + X / 2), r1(y0 + X + u / 2 + 6.5), '2x', 18, TEAL) : F(r1(x0 + X / 2), r1(y0 + X + u + 8), '2x', f, TEAL)) + F(r1(x0 + X + 1.5 * u), r1(y0 + X + u + 8), '6', f, '#92400e');
     return s;
@@ -192,27 +209,27 @@
     var s = gridPiece(x0, y0, u, 0, 0, 4, 4, 'x2', '16') + gridPiece(x0, y0, u, 4, 0, 3, 4, 'x', '12') + gridPiece(x0, y0, u, 0, 4, 4, 2, 'x', '8') + gridPiece(x0, y0, u, 4, 4, 3, 2, 'one', '6');
     s += barsTop(x0, y0 - 10, [[4 * u, '4', BLUE], [3 * u, '3', ORANGE]], 18) + barsLeft(x0 - 10, y0, [[4 * u, '4', BLUE], [2 * u, '2', ORANGE]], 18);
     s += F(296, 52, 'x = 4', 22, MUTED) + F(296, 92, '6 · 7 = 42', 24) + F(296, 130, '16 + 12 + 8 + 6', 20) + F(296, 162, '= 42', 22, GREEN) +
-      F(276, 204, 'x² + 6 = 22', 20, RED) + cross(346, 186, 0.8);
+      F(272, 204, 'x² + 6 = 22', 20, RED) + cross(346, 186, 0.8);
     return card(s, 220);
   })();
-  /* (2x − 1)(x + 3) as a table: 2x², 6x, −x, −3 */
+  /* (2x − 1)(x + 3) as a table: 2x², 6x, −x, −3 (not to scale, explicitly labelled) */
   var picTable = (function () {
-    var x0 = 16, y0 = 34, hw = 60, cw = 72, hh = 40, ch = 50, s = '';
+    var x0 = 16, y0 = 26, hw = 60, cw = 72, hh = 40, ch = 48, s = '';
     function cellBox(x, y, w, h, fill) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="#94a3b8" stroke-width="1.5"/>'; }
     s += cellBox(x0, y0, hw, hh, '#f1f5f9') + F(x0 + hw / 2, y0 + 28, '×', 24, MUTED);
     [['x', '#ccfbf1'], ['3', '#fef3c7']].forEach(function (c, j) { s += cellBox(x0 + hw + j * cw, y0, cw, hh, '#f1f5f9') + F(x0 + hw + j * cw + cw / 2, y0 + 28, c[0], 22); });
     var rows = [['2x', [[2, 2], [6, 1]]], ['−1', [[-1, 1], [-3, 0]]]];
     rows.forEach(function (r, i) {
       var y = y0 + hh + i * ch;
-      s += cellBox(x0, y, hw, ch, '#f1f5f9') + F(x0 + hw / 2, y + 33, r[0], 22, r[0].charAt(0) === '−' ? RED : INK);
+      s += cellBox(x0, y, hw, ch, '#f1f5f9') + F(x0 + hw / 2, y + 32, r[0], 22, r[0].charAt(0) === '−' ? RED : INK);
       r[1].forEach(function (p, j) {
         var t = M.term(p[0], p[1]), c = M.colour(t);
         s += '<rect class="cell k-' + p[1] + '-0" x="' + (x0 + hw + j * cw) + '" y="' + y + '" width="' + cw + '" height="' + ch + '" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="2"/>' +
-          F(x0 + hw + j * cw + cw / 2, y + 33, M.formatTerm(t), 22, p[0] < 0 ? '#7f1d1d' : INK);
+          F(x0 + hw + j * cw + cw / 2, y + 32, M.formatTerm(t), 22, p[0] < 0 ? '#7f1d1d' : INK);
       });
     });
-    s += F(306, 64, '(2x − 1)(x + 3)', 19) + F(306, 104, '= 2x² + 6x', 20) + F(306, 136, '− x − 3', 20, RED) + F(306, 186, '= 2x² + 5x − 3', 21, GREEN);
-    return card(s + L(118, 196, 'số âm: giữ dấu', 'negatives: keep the sign', 18, MUTED), 220);
+    s += F(310, 56, '(2x − 1)(x + 3)', 19) + F(310, 96, '= 2x² + 6x', 20) + F(310, 128, '− x − 3', 20, RED) + F(310, 166, '= 2x² + 5x − 3', 20, GREEN);
+    return card(s + L(200, 206, 'không theo tỉ lệ; giữ dấu', 'not to scale; keep signs', 21, MUTED), 252);
   })();
 
   /* ================= chain D: division by a monomial ================= */
@@ -223,15 +240,16 @@
     s += '<line x1="46" y1="108" x2="264" y2="108" stroke="' + INK + '" stroke-width="3"/>';
     [100, 136].forEach(function (cx) { s += xx(cx, 138, 'bot', true); });
     s += F(330, 70, '6 : 2 = 3', 22, ORANGE) + F(330, 112, '5 − 2 = 3', 22, BLUE) + F(330, 168, '= 3x³', 32, GREEN);
-    return card(s + L(156, 196, 'gạch các cặp x giống nhau', 'cross out matching x pairs', 18, MUTED), 220);
+    return card(s + L(200, 204, 'gạch các cặp x giống nhau', 'cross out matching x pairs', 21, MUTED), 250);
   })();
+  /* (8x³ − 6x² + 4x) : 2x = 4x² − 3x + 2 (distinct from p-div's 3x² − 2x + 1) */
   var picDivPoly = (function () {
-    var s = F(200, 36, '(6x³ − 4x² + 2x) : 2x', 24), top = [[6, 3], [-4, 2], [2, 1]], bot = [[3, 2], [-2, 1], [1, 0]], cx = [86, 200, 314];
+    var s = F(200, 36, '(8x³ − 6x² + 4x) : 2x', 24), top = [[8, 3], [-6, 2], [4, 1]], bot = [[4, 2], [-3, 1], [2, 0]], cx = [86, 200, 314];
     top.forEach(function (t, i) {
       s += chip(t[0], t[1], cx[i] - chipW(t[0], t[1]) / 2, 54) + arrow(cx[i], 98, cx[i], 124, MUTED, 3.5) + F(cx[i] + 10, 116, ': 2x', 18, MUTED, 'start');
       s += chip(bot[i][0], bot[i][1], cx[i] - chipW(bot[i][0], bot[i][1]) / 2, 130);
     });
-    return card(s + F(200, 206, '= 3x² − 2x + 1', 26, GREEN), 222);
+    return card(s + F(200, 206, '= 4x² − 3x + 2', 26, GREEN), 224);
   })();
   var picNotExact = (function () {
     var s = F(200, 34, '(x³ + 2x² + 5) : x²', 24), rows = [[1, 3, 1, 1], [2, 2, 2, 0], [5, 0, null, null]], y = 50;
@@ -245,50 +263,62 @@
       else s += cross(x + 4, y + 8);
       y += 46;
     });
-    return card(s + L(200, 208, 'cả đa thức không chia hết', 'the polynomial is not divisible', 19, RED), 236);
+    return card(s + L(200, 214, 'cả đa thức không chia hết', 'not divisible by x²', 21, RED), 258);
   })();
 
   /* ================= summary map ================= */
   var figMap = (function () {
     function cell(x, y, stroke, title) {
-      return '<rect x="' + x + '" y="' + y + '" width="188" height="280" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + L(x + 94, y + 32, title[0], title[1], 19, stroke);
+      return '<rect x="' + x + '" y="' + y + '" width="188" height="296" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>' + L(x + 94, y + 32, title[0], title[1], 21, stroke);
     }
-    var s = '<svg viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="640" rx="16" fill="#f8fafc"/>';
+    var s = '<svg viewBox="0 0 400 696" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="696" rx="16" fill="#f8fafc"/>';
     /* top left: add, subtract: −(x − 1) turns every tile over */
-    s += cell(8, 8, ORANGE, ['Cộng, trừ', 'Add, subtract']) + F(28, 116, '−', 34, RED) +
-      tileOn('x', 1, 40, 150, 22, { font: 18 }) + tileOn('one', -1, 70, 150, 22, { font: 18 }) +
-      arrow(100, 116, 124, 116, AMBER, 3.5) + tileOn('x', -1, 134, 150, 22, { font: 18 }) + tileOn('one', 1, 164, 150, 22, { font: 18 }) +
-      F(102, 196, '−(x − 1)', 20) + F(102, 226, '= −x + 1', 20, GREEN) + L(102, 256, 'đổi dấu mọi hạng tử', 'change every sign', 18, MUTED);
+    s += cell(8, 8, ORANGE, ['Cộng, trừ', 'Add, subtract']) + F(28, 128, '−', 34, RED) +
+      tileOn('x', 1, 40, 162, 22, { font: 18 }) + tileOn('one', -1, 70, 162, 22, { font: 18 }) +
+      arrow(100, 128, 124, 128, AMBER, 3.5) + tileOn('x', -1, 134, 162, 22, { font: 18 }) + tileOn('one', 1, 164, 162, 22, { font: 18 }) +
+      F(102, 198, '−(x − 1)', 20) + F(102, 227, '= −x + 1', 20, GREEN) + L(102, 254, 'đổi mọi dấu', 'flip all signs', 21, MUTED);
     /* top right: monomial times monomial */
-    s += cell(204, 8, BLUE, ['Nhân đơn thức', 'Monomials']) + F(298, 112, 'x² · x³', 30) + F(298, 162, '= x⁵', 34, GREEN) +
-      F(298, 214, '2 + 3 = 5', 20, BLUE) + L(298, 256, 'cộng số mũ', 'add exponents', 18, MUTED);
-    /* bottom left: (x + 2)(x + 3), u = 13 */
-    s += cell(8, 352, GREEN, ['Nhân đa thức', 'Multiply']) + rectXp2Xp3(52, 414, 16, 18) +
-      F(102, 530, '(x + 2)(x + 3)', 18) + F(102, 560, '= x² + 5x + 6', 18, GREEN) + L(102, 596, 'nhân từng cặp', 'multiply every pair', 18, MUTED);
-    /* bottom right: divide term by term */
-    s += cell(204, 352, PURPLE, ['Phép chia', 'Division']) + F(298, 432, '(6x² + 4x) : 2x', 18) + F(298, 480, '= 3x + 2', 28, GREEN) +
-      L(298, 528, 'thử: 2x(3x + 2)', 'check: 2x(3x + 2)', 18, PURPLE) + L(298, 596, 'chia từng hạng tử', 'divide each term', 18, MUTED);
-    s += '<circle cx="200" cy="320" r="52" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' + L(200, 318, 'Đa thức', 'Polynomials', 19, '#4c1d95');
+    s += cell(204, 8, BLUE, ['Nhân đơn thức', 'Monomials']) + F(298, 122, 'x² · x³', 30) + F(298, 172, '= x⁵', 34, GREEN) +
+      F(298, 218, '2 + 3 = 5', 20, BLUE) + L(298, 254, 'cộng số mũ', 'add exponents', 21, MUTED);
+    /* bottom left: (x + 2)(x + 3), u = 16 */
+    s += cell(8, 392, GREEN, ['Nhân đa thức', 'Multiply']) + rectXp2Xp3(52, 464, 16, 18) +
+      F(102, 580, '(x + 2)(x + 3)', 18) + F(102, 610, '= x² + 5x + 6', 18, GREEN) + L(102, 648, 'nhân từng cặp', 'every pair', 21, MUTED);
+    /* bottom right: divide term by term (8x² + 4x) : 2x = 4x + 2 */
+    s += cell(204, 392, PURPLE, ['Phép chia', 'Division']) + F(298, 480, '(8x² + 4x) : 2x', 18) + F(298, 526, '= 4x + 2', 28, GREEN) +
+      L(298, 574, 'thử: 2x(4x+2)', 'check: 2x(4x+2)', 21, PURPLE) + L(298, 648, 'từng hạng tử', 'each term', 21, MUTED);
+    s += '<circle cx="200" cy="348" r="62" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' + L(200, 342, 'Đa thức', 'Polynomials', 21, '#4c1d95');
     return s + '</svg>';
+  })();
+
+  /* question p-connect: (2x + 1)(x + 3) in four cells of ONE colour (the pupil finds which cells are alike); not to scale */
+  var picCells = (function () {
+    var x0 = 92, y0 = 48, ws = [140, 110], hs = [78, 52], s = '';
+    [['2x²', '6x'], ['x', '3']].forEach(function (row, i) {
+      row.forEach(function (t, j) {
+        var x = x0 + (j ? ws[0] : 0), y = y0 + (i ? hs[0] : 0);
+        s += '<rect class="cell" x="' + x + '" y="' + y + '" width="' + ws[j] + '" height="' + hs[i] + '" fill="#f1f5f9" stroke="' + INK + '" stroke-width="2.5"/>' + F(x + ws[j] / 2, y + hs[i] / 2 + 8, t, 24);
+      });
+    });
+    s += barsTop(x0, y0 - 10, [[ws[0], 'x', INK], [ws[1], '3', INK]], 20) + barsLeft(x0 - 10, y0, [[hs[0], '2x', INK], [hs[1], '1', INK]], 20);
+    return card(s + L(200, 208, 'không theo tỉ lệ', 'not to scale', 21, MUTED), 246);
   })();
 
   /* ================= apply: a square yard x by x made 4 m longer and 2 m wider, to scale for x = 10 (1 m = 9 px) ================= */
   var figYard = (function () {
-    var u = 9, x0 = 72, y0 = 46, X = 10 * u, s = '';
+    var u = 9, x0 = 62, y0 = 46, X = 10 * u, s = '';
     s += '<rect class="yard old" data-m-w="10" data-m-h="10" x="' + x0 + '" y="' + y0 + '" width="' + X + '" height="' + X + '" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>';
     s += '<rect class="yard new" data-m-w="4" data-m-h="10" x="' + (x0 + X) + '" y="' + y0 + '" width="' + 4 * u + '" height="' + X + '" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="2.5"/>';
     s += '<rect class="yard new" data-m-w="10" data-m-h="2" x="' + x0 + '" y="' + (y0 + X) + '" width="' + X + '" height="' + 2 * u + '" fill="#ccfbf1" stroke="' + TEAL + '" stroke-width="2.5"/>';
     s += '<rect class="yard new" data-m-w="4" data-m-h="2" x="' + (x0 + X) + '" y="' + (y0 + X) + '" width="' + 4 * u + '" height="' + 2 * u + '" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>';
-    s += L(x0 + X / 2, y0 + 50, 'sân cũ', 'old yard', 18, BLUE) + F(x0 + X + 18, y0 + 52, '4x', 18, TEAL) +
-      F(x0 + X / 2, y0 + X + 2 * u + 22, '2x', 18, TEAL) + F(x0 + X + 18, y0 + X + 2 * u + 22, '8', 18, '#92400e');
+    s += L(x0 + X / 2, y0 + 44, 'sân cũ', 'old yard', 21, BLUE);   // the new pieces carry no area: question a-extra asks for them
     s += barsTop(x0, y0 - 10, [[X, 'x', BLUE], [4 * u, '4', ORANGE]], 18) + barsLeft(x0 - 10, y0, [[X, 'x', BLUE], [2 * u, '2', ORANGE]], 18);
-    s += L(310, 70, 'dài thêm 4 m', '4 m longer', 19, ORANGE) + L(310, 124, 'rộng thêm 2 m', '2 m wider', 19, ORANGE) + F(310, 186, 'x = 10', 22, MUTED);
-    return card(s, 230);
+    s += L(302, 68, 'dài thêm 4 m', '4 m longer', 21, ORANGE) + L(302, 132, 'rộng thêm 2 m', '2 m wider', 21, ORANGE) + F(302, 200, 'x = 10', 22, MUTED);
+    return card(s, 232);
   })();
 
   KL.registerLesson({
     id: 'm8-poly-ops',
-    version: 3,
+    version: 4,
     minutes: 35,
     summary: q('Vì sao (x + 2)(x + 3) không bằng x² + 6? Con sẽ nhân đa thức bằng lưới và hình chữ nhật, rồi cộng, trừ, chia đa thức.',
       'Why is (x + 2)(x + 3) not x² + 6? Multiply polynomials with a grid and a rectangle, then add, subtract and divide them.'),
@@ -304,7 +334,7 @@
       { vi: 'nhân đa thức với đa thức', en: 'multiplying two polynomials', note: q('nhân mỗi hạng tử của đa thức này với mỗi hạng tử của đa thức kia, rồi thu gọn', 'multiply each term of one by each term of the other, then simplify') },
       { vi: 'thương', en: 'quotient', note: q('kết quả của phép chia', 'the result of a division') },
       { vi: 'chia hết', en: 'divisible', note: q('đơn thức A chia hết cho B khi mỗi biến của B đều có trong A với số mũ không lớn hơn', 'monomial A is divisible by B when every variable of B is in A with an exponent that is not larger') },
-      { vi: 'lưới nhân', en: 'multiplication grid', note: q('bảng ghi hạng tử của hai đa thức ở hai mép, mỗi ô là một tích (cách trình bày, không phải tên trong SGK)', 'a table with the terms on two edges, each cell one product (a layout, not a textbook term)') }
+      { vi: 'lưới nhân', en: 'multiplication grid', note: q('bảng ghi hạng tử của hai đa thức ở hai mép, mỗi ô là một tích (cách trình bày bảng nhân)', 'a table with the terms on two edges, each cell one product (a multiplication layout)') }
     ],
 
     videos: [
@@ -382,9 +412,9 @@
             { svg: picPow, alt: q('x² là 2 thừa số x, x³ là 3 thừa số x. Nhân lại được 5 thừa số x, tức x⁵, không phải x⁶.',
               'x² is 2 factors x, x³ is 3 factors x. Together they make 5 factors x, that is x⁵, not x⁶.'),
               text: q('x² · x³ gồm 2 thừa số x và 3 thừa số x, tất cả 5 thừa số, nên xᵐ · xⁿ = xᵐ⁺ⁿ.', 'x² · x³ is 2 factors x and 3 more, 5 in all, so xᵐ · xⁿ = xᵐ⁺ⁿ.') },
-            { svg: picMono, alt: q('2x · 3x² viết thành (2 · 3) · (x · x²), bằng 6x³. Nhân hệ số, cộng số mũ.',
-              '2x · 3x² is rewritten as (2 · 3) · (x · x²), which is 6x³. Multiply the numbers, add the exponents.'),
-              text: q('Nhân hai đơn thức thì nhân các hệ số và nhân các luỹ thừa cùng biến: 2x · 3x² = 6x³.', 'To multiply two monomials, multiply the coefficients and the powers of each variable: 2x · 3x² = 6x³.') }
+            { svg: picMono, alt: q('3x · 4x² viết thành (3 · 4) · (x · x²), bằng 12x³. Nhân hệ số, cộng số mũ.',
+              '3x · 4x² is rewritten as (3 · 4) · (x · x²), which is 12x³. Multiply the numbers, add the exponents.'),
+              text: q('Nhân hai đơn thức thì nhân các hệ số và nhân các luỹ thừa cùng biến: 3x · 4x² = 12x³.', 'To multiply two monomials, multiply the coefficients and the powers of each variable: 3x · 4x² = 12x³.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“x · x = 2x” và “x² · x³ = x⁶.”** Sai. Nhân luỹ thừa cùng cơ số thì **cộng** số mũ, nên x² · x³ = x⁵. Thử x = 2: 4 · 8 = 32 = 2⁵, không phải 2⁶ = 64.',
             '**“x · x = 2x” and “x² · x³ = x⁶.”** Wrong. To multiply powers of the same base, **add** the exponents: x² · x³ = x⁵. Try x = 2: 4 · 8 = 32 = 2⁵, not 2⁶ = 64.') },
@@ -398,9 +428,9 @@
             { svg: picNum, alt: q('Với x = 4, hình chữ nhật 6 × 7 trên lưới có 42 ô: mảnh 16, 12, 8 và 6 ô. Còn x² + 6 chỉ bằng 22.',
               'With x = 4, the 6 × 7 rectangle on a grid has 42 cells: pieces of 16, 12, 8 and 6. But x² + 6 is only 22.'),
               text: q('x = 4: hình 6 × 7 có 42 ô = 16 + 12 + 8 + 6, còn x² + 6 chỉ 22.', 'At x = 4 the 6 × 7 rectangle has 42 cells = 16 + 12 + 8 + 6, while x² + 6 is only 22.') },
-            { svg: picTable, alt: q('Bảng nhân (2x − 1)(x + 3): hàng 2x cho 2x² và 6x, hàng −1 cho −x và −3. Tổng 2x² + 5x − 3.',
-              'Grid for (2x − 1)(x + 3): row 2x gives 2x² and 6x, row −1 gives −x and −3. Total 2x² + 5x − 3.'),
-              text: q('Có số âm thì kẻ bảng như lưới nhân và giữ nguyên dấu, chẳng hạn (−1) · 3 = −3.', 'With negative terms, use a grid and keep the signs: (−1) · 3 = −3.') }
+            { svg: picTable, alt: q('Bảng nhân không theo tỉ lệ cho (2x − 1)(x + 3): hàng 2x cho 2x² và 6x, hàng −1 cho −x và −3. Tổng 2x² + 5x − 3.',
+              'Not-to-scale grid for (2x − 1)(x + 3): row 2x gives 2x² and 6x, row −1 gives −x and −3. Total 2x² + 5x − 3.'),
+              text: q('Có số âm thì kẻ lưới nhân, mỗi ô giữ đúng dấu: (−1) · 3 = −3.', 'With negative numbers, draw a grid; each cell keeps its sign: (−1) · 3 = −3.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('**“(x + 2)(x + 3) = x² + 6.”** Sai. Cách này chỉ nhân đầu với đầu, cuối với cuối nên sót hai tích 3x và 2x. Thử x = 10: 12 · 13 = 156, còn x² + 6 = 106.',
             '**“(x + 2)(x + 3) = x² + 6.”** Wrong. It only multiplies first by first and last by last, so it misses the two products 3x and 2x. Try x = 10: 12 · 13 = 156, but x² + 6 = 106.') },
@@ -417,15 +447,15 @@
             { svg: picDivMono, alt: q('6x⁵ : 2x²: ở trên có số 6 và 5 thừa số x, ở dưới có số 2 và 2 thừa số x. Gạch 2 cặp x giống nhau, còn 3 thừa số x. 6 : 2 = 3, nên thương là 3x³.',
               '6x⁵ : 2x²: on top the number 6 and 5 factors x, below the number 2 and 2 factors x. Cross out 2 matching pairs; 3 factors x are left. 6 : 2 = 3, so the quotient is 3x³.'),
               text: q('Chia hệ số, trừ số mũ: 6x⁵ : 2x² = 3x³, vì 6 : 2 = 3 và 5 − 2 = 3.', 'Dividing monomials: divide the coefficients, subtract the exponents. 6x⁵ : 2x² = 3x³, since 6 : 2 = 3 and 5 − 2 = 3.') },
-            { svg: picDivPoly, alt: q('(6x³ − 4x² + 2x) : 2x: mỗi hạng tử 6x³, −4x², 2x chia cho 2x được 3x², −2x, 1. Thương là 3x² − 2x + 1.',
-              '(6x³ − 4x² + 2x) : 2x: each term 6x³, −4x², 2x divided by 2x gives 3x², −2x, 1. The quotient is 3x² − 2x + 1.'),
+            { svg: picDivPoly, alt: q('(8x³ − 6x² + 4x) : 2x: mỗi hạng tử 8x³, −6x², 4x chia cho 2x được 4x², −3x, 2. Thương là 4x² − 3x + 2.',
+              '(8x³ − 6x² + 4x) : 2x: each term 8x³, −6x², 4x divided by 2x gives 4x², −3x, 2. The quotient is 4x² − 3x + 2.'),
               text: q('Muốn chia đa thức cho đơn thức, ta chia **từng** hạng tử cho 2x rồi cộng các kết quả lại.', 'To divide a polynomial by a monomial, divide **each** term by 2x, then add the results.') },
             { svg: picNotExact, alt: q('(x³ + 2x² + 5) : x²: x³ : x² = x và 2x² : x² = 2 được đánh dấu đúng, còn 5 : x² bị gạch đỏ. Cả đa thức không chia hết.',
               '(x³ + 2x² + 5) : x²: x³ : x² = x and 2x² : x² = 2 are ticked, but 5 : x² gets a red cross. The polynomial is not divisible.'),
               text: q('Số 5 không có x nên không chia hết cho x². Một hạng tử không chia được là cả đa thức không chia hết.', 'The term 5 has no x, so it is not divisible by x². One bad term makes the whole polynomial not divisible.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**“Chia đa thức cho đơn thức thì chỉ chia hạng tử đầu.”** Sai. Phải chia mọi hạng tử: (6x² + 4x) : 2x = 3x + 2, không phải 3x + 4x. Nhân lại để thử: 2x(3x + 2) = 6x² + 4x.',
-            '**“Divide only the first term by the monomial.”** Wrong. Divide every term: (6x² + 4x) : 2x = 3x + 2, not 3x + 4x. Multiply back to check: 2x(3x + 2) = 6x² + 4x.') },
+          { type: 'callout', kind: 'myth', text: q('**“Chia đa thức cho đơn thức thì chỉ chia hạng tử đầu.”** Sai. Phải chia mọi hạng tử: (8x² + 4x) : 2x = 4x + 2, không phải 4x + 4x. Nhân lại để thử: 2x(4x + 2) = 8x² + 4x.',
+            '**“Divide only the first term by the monomial.”** Wrong. Divide every term: (8x² + 4x) : 2x = 4x + 2, not 4x + 4x. Multiply back to check: 2x(4x + 2) = 8x² + 4x.') },
           { type: 'check', question: { id: 'c-div', type: 'mcq',
             prompt: q('(8x³ − 4x) : 4x bằng bao nhiêu?', 'What is (8x³ − 4x) : 4x?'),
             options: [
@@ -442,8 +472,8 @@
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ có “Đa thức” ở giữa và bốn góc. Cộng, trừ: −(x − 1) = −x + 1, đổi dấu mọi hạng tử. Nhân đơn thức: x² · x³ = x⁵, cộng số mũ 2 + 3 = 5. Nhân đa thức: hình chữ nhật (x + 2)(x + 3) chia 4 mảnh, bằng x² + 5x + 6. Phép chia: (6x² + 4x) : 2x = 3x + 2, chia từng hạng tử.',
-            'A map with “Polynomials” in the middle and four corners. Add, subtract: −(x − 1) = −x + 1, change every sign. Monomials: x² · x³ = x⁵, add the exponents 2 + 3 = 5. Multiply: the rectangle (x + 2)(x + 3) in 4 pieces equals x² + 5x + 6. Division: (6x² + 4x) : 2x = 3x + 2, divide each term.'),
+          alt: q('Sơ đồ có “Đa thức” ở giữa và bốn góc. Cộng, trừ: −(x − 1) = −x + 1, đổi dấu mọi hạng tử. Nhân đơn thức: x² · x³ = x⁵, cộng số mũ 2 + 3 = 5. Nhân đa thức: hình chữ nhật (x + 2)(x + 3) chia 4 mảnh, bằng x² + 5x + 6. Phép chia: (8x² + 4x) : 2x = 4x + 2, chia từng hạng tử.',
+            'A map with “Polynomials” in the middle and four corners. Add, subtract: −(x − 1) = −x + 1, change every sign. Monomials: x² · x³ = x⁵, add the exponents 2 + 3 = 5. Multiply: the rectangle (x + 2)(x + 3) in 4 pieces equals x² + 5x + 6. Division: (8x² + 4x) : 2x = 4x + 2, divide each term.'),
           caption: q('Bốn phép tính với đa thức trong một hình.', 'The four operations on polynomials in one picture.') },
         keyPoints: [
           { svg: picFlip, alt: q('−(x² − 2x + 1) = −x² + 2x − 1: mọi thẻ đều lật mặt.', '−(x² − 2x + 1) = −x² + 2x − 1: every tile turns over.'),
@@ -452,7 +482,7 @@
             text: q('Nhân luỹ thừa cùng cơ số: cộng số mũ, xᵐ · xⁿ = xᵐ⁺ⁿ.', 'Multiplying powers of the same base adds the exponents: xᵐ · xⁿ = xᵐ⁺ⁿ.') },
           { svg: picRect, alt: q('(x + 2)(x + 3) gồm 4 mảnh x², 3x, 2x, 6, bằng x² + 5x + 6.', '(x + 2)(x + 3) has 4 pieces x², 3x, 2x, 6: x² + 5x + 6.'),
             text: q('Mỗi hạng tử nhân với mỗi hạng tử, rồi thu gọn.', 'Multiply every term by every term, then simplify.') },
-          { svg: picDivPoly, alt: q('(6x³ − 4x² + 2x) : 2x = 3x² − 2x + 1.', '(6x³ − 4x² + 2x) : 2x = 3x² − 2x + 1.'),
+          { svg: picDivPoly, alt: q('(8x³ − 6x² + 4x) : 2x = 4x² − 3x + 2.', '(8x³ − 6x² + 4x) : 2x = 4x² − 3x + 2.'),
             text: q('Chia đa thức cho đơn thức thì chia từng hạng tử rồi cộng lại.', 'Divide a polynomial by a monomial term by term, then add.') },
           { svg: picNotExact, alt: q('5 không chia hết cho x², nên x³ + 2x² + 5 không chia hết cho x².', '5 is not divisible by x², so x³ + 2x² + 5 is not divisible by x².'),
             text: q('Đa thức chia hết khi mọi hạng tử đều chia hết cho đơn thức.', 'It divides exactly only when every term is divisible by the monomial.') }
@@ -468,20 +498,20 @@
       practice: {
         questions: [
           { id: 'p-flip', type: 'mcq', kind: 'find-error',
-            prompt: q('Hà viết (4x² + 3x − 2) − (x² − x + 5) = 3x² + 2x + 3. Hà sai ở đâu?', 'Ha writes (4x² + 3x − 2) − (x² − x + 5) = 3x² + 2x + 3. What is Ha\'s mistake?'),
+            prompt: q('Hà viết (4x² + 3x − 2) − (x² − x + 5) = 4x² + 3x − 2 − x² + x − 5 = 3x² + 4x − 3. Hà sai ở đâu?', 'Ha writes (4x² + 3x − 2) − (x² − x + 5) = 4x² + 3x − 2 − x² + x − 5 = 3x² + 4x − 3. Where is the mistake?'),
             options: [
-              { text: q('Hà chỉ đổi dấu hạng tử đầu', 'Ha changed only the first sign'), correct: true, feedback: q('Đúng vậy, Hà chỉ đổi x² thành −x² mà giữ nguyên −x và +5. Đổi dấu cả ba thì được 3x² + 4x − 7.', 'Yes. Ha turned x² into −x² but kept −x and +5. Changing all three gives 3x² + 4x − 7.') },
-              { text: q('Hà làm đúng, không sai chỗ nào', 'Ha is right, there is no mistake'), feedback: q('Thử với x = 1 thì vế trái bằng 5 − 5 = 0, còn 3x² + 2x + 3 lại bằng 8. Hai kết quả khác nhau nên Hà sai.', 'Try x = 1: the left side is 5 − 5 = 0, but 3x² + 2x + 3 is 8. They differ, so Ha is wrong.') },
-              { text: q('Hà phải đổi dấu cả đa thức đầu', 'Ha must change the first one too'), feedback: q('Dấu trừ chỉ đứng trước ngoặc thứ hai, nên đa thức thứ nhất giữ nguyên dấu.', 'The minus stands only before the second bracket, so the first polynomial keeps its signs.') }
+              { text: q('Ở phép tính −2 − 5', 'In the sum −2 − 5'), correct: true, feedback: q('Đúng rồi! −2 − 5 = −7, nên kết quả là 3x² + 4x − 7.', 'Right! −2 − 5 = −7, so the answer is 3x² + 4x − 7.') },
+              { text: q('Ở phép tính 3x + x', 'In the sum 3x + x'), feedback: q('3x + x = 4x là đúng. Con tính lại từng nhóm còn lại nhé.', '3x + x = 4x is right. Work out the other groups again.') },
+              { text: q('Ở bước bỏ dấu ngoặc', 'In removing the brackets'), feedback: q('Trước ngoặc là dấu trừ, Hà đã đổi dấu đủ ba hạng tử. Lỗi nằm ở bước thu gọn.', 'There is a minus before the bracket, and Ha flipped all three signs. The mistake is in the simplifying.') }
             ],
-            explain: q('Trừ một đa thức là đổi dấu mọi hạng tử của đa thức đó rồi cộng lại.', 'Subtracting a polynomial means changing the sign of all its terms and adding them.') },
+            explain: q('Bỏ ngoặc đúng rồi vẫn phải cộng hệ số cẩn thận: 4x² − x² = 3x², 3x + x = 4x, −2 − 5 = −7.', 'Even with the brackets removed correctly, add carefully: 4x² − x² = 3x², 3x + x = 4x, −2 − 5 = −7.') },
 
           { id: 'p-pow', type: 'mcq', kind: 'explain',
-            prompt: q('x³ · x⁴ bằng bao nhiêu?', 'What is x³ · x⁴?'),
+            prompt: q('x⁴ · x⁶ bằng bao nhiêu?', 'What is x⁴ · x⁶?'),
             options: [
-              { text: q('x⁷', 'x⁷'), correct: true, feedback: q('Chính xác, 3 thừa số x nhân 4 thừa số x là 7 thừa số x.', 'Correct: 3 factors x times 4 factors x make 7 factors x.') },
-              { text: q('x¹²', 'x¹²'), feedback: q('Con nhân nhầm hai số mũ 3 · 4 rồi. Đếm số thừa số x thì chỉ có 3 + 4 = 7.', 'You multiplied the exponents, 3 · 4. Counting the factors x gives only 3 + 4 = 7.') },
-              { text: q('2x⁷', '2x⁷'), feedback: q('Hệ số của mỗi đơn thức là 1, mà 1 · 1 = 1. Số 2 chỉ có khi cộng x⁷ + x⁷.', 'Each coefficient is 1, and 1 · 1 = 1. A 2 appears only when you add x⁷ + x⁷.') }
+              { text: q('x¹⁰', 'x¹⁰'), correct: true, feedback: q('Chính xác, 4 thừa số x nhân 6 thừa số x là 10 thừa số x.', 'Correct: 4 factors x times 6 factors x make 10 factors x.') },
+              { text: q('x²⁴', 'x²⁴'), feedback: q('Con nhân nhầm hai số mũ 4 · 6 rồi. Đếm số thừa số x thì chỉ có 4 + 6 = 10.', 'You multiplied the exponents, 4 · 6. Counting the factors x gives only 4 + 6 = 10.') },
+              { text: q('2x¹⁰', '2x¹⁰'), feedback: q('Hệ số của mỗi đơn thức là 1, mà 1 · 1 = 1. Số 2 chỉ có khi cộng x¹⁰ + x¹⁰.', 'Each coefficient is 1, and 1 · 1 = 1. A 2 appears only when you add x¹⁰ + x¹⁰.') }
             ],
             explain: q('Nhân luỹ thừa cùng cơ số thì cộng số mũ, tức là xᵐ · xⁿ = xᵐ⁺ⁿ.', 'xᵐ · xⁿ = xᵐ⁺ⁿ: to multiply powers of the same base, add the exponents.') },
 
@@ -499,25 +529,25 @@
             explain: q('Đơn thức A chia hết cho B khi mỗi biến của B đều có trong A với số mũ không nhỏ hơn.', 'A is divisible by B when every variable of B is in A with an exponent at least as large.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
-            prompt: q('Nếu đổi (x + 2)(x + 3) thành (x + 2)(x − 3) thì tích bằng biểu thức nào?', 'If (x + 2)(x + 3) becomes (x + 2)(x − 3), what is the product?'),
+            prompt: q('Cho hai đa thức A và B, biết A − B = 2x² − 3x + 4. Nếu đổi chỗ, tính B − A thì được đa thức nào?', 'For two polynomials A and B, A − B = 2x² − 3x + 4. If you swap them, what is B − A?'),
             options: [
-              { text: q('x² − x − 6', 'x² − x − 6'), correct: true, feedback: q('Đúng thế, bốn tích là x², −3x, 2x, −6, mà −3x + 2x = −x.', 'Yes: the four products are x², −3x, 2x, −6, and −3x + 2x = −x.') },
-              { text: q('x² + x − 6', 'x² + x − 6'), feedback: q('Con bị ngược dấu hai tích chéo rồi. Ta có x · (−3) = −3x còn 2 · x = 2x, cộng lại ra −x.', 'The cross products are swapped: x · (−3) = −3x and 2 · x = 2x, which add to −x.') },
-              { text: q('x² − x + 6', 'x² − x + 6'), feedback: q('2 · (−3) = −6, vì dương nhân âm ra âm.', '2 · (−3) = −6: positive times negative is negative.') },
-              { text: q('x² − 6', 'x² − 6'), feedback: q('Con quên hai tích chéo −3x và 2x rồi. Gộp lại vẫn còn −x chứ không mất đi đâu.', 'You left out the cross products −3x and 2x. Together they are −x, which does not vanish.') }
+              { text: q('−2x² + 3x − 4', '−2x² + 3x − 4'), correct: true, feedback: q('Đúng thế! B − A là đa thức đối của A − B, nên mọi hạng tử đều đổi dấu.', 'Yes! B − A is the opposite of A − B, so every term changes sign.') },
+              { text: q('2x² − 3x + 4', '2x² − 3x + 4'), feedback: q('Phép cộng đổi chỗ được, phép trừ thì không. Thử 5 − 2 và 2 − 5 xem.', 'You can swap an addition, but not a subtraction. Try 5 − 2 and 2 − 5.') },
+              { text: q('−2x² − 3x + 4', '−2x² − 3x + 4'), feedback: q('Con mới đổi dấu hạng tử đầu. Dấu trừ tác động lên cả đa thức.', 'You changed only the first sign. The minus acts on the whole polynomial.') },
+              { text: q('2x² + 3x − 4', '2x² + 3x − 4'), feedback: q('Hạng tử đầu cũng phải đổi dấu như hai hạng tử kia.', 'The first term has to change sign like the other two.') }
             ],
-            explain: q('Đổi một dấu trong thừa số thì các tích chứa nó đổi dấu theo, nên kẻ lại lưới cho chắc.', 'Changing one sign in a factor changes the sign of every product that uses it, so redo the grid.') },
+            explain: q('B − A = −(A − B) = −(2x² − 3x + 4) = −2x² + 3x − 4.', 'B − A = −(A − B) = −(2x² − 3x + 4) = −2x² + 3x − 4.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
             prompt: q('Nhân (2x + 1)(x + 3) được 2x² + 6x + x + 3. Bước tiếp theo con làm gì?', 'Multiplying (2x + 1)(x + 3) gives 2x² + 6x + x + 3. What is the next step?'),
             figure: {
-              svg: "<svg viewBox=\"0 0 400 373\" role=\"img\" aria-label=\"Sơ đồ nối nhân đa thức với thu gọn đơn thức đồng dạng\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"141\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bước 1: Nhân đa thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Step 1: Multiply</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">2x² + 6x + x + 3</text><text x=\"200\" text-anchor=\"middle\" fill=\"#92400E\" font-weight=\"700\" y=\"137\" font-size=\"22\">6x + x</text><path d=\"M200,161 L200,189 M193,180 L200,189 L207,180\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"195\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"229\" font-size=\"22\">Bước 2: Thu gọn (Bài trước)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"18\">Step 2: Simplify (Earlier)</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"286\" font-size=\"24\">2x² + ? + 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"318\" font-size=\"22\">Gom các hạng tử đồng dạng</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"18\">Combine like terms</text></g></svg>",
-              alt: q('Nhân đa thức xong luôn nối về bước thu gọn đơn thức đồng dạng của bài trước.', 'After multiplying polynomials, always finish by combining like terms from the earlier lesson.')
+              svg: picCells,
+              alt: q('Hình chữ nhật cạnh 2x + 1 và x + 3 chia thành bốn ô 2x², 6x, x và 3.', 'A rectangle with sides 2x + 1 and x + 3 cut into four cells: 2x², 6x, x and 3.')
             },
             options: [
               { text: q('Gộp 6x và x thành 7x', 'Combine 6x and x into 7x'), correct: true, feedback: q('Chuẩn rồi, 6x và x đồng dạng nên cộng hệ số 6 + 1 = 7, như thu gọn ở bài trước.', 'Right. 6x and x are like terms, so add the coefficients 6 + 1 = 7, as when simplifying in the last lesson.') },
               { text: q('Gộp 2x² và 6x thành 8x³', 'Combine 2x² and 6x into 8x³'), feedback: q('2x² và 6x khác phần biến nên không gộp được. Phép cộng cũng không cộng số mũ.', '2x² and 6x have different variable parts, so they do not combine. Adding never adds exponents.') },
-              { text: q('Để nguyên, nhân xong là xong', 'Leave it: multiplying is all'), feedback: q('Còn hai hạng tử đồng dạng là chưa thu gọn. Kết quả cuối là 2x² + 7x + 3.', 'Two like terms are still there, so it is not simplified. The final answer is 2x² + 7x + 3.') }
+              { text: q('Để nguyên là xong', 'Leave it as written'), feedback: q('Còn hai hạng tử đồng dạng là chưa thu gọn. Kết quả cuối là 2x² + 7x + 3.', 'Two like terms are still there, so it is not simplified. The final answer is 2x² + 7x + 3.') }
             ],
             explain: q('Nhân xong luôn thu gọn, gom các hạng tử đồng dạng như ở bài Đơn thức và đa thức.', 'After multiplying, always simplify by gathering like terms, as in the lesson on monomials and polynomials.') },
 
@@ -558,8 +588,8 @@
       apply: {
         intro: q('Đa thức giúp tính diện tích hay tiền khi chưa biết số cụ thể. Con thử vài bài nhé.', 'Polynomials work out areas and money before the exact numbers are known. Try these.'),
         figure: { svg: figYard,
-          alt: q('Sân vuông cũ cạnh x m (màu xanh) được nới thêm dải 4x bên phải, dải 2x bên dưới và góc 8 m². Vẽ đúng tỉ lệ khi x = 10.',
-            'The old square yard of side x m (blue) gets a 4x strip on the right, a 2x strip below and an 8 m² corner. Drawn to scale for x = 10.'),
+          alt: q('Sân vuông cũ cạnh x m (màu xanh) được nới dài thêm 4 m và rộng thêm 2 m. Vẽ đúng tỉ lệ khi x = 10.',
+            'The old square yard of side x m (blue) is made 4 m longer and 2 m wider. Drawn to scale for x = 10.'),
           caption: q('Sân cũ cạnh x m; sân mới dài thêm 4 m, rộng thêm 2 m.', 'Old yard: side x m. New yard: 4 m longer, 2 m wider.') },
         questions: [
           { id: 'a-extra', type: 'mcq', kind: 'real-world',
@@ -619,14 +649,14 @@
           { id: 'cross-terms', front: q('(x + 2)(x + 3) gồm mấy tích? Kết quả là gì?', 'How many products are in (x + 2)(x + 3)? What is the result?'),
             back: q('Bốn tích x², 3x, 2x, 6. Thu gọn được x² + 5x + 6.', 'Four products: x², 3x, 2x, 6. Simplified: x² + 5x + 6.'),
             figure: { svg: picRect, alt: q('Hình chữ nhật (x + 2)(x + 3) chia 4 mảnh.', 'The rectangle (x + 2)(x + 3) in 4 pieces.') } },
-          { id: 'div-each', front: q('Chia (6x³ − 4x² + 2x) cho 2x thế nào?', 'How do you divide (6x³ − 4x² + 2x) by 2x?'),
-            back: q('Chia từng hạng tử cho 2x, được 3x² − 2x + 1.', 'Divide each term by 2x: 3x² − 2x + 1.'),
+          { id: 'div-each', front: q('Chia (8x³ − 6x² + 4x) cho 2x thế nào?', 'How do you divide (8x³ − 6x² + 4x) by 2x?'),
+            back: q('Chia từng hạng tử cho 2x, được 4x² − 3x + 2.', 'Divide each term by 2x: 4x² − 3x + 2.'),
             figure: { svg: picDivPoly, alt: q('Mỗi hạng tử chia cho 2x.', 'Each term divided by 2x.') } },
           { id: 'exact', front: q('Khi nào đa thức chia hết cho đơn thức? Cho ví dụ không chia hết.', 'When is a polynomial divisible by a monomial? Give an example that is not.'),
             back: q('Khi mọi hạng tử đều chia hết cho đơn thức. Ví dụ x³ + 2x² + 5 không chia hết cho x², vì 5 không có x.', 'When every term is divisible by it. For example x³ + 2x² + 5 is not divisible by x², because 5 has no x.'),
             figure: { svg: picNotExact, alt: q('5 : x² bị gạch đỏ.', '5 : x² gets a red cross.') } },
           { id: 'check-back', front: q('Làm sao kiểm tra một phép chia đa thức cho đơn thức?', 'How do you check a division of a polynomial by a monomial?'),
-            back: q('Nhân thương với đơn thức chia. Ví dụ 2x(3x + 2) = 6x² + 4x, đúng bằng đa thức bị chia.', 'Multiply the quotient by the divisor. For example 2x(3x + 2) = 6x² + 4x, exactly the polynomial you divided.') },
+            back: q('Nhân thương với đơn thức chia. Ví dụ 2x(4x + 2) = 8x² + 4x, đúng bằng đa thức bị chia.', 'Multiply the quotient by the divisor. For example 2x(4x + 2) = 8x² + 4x, exactly the polynomial you divided.') },
           { id: 'to-identities', front: q('Nhân (a + b)(a + b) được gì?', 'What do you get from (a + b)(a + b)?'),
             back: q('a² + ab + ba + b² = a² + 2ab + b². Bài sau gọi đây là bình phương của một tổng.', 'a² + ab + ba + b² = a² + 2ab + b². The next lesson calls this the square of a sum.') }
         ]
