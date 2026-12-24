@@ -1,6 +1,6 @@
 /* [Opus] c8-mole widgets: "c8-mole/mole-scale" (cân mol).
  *
- * Mode "scale": pick a substance and an amount (0,5 / 1 / 2 / 3 mol). The electronic scale shows the mass, packets on the
+ * Mode "scale": pick a substance and an amount (1 / 1,5 / 3 / 4 mol). The electronic scale shows the mass, packets on the
  *   pan show the moles (one packet = 1 mol = 6,022 x 10^23 particles, a half packet = 0,5 mol). If the substance is a gas,
  *   boxes on the right show its volume at standard conditions (25 °C, 1 bar): 24,79 L per mol. Solids and liquids get a
  *   crossed-out box: the molar volume of gases does not apply to them.
@@ -71,7 +71,7 @@
     { id: 'CO2', state: 'gas', particle: 'molecule', name: { vi: 'Khí carbon dioxide', en: 'Carbon dioxide' } }
   ];
   var GASES = ['H2', 'CH4', 'N2', 'O2', 'CO2'];
-  var AMOUNTS = [0.5, 1, 2, 3];
+  var AMOUNTS = [1, 1.5, 3, 4];
   function substance(id) { return SUBSTANCES.filter(function (s) { return s.id === id; })[0] || null; }
 
   /** Number text: Vietnamese decimal comma, English decimal point. */
@@ -115,31 +115,31 @@
 
   /* ------------------------------------------------------------------ SVG string kit (shared with lesson.js) */
   function f1(v) { return String(round(+v, 1)); }
-  var BALL = { H: { r: 12, fill: '#f8fafc', stroke: '#475569' }, O: { r: 16, fill: '#fecaca', stroke: RED },
+  var BALL = { H: { r: 13, fill: '#f8fafc', stroke: '#475569' }, O: { r: 16, fill: '#fecaca', stroke: RED },
     C: { r: 15, fill: '#cbd5e1', stroke: INK }, N: { r: 15, fill: '#bfdbfe', stroke: '#1d4ed8' },
     Cl: { r: 18, fill: '#bbf7d0', stroke: '#15803d' } };
-  /** One atom: <circle class="atom atom-X">; label = draw the symbol (font 16); label false = ball only. */
+  /** One atom: <circle class="atom atom-X">; label = draw the symbol (font 21); label false = ball only. */
   function ball(x, y, sym, label, r) {
     var b = BALL[sym], rr = r || b.r;
     return '<circle class="atom atom-' + sym + '" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + rr + '" fill="' + b.fill + '" stroke="' + b.stroke + '" stroke-width="2.5"/>' +
-      (label === false ? '' : '<text x="' + f1(x) + '" y="' + f1(y + 5.5) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + b.stroke + '">' + sym + '</text>');
+      (label === false ? '' : '<text x="' + f1(x) + '" y="' + f1(y + 7.5) + '" text-anchor="middle" font-size="21" font-weight="800" fill="' + b.stroke + '">' + sym + '</text>');
   }
   function polar(cx, cy, r, deg) { var a = deg * Math.PI / 180; return { x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) }; }
   /** Space-filling molecule centred near (cx, cy), same geometry as c8-reactions. Supported: H2 O2 N2 Cl2 C H2O CO2 CH4. */
   function mol(formula, cx, cy, label) {
     var f = plain(formula), s = '';
-    if (f === 'H2') return ball(cx - 10, cy, 'H', label) + ball(cx + 10, cy, 'H', label);
-    if (f === 'O2') return ball(cx - 13, cy, 'O', label) + ball(cx + 13, cy, 'O', label);
-    if (f === 'N2') return ball(cx - 12, cy, 'N', label) + ball(cx + 12, cy, 'N', label);
+    if (f === 'H2') return ball(cx - 12, cy, 'H', label) + ball(cx + 12, cy, 'H', label);
+    if (f === 'O2') return ball(cx - 14, cy, 'O', label) + ball(cx + 14, cy, 'O', label);
+    if (f === 'N2') return ball(cx - 13, cy, 'N', label) + ball(cx + 13, cy, 'N', label);
     if (f === 'Cl2') return ball(cx - 15, cy, 'Cl', label) + ball(cx + 15, cy, 'Cl', label);
     if (f === 'C') return ball(cx, cy, 'C', label);
     if (f === 'H2O') {
-      var a = polar(cx, cy - 4, 24, 217.75), b = polar(cx, cy - 4, 24, 322.25);
+      var a = polar(cx, cy - 4, 27, 217.75), b = polar(cx, cy - 4, 27, 322.25);
       return ball(a.x, a.y, 'H', label) + ball(b.x, b.y, 'H', label) + ball(cx, cy - 4, 'O', label);
     }
-    if (f === 'CO2') return ball(cx - 28, cy, 'O', label) + ball(cx + 28, cy, 'O', label) + ball(cx, cy, 'C', label);
+    if (f === 'CO2') return ball(cx - 29, cy, 'O', label) + ball(cx + 29, cy, 'O', label) + ball(cx, cy, 'C', label);
     if (f === 'CH4') {
-      [45, 135, 225, 315].forEach(function (d) { var p = polar(cx, cy, 25, d); s += ball(p.x, p.y, 'H', label); });
+      [45, 135, 225, 315].forEach(function (d) { var p = polar(cx, cy, 27, d); s += ball(p.x, p.y, 'H', label); });
       return s + ball(cx, cy, 'C', label);
     }
     throw new Error('no drawing for ' + formula);
@@ -158,25 +158,28 @@
     w = w || 120;
     return '<rect x="' + (cx - w / 2) + '" y="' + top + '" width="' + w + '" height="8" rx="3" fill="#64748b"/>' +
       '<rect x="' + (cx - w / 2 + 8) + '" y="' + (top + 8) + '" width="' + (w - 16) + '" height="40" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>' +
-      '<rect x="' + (cx - 40) + '" y="' + (top + 14) + '" width="80" height="28" rx="5" fill="#0f172a"/>' +
+      '<rect x="' + (cx - 46) + '" y="' + (top + 14) + '" width="92" height="28" rx="5" fill="#0f172a"/>' +
       readText(cx, top + 35, reading);
   }
   /** Display text: a string, or { vi, en } when the decimal mark differs (the widget hides .en in VI+EN mode). */
   function readText(x, y, r) {
-    var a = ' x="' + x + '" y="' + y + '" text-anchor="middle" font-size="20" font-weight="800" fill="#4ade80">';
+    var a = ' x="' + x + '" y="' + y + '" text-anchor="middle" font-size="21" font-weight="800" fill="#4ade80">';
     if (typeof r === 'string' || r.vi === r.en) return '<text class="reading"' + a + (typeof r === 'string' ? r : r.vi) + '</text>';
     return '<text class="reading vi"' + a + r.vi + '</text><text class="reading en"' + a + r.en + '</text>';
   }
-  /** Packet = 1 mol (half = 0,5 mol), standing on y = bottom, centred on cx, with the formula written on it. */
+  /** Packet = 1 mol (half height = 0,5 mol), standing on y = bottom, centred on cx, with the formula written on it. */
   function packet(cx, bottom, formula, half) {
-    var h = half ? 27 : 54;
-    return '<rect class="packet' + (half ? ' half' : '') + '" x="' + (cx - 20) + '" y="' + (bottom - h) + '" width="40" height="' + h + '" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
-      '<text x="' + cx + '" y="' + (bottom - h / 2 + 6) + '" text-anchor="middle" font-size="18" font-weight="800" fill="#78350f">' + pretty(formula) + '</text>';
+    var h = half ? 24 : 46;
+    return '<rect class="packet' + (half ? ' half' : '') + '" x="' + (cx - 38) + '" y="' + (bottom - h) + '" width="76" height="' + h + '" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+      '<text x="' + cx + '" y="' + (bottom - h / 2 + 7) + '" text-anchor="middle" font-size="21" font-weight="800" fill="#78350f">' + pretty(formula) + '</text>';
   }
-  /** Packets for n mol (whole packets + one half packet for the .5), centred on cx, standing on y = bottom. */
+  /** Packets for n mol (whole packets + one half packet for the .5), two in a row, stacked on y = bottom, centred on cx. */
   function packets(cx, bottom, formula, n) {
-    var full = Math.floor(n), half = n - full > 0 ? 1 : 0, k = full + half, s = '';
-    for (var i = 0; i < k; i++) s += packet(cx + (i - (k - 1) / 2) * 46, bottom, formula, i === full);
+    var full = Math.floor(n), k = full + (n - full > 0 ? 1 : 0), s = '';
+    for (var i = 0; i < k; i++) {
+      var row = Math.floor(i / 2), inRow = Math.min(2, k - row * 2);
+      s += packet(cx + (i % 2 - (inRow - 1) / 2) * 80, bottom - row * 48, formula, i === full);
+    }
     return s;
   }
   function glass(cx, top, bottom, level, water, stroke, w) {
@@ -222,8 +225,8 @@
     else s += '<path d="M' + cx + ',' + (cy + 44) + ' q16,4 40,0" fill="none" stroke="' + MUTED + '" stroke-width="2"/>';
     return s + '<path d="M' + (cx - 6) + ',' + (cy + 45) + ' L' + cx + ',' + (cy + 37) + ' L' + (cx + 6) + ',' + (cy + 45) + ' Z" fill="' + (stroke || BLUE) + '"/>' +
       '<ellipse class="balloon" data-gas="' + plain(formula) + '" cx="' + cx + '" cy="' + cy + '" rx="30" ry="38" fill="' + (fill || '#bfdbfe') + '" stroke="' + (stroke || BLUE) + '" stroke-width="3"/>' +
-      '<ellipse cx="' + (cx - 11) + '" cy="' + (cy - 14) + '" rx="6" ry="10" fill="#fff" fill-opacity="0.6"/>' +
-      '<text x="' + cx + '" y="' + (cy + 7) + '" text-anchor="middle" font-size="19" font-weight="800" fill="' + INK + '">' + pretty(formula) + '</text>';
+      '<ellipse cx="' + (cx - 11) + '" cy="' + (cy - 21) + '" rx="6" ry="8" fill="#fff" fill-opacity="0.6"/>' +
+      '<text x="' + cx + '" y="' + (cy + 7) + '" text-anchor="middle" font-size="21" font-weight="800" fill="' + INK + '">' + pretty(formula) + '</text>';
   }
   var GAS_COLOR = { H2: ['#e0f2fe', '#0284c7'], CH4: ['#dcfce7', '#15803d'], N2: ['#dbeafe', '#1d4ed8'], O2: ['#fee2e2', RED], CO2: ['#e5e7eb', '#374151'] };
   /** Two-pan balance. tilt in degrees, positive = right pan lower. left(x, y) / right(x, y) draw what sits on each pan (y = pan top). hang = string length. */
@@ -256,7 +259,12 @@
   function moleScale(host, ctx) {
     var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi, T = S.t;
     var props = ctx.props || {};
-    var st = { mode: props.mode === 'balloon' ? 'balloon' : 'scale', id: 'H2O', n: 1, gas: 'H2', seen: {}, tried: {} };
+    var st = { mode: props.mode === 'balloon' ? 'balloon' : 'scale', id: 'CaCO3', n: 1, gas: 'N2', seen: {}, from1: true, tried: {}, reported: {} };
+    function markDone(id) {
+      if (st.reported[id]) return;
+      st.reported[id] = true;
+      ctx.done(id);
+    }
     KL.ui.addStyle('c8-mole', '.c8m .wk-seg button{min-height:46px;min-width:46px}.c8m-pane[hidden]{display:none}' +
       '.c8m .kl-svg{max-width:460px;display:block;margin:0 auto}.c8m .wk-controls{margin-top:.6rem}' +
       'html[data-lang="both"] .c8m svg text.reading.en{display:none}');
@@ -264,14 +272,13 @@
     host.appendChild(wrap);
 
     function seg(label, options, get, set, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role });
-      function draw() {
-        KL.ui.clear(box);
-        options.forEach(function (o) {
-          box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value),
-            onclick: function () { set(o.value); draw(); } }, bi(o.label)));
-        });
-      }
+      var box = h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label.vi + ' / ' + label.en });
+      var buttons = options.map(function (o) {   // built once, so the button in use keeps the keyboard focus
+        var b = h('button', { type: 'button', 'data-value': String(o.value), onclick: function () { set(o.value); draw(); } }, bi(o.label));
+        box.appendChild(b);
+        return b;
+      });
+      function draw() { buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', get() === options[i].value ? 'true' : 'false'); }); }
       draw();
       return h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
     }
@@ -281,7 +288,7 @@
     wrap.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn trò chơi', en: 'Choose a game' }, [
       { value: 'scale', label: { vi: 'Cân mol', en: 'Mole scale' } },
       { value: 'balloon', label: { vi: 'Bóng bay', en: 'Balloons' } }
-    ], function () { return st.mode; }, function (v) { st.mode = v; show(); }, 'mode')]));
+    ], function () { return st.mode; }, function (v) { st.mode = v; show(false); }, 'mode')]));
 
     /* ---------- SCALE ---------- */
     var W = 400, H = 250, PLAT = 176;
@@ -293,19 +300,27 @@
     var sMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
     scalePane.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn chất', en: 'Choose a substance' }, SUBSTANCES.map(function (s) {
       return { value: s.id, label: { vi: pretty(s.id) + ' · ' + s.name.vi.toLowerCase(), en: pretty(s.id) + ' · ' + s.name.en.toLowerCase() } };
-    }), function () { return st.id; }, function (v) { st.id = v; renderScale(); }, 'substance')]));
+    }), function () { return st.id; }, function (v) { st.id = v; st.from1 = st.n === 1; renderScale(true); }, 'substance')]));
     scalePane.appendChild(h('div.wk-controls', null, [seg({ vi: 'Số mol', en: 'Number of moles' }, AMOUNTS.map(function (n) {
       return { value: n, label: { vi: num(n, 'vi') + ' mol', en: num(n, 'en') + ' mol' } };
-    }), function () { return st.n; }, function (v) { st.n = v; renderScale(); }, 'amount')]));
+    }), function () { return st.n; }, setAmount, 'amount')]));
     scalePane.appendChild(sSvg);
     scalePane.appendChild(sRead);
     scalePane.appendChild(sMsg);
     wrap.appendChild(scalePane);
 
+    /** Task 'double': the same substance goes UP to 3 mol after it was shown at 1 mol; 3 down to 1, or a new substance, does not count. */
+    function setAmount(v) {
+      var up = v === 3 && st.n < 3 && st.from1;
+      st.n = v;
+      if (v === 1) st.from1 = true;
+      renderScale(true);
+      if (up) markDone('double');
+    }
     function gasBoxes(n) {
-      var full = Math.floor(n), half = n - full > 0 ? 1 : 0, k = full + half, s = '', B = 46;
+      var full = Math.floor(n), half = n - full > 0 ? 1 : 0, k = full + half, s = '', B = k > 3 ? 36 : 46;
       for (var i = 0; i < k; i++) {
-        var x = 300 + (i - (k - 1) / 2) * (B + 10) - B / 2, hh = i === full ? B / 2 : B;
+        var x = 305 + (i - (k - 1) / 2) * (B + 8) - B / 2, hh = i === full ? B / 2 : B;
         s += '<rect class="gas-box' + (i === full ? ' half' : '') + '" x="' + f1(x) + '" y="' + (PLAT - hh) + '" width="' + B + '" height="' + hh + '" rx="4" fill="#e0f2fe" stroke="' + BLUE + '" stroke-width="2.5"/>';
         [[0.25, 0.3], [0.7, 0.25], [0.45, 0.7], [0.8, 0.75]].forEach(function (p) {
           if (hh === B || p[1] > 0.5) s += '<circle cx="' + f1(x + p[0] * B) + '" cy="' + f1(PLAT - hh + (hh === B ? p[1] : (p[1] - 0.5) * 2) * hh) + '" r="3" fill="' + BLUE + '"/>';
@@ -313,13 +328,13 @@
       }
       return s;
     }
-    function renderScale() {
+    function renderScale(fromUser) {
       var r = model.reading(st.id, st.n), s = substance(st.id);
-      st.seen[st.id + '@' + st.n] = true;
+      if (fromUser) st.seen[st.id + '@' + st.n] = true;
       var g = '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="#f8fafc"/>' +
         '<line x1="210" y1="20" x2="210" y2="236" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
-        T(105, 30, 'Khối lượng', 'Mass', { size: 18, weight: 800, fill: INK }) +
-        T(305, 30, 'Thể tích khí', 'Gas volume', { size: 18, weight: 800, fill: INK }) +
+        T(105, 30, 'Khối lượng', 'Mass', { size: 23, weight: 800, fill: INK }) +
+        T(305, 30, 'Thể tích khí', 'Gas volume', { size: 23, weight: 800, fill: INK }) +
         scale(105, PLAT, { vi: num(r.m, 'vi') + ' g', en: num(r.m, 'en') + ' g' }, 160) +
         packets(105, PLAT, st.id, st.n);
       if (r.V != null) g += gasBoxes(st.n);
@@ -335,20 +350,21 @@
       else val(sRead, { vi: 'V: không dùng 24,79 L', en: 'V: 24.79 L does not apply' }, 'V');
       var m = { vi: num(st.n, 'vi') + ' mol ' + s.name.vi.toLowerCase() + ' nặng ' + num(r.m, 'vi') + ' g.', en: num(st.n, 'en') + ' mol of ' + s.name.en.toLowerCase() + ' weighs ' + num(r.m, 'en') + ' g.' };
       if (r.V != null) {
-        m.vi += ' Ở điều kiện chuẩn (25 °C, 1 bar), lượng khí này chiếm ' + num(r.V, 'vi') + ' L. Khí nào cũng vậy, miễn là cùng số mol.';
+        m.vi += ' Ở điều kiện chuẩn (25 °C, 1 bar), lượng khí này chiếm ' + num(r.V, 'vi') + ' L. Chất khí nào cũng vậy nếu cùng số mol.';
         m.en += ' At standard conditions (25 °C, 1 bar) this gas takes up ' + num(r.V, 'en') + ' L. Any gas does, for the same number of moles.';
-        if (s.flammable) { m.vi += ' Khí này dễ cháy, chỉ xem trên mô hình.'; m.en += ' This gas burns easily: only look at it in the model.'; }
+        if (s.flammable) { m.vi += ' Hình vẽ chỉ minh hoạ: khí này dễ cháy nổ, không tự làm thật.'; m.en += ' Drawing only: this gas catches fire easily; never try it for real.'; }
       } else if (st.id === 'H2O') {
-        m.vi += ' Nước lỏng không dùng 24,79 L: 1 mol nước lỏng chỉ chiếm khoảng 18 mL.';
-        m.en += ' Liquid water does not use 24.79 L: 1 mol of liquid water takes up only about 18 mL.';
+        m.vi += ' Nước lỏng không dùng 24,79 L (chỉ cho chất khí ở 25 °C, 1 bar): 1 mol nước lỏng chỉ chiếm khoảng 18 mL.';
+        m.en += ' Liquid water does not use 24.79 L (gases at 25 °C, 1 bar only): 1 mol of liquid water is only about 18 mL.';
       } else {
-        m.vi += ' Đây là chất rắn, nên không dùng thể tích mol của chất khí.';
-        m.en += ' This is a solid, so the molar volume of gases does not apply.';
+        m.vi += ' Đây là chất rắn, nên không dùng thể tích mol 24,79 L của chất khí ở 25 °C, 1 bar.';
+        m.en += ' This is a solid, so the 24.79 L molar volume of gases at 25 °C, 1 bar does not apply.';
       }
       say(sMsg, m);
-      if (st.seen['C@1'] && st.seen['H2O@1'] && st.seen['Fe@1']) ctx.done('one-mol');
-      if (SUBSTANCES.some(function (x) { return st.seen[x.id + '@1'] && st.seen[x.id + '@2']; })) ctx.done('double');
-      if (AMOUNTS.some(function (n) { return GASES.filter(function (gid) { return st.seen[gid + '@' + n]; }).length >= 2; })) ctx.done('gas');
+      if (fromUser) {
+        if (st.seen['C@1'] && st.seen['H2O@1'] && st.seen['Fe@1']) markDone('one-mol');
+        if (AMOUNTS.some(function (n) { return GASES.filter(function (gid) { return st.seen[gid + '@' + n]; }).length >= 2; })) markDone('gas');
+      }
     }
 
     /* ---------- BALLOON ---------- */
@@ -358,19 +374,19 @@
     bSvg.appendChild(bG);
     var bRead = h('div.wk-readout', { 'data-role': 'breadout' });
     var bMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'bmsg' });
-    bPane.appendChild(h('div.wk-controls', null, [seg({ vi: 'Bơm bóng bằng khí', en: 'Fill the balloon with' }, GASES.map(function (gid) {
+    bPane.appendChild(h('div.wk-controls', null, [seg({ vi: 'Khí trong bóng (chỉ là hình vẽ)', en: 'Gas in the balloon (a drawing only)' }, GASES.map(function (gid) {
       var s = substance(gid);
       return { value: gid, label: { vi: pretty(gid) + ' · ' + s.name.vi.toLowerCase().replace('khí ', ''), en: pretty(gid) + ' · ' + s.name.en.toLowerCase() } };
-    }), function () { return st.gas; }, function (v) { st.gas = v; renderBalloon(); }, 'gas')]));
+    }), function () { return st.gas; }, function (v) { st.gas = v; renderBalloon(true); }, 'gas')]));
     bPane.appendChild(bSvg);
     bPane.appendChild(bRead);
     bPane.appendChild(bMsg);
     wrap.appendChild(bPane);
 
     var CEIL = 24, FLOOR = 232;
-    function renderBalloon() {
+    function renderBalloon(fromUser) {
       var gid = st.gas, s = substance(gid), M = molarMass(gid), d = M / AIR, fl = model.floatOf(gid), c = GAS_COLOR[gid];
-      st.tried[gid] = true;
+      if (fromUser) st.tried[gid] = true;
       var cy = fl === 'up' ? CEIL + 40 : fl === 'down' ? FLOOR - 46 : 118;
       var g = '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="#f8fafc"/>' +
         '<rect x="16" y="' + CEIL + '" width="368" height="' + (FLOOR - CEIL) + '" fill="#fff" stroke="#94a3b8" stroke-width="2"/>' +
@@ -392,17 +408,17 @@
       if (fl === 'up') m = { vi: s.name.vi + ' nhẹ hơn không khí (d < 1) nên bóng bay lên trần.', en: s.name.en + ' is lighter than air (d < 1), so the balloon rises to the ceiling.' };
       else if (fl === 'down') m = { vi: s.name.vi + ' nặng hơn không khí (d > 1) nên bóng rơi xuống sàn.', en: s.name.en + ' is heavier than air (d > 1), so the balloon sinks to the floor.' };
       else m = { vi: s.name.vi + ' nặng gần bằng không khí (d ≈ ' + dv.vi + '), bóng gần như lơ lửng. Thật ra vỏ bóng có khối lượng nên bóng sẽ rơi từ từ.', en: s.name.en + ' weighs almost the same as air (d ≈ ' + dv.en + '), so the balloon nearly floats. In real life the rubber has mass, so it sinks slowly.' };
-      if (s.flammable) { m.vi += ' Khí này dễ cháy nổ, không dùng để bơm bóng chơi.'; m.en += ' This gas can catch fire or explode: never use it in toy balloons.'; }
+      if (s.flammable) { m.vi += ' Hình vẽ chỉ minh hoạ: khí này dễ cháy nổ, tuyệt đối không làm bóng thật.'; m.en += ' Drawing only: this gas can catch fire or explode; never make a real balloon with it.'; }
       say(bMsg, m);
-      if (st.tried.H2 && st.tried.CO2) ctx.done('balloon');
+      if (fromUser && st.tried.H2 && st.tried.CO2) markDone('balloon');
     }
 
-    function show() {
+    function show(fromUser) {
       scalePane.hidden = st.mode !== 'scale';
       bPane.hidden = st.mode !== 'balloon';
-      if (st.mode === 'scale') renderScale(); else renderBalloon();
+      if (st.mode === 'scale') renderScale(!!fromUser); else renderBalloon(!!fromUser);
     }
-    show();
+    show(false);
     return { destroy: function () {} };
   }
   moleScale.model = model;
