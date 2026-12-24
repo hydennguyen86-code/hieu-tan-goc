@@ -9,19 +9,19 @@
 
   function depthLevel(depthM) {
     var d = Math.max(0, Math.min(MAX_DEPTH, Number(depthM) || 0));
-    if (d === 0) return { code: 'surface', vi: 'Mặt thoáng (chỉ có khí quyển)', en: 'Surface (air only)' };
-    if (d < 6) return { code: 'low', vi: 'Áp suất nhỏ', en: 'Low pressure' };
-    if (d < 12) return { code: 'medium', vi: 'Áp suất trung bình', en: 'Medium pressure' };
-    return { code: 'high', vi: 'Áp suất lớn', en: 'High pressure' };
+    if (d === 0) return { code: 'surface', vi: 'mặt thoáng (chỉ có khí quyển)', en: 'surface (air only)' };
+    if (d < 6) return { code: 'low', vi: 'áp suất nhỏ', en: 'low pressure' };
+    if (d < 12) return { code: 'medium', vi: 'áp suất trung bình', en: 'medium pressure' };
+    return { code: 'high', vi: 'áp suất lớn', en: 'high pressure' };
   }
 
-  /* Arrow shaft length strictly proportional to depth (12 px base + 2 px/m). */
+  /* Pressure arrow with its head, in px: longer the deeper the diver is, never shorter than the head. */
   function arrowLen(depthM) {
     var d = Math.max(0, Math.min(MAX_DEPTH, Number(depthM) || 0));
-    return 12 + d * 2;
+    return 6 + d * 1.1;
   }
 
-  /* Rapid depth change >= 6 m triggers eardrum imbalance alert (vòi tai hasn't equalized). */
+  /* Rapid depth change >= 6 m triggers eardrum imbalance alert (the Eustachian tube has not equalized yet). */
   function earAlert(prevM, nextM) {
     var delta = Math.abs((Number(nextM) || 0) - (Number(prevM) || 0));
     return delta >= 6;
@@ -57,222 +57,122 @@
   function widget(host, ctx) {
     var h = KL.ui.h;
     var bi = KL.ui.bi;
-    var svg = KL.svg;
-
+    var F1 = 100, S1 = 20;   // the small piston never changes
     var state = {
-      depth: 0,
-      prevDepth: 0,
+      depth: 0,              // what the picture shows, also while the slider is dragged
+      settled: 0,            // depth at the last button press or release of the slider
       earPop: false,
-      F1: 100,
-      S1: 20,
       S2: 40,
       reachedDeep: false,
       triggeredEar: false,
       testedPascal: false
     };
-
-    var stageEl = h('div', { className: 'kl-stage' });
-    var infoEl = h('div', { className: 'kl-readout' });
-    var ctrlEl = h('div', { className: 'kl-controls' });
-    host.appendChild(stageEl);
-    host.appendChild(infoEl);
-    host.appendChild(ctrlEl);
+    var reported = {};
+    var ALT = KL.i18n.plain({ vi: 'Thợ lặn trong nước và máy nén thuỷ lực', en: 'A diver under water and a hydraulic press' });
 
     function syncTasks() {
       tasksDone(state).forEach(function (id) {
-        if (ctx && ctx.done) ctx.done(id);
+        if (reported[id]) return;
+        reported[id] = true;
+        ctx.done(id);
       });
     }
 
-    function setDepth(next) {
-      var prev = state.depth;
-      state.prevDepth = prev;
-      state.depth = Math.max(0, Math.min(MAX_DEPTH, next));
-      state.earPop = earAlert(prev, state.depth);
-      if (state.depth >= 12) state.reachedDeep = true;
+    /* Every change of depth that is really chosen ends here: a button, or letting the slider go. */
+    function settle(m) {
+      state.earPop = earAlert(state.settled, m);
+      state.settled = m;
+      state.depth = m;
+      slider.value = String(m);
+      if (m >= 12) state.reachedDeep = true;
       if (state.earPop) state.triggeredEar = true;
+      draw();
       syncTasks();
-      render();
     }
 
-    function setPress(F1, S2) {
-      state.F1 = F1;
-      state.S2 = S2;
-      var res = transmit(state.F1, state.S1, state.S2);
-      if (res.ratio >= 4 && res.F2 >= 400) state.testedPascal = true;
-      syncTasks();
-      render();
+    function txt(x, y, s, fill, anchor) {
+      return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="21" font-weight="700" fill="' + fill + '">' + s + '</text>';
+    }
+    function arrow(cls, x1, y1, x2, y2, color, width) {
+      var a = Math.atan2(y2 - y1, x2 - x1), c = Math.cos(a), s = Math.sin(a), bx = x2 - 7 * c, by = y2 - 7 * s;
+      return '<line class="' + cls + '" x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + bx.toFixed(1) + '" y2="' + by.toFixed(1) + '" stroke="' + color + '" stroke-width="' + width + '"/>' +
+        '<polygon points="' + [[x2, y2], [bx - 5 * s, by + 5 * c], [bx + 5 * s, by - 5 * c]].map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="' + color + '"/>';
     }
 
-    function render() {
-      KL.ui.clear(stageEl);
-      KL.ui.clear(infoEl);
-      KL.ui.clear(ctrlEl);
-
-      var s = svg.create(380, 246, {
-        alt: 'Water depth pressure tank and Pascal hydraulic press diagram'
-      });
-
-      /* Left panel: Water column (0..20 m, y = 40..200, scale 8 px per meter) */
-      s.appendChild(svg.el('rect', {
-        x: 10, y: 20, width: 166, height: 210, rx: 10,
-        fill: '#e0f2fe', stroke: '#0284c7', 'stroke-width': 2
-      }));
-      s.appendChild(svg.el('rect', {
-        x: 10, y: 20, width: 166, height: 20, rx: 4,
-        fill: '#f8fafc', stroke: 'none'
-      }));
-      s.appendChild(svg.el('line', {
-        x1: 10, y1: 40, x2: 176, y2: 40,
-        stroke: '#0284c7', 'stroke-width': 2
-      }));
-
-      /* Depth ticks: 0, 10, 20 m strictly to scale (8 px/m) */
+    /* Left: 8 px = 1 m, surface at y = 50; the top of the diver marker is at the depth shown. Right: 2 px = 4 cm² of piston, 0.1 px = 1 N. */
+    function picture() {
+      var res = transmit(F1, S1, state.S2), s = '<svg viewBox="0 0 400 290" xmlns="http://www.w3.org/2000/svg" class="kl-svg" role="img" aria-label="' + ALT + '">';
+      s += '<rect x="66" y="12" width="124" height="266" rx="8" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/><rect x="67" y="50" width="122" height="227" fill="#e0f2fe"/>' +
+        '<line class="surface" x1="66" y1="50" x2="190" y2="50" stroke="#0284c7" stroke-width="2.5"/>';
       [0, 10, 20].forEach(function (m) {
-        var ty = 40 + m * 8;
-        s.appendChild(svg.el('line', {
-          x1: 10, y1: ty, x2: 18, y2: ty, stroke: '#0369a1', 'stroke-width': 1.5
-        }));
-        var lbl = svg.el('text', {
-          x: 21, y: ty + 6, 'font-size': 17, fill: '#0369a1', 'font-weight': 600
-        });
-        lbl.textContent = m + ' m';
-        s.appendChild(lbl);
+        s += '<line x1="60" y1="' + (50 + 8 * m) + '" x2="74" y2="' + (50 + 8 * m) + '" stroke="#0369a1" stroke-width="2"/>' + txt(57, 57 + 8 * m, m + ' m', '#0369a1', 'end');
       });
-
-      var diverY = 40 + state.depth * 8;
-      var diverX = 122;
-      var len = Math.min(28, arrowLen(state.depth) * 0.55);
-
-      /* Diver capsule */
-      s.appendChild(svg.el('circle', {
-        cx: diverX, cy: diverY, r: 20,
-        fill: state.earPop ? '#fef3c7' : '#ffffff',
-        stroke: state.earPop ? '#d97706' : '#0f172a',
-        'stroke-width': 2
-      }));
-      var dTxt = svg.el('text', {
-        x: diverX, y: diverY + 6, 'text-anchor': 'middle', 'font-size': 17,
-        'font-weight': 700, fill: '#0f172a'
-      });
-      dTxt.textContent = state.depth + 'm';
-      s.appendChild(dTxt);
-
-      /* 4 inward arrows (all directions) when underwater */
+      var x = 128, y = 50 + 8 * state.depth + 9, far = 10 + arrowLen(state.depth), red = '#dc2626';
       if (state.depth > 0) {
-        var color = state.depth >= 12 ? '#dc2626' : '#0284c7';
-        var dirs = [
-          [diverX - 22 - len, diverY, diverX - 22, diverY],
-          [diverX + 22 + len, diverY, diverX + 22, diverY],
-          [diverX, Math.max(42, diverY - 22 - len * 0.6), diverX, diverY - 22],
-          [diverX, Math.min(224, diverY + 22 + len * 0.6), diverX, diverY + 22]
-        ];
-        dirs.forEach(function (pts) {
-          s.appendChild(svg.el('line', {
-            x1: pts[0], y1: pts[1], x2: pts[2], y2: pts[3],
-            stroke: color, 'stroke-width': 2.5
-          }));
-        });
+        s += arrow('water-push', x - far, y, x - 10, y, red, 3) + arrow('water-push', x + far, y, x + 10, y, red, 3) +
+          arrow('water-push', x, y - far, x, y - 10, red, 3) + arrow('water-push', x, y + far, x, y + 10, red, 3);
       }
+      s += '<circle class="diver" cx="' + x + '" cy="' + y + '" r="9" fill="' + (state.earPop ? '#f59e0b' : '#fde68a') + '" stroke="#0f172a" stroke-width="2"/><rect x="' + (x - 6) + '" y="' + (y - 4) + '" width="12" height="5" rx="2" fill="#0f172a"/>' +
+        txt(128, 38, state.depth + ' m', '#0f172a');
 
-      /* Right panel: Pascal Hydraulic Press (pistons scaled by S1:S2) */
-      var res = transmit(state.F1, state.S1, state.S2);
-      var w1 = 22;
-      var w2 = Math.min(82, Math.round(w1 * res.ratio));
-      var x1 = 202;
-      var x2 = 358 - w2;
-
-      s.appendChild(svg.el('rect', {
-        x: 184, y: 20, width: 186, height: 210, rx: 10,
-        fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.5
-      }));
-
-      /* U-tube fluid */
-      s.appendChild(svg.el('path', {
-        d: 'M ' + x1 + ' 112 L ' + x1 + ' 186 L ' + (x2 + w2) + ' 186 L ' + (x2 + w2) + ' 112 L ' +
-           x2 + ' 112 L ' + x2 + ' 160 L ' + (x1 + w1) + ' 160 L ' + (x1 + w1) + ' 112 Z',
-        fill: '#bae6fd', stroke: '#0284c7', 'stroke-width': 2
-      }));
-
-      /* Pistons */
-      s.appendChild(svg.el('rect', {
-        x: x1, y: 100, width: w1, height: 12, fill: '#475569'
-      }));
-      s.appendChild(svg.el('rect', {
-        x: x2, y: 100, width: w2, height: 12, fill: '#1e293b'
-      }));
-
-      /* Labels */
-      var t1 = svg.el('text', {
-        x: 192, y: 52, 'text-anchor': 'start', 'font-size': 17, 'font-weight': 700, fill: '#0f172a'
-      });
-      t1.textContent = 'F1=' + state.F1 + 'N';
-      s.appendChild(t1);
-
-      var t2 = svg.el('text', {
-        x: 362, y: 84, 'text-anchor': 'end', 'font-size': 17, 'font-weight': 700, fill: '#dc2626'
-      });
-      t2.textContent = 'F2=' + res.F2 + 'N';
-      s.appendChild(t2);
-
-      var ts1 = svg.el('text', {
-        x: 192, y: 216, 'text-anchor': 'start', 'font-size': 17, fill: '#334155'
-      });
-      ts1.textContent = 'S1=' + state.S1;
-      s.appendChild(ts1);
-
-      var ts2 = svg.el('text', {
-        x: 362, y: 216, 'text-anchor': 'end', 'font-size': 17, fill: '#334155'
-      });
-      ts2.textContent = 'S2=' + state.S2;
-      s.appendChild(ts2);
-
-      stageEl.appendChild(s);
-
-      /* Readout */
-      var lvl = depthLevel(state.depth);
-      infoEl.appendChild(bi({
-        vi: 'Độ sâu: ' + state.depth + ' m — ' + lvl.vi + '. Máy nén: F₂ = ' + res.F2 + ' N (tỉ số S₂/S₁ = ' + res.ratio + ').',
-        en: 'Depth: ' + state.depth + ' m — ' + lvl.en + '. Press: F₂ = ' + res.F2 + ' N (ratio S₂/S₁ = ' + res.ratio + ').'
-      }));
-
-      if (state.earPop) {
-        var warn = h('div', { className: 'kl-alert' });
-        warn.appendChild(bi({
-          vi: 'Cảnh báo ù tai: độ sâu đổi đột ngột → vòi tai chưa kịp cân bằng áp suất hai bên màng nhĩ!',
-          en: 'Ear-pop alert: sudden depth jump — the Eustachian tube has not equalized pressure across the eardrum!'
-        }));
-        infoEl.appendChild(warn);
-      }
-
-      /* Depth slider & quick jump buttons */
-      var row1 = h('div', { className: 'kl-row' });
-      var slider = h('input', {
-        type: 'range', min: '0', max: String(MAX_DEPTH), step: '1', value: String(state.depth)
-      });
-      slider.addEventListener('change', function () { setDepth(Number(slider.value)); });
-      row1.appendChild(bi({ vi: 'Độ sâu lặn:', en: 'Dive depth:' }));
-      row1.appendChild(slider);
-
-      [0, 6, 14, 20].forEach(function (m) {
-        var btn = h('button', { type: 'button', className: 'kl-btn' }, m + ' m');
-        btn.addEventListener('click', function () { setDepth(m); });
-        row1.appendChild(btn);
-      });
-      ctrlEl.appendChild(row1);
-
-      /* Hydraulic press buttons */
-      var row2 = h('div', { className: 'kl-row' });
-      row2.appendChild(bi({ vi: 'Pit-tông lớn S₂ (S₁ = 20 cm², F₁ = 100 N):', en: 'Large piston S₂ (S₁ = 20 cm², F₁ = 100 N):' }));
-      [40, 80, 160].forEach(function (s2) {
-        var btn = h('button', { type: 'button', className: 'kl-btn' }, 'S₂ = ' + s2 + ' cm²');
-        btn.addEventListener('click', function () { setPress(state.F1, s2); });
-        row2.appendChild(btn);
-      });
-      ctrlEl.appendChild(row2);
+      var w1 = S1 / 2, w2 = state.S2 / 2, x1 = 216, x2 = 380 - w2;
+      s += '<rect x="200" y="12" width="192" height="266" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' +
+        '<path d="M ' + x1 + ' 162 L ' + x1 + ' 224 L 380 224 L 380 162 L ' + x2 + ' 162 L ' + x2 + ' 200 L ' + (x1 + w1) + ' 200 L ' + (x1 + w1) + ' 162 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>' +
+        '<rect class="piston-1" x="' + x1 + '" y="150" width="' + w1 + '" height="12" fill="#475569"/><rect class="piston-2" x="' + x2 + '" y="150" width="' + w2 + '" height="12" fill="#1e293b"/>' +
+        arrow('push-1', x1 + w1 / 2, 150 - F1 / 10, x1 + w1 / 2, 150, '#0369a1', 4) + arrow('push-2', 380 - w2 / 2, 150, 380 - w2 / 2, 150 - res.F2 / 10, red, 4) +
+        txt(208, 130, 'F₁ = ' + F1 + ' N', '#0369a1', 'start') + txt(386, 44, 'F₂ = ' + res.F2 + ' N', red, 'end') +
+        txt(208, 246, 'S₁ = ' + S1 + ' cm²', '#0f172a', 'start') + txt(386, 270, 'S₂ = ' + state.S2 + ' cm²', '#0f172a', 'end');
+      return s + '</svg>';
     }
 
-    render();
+    /* The controls are built once; draw() only refreshes the picture, the messages and the pressed state, so a drag is never cut. */
+    var figBox = h('div');
+    var depthMsg = h('div.wk-value', { 'aria-live': 'polite' });
+    var pressMsg = h('div.wk-value', { 'aria-live': 'polite' });
+    var earMsg = h('div.wk-msg', { 'aria-live': 'polite' });
+    var slider = h('input.wk-range', {
+      type: 'range', min: '0', max: String(MAX_DEPTH), step: '1', value: '0', 'data-role': 'depth-slider',
+      'aria-label': KL.i18n.plain({ vi: 'Độ sâu lặn (m)', en: 'Dive depth (m)' }),
+      oninput: function () { state.depth = Number(slider.value); state.earPop = false; draw(); },
+      onchange: function () { settle(Number(slider.value)); }
+    });
+    var depthBtns = [0, 6, 14, 20].map(function (m) {
+      return { m: m, el: h('button', { type: 'button', 'data-role': 'depth-btn', 'data-value': String(m), onclick: function () { settle(m); } }, m + ' m') };
+    });
+    var pressBtns = [40, 80, 160].map(function (s2) {
+      return { s2: s2, el: h('button', { type: 'button', 'data-role': 's2-btn', 'data-value': String(s2), onclick: function () {
+        state.S2 = s2;
+        if (transmit(F1, S1, s2).F2 >= 400) state.testedPascal = true;
+        draw();
+        syncTasks();
+      } }, s2 + ' cm²') };
+    });
+
+    function say(el, vi, en) { KL.ui.clear(el).appendChild(bi({ vi: vi, en: en })); }
+
+    function draw() {
+      var lvl = depthLevel(state.depth), res = transmit(F1, S1, state.S2);
+      figBox.innerHTML = picture();
+      say(depthMsg, 'Độ sâu ' + state.depth + ' m: ' + lvl.vi, 'Depth ' + state.depth + ' m: ' + lvl.en);
+      say(pressMsg, 'S₂ gấp ' + res.ratio + ' lần S₁, F₂ gấp ' + res.ratio + ' lần F₁', 'S₂ is ' + res.ratio + ' times S₁, F₂ is ' + res.ratio + ' times F₁');
+      if (state.earPop) say(earMsg, 'Báo ù tai! Độ sâu đổi quá nhanh, vòi tai chưa kịp cân bằng áp suất hai bên màng nhĩ.', 'Ear alert! The depth changed too fast: the Eustachian tube has not yet balanced the pressure on the two sides of the eardrum.');
+      else say(earMsg, 'Chưa có báo ù tai.', 'No ear alert.');
+      depthBtns.forEach(function (b) { b.el.setAttribute('aria-pressed', b.m === state.depth ? 'true' : 'false'); });
+      pressBtns.forEach(function (b) { b.el.setAttribute('aria-pressed', b.s2 === state.S2 ? 'true' : 'false'); });
+    }
+
+    host.appendChild(figBox);
+    host.appendChild(bi({
+      vi: 'Đây là mô phỏng. Ngoài đời, lặn sâu phải có người hướng dẫn và xuống thật từ từ.',
+      en: 'This is a simulation. In real life, deep diving needs an instructor and a slow descent.'
+    }, 'p', 'muted small'));
+    host.appendChild(h('div.wk-readout', null, [depthMsg, pressMsg]));
+    host.appendChild(earMsg);
+    host.appendChild(h('div.wk-controls', null, [
+      h('div.wk-group', { style: 'flex:1 1 100%' }, [bi({ vi: 'Độ sâu lặn', en: 'Dive depth' }, 'div', 'wk-label'), slider, h('div.wk-seg', null, depthBtns.map(function (b) { return b.el; }))]),
+      h('div.wk-group', null, [bi({ vi: 'Diện tích pit-tông lớn S₂', en: 'Area of the large piston S₂' }, 'div', 'wk-label'), h('div.wk-seg', null, pressBtns.map(function (b) { return b.el; }))])
+    ]));
+    draw();
   }
 
   widget.model = {

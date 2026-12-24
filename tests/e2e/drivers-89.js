@@ -171,6 +171,23 @@ D['m9-square-roots'] = async function (page) {
   await waitAll(page, 'm9-square-roots', ['perfect', 'two', 'abs-neg', 'formula']);
 };
 
+D['p8-fluid-pressure'] = async function (page) {
+  await tap(page, '[data-role="depth-btn"][data-value="14"]');       // 0 -> 14 m in one go: at least 12 m, and a jump of at least 6 m
+  await waitTask(page, 'deep'); await waitTask(page, 'ear');
+  await tap(page, '[data-role="depth-btn"][data-value="0"]');
+  await tap(page, '[data-role="s2-btn"][data-value="80"]');          // F₂ = 400 N
+  await waitAll(page, 'p8-fluid-pressure', ['deep', 'ear', 'pascal']);
+};
+
+D['p8-buoyancy'] = async function (page) {
+  const object = (v) => tap(page, '[data-role="object-btn"][data-value="' + v + '"]');
+  const liquid = (v) => tap(page, '[data-role="liquid-btn"][data-value="' + v + '"]');
+  await liquid('water'); await object('wood'); await waitTask(page, 'float');
+  await object('iron'); await waitTask(page, 'sink');
+  await liquid('oil'); await object('plastic'); await liquid('water');   // the plastic block in oil first, then in water
+  await waitAll(page, 'p8-buoyancy', ['float', 'sink', 'switch']);
+};
+
 D['p9-mechanical-energy'] = async function (page) {
   const slideDown = async () => { await tap(page, '[data-role="reset"]'); await taps(page, '[data-role="step"]', 4); };
   await pick(page, 'friction', 'false'); await pick(page, 'mass', '20'); await pick(page, 'height', '1');
