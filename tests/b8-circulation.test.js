@@ -90,7 +90,7 @@ test('the lesson validates and has the expected structure', () => {
   assert.equal(typeof widget, 'function');
   assert.ok(M && typeof M.loop === 'function', 'widget.model exists');
   assert.equal(M.draw, D);
-  same(why.map((b) => b.type), ['text', 'chain', 'chain', 'figure', 'check', 'callout', 'check', 'chain', 'chain', 'callout', 'check', 'callout', 'chain', 'check']);
+  same(why.map((b) => b.type), ['text', 'chain', 'chain', 'figure', 'check', 'check', 'callout', 'chain', 'chain', 'callout', 'check', 'callout', 'chain', 'check']);
   same(chains.map((c) => c.items.length), [4, 3, 4, 4, 3]);
   assert.ok(why.length <= 14, 'at most 14 blocks in step 3');
   same(Object.keys(steps), ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
@@ -248,7 +248,7 @@ test('path(): runs from one stop to the next along the route, start and end incl
   });
   same(M.path('nope', 'rv'), []); same(M.path('rv', 'nope'), []);
   /* the last leg wraps round to the right ventricle */
-  same(M.path('ra', 'rv').map((q) => [q.x, q.y]), [[138, 172], [138, 226], [140, 246]]);
+  same(M.path('ra', 'rv').map((q) => [q.x, q.y]), [[80, 200], [116, 200], [116, 224], [110, 300]]);
 });
 
 test('path(): the ten legs together make up the whole route and never leave the drawing', () => {
@@ -317,18 +317,19 @@ test('length() and along(): steady animation helpers', () => {
 });
 
 /* ================= 3. the circuit diagram: draw.circuit() ================= */
-test('circuit(): the viewBox sizes the lesson uses (452 plain, 492 with the colour key) hold every drawn point', () => {
-  assert.equal(M.GEOM.W, 400); assert.equal(M.GEOM.H, 452); assert.equal(M.GEOM.HKEY, 492);
+test('circuit(): the viewBox sizes the lesson uses (444 plain, more with names and colour key) hold every drawn point', () => {
+  assert.equal(M.GEOM.W, 400); assert.equal(M.GEOM.H, 444); assert.equal(D.circuitH({}), 444);
+  assert.equal(D.circuitH({ names: true, key: true }), 598); assert.equal(D.circuitH({ names: true, key: true, sys: 0.15 }), 546); assert.equal(D.circuitH({ key: true }), 494);
   [circ, circLab].forEach((s) => {
     assert.ok(!/NaN|undefined|Infinity|\[object/.test(s));
-    els(s, 'rect').forEach((r) => { if (r.width) { assert.ok(+r.x >= 0 && +r.x + +r.width <= 400 && +r.y >= 0 && +r.y + +r.height <= 452, 'rect inside 400x452: ' + r.raw); } });
-    els(s, 'polyline').forEach((l) => pointsOf(l).forEach((p) => assert.ok(p.x >= 0 && p.x <= 400 && p.y >= 0 && p.y <= 452)));
+    els(s, 'rect').forEach((r) => { if (r.width) { assert.ok(+r.x >= 0 && +r.x + +r.width <= 400 && +r.y >= 0 && +r.y + +r.height <= 444, 'rect inside 400x444: ' + r.raw); } });
+    els(s, 'polyline').forEach((l) => pointsOf(l).forEach((p) => assert.ok(p.x >= 0 && p.x <= 400 && p.y >= 0 && p.y <= 444)));
   });
   const key = D.circuit({ key: true });
-  const keyRects = els(key, 'rect').filter((r) => +r.y === 458);
-  assert.equal(keyRects.length, 2);
-  els(key, 'rect').forEach((r) => assert.ok(+r.y + +r.height <= 492));
-  assert.equal(els(circ, 'rect').filter((r) => +r.y >= 452).length, 0, 'no key without key:true');
+  assert.equal(withClass(key, 'rect', 'key').length, 2);
+  els(key, 'rect').forEach((r) => assert.ok(+r.y + +r.height <= D.circuitH({ key: true })));
+  assert.equal(withClass(circ, 'rect', 'key').length, 0, 'no key without key:true');
+  assert.equal(els(circ, 'rect').filter((r) => +r.y >= 444).length, 0);
 });
 
 test('circuit(): vessel colours follow the oxygen of each stage (general check)', () => {
@@ -454,19 +455,28 @@ test('circuit(): two one-way valves between atria and ventricles, one per side',
 test('circuit(): labels - heart chambers carry the right words on the right side of the picture', () => {
   const t = enTexts(circLab);
   const get = (re) => { const r = t.filter((x) => re.test(x.t)); assert.equal(r.length, 1, String(re)); return r[0]; };
-  const ra = get(/^right atrium$/), la = get(/^left atrium$/), rv = get(/^right ventricle$/), lv = get(/^left ventricle$/);
+  const ra = get(/^right atrium$/), la = get(/^left atrium$/), rv = get(/^R\. ventricle$/), lv = get(/^L\. ventricle$/);
   assert.ok(ra.x < la.x && rv.x < lv.x, 'right is on the left of the picture');
   assert.ok(ra.y < rv.y && la.y < lv.y, 'atria above ventricles');
   [['ra', ra], ['la', la], ['rv', rv], ['lv', lv]].forEach(([id, tx]) => {
     const r = rect(id); assert.ok(tx.x >= r.x && tx.x <= r.x + r.w && tx.y >= r.y && tx.y <= r.y + r.h + 8, id + ' label sits in its chamber');
     assert.equal(tx.fill, REF.o2[id] ? REF.RICH : REF.POOR, id + ' label colour');
   });
-  /* vessel labels: same colour as the vessel, same side as the vessel */
-  const pa = get(/^pulmonary artery$/), pv = get(/^pulmonary veins$/), ao = get(/^aorta$/), vc = get(/^vena cava$/);
+  /* vessels carry a number on the line; the names stand below the drawing, in the colour of the vessel */
+  same(M.VESSELS.map((v) => [v.id, v.n]), [['pulmonary-artery', 1], ['pulmonary-vein', 2], ['aorta', 3], ['vena-cava', 4]]);
+  const badge = withClass(circLab, 'circle', 'badge'); assert.equal(badge.length, 4);
+  M.VESSELS.forEach((v) => {
+    const b = badge.find((e) => e['data-stage'] === v.id), p = { x: +b.cx, y: +b.cy };
+    assert.ok(distToLine(p, pointsOf(vesselsOf(circLab, v.id)[0])) < 0.01, v.id + ' number sits on its own vessel');
+    VESSELS.filter((o) => o !== v.id).forEach((o) => vesselsOf(circLab, o).forEach((l) => assert.ok(distToLine(p, pointsOf(l)) > 14, v.id + ' number is off ' + o)));
+    assert.equal(b.stroke, REF.o2[v.id] ? REF.RICH : REF.POOR);
+    assert.ok(texts(circLab).some((x) => x.t === String(v.n) && x.x === p.x && Math.abs(x.y - p.y) < 12), v.id + ' number written in its badge');
+  });
+  const named = D.circuit({ names: true }), nt = (re) => findEn(named, re);
+  const pa = nt(/^1 pulmonary artery$/), pv = nt(/^2 pulmonary veins$/), ao = nt(/^3 aorta$/), vc = nt(/^4 vena cava$/);
   assert.equal(pa.fill, REF.POOR); assert.equal(vc.fill, REF.POOR); assert.equal(pv.fill, REF.RICH); assert.equal(ao.fill, REF.RICH);
-  assert.ok(pa.x < 200 && vc.x < 200 && pv.x > 200 && ao.x > 200, 'artery/vena cava labels left, veins/aorta labels right');
-  assert.ok(pa.y < heartR.y && pv.y < heartR.y, 'pulmonary vessel labels above the heart');
-  assert.ok(ao.y > heartR.y + heartR.h && vc.y > heartR.y + heartR.h, 'body vessel labels below the heart');
+  [pa, pv, ao, vc].forEach((x) => assert.ok(x.y > M.GEOM.H - 10 && x.y < D.circuitH({ names: true }), 'names below the drawing'));
+  assert.ok(!texts(circLab).some((x) => /pulmonary|aorta|vena/.test(x.t)), 'no vessel name inside the drawing');
   const lungs = get(/^Lungs$/), organs = get(/^Body organs$/);
   assert.ok(lungs.y < lungsR.y + lungsR.h && lungs.y > lungsR.y, 'lungs label in the lungs'); assert.ok(organs.y > bodyR.y && organs.y < bodyR.y + bodyR.h, 'organs label in the organs');
   /* labels: false draws no text at all */
@@ -478,11 +488,11 @@ test('circuit(): labels - heart chambers carry the right words on the right side
 
 test('circuit(): the colour key shows rich = red, poor = blue-violet', () => {
   const key = D.circuit({ key: true });
-  const kr = els(key, 'rect').filter((r) => +r.y === 458);
+  const kr = withClass(key, 'rect', 'key');
   same(kr.map((r) => r.fill), [REF.RICH, REF.POOR]);
-  const rich = findEn(key, /^rich in O₂$/), poor = findEn(key, /^poor in O₂$/);
+  const rich = findEn(key, /^rich in O₂$/), poor = findEn(key, /^poor in O₂ \(code\)$/);
   assert.ok(rich.x < poor.x, 'rich first, poor second, like the swatches');
-  assert.equal(texts(key).filter((x) => x.y >= 458 && x.cls === 'en').length, 2);
+  assert.equal(texts(key).filter((x) => x.y >= 444 && x.cls === 'en').length, 2);
 });
 
 test('circuit(): gas arrows - O2 goes into the blood at the lungs and out of it in the organs', () => {
@@ -500,11 +510,11 @@ test('circuit(): gas arrows - O2 goes into the blood at the lungs and out of it 
   assert.ok(aO2.y2 > aO2.y1 && Math.abs(aO2.y2 - 74) <= 20, 'O2 points toward the lung capillaries'); assert.ok(aO2.y1 < capY);
   assert.ok(aCO2.y2 < aCO2.y1, 'CO2 points away from the lung capillaries');
   assert.ok(aO2.x1 > aCO2.x1, 'O2 on the oxygen-rich (right) end, CO2 on the poor (left) end');
-  /* organs (capillary line at y = 382): O2 goes DOWN away from the blood into the cells, CO2 comes UP into the blood */
+  /* organs (capillary line at y = 368): O2 goes DOWN away from the blood into the cells, CO2 comes UP into the blood */
   const aB = arrows(organs).filter((a) => a.w === 4);
   const bO2 = aB.find((a) => a.color === '#0f766e'), bCO2 = aB.find((a) => a.color !== '#0f766e');
-  assert.ok(bO2.y2 > bO2.y1 && bO2.y1 > 382, 'O2 leaves the blood toward the cells');
-  assert.ok(bCO2.y2 < bCO2.y1 && bCO2.y2 > 382 - 1, 'CO2 enters the blood from the cells');
+  assert.ok(bO2.y2 > bO2.y1 && bO2.y1 > 368, 'O2 leaves the blood toward the cells');
+  assert.ok(bCO2.y2 < bCO2.y1 && bCO2.y2 > 368 - 1, 'CO2 enters the blood from the cells');
   assert.ok(bO2.x1 > bCO2.x1);
   /* arrows sit inside the lungs/organs boxes */
   aL.forEach((a) => assert.ok(a.y1 >= lungsR.y && a.y2 >= lungsR.y && Math.max(a.y1, a.y2) <= lungsR.y + lungsR.h));
@@ -591,7 +601,7 @@ test('heartBig(): left ventricle has the thickest outline (7), colour mode paint
 test('heartBig(): labels and side captions are on the right sides', () => {
   [picHeart, picHalves].forEach((s) => {
     const R = (id) => rectOf(chambersOf(s).find((e) => e['data-stage'] === id));
-    [['ra', /^right atrium$/], ['la', /^left atrium$/], ['rv', /^right ventricle$/], ['lv', /^left ventricle$/]].forEach(([id, re]) => {
+    [['ra', /^Right atrium$/], ['la', /^Left atrium$/], ['rv', /^Right ventricle$/], ['lv', /^Left ventricle$/]].forEach(([id, re]) => {
       const t = findEn(s, re), r = R(id);
       assert.ok(t.x >= r.x && t.x <= r.x + r.w && t.y >= r.y && t.y <= r.y + r.h, id + ' label inside its chamber');
     });
@@ -614,7 +624,7 @@ test('heartBig(): labels and side captions are on the right sides', () => {
 
 test('picValves: left panel valve open (atrium squeezes), right panel valve shut (ventricle squeezes)', () => {
   const t = (re) => findEn(picValves, re);
-  const open = t(/^Atrium squeezes: valve open$/), shut = t(/^Ventricle squeezes: valve shut$/);
+  const open = t(/^Atrium squeezes$/), shut = t(/^Ventricle squeezes$/);
   assert.ok(open.x < 200 && shut.x > 200, 'atrium panel on the left, ventricle panel on the right');
   const a = arrows(picValves).filter((x) => x.color === REF.RICH && x.w === 5);
   assert.equal(a.length, 2);
@@ -630,9 +640,14 @@ test('picValves: left panel valve open (atrium squeezes), right panel valve shut
   const atriumL = rectsR.filter((r) => +r.width === 82).sort((p, q) => +p.x - +q.x)[0];
   assert.ok(left.y1 >= +atriumL.y && left.y1 <= +atriumL.y + +atriumL.height && left.y2 >= +vent[0].y);
   assert.ok(right.y1 >= +vent[1].y && right.y1 <= +vent[1].y + +vent[1].height, 'right arrow starts inside the ventricle');
+  assert.ok(t(/^blood goes down$/).x < 200 && t(/^blood goes out$/).x > 200);
+  /* the picture itself shows the valves: flaps hang apart on the left, one closed line on the right */
+  const flaps = els(picValves, 'path').map((p) => nums(p.d)).filter((n) => n.length === 4 && n[1] === 90);
+  assert.equal(flaps.filter((n) => n[0] < 200 && n[3] > 110).length, 2, 'left: two open flaps'); assert.equal(flaps.filter((n) => n[0] > 200 && n[3] === 90).length, 1, 'right: shut');
+  const items = chains[0].items; assert.match(items[2].alt.en, /Left:[^.]*valve between atrium and ventricle is open/); assert.match(items[2].alt.en, /Right:[^.]*valve below the atrium is shut/);
   /* the blocked back-flow is marked on the right panel only */
   const crosses = els(picValves, 'path').filter((p) => p.stroke === REF.RICH && p['stroke-width'] === '4' && /^M[\d.]+,[\d.]+ L/.test(p.d));
-  assert.ok(crosses.length >= 2 && crosses.every((c) => nums(c.d)[0] > 200 || true));
+  assert.ok(crosses.length >= 2 && crosses.every((c) => nums(c.d)[0] > 200));
 });
 
 test('picWalls: the left ventricle wall is much thicker than the right one', () => {
@@ -739,7 +754,7 @@ test('picCapillary: 8 red cells in single file going bright → dark, 6 body cel
   assert.equal(texts(picCapillary).filter((t) => t.t === 'O₂').length, 2); assert.equal(texts(picCapillary).filter((t) => t.t === 'CO₂').length, 2);
 });
 
-test('picSections: artery wall thick with a narrow space, vein thinner and wider, capillary one cell thick', () => {
+test('picSections: artery wall thick with a narrow space, vein thinner and wider, capillary thinnest', () => {
   const circles = els(picSections, 'circle'), ellipses = els(picSections, 'ellipse');
   const artery = { R: +circles[0].r, lumen: +circles[2].r };
   const vein = { Rx: +ellipses[0].rx, lumenX: +ellipses[1].rx, Ry: +ellipses[0].ry, lumenY: +ellipses[1].ry };
@@ -756,7 +771,9 @@ test('picSections: artery wall thick with a narrow space, vein thinner and wider
   const a = findEn(picSections, /^artery$/), v = findEn(picSections, /^vein$/), c = findEn(picSections, /^capillary$/);
   assert.ok(a.x < v.x && v.x < c.x, 'artery, vein, capillary left to right');
   assert.ok(Math.abs(a.x - +circles[0].cx) < 1 && Math.abs(v.x - +ellipses[0].cx) < 1 && Math.abs(c.x - +cap.cx) < 1, 'each label under its vessel');
-  findEn(picSections, /^thick wall$/); findEn(picSections, /^thinner wall$/); findEn(picSections, /^one cell thick$/);
+  findEn(picSections, /^thick wall$/); findEn(picSections, /^thinner wall$/); findEn(picSections, /^thinnest wall$/);
+  const cw = +cap['stroke-width']; assert.ok(cw < vWall && vWall < aWall, 'the capillary wall is drawn thinnest');
+  assert.ok(!/one cell|lớp tế bào/.test(picSections + JSON.stringify(chains[2].items[1])), 'the answer of p-artery-error is not printed here');
 });
 
 test('picDirection: arteries leave the heart, veins arrive at it', () => {
@@ -772,7 +789,6 @@ test('picDirection: arteries leave the heart, veins arrive at it', () => {
   findEn(picDirection, /^away from the heart$/); findEn(picDirection, /^back to the heart$/);
   assert.ok(findEn(picDirection, /^away from the heart$/).x > cx && findEn(picDirection, /^back to the heart$/).x < cx);
   /* no oxygen colour in this picture: direction only */
-  assert.ok(!picDirection.includes(REF.RICH) || true);
   assert.ok(![right, left].some((a) => a.color === REF.RICH || a.color === REF.POOR), 'arrows carry no oxygen colour');
 });
 
@@ -815,7 +831,7 @@ test('picWbc / picClot: white cell with a nucleus, germs, antibodies; platelets 
 });
 
 test('widget model + map: summary map has the 3 blood-cell kinds, the heart and the double circuit placed inside their boxes', () => {
-  assert.match(mapPic, /^<svg viewBox="0 0 400 622"/);
+  assert.match(mapPic, /^<svg viewBox="0 0 400 606"/);
   ['cell-rbc', 'cell-wbc', 'cell-platelet'].forEach((c) => assert.ok(new RegExp('class="cell ' + c + '"').test(mapPic), c));
   assert.equal(chambersOf(mapPic).length, 8, 'the little heart (4) and the little circuit (4)');
   const groups = [...mapPic.matchAll(/<g transform="translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)\)">/g)].map((m) => ({ x: +m[1], y: +m[2], s: +m[3] }));
@@ -824,9 +840,9 @@ test('widget model + map: summary map has the 3 blood-cell kinds, the heart and 
   const boxes = els(mapPic, 'rect').filter((r) => r.stroke && !r.class && +r.height > 150);
   assert.equal(boxes.length, 3);
   const inBox = (g, w, h, box) => { const r = rectOf(box); return g.x >= r.x && g.x + w * g.s <= r.x + r.w && g.y >= r.y && g.y + h * g.s <= r.y + r.h; };
-  assert.ok(inBox(heartG, 360, 330, boxes.find((b) => b.stroke === REF.RICH || b.stroke === '#be123c')), 'the small heart fits in the heart box');
-  assert.ok(inBox(circG, 400, 452, boxes.find((b) => b.stroke === '#0f766e')), 'the small circuit fits in the circulation box');
-  assert.ok(circG.y + 452 * circG.s <= 622);
+  assert.ok(inBox(heartG, 390, 330, boxes.find((b) => b.stroke === REF.RICH || b.stroke === '#be123c')), 'the small heart fits in the heart box');
+  assert.ok(inBox(circG, 400, 444, boxes.find((b) => b.stroke === '#0f766e')), 'the small circuit fits in the circulation box');
+  assert.ok(circG.y + 444 * circG.s <= 606);
   /* nested drawings: no text inside the small circuit (labels: false) and no halo */
   assert.ok(!mapPic.includes('#facc15'));
   /* "3 kinds of cells" sits in the blood box */
@@ -902,7 +918,7 @@ test('ids are unique across questions, review cards, explore tasks and terms', (
   const ids = all.map((q) => q.id).concat(steps.review.cards.map((c) => c.id), steps.explore.tasks.map((t) => t.id));
   assert.equal(new Set(ids).size, ids.length, 'duplicate ids');
   same(checks.map((q) => q.id), ['c-revise-model', 'c-pa', 'c-clot', 'c-one-loop']);
-  assert.equal(lesson.version, 7);
+  assert.equal(lesson.version, 8);
   same(practice.map((q) => q.id), ['p-systemic-order', 'p-oxygen-sort', 'p-artery-error', 'p-cell-jobs', 'p-leaky-valve', 'p-narrow', 'p-thick-wall', 'p-heart-passes']);
   same(apply.map((q) => q.id), ['a-run-pulse', 'a-artery-wall', 'a-pus', 'a-heart-habits', 'a-breath-link']);
   assert.equal(lesson.terms.length, 12);
@@ -931,13 +947,16 @@ test('every multiple-choice question has exactly one correct option and feedback
 test('the right option of each mcq says the anatomically right thing', () => {
   const en = (id) => correctOf(Q(id)).text.en;
   assert.match(en('c-pa'), /^Poor/);                          // pulmonary artery: O2-poor
-  assert.match(en('c-clot'), /^Platelets/);                   // clotting: platelets
+  assert.match(en('c-clot'), /platelets/i);                   // clotting: platelets
   assert.match(en('c-one-loop'), /return from the lungs to the heart/i);
-  assert.match(en('p-artery-error'), /named by direction/i);
+  assert.match(en('p-artery-error'), /one cell thick/i);
   assert.match(en('p-leaky-valve'), /back up into the left atrium/i);   // the left AV valve leaks backwards into the LEFT atrium
   assert.match(en('p-thick-wall'), /round the whole body/i);
   assert.match(en('a-run-pulse'), /Muscles need more O₂/);
   assert.match(en('a-artery-wall'), /higher pressure/i);
+  assert.match(en('c-revise-model'), /another reason/i);
+  assert.match(en('p-narrow'), /^Less blood[^.]*pumps harder$/);
+  assert.match(en('a-breath-link'), /lungs swap gases; the heart moves the blood/i);
   assert.match(en('a-pus'), /white cells/i);
   /* the c-pa distractors claim the artery is rich */
   Q('c-pa').options.filter((o) => !o.correct).forEach((o) => assert.match(o.text.en, /^Rich/));
@@ -968,7 +987,9 @@ test('p-oxygen-sort: every item lands in the rich or poor bucket the model says'
   const q = Q('p-oxygen-sort');
   assert.equal(q.type, 'classify');
   same(q.buckets.map((b) => b.id), ['rich', 'poor']);
-  const stageOf = { 'Aorta': 'aorta', 'Pulmonary artery': 'pulmonary-artery', 'Pulmonary veins': 'pulmonary-vein', 'Vena cava': 'vena-cava', 'Left ventricle': 'lv', 'Right atrium': 'ra' };
+  /* each stream of blood -> the last stage it has passed */
+  const stageOf = { 'Blood entering the brain capillaries': 'aorta', 'Blood entering the lung capillaries': 'pulmonary-artery', 'Blood that has just left the lungs for the heart': 'pulmonary-vein', 'Blood leaving a cycling leg muscle': 'vena-cava', 'Blood just pumped out by the left ventricle': 'lv', 'Blood just pumped out by the right ventricle': 'rv' };
+  same(q.items.map((i) => i.bucket), ['rich', 'poor', 'rich', 'poor', 'rich', 'poor']);
   assert.equal(q.items.length, 6);
   q.items.forEach((it) => {
     const id = stageOf[it.text.en]; assert.ok(id, 'known item ' + it.text.en);
@@ -977,15 +998,15 @@ test('p-oxygen-sort: every item lands in the rich or poor bucket the model says'
     bi(it.text, it.text.en); bi(it.feedback, 'feedback ' + it.text.en);
   });
   assert.equal(q.items.filter((i) => i.bucket === 'rich').length, 3); assert.equal(q.items.filter((i) => i.bucket === 'poor').length, 3);
-  /* the two surprises are in the list: poor artery and rich vein */
-  assert.ok(q.items.some((i) => i.text.en === 'Pulmonary artery' && i.bucket === 'poor'));
-  assert.ok(q.items.some((i) => i.text.en === 'Pulmonary veins' && i.bucket === 'rich'));
+  /* the two surprises are in the list: poor blood on its way to the lungs and rich blood on its way back */
+  assert.ok(q.items.some((i) => /entering the lung/.test(i.text.en) && i.bucket === 'poor'));
+  assert.ok(q.items.some((i) => /left the lungs/.test(i.text.en) && i.bucket === 'rich'));
 });
 
 test('p-cell-jobs: each job goes with the right blood cell', () => {
   const q = Q('p-cell-jobs');
   same(q.buckets.map((b) => b.id), ['red', 'white', 'plt']);
-  const want = [[/carry oxygen/i, 'red'], [/swallow germs/i, 'white'], [/antibodies/i, 'white'], [/clot/i, 'plt'], [/no nucleus/i, 'red']];
+  const want = [[/bring O₂/i, 'red'], [/clear away germs/i, 'white'], [/antibodies/i, 'white'], [/plug/i, 'plt'], [/carry some CO₂/i, 'red']];
   assert.equal(q.items.length, want.length);
   want.forEach(([re, b]) => { const it = q.items.find((i) => re.test(i.text.en)); assert.ok(it, String(re)); assert.equal(it.bucket, b, String(re)); bi(it.feedback, 'feedback'); });
   q.buckets.forEach((b) => assert.ok(q.items.some((i) => i.bucket === b.id), b.id + ' has an item'));
@@ -1031,12 +1052,12 @@ test('myth callouts target the two real misconceptions; a model callout owns up 
   assert.match(co[0].text.en, /pulmonary artery/i); assert.match(co[0].text.en, /pulmonary veins/i);
   assert.match(co[1].text.en, /Blood in veins is blue/); assert.match(co[1].text.en, /always red/i);
   assert.match(co[2].text.en, /model/i);
-  /* the myth checks come right after the myth: pulmonary artery after the first, clotting after the blood chains */
-  assert.equal(why[6].question.id, 'c-pa'); assert.equal(why[10].question.id, 'c-clot'); assert.equal(why[13].question.id, 'c-one-loop');
+  /* c-pa comes BEFORE the callout that names the pulmonary artery, so the callout cannot give it away; clotting after the blood chains */
+  assert.equal(why[5].question.id, 'c-pa'); assert.equal(why[6], co[0]); assert.equal(why[10].question.id, 'c-clot'); assert.equal(why[13].question.id, 'c-one-loop');
   /* the "figure 8" caption says blood passes the heart twice */
-  assert.match(chains[1].items[2].text.en, /twice/i);
+  assert.match(chains[1].items[2].text.en, /both halves of the heart/i);
   assert.match(chains[1].items[0].text.en, /right ventricle pumps blood to the lungs/i);
-  assert.match(chains[1].items[1].text.en, /left ventricle pumps blood all over the body/i);
+  assert.match(chains[1].items[1].text.en, /left ventricle pumps blood to the organs/i);
 });
 
 test('chain captions agree with the model: pulmonary loop ends at the LEFT atrium, systemic at the RIGHT atrium', () => {
@@ -1075,12 +1096,12 @@ test('every {vi, en} pair in the lesson and in the model stages is non-empty, an
 
 test('model stage text says the right things in English (checked on the en copy)', () => {
   const say = (id) => M.stage(id).say.en;
-  assert.match(say('rv'), /O₂-poor/); assert.match(say('rv'), /pulmonary artery/);
-  assert.match(say('pulmonary-artery'), /yet its blood is poor in O₂/);
+  assert.match(say('rv'), /right ventricle squeezes/); assert.match(say('rv'), /pulmonary artery/); assert.doesNotMatch(say('rv') + M.stage('rv').say.vi, /O₂/, 'in guess mode the next colour must not be told');
+  assert.match(say('pulmonary-artery'), /away from the heart to the lungs/); assert.match(say('pulmonary-artery'), /still dark red/); assert.equal(M.oxygenated('pulmonary-artery'), false);
   assert.match(say('lungs'), /takes O₂/); assert.match(say('lungs'), /bright red/);
-  assert.match(say('pulmonary-vein'), /yet their blood is rich in O₂/);
+  assert.match(say('pulmonary-vein'), /from the lungs back to the heart/); assert.match(say('pulmonary-vein'), /still bright red/); assert.equal(M.oxygenated('pulmonary-vein'), true);
   assert.match(say('la'), /O₂-rich/); assert.match(say('la'), /pulmonary circulation ends/);
-  assert.match(say('lv'), /thickest/); assert.match(say('lv'), /systemic circulation starts/);
+  assert.match(say('lv'), /pushes blood into the aorta/); assert.doesNotMatch(say('lv') + M.stage('lv').say.vi, /thick|dày|strong|mạnh/, 'the answer of p-thick-wall is not told'); assert.match(say('lv'), /systemic circulation starts/);
   assert.match(say('aorta'), /biggest artery/);
   assert.match(say('organs'), /dark red/); assert.match(say('organs'), /gives O₂ to the body cells/);
   assert.match(say('vena-cava'), /O₂-poor/);
@@ -1090,21 +1111,22 @@ test('model stage text says the right things in English (checked on the en copy)
   assert.ok(/gives O₂/.test(say('organs')) && M.exchange('organs').lose === 'O2');
 });
 
-test('explore: the widget exists and each task is completed by a ctx.done call in widgets.js', () => {
+test('explore: the widget exists and each task is completed by a markDone/ctx.done call in widgets.js', () => {
   assert.equal(steps.explore.widget, 'b8-circulation/red-cell-trip');
   assert.equal(typeof KL.widgets['b8-circulation/red-cell-trip'], 'function');
-  const done = new Set([...SRC_W.matchAll(/ctx\.done\('([\w-]+)'\)/g)].map((r) => r[1]));
+  assert.match(SRC_W, /function markDone\(id\) \{ if \(!reported\[id\]\) \{ reported\[id\] = true; ctx\.done\(id\); \} \}/);
+  const done = new Set([...SRC_W.matchAll(/markDone\('([\w-]+)'\)/g)].map((r) => r[1]));
   const ids = steps.explore.tasks.map((t) => t.id);
   same(ids, ['lungs', 'organs', 'lap', 'guess']);
   same([...done].sort(), [...ids].sort());
   steps.explore.tasks.forEach((t) => { assert.equal(t.auto, true); bi(t.text, t.id); });
   bi(steps.explore.intro, 'explore intro');
   /* the conditions in the widget match the tasks */
-  assert.match(SRC_W, /if \(to === 'lungs'\) ctx\.done\('lungs'\)/);
-  assert.match(SRC_W, /if \(to === 'organs'\) ctx\.done\('organs'\)/);
-  assert.match(SRC_W, /if \(to === 'rv'\) \{ st\.laps\+\+; ctx\.done\('lap'\); \}/);
-  assert.match(SRC_W, /if \(st\.streak >= 5\) ctx\.done\('guess'\)/);
-  assert.match(steps.explore.tasks.find((t) => t.id === 'guess').text.en, /5 stages right in a row/);
+  assert.match(SRC_W, /if \(to === 'lungs'\) markDone\('lungs'\)/);
+  assert.match(SRC_W, /if \(to === 'organs'\) markDone\('organs'\)/);
+  assert.match(SRC_W, /if \(to === 'rv' && st\.walk >= STAGES\.length\) markDone\('lap'\)/);
+  assert.match(SRC_W, /if \(st\.streak >= 5 && st\.rich && st\.poor\) markDone\('guess'\)/);
+  const g = steps.explore.tasks.find((t) => t.id === 'guess').text; assert.match(g.en, /5 stages right in a row/); assert.match(g.en, /both bright red and dark red/);
   /* the guess check uses the model's oxygenated(), so a wrong guess never counts */
   assert.match(SRC_W, /guessRich === model\.oxygenated\(to\)/);
   assert.match(SRC_W, /st\.streak = right \? st\.streak \+ 1 : 0/);
@@ -1137,7 +1159,7 @@ test('widget: counts times into the heart with the same rule as heartVisits()', 
   /* the widget draws the diagram with the stage highlighted and 10 stages in its read-out */
   assert.match(SRC_W, /'Chặng ' \+ \(s\.index \+ 1\) \+ '\/10: '/);
   assert.match(SRC_W, /Stage ' \+ \(s\.index \+ 1\) \+ '\/10: '/);
-  assert.match(SRC_W, /circuit\(\{ hi: st\.at, labels: true \}\)/);
+  assert.match(SRC_W, /circuit\(\{ hi: st\.at, labels: true, known: st\.mode === 'guess' \? st\.known : null \}\)/);
 });
 
 test('review cards: 10 cards with front and back; figures where promised; loops told in the right order', () => {
@@ -1182,7 +1204,9 @@ test('summary: a map figure, six key-point cards and three related lessons', () 
   assert.ok(o2Y(picPul).length === 1 && o2Y(picPul)[0] < lungsR.y + lungsR.h);
   assert.ok(o2Y(picSys).length === 1 && o2Y(picSys)[0] > bodyR.y);
   assert.equal(o2Y(picEight).length, 0);
-  [picPul, picSys, picEight].forEach((p) => { assert.match(p, /^<svg viewBox="0 0 400 492"/); assert.equal(els(p, 'rect').filter((r) => +r.y === 458).length, 2, 'colour key'); });
+  [[picPul, 546], [picSys, 546], [picEight, 598]].forEach(([p, h]) => { assert.match(p, new RegExp('^<svg viewBox="0 0 400 ' + h + '"')); assert.equal(withClass(p, 'rect', 'key').length, 2, 'colour key'); });
+  findEn(picPul, /^1 pulmonary artery$/); findEn(picPul, /^2 pulmonary veins$/); assert.ok(!enTexts(picPul).some((t) => /aorta|vena/.test(t.t)));
+  findEn(picSys, /^3 aorta$/); findEn(picSys, /^4 vena cava$/); assert.ok(!enTexts(picSys).some((t) => /pulmonary/.test(t.t)));
 });
 
 test('manifest: grade 8 biology, no prerequisites, related to the pressure lesson; breathing builds on it', () => {
@@ -1207,4 +1231,236 @@ test('the files exist and the widget script registers exactly one widget for thi
   const names = Object.keys(KL.widgets).filter((k) => k.startsWith('b8-circulation/'));
   same(names, ['b8-circulation/red-cell-trip']);
   assert.equal((SRC_W.match(/KL\.registerWidget\(/g) || []).length, 1);
+});
+
+/* ================= 9. the widget with the app's REAL js/i18n.js, svg.js and components.js (fake DOM, real click events) ================= */
+function mountWidget() {
+  const vm = require('vm');
+  const makeEl = (tag) => ({
+    tagName: String(tag).toUpperCase(), attrs: {}, style: { setProperty() {} }, children: [], listeners: {}, className: '', html: '', own: '', hidden: false, isConnected: true,
+    setAttribute(k, v) { this.attrs[k] = String(v); if (k === 'class') this.className = String(v); },
+    getAttribute(k) { return k in this.attrs ? this.attrs[k] : (k === 'class' ? this.className : null); },
+    hasAttribute(k) { return k in this.attrs; },
+    appendChild(c) { if (c.tagName === '#FRAGMENT') { c.children.forEach((x) => this.children.push(x)); c.children = []; } else this.children.push(c); return c; },
+    removeChild(c) { const i = this.children.indexOf(c); if (i >= 0) this.children.splice(i, 1); return c; },
+    get firstChild() { return this.children[0] || null; },
+    get innerHTML() { return this.html; }, set innerHTML(v) { this.html = String(v); this.children = []; },
+    set textContent(v) { this.children = []; this.own = String(v); },
+    get textContent() { return this.own + this.children.map((c) => c.textContent).join(''); },
+    addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
+    fire(type) { (this.listeners[type] || []).forEach((fn) => fn({ type, target: this, preventDefault() {} })); }
+  });
+  const byId = {}, doc = {
+    head: makeEl('head'), body: makeEl('body'), documentElement: makeEl('html'), activeElement: null,
+    createElement: makeEl, createElementNS: (_ns, t) => makeEl(t), createTextNode: (t) => ({ nodeType: 3, textContent: String(t), children: [] }),
+    createDocumentFragment: () => makeEl('#fragment'), getElementById: (id) => byId[id] || null
+  };
+  const put = doc.head.appendChild.bind(doc.head); doc.head.appendChild = (c) => { if (c.attrs && c.attrs.id) byId[c.attrs.id] = c; return put(c); };
+  const win = { document: doc, console, KL: { widgets: {}, registerWidget(id, fn) { this.widgets[id] = fn; } } };
+  win.window = win; vm.createContext(win);
+  ['js/i18n.js', 'js/svg.js', 'js/components.js', 'lessons/b8-circulation/widgets.js'].forEach((rel) => vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), win, { filename: rel }));
+  const host = makeEl('div'), done = [];
+  win.KL.widgets['b8-circulation/red-cell-trip'](host, { done(id) { done.push(id); } });
+  const find = (pred, n = host, out = []) => { if (n.tagName && pred(n)) out.push(n); (n.children || []).forEach((c) => find(pred, c, out)); return out; };
+  const btn = (key, v) => { const b = find((n) => n.tagName === 'BUTTON' && n.getAttribute(key) === v)[0]; assert.ok(b, 'button ' + v); return b; };
+  return { done, find, role: (r) => find((n) => n.getAttribute && n.getAttribute('data-role') === r)[0],
+    press: (r, n = 1) => { for (let i = 0; i < n; i++) btn('data-role', r).fire('click'); }, mode: (v) => btn('data-value', v).fire('click'), pressed: (v) => btn('data-value', v).getAttribute('aria-pressed'),
+    diagram: () => find((n) => n.tagName === 'G' && n.html)[0].html, has: (r) => find((n) => n.tagName === 'BUTTON' && n.getAttribute('data-role') === r).length > 0 };
+}
+
+test('widget: nothing is done on load; following the red cell fires lungs, organs, lap in turn, once each', () => {
+  const w = mountWidget();
+  same(w.done, []);
+  w.press('next', 1); same(w.done, []);                                   // pulmonary artery: still dark red
+  w.press('next', 1); same(w.done, ['lungs']);                            // bright red in the lungs
+  w.press('next', 4); same(w.done, ['lungs']);
+  w.press('next', 1); same(w.done, ['lungs', 'organs']);
+  w.press('next', 2); same(w.done, ['lungs', 'organs']);
+  w.press('next', 1); same(w.done, ['lungs', 'organs', 'lap']);           // back in the right ventricle
+  w.press('next', 10); same(w.done, ['lungs', 'organs', 'lap']);
+  const seg = w.role('mode'); assert.equal(seg.className, 'wk-seg'); assert.equal(seg.getAttribute('role'), 'group'); assert.ok(seg.getAttribute('aria-label'));
+  assert.equal(w.pressed('watch'), 'true'); assert.equal(w.pressed('guess'), 'false');
+});
+
+test('widget: lungs, organs and lap do not count while guessing, and part of a lap is not a lap', () => {
+  const w = mountWidget(); w.mode('guess');
+  let at = 'rv'; for (let i = 0; i < 10; i++) { at = M.next(at); w.press(M.oxygenated(at) ? 'guess-rich' : 'guess-poor'); }
+  assert.equal(at, 'rv'); same(w.done, ['guess'], 'a whole guessed lap ticks only "guess"');
+  const v = mountWidget(); v.mode('guess'); v.press('guess-poor', 9); v.mode('watch'); v.press('next', 1);
+  assert.ok(!v.done.includes('lap'), 'one watched step after nine guesses is not a lap');
+  const r = mountWidget(); r.press('next', 6); r.press('reset'); r.press('next', 9); assert.ok(!r.done.includes('lap')); r.press('next', 1); assert.ok(r.done.includes('lap'));
+});
+
+test('widget: "guess" needs 5 right in a row with BOTH colours; one button over and over never does it', () => {
+  ['guess-rich', 'guess-poor'].forEach((b) => { const w = mountWidget(); w.mode('guess'); w.press(b, 60); same(w.done, [], b + ' 60 times'); });
+  const w = mountWidget(); w.mode('guess'); assert.equal(w.pressed('guess'), 'true');
+  w.press('guess-poor', 1); w.press('guess-rich', 3); same(w.done, [], '4 in a row is not enough'); w.press('guess-rich', 1); same(w.done, ['guess'], '1 dark + 4 bright');
+  /* a wrong guess clears the run and both colours */
+  const v = mountWidget(); v.mode('guess'); v.press('guess-poor', 2); v.press('guess-rich', 4); same(v.done, []);        // right, WRONG, then 4 bright
+  v.press('guess-poor', 1); same(v.done, ['guess'], '4 bright + 1 dark after the mistake');
+  /* changing the mode clears the run too */
+  const u = mountWidget(); u.mode('guess'); u.press('guess-poor', 1); u.press('guess-rich', 3); u.mode('watch'); u.mode('guess'); u.press('guess-rich', 1); same(u.done, []);
+});
+
+test('widget: while guessing every vessel is grey until its stage has been guessed; the next colour is not told', () => {
+  const w = mountWidget(); const GREY = '#94a3b8';
+  const strokes = () => { const s = w.diagram(); return withClass(s, 'polyline', 'vessel').concat(withClass(s, 'polyline', 'capillary'), withClass(s, 'rect', 'chamber'), withClass(s, 'circle', 'badge')); };
+  assert.ok(strokes().every((e) => e.stroke !== GREY), 'coloured in watch mode');
+  w.mode('guess');
+  strokes().forEach((e) => { assert.equal(e.stroke, GREY, e['data-stage']); assert.ok(!('data-o2' in e)); });
+  assert.ok(!w.diagram().includes(REF.POOR) && !w.diagram().includes(REF.RICH), 'no blood colour anywhere in the diagram');
+  let at = 'rv'; const known = [];
+  for (let i = 0; i < 10; i++) {
+    at = M.next(at); w.press(i % 3 ? 'guess-rich' : 'guess-poor'); known.push(at);        // right or wrong, only the stages passed get a colour
+    strokes().forEach((e) => assert.equal(e.stroke !== GREY, known.includes(e['data-stage']), 'step ' + i + ' ' + e['data-stage']));
+    const msg = w.role('msg').textContent, next = M.stage(M.next(at));
+    assert.ok(msg.includes(next.name.vi) && msg.includes(next.name.en), 'the message names the next stage');
+    if (M.oxygenated(at) !== next.o2) { const tail = msg.slice(msg.indexOf('Chặng sau')); assert.ok(!/đỏ tươi|đỏ sẫm|giàu|nghèo/.test(tail.split('Not this')[0].split('Right guess')[0]), 'its colour is not told: ' + tail); }
+  }
+  w.press('guess-poor'); strokes().forEach((e) => assert.equal(e.stroke !== GREY, e['data-stage'] === 'pulmonary-artery', 'a new lap starts grey again'));
+});
+
+test('widget: the names of the four numbered vessels stand under the diagram, in order', () => {
+  const w = mountWidget(), li = w.find((n) => n.tagName === 'LI');
+  same(li.map((n) => n.getAttribute('data-vessel')), M.VESSELS.map((v) => v.id));
+  li.forEach((n, i) => { assert.ok(n.textContent.startsWith(String(i + 1))); assert.ok(n.textContent.includes(M.name(M.VESSELS[i].id).vi) && n.textContent.includes(M.name(M.VESSELS[i].id).en)); });
+});
+
+/* ================= 10. Rule 91: text fit with the REAL KL.svg.t ================= */
+/* Rule 91: one letter = 0.55 of its size (VI bold), drawn at width 400. Finds: words too small, over any of the four edges
+ * (also inside <g transform="translate(..) scale(..)">), two labels on top of each other (all three language modes), a stroke or
+ * frame line through a word, and a word that would vanish in EN-only mode. Curves are followed point by point. */
+function auditSvg(svg, label) {
+  const issues = [], at = (s, k) => { const m = new RegExp('(?:^|\\s)' + k + '="([^"]*)"').exec(s); return m ? m[1] : null; };
+  const [vx, vy, W, H] = svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  const items = [], segs = [], solids = [], st = [[0, 0, 1]];
+  const flat = (d) => {                       // absolute M L H V Q C Z only; T/S/A and relative commands give no points
+    const runs = []; let run = null, p = [0, 0], start = p;
+    for (const [, c, a] of d.matchAll(/([A-Za-z])([^A-Za-z]*)/g)) {
+      const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number), size = { M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6 }[c];
+      if (c === 'Z') { if (run) run.push(start); p = start; continue; }
+      if (!size) return runs;
+      for (let i = 0; i + size <= n.length; i += size) {
+        const q = n.slice(i, i + size);
+        if (c === 'M' && i === 0) { p = [q[0], q[1]]; start = p; run = [p]; runs.push(run); continue; }
+        if (c === 'H') p = [q[0], p[1]]; else if (c === 'V') p = [p[0], q[0]]; else if (size === 2) p = [q[0], q[1]];
+        else {
+          const P = [p]; for (let k = 0; k < size; k += 2) P.push([q[k], q[k + 1]]);
+          for (let t = 1; t < 12; t++) { let B = P; while (B.length > 1) B = B.slice(1).map((b, k) => [0, 1].map((z) => B[k][z] + (b[z] - B[k][z]) * t / 12)); run.push(B[0]); }
+          p = P[P.length - 1];
+        }
+        run.push(p);
+      }
+    }
+    return runs;
+  };
+  const re = /<(\/?)g\b([^>]*)>|<text\b([^>]*)>([\s\S]*?)<\/text>|<(line|polygon|polyline|rect|path|circle|ellipse)\b([^>]*)>/g;
+  let m, ord = 0, prev = null;
+  while ((m = re.exec(svg))) {
+    ord++;
+    if (m[1] === '/') { st.pop(); continue; }
+    const o = st[st.length - 1], X = (x) => x * o[2] + o[0], Y = (y) => y * o[2] + o[1];
+    if (m[2] !== undefined) {
+      const t = /translate\(\s*([-\d.]+)[\s,]*([-\d.]+)?/.exec(m[2]), k = /scale\(\s*([-\d.]+)/.exec(m[2]);
+      st.push([X(t ? +t[1] : 0), Y(t && t[2] ? +t[2] : 0), o[2] * (k ? +k[1] : 1)]); continue;
+    }
+    if (m[5]) {
+      const a = m[6], n = (k) => +at(a, k) || 0, rot = at(a, 'transform'), fill = at(a, 'fill');
+      let runs;
+      if (m[5] === 'line') runs = [[[n('x1'), n('y1')], [n('x2'), n('y2')]]];
+      else if (m[5] === 'rect') { const x = n('x'), y = n('y'), w = n('width'), h = n('height'); runs = [[[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]]]; }
+      else if (m[5] === 'circle' || m[5] === 'ellipse') { const rx = n('rx') || n('r'), ry = n('ry') || n('r'), r = []; for (let i = 0; i <= 24; i++) r.push([n('cx') + rx * Math.cos(i * Math.PI / 12), n('cy') + ry * Math.sin(i * Math.PI / 12)]); runs = [r]; }
+      else if (m[5] === 'path') runs = flat(at(a, 'd') || '');
+      else { const r = at(a, 'points').trim().split(/\s+/).map((q) => q.split(',').map(Number)); if (m[5] === 'polygon') r.push(r[0]); runs = [r]; }
+      if (rot) { const t = /translate\(\s*([-\d.]+)[\s,]+([-\d.]+)/.exec(rot) || [0, 0, 0], r = /rotate\(\s*([-\d.]+)(?:[\s,]+([-\d.]+)[\s,]+([-\d.]+))?/.exec(rot) || [0, 0], g = r[1] * Math.PI / 180, cx = +r[2] || 0, cy = +r[3] || 0;
+        runs = runs.map((u) => u.map(([x, y]) => [cx + (x - cx) * Math.cos(g) - (y - cy) * Math.sin(g) + +t[1], cy + (x - cx) * Math.sin(g) + (y - cy) * Math.cos(g) + +t[2]])); }
+      if (/^(rect|circle)$/.test(m[5]) && fill && fill !== 'none' && !rot && at(a, 'opacity') == null) {
+        solids.push(m[5] === 'rect' ? { ord, has: (x, y) => x >= X(n('x')) && x <= X(n('x') + n('width')) && y >= Y(n('y')) && y <= Y(n('y') + n('height')) }
+          : { ord, has: (x, y) => Math.hypot(x - X(n('cx')), y - Y(n('cy'))) <= n('r') * o[2] + 1 });
+      }
+      if (at(a, 'stroke') && at(a, 'stroke') !== 'none') runs.forEach((u) => u.slice(1).forEach((q, i) => segs.push([X(u[i][0]), Y(u[i][1]), X(q[0]), Y(q[1]), ord])));
+      continue;
+    }
+    const a = m[3], size = (+at(a, 'font-size') || 16) * o[2], cls = (at(a, 'class') || '').split(' ').find((c) => c === 'vi' || c === 'en') || '', an = at(a, 'text-anchor') || 'start';
+    const words = m[4].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (prev && prev.cls === 'vi' && (cls !== 'en' || prev.words === words)) issues.push(label + ': lost in EN-only "' + prev.words + '"');
+    if (cls === 'en' && !(prev && prev.cls === 'vi')) issues.push(label + ': EN without VI "' + words + '"');
+    prev = { cls, words };
+    let y = Y(+at(a, 'y'));
+    (m[4].includes('<tspan') ? [...m[4].matchAll(/<tspan([^>]*)>([\s\S]*?)<\/tspan>/g)] : [[0, '', m[4]]]).forEach((s) => {
+      y += (+at(s[1], 'dy') || 0) * o[2];
+      const txt = s[2].replace(/&#?\w+;/g, 'x').trim(), x = X(+(at(s[1], 'x') || at(a, 'x'))), w = [...txt].length * 0.55 * size, l = an === 'middle' ? x - w / 2 : an === 'end' ? x - w : x;
+      items.push({ txt, cls, size: size * 400 / W, l, r: l + w, t: y - 0.74 * size, b: y + 0.2 * size, ord });
+    });
+  }
+  if (prev && prev.cls === 'vi') issues.push(label + ': lost in EN-only "' + prev.words + '"');
+  items.forEach((i) => {
+    if (i.size < (i.cls === 'en' ? 17.9 : 20.9)) issues.push(label + ': font ' + i.size.toFixed(1) + ' "' + i.txt + '"');
+    if (i.l < vx + 2) issues.push(label + ': left edge "' + i.txt + '"');
+    if (i.r > vx + W - 2) issues.push(label + ': right edge "' + i.txt + '"');
+    if (i.t < vy + 2) issues.push(label + ': top edge "' + i.txt + '"');
+    if (i.b > vy + H - 2) issues.push(label + ': bottom edge "' + i.txt + '"');
+    const base = Math.max(-1, ...solids.filter((s) => s.ord < i.ord && [[i.l, i.t], [i.r, i.t], [i.l, i.b], [i.r, i.b]].every(([x, y]) => s.has(x + (x === i.l ? 2 : -2), y + (y === i.t ? 2 : -2)))).map((s) => s.ord));   // a filled shape under the whole word hides what lies below it
+    if (segs.some((s) => {
+      if (s[4] < base) return false;
+      let t0 = 0, t1 = 1; const dx = s[2] - s[0], dy = s[3] - s[1];
+      for (const [p, q] of [[-dx, s[0] - i.l - 2], [dx, i.r - 2 - s[0]], [-dy, s[1] - i.t - 2], [dy, i.b - 2 - s[1]]]) { if (p === 0) { if (q < 0) return false; } else if (p < 0) t0 = Math.max(t0, q / p); else t1 = Math.min(t1, q / p); }
+      return t0 < t1;
+    })) issues.push(label + ': stroke through "' + i.txt + '"');
+  });
+  items.forEach((a, i) => items.slice(i + 1).forEach((b) => { if (Math.min(a.r, b.r) > Math.max(a.l, b.l) + 2 && Math.min(a.b, b.b) > Math.max(a.t, b.t) + 2) issues.push(label + ': overlap "' + a.txt + '" & "' + b.txt + '"'); }));
+  issues.items = items;
+  return issues;
+}
+function auditSelfTest() {
+  const t = KL.svg.t, card = (s) => '<svg viewBox="0 0 400 200">' + s + '</svg>', o = { size: 22 };
+  const bad = (s, re, name) => assert.ok(auditSvg(card(s), 'neg').some((x) => re.test(x)), 'the audit must catch: ' + name);
+  assert.equal(auditSvg(card(t(200, 60, 'tâm nhĩ', 'atrium', o)), 'good').length, 0);
+  assert.match(t(200, 60, 'tâm nhĩ', 'atrium', o), /font-size="18"/, 'the real KL.svg.t draws EN at 0.8');
+  bad(t(200, 60, 'tâm nhĩ', 'atrium', { size: 20 }), /font 20\.0/, 'small VI'); bad(t(200, 60, 'tâm nhĩ', 'atrium', { size: 21 }), /font 17\.0/, 'small EN');
+  bad(t(30, 60, 'tâm nhĩ phải', 'atrium', o), /left edge/, 'left edge'); bad(t(370, 60, 'tâm nhĩ phải', 'atrium', o), /right edge/, 'right edge');
+  bad(t(200, 14, 'tâm nhĩ', 'atrium', o), /top edge/, 'top edge'); bad(t(200, 174, 'tâm nhĩ', 'atrium', o), /bottom edge "atrium"/, 'bottom edge');
+  bad('<g transform="translate(180 0)">' + t(200, 60, 'tâm nhĩ', 'atrium', o) + '</g>', /right edge/, 'an edge inside a moved group');
+  bad(t(200, 60, 'tâm nhĩ', 'atrium', o) + t(210, 62, 'phổi', 'lungs', o), /overlap/, 'two labels'); bad(t(200, 60, 'tâm nhĩ', 'atrium', o) + t(200, 88, 'phổi', 'lungs', o), /overlap "atrium" & "phổi"/, 'EN of one on VI of the next');
+  bad(t(200, 60, 'tâm nhĩ', 'atrium', o) + '<line x1="190" y1="10" x2="190" y2="190" stroke="#000"/>', /stroke through/, 'a line'); bad('<rect x="180" y="20" width="200" height="90" fill="#fff" stroke="#000"/>' + t(200, 60, 'tâm nhĩ', 'atrium', o), /stroke through/, 'a frame line');
+  bad('<path d="M150,20 Q200,90 250,20" fill="none" stroke="#000"/>' + t(200, 60, 'tâm nhĩ', 'atrium', o), /stroke through/, 'a curve');
+  bad('<text class="vi" x="200" y="60" font-size="22" text-anchor="middle">O₂</text>', /lost in EN-only/, 'a VI-only word'); bad('<text class="vi" x="200" y="60" font-size="22" text-anchor="middle">O₂</text><text class="en" x="200" y="90" font-size="18" text-anchor="middle">O₂</text>', /lost in EN-only/, 'the same word tagged twice');
+}
+
+test('rule 91: every figure and every widget state is readable; the audit itself catches each kind of defect', () => {
+  auditSelfTest();
+  assert.ok(!/stub|fake/.test(String(KL.svg.t)) && KL.svg.t(0, 0, 'a', 'b', { size: 22 }).includes('font-size="18"'), 'measured with the real KL.svg.t');
+  const seen = new Set(), issues = [];
+  figures.forEach(({ where, fig }) => { if (!seen.has(fig.svg)) { seen.add(fig.svg); issues.push(...auditSvg(fig.svg, where)); } });
+  assert.ok(seen.size >= 25, 'figures measured: ' + seen.size);
+  const w = mountWidget(), frame = () => '<svg viewBox="0 0 400 ' + M.GEOM.H + '">' + w.diagram() + '</svg>';
+  ['watch', 'guess'].forEach((mode) => {
+    w.mode(mode); w.press('reset');
+    for (let i = 0; i <= 10; i++) {
+      const s = frame(), found = auditSvg(s, mode + ' ' + i), at = REF.order[i % 10], p = M.pos(at); issues.push(...found);
+      /* the red cell (radius 10 + half its rim) never stands on a word */
+      found.items.forEach((t) => assert.ok(p.x + 11.5 <= t.l + 1 || p.x - 11.5 >= t.r - 1 || p.y + 11.5 <= t.t + 1 || p.y - 11.5 >= t.b - 1, 'the cell at ' + at + ' covers "' + t.txt + '"'));
+      w.press(mode === 'watch' ? 'next' : 'guess-rich');
+    }
+  });
+  assert.deepStrictEqual(issues, [], issues.join('\n'));
+});
+
+/* ================= 11. nothing seen earlier gives a later answer away ================= */
+test('answers are not printed in figures, alts or the lines read just before', () => {
+  const all2 = (o) => JSON.stringify(o);
+  const climb = Q('c-revise-model');
+  ['vi', 'en'].forEach((l) => { assert.match(climb.prompt[l], /75/); assert.match(climb.prompt[l], /120/); });
+  assert.ok(!arrows(climb.figure.svg).length, 'no arrow leading to a conclusion'); assert.ok(!/O₂|glucose/i.test(all2(climb)), 'the real reason is left for a-run-pulse');
+  const nar = Q('p-narrow').figure; assert.ok(!arrows(nar.svg).length, 'no flow arrows in p-narrow'); assert.ok(!/flow|ít hơn|less|chảy/i.test(nar.alt.vi + nar.alt.en));
+  const lumen = els(nar.svg, 'rect').concat(els(nar.svg, 'path')).filter((e) => e.class === 'lumen'); assert.equal(lumen.length, 2);
+  assert.ok(!arrows(picPlaque).length && !/ít hơn|khó chảy|máu nhỏ|poor flow|small flow|less blood/i.test(all2([chains[4].items[2].alt, chains[4].items[2].text, texts(picPlaque).map((t) => t.t)])), 'the fat picture does not tell the flow');
+  const link = Q('a-breath-link'); assert.ok(!/both ways/.test(correctOf(link).text.en + link.explain.en), 'blood flows one way'); assert.ok(!texts(link.figure.svg).some((t) => /O₂/.test(t.t)));
+  assert.doesNotMatch(all2(chains[2].items[1].text), /push|đẩy|áp suất|pressure/i); assert.doesNotMatch(all2(Q('p-artery-error')), /áp suất|pressure/i); assert.doesNotMatch(all2(steps.summary.links), /dày|thick/i);
+});
+
+test('safety: chest pain, trouble breathing, faintness and heavy bleeding -> stop, tell an adult, call 115; no word on body weight', () => {
+  [Q('a-run-pulse').explain, Q('p-narrow').explain, Q('c-clot').explain, steps.apply.mission].forEach((t) => ['vi', 'en'].forEach((l) => { assert.match(t[l], l === 'vi' ? /người lớn/ : /adult/); assert.match(t[l], /115/); }));
+  assert.match(Q('a-run-pulse').explain.vi, /dừng lại/); assert.match(steps.apply.mission.vi, /dừng ngay/);
+  assert.doesNotMatch(JSON.stringify(steps), /béo|cân nặng|overweight|weight gain|obes/i);
 });
