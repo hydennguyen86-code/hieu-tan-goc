@@ -182,9 +182,16 @@ D['b8-breathing'] = async function (page) {
 };
 
 D['b8-ecosystem'] = async function (page) {
+  // lesson v7 (12/2026): species -> action -> prediction; the result comes after the prediction and only a right one counts
   await pick(page, 'mode', 'web');
-  await pick(page, 'species', 'ran'); await tap(page, '[data-role="remove"]'); await waitTask(page, 'snake');
-  await pick(page, 'species', 'sau'); await tap(page, '[data-role="remove"]'); await tap(page, '[data-role="ripple"]');
+  await pick(page, 'species', 'ran');
+  await tap(page, '[data-role="remove"]');
+  await pick(page, 'predict', 'up');                                  // no snakes -> frogs and rats may rise
+  await waitTask(page, 'snake');
+  await pick(page, 'species', 'sau');
+  await tap(page, '[data-role="remove"]');
+  await pick(page, 'predict', 'down');                                // no caterpillars -> frogs may fall
+  await tap(page, '[data-role="ripple"]');
   await waitTask(page, 'pest');
   await tap(page, '[data-role="chain"]');
   const { total } = await counter(page, '[data-role="info"]');        // "Chain 1/N"
@@ -193,6 +200,51 @@ D['b8-ecosystem'] = async function (page) {
   await pick(page, 'mode', 'sort');
   await sortAll(page, ['producer', 'consumer', 'decomposer'], 'b8-ecosystem');
   await waitAll(page, 'b8-ecosystem', ['snake', 'pest', 'chains', 'sort']);
+};
+
+/* b8-ecological-factors: at 30, 14 and 2 degrees predict the right zone, then check. */
+D['b8-ecological-factors'] = async function (page) {
+  const range = page.locator(EX + '[data-role="temp-slider"]').first();
+  const at = async (target, zone) => {
+    await range.focus();
+    for (let i = 0; i < 60 && Number(await range.inputValue()) !== target; i++) {
+      await page.keyboard.press(Number(await range.inputValue()) < target ? 'ArrowRight' : 'ArrowLeft');
+    }
+    await tap(page, '[data-zone="' + zone + '"]');
+    await tap(page, '[data-action="check"]');
+  };
+  await at(30, 'optimal'); await waitTask(page, 'optimal');
+  await at(14, 'stress'); await waitTask(page, 'stress');
+  await at(2, 'lethal');
+  await waitAll(page, 'b8-ecological-factors', ['optimal', 'stress', 'lethal']);
+};
+
+/* b8-fish-count: hauls are random. Count the marked fish drawn, enter the count, then choose the estimate 40 x 50 / m. */
+D['b8-fish-count'] = async function (page) {
+  let m = 0;
+  for (let i = 0; i < 20 && m === 0; i++) {   // m = 0 gives no estimate: cast again
+    await tap(page, '[data-action="cast-net"]');
+    m = await page.locator(EX + '[data-role="picture"] [data-marked="true"]').count();
+    await page.locator(EX + '[data-role="count"]').first().fill(String(m));
+    await tap(page, '[data-action="count"]');
+  }
+  await waitTask(page, 'cast-net');
+  await tap(page, '[data-choice][data-value="' + Math.round(40 * 50 / m) + '"]');
+  await waitAll(page, 'b8-fish-count', ['cast-net', 'predict-total']);
+};
+
+/* b8-biosphere: hot + rainy, very cold, then the sea: predict first, go below 200 m and let go. */
+D['b8-biosphere'] = async function (page) {
+  const on = (group, id) => tap(page, '[data-group="' + group + '"][data-id="' + id + '"]');
+  await on('zone', 'tropical'); await on('rain', 'wet'); await on('pred', 'wet'); await tap(page, '[data-action="check"]');
+  await waitTask(page, 'rainforest');
+  await on('zone', 'polar'); await on('pred', 'cold'); await tap(page, '[data-action="check"]');
+  await waitTask(page, 'extreme');
+  await on('mode', 'marine'); await on('sea', 'yes');
+  const range = page.locator(EX + '[data-role="depth-slider"]').first();
+  await range.focus();
+  for (let i = 0; i < 20 && Number(await range.inputValue()) < 500; i++) await page.keyboard.press('ArrowRight');
+  await waitAll(page, 'b8-biosphere', ['rainforest', 'extreme', 'marine']);
 };
 
 D['m9-square-roots'] = async function (page) {
@@ -616,21 +668,26 @@ D['b8-skin-temperature'] = async function (page) {
 };
 
 D['b8-populations-communities'] = async function (page) {
+  // lesson v5 (12/2026): the child answers first; only the first answer of each case counts, so every tap here is a right first answer
   await pick(page, 'view', 'classify');
-  await tap(page, '[data-role="pred-comm"]');
+  await tap(page, '[data-role="pred-comm"]');                         // stream with many species -> community
   await waitTask(page, 'predict');
-  // 4 scenarios: lotus (population), pond_fish (community), cabbage (population), forest (community)
+  // scenarios in order: lotus (population), pond_fish (community), forest (community), cabbage (population); 3 of 4 are enough
   await tap(page, '[data-role="pick-population"]');
   await tap(page, '[data-role="next-card"]');
   await tap(page, '[data-role="pick-community"]');
   await tap(page, '[data-role="next-card"]');
-  await tap(page, '[data-role="pick-population"]');
+  await tap(page, '[data-role="pick-community"]');
   await waitTask(page, 'classify');
   await pick(page, 'view', 'density');
-  for (const p of ['growing', 'stable', 'declining']) await tap(page, '[data-role="pyr-' + p + '"]');
+  // first round: A declining, B growing, C stable
+  for (const [letter, trend] of [['A', 'declining'], ['B', 'growing'], ['C', 'stable']]) { await pick(page, 'pyramid', letter); await pick(page, 'trend', trend); }
   await waitTask(page, 'pyramids');
   await pick(page, 'view', 'diversity');
-  for (const b of ['tropical', 'temperate', 'desert']) await tap(page, '[data-role="biome-' + b + '"]');
+  // [first place, second place, which one has more species (0 or 1)]
+  for (const [a, b, more] of [['grassland', 'tropical', '1'], ['desert', 'tropical', '1'], ['temperate', 'desert', '0']]) {
+    await pick(page, 'biome', a); await pick(page, 'biome', b); await pick(page, 'more', more);
+  }
   await waitAll(page, 'b8-populations-communities', ['predict', 'classify', 'pyramids', 'diversity']);
 };
 
