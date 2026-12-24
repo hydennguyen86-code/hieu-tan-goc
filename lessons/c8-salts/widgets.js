@@ -69,36 +69,87 @@
   }
 
   function solubilityLabel(code) {
-    if (code === 't') return { vi: 'Tan tốt (t)', en: 'Soluble (t)', fill: '#dcfce7', stroke: '#15803d', text: '#166534' };
-    if (code === 'i') return { vi: 'Ít tan (i)', en: 'Slightly soluble (i)', fill: '#fef3c7', stroke: '#d97706', text: '#92400e' };
-    if (code === 'k') return { vi: 'Không tan (k)', en: 'Insoluble (k)', fill: '#ffe4e6', stroke: '#e11d48', text: '#9f1239' };
-    return { vi: 'Không tồn tại / phân huỷ (−)', en: 'Decomposes / N/A (−)', fill: '#e2e8f0', stroke: '#475569', text: '#334155' };
+    if (code === 't') return { vi: 'Tan tốt (t)', en: 'Soluble (t)', shortVi: 'Tan tốt (t)', shortEn: 'Soluble (t)', fill: '#dcfce7', stroke: '#15803d', text: '#166534' };
+    if (code === 'i') return { vi: 'Ít tan (i)', en: 'Slightly soluble (i)', shortVi: 'Ít tan (i)', shortEn: 'Slightly (i)', fill: '#fef3c7', stroke: '#d97706', text: '#92400e' };
+    if (code === 'k') return { vi: 'Không tan (k)', en: 'Insoluble (k)', shortVi: 'Không tan (k)', shortEn: 'Insoluble (k)', fill: '#ffe4e6', stroke: '#e11d48', text: '#9f1239' };
+    return {
+      vi: 'không tồn tại hoặc bị nước phân huỷ (−)',
+      en: 'does not exist or decomposes in water (−)',
+      shortVi: 'Không có (−)',
+      shortEn: 'None (−)',
+      fill: '#e2e8f0', stroke: '#475569', text: '#334155'
+    };
   }
 
   function tasksDone(state) {
     var seen = (state && state.seen) || {};
     var out = {};
-    if (seen['Ag:Cl']) out['t-agcl'] = true;
-    if (seen['Ba:SO4']) out['t-baso4'] = true;
+    if (seen['Ca:CO3']) out['t-agcl'] = true;
+    if (seen['Ca:SO4']) out['t-baso4'] = true;
     if (seen['Na:CO3']) out['t-naco3'] = true;
     return out;
   }
 
   function saltBuilder(host, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi, svg = KL.svg, el = svg.el;
-    var state = { catId: 'Na', anId: 'Cl', seen: { 'Na:Cl': true } };
+    var state = { catId: 'Cu', anId: 'Cl', seen: {} };   // opens on a salt no task names, so trying one row of buttons in turn ticks nothing
+    var reported = {};
 
-    var board = svg.create(420, 224, {
+    var board = svg.create(400, 224, {
       alt: {
-        vi: 'Cốc thí nghiệm hiển thị công thức muối, tên gọi và trạng thái tan hay kết tủa trong nước',
-        en: 'Lab beaker showing the salt formula, IUPAC name, and whether it dissolves or precipitates'
+        vi: 'Cốc nước và thẻ ghi công thức, tên và tính tan của muối đang ghép',
+        en: 'A beaker of water and a card with the formula, name and solubility of the chosen salt'
       }
     });
     var readout = h('p.wk-readout', { 'aria-live': 'polite' });
 
     function checkTasks() {
       var done = tasksDone(state);
-      Object.keys(done).forEach(function (id) { if (done[id]) ctx.done(id); });
+      Object.keys(done).forEach(function (id) {
+        if (done[id] && !reported[id]) {
+          reported[id] = true;
+          ctx.done(id);
+        }
+      });
+    }
+
+    var catBtns = CATIONS.map(function (c) {
+      return h('button', {
+        type: 'button',
+        'data-value': c.id,
+        'aria-pressed': c.id === state.catId ? 'true' : 'false',
+        onclick: function () {
+          state.catId = c.id;
+          state.seen[state.catId + ':' + state.anId] = true;
+          syncButtons();
+          checkTasks();
+          draw();
+        }
+      }, [c.ion]);
+    });
+
+    var anBtns = ANIONS.map(function (a) {
+      return h('button', {
+        type: 'button',
+        'data-value': a.id,
+        'aria-pressed': a.id === state.anId ? 'true' : 'false',
+        onclick: function () {
+          state.anId = a.id;
+          state.seen[state.catId + ':' + state.anId] = true;
+          syncButtons();
+          checkTasks();
+          draw();
+        }
+      }, [a.rad]);
+    });
+
+    function syncButtons() {
+      catBtns.forEach(function (btn, i) {
+        btn.setAttribute('aria-pressed', state.catId === CATIONS[i].id ? 'true' : 'false');
+      });
+      anBtns.forEach(function (btn, i) {
+        btn.setAttribute('aria-pressed', state.anId === ANIONS[i].id ? 'true' : 'false');
+      });
     }
 
     function draw() {
@@ -108,65 +159,41 @@
       var lbl = solubilityLabel(code);
 
       KL.ui.clear(board);
-      board.appendChild(el('rect', { width: 420, height: 224, rx: 14, fill: '#f8fafc' }));
+      board.appendChild(el('rect', { width: 400, height: 224, rx: 14, fill: '#f8fafc' }));
 
       /* Beaker on left */
       var waterFill = code === 't'
-        ? (state.catId === 'Cu' ? '#7dd3fc' : state.catId === 'Fe2' ? '#bbf7d0' : '#bae6fd')
+        ? (state.catId === 'Cu' ? '#38bdf8' : state.catId === 'Fe2' ? '#bbf7d0' : '#bae6fd')
         : '#e0f2fe';
-      board.appendChild(el('rect', { x: 26, y: 26, width: 120, height: 158, rx: 14, fill: '#ffffff', stroke: '#334155', 'stroke-width': 3 }));
-      board.appendChild(el('rect', { x: 30, y: 76, width: 112, height: 104, rx: 10, fill: waterFill }));
+      board.appendChild(el('rect', { x: 18, y: 24, width: 118, height: 164, rx: 14, fill: '#ffffff', stroke: '#334155', 'stroke-width': 3 }));
+      board.appendChild(el('rect', { x: 22, y: 74, width: 110, height: 110, rx: 10, fill: waterFill }));
       if (code === 'k') {
         var pFill = state.catId === 'Cu' ? '#38bdf8' : (state.catId === 'Ag' && state.anId === 'PO4') ? '#fde047' : '#ffffff';
-        board.appendChild(el('ellipse', { cx: 86, cy: 164, rx: 42, ry: 11, fill: pFill, stroke: '#94a3b8', 'stroke-width': 1.8 }));
+        board.appendChild(el('ellipse', { cx: 77, cy: 168, rx: 40, ry: 11, fill: pFill, stroke: '#94a3b8', 'stroke-width': 1.8 }));
       } else if (code === 'i') {
-        board.appendChild(el('ellipse', { cx: 86, cy: 166, rx: 32, ry: 6, fill: '#f1f5f9', stroke: '#94a3b8', 'stroke-width': 1.2 }));
+        board.appendChild(el('ellipse', { cx: 77, cy: 170, rx: 30, ry: 6, fill: '#f1f5f9', stroke: '#94a3b8', 'stroke-width': 1.2 }));
       } else if (code === '-') {
-        board.appendChild(el('text', { x: 86, y: 136, 'text-anchor': 'middle', fill: '#475569', 'font-size': 28, 'font-weight': 800 }, ['?']));
+        board.appendChild(el('text', { x: 77, y: 138, 'text-anchor': 'middle', fill: '#475569', 'font-size': 28, 'font-weight': 800 }, ['?']));
       }
-      board.appendChild(el('text', { x: 86, y: 60, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 20, 'font-weight': 800 }, [f]));
+      board.appendChild(el('text', { x: 77, y: 58, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 21, 'font-weight': 800 }, [f]));
 
       /* Info card on right */
-      board.appendChild(el('rect', { x: 166, y: 26, width: 234, height: 158, rx: 12, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      board.appendChild(el('text', { x: 283, y: 62, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 24, 'font-weight': 800 }, [f]));
-      board.appendChild(el('text', { x: 283, y: 92, 'text-anchor': 'middle', fill: '#334155', 'font-size': 18, 'font-weight': 700 }, [nm.en]));
-      board.appendChild(el('rect', { x: 170, y: 114, width: 226, height: 54, rx: 10, fill: lbl.fill, stroke: lbl.stroke, 'stroke-width': 2 }));
-      board.appendChild(svg.biText(283, 136, { vi: lbl.vi, en: lbl.en }, { size: 18, weight: 700, fill: lbl.text }));
+      board.appendChild(el('rect', { x: 146, y: 24, width: 244, height: 164, rx: 12, fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      board.appendChild(el('text', { x: 268, y: 60, 'text-anchor': 'middle', fill: '#0f172a', 'font-size': 24, 'font-weight': 800 }, [f]));
+      board.appendChild(el('text', { x: 268, y: 92, 'text-anchor': 'middle', fill: '#334155', 'font-size': 21, 'font-weight': 700 }, [nm.en]));
+      board.appendChild(el('rect', { x: 158, y: 110, width: 220, height: 64, rx: 10, fill: lbl.fill, stroke: lbl.stroke, 'stroke-width': 2 }));
+      board.appendChild(svg.biText(268, 136, { vi: lbl.shortVi, en: lbl.shortEn }, { size: 23, weight: 800, fill: lbl.text }));
 
       KL.ui.clear(readout);
       readout.appendChild(bi({
-        vi: 'Muối đang ghép: ' + f + ' (' + nm.vi + ') — ' + lbl.vi + '.',
-        en: 'Current salt: ' + f + ' (' + nm.en + ') — ' + lbl.en + '.'
+        vi: 'Công thức: ' + f + ' (' + nm.vi + '). Bảng 11.3: ' + lbl.vi + '.',
+        en: 'Formula: ' + f + ' (' + nm.en + '). Table 11.3: ' + lbl.en + '.'
       }));
     }
 
-    var catBtns = CATIONS.map(function (c) {
-      return h('button.wk-btn', {
-        type: 'button',
-        onclick: function () {
-          state.catId = c.id;
-          state.seen[state.catId + ':' + state.anId] = true;
-          checkTasks();
-          draw();
-        }
-      }, [c.ion]);
-    });
-
-    var anBtns = ANIONS.map(function (a) {
-      return h('button.wk-btn', {
-        type: 'button',
-        onclick: function () {
-          state.anId = a.id;
-          state.seen[state.catId + ':' + state.anId] = true;
-          checkTasks();
-          draw();
-        }
-      }, [a.rad]);
-    });
-
     host.appendChild(board);
-    host.appendChild(h('div.wk-controls', null, catBtns));
-    host.appendChild(h('div.wk-controls', null, anBtns));
+    host.appendChild(h('div.wk-controls', null, [h('div.wk-seg', { role: 'group', 'data-role': 'cation', 'aria-label': KL.i18n.plain({ vi: 'Chọn ion kim loại', en: 'Choose the metal ion' }) }, catBtns)]));
+    host.appendChild(h('div.wk-controls', null, [h('div.wk-seg', { role: 'group', 'data-role': 'anion', 'aria-label': KL.i18n.plain({ vi: 'Chọn gốc acid', en: 'Choose the acid radical' }) }, anBtns)]));
     host.appendChild(readout);
     draw();
   }

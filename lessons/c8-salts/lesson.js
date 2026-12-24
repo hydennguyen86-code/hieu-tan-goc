@@ -1,93 +1,100 @@
 /* [Gemini] Lô LO-5 — KHTN 8 KNTT, Chương II Bài 11 (Muối). Tự soạn 100%. */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t, card = root.KL.svg.card;
+  var svg = root.KL.svg, T = svg.t, card = svg.card, arrow = svg.arrow;
 
-  /* 1. Hook figure: 3 Na+ and 3 Cl- countable ions + H+ -> Na+ swap */
+  /** One label in the same words for both languages (formulas): one line, no language class. */
+  function N(x, y, text, fill, size, anchor) { return T(x, y, text, text, { size: size || 22, weight: 800, fill: fill, anchor: anchor }); }
+  /** Two-language label, VI 23 and EN 18 unless a size is given. */
+  function L(x, y, vi, en, fill, size) { return T(x, y, vi, en, { size: size || 23, weight: 800, fill: fill }); }
+
+  /* 1. Hook: HCl -> NaCl with "?" in place of H⁺, and a piece of salt crystal: 3 Na⁺ and 3 Cl⁻ that alternate in rows and columns */
+  function ion(col, row) {
+    var na = (col + row) % 2 === 0, x = 240 + 58 * col, y = 58 + 58 * row;
+    return '<g class="' + (na ? 'ion-na' : 'ion-cl') + '"><circle cx="' + x + '" cy="' + y + '" r="27" fill="' + (na ? '#bfdbfe' : '#bbf7d0') + '" stroke="' + (na ? '#2563eb' : '#16a34a') + '" stroke-width="2"/>' +
+      N(x, y + 7, na ? 'Na⁺' : 'Cl⁻', '#0f172a', 21) + '</g>';
+  }
   var picHook = card(
-    '<rect x="12" y="14" width="182" height="196" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    '<text x="103" y="44" text-anchor="middle" fill="#1d4ed8" font-size="22" font-weight="800">HCl → NaCl</text>' +
-    '<circle cx="62" cy="96" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>' +
-    '<text x="62" y="102" text-anchor="middle" fill="#991b1b" font-size="18" font-weight="800">H⁺</text>' +
-    '<path d="M90 96 H116 M110 90 L118 96 L110 102" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>' +
-    '<circle cx="144" cy="96" r="22" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>' +
-    '<text x="144" y="102" text-anchor="middle" fill="#1e3a8a" font-size="18" font-weight="800">Na⁺</text>' +
-    T(103, 152, 'Thay H⁺ bằng Na⁺', 'Swap H⁺ for Na⁺', { size: 18, weight: 700, fill: '#1d4ed8' }) +
-    '<rect x="206" y="14" width="182" height="196" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>' +
-    '<g class="ion-na"><circle cx="242" cy="64" r="18" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><text x="242" y="70" text-anchor="middle" fill="#1e3a8a" font-size="18" font-weight="800">Na⁺</text></g>' +
-    '<g class="ion-na"><circle cx="297" cy="64" r="18" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><text x="297" y="70" text-anchor="middle" fill="#1e3a8a" font-size="18" font-weight="800">Na⁺</text></g>' +
-    '<g class="ion-na"><circle cx="352" cy="64" r="18" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><text x="352" y="70" text-anchor="middle" fill="#1e3a8a" font-size="18" font-weight="800">Na⁺</text></g>' +
-    '<g class="ion-cl"><circle cx="242" cy="116" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="242" y="122" text-anchor="middle" fill="#14532d" font-size="18" font-weight="800">Cl⁻</text></g>' +
-    '<g class="ion-cl"><circle cx="297" cy="116" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="297" y="122" text-anchor="middle" fill="#14532d" font-size="18" font-weight="800">Cl⁻</text></g>' +
-    '<g class="ion-cl"><circle cx="352" cy="116" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/><text x="352" y="122" text-anchor="middle" fill="#14532d" font-size="18" font-weight="800">Cl⁻</text></g>' +
-    T(297, 156, '3 Na⁺ và 3 Cl⁻', '3 Na⁺ and 3 Cl⁻', { size: 18, weight: 700, fill: '#15803d' }),
-    224
+    '<rect x="10" y="12" width="184" height="150" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>' +
+    N(52, 64, 'HCl', '#0f172a', 24) + arrow(86, 56, 112, 56, '#334155', 4) + N(152, 64, 'NaCl', '#0f172a', 24) +
+    N(52, 124, 'H⁺', '#b91c1c', 24) + arrow(86, 116, 112, 116, '#334155', 4) + N(152, 126, '?', '#b45309', 30) +
+    ion(0, 0) + ion(1, 0) + ion(2, 0) + ion(0, 1) + ion(1, 1) + ion(2, 1) +
+    L(102, 190, 'Cái gì thay H⁺?', 'What replaces H⁺?', '#b45309') +
+    L(298, 190, 'Hạt muối ăn', 'Table salt', '#15803d'),
+    228
   );
 
-  /* 2. Why chain 1: Iron nail in CuSO4 with balanced equation */
+  /* 2. Why chain 1: iron nail in blue CuSO₄ solution -> pale-green FeSO₄ and a red-brown coat of Cu */
   var picIronNail = card(
-    '<rect x="38" y="20" width="76" height="106" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>' +
-    '<rect x="42" y="54" width="68" height="68" rx="8" fill="#7dd3fc"/>' +
-    '<rect x="71" y="10" width="10" height="92" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>' +
-    T(76, 148, 'Fe + CuSO₄ xanh', 'Fe + blue CuSO₄', { size: 18, weight: 700, fill: '#0369a1' }) +
-    '<path d="M136,74 H244 M234,66 L246,74 L234,82" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>' +
-    '<rect x="268" y="20" width="76" height="106" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>' +
-    '<rect x="272" y="54" width="68" height="68" rx="8" fill="#bbf7d0"/>' +
-    '<rect x="301" y="10" width="10" height="44" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>' +
-    '<rect x="299" y="54" width="14" height="48" rx="4" fill="#c2410c" stroke="#7c2d12" stroke-width="1.5"/>' +
-    T(306, 148, 'FeSO₄ + Cu đỏ', 'FeSO₄ + red Cu', { size: 18, weight: 700, fill: '#9a3412' }) +
-    '<rect x="24" y="196" width="352" height="36" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
-    '<text x="200" y="220" text-anchor="middle" fill="#1d4ed8" font-size="18" font-weight="800">Fe + CuSO₄ → FeSO₄ + Cu</text>',
-    244
+    /* Left beaker */
+    '<rect x="48" y="22" width="84" height="106" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>' +
+    '<rect x="52" y="56" width="76" height="68" rx="8" fill="#38bdf8"/>' +
+    '<rect x="80" y="8" width="20" height="8" rx="2" fill="#64748b"/>' +
+    '<rect x="85" y="16" width="10" height="90" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>' +
+    N(90, 154, 'Fe + CuSO₄', '#0369a1') +
+    arrow(146, 74, 246, 74, '#0284c7', 4) +
+    /* Right beaker */
+    '<rect x="270" y="22" width="84" height="106" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>' +
+    '<rect x="274" y="56" width="76" height="68" rx="8" fill="#bbf7d0"/>' +
+    '<rect x="302" y="8" width="20" height="8" rx="2" fill="#64748b"/>' +
+    '<rect x="307" y="16" width="10" height="40" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>' +
+    '<rect x="305" y="56" width="14" height="50" rx="4" fill="#c2410c" stroke="#7c2d12" stroke-width="1.5"/>' +
+    L(312, 154, 'FeSO₄ + Cu đỏ', 'FeSO₄ + red Cu', '#9a3412', 22) +
+    /* Equation bar */
+    '<rect x="20" y="194" width="360" height="42" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>' +
+    N(200, 223, 'Fe + CuSO₄ → FeSO₄ + Cu', '#1d4ed8'),
+    248
   );
 
-  /* 3. Why chain 2: Relationship diagram (Hình 11.2, SGK tr. 52) */
+  /* 3. Why chain 2: four ways to a salt; each arrow carries the other reactant (Hình 11.2, SGK tr. 52) */
+  function source(x, y, fill, stroke, vi, en, other) {
+    var up = y < 100, left = x < 100;
+    return '<rect x="' + x + '" y="' + y + '" width="154" height="62" rx="12" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>' +
+      (vi === en ? N(x + 77, y + 39, vi, '#0f172a', 23) : L(x + 77, y + 27, vi, en, '#0f172a')) +
+      arrow(left ? 118 : 282, up ? 76 : 204, left ? 148 : 252, up ? 106 : 172, '#334155', 4) +
+      N(left ? 100 : 300, up ? 108 : 188, other, '#334155', 21, left ? 'end' : 'start');
+  }
   var picRelation = card(
-    '<rect x="12" y="12" width="142" height="58" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>' +
-    T(83, 35, 'Oxide base', 'Basic oxide', { size: 17, weight: 800, fill: '#991b1b' }) +
-    '<rect x="246" y="12" width="142" height="58" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
-    T(317, 35, 'Oxide acid', 'Acidic oxide', { size: 17, weight: 800, fill: '#92400e' }) +
-    '<rect x="12" y="170" width="142" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>' +
-    T(83, 194, 'Base', 'Base', { size: 18, weight: 800, fill: '#1e40af' }) +
-    '<rect x="246" y="170" width="142" height="58" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>' +
-    T(317, 194, 'Acid', 'Acid', { size: 18, weight: 800, fill: '#5b21b6' }) +
-    '<rect x="142" y="90" width="116" height="60" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>' +
-    T(200, 114, 'MUỐI', 'SALT', { size: 19, weight: 800, fill: '#14532d' }) +
-    '<line x1="120" y1="70" x2="156" y2="92" stroke="#475569" stroke-width="2.5"/>' +
-    '<line x1="280" y1="70" x2="244" y2="92" stroke="#475569" stroke-width="2.5"/>' +
-    '<line x1="120" y1="170" x2="156" y2="150" stroke="#475569" stroke-width="2.5"/>' +
-    '<line x1="280" y1="170" x2="244" y2="150" stroke="#475569" stroke-width="2.5"/>',
-    240
+    source(10, 12, '#fee2e2', '#dc2626', 'Oxide base', 'Basic oxide', '+ acid') +
+    source(236, 12, '#fef3c7', '#d97706', 'Oxide acid', 'Acidic oxide', '+ base') +
+    source(10, 206, '#dbeafe', '#2563eb', 'Base', 'Base', '+ acid') +
+    source(236, 206, '#ede9fe', '#7c3aed', 'Acid', 'Acid', '+ base') +
+    '<rect x="138" y="110" width="124" height="58" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>' +
+    L(200, 136, 'Muối', 'Salt', '#14532d', 25),
+    280
   );
 
-  /* 4. Summary figure */
+  /* 4. Summary figure: soluble ions on the left, two insoluble salts on the right (no AgCl / BaSO₄: c8sa-a1 asks about a precipitate) */
+  function beaker(x, water, solid) {
+    return '<rect x="' + (x + 2) + '" y="164" width="44" height="42" fill="' + water + '"/><path d="M' + x + ',146 V206 H' + (x + 48) + ' V146" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>' + solid;
+  }
   var picSummary = card(
-    '<rect x="16" y="10" width="368" height="54" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 32, 'Muối: Kim loại (NH₄⁺) + Gốc acid', 'Salt: Metal (NH₄⁺) + Acid radical', { size: 18, weight: 800, fill: '#1d4ed8' }) +
-    '<rect x="12" y="78" width="182" height="120" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>' +
-    T(103, 108, 'Dễ tan (t)', 'Soluble (t)', { size: 18, weight: 800, fill: '#15803d' }) +
-    '<text x="103" y="174" text-anchor="middle" fill="#334155" font-size="18" font-weight="700">NO₃⁻, Na⁺, K⁺</text>' +
-    '<rect x="206" y="78" width="182" height="120" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>' +
-    T(297, 108, 'Kết tủa (k)', 'Insoluble (k)', { size: 18, weight: 800, fill: '#be123c' }) +
-    '<text x="297" y="174" text-anchor="middle" fill="#334155" font-size="18" font-weight="700">AgCl↓, BaSO₄↓</text>',
-    212
+    '<rect x="12" y="10" width="376" height="62" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
+    L(200, 36, 'Muối: Kim loại + Gốc acid', 'Salt: Metal + Acid radical', '#1d4ed8') +
+    '<rect x="10" y="82" width="184" height="138" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>' +
+    L(102, 108, 'Dễ tan (t)', 'Soluble (t)', '#15803d') +
+    beaker(26, '#bae6fd', '') + N(134, 168, 'NO₃⁻', '#1e293b') + N(134, 200, 'Na⁺, K⁺', '#1e293b') +
+    '<rect x="206" y="82" width="184" height="138" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>' +
+    L(298, 108, 'Không tan (k)', 'Insoluble (k)', '#be123c') +
+    beaker(216, '#e0f2fe', '<ellipse cx="240" cy="199" rx="17" ry="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>') + N(328, 168, 'CaCO₃', '#1e293b') + N(328, 200, 'Ca₃(PO₄)₂', '#1e293b'),
+    230
   );
 
-  /* 5. Connect figure linking c8-solutions with balanced precipitation equation */
+  /* 5. Connect figure (c8sa-p1): the powder and the water before mixing; the result is only a "?" */
   var picConnect = card(
-    '<rect x="14" y="14" width="372" height="106" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 44, 'Bài 4: Trộn hai dung dịch trong', 'Lesson 4: Mix two clear solutions', { size: 18, weight: 800, fill: '#1d4ed8' }) +
-    '<text x="200" y="102" text-anchor="middle" fill="#334155" font-size="18" font-weight="700">BaCl₂ (dd) + Na₂SO₄ (dd)</text>' +
-    '<path d="M200 122 V150 M193 141 L200 150 L207 141" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>' +
-    '<rect x="14" y="154" width="372" height="108" rx="12" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>' +
-    T(200, 186, 'Bài 11: Tạo kết tủa trắng', 'Lesson 11: White precipitate', { size: 18, weight: 800, fill: '#15803d' }) +
-    '<text x="200" y="244" text-anchor="middle" fill="#166534" font-size="18" font-weight="700">BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl</text>',
-    276
+    '<path d="M28,132 Q88,60 148,132 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="3" stroke-linejoin="round"/>' +
+    N(88, 164, '5 g CaSO₄', '#0f172a') +
+    arrow(164, 90, 218, 90, '#0369a1', 5) +
+    '<rect x="238" y="56" width="124" height="76" fill="#e0f2fe"/>' +
+    '<path d="M238,26 V132 H362 V26" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>' +
+    N(300, 104, '?', '#b91c1c', 38) +
+    L(300, 164, '100 g nước', '100 g water', '#0369a1'),
+    200
   );
 
   root.KL.registerLesson({
     id: 'c8-salts',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: {
       vi: 'Vì sao muối ăn NaCl tan ngay trong nước còn đá vôi CaCO₃ cũng là muối nhưng lại không tan?',
@@ -128,14 +135,14 @@
         figure: {
           svg: picHook,
           alt: {
-            vi: 'Thay ion H+ trong HCl bằng ion Na+ tạo muối NaCl gồm 3 ion Na+ và 3 ion Cl-.',
-            en: 'Replacing H+ in HCl with Na+ forms NaCl shown with 3 Na+ and 3 Cl- ions.'
+            vi: 'Bên trái: HCl thành NaCl, H⁺ thành dấu hỏi. Bên phải: mẩu tinh thể muối ăn có 3 ion Na⁺ và 3 ion Cl⁻ xếp xen kẽ.',
+            en: 'Left: HCl becomes NaCl, H⁺ becomes a question mark. Right: a piece of table salt crystal with 3 Na⁺ and 3 Cl⁻ ions that alternate.'
           }
         },
         options: [
-          { text: { vi: 'Ion kim loại hoặc ion ammonium (NH₄⁺)', en: 'A metal ion or ammonium ion (NH₄⁺)' } },
-          { text: { vi: 'Nhóm hydroxide (OH⁻) tạo ra dung dịch có vị đắng và làm xanh quỳ tím', en: 'A hydroxide group (OH⁻) that turns litmus paper blue' } },
-          { text: { vi: 'Chỉ riêng nguyên tử oxygen (O) kết hợp trực tiếp với kim loại', en: 'Only oxygen atoms bonded directly to a metal' } }
+          { text: { vi: 'Ion kim loại hoặc ion ammonium NH₄⁺', en: 'A metal ion or the ammonium ion NH₄⁺' } },
+          { text: { vi: 'Nhóm hydroxide OH⁻ của một base', en: 'The hydroxide group OH⁻ of a base' } },
+          { text: { vi: 'Nguyên tử oxygen của nước', en: 'An oxygen atom from water' } }
         ],
         answer: 0,
         reveal: {
@@ -145,14 +152,14 @@
       },
       explore: {
         intro: {
-          vi: 'Chọn ion kim loại và gốc acid để lập công thức muối, đọc tên gọi IUPAC và tra độ tan theo Bảng 11.3.',
-          en: 'Combine a metal ion and an acid radical to build the formula, IUPAC name, and check solubility in Table 11.3.'
+          vi: 'Ghép ion kim loại với gốc acid để lập công thức, đọc tên và tra tính tan theo Bảng 11.3. Trước mỗi lần ghép, đoán xem muối có tan không.',
+          en: 'Combine a metal ion with an acid radical to get the formula, the name and the solubility from Table 11.3. Before each one, predict whether the salt dissolves.'
         },
         widget: 'c8-salts/salt-builder',
         tasks: [
-          { id: 't-agcl', text: { vi: 'Ghép muối chloride không tan: Ag⁺ với −Cl (AgCl).', en: 'Build the insoluble chloride: Ag⁺ with −Cl (AgCl).' }, auto: true },
-          { id: 't-baso4', text: { vi: 'Ghép muối sulfate không tan: Ba²⁺ với =SO₄ (BaSO₄).', en: 'Build the insoluble sulfate: Ba²⁺ with =SO₄ (BaSO₄).' }, auto: true },
-          { id: 't-naco3', text: { vi: 'Ghép muối carbonate tan tốt: Na⁺ với =CO₃ (Na₂CO₃).', en: 'Build a soluble carbonate: Na⁺ with =CO₃ (Na₂CO₃).' }, auto: true }
+          { id: 't-agcl', text: { vi: 'Ghép Ca²⁺ với =CO₃ rồi xem muối này tan hay không.', en: 'Combine Ca²⁺ with =CO₃ and see whether the salt dissolves.' }, auto: true },
+          { id: 't-baso4', text: { vi: 'Ghép Ca²⁺ với =SO₄ rồi so tính tan với muối vừa ghép.', en: 'Combine Ca²⁺ with =SO₄ and compare its solubility with the last salt.' }, auto: true },
+          { id: 't-naco3', text: { vi: 'Ghép Na⁺ với =CO₃: muối carbonate này có tan không?', en: 'Combine Na⁺ with =CO₃: does this carbonate dissolve?' }, auto: true }
         ]
       },
       why: {
@@ -161,13 +168,13 @@
             type: 'chain',
             items: [
               {
-                text: { vi: 'Muối tác dụng với kim loại mạnh hơn, acid, base và muối khác khi phản ứng tạo chất mới phù hợp.', en: 'Salts react with more reactive metals, acids, bases, and other salts when a new product forms.' },
-                alt: { vi: 'Đinh Fe nhúng vào dung dịch CuSO4 xanh lam tạo lớp đồng đỏ và dung dịch FeSO4: Fe + CuSO4 -> FeSO4 + Cu.', en: 'Iron nail in blue CuSO4 solution forming red Cu and FeSO4: Fe + CuSO4 -> FeSO4 + Cu.' },
+                text: { vi: 'Muối tác dụng với kim loại mạnh hơn; với acid, base, muối khác thì cần tạo kết tủa hoặc chất khí.', en: 'Salts react with more reactive metals; with acids, bases or other salts, a precipitate or a gas must form.' },
+                alt: { vi: 'Đinh sắt trong dung dịch CuSO₄ xanh lam; sau đó đinh có lớp đồng đỏ và dung dịch lục nhạt; phương trình Fe + CuSO₄ → FeSO₄ + Cu.', en: 'An iron nail in blue CuSO₄ solution; later the nail has a red copper coat and the solution is pale green; equation Fe + CuSO₄ → FeSO₄ + Cu.' },
                 svg: picIronNail
               },
               {
-                text: { vi: 'Oxide, acid, base và muối liên hệ chặt chẽ với nhau qua các phản ứng hoá học tạo muối và chuyển hoá qua lại.', en: 'Oxides, acids, bases, and salts connect through salt-forming and interconversion reactions.' },
-                alt: { vi: 'Sơ đồ mối quan hệ giữa oxide base, oxide acid, base, acid và muối.', en: 'Diagram linking basic oxides, acidic oxides, bases, acids, and salts.' },
+                text: { vi: 'Oxide base và base tác dụng với acid tạo muối. Oxide acid và acid tác dụng với base cũng tạo muối.', en: 'Basic oxides and bases react with acids to form salts. Acidic oxides and acids react with bases to form salts too.' },
+                alt: { vi: 'Bốn ô oxide base, oxide acid, base, acid; mũi tên từ mỗi ô chỉ vào ô muối ở giữa, có ghi chất tác dụng.', en: 'Four boxes, basic oxide, acidic oxide, base and acid, each with an arrow to salt in the middle, labelled with the other reactant.' },
                 svg: picRelation
               }
             ]
@@ -176,16 +183,16 @@
             type: 'callout',
             kind: 'myth',
             text: {
-              vi: '**"Kim loại nào cũng đẩy được kim loại trong dung dịch muối."** Sai! Chỉ kim loại hoạt động mạnh hơn mới đẩy được kim loại yếu hơn: Fe đẩy được Cu khỏi CuSO₄, nhưng Cu không đẩy được Fe khỏi FeSO₄.',
-              en: '**"Any metal can displace another metal from a salt solution."** Wrong! Only a more reactive metal displaces a less reactive one: Fe displaces Cu from CuSO₄, but Cu cannot displace Fe.'
+              vi: '**"Kim loại nào cũng đẩy được kim loại khác khỏi muối."** Sai! Phải là kim loại mạnh hơn và không phản ứng với nước: Fe đẩy được Cu khỏi CuSO₄, còn Cu không đẩy được Fe khỏi FeSO₄.',
+              en: '**"Any metal can displace another from a salt solution."** Wrong! It must be more reactive and must not react with water: Fe displaces Cu from CuSO₄, while Cu cannot displace Fe from FeSO₄.'
             }
           },
           {
             type: 'callout',
             kind: 'warning',
             text: {
-              vi: '**An toàn phòng thí nghiệm:** Các muối BaCl₂, CuSO₄, AgNO₃ và dung dịch acid, base đều độc hoặc ăn mòn. Đeo kính bảo hộ, găng tay, không nếm và thực hiện dưới sự hướng dẫn của giáo viên.',
-              en: '**Lab safety:** BaCl₂, CuSO₄, AgNO₃, acids, and bases are toxic or corrosive. Wear goggles and gloves, never taste chemicals, and work under teacher supervision.'
+              vi: '**An toàn:** Muối CuSO₄, AgNO₃, BaCl₂ đều độc hoặc gây bỏng; chỉ thầy cô thao tác trong phòng thí nghiệm, đeo kính, găng tay. Không chạm tay, không nếm hoá chất để nhận biết. Gặp lọ mất nhãn: không mở, báo thầy cô.',
+              en: '**Safety:** CuSO₄, AgNO₃ and BaCl₂ are toxic or burn skin; only teachers handle them, in the lab, with goggles and gloves. Never touch or taste a chemical to identify it. Unlabelled bottle: leave it closed and tell the teacher.'
             }
           },
           {
@@ -195,26 +202,26 @@
               type: 'mcq',
               kind: 'explain',
               prompt: {
-                vi: 'Theo quy tắc gọi tên SGK KHTN 8, tên gọi đúng của muối FeSO₄ là gì?',
-                en: 'Following IUPAC naming in Grade 8 Science, what is the correct name of FeSO₄?'
+                vi: 'Magnesium (Mg) có hoá trị II, gốc nitrate −NO₃ có hoá trị I. Muối magnesium nitrate có công thức nào?',
+                en: 'Magnesium (Mg) has valence II and the nitrate radical −NO₃ has valence I. What is the formula of magnesium nitrate?'
               },
               explain: {
-                vi: 'Gốc =SO₄ là sulfate có hoá trị II, nên Fe trong FeSO₄ có hoá trị II → Iron(II) sulfate.',
-                en: 'The =SO₄ radical (sulfate) has valence II, so iron is II → Iron(II) sulfate.'
+                vi: 'Theo quy tắc hoá trị, 1 × II = 2 × I, nên công thức là Mg(NO₃)₂. Theo quy tắc gọi tên SGK KHTN 8, đọc tên kim loại rồi tên gốc acid: magnesium nitrate.',
+                en: 'By the valence rule, 1 × II = 2 × I, so the formula is Mg(NO₃)₂. By the naming rule in the Grade 8 Science textbook, say the metal first, then the acid radical: magnesium nitrate.'
               },
               options: [
                 {
-                  text: { vi: 'Iron(II) sulfate', en: 'Iron(II) sulfate' },
-                  feedback: { vi: 'Chính xác: Fe hoá trị II kết hợp gốc sulfate.', en: 'Exact: iron(II) paired with the sulfate radical.' },
+                  text: { vi: 'Mg(NO₃)₂', en: 'Mg(NO₃)₂' },
+                  feedback: { vi: 'Đúng. 1 × II = 2 × I, nên một Mg đi với hai gốc NO₃.', en: 'Right. 1 × II = 2 × I, so one Mg goes with two NO₃ radicals.' },
                   correct: true
                 },
                 {
-                  text: { vi: 'Iron(III) sulfate, vì sắt luôn luôn có hoá trị III trong mọi muối', en: 'Iron(III) sulfate, since iron always has valence III in every salt' },
-                  feedback: { vi: 'Sắt có hoá trị II và III; công thức iron(III) sulfate là Fe₂(SO₄)₃.', en: 'Iron has valences II and III; iron(III) sulfate is Fe₂(SO₄)₃.' }
+                  text: { vi: 'MgNO₃', en: 'MgNO₃' },
+                  feedback: { vi: 'Một gốc NO₃ chỉ có hoá trị I, chưa đủ cho Mg hoá trị II.', en: 'One NO₃ radical has valence I, which is not enough for Mg with valence II.' }
                 },
                 {
-                  text: { vi: 'Iron(II) sulfite, vì gốc SO₄ có tên gọi chuẩn là sulfite', en: 'Iron(II) sulfite, because SO₄ is named sulfite' },
-                  feedback: { vi: 'Gốc SO₃ mới là sulfite, còn SO₄ là sulfate.', en: 'SO₃ is sulfite, whereas SO₄ is sulfate.' }
+                  text: { vi: 'Mg₂NO₃', en: 'Mg₂NO₃' },
+                  feedback: { vi: 'Đặt ngược chỉ số rồi: 2 × II không bằng 1 × I.', en: 'The subscript is on the wrong part: 2 × II does not equal 1 × I.' }
                 }
               ]
             }
@@ -225,14 +232,14 @@
         figure: {
           svg: picSummary,
           alt: {
-            vi: 'Sơ đồ tổng kết về muối: cấu tạo kim loại hoặc NH4+ với gốc acid, nhóm dễ tan và hai kết tủa AgCl, BaSO4.',
-            en: 'Summary map of salts: metal or NH4+ with acid radical, soluble groups, and AgCl and BaSO4 precipitates.'
+            vi: 'Sơ đồ tổng kết: muối gồm kim loại và gốc acid; cốc dễ tan ghi NO₃⁻, Na⁺, K⁺; cốc không tan ghi CaCO₃, Ca₃(PO₄)₂.',
+            en: 'Summary map: a salt is a metal and an acid radical; the soluble beaker lists NO₃⁻, Na⁺, K⁺; the insoluble beaker lists CaCO₃, Ca₃(PO₄)₂.'
           }
         },
         keyPoints: [
           { text: { vi: 'Muối gồm ion kim loại (hoặc NH₄⁺) và gốc acid.', en: 'Salts combine a metal (or NH₄⁺) ion with an acid radical.' }, svg: picHook, alt: { vi: 'Cấu tạo muối ăn NaCl.', en: 'Composition of NaCl salt.' } },
-          { text: { vi: 'Mọi muối NO₃⁻, Na⁺, K⁺ đều tan; AgCl và BaSO₄ không tan.', en: 'All NO₃⁻, Na⁺, K⁺ salts dissolve; AgCl and BaSO₄ do not.' }, svg: picSummary, alt: { vi: 'Nhóm muối dễ tan và kết tủa.', en: 'Soluble salts and precipitates.' } },
-          { text: { vi: 'Muối phản ứng với kim loại, acid, base và muối khác.', en: 'Salts react with metals, acids, bases, and other salts.' }, svg: picIronNail, alt: { vi: 'Phản ứng của sắt với dung dịch CuSO4.', en: 'Iron reacting with CuSO4 solution.' } }
+          { text: { vi: 'Mọi muối NO₃⁻, Na⁺, K⁺ đều tan; nhiều muối carbonate không tan.', en: 'All NO₃⁻, Na⁺, K⁺ salts dissolve; many carbonates do not.' }, svg: picSummary, alt: { vi: 'Nhóm muối dễ tan và nhóm muối không tan.', en: 'Soluble salts and insoluble salts.' } },
+          { text: { vi: 'Muối phản ứng với kim loại, acid, base và muối khác.', en: 'Salts react with metals, acids, bases, and other salts.' }, svg: picIronNail, alt: { vi: 'Phản ứng của sắt với dung dịch CuSO₄.', en: 'Iron reacting with CuSO₄ solution.' } }
         ],
         links: [
           {
@@ -265,33 +272,33 @@
             type: 'mcq',
             kind: 'connect',
             prompt: {
-              vi: 'Nối với Bài 4 (dung dịch và độ tan): vì sao trộn hai dung dịch trong suốt BaCl₂ và Na₂SO₄ lại xuất hiện kết tủa trắng?',
-              en: 'Connecting to Lesson 4 (solutions & solubility): why does mixing clear BaCl₂ and Na₂SO₄ solutions form a white precipitate?'
+              vi: 'Nối với Bài 4 (độ tan): 100 g nước hoà tan được chưa tới 1 g CaSO₄. Cho 5 g CaSO₄ vào 100 g nước, khuấy kĩ rồi để yên. Điều gì xảy ra?',
+              en: 'Link to Lesson 4 (solubility): 100 g of water dissolves less than 1 g of CaSO₄. Stir 5 g of CaSO₄ well into 100 g of water, then let it stand. What happens?'
             },
             figure: {
               svg: picConnect,
               alt: {
-                vi: 'Trộn dung dịch BaCl2 và Na2SO4 tạo kết tủa trắng BaSO4 theo phương trình BaCl2 + Na2SO4 -> BaSO4↓ + 2NaCl.',
-                en: 'Mixing BaCl2 and Na2SO4 forms white BaSO4 via BaCl2 + Na2SO4 -> BaSO4↓ + 2NaCl.'
+                vi: '5 g bột CaSO₄ và một cốc 100 g nước, trong cốc có dấu hỏi.',
+                en: '5 g of CaSO₄ powder and a beaker with 100 g of water and a question mark.'
               }
             },
             explain: {
-              vi: 'BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl; theo Bảng 11.3, BaSO₄ không tan (k) nên tách ra khỏi dung dịch thành kết tủa trắng.',
-              en: 'BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl; BaSO₄ is insoluble (k) in Table 11.3, so it precipitates out.'
+              vi: 'Bảng 11.3 ghi CaSO₄ là chất ít tan (i). Khi nước đã bão hoà, phần còn lại không tan nữa mà lắng xuống.',
+              en: 'Table 11.3 lists CaSO₄ as slightly soluble (i). Once the water is saturated, the rest does not dissolve and settles.'
             },
             options: [
               {
-                text: { vi: 'Vì BaSO₄ mới tạo thành không tan trong nước', en: 'Because newly formed BaSO₄ is insoluble in water' },
-                feedback: { vi: 'Chuẩn xác: BaSO₄ không tan (k), còn NaCl vẫn tan trong dung dịch.', en: 'Spot on: BaSO₄ is insoluble (k), while NaCl stays dissolved.' },
+                text: { vi: 'Phần lớn CaSO₄ lắng xuống đáy', en: 'Most of the CaSO₄ settles' },
+                feedback: { vi: 'Đúng. Chưa tới 1 g tan, nên còn hơn 4 g lắng xuống.', en: 'Right. Less than 1 g dissolves, so more than 4 g settles.' },
                 correct: true
               },
               {
-                text: { vi: 'Vì muối ăn NaCl mới tạo ra không tan nên lắng hết xuống đáy cốc', en: 'Because newly formed NaCl is insoluble and sinks to the bottom' },
-                feedback: { vi: 'NaCl tan rất tốt trong nước; chất kết tủa trắng là BaSO₄.', en: 'NaCl dissolves readily; the white solid is BaSO₄.' }
+                text: { vi: 'Toàn bộ CaSO₄ tan hết vào nước', en: 'All of the CaSO₄ dissolves' },
+                feedback: { vi: '5 g nhiều hơn lượng mà 100 g nước hoà tan được. Khuấy kĩ chỉ giúp tan nhanh hơn.', en: '5 g is more than 100 g of water can dissolve. Stirring only makes dissolving faster.' }
               },
               {
-                text: { vi: 'Vì toàn bộ nước trong cốc lập tức bay hơi hết khi hai dung dịch chạm nhau', en: 'Because all the water instantly evaporates as soon as they mix' },
-                feedback: { vi: 'Nước không bay hơi hết; kết tủa xuất hiện do BaSO₄ có độ tan dưới 0,01 g/100 g nước.', en: 'Water remains; precipitation occurs because BaSO₄ is insoluble.' }
+                text: { vi: 'Nước không hoà tan chút CaSO₄ nào', en: 'None of the CaSO₄ dissolves' },
+                feedback: { vi: 'Trông thì giống vậy, nhưng "ít tan" vẫn là có tan một lượng nhỏ.', en: 'It looks that way, but "slightly soluble" still means a small amount dissolves.' }
               }
             ]
           },
@@ -300,26 +307,26 @@
             type: 'mcq',
             kind: 'find-error',
             prompt: {
-              vi: 'Bạn Nam viết: "Thả dây đồng (Cu) vào dung dịch FeSO₄ sẽ thu được kim loại sắt bám lên dây đồng". Nam sai ở đâu?',
-              en: 'Nam wrote: "Placing copper wire (Cu) into FeSO₄ solution coats the wire with iron metal." What is Nam’s error?'
+              vi: 'Kim loại X (khác Zn, không tác dụng với nước) đẩy được Ag khỏi AgNO₃, không đẩy được Zn khỏi ZnSO₄. Nam viết: "X mạnh hơn cả Ag và Zn." Sửa thế nào?',
+              en: 'Metal X (not Zn, no reaction with water) displaces Ag from AgNO₃ but not Zn from ZnSO₄. Nam writes: "X is more reactive than Ag and Zn." How should this be corrected?'
             },
             explain: {
-              vi: 'Cu hoạt động hoá học yếu hơn Fe nên không đẩy được Fe ra khỏi dung dịch FeSO₄ (ngược lại Fe đẩy được Cu khỏi CuSO₄).',
-              en: 'Cu is less reactive than Fe and cannot displace Fe from FeSO₄ (Fe displaces Cu from CuSO₄ instead).'
+              vi: 'Mỗi phép thử so X với một kim loại. Ghép hai kết quả: Zn mạnh hơn X, X mạnh hơn Ag. Đồng (Cu) là một kim loại như vậy.',
+              en: 'Each test compares X with one metal. Together: Zn is more reactive than X, and X is more reactive than Ag. Copper (Cu) is one such metal.'
             },
             options: [
               {
-                text: { vi: 'Cu yếu hơn Fe nên không đẩy được Fe khỏi FeSO₄', en: 'Cu is less reactive than Fe and cannot displace it' },
-                feedback: { vi: 'Chính xác: chỉ kim loại mạnh hơn mới đẩy được kim loại yếu hơn.', en: 'Exact: only a more reactive metal displaces a less reactive one.' },
+                text: { vi: 'X mạnh hơn Ag nhưng yếu hơn Zn', en: 'X is more reactive than Ag but less than Zn' },
+                feedback: { vi: 'Đúng. X đẩy được Ag nên mạnh hơn Ag; không đẩy được Zn nên yếu hơn Zn.', en: 'Right. X displaces Ag, so it is more reactive than Ag; it cannot displace Zn, so it is less reactive than Zn.' },
                 correct: true
               },
               {
-                text: { vi: 'Muối FeSO₄ không tan trong nước nên không thể pha thành dung dịch', en: 'FeSO₄ is insoluble in water and cannot form a solution at all' },
-                feedback: { vi: 'Theo Bảng 11.3, FeSO₄ tan tốt (t) tạo dung dịch màu lục nhạt.', en: 'Per Table 11.3, FeSO₄ is soluble (t) and forms a pale green solution.' }
+                text: { vi: 'X mạnh hơn Zn nhưng yếu hơn Ag', en: 'X is more reactive than Zn but less than Ag' },
+                feedback: { vi: 'Đọc ngược kết quả rồi. Kim loại mạnh hơn đẩy kim loại yếu hơn ra khỏi muối.', en: 'That reads the results backwards. The more reactive metal displaces the less reactive one.' }
               },
               {
-                text: { vi: 'Phản ứng tạo khí H₂ bay lên chứ không bao giờ tạo ra kim loại mới', en: 'The reaction releases H₂ gas instead of ever forming a metal' },
-                feedback: { vi: 'Kim loại mạnh tác dụng với dung dịch muối tạo muối mới và kim loại mới, không tạo khí H₂.', en: 'A more reactive metal with a salt solution forms a new salt and new metal.' }
+                text: { vi: 'X yếu hơn cả Ag lẫn Zn', en: 'X is less reactive than both Ag and Zn' },
+                feedback: { vi: 'Nếu X yếu hơn Ag thì X đã không đẩy được Ag khỏi AgNO₃.', en: 'If X were less reactive than Ag, it could not displace Ag from AgNO₃.' }
               }
             ]
           },
@@ -337,17 +344,17 @@
             },
             options: [
               {
-                text: { vi: 'Không phản ứng vì cả NaNO₃ và KCl đều tan', en: 'No reaction because NaNO₃ and KCl are both soluble' },
-                feedback: { vi: 'Đúng rồi: phản ứng trao đổi giữa hai muối cần tạo kết tủa hoặc chất bay hơi.', en: 'Right: double displacement needs a precipitate or gas.' },
+                text: { vi: 'Dung dịch vẫn trong suốt', en: 'The mixture stays clear' },
+                feedback: { vi: 'Đúng. NaNO₃ và KCl đều tan, không có kết tủa hay khí nên không xảy ra phản ứng.', en: 'Right. NaNO₃ and KCl both dissolve; with no precipitate and no gas, no reaction takes place.' },
                 correct: true
               },
               {
-                text: { vi: 'Xuất hiện kết tủa trắng dày của NaNO₃ và KCl ở đáy ống nghiệm', en: 'A thick white precipitate of NaNO₃ and KCl settles at the bottom' },
-                feedback: { vi: 'Mọi muối nitrate và muối của Na⁺, K⁺ đều tan tốt trong nước.', en: 'All nitrate, sodium, and potassium salts dissolve well.' }
+                text: { vi: 'Có kết tủa trắng lắng xuống', en: 'A white precipitate settles' },
+                feedback: { vi: 'Tra Bảng 11.3: mọi muối của Na⁺, K⁺ và gốc nitrate đều tan.', en: 'Check Table 11.3: all salts of Na⁺, K⁺ and nitrate dissolve.' }
               },
               {
-                text: { vi: 'Có khí Cl₂ màu vàng lục thoát ra mạnh ngay ở nhiệt độ phòng', en: 'Yellow-green Cl₂ gas bubbles out vigorously at room temperature' },
-                feedback: { vi: 'Trộn hai dung dịch muối trung tính này không giải phóng khí Cl₂.', en: 'Mixing these two neutral salt solutions releases no Cl₂ gas.' }
+                text: { vi: 'Có bọt khí thoát ra', en: 'Gas bubbles come off' },
+                feedback: { vi: 'Hai muối này không có gốc carbonate, và cũng không có acid để tạo ra khí.', en: 'Neither salt is a carbonate, and there is no acid to produce a gas.' }
               }
             ]
           },
@@ -362,8 +369,8 @@
             answer: 12,
             unit: { vi: 'nguyên tử O', en: 'O atoms' },
             wrongFeedback: {
-              vi: 'Mỗi nhóm SO₄ có 4 nguyên tử O và công thức có 3 nhóm SO₄, nên tính 4 × 3.',
-              en: 'Each SO₄ group contains 4 O atoms and there are 3 groups, so multiply 4 × 3.'
+              vi: 'Số 3 đứng ngoài ngoặc áp dụng cho cả nhóm SO₄. Đếm số nguyên tử O trong một nhóm trước.',
+              en: 'The 3 outside the brackets applies to the whole SO₄ group. Count the O atoms in one group first.'
             },
             explain: {
               vi: 'Có 3 nhóm SO₄, mỗi nhóm có 4 nguyên tử O → 3 × 4 = 12 nguyên tử O.',
@@ -374,8 +381,8 @@
       },
       apply: {
         intro: {
-          vi: 'Vận dụng bảng tính tan và các phản ứng của muối để nhận biết hoá chất mất nhãn và điều chế muối trong phòng thí nghiệm.',
-          en: 'Use the solubility table and salt reactions to identify unlabeled solutions and prepare salts in the lab.'
+          vi: 'Dùng bảng tính tan và tính chất của muối trong ba tình huống thực tế.',
+          en: 'Use the solubility table and the reactions of salts in three real situations.'
         },
         questions: [
           {
@@ -383,26 +390,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Có hai lọ mất nhãn đựng dung dịch NaCl và NaNO₃. Nên chọn thuốc thử nào để phân biệt bằng một lần thử?',
-              en: 'Two unlabeled bottles contain NaCl and NaNO₃ solutions. Which reagent distinguishes them in one test?'
+              vi: 'Phòng thí nghiệm có hai lọ mất nhãn: một lọ dung dịch NaCl, một lọ dung dịch NaNO₃. Thầy cô nên dùng thuốc thử nào để phân biệt?',
+              en: 'A school lab has two bottles without labels: one holds NaCl solution, the other NaNO₃ solution. Which reagent should the teacher use to tell them apart?'
             },
             explain: {
-              vi: 'AgNO₃ phản ứng với NaCl tạo kết tủa trắng AgCl↓ (NaCl + AgNO₃ → AgCl↓ + NaNO₃), còn NaNO₃ không phản ứng.',
-              en: 'AgNO₃ reacts with NaCl to form white AgCl↓, whereas NaNO₃ shows no reaction.'
+              vi: 'NaCl + AgNO₃ → AgCl↓ + NaNO₃. Bảng 11.3 ghi AgCl không tan (k), còn mọi muối nitrate đều tan. Chỉ thầy cô thử hoá chất mất nhãn; không bao giờ nếm hay ngửi để đoán.',
+              en: 'NaCl + AgNO₃ → AgCl↓ + NaNO₃. Table 11.3 lists AgCl as insoluble (k), while all nitrates dissolve. Only a teacher tests unlabelled chemicals; never taste or sniff them to guess.'
             },
             options: [
               {
                 text: { vi: 'Dung dịch AgNO₃', en: 'AgNO₃ solution' },
-                feedback: { vi: 'Chính xác: xuất hiện kết tủa trắng AgCl ở lọ đựng NaCl.', en: 'Exact: white AgCl precipitates in the NaCl bottle.' },
+                feedback: { vi: 'Đúng. Chỉ lọ NaCl cho kết tủa trắng AgCl.', en: 'Right. Only the NaCl bottle gives a white precipitate, AgCl.' },
                 correct: true
               },
               {
-                text: { vi: 'Dung dịch NaOH, vì sẽ tạo ngay kết tủa màu xanh lam với NaCl', en: 'NaOH solution, because it forms a blue precipitate with NaCl' },
-                feedback: { vi: 'NaOH không phản ứng với NaCl lẫn NaNO₃ (kết tủa xanh lam là Cu(OH)₂).', en: 'NaOH reacts with neither NaCl nor NaNO₃.' }
+                text: { vi: 'Dung dịch NaOH', en: 'NaOH solution' },
+                feedback: { vi: 'NaOH không phản ứng với muối nào ở đây, nên hai lọ vẫn giống nhau.', en: 'NaOH reacts with neither salt, so the bottles still look the same.' }
               },
               {
-                text: { vi: 'Dung dịch KCl, vì KCl tạo kết tủa trắng ngay khi gặp NaNO₃', en: 'KCl solution, because KCl forms a white precipitate with NaNO₃' },
-                feedback: { vi: 'KCl không tạo kết tủa với NaCl lẫn NaNO₃ vì mọi sản phẩm đều tan.', en: 'KCl forms no precipitate with either solution.' }
+                text: { vi: 'Dung dịch Ba(NO₃)₂', en: 'Ba(NO₃)₂ solution' },
+                feedback: { vi: 'BaCl₂ và NaNO₃ đều tan, nên không lọ nào có kết tủa. Muối barium dùng để nhận ra gốc sulfate.', en: 'BaCl₂ and NaNO₃ are both soluble, so neither bottle gives a precipitate. Barium salts are used to detect sulfate.' }
               }
             ]
           },
@@ -411,26 +418,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Nhỏ vài giọt dung dịch HCl vào mảnh đá vôi (CaCO₃) thấy sủi bọt khí mạnh. Khí thoát ra là khí gì?',
-              en: 'Adding drops of HCl to limestone (CaCO₃) causes vigorous fizzing. Which gas escapes?'
+              vi: 'Nhà địa chất nhỏ HCl loãng lên hai mẫu đá. Mẫu A sủi bọt khí, mẫu B không sủi. Kết luận nào hợp lí?',
+              en: 'A geologist puts drops of dilute HCl on two rock samples. Sample A fizzes, sample B does not. Which conclusion is reasonable?'
             },
             explain: {
-              vi: 'CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O giải phóng khí carbon dioxide (CO₂).',
-              en: 'CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O releases carbon dioxide gas (CO₂).'
+              vi: 'Ví dụ với đá vôi: CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O. Một phép thử chỉ cho biết điều nó thử được, nên viết "có thể". Acid do người có chuyên môn dùng, đeo kính và găng tay.',
+              en: 'For limestone: CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O. One test tells you only what it tests, so write "may". Trained people handle the acid, wearing goggles and gloves.'
             },
             options: [
               {
-                text: { vi: 'Khí CO₂', en: 'CO₂ gas' },
-                feedback: { vi: 'Đúng rồi: muối carbonate tác dụng với acid giải phóng khí CO₂.', en: 'Right: carbonate salts react with acids to release CO₂.' },
+                text: { vi: 'Mẫu A có thể chứa muối carbonate', en: 'Sample A may contain a carbonate' },
+                feedback: { vi: 'Đúng. Muối carbonate tác dụng với acid sinh ra khí CO₂. Muốn chắc chắn thì phải thử tiếp khí đó.', en: 'Right. Carbonates react with acids and give off CO₂ gas. To be sure, the gas must be tested next.' },
                 correct: true
               },
               {
-                text: { vi: 'Khí H₂ dễ cháy nổ giống khi thả kẽm vào dung dịch acid HCl', en: 'Flammable H₂ gas just like dropping zinc into HCl' },
-                feedback: { vi: 'Kim loại + acid tạo khí H₂, còn muối carbonate + acid tạo khí CO₂.', en: 'Metal + acid makes H₂; carbonate + acid makes CO₂.' }
+                text: { vi: 'Mẫu A có thể chỉ gồm muối NaCl', en: 'Sample A may be only NaCl salt' },
+                feedback: { vi: 'NaCl không tác dụng với HCl nên không thể tự sủi khí.', en: 'NaCl does not react with HCl, so on its own it cannot fizz.' }
               },
               {
-                text: { vi: 'Khí O₂ duy trì sự cháy mạnh làm bùng sáng que đóm còn tàn đỏ', en: 'O₂ gas that relights a glowing wooden splint' },
-                feedback: { vi: 'Phản ứng tạo CO₂ (không duy trì sự cháy), không tạo O₂.', en: 'The reaction produces CO₂, not O₂.' }
+                text: { vi: 'Mẫu B không chứa loại muối nào', en: 'Sample B contains no salts at all' },
+                feedback: { vi: 'Không sủi chỉ cho thấy ít hoặc không có carbonate. B vẫn có thể chứa muối khác, như CaSO₄.', en: 'No fizz only suggests little or no carbonate. B may still contain other salts, such as CaSO₄.' }
               }
             ]
           },
@@ -439,20 +446,20 @@
             type: 'open',
             kind: 'real-world',
             prompt: {
-              vi: 'Nêu hai cách khác nhau để điều chế muối CuSO₄ từ các chất có sẵn trong phòng thí nghiệm và viết phương trình hoá học cân bằng.',
-              en: 'Give two different ways to prepare CuSO₄ in the school lab and write the balanced chemical equations.'
+              vi: 'Viết trên giấy hai cách khác nhau để tạo muối CuSO₄, mỗi cách dùng một loại chất khác nhau tác dụng với H₂SO₄ loãng. Kèm phương trình đã cân bằng.',
+              en: 'On paper, write two different ways to make CuSO₄, each using a different type of substance with dilute H₂SO₄. Include balanced equations.'
             },
             explain: {
-              vi: 'Có thể cho oxide base CuO hoặc base Cu(OH)₂ tác dụng với dung dịch H₂SO₄ loãng.',
-              en: 'React either the basic oxide CuO or the base Cu(OH)₂ with dilute H₂SO₄.'
+              vi: 'Oxide base và base đều tác dụng với acid tạo muối và nước. Đồng kim loại (Cu) không tác dụng với H₂SO₄ loãng. CuSO₄ độc, nên chỉ thầy cô điều chế trong phòng thí nghiệm.',
+              en: 'Basic oxides and bases both react with acids to form a salt and water. Copper metal (Cu) does not react with dilute H₂SO₄. CuSO₄ is toxic, so only a teacher prepares it in the lab.'
             },
             model: {
               vi: 'Cách 1 (oxide base + acid): CuO + H₂SO₄ → CuSO₄ + H₂O. Cách 2 (base + acid): Cu(OH)₂ + H₂SO₄ → CuSO₄ + 2H₂O.',
               en: 'Method 1 (basic oxide + acid): CuO + H₂SO₄ → CuSO₄ + H₂O. Method 2 (base + acid): Cu(OH)₂ + H₂SO₄ → CuSO₄ + 2H₂O.'
             },
             points: [
-              { vi: 'Cách 1: CuO + H₂SO₄ → CuSO₄ + H₂O (oxide base + acid)', en: 'Method 1: CuO + H₂SO₄ → CuSO₄ + H₂O (basic oxide + acid)' },
-              { vi: 'Cách 2: Cu(OH)₂ + H₂SO₄ → CuSO₄ + 2H₂O (base + acid)', en: 'Method 2: Cu(OH)₂ + H₂SO₄ → CuSO₄ + 2H₂O (base + acid)' }
+              { vi: 'Cách 1 đúng loại chất, cân bằng, ví dụ CuO + H₂SO₄ → CuSO₄ + H₂O (oxide base + acid)', en: 'First way: right substance, balanced, e.g. CuO + H₂SO₄ → CuSO₄ + H₂O (basic oxide + acid)' },
+              { vi: 'Cách 2 dùng loại chất khác, cân bằng, ví dụ Cu(OH)₂ + H₂SO₄ → CuSO₄ + 2H₂O', en: 'Second way: another type of substance, balanced, e.g. Cu(OH)₂ + H₂SO₄ → CuSO₄ + 2H₂O' }
             ]
           }
         ]
@@ -477,12 +484,12 @@
           {
             id: 'c8sa-r4',
             front: { vi: 'Kể tên 4 tính chất hoá học cơ bản của muối.', en: 'List the 4 main chemical reactions of salts.' },
-            back: { vi: 'Tác dụng với kim loại (mạnh hơn), acid, dung dịch base và dung dịch muối khác.', en: 'React with more reactive metals, acids, base solutions, and other salt solutions.' }
+            back: { vi: 'Tác dụng với kim loại (mạnh hơn, không phản ứng với nước), acid, dung dịch base và dung dịch muối khác.', en: 'React with more reactive metals (not reacting with water), acids, base solutions, and other salt solutions.' }
           },
           {
             id: 'c8sa-r5',
             front: { vi: 'Điều kiện để hai dung dịch muối phản ứng trao đổi với nhau là gì?', en: 'What condition allows two salt solutions to undergo double displacement?' },
-            back: { vi: 'Sản phẩm tạo thành phải có ít nhất một chất không tan (kết tủa) hoặc chất khí.', en: 'At least one product must be insoluble (a precipitate) or a gas.' }
+            back: { vi: 'Hai muối đều tan trong nước, và sản phẩm có ít nhất một chất không tan (kết tủa).', en: 'Both salts dissolve in water, and at least one product is insoluble (a precipitate).' }
           }
         ]
       }
