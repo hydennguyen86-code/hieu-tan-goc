@@ -1,12 +1,14 @@
 /* [Opus] b7-photosynthesis widgets (KHTN 7, Bài 21–24): "b7-photosynthesis/leaf-factory".
  *
- * Two views, all buttons (no dragging):
+ * Three views, all buttons (no dragging):
  *   1. "factory": a leaf on a stem, the sun (or the moon), soil, a thermometer. Buttons set light (dark/dim/medium/strong),
  *                 water (short/a little short/enough), carbon dioxide (low/like outdoor air/extra) and temperature (0..50 °C,
  *                 steps of 5). The leaf gives off oxygen bubbles and sends glucose down the stem; the rate is in RELATIVE
  *                 units (0..100), not a measurement. The factor in shortest supply sets the rate.
  *   2. "iodine":  the starch test of the textbook practical (Bài 24): keep the plant in the dark for 2 days or not,
  *                 cover part of a leaf with black paper or not, put it in the sun for 4–6 hours or not, then test with iodine.
+ *   3. "claim":   An says a closer lamp is always faster. The child sets carbon dioxide and water (30 °C kept), measures at four lamp
+ *                 positions, judges the claim for that test, and after one test of each kind picks a better rule.
  *
  * Pure model (no DOM, unit-tested): KL.widgets['b7-photosynthesis/leaf-factory'].model
  *   LIGHT = [0, 0.3, 0.7, 1]   factor for light level 0 dark, 1 dim, 2 medium, 3 strong
@@ -25,6 +27,9 @@
  *   glucose(s, hours)      -> glucose made, relative units = round1(rate x 10 x hours)
  *   equation()             -> { inputs: ['water','carbon dioxide'], outputs: ['glucose','oxygen'], needs: ['light','chlorophyll'],
  *                               energy: { from: 'light', to: 'chemical' }, vi, en }
+ *   lampRun({ co2, water }) -> four rates at 30 °C with the lamp off / far / middle / near (light 0..3)
+ *   claimHolds(run)       -> true when every step closer is faster ("closer is always faster" holds in this test)
+ *   lampSvg(run|null)     -> bar chart of one test ("?" before measuring)
  *   iodine({ dark, cover, sun }) -> { open, covered, proves } colours 'blue' (starch) or 'pale' (no starch) of the uncovered
  *                             and the covered part; proves = true only for the full experiment (dark first, part covered, sun)
  *   factorySvg(s), iodineSvg(st) -> SVG strings (also used by lesson.js, so the pictures match the lab)
@@ -85,6 +90,10 @@
     stomata: function (s) { return ['closed', 'half', 'open'][norm(s).water]; },
     bubbles: function (s) { return Math.round(model.rate(s) * 8); },
     glucose: function (s, hours) { return Math.round(model.rate(s) * 10 * (hours == null ? 1 : hours) * 10) / 10; },
+    lampRun: function (s) {
+      return LIGHT.map(function (_, i) { return model.rate({ light: i, co2: s && s.co2, water: s && s.water, temp: 30 }); });
+    },
+    claimHolds: function (run) { return run.every(function (v, i) { return i === 0 || v > run[i - 1]; }); },
     equation: function () {
       return { inputs: ['water', 'carbon dioxide'], outputs: ['glucose', 'oxygen'], needs: ['light', 'chlorophyll'],
         energy: { from: 'light', to: 'chemical' },
@@ -294,6 +303,20 @@
   }
   function iodineSvg(st) { return '<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg">' + iodineInner(st) + '</svg>'; }
 
+  /* one lamp test: four bars, 1.1 px per unit of rate (0..100); "?" while nothing is measured */
+  function lampSvg(run) {
+    var out = '<rect width="400" height="250" rx="16" fill="#f8fafc"/><line x1="24" y1="190" x2="376" y2="190" stroke="' + INK + '" stroke-width="3"/>';
+    [['Tắt', 'Off'], ['Xa', 'Far'], ['Vừa', 'Middle'], ['Gần', 'Near']].forEach(function (name, i) {
+      var x = 68 + i * 88, n = run ? Math.round(run[i] * 100) : 0, y = 190 - n * 1.1;
+      out += '<circle cx="' + x + '" cy="28" r="13" fill="' + ['#cbd5e1', '#fef9c3', '#fde047', '#facc15'][i] + '" stroke="' + (i ? SUNC : MUTED) + '" stroke-width="' + (i + 2) + '"/>';
+      if (n) out += '<rect class="run-bar" x="' + (x - 24) + '" y="' + n1(y) + '" width="48" height="' + n1(n * 1.1) + '" fill="' + LEAF + '" stroke="' + LEAF_D + '" stroke-width="2.5"/>';
+      out += T(x, run ? n1(y - 8) : 150, run ? String(n) : '?', '', 24, run ? INK : MUTED) +
+        '<g class="bi-svg" text-anchor="middle" font-weight="800" fill="' + INK + '"><text class="vi" x="' + x + '" y="215" text-anchor="middle" font-size="22">' + name[0] + '</text><text class="en" x="' + x + '" y="241" text-anchor="middle" font-size="18">' + name[1] + '</text></g>';
+    });
+    return '<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">' + out + '</svg>';
+  }
+
+  model.lampSvg = lampSvg;
   model.factorySvg = factorySvg;
   model.iodineSvg = iodineSvg;
   model.draw = { T: T, arrow: arrow, sun: sun, moon: moon, leaf: leaf, leafW: leafW, leafOutline: leafOutline, veins: veins, band: band,
@@ -335,7 +358,7 @@
 
   function leafFactory(host, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi;
-    var st = { view: 'factory', s: norm(DEFAULT), prevLight: DEFAULT.light, io: { dark: false, cover: false, sun: false, tested: false } };
+    var st = { view: 'factory', s: norm(DEFAULT), prevLight: DEFAULT.light, cl: { co2: 2, water: 2, run: null, msg: null, yes: null, no: null, rule: null }, io: { dark: false, cover: false, sun: false, tested: false } };
     KL.ui.addStyle('b7-photosynthesis', '.bps-lab .wk-btn,.bps-lab .wk-seg button{min-height:46px;font-size:.95rem;padding:.3rem .75rem}' +
       '.bps-pane[hidden]{display:none}.bps-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem;align-items:center}.bps-lab .wk-btn:disabled{opacity:.35;cursor:not-allowed}' +
       '.bps-fig{max-width:520px;margin:0 auto}.bps-meter{height:14px;border-radius:7px;background:#e2e8f0;overflow:hidden;margin-top:.5rem}' +
@@ -368,7 +391,8 @@
 
     wrap.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn trò', en: 'Choose a game' }, [
       { value: 'factory', label: { vi: '1. Nhà máy lá', en: '1. Leaf factory' } },
-      { value: 'iodine', label: { vi: '2. Thử tinh bột', en: '2. Starch test' } }
+      { value: 'iodine', label: { vi: '2. Thử tinh bột', en: '2. Starch test' } },
+      { value: 'claim', label: { vi: '3. Kiểm lời An', en: '3. Check An' } }
     ], function () { return st.view; }, function (v) { st.view = v; show(); }, 'view')]));
 
     /* ---------- view 1: the leaf factory ---------- */
@@ -408,8 +432,6 @@
       fOut.appendChild(bi({ vi: 'Khí khổng: ' + STOMA_NAME[stom].vi, en: 'Stomata: ' + STOMA_NAME[stom].en }, 'span', 'wk-value'));
       fOut.appendChild(bi(lim ? { vi: 'Thiếu nhất: ' + NAME[lim].vi, en: 'Shortest supply: ' + NAME[lim].en } : { vi: 'Không thiếu yếu tố nào', en: 'Nothing is short' }, 'span', 'wk-value'));
       KL.ui.clear(fMsg).appendChild(bi(factoryMsg(s, st.prevLight)));
-      if (s.light === 0) ctx.done('dark');
-      if (s.light === 3 && r > 0 && model.rate(Object.assign({}, s, { light: 2 })) === r) ctx.done('saturate');
       if (s.water === 0 && s.light > 0) ctx.done('dry');
       if ((s.temp >= 40 || s.temp <= 10) && s.light > 0) ctx.done('temp');
     }
@@ -438,10 +460,76 @@
       if (io.tested && model.iodine(io).proves) ctx.done('iodine');
     }
 
-    wrap.appendChild(fPane); wrap.appendChild(iPane);
+    /* ---------- view 3: is "a closer lamp is always faster" true? ---------- */
+    var CO2_NAME = [{ vi: 'CO₂ ít', en: 'low CO₂' }, { vi: 'CO₂ như ngoài trời', en: 'outdoor CO₂' }, { vi: 'CO₂ nhiều hơn', en: 'extra CO₂' }];
+    var WATER_NAME = [{ vi: 'thiếu nước', en: 'short of water' }, { vi: 'hơi thiếu nước', en: 'a little short of water' }, { vi: 'đủ nước', en: 'enough water' }];
+    var RULES = [
+      { id: 'enough-water', text: { vi: 'Thêm ánh sáng luôn có ích, miễn là cây đủ nước.', en: 'More light always helps, as long as the plant has enough water.' },
+        msg: { vi: 'Con đo lại với đủ nước mà CO₂ ít xem, cột Gần có cao hơn cột Vừa không?', en: 'Test again with enough water but low CO₂: is the Near bar taller than the Middle bar?' } },
+      { id: 'shortest', ok: true, text: { vi: 'Thêm ánh sáng chỉ có ích khi ánh sáng đang là thứ thiếu nhất.', en: 'More light helps only while light is in shortest supply.' },
+        msg: { vi: 'Đúng! Khi thứ khác thiếu hơn, dời đèn lại gần nữa cũng không nhanh hơn.', en: 'Right! When something else is shorter, moving the lamp even closer does not help.' } },
+      { id: 'never', text: { vi: 'Thêm ánh sáng không bao giờ có ích cho cây.', en: 'More light never helps a plant.' },
+        msg: { vi: 'Con xem lại lần đo An nói đúng, ở đó ánh sáng có làm cây nhanh hơn không?', en: 'Look back at the test where An is right: did light speed the plant up there?' } }
+    ];
+    var cPane = h('div.bps-pane'), cFig = h('div'), cMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'claim-msg' }), cAct = h('div.bps-row'), cLog = h('div.wk-readout', { 'data-role': 'claim-log' }), cRule = h('div');
+    function setC(key, v) { st.cl[key] = v; st.cl.run = null; st.cl.msg = null; drawClaim(); }
+    cPane.appendChild(bi({ vi: 'An nói: “Cứ dời đèn lại gần thì cây luôn quang hợp nhanh hơn.” Con chọn CO₂ và nước, rồi đo để kiểm tra. Lá luôn giữ 30 °C.', en: 'An says: “Moving the lamp closer always makes a plant photosynthesise faster.” Choose the CO₂ and water, then measure to check. The leaf stays at 30 °C.' }, 'p'));
+    cPane.appendChild(h('div.wk-controls', null, [
+      seg({ vi: 'Khí carbon dioxide', en: 'Carbon dioxide' }, [
+        { value: 0, label: { vi: 'Ít', en: 'Low' } }, { value: 1, label: { vi: 'Như ngoài trời', en: 'Like outdoor air' } }, { value: 2, label: { vi: 'Nhiều hơn', en: 'Extra' } }
+      ], function () { return st.cl.co2; }, function (v) { setC('co2', v); }, 'claim-co2'),
+      seg({ vi: 'Nước trong đất', en: 'Water in the soil' }, [
+        { value: 0, label: { vi: 'Thiếu', en: 'Short' } }, { value: 1, label: { vi: 'Hơi thiếu', en: 'A little short' } }, { value: 2, label: { vi: 'Đủ', en: 'Enough' } }
+      ], function () { return st.cl.water; }, function (v) { setC('water', v); }, 'claim-water')
+    ]));
+    [cFig, cAct, cMsg, cLog, cRule].forEach(function (n) { cPane.appendChild(n); });
+    function judge(says) {
+      var c = st.cl, holds = model.claimHolds(c.run);
+      if (says !== holds) {
+        c.msg = holds ? { vi: 'Con so lại từng cột từ trái sang phải. Có lần dời đèn nào mà cột không cao lên không?', en: 'Compare the bars from left to right again. Is there any move where the bar does not get taller?' }
+          : { vi: 'Con so kĩ cột Vừa với cột Gần. An nói “luôn” nhanh hơn.', en: 'Compare the Middle bar with the Near bar carefully. An said “always” faster.' };
+      } else {
+        c[holds ? 'yes' : 'no'] = { co2: c.co2, water: c.water, run: c.run };
+        c.msg = holds ? { vi: 'Đúng, lần này mỗi lần dời đèn lại gần, cây đều nhanh hơn.', en: 'Right: in this test every move closer made the plant faster.' }
+          : { vi: 'Đúng, lần này dời đèn tới gần mà cây không nhanh hơn. Chữ “luôn” của An sai rồi.', en: 'Right: here the closer lamp did not make the plant faster. An’s “always” is wrong.' };
+        if (!(c.yes && c.no)) c.msg = holds ? { vi: c.msg.vi + ' Giờ con đổi CO₂ hoặc nước để tìm lần An nói sai.', en: c.msg.en + ' Now change the CO₂ or water to find a test where An is wrong.' }
+          : { vi: c.msg.vi + ' Giờ con tìm lần An nói đúng.', en: c.msg.en + ' Now find a test where An is right.' };
+      }
+      drawClaim();
+    }
+    function drawClaim() {
+      var c = st.cl, r = c.run && c.run.map(function (v) { return Math.round(v * 100); });
+      KL.ui.clear(cFig).appendChild(svgBox(lampSvg(c.run), r
+        ? { vi: 'Tốc độ quang hợp khi đèn tắt, xa, vừa, gần: ' + r.join(', ') + '.', en: 'Photosynthesis rate with the lamp off, far, middle, near: ' + r.join(', ') + '.' }
+        : { vi: 'Bốn vị trí đèn: tắt, xa, vừa, gần. Chưa đo.', en: 'Four lamp positions: off, far, middle, near. Not measured yet.' }));
+      KL.ui.clear(cAct);
+      if (!c.run) cAct.appendChild(btn('measure', { vi: 'Đo ở cả bốn vị trí đèn', en: 'Measure at all four lamp positions' }, function () { c.run = model.lampRun(c); c.msg = null; drawClaim(); }));
+      else {
+        cAct.appendChild(btn('says-yes', { vi: 'Lần này An nói đúng', en: 'An is right this time' }, function () { judge(true); }));
+        cAct.appendChild(btn('says-no', { vi: 'Lần này An nói sai', en: 'An is wrong this time' }, function () { judge(false); }));
+      }
+      KL.ui.clear(cMsg).appendChild(bi(c.msg || (c.run ? { vi: 'Cột cao là quang hợp nhanh (đơn vị tương đối). Con thấy lần này An nói đúng hay sai?', en: 'A tall bar means fast photosynthesis (relative units). Is An right or wrong this time?' }
+        : { vi: 'Con chọn điều kiện rồi bấm nút đo.', en: 'Choose the conditions, then press the measure button.' })));
+      KL.ui.clear(cLog);
+      [['yes', { vi: 'An đúng khi', en: 'An is right with' }], ['no', { vi: 'An sai khi', en: 'An is wrong with' }]].forEach(function (k) {
+        var x = c[k[0]]; if (!x) return;
+        cLog.appendChild(bi({ vi: k[1].vi + ' ' + CO2_NAME[x.co2].vi + ', ' + WATER_NAME[x.water].vi, en: k[1].en + ' ' + CO2_NAME[x.co2].en + ', ' + WATER_NAME[x.water].en }, 'span', 'wk-value'));
+      });
+      KL.ui.clear(cRule);
+      if (!(c.yes && c.no)) return;
+      ctx.done('claim');
+      cRule.appendChild(bi({ vi: 'Vậy câu nào nói đúng hơn lời An?', en: 'So which statement is better than An’s?' }, 'p', 'wk-label'));
+      RULES.forEach(function (x) {
+        cRule.appendChild(h('div.bps-row', null, [h('button.wk-btn', { type: 'button', 'data-role': 'rule', 'data-value': x.id, 'aria-pressed': c.rule === x.id ? 'true' : 'false',
+          onclick: function () { c.rule = x.id; drawClaim(); if (x.ok) ctx.done('rule'); } }, bi(x.text))]));
+        if (c.rule === x.id) cRule.appendChild(h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'rule-msg' }, bi(x.msg)));
+      });
+    }
+
+    wrap.appendChild(fPane); wrap.appendChild(iPane); wrap.appendChild(cPane);
     function show() {
-      fPane.hidden = st.view !== 'factory'; iPane.hidden = st.view !== 'iodine';
-      if (st.view === 'factory') drawFactory(); else drawIodine();
+      fPane.hidden = st.view !== 'factory'; iPane.hidden = st.view !== 'iodine'; cPane.hidden = st.view !== 'claim';
+      if (st.view === 'factory') drawFactory(); else if (st.view === 'iodine') drawIodine(); else drawClaim();
     }
     show();
     return { destroy: function () {} };

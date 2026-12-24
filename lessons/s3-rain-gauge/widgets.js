@@ -42,7 +42,30 @@
     return false;
   }
 
-  const model = { days: DAYS, weekTotal, wettest, diff, check };
+  /* Four boxes, equally deep from front to back, so a width stands for an area. The mouth catches the rain, the body holds it. */
+  const BOXES = [{ id: '1', mouth: 1, body: 1 }, { id: '2', mouth: 2, body: 2 }, { id: '3', mouth: 2, body: 1 }, { id: '4', mouth: 1, body: 2 }];
+  function boxLevel(b, rain) { return rain * b.mouth / b.body; }
+
+  /** The four boxes on one mm scale (3.2 px per mm, 0 at y = 180). rain 0 = before the rain. */
+  function boxesSvg(rain) {
+    const U = 38, y0 = 180, px = 3.2, top = 34, neck = 46;
+    const num = (x, y, t) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">${t}</text>`;
+    let out = '<rect x="2" y="2" width="396" height="216" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>';
+    [0, 10, 20, 30, 40].forEach((mm) => {
+      const y = y0 - mm * px;
+      out += `<line x1="42" y1="${y}" x2="388" y2="${y}" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,5"/>` + num(24, y + 8, mm);
+    });
+    let x = 52;
+    BOXES.forEach((b) => {
+      const w = Math.max(b.mouth, b.body) * U, cx = x + w / 2, m = b.mouth * U / 2, d = b.body * U / 2, h = boxLevel(b, rain) * px;
+      if (h) out += `<rect class="box-water" data-box="${b.id}" x="${cx - d}" y="${y0 - h}" width="${2 * d}" height="${h}" fill="#38bdf8" opacity="0.75"/>`;
+      out += `<path d="M${cx - m},${top} L${cx - d},${neck} V${y0} H${cx + d} V${neck} L${cx + m},${top}" fill="none" stroke="#0284c7" stroke-width="3" stroke-linejoin="round"/>` + num(cx, 208, b.id);
+      x += w + 18;
+    });
+    return '<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">' + out + '</svg>';
+  }
+
+  const model = { days: DAYS, weekTotal, wettest, diff, check, boxes: BOXES, boxLevel, boxesSvg };
   KL.models = KL.models || {};
   KL.models[ID] = model;
 
@@ -77,18 +100,83 @@
     const q1Box = ui.h('div.s3rg-q');
     const q2Box = ui.h('div.s3rg-q');
 
-    wrap.appendChild(bar);
-    wrap.appendChild(stage);
-    wrap.appendChild(readout);
-    wrap.appendChild(q1Box);
-    wrap.appendChild(q2Box);
+    const weekPane = ui.h('div.s3rg-wrap'), boxPane = ui.h('div.s3rg-wrap'), tabs = ui.h('div.s3rg-bar');
+    [bar, stage, readout, q1Box, q2Box].forEach((n) => weekPane.appendChild(n));
+    wrap.appendChild(tabs);
+    wrap.appendChild(weekPane);
+    wrap.appendChild(boxPane);
     host.appendChild(wrap);
+
+    let game = 'week';
+    function showGame(g) {
+      game = g;
+      weekPane.style.display = g === 'week' ? '' : 'none';
+      boxPane.style.display = g === 'boxes' ? '' : 'none';
+      ui.clear(tabs);
+      [['week', { vi: 'Trò 1: Mưa cả tuần', en: 'Game 1: A week of rain' }], ['boxes', { vi: 'Trò 2: Hộp nào đo đúng?', en: 'Game 2: Which box is right?' }]].forEach((t) => {
+        tabs.appendChild(ui.h('button.s3rg-btn' + (game === t[0] ? '.on' : ''), { type: 'button', 'data-game': t[0], 'aria-pressed': game === t[0] ? 'true' : 'false', onclick: () => showGame(t[0]) }, ui.bi(t[1])));
+      });
+    }
+
+    /* Game 2: the same known rain into four boxes; find one that proves Nam wrong, then say which shape works. */
+    const RULES = [
+      { id: 'big', vi: 'Hộp có miệng càng rộng càng tốt', en: 'The wider the mouth, the better',
+        msg: { vi: 'Hộp 2 và hộp 3 có miệng rộng như nhau. Mực nước hai hộp có bằng nhau không?', en: 'Boxes 2 and 3 have equally wide mouths. Are their water levels the same?' } },
+      { id: 'same', ok: true, vi: 'Hộp có miệng rộng bằng thân', en: 'A box whose mouth is as wide as its body',
+        msg: { vi: 'Đúng! Hộp 1 và hộp 2 đều vậy, nên chỉ đúng số mm mưa.', en: 'Right! Boxes 1 and 2 are like that, so they show the true rain in mm.' } },
+      { id: 'thin', vi: 'Hộp có thân càng hẹp càng tốt', en: 'The narrower the body, the better',
+        msg: { vi: 'Hộp 1 và hộp 3 có thân hẹp như nhau. Hộp nào chỉ sai số mm mưa?', en: 'Boxes 1 and 3 have equally narrow bodies. Which one shows the wrong rain?' } }
+    ];
+    let rain = 0, pickedBox = null, foundBox = false, ruleId = null;
+    function pickBox(id) {
+      const b = BOXES.find((x) => x.id === id);
+      pickedBox = b;
+      if (boxLevel(b, rain) !== rain) { foundBox = true; done('box-odd'); }
+      renderBoxes();
+    }
+    function renderBoxes() {
+      ui.clear(boxPane);
+      boxPane.appendChild(ui.bi({ vi: 'Nam nói: “Cùng một trận mưa thì hộp nào cũng có mực nước như nhau.” Con cho mưa rồi kiểm tra nhé.', en: 'Nam says: “In the same rain, every box has the same water level.” Make it rain and check.' }));
+      const pour = ui.h('div.s3rg-bar');
+      [10, 20].forEach((mm) => pour.appendChild(ui.h('button.s3rg-btn' + (rain === mm ? '.on' : ''), { type: 'button', 'data-rain': String(mm), onclick: () => { rain = mm; pickedBox = null; renderBoxes(); } }, ui.bi({ vi: `Cho mưa ${mm} mm`, en: `Rain ${mm} mm` }))));
+      boxPane.appendChild(pour);
+      const fig = ui.h('div.s3rg-stage', { role: 'img', 'aria-label': KL.i18n && KL.i18n.plain ? KL.i18n.plain(boxAlt()) : boxAlt().vi });
+      fig.innerHTML = boxesSvg(rain);
+      boxPane.appendChild(fig);
+      boxPane.appendChild(ui.bi({ vi: 'Bốn hộp nhìn từ phía trước, sâu vào trong như nhau. Số bên trái là mm.', en: 'Four boxes seen from the front, equally deep front to back. The numbers on the left are mm.' }, 'span', 'muted small'));
+      if (!rain) return;
+      const ask = ui.h('div.s3rg-q'), row = ui.h('div.s3rg-bar');
+      ask.appendChild(ui.bi({ vi: `Trời mưa đúng ${rain} mm. Hộp nào chỉ sai, nên cho thấy Nam nói sai?`, en: `It rained exactly ${rain} mm. Which box reads wrong and so proves Nam wrong?` }));
+      BOXES.forEach((b) => {
+        const on = pickedBox === b, odd = boxLevel(b, rain) !== rain;
+        row.appendChild(ui.h('button.s3rg-btn' + (on ? (odd ? '.ok' : '.on') : ''), { type: 'button', 'data-box': b.id, onclick: () => pickBox(b.id) }, ui.bi({ vi: 'Hộp ' + b.id, en: 'Box ' + b.id })));
+      });
+      ask.appendChild(row);
+      if (pickedBox) {
+        const lv = boxLevel(pickedBox, rain), id = pickedBox.id;
+        ask.appendChild(ui.bi(lv === rain ? { vi: `Hộp ${id} chỉ ${lv} mm, đúng bằng mưa thật. Con tìm hộp chỉ khác đi.`, en: `Box ${id} reads ${lv} mm, the same as the real rain. Find a box that reads something else.` }
+          : lv > rain ? { vi: `Đúng! Hộp ${id} chỉ ${lv} mm. Miệng rộng hứng nhiều nước, dồn vào thân hẹp nên nước dâng cao.`, en: `Right! Box ${id} reads ${lv} mm. Its wide mouth catches a lot of water, which rises high in the narrow body.` }
+            : { vi: `Đúng! Hộp ${id} chỉ ${lv} mm. Miệng hẹp hứng ít nước, trải ra thân rộng nên nước thấp.`, en: `Right! Box ${id} reads ${lv} mm. Its narrow mouth catches little water, which spreads low in the wide body.` }));
+      }
+      boxPane.appendChild(ask);
+      if (!foundBox) return;
+      const rule = ui.h('div.s3rg-q');
+      rule.appendChild(ui.bi({ vi: 'Vậy con chọn hộp thế nào để đo mưa cho đúng?', en: 'So what kind of box measures rain correctly?' }));
+      RULES.forEach((r) => {
+        rule.appendChild(ui.h('button.s3rg-btn' + (ruleId === r.id ? (r.ok ? '.ok' : '.on') : ''), { type: 'button', 'data-rule': r.id, onclick: () => { ruleId = r.id; if (r.ok) done('box-rule'); renderBoxes(); } }, ui.bi({ vi: r.vi, en: r.en })));
+        if (ruleId === r.id) rule.appendChild(ui.bi(r.msg));
+      });
+      boxPane.appendChild(rule);
+    }
+    function boxAlt() {
+      return rain ? { vi: 'Mực nước sau mưa: ' + BOXES.map((b) => `hộp ${b.id} ${boxLevel(b, rain)} mm`).join(', ') + '.', en: 'Water levels after the rain: ' + BOXES.map((b) => `box ${b.id} ${boxLevel(b, rain)} mm`).join(', ') + '.' }
+        : { vi: 'Bốn hộp trống: 1 hẹp thẳng, 2 rộng thẳng, 3 miệng rộng thân hẹp, 4 miệng hẹp thân rộng.', en: 'Four empty boxes: 1 narrow and straight, 2 wide and straight, 3 wide mouth and narrow body, 4 narrow mouth and wide body.' };
+    }
 
     function pickDay(id) {
       activeId = id;
       const d = DAYS.find((x) => x.id === id);
       if (d && d.mm === 0) done('try-dry');
-      if (d && d.id === 'T5') done('try-wet');
       render();
     }
 
@@ -246,6 +334,8 @@
     }
 
     render();
+    renderBoxes();
+    showGame('week');
   }
 
   widget.model = model;

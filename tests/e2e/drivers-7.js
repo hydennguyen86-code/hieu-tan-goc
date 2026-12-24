@@ -350,19 +350,21 @@ D['m7-real'] = async function (page) {
 };
 
 /* ---- biology ---- */
-/* Leaf factory: light Strong (CO2 is short, so the rate stays: saturate), Dark, back to Medium; water Short; temperature
- * −5 °C four times (30 -> 10 °C); starch test with all three steps "Yes", then the iodine test. */
+/* Leaf factory: water Short; temperature −5 °C four times (30 -> 10 °C); starch test with all three steps "Yes", then the
+ * iodine test; An's claim: one test where it holds (extra CO2, enough water), one where it fails (low CO2), then the rule. */
 D['b7-photosynthesis'] = async function (page) {
-  await pick(page, 'light', '3'); await waitTask(page, 'saturate');
-  await pick(page, 'light', '0'); await waitTask(page, 'dark');
-  await pick(page, 'light', '2');
   await pick(page, 'water', '0'); await waitTask(page, 'dry');
   await pick(page, 'water', '2');
   await taps(page, '[data-role="temp-down"]', 4); await waitTask(page, 'temp');
   await pick(page, 'view', 'iodine');
   for (const s of ['dark', 'cover', 'sun']) await pick(page, s, 'true');
   await tap(page, '[data-role="test"]');
-  await waitAll(page, 'b7-photosynthesis', ['dark', 'saturate', 'dry', 'temp', 'iodine']);
+  await pick(page, 'view', 'claim');
+  await tap(page, '[data-role="measure"]'); await tap(page, '[data-role="says-yes"]');
+  await pick(page, 'claim-co2', '0');
+  await tap(page, '[data-role="measure"]'); await tap(page, '[data-role="says-no"]'); await waitTask(page, 'claim');
+  await tap(page, '[data-role="rule"][data-value="shortest"]');
+  await waitAll(page, 'b7-photosynthesis', ['dry', 'temp', 'iodine', 'claim', 'rule']);
 };
 
 /* Stimulus box: light on the left, water on the right, stake on the left, five days pass; then sort all 8 cards. */

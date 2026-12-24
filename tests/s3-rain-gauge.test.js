@@ -81,7 +81,6 @@ test('s3-rain-gauge: pure model weekTotal, wettest, diff and check', () => {
 test('s3-rain-gauge: recompute numeric answers, verify SVG water heights (Rule 45) and links', () => {
   const pq = lesson.steps.practice.questions;
   const aq = lesson.steps.apply.questions;
-  assert.equal(pq.find((q) => q.id === 's3rg-p2').answer, 13 + (13 + 11));
   assert.equal(pq.find((q) => q.id === 's3rg-p4').answer, m.diff(36, 19));
   const week2 = [8, 14, 0, 22, 10, 6, 0].map((mm) => ({ mm }));
   assert.equal(aq.find((q) => q.id === 's3rg-a1').answer, m.weekTotal(week2));
@@ -102,7 +101,7 @@ test('s3-rain-gauge: recompute numeric answers, verify SVG water heights (Rule 4
   assert.ok(linked.includes('m3-measure'));
 });
 
-test('s3-rain-gauge: widget meets Rule 44/46, hides 55 mm before solve, ticks all 4 tasks', () => {
+test('s3-rain-gauge: widget meets Rule 44/46, hides 55 mm before solve, ticks its 3 tasks', () => {
   const env = load({ lessons: [ID] });
   const doc = makeDoc();
   env.ctx.document = doc;
@@ -133,12 +132,11 @@ test('s3-rain-gauge: widget meets Rule 44/46, hides 55 mm before solve, ticks al
   assert.ok(!readout.textContent.includes('55'), 'must hide 55 mm before solve');
 
   bars.find((b) => b.attrs['data-bar-day'] === 'T3').keydown('Enter');
-  bars.find((b) => b.attrs['data-bar-day'] === 'T5').keydown(' ');
+  bars.find((b) => b.attrs['data-bar-day'] === 'CN').keydown(' ');
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-q1'] === 'T6')[0].click();
   findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs['data-q2'] === '55')[0].click();
 
   assert.equal(done['try-dry'], true);
-  assert.equal(done['try-wet'], true);
   assert.equal(done['check-wettest'], true);
   assert.equal(done['check-total'], true);
 });
@@ -214,8 +212,8 @@ function toSvg(n) {   // fake DOM node -> markup, so widget states go through th
   return n.children.length || /^(g|svg|text)$/.test(n.tagName) ? '<' + n.tagName + at + '>' + n.children.map(toSvg).join('') + '</' + n.tagName + '>' : '<' + n.tagName + at + '/>';
 }
 
-test(ID + ': version 2, every figure passes rule 91', () => {
-  assert.equal(lesson.version, 2);
+test(ID + ': version 3, every figure passes rule 91', () => {
+  assert.equal(lesson.version, 3);
   const svgs = [];
   (function walk(o, p) {
     if (!o || typeof o !== 'object') return;
@@ -300,4 +298,41 @@ test(ID + ': figures carry the numbers in either language, are drawn to scale an
   const chain = s.why.blocks.find((b) => b.type === 'chain').items[0];
   assert.ok(!/nhỏ giọt|chắn|mái|drip|block|roof/i.test(chain.text.vi + chain.text.en + seen(chain.svg, 'vi') + seen(chain.svg, 'en')));
   assert.ok(!/ngang mặt nước/.test(JSON.stringify(s.why.blocks.slice(0, 4))), 'eye level is the answer of c2');
+});
+
+test(ID + ': game 2, four boxes: levels follow mouth and body, drawing to scale, a real counterexample ticks', () => {
+  assert.deepEqual([...m.boxes].map((b) => m.boxLevel(b, 10)), [10, 10, 20, 5]);
+  [0, 10, 20].forEach((rain) => {
+    const svg = m.boxesSvg(rain);
+    checkSvg(svg, 'boxes ' + rain);
+    const water = [...svg.matchAll(/class="box-water" data-box="(\d)" x="[\d.]+" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/g)];
+    assert.equal(water.length, rain ? 4 : 0);
+    water.forEach((w) => {
+      const b = m.boxes.find((x) => x.id === w[1]), mm = m.boxLevel(b, rain);
+      assert.ok(Math.abs(Number(w[4]) - mm * 3.2) < 1e-6 && Math.abs(Number(w[2]) + Number(w[4]) - 180) < 1e-6);
+      assert.equal(Number(w[3]) * mm, 38 * b.mouth * rain, 'water drawn = rain caught by the mouth');
+      assert.ok(180 - mm * 3.2 >= 46, 'water stays below the neck');
+    });
+  });
+  const env = load({ lessons: [ID] }), doc = makeDoc();
+  env.ctx.document = doc; env.run('js/svg.js'); env.KL.ui = makeUi(doc);
+  const done = {}, host = doc.createElement('div');
+  env.KL.widgets[W](host, { done: (id) => { done[id] = true; } });
+  const press = (k, v) => { const b = findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs[k] === v); assert.equal(b.length, 1, k + '=' + v); b[0].click(); };
+  const has = (k) => findAll(host, (n) => n.tagName === 'BUTTON' && n.attrs[k]).length;
+  press('data-game', 'boxes'); assert.equal(has('data-box'), 0, 'no judging before the rain');
+  press('data-rain', '10'); press('data-box', '1'); press('data-box', '2');
+  assert.ok(!done['box-odd'] && !has('data-rule'), 'a straight box is no counterexample');
+  press('data-box', '4'); assert.equal(done['box-odd'], true);
+  press('data-rule', 'big'); press('data-rule', 'thin'); assert.ok(!done['box-rule']);
+  press('data-rule', 'same'); assert.equal(done['box-rule'], true);
+});
+
+test(ID + ': p6 is drawn to scale with a wider mouth, a4 and a5 stay inside their data', () => {
+  const p6 = lesson.steps.practice.questions.find((q) => q.id === 's3rg-p6'), svg = p6.figure.svg;
+  assert.ok(svg.includes('M130,92 H190 V176 H130 Z') && 176 - 30 * 2.8 === 92, 'water at the 30 mm tick');
+  assert.ok(svg.includes('M100,36 L130,60 V176 H190 V60 L220,36'), 'mouth 120, body 60');
+  assert.ok(!/miệng|mouth/i.test(p6.prompt.vi + p6.prompt.en), 'the shape is for the child to notice');
+  const a4 = lesson.steps.apply.questions.find((q) => q.id === 's3rg-a4');
+  assert.match(a4.prompt.vi, /thẳng đứng/); assert.match(a4.prompt.vi, /không tràn/);
 });

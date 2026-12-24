@@ -70,12 +70,12 @@ const kp = steps.summary.keyPoints.map(svgOf);
 test('the lesson validates, has the expected id, version and structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, 'b7-photosynthesis');
-  assert.equal(lesson.version, 9);   // 10/12: anh AI; 11/12: nguồn mở đợt 3; 16/12: chữ Anh hai dòng, quang năng vào khung
+  assert.equal(lesson.version, 10);   // 10/12: anh AI; 11/12: nguồn mở đợt 3; 16/12: chữ Anh hai dòng, quang năng vào khung
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
-    'text', 'chain', 'check', 'callout:myth', 'chain', 'callout:model', 'chain', 'check', 'callout:myth', 'chain', 'check', 'figure', 'callout:warning', 'callout:model']);
+    'text', 'chain', 'check', 'callout:myth', 'chain', 'callout:model', 'chain', 'check', 'check', 'chain', 'check', 'figure', 'callout:warning', 'callout:model']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
   same(chainBlocks.map((c) => c.items.length), [5, 4, 5, 2]);
-  assert.equal(checks.length, 3);
+  assert.equal(checks.length, 4);
 });
 
 test('manifest: grade 7 biology, no prerequisites', () => {
@@ -502,7 +502,7 @@ test('iodineSvg: draws the plant preparation, then the result colours from the m
 const allMcq = checks.concat(practice, apply).filter((q) => q.type === 'mcq');
 
 test('every mcq has exactly one correct option, and every option has bilingual text and feedback', () => {
-  assert.equal(allMcq.length, 12);
+  assert.equal(allMcq.length, 15);
   allMcq.forEach((q) => {
     bi(q.prompt, q.id + ' prompt'); bi(q.explain, q.id + ' explain');
     assert.equal(q.options.filter((o) => o.correct).length, 1, q.id + ' one correct');
@@ -513,7 +513,7 @@ test('every mcq has exactly one correct option, and every option has bilingual t
 test('option counts per question', () => {
   const n = {};
   allMcq.forEach((q) => { n[q.id] = q.options.length; });
-  same(n, { 'c-wood': 4, 'c-greenhouse': 3, 'b7-pho-chk-predict-variegated': 3, 'p-soil-error': 4, 'p-lamp': 3, 'b7-pho-whatif-glass-cover': 3, 'p-saturate': 3, 'p-cactus': 4, 'a-fishtank': 3, 'a-shade': 4, 'a-density': 3, 'a-indoor': 3 });
+  same(n, { 'c-wood': 4, 'c-greenhouse': 3, 'b7-pho-chk-claim': 3, 'b7-pho-chk-predict-variegated': 3, 'p-soil-error': 4, 'p-lamp': 3, 'b7-pho-whatif-glass-cover': 3, 'p-saturate': 3, 'b7-pho-same-idea': 3, 'p-cactus': 4, 'b7-pho-led-conclude': 3, 'a-fishtank': 3, 'a-shade': 4, 'a-density': 3, 'a-indoor': 3 });
 });
 
 test('hook: three options, the answer is index 1 and the reveal is bilingual', () => {
@@ -536,7 +536,7 @@ test('correct answers by position: a-indoor is the second option, the rest the f
 test('question kinds are valid and spread', () => {
   const kinds = new Set(['explain', 'what-if', 'find-error', 'compute', 'real-world', 'predict', 'connect']);
   practice.concat(apply).forEach((q) => assert.ok(kinds.has(q.kind), q.id + ' kind ' + q.kind));
-  same(practice.map((q) => q.id), ['p-sort', 'p-soil-error', 'p-lamp', 'b7-pho-whatif-glass-cover', 'p-saturate', 'p-water-path', 'p-cactus', 'p-stomata-count']);
+  same(practice.map((q) => q.id), ['p-sort', 'p-soil-error', 'p-lamp', 'b7-pho-whatif-glass-cover', 'p-saturate', 'b7-pho-same-idea', 'p-cactus', 'b7-pho-led-conclude']);
   same(apply.map((q) => q.id), ['a-fishtank', 'a-shade', 'a-density', 'a-indoor', 'a-ps-garden-sort', 'a-own']);
   assert.ok(apply.filter((q) => q.id !== 'a-ps-garden-sort').every((q) => q.kind === (q.id === 'a-fishtank' ? 'connect' : 'real-world')));
   assert.equal(new Set(practice.concat(apply).map((q) => q.kind)).size >= 5, true);
@@ -565,29 +565,36 @@ test('p-sort: 6 cards into raw material / product / condition, found by their En
   assert.equal(new Set(q.items.map((i) => i.bucket)).size, 3);
 });
 
-test('p-water-path: the five stations in the order soil, roots, stem, leaf veins, chloroplasts', () => {
-  const q = practice.find((x) => x.id === 'p-water-path');
-  assert.equal(q.type, 'order');
-  same(q.items.map((i) => i.text.en), ['Soil', 'Roots', 'Stem', 'Leaf veins', 'Chloroplasts in leaf cells']);
-  q.items.forEach((i, k) => bi(i.text, 'item ' + k));
-  bi(q.wrongFeedback, 'wrongFeedback'); bi(q.explain, 'explain'); bi(q.prompt, 'prompt');
+test('b7-pho-chk-claim: the bars carry the numbers, are to scale, look alike, and one flat step refutes "always"', () => {
+  const q = checks.find((x) => x.id === 'b7-pho-chk-claim'), svg = q.figure.svg;
+  const bars = [...svg.matchAll(/class="claim-bar" data-n="(\d+)"[^>]* height="([\d.]+)" fill="([^"]+)"/g)];
+  same(bars.map((b) => Number(b[1])), [10, 22, 22]);
+  bars.forEach((b) => assert.equal(Number(b[2]), Number(b[1]) * 4));
+  assert.equal(new Set(bars.map((b) => b[3])).size, 1);
+  const right = q.options.find((o) => o.correct).text;
+  assert.match(right.vi, /^Không.*40 cm.*20 cm/); assert.match(right.en, /^No.*40 cm.*20 cm/);
+  assert.ok(!/không tăng|does not rise/.test(q.figure.alt.vi + q.figure.alt.en));
 });
 
-test('p-stomata-count: 30 000 x 4 = 120 000, traps 7 500, 30 004 and 12 000 are wrong and have feedback', () => {
-  const q = practice.find((x) => x.id === 'p-stomata-count');
-  assert.equal(q.type, 'numeric');
-  assert.equal(q.answer, 30000 * 4);
-  assert.equal(q.answer, 120000);
-  assert.equal(q.tolerance, 0);
-  bi(q.unit, 'unit');
-  same(q.commonErrors.map((e) => e.value).sort((a, b) => a - b), [7500, 12000, 30004]);
-  same(q.commonErrors.map((e) => e.value).sort((a, b) => a - b), [30000 / 4, 30000 * 4 / 10, 30000 + 4].sort((a, b) => a - b));
-  q.commonErrors.forEach((e) => { bi(e.feedback, 'trap ' + e.value); assert.ok(Math.abs(e.value - q.answer) > q.tolerance); });
-  assert.equal(new Set(q.commonErrors.map((e) => e.value)).size, 3);
-  [0, 12000, 7500, 30004, 119999, 120001, 1200000].forEach((v) => assert.ok(Math.abs(v - q.answer) > q.tolerance, String(v)));
-  bi(q.wrongFeedback, 'wrongFeedback'); bi(q.explain, 'explain'); bi(q.prompt, 'prompt');
-  assert.match(q.prompt.en, /30 000/); assert.match(q.prompt.en, /4 cm/);
-  assert.match(q.explain.en, /120 000/);
+test('lampRun / claimHolds: the claim holds only with extra CO2 and enough water, the lamp off gives 0', () => {
+  const holds = [];
+  [0, 1, 2].forEach((co2) => [0, 1, 2].forEach((water) => {
+    const run = M.lampRun({ co2, water });
+    assert.equal(run.length, 4); assert.equal(run[0], 0);
+    run.forEach((v, i) => { assert.equal(v, M.rate({ light: i, co2, water, temp: 30 })); if (i) assert.ok(v >= run[i - 1]); });
+    if (M.claimHolds(run)) holds.push([co2, water]);
+  }));
+  same(holds, [[2, 2]]);
+  /* the hint "enough water but low CO2" really is a counterexample */
+  assert.equal(M.claimHolds(M.lampRun({ co2: 0, water: 2 })), false);
+  /* the drawing is the run: bar heights 1.1 px per unit; no number before measuring */
+  [null, M.lampRun({ co2: 1, water: 2 }), M.lampRun({ co2: 2, water: 2 })].forEach((run) => {
+    const svg = M.lampSvg(run);
+    checkSvgTextBounds(svg, 'lampSvg');
+    const h = [...svg.matchAll(/class="run-bar"[^>]* height="([\d.]+)"/g)].map((x) => Number(x[1]));
+    same(h, run ? run.filter((v) => v > 0).map((v) => +(Math.round(v * 100) * 1.1).toFixed(1)) : []);
+    assert.equal(count(svg, />\?</g), run ? 0 : 4);
+  });
 });
 
 test('questions agree with the model: greenhouse, saturation, temperature, lamp', () => {
@@ -630,7 +637,7 @@ test('why step: chain items and key points have a picture and a bilingual line; 
   steps.summary.keyPoints.forEach((k, i) => { bi(k.alt, 'keypoint ' + i + ' alt'); bi(k.text, 'keypoint ' + i); });
   assert.equal(steps.summary.keyPoints.length, 5);
   blocks.filter((b) => b.type === 'callout' || b.type === 'text').forEach((b) => bi(b.text, b.type));
-  same(blocks.filter((b) => b.type === 'callout').map((b) => b.kind), ['myth', 'model', 'myth', 'warning', 'model']);
+  same(blocks.filter((b) => b.type === 'callout').map((b) => b.kind), ['myth', 'model', 'warning', 'model']);
   bi(steps.summary.figure.alt, 'map alt'); bi(steps.summary.figure.caption, 'map caption');
 });
 
@@ -680,15 +687,15 @@ test('explore: the widget is registered and its five tasks match the ctx.done ca
   assert.equal(typeof KL.widgets['b7-photosynthesis/leaf-factory'], 'function');
   const done = new Set([...widgetSrc.matchAll(/ctx\.done\('([\w-]+)'\)/g)].map((r) => r[1]));
   const ids = steps.explore.tasks.map((t) => t.id);
-  same(ids, ['dark', 'saturate', 'dry', 'temp', 'iodine']);
+  same(ids, ['dry', 'temp', 'iodine', 'claim', 'rule']);
   same([...done].sort(), [...ids].sort());
   ids.forEach((id) => assert.ok(done.has(id), id + ' is reported by the widget'));
   steps.explore.tasks.forEach((t) => { assert.equal(t.auto, true); bi(t.text, t.id); });
 });
 
 test('the done conditions in the widget are the ones the tasks need', () => {
-  assert.match(widgetSrc, /if \(s\.light === 0\) ctx\.done\('dark'\)/);
-  assert.match(widgetSrc, /if \(s\.light === 3 && r > 0 && model\.rate\(Object\.assign\(\{\}, s, \{ light: 2 \}\)\) === r\) ctx\.done\('saturate'\)/);
+  assert.match(widgetSrc, /if \(!\(c\.yes && c\.no\)\) return;\s+ctx\.done\('claim'\)/);
+  assert.match(widgetSrc, /if \(x\.ok\) ctx\.done\('rule'\)/);
   assert.match(widgetSrc, /if \(s\.water === 0 && s\.light > 0\) ctx\.done\('dry'\)/);
   assert.match(widgetSrc, /if \(\(s\.temp >= 40 \|\| s\.temp <= 10\) && s\.light > 0\) ctx\.done\('temp'\)/);
   assert.match(widgetSrc, /if \(io\.tested && model\.iodine\(io\)\.proves\) ctx\.done\('iodine'\)/);
@@ -873,8 +880,7 @@ test('b7-photosynthesis: rule 91, every svg string (also those under a photo) ke
 
 test('pictures hidden under photos are scanned too, and question pictures do not print their answers', () => {
   const by = Object.fromEntries(allSvgStrings().filter(([w]) => w.startsWith('hinh-tro-choi.figures.')).map(([w, v]) => [w.split('.')[2], v]));
-  same(Object.keys(by).sort(), ['p-lamp', 'p-soil-error', 'p-stomata-count']);
-  assert.ok(!/120 ?000/.test(by['p-stomata-count']));
+  same(Object.keys(by).sort(), ['p-lamp', 'p-soil-error']);
   assert.ok(!/CO₂|starch|tinh bột/.test(by['p-soil-error']));
   /* c-wood: two sealed boxes, one plant, a "?" in each, no gas named */
   assert.equal(cls(woodPic, 'glass-box'), 2);
@@ -909,5 +915,7 @@ test('data questions: the numbers in the prompts lead to the marked answers', ()
   assert.match(right('c-greenhouse').en, /28 °C/);
   /* the variegated prompt leaves the missing chlorophyll for the child to work out */
   assert.doesNotMatch(Q('b7-pho-chk-predict-variegated').prompt.vi + Q('b7-pho-chk-predict-variegated').figure.svg, /diệp lục/);
-  assert.equal(4 * 30000 > 100000, true);
+  /* led: the prompt says what was not measured, so "lacks CO2" goes beyond the data */
+  assert.match(Q('b7-pho-led-conclude').prompt.vi, /chưa đo nước và nhiệt độ/);
+  assert.match(right('b7-pho-led-conclude').vi, /^Chưa chắc/);
 });

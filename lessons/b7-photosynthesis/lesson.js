@@ -312,6 +312,17 @@
   })();
 
   /* ---------- practice / apply ---------- */
+  /* An's claim: bubbles per minute at three lamp distances (assumed data). 4 px per bubble, all bars alike. */
+  var picClaim = card(
+    lab(200, 34, 'Bọt khí mỗi phút (giả sử)', 'Bubbles per minute (assumed)', INK, 21) +
+    '<line x1="30" y1="190" x2="370" y2="190" stroke="' + INK + '" stroke-width="3"/>' +
+    [[60, 10], [40, 22], [20, 22]].map(function (d, i) {
+      var x = 85 + i * 115, h = d[1] * 4;
+      return '<rect class="claim-bar" data-n="' + d[1] + '" x="' + (x - 26) + '" y="' + (190 - h) + '" width="52" height="' + h + '" fill="#4ade80" stroke="' + GREEN + '" stroke-width="2.5"/>' +
+        lab(x, 190 - h - 10, String(d[1]), '', INK, 24) + lab(x, 216, d[0] + ' cm', '', INK, 22);
+    }).join('') +
+    lab(200, 246, 'Khoảng cách từ đèn tới cây rong', 'Distance from lamp to pondweed', MUTED, 21), 282);
+
   var picCactus = card(
     soil(196, 34) +
     '<path d="M180,198 L180,70 Q180,46 200,46 Q220,46 220,70 L220,198 Z" fill="#4ade80" stroke="' + GREEN + '" stroke-width="3"/>' +
@@ -394,7 +405,7 @@
 
   KL.registerLesson({
     id: 'b7-photosynthesis',
-    version: 9,
+    version: 10,
     minutes: 35,
     summary: q('Cây xoài lớn thành cây to mà đất quanh gốc không vơi đi. Vậy chất làm nên cây từ đâu ra?',
       'A mango tree grows huge, yet the soil around it does not go down. So where does the stuff of a tree come from?'),
@@ -450,15 +461,15 @@
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: q('**Trò 1:** chiếc lá là một nhà máy. Con bấm nút đổi ánh sáng, nước, khí carbon dioxide, nhiệt độ rồi xem bọt oxygen và dòng glucose. Số trên màn hình là đơn vị tương đối, không phải số đo thật. **Trò 2:** con làm lại thí nghiệm thử tinh bột bằng iodine.',
-          '**Game 1:** the leaf is a factory. Press the buttons to change light, water, carbon dioxide and temperature, and watch the oxygen bubbles and the glucose flow. The numbers are relative units, not real measurements. **Game 2:** redo the iodine starch test.'),
+        intro: q('**Trò 1:** chiếc lá là một nhà máy. Con bấm nút đổi ánh sáng, nước, khí carbon dioxide, nhiệt độ rồi xem bọt oxygen và dòng glucose. Số trên màn hình là đơn vị tương đối, không phải số đo thật. **Trò 2:** con làm lại thí nghiệm thử tinh bột bằng iodine. **Trò 3:** con tự đo để kiểm lời bạn An.',
+          '**Game 1:** the leaf is a factory. Press the buttons to change light, water, carbon dioxide and temperature, and watch the oxygen bubbles and the glucose flow. The numbers are relative units, not real measurements. **Game 2:** redo the iodine starch test. **Game 3:** run your own tests to check what An says.'),
         widget: 'b7-photosynthesis/leaf-factory',
         tasks: [
-          { id: 'dark', auto: true, text: q('Ở trò 1, con chọn ánh sáng **Tối**. Nhà máy lá còn chạy không?', 'In game 1, choose **Dark** light. Does the leaf factory still work?') },
-          { id: 'saturate', auto: true, text: q('Từ ánh sáng **Vừa**, con tăng lên **Mạnh**. Tốc độ có tăng mãi không? Yếu tố nào đang thiếu nhất?', 'From **Medium** light, go up to **Strong**. Does the rate keep rising? Which factor is shortest?') },
           { id: 'dry', auto: true, text: q('Con chọn nước **Thiếu**. Khí khổng lúc này ra sao, khí carbon dioxide còn vào lá được không?', 'Choose **Short** of water. What happens to the stomata? Can carbon dioxide still get in?') },
           { id: 'temp', auto: true, text: q('Con hạ nhiệt độ xuống 10 °C, rồi tăng lên 40 °C. Quang hợp thay đổi thế nào?', 'Lower the temperature to 10 °C, then raise it to 40 °C. How does photosynthesis change?') },
-          { id: 'iodine', auto: true, text: q('Ở trò 2, con chuẩn bị đủ ba bước rồi thử iodine. Phần lá nào có tinh bột?', 'In game 2, do all three steps, then the iodine test. Which part of the leaf has starch?') }
+          { id: 'iodine', auto: true, text: q('Ở trò 2, con chuẩn bị đủ ba bước rồi thử iodine. Phần lá nào có tinh bột?', 'In game 2, do all three steps, then the iodine test. Which part of the leaf has starch?') },
+          { id: 'claim', auto: true, text: q('Ở trò 3, An nói: “Cứ dời đèn lại gần thì cây luôn quang hợp nhanh hơn.” Con tìm một lần đo An nói đúng và một lần An nói sai.', 'In game 3, An says: “Moving the lamp closer always makes a plant photosynthesise faster.” Find one test where An is right and one where An is wrong.') },
+          { id: 'rule', auto: true, text: q('Nhìn các lần con đã đo, con chọn câu nói đúng hơn lời An.', 'Look at your own tests, then choose a statement that is better than An’s.') }
         ]
       },
 
@@ -523,8 +534,15 @@
               { text: q('Tưới thêm nước cho các luống rau', 'Give the vegetable beds more water'), feedback: q('Đất đã đủ ẩm, thêm nước không làm lá ấm lên.', 'The soil is already moist; more water does not warm the leaves.') }
             ],
             explain: q('Con so từng yếu tố với mức cần, rồi sửa đúng yếu tố kém nhất.', 'Compare each factor with what is needed, then fix the weakest one.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Ánh sáng càng mạnh, quang hợp càng tăng mãi.”** Không đúng. Tới một mức, quang hợp không tăng nữa vì yếu tố khác thiếu. Nắng quá gắt còn làm lá nóng, quang hợp giảm.',
-            '**“The stronger the light, the more photosynthesis, for ever.”** Not true. At some point it stops rising because something else is short. Very harsh sun even overheats the leaf and lowers it.') },
+          { type: 'check', question: { id: 'b7-pho-chk-claim', type: 'mcq', kind: 'find-error',
+            figure: { svg: picClaim, alt: q('Ba cột số bọt khí mỗi phút: đèn cách 60 cm được 10, cách 40 cm được 22, cách 20 cm được 22.', 'Three bars of bubbles per minute: lamp at 60 cm gives 10, at 40 cm gives 22, at 20 cm gives 22.') },
+            prompt: q('An nói: “Dời đèn lại gần thì rong luôn quang hợp nhanh hơn.” Nước luôn giữ 28 °C. Số đo này có ủng hộ lời An không?', 'An says: “Moving the lamp closer always makes pondweed photosynthesise faster.” The water stays at 28 °C. Do these results support An?'),
+            options: [
+              { text: q('Không, vì từ 40 cm về 20 cm số bọt không tăng', 'No, as from 40 cm to 20 cm the bubbles do not rise'), correct: true, feedback: q('Đúng. Đã nói “luôn” thì chỉ một lần không tăng là đủ thấy câu ấy sai.', 'Right. With the word “always”, a single case without a rise is enough to show it is wrong.') },
+              { text: q('Có, vì từ 60 cm về 40 cm số bọt tăng hơn hai lần', 'Yes, as from 60 cm to 40 cm the bubbles more than double'), feedback: q('Lần dời ấy số bọt có tăng. Nhưng An nói “luôn”, con xem tiếp hai cột cuối.', 'That move did raise the bubbles. But An said “always”, so check the last two bars.') },
+              { text: q('Có, vì đèn càng gần thì ánh sáng tới lá càng mạnh', 'Yes, as a closer lamp gives the leaves stronger light'), feedback: q('Ánh sáng mạnh hơn là đúng. Nhưng số bọt có tăng theo ở lần dời cuối không?', 'The light does get stronger. But did the bubbles rise on the last move?') }
+            ],
+            explain: q('Lúc đầu ánh sáng là thứ thiếu nhất nên thêm sáng có ích. Từ 40 cm trở vào, thứ khác mới là thứ kìm tốc độ lại.', 'At first light is in shortest supply, so more light helps. From 40 cm inwards, something else holds the rate back.') } },
           { type: 'chain', title: q('Bằng chứng từ phòng thí nghiệm', 'Evidence from the lab'), items: [
             { svg: picIodine, alt: q('Chiếc lá sau khi nhỏ iodine có phần được chiếu sáng chuyển màu xanh tím, còn dải bịt giấy đen có màu vàng nhạt.', 'The leaf after iodine: the part that got light is blue-black, the strip under black paper is pale yellow.'),
               text: q('Bịt giấy đen một phần lá rồi phơi nắng. Khi nhỏ iodine, phần có ánh sáng chứa tinh bột nên chuyển xanh tím.', 'Cover part of a leaf with black paper and put it in the sun. With iodine, the lit part has starch and turns blue-black.') },
@@ -639,17 +657,14 @@
             ],
             explain: q('Yếu tố thiếu nhất có thể đổi theo thời tiết: trời âm u thiếu sáng, nắng mạnh lại thiếu CO₂.', 'The shortest factor can change with the weather: light under clouds, CO₂ in strong sun.') },
 
-          { id: 'p-water-path', type: 'order', kind: 'explain',
-            prompt: q('Sau khi tưới gốc một chậu cà chua, xếp đúng đường đi của nước từ đất tới nơi diễn ra quang hợp.', 'After watering a potted tomato plant, put in order the path of water from the soil to where photosynthesis happens.'),
-            items: [
-              { text: q('Đất', 'Soil') },
-              { text: q('Rễ', 'Roots') },
-              { text: q('Thân', 'Stem') },
-              { text: q('Gân lá', 'Leaf veins') },
-              { text: q('Lục lạp trong tế bào lá', 'Chloroplasts in leaf cells') }
+          { id: 'b7-pho-same-idea', type: 'mcq', kind: 'connect',
+            prompt: q('Đèn đã sáng mạnh, thêm một đèn nữa mà rong vẫn nhả bọt như cũ. Chuyện nào dưới đây xảy ra vì cùng một lí do?', 'The lamp is already strong; with one more lamp the pondweed bubbles just as before. Which story below happens for the same reason?'),
+            options: [
+              { text: q('Nan tre đã hết, mua thêm giấy lớp vẫn không làm thêm được đèn lồng', 'With no bamboo strips left, buying more paper gives the class no more lanterns'), correct: true, feedback: q('Đúng. Nan tre mới là thứ thiếu nhất, nên thêm giấy không có ích.', 'Right. Bamboo is in shortest supply, so more paper does not help.') },
+              { text: q('Đường đang bằng phẳng, đạp mạnh hơn thì chiếc xe đạp chạy nhanh hơn', 'On a flat road, pedalling harder makes the bicycle go faster'), feedback: q('Ở đây thêm lực thì xe nhanh hơn thật. Còn ở cành rong, thêm sáng mà không đổi gì.', 'Here more push really does help. With the pondweed, more light changed nothing.') },
+              { text: q('Bếp vẫn cháy như cũ, nồi nhiều nước hơn thì phải đun lâu hơn mới sôi', 'On the same stove, a pot with more water takes longer to boil'), feedback: q('Thêm nước thì thời gian sôi thay đổi. Con tìm chuyện thêm một thứ mà kết quả không đổi.', 'Adding water changes the boiling time. Look for a story where adding something changes nothing.') }
             ],
-            wrongFeedback: q('Trong thân, nước đi từ rễ lên lá. Con tìm nơi nước bắt đầu, rồi nối từng chặng tới tế bào lá.', 'In the stem, water goes from the roots up to the leaves. Find where the water starts, then link each stage to the leaf cells.'),
-            explain: q('Rễ hút nước, thân dẫn lên, gân lá chia nước tới từng tế bào có lục lạp.', 'Roots take water in, the stem carries it up, the veins share it out to cells with chloroplasts.') },
+            explain: q('Muốn làm được nhiều hơn thì phải thêm đúng thứ đang thiếu nhất, dù là làm đèn lồng hay quang hợp.', 'To make more, add the thing in shortest supply, whether for lanterns or for photosynthesis.') },
 
           { id: 'p-cactus', type: 'mcq', kind: 'predict',
             prompt: q('Lá xương rồng đã biến thành gai. Bộ phận nào của cây xương rồng quang hợp?', 'A cactus\'s leaves have turned into spines. Which part of the cactus does the photosynthesis?'),
@@ -662,16 +677,14 @@
             ],
             explain: q('Bộ phận nào màu xanh, có diệp lục và nhận ánh sáng thì đều quang hợp được.', 'Any part that is green, has chlorophyll and gets light can photosynthesise.') },
 
-          { id: 'p-stomata-count', type: 'numeric', kind: 'compute',
-            prompt: q('An đoán mảnh lá 4 cm² có chưa tới 100 000 khí khổng. Cứ 1 cm² có khoảng 30 000 khí khổng. Con tính số khí khổng của mảnh lá để kiểm tra lời đoán.', 'An guesses a 4 cm² piece of leaf has fewer than 100 000 stomata. Each 1 cm² has about 30 000 stomata. Work out the number of stomata on the piece to check the guess.'),
-            answer: 120000, tolerance: 0, unit: q('khí khổng', 'stomata'),
-            commonErrors: [
-              { value: 7500, feedback: q('Con đã chia 30 000 cho 4. Mảnh lá rộng hơn 1 cm² thì phải có nhiều khí khổng hơn, nên phải nhân.', 'You divided 30 000 by 4. A bigger piece has more stomata, so multiply.') },
-              { value: 30004, feedback: q('Con đã cộng thêm 4. Mỗi cm² có 30 000, có 4 cm² thì lấy 30 000 nhân 4.', 'You added 4. Each cm² has 30 000; there are 4 cm², so multiply by 4.') },
-              { value: 12000, feedback: q('Con nhân đúng nhưng thiếu một chữ số 0. Con kiểm tra lại 30 000 × 4 nhé.', 'Right idea, but a zero is missing. Check 30 000 × 4 again.') }
+          { id: 'b7-pho-led-conclude', type: 'mcq', kind: 'explain',
+            prompt: q('Bảo trồng rau dưới đèn LED. Bảo tăng ánh sáng gấp đôi mà rau vẫn lớn chậm như cũ, rồi nói: “Vậy là rau thiếu CO₂.” Bảo chưa đo nước và nhiệt độ. Kết luận ấy đã chắc chưa?', 'Bao grows vegetables under LED lamps. Doubling the light leaves them growing as slowly as before, so Bao says: “They must lack CO₂.” Bao has not measured the water or temperature. Is that conclusion certain?'),
+            options: [
+              { text: q('Chưa chắc, vì có thể nước hoặc nhiệt độ mới là thứ kìm lại', 'Not yet, as water or temperature may be holding them back'), correct: true, feedback: q('Đúng. Kết quả chỉ cho biết ánh sáng không phải thứ thiếu nhất, chưa chỉ ra thứ nào thiếu.', 'Right. The result only says light is not the shortest factor; it does not say which one is.') },
+              { text: q('Chắc rồi, vì thêm sáng không có ích thì chỉ còn thiếu CO₂', 'Yes, as when more light does not help, only CO₂ is left'), feedback: q('Ngoài ánh sáng và CO₂ còn những yếu tố nào nữa? Bảo đã kiểm tra hết chưa?', 'Besides light and CO₂, what other factors are there? Has Bao checked them all?') },
+              { text: q('Chưa chắc, vì có thể ánh sáng vẫn là thứ rau thiếu nhất', 'Not yet, as light may still be what they lack most'), feedback: q('Nếu ánh sáng thiếu nhất thì tăng gấp đôi, rau phải lớn nhanh hơn.', 'If light were the shortest, doubling it should have made them grow faster.') }
             ],
-            wrongFeedback: q('Số khí khổng của 1 cm² nhân với số cm².', 'Stomata in 1 cm², times the number of cm².'),
-            explain: q('30 000 × 4 = 120 000 khí khổng, nhiều hơn 100 000 nên An đoán chưa đúng.', '30 000 × 4 = 120 000 stomata, more than 100 000, so the guess was wrong.') }
+            explain: q('Muốn tìm đúng, Bảo đổi từng yếu tố một và giữ nguyên các yếu tố khác, rồi so tốc độ lớn của rau.', 'To find out, change one factor at a time, keep the others the same, and compare the growth.') }
         ]
       },
 
@@ -796,13 +809,6 @@
    "alt": {
     "vi": "Cốc nước có cành rong nổi bọt khí, bên trái là đèn bàn có mũi tên kéo ra xa dần.",
     "en": "Beaker with bubbling aquatic plant and a desk lamp on the left with an arrow pulling it farther away."
-   }
-  },
-  "p-stomata-count": {
-   "svg": "<svg viewBox=\"0 0 400 226\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"226\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"34\" width=\"152\" height=\"152\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2.5\"/><line x1=\"92\" y1=\"34\" x2=\"92\" y2=\"186\" stroke=\"#15803d\" stroke-width=\"2\"/><line x1=\"16\" y1=\"110\" x2=\"168\" y2=\"110\" stroke=\"#15803d\" stroke-width=\"2\"/><text x=\"54\" y=\"78\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#166534\">1 cm²</text><text x=\"130\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">?</text><text x=\"54\" y=\"154\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">?</text><text x=\"130\" y=\"154\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#64748b\">?</text><rect x=\"182\" y=\"36\" width=\"204\" height=\"70\" rx=\"10\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"284\" y=\"64\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#166534\">1 ô: 30 000</text><text class=\"en\" x=\"284\" y=\"90\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">1 sq: 30 000</text></g><rect x=\"182\" y=\"118\" width=\"204\" height=\"70\" rx=\"10\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"284\" y=\"146\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#9a3412\">4 ô: ? khí khổng</text><text class=\"en\" x=\"284\" y=\"172\" text-anchor=\"middle\" font-size=\"18\" fill=\"#9a3412\">4 sq: ? stomata</text></g></svg>",
-   "alt": {
-    "vi": "Mảnh lá 2 × 2 ô 1 cm², một ô 30 000 khí khổng, bốn ô dấu hỏi.",
-    "en": "Leaf piece in a 2 by 2 grid of 1 cm² squares: one square has 30 000 stomata, four squares have ?."
    }
   }
  },
