@@ -327,10 +327,18 @@ D['m8-linear-function'] = async function (page) {
 /* Slope lab (A(−3;−1) fixed): drag B to (1;−2) falls, to (1;−1) flat, to (−2;3) a = 4 steeper than slide B. */
 D['m8-slope'] = async function (page) {
   const svg = await svgOf(page, '0 0 400 230');
-  const pos = (x, y) => ({ x: 40 + (x + 4) * 30, y: 16 + (4 - y) * 30 });   // the widget's own grid: u = 30, X0 = 40, Y0 = 16
+  const pos = (x, y) => ({ x: 80 + (x + 4) * 30, y: 16 + (4 - y) * 30 });   // the widget's own grid: u = 30, X0 = (400 - 240) / 2 = 80, Y0 = 16
   const B = () => page.locator(EX + '[data-role="handle-b"]').evaluate((c) => ({ x: +c.getAttribute('cx'), y: +c.getAttribute('cy') }));
   for (const t of [[1, -2], [1, -1], [-2, 3]]) await svgDrag(page, svg, await B(), pos(t[0], t[1]), 'point B');
   await waitAll(page, 'm8-slope', ['drag', 'down', 'flat', 'steep']);
+};
+
+D['m8-data-charts'] = async function (page) {
+  for (const [data, chart, task] of [['share', 'pie', 'pick-pie'], ['trend', 'line', 'pick-line'], ['compare', 'double-bar', 'pick-double']]) {
+    for (const v of [data, chart, 'lock']) await tap(page, 'button[data-value="' + v + '"]');
+    await waitTask(page, task);
+  }
+  await waitAll(page, 'm8-data-charts', ['pick-pie', 'pick-line', 'pick-double']);
 };
 
 D['b8-excretion'] = async function (page) {

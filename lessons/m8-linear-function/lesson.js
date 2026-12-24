@@ -12,18 +12,28 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
+  var KL = root.KL, card = KL.svg.card, esc = KL.svg.esc;
   var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#2563eb',
     ORANGE = '#ea580c', PURPLE = '#7c3aed', TEAL = '#0d9488';
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function searchUrl(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  /** one-line text, identical in both languages (formulas, numbers, coordinates) */
+  /** one-line neutral text, identical in both languages (formulas, numbers, coordinates) */
   function F(x, y, s, size, fill, anchor) {
-    return T(x, y, s, s, { size: size || 22, weight: 800, fill: fill || INK, anchor: anchor || 'middle' });
+    var fs = Math.max(18, size || 22);
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + fs +
+      '" font-weight="800" fill="' + (fill || INK) + '">' + esc(String(s)) + '</text>';
   }
+  /** bilingual label (Rule 91: vi >= 21, en >= 18, dy >= 1.15 * vi.fs) */
   function L(x, y, vi, en, size, fill, anchor) {
-    return T(x, y, vi, en, { size: size || 18, weight: 800, fill: fill || INK, anchor: anchor || 'middle' });
+    var fs = Math.max(21, size || 21);
+    var enFs = Math.max(18, Math.round(fs * 0.85));
+    var dy = Math.ceil(fs * 1.15);
+    var anc = anchor || 'middle', col = fill || INK;
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anc + '" font-size="' + fs + '" font-weight="800" fill="' + col + '">' + esc(vi) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + dy) + '" text-anchor="' + anc + '" font-size="' + enFs + '" font-weight="700" fill="' + col + '">' + esc(en) + '</text>' +
+      '</g>';
   }
   function box(x, y, w, h, fill, stroke) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + fill + '"' +
@@ -47,15 +57,31 @@
     s += '<line x1="20" y1="' + OY + '" x2="380" y2="' + OY + '" stroke="' + INK + '" stroke-width="2"/>';
     s += '<line x1="' + OX + '" y1="210" x2="' + OX + '" y2="10" stroke="' + INK + '" stroke-width="2"/>';
     s += '<path d="M380,' + OY + ' l-11,-6 v12 z" fill="' + INK + '"/><path d="M' + OX + ',10 l-6,11 h12 z" fill="' + INK + '"/>';
-    s += F(384, OY + 16, 'x', 18, MUTED) + F(OX - 14, 18, 'y', 18, MUTED);
+    s += F(384, OY + 16, 'x', 18, MUTED) + F(OX - 14, 22, 'y', 18, MUTED);
     return s;
   }
-  /** số trên trục, vẽ SAU các đường nên có viền nền để không bị đường cắt ngang */
-  function ticks() {
+  /** số trên trục và chữ O: mỗi số chọn bên không bị đường nào chạy qua; cả hai bên đều vướng thì bỏ số đó.
+   *  lines: các đường [a, b]; dots: các chấm [x, y] */
+  function ticks(lines, dots, xs) {
     var s = '<g stroke="#f8fafc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">';
-    [-6, -3, 3, 6].forEach(function (v) { s += F(gx(v), OY + 20, String(v).replace('-', '−'), 18, MUTED); });
-    [-4, -2, 2, 4].forEach(function (v) { s += T(OX - 9, gy(v) + 6, String(v).replace('-', '−'), String(v).replace('-', '−'), { size: 18, weight: 700, fill: MUTED, anchor: 'end' }); });
-    s += F(OX - 10, OY + 20, 'O', 18, MUTED);
+    function free(cx, base, w) {
+      var l = cx - w / 2 - 3, r = cx + w / 2 + 3, t = base - 16, b = base + 6;
+      return !lines.some(function (ab) {
+        for (var i = 0; i <= 40; i++) { var y = gy(ab[0] * ((l + (r - l) * i / 40) - OX) / UU + ab[1]); if (y > t && y < b) return true; }
+        for (i = 0; i <= 20; i++) { var X = ab[0] ? gx(((OY - (t + (b - t) * i / 20)) / UU - ab[1]) / ab[0]) : -1; if (X > l && X < r) return true; }
+        return false;
+      }) && !dots.some(function (d) { return gx(d[0]) + 10 > l && gx(d[0]) - 10 < r && gy(d[1]) + 10 > t && gy(d[1]) - 10 < b; });
+    }
+    function place(txt, spots) {
+      var w = txt.length * 9.9;
+      for (var i = 0; i < spots.length; i++) {
+        var cx = spots[i][0] + (spots[i][2] || 0) * w / 2;
+        if (free(cx, spots[i][1], w)) { s += F(+cx.toFixed(1), spots[i][1], txt, 18, MUTED); return; }
+      }
+    }
+    (xs || [-6, -3, 3, 6]).forEach(function (v) { place(String(v).replace('-', '−'), [[gx(v), OY + 20], [gx(v), OY - 8]]); });
+    [-3, 3].forEach(function (v) { place(String(v).replace('-', '−'), [[OX - 9, gy(v) + 6, -1], [OX + 9, gy(v) + 6, 1]]); });
+    place('O', [[OX - 10, OY + 20], [OX + 12, OY + 20], [OX - 10, OY - 8], [OX + 12, OY - 8]]);
     return s + '</g>';
   }
   /** đoạn thẳng vẽ đồ thị y = ax + b, cắt theo khung nhìn */
@@ -67,17 +93,18 @@
       .filter(function (p) { return p.y >= -VY - 1e-9 && p.y <= VY + 1e-9; });
     if (good.length < 2) good = [{ x: -VX, y: a * -VX + b }, { x: VX, y: a * VX + b }];
     good.sort(function (u, v) { return u.x - v.x; });
-    return '<line x1="' + gx(good[0].x) + '" y1="' + gy(good[0].y) + '" x2="' + gx(good[good.length - 1].x) +
+    return '<line class="lf-static-line" x1="' + gx(good[0].x) + '" y1="' + gy(good[0].y) + '" x2="' + gx(good[good.length - 1].x) +
       '" y2="' + gy(good[good.length - 1].y) + '" stroke="' + (color || PURPLE) + '" stroke-width="' + (width || 3.5) +
       '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
   }
-  function plane(inner, height) {
-    return card(axes() + inner + ticks(), height || 220);
+  /** mặt phẳng toạ độ: lines và dots chỉ để số trên trục tránh nét vẽ */
+  function plane(inner, lines, dots, xs) {
+    return card(axes() + inner + ticks(lines, dots || [], xs), 220);
   }
 
   /* ---------- bảng giá trị 2 hàng (trung tính về ngôn ngữ: chỉ số và công thức) ---------- */
-  function valTable(topLabel, bottomLabel, xs, ys, bad, note) {
-    var n = xs.length, x0 = 10, labW = 96, cellW = (380 - labW) / n, y0 = 44, rowH = 46, s = '';
+  function valTable(topLabel, bottomLabel, xs, ys) {
+    var n = xs.length, x0 = 10, labW = 124, cellW = (380 - labW) / n, y0 = 44, rowH = 46, s = '';
     s += box(x0, y0, 380, rowH * 2, '#fff', '#94a3b8');
     s += '<line x1="' + x0 + '" y1="' + (y0 + rowH) + '" x2="' + (x0 + 380) + '" y2="' + (y0 + rowH) + '" stroke="#94a3b8" stroke-width="2"/>';
     s += '<line x1="' + (x0 + labW) + '" y1="' + y0 + '" x2="' + (x0 + labW) + '" y2="' + (y0 + rowH * 2) + '" stroke="#94a3b8" stroke-width="2"/>';
@@ -89,127 +116,157 @@
     s += F(x0 + labW / 2, y0 + rowH + 30, bottomLabel, 18);
     for (i = 0; i < n; i++) {
       var mx = x0 + labW + cellW * (i + 0.5);
-      if (i === bad) s += box(x0 + labW + bad * cellW + 3, y0 + rowH + 3, cellW - 6, rowH - 6, '#fee2e2', RED);
       s += F(mx, y0 + 30, String(xs[i]).replace('-', '−'), 19);
-      s += F(mx, y0 + rowH + 30, String(ys[i]).replace('-', '−'), 19, i === bad ? RED : INK);
+      s += F(mx, y0 + rowH + 30, String(ys[i]).replace('-', '−'), 19);
     }
-    if (note) s += note;
-    return card(s, 220);
+    return card(s, 180);
   }
 
-  /* ---------- hình 1: chuyến xe (SGK tr. 47) ---------- */
+  /* ---------- hình 1: chuyến xe mở đầu (9 km, 50 km/h) ---------- */
   var picRoad = card(
     '<line x1="26" y1="138" x2="374" y2="138" stroke="' + INK + '" stroke-width="4" stroke-linecap="round"/>' +
     '<line x1="26" y1="150" x2="374" y2="150" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10 8"/>' +
-    dot(66, 138, 7, INK) + dot(140, 138, 7, INK) + dot(344, 138, 7, INK) +
-    box(196, 92, 62, 28, '#fbbf24', ORANGE) +
-    '<circle cx="208" cy="126" r="6" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' +
-    '<circle cx="246" cy="126" r="6" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' +
-    '<path d="M66,120 h74" stroke="' + TEAL + '" stroke-width="2.5"/>' +
-    '<path d="M66,120 v8 M140,120 v8" stroke="' + TEAL + '" stroke-width="2.5"/>' +
-    KL.svg.arrow(266, 111, 322, 111, PURPLE, 4) +
-    F(103, 112, '7 km', 18, TEAL) + F(294, 100, '60 km/h', 18, PURPLE) +
-    L(30, 172, 'Trung tâm', 'City centre', 18, INK, 'start') + L(152, 172, 'Bến xe', 'Bus station', 18, INK, 'start') +
-    L(370, 172, 'Bến sau', 'Next stop', 18, INK, 'end') +
-    F(227, 78, 'd = 7 + 60t', 21, INK),
-    220);
+    dot(62, 138, 7, INK) + dot(176, 138, 7, INK) + dot(336, 138, 7, INK) +
+    box(212, 92, 62, 28, '#fbbf24', ORANGE) +
+    '<rect x="220" y="97" width="16" height="10" rx="2" fill="#fff"/>' +
+    '<rect x="242" y="97" width="22" height="10" rx="2" fill="#fff"/>' +
+    '<circle cx="224" cy="126" r="6" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' +
+    '<circle cx="262" cy="126" r="6" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' +
+    '<path d="M62,120 h114" stroke="' + TEAL + '" stroke-width="2.5"/>' +
+    '<path d="M62,120 v8 M176,120 v8" stroke="' + TEAL + '" stroke-width="2.5"/>' +
+    KL.svg.arrow(284, 106, 344, 106, PURPLE, 4) +
+    F(119, 110, '9 km', 18, TEAL) + F(316, 92, '50 km/h', 18, PURPLE) +
+    L(62, 180, 'Trung tâm', 'Centre', 21, INK) +
+    L(176, 180, 'Bến xe', 'Station', 21, INK) +
+    L(336, 180, 'Bến sau', 'Next stop', 21, INK) +
+    L(200, 34, 'Hình không theo tỉ lệ', 'Not to scale', 21, MUTED),
+    230);
 
-  /* ---------- hình 2: bảng số của chuyến xe ---------- */
-  var picBusTable = valTable('t', 'd (km)', [1, 2, 3, 4, 5], [67, 127, 187, 247, 307], -1);
+  /* ---------- hình 2: bảng số của chuyến xe mở đầu ---------- */
+  var picBusTable = valTable('t (h)', 'd (km)', [1, 2, 3, 4, 5], [59, 109, 159, 209, 259]);
 
   /* ---------- hình 3: khớp dạng y = ax + b ---------- */
   var picForm = card(
-    box(14, 62, 172, 56, '#e0f2fe', BLUE) + F(100, 98, 'd = 60t + 7', 21) +
+    box(14, 62, 172, 56, '#e0f2fe', BLUE) + F(100, 98, 'd = 50t + 9', 21) +
     box(214, 62, 172, 56, '#ede9fe', PURPLE) + F(300, 98, 'y = ax + b', 21) +
     KL.svg.arrow(186, 90, 214, 90, MUTED, 4) +
     '<path d="M99,118 V148 H300 V118" fill="none" stroke="' + TEAL + '" stroke-width="2.5"/>' +
     '<path d="M144,118 V164 H340 V118" fill="none" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-    F(100, 172, 'a = 60', 19, TEAL) + F(340, 190, 'b = 7', 19, ORANGE),
+    F(100, 174, 'a = 50', 19, TEAL) + F(340, 192, 'b = 9', 19, ORANGE),
     220);
 
   /* ---------- hình 4: a = 0 thì đường nằm ngang ---------- */
   var picFlat = plane(
     line(0, 5, MUTED, 4, '9 6') + pt(0, 5, 7, MUTED) +
-    L(300, 74, 'y luôn bằng 5', 'y stays 5', 18, RED) +
+    L(296, 62, 'y luôn bằng 5', 'y stays 5', 21, RED) +
     F(96, 190, 'y = 0 · x + 5', 19, RED),
-    220);
+    [[0, 5]], [[0, 5]]);
 
   /* ---------- hình 5: hai điểm dựng đường thẳng ---------- */
   var picTwoPoints = plane(
     line(2, 3, PURPLE, 3.5) + pt(0, 3, 8, BLUE) + pt(1, 5, 8, ORANGE) +
-    F(140, 58, 'P(0; 3)', 18, BLUE) + F(290, 40, 'Q(1; 5)', 18, ORANGE),
-    220);
+    F(140, 58, 'P(0; 3)', 18, BLUE) + F(278, 40, 'Q(1; 5)', 18, ORANGE),
+    [[2, 3]], [[0, 3], [1, 5]]);
 
   /* ---------- hình 6: mọi điểm trên đường thẳng đều thoả ---------- */
   var picCheckPoint = plane(
     line(2, 3, PURPLE, 3.5) + pt(1, 5, 8, GREEN) +
     '<path d="M' + gx(1) + ',' + gy(5) + ' V' + OY + ' M' + gx(1) + ',' + gy(5) + ' H' + OX + '" stroke="' + GREEN + '" stroke-width="2" stroke-dasharray="6 5"/>' +
-    F(270, 30, 'M(1; 5)', 18, GREEN) + F(300, 186, '2 · 1 + 3 = 5', 18, GREEN),
-    220);
+    F(270, 34, 'M(1; 5)', 18, GREEN) + F(300, 186, '2 · 1 + 3 = 5', 18, GREEN),
+    [[2, 3]], [[1, 5]]);
 
   /* ---------- hình 7: a lớn lên thì đường dốc lên ---------- */
   var picTilt = plane(
     line(1, 2, '#94a3b8', 3, '8 6') + line(2, 2, BLUE, 3.5) + line(3, 2, PURPLE, 4) +
     pt(0, 2, 8, GREEN) +
-    F(96, 40, 'a = 3', 18, PURPLE) + F(150, 66, 'a = 2', 18, BLUE) + F(274, 30, 'a = 1', 18, MUTED, 'start') +
-    KL.svg.arrow(250, 96, 288, 62, ORANGE, 4),
-    220);
+    '<path d="M36,30 H66" stroke="' + PURPLE + '" stroke-width="4"/><path d="M36,54 H66" stroke="' + BLUE + '" stroke-width="3.5"/><path d="M36,78 H66" stroke="#94a3b8" stroke-width="3" stroke-dasharray="8 6"/>' +
+    F(76, 36, 'a = 3', 18, PURPLE, 'start') + F(76, 60, 'a = 2', 18, BLUE, 'start') + F(76, 84, 'a = 1', 18, MUTED, 'start'),
+    [[1, 2], [2, 2], [3, 2]], [[0, 2]]);
+  /* câu tilt-what-if: chỉ vẽ đường lúc đầu (a = 1, b = −2) */
+  var picShift = plane(
+    line(1, -2, BLUE, 3.5) + pt(0, -2, 8, GREEN) + pt(2, 0, 8, ORANGE) +
+    F(216, 160, '(0; −2)', 18, GREEN, 'start') + F(242, 134, '(2; 0)', 18, ORANGE, 'start') + F(296, 34, 'y = x − 2', 18, BLUE, 'end'),
+    [[1, -2]], [[0, -2], [2, 0]], [-6, -3]);
 
-  /* ---------- hình 8: bảng có một ô sai ---------- */
-  var picBadTable = valTable('x', 'y = 2x − 1', [-1, 0, 1, 2], [-3, -1, 2, 3], 2);
+  /* ---------- hình 8: bảng của y = 4x − 3 có một ô sai, không tô ô nào ---------- */
+  var picBadTable = valTable('x', 'y = 4x − 3', [0, 1, 2, 3], [-3, 1, 6, 9]);
 
-  /* ---------- hình 9: hoá đơn taxi ---------- */
+  /* ---------- hình 9: hoá đơn taxi (không ghi sẵn công thức đáp án) ---------- */
   var picTaxi = card(
-    box(120, 16, 160, 44, '#fbbf24', ORANGE) + F(200, 46, 'TAXI', 22, ORANGE) +
-    box(104, 76, 192, 96, '#f8fafc', '#94a3b8') +
-    L(126, 104, 'Mở cửa', 'Door fee', 18, INK, 'start') + F(254, 104, '11 000', 19, TEAL) +
-    L(126, 148, 'Mỗi km', 'Per km', 18, INK, 'start') + F(254, 148, '13 500', 19, PURPLE) +
-    F(200, 196, 'y = 13 500x + 11 000', 20, INK),
-    220);
+    box(110, 8, 180, 60, '#fbbf24', ORANGE) + L(200, 33, 'Taxi giả sử', 'Sample taxi', 21, INK) +
+    box(36, 80, 328, 114, '#f8fafc', '#94a3b8') +
+    L(54, 108, 'Mở cửa', 'Door fee', 21, INK, 'start') + F(346, 108, '11 000', 21, TEAL, 'end') +
+    L(54, 160, 'Mỗi km', 'Per km', 21, INK, 'start') + F(346, 160, '13 500', 21, PURPLE, 'end') +
+    L(200, 222, 'Tổng tiền y = ?', 'Total fare y = ?', 21, INK),
+    258);
+
+  /* ---------- hình 10: mặt phẳng toạ độ cho câu bus-graph (d = 7 + 60t, không lộ 127) ---------- */
+  var picBusGraph = (function () {
+    var x0 = 62, y0 = 180, sx = 86, sy = 0.72;
+    function tx(t) { return +(x0 + t * sx).toFixed(1); }
+    function td(d) { return +(y0 - d * sy).toFixed(1); }
+    var s = '';
+    for (var t = 1; t <= 3; t++) s += '<line x1="' + tx(t) + '" y1="22" x2="' + tx(t) + '" y2="' + y0 + '" stroke="#e2e8f0" stroke-width="1"/>';
+    [50, 100, 150, 200].forEach(function (d) { s += '<line x1="' + x0 + '" y1="' + td(d) + '" x2="366" y2="' + td(d) + '" stroke="#e2e8f0" stroke-width="1"/>'; });
+    s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="372" y2="' + y0 + '" stroke="' + INK + '" stroke-width="2.5"/>';
+    s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="18" stroke="' + INK + '" stroke-width="2.5"/>';
+    s += '<path d="M372,' + y0 + ' l-10,-5 v10 z" fill="' + INK + '"/><path d="M' + x0 + ',18 l-5,10 h10 z" fill="' + INK + '"/>';
+    s += '<line class="bg-line" x1="' + tx(0) + '" y1="' + td(7) + '" x2="' + tx(3) + '" y2="' + td(187) + '" stroke="' + TEAL + '" stroke-width="4" stroke-linecap="round"/>';
+    s += '<path d="M' + tx(2) + ',' + y0 + ' V' + td(127) + ' H' + x0 + '" fill="none" stroke="' + ORANGE + '" stroke-width="2.5" stroke-dasharray="6 5"/>';
+    s += dot(tx(0), td(7), 6, BLUE) + dot(tx(2), td(127), 8, ORANGE, '#fff');
+    s += F(tx(2) + 12, td(127) + 28, '(2; ?)', 21, ORANGE, 'start');
+    s += F(172, 44, 'd = 7 + 60t', 21, TEAL);
+    s += F(tx(1), y0 + 24, '1', 18, MUTED) + F(tx(2), y0 + 24, '2', 18, ORANGE) + F(tx(3), y0 + 24, '3', 18, MUTED);
+    s += F(382, y0 + 6, 't', 18, INK);
+    s += F(x0 - 12, td(100) + 6, '100', 18, MUTED, 'end') + F(x0 - 12, td(200) + 6, '200', 18, MUTED, 'end');
+    s += F(x0 - 12, y0 + 20, 'O', 18, MUTED, 'end') + F(x0 + 18, 28, 'd', 18, INK);
+    return card(s, 224);
+  })();
 
   /* ---------- hình tổng kết ---------- */
   var miniAx = function (x, y) {
     return '<line x1="' + (x + 6) + '" y1="' + (y + 44) + '" x2="' + (x + 84) + '" y2="' + (y + 44) + '" stroke="' + MUTED + '" stroke-width="2"/>' +
       '<line x1="' + (x + 22) + '" y1="' + (y + 74) + '" x2="' + (x + 22) + '" y2="' + (y + 6) + '" stroke="' + MUTED + '" stroke-width="2"/>';
   };
-  /* bốn ô xếp 2 × 2 để nhãn cỡ 18 có đủ chỗ; mỗi hình nhỏ giữ nguyên nét vẽ, chỉ dời vào giữa ô */
   function sumCell(i, X, Y, draw, vi, en) {
-    var xi = 6 + 97 * i;   // toạ độ gốc của hình nhỏ khi còn xếp một hàng
-    return box(X, Y, 190, 128, '#fff', '#cbd5e1') +
-      '<g transform="translate(' + (X + 47 - xi) + ',' + (Y - 66) + ')">' + miniAx(xi, 70) + draw + '</g>' +
-      L(X + 95, Y + 100, vi, en, 18);
+    var xi = 6 + 97 * i;
+    return box(X, Y, 190, 136, '#fff', '#cbd5e1') +
+      '<g transform="translate(' + (X + 47 - xi) + ',' + (Y - 68) + ')">' + miniAx(xi, 70) + draw + '</g>' +
+      L(X + 95, Y + 100, vi, en, 21);
   }
   var picSummary = card(
     box(126, 8, 148, 38, '#ddd6fe', PURPLE) + F(200, 34, 'y = ax + b', 21) +
     '<path d="M200,46 V53 M101,53 H299 M101,53 V60 M299,53 V60" fill="none" stroke="' + MUTED + '" stroke-width="2"/>' +
     sumCell(0, 6, 60, '<line x1="20" y1="128" x2="88" y2="80" stroke="' + PURPLE + '" stroke-width="3.5"/>', 'a: độ dốc', 'a: tilt') +
-    sumCell(1, 204, 60, '<line x1="117" y1="112" x2="185" y2="96" stroke="' + BLUE + '" stroke-width="3.5"/>' + dot(125, 104, 6, BLUE), 'b: điểm đầu', 'b: start') +
-    sumCell(2, 6, 196, '<line x1="214" y1="126" x2="282" y2="76" stroke="' + ORANGE + '" stroke-width="3"/>' + dot(232, 114, 6, ORANGE) + dot(268, 86, 6, ORANGE), 'Hai điểm', 'Two points') +
-    sumCell(3, 204, 196, '<line x1="311" y1="122" x2="379" y2="82" stroke="' + TEAL + '" stroke-width="3"/>' + dot(345, 102, 7, GREEN) +
+    sumCell(1, 204, 60, '<line x1="117" y1="112" x2="185" y2="96" stroke="' + BLUE + '" stroke-width="3.5"/>' + dot(125, 110, 6, BLUE), 'b: điểm đầu', 'b: start') +
+    sumCell(2, 6, 204, '<line x1="214" y1="126" x2="282" y2="76" stroke="' + ORANGE + '" stroke-width="3"/>' + dot(232, 114, 6, ORANGE) + dot(268, 86, 6, ORANGE), 'Hai điểm', 'Two points') +
+    sumCell(3, 204, 204, '<line x1="311" y1="122" x2="379" y2="82" stroke="' + TEAL + '" stroke-width="3"/>' + dot(345, 102, 7, GREEN) +
       '<path d="M338,96 l6 7 l12 -14" fill="none" stroke="' + GREEN + '" stroke-width="3"/>', 'Điểm thuộc', 'On the line'),
-    332);
+    348);
 
   /* ---------- 4 thẻ chốt ---------- */
   var kpForm = card(
-    box(58, 74, 284, 62, '#ede9fe', PURPLE) + F(200, 102, 'y = ax + b', 26) +
-    F(200, 160, 'a ≠ 0', 22, RED), 220);
+    box(58, 74, 284, 62, '#ede9fe', PURPLE) + F(200, 112, 'y = ax + b', 26) +
+    F(200, 166, 'a ≠ 0', 22, RED), 220);
   var kpRoles = plane(
     line(2, 3, PURPLE, 3.5) + pt(0, 3, 8, BLUE) +
-    '<path d="M' + gx(-1) + ',' + gy(1) + ' h' + 2 * UU + ' v' + -4 * UU + '" fill="none" stroke="' + TEAL + '" stroke-width="2.5"/>' +
-    F(262, 74, 'a = 2', 18, TEAL) + F(146, 58, 'b = 3', 18, BLUE), 220);
+    '<path d="M' + gx(0) + ',' + gy(3) + ' h' + UU + ' v' + -2 * UU + '" fill="none" stroke="' + TEAL + '" stroke-width="3"/>' +
+    F(228, 56, 'a = 2', 18, TEAL, 'start') + F(146, 58, 'b = 3', 18, BLUE), [[2, 3]], [[0, 3]]);
   var kpTwo = plane(
-    line(-1.5, 2, ORANGE, 3.5) + pt(0, 2, 8, BLUE) + pt(2, -1, 8, ORANGE) +
-    F(148, 40, '(0; 2)', 18, BLUE) + F(330, 196, '(2; −1)', 18, ORANGE), 220);
+    line(-2, 2, ORANGE, 3.5) + pt(0, 2, 8, BLUE) + pt(2, -2, 8, ORANGE) +
+    F(216, 78, '(0; 2)', 18, BLUE, 'start') + F(250, 158, '(2; −2)', 18, ORANGE, 'start'), [[-2, 2]], [[0, 2], [2, -2]]);
   var kpPoint = plane(
-    line(0.5, -1, TEAL, 3.5) + pt(4, 1, 8, GREEN) + pt(2, 0, 7, MUTED) +
-    '<path d="M' + gx(4) + ',' + gy(1) + ' V' + OY + ' M' + gx(4) + ',' + gy(1) + ' H' + OX + '" stroke="' + GREEN + '" stroke-width="2" stroke-dasharray="6 5"/>' +
-    F(300, 190, '1 = 0,5 · 4 − 1', 18, GREEN) + F(232, 82, '(4; 1)', 18, GREEN), 220);
+    line(0.5, 1, TEAL, 3.5) + pt(4, 3, 8, GREEN) +
+    '<path d="M' + gx(4) + ',' + gy(3) + ' V' + OY + ' M' + gx(4) + ',' + gy(3) + ' H' + OX + '" stroke="' + GREEN + '" stroke-width="2" stroke-dasharray="6 5"/>' +
+    '<g class="bi-svg"><text class="vi" x="290" y="190" text-anchor="middle" font-size="21" font-weight="800" fill="' + GREEN + '">3 = 0,5 · 4 + 1</text>' +
+    '<text class="en en-swap" x="290" y="190" text-anchor="middle" font-size="21" font-weight="800" fill="' + GREEN + '">3 = 0.5 · 4 + 1</text></g>' +
+    F(234, 48, '(4; 3)', 18, GREEN), [[0.5, 1]], [[4, 3]]);
 
   /* ================= BÀI ================= */
   /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 3 "Linear Relationships", CC BY 4.0; words and pictures our own) */
-  /* why: the table of y = 2x + 1 for x = −1, 0, 1, 2, then the same four pairs as points: own grid, origin (268, 152), 26 px per unit */
+  /* why: the table of y = 2x + 1 for x = 0, 1, 2, 3, then the same four pairs as points: own grid, origin (244, 186), 22 px per unit */
   var picTableLine = (function () {
-    var O = { x: 268, y: 152 }, U = 26, s = '', i, rows = [-1, 0, 1, 2];
+    var O = { x: 244, y: 186 }, U = 22, s = '', i, rows = [0, 1, 2, 3];
     function px(x) { return +(O.x + x * U).toFixed(1); }
     function py(y) { return +(O.y - y * U).toFixed(1); }
     s += F(85, 36, 'y = 2x + 1', 20, BLUE);
@@ -221,24 +278,24 @@
         F(45, y0 + 22, String(x).replace('-', '−'), 18) + F(110, y0 + 22, String(2 * x + 1).replace('-', '−'), 18, BLUE);
     });
     s += '<path d="M158,124 L184,124 M175,117 L184,124 L175,131" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
-    for (i = -2; i <= 4; i++) s += '<line x1="' + px(i) + '" y1="14" x2="' + px(i) + '" y2="204" stroke="#e2e8f0" stroke-width="1"/>';
-    for (i = -1; i <= 5; i++) s += '<line x1="194" y1="' + py(i) + '" x2="386" y2="' + py(i) + '" stroke="#e2e8f0" stroke-width="1"/>';
-    s += '<line x1="194" y1="' + O.y + '" x2="386" y2="' + O.y + '" stroke="' + INK + '" stroke-width="2"/><line x1="' + O.x + '" y1="206" x2="' + O.x + '" y2="12" stroke="' + INK + '" stroke-width="2"/>';
-    s += '<line class="lf-line" x1="' + px(-1.4) + '" y1="' + py(-1.8) + '" x2="' + px(2.1) + '" y2="' + py(5.2) + '" stroke="' + BLUE + '" stroke-width="3.5"/>';
+    for (i = -1; i <= 5; i++) s += '<line x1="' + px(i) + '" y1="14" x2="' + px(i) + '" y2="206" stroke="#e2e8f0" stroke-width="1"/>';
+    for (i = 0; i <= 7; i++) s += '<line x1="194" y1="' + py(i) + '" x2="386" y2="' + py(i) + '" stroke="#e2e8f0" stroke-width="1"/>';
+    s += '<line x1="194" y1="' + O.y + '" x2="386" y2="' + O.y + '" stroke="' + INK + '" stroke-width="2"/><line x1="' + O.x + '" y1="208" x2="' + O.x + '" y2="12" stroke="' + INK + '" stroke-width="2"/>';
+    s += '<line class="lf-line" x1="' + px(-0.3) + '" y1="' + py(0.4) + '" x2="' + px(3.3) + '" y2="' + py(7.6) + '" stroke="' + BLUE + '" stroke-width="3.5"/>';
     rows.forEach(function (x) { s += '<circle class="lf-pt" data-x="' + x + '" data-y="' + (2 * x + 1) + '" cx="' + px(x) + '" cy="' + py(2 * x + 1) + '" r="6" fill="#1e3a8a"/>'; });
     s += '<g stroke="#f8fafc" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + F(px(0) - 8, py(1) - 6, '(0; 1)', 18, INK, 'end') + F(O.x + 8, O.y + 20, 'O', 18, MUTED, 'start') + '</g>';
     return card(s, 220);
   })();
   /* practice what-if: f(x) = −2x + 5, f(−3) = 11 → g(x) = 2x + 5, g(−3) = ? */
   var picValueA = card(F(200, 36, 'a: −2 → 2', 20, ORANGE) +
-    box(22, 54, 150, 112, '#dbeafe', BLUE) + F(97, 100, 'f(x) = −2x + 5', 19, BLUE) + F(97, 140, 'f(−3) = 11', 19, BLUE) +
-    '<path d="M180,110 L220,110 M211,103 L220,110 L211,117" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<rect x="228" y="54" width="150" height="112" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5" stroke-dasharray="7 5"/>' +
-    F(303, 100, 'g(x) = 2x + 5', 19, ORANGE) + F(303, 140, 'g(−3) = ?', 19, ORANGE), 220);
+    box(8, 54, 168, 112, '#dbeafe', BLUE) + F(92, 100, 'f(x) = −2x + 5', 18, BLUE) + F(92, 140, 'f(−3) = 11', 18, BLUE) +
+    '<path d="M182,110 L218,110 M209,103 L218,110 L209,117" fill="none" stroke="' + ORANGE + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<rect x="224" y="54" width="168" height="112" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5" stroke-dasharray="7 5"/>' +
+    F(308, 100, 'g(x) = 2x + 5', 18, ORANGE) + F(308, 140, 'g(−3) = ?', 18, ORANGE), 190);
 
   KL.registerLesson({
     id: 'm8-linear-function',
-    version: 5,
+    version: 6,
     minutes: 24,
     summary: q(
       'Hàm số bậc nhất có dạng y = ax + b với a khác 0. Con đọc được a và b, tính giá trị, vẽ đường thẳng qua hai điểm và dùng nó tính tiền taxi.',
@@ -266,17 +323,17 @@
     steps: {
       hook: {
         scenario: q(
-          'Một ô tô rời bến cách trung tâm Hà Nội 7 km, chạy đều 60 km/h trên đường thẳng (SGK Toán 8 tr. 47).',
-          'A bus leaves a station 7 km from the centre of Hanoi and drives steadily at 60 km/h along a straight road (Maths 8, p. 47).'),
-        prompt: q('Sau 2 giờ, ô tô cách trung tâm bao nhiêu kilômét?', 'After 2 hours, how far is the bus from the centre?'),
-        figure: { alt: q('Đường thẳng có ba mốc: trung tâm, bến xe cách 7 km, rồi ô tô chạy 60 km/h.', 'A straight road with three marks: the centre, a station 7 km away, then the bus at 60 km/h.'), svg: picRoad },
+          'Giả sử một xe khách rời bến cách trung tâm 9 km, chạy đều 50 km/h trên đường thẳng.',
+          'Suppose a coach leaves a station 9 km from the centre and drives steadily at 50 km/h along a straight road.'),
+        prompt: q('Sau 2 giờ, xe khách cách trung tâm bao nhiêu kilômét?', 'After 2 hours, how far is the coach from the centre?'),
+        figure: { alt: q('Đường thẳng có ba mốc: trung tâm, bến xe cách 9 km, rồi xe khách chạy 50 km/h.', 'A straight road with three marks: the centre, a station 9 km away, then the coach at 50 km/h.'), svg: picRoad },
         options: [
-          { text: q('127 km', '127 km') },
-          { text: q('120 km', '120 km') },
-          { text: q('67 km', '67 km') }
+          { text: q('109 km', '109 km') },
+          { text: q('100 km', '100 km') },
+          { text: q('59 km', '59 km') }
         ],
         answer: 0,
-        reveal: q('Mỗi giờ thêm 60 km, nên 7 + 60 · 2 = 127 km.', 'Each hour adds 60 km, so 7 + 60 · 2 = 127 km.')
+        reveal: q('Mỗi giờ thêm 50 km, nên 9 + 50 · 2 = 109 km.', 'Each hour adds 50 km, so 9 + 50 · 2 = 109 km.')
       },
 
       explore: {
@@ -295,16 +352,16 @@
         blocks: [
           {
             type: 'chain',
-            title: q('Từ chuyến xe đến công thức', 'From the bus ride to the formula'),
+            title: q('Từ chuyến xe đến công thức', 'From the coach ride to the formula'),
             items: [
               {
-                text: q('Mỗi giờ trôi qua, khoảng cách tăng thêm đúng 60 km.', 'Each hour the distance grows by exactly 60 km.'),
-                alt: q('Bảng: t bằng 1, 2, 3, 4, 5 giờ thì d bằng 67, 127, 187, 247, 307 km.', 'Table: t = 1, 2, 3, 4, 5 hours gives d = 67, 127, 187, 247, 307 km.'),
+                text: q('Mỗi giờ trôi qua, khoảng cách tăng thêm đúng 50 km.', 'Each hour the distance grows by exactly 50 km.'),
+                alt: q('Bảng: t bằng 1, 2, 3, 4, 5 giờ thì d bằng 59, 109, 159, 209, 259 km.', 'Table: t = 1, 2, 3, 4, 5 hours gives d = 59, 109, 159, 209, 259 km.'),
                 svg: picBusTable
               },
               {
-                text: q('Nó đúng dạng y = ax + b với a = 60 và b = 7.', 'It has the form y = ax + b with a = 60 and b = 7.'),
-                alt: q('Hai thẻ công thức nối nhau: d = 60t + 7 khớp với y = ax + b.', 'Two formula cards joined: d = 60t + 7 matches y = ax + b.'),
+                text: q('Nó đúng dạng y = ax + b với a = 50 và b = 9.', 'It has the form y = ax + b with a = 50 and b = 9.'),
+                alt: q('Hai thẻ công thức nối nhau: d = 50t + 9 khớp với y = ax + b.', 'Two formula cards joined: d = 50t + 9 matches y = ax + b.'),
                 svg: picForm
               },
               {
@@ -326,8 +383,8 @@
                 svg: picTwoPoints
               },
               {
-                text: q('Đồ thị của y = ax + b là một đường thẳng, không cần chấm nhiều điểm.', 'The graph of y = ax + b is one straight line, so many points are pointless.'),
-                alt: q('Một đường thẳng cắt trục tung tại (0; b).', 'A single line cutting the y-axis at (0; b).'),
+                text: q('Đồ thị của y = ax + b là một đường thẳng, không cần chấm nhiều điểm.', 'The graph of y = ax + b is one straight line, so there is no need to plot many points.'),
+                alt: q('Ba đường thẳng với a bằng 1, 2, 3; a càng lớn đường càng dốc.', 'Three lines with a = 1, 2, 3; the bigger a is, the steeper the line.'),
                 svg: picTilt
               },
               {
@@ -341,20 +398,19 @@
             type: 'check',
             question: {
               id: 'check-linear-form', type: 'mcq', kind: 'explain', skills: ['concept'],
-              prompt: q('Công thức nào là hàm số bậc nhất?', 'Which formula is a linear function?'),
-              explain: q('Phải viết được thành y = ax + b và a khác 0.', 'It must be writable as y = ax + b with a not zero.'),
+              prompt: q('Để y = (m − 2)x + 7 là hàm số bậc nhất, số m phải thoả điều kiện nào?', 'For y = (m − 2)x + 7 to be a linear function, what condition must m satisfy?'),
+              explain: q('Hệ số của x là m − 2 phải khác 0, nên m ≠ 2.', 'The coefficient of x is m − 2 and must be non-zero, so m ≠ 2.'),
               options: [
-                { text: q('y = −3x + 1', 'y = −3x + 1'), feedback: q('Đúng dạng với a = −3, mà −3 khác 0.', 'It has the right form with a = −3, and −3 is not 0.'), correct: true },
-                { text: q('y = 0 · x + 4', 'y = 0 · x + 4'), feedback: q('a bằng 0 nên y luôn bằng 4, không đổi theo x.', 'Here a = 0, so y stays 4 and never changes with x.') },
-                { text: q('y = x² + 4', 'y = x² + 4'), feedback: q('x bình phương nên đây không phải bậc nhất.', 'The x is squared, so this is not first degree.')
-                }
+                { text: q('m ≠ 2', 'm ≠ 2'), feedback: q('Khi m ≠ 2 thì m − 2 khác 0, đúng định nghĩa hàm số bậc nhất.', 'When m ≠ 2, m − 2 is non-zero, fitting the definition of a linear function.'), correct: true },
+                { text: q('m = 2', 'm = 2'), feedback: q('Nếu m = 2 thì hệ số của x bằng 0, chỉ còn y = 7.', 'If m = 2, the coefficient of x is 0, leaving only y = 7.') },
+                { text: q('m ≠ 0', 'm ≠ 0'), feedback: q('Phải xét cả hệ số m − 2, không xét riêng m. Với m = 0 ta có y = −2x + 7, vẫn là hàm số bậc nhất.', 'Look at the whole coefficient m − 2, not at m alone. With m = 0 we get y = −2x + 7, still a linear function.') }
               ]
             }
           },
           /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, grade 8 unit 3 "Linear Relationships", CC BY 4.0; words and pictures our own) */
           {
             type: 'figure', id: 'm8-lf-chain-table-line', svg: picTableLine,
-            alt: q('Bảng bốn cặp (x; y) của hàm số y = 2x + 1 bên trái, mũi tên sang bốn điểm thẳng hàng nối thành đường thẳng đi qua (0; 1) bên phải.', 'Table of four (x, y) pairs for y = 2x + 1 on the left, arrow to four collinear points forming a line through (0, 1) on the right.'),
+            alt: q('Bảng bốn cặp (x; y) của hàm số y = 2x + 1 với x = 0, 1, 2, 3 bên trái, mũi tên sang bốn điểm thẳng hàng nối thành đường thẳng đi qua (0; 1) bên phải.', 'Table of four (x, y) pairs for y = 2x + 1 at x = 0, 1, 2, 3 on the left, arrow to four collinear points forming a line through (0, 1) on the right.'),
             caption: q('Mỗi cặp (x; y) trong bảng là một điểm trên mặt phẳng; các điểm của hàm số bậc nhất luôn thẳng hàng.', 'Each (x, y) pair in the table plots a point; points of a linear function always lie on one straight line.')
           }
         ]
@@ -368,12 +424,12 @@
         keyPoints: [
           { text: q('Dạng chung y = ax + b, luôn có a ≠ 0.', 'The form is y = ax + b, always with a ≠ 0.'), alt: q('Thẻ công thức y = ax + b kèm điều kiện a ≠ 0.', 'A formula card y = ax + b with the condition a ≠ 0.'), svg: kpForm },
           { text: q('a làm đường dốc, b định điểm đầu.', 'a tilts the line, b sets the starting point.'), alt: q('Đường thẳng y = 2x + 3 với a = 2, b = 3 chỉ trên hình.', 'The line y = 2x + 3 with a = 2 and b = 3 marked on it.'), svg: kpRoles },
-          { text: q('Hai điểm phân biệt là đủ để vẽ.', 'Two different points are enough to draw it.'), alt: q('Đường thẳng đi qua (0; 2) và (2; −1).', 'A line through (0; 2) and (2; −1).'), svg: kpTwo },
-          { text: q('Toạ độ thoả công thức thì điểm thuộc đồ thị.', 'Coordinates that fit the formula put the point on the graph.'), alt: q('Điểm (4; 1) nằm trên đường y = 0,5x − 1.', 'The point (4; 1) on the line y = 0.5x − 1.'), svg: kpPoint }
+          { text: q('Hai điểm phân biệt là đủ để vẽ.', 'Two different points are enough to draw it.'), alt: q('Đường thẳng đi qua (0; 2) và (2; −2).', 'A line through (0; 2) and (2; −2).'), svg: kpTwo },
+          { text: q('Toạ độ thoả công thức thì điểm thuộc đồ thị.', 'Coordinates that fit the formula put the point on the graph.'), alt: q('Điểm (4; 3) nằm trên đường y = 0,5x + 1.', 'The point (4; 3) on the line y = 0.5x + 1.'), svg: kpPoint }
         ],
         links: [
           { lesson: 'm8-functions-graphs', note: q('Bài trước: đồ thị là tập hợp các điểm của hàm số. Bài này chỉ xét đồ thị là đường thẳng.', 'Earlier: a graph is the set of points of a function. Here every graph is a straight line.') },
-          { lesson: 'm8-linear-eq', note: q('Tìm x khi biết y chính là giải phương trình bậc nhất một ẩn.', 'Finding x from a known y means solving a first degree equation.') }
+          { lesson: 'm8-linear-eq', note: q('Cách chuyển vế và chia ở bài đó được dùng lại khi làm việc với y = ax + b.', 'Moving terms and dividing from that lesson come back when you work with y = ax + b.') }
         ]
       },
 
@@ -416,7 +472,7 @@
             explain: q('Số đi cùng x là −3 nên a = −3; số đứng một mình là 1 nên b = 1.', 'The number with x is −3, so a = −3; the lone number is 1, so b = 1.'),
             variants: [
               {
-                prompt: q('Hoá đơn điện gồm 30 000 đồng cố định và 2 500 đồng mỗi số. Viết thành y = ax + b thì a, b là gì?', 'The electricity bill is 30 000 fixed plus 2 500 per unit. Written as y = ax + b, what are a and b?'),
+                prompt: q('Giả sử hoá đơn điện gồm 30 000 đồng cố định và 2 500 đồng mỗi số. Viết thành y = ax + b thì a, b là gì?', 'Suppose an electricity bill is 30 000 fixed plus 2 500 per unit. Written as y = ax + b, what are a and b?'),
                 explain: q('Mỗi số thêm 2 500 đồng nên a = 2 500; chưa dùng vẫn mất 30 000 nên b = 30 000.', 'Each unit adds 2 500 so a = 2 500; with no use you still pay 30 000 so b = 30 000.'),
                 options: [
                   { text: q('a = 2 500, b = 30 000', 'a = 2500, b = 30000'), feedback: q('Phần đổi theo số điện là a, phần giữ nguyên là b.', 'The part that changes with the reading is a, the fixed part is b.'), correct: true },
@@ -450,17 +506,17 @@
           },
           {
             id: 'value', type: 'mcq', kind: 'compute', skills: ['compute'],
-            prompt: q('Cho f(x) = −2x + 5. Tính f(−3).', 'Let f(x) = −2x + 5. Find f(−3).'),
-            explain: q('f(−3) = −2 · (−3) + 5 = 6 + 5 = 11.', 'f(−3) = −2 · (−3) + 5 = 6 + 5 = 11.'),
+            prompt: q('Cho f(x) = −4x − 1. Tính f(−3).', 'Let f(x) = −4x − 1. Find f(−3).'),
+            explain: q('f(−3) = −4 · (−3) − 1 = 12 − 1 = 11.', 'f(−3) = −4 · (−3) − 1 = 12 − 1 = 11.'),
             variants: [
               {
                 prompt: q('Với hàm đó, tính f(4).', 'For the same function, find f(4).'),
-                explain: q('f(4) = −2 · 4 + 5 = −8 + 5 = −3.', 'f(4) = −2 · 4 + 5 = −8 + 5 = −3.'),
+                explain: q('f(4) = −4 · 4 − 1 = −16 − 1 = −17.', 'f(4) = −4 · 4 − 1 = −16 − 1 = −17.'),
                 options: [
-                  { text: q('−3', '−3'), feedback: q('Nhân trước, cộng sau nên kết quả âm.', 'Multiply first, then add, so the answer is negative.'), correct: true },
-                  { text: q('13', '13'), feedback: q('Con bỏ dấu trừ trước 2 · 4.', 'You dropped the minus in front of 2 · 4.') },
-                  { text: q('−13', '−13'), feedback: q('Con trừ 5 thay vì cộng 5.', 'You subtracted 5 instead of adding it.') },
-                  { text: q('3', '3'), feedback: q('−8 + 5 là −3, không phải 3.', '−8 + 5 is −3, not 3.') }
+                  { text: q('−17', '−17'), feedback: q('−4 · 4 = −16, bớt thêm 1 được −17.', '−4 · 4 = −16, then take 1 more away to get −17.'), correct: true },
+                  { text: q('15', '15'), feedback: q('−4 · 4 là −16, không phải 16.', '−4 · 4 is −16, not 16.') },
+                  { text: q('−15', '−15'), feedback: q('Công thức trừ 1, con lại cộng 1.', 'The formula takes 1 away, but you added 1.') },
+                  { text: q('17', '17'), feedback: q('−16 − 1 là −17, con bỏ mất dấu trừ.', '−16 − 1 is −17; you lost the minus sign.') }
                 ]
               },
               {
@@ -475,54 +531,58 @@
               }
             ],
             options: [
-              { text: q('11', '11'), feedback: q('Hai số âm nhân nhau thành số dương.', 'Two negatives multiply to a positive.'), correct: true },
-              { text: q('−1', '−1'), feedback: q('Con nhân −2 với 3, bỏ mất dấu trừ của −3.', 'You multiplied −2 by 3 and lost the minus of −3.'),
-                gate: {
-                  prompt: q('Khi thay x = −3 vào −2x + 5, con phải làm gì trước?', 'To put x = −3 into −2x + 5, what must you do first?'),
-                  options: [
-                    { text: q('Đặt −3 trong ngoặc rồi nhân với −2.', 'Put −3 in brackets and multiply by −2.'), correct: true },
-                    { text: q('Cộng −3 với 5 trước.', 'Add −3 to 5 first.') },
-                    { text: q('Nhân −2 với 3 được −6, rồi cộng 5.', 'Multiply −2 by 3 to get −6, then add 5.') }
-                  ]
-                } },
-              { text: q('1', '1'), feedback: q('Công thức cộng 5, con lại trừ 5.', 'The formula adds 5 but you subtracted it.') }
-            ]
-          },
+              { text: q('11', '11'), correct: true,
+                feedback: q('Đúng. −4 · (−3) = 12, rồi 12 − 1 = 11.', 'Right. −4 · (−3) = 12, then 12 − 1 = 11.') },
+              { text: q('−13', '−13'),
+                feedback: q('Con nhân −4 với 3, bỏ mất dấu trừ của −3.', 'You multiplied −4 by 3 and lost the minus of −3.'),
+                gate: { prompt: q('Khi thay x = −3 vào −4x − 1, con phải làm gì trước?', 'To put x = −3 into −4x − 1, what must you do first?'), options: [
+                  { text: q('Đặt −3 trong ngoặc rồi nhân với −4', 'Put −3 in brackets and multiply by −4'), correct: true },
+                  { text: q('Trừ −3 đi 1 trước', 'Take 1 away from −3 first') },
+                  { text: q('Nhân −4 với 3 được −12, rồi trừ 1', 'Multiply −4 by 3 to get −12, then take 1 away') }
+                ] } },
+              { text: q('13', '13'),
+                feedback: q('Công thức trừ 1, con lại cộng 1.', 'The formula takes 1 away, but you added 1.') }
+            ]},
           {
             id: 'table-error', type: 'mcq', kind: 'find-error', skills: ['visual', 'compute'],
-            figure: { alt: q('Bảng x bằng −1, 0, 1, 2 và y = 2x − 1 ghi −3, −1, 2, 3; ô x = 1 khoanh đỏ.', 'Table x = −1, 0, 1, 2 with y = 2x − 1 filled −3, −1, 2, 3; the cell x = 1 is ringed in red.'), svg: picBadTable },
-            prompt: q('Bảng giá trị của hàm số y = 2x − 1 có đúng một ô ghi sai. Ô nào?', 'The value table of y = 2x − 1 has exactly one wrong cell. Which one?'),
-            explain: q('Với x = 1 thì 2 · 1 − 1 = 1, bảng ghi 2 nên ô đó sai.', 'At x = 1, 2 · 1 − 1 = 1, but the table says 2.'),
+            figure: { alt: q('Bảng x bằng 0, 1, 2, 3 và y = 4x − 3 ghi −3, 1, 6, 9.', 'Table x = 0, 1, 2, 3 with y = 4x − 3 filled −3, 1, 6, 9.'), svg: picBadTable },
+            prompt: q('Bảng giá trị của hàm số y = 4x − 3 có đúng một ô ghi sai. Ô nào?', 'The value table of y = 4x − 3 has exactly one wrong cell. Which one?'),
+            explain: q('Thay từng x vào 4x − 3 được −3, 1, 5, 9. Bảng ghi 6 ở x = 2 nên ô đó sai.', 'Putting each x into 4x − 3 gives −3, 1, 5, 9. The table has 6 at x = 2, so that cell is wrong.'),
             options: [
-              { text: q('Ô x = 1', 'The cell x = 1'), feedback: q('Ba ô kia thay vào là khớp, chỉ ô này lệch 1 đơn vị.', 'The other three cells fit; only this one is off by 1.'), correct: true },
-              { text: q('Ô x = −1', 'The cell x = −1'), feedback: q('2 · (−1) − 1 = −3, ô này đúng rồi.', '2 · (−1) − 1 = −3, so this cell is right.') },
-              { text: q('Ô x = 0', 'The cell x = 0'), feedback: q('2 · 0 − 1 = −1, ô này cũng đúng.', '2 · 0 − 1 = −1, this cell is right too.') },
-              { text: q('Ô x = 2', 'The cell x = 2'), feedback: q('2 · 2 − 1 = 3, ô này đúng.', '2 · 2 − 1 = 3, so this cell is correct.') }
-            ]
-          },
+              { text: q('Ô x = 2', 'The cell x = 2'), correct: true,
+                feedback: q('Đúng. 4 · 2 − 3 = 5, nhưng bảng ghi 6.', 'Right. 4 · 2 − 3 = 5, but the table says 6.') },
+              { text: q('Ô x = 0', 'The cell x = 0'),
+                feedback: q('4 · 0 − 3 = −3, khớp với bảng.', '4 · 0 − 3 = −3, which matches the table.') },
+              { text: q('Ô x = 1', 'The cell x = 1'),
+                feedback: q('4 · 1 − 3 = 1, khớp với bảng.', '4 · 1 − 3 = 1, which matches the table.') },
+              { text: q('Ô x = 3', 'The cell x = 3'),
+                feedback: q('4 · 3 − 3 = 9, khớp với bảng.', '4 · 3 − 3 = 9, which matches the table.') }
+            ]},
           {
             id: 'on-graph', type: 'mcq', kind: 'predict', skills: ['visual', 'reason'],
-            prompt: q('Chưa vẽ đồ thị: điểm nào thuộc đường thẳng y = −3x + 1?', 'Without drawing: which point lies on the line y = −3x + 1?'),
-            explain: q('Thay x = −1 được −3 · (−1) + 1 = 4, đúng tung độ của điểm (−1; 4).', 'Putting x = −1 gives −3 · (−1) + 1 = 4, exactly the height of (−1; 4).'),
+            prompt: q('Chưa vẽ đồ thị: điểm nào thuộc đường thẳng y = −3x + 2?', 'Without drawing: which point lies on the line y = −3x + 2?'),
+            explain: q('Thay x = −2 được −3 · (−2) + 2 = 8, đúng tung độ của điểm (−2; 8).', 'Putting x = −2 gives −3 · (−2) + 2 = 8, exactly the height of (−2; 8).'),
             hint: q('So sánh y tính được với tung độ của điểm, không so với hoành độ.', 'Compare the y you compute with the second number of the point, not the first.'),
             options: [
-              { text: q('(−1; 4)', '(−1; 4)'), feedback: q('Tung độ phải bằng y vừa tính được.', 'The second coordinate must equal the y you found.'), correct: true },
-              { text: q('(1; 4)', '(1; 4)'), feedback: q('Quên dấu của a: −3 · 1 + 1 = −2, không phải 4.', 'You dropped the sign of a: −3 · 1 + 1 = −2, not 4.') },
-              { text: q('(−1; 2)', '(−1; 2)'), feedback: q('−3 · (−1) = 3 rồi còn cộng 1, được 4.', '−3 · (−1) = 3, then add 1 to get 4.') },
-              { text: q('(2; 5)', '(2; 5)'), feedback: q('x = 2 cho y = −5, trái dấu với 5.', 'x = 2 gives y = −5, the opposite sign of 5.') }
+              { text: q('(−2; 8)', '(−2; 8)'), feedback: q('Tung độ phải bằng y vừa tính được.', 'The second coordinate must equal the y you found.'), correct: true },
+              { text: q('(2; 8)', '(2; 8)'), feedback: q('Quên dấu của a: −3 · 2 + 2 = −4, không phải 8.', 'You dropped the sign of a: −3 · 2 + 2 = −4, not 8.') },
+              { text: q('(−2; 4)', '(−2; 4)'), feedback: q('−3 · (−2) = 6 rồi còn cộng 2, được 8.', '−3 · (−2) = 6, then add 2 to get 8.') },
+              { text: q('(2; −8)', '(2; −8)'), feedback: q('−3 · 2 = −6, rồi cộng 2 được −4. Con đã trừ 2.', '−3 · 2 = −6, then add 2 to get −4. You took 2 away.') }
             ]
           },
           {
             id: 'tilt-what-if', type: 'mcq', kind: 'what-if', skills: ['reason', 'visual'],
-            figure: { alt: q('Ba đường thẳng cùng cắt trục tung tại (0; 2), dốc dần lên với a bằng 1, 2, 3.', 'Three lines all crossing the y-axis at (0; 2), getting steeper as a = 1, 2, 3.'), svg: picTilt },
-            prompt: q('Giữ nguyên b rồi cho a lớn dần lên (a vẫn dương). Đường thẳng đổi thế nào?', 'Keep b the same and let a grow (still positive). What happens to the line?'),
-            explain: q('b không đổi nên điểm (0; b) giữ nguyên; a lớn nên y nhảy nhanh hơn, đường dốc hơn.', 'b is unchanged so (0; b) stays put; a bigger a makes y jump faster, so the line steepens.'),
+            figure: { alt: q('Đường thẳng y = x − 2 đi qua (0; −2) và (2; 0).', 'The line y = x − 2 through (0; −2) and (2; 0).'), svg: picShift },
+            prompt: q('Giữ b = −2 và tăng a từ 1 lên 3. Điểm trên đồ thị có hoành độ 2 thay đổi thế nào?', 'Keep b = −2 and raise a from 1 to 3. What happens to the point of the graph with x = 2?'),
+            explain: q('Với a = 1 thì y = 0, với a = 3 thì y = 4. Điểm có hoành độ 2 lên cao thêm 4 đơn vị, còn điểm (0; −2) đứng yên.', 'With a = 1, y = 0; with a = 3, y = 4. The point at x = 2 rises 4 units while (0; −2) stays put.'),
             options: [
-              { text: q('Dốc hơn, vẫn cắt trục tung tại điểm cũ', 'Steeper, still meeting the y-axis at the same point'), feedback: q('Chỉ a đổi nên độ dốc đổi, chỗ cắt trục tung không đổi.', 'Only a changed, so the tilt changes but the y-axis crossing does not.'), correct: true },
-              { text: q('Nó trượt lên trên vì b đứng ngay sau dấu bằng', 'It slides upward because b sits right after the equals sign'), feedback: q('b mới là phần nâng đường lên, mà b không đổi.', 'b is the part that lifts the line, and b did not change.') },
-              { text: q('Nó nằm ngang dần vì x nhân với số lớn hơn', 'It flattens because x is multiplied by a bigger number'), feedback: q('Nhân với số lớn hơn thì y tăng nhanh hơn, tức dốc hơn.', 'Multiplying by a bigger number makes y rise faster, so it is steeper.') }
-            ]
-          },
+              { text: q('Lên cao thêm 4 đơn vị', 'It moves up 4 units'), correct: true,
+                feedback: q('Đúng. Tung độ đổi từ 1 · 2 − 2 = 0 thành 3 · 2 − 2 = 4.', 'Right. Its height goes from 1 · 2 − 2 = 0 to 3 · 2 − 2 = 4.') },
+              { text: q('Lên cao thêm 2 đơn vị', 'It moves up 2 units'),
+                feedback: q('2 là phần tăng của a. Ở x = 2, phần tăng đó còn nhân với 2.', '2 is how much a grows. At x = 2 that growth is multiplied by 2.') },
+              { text: q('Đứng yên ở chỗ cũ', 'It stays where it was'),
+                feedback: q('Chỉ điểm (0; −2) đứng yên, vì ở đó x = 0. Điểm có x = 2 thì đổi.', 'Only the point (0; −2) stays, because x = 0 there. The point with x = 2 moves.') }
+            ]},
           {
             id: 'solve-for-x', type: 'mcq', kind: 'connect', skills: ['reason', 'concept'],
             prompt: q('Với y = −2x + 5, muốn tìm x để y = 12 thì con làm việc nào?', 'For y = −2x + 5, to find x that makes y = 12, what do you do?'),
@@ -540,7 +600,7 @@
             prompt: q('Cho f(x) = −2x + 5 có f(−3) = 11. Nếu đổi a = −2 thành a = 2 để thành g(x) = 2x + 5, thì g(−3) bằng bao nhiêu?', 'Given f(x) = −2x + 5 with f(−3) = 11, if a = −2 changes to a = 2 to make g(x) = 2x + 5, what is g(−3)?'),
             explain: q('Thay x = −3 vào g(x) = 2x + 5: g(−3) = 2·(−3) + 5 = −6 + 5 = −1.', 'Substitute x = −3 into g(x) = 2x + 5: g(−3) = 2·(−3) + 5 = −6 + 5 = −1.'),
             options: [
-              { text: q('−1', '−1'), feedback: q('Đúng! Thay x = −3 vào g(x) = 2x + 5 ta có 2·(−3) + 5 = −6 + 5 = −1.', 'Right! Plugging x = −3 into g(x) = 2x + 5 gives 2·(−3) + 5 = −6 + 5 = −1.'), correct: true },
+              { text: q('−1', '−1'), feedback: q('Thay x = −3 vào g(x) = 2x + 5 ta có 2·(−3) + 5 = −6 + 5 = −1.', 'Plugging x = −3 into g(x) = 2x + 5 gives 2·(−3) + 5 = −6 + 5 = −1.'), correct: true },
               { text: q('11', '11'), feedback: q('11 là giá trị của f(−3) khi a = −2. Khi a = 2 thì 2·(−3) = −6 âm, không phải +6.', '11 is f(−3) when a = −2. With a = 2, 2·(−3) = −6 is negative, not +6.') },
               { text: q('−11', '−11'), feedback: q('Đổi dấu hệ số a không làm đổi dấu của cả kết quả. Ta cộng −6 + 5 = −1, không phải −11.', 'Flipping the sign of a does not flip the whole result. Adding −6 + 5 gives −1, not −11.') }
             ]
@@ -549,12 +609,12 @@
       },
 
       apply: {
-        intro: q('Bây giờ đến các tình huống thật: tiền taxi, tiền in áo, tiền điện thoại và chuyến xe mở đầu.', 'Now the real situations: a taxi fare, printing T-shirts, a phone bill and the opening bus ride.'),
-        figure: { alt: q('Hoá đơn taxi: mở cửa 11 000 đồng, mỗi kilômét 13 500 đồng.', 'A taxi ticket: 11 000 to start, 13 500 per kilometre.'), svg: picTaxi },
+        intro: q('Bây giờ đến các tình huống giả sử gần đời sống: tiền taxi, tiền in áo, cước điện thoại và quãng đường xe chạy.', 'Now for practical scenarios: a taxi fare, printing T-shirts, a phone bill and a bus trip.'),
+        figure: { alt: q('Hoá đơn taxi giả sử: mở cửa 11 000 đồng, mỗi kilômét 13 500 đồng.', 'A sample taxi ticket: 11 000 to start, 13 500 per kilometre.'), svg: picTaxi },
         questions: [
           {
             id: 'taxi', type: 'mcq', kind: 'real-world', skills: ['apply', 'concept'],
-            prompt: q('Taxi tính 11 000 đồng lúc mở cửa và 13 500 đồng mỗi kilômét. Tiền y theo số kilômét x là công thức nào?', 'A taxi charges 11 000 when the door closes plus 13 500 per kilometre. Which formula gives the fare y for x kilometres?'),
+            prompt: q('Giả sử taxi tính 11 000 đồng lúc mở cửa và 13 500 đồng mỗi kilômét. Tiền y theo số kilômét x là công thức nào?', 'Suppose a taxi charges 11 000 when the door closes plus 13 500 per kilometre. Which formula gives the fare y for x kilometres?'),
             explain: q('Phần tăng theo x là 13 500 nên a = 13 500; 11 000 trả một lần nên b = 11 000.', 'The part growing with x is 13 500 so a = 13 500; the 11 000 is paid once so b = 11 000.'),
             options: [
               { text: q('y = 13 500x + 11 000', 'y = 13500x + 11000'), feedback: q('Đi 0 km vẫn trả 11 000, đúng vai trò của b.', 'With 0 km you still pay 11 000, which is what b does.'), correct: true },
@@ -572,17 +632,19 @@
           },
           {
             id: 'bus-distance', type: 'mcq', kind: 'compute', skills: ['compute', 'apply'],
-            prompt: q('Chuyến xe mở đầu có d = 7 + 60t. Sau 3 giờ, d bằng bao nhiêu?', 'The opening bus ride has d = 7 + 60t. After 3 hours, what is d?'),
-            explain: q('d = 7 + 60 · 3 = 7 + 180 = 187 km.', 'd = 7 + 60 · 3 = 7 + 180 = 187 km.'),
+            prompt: q('Giả sử lúc 8 giờ một xe tải cách cảng 52 km và chạy ra xa cảng đều 45 km/h. Lúc 11 giờ xe cách cảng bao nhiêu kilômét?', 'Suppose at 8 a.m. a truck is 52 km from a port and drives away steadily at 45 km/h. How many kilometres from the port is it at 11 a.m.?'),
+            explain: q('Gọi t là số giờ tính từ 8 giờ: d = 52 + 45t. Lúc 11 giờ t = 3, nên d = 52 + 45 · 3 = 187 km.', 'Let t be the hours after 8 a.m.: d = 52 + 45t. At 11 a.m., t = 3, so d = 52 + 45 · 3 = 187 km.'),
             options: [
-              { text: q('187 km', '187 km'), feedback: q('Bảng ở đầu bài cũng cho ô t = 3 là 187.', 'The opening table also gives 187 when t = 3.'), correct: true },
-              { text: q('180 km', '180 km'), feedback: q('Con quên 7 km từ trung tâm ra bến.', 'You forgot the 7 km from the centre to the station.') },
-              { text: q('201 km', '201 km'), feedback: q('7 không nhân với t; chỉ 60 nhân với 3.', 'The 7 does not grow; only 60 multiplies by 3.') }
-            ]
-          },
+              { text: q('187 km', '187 km'), correct: true,
+                feedback: q('Đúng. Từ 8 giờ đến 11 giờ là 3 giờ, xe đi thêm 45 · 3 = 135 km, rồi cộng 52 km.', 'Right. From 8 to 11 a.m. is 3 hours, so it covers 45 · 3 = 135 km more, plus 52 km.') },
+              { text: q('135 km', '135 km'),
+                feedback: q('135 km mới là quãng đường đi thêm. Lúc 8 giờ xe đã cách cảng 52 km rồi.', '135 km is only the extra distance. At 8 a.m. the truck was already 52 km away.') },
+              { text: q('547 km', '547 km'),
+                feedback: q('Con thay 11 vào chỗ số giờ. Xe chỉ chạy từ 8 giờ đến 11 giờ, tức là 3 giờ.', 'You used 11 as the number of hours. The truck only drives from 8 to 11 a.m., which is 3 hours.') }
+            ]},
           {
             id: 'shirts', type: 'mcq', kind: 'real-world', skills: ['apply', 'compute'],
-            prompt: q('Xưởng in lấy 500 000 đồng tiền khuôn và 45 000 đồng mỗi áo. In 8 áo hết bao nhiêu tiền?', 'A print shop charges 500 000 for the stencil and 45 000 per T-shirt. What is the cost of 8 shirts?'),
+            prompt: q('Giả sử xưởng in lấy 500 000 đồng tiền khuôn và 45 000 đồng mỗi áo. In 8 áo hết bao nhiêu tiền?', 'Suppose a print shop charges 500 000 for the stencil and 45 000 per T-shirt. What is the cost of 8 shirts?'),
             explain: q('y = 45 000 · 8 + 500 000 = 360 000 + 500 000 = 860 000 đồng.', 'y = 45 000 · 8 + 500 000 = 360 000 + 500 000 = 860 000 dong.'),
             variants: [
               {
@@ -603,7 +665,7 @@
           },
           {
             id: 'phone-bill', type: 'mcq', kind: 'compute', skills: ['compute', 'apply'],
-            prompt: q('Cước điện thoại: 20 000 đồng mỗi tháng và 800 đồng mỗi phút. Tháng này trả 92 000 đồng, đã gọi bao nhiêu phút?', 'A phone plan costs 20 000 a month plus 800 per minute. This month the bill is 92 000. How many minutes were called?'),
+            prompt: q('Giả sử cước điện thoại là 20 000 đồng mỗi tháng và 800 đồng mỗi phút. Hoá đơn 92 000 đồng ứng với bao nhiêu phút?', 'Suppose a phone plan costs 20 000 a month plus 800 per minute. A bill of 92 000 means how many minutes?'),
             explain: q('800x + 20 000 = 92 000 nên 800x = 72 000, x = 72 000 : 800 = 90 phút.', '800x + 20 000 = 92 000, so 800x = 72 000 and x = 72 000 : 800 = 90 minutes.'),
             options: [
               { text: q('90 phút', '90 minutes'), feedback: q('Trừ phần cố định trước khi chia cho 800.', 'Take off the fixed part before dividing by 800.'), correct: true },
@@ -613,12 +675,12 @@
           },
           {
             id: 'bus-graph', type: 'mcq', kind: 'connect', skills: ['visual', 'concept'],
-            prompt: q('Bài trước: điểm thuộc đồ thị khi toạ độ thoả công thức. Với d = 7 + 60t, điểm nào thuộc đồ thị?', 'Earlier: a point belongs to a graph when its coordinates fit the formula. For d = 7 + 60t, which point lies on the graph?'),
+            prompt: q('Bài trước: điểm thuộc đồ thị khi toạ độ thoả công thức. Giả sử sau t giờ, ô tô cách bến d = 7 + 60t (km). Điểm (t; d) nào thuộc đồ thị?', 'Earlier: a point is on a graph when its coordinates fit the formula. Suppose after t hours a car is d = 7 + 60t (km) away. Which point (t; d) lies on the graph?'),
             figure: {
-              svg: "<svg viewBox=\"0 0 400 421\" role=\"img\" aria-label=\"Sơ đồ nối toạ độ điểm với công thức hàm số bậc nhất d = 7 + 60t\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Điểm trên đồ thị</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Point on a graph</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">(t ; d) thoả công thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">(t ; d) fits the formula</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Thay t vào → ra đúng d</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Plug in t → matches d</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Hàm số bậc nhất</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Linear function</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">d = 7 + 60t</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"366\" font-size=\"22\">Thử t = 2 → d = ?</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"389\" font-size=\"18\">Try t = 2 → d = ?</text></g></svg>",
-              alt: q('Điểm (t; d) nằm trên đường thẳng d = 7 + 60t khi thay t vào công thức cho ra đúng tung độ d.', 'A point (t; d) lies on the line d = 7 + 60t when substituting t gives the matching d.')
+              svg: picBusGraph,
+              alt: q('Mặt phẳng toạ độ vẽ đường d = 7 + 60t với trục ngang t, trục đứng d, đánh dấu điểm (2; ?) trên đường thẳng.', 'Coordinate plane showing the line d = 7 + 60t with horizontal axis t, vertical axis d, and the point (2; ?) marked on the line.')
             },
-            explain: q('t = 2 cho d = 127 nên điểm (2; 127) thuộc đồ thị.', 't = 2 gives d = 127, so (2; 127) is on the graph.'),
+            explain: q('t = 2 cho d = 7 + 60 · 2 = 127 nên điểm (2; 127) thuộc đồ thị.', 't = 2 gives d = 7 + 60 · 2 = 127, so (2; 127) is on the graph.'),
             options: [
               { text: q('(2; 127)', '(2; 127)'), feedback: q('Cặp số đầu là thời gian, cặp sau là khoảng cách.', 'The first number is the time, the second is the distance.'), correct: true },
               { text: q('(2; 120)', '(2; 120)'), feedback: q('120 là quãng đường đi được, thiếu 7 km đầu.', '120 is only the road covered, without the first 7 km.') },
@@ -635,8 +697,8 @@
           { id: 'vai-tro-b', front: q('Còn hệ số b?', 'And the coefficient b?'), back: q('b là giá trị của y lúc x = 0, tức là điểm đồ thị cắt trục tung tại (0; b).', 'b is the value of y when x = 0, so the graph meets the y-axis at (0; b).') },
           { id: 've-bao-nhieu-diem', front: q('Cần mấy điểm để vẽ đồ thị hàm bậc nhất?', 'How many points do you need to draw the graph?'), back: q('Hai điểm phân biệt là đủ, vì đồ thị của y = ax + b là một đường thẳng (SGK tr. 49).', 'Two different points are enough, because the graph of y = ax + b is a straight line (p. 49).') },
           { id: 'kiem-tra-diem', front: q('Kiểm tra một điểm có thuộc đồ thị thế nào?', 'How do you test whether a point lies on the graph?'), back: q('Thay hoành độ vào công thức, tính ra y rồi so sánh với tung độ của điểm đó.', 'Put the first coordinate into the formula, compute y, then compare it with the second coordinate.') },
-          { id: 'tien-taxi', front: q('Trong y = 13 500x + 11 000, số 11 000 là gì?', 'In y = 13 500x + 11 000, what is the 11 000?'), back: q('Là tiền mở cửa trả một lần, không đổi theo quãng đường, nên nó là hệ số b.', 'It is the door fee paid once, unchanged by distance, so it is the coefficient b.') },
-          { id: 'tim-x', front: q('Biết y = 12 với hàm y = −2x + 5 thì tìm x ra sao?', 'Given y = 12 for y = −2x + 5, how do you find x?'), back: q('Giải phương trình −2x + 5 = 12: chuyển 5 sang phải được −2x = 7, nên x = −3,5.', 'Solve −2x + 5 = 12: move 5 across to get −2x = 7, so x = −3.5.') }
+          { id: 'tien-taxi', front: q('Trong công thức cước giả sử y = 14 000x + 12 000, số 12 000 là gì?', 'In the sample fare y = 14 000x + 12 000, what is the 12 000?'), back: q('Là tiền mở cửa trả một lần, không đổi theo quãng đường, nên nó là hệ số b.', 'It is the door fee paid once, unchanged by distance, so it is the coefficient b.') },
+          { id: 'tim-x', front: q('Biết y = 17 với hàm y = −4x + 9 thì tìm x ra sao?', 'Given y = 17 for y = −4x + 9, how do you find x?'), back: q('Giải phương trình −4x + 9 = 17: chuyển 9 sang phải được −4x = 8, nên x = −2.', 'Solve −4x + 9 = 17: move 9 across to get −4x = 8, so x = −2.') }
         ]
       }
     }
