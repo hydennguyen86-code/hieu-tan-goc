@@ -9,20 +9,21 @@
   'use strict';
   var KL = root.KL;
 
-  /* Densities in kg/m3 at room temperature (rounded school values). Cooking oil varies, so it is marked "about". */
+  /* Densities in kg/m3 at room temperature (rounded school values). Cooking oil varies, so it is marked "about".
+   * No aluminium here: its 2700 is the answer of the practice question p-calc. */
   var TABLE = [
     { id: 'oil',       name: { vi: 'Dầu ăn', en: 'Cooking oil' }, D: 800, about: true },
     { id: 'water',     name: { vi: 'Nước',   en: 'Water' },       D: 1000 },
-    { id: 'aluminium', name: { vi: 'Nhôm',   en: 'Aluminium' },   D: 2700 },
+    { id: 'titanium',  name: { vi: 'Titan',  en: 'Titanium' },    D: 4500 },
     { id: 'iron',      name: { vi: 'Sắt',    en: 'Iron' },        D: 7800 },
     { id: 'copper',    name: { vi: 'Đồng',   en: 'Copper' },      D: 8900 }
   ];
   /* The six blocks: V in cm3, m in g (m = D in g/cm3 x V, written out so there is no rounding). */
   var BLOCKS = [
-    { id: 1, sub: 'aluminium', V: 10, m: 27 },
+    { id: 1, sub: 'titanium',  V: 10, m: 45 },
     { id: 2, sub: 'iron',      V: 10, m: 78 },
     { id: 3, sub: 'copper',    V: 10, m: 89 },
-    { id: 4, sub: 'aluminium', V: 40, m: 108 },
+    { id: 4, sub: 'titanium',  V: 30, m: 135 },
     { id: 5, sub: 'iron',      V: 20, m: 156 },
     { id: 6, sub: 'copper',    V: 30, m: 267 }
   ];
@@ -71,7 +72,8 @@
 
   function lab(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
-    var st = { block: 2, place: 'table', weighed: false, measured: {}, right: {} };
+    var st = { block: 2, place: 'table', weighed: false, measured: {}, right: {}, reported: {} };
+    function markDone(id) { if (!st.reported[id]) { st.reported[id] = true; ctx.done(id); } }
     var W = 400, H = 270, PLAT = 196, CX = 110, CYL_X = 260, CYL_W = 90, BOT = 246, PX = 1.6;
     var N = model.num;
     KL.ui.addStyle('p8-density', '.dn8-lab .wk-seg button{min-height:46px;min-width:46px}.dn8-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.6rem}' +
@@ -86,12 +88,17 @@
     var log = h('ol.dn8-log', { 'data-role': 'log' });
 
     function seg(label, options, get, set, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role });
+      /* the buttons are built once and only their state changes, so the keyboard focus stays on the button just pressed */
+      var box = h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': KL.i18n.plain(label) });
+      var btns = options.map(function (o) {
+        var b = h('button', { type: 'button', 'data-value': String(o.value), onclick: function () { set(o.value); } }, bi(o.label));
+        box.appendChild(b);
+        return b;
+      });
       function draw() {
-        KL.ui.clear(box);
-        options.forEach(function (o) {
-          box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value),
-            disabled: o.off && o.off() ? true : null, onclick: function () { set(o.value); } }, bi(o.label)));
+        options.forEach(function (o, i) {
+          btns[i].setAttribute('aria-pressed', get() === o.value ? 'true' : 'false');
+          btns[i].disabled = !!(o.off && o.off());
         });
       }
       draw();
@@ -107,8 +114,8 @@
     var dropBtn = h('button.wk-btn', { type: 'button', 'data-role': 'drop', onclick: function () { if (!st.weighed) return; st.place = 'cylinder'; afterDrop(); render(); } },
       bi({ vi: '2. Thả vào bình chia độ', en: '2. Drop into the cylinder' }));
     var guessSeg = seg({ vi: 'Khối này làm bằng chất gì?', en: 'What is this block made of?' },
-      ['aluminium', 'iron', 'copper'].map(function (id) { return { value: id, label: model.substance(id).name, off: function () { return st.place !== 'cylinder'; } }; }),
-      function () { return st.guess; }, function (v) { st.guess = v; if (model.check(st.block, v)) { st.right[st.block] = true; if (Object.keys(st.right).length >= 3) ctx.done('guess'); } render(); }, 'guess');
+      ['titanium', 'iron', 'copper'].map(function (id) { return { value: id, label: model.substance(id).name, off: function () { return st.place !== 'cylinder'; } }; }),
+      function () { return st.guess; }, function (v) { st.guess = v; if (model.check(st.block, v)) { st.right[st.block] = true; if (Object.keys(st.right).length >= 3) markDone('guess'); } render(); }, 'guess');
 
     var table = h('div.wk-readout', { 'data-role': 'table' });
     TABLE.forEach(function (s) {
@@ -132,15 +139,15 @@
           en: 'Block ' + st.block + ': m = ' + r.m + ' g, V = ' + r.V + ' cm³, D = ' + N(r.Dkg, 'en') + ' kg/m³' }));
         log.appendChild(row);
       }
-      ctx.done('measure');
-      if (SAME_V.every(function (id) { return st.measured[id]; })) ctx.done('equal-v');
-      if (PAIRS.some(function (p) { return st.measured[p[0]] && st.measured[p[1]]; })) ctx.done('same');
+      markDone('measure');
+      if (SAME_V.every(function (id) { return st.measured[id]; })) markDone('equal-v');
+      if (PAIRS.some(function (p) { return st.measured[p[0]] && st.measured[p[1]]; })) markDone('same');
     }
 
     function blockSvg(cx, bottom, b) {
       var s = model.side(b.V), x = cx - s / 2, y = bottom - s;
       return [el('rect', { x: x, y: y, width: s, height: s, rx: 5, fill: '#94a3b8', stroke: '#334155', 'stroke-width': 2.5, 'data-role': 'block' }),
-        el('text', { x: cx, y: y + s / 2 + 7, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: '#0f172a', text: String(b.id) })];
+        el('text', { x: cx, y: y + s / 2 + 7, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 800, fill: '#0f172a', text: String(b.id) })];
     }
     function add(nodes) { nodes.forEach(function (n) { svg.appendChild(n); }); }
 
@@ -166,9 +173,9 @@
       for (i = 10; i <= MAX_ML; i += 10) {
         var y = BOT - i * PX;
         svg.appendChild(el('line', { x1: CYL_X, y1: y, x2: CYL_X + (i % 20 ? 10 : 18), y2: y, stroke: '#334155', 'stroke-width': 2 }));
-        if (i % 20 === 0) svg.appendChild(el('text', { x: CYL_X - 6, y: y + 6, 'text-anchor': 'end', 'font-size': 18, 'font-weight': 700, fill: '#334155', text: String(i) }));
+        if (i % 20 === 0) svg.appendChild(el('text', { x: CYL_X - 6, y: y + 7, 'text-anchor': 'end', 'font-size': 21, 'font-weight': 700, fill: '#334155', text: String(i) }));
       }
-      svg.appendChild(el('text', { x: CYL_X + CYL_W + 8, y: top + 6, 'font-size': 18, 'font-weight': 800, fill: '#334155', text: 'mL' }));
+      svg.appendChild(el('text', { x: CYL_X + CYL_W + 8, y: top + 7, 'font-size': 21, 'font-weight': 800, fill: '#334155', text: 'mL' }));
       /* the block: waiting above the scale, on the scale, or in the water */
       if (st.place === 'scale') add(blockSvg(CX, PLAT, b));
       if (st.place === 'table') {

@@ -47,8 +47,8 @@ const url = (h) => 'file://' + path.join(L.ROOT, 'index.html') + h;
   await L.runLesson(page, ID, {
     explore: async (p) => {
       if (await p.getAttribute('[data-role="pilot"]', 'data-phase') === 'predict') await click('guess', 'small');
-      await click('face', 'big'); await click('count', '2');       // 2 bricks on the big face: 2000 Pa
-      await click('face', 'mid'); await click('count', '1');       // 1 brick on the middle face: 2000 Pa as well
+      await click('face', 'big'); await click('count', '2');       // 2 bricks on the big face: 3000 Pa
+      await click('face', 'mid'); await click('count', '1');       // 1 brick on the middle face: 3000 Pa as well
       await click('face', 'small'); await click('count', '3');     // the deepest
       for (const t of ['faces', 'explain', 'stack', 'same-p', 'deepest']) check(await ticked(t), 'auto task "' + t + '" ticked by clicking');
     },
