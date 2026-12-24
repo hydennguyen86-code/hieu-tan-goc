@@ -167,18 +167,40 @@ D['p6-measuring'] = async function (page) {
   };
   for (const kind of ['ruler', 'scale', 'thermo']) {
     await pick(page, 'kind', kind);
+    if (kind === 'ruler') {   // a tool whose worked answer was opened does not count
+      await tap(page, '[data-role="show"]');
+      await read();
+      if (await checked(page, kind)) throw new Error('p6-measuring: copying the worked answer ticked ' + kind);
+      await tap(page, '[data-role="new"]');
+    }
     await read();
     await waitTask(page, kind);
   }
-  await tap(page, '[data-role="new"]');   // another thermometer (maybe one with marks below 0 °C)
-  await read();
   await waitAll(page, 'p6-measuring', ['ruler', 'scale', 'thermo']);
 };
 
 D['c6-states'] = async function (page) {
-  // heat the ice from −20 °C all the way to vapour, then cool it back
-  for (let i = 0; i < 40 && await page.locator(EX + '[data-role="heat"]:not([disabled])').count(); i++) await tap(page, '[data-role="heat"]');
-  for (let i = 0; i < 12 && await page.locator(EX + '[data-role="cool"]:not([disabled])').count(); i++) await tap(page, '[data-role="cool"]');
+  /* The child reads the jar: particles of two states together keep the temperature still; one single state warms up or cools down. */
+  const read = async () => (await page.locator(EX + '[data-role="readout"]').innerText()).replace(/−/g, '-');
+  const counts = async () => { const m = /(?:Rắn|Solid) (\d+) · (?:lỏng|liquid) (\d+) · (?:khí|gas) (\d+)/.exec(await read()); return { solid: +m[1], liquid: +m[2], gas: +m[3] }; };
+  const asks = () => page.locator(EX + '[data-role="pred-up"]:not([disabled])').count();
+  const run = async (dir, until) => {
+    for (let i = 0; i < 40; i++) {
+      if (await checked(page, until)) return;
+      const c = await counts();
+      if (await asks()) {
+        const still = dir === 'heat' ? c.solid > 0 || c.liquid > 0 && await page.locator(EX + '[data-role="readout"]', { hasText: '100 °C' }).count() > 0 : c.gas > 0;
+        await tap(page, '[data-role="pred-' + (still ? 'flat' : dir === 'heat' ? 'up' : 'down') + '"]');
+      }
+      await tap(page, '[data-role="' + dir + '"]');
+    }
+    throw new Error('c6-states: "' + until + '" not reached by ' + dir);
+  };
+  await run('heat', 'plateau');     // both guesses at 0 °C
+  await run('heat', 'evaporate');
+  await run('heat', 'gas');
+  await run('heat', 'boil');        // both guesses at 100 °C
+  await run('cool', 'cool');        // starts to condense, then leaves 100 °C
   await waitAll(page, 'c6-states', ['plateau', 'evaporate', 'boil', 'gas', 'cool']);
 };
 

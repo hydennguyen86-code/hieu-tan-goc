@@ -787,28 +787,45 @@ D['m9-radical-simplify'] = async function (page) {
   await waitAll(page, 'm9-radical-simplify', ['out-step', 'out-second', 'rat-simple', 'rat-conj']);
 };
 
-// Grade 6 (lô L6-1): a real Start/Stop run, the quick demo after changing the distance, then one tool card.
 D['p6-time'] = async function (page) {
-  await tap(page, '[data-role="start"]');
-  await page.waitForTimeout(1200);
-  await tap(page, '[data-role="stop"]');
-  await waitTask(page, 'run-once');
-  await tap(page, '[data-role="dist-row"] [data-value="30"]');
-  await tap(page, '[data-role="sim"]');                              // true time + 0.2 s reaction
-  await tap(page, '[data-role="tool-row"] [data-value]');
+  const FINISH = 348;   // x of the red line in the drawn track; data-front is the front of the blue dot
+  const front = async () => +(await page.locator(EX + '[data-role="track-wrap"] .runner').first().getAttribute('data-front'));
+  /** set to 0, start, watch the dot, stop when it touches the line */
+  const run = async (reset) => {
+    if (reset) await tap(page, '[data-role="reset"]');
+    await tap(page, '[data-role="start"]');
+    const end = Date.now() + 30000;
+    while (Date.now() < end && await front() < FINISH) await page.waitForTimeout(20);
+    await tap(page, '[data-role="stop"]');
+  };
+  const tool = async (task, clock) => { await pick(page, 'tool-row', task); await tap(page, '[data-role="tool-choice"] [data-tool="' + clock + '"]'); };
+
+  await pick(page, 'dist-row', '30');
+  await pick(page, 'speed-row', '10');
+  await tap(page, '[data-role="sim"]');   // the sample does not count, nor does a run started from its time
+  await run(false);
+  for (const id of ['run-once', 'change-dist', 'close-stop']) if (await checked(page, id)) throw new Error('p6-time: "' + id + '" ticked by a run that did not start at 0');
+  for (let i = 0; i < 4 && !(await checked(page, 'close-stop')); i++) await run(true);   // a slow machine may stop late once
+  await waitTask(page, 'change-dist');
+
+  await tool('sprint60', 'stopwatch');
+  if (await checked(page, 'pick-tool')) throw new Error('p6-time: one clock was enough for pick-tool');
+  await tool('classPeriod', 'wall-clock');
   await waitAll(page, 'p6-time', ['run-once', 'change-dist', 'close-stop', 'pick-tool']);
 };
 
 D['c6-substances'] = async function (page) {
   const board = {
-    origin: { bamboo: 'natural', pebble: 'natural', 'glass-cup': 'manmade', fish: 'natural', bowl: 'manmade' },
-    living: { bamboo: 'living', pebble: 'nonliving', 'glass-cup': 'nonliving', fish: 'living', bowl: 'nonliving' },
-    props: { 'sugar-dissolve': 'physical', 'sugar-burn': 'chemical', 'water-boil': 'physical', 'iron-rust': 'chemical', 'copper-conduct': 'physical' }
+    origin: { bamboo: 'natural', pebble: 'natural', 'glass-cup': 'manmade', bowl: 'manmade', fish: 'natural' },
+    living: { jumper: 'nonliving', cloud: 'nonliving', key: 'nonliving', moss: 'living', earthworm: 'living' },
+    props: { 'sugar-dissolve': 'physical', 'copper-conduct': 'physical', 'sugar-burn': 'chemical', 'choco-melt': 'physical', 'iron-rust': 'chemical' }
   };
-  for (const mode of ['origin', 'living', 'props']) {
-    await pick(page, 'tabs', mode);
-    for (const [card, bucket] of Object.entries(board[mode])) await tap(page, '[data-card="' + card + '"][data-bucket="' + bucket + '"]');
-  }
+  const sort = async (mode) => { for (const [card, bucket] of Object.entries(board[mode])) await tap(page, '[data-card="' + card + '"][data-bucket="' + bucket + '"]'); };
+  await pick(page, 'tabs', 'origin'); await sort('origin');
+  await waitTask(page, 'sort-origin');
+  await pick(page, 'tabs', 'living'); await tap(page, '[data-role="other-set"]'); await sort('living');   // the second set of cards
+  await waitTask(page, 'sort-living');
+  await pick(page, 'tabs', 'props'); await sort('props');
   await waitAll(page, 'c6-substances', ['sort-origin', 'sort-living', 'sort-props', 'full-board']);
 };
 
