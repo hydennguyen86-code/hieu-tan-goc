@@ -1,162 +1,148 @@
 /* b8-skin-temperature - Skin and thermoregulation (Science 8, Chapter VII, Lesson 39, SGK KHTN 8 KNTT pp. 160-164).
  * Reuses drawing helpers from lessons/b8-skin-temperature/widgets.js so pictures and lab stay consistent.
+ * Nguồn y khoa (đọc 24/12/2026; chỉ lấy ý, lời tự viết):
+ *   say nắng: https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/ , https://medlineplus.gov/ency/article/000056.htm
+ *   bỏng: https://www.nhs.uk/conditions/burns-and-scalds/ , https://www.nhs.uk/conditions/burns-and-scalds/treatment/ , https://www.mayoclinic.org/first-aid/first-aidburns/basics/art-20056649
+ *   quạt khi quá nóng: https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health ; mụn: https://www.nhs.uk/conditions/acne/causes/
  */
 (function (root) {
   'use strict';
   var KL = root.KL, T = KL.svg.t, arrow = KL.svg.arrow;
   var M = KL.widgets['b8-skin-temperature/thermo-lab'].model, D = M.draw;
-  var INK = '#1e293b', MUTED = '#64748b', HEAT = '#ea580c', COLD = '#2563eb', GREEN = '#15803d', TEAL = '#0f766e';
+  var INK = '#1e293b', MUTED = '#475569', HEAT = '#c2410c', COLD = '#1d4ed8', GREEN = '#15803d', TEAL = '#0f766e';
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
   function pic(inner, h) {
-    h = h || 230;
+    h = h || 260;
     return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
   }
-  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 18, weight: 700, fill: color || INK, anchor: anchor }); }
-  function box(x, y, w, h, stroke, fill) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14" fill="' + (fill || '#fff') + '" stroke="' + stroke + '" stroke-width="2.5"/>'; }
+  function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 23, weight: 700, fill: color || INK, anchor: anchor || 'middle' }); }
 
-  /* ---------------- figures ---------------- */
-  var picHot = pic(D.thermoSvg('hot'), 260);
-  var picCold = pic(D.thermoSvg('cold'), 260);
-  var picLayers = pic(D.layersSvg({ active: 'dermis' }), 270);
-  var picClean = pic(D.careSvg('clean'), 210);
-  var picDirty = pic(D.careSvg('dirty'), 210);
-  var picNerveSkin = pic(
-    box(16, 40, 108, 114, HEAT, '#ffedd5') + lab(70, 84, 'Thụ quan', 'Receptors', HEAT, 18) + lab(70, 122, 'ở da', 'in skin', INK, 18) +
-    arrow(126, 96, 152, 96, COLD, 5) +
-    box(154, 40, 96, 114, COLD, '#dbeafe') + lab(202, 84, 'Não bộ', 'Brain', COLD, 18) + lab(202, 122, 'xử lí', 'decides', INK, 18) +
-    arrow(252, 96, 278, 96, GREEN, 5) +
-    box(280, 40, 104, 114, GREEN, '#dcfce7') + lab(332, 84, 'Mạch, mồ hôi', 'Vessels, sweat', GREEN, 18) + lab(332, 122, '& run cơ', '& shiver', INK, 18) +
-    lab(200, 198, 'Phản xạ thần kinh điều hoà thân nhiệt', 'Nervous reflex regulates temperature', INK, 18), 224);
+  /* ---------------- figures (>=23px VI/shared, real anatomical/physical drawings) ---------------- */
+  var picHot = pic(D.thermoSvg('hot'), 296);
+  var picCold = pic(D.thermoSvg('cold'), 296);
+  var picLayers = pic(D.layersSvg(), 304);
+  var picFat = pic(D.layersSvg({ active: 'fat' }), 304);
+  var picClean = pic(D.careSvg('clean'), 290);
 
   /* ---- open-source idea batch 1 (OpenSciEd 6.2 / 6.3, idea only; drawings and wording our own) ---- */
-  var BLOOD = '#dc2626', SWEAT = '#2563eb', SKY = '#0ea5e9', EPI = '#fed7aa', EPI_EDGE = '#c2410c', DERM = '#fecdd3', DERM_EDGE = '#e11d48', HAIR = '#78350f';
+  var BLOOD = '#dc2626', SWEAT = '#0284c7', EPI = '#fed7aa', EPI_EDGE = '#c2410c', DERM = '#fecdd3', DERM_EDGE = '#e11d48', HAIR = '#78350f', MUSCLE = '#be123c';
   function path(d, color, w, extra) { return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (extra || '') + '/>'; }
   function dot(cx, cy, r, fill, cls) { return '<circle' + (cls ? ' class="' + cls + '"' : '') + ' cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + fill + '"/>'; }
-  /* wavy arrow going straight up from (x, y1) to (x, y2) */
-  function waveUp(x, y1, y2, color, w, cls, dash) {
-    var d = 'M' + x + ',' + y1, n = Math.max(2, Math.round((y1 - y2 - 8) / 10)), step = (y1 - y2 - 8) / n;
-    for (var i = 0; i < n; i++) d += ' Q' + (x + (i % 2 ? -6 : 6)) + ',' + (y1 - step * (i + 0.5)).toFixed(1) + ' ' + x + ',' + (y1 - step * (i + 1)).toFixed(1);
-    return '<g' + (cls ? ' class="' + cls + '"' : '') + '>' + path(d, color, w, dash ? ' stroke-dasharray="5 5"' : '') + arrow(x, y2 + 8, x, y2, color, w) + '</g>';
-  }
-  /* wavy arrow going right from (x1, y) to (x2, y) */
-  function waveRight(x1, x2, y, color, w, cls) {
-    var d = 'M' + x1 + ',' + y, n = Math.max(2, Math.round((x2 - x1 - 8) / 14)), step = (x2 - x1 - 8) / n;
-    for (var i = 0; i < n; i++) d += ' Q' + (x1 + step * (i + 0.5)).toFixed(1) + ',' + (y + (i % 2 ? 7 : -7)) + ' ' + (x1 + step * (i + 1)).toFixed(1) + ',' + y;
-    return '<g' + (cls ? ' class="' + cls + '"' : '') + '>' + path(d, color, w) + arrow(x2 - 8, y, x2, y, color, w) + '</g>';
-  }
-  function sun(cx, cy) {
-    var s = '';
-    for (var k = 0; k < 8; k++) {
-      var a = k * Math.PI / 4;
-      s += path('M' + (cx + 15 * Math.cos(a)).toFixed(1) + ',' + (cy + 15 * Math.sin(a)).toFixed(1) + ' L' + (cx + 21 * Math.cos(a)).toFixed(1) + ',' + (cy + 21 * Math.sin(a)).toFixed(1), '#f59e0b', 3);
-    }
-    return s + dot(cx, cy, 11, '#fbbf24');
-  }
+  function num(x, y, s, color, size) { return T(x, y, s, s, { size: size || 23, weight: 700, fill: color, anchor: 'middle' }); }
+  function rect(x, y, w, h, fill, stroke, r, k) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (k || 2) + '"/>'; }
+  function ring(x, y, r, fill, stroke, w, cls) { return '<circle' + (cls ? ' class="' + cls + '"' : '') + ' cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + w + '"/>'; }
+  function wet(x, y, r) { return ring(x, y, r || 5, '#38bdf8', '#0284c7', 1.5, 'sweat-drop'); }
+  function thermometer(x, h, color) { return rect(x - 9, 34, 18, 104, '#fff', INK, 9, 2.5) + '<rect x="' + (x - 4) + '" y="' + (138 - h) + '" width="8" height="' + h + '" rx="3" fill="' + color + '"/>' + ring(x, 146, 15, color, INK, 2.5); }
 
-  /* Mục 1: hot | cold skin cross-sections side by side. Hair, sweat gland and capillary sit at the same heights in both columns. */
+  /* Hook: cold outside, hot outside, the same inside; nothing about how */
+  var picHook = pic(thermometer(48, 30, COLD) + thermometer(352, 88, HEAT) +
+    ring(200, 66, 38, '#fde8d0', '#d6a77a', 3) + dot(187, 60, 4, INK) + dot(213, 60, 4, INK) + path('M188,80 Q200,90 212,80', INK, 3) +
+    num(106, 62, '12 °C', COLD) + num(296, 62, '38 °C', HEAT) + lab(200, 134, 'Trong cơ thể', 'Inside the body', BLOOD) + num(200, 192, '~37 °C', BLOOD, 26) +
+    lab(200, 232, 'Nhờ cơ quan nào?', 'Thanks to which organ?', INK), 268);
+  var picInOut = pic(thermometer(48, 30, COLD) + thermometer(352, 88, HEAT) +
+    ring(200, 66, 38, '#fde8d0', '#d6a77a', 3) + dot(187, 60, 4, INK) + dot(213, 60, 4, INK) + path('M188,80 Q200,90 212,80', INK, 3) +
+    num(106, 62, '12 °C', COLD) + num(296, 62, '38 °C', HEAT) + lab(200, 134, 'Trong cơ thể', 'Inside the body', BLOOD) + num(200, 192, '~37 °C', BLOOD, 26), 214);
+
+  /* Mục 1: hot | cold skin cross-sections side by side (>=23px VI, >=18px EN, exact test labels & heights) */
   function skinColumn(hot) {
-    var x0 = hot ? 12 : 206, cx = x0 + 91, c = hot ? HEAT : COLD, s = '';
+    var x0 = hot ? 6 : 210, cx = x0 + 92, c = hot ? HEAT : COLD, s = '';
     s += '<g class="col" data-env="' + (hot ? 'hot' : 'cold') + '">';
-    s += '<rect x="' + x0 + '" y="8" width="182" height="258" rx="12" fill="#fff" stroke="' + c + '" stroke-width="2.5"/>';
-    s += '<path d="M' + (x0 + 1.25) + ',60 L' + (x0 + 1.25) + ',20 Q' + (x0 + 1.25) + ',9.25 ' + (x0 + 12) + ',9.25 L' + (x0 + 170) + ',9.25 Q' + (x0 + 180.75) + ',9.25 ' + (x0 + 180.75) + ',20 L' + (x0 + 180.75) + ',60 Z" fill="' + (hot ? '#ffedd5' : '#dbeafe') + '"/>';
-    s += lab(cx, 32, hot ? 'Trời nóng (38 °C)' : 'Trời lạnh (10 °C)', hot ? 'Hot (38 °C)' : 'Cold (10 °C)', c, 18);
-    /* skin: epidermis 98..108, dermis 108..156 */
-    s += '<rect x="' + (x0 + 8) + '" y="98" width="166" height="10" fill="' + EPI + '" stroke="' + EPI_EDGE + '" stroke-width="1.5"/>';
-    s += '<rect x="' + (x0 + 8) + '" y="108" width="166" height="48" fill="' + DERM + '" stroke="' + DERM_EDGE + '" stroke-width="1.5"/>';
-    /* capillary loop (y ~ 140): thick = dilated, thin = constricted */
-    s += path('M' + (x0 + 24) + ',154 L' + (x0 + 24) + ',134 Q' + (x0 + 24) + ',118 ' + (x0 + 44) + ',118 Q' + (x0 + 64) + ',118 ' + (x0 + 64) + ',134 L' + (x0 + 64) + ',154', BLOOD, hot ? 9 : 3.5, ' class="capillary" data-state="' + (hot ? 'dilated' : 'constricted') + '"');
-    /* hair (y ~ 72 at the tip): leaning when the hair muscle relaxes, upright with a goosebump when it contracts */
-    s += '<ellipse cx="' + (x0 + 104) + '" cy="146" rx="6" ry="9" fill="#fde68a" stroke="' + HAIR + '" stroke-width="1.5"/>';
-    if (hot) s += path('M' + (x0 + 104) + ',146 Q' + (x0 + 108) + ',104 ' + (x0 + 136) + ',70', HAIR, 4, ' class="hair" data-state="relaxed"');
+    s += '<rect x="' + x0 + '" y="6" width="184" height="338" rx="12" fill="#fff" stroke="' + c + '" stroke-width="2.5"/>';
+    s += '<path d="M' + (x0 + 1.25) + ',70 L' + (x0 + 1.25) + ',18 Q' + (x0 + 1.25) + ',7.25 ' + (x0 + 12) + ',7.25 L' + (x0 + 172) + ',7.25 Q' + (x0 + 182.75) + ',7.25 ' + (x0 + 182.75) + ',18 L' + (x0 + 182.75) + ',70 Z" fill="' + (hot ? '#ffedd5' : '#dbeafe') + '"/>';
+    s += lab(cx, 34, hot ? 'Nóng 38 °C' : 'Lạnh 10 °C', hot ? 'Hot, 38 °C' : 'Cold, 10 °C', c, 23);
+    /* skin: epidermis 114..124, dermis 124..172 */
+    s += '<rect x="' + (x0 + 8) + '" y="114" width="168" height="10" fill="' + EPI + '" stroke="' + EPI_EDGE + '" stroke-width="1.5"/>';
+    s += '<rect x="' + (x0 + 8) + '" y="124" width="168" height="48" fill="' + DERM + '" stroke="' + DERM_EDGE + '" stroke-width="1.5"/>';
+    /* capillary loop (y ~ 156): thick = dilated, thin = constricted */
+    s += path('M' + (x0 + 22) + ',170 L' + (x0 + 22) + ',150 Q' + (x0 + 22) + ',134 ' + (x0 + 42) + ',134 Q' + (x0 + 62) + ',134 ' + (x0 + 62) + ',150 L' + (x0 + 62) + ',170', BLOOD, hot ? 9 : 3.5, ' class="capillary" data-state="' + (hot ? 'dilated' : 'constricted') + '"');
+    /* hair follicle + shaft */
+    s += '<ellipse cx="' + (x0 + 102) + '" cy="162" rx="6" ry="9" fill="#fde68a" stroke="' + HAIR + '" stroke-width="1.5"/>';
+    if (hot) s += path('M' + (x0 + 102) + ',162 Q' + (x0 + 106) + ',120 ' + (x0 + 132) + ',86', HAIR, 4, ' class="hair" data-state="relaxed"') + path('M' + (x0 + 105) + ',152 Q' + (x0 + 118) + ',144 ' + (x0 + 128) + ',126', MUSCLE, 3, ' class="hair-muscle"');
     else {
-      s += '<path class="goosebump" d="M' + (x0 + 88) + ',98 Q' + (x0 + 104) + ',84 ' + (x0 + 120) + ',98 Z" fill="' + EPI + '" stroke="' + EPI_EDGE + '" stroke-width="1.5"/>';
-      s += path('M' + (x0 + 104) + ',146 L' + (x0 + 104) + ',66', HAIR, 4, ' class="hair" data-state="upright"');
+      s += '<path class="goosebump" d="M' + (x0 + 86) + ',114 Q' + (x0 + 102) + ',100 ' + (x0 + 118) + ',114 Z" fill="' + EPI + '" stroke="' + EPI_EDGE + '" stroke-width="1.5"/>';
+      s += path('M' + (x0 + 102) + ',162 L' + (x0 + 102) + ',82', HAIR, 4, ' class="hair" data-state="upright"') + path('M' + (x0 + 104) + ',150 Q' + (x0 + 114) + ',140 ' + (x0 + 120) + ',126', MUSCLE, 5, ' class="hair-muscle"');
     }
-    /* sweat gland (y ~ 140) and duct to the surface */
+    /* sweat gland and duct */
     var gland = hot ? SWEAT : '#94a3b8';
-    s += path('M' + (x0 + 152) + ',134 L' + (x0 + 152) + ',98', gland, 3);
-    s += '<circle class="gland" cx="' + (x0 + 152) + '" cy="142" r="9" fill="' + (hot ? '#dbeafe' : '#f1f5f9') + '" stroke="' + gland + '" stroke-width="2.5"/>';
-    if (hot) [[146, 90], [158, 84], [152, 74]].forEach(function (p) { s += dot(x0 + p[0], p[1], 4.5, SWEAT, 'sweat-drop'); });
-    /* heat leaving the skin: 3 thick arrows vs 1 thin arrow */
-    if (hot) [30, 44, 58].forEach(function (dx) { s += '<g class="heat-out">' + arrow(x0 + dx, 94, x0 + dx, 64, HEAT, 5) + '</g>'; });
-    else s += '<g class="heat-out">' + arrow(x0 + 44, 94, x0 + 44, 76, COLD, 2.5) + '</g>';
-    /* the vessel label is two Vietnamese lines (one line does not fit the 182 px column at size 18), English below */
+    s += path('M' + (x0 + 150) + ',150 L' + (x0 + 150) + ',114', gland, 3);
+    s += '<circle class="gland" cx="' + (x0 + 150) + '" cy="158" r="9" fill="' + (hot ? '#dbeafe' : '#f1f5f9') + '" stroke="' + gland + '" stroke-width="2.5"/>';
+    if (hot) [[144, 106], [156, 100], [150, 90]].forEach(function (p) { s += dot(x0 + p[0], p[1], 4.5, SWEAT, 'sweat-drop'); });
+    /* heat leaving the skin */
+    if (hot) [22, 42, 62].forEach(function (dx) { s += '<g class="heat-out">' + arrow(x0 + dx, 110, x0 + dx, 80, HEAT, 4) + '</g>'; });
+    else s += '<g class="heat-out">' + arrow(x0 + 42, 110, x0 + 42, 92, COLD, 2.5) + '</g>';
     var v = hot ? ['Mạch dãn,', 'đổ mồ hôi'] : ['Mạch co,', 'nổi da gà'];
-    s += '<g class="bi-svg"><text class="vi" x="' + cx + '" text-anchor="middle" fill="' + INK + '" font-weight="700" y="174" font-size="18">' + v[0] + '</text>' +
-      '<text class="vi" x="' + cx + '" text-anchor="middle" fill="' + INK + '" font-weight="700" y="194" font-size="18">' + v[1] + '</text>' +
-      '<text class="en" x="' + cx + '" text-anchor="middle" fill="' + INK + '" font-weight="700" y="213" font-size="14">' + (hot ? 'Wide, sweat' : 'Narrow, goosebumps') + '</text></g>';
-    s += lab(cx, 240, hot ? 'Toả nhiều nhiệt' : 'Giữ nhiệt', hot ? 'More heat out' : 'Save heat', c, 18);
+    s += '<g class="bi-svg"><text class="vi" x="' + cx + '" text-anchor="middle" fill="' + INK + '" font-weight="700" y="200" font-size="23">' + v[0] + '</text>' +
+      '<text class="vi" x="' + cx + '" text-anchor="middle" fill="' + INK + '" font-weight="700" y="226" font-size="23">' + v[1] + '</text>' +
+      '<text class="en" x="' + cx + '" text-anchor="middle" fill="' + INK + '" font-weight="700" y="250" font-size="18">' + (hot ? 'Wide vessels,' : 'Narrow vessels,') + '</text>' +
+      '<text class="en" x="' + cx + '" text-anchor="middle" fill="' + INK + '" font-weight="700" y="270" font-size="18">' + (hot ? 'sweating' : 'goosebumps') + '</text></g>';
+    s += lab(cx, 304, hot ? 'Toả nhiệt' : 'Giữ nhiệt', hot ? 'More heat out' : 'Save heat', c, 23);
     return s + '</g>';
   }
-  var picHotCold = pic(skinColumn(true) + skinColumn(false), 274);
+  var picHotCold = pic(skinColumn(true) + skinColumn(false), 350);
 
-  /* Mục 2: two days at 33 °C, dry air vs damp air full of water vapour */
+  /* Mục 2: two days at 33 °C; only the vapour in the air differs, the same sweat on the skin. What happens to the sweat is asked, not shown */
   function dayPanel(damp) {
-    var x0 = damp ? 208 : 14, cx = x0 + 89, c = damp ? HEAT : TEAL, s = '';
-    s += '<g class="day" data-air="' + (damp ? 'damp' : 'dry') + '">';
-    s += '<rect x="' + x0 + '" y="8" width="178" height="206" rx="12" fill="' + (damp ? '#fff7ed' : '#f0fdfa') + '" stroke="' + c + '" stroke-width="2.5"/>';
-    s += sun(x0 + 34, 34) + lab(x0 + 62, 41, '33 °C', '33 °C', HEAT, 18, 'start');
-    s += lab(cx, 78, damp ? 'Nhiều hơi nước' : 'Khô', damp ? 'Damp air' : 'Dry', c, 18);
-    /* water vapour: 3 rows of dots, leaving a clear lane round the one slow evaporation arrow at x0 + 90 */
-    if (damp) for (var r = 0; r < 3; r++) for (var k = 0; k < 8; k++) {
-      var vx = x0 + 14 + k * 20 + (r % 2) * 10;
-      if (Math.abs(vx - (x0 + 90)) > 9) s += dot(vx, 106 + r * 11, 3.5, '#7dd3fc', 'vapour');
-    }
-    s += '<rect x="' + (x0 + 10) + '" y="150" width="158" height="12" rx="3" fill="' + EPI + '" stroke="' + EPI_EDGE + '" stroke-width="1.5"/>';
-    if (damp) {
-      [36, 72, 108, 144].forEach(function (dx) { s += dot(x0 + dx, 143, 7, SWEAT, 'sweat-drop'); });
-      s += waveUp(x0 + 90, 136, 112, HEAT, 3, 'evap', true);
-    } else {
-      [60, 120].forEach(function (dx) { s += dot(x0 + dx, 146, 4, SWEAT, 'sweat-drop'); });
-      [40, 90, 140].forEach(function (dx) { s += waveUp(x0 + dx, 142, 104, HEAT, 4, 'evap'); });
-    }
-    s += lab(cx, 188, damp ? 'Bay hơi chậm' : 'Bay hơi nhanh', damp ? 'Slow evaporation' : 'Fast evaporation', INK, 18);
-    return s + '</g>';
+    var x = damp ? 298 : 102, s = '<g class="day" data-air="' + (damp ? 'damp' : 'dry') + '">', i, n = damp ? 21 : 3;
+    s += rect(x - 88, 12, 176, 190, damp ? '#eff6ff' : '#fffbeb', damp ? '#2563eb' : '#d97706', 14, 3) + num(x, 44, '33 °C', HEAT, 26);
+    for (i = 0; i < n; i++) s += dot(damp ? x - 72 + (i % 7) * 24 : x - 50 + i * 50, damp ? 66 + Math.floor(i / 7) * 24 : 88, 4.5, '#60a5fa', 'vapour');
+    s += rect(x - 78, 164, 156, 22, EPI, EPI_EDGE, 5) + [-48, -16, 16, 48].map(function (d) { return wet(x + d, 157, 6.5); }).join('');
+    return s + lab(x, 230, damp ? 'Nồm ẩm' : 'Hanh khô', damp ? 'Damp air' : 'Dry air', damp ? COLD : '#b45309') + '</g>';
   }
-  var picHumid = pic(dayPanel(false) + dayPanel(true), 222);
+  var picHumid = pic(dayPanel(false) + dayPanel(true) + dot(130, 284, 5, '#60a5fa') + lab(146, 292, 'hơi nước', 'water vapour', COLD, 23, 'start'), 326);
 
-  /* Mục 3: a desk fan blows the damp air off sweaty skin */
-  var fanBlades = [0, 120, 240].map(function (a) {
-    return '<ellipse cx="64" cy="84" rx="9" ry="16" fill="#93c5fd" stroke="' + SWEAT + '" stroke-width="1.5" transform="rotate(' + a + ' 64 100)"/>';
-  }).join('');
-  var picFan = pic(
-    lab(64, 30, 'Gió quạt', 'Fan breeze', SWEAT, 18) +
-    '<circle cx="64" cy="100" r="34" fill="#eff6ff" stroke="' + SWEAT + '" stroke-width="3"/>' + fanBlades + dot(64, 100, 6, SWEAT) +
-    path('M64,134 L64,168', SWEAT, 5) + '<rect x="36" y="168" width="56" height="10" rx="4" fill="' + SWEAT + '"/>' +
-    [84, 108, 132].map(function (y) { return waveRight(112, 250, y, SKY, 3.5, 'wind'); }).join('') +
-    lab(300, 30, 'Hơi nước bị thổi đi', 'Vapour blown away', SKY, 18) +
-    '<rect x="258" y="150" width="122" height="16" rx="4" fill="' + EPI + '" stroke="' + EPI_EDGE + '" stroke-width="1.5"/>' +
-    [278, 302, 326].map(function (x) { return dot(x, 144, 5, SWEAT, 'sweat-drop'); }).join('') +
-    path('M300,136 Q314,98 338,96', SKY, 3) + arrow(330, 96, 338, 96, SKY, 3) +
-    '<g class="vapour-cloud">' + dot(352, 92, 10, '#bae6fd') + dot(367, 86, 12, '#bae6fd') + dot(379, 96, 8, '#bae6fd') + dot(363, 100, 9, '#bae6fd') + '</g>' +
-    '<g class="heat-out">' + arrow(272, 136, 272, 86, HEAT, 5) + '</g>' +
-    lab(290, 196, 'Mồ hôi bay hơi nhanh', 'Faster evaporation', INK, 18), 226);
+  /* Mục 3: an empty room with a fan running; the thermometer reading is only asked */
+  var picFan = (function () {
+    var blades = [-90, 30, 150].map(function (deg) {
+      var a = deg * Math.PI / 180, p = function (r, off) { return (110 + r * Math.cos(a) - off * Math.sin(a)).toFixed(1) + ',' + (84 + r * Math.sin(a) + off * Math.cos(a)).toFixed(1); };
+      return '<path class="blade" d="M' + p(6, 0) + ' C' + p(14, 18) + ' ' + p(40, 14) + ' ' + p(38, 0) + ' C' + p(40, -14) + ' ' + p(14, -18) + ' ' + p(6, 0) + ' Z" fill="#7dd3fc" stroke="' + SWEAT + '" stroke-width="2"/>';
+    }).join('');
+    return pic(rect(14, 14, 372, 176, '#fffbeb', '#d6a77a', 8, 3) + path('M14,168 L386,168', '#d6a77a', 3) + path('M110,128 L110,160 M84,164 L136,164', SWEAT, 7) +
+      ring(110, 84, 44, '#e0f2fe', SWEAT, 3) + blades + ring(110, 84, 7, SWEAT, SWEAT, 1) +
+      [58, 84, 110].map(function (y) { return path('M168,' + y + ' Q182,' + (y - 10) + ' 196,' + y + ' Q210,' + (y + 10) + ' 224,' + y + ' Q238,' + (y - 10) + ' 252,' + y, '#94a3b8', 4, ' class="wind"'); }).join('') +
+      thermometer(328, 64, HEAT) + num(290, 150, '?', '#7c3aed', 36) + lab(200, 222, 'Phòng trống, quạt đang chạy', 'Empty room, fan running', INK), 260);
+  })();
 
-  /* Mục 4: two pieces of evidence lead to the corrected model of sweating */
-  var picSweatModel = pic(
-    box(14, 10, 180, 88, COLD, '#eff6ff') + lab(104, 34, 'Mồ hôi ấm ~37 °C', 'Sweat ~37 °C', COLD, 18) +
-    '<path class="sweat-drop" d="M74,64 Q62,80 66,86 Q74,96 82,86 Q86,80 74,64 Z" fill="' + SWEAT + '"/>' +
-    '<rect x="128" y="62" width="10" height="24" rx="5" fill="#fff" stroke="' + INK + '" stroke-width="1.5"/>' + '<rect x="130.5" y="70" width="5" height="18" fill="' + BLOOD + '"/>' + dot(133, 89, 7, BLOOD) +
-    box(206, 10, 180, 88, HEAT, '#fff7ed') + lab(296, 34, 'Ngày ẩm: vẫn nóng', 'Damp day: still hot', HEAT, 18) +
-    [[226, 66], [242, 78], [226, 88], [258, 66], [258, 90]].map(function (p) { return dot(p[0], p[1], 3, '#7dd3fc', 'vapour'); }).join('') +
-    [[278, 72], [292, 84], [306, 72]].map(function (p) { return dot(p[0], p[1], 5, SWEAT, 'sweat-drop'); }).join('') +
-    '<circle cx="350" cy="78" r="15" fill="#fca5a5" stroke="' + BLOOD + '" stroke-width="2"/>' + dot(344, 74, 2, INK) + dot(356, 74, 2, INK) + path('M344,86 Q350,82 356,86', INK, 2) +
-    arrow(200, 104, 200, 128, GREEN, 5) +
-    box(24, 134, 352, 76, GREEN, '#dcfce7') +
-    waveUp(52, 196, 148, HEAT, 4, 'evap') + waveUp(348, 196, 148, HEAT, 4, 'evap') +
-    lab(200, 168, 'Bay hơi mới mang nhiệt đi', 'Evaporation removes heat', GREEN, 18), 220);
+  /* Mục 4: two hands wet with the same warm water, one open, one wrapped; the result is in the text, the reason is asked */
+  function hand(x, wrap) {
+    var s = rect(x - 34, 64, 68, 62, '#fde8d0', '#d6a77a', 18, 2.5);
+    [-25, -8, 9, 26].forEach(function (d) { var top = Math.abs(d) > 20 ? 38 : 28; s += path('M' + (x + d) + ',70 L' + (x + d) + ',' + top, '#d6a77a', 16) + path('M' + (x + d) + ',72 L' + (x + d) + ',' + top, '#fde8d0', 11); });
+    s += path('M' + (x + 28) + ',108 L' + (x + 43) + ',82', '#d6a77a', 16) + path('M' + (x + 26) + ',110 L' + (x + 43) + ',82', '#fde8d0', 11);
+    [[-18, 84], [2, 96], [18, 82], [-6, 112], [16, 110]].forEach(function (p) { s += wet(x + p[0], p[1]); });
+    if (wrap) s += '<rect class="wrap" x="' + (x - 46) + '" y="12" width="104" height="124" rx="16" fill="#bae6fd" fill-opacity="0.35" stroke="#0284c7" stroke-width="3"/>';
+    return '<g class="hand" data-hand="' + (wrap ? 'wrapped' : 'open') + '">' + s + lab(x, 164, wrap ? 'Tay 2: bọc kín' : 'Tay 1: để hở', wrap ? 'Hand 2: wrapped' : 'Hand 1: open', wrap ? '#0369a1' : INK) + num(x, 218, '37 °C', HEAT) + '</g>';
+  }
+  var picWrap = pic(hand(104, false) + hand(296, true) + lab(200, 254, 'Cùng thấm nước ấm', 'Both wet with warm water', INK), 290);
 
+  /* a2: sun, skin and three sweat glands; who tells them is only asked */
+  var picSweatAsk = pic(ring(56, 50, 22, '#fbbf24', '#d97706', 2.5) + [0, 1, 2, 3, 4, 5, 6, 7].map(function (k) {
+    var c = Math.cos(k * Math.PI / 4), n = Math.sin(k * Math.PI / 4);
+    return path('M' + (56 + 29 * c).toFixed(1) + ',' + (50 + 29 * n).toFixed(1) + ' L' + (56 + 38 * c).toFixed(1) + ',' + (50 + 38 * n).toFixed(1), '#d97706', 4);
+  }).join('') + rect(20, 112, 360, 22, EPI, EPI_EDGE, 4) + rect(20, 134, 360, 80, DERM, DERM_EDGE, 4) +
+    [110, 200, 290].map(function (x) { return ring(x, 184, 16, '#fef3c7', '#b45309', 2.5, 'gland') + path('M' + x + ',168 L' + x + ',112', '#b45309', 4) + wet(x, 102, 6.5); }).join('') +
+    num(245, 74, '?', '#7c3aed', 40) + lab(200, 242, 'Ai báo cho tuyến mồ hôi?', 'Who tells the sweat glands?', INK), 276);
+
+  /* key point 4: a phone calling 115 */
+  var pic115 = pic(rect(150, 24, 100, 156, '#1e293b', '#0f172a', 16, 3) + rect(160, 42, 80, 112, '#fff', '#94a3b8', 6, 2) + num(200, 108, '115', '#b91c1c', 34) + dot(200, 168, 6, '#94a3b8') +
+    lab(200, 212, 'Gọi người lớn và 115', 'Get an adult, call 115', '#b91c1c'), 246);
+
+  /* Summary visual map (mini icons, >=23px) */
   var mapPic = pic(
-    box(16, 16, 368, 56, HEAT, '#ffedd5') + lab(200, 50, 'DA VÀ ĐIỀU HOÀ THÂN NHIỆT', 'SKIN & THERMOREGULATION', HEAT, 20) +
-    box(16, 88, 176, 114, TEAL, '#ccfbf1') + lab(104, 126, '3 lớp của da', '3 skin layers', TEAL, 18) + lab(104, 166, 'Biểu bì, bì, mỡ', 'Epidermis, dermis, fat', INK, 18) +
-    box(208, 88, 176, 114, COLD, '#dbeafe') + lab(296, 126, 'Thân nhiệt ~37 °C', 'Body ~37 °C', COLD, 18) + lab(296, 166, 'Nóng dãn, lạnh co', 'Hot dilate, cold narrow', INK, 18) +
-    box(16, 218, 368, 88, GREEN, '#dcfce7') + lab(200, 254, 'Giữ da sạch (diệt ~85% vi khuẩn)', 'Keep skin clean (~85% bacteria killed)', GREEN, 18) + lab(200, 286, 'Chống nắng nóng, giữ ấm đúng cách', 'Guard against heat and cold safely', INK, 18), 324);
+    '<rect x="28" y="34" width="44" height="10" rx="2" fill="' + EPI + '" stroke="' + EPI_EDGE + '" stroke-width="1.5"/>' +
+    '<rect x="28" y="44" width="44" height="18" rx="2" fill="' + DERM + '" stroke="' + DERM_EDGE + '" stroke-width="1.5"/>' +
+    '<rect x="28" y="62" width="44" height="12" rx="2" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>' +
+    lab(90, 58, 'Da có 3 lớp', 'Skin has 3 layers', TEAL, 23, 'start') +
+    '<rect x="44" y="104" width="12" height="36" rx="6" fill="#fff" stroke="' + HEAT + '" stroke-width="2"/><circle cx="50" cy="144" r="9" fill="' + BLOOD + '"/>' +
+    lab(90, 130, 'Thân nhiệt: ~37 °C', 'Body: about 37 °C', COLD, 23, 'start') +
+    path('M50,178 Q34,200 38,210 Q50,226 62,210 Q66,200 50,178 Z', SWEAT, 3) +
+    lab(90, 202, 'Nóng: dãn mạch, mồ hôi', 'Hot: wide vessels, sweat', HEAT, 23, 'start') +
+    path('M32,280 Q50,260 68,280 M50,270 L50,248', HAIR, 4) +
+    lab(90, 274, 'Lạnh: co mạch, da gà', 'Cold: narrow, goosebumps', COLD, 23, 'start'), 314);
 
   KL.registerLesson({
     id: 'b8-skin-temperature',
-    version: 4,
+    version: 5,
     minutes: 30,
     summary: q('Nhận biết cấu tạo 3 lớp và vai trò của da; giải thích cơ chế đổ mồ hôi, co dãn mạch máu và run cơ khi nóng hoặc lạnh.',
       'Learn the 3 skin layers and their roles, and explain sweating, vessel responses and shivering in hot or cold weather.'),
@@ -187,29 +173,27 @@
       hook: {
         scenario: q('Dù ngoài trời mùa đông xuống 12 °C hay mùa hè nắng gắt 38 °C, nhiệt độ bên trong cơ thể người khoẻ mạnh vẫn ổn định quanh 37 °C.',
           'Whether winter air drops to 12 °C or summer heat climbs to 38 °C, a healthy human body stays steady near 37 °C.'),
-        figure: { svg: picHot, alt: q('Khi trời nóng, mao mạch dưới da dãn rộng và tuyến mồ hôi tiết mồ hôi để tăng toả nhiệt.', 'In hot weather, skin capillaries widen and sweat glands release sweat to boost heat loss.') },
+        figure: { svg: picHook, alt: q('Ngoài trời 12 °C và 38 °C, trong cơ thể vẫn khoảng 37 °C.', 'Outside it is 12 °C or 38 °C, yet inside the body stays about 37 °C.') },
         prompt: q('Cơ quan nào đóng vai trò quan trọng nhất trong việc toả nhiệt và giữ nhiệt cho cơ thể?', 'Which organ plays the largest role in releasing or conserving body heat?'),
         options: [
           { text: q('Làn da dưới sự điều khiển của hệ thần kinh', 'The skin, directed by the nervous system') },
-          { text: q('Dạ dày và ruột non của hệ tiêu hoá', 'The stomach and small intestine') },
-          { text: q('Bóng đái (bàng quang) của hệ bài tiết', 'The bladder of the urinary system') },
-          { text: q('Các xương dài ở tay và chân', 'The long bones in the arms and legs') }
+          { text: q('Tim, vì tim bơm máu nóng đi khắp cơ thể', 'The heart, because it pumps warm blood everywhere') },
+          { text: q('Phổi, vì hơi thở ra lúc nào cũng ấm', 'The lungs, because the breath we let out is always warm') },
+          { text: q('Dạ dày, vì thức ăn nóng làm ấm người', 'The stomach, because hot food warms the body') }
         ],
         answer: 0,
-        reveal: q('Da giữ vai trò quan trọng nhất trong điều hoà thân nhiệt nhờ mao mạch dưới da, tuyến mồ hôi và cơ chân lông, tất cả đều là phản xạ do hệ thần kinh chỉ huy.',
-          'Skin plays the key role in thermoregulation via capillaries, sweat glands and hair muscles—all controlled as reflexes by the nervous system.')
+        reveal: q('Da giữ vai trò lớn nhất: nhờ mạch máu, tuyến mồ hôi và cơ chân lông, da giúp cơ thể toả bớt hoặc giữ lại nhiệt. Con xem kĩ ở phần sau.', 'Skin plays the largest part: with its vessels, sweat glands and hair muscles it helps the body let heat out or keep it in. You will look closer next.')
       },
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: q('Con làm lần lượt ba phần của mô hình: dự đoán rồi thử da khi trời nóng và trời lạnh, xem cấu tạo 3 lớp da và so sánh khả năng diệt vi khuẩn của da sạch với da bẩn.',
-          'Work through all three tabs: predict and test skin in hot vs cold air, inspect the 3 skin layers, and compare clean vs dirty skin.'),
+        intro: q('Con làm đủ ba phần: dự đoán rồi quan sát da khi nóng và lạnh, tìm 3 lớp da (nút đã xáo trộn) và xem thí nghiệm minh hoạ về da sạch.', 'Work through all three tabs: predict, then compare skin in hot and cold air; find the 3 skin layers (shuffled buttons); and view the skin hygiene experiment.'),
         widget: 'b8-skin-temperature/thermo-lab',
         tasks: [
           { id: 'predict', auto: true, text: q('Ở phần **1. Trời nóng và lạnh**, con chọn dự đoán trước về mao mạch dưới da khi trời nóng.', 'In **1. Hot and cold**, predict first how skin capillaries react to heat.') },
-          { id: 'thermo', auto: true, text: q('Bấm thử cả **Trời nóng (38 °C)** và **Trời lạnh (10 °C)** để so sánh.', 'Test both **Hot (38 °C)** and **Cold (10 °C)** modes to compare.') },
-          { id: 'layers', auto: true, text: q('Ở phần **2. 3 lớp của da**, con bấm xem đủ cả 3 lớp từ ngoài vào trong.', 'In **2. 3 skin layers**, inspect all 3 layers from outside in.') },
-          { id: 'care', auto: true, text: q('Ở phần **3. Giữ da sạch**, con so sánh tỉ lệ diệt vi khuẩn của da sạch và da bẩn.', 'In **3. Clean skin**, compare bacteria killed by clean vs dirty skin.') }
+          { id: 'thermo', auto: true, text: q('Bấm thử cả **Trời nóng (38 °C)** và **Trời lạnh (10 °C)** để quan sát sự thay đổi.', 'Test both **Hot (38 °C)** and **Cold (10 °C)** modes to compare the changes.') },
+          { id: 'layers', auto: true, text: q('Ở phần **2. 3 lớp của da**, con bấm xem đủ cả 3 lớp trên mặt cắt da.', 'In **2. 3 skin layers**, inspect all 3 layers on the skin cross-section.') },
+          { id: 'care', auto: true, text: q('Ở phần **3. Giữ da sạch**, con bấm so sánh cả da sạch và da chưa rửa.', 'In **3. Clean skin**, compare both clean and unwashed skin.') }
         ]
       },
 
@@ -218,75 +202,73 @@
         blocks: [
           { type: 'text', text: q('Da bao bọc toàn bộ cơ thể với 4 vai trò chính: **bảo vệ** (chống va đập, vi khuẩn, mất nước), **điều hoà thân nhiệt**, **nhận biết kích thích** và **bài tiết** mồ hôi.',
             'Skin covers the whole body with 4 main roles: **protection** (impacts, microbes, water loss), **thermoregulation**, **sensing stimuli** and **excreting** sweat.') },
-          { type: 'chain', title: q('Cấu tạo 3 lớp của da từ ngoài vào trong', 'Three layers of skin from outside in'), items: [
-            { svg: picLayers, alt: q('Ba lớp của da: lớp biểu bì ở ngoài, lớp bì ở giữa và lớp mỡ dưới da ở trong cùng.', 'Three layers of skin: outer epidermis, middle dermis and inner fat layer.'),
-              text: q('**Lớp biểu bì** ở ngoài chắn vi khuẩn; **lớp bì** chứa mạch máu, tuyến mồ hôi, thụ quan.', 'Outer **epidermis** blocks microbes; **dermis** holds blood vessels, sweat glands and receptors.') },
-            { svg: picClean, alt: q('Lớp mỡ dưới da cách nhiệt và da sạch giúp diệt khoảng 85 phần trăm vi khuẩn.', 'Subcutaneous fat insulates heat and clean skin kills about 85 percent of bacteria.'),
-              text: q('**Lớp mỡ dưới da** cách nhiệt giữ ấm và làm lớp đệm giảm va đập cơ học.', '**Subcutaneous fat** insulates body heat and cushions mechanical impacts.') }
+          { type: 'chain', title: q('Việc của từng lớp da', 'What each skin layer does'), items: [
+            { svg: picLayers, alt: q('Mặt cắt giải phẫu 3 tầng của da gồm biểu bì, lớp bì và tầng mỡ.', 'Anatomical cross-section of 3 skin layers: epidermis, dermis and fat.'),
+              text: q('**Biểu bì** ở ngoài cùng ngăn vi khuẩn. **Lớp bì** ở dưới có tuyến mồ hôi, cơ chân lông và thụ quan.', 'The outer **epidermis** keeps microbes out. The **dermis** below holds sweat glands, hair muscles and receptors.') },
+            { svg: picFat, alt: q('Lớp mỡ dưới da, nằm dưới lớp bì.', 'The fat layer under the skin, below the dermis.'),
+              text: q('**Lớp mỡ dưới da** giúp giữ ấm. Độ dày của lớp này khác nhau ở từng chỗ trên cơ thể.', 'The **fat layer under the skin** helps keep us warm. Its thickness differs from place to place on the body.') }
           ] },
           { type: 'check', question: { id: 'b8-st-c1', type: 'mcq', kind: 'explain',
-            prompt: q('Tuyến mồ hôi, mạch máu nhỏ và các thụ quan cảm giác nằm tập trung ở lớp nào của da?', 'Which skin layer holds sweat glands, small blood vessels and sensory receptors?'),
+            prompt: q('Biểu bì không có mạch máu. Con bị xước nhẹ ở đầu gối và thấy rớm máu. Vết xước đã chạm tới ít nhất lớp nào?', 'The epidermis has no blood vessels. You graze your knee and see a little blood. Which layer has the graze reached, at the very least?'),
             options: [
-              { text: q('Tầng sừng ngoài cùng của lớp biểu bì', 'The outer dead horny layer of the epidermis'), feedback: q('Tầng sừng gồm các tế bào chết xếp sát nhau để bảo vệ, không có mạch máu.', 'The horny layer consists of dead protective cells with no blood vessels.') },
-              { text: q('Lớp bì nằm ở giữa của da', 'The middle dermis layer of the skin'), correct: true, feedback: q('Đúng rồi. Lớp bì chứa mạch máu, dây thần kinh, thụ quan, tuyến mồ hôi và cơ chân lông.', 'Right. The dermis houses vessels, nerves, receptors, sweat glands and hair muscles.') },
-              { text: q('Lớp mỡ dưới da nằm sâu bên trong', 'The deep subcutaneous fat layer underneath'), feedback: q('Lớp mỡ dưới da chủ yếu chứa tế bào mỡ để cách nhiệt và giảm va đập.', 'Subcutaneous fat mainly holds fat cells for insulation and cushioning.') }
+              { text: q('Chỉ lớp biểu bì bên ngoài', 'Only the outer epidermis'), feedback: q('Biểu bì không có mạch máu, nên xước ở đó thôi thì không chảy máu.', 'The epidermis has no blood vessels, so a graze there alone does not bleed.') },
+              { text: q('Lớp bì, nơi có mạch máu', 'The dermis, with its vessels'), correct: true, feedback: q('Có máu nghĩa là đã chạm tới mạch máu nhỏ trong lớp bì.', 'Blood means the graze reached the small vessels in the dermis.') },
+              { text: q('Lớp mỡ nằm ở sâu nhất', 'The deepest layer, the fat'), feedback: q('Chưa cần sâu tới lớp mỡ đã có máu, vì lớp bì ở phía trên có mạch máu.', 'It need not go as deep as the fat: the dermis above it already has vessels.') }
             ],
-            explain: q('Lớp bì là nơi tập trung mạch máu, dây thần kinh, thụ quan, tuyến mồ hôi, tuyến nhờn và cơ co chân lông.', 'The dermis contains blood vessels, nerves, receptors, sweat and oil glands, and hair muscles.') } },
+            explain: q('Rửa vết xước bằng nước sạch rồi che lại, và cho người lớn xem. Vết sâu hoặc máu chảy không ngừng thì ấn chặt bằng vải sạch và gọi người lớn ngay.', 'Rinse a graze with clean water, cover it and show an adult. If it is deep or keeps bleeding, press firmly with a clean cloth and call an adult at once.') } },
           { type: 'chain', title: q('Cơ chế điều hoà thân nhiệt khi nóng và khi lạnh', 'Thermoregulation in hot and cold weather'), items: [
-            { svg: picHot, alt: q('Trời nóng: mao mạch dãn, cơ chân lông dãn, tiết mồ hôi làm tăng toả nhiệt.', 'Hot: capillaries widen, hair relaxes and sweat evaporates to increase heat loss.'),
-              text: q('**Trời nóng**: mao mạch dưới da **dãn**, **đổ mồ hôi** bay hơi mang nhiệt ra ngoài → **tăng toả nhiệt**.', '**Hot**: skin capillaries **widen** and **sweat** evaporates, carrying heat out → **more heat loss**.') },
-            { svg: picCold, alt: q('Trời lạnh: mao mạch co, cơ chân lông co nổi da gà, không tiết mồ hôi và run cơ sinh nhiệt.', 'Cold: capillaries narrow, goosebumps form, no sweat and shivering generates heat.'),
-              text: q('**Trời lạnh**: mao mạch **co**, nổi da gà → **giảm toả nhiệt**; lạnh quá sẽ **run cơ** để **tăng sinh nhiệt**.', '**Cold**: capillaries **narrow** and goosebumps form → **less heat loss**; **shivering** adds heat.') }
+            { svg: picHot, alt: q('Trời nóng 38 °C: mạch máu dãn rộng, mồ hôi tiết ra bề mặt da để toả nhiệt.', 'Hot 38 °C: capillaries widen and sweat reaches the surface to release heat.'),
+              text: q('**Trời nóng**: mạch máu dưới da **dãn**, da **đổ mồ hôi**. Mồ hôi bay hơi lấy nhiệt của da nên cơ thể mát đi.', '**Hot**: skin vessels **widen** and we **sweat**. Sweat takes heat from the skin as it evaporates, so the body cools.') },
+            { svg: picCold, alt: q('Trời lạnh 10 °C: mạch co hẹp, cơ chân lông co làm nổi da gà, giữ nhiệt.', 'Cold 10 °C: capillaries narrow and hair muscles contract to cause goosebumps.'),
+              text: q('**Trời lạnh**: mạch máu dưới da **co**, nổi da gà để mất ít nhiệt hơn; lạnh nữa thì người **run**.', '**Cold**: skin vessels **narrow** and goosebumps form to lose less heat; if colder still, we **shiver**.') }
           ] },
           { type: 'figure', id: 'b8-st-hot-cold-compare', svg: picHotCold,
             alt: q('Mặt cắt da đặt cạnh nhau: bên trái trời nóng 38 °C mạch dãn, đổ mồ hôi, toả nhiều nhiệt; bên phải trời lạnh 10 °C mạch co, nổi da gà, giữ nhiệt.',
               'Side-by-side skin cross-sections: left hot 38 °C with wide vessels, sweat and high heat loss; right cold 10 °C with narrow vessels, goosebumps and heat saved.'),
-            caption: q('Trời nóng: mạch dãn, tiết mồ hôi tăng toả nhiệt. Trời lạnh: mạch co, nổi da gà, không tiết mồ hôi giữ nhiệt.',
-              'In heat, vessels widen and sweat increases heat loss. In cold, vessels narrow, goosebumps form and sweating stops to save heat.') },
-          { type: 'callout', kind: 'myth', text: q('**"Đổ mồ hôi mát là vì nước mồ hôi lạnh như nước đá."** Không đúng. Mồ hôi mới tiết ra ấm gần bằng thân nhiệt; nó làm mát cơ thể là nhờ **bay hơi** trên da và mang theo nhiệt ra ngoài.',
-            '**"Sweat cools us because it comes out ice-cold."** Not true. Fresh sweat is near body temperature; cooling happens because **evaporation** absorbs heat from the skin.') },
+            caption: q('Trời nóng: mạch dãn và đổ mồ hôi để toả nhiệt. Trời lạnh: mạch co và nổi da gà để giữ nhiệt.',
+              'In heat, vessels widen and we sweat to lose heat. In cold, vessels narrow and goosebumps form to save heat.') },
+          { type: 'callout', kind: 'myth', text: q('**"Đổ mồ hôi mát vì mồ hôi lạnh như nước đá."** Không đúng. Mồ hôi mới tiết ra ấm gần bằng thân nhiệt. Con dùng ý này cho hai câu dưới đây.', '**"Sweat cools because it comes out ice-cold."** Not true. Fresh sweat is close to body temperature. Use this idea in the next two questions.') },
           { type: 'check', question: { id: 'b8-st-c2', type: 'mcq', kind: 'explain',
-            prompt: q('Vì sao đổ mồ hôi lại giúp làm mát cơ thể khi trời nắng nóng hoặc khi chạy bộ?', 'Why does sweating cool the body on a hot day or during a run?'),
+            prompt: q('Chạy nhanh, mồ hôi chảy thành giọt rồi rơi xuống đất. Những giọt đã rơi có làm mát da nhiều không?', 'You run hard and sweat drips off you onto the ground. Do the drops that fell cool your skin much?'),
             options: [
-              { text: q('Vì mồ hôi mới tiết ra có nhiệt độ lạnh như nước đá', 'Because fresh sweat leaves the gland as cold as ice water'), feedback: q('Mồ hôi mới tiết ra ấm gần bằng thân nhiệt, không lạnh như nước đá.', 'Fresh sweat starts near body temperature, not ice-cold.') },
-              { text: q('Vì mồ hôi bay hơi trên da sẽ mang theo nhiệt ra ngoài', 'Because evaporating sweat carries heat away from the skin'), correct: true, feedback: q('Chính xác. Quá trình bay hơi của mồ hôi thu nhiệt từ bề mặt da giúp hạ nhiệt cơ thể.', 'Exactly. Evaporating sweat absorbs heat from the skin surface and cools you.') },
-              { text: q('Vì mồ hôi làm mao mạch dưới da co chặt chặn máu chảy tới', 'Because sweat narrows skin capillaries to block blood flow'), feedback: q('Khi nóng, mao mạch dưới da dãn rộng chứ không co lại.', 'In heat, skin capillaries widen rather than narrow.') }
+              { text: q('Có, vì mỗi giọt mang hết nhiệt của người đi', 'Yes, because every drop carries off all your heat'), feedback: q('Giọt mồ hôi chỉ ấm bằng da. Rơi đi khi còn lỏng thì nó mang theo rất ít nhiệt.', 'A drop of sweat is only as warm as your skin. Falling off while still liquid, it takes very little heat.') },
+              { text: q('Hầu như không, vì chưa kịp bay hơi trên da', 'Hardly, as they did not evaporate on the skin'), correct: true, feedback: q('Chỉ khi nước trên da chuyển thành hơi thì nó mới lấy đi nhiều nhiệt.', 'Only when water on the skin turns into vapour does it take away a lot of heat.') },
+              { text: q('Có, vì mồ hôi vốn lạnh hơn da rất nhiều', 'Yes, because sweat is much colder than skin'), feedback: q('Mồ hôi mới tiết ra ấm gần bằng thân nhiệt.', 'Fresh sweat is close to body temperature.') }
             ],
-            explain: q('Khi nước trong mồ hôi bay hơi từ bề mặt da, nó mang theo nhiệt lượng ra ngoài giúp làm mát cơ thể.', 'As water in sweat evaporates from the skin, it carries heat away and cools the body.') } },
+            explain: q('Vì vậy áo thoáng và có gió thì mát hơn: mồ hôi kịp bay hơi ngay trên da.', 'That is why airy clothes and a breeze feel cooler: sweat has time to evaporate on the skin.') } },
           { type: 'check', question: { id: 'b8-st-c3-model', type: 'mcq', kind: 'explain',
-            figure: { svg: picSweatModel, alt: q('Hai bằng chứng: mồ hôi ấm 37 °C và ngày ẩm nhiều mồ hôi vẫn nóng, dẫn tới kết luận bay hơi mới mang nhiệt đi.',
-              'Two pieces of evidence: warm 37 °C sweat and feeling hot on damp days, leading to the model that evaporation removes heat.') },
-            prompt: q('Ban đầu nhiều bạn đoán “mồ hôi mát vì nó lạnh”. Thực tế mồ hôi ấm khoảng 37 °C, và ngày ẩm ra nhiều mồ hôi vẫn nóng. Bằng chứng này chỉ ra điều gì?',
-              'Many students first guess “sweat cools because it is cold”. Yet sweat is near 37 °C, and heavy sweat on a damp day still feels hot. What does this show?'),
+            figure: { svg: picWrap, alt: q('Hai bàn tay cùng thấm nước 37 °C: tay 1 để hở, tay 2 bọc kín.', 'Two hands wet with 37 °C water: hand 1 open, hand 2 wrapped.') },
+            prompt: q('Thấm nước ấm 37 °C lên hai mu bàn tay. Tay 1 để hở, dần thấy mát. Tay 2 bọc kín bằng nilông, vẫn thấy ấm. Thí nghiệm này cho thấy điều gì?', 'Wet the backs of both hands with warm 37 °C water. Hand 1, left open, starts to feel cool. Hand 2, wrapped in plastic, stays warm. What does this show?'),
             options: [
-              { text: q('Chính quá trình bay hơi của mồ hôi mới mang nhiệt ra ngoài', 'It is sweat evaporating that carries heat away from the skin'), correct: true,
-                feedback: q('Hai bằng chứng đều khớp: mồ hôi không lạnh, và chỉ khi bay hơi được nó mới mang nhiệt khỏi da.', 'Both clues fit: sweat is not cold, and it cools your skin only when it can evaporate and carry heat away.') },
-              { text: q('Mồ hôi không có tác dụng làm mát cơ thể chút nào cả', 'Sweat does not help cool the body at all'),
-                feedback: q('Khi không khí khô thoáng, mồ hôi bay hơi làm mát cơ thể rất rõ. Chỉ ngày quá ẩm nó mới bay hơi kém.', 'In dry air, evaporating sweat cools the body well. It only works poorly when very damp air slows evaporation.') },
-              { text: q('Ngày ẩm tuyến mồ hôi tiết ra thứ nước nóng hơn thân nhiệt', 'On damp days sweat glands make water hotter than body temperature'),
-                feedback: q('Mồ hôi tiết ra luôn gần bằng thân nhiệt khoảng 37 °C. Ngày ẩm thấy nóng vì mồ hôi khó bay hơi, không phải vì nóng hơn.', 'Sweat always leaves the skin near 37 °C. Damp days feel hotter because sweat evaporates slowly, not because it is hotter.') }
+              { text: q('Nước ấm vẫn làm mát da khi nó bay hơi được', 'Even warm water cools skin when it can evaporate'), correct: true,
+                feedback: q('Hai tay cùng thấm nước 37 °C, chỉ khác chỗ nước có bay hơi được hay không.', 'Both hands had 37 °C water. The only difference was whether it could evaporate.') },
+              { text: q('Nước chỉ làm mát da khi nó lạnh sẵn', 'Water cools skin only when it is already cold'),
+                feedback: q('Nước ở tay 1 ấm 37 °C mà tay vẫn mát đi.', 'The water on hand 1 was warm, 37 °C, and the hand still cooled.') },
+              { text: q('Nilông tự toả nhiệt làm tay 2 nóng lên', 'The plastic gives off heat and warms hand 2'),
+                feedback: q('Nilông không tự sinh nhiệt. Nó chỉ giữ hơi nước lại.', 'Plastic does not make heat. It only traps the vapour.') }
             ],
-            explain: q('Bằng chứng bác bỏ dự đoán “mồ hôi lạnh”. Mô hình đúng: mồ hôi ấm khoảng 37 °C, làm mát cơ thể nhờ bay hơi và mang nhiệt đi.',
-              'Evidence rules out “cold sweat”. The right model: sweat is near 37 °C and cools you by evaporating and carrying heat away.') } },
-          { type: 'chain', title: q('Giữ da sạch và phòng chống nóng, lạnh', 'Keeping skin clean and safe in heat or cold'), items: [
-            { svg: picClean, alt: q('Da sạch diệt khoảng 85 phần trăm vi khuẩn.', 'Clean skin kills about 85 percent of bacteria.'),
-              text: q('**Da sạch** diệt khoảng **85%** vi khuẩn (da bẩn chỉ **5%**). Tắm rửa sạch giúp giảm mụn trứng cá, hắc lào, lang ben.', '**Clean skin** kills about **85%** of bacteria (dirty skin only **5%**). Washing helps prevent acne and fungal rashes.') },
-            { svg: picDirty, alt: q('Da bẩn chỉ diệt khoảng 5 phần trăm vi khuẩn và dễ bít lỗ chân lông.', 'Dirty skin kills only about 5 percent of bacteria and clogs pores.'),
-              text: q('Trời nắng đội mũ; trời lạnh giữ ấm ngực, cổ, tay, chân; đang nhiều mồ hôi **không tắm ngay** hay ngồi trước quạt mạnh.', 'Wear a hat in sun; keep chest, neck, hands and feet warm in cold; **do not shower at once** when sweaty.') }
+            explain: q('Mồ hôi cũng ấm khoảng 37 °C. Nó làm mát nhờ bay hơi, giống nước ở tay 1.', 'Sweat is also about 37 °C. It cools by evaporating, like the water on hand 1.') } },
+          { type: 'chain', title: q('Giữ da sạch và phòng chống nóng, lạnh an toàn', 'Keeping skin clean and staying safe in heat or cold'), items: [
+            { svg: picClean, alt: q('Hình minh hoạ: trên da sạch, phần lớn vi khuẩn đã bị diệt.', 'Illustration: on clean skin most bacteria have been killed.'),
+              text: q('Rửa da nhẹ nhàng mỗi ngày giúp bớt bụi, mồ hôi và vi khuẩn. **Không tự nặn mụn**.', 'Gentle daily washing removes dust, sweat and microbes. **Do not squeeze pimples**.') },
+            { svg: picInOut, alt: q('Ngoài trời 12 °C hay 38 °C, trong cơ thể cần giữ khoảng 37 °C.', 'Outside it may be 12 °C or 38 °C; inside, the body needs to stay about 37 °C.'),
+              text: q('Không đốt than trong phòng kín, không ở lại trong ô tô đóng kín. Nắng gắt thì đội mũ và nghỉ trong bóng râm.', 'Never burn charcoal in a closed room or stay in a closed car. In strong sun, wear a hat and rest in the shade.') }
           ] },
-          { type: 'callout', kind: 'tip', text: q('Thân nhiệt người bình thường quanh **37 °C** (dao động không quá **0,5 °C**). Dưới 35 °C hoặc trên 38 °C là dấu hiệu nguy hiểm cần chăm sóc y tế kịp thời.',
-            'Normal body temperature is near **37 °C** (varying under **0.5 °C**). Below 35 °C or above 38 °C can disrupt organs and needs prompt care.') }
+          { type: 'callout', kind: 'tip', text: q('**Say nắng**: người rất nóng kèm nói lẫn, co giật hoặc ngất. Gọi ngay người lớn và **115**, đưa vào chỗ mát, làm mát người. Không cho người lơ mơ uống nước.',
+            '**Heatstroke**: very hot plus confusion, a fit or fainting. Get an adult and call **115** at once, move them somewhere cool and cool them down. No drinks for a drowsy person.') },
+          { type: 'callout', kind: 'tip', text: q('**Bỏng**: gọi người lớn, xả nước mát sạch 20 phút. Không chườm đá, không bôi kem đánh răng. Bỏng sâu, rộng hoặc ở mặt: gọi **115**.',
+            '**Burns**: call an adult and cool under clean running water for 20 minutes. No ice, no toothpaste. Deep, large or facial burns: call **115**.') }
         ]
       },
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
-        figure: { svg: mapPic, alt: q('Bản đồ tóm tắt bài Da và điều hoà thân nhiệt.', 'Summary map of Skin and Thermoregulation.'), caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
+        figure: { svg: mapPic, alt: q('Bốn ý: da có 3 lớp; thân nhiệt khoảng 37 °C; nóng thì dãn mạch, đổ mồ hôi; lạnh thì co mạch, nổi da gà.', 'Four ideas: skin has 3 layers; the body stays about 37 °C; heat widens vessels and brings sweat; cold narrows vessels and brings goosebumps.'), caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
-          { svg: picLayers, alt: q('Ba lớp của da.', 'Three skin layers.'), text: q('Da gồm 3 lớp: biểu bì, bì và mỡ dưới da.', 'Skin has 3 layers: epidermis, dermis and fat.') },
+          { svg: picClean, alt: q('Vi khuẩn trên mặt da sạch, phần lớn đã bị diệt.', 'Bacteria on clean skin, most of them killed.'), text: q('Da có 3 lớp; lớp ngoài cùng ngăn vi khuẩn.', 'Skin has 3 layers; the outer one keeps microbes out.') },
           { svg: picHot, alt: q('Da khi trời nóng.', 'Skin in hot weather.'), text: q('Khi nóng: dãn mạch, đổ mồ hôi để tăng toả nhiệt.', 'When hot: vessels widen and sweat cools skin.') },
-          { svg: picCold, alt: q('Da khi trời lạnh.', 'Skin in cold weather.'), text: q('Khi lạnh: co mạch, nổi da gà, run cơ sinh nhiệt.', 'When cold: vessels narrow, goosebumps and shivering warm.') },
-          { svg: picClean, alt: q('Giữ da sạch diệt 85% vi khuẩn.', 'Clean skin kills 85% bacteria.'), text: q('Da sạch diệt ~85% vi khuẩn; chống nóng lạnh đúng cách.', 'Clean skin kills ~85% bacteria; guard heat and cold.') }
+          { svg: picCold, alt: q('Da khi trời lạnh.', 'Skin in cold weather.'), text: q('Khi lạnh: co mạch, cơ chân lông co, run cơ.', 'When cold: vessels narrow, hair muscles tighten, we shiver.') },
+          { svg: pic115, alt: q('Điện thoại đang gọi 115.', 'A phone calling 115.'), text: q('Say nắng, bỏng nặng: gọi người lớn và 115 ngay.', 'Heatstroke or a bad burn: get an adult, call 115.') }
         ],
         links: [
           { lesson: 'b8-nerves-senses', note: q('Các phản ứng co dãn mạch máu, đổ mồ hôi và run cơ đều là phản xạ do hệ thần kinh giữ vai trò chủ đạo điều khiển.', 'Vessel changes, sweating and shivering are reflexes directed by the nervous system.') }
@@ -297,156 +279,152 @@
       practice: {
         questions: [
           { id: 'b8-st-p1', type: 'order', kind: 'explain',
-            prompt: q('Xếp 3 lớp cấu tạo của da theo thứ tự từ ngoài vào trong cơ thể.', 'Order the 3 layers of skin from the outside inward.'),
+            prompt: q('Sắp xếp 3 lớp cấu tạo của da người theo thứ tự từ bề mặt tiếp xúc không khí đi sâu vào bên trong.', 'Order the 3 layers of human skin from the surface touching air inward.'),
             items: [
               { text: q('Lớp biểu bì', 'Epidermis') },
               { text: q('Lớp bì', 'Dermis') },
               { text: q('Lớp mỡ dưới da', 'Subcutaneous fat') }
             ],
-            wrongFeedback: q('Lớp ngoài cùng tiếp xúc không khí là biểu bì, giữa là lớp bì, sâu nhất ở trong cùng là lớp mỡ dưới da.', 'The outer layer touching air is the epidermis, middle is the dermis, and deepest is subcutaneous fat.'),
-            explain: q('Từ ngoài vào trong, da gồm lớp biểu bì, lớp bì và lớp mỡ dưới da.', 'From outside in, skin consists of the epidermis, dermis and subcutaneous fat.') },
+            wrongFeedback: q('Ngoài cùng là biểu bì, ở giữa là lớp bì, nằm sâu nhất bên dưới là tầng tế bào mỡ.', 'Outermost is the epidermis, middle is the dermis, and deepest underneath is subcutaneous fat.'),
+            explain: q('Thứ tự ba tầng của da từ ngoài vào trong là biểu bì → bì → mỡ dưới da.', 'From outside in, the three skin layers are epidermis → dermis → subcutaneous fat.') },
 
           { id: 'b8-st-p2', type: 'mcq', kind: 'explain',
-            prompt: q('Vì sao khi chạy bộ ngoài nắng, da mặt và tai của con thường ửng đỏ lên?', 'Why do your face and ears often turn red after running in warm sun?'),
+            prompt: q('Vì sao sau khi chạy bộ ngoài sân trường nắng ấm, hai má và vành tai của con thường ửng đỏ lên?', 'Why do your cheeks and ears often look flushed after jogging on a sunny schoolyard?'),
             options: [
-              { text: q('Mao mạch dưới da dãn rộng, đưa nhiều máu tới gần bề mặt toả nhiệt', 'Skin capillaries widen, bringing warm blood near the surface to lose heat'), correct: true, feedback: q('Đúng rồi. Dãn mạch giúp đưa nhiều máu ấm tới gần bề mặt da để tăng toả nhiệt nên da ửng đỏ.', 'Right. Dilated capillaries bring more warm blood near the surface to release heat, flushing the skin.') },
-              { text: q('Mao mạch dưới da co nhỏ lại khiến máu ngừng chảy hoàn toàn qua mặt', 'Skin capillaries narrow so blood stops flowing through the face'), feedback: q('Khi mạch co, máu qua da ít đi nên da tái nhợt chứ không ửng đỏ.', 'When vessels narrow, less blood flows near the skin so it looks pale, not red.') },
-              { text: q('Các tế bào mỡ dưới da dâng lên sát bề mặt để chắn ánh nắng mặt trời', 'Subcutaneous fat cells rise to the surface to block sunlight'), feedback: q('Lớp mỡ nằm cố định dưới lớp bì, không di chuyển lên bề mặt.', 'Subcutaneous fat stays beneath the dermis and does not move upward.') }
+              { text: q('Mao mạch dưới da dãn rộng đưa thêm máu ấm ra gần bề mặt', 'Skin capillaries widen to bring more warm blood near the surface'), correct: true, feedback: q('Đúng rồi. Dãn mạch giúp đưa nhiều máu ấm tới gần bề mặt da để tăng toả nhiệt nên da ửng đỏ.', 'Right. Dilated capillaries bring more warm blood near the surface to release heat, flushing the skin.') },
+              { text: q('Mao mạch dưới da co lại nên máu ngừng chảy qua vùng mặt', 'Skin capillaries narrow, so blood stops flowing through the face'), feedback: q('Khi mạch co, máu qua da ít đi nên da tái nhợt chứ không ửng đỏ.', 'When vessels narrow, less blood flows near the skin so it looks pale, not red.') },
+              { text: q('Lớp mỡ dưới da dâng lên sát bề mặt để chắn nắng', 'Fat under the skin rises to the surface to block the sunlight'), feedback: q('Lớp mỡ nằm cố định dưới lớp bì, không di chuyển lên bề mặt.', 'Subcutaneous fat stays beneath the dermis and does not move upward.') }
             ],
-            explain: q('Khi nóng, mao mạch dưới da dãn rộng mang nhiều máu ấm tới sát bề mặt da để tăng toả nhiệt.', 'In heat, skin capillaries dilate to carry warm blood near the surface for faster heat loss.') },
+            explain: q('Khi vận động dưới nắng, mao mạch dưới da dãn rộng mang nhiều máu ấm tới sát bề mặt da để tăng toả nhiệt.', 'During exercise in heat, skin capillaries dilate to carry warm blood near the surface for faster heat loss.') },
 
           { id: 'b8-st-p3', type: 'mcq', kind: 'what-if',
-            prompt: q('Bộ phản ứng nào của cơ thể xảy ra khi trời rét đậm?', 'Which set of body responses happens in very cold weather?'),
+            prompt: q('Đi trong gió rét, da con tái đi, nổi da gà rồi người run lên. Phản ứng nào làm cơ thể sinh thêm nhiệt?', 'In a freezing wind your skin turns pale, you get goosebumps and then you shiver. Which of these makes extra heat?'),
             options: [
-              { text: q('Mao mạch dưới da dãn rộng, tăng tiết mồ hôi và cơ chân lông dãn', 'Skin capillaries widen, sweating increases and hair muscles relax'), feedback: q('Dãn mạch và đổ mồ hôi là phản ứng làm mát khi trời nóng.', 'Widening vessels and sweating are cooling responses for heat.') },
-              { text: q('Mao mạch co, cơ chân lông co (nổi da gà) và run cơ sinh nhiệt', 'Capillaries narrow, goosebumps form and shivering makes heat'), correct: true, feedback: q('Đúng rồi. Co mạch và nổi da gà giảm mất nhiệt, còn run cơ tăng phân giải chất để sinh nhiệt.', 'Right. Constricted vessels and goosebumps save heat while shivering produces extra heat.') },
-              { text: q('Tuyến mồ hôi tăng tiết mồ hôi để tạo lớp nước ấm bao quanh da', 'Sweat glands pour out sweat to form a warm water coat'), feedback: q('Mồ hôi bay hơi sẽ làm cơ thể càng lạnh nhanh hơn.', 'Evaporating sweat cools you faster, so sweating stops in the cold.') }
+              { text: q('Da tái đi', 'The pale skin'), feedback: q('Da tái vì mạch máu dưới da co lại. Việc này giúp mất ít nhiệt hơn, không tạo thêm nhiệt.', 'Skin pales because its vessels narrow. That saves heat but makes no new heat.') },
+              { text: q('Run lên', 'The shivering'), correct: true, feedback: q('Run là cơ co dãn liên tục, và cơ hoạt động thì sinh nhiệt, giống lúc con chạy.', 'Shivering is muscles tightening and loosening again and again, and working muscles give off heat, as when you run.') },
+              { text: q('Nổi da gà', 'The goosebumps'), feedback: q('Da gà là do cơ nhỏ ở chân lông kéo lông dựng lên. Ở người, việc này giữ nhiệt rất ít và gần như không sinh nhiệt.', 'Goosebumps come from tiny muscles pulling hairs upright. In people this saves very little heat and makes almost none.') }
             ],
-            explain: q('Khi trời lạnh, co mạch và co cơ chân lông giảm toả nhiệt, còn phản xạ run cơ tăng sinh nhiệt.', 'In cold weather, vessel constriction and goosebumps reduce heat loss while shivering makes heat.') },
+            explain: q('Khi lạnh, cơ thể vừa giảm mất nhiệt (co mạch) vừa sinh thêm nhiệt (run cơ). Run mãi không hết, nói líu lưỡi hoặc lơ mơ thì gọi người lớn và 115.', 'In the cold, the body both loses less heat (narrowed vessels) and makes more (shivering). If shivering will not stop, speech slurs or someone grows drowsy, get an adult and call 115.') },
 
           { id: 'b8-st-p7-humid', type: 'mcq', kind: 'what-if',
-            figure: { svg: picHumid, alt: q('Hai ô cùng 33 °C: bên trái không khí khô, mồ hôi bay hơi nhanh; bên phải nhiều hơi nước, mồ hôi đọng trên da và bay hơi chậm.',
-              'Two panels at 33 °C: left dry air with fast sweat evaporation; right damp air with sweat staying on skin and evaporating slowly.') },
+            figure: { svg: picHumid, alt: q('Hai ngày cùng 33 °C: ngày hanh khô ít hơi nước, ngày nồm ẩm nhiều hơi nước.', 'Two days at 33 °C: dry air with little vapour, damp air with a lot.') },
             prompt: q('Hai ngày đều nóng 33 °C, nhưng một ngày hanh khô, một ngày nồm nhiều hơi nước. Ngày nào con thấy oi bức hơn và vì sao?',
               'Two days are both 33 °C: one is dry and one is very damp with water vapour. Which day feels more stuffy, and why?'),
             options: [
-              { text: q('Ngày nồm ẩm, vì mồ hôi khó bay hơi nên ít mang nhiệt đi', 'The damp day, because sweat evaporates slowly and carries less heat away'), correct: true,
+              { text: q('Ngày nồm ẩm, vì mồ hôi khó bay hơi nên ít mang nhiệt đi', 'The damp day, because sweat evaporates slowly and carries less heat'), correct: true,
                 feedback: q('Không khí đã đầy hơi nước nên mồ hôi đọng trên da, khó bay hơi và không mang nhiệt ra ngoài được.', 'The air is already full of water vapour, so sweat stays on the skin and cannot evaporate to remove heat.') },
-              { text: q('Ngày hanh khô, vì gió khô làm tuyến mồ hôi ngừng tiết hẳn', 'The dry day, because dry air makes sweat glands stop working'),
+              { text: q('Ngày hanh khô, vì gió khô làm các tuyến ngừng tiết mồ hôi', 'The dry day, because dry wind stops skin from sweating'),
                 feedback: q('Trời nóng 33 °C tuyến mồ hôi vẫn tiết bình thường. Không khí khô giúp mồ hôi bay hơi nhanh nên thấy dễ chịu hơn.', 'At 33 °C sweat glands still work. Dry air helps sweat evaporate faster, so you feel cooler.') },
-              { text: q('Như nhau, vì cả hai ngày nhiệt kế đều chỉ đúng 33 °C', 'Both feel the same, because the thermometer reads 33 °C on both days'),
+              { text: q('Như nhau, vì nhiệt kế cả hai ngày đều chỉ 33 °C', 'Both the same, since the thermometer reads 33 °C each day'),
                 feedback: q('Cảm giác nóng còn phụ thuộc mồ hôi có bay hơi nhanh hay không, không chỉ phụ thuộc số độ trên nhiệt kế.', 'How hot you feel also depends on how fast sweat evaporates, not only on the thermometer reading.') }
             ],
-            explain: q('Mồ hôi làm mát nhờ bay hơi. Khi không khí đã nhiều hơi nước, mồ hôi bay hơi chậm, nhiệt khó thoát ra nên ta thấy oi bức.',
-              'Sweat cools by evaporating. When air already holds lots of water vapour, sweat evaporates slowly, trapping heat and feeling stuffy.') },
+            explain: q('Khi không khí đã nhiều hơi nước, mồ hôi bay hơi chậm hơn hẳn nên nhiệt khó thoát ra và ta thấy oi bức.',
+              'When air already holds lots of water vapour, sweat evaporates much more slowly, trapping heat and feeling stuffy.') },
 
           { id: 'b8-st-p4', type: 'mcq', kind: 'explain',
-            prompt: q('Lớp nào của da đóng vai trò cách nhiệt giữ ấm và làm lớp đệm giảm chấn động khi va đập?', 'Which layer of skin insulates body heat and cushions mechanical impacts?'),
+            prompt: q('Mỗi bước đi, gót chân chịu gần cả sức nặng cơ thể, còn mi mắt thì không. Lớp mỡ dưới da ở đâu dày hơn, và để làm gì?', 'With each step the heel takes nearly the whole body weight, while the eyelid takes none. Where is the fat under the skin thicker, and what for?'),
             options: [
-              { text: q('Lớp mỡ dưới da ở trong cùng', 'The innermost subcutaneous fat layer'), correct: true, feedback: q('Đúng rồi. Lớp mỡ dưới da cách nhiệt chống rét và đệm giảm lực va đập.', 'Right. Subcutaneous fat insulates against cold and cushions impacts.') },
-              { text: q('Tầng sừng mỏng ở ngoài cùng lớp biểu bì', 'The thin outer horny layer of the epidermis'), feedback: q('Tầng sừng chắn vi khuẩn và chống thấm, nhưng quá mỏng để đệm va đập hay cách nhiệt sâu.', 'The horny layer blocks microbes and water but is too thin to cushion impacts.') },
-              { text: q('Các tuyến mồ hôi nhỏ nằm trong lớp bì', 'The small sweat glands in the dermis'), feedback: q('Tuyến mồ hôi bài tiết mồ hôi để toả nhiệt, không làm lớp đệm va đập.', 'Sweat glands secrete sweat for cooling, not cushioning.') }
+              { text: q('Ở gót chân, để đệm lực khi bước đi', 'At the heel, to cushion each step'), correct: true, feedback: q('Nơi chịu lực nhiều cần lớp đệm dày. Mi mắt cần mỏng và nhẹ để chớp nhanh.', 'Places that take force need a thick cushion. Eyelids must be thin and light to blink fast.') },
+              { text: q('Ở mi mắt, để che chở cho cầu mắt', 'At the eyelid, to protect the eyeball'), feedback: q('Mi mắt mỏng, gần như không có lớp mỡ, nhờ vậy mới chớp được nhanh.', 'The eyelid is thin with almost no fat, which lets it blink quickly.') },
+              { text: q('Bằng nhau, vì da chỗ nào cũng như nhau', 'The same, as skin is alike all over'), feedback: q('Độ dày của da và lớp mỡ khác nhau tuỳ chỗ, hợp với việc của từng chỗ.', 'Skin and its fat layer differ from place to place, to suit each job.') }
             ],
-            explain: q('Lớp mỡ dưới da tích trữ tế bào mỡ giúp cách nhiệt và làm lớp đệm bảo vệ cơ quan bên dưới.', 'Subcutaneous fat stores fat cells that insulate and cushion underlying tissues.') },
+            explain: q('Lớp mỡ vừa làm đệm vừa giữ ấm. Ai cũng có và cần lớp mỡ này.', 'The fat layer cushions and also keeps us warm. Everyone has it and needs it.') },
 
           { id: 'b8-st-p5', type: 'mcq', kind: 'find-error',
-            prompt: q('Vì sao da mặt không rửa sạch dễ bị mụn trứng cá hơn da sạch?', 'Why is unwashed facial skin more likely to develop acne than clean skin?'),
+            prompt: q('Tú nói: “Mặt nổi mụn là do ở bẩn, phải chà xà phòng thật mạnh nhiều lần một ngày.” Tú sai ở đâu?', 'Tu says: "Pimples come from being dirty, so scrub hard with soap many times a day." Where is Tu wrong?'),
             options: [
-              { text: q('Tế bào chết, bụi bẩn và chất nhờn bít tắc nang lông làm vi khuẩn phát triển', 'Dead cells, dirt and oil clog follicles so bacteria multiply'), correct: true, feedback: q('Đúng rồi. Nang lông bị bít tắc cùng vi khuẩn phát triển sẽ gây viêm và tạo mụn trứng cá.', 'Right. Plugged follicles let bacteria multiply and cause acne.') },
-              { text: q('Rửa mặt làm mất hoàn toàn lớp mỡ dưới da nên mụn không còn chỗ mọc', 'Washing removes all subcutaneous fat so pimples have no room'), feedback: q('Rửa mặt chỉ làm sạch bề mặt biểu bì, không làm mất lớp mỡ dưới da.', 'Washing only cleans the surface epidermis, never removing subcutaneous fat.') },
-              { text: q('Da bẩn tự động ngừng tiết hoàn toàn chất nhờn trong suốt cả tuần', 'Dirty skin automatically stops making oil for a whole week'), feedback: q('Da bẩn vẫn tiết chất nhờn; chính chất nhờn bị kẹt lại mới gây bít tắc nang lông.', 'Dirty skin still makes oil; trapped oil is what clogs follicles.') }
+              { text: q('Mụn không do ở bẩn; chà mạnh còn làm da rát hơn', 'Dirt is not the cause, and scrubbing irritates skin more'), correct: true, feedback: q('Tuổi dậy thì da tiết nhiều dầu hơn, dầu và tế bào chết làm bít nang lông. Chà mạnh làm da kích ứng.', 'In puberty skin makes more oil, and oil with dead cells blocks the pores. Hard scrubbing irritates the skin.') },
+              { text: q('Mụn chỉ do ăn đồ cay; bỏ hẳn đồ cay là hết', 'Spicy food is the only cause, and quitting it is the cure'), feedback: q('Không có một món nào là nguyên nhân duy nhất. Hormone tuổi dậy thì mới là lí do chính.', 'No single food is the only cause. Puberty hormones are the main reason.') },
+              { text: q('Mụn hết nhanh nhất khi con tự nặn cho sạch', 'Squeezing pimples yourself is what clears them fastest'), feedback: q('Tự nặn dễ làm viêm nặng hơn và để lại sẹo.', 'Squeezing can worsen the inflammation and leave scars.') }
             ],
-            explain: q('Tế bào chết, chất nhờn và bụi bẩn gây bít tắc nang lông tạo điều kiện cho vi khuẩn phát triển thành mụn.', 'Dead cells, oil and dirt clog follicles, encouraging bacterial growth and acne.') },
+            explain: q('Rửa mặt nhẹ nhàng ngày hai lần là đủ. Mụn rất thường gặp ở tuổi này; nếu nhiều, đau hoặc làm con buồn thì hỏi bác sĩ.', 'Gently washing your face twice a day is enough. Pimples are very common at this age; if there are many, or they hurt or upset you, ask a doctor.') },
 
           { id: 'b8-st-p6', type: 'mcq', kind: 'real-world',
-            prompt: q('Trong y học hiện đại, kỹ thuật ghép da được ứng dụng chủ yếu để cứu chữa trường hợp nào?', 'In modern medicine, skin grafting is mainly used to treat which condition?'),
+            prompt: q('Vết bỏng nhẹ thường tự lành. Vết bỏng rất sâu và rộng thì bác sĩ có thể phải ghép da. Vì sao vết sâu khó tự lành?', 'A minor burn usually heals by itself. For a very deep, wide burn, doctors may need a skin graft. Why is a deep burn hard to heal alone?'),
             options: [
-              { text: q('Người bị tổn thương da nặng do bỏng sâu hoặc nhiễm trùng da', 'Patients with severe skin damage from deep burns or infections'), correct: true, feedback: q('Đúng rồi. Ghép da chuyển vùng da lành tới nơi tổn thương nặng giúp che phủ vết thương và cứu chữa người bỏng.', 'Right. Skin grafting moves healthy skin onto severe burns or infections to restore protection.') },
-              { text: q('Người bị cận thị nhẹ cần chỉnh ảnh rơi đúng lên màng lưới mắt', 'People with mild myopia needing images focused on the retina'), feedback: q('Cận thị khắc phục bằng kính phân kì, không liên quan đến ghép da.', 'Myopia is corrected with concave lenses, not skin grafting.') },
-              { text: q('Người bị sỏi thận cần làm loãng muối khoáng trong nước tiểu', 'People with kidney stones needing more dilute urine'), feedback: q('Sỏi thận thuộc hệ bài tiết, không điều trị bằng ghép da.', 'Kidney stones belong to the urinary system, not skin grafting.') }
+              { text: q('Vì các tế bào tạo da mới ở đó đã bị hỏng', 'Because the cells that make new skin there are destroyed'), correct: true, feedback: q('Da mới mọc từ tế bào sống trong da. Bỏng sâu làm hỏng cả những tế bào đó nên phải đưa da từ chỗ khác tới.', 'New skin grows from living cells in the skin. A deep burn destroys them too, so skin is brought from elsewhere.') },
+              { text: q('Vì da ở vết bỏng đã dày lên quá nhiều', 'Because skin at the burn has grown far too thick'), feedback: q('Bỏng sâu làm mất da, không làm da dày lên.', 'A deep burn removes skin. It does not thicken it.') },
+              { text: q('Vì da người chỉ mọc lại được một lần thôi', 'Because human skin can grow back only once in a lifetime'), feedback: q('Da thay tế bào mới liên tục suốt đời, miễn là còn tế bào tạo da.', 'Skin keeps renewing itself all through life, as long as the cells that make it are alive.') }
             ],
-            explain: q('Ghép da giúp phục hồi hàng rào bảo vệ da cho người bị bỏng nặng hoặc nhiễm trùng da diện rộng.', 'Skin grafting restores the skin barrier for people with severe burns or wide skin infections.') }
+            explain: q('Bị bỏng: xả nước mát sạch 20 phút và gọi người lớn ngay. Không chườm đá, không bôi kem đánh răng. Bỏng sâu, rộng, ở mặt hoặc do điện, hoá chất: gọi 115.', 'For any burn: cool clean running water for 20 minutes and call an adult at once. No ice, no toothpaste. Deep, large or facial burns, or burns from electricity or chemicals: call 115.') }
         ]
       },
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: q('Con vận dụng cơ chế điều hoà thân nhiệt để xử lí các tình huống nóng, lạnh thường gặp hằng ngày.',
-          'Apply thermoregulation to handle everyday hot and cold weather situations safely.'),
-        figure: { svg: picCold, alt: q('Phản ứng của da khi trời lạnh.', 'Skin response in cold weather.') },
+        intro: q('Con vận dụng cơ chế điều hoà thân nhiệt để xử lí các tình huống nóng, lạnh an toàn trong đời sống.',
+          'Apply thermoregulation to handle everyday hot and cold situations safely.'),
+        figure: { svg: picCold, alt: q('Mặt cắt da khi trời lạnh 10 °C.', 'Skin cross-section in cold 10 °C air.') },
         questions: [
           { id: 'b8-st-a1', type: 'mcq', kind: 'what-if',
-            prompt: q('Nếu thân nhiệt của một người tăng lên trên 38 °C hoặc tụt xuống dưới 35 °C kéo dài, điều gì có thể xảy ra?', 'If a person\'s body temperature stays above 38 °C or drops below 35 °C, what can happen?'),
+            prompt: q('Đi trại hè giữa trưa nắng, Bình mệt, khát nhưng nói chuyện tỉnh táo. Chi người nóng ran, nói lẫn, đi loạng choạng. Việc đầu tiên cần làm là gì?', 'At summer camp in the midday heat, Binh is tired and thirsty but talks clearly. Chi is burning hot, talks nonsense and staggers. What must be done first?'),
             options: [
-              { text: q('Các quá trình sống vẫn diễn ra bình thường vì thân nhiệt không quan trọng', 'Life processes stay normal because body temperature does not matter'), feedback: q('Các hoạt động sống của tế bào cần thân nhiệt ổn định quanh 37 °C.', 'Cell processes depend on body temperature staying near 37 °C.') },
-              { text: q('Tim, hệ thần kinh và các cơ quan khác có thể bị rối loạn nguy hiểm', 'The heart, nervous system and other organs can malfunction dangerously'), correct: true, feedback: q('Đúng rồi. Sốt cao, say nắng hay hạ thân nhiệt đều làm rối loạn tim và hệ thần kinh.', 'Right. High fever, heatstroke or hypothermia disrupt heart and nervous functions.') },
-              { text: q('Lớp biểu bì lập tức dày gấp mười lần để khoá chặt nhiệt bên trong', 'The epidermis instantly thickens tenfold to lock heat inside'), feedback: q('Lớp biểu bì không thể dày gấp mười lần ngay lập tức.', 'The epidermis cannot thicken tenfold on demand.') }
+              { text: q('Cho cả hai bạn uống nước rồi ngồi chờ xem có đỡ không', 'Give both of them some water, then sit and wait to see'), feedback: q('Chi đang lú lẫn nên uống nước dễ sặc, và chờ đợi có thể nguy hiểm tính mạng.', 'Chi is confused, so drinking could make her choke, and waiting could cost her life.') },
+              { text: q('Gọi ngay người lớn và 115 cho Chi, làm mát trong lúc chờ', 'Get an adult and call 115 for Chi at once, cooling her meanwhile'), correct: true, feedback: q('Nóng ran kèm nói lẫn, loạng choạng là dấu hiệu say nắng nặng. Vừa chờ vừa đưa vào bóng mát, nới áo, lau nước mát và quạt.', 'Very hot with confusion and staggering are signs of heatstroke. While waiting, move her to shade, loosen her clothes, sponge with cool water and fan her.') },
+              { text: q('Lo cho Bình trước, vì Bình kêu mệt và khát nhiều hơn Chi', 'Help Binh first, since he says he is more tired and thirsty'), feedback: q('Bình còn tỉnh: vào bóng mát, uống từng ngụm và nghỉ. Người lú lẫn mới là cấp cứu.', 'Binh is alert: shade, sips of water and rest will help. The confused one is the emergency.') }
             ],
-            explain: q('Duy trì thân nhiệt quanh 37 °C giúp quá trình sống diễn ra bình thường; dưới 35 °C hay trên 38 °C đều gây rối loạn cơ quan.', 'Keeping temperature near 37 °C supports life; below 35 °C or above 38 °C disrupts organs.') },
+            explain: q('Người rất nóng kèm lú lẫn, co giật hoặc ngất: gọi người lớn và 115 ngay. Không cho người lơ mơ hay bất tỉnh uống nước. Bình nghỉ mát 30 phút vẫn chưa đỡ thì cũng phải gọi giúp.', 'Very hot plus confusion, a fit or fainting: get an adult and call 115 at once. Never give drinks to someone drowsy or unconscious. If Binh is no better after 30 minutes of cool rest, get help for him too.') },
 
           { id: 'b8-st-a2', type: 'mcq', kind: 'connect',
-            figure: { svg: picNerveSkin, alt: q('Sơ đồ phản xạ điều hoà thân nhiệt: thụ quan ở da báo về não bộ để ra lệnh co dãn mạch máu, đổ mồ hôi hoặc run cơ.', 'Thermoregulation reflex diagram: skin receptors signal the brain to command vessels, sweat or shivering.') },
-            prompt: q('Dựa vào sơ đồ trên (kết nối bài Hệ thần kinh), vì sao hệ thần kinh giữ vai trò chủ đạo trong điều hoà thân nhiệt?', 'From the diagram above (connecting the Nervous System), why does the nervous system lead thermoregulation?'),
+            figure: { svg: picSweatAsk, alt: q('Nắng chiếu lên da, ba tuyến mồ hôi và một dấu hỏi.', 'Sun on skin, three sweat glands and a question mark.') },
+            prompt: q('Bước từ phòng mát ra sân nắng, vài phút sau con đổ mồ hôi. Tuyến mồ hôi biết lúc nào phải làm việc nhờ đâu?', 'You step from a cool room into a sunny yard, and a few minutes later you sweat. How do sweat glands know when to work?'),
             options: [
-              { text: q('Não nhận tin từ thụ quan ở da rồi lệnh co dãn mạch, đổ mồ hôi, run cơ', 'The brain reads skin receptors and commands vessel, sweat and shiver reflexes'), correct: true, feedback: q('Đúng rồi. Tất cả các phản ứng điều hoà thân nhiệt của da và cơ đều là phản xạ do não bộ chỉ huy.', 'Right. Skin and muscle thermoregulation responses are reflexes led by the brain.') },
-              { text: q('Dây thần kinh tự tiết ra mồ hôi thay cho tuyến mồ hôi mỗi khi trời nóng', 'Nerves secrete sweat themselves instead of sweat glands in hot weather'), feedback: q('Tuyến mồ hôi mới tiết mồ hôi; hệ thần kinh phát lệnh điều khiển tuyến đó.', 'Sweat glands secrete sweat; nerves send the command.') },
-              { text: q('Não nằm ngay trong lớp biểu bì của da nên trực tiếp toả nhiệt ra ngoài', 'The brain sits inside the epidermis and radiates heat straight out'), feedback: q('Não nằm trong hộp sọ và liên lạc với da qua dây thần kinh.', 'The brain sits inside the skull and communicates with skin via nerves.') }
+              { text: q('Nhờ lệnh từ não, sau khi não nhận tin từ da và máu', 'From the brain, after news from the skin and the blood'), correct: true, feedback: q('Da báo nóng, não còn theo dõi nhiệt độ của máu, rồi gửi lệnh theo dây thần kinh tới tuyến mồ hôi.', 'Skin reports the heat and the brain also tracks blood temperature, then sends orders along nerves to the sweat glands.') },
+              { text: q('Mỗi tuyến tự đo nhiệt độ rồi tự tiết mồ hôi', 'Each gland measures the heat itself and starts by itself'), feedback: q('Nếu vậy chỉ chỗ da bị nắng chiếu mới đổ mồ hôi. Thật ra nhiều vùng cùng làm việc theo lệnh chung.', 'Then only sunlit skin would sweat. In fact many areas start together on a shared order.') },
+              { text: q('Nắng làm chảy lớp mỡ dưới da thành mồ hôi', 'Sunshine melts the fat under the skin and turns it to sweat'), feedback: q('Mồ hôi là nước và muối từ tuyến mồ hôi, không phải mỡ chảy ra.', 'Sweat is water and salt from sweat glands, not melted fat.') }
             ],
-            explain: q('Co dãn mạch máu, tăng giảm mồ hôi và run cơ đều là phản xạ do hệ thần kinh điều khiển.', 'Vessel changes, sweating and shivering are all reflexes directed by the nervous system.') },
+            explain: q('Da, máu, não, dây thần kinh và tuyến mồ hôi làm thành một vòng phản xạ. Co dãn mạch máu và run cơ cũng theo lệnh như vậy.', 'Skin, blood, brain, nerves and sweat glands form one reflex loop. Vessels changing width and shivering follow orders in the same way.') },
 
           { id: 'b8-st-a3', type: 'mcq', kind: 'real-world',
-            prompt: q('Sau khi đá bóng về người đầm đìa mồ hôi, cách xử lí nào an toàn nhất cho sức khoẻ?', 'Right after playing football drenched in sweat, which action is safest?'),
+            prompt: q('Đá bóng xong, người con đầm đìa mồ hôi. Cách nào hợp lí và dễ chịu nhất?', 'After a football match you are drenched in sweat. What is the most sensible and comfortable thing to do?'),
             options: [
-              { text: q('Tắm nước lạnh ngay lập tức hoặc ngồi sát trước quạt gió mạnh cho mau mát', 'Take a cold shower immediately or sit right in front of a strong fan'), feedback: q('Khi lỗ chân lông đang mở và mạch đang dãn, gặp lạnh đột ngột rất dễ gây cảm lạnh.', 'Cold water or strong wind while pores are open and vessels dilated can trigger sudden chills.') },
-              { text: q('Nghỉ nơi thoáng mát, lau khô mồ hôi rồi đợi hạ nhiệt mới tắm', 'Rest in shade, dry sweat and wait to cool down before showering'), correct: true, feedback: q('Đúng rồi. Nghỉ mát và lau mồ hôi giúp mạch máu trở về bình thường, tránh sốc nhiệt hay cảm lạnh.', 'Right. Resting and drying sweat lets vessels return to normal safely.') },
-              { text: q('Mặc thêm áo khoác dày kín mít để ngăn mồ hôi bay hơi ra ngoài', 'Put on a thick winter coat to stop sweat from evaporating'), feedback: q('Ngăn mồ hôi bay hơi khiến cơ thể tích nhiệt và dễ bị say nóng.', 'Blocking sweat evaporation traps heat and risks heatstroke.') }
+              { text: q('Dội ngay nước thật lạnh khi cả người đang còn đẫm mồ hôi', 'Pour icy water over yourself while still dripping'), feedback: q('Khi đang nhiều mồ hôi và mạch máu đang dãn, gặp lạnh đột ngột dễ khiến cơ thể bị lạnh run khó chịu.', 'Sudden cold water or strong wind while drenched in sweat can chill the body uncomfortably.') },
+              { text: q('Nghỉ nơi thoáng mát, lau ráo mồ hôi rồi mới đi tắm', 'Rest in shade, let sweat dry off, then bathe'), correct: true, feedback: q('Đúng rồi. Nên nghỉ nơi thoáng mát, uống từng ngụm nước và đợi ráo mồ hôi rồi mới tắm.', 'Right. Rest in shade, sip water, and wait until sweat dries before taking a shower.') },
+              { text: q('Mặc thêm áo khoác dày để mồ hôi khỏi bay đi', 'Put on a thick coat so the sweat stays in'), feedback: q('Mặc áo dày ngăn mồ hôi bay hơi sẽ làm cơ thể tích nhiệt, dễ bị mệt hoặc say nóng.', 'Trapping sweat with a thick coat prevents cooling and risks overheating.') }
             ],
-            explain: q('Không tắm ngay hay ngồi trước gió mạnh khi đang nhiều mồ hôi; hãy nghỉ thoáng mát, lau khô và uống nước từng ngụm.', 'Avoid immediate showers or strong wind when drenched in sweat; rest in shade, dry off and sip water.') },
+            explain: q('Sau khi vận động nhiều mồ hôi, nên nghỉ nơi thoáng mát, lau cho ráo mồ hôi và uống từng ngụm nước rồi mới tắm.', 'After heavy sweating, rest in a cool breezy spot, dry off and sip water before bathing.') },
 
           { id: 'b8-st-a5-fan', type: 'mcq', kind: 'real-world',
-            figure: { svg: picFan, alt: q('Quạt bàn thổi gió qua bề mặt da, đẩy lớp hơi nước đi để mồ hôi bay hơi nhanh hơn.', 'A fan blows air across skin, sweeping water vapour away so sweat evaporates faster.') },
-            prompt: q('Quạt điện không làm lạnh không khí trong phòng, nhưng khi con ngồi trước quạt lại thấy mát hơn hẳn. Vì sao?',
-              'An electric fan does not cool the room air, yet sitting in front of it feels much cooler. Why?'),
+            figure: { svg: picFan, alt: q('Phòng trống có quạt đang chạy và một nhiệt kế có dấu hỏi.', 'An empty room with a fan running and a thermometer marked with a question mark.') },
+            prompt: q('Phòng nóng 32 °C, chưa có ai. Em trai con bật quạt trước nửa giờ “cho phòng mát sẵn”. Khi bước vào, không khí trong phòng thế nào?', 'An empty room is at 32 °C. Your brother turns the fan on half an hour early "to cool it down". What is the air like when you walk in?'),
             options: [
-              { text: q('Gió thổi bay lớp hơi nước sát da, giúp mồ hôi bay hơi nhanh', 'Moving air blows away damp air near skin so sweat evaporates faster'), correct: true,
-                feedback: q('Gió đưa không khí ẩm sát da đi, thay bằng không khí thoáng hơn nên mồ hôi bay hơi nhanh và mang nhiều nhiệt đi.', 'Moving air sweeps away the damp layer near your skin so sweat evaporates faster and carries more heat away.') },
-              { text: q('Cánh quạt quay nhanh làm không khí trong phòng hạ xuống 20 °C', 'The spinning blades cool the air in the room down to 20 °C'),
-                feedback: q('Quạt chỉ đẩy không khí chuyển động thành gió, không có bộ phận làm lạnh như máy điều hoà.', 'A fan only pushes air to make a breeze; it has no cooling unit like an air conditioner.') },
-              { text: q('Gió quạt làm mao mạch dưới da co chặt lại ngay lập tức', 'The fan breeze makes skin capillaries shut tight right away'),
-                feedback: q('Co mạch là cách giữ nhiệt khi lạnh. Ngồi quạt thấy mát là nhờ tăng tốc độ bay hơi mồ hôi và toả nhiệt.', 'Narrowing vessels saves heat in cold air. A fan cools you by speeding up sweat evaporation and heat loss.') }
+              { text: q('Vẫn khoảng 32 °C, bật sớm chỉ tốn điện', 'Still about 32 °C, so it only wasted power'), correct: true,
+                feedback: q('Quạt chỉ đẩy không khí chuyển động. Nó làm người mát vì mồ hôi trên da bay hơi nhanh hơn.', 'A fan only moves air. It cools people because the sweat on their skin evaporates faster.') },
+              { text: q('Mát hơn nhiều, vì quạt thổi hơi lạnh ra', 'Much cooler, because a fan blows out cold air'),
+                feedback: q('Quạt không có bộ phận làm lạnh như điều hoà. Gió thổi ra vẫn là không khí trong phòng.', 'A fan has no cooling unit like an air conditioner. The breeze is the same room air.') },
+              { text: q('Mát hơn một nửa, còn khoảng 16 °C thôi', 'Half as hot as before, down to about 16 °C'),
+                feedback: q('Quạt không hạ được nhiệt độ không khí. Để nhiệt kế trước quạt con sẽ thấy số độ không giảm.', 'A fan cannot lower the air temperature. Put a thermometer in front of it: the reading does not drop.') }
             ],
-            explain: q('Gió quạt thổi đi lớp không khí ẩm nóng sát bề mặt da, giúp mồ hôi bay hơi nhanh hơn và tăng toả nhiệt khỏi cơ thể.',
-              'The breeze sweeps away warm, damp air near the skin, speeding up sweat evaporation and heat loss from the body.') },
+            explain: q('Ra khỏi phòng thì tắt quạt. Khi trời nóng tới khoảng 40 °C, quạt có thể làm người nóng thêm: hãy tìm chỗ mát và lau người bằng nước mát.', 'Switch the fan off when you leave. When the air reaches about 40 °C, a fan can heat you up: find a cool place and sponge yourself with cool water.') },
 
           { id: 'b8-st-a4', type: 'mcq', kind: 'real-world',
-            prompt: q('Vào ngày mùa đông gió lạnh, để giữ thân nhiệt ổn định con nên ưu tiên cách nào?', 'On a cold windy winter day, how should you best keep your body temperature steady?'),
+            prompt: q('Vào ngày mùa đông gió lạnh, để giữ ấm an toàn cho cơ thể và cả gia đình con nên ưu tiên cách nào?', 'On a cold windy winter day, how should you and your family stay warm safely?'),
             options: [
-              { text: q('Mặc đủ ấm, đặc biệt giữ ấm vùng ngực, cổ, bàn chân và bàn tay', 'Dress warmly, especially keeping chest, neck, feet and hands warm'), correct: true, feedback: q('Đúng rồi. Giữ ấm các vùng dễ mất nhiệt và rèn luyện thể dục đều giúp chống lạnh tốt.', 'Right. Keeping heat-loss areas warm plus regular exercise helps defend against cold.') },
-              { text: q('Mặc thật mỏng để da tự tập chịu lạnh và không cần vận động gì thêm', 'Wear thin clothes to train your skin and avoid any movement'), feedback: q('Mặc quá mỏng khi trời rét làm cơ thể mất nhiệt nhanh, dễ bị cảm lạnh.', 'Thin clothes in cold air cause rapid heat loss and chills.') },
-              { text: q('Đứng yên ngoài gió mạnh thật lâu để cơ thể run càng nhiều càng tốt', 'Stand still in strong wind so your body shivers as hard as possible'), feedback: q('Đứng lâu ngoài gió lạnh có thể gây hạ thân nhiệt nguy hiểm.', 'Standing long in cold wind risks dangerous hypothermia.') }
+              { text: q('Mặc đủ ấm vùng ngực, cổ, tay, chân và tránh sưởi than phòng kín', 'Dress warmly over chest, neck, hands, feet; no indoor charcoal'), correct: true, feedback: q('Đúng rồi. Giữ ấm các vùng dễ mất nhiệt, vận động hợp lí và tuyệt đối không đốt than tổ ong hay củi sưởi trong phòng kín vì nguy cơ ngộ độc khí CO.', 'Right. Keep heat-loss areas warm, stay active, and never burn charcoal in a closed room due to carbon monoxide poisoning risk.') },
+              { text: q('Đốt than tổ ong trong phòng ngủ rồi đóng kín các cửa cho ấm lâu', 'Burn charcoal in the bedroom with all the windows shut'), feedback: q('Tuyệt đối không đốt than trong phòng kín vì dễ sinh khí CO gây ngộ độc nguy hiểm tính mạng.', 'Never burn charcoal in a closed room; carbon monoxide gas can be fatal.') },
+              { text: q('Mặc một áo thật bó sát, vì áo càng chật thì càng ấm', 'Wear one very tight top, since tighter clothes are warmer'), feedback: q('Nhiều lớp áo vừa người giữ ấm tốt hơn, vì lớp không khí ở giữa cách nhiệt.', 'Several loose layers are warmer, because the air between them insulates.') }
             ],
-            explain: q('Khi trời lạnh cần giữ ấm cơ thể (nhất là ngực, cổ, chân, tay) kết hợp tập thể dục để nâng cao khả năng chống lạnh.', 'In cold weather, keep chest, neck, feet and hands warm and exercise regularly to build cold resilience.') }
+            explain: q('Khi trời lạnh cần giữ ấm ngực, cổ, tay, chân và tuyệt đối không sưởi than trong phòng kín (cũng không ở lại trong ô tô đóng kín khi trời nóng).', 'In cold weather, keep chest, neck, hands and feet warm and never burn charcoal in a closed room (nor stay in a closed parked car in hot weather).') }
         ],
-        mission: q('Con thử dùng nhiệt kế điện tử đo thân nhiệt bản thân sáng nay (bình thường quanh 37 °C) và kiểm tra xem khi đi nắng hay trời lạnh mình đã che chắn, giữ ấm đúng cách chưa.',
-          'Measure your temperature with a digital thermometer today (normal is around 37 °C) and check your sun or cold protection habits.')
+        mission: q('Con cùng người lớn đo thân nhiệt lúc khoẻ và ghi lại. Mỗi người hơi khác nhau, thường quanh 37 °C. Thấy mệt, nóng thì nói với người lớn.', 'With an adult, take your temperature while you feel well and write it down. People differ a little, usually around 37 °C. If you feel hot or unwell, tell an adult.')
       },
 
       /* 7 ---------------------------------------------------------------- */
       review: {
         cards: [
           { id: 'skin-layers', front: q('Da người gồm 3 lớp nào từ ngoài vào trong?', 'What are the 3 skin layers from outside in?'),
-            back: q('Lớp biểu bì (bảo vệ), lớp bì (mạch máu, tuyến mồ hôi, thụ quan) và lớp mỡ dưới da (cách nhiệt, đệm).', 'Epidermis (protection), dermis (vessels, sweat glands, receptors) and subcutaneous fat (insulation, cushioning).'),
+            back: q('Lớp biểu bì (bảo vệ), lớp bì (mạch máu, tuyến mồ hôi, cơ chân lông, thụ quan) và lớp mỡ dưới da (cách nhiệt, đệm).', 'Epidermis (protection), dermis (vessels, sweat glands, hair muscles, receptors) and subcutaneous fat (insulation, cushioning).'),
             figure: { svg: picLayers, alt: q('Ba lớp của da.', 'Three layers of skin.') } },
-          { id: 'normal-temp', front: q('Thân nhiệt người bình thường là bao nhiêu?', 'What is normal human body temperature?'),
-            back: q('Khoảng 37 °C, dao động không quá 0,5 °C. Dưới 35 °C hoặc trên 38 °C gây rối loạn cơ quan.', 'About 37 °C, varying by no more than 0.5 °C. Below 35 °C or above 38 °C disrupts organs.') },
+          { id: 'normal-temp', front: q('Thân nhiệt bình thường là bao nhiêu và sơ cứu say nắng ra sao?', 'What is normal body temperature and how do you give first aid for heatstroke?'),
+            back: q('Khoảng 37 °C, mỗi người và mỗi lúc hơi khác. Say nắng là người rất nóng kèm lú lẫn, co giật hoặc ngất: gọi người lớn và 115 ngay, vừa chờ vừa làm mát, không cho người lơ mơ uống nước.', 'About 37 °C, slightly different by person and time. Heatstroke means very hot plus confusion, a fit or fainting: get an adult and call 115 at once, cool them while waiting, no drinks if drowsy.') },
           { id: 'hot-response', front: q('Da phản ứng thế nào khi trời nóng?', 'How does skin respond when it is hot?'),
             back: q('Mao mạch dưới da dãn, cơ chân lông dãn, tuyến mồ hôi tăng tiết mồ hôi bay hơi mang nhiệt ra ngoài.', 'Skin capillaries widen, hair relaxes and evaporating sweat carries heat away.'),
             figure: { svg: picHot, alt: q('Da khi trời nóng.', 'Skin in hot weather.') } },
           { id: 'cold-response', front: q('Da và cơ phản ứng thế nào khi trời lạnh?', 'How do skin and muscles respond when it is cold?'),
-            back: q('Mao mạch co, cơ chân lông co (nổi da gà), không tiết mồ hôi để giảm mất nhiệt; lạnh quá thì run cơ sinh nhiệt.', 'Capillaries narrow, goosebumps form and sweating stops to save heat; shivering produces heat.'),
+            back: q('Mao mạch co, cơ chân lông co làm nổi da gà, không tiết mồ hôi; lạnh quá thì run cơ sinh nhiệt. Tuyệt đối không sưởi than phòng kín.', 'Capillaries narrow, hair muscles cause goosebumps, no sweat; shivering makes heat. Never burn charcoal in a closed room.'),
             figure: { svg: picCold, alt: q('Da khi trời lạnh.', 'Skin in cold weather.') } },
-          { id: 'clean-skin', front: q('Vì sao cần giữ da sạch hằng ngày?', 'Why should we keep skin clean every day?'),
-            back: q('Da sạch diệt khoảng 85% vi khuẩn (da bẩn chỉ ~5%), giúp tránh bít tắc nang lông gây mụn và nấm da.', 'Clean skin kills about 85% of bacteria (dirty skin ~5%), helping prevent clogged pores, acne and fungal rashes.') }
+          { id: 'clean-skin', front: q('Cách chăm sóc da mụn và sơ cứu bỏng nhẹ an toàn?', 'How should you care for acne-prone skin and minor burns safely?'),
+            back: q('Rửa mặt nhẹ nhàng, không tự nặn; mụn nhiều hoặc đau thì hỏi bác sĩ. Bỏng: gọi người lớn, xả nước mát sạch 20 phút, không đá, không kem đánh răng.', 'Wash gently and do not squeeze; ask a doctor if there are many pimples or they hurt. Burns: call an adult, cool running water for 20 minutes, no ice, no toothpaste.') }
         ]
       }
     }
@@ -459,8 +437,8 @@
   "img": "jogging-sunny-morning",
   "h": 225,
   "alt": {
-   "vi": "Một học sinh THCS Việt Nam mặc đồ thể thao đang chạy bộ trên lối đi công viên nắng ấm, trên trán lấm tấm mồ hôi.",
-   "en": "A Vietnamese middle school student in sportswear jogging along a sunny park path with light perspiration on the forehead."
+   "vi": "Một bạn mặc áo trắng đang chạy, trên mặt có giọt mồ hôi.",
+   "en": "A child in a white T-shirt running, with a drop of sweat on the face."
   }
  },
  {
@@ -468,8 +446,8 @@
   "img": "rosy-cheeks-after-run",
   "h": 225,
   "alt": {
-   "vi": "Một học sinh THCS Việt Nam mỉm cười ngồi nghỉ trên ghế đá sân trường sau khi chạy bộ dưới nắng, hai má hơi ửng đỏ.",
-   "en": "A smiling Vietnamese middle school student resting on a sunny schoolyard bench after jogging with lightly flushed rosy cheeks."
+   "vi": "Một bạn ngồi nghỉ trên ghế gỗ, hai má ửng đỏ.",
+   "en": "A child resting on a wooden bench with rosy cheeks."
   }
  },
  {
@@ -477,8 +455,8 @@
   "img": "cold-winter-walk",
   "h": 225,
   "alt": {
-   "vi": "Một học sinh THCS Việt Nam đang đi bộ trên con phố mùa đông gió lạnh với lá rụng bay dưới bầu trời xám.",
-   "en": "A Vietnamese middle school student walking along a chilly windy winter street with fallen leaves under a pale gray sky."
+   "vi": "Một bạn đeo ba lô, mặc áo len cam, đi bộ giữa những chiếc lá rụng trên nền trời xám.",
+   "en": "A child with a backpack and an orange jumper walking among fallen leaves under a grey sky."
   }
  },
  {
@@ -486,8 +464,8 @@
   "img": "after-soccer-match",
   "h": 225,
   "alt": {
-   "vi": "Một nam sinh THCS Việt Nam mặc áo bóng đá cầm quả bóng bước ra khỏi sân cỏ xanh nắng ấm sau trận đấu.",
-   "en": "A smiling Vietnamese middle school boy in a soccer jersey walking off a sunny grass field holding a soccer ball."
+   "vi": "Một bạn mặc đồ thể thao, tay ôm quả bóng, đi trên bãi cỏ xanh.",
+   "en": "A child in sports clothes walking on green grass with a football under one arm."
   }
  },
  {
@@ -495,8 +473,8 @@
   "img": "windy-winter-street",
   "h": 225,
   "alt": {
-   "vi": "Một con phố nhỏ ở miền Bắc Việt Nam vào sáng mùa đông gió lạnh, cành cây đung đưa dưới bầu trời u ám.",
-   "en": "A quiet northern Vietnamese town street on a chilly windy winter morning with swaying tree branches under an overcast sky."
+   "vi": "Một con phố vắng giữa những ngôi nhà nhỏ, cây trụi lá dưới bầu trời xám.",
+   "en": "An empty street between small houses, with bare trees under a grey sky."
   }
  }
 ]); })(typeof window !== 'undefined' ? window : globalThis);
