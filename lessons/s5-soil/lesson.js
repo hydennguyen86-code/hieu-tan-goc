@@ -15,7 +15,7 @@
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
   /* draw `inner` (made for another frame) moved by (x, y) and scaled by k */
   function at(x, y, k, inner) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + inner + '</g>'; }
-  var L22 = function (fill, anchor) { return { size: 22, weight: 800, fill: fill || INK, anchor: anchor }; };
+  var L22 = function (fill, anchor) { return { size: 23, weight: 800, fill: fill || INK, anchor: anchor }; };
   /** the lab's jar (natural: centre x 200, bottom y 240, so it spans x 140..260, y 24..240) placed with its bottom centre at (cx, by), scale k */
   function jar(cx, by, k, sample, phase) { return at(cx - 200 * k, by - 240 * k, k, M.jarSvg(200, 240, sample, phase)); }
   /** the lab's pot (natural: centre x 100, base y 200; plant top near y 18) placed with its base centre at (cx, by), scale k */
@@ -87,13 +87,29 @@
     s += T(330, 136, '?', '?', { size: 64, weight: 800, fill: '#7c3aed' });
     s += arrow(114, 120, 150, 120, MUTED, 5) + arrow(244, 120, 280, 120, MUTED, 5);
     s += T(70, 222, 'đất + nước', 'soil + water', L22(BROWN)) + T(200, 222, 'lắc kĩ', 'shake well', L22(INK)) + T(330, 222, 'để yên', 'leave it', L22(INK));
-    return card(s, 250);
+    return card(s, 256);
   })();
 
   /* ---------- what is in soil ---------- */
   var picBubbles = card(soilGlass(-40) + T(330, 82, 'bọt khí', 'bubbles', L22(BLUE)) + arrow(286, 86, 186, 104, MUTED, 4) +
     T(330, 168, 'đất khô', 'dry soil', L22(BROWN)) + arrow(286, 176, 200, 182, MUTED, 4), 220);
-  var picBubblesPlain = card(soilGlass(0), 220);
+  /** two dry clods of the same size (one full of gaps, one packed) and a glass of water to drop them in */
+  var picTwoClods = (function () {
+    function clod(x, y, loose) {
+      var s = '<path class="clod ' + (loose ? 'crumbly' : 'packed') + '" d="M' + (x - 34) + ',' + y + ' Q' + (x - 38) + ',' + (y - 26) + ' ' + (x - 14) + ',' + (y - 36) + ' Q' + (x + 8) + ',' + (y - 44) + ' ' + (x + 26) + ',' + (y - 28) +
+        ' Q' + (x + 40) + ',' + (y - 12) + ' ' + (x + 34) + ',' + y + ' Z" fill="' + (loose ? '#7c4a25' : '#6b3f1f') + '" stroke="#3b1d0a" stroke-width="2.5"/>';
+      if (!loose) return s + '<path d="M' + (x - 22) + ',' + (y - 12) + ' L' + (x + 22) + ',' + (y - 12) + ' M' + (x - 14) + ',' + (y - 24) + ' L' + (x + 16) + ',' + (y - 24) + '" stroke="#4a2a12" stroke-width="2"/>';
+      [[-20, -10, 5], [-8, -24, 6], [8, -12, 6], [20, -20, 5], [-2, -6, 3.5], [24, -6, 4]].forEach(function (p) {
+        s += '<circle class="gap" cx="' + (x + p[0]) + '" cy="' + (y + p[1]) + '" r="' + p[2] + '" fill="#fef3c7" stroke="#3b1d0a" stroke-width="1.5"/>';
+      });
+      return s;
+    }
+    var s = clod(100, 66, true) + clod(300, 66, false) + T(100, 96, 'đất tơi xốp', 'crumbly soil', L22(BROWN)) + T(300, 96, 'đất nén chặt', 'packed soil', L22(BROWN));
+    s += arrow(110, 132, 146, 162, MUTED, 4) + arrow(290, 132, 254, 162, MUTED, 4);
+    s += '<path d="M150,172 L156,262 L244,262 L250,172 Z" fill="#bfdbfe"/><path d="M146,146 L156,262 L244,262 L254,146" fill="none" stroke="#475569" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>';
+    s += T(200, 226, '?', '?', { size: 32, weight: 800, fill: '#7c3aed' }) + T(320, 226, 'nước', 'water', L22(BLUE));
+    return card(s, 276);
+  })();
   var picWet = (function () {
     var s = '<path d="M40,196 L360,196" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>';
     s += '<path d="M70,186 L300,186 L330,150 L100,150 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>';   // a sheet of paper on the table
@@ -112,7 +128,7 @@
     function right(id, ly, vi, en, fill) { return '<path d="M254,' + y(id) + ' L288,' + (ly - 8) + '" stroke="' + MUTED + '" stroke-width="3"/>' + T(334, ly, vi, en, L22(fill)); }
     s += left('humus', 100, 'mùn', 'humus', '#3f2d20') + right('water', 150, 'nước', 'water', BLUE) + left('clay', 178, 'sét', 'clay', '#9a5a32') +
       right('sand', 230, 'cát', 'sand', '#b45309') + left('gravel', 256, 'sỏi', 'gravel', '#57534e');
-    return card(s, 286);
+    return card(s, 290);
   })();
   var picSettledPlain = card(jar(200, 236, 1, 'garden', M.LAST), 250);
   var picLife = (function () {
@@ -191,13 +207,13 @@
     return card(s, 220);
   })();
   var picRootsAir = card(pot(104, 196, 0.82, ALL) + pot(296, 196, 0.82, FLOOD) +
-    T(104, 222, 'đất tơi', 'loose soil', L22(GREEN)) + T(296, 222, 'ngập nước', 'flooded', L22(RED)), 250);
+    T(104, 222, 'đất tơi', 'loose soil', L22(GREEN)) + T(296, 222, 'ngập nước', 'flooded', L22(RED)), 256);
   var picFlood = card(pot(200, 214, 1, FLOOD), 230);
   var picSandPot = card(pot(104, 196, 0.82, ALL, { soil: 'sand' }) + pot(296, 196, 0.82, ALL) +
-    T(104, 222, 'chỉ có cát', 'only sand', L22('#a16207')) + T(296, 222, 'đất mùn', 'humus-rich soil', L22(BROWN)), 250);
+    T(104, 222, 'chỉ có cát', 'only sand', L22('#a16207')) + T(296, 222, 'đất mùn', 'humus-rich soil', L22(BROWN)), 256);
 
   /* ---------- protecting soil: a bare hill and a hill with trees in the rain ---------- */
-  function hills(mud) {
+  function hills(mud, streams) {
     var s = '';
     for (var i = 0; i < 14; i++) { var x = 20 + i * 27; s += '<path d="M' + x + ',' + (14 + (i % 3) * 8) + ' l-6,16" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>'; }
     s += '<path d="M10,190 Q60,60 110,60 Q160,60 196,190 Z" fill="#b08968" stroke="#7c5a3e" stroke-width="3"/>';
@@ -208,10 +224,13 @@
     s += tree(262, 140, 0.5) + tree(304, 100, 0.5) + tree(346, 140, 0.5) + tree(300, 170, 0.45);
     s += '<path d="M0,190 L400,190" stroke="#475569" stroke-width="3"/>';
     if (mud) s += '<ellipse class="mud-pool" cx="100" cy="191" rx="98" ry="7" fill="#6b4423"/>';
+    if (streams) [100, 297].forEach(function (x) {   // the same clear stream at the foot of each hill
+      s += '<path class="stream" d="M' + (x - 92) + ',184 L' + (x + 92) + ',184 L' + (x + 92) + ',198 L' + (x - 92) + ',198 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/>';
+    });
     s += T(104, 222, 'đồi trọc', 'bare hill', L22(BROWN)) + T(300, 222, 'đồi có cây', 'hill with trees', L22(GREEN));
-    return card(s, 250);
+    return card(s, 256);
   }
-  var picHills = hills(true), picHillsRain = hills(false);
+  var picHills = hills(true), picHillsRain = hills(false), picHillStreams = hills(false, true);
 
   /* ---------- summary: the whole lesson on one spine ---------- */
   var figMap = (function () {
@@ -222,7 +241,7 @@
       { pic: jar(96, 86, 0.36, 'garden', M.LAST), vi: 'Chất khoáng, mùn', en: 'Minerals, humus', fill: BROWN },
       { pic: at(96 - 200 * 0.44, 2 - 40 * 0.44, 0.44, soilGlass(0)), vi: 'Không khí, nước', en: 'Air, water', fill: BLUE },
       { pic: worm(56, 54, 0.9) + bacterium(70, 24, 20) + bacterium(112, 28, -30), vi: 'Giun, vi khuẩn', en: 'Worms, bacteria', fill: '#be185d' },
-      { pic: tree(96, 60, 0.53, true), vi: 'Giữ cây đứng vững', en: 'Holds plants up', fill: GREEN },
+      { pic: tree(96, 55, 0.42, true), vi: 'Giữ cây đứng vững', en: 'Holds plants up', fill: GREEN },
       { pic: pot(96, 86, 0.4, ALL), vi: 'Nuôi rễ cây', en: 'Supplies the roots', fill: ORANGE }
     ];
     rows.forEach(function (r, i) {
@@ -230,14 +249,14 @@
       s += '<path d="M24,' + (y + 44) + ' L44,' + (y + 44) + '" stroke="' + BROWN + '" stroke-width="4"/>';
       s += '<rect x="44" y="' + y + '" width="104" height="88" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>';
       s += '<g transform="translate(0 ' + y + ')">' + r.pic + '</g>';
-      s += T(160, y + 44, r.vi, r.en, { size: 22, weight: 800, fill: r.fill, anchor: 'start' });
+      s += T(160, y + 44, r.vi, r.en, { size: 23, weight: 800, fill: r.fill, anchor: 'start' });
     });
     return s + '</svg>';
   })();
 
   KL.registerLesson({
     id: 's5-soil',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('Đất trông chỉ như bụi cát. Lắc đất với nước rồi để yên, con sẽ thấy đất có nhiều lớp.', 'Soil looks like plain dust. Shake it with water, leave it, and you will see it has layers.'),
 
@@ -277,22 +296,22 @@
         figure: { svg: picHook, alt: q('Lọ nước có đất ở đáy, lọ đã lắc thành nước đục, và lọ thứ ba che bằng dấu hỏi.', 'A jar of water with soil at the bottom, the same jar shaken into muddy water, and a third jar hidden behind a question mark.') },
         prompt: q('Hôm sau, lọ đất trông thế nào?', 'What does the jar look like the next day?'),
         options: [
-          { text: q('Nước vẫn đục mãi như lúc lắc', 'Still muddy, just like after shaking') },
-          { text: q('Đất xếp thành nhiều lớp, có lớp nổi trên', 'The soil lies in layers, one floats on top') },
-          { text: q('Đất tan hết vào nước như đường', 'The soil dissolves away like sugar') }
+          { text: q('Nước vẫn đục đều mãi như lúc mới lắc xong', 'The water stays just as muddy as right after shaking') },
+          { text: q('Đất tách thành nhiều lớp, có lớp nổi trên', 'The soil settles in layers, with one on top') },
+          { text: q('Đất tan hết vào nước giống như hạt đường', 'The soil dissolves completely like sugar') }
         ],
         answer: 1,
-        reveal: q('Đất xếp thành nhiều lớp! Sỏi, cát nằm dưới, sét ở giữa, mùn nổi trên. Vậy đất không chỉ là một thứ bụi.\nCon thử lắc lọ đất trong phần thí nghiệm nhé.', 'The soil forms layers! Gravel and sand at the bottom, clay above them, humus floating on top. So soil is not just one kind of dust.\nTry shaking the jar in the experiment.')
+        reveal: q('Đất xếp thành nhiều lớp, có lớp còn nổi trên mặt nước! Vậy đất không chỉ là một thứ bụi.\nLớp nào nằm sát đáy? Con thử lắc lọ đất trong phần thí nghiệm nhé.', 'The soil forms layers, and one of them even floats! So soil is not just one kind of dust.\nWhich layer lies at the very bottom? Try shaking the jar in the experiment.')
       },
 
       explore: {
-        intro: q('Có hai thí nghiệm là **lọ đất** và **rễ cần gì**. Con bấm các nút to để làm thử.', 'Two experiments: the **soil jar** and **what roots need**. Press the big buttons to try them.'),
+        intro: q('Có hai thí nghiệm: **lọ đất** và **rễ cần gì**. Con đoán trước rồi mới xem. Mỗi ca chỉ tính lần đoán đầu.', 'Two experiments: the **soil jar** and **what roots need**. Predict first, then look. Only the first guess of each case counts.'),
         widget: 's5-soil/soil-lab',
         tasks: [
-          { id: 'settle', auto: true, text: q('Chọn đất vườn, bấm “Lắc lọ” rồi bấm “Để lắng” đến khi nước trong. Lớp nào nằm dưới đáy?', 'Pick garden soil, press “Shake the jar”, then “Let it settle” until the water clears. Which layer is at the bottom?') },
-          { id: 'compare', auto: true, text: q('Làm lại với đất cát hoặc đất sét. Lớp nào dày nhất?', 'Do it again with sandy soil or clay soil. Which layer is the thickest?') },
-          { id: 'fresh', auto: true, text: q('Sang “Rễ cần gì?”. Con bật cho đủ để cây tươi lại.', 'Go to “What do roots need?”. Turn on what is needed to make the plant fresh again.') },
-          { id: 'no-air', auto: true, text: q('Có nước nhưng tắt không khí. Đất và cây thế nào?', 'Keep the water but turn the air off. What happens to the soil and the plant?') }
+          { id: 'settle', auto: true, text: q('Chọn đất vườn, bấm “Lắc lọ”. Đoán đúng ngay lần đầu lớp nào nằm sát đáy, rồi bấm “Để lắng” đến khi nước trong.', 'Pick garden soil and press “Shake the jar”. Get the bottom layer right at the first guess, then press “Let it settle” until the water clears.') },
+          { id: 'compare', auto: true, text: q('Đổi sang đất cát hoặc đất sét, lắc lọ. Đoán đúng ngay lần đầu lớp nào dày nhất. Con xem cả lọ đất vườn để so sánh.', 'Switch to sandy or clay soil and shake. Get the thickest layer right at the first guess. Watch the garden soil jar too, to compare.') },
+          { id: 'fresh', auto: true, text: q('Sang “Rễ cần gì?”. Bật đủ nước, không khí, chất khoáng. Đoán đúng ngay lần đầu cây sẽ ra sao.', 'Go to “What do roots need?”. Turn on water, air and minerals. Get the plant right at the first guess.') },
+          { id: 'no-air', auto: true, text: q('Chỉ tắt không khí, vẫn để nước và chất khoáng. Đoán đúng ngay lần đầu cây sẽ ra sao.', 'Turn off only the air; keep water and minerals on. Get the plant right at the first guess.') }
         ]
       },
 
@@ -310,14 +329,14 @@
               text: q('Trong đất còn có giun, kiến và vi khuẩn rất nhỏ.', 'Soil is also home to earthworms, ants and tiny bacteria.') }
           ] },
           { type: 'check', question: { id: 'c-bubbles', type: 'mcq',
-            prompt: q('Thả hòn đất khô vào cốc nước, con thấy bọt khí nổi lên. Điều đó cho biết gì?', 'You drop dry soil into a glass of water and see bubbles. What does that tell you?'),
-            figure: { svg: picBubblesPlain, alt: q('Hòn đất khô ở đáy cốc nước, bọt khí nổi lên.', 'Dry soil at the bottom of a glass of water, with bubbles rising.') },
+            prompt: q('Hai cục đất khô cùng cỡ: một tơi xốp, một nén chặt. Thả vào nước, cục nào sủi nhiều bọt hơn?', 'Two dry clods are the same size: one crumbly, one packed. Which one bubbles more in water?'),
+            figure: { svg: picTwoClods, alt: q('Hai cục đất khô cùng cỡ, một cục nhiều khe, một cục nén chặt, và một cốc nước.', 'Two dry clods of the same size, one full of gaps and one packed, and a glass of water.') },
             options: [
-              { text: q('Khe đất có không khí', 'The gaps in soil hold air'), correct: true, feedback: q('Đúng rồi. Nước chui vào các khe nhỏ trong đất, đẩy không khí ra thành bọt.', 'Yes. Water gets into the tiny gaps in the soil and pushes the air out as bubbles.') },
-              { text: q('Trong đất có rất nhiều nước', 'The soil is full of water'), feedback: q('Đất này khô mà. Bọt khí là không khí do nước đẩy ra, không phải nước.', 'This soil is dry. The bubbles are air pushed out by the water, not water.') },
-              { text: q('Đất gặp nước thì tan thành khí', 'Soil turns into gas in water'), feedback: q('Hòn đất vẫn nằm nguyên ở đáy cốc. Bọt là không khí vốn có sẵn trong đất.', 'The lump is still at the bottom. The bubbles are air that was already in the soil.') }
+              { text: q('Cục tơi xốp, vì có nhiều khe chứa không khí', 'The crumbly one, as more gaps hold air'), correct: true, feedback: q('Đúng rồi. Nước tràn vào khe, đẩy không khí ra thành bọt. Nhiều khe thì nhiều bọt.', 'Yes. Water fills the gaps and pushes the air out as bubbles. More gaps, more bubbles.') },
+              { text: q('Cục nén chặt, vì chứa được nhiều đất hơn', 'The packed one, as it holds more soil in it'), feedback: q('Bọt không sinh ra từ hạt đất. Con nghĩ xem thứ gì nằm giữa các hạt đất.', 'The bubbles do not come from the grains. Think about what lies between them.') },
+              { text: q('Hai cục như nhau, vì cùng cỡ và đều khô', 'Both the same, as they match in size'), feedback: q('Cùng cỡ nhưng bên trong không giống nhau. Con nhìn kĩ khe giữa các hạt.', 'They match in size but not inside. Look closely at the gaps between the grains.') }
             ],
-            explain: q('Giữa các hạt đất có khe nhỏ chứa không khí. Nước vào chiếm chỗ thì không khí thoát ra.', 'Between the bits of soil are tiny gaps full of air. When water takes their place, the air comes out.') } },
+            explain: q('Đất tơi xốp có nhiều khe hơn đất nén chặt, nên chứa nhiều không khí hơn.', 'Crumbly soil has more gaps than packed soil, so it holds more air.') } },
           { type: 'callout', kind: 'myth', text: q('**“Trong đất không có không khí.”** Chưa đúng. Khe giữa các hạt đất chứa không khí, nên hòn đất khô thả vào nước mới sủi bọt.', '**“There is no air in soil.”** Not true. The gaps between bits of soil hold air. That is why dry soil bubbles in water.') },
           { type: 'chain', title: q('Vì sao đất xếp thành lớp?', 'Why does soil settle in layers?'), items: [
             { svg: picShaken, alt: q('Lọ đất vừa lắc, nước đục ngầu, các hạt đất bay khắp lọ.', 'The jar just shaken: the water is muddy and bits of soil are everywhere.'),
@@ -348,19 +367,19 @@
               text: q('Cây ở chậu đất mùn tốt hơn ở chậu chỉ có cát.', 'A plant grows better in humus-rich soil than in sand alone.') }
           ] },
           { type: 'check', question: { id: 'c-flood', type: 'mcq',
-            prompt: q('Chậu cây bị ngập nước nhiều ngày, cây héo dần. Rễ cây đang thiếu gì?', 'A pot has been flooded for days and the plant is wilting. What are the roots missing?'),
+            prompt: q('Chậu hoa ngập nước nhiều ngày nên cây rũ xuống. Việc nào giúp rễ có lại thứ đang thiếu?', 'A flowerpot has been flooded for days and the plant droops. What gives the roots what they lack?'),
             figure: { svg: picFlood, alt: q('Chậu cây ngập nước, các khe đất đầy nước, cây héo.', 'A flooded pot: every gap in the soil is full of water, and the plant is wilting.') },
             options: [
-              { text: q('Không khí', 'Air'), correct: true, feedback: q('Chính xác. Nước chiếm hết khe đất, không còn chỗ cho không khí, rễ không thở được.', 'Yes. Water fills every gap in the soil, there is no room for air, and the roots cannot breathe.') },
-              { text: q('Nước', 'Water'), feedback: q('Chậu đang ngập nước mà. Cây héo vì nước chiếm hết chỗ của không khí.', 'The pot is full of water. The plant wilts because the water has taken all the space of the air.') },
-              { text: q('Ánh nắng', 'Sunlight'), feedback: q('Lá nhận ánh nắng chứ rễ thì không. Rễ ngập nước thiếu không khí.', 'Leaves take in sunlight, roots do not. The flooded roots are short of air.') }
+              { text: q('Đổ bớt nước để không khí vào khe đất', 'Drain water so air can fill the gaps'), correct: true, feedback: q('Chính xác. Nước rút đi, khe đất trống ra, rễ lại có không khí để thở.', 'Yes. As the water leaves, the gaps open and the roots can breathe again.') },
+              { text: q('Tưới thêm nước mát để rễ hút cho khoẻ', 'Add cool water for the roots to drink'), feedback: q('Chậu đang đầy nước rồi. Con nghĩ xem nước đã chiếm chỗ của thứ gì.', 'The pot is already full. Think about what the water has pushed out.') },
+              { text: q('Nén chặt đất lại để cây khỏi bị nghiêng', 'Press the soil hard so it stands up'), feedback: q('Nén chặt làm khe đất càng ít. Rễ càng khó thở.', 'Pressing leaves even fewer gaps, and the roots struggle more.') }
             ],
-            explain: q('Rễ cần cả nước và không khí. Đất tơi xốp có chỗ cho cả hai.', 'Roots need both water and air. Loose, crumbly soil has room for both.') } },
+            explain: q('Nước chiếm hết khe đất thì rễ thiếu không khí. Chậu có lỗ thoát nước giúp cây khỏi ngập.', 'When water fills every gap the roots lack air. Drain holes keep a pot from flooding.') } },
           { type: 'callout', kind: 'myth', text: q('**“Cây ăn đất nên lớn lên.”** Chưa đúng. Rễ lấy nước và chất khoáng từ đất, chứ không ăn đất. Lá tự làm ra chất nuôi cây, lớp 7 con sẽ học.', '**“Plants eat soil to grow.”** Not true. Roots take water and minerals from soil, not the soil itself. Leaves make the plant\'s food; you will learn how in grade 7.') },
           { type: 'figure', svg: picHills,
             alt: q('Trời mưa trên hai quả đồi. Đồi trọc có dòng nước bùn chảy xuống, đất trôi xuống chân đồi. Đồi có cây không bị trôi đất.', 'Rain on two hills. On the bare hill, muddy streams carry soil down to the foot. The hill with trees keeps its soil.'),
             caption: q('Mưa làm trôi lớp đất mặt trên đồi trọc. Trồng cây giúp giữ đất.', 'Rain washes the top soil off a bare hill. Planting trees helps hold the soil.') },
-          { type: 'callout', kind: 'warning', text: q('Đất có thể có mảnh sắc và vi khuẩn gây bệnh. Con đeo găng tay, làm cùng bố mẹ và rửa tay bằng xà phòng sau khi làm.', 'Soil can hide sharp bits and germs. Wear gloves, do it with a parent, and wash your hands with soap afterwards.') }
+          { type: 'callout', kind: 'warning', text: q('Đất có thể chứa mảnh sắc và vi khuẩn. Đeo găng, làm cùng người lớn. Không nếm, không ngửi sát đất. Làm xong phải rửa tay bằng xà phòng.', 'Soil can hide sharp bits and germs. Wear gloves and work with an adult. Never taste or sniff it closely. Always wash your hands with soap afterwards.') }
         ]
       },
 
@@ -371,7 +390,7 @@
         keyPoints: [
           { svg: picLayers, alt: q('Lọ đất đã lắng: sỏi, cát, sét, nước, mùn.', 'A settled soil jar: gravel, sand, clay, water, humus.'), text: q('Đất có chất khoáng, mùn, nước, không khí.', 'Soil has minerals, humus, water and air.') },
           { svg: picLife, alt: q('Lát cắt đất có giun, kiến, vi khuẩn.', 'A slice of soil with an earthworm, an ant and bacteria.'), text: q('Trong đất có giun, vi khuẩn sống.', 'Earthworms and bacteria live in soil.') },
-          { svg: picDarkPale, alt: q('Đất nhiều mùn sẫm màu, đất ít mùn nhạt màu.', 'Humus-rich soil is dark; soil with little humus is pale.'), text: q('Đất nhiều mùn sẫm màu, tơi xốp.', 'Humus-rich soil is dark and crumbly.') },
+          { svg: picDarkPale, alt: q('Đống đất nhiều mùn sẫm màu, đống đất ít mùn nhạt màu.', 'A heap of humus-rich soil is dark; a heap with little humus is pale.'), text: q('Đất nhiều mùn thường sẫm màu, tơi xốp.', 'Humus-rich soil is usually dark and crumbly.') },
           { svg: picAnchor, alt: q('Cây có rễ bám chặt vào đất, đứng vững trước gió.', 'A tree whose roots grip the soil stands firm in the wind.'), text: q('Đất giữ cho cây đứng vững.', 'Soil holds plants firmly in place.') },
           { svg: picRootsTake, alt: q('Rễ hút nước và chất khoáng từ đất.', 'Roots take up water and minerals from the soil.'), text: q('Rễ lấy nước, chất khoáng từ đất.', 'Roots take water and minerals from soil.') },
           { svg: picRootsAir, alt: q('Chậu đất tơi có cây tươi, chậu ngập nước có cây héo.', 'A pot of loose soil with a fresh plant, a flooded pot with a wilting plant.'), text: q('Rễ cũng cần không khí trong đất.', 'Roots also need air in the soil.') }
@@ -386,37 +405,37 @@
       practice: {
         questions: [
           { id: 'p-tests', type: 'classify', kind: 'explain',
-            prompt: q('Mỗi thí nghiệm cho con biết trong đất có gì?', 'What does each test show is in soil?'),
+            prompt: q('Mỗi quan sát sau cho biết trong đất có thành phần nào?', 'What soil component does each observation reveal?'),
             buckets: [ { id: 'air', label: q('Không khí', 'Air') }, { id: 'water', label: q('Nước', 'Water') }, { id: 'solid', label: q('Chất khoáng, mùn', 'Minerals, humus') } ],
             items: [
-              { text: q('Hòn đất khô thả vào nước sủi bọt', 'Dry soil bubbles in water'), bucket: 'air', feedback: q('Bọt là không khí trong khe đất do nước đẩy ra.', 'The bubbles are air pushed out of the gaps by water.') },
-              { text: q('Nắm đất ẩm làm ướt tờ giấy', 'Damp soil wets a sheet of paper'), bucket: 'water', feedback: q('Giấy ướt vì trong đất có nước.', 'The paper gets wet because the soil holds water.') },
-              { text: q('Sỏi, cát lắng dưới đáy lọ', 'Gravel and sand settle at the bottom'), bucket: 'solid', feedback: q('Sỏi, cát là chất khoáng trong đất.', 'Gravel and sand are minerals in soil.') },
-              { text: q('Vụn màu sẫm nổi trên mặt nước', 'Dark bits float on the water'), bucket: 'solid', feedback: q('Vụn sẫm nổi lên là mùn, phần do xác lá, xác con vật tạo ra.', 'The dark floating bits are humus, made from dead leaves and animals.') },
-              { text: q('Lớp sét mịn lắng chậm nhất', 'Fine clay settles last'), bucket: 'solid', feedback: q('Sét cũng là chất khoáng, hạt rất mịn nên lắng chậm.', 'Clay is a mineral too; its bits are so fine that they settle slowly.') }
+              { text: q('Tưới chậu đất khô, bọt li ti sủi lên mặt đất', 'Water a dry pot of soil and tiny bubbles come up'), bucket: 'air', feedback: q('Bọt là không khí trong khe đất do nước đẩy ra.', 'The bubbles are air pushed out of the gaps by water.') },
+              { text: q('Úp cốc thuỷ tinh lên đất ngoài nắng, mặt trong cốc đọng giọt', 'A glass turned over on soil in the sun gets droplets inside'), bucket: 'water', feedback: q('Giọt nước đến từ hơi nước bốc lên từ đất ẩm.', 'The droplets come from water vapour rising from the damp soil.') },
+              { text: q('Khuấy đất với nước rồi để yên, hạt to nằm dưới đáy', 'Stir soil in water and wait: coarse grains lie at the bottom'), bucket: 'solid', feedback: q('Sỏi, cát là chất khoáng nặng nên lắng sớm dưới đáy.', 'Gravel and sand are heavy minerals that settle early at the bottom.') },
+              { text: q('Mảnh vụn nâu sẫm nhẹ nổi lên trên mặt nước sau khi lắc', 'Light dark-brown scraps float on top of the water after shaking'), bucket: 'solid', feedback: q('Vụn sẫm nổi lên là mùn, do xác lá và sinh vật phân huỷ tạo ra.', 'The dark floating scraps are humus, formed from broken-down leaves and organisms.') },
+              { text: q('Hạt đất rất mịn lắng sau cùng tạo lớp trên cát', 'Very fine soil grains settle last in a layer above sand'), bucket: 'solid', feedback: q('Sét cũng là chất khoáng, hạt rất mịn nên lắng chậm nhất.', 'Clay is a mineral too; its grains are so fine that they settle last.') }
             ],
             explain: q('Đất gồm chất khoáng, mùn, nước và không khí, cùng nhiều sinh vật sống trong đó.', 'Soil is made of minerals, humus, water and air, with many living things in it.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
-            prompt: q('Na nói: “Cây lớn lên được là nhờ ăn đất.” Na sai ở đâu?', 'Na says: “Plants grow because they eat soil.” What is wrong?'),
+            prompt: q('Giả sử một cây nặng thêm 1 kg mà đất trong chậu gần như không vơi. Minh vẫn nói cây ăn đất. Điều nào cho thấy Minh nhầm?', 'Suppose a plant gains 1 kg while the soil in its pot hardly shrinks. Minh still says plants eat soil. What shows that Minh is wrong?'),
             options: [
-              { text: q('Rễ lấy nước, chất khoáng, không ăn đất', 'Roots take water and minerals, not soil'), correct: true, feedback: q('Đúng vậy. Từ đất, rễ lấy nước và chất khoáng. Lá tự làm ra chất nuôi cây.', 'Right. From soil, roots take water and minerals. The leaves make the plant\'s food.') },
-              { text: q('Na đúng, cây lớn lên là nhờ ăn đất', 'Na is right: plants grow by eating soil'), feedback: q('Nếu cây ăn đất thì đất trong chậu phải vơi đi nhiều. Thật ra đất gần như không vơi.', 'If plants ate soil, the soil in a pot would shrink a lot. In fact it hardly changes.') },
-              { text: q('Cây không cần gì từ đất cả', 'Plants need nothing from soil'), feedback: q('Cây vẫn cần đất để đứng vững và để rễ lấy nước, chất khoáng, không khí.', 'Plants still need soil to stand firm, and roots take water, minerals and air from it.') }
+              { text: q('Nếu cây ăn đất thì đất phải vơi đi khoảng 1 kg', 'If it ate soil, about 1 kg of soil would be gone'), correct: true, feedback: q('Đúng vậy. Đất gần như không vơi, nên đất không phải thức ăn của cây.', 'Right. The soil hardly shrinks, so soil is not the plant\'s food.') },
+              { text: q('Cây có ăn đất, nhưng đất tự đầy trở lại ngay', 'It does eat soil, but the soil refills by itself'), feedback: q('Đất trong chậu không tự sinh thêm. Con so xem cây nặng thêm bao nhiêu, đất vơi bao nhiêu.', 'Soil in a pot does not make more of itself. Compare what the plant gained with what the soil lost.') },
+              { text: q('Cây lớn lên mà không cần thứ gì từ đất trong chậu', 'It grows and needs nothing at all from the pot soil'), feedback: q('Không có nước trong đất thì cây sớm héo. Vậy cây vẫn cần thứ gì đó từ đất.', 'Without water in the soil the plant soon wilts. So it does need something from the soil.') }
             ],
-            explain: q('Đất giữ cây, cho rễ nước, chất khoáng và không khí. Chất nuôi cây do lá làm ra.', 'Soil holds the plant and gives roots water, minerals and air. The leaves make the food.') },
+            explain: q('Từ đất, rễ lấy nước và một ít chất khoáng. Còn chất nuôi cây do lá làm ra.', 'From the soil, roots take water and a little mineral matter. The leaves make the food.') },
 
           { id: 'p-sandy', type: 'mcq', kind: 'what-if',
-            prompt: q('Nếu lắc lọ đất cát thay cho đất vườn rồi để lắng, lớp nào sẽ dày nhất?', 'If you shake a jar of sandy soil instead of garden soil and let it settle, which layer is thickest?'),
+            prompt: q('Khay đất này có cát, sét và ít mùn, không có sỏi. Lắc đất với nước rồi để lắng: lớp nào nằm sát đáy lọ?', 'This tray of soil has sand, clay and a little humus, but no gravel. Shake it with water and let it settle: which layer lies at the very bottom?'),
             options: [
-              { text: q('Lớp cát', 'The sand layer'), correct: true, feedback: q('Chuẩn rồi. Đất cát có nhiều cát nhất, nên lớp cát dày nhất. Con thử lại trong thí nghiệm xem.', 'Yes. Sandy soil is mostly sand, so the sand layer is thickest. Check it in the experiment.') },
-              { text: q('Lớp mùn', 'The humus layer'), feedback: q('Đất cát có rất ít mùn, nên lớp mùn mỏng thôi.', 'Sandy soil has very little humus, so that layer is thin.') },
-              { text: q('Lớp sét', 'The clay layer'), feedback: q('Lớp sét dày nhất ở đất sét. Đất cát có ít sét.', 'Clay is thickest in clay soil. Sandy soil has little clay.') }
+              { text: q('Lớp cát', 'The sand layer'), correct: true, feedback: q('Chuẩn rồi. Không có sỏi thì cát là hạt to, nặng nhất nên lắng trước.', 'Yes. With no gravel, sand grains are the biggest and heaviest, so they settle first.') },
+              { text: q('Lớp mùn', 'The humus layer'), feedback: q('Vụn mùn rất nhẹ. Con nhớ lại xem trong lọ đất nó ở đâu.', 'Bits of humus are very light. Remember where they went in the jar.') },
+              { text: q('Lớp sét', 'The clay layer'), feedback: q('Hạt sét rất mịn nên lắng chậm. Có hạt nào to hơn lắng trước nó không?', 'Clay grains are very fine, so they settle slowly. Do any bigger grains get there first?') }
             ],
-            explain: q('Lớp nào dày là tuỳ đất có nhiều thứ gì. Đất mỗi nơi một khác.', 'How thick each layer is depends on what the soil has most of. Soil differs from place to place.') },
+            explain: q('Đất mỗi nơi có thành phần khác nhau, nên các lớp trong lọ cũng khác nhau.', 'Soil differs from place to place, so the layers in the jar differ too.') },
 
           { id: 'p-order', type: 'order', kind: 'explain',
-            prompt: q('Con xếp các lớp trong lọ đất đã lắng, từ đáy lọ lên trên.', 'Put the layers of a settled soil jar in order, from the bottom up.'),
+            prompt: q('Sau một đêm để yên, lọ nước đất vườn đã trong lại. Con xếp năm phần từ đáy lọ lên mặt nước.', 'After sitting overnight, a jar of garden soil and water has cleared. Order the five parts from the bottom up.'),
             items: [
               { text: q('Sỏi', 'Gravel') },
               { text: q('Cát', 'Sand') },
@@ -424,40 +443,40 @@
               { text: q('Nước', 'Water') },
               { text: q('Mùn', 'Humus') }
             ],
-            wrongFeedback: q('Hạt to, nặng chìm xuống trước nên nằm dưới cùng. Sét mịn lắng sau cùng. Mùn nhẹ nổi trên mặt nước.', 'Big, heavy bits sink first, so they lie at the bottom. Fine clay settles last. Light humus floats on the water.'),
+            wrongFeedback: q('Con tự hỏi: hạt nào to, nặng nhất? Hạt nào mịn nhất? Thứ nào nhẹ hơn nước?', 'Ask yourself: which bits are biggest and heaviest? Which are finest? What is lighter than water?'),
             explain: q('Hạt càng to, càng nặng thì càng lắng nhanh và nằm càng thấp.', 'The bigger and heavier the bits, the faster they settle and the lower they lie.') },
 
           { id: 'p-count', type: 'numeric', kind: 'explain',
-            prompt: q('Nhìn lọ đất đã lắng. Có mấy lớp đất nằm dưới nước, ở đáy lọ?', 'Look at the settled jar. How many layers of soil lie under the water, at the bottom?'),
-            figure: { svg: picSettledPlain, alt: q('Lọ đất vườn đã lắng: ba lớp ở đáy, nước ở giữa, một lớp sẫm ở trên cùng.', 'A settled jar of garden soil: three layers at the bottom, water in the middle, a dark layer on top.') },
+            prompt: q('Quan sát lọ đất vườn đã lắng qua đêm. Có bao nhiêu lớp đất rắn nằm phía dưới phần nước trong?', 'Look at the garden soil jar settled overnight. How many solid soil layers sit below the clear water?'),
+            figure: { svg: picSettledPlain, alt: q('Lọ đất vườn đã lắng với các lớp chất rắn dưới đáy, phần nước trong ở giữa và lớp sẫm nổi trên mặt.', 'A settled jar of garden soil with solid layers at the bottom, clear water in the middle and a dark layer floating on top.') },
             answer: 3, tolerance: 0, unit: q('lớp', 'layers'),
             commonErrors: [
-              { value: 4, feedback: q('Lớp sẫm trên cùng là mùn. Mùn nổi trên mặt nước chứ không nằm ở đáy.', 'The dark top layer is humus. It floats on the water; it is not at the bottom.') },
-              { value: 5, feedback: q('Nước và mùn không nằm ở đáy. Con chỉ đếm các lớp dưới nước thôi.', 'Water and humus are not at the bottom. Count only the layers under the water.') }
+              { value: 4, feedback: q('Lớp sẫm trên cùng nổi trên mặt nước chứ không nằm ở đáy.', 'The dark top layer floats on the water; it is not at the bottom.') },
+              { value: 5, feedback: q('Con không tính phần nước trong và lớp nổi trên mặt nước nhé.', 'Do not include the clear water or the layer floating on top.') }
             ],
-            wrongFeedback: q('Con đếm từ đáy lọ lên đến chỗ nước bắt đầu: sỏi, cát, sét.', 'Count from the bottom up to where the water starts: gravel, sand, clay.'),
+            wrongFeedback: q('Con chỉ đếm những lớp chất rắn lắng dưới phần nước trong, không tính nước và lớp nổi trên.', 'Count only the solid layers settled below the clear water, not the water or the floating layer.'),
             explain: q('Ba lớp ở đáy là sỏi, cát, sét. Mùn nhẹ nên nổi trên mặt nước.', 'The three bottom layers are gravel, sand and clay. Humus is light, so it floats.') },
 
           { id: 'p-dark', type: 'mcq', kind: 'explain',
-            prompt: q('Đống đất nào có nhiều mùn hơn?', 'Which heap of soil has more humus?'),
-            figure: { svg: picAB, alt: q('Đống đất A màu sẫm, nhiều hạt vụn tơi. Đống đất B màu nhạt, chặt.', 'Heap A is dark and crumbly. Heap B is pale and packed.') },
+            prompt: q('Hai mẫu đất lấy ở hai góc vườn khác nhau. Mẫu nào thường chứa nhiều mùn hơn?', 'Two soil samples come from different garden corners. Which sample usually holds more humus?'),
+            figure: { svg: picAB, alt: q('Mẫu đất A màu sẫm và tơi vụn; mẫu đất B màu nhạt và nén chặt.', 'Soil sample A is dark and crumbly; soil sample B is pale and packed.') },
             options: [
-              { text: q('Đống A sẫm màu', 'Heap A, the dark one'), correct: true, feedback: q('Đúng đấy. Mùn màu sẫm, nên đất nhiều mùn thường sẫm và tơi xốp.', 'Yes. Humus is dark, so humus-rich soil is usually dark and crumbly.') },
-              { text: q('Đống B nhạt màu', 'Heap B, the pale one'), feedback: q('Màu nhạt là vì có ít mùn. Mùn có màu sẫm.', 'It is pale because it has little humus. Humus is dark.') },
-              { text: q('Hai đống bằng nhau', 'They have the same'), feedback: q('Hai đống khác màu rõ ràng. Đống sẫm màu có nhiều mùn hơn.', 'They are clearly different colours. The dark heap has more humus.') }
+              { text: q('Mẫu A có màu nâu sẫm và tơi xốp hơn', 'Sample A, which is darker and more crumbly'), correct: true, feedback: q('Đúng đấy. Mùn màu sẫm, nên đất nhiều mùn thường sẫm và tơi xốp hơn.', 'Yes. Humus is dark, so humus-rich soil is usually darker and more crumbly.') },
+              { text: q('Mẫu B có màu vàng nhạt và nén chặt hơn', 'Sample B, which looks paler and more packed'), feedback: q('Đất màu nhạt và chặt thường ít mùn hơn. Mùn có màu sẫm.', 'Paler, packed soil usually has less humus. Humus is dark in colour.') },
+              { text: q('Cả hai mẫu có lượng mùn bằng nhau', 'Both samples hold the exact same humus'), feedback: q('Hai mẫu khác màu và độ tơi rõ rệt. Mẫu sẫm và tơi thường nhiều mùn hơn.', 'The two samples differ clearly in colour and texture. Darker, crumbly soil usually has more humus.') }
             ],
             explain: q('Đất nhiều mùn thường sẫm màu và tơi xốp hơn.', 'Soil with more humus is usually darker and more crumbly.') },
 
           { id: 'p-needs', type: 'multi', kind: 'explain',
-            prompt: q('Rễ cây lấy những gì từ đất? Con chọn tất cả ý đúng.', 'What do roots take from the soil? Choose all that are right.'),
+            prompt: q('Có nơi trồng rau không cần đất, rễ thả trong thùng. Người trồng phải đưa tới rễ những gì? Chọn mọi ý đúng.', 'Some farms grow vegetables without soil, with roots hanging in a tank. What must reach the roots? Choose all that apply.'),
             options: [
-              { text: q('Nước', 'Water'), correct: true, feedback: q('Đúng, rễ hút nước từ đất.', 'Yes, roots take up water from the soil.') },
-              { text: q('Chất khoáng', 'Minerals'), correct: true, feedback: q('Đúng, rễ hút chất khoáng hoà tan trong nước.', 'Yes, minerals dissolved in water are taken up by the roots.') },
-              { text: q('Không khí', 'Air'), correct: true, feedback: q('Đúng, rễ cần không khí trong khe đất để thở.', 'Yes, roots need the air in the gaps of the soil to breathe.') },
-              { text: q('Ánh nắng', 'Sunlight'), feedback: q('Ánh nắng chiếu vào lá, không ở trong đất.', 'Sunlight falls on the leaves; it is not in the soil.') },
-              { text: q('Chính đất để ăn', 'The soil itself, as food'), feedback: q('Cây không ăn đất. Đất trong chậu gần như không vơi đi.', 'Plants do not eat soil. The soil in a pot hardly goes down.') }
+              { text: q('Nước', 'Water'), correct: true, feedback: q('Đúng, rễ hút nước để nuôi cả cây.', 'Yes, roots take up water for the whole plant.') },
+              { text: q('Chất khoáng', 'Minerals'), correct: true, feedback: q('Đúng. Không có đất thì phải hoà chất khoáng vào nước cho rễ.', 'Yes. Without soil, minerals must be dissolved in the water.') },
+              { text: q('Không khí', 'Air'), correct: true, feedback: q('Đúng, rễ cũng cần không khí để thở, nên người ta thường sục khí vào thùng.', 'Yes, roots need air to breathe too, so air is often bubbled into the tank.') },
+              { text: q('Ánh nắng', 'Sunlight'), feedback: q('Ánh nắng cần cho lá, không phải cho rễ.', 'Sunlight is for the leaves, not the roots.') },
+              { text: q('Bùn đất để cây ăn', 'Mud for the plant to eat'), feedback: q('Rau này lớn được dù không có chút đất nào.', 'These plants grow without any soil at all.') }
             ],
-            explain: q('Từ đất, rễ lấy nước, chất khoáng và không khí.', 'From the soil, roots take water, minerals and air.') }
+            explain: q('Rễ cần nước, chất khoáng và không khí. Đất thường cho cây cả ba thứ ấy.', 'Roots need water, minerals and air. Soil usually supplies all three.') }
         ]
       },
 
@@ -468,14 +487,14 @@
           caption: q('Mưa to trên đồi trọc và đồi có cây.', 'Heavy rain on a bare hill and a hill with trees.') },
         questions: [
           { id: 'a-hill', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối rễ cây hút nước và bám đất lớp 3 với chống xói mòn đất trên đồi lớp 5\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 3: Bộ rễ của cây</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 3: Plant roots</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">Rễ đan chặt giữ đất</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">Tangled roots hold the soil</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Tán lá cản bớt hạt mưa rơi mạnh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Canopy slows heavy raindrops</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Lớp 5: Bảo vệ đất đồi</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Gr 5: Preventing erosion</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">Đồi trọc bị trôi đất mạnh</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">Bare hills lose much soil</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Trồng cây giữ đất chống xói mòn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">Bare hills erode much faster</text></g></svg>", alt: {"vi":"Nhờ bộ rễ đan chặt giữ đất và tán lá che chắn, đồi có cây xanh giữ đất tốt hơn nhiều so với đồi trọc.","en":"Plant roots bind soil and leaves break raindrop impact, so forested hills lose far less soil than bare hills."} },
-            prompt: q('Mưa to nhiều ngày. Quả đồi nào bị trôi mất nhiều đất hơn?', 'It rains hard for days. Which hill loses more soil?'),
+            figure: { svg: picHillStreams, alt: q('Mưa rơi trên hai quả đồi dốc như nhau, bên trái là đồi trọc, bên phải là đồi có cây. Dưới chân mỗi đồi có một con suối.', 'Rain falls on two equally steep hills, a bare one on the left and one with trees on the right. Each has a stream at its foot.') },
+            prompt: q('Mưa to đổ xuống hai quả đồi dốc như nhau. Dưới chân mỗi đồi có một con suối. Suối nào đục hơn?', 'Heavy rain falls on two equally steep hills, each with a stream below. Which stream turns muddier?'),
             options: [
-              { text: q('Đồi trọc', 'The bare hill'), correct: true, feedback: q('Đúng rồi. Không có rễ cây giữ, nước mưa cuốn lớp đất mặt trôi xuống.', 'Yes. With no roots to hold it, the rain carries the top soil away.') },
-              { text: q('Đồi có cây', 'The hill with trees'), feedback: q('Rễ cây bám giữ đất, lá cây che bớt mưa, nên đồi có cây ít bị trôi đất.', 'Roots hold the soil and leaves break the rain, so the hill with trees keeps its soil.') },
-              { text: q('Hai đồi như nhau', 'Both the same'), feedback: q('Có cây hay không thì khác nhau nhiều. Đồi trọc không có rễ giữ đất.', 'Trees make a big difference. The bare hill has no roots to hold its soil.') }
+              { text: q('Suối dưới quả đồi trọc', 'The stream below the bare hill'), correct: true, feedback: q('Đúng rồi. Không có rễ giữ, đất mặt trôi xuống suối làm nước đục.', 'Yes. With no roots to hold it, top soil washes into the stream.') },
+              { text: q('Suối dưới quả đồi có cây', 'The stream below the wooded hill'), feedback: q('Con nghĩ xem rễ và lá cây làm gì với đất khi trời mưa.', 'Think about what roots and leaves do for the soil in the rain.') },
+              { text: q('Hai suối đục như nhau', 'Both streams, just the same'), feedback: q('Mưa như nhau, dốc như nhau, nhưng mặt đồi khác nhau.', 'The rain and slopes match, but the hillsides do not.') }
             ],
-            explain: q('Trồng cây trên đồi giúp giữ đất, không cho mưa cuốn trôi.', 'Planting trees on hills helps keep the rain from washing the soil away.') },
+            explain: q('Đất trôi xuống suối làm nước đục. Cây trên đồi giữ đất lại nên suối trong hơn.', 'Soil washed into a stream makes it muddy. Trees hold the soil, so that stream stays clearer.') },
 
           { id: 'a-loosen', type: 'mcq', kind: 'real-world',
             prompt: q('Vì sao bố mẹ hay xới đất quanh gốc cây trong vườn?', 'Why do parents often loosen the soil around garden plants?'),
@@ -489,13 +508,13 @@
           { id: 'a-compost', type: 'mcq', kind: 'real-world',
             prompt: q('Mẹ trộn lá rau đã ủ mục vào đất trồng rau. Vì sao?', 'Mum mixes rotted vegetable leaves into the vegetable bed. Why?'),
             options: [
-              { text: q('Để đất có thêm mùn', 'To add humus to the soil'), correct: true, feedback: q('Đúng vậy. Lá ủ mục thành mùn, làm đất tơi xốp và có thêm chất khoáng cho cây.', 'Yes. Rotted leaves become humus, which makes the soil crumbly and adds minerals for the plants.') },
-              { text: q('Để rau ăn lá mục mà lớn', 'So the plants can eat the leaves'), feedback: q('Cây không ăn lá mục. Lá mục thành mùn, cho đất thêm chất khoáng mà rễ hút được.', 'Plants do not eat rotted leaves. They turn into humus, which adds minerals the roots can take up.') },
-              { text: q('Để đất có màu đẹp hơn', 'To make the soil look nicer'), feedback: q('Đất sẫm màu hơn thật, nhưng điều quan trọng là có thêm mùn cho cây.', 'The soil does get darker, but what matters is the extra humus for the plants.') }
+              { text: q('Để bổ sung thêm mùn cho đất tơi xốp', 'To add humus and keep the soil crumbly'), correct: true, feedback: q('Đúng vậy. Lá ủ mục thành mùn, làm đất tơi xốp và có thêm chất khoáng cho cây.', 'Yes. Rotted leaves become humus, which makes the soil crumbly and adds minerals for the plants.') },
+              { text: q('Để cây rau ăn trực tiếp lá mục mà lớn', 'So the vegetable plants eat rotted leaves'), feedback: q('Cây không ăn lá mục. Lá mục thành mùn, cho đất thêm chất khoáng mà rễ hút được.', 'Plants do not eat rotted leaves. They turn into humus, which adds minerals the roots can take up.') },
+              { text: q('Để lớp lá chặn nước, giữ cho đất khô', 'To block water and keep the soil dry'), feedback: q('Ngược lại: đất nhiều mùn giữ nước tốt hơn, mà vẫn thoáng.', 'The opposite: humus helps soil hold water and stay airy.') }
             ],
             explain: q('Mùn làm đất màu mỡ và tơi xốp hơn, cây trồng tốt hơn.', 'Humus makes soil richer and more crumbly, so crops grow better.') }
         ],
-        mission: q('Con cùng bố mẹ cho một thìa đất vườn vào lọ nhựa trong, đổ nước gần đầy, đậy chặt, lắc kĩ rồi để yên đến hôm sau. Con đếm xem có mấy lớp và lớp nào nổi trên. Đeo găng hoặc rửa tay bằng xà phòng sau khi làm nhé.', 'With a parent, put a spoon of garden soil into a clear plastic jar, fill it nearly to the top with water, close it tight, shake it well and leave it until the next day. Count the layers and see what floats. Wear gloves or wash your hands with soap afterwards.')
+        mission: q('Con cùng bố mẹ cho một thìa đất vườn vào lọ nhựa trong, đổ nước gần đầy, đậy chặt, lắc kĩ rồi để yên đến hôm sau. Con đếm xem có mấy lớp và lớp nào nổi trên. Đeo găng, và làm xong luôn rửa tay bằng xà phòng nhé.', 'With a parent, put a spoon of garden soil into a clear plastic jar, fill it nearly to the top with water, close it tight, shake it well and leave it until the next day. Count the layers and see what floats. Wear gloves, and always wash your hands with soap afterwards.')
       },
 
       review: {
@@ -542,8 +561,8 @@
   "img": "sandy-soil-and-water-jar",
   "h": 225,
   "alt": {
-   "vi": "Một nắm đất cát màu vàng nhạt hạt tơi đặt trên khay sạch cạnh lọ thuỷ tinh đựng nửa nước trên bàn gỗ.",
-   "en": "A small mound of pale yellow granular sandy soil on a tray beside a clear glass jar half-filled with water on a wooden table."
+   "vi": "Một đống đất khô màu vàng nhạt trên khay, cạnh lọ thuỷ tinh đựng nước.",
+   "en": "A mound of dry, pale yellow soil on a tray beside a glass jar of water."
   }
  },
  {

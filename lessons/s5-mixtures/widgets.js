@@ -1,6 +1,9 @@
 /* [Opus] s5-mixtures widgets (Khoa học 5): "s5-mixtures/separation-bench" - bàn tách chất.
  *
- * The child picks a mixture and a tool (buttons only, no dragging). The picture shows the mixture on the left and,
+ * The child picks a mixture and a tool (buttons only, no dragging) and predicts what will happen. Only the first guess of each
+ * mixture-and-tool pair counts: a wrong guess shows the real result, but the pair then stays closed until another, not yet guessed
+ * pair is right at its first guess. (Once all 25 pairs have been guessed, any other right guess opens it.) The right button moves from pair to pair.
+ * The picture shows the mixture on the left and,
  * on the right, what the tool does to it; a green tick or a red cross says whether the parts came apart.
  * The sentence that explains why is in HTML (wk-msg), not drawn in the SVG.
  *
@@ -24,6 +27,7 @@
  *   isSolution(mix) -> boolean            separates(mix, method) -> boolean (kind !== 'none')
  *   outcome(mix, method) -> 'both'|'one'|'none'
  *   bestMethods(mix) -> methods of kind 'both' (in METHODS order), or of kind 'one' when there is none
+ *   guessOptions(mix, method) -> the four guess buttons in the order shown; accepts(mix, method, value) -> is this guess right?
  *   why(mix, method) -> { vi, en }        sceneSvg(mix, method|null) -> '<svg viewBox="0 0 400 230">'
  *   draw.scene(mix, method, opts) -> inner markup (also used by lesson.js so the pictures match the bench)
  * Picture classes (tests can count them): class="sand" one sand grain, "pebble" one pebble, "iron" one iron filing,
@@ -61,14 +65,14 @@
     'sand-water': {
       sieve: q('Hạt cát nhỏ hơn lỗ rây nên lọt qua cùng với nước. Không tách được.', 'The sand grains are smaller than the holes, so they fall through with the water. It does not work.'),
       filter: q('Giấy lọc giữ cát lại, nước trong chảy xuống cốc. Tách được cả cát và nước.', 'The filter paper keeps the sand. Clear water drips into the glass. You get back both the sand and the water.'),
-      settle: q('Để yên một lúc, cát lắng xuống đáy. Gạn nước trong sang cốc khác là tách được.', 'Leave it still for a while and the sand sinks to the bottom. Pour the clear water into another glass: done.'),
+      settle: q('Để yên một lúc, cát lắng xuống đáy cốc. Gạn nước trong sang cốc khác là tách được.', 'Leave it still for a while and the sand settles at the bottom of the glass. Pour the clear water into another glass: done.'),
       magnet: q('Nam châm không hút cát, cũng không hút nước. Không tách được.', 'A magnet does not pull sand or water. It does not work.'),
       sun: q('Nước bay hơi hết, còn lại cát khô. Được, nhưng chậm và mất nước. Lọc hay để lắng thì giữ được cả nước.', 'The water evaporates and dry sand is left. It works, but it is slow and the water is lost. Filtering or settling keeps the water too.')
     },
     'salt-water': {
       sieve: q('Muối đã tan nên nước muối lọt hết qua lỗ rây. Không tách được.', 'The salt has dissolved, so all the salt water goes through the sieve. It does not work.'),
-      filter: q('Muối tan thành những phần rất nhỏ, chui qua giấy lọc cùng nước. Nước dưới cốc vẫn mặn. Không tách được.', 'Dissolved salt is in pieces far too small to see. They go through the paper with the water, which is still salty. It does not work.'),
-      settle: q('Để yên bao lâu thì muối cũng không lắng xuống. Nước muối là dung dịch, chỗ nào cũng mặn như nhau.', 'However long you wait, the salt does not sink. Salt water is a solution: it is equally salty everywhere.'),
+      filter: q('Muối tan thành những phần rất nhỏ, chui qua giấy lọc cùng nước. Nước dưới cốc vẫn là nước muối. Không tách được.', 'Dissolved salt is in pieces far too small to see. They go through the paper with the water. The glass still holds salt water. It does not work.'),
+      settle: q('Để yên bao lâu thì muối cũng không lắng xuống. Nước muối là dung dịch, chỗ nào cũng có muối như nhau.', 'However long you wait, the salt does not sink. Salt water is a solution: there is salt everywhere in it, evenly spread.'),
       magnet: q('Nam châm không hút muối, cũng không hút nước. Không tách được.', 'A magnet does not pull salt or water. It does not work.'),
       sun: q('Nước bay hơi hết, muối còn lại trên khay. Đây là cách lấy muối từ nước muối, giống như làm muối từ nước biển.', 'The water evaporates and the salt is left on the tray. This is how to get salt out of salt water, just like making salt from sea water.')
     },
@@ -401,13 +405,44 @@
   }
 
   /* ---------------------------------------------------------------- model */
+  var STAY_OPTIONS = [
+    { value: 'solid', label: q('Chất rắn tách riêng ra', 'The solid ends up apart') },
+    { value: 'top', label: q('Lớp nhẹ nổi lên trên để hớt ra', 'A light layer floats up to scoop off') },
+    { value: 'pass', label: q('Cả hai cùng lọt hoặc thấm qua', 'Both pass or soak through') },
+    { value: 'mixed', label: q('Ở nguyên đó, vẫn lẫn vào nhau', 'Both stay put, still mixed') }
+  ];
+  /** with the magnet the first group is about sticking to it */
+  var STICK = { value: 'stick', label: q('Có chất dính vào nam châm', 'Something sticks to the magnet') };
+  /* Place of the right button for sieve, filter, settle, magnet, sun: it changes from pair to pair. */
+  var PLACE = {
+    'sand-water': [3, 0, 2, 1, 3], 'salt-water': [0, 1, 3, 0, 2], 'oil-water': [2, 3, 1, 2, 0], 'gravel-sand': [1, 2, 0, 3, 1], 'iron-sand': [0, 1, 2, 3, 0]
+  };
+  function stayKey(mix, method) {
+    check(mix, method);
+    if (!method) throw new Error('method needed');
+    var k = TABLE[mix][method];
+    if (k !== 'none') return method === 'magnet' ? 'stick' : mix === 'oil-water' && method === 'settle' ? 'top' : 'solid';
+    if (method === 'sieve' || (method === 'filter' && LIQUID[mix])) return 'pass';
+    return 'mixed';
+  }
+  /** Oil on water in the sun: the oil does lie on top, so that guess is right as well. */
+  function accepts(mix, method, value) { return value === stayKey(mix, method) || (mix === 'oil-water' && method === 'sun' && value === 'top'); }
+  function guessOptions(mix, method) {
+    var key = stayKey(mix, method), all = STAY_OPTIONS.map(function (o) { return method === 'magnet' && o.value === 'solid' ? STICK : o; });
+    var rest = all.filter(function (o) { return o.value !== key; });
+    rest.splice(PLACE[mix][METHODS.indexOf(method)], 0, all.filter(function (o) { return o.value === key; })[0]);
+    return rest;
+  }
   var model = {
-    MIXES: MIXES, METHODS: METHODS, MIX_NAME: MIX_NAME, METHOD_NAME: METHOD_NAME,
+    MIXES: MIXES, METHODS: METHODS, MIX_NAME: MIX_NAME, METHOD_NAME: METHOD_NAME, STAY_OPTIONS: STAY_OPTIONS,
     /** true only for a liquid with something dissolved in it, evenly, that cannot be seen: here salt water */
     isSolution: function (mix) { check(mix); return SOLUTION[mix]; },
     isLiquid: function (mix) { check(mix); return LIQUID[mix]; },
     outcome: function (mix, method) { check(mix, method); if (!method) throw new Error('method needed'); return TABLE[mix][method]; },
     separates: function (mix, method) { return model.outcome(mix, method) !== 'none'; },
+    stayKey: stayKey,
+    accepts: accepts,
+    guessOptions: guessOptions,
     bestMethods: function (mix) {
       check(mix);
       var both = METHODS.filter(function (m) { return TABLE[mix][m] === 'both'; });
@@ -425,7 +460,36 @@
   /* ---------------------------------------------------------------- widget */
   function bench(host, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi;
-    var st = { mix: 'sand-water', method: null, showBest: false, tried: {} };
+    var st = { mix: 'sand-water', method: null, showBest: false, seen: {} };
+    var TASK = { 'sand-water|filter': 'filter-sand', 'salt-water|filter': 'salt-filter', 'salt-water|sun': 'salt-sun', 'iron-sand|magnet': 'magnet', 'oil-water|settle': 'oil-settle' };
+    /* First guesses: guess[pair] = the guess now standing; tried[pair] = guessed at least once; closed[pair] = wrong, waits for a right
+     * first guess at another pair. */
+    var guess = {}, tried = {}, closed = {}, freed = false;
+    function pair() { return st.mix + '|' + st.method; }
+    function reopen() {
+      var keys = Object.keys(closed);
+      keys.forEach(function (k) { delete closed[k]; delete guess[k]; });
+      return keys.length > 0;
+    }
+    function choose(value) {
+      var key = pair(), first = !tried[key];
+      if (key in guess) return;
+      guess[key] = value; tried[key] = true; st.seen[key] = true; freed = false;
+      var ok = accepts(st.mix, st.method, value);
+      if (ok) {
+        if (first || allTried()) freed = reopen();
+        if (TASK[key]) ctx.done(TASK[key]);
+      } else {
+        closed[key] = true;
+        /* nothing left to guess: open the other closed pairs (or this one, when it is the only one) */
+        if (allTried() && Object.keys(guess).length === MIXES.length * METHODS.length && Object.keys(closed).length > 1) {
+          delete closed[key]; reopen(); closed[key] = true; guess[key] = value;
+        }
+      }
+      render();
+    }
+    function allTried() { return Object.keys(tried).length === MIXES.length * METHODS.length; }
+
     KL.ui.addStyle('s5-mixtures', '.sm5-bench .wk-btn,.sm5-bench .wk-seg button{min-height:48px;font-size:1rem;padding:.35rem .8rem}' +
       '.sm5-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}.sm5-bench .sm5-fig{max-width:520px;margin:0 auto}' +
       '.sm5-bench .wk-seg{flex-wrap:wrap}');
@@ -436,23 +500,36 @@
       var box = h('div.wk-seg', { role: 'group', 'data-role': role });
       function draw() {
         KL.ui.clear(box);
-        options.forEach(function (o) {
+        options.forEach(function (o, i) {
           box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value),
-            onclick: function () { set(o.value); draw(); } }, bi(o.label)));
+            onclick: function () { set(o.value); draw(); box.children[i].focus(); } }, bi(o.label)));   // keep the keyboard on the same button
         });
       }
       draw();
       return { node: h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]), redraw: draw };
     }
     var mixSeg = seg({ vi: '1. Chọn hỗn hợp', en: '1. Choose a mixture' }, MIXES.map(function (k) { return { value: k, label: MIX_NAME[k] }; }),
-      function () { return st.mix; }, function (v) { st.mix = v; st.method = null; st.showBest = false; toolSeg.redraw(); render(); }, 'mixture');
+      function () { return st.mix; }, function (v) { st.mix = v; st.method = null; st.showBest = false; freed = false; toolSeg.redraw(); render(); }, 'mixture');
     var toolSeg = seg({ vi: '2. Chọn dụng cụ', en: '2. Choose a tool' }, METHODS.map(function (k) { return { value: k, label: METHOD_NAME[k] }; }),
-      function () { return st.method; }, function (v) { st.method = v; render(); }, 'method');
+      function () { return st.method; }, function (v) { st.method = v; freed = false; if (closed[pair()] && Object.keys(guess).length === MIXES.length * METHODS.length) reopen(); render(); }, 'method');
+    var guessBox = h('div.wk-seg', { role: 'group', 'data-role': 'predict' });
+    var guessNode = h('div.wk-group', null, [bi({ vi: '3. Đoán trước: chuyện gì xảy ra?', en: '3. Predict first: what happens?' }, 'span', 'wk-label'), guessBox]);
+    function drawGuess() {
+      guessNode.hidden = !st.method;
+      KL.ui.clear(guessBox);
+      if (!st.method) return;
+      var mine = guess[pair()];
+      guessOptions(st.mix, st.method).forEach(function (o) {
+        var b = h('button', { type: 'button', 'aria-pressed': mine === o.value ? 'true' : 'false', 'data-value': o.value, onclick: function () { choose(o.value); } }, bi(o.label));
+        if (mine) b.disabled = true;   // only the first guess counts
+        guessBox.appendChild(b);
+      });
+    }
     var fig = h('div'), out = h('div.wk-readout', { 'data-role': 'readout' }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
     var bestBtn = h('button.wk-btn', { type: 'button', 'data-role': 'best', onclick: function () { st.showBest = true; render(); } },
       bi({ vi: 'Cách hay nhất là gì?', en: 'What is the best way?' }));
     var bestOut = h('div.wk-msg', { 'data-role': 'best-out' });
-    wrap.appendChild(h('div.wk-controls', null, [mixSeg.node, toolSeg.node]));
+    wrap.appendChild(h('div.wk-controls', null, [mixSeg.node, toolSeg.node, guessNode]));
     wrap.appendChild(fig);
     wrap.appendChild(out);
     wrap.appendChild(msg);
@@ -463,9 +540,10 @@
       return { vi: list.map(function (m) { return METHOD_NAME[m].vi.toLowerCase(); }).join(' hoặc '), en: list.map(function (m) { return METHOD_NAME[m].en.toLowerCase(); }).join(' or ') };
     }
     function render() {
-      var mix = st.mix, m = st.method, name = MIX_NAME[mix];
-      var div = h('div.sm5-fig', { role: 'img', 'aria-label': KL.i18n.plain(m ? { vi: name.vi + ', dùng ' + METHOD_NAME[m].vi.toLowerCase(), en: name.en + ', using ' + METHOD_NAME[m].en.toLowerCase() } : name) });
-      div.innerHTML = sceneSvg(mix, m);
+      var mix = st.mix, m = st.method, name = MIX_NAME[mix], showResult = Boolean(m && guess[pair()]);
+      drawGuess();
+      var div = h('div.sm5-fig', { role: 'img', 'aria-label': KL.i18n.plain(showResult ? { vi: name.vi + ', dùng ' + METHOD_NAME[m].vi.toLowerCase(), en: name.en + ', using ' + METHOD_NAME[m].en.toLowerCase() } : name) });
+      div.innerHTML = sceneSvg(mix, showResult ? m : null);
       var svg = div.firstChild;
       if (svg && svg.setAttribute) { svg.setAttribute('class', 'kl-svg'); svg.setAttribute('aria-hidden', 'true'); }
       KL.ui.clear(fig).appendChild(div);
@@ -473,26 +551,33 @@
       out.appendChild(bi(model.isSolution(mix)
         ? { vi: name.vi + ': dung dịch (muối tan hết, không nhìn thấy)', en: name.en + ': a solution (the salt dissolved; you cannot see it)' }
         : { vi: name.vi + ': hỗn hợp, không phải dung dịch', en: name.en + ': a mixture, not a solution' }, 'span', 'wk-value'));
-      if (m) {
+      if (showResult) {
         var k = model.outcome(mix, m);
+        var rightGuess = accepts(mix, m, guess[pair()]);
         out.appendChild(bi(k === 'none' ? { vi: 'Không tách được', en: 'Does not separate' } : k === 'one' ? { vi: 'Lấy lại được chất rắn, nước bay mất', en: 'The solid comes back; the water goes into the air' } : { vi: 'Tách được', en: 'Separates' }, 'span', 'wk-value'));
-        KL.ui.clear(msg).appendChild(bi(model.why(mix, m)));
+        var w = model.why(mix, m), note = closed[pair()] && allTried()
+          ? Object.keys(guess).length === MIXES.length * METHODS.length
+            ? { vi: ' Con chọn lại dụng cụ này để đoán lần nữa.', en: ' Choose this tool again to have another guess.' }
+            : { vi: ' Cặp này tạm khoá. Con đoán đúng ở một cặp khác còn mở thì nó mở lại.', en: ' This pair is closed for now. Get another open pair right to open it again.' }
+          : closed[pair()]
+          ? { vi: ' Cặp này tạm khoá. Con đoán đúng ngay lần đầu ở một cặp chưa thử thì nó mở lại.', en: ' This pair is closed for now. Get a pair you have not tried right at the first guess to open it again.' }
+          : freed ? { vi: ' Cặp đã khoá nay mở lại rồi.', en: ' The closed pair is open again.' } : { vi: '', en: '' };
+        KL.ui.clear(msg).appendChild(bi({
+          vi: (rightGuess ? 'Đúng như con đoán! ' : 'Khác với dự đoán của con. ') + w.vi + note.vi,
+          en: (rightGuess ? 'Your prediction matches! ' : 'Different from your prediction. ') + w.en + note.en
+        }));
+      } else if (m) {
+        KL.ui.clear(msg).appendChild(bi({ vi: 'Trước khi xem kết quả, con đoán xem chuyện gì xảy ra khi chọn “' + METHOD_NAME[m].vi.toLowerCase() + '”?', en: 'Before seeing the result, predict what happens with “' + METHOD_NAME[m].en.toLowerCase() + '”.' }));
       } else {
         KL.ui.clear(msg).appendChild(bi({ vi: 'Con chọn một dụng cụ để thử tách hỗn hợp này.', en: 'Choose a tool to try to separate this mixture.' }));
       }
+      /* the best way is told only when the child has seen it work */
+      bestBtn.hidden = !model.bestMethods(mix).every(function (k) { return st.seen[mix + '|' + k]; });
       KL.ui.clear(bestOut);
       bestOut.hidden = !st.showBest;
       if (st.showBest) {
         var b = model.bestMethods(mix), nm = names(b);
         bestOut.appendChild(bi({ vi: 'Với ' + name.vi.toLowerCase() + ', nên dùng: ' + nm.vi + '.', en: 'For ' + name.en.toLowerCase() + ', use: ' + nm.en + '.' }));
-      }
-      if (m) {
-        st.tried[mix + '|' + m] = true;
-        if (mix === 'sand-water' && m === 'filter') ctx.done('filter-sand');
-        if (mix === 'salt-water' && m === 'filter') ctx.done('salt-filter');
-        if (mix === 'salt-water' && m === 'sun') ctx.done('salt-sun');
-        if (mix === 'iron-sand' && m === 'magnet') ctx.done('magnet');
-        if (mix === 'oil-water' && m === 'settle') ctx.done('oil-settle');
       }
     }
     render();
