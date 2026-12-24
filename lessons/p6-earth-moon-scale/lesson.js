@@ -1,125 +1,81 @@
 /* p6-earth-moon-scale — Trái Đất và Mặt Trăng cách nhau bao xa?
- * Liên môn: KHTN 6 (Bài 53 Mặt Trăng, Bài 54 Hệ Mặt Trời — KNTT) × Toán 6 (Số thập phân, làm tròn, tỉ số).
- * Nguồn số liệu: NASA Planetary Fact Sheet - Metric (2026) & NASA Moon Fact Sheet (2024).
- *   Đường kính trung bình Trái Đất ≈ 12 742 km, Mặt Trăng ≈ 3 474 km (≈ 0,27 lần),
- *   Khoảng cách trung bình tâm–tâm ≈ 384 400 km (≈ 30 lần đường kính Trái Đất; biến thiên ~363 300–405 500 km).
- * Bộ vật mẫu thống nhất toàn bài (Luật 69): bóng bàn ≈ 4 cm, quả chanh ≈ 5,5 cm, quả cam ≈ 7,5 cm.
- * Luật 21, 76 & 77: mọi KL.svg.t trong hình dùng size ≥ 18; ảnh khối Vì sao thu viewBox 400 và size ≥ 21.
+ * Liên môn: KHTN 6 (Chương trình GDPT 2018 lớp 6: Mặt Trăng, Hệ Mặt Trời) × Toán 6 (Số thập phân, làm tròn, tỉ số).
+ * Nguồn số liệu đã tra cứu ngày 24/12/2026:
+ *   - NASA Moon Fact Sheet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
+ *   - NASA Earth Fact Sheet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+ *   Đường kính trung bình Trái Đất ≈ 12 742 km (bán kính 6 371 km), Mặt Trăng ≈ 3 474 km (bán kính 1 737,4 km; tỉ số ≈ 0,2727 ≈ 0,27),
+ *   Khoảng cách trung bình tâm–tâm ≈ 384 400 km (gấp ≈ 30,17 ≈ 30 lần đường kính Trái Đất; cận điểm ~363 300 km, viễn điểm ~405 500 km).
+ * Vật mẫu của trò chơi: bóng bàn khoảng 4 cm, quả chanh khoảng 5,5 cm, quả cam khoảng 7,5 cm.
+ * Nguồn thêm, đọc ngày 24/12/2026:
+ *   - Cận điểm 363 300 km, viễn điểm 405 500 km: trang NASA Moon Fact Sheet ở trên. Bán kính xích đạo 6 378,137 km, cực 6 356,752 km
+ *     (chênh khoảng 21 km): trang NASA Earth Fact Sheet ở trên.
+ *   - Đo bằng laser sai cỡ vài xăng-ti-mét hoặc ít hơn: https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html
+ *   - Mặt Trời rộng gấp khoảng 400 lần và xa gấp khoảng 400 lần Mặt Trăng: https://spaceplace.nasa.gov/total-solar-eclipse/en/
+ *   - Mặt Trời cách khoảng 150 triệu km: https://science.nasa.gov/sun/facts/ ; 150 000 000 : 300 000 = 500 giây, khoảng 8 phút.
+ *   - Bóng đá số 5 chu vi 68 đến 70 cm, tức rộng khoảng 22 cm:
+ *     https://www.thefa.com/-/media/files/thefaportal/governance-docs/laws-of-the-game/2022-23/law-2---the-ball.ashx
+ *   - Bóng bàn rộng 40 mm: https://www.megaspin.net/rules/pdf/2007-2008/ittf-rules-2.pdf (luật ITTF, mục 2.3.1).
+ * Mọi hình rộng 400, chữ VI và chữ dùng chung cỡ 23, chữ EN cỡ 18.
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
-  var INK = '#1e293b', PAPER = '#f8fafc', SPACE = '#0f172a', SLATE = '#475569';
-  var BLUE = '#2563eb', GREEN = '#15803d', AMBER = '#b45309', RED = '#dc2626';
+  var KL = root.KL;
+  var INK = '#1e293b', SLATE = '#475569', BLUE = '#2563eb', NAVY = '#1d4ed8', VIOLET = '#6d28d9';
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  function svgWrap(w, h, body, bg) {
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="' + w + '" height="' + h + '" rx="16" fill="' + (bg || PAPER) + '"/>' + body + '</svg>';
-  }
+  /* ---------- hình: mọi quả và khoảng cách tính từ hai tỉ số thật ---------- */
+  var SIZE = 3474 / 12742, DIST = 384400 / 12742;
+  function r3(x) { return Math.round(x * 1000) / 1000; }
+  /* nhãn cỡ 23; chữ EN cỡ 18, thấp hơn 24 */
+  function T(x, y, vi, en, fill, anchor) { return KL.svg.t(x, y, vi, en, { size: 23, weight: 800, fill: fill || INK, anchor: anchor || 'middle' }); }
+  function ball(cx, cy, r, fill, more) { return '<circle cx="' + r3(cx) + '" cy="' + cy + '" r="' + r3(r) + '" fill="' + fill + '"' + (more || '') + '/>'; }
+  function line(x1, y1, x2, y2, color, w, dash) { return '<line x1="' + r3(x1) + '" y1="' + y1 + '" x2="' + r3(x2) + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="8 6"' : '') + '/>'; }
+  function ask(x, y) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="42" font-weight="800" fill="' + VIOLET + '">?</text>'; }
+  var card = KL.svg.card;
 
-  /* Hook: Phòng học 8 m với quả cầu Trái Đất 20 cm ở đầu trái và dấu hỏi cho vị trí Mặt Trăng */
-  function figHook() {
-    var s = [
-      T(320, 34, 'Mô hình góc khoa học trong lớp 8 m', 'Science corner model in an 8 m room', { size: 22, weight: 800, fill: '#f8fafc' }),
-      '<rect x="28" y="84" width="584" height="126" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 6"/>',
-      '<circle cx="84" cy="148" r="24" fill="#3b82f6" stroke="#bfdbfe" stroke-width="2.5"/>',
-      '<line x1="116" y1="148" x2="504" y2="148" stroke="#fde047" stroke-width="3" stroke-dasharray="7 5"/>',
-      '<circle cx="536" cy="148" r="14" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 3"/>',
-      '<text x="536" y="156" text-anchor="middle" font-size="22" font-weight="800" fill="#fde047">?</text>',
-      T(320, 246, 'Trái Đất 20 cm — đặt Mặt Trăng xa bao nhiêu?', '20 cm Earth — how far away is the Moon?', { size: 22, weight: 800, fill: '#7dd3fc' })
-    ];
-    return svgWrap(640, 290, s.join(''), SPACE);
-  }
+  /* Mở bài: lớp 8 m = 360 đơn vị. Hai quả vẽ to cho dễ thấy; Mặt Trăng còn ở ngoài phòng. */
+  var picHook = card(ball(330, 30, 10, SLATE) + T(308, 34, 'Mặt Trăng', 'the Moon', SLATE, 'end') +
+    '<rect x="20" y="76" width="360" height="92" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="3" data-role="room"/>' +
+    ball(48, 122, 15, BLUE) + T(76, 130, '20 cm', '20 cm', INK, 'start') + ask(230, 137) +
+    line(20, 190, 380, 190, SLATE, 3) + line(20, 182, 20, 198, SLATE, 3) + line(380, 182, 380, 198, SLATE, 3) + T(200, 222, 'lớp dài 8 m', '8 m classroom'), 260);
+  var altHook = q('Lớp học dài 8 m, quả bóng Trái Đất 20 cm ở một đầu. Mặt Trăng còn để ngoài, chưa biết đặt ở đâu.', 'An 8 m classroom with a 20 cm Earth ball at one end. The Moon is still outside; its place is unknown.');
 
-  /* Why 1 (Luật 77): viewBox 400×278, size 21 (21 * 340 / 400 = 17.85 >= 17.5). Tỉ lệ thật 1 : 0.273 (r 55 vs 15). */
-  function figWhySize() {
-    var s = [
-      T(200, 32, 'Mặt Trăng ≈ 0,27 lần Trái Đất', 'Moon ≈ 0.27 × Earth diameter', { size: 21, weight: 800, fill: INK }),
-      '<circle cx="108" cy="146" r="55" fill="#2563eb" stroke="#1e40af" stroke-width="2.5" data-scale-r="earth"/>',
-      '<circle cx="298" cy="146" r="15" fill="#cbd5e1" stroke="#475569" stroke-width="2.2" data-scale-r="moon"/>',
-      T(108, 232, 'Trái Đất', 'Earth ~12,742 km', { size: 21, weight: 800, fill: BLUE }),
-      T(298, 232, 'Mặt Trăng', 'Moon ~3,474 km', { size: 21, weight: 800, fill: SLATE })
-    ];
-    return svgWrap(400, 278, s.join(''));
-  }
+  /* Vì sao 1: bán kính 60 và 60 × 0,2726. */
+  var picSize = card(ball(110, 84, 60, BLUE, ' data-body="earth"') + ball(292, 84, 60 * SIZE, SLATE, ' data-body="moon"') +
+    T(110, 174, 'Trái Đất', 'Earth', NAVY) + T(292, 174, 'Mặt Trăng', 'the Moon', SLATE) +
+    T(110, 232, '12 742 km', '12,742 km', NAVY) + T(292, 232, '3 474 km', '3,474 km', SLATE), 270);
+  var altSize = q('Trái Đất và Mặt Trăng vẽ đúng tỉ lệ kích thước, 1 so với 0,27.', 'Earth and the Moon drawn to true size scale, 1 to 0.27.');
 
-  /* Why 2 (Luật 70 & 77): viewBox 400×256, size 21. Thanh khoảng cách đúng tỉ lệ 30.17× đường kính Trái Đất!
-   * Earth r = 5 px (D = 10 px) tại x = 48; Moon r = 1.4 px tại x = 48 + 30.17 * 10 = 349.7 px. */
-  function figWhyDist() {
-    var s = [
-      T(200, 32, 'Khoảng cách ≈ 30 lần Trái Đất', 'Gap ≈ 30 Earth diameters', { size: 21, weight: 800, fill: '#f8fafc' }),
-      '<line x1="48" y1="126" x2="349.7" y2="126" stroke="#fde047" stroke-width="2.4" stroke-dasharray="6 4" data-scale-gap="true"/>',
-      '<circle cx="48" cy="126" r="5" fill="#3b82f6" stroke="#bfdbfe" stroke-width="1.2" data-true-earth="1"/>',
-      '<circle cx="349.7" cy="126" r="1.4" fill="#e2e8f0" stroke="#ffffff" stroke-width="0.9" data-true-moon="1"/>',
-      T(200, 174, '384 400 km (≈ 30 × 12 742)', '384,400 km (≈ 30 × 12,742)', { size: 21, weight: 800, fill: '#fde047' }),
-      T(200, 224, 'Vẽ thật thì hai cầu rất nhỏ', 'At true scale both look tiny', { size: 21, weight: 700, fill: '#94a3b8' })
-    ];
-    return svgWrap(400, 256, s.join(''), SPACE);
-  }
+  /* Vì sao 2: Trái Đất rộng 11, tâm tới tâm 11 × 30,17. */
+  var picDist = card(T(20, 34, 'Trái Đất', 'Earth', NAVY, 'start') + T(380, 34, 'Mặt Trăng', 'the Moon', SLATE, 'end') +
+    ball(34, 86, 5.5, BLUE, ' data-body="earth"') + ball(34 + 11 * DIST, 86, 5.5 * SIZE, INK, ' data-body="moon"') + line(44, 86, 360, 86, SLATE, 2, true) +
+    line(34, 110, 34 + 11 * DIST, 110, INK, 2.5) + line(34, 102, 34, 118, INK, 2.5) + line(34 + 11 * DIST, 102, 34 + 11 * DIST, 118, INK, 2.5) +
+    T(200, 148, '384 400 km', '384,400 km') + T(200, 204, 'khoảng 30 lần Trái Đất', 'about 30 times Earth', NAVY), 242);
+  var altDist = q('Trái Đất, Mặt Trăng và khoảng cách giữa chúng vẽ cùng một tỉ lệ.', 'Earth, the Moon and the distance between them, all at one scale.');
 
-  /* Connect (Vòng 3, Luật 74): So sánh xếp hàng quả cầu Trái Đất (≈ 30 quả) với xếp hàng quả cầu Mặt Trăng (? quả)
-   * trên cùng khoảng cách 384 400 km — tách hẳn Bước 2 của widget (vừa phòng học 8 m). */
-  function figConnect() {
-    var s = [
-      T(320, 34, 'Cùng khoảng cách 384 400 km: xếp bao nhiêu quả cầu?', 'Same 384,400 km gap: how many spheres fit?', { size: 22, weight: 800, fill: INK }),
-      /* Hàng 1: Xếp nối tiếp Trái Đất (12 742 km) -> ~30 quả */
-      '<rect x="36" y="84" width="568" height="84" rx="12" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>',
-      '<line x1="56" y1="112" x2="584" y2="112" stroke="' + BLUE + '" stroke-width="3" stroke-dasharray="10 6"/>',
-      '<circle cx="72" cy="112" r="12" fill="' + BLUE + '"/>',
-      '<circle cx="98" cy="112" r="12" fill="' + BLUE + '"/>',
-      '<circle cx="124" cy="112" r="12" fill="' + BLUE + '"/>',
-      '<circle cx="568" cy="112" r="12" fill="' + BLUE + '"/>',
-      T(320, 148, 'Xếp Trái Đất (12 742 km): khoảng 30 quả', 'Lining up Earths (12,742 km): ~30 spheres', { size: 20, weight: 800, fill: BLUE }),
-      /* Hàng 2: Xếp nối tiếp Mặt Trăng (3 474 km) -> ? quả */
-      '<rect x="36" y="186" width="568" height="84" rx="12" fill="#f1f5f9" stroke="' + SLATE + '" stroke-width="2"/>',
-      '<line x1="56" y1="214" x2="584" y2="214" stroke="' + SLATE + '" stroke-width="2.5" stroke-dasharray="6 4"/>',
-      '<circle cx="64" cy="214" r="5" fill="#64748b"/>',
-      '<circle cx="76" cy="214" r="5" fill="#64748b"/>',
-      '<circle cx="88" cy="214" r="5" fill="#64748b"/>',
-      '<circle cx="100" cy="214" r="5" fill="#64748b"/>',
-      '<circle cx="574" cy="214" r="5" fill="#64748b"/>',
-      T(320, 250, 'Xếp Mặt Trăng (3 474 km): khoảng ? quả', 'Lining up Moons (3,474 km): about ? spheres', { size: 20, weight: 800, fill: INK })
-    ];
-    return svgWrap(640, 294, s.join(''));
-  }
+  /* Câu p4: quãng đường 360; 30 quả rộng 12; hàng dưới 5 quả rộng 12 × 0,2726. */
+  function row(n, y, d, colors, tag) { var out = ''; for (var i = 0; i < n; i++) out += ball(20 + d / 2 + d * i, y, d / 2, colors[i % 2], ' data-row="' + tag + '"'); return out; }
+  var picRow = card(T(200, 32, 'cỡ Trái Đất: khoảng 30 quả', 'Earth-sized: about 30', NAVY) + row(30, 82, 12, [BLUE, '#93c5fd'], 'earth') +
+    line(20, 104, 20, 140, SLATE, 2) + line(380, 104, 380, 140, SLATE, 2) + row(5, 122, 12 * SIZE, [INK, '#94a3b8'], 'moon') + line(44, 122, 180, 122, SLATE, 2, true) + line(230, 122, 374, 122, SLATE, 2, true) + ask(205, 137) +
+    T(200, 174, 'cỡ Mặt Trăng', 'Moon-sized', SLATE), 212);
 
-  /* Summary map: 3 dải ngang (Luật 61 & Luật 52 — dải 3 không lộ đáp án p3) */
-  function figSummaryMap() {
-    var s = [
-      T(320, 34, 'Bản đồ: Tỉ lệ Trái Đất – Mặt Trăng', 'Map: Earth – Moon True Scale', { size: 23, weight: 800, fill: INK }),
-      '<rect x="24" y="84" width="592" height="84" rx="14" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.5"/>',
-      T(320, 120, 'KHTN 6: Kích thước & khoảng cách thật', 'Science 6: Real sizes & distance', { size: 22, weight: 800, fill: BLUE }),
-      '<rect x="24" y="186" width="592" height="84" rx="14" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2.5"/>',
-      T(320, 222, 'Toán 6: Tỉ số, số thập phân & làm tròn', 'Maths 6: Ratios, decimals & rounding', { size: 22, weight: 800, fill: GREEN }),
-      '<rect x="24" y="288" width="592" height="84" rx="14" fill="#fffbeb" stroke="' + AMBER + '" stroke-width="2.5"/>',
-      T(320, 324, 'Chọn vật mẫu phù hợp không gian bày', 'Pick model objects that fit your space', { size: 22, weight: 800, fill: AMBER })
-    ];
-    return svgWrap(640, 396, s.join(''));
-  }
+  /* Tóm tắt: bán kính 40 và 40 × 0,2726; Trái Đất rộng 10, cách 10 × 30,17. */
+  var picSummary = card(ball(68, 62, 40, BLUE, ' data-size="earth"') + ball(142, 62, 40 * SIZE, SLATE, ' data-size="moon"') + T(172, 58, 'khoảng 0,27 lần', 'about 0.27 times', INK, 'start') +
+    line(20, 118, 380, 118, '#cbd5e1', 2) + ball(45, 146, 5, BLUE, ' data-dist="earth"') + line(54, 146, 340, 146, SLATE, 2, true) + ball(45 + 10 * DIST, 146, 5 * SIZE, INK, ' data-dist="moon"') +
+    T(200, 184, 'cách khoảng 30 lần', 'about 30 times away') + line(20, 222, 380, 222, '#cbd5e1', 2) + T(200, 254, 'so với bề rộng Trái Đất', 'compared with Earth\'s width', NAVY), 292);
 
-  /* KeyPoint card: viên thuốc màu bên trái + chữ trung tính (Luật 52, 61, 76) */
-  function figKpCard(accent, bg, vi, en) {
-    return '<svg viewBox="0 0 560 112" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="12" y="12" width="536" height="88" rx="18" fill="' + bg + '" stroke="' + accent + '" stroke-width="2.5"/>' +
-      '<rect x="26" y="34" width="16" height="44" rx="8" fill="' + accent + '"/>' +
-      T(296, 52, vi, en, { size: 24, weight: 800, fill: INK }) + '</svg>';
-  }
 
   KL.registerLesson({
     id: 'p6-earth-moon-scale',
-    version: 3,
+    version: 4,
     minutes: 30,
-    summary: q(
-      'Nếu thu nhỏ Trái Đất thành quả bóng 20 cm đặt ở góc lớp, cần chọn vật nào làm Mặt Trăng và đặt xa bao nhiêu để giữ đúng một tỉ lệ?',
-      'If you shrink Earth to a 20 cm classroom ball, which object matches the Moon and how far away must it sit on one true scale?'
-    ),
+    summary: q('Thu nhỏ Trái Đất thành quả bóng 20 cm thì Mặt Trăng to cỡ nào và phải đặt cách bao xa?', 'If Earth shrinks to a 20 cm ball, how big is the Moon and how far away must it be?'),
     terms: [
-      { vi: 'tỉ lệ mô hình', en: 'model scale', note: q('tỉ số giữa kích thước trong mô hình và kích thước thật', 'ratio of model size to real size') },
-      { vi: 'đường kính trung bình', en: 'mean diameter', note: q('Trái Đất ≈ 12 742 km, Mặt Trăng ≈ 3 474 km (bằng khoảng 0,27 hay gần 1/4 Trái Đất)', 'Earth ≈ 12,742 km, Moon ≈ 3,474 km (about 0.27 or roughly 1/4 of Earth)') },
-      { vi: 'khoảng cách trung bình', en: 'mean distance', note: q('từ tâm Trái Đất tới tâm Mặt Trăng ≈ 384 400 km (gấp ~30 lần đường kính Trái Đất)', 'center-to-center Earth–Moon gap ≈ 384,400 km (~30 Earth diameters)') },
-      { vi: 'hình minh họa không đúng tỉ lệ', en: 'not-to-scale diagram', note: q('hình sách giáo khoa phóng to Trái Đất và Mặt Trăng lại gần nhau để học sinh dễ quan sát hình dạng', 'textbook drawings enlarge and crowd Earth and Moon so their shapes are easy to inspect') }
+      { vi: 'tỉ lệ mô hình', en: 'model scale', note: q('độ dài trong mô hình so với độ dài thật', 'a length in the model compared with the real length') },
+      { vi: 'đường kính trung bình', en: 'mean diameter', note: q('bề rộng của quả cầu đo qua tâm: Trái Đất 12 742 km, Mặt Trăng 3 474 km', 'the width of a ball through its centre: Earth 12,742 km, Moon 3,474 km') },
+      { vi: 'khoảng cách trung bình tâm–tâm', en: 'mean center-to-center distance', note: q('đo từ tâm Trái Đất tới tâm Mặt Trăng, trung bình 384 400 km', 'from the centre of Earth to the centre of the Moon, 384,400 km on average') },
+      { vi: 'hình minh họa không đúng tỉ lệ', en: 'not-to-scale diagram', note: q('hình vẽ gần lại hoặc to ra cho dễ nhìn', 'a picture drawn closer or bigger so that it is easy to see') }
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'YouTube', verified: '2026-12-19', title: { vi: 'Trái Đất nhìn từ Mặt Trăng', en: 'Earth seen from the Moon' }, url: 'https://www.youtube.com/watch?v=VKOgo9pE0yc' },
@@ -129,296 +85,235 @@
     ],
     steps: {
       hook: {
-        scenario: q(
-          'Nhóm con dựng mô hình Trái Đất – Mặt Trăng cho góc khoa học của lớp dài 8 m. Nếu chọn quả bóng đường kính 20 cm làm Trái Đất, cần đặt mô hình Mặt Trăng cách bao xa để giữ đúng một tỉ lệ duy nhất?',
-          'Your team builds an Earth–Moon model for an 8 m classroom. If a 20 cm ball represents Earth, how far away must the Moon sit to keep one true scale?'
-        ),
-        figure: {
-          svg: figHook(),
-          alt: q('Phòng học dài 8 m có quả cầu Trái Đất 20 cm ở một đầu và dấu hỏi tìm khoảng cách đặt Mặt Trăng.', 'An 8 m classroom with a 20 cm Earth ball at one end and a question mark for the Moon distance.')
-        },
-        prompt: q('Theo đúng một tỉ lệ duy nhất, quả cầu Mặt Trăng phải đặt cách quả cầu Trái Đất 20 cm khoảng bao nhiêu?', 'On one unified scale, about how far from the 20 cm Earth ball must the Moon sit?'),
+        scenario: q('Lớp con dài 8 m. Nhóm con lấy quả bóng 20 cm làm Trái Đất, rồi làm thêm Mặt Trăng theo cùng một tỉ lệ.', 'Your classroom is 8 m long. Your team uses a 20 cm ball for Earth, then adds the Moon at the same scale.'),
+        figure: { svg: picHook, alt: altHook },
+        prompt: q('Phải đặt Mặt Trăng cách quả bóng khoảng bao xa?', 'About how far from the ball must the Moon be?'),
         options: [
-          { text: q('Khoảng 20 cm — ngay sát cạnh như hình vẽ trong sách giáo khoa.', 'About 20 cm — right next to Earth like in textbook drawings.') },
-          { text: q('Khoảng 6 m — gấp khoảng 30 lần đường kính quả bóng Trái Đất.', 'About 6 m — roughly 30 times the diameter of the Earth ball.') },
-          { text: q('Khoảng 60 cm — chỉ gấp 3 lần đường kính quả bóng Trái Đất.', 'About 60 cm — just 3 times the diameter of the Earth ball.') }
+          { text: q('Khoảng 20 cm, sát bên cạnh', 'About 20 cm, right beside it') },
+          { text: q('Khoảng 6 m, gần hết lớp', 'About 6 m, most of the room') },
+          { text: q('Khoảng 60 cm, một bước chân', 'About 60 cm, one step away') }
         ],
         answer: 1,
-        reveal: q(
-          'Chuẩn xác! Khoảng cách trung bình 384 400 km gấp khoảng 30 lần đường kính Trái Đất (12 742 km), nên quả cầu 20 cm cần đặt Mặt Trăng cách khoảng 6 m.',
-          'Spot on! The 384,400 km mean distance is ~30 times Earth’s 12,742 km diameter, so a 20 cm Earth needs about 6 m.'
-        )
+        reveal: q('Mặt Trăng cách Trái Đất khoảng 30 lần bề rộng Trái Đất. Với quả bóng 20 cm, khoảng cách là khoảng 6 m.', 'The Moon is about 30 Earth widths away. With a 20 cm ball, that is about 6 m.')
       },
       explore: {
-        intro: q(
-          'Với quả địa cầu Trái Đất 20 cm, hãy chọn đúng vật mẫu làm Mặt Trăng (bóng bàn ~4 cm, quả chanh ~5,5 cm hay quả cam ~7,5 cm) để mở khóa mặt bằng lớp học 8 m, rồi đổi cỡ quả cầu Trái Đất (12–36 cm) để xem cỡ nào vượt tường lớp.',
-          'For a 20 cm Earth globe, pick which everyday object best represents the Moon (ping-pong ball ~4 cm, lime ~5.5 cm, or orange ~7.5 cm) to unlock the 8 m floor plan, then test Earth globe sizes (12–36 cm) to see which outgrow the room.'
-        ),
+        intro: q('Bước 1: chọn vật làm Mặt Trăng hợp với quả cầu Trái Đất. Bước 2: đổi cỡ Trái Đất, đoán mô hình vừa hay vượt phòng 8 m, rồi kiểm tra.', 'Step 1: pick an object for the Moon that matches the Earth ball. Step 2: change Earth\'s size, predict whether the model fits an 8 m room, then check.'),
         widget: 'p6-earth-moon-scale/scale-lab',
         tasks: [
-          { id: 'predict-moon-ball', auto: true, text: q('Chọn vật mẫu gần đúng nhất làm Mặt Trăng cho quả cầu Trái Đất 20 cm (bóng bàn ~4 cm, quả chanh ~5,5 cm hay quả cam ~7,5 cm).', 'Pick the closest Moon object for a 20 cm Earth globe (ping-pong ball ~4 cm, lime ~5.5 cm, or orange ~7.5 cm).') },
-          { id: 'test-sizes', auto: true, text: q('Thử ít nhất 3 cỡ quả cầu Trái Đất (12–36 cm), trong đó có ít nhất 1 cỡ làm mô hình vượt quá phòng học 8 m.', 'Test at least 3 Earth globe diameters (12–36 cm), including at least one that exceeds the 8 m classroom.') }
+          { id: 'predict-moon-ball', auto: true, text: q('Bước 1: đoán đúng ngay lần đầu vật làm Mặt Trăng cho **hai** cỡ Trái Đất khác nhau.', 'Step 1: pick the right Moon object on the first try for **two** different Earth sizes.') },
+          { id: 'test-sizes', auto: true, text: q('Bước 2: đoán đúng ngay lần đầu ở 3 cỡ, có cỡ vừa phòng và có cỡ vượt phòng.', 'Step 2: predict 3 sizes right on the first try, with at least one that fits and one that does not.') }
         ]
       },
       why: {
         blocks: [
           {
             type: 'chain',
-            title: q('Hai tỉ số cốt lõi: kích thước và khoảng cách', 'Two core ratios: size and distance'),
+            title: q('Hai tỉ số: kích thước và khoảng cách', 'Two ratios: size and distance'),
             items: [
               {
-                svg: figWhySize(),
-                alt: q('Trái Đất đường kính 12 742 km và Mặt Trăng đường kính 3 474 km vẽ đúng tỉ lệ 1 chia 0,27.', 'Earth (12,742 km) and Moon (3,474 km) drawn to true 1 : 0.27 diameter scale.'),
-                text: q('Đường kính Mặt Trăng bằng 3 474 / 12 742 ≈ 0,27 (gần 1/4) đường kính Trái Đất.', 'Moon diameter is 3,474 / 12,742 ≈ 0.27 (nearly 1/4) of Earth’s diameter.')
+                svg: picSize, alt: altSize,
+                text: q('Mặt Trăng rộng 3 474 km, Trái Đất rộng 12 742 km. Mặt Trăng rộng khoảng **0,27 lần** Trái Đất, gần 1/4.', 'The Moon is 3,474 km wide and Earth 12,742 km. The Moon is about **0.27 times** as wide, nearly 1/4.')
               },
               {
-                svg: figWhyDist(),
-                alt: q('Thanh tỉ lệ đúng 1:1 giữa đường kính Trái Đất, Mặt Trăng và khoảng cách gấp 30 lần.', 'True 1:1 scale strip showing Earth, Moon, and their 30-Earth-diameter gap.'),
-                text: q('Khoảng cách trung bình 384 400 km gấp ~30 lần đường kính Trái Đất; hình thật làm hai quả cầu rất nhỏ.', 'The 384,400 km mean gap is ~30 Earth diameters; at true scale both globes look tiny.')
+                svg: picDist, alt: altDist,
+                text: q('Từ tâm Trái Đất tới tâm Mặt Trăng trung bình 384 400 km, khoảng **30 lần** bề rộng Trái Đất.', 'From Earth\'s centre to the Moon\'s centre is 384,400 km on average, about **30 times** Earth\'s width.')
               }
             ]
           },
           {
             type: 'callout',
             kind: 'model',
-            text: q(
-              'Lưu ý số liệu (NASA): 384 400 km là khoảng cách trung bình tâm–tâm; khoảng cách thực tế thay đổi trong tháng.',
-              'Data note (NASA): 384,400 km is the mean center-to-center distance; the actual gap changes during the month.'
-            )
+            text: q('Số 384 400 km là khoảng cách **trung bình**, đo từ tâm tới tâm, theo số liệu của NASA. Có ngày Mặt Trăng gần hơn, có ngày xa hơn.', 'The figure 384,400 km is a **mean** distance, centre to centre, from NASA data. On some days the Moon is nearer, on others farther.')
           },
           {
             type: 'check',
             question: {
               id: 'p6em-w1',
               type: 'mcq',
-              prompt: q('Vì sao đa số hình vẽ hệ Trái Đất – Mặt Trăng trong sách giáo khoa KHÔNG vẽ đúng tỉ lệ khoảng cách thật?', 'Why do most textbook Earth–Moon diagrams NOT draw the real distance to scale?'),
+              prompt: q('Con vẽ Trái Đất rộng 3 cm trong vở. Muốn đúng tỉ lệ, phải vẽ Mặt Trăng cách khoảng bao xa?', 'You draw Earth 3 cm wide in a notebook. To keep the true scale, how far away must you draw the Moon?'),
               options: [
-                { text: q('Vì đúng tỉ lệ 30× trên trang giấy thì hai quả cầu bị thu nhỏ thành hai chấm khó nhìn.', 'Because at 30× scale on a page, both spheres shrink to tiny dots hard to inspect.'), correct: true, feedback: q('Chính xác! Nếu giữ đủ khoảng cách gấp 30 lần trong chiều ngang trang sách, Trái Đất chỉ rộng vài milimét nên khó quan sát chi tiết.', 'Correct! Fitting 30 Earth diameters across a page shrinks Earth to a few millimetres, hiding clear details.') },
-                { text: q('Vì khoảng cách thật giữa Trái Đất và Mặt Trăng chỉ bằng khoảng 2 lần đường kính Trái Đất.', 'Because the real Earth–Moon gap is only about twice Earth’s diameter.'), feedback: q('Khoảng cách thật (384 400 km) gấp tới khoảng 30 lần đường kính Trái Đất (12 742 km).', 'The real gap (384,400 km) is roughly 30 times Earth’s diameter (12,742 km).') },
-                { text: q('Vì các nhà khoa học chưa đo được chính xác khoảng cách từ Trái Đất tới Mặt Trăng.', 'Because scientists have not yet measured how far the Moon is from Earth.'), feedback: q('Khoảng cách tới Mặt Trăng đã được đo rất chính xác (trung bình ~384 400 km), kể cả bằng tia laser.', 'The Moon’s distance is measured with extreme precision (~384,400 km mean), even by laser ranging.') },
-                { text: q('Vì Mặt Trăng thực tế to bằng nửa Trái Đất nên không thể vẽ vừa một trang sách.', 'Because the Moon is actually half as wide as Earth and cannot fit on a page.'), feedback: q('Mặt Trăng chỉ rộng bằng khoảng 0,27 lần (gần 1/4) đường kính Trái Đất.', 'The Moon is only about 0.27 times (nearly 1/4) Earth’s diameter.') }
+                { text: q('Khoảng 90 cm, ngoài trang vở', 'About 90 cm, off the page'), correct: true, feedback: q('3 × 30 = 90 cm, dài hơn cả quyển vở mở rộng.', '3 × 30 = 90 cm, longer than an open notebook.') },
+                { text: q('Khoảng 9 cm, ngay trong trang vở', 'About 9 cm, still on the page'), feedback: q('9 cm mới gấp 3 lần Trái Đất. Con xem lại tỉ số khoảng cách.', '9 cm is only 3 times Earth\'s width. Look again at the distance ratio.') },
+                { text: q('Khoảng 30 cm, dài hơn trang vở', 'About 30 cm, just past the page'), feedback: q('30 là số lần, không phải số xăng-ti-mét.', '30 is how many times, not how many centimetres.') },
+                { text: q('Khoảng 0,8 cm, sát Trái Đất', 'About 0.8 cm, close to Earth'), feedback: q('Con đã dùng tỉ số kích thước. Đề hỏi khoảng cách.', 'You used the size ratio. The question asks for the distance.') }
               ],
-              explain: q('Trang sách hẹp nên nếu vẽ đúng tỉ lệ khoảng cách 30×, Trái Đất và Mặt Trăng sẽ nhỏ li ti không nhìn rõ chi tiết.', 'On a small page, drawing the 30× distance to scale would shrink Earth and Moon to tiny dots.')
+              explain: q('Trang vở không đủ chỗ, nên hình trong sách thường vẽ hai thiên thể gần lại.', 'A page is too small, so book pictures usually draw the two closer together.')
             }
           }
         ]
       },
       summary: {
         figure: {
-          svg: figSummaryMap(),
-          alt: q('Bản đồ 3 dải ngang: kích thước và khoảng cách thật trong KHTN 6, tỉ số số thập phân trong Toán 6, và chọn vật mẫu phù hợp không gian bày.', 'Three-band map: real sizes and distance in Science 6, ratios and decimals in Maths 6, and picking objects that fit your space.')
+          svg: picSummary,
+          alt: q('Mặt Trăng rộng khoảng 0,27 lần Trái Đất và cách khoảng 30 lần bề rộng Trái Đất.', 'The Moon is about 0.27 times as wide as Earth and about 30 Earth widths away.')
         },
         keyPoints: [
-          {
-            svg: figKpCard(BLUE, '#eff6ff', 'So sánh kích thước 2 thiên thể', 'Comparing both body sizes'),
-            alt: q('Mặt Trăng nhỏ hơn Trái Đất theo một tỉ số cố định.', 'The Moon is smaller than Earth by a fixed ratio.'),
-            text: q('Đường kính Mặt Trăng nhỏ hơn Trái Đất nhiều lần.', 'The Moon’s diameter is much smaller than Earth’s.')
-          },
-          {
-            svg: figKpCard(GREEN, '#f0fdf4', 'Khoảng cách xa hơn hình sách', 'Distance exceeds textbook art'),
-            alt: q('Khoảng cách thật lớn hơn rất nhiều so với hình minh họa thông thường.', 'Real separation is far larger than typical drawings.'),
-            text: q('Khoảng cách thật lớn hơn nhiều so với đường kính.', 'Real distance is far larger than the diameter.')
-          },
-          {
-            svg: figKpCard(AMBER, '#fffbeb', 'Chọn vật mẫu vừa không gian', 'Pick objects to fit the space'),
-            alt: q('Cỡ quả cầu quyết định không gian cần có để bày mô hình.', 'Globe size determines the space needed to display the model.'),
-            text: q('Cỡ quả cầu quyết định không gian bày mô hình.', 'Globe size determines the space needed to display it.')
-          }
+          { svg: picSize, alt: altSize, text: q('Mặt Trăng rộng khoảng 0,27 lần Trái Đất.', 'The Moon is about 0.27 times as wide as Earth.') },
+          { svg: picDist, alt: altDist, text: q('Mặt Trăng cách khoảng 30 lần bề rộng Trái Đất.', 'The Moon is about 30 Earth widths away.') },
+          { svg: picHook, alt: altHook, text: q('Đo chỗ bày trước, rồi mới chọn cỡ quả cầu.', 'Measure your space first, then choose the ball size.') }
         ],
         links: [
           {
             lesson: 'p6-moon',
-            note: q('Ôn lại kiến thức về Mặt Trăng và lưu ý hình minh họa quỹ đạo không vẽ đúng tỉ lệ (KHTN 6 Bài 53).', 'Review Moon topics and why orbit diagrams are not to scale (Science 6 Lesson 53).')
+            note: q('Bài Mặt Trăng vẽ hai thiên thể gần lại cho dễ nhìn. Bài này cho thấy khoảng cách thật.', 'The Moon lesson draws the two close together to be easy to see. This one shows the real distance.')
           },
           {
             lesson: 'm6-decimals',
-            note: q('Ôn lại nhân chia số thập phân và làm tròn số trong Toán 6.', 'Review decimal operations and rounding in Maths 6.')
+            note: q('Nhân, chia với 0,27 rồi làm tròn là việc con đã học ở Toán 6.', 'Multiplying and dividing by 0.27, then rounding, comes from Maths 6.')
           }
         ]
       },
-      /* Luật 61: Thứ tự dạng câu luyện khác hẳn p7-eratosthenes (connect -> what-if -> find-error -> compute -> explain -> what-if) */
       practice: {
         questions: [
           {
             id: 'p6em-p4',
             type: 'mcq',
             kind: 'connect',
-            figure: {
-              svg: figConnect(),
-              alt: q('Hai hàng minh họa cùng khoảng cách 384 400 km: hàng trên xếp khoảng 30 quả cầu Trái Đất (12 742 km), hàng dưới hỏi xếp được khoảng bao nhiêu quả cầu Mặt Trăng (3 474 km).', 'Two rows spanning the same 384,400 km gap: the top fits ~30 Earths (12,742 km) while the bottom asks how many Moons (3,474 km) fit.')
-            },
-            prompt: q(
-              'Ghép KHTN 6 và Toán 6 từ hình trên: khoảng cách 384 400 km xếp vừa khoảng 30 quả cầu cỡ Trái Đất (12 742 km). Nếu thay bằng các quả cầu cỡ Mặt Trăng (3 474 km) xếp nối tiếp nhau thì vừa khoảng bao nhiêu quả?',
-              'Linking Science 6 and Maths 6 from the diagram: the 384,400 km gap fits about 30 Earths (12,742 km) lined up. About how many Moons (3,474 km) lined up side by side fit in the same gap?'
-            ),
+            figure: { svg: picRow, alt: q('Hàng trên: 30 quả cỡ Trái Đất xếp kín quãng đường. Hàng dưới: mới xếp vài quả cỡ Mặt Trăng, còn dấu hỏi.', 'Top row: 30 Earth-sized balls fill the distance. Bottom row: only a few Moon-sized balls so far, and a question mark.') },
+            prompt: q('Xếp quả cầu cỡ Trái Đất từ Trái Đất tới Mặt Trăng thì được khoảng 30 quả. Xếp quả cầu cỡ Mặt Trăng thì được khoảng bao nhiêu?', 'About 30 Earth-sized balls in a row would reach the Moon. About how many Moon-sized balls would it take?'),
             options: [
-              { text: q('Khoảng 110 quả, vì 384 400 / 3 474 ≈ 110,6 (gấp gần 4 lần số quả Trái Đất).', 'About 110 spheres, since 384,400 / 3,474 ≈ 110.6 (nearly 4 times the Earth count).'), correct: true, feedback: q('Chuẩn xác! Vì Mặt Trăng nhỏ chỉ bằng ~0,27 (gần 1/4) Trái Đất nên trên cùng quãng đường 384 400 km sẽ xếp được nhiều gấp ~3,7 lần: 384 400 / 3 474 ≈ 110 quả.', 'Spot on! Since the Moon is only ~0.27 (nearly 1/4) as wide as Earth, ~3.7× as many fit across 384,400 km: 384,400 / 3,474 ≈ 110.') },
-              { text: q('Khoảng 30 quả, vì khoảng cách giữ nguyên nên số quả cầu xếp vào cũng bằng nhau.', 'About 30 spheres, since the distance is unchanged so the sphere count stays equal.'), feedback: q('Mỗi quả Mặt Trăng nhỏ hơn Trái Đất gần 4 lần nên cùng quãng đường 384 400 km sẽ chứa nhiều quả hơn nhiều.', 'Each Moon is nearly 4× narrower than Earth, so far more spheres fit along 384,400 km.') },
-              { text: q('Khoảng 8 quả, vì nhân 30 quả Trái Đất với tỉ số kích thước 0,27 ra khoảng 8 quả.', 'About 8 spheres, by multiplying 30 Earths by the 0.27 size ratio to get ~8.'), feedback: q('Vật càng nhỏ thì xếp được càng nhiều quả trên cùng đoạn thẳng — phải chia 30 cho 0,27 (~110), không phải nhân 0,27.', 'Smaller spheres mean MORE fit along the same gap — divide 30 by 0.27 (~110), not multiply.') },
-              { text: q('Khoảng 60 quả, vì đường kính Mặt Trăng bằng một nửa đường kính Trái Đất nên gấp đôi.', 'About 60 spheres, because the Moon is half Earth’s width so twice as many fit.'), feedback: q('Đường kính Mặt Trăng (3 474 km) chỉ bằng ~0,27 (gần 1/4) Trái Đất chứ không phải một nửa, nên xếp được ~110 quả.', 'The Moon (3,474 km) is ~0.27 (nearly 1/4) of Earth, not half, so ~110 spheres fit.') }
+              { text: q('Khoảng 110 quả', 'About 110 balls'), correct: true, feedback: q('Mặt Trăng nhỏ hơn gần 4 lần nên cần nhiều hơn gần 4 lần: 30 : 0,27 ≈ 110.', 'The Moon is nearly 4 times narrower, so you need nearly 4 times as many: 30 ÷ 0.27 ≈ 110.') },
+              { text: q('Khoảng 30 quả', 'About 30 balls'), feedback: q('Quả cầu nhỏ hơn thì cùng quãng đường cần nhiều hơn hay ít hơn?', 'If the balls are smaller, do you need more or fewer for the same distance?') },
+              { text: q('Khoảng 8 quả', 'About 8 balls'), feedback: q('Con đã nhân với 0,27. Quả nhỏ hơn mà số quả lại ít đi, có hợp lí không?', 'You multiplied by 0.27. Smaller balls but fewer of them: does that make sense?') },
+              { text: q('Khoảng 60 quả', 'About 60 balls'), feedback: q('60 đúng nếu Mặt Trăng rộng bằng nửa Trái Đất. Tỉ số thật là bao nhiêu?', '60 would be right if the Moon were half as wide as Earth. What is the real ratio?') }
             ],
-            explain: q('Lấy 384 400 / 3 474 ≈ 110,6 (khoảng 110 quả Mặt Trăng), gấp ~3,7 lần số quả Trái Đất (30 quả) vì Mặt Trăng nhỏ hơn ~3,7 lần.', '384,400 / 3,474 ≈ 110.6 (~110 Moons), roughly 3.7× the 30 Earths because the Moon is ~3.7× narrower.')
+            explain: q('Tính theo km: 384 400 : 3 474 ≈ 111 quả.', 'Using km: 384,400 ÷ 3,474 ≈ 111 balls.')
           },
           {
             id: 'p6em-p1',
             type: 'mcq',
             kind: 'what-if',
-            prompt: q(
-              'Nhóm em đang có mô hình đúng tỉ lệ với quả bóng Trái Đất 20 cm, quả chanh 5,5 cm làm Mặt Trăng và đặt cách nhau 6 m. Nếu thầy giáo đổi sang quả bóng lớn gấp đôi (40 cm) cho Trái Đất, cần thay đổi mô hình thế nào để giữ nguyên đúng một tỉ lệ?',
-              'Your team has a true-scale model with a 20 cm Earth ball, a 5.5 cm lime for the Moon, and a 6 m gap. If the teacher switches to a ball twice as wide (40 cm) for Earth, how must the model change to keep one true scale?'
-            ),
+            prompt: q('Mô hình đúng tỉ lệ: Trái Đất 20 cm, Mặt Trăng 5,5 cm, cách nhau 6 m. Thay Trái Đất bằng quả bóng 40 cm thì phải đổi gì nữa?', 'A true-scale model: Earth 20 cm, Moon 5.5 cm, 6 m apart. If you swap Earth for a 40 cm ball, what else must change?'),
             options: [
-              { text: q('Tăng gấp đôi cả đường kính Mặt Trăng (~11 cm) lẫn khoảng cách đặt (~12 m).', 'Double both the Moon’s diameter (~11 cm) and the separation distance (~12 m).'), correct: true, feedback: q('Chính xác! Đổi tỉ lệ kích thước Trái Đất gấp đôi thì mọi kích thước và khoảng cách khác trong mô hình đều phải tăng gấp đôi.', 'Correct! Doubling Earth’s model size requires doubling both the Moon’s size and the gap between them.') },
-              { text: q('Chỉ cần tăng gấp đôi khoảng cách (~12 m), giữ nguyên quả chanh 5,5 cm làm Mặt Trăng.', 'Double only the distance (~12 m) while keeping the same 5.5 cm lime for the Moon.'), feedback: q('Nếu giữ nguyên quả chanh 5,5 cm thì Mặt Trăng sẽ bị nhỏ chỉ bằng 1/2 tỉ lệ thật so với Trái Đất 40 cm.', 'Keeping the 5.5 cm lime makes the Moon half as wide as it should be for a 40 cm Earth.') },
-              { text: q('Chỉ cần chọn quả Mặt Trăng to gấp đôi (~11 cm), giữ nguyên khoảng cách 6 m cho gọn.', 'Double only the Moon (~11 cm) while keeping the 6 m distance so it fits the room.'), feedback: q('Giữ nguyên khoảng cách 6 m sẽ phá vỡ tỉ lệ khoảng cách (chỉ còn 15 lần thay vì 30 lần).', 'Keeping 6 m breaks the distance ratio (only 15 Earth diameters instead of 30).') },
-              { text: q('Giữ nguyên cả quả chanh lẫn khoảng cách 6 m vì kích thước Trái Đất không ảnh hưởng.', 'Keep both the lime and the 6 m gap unchanged since Earth’s globe size does not matter.'), feedback: q('Trong mô hình một tỉ lệ duy nhất, mọi đại lượng đều tỉ lệ thuận với đường kính quả cầu Trái Đất.', 'In a single-scale model, every size and distance scales directly with Earth’s globe diameter.') }
+              { text: q('Cả cỡ Mặt Trăng lẫn khoảng cách', 'Both the Moon\'s size and the distance'), correct: true, feedback: q('Trái Đất gấp đôi thì Mặt Trăng thành 11 cm và khoảng cách thành 12 m.', 'Earth doubles, so the Moon becomes 11 cm and the distance 12 m.') },
+              { text: q('Chỉ khoảng cách giữa hai quả', 'Only the distance between the balls'), feedback: q('Khi ấy Mặt Trăng 5,5 cm so với Trái Đất 40 cm còn đúng tỉ số không?', 'Is a 5.5 cm Moon still the right ratio next to a 40 cm Earth?') },
+              { text: q('Chỉ cỡ của quả làm Mặt Trăng', 'Only the size of the Moon ball'), feedback: q('6 m gấp mấy lần quả bóng 40 cm?', 'How many times the 40 cm ball is 6 m?') },
+              { text: q('Không đổi gì, hai tỉ số vẫn đúng', 'Nothing, both ratios still hold'), feedback: q('Con tính lại hai tỉ số với Trái Đất 40 cm.', 'Work out both ratios again with a 40 cm Earth.') }
             ],
-            explain: q('Khi giữ chung một tỉ lệ thu nhỏ, tăng đường kính Trái Đất gấp đôi đòi hỏi tăng gấp đôi cả đường kính Mặt Trăng lẫn khoảng cách.', 'Under one shared scale, doubling Earth’s diameter requires doubling both the Moon’s diameter and the distance.')
+            explain: q('Trong một mô hình đúng tỉ lệ, mọi độ dài cùng tăng hoặc cùng giảm bấy nhiêu lần.', 'In a true-scale model, every length grows or shrinks by the same number of times.')
           },
           {
             id: 'p6em-p3',
             type: 'mcq',
             kind: 'find-error',
-            prompt: q(
-              'Minh làm mô hình trưng bày bằng quả bóng 20 cm cho Trái Đất và quả chanh 5,5 cm cho Mặt Trăng, nhưng lại đặt hai quả chỉ cách nhau 40 cm cho gọn trên bàn. Minh đã sai ở nguyên tắc nào?',
-              'Minh models Earth with a 20 cm ball and the Moon with a 5.5 cm lime, then places them just 40 cm apart to fit a table. Which modeling rule did Minh break?'
-            ),
+            prompt: q('Minh lấy quả bóng 22 cm làm Trái Đất, quả 6 cm làm Mặt Trăng. Minh tính khoảng cách: 6 × 30 = 180 cm. Minh sai ở đâu?', 'Minh uses a 22 cm ball for Earth and a 6 cm ball for the Moon. He works out the distance: 6 × 30 = 180 cm. What is wrong?'),
             options: [
-              { text: q('Minh giữ đúng tỉ lệ kích thước nhưng phá vỡ tỉ lệ khoảng cách (dùng hai tỉ lệ khác nhau).', 'Minh kept the size scale right but broke the distance scale (mixing two scales).'), correct: true, feedback: q('Chính xác! Cỡ hai quả đúng tỉ lệ 1 : 0,27, nhưng khoảng cách 40 cm chỉ bằng 2 lần đường kính thay vì 30 lần (~6 m).', 'Correct! Both spheres match the 1 : 0.27 size ratio, yet 40 cm is only 2 Earth diameters instead of 30 (~6 m).') },
-              { text: q('Minh chọn quả Mặt Trăng quá nhỏ vì Mặt Trăng phải rộng bằng một nửa Trái Đất.', 'Minh picked a Moon ball too small because the Moon should be half Earth’s width.'), feedback: q('5,5 cm trên 20 cm là 0,275 — rất khớp tỉ lệ thật 0,27 (gần 1/4), không hề quá nhỏ.', '5.5 cm vs 20 cm is 0.275 — right on the real 0.27 ratio, not too small.') },
-              { text: q('Minh đặt hai quả quá xa nhau vì Mặt Trăng chỉ cách Trái Đất đúng bằng 1 đường kính.', 'Minh placed them too far apart since the Moon sits only 1 Earth diameter away.'), feedback: q('Khoảng cách thật gấp khoảng 30 lần đường kính Trái Đất (~6 m), xa hơn 40 cm rất nhiều.', 'The real distance is ~30 Earth diameters (~6 m), far greater than 40 cm.') },
-              { text: q('Mô hình đúng luôn phải dùng hai tỉ lệ khác nhau cho kích thước và khoảng cách.', 'A proper model should always use two separate scales for size and distance.'), feedback: q('Ngược lại, để thấy đúng độ lớn khoảng trống vũ trụ, mô hình phải dùng chung một tỉ lệ duy nhất.', 'On the contrary, a true-scale model uses one single scale for both size and distance.') }
+              { text: q('Phải lấy cỡ Trái Đất nhân 30', 'He should multiply Earth\'s size by 30'), correct: true, feedback: q('30 lần là so với đường kính Trái Đất: 22 × 30 = 660 cm.', 'The 30 times goes with Earth\'s diameter: 22 × 30 = 660 cm.') },
+              { text: q('Phải lấy tổng cỡ hai quả nhân 30', 'He should multiply both sizes added by 30'), feedback: q('Con đọc lại: khoảng cách gấp 30 lần đường kính của thiên thể nào?', 'Read again: the distance is 30 times the diameter of which body?') },
+              { text: q('Phải nhân 0,27 thay cho 30', 'He should use 0.27 instead of 30'), feedback: q('0,27 dùng để so hai đường kính, không dùng cho khoảng cách.', '0.27 compares the two diameters, not the distance.') },
+              { text: q('Không sai, 180 cm là đúng tỉ lệ', 'Nothing: 180 cm is the right scale'), feedback: q('180 cm gấp mấy lần quả bóng 22 cm?', 'How many times the 22 cm ball is 180 cm?') }
             ],
-            explain: q('Một mô hình đúng tỉ lệ phải dùng chung một tỉ số thu nhỏ cho cả kích thước lẫn khoảng cách (20 cm → cách ~6 m, không phải 40 cm).', 'A true-scale model must use one shared ratio for both size and distance (20 cm → ~6 m, not 40 cm).')
+            explain: q('Mỗi tỉ số phải đi với đúng số được so. Ở đây là đường kính Trái Đất.', 'Each ratio goes with the right base. Here it is Earth\'s diameter.')
           },
           {
             id: 'p6em-p2',
             type: 'numeric',
             kind: 'compute',
-            prompt: q(
-              'Một bảo tàng khoa học treo quả địa cầu lớn đường kính 100 cm (1 m) giữa sảnh. Để treo quả cầu Mặt Trăng bên cạnh đúng tỉ lệ kích thước (đường kính Mặt Trăng ≈ 0,27 lần Trái Đất), nghệ nhân cần làm quả cầu Mặt Trăng đường kính khoảng bao nhiêu cm?',
-              'A science museum hangs a 100 cm (1 m) Earth globe in its lobby. To craft a matching Moon sphere to true size scale (Moon ≈ 0.27 × Earth), about how many cm wide should the Moon sphere be?'
-            ),
+            prompt: q('Bảo tàng treo Trái Đất rộng 100 cm và Mặt Trăng cách đó 30 m. Mặt Trăng đúng tỉ lệ phải rộng khoảng bao nhiêu xăng-ti-mét?', 'A museum hangs a 100 cm wide Earth, with the Moon 30 m away. About how many centimetres wide must a true-scale Moon be?'),
             answer: 27,
             tolerance: 1,
             unit: q('cm', 'cm'),
-            wrongFeedback: q('Nhân 100 cm với 0,27: 100 × 0,27 = 27 cm.', 'Multiply 100 cm by 0.27: 100 × 0.27 = 27 cm.'),
-            explain: q('100 cm × 0,27 = 27 cm (tính chi tiết hơn là 27,3 cm, làm tròn 27 cm).', '100 cm × 0.27 = 27 cm (more precisely 27.3 cm, rounded to 27 cm).')
+            commonErrors: [
+              { value: 25, feedback: q('"Gần 1/4" chỉ để ước nhanh. Con dùng tỉ số 0,27 cho sát hơn.', '"Nearly 1/4" is only a quick estimate. Use the ratio 0.27 to get closer.') },
+              { value: 30, feedback: q('30 m là khoảng cách. Đề hỏi bề rộng của Mặt Trăng.', '30 m is the distance. The question asks how wide the Moon is.') },
+              { value: 370, feedback: q('Mặt Trăng to hơn hay nhỏ hơn Trái Đất?', 'Is the Moon bigger or smaller than Earth?') }
+            ],
+            wrongFeedback: q('Chọn tỉ số dùng để so hai đường kính, rồi nhân với 100 cm.', 'Pick the ratio that compares the two diameters, then multiply it by 100 cm.'),
+            explain: q('100 × 0,27 = 27 cm. Khoảng cách 30 m không cần dùng ở đây.', '100 × 0.27 = 27 cm. The 30 m distance is not needed here.')
           },
           {
             id: 'p6em-p6',
             type: 'mcq',
             kind: 'explain',
-            prompt: q(
-              'Mặt Trời có đường kính lớn gấp khoảng 400 lần Mặt Trăng, nhưng nhìn từ Trái Đất hai thiên thể lại có cỡ biểu kiến trên bầu trời gần bằng nhau. Nguyên nhân chính là gì?',
-              'The Sun’s diameter is roughly 400 times larger than the Moon’s, yet from Earth both look nearly the same size in the sky. What is the main reason?'
-            ),
+            prompt: q('Mặt Trời rộng gấp khoảng 400 lần Mặt Trăng. Vì sao từ Trái Đất ta thấy hai thiên thể to gần bằng nhau?', 'The Sun is about 400 times wider than the Moon. Why do they look nearly the same size from Earth?'),
             options: [
-              { text: q('Vì Mặt Trời cũng ở xa Trái Đất gấp khoảng 400 lần so với Mặt Trăng.', 'Because the Sun is also roughly 400 times farther from Earth than the Moon.'), correct: true, feedback: q('Tuyệt vời! Tỉ số (đường kính / khoảng cách) của Mặt Trời và Mặt Trăng gần bằng nhau nên góc nhìn từ Trái Đất xấp xỉ nhau.', 'Great! Both bodies share nearly the same diameter-to-distance ratio, making them appear almost equal in the sky.') },
-              { text: q('Vì khí quyển Trái Đất phóng đại hình ảnh Mặt Trăng lên gấp khoảng 400 lần.', 'Because Earth’s atmosphere magnifies the Moon roughly 400 times in the sky.'), feedback: q('Khí quyển không phóng đại Mặt Trăng 400 lần; sự trùng hợp là do Mặt Trời vừa to hơn ~400 lần vừa xa hơn ~400 lần.', 'The atmosphere does not magnify the Moon 400×; the match comes from the Sun being both ~400× wider and ~400× farther.') },
-              { text: q('Vì Mặt Trời chỉ ở xa hơn Mặt Trăng khoảng 2 lần nên hai cỡ bù trừ nhau.', 'Because the Sun is only ~2× farther than the Moon, so the sizes balance out.'), feedback: q('Mặt Trời xa gấp ~400 lần (150 triệu km so với 384 400 km).', 'The Sun is ~400× farther (150 million vs 384,400 km).') },
-              { text: q('Vì Mặt Trời và Mặt Trăng nằm ở cùng một khoảng cách 384 400 km tới Trái Đất.', 'Because the Sun and Moon sit at the exact same 384,400 km distance from Earth.'), feedback: q('Mặt Trời cách Trái Đất khoảng 150 triệu km — xa hơn Mặt Trăng gần 400 lần.', 'The Sun is ~150 million km away — almost 400 times farther than the Moon.') }
+              { text: q('Mặt Trời cũng ở xa hơn khoảng 400 lần', 'The Sun is also about 400 times farther'), correct: true, feedback: q('Rộng hơn bao nhiêu lần mà cũng xa hơn bấy nhiêu lần thì trông to như nhau.', 'Wider and farther by about the same number of times, so it looks the same size.') },
+              { text: q('Không khí làm Mặt Trăng trông to ra 400 lần', 'Air makes the Moon look 400 times bigger'), feedback: q('Nhà du hành ở ngoài khí quyển vẫn thấy hai thiên thể to gần bằng nhau.', 'Astronauts above the air still see them nearly the same size.') },
+              { text: q('Mặt Trời chỉ xa hơn Mặt Trăng khoảng 2 lần', 'The Sun is only about twice as far'), feedback: q('Nếu chỉ xa gấp 2 lần, vật rộng gấp 400 lần trông sẽ to hơn hay bằng?', 'If it were only twice as far, would something 400 times wider look bigger or the same?') },
+              { text: q('Hai thiên thể cách ta xa bằng nhau', 'Both are the same distance from us'), feedback: q('Cách ta xa bằng nhau thì vật rộng hơn trông thế nào?', 'At the same distance, how does the wider one look?') }
             ],
-            explain: q('Mặt Trời rộng gấp ~400 lần Mặt Trăng nhưng cũng xa Trái Đất gấp ~400 lần, nên cỡ nhìn thấy từ Trái Đất gần như bằng nhau.', 'The Sun is ~400× wider than the Moon and also ~400× farther away, so both have nearly the same apparent size.')
+            explain: q('Vật càng xa trông càng nhỏ. Không bao giờ nhìn thẳng vào Mặt Trời để so.', 'The farther something is, the smaller it looks. Never look straight at the Sun to compare.')
           },
           {
             id: 'p6em-p5',
             type: 'mcq',
             kind: 'what-if',
-            prompt: q(
-              'Vì sao các tài liệu thiên văn ghi 384 400 km là khoảng cách TRUNG BÌNH từ Trái Đất tới Mặt Trăng chứ không phải con số cố định mọi ngày trong tháng?',
-              'Why do astronomy tables call 384,400 km the MEAN Earth–Moon distance rather than a fixed number every day of the month?'
-            ),
+            prompt: q('Trong một tháng, lúc gần nhất Mặt Trăng cách ta khoảng 363 300 km, lúc xa nhất khoảng 405 500 km. Vì sao?', 'Within a month, the Moon is about 363,300 km away at its nearest and 405,500 km at its farthest. Why?'),
             options: [
-              { text: q('Vì quỹ đạo Mặt Trăng hơi dẹt (elip) nên có lúc gần (~363 300 km), lúc xa (~405 500 km).', 'Because the Moon’s orbit is slightly elliptical, shifting between ~363,300 km and ~405,500 km.'), correct: true, feedback: q('Chính xác! Quỹ đạo hơi elip khiến khoảng cách thay đổi đều đặn mỗi tháng quanh mức trung bình 384 400 km.', 'Correct! The elliptical orbit causes the distance to vary smoothly each month around the 384,400 km average.') },
-              { text: q('Vì Mặt Trăng tiến lại gần Trái Đất vào mùa đông rồi ra xa hẳn vào mùa hè mỗi năm.', 'Because the Moon moves close to Earth in winter and drifts far away in summer each year.'), feedback: q('Chu kỳ gần–xa của Mặt Trăng lặp lại mỗi tháng theo quỹ đạo elip quanh Trái Đất, không phụ thuộc mùa đông hay mùa hè.', 'The Moon’s near–far cycle repeats monthly along its elliptical orbit, independent of Earth’s seasons.') },
-              { text: q('Vì quỹ đạo Mặt Trăng tròn hoàn hảo, khoảng cách đổi do Trái Đất dẹt ở hai cực.', 'Because the Moon’s orbit is a perfect circle and Earth’s flattened poles change the gap.'), feedback: q('Độ dẹt của Trái Đất chỉ khoảng vài chục km; nguyên nhân thay đổi hơn 40 000 km là do quỹ đạo Mặt Trăng hình elip.', 'Earth’s polar flattening is only ~21 km; the >40,000 km swing comes from the Moon’s elliptical orbit.') },
-              { text: q('Vì khoảng cách thật chỉ đo ước chừng nên các tài liệu thiên văn lấy một số trung bình.', 'Because the true gap can only be roughly guessed, so astronomy tables pick an average.'), feedback: q('Khoảng cách tới Mặt Trăng đo được rất chính xác tới từng xăng-ti-mét; nó thay đổi thật sự do quỹ đạo elip.', 'Lunar distance is measured to centimetre accuracy; it genuinely varies because the orbit is elliptical.') }
+              { text: q('Đường đi của Mặt Trăng hơi dẹt, không tròn đều', 'The Moon\'s path is slightly flattened, not a perfect circle'), correct: true, feedback: q('Đường đi hơi dẹt nên mỗi vòng có lúc lại gần, có lúc ra xa.', 'On a slightly flattened path it comes nearer and goes farther on every lap.') },
+              { text: q('Mặt Trăng lại gần vào mùa đông, ra xa vào mùa hè', 'The Moon comes closer in winter and moves away in summer'), feedback: q('Đề nói cả hai lúc đều nằm trong một tháng.', 'The question says both happen within one month.') },
+              { text: q('Trái Đất hơi dẹt ở hai cực', 'Earth is slightly flat at the poles'), feedback: q('Chỗ dẹt của Trái Đất chỉ khoảng 21 km. Hai số trong đề lệch nhau bao nhiêu?', 'Earth is flattened by only about 21 km. How far apart are the two numbers in the question?') },
+              { text: q('Máy đo khoảng cách còn sai nhiều', 'Distance measurements are still far off'), feedback: q('Tia laser đo được khoảng cách này sai chưa tới một mét. Số thay đổi là thật.', 'Lasers measure this distance to well under a metre. The change is real.') }
             ],
-            explain: q('Mặt Trăng chuyển động theo quỹ đạo hình elip nên khoảng cách tới Trái Đất dao động khoảng 363 300–405 500 km quanh mức trung bình 384 400 km.', 'The Moon follows an elliptical orbit, so its distance ranges from ~363,300 to ~405,500 km around the 384,400 km average.')
+            explain: q('Đường đi ấy gọi là hình elip. 384 400 km là khoảng cách trung bình.', 'That path is called an ellipse. 384,400 km is the mean distance.')
           }
         ]
       },
       apply: {
-        intro: q('Vận dụng tỉ số kích thước (≈ 0,27) và tỉ số khoảng cách (≈ 30×) vào việc chọn vật mẫu và ước lượng thời gian truyền tín hiệu.', 'Apply the size ratio (≈ 0.27) and distance ratio (≈ 30×) to everyday models and signal travel time.'),
+        intro: q('Dùng hai tỉ số 0,27 và 30 để chọn đồ vật và kiểm mô hình.', 'Use the two ratios, 0.27 and 30, to choose objects and check models.'),
         questions: [
           {
             id: 'p6em-a1',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Con chỉ có một chiếc bàn học dài 1,2 m (120 cm) để bày mô hình Trái Đất – Mặt Trăng đúng tỉ lệ cả cỡ lẫn khoảng cách. Quả cầu Trái Đất lớn nhất có thể chọn có đường kính khoảng bao nhiêu?',
-              'You only have a 1.2 m (120 cm) study desk for a true-scale Earth–Moon model (both size and distance). About how wide can the largest Earth ball be?'
-            ),
+            prompt: q('Bàn học dài 1,2 m. Con bày mô hình đúng tỉ lệ cả cỡ lẫn khoảng cách. Trái Đất rộng nhất khoảng bao nhiêu?', 'Your desk is 1.2 m long. You set out a model true to scale in size and distance. About how wide can Earth be at most?'),
             options: [
-              { text: q('Khoảng 4 cm (cỡ quả bóng bàn ≈ 4 cm), vì 120 cm / 30 = 4 cm.', 'About 4 cm (ping-pong ball ≈ 4 cm), since 120 cm / 30 = 4 cm.'), correct: true, feedback: q('Chính xác! Với Trái Đất 4 cm (cỡ quả bóng bàn), khoảng cách đúng tỉ lệ là 4 × 30 = 120 cm = 1,2 m, vừa khít chiều dài mặt bàn.', 'Correct! A 4 cm Earth (ping-pong ball) needs 4 × 30 = 120 cm = 1.2 m, fitting right along the desk.') },
-              { text: q('Khoảng 12 cm, vì chia chiều dài bàn 120 cm cho 10 được 12 cm.', 'About 12 cm, by dividing the 120 cm desk length by 10.'), feedback: q('Quả cầu 12 cm cần khoảng cách tới 12 × 30 = 360 cm = 3,6 m, dài gấp 3 lần mặt bàn.', 'A 12 cm globe needs 12 × 30 = 360 cm = 3.6 m, three times longer than the desk.') },
-              { text: q('Khoảng 30 cm, vì khoảng cách bằng 30 lần nên chọn đúng 30 cm.', 'About 30 cm, because the ratio is 30 so Earth should be 30 cm.'), feedback: q('30 là tỉ số khoảng cách trên đường kính; nếu chọn 30 cm thì cần tới 9 m chứ không phải 1,2 m.', '30 is the distance-to-diameter ratio; a 30 cm globe needs 9 m, not 1.2 m.') },
-              { text: q('Khoảng 40 cm, miễn là đặt quả Mặt Trăng nhỏ hơn ở sát cạnh mép bàn.', 'About 40 cm, as long as the smaller Moon sits near the desk edge.'), feedback: q('Đặt sát cạnh sẽ phá vỡ tỉ lệ khoảng cách 30×; muốn giữ một tỉ lệ duy nhất trên bàn 1,2 m phải lấy 120 / 30 = 4 cm.', 'Placing them close breaks the 30× scale; one unified scale on a 1.2 m desk limits Earth to 120 / 30 = 4 cm.') }
+              { text: q('Khoảng 4 cm, cỡ quả bóng bàn', 'About 4 cm, like a ping-pong ball'), correct: true, feedback: q('4 × 30 = 120 cm, vừa đúng chiều dài bàn.', '4 × 30 = 120 cm, just the length of the desk.') },
+              { text: q('Khoảng 12 cm, cỡ quả bưởi nhỏ', 'About 12 cm, like a small pomelo'), feedback: q('Con thử nhân 12 cm với 30 rồi so với chiều dài bàn.', 'Multiply 12 cm by 30 and compare it with the desk.') },
+              { text: q('Khoảng 22 cm, cỡ quả bóng đá', 'About 22 cm, like a football'), feedback: q('Quả này đặt vừa bàn. Nhưng Mặt Trăng phải cách nó bao xa?', 'This ball fits on the desk. But how far away must the Moon be?') },
+              { text: q('Khoảng 32 cm, cỡ quả địa cầu', 'About 32 cm, like a school globe'), feedback: q('Con đã nhân 120 với 0,27. Tỉ số đó để so kích thước, không so khoảng cách.', 'You multiplied 120 by 0.27. That ratio compares sizes, not distance.') }
             ],
-            explain: q('Vì khoảng cách ≈ 30 × đường kính Trái Đất, trên mặt bàn dài 120 cm thì đường kính Trái Đất tối đa là 120 / 30 = 4 cm (cỡ quả bóng bàn).', 'Since distance ≈ 30 × Earth diameter, a 120 cm desk fits an Earth model up to 120 / 30 = 4 cm (ping-pong ball).')
+            explain: q('Khoảng cách gấp khoảng 30 lần Trái Đất, nên lấy 120 cm chia 30.', 'The distance is about 30 times Earth\'s width, so divide 120 cm by 30.')
           },
           {
             id: 'p6em-a2',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Bạn Hoa có sẵn một viên bi đường kính 2 cm để làm Mặt Trăng. Nếu giữ đúng tỉ lệ kích thước (Mặt Trăng ≈ 0,27 lần Trái Đất), quả cầu Trái Đất nên chọn vật mẫu nào gần đúng nhất?',
-              'Hoa has a 2 cm marble to represent the Moon. Keeping the real size ratio (Moon ≈ 0.27 × Earth), which everyday object matches Earth’s diameter closest?'
-            ),
+            prompt: q('Hoa lấy viên bi 2 cm làm Mặt Trăng. Vật nào gần đúng cỡ Trái Đất nhất?', 'Hoa uses a 2 cm marble as the Moon. Which object is closest to the right size for Earth?'),
             options: [
-              { text: q('Quả cam (đường kính ≈ 7,5 cm), vì 2 / 0,27 ≈ 7,4 cm — gần gấp 4 lần viên bi 2 cm.', 'An orange (≈ 7.5 cm), since 2 / 0.27 ≈ 7.4 cm — nearly 4× the 2 cm marble.'), correct: true, feedback: q('Chuẩn xác! Trái Đất rộng gấp ~3,7 lần (gần 4 lần) Mặt Trăng nên ứng với viên bi 2 cm là quả cam (~7,5 cm).', 'Spot on! Earth is ~3.7× (nearly 4×) wider than the Moon, so a 2 cm marble pairs closest with an orange (~7.5 cm).') },
-              { text: q('Quả bóng bàn (đường kính ≈ 4 cm), vì Trái Đất chỉ rộng gấp đôi Mặt Trăng.', 'A ping-pong ball (diameter ≈ 4 cm), since Earth is only twice as wide.'), feedback: q('Đường kính Trái Đất (12 742 km) lớn gấp khoảng 3,7 lần Mặt Trăng (3 474 km), không phải gấp đôi.', 'Earth’s diameter (12,742 km) is ~3.7 times the Moon’s (3,474 km), not double.') },
-              { text: q('Quả bóng lớn (60 cm), vì nhân viên bi 2 cm với tỉ số khoảng cách 30 lần.', 'A large 60 cm ball, by multiplying the 2 cm marble by the 30× distance ratio.'), feedback: q('Tỉ số 30× dùng cho khoảng cách so với Trái Đất, còn tỉ số đường kính là 1 / 0,27 ≈ 3,7 lần.', '30× is the distance ratio relative to Earth; the diameter ratio is 1 / 0.27 ≈ 3.7×.') },
-              { text: q('Hạt đậu nhỏ (~0,5 cm), vì lấy 2 cm nhân với 0,27 để ra kích thước Trái Đất.', 'A tiny ~0.5 cm pea, by multiplying 2 cm by 0.27 to get Earth’s size.'), feedback: q('Trái Đất lớn hơn Mặt Trăng nên phải chia 2 cho 0,27 (~7,4 cm, cỡ quả cam), không phải nhân 0,27.', 'Earth is larger than the Moon, so divide 2 by 0.27 (~7.4 cm, orange size) instead of multiplying.') }
+              { text: q('Quả cam, khoảng 7,5 cm', 'An orange, about 7.5 cm'), correct: true, feedback: q('2 : 0,27 ≈ 7,4 cm.', '2 ÷ 0.27 ≈ 7.4 cm.') },
+              { text: q('Quả bóng bàn, khoảng 4 cm', 'A ping-pong ball, about 4 cm'), feedback: q('Quả này chỉ gấp đôi viên bi. Trái Đất rộng gấp mấy lần Mặt Trăng?', 'This is only twice the marble. How many times wider than the Moon is Earth?') },
+              { text: q('Quả bóng bãi biển, khoảng 60 cm', 'A beach ball, about 60 cm'), feedback: q('Con đã nhân với 30. Tỉ số ấy để tính gì?', 'You multiplied by 30. What is that ratio for?') },
+              { text: q('Hạt đậu, khoảng 0,5 cm', 'A pea, about 0.5 cm'), feedback: q('Trái Đất phải to hơn hay nhỏ hơn viên bi?', 'Should Earth be bigger or smaller than the marble?') }
             ],
-            explain: q('Vì đường kính Mặt Trăng ≈ 0,27 × đường kính Trái Đất, nên đường kính Trái Đất ≈ 2 / 0,27 ≈ 7,4 cm — gần nhất với quả cam (≈ 7,5 cm).', 'Since Moon diameter ≈ 0.27 × Earth diameter, Earth diameter ≈ 2 / 0.27 ≈ 7.4 cm — closest to an orange (≈ 7.5 cm).')
+            explain: q('Mặt Trăng bằng khoảng 0,27 lần Trái Đất, nên Trái Đất gấp khoảng 3,7 lần Mặt Trăng.', 'The Moon is about 0.27 times Earth\'s width, so Earth is about 3.7 times the Moon\'s.')
           },
           {
             id: 'p6em-a3',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Ánh sáng và sóng vô tuyến truyền trong không gian với tốc độ xấp xỉ 300 000 km/giây. Khi phi hành gia trên Mặt Trăng nói chuyện qua bộ đàm với trạm điều khiển ở Trái Đất (cách ~384 400 km), điều gì xảy ra?',
-              'Light and radio waves travel through space at ~300,000 km/s. When astronauts on the Moon speak by radio with Earth (~384,400 km away), what happens?'
-            ),
+            prompt: q('Mặt Trăng cách ta khoảng 384 400 km, sóng vô tuyến đi khoảng 300 000 km mỗi giây. Người trên đó hỏi, Trái Đất trả lời ngay. Bao lâu sau mới nghe được?', 'The Moon is about 384,400 km away and radio waves go about 300,000 km each second. Someone there asks a question and Earth answers at once. How long until they hear it?'),
             options: [
-              { text: q('Tín hiệu mất hơn 1 giây (~1,3 s) mỗi chiều nên luôn có độ trễ ngắn khi đối thoại.', 'Each signal takes over 1 s (~1.3 s) one way, creating a brief conversation delay.'), correct: true, feedback: q('Đúng rồi! 384 400 / 300 000 ≈ 1,28 giây cho một chiều (hơn 2,5 giây cho cả đi lẫn về), chứng tỏ Mặt Trăng ở rất xa.', 'Right! 384,400 / 300,000 ≈ 1.28 s one way (over 2.5 s round trip), showing how vast the gap truly is.') },
-              { text: q('Tín hiệu tới nơi tức thì trong 0 giây vì sóng vô tuyến truyền nhanh vô hạn.', 'The signal arrives instantly in 0 s because radio waves travel at infinite speed.'), feedback: q('Tốc độ ánh sáng rất lớn (~300 000 km/s) nhưng hữu hạn, nên đi hết 384 400 km vẫn mất ~1,3 giây.', 'Light speed is huge (~300,000 km/s) yet finite, taking ~1.3 s to cross 384,400 km.') },
-              { text: q('Tín hiệu mất khoảng 10 phút vì Mặt Trăng nằm rất xa bên ngoài khí quyển Trái Đất.', 'The signal takes about 10 minutes because the Moon lies far beyond Earth’s air.'), feedback: q('Lấy 384 400 km chia cho 300 000 km/s chỉ ra khoảng 1,3 giây chứ không tới 10 phút.', 'Dividing 384,400 km by 300,000 km/s gives only ~1.3 s, nowhere near 10 minutes.') },
-              { text: q('Tín hiệu mất tới 8 phút mới tới Trái Đất giống hệt thời gian ánh sáng từ Mặt Trời.', 'The signal takes 8 minutes to reach Earth, just like sunlight from the Sun.'), feedback: q('8 phút là thời gian ánh sáng đi từ Mặt Trời (~150 triệu km); từ Mặt Trăng (~384 400 km) chỉ mất khoảng 1,3 giây.', '8 minutes is sunlight’s trip from the Sun (~150 million km); from the Moon (~384,400 km) it takes ~1.3 s.') }
+              { text: q('Khoảng 2,6 giây', 'About 2.6 seconds'), correct: true, feedback: q('Câu hỏi đi khoảng 1,3 giây, câu trả lời về khoảng 1,3 giây.', 'The question takes about 1.3 s, and the answer another 1.3 s.') },
+              { text: q('Khoảng 1,3 giây', 'About 1.3 seconds'), feedback: q('Con mới tính một chiều. Câu trả lời còn phải đi đâu nữa?', 'That is one way only. Where does the answer still have to go?') },
+              { text: q('Khoảng 0,8 giây', 'About 0.8 seconds'), feedback: q('Con đã chia ngược. Sóng đi 300 000 km trong 1 giây, quãng đường này dài hơn hay ngắn hơn?', 'You divided the wrong way round. Radio goes 300,000 km in 1 second. Is this distance longer or shorter?') },
+              { text: q('Khoảng 8 phút', 'About 8 minutes'), feedback: q('8 phút là thời gian ánh sáng đi từ Mặt Trời tới ta.', '8 minutes is how long light takes from the Sun to us.') }
             ],
-            explain: q('Thời gian truyền một chiều khoảng 384 400 / 300 000 ≈ 1,3 giây — độ trễ có thật trong mọi cuộc liên lạc Trái Đất – Mặt Trăng.', 'One-way travel time is 384,400 / 300,000 ≈ 1.3 s — a real delay in every Earth–Moon radio call.')
+            explain: q('384 400 : 300 000 ≈ 1,3 giây cho một chiều, cả đi lẫn về khoảng 2,6 giây.', '384,400 ÷ 300,000 ≈ 1.3 s one way, so about 2.6 s there and back.')
           },
           {
             id: 'p6em-a4',
             type: 'mcq',
             kind: 'find-error',
-            prompt: q(
-              'Bạn Nam nói: "Trong hình sách giáo khoa mình thấy Mặt Trăng chỉ nhỏ bằng một nửa Trái Đất và đứng cách khoảng 2 lần đường kính Trái Đất là cùng!" Câu chỉnh sửa nào dưới đây chính xác nhất?',
-              'Nam says: "In my textbook the Moon looks half as wide as Earth and sits only about 2 Earth diameters away!" Which correction is most accurate?'
-            ),
+            prompt: q('Áp phích vẽ Trái Đất rộng 10 cm, Mặt Trăng rộng 5 cm, cách nhau 3 m. Muốn đúng tỉ lệ thì phải sửa gì?', 'A poster shows Earth 10 cm wide and the Moon 5 cm wide, 3 m apart. What must change to make it true to scale?'),
             options: [
-              { text: q('Mặt Trăng rộng khoảng 0,27 (gần 1/4) Trái Đất và cách trung bình ~30 lần đường kính Trái Đất.', 'The Moon is ~0.27 (nearly 1/4) Earth’s width and sits ~30 Earth diameters away.'), correct: true, feedback: q('Chính xác! Cả kích thước lẫn khoảng cách trên hình minh họa sách giáo khoa đều không vẽ đúng tỉ lệ thật.', 'Correct! Both sizes and distances in typical textbook diagrams are compressed for clarity.') },
-              { text: q('Mặt Trăng đúng là rộng bằng một nửa Trái Đất, chỉ sai ở chỗ khoảng cách là 30 lần.', 'The Moon really is half Earth’s width; only the distance is 30 diameters.'), feedback: q('Đường kính Mặt Trăng (3 474 km) chỉ bằng ~0,27 (gần 1/4) đường kính Trái Đất (12 742 km), không phải một nửa.', 'The Moon’s diameter (3,474 km) is ~0.27 (nearly 1/4) of Earth’s (12,742 km), not half.') },
-              { text: q('Mặt Trăng rộng bằng 1/4 Trái Đất, còn khoảng cách đúng là chỉ khoảng 2 lần đường kính.', 'The Moon is 1/4 Earth’s width, and the gap really is only 2 Earth diameters.'), feedback: q('Khoảng cách trung bình 384 400 km gấp ~30 lần đường kính Trái Đất, xa gấp 15 lần ước đoán của Nam.', 'The 384,400 km mean distance is ~30 Earth diameters — 15 times farther than Nam guessed.') },
-              { text: q('Hình sách giáo khoa luôn vẽ đúng tỉ lệ 1:1 nên ước đoán của Nam là hoàn toàn chính xác.', 'Textbook diagrams are always drawn 1:1 to scale, so Nam’s estimate is exact.'), feedback: q('Hình minh họa trong sách cố ý vẽ phóng đại và đặt gần nhau để dễ quan sát, không theo tỉ lệ thật.', 'Textbook diagrams intentionally enlarge and crowd the bodies for clarity, not to true scale.') }
+              { text: q('Chỉ sửa cỡ Mặt Trăng', 'Only the Moon\'s size'), correct: true, feedback: q('Khoảng cách 300 cm gấp 30 lần 10 cm là đúng. Mặt Trăng phải rộng khoảng 2,7 cm.', '300 cm is 30 times 10 cm, so the distance is right. The Moon should be about 2.7 cm wide.') },
+              { text: q('Chỉ sửa khoảng cách', 'Only the distance'), feedback: q('3 m là bao nhiêu xăng-ti-mét? Gấp mấy lần Trái Đất trên áp phích?', 'How many centimetres is 3 m? How many times the poster\'s Earth is that?') },
+              { text: q('Sửa cả cỡ Mặt Trăng lẫn khoảng cách', 'Both the Moon\'s size and the distance'), feedback: q('Con kiểm từng tỉ số một. Có một tỉ số đã đúng.', 'Check the ratios one at a time. One of them is already right.') },
+              { text: q('Không phải sửa gì', 'Nothing at all'), feedback: q('5 cm so với 10 cm là một nửa. Mặt Trăng thật thế nào?', '5 cm is half of 10 cm. What about the real Moon?') }
             ],
-            explain: q('Theo số liệu NASA, đường kính Mặt Trăng ≈ 0,27 lần Trái Đất và khoảng cách trung bình ≈ 30 lần đường kính Trái Đất.', 'By NASA figures, Moon diameter ≈ 0.27 × Earth diameter and mean distance ≈ 30 Earth diameters.')
+            explain: q('Phải kiểm riêng hai tỉ số: cỡ khoảng 0,27 lần, khoảng cách khoảng 30 lần.', 'Check two ratios separately: size about 0.27 times, distance about 30 times.')
           }
         ],
-        mission: q(
-          'Tìm một quả bóng đường kính ~20 cm làm Trái Đất và một quả chanh (~5,5 cm) làm Mặt Trăng, rồi đo khoảng 6 m trong sân nhà hoặc hành lang để cảm nhận khoảng cách thật trên cùng một tỉ lệ.',
-          'Grab a ~20 cm ball for Earth and a lime (~5.5 cm) for the Moon, then measure 6 m along a yard or hallway to feel the true distance on one scale.'
-        )
+        mission: q('Lấy quả bóng khoảng 20 cm làm Trái Đất, quả chanh khoảng 5,5 cm làm Mặt Trăng. Đo khoảng 6 m trong sân, không ra lòng đường, rồi đặt hai quả ở hai đầu.', 'Use a ball about 20 cm wide for Earth and a lime about 5.5 cm wide for the Moon. Measure about 6 m in a yard, never on the road, and put one at each end.')
       },
       review: {
         cards: [
-          { id: 'p6em-r1', front: q('Đường kính Mặt Trăng bằng khoảng bao nhiêu lần đường kính Trái Đất?', 'Roughly what fraction of Earth’s diameter is the Moon’s diameter?'), back: q('Khoảng 0,27 lần (gần bằng 1/4): 3 474 km so với 12 742 km.', 'About 0.27 times (nearly 1/4): 3,474 km vs 12,742 km.') },
-          { id: 'p6em-r2', front: q('Khoảng cách trung bình Trái Đất – Mặt Trăng gấp khoảng bao nhiêu lần đường kính Trái Đất?', 'About how many Earth diameters fit in the mean Earth–Moon distance?'), back: q('Khoảng 30 lần: 384 400 km / 12 742 km ≈ 30,2 lần.', 'About 30 times: 384,400 km / 12,742 km ≈ 30.2.') },
-          { id: 'p6em-r3', front: q('Nếu Trái Đất là quả bóng 20 cm, Mặt Trăng cỡ vật nào và đặt cách bao xa trên cùng một tỉ lệ?', 'If Earth is a 20 cm ball, which object matches the Moon and how far away is it?'), back: q('Mặt Trăng rộng ~5,5 cm (cỡ quả chanh ≈ 5,5 cm) và đặt cách ~6 m.', 'Moon is ~5.5 cm wide (lime ≈ 5.5 cm) and sits ~6 m away.') },
-          { id: 'p6em-r4', front: q('Vì sao hình vẽ Trái Đất – Mặt Trăng trong sách giáo khoa không vẽ đúng tỉ lệ khoảng cách?', 'Why are textbook Earth–Moon diagrams not drawn to true distance scale?'), back: q('Vì nếu vẽ đúng tỉ lệ 30× trên một trang giấy nhỏ, Trái Đất và Mặt Trăng sẽ nhỏ li ti không nhìn rõ chi tiết.', 'Because at 30× scale on a page, both spheres shrink to tiny dots where details cannot be seen.') },
-          { id: 'p6em-r5', front: q('Khoảng cách Trái Đất – Mặt Trăng có luôn cố định đúng 384 400 km mỗi ngày không?', 'Does the Earth–Moon distance stay fixed at 384,400 km every single day?'), back: q('Không; quỹ đạo Mặt Trăng hơi elip nên khoảng cách dao động khoảng 363 300–405 500 km quanh mức trung bình 384 400 km.', 'No; the slightly elliptical orbit varies the gap from ~363,300 to ~405,500 km around the 384,400 km mean.') }
+          { id: 'p6em-r1', front: q('Mặt Trăng rộng khoảng bao nhiêu lần Trái Đất?', 'About how many times as wide as Earth is the Moon?'), back: q('Khoảng 0,27 lần, gần 1/4.', 'About 0.27 times, nearly 1/4.') },
+          { id: 'p6em-r2', front: q('Mặt Trăng cách Trái Đất khoảng bao nhiêu lần bề rộng Trái Đất?', 'About how many Earth widths away is the Moon?'), back: q('Khoảng 30 lần, đo từ tâm tới tâm.', 'About 30, measured centre to centre.') },
+          { id: 'p6em-r3', front: q('Trái Đất là quả bóng 10 cm. Mặt Trăng rộng bao nhiêu, cách bao xa?', 'Earth is a 10 cm ball. How wide is the Moon and how far away?'), back: q('Rộng khoảng 2,7 cm, cách khoảng 3 m.', 'About 2.7 cm wide and about 3 m away.') },
+          { id: 'p6em-r4', front: q('Vì sao hình trong sách thường vẽ Mặt Trăng gần Trái Đất hơn thật?', 'Why do book pictures usually draw the Moon closer to Earth than it is?'), back: q('Vẽ đúng khoảng cách thì hai thiên thể chỉ còn là chấm nhỏ.', 'At the true distance, both would shrink to small dots.') },
+          { id: 'p6em-r5', front: q('Mặt Trăng có luôn cách Trái Đất đúng một số không?', 'Is the Moon always the same distance from Earth?'), back: q('Không. Đường đi của Mặt Trăng là hình elip nên có lúc gần, có lúc xa. 384 400 km là trung bình.', 'No. The Moon\'s path is an ellipse, so it is sometimes nearer, sometimes farther. 384,400 km is the mean.') }
         ]
       }
     }

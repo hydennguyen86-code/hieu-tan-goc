@@ -212,15 +212,23 @@ D['b6-classification'] = async function (page) {
 };
 
 D['p6-spring'] = async function (page) {
-  // one 50 g mass, then more up to the 7th (past the 300 g limit)
-  await tap(page, '[data-role="add"]');
-  await waitTask(page, 'hang');
-  await taps(page, '[data-role="add"]', 6);
+  // predict the length (or the event), then hang the next 50 g mass: 50 to 300 g, then the 7th mass
+  const hang = async (value) => { await pick(page, 'pred-spring', value); await tap(page, '[data-role="add"]'); };
+  await hang('11.5');
+  await hang('14');
+  await waitAll(page, 'p6-spring', ['hang', 'double']);
+  for (const cm of ['16.5', '19', '21.5', '24', 'over']) await hang(cm);
+  // the spring is overstretched: predict its length with all masses off
+  await pick(page, 'pred-spring', 'longer');
+  await tap(page, '[data-role="off"]');
   await waitTask(page, 'limit');
-  // force arrow: same force, two scales
+  // force arrow: the 40 N force shown first, at two scales
   await pick(page, 'mode', 'arrow');
-  await pick(page, 'scale', '5');
+  await pick(page, 'pred-arrow', '4');
+  await tap(page, '[data-role="check-arrow"]');
   await pick(page, 'scale', '20');
+  await pick(page, 'pred-arrow', '2');
+  await tap(page, '[data-role="check-arrow"]');
   await waitAll(page, 'p6-spring', ['hang', 'double', 'limit', 'scale']);
 };
 
@@ -385,6 +393,46 @@ D['m6-primes'] = async function (page) {
   for (const p of [5, 3, 2]) await tap(page, '[data-role="primes"] [data-p="' + p + '"]');
   await tap(page, '[data-role="tree-close"]');
   await waitAll(page, 'm6-primes', ['sieve-2', 'sieve-all', 'tree-60', 'tree-again']);
+};
+
+D['p6-moon'] = async function (page) {
+  const dot = (k) => page.locator(EX + '[data-role="spot"]').nth(k).locator('circle').nth(1).click();
+  const place = async (id, k, shape) => {
+    await pick(page, 'targets', id);
+    await dot(k);
+    await pick(page, 'pred-sky', shape);
+    await tap(page, '[data-role="check"]');
+  };
+  await pick(page, 'mode', 'challenge');
+  await place('full', 4, 'all');
+  await waitTask(page, 'full');
+  await place('new', 0, 'none');
+  await waitTask(page, 'new');
+  await place('first-half', 2, 'right');
+  await place('last-half', 6, 'left');
+  await waitTask(page, 'halves');
+  await pick(page, 'targets', 'cycle');
+  for (let k = 0; k < 8; k++) await dot(k);
+  await pick(page, 'pred-cycle', 'varies');
+  await tap(page, '[data-role="check"]');
+  await waitAll(page, 'p6-moon', ['full', 'new', 'halves', 'cycle']);
+};
+
+D['p6-earth-moon-scale'] = async function (page) {
+  // step 1: the ball for a 15 cm Earth, then for a 20 cm Earth
+  await pick(page, 'moon-picks', 'pingpong');
+  await pick(page, 'earth-size', '20');
+  await pick(page, 'moon-picks', 'lime');
+  await waitTask(page, 'predict-moon-ball');
+  // step 2: 16 and 20 cm fit the 8 m room, 28 cm does not
+  await pick(page, 'step', 'room');
+  const guess = async (value) => { await pick(page, 'fit-picks', value); await tap(page, '[data-role="check-fit"]'); };
+  await guess('fits');
+  await nudge(page, '[data-role="earth-slider"]', 'ArrowRight');
+  await guess('fits');
+  await nudge(page, '[data-role="earth-slider"]', 'ArrowRight', 2);
+  await guess('overflow');
+  await waitAll(page, 'p6-earth-moon-scale', ['predict-moon-ball', 'test-sizes']);
 };
 
 module.exports = D;
