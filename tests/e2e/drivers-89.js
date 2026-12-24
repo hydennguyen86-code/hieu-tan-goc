@@ -715,19 +715,25 @@ D['c8-fertilizers'] = async function (page) {
 };
 
 D['b8-environment'] = async function (page) {
+  // lesson v5 (12/2026): the child answers first; only the first answer of each case counts, so every tap here is a right first answer
   await pick(page, 'view', 'control');
-  await tap(page, '[data-role="pred-spike"]');
-  await waitTask(page, 'predict');
+  await tap(page, '[data-role="pred-spike"]');                         // no lynx left: hares shoot up, then drop
   await tap(page, '[data-role="mode-no-pred"]');
   await tap(page, '[data-role="mode-balanced"]');
+  await tap(page, '[data-role="read-range"]');                         // the sentence appears after both graphs
+  await waitTask(page, 'predict');
   await waitTask(page, 'control');
   await pick(page, 'view', 'impact');
-  for (const i of ['forest', 'water', 'air']) await tap(page, '[data-role="imp-' + i + '"]');
+  // first round: place of the right consequence for each impact (model.optionOrder(0, i))
+  for (const [id, place] of [['forest', 2], ['water', 0], ['air', 1]]) {
+    await tap(page, '[data-role="imp-' + id + '"]');
+    await tap(page, '[data-role="guess-' + place + '"]');
+  }
   await waitTask(page, 'impact');
   await pick(page, 'view', 'action');
   await tap(page, '[data-role="act-treat"]');
   await tap(page, '[data-role="act-next"]');
-  await tap(page, '[data-role="act-solar"]');
+  await tap(page, '[data-role="act-solar"]');                          // 2 of 3 right at the first try is enough
   await waitAll(page, 'b8-environment', ['predict', 'control', 'impact', 'action']);
 };
 
@@ -750,6 +756,25 @@ D['m8-pyramids'] = async function (page) {
   await r.nth(1).focus(); await page.keyboard.press('ArrowRight');   // h: 6 -> 7
   await page.locator(EX + 'button', { hasText: 'Khai triển' }).first().click();
   await waitAll(page, 'm8-pyramids', ['t-switch', 't-edge', 't-height', 't-net']);
+};
+
+// Day A: 15h is the lowest reading (70), 21h the highest (180, band 151–200).
+D['b8-air-quality'] = async function (page) {
+  await tap(page, '[data-hour="15"]');
+  await waitTask(page, 'pick-run');
+  await pick(page, 'view', 'peak');
+  await tap(page, '[data-hour="21"]');
+  await tap(page, '[data-level="bad"]');
+  await waitAll(page, 'b8-air-quality', ['pick-run', 'pick-peak']);
+};
+
+// Day A: UV is highest and the shadow shortest at 12h; the complete protection includes shade.
+D['b8-uv-index'] = async function (page) {
+  await tap(page, '[data-hour="12"]');
+  await waitTask(page, 'pick-shadow-warn');
+  await pick(page, 'view', 'cover');
+  await tap(page, '[data-cover="shade-full"]');
+  await waitAll(page, 'b8-uv-index', ['pick-shadow-warn', 'pick-cover']);
 };
 
 D['m9-radical-simplify'] = async function (page) {

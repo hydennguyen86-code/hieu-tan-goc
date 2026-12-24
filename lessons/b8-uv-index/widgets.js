@@ -1,201 +1,170 @@
-/* b8-uv-index/widgets.js - Interactive hourly UV(t) graph + symmetric shadow length lab.
- * Pure model + accessible SVG (Rules 31, 41, 44, 46, 52, 53, 57, 60, 61).
- * Differentiated from b8-air-quality (Rule 61): Task 1 finds the hour with the SHORTEST ground shadow (12:00)
- * without leaking the Shadow Rule threshold before c2 (Rule 52); WHO UV bands stay hidden until Task 1 is solved.
+/* b8-uv-index/widgets.js - Hourly UV graph and the shadow of a person 1.6 m tall.
+ * Part 1: predict from the graph which hour has the shortest shadow. Part 2: choose full protection for the hour with the highest UV.
+ * Only the first choice of a day counts. A wrong choice is explained; the child then goes on to another assumed day.
+ * The shadow is always on the side away from the sun: sun at the left before noon, at the right after noon. The ray passes over the head.
  */
 (function (root) {
   'use strict';
   var KL = root.KL;
 
-  /* Person height = 1.6 m (48 px, scale 30 px/m). Symmetric shadows around solar noon 12:00 (Rule 45 & 57). */
-  var DATA = [
-    { hour: 8, uv: 2, shadowM: 2.4, x: 52 },
-    { hour: 10, uv: 6, shadowM: 1.0, x: 116 },
-    { hour: 12, uv: 10, shadowM: 0.4, x: 180 },
-    { hour: 14, uv: 6, shadowM: 1.0, x: 244 },
-    { hour: 16, uv: 2, shadowM: 2.4, x: 308 }
+  /* Three assumed clear days: hour, UV, shadow length in metres */
+  var DAYS = [
+    [[8, 2, 2.4], [10, 6, 1.0], [12, 10, 0.4], [14, 6, 1.0], [16, 2, 2.4]],
+    [[9, 5, 1.6], [11, 9, 0.5], [13, 8, 0.6], [15, 3, 1.8], [17, 1, 4.5]],
+    [[7, 1, 4.8], [9, 3, 1.7], [11, 7, 0.8], [13, 9, 0.6], [16, 2, 2.6]]
+  ].map(function (day) { return day.map(function (d) { return { hour: d[0], uv: d[1], shadowM: d[2] }; }); });
+
+  /* Three ways to dress for each day. 'shade-full' is the complete one; the others miss what `miss` says. */
+  var FULL = { id: 'shade-full', vi: 'Bóng râm, áo dài, mũ, kính, kem', en: 'Shade, long sleeves, hat, sunglasses, sunscreen' };
+  var COVERS = [
+    [{ id: 'none', vi: 'Đứng ngoài nắng, mũ, kính, kem', en: 'Out in the sun, hat, sunglasses, sunscreen', miss: ['chưa có bóng râm và tay còn để trần', 'there is no shade and the arms are bare'] }, FULL,
+      { id: 'cap-only', vi: 'Bóng râm, áo ba lỗ, uống nước', en: 'Shade, sleeveless top, drinking water', miss: ['tay, mặt và mắt chưa được che', 'arms, face and eyes are not covered'] }],
+    [{ id: 'cap-only', vi: 'Bóng râm, áo dài, mũ rộng vành', en: 'Shade, long sleeves, wide-brimmed hat', miss: ['mắt chưa có kính và chỗ da hở chưa có kem', 'the eyes have no sunglasses and bare skin has no sunscreen'] },
+      { id: 'none', vi: 'Đứng ngoài nắng, áo dài, mũ, kem', en: 'Out in the sun, long sleeves, hat, sunscreen', miss: ['chưa có bóng râm và mắt chưa có kính', 'there is no shade and no sunglasses'] }, FULL],
+    [FULL, { id: 'cap-only', vi: 'Bóng râm, áo ba lỗ, kính, kem', en: 'Shade, sleeveless top, sunglasses, sunscreen', miss: ['tay để trần và đầu chưa có mũ', 'the arms are bare and there is no hat'] },
+      { id: 'none', vi: 'Đứng ngoài nắng, áo dài, kính', en: 'Out in the sun, long sleeves, sunglasses', miss: ['chưa có bóng râm và chưa có mũ', 'there is no shade and no hat'] }]
   ];
+  /* The five UV levels of the WHO guide (2002) */
+  var BANDS = [{ id: 'low', max: 2, color: '#4ade80' }, { id: 'mod', max: 5, color: '#fde047' }, { id: 'high', max: 7, color: '#fb923c' }, { id: 'vhigh', max: 10, color: '#ef4444' }, { id: 'ext', max: Infinity, color: '#a855f7' }];
+  var PERSON_M = 1.6, PERSON_PX = 60, BASE = 366, REACH = 60, LETTER = ['A', 'B', 'C'];
 
-  var PERSON_M = 1.6;
-  var PX_PER_M = 30;
-
+  function edge(day, key, sign) { return DAYS[day].reduce(function (a, b) { return (b[key] - a[key]) * sign > 0 ? b : a; }); }
   var model = {
-    DATA: DATA,
-    PERSON_M: PERSON_M,
-    PX_PER_M: PX_PER_M,
-    personPx: function () { return Math.round(PERSON_M * PX_PER_M); },
-    shadowPx: function (shadowM) { return Math.round(shadowM * PX_PER_M); },
-    yOf: function (uv) { return Math.round(138 - uv * 9); },
-    bandOf: function (uv) {
-      if (uv <= 2) return { id: 'low', vi: 'Thấp', en: 'Low', color: '#15803d' };
-      if (uv <= 5) return { id: 'mod', vi: 'Trung bình', en: 'Moderate', color: '#ca8a04' };
-      if (uv <= 7) return { id: 'high', vi: 'Cao', en: 'High', color: '#ea580c' };
-      if (uv <= 10) return { id: 'vhigh', vi: 'Rất cao', en: 'Very High', color: '#dc2626' };
-      return { id: 'ext', vi: 'Cực cao', en: 'Extreme', color: '#7e22ce' };
-    },
-    shortestShadowHour: function () {
-      var best = DATA[0];
-      for (var i = 1; i < DATA.length; i++) {
-        if (DATA[i].shadowM < best.shadowM) best = DATA[i];
-      }
-      return best.hour;
-    },
-    check: function (task, answer) {
-      if (task === 'pick-shadow-warn') return Number(answer) === model.shortestShadowHour();
-      if (task === 'pick-cover') return answer === 'shade-full';
-      return false;
+    DAYS: DAYS, COVERS: COVERS, PERSON_M: PERSON_M, PERSON_PX: PERSON_PX,
+    at: function (day, hour) { return DAYS[day].filter(function (d) { return d.hour === Number(hour); })[0]; },
+    bandOf: function (uv) { return BANDS.filter(function (b) { return uv <= b.max; })[0]; },
+    shortestShadowHour: function (day) { return edge(day || 0, 'shadowM', -1).hour; },
+    peakHour: function (day) { return edge(day || 0, 'uv', 1).hour; },
+    xOf: function (hour) { return 74 + (hour - 7) * 30; },
+    yOf: function (uv) { return 176 - uv * 11; },
+    /** Sun, person and end of the shadow in the picture, all on one straight ray over the head */
+    scene: function (d) {
+      var side = d.hour <= 12 ? 1 : -1, x = side === 1 ? 110 : 290, L = d.shadowM * PERSON_PX / PERSON_M, r = Math.sqrt(L * L + PERSON_PX * PERSON_PX);
+      return { x: x, base: BASE, end: x + side * L, sunX: x - side * L / r * REACH, sunY: BASE - PERSON_PX - PERSON_PX / r * REACH };
     }
   };
+  function clock(h) { return (h < 10 ? '0' : '') + h + ':00'; }
+  function comma(m) { return m.toFixed(1).replace('.', ','); }
+
+  function stroke(d, color, w, extra) { return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (extra ? ' ' + extra : '') + '/>'; }
+  function person(x) {
+    return '<g transform="translate(' + x + ',' + BASE + ')"><circle cx="0" cy="-53" r="7" fill="#fcd9b6" stroke="#9a3412" stroke-width="1.5"/><rect x="-7" y="-45" width="14" height="25" rx="4" fill="#2563eb"/>' + stroke('M-4,-20V-3M4,-20V-3', '#334155', 5) + '</g>';
+  }
+  function graph(day, picked, coloured) {
+    var t = KL.svg.t, s = '';
+    [3, 6, 9].forEach(function (v) { s += stroke('M54,' + model.yOf(v) + 'H392', '#cbd5e1', 2) + t(46, model.yOf(v) + 7, String(v), String(v), { size: 21, weight: 800, fill: '#334155', anchor: 'end' }); });
+    s += stroke('M54,56V' + model.yOf(0) + 'H392', '#334155', 2.5) + stroke('M' + DAYS[day].map(function (d) { return model.xOf(d.hour) + ',' + model.yOf(d.uv); }).join('L'), '#334155', 4);
+    DAYS[day].forEach(function (d) {
+      var on = picked === d.hour;
+      s += '<circle cx="' + model.xOf(d.hour) + '" cy="' + model.yOf(d.uv) + '" r="' + (on ? 10 : 7) + '" fill="' + (coloured ? model.bandOf(d.uv).color : on ? '#1d4ed8' : '#64748b') + '" stroke="' + (coloured ? '#0f172a' : '#ffffff') + '" stroke-width="2" data-point="' + d.hour + '"/>' +
+        t(model.xOf(d.hour), 204, d.hour + 'h', d.hour + 'h', { size: 21, weight: 800, fill: '#0f172a' });
+    });
+    return s + t(224, 24, 'Chỉ số UV ngày ' + LETTER[day] + ' (giả sử)', 'UV Index, day ' + LETTER[day] + ' (assumed)', { size: 23, weight: 800, fill: '#6d28d9' });
+  }
+  function shadowScene(d) {
+    var t = KL.svg.t, s = stroke('M10,' + BASE + 'H390', '#94a3b8', 3), p, i, a;
+    if (!d) return s + person(200) + t(200, 394, 'Bóng dài bao nhiêu?', 'How long is the shadow?', { size: 23, weight: 800, fill: '#0f172a' });
+    p = model.scene(d);
+    s += stroke('M' + p.sunX.toFixed(1) + ',' + p.sunY.toFixed(1) + 'L' + p.end.toFixed(1) + ',' + BASE, '#f59e0b', 2.5, 'stroke-dasharray="6 6"');
+    s += '<g transform="translate(' + p.sunX.toFixed(1) + ',' + p.sunY.toFixed(1) + ')" data-sun="' + p.sunX.toFixed(2) + ',' + p.sunY.toFixed(2) + '">';
+    for (i = 0; i < 8; i++) { a = i * Math.PI / 4; s += stroke('M' + (14 * Math.cos(a)).toFixed(1) + ',' + (14 * Math.sin(a)).toFixed(1) + 'L' + (19 * Math.cos(a)).toFixed(1) + ',' + (19 * Math.sin(a)).toFixed(1), '#f59e0b', 3); }
+    s += '<circle cx="0" cy="0" r="11" fill="#facc15" stroke="#d97706" stroke-width="2"/></g>' + stroke('M' + p.x + ',' + BASE + 'L' + p.end.toFixed(1) + ',' + BASE, '#475569', 9, 'data-shadow="' + p.x + ',' + p.end.toFixed(2) + '"') + person(p.x);
+    return s + t(200, 394, d.hour + 'h: bóng ' + comma(d.shadowM) + ' m', d.hour + 'h: shadow ' + d.shadowM.toFixed(1) + ' m', { size: 23, weight: 800, fill: '#0f172a' });
+  }
 
   function uvShadowWidget(host, ctx) {
-    var ui = KL.ui, S = KL.svg;
-    var state = { selectedHour: 8, solvedShadow: false, solvedCover: false };
+    var ui = KL.ui, S = KL.svg, h = ui.h;
+    var view = 'shadow', parts = { shadow: { day: 0, hour: null, state: 'open' }, cover: { day: 0, choice: null, state: 'open' } };
+    var NAMES = { shadow: ['Bóng ngắn nhất', 'Shortest shadow'], cover: ['Cách che chắn', 'Protection'] };
+    var viewBtns = {};
 
-    var readout = ui.h('div', { class: 'kl-readout' });
-    var svgWrap = ui.h('div', { class: 'kl-svg-wrap' });
-    var controls = ui.h('div', { class: 'kl-controls' });
-    var status = ui.h('div', { class: 'kl-status' });
-
-    function bindKey(el, fn) {
-      el.addEventListener('click', fn);
-      el.addEventListener('keydown', function (ev) {
-        if (ev && (ev.key === 'Enter' || ev.key === ' ')) {
-          if (ev.preventDefault) ev.preventDefault();
-          fn();
-        }
-      });
+    function group(role, label, labelEn, kids) {
+      return h('div.wk-group', null, [ui.bi({ vi: label, en: labelEn }, 'span', 'wk-label'), h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label + ' / ' + labelEn }, kids)]);
     }
+    function say(vi, en) { ui.clear(msg).appendChild(ui.bi({ vi: vi, en: en }, 'span')); }
 
-    function pickHour(hour) {
-      state.selectedHour = hour;
-      if (model.check('pick-shadow-warn', hour)) {
-        state.solvedShadow = true;
-        if (ctx && ctx.done) ctx.done('pick-shadow-warn');
-        ui.clear(status);
-        status.appendChild(ui.bi({
-          vi: 'Chính xác! Lúc 12 giờ trưa bóng ngắn nhất (0,4 m) khi Mặt Trời lên cao nhất và dải màu UV đã hiện ra.',
-          en: 'Correct! At 12:00 the ground shadow is shortest (0.4 m) at peak sun height and the UV color bands are now revealed.'
-        }, 'span'));
-      } else {
-        /* Rule 41 & 60: wrong guess does NOT reveal WHO color bands */
-        ui.clear(status);
-        status.appendChild(ui.bi({
-          vi: 'Chưa phải giờ bóng ngắn nhất trong ngày. Hãy bấm các mốc giờ khác để so độ dài bóng trên sân.',
-          en: 'Not the shortest shadow of the day yet. Click other hours to compare ground shadow lengths.'
-        }, 'span'));
+    var viewRow = group('view', 'Phần', 'Part', ['shadow', 'cover'].map(function (v) {
+      return (viewBtns[v] = h('button', { type: 'button', 'data-value': v, 'aria-pressed': 'false', onclick: function () { view = v; intro(); render(); } }, ui.bi({ vi: NAMES[v][0], en: NAMES[v][1] })));
+    }));
+    var pic = S.create(400, 426, { maxWidth: 520, alt: { vi: 'Đồ thị chỉ số UV theo giờ và bóng của một người cao 1,6 m', en: 'Hourly UV Index graph and the shadow of a person 1.6 m tall' } });
+    pic.setAttribute('data-role', 'picture');
+    var choices = h('div', { 'data-role': 'choices' });
+    var msg = h('div.wk-msg', { 'data-role': 'msg', role: 'status', 'aria-live': 'polite' });
+    var nextPane = h('div', { 'data-role': 'next-pane' }, h('button.wk-btn', { type: 'button', 'data-role': 'next-day', onclick: nextDay }, ui.bi({ vi: 'Ngày khác', en: 'Another day' })));
+    var readout = h('div.wk-readout', { 'data-role': 'readout' });
+    var safety = ui.bi({ vi: 'So bóng dưới đất, không nhìn lên Mặt Trời.', en: 'Compare shadows on the ground; never look up at the Sun.' }, 'p', 'wk-label');
+    var btns = {}, shown = '';
+
+    function intro() {
+      var p = parts[view];
+      if (p.state === 'done') say(view === 'shadow' ? 'Phần này đã xong. Bấm từng giờ để xem bóng.' : 'Phần này đã xong.', view === 'shadow' ? 'This part is done. Press an hour to see its shadow.' : 'This part is done.');
+      else if (p.state === 'wrong') say('Ngày này đã chọn rồi. Bấm “Ngày khác” để thử lại.', 'You have already chosen for this day. Press “Another day” to try again.');
+      else if (view === 'shadow') say('Đọc đồ thị rồi đoán: giờ nào bóng ngắn nhất?', 'Read the graph, then predict: which hour has the shortest shadow?');
+      else say('Lớp phải ra sân vào giờ UV cao nhất của ngày này. Che chắn thế nào cho đủ?', 'The class must go out at the hour with the highest UV on this day. Which protection is complete?');
+    }
+    function solve(p, task) { p.state = 'done'; if (ctx && ctx.done) ctx.done(task); }
+
+    function pickHour(hr) {
+      var p = parts.shadow, d = model.at(p.day, hr), vi = hr + ' giờ: UV ' + d.uv + ', bóng ' + comma(d.shadowM) + ' m', en = clock(hr) + ': UV ' + d.uv + ', shadow ' + d.shadowM.toFixed(1) + ' m';
+      p.hour = hr;
+      if (p.state === 'done') say(vi + '.', en + '.');
+      else if (p.state === 'wrong') say(vi + '. Bấm “Ngày khác” để thử lại.', en + '. Press “Another day” to try again.');
+      else if (hr === model.shortestShadowHour(p.day)) { solve(p, 'pick-shadow-warn'); say('Khớp dự đoán! ' + vi + ', ngắn nhất trong ngày.', 'As predicted! ' + en + ', the shortest of the day.'); }
+      else {
+        p.state = 'wrong';
+        say('Khác dự đoán. ' + vi + ', chưa phải ngắn nhất. Bấm các giờ khác để so, rồi bấm “Ngày khác” để thử lại.', 'Not as predicted. ' + en + ', not the shortest. Press other hours to compare, then press “Another day” to try again.');
       }
       render();
     }
-
-    function pickCover(choice) {
-      if (model.check('pick-cover', choice)) {
-        state.solvedCover = true;
-        if (ctx && ctx.done) ctx.done('pick-cover');
-        ui.clear(status);
-        status.appendChild(ui.bi({
-          vi: 'Chuẩn! Lúc 12 giờ UV đạt 10 (Rất cao), cần tránh nắng gắt, che kín áo mũ kính và bôi lại kem chống nắng.',
-          en: 'Spot on! At 12:00 UV hits 10 (Very High)—seek shade, cover up with sleeves, hat, UV glasses, and sunscreen.'
-        }, 'span'));
-      } else {
-        ui.clear(status);
-        status.appendChild(ui.bi({
-          vi: 'Chưa đủ an toàn cho mức UV = 10 giữa trưa. Hãy chọn phương án bảo vệ đầy đủ hơn.',
-          en: 'Not enough protection for midday UV 10. Pick the fuller protection option.'
-        }, 'span'));
-      }
+    function pickCover(id) {
+      var p = parts.cover, c = COVERS[p.day].filter(function (x) { return x.id === id; })[0];
+      if (p.state !== 'open') { intro(); return; }
+      p.choice = id;
+      if (!c.miss) { solve(p, 'pick-cover'); say('Đúng! Bóng râm che từ trên, áo dài che tay, mũ và kính che mặt và mắt. Kem dùng cho chỗ da còn hở.', 'Right! Shade covers from above, sleeves cover the arms, hat and sunglasses cover face and eyes. Sunscreen is for skin still bare.'); }
+      else { p.state = 'wrong'; say('Chưa đủ: ' + c.miss[0] + '. Bấm “Ngày khác” để thử lại.', 'Not complete: ' + c.miss[1] + '. Press “Another day” to try again.'); }
       render();
     }
-
-    function currentPoint() {
-      for (var i = 0; i < DATA.length; i++) {
-        if (DATA[i].hour === state.selectedHour) return DATA[i];
-      }
-      return DATA[0];
+    function nextDay() {
+      var p = parts[view];
+      if (p.state !== 'wrong') return;
+      p.day = (p.day + 1) % DAYS.length; p.hour = null; p.choice = null; p.state = 'open';
+      intro(); render();
+      var first = btns[Object.keys(btns)[0]]; if (first.focus) first.focus();   // the pressed button is hidden now
     }
-
+    /* the buttons are built again only when the part or the day changes, so the keyboard focus stays */
+    function build() {
+      var key = view + parts[view].day;
+      if (key === shown) return;
+      shown = key; btns = {}; ui.clear(choices);
+      if (view === 'shadow') choices.appendChild(group('hours', 'Chọn giờ', 'Choose an hour', DAYS[parts.shadow.day].map(function (d) {
+        return (btns[d.hour] = h('button', { type: 'button', 'data-hour': String(d.hour), 'aria-pressed': 'false', onclick: function () { pickHour(d.hour); } }, ui.bi({ vi: d.hour + ' giờ', en: clock(d.hour) })));
+      })));
+      else choices.appendChild(group('covers', 'Chọn cách che', 'Choose protection', COVERS[parts.cover.day].map(function (c) {
+        return (btns[c.id] = h('button', { type: 'button', 'data-cover': c.id, 'aria-pressed': 'false', onclick: function () { pickCover(c.id); } }, ui.bi({ vi: c.vi, en: c.en })));
+      })));
+    }
+    function result(name) {
+      var p = parts[name], done = p.state === 'done', hr = done && name === 'shadow' ? model.shortestShadowHour(p.day) : null;
+      return name === 'shadow' ? ui.bi({ vi: 'Bóng ngắn nhất: ' + (done ? hr + ' giờ' : '?'), en: 'Shortest shadow: ' + (done ? clock(hr) : '?') }, 'span', 'wk-value')
+        : ui.bi({ vi: 'Che chắn: ' + (done ? 'đủ' : '?'), en: 'Protection: ' + (done ? 'complete' : '?') }, 'span', 'wk-value');
+    }
     function render() {
-      var cur = currentPoint();
-      ui.clear(readout);
-      var hVi = state.solvedShadow ? 'Giờ bóng ngắn nhất: 12h' : 'Giờ bóng ngắn nhất: ?';
-      var hEn = state.solvedShadow ? 'Shortest-shadow hour: 12:00' : 'Shortest-shadow hour: ?';
-      var cVi = state.solvedCover ? 'Che chắn 12h: Đã chọn đúng' : 'Che chắn 12h: ?';
-      var cEn = state.solvedCover ? '12:00 cover: Solved' : '12:00 cover: ?';
-      readout.appendChild(ui.bi({ vi: hVi + ' · ' + cVi, en: hEn + ' · ' + cEn }, 'span'));
-
-      ui.clear(svgWrap);
-      var svg = S.el('svg', {
-        viewBox: '0 0 360 248',
-        role: 'group',
-        'aria-label': 'Đồ thị UV theo giờ đối xứng quanh 12 giờ và hình bóng người cao 1,6 m / Symmetric hourly UV graph and 1.6 m shadow visual'
+      var p = parts[view], all = parts.shadow.state === 'done' && parts.cover.state === 'done', two = view === 'shadow';
+      build();
+      pic.setAttribute('viewBox', '0 0 400 ' + (two ? 426 : 216));
+      pic.innerHTML = graph(p.day, two ? p.hour : null, all) + (two ? shadowScene(p.hour === null ? null : model.at(p.day, p.hour)) : '');
+      if (two) DAYS[p.day].forEach(function (d) {   // the same choice by touching the graph; keyboard users have the buttons below
+        pic.appendChild(S.el('rect', { x: model.xOf(d.hour) - 24, y: 58, width: 48, height: 152, fill: '#ffffff', 'fill-opacity': 0, 'data-hit': String(d.hour), style: 'cursor:pointer', onclick: function () { pickHour(d.hour); } }));
       });
-      svg.appendChild(S.el('rect', { x: 4, y: 4, width: 352, height: 240, rx: 12, fill: '#f8fafc', stroke: '#6d28d9', 'stroke-width': 2 }));
-
-      /* WHO UV color bands ONLY revealed after solving Task 1 (Rule 41) */
-      if (state.solvedShadow) {
-        svg.appendChild(S.el('rect', { x: 20, y: model.yOf(11), width: 320, height: model.yOf(8) - model.yOf(11), fill: '#fee2e2', 'data-band': 'vhigh' }));
-        svg.appendChild(S.el('rect', { x: 20, y: model.yOf(8), width: 320, height: model.yOf(6) - model.yOf(8), fill: '#ffedd5', 'data-band': 'high' }));
-        svg.appendChild(S.el('rect', { x: 20, y: model.yOf(6), width: 320, height: model.yOf(3) - model.yOf(6), fill: '#fef9c3', 'data-band': 'mod' }));
-        svg.appendChild(S.el('rect', { x: 20, y: model.yOf(3), width: 320, height: model.yOf(0) - model.yOf(3), fill: '#dcfce7', 'data-band': 'low' }));
-      }
-
-      svg.appendChild(S.el('text', { x: 180, y: 26, 'text-anchor': 'middle', class: 'vi', 'font-size': 18, 'font-weight': 800, fill: '#1e293b', text: 'Đồ thị UV(t) giả sử (bấm giờ)' }));
-      svg.appendChild(S.el('text', { x: 180, y: 26, 'text-anchor': 'middle', class: 'en', 'font-size': 18, 'font-weight': 800, fill: '#1e293b', text: 'Assumed UV(t) (click hour)' }));
-
-      var poly = DATA.map(function (d) { return d.x + ',' + model.yOf(d.uv); }).join(' ');
-      svg.appendChild(S.el('polyline', { fill: 'none', stroke: '#334155', 'stroke-width': 3, points: poly }));
-
-      DATA.forEach(function (d) {
-        var y = model.yOf(d.uv);
-        var col = state.solvedShadow ? model.bandOf(d.uv).color : '#475569';
-        var g = S.el('g', {
-          role: 'button',
-          tabindex: '0',
-          'data-hour': String(d.hour),
-          'aria-label': d.hour + ' giờ, UV ' + d.uv + ', bóng ' + d.shadowM + ' m / ' + d.hour + ':00, UV ' + d.uv + ', shadow ' + d.shadowM + ' m'
-        });
-        g.appendChild(S.el('rect', { x: d.x - 24, y: 34, width: 48, height: 128, fill: 'rgba(255,255,255,0.01)' }));
-        g.appendChild(S.el('circle', { cx: d.x, cy: y, r: state.selectedHour === d.hour ? 9 : 6, fill: col, stroke: '#ffffff', 'stroke-width': 2 }));
-        svg.appendChild(g);
-        g.appendChild(S.el('text', { x: d.x, y: y - 10, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: col, text: String(d.uv) }));
-        g.appendChild(S.el('text', { x: d.x, y: 158, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#1e293b', text: d.hour + 'h' }));
-        bindKey(g, function () { pickHour(d.hour); });
-      });
-
-      /* Proportional person (1.6 m = 48 px) + symmetric shadow (Rule 57) */
-      var groundY = 226;
-      var pPx = model.personPx();
-      var sPx = model.shadowPx(cur.shadowM);
-      svg.appendChild(S.el('line', { x1: 24, y1: groundY, x2: 336, y2: groundY, stroke: '#94a3b8', 'stroke-width': 2 }));
-      svg.appendChild(S.el('line', { x1: 72, y1: groundY - pPx, x2: 72, y2: groundY, stroke: '#1d4ed8', 'stroke-width': 6, 'stroke-linecap': 'round', 'data-person-px': String(pPx) }));
-      svg.appendChild(S.el('circle', { cx: 72, cy: groundY - pPx - 8, r: 7, fill: '#1d4ed8' }));
-      svg.appendChild(S.el('line', { x1: 72, y1: groundY, x2: 72 + sPx, y2: groundY, stroke: '#334155', 'stroke-width': 7, 'stroke-linecap': 'round', 'data-shadow-px': String(sPx) }));
-      svg.appendChild(S.el('text', { x: 248, y: 204, 'text-anchor': 'middle', class: 'vi', 'font-size': 18, 'font-weight': 700, fill: '#1e293b', text: cur.hour + 'h: bóng ' + String(cur.shadowM).replace('.', ',') + ' m' }));
-      svg.appendChild(S.el('text', { x: 248, y: 204, 'text-anchor': 'middle', class: 'en', 'font-size': 18, 'font-weight': 700, fill: '#1e293b', text: cur.hour + ':00 shadow ' + cur.shadowM + ' m' }));
-
-      svgWrap.appendChild(svg);
+      Object.keys(viewBtns).forEach(function (v) { viewBtns[v].setAttribute('aria-pressed', v === view ? 'true' : 'false'); });
+      Object.keys(btns).forEach(function (k) { btns[k].setAttribute('aria-pressed', String(two ? p.hour : p.choice) === k ? 'true' : 'false'); });
+      nextPane.hidden = p.state !== 'wrong';
+      ui.clear(readout).appendChild(result('shadow'));
+      readout.appendChild(result('cover'));
     }
 
-    var rowCover = ui.h('div', { class: 'kl-row' }, [
-      ui.bi({ vi: 'Bảo vệ lúc 12h (UV = 10): ', en: '12:00 cover (UV = 10): ' }, 'span')
-    ]);
-    [
-      { id: 'none', vi: 'Không cần che', en: 'No cover' },
-      { id: 'cap-only', vi: 'Chỉ đội mũ', en: 'Cap only' },
-      { id: 'shade-full', vi: 'Bóng râm + che kín', en: 'Shade + full cover' }
-    ].forEach(function (opt) {
-      rowCover.appendChild(ui.h('button', {
-        type: 'button',
-        'data-cover': opt.id,
-        onclick: function () { pickCover(opt.id); }
-      }, [ui.bi({ vi: opt.vi, en: opt.en }, 'span')]));
-    });
-
-    controls.appendChild(rowCover);
-    host.appendChild(readout);
-    host.appendChild(svgWrap);
-    host.appendChild(controls);
-    host.appendChild(status);
-    render();
+    [h('div.wk-controls', null, viewRow), pic, h('div.wk-controls', null, choices), msg, nextPane, readout, safety].forEach(function (n) { host.appendChild(n); });
+    intro(); render();
   }
 
   uvShadowWidget.model = model;
