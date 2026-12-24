@@ -106,6 +106,7 @@
       sawRhombus: false,
       sawSquare: false
     };
+    var reported = {};
 
     function currentKey() {
       if (state.addRight && state.addEqualSides) return 'square';
@@ -120,84 +121,86 @@
       if (k === 'rhombus') state.sawRhombus = true;
       if (k === 'square') state.sawSquare = true;
       var done = tasksDone(state);
-      for (var i = 0; i < done.length; i++) ctx.done(done[i]);
+      for (var i = 0; i < done.length; i++) {
+        if (!reported[done[i]]) {
+          reported[done[i]] = true;
+          ctx.done(done[i]);
+        }
+      }
     }
 
-    function render() {
-      clear(container);
+    /* The two switches are built once; refresh() only updates what they show, so the keyboard focus is never lost. */
+    var LABELS = {
+      addRight: { vi: 'Góc vuông (AC = BD)', en: 'Right angle (AC = BD)' },
+      addEqualSides: { vi: '4 cạnh bằng nhau (AC ⊥ BD)', en: '4 equal sides (AC ⊥ BD)' }
+    };
+    var btns = {};
+    var controls = h('div', { class: 'wk-seg' }, ['addRight', 'addEqualSides'].map(function (k) {
+      btns[k] = h('button', {
+        type: 'button',
+        class: 'wk-btn',
+        'aria-pressed': 'false',
+        onclick: function () {
+          state[k] = !state[k];
+          sync();
+          refresh();
+        }
+      });
+      return btns[k];
+    }));
+    var figBox = h('div');
+    var readout = h('div', { class: 'wk-value' });
+    var msg = h('div', { class: 'wk-msg' });
+
+    function show(box, text) {
+      clear(box);
+      box.appendChild(bi(text));
+    }
+
+    function letter(p, dx, dy, name) {
+      return '<text x="' + (p.x + dx) + '" y="' + (p.y + dy) + '" font-size="21" font-weight="700" fill="#0f172a">' + name + '</text>';
+    }
+
+    function refresh() {
       var key = currentKey();
       var pts = PRESETS[key].pts;
       var p = properties(pts);
+      var thoi = key === 'rhombus';
 
-      var controls = h('div', { class: 'wk-row' }, [
-        h('button', {
-          type: 'button',
-          class: 'wk-btn' + (state.addRight ? ' is-active' : ''),
-          onClick: function () {
-            state.addRight = !state.addRight;
-            sync();
-            render();
-          }
-        }, [bi({ vi: (state.addRight ? '✓ ' : '+ ') + 'Góc vuông (AC = BD)', en: (state.addRight ? '✓ ' : '+ ') + 'Right angle (AC = BD)' })]),
-        h('button', {
-          type: 'button',
-          class: 'wk-btn' + (state.addEqualSides ? ' is-active' : ''),
-          onClick: function () {
-            state.addEqualSides = !state.addEqualSides;
-            sync();
-            render();
-          }
-        }, [bi({ vi: (state.addEqualSides ? '✓ ' : '+ ') + '4 cạnh bằng (AC ⊥ BD)', en: (state.addEqualSides ? '✓ ' : '+ ') + '4 equal sides (AC ⊥ BD)' })])
-      ]);
+      Object.keys(btns).forEach(function (k) {
+        var mark = state[k] ? '✓ ' : '+ ';
+        btns[k].setAttribute('aria-pressed', String(state[k]));
+        show(btns[k], { vi: mark + LABELS[k].vi, en: mark + LABELS[k].en });
+      });
 
-      var polyStr = pts.map(function (pt) { return pt.x + ',' + pt.y; }).join(' ');
-      var fillCol = key === 'square' ? '#f3e8ff' : key === 'rectangle' ? '#dbeafe' : key === 'rhombus' ? '#dcfce7' : '#f1f5f9';
-      var strokeCol = key === 'square' ? '#7e22ce' : key === 'rectangle' ? '#1d4ed8' : key === 'rhombus' ? '#15803d' : '#475569';
-      var cx = (pts[0].x + pts[2].x) / 2;
-      var cy = (pts[0].y + pts[2].y) / 2;
-
-      var svgHtml = '<svg viewBox="0 0 380 192" style="width:100%;max-width:420px;display:block;margin:8px auto;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1">' +
-        '<polygon points="' + polyStr + '" fill="' + fillCol + '" fill-opacity="0.7" stroke="' + strokeCol + '" stroke-width="2.6"/>' +
+      var fillCol = key === 'square' ? '#f3e8ff' : key === 'rectangle' ? '#dbeafe' : thoi ? '#dcfce7' : '#f1f5f9';
+      var strokeCol = key === 'square' ? '#7e22ce' : key === 'rectangle' ? '#1d4ed8' : thoi ? '#15803d' : '#475569';
+      figBox.innerHTML = '<svg viewBox="0 0 380 192" style="width:100%;max-width:420px;display:block;margin:8px auto;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1">' +
+        '<polygon points="' + pts.map(function (pt) { return pt.x + ',' + pt.y; }).join(' ') + '" fill="' + fillCol + '" fill-opacity="0.7" stroke="' + strokeCol + '" stroke-width="2.6"/>' +
         '<line x1="' + pts[0].x + '" y1="' + pts[0].y + '" x2="' + pts[2].x + '" y2="' + pts[2].y + '" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 3"/>' +
         '<line x1="' + pts[1].x + '" y1="' + pts[1].y + '" x2="' + pts[3].x + '" y2="' + pts[3].y + '" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5 3"/>' +
-        '<circle cx="' + cx + '" cy="' + cy + '" r="3.5" fill="#0f172a"/>' +
-        '<text x="' + (pts[0].x - 18) + '" y="' + (pts[0].y - 6) + '" font-size="18" font-weight="700" fill="#0f172a">A</text>' +
-        '<text x="' + (pts[1].x + 7) + '" y="' + (pts[1].y - 6) + '" font-size="18" font-weight="700" fill="#0f172a">B</text>' +
-        '<text x="' + (pts[2].x + 7) + '" y="' + (pts[2].y + 18) + '" font-size="18" font-weight="700" fill="#0f172a">C</text>' +
-        '<text x="' + (pts[3].x - 18) + '" y="' + (pts[3].y + 18) + '" font-size="18" font-weight="700" fill="#0f172a">D</text>' +
+        '<circle cx="' + (pts[0].x + pts[2].x) / 2 + '" cy="' + (pts[0].y + pts[2].y) / 2 + '" r="3.5" fill="#0f172a"/>' +
+        (thoi ? letter(pts[0], 12, -2, 'A') + letter(pts[1], 8, 7, 'B') + letter(pts[2], 12, 18, 'C') + letter(pts[3], -22, 7, 'D')
+          : letter(pts[0], -18, -6, 'A') + letter(pts[1], 7, -6, 'B') + letter(pts[2], 7, 18, 'C') + letter(pts[3], -18, 18, 'D')) +
         '</svg>';
-      var figBox = h('div');
-      figBox.innerHTML = svgHtml;
 
-      var readout = h('div', { class: 'wk-value' }, [
-        bi({
-          vi: PRESETS[key].vi + ' · Â = ' + Math.round(p.angleA) + '° · Góc (AC, BD) = ' + Math.round(p.diagAngle) + '°',
-          en: PRESETS[key].en + ' · A = ' + Math.round(p.angleA) + '° · Angle (AC, BD) = ' + Math.round(p.diagAngle) + '°'
-        })
-      ]);
+      show(readout, {
+        vi: PRESETS[key].vi + ' · Â = ' + Math.round(p.angleA) + '° · Góc (AC, BD) = ' + Math.round(p.diagAngle) + '°',
+        en: PRESETS[key].en + ' · ∠A = ' + Math.round(p.angleA) + '° · Angle (AC, BD) = ' + Math.round(p.diagAngle) + '°'
+      });
 
-      var msg = h('div', { class: 'wk-msg' }, [
-        bi({
-          vi: 'AB = ' + p.ab.toFixed(0) + ', BC = ' + p.bc.toFixed(0) + ' · AC = ' + p.ac.toFixed(0) + ', BD = ' + p.bd.toFixed(0) +
-            (key === 'square' ? ' → Vừa là hình chữ nhật vừa là hình thoi.' :
-              key === 'rectangle' ? ' → Hai đường chéo bằng nhau, không cần vuông góc.' :
-              key === 'rhombus' ? ' → Hai đường chéo vuông góc, không cần bằng nhau.' :
-              ' → Bật từng điều kiện để tạo các hình đặc biệt.'),
-          en: 'AB = ' + p.ab.toFixed(0) + ', BC = ' + p.bc.toFixed(0) + ' · AC = ' + p.ac.toFixed(0) + ', BD = ' + p.bd.toFixed(0) +
-            (key === 'square' ? ' → Both a rectangle and a rhombus.' :
-              key === 'rectangle' ? ' → Equal diagonals, not necessarily perpendicular.' :
-              key === 'rhombus' ? ' → Perpendicular diagonals, not necessarily equal.' :
-              ' → Toggle conditions to build special parallelograms.')
-        })
-      ]);
-
-      container.appendChild(controls);
-      container.appendChild(figBox);
-      container.appendChild(readout);
-      container.appendChild(msg);
+      var lengths = 'AB = ' + p.ab.toFixed(0) + ', BC = ' + p.bc.toFixed(0) + ' · AC = ' + p.ac.toFixed(0) + ', BD = ' + p.bd.toFixed(0) + ' → ';
+      var note = {
+        square: { vi: 'Vừa là hình chữ nhật vừa là hình thoi.', en: 'Both a rectangle and a rhombus.' },
+        rectangle: { vi: 'Hai đường chéo bằng nhau, không cần vuông góc.', en: 'Equal diagonals, not necessarily perpendicular.' },
+        rhombus: { vi: 'Hai đường chéo vuông góc, không cần bằng nhau.', en: 'Perpendicular diagonals, not necessarily equal.' },
+        parallelogram: { vi: 'Bật từng điều kiện để tạo các hình đặc biệt.', en: 'Toggle conditions to build special parallelograms.' }
+      }[key];
+      show(msg, { vi: lengths + note.vi, en: lengths + note.en });
     }
 
-    render();
+    [h('div', { class: 'wk-controls' }, [controls]), figBox, readout, msg].forEach(function (el) { container.appendChild(el); });
+    refresh();
   }
 
   widget.model = model;

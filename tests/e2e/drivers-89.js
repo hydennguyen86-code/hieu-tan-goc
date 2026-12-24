@@ -310,6 +310,18 @@ D['m8-functions-graphs'] = async function (page) {
   await waitAll(page, 'm8-functions-graphs', ['place', 'on', 'same-x', 'predict']);
 };
 
+/* m8-thales: D từ 0,50 về 0,40 bằng phím (hai bước 0,05), rồi bấm "Làm nghiêng DE". */
+D['m8-thales'] = async (page) => {
+  const slider = page.locator(EX + 'input[type="range"]').first();
+  await slider.focus();
+  await page.keyboard.press('ArrowLeft');
+  await waitTask(page, 'slide');
+  await page.keyboard.press('ArrowLeft');
+  await waitTask(page, 'ratio');
+  await page.locator(EX + 'button', { hasText: /Làm nghiêng DE|Tilt DE/ }).first().click();
+  await waitAll(page, 'm8-thales', ['slide', 'ratio', 'tilt']);
+};
+
 /* Line lab: drag the orange handle Q (tilts the line) onto the row of P, so a = 0; then tap test point A. */
 D['m8-linear-function'] = async function (page) {
   const svg = await svgOf(page, '0 0 400 330');
