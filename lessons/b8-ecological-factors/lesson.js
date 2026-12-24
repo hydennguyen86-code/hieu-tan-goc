@@ -1,107 +1,89 @@
 /* Lesson: b8-ecological-factors — Môi trường và các nhân tố sinh thái (KHTN 8 KNTT · Bài 41). */
+/* Nguồn đọc thêm (24/12/2026):
+ * - Cá rô phi: 5,6 / 30 / 42 °C là số trong SGK. FAO ghi cá rô phi vằn có thể chết khi nước lạnh tới 11–12 °C, nóng tới 42 °C:
+ *   https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_niletilapia.htm
+ *   Vì vậy bài luôn ghi "theo SGK" và không coi nước lạnh là an toàn cho cá thật.
+ * - Sán lá gan (sống trong ống mật, trứng theo phân ra ngoài, nở trong nước): https://www.cdc.gov/dpdx/fascioliasis/index.html
+ * - Gừng hợp chỗ bóng nhẹ, che khoảng 20–40% (chỉ thấy trong tóm tắt kết quả tìm kiếm, chưa mở được trang): https://core.ac.uk/works/71132804
+ * Các loài A, C, D, K, M và phần trăm ánh nắng là số giả sử.
+ */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t;
-  var card = root.KL.svg.card;
+  var S = root.KL.svg;
+  var T = S.t;
+  var card = S.card;
 
-  var picHook = card([
-    '<rect x="14" y="12" width="372" height="58" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(200, 35, '1. Trên cạn: mặt đất, không khí', '1. Terrestrial: land & air', { size: 18, weight: 700, fill: '#166534' }),
+  var K = '#334155', INK = '#0f172a', BLUE = '#0369a1', GREEN = '#15803d', BROWN = '#92400e', ORANGE = '#c2410c', VIOLET = '#7c3aed', RED = '#b91c1c';
+  function label(x, y, vi, en, fill, anchor, size) { return T(x, y, vi, en, { size: size || 23, weight: 800, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, size, anchor) { return label(x, y, s, s, fill, anchor, size || 22); }   // one text for both languages
+  function path(d, fill, stroke, w, extra) { return '<path d="' + d + '" fill="' + (fill || 'none') + '" stroke="' + (stroke || 'none') + '" stroke-width="' + (w || 0) + '" stroke-linejoin="round" stroke-linecap="round"' + (extra ? ' ' + extra : '') + '/>'; }
+  function line(x1, y1, x2, y2, stroke, w, extra) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + stroke + '" stroke-width="' + w + '" stroke-linecap="round"' + (extra ? ' ' + extra : '') + '/>'; }
+  function rect(x, y, w, h, fill, stroke, r) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 12 : r) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="2.5"' : '') + '/>'; }
+  function circle(x, y, r, fill, stroke, w) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (w || 1.5) + '"' : '') + '/>'; }
+  function oval(x, y, a, b, fill, stroke, w) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + a + '" ry="' + b + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (w || 1.5) + '"' : '') + '/>'; }
+  function at(x, y, k, inner, flip) { return '<g transform="translate(' + x + ',' + y + ') scale(' + (flip ? -k : k) + ',' + k + ')">' + inner + '</g>'; }
+  function tree(c) { c = c || '#16a34a'; return rect(-5, -30, 10, 30, BROWN, null, 2) + circle(0, -48, 24, c, '#14532d', 2) + circle(-16, -38, 15, c) + circle(16, -38, 15, c); }
+  function fish(c, mark) { c = c || '#0284c7'; return path('M18,0L32,-10V10Z', c, K, 1.5) + oval(0, 0, 21, 11, c, K) + circle(-12, -3, 2.4, '#fff') + (mark ? circle(4, -1, 6, '#f97316', '#fff', 2) : ''); }
+  function worm() { return path('M-34,4Q-22,-10 -10,2Q2,14 14,2Q26,-10 36,-4', 'none', '#be5b50', 8) + circle(34, -5, 1.6, INK); }
+  function sun() { var s = ''; for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; s += line((Math.cos(a) * 19).toFixed(1), (Math.sin(a) * 19).toFixed(1), (Math.cos(a) * 26).toFixed(1), (Math.sin(a) * 26).toFixed(1), '#f59e0b', 3); } return s + circle(0, 0, 15, '#facc15', '#d97706', 2); }
+  function thermo(top) { return rect(-5, -30, 10, 40, '#fff', '#64748b', 5) + rect(-2.5, top, 5, 12 - top, '#dc2626', null, 1) + circle(0, 14, 9, '#dc2626', '#64748b', 2); }
+  function cow() { return rect(-30, -32, 56, 24, '#b45309', '#78350f', 10) + line(-22, -8, -22, 4, '#78350f', 6) + line(18, -8, 18, 4, '#78350f', 6) + oval(34, -34, 12, 9, '#b45309', '#78350f', 2) + path('M28,-42Q24,-52 32,-50M40,-42Q44,-52 38,-50', 'none', '#78350f', 3) + circle(38, -36, 1.8, INK); }
+  function snail() { return path('M-20,8Q0,14 24,8L28,-6', 'none', '#a16207', 7) + circle(0, -4, 13, '#d97706', '#78350f', 2) + path('M-6,-4Q-6,-11 1,-10Q8,-8 5,-1Q1,4 -1,-3', 'none', '#78350f', 2); }
+  function rice() { return path('M0,0Q-3,-24 -16,-40M0,0Q0,-28 2,-46M0,0Q4,-22 16,-34', 'none', GREEN, 4) + path('M2,-46Q14,-54 20,-38', 'none', '#ca8a04', 6); }
+  function bird() { return oval(0, 0, 16, 10, '#38bdf8', K) + circle(-14, -8, 7, '#38bdf8', K) + path('M-20,-8L-30,-5L-20,-4Z', '#f59e0b') + circle(-16, -10, 1.6, INK) + path('M-2,-2Q8,-16 20,-10Q12,2 0,4Z', '#1d4ed8', K, 1.2); }
+  function mushroom() { return rect(-5, -16, 10, 16, '#fef3c7', BROWN, 3) + path('M-20,-14Q0,-42 20,-14Z', '#b45309', '#78350f', 2); }
+  function farmer() { return circle(0, -46, 9, '#fcd9b6', '#9a3412') + path('M-18,-50L0,-64L18,-50Z', '#fde68a', '#a16207', 2) + rect(-10, -36, 20, 24, '#2563eb', null, 5) + line(-5, -12, -5, 0, K, 5) + line(5, -12, 5, 0, K, 5); }
+  function grub() { return [-20, -10, 0, 10].map(function (x, i) { return circle(x, i % 2 ? 0 : 3, 8, '#84cc16', '#3f6212'); }).join('') + circle(20, -2, 9, '#4d7c0f', '#365314') + circle(22, -4, 1.7, '#fff'); }
+  function kingfisher() { return oval(0, 0, 15, 11, '#0ea5e9', K) + circle(-13, -10, 9, '#0ea5e9', K) + path('M-21,-11L-44,-6L-20,-6Z', '#1f2937') + oval(-2, 4, 9, 6, '#fb923c') + circle(-15, -12, 1.8, '#fff'); }
+  function larva() { return path('M0,-10Q6,0 0,12', 'none', '#57534e', 4) + circle(0, -12, 4.5, '#57534e') + line(-6, 2, 6, 0, '#57534e', 2); }
+  function raindrop() { return path('M0,-18C10,-4 12,2 12,6C12,22 -12,22 -12,6C-12,2 -10,-4 0,-18Z', '#38bdf8', BLUE, 2); }
 
-    '<rect x="14" y="78" width="372" height="58" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
-    T(200, 101, '2. Dưới nước: ngọt, mặn, lợ', '2. Aquatic: fresh, salt, brackish', { size: 18, weight: 700, fill: '#1d4ed8' }),
+  /* Four habitats, each drawn as a real place with a living thing in it */
+  function place(x, y, fill, color, inner, vi, en) { return rect(x, y, 178, 112, fill, color) + inner + label(x + 89, y + 134, vi, en, color); }
+  var mistletoe = path('M0,0Q-10,-20 -24,-26M0,0Q2,-24 0,-36M0,0Q12,-18 26,-22', 'none', '#4d7c0f', 3) +
+    [[-24, -28], [0, -40], [26, -24]].map(function (p) { return oval(p[0], p[1], 10, 5, '#84cc16', '#3f6212'); }).join('') + circle(-8, -14, 4, '#fde047', '#a16207', 1) + circle(10, -12, 4, '#fde047', '#a16207', 1);
+  var picHook = card(
+    place(14, 12, '#ecfccb', GREEN, rect(17, 92, 172, 29, '#86efac', null, 8) + at(66, 96, 1, tree()) + at(140, 98, 1, cow()), 'Trên cạn', 'On land') +
+    place(208, 12, '#e0f2fe', BLUE, rect(211, 44, 172, 77, '#7dd3fc', null, 8) + at(272, 84, 1.2, fish()) + at(346, 66, 0.8, fish('#64748b')), 'Dưới nước', 'In water') +
+    place(14, 184, '#fef3c7', BROWN, rect(17, 212, 172, 81, '#d6a77a', null, 8) + line(20, 212, 186, 212, '#16a34a', 5) + at(100, 252, 1.3, worm()), 'Trong đất', 'In soil') +
+    place(208, 184, '#fae8ff', '#86198f', path('M218,268Q290,238 376,262', 'none', BROWN, 12) + at(296, 250, 1.1, mistletoe), 'Trên vật chủ', 'On a host'), 354);
 
-    '<rect x="14" y="144" width="372" height="58" rx="9" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>',
-    T(200, 167, '3. Trong đất: giun, chuột chũi', '3. Soil: earthworms, moles', { size: 18, weight: 700, fill: '#92400e' }),
+  /* Non-living things on the left, living things on the right */
+  var picFactors = card(line(200, 16, 200, 206, '#cbd5e1', 2.5) + at(40, 64, 1, sun()) + at(100, 64, 1.2, raindrop()) + at(152, 60, 1.1, thermo(-10)) +
+    path('M24,124H92Q106,124 100,112M24,138H120Q134,138 128,150', 'none', '#64748b', 4) + path('M140,142L150,128L166,130L176,144Z', '#a8a29e', '#57534e', 2) +
+    at(240, 70, 1, snail()) + at(300, 82, 1, rice()) + at(356, 68, 0.9, bird()) + at(250, 148, 1, mushroom()) + at(330, 152, 1, farmer()) +
+    label(100, 186, 'Vô sinh', 'Abiotic', BLUE) + label(300, 186, 'Hữu sinh', 'Biotic', GREEN), 230);
 
-    '<rect x="14" y="210" width="372" height="58" rx="9" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/>',
-    T(200, 233, '4. Sinh vật: tầm gửi, giun sán', '4. Host organism: parasites', { size: 18, weight: 700, fill: '#9d174d' })
-  ].join(''), 280);
+  /* Tolerance curve. Axis x = 60 + 6.4 × T; the curve is the same function as act() in widgets.js (the test compares them). */
+  function act(T) { if (T <= 5.6 || T >= 42) return 0; var u = T <= 30 ? (T - 5.6) / 24.4 : (42 - T) / 12; return u * u * (3 - 2 * u); }
+  function tx(T) { return +(60 + T * 6.4).toFixed(2); }
+  var curve = ''; for (var i = 0; i <= 91; i++) curve += (i ? 'L' : 'M') + tx(5.6 + i * 0.4) + ',' + (238 - 120 * act(5.6 + i * 0.4)).toFixed(1);
+  var picTolerance = card(
+    rect(60, 118, 35.84, 120, '#fee2e2', null, 0) + rect(tx(42), 118, 51.2, 120, '#fee2e2', null, 0) +
+    line(60, 238, 392, 238, K, 3) + line(60, 238, 60, 62, K, 3) + path('M54,72L60,60L66,72', 'none', K, 3) +
+    [0, 10, 20, 30, 40, 50].map(function (T) { return line(tx(T), 238, tx(T), 244, K, 2, 'class="tick-' + T + '"') + same(tx(T), 266, String(T), K, 21); }).join('') +
+    path(curve, 'none', '#1d4ed8', 4, 'class="tol-curve"') +
+    line(tx(5.6), 118, tx(5.6), 238, RED, 2, 'class="tol-min" stroke-dasharray="5 5"') + line(tx(30), 118, tx(30), 238, GREEN, 2, 'class="tol-opt" stroke-dasharray="5 5"') + line(tx(42), 118, tx(42), 238, RED, 2, 'class="tol-max" stroke-dasharray="5 5"') +
+    label(tx(5.6) + 4, 80, '5,6', '5.6', RED) + label(tx(30) - 10, 80, 'Cực thuận', 'Optimum', GREEN) + same(tx(42), 80, '42', RED, 23) +
+    label(24, 28, 'Mức sống khoẻ của cá', 'How well the fish live', K, 'start') + label(226, 294, 'Nhiệt độ nước (°C)', 'Water temperature (°C)', K), 332);
 
-  var picFactors = card([
-    '<rect x="14" y="12" width="372" height="114" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>',
-    T(200, 38, 'Nhân tố vô sinh (không sống)', 'Abiotic factors (non-living)', { size: 18, weight: 700, fill: '#075985' }),
-    T(200, 86, 'Ánh sáng, nhiệt độ, nước, gió', 'Light, temp, water, humidity, wind', { size: 18, fill: '#1e293b' }),
+  /* b8ef-p5: who eats whom around the lake (arrows go from the eaten to the eater). It does not show what happens next. */
+  var picConnect = card(rect(8, 104, 384, 128, '#bae6fd', null, 10) + path('M8,104Q50,96 100,104Q150,112 200,104Q250,96 300,104Q350,112 392,104', 'none', BLUE, 3) +
+    at(40, 50, 1, sun()) + at(96, 56, 1.1, thermo(-26)) + at(200, 150, 1.3, fish('#0e7490')) + [[84, 134], [104, 146], [66, 154]].map(function (p) { return at(p[0], p[1], 1, larva()); }).join('') +
+    at(328, 72, 1.1, kingfisher()) + line(300, 86, 372, 86, BROWN, 6) + S.arrow(118, 148, 164, 150, ORANGE, 4) + S.arrow(230, 132, 292, 96, ORANGE, 4) +
+    label(204, 194, 'Cá K', 'Fish K', INK) + label(80, 196, 'Ấu trùng', 'Larvae', INK) + label(262, 26, 'Bói cá', 'Kingfisher', INK, 'end'), 240);
 
-    '<rect x="14" y="138" width="372" height="114" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(200, 164, 'Nhân tố hữu sinh (sinh vật)', 'Biotic factors (living)', { size: 18, weight: 700, fill: '#166534' }),
-    T(200, 212, 'Sinh vật khác · Con người', 'Other organisms · Humans', { size: 18, weight: 700, fill: '#b91c1c' })
-  ].join(''), 264);
-
-  /* Strictly evenly scaled temperature axis: x = 40 + t * 6.4 (0..50 °C -> 40..360)
-     5.6 -> 75.84, 20 -> 168, 30 -> 232, 35 -> 264, 42 -> 308.8 */
-  var picTolerance = card([
-    '<rect x="40" y="38" width="35.8" height="110" fill="#fee2e2" opacity="0.75"/>',
-    '<rect x="75.8" y="38" width="92.2" height="110" fill="#fef3c7" opacity="0.75"/>',
-    '<rect x="168.0" y="38" width="96.0" height="110" fill="#dcfce7" opacity="0.85"/>',
-    '<rect x="264.0" y="38" width="44.8" height="110" fill="#fef3c7" opacity="0.75"/>',
-    '<rect x="308.8" y="38" width="51.2" height="110" fill="#fee2e2" opacity="0.75"/>',
-
-    '<line x1="40" y1="32" x2="40" y2="148" stroke="#334155" stroke-width="1.5"/>',
-    '<line x1="40" y1="148" x2="366" y2="148" stroke="#334155" stroke-width="1.5"/>',
-
-    '<path d="M 75.8 148 Q 168.0 64 232.0 52 Q 264.0 64 308.8 148" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>',
-
-    '<line class="tol-min" x1="75.8" y1="38" x2="75.8" y2="148" stroke="#dc2626" stroke-dasharray="3 2"/>',
-    '<line class="tol-opt" x1="232.0" y1="38" x2="232.0" y2="148" stroke="#15803d" stroke-dasharray="3 2"/>',
-    '<line class="tol-max" x1="308.8" y1="38" x2="308.8" y2="148" stroke="#dc2626" stroke-dasharray="3 2"/>',
-
-    '<text x="75.8" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#b91c1c">5,6 °C</text>',
-    '<text x="232.0" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#15803d">30 °C</text>',
-    '<text x="308.8" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#b91c1c">42 °C</text>',
-    T(216, 108, 'Thuận lợi', 'Optimal', { size: 18, weight: 700, fill: '#166534' }),
-
-    '<line class="tick-0" x1="40" y1="148" x2="40" y2="154" stroke="#475569"/>',
-    '<line class="tick-10" x1="104" y1="148" x2="104" y2="154" stroke="#475569"/>',
-    '<line class="tick-20" x1="168" y1="148" x2="168" y2="154" stroke="#475569"/>',
-    '<line class="tick-30" x1="232" y1="148" x2="232" y2="154" stroke="#475569"/>',
-    '<line class="tick-40" x1="296" y1="148" x2="296" y2="154" stroke="#475569"/>',
-    '<line class="tick-50" x1="360" y1="148" x2="360" y2="154" stroke="#475569"/>',
-
-    '<text x="40" y="174" font-size="18" fill="#334155" text-anchor="middle">0</text>',
-    '<text x="104" y="174" font-size="18" fill="#334155" text-anchor="middle">10</text>',
-    '<text x="168" y="174" font-size="18" fill="#334155" text-anchor="middle">20</text>',
-    '<text x="232" y="174" font-size="18" fill="#334155" text-anchor="middle">30</text>',
-    '<text x="296" y="174" font-size="18" fill="#334155" text-anchor="middle">40</text>',
-    '<text x="360" y="174" font-size="18" fill="#334155" text-anchor="middle">50</text>',
-
-    T(200, 206, 'Cá rô phi Việt Nam (°C)', 'Vietnam tilapia (°C, scaled)', { size: 18, fill: '#475569' })
-  ].join(''), 246);
-
-  var picConnect = card([
-    '<rect x="16" y="12" width="368" height="72" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>',
-    T(200, 38, 'Nhân tố vô sinh: ao > 42 °C', 'Abiotic shift: pond > 42 °C', { size: 18, weight: 700, fill: '#991b1b' }),
-
-    '<line x1="200" y1="84" x2="200" y2="100" stroke="#1e293b" stroke-width="2.2"/>',
-    '<polygon points="195,98 200,106 205,98" fill="#1e293b"/>',
-
-    '<rect x="16" y="106" width="368" height="72" rx="9" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
-    T(200, 132, 'Quần thể cá: số cá thể giảm', 'Fish population: count drops', { size: 18, weight: 700, fill: '#b45309' }),
-
-    '<line x1="200" y1="178" x2="200" y2="194" stroke="#1e293b" stroke-width="2.2"/>',
-    '<polygon points="195,192 200,200 205,192" fill="#1e293b"/>',
-
-    '<rect x="16" y="200" width="368" height="72" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>',
-    T(200, 226, 'Quần xã ao: lưới thức ăn đổi', 'Pond community: food web shifts', { size: 18, weight: 700, fill: '#1d4ed8' })
-  ].join(''), 286);
-
-  var picSummary = card([
-    '<rect x="14" y="12" width="372" height="114" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>',
-    T(200, 38, '4 môi trường · Vô sinh & Hữu sinh', '4 habitats · Abiotic & Biotic', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(200, 86, 'Cạn · Nước · Đất · Sinh vật', 'Land · Water · Soil · Host', { size: 18, fill: '#1e293b' }),
-
-    '<rect x="14" y="138" width="372" height="114" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(200, 164, 'Cá rô phi: 5,6 – 30 – 42 °C', 'Tilapia: 5.6 – 30 – 42 °C', { size: 18, weight: 700, fill: '#166534' }),
-    T(200, 212, 'Ngoài giới hạn → chết', 'Outside limits → lethal', { size: 18, weight: 700, fill: '#b91c1c' })
-  ].join(''), 264);
+  var picSummary = card(at(44, 86, 0.9, tree()) + at(118, 60, 1, fish()) + at(48, 132, 0.9, worm()) + at(120, 134, 1, grub()) + label(84, 172, '4 nơi sống', '4 habitats', GREEN) + line(172, 20, 172, 200, '#cbd5e1', 2.5) +
+    line(200, 130, 384, 130, K, 3) + path('M214,130C250,130 270,48 304,48C334,48 344,130 368,130', 'none', '#1d4ed8', 4) + line(214, 130, 214, 142, RED, 3) + line(368, 130, 368, 142, RED, 3) +
+    label(290, 172, 'Giới hạn', 'Tolerance range', BLUE), 212);
 
   root.KL.registerLesson({
     id: 'b8-ecological-factors',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: {
-      vi: 'Vì sao cá rô phi chết rét dưới 5,6 °C và những nhân tố môi trường nào quyết định nơi một loài có thể sống?',
-      en: 'Why do tilapia die below 5.6 °C, and which ecological factors decide where a species can survive?'
+      vi: 'Vì sao mỗi loài chỉ sống tốt ở một số nơi, và nhiệt độ nước ảnh hưởng tới cá rô phi thế nào?',
+      en: 'Why does each species live well only in certain places, and how does water temperature affect tilapia?'
     },
     terms: [
       { vi: 'môi trường sống', en: 'habitat' },
@@ -131,25 +113,25 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Cùng một khu vườn nhưng giun đất sống trong đất ẩm, cây tầm gửi bám trên cành bưởi, còn cá rô phi chỉ sống trong ao ấm từ 5,6 °C đến 42 °C.',
-          en: 'In one garden, earthworms live in moist soil, mistletoe grows on pomelo branches, and tilapia survive only in water between 5.6 °C and 42 °C.'
+          vi: 'Cùng một khu vườn nhưng giun đất sống trong đất ẩm, cây tầm gửi bám trên cành bưởi, còn cá rô phi bơi trong ao.',
+          en: 'In one garden, earthworms live in moist soil, mistletoe grows on pomelo branches, and tilapia swim in the pond.'
         },
         prompt: {
-          vi: 'Điều gì quyết định và giới hạn nơi sống của mỗi loài sinh vật?',
-          en: 'What decides and sets the boundaries for where each species can live?'
+          vi: 'Vì sao mỗi loài chỉ sống tốt ở một số nơi?',
+          en: 'Why does each species live well only in certain places?'
         },
         figure: {
           svg: picHook,
           alt: {
-            vi: 'Bốn loại môi trường sống chủ yếu: trên cạn, dưới nước, trong đất và môi trường sinh vật',
-            en: 'Four main habitats: terrestrial, aquatic, soil, and living-organism habitats'
+            vi: 'Bốn nơi sống: bò dưới gốc cây, cá trong nước, giun trong đất, cây tầm gửi trên cành cây.',
+            en: 'Four habitats: a cow by a tree, fish in water, a worm in soil, and mistletoe on a branch.'
           }
         },
         options: [
-          { text: { vi: 'Các nhân tố sinh thái (vô sinh, hữu sinh) và giới hạn sinh thái của từng loài', en: 'Ecological factors (abiotic, biotic) and each species’ tolerance limits' } },
-          { text: { vi: 'Chỉ phụ thuộc vào kích thước cơ thể to hay nhỏ của từng loài', en: 'Only how large or small each organism’s body size happens to be' } },
-          { text: { vi: 'Mọi loài đều sống được ở mọi môi trường nếu có đủ không khí', en: 'Every species can live anywhere as long as air is present' } },
-          { text: { vi: 'Do con người đặt tên cho từng môi trường sống khác nhau', en: 'Because humans assign different names to each habitat' } }
+          { text: { vi: 'Do điều kiện sống ở đó và sức chịu đựng riêng của từng loài', en: 'Because of the conditions there and what each species can stand' } },
+          { text: { vi: 'Chỉ do cơ thể của loài đó lớn hay nhỏ, không do điều gì khác', en: 'Only because its body is large or small, and nothing else' } },
+          { text: { vi: 'Do nơi khác thiếu không khí sạch, đủ là loài nào cũng sống được', en: 'Because other places lack clean air; with it, any species could live there' } },
+          { text: { vi: 'Do mỗi loài tự chọn nơi đẹp nhất để ở rồi không đổi chỗ nữa', en: 'Because each species picks the prettiest place and never moves' } }
         ],
         answer: 0,
         reveal: {
@@ -159,24 +141,24 @@
       },
       explore: {
         intro: {
-          vi: 'Kéo thanh trượt nhiệt độ nước từ 0 °C đến 50 °C trên trục chia đều để quan sát phản ứng của cá rô phi ở từng vùng giới hạn sinh thái.',
-          en: 'Slide pond water temperature from 0 °C to 50 °C on the evenly scaled axis to explore tilapia survival across tolerance zones.'
+          vi: 'Con chọn một nhiệt độ nước, đoán xem cá rô phi sống thế nào ở đó, rồi kiểm tra với đường cong theo SGK.',
+          en: 'Choose a water temperature, predict how tilapia live there, then check with the curve from the textbook.'
         },
         widget: 'b8-ecological-factors/tolerance-curve',
         tasks: [
           {
             id: 'optimal',
-            text: { vi: 'Đặt nhiệt độ vào khoảng thuận lợi quanh điểm cực thuận 30 °C.', en: 'Set temperature inside the optimal zone near 30 °C.' },
+            text: { vi: 'Tìm một nhiệt độ mà con cho là **thuận lợi** cho cá, đoán rồi kiểm tra.', en: 'Find a temperature you think is **optimal** for the fish, predict, then check.' },
             auto: true
           },
           {
             id: 'stress',
-            text: { vi: 'Đặt nhiệt độ vào khoảng chống chịu (ví dụ 14 °C hoặc 39 °C).', en: 'Set temperature inside a stress zone (e.g., 14 °C or 39 °C).' },
+            text: { vi: 'Tìm một nhiệt độ mà con cho là khoảng **chống chịu** của cá, đoán rồi kiểm tra.', en: 'Find a temperature you think is in the **stress zone** of the fish, predict, then check.' },
             auto: true
           },
           {
             id: 'lethal',
-            text: { vi: 'Đưa nhiệt độ vượt điểm gây chết (< 5,6 °C hoặc > 42 °C).', en: 'Move temperature past a lethal limit (< 5.6 °C or > 42 °C).' },
+            text: { vi: 'Tìm một nhiệt độ mà con cho là **ngoài giới hạn** của cá, đoán rồi kiểm tra.', en: 'Find a temperature you think is **beyond the limits** of the fish, predict, then check.' },
             auto: true
           }
         ]
@@ -188,27 +170,27 @@
             items: [
               {
                 text: {
-                  vi: 'Có 4 môi trường sống chủ yếu: trên cạn, dưới nước, trong đất và môi trường sinh vật (cơ thể sinh vật khác).',
-                  en: 'There are 4 main habitats: terrestrial, aquatic, soil, and living organisms (bodies of host organisms).'
+                  vi: 'Sinh vật sống ở bốn nơi chính: trên cạn, dưới nước, trong đất và bám hoặc kí sinh trên vật chủ.',
+                  en: 'Organisms live in four main habitats: on land, in water, in soil, and on or inside host organisms.'
                 },
                 svg: picHook,
-                alt: { vi: 'Bốn loại môi trường sống của sinh vật', en: 'Four main habitats of organisms' }
+                alt: { vi: 'Bò và cây trên cạn, cá dưới nước, giun trong đất, tầm gửi trên cành cây.', en: 'A cow and a tree on land, fish in water, a worm in soil, mistletoe on a branch.' }
               },
               {
                 text: {
-                  vi: 'Nhân tố sinh thái gồm vô sinh (ánh sáng, nhiệt độ, nước, độ ẩm, gió) và hữu sinh (sinh vật khác và con người).',
-                  en: 'Ecological factors include abiotic factors (light, temperature, water, humidity, wind) and biotic factors (other organisms and humans).'
+                  vi: 'Nhân tố sinh thái gồm hai nhóm: vô sinh (yếu tố không sống) và hữu sinh (sinh vật khác và con người).',
+                  en: 'Ecological factors split into abiotic (non-living conditions) and biotic (other living organisms and humans).'
                 },
                 svg: picFactors,
-                alt: { vi: 'So sánh nhân tố vô sinh và nhân tố hữu sinh', en: 'Comparison of abiotic and biotic ecological factors' }
+                alt: { vi: 'Bên trái: nắng, nước, nhiệt độ, gió, đá. Bên phải: ốc, lúa, chim, nấm, người.', en: 'Left: sun, water, temperature, wind, stone. Right: snail, rice, bird, mushroom, person.' }
               },
               {
                 text: {
-                  vi: 'Cá rô phi Việt Nam sống từ 5,6 °C đến 42 °C, điểm cực thuận 30 °C.',
-                  en: 'Each species has its own tolerance range: tilapia in Vietnam survive from 5.6 °C to 42 °C, peaking at 30 °C.'
+                  vi: 'Theo SGK, cá rô phi Việt Nam sống được từ 5,6 °C đến 42 °C, khoẻ nhất quanh 30 °C.',
+                  en: 'According to the textbook, Vietnam tilapia can live from 5.6 °C to 42 °C and do best near 30 °C.'
                 },
                 svg: picTolerance,
-                alt: { vi: 'Đồ thị giới hạn sinh thái về nhiệt độ của cá rô phi Việt Nam trên trục chia đều từ 0 đến 50 độ C', en: 'Temperature tolerance curve for Vietnam tilapia on an evenly scaled 0 to 50 °C axis' }
+                alt: { vi: 'Đường cong đi lên từ 5,6 °C, cao nhất ở 30 °C rồi xuống tới 42 °C.', en: 'The curve rises from 5.6 °C, peaks at 30 °C and falls to 42 °C.' }
               }
             ]
           },
@@ -216,8 +198,8 @@
             type: 'callout',
             kind: 'myth',
             text: {
-              vi: 'Ngoài khoảng thuận lợi nhưng vẫn trong 5,6–42 °C là khoảng chống chịu: cá lớn chậm chứ chưa chết ngay; chỉ chết dưới 5,6 °C hoặc trên 42 °C.',
-              en: 'Many assume leaving the optimal zone causes instant death. Between optimal and lethal points lies the stress zone — tilapia grow slower and die only below 5.6 °C or above 42 °C.'
+              vi: 'Lạnh hơn mức cực thuận chưa phải là chết. Càng xa mức đó, sinh vật càng lớn chậm. Ra ngoài giới hạn lâu thì có thể chết.',
+              en: 'Colder than the optimum does not mean death. The further away, the slower the growth. Staying beyond the limits may cause death.'
             }
           },
           {
@@ -227,26 +209,26 @@
               type: 'mcq',
               kind: 'explain',
               prompt: {
-                vi: 'Nhóm nào sau đây chỉ gồm các nhân tố sinh thái vô sinh?',
-                en: 'Which group below contains ONLY abiotic ecological factors?'
+                vi: 'Trong sổ ghi chép khảo sát vườn rau của lớp, dòng nào chỉ liệt kê các nhân tố sinh thái vô sinh?',
+                en: 'In a class garden survey notebook, which line lists ONLY abiotic ecological factors?'
               },
               explain: {
-                vi: 'Ánh sáng, nhiệt độ, độ ẩm và gió đều là các yếu tố không sống của môi trường nên thuộc nhóm nhân tố vô sinh.',
-                en: 'Light, temperature, humidity, and wind are non-living environmental conditions, making them abiotic factors.'
+                vi: 'Độ ẩm đất, nhiệt độ buổi trưa, lượng mưa và hướng gió đều là các điều kiện không sống nên thuộc nhóm nhân tố vô sinh.',
+                en: 'Soil moisture, midday temperature, rainfall, and wind direction are all non-living conditions, making them abiotic factors.'
               },
               options: [
                 {
-                  text: { vi: 'Ánh sáng, vi khuẩn phân giải trong đất và giun đất', en: 'Light, soil decomposing bacteria, and earthworms' },
-                  feedback: { vi: 'Vi khuẩn và giun đất là sinh vật sống nên thuộc nhân tố hữu sinh.', en: 'Bacteria and earthworms are living biotic factors.' }
+                  text: { vi: 'Ánh nắng buổi sáng, giun đất tơi đất và nấm rễ cây', en: 'Morning sunlight, earthworms that loosen soil, and root fungi' },
+                  feedback: { vi: 'Giun đất và nấm rễ là sinh vật sống nên thuộc nhân tố hữu sinh.', en: 'Earthworms and root fungi are living biotic factors.' }
                 },
                 {
-                  text: { vi: 'Ánh sáng, nhiệt độ, độ ẩm và gió', en: 'Light, temperature, humidity, and wind' },
+                  text: { vi: 'Độ ẩm đất, nhiệt độ buổi trưa, lượng mưa và hướng gió', en: 'Soil moisture, midday temperature, rainfall, and wind direction' },
                   correct: true,
-                  feedback: { vi: 'Chính xác! Cả bốn yếu tố đều là nhân tố vô sinh không sống.', en: 'Correct! All four are non-living abiotic factors.' }
+                  feedback: { vi: 'Đúng. Cả bốn yếu tố đều là nhân tố vô sinh không sống.', en: 'Right. All four are non-living abiotic factors.' }
                 },
                 {
-                  text: { vi: 'Nhiệt độ nước, cá ăn thịt và cây rong đuôi chó', en: 'Water temperature, predatory fish, and pondweed' },
-                  feedback: { vi: 'Cá ăn thịt và cây rong là sinh vật sống (hữu sinh).', en: 'Predatory fish and pondweed are living biotic factors.' }
+                  text: { vi: 'Nhiệt độ không khí, sâu ăn lá và cỏ dại quanh vườn rau', en: 'Air temperature, leaf-eating caterpillars, and weeds around the garden' },
+                  feedback: { vi: 'Sâu ăn lá và cỏ dại là sinh vật sống (hữu sinh).', en: 'Caterpillars and weeds are living biotic factors.' }
                 }
               ]
             }
@@ -256,23 +238,23 @@
       summary: {
         figure: {
           svg: picSummary,
-          alt: { vi: 'Tóm tắt 4 môi trường sống, nhân tố vô sinh và hữu sinh, giới hạn sinh thái cá rô phi', en: 'Summary of four habitats, abiotic/biotic factors, and tilapia tolerance limits' }
+          alt: { vi: 'Bên trái: cây, cá, giun và sâu. Bên phải: đường cong có hai vạch giới hạn.', en: 'Left: a tree, a fish, a worm and a caterpillar. Right: a curve with two limit marks.' }
         },
         keyPoints: [
           {
-            text: { vi: 'Bốn môi trường sống: trên cạn, dưới nước, trong đất và sinh vật.', en: 'Four main habitats: terrestrial, aquatic, soil, and living organisms.' },
+            text: { vi: 'Bốn môi trường sống: cạn, nước, đất và trên cơ thể vật chủ.', en: 'Four habitats: terrestrial, aquatic, soil, and host organisms.' },
             svg: picHook,
-            alt: { vi: 'Bốn loại môi trường sống', en: 'Four main habitats' }
+            alt: { vi: 'Bốn nơi sống: trên cạn, dưới nước, trong đất, trên cành cây chủ.', en: 'Four habitats: on land, in water, in soil, on a host branch.' }
           },
           {
-            text: { vi: 'Nhân tố vô sinh và hữu sinh (con người tác động lớn nhất).', en: 'Ecological factors are abiotic or biotic (humans have the largest impact).' },
+            text: { vi: 'Vô sinh là phần không sống; hữu sinh gồm sinh vật và con người.', en: 'Abiotic factors are non-living; biotic factors include organisms and humans.' },
             svg: picFactors,
-            alt: { vi: 'Nhân tố vô sinh và hữu sinh', en: 'Abiotic and biotic factors' }
+            alt: { vi: 'Hai nhóm: nắng, nước, gió, đá và ốc, lúa, chim, nấm, người.', en: 'Two groups: sun, water, wind, stone, and snail, rice, bird, mushroom, person.' }
           },
           {
-            text: { vi: 'Cá rô phi Việt Nam sống 5,6–42 °C, cực thuận 30 °C.', en: 'Vietnam tilapia tolerate 5.6 – 42 °C, with an optimum at 30 °C.' },
+            text: { vi: 'Theo SGK, cá rô phi: giới hạn 5,6–42 °C, cực thuận 30 °C.', en: 'Textbook tilapia limits: 5.6–42 °C, with an optimum at 30 °C.' },
             svg: picTolerance,
-            alt: { vi: 'Đồ thị giới hạn nhiệt độ cá rô phi', en: 'Tilapia temperature tolerance curve' }
+            alt: { vi: 'Đường cong có hai vạch giới hạn và vạch cực thuận.', en: 'A curve with two limit lines and an optimum line.' }
           }
         ],
         links: [
@@ -291,27 +273,21 @@
             id: 'b8ef-p1',
             type: 'mcq',
             kind: 'explain',
-            prompt: {
-              vi: 'Cây tầm gửi bám hút nhựa trên cành bưởi và giun đũa sống trong ruột người thuộc loại môi trường sống nào?',
-              en: 'Mistletoe growing on a pomelo branch and roundworms living inside a human intestine belong to which habitat?'
-            },
-            explain: {
-              vi: 'Cơ thể thực vật, động vật và con người là môi trường sống (môi trường sinh vật) của các loài kí sinh hoặc cộng sinh.',
-              en: 'The bodies of plants, animals, and humans serve as the living-organism habitat for parasitic or symbiotic species.'
-            },
+            prompt: { vi: 'Sán lá gan trưởng thành sống trong ống mật của bò. Trứng sán theo phân ra ngoài và nở trong nước. Lúc trưởng thành, sán sống ở môi trường nào?', en: 'Adult liver flukes live in the bile ducts of cattle. Their eggs leave with the dung and hatch in water. Which habitat do the adults live in?' },
+            explain: { vi: 'Một loài có thể đổi môi trường sống theo từng giai đoạn. Sán trưởng thành sống trong cơ thể vật chủ.', en: 'A species can change habitat from stage to stage. Adult flukes live inside the body of a host.' },
             options: [
               {
-                text: { vi: 'Môi trường trong đất giàu mùn và độ ẩm cao', en: 'Soil habitat rich in humus and moisture' },
-                feedback: { vi: 'Chúng sống bám trên hoặc trong cơ thể sinh vật khác, không sống trong đất.', en: 'They live on or inside host organisms, not in soil.' }
+                text: { vi: 'Môi trường trong đất, vì trứng theo phân rơi xuống đất', en: 'Soil, because the eggs fall to the ground with dung' },
+                feedback: { vi: 'Đề hỏi sán trưởng thành. Trứng rơi xuống đất là một giai đoạn khác.', en: 'The question is about adult flukes. Eggs on the ground are another stage.' }
               },
               {
-                text: { vi: 'Môi trường sinh vật', en: 'Living-organism habitat' },
+                text: { vi: 'Môi trường sinh vật, vì sán ở trong cơ thể con bò', en: 'Living organisms, because the flukes are inside cattle' },
                 correct: true,
-                feedback: { vi: 'Đúng! Cơ thể vật chủ là môi trường sinh vật của tầm gửi và giun đũa.', en: 'Correct! Host bodies form the living-organism habitat.' }
+                feedback: { vi: 'Đúng. Cơ thể bò là nơi sống của sán trưởng thành.', en: 'Right. The body of the cow is where adult flukes live.' }
               },
               {
-                text: { vi: 'Môi trường dưới nước ngọt chảy chậm', en: 'Slow-flowing freshwater aquatic habitat' },
-                feedback: { vi: 'Cây tầm gửi và giun đũa không sống tự do trong sông hồ.', en: 'Mistletoe and roundworms do not live free in rivers or lakes.' }
+                text: { vi: 'Môi trường dưới nước, vì trứng sán nở ở trong nước', en: 'Water, because the eggs of the flukes hatch in water' },
+                feedback: { vi: 'Trứng nở trong nước, còn sán trưởng thành ở trong ống mật của bò.', en: 'The eggs hatch in water, but adult flukes are in the bile ducts of cattle.' }
               }
             ]
           },
@@ -319,27 +295,21 @@
             id: 'b8ef-p2',
             type: 'mcq',
             kind: 'find-error',
-            prompt: {
-              vi: 'Minh nói: “15 °C thấp hơn nhiều so với điểm cực thuận 30 °C, nên nếu nước ao hạ xuống 15 °C thì cá rô phi sẽ chết ngay.” Minh nhầm ở điểm nào?',
-              en: 'Minh says: “15 °C is far below the 30 °C optimum, so tilapia will die immediately at 15 °C.” Where is Minh mistaken?'
-            },
-            explain: {
-              vi: 'Ở 15 °C, nhiệt độ vẫn cao hơn điểm gây chết dưới (5,6 °C). Cá rô phi thuộc khoảng chống chịu: sinh trưởng chậm lại chứ chưa chết ngay.',
-              en: 'At 15 °C, water is still well above the 5.6 °C lower lethal point; tilapia experience stress and slower growth rather than instant death.'
-            },
+            prompt: { vi: 'Giả sử cá A chịu được nhiệt độ 8–38 °C. Nước ao đang 26 °C nhưng rất ít oxygen. Minh nói: "26 °C nằm trong giới hạn nên cá chắc chắn khoẻ." Minh nhầm ở đâu?', en: 'Suppose fish A tolerates 8–38 °C. The pond is at 26 °C but has very little oxygen. Minh says: "26 °C is within the limits, so the fish must be healthy." Where is Minh wrong?' },
+            explain: { vi: 'Giới hạn sinh thái được xét cho từng nhân tố. Nhiệt độ phù hợp chưa đủ, nước còn phải có đủ oxygen.', en: 'Tolerance limits apply to each factor separately. A suitable temperature is not enough; the water also needs enough oxygen.' },
             options: [
               {
-                text: { vi: '15 °C vẫn trên 5,6 °C nên cá sống trong khoảng chống chịu', en: '15 °C is above 5.6 °C, so fish survive in the stress zone' },
+                text: { vi: 'Nhiệt độ chỉ là một nhân tố, thiếu oxygen vẫn hại cá', en: 'Temperature is only one factor; low oxygen still harms fish' },
                 correct: true,
-                feedback: { vi: 'Chuẩn! Cá chỉ chết rét khi nhiệt độ tụt dưới điểm gây chết dưới 5,6 °C.', en: 'Spot on! Tilapia die of cold only below the 5.6 °C lower limit.' }
+                feedback: { vi: 'Đúng. Cá chịu tác động của nhiều nhân tố cùng lúc. Một nhân tố vượt giới hạn là cá đã gặp nguy.', en: 'Right. Many factors act on the fish at once. One factor beyond its limit is enough to put fish in danger.' }
               },
               {
-                text: { vi: '15 °C là điểm cực thuận giúp cá rô phi sinh trưởng nhanh nhất trong năm', en: '15 °C is the optimum point where tilapia grow fastest all year' },
-                feedback: { vi: 'Điểm cực thuận của cá rô phi Việt Nam là 30 °C.', en: 'Vietnam tilapia’s optimum point is 30 °C.' }
+                text: { vi: 'Nhiệt độ 26 °C nằm ngoài giới hạn mà cá A chịu được', en: 'At 26 °C the water is outside the limits of fish A' },
+                feedback: { vi: '26 nằm giữa 8 và 38 nên nhiệt độ này vẫn trong giới hạn.', en: '26 lies between 8 and 38, so this temperature is within the limits.' }
               },
               {
-                text: { vi: 'Cá rô phi là động vật hằng nhiệt nên nhiệt độ nước không hề ảnh hưởng', en: 'Tilapia are warm-blooded so water temperature does not affect them' },
-                feedback: { vi: 'Cá là động vật biến nhiệt, chịu ảnh hưởng rất mạnh bởi nhiệt độ nước.', en: 'Fish are cold-blooded and strongly affected by water temperature.' }
+                text: { vi: 'Cá A chỉ khoẻ khi nước giữ đúng một mức nhiệt độ', en: 'Fish A is healthy only at one exact water temperature' },
+                feedback: { vi: 'Cá sống được trong cả một khoảng nhiệt độ, không chỉ ở một mức.', en: 'The fish can live over a whole range of temperatures, not at just one.' }
               }
             ]
           },
@@ -347,27 +317,21 @@
             id: 'b8ef-p3',
             type: 'mcq',
             kind: 'what-if',
-            prompt: {
-              vi: 'Đợt rét đậm làm nhiệt độ nước ao nuôi cá rô phi hạ xuống 4 °C (giới hạn dưới là 5,6 °C). Điều gì sẽ xảy ra với đàn cá?',
-              en: 'A cold snap drops tilapia pond water to 4 °C (lower limit is 5.6 °C). What happens to the fish?'
-            },
-            explain: {
-              vi: 'Vì 4 °C thấp hơn điểm gây chết dưới (5,6 °C), cá rô phi vượt ngoài giới hạn sinh thái về nhiệt độ và không thể sống sót.',
-              en: 'Because 4 °C falls below the 5.6 °C lower lethal limit, tilapia cannot survive outside their ecological tolerance range.'
-            },
+            prompt: { vi: 'Giả sử tôm M chịu được nhiệt độ 10–36 °C. Nước nuôi hạ còn 7 °C trong nhiều ngày. Điều gì có thể xảy ra?', en: 'Suppose shrimp M tolerates 10–36 °C. The water stays at 7 °C for many days. What may happen?' },
+            explain: { vi: '7 < 10 nên nhiệt độ đã ra ngoài giới hạn sinh thái của tôm M. Lạnh càng lâu thì nguy cơ chết càng cao.', en: '7 < 10, so the temperature is outside the tolerance range of shrimp M. The longer the cold lasts, the higher the risk of death.' },
             options: [
               {
-                text: { vi: 'Đàn cá phát triển mạnh hơn vì nước lạnh hoà tan thêm muối khoáng', en: 'The fish grow faster because cold water dissolves extra minerals' },
-                feedback: { vi: '4 °C quá lạnh đối với cá rô phi, vượt ngoài khả năng chịu đựng.', en: '4 °C is far too cold for tilapia to survive.' }
+                text: { vi: 'Tôm vẫn lớn bình thường, vì 7 °C khá gần với 10 °C', en: 'Shrimp grow normally, because 7 °C is quite close to 10 °C' },
+                feedback: { vi: 'Gần 10 °C nhưng vẫn thấp hơn giới hạn dưới, nên tôm không lớn bình thường được.', en: 'It is close to 10 °C but still below the lower limit, so shrimp cannot grow normally.' }
               },
               {
-                text: { vi: 'Cá bị chết rét vì thấp hơn giới hạn dưới 5,6 °C', en: 'Tilapia die of cold because 4 °C is below 5.6 °C' },
+                text: { vi: 'Nhiều tôm có thể chết, vì 7 °C đã thấp hơn giới hạn dưới', en: 'Many shrimp may die, because 7 °C is below the lower limit' },
                 correct: true,
-                feedback: { vi: 'Đúng! Dưới 5,6 °C là vùng gây chết của cá rô phi Việt Nam.', en: 'Correct! Below 5.6 °C is the lethal zone for Vietnam tilapia.' }
+                feedback: { vi: 'Đúng. Nước lạnh dưới giới hạn và kéo dài nhiều ngày thì tôm có thể chết.', en: 'Right. When water stays below the limit for days, shrimp may die.' }
               },
               {
-                text: { vi: 'Chỉ cá nhỏ bị ảnh hưởng còn cá lớn vẫn sống khoẻ mạnh ở 0 °C', en: 'Only small fish are affected while adults stay healthy at 0 °C' },
-                feedback: { vi: 'Ở 0 °C cả cá nhỏ lẫn cá lớn đều vượt xa giới hạn dưới 5,6 °C.', en: 'At 0 °C all tilapia are far below their 5.6 °C survival limit.' }
+                text: { vi: 'Tôm chỉ lớn chậm lại, vì 7 °C thuộc khoảng chống chịu', en: 'Shrimp only grow slowly, because 7 °C is in the stress zone' },
+                feedback: { vi: 'Khoảng chống chịu vẫn nằm trong giới hạn 10–36 °C. 7 °C đã ở ngoài.', en: 'The stress zone is still inside the 10–36 °C limits. 7 °C is outside.' }
               }
             ]
           },
@@ -375,27 +339,21 @@
             id: 'b8ef-p4',
             type: 'mcq',
             kind: 'real-world',
-            prompt: {
-              vi: 'Người dân thường trồng lá lốt hoặc gừng (cây ưa bóng) dưới tán cây ăn quả cao (cây ưa sáng) để tận dụng nhân tố sinh thái nào?',
-              en: 'Gardeners often plant shade-loving betel leaf or ginger beneath tall sun-loving fruit trees to make the most of which factor?'
-            },
-            explain: {
-              vi: 'Trồng xen cây ưa sáng ở tầng trên và cây ưa bóng ở tầng dưới giúp tận dụng hiệu quả ánh sáng trên cùng một diện tích đất.',
-              en: 'Intercropping sun-loving canopy trees with shade-loving understory crops makes efficient use of available sunlight.'
-            },
+            prompt: { vi: 'Giả sử dưới tán nhãn còn 70% ánh nắng. Ngô cần ít nhất 90%, gừng hợp với 60–80%, lúa cần ít nhất 85%. Nên trồng xen cây nào dưới tán?', en: 'Suppose 70% of the sunlight remains under longan trees. Maize needs at least 90%, ginger suits 60–80%, rice needs at least 85%. Which crop should grow there?' },
+            explain: { vi: 'Mỗi loài cây có giới hạn riêng về ánh sáng. Trồng xen cây chịu bóng dưới cây cao giúp dùng được cả hai lớp ánh sáng.', en: 'Each plant has its own limits for light. Growing shade-tolerant crops under tall trees uses both layers of light.' },
             options: [
               {
-                text: { vi: 'Độ mặn của nước biển và thuỷ triều lên xuống hằng ngày', en: 'Seawater salinity and daily rising and falling tides' },
-                feedback: { vi: 'Vườn cây ăn quả trên cạn không phụ thuộc độ mặn nước biển.', en: 'Orchards on land do not rely on ocean salinity.' }
+                text: { vi: 'Cây ngô', en: 'Maize' },
+                feedback: { vi: '70% ít hơn mức 90% mà ngô cần, nên ngô sẽ mọc yếu.', en: '70% is less than the 90% maize needs, so maize would grow weakly.' }
               },
               {
-                text: { vi: 'Ánh sáng', en: 'Sunlight' },
+                text: { vi: 'Cây gừng', en: 'Ginger' },
                 correct: true,
-                feedback: { vi: 'Đúng! Cây ưa sáng đón nắng tầng trên, cây ưa bóng dùng ánh sáng tán xạ tầng dưới.', en: 'Correct! Canopy trees take direct sun while understory plants thrive in filtered shade.' }
+                feedback: { vi: 'Đúng. 70% nằm trong khoảng 60–80% hợp với gừng.', en: 'Right. 70% lies within the 60–80% that suits ginger.' }
               },
               {
-                text: { vi: 'Tốc độ gió bão ở tầng khí quyển trên cao', en: 'Storm wind speeds in the upper atmosphere' },
-                feedback: { vi: 'Sự phân biệt cây ưa sáng và cây ưa bóng dựa trên nhu cầu ánh sáng.', en: 'Sun vs shade plants are grouped by their light requirements.' }
+                text: { vi: 'Cây lúa', en: 'Rice' },
+                feedback: { vi: '70% ít hơn mức 85% mà lúa cần, nên lúa sẽ mọc yếu.', en: '70% is less than the 85% rice needs, so rice would grow weakly.' }
               }
             ]
           },
@@ -405,32 +363,23 @@
             kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: {
-                vi: 'Sơ đồ tác động của nắng nóng vượt 42 độ C từ nhân tố vô sinh tới quần thể cá và quần xã ao',
-                en: 'Diagram showing how pond water above 42 °C affects fish population and pond community'
-              }
+              alt: { vi: 'Nắng chiếu xuống hồ nước nóng. Mũi tên từ ấu trùng sang cá K, từ cá K sang chim bói cá.', en: 'Sun over a warm lake. Arrows go from larvae to fish K and from fish K to a kingfisher.' }
             },
-            prompt: {
-              vi: 'Quan sát sơ đồ nối nhân tố sinh thái với quần thể và quần xã: khi nắng nóng đẩy nước ao vượt 42 °C, hậu quả lan truyền ra sao?',
-              en: 'Using the diagram linking ecological factors to populations and communities, what cascades if pond water exceeds 42 °C?'
-            },
-            explain: {
-              vi: 'Nhiệt độ vượt giới hạn trên (42 °C) làm giảm số lượng cá thể trong quần thể cá, từ đó ảnh hưởng đến các loài ăn cá và thức ăn của cá trong quần xã.',
-              en: 'Exceeding the 42 °C upper limit shrinks the fish population, rippling through predators and prey across the pond community.'
-            },
+            prompt: { vi: 'Giả sử cá K ăn ấu trùng muỗi và là mồi của chim bói cá. Hồ nóng lâu ngày, vượt giới hạn trên của cá K. Lúc đầu điều gì có thể xảy ra?', en: 'Suppose fish K eats mosquito larvae and is prey for kingfishers. The lake stays hotter than fish K’s upper limit. What may happen at first?' },
+            explain: { vi: 'Nhiệt độ tác động lên quần thể cá K trước. Sau đó con mồi và loài ăn cá K có thể thay đổi, tức là cả quần xã bị ảnh hưởng.', en: 'Temperature acts on the fish K population first. Then its prey and its predator may change, so the whole community is affected.' },
             options: [
               {
-                text: { vi: 'Quần thể cá giảm mạnh, làm thay đổi lưới thức ăn của quần xã', en: 'Fish population drops sharply, shifting the community food web' },
+                text: { vi: 'Cá K giảm; ấu trùng muỗi có thể tăng, bói cá có thể thiếu mồi', en: 'Fish K falls; larvae may rise and kingfishers may lack food' },
                 correct: true,
-                feedback: { vi: 'Đúng! Biến đổi nhân tố vô sinh tác động trực tiếp đến quần thể rồi lan sang quần xã.', en: 'Correct! Abiotic stress hits the population and ripples through the community.' }
+                feedback: { vi: 'Đúng. Nhân tố vô sinh làm quần thể cá K giảm, rồi các loài nối với cá K trong quần xã cũng đổi theo.', en: 'Right. An abiotic factor shrinks the fish K population, and species linked to fish K in the community change too.' }
               },
               {
-                text: { vi: 'Số lượng cá rô phi tăng gấp đôi và quần xã ao hoàn toàn không đổi', en: 'Tilapia numbers double while the pond community stays unchanged' },
-                feedback: { vi: 'Trên 42 °C là điểm gây chết trên của cá rô phi, không thể làm cá tăng gấp đôi.', en: 'Above 42 °C is lethal to tilapia, so numbers fall rather than double.' }
+                text: { vi: 'Cá K giảm; ấu trùng muỗi cũng giảm theo vì chúng là mồi của cá', en: 'Fish K falls; larvae fall as well because they are its prey' },
+                feedback: { vi: 'Ít cá K thì ít con ăn ấu trùng hơn, nên lúc đầu ấu trùng khó giảm vì lí do này.', en: 'Fewer fish K means fewer larvae get eaten, so this is no reason for larvae to fall.' }
               },
               {
-                text: { vi: 'Chỉ ảnh hưởng từng cá thể riêng lẻ, không liên quan đến quần thể hay quần xã', en: 'Only affects isolated individuals with no effect on populations or communities' },
-                feedback: { vi: 'Quần thể gồm nhiều cá thể và gắn kết trong lưới thức ăn của quần xã.', en: 'Populations and communities are tightly linked through food webs.' }
+                text: { vi: 'Chỉ cá K giảm; ấu trùng muỗi và bói cá không bị ảnh hưởng gì', en: 'Only fish K falls; larvae and kingfishers are not affected' },
+                feedback: { vi: 'Hai loài này nối với cá K qua thức ăn nên có thể bị ảnh hưởng.', en: 'Both species are linked to fish K through food, so they may be affected.' }
               }
             ]
           },
@@ -438,27 +387,21 @@
             id: 'b8ef-p6',
             type: 'mcq',
             kind: 'predict',
-            prompt: {
-              vi: 'Loài cá A có giới hạn nhiệt độ 18–28 °C, còn loài cá B có giới hạn 5,6–42 °C. Loài nào thường phân bố tự nhiên rộng hơn?',
-              en: 'Fish species A tolerates 18–28 °C, while species B tolerates 5.6–42 °C. Which species naturally spreads wider?'
-            },
-            explain: {
-              vi: 'Loài có giới hạn sinh thái rộng (như loài B: 5,6–42 °C) chịu được nhiều điều kiện khí hậu hơn nên thường phân bố rộng hơn loài giới hạn hẹp.',
-              en: 'Species with a wider tolerance range (like B: 5.6–42 °C) cope with more climates and generally have broader geographic ranges.'
-            },
+            prompt: { vi: 'Giả sử cá C chịu được 18–28 °C, cá D chịu được 9–39 °C. Nếu chỉ xét nhiệt độ, loài nào có thể sống ở nhiều vùng hơn?', en: 'Suppose fish C tolerates 18–28 °C and fish D tolerates 9–39 °C. Looking at temperature alone, which could live in more regions?' },
+            explain: { vi: 'Khoảng của cá D rộng 39 − 9 = 30 °C, của cá C rộng 28 − 18 = 10 °C. Ngoài thực tế, nơi sống còn phụ thuộc thức ăn, độ mặn và kẻ thù.', en: 'The range of fish D is 39 − 9 = 30 °C, that of fish C is 28 − 18 = 10 °C. In nature, food, salinity and enemies matter too.' },
             options: [
               {
-                text: { vi: 'Loài A vì khoảng nhiệt độ hẹp giúp cá ít phải thích nghi hơn', en: 'Species A because a narrower range requires less adaptation' },
-                feedback: { vi: 'Giới hạn hẹp khiến loài dễ bị loại khỏi các vùng quá nóng hoặc quá lạnh.', en: 'A narrow tolerance restricts where a species can survive.' }
+                text: { vi: 'Cá C, vì giới hạn hẹp nghĩa là cá thích nghi tốt hơn', en: 'Fish C, because a narrow range means it is better adapted' },
+                feedback: { vi: 'Giới hạn hẹp nghĩa là ít vùng có nhiệt độ hợp với cá C hơn.', en: 'A narrow range means fewer regions have a temperature that suits fish C.' }
               },
               {
-                text: { vi: 'Loài B vì giới hạn sinh thái rộng hơn nhiều', en: 'Species B because its tolerance range is much wider' },
+                text: { vi: 'Cá D, vì cá chịu được nhiều mức nhiệt độ hơn cá C', en: 'Fish D, because it can stand more temperatures than fish C' },
                 correct: true,
-                feedback: { vi: 'Đúng! Biên độ 36,4 °C của loài B rộng hơn hẳn biên độ 10 °C của loài A.', en: 'Correct! B’s 36.4 °C range spans far more climates than A’s 10 °C range.' }
+                feedback: { vi: 'Đúng. Khoảng của cá D rộng 30 °C, của cá C chỉ rộng 10 °C.', en: 'Right. The range of fish D spans 30 °C, that of fish C only 10 °C.' }
               },
               {
-                text: { vi: 'Hai loài phân bố hệt nhau vì nhiệt độ không quyết định vùng sống', en: 'Both spread identically because temperature does not shape habitat range' },
-                feedback: { vi: 'Nhiệt độ là nhân tố vô sinh chủ chốt quyết định vùng phân bố loài.', en: 'Temperature is a key abiotic factor controlling species distribution.' }
+                text: { vi: 'Bằng nhau, vì cả hai loài đều sống được ở 18–28 °C', en: 'The same regions, as both species can live at 18–28 °C' },
+                feedback: { vi: 'Cá D còn sống được ở 9–18 °C và 28–39 °C, cá C thì không.', en: 'Fish D can also live at 9–18 °C and 28–39 °C, but fish C cannot.' }
               }
             ]
           }
@@ -466,7 +409,7 @@
       },
       apply: {
         intro: {
-          vi: 'Vận dụng giới hạn sinh thái vào sản xuất nông nghiệp và bảo vệ môi trường.',
+          vi: 'Vận dụng giới hạn sinh thái vào thực tế nuôi trồng và bảo vệ môi trường.',
           en: 'Apply ecological tolerance limits to aquaculture and environmental stewardship.'
         },
         questions: [
@@ -474,49 +417,34 @@
             id: 'b8ef-a1',
             type: 'open',
             kind: 'real-world',
-            prompt: {
-              vi: 'Ở miền Bắc nước ta, mùa đông nước ao dễ hạ dưới 10 °C. Dựa vào giới hạn sinh thái của cá rô phi (5,6 – 42 °C, cực thuận 30 °C), em hãy đề xuất 2 biện pháp thực tế giúp bảo vệ đàn cá.',
-              en: 'Winter cold spells in northern Vietnam can chill ponds below 10 °C. Using tilapia limits (5.6–42 °C, optimum 30 °C), suggest 2 practical ways to protect pond fish.'
-            },
-            explain: {
-              vi: 'Cần giữ nước đáy ao ấm trên 5,6 °C bằng cách nâng mực nước, che chắn gió bắc và tăng cường dinh dưỡng giúp cá chống chịu rét.',
-              en: 'Keep bottom water safely above 5.6 °C by deepening the pond, blocking cold north winds, and strengthening fish nutrition.'
-            },
-            model: {
-              vi: 'Người nuôi có thể giữ mực nước ao sâu hơn (hoặc đào hố sâu tránh rét) để lớp nước đáy ổn định nhiệt, đồng thời che chắn hướng gió bắc bằng bạt hoặc thả bèo tây trên một phần mặt ao giúp giữ ấm và tăng sức chống chịu cho cá.',
-              en: 'Farmers can maintain deeper pond water (or deep winter refuges) where bottom temperatures stay warmer, and shield the pond from cold north winds with tarps or partial floating plants.'
-            },
+            prompt: { vi: 'Mùa đông, nước ao miền Bắc có thể xuống dưới 10 °C, trong khi cá rô phi khoẻ nhất quanh 30 °C. Người lớn có thể làm 2 việc gì để cá đỡ lạnh? Vì sao?', en: 'In winter, ponds in northern Vietnam can fall below 10 °C, while tilapia do best near 30 °C. Which 2 things can adults do to keep the fish less cold? Why?' },
+            explain: { vi: 'Nước càng lạnh, cá càng ăn ít và yếu đi. Theo FAO, cá rô phi vằn có thể chết khi nước lạnh tới 11–12 °C, nên đừng coi 5,6 °C trong sách là mức an toàn. Trẻ em không ra bờ ao một mình.', en: 'The colder the water, the less fish eat and the weaker they get. FAO reports that Nile tilapia can die when water cools to 11–12 °C, so never treat the textbook’s 5.6 °C as a safe level. Children never go to a pond alone.' },
+            model: { vi: 'Người lớn giữ ao đủ sâu vì lớp nước sâu nguội chậm hơn lớp mặt. Họ che gió lạnh cho ao để nước mất nhiệt chậm hơn. Họ làm việc này trước khi rét, vì nước quá lạnh làm cá yếu và có thể chết.', en: 'Adults keep the pond deep enough because deep water cools more slowly than the surface. They shelter it from cold wind so the water loses heat more slowly. They do this before the cold comes, because very cold water weakens fish and may kill them.' },
             points: [
-              { vi: 'Giữ mực nước ao sâu hơn (hoặc làm hố sâu) để lớp nước đáy ấm hơn.', en: 'Keep pond water deeper (or dig deep refuges) so bottom water stays warmer.' },
-              { vi: 'Che chắn hướng gió bắc bằng bạt/bèo tây trên một phần mặt ao.', en: 'Block cold north winds with tarps or partial floating water hyacinth.' },
-              { vi: 'Giảm đánh bắt gây sốc và bổ sung dinh dưỡng tăng sức chống chịu.', en: 'Avoid stressful netting and give nutritious feed to boost cold tolerance.' }
+              { vi: 'Giữ ao đủ sâu, vì lớp nước sâu nguội chậm hơn lớp mặt.', en: 'Keep the pond deep enough, because deep water cools more slowly than the surface.' },
+              { vi: 'Che chắn gió lạnh cho ao, để nước mất nhiệt chậm hơn.', en: 'Shelter the pond from cold wind so that the water loses heat more slowly.' },
+              { vi: 'Làm trước khi rét, vì càng gần giới hạn dưới thì cá càng yếu và có thể chết.', en: 'Do this before the cold comes, because near the lower limit fish weaken and may die.' }
             ]
           },
           {
             id: 'b8ef-a2',
             type: 'mcq',
             kind: 'explain',
-            prompt: {
-              vi: 'Vì sao con người được xem là một nhân tố hữu sinh đặc biệt trong tự nhiên?',
-              en: 'Why are humans considered a special biotic factor in nature?'
-            },
-            explain: {
-              vi: 'Con người có trí tuệ và công cụ nên tác động mạnh mẽ nhất đến môi trường (cả tích cực như trồng rừng, bảo tồn lẫn tiêu cực như phá rừng, gây ô nhiễm).',
-              en: 'With intelligence and technology, humans exert the strongest impact on nature—both positive (reforestation, conservation) and negative (pollution, deforestation).'
-            },
+            prompt: { vi: 'Người ta đắp đập làm khúc sông chảy chậm lại. Nhiều năm sau, họ làm lối đi cho cá di cư. Việc này cho thấy điều gì về con người?', en: 'People build a dam that slows a stretch of river. Years later they add a passage for migrating fish. What does this show about humans?' },
+            explain: { vi: 'Con người thuộc nhóm nhân tố hữu sinh nhưng được xét riêng, vì có thể thay đổi môi trường rất nhiều, theo cả hướng có hại và có lợi.', en: 'Humans belong to the biotic factors but are treated as a separate group, because they can change the environment greatly, for harm or for good.' },
             options: [
               {
-                text: { vi: 'Vì con người là nhân tố vô sinh không cần thức ăn hay không khí', en: 'Because humans are an abiotic factor needing no food or air' },
-                feedback: { vi: 'Con người là sinh vật sống nên thuộc nhóm nhân tố hữu sinh.', en: 'Humans are living organisms, so we are a biotic factor.' }
+                text: { vi: 'Con người là nhân tố vô sinh, vì cái đập không phải vật sống', en: 'Humans are an abiotic factor, because a dam is not alive' },
+                feedback: { vi: 'Cái đập không sống, nhưng người xây đập là sinh vật.', en: 'The dam is not alive, but the people who build it are living things.' }
               },
               {
-                text: { vi: 'Vì có trí tuệ, tác động mạnh và sâu rộng tới môi trường', en: 'Because human intellect creates powerful, wide-ranging impacts' },
+                text: { vi: 'Con người là nhân tố hữu sinh, có thể làm đổi cả nhân tố vô sinh', en: 'Humans are a biotic factor that can also change abiotic factors' },
                 correct: true,
-                feedback: { vi: 'Chính xác! Con người có thể cải tạo, bảo tồn hoặc làm suy thoái môi trường ở quy mô lớn.', en: 'Correct! Humans can restore or degrade ecosystems on a massive scale.' }
+                feedback: { vi: 'Đúng. Người là sinh vật, và việc đắp đập làm đổi dòng chảy, một nhân tố vô sinh.', en: 'Right. Humans are living things, and a dam changes the water flow, an abiotic factor.' }
               },
               {
-                text: { vi: 'Vì con người chỉ gây tác động tiêu cực mà không thể bảo vệ rừng', en: 'Because humans only cause harm and can never restore or protect forests' },
-                feedback: { vi: 'Con người cũng có nhiều tác động tích cực như trồng rừng, bảo tồn loài quý hiếm.', en: 'Humans also make positive impacts through reforestation and conservation.' }
+                text: { vi: 'Con người đứng ngoài, vì chỉ sinh vật hoang dã mới là nhân tố sinh thái', en: 'Humans stand outside, because only wild organisms count as factors' },
+                feedback: { vi: 'Việc làm của người có ảnh hưởng tới cá và sông, nên người cũng là nhân tố sinh thái.', en: 'Human actions affect the fish and the river, so humans are an ecological factor too.' }
               }
             ]
           },
@@ -524,27 +452,21 @@
             id: 'b8ef-a3',
             type: 'mcq',
             kind: 'explain',
-            prompt: {
-              vi: 'Nhóm nào sau đây chỉ gồm các nhân tố sinh thái hữu sinh?',
-              en: 'Which group contains only biotic ecological factors?'
-            },
-            explain: {
-              vi: 'Nhân tố hữu sinh là các sinh vật và quan hệ giữa chúng, kể cả con người; ánh sáng, đất, nước, gió là nhân tố vô sinh.',
-              en: 'Biotic factors are living things and their interactions, including humans; light, soil, water and wind are abiotic.'
-            },
+            prompt: { vi: 'Bộ ba nhân tố nào tác động lên cây sen trong đầm đều là nhân tố hữu sinh?', en: 'Which set of three factors acting on lotus plants in a pond is all biotic?' },
+            explain: { vi: 'Nhân tố hữu sinh là các sinh vật khác và con người. Mực nước, bùn và mưa thuộc nhóm vô sinh.', en: 'Biotic factors are other organisms and humans. Water level, mud and rain are abiotic.' },
             options: [
               {
-                text: { vi: 'Vi khuẩn, nấm, động vật ăn cỏ và con người', en: 'Bacteria, fungi, herbivores and humans' },
+                text: { vi: 'Ốc ăn lá, nấm gây bệnh và người chăm sóc sen', en: 'Leaf-eating snails, disease fungi and the lotus grower' },
                 correct: true,
-                feedback: { vi: 'Đúng! Tất cả đều là sinh vật.', en: 'Right! All of them are living things.' }
+                feedback: { vi: 'Đúng. Ốc, nấm và người đều là sinh vật.', en: 'Right. Snails, fungi and people are all living things.' }
               },
               {
-                text: { vi: 'Đất, đá, nước và độ ẩm', en: 'Soil, rock, water and humidity' },
-                feedback: { vi: 'Đây là nhân tố vô sinh.', en: 'These are abiotic factors.' }
+                text: { vi: 'Ốc ăn lá, mực nước đầm và lớp bùn dưới đáy', en: 'Leaf-eating snails, the water level and the bottom mud' },
+                feedback: { vi: 'Ốc là hữu sinh, còn mực nước và lớp bùn là vô sinh.', en: 'Snails are biotic, but the water level and the mud are abiotic.' }
               },
               {
-                text: { vi: 'Gió, mưa, ánh sáng và sâu ăn lá', en: 'Wind, rain, light and leaf-eating caterpillars' },
-                feedback: { vi: 'Gió, mưa, ánh sáng là vô sinh; chỉ sâu là hữu sinh.', en: 'Wind, rain and light are abiotic; only the caterpillars are biotic.' }
+                text: { vi: 'Nấm gây bệnh, cỏ mọc chen và lượng mưa trong tháng', en: 'Disease fungi, competing weeds and the monthly rainfall' },
+                feedback: { vi: 'Nấm và cỏ là hữu sinh, còn lượng mưa là vô sinh.', en: 'Fungi and weeds are biotic, but rainfall is abiotic.' }
               }
             ]
           }
@@ -555,7 +477,7 @@
           {
             id: 'b8ef-r1',
             front: { vi: 'Kể tên 4 loại môi trường sống chủ yếu của sinh vật?', en: 'Name the 4 main habitats of living organisms.' },
-            back: { vi: 'Trên cạn, dưới nước, trong đất và môi trường sinh vật.', en: 'Terrestrial, aquatic, soil, and living-organism habitats.' }
+            back: { vi: 'Trên cạn, dưới nước, trong đất và cơ thể vật chủ (kí sinh, cộng sinh).', en: 'Terrestrial, aquatic, soil, and host bodies (parasitic or symbiotic).' }
           },
           {
             id: 'b8ef-r2',
@@ -565,22 +487,22 @@
           {
             id: 'b8ef-r3',
             front: { vi: 'Giới hạn sinh thái là gì?', en: 'What is an ecological tolerance range?' },
-            back: { vi: 'Khoảng giá trị của một nhân tố sinh thái mà sinh vật có thể tồn tại và phát triển ổn định.', en: 'The range of an environmental factor within which a species can survive.' }
+            back: { vi: 'Khoảng giá trị của một nhân tố sinh thái mà sinh vật có thể tồn tại và phát triển ổn định.', en: 'The range of a factor within which a species can survive and develop steadily.' }
           },
           {
             id: 'b8ef-r4',
-            front: { vi: 'Ba mốc nhiệt độ quan trọng của cá rô phi Việt Nam?', en: 'Three key temperature points for Vietnam tilapia?' },
+            front: { vi: 'Theo SGK, ba mốc nhiệt độ của cá rô phi Việt Nam là gì?', en: 'What are the three temperature points for Vietnam tilapia in the textbook?' },
             back: { vi: 'Giới hạn dưới: 5,6 °C; điểm cực thuận: 30 °C; giới hạn trên: 42 °C.', en: 'Lower limit: 5.6 °C; optimum: 30 °C; upper limit: 42 °C.' }
           },
           {
             id: 'b8ef-r5',
-            front: { vi: 'Ngoài khoảng thuận lợi nhưng vẫn trong 5,6–42 °C là vùng nào?', en: 'What zone lies outside optimal yet inside 5.6–42 °C?' },
-            back: { vi: 'Khoảng chống chịu: sinh vật vẫn sống nhưng sinh trưởng giảm, chưa chết ngay.', en: 'The stress zone: organisms still survive with slower growth rather than instant death.' }
+            front: { vi: 'Ngoài khoảng thuận lợi nhưng vẫn trong giới hạn sinh thái là khoảng nào?', en: 'What zone lies outside the optimal range but still inside the limits?' },
+            back: { vi: 'Khoảng chống chịu: sinh vật còn sống nhưng yếu đi và lớn chậm hơn.', en: 'The stress zone: organisms still survive but are weaker and grow more slowly.' }
           },
           {
             id: 'b8ef-r6',
             front: { vi: 'Vì sao con người là nhân tố hữu sinh đặc biệt?', en: 'Why are humans a special biotic factor?' },
-            back: { vi: 'Nhờ trí tuệ và công cụ, con người tác động mạnh mẽ nhất (cả tích cực lẫn tiêu cực) tới thiên nhiên.', en: 'Through intellect and technology, humans have the greatest positive and negative impact on nature.' }
+            back: { vi: 'Con người là sinh vật nhưng có thể làm đổi môi trường rất nhiều, theo hướng có hại hoặc có lợi.', en: 'Humans are organisms but can change the environment greatly, for harm or for good.' }
           }
         ]
       }
