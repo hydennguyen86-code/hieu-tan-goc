@@ -4,71 +4,77 @@
   var T = root.KL.svg.t;
   var card = root.KL.svg.card;
 
+  /** GHS corrosion symbol, black: two tilted tubes, drops eating a metal bar (left) and a hand (right). Drawn around (0,0), about 60 wide. */
+  function corrosive(cx, cy, k) {
+    return '<g data-sign="corrosive" transform="translate(' + cx + ' ' + cy + ') scale(' + k + ')" fill="#0f172a">' +
+      '<polygon points="-4,-31 -1,-24 -18,-15 -21,-22"/><polygon points="4,-31 1,-24 18,-15 21,-22"/>' +
+      '<circle cx="-21" cy="-9" r="2.4"/><circle cx="-21" cy="-1" r="2.4"/><circle cx="21" cy="-9" r="2.4"/><circle cx="21" cy="-1" r="2.4"/>' +
+      '<polygon data-part="bar" points="-35,6 -26,6 -23,11 -20,8 -17,11 -15,6 -6,6 -6,14 -35,14"/>' +
+      '<path data-part="hand" d="M36 4 H26 L22 9 L18 5 L14 7 L3 7 V10 H13 L1 12 V15 H13 L3 18 V21 H14 L7 24 V27 H18 Q26 25 28 14 H36 Z"/></g>';
+  }
   var picLabel = card([
     /* Bottle silhouette on the left */
-    '<rect x="39" y="24" width="40" height="16" rx="4" fill="#475569"/>',
-    '<rect x="45" y="40" width="28" height="16" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>',
-    '<rect x="16" y="56" width="86" height="172" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>',
+    '<rect x="37" y="24" width="40" height="16" rx="4" fill="#475569"/>',
+    '<rect x="43" y="40" width="28" height="16" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>',
+    '<rect x="14" y="56" width="86" height="184" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>',
 
     /* Self-drawn label on bottle */
-    '<rect x="22" y="72" width="74" height="140" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>',
-    '<rect x="22" y="72" width="74" height="30" rx="6" fill="#dbeafe"/>',
-    '<text x="59" y="93" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">HCl</text>',
-    '<text x="59" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">37%</text>',
+    '<rect x="20" y="72" width="74" height="152" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>',
+    '<rect x="20" y="72" width="74" height="34" rx="6" fill="#dbeafe"/>',
+    '<text x="57" y="96" text-anchor="middle" font-size="23" font-weight="700" fill="#1e3a8a">HCl</text>',
+    '<text x="57" y="132" text-anchor="middle" font-size="23" font-weight="700" fill="#0f172a">37%</text>',
 
-    /* Simple red diamond warning icon on label */
-    '<polygon points="59,140 76,157 59,174 42,157" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>',
-    '<text x="59" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">!</text>',
+    /* Red diamond with the corrosion symbol: concentrated HCl is corrosive */
+    '<polygon data-hazard="corrosive" points="57,143 93,179 57,215 21,179" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>',
+    corrosive(57, 181, 0.64),
 
     /* 4 callouts on the right */
-    '<line x1="102" y1="86" x2="124" y2="44" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>',
-    '<rect x="124" y="14" width="264" height="58" rx="7" fill="#eff6ff" stroke="#2563eb"/>',
-    T(256, 38, '1. Tên, công thức, nồng độ', '1. Name, formula, conc.', { size: 18, weight: 700, fill: '#1d4ed8' }),
+    '<line x1="100" y1="88" x2="122" y2="46" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3 2"/>',
+    '<rect x="122" y="12" width="266" height="64" rx="7" fill="#eff6ff" stroke="#2563eb"/>',
+    T(255, 38, '1. Tên, công thức, %', '1. Name, formula, %', { size: 23, weight: 700, fill: '#1d4ed8' }),
 
-    '<line x1="102" y1="120" x2="124" y2="112" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="3 2"/>',
-    '<rect x="124" y="82" width="264" height="58" rx="7" fill="#f0fdfa" stroke="#0f766e"/>',
-    T(256, 106, '2. Lượng & độ tinh khiết', '2. Amount & purity', { size: 18, weight: 700, fill: '#115e59' }),
+    '<line x1="100" y1="124" x2="122" y2="118" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="3 2"/>',
+    '<rect x="122" y="84" width="266" height="64" rx="7" fill="#f0fdfa" stroke="#0f766e"/>',
+    T(255, 110, '2. Lượng, tinh khiết', '2. Amount & purity', { size: 23, weight: 700, fill: '#115e59' }),
 
-    '<line x1="102" y1="158" x2="124" y2="180" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>',
-    '<rect x="124" y="150" width="264" height="58" rx="7" fill="#fef2f2" stroke="#dc2626"/>',
-    T(256, 174, '3. Kí hiệu cảnh báo', '3. Hazard symbols', { size: 18, weight: 700, fill: '#b91c1c' }),
+    '<line x1="100" y1="168" x2="122" y2="190" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/>',
+    '<rect x="122" y="156" width="266" height="64" rx="7" fill="#fef2f2" stroke="#dc2626"/>',
+    T(255, 182, '3. Kí hiệu cảnh báo', '3. Hazard symbols', { size: 23, weight: 700, fill: '#b91c1c' }),
 
-    '<line x1="102" y1="196" x2="124" y2="248" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 2"/>',
-    '<rect x="124" y="218" width="264" height="58" rx="7" fill="#f8fafc" stroke="#64748b"/>',
-    T(256, 242, '4. Bảo quản & hạn dùng', '4. Storage & expiry', { size: 18, weight: 700, fill: '#334155' })
-  ].join(''), 290);
+    '<line x1="100" y1="208" x2="122" y2="262" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 2"/>',
+    '<rect x="122" y="228" width="266" height="64" rx="7" fill="#f8fafc" stroke="#64748b"/>',
+    T(255, 254, '4. Bảo quản & hạn', '4. Storage & expiry', { size: 23, weight: 700, fill: '#334155' })
+  ].join(''), 306);
 
   var picHazards = card([
-    /* 3 countable red-bordered hazard diamonds */
-    '<rect x="14" y="12" width="372" height="76" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>',
-    '<polygon data-hazard="flammable" points="54,22 82,50 54,78 26,50" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>',
-    '<path d="M54 36 C59 44 63 50 59 59 C57 63 51 63 49 59 C45 50 49 44 54 36 Z" fill="#ea580c"/>',
-    T(100, 44, 'Dễ cháy — Tránh xa lửa', 'Flammable — Keep from flame', { size: 18, weight: 700, fill: '#9a3412', anchor: 'start' }),
+    /* 3 countable GHS pictograms: red diamond frame, white field, black symbol */
+    '<rect x="8" y="8" width="384" height="108" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>',
+    '<polygon data-hazard="flammable" points="60,14 108,62 60,110 12,62" fill="#ffffff" stroke="#dc2626" stroke-width="4"/>',
+    '<path data-sign="flame" d="M61 30 Q66 42 73 48 Q82 58 76 70 Q70 78 60 78 Q48 78 44 69 Q40 58 50 48 Q52 54 55 54 Q58 42 61 30 Z" fill="#0f172a"/><rect x="42" y="82" width="36" height="5" fill="#0f172a"/>',
+    T(118, 56, 'Dễ cháy: để xa lửa', 'Flammable: no flames', { size: 23, weight: 700, fill: '#9a3412', anchor: 'start' }),
 
-    '<rect x="14" y="96" width="372" height="76" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>',
-    '<polygon data-hazard="corrosive" points="54,106 82,134 54,162 26,134" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>',
-    '<rect x="38" y="140" width="32" height="6" rx="2" fill="#475569"/>',
-    '<path d="M54 118 C58 125 59 130 54 134 C49 130 50 125 54 118 Z" fill="#dc2626"/>',
-    T(100, 128, 'Ăn mòn — Hỏng da, kim loại', 'Corrosive — Burns skin/metal', { size: 18, weight: 700, fill: '#991b1b', anchor: 'start' }),
+    '<rect x="8" y="124" width="384" height="108" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>',
+    '<polygon data-hazard="corrosive" points="60,130 108,178 60,226 12,178" fill="#ffffff" stroke="#dc2626" stroke-width="4"/>',
+    corrosive(60, 181, 0.88),
+    T(118, 172, 'Ăn mòn: hỏng da', 'Corrosive: burns skin', { size: 23, weight: 700, fill: '#991b1b', anchor: 'start' }),
 
-    '<rect x="14" y="180" width="372" height="76" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.4"/>',
-    '<polygon data-hazard="toxic" points="54,190 82,218 54,246 26,218" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>',
-    '<line x1="44" y1="208" x2="64" y2="228" stroke="#1e293b" stroke-width="3"/>',
-    '<line x1="64" y1="208" x2="44" y2="228" stroke="#1e293b" stroke-width="3"/>',
-    T(100, 212, 'Chất độc — Không ngửi, nếm', 'Toxic — Never sniff or taste', { size: 18, weight: 700, fill: '#854d0e', anchor: 'start' })
-  ].join(''), 268);
+    '<rect x="8" y="240" width="384" height="108" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.4"/>',
+    '<polygon data-hazard="toxic" points="60,246 108,294 60,342 12,294" fill="#ffffff" stroke="#dc2626" stroke-width="4"/>',
+    '<g data-sign="skull" transform="translate(60 294)"><path d="M-22 6 L22 24 M22 6 L-22 24" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><path d="M0 -32 Q-16 -32 -17 -17 Q-17 -9 -10 -5 V5 H10 V-5 Q17 -9 17 -17 Q16 -32 0 -32 Z" fill="#0f172a"/><circle cx="-7" cy="-15" r="4.5" fill="#ffffff"/><circle cx="7" cy="-15" r="4.5" fill="#ffffff"/><path d="M0 -10 L-3 -5 H3 Z" fill="#ffffff"/></g>',
+    T(118, 288, 'Độc: không nếm, ngửi', 'Toxic: never taste or sniff', { size: 23, weight: 700, fill: '#854d0e', anchor: 'start' })
+  ].join(''), 356);
 
   var picBench = card([
     /* 2x2 grid of 4 core lab tools */
-    '<rect x="12" y="12" width="182" height="122" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>',
+    '<rect x="8" y="12" width="182" height="132" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>',
     '<g data-tool="test-tube">',
     '<rect x="93" y="20" width="20" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>',
     '<line x1="89" y1="20" x2="117" y2="20" stroke="#0284c7" stroke-width="2.2"/>',
     '<rect x="95" y="50" width="16" height="26" rx="8" fill="#7dd3fc"/>',
     '</g>',
-    T(103, 100, '1. Ống nghiệm', '1. Test tube', { size: 18, weight: 700, fill: '#0369a1' }),
+    T(103, 104, '1. Ống nghiệm', '1. Test tube', { size: 22, weight: 700, fill: '#0369a1' }),
 
-    '<rect x="206" y="12" width="182" height="122" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>',
+    '<rect x="195" y="12" width="201" height="132" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>',
     '<g data-tool="beaker">',
     '<rect x="273" y="24" width="48" height="54" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>',
     '<line x1="269" y1="24" x2="325" y2="24" stroke="#d97706" stroke-width="2.2"/>',
@@ -76,88 +82,88 @@
     '<line x1="281" y1="54" x2="293" y2="54" stroke="#b45309" stroke-width="1.2"/>',
     '<line x1="281" y1="68" x2="293" y2="68" stroke="#b45309" stroke-width="1.2"/>',
     '</g>',
-    T(297, 100, '2. Cốc thuỷ tinh', '2. Beaker', { size: 18, weight: 700, fill: '#b45309' }),
+    T(295.5, 104, '2. Cốc thuỷ tinh', '2. Beaker', { size: 22, weight: 700, fill: '#b45309' }),
 
-    '<rect x="12" y="142" width="182" height="122" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>',
+    '<rect x="8" y="154" width="182" height="132" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>',
     '<g data-tool="cylinder">',
-    '<rect x="93" y="150" width="20" height="56" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>',
-    '<rect x="83" y="204" width="40" height="6" rx="2" fill="#15803d"/>',
-    '<line x1="97" y1="164" x2="109" y2="164" stroke="#166534" stroke-width="1.2"/>',
-    '<line x1="97" y1="178" x2="109" y2="178" stroke="#166534" stroke-width="1.2"/>',
-    '<line x1="97" y1="192" x2="109" y2="192" stroke="#166534" stroke-width="1.2"/>',
+    '<rect x="93" y="162" width="20" height="56" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>',
+    '<rect x="83" y="216" width="40" height="6" rx="2" fill="#15803d"/>',
+    '<line x1="97" y1="176" x2="109" y2="176" stroke="#166534" stroke-width="1.2"/>',
+    '<line x1="97" y1="190" x2="109" y2="190" stroke="#166534" stroke-width="1.2"/>',
+    '<line x1="97" y1="204" x2="109" y2="204" stroke="#166534" stroke-width="1.2"/>',
     '</g>',
-    T(103, 230, '3. Ống đong', '3. Cylinder', { size: 18, weight: 700, fill: '#166534' }),
+    T(103, 246, '3. Ống đong', '3. Cylinder', { size: 22, weight: 700, fill: '#166534' }),
 
-    '<rect x="206" y="142" width="182" height="122" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>',
+    '<rect x="195" y="154" width="201" height="132" rx="9" fill="#f8fafc" stroke="#cbd5e1"/>',
     '<g data-tool="dropper">',
-    '<ellipse cx="297" cy="160" rx="10" ry="12" fill="#dc2626"/>',
-    '<polygon points="292,171 302,171 299,202 295,202" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>',
-    '<circle cx="297" cy="207" r="2.5" fill="#2563eb"/>',
+    '<ellipse cx="297" cy="172" rx="10" ry="12" fill="#dc2626"/>',
+    '<polygon points="292,183 302,183 299,214 295,214" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>',
+    '<circle cx="297" cy="219" r="2.5" fill="#2563eb"/>',
     '</g>',
-    T(297, 230, '4. Ống hút giọt', '4. Dropper', { size: 18, weight: 700, fill: '#991b1b' })
-  ].join(''), 276);
+    T(295.5, 246, '4. Ống hút', '4. Dropper', { size: 22, weight: 700, fill: '#991b1b' })
+  ].join(''), 298);
 
   var picCircuit = card([
-    /* Complete DC circuit: DC power supply (with + and -), fuse, switch, ammeter, protective resistor + LED */
-    '<rect x="52" y="74" width="304" height="130" rx="6" fill="none" stroke="#334155" stroke-width="2.2"/>',
+    /* Complete DC 6 V circuit: 4x1.5 V DC supply (red +, black -), fuse, switch, ammeter, series resistor + LED */
+    '<rect x="56" y="88" width="298" height="132" rx="6" fill="none" stroke="#334155" stroke-width="2.4"/>',
 
     /* DC Power supply on left side */
-    '<rect x="14" y="94" width="76" height="90" rx="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>',
-    '<circle cx="52" cy="106" r="10" fill="#dc2626"/>',
-    '<text x="52" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">+</text>',
-    '<circle cx="52" cy="172" r="10" fill="#0f172a"/>',
-    '<text x="52" y="178" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">–</text>',
-    '<text x="52" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">DC 6 V</text>',
+    '<rect x="12" y="98" width="88" height="112" rx="8" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>',
+    '<circle cx="56" cy="118" r="15" fill="#dc2626"/>',
+    '<text x="56" y="125" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">+</text>',
+    '<circle cx="56" cy="190" r="15" fill="#0f172a"/>',
+    '<text x="56" y="197" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">–</text>',
+    '<text x="56" y="162" text-anchor="middle" font-size="21" font-weight="800" fill="#1e293b">DC 6 V</text>',
 
     /* Conventional current arrow from + along top wire */
-    '<line x1="78" y1="74" x2="96" y2="74" stroke="#dc2626" stroke-width="2.8"/>',
-    '<polygon points="94,69 102,74 94,79" fill="#dc2626"/>',
+    '<line x1="78" y1="88" x2="96" y2="88" stroke="#dc2626" stroke-width="2.8"/>',
+    '<polygon points="94,83 102,88 94,93" fill="#dc2626"/>',
 
     /* Fuse on top wire */
-    '<rect x="108" y="64" width="44" height="20" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
-    '<line x1="108" y1="74" x2="152" y2="74" stroke="#d97706" stroke-width="1.4"/>',
-    T(130, 26, 'Cầu chì', 'Fuse', { size: 18, weight: 700, fill: '#b45309' }),
+    '<rect x="108" y="78" width="44" height="20" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
+    '<line x1="108" y1="88" x2="152" y2="88" stroke="#d97706" stroke-width="1.4"/>',
+    T(122, 32, 'Cầu chì', 'Fuse', { size: 23, weight: 700, fill: '#b45309' }),
 
     /* Switch on top wire */
-    '<rect x="196" y="66" width="44" height="16" fill="#f8fafc"/>',
-    '<circle cx="202" cy="74" r="3.5" fill="#1e293b"/>',
-    '<circle cx="234" cy="74" r="3.5" fill="#1e293b"/>',
-    '<line x1="202" y1="74" x2="234" y2="74" stroke="#1e293b" stroke-width="2.2"/>',
-    T(218, 26, 'Công tắc', 'Switch', { size: 18, weight: 700, fill: '#334155' }),
+    '<rect x="198" y="80" width="44" height="16" fill="#f8fafc"/>',
+    '<circle cx="204" cy="88" r="3.5" fill="#1e293b"/>',
+    '<circle cx="236" cy="88" r="3.5" fill="#1e293b"/>',
+    '<line x1="204" y1="88" x2="236" y2="88" stroke="#1e293b" stroke-width="2.2"/>',
+    T(220, 32, 'Công tắc', 'Switch', { size: 23, weight: 700, fill: '#334155' }),
 
     /* Ammeter on top-right */
-    '<circle cx="314" cy="74" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>',
-    '<text x="314" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">A</text>',
-    T(314, 26, 'Ampe kế', 'Ammeter', { size: 18, weight: 700, fill: '#1d4ed8' }),
+    '<circle cx="318" cy="88" r="18" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>',
+    '<text x="318" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">A</text>',
+    T(324, 32, 'Ampe kế', 'Ammeter', { size: 23, weight: 700, fill: '#1d4ed8' }),
 
-    /* Protective resistor on bottom wire */
-    '<rect x="114" y="194" width="52" height="20" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>',
-    T(140, 240, 'Điện trở bảo vệ', 'Resistor', { size: 18, weight: 700, fill: '#166534' }),
+    /* Protective resistor on bottom wire (in series with LED) */
+    '<rect x="120" y="210" width="54" height="20" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>',
+    T(146, 262, 'Điện trở', 'Resistor', { size: 23, weight: 700, fill: '#166534' }),
 
     /* LED on bottom wire */
-    '<circle cx="292" cy="204" r="18" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>',
-    '<polygon points="298,197 298,211 286,204" fill="#ca8a04"/>',
-    '<line x1="285" y1="197" x2="285" y2="211" stroke="#ca8a04" stroke-width="2"/>',
-    T(292, 240, 'Đèn LED (+/–)', 'LED (+/–)', { size: 18, weight: 700, fill: '#854d0e' })
-  ].join(''), 284);
+    '<circle cx="294" cy="220" r="18" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>',
+    '<polygon points="300,213 300,227 288,220" fill="#ca8a04"/>',
+    '<line x1="287" y1="213" x2="287" y2="227" stroke="#ca8a04" stroke-width="2"/>',
+    T(294, 262, 'Đèn LED', 'LED (+/–)', { size: 23, weight: 700, fill: '#854d0e' })
+  ].join(''), 306);
 
   var picSummary = card([
-    '<rect x="14" y="12" width="372" height="96" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>',
-    T(200, 36, 'Hoá chất: đọc kĩ nhãn trước', 'Chemicals: read label first', { size: 18, weight: 700, fill: '#991b1b' }),
-    T(200, 76, 'Không đổ hoá chất thừa lại lọ', 'Never return leftovers to stock', { size: 18, fill: '#1e293b' }),
+    '<rect x="12" y="12" width="376" height="118" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>',
+    T(200, 40, 'Hoá chất: đọc kĩ nhãn', 'Chemicals: read label', { size: 23, weight: 700, fill: '#991b1b' }),
+    T(200, 94, 'Không đổ thừa lại lọ', 'Never return leftovers', { size: 23, fill: '#1e293b' }),
 
-    '<rect x="14" y="116" width="372" height="96" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>',
-    T(200, 140, 'Dụng cụ: kẹp 1/3 ống nghiệm', 'Tools: clamp 1/3 test tube', { size: 18, weight: 700, fill: '#075985' }),
-    T(200, 180, 'Ống hút giọt · Máy đo pH', 'Dropper · pH & BP meters', { size: 18, fill: '#1e293b' }),
+    '<rect x="12" y="138" width="376" height="118" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>',
+    T(200, 166, 'Dụng cụ: kẹp 1/3 ống', 'Tools: clamp 1/3 tube', { size: 23, weight: 700, fill: '#075985' }),
+    T(200, 220, 'Thìa khô · Ống hút giọt', 'Dry spatula · Dropper', { size: 23, fill: '#1e293b' }),
 
-    '<rect x="14" y="220" width="372" height="96" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
-    T(200, 244, 'Thiết bị điện: đỏ (+), đen (–)', 'Electric tools: red (+), black (–)', { size: 18, weight: 700, fill: '#166534' }),
-    T(200, 284, 'Chọn đúng thang đo an toàn', 'Pick a safe meter range', { size: 18, fill: '#1e293b' })
-  ].join(''), 328);
+    '<rect x="12" y="264" width="376" height="118" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>',
+    T(200, 292, 'Điện DC: đỏ (+), đen (–)', 'DC: red (+), black (–)', { size: 23, weight: 700, fill: '#166534' }),
+    T(200, 346, 'Tay khô · Đúng thang đo', 'Dry hands · Safe scale', { size: 23, fill: '#1e293b' })
+  ].join(''), 394);
 
   root.KL.registerLesson({
     id: 'c8-lab-safety',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: {
       vi: 'Đọc nhãn hoá chất, cầm ống nghiệm và mắc biến áp nguồn thế nào để thí nghiệm KHTN 8 vừa chuẩn vừa an toàn?',
@@ -191,30 +197,30 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Trước khi rót dung dịch hydrochloric acid (HCl) từ lọ thuỷ tinh vào cốc trong giờ thực hành, cô giáo nhắc phải quay mặt nhãn lên phía trên.',
-          en: 'Before pouring hydrochloric acid (HCl) from a glass bottle into a beaker during lab class, the teacher reminds you to keep the label facing up.'
+          vi: 'Trong giờ thực hành, cô giáo rót dung dịch hydrochloric acid (HCl) từ lọ thuỷ tinh vào cốc. Trước khi rót, cô xoay cho mặt nhãn hướng lên trên.',
+          en: 'In a lab lesson, the teacher pours hydrochloric acid (HCl) from a glass bottle into a beaker. Before pouring, the teacher turns the bottle so the label faces up.'
         },
         prompt: {
-          vi: 'Vì sao khi rót hoá chất lỏng từ lọ ta phải hướng nhãn hoá chất lên phía trên?',
+          vi: 'Vì sao khi rót hoá chất lỏng từ lọ phải hướng nhãn lên phía trên?',
           en: 'Why should you keep the chemical label facing upward when pouring liquid from a bottle?'
         },
         figure: {
           svg: picLabel,
           alt: {
-            vi: 'Nhãn chai hoá chất HCl 37% gồm tên, công thức, nồng độ, kí hiệu cảnh báo và lưu ý bảo quản',
-            en: 'Chemical bottle label for HCl 37% showing name, formula, concentration, hazard symbol, and storage note'
+            vi: 'Nhãn chai hoá chất HCl 37% gồm tên, công thức, nồng độ, kí hiệu ăn mòn và lưu ý bảo quản',
+            en: 'Chemical bottle label for HCl 37% showing name, formula, concentration, the corrosive symbol, and storage note'
           }
         },
         options: [
-          { text: { vi: 'Để giọt hoá chất nếu chảy dọc cổ lọ không làm ướt, mờ hỏng nhãn', en: 'So any stray drips down the neck do not wet or ruin the label' } },
-          { text: { vi: 'Để dung dịch bên trong lọ tự động giảm nồng độ xuống mức trung tính', en: 'So the liquid inside automatically drops to a neutral concentration' } },
-          { text: { vi: 'Để hoá chất chảy nhanh hơn và không cần dùng phễu hay cốc có mỏ', en: 'So the liquid flows faster without needing a funnel or spouted beaker' } },
-          { text: { vi: 'Chỉ để mọi người ở bàn đối diện dễ nhìn thấy tên nhà sản xuất', en: 'Only so students across the table can read the manufacturer name' } }
+          { text: { vi: 'Tránh giọt hoá chất chảy dọc cổ lọ làm ướt, mờ nhãn', en: 'Keep stray drips down the neck from ruining the label' } },
+          { text: { vi: 'Giúp cô thấy rõ mực chất lỏng còn lại trong lọ', en: 'Let the teacher see how much liquid is left' } },
+          { text: { vi: 'Giúp chất lỏng chảy ra nhanh hơn mà không cần dùng phễu', en: 'Make the liquid pour faster without needing a funnel' } },
+          { text: { vi: 'Tránh ánh sáng chiếu vào làm hỏng hoá chất', en: 'Stop light from reaching and spoiling the chemical' } }
         ],
         answer: 0,
         reveal: {
-          vi: 'Rót hoá chất lỏng hướng nhãn lên trên giúp tránh giọt hoá chất dính vào nhãn làm mờ chữ; hoá chất mất nhãn sẽ không được phép dùng nữa.',
-          en: 'Pouring with the label facing up keeps stray drips off the label; bottles with damaged or missing labels must never be used.'
+          vi: 'Rót hoá chất lỏng hướng nhãn lên trên giúp tránh giọt hoá chất dính vào nhãn làm mờ chữ; hoá chất mất nhãn không được mở, không ngửi, không tự đổ mà phải báo thầy cô.',
+          en: 'Pouring with the label facing up keeps stray drips off the label; unlabeled bottles must never be opened, sniffed, or poured—notify the teacher.'
         }
       },
       explore: {
@@ -248,19 +254,19 @@
             items: [
               {
                 text: {
-                  vi: 'Mỗi lọ hoá chất cần có nhãn rõ tên, công thức, nồng độ, cảnh báo; tuyệt đối không dùng lọ mất nhãn.',
-                  en: 'Every chemical bottle needs a clear label with name, formula, concentration, and warnings; never use unlabeled bottles.'
+                  vi: 'Mỗi lọ cần nhãn rõ tên, công thức, nồng độ, cảnh báo; gặp lọ mất nhãn không mở, báo thầy cô.',
+                  en: 'Every bottle needs a clear label with name, formula, concentration, and warnings; never open unlabeled bottles.'
                 },
                 svg: picLabel,
                 alt: { vi: 'Các thông tin cần đọc trên nhãn lọ hoá chất', en: 'Key details to read on a chemical bottle label' }
               },
               {
                 text: {
-                  vi: 'Ba kí hiệu cảnh báo: dễ cháy, ăn mòn và độc. Không dùng tay lấy, không đổ hoá chất thừa lại lọ.',
-                  en: 'Three hazard symbols: flammable, corrosive, and toxic. Never touch chemicals directly or return leftovers to bottles.'
+                  vi: 'Ba kí hiệu cảnh báo: dễ cháy, ăn mòn, độc. Không chạm tay, không nếm, không ngửi; không đổ hoá chất thừa lại lọ.',
+                  en: 'Three hazard symbols: flammable, corrosive, toxic. Never touch, taste, or sniff chemicals; never pour leftovers back into the bottle.'
                 },
                 svg: picHazards,
-                alt: { vi: 'Ba kí hiệu cảnh báo hình thoi viền đỏ: dễ cháy, ăn mòn và chất độc', en: 'Three red-bordered diamond hazard symbols: flammable, corrosive, and toxic' }
+                alt: { vi: 'Ba biển hình thoi viền đỏ: ngọn lửa là dễ cháy; chất lỏng nhỏ từ hai ống xuống thanh kim loại và bàn tay là ăn mòn; đầu lâu xương chéo là độc.', en: 'Three red-bordered diamond signs: a flame for flammable; liquid dripping from two tubes onto a metal bar and a hand for corrosive; a skull and crossbones for toxic.' }
               },
               {
                 text: {
@@ -276,8 +282,16 @@
             type: 'callout',
             kind: 'warning',
             text: {
-              vi: 'Cảnh báo: không tự làm thí nghiệm với hoá chất, đèn cồn hay điện lưới 220 V ở nhà. Chỉ thực hành tại phòng thí nghiệm có giáo viên hướng dẫn và báo ngay khi đổ tràn.',
-              en: 'Safety warning: never run chemical, alcohol-burner, or 220 V mains experiments at home. Practice only under teacher supervision and report any spill immediately.'
+              vi: 'Không tự làm thí nghiệm với hoá chất, đèn cồn hay điện 220 V ở nhà. Chỉ thầy cô pha loãng acid: rót từ từ acid vào nước, không ngược lại. Có gì đổ hay vỡ: lùi ra, báo thầy cô.',
+              en: 'Never experiment at home with chemicals, alcohol lamps, or 220 V mains. Only the teacher dilutes acid: acid slowly into water, never the reverse. If anything spills or breaks: step back and tell the teacher.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: {
+              vi: 'Hoá chất dính da: rửa ngay dưới vòi nước chảy nhiều phút. Bắn vào mắt: rửa nước sạch ít nhất 15 phút, giữ mi mắt mở, rồi đi khám. Báo thầy cô ngay, không tự trung hoà.',
+              en: 'Chemical on skin: rinse at once under running water for many minutes. In the eyes: rinse with clean water for at least 15 minutes, keep the eyelids open, then get medical help. Tell the teacher at once; never neutralize it.'
             }
           },
           {
@@ -287,26 +301,26 @@
               type: 'mcq',
               kind: 'explain',
               prompt: {
-                vi: 'Khi lấy hoá chất rắn dạng bột (như bột lưu huỳnh hay NaOH rắn) ra khỏi lọ, em cần dùng dụng cụ nào?',
-                en: 'Which tool should you use to take powdered or granular solid chemicals out of a bottle?'
+                vi: 'Thầy cô cần lấy vài hạt NaOH rắn từ lọ sang cốc thuỷ tinh. NaOH hút ẩm và ăn mòn nhôm. Thầy cô nên dùng dụng cụ nào?',
+                en: 'A teacher needs to move a few solid NaOH pellets from a bottle to a beaker. NaOH absorbs moisture and corrodes aluminum. Which tool should the teacher use?'
               },
               explain: {
-                vi: 'Hoá chất rắn dạng hạt nhỏ hay bột dùng thìa kim loại hoặc thuỷ tinh để xúc (còn hạt to, dây, thanh dùng panh gắp), không dùng tay trực tiếp và không đặt thìa đã dùng lại vào lọ.',
-                en: 'Use a clean metal or glass spatula for powders/granules (or forceps for large pieces/strips); never use bare hands or put a used spatula back in the bottle.'
+                vi: 'Dụng cụ phải không bị NaOH ăn mòn và phải khô. Thìa thép không gỉ (hoặc thuỷ tinh) sạch, khô đạt cả hai. NaOH chỉ do thầy cô lấy, có đeo kính và găng.',
+                en: 'The tool must resist NaOH and must be dry. A clean, dry stainless-steel (or glass) spoon does both. Only the teacher handles NaOH, wearing goggles and gloves.'
               },
               options: [
                 {
-                  text: { vi: 'Dùng tay khô bốc nhanh một ít rồi rửa tay ngay sau đó', en: 'Pinch a small amount with dry bare fingers and wash right after' },
-                  feedback: { vi: 'Tuyệt đối không dùng tay trực tiếp lấy hoá chất vì dễ gây bỏng hoặc ngộ độc.', en: 'Never touch chemicals with bare hands due to burn or toxicity risks.' }
+                  text: { vi: 'Thìa nhôm sạch, khô', en: 'A clean, dry aluminum spoon' },
+                  feedback: { vi: 'Khô là đúng, nhưng NaOH ăn mòn nhôm nên thìa nhôm vẫn không dùng được.', en: 'Dry is right, but NaOH corrodes aluminum, so an aluminum spoon still will not do.' }
                 },
                 {
-                  text: { vi: 'Dùng thìa kim loại hoặc thuỷ tinh sạch để xúc', en: 'Scoop with a clean metal or glass spatula' },
+                  text: { vi: 'Thìa thép không gỉ sạch, khô', en: 'A clean, dry stainless-steel spoon' },
                   correct: true,
-                  feedback: { vi: 'Chính xác! Thìa sạch giúp lấy hoá chất rắn dạng bột an toàn và không làm bẩn lọ gốc.', en: 'Correct! A clean spatula safely scoops powdered solids without contaminating the bottle.' }
+                  feedback: { vi: 'Đúng: không bị ăn mòn như nhôm, lại khô nên hạt không chảy dính.', en: 'Right: it is not attacked the way aluminum is, and being dry it keeps the pellets from going sticky.' }
                 },
                 {
-                  text: { vi: 'Dùng ống hút nhỏ giọt có quả bóp cao su để hút bột lên', en: 'Use a rubber-bulb dropper to suck the dry powder upward' },
-                  feedback: { vi: 'Ống hút nhỏ giọt chỉ dùng lấy lượng nhỏ chất lỏng, không dùng cho chất rắn dạng bột.', en: 'Droppers are for small volumes of liquid, not dry powders.' }
+                  text: { vi: 'Thìa thuỷ tinh vừa rửa, còn ướt', en: 'A freshly washed, wet glass spoon' },
+                  feedback: { vi: 'Thuỷ tinh thì được, nhưng thìa ướt làm NaOH chảy dính và toả nhiệt.', en: 'Glass is fine, but a wet spoon makes NaOH go sticky and give off heat.' }
                 }
               ]
             }
@@ -320,14 +334,14 @@
         },
         keyPoints: [
           {
-            text: { vi: 'Đọc kĩ nhãn hoá chất; không dùng lọ mất nhãn.', en: 'Read chemical labels carefully; never use unlabeled bottles.' },
+            text: { vi: 'Đọc kĩ nhãn; gặp lọ mất nhãn không mở, báo thầy cô.', en: 'Read labels carefully; never open unlabeled bottles.' },
             svg: picLabel,
             alt: { vi: 'Nhãn chai hoá chất có đủ 4 thông tin chính', en: 'Chemical label with 4 key parts' }
           },
           {
             text: { vi: 'Nhận đúng kí hiệu dễ cháy, ăn mòn, độc; không đổ thừa lại.', en: 'Recognize flammable, corrosive, toxic signs; never return leftovers.' },
             svg: picHazards,
-            alt: { vi: 'Ba kí hiệu cảnh báo nguy hiểm cơ bản', en: 'Three basic hazard symbols' }
+            alt: { vi: 'Ba biển hình thoi viền đỏ: ngọn lửa là dễ cháy; chất lỏng nhỏ từ hai ống xuống thanh kim loại và bàn tay là ăn mòn; đầu lâu xương chéo là độc.', en: 'Three red-bordered diamond signs: a flame for flammable; liquid dripping from two tubes onto a metal bar and a hand for corrosive; a skull and crossbones for toxic.' }
           },
           {
             text: { vi: 'Dùng đúng ống nghiệm, ống hút giọt và nguồn DC an toàn.', en: 'Use test tubes, droppers, and low-voltage DC equipment safely.' },
@@ -359,26 +373,26 @@
             type: 'mcq',
             kind: 'explain',
             prompt: {
-              vi: 'Nhìn vào một chai dung dịch ghi “Hydrochloric acid 37% · HCl · M.Wt 36,46 g/mol”, con số 37% cho biết thông tin gì?',
-              en: 'On a bottle labeled “Hydrochloric acid 37% · HCl · M.Wt 36.46 g/mol”, what does 37% tell you?'
+              vi: 'Nhãn một chai ở tủ của thầy cô ghi "HCl 37%". Con số 37% có nghĩa là gì?',
+              en: 'A label on a bottle in the teacher\'s cupboard says "HCl 37%". What does 37% mean?'
             },
             explain: {
-              vi: 'Với dung dịch pha sẵn, nhãn ghi nồng độ chất tan (ở đây là 37%) cùng tên, công thức hoá học và kí hiệu cảnh báo.',
-              en: 'Pre-mixed chemical solutions list solute concentration (here 37%) along with name, formula, and hazard symbols.'
+              vi: 'Nồng độ phần trăm cho biết số gam chất tan trong 100 g dung dịch. 37% là acid đặc: chỉ thầy cô được mở và dùng.',
+              en: 'Percent concentration is the grams of solute in 100 g of solution. At 37% this is concentrated acid: only the teacher may open and use it.'
             },
             options: [
               {
-                text: { vi: 'Tỉ lệ thể tích thuỷ tinh dùng để làm vỏ chai đựng dung dịch', en: 'The fraction of glass used to manufacture the storage bottle' },
-                feedback: { vi: '37% là thông số của dung dịch bên trong, không phải vỏ chai.', en: '37% describes the solution inside, not the glass bottle.' }
+                text: { vi: 'Cứ 100 g nước thì có 37 g HCl', en: '37 g of HCl is in every 100 g of water' },
+                feedback: { vi: 'Nếu vậy thì dung dịch nặng 137 g. Phần trăm tính trên cả dung dịch, không tính trên nước.', en: 'That solution would weigh 137 g. The percentage is of the whole solution, not of the water.' }
               },
               {
-                text: { vi: 'Nồng độ của chất tan HCl trong dung dịch', en: 'The concentration of HCl solute in the solution' },
+                text: { vi: 'Cứ 100 g dung dịch thì có 37 g HCl', en: '37 g of HCl is in every 100 g of solution' },
                 correct: true,
-                feedback: { vi: 'Đúng! Nhãn dung dịch pha sẵn luôn ghi nồng độ chất tan để người làm thí nghiệm pha chế an toàn.', en: 'Correct! Ready-made solutions list solute concentration for safe handling.' }
+                feedback: { vi: 'Đúng: 37 g là HCl, còn lại 63 g là nước.', en: 'Right: 37 g is HCl and the other 63 g is water.' }
               },
               {
-                text: { vi: 'Nhiệt độ sôi tối đa cho phép khi đun trực tiếp trên ngọn lửa', en: 'The maximum boiling temperature allowed over a burner flame' },
-                feedback: { vi: 'Nhiệt độ có đơn vị °C, không ghi bằng dấu phần trăm (%).', en: 'Temperatures use °C, not percent (%).' }
+                text: { vi: 'Cứ 100 g HCl thì chỉ 37 g là tinh khiết', en: 'Only 37 g in every 100 g of HCl is pure' },
+                feedback: { vi: '63 g còn lại là nước để hoà tan, không phải HCl bẩn.', en: 'The other 63 g is the water it is dissolved in, not impure HCl.' }
               }
             ]
           },
@@ -387,26 +401,26 @@
             type: 'mcq',
             kind: 'find-error',
             prompt: {
-              vi: 'Hùng lấy thừa dung dịch NaOH nên đổ ngược vào lọ gốc rồi ghé mũi sát miệng lọ ngửi xem còn mùi không. Bạn ấy mắc những lỗi nào?',
-              en: 'Hung pours leftover NaOH back into the stock bottle and sniffs right over the rim. Which errors did he make?'
+              vi: 'Minh ghi lại ba việc trong giờ thực hành có thầy cô. Việc nào chưa an toàn, phải sửa?',
+              en: 'Minh writes down three things done in a lesson supervised by the teacher. Which one was not safe and needs correcting?'
             },
             explain: {
-              vi: 'Hoá chất còn thừa không bao giờ đổ trở lại lọ gốc (gây nhiễm bẩn/phản ứng), và tuyệt đối không ngửi trực tiếp miệng lọ hoá chất.',
-              en: 'Never return leftover chemicals to stock bottles (contamination risk), and never sniff directly over a bottle mouth.'
+              vi: 'Acid dính da: rửa ngay dưới vòi nước chảy nhiều phút. Bắn vào mắt: rửa nước sạch ít nhất 15 phút, giữ mi mắt mở, rồi đi khám. Luôn báo thầy cô. Không nhỏ base lên da để trung hoà, vì base cũng làm hỏng da.',
+              en: 'Acid on skin: rinse at once under running water for many minutes. In the eyes: rinse with clean water for at least 15 minutes, keep the eyelids open, then get medical help. Always tell the teacher. Never put a base on skin to neutralize it, because bases damage skin too.'
             },
             options: [
               {
-                text: { vi: 'Đổ hoá chất thừa lại lọ gốc và ngửi trực tiếp miệng lọ', en: 'Returning leftover chemical to stock and sniffing directly at the rim' },
+                text: { vi: 'Acid loãng dính tay, nhúng tay vào chậu nước một lát', en: 'Dilute acid on a hand: dipped it in a bowl of water briefly' },
                 correct: true,
-                feedback: { vi: 'Chuẩn! Cả hai thao tác đều vi phạm quy tắc an toàn: thừa phải xử lí theo giáo viên và không ngửi trực tiếp.', en: 'Spot on! Both break safety rules: follow teacher disposal rules and never sniff directly.' }
+                feedback: { vi: 'Đúng: nhúng một lát chưa đủ. Phải rửa ngay dưới vòi nước chảy nhiều phút và báo thầy cô.', en: 'Right: a quick dip is not enough. Rinse at once under running water for many minutes and tell the teacher.' }
               },
               {
-                text: { vi: 'Chỉ sai ở chỗ không dùng tay trần khuấy đều dung dịch trước khi đổ lại', en: 'Only wrong because he did not stir the liquid with bare fingers first' },
-                feedback: { vi: 'Không bao giờ dùng tay chạm vào hoá chất hay đổ thừa lại lọ gốc.', en: 'Never touch chemicals with bare hands or return leftovers.' }
+                text: { vi: 'Đeo kính và găng trước khi thầy cô mở lọ acid', en: 'Put on goggles and gloves before the teacher opened the acid' },
+                feedback: { vi: 'Việc này đúng: kính và găng phải đeo trước khi mở lọ, không phải sau.', en: 'This is safe: goggles and gloves go on before the bottle is opened, not after.' }
               },
               {
-                text: { vi: 'Không sai gì vì đổ lại giúp tiết kiệm và NaOH hoàn toàn vô hại', en: 'No mistake, since pouring back saves reagent and NaOH is harmless' },
-                feedback: { vi: 'NaOH có tính ăn mòn và việc đổ ngược lại làm hỏng cả lọ hoá chất gốc.', en: 'NaOH is corrosive, and pouring back contaminates the entire stock bottle.' }
+                text: { vi: 'Dung dịch thừa để riêng, chờ thầy cô thu gom', en: 'Left spare solution aside for the teacher to collect' },
+                feedback: { vi: 'Việc này đúng: không đổ lại lọ gốc, cũng không tự đổ đi.', en: 'This is safe: do not pour it back into the bottle or throw it away yourself.' }
               }
             ]
           },
@@ -415,26 +429,26 @@
             type: 'mcq',
             kind: 'what-if',
             prompt: {
-              vi: 'Khi đun nóng chất lỏng trong ống nghiệm trên đèn cồn, điều gì dễ xảy ra nếu đặt ngay đáy ống sát bấc đèn và hướng miệng ống về phía bạn ngồi đối diện?',
-              en: 'When heating liquid in a test tube over an alcohol burner, what risks happen if the bottom touches the wick and the mouth points at a classmate?'
+              vi: 'Thầy cô đun một ống nghiệm. Miệng ống đã hướng ra chỗ trống, nhưng nếu đáy ống chạm sát bấc đèn cồn thì dễ xảy ra điều gì?',
+              en: 'A teacher heats a test tube. Its mouth already points at an empty space, but what may happen if the bottom touches the wick of the alcohol lamp?'
             },
             explain: {
-              vi: 'Đặt sát bấc đèn dễ làm nứt vỡ ống do nhiệt không đều (phải hơ đều rồi đun ở 2/3 ngọn lửa từ dưới lên); miệng ống hướng vào người rất nguy hiểm nếu hoá chất sôi bắn ra.',
-              en: 'Touching the wick heats unevenly and risks cracking glass (heat gently, then at 2/3 up the flame), and aiming at someone risks scalding splashes.'
+              vi: 'Hơ đều cả ống rồi mới đun, để đáy ống ở khoảng 2/3 ngọn lửa từ dưới lên, không chạm bấc. Đèn cồn chỉ do thầy cô dùng.',
+              en: 'Warm the whole tube first, then keep the bottom about 2/3 of the way up the flame, not touching the wick. Only the teacher uses an alcohol lamp.'
             },
             options: [
               {
-                text: { vi: 'Chất lỏng sôi êm hơn và không bao giờ bắn ra ngoài miệng ống', en: 'The liquid boils more smoothly and can never splash out the rim' },
-                feedback: { vi: 'Ngược lại, đun sai cách dễ làm dung dịch sôi bùng và bắn ra ngoài.', en: 'The opposite: poor heating causes sudden bumping and splashes.' }
+                text: { vi: 'Không sao, vì miệng ống đã hướng ra xa', en: 'Nothing, since the mouth points away' },
+                feedback: { vi: 'Hướng miệng ống chỉ tránh bị bắn vào người. Đáy ống chạm bấc vẫn là một nguy hiểm khác.', en: 'Pointing the mouth away only stops splashes hitting people. Touching the wick is a separate danger.' }
               },
               {
-                text: { vi: 'Ống dễ nứt vỡ và hoá chất sôi có thể bắn vào bạn đối diện', en: 'The tube may crack and boiling chemical could splash the classmate' },
+                text: { vi: 'Ống dễ nứt vỡ, vì đáy nóng không đều', en: 'The glass may crack from uneven heating' },
                 correct: true,
-                feedback: { vi: 'Đúng! Phải kẹp ở 1/3 từ miệng, hướng miệng ra chỗ trống, hơ đều rồi đun ở 2/3 ngọn lửa.', en: 'Correct! Clamp 1/3 from the rim, point away from people, warm evenly, then heat at 2/3 flame height.' }
+                feedback: { vi: 'Đúng: chỗ chạm bấc và chỗ xung quanh nóng khác nhau nên thuỷ tinh dễ nứt.', en: 'Right: the spot at the wick and the glass around it are at different temperatures, so it may crack.' }
               },
               {
-                text: { vi: 'Ngọn lửa đèn cồn tự tắt ngay lập tức trước khi ống kịp nóng lên', en: 'The alcohol flame goes out instantly before the tube gets warm' },
-                feedback: { vi: 'Đáy ống vẫn nóng lên không đều và bám muội, dễ vỡ chứ lửa không tự tắt an toàn.', en: 'The tube heats unevenly and gets sooty rather than extinguishing safely.' }
+                text: { vi: 'Sôi nhanh hơn, vì gần bấc là nóng nhất', en: 'It boils sooner, as the wick is hottest' },
+                feedback: { vi: 'Sát bấc không phải chỗ nóng nhất. Chỗ nóng nhất ở khoảng 2/3 ngọn lửa từ dưới lên.', en: 'The wick is not the hottest place. That is about 2/3 of the way up the flame.' }
               }
             ]
           },
@@ -443,25 +457,25 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Khi dùng ống hút nhỏ giọt lấy vài giọt dung dịch từ lọ sang ống nghiệm, thao tác nào dưới đây đúng quy tắc?',
-              en: 'When transferring a few drops of liquid with a dropper from a bottle to a test tube, which procedure is correct?'
+              vi: 'Có thầy cô bên cạnh, nhóm con lấy 5 giọt nước muối loãng từ lọ sang ống nghiệm bằng ống hút nhỏ giọt. Cách nào vừa sạch vừa an toàn?',
+              en: 'With the teacher beside you, your group moves 5 drops of dilute salt water from a bottle to a test tube with a dropper. Which way is clean and safe?'
             },
             explain: {
-              vi: 'Bóp chặt quả bóp cao su trước khi nhúng vào lọ, thả chậm để hút lên, rồi bóp nhẹ nhỏ từng giọt mà không chạm đầu ống hút vào thành ống nghiệm (tuyệt đối không hút bằng miệng).',
-              en: 'Squeeze the rubber bulb before dipping into the bottle, release slowly to draw liquid, and drip without touching the test-tube wall (never pipette by mouth).'
+              vi: 'Bóp chặt quả bóp cao su trước khi nhúng vào lọ, thả chậm để hút lên, rồi bóp nhẹ nhỏ từng giọt mà không chạm đầu ống hút vào thành ống nghiệm.',
+              en: 'Squeeze the rubber bulb before dipping into the bottle, release slowly to draw liquid, and drip without touching the test-tube wall.'
             },
             options: [
               {
-                text: { vi: 'Tháo quả bóp cao su rồi dùng miệng hút nhẹ chất lỏng lên cho chính xác', en: 'Remove the rubber bulb and gently suck liquid upward by mouth' },
-                feedback: { vi: 'Tuyệt đối cấm hút hoá chất bằng miệng vì nguy cơ nuốt phải chất độc, ăn mòn.', en: 'Mouth pipetting is strictly forbidden due to poisoning and burn risks.' }
+                text: { vi: 'Nhúng đầu ống vào lọ trước rồi mới bóp mạnh quả bóp cao su', en: 'Dip the tip into the bottle first, then squeeze the bulb' },
+                feedback: { vi: 'Bóp sau khi nhúng sẽ thổi khí vào lọ gốc, dễ làm bắn hoá chất và khuấy đục dung dịch.', en: 'Squeezing underwater blows bubbles into the stock bottle and can splash chemicals.' }
               },
               {
-                text: { vi: 'Bóp quả bóp trước khi nhúng, thả chậm hút lên, nhỏ không chạm thành ống', en: 'Squeeze before dipping, release slowly, and drip without touching tube walls' },
+                text: { vi: 'Bóp quả bóp trước khi nhúng, thả chậm, nhỏ không chạm thành', en: 'Squeeze before dipping, release slowly, avoid tube walls' },
                 correct: true,
-                feedback: { vi: 'Chính xác! Cách này tránh tạo bọt khí trong lọ gốc và tránh làm bẩn đầu ống hút.', en: 'Right! This avoids bubbling into the stock bottle and keeps the dropper tip clean.' }
+                feedback: { vi: 'Chính xác! Cách này tránh tạo bọt khí trong lọ gốc và giữ đầu ống hút không bị nhiễm bẩn.', en: 'Right! This avoids bubbling into the stock bottle and keeps the dropper tip clean.' }
               },
               {
-                text: { vi: 'Cắm đầu ống hút quệt sát vào thành ống nghiệm để chất lỏng chảy bám theo', en: 'Rub the dropper tip against the test-tube wall so drops slide down' },
+                text: { vi: 'Quệt sát đầu ống hút vào thành ống nghiệm cho giọt chảy theo', en: 'Rub the dropper tip on the tube wall so drops slide down' },
                 feedback: { vi: 'Chạm đầu ống hút vào thành ống nghiệm sẽ làm nhiễm bẩn hoá chất ở lọ gốc khi hút lần sau.', en: 'Touching the tube wall contaminates the dropper tip and stock bottle.' }
               }
             ]
@@ -473,31 +487,31 @@
             figure: {
               svg: picCircuit,
               alt: {
-                vi: 'Sơ đồ mạch điện DC 6 V gồm biến áp nguồn có chốt đỏ dương và đen âm, cầu chì, công tắc, ampe kế, điện trở bảo vệ và đèn LED',
-                en: 'DC 6 V circuit diagram with red + and black – power supply, fuse, switch, ammeter, protective resistor, and LED'
+                vi: 'Sơ đồ mạch điện DC 6 V gồm biến áp nguồn có chốt đỏ dương và đen âm, cầu chì, công tắc, ampe kế, đèn LED rồi tới điện trở, tất cả mắc nối tiếp',
+                en: 'DC 6 V circuit diagram with red + and black – power supply, fuse, switch, ammeter, LED, then resistor, all in series'
               }
             },
             prompt: {
-              vi: 'Quan sát sơ đồ mạch thí nghiệm DC 6 V: bộ phận nào bảo vệ đèn LED không bị hỏng do dòng quá lớn, và chốt màu đỏ trên biến áp nguồn là cực nào?',
-              en: 'In the 6 V DC circuit diagram, which part protects the LED from excess current, and which pole is the red terminal on the power supply?'
+              vi: 'Trong sơ đồ, dòng điện đi từ cực dương tới đèn LED trước rồi mới tới điện trở. Điện trở có bảo vệ được đèn LED không?',
+              en: 'In the diagram, the current leaves the positive pole and reaches the LED before the resistor. Can the resistor still protect the LED?'
             },
             explain: {
-              vi: 'Để đèn LED không hỏng cần mắc nối tiếp điện trở bảo vệ (và mắc đúng cực + với +, – với –); trên biến áp nguồn DC, chốt màu đỏ là cực dương (+) và chốt màu đen là cực âm (–).',
-              en: 'A series protective resistor prevents excess current from burning out the LED, and on a DC power supply red is positive (+) while black is negative (–).'
+              vi: 'Trong mạch nối tiếp, dòng điện ở mọi chỗ bằng nhau. Có điện trở thì cả dòng đó nhỏ đi, nên LED được bảo vệ dù đứng trước hay sau điện trở.',
+              en: 'In a series circuit the current is the same everywhere. The resistor makes that current smaller, so the LED is protected whichever comes first.'
             },
             options: [
               {
-                text: { vi: 'Điện trở bảo vệ nối tiếp LED; chốt màu đỏ là cực dương (+)', en: 'Series protective resistor; the red terminal is positive (+)' },
+                text: { vi: 'Có, vì mạch nối tiếp chỉ có một dòng điện', en: 'Yes, the whole series loop has one same current' },
                 correct: true,
-                feedback: { vi: 'Đúng! Chốt đỏ là cực dương (+), chốt đen là cực âm (–), và điện trở nối tiếp giúp bảo vệ LED.', en: 'Correct! Red is positive (+), black is negative (–), and the series resistor protects the LED.' }
+                feedback: { vi: 'Đúng: điện trở làm dòng điện của cả mạch nhỏ lại, đứng trước hay sau LED đều như nhau.', en: 'Right: the resistor lowers the current in the whole circuit, whether it comes before or after the LED.' }
               },
               {
-                text: { vi: 'Công tắc đóng mở mạch; chốt màu đỏ là cực âm (–) của biến áp', en: 'The circuit switch; the red terminal is the negative (–) pole' },
-                feedback: { vi: 'Chốt màu đỏ luôn là cực dương (+), và công tắc chỉ đóng ngắt mạch chứ không hạn chế dòng cho LED.', en: 'Red is always positive (+), and a switch only opens/closes the circuit.' }
+                text: { vi: 'Không, vì LED đã nhận dòng điện lớn trước', en: 'No, the LED already got the large current first' },
+                feedback: { vi: 'Dòng điện không "to" lúc đầu rồi nhỏ dần. Trong mạch nối tiếp, chỗ nào cũng như nhau.', en: 'The current does not start big and shrink on the way. In a series circuit it is the same everywhere.' }
               },
               {
-                text: { vi: 'Ampe kế đo cường độ; biến áp nguồn DC không phân biệt cực dương âm', en: 'The ammeter; a DC power supply has no positive or negative poles' },
-                feedback: { vi: 'Nguồn một chiều (DC) phân cực rõ: đỏ (+) và đen (–); ampe kế dùng để đo dòng điện.', en: 'DC supplies have fixed polarity (red +, black –); ammeters measure current.' }
+                text: { vi: 'Không, vì điện trở chỉ bảo vệ phần sau nó', en: 'No, a resistor only protects what comes after it' },
+                feedback: { vi: 'Điện trở ảnh hưởng tới cả mạch nối tiếp, không riêng phần phía sau.', en: 'A resistor affects the whole series circuit, not just the part after it.' }
               }
             ]
           },
@@ -506,26 +520,26 @@
             type: 'mcq',
             kind: 'predict',
             prompt: {
-              vi: 'Cần lắp bộ nguồn một chiều 6 V từ các pin 1,5 V giống nhau trong phòng thí nghiệm, em cần mấy viên pin và phải chỉnh joulemeter về nút nào trước khi đo lượt mới?',
-              en: 'To build a 6 V DC source from identical 1.5 V cells, how many cells do you need, and which joulemeter button zeroes the display for a new run?'
+              vi: 'Để lắp nguồn một chiều 6 V như sơ đồ từ các pin 1,5 V giống nhau mắc nối tiếp, con cần mấy viên pin và nhấn nút nào đưa joulemeter về 0?',
+              en: 'To build the 6 V DC source in the diagram from identical 1.5 V cells in series, how many cells do you need, and which button sets a joulemeter to 0?'
             },
             explain: {
-              vi: 'Mỗi pin cung cấp 1,5 V nên cần 6 : 1,5 = 4 viên pin; trên joulemeter, nút Reset cài đặt lại thiết bị để màn hình hiển thị số 0.',
-              en: 'Each cell gives 1.5 V, so 6 : 1.5 = 4 cells; on a joulemeter, Reset clears the display back to 0.'
+              vi: 'Pin mắc nối tiếp thì cộng số vôn: 6 : 1,5 = 4 viên. Joulemeter đo dòng điện, điện áp, công suất và năng lượng điện; nó có nút Start, nút chọn đại lượng và nút Reset về 0.',
+              en: 'Cells in series add their voltages: 6 : 1.5 = 4 cells. A joulemeter measures current, voltage, power and electrical energy; it has a Start button, a button to choose the quantity and a Reset button to return to 0.'
             },
             options: [
               {
-                text: { vi: '2 viên pin 1,5 V và nhấn nút Start để đưa màn hình về 0', en: '2 cells of 1.5 V and press Start to zero the display' },
-                feedback: { vi: '2 viên pin chỉ cho 3 V, và Start là nút khởi động thiết bị.', en: 'Two cells give only 3 V, and Start begins measurement.' }
+                text: { vi: '6 viên pin, nhấn nút Reset', en: '6 cells, press Reset' },
+                feedback: { vi: 'Reset thì đúng, nhưng 6 × 1,5 V = 9 V, quá 6 V. Đừng lấy số vôn làm số pin.', en: 'Reset is right, but 6 × 1.5 V = 9 V, more than 6 V. The number of volts is not the number of cells.' }
               },
               {
-                text: { vi: '4 viên pin 1,5 V và nhấn nút Reset', en: '4 cells of 1.5 V and press Reset' },
+                text: { vi: '4 viên pin, nhấn nút Reset', en: '4 cells, press Reset' },
                 correct: true,
-                feedback: { vi: 'Chính xác! 4 × 1,5 V = 6 V, và nút Reset đưa màn hình joulemeter về 0.', en: 'Correct! 4 × 1.5 V = 6 V, and Reset zeroes the joulemeter display.' }
+                feedback: { vi: 'Đúng: 4 × 1,5 V = 6 V, và Reset đưa số đo về 0.', en: 'Right: 4 × 1.5 V = 6 V, and Reset sets the reading to 0.' }
               },
               {
-                text: { vi: '6 viên pin 1,5 V và tháo hết dây nối để màn hình tự tắt', en: '6 cells of 1.5 V and unplug every lead to clear the screen' },
-                feedback: { vi: '6 viên pin 1,5 V cho 9 V (vượt 6 V), còn đưa về 0 dùng nút Reset.', en: 'Six 1.5 V cells give 9 V, and Reset zeroes the meter.' }
+                text: { vi: '4 viên pin, nhấn nút Start', en: '4 cells, press Start' },
+                feedback: { vi: 'Số pin thì đúng, nhưng Start là bắt đầu đo. Muốn về 0 phải nhấn Reset.', en: 'The number of cells is right, but Start begins measuring. Press Reset to go back to 0.' }
               }
             ]
           }
@@ -542,26 +556,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Trong giờ thực hành đo điện, tay bạn vừa rửa cốc còn ướt và bạn chuẩn bị đo hiệu điện thế nguồn 6 V bằng vôn kế có hai thang đo 3 V và 15 V. Cách làm nào an toàn nhất?',
-              en: 'During an electricity lab, your hands are wet from rinsing a beaker and you need to measure a 6 V source with a voltmeter having 3 V and 15 V scales. What is safest?'
+              vi: 'Tay con vừa rửa cốc còn ướt. Con cùng thầy cô đo nguồn pin 6 V bằng vôn kế có hai thang 3 V và 15 V. Cách nào đúng?',
+              en: 'Your hands are still wet from rinsing a beaker. With the teacher, you measure a 6 V battery pack using a voltmeter with 3 V and 15 V scales. Which way is right?'
             },
             explain: {
-              vi: 'Phải lau thật khô tay trước khi chạm thiết bị điện, và chọn thang đo 15 V (lớn hơn 6 V) để không làm hỏng vôn kế.',
-              en: 'Dry your hands completely before touching electrical gear, and select the 15 V scale (above 6 V) so the voltmeter is not damaged.'
+              vi: 'Chọn thang lớn hơn giá trị cần đo: 15 V cho nguồn 6 V. Nguồn pin 6 V rất yếu, nhưng luôn lau khô tay để thành thói quen, vì với điện 220 V tay ướt có thể chết người.',
+              en: 'Pick a scale larger than what you measure: 15 V for a 6 V source. A 6 V battery is very weak, but always dry your hands so that it becomes a habit, because with 220 V mains wet hands can be deadly.'
             },
             options: [
               {
-                text: { vi: 'Cứ để tay ướt vì 6 V nhỏ, và chọn thang 3 V cho kim lệch nhiều dễ đọc', en: 'Keep hands wet since 6 V is low, and pick the 3 V scale for bigger deflection' },
-                feedback: { vi: 'Không bao giờ thao tác điện khi tay ướt, và đo 6 V bằng thang 3 V sẽ làm hỏng vôn kế.', en: 'Never handle electrical gear with wet hands, and 6 V exceeds the 3 V scale.' }
+                text: { vi: 'Để tay ướt vì 6 V nhỏ, chọn thang 3 V', en: 'Leave hands wet as 6 V is low; use the 3 V scale' },
+                feedback: { vi: '6 V quá thang 3 V nên dễ hỏng vôn kế. Tay ướt cũng phải lau, dù nguồn nhỏ.', en: '6 V is beyond the 3 V scale and may damage the meter. Wet hands must be dried too, even with a small source.' }
               },
               {
-                text: { vi: 'Lau thật khô tay và chọn thang đo 15 V lớn hơn 6 V', en: 'Dry hands thoroughly and choose the 15 V scale above 6 V' },
+                text: { vi: 'Lau khô tay rồi chọn thang đo 15 V', en: 'Dry your hands, then use the 15 V scale' },
                 correct: true,
-                feedback: { vi: 'Chính xác! Tay khô đảm bảo an toàn điện và thang 15 V bảo vệ kim vôn kế khỏi quá tải.', en: 'Correct! Dry hands keep you safe and the 15 V scale prevents overloading the meter.' }
+                feedback: { vi: 'Đúng: tay khô là thói quen bắt buộc, và 15 V lớn hơn 6 V nên kim không quá thang.', en: 'Right: dry hands are a must, and 15 V is more than 6 V, so the needle stays on the scale.' }
               },
               {
-                text: { vi: 'Cắm thẳng dây vôn kế vào ổ điện lưới 220 V để kiểm tra trước', en: 'Plug the voltmeter leads directly into the 220 V wall outlet to test it' },
-                feedback: { vi: 'Tuyệt đối cấm chạm hay cắm dụng cụ thí nghiệm vào ổ điện lưới 220 V!', en: 'Never plug school lab meters into a 220 V wall outlet!' }
+                text: { vi: 'Lau khô tay rồi chọn thang 3 V cho dễ đọc', en: 'Dry your hands, then use the 3 V scale to read easily' },
+                feedback: { vi: 'Lau tay là đúng, nhưng 6 V vượt thang 3 V nên có thể làm hỏng vôn kế.', en: 'Drying your hands is right, but 6 V is beyond the 3 V scale and may damage the meter.' }
               }
             ]
           },
@@ -570,21 +584,21 @@
             type: 'open',
             kind: 'real-world',
             prompt: {
-              vi: 'Cuối tiết thực hành hoá học, nhóm em thấy trên bàn có một lọ dung dịch bị bong mất nhãn và một cốc dung dịch NaOH còn thừa. Hãy nêu 2 việc cần làm đúng quy tắc an toàn.',
-              en: 'At the end of chemistry lab, your group spots a bottle whose label peeled off and a beaker of leftover NaOH solution. State 2 safe actions to take.'
+              vi: 'Nước đổ lan tới bộ nguồn đang cắm ở ổ 220 V; trên bàn còn ít dung dịch NaOH thừa. Tú nói: “Rút phích cắm ra rồi lau. NaOH thì đổ vào bồn rửa.” Con nhận xét từng ý.',
+              en: 'Spilled water has reached a power supply plugged into a 220 V socket; some spare NaOH solution is on the bench. Tu says: “Pull out the plug, then wipe up. Pour the NaOH down the sink.” Comment on each idea.'
             },
             explain: {
-              vi: 'Tuyệt đối không dùng hay ngửi thử lọ mất nhãn và không đổ NaOH thừa ngược lại lọ gốc; báo ngay giáo viên để kiểm tra và hướng dẫn xử lí đúng quy định.',
-              en: 'Never use or sniff the unlabeled bottle and never pour leftover NaOH back into the stock bottle; notify the teacher for proper inspection and disposal.'
+              vi: 'Thấy nước gần điện 220 V thì lùi ra và gọi thầy cô, không chạm vào gì. Người lớn ngắt điện trước. Hoá chất thừa luôn để thầy cô thu gom.',
+              en: 'When water is near 220 V mains, step back and call the teacher; touch nothing. An adult cuts the power first. Leftover chemicals are always collected by the teacher.'
             },
             model: {
-              vi: '1) Không sử dụng, không chạm tay hay ngửi thử lọ bị mất nhãn mà báo ngay cho giáo viên biết. 2) Không đổ dung dịch NaOH còn thừa trở lại lọ gốc mà thu gom, xử lí theo đúng hướng dẫn của giáo viên.',
-              en: '1) Do not use, touch, or sniff the unlabeled bottle; report it to the teacher right away. 2) Do not pour leftover NaOH back into the stock bottle; dispose of it following the teacher’s instructions.'
+              vi: 'Ý đầu sai và nguy hiểm: nước dẫn điện, chạm vào phích cắm hay vũng nước đều có thể bị giật. Con lùi ra, nhắc bạn tránh xa và gọi thầy cô; thầy cô ngắt điện ở cầu dao trước rồi mới lau. Ý sau cũng sai: NaOH ăn mòn, không tự đổ vào bồn rửa hay đổ lại lọ; để thầy cô thu gom.',
+              en: 'The first idea is wrong and dangerous: water conducts electricity, so touching the plug or the puddle can give a shock. Step back, keep others away and call the teacher, who switches off the power at the breaker first. The second is wrong too: NaOH is corrosive; do not pour it down the sink or back into the bottle; the teacher collects it.'
             },
             points: [
-              { vi: 'Không dùng, không ngửi thử lọ mất nhãn và báo ngay cho giáo viên.', en: 'Do not use or sniff the unlabeled bottle; notify the teacher immediately.' },
-              { vi: 'Không đổ dung dịch NaOH thừa trở lại lọ gốc.', en: 'Do not pour leftover NaOH solution back into the stock bottle.' },
-              { vi: 'Thu gom, xử lí hoá chất thừa và rửa sạch dụng cụ theo hướng dẫn của giáo viên.', en: 'Dispose of leftovers and clean glassware according to teacher instructions.' }
+              { vi: 'Không chạm phích cắm, bộ nguồn hay vũng nước, vì nước dẫn điện nên có thể bị giật.', en: 'Do not touch the plug, the power supply or the puddle: water conducts electricity, so you could get a shock.' },
+              { vi: 'Lùi ra, gọi thầy cô; thầy cô ngắt điện ở cầu dao trước rồi mới lau.', en: 'Step back and call the teacher, who switches off the power at the breaker before wiping up.' },
+              { vi: 'NaOH thừa: không đổ bồn rửa, không đổ lại lọ; để thầy cô thu gom.', en: 'Spare NaOH: not down the sink, not back in the bottle; the teacher collects it.' }
             ]
           }
         ]
@@ -598,18 +612,18 @@
           },
           {
             id: 'c8ls-r2',
-            front: { vi: 'Xử lí hoá chất còn thừa sau thí nghiệm thế nào?', en: 'How should you handle leftover chemicals after a lab?' },
-            back: { vi: 'Không đổ trở lại bình chứa gốc; xử lí theo đúng hướng dẫn của giáo viên.', en: 'Never pour them back into stock bottles; dispose of them as the teacher directs.' }
+            front: { vi: 'Gặp lọ mất nhãn hoặc hoá chất còn thừa sau thí nghiệm phải làm gì?', en: 'What should you do with an unlabeled bottle or leftover chemicals?' },
+            back: { vi: 'Lọ mất nhãn: không mở, không ngửi, không tự đổ, báo thầy cô. Hoá chất thừa: không đổ lại lọ gốc, xử lí theo thầy cô.', en: 'Unlabeled bottle: never open, sniff, or pour; tell the teacher. Leftovers: never return to stock; follow teacher disposal rules.' }
           },
           {
             id: 'c8ls-r3',
-            front: { vi: 'Khi đun ống nghiệm trên đèn cồn cần nhớ 3 điểm nào?', en: 'What 3 rules apply when heating a test tube over a burner?' },
+            front: { vi: 'Khi thầy cô đun ống nghiệm trên đèn cồn cần nhớ 3 điểm nào?', en: 'What 3 rules apply when the teacher heats a test tube over an alcohol lamp?' },
             back: { vi: 'Kẹp ở 1/3 từ miệng ống, hướng miệng về phía không có người, hơ đều rồi đun ở 2/3 ngọn lửa từ dưới lên.', en: 'Clamp 1/3 from the rim, point away from people, warm evenly, then heat at 2/3 flame height.' }
           },
           {
             id: 'c8ls-r4',
             front: { vi: 'Chốt đỏ và chốt đen ở đầu ra DC của biến áp nguồn là cực nào?', en: 'Which poles are the red and black DC terminals on a power supply?' },
-            back: { vi: 'Chốt màu đỏ là cực dương (+), chốt màu đen là cực âm (–); điện áp đầu ra DC nhỏ an toàn (3–24 V).', en: 'Red is positive (+) and black is negative (–), supplying safe low-voltage DC (3–24 V).' }
+            back: { vi: 'Chốt màu đỏ là cực dương (+), chốt màu đen là cực âm (–); đầu ra là điện áp DC nhỏ (3–24 V). Chỉ thầy cô cắm biến áp vào ổ 220 V.', en: 'Red is positive (+) and black is negative (–); the output is low-voltage DC (3–24 V). Only the teacher plugs the supply into the 220 V socket.' }
           },
           {
             id: 'c8ls-r5',
@@ -618,8 +632,8 @@
           },
           {
             id: 'c8ls-r6',
-            front: { vi: 'Joulemeter đo những đại lượng nào và có các nút gì?', en: 'What does a joulemeter measure and what are its buttons?' },
-            back: { vi: 'Đo dòng điện, điện áp, công suất và năng lượng điện; gồm nút Start, nút cài đặt đại lượng và nút Reset về 0.', en: 'Measures current, voltage, power, and electrical energy; buttons are Start, mode/setting, and Reset to 0.' }
+            front: { vi: 'Acid dính da hay bắn vào mắt thì làm gì? Thầy cô pha loãng acid đặc thế nào?', en: 'What do you do if acid gets on skin or in the eyes? How does the teacher dilute concentrated acid?' },
+            back: { vi: 'Dính da: rửa ngay dưới vòi nước chảy nhiều phút. Vào mắt: rửa nước sạch ít nhất 15 phút, giữ mi mắt mở, rồi đi khám. Báo thầy cô ngay. Pha loãng: chỉ thầy cô rót từ từ acid vào nước, không bao giờ ngược lại.', en: 'On skin: rinse at once under running water for many minutes. In the eyes: rinse with clean water for at least 15 minutes, eyelids open, then get medical help. Tell the teacher at once. Diluting: only the teacher pours acid slowly into water, never the reverse.' }
           }
         ]
       }
