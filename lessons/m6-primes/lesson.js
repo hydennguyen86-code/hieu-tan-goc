@@ -9,12 +9,15 @@
   var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
   var INK = '#1e293b', MUTED = '#64748b', GREEN = '#15803d', GREEN_L = '#dcfce7', ORANGE = '#c2410c', ORANGE_L = '#ffedd5',
     GREY = '#64748b', GREY_L = '#e2e8f0', PURPLE = '#7c3aed', RED = '#dc2626';
+  /* Notes for this version: between the two branches of a tree the figures now write "·", as the text does. Type in the figures is at
+   * least 21 (Vietnamese, shared) and 18 (English) at width 400. Lines with class "strike" are meant to run over the number they cross out. */
   var CROSS = { 2: '#2563eb', 3: '#ea580c', 5: '#9333ea', 7: '#db2777' };
 
   function isPrime(n) { if (n < 2) return false; for (var d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; }
   function ln(x1, y1, x2, y2, color, w, dash) {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + (w || 3) + '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
   }
+  function strike(x1, y1, x2, y2, color) { return ln(x1, y1, x2, y2, color, 3).replace('<line ', '<line class="strike" '); }
   /* plain label, same in both languages (numbers, equations) */
   function L(x, y, s, color, size, anchor, weight) {
     return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 18) + '" font-weight="' + (weight || 800) + '" fill="' + (color || INK) + '">' + s + '</text>';
@@ -33,20 +36,20 @@
   var TREES_CHECKED = [];
   function tree(t, o) {
     o = o || {};
-    var R = o.r || 19, size = o.size || 18, s = '';
+    var R = o.r || 21, size = o.size || 23, s = '';
     (function walk(n) {
       if (n.l || n.r) {
         if (!n.l || !n.r || n.l.v * n.r.v !== n.v) throw new Error('m6-primes: factor tree node ' + n.v + ' is not the product of its children');
         TREES_CHECKED.push(n.v + '=' + n.l.v + '×' + n.r.v);
         s += ln(n.x, n.y + R, n.l.x, n.l.y - R, MUTED, 2.5) + ln(n.x, n.y + R, n.r.x, n.r.y - R, MUTED, 2.5);
-        if (!o.noX) s += L((n.l.x + n.r.x) / 2, n.l.y + 6, '×', MUTED, 18, 'middle', 700);
+        s += L((n.l.x + n.r.x) / 2, n.l.y + 8, '·', MUTED, 28);
         walk(n.l); walk(n.r);
       }
     })(t);
     (function nodes(n) {
-      var p = isPrime(n.v), warn = o.warn === n.v && !(n.l || n.r);
-      s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + R + '" fill="' + (p ? GREEN_L : ORANGE_L) + '" stroke="' + (warn ? RED : (p ? GREEN : ORANGE)) + '" stroke-width="' + (warn ? 4 : 3) + '"/>';
-      s += L(n.x, n.y + Math.round(size * 0.36), String(n.v), p ? '#14532d' : '#9a3412', String(n.v).length > 2 ? size - 2 : size);
+      var p = isPrime(n.v);
+      s += '<circle cx="' + n.x + '" cy="' + n.y + '" r="' + R + '" fill="' + (p ? GREEN_L : ORANGE_L) + '" stroke="' + (p ? GREEN : ORANGE) + '" stroke-width="3"/>';
+      s += L(n.x, n.y + Math.round(size * 0.36), String(n.v), p ? '#14532d' : '#9a3412', size);
       if (n.l) { nodes(n.l); nodes(n.r); }
     })(t);
     return s;
@@ -55,48 +58,48 @@
 
   /* ---------- hook: 12 makes rectangles, 13 only one row ---------- */
   var figHook = card(
-    grid(40, 40, 3, 4, 28, 10, '#a78bfa', '#4c1d95') + L(82, 140, '12 = 3 · 4', INK, 18) +
-    grid(222, 52, 2, 6, 28, 10, '#a78bfa', '#4c1d95') + L(292, 140, '12 = 2 · 6', INK, 18) +
+    grid(40, 40, 3, 4, 28, 10, '#a78bfa', '#4c1d95') + L(82, 140, '12 = 3 · 4', INK, 23) +
+    grid(222, 52, 2, 6, 28, 10, '#a78bfa', '#4c1d95') + L(292, 140, '12 = 2 · 6', INK, 23) +
     ln(20, 160, 380, 160, '#cbd5e1', 2, '6 5') +
     (function () { var s = ''; for (var i = 0; i < 13; i++) s += dot(56 + i * 24, 186, 9, '#fdba74', '#9a3412'); return s; })() +
-    L(200, 228, '13 = ? · ?', RED, 20), 240);
+    L(200, 228, '13 = ? · ?', RED, 24), 240);
 
   /* ---------- chain 1: counting divisors ---------- */
   var pic7 = card(
     (function () { var s = ''; for (var i = 0; i < 7; i++) s += dot(60 + i * 34, 44, 12, '#86efac', GREEN); return s; })() +
-    T(200, 90, '1 hàng 7 chấm: được', '1 row of 7: works', { size: 18, weight: 800, fill: GREEN }) +
+    T(200, 88, '1 hàng 7 chấm: được', '1 row of 7: works', { size: 22, weight: 800, fill: GREEN }) +
     (function () {
       var s = '';
-      for (var i = 0; i < 4; i++) s += dot(60 + i * 34, 128, 12, '#86efac', GREEN);
-      for (var j = 0; j < 3; j++) s += dot(60 + j * 34, 162, 12, '#86efac', GREEN);
-      return s + '<circle cx="162" cy="162" r="12" fill="none" stroke="' + RED + '" stroke-width="3" stroke-dasharray="4 4"/>';
+      for (var i = 0; i < 4; i++) s += dot(60 + i * 34, 140, 12, '#86efac', GREEN);
+      for (var j = 0; j < 3; j++) s += dot(60 + j * 34, 174, 12, '#86efac', GREEN);
+      return s + '<circle cx="162" cy="174" r="12" fill="none" stroke="' + RED + '" stroke-width="3" stroke-dasharray="4 4"/>';
     })() +
-    T(290, 140, '2 hàng: thiếu 1', '2 rows: 1 short', { size: 18, weight: 800, fill: RED }) +
-    T(200, 206, 'ước của 7: 1 và 7', 'divisors of 7: 1 and 7', { size: 18, weight: 800, fill: INK }), 240);
+    T(290, 152, '2 hàng: thiếu 1', '2 rows: 1 short', { size: 22, weight: 800, fill: RED }) +
+    T(200, 220, 'ước của 7: 1 và 7', 'divisors of 7: 1 and 7', { size: 22, weight: 800, fill: INK }), 256);
 
   var pic12 = card(
-    grid(30, 40, 2, 6, 26, 10, '#fdba74', '#9a3412') + L(95, 104, '2 · 6', INK, 18) +
-    grid(250, 32, 3, 4, 26, 10, '#fdba74', '#9a3412') + L(289, 120, '3 · 4', INK, 18) +
-    T(200, 160, 'ước của 12:', 'divisors of 12:', { size: 18, weight: 800, fill: INK }) +
-    L(200, 216, '1; 2; 3; 4; 6; 12', ORANGE, 21), 240);
+    grid(30, 40, 2, 6, 26, 10, '#fdba74', '#9a3412') + L(95, 104, '2 · 6', INK, 23) +
+    grid(250, 32, 3, 4, 26, 10, '#fdba74', '#9a3412') + L(289, 120, '3 · 4', INK, 23) +
+    T(200, 160, 'ước của 12:', 'divisors of 12:', { size: 22, weight: 800, fill: INK }) +
+    L(200, 216, '1; 2; 3; 4; 6; 12', ORANGE, 24), 240);
 
   function house(x, w, fill, stroke, title, sub, nums) {
     var cx = x + w / 2;
     return '<path d="M' + (x - 6) + ',58 L' + cx + ',14 L' + (x + w + 6) + ',58 Z" fill="' + stroke + '"/>' + box(x, 56, w, 154, fill, stroke, 8) +
-      T(cx, 84, title[0], title[1], { size: 18, weight: 800, fill: stroke }) +
-      T(cx, 132, sub[0], sub[1], { size: 18, weight: 700, fill: INK }) + L(cx, 190, nums, INK, 19);
+      T(cx, 86, title[0], title[1], { size: 22, weight: 800, fill: stroke }) +
+      T(cx, 138, sub[0], sub[1], { size: 22, weight: 700, fill: INK }) + L(cx, 196, nums, INK, 21);
   }
-  var picHouses = card(house(16, 172, GREEN_L, GREEN, ['Số nguyên tố', 'Prime'], ['đúng 2 ước', 'exactly 2 divisors'], '2; 3; 5; 7; 11') +
-    house(212, 172, ORANGE_L, ORANGE, ['Hợp số', 'Composite'], ['nhiều hơn 2 ước', 'more than 2 divisors'], '4; 6; 8; 9; 10'), 220);
+  var picHouses = card(house(16, 172, GREEN_L, GREEN, ['Số nguyên tố', 'Prime'], ['đúng 2 ước', 'just 2 divisors'], '2; 3; 5; 7; 11') +
+    house(212, 172, ORANGE_L, ORANGE, ['Hợp số', 'Composite'], ['trên 2 ước', 'over 2 divisors'], '4; 6; 8; 15'), 220);
 
   var pic01 = card(
     '<circle cx="100" cy="62" r="34" fill="' + GREY_L + '" stroke="' + GREY + '" stroke-width="3"/>' + L(100, 76, '1', GREY, 38) +
-    T(100, 128, 'chỉ 1 ước', 'only 1 divisor', { size: 18, weight: 800, fill: INK }) +
+    T(100, 128, 'chỉ 1 ước', 'only 1 divisor', { size: 22, weight: 800, fill: INK }) +
     '<circle cx="300" cy="62" r="34" fill="' + GREY_L + '" stroke="' + GREY + '" stroke-width="3"/>' + L(300, 76, '0', GREY, 38) +
-    L(300, 124, '0 = 2 · 0 = 3 · 0 …', INK, 18) +
-    T(300, 152, 'vô số ước', 'endless divisors', { size: 18, weight: 800, fill: INK }) +
-    ln(200, 24, 200, 166, '#cbd5e1', 2, '6 5') +
-    T(200, 198, 'không là số nguyên tố, không là hợp số', 'neither prime nor composite', { size: 18, weight: 800, fill: GREY }), 230);
+    T(300, 128, 'vô số ước', 'endless divisors', { size: 22, weight: 800, fill: INK }) +
+    L(300, 180, '0 = 2 · 0', INK, 23) + L(300, 208, '0 = 3 · 0 …', INK, 23) +
+    ln(200, 24, 200, 212, '#cbd5e1', 2, '6 5') +
+    T(200, 246, 'không nguyên tố, không hợp số', 'neither prime nor composite', { size: 22, weight: 800, fill: '#475569' }), 280);
 
   /* ---------- chain 2: sieve of Eratosthenes on 1–50 ---------- */
   function sieveCard(used, final) {
@@ -106,10 +109,10 @@
       var by = null;
       used.forEach(function (p) { if (!by && n > p && n % p === 0) by = p; });
       var circled = used.indexOf(n) >= 0 || (final && isPrime(n));
-      if (n === 1) s += L(cx, cy + 6, '1', '#94a3b8', 18) + ln(cx - 12, cy + 9, cx + 12, cy - 9, GREY, 3);
-      else if (circled) s += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="' + GREEN_L + '" stroke="' + GREEN + '" stroke-width="3"/>' + L(cx, cy + 6, String(n), '#14532d', 18);
-      else if (by) s += L(cx, cy + 6, String(n), '#94a3b8', 18, 'middle', 700) + ln(cx - 13, cy + 9, cx + 13, cy - 9, CROSS[by], 3);
-      else s += L(cx, cy + 6, String(n), INK, 18);
+      if (n === 1) s += L(cx, cy + 6, '1', '#64748b', 21) + strike(cx - 13, cy + 9, cx + 13, cy - 9, GREY);
+      else if (circled) s += '<circle cx="' + cx + '" cy="' + cy + '" r="16" fill="' + GREEN_L + '" stroke="' + GREEN + '" stroke-width="3"/>' + L(cx, cy + 6, String(n), '#14532d', 21);
+      else if (by) s += L(cx, cy + 6, String(n), '#64748b', 21, 'middle', 700) + strike(cx - 14, cy + 9, cx + 14, cy - 9, CROSS[by]);
+      else s += L(cx, cy + 6, String(n), INK, 21);
     }
     return card(s, 220);
   }
@@ -121,74 +124,67 @@
     '<circle cx="200" cy="76" r="26" fill="' + GREEN_L + '" stroke="' + GREEN + '" stroke-width="3"/>' + L(200, 87, '2', '#14532d', 30) +
     L(262, 86, '· 6', INK, 30) +
     arrowR(200, 150, 200, 110, GREEN) +
-    T(200, 176, 'số nguyên tố', 'a prime number', { size: 18, weight: 800, fill: GREEN }), 220);
+    T(200, 178, 'số nguyên tố', 'a prime number', { size: 22, weight: 800, fill: GREEN }), 220);
 
   var tree60a = N(60, 200, 32, N(6, 120, 98, N(2, 80, 166), N(3, 160, 166)), N(10, 280, 98, N(2, 240, 166), N(5, 320, 166)));
   var picTree60a = card(tree(tree60a), 220);
-  var tree60b = N(60, 90, 30, N(2, 46, 82), N(30, 140, 82, N(2, 96, 134), N(15, 190, 134, N(3, 146, 186), N(5, 236, 186))));
-  var picTree60b = card(tree(tree60b) + L(322, 56, '2 · 2 · 3 · 5', GREEN, 20) +
-    T(322, 96, 'vẫn bốn lá ấy', 'the same four leaves', { size: 18, weight: 700, fill: INK }), 220);
+  var tree60b = N(60, 64, 38, N(2, 30, 96), N(30, 108, 96, N(2, 74, 154), N(15, 152, 154, N(3, 118, 212), N(5, 196, 212))));
+  var picTree60b = card(tree(tree60b) + L(290, 64, '2 · 2 · 3 · 5', GREEN, 27) +
+    T(290, 112, 'vẫn bốn lá ấy', 'same 4 leaves', { size: 23, weight: 800, fill: INK }), 246);
   var picCompact = card(
     L(200, 64, '60 = 2 · 2 · 3 · 5', INK, 26) + arrowR(200, 82, 200, 116, PURPLE) +
     L(200, 160, '60 = 2² · 3 · 5', GREEN, 32) +
-    T(200, 198, 'từ bé đến lớn, viết gọn bằng luỹ thừa', 'smallest first, repeats as a power', { size: 18, weight: 700, fill: PURPLE }), 230);
+    T(200, 200, 'từ bé đến lớn, gộp luỹ thừa', 'smallest first, repeats as a power', { size: 22, weight: 700, fill: PURPLE }), 230);
 
   /* column method (sơ đồ cột) for 60 */
   var picColumn = (function () {
     var rows = [[60, 2], [30, 2], [15, 3], [5, 5], [1, null]], s = '';
-    s += ln(150, 14, 150, 200, INK, 3);
+    s += ln(96, 14, 96, 206, INK, 3);
     rows.forEach(function (r, i) {
       var y = 38 + i * 38;
-      s += L(136, y, String(r[0]), INK, 21, 'end');
-      if (r[1]) s += L(166, y, String(r[1]), GREEN, 21, 'start');
+      s += L(82, y, String(r[0]), INK, 24, 'end');
+      if (r[1]) s += L(112, y, String(r[1]), GREEN, 24, 'start');
     });
-    s += T(300, 46, 'sơ đồ cột', 'column method', { size: 18, weight: 800, fill: PURPLE });
-    s += L(300, 112, '60 = 2² · 3 · 5', GREEN, 22);
-    s += T(300, 160, 'chia đến khi còn 1', 'divide until 1 is left', { size: 18, weight: 700, fill: INK });
+    s += T(268, 48, 'sơ đồ cột', 'column method', { size: 22, weight: 800, fill: PURPLE });
+    s += L(268, 116, '60 = 2² · 3 · 5', GREEN, 26);
+    s += T(268, 166, 'chia đến khi còn 1', 'divide until 1 is left', { size: 22, weight: 700, fill: INK });
     return card(s, 220);
   })();
 
   var tree72 = N(72, 200, 30, N(8, 120, 92, N(2, 80, 154), N(4, 160, 154, N(2, 128, 212), N(2, 192, 212))), N(9, 290, 92, N(3, 250, 154), N(3, 330, 154)));
   var picTree72 = card(tree(tree72), 240);
 
-  var tree90 = N(90, 200, 34, N(2, 130, 100), N(45, 270, 100, N(5, 220, 168), N(9, 320, 168)));
-  var picTree90 = card(tree(tree90, { warn: 9 }) + L(358, 150, '?', RED, 26) + L(90, 186, '90 = 2 · 5 · 9', INK, 19), 220);
+  var tree90 = N(90, 200, 30, N(2, 120, 88), N(45, 270, 88, N(3, 215, 146), N(15, 325, 146, N(3, 285, 200), N(5, 365, 200))));
+  var picTree90 = card(tree(tree90) + L(114, 214, '90 = 2 · 3 · 5 ?', RED, 23), 236);
 
-  /* ---------- summary map ---------- */
+  /* 111 as three digit cards, no hint of a sum */
+  var pic111 = card([0, 1, 2].map(function (i) { return box(98 + i * 70, 18, 60, 72, '#ede9fe', PURPLE, 12) + L(128 + i * 70, 68, '1', '#4c1d95', 42); }).join('') +
+    T(200, 124, 'Số nguyên tố hay hợp số?', 'Prime or composite?', { size: 23, weight: 800, fill: INK }), 164);
+
+  /* ---------- summary map: four bands ---------- */
   var figMap = (function () {
-    var s = '';
-    s += box(10, 10, 185, 182, GREEN_L, GREEN) + T(102, 38, 'Số nguyên tố', 'Prime', { size: 18, weight: 800, fill: GREEN });
-    for (var i = 0; i < 7; i++) s += dot(36 + i * 22, 92, 8, '#86efac', GREEN);
-    s += T(102, 128, 'đúng 2 ước', 'exactly 2 divisors', { size: 18, weight: 700, fill: INK }) + L(96, 176, '2; 3; 5; 7; 11', INK, 18);
-    s += box(205, 10, 185, 182, ORANGE_L, ORANGE) + T(297, 38, 'Hợp số', 'Composite', { size: 18, weight: 800, fill: ORANGE });
-    s += grid(264, 72, 2, 4, 22, 8, '#fdba74', '#9a3412');
-    s += T(297, 128, 'nhiều hơn 2 ước', 'more than 2 divisors', { size: 18, weight: 700, fill: INK }) + L(303, 176, '4; 6; 8; 9; 10', INK, 18);
-    s += box(10, 208, 185, 182, '#f1f5f9', GREY);
-    s += '<circle cx="66" cy="272" r="28" fill="' + GREY_L + '" stroke="' + GREY + '" stroke-width="3"/>' + L(66, 284, '0', GREY, 32);
-    s += '<circle cx="138" cy="272" r="28" fill="' + GREY_L + '" stroke="' + GREY + '" stroke-width="3"/>' + L(138, 284, '1', GREY, 32);
-    s += T(102, 342, 'không là cả hai', 'neither', { size: 18, weight: 800, fill: GREY });
-    s += box(205, 208, 185, 182, '#f5f3ff', PURPLE);
-    s += tree(N(60, 297, 238, N(6, 255, 280, N(2, 233, 324), N(3, 274, 324)), N(10, 339, 280, N(2, 320, 324), N(5, 361, 324))), { r: 17, size: 18, noX: true });
-    s += L(297, 374, '2² · 3 · 5', GREEN, 20);
-    s += '<circle cx="200" cy="200" r="38" fill="#ffffff" stroke="' + PURPLE + '" stroke-width="3"/>' + T(200, 198, 'số ước?', 'divisors?', { size: 18, weight: 800, fill: PURPLE });
-    return card(s, 400);
+    function band(y, h, fill, stroke) { return box(10, y, 380, h, fill, stroke, 12); }
+    function lab(x, y, vi, en, fill) { return T(x, y, vi, en, { size: 23, weight: 800, fill: fill }); }
+    var s = band(10, 86, '#f0fdf4', GREEN) + grid(28, 53, 1, 7, 21, 8, '#86efac', GREEN) + lab(276, 46, 'Nguyên tố: 2 ước', 'Prime: 2 divisors', GREEN);
+    s += band(106, 86, '#fff7ed', ORANGE) + grid(44, 138, 2, 4, 24, 8.5, '#fdba74', ORANGE) + lab(262, 142, 'Hợp số: hơn 2 ước', 'Composite: over 2', ORANGE);
+    s += band(202, 86, '#f8fafc', '#475569');
+    [0, 1].forEach(function (n) { s += '<circle cx="' + (48 + n * 56) + '" cy="245" r="22" fill="' + GREY_L + '" stroke="#475569" stroke-width="3"/>' + L(48 + n * 56, 253, String(n), '#475569', 25); });
+    s += lab(262, 238, 'không là cả hai', 'neither kind', '#475569');
+    s += band(298, 96, '#f5f3ff', PURPLE) + L(200, 328, '60 = 2² · 3 · 5', PURPLE, 27) + lab(200, 356, 'mọi lá là số nguyên tố', 'every leaf is prime', INK);
+    return card(s, 406);
   })();
 
-  /* ---------- apply: 30 cakes in 5 boxes of 6 ---------- */
-  var figBoxes = (function () {
-    var s = '';
-    for (var i = 0; i < 5; i++) { s += box(24, 18 + i * 38, 176, 32, '#fef3c7', '#b45309', 8); for (var j = 0; j < 6; j++) s += dot(42 + j * 28, 34 + i * 38, 10, '#fbbf24', '#92400e'); }
-    s += L(305, 84, '30 = 2 · 3 · 5', INK, 22);
-    s += T(305, 132, '5 hộp, mỗi hộp 6', '5 boxes of 6', { size: 18, weight: 800, fill: '#92400e' });
-    return card(s, 220);
-  })();
+  /* ---------- apply: 30 cakes, some closed boxes (how many, and how full, is the question) ---------- */
+  var figBoxes = card(grid(38, 34, 3, 10, 36, 14, '#fbbf24', '#92400e') +
+    [0, 1, 2].map(function (i) { var x = 58 + i * 104; return box(x, 142, 76, 48, '#fde9c8', '#92400e', 6) + box(x - 6, 132, 88, 16, '#d6a35c', '#92400e', 5) + L(x + 38, 176, '?', ORANGE, 28); }).join('') +
+    T(200, 222, '30 bánh, các hộp bằng nhau', '30 cakes, equal boxes', { size: 23, weight: 800, fill: INK }), 262);
 
   function q(s, en) { return { vi: s, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'm6-primes',
-    version: 3,
+    version: 4,
     minutes: 25,
     summary: q('Vì sao 12 bạn xếp được nhiều kiểu hàng đều nhau, còn 13 bạn thì không? Đếm số ước sẽ trả lời.', 'Why can 12 children stand in equal rows in several ways, but 13 cannot? Counting divisors tells us.'),
 
@@ -241,9 +237,9 @@
         widget: 'm6-primes/prime-lab',
         tasks: [
           { id: 'sieve-2', auto: true, text: q('Ở chế độ Sàng số, bấm số 2. Những số nào bị gạch? Vì sao chúng là hợp số?', 'In Number sieve, press 2. Which numbers get crossed out? Why are they composite?') },
-          { id: 'sieve-all', auto: true, text: q('Bấm tiếp 3, 5, 7 cho đến khi máy báo xong. Từ 1 đến 100 có bao nhiêu số nguyên tố?', 'Go on with 3, 5 and 7 until the lab says it is done. How many primes are there from 1 to 100?') },
-          { id: 'tree-60', auto: true, text: q('Ở chế độ Cây thừa số, chọn 60 rồi bấm các số nguyên tố đến khi mọi lá là số nguyên tố.', 'In Factor tree, choose 60 and press primes until every leaf is prime.') },
-          { id: 'tree-again', auto: true, text: q('Làm lại cây của cùng một số nhưng bấm số chia theo thứ tự khác. Kết quả có đổi không?', 'Grow the tree for the same number again, pressing the primes in another order. Does the result change?') }
+          { id: 'sieve-all', auto: true, text: q('Khoanh 3, 5, 7. Trước mỗi lần, đoán số đầu tiên bị gạch thêm, không tính số đã gạch. Cần đúng ngay lần đầu ở hai số.', 'Circle 3, 5 and 7. Before each one, predict the first number newly crossed out. You need two right first time.') },
+          { id: 'tree-60', auto: true, text: q('Ở chế độ Cây thừa số, chọn 60 và tách, không bấm nhầm số nào. Khi mọi lá là số nguyên tố, bấm “Cây đã xong”.', 'In Factor tree, choose 60 and split it with no wrong press. When every leaf is prime, press “Tree finished”.') },
+          { id: 'tree-again', auto: true, text: q('Tách lại đúng số ấy theo thứ tự khác, cũng không bấm nhầm. Kết quả có đổi không?', 'Split the same number again in another order, again with no wrong press. Does the result change?') }
         ]
       },
 
@@ -255,7 +251,7 @@
               text: q('7 chấm chỉ xếp được một hàng. 7 chỉ có hai ước là 1 và 7.', '7 dots fit only in one row. 7 has just two divisors: 1 and 7.') },
             { svg: pic12, alt: q('12 chấm xếp thành 2 hàng 6 và 3 hàng 4. Ước của 12 là 1, 2, 3, 4, 6, 12.', '12 dots as 2 rows of 6 and 3 rows of 4. The divisors of 12 are 1, 2, 3, 4, 6, 12.'),
               text: q('12 chấm xếp được nhiều hình chữ nhật, vì 12 có tới sáu ước.', '12 dots make several rectangles, because 12 has six divisors.') },
-            { svg: picHouses, alt: q('Hai ngôi nhà. Nhà số nguyên tố, đúng 2 ước: 2, 3, 5, 7, 11. Nhà hợp số, nhiều hơn 2 ước: 4, 6, 8, 9, 10.', 'Two houses. Prime house, exactly 2 divisors: 2, 3, 5, 7, 11. Composite house, more than 2 divisors: 4, 6, 8, 9, 10.'),
+            { svg: picHouses, alt: q('Hai ngôi nhà. Nhà số nguyên tố, đúng 2 ước: 2, 3, 5, 7, 11. Nhà hợp số, trên 2 ước: 4, 6, 8, 15.', 'Two houses. Prime house, just 2 divisors: 2, 3, 5, 7, 11. Composite house, over 2 divisors: 4, 6, 8, 15.'),
               text: q('Số lớn hơn 1 chỉ có hai ước 1 và chính nó là **số nguyên tố**. Có nhiều hơn hai ước là **hợp số**.', 'A number greater than 1 whose only divisors are 1 and itself is **prime**. One with more than two divisors is **composite**.') },
             { svg: pic01, alt: q('Số 1 chỉ có 1 ước. Số 0 bằng 2 nhân 0, bằng 3 nhân 0, nên có vô số ước. Cả hai không là số nguyên tố, không là hợp số.', '1 has only 1 divisor. 0 equals 2 times 0, 3 times 0 and so on, so it has endless divisors. Neither is prime nor composite.'),
               text: q('1 có một ước, 0 có vô số ước. Nên **0 và 1 không là số nguyên tố, cũng không là hợp số**.', '1 has one divisor and 0 has endless divisors. So **0 and 1 are neither prime nor composite**.') }
@@ -263,12 +259,12 @@
           { type: 'check', question: { id: 'c-nine', type: 'mcq',
             prompt: q('Số 9 là số lẻ. Vậy 9 là số nguyên tố hay hợp số?', '9 is an odd number. So is 9 prime or composite?'),
             options: [
-              { text: q('Hợp số, vì 9 có ước 1, 3, 9', 'Composite: its divisors are 1, 3, 9'), correct: true, feedback: q('Chính xác. Ngoài 1 và 9, số 9 còn có ước 3, nên có ba ước.', 'Exactly. Besides 1 and 9, 9 also has the divisor 3, so it has three divisors.') },
-              { text: q('Số nguyên tố, vì 9 là số lẻ', 'Prime, because 9 is odd'), feedback: q('Lẻ hay chẵn không quyết định. 9 = 3 · 3, nên 9 có thêm ước 3.', 'Odd or even does not decide it. 9 = 3 · 3, so 9 has the extra divisor 3.') },
-              { text: q('Không là cả hai, như số 1', 'Neither, just like 1'), feedback: q('Chỉ 0 và 1 mới không là cả hai. 9 lớn hơn 1, nên 9 phải thuộc một trong hai loại.', 'Only 0 and 1 are neither. 9 is greater than 1, so it must be one of the two kinds.') }
+              { text: q('Hợp số, vì 9 có ước 1, 3, 9', 'Composite: 9 has divisors 1, 3, 9'), correct: true, feedback: q('Chính xác. Ngoài 1 và 9, số 9 còn có ước 3, nên có ba ước.', 'Exactly. Besides 1 and 9, 9 also has the divisor 3, so it has three divisors.') },
+              { text: q('Số nguyên tố, vì 9 là số lẻ', 'Prime, because 9 is an odd number'), feedback: q('Lẻ hay chẵn không quyết định. 9 = 3 · 3, nên 9 có thêm ước 3.', 'Odd or even does not decide it. 9 = 3 · 3, so 9 has the extra divisor 3.') },
+              { text: q('Không là cả hai, giống số 1', 'Neither kind, just like number 1'), feedback: q('Số 1 chỉ có một ước. Con đếm xem 9 có mấy ước.', '1 has only one divisor. Count how many 9 has.') }
             ],
             explain: q('Muốn biết, hãy đếm ước. 9 có ba ước nên là hợp số.', 'To decide, count the divisors. 9 has three divisors, so it is composite.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Số lẻ nào cũng là số nguyên tố.”** Sai: 9, 15, 21 đều lẻ nhưng là hợp số. Còn 2 là số chẵn mà lại là số nguyên tố, và là số nguyên tố chẵn duy nhất.', '**“Every odd number is prime.”** Wrong: 9, 15 and 21 are odd but composite. And 2 is even yet prime: it is the only even prime.') },
+          { type: 'callout', kind: 'myth', text: q('**“Số lẻ nào cũng là số nguyên tố.”** Sai: 15, 21 và 25 đều là số lẻ nhưng đều có ước ngoài 1 và chính nó nên là hợp số.', '**“Every odd number is prime.”** Wrong: 15, 21 and 25 are all odd, yet each has extra divisors and is composite.') },
           { type: 'chain', title: q('Sàng Eratosthenes: lọc ra số nguyên tố nhỏ hơn 50', 'The sieve of Eratosthenes: finding the primes below 50'), items: [
             { svg: picSieve1, alt: q('Bảng số từ 1 đến 50. Số 1 bị gạch. Số 2 được khoanh. 4, 6, 8 và mọi số chẵn khác bị gạch màu xanh.', 'A board from 1 to 50. 1 is crossed out. 2 is circled. 4, 6, 8 and every other even number are crossed out in blue.'),
               text: q('Gạch số 1. Khoanh 2, rồi gạch mọi bội của 2 lớn hơn 2, vì chúng có thêm ước 2.', 'Cross out 1. Circle 2, then cross out every multiple of 2 above 2: each has the extra divisor 2.') },
@@ -306,7 +302,7 @@
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ bốn ô quanh câu hỏi “số ước?”. Số nguyên tố: đúng 2 ước, ví dụ 2, 3, 5, 7, 11. Hợp số: nhiều hơn 2 ước, ví dụ 4, 6, 8, 9, 10. Số 0 và 1: không là cả hai. Sơ đồ cây của 60 cho 2² · 3 · 5.', 'A map of four boxes around the question “divisors?”. Prime: exactly 2 divisors, e.g. 2, 3, 5, 7, 11. Composite: more than 2 divisors, e.g. 4, 6, 8, 9, 10. 0 and 1: neither. The factor tree of 60 gives 2² · 3 · 5.'),
+          alt: q('Bốn dải. Số nguyên tố: đúng 2 ước. Hợp số: nhiều hơn 2 ước. Số 0 và 1: không là cả hai. 60 = 2² · 3 · 5: mọi lá là số nguyên tố.', 'Four bands. Prime: exactly 2 divisors. Composite: more than 2 divisors. 0 and 1: neither kind. 60 = 2² · 3 · 5: every leaf is prime.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         links: [
           { lesson: 'm6-divisibility', note: q('Bài trước dạy tìm ước và dấu hiệu chia hết cho 2, 3, 5, 9. Bài này đếm số ước để chia loại, và dùng dấu hiệu chia hết để tìm nhanh một ước khác 1 và chính nó.', 'The last lesson taught finding divisors and the tests for 2, 3, 5 and 9. Here we count divisors to sort numbers, and use those tests to spot a divisor other than 1 and the number itself.') }
@@ -343,51 +339,51 @@
             explain: q('Đếm ước: đúng hai ước là số nguyên tố, nhiều hơn hai là hợp số; 0 và 1 đứng riêng.', 'Count divisors: exactly two means prime, more than two means composite; 0 and 1 stand apart.') },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
-            figure: { svg: picTree90, alt: q('Cây của bạn An: 90 thành 2 nhân 45; 45 thành 5 nhân 9. Lá 9 có viền đỏ và dấu hỏi. An viết 90 = 2 · 5 · 9.', 'An’s tree: 90 into 2 times 45; 45 into 5 times 9. The leaf 9 has a red border and a question mark. An writes 90 = 2 · 5 · 9.') },
-            prompt: q('Bạn An phân tích 90 ra thừa số nguyên tố và viết 90 = 2 · 5 · 9. An sai ở đâu?', 'An factorizes 90 into primes and writes 90 = 2 · 5 · 9. What is An’s mistake?'),
+            figure: { svg: picTree90, alt: q('Sơ đồ cây của 90: 90 tách thành 2 và 45; 45 thành 3 và 15; 15 thành 3 và 5. Dưới hình ghi 90 = 2 · 3 · 5 ?.', 'Factor tree of 90: 90 into 2 and 45; 45 into 3 and 15; 15 into 3 and 5. Below is 90 = 2 · 3 · 5 ?.') },
+            prompt: q('Nhìn cây thừa số của 90, bạn An viết 90 = 2 · 3 · 5. An sai ở đâu?', 'Looking at the factor tree of 90, An writes 90 = 2 · 3 · 5. What is An’s mistake?'),
             options: [
-              { text: q('9 chưa là số nguyên tố, phải tách tiếp', '9 is not prime and must be split again'), correct: true, feedback: q('9 = 3 · 3 nên còn tách được. Kết quả đúng: 90 = 2 · 3² · 5.', '9 = 3 · 3, so it can still be split. The right result is 90 = 2 · 3² · 5.') },
-              { text: q('Không sai, vì 2 · 5 · 9 đúng bằng 90', 'No mistake, since 2 · 5 · 9 is 90'), feedback: q('Tích bằng 90 là chưa đủ. Mọi thừa số còn phải là số nguyên tố, mà 9 có ước 3.', 'A product equal to 90 is not enough. Every factor must be prime, and 9 has the divisor 3.') },
-              { text: q('Sai vì phải bắt đầu tách 90 = 9 · 10', 'Wrong because 90 must start as 9 · 10'), feedback: q('Bắt đầu tách từ đâu cũng được. Lỗi nằm ở lá 9 chưa được tách.', 'You may start splitting anywhere. The mistake is the leaf 9 that was not split.') }
+              { text: q('Bỏ sót một lá 3: tích mới bằng 30', 'Missed one leaf 3: the product is only 30'), correct: true, feedback: q('Cây có hai lá 3 nên phải viết 90 = 2 · 3² · 5. Tích 2 · 3 · 5 chỉ bằng 30.', 'The tree has two 3s, so it must be 90 = 2 · 3² · 5. The product 2 · 3 · 5 is only 30.') },
+              { text: q('Không sai, vì các lá gồm 2, 3 và 5', 'No mistake, since the leaves are 2, 3 and 5'), feedback: q('Con nhân thử 2 · 3 · 5 xem có ra 90 không.', 'Multiply 2 · 3 · 5 and see whether you get 90.') },
+              { text: q('Sai vì phải tách 90 = 9 · 10 trước', 'Wrong because 90 must start as 9 · 10'), feedback: q('Bắt đầu từ 2 · 45 cũng được. Con đếm lại các lá màu xanh.', 'Starting with 2 · 45 is fine. Count the green leaves again.') }
             ],
-            explain: q('Phân tích xong khi mọi thừa số là số nguyên tố.', 'A factorization is finished only when every factor is prime.') },
+            explain: q('Mỗi số nguyên tố xuất hiện bao nhiêu lần ở lá thì phải giữ đủ bấy nhiêu lần trong tích.', 'Each prime must appear in the product as many times as it appears among the leaves.') },
 
           { id: 'p-two', type: 'mcq', kind: 'explain',
-            prompt: q('Bạn Bình nói: “2 là hợp số vì 2 là số chẵn.” Con thấy thế nào?', 'Binh says: “2 is composite because 2 is even.” What do you think?'),
+            prompt: q('Tổng của hai số nguyên tố là 21. Chắc chắn phải có số nào trong hai số đó?', 'Two prime numbers add up to 21. Which number must be one of them?'),
             options: [
-              { text: q('Bình sai: 2 chỉ có hai ước là 1 và 2', 'Binh is wrong: 2 has only divisors 1 and 2'), correct: true, feedback: q('Chuẩn rồi. Số chẵn lớn hơn 2 mới có thêm ước 2. Riêng 2 thì ước 2 chính là nó.', 'Right. Even numbers above 2 gain the extra divisor 2. For 2 itself, that divisor is the number.') },
-              { text: q('Bình đúng: số chẵn đều chia hết cho 2', 'Binh is right: all even numbers divide by 2'), feedback: q('2 chia hết cho 2, nhưng 2 là chính nó. Hợp số cần một ước khác 1 và chính nó.', '2 divides by 2, but that is itself. A composite needs a divisor other than 1 and itself.') },
-              { text: q('Bình đúng: số nguyên tố luôn là số lẻ', 'Binh is right: primes are always odd'), feedback: q('Có một số nguyên tố chẵn, đó là 2. Mọi số nguyên tố khác mới là số lẻ.', 'There is one even prime: 2. All the other primes are odd.') }
+              { text: q('Số 2, vì lẻ cộng lẻ ra số chẵn', '2, because odd plus odd is even'), correct: true, feedback: q('Đúng. 21 là số lẻ nên phải có một số chẵn, mà số nguyên tố chẵn chỉ có 2: 21 = 2 + 19.', 'Right. 21 is odd, so one of them is even, and 2 is the only even prime: 21 = 2 + 19.') },
+              { text: q('Số 3, vì 21 chia hết cho số 3', '3, because 21 is divisible by 3'), feedback: q('21 − 3 = 18, mà 18 không là số nguyên tố.', '21 − 3 = 18, and 18 is not prime.') },
+              { text: q('Số 7, vì 21 chia hết cho số 7', '7, because 21 is divisible by 7'), feedback: q('21 − 7 = 14, mà 14 không là số nguyên tố.', '21 − 7 = 14, and 14 is not prime.') }
             ],
-            explain: q('2 là số nguyên tố chẵn duy nhất.', '2 is the only even prime.') },
+            explain: q('Số 2 là số nguyên tố chẵn duy nhất. Hai số nguyên tố lẻ cộng lại luôn ra số chẵn.', '2 is the only even prime. Two odd primes always add up to an even number.') },
 
           { id: 'p-connect', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối dấu hiệu chia hết cho 3 với nhận biết hợp số 111\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Bài trước: Chia hết cho 3</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Earlier: Divisible by 3</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">1 + 1 + 1 = 3 ⋮ 3</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">111 chia hết cho 3</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">111 is divisible by 3</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Số nguyên tố / Hợp số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Prime vs composite</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">111 = 3 × 37</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">Có ước khác 1 và 111 → Hợp số</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">Extra factor → Composite</text></g></svg>", alt: {"vi":"Tổng các chữ số của 111 bằng 3 chia hết cho 3 nên 111 là hợp số.","en":"The digits of 111 sum to 3 (divisible by 3), so 111 is composite."} },
-            prompt: q('Nhớ dấu hiệu chia hết cho 3 ở bài trước. Số 111 là số nguyên tố hay hợp số?', 'Remember the test for divisibility by 3 from the last lesson. Is 111 prime or composite?'),
+            figure: { svg: pic111, alt: q('Ba thẻ chữ số 1, 1, 1 của số 111.', 'Three digit cards 1, 1, 1 for 111.') },
+            prompt: q('Con dùng các dấu hiệu chia hết ở bài trước để xét số 111. Đó là số nguyên tố hay hợp số?', 'Use the divisibility tests from the last lesson on 111. Is it prime or composite?'),
             options: [
-              { text: q('Hợp số, vì 1 + 1 + 1 = 3 chia hết cho 3', 'Composite: 1 + 1 + 1 = 3 divides by 3'), correct: true, feedback: q('Tổng các chữ số chia hết cho 3 nên 111 chia hết cho 3: 111 = 3 · 37.', 'The digit sum divides by 3, so 111 does too: 111 = 3 · 37.') },
-              { text: q('Số nguyên tố, vì không chia hết cho 2 và 5', 'Prime, because 2 and 5 do not divide it'), feedback: q('Không chia hết cho 2 và 5 chưa đủ. Con thử tiếp dấu hiệu chia hết cho 3.', 'Not dividing by 2 or 5 is not enough. Try the test for 3 as well.') },
-              { text: q('Số nguyên tố, vì 111 là số lẻ', 'Prime, because 111 is odd'), feedback: q('Số lẻ vẫn có thể là hợp số, như 9 hay 15. 111 có ước 3.', 'Odd numbers can be composite, like 9 or 15. 111 has the divisor 3.') }
+              { text: q('Hợp số, vì 1 + 1 + 1 = 3 chia hết cho 3', 'Composite: 1 + 1 + 1 = 3, divisible by 3'), correct: true, feedback: q('Đúng. Tổng các chữ số chia hết cho 3 nên 111 chia hết cho 3: 111 = 3 · 37.', 'Right. The digit sum is divisible by 3, so 111 is too: 111 = 3 · 37.') },
+              { text: q('Số nguyên tố, vì 2 và 5 không là ước', 'Prime, as 2 and 5 do not divide it'), feedback: q('Thử 2 và 5 chưa đủ. Còn dấu hiệu nào con chưa dùng?', 'Trying 2 and 5 is not enough. Which test have you not used yet?') },
+              { text: q('Số nguyên tố, vì cả ba chữ số đều lẻ', 'Prime, as all its digits are odd'), feedback: q('Số lẻ vẫn có thể là hợp số, như 35 = 5 · 7.', 'Odd numbers can be composite, like 35 = 5 · 7.') }
             ],
             explain: q('Dấu hiệu chia hết giúp tìm nhanh một ước khác 1 và chính nó. Tìm được là biết hợp số.', 'Divisibility tests quickly find a divisor other than 1 and the number. Finding one proves it is composite.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu một số lớn hơn 5 và có chữ số tận cùng là 5 thì số đó là gì?', 'If a number is greater than 5 and ends in 5, what is it?'),
             options: [
-              { text: q('Chắc chắn là hợp số', 'Surely composite'), correct: true, feedback: q('Nó chia hết cho 5, mà 5 khác 1 và khác chính nó. Ví dụ 25, 35, 95.', 'It is divisible by 5, and 5 is neither 1 nor the number. Examples: 25, 35, 95.') },
-              { text: q('Chắc chắn là số nguyên tố', 'Surely prime'), feedback: q('Thử 15: 15 = 3 · 5, có bốn ước. Tận cùng là 5 thì luôn có thêm ước 5.', 'Try 15: 15 = 3 · 5, with four divisors. Ending in 5 always gives the extra divisor 5.') },
-              { text: q('Là số nguyên tố nếu nó lẻ', 'Prime if it is odd'), feedback: q('Số tận cùng là 5 luôn lẻ, mà 25 vẫn là hợp số vì 25 = 5 · 5.', 'A number ending in 5 is always odd, yet 25 = 5 · 5 is composite.') }
+              { text: q('Hợp số, vì luôn có ước 5', 'Composite, as 5 divides it'), correct: true, feedback: q('Đúng. Số đó chia hết cho 5, mà 5 khác 1 và khác chính nó. Ví dụ 25, 35, 95.', 'Right. It is divisible by 5, and 5 is neither 1 nor the number. Examples: 25, 35, 95.') },
+              { text: q('Số nguyên tố, giống số 5', 'Prime, just as the 5 is'), feedback: q('5 chỉ có ước 1 và 5. Con thử đếm ước của 15.', '5 has only the divisors 1 and 5. Count the divisors of 15.') },
+              { text: q('Chưa biết, tuỳ từng số', 'Unsure: check each number'), feedback: q('Con thử 15, 25, 35. Ba số ấy có chung ước nào?', 'Try 15, 25 and 35. Which divisor do they share?') }
             ],
             explain: q('Chỉ cần tìm được một ước khác 1 và chính nó là đủ kết luận hợp số.', 'One divisor other than 1 and the number is enough to call it composite.') },
 
           { id: 'p-same', type: 'mcq', kind: 'what-if',
-            prompt: q('Lan bắt đầu tách 36 = 4 · 9, còn Minh bắt đầu 36 = 6 · 6. Tách đến cùng, kết quả thế nào?', 'Lan starts with 36 = 4 · 9, Minh starts with 36 = 6 · 6. After splitting all the way, what happens?'),
+            prompt: q('Lan tách 36 ra các lá 2, 2, 3, 3; còn Minh tách 36 ra 2, 2, 2, 3. Ai làm đúng?', 'Lan splits 36 into leaves 2, 2, 3, 3; Minh splits 36 into 2, 2, 2, 3. Who is right?'),
             options: [
-              { text: q('Cả hai cùng ra 2² · 3²', 'Both get 2² · 3²'), correct: true, feedback: q('Lan: 4 = 2 · 2, 9 = 3 · 3. Minh: 6 = 2 · 3 hai lần. Đều là hai số 2 và hai số 3.', 'Lan: 4 = 2 · 2, 9 = 3 · 3. Minh: 6 = 2 · 3 twice. Both have two 2s and two 3s.') },
-              { text: q('Khác nhau, vì cách tách khác', 'Different, since they split differently'), feedback: q('Cây có thể khác, nhưng các lá luôn như nhau. Con thử tách cả hai cây xem.', 'The trees can differ, but the leaves are always the same. Try splitting both trees.') },
-              { text: q('Minh ra 6², Lan ra 2² · 3²', 'Minh gets 6², Lan gets 2² · 3²'), feedback: q('6 là hợp số nên chưa được dừng. Tách 6 = 2 · 3 thì Minh cũng ra 2² · 3².', '6 is composite, so Minh cannot stop there. Splitting 6 = 2 · 3 also gives 2² · 3².') }
+              { text: q('Lan đúng, vì tích các lá của Minh mới 24', 'Lan is right: Minh’s leaves multiply to 24'), correct: true, feedback: q('36 chỉ có một bộ lá nguyên tố duy nhất: 2 · 2 · 3 · 3 = 36, còn 2 · 2 · 2 · 3 = 24.', '36 has only one set of prime leaves: 2 · 2 · 3 · 3 = 36, whereas 2 · 2 · 2 · 3 = 24.') },
+              { text: q('Cả hai đúng, vì mỗi bạn vẽ một cây khác', 'Both are right: they drew different trees'), feedback: q('Cây khác nhau thì được, nhưng nhân các lá phải ra 36. Con nhân thử cả hai.', 'Different trees are fine, but the leaves must multiply to 36. Try both.') },
+              { text: q('Minh đúng, vì số 36 chia hết cho 2 ba lần', 'Minh is right: 36 ÷ 2 works three times'), feedback: q('36 : 2 = 18, 18 : 2 = 9. Con thử chia 9 cho 2.', '36 ÷ 2 = 18, 18 ÷ 2 = 9. Now try dividing 9 by 2.') }
             ],
-            explain: q('Một số chỉ có một cách phân tích ra thừa số nguyên tố, không kể thứ tự.', 'A number has only one prime factorization, apart from the order.') },
+            explain: q('Mỗi hợp số chỉ có một bộ thừa số nguyên tố duy nhất; thử nhân lại các lá sẽ phát hiện ngay chỗ sai.', 'Every composite has a unique set of prime factors; multiplying the leaves back catches mistakes.') },
 
           { id: 'p-sieve', type: 'order', kind: 'explain',
             prompt: q('Xếp các bước của sàng Eratosthenes theo đúng thứ tự.', 'Put the steps of the sieve of Eratosthenes in order.'),
@@ -398,7 +394,7 @@
               { text: q('Làm tiếp với 5, rồi 7', 'Go on with 5, then 7') },
               { text: q('Các số không bị gạch là số nguyên tố', 'The numbers left are the primes') }
             ],
-            wrongFeedback: q('Mỗi lần, con khoanh số nhỏ nhất chưa bị gạch rồi mới gạch bội của nó. Số 1 bị gạch đầu tiên.', 'Each time, circle the smallest number not crossed out, then cross out its multiples. 1 goes first.'),
+            wrongFeedback: q('Con thử làm lại trên bảng số: trước khi khoanh số đầu tiên, có số nào phải bỏ đi không?', 'Try it again on the number board: before circling the first number, must any number go?'),
             explain: q('Số chưa bị gạch thì không là bội của số nào nhỏ hơn nó (trừ 1), nên là số nguyên tố.', 'A number never crossed out is not a multiple of any smaller number except 1, so it is prime.') },
 
           { id: 'p-count', type: 'numeric', kind: 'compute',
@@ -416,20 +412,20 @@
       apply: {
         intro: q('Số nguyên tố có mặt ở những chỗ cần **chia đều**: xếp hàng, đóng hộp, và cả trong mật mã máy tính.', 'Primes show up wherever we **share equally**: lining up, packing boxes, even computer codes.'),
         figure: { svg: figBoxes,
-          alt: q('30 cái bánh xếp vào 5 hộp, mỗi hộp 6 cái. 30 = 2 · 3 · 5.', '30 cakes packed in 5 boxes of 6. 30 = 2 · 3 · 5.'),
-          caption: q('30 = 2 · 3 · 5 nên có nhiều cách chia hộp đều.', '30 = 2 · 3 · 5, so there are many equal ways to box them.') },
+          alt: q('30 cái bánh và mấy hộp đậy nắp có dấu hỏi, chưa biết số hộp và số bánh mỗi hộp.', '30 cakes and some closed boxes with question marks; the number of boxes and cakes per box is unknown.'),
+          caption: q('Mỗi hộp mấy bánh thì xếp hết, không thừa?', 'How many cakes per box, with none left over?') },
         questions: [
           { id: 'a-rows', type: 'mcq', kind: 'real-world',
-            prompt: q('Thầy muốn xếp 29 bạn thành nhiều hàng đều nhau, mỗi hàng nhiều hơn 1 bạn. Có được không?', 'The teacher wants 29 children in several equal rows, more than 1 child per row. Is it possible?'),
+            prompt: q('29 bạn cần đứng thành nhiều hàng đều nhau, mỗi hàng nhiều hơn 1 bạn, không ai thừa. Lan bảo xếp 3 hàng, Minh bảo 2 hàng. Ai đúng?', '29 children must stand in several equal rows, more than 1 per row, nobody left out. Lan says 3 rows, Minh says 2. Who is right?'),
             options: [
-              { text: q('Không, vì 29 là số nguyên tố', 'No, because 29 is prime'), correct: true, feedback: q('29 chỉ có ước 1 và 29, nên chỉ xếp được 1 hàng 29 bạn hoặc 29 hàng 1 bạn.', '29 has only the divisors 1 and 29: one row of 29, or 29 rows of 1.') },
-              { text: q('Được: 3 hàng, mỗi hàng 9 bạn', 'Yes: 3 rows of 9'), feedback: q('3 · 9 = 27, còn thừa 2 bạn. 29 không chia hết cho 3.', '3 · 9 = 27, leaving 2 children out. 29 is not divisible by 3.') },
-              { text: q('Được: 2 hàng, mỗi hàng 14 bạn', 'Yes: 2 rows of 14'), feedback: q('2 · 14 = 28, còn thừa 1 bạn. 29 là số lẻ nên không chia hết cho 2.', '2 · 14 = 28, leaving 1 child out. 29 is odd, so 2 does not divide it.') }
+              { text: q('Không ai, vì 29 là số nguyên tố', 'Neither, since 29 is prime'), correct: true, feedback: q('Đúng. 29 chỉ có ước 1 và 29, nên không xếp được thành nhiều hàng đều nhau.', 'Right. 29 has only the divisors 1 and 29, so several equal rows are impossible.') },
+              { text: q('Lan: 3 hàng, mỗi hàng 9 bạn', 'Lan: 3 equal rows of 9'), feedback: q('3 · 9 = 27, còn thừa 2 bạn.', '3 · 9 = 27, which leaves 2 children out.') },
+              { text: q('Minh: 2 hàng, mỗi hàng 14 bạn', 'Minh: 2 equal rows of 14'), feedback: q('2 · 14 = 28, còn thừa 1 bạn.', '2 · 14 = 28, which leaves 1 child out.') }
             ],
             explain: q('Số người là số nguyên tố thì không xếp được thành nhiều hàng đều nhau.', 'A prime number of people cannot form several equal rows.') },
 
           { id: 'a-boxes', type: 'multi', kind: 'real-world',
-            prompt: q('Có 30 cái bánh, xếp vào các hộp, mỗi hộp số bánh như nhau và nhiều hơn 1 cái. Mỗi hộp có thể có mấy cái? Chọn mọi đáp án đúng.', '30 cakes go into boxes with the same number in each, more than 1 per box. How many can each box hold? Choose all correct answers.'),
+            prompt: q('Xếp hết 30 cái bánh vào các hộp, hộp nào cũng bằng nhau và nhiều hơn 1 cái. Mỗi hộp có thể có mấy cái? Chọn mọi ý đúng trong danh sách.', 'All 30 cakes go into boxes, each box with the same number and more than 1. How many can a box hold? Choose every correct option in the list.'),
             options: [
               { text: q('2 cái', '2 cakes'), correct: true, feedback: q('30 = 2 · 15: 15 hộp, mỗi hộp 2 cái.', '30 = 2 · 15: 15 boxes of 2.') },
               { text: q('4 cái', '4 cakes'), feedback: q('30 không có thừa số 2², nên không chia hết cho 4: 30 : 4 dư 2.', '30 has no factor 2², so 4 does not divide it: 30 ÷ 4 leaves 2.') },
