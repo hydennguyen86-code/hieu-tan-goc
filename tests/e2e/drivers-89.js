@@ -120,12 +120,24 @@ D['m8-poly-ops'] = async function (page) {
   await waitAll(page, 'm8-poly-ops', ['cross', 'collect', 'flip', 'divide']);
 };
 
+D['b8-movement'] = async function (page) {
+  await tap(page, '[data-tab="parts"]');
+  for (const p of ['head', 'trunk', 'limbs']) await tap(page, '[data-part="' + p + '"]');
+  await waitTask(page, 'parts');
+  await tap(page, '[data-tab="arm"]');                    // opens at rest: nothing ticks before a press
+  await tap(page, '[data-arm="flex"]'); await waitTask(page, 'flex');
+  await tap(page, '[data-arm="extend"]'); await waitTask(page, 'extend');
+  await tap(page, '[data-tab="health"]');
+  await tap(page, '[data-posture="slouch"]'); await tap(page, '[data-bone="osteoporosis"]');
+  await waitAll(page, 'b8-movement', ['parts', 'flex', 'extend', 'health']);
+};
+
 D['b8-digestion'] = async function (page) {
-  await pick(page, 'view', 'journey');
+  await pick(page, 'view', 'journey');                     // opens with no food picked: "Next stop" is disabled until then
   const go = async (food, stops) => { await pick(page, 'food', food); await taps(page, '[data-role="next"]', stops); };
-  await go('rice', 5); await waitTask(page, 'rice');      // plate -> mouth, pharynx, esophagus, stomach, small intestine
-  await go('meat', 4); await waitTask(page, 'meat');      // ... stomach
-  await go('oil', 5);
+  await go('rice', 5); await waitTask(page, 'rice');       // mouth, pharynx, oesophagus, stomach, small intestine
+  await go('meat', 4); await waitTask(page, 'meat');       // ... stomach
+  await go('oil', 5); await waitTask(page, 'oil');         // ... small intestine
   await pick(page, 'view', 'tray');
   for (const d of ['rice', 'fish', 'greens']) await tap(page, '[data-role="dish-' + d + '"]');
   await waitAll(page, 'b8-digestion', ['rice', 'meat', 'oil', 'tray']);
@@ -134,29 +146,38 @@ D['b8-digestion'] = async function (page) {
 D['b8-circulation'] = async function (page) {
   // stage order: rv, pulmonary artery, lungs, pulmonary veins, la, lv, aorta, organs, vena cava, ra; O2-rich when leaving
   const RICH = [false, false, true, true, true, true, true, false, false, false];
-  await pick(page, 'mode', 'watch'); await tap(page, '[data-role="reset"]');
-  await taps(page, '[data-role="next"]', 10);             // a whole lap back to the right ventricle
-  await waitTask(page, 'lungs'); await waitTask(page, 'organs'); await waitTask(page, 'lap');
+  await pick(page, 'mode', 'watch');
+  await tap(page, '[data-role="reset"]');
+  await taps(page, '[data-role="next"]', 10);
+  await waitTask(page, 'lungs');
+  await waitTask(page, 'organs');
+  await waitTask(page, 'lap');
+  // back at the right ventricle: 1 dark red (pulmonary artery) + 4 bright red = 5 right in a row with both colours
   await pick(page, 'mode', 'guess');
   for (let k = 0; k < 5; k++) {
-    const { n } = await counter(page, '[data-role="stage"]');          // "Stage n/10"
-    const nextRich = RICH[n % 10];                                      // index of the NEXT stage = n (0-based)
-    await tap(page, nextRich ? '[data-role="guess-rich"]' : '[data-role="guess-poor"]');
+    const { n } = await counter(page, '[data-role="stage"]');   // 1-based stage now, so RICH[n % 10] is the next one
+    await tap(page, RICH[n % 10] ? '[data-role="guess-rich"]' : '[data-role="guess-poor"]');
   }
   await waitAll(page, 'b8-circulation', ['lungs', 'organs', 'lap', 'guess']);
 };
 
 D['b8-breathing'] = async function (page) {
+  // the bell jar first: pulling and releasing the sheet does only "jar"; the chest then starts relaxed again
+  await pick(page, 'view', 'jar');
+  await tap(page, '[data-role="inhale"]');
+  await waitTask(page, 'jar');
+  await tap(page, '[data-role="exhale"]');
   await pick(page, 'view', 'chest');
   for (let k = 0; k < 6 && await page.locator(EX + '[data-role="inhale"]:not([disabled])').count(); k++) await tap(page, '[data-role="inhale"]');
-  await waitTask(page, 'inhale');                          // diaphragm at its lowest
-  await tap(page, '[data-role="exhale"]'); await waitTask(page, 'exhale');
-  await pick(page, 'view', 'jar');
-  await tap(page, '[data-role="inhale"]'); await waitTask(page, 'jar');      // pull the rubber sheet down
+  await waitTask(page, 'inhale');
+  await tap(page, '[data-role="exhale"]');
+  await waitTask(page, 'exhale');
   await pick(page, 'view', 'exchange');
-  await tap(page, '[data-role="site-lung"]'); await tap(page, '[data-role="site-tissue"]');
+  await tap(page, '[data-role="site-lung"]');
+  await tap(page, '[data-role="site-tissue"]');
   await pick(page, 'view', 'air');
-  await tap(page, '[data-role="sample-inhaled"]'); await tap(page, '[data-role="sample-exhaled"]');
+  await tap(page, '[data-role="sample-inhaled"]');
+  await tap(page, '[data-role="sample-exhaled"]');
   await waitAll(page, 'b8-breathing', ['inhale', 'exhale', 'jar', 'exchange', 'air']);
 };
 

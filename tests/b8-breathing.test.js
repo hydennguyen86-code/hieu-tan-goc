@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { load } = require('./helpers');
+const { load, ROOT } = require('./helpers');
 
 const { KL } = load({ lessons: ['b8-breathing'] });
 const M = KL.widgets['b8-breathing/chest-lab'].model;
@@ -50,8 +50,14 @@ const bars = (svg) => tags(svg, 'bar bar-(?:O2|CO2)').map((t) => ({
 }));
 const drops = (svg) => tags(svg, 'drop').map((t) => attr(t, 'data-sample'));
 /* English labels: <text class="en"> (when vi differs) or a class-less <text> (when vi and en are the same, e.g. O₂) */
-const enTexts = (svg) => [...svg.matchAll(/<text (?:class="en" )?x="[^>]*>([^<]*)<\/text>/g)].map((r) => r[1]);
-const enAt = (svg, text) => { const m = new RegExp('<text (?:class="en" )?x="(-?[\\d.]+)"[^>]*>' + text + '</text>').exec(svg); assert.ok(m, 'label ' + text); return +m[1]; };
+const stripTspan = (s) => s.replace(/<\/tspan><tspan[^>]*>/g, ' ').replace(/<\/?tspan[^>]*>/g, '');
+const enTexts = (svg) => [...svg.matchAll(/<text (?:class="en" )?x="[^>]*>([\s\S]*?)<\/text>/g)].map((r) => stripTspan(r[1]));
+const enAt = (svg, text) => {
+  for (const m of svg.matchAll(/<text (?:class="en" )?x="(-?[\d.]+)"[^>]*>([\s\S]*?)<\/text>/g)) {
+    if (stripTspan(m[2]) === text) return +m[1];
+  }
+  assert.fail('label ' + text);
+};
 const enIndex = (svg, text) => svg.indexOf('>' + text + '</text>');
 const mixFills = (svg, y, h) => [...svg.matchAll(new RegExp('<rect x="[\\d.]+" y="' + y + '" width="[\\d.]+" height="' + h + '" fill="(#[0-9a-f]{6})"/>', 'g'))].map((r) => r[1]);
 
@@ -78,7 +84,7 @@ test('the lesson validates and has the expected structure', () => {
   assert.equal(lesson.id, 'b8-breathing');
   same(chains.map((c) => c.items.length), [5, 4, 6, 4]);
   same(checks.map((c) => c.id), ['c-nose', 'c-diaphragm', 'c-revise-model', 'c-tissue']);
-  assert.equal(lesson.version, 5);
+  assert.equal(lesson.version, 6);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
   same(blocks.map((b) => b.type), ['text', 'chain', 'check', 'chain', 'callout', 'callout', 'check', 'chain', 'callout', 'callout', 'check', 'check', 'chain', 'callout']);
   assert.equal(practice.length, 8);
@@ -602,6 +608,8 @@ test('check c-diaphragm and c-nose: the correct option is the first one', () => 
 
 test('c-tissue: the correct option is exactly what model.exchange("tissue") says', () => {
   const ex = M.exchange('tissue'), ok = byId(checks, 'c-tissue').options.find((o) => o.correct);
+  /* the three options are worded alike, so the form does not point at the right one */
+  byId(checks, 'c-tissue').options.forEach((o) => { assert.match(o.text.en, /from/); assert.equal((o.text.vi.match(/từ/g) || []).length, /^Cả/.test(o.text.vi) ? 1 : 2, o.text.vi); });
   assert.equal(ok.text.en, 'O₂ from ' + ex.O2.from + ' to ' + ex.O2.to + ', CO₂ from ' + ex.CO2.from + ' to ' + ex.CO2.to);
 });
 
@@ -758,10 +766,11 @@ test('labels drawn by the lab (chest, jar, exchange, air) have no Vietnamese let
   all.forEach((svg) => { assert.ok(enTexts(svg).length > 0); enTexts(svg).forEach((t) => assert.ok(!VN.test(t), t)); });
 });
 
-test('explore: widget registered; tasks are exactly the ctx.done calls in widgets.js', () => {
+test('explore: widget registered; tasks are exactly the markDone/ctx.done calls in widgets.js', () => {
   assert.equal(steps.explore.widget, 'b8-breathing/chest-lab');
   assert.equal(typeof KL.widgets['b8-breathing/chest-lab'], 'function');
-  const done = new Set([...WIDGET_SRC.matchAll(/ctx\.done\('([\w-]+)'\)/g)].map((r) => r[1]));
+  assert.match(WIDGET_SRC, /function markDone\(id\) \{ if \(!reported\[id\]\) \{ reported\[id\] = true; ctx\.done\(id\); \} \}/);
+  const done = new Set([...WIDGET_SRC.matchAll(/markDone\('([\w-]+)'\)/g)].map((r) => r[1]));
   const ids = steps.explore.tasks.map((t) => t.id);
   same(ids, ['inhale', 'exhale', 'jar', 'exchange', 'air']);
   same([...done].sort(), [...ids].sort());
@@ -771,20 +780,20 @@ test('explore: widget registered; tasks are exactly the ctx.done calls in widget
 
 test('explore: every done condition is reachable through the model', () => {
   /* inhale: the diaphragm can reach the last level (LEVELS - 1) by single steps, each step air in */
-  assert.match(WIDGET_SRC, /st\.level === LEVELS - 1\) ctx\.done\('inhale'\)/);
+  assert.match(WIDGET_SRC, /if \(st\.view === 'chest' && d > 0 && st\.level === LEVELS - 1\) markDone\('inhale'\)/);
   let prev = 0, reached = false;
   for (let n = 1; n < M.LEVELS; n++) { assert.equal(M.breathe(n, prev).air, 'in'); prev = n; reached = n === M.LEVELS - 1; }
   assert.ok(reached);
   /* exhale: any step back gives air out */
-  assert.match(WIDGET_SRC, /b\.air === 'out'\) ctx\.done\('exhale'\)/);
+  assert.match(WIDGET_SRC, /if \(st\.view === 'chest' && d < 0\) markDone\('exhale'\)/);
   assert.equal(M.breathe(M.LEVELS - 2, M.LEVELS - 1).air, 'out');
   /* jar: the bell-jar view calls done when the sheet is pulled (air in) */
-  assert.match(WIDGET_SRC, /isJar && b\.air === 'in'\) ctx\.done\('jar'\)/);
+  assert.match(WIDGET_SRC, /if \(st\.view === 'jar' && d > 0\) markDone\('jar'\)/);
   /* exchange: both sites exist and can be drawn */
-  assert.match(WIDGET_SRC, /seenSite\.lung && st\.seenSite\.tissue\) ctx\.done\('exchange'\)/);
+  assert.match(WIDGET_SRC, /seenSite\.lung && st\.seenSite\.tissue\) markDone\('exchange'\)/);
   ['lung', 'tissue'].forEach((s) => { assert.ok(M.exchange(s)); assert.ok(D.site(s, { labels: true }).length > 0); });
   /* air: both samples exist */
-  assert.match(WIDGET_SRC, /seenSample\.inhaled && st\.seenSample\.exhaled\) ctx\.done\('air'\)/);
+  assert.match(WIDGET_SRC, /seenSample\.inhaled && st\.seenSample\.exhaled\) markDone\('air'\)/);
   ['inhaled', 'exhaled'].forEach((s) => { assert.ok(M.AIR_MIX[s]); assert.ok(D.air({ focus: s }).length > 0); });
 });
 
@@ -792,4 +801,237 @@ test('the lab says the same thing as the model: the readout and the buttons use 
   ['chest', 'jar', 'exchange', 'air'].forEach((v) => assert.ok(WIDGET_SRC.includes("value: '" + v + "'"), v));
   ['inhale', 'exhale'].forEach((r) => assert.ok(WIDGET_SRC.includes("btn('" + r + "'"), r));
   assert.match(WIDGET_SRC, /KL\.registerWidget\('b8-breathing\/chest-lab', chestLab\)/);
+});
+
+/* ================= 6. the lab with the app's REAL js/i18n.js, svg.js and components.js (fake DOM, real click events) ================= */
+function mountWidget() {
+  const vm = require('vm');
+  const makeEl = (tag) => ({
+    tagName: String(tag).toUpperCase(), attrs: {}, style: { setProperty() {} }, children: [], listeners: {}, className: '', html: '', own: '', hidden: false, isConnected: true,
+    setAttribute(k, v) { this.attrs[k] = String(v); if (k === 'class') this.className = String(v); },
+    getAttribute(k) { return k in this.attrs ? this.attrs[k] : (k === 'class' ? this.className : null); },
+    hasAttribute(k) { return k in this.attrs; },
+    appendChild(c) { if (c.tagName === '#FRAGMENT') { c.children.forEach((x) => this.children.push(x)); c.children = []; } else this.children.push(c); return c; },
+    removeChild(c) { const i = this.children.indexOf(c); if (i >= 0) this.children.splice(i, 1); return c; },
+    get firstChild() { return this.children[0] || null; },
+    get innerHTML() { return this.html; }, set innerHTML(v) { this.html = String(v); this.children = []; },
+    set textContent(v) { this.children = []; this.own = String(v); },
+    get textContent() { return this.own + this.children.map((c) => c.textContent).join(''); },
+    addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
+    fire(type) { (this.listeners[type] || []).forEach((fn) => fn({ type, target: this, preventDefault() {} })); }
+  });
+  const byId = {}, doc = {
+    head: makeEl('head'), body: makeEl('body'), documentElement: makeEl('html'), activeElement: null,
+    createElement: makeEl, createElementNS: (_ns, t) => makeEl(t), createTextNode: (t) => ({ nodeType: 3, textContent: String(t), children: [] }),
+    createDocumentFragment: () => makeEl('#fragment'), getElementById: (id) => byId[id] || null
+  };
+  const put = doc.head.appendChild.bind(doc.head); doc.head.appendChild = (c) => { if (c.attrs && c.attrs.id) byId[c.attrs.id] = c; return put(c); };
+  const win = { document: doc, console, KL: { widgets: {}, registerWidget(id, fn) { this.widgets[id] = fn; } } };
+  win.window = win; vm.createContext(win);
+  ['js/i18n.js', 'js/svg.js', 'js/components.js', 'lessons/b8-breathing/widgets.js'].forEach((rel) => vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), win, { filename: rel }));
+  const host = makeEl('div'), done = [];
+  win.KL.widgets['b8-breathing/chest-lab'](host, { done(id) { done.push(id); } });
+  const find = (pred, n = host, out = []) => { if (n.tagName && pred(n)) out.push(n); (n.children || []).forEach((c) => find(pred, c, out)); return out; };
+  const btn = (key, v) => { const b = find((n) => n.tagName === 'BUTTON' && n.getAttribute(key) === v)[0]; assert.ok(b, 'button ' + v); return b; };
+  return { done, find, role: (r) => find((n) => n.getAttribute && n.getAttribute('data-role') === r)[0],
+    press: (r, n = 1) => { for (let i = 0; i < n; i++) { const b = btn('data-role', r); if (!b.disabled) b.fire('click'); } }, btn: (r) => btn('data-role', r), mode: (v) => btn('data-value', v).fire('click'), pressed: (v) => btn('data-value', v).getAttribute('aria-pressed'),
+    frames: () => find((n) => n.tagName === 'SVG' && n.children.some((c) => c.html)).map((n) => '<svg viewBox="' + n.getAttribute('viewBox') + '">' + n.children.filter((c) => c.html).map((c) => c.html).join('') + '</svg>'), has: (r) => find((n) => n.tagName === 'BUTTON' && n.getAttribute('data-role') === r).length > 0 };
+}
+
+test('lab: nothing is done on load; each task is done by following its own text, once', () => {
+  const w = mountWidget();
+  same(w.done, []);
+  w.press('inhale', 2); same(w.done, [], 'two steps are not the deepest breath');
+  w.press('inhale'); same(w.done, ['inhale']);
+  w.press('exhale'); same(w.done, ['inhale', 'exhale']);
+  w.press('inhale'); w.press('exhale', 3); same(w.done, ['inhale', 'exhale']);
+  w.mode('jar'); same(w.done, ['inhale', 'exhale']);
+  w.press('inhale'); same(w.done, ['inhale', 'exhale', 'jar']);
+  w.mode('exchange'); assert.equal(w.btn('site-lung').getAttribute('aria-pressed'), 'true'); same(w.done, ['inhale', 'exhale', 'jar'], 'the lungs alone are not enough');
+  w.press('site-tissue'); assert.equal(w.btn('site-tissue').getAttribute('aria-pressed'), 'true'); same(w.done, ['inhale', 'exhale', 'jar', 'exchange']);
+  w.mode('air'); assert.equal(w.btn('sample-inhaled').getAttribute('aria-pressed'), 'true'); same(w.done, ['inhale', 'exhale', 'jar', 'exchange']);
+  w.press('sample-exhaled'); assert.equal(w.btn('sample-exhaled').getAttribute('aria-pressed'), 'true'); same(w.done, ['inhale', 'exhale', 'jar', 'exchange', 'air']);
+  w.press('sample-inhaled'); w.press('sample-exhaled'); same(w.done, ['inhale', 'exhale', 'jar', 'exchange', 'air']);
+});
+
+test('lab: the bell jar never does the breathing tasks, and the chest never does the jar task', () => {
+  const w = mountWidget();
+  w.mode('jar'); w.press('inhale', 3); same(w.done, ['jar']);
+  w.mode('chest'); same(w.done, ['jar'], 'sheet pulled three times, back to the chest: "inhale" is not done');
+  assert.equal(w.btn('inhale').disabled, false, 'the chest starts relaxed, so the child can really breathe in');
+  w.mode('jar'); w.press('inhale', 2); w.press('exhale', 2); same(w.done, ['jar'], 'letting the sheet go is not breathing out');
+  w.mode('chest'); w.press('inhale', 2); same(w.done, ['jar']); w.press('inhale'); same(w.done, ['jar', 'inhale']); w.press('exhale'); same(w.done, ['jar', 'inhale', 'exhale']);
+  const v = mountWidget(); v.press('inhale', 3); v.press('exhale'); assert.ok(!v.done.includes('jar'));
+});
+
+test('lab: the buttons and the first message do not print the answers of p-sort; groups are named; the pressed button is marked', () => {
+  const w = mountWidget();
+  const label = (r) => w.btn(r).textContent;
+  assert.equal(label('inhale'), 'Hít vàoBreathe in'); assert.equal(label('exhale'), 'Thở raBreathe out');
+  assert.doesNotMatch(w.role('msg').textContent, /co |dãn|hạ|nâng|contract|relax|down|rise/);
+  steps.explore.tasks.slice(0, 3).forEach((t) => assert.doesNotMatch(t.text.vi + t.text.en, /cơ hoành (co|dãn|hạ|nâng)|phồng|diaphragm (contract|relax|move|rise|reach)|swell/));
+  ['view', 'site', 'sample'].forEach((r) => { const g = w.role(r); assert.equal(g.className, 'wk-seg'); assert.equal(g.getAttribute('role'), 'group'); assert.ok(g.getAttribute('aria-label').trim(), r); });
+  const first = w.find((n) => n.tagName === 'BUTTON' && n.getAttribute('data-value') === 'jar')[0];
+  w.mode('jar'); assert.equal(w.pressed('jar'), 'true'); assert.equal(w.pressed('chest'), 'false');
+  assert.equal(w.find((n) => n.tagName === 'BUTTON' && n.getAttribute('data-value') === 'jar')[0], first, 'the button is not redrawn, so the keyboard focus stays');
+  ['chest', 'jar', 'exchange', 'air'].forEach((v) => { w.mode(v); assert.doesNotMatch(w.find((n) => n === n && n.tagName === 'DIV')[0].textContent, /500|8000|16/, 'numbers of p-volume are not shown'); });
+});
+
+/* ================= 7. Rule 91: text fit with the REAL KL.svg.t ================= */
+/* Rule 91: one letter = 0.55 of its size (VI bold), drawn at width 400. Finds: words too small, over any of the four edges
+ * (also inside <g transform="translate(..) scale(..)">), two labels on top of each other (all three language modes), a stroke or
+ * frame line through a word, and a word that would vanish in EN-only mode. Curves are followed point by point. */
+function auditSvg(svg, label) {
+  const issues = [], at = (s, k) => { const m = new RegExp('(?:^|\\s)' + k + '="([^"]*)"').exec(s); return m ? m[1] : null; };
+  const [vx, vy, W, H] = svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  const items = [], segs = [], solids = [], st = [[0, 0, 1]];
+  const flat = (d) => {                       // absolute M L H V Q C Z only; T/S/A and relative commands give no points
+    const runs = []; let run = null, p = [0, 0], start = p;
+    for (const [, c, a] of d.matchAll(/([A-Za-z])([^A-Za-z]*)/g)) {
+      const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number), size = { M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6 }[c];
+      if (c === 'Z') { if (run) run.push(start); p = start; continue; }
+      if (!size) return runs;
+      for (let i = 0; i + size <= n.length; i += size) {
+        const q = n.slice(i, i + size);
+        if (c === 'M' && i === 0) { p = [q[0], q[1]]; start = p; run = [p]; runs.push(run); continue; }
+        if (c === 'H') p = [q[0], p[1]]; else if (c === 'V') p = [p[0], q[0]]; else if (size === 2) p = [q[0], q[1]];
+        else {
+          const P = [p]; for (let k = 0; k < size; k += 2) P.push([q[k], q[k + 1]]);
+          for (let t = 1; t < 12; t++) { let B = P; while (B.length > 1) B = B.slice(1).map((b, k) => [0, 1].map((z) => B[k][z] + (b[z] - B[k][z]) * t / 12)); run.push(B[0]); }
+          p = P[P.length - 1];
+        }
+        run.push(p);
+      }
+    }
+    return runs;
+  };
+  const re = /<(\/?)g\b([^>]*)>|<text\b([^>]*)>([\s\S]*?)<\/text>|<(line|polygon|polyline|rect|path|circle|ellipse)\b([^>]*)>/g;
+  let m, ord = 0, prev = null;
+  while ((m = re.exec(svg))) {
+    ord++;
+    if (m[1] === '/') { st.pop(); continue; }
+    const o = st[st.length - 1], X = (x) => x * o[2] + o[0], Y = (y) => y * o[2] + o[1];
+    if (m[2] !== undefined) {
+      const t = /translate\(\s*([-\d.]+)[\s,]*([-\d.]+)?/.exec(m[2]), k = /scale\(\s*([-\d.]+)/.exec(m[2]);
+      st.push([X(t ? +t[1] : 0), Y(t && t[2] ? +t[2] : 0), o[2] * (k ? +k[1] : 1)]); continue;
+    }
+    if (m[5]) {
+      const a = m[6], n = (k) => +at(a, k) || 0, rot = at(a, 'transform'), fill = at(a, 'fill');
+      let runs;
+      if (m[5] === 'line') runs = [[[n('x1'), n('y1')], [n('x2'), n('y2')]]];
+      else if (m[5] === 'rect') { const x = n('x'), y = n('y'), w = n('width'), h = n('height'); runs = [[[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]]]; }
+      else if (m[5] === 'circle' || m[5] === 'ellipse') { const rx = n('rx') || n('r'), ry = n('ry') || n('r'), r = []; for (let i = 0; i <= 24; i++) r.push([n('cx') + rx * Math.cos(i * Math.PI / 12), n('cy') + ry * Math.sin(i * Math.PI / 12)]); runs = [r]; }
+      else if (m[5] === 'path') runs = flat(at(a, 'd') || '');
+      else { const r = at(a, 'points').trim().split(/\s+/).map((q) => q.split(',').map(Number)); if (m[5] === 'polygon') r.push(r[0]); runs = [r]; }
+      if (rot) { const t = /translate\(\s*([-\d.]+)[\s,]+([-\d.]+)/.exec(rot) || [0, 0, 0], r = /rotate\(\s*([-\d.]+)(?:[\s,]+([-\d.]+)[\s,]+([-\d.]+))?/.exec(rot) || [0, 0], g = r[1] * Math.PI / 180, cx = +r[2] || 0, cy = +r[3] || 0;
+        runs = runs.map((u) => u.map(([x, y]) => [cx + (x - cx) * Math.cos(g) - (y - cy) * Math.sin(g) + +t[1], cy + (x - cx) * Math.sin(g) + (y - cy) * Math.cos(g) + +t[2]])); }
+      if (/^(rect|circle)$/.test(m[5]) && fill && fill !== 'none' && !rot && at(a, 'opacity') == null) {
+        solids.push(m[5] === 'rect' ? { ord, has: (x, y) => x >= X(n('x')) && x <= X(n('x') + n('width')) && y >= Y(n('y')) && y <= Y(n('y') + n('height')) }
+          : { ord, has: (x, y) => Math.hypot(x - X(n('cx')), y - Y(n('cy'))) <= n('r') * o[2] + 1 });
+      }
+      if (at(a, 'stroke') && at(a, 'stroke') !== 'none') runs.forEach((u) => u.slice(1).forEach((q, i) => segs.push([X(u[i][0]), Y(u[i][1]), X(q[0]), Y(q[1]), ord])));
+      continue;
+    }
+    const a = m[3], size = (+at(a, 'font-size') || 16) * o[2], cls = (at(a, 'class') || '').split(' ').find((c) => c === 'vi' || c === 'en') || '', an = at(a, 'text-anchor') || 'start';
+    const words = m[4].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (prev && prev.cls === 'vi' && (cls !== 'en' || prev.words === words)) issues.push(label + ': lost in EN-only "' + prev.words + '"');
+    if (cls === 'en' && !(prev && prev.cls === 'vi')) issues.push(label + ': EN without VI "' + words + '"');
+    prev = { cls, words };
+    let y = Y(+at(a, 'y'));
+    (m[4].includes('<tspan') ? [...m[4].matchAll(/<tspan([^>]*)>([\s\S]*?)<\/tspan>/g)] : [[0, '', m[4]]]).forEach((s) => {
+      y += (+at(s[1], 'dy') || 0) * o[2];
+      const txt = s[2].replace(/&#?\w+;/g, 'x').trim(), x = X(+(at(s[1], 'x') || at(a, 'x'))), w = [...txt].length * 0.55 * size, l = an === 'middle' ? x - w / 2 : an === 'end' ? x - w : x;
+      items.push({ txt, cls, size: size * 400 / W, l, r: l + w, t: y - 0.74 * size, b: y + 0.2 * size, ord });
+    });
+  }
+  if (prev && prev.cls === 'vi') issues.push(label + ': lost in EN-only "' + prev.words + '"');
+  items.forEach((i) => {
+    if (i.size < (i.cls === 'en' ? 17.9 : 20.9)) issues.push(label + ': font ' + i.size.toFixed(1) + ' "' + i.txt + '"');
+    if (i.l < vx + 2) issues.push(label + ': left edge "' + i.txt + '"');
+    if (i.r > vx + W - 2) issues.push(label + ': right edge "' + i.txt + '"');
+    if (i.t < vy + 2) issues.push(label + ': top edge "' + i.txt + '"');
+    if (i.b > vy + H - 2) issues.push(label + ': bottom edge "' + i.txt + '"');
+    const base = Math.max(-1, ...solids.filter((s) => s.ord < i.ord && [[i.l, i.t], [i.r, i.t], [i.l, i.b], [i.r, i.b]].every(([x, y]) => s.has(x + (x === i.l ? 2 : -2), y + (y === i.t ? 2 : -2)))).map((s) => s.ord));   // a filled shape under the whole word hides what lies below it
+    if (segs.some((s) => {
+      if (s[4] < base) return false;
+      let t0 = 0, t1 = 1; const dx = s[2] - s[0], dy = s[3] - s[1];
+      for (const [p, q] of [[-dx, s[0] - i.l - 2], [dx, i.r - 2 - s[0]], [-dy, s[1] - i.t - 2], [dy, i.b - 2 - s[1]]]) { if (p === 0) { if (q < 0) return false; } else if (p < 0) t0 = Math.max(t0, q / p); else t1 = Math.min(t1, q / p); }
+      return t0 < t1;
+    })) issues.push(label + ': stroke through "' + i.txt + '"');
+  });
+  items.forEach((a, i) => items.slice(i + 1).forEach((b) => { if (Math.min(a.r, b.r) > Math.max(a.l, b.l) + 2 && Math.min(a.b, b.b) > Math.max(a.t, b.t) + 2) issues.push(label + ': overlap "' + a.txt + '" & "' + b.txt + '"'); }));
+  issues.items = items;
+  return issues;
+}
+function auditSelfTest() {
+  const t = KL.svg.t, card = (s) => '<svg viewBox="0 0 400 200">' + s + '</svg>', o = { size: 22 };
+  const bad = (s, re, name) => assert.ok(auditSvg(card(s), 'neg').some((x) => re.test(x)), 'the audit must catch: ' + name);
+  assert.equal(auditSvg(card(t(200, 60, 'tâm nhĩ', 'atrium', o)), 'good').length, 0);
+  assert.match(t(200, 60, 'tâm nhĩ', 'atrium', o), /font-size="18"/, 'the real KL.svg.t draws EN at 0.8');
+  bad(t(200, 60, 'tâm nhĩ', 'atrium', { size: 20 }), /font 20\.0/, 'small VI'); bad(t(200, 60, 'tâm nhĩ', 'atrium', { size: 21 }), /font 17\.0/, 'small EN');
+  bad(t(30, 60, 'tâm nhĩ phải', 'atrium', o), /left edge/, 'left edge'); bad(t(370, 60, 'tâm nhĩ phải', 'atrium', o), /right edge/, 'right edge');
+  bad(t(200, 14, 'tâm nhĩ', 'atrium', o), /top edge/, 'top edge'); bad(t(200, 174, 'tâm nhĩ', 'atrium', o), /bottom edge "atrium"/, 'bottom edge');
+  bad('<g transform="translate(180 0)">' + t(200, 60, 'tâm nhĩ', 'atrium', o) + '</g>', /right edge/, 'an edge inside a moved group');
+  bad(t(200, 60, 'tâm nhĩ', 'atrium', o) + t(210, 62, 'phổi', 'lungs', o), /overlap/, 'two labels'); bad(t(200, 60, 'tâm nhĩ', 'atrium', o) + t(200, 88, 'phổi', 'lungs', o), /overlap "atrium" & "phổi"/, 'EN of one on VI of the next');
+  bad(t(200, 60, 'tâm nhĩ', 'atrium', o) + '<line x1="190" y1="10" x2="190" y2="190" stroke="#000"/>', /stroke through/, 'a line'); bad('<rect x="180" y="20" width="200" height="90" fill="#fff" stroke="#000"/>' + t(200, 60, 'tâm nhĩ', 'atrium', o), /stroke through/, 'a frame line');
+  bad('<path d="M150,20 Q200,90 250,20" fill="none" stroke="#000"/>' + t(200, 60, 'tâm nhĩ', 'atrium', o), /stroke through/, 'a curve');
+  bad('<text class="vi" x="200" y="60" font-size="22" text-anchor="middle">O₂</text>', /lost in EN-only/, 'a VI-only word'); bad('<text class="vi" x="200" y="60" font-size="22" text-anchor="middle">O₂</text><text class="en" x="200" y="90" font-size="18" text-anchor="middle">O₂</text>', /lost in EN-only/, 'the same word tagged twice');
+}
+
+test('rule 91: every figure and every state of the lab is readable; the audit itself catches each kind of defect', () => {
+  auditSelfTest();
+  assert.ok(KL.svg.t(0, 0, 'a', 'b', { size: 22 }).includes('font-size="18"'), 'measured with the real KL.svg.t');
+  const seen = new Set(), issues = [];
+  figures.forEach(({ where, fig }) => { if (!seen.has(fig.svg)) { seen.add(fig.svg); issues.push(...auditSvg(fig.svg, where)); } });
+  assert.equal(seen.size, 30, 'different figures measured: 27 drawings and 3 photos');
+  const w = mountWidget(); let n = 0;
+  const look = (name) => w.frames().forEach((s) => { if (!seen.has(s)) { seen.add(s); n++; issues.push(...auditSvg(s, name)); } });
+  ['chest', 'jar'].forEach((v) => { w.mode(v); look(v); for (const r of ['inhale', 'inhale', 'inhale', 'exhale', 'exhale', 'exhale']) { w.press(r); look(v + ' ' + r); } });
+  w.mode('exchange'); look('lung'); w.press('site-tissue'); look('tissue'); w.mode('air'); look('inhaled'); w.press('sample-exhaled'); look('exhaled');
+  assert.ok(n >= 18, 'lab states measured: ' + n);
+  assert.deepStrictEqual(issues, [], issues.join('\n'));
+});
+
+/* ================= 8. nothing seen earlier gives a later answer away ================= */
+const okOf = (q) => q.options.find((o) => o.correct);
+test('c-diaphragm agrees with model.breathe(3, 0) and with the drawing', () => {
+  const b = M.breathe(3, 0), q = byId(checks, 'c-diaphragm');
+  assert.equal(b.muscle, 'contract'); assert.equal(b.air, 'in'); assert.equal(b.chest, 'bigger'); assert.ok(M.geom(3).apex > M.geom(0).apex, 'lower on the picture');
+  assert.match(okOf(q).text.en, /diaphragm moves down/); assert.match(q.explain.en, /contracts and moves down, the chest gets bigger and air enters/);
+  assert.match(q.options[2].feedback.en, /no muscle/);
+});
+
+test('figures of questions show the situation, not the answer', () => {
+  const j = (o) => JSON.stringify(o);
+  const st = byId(practice, 'p-stuffy').figure; assert.equal(count(st.svg, /class="student"/g), 3); assert.equal(count(st.svg, /class="door"/g), 1);
+  assert.doesNotMatch(st.svg + j(st.alt), /O₂|quạt|fan|open|mở/i);
+  const rv = byId(checks, 'c-revise-model').figure; same(enTexts(rv.svg).sort(), ['Diagram', 'In: more O₂', 'Out: more CO₂', 'less O₂', 'little CO₂'].sort());
+  assert.doesNotMatch(j(rv.alt), /kết luận|tế bào|leading|cells|take/i);
+  const ac = byId(apply, 'a-circulation').figure; assert.ok(enTexts(ac.svg).includes('?')); assert.doesNotMatch(ac.svg + j(ac.alt), /khuếch tán|diffus|nhận O₂|O₂ in\b/);
+  assert.ok(ac.svg.includes(M.colors.poor) && ac.svg.includes(M.colors.rich)); assert.match(ac.alt.vi, /màu quy ước/);
+  assert.equal(count(byId(apply, 'a-altitude').figure.svg, /class="o2-dot"/g), 24);
+});
+
+test('lines read before a question do not hold its answer', () => {
+  const why = JSON.stringify(blocks.filter((b) => b.type !== 'check'));
+  assert.doesNotMatch(why, /luôn mở|keep it open|xẹp|collapse/, 'p-lung-error');
+  assert.doesNotMatch(why, /hỏng lông rung|damage the cilia/, 'a-smoke');
+  assert.doesNotMatch(why, /ép vào các cơ quan|belly organs|bụng/, 'c-diaphragm');
+  assert.doesNotMatch(JSON.stringify(byId(practice, 'p-volume').commonErrors) + JSON.stringify(byId(practice, 'p-volume').wrongFeedback), /8000/);
+  assert.doesNotMatch(JSON.stringify(byId(practice, 'p-hold')), /mở cửa|open/i, 'p-stuffy');
+});
+
+test('p-stuffy asks for a decision: only fresh air renews the air; a fan or perfume does not', () => {
+  const q = byId(practice, 'p-stuffy');
+  assert.equal(q.options.findIndex((o) => o.correct), 0); assert.equal(q.options.length, 3);
+  assert.match(q.options[0].text.en, /Open/); assert.match(q.options[1].text.en, /fan/); assert.match(q.options[2].text.en, /perfume/i);
+  assert.match(q.options[1].feedback.en, /same old air/); assert.match(q.options[2].feedback.en, /only covers the smell/);
+});
+
+test('safety: rescue, choking, breath-holding, CO and trouble breathing are said plainly in both languages', () => {
+  const warn = blocks[blocks.length - 1].text, rev = steps.hook.reveal;
+  [warn, rev, byId(practice, 'p-stuffy').explain].forEach((t) => ['vi', 'en'].forEach((l) => { assert.match(t[l], /115/); assert.match(t[l], l === 'vi' ? /người lớn/ : /adult/); }));
+  assert.match(rev.vi, /đã học sơ cứu/); assert.match(rev.vi, /không tự nhảy xuống/); assert.match(rev.en, /trained in first aid/); assert.match(rev.en, /never jump in/);
+  assert.match(warn.vi, /Không thi nín thở, không nín thở dưới nước/); assert.match(warn.en, /No breath-holding contests or breath-holding underwater/); assert.match(warn.vi, /than.*phòng kín.*CO/); assert.match(warn.en, /charcoal or engines in closed rooms/);
+  assert.match(byId(practice, 'p-hold').explain.vi, /không nín thở dưới nước/);
 });

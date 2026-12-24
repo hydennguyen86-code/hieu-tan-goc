@@ -94,11 +94,11 @@ test('the lesson validates and has the expected structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, 'b8-digestion');
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')),
-    ['text', 'chain', 'callout:myth', 'check', 'chain', 'callout:myth', 'callout:model', 'check', 'check', 'chain', 'chain', 'callout:myth', 'callout:warning', 'check']);
+    ['text', 'chain', 'check', 'callout:myth', 'chain', 'callout:myth', 'callout:model', 'check', 'check', 'chain', 'chain', 'callout:myth', 'callout:warning', 'check']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
   same(chainBlocks.map((c) => c.items.length), [5, 5, 3, 3]);
   assert.equal(checks.length, 4);
-  assert.equal(lesson.version, 7);
+  assert.equal(lesson.version, 8);
   assert.equal(blocks.filter((b) => b.type === 'callout' && b.kind === 'myth').length, 3);
   assert.ok(lesson.terms.length > 0);
 });
@@ -486,23 +486,26 @@ test('small intestine overview: coils drawn, nothing counted by mistake', () => 
   assert.equal(cnt(fig.svg, 'glu'), 0);
 });
 
-test('lunch trays: left rice, fish, greens, banana (balanced); right meat, egg, fish, tofu (protein only)', () => {
-  const f = one('protein only');
+test('lunch trays: tray 1 bread, egg, greens, orange (balanced); tray 2 meat, egg, fish, tofu; no verdict, and not the tray of c-tray', () => {
+  const f = one('Tray 1');
   same(f.map((x) => x.where), ['steps.why.blocks.10.items.1', 'steps.summary.keyPoints.4']);
   f.forEach(({ where, fig }) => {
     const ds = dishes(fig.svg);
     assert.equal(ds.length, 8, where);
     const left = ds.filter((d) => d.x < 200).map((d) => d.id), right = ds.filter((d) => d.x >= 200).map((d) => d.id);
-    same(left.slice().sort(), ['banana', 'fish', 'greens', 'rice'], where + ' left');
+    same(left.slice().sort(), ['bread', 'egg', 'greens', 'orange'], where + ' left');
     same(right.slice().sort(), ['egg', 'fish', 'meat', 'tofu'], where + ' right');
-    /* the drawing agrees with the model */
-    assert.equal(M.balanced(left).ok, true, where + ' left tray is balanced');
+    /* the drawing agrees with the model (the orange is a fruit, like the banana of the lab) */
+    const asLab = left.map((d) => (d === 'orange' ? 'banana' : d));
+    assert.equal(M.balanced(asLab).ok, true, where + ' left tray is balanced');
+    assert.notDeepEqual(asLab.slice().sort(), ['banana', 'fish', 'greens', 'rice'], 'c-tray asks about another tray');
     const r = M.balanced(right);
     assert.equal(r.ok, false); same(r.missing, ['carb', 'veg']); same(r.limit, ['too-much-protein']);
-    ds.forEach((d) => assert.ok(M.dish(d.id), d.id + ' is a real dish'));
+    asLab.concat(right).forEach((d) => assert.ok(M.dish(d), d + ' is a real dish'));
     /* two trays with 2 x 2 dishes each */
     [left, right].forEach((t, i) => assert.equal(ds.filter((d) => (d.x < 200) === (i === 0)).length, 4));
-    same(enSet(fig.svg), ['all the groups', 'protein only'], where);
+    same(enSet(fig.svg), ['Tray 1', 'Tray 2'], where);
+    [D.ICON.tick, D.ICON.cross].forEach((mark) => assert.ok(!fig.svg.includes(mark), where + ' no tick, no cross'));
   });
 });
 
@@ -652,22 +655,30 @@ test('hook: four options, the answer is the small intestine, where all three nut
   assert.equal(new Set(hook.options.map((o) => o.text.en)).size, 4);
 });
 
-test('c-liver: the liver is the gland that does not belong in the tube', () => {
+test('c-liver: the liver makes the bile, not the gallbladder, the stomach or the pancreas; nothing before says so', () => {
   const q = byId('c-liver');
   assert.equal(M.inTract('liver'), false);
-  assert.match(correctOf(q)[0].text.en, /liver/i);
+  assert.equal(M.gland('liver').pours, 'small');
+  assert.equal(M.gland('liver').juice.en, 'bile');
+  assert.match(correctOf(q)[0].text.en, /liver.*bile/i);
+  assert.match(correctOf(q)[0].text.vi, /Gan.*mật/);
   q.options.filter((o) => !o.correct).forEach((o) => {
-    const part = ['oesophagus', 'stomach'].find((p) => o.text.en.toLowerCase().includes(p));
-    assert.ok(part, 'wrong options name a part of the tube');
-    assert.equal(M.inTract(part === 'oesophagus' ? 'esophagus' : part), true);
+    const part = ['stomach', 'pancreas'].find((p) => o.text.en.toLowerCase().includes(p));
+    assert.ok(part, 'wrong options name another organ');
+    assert.notEqual((M.gland(part) || M.gland('gastric')).juice.en, 'bile');
   });
+  assert.equal(M.inTract('stomach'), true);
+  const gives = /gan (?:vẫn )?tạo|gan tiết|liver (?:still )?makes/i;
+  chainBlocks[0].items.forEach((it) => assert.doesNotMatch(it.text.vi + it.text.en + it.alt.vi + it.alt.en, gives));
+  assert.match('Gan tạo mật, túi mật chứa mật.', gives, 'negative case');
+  assert.equal(blocks.findIndex((b) => b.kind === 'myth'), blocks.findIndex((b) => b.question && b.question.id === 'c-liver') + 1, 'the myth box about the liver comes after the check');
 });
 
 test('c-oil: lipid is cut in the small intestine thanks to bile and pancreatic juice', () => {
   const q = byId('c-oil');
   assert.equal(M.digestAt('lipid').start, 'small');
-  assert.match(correctOf(q)[0].text.en, /small intestine/);
-  assert.match(correctOf(q)[0].text.en, /bile/);
+  assert.match(q.prompt.en, /small intestine/);
+  assert.match(correctOf(q)[0].text.en, /bile/i);
   assert.match(correctOf(q)[0].text.en, /pancreatic juice/);
   assert.ok(M.juiceAt('small').includes('liver') && M.juiceAt('small').includes('pancreas'));
 });
@@ -675,7 +686,7 @@ test('c-oil: lipid is cut in the small intestine thanks to bile and pancreatic j
 test('c-tray and a-minh: the correct answers agree with balanced()', () => {
   /* Lan: rice, braised fish, vegetable soup, banana */
   assert.equal(M.balanced(['rice', 'fish', 'greens', 'banana']).ok, true);
-  assert.match(correctOf(byId('c-tray'))[0].text.en, /^Yes/);
+  assert.match(correctOf(byId('c-tray'))[0].text.en, /fish.*protein/i);
   /* Minh: rice, fried pork, fried egg, fizzy drink */
   const r = M.balanced(['rice', 'meat', 'egg', 'soda']);
   assert.ok(r.missing.includes('veg') && r.limit.includes('sweet'));
@@ -739,14 +750,15 @@ test('p-bile: bile works on lipid, and bile has no enzyme', () => {
   const q = byId('p-bile');
   assert.equal(M.gland('liver').juice.en, 'bile');
   assert.equal(M.gland('liver').enzyme, false);
-  assert.match(correctOf(q)[0].text.en, /^Lipid/);
+  assert.equal(correctOf(q)[0].text.en, 'Lipid');
+  same(q.options.map((o) => o.text.en), ['Lipid', 'Starch', 'Protein', 'Fibre'], 'bare names, no reasons');
   assert.equal(M.digestAt('lipid').start, M.gland('liver').pours);
 });
 
 test('p-fibre and a-chew: fibre is never cut; chewing helps, it does not finish the starch', () => {
   assert.equal(M.digestAt('fibre').start, null);
   assert.match(correctOf(byId('p-fibre'))[0].text.en, /fibre/i);
-  assert.match(correctOf(byId('a-chew'))[0].text.en, /smaller/);
+  assert.match(correctOf(byId('a-chew'))[0].text.en, /smaller/i);
   /* in the mouth starch is only partly cut: it is not glucose yet */
   assert.equal(M.stateAt('starch', 'mouth'), 'partial');
 });
@@ -801,10 +813,10 @@ test('review cards: 9 cards with front and back; the tract and villus cards have
   same(c.filter((x) => x.figure).map((x) => x.id), ['dg-route', 'dg-villi']);
 });
 
-test('explore: the widget exists and every task id is completed by a ctx.done call in widgets.js', () => {
+test('explore: the widget exists and every task id is completed by markDone in widgets.js', () => {
   assert.equal(steps.explore.widget, 'b8-digestion/food-journey');
   assert.equal(typeof KL.widgets['b8-digestion/food-journey'], 'function');
-  const done = new Set([...WIDGETS_SRC.matchAll(/ctx\.done\('([\w-]+)'\)/g)].map((r) => r[1]));
+  const done = new Set([...WIDGETS_SRC.matchAll(/(?:ctx\.done|markDone)\('([\w-]+)'\)/g)].map((r) => r[1]));
   const ids = steps.explore.tasks.map((t) => t.id);
   same(ids, ['rice', 'meat', 'oil', 'tray']);
   same([...done].sort(), [...ids].sort());
@@ -813,28 +825,582 @@ test('explore: the widget exists and every task id is completed by a ctx.done ca
 });
 
 test('explore tasks are reachable through the model, under the same conditions the widget checks', () => {
-  /* the widget calls done('rice') when the rice reaches the small intestine, done('meat') at the stomach, done('oil') in the small intestine */
-  assert.match(WIDGETS_SRC, /f\.id === 'rice' && nx === 'small'\) ctx\.done\('rice'\)/);
-  assert.match(WIDGETS_SRC, /f\.id === 'meat' && nx === 'stomach'\) ctx\.done\('meat'\)/);
-  assert.match(WIDGETS_SRC, /f\.id === 'oil' && nx === 'small'\) ctx\.done\('oil'\)/);
-  assert.match(WIDGETS_SRC, /if \(r\.ok\) ctx\.done\('tray'\)/);
+  assert.match(WIDGETS_SRC, /f\.id === 'rice' && nx === 'small'\) markDone\('rice'\)/);
+  assert.match(WIDGETS_SRC, /f\.id === 'meat' && nx === 'stomach'\) markDone\('meat'\)/);
+  assert.match(WIDGETS_SRC, /f\.id === 'oil' && nx === 'small'\) markDone\('oil'\)/);
+  assert.match(WIDGETS_SRC, /if \(r\.ok\) markDone\('tray'\)/);
   const reach = (food, place) => { let p = 'plate', steps = 0; while (p && p !== place) { p = M.next(p); steps++; } return p === place ? steps : -1; };
   assert.ok(M.FOODS.some((f) => f.id === 'rice') && reach('rice', 'small') === 5, 'rice: plate to small intestine in 5 presses');
   assert.ok(M.FOODS.some((f) => f.id === 'meat') && reach('meat', 'stomach') === 4, 'meat: plate to stomach in 4 presses');
   assert.ok(M.FOODS.some((f) => f.id === 'oil') && reach('oil', 'small') === 5, 'oil: plate to small intestine in 5 presses');
-  /* what each task asks the child to read on the way */
   assert.equal(M.digestAt('starch').start, 'mouth');
   assert.equal(M.digestAt('starch').end, 'small');
   assert.equal(M.stateAt('protein', 'mouth'), 'whole');
   assert.equal(M.gland('liver').juice.en, 'bile');
-  /* tray: some tray the child can build is balanced, and the 5-dish limit leaves room for it */
   const ok = M.balanced(['rice', 'fish', 'greens']);
   assert.equal(ok.ok, true);
   assert.ok(ok.groups.carb + ok.groups.protein + ok.groups.veg <= M.TRAY_MAX);
 });
 
-test('widget source: the tray refuses a sixth dish and the journey stops at the anus', () => {
+test('widget source: the tray refuses a sixth dish, stops at the anus, and uses no blue venous blood', () => {
   assert.match(WIDGETS_SRC, /st\.tray\.length >= TRAY_MAX/);
   assert.match(WIDGETS_SRC, /nextBtn\.disabled = place === 'anus'/);
   assert.equal(M.next('anus'), null);
+  assert.ok(!WIDGETS_SRC.includes('#2563eb'), 'villus vein should be dark red, not blue');
 });
+
+/* ================= 5. rule 91, reading order, and the lab played with real events ================= */
+(function () {
+var vm = require('node:vm');
+var ID = 'b8-digestion', KL91 = KL;
+/* ================= Rule 91 on every figure and widget state. Text width = 0.55 x size x characters; VI and shared text >= 21, EN >= 18
+ * at width 400; 2 px from all four edges; nested translate, scale and rotate measured; no two labels on top of each other in VI, EN or VI+EN mode;
+ * no drawn stroke (with its thickness) or shape edge through a label; text shared by both languages carries no vi/en class (css hides it otherwise). ===== */
+var VN = /[ăâđêôơưáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
+function attr(tag, k) { var x = tag.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return x ? x[1] : null; }
+function num(tag, k, d) { var v = parseFloat(attr(tag, k)); return Number.isNaN(v) ? d : v; }
+function segment(a, b) {
+  var n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
+  return Array.from({ length: n + 1 }, function (_, i) { return [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]; });
+}
+function pts(tag) { return attr(tag, 'points').trim().split(/\s+/).map(function (s) { return s.split(',').map(Number); }); }
+/** Points along any path of M L H V Q T C Z and circular arcs A (capital or small letters): one list, about one point every 2 px. */
+function pathPoints(d) {
+  assert.match(d, /^(?:[MLHVQTCZAmlhvqtcz]|[-\d.\s,])+$/, 'path command not measured: ' + d);
+  var out = [], at = [0, 0], start = [0, 0], ctrl = null, size = { M: 2, L: 2, H: 1, V: 1, Q: 4, T: 2, C: 6, A: 7 };
+  Array.from(d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)).forEach(function (c) {
+    var K = c[1].toUpperCase(), rel = c[1] !== K, v = (c[2].match(/-?(?:\d+\.?\d*|\.\d+)/g) || []).map(Number), n = size[K];
+    if (K === 'Z') { out = out.concat(segment(at, start)); at = start; ctrl = null; return; }
+    assert.equal(v.length % n, 0, 'broken path ' + d);
+    for (var i = 0; i < v.length; i += n) {
+      var w = v.slice(i, i + n);
+      if (rel) w = w.map(function (x, j) { return x + (K === 'V' ? at[1] : K === 'H' ? at[0] : at[j % 2]); });
+      if (K === 'M' && i === 0) { at = start = w; ctrl = null; continue; }
+      var end = K === 'H' ? [w[0], at[1]] : K === 'V' ? [at[0], w[0]] : w.slice(-2), p = null;
+      if (K === 'Q') p = [at, w.slice(0, 2), end];
+      if (K === 'T') p = [at, ctrl ? [2 * at[0] - ctrl[0], 2 * at[1] - ctrl[1]] : at, end];
+      if (K === 'C') p = [at, w.slice(0, 2), w.slice(2, 4), end];
+      if (K === 'A') { out = out.concat(arcPoints(at, end, w)); at = end; ctrl = null; continue; }
+      if (!p) out = out.concat(segment(at, end));
+      else for (var s = 0; s <= 100; s++) {
+        var u = s / 100, z = p;
+        while (z.length > 1) z = z.slice(1).map(function (q, j) { return [z[j][0] + (q[0] - z[j][0]) * u, z[j][1] + (q[1] - z[j][1]) * u]; });
+        out.push(z[0]);
+      }
+      ctrl = K === 'Q' || K === 'T' ? p[1] : null; at = end;
+    }
+  });
+  return out;
+}
+/** A circular arc: centre from the two ends, the radius and the two flags. */
+function arcPoints(a, b, w) {
+  assert.ok(w[0] === w[1], 'only circular arcs');
+  var dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy), r = Math.max(w[0], d / 2), h = Math.sqrt(Math.max(0, r * r - d * d / 4)) * (w[3] === w[4] ? -1 : 1);
+  var c = [(a[0] + b[0]) / 2 - dy / d * h, (a[1] + b[1]) / 2 + dx / d * h], s = Math.atan2(a[1] - c[1], a[0] - c[0]), e = Math.atan2(b[1] - c[1], b[0] - c[0]);
+  if (w[4] && e < s) e += 2 * Math.PI;
+  if (!w[4] && e > s) e -= 2 * Math.PI;
+  return Array.from({ length: 61 }, function (_, i) { var t = s + (e - s) * i / 60; return [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]; });
+}
+function outline(kind, tag) {   // points every 2 px along the drawn stroke
+  if (kind === 'line') return segment([num(tag, 'x1', 0), num(tag, 'y1', 0)], [num(tag, 'x2', 0), num(tag, 'y2', 0)]);
+  if (kind === 'rect') {
+    var x = num(tag, 'x', 0), y = num(tag, 'y', 0), w = num(tag, 'width', 0), h = num(tag, 'height', 0);
+    var c = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+    return c.flatMap(function (a, i) { return segment(a, c[(i + 1) % 4]); });
+  }
+  if (kind === 'path') return pathPoints(attr(tag, 'd'));
+  if (kind === 'circle' || kind === 'ellipse') {
+    var rx = num(tag, kind === 'circle' ? 'r' : 'rx', 0), ry = num(tag, kind === 'circle' ? 'r' : 'ry', 0);
+    return Array.from({ length: 180 }, function (_, i) { return [num(tag, 'cx', 0) + rx * Math.cos(i * Math.PI / 90), num(tag, 'cy', 0) + ry * Math.sin(i * Math.PI / 90)]; });
+  }
+  var p = pts(tag);
+  return p.flatMap(function (a, i) { return i + 1 < p.length ? segment(a, p[i + 1]) : kind === 'polygon' ? segment(a, p[0]) : [a]; });
+}
+/** KL.svg.t writes a long label as <tspan> lines: here every line becomes a <text> of its own, at its real height. */
+function splitLines(svg) {
+  return svg.replace(/<text\b([^>]*)>((?:<tspan\b[^>]*>[^<]*<\/tspan>)+)<\/text>/g, function (_, a, inner) {
+    var y = num(a, 'y');
+    return Array.from(inner.matchAll(/<tspan\b([^>]*)>([^<]*)<\/tspan>/g)).map(function (m) {
+      y += num(m[1], 'dy', 0);
+      return '<text' + a.replace(/ x="[^"]*"/, ' x="' + attr(m[1], 'x') + '"').replace(/ y="[^"]*"/, ' y="' + y + '"') + '>' + m[2] + '</text>';
+    }).join('');
+  });
+}
+function checkRule91Svg(svg, where) {
+  svg = splitLines(svg);
+  var vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  assert.ok(vb, where + ': missing viewBox');
+  var W = +vb[1], H = +vb[2];
+  assert.doesNotMatch(svg, /NaN|undefined|&amp;amp;|<tspan/, where + ': broken or unmeasured markup');
+  assert.ok(W <= 400, where + ': viewBox width ' + W);
+  function mul(m, n) { return [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]]; }
+  function shift(top, tag) {   // translate, scale and rotate(angle x y), nested
+    var m = top.m;
+    Array.from((attr(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)).forEach(function (t) {
+      var v = t[2].trim().split(/[\s,]+/).map(Number), c, s;
+      if (t[1] === 'translate') m = mul(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+      else if (t[1] === 'scale') m = mul(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+      else if (t[1] === 'rotate') {
+        c = Math.cos(v[0] * Math.PI / 180); s = Math.sin(v[0] * Math.PI / 180);
+        m = mul(mul(mul(m, [1, 0, 0, 1, v[1] || 0, v[2] || 0]), [c, s, -s, c, 0, 0]), [1, 0, 0, 1, -(v[1] || 0), -(v[2] || 0)]);
+      } else assert.fail(where + ': ' + t[0] + ' is not measured');
+    });
+    return { m: m };
+  }
+  function put(t, q) { return [t.m[0] * q[0] + t.m[2] * q[1] + t.m[4], t.m[1] * q[0] + t.m[3] * q[1] + t.m[5]]; }
+  var shapes = [], texts = [], stack = [{ m: [1, 0, 0, 1, 0, 0], bi: 0 }], biId = 0, order = 0;
+  Array.from(svg.matchAll(/<g\b([^>]*)>|<\/g>|<(rect|line|circle|ellipse|polygon|polyline|path)\b([^>]*)\/>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)).forEach(function (tok) {
+    var top = stack[stack.length - 1], t;
+    order++;
+    if (tok[0] === '</g>') { stack.pop(); assert.ok(stack.length, where + ': extra </g>'); return; }
+    if (tok[1] !== undefined) {
+      t = shift(top, tok[1]);
+      t.bi = (attr(tok[1], 'class') || '').split(' ').includes('bi-svg') ? ++biId : top.bi;
+      stack.push(t); return;
+    }
+    if (tok[2]) {
+      t = shift(top, tok[3]);
+      var p = outline(tok[2], tok[3]).map(function (q) { return put(t, q); }), stroke = attr(tok[3], 'stroke');
+      var xs = p.map(function (v) { return v[0]; }), ys = p.map(function (v) { return v[1]; }), fill = attr(tok[3], 'fill');
+      shapes.push({ order: order, half: stroke && stroke !== 'none' ? num(tok[3], 'stroke-width', 1) * Math.hypot(t.m[0], t.m[1]) / 2 : 0, kind: tok[2], p: p, l: Math.min.apply(null, xs), r: Math.max.apply(null, xs), t: Math.min.apply(null, ys), b: Math.max.apply(null, ys),
+        disc: tok[2] === 'circle' && fill && fill !== 'none' ? put(t, [num(tok[3], 'cx', 0), num(tok[3], 'cy', 0)]).concat(num(tok[3], 'r', 0) * Math.hypot(t.m[0], t.m[1])) : null,
+        solid: tok[2] === 'rect' && fill && fill !== 'none' && attr(tok[3], 'fill-opacity') === null });
+      return;
+    }
+    t = shift(top, tok[4]);
+    assert.ok(Math.abs(t.m[1]) < 1e-9 && Math.abs(t.m[0] - t.m[3]) < 1e-9 && t.m[0] > 0, where + ': turned or stretched text');
+    var txt = tok[5].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (!txt) return;
+    var cls = (attr(tok[4], 'class') || '').split(' '), size = t.m[0] * num(tok[4], 'font-size', 0), w = txt.length * 0.55 * size;
+    var xy = put(t, [num(tok[4], 'x', 0), num(tok[4], 'y', 0)]), x = xy[0], y = xy[1], anchor = attr(tok[4], 'text-anchor') || 'start';
+    var l = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    texts.push({ txt: txt, y: y, fs: size, l: l, r: l + w, t: y - 0.76 * size, b: y + 0.2 * size, vi: cls.includes('vi'), en: cls.includes('en'), bi: top.bi });
+  });
+  assert.equal(stack.length, 1, where + ': missing </g>');
+  for (var id = 1; id <= biId; id++) {
+    var mine = texts.filter(function (t) { return t.bi === id; }), v = mine.filter(function (t) { return t.vi; }).pop(), e = mine.find(function (t) { return t.en; });
+    if (mine.length === 1 && !v && !e) continue;   // the same text in both languages: one line without a class, always visible
+    assert.ok(v && e, where + ': bi-svg group without both languages');
+    assert.notEqual(v.txt, e.txt, where + ': same text twice');
+    assert.ok(e.y - v.y >= 0.98 * v.fs, where + ': VI-EN gap "' + e.txt + '"');
+  }
+  texts.forEach(function (t) {
+    var name = where + ' "' + t.txt + '"';
+    assert.ok(t.fs >= (t.en ? 18 : 21) - 1e-6, name + ': font-size ' + t.fs);
+    if (t.vi || t.en) assert.ok(t.bi, name + ': vi/en class outside bi-svg');
+    else assert.ok(!(VN.test(t.txt) || /\d[,.]\d/.test(t.txt) || /[a-z]{2}/.test(t.txt.replace(/\b(?:cm[²³]?|kg|m³|mol|bar|protein|lipid|vitamin|glucose)(?![a-z])/g, ''))), name + ': no vi/en class');
+    if (t.en) assert.ok(!VN.test(t.txt) && !/\d,\d/.test(t.txt), name + ': Vietnamese in EN');
+    assert.ok(t.l >= 2 && t.r <= W - 2, name + ': canvas overflow [' + t.l.toFixed(1) + ', ' + t.r.toFixed(1) + ']');
+    assert.ok(t.t >= 2 && t.b <= H - 2, name + ': vertical overflow [' + t.t.toFixed(1) + ', ' + t.b.toFixed(1) + '] of ' + H);
+    var back = Math.max.apply(null, [0].concat(shapes.filter(function (s) {
+      if (s.disc) return Math.hypot(Math.max(Math.abs(t.l - s.disc[0]), Math.abs(t.r - s.disc[0])), Math.max(Math.abs(t.t - s.disc[1]), Math.abs(t.b - s.disc[1]))) <= s.disc[2];   // a label inside a filled disc
+      return s.solid && s.l <= t.l && s.r >= t.r && s.t <= t.t && s.b >= t.b; }).map(function (s) { return s.order; })));
+    var hit = shapes.find(function (s) { var g = 1 - s.half; return s.order > back && s.p.some(function (q) { return q[0] > t.l + g && q[0] < t.r - g && q[1] > t.t + g && q[1] < t.b - g; }); });
+    assert.ok(!hit, name + ': text over a drawn ' + (hit && hit.kind));
+  });
+  var modes = { vi: function (t) { return !t.en; }, en: function (t) { return !t.vi; }, both: function () { return true; } };
+  Object.keys(modes).forEach(function (m) {
+    var on = texts.filter(modes[m]);
+    on.forEach(function (a, i) {
+      on.slice(i + 1).forEach(function (b) {
+        assert.ok(a.r <= b.l + 1 || b.r <= a.l + 1 || a.b <= b.t + 1 || b.b <= a.t + 1, where + ' (' + m + '): label overlap "' + a.txt + '" x "' + b.txt + '"');
+      });
+    });
+  });
+  return texts;
+}
+function rule91Negatives() {
+  function svg(inner, w) { return '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>'; }
+  function text(x, y, s, extra, size) { return '<text x="' + x + '" y="' + y + '" ' + (extra || 'text-anchor="middle"') + ' font-size="' + (size || 21) + '">' + s + '</text>'; }
+  function pair(enSize, enY, viSize, vi, en) {
+    return '<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="' + (viSize || 21) + '">' + (vi || 'Cạnh đáy') + '</text><text class="en" x="100" y="' + enY + '" text-anchor="middle" font-size="' + enSize + '">' + (en || 'Base side') + '</text></g>';
+  }
+  function bad(s, re) { assert.throws(function () { checkRule91Svg(s, 'neg'); }, re); }
+  checkRule91Svg(svg('<rect width="400" height="120" fill="#fff"/><g transform="translate(100 10)">' + pair(18, 65) + '</g>' + text(40, 40, 'AB')), 'pos');
+  bad(svg(text(385, 56, 'ABCD')), /canvas overflow/);
+  bad(svg(text(15, 56, 'ABCD')), /canvas overflow/);
+  bad(svg(text(200, 14, 'ABCD')), /vertical overflow/);
+  bad(svg(text(200, 117, 'ABCD')), /vertical overflow/);
+  bad(svg('<g transform="translate(180,0)"><g transform="translate(190 0)">' + text(5, 56, 'ABCD', 'text-anchor="start"') + '</g></g>'), /canvas overflow/);
+  bad(svg('<g transform="scale(0.8)">' + text(200, 56, 'AB') + '</g>'), /font-size/);
+  bad(svg(text(200, 56, 'AB', '', 20)), /font-size 20/);
+  bad(svg(pair(17, 65)), /font-size 17/);
+  bad(svg(pair(18, 65, 20)), /font-size 20/);
+  bad(svg(text(200, 56, 'AB') + text(210, 62, 'CD')), /\(vi\): label overlap/);
+  bad(svg(pair(18, 65) + text(100, 72, 'AB')), /\(en\): label overlap/);
+  bad(svg(pair(18, 65) + '<g class="bi-svg"><text class="vi" x="100" y="68" text-anchor="middle" font-size="21">Đường cao</text><text class="en" x="100" y="100" text-anchor="middle" font-size="18">Height</text></g>'), /\(both\): label overlap/);
+  bad(svg(text(200, 56, 'AB') + '<line x1="180" y1="20" x2="220" y2="90"/>'), /over a drawn line/);
+  bad(svg('<polygon points="200,10 100,110 300,110"/>' + text(160, 56, 'D')), /over a drawn polygon/);
+  bad(svg('<polyline points="180,20 200,50 180,90"/>' + text(200, 56, 'AB')), /over a drawn polyline/);
+  bad(svg('<path d="M180,50 H230 V90"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<path d="M 180 20 Q 200 20 210 90"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<rect x="150" y="20" width="60" height="60" fill="#fff"/>' + text(200, 56, 'ABCD')), /over a drawn rect/);
+  bad(svg('<path d="M180,90 C190,10 210,10 220,90"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<path d="M180,60 A20,20 0 0 1 220,60"/>' + text(200, 56, 'AB', '', 40)), /over a drawn path/);
+  checkRule91Svg(svg('<path d="M180,50 A20,20 0 0 0 220,50"/>' + text(200, 50, 'AB')), 'pos arc below');
+  bad(svg('<path d="m150 20 h100 v90 h-100 z"/>' + text(150, 56, 'AB')), /over a drawn path/);
+  bad(svg('<rect x="140" y="44" width="120" height="10" fill="#fff" transform="rotate(90 200 49)"/>' + text(200, 56, 'ABCD')), /over a drawn rect/);
+  bad(svg('<line x1="150" y1="37" x2="250" y2="37" stroke="#000" stroke-width="12"/>' + text(200, 56, 'ABCD')), /over a drawn line/);
+  bad(svg('<g transform="rotate(10 200 56)">' + text(200, 56, 'AB') + '</g>'), /turned/);
+  bad(svg(text(200, 56, '1,2 N')), /no vi\/en class/);
+  bad(svg(pair(18, 65, 21, '1,2 N', '1,2 N')), /same text twice/);
+  bad(svg(pair(18, 65, 21, 'nặng 1,2 N', 'weighs 1,2 N')), /Vietnamese in EN/);
+  bad(svg(pair(18, 65, 21, 'DE // BC', 'DE // BC')), /same text twice/);
+  bad(svg('<text class="vi" x="200" y="56" text-anchor="middle" font-size="21">DE</text>'), /outside bi-svg/);
+  bad(svg('<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="21">3 N</text></g>'), /without both languages/);
+  bad(svg(text(200, 56, 'Kênh')), /no vi\/en class/);
+  bad(svg(text(200, 56, 'AB'), 480), /width 480/);
+  checkRule91Svg(svg('<path d="M180,20 L220,90" stroke="#000" stroke-width="3"/><circle cx="200" cy="50" r="24" fill="#fff"/>' + text(200, 56, '?')), 'pos disc');
+  bad(svg('<circle cx="200" cy="50" r="12" fill="#fff"/><path d="M180,20 L220,90"/>' + text(200, 56, 'AB')), /over a drawn/);
+  checkRule91Svg(svg(KL91.svg.t(200, 30, ['Tuyến', 'ruột'], ['Intestinal', 'glands'], { size: 22 })), 'pos two lines');
+  bad(svg(KL91.svg.t(200, 56, ['Tuyến', 'ruột'], ['Intestinal', 'glands'], { size: 22 })), /vertical overflow/);
+  bad(svg(KL91.svg.t(200, 30, ['Tuyến', 'ruột'], 'glands', { size: 22 }) + text(200, 60, 'AB')), /label overlap/);
+}
+function allSvgs(root) {
+  var figs = [];
+  (function walk(v, trail) {
+    if (!v || typeof v !== 'object') return;
+    Object.keys(v).forEach(function (k) {
+      if (typeof v[k] === 'string' && v[k].indexOf('<svg') === 0) figs.push([trail + '.' + k, v[k]]);
+      else walk(v[k], trail + '.' + ((v[k] && v[k].id) || k));
+    });
+  })(root, 'steps');
+  return figs;
+}
+
+/* ================= The widget with the app's own KL.ui (js/components.js listens to addEventListener(k.slice(2))) on a small DOM ===== */
+function makeDoc() {
+  function El(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.ls = {}; this.className = ''; this.own = ''; this.html = ''; this.value = ''; this.parentNode = null; }
+  El.prototype = {
+    get firstChild() { return this.children[0] || null; },
+    get textContent() { return this.own + this.children.map(function (c) { return c.textContent; }).join(''); },
+    set textContent(v) { this.own = String(v); this.children = []; },
+    get innerHTML() { return this.html; },
+    set innerHTML(v) { this.html = String(v); this.children = []; },
+    setAttribute: function (k, v) { this.attrs[k] = String(v); if (k === 'class') this.className = String(v); if (k === 'value') this.value = String(v); },
+    getAttribute: function (k) { return k in this.attrs ? this.attrs[k] : null; },
+    addEventListener: function (k, f) { (this.ls[k] = this.ls[k] || []).push(f); },   // case-sensitive, as in a browser
+    appendChild: function (c) {
+      if (c.tag === '#frag') { c.children.slice().forEach(this.appendChild, this); return c; }
+      this.children.push(c); c.parentNode = this; return c;
+    },
+    removeChild: function (c) { this.children = this.children.filter(function (x) { return x !== c; }); c.parentNode = null; return c; },
+    dispatch: function (type) { var me = this; (this.ls[type] || []).forEach(function (f) { f({ type: type, target: me, currentTarget: me }); }); },
+    all: function (pred, out) { out = out || []; if (pred(this)) out.push(this); this.children.forEach(function (c) { c.all(pred, out); }); return out; },
+    text: function (lang) { return this.className === (lang === 'vi' ? 'en' : 'vi') ? '' : this.own + this.children.map(function (c) { return c.text(lang); }).join(''); }
+  };
+  return {
+    head: new El('head'), getElementById: function () { return null; },
+    createElement: function (t) { return new El(t); },
+    createElementNS: function (_, t) { return new El(t); },
+    createTextNode: function (s) { var n = new El('#text'); n.own = String(s); return n; },
+    createDocumentFragment: function () { return new El('#frag'); }
+  };
+}
+/** The lesson as plain data of this realm. */
+function readLesson() { return JSON.parse(JSON.stringify(load({ lessons: [ID] }).KL.lessons[ID])); }
+/** Mounts the lesson's widget; edit(source) lets a negative case break the file first. */
+function mount(edit) {
+  var env = load({ lessons: [ID] }), KL = env.KL, calls = [];
+  env.ctx.document = makeDoc();
+  env.run('js/i18n.js');
+  env.run('js/svg.js');   // keeps its document from loading time
+  env.run('js/components.js');
+  var src = fs.readFileSync(path.join(env.ROOT, 'lessons', ID, 'widgets.js'), 'utf8');
+  if (edit) { var changed = edit(src); assert.notEqual(changed, src, 'the negative case edits the file'); src = changed; }
+  delete KL.widgets[KL.lessons[ID].steps.explore.widget];   // registerWidget keeps the first one
+  vm.runInContext(src, env.ctx, { filename: 'widgets.js' });
+  var root = env.ctx.document.createElement('div');
+  KL.widgets[KL.lessons[ID].steps.explore.widget](root, { done: function (t) { calls.push(t); } });
+  function byTag(t) { return root.all(function (e) { return e.tag === t; }); }
+  return {
+    root: root, calls: calls, model: KL.widgets[KL.lessons[ID].steps.explore.widget].model,
+    ranges: function () { return byTag('input'); },
+    buttons: function () { return byTag('button'); },
+    /** what a mouse, finger or arrow key does to a range input: new value inside min/max/step, then an "input" event */
+    drag: function (i, value) {
+      var r = byTag('input')[i], a = r.attrs;
+      assert.ok(value >= +a.min && value <= +a.max && (value - a.min) % a.step === 0, 'reachable value ' + value);
+      r.value = String(value); r.dispatch('input');
+    },
+    nudge: function (i, steps) { this.drag(i, Number(byTag('input')[i].value) + steps * Number(byTag('input')[i].attrs.step)); },
+    click: function (label) {
+      var b = byTag('button').find(function (x) { return x.text('vi').indexOf(label) === 0 || x.text('en').indexOf(label) === 0; });
+      assert.ok(b, 'button "' + label + '"'); b.dispatch('click'); return b;
+    },
+    /** a button found by its data-* values, clicked like a mouse or the space key does */
+    press: function (data) {
+      var b = byTag('button').filter(function (x) { return Object.keys(data).every(function (k) { return x.getAttribute('data-' + k) === data[k]; }); });
+      assert.equal(b.length, 1, 'one button ' + JSON.stringify(data)); b[0].dispatch('click'); return b[0];
+    },
+    svg: function () { return svgText(byTag('svg')[0]); },
+    says: function (lang) { return root.all(function (e) { return /^wk-(value|msg|readout|label)/.test(e.className); }).map(function (e) { return e.text(lang); }).join(' | '); }
+  };
+}
+/** The drawing made of elements, written as SVG text so that the same rule 91 reader measures it. */
+function svgText(e) {
+  if (e.tag === '#text') return esc(e.own);
+  var inner = esc(e.own) + e.children.map(svgText).join(''), open = '<' + e.tag + Object.keys(e.attrs).map(function (k) { return ' ' + k + '="' + esc(e.attrs[k]) + '"'; }).join('');
+  return inner || e.tag === 'text' || e.tag === 'g' || e.tag === 'svg' ? open + '>' + inner + '</' + e.tag + '>' : open + '/>';
+}
+function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+/** Any widget file: lowercase events, labelled sliders, controls that survive a drag, buttons that tell their state. */
+function checkControls(w, keepAlive) {
+  var before = w.ranges().concat(w.buttons());
+  assert.ok(w.ranges().every(function (r) { return (r.attrs['aria-label'] || '').length > 5; }), 'aria-label on every slider');
+  keepAlive();
+  var after = w.ranges().concat(w.buttons());
+  assert.equal(after.length, before.length);
+  after.forEach(function (el, i) { assert.equal(el, before[i], 'the control in use is not rebuilt'); });
+  w.buttons().forEach(function (b) {
+    if (b.getAttribute('data-op')) { assert.match(b.getAttribute('aria-label') || '', / \/ /, 'a name in both languages'); return; }   // + and - are not mode buttons
+    assert.match(b.getAttribute('aria-pressed') || '', /^(true|false)$/, 'aria-pressed on "' + b.text('vi') + '"');
+    assert.match(b.parentNode.className, /\bwk-seg\b/, 'the pressed look of "' + b.text('vi') + '" has CSS only inside .wk-seg');
+    assert.doesNotMatch(b.className, /is-active/);
+  });
+}
+
+/* ================= Reading order: what a pupil has already seen before each question ================= */
+function svgWords(svg, lang) {
+  return Array.from(splitLines(svg).matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)).filter(function (m) { return attr(m[1], 'class') !== (lang === 'vi' ? 'en' : 'vi'); }).map(function (m) { return m[2]; }).join(' · ');
+}
+function wordsIn(v, lang) {
+  var out = [];
+  (function walk(o) {
+    if (o == null) return;
+    if (typeof o === 'string') { if (o.indexOf('<svg') === 0) out.push(svgWords(o, lang)); return; }
+    if (typeof o !== 'object') return;
+    if (typeof o[lang] === 'string') { out.push(o[lang]); return; }
+    Object.keys(o).forEach(function (k) { walk(o[k]); });
+  })(v);
+  return out.join(' · ');
+}
+/** Scenes in the order of the app: hook, explore + widget states, chain links, callout, check, summary, practice, apply. */
+function scenes(lesson, states, lang) {
+  var S = lesson.steps, out = [];
+  function add(name, v, q) { out.push({ name: name, text: typeof v === 'string' ? v : wordsIn(v, lang), q: q || null }); }
+  add('hook', S.hook);
+  add('explore', [S.explore.intro, S.explore.tasks]);
+  states.forEach(function (s, i) { add('widget state ' + i, s[lang]); });
+  S.why.blocks.forEach(function (b, i) {
+    if (b.type === 'chain') b.items.forEach(function (it, j) { add('chain ' + (j + 1), it); });
+    else add(b.question ? b.question.id : 'why ' + i, b.question || b, b.question);
+  });
+  S.summary.keyPoints.forEach(function (k, i) { add('key point ' + (i + 1), k); });
+  add('summary', [S.summary.figure, S.summary.links]);
+  S.practice.questions.concat(S.apply.questions).forEach(function (q) { add(q.id, q, q); });
+  return out;
+}
+function plain(s) { return s.replace(/(\d),(\d)/g, '$1.$2').replace(/\s+/g, ' ').toLowerCase(); }
+function numbersIn(s) {   // "1 000" is a thousand; a comma is always the Vietnamese decimal comma: "4,958" = 4.958 (this lesson never groups digits with commas)
+  s = s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
+  return Array.from(plain(s).matchAll(/(?<![\d.])\d+(?:\.\d+)?/g), function (m) { return Number(m[0]); });
+}
+function right(q, lang) { return q.options.find(function (o) { return o.correct; }).text[lang]; }
+function grams(s) { var w = plain(s).replace(/[.,:;?!“”"()]/g, ' ').split(/\s+/).filter(Boolean); return w.slice(2).map(function (_, i) { return w.slice(i, i + 3).join(' '); }); }
+/** Lists every question whose result, or whose whole set of given numbers, was already seen earlier (a figure, a widget state, a chain
+ *  line, a callout, another question with its feedback and explanation), or whose right option copies a sentence already read. */
+function seenBefore(lesson, states, skipData) {   // skipData(scene, question): pairs whose shared numbers mean nothing
+  var bad = [];
+  ['vi', 'en'].forEach(function (lang) {
+    var list = scenes(lesson, states, lang);
+    list.forEach(function (sc, i) {
+      var q = sc.q; if (!q || !/^(mcq|multi|numeric)$/.test(q.type || 'mcq')) return;
+      var fig = q.figure ? svgWords(q.figure.svg, lang) + ' ' + q.figure.alt[lang] : '', own = plain(q.prompt[lang] + ' ' + fig), given = Array.from(new Set(numbersIn(q.prompt[lang])));
+      var ans = q.type === 'numeric' ? String(q.answer) : plain(right(q, lang)), g = q.type === 'numeric' ? [] : grams(ans);
+      var re = q.type === 'numeric' ? new RegExp('(?:[=≈] ?' + ans.replace('.', '\\.') + '(?![\\d.])|(?<![\\d.])' + ans.replace('.', '\\.') + ' ?' + q.unit[lang].toLowerCase() + '(?![a-zà-ỹ/]))') : null;
+      function has(t) { return re ? re.test(t) : t.includes(ans); }
+      if (has(own)) bad.push(lang + ' ' + q.id + ' prints its own answer');
+      list.slice(0, i).forEach(function (old) {
+        var t = plain(old.text), nums = numbersIn(old.text), og = grams(old.text);
+        if (has(t)) bad.push(lang + ' ' + q.id + ': "' + ans + '" already in ' + old.name);
+        else if (g.length >= 3 && g.filter(function (x) { return og.includes(x); }).length / g.length >= 0.6) bad.push(lang + ' ' + q.id + ': option copied from ' + old.name);
+        if (!(skipData && skipData(old.name, q.id)) && given.length >= 2 && given.every(function (n) { return nums.includes(n); })) bad.push(lang + ' ' + q.id + ': data ' + given.join(', ') + ' already in ' + old.name);
+      });
+    });
+  });
+  return bad;
+}
+function checkSeenBefore(lesson, states, id, skipData, allowed) {
+  assert.deepEqual(seenBefore(lesson, states, skipData), allowed || []);
+  /* negative cases: a result in a widget line, the numbers of a question in the callout, the right option in a chain line */
+  var Q = questions(lesson), ans = { vi: right(Q[id], 'vi'), en: right(Q[id], 'en') };
+  assert.ok(seenBefore(lesson, states.concat([ans])).some(function (m) { return m.includes(id) && /already in widget/.test(m); }), 'negative: result shown by the widget');
+  var copy = JSON.parse(JSON.stringify(lesson));
+  copy.steps.why.blocks[1].text = Q[id].prompt;
+  assert.ok(seenBefore(copy, states).some(function (m) { return m.includes(id) && /: data /.test(m); }), 'negative: data shown in the callout');
+  copy = JSON.parse(JSON.stringify(lesson));
+  copy.steps.why.blocks[0].items[0].text = ans;
+  assert.ok(seenBefore(copy, states).some(function (m) { return m.includes(id) && /already in chain 1/.test(m); }), 'negative: right option printed in the chain');
+}
+
+function questions(lesson) {
+  var all = lesson.steps.why.blocks.filter(function (b) { return b.question; }).map(function (b) { return b.question; }).concat(lesson.steps.practice.questions, lesson.steps.apply.questions), by = {};
+  all.forEach(function (q) { by[q.id] = q; });
+  return by;
+}
+function wordCount(s) { return s.split(/\s+/).filter(Boolean).length; }
+/** One correct option at its fixed place, options all different, numbers equal in VI and EN, prompts and lines short. */
+function checkQuestions(lesson, places) {
+  var Q = questions(lesson);
+  Object.keys(places).forEach(function (id) {
+    var q = Q[id];
+    assert.deepEqual(q.options.map(function (o) { return !!o.correct; }), q.options.map(function (_, i) { return i === places[id]; }), id + ' correct place');
+    ['vi', 'en'].forEach(function (l) { assert.equal(new Set(q.options.map(function (o) { return o.text[l]; })).size, q.options.length, id + ' options differ'); });
+  });
+  Object.keys(Q).forEach(function (id) {
+    var q = Q[id];
+    assert.deepEqual(numbersIn(q.prompt.vi).sort(), numbersIn(q.prompt.en).sort(), id + ' same numbers in VI and EN');
+    (q.options || []).forEach(function (o, i) { assert.deepEqual(numbersIn(o.text.vi).sort(), numbersIn(o.text.en).sort(), id + ' option ' + i); });
+    assert.ok(wordCount(q.prompt.vi) <= 45 && wordCount(q.prompt.en) <= 45, id + ' prompt ' + wordCount(q.prompt.vi) + '/' + wordCount(q.prompt.en));
+  });
+  assert.ok(lesson.steps.why.blocks.filter(function (b) { return b.type === 'chain'; }).every(function (b) { return b.items.every(function (it) { return wordCount(it.text.vi) <= 24 && wordCount(it.text.en) <= 24; }); }), 'chain lines <= 24 words');
+  return Q;
+}
+function near(a, b, tol, msg) { assert.ok(Math.abs(a - b) <= tol, (msg || '') + ' ' + a + ' vs ' + b); }
+function P(p) { return { x: p[0], y: p[1] }; }
+/** Correct option the only longest in at most half of the questions, the only shortest in at most a third, in each language. */
+function checkBalance(lesson) {
+  var Q = questions(lesson), qs = Object.keys(Q).map(function (k) { return Q[k]; }).filter(function (q) { return q.type === 'mcq'; });
+  ['vi', 'en'].forEach(function (l) {
+    var long = 0, short = 0;
+    qs.forEach(function (q) {
+      var len = right(q, l).length, rest = q.options.filter(function (o) { return !o.correct; }).map(function (o) { return o.text[l].length; });
+      if (rest.every(function (r) { return r < len; })) long++;
+      if (rest.every(function (r) { return r > len; })) short++;
+    });
+    assert.ok(long <= qs.length / 2 && short <= qs.length / 3, l + ' option lengths: longest ' + long + ', shortest ' + short + ' of ' + qs.length);
+  });
+}
+/** All drawn elements of one kind in a figure, as attribute strings. */
+function tags(svg, kind) { return Array.from(svg.matchAll(new RegExp('<' + kind + '\\b([^>]*)/>', 'g')), function (m) { return m[1]; }); }
+
+/* ---------- b8-digestion ---------- */
+var L8 = readLesson(), Q8 = questions(L8);
+var PLACES = { 'c-liver': 0, 'c-revise-starch': 0, 'c-oil': 0, 'c-tray': 0, 'p-stomach-error': 0, 'p-bile': 0, 'p-smooth': 0, 'p-fibre': 0, 'a-chew': 0, 'a-minh': 0, 'a-reaction': 0, 'a-boil': 0, 'a-to-circulation': 0 };
+var ROLE = function (w, r) { return w.root.all(function (e) { return e.getAttribute('data-role') === r; })[0]; };
+function hit(w, role, times) { for (var i = 0; i < (times || 1); i++) { var b = ROLE(w, role); assert.ok(b && !b.disabled, role + ' can be pressed'); b.dispatch('click'); } }
+function pick(w, role, value) { var b = ROLE(w, role).all(function (e) { return e.getAttribute('data-value') === value; }); assert.equal(b.length, 1); b[0].dispatch('click'); return b[0]; }
+function shownText(w, lang) { return w.root.all(function (e) { return e.className === 'dg8-pane'; }).filter(function (p) { return !p.hidden; }).map(function (p) { return p.all(function (e) { return /^wk-(readout|msg)$/.test(e.className); }).map(function (e) { return e.text(lang); }).join(' | '); }).join(''); }
+function trayWith(list) { var w = mount(); pick(w, 'view', 'tray'); list.forEach(function (d) { hit(w, 'dish-' + d); }); return w; }
+var TRAYS = [[], ['rice'], ['rice', 'meat', 'egg', 'soda'], ['rice', 'fish', 'greens', 'banana'], ['rice', 'fish', 'greens', 'soda'], ['rice', 'fish', 'greens', 'fries', 'fries'], ['meat', 'egg', 'fish', 'tofu']];
+/** Every state of the journey (4 foods x 8 places) and typical trays. */
+function eachState(visit) {
+  visit(mount(), 'start');
+  ['rice', 'meat', 'oil', 'veg'].forEach(function (f) { for (var n = 0; n < 8; n++) { var w = mount(); pick(w, 'food', f); if (n) hit(w, 'next', n); visit(w, f + ' ' + n, f, n); } });
+  TRAYS.forEach(function (t) { visit(trayWith(t), 'tray ' + t.join('+')); });
+}
+function states() { var out = []; eachState(function (w) { out.push({ vi: shownText(w, 'vi'), en: shownText(w, 'en') }); }); return out; }
+
+test('b8-digestion: fixed places of the correct options, equal numbers in VI and EN, short lines, balance of lengths', function () {
+  checkQuestions(L8, PLACES);
+  checkBalance(L8);
+  L8.steps.why.blocks.forEach(function (b) {
+    ['vi', 'en'].forEach(function (l) {
+      if (b.question) assert.ok(wordCount(b.question.prompt[l]) <= 35, b.question.id + ' ' + l);
+      if (b.type === 'callout') assert.ok(wordCount(b.text[l]) <= 45, b.text[l]);
+    });
+  });
+  assert.ok(L8.steps.summary.keyPoints.every(function (k) { return wordCount(k.text.vi) <= 14; }));
+});
+
+test('b8-digestion: no option is copied from the lab, a chain line, a box, a figure or an earlier explanation', function () {
+  /* p-bile and p-chem-where are answered with bare names, and 1, 2 are the numbers of the tubes: a match there means nothing */
+  assert.deepEqual(seenBefore(L8, states()).filter(function (m) { return !/^(?:vi|en) (?:p-bile: "lipid"|p-chem-where: "(?:miệng|mouth)"|c-revise-starch: data 1, 2) already in /.test(m); }), []);
+  var copy = JSON.parse(JSON.stringify(L8));
+  copy.steps.why.blocks[1].items[0].text = Q8['a-to-circulation'].options[0].text;
+  assert.ok(seenBefore(copy, states()).some(function (m) { return /a-to-circulation/.test(m); }), 'negative: right option printed in the chain');
+  var link = L8.steps.summary.links.map(function (l) { return l.note.vi + l.note.en; }).join(' ');
+  assert.doesNotMatch(link, /lông ruột|villi|glucose/i, 'the links do not answer a-to-circulation or a-reaction');
+});
+
+test('b8-digestion: question figures and their alts only show what is given', function () {
+  function all(id) { var f = Q8[id].figure; return ['vi', 'en'].map(function (l) { return svgWords(f.svg, l) + ' ' + f.alt[l] + ' ' + (f.caption ? f.caption[l] : ''); }).join(' '); }
+  /* two tubes: 1 yellow-brown with saliva, 2 blue-black with water */
+  var svg = Q8['c-revise-starch'].figure.svg;
+  assert.match(svg, /class="tube-1"[^>]*fill="#d9a441"/); assert.match(svg, /class="tube-2"[^>]*fill="#1e2a5a"/);
+  assert.deepEqual(['1', '2', 'with saliva', 'water only', 'After adding iodine'], svgWords(svg, 'en').split(' · '));
+  assert.doesNotMatch(all('c-revise-starch'), /maltose|enzyme|đường|sugar|glucose/i);
+  assert.match(Q8['c-revise-starch'].prompt.vi, /nước bọt \(ống 1\).*nước \(ống 2\).*chỉ ống 2 xanh đen/);
+  /* two walls of the same length, one with villi */
+  svg = Q8['p-smooth'].figure.svg;
+  assert.equal(cnt(svg, 'villus'), 6); assert.equal(cnt(svg, 'arrow'), 0);
+  var walls = tags(svg, 'rect').filter(function (t) { return attr(t, 'class') === 'wall'; });
+  assert.equal(walls.length, 2); assert.equal(num(walls[0], 'width'), num(walls[1], 'width'));
+  var gives = /thấm|nhiều|ít|uptake|high|low|absorb|hấp thụ|few/i;
+  assert.doesNotMatch(all('p-smooth'), gives); assert.match('Trơn phẳng: thấm ít', gives, 'negative case');
+  /* from the gut to the leg: only a question mark on the way */
+  svg = Q8['a-to-circulation'].figure.svg;
+  assert.deepEqual(svgWords(svg, 'vi').split(' · '), ['?', 'Ruột non', 'Cơ chân']);
+  assert.equal(cnt(svg, 'arrow') + (svg.match(/M234,86|L234,86/g) || []).length >= 1, true, 'one arrow'); assert.equal(cnt(svg, 'glu'), 3); assert.equal(cnt(svg, 'leg-muscle'), 1);
+  assert.doesNotMatch(all('a-to-circulation'), /máu|blood|tuần hoàn|circulation|villi|lông ruột/i);
+});
+
+/* ---------- the lab, played by the words of its tasks ---------- */
+test('b8-digestion/food-journey: each task ticks only after what its text says', function () {
+  var w = mount();
+  assert.deepEqual(w.calls, []);
+  assert.equal(ROLE(w, 'next').disabled, true, 'nothing moves before a food is picked');
+  ROLE(w, 'next').dispatch('click'); ROLE(w, 'next').dispatch('click');
+  for (var i = 0; i < 6; i++) ROLE(w, 'next').dispatch('click');
+  assert.deepEqual(w.calls, [], 'one button again and again is not enough');
+  assert.equal(ROLE(w, 'route').all(function (e) { return e.getAttribute('data-place'); }).length, 8);
+  pick(w, 'food', 'veg'); hit(w, 'next', 7); assert.deepEqual(w.calls, [], 'greens are no task');
+  assert.equal(ROLE(w, 'next').disabled, true, 'the end of the tract');
+  pick(w, 'food', 'rice'); hit(w, 'next', 4); assert.deepEqual(w.calls, [], 'the stomach is not the small intestine');
+  hit(w, 'next'); assert.deepEqual(w.calls, ['rice']);
+  hit(w, 'reset'); hit(w, 'next', 5); assert.deepEqual(w.calls, ['rice'], 'once only');
+  pick(w, 'food', 'meat'); hit(w, 'next', 3); assert.deepEqual(w.calls, ['rice']); hit(w, 'next'); assert.deepEqual(w.calls, ['rice', 'meat']);
+  pick(w, 'food', 'oil'); hit(w, 'next', 4); assert.deepEqual(w.calls, ['rice', 'meat']); hit(w, 'next'); assert.deepEqual(w.calls, ['rice', 'meat', 'oil']);
+  pick(w, 'view', 'tray'); hit(w, 'dish-rice', 6);
+  assert.match(shownText(w, 'vi'), /đã đủ 5 món/); assert.match(shownText(w, 'vi'), /Số món: 5\/5/);
+  hit(w, 'clear'); hit(w, 'dish-rice'); hit(w, 'dish-meat'); hit(w, 'dish-soda'); hit(w, 'dish-greens');
+  assert.deepEqual(w.calls, ['rice', 'meat', 'oil'], 'a sweet drink is not balanced');
+  hit(w, 'clear'); ['rice', 'meat', 'greens'].forEach(function (d) { hit(w, 'dish-' + d); });
+  assert.deepEqual(w.calls, ['rice', 'meat', 'oil', 'tray']);
+  hit(w, 'dish-banana'); assert.deepEqual(w.calls, L8.steps.explore.tasks.map(function (t) { return t.id; }));
+});
+
+test('b8-digestion/food-journey: buttons named in the tasks exist, tell their state, keep the focus, and need lowercase events', function () {
+  var w = mount(), names = ['vi', 'en'].map(function (l) { return w.buttons().map(function (b) { return b.text(l); }).join('|'); });
+  L8.steps.explore.tasks.forEach(function (t) { ['vi', 'en'].forEach(function (l, i) { t.text[l].match(/\*\*[^*]+\*\*/g).forEach(function (b) { assert.ok(names[i].includes(b.replace(/\*/g, '')), l + ' button ' + b); }); }); });
+  var before = w.buttons();
+  pick(w, 'food', 'meat'); pick(w, 'view', 'tray'); hit(w, 'dish-egg'); pick(w, 'view', 'journey');
+  assert.equal(w.buttons().length, before.length); w.buttons().forEach(function (b, i) { assert.equal(b, before[i], 'the button in use is not rebuilt'); });
+  var modes = w.buttons().filter(function (b) { return b.getAttribute('data-value'); });
+  assert.equal(modes.length, 6);
+  modes.forEach(function (b) { assert.match(b.parentNode.className, /\bwk-seg\b/); assert.equal(b.getAttribute('aria-pressed'), /^(meat|journey)$/.test(b.getAttribute('data-value')) ? 'true' : 'false'); });
+  var groups = w.root.all(function (e) { return e.getAttribute('role') === 'group'; });
+  assert.equal(groups.length, 3); groups.forEach(function (e) { assert.match(e.getAttribute('aria-label') || '', / \/ /, 'a name in both languages'); });
+  assert.ok(w.root.all(function (e) { return e.getAttribute('role') === 'img'; }).every(function (e) { return (e.getAttribute('aria-label') || '').length > 5; }));
+  var dead = mount(function (src) { return src.replace(/onclick/g, 'onClick'); });
+  pick(dead, 'food', 'rice'); for (var i = 0; i < 6; i++) ROLE(dead, 'next').dispatch('click');
+  assert.deepEqual(dead.calls, [], 'negative: "onClick" never fires in the app');
+});
+
+test('b8-digestion/food-journey: messages are true in every state and give no later answer away', function () {
+  var gives = /không có enzyme|không tiết enzyme|no (?:digestive )?enzymes?|còn thiếu: |missing: |nước lọc|water instead|chờ dịch|waits for|undefined|null/i;
+  states().forEach(function (s) { assert.doesNotMatch(s.vi, gives); assert.doesNotMatch(s.en, gives); });
+  assert.match('Còn thiếu: rau, quả.', gives, 'negative case');
+  eachState(function (w, name, food, n) {
+    if (food === undefined) return;
+    var place = ['plate'].concat(M.route())[n], nut = M.FOODS.find(function (f) { return f.id === food; }).nutrient, st = M.stateAt(nut, place), t = shownText(w, 'vi');
+    assert.ok(t.includes('Đang ở: ' + M.ORGAN[place].vi), name);
+    if (food !== 'veg') assert.match(t, { whole: /chưa bị cắt/, partial: /đã cắt một phần/, small: /thành chất đơn giản/, absorbed: food === 'oil' ? /phần lớn đã vào bạch huyết/ : /: đã vào máu/ }[st], name);
+    else assert.doesNotMatch(t, /chất đơn giản|đã vào máu/, name);
+    M.juiceAt(place).forEach(function (id) { assert.ok(t.includes(M.gland(id).juice.vi), name + ' ' + id); });
+  });
+  TRAYS.forEach(function (t) { assert.equal(/Khay cân đối/.test(shownText(trayWith(t), 'vi')), M.balanced(t).ok, 'praise for ' + t); });
+  assert.doesNotMatch(shownText(trayWith(['rice', 'meat', 'egg', 'soda']), 'vi'), /rau|quả/, 'the tray of a-minh is not solved here');
+});
+
+test('b8-digestion: rule 91 on every figure; the pictures of the lab carry no words', function () {
+  rule91Negatives();
+  var figs = allSvgs(L8.steps).filter(function (f) { return !/<image/.test(f[1]); });
+  assert.ok(figs.length >= 25, 'figures ' + figs.length);
+  var bad = [];
+  figs.forEach(function (f) { try { checkRule91Svg(f[1], f[0]); } catch (e) { bad.push(e.message.split('\n')[0]); } });
+  assert.deepEqual(bad, []);
+  eachState(function (w, name) { w.root.all(function (e) { return e.className === 'dg8-fig'; }).forEach(function (e) { assert.match(e.innerHTML, /^<svg viewBox/, name); assert.doesNotMatch(e.innerHTML, /<text|NaN|undefined/, name); }); });
+});
+})();
