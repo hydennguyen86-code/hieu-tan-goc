@@ -1,0 +1,90 @@
+/* [Claude] Explore-step drivers for the grade-5 lessons whose widgets ask the child to predict first.
+ * Same rules and helpers as drivers-89.js: real clicks only, it never sets a task checkbox and never calls widget code.
+ * grade89.js loads every drivers-*.js file by itself (run it with --grade=5).
+ */
+'use strict';
+
+const EX = '.step-body[data-step="explore"] ';
+const checked = (page, id) => page.locator('[data-task="' + id + '"]').isChecked();
+async function waitTask(page, id, ms) {
+  for (let i = 0; i < (ms || 8000) / 100; i++) { if (await checked(page, id)) return; await page.waitForTimeout(100); }
+  throw new Error('auto task "' + id + '" never ticked');
+}
+/** Wait (up to ~8 s in all) for every listed auto task; one error naming all the missing ones. */
+async function waitAll(page, lesson, ids, ms) {
+  const end = Date.now() + (ms || 8000);
+  let missing = ids;
+  while (Date.now() < end) {
+    missing = [];
+    for (const id of ids) if (!(await checked(page, id))) missing.push(id);
+    if (!missing.length) return;
+    await page.waitForTimeout(100);
+  }
+  throw new Error(lesson + ': auto task(s) never ticked by the widget: ' + missing.join(', '));
+}
+/** Click an element inside the explore step (Playwright scrolls it into view first). */
+const tap = (page, sel) => page.locator(EX + sel).first().click();
+const pick = (page, role, value) => tap(page, '[data-role="' + role + '"] [data-value="' + value + '"]');
+async function taps(page, sel, n) { for (let i = 0; i < n; i++) await tap(page, sel); }
+const D = {};
+
+// Screen 1: five trusted adults; screen 2: only the first colour of each case counts, all 4 right in one round
+D['s5-body-safety'] = async function (page) {
+  for (const id of ['parents', 'grandparent', 'teacher', 'nurse', 'aunt']) await tap(page, '[data-person="' + id + '"]');
+  await waitTask(page, 'pick-trust');
+  await tap(page, '[data-tab="light"]');
+  for (const [id, color] of [['doctor', 'green'], ['hug', 'yellow'], ['swimsuit', 'red'], ['photo', 'red']]) {
+    await tap(page, '[data-scenario="' + id + '"]');
+    await tap(page, '[data-color="' + color + '"]');
+  }
+  await waitAll(page, 's5-body-safety', ['pick-trust', 'sort-one', 'sort-all']);
+};
+
+// One number: 0 -> 0,3 by three tenths; 0,9 + 0,1; 2,45 place by place. Compare: guess that B (0,9) is bigger than A (0,85).
+D['m5-decimals'] = async function (page) {
+  const plus = (n) => taps(page, '[data-role="plus"]', n);
+  await pick(page, 'place', 'tenths'); await plus(3);
+  await waitTask(page, 'three-tenths');
+  await pick(page, 'preset', '900'); await plus(1);
+  await waitTask(page, 'carry');
+  await pick(page, 'preset', '0');
+  await pick(page, 'place', 'ones'); await plus(2);
+  await pick(page, 'place', 'tenths'); await plus(4);
+  await pick(page, 'place', 'hundredths'); await plus(5);
+  await waitTask(page, 'build-245');
+  await pick(page, 'mode', 'compare');
+  await pick(page, 'guess', 'b');
+  await waitAll(page, 'm5-decimals', ['three-tenths', 'carry', 'build-245', 'compare']);
+};
+
+// Zoom: the orange square has 100 m sides, 1 000 000 squares of 1 m² cover 1 km². Converter: guess the factor, then the result shows.
+D['m5-area-units'] = async function (page) {
+  await pick(page, 'zoom-guess', '100');
+  await tap(page, '[data-role="zoom-in"]');
+  await waitTask(page, 'zoom-ha');
+  await taps(page, '[data-role="zoom-in"]', 2);
+  await pick(page, 'zoom-guess', '1000000');
+  await waitTask(page, 'zoom-m2');
+  await pick(page, 'view', 'convert');
+  await pick(page, 'value', '4'); await pick(page, 'from', 'km2'); await pick(page, 'to', 'ha');
+  await pick(page, 'conv-guess', '100');
+  await waitTask(page, 'convert-km');
+  await pick(page, 'value', '1'); await pick(page, 'from', 'ha'); await pick(page, 'to', 'm2');
+  await pick(page, 'conv-guess', '10000');
+  await waitTask(page, 'convert-ha');
+  await pick(page, 'value', '0.4'); await pick(page, 'conv-guess', '10000');
+  await waitAll(page, 'm5-area-units', ['zoom-ha', 'zoom-m2', 'convert-km', 'convert-ha', 'convert-half']);
+};
+
+// Each route: choose the best scale, then press "Draw it"; right at the first try finishes the task
+D['m5-map-scale'] = async function (page) {
+  for (const [trip, scale, task] of [['stadium', '5000', 't-fit-stadium'], ['museum', '25000', 't-fit-museum'], ['park', '2000', 't-detail-park']]) {
+    await tap(page, '[data-trip="' + trip + '"]');
+    await tap(page, '[data-scale="' + scale + '"]');
+    await tap(page, '[data-role="draw"]');
+    await waitTask(page, task);
+  }
+  await waitAll(page, 'm5-map-scale', ['t-fit-stadium', 't-fit-museum', 't-detail-park']);
+};
+
+module.exports = D;

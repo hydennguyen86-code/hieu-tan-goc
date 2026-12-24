@@ -3,8 +3,9 @@
  *   <rect class="cell-dm2">  = one 1 dm² square inside a 1 m² square (10 × 10 = 100 per square metre),
  *   <rect class="cell-cm2">  = one 1 cm² square inside 1 dm²,
  *   <rect class="cell-10m">  = one square with 10 m sides (100 m²) inside 1 ha,
- *   <rect class="cell-ha">   = one 1 ha square (100 m sides) inside 1 km², or inside the 300 m × 200 m field (6 of them),
- *   <rect class="pitch">     = a 105 m × 68 m football pitch (7 140 m², about 0,7 ha) at the same scale as the 1 ha square beside it,
+ *   <rect class="cell-ha">   = one 1 ha square (100 m sides) inside 1 km²,
+ *   <rect class="field">     = the 300 m × 200 m field of the apply step; <rect class="ha-square"> = 1 ha at the same scale,
+ *   <rect class="pitch">     = a 105 m × 68 m football pitch (7 140 m²) at the same scale as the 1 ha square beside it,
  *   <rect class="rung">      = one rung of the unit ladder; <g class="x100"> = one "× 100" step (5 between km² and cm²).
  * "on" in a class marks the highlighted (orange) squares. tests/m5-area-units.test.js counts them. */
 (function (root) {
@@ -49,46 +50,49 @@
 
   /* ---------- hook: a square with 1 km sides ---------- */
   var picHook = card(field(80, 44, 130, 130) + T(145, 34, '1 km', '1 km', B(24)) + sideLabel(56, 109, '1 km', 24) +
-    T(145, 206, '1 km = 1 000 m', '1 km = 1 000 m', B(22, MUTED)) +
+    T(145, 206, '1 km = 1 000 m', '1 km = 1 000 m', B(23, MUTED)) +
     T(305, 95, '1 km²', '1 km²', B(40, GREEN)) + T(305, 160, '= ? m²', '= ? m²', B(36)));
 
   /* ---------- review: 1 m² = 100 dm², 1 dm² = 100 cm² (10 × 10 squares) ---------- */
-  var picRow = card(grid(30, 46, 15, 10, 'cell-dm2', LPURPLE, PURPLE, firstRow) + T(105, 34, '1 m = 10 dm', '1 m = 10 dm', B(22)) +
+  var picRow = card(grid(30, 46, 15, 10, 'cell-dm2', LPURPLE, PURPLE, firstRow) + T(105, 34, '1 m = 10 dm', '1 m = 10 dm', B(23)) +
     T(295, 92, '10 ô', '10 squares', B(36, PURPLE)) + T(295, 172, 'mỗi hàng', 'in each row', B(26)));
-  var picM2 = card(grid(30, 46, 15, 10, 'cell-dm2', LPURPLE, PURPLE) + T(105, 34, '1 m = 10 dm', '1 m = 10 dm', B(22)) +
-    T(295, 78, '10 × 10', '10 × 10', B(32, PURPLE)) + T(295, 126, '= 100', '= 100', B(32, PURPLE)) + T(295, 186, '1 m² = 100 dm²', '1 m² = 100 dm²', B(22)));
-  var picDm2 = card(grid(30, 46, 15, 10, 'cell-cm2', LBLUE, BLUE) + T(105, 34, '1 dm = 10 cm', '1 dm = 10 cm', B(22)) +
-    T(295, 78, '10 × 10', '10 × 10', B(32, BLUE)) + T(295, 126, '= 100', '= 100', B(32, BLUE)) + T(295, 186, '1 dm² = 100 cm²', '1 dm² = 100 cm²', B(22)));
-  /* check: 3 m² = 300 dm² */
-  var picThree = card(grid(30, 20, 10, 10, 'cell-dm2', LPURPLE, PURPLE) + grid(150, 20, 10, 10, 'cell-dm2', LPURPLE, PURPLE) + grid(270, 20, 10, 10, 'cell-dm2', LPURPLE, PURPLE) +
-    T(80, 150, '1 m²', '1 m²', B(24)) + T(200, 150, '1 m²', '1 m²', B(24)) + T(320, 150, '1 m²', '1 m²', B(24)) +
-    T(200, 200, '3 m² = ? dm²', '3 m² = ? dm²', B(28, PURPLE)));
+  var picM2 = card(grid(30, 46, 15, 10, 'cell-dm2', LPURPLE, PURPLE) + T(105, 34, '1 m = 10 dm', '1 m = 10 dm', B(23)) +
+    T(295, 78, '10 × 10', '10 × 10', B(32, PURPLE)) + T(295, 126, '= 100', '= 100', B(32, PURPLE)) + T(295, 186, '1 m² = 100 dm²', '1 m² = 100 dm²', B(23)));
+  var picDm2 = card(grid(30, 46, 15, 10, 'cell-cm2', LBLUE, BLUE) + T(105, 34, '1 dm = 10 cm', '1 dm = 10 cm', B(23)) +
+    T(295, 78, '10 × 10', '10 × 10', B(32, BLUE)) + T(295, 126, '= 100', '= 100', B(32, BLUE)) + T(295, 186, '1 dm² = 100 cm²', '1 dm² = 100 cm²', B(23)));
+  /* check: 7 m² = 700 dm² (7 squares of 1 m², 4 on top + 3 below, each 10 × 10 = 100 dm²) */
+  var picThree = card(
+    grid(24, 14, 7, 10, 'cell-dm2', LPURPLE, PURPLE) + grid(118, 14, 7, 10, 'cell-dm2', LPURPLE, PURPLE) +
+    grid(212, 14, 7, 10, 'cell-dm2', LPURPLE, PURPLE) + grid(306, 14, 7, 10, 'cell-dm2', LPURPLE, PURPLE) +
+    grid(71, 98, 7, 10, 'cell-dm2', LPURPLE, PURPLE) + grid(165, 98, 7, 10, 'cell-dm2', LPURPLE, PURPLE) +
+    grid(259, 98, 7, 10, 'cell-dm2', LPURPLE, PURPLE) +
+    T(200, 204, '7 m² = ? dm²', '7 m² = ? dm²', B(28, PURPLE)));
   /* myth: length × 10, area × 100 (the 1 m stick and the 1 m² square share one scale: 12 px per dm) */
   var picLenArea = (function () {
     var s = '', i;
     for (i = 0; i < 10; i++) s += '<rect class="seg-dm" x="' + (40 + i * 12) + '" y="76" width="12" height="26" fill="' + (i % 2 ? '#fde68a' : '#fcd34d') + '" stroke="#a16207" stroke-width="1.5"/>';
-    s += T(100, 60, '1 m', '1 m', B(24)) + T(100, 146, '1 m = 10 dm', '1 m = 10 dm', B(22)) + T(100, 202, '× 10', '× 10', B(32, MUTED));
-    s += grid(240, 16, 12, 10, 'cell-dm2', LPURPLE, PURPLE) + T(300, 166, '1 m² = 100 dm²', '1 m² = 100 dm²', B(22)) + T(300, 210, '× 100', '× 100', B(32, PURPLE));
+    s += T(100, 60, '1 m', '1 m', B(24)) + T(100, 146, '1 m = 10 dm', '1 m = 10 dm', B(23)) + T(100, 202, '× 10', '× 10', B(32, MUTED));
+    s += grid(240, 16, 12, 10, 'cell-dm2', LPURPLE, PURPLE) + T(300, 166, '1 m² = 100 dm²', '1 m² = 100 dm²', B(23)) + T(300, 210, '× 100', '× 100', B(32, PURPLE));
     return card(s);
   })();
 
   /* ---------- 1 ha: the square with 100 m sides ---------- */
-  var picHa1 = card(field(52, 46, 140, 140, 'ha-square') + T(122, 34, '100 m', '100 m', B(24)) + sideLabel(30, 116, '100 m', 22) +
+  var picHa1 = card(field(52, 46, 140, 140, 'ha-square') + T(122, 34, '100 m', '100 m', B(24)) + sideLabel(30, 116, '100 m', 23) +
     T(300, 100, '1 ha', '1 ha', B(48, GREEN)) + T(300, 158, 'héc-ta', 'hectare', B(28)));
   var picHa2 = card(grid(52, 30, 14, 10, 'cell-10m', LGREEN, GREEN, firstOne) +
-    '<path d="M52,178 v8 h14 v-8" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>' + T(52, 210, '10 m', '10 m', { size: 22, weight: 800, fill: DORANGE, anchor: 'start' }) +
+    '<path d="M52,178 v8 h14 v-8" fill="none" stroke="' + ORANGE + '" stroke-width="3"/>' + T(52, 210, '10 m', '10 m', { size: 23, weight: 800, fill: DORANGE, anchor: 'start' }) +
     T(300, 72, '1 ô', '1 square', B(30, DORANGE)) + T(300, 148, '10 × 10', '10 × 10', B(30)) + T(300, 194, '= 100 m²', '= 100 m²', B(30, DORANGE)));
   var picHa3 = card(grid(52, 20, 14, 10, 'cell-10m', LGREEN, GREEN) + T(122, 192, '100 ô', '100 squares', B(24, GREEN)) +
-    T(296, 72, '100 × 100', '100 × 100', B(32)) + T(296, 124, '= 10 000', '= 10 000', B(32, GREEN)) + T(296, 186, '1 ha = 10 000 m²', '1 ha = 10 000 m²', B(22)), 236);
+    T(296, 72, '100 × 100', '100 × 100', B(32)) + T(296, 124, '= 10 000', '= 10 000', B(32, GREEN)) + T(296, 186, '1 ha = 10 000 m²', '1 ha = 10 000 m²', B(23)), 236);
   /* the 1 ha square and a 105 m × 68 m pitch at the same scale (1.3 px per metre) */
-  var picPitch = card(field(24, 20, 130, 130, 'ha-square') + T(89, 182, '100 m × 100 m', '100 m × 100 m', B(22)) + T(89, 222, '1 ha', '1 ha', B(28, GREEN)) +
-    pitch(214, 40, 1.3) + T(282, 162, '105 m × 68 m', '105 m × 68 m', B(22)) + T(282, 202, '≈ 0,7 ha', '≈ 0.7 ha', B(28, GREEN)), 244);
+  var picPitch = card(field(24, 20, 130, 130, 'ha-square') + T(89, 182, '100 m × 100 m', '100 m × 100 m', B(23)) + T(89, 222, '1 ha', '1 ha', B(28, GREEN)) +
+    pitch(214, 40, 1.3) + T(282, 162, '105 m × 68 m', '105 m × 68 m', B(23)) + T(282, 202, '7 140 m²', '7 140 m²', B(26, GREEN)), 244);
 
   /* ---------- 1 km²: 10 × 10 squares of 1 ha ---------- */
-  var picKm = card(grid(30, 44, 16, 10, 'cell-ha', LGREEN, GREEN, firstOne) + T(110, 34, '1 km = 1 000 m', '1 km = 1 000 m', B(22)) +
+  var picKm = card(grid(30, 44, 16, 10, 'cell-ha', LGREEN, GREEN, firstOne) + T(110, 34, '1 km = 1 000 m', '1 km = 1 000 m', B(23)) +
     T(300, 92, '100 ô', '100 squares', B(36, GREEN)) + T(300, 172, '1 ô = 1 ha', '1 square = 1 ha', B(26, DORANGE)));
   var picKmM2 = card(grid(24, 62, 11, 10, 'cell-ha', LGREEN, GREEN) + T(79, 48, '1 km²', '1 km²', B(26, GREEN)) +
-    T(270, 62, '1 km² = 100 ha', '1 km² = 100 ha', B(26, GREEN)) + T(270, 120, '= 100 × 10 000 m²', '= 100 × 10 000 m²', B(22)) +
+    T(270, 62, '1 km² = 100 ha', '1 km² = 100 ha', B(26, GREEN)) + T(270, 120, '= 100 × 10 000 m²', '= 100 × 10 000 m²', B(23)) +
     T(270, 182, '= 1 000 000 m²', '= 1 000 000 m²', B(28, DORANGE)));
 
   /* ---------- the ladder: km² -> ha -> (square with 10 m sides) -> m² -> dm² -> cm², every step × 100 ---------- */
@@ -112,12 +116,12 @@
     function box(x, y, h, stroke) { return '<rect x="' + x + '" y="' + y + '" width="376" height="' + h + '" rx="18" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>'; }
     var s = '<svg viewBox="0 0 400 892" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="892" fill="#f8fafc"/>';
     s += '<circle cx="200" cy="46" r="38" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="4"/>' + T(200, 54, '× 100', '× 100', B(26, DORANGE));
-    s += box(12, 98, 166, PURPLE) + T(81, 128, '1 m', '1 m', B(22)) + grid(26, 138, 11, 10, 'cell-dm2', LPURPLE, PURPLE) +
-      T(264, 174, '1 m² = 100 dm²', '1 m² = 100 dm²', B(24, PURPLE)) + T(264, 228, '1 dm² = 100 cm²', '1 dm² = 100 cm²', B(22, BLUE));
-    s += box(12, 278, 206, GREEN) + T(94, 308, '100 m', '100 m', B(22)) + field(42, 318, 104, 104, 'ha-square') + pitch(214, 330, 1.05) +
-      T(94, 446, '1 ha', '1 ha', B(24, GREEN)) + T(268, 434, '≈ 0,7 ha', '≈ 0.7 ha', B(22, GREEN)) + T(200, 474, '1 ha = 10 000 m²', '1 ha = 10 000 m²', B(24, GREEN));
-    s += box(12, 498, 166, GREEN) + T(81, 528, '1 km', '1 km', B(22)) + grid(26, 538, 11, 10, 'cell-ha', LGREEN, GREEN, firstOne) +
-      T(264, 574, '1 km² = 100 ha', '1 km² = 100 ha', B(24, GREEN)) + T(264, 628, '= 1 000 000 m²', '= 1 000 000 m²', B(22, DORANGE));
+    s += box(12, 98, 166, PURPLE) + T(81, 128, '1 m', '1 m', B(23)) + grid(26, 138, 11, 10, 'cell-dm2', LPURPLE, PURPLE) +
+      T(264, 174, '1 m² = 100 dm²', '1 m² = 100 dm²', B(24, PURPLE)) + T(264, 228, '1 dm² = 100 cm²', '1 dm² = 100 cm²', B(23, BLUE));
+    s += box(12, 278, 206, GREEN) + T(94, 308, '100 m', '100 m', B(23)) + field(42, 318, 104, 104, 'ha-square') + pitch(214, 330, 1.05) +
+      T(94, 446, '1 ha', '1 ha', B(24, GREEN)) + T(268, 434, '7 140 m²', '7 140 m²', B(23, GREEN)) + T(200, 474, '1 ha = 10 000 m²', '1 ha = 10 000 m²', B(24, GREEN));
+    s += box(12, 498, 166, GREEN) + T(81, 528, '1 km', '1 km', B(23)) + grid(26, 538, 11, 10, 'cell-ha', LGREEN, GREEN, firstOne) +
+      T(264, 574, '1 km² = 100 ha', '1 km² = 100 ha', B(24, GREEN)) + T(264, 628, '= 1 000 000 m²', '= 1 000 000 m²', B(23, DORANGE));
     /* city blocks and a rice field */
     var city = [[46, 718, 26, 68], [76, 690, 30, 96], [110, 728, 24, 58]].map(function (b) {
       var w = '', r, c;
@@ -126,30 +130,35 @@
     }).join('');
     var rice = field(224, 716, 116, 70);
     for (var k = 0; k < 5; k++) rice += '<path d="M' + (236 + k * 23) + ',724 v54" stroke="' + GREEN + '" stroke-width="4" stroke-dasharray="6 5"/>';
-    s += box(12, 678, 200, ORANGE) + city + rice + T(94, 814, 'thành phố', 'city', B(22)) + T(282, 814, 'ruộng', 'fields', B(22)) +
-      T(94, 864, 'km²', 'km²', B(28, DORANGE)) + T(282, 864, 'ha', 'ha', B(28, GREEN));
+    s += box(12, 678, 200, ORANGE) + city + rice + T(94, 809, 'rất rộng', 'very large', B(23)) + T(282, 809, 'vài sân bóng', 'a few pitches', B(23)) +
+      T(94, 867, 'km²', 'km²', B(28, DORANGE)) + T(282, 867, 'ha', 'ha', B(28, GREEN));
     return s + '</svg>';
   })();
 
   /* ---------- practice and apply ---------- */
   var picGarden = card('<rect x="130" y="40" width="140" height="140" fill="' + LGREEN + '" stroke="' + ORANGE + '" stroke-width="7" stroke-dasharray="14 6"/>' +
     T(200, 30, '20 m', '20 m', B(24)) + sideLabel(106, 110, '20 m', 24));
-  /* the 300 m × 200 m field at 0.8 px per metre, with its 6 squares of 1 ha (100 m sides) dashed */
-  var figField = (function () {
-    var s = '', r, c;
-    for (r = 0; r < 2; r++) for (c = 0; c < 3; c++) s += '<rect class="cell-ha" x="' + (80 + c * 80) + '" y="' + (36 + r * 80) + '" width="80" height="80" fill="' + LGREEN + '" stroke="' + GREEN + '" stroke-width="2" stroke-dasharray="7 5"/>';
-    s += '<rect x="80" y="36" width="240" height="160" fill="none" stroke="' + DORANGE + '" stroke-width="5"/>';
-    return card(s + T(200, 28, '300 m', '300 m', B(22)) + sideLabel(58, 116, '200 m', 22) +
-      T(200, 228, 'mỗi ô cạnh 100 m', 'each square: 100 m sides', B(22, GREEN)), 258);
-  })();
+  /* the 300 m × 200 m field at 0.8 px per metre: not split, so nobody can count the answer of a-field */
+  var figField = card(field(98, 40, 240, 160, 'field') + T(218, 28, '300 m', '300 m', B(23)) + T(48, 128, '200 m', '200 m', B(23)) + (function () {
+    var s = '', r, c, x, y;
+    for (r = 0; r < 3; r++) for (c = 0; c < 5; c++) {
+      x = 136 + c * 41; y = 82 + r * 46;
+      s += '<path class="rice" d="M' + x + ',' + y + ' v-15 M' + x + ',' + (y - 4) + ' q-9,0 -10,-9 M' + x + ',' + (y - 4) + ' q9,0 10,-9" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round"/>';
+    }
+    return s;
+  })(), 216);
+  /* a-field: the field and one 1 ha square at the same scale, 0.7 px per metre */
+  var figFieldHa = card(field(84, 40, 210, 140, 'field') + T(189, 28, '300 m', '300 m', B(23)) + T(42, 118, '200 m', '200 m', B(23)) +
+    '<rect class="ha-square" x="316" y="110" width="70" height="70" fill="#fed7aa" stroke="' + DORANGE + '" stroke-width="4"/>' +
+    T(351, 153, '1 ha', '1 ha', B(23, DORANGE)) + T(351, 210, '100 m', '100 m', B(23, DORANGE)), 224);
 
   /* ---------- Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 5 (unit not checked), CC BY 4.0, https://im.kendallhunt.com/; words and pictures our own) ---------- */
   /* apply after a-district: two garden plots drawn the SAME size on purpose (not to scale), so the picture does not answer */
   var picTwoGardens = card(
     '<rect x="24" y="46" width="148" height="116" rx="10" fill="' + LGREEN + '" stroke="' + GREEN + '" stroke-width="4"/>' +
     '<rect x="228" y="46" width="148" height="116" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="4"/>' +
-    T(98, 84, 'Vườn Mai', "Mai's garden", B(22)) + T(98, 144, '2 ha', '2 ha', B(26, GREEN)) +
-    T(302, 84, 'Vườn Nam', "Nam's garden", B(22)) + T(302, 144, '15 000 m²', '15 000 m²', B(24, '#0f766e')) +
+    T(98, 84, 'Vườn Mai', "Mai's garden", B(23)) + T(98, 144, '2 ha', '2 ha', B(26, GREEN)) +
+    T(302, 84, 'Vườn Nam', "Nam's garden", B(23)) + T(302, 144, '15 000 m²', '15 000 m²', B(24, '#0f766e')) +
     T(200, 118, '?', '?', B(40, ORANGE)));
 
   function q(vi, en) { return { vi: vi, en: en }; }
@@ -157,7 +166,7 @@
 
   KL.registerLesson({
     id: 'm5-area-units',
-    version: 4,
+    version: 5,
     minutes: 25,
     summary: q('1 km = 1 000 m, vậy 1 km² có phải là 1 000 m² không? Con sẽ phóng to một hình vuông để tự đếm.', '1 km = 1 000 m, so is 1 km² equal to 1 000 m²? Zoom into a square and count for yourself.'),
 
@@ -205,14 +214,14 @@
       },
 
       explore: {
-        intro: q('Con có hai cách xem: **phóng to, thu nhỏ** một hình vuông và **máy đổi đơn vị**. Con cứ bấm các nút to nhé.', 'Two views: **zoom in and out** of a square, and a **unit converter**. Press the big buttons.'),
+        intro: q('Con có hai cách xem: **phóng to, thu nhỏ** một hình vuông và **máy đổi đơn vị**. Con đoán trước, rồi xem kết quả nhé.', 'Two views: **zoom in and out** of a square, and a **unit converter**. Guess first, then see the result.'),
         widget: 'm5-area-units/area-zoom',
         tasks: [
-          { id: 'zoom-ha', auto: true, text: q('Ở hình vuông 1 km², con bấm phóng to ô màu cam. Ô đó có cạnh bao nhiêu mét?', 'In the 1 km² square, zoom into the orange square. How long is its side?') },
-          { id: 'zoom-m2', auto: true, text: q('Phóng to tiếp đến 1 m². Phủ kín 1 km² cần bao nhiêu ô 1 m²?', 'Keep zooming to 1 m². How many squares of 1 m² cover 1 km²?') },
-          { id: 'convert-km', auto: true, text: q('Sang máy đổi đơn vị, đổi 3 km² ra ha.', 'In the converter, change 3 km² into hectares.') },
+          { id: 'zoom-ha', auto: true, text: q('Ô màu cam trong hình vuông 1 km² có cạnh bao nhiêu mét? Con đoán rồi bấm phóng to.', 'How long is the side of the orange square inside 1 km²? Guess, then zoom in.') },
+          { id: 'zoom-m2', auto: true, text: q('Phóng to tiếp đến 1 m². Con đoán: phủ kín 1 km² cần bao nhiêu ô 1 m²?', 'Keep zooming to 1 m². Guess: how many squares of 1 m² cover 1 km²?') },
+          { id: 'convert-km', auto: true, text: q('Sang máy đổi đơn vị, đổi 4 km² ra ha. Con đoán phải nhân với mấy.', 'In the converter, change 4 km² into hectares. Guess what to multiply by.') },
           { id: 'convert-ha', auto: true, text: q('Đổi 1 ha ra m². Con phải đi xuống mấy bậc?', 'Change 1 ha into m². How many steps down?') },
-          { id: 'convert-half', auto: true, text: q('Đổi 0,5 ha ra m² xem được bao nhiêu.', 'Change 0.5 ha into m². What do you get?') }
+          { id: 'convert-half', auto: true, text: q('Đổi 0,4 ha ra m² xem được bao nhiêu.', 'Change 0.4 ha into m². What do you get?') }
         ]
       },
 
@@ -228,12 +237,12 @@
               text: q('Cũng như vậy, 1 dm² = 100 cm².', 'In the same way, 1 dm² = 100 cm².') }
           ] },
           { type: 'check', question: { id: 'c-three-m2', type: 'mcq',
-            prompt: q('Đổi 3 m² ra đề-xi-mét vuông thì được bao nhiêu?', 'Change 3 m² into square decimetres. What do you get?'),
-            figure: { svg: picThree, alt: q('Ba hình vuông 1 m², mỗi hình có 100 ô 1 dm².', 'Three 1 m² squares, each made of 100 squares of 1 dm².') },
+            prompt: q('Đổi 7 m² ra đề-xi-mét vuông thì được bao nhiêu?', 'Change 7 m² into square decimetres. What do you get?'),
+            figure: { svg: picThree, alt: q('Bảy hình vuông 1 m², mỗi hình có 100 ô 1 dm².', 'Seven 1 m² squares, each made of 100 squares of 1 dm².') },
             options: [
-              { text: q('300 dm²', '300 dm²'), correct: true, feedback: q('Chuẩn rồi. Mỗi mét vuông có 100 ô 1 dm², ba mét vuông có 3 × 100 = 300 ô.', 'Yes. Each square metre holds 100 squares of 1 dm², so three hold 3 × 100 = 300.') },
-              { text: q('30 dm²', '30 dm²'), feedback: q('Con đang nhân 10 như khi đổi độ dài. Đếm trong hình xem, mỗi hình 1 m² có 100 ô chứ không phải 10 ô.', 'You multiplied by 10, as for lengths. Count in the picture: each 1 m² has 100 small squares, not 10.') },
-              { text: q('3 000 dm²', '3 000 dm²'), feedback: q('Nhân 1 000 là nhiều quá rồi. Từ m² sang dm² chỉ đi một bậc, tức là nhân 100.', 'Multiplying by 1 000 is too much. From m² to dm² is one step: × 100.') }
+              { text: q('700 dm²', '700 dm²'), correct: true, feedback: q('Chuẩn rồi. Mỗi mét vuông có 100 ô 1 dm², bảy mét vuông có 7 × 100 = 700 ô.', 'Yes. Each square metre holds 100 squares of 1 dm², so seven hold 7 × 100 = 700.') },
+              { text: q('70 dm²', '70 dm²'), feedback: q('Con đang nhân 10 như khi đổi độ dài. Đếm trong hình xem, mỗi hình 1 m² có 100 ô chứ không phải 10 ô.', 'You multiplied by 10, as for lengths. Count in the picture: each 1 m² has 100 small squares, not 10.') },
+              { text: q('7 000 dm²', '7 000 dm²'), feedback: q('Nhân 1 000 là nhiều quá rồi. Từ m² sang dm² chỉ đi một bậc, tức là nhân 100.', 'Multiplying by 1 000 is too much. From m² to dm² is one step: × 100.') }
             ],
             explain: q('Hai đơn vị đo diện tích liền nhau hơn kém nhau 100 lần.', 'Two neighbouring units of area differ by 100 times.') } },
           { type: 'callout', kind: 'myth', text: q('**“1 m = 10 dm nên 1 m² = 10 dm².”** Sai rồi. Cạnh gấp 10 lần thì diện tích gấp 10 × 10 = 100 lần.', '**“1 m = 10 dm, so 1 m² = 10 dm².”** Wrong. When the side is 10 times longer, the area is 10 × 10 = 100 times bigger.') },
@@ -247,8 +256,8 @@
               text: q('Chia thành 100 ô vuông cạnh 10 m. Mỗi ô 100 m².', 'Split it into 100 squares with 10 m sides. Each is 100 m².') },
             { svg: picHa3, alt: q('100 ô, mỗi ô 100 m², nên 100 × 100 = 10 000 m².', '100 squares of 100 m²: 100 × 100 = 10 000 m².'),
               text: q('100 ô, mỗi ô 100 m², nên 1 ha = 10 000 m².', '100 squares of 100 m²: 1 ha = 10 000 m².') },
-            { svg: picPitch, alt: q('Hình vuông 1 ha bên cạnh sân bóng đá 105 m × 68 m vẽ cùng tỉ lệ. Sân bóng khoảng 0,7 ha.', 'The 1 ha square next to a 105 m × 68 m football pitch at the same scale. The pitch is about 0.7 ha.'),
-              text: q('Sân bóng đá cỡ 105 m × 68 m chỉ khoảng 0,7 ha.', 'A 105 m × 68 m football pitch is only about 0.7 ha.') }
+            { svg: picPitch, alt: q('Hình vuông 1 ha bên cạnh sân bóng đá 105 m × 68 m vẽ cùng tỉ lệ, diện tích 7 140 m².', 'The 1 ha square next to a 105 m × 68 m football pitch at the same scale, area 7 140 m².'),
+              text: q('Sân bóng đá 105 m × 68 m có diện tích 7 140 m².', 'A 105 m × 68 m football pitch covers 7 140 m².') }
           ] },
           { type: 'chain', title: q('Ki-lô-mét vuông là gì?', 'What is a square kilometre?'), items: [
             { svg: picKm, alt: q('Hình vuông cạnh 1 km chia 10 × 10 = 100 ô, mỗi ô cạnh 100 m là 1 ha. Một ô tô cam.', 'A square with 1 km sides in 10 × 10 = 100 squares; each has 100 m sides, so is 1 ha. One is orange.'),
@@ -262,27 +271,27 @@
             alt: q('Bậc thang đơn vị: km², ha, một bậc chấm chấm, m², dm², cm². Đi xuống mỗi bậc nhân 100, đi lên mỗi bậc chia 100.', 'The unit ladder: km², ha, a dotted step, m², dm², cm². Each step down is × 100, each step up is ÷ 100.'),
             caption: q('Mỗi bậc gấp 100 lần. Bậc “…” là ô vuông cạnh 10 m (100 m²), nên từ ha xuống m² đi 2 bậc, nhân 10 000.', 'Each step is 100 times. The “…” step is a square with 10 m sides (100 m²), so ha to m² is 2 steps: × 10 000.') },
           { type: 'check', question: { id: 'c-forest', type: 'mcq',
-            prompt: q('Một khu rừng rộng 3 km². Khu rừng rộng bao nhiêu héc-ta?', 'A forest covers 3 km². How many hectares is that?'),
+            prompt: q('Một khu rừng (giả sử) rộng 3 km². Khu rừng rộng bao nhiêu héc-ta?', 'A forest (assumed) covers 3 km². How many hectares is that?'),
             options: [
               { text: q('300 ha', '300 ha'), correct: true, feedback: q('Đúng vậy. 1 km² = 100 ha, nên 3 km² = 3 × 100 = 300 ha.', 'Yes. 1 km² = 100 ha, so 3 km² = 3 × 100 = 300 ha.') },
               { text: q('30 ha', '30 ha'), feedback: q('Con nhân 10 như đổi độ dài rồi. Từ km² xuống ha là một bậc diện tích, nhân 100.', 'You multiplied by 10, as for lengths. km² to ha is one area step: × 100.') },
               { text: q('3 000 ha', '3 000 ha'), feedback: q('1 000 là số để đổi km ra m. Còn 1 km² chỉ có 100 ô 1 ha thôi.', '1 000 changes km into m. 1 km² holds only 100 squares of 1 ha.') }
             ],
             explain: q('1 km² = 100 ha, nên số km² nhân 100 ra số héc-ta.', '1 km² = 100 ha: multiply the km² by 100 to get hectares.') } },
-          { type: 'callout', kind: 'real', text: q('Diện tích thành phố, tỉnh thường đo bằng km². Ruộng, rừng, công viên thường đo bằng ha. Phòng học thì đo bằng m².', 'Cities and provinces are measured in km². Fields, forests and parks are measured in ha. A classroom is measured in m².') }
+          { type: 'callout', kind: 'real', text: q('Chọn đơn vị sao cho số vừa phải. Vùng rất rộng dùng km², mảnh đất cỡ vài sân bóng dùng ha, chỗ trong nhà dùng m².', 'Pick a unit that gives a handy number. Use km² for very large regions, ha for land the size of a few pitches, m² inside a house.') }
         ]
       },
 
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ bốn ô quanh chữ × 100. Ô 1: hình vuông 1 m² có 100 ô 1 dm², và 1 dm² = 100 cm². Ô 2: hình vuông cạnh 100 m là 1 ha = 10 000 m², bên cạnh sân bóng khoảng 0,7 ha. Ô 3: hình vuông cạnh 1 km có 100 ô 1 ha, bằng 1 000 000 m². Ô 4: thành phố đo bằng km², ruộng đo bằng ha.', 'A map of four boxes around “× 100”. Box 1: a 1 m² square of 100 squares of 1 dm², and 1 dm² = 100 cm². Box 2: a square with 100 m sides is 1 ha = 10 000 m², next to a pitch of about 0.7 ha. Box 3: a square with 1 km sides holds 100 squares of 1 ha, 1 000 000 m². Box 4: cities in km², fields in ha.'),
+          alt: q('Sơ đồ bốn ô quanh chữ × 100. Ô 1: hình vuông 1 m² có 100 ô 1 dm², và 1 dm² = 100 cm². Ô 2: hình vuông cạnh 100 m là 1 ha = 10 000 m², bên cạnh sân bóng 7 140 m². Ô 3: hình vuông cạnh 1 km có 100 ô 1 ha, bằng 1 000 000 m². Ô 4: vùng rất rộng đo bằng km², mảnh đất cỡ vài sân bóng đo bằng ha.', 'A map of four boxes around “× 100”. Box 1: a 1 m² square of 100 squares of 1 dm², and 1 dm² = 100 cm². Box 2: a square with 100 m sides is 1 ha = 10 000 m², next to a 7 140 m² pitch. Box 3: a square with 1 km sides holds 100 squares of 1 ha, 1 000 000 m². Box 4: very large regions in km², land the size of a few pitches in ha.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picM2, alt: q('Hình vuông 1 m² có 10 × 10 = 100 ô 1 dm².', 'A 1 m² square of 10 × 10 = 100 squares of 1 dm².'), text: q('Cạnh gấp 10, diện tích gấp 100.', 'Side × 10, area × 100.') },
           { svg: picHa3, alt: q('Hình vuông cạnh 100 m có diện tích 1 ha = 10 000 m².', 'A square with 100 m sides: 1 ha = 10 000 m².'), text: q('1 ha = 10 000 m²', '1 ha = 10 000 m²') },
           { svg: picKm, alt: q('Hình vuông cạnh 1 km có 100 ô 1 ha.', 'A square with 1 km sides holds 100 squares of 1 ha.'), text: q('1 km² = 100 ha', '1 km² = 100 ha') },
           { svg: picLadder, alt: q('Bậc thang km², ha, …, m², dm², cm², mỗi bậc nhân 100.', 'The ladder km², ha, …, m², dm², cm², × 100 each step.'), text: q('Mỗi bậc đơn vị hơn kém 100 lần.', 'Each step on the ladder is 100 times.') },
-          { svg: picPitch, alt: q('Sân bóng đá 105 m × 68 m bên cạnh 1 ha.', 'A 105 m × 68 m pitch next to 1 ha.'), text: q('Sân bóng đá khoảng 0,7 ha.', 'A football pitch is about 0.7 ha.') }
+          { svg: picPitch, alt: q('Sân bóng đá 105 m × 68 m bên cạnh 1 ha.', 'A 105 m × 68 m pitch next to 1 ha.'), text: q('Sân bóng đá này rộng 7 140 m².', 'This football pitch covers 7 140 m².') }
         ],
         links: [
           { lesson: 'm3-perimeter-area', note: q('Ở lớp 3, con tính diện tích bằng cách đếm ô vuông 1 cm². km² và ha cũng là ô vuông, chỉ to hơn rất nhiều.', 'In grade 3 you found area by counting 1 cm² squares. km² and ha are squares too, just much bigger.') }
@@ -292,22 +301,22 @@
       practice: {
         questions: [
           { id: 'p-error', type: 'mcq', kind: 'find-error',
-            prompt: q('Bình viết: 3 m² = 30 dm². Bình sai ở đâu?', 'Binh writes: 3 m² = 30 dm². What is wrong?'),
+            prompt: q('Bình viết: 3 m² = 30 dm². Hình nào giúp Bình thấy chỗ sai?', 'Binh writes: 3 m² = 30 dm². Which drawing helps Binh see the mistake?'),
             options: [
-              { text: q('Phải nhân 100, được 300 dm²', 'Multiply by 100: 300 dm²'), correct: true, feedback: q('Con tìm đúng lỗi rồi. 1 m² = 100 dm², nên 3 m² = 300 dm².', 'Right. 1 m² = 100 dm², so 3 m² = 300 dm².') },
-              { text: q('Phải nhân 1 000, được 3 000 dm²', 'Multiply by 1 000: 3 000 dm²'), feedback: q('Từ m² sang dm² chỉ một bậc thôi. Một bậc là nhân 100, không phải 1 000.', 'm² to dm² is only one step, and one step is × 100, not × 1 000.') },
-              { text: q('Bình đúng, vì 1 m = 10 dm', 'Binh is right: 1 m = 10 dm'), feedback: q('1 m = 10 dm là độ dài. Hình vuông 1 m² có 10 hàng, mỗi hàng 10 ô, tức là 100 ô.', '1 m = 10 dm is a length. A 1 m² square has 10 rows of 10: 100 squares.') }
+              { text: q('Ô 1 m² chia thành 10 hàng, mỗi hàng 10 ô', 'A 1 m² square cut into 10 rows of 10'), correct: true, feedback: q('Con tìm đúng rồi. Đếm hình ấy được 100 ô 1 dm² cho mỗi 1 m², nên 3 m² = 300 dm².', 'Right. That drawing shows 100 squares of 1 dm² in each 1 m², so 3 m² = 300 dm².') },
+              { text: q('Đoạn thẳng 3 m chia thành 30 phần 1 dm', 'A 3 m line cut into 30 parts of 1 dm'), feedback: q('Đoạn thẳng cho biết độ dài. Bình cần đếm ô vuông, vì m² và dm² đo diện tích.', 'A line shows length. Binh needs to count squares, because m² and dm² measure area.') },
+              { text: q('Ô 1 m² chia thành 1 hàng có 10 phần', 'A 1 m² square cut into 1 row of 10'), feedback: q('Mỗi phần như thế dài 1 m, rộng 1 dm, chưa phải ô vuông 1 dm². Con phải chia cả chiều dọc.', 'Each part would be 1 m by 1 dm, not a 1 dm² square. You must cut the other way too.') }
             ],
             explain: q('Đổi diện tích thì mỗi bậc nhân 100, vì cả chiều ngang lẫn chiều dọc đều gấp 10.', 'For area, each step is × 100, because both across and down are × 10.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
-            prompt: q('Một ô vuông cạnh 10 m. Nếu cạnh dài gấp 10 lần thành 100 m thì diện tích gấp mấy lần?', 'A square has 10 m sides. If the side becomes 10 times longer (100 m), how many times bigger is the area?'),
+            prompt: q('Một ô vuông cạnh 10 m. Nếu cạnh dài gấp 3 lần thành 30 m thì diện tích gấp mấy lần?', 'A square has 10 m sides. If the side becomes 3 times longer (30 m), how many times bigger is the area?'),
             options: [
-              { text: q('Gấp 100 lần', '100 times'), correct: true, feedback: q('Đúng rồi. Hình mới có 10 hàng, mỗi hàng 10 ô cũ, tức là 100 ô cũ. 100 m² thành 10 000 m², chính là 1 ha.', 'Yes. The new square has 10 rows of 10 old squares: 100 of them. 100 m² becomes 10 000 m², which is 1 ha.') },
-              { text: q('Gấp 10 lần', '10 times'), feedback: q('Cạnh gấp 10 nhưng diện tích còn phải tính cả chiều dọc nữa. Có 10 hàng, mỗi hàng 10 ô cũ.', 'The side is × 10, but area counts down as well: 10 rows of 10 old squares.') },
-              { text: q('Gấp 1 000 lần', '1 000 times'), feedback: q('1 000 lần là nhiều quá. Con đếm thử xem, 10 hàng × 10 ô = 100 ô cũ.', '1 000 is too many. Count: 10 rows × 10 squares = 100 old squares.') }
+              { text: q('Gấp 9 lần', '9 times bigger'), correct: true, feedback: q('Đúng rồi. Hình mới có 3 hàng, mỗi hàng 3 ô cũ, tức 9 ô cũ. Diện tích tăng từ 100 m² lên 900 m².', 'Yes. The new square holds 3 rows of 3 old squares: 9 of them. Area grows from 100 m² to 900 m².') },
+              { text: q('Gấp 3 lần', '3 times bigger'), feedback: q('Cạnh gấp 3 nhưng diện tích còn tăng cả chiều dọc nữa. Có 3 hàng, mỗi hàng 3 ô cũ.', 'The side is × 3, but area grows down too: 3 rows of 3 old squares.') },
+              { text: q('Gấp 6 lần', '6 times bigger'), feedback: q('Cạnh tăng cả hai chiều, nhưng hai lần gấp 3 không cộng lại. Con vẽ ô mới rồi đếm số ô cũ.', 'Both directions grow, but you do not add the two threes. Draw the new square and count the old ones.') }
             ],
-            explain: q('Cạnh gấp 10 lần thì diện tích gấp 10 × 10 = 100 lần.', 'Side × 10 means area × 10 × 10 = × 100.') },
+            explain: q('Cạnh gấp 3 lần thì diện tích gấp 3 × 3 = 9 lần.', 'Side × 3 means area × 3 × 3 = × 9.') },
 
           { id: 'p-which-unit', type: 'classify', kind: 'real-world',
             prompt: q('Con chọn đơn vị phù hợp nhất để đo diện tích mỗi nơi sau.', 'Pick the best unit to measure the area of each.'),
@@ -338,9 +347,9 @@
             prompt: q('0,5 ha bằng bao nhiêu m²?', 'How many m² is 0.5 ha?'),
             answer: 5000, tolerance: 0, unit: q('m²', 'm²'),
             commonErrors: [
-              { value: 50, feedback: q('Con đang nghĩ 1 ha = 100 m². Thật ra 1 ha = 10 000 m², nên nửa héc-ta là 5 000 m².', 'You used 1 ha = 100 m². In fact 1 ha = 10 000 m², so half a hectare is 5 000 m².') },
+              { value: 50, feedback: q('Con đang nghĩ 1 ha = 100 m². 100 m là cạnh của hình vuông; diện tích phải lấy cạnh nhân cạnh.', 'You used 1 ha = 100 m². 100 m is the side of the square; the area is side × side.') },
               { value: 500, feedback: q('Con mới nhân 1 000. Từ ha xuống m² là 2 bậc, nhân 10 000.', 'You multiplied by 1 000. ha to m² is 2 steps: × 10 000.') },
-              { value: 50000, feedback: q('Con nhân nhiều quá. 0,5 × 10 000 = 5 000.', 'That is too much. 0.5 × 10 000 = 5 000.') }
+              { value: 50000, feedback: q('Con đã được nhiều hơn cả 1 ha rồi. Nửa héc-ta phải ít hơn 10 000 m².', 'That is more than a whole hectare. Half a hectare must be less than 10 000 m².') }
             ],
             wrongFeedback: q('1 ha = 10 000 m². Nửa héc-ta là một nửa của 10 000 m².', '1 ha = 10 000 m². Half a hectare is half of 10 000 m².'),
             explain: q('0,5 ha = 0,5 × 10 000 m² = 5 000 m².', '0.5 ha = 0.5 × 10 000 m² = 5 000 m².') },
@@ -360,9 +369,9 @@
             prompt: q('Mảnh vườn hình vuông cạnh 20 m. Hà nói: “Diện tích vườn là 80 m.” Con thấy sao?', 'A square garden has 20 m sides. Ha says: “The garden’s area is 80 m.” What do you think?'),
             figure: { svg: picGarden, alt: q('Mảnh vườn hình vuông, mỗi cạnh 20 m, có hàng rào màu cam bao quanh.', 'A square garden with 20 m sides and an orange fence around it.') },
             options: [
-              { text: q('80 m là chu vi, diện tích là 400 m²', '80 m is the perimeter; the area is 400 m²'), correct: true, feedback: q('Đúng. 20 × 4 = 80 m là hàng rào bao quanh. Diện tích là 20 × 20 = 400 m².', 'Yes. 20 × 4 = 80 m is the fence around it. The area is 20 × 20 = 400 m².') },
-              { text: q('Hà đúng, vì 20 × 4 = 80', 'Ha is right: 20 × 4 = 80'), feedback: q('20 × 4 là cộng bốn cạnh, tức là chu vi. Diện tích phải đếm ô vuông bên trong, đơn vị là m².', '20 × 4 adds the four sides: the perimeter. Area counts the squares inside, in m².') },
-              { text: q('Diện tích là 40 m², vì 20 × 2', 'The area is 40 m², because 20 × 2'), feedback: q('20 × 2 chỉ là hai cạnh nối nhau. Muốn tính diện tích hình vuông phải lấy cạnh nhân cạnh, tức 20 × 20.', '20 × 2 is two sides end to end. A square’s area is side × side: 20 × 20.') }
+              { text: q('80 m là chu vi, diện tích 400 m²', '80 m is perimeter, area is 400 m²'), correct: true, feedback: q('Đúng. 20 × 4 = 80 m là hàng rào bao quanh. Diện tích là 20 × 20 = 400 m².', 'Yes. 20 × 4 = 80 m is the fence around it. The area is 20 × 20 = 400 m².') },
+              { text: q('Hà tính đúng rồi, vì lấy 20 × 4 = 80', 'Ha is completely right: 20 × 4 = 80'), feedback: q('20 × 4 là cộng bốn cạnh, tức là chu vi. Diện tích phải đếm ô vuông bên trong, đơn vị là m².', '20 × 4 adds the four sides: the perimeter. Area counts the squares inside, in m².') },
+              { text: q('Diện tích 40 m², vì 20 × 2', 'Area is 40 m², from 20 × 2'), feedback: q('20 × 2 chỉ là hai cạnh nối nhau. Muốn tính diện tích hình vuông phải lấy cạnh nhân cạnh, tức 20 × 20.', '20 × 2 is two sides end to end. A square’s area is side × side: 20 × 20.') }
             ],
             explain: q('Chu vi đo bằng m (độ dài). Diện tích đo bằng m², ha, km².', 'Perimeter is in m (a length). Area is in m², ha, km².') }
         ]
@@ -371,53 +380,52 @@
       apply: {
         intro: q('Bác Tư có một cánh đồng hình chữ nhật dài 300 m, rộng 200 m. Con giúp bác tính nhé.', 'Uncle Tu has a rectangular field, 300 m long and 200 m wide. Help him with the numbers.'),
         figure: { svg: figField,
-          alt: q('Cánh đồng 300 m × 200 m vẽ thu nhỏ, chia bằng nét đứt thành 3 × 2 = 6 ô vuông cạnh 100 m.', 'The 300 m × 200 m field drawn to scale, split by dashed lines into 3 × 2 = 6 squares with 100 m sides.'),
-          caption: q('Mỗi ô vuông nét đứt có cạnh 100 m.', 'Each dashed square has 100 m sides.') },
+          alt: q('Cánh đồng hình chữ nhật dài 300 m, rộng 200 m.', 'A rectangular field, 300 m long and 200 m wide.') },
         questions: [
           { id: 'a-field', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 396\" role=\"img\" aria-label=\"Sơ đồ nối diện tích hình chữ nhật lớp 3 với đổi mét vuông sang héc-ta lớp 5\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 3: Diện tích HCN</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 3: Rectangle area</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">300 m × 200 m = 60 000 m²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"137\" font-size=\"22\">Tính theo mét vuông trước</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"160\" font-size=\"18\">Find area in square metres first</text></g><path d=\"M200,184 L200,212 M193,203 L200,212 L207,203\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"218\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"252\" font-size=\"22\">Lớp 5: Đổi sang héc-ta</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"275\" font-size=\"18\">Gr 5: Convert to hectares</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"309\" font-size=\"24\">1 ha = 10 000 m²</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"341\" font-size=\"22\">60 000 : 10 000 = 6 ha</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"364\" font-size=\"18\">60 000 ÷ 10 000 = 6 ha</text></g></svg>", alt: {"vi":"Tính diện tích cánh đồng bằng m² trước (300 × 200 = 60 000 m²), rồi chia cho 10 000 để đổi ra héc-ta.","en":"Compute the field area in m² (300 × 200 = 60 000 m²), then divide by 10 000 to convert to hectares."} },
+            figure: { svg: figFieldHa, alt: q('Cánh đồng 300 m × 200 m và một ô 1 ha vẽ cùng tỉ lệ.', 'The 300 m × 200 m field and a 1 ha square, drawn to the same scale.') },
             prompt: q('Cánh đồng 300 m × 200 m rộng bao nhiêu héc-ta?', 'How many hectares is the 300 m × 200 m field?'),
             options: [
-              { text: q('6 ha', '6 ha'), correct: true, feedback: q('Đúng rồi. 300 × 200 = 60 000 m², mà 1 ha = 10 000 m², nên được 6 ha. Đếm trong hình cũng thấy 6 ô.', 'Yes. 300 × 200 = 60 000 m², and 1 ha = 10 000 m², so 6 ha. The picture shows 6 squares too.') },
+              { text: q('6 ha', '6 ha'), correct: true, feedback: q('Đúng rồi. 300 × 200 = 60 000 m², mà 1 ha = 10 000 m², nên được 6 ha. Trong hình, ô 1 ha xếp vừa 3 cột, 2 hàng.', 'Yes. 300 × 200 = 60 000 m², and 1 ha = 10 000 m², so 6 ha. In the picture, the 1 ha square fits 3 across and 2 down.') },
               { text: q('60 ha', '60 ha'), feedback: q('Con đã chia 60 000 cho 1 000. Nhưng 1 ha = 10 000 m², nên phải chia cho 10 000.', 'You divided 60 000 by 1 000. But 1 ha = 10 000 m², so divide by 10 000.') },
               { text: q('600 ha', '600 ha'), feedback: q('Con đang nghĩ 1 ha = 100 m². 100 m chỉ là cạnh, còn 1 ha = 10 000 m².', 'You used 1 ha = 100 m². 100 m is only the side; 1 ha = 10 000 m².') }
             ],
             explain: q('Tính ra m² trước, rồi chia cho 10 000 để ra héc-ta.', 'Find the m² first, then divide by 10 000 to get hectares.') },
 
           { id: 'a-fence', type: 'mcq', kind: 'real-world',
-            prompt: q('Bác Tư muốn rào quanh cánh đồng. Bác cần hàng rào dài bao nhiêu?', 'Uncle Tu wants a fence around the field. How long must the fence be?'),
+            prompt: q('Bác Tư muốn rào quanh cánh đồng 300 m × 200 m đó. Bác cần hàng rào dài bao nhiêu?', 'Uncle Tu wants to fence round that 300 m × 200 m field. How long must the fence be?'),
             options: [
-              { text: q('1 000 m', '1 000 m'), correct: true, feedback: q('Chính xác. Hàng rào chính là chu vi, bằng (300 + 200) × 2 = 1 000 m.', 'Exactly. The fence is the perimeter: (300 + 200) × 2 = 1 000 m.') },
-              { text: q('60 000 m', '60 000 m'), feedback: q('60 000 là số m² bên trong, tức là diện tích. Hàng rào chỉ chạy quanh mép.', '60 000 is the m² inside: the area. A fence only runs round the edge.') },
+              { text: q('1 000 m', '1 000 m'), correct: true, feedback: q('Chính xác. Hàng rào chạy quanh mép nên là chu vi: (300 + 200) × 2 = 1 000 m.', 'Exactly. The fence runs round the edge, so it is the perimeter: (300 + 200) × 2 = 1 000 m.') },
+              { text: q('60 000 m', '60 000 m'), feedback: q('60 000 là số m² bên trong (300 × 200), tức là diện tích. Hàng rào chỉ chạy quanh mép.', '60 000 is the m² inside (300 × 200): the area. A fence only runs round the edge.') },
               { text: q('6 ha', '6 ha'), feedback: q('Héc-ta đo diện tích, không đo được độ dài hàng rào.', 'Hectares measure area. They cannot measure the length of a fence.') }
             ],
             explain: q('Rào quanh là chu vi (m). Phủ kín bên trong là diện tích (m², ha).', 'Fencing round is perimeter (m). Covering the inside is area (m², ha).') },
 
           { id: 'a-pitch', type: 'mcq', kind: 'real-world',
-            prompt: q('Một sân bóng đá dài 105 m, rộng 68 m. So với 1 ha thì sân thế nào?', 'A football pitch is 105 m long and 68 m wide. How does it compare with 1 ha?'),
+            prompt: q('Một sân cỏ hình chữ nhật (giả sử) dài 110 m, rộng 75 m. So với 1 ha thì sân cỏ này thế nào?', 'A rectangular grass field (assumed) is 110 m long and 75 m wide. How does it compare with 1 ha?'),
             options: [
-              { text: q('Nhỏ hơn 1 ha', 'Smaller than 1 ha'), correct: true, feedback: q('Đúng. 105 × 68 = 7 140 m², chưa tới 10 000 m², tức là khoảng 0,7 ha.', 'Yes. 105 × 68 = 7 140 m², less than 10 000 m²: about 0.7 ha.') },
-              { text: q('Lớn hơn 1 ha', 'Bigger than 1 ha'), feedback: q('Sân dài hơn 100 m một chút, nhưng chỉ rộng 68 m. Con nhân cả hai cạnh sẽ ra 7 140 m².', 'It is a bit longer than 100 m but only 68 m wide. Multiply both sides: 7 140 m².') },
-              { text: q('Bằng đúng 1 ha', 'Exactly 1 ha'), feedback: q('1 ha = 10 000 m², còn sân bóng chỉ có 105 × 68 = 7 140 m².', '1 ha = 10 000 m², but the pitch is 105 × 68 = 7 140 m².') }
+              { text: q('Nhỏ hơn 1 ha', 'Smaller than 1 ha'), correct: true, feedback: q('Đúng. 110 × 75 = 8 250 m², chưa tới 10 000 m², nên nhỏ hơn 1 ha.', 'Yes. 110 × 75 = 8 250 m², less than 10 000 m², so smaller than 1 ha.') },
+              { text: q('Lớn hơn 1 ha', 'Larger than 1 ha'), feedback: q('Sân dài hơn 100 m một chút, nhưng chỉ rộng 75 m. Con nhân 110 × 75 rồi so với 10 000 m².', 'It is a bit longer than 100 m but only 75 m wide. Multiply 110 × 75, then compare with 10 000 m².') },
+              { text: q('Bằng đúng 1 ha', 'Exactly equal to 1 ha'), feedback: q('1 ha = 10 000 m². Con nhân 110 × 75 xem có đúng bằng số ấy không.', '1 ha = 10 000 m². Multiply 110 × 75: do you get exactly that number?') }
             ],
             explain: q('Muốn so sánh diện tích, con nhân hai cạnh rồi so bằng m².', 'To compare areas, multiply the two sides and compare in m².') },
 
           { id: 'a-district', type: 'mcq', kind: 'real-world',
-            prompt: q('Một huyện rộng 300 km². Huyện đó rộng bao nhiêu héc-ta?', 'A district covers 300 km². How many hectares is that?'),
+            prompt: q('Một huyện (giả sử) rộng 300 km². Bản tin viết: “Huyện rộng 30 000 ha.” Bản tin viết đúng không?', 'A district (assumed) covers 300 km². The news says: “The district covers 30 000 ha.” Is the news right?'),
             options: [
-              { text: q('30 000 ha', '30 000 ha'), correct: true, feedback: q('Đúng rồi. 300 × 100 = 30 000 ha.', 'Right. 300 × 100 = 30 000 ha.') },
-              { text: q('3 000 ha', '3 000 ha'), feedback: q('Con nhân 10 rồi. Mỗi km² có 100 ha.', 'You multiplied by 10. Each km² is 100 ha.') },
-              { text: q('300 000 ha', '300 000 ha'), feedback: q('Con nhân 1 000 như đổi km ra m. Mỗi km² chỉ có 100 ha.', 'You multiplied by 1 000, as for km to m. Each km² is just 100 ha.') }
+              { text: q('Đúng, vì 1 km² có 100 ha', 'Yes, since 1 km² holds 100 ha'), correct: true, feedback: q('Đúng rồi. 300 × 100 = 30 000. Hai cách viết chỉ cùng một diện tích.', 'Right. 300 × 100 = 30 000. Both ways name the same area.') },
+              { text: q('Sai, chỉ được 3 000 ha thôi', 'No, it is only 3 000 ha'), feedback: q('Con nhân 10 như đổi độ dài. Mỗi km² là 10 hàng, mỗi hàng 10 ô 1 ha.', 'You multiplied by 10, as for lengths. Each km² is 10 rows of 10 squares of 1 ha.') },
+              { text: q('Sai, vì 30 000 lớn hơn 300', 'No, as 30 000 is more than 300'), feedback: q('Đơn vị ha nhỏ hơn km² nên cần nhiều ha hơn. Số lớn hơn chưa chắc là đất rộng hơn.', 'A hectare is smaller than a km², so you need more of them. A bigger number does not mean more land.') }
             ],
-            explain: q('Từ km² xuống ha là một bậc, nhân 100.', 'km² to ha is one step: × 100.') },
+            explain: q('Đổi sang đơn vị nhỏ hơn thì số lớn lên, còn diện tích vẫn thế.', 'With a smaller unit the number grows, but the area stays the same.') },
           /* Added 12/12/2026 (idea only from Illustrative Mathematics K–5, Grade 5 (unit not checked), CC BY 4.0; words and pictures our own) */
           { id: 'm5-au-apply-compare', type: 'mcq', kind: 'real-world',
             prompt: q('Vườn nhà Mai rộng 2 ha, vườn nhà Nam rộng 15 000 m². Vườn nào rộng hơn?', "Mai's garden is 2 ha and Nam's garden is 15 000 m². Which garden has the larger area?"),
             figure: { svg: picTwoGardens, alt: q('Hai mảnh vườn vẽ cùng cỡ khung: vườn nhà Mai ghi 2 ha và vườn nhà Nam ghi 15 000 m², ở giữa có dấu hỏi so sánh.', "Two equal-sized garden boxes labelled Mai's garden (2 ha) and Nam's garden (15 000 m²) with a comparison question mark between them.") },
             options: [
-              { text: q('Vườn nhà Mai', "Mai's garden"), correct: true, feedback: q('Đúng! Đổi 2 ha = 20 000 m², lớn hơn 15 000 m², nên vườn nhà Mai rộng hơn.', "Right! Converting gives 2 ha = 20 000 m², which is greater than 15 000 m², so Mai's garden is larger.") },
-              { text: q('Vườn nhà Nam, vì 15 000 lớn hơn 2', "Nam's garden, because 15 000 is greater than 2"), feedback: q('Không so trực tiếp 2 với 15 000 vì khác đơn vị. Phải đổi 2 ha = 20 000 m² trước.', 'You cannot compare 2 and 15 000 directly with different units. Convert 2 ha = 20 000 m² first.') },
-              { text: q('Không so được vì khác đơn vị', 'Cannot compare because the units differ'), feedback: q('Ta đổi được về cùng đơn vị m²: 2 ha = 20 000 m², từ đó so ngay với 15 000 m².', 'We can convert to the same unit m²: 2 ha = 20 000 m², then compare directly with 15 000 m².') }
+              { text: q('Vườn nhà Mai, vì 2 ha = 20 000 m²', 'Mai\'s, since 2 ha = 20 000 m²'), correct: true, feedback: q('Đúng! Đổi 2 ha = 20 000 m², lớn hơn 15 000 m², nên vườn nhà Mai rộng hơn.', "Right! Converting gives 2 ha = 20 000 m², which is greater than 15 000 m², so Mai's garden is larger.") },
+              { text: q('Vườn nhà Nam, vì 15 000 lớn hơn 2', 'Nam\'s, since 15 000 is more than 2'), feedback: q('Không so trực tiếp 2 với 15 000 vì khác đơn vị. Phải đổi 2 ha = 20 000 m² trước.', 'You cannot compare 2 and 15 000 directly with different units. Convert 2 ha = 20 000 m² first.') },
+              { text: q('Không so được, vì khác đơn vị đo', 'Cannot tell, as the units differ'), feedback: q('Ta đổi được về cùng đơn vị m²: 2 ha = 20 000 m², từ đó so ngay với 15 000 m².', 'We can convert to the same unit m²: 2 ha = 20 000 m², then compare directly with 15 000 m².') }
             ],
             explain: q('Đổi 2 ha = 20 000 m². Vì 20 000 m² > 15 000 m² nên vườn nhà Mai rộng hơn.', "Convert 2 ha = 20 000 m². Since 20 000 m² > 15 000 m², Mai's garden is larger.") }
         ],

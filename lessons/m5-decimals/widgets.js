@@ -2,7 +2,9 @@
  * thousandths) with +/- buttons in every place (10 of a place carry into 1 of the place on its left, and borrow back),
  * a 100-square (1 whole = 10 columns = 100 cells, a cell = 10 thousandths) coloured to match the number,
  * the number written the Vietnamese way (2,45) and the English way (2.45), read aloud in both languages,
- * and a "compare two numbers" mode (place by place, with a number line).
+ * and a "compare two numbers" mode: the child guesses first (A, B or equal), then sees the table, the number line and the reason.
+ * Only the first guess of a pair counts. After a wrong guess two pairs in a row must be right; the answers go B, A, equal, B, A, equal...
+ * so pressing one button all the time, or the three buttons in turn, never gets two in a row.
  * The widget works in WHOLE THOUSANDTHS (2,45 is 2450) so 0,1 + 0,2 never turns into 0,30000000000000004.
  * Pure model: KL.widgets['m5-decimals/decimal-board'].model (no DOM; the string pictures are used by lesson.js too).
  *
@@ -196,8 +198,8 @@
       }
       s += '<rect class="head" data-place="' + c.id + '" x="' + c.x + '" y="' + y + '" width="' + c.w + '" height="' + HEAD + '" fill="' + pal.fill + '" stroke="' + pal.ink + '" stroke-width="2.5"/>';
       var hd = heads[k];
-      if (typeof hd === 'number') s += fracHead(c.x + c.w / 2, y + 2, Math.pow(10, hd), 22, pal.ink);
-      else s += '<text x="' + (c.x + c.w / 2) + '" y="' + (y + 40) + '" text-anchor="middle" font-size="' + (hd.length > 3 ? 22 : 28) + '" font-weight="800" fill="' + pal.ink + '">' + hd + '</text>';
+      if (typeof hd === 'number') s += fracHead(c.x + c.w / 2, y + 2, Math.pow(10, hd), 23, pal.ink);
+      else s += '<text x="' + (c.x + c.w / 2) + '" y="' + (y + 40) + '" text-anchor="middle" font-size="' + (hd.length > 3 ? 23 : 28) + '" font-weight="800" fill="' + pal.ink + '">' + hd + '</text>';
       rows.forEach(function (n, ri) {
         var ry = y + HEAD + ri * ROW, d = Math.floor(n / pl.th) % 10;
         s += '<rect class="cellb" data-place="' + c.id + '" x="' + c.x + '" y="' + ry + '" width="' + c.w + '" height="' + ROW + '" fill="' + (hi ? HI : '#ffffff') + '" stroke="' + pal.ink + '" stroke-width="' + (hi ? 4 : 2.5) + '"/>';
@@ -227,7 +229,7 @@
     if (o.minor) for (v = a; v <= b; v += o.minor) if (!o.major || (v - a) % o.major !== 0) s += '<path class="tick minor" d="M' + r1(X(v)) + ',' + (y - 6) + ' v12" stroke="' + MUTED + '" stroke-width="1.5"/>';
     if (o.major) for (v = a; v <= b; v += o.major) s += '<path class="tick major" d="M' + r1(X(v)) + ',' + (y - 11) + ' v22" stroke="' + INK + '" stroke-width="2.5"/>';
     (o.labels || []).forEach(function (t) {
-      s += '<text x="' + r1(X(t)) + '" y="' + (y + 36) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + INK + '">' + group(String(t / 1000)) + '</text>';
+      s += '<text x="' + r1(X(t)) + '" y="' + (y + 36) + '" text-anchor="middle" font-size="23" font-weight="800" fill="' + INK + '">' + group(String(t / 1000)) + '</text>';
     });
     (o.points || []).forEach(function (p, i) {
       var px = r1(X(p.th)), ly = y - 22 - (p.up || 0);
@@ -242,10 +244,18 @@
     PLACES: PLACES,
     WHOLE: WHOLE,
     FRAC: FRAC,
-    /** Numbers the widget can start from (thousandths): 0; 0,3; 2,45; 0,9. */
-    PRESETS: [0, 300, 2450, 900],
-    /** Pairs for the compare mode (thousandths): 0,25 and 0,3; 2,3 and 2,25; 9,125 and 12,5. */
-    PAIRS: [[250, 300], [2300, 2250], [9125, 12500]],
+    /** Numbers the widget can start from (thousandths): 0 and 0,9. (0,3 and 2,45 are for the child to make.) */
+    PRESETS: [0, 900],
+    /** Pairs for the compare mode: [A, B, digits after the comma to write for A, for B] (A, B in thousandths).
+     *  Order matters: the bigger one is B, A, neither, B, A, neither... Every pair tempts the child to read the decimal part as a whole number. */
+    PAIRS: [[850, 900], [700, 650], [600, 600, 1, 2], [9125, 12500], [2300, 2250], [1700, 1700, 1, 2], [1380, 1400], [2600, 2590], [800, 800, 2, 1]],
+    /** The right guess for a pair: 'a', 'b' or 'eq'. */
+    bigger: function (p) { return p[0] > p[1] ? 'a' : p[0] < p[1] ? 'b' : 'eq'; },
+    /** Marks one guess. quiz = { wrong: a guess was wrong before, streak: right guesses in a row since, passed }. Returns a new quiz. */
+    mark: function (quiz, right) {
+      var streak = right ? quiz.streak + 1 : 0;
+      return { wrong: quiz.wrong || !right, streak: streak, passed: quiz.passed || (right && (!quiz.wrong || streak >= 2)) };
+    },
 
     /** A place by id. */
     place: function (id) { return PLACES.filter(function (p) { return p.id === id; })[0] || null; },
@@ -352,28 +362,34 @@
   /* ---------- the widget ---------- */
   function decimalBoard(host, ctx) {
     var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi;
-    var st = { mode: 'one', n: 0, pair: [250, 300], target: 0, place: 'tenths', last: null };
+    /* run = presses of "+1 tenth" in a row since the number was 0 (null: it did not start from 0) */
+    var st = { mode: 'one', n: 0, run: 0, k: 0, pair: model.PAIRS[0].slice(), guess: null, edited: false, quiz: { wrong: false, streak: 0, passed: false }, target: 0, place: 'tenths', last: null };
     KL.ui.addStyle('m5-decimals', '.dc5-lab .wk-seg button{min-height:46px}.dc5-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}' +
       '.dc5-row .wk-btn{min-height:52px;font-size:1rem;flex:1 1 9rem}.dc5-svg .cellb,.dc5-svg .head{cursor:pointer}' +
       '.dc5-out{display:grid;grid-template-columns:auto 1fr;gap:.25rem .7rem;align-items:baseline;margin-top:.6rem}' +
-      '.dc5-out .wk-label{font-size:.85rem}.dc5-num{font-size:1.5rem;font-weight:900;white-space:nowrap}.dc5-say{font-weight:800}.dc5-pane[hidden]{display:none}');
+      '.dc5-out .wk-label{font-size:.85rem}.dc5-num{font-size:1.5rem;font-weight:900;white-space:nowrap}.dc5-say{font-weight:800}.dc5-lab [hidden]{display:none}.dc5-lab .wk-seg button:disabled{opacity:1;cursor:default}.dc5-lab .wk-seg button:disabled[aria-pressed="false"]{opacity:.5}');
     var wrap = h('div.dc5-lab');
     host.appendChild(wrap);
 
-    function seg(role, getOpts, get, set) {
+    function seg(role, getOpts, get, set, locked) {
       var box = h('div.wk-seg', { role: 'group', 'data-role': role });
       box.redraw = function () {
         KL.ui.clear(box);
         getOpts().forEach(function (o) {
-          box.appendChild(h('button', { type: 'button', 'data-value': String(o.value), 'aria-pressed': get() === o.value ? 'true' : 'false',
-            onclick: function () { set(o.value); draw(); } }, typeof o.label === 'string' ? h('span', { text: o.label }) : bi(o.label)));
+          var b = h('button', { type: 'button', 'data-value': String(o.value), 'aria-pressed': get() === o.value ? 'true' : 'false',
+            onclick: function () { if (locked && locked()) return; set(o.value); draw(); refocus(role, o.value); } }, bi(o.label));
+          b.disabled = !!(locked && locked());
+          box.appendChild(b);
         });
       };
       return box;
     }
     var modeSeg = seg('mode', function () {
       return [{ value: 'one', label: { vi: 'Một số', en: 'One number' } }, { value: 'compare', label: { vi: 'So sánh hai số', en: 'Compare two numbers' } }];
-    }, function () { return st.mode; }, function (v) { st.mode = v; st.last = null; });
+    }, function () { return st.mode; }, function (v) {
+      st.mode = v; st.last = null;
+      wrap.insertBefore(editBox, v === 'one' ? out : presetBox);      // one number: the buttons right under the picture; two numbers: the result first
+    });
     var targetSeg = seg('target', function () {
       return [{ value: 0, label: { vi: 'Sửa số A', en: 'Change A' } }, { value: 1, label: { vi: 'Sửa số B', en: 'Change B' } }];
     }, function () { return st.target; }, function (v) { st.target = v; st.last = null; });
@@ -381,47 +397,73 @@
       return PLACES.map(function (p) { return { value: p.id, label: { vi: p.vi, en: p.en } }; });
     }, function () { return st.place; }, function (v) { st.place = v; st.last = null; });
     var presetSeg = seg('preset', function () {
-      if (st.mode === 'one') return model.PRESETS.map(function (v) { return { value: String(v), label: { vi: model.fromThousandths(v).vi, en: model.fromThousandths(v).en } }; });
-      return model.PAIRS.map(function (p) {
-        var a = model.fromThousandths(p[0]), b = model.fromThousandths(p[1]);
-        return { value: p.join('|'), label: { vi: a.vi + ' và ' + b.vi, en: a.en + ' and ' + b.en } };
-      });
-    }, function () { return st.mode === 'one' ? String(st.n) : st.pair.join('|'); }, function (v) {
-      if (st.mode === 'one') st.n = +v; else st.pair = v.split('|').map(Number);
-      st.last = null;
-    });
+      return model.PRESETS.map(function (v) { return { value: String(v), label: { vi: model.fromThousandths(v).vi, en: model.fromThousandths(v).en } }; });
+    }, function () { return String(st.n); }, function (v) { st.n = +v; st.run = st.n === 0 ? 0 : null; st.last = null; });
+    var guessSeg = seg('guess', function () {
+      return [{ value: 'a', label: { vi: 'A lớn hơn', en: 'A is bigger' } }, { value: 'b', label: { vi: 'B lớn hơn', en: 'B is bigger' } }, { value: 'eq', label: { vi: 'Bằng nhau', en: 'They are equal' } }];
+    }, function () { return st.guess; }, function (v) {
+      st.guess = v; st.last = null;
+      st.quiz = model.mark(st.quiz, v === model.bigger(st.pair));
+      if (st.quiz.passed) ctx.done('compare');
+    }, function () { return st.guess !== null; });
+    /* the buttons of a group are rebuilt on every press: give the keyboard its place back */
+    function refocus(role, value) {
+      if (!wrap.querySelector) return;
+      var b = wrap.querySelector('[data-role="' + role + '"] [data-value="' + value + '"]');
+      if (b && b.disabled) b = nextBtn;
+      if (b && b.focus) b.focus({ preventScroll: true });
+    }
+    var nextBtn = h('button.wk-btn', { type: 'button', 'data-role': 'next-pair', onclick: function () {
+      if (st.guess === null) return;
+      st.k = (st.k + 1) % model.PAIRS.length;
+      st.pair = model.PAIRS[st.k].slice(); st.guess = null; st.edited = false; st.target = 0; st.last = null;
+      draw(); refocus('guess', 'a');
+    } }, bi({ vi: 'Cặp số khác', en: 'Another pair' }));
 
     var svg = S.create(400, 420, { class: 'dc5-svg', alt: { vi: 'Bảng hàng của số thập phân và hình vuông 100 ô tô màu theo số', en: 'Place-value table for a decimal and a 100-square coloured to match' } });
     var g = S.el('g');
     svg.appendChild(g);
     g.addEventListener('click', function (e) {
       var id = e.target && e.target.getAttribute && e.target.getAttribute('data-place');
-      if (id) { st.place = id; st.last = null; draw(); }
+      if (id && (st.mode === 'one' || st.guess !== null)) { st.place = id; st.last = null; draw(); }
     });
     var plus = h('button.wk-btn', { type: 'button', 'data-role': 'plus', onclick: function () { press(1); } });
     var minus = h('button.wk-btn', { type: 'button', 'data-role': 'minus', onclick: function () { press(-1); } });
     var out = h('div.dc5-out', { 'data-role': 'out' });
     var info = h('div.wk-value', { 'data-role': 'info' });
     var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-    var targetBox = h('div.wk-group', null, [targetSeg]);
+    var targetBox = h('div.wk-group', null, [bi({ vi: 'Con đổi số nào?', en: 'Which number to change?' }, 'span', 'wk-label'), targetSeg]);
+    var guessBox = h('div.wk-group', { 'data-role': 'guess-box' }, [bi({ vi: 'Số nào lớn hơn? Con đoán trước nhé.', en: 'Which is bigger? Guess first.' }, 'span', 'wk-label'), guessSeg]);
+    var nextRow = h('div.dc5-row', null, [nextBtn]);
+    var editBox = h('div', { 'data-role': 'edit-box' });
+    var presetBox = h('div.wk-controls', null, [h('div.wk-group', null, [bi({ vi: 'Bắt đầu lại từ', en: 'Start again from' }, 'span', 'wk-label'), presetSeg])]);
+    var readout = h('div.wk-readout', null, [info]);
 
     wrap.appendChild(h('div.wk-controls', null, [h('div.wk-group', null, [bi({ vi: 'Chế độ', en: 'Mode' }, 'span', 'wk-label'), modeSeg])]));
     wrap.appendChild(svg);
-    wrap.appendChild(targetBox);
-    wrap.appendChild(h('div.wk-group', null, [bi({ vi: 'Hàng đang chọn (chạm vào một cột của bảng hoặc một nút)', en: 'Chosen place (tap a column or a button)' }, 'span', 'wk-label'), placeSeg]));
-    wrap.appendChild(h('div.dc5-row', null, [plus, minus]));
+    wrap.appendChild(guessBox);
+    editBox.appendChild(targetBox);
+    editBox.appendChild(h('div.wk-group', null, [bi({ vi: 'Hàng đang chọn (chạm vào một cột của bảng hoặc một nút)', en: 'Chosen place (tap a column or a button)' }, 'span', 'wk-label'), placeSeg]));
+    editBox.appendChild(h('div.dc5-row', null, [plus, minus]));
+    wrap.appendChild(editBox);
     wrap.appendChild(out);
-    wrap.appendChild(h('div.wk-readout', null, [info]));
+    wrap.appendChild(readout);
     wrap.appendChild(msg);
-    wrap.appendChild(h('div.wk-controls', null, [h('div.wk-group', null, [bi({ vi: 'Bắt đầu lại từ', en: 'Start again from' }, 'span', 'wk-label'), presetSeg])]));
+    wrap.appendChild(nextRow);
+    wrap.appendChild(presetBox);
 
     function cur() { return st.mode === 'one' ? st.n : st.pair[st.target]; }
-    function setCur(v) { if (st.mode === 'one') st.n = v; else st.pair[st.target] = v; }
+    function setCur(v) { if (st.mode === 'one') st.n = v; else { st.pair[st.target] = v; st.pair[st.target + 2] = null; st.edited = true; } }
     function press(delta) {
       var from = cur(), r = model.step(from, st.place, delta);
       st.last = { delta: delta, r: r, from: from };
       if (!r.blocked) setCur(r.n);
-      if (!r.blocked && r.carries > 0 && model.place(st.place).th <= 100 && Math.floor(r.n / 1000) !== Math.floor(from / 1000)) ctx.done('carry');
+      if (!r.blocked && st.mode === 'one') {
+        st.run = r.n === 0 ? 0 : st.run !== null && st.place === 'tenths' && delta > 0 ? st.run + 1 : null;
+        if (st.run === 3) ctx.done('three-tenths');
+        if (r.n === 2450) ctx.done('build-245');
+      }
+      if (!r.blocked && st.mode === 'one' && r.carries > 0 && model.place(st.place).th <= 100 && Math.floor(r.n / 1000) !== Math.floor(from / 1000)) ctx.done('carry');
       draw();
     }
     function nb(s) { return s.replace(/ /g, ' '); }
@@ -433,13 +475,13 @@
       for (i = 0; i < 9; i++) {
         x = 34 + i * 38;
         s += i < t ? '<g class="ten"><rect x="' + x + '" y="' + y + '" width="34" height="34" rx="5" fill="#ede9fe" stroke="#6d28d9" stroke-width="2.5"/>' +
-          '<text x="' + (x + 17) + '" y="' + (y + 25) + '" text-anchor="middle" font-size="22" font-weight="800" fill="#6d28d9">10</text></g>'
+          '<text x="' + (x + 17) + '" y="' + (y + 25) + '" text-anchor="middle" font-size="23" font-weight="800" fill="#6d28d9">10</text></g>'
           : '<rect x="' + x + '" y="' + y + '" width="34" height="34" rx="5" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4 4"/>';
         s += i < u ? '<g class="one">' + gridSvg(x, y + 40, 34, 1000, { mode: 'solid' }) + '</g>'
           : '<rect x="' + x + '" y="' + (y + 40) + '" width="34" height="34" rx="2" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="4 4"/>';
       }
-      s += '<text x="18" y="' + (y + 25) + '" text-anchor="middle" font-size="22" font-weight="800" fill="#6d28d9">' + t + '</text>' +
-        '<text x="18" y="' + (y + 65) + '" text-anchor="middle" font-size="22" font-weight="800" fill="' + WHOLE.ink + '">' + u + '</text>';
+      s += '<text x="18" y="' + (y + 25) + '" text-anchor="middle" font-size="23" font-weight="800" fill="#6d28d9">' + t + '</text>' +
+        '<text x="18" y="' + (y + 65) + '" text-anchor="middle" font-size="23" font-weight="800" fill="' + WHOLE.ink + '">' + u + '</text>';
       return s;
     }
     function drawOne() {
@@ -459,13 +501,25 @@
       KL.ui.clear(info).appendChild(bi({
         vi: 'Hình vuông: tô ' + pic.cols + ' cột và ' + pic.extra + ' ô' + (pic.slices ? ', thêm ' + pic.slices + ' phần nghìn' : '') + ', tức ' + pic.cells + ' ô trong 100 ô.' + eqVi,
         en: 'Square: ' + pic.cols + ' columns and ' + pic.extra + ' cells' + (pic.slices ? ', plus ' + pic.slices + ' thousandths' : '') + ': ' + pic.cells + ' cells out of 100.' + eqEn }));
-      if (n === 300) ctx.done('three-tenths');
-      if (n === 2450) ctx.done('build-245');
+    }
+    /** One number of the pair as written: [600, 600, 1, 2] is 0,6 and 0,60. */
+    function written(i) { return model.fromThousandths(st.pair[i], st.pair[i + 2] == null ? undefined : st.pair[i + 2]); }
+    /** Before the guess: only the two numbers, nothing that shows which one is bigger. */
+    function drawAsk() {
+      var s = '';
+      [['A', written(0), 14, '#dc2626'], ['B', written(1), 206, '#2563eb']].forEach(function (c) {
+        s += '<rect x="' + c[2] + '" y="14" width="180" height="152" rx="14" fill="#ffffff" stroke="' + c[3] + '" stroke-width="4"/>' +
+          '<text x="' + (c[2] + 90) + '" y="52" text-anchor="middle" font-size="30" font-weight="800" fill="' + c[3] + '">' + c[0] + '</text>' +
+          S.t(c[2] + 90, 104, c[1].vi, c[1].en, { size: 44, weight: 800, fill: INK });
+      });
+      svg.setAttribute('viewBox', '0 0 400 180');
+      g.innerHTML = s;
+      KL.ui.clear(out); KL.ui.clear(info);
     }
     function drawCompare() {
-      var a = st.pair[0], b = st.pair[1], A = model.fromThousandths(a), B = model.fromThousandths(b);
+      var a = st.pair[0], b = st.pair[1], A = written(0), B = written(1);
       var d = model.firstDiff(A.en, B.en), c = model.compare(A.en, B.en), sign = c < 0 ? '<' : c > 0 ? '>' : '=';
-      var dp = d ? model.placeOfPow(d.pow) : null, places = Math.max(1, model.lastPlace(a), model.lastPlace(b));
+      var dp = d ? model.placeOfPow(d.pow) : null, places = Math.max(1, model.places(A.vi), model.places(B.vi));
       var s = tableSvg([a, b], { y: 4, labels: ['A', 'B'], hi: dp ? dp.id : null, places: places, showTens: a >= 10000 || b >= 10000 });
       var wa = Math.floor(a / 1000), wb = Math.floor(b / 1000), lo, hi2, line = '';
       if (wa === wb) {
@@ -490,7 +544,7 @@
       KL.ui.clear(out);
       KL.ui.add(out, row({ vi: 'Số A', en: 'A' }, nb(A.vi) + '   (' + nb(A.en) + ')', 'dc5-num'));
       KL.ui.add(out, row({ vi: 'Số B', en: 'B' }, nb(B.vi) + '   (' + nb(B.en) + ')', 'dc5-num'));
-      KL.ui.add(out, row({ vi: 'Kết quả', en: 'Result' }, nb(A.vi + ' ' + sign + ' ' + B.vi), 'dc5-num'));
+      KL.ui.add(out, [bi({ vi: 'Kết quả', en: 'Result' }, 'span', 'wk-label'), h('span.dc5-num', null, [bi({ vi: nb(A.vi + ' ' + sign + ' ' + B.vi), en: nb(A.en + ' ' + sign + ' ' + B.en) })])]);
       var why;
       if (!d) why = { vi: 'Hai số bằng nhau vì mọi hàng đều có chữ số giống nhau.', en: 'The two numbers are equal: every place has the same digit.' };
       else if (d.pow >= 0) why = { vi: 'Phần nguyên khác nhau: ' + wa + ' ' + (wa < wb ? '<' : '>') + ' ' + wb + '. Không cần nhìn phần thập phân nữa.',
@@ -502,26 +556,46 @@
           en: 'Same whole part (' + wa + ')' + (beforeEn.length ? ', same ' + beforeEn.join(', ') : '') + '. In the ' + dp.en + ' place: ' + d.a + ' ' + (d.a < d.b ? '<' : '>') + ' ' + d.b + '.' };
       }
       KL.ui.clear(info).appendChild(bi(why));
-      if ((a === 250 && b === 300) || (a === 300 && b === 250)) ctx.done('compare');
     }
     function pts(a, b) {
-      var close = Math.abs(a - b);
-      return [{ th: a, color: '#dc2626', text: 'A', dx: a <= b ? -12 : 12 }, { th: b, color: '#2563eb', text: 'B', dx: b < a ? -12 : 12, up: close === 0 ? 24 : 0 }];
+      return [{ th: a, color: '#dc2626', text: 'A', dx: a <= b ? -12 : 12 }, { th: b, color: '#2563eb', text: 'B', dx: b < a ? -12 : 12 }];
     }
     function draw() {
-      modeSeg.redraw(); targetSeg.redraw(); placeSeg.redraw(); presetSeg.redraw();
-      targetBox.hidden = st.mode !== 'compare';
+      var cmp = st.mode === 'compare', ask = cmp && st.guess === null;
+      modeSeg.redraw(); targetSeg.redraw(); placeSeg.redraw(); presetSeg.redraw(); guessSeg.redraw();
+      targetBox.hidden = !cmp;
+      guessBox.hidden = !cmp || st.edited;
+      nextRow.hidden = !cmp || ask;
+      editBox.hidden = out.hidden = readout.hidden = ask;
+      presetBox.hidden = cmp;
       var p = model.place(st.place), unit = model.fromThousandths(p.th);
       KL.ui.clear(plus).appendChild(bi({ vi: 'Thêm ' + p.one.vi + ' (+' + unit.vi + ')', en: 'Add ' + p.one.en + ' (+' + unit.en + ')' }));
       KL.ui.clear(minus).appendChild(bi({ vi: 'Bớt ' + p.one.vi + ' (−' + unit.vi + ')', en: 'Take away ' + p.one.en + ' (−' + unit.en + ')' }));
-      if (st.mode === 'one') drawOne(); else drawCompare();
+      svg.setAttribute('aria-label', KL.i18n.plain(!cmp ? { vi: 'Bảng hàng của số thập phân và hình vuông 100 ô tô màu theo số', en: 'Place-value table for a decimal and a 100-square coloured to match' }
+        : ask ? { vi: 'Hai số cần so sánh: A là ' + written(0).vi + ', B là ' + written(1).vi, en: 'Two numbers to compare: A is ' + written(0).en + ', B is ' + written(1).en }
+          : { vi: 'Hai số A và B trong bảng hàng và trên trục số', en: 'The numbers A and B in the place-value table and on a number line' }));
+      if (!cmp) drawOne(); else if (ask) drawAsk(); else drawCompare();
       KL.ui.clear(msg).appendChild(bi(message(p)));
+    }
+    /** What the guess was worth. Only used while the pair on screen is the one that was guessed (st.edited is false). */
+    function guessMessage() {
+      var A = written(0), B = written(1), right = model.bigger(st.pair), d = model.firstDiff(A.en, B.en), ok = st.guess === right;
+      var NAME = { a: { vi: 'A lớn hơn', en: 'A is bigger' }, b: { vi: 'B lớn hơn', en: 'B is bigger' }, eq: { vi: 'hai số bằng nhau', en: 'they are equal' } };
+      var r = d ? d.a + (d.a < d.b ? ' < ' : ' > ') + d.b : '', wa = Math.floor(st.pair[0] / 1000), wb = Math.floor(st.pair[1] / 1000), where;
+      if (!d) where = { vi: 'Mọi hàng đều giống nhau, chữ số 0 ở cuối không thêm gì', en: 'Every place matches, and the 0 at the end adds nothing' };
+      else if (d.pow >= 0) where = { vi: 'Phần nguyên ' + wa + (wa < wb ? ' < ' : ' > ') + wb, en: 'The whole parts: ' + wa + (wa < wb ? ' < ' : ' > ') + wb };
+      else where = { vi: 'Ở hàng ' + model.placeOfPow(d.pow).vi + ', ' + r, en: 'In the ' + model.placeOfPow(d.pow).en + ' place, ' + r };
+      var vi = where.vi + ', nên ' + NAME[right].vi + '.', en = where.en + ', so ' + NAME[right].en + '.';
+      if (!ok) return { vi: 'Con đoán ' + NAME[st.guess].vi + '. ' + vi + ' Con thử cặp khác nhé.', en: 'You guessed: ' + NAME[st.guess].en + '. ' + en + ' Try another pair.' };
+      if (!st.quiz.passed) return { vi: 'Đúng rồi. ' + vi + ' Con đoán đúng thêm một cặp nữa nhé.', en: 'Yes. ' + en + ' Get one more pair right.' };
+      return { vi: 'Đúng rồi. ' + vi, en: 'Yes. ' + en };
     }
     function message(p) {
       var L = st.last;
-      if (!L) return st.mode === 'one'
-        ? { vi: 'Con chọn một hàng rồi bấm “Thêm” hoặc “Bớt”. Xem bảng, hình vuông và cách đọc cùng thay đổi.', en: 'Choose a place, then press “Add” or “Take away”. Watch the table, the square and the reading change together.' }
-        : { vi: 'Con chọn số A hoặc số B rồi đổi từng hàng. Hàng tô vàng là chỗ đầu tiên hai số khác nhau.', en: 'Choose A or B and change its places. The yellow column is the first place where the two numbers differ.' };
+      if (st.mode === 'compare' && st.guess === null) return { vi: 'Con nhìn kĩ hai số rồi bấm một nút. Mỗi cặp chỉ đoán một lần.', en: 'Look at the two numbers, then press one button. One guess for each pair.' };
+      if (st.mode === 'compare' && !L) return !st.edited ? guessMessage()
+        : { vi: 'Con chọn số A hoặc số B rồi đổi từng hàng. Hàng tô vàng (nếu có) là chỗ đầu tiên hai số khác nhau.', en: 'Choose A or B and change its places. The yellow column, if there is one, is the first place where the two numbers differ.' };
+      if (!L) return { vi: 'Con chọn một hàng rồi bấm “Thêm” hoặc “Bớt”. Xem bảng, hình vuông và cách đọc cùng thay đổi.', en: 'Choose a place, then press “Add” or “Take away”. Watch the table, the square and the reading change together.' };
       var r = L.r, i = PLACES.indexOf(p), up = PLACES[Math.max(0, i - 1)];
       if (r.blocked) return L.delta > 0
         ? { vi: 'Bảng này chỉ tới 99,999, không thêm được nữa.', en: 'This table stops at 99.999. You cannot add more.' }
