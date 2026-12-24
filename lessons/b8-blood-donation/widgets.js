@@ -1,221 +1,178 @@
-/* b8-blood-donation/widgets.js — Phòng thử: Lịch 3 tháng tìm ngày sớm nhất được hiến lại (Vòng 3)
- * Luật 74 (Vòng 3): thay thanh trượt quá dễ bằng lịch 3 tháng (hiến lần trước: 5/1, năm thường: T1 31 ngày, T2 28 ngày, T3 31 ngày).
- *   Học sinh phải tự tính: còn 26 ngày T1 + 28 ngày T2 = 54 ngày; cần thêm 84 - 54 = 30 ngày T3 => ngày sớm nhất: 30/3.
- *   Khác hoàn toàn mốc 1/3 -> 24/5 của câu p6; làm được hoàn toàn bằng nút bấm.
- * Luật 77 & 73: viewBox 400×280, mọi nhãn tiếng Việt size >= 21, không tràn ô (lề >= 16 px).
- * Luật 78: dùng setBi cục bộ qua KL.i18n.node (KL.i18n không có hàm set).
+/* b8-blood-donation/widgets.js: hai ống hồi phục và lịch tìm ngày sớm nhất được hiến lại
+ *  - Dự đoán trước rồi mới tô hai ống; hình minh hoạ, không ghi số %.
+ *  - Mỗi lần xác nhận sai thì khoá; "Tính lại" cho một ngày hiến KHÁC, thứ tự đáp án trong hàng nút cũng khác,
+ *    và lời báo không nói sớm hay muộn, nên đoán bừa không dò dần ra được.
+ *  - Thanh nút dựng một lần, chỉ đổi chữ khi đổi ngày hiến.
  */
 (function (root) {
   'use strict';
   var KL = root.KL;
-  var NS = 'http://www.w3.org/2000/svg';
+  var WAIT_DAYS = 84;
 
-  function setBi(el, bi) {
-    el.textContent = '';
-    el.appendChild(KL.i18n.node(bi));
+  /* Năm thường. Ngày hiến nằm trong tháng 1; ngày thứ n sau đó đổi ra ngày/tháng bằng số ngày thật của từng tháng. */
+  var MONTHS = [31, 28, 31, 30], EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr'];
+  var DONATION_DAYS = [5, 10, 3, 12, 8, 15, 6, 11, 9, 14, 4, 13];
+  var OFFSETS = [
+    [7, 28, 69, 79, 83, 84, 85, 90],
+    [7, 28, 82, 83, 84, 86, 87, 90],
+    [7, 21, 77, 81, 82, 83, 84, 90],
+    [14, 28, 70, 84, 85, 86, 88, 90]
+  ];
+  function dateAfter(day, n) {
+    var d = day + n, m = 0;
+    while (d > MONTHS[m]) { d -= MONTHS[m]; m++; }
+    var id = d + '/' + (m + 1);
+    return { id: id, vi: id, en: EN_MONTHS[m] + ' ' + d, days: n };
+  }
+  function makeRound(i) {
+    var day = DONATION_DAYS[i % DONATION_DAYS.length];
+    return { donated: dateAfter(day, 0), dates: OFFSETS[i % OFFSETS.length].map(function (n) { return dateAfter(day, n); }) };
   }
 
-  /* Năm thường: Tháng 1 (31 ngày), Tháng 2 (28 ngày), Tháng 3 (31 ngày), Tháng 4 (30 ngày).
-   * Mốc hiến lần trước: 5/1 (ngày 0). Đủ 12 tuần = 84 ngày: 26 (T1) + 28 (T2) + 30 (T3) = 84 => 30/3. */
-  var CANDIDATES = [
-    { id: '12/1', vi: '12/1', en: 'Jan 12', days: 7 },
-    { id: '2/2',  vi: '2/2',  en: 'Feb 2',  days: 28 },
-    { id: '15/3', vi: '15/3', en: 'Mar 15', days: 69 },
-    { id: '25/3', vi: '25/3', en: 'Mar 25', days: 79 },
-    { id: '29/3', vi: '29/3', en: 'Mar 29', days: 83 },
-    { id: '30/3', vi: '30/3', en: 'Mar 30', days: 84 },
-    { id: '31/3', vi: '31/3', en: 'Mar 31', days: 85 },
-    { id: '5/4',  vi: '5/4',  en: 'Apr 5',  days: 90 }
+  var PREDICTIONS = [
+    { id: 'plasma', vi: 'Huyết tương nhanh hơn', en: 'Plasma faster' },
+    { id: 'rbc', vi: 'Hồng cầu nhanh hơn', en: 'Red cells faster' },
+    { id: 'equal', vi: 'Nhanh ngang nhau', en: 'Same speed' }
   ];
 
-  function findDate(id) {
-    for (var i = 0; i < CANDIDATES.length; i++) {
-      if (CANDIDATES[i].id === id) return CANDIDATES[i];
-    }
-    return CANDIDATES[0];
-  }
-
+  /** Số minh hoạ của mô hình, chỉ dùng trong tính toán, không in ra cho bé. */
   function calcRecoveryByDays(days) {
     var d = Math.max(0, Math.round(Number(days) || 0));
     var plasma = d >= 2 ? 100 : (d === 1 ? 95 : 90);
     var rbc = d === 0 ? 90 : Math.min(100, Math.round(90 + (10 * d) / 56));
-    var eligible = d >= 84;
-    var earliest = d === 84;
-    return { days: d, plasma: plasma, rbc: rbc, eligible: eligible, earliest: earliest };
+    return { days: d, plasma: plasma, rbc: rbc, eligible: d >= WAIT_DAYS, earliest: d === WAIT_DAYS };
   }
 
   function createModel() {
-    return {
-      selectedId: '12/1',
-      checkedEarly: false,
-      confirmedEarliest: false
-    };
+    return { round: 0, prediction: null, selectedId: null, checkedEarly: false, locked: false, solved: false, confirmedEarliest: false };
   }
-
+  function findDate(st, id) {
+    return makeRound(st.round).dates.filter(function (c) { return c.id === id; })[0] || null;
+  }
+  /** Chỉ nhận dự đoán khi bé chưa xem kết quả; ngày đã bấm trước đó phải bấm lại. */
+  function setPrediction(st, choice) {
+    if (st.checkedEarly || !PREDICTIONS.some(function (p) { return p.id === choice; })) return st.prediction;
+    st.prediction = choice;
+    st.selectedId = null;
+    return choice;
+  }
   function selectDate(st, id) {
-    var c = findDate(id);
+    var c = findDate(st, id);
+    if (!c) return null;
     st.selectedId = c.id;
-    if (c.days >= 7 && c.days <= 28) st.checkedEarly = true;
+    st.solved = false;
+    if (st.prediction && c.days <= 28) st.checkedEarly = true;
     return { date: c, rec: calcRecoveryByDays(c.days) };
   }
-
-  function confirmEarliest(st) {
-    var c = findDate(st.selectedId);
-    var r = calcRecoveryByDays(c.days);
-    if (r.earliest) {
-      st.confirmedEarliest = true;
-      return {
-        ok: true,
-        msg: {
-          vi: 'Chính xác! 30/3 là ngày SỚM NHẤT đủ 84 ngày (26 ngày T1 + 28 ngày T2 + 30 ngày T3).',
-          en: 'Exact! Mar 30 is the EARLIEST day reaching 84 days (26 Jan + 28 Feb + 30 Mar).'
-        }
-      };
-    }
-    if (r.eligible) {
-      return {
-        ok: false,
-        msg: {
-          vi: 'Ngày ' + c.vi + ' đã qua ' + r.days + ' ngày (đủ chuẩn) nhưng CHƯA phải ngày sớm nhất. Hãy lùi lại đúng mốc 84 ngày.',
-          en: c.en + ' is ' + r.days + ' days (eligible) but NOT the earliest date. Step back to exactly 84 days.'
-        }
-      };
-    }
-    return {
-      ok: false,
-      msg: {
-        vi: 'Ngày ' + c.vi + ' mới qua ' + r.days + ' ngày, chưa đủ mốc 12 tuần (84 ngày). Hãy tính tiếp sang tháng 3.',
-        en: c.en + ' is only ' + r.days + ' days, under the 12-week (84-day) rule. Count further into March.'
-      }
-    };
+  /** "Tính lại": sau một lần sai (hoặc sau khi đã xong) thì đổi sang ngày hiến khác. */
+  function resetConfirm(st) {
+    if (st.locked || st.solved) st.round++;
+    st.selectedId = null; st.locked = false; st.solved = false;
   }
-
+  var NEED_RESET = { vi: 'Con bấm “Tính lại” để nhận ngày hiến khác rồi đếm lại nhé.', en: 'Press “Try again” to get a different donation date, then count again.' };
+  function confirmEarliest(st) {
+    var c = findDate(st, st.selectedId);
+    if (st.locked) return { ok: false, needReset: true, msg: NEED_RESET };
+    if (!c) return { ok: false, msg: { vi: 'Con chọn một ngày rồi mới xác nhận nhé.', en: 'Choose a day first, then confirm.' } };
+    if (c.days === WAIT_DAYS) {
+      st.solved = true; st.confirmedEarliest = true;
+      return { ok: true, msg: { vi: 'Đúng rồi! ' + c.vi + ' là ngày sớm nhất đủ 84 ngày. Bác sĩ khám lại rồi mới quyết định cho hiến.', en: 'Right! ' + c.en + ' is the earliest day after 84 days. A doctor still checks before each donation.' } };
+    }
+    st.locked = true;
+    return { ok: false, msg: { vi: 'Chưa đúng ngày sớm nhất. Con viết số ngày còn lại của từng tháng ra giấy rồi cộng lại. Bấm “Tính lại” để nhận ngày hiến khác.', en: 'Not the earliest date. Write down the days left in each month and add them up. Press “Try again” for a different donation date.' } };
+  }
   function getTaskStates(st) {
-    return {
-      'compare-speeds': !!st.checkedEarly,
-      'confirm-eligible': !!st.confirmedEarliest
-    };
+    return { 'compare-speeds': !!st.checkedEarly, 'confirm-eligible': !!st.confirmedEarliest };
   }
 
   KL.models = KL.models || {};
   KL.models['b8-blood-donation/recovery-tracker'] = {
-    CANDIDATES: CANDIDATES,
-    calcRecoveryByDays: calcRecoveryByDays,
-    createModel: createModel,
-    selectDate: selectDate,
-    confirmEarliest: confirmEarliest,
-    getTaskStates: getTaskStates
+    DONATION_DAYS: DONATION_DAYS, OFFSETS: OFFSETS, PREDICTIONS: PREDICTIONS, makeRound: makeRound, calcRecoveryByDays: calcRecoveryByDays,
+    createModel: createModel, setPrediction: setPrediction, selectDate: selectDate, resetConfirm: resetConfirm, confirmEarliest: confirmEarliest, getTaskStates: getTaskStates
   };
 
-  KL.registerWidget('b8-blood-donation/recovery-tracker', function (host, api) {
-    var doc = host.ownerDocument || document;
-    var st = createModel();
-    var T = KL.svg.t;
-
-    function el(tag, cls, text) {
-      var n = doc.createElement(tag);
-      if (cls) n.className = cls;
-      if (text != null) n.textContent = text;
-      return n;
+  var REFILLED = { vi: 'đã đầy lại', en: 'refilled' }, MAKING = { vi: 'đang tạo thêm', en: 'still being made' };
+  /** Tên ở trên, ống ở giữa, chữ ở dưới. Vạch đứt là mức trước khi hiến. */
+  function draw(round, date, shown) {
+    function T(x, y, bi, fill, size) { return KL.svg.t(x, y, bi.vi, bi.en, { size: size || 23, weight: 800, fill: fill }); }
+    function tube(x, name, colour, liquid, part, full) {
+      var level = part === null ? 0 : Math.round(72 + 28 * part);      // 72 px ngay sau khi hiến, 100 px khi đầy lại
+      return T(x, 88, name, colour) + '<rect x="' + (x - 23) + '" y="124" width="46" height="112" rx="18" fill="#ffffff" stroke="#64748b" stroke-width="3"/>'
+        + (level ? '<rect class="level" x="' + (x - 20) + '" y="' + (233 - level) + '" width="40" height="' + level + '" rx="15" fill="' + liquid + '"/>' : '')
+        + '<path d="M' + (x - 38) + ',133 L' + (x + 38) + ',133" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="5 5"/>'
+        + (part === null ? T(x, 192, { vi: '?', en: '?' }, '#7c3aed', 32) : T(x, 264, full ? REFILLED : MAKING, full ? '#15803d' : '#c2410c'));
     }
+    var rbc = shown ? Math.min(1, date.days / 56) : null;
+    return KL.svg.card(T(200, 30, date ? { vi: 'Hiến ' + round.donated.vi + ', xem ngày ' + date.vi, en: 'Gave ' + round.donated.en + ', look at ' + date.en }
+      : { vi: 'Hiến máu ngày ' + round.donated.vi, en: 'Gave blood on ' + round.donated.en }, '#0f172a')
+      + tube(110, { vi: 'Huyết tương', en: 'Plasma' }, '#a16207', '#fbbf24', shown ? 1 : null, true)
+      + tube(290, { vi: 'Hồng cầu', en: 'Red cells' }, '#b91c1c', '#dc2626', rbc, rbc === 1), shown ? 300 : 252);
+  }
 
-    var wrap = el('div', 'wk-box');
-    var intro = el('p', 'wk-msg');
-    setBi(intro, {
-      vi: 'Lịch năm thường (T1: 31 ngày, T2: 28 ngày, T3: 31 ngày). Bố hiến máu toàn phần ngày 5/1. Hãy bấm xem một ngày sớm (T1/T2), rồi chọn ĐÚNG ngày sớm nhất được hiến lại.',
-      en: 'Common year (Jan 31, Feb 28, Mar 31). Dad donated whole blood on Jan 5. Inspect an early date (Jan/Feb), then pick the EXACT earliest eligible return date.'
+  KL.registerWidget('b8-blood-donation/recovery-tracker', function (host, api) {
+    var U = KL.ui, h = U.h, st = createModel(), reported = {}, message = null;
+    function say(el, bi) { U.clear(el).appendChild(U.bi(bi)); }
+
+    var predBtns = {};
+    PREDICTIONS.forEach(function (p) {
+      predBtns[p.id] = h('button', { type: 'button', 'data-predict': p.id, 'aria-pressed': 'false', onclick: function () {
+        if (st.checkedEarly) return;
+        setPrediction(st, p.id); message = null; render();
+      } }, U.bi({ vi: p.vi, en: p.en }));
     });
-    wrap.appendChild(intro);
-
-    var svg = doc.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 400 280');
-    svg.setAttribute('role', 'group');
-    svg.setAttribute('aria-label', 'Lịch 3 tháng tính ngày hiến máu toàn phần lần tiếp theo');
-    wrap.appendChild(svg);
-
-    var dateRow = el('div', 'wk-row');
-    var dateBtns = {};
-    CANDIDATES.forEach(function (c) {
-      var b = el('button', 'wk-btn');
-      b.type = 'button';
-      b.setAttribute('data-date', c.id);
-      setBi(b, { vi: c.vi, en: c.en });
-      b.addEventListener('click', function () {
-        selectDate(st, c.id);
-        render();
-      });
-      dateRow.appendChild(b);
-      dateBtns[c.id] = b;
+    var picture = h('div', { 'data-role': 'picture', role: 'img', 'aria-label': 'Hai ống huyết tương và hồng cầu, hình minh hoạ / Plasma and red cell tubes, an illustration' });
+    var dateBtns = OFFSETS[0].map(function (_, i) {
+      return h('button', { type: 'button', 'aria-pressed': 'false', onclick: function () {
+        selectDate(st, makeRound(st.round).dates[i].id); message = null; render();
+      } });
     });
-    wrap.appendChild(dateRow);
+    var confirmBtn = h('button.wk-btn', { type: 'button', 'data-action': 'confirm', onclick: function () { message = confirmEarliest(st).msg; render(); } },
+      U.bi({ vi: 'Xác nhận ngày sớm nhất', en: 'Confirm earliest date' }));
+    var resetBtn = h('button.wk-btn', { type: 'button', 'data-action': 'reset', onclick: function () { resetConfirm(st); message = null; render(); } },
+      U.bi({ vi: 'Tính lại', en: 'Try again' }));
+    var status = h('div.wk-msg', { 'data-role': 'status' });
+    var msg = h('div.wk-msg', { 'data-role': 'message', 'aria-live': 'polite' });
 
-    var actionRow = el('div', 'wk-row');
-    var confirmBtn = el('button', 'wk-btn');
-    confirmBtn.type = 'button';
-    confirmBtn.setAttribute('data-action', 'confirm');
-    setBi(confirmBtn, { vi: 'Xác nhận ngày sớm nhất', en: 'Confirm earliest date' });
-    confirmBtn.addEventListener('click', function () {
-      var res = confirmEarliest(st);
-      setBi(feedbackEl, res.msg);
-      render();
-    });
-    actionRow.appendChild(confirmBtn);
-    wrap.appendChild(actionRow);
+    [
+      h('div.wk-group', null, [U.bi({ vi: 'Dự đoán: sau khi hiến máu, phần nào được bù lại nhanh hơn?', en: 'Predict: after giving blood, which part refills faster?' }, 'div', 'wk-label'),
+        h('div.wk-seg', { role: 'group', 'aria-label': 'Dự đoán / Prediction' }, PREDICTIONS.map(function (p) { return predBtns[p.id]; }))]),
+      picture,
+      h('div.wk-group', null, [U.bi({ vi: 'Chọn một ngày sau khi hiến', en: 'Choose a day after the donation' }, 'div', 'wk-label'),
+        h('div.wk-seg', { role: 'group', 'aria-label': 'Chọn ngày / Choose a day' }, dateBtns)]),
+      status,
+      h('div.wk-controls', null, [confirmBtn, resetBtn]),
+      msg,
+      U.bi({ vi: 'Hình minh hoạ. Vạch đứt là mức trước khi hiến.', en: 'Illustration. The dashed line is the level before donating.' }, 'div', 'muted small')
+    ].forEach(function (el) { host.appendChild(el); });
 
-    var feedbackEl = el('p', 'wk-msg');
-    wrap.appendChild(feedbackEl);
-
-    var statsEl = el('p', 'wk-msg');
-    wrap.appendChild(statsEl);
-    host.appendChild(wrap);
-
-    function syncTasks() {
-      var ts = getTaskStates(st);
-      if (api && typeof api.done === 'function') {
-        if (ts['compare-speeds']) api.done('compare-speeds');
-        if (ts['confirm-eligible']) api.done('confirm-eligible');
-      }
+    function statusText(date, shown) {
+      if (!st.prediction) return { vi: 'Con dự đoán trước, rồi chọn một ngày để xem hai ống.', en: 'Predict first, then choose a day to see the two tubes.' };
+      if (!shown) return { vi: 'Con chọn một ngày để xem hai ống.', en: 'Choose a day to see the two tubes.' };
+      if (date.days >= 56) return { vi: 'Cả hai ống đã đầy lại, nhưng quy định vẫn đòi đủ 12 tuần. Con tự đếm xem ngày này đủ chưa.', en: 'Both tubes have refilled, but the rule still asks for 12 full weeks. Count whether this day is late enough.' };
+      return { vi: 'Huyết tương: đã đầy lại. Hồng cầu: đang tạo thêm. ' + (st.prediction === 'plasma' ? 'Dự đoán của con khớp với hình.' : 'Hình khác với dự đoán. Con nhìn xem ống nào đầy trước?'),
+        en: 'Plasma: refilled. Red cells: still being made. ' + (st.prediction === 'plasma' ? 'Your prediction matches the picture.' : 'The picture differs from your prediction. Which tube fills first?') };
     }
 
     function render() {
-      var c = findDate(st.selectedId);
-      var r = calcRecoveryByDays(c.days);
-      Object.keys(dateBtns).forEach(function (id) {
-        dateBtns[id].classList.toggle('is-active', id === st.selectedId);
+      var round = makeRound(st.round), date = findDate(st, st.selectedId), shown = !!(st.prediction && date);
+      PREDICTIONS.forEach(function (p) {
+        predBtns[p.id].setAttribute('aria-pressed', String(p.id === st.prediction));
+        predBtns[p.id].disabled = st.checkedEarly;                      // đã xem kết quả thì không đổi dự đoán nữa
       });
-
-      var pW = Math.round((r.plasma / 100) * 320);
-      var rW = Math.round((r.rbc / 100) * 320);
-      var statusVi = st.confirmedEarliest ? 'Đúng ngày sớm nhất!' : 'Tự tính rồi Xác nhận';
-      var statusEn = st.confirmedEarliest ? 'Exact earliest date!' : 'Calculate, then confirm';
-      var stBg = st.confirmedEarliest ? '#dcfce7' : '#eff6ff';
-      var stStroke = st.confirmedEarliest ? '#15803d' : '#2563eb';
-      var stFill = st.confirmedEarliest ? '#15803d' : '#1e40af';
-
-      var parts = [
-        '<rect width="400" height="280" rx="14" fill="#f8fafc"/>',
-        T(200, 28, '5/1 → ' + c.vi, 'Jan 5 → ' + c.en, { size: 21, weight: 800, fill: '#1e293b' }),
-        /* Thanh huyết tương */
-        T(140, 74, 'Huyết tương: ' + r.plasma + '%', 'Plasma: ' + r.plasma + '%', { size: 21, weight: 800, fill: '#b45309' }),
-        '<rect x="40" y="92" width="320" height="22" rx="8" fill="#e2e8f0"/>',
-        '<rect x="40" y="92" width="' + pW + '" height="22" rx="8" fill="#f59e0b" data-plasma="' + r.plasma + '"/>',
-        /* Thanh hồng cầu */
-        T(134, 146, 'Hồng cầu: ' + r.rbc + '%', 'Red cells: ' + r.rbc + '%', { size: 21, weight: 800, fill: '#dc2626' }),
-        '<rect x="40" y="164" width="320" height="22" rx="8" fill="#e2e8f0"/>',
-        '<rect x="40" y="164" width="' + rW + '" height="22" rx="8" fill="#dc2626" data-rbc="' + r.rbc + '"/>',
-        /* Trạng thái ngắn gọn, lề >= 16 px (mục 11) */
-        '<rect x="24" y="210" width="352" height="52" rx="12" fill="' + stBg + '" stroke="' + stStroke + '" stroke-width="2" data-confirmed="' + (st.confirmedEarliest ? '1' : '0') + '"/>',
-        T(200, 234, statusVi, statusEn, { size: 21, weight: 800, fill: stFill })
-      ];
-      svg.innerHTML = parts.join('');
-
-      setBi(statsEl, {
-        vi: 'Đã chọn ' + c.vi + ': Huyết tương ' + r.plasma + '% | Hồng cầu ' + r.rbc + '%',
-        en: 'Selected ' + c.en + ': Plasma ' + r.plasma + '% | Red cells ' + r.rbc + '%'
+      round.dates.forEach(function (c, i) {
+        var b = dateBtns[i];
+        if (b.getAttribute('data-date') !== c.id) { b.setAttribute('data-date', c.id); U.clear(b).appendChild(U.bi({ vi: c.vi, en: c.en })); }
+        b.setAttribute('aria-pressed', String(c.id === st.selectedId));
       });
-      syncTasks();
+      picture.innerHTML = draw(round, date, shown);
+      picture.setAttribute('data-donated', round.donated.id);
+      say(status, statusText(date, shown));
+      say(msg, message || (st.locked ? NEED_RESET : null) || { vi: 'Đếm 84 ngày từ ' + round.donated.vi + ', chọn ngày sớm nhất rồi xác nhận.', en: 'Count 84 days from ' + round.donated.en + ', choose the earliest day, then confirm.' });
+      var done = getTaskStates(st);
+      Object.keys(done).forEach(function (id) {
+        if (done[id] && !reported[id]) { reported[id] = true; if (api && typeof api.done === 'function') api.done(id); }
+      });
     }
-
     render();
   });
 })(typeof window !== 'undefined' ? window : globalThis);

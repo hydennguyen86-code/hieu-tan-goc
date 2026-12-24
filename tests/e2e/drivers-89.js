@@ -465,6 +465,69 @@ D['c6-substances'] = async function (page) {
   await waitAll(page, 'c6-substances', ['sort-origin', 'sort-living', 'sort-props', 'full-board']);
 };
 
+D['b8-body-overview'] = async function (page) {
+  const match = async (organ, system) => { await tap(page, '[data-role="organ-' + organ + '"]'); await tap(page, '[data-role="sys-' + system + '"]'); };
+  await match('heart', 'circulation');
+  await waitTask(page, 'thoracic');
+  await match('stomach', 'digestion');
+  await waitTask(page, 'abdominal');
+  await match('brain', 'nervous');
+  await match('kidneys', 'excretion');
+  await waitAll(page, 'b8-body-overview', ['thoracic', 'abdominal', 'four']);
+};
+
+/* b8-herd-immunity: predict, then let the slider go exactly at the lowest level where the chain fades out (84%, 94%). */
+D['b8-herd-immunity'] = async function (page) {
+  const range = page.locator(EX + '[data-role="cov-slider"]').first();
+  const letGoAt = async (target) => {
+    await range.focus();
+    for (let i = 0; i < 60; i++) {
+      const now = Number(await range.inputValue());
+      if (now === target) return;
+      await page.keyboard.press(now < target ? 'ArrowRight' : 'ArrowLeft');
+    }
+    throw new Error('b8-herd-immunity: slider never reached ' + target);
+  };
+  await tap(page, '[data-role="pred-higher"]');
+  await tap(page, '[data-disease="r6"]');
+  await letGoAt(84);
+  await waitTask(page, 'herd-r6');
+  await tap(page, '[data-disease="r15"]');
+  await letGoAt(94);
+  await waitAll(page, 'b8-herd-immunity', ['herd-r6', 'herd-r15']);
+};
+
+/* b8-blood-donation: predict, look at an early day, then count 84 days from the donation date shown and confirm. */
+D['b8-blood-donation'] = async function (page) {
+  await tap(page, '[data-predict="plasma"]');
+  await page.locator(EX + '[data-date]').first().click();
+  await waitTask(page, 'compare-speeds');
+  const given = await page.locator(EX + '[data-donated]').first().getAttribute('data-donated');
+  const [d, m] = given.split('/').map(Number);
+  const day = new Date(Date.UTC(2027, m - 1, d + 84));
+  await tap(page, '[data-date="' + day.getUTCDate() + '/' + (day.getUTCMonth() + 1) + '"]');
+  await tap(page, '[data-action="confirm"]');
+  await waitAll(page, 'b8-blood-donation', ['compare-speeds', 'confirm-eligible']);
+};
+
+D['b8-reproduction'] = async function (page) {
+  await tap(page, '[data-pred-organs="gonads"]');
+  await tap(page, '[data-sex="female"]');
+  await tap(page, '[data-sex="male"]');
+  await waitTask(page, 'organs');
+  await tap(page, '[data-tab="fert"]');
+  await tap(page, '[data-pred-fert="oviduct"]');
+  await tap(page, '[data-stage="fertilization"]');
+  await waitTask(page, 'fert');
+  await tap(page, '[data-stage="implantation"]');
+  await waitTask(page, 'implant');
+  await tap(page, '[data-tab="cycle"]');
+  await tap(page, '[data-pred-cycle="sheds"]');
+  await tap(page, '[data-cycle="unfertilized"]');
+  await tap(page, '[data-cycle="fertilized"]');
+  await waitAll(page, 'b8-reproduction', ['organs', 'fert', 'implant', 'cycle']);
+};
+
 /* p9-rooftop-solar (L89-LM8): pick a city, then tap + until the monthly bar reaches 300 kWh (task ticks itself). */
 D['p9-rooftop-solar'] = async function (page) {
   for (const [city, task] of [['lamdong', 'size-lam-dong'], ['hanoi', 'size-hcm']]) {
