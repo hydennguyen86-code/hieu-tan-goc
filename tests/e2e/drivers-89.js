@@ -413,6 +413,29 @@ D['b8-populations-communities'] = async function (page) {
   await waitAll(page, 'b8-populations-communities', ['predict', 'classify', 'pyramids', 'diversity']);
 };
 
+D['c8-oxides'] = async function (page) {
+  const next = async (n) => { for (let i = 0; i < n; i++) await tap(page, '[data-role="next"]'); };
+  await pick(page, 'class', 'acid'); await pick(page, 'class', 'base');                               // CaO: wrong first, so it does not count
+  await next(1); await pick(page, 'class', 'base'); await waitTask(page, 't-base');                   // CuO
+  await next(2); await pick(page, 'class', 'acid'); await waitTask(page, 't-acid');                   // CO₂
+  await next(3); await pick(page, 'class', 'amphoteric'); await waitTask(page, 't-special');          // Al₂O₃
+  await waitAll(page, 'c8-oxides', ['t-base', 't-acid', 't-special']);
+};
+
+D['c8-salts'] = async function (page) {
+  await pick(page, 'cation', 'Ca'); await pick(page, 'anion', 'CO3'); await waitTask(page, 't-agcl');   // CaCO₃
+  await pick(page, 'anion', 'SO4'); await waitTask(page, 't-baso4');                                    // CaSO₄
+  await pick(page, 'cation', 'Na'); await pick(page, 'anion', 'CO3'); await waitTask(page, 't-naco3');  // Na₂CO₃
+  await waitAll(page, 'c8-salts', ['t-agcl', 't-baso4', 't-naco3']);
+};
+
+D['c8-fertilizers'] = async function (page) {
+  await pick(page, 'mass', '50'); await pick(page, 'blend', '16-16-8'); await waitTask(page, 't-16168');
+  await pick(page, 'blend', '6-12-24'); await tap(page, '[data-role="claim"]'); await waitTask(page, 't-highk');   // 24% K₂O is the highest
+  await pick(page, 'mass', '25');                                            // the same blend was just seen at 50 kg
+  await waitAll(page, 'c8-fertilizers', ['t-16168', 't-highk', 't-25kg']);
+};
+
 D['b8-environment'] = async function (page) {
   await pick(page, 'view', 'control');
   await tap(page, '[data-role="pred-spike"]');
