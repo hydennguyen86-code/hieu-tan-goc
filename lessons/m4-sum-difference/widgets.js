@@ -15,6 +15,14 @@
   ];
 
   function f1(v) { return +(+v).toFixed(1); }
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var fs = o.size || 22, ef = Math.max(18, Math.round(fs * 0.85)), gap = Math.ceil(fs * 1.15);
+    var a = o.anchor || 'middle', w = o.weight ? ' font-weight="' + o.weight + '"' : '', f = ' fill="' + (o.fill || INK) + '"';
+    if (vi === en) return '<text x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + a + '" font-size="' + fs + '"' + w + f + '>' + KL.svg.esc(vi) + '</text>';
+    return '<g class="bi-svg"><text class="vi" x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + a + '" font-size="' + fs + '"' + w + f + '>' + KL.svg.esc(vi) + '</text>' +
+      '<text class="en" x="' + f1(x) + '" y="' + f1(y + gap) + '" text-anchor="' + a + '" font-size="' + ef + '"' + w + f + '>' + KL.svg.esc(en) + '</text></g>';
+  }
   function num(x, y, s, size, fill, anchor) {
     return '<text x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + (anchor || 'middle') +
       '" font-size="' + (size || 22) + '" font-weight="800" fill="' + (fill || INK) + '">' + KL.svg.esc(String(s)) + '</text>';
@@ -61,13 +69,12 @@
    *  Bar widths are strictly proportional to values: scale = maxW / total. */
   function tapeSvg(total, a) {
     var st = splitState(total, a);
-    var T = KL.svg.t;
-    var x0 = 96, maxW = 280, scale = maxW / total;
+    var x0 = 104, maxW = 274, scale = maxW / total;
     var wA = f1(st.a * scale), wB = f1(st.b * scale);
     var wSmall = f1(st.small * scale), wDiff = f1(st.diff * scale);
     var s = '<rect width="400" height="216" rx="14" fill="#f8fafc"/>';
     // Top tape showing fixed total split into A + B
-    s += T(48, 42, 'Tổng', 'Sum', { size: 22, weight: 800, fill: PURPLE });
+    s += T(52, 34, 'Tổng', 'Sum', { size: 22, weight: 800, fill: PURPLE });
     s += '<rect x="' + x0 + '" y="22" width="' + wA + '" height="34" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>';
     s += '<rect x="' + f1(x0 + wA) + '" y="22" width="' + wB + '" height="34" rx="6" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="2.5"/>';
     s += '<line x1="' + f1(x0 + wA) + '" y1="16" x2="' + f1(x0 + wA) + '" y2="62" stroke="' + PURPLE + '" stroke-width="4" stroke-linecap="round"/>';
@@ -75,24 +82,24 @@
     if (wB >= 36) s += num(x0 + wA + wB / 2, 47, st.b, 22, ORANGE);
 
     // Aligned comparison bars: Bar A (top) and Bar B (bottom) starting at x0
-    s += T(48, 108, 'Thanh A', 'Bar A', { size: 22, weight: 800, fill: BLUE });
+    s += T(52, 102, 'Thanh A', 'Bar A', { size: 22, weight: 800, fill: BLUE });
     s += '<rect class="bar-a" data-value="' + st.a + '" x="' + x0 + '" y="86" width="' + wA + '" height="36" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>';
-    if (wA >= 38) s += num(x0 + wA / 2, 112, st.a, 22, BLUE);
 
-    s += T(48, 166, 'Thanh B', 'Bar B', { size: 22, weight: 800, fill: ORANGE });
-    s += '<rect class="bar-b" data-value="' + st.b + '" x="' + x0 + '" y="144" width="' + wB + '" height="36" rx="6" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="2.5"/>';
-    if (wB >= 38) s += num(x0 + wB / 2, 170, st.b, 22, ORANGE);
+    s += T(52, 162, 'Thanh B', 'Bar B', { size: 22, weight: 800, fill: ORANGE });
+    s += '<rect class="bar-b" data-value="' + st.b + '" x="' + x0 + '" y="146" width="' + wB + '" height="36" rx="6" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="2.5"/>';
+
+    // Inside both bars: the equal part (= the smaller number). The longer bar also carries the difference, so no number is covered.
+    if (wSmall >= 38) s += num(x0 + wSmall / 2, 112, st.small, 22, BLUE) + num(x0 + wSmall / 2, 172, st.small, 22, ORANGE);
 
     // Highlight difference segment on the longer bar
     if (st.diff > 0) {
-      var diffY = st.a > st.b ? 86 : 144;
+      var diffY = st.a > st.b ? 86 : 146;
       s += '<rect class="bar-diff" data-value="' + st.diff + '" x="' + f1(x0 + wSmall) + '" y="' + diffY +
         '" width="' + wDiff + '" height="36" rx="5" fill="#fee2e2" stroke="' + RED + '" stroke-width="3" stroke-dasharray="6 4"/>';
       if (wDiff >= 34) s += num(x0 + wSmall + wDiff / 2, diffY + 26, st.diff, 22, RED);
-      // Dashed alignment guide at small
-      s += '<line x1="' + f1(x0 + wSmall) + '" y1="80" x2="' + f1(x0 + wSmall) + '" y2="186" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="5 5"/>';
+      s += '<line x1="' + f1(x0 + wSmall) + '" y1="80" x2="' + f1(x0 + wSmall) + '" y2="188" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="5 5"/>';
     } else {
-      s += '<line x1="' + f1(x0 + wA) + '" y1="80" x2="' + f1(x0 + wA) + '" y2="186" stroke="' + GREEN + '" stroke-width="3" stroke-dasharray="6 4"/>';
+      s += '<line x1="' + f1(x0 + wA) + '" y1="80" x2="' + f1(x0 + wA) + '" y2="188" stroke="' + GREEN + '" stroke-width="3" stroke-dasharray="6 4"/>';
     }
     return s;
   }
@@ -101,40 +108,39 @@
    *  opts: { bigLabel, smallLabel, mode: 'ask'|'cut'|'add'|'transfer'|'show', unit, sumText, diffText, h } */
   function diagramSvg(sum, diff, opts) {
     opts = opts || {};
-    var T = KL.svg.t;
     var r = solve(sum, diff);
-    var x0 = 104, maxW = 204, scale = maxW / r.big;
+    var x0 = 118, maxW = 196, scale = maxW / r.big;
     var wBig = f1(r.big * scale), wSmall = f1(r.small * scale), wDiff = f1(r.diff * scale);
     var bigLab = opts.bigLabel || ['Số lớn', 'Bigger'];
     var smallLab = opts.smallLabel || ['Số bé', 'Smaller'];
     var mode = opts.mode || 'ask';
-    var h = opts.h || 224;
+    var h = opts.h || 236;
     var s = '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>';
 
     // Row 1: Bigger bar
-    s += T(52, 54, bigLab[0], bigLab[1], { size: 22, weight: 800, fill: BLUE });
+    s += T(58, 48, bigLab[0], bigLab[1], { size: 22, weight: 800, fill: BLUE });
     if (mode === 'cut') {
-      s += '<rect class="bar-eq" data-value="' + r.small + '" x="' + x0 + '" y="36" width="' + wSmall + '" height="38" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>';
-      s += '<rect class="bar-diff" data-value="' + r.diff + '" x="' + f1(x0 + wSmall) + '" y="36" width="' + wDiff + '" height="38" rx="6" fill="#fee2e2" stroke="' + RED + '" stroke-width="3" stroke-dasharray="6 4"/>';
-      s += num(x0 + wSmall / 2, 63, r.small, 22, BLUE);
-      s += num(x0 + wSmall + wDiff / 2, 63, '−' + r.diff, 22, RED);
+      s += '<rect class="bar-eq" data-value="' + r.small + '" x="' + x0 + '" y="32" width="' + wSmall + '" height="38" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>';
+      s += '<rect class="bar-diff" data-value="' + r.diff + '" x="' + f1(x0 + wSmall) + '" y="32" width="' + wDiff + '" height="38" rx="6" fill="#fee2e2" stroke="' + RED + '" stroke-width="3" stroke-dasharray="6 4"/>';
+      s += num(x0 + wSmall / 2, 59, r.small, 22, BLUE);
+      s += num(x0 + wSmall + wDiff / 2, 59, '−' + r.diff, 22, RED);
     } else if (mode === 'transfer') {
       var wHalf = f1((r.diff / 2) * scale);
-      s += '<rect class="bar-eq" data-value="' + r.small + '" x="' + x0 + '" y="36" width="' + wSmall + '" height="38" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>';
-      s += '<rect class="bar-diff" data-value="' + (r.diff / 2) + '" x="' + f1(x0 + wSmall) + '" y="36" width="' + wHalf + '" height="38" rx="4" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>';
-      s += '<rect class="bar-diff" data-value="' + (r.diff / 2) + '" x="' + f1(x0 + wSmall + wHalf) + '" y="36" width="' + wHalf + '" height="38" rx="4" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="2.5" stroke-dasharray="5 3"/>';
-      s += num(x0 + wSmall / 2, 63, r.small, 22, BLUE);
+      s += '<rect class="bar-eq" data-value="' + r.small + '" x="' + x0 + '" y="32" width="' + wSmall + '" height="38" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>';
+      s += '<rect class="bar-diff" data-value="' + (r.diff / 2) + '" x="' + f1(x0 + wSmall) + '" y="32" width="' + wHalf + '" height="38" rx="4" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>';
+      s += '<rect class="bar-diff" data-value="' + (r.diff / 2) + '" x="' + f1(x0 + wSmall + wHalf) + '" y="32" width="' + wHalf + '" height="38" rx="4" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="2.5" stroke-dasharray="5 3"/>';
+      s += num(x0 + wSmall / 2, 59, r.small, 22, BLUE);
       if (wHalf >= 28) {
-        s += num(x0 + wSmall + wHalf / 2, 63, r.diff / 2, 22, GREEN);
-        s += num(x0 + wSmall + wHalf * 1.5, 63, r.diff / 2, 22, ORANGE);
+        s += num(x0 + wSmall + wHalf / 2, 59, r.diff / 2, 22, GREEN);
+        s += num(x0 + wSmall + wHalf * 1.5, 59, r.diff / 2, 22, ORANGE);
       }
     } else {
-      s += '<rect class="bar-a" data-value="' + r.big + '" x="' + x0 + '" y="36" width="' + wBig + '" height="38" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>';
-      s += num(x0 + wBig / 2, 63, mode === 'ask' ? '?' : r.big, 22, BLUE);
+      s += '<rect class="bar-a" data-value="' + r.big + '" x="' + x0 + '" y="32" width="' + wBig + '" height="38" rx="6" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>';
+      s += num(x0 + wBig / 2, 59, mode === 'ask' ? '?' : r.big, 22, BLUE);
     }
 
     // Row 2: Smaller bar
-    s += T(52, 126, smallLab[0], smallLab[1], { size: 22, weight: 800, fill: ORANGE });
+    s += T(58, 122, smallLab[0], smallLab[1], { size: 22, weight: 800, fill: ORANGE });
     s += '<rect class="bar-b" data-value="' + r.small + '" x="' + x0 + '" y="106" width="' + wSmall + '" height="38" rx="6" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="2.5"/>';
     s += num(x0 + wSmall / 2, 133, (mode === 'ask' || mode === 'add') ? (mode === 'add' ? r.small : '?') : r.small, 22, ORANGE);
 
@@ -145,23 +151,21 @@
       var wH = f1((r.diff / 2) * scale);
       s += '<rect class="bar-eq" data-value="' + (r.diff / 2) + '" x="' + f1(x0 + wSmall) + '" y="106" width="' + wH + '" height="38" rx="4" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="2.5" stroke-dasharray="5 3"/>';
       if (wH >= 28) s += num(x0 + wSmall + wH / 2, 133, '+' + (r.diff / 2), 22, ORANGE);
-      // Curved arrow from right half of top bar down to bottom bar
       var ax1 = f1(x0 + wSmall + wH * 1.5), ax2 = f1(x0 + wSmall + wH * 0.5);
-      s += '<path d="M' + ax1 + ',76 Q' + f1((ax1 + ax2) / 2 + 12) + ',94 ' + ax2 + ',104" fill="none" stroke="' + ORANGE + '" stroke-width="3.5" stroke-linecap="round"/>';
+      s += '<path d="M' + ax1 + ',72 Q' + f1((ax1 + ax2) / 2 + 12) + ',90 ' + ax2 + ',104" fill="none" stroke="' + ORANGE + '" stroke-width="3.5" stroke-linecap="round"/>';
     } else if (mode === 'ask' || mode === 'show') {
-      // Dashed diff gap on row 2
       s += '<rect class="bar-diff" data-value="' + r.diff + '" x="' + f1(x0 + wSmall) + '" y="106" width="' + wDiff + '" height="38" rx="6" fill="none" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="6 4"/>';
       s += num(x0 + wSmall + wDiff / 2, 133, opts.diffText || String(r.diff), 22, RED);
     }
 
     // Right-side sum bracket
     var bx = f1(x0 + wBig + 12);
-    s += '<path d="M' + bx + ',40 H' + f1(bx + 10) + ' V140 H' + bx + '" fill="none" stroke="' + PURPLE + '" stroke-width="3.5" stroke-linecap="round"/>';
+    s += '<path d="M' + bx + ',36 H' + f1(bx + 10) + ' V140 H' + bx + '" fill="none" stroke="' + PURPLE + '" stroke-width="3.5" stroke-linecap="round"/>';
     var sumVal = mode === 'cut' ? String(sum - diff) : (mode === 'add' ? String(sum + diff) : (opts.sumText || String(sum)));
-    s += num(bx + 46, 98, sumVal, 24, PURPLE);
+    s += num(bx + 44, 96, sumVal, 24, PURPLE);
 
     if (opts.footer) {
-      s += T(200, h - 38, opts.footer[0], opts.footer[1], { size: 22, weight: 800, fill: opts.footerFill || INK });
+      s += T(200, h - 42, opts.footer[0], opts.footer[1], { size: 22, weight: 800, fill: opts.footerFill || INK });
     }
     return s + '</svg>';
   }
@@ -191,7 +195,7 @@
       '.sd4-pill{padding:.25rem .7rem;border-radius:10px;background:#f1f5f9}' +
       '.sd4-pill-a{background:#dbeafe;color:#1d4ed8}.sd4-pill-b{background:#ffedd5;color:#c2410c}.sd4-pill-d{background:#fee2e2;color:#dc2626}.sd4-pill-ok{background:#dcfce7;color:#15803d}');
 
-    var st = { presetIdx: 0, a: PRESETS[0].startA };
+    var st = { presetIdx: 0, a: PRESETS[0].startA, done: {} };
     var wrap = h('div.sd4-lab');
     host.appendChild(wrap);
 
@@ -259,7 +263,7 @@
       ]));
 
       if (info.diff === p.targetDiff) {
-        ctx.done(p.task);
+        if (!st.done[p.task]) { st.done[p.task] = true; ctx.done(p.task); }
         if (p.targetDiff === 0) {
           setBi(msg, {
             vi: 'Hai thanh đã bằng nhau (cùng bằng ' + info.a + '). Con chỉ dịch đi 6, đúng bằng một nửa hiệu 12 lúc đầu!',

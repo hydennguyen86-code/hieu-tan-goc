@@ -44,13 +44,14 @@
     var state = {
       kind: 'sq',
       view: '3d',
-      a: 6,
-      h: 4,
+      a: 9,
+      h: 6,
       switchedKind: false,
       changedEdge: false,
       changedHeight: false,
       toggledNet: false
     };
+    var reported = {};
 
     var board = svg.create(400, 230, {
       alt: {
@@ -63,7 +64,12 @@
 
     function checkTasks() {
       var done = tasksDone(state);
-      Object.keys(done).forEach(function (id) { if (done[id]) ctx.done(id); });
+      Object.keys(done).forEach(function (id) {
+        if (done[id] && !reported[id]) {
+          reported[id] = true;
+          ctx.done(id);
+        }
+      });
     }
 
     function fmt(n, lang) {
@@ -71,86 +77,68 @@
       return lang === 'vi' ? s.replace('.', ',') : s;
     }
 
-    function draw3D() {
-      var cx = 200, baseY = 172;
-      var halfW = 36 + state.a * 5;
-      var topY = Math.max(24, baseY - 26 - state.h * 14);
-      if (state.kind === 'sq') {
-        var A = [cx - halfW, baseY - 12];
-        var B = [cx + halfW - 22, baseY - 12];
-        var C = [cx + halfW + 12, baseY + 26];
-        var D = [cx - halfW + 34, baseY + 26];
-        var S = [cx + 6, topY];
-        var O = [cx + 6, baseY + 7];
-        var M = [(C[0] + D[0]) / 2, (C[1] + D[1]) / 2];
+    function val(n, lang) { return (Math.abs(n - +n.toFixed(1)) < 1e-6 ? ' = ' : ' ≈ ') + fmt(n, lang); }
 
-        board.appendChild(el('polygon', {
-          points: A.join(',') + ' ' + B.join(',') + ' ' + C.join(',') + ' ' + D.join(','),
-          fill: '#dbeafe', stroke: '#1d4ed8', 'stroke-width': 2
-        }));
-        board.appendChild(el('line', { x1: S[0], y1: S[1], x2: A[0], y2: A[1], stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
-        board.appendChild(el('line', { x1: S[0], y1: S[1], x2: B[0], y2: B[1], stroke: '#1d4ed8', 'stroke-width': 2.5 }));
-        board.appendChild(el('line', { x1: S[0], y1: S[1], x2: C[0], y2: C[1], stroke: '#1d4ed8', 'stroke-width': 2.5 }));
-        board.appendChild(el('line', { x1: S[0], y1: S[1], x2: D[0], y2: D[1], stroke: '#1d4ed8', 'stroke-width': 2.5 }));
-        board.appendChild(el('line', { x1: S[0], y1: S[1], x2: O[0], y2: O[1], stroke: '#059669', 'stroke-width': 2.5, 'stroke-dasharray': '5 3' }));
-        board.appendChild(el('line', { x1: S[0], y1: S[1], x2: M[0], y2: M[1], stroke: '#c2410c', 'stroke-width': 2.5 }));
-        board.appendChild(svg.biText(O[0] - 14, (S[1] + O[1]) / 2 + 4, 'h', { size: 18, weight: 700, fill: '#047857' }));
-        board.appendChild(svg.biText((S[0] + M[0]) / 2 + 16, (S[1] + M[1]) / 2 + 6, 'd', { size: 18, weight: 700, fill: '#c2410c' }));
-        board.appendChild(svg.biText((C[0] + D[0]) / 2, baseY + 46, 'a = ' + state.a, { size: 18, weight: 700, fill: '#1e3a8a' }));
-      } else {
-        var P1 = [cx - halfW, baseY + 18];
-        var P2 = [cx + halfW, baseY + 18];
-        var P3 = [cx - 8, baseY - 22];
-        var S2 = [cx - 2, topY];
-        var O2 = [cx - 2, baseY + 4];
-        var M2 = [cx, baseY + 18];
-
-        board.appendChild(el('polygon', {
-          points: P1.join(',') + ' ' + P2.join(',') + ' ' + P3.join(','),
-          fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 2
-        }));
-        board.appendChild(el('line', { x1: S2[0], y1: S2[1], x2: P3[0], y2: P3[1], stroke: '#94a3b8', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
-        board.appendChild(el('line', { x1: S2[0], y1: S2[1], x2: P1[0], y2: P1[1], stroke: '#15803d', 'stroke-width': 2.5 }));
-        board.appendChild(el('line', { x1: S2[0], y1: S2[1], x2: P2[0], y2: P2[1], stroke: '#15803d', 'stroke-width': 2.5 }));
-        board.appendChild(el('line', { x1: S2[0], y1: S2[1], x2: O2[0], y2: O2[1], stroke: '#1d4ed8', 'stroke-width': 2.5, 'stroke-dasharray': '5 3' }));
-        board.appendChild(el('line', { x1: S2[0], y1: S2[1], x2: M2[0], y2: M2[1], stroke: '#c2410c', 'stroke-width': 2.5 }));
-        board.appendChild(svg.biText(O2[0] - 16, (S2[1] + O2[1]) / 2 + 4, 'h', { size: 18, weight: 700, fill: '#1d4ed8' }));
-        board.appendChild(svg.biText(M2[0] + 16, (S2[1] + M2[1]) / 2 + 6, 'd', { size: 18, weight: 700, fill: '#c2410c' }));
-        board.appendChild(svg.biText(cx, baseY + 42, 'a = ' + state.a, { size: 18, weight: 700, fill: '#14532d' }));
-      }
+    function add(tag, attrs) { board.appendChild(el(tag, attrs)); }
+    function seg(p, q, col, w, dash) { add('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: col, 'stroke-width': w || 2.5, 'stroke-dasharray': dash || null }); }
+    function pts(list) { return list.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+    function mid(p, q) { return [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; }
+    function tag(from, to, x, y, txt, col, anchor) {
+      seg(from, to, col, 1.4);
+      add('circle', { cx: to[0], cy: to[1], r: 3.5, fill: col });
+      board.appendChild(svg.biText(x, y, txt, { size: 21, weight: 700, fill: col, anchor: anchor }));
     }
 
-    function drawNet() {
-      var cx = 200, cy = 116;
-      if (state.kind === 'sq') {
-        var s = 54, triH = 44;
-        board.appendChild(el('rect', { x: cx - s / 2, y: cy - s / 2, width: s, height: s, fill: '#dbeafe', stroke: '#1d4ed8', 'stroke-width': 2.5 }));
-        var tris = [
-          (cx - s / 2) + ',' + (cy - s / 2) + ' ' + (cx + s / 2) + ',' + (cy - s / 2) + ' ' + cx + ',' + (cy - s / 2 - triH),
-          (cx + s / 2) + ',' + (cy - s / 2) + ' ' + (cx + s / 2) + ',' + (cy + s / 2) + ' ' + (cx + s / 2 + triH) + ',' + cy,
-          (cx - s / 2) + ',' + (cy + s / 2) + ' ' + (cx + s / 2) + ',' + (cy + s / 2) + ' ' + cx + ',' + (cy + s / 2 + triH),
-          (cx - s / 2) + ',' + (cy - s / 2) + ' ' + (cx - s / 2) + ',' + (cy + s / 2) + ' ' + (cx - s / 2 - triH) + ',' + cy
-        ];
-        tris.forEach(function (pts) {
-          board.appendChild(el('polygon', { points: pts, fill: '#ffedd5', stroke: '#c2410c', 'stroke-width': 2 }));
-        });
+    /* 14 px = 1 đơn vị cho cả a và h */
+    function draw3D() {
+      var u = 14, w = state.a * u, y = 188, hid = '#94a3b8', sq = state.kind === 'sq';
+      var dx = sq ? 0.3 * w : 0.2 * w, dy = sq ? 0.2 * w : 0.24 * w;
+      var x = 200 - (sq ? (w + dx) / 2 : (w + dx) / 3);
+      var A = [x, y], B = [x + w, y], C = sq ? [x + w + dx, y - dy] : null, D = [x + dx, y - dy];
+      var O = sq ? mid(A, C) : [(A[0] + B[0] + D[0]) / 3, (A[1] + B[1] + D[1]) / 3];
+      var S = [O[0], O[1] - state.h * u], M = mid(A, B), line = sq ? '#1d4ed8' : '#15803d';
+      add('polygon', { points: pts(sq ? [A, B, C, D] : [A, B, D]), fill: sq ? '#dbeafe' : '#dcfce7', stroke: 'none' });
+      seg(A, D, hid, 2, '5 4'); seg(S, D, hid, 2, '5 4'); seg(D, sq ? C : B, hid, 2, '5 4');
+      seg(A, B, line); seg(S, A, line); seg(S, B, line);
+      if (sq) { seg(B, C, line); seg(S, C, line); }
+      seg(S, O, '#047857', 2.8, '5 3');
+      seg(S, M, '#c2410c', 3);
+      /* each label stands on the side of its own segment, so no leader crosses the other one */
+      var toH = [S[0], S[1] + 0.35 * (O[1] - S[1])], toD = mid(S, M);
+      if (M[0] < O[0]) {
+        tag([326, 60], toH, 332, 66, 'h', '#047857', 'start');
+        tag([74, 60], toD, 68, 66, 'd', '#c2410c', 'end');
       } else {
-        var r = 46;
-        var b1 = [cx, cy - r], b2 = [cx - 40, cy + 24], b3 = [cx + 40, cy + 24];
-        board.appendChild(el('polygon', { points: b1.join(',') + ' ' + b2.join(',') + ' ' + b3.join(','), fill: '#dcfce7', stroke: '#15803d', 'stroke-width': 2.5 }));
-        var t1 = b1.join(',') + ' ' + b2.join(',') + ' ' + (cx - 72) + ',' + (cy - 34);
-        var t2 = b1.join(',') + ' ' + b3.join(',') + ' ' + (cx + 72) + ',' + (cy - 34);
-        var t3 = b2.join(',') + ' ' + b3.join(',') + ' ' + cx + ',' + (cy + 84);
-        [t1, t2, t3].forEach(function (pts) {
-          board.appendChild(el('polygon', { points: pts, fill: '#ffedd5', stroke: '#c2410c', 'stroke-width': 2 }));
-        });
+        tag([74, 60], toH, 68, 66, 'h', '#047857', 'end');
+        tag([326, 60], toD, 332, 66, 'd', '#c2410c', 'start');
       }
+      board.appendChild(svg.biText(M[0], y + 25, 'a = ' + state.a, { size: 21, weight: 700, fill: '#1e3a8a' }));
+    }
+
+    /* Hình khai triển dùng đúng a và d; d kẻ từ trung điểm cạnh đáy tới đỉnh mặt bên */
+    function drawNet() {
+      var sq = state.kind === 'sq', n = sq ? 4 : 3, u = sq ? 6.4 : 8, cx = 200, cy = sq ? 115 : 88;
+      var d = slant(state.kind, state.a, state.h) * u, a = state.a * u;
+      var r = sq ? a / 2 : a / (2 * Math.sqrt(3)), base = [], i;
+      function at(t, rad) { return [cx + rad * Math.cos(t), cy + rad * Math.sin(t)]; }
+      function foot(t, side) { var m = at(t, r); return [m[0] - side * a / 2 * Math.sin(t), m[1] + side * a / 2 * Math.cos(t)]; }
+      for (i = 0; i < n; i++) {
+        var t = Math.PI / 2 + i * 2 * Math.PI / n;
+        base.push(foot(t, 1));
+        add('polygon', { points: pts([foot(t, -1), foot(t, 1), at(t, r + d)]), fill: '#ffedd5', stroke: '#c2410c', 'stroke-width': 2 });
+      }
+      add('polygon', { points: pts(base), fill: sq ? '#dbeafe' : '#dcfce7', stroke: sq ? '#1d4ed8' : '#15803d', 'stroke-width': 2.5 });
+      var t0 = Math.PI / 2;
+      seg(at(t0, r), at(t0, r + d), '#b91c1c', 2.6);
+      tag([326, 196], mid(at(t0, r), at(t0, r + d)), 332, 202, 'd', '#b91c1c', 'start');
     }
 
     function draw() {
       KL.ui.clear(board);
       board.appendChild(el('rect', { width: 400, height: 230, rx: 14, fill: '#f8fafc' }));
       if (state.view === '3d') draw3D(); else drawNet();
+      kindBtns.forEach(function (b) { b.el.setAttribute('aria-pressed', b.id === state.kind ? 'true' : 'false'); });
+      viewBtn.setAttribute('aria-pressed', state.view === 'net' ? 'true' : 'false');
 
       var d = slant(state.kind, state.a, state.h);
       var sLat = lateralArea(state.kind, state.a, d);
@@ -159,8 +147,8 @@
 
       KL.ui.clear(readout);
       readout.appendChild(bi({
-        vi: 'Trung đoạn d ≈ ' + fmt(d, 'vi') + ' | S_xq ≈ ' + fmt(sLat, 'vi') + ' | V ≈ ' + fmt(vol, 'vi'),
-        en: 'Slant d ≈ ' + fmt(d, 'en') + ' | Lateral S ≈ ' + fmt(sLat, 'en') + ' | V ≈ ' + fmt(vol, 'en')
+        vi: 'Trung đoạn d' + val(d, 'vi') + ' | S_xq' + val(sLat, 'vi') + ' | V' + val(vol, 'vi'),
+        en: 'Slant height d' + val(d, 'en') + ' | S_lat' + val(sLat, 'en') + ' | V' + val(vol, 'en')
       }));
 
       KL.ui.clear(note);
@@ -170,59 +158,55 @@
       }));
     }
 
+    /* Controls are built once; a drag only redraws the board and the two text lines, so the slider keeps the drag and the focus. */
     var kindBtns = [
       { id: 'sq', vi: 'Chóp tứ giác đều', en: 'Square pyramid' },
       { id: 'tri', vi: 'Chóp tam giác đều', en: 'Triangular pyramid' }
     ].map(function (k) {
-      return h('button.wk-btn', {
+      var b = h('button.wk-btn', {
         type: 'button',
         onclick: function () {
           state.kind = k.id;
-          state.switchedKind = true;
+          if (k.id === 'tri') state.switchedKind = true;   /* the square pyramid is open at the start: clicking it again is no switch */
           draw();
           checkTasks();
         }
       }, [bi({ vi: k.vi, en: k.en })]);
+      return { id: k.id, el: b };
     });
 
     var viewBtn = h('button.wk-btn', {
       type: 'button',
       onclick: function () {
         state.view = state.view === '3d' ? 'net' : '3d';
-        state.toggledNet = true;
+        if (state.view === 'net') state.toggledNet = true;
         draw();
         checkTasks();
       }
     }, [bi({ vi: 'Đổi 3D / Khai triển', en: 'Toggle 3D / Net' })]);
 
-    var aSlider = h('label.wk-group', null, [
-      bi({ vi: 'Cạnh đáy a', en: 'Base edge a' }, 'span', 'wk-label'),
-      h('input.wk-range', {
-        type: 'range', min: 4, max: 12, step: 2, value: state.a,
-        oninput: function (e) {
-          state.a = Number(e.target.value);
-          state.changedEdge = true;
-          draw();
-          checkTasks();
-        }
-      })
-    ]);
+    function slider(label, min, max, step, value, onmove) {
+      return h('label.wk-group', null, [
+        bi(label, 'span', 'wk-label'),
+        h('input.wk-range', {
+          type: 'range', 'aria-label': KL.i18n.plain(label), min: min, max: max, step: step, value: value,
+          oninput: function (e) { onmove(Number(e.target.value)); draw(); checkTasks(); }
+        })
+      ]);
+    }
 
-    var hSlider = h('label.wk-group', null, [
-      bi({ vi: 'Chiều cao h', en: 'Height h' }, 'span', 'wk-label'),
-      h('input.wk-range', {
-        type: 'range', min: 3, max: 9, step: 1, value: state.h,
-        oninput: function (e) {
-          state.h = Number(e.target.value);
-          state.changedHeight = true;
-          draw();
-          checkTasks();
-        }
-      })
-    ]);
+    /* a = 5, 7, 9, 11 and h = 3 to 9: no place shows a result or the data of a later question (see the test). */
+    var aSlider = slider({ vi: 'Cạnh đáy a', en: 'Base edge a' }, 5, 11, 2, state.a, function (v) {
+      if (v !== state.a) state.changedEdge = true;
+      state.a = v;
+    });
+    var hSlider = slider({ vi: 'Chiều cao h', en: 'Height h' }, 3, 9, 1, state.h, function (v) {
+      if (v > state.h) state.changedHeight = true;   /* the task says: increase h */
+      state.h = v;
+    });
 
     host.appendChild(board);
-    host.appendChild(h('div.wk-controls', null, kindBtns.concat([viewBtn])));
+    host.appendChild(h('div.wk-controls.wk-seg', { role: 'group', 'aria-label': KL.i18n.plain({ vi: 'Loại hình chóp và cách xem', en: 'Kind of pyramid and view' }) }, kindBtns.map(function (b) { return b.el; }).concat([viewBtn])));
     host.appendChild(h('div.wk-controls', null, [aSlider, hSlider]));
     host.appendChild(readout);
     host.appendChild(note);

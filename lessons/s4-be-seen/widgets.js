@@ -1,11 +1,28 @@
 /* s4-be-seen/night-road — Con đường ban đêm: chọn đồ mặc và chỗ đứng để tài xế thấy con từ xa.
- * Original code and SVG drawings for Hiểu Tận Gốc (CT GDPT 2018 Khoa học 4, Năng lượng: Ánh sáng).
- * Visibility distances under low-beam headlights follow NTF Sweden (25 m / 60 m / 125 m).
+ * Original code and SVG drawings for Hiểu Tận Gốc (Chương trình GDPT 2018 lớp 4 · Ánh sáng).
+ * Distances under low beams: about 25 m / 60 m / 125 m (source note in lesson.js). Under a streetlamp there is no measured figure, so no number is shown.
  */
 (function (root) {
   'use strict';
   var KL = root.KL;
-  var T = KL.svg.t;
+
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var S = KL.svg;
+    var fs = opts.size || 21;
+    var anchor = opts.anchor || 'middle';
+    var weight = opts.weight || 800;
+    var fill = opts.fill || '#e2e8f0';
+    if (String(vi) === String(en)) {
+      return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + S.esc(String(vi)) + '</text>';
+    }
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + S.esc(String(vi)) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="600" fill="' + fill + '" opacity="0.82">' + S.esc(String(en)) + '</text>' +
+      '</g>';
+  }
 
   var OUTFITS = [
     { id: 'dark', dist: 25, shirt: '#334155', stroke: '#0f172a', stripe: false,
@@ -49,11 +66,12 @@
     var barColor = o.id === 'reflect' ? '#16a34a' : (o.id === 'light' ? '#d97706' : '#dc2626');
     var beamOp = o.id === 'reflect' ? 0.32 : 0.22;
 
-    var out = '<svg viewBox="0 0 400 258" xmlns="http://www.w3.org/2000/svg" role="img">';
-    out += '<rect width="400" height="258" rx="16" fill="#0f172a"/>';
+    var out = '<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" role="img">';
+    out += '<rect width="400" height="280" rx="16" fill="#0f172a"/>';
     // road
     out += '<rect x="0" y="132" width="400" height="46" fill="#334155"/>';
     out += '<line x1="16" y1="155" x2="384" y2="155" stroke="#94a3b8" stroke-width="3" stroke-dasharray="14 12"/>';
+    out += '<rect class="sidewalk" x="284" y="132" width="116" height="14" fill="#64748b"/>';   // the child stands on the sidewalk, not on the road
     // streetlamp
     out += '<rect x="348" y="34" width="6" height="98" fill="#64748b"/>';
     out += '<rect x="322" y="34" width="32" height="6" rx="3" fill="#64748b"/>';
@@ -78,14 +96,18 @@
     out += '<line x1="328" y1="126" x2="328" y2="142" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>';
     if (o.stripe) {
       out += '<rect class="reflect-strip" x="312" y="109" width="20" height="6" rx="2" fill="#ffffff" stroke="#fde047" stroke-width="2"/>';
-      out += '<line x1="306" y1="112" x2="122" y2="126" stroke="#fde047" stroke-width="3" stroke-dasharray="6 5"/>';
+      out += '<line class="ray-back" data-x1="306" data-y1="112" data-x2="112" data-y2="132" x1="306" y1="112" x2="112" y2="132" stroke="#4ade80" stroke-width="3.5" stroke-dasharray="6 5"/>';
     }
-    // distance bar panel (proportional width)
-    out += '<rect x="14" y="186" width="372" height="60" rx="12" fill="#1e293b" stroke="#475569" stroke-width="2"/>';
-    out += '<rect x="26" y="220" width="' + MAX_BAR_W + '" height="14" rx="7" fill="#334155"/>';
-    out += '<rect class="dist-bar" x="26" y="220" width="' + bw + '" height="14" rx="7" fill="' + barColor + '"/>';
-    out += T(154, 210, 'Xe thấy từ khoảng', 'Driver sees at ~', { size: 21, weight: 700, fill: '#e2e8f0' });
-    out += T(346, 224, dist + ' m', dist + ' m', { size: 22, weight: 800, fill: '#fef08a' });
+    // panel on a light ground so the grey English line stays readable; no number under the streetlamp
+    out += '<rect class="panel" x="14" y="186" width="372" height="82" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>';
+    if (s.id === 'lamp') {
+      out += T(200, 222, 'Dễ thấy hơn ở chỗ tối', 'Easier to see than in the dark', { size: 21, weight: 700, fill: '#1e293b' });
+    } else {
+      out += T(154, 211, 'Xe thấy từ khoảng', 'Driver sees from about', { size: 21, weight: 700, fill: '#1e293b' });
+      out += T(340, 224, dist + ' m', dist + ' m', { size: 24, weight: 800, fill: '#0f172a' });
+      out += '<rect x="26" y="247" width="' + MAX_BAR_W + '" height="12" rx="6" fill="#cbd5e1"/>';
+      out += '<rect class="dist-bar" x="26" y="247" width="' + bw + '" height="12" rx="6" fill="' + barColor + '"/>';
+    }
     out += '</svg>';
     return out;
   }
@@ -96,7 +118,13 @@
   }
 
   function mount(host, ctx) {
-    var state = { outfit: 'dark', spot: 'dark' };
+    var state = { outfit: 'light', spot: 'dark', done: {} };
+    function markDone(id) {
+      if (state.done[id]) return;
+      state.done[id] = true;
+      ctx.done(id);
+    }
+
     var wrap = document.createElement('div');
     wrap.className = 'w-be-seen';
 
@@ -116,12 +144,12 @@
       var d = visibility(state.outfit, state.spot);
       var o = findById(OUTFITS, state.outfit);
       var s = findById(SPOTS, state.spot);
-      var lampNote = s.id === 'lamp'
-        ? { vi: ' (đèn đường giúp thấy rõ hơn, chưa có số đo riêng)', en: ' (streetlamp helps, no measured figure)' }
-        : { vi: '', en: '' };
-      setBi(info, {
-        vi: o.vi + ' · ' + s.vi + ': xe đèn gần thấy từ khoảng ' + d + ' m' + lampNote.vi + '.',
-        en: o.en + ' · ' + s.en + ': low beams spot you at ~' + d + ' m' + lampNote.en + '.'
+      setBi(info, s.id === 'lamp' ? {
+        vi: o.vi + ' · ' + s.vi + ': đèn đường chiếu thêm ánh sáng nên xe dễ thấy hơn ở chỗ tối.',
+        en: o.en + ' · ' + s.en + ': the streetlamp adds light, so cars spot you more easily than in the dark.'
+      } : {
+        vi: o.vi + ' · ' + s.vi + ': xe đèn gần thấy từ khoảng ' + d + ' m.',
+        en: o.en + ' · ' + s.en + ': low beams spot you from about ' + d + ' m.'
       });
       OUTFITS.forEach(function (item) {
         outfitBtns[item.id].setAttribute('aria-pressed', String(state.outfit === item.id));
@@ -129,9 +157,9 @@
       SPOTS.forEach(function (item) {
         spotBtns[item.id].setAttribute('aria-pressed', String(state.spot === item.id));
       });
-      if (state.outfit === 'reflect') ctx.done('try-reflect');
-      if (state.outfit === 'dark' && state.spot === 'dark') ctx.done('try-dark');
-      if (state.spot === 'lamp') ctx.done('try-lamp');
+      if (state.outfit === 'reflect') markDone('try-reflect');
+      if (state.outfit === 'dark' && state.spot === 'dark') markDone('try-dark');
+      if (state.spot === 'lamp') markDone('try-lamp');
     }
 
     OUTFITS.forEach(function (item) {

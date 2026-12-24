@@ -1,7 +1,7 @@
 /* [Qoder-dot11] m8-fractions-alg widgets: "frac-builder" = một máy dựng phân thức.
- *   Tử và mẫu là các HẠNG TỪ; mỗi hạng từ là tích các THẺ NHÂN TỬ (số, x, y, hoặc nhóm (x+1)).
+ *   Tử và mẫu là các HẠNG TỬ; mỗi hạng tử là tích các THẺ NHÂN TỬ (số, x, y, hoặc nhóm (x+1)).
  *   Bấm một thẻ: máy chỉ cắt khi thẻ đó là nhân tử chung của MỌI hạng tử cả tử lẫn mẫu
- *   (cắt theo hạng tử bị từ chối — đúng lỗi của Tròn trong SGK Bài 22).
+ *   (cắt theo hạng tử bị từ chối — lỗi hay gặp khi rút gọn phân thức).
  *   Nút "Đặt nhân tử chung" tách nhân tử ra ngoài trước khi cắt (nối bài m8-factoring).
  *   Chế độ Giá trị: thế x, máy kiểm tra mẫu = 0 TRƯỚC rồi mới tính (điều kiện xác định).
  * Pure model: KL.widgets['m8-fractions-alg/frac-builder'].model (no DOM, unit-testable).
@@ -192,17 +192,18 @@
   function cross(fr, k) {
     k = normToken(String(k));
     var gT = sideGcd(fr.T), gB = sideGcd(fr.B), isNum = /^\d+$/.test(k);
+    if (k === '1') return { ok: false, code: 'one', why: { vi: 'Chia cho 1 thì phân thức không đổi. Thẻ 1 không cần cắt.', en: 'Dividing by 1 changes nothing. There is no need to cross 1.' } };
     var hasT = fr.T.some(function (t) { return isNum ? t.n % +k === 0 : expandTokens(t.v).indexOf(k) >= 0; });
     var hasB = fr.B.some(function (t) { return isNum ? t.n % +k === 0 : expandTokens(t.v).indexOf(k) >= 0; });
-    if (!hasT && !hasB) return { ok: false, code: 'absent', why: { vi: 'Không còn thẻ ' + k + ' nào để cắt.', en: 'There is no ' + k + ' block left to cross.' } };
+    if (!hasT && !hasB) return { ok: false, code: 'absent', why: { vi: 'Không còn thẻ ' + showTok(k) + ' nào để cắt.', en: 'There is no ' + showTok(k) + ' block left to cross.' } };
     var inT = isNum ? +k > 1 && gT.n >= +k && gT.n % +k === 0 : gT.v.indexOf(k) >= 0;
     var inB = isNum ? +k > 1 && gB.n >= +k && gB.n % +k === 0 : gB.v.indexOf(k) >= 0;
     if (!inT || !inB) {
       var side = inT ? 'mẫu' : 'tử', sideEn = inT ? 'denominator' : 'numerator';
       var code = (inT || inB) ? 'term-only' : 'not-common';
       return { ok: false, code: code, why: {
-        vi: "'" + k + "' không chia hết mọi hạng tử của " + side + '. Chỉ được cắt nhân tử CHUNG của cả tử lẫn mẫu.',
-        en: "'" + k + "' does not divide every term of the " + sideEn + '. Cross only a common factor of top and bottom.' } };
+        vi: 'Không phải hạng tử nào của ' + side + ' cũng chia hết cho ' + showTok(k) + '. Chỉ được cắt nhân tử CHUNG của cả tử lẫn mẫu.',
+        en: 'Not every term of the ' + sideEn + ' divides by ' + showTok(k) + '. Cross only a common factor of top and bottom.' } };
     }
     return { ok: true, k: k, fr: { T: divideSide(fr.T, k), B: divideSide(fr.B, k) } };
   }
@@ -247,7 +248,7 @@
     var pp = fracPolys(fr), den = polyEval(pp.den, x, y), num = polyEval(pp.num, x, y);
     if (den === 0) return { ok: false, num: num, den: 0, why: {
       vi: 'Tại x = ' + vnum(x) + ' thì mẫu bằng 0, nên phân thức KHÔNG có giá trị. Phải kiểm tra điều kiện xác định trước khi tính.',
-      en: 'At x = ' + x + ' the denominator is 0, so the fraction has no value. Check the domain before computing.' } };
+      en: 'At x = ' + vnum(x) + ' the denominator is 0, so the fraction has no value. Check the domain before computing.' } };
     var g = gcd(Math.abs(num), Math.abs(den)) || 1;
     var nn = num / g, dd = den / g;
     if (dd < 0) { nn = -nn; dd = -dd; }
@@ -262,23 +263,31 @@
   }
   function domain(fr) {
     var m = sidePoly(fr.B);
-    if (!m.length) return [{ tok: '0', cond: 'mẫu bằng 0, đây không phải phân thức', never: true }];
+    if (!m.length) return [{ tok: '0', cond: 'mẫu bằng 0, đây không phải phân thức', en: 'the bottom is 0, so this is not a fraction', never: true }];
+    if (fr.B.length === 1) {   // mẫu là tích: gộp điều kiện của từng nhân tử chứa biến
+      var toks = expandTokens(fr.B[0].v).filter(function (k, i, all) { return all.indexOf(k) === i; });
+      if (toks.length > 1) {
+        var parts = toks.map(function (k) { return domain({ T: fr.T, B: [{ s: 1, n: 1, v: [k] }] })[0]; }).filter(function (d) { return !d.always; });
+        if (!parts.length) return [{ tok: fmtPoly(m), cond: fmtPoly(m) + ' luôn khác 0', en: fmtPoly(m) + ' is never 0', always: true }];
+        return [{ tok: fmtPoly(m), cond: parts.map(function (d) { return d.cond; }).join(' và '), en: parts.map(function (d) { return d.en; }).join(' and ') }];
+      }
+    }
     var deg = 0, hasY = false;
     m.forEach(function (z) { deg = Math.max(deg, z.x + z.y); if (z.y) hasY = true; });
-    if (deg === 0) return [{ tok: fmtPoly(m), cond: fmtPoly(m) + ' luôn khác 0', always: true }];
+    if (deg === 0) return [{ tok: fmtPoly(m), cond: fmtPoly(m) + ' luôn khác 0', en: fmtPoly(m) + ' is never 0', always: true }];
     if (hasY) {
       var xs = 0, ys = 0, cs = 0, plain = m.every(function (z) { return !z.c || (z.x <= 1 && z.y <= 1 && !(z.x && z.y)); });
       m.forEach(function (z) { if (z.x === 1 && !z.y) xs = z.c; else if (z.y === 1 && !z.x) ys = z.c; else if (!z.x && !z.y) cs = z.c; });
-      if (plain && xs && ys && !cs && xs === -ys) return [{ tok: fmtPoly(m), cond: 'x ≠ y' }];
-      return [{ tok: fmtPoly(m), cond: fmtPoly(m) + ' ≠ 0' }];
+      if (plain && xs && ys && !cs && xs === -ys) return [{ tok: fmtPoly(m), cond: 'x ≠ y', en: 'x ≠ y' }];
+      return [{ tok: fmtPoly(m), cond: fmtPoly(m) + ' ≠ 0', en: fmtPoly(m) + ' ≠ 0' }];
     }
     var a = 0, b = 0, c = 0;
     m.forEach(function (z) { if (z.x === 2) a = z.c; else if (z.x === 1) b = z.c; else c = z.c; });
-    if (deg === 1) return [{ tok: fmtPoly(m), cond: 'x ≠ ' + rat(-c / b) }];
+    if (deg === 1) return [{ tok: fmtPoly(m), cond: 'x ≠ ' + rat(-c / b), en: 'x ≠ ' + rat(-c / b) }];
     var D = b * b - 4 * a * c;
-    if (D < 0) return [{ tok: fmtPoly(m), cond: fmtPoly(m) + ' luôn khác 0', always: true }];
+    if (D < 0) return [{ tok: fmtPoly(m), cond: fmtPoly(m) + ' luôn khác 0', en: fmtPoly(m) + ' is never 0', always: true }];
     var r1 = (-b + Math.sqrt(D)) / (2 * a), r2 = (-b - Math.sqrt(D)) / (2 * a);
-    return [{ tok: fmtPoly(m), cond: 'x ≠ ' + rat(r1) + (D === 0 ? '' : ' và x ≠ ' + rat(r2)) }];
+    return [{ tok: fmtPoly(m), cond: 'x ≠ ' + rat(r1) + (D === 0 ? '' : ' và x ≠ ' + rat(r2)), en: 'x ≠ ' + rat(r1) + (D === 0 ? '' : ' and x ≠ ' + rat(r2)) }];
   }
 
   /* ---------- các mẫu dựng sẵn ---------- */
@@ -288,11 +297,11 @@
       fr: { T: [TM(1, 2, ['x']), TM(1, 2, [])], B: [TM(1, 1, ['(x+1)'])] } },
     trap: { label: { vi: '(x + 2) trên x', en: '(x + 2) over x' },
       fr: { T: [TM(1, 1, ['x']), TM(1, 2, [])], B: [TM(1, 1, ['x'])] } },
-    reduce: { label: { vi: '(x − 1)(x + 1) trên (x − 1)(x² + x + 1)', en: '(x - 1)(x + 1) over (x - 1)(x^2 + x + 1)' },
+    reduce: { label: { vi: '(x − 1)(x + 1) trên (x − 1)(x² + x + 1)', en: '(x − 1)(x + 1) over (x − 1)(x² + x + 1)' },
       fr: { T: [TM(1, 1, ['(x-1)', '(x+1)'])], B: [TM(1, 1, ['(x-1)', '(x2+x+1)'])] } },
-    sq: { label: { vi: '(x − 1)(x + 1) trên (x − 1)(x − 1)', en: '(x - 1)(x + 1) over (x - 1)(x - 1)' },
+    sq: { label: { vi: '(x − 1)(x + 1) trên (x − 1)(x − 1)', en: '(x − 1)(x + 1) over (x − 1)(x − 1)' },
       fr: { T: [TM(1, 1, ['(x-1)', '(x+1)'])], B: [TM(1, 1, ['(x-1)', '(x-1)'])] } },
-    value: { label: { vi: '(2x + 1) trên (x − 3)', en: '(2x + 1) over (x - 3)' },
+    value: { label: { vi: '(2x + 1) trên (x − 3)', en: '(2x + 1) over (x − 3)' },
       fr: { T: [TM(1, 2, ['x']), TM(1, 1, [])], B: [TM(1, 1, ['x']), TM(-1, 3, [])] } }
   };
 
@@ -312,7 +321,7 @@
     var h = KL.ui.h, bi = KL.ui.bi;
     var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', AMBER = '#b45309';
     var CUT = ['fac', 'trap', 'reduce', 'sq'], VAL = ['value', 'fac'];
-    var st = { mode: 'cut', preset: 'fac', fr: null, x: 2 };
+    var st = { mode: 'cut', preset: 'fac', fr: null, x: 2, done: {} };
 
     function loadFr() { st.fr = model.cloneFrac(model.PRESETS[st.preset].fr); }
 
@@ -324,12 +333,12 @@
     var modeS = h('div.wk-seg', { role: 'group' });
     var presetS = h('div.wk-seg', { role: 'group' });
     var svg = h('div.fa8-svg');
-    var msg = h('p.wk-readout');
-    var bFactor = h('button.wk-btn', { type: 'button' });
-    var bReset = h('button.wk-btn', { type: 'button' });
-    var bXdown = h('button.wk-btn', { type: 'button' });
-    var bXup = h('button.wk-btn', { type: 'button' });
-    var bCalc = h('button.wk-btn', { type: 'button' });
+    var msg = h('p.wk-readout', { 'data-role': 'readout' });
+    var bFactor = h('button.wk-btn', { type: 'button', 'data-role': 'factor' }, [bi({ vi: 'Đặt nhân tử chung', en: 'Pull out common factor' })]);
+    var bReset = h('button.wk-btn', { type: 'button', 'data-role': 'reset' }, [bi({ vi: 'Làm lại', en: 'Reset' })]);
+    var bXdown = h('button.wk-btn', { type: 'button', 'data-role': 'x-down' }, [bi({ vi: 'Giảm x', en: 'Lower x' })]);
+    var bXup = h('button.wk-btn', { type: 'button', 'data-role': 'x-up' }, [bi({ vi: 'Tăng x', en: 'Raise x' })]);
+    var bCalc = h('button.wk-btn', { type: 'button', 'data-role': 'compute' }, [bi({ vi: 'Tính giá trị', en: 'Compute value' })]);
     wrap.appendChild(modeS);
     wrap.appendChild(presetS);
     wrap.appendChild(h('div.po8-row', {}, [bFactor, bReset, bXdown, bXup, bCalc]));
@@ -337,11 +346,11 @@
     wrap.appendChild(msg);
 
     function say(m) { KL.ui.clear(msg); msg.appendChild(bi(m)); }
-    /* bilingual SVG label: Vietnamese line, smaller English line under it (CSS hides one per language) */
-    function biT(x, y, vi, en, size, weight, fill) {
-      var a = ' x="' + x + '" text-anchor="middle" fill="' + fill + '"';
-      return '<g class="bi-svg"><text class="vi"' + a + ' y="' + y + '" font-size="' + size + '"' + (weight ? ' font-weight="' + weight + '"' : '') + '>' + vi + '</text>' +
-        '<text class="en"' + a + ' y="' + (y + Math.round(size * 1.05)) + '" font-size="' + Math.round(size * 0.8) + '">' + en + '</text></g>';
+    /* nhãn hai thứ tiếng trong hình: dòng Việt 21, dòng Anh 18 ngay dưới (CSS ẩn từng dòng theo chế độ) */
+    function biT(x, y, vi, en, weight, fill) {
+      var a = ' x="' + x + '" text-anchor="middle" font-weight="' + weight + '" fill="' + fill + '"';
+      return '<g class="bi-svg"><text class="vi"' + a + ' y="' + y + '" font-size="21">' + vi + '</text>' +
+        '<text class="en"' + a + ' y="' + (y + 26) + '" font-size="18">' + en + '</text></g>';
     }
     function block(tok, side) {
       var d = tok[0] === '(' ? showTok(model.normToken(tok)) : showTok(tok);
@@ -368,15 +377,14 @@
     function drawCut() {
       var fr = st.fr, top = sideBlocks(fr.T, 'T'), bot = sideBlocks(fr.B, 'B');
       var w = Math.max(top.w, bot.w, 120), x0 = Math.max(4, (360 - w) / 2);
-      var dom = model.domain(fr);
-      var conds = dom.filter(function (d) { return !d.always && !d.never; }).map(function (d) { return d.cond; });
+      /* điều kiện của phân thức BAN ĐẦU: cắt nhân tử không đổi điều kiện xác định */
+      var dom = model.domain(model.PRESETS[st.preset].fr)[0];
       var s = '<g transform="translate(' + x0.toFixed(0) + ',34)">' + top.svg + '</g>' +
         '<rect x="' + (x0 - 12).toFixed(0) + '" y="86" width="' + (w + 24).toFixed(0) + '" height="5" rx="2.5" fill="' + INK + '"/>' +
         '<g transform="translate(' + x0.toFixed(0) + ',100)">' + bot.svg + '</g>' +
-        biT(180, 172, 'tử thức / mẫu thức', 'numerator / denominator', 17, '700', MUTED) +
-        biT(180, 212, conds.length ? 'ĐKXĐ: ' + conds.join(', ') : 'Mẫu luôn khác 0',
-          conds.length ? 'Domain: ' + conds.join(', ') : 'Denominator is never 0', 16, '', MUTED);
-      return { svg: s, height: 240 };
+        biT(180, 172, 'tử thức / mẫu thức', 'numerator / denominator', '700', MUTED) +
+        biT(180, 228, 'ĐKXĐ ban đầu: ' + dom.cond, 'Original domain: ' + dom.en, '700', MUTED);
+      return { svg: s, height: 264 };
     }
     function drawVal() {
       var fr = st.fr, lab = model.fmtFrac(fr), v = model.valueAt(fr, st.x, 0);
@@ -385,28 +393,28 @@
         '<text x="180" y="88" text-anchor="middle" font-size="26" font-weight="800" fill="' + INK + '">' + lab.B + '</text>' +
         '<text x="180" y="126" text-anchor="middle" font-size="19" fill="' + MUTED + '">x = ' + model.vnum(st.x) + '</text>';
       s += v.ok ? '<text x="180" y="164" text-anchor="middle" font-size="21" font-weight="800" fill="' + GREEN + '">' + model.vnum(v.num) + ' / ' + model.vnum(v.den) + ' = ' + v.str + '</text>'
-        : biT(180, 160, 'mẫu = 0, không tính được', 'denominator = 0, no value', 19, '800', RED);
-      return { svg: s, height: v.ok ? 186 : 196 };
+        : biT(180, 160, 'mẫu = 0, không tính được', 'denominator = 0, no value', '800', RED);
+      return { svg: s, height: v.ok ? 186 : 200 };
     }
 
     bFactor.onclick = function () {
       var r = model.factorOut(st.fr, 'T');
       if (!r.ok) r = model.factorOut(st.fr, 'B');
-      if (!r.ok) { say({ vi: 'Cả tử và mẫu đều không có nhân tử chung để tách ra ngoài.', en: 'Neither side has a common factor to pull out.' }); return; }
+      if (!r.ok) { say({ vi: 'Cả tử lẫn mẫu đều không có nhân tử chung để tách ra ngoài.', en: 'Neither side has a common factor to pull out.' }); return; }
       st.fr = r.fr;
-      say({ vi: 'Đã đặt nhân tử chung, tử thành ' + model.fmtFrac(r.fr).T + '. Giờ bấm một thẻ trùng nhau để cắt.', en: 'Common factor pulled out: top is ' + model.fmtFrac(r.fr).T + '. Tap a matching block to cross.' });
+      say({ vi: 'Đã đặt nhân tử chung, tử thành ' + model.fmtFrac(r.fr).T + '. Giờ bấm một thẻ có ở cả tử lẫn mẫu để cắt.', en: 'Common factor pulled out: top is ' + model.fmtFrac(r.fr).T + '. Now tap a block found in both top and bottom.' });
       render();
     };
-    bReset.onclick = function () { loadFr(); render(); };
+    bReset.onclick = function () { loadFr(); render(); greet(); };
     bXdown.onclick = function () { st.x = Math.max(-6, st.x - 1); render(); };
     bXup.onclick = function () { st.x = Math.min(8, st.x + 1); render(); };
     bCalc.onclick = function () {
       var v = model.valueAt(st.fr, st.x, 0);
       if (!v.ok) {
-        if (st.preset === 'value' && st.x === 3) ctx.done('value');
+        if (st.preset === 'value' && st.x === 3 && !st.done.value) { st.done.value = true; ctx.done('value'); }
         say(v.why); render(); return;
       }
-      say({ vi: 'Tử = ' + model.vnum(v.num) + ', mẫu = ' + model.vnum(v.den) + ', giá trị = ' + v.str + '. Máy đã kiểm tra mẫu khác 0 trước khi chia.', en: 'Top = ' + v.num + ', bottom = ' + v.den + ', value = ' + v.str + '. The bottom was checked first.' });
+      say({ vi: 'Tử = ' + model.vnum(v.num) + ', mẫu = ' + model.vnum(v.den) + ', giá trị = ' + v.str + '. Máy đã kiểm tra mẫu khác 0 trước khi chia.', en: 'Top = ' + model.vnum(v.num) + ', bottom = ' + model.vnum(v.den) + ', value = ' + v.str + '. The bottom was checked first.' });
       render();
     };
     svg.addEventListener('click', function (e) {
@@ -416,41 +424,45 @@
       var r = model.cross(st.fr, tok);
       if (r.ok) {
         st.fr = r.fr;
-        say({ vi: 'Đã cắt nhân tử chung ' + tok + '. Còn ' + model.fmtFrac(r.fr).T + ' / ' + model.fmtFrac(r.fr).B + '.', en: 'Crossed ' + tok + '. Now ' + model.fmtFrac(r.fr).T + ' / ' + model.fmtFrac(r.fr).B + '.' });
-        if (!model.commonFactors(r.fr).length && st.preset === 'fac') ctx.done('factor');
+        say({ vi: 'Đã cắt nhân tử chung ' + showTok(tok) + '. Còn ' + model.fmtFrac(r.fr).T + ' / ' + model.fmtFrac(r.fr).B + '.', en: 'Crossed ' + showTok(tok) + '. Now ' + model.fmtFrac(r.fr).T + ' / ' + model.fmtFrac(r.fr).B + '.' });
+        if (!model.commonFactors(r.fr).length && st.preset === 'fac' && !st.done.factor) { st.done.factor = true; ctx.done('factor'); }
       } else {
-        if (st.preset === 'trap' && r.code !== 'absent') ctx.done('terms');
+        if (st.preset === 'trap' && tok === 'x' && !st.done.terms) { st.done.terms = true; ctx.done('terms'); }
         say(r.why);
       }
       render();
     });
 
+    /** Lời mở đầu của mỗi chế độ, nói lại khi con đổi ví dụ để câu báo cũ không nằm lại. */
+    function greet() {
+      if (st.mode === 'val') say({ vi: 'Chọn x rồi bấm Tính giá trị.', en: 'Choose x, then press Compute value.' });
+      else say({ vi: 'Bấm một thẻ rồi xem máy có cắt không. Muốn cắt, thẻ đó phải là nhân tử chung của mọi hạng tử.', en: 'Tap a block and see whether the machine crosses it. A block must be a common factor of every term.' });
+    }
+
     function render() {
       var list = st.mode === 'cut' ? CUT : VAL;
       if (list.indexOf(st.preset) < 0) { st.preset = list[0]; loadFr(); }
       KL.ui.clear(modeS);
-      [['cut', 'Cắt nhân tử'], ['val', 'Giá trị']].forEach(function (m) {
-        var b = h('button', { type: 'button', text: m[1], onclick: function () { st.mode = m[0]; render(); } });
+      [['cut', { vi: 'Cắt nhân tử', en: 'Cross factors' }], ['val', { vi: 'Giá trị', en: 'Value' }]].forEach(function (m) {
+        var b = h('button', { type: 'button', 'data-mode': m[0], onclick: function () { st.mode = m[0]; render(); greet(); } }, [bi(m[1])]);
         if (st.mode === m[0]) b.className = 'on';
         modeS.appendChild(b);
       });
       KL.ui.clear(presetS);
       list.forEach(function (id) {
-        var b = h('button', { type: 'button', text: model.PRESETS[id].label.vi, onclick: function () { st.preset = id; loadFr(); render(); } });
+        var b = h('button', { type: 'button', 'data-preset': id, onclick: function () { st.preset = id; loadFr(); render(); greet(); } }, [bi(model.PRESETS[id].label)]);
         if (st.preset === id) b.className = 'on';
         presetS.appendChild(b);
       });
       bFactor.hidden = bReset.hidden = st.mode !== 'cut';
-      bFactor.textContent = 'Đặt nhân tử chung'; bReset.textContent = 'Làm lại';
       bXdown.hidden = bXup.hidden = bCalc.hidden = st.mode !== 'val';
-      bXdown.textContent = 'x − 1'; bXup.textContent = 'x + 1'; bCalc.textContent = 'Tính giá trị';
       var d = st.mode === 'cut' ? drawCut() : drawVal();
       svg.innerHTML = '<svg viewBox="0 0 360 ' + d.height + '" xmlns="http://www.w3.org/2000/svg" style="width:100%">' + d.svg + '</svg>';
     }
 
     loadFr();
     render();
-    say({ vi: 'Bấm một thẻ ở tử rồi xem máy cắt thế nào. Muốn cắt, thẻ đó phải là nhân tử chung của mọi hạng tử.', en: 'Tap a block and see how the machine crosses factors. A block must be a common factor of every term.' });
+    greet();
     return { destroy: function () {} };
   }
   fracBuilder.model = model;

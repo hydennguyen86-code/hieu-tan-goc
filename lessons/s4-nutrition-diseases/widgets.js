@@ -1,7 +1,7 @@
 /* s4-nutrition-diseases/weekly-plate: interactive "Đĩa ăn một tuần" widget.
  * 6 food cards (iron, calcium, vitamin A, leafy greens, soda, fried snacks).
- * 3 status lamps ("Ít sắt", "Ít canxi", "Dư ngọt") turn from red to green (Rule 59: vit A kept to c1 & a2).
- * Starts unbalanced so all 3 lamps clear in 4 taps. Box width 124 (Rule 91). No kcal or grams.
+ * 3 status lamps ("Ít sắt", "Ít canxi", "Dư ngọt") turn from red to green.
+ * Starts unbalanced so all 3 lamps clear in 4 taps. Box width 126 (Rule 91). No kcal or grams.
  * Pure model exposed on KL.widgets['s4-nutrition-diseases/weekly-plate'].model.
  */
 (function (root) {
@@ -9,6 +9,24 @@
   var KL = root.KL;
 
   var RED = '#dc2626', GREEN = '#15803d';
+
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var S = KL.svg;
+    var fs = o.size || 21;
+    var anchor = o.anchor || 'middle';
+    var weight = o.weight || 800;
+    var fill = o.fill || '#1e293b';
+    if (String(vi) === String(en)) {
+      return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + S.esc(String(vi)) + '</text>';
+    }
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + S.esc(String(vi)) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="600" fill="' + fill + '" opacity="0.82">' + S.esc(String(en)) + '</text>' +
+      '</g>';
+  }
 
   var FOODS = [
     { id: 'beef', name: { vi: 'Thịt bò, trứng', en: 'Beef & eggs' }, group: 'iron' },
@@ -39,19 +57,18 @@
     DEFAULT_SELECTED: DEFAULT_SELECTED,
     lampsFor: lampsFor,
     lampSvg: function (lamps) {
-      var S = KL.svg;
       function box(x, ok, vi, en) {
         var fill = ok ? '#dcfce7' : '#fee2e2';
         var stroke = ok ? GREEN : RED;
         var dot = ok ? '#16a34a' : '#dc2626';
-        return '<rect class="lamp-box" x="' + x + '" y="22" width="124" height="148" rx="12" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>' +
-          '<circle class="lamp-dot" cx="' + (x + 62) + '" cy="64" r="18" fill="' + dot + '"/>' +
-          S.t(x + 62, 124, vi, en, { size: 21, weight: 800, fill: stroke });
+        return '<rect class="lamp-box" x="' + x + '" y="18" width="126" height="156" rx="12" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>' +
+          '<circle class="lamp-dot" cx="' + (x + 63) + '" cy="58" r="18" fill="' + dot + '"/>' +
+          T(x + 63, 118, vi, en, { size: 21, fill: stroke });
       }
-      return '<rect x="2" y="10" width="396" height="172" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' +
-        box(6, lamps.ironOk, lamps.ironOk ? 'Đủ sắt' : 'Ít sắt', lamps.ironOk ? 'Iron OK' : 'Low iron') +
-        box(138, lamps.calciumOk, lamps.calciumOk ? 'Đủ canxi' : 'Ít canxi', lamps.calciumOk ? 'Ca OK' : 'Low Ca') +
-        box(270, lamps.sweetOk, lamps.sweetOk ? 'Ít ngọt' : 'Dư ngọt', lamps.sweetOk ? 'Low sweet' : 'Too sweet');
+      return '<rect x="2" y="8" width="396" height="176" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' +
+        box(5, lamps.ironOk, lamps.ironOk ? 'Đủ sắt' : 'Ít sắt', lamps.ironOk ? 'Iron OK' : 'Low iron') +
+        box(137, lamps.calciumOk, lamps.calciumOk ? 'Đủ canxi' : 'Ít canxi', lamps.calciumOk ? 'Calcium OK' : 'Low calcium') +
+        box(269, lamps.sweetOk, lamps.sweetOk ? 'Ít ngọt' : 'Dư ngọt', lamps.sweetOk ? 'Low sweet' : 'Too sweet');
     }
   };
 
@@ -64,8 +81,15 @@
     var S = KL.svg, h = KL.ui.h;
     var st = {
       selected: { soda: true, fried: true },
+      done: {},
       msg: { vi: 'Bấm vào từng món để thêm vào hoặc bỏ bớt khỏi đĩa ăn tuần này.', en: 'Tap foods to add or remove them from this week’s plate.' }
     };
+
+    function markDone(id) {
+      if (st.done[id]) return;
+      st.done[id] = true;
+      ctx.done(id);
+    }
 
     KL.ui.addStyle('s4-nutrition-diseases',
       '.s4nd-lab .wk-btn{min-height:44px;font-weight:700}' +
@@ -103,11 +127,11 @@
           onclick: function () {
             st.selected[f.id] = !on;
             var next = lampsFor(st.selected);
-            if (next.ironOk) ctx.done('fix-iron');
-            if (next.sweetOk) ctx.done('cut-sweet');
+            if (next.ironOk) markDone('fix-iron');
+            if (next.sweetOk) markDone('cut-sweet');
             if (next.allOk) {
-              ctx.done('all-green');
-              st.msg = { vi: 'Tuyệt vời! Cả 3 đèn đều xanh: đủ sắt, đủ canxi và ít đồ ngọt béo.', en: 'Great! All 3 lamps are green: enough iron, calcium and low sweets.' };
+              markDone('all-green');
+              st.msg = { vi: 'Tuyệt vời! Cả 3 đèn đều xanh: đủ sắt, đủ canxi, ít đồ ngọt béo. Nhớ ăn thêm rau xanh, quả chín nữa nhé.', en: 'Great! All 3 lamps are green: enough iron, calcium and low sweets. Remember greens and ripe fruit too.' };
             } else {
               st.msg = { vi: (st.selected[f.id] ? 'Đã thêm: ' : 'Đã bớt: ') + f.name.vi + '.', en: (st.selected[f.id] ? 'Added: ' : 'Removed: ') + f.name.en + '.' };
             }

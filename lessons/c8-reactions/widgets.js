@@ -70,7 +70,7 @@
     { id: 'salt-dissolve', chem: false, label: { vi: 'Hoà tan muối ăn vào nước', en: 'Dissolving table salt in water' },
       why: { vi: 'Chính xác. Nước vẫn mặn, tức là muối vẫn còn trong nước. Phơi khô nước muối, con lại thu được muối.', en: 'Right. The water tastes salty, so the salt is still there. Let the salt water dry and you get the salt back.' },
       trap: { vi: 'Chưa đúng. Muối không mất đi đâu, nước vẫn mặn và phơi khô thì con thu lại được muối như cũ.', en: 'Not quite. The salt has not gone: the water is salty, and drying it gives the same salt back.' } },
-    { id: 'water-evaporate', chem: false, label: { vi: 'Quần áo ướt phơi nắng thì khô', en: 'Wet clothes dry in the sun' },
+    { id: 'water-evaporate', chem: false, label: { vi: 'Vũng nước mưa trên sân cạn dần khi trời nắng', en: 'A rain puddle on the yard dries up in the sun' },
       why: { vi: 'Đúng rồi. Nước chỉ bay hơi thành hơi nước, mà hơi nước vẫn là nước ở thể khí.', en: 'Right. The water evaporates into water vapour, which is still water, as a gas.' },
       trap: { vi: 'Chưa đúng lắm. Nước không biến thành chất khác mà chỉ chuyển thành hơi nước, vẫn là nước ở thể khí.', en: 'Not quite. The water does not become another substance; it becomes water vapour, still water as a gas.' } },
     { id: 'boil-water', chem: false, bubbles: true, label: { vi: 'Nước sôi sủi bọt trong nồi', en: 'Water bubbling as it boils in a pot' },
@@ -180,31 +180,31 @@
   };
 
   /* ------------------------------------------------------------------ SVG string kit (shared with lesson.js) */
-  var BALL = { H: { r: 12, fill: '#f8fafc', stroke: '#475569' }, O: { r: 16, fill: '#fecaca', stroke: RED },
+  var BALL = { H: { r: 13, fill: '#f8fafc', stroke: '#475569' }, O: { r: 16, fill: '#fecaca', stroke: RED },
     C: { r: 15, fill: '#cbd5e1', stroke: INK }, Cl: { r: 18, fill: '#bbf7d0', stroke: '#15803d' } };
   function f1(v) { return (+v).toFixed(1); }
-  /** One atom: <circle class="atom atom-X">; label = draw the symbol (font 16). */
+  /** One atom: <circle class="atom atom-X">; label = draw the symbol (font 21). */
   function ball(x, y, sym, label, r) {
     var b = BALL[sym], rr = r || b.r;
     return '<circle class="atom atom-' + sym + '" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + rr + '" fill="' + b.fill + '" stroke="' + b.stroke + '" stroke-width="2.5"/>' +
-      (label === false ? '' : '<text x="' + f1(x) + '" y="' + f1(y + 5.5) + '" text-anchor="middle" font-size="18" font-weight="800" fill="' + b.stroke + '">' + sym + '</text>');
+      (label === false ? '' : '<text x="' + f1(x) + '" y="' + f1(y + 7.5) + '" text-anchor="middle" font-size="21" font-weight="800" fill="' + b.stroke + '">' + sym + '</text>');
   }
   function polar(cx, cy, r, deg) { var a = deg * Math.PI / 180; return { x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) }; }
   /** A space-filling molecule centred near (cx, cy). Balls overlap a little = bonded. Supported: H2 O2 Cl2 HCl H2O CO2 CH4 C. */
   function mol(formula, cx, cy, label) {
     var f = plain(formula), s = '';
-    if (f === 'H2') return ball(cx - 10, cy, 'H', label) + ball(cx + 10, cy, 'H', label);
-    if (f === 'O2') return ball(cx - 13, cy, 'O', label) + ball(cx + 13, cy, 'O', label);
+    if (f === 'H2') return ball(cx - 12, cy, 'H', label) + ball(cx + 12, cy, 'H', label);
+    if (f === 'O2') return ball(cx - 14, cy, 'O', label) + ball(cx + 14, cy, 'O', label);
     if (f === 'Cl2') return ball(cx - 15, cy, 'Cl', label) + ball(cx + 15, cy, 'Cl', label);
-    if (f === 'HCl') return ball(cx - 16, cy, 'H', label) + ball(cx + 8, cy, 'Cl', label);
+    if (f === 'HCl') return ball(cx - 18, cy, 'H', label) + ball(cx + 9, cy, 'Cl', label);
     if (f === 'C') return ball(cx, cy, 'C', label);
     if (f === 'H2O') {
-      var a = polar(cx, cy - 4, 24, 217.75), b = polar(cx, cy - 4, 24, 322.25);
+      var a = polar(cx, cy - 4, 27, 217.75), b = polar(cx, cy - 4, 27, 322.25);
       return ball(a.x, a.y, 'H', label) + ball(b.x, b.y, 'H', label) + ball(cx, cy - 4, 'O', label);
     }
-    if (f === 'CO2') return ball(cx - 28, cy, 'O', label) + ball(cx + 28, cy, 'O', label) + ball(cx, cy, 'C', label);
+    if (f === 'CO2') return ball(cx - 29, cy, 'O', label) + ball(cx + 29, cy, 'O', label) + ball(cx, cy, 'C', label);
     if (f === 'CH4') {
-      [45, 135, 225, 315].forEach(function (d) { var p = polar(cx, cy, 25, d); s += ball(p.x, p.y, 'H', label); });
+      [45, 135, 225, 315].forEach(function (d) { var p = polar(cx, cy, 27, d); s += ball(p.x, p.y, 'H', label); });
       return s + ball(cx, cy, 'C', label);
     }
     throw new Error('no drawing for ' + formula);
@@ -284,12 +284,11 @@
       return ICON['salt-dissolve'](); // Both soluble solids use the same unlabelled particle sketch.
     },
     'water-evaporate': function () {
-      var sun = '<circle cx="70" cy="62" r="26" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>';
-      for (var k = 0; k < 8; k++) { var p = polar(70, 62, 36, k * 45), q = polar(70, 62, 48, k * 45); sun += '<path d="M' + f1(p.x) + ',' + f1(p.y) + ' L' + f1(q.x) + ',' + f1(q.y) + '" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/>'; }
-      return sun + '<path d="M130,80 L380,80" stroke="' + MUTED + '" stroke-width="3"/>' +
-        '<path d="M222,80 L196,96 L208,112 L218,104 L218,172 L294,172 L294,104 L304,112 L316,96 L290,80 Q256,96 222,80 Z" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="3" stroke-linejoin="round"/>' +
-        '<path d="M246,136 q-4,8 0,11 q4,-3 0,-11 Z M270,150 q-4,8 0,11 q4,-3 0,-11 Z" fill="' + BLUE + '"/>' +
-        '<path d="M232,66 c-6,-8 6,-12 0,-20 c-6,-8 6,-12 0,-20 M256,64 c-6,-8 6,-12 0,-20 c-6,-8 6,-12 0,-20 M280,66 c-6,-8 6,-12 0,-20 c-6,-8 6,-12 0,-20" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>';
+      var sun = '<circle cx="76" cy="58" r="24" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>';
+      for (var k = 0; k < 8; k++) { var p = polar(76, 58, 33, k * 45), q = polar(76, 58, 44, k * 45); sun += '<path d="M' + f1(p.x) + ',' + f1(p.y) + ' L' + f1(q.x) + ',' + f1(q.y) + '" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/>'; }
+      return sun + '<path d="M30,166 L370,166" stroke="' + MUTED + '" stroke-width="3"/>' +
+        '<ellipse cx="240" cy="160" rx="96" ry="18" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="3"/>' +
+        '<path d="M198,136 c-6,-10 6,-16 0,-26 c-6,-10 6,-16 0,-26 M240,132 c-6,-10 6,-16 0,-26 c-6,-10 6,-16 0,-26 M282,136 c-6,-10 6,-16 0,-26 c-6,-10 6,-16 0,-26" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>';
     },
     'boil-water': function () {
       return '<rect x="120" y="76" width="160" height="88" rx="10" fill="#cbd5e1" stroke="' + INK + '" stroke-width="3"/>' +
@@ -346,7 +345,8 @@
   function lab(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
     var props = ctx.props || {};
-    var st = { mode: props.mode === 'build' ? 'build' : 'sort', idx: 0, solved: {}, answered: false, rxn: 'water' };
+    var st = { mode: props.mode === 'build' ? 'build' : 'sort', idx: 0, solved: {}, answered: false, rxn: 'water', reported: {} };
+    function markDone(id) { if (!st.reported[id]) { st.reported[id] = true; if (ctx && ctx.done) ctx.done(id); } }
     var bs = model.create(st.rxn);
     KL.ui.addStyle('c8-reactions', '.c8r .wk-btn{min-height:48px}.c8r-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}' +
       '.c8r-pane[hidden]{display:none}.c8r-big{flex:1 1 9rem;font-weight:800}.c8r-done{margin-top:.5rem;padding:.5rem .8rem;border-radius:12px;background:#dcfce7;border:2px solid #16a34a;font-weight:700}' +
@@ -355,14 +355,13 @@
     host.appendChild(wrap);
 
     function seg(label, options, get, set, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role });
-      function draw() {
-        KL.ui.clear(box);
-        options.forEach(function (o) {
-          box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value),
-            onclick: function () { set(o.value); draw(); } }, bi(o.label)));
-        });
-      }
+      var box = h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label.vi + ' / ' + label.en });
+      var buttons = options.map(function (o) {   // built once, so the button in use keeps the keyboard focus
+        var b = h('button', { type: 'button', 'data-value': String(o.value), onclick: function () { set(o.value); draw(); } }, bi(o.label));
+        box.appendChild(b);
+        return b;
+      });
+      function draw() { buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', get() === options[i].value ? 'true' : 'false'); }); }
       draw();
       return h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
     }
@@ -397,7 +396,7 @@
     function drawSort() {
       var c = CHANGES[st.idx];
       sortG.innerHTML = ICON[c.id]();
-      sortSvg.setAttribute('aria-label', c.label.en);
+      sortSvg.setAttribute('aria-label', c.label.vi + ' / ' + c.label.en);
       KL.ui.clear(cardLabel).appendChild(bi(c.label));
       say(sortScore, { vi: 'Đã xếp đúng: ' + solvedCount() + '/' + CHANGES.length + ' thẻ', en: 'Sorted correctly: ' + solvedCount() + '/' + CHANGES.length + ' cards' });
     }
@@ -406,8 +405,8 @@
       say(sortMsg, r.text);
       if (r.ok) {
         st.solved[c.id] = true;
-        if (st.solved['boil-water'] && st.solved['vinegar-soda']) ctx.done('bubbles');
-        if (solvedCount() === CHANGES.length) { ctx.done('sort'); say(sortMsg, { vi: r.text.vi + ' Con đã xếp đúng cả ' + CHANGES.length + ' thẻ.', en: r.text.en + ' You have sorted all ' + CHANGES.length + ' cards.' }); }
+        if (st.solved['boil-water'] && st.solved['vinegar-soda']) markDone('bubbles');
+        if (solvedCount() === CHANGES.length) { markDone('sort'); say(sortMsg, { vi: r.text.vi + ' Con đã xếp đúng cả ' + CHANGES.length + ' thẻ.', en: r.text.en + ' You have sorted all ' + CHANGES.length + ' cards.' }); }
       }
       drawSort();
     }
@@ -423,15 +422,15 @@
     }
 
     /* ---------- BUILD ---------- */
-    var W = 400, H = 280;
+    var W = 400, H = 298, XR = 84, XF = 226, XP = 342;   // centres of the three zones
     var buildPane = h('div.c8r-pane', { 'data-role': 'build' });
     var bSvg = S.create(W, H, { alt: { vi: 'Ba vùng: phân tử chất phản ứng, nguyên tử rời và phân tử sản phẩm', en: 'Three zones: reactant molecules, free atoms and product molecules' } });
     var bG = el('g');
     bSvg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, rx: 14, fill: '#f8fafc' }));
-    bSvg.appendChild(el('path', { d: 'M133,52 L133,268 M267,52 L267,268', stroke: '#cbd5e1', 'stroke-width': 2.5, 'stroke-dasharray': '6 6' }));
-    bSvg.appendChild(S.biText(67, 24, { vi: 'Chất phản ứng', en: 'Reactants' }, { size: 18, weight: 800, fill: INK }));
-    bSvg.appendChild(S.biText(200, 24, { vi: 'Nguyên tử rời', en: 'Free atoms' }, { size: 18, weight: 800, fill: MUTED }));
-    bSvg.appendChild(S.biText(333, 24, { vi: 'Sản phẩm', en: 'Products' }, { size: 18, weight: 800, fill: '#15803d' }));
+    bSvg.appendChild(el('path', { d: 'M168,62 L168,286 M284,62 L284,286', stroke: '#cbd5e1', 'stroke-width': 2.5, 'stroke-dasharray': '6 6' }));
+    bSvg.appendChild(S.biText(XR + 1, 26, { vi: 'Chất phản ứng', en: 'Reactants' }, { size: 22.5, weight: 800, fill: INK }));
+    bSvg.appendChild(S.biText(XF, 26, { vi: 'Nguyên tử', en: 'Free atoms' }, { size: 22.5, weight: 800, fill: MUTED }));
+    bSvg.appendChild(S.biText(XP, 26, { vi: 'Sản phẩm', en: 'Products' }, { size: 22.5, weight: 800, fill: '#15803d' }));
     bSvg.appendChild(bG);
     var eq = h('div.wk-value', { 'data-role': 'equation' });
     var bActs = h('div.c8r-acts', { 'data-role': 'acts' });
@@ -454,32 +453,46 @@
       return { vi: 'Con bấm **Tách** (hoặc chạm vào một phân tử bên trái) để phá liên kết, rồi bấm **Ghép** để nối các nguyên tử rời thành phân tử sản phẩm.',
         en: 'Press **Take apart** (or tap a molecule on the left) to break its bonds. Then press **Join** to link free atoms into product molecules.' };
     }
-    function slotYs(n) { return n === 1 ? [160] : n === 2 ? [118, 210] : [92, 162, 232]; }
+    function slotYs(n) { return n === 1 ? [174] : n === 2 ? [128, 222] : [102, 176, 250]; }
+    /** What had the keyboard focus before a redraw: { role, formula }, or null. */
+    function focused() {
+      var a = document.activeElement, r = a && a.getAttribute ? a.getAttribute('data-role') : null;
+      return r && buildPane.contains(a) && /^(break|build|reset|react-\d)$/.test(r) ? { role: r, formula: a.getAttribute('data-formula') } : null;
+    }
+    /** Give the focus back to the same control; if it is gone, to the next useful one. */
+    function refocus(f) {
+      if (!f) return;
+      var find = function (sel) { return buildPane.querySelector(sel); };
+      var t = f.formula ? find('[data-role="' + f.role + '"][data-formula="' + f.formula + '"]') : f.role === 'reset' ? find('[data-role="reset"]') : find('[data-role^="react-"]');
+      t = t || find('[data-role="break"]') || find('[data-role="build"]') || find('[data-role="reset"]');
+      if (t) t.focus({ preventScroll: true });
+    }
     function renderBuild() {
+      var had = focused();
       var r = reaction(bs.rxn), ys = slotYs(bs.slots.length), s = '';
       bG.innerHTML = '';
       bs.slots.forEach(function (f, i) {
         if (f) {
-          var g = el('g', { 'data-role': 'react-' + i, role: 'button', tabindex: '0', 'aria-label': 'Take apart ' + f });
-          g.innerHTML = '<rect x="10" y="' + (ys[i] - 32) + '" width="114" height="64" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' + mol(f, 67, ys[i]);
+          var g = el('g', { 'data-role': 'react-' + i, role: 'button', tabindex: '0', 'aria-label': 'Tách phân tử ' + pretty(f) + ' / Take apart ' + pretty(f) });
+          g.innerHTML = '<rect x="' + (XR - 57) + '" y="' + (ys[i] - 36) + '" width="114" height="72" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' + mol(f, XR, ys[i]);
           g.addEventListener('click', function () { doBreak(i); });
           g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doBreak(i); } });
           bG.appendChild(g);
         } else {
-          s += '<rect x="22" y="' + (ys[i] - 24) + '" width="90" height="48" rx="12" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>';
+          s += '<rect x="' + (XR - 45) + '" y="' + (ys[i] - 24) + '" width="90" height="48" rx="12" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>';
         }
       });
       var atoms = [];
       ORDER.forEach(function (e) { for (var k = 0; k < (bs.free[e] || 0); k++) atoms.push(e); });
       atoms.forEach(function (e, k) {
         var row = Math.floor(k / 3), col = k % 3, inRow = Math.min(3, atoms.length - row * 3);
-        s += ball(200 + (col - (inRow - 1) / 2) * 40, 84 + row * 44, e);
+        s += ball(XF + (col - (inRow - 1) / 2) * 38, 92 + row * 44, e);
       });
       var want = expand(r.products), pys = slotYs(want.length), made = bs.made.slice();
       want.forEach(function (f, i) {
         var k = made.indexOf(f);
-        if (k >= 0) { made.splice(k, 1); s += mol(f, 333, pys[i]); }
-        else s += '<rect x="288" y="' + (pys[i] - 24) + '" width="90" height="48" rx="12" fill="none" stroke="#86efac" stroke-width="2" stroke-dasharray="5 5"/>';
+        if (k >= 0) { made.splice(k, 1); s += mol(f, XP, pys[i]); }
+        else s += '<rect x="' + (XP - 45) + '" y="' + (pys[i] - 24) + '" width="90" height="48" rx="12" fill="none" stroke="#86efac" stroke-width="2" stroke-dasharray="5 5"/>';
       });
       var extra = el('g'); extra.innerHTML = s; bG.appendChild(extra);
       KL.ui.clear(eq).appendChild(bi({ vi: equation(bs.rxn) + '   (' + r.words.vi + ')', en: equation(bs.rxn) + '   (' + r.words.en + ')' }));
@@ -491,6 +504,7 @@
         say(bDone, { vi: 'Xong! Liên kết cũ đã bị phá, liên kết mới đã hình thành, tạo ra chất mới. Số nguyên tử vẫn là ' + n0 + ', không mất, không thêm.',
           en: 'Done! The old bonds broke and new bonds formed, making new substances. The atoms are still ' + n0 + ': none lost, none added.' });
       } else bDone.hidden = true;
+      refocus(had);
     }
     function renderActs() {
       KL.ui.clear(bActs);
@@ -536,7 +550,7 @@
       bs = model.build(bs, f);
       say(bMsg, { vi: 'Đã hình thành liên kết mới: thêm 1 phân tử ' + pretty(f) + '.', en: 'New bonds formed: one more ' + pretty(f) + ' molecule.' });
       renderBuild();
-      if (model.isDone(bs)) { if (bs.rxn === 'water') ctx.done('water'); else ctx.done('more'); }
+      if (model.isDone(bs)) { if (bs.rxn === 'water') markDone('water'); else markDone('more'); }
     }
 
     function show() {

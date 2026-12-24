@@ -91,101 +91,121 @@
       tilted: false,
       hitForty: false
     };
+    var reported = {};
 
     function sync() {
       var done = tasksDone(state);
-      for (var i = 0; i < done.length; i++) ctx.done(done[i]);
+      for (var i = 0; i < done.length; i++) {
+        if (!reported[done[i]]) {
+          reported[done[i]] = true;
+          ctx.done(done[i]);
+        }
+      }
     }
 
-    function render() {
-      clear(container);
+    function flat() {
+      return Math.abs(state.tilt) < 0.001;
+    }
+
+    /* Controls are built once. Dragging only refreshes the picture and the two text lines, so the slider keeps the drag and the focus. */
+    var slider = h('input', {
+      type: 'range',
+      min: 25,
+      max: 75,
+      step: 5,
+      value: Math.round(state.t * 100),
+      'aria-label': root.KL.i18n.plain({ vi: 'Vị trí D trên AB', en: 'Position of D on AB' }),
+      oninput: function (e) {
+        state.t = Number(e.target.value) / 100;
+        if (flat()) {
+          if (Math.abs(state.t - 0.5) > 0.01) state.slid = true;
+          if (Math.abs(state.t - 0.4) < 0.01) state.hitForty = true;
+        }
+        sync();
+        update();
+      }
+    });
+    var keepBtn = h('button', {
+      type: 'button',
+      class: 'wk-btn',
+      onclick: function () {
+        state.tilt = 0;
+        update();
+      }
+    }, [bi({ vi: 'Giữ DE // BC', en: 'Keep DE // BC' })]);
+    var tiltBtn = h('button', {
+      type: 'button',
+      class: 'wk-btn',
+      onclick: function () {
+        state.tilt = state.t > 0.65 ? -0.18 : 0.18;
+        state.tilted = true;
+        sync();
+        update();
+      }
+    }, [bi({ vi: 'Làm nghiêng DE (không song song)', en: 'Tilt DE (not parallel)' })]);
+    var figBox = h('div');
+    var readout = h('div', { class: 'wk-value' });
+    var msg = h('div', { class: 'wk-msg' });
+
+    function mark(btn, on) {
+      btn.className = 'wk-btn' + (on ? ' is-active' : '');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    function say(box, text) {
+      clear(box);
+      box.appendChild(bi(text));
+    }
+
+    function letter(x, y, name, fill, anchor) {
+      return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + (anchor || 'middle') + '" font-size="21" font-weight="700" fill="' + fill + '">' + name + '</text>';
+    }
+
+    function update() {
       var t2 = Math.max(0.2, Math.min(0.85, state.t + state.tilt));
       var r = ratios(TRI.A, TRI.B, TRI.C, state.t, t2);
-
-      var controls = h('div', { class: 'wk-row' }, [
-        h('span', { class: 'wk-label' }, [bi({ vi: 'Vị trí D trên AB:', en: 'Position of D on AB:' })]),
-        h('input', {
-          type: 'range',
-          min: 25,
-          max: 75,
-          step: 5,
-          value: Math.round(state.t * 100),
-          onInput: function (e) {
-            state.t = Number(e.target.value) / 100;
-            if (Math.abs(state.t - 0.5) > 0.01) state.slid = true;
-            if (Math.abs(state.t - 0.4) < 0.01 && Math.abs(state.tilt) < 0.001) state.hitForty = true;
-            sync();
-            render();
-          }
-        })
-      ]);
-
-      var btnRow = h('div', { class: 'wk-row' }, [
-        h('button', {
-          type: 'button',
-          class: 'wk-btn' + (Math.abs(state.tilt) < 0.001 ? ' is-active' : ''),
-          onClick: function () {
-            state.tilt = 0;
-            if (Math.abs(state.t - 0.4) < 0.01) state.hitForty = true;
-            sync();
-            render();
-          }
-        }, [bi({ vi: 'Giữ DE // BC', en: 'Keep DE // BC' })]),
-        h('button', {
-          type: 'button',
-          class: 'wk-btn' + (Math.abs(state.tilt) > 0.001 ? ' is-active' : ''),
-          onClick: function () {
-            state.tilt = state.t > 0.65 ? -0.18 : 0.18;
-            state.tilted = true;
-            sync();
-            render();
-          }
-        }, [bi({ vi: 'Làm nghiêng DE (không song song)', en: 'Tilt DE (not parallel)' })])
-      ]);
+      mark(keepBtn, flat());
+      mark(tiltBtn, !flat());
 
       var strokeCol = r.parallel ? '#0f766e' : '#dc2626';
       var fillCol = r.parallel ? '#ccfbf1' : '#fee2e2';
-      var svgHtml = '<svg viewBox="0 0 400 208" style="width:100%;max-width:440px;display:block;margin:8px auto;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1">' +
+      figBox.innerHTML = '<svg viewBox="0 0 400 214" style="width:100%;max-width:440px;display:block;margin:8px auto;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1">' +
         '<polygon points="' + TRI.A.x + ',' + TRI.A.y + ' ' + TRI.B.x + ',' + TRI.B.y + ' ' + TRI.C.x + ',' + TRI.C.y + '" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/>' +
         '<polygon points="' + TRI.A.x + ',' + TRI.A.y + ' ' + r.D.x.toFixed(1) + ',' + r.D.y.toFixed(1) + ' ' + r.E.x.toFixed(1) + ',' + r.E.y.toFixed(1) + '" fill="' + fillCol + '" fill-opacity="0.7" stroke="none"/>' +
         '<line x1="' + r.D.x.toFixed(1) + '" y1="' + r.D.y.toFixed(1) + '" x2="' + r.E.x.toFixed(1) + '" y2="' + r.E.y.toFixed(1) + '" stroke="' + strokeCol + '" stroke-width="3"/>' +
         '<circle cx="' + r.D.x.toFixed(1) + '" cy="' + r.D.y.toFixed(1) + '" r="4.5" fill="' + strokeCol + '"/>' +
         '<circle cx="' + r.E.x.toFixed(1) + '" cy="' + r.E.y.toFixed(1) + '" r="4.5" fill="' + strokeCol + '"/>' +
-        '<text x="' + (TRI.A.x - 6) + '" y="' + (TRI.A.y - 6) + '" font-size="18" font-weight="700" fill="#0f172a">A</text>' +
-        '<text x="' + (TRI.B.x - 20) + '" y="' + (TRI.B.y + 18) + '" font-size="18" font-weight="700" fill="#0f172a">B</text>' +
-        '<text x="' + (TRI.C.x + 8) + '" y="' + (TRI.C.y + 18) + '" font-size="18" font-weight="700" fill="#0f172a">C</text>' +
-        '<text x="' + (r.D.x - 24) + '" y="' + (r.D.y + 6) + '" font-size="18" font-weight="700" fill="' + strokeCol + '">D</text>' +
-        '<text x="' + (r.E.x + 10) + '" y="' + (r.E.y + 6) + '" font-size="18" font-weight="700" fill="' + strokeCol + '">E</text>' +
+        letter(TRI.A.x, TRI.A.y - 7, 'A', '#0f172a') +
+        letter(TRI.B.x - 8, TRI.B.y + 14, 'B', '#0f172a', 'end') +
+        letter(TRI.C.x + 8, TRI.C.y + 14, 'C', '#0f172a', 'start') +
+        letter(r.D.x - 8, r.D.y - 5, 'D', strokeCol, 'end') +
+        letter(r.E.x + 8, r.E.y - 5, 'E', strokeCol, 'start') +
         '</svg>';
-      var figBox = h('div');
-      figBox.innerHTML = svgHtml;
 
-      var readout = h('div', { class: 'wk-value' }, [
-        bi({
-          vi: 'AD / AB = ' + fmt(r.adOverAb, true) + ' · AE / AC = ' + fmt(r.aeOverAc, true) + ' · AD / DB = ' + fmt(r.adOverDb, true) + ' · AE / EC = ' + fmt(r.aeOverEc, true),
-          en: 'AD / AB = ' + fmt(r.adOverAb, false) + ' · AE / AC = ' + fmt(r.aeOverAc, false) + ' · AD / DB = ' + fmt(r.adOverDb, false) + ' · AE / EC = ' + fmt(r.aeOverEc, false)
-        })
-      ]);
-
-      var msg = h('div', { class: 'wk-msg' }, [
-        bi({
-          vi: r.parallel
-            ? 'DE // BC: các cặp tỉ số bằng nhau đúng khít, và DE / BC = ' + fmt(r.deOverBc, true) + '.'
-            : 'DE không song song BC: tỉ số bên trái (' + fmt(r.adOverAb, true) + ') lệch khỏi bên phải (' + fmt(r.aeOverAc, true) + ').',
-          en: r.parallel
-            ? 'DE // BC: corresponding ratios match exactly, and DE / BC = ' + fmt(r.deOverBc, false) + '.'
-            : 'DE is not parallel to BC: left ratio (' + fmt(r.adOverAb, false) + ') differs from right ratio (' + fmt(r.aeOverAc, false) + ').'
-        })
-      ]);
-
-      container.appendChild(controls);
-      container.appendChild(btnRow);
-      container.appendChild(figBox);
-      container.appendChild(readout);
-      container.appendChild(msg);
+      say(readout, {
+        vi: 'AD / AB = ' + fmt(r.adOverAb, true) + ' · AE / AC = ' + fmt(r.aeOverAc, true) + ' · AD / DB = ' + fmt(r.adOverDb, true) + ' · AE / EC = ' + fmt(r.aeOverEc, true),
+        en: 'AD / AB = ' + fmt(r.adOverAb, false) + ' · AE / AC = ' + fmt(r.aeOverAc, false) + ' · AD / DB = ' + fmt(r.adOverDb, false) + ' · AE / EC = ' + fmt(r.aeOverEc, false)
+      });
+      say(msg, {
+        vi: r.parallel
+          ? 'DE // BC: các tỉ số tương ứng bằng nhau, và DE / BC = ' + fmt(r.deOverBc, true) + '.'
+          : 'DE không song song BC: AD / AB = ' + fmt(r.adOverAb, true) + ' còn AE / AC = ' + fmt(r.aeOverAc, true) + ', hai tỉ số khác nhau.',
+        en: r.parallel
+          ? 'DE // BC: matching ratios are equal, and DE / BC = ' + fmt(r.deOverBc, false) + '.'
+          : 'DE is not parallel to BC: AD / AB = ' + fmt(r.adOverAb, false) + ' but AE / AC = ' + fmt(r.aeOverAc, false) + ', so the ratios differ.'
+      });
     }
 
-    render();
+    clear(container);
+    container.appendChild(h('div', { class: 'wk-row' }, [
+      h('span', { class: 'wk-label' }, [bi({ vi: 'Vị trí D trên AB:', en: 'Position of D on AB:' })]),
+      slider
+    ]));
+    container.appendChild(h('div', { class: 'wk-row wk-seg' }, [keepBtn, tiltBtn]));
+    container.appendChild(figBox);
+    container.appendChild(readout);
+    container.appendChild(msg);
+    update();
   }
 
   widget.model = model;

@@ -58,11 +58,14 @@ const picTrash = svgOf(trashChain.items[0]), picSick = svgOf(trashChain.items[3]
 const [picFilter, picTwoGlassesChain, picBoil] = filterChain.items.map(svgOf);
 const picBin = svgOf(binChain.items[3]);
 const picHook = svgOf(steps.hook.figure);
-const picTwoGlasses = svgOf(practice.find((q) => q.id === 'p-two-glasses').figure);
+const picLidFly = svgOf(practice.find((q) => q.id === 'p-two-glasses').figure);
+const picTwoJars = svgOf(checks[1].figure);
+const picDryYard = svgOf(steps.apply.questions.find((q) => q.id === 'a-puddle').figure);
 
 /* ================= 1. the pure model ================= */
-test('the lesson validates and has the expected chains', () => {
+test('the lesson validates and has the expected chains and version', () => {
   same([...KL.validate.lesson(lesson)], []);
+  assert.equal(lesson.version, 5);
   same(chains.map((c) => c.items.length), [4, 4, 4, 3, 4]);
   assert.equal(checks.length, 2);
 });
@@ -259,12 +262,10 @@ test('scene: arrows only appear when asked, one per kind', () => {
 test('scene arrows point the right way (geometry, not just numbers)', () => {
   const one = (k, o) => { const a = arrowsOf(m.sceneSvg(Object.assign({ arrows: { [k]: true } }, o))); assert.equal(a.length, 1, k); return a[0]; };
   const sea = bbox(pathD(m.sceneSvg({}), 'sea')[0]);
-  /* evaporation: starts above the sea surface and goes UP, straight, staying over the sea */
   const ev = one('evap');
   assert.ok(ev.y1 < sea.y0 + 1 && ev.y2 < ev.y1 - 50, 'goes up from the sea: ' + JSON.stringify(ev));
   assert.equal(ev.x1, ev.x2, 'straight up');
   assert.ok(ev.x1 >= sea.x0 && ev.x1 <= sea.x1, 'over the sea');
-  /* condensation: heads for the cloud, its tip lands inside the (heavy) cloud and its tail is outside it */
   const co = one('cond', { cloud: 3 });
   const cb = cloudBox(m.sceneSvg({ cloud: 3 }));
   const cc = { x: (cb.x0 + cb.x1) / 2, y: (cb.y0 + cb.y1) / 2 };
@@ -272,10 +273,8 @@ test('scene arrows point the right way (geometry, not just numbers)', () => {
   assert.ok(inBox(co.x2, co.y2, cb, 0), 'tip is inside the cloud: ' + JSON.stringify([co, cb]));
   assert.ok(!inBox(co.x1, co.y1, cb, 0), 'tail is outside the cloud');
   assert.ok(co.y2 < co.y1 && co.x2 > co.x1, 'up and to the right');
-  /* rain: goes DOWN, straight, from below the cloud on the land side */
   const ra = one('rain');
   assert.ok(ra.y2 > ra.y1 + 30, 'goes down'); assert.equal(ra.x1, ra.x2, 'straight down'); assert.ok(ra.x1 > sea.x1, 'on the mountain side');
-  /* flow: goes toward the sea (leftwards, down along the river) and ends at/near its edge */
   const fl = one('flow');
   assert.ok(fl.x2 < fl.x1, 'goes left');
   assert.ok(distToBox(fl.x2, fl.y2, sea) < distToBox(fl.x1, fl.y1, sea), 'gets closer to the sea');
@@ -431,13 +430,42 @@ test('the filter picture: 3 layers + cotton, clear water (turbidity 0), 4 germs'
 });
 
 test('two glasses: the boiled one has no germ and a tick, the other has 4 germs', () => {
-  [picTwoGlassesChain, picTwoGlasses].forEach((svg) => kinds(svg, { germ: 4, tick: 1 }));
+  kinds(picTwoGlassesChain, { germ: 4, tick: 1 });
   kinds(picBoil, { germ: 1 });
+});
+
+test('question pictures do not draw the answer: two jars, lid and fly, dry yard, cold mirror', () => {
+  kinds(picTwoJars, { water: 2, vessel: 2, germ: 0, mud: 0, tick: 0, cross: 0 });
+  kinds(picLidFly, { water: 2, vessel: 2, lid: 1, fly: 1, germ: 0, mud: 0, tick: 0, cross: 0 });
+  const x = (cls) => /cx="(\d+)"|x="(\d+)"/.exec(picLidFly.slice(picLidFly.indexOf('class="' + cls + '"'))).slice(1).find(Boolean);
+  assert.ok(+x('lid') < 200 && +x('fly') > 200, 'the lid is on A (left), the fly on B (right)');
+  ['A', 'B'].forEach((c) => assert.equal((picLidFly.match(new RegExp('>' + c + '</text>', 'g')) || []).length, 1, 'label ' + c));
+  kinds(picDryYard, { sun: 1, 'dry-puddle': 1, cloud: 0, vap: 0, arrow: 0, water: 0 });
+  const mirror = svgOf(practice.find((q) => q.id === 'p-connect-mirror').figure);
+  assert.doesNotMatch(mirror.slice(mirror.indexOf('Water cycle')), /ngưng tụ|condens|mây|cloud/i, 'the lower box only asks');
+  assert.doesNotMatch(mirror.match(/aria-label="([^"]*)"/)[1], /mây|cloud/i);
 });
 
 test('the bin picture has 2 trash', () => kinds(picBin, { trash: 2 }));
 
 /* ================= 5. answers and structure ================= */
+/** Everything a child has read before question `id` (feedback of earlier questions, alts and words in figures included), one language. */
+function readBefore(root, id, lang) {
+  const out = [];
+  let stop = false;
+  (function walk(v, key) {
+    if (stop || v == null) return;
+    if (typeof v === 'string') { if (key === 'svg') out.push((v.match(/<text[^>]*>[^<]*/g) || []).filter((t) => !t.includes('class="' + (lang === 'vi' ? 'en' : 'vi') + '"')).map((t) => t.replace(/<[^>]*>/, '')).join(' ')); return; }
+    if (typeof v !== 'object') return;
+    if (v.id === id) { stop = true; return; }
+    if (typeof v[lang] === 'string') { out.push(v[lang]); return; }
+    Object.keys(v).forEach((k) => walk(v[k], k));
+  })(['hook', 'explore', 'why', 'summary', 'practice', 'apply'].map((k) => root[k]), '');
+  assert.ok(stop, id + ' not found');
+  return out.join(' \n ').toLowerCase();
+}
+const wordCount = (s) => s.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
+const rightOf = (q) => q.options.find((o) => o.correct).text;
 function everyMcq() {
   const qs = [];
   checks.forEach((q) => qs.push(q));
@@ -459,12 +487,19 @@ test('hook: the answer index points at an option', () => {
   assert.ok(Number.isInteger(steps.hook.answer) && steps.hook.answer >= 0 && steps.hook.answer < steps.hook.options.length);
 });
 
-test('p-cycle-order: 4 items, in the order of m.STAGES (item keywords, English text)', () => {
+test('p-cycle-order: 4 items, one full loop of m.STAGES that starts at the rain (item keywords, English text)', () => {
   const q = practice.find((x) => x.id === 'p-cycle-order');
   assert.equal(q.type, 'order'); assert.equal(q.items.length, m.STAGES.length);
-  const key = { evaporation: /evaporat/i, condensation: /condens/i, rain: /rain/i, flow: /flow/i };
-  m.STAGES.forEach((s, i) => assert.match(q.items[i].text.en, key[s], 'item ' + i + ' is ' + s));
+  const key = { evaporation: /evaporat/i, condensation: /forms a cloud/i, rain: /^rain falls/i, flow: /streams carry/i };
+  let stage = 'rain';
+  q.items.forEach((it, i) => {
+    m.STAGES.forEach((s) => assert.equal(key[s].test(it.text.en), s === stage, 'item ' + i + ' is only ' + stage));
+    stage = m.next(stage);
+  });
+  assert.equal(stage, 'rain', 'the loop closes');
   assert.ok(q.wrongFeedback && q.wrongFeedback.en);
+  assert.doesNotMatch(q.wrongFeedback.en, /evaporat|cloud|rain|stream/i, 'the hint does not list the order');
+  assert.doesNotMatch(q.wrongFeedback.vi, /bay hơi|mây|mưa|suối/i, 'the hint does not list the order');
 });
 
 test('p-connect-mirror is a connect question', () => {
@@ -496,6 +531,40 @@ test('summary links to s4-water; why has a warning callout and at most 14 blocks
   assert.ok(steps.summary.keyPoints.length >= 4);
 });
 
+test('water safety: chemicals, home-filtered water, never boil alone; water never vanishes', () => {
+  const all = everyMcq(), widgets = fs.readFileSync(path.join(__dirname, '..', 'lessons', 's4-water-cycle', 'widgets.js'), 'utf8');
+  const rest = JSON.stringify(lesson, (k, v) => (k === 'options' && Array.isArray(v) ? v.filter((o) => o.correct) : v));
+  assert.doesNotMatch(rest, /nước (đã )?mất hẳn|water is gone/i, 'only a wrong option may say the water is gone');
+  const warn = blocks.find((b) => b.type === 'callout' && b.kind === 'warning').text;
+  assert.match(warn.vi, /không uống nước đó.*hoá chất.*không uống, dù đã đun sôi.*không tự đun nước/);
+  assert.match(warn.en, /do not drink that water.*chemicals, even boiled.*Never boil water alone/);
+  assert.equal((widgets.match(/con không uống nước tự lọc/g) || []).length, 2, 'both messages after boiling say it');
+  assert.equal((widgets.match(/do not drink water you filtered yourself/g) || []).length, 2);
+  assert.doesNotMatch(widgets, /để nguội rồi uống|is ready/i, 'the game never says the filtered water may be drunk');
+  assert.ok(steps.summary.keyPoints.some((k) => /hoá chất vẫn còn/.test(k.text.vi) && /chemicals/.test(k.text.en)));
+  const well = all.find((q) => q.id === 'a-well-filter');
+  assert.match(rightOf(well).en, /other water/); well.options.filter((o) => !o.correct).forEach((o) => assert.match(o.text.en, /boil/i, 'boiling is the trap'));
+});
+
+test('short questions; the right answer is not printed before its question; same correct place as before', () => {
+  const all = everyMcq();
+  checks.forEach((q) => assert.ok(wordCount(q.prompt.vi) <= 22, q.id));
+  practice.concat(steps.apply.questions).forEach((q) => assert.ok(wordCount(q.prompt.vi) <= 25, q.id + ' ' + wordCount(q.prompt.vi)));
+  all.forEach((q) => {
+    assert.equal(q.options.findIndex((o) => o.correct), 0, q.id);
+    ['vi', 'en'].forEach((l) => {
+      assert.equal(new Set(q.options.map((o) => o.text[l])).size, 3, q.id + ' three different options');
+      if (wordCount(rightOf(q)[l]) > 2) assert.ok(!readBefore(steps, q.id, l).includes(rightOf(q)[l].toLowerCase()), q.id + ' ' + l + ' was already printed');
+    });
+  });
+});
+
+test('photos: no brick tank for the puddle question (it has its own drawing), no clear glass beside the smelly well', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'lessons', 's4-water-cycle', 'lesson.js'), 'utf8');
+  assert.doesNotMatch(src, /sunlit-puddle-brick-yard|clear-filtered-water-glass/);
+  same([...src.matchAll(/^ {2}"(?:q|at)": "([^"]+)"/gm)].map((r) => r[1]), ['p-cloud-error', 'a-endless', 'a-farm', 'steps.why.blocks.6.items.1']);
+});
+
 test('every question and card id is unique', () => {
   const ids = [].concat(checks.map((q) => q.id), practice.map((q) => q.id), steps.apply.questions.map((q) => q.id), steps.review.cards.map((c) => c.id));
   assert.equal(new Set(ids).size, ids.length, 'duplicate ids: ' + ids);
@@ -511,3 +580,166 @@ test('explore: the widget exists and every task id is completed by a ctx.done ca
   assert.equal(ids.length, 5);
   ids.forEach((id) => assert.ok(done.has(id), 'task ' + id + ' is done somewhere'));
 });
+
+/* ================= 6. Rule 91 ================= */
+/* ================= Rule 91 on every figure and the main widget states =================
+ * canvas width <= 400; VI >= 21 and EN >= 18; text width = characters x size x 0.55; 2 px from the four canvas edges; g transforms
+ * (translate, scale, rotate) measured; VI/EN lines >= 1.1 x size apart; a "vi" line always has its "en" partner and text that is the same
+ * in both languages carries no class (css/app.css hides .vi in EN mode); no two labels on top of each other in VI, EN or VI+EN mode;
+ * no label over a drawn stroke or the edge of a shape, unless a filled rect or circle painted later sits behind the label. */
+const attrOf = (tag, k) => { const x = tag.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return x ? x[1] : null; };
+const numOf = (tag, k, d) => { const v = parseFloat(attrOf(tag, k)); return Number.isNaN(v) ? d : v; };
+const mul = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3],
+  m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+const at = (m, p) => [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]];
+function matrixOf(tag, base) {
+  let m = base;
+  for (const t of (attrOf(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+    const v = t[2].trim().split(/[\s,]+/).map(Number);
+    if (t[1] === 'translate') m = mul(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+    else if (t[1] === 'scale') m = mul(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+    else if (t[1] === 'rotate') {
+      const a = v[0] * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), x = v[1] || 0, y = v[2] || 0;
+      m = mul(mul(mul(m, [1, 0, 0, 1, x, y]), [c, s, -s, c, 0, 0]), [1, 0, 0, 1, -x, -y]);
+    } else throw new Error('transform not measured: ' + t[0]);
+  }
+  return m;
+}
+const seg = (a, b) => { const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2)); return Array.from({ length: n + 1 }, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]); };
+function pathPoints(d) {   // M L H V Q T C S Z, absolute and relative
+  const out = [];
+  let p = [0, 0], start = p, ctrl = null, cub = null;
+  for (const c of d.matchAll(/([A-Za-z])([^A-Za-z]*)/g)) {
+    const up = c[1].toUpperCase(), rel = c[1] !== up, v = (c[2].match(/-?\d*\.?\d+/g) || []).map(Number), size = { M: 2, L: 2, H: 1, V: 1, Q: 4, T: 2, C: 6, S: 4, Z: 0 }[up];
+    if (size === undefined) throw new Error('path command not measured: ' + c[1]);
+    if (up === 'Z') { out.push(...seg(p, start)); p = start; continue; }
+    for (let i = 0; i < v.length; i += size) {
+      const o = p, g = (k) => [v[i + k] + (rel ? o[0] : 0), v[i + k + 1] + (rel ? o[1] : 0)];
+      let ctl = null, cb = null, to;
+      if (up === 'H') to = [v[i] + (rel ? o[0] : 0), o[1]];
+      else if (up === 'V') to = [o[0], v[i] + (rel ? o[1] : 0)];
+      else if (up === 'Q') { ctl = g(0); to = g(2); }
+      else if (up === 'T') { ctl = ctrl ? [2 * o[0] - ctrl[0], 2 * o[1] - ctrl[1]] : o; to = g(0); }
+      else if (up === 'C' || up === 'S') {
+        const s = up === 'S', a = s ? (cub ? [2 * o[0] - cub[0], 2 * o[1] - cub[1]] : o) : g(0), b = g(s ? 0 : 2); to = g(s ? 2 : 4); cb = b;
+        for (let k = 0; k <= 24; k++) { const t = k / 24, u = 1 - t; out.push([0, 1].map((j) => u * u * u * o[j] + 3 * u * u * t * a[j] + 3 * u * t * t * b[j] + t * t * t * to[j])); }
+      } else to = g(0);
+      if (up === 'M' && i === 0) start = to; else if (ctl) for (let k = 0; k <= 24; k++) { const t = k / 24, u = 1 - t; out.push([0, 1].map((j) => u * u * o[j] + 2 * u * t * ctl[j] + t * t * to[j])); }
+      else if (!cb) out.push(...seg(o, to));
+      ctrl = ctl; cub = cb; p = to;
+    }
+  }
+  return out;
+}
+function outlinePoints(kind, tag) {
+  if (kind === 'path') return pathPoints(attrOf(tag, 'd'));
+  if (kind === 'line') return seg([numOf(tag, 'x1', 0), numOf(tag, 'y1', 0)], [numOf(tag, 'x2', 0), numOf(tag, 'y2', 0)]);
+  if (kind === 'rect') {
+    const x = numOf(tag, 'x', 0), y = numOf(tag, 'y', 0), w = numOf(tag, 'width', 0), h = numOf(tag, 'height', 0);
+    return pathPoints('M' + x + ',' + y + ' H' + (x + w) + ' V' + (y + h) + ' H' + x + ' Z');
+  }
+  const rx = numOf(tag, kind === 'circle' ? 'r' : 'rx', 0), ry = numOf(tag, kind === 'circle' ? 'r' : 'ry', 0);
+  return Array.from({ length: 120 }, (_, i) => [numOf(tag, 'cx', 0) + rx * Math.cos(i * Math.PI / 60), numOf(tag, 'cy', 0) + ry * Math.sin(i * Math.PI / 60)]);
+}
+function rule91(svg, where) {   // -> list of defects
+  const errs = [], bad = (s) => errs.push(where + ': ' + s);
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  if (!vb) return [where + ': missing viewBox'];
+  const W = +vb[1], H = +vb[2];
+  if (W > 400) bad('viewBox width ' + W + ' > 400');
+  if (/&amp;amp;|NaN|undefined/.test(svg)) bad('NaN, undefined or double escape');
+  const shapes = [], texts = [], stack = [{ m: [1, 0, 0, 1, 0, 0], bi: 0 }];
+  let bi = 0, order = 0;
+  for (const tok of svg.matchAll(/<g\b([^>]*)>|<\/g>|<(rect|line|circle|ellipse|path)\b([^>]*)\/>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const top = stack[stack.length - 1];
+    order++;
+    if (tok[0] === '</g>') stack.pop();
+    else if (tok[1] !== undefined) stack.push({ m: matrixOf(tok[1], top.m), bi: /\bbi-svg\b/.test(attrOf(tok[1], 'class') || '') ? ++bi : top.bi });
+    else if (tok[2]) {
+      const m = matrixOf(tok[3], top.m), p = outlinePoints(tok[2], tok[3]).map((v) => at(m, v)), xs = p.map((v) => v[0]), ys = p.map((v) => v[1]), fill = attrOf(tok[3], 'fill');
+      const half = attrOf(tok[3], 'stroke') ? numOf(tok[3], 'stroke-width', 1) * Math.hypot(m[0], m[1]) / 2 : 0;
+      shapes.push({ order, kind: tok[2] + ' ' + (attrOf(tok[3], 'class') || fill), p, half, l: Math.min(...xs), r: Math.max(...xs), t: Math.min(...ys), b: Math.max(...ys),
+        solid: ['rect', 'circle'].includes(tok[2]) && !!fill && fill !== 'none' && attrOf(tok[3], 'fill-opacity') === null });
+    } else {
+      const a = tok[4], m = matrixOf(a, top.m), txt = tok[5].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+      if (!txt) continue;
+      if (Math.abs(m[1]) > 1e-9) { bad('turned text "' + txt + '"'); continue; }
+      const cls = (attrOf(a, 'class') || '').split(' '), fs = m[3] * numOf(a, 'font-size', 0), w = txt.length * 0.55 * fs, [x, y] = at(m, [numOf(a, 'x', 0), numOf(a, 'y', 0)]), anchor = attrOf(a, 'text-anchor') || 'start';
+      const l = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+      texts.push({ txt, y, fs, l, r: l + w, t: y - 0.76 * fs, b: y + 0.2 * fs, vi: cls.includes('vi'), en: cls.includes('en'), bi: top.bi });
+    }
+  }
+  if (stack.length !== 1) bad('<g> not balanced');
+  for (let id = 1; id <= bi; id++) {
+    const v = texts.find((t) => t.bi === id && t.vi), e = texts.find((t) => t.bi === id && t.en);
+    if (!v || !e) bad('label pair without both languages');
+    else if (e.y - v.y < 1.1 * v.fs - 1e-6) bad('VI-EN gap ' + (e.y - v.y) + ' "' + e.txt + '"');
+  }
+  texts.forEach((t) => {
+    if (t.fs < (t.en ? 18 : 21) - 1e-6) bad('font-size ' + t.fs.toFixed(1) + ' "' + t.txt + '"');
+    if ((t.vi || t.en) && !t.bi) bad('hidden in one language: vi/en class outside a pair "' + t.txt + '"');
+    if (!t.vi && !t.en && /\p{L}{2}/u.test(t.txt)) bad('word without vi/en "' + t.txt + '"');
+    if (t.l < 2) bad('left edge "' + t.txt + '" ' + t.l.toFixed(1));
+    if (t.r > W - 2) bad('right edge "' + t.txt + '" ' + t.r.toFixed(1));
+    if (t.t < 2) bad('top edge "' + t.txt + '" ' + t.t.toFixed(1));
+    if (t.b > H - 2) bad('bottom edge "' + t.txt + '" ' + t.b.toFixed(1));
+    const back = Math.max(0, ...shapes.filter((s) => s.solid && s.l <= t.l && s.r >= t.r && s.t <= t.t && s.b >= t.b).map((s) => s.order));
+    const hit = shapes.find((s) => s.order > back && s.p.some(([x, y]) => x > t.l - s.half + 1 && x < t.r + s.half - 1 && y > t.t - s.half + 1 && y < t.b + s.half - 1));
+    if (hit) bad('stroke of ' + hit.kind + ' under "' + t.txt + '"');
+  });
+  const modes = { vi: (t) => !t.en, en: (t) => !t.vi, both: () => true };
+  Object.keys(modes).forEach((k) => {
+    const on = texts.filter(modes[k]);
+    on.forEach((a, i) => on.slice(i + 1).forEach((b) => { if (!(a.r <= b.l + 1 || b.r <= a.l + 1 || a.b <= b.t + 1 || b.b <= a.t + 1)) bad('overlap (' + k + ') "' + a.txt + '" x "' + b.txt + '"'); }));
+  });
+  return errs;
+}
+function allSvgs(root) {
+  const figs = [];
+  (function walk(v, trail) {
+    if (!v || typeof v !== 'object') return;
+    Object.keys(v).forEach((k) => { if (k === 'svg' && typeof v[k] === 'string') figs.push([trail, v[k]]); else walk(v[k], trail + '.' + ((v[k] && v[k].id) || k)); });
+  })(root, 'lesson');
+  return figs;
+}
+function rule91Negatives() {
+  const svg = (inner, w) => '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>';
+  const text = (x, y, s, more) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="21"' + (more || '') + '>' + s + '</text>';
+  const pair = (enSize, enY, x) => '<g class="bi-svg"><text class="vi" x="' + (x || 100) + '" y="40" text-anchor="middle" font-size="21">Nước</text><text class="en" x="' + (x || 100) + '" y="' + enY + '" text-anchor="middle" font-size="' + enSize + '">Water</text></g>';
+  const good = (s) => assert.deepEqual(rule91(svg(s), 'good'), []), bad = (s, re, w) => assert.match(rule91(svg(s, w), 'neg').join('\n'), re);
+  good('<rect x="100" y="12" width="200" height="90" rx="8" fill="#fff" stroke="#000" stroke-width="2"/><g transform="translate(100 10)">' + pair(18, 65) + '</g>');
+  good('<line x1="20" y1="50" x2="380" y2="50" stroke="#000"/><circle cx="200" cy="50" r="24" fill="#fff"/>' + text(200, 57, '?'));
+  bad(text(15, 56, '1234'), /left edge/);
+  bad(text(385, 56, '1234'), /right edge/);
+  bad(text(200, 14, '1234'), /top edge/);
+  bad(text(200, 117, '1234'), /bottom edge/);
+  bad('<g transform="translate(180 0)"><g transform="translate(190, 0)">' + text(20, 56, '1234') + '</g></g>', /right edge/);
+  bad('<g transform="translate(0 -30)">' + text(200, 40, '1234') + '</g>', /top edge/);
+  bad('<g transform="scale(0.8)">' + text(200, 56, '1234') + '</g>', /font-size 16\.8/);
+  bad('<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="19">Nước</text><text class="en" x="100" y="70" text-anchor="middle" font-size="18">Water</text></g>', /font-size 19/);
+  bad(pair(16, 65), /font-size 16/);
+  bad(pair(18, 55), /VI-EN gap/);
+  bad(text(200, 56, '1234') + text(210, 62, '5678'), /overlap \(vi\)/);
+  bad(pair(18, 65) + text(100, 70, '1234'), /overlap \(en\)/);
+  bad(text(200, 56, '37 °C', ' class="vi"'), /hidden in one language/);
+  bad('<g class="bi-svg"><text class="vi" x="200" y="56" text-anchor="middle" font-size="21">37 °C</text></g>', /without both languages/);
+  bad(text(200, 56, 'Mưa'), /word without vi\/en/);
+  bad('<rect x="60" y="20" width="80" height="46" fill="#fff" stroke="#000" stroke-width="2"/>' + pair(18, 65), /stroke of rect/);
+  bad(text(200, 56, '1234') + '<line x1="180" y1="20" x2="220" y2="90" stroke="#000"/>', /stroke of line/);
+  bad('<path d="M150,50 q50,-10 100,0" stroke="#000"/>' + text(200, 56, '1234'), /stroke of path/);
+  bad(text(200, 56, '1234'), /width 480/, 480);
+}
+
+test('Rule 91: every lesson figure and every widget picture', () => {
+  const all = allSvgs(lesson);
+  assert.ok(all.length >= 30, 'figures found: ' + all.length);
+  const cycle = (st, tag) => all.push(['widget cycle ' + tag, m.sceneSvg({ vapour: st.vapour, cloud: st.cloud, rain: st.stage === 'rain', flow: st.stage === 'flow', cold: st.stage === 'condensation', labels: true,
+    arrows: { evap: st.stage === 'evaporation', cond: st.stage === 'condensation', rain: st.stage === 'rain', flow: st.stage === 'flow' } })]);
+  let st = m.start();
+  cycle(st, 'start');
+  ['sun', 'cool', 'cool', 'cool', 'rain', 'flow'].forEach((a, i) => { st = m.act(st, a); cycle(st, i + ' ' + a); });
+  SUBSETS.forEach((layers) => [[false, false], [true, false], [true, true]].forEach(([poured, boiled]) => all.push(['widget filter ' + layers + ' ' + poured + ' ' + boiled, m.filterSvg({ layers, poured, boiled })])));
+  assert.deepEqual(all.flatMap(([where, svg]) => rule91(svg, where)), []);
+});
+
+test('Rule 91: the checker catches every kind of defect', rule91Negatives);

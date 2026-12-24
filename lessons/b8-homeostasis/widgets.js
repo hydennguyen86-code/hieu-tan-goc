@@ -46,154 +46,193 @@
     return done;
   }
 
+  function fmtVi(n) { return String(n).replace('.', ','); }
+
+  function buildBarSvg(test, sex, value) {
+    var cfg = test === 'glucose' ? RANGES.glucose : RANGES.uricAcid;
+    var b = getBounds(test, sex);
+    var xOf = function (v) {
+      var clamped = Math.max(cfg.scaleMin, Math.min(cfg.scaleMax, v));
+      return 30 + ((clamped - cfg.scaleMin) / (cfg.scaleMax - cfg.scaleMin)) * 340;
+    };
+    var xMin = xOf(b.min);
+    var xMax = xOf(b.max);
+    var xVal = xOf(value);
+    var st = status(test, value, sex);
+    var pinColor = st === 'normal' ? '#15803d' : (st === 'high' ? '#dc2626' : '#d97706');
+    var T = KL.svg.t;
+
+    return '<svg viewBox="0 0 400 146" width="100%" style="max-width:440px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px">' +
+      T(+xMin.toFixed(1), 24, fmtVi(b.min), String(b.min), { size: 23, weight: 700, fill: '#166534', anchor: 'middle' }) +
+      T(+xMax.toFixed(1), 24, fmtVi(b.max), String(b.max), { size: 23, weight: 700, fill: '#166534', anchor: 'middle' }) +
+      '<rect x="30" y="74" width="' + Math.max(4, xMin - 30).toFixed(1) + '" height="20" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>' +
+      '<rect x="' + xMin.toFixed(1) + '" y="74" width="' + Math.max(4, xMax - xMin).toFixed(1) + '" height="20" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>' +
+      '<rect x="' + xMax.toFixed(1) + '" y="74" width="' + Math.max(4, 370 - xMax).toFixed(1) + '" height="20" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>' +
+      '<line x1="' + xVal.toFixed(1) + '" y1="66" x2="' + xVal.toFixed(1) + '" y2="104" stroke="' + pinColor + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="' + xVal.toFixed(1) + '" cy="66" r="6" fill="' + pinColor + '"/>' +
+      T(30, 132, fmtVi(cfg.scaleMin), String(cfg.scaleMin), { size: 23, fill: '#475569', anchor: 'start' }) +
+      T(370, 132, fmtVi(cfg.scaleMax) + ' ' + b.unit, cfg.scaleMax + ' ' + b.unit, { size: 23, fill: '#475569', anchor: 'end' }) +
+      '</svg>';
+  }
+
   function labReader(host, ctx) {
     var h = KL.ui.h;
     var bi = KL.ui.bi;
 
+    /* Default starts outside normal range (3.2) so 0 tasks fire on load and 5.2 (b8ho-p1) is not spoiled */
     var state = {
       test: 'glucose',
       sex: 'male',
-      value: 5.2,
-      sawNormalGlucose: true,
+      value: 3.2,
+      sawNormalGlucose: false,
       sawHighGlucose: false,
       sawFemaleUric: false
     };
+    var reported = {};
+    function markDone(id) {
+      if (!reported[id]) {
+        reported[id] = true;
+        if (ctx && ctx.done) ctx.done(id);
+      }
+    }
 
-    var stageEl = h('div', { className: 'kl-stage' });
-    var infoEl = h('div', { className: 'kl-readout' });
-    var ctrlEl = h('div', { className: 'kl-controls' });
-    host.appendChild(stageEl);
-    host.appendChild(infoEl);
-    host.appendChild(ctrlEl);
+    KL.ui.addStyle('b8-homeostasis',
+      '.ho8-lab .wk-seg button{min-height:44px}.ho8-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.6rem}' +
+      '.ho8-lab .wk-btn{min-height:44px}.ho8-lab input[type=range]{width:100%;max-width:360px}');
 
-    function recordFlags() {
+    var wrap = h('div.ho8-lab');
+    var stageEl = h('div', { class: 'kl-stage', 'data-role': 'stage', role: 'img', 'aria-label': 'Thang đo có vùng xanh là khoảng tham khảo và một cây kim / A scale with a green reference band and a pointer' });
+    var infoEl = h('div', { class: 'wk-msg', 'aria-live': 'polite', 'data-role': 'readout' });
+    var ctrlEl = h('div', { class: 'wk-controls' });
+
+    /* Segmented control 1: test type */
+    var testSeg = h('div.wk-seg', { role: 'group', 'data-role': 'test-seg', 'aria-label': 'Chọn chỉ số / Choose a test' });
+    var bGlu = h('button', { type: 'button', 'data-role': 'test-glucose', 'aria-pressed': 'true', onclick: function () { setTest('glucose'); } },
+      bi({ vi: 'Glucose máu lúc đói (mmol/L)', en: 'Fasting blood glucose (mmol/L)' }));
+    var bUric = h('button', { type: 'button', 'data-role': 'test-uric', 'aria-pressed': 'false', onclick: function () { setTest('uricAcid'); } },
+      bi({ vi: 'Uric acid máu (μmol/L)', en: 'Blood uric acid (μmol/L)' }));
+    testSeg.appendChild(bGlu);
+    testSeg.appendChild(bUric);
+
+    /* Segmented control 2: sex (visible for uric acid) */
+    var sexGroup = h('div.wk-group', { 'data-role': 'sex-group' });
+    var sexSeg = h('div.wk-seg', { role: 'group', 'data-role': 'sex-seg', 'aria-label': 'Khoảng tham khảo của nam hay nữ / Male or female reference range' });
+    var bMale = h('button', { type: 'button', 'data-role': 'sex-male', 'aria-pressed': 'true', onclick: function () { setSex('male'); } },
+      bi({ vi: 'Nam (210–420 μmol/L)', en: 'Male (210–420 μmol/L)' }));
+    var bFemale = h('button', { type: 'button', 'data-role': 'sex-female', 'aria-pressed': 'false', onclick: function () { setSex('female'); } },
+      bi({ vi: 'Nữ (150–350 μmol/L)', en: 'Female (150–350 μmol/L)' }));
+    sexSeg.appendChild(bMale);
+    sexSeg.appendChild(bFemale);
+    sexGroup.appendChild(bi({ vi: 'Khoảng tham khảo (theo SGK)', en: 'Reference range (from the textbook)' }, 'span', 'wk-label'));
+    sexGroup.appendChild(sexSeg);
+
+    /* Slider created ONCE and updated in place */
+    var valLabel = h('div', { class: 'wk-label', 'data-role': 'val-label' });
+    var slider = h('input', {
+      type: 'range',
+      'data-role': 'value-slider',
+      'aria-label': 'Giá trị ví dụ trên thang đo / Sample value on the scale',
+      min: String(RANGES.glucose.scaleMin),
+      max: String(RANGES.glucose.scaleMax),
+      step: String(RANGES.glucose.step),
+      value: String(state.value),
+      oninput: function () {
+        state.value = Number(slider.value);
+        updateView();
+      },
+      onchange: function () {
+        state.value = Number(slider.value);
+        updateView();
+        commitReading();
+      }
+    });
+    var readBtn = h('button.wk-btn', {
+      type: 'button',
+      'data-role': 'read-btn',
+      onclick: function () {
+        updateView();
+        commitReading();
+      }
+    }, bi({ vi: 'Đọc vị trí kim', en: 'Read gauge' }));
+
+    ctrlEl.appendChild(h('div.wk-group', null, [bi({ vi: 'Chọn chỉ số', en: 'Choose a test' }, 'span', 'wk-label'), testSeg]));
+    ctrlEl.appendChild(sexGroup);
+    ctrlEl.appendChild(h('div.ho8-row', null, [valLabel, slider, readBtn]));
+
+    wrap.appendChild(stageEl);
+    wrap.appendChild(infoEl);
+    wrap.appendChild(ctrlEl);
+    host.appendChild(wrap);
+
+    function commitReading() {
       var st = status(state.test, state.value, state.sex);
       if (state.test === 'glucose' && st === 'normal') state.sawNormalGlucose = true;
-      if (state.test === 'glucose' && state.value > RANGES.glucose.diabetesFast) state.sawHighGlucose = true;
+      if (state.test === 'glucose' && state.value >= RANGES.glucose.diabetesFast) state.sawHighGlucose = true;
       if (state.test === 'uricAcid' && state.sex === 'female' && st !== 'normal') state.sawFemaleUric = true;
-      tasksDone(state).forEach(function (id) {
-        if (ctx && ctx.done) ctx.done(id);
-      });
+      tasksDone(state).forEach(markDone);
     }
 
-    function drawBar() {
-      var cfg = state.test === 'glucose' ? RANGES.glucose : RANGES.uricAcid;
-      var b = getBounds(state.test, state.sex);
-      var xOf = function (v) {
-        var clamped = Math.max(cfg.scaleMin, Math.min(cfg.scaleMax, v));
-        return 30 + ((clamped - cfg.scaleMin) / (cfg.scaleMax - cfg.scaleMin)) * 320;
-      };
-      var xMin = xOf(b.min);
-      var xMax = xOf(b.max);
-      var xVal = xOf(state.value);
-      var st = status(state.test, state.value, state.sex);
-      var pinColor = st === 'normal' ? '#15803d' : (st === 'high' ? '#dc2626' : '#d97706');
-
-      stageEl.innerHTML = '<svg viewBox="0 0 380 100" width="100%" style="max-width:420px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px">' +
-        '<text x="' + xMin.toFixed(1) + '" y="22" font-size="17" font-weight="700" fill="#166534" text-anchor="middle">' + b.min + '</text>' +
-        '<text x="' + xMax.toFixed(1) + '" y="22" font-size="17" font-weight="700" fill="#166534" text-anchor="middle">' + b.max + '</text>' +
-        '<rect x="30" y="38" width="' + (xMin - 30).toFixed(1) + '" height="18" rx="3" fill="#fef3c7" stroke="#d97706" />' +
-        '<rect x="' + xMin.toFixed(1) + '" y="38" width="' + (xMax - xMin).toFixed(1) + '" height="18" fill="#dcfce7" stroke="#15803d" />' +
-        '<rect x="' + xMax.toFixed(1) + '" y="38" width="' + (350 - xMax).toFixed(1) + '" height="18" rx="3" fill="#fee2e2" stroke="#dc2626" />' +
-        '<line x1="' + xVal.toFixed(1) + '" y1="28" x2="' + xVal.toFixed(1) + '" y2="64" stroke="' + pinColor + '" stroke-width="3" />' +
-        '<circle cx="' + xVal.toFixed(1) + '" cy="28" r="5" fill="' + pinColor + '" />' +
-        '<text x="30" y="88" font-size="17" fill="#475569">' + cfg.scaleMin + '</text>' +
-        '<text x="350" y="88" font-size="17" fill="#475569" text-anchor="end">' + cfg.scaleMax + ' ' + b.unit + '</text>' +
-        '</svg>';
+    function setTest(t) {
+      state.test = t;
+      state.value = t === 'glucose' ? 3.2 : 260;
+      var cfg = t === 'glucose' ? RANGES.glucose : RANGES.uricAcid;
+      slider.setAttribute('min', String(cfg.scaleMin));
+      slider.setAttribute('max', String(cfg.scaleMax));
+      slider.setAttribute('step', String(cfg.step));
+      slider.value = String(state.value);
+      slider.setAttribute('value', String(state.value));
+      updateView();
     }
 
-    function render() {
-      drawBar();
-      KL.ui.clear(infoEl);
-      KL.ui.clear(ctrlEl);
+    function setSex(s) {
+      state.sex = s;
+      updateView();
+    }
 
+    function updateView() {
+      var cfg = state.test === 'glucose' ? RANGES.glucose : RANGES.uricAcid;
       var b = getBounds(state.test, state.sex);
       var st = status(state.test, state.value, state.sex);
-      var msgVi = '';
-      var msgEn = '';
-      if (st === 'normal') {
-        msgVi = 'Trong khoảng bình thường (' + b.min + ' – ' + b.max + ' ' + b.unit + '). Số liệu ví dụ học tập; kết quả thật cần bác sĩ tư vấn.';
-        msgEn = 'Within normal range (' + b.min + ' – ' + b.max + ' ' + b.unit + '). Educational example only; a doctor interprets real lab tests.';
-      } else if (st === 'high') {
-        msgVi = state.test === 'glucose'
-          ? 'Cao hơn khoảng bình thường (' + b.min + ' – ' + b.max + ' ' + b.unit + '). Nhịn ăn 8 giờ mà > 7 mmol/L kéo dài có nguy cơ tiểu đường — cần gặp bác sĩ, không tự dùng thuốc.'
-          : 'Cao hơn khoảng bình thường (' + b.min + ' – ' + b.max + ' ' + b.unit + '). Tăng kéo dài tăng nguy cơ viêm khớp, gout, suy thận — cần gặp bác sĩ.';
-        msgEn = state.test === 'glucose'
-          ? 'Above normal (' + b.min + ' – ' + b.max + ' ' + b.unit + '). Persistent fasting > 7 mmol/L signals diabetes risk — see a doctor; do not self-medicate.'
-          : 'Above normal (' + b.min + ' – ' + b.max + ' ' + b.unit + '). Persistent high uric acid raises gout or kidney risk — see a doctor.';
-      } else {
-        msgVi = 'Thấp hơn khoảng bình thường (' + b.min + ' – ' + b.max + ' ' + b.unit + '). Khi bất thường kéo dài cần gặp bác sĩ kiểm tra.';
-        msgEn = 'Below normal (' + b.min + ' – ' + b.max + ' ' + b.unit + '). Persistent low results should be reviewed by a doctor.';
-      }
-      infoEl.appendChild(bi({ vi: msgVi, en: msgEn }));
 
-      var row1 = h('div', { className: 'kl-row' });
-      [
-        { id: 'glucose', vi: 'Glucose máu (mmol/L)', en: 'Blood glucose (mmol/L)', def: 5.2 },
-        { id: 'uricAcid', vi: 'Uric acid máu (μmol/L)', en: 'Blood uric acid (μmol/L)', def: 300 }
-      ].forEach(function (item) {
-        var btn = h('button', { type: 'button', className: 'kl-btn' + (state.test === item.id ? ' is-active' : '') });
-        btn.appendChild(bi({ vi: item.vi, en: item.en }));
-        btn.addEventListener('click', function () {
-          state.test = item.id;
-          state.value = item.def;
-          recordFlags();
-          render();
-        });
-        row1.appendChild(btn);
-      });
-      ctrlEl.appendChild(row1);
+      bGlu.setAttribute('aria-pressed', state.test === 'glucose' ? 'true' : 'false');
+      bUric.setAttribute('aria-pressed', state.test === 'uricAcid' ? 'true' : 'false');
+      bMale.setAttribute('aria-pressed', state.sex === 'male' ? 'true' : 'false');
+      bFemale.setAttribute('aria-pressed', state.sex === 'female' ? 'true' : 'false');
+      sexGroup.hidden = state.test !== 'uricAcid';
 
-      if (state.test === 'uricAcid') {
-        var row2 = h('div', { className: 'kl-row' });
-        [
-          { id: 'male', vi: 'Nam (210 – 420 μmol/L)', en: 'Male (210 – 420 μmol/L)' },
-          { id: 'female', vi: 'Nữ (150 – 350 μmol/L)', en: 'Female (150 – 350 μmol/L)' }
-        ].forEach(function (s) {
-          var btn = h('button', { type: 'button', className: 'kl-btn' + (state.sex === s.id ? ' is-active' : '') });
-          btn.appendChild(bi({ vi: s.vi, en: s.en }));
-          btn.addEventListener('click', function () {
-            state.sex = s.id;
-            recordFlags();
-            render();
-          });
-          row2.appendChild(btn);
-        });
-        ctrlEl.appendChild(row2);
-      }
-
-      var cfg = state.test === 'glucose' ? RANGES.glucose : RANGES.uricAcid;
-      var row3 = h('div', { className: 'kl-row' });
-      row3.appendChild(bi({
-        vi: 'Giá trị ví dụ: ' + state.value + ' ' + cfg.unit,
+      KL.ui.clear(valLabel).appendChild(bi({
+        vi: 'Giá trị ví dụ: ' + fmtVi(state.value) + ' ' + cfg.unit,
         en: 'Sample value: ' + state.value + ' ' + cfg.unit
       }));
-      var input = h('input', {
-        type: 'range',
-        min: String(cfg.scaleMin),
-        max: String(cfg.scaleMax),
-        step: String(cfg.step),
-        value: String(state.value),
-        style: 'width:100%;max-width:360px'
-      });
-      input.addEventListener('input', function () {
-        state.value = Number(input.value);
-        recordFlags();
-        render();
-      });
-      row3.appendChild(input);
-      ctrlEl.appendChild(row3);
+
+      stageEl.innerHTML = buildBarSvg(state.test, state.sex, state.value);
+
+      var glu = state.test === 'glucose', msgVi, msgEn;
+      var bandVi = fmtVi(b.min) + ' – ' + fmtVi(b.max) + ' ' + b.unit + (glu ? ', đo lúc đói' : '') + ', theo SGK; mỗi phòng xét nghiệm có thể khác';
+      var bandEn = b.min + ' – ' + b.max + ' ' + b.unit + (glu ? ', measured while fasting' : '') + ', from the textbook; each lab may differ';
+      if (st === 'normal') {
+        msgVi = 'Kim nằm trong vùng xanh (' + bandVi + '). Một con số chưa nói hết về sức khoẻ.';
+        msgEn = 'The pointer is inside the green band (' + bandEn + '). One number does not tell everything about health.';
+      } else if (st === 'high') {
+        msgVi = 'Kim ở phía trên vùng xanh (' + bandVi + '). ' + (glu ? 'Lúc đói mà từ 7,0 mmol/L trở lên thì bác sĩ sẽ cho đo lại để biết chắc.' : 'Một lần đo chưa kết luận được bệnh, hãy đưa kết quả cho bác sĩ xem.');
+        msgEn = 'The pointer is above the green band (' + bandEn + '). ' + (glu ? 'A fasting reading of 7.0 mmol/L or more means a doctor will test again to be sure.' : 'One test cannot show a disease; let a doctor look at the result.');
+      } else {
+        msgVi = 'Kim ở phía dưới vùng xanh (' + bandVi + '). Đây chỉ là số ví dụ; kết quả thật thì để bác sĩ đọc.';
+        msgEn = 'The pointer is below the green band (' + bandEn + '). This is only a sample; let a doctor read real results.';
+      }
+      KL.ui.clear(infoEl).appendChild(bi({ vi: msgVi, en: msgEn }));
     }
 
-    recordFlags();
-    render();
+    updateView();
+    return { destroy: function () {} };
   }
 
   labReader.model = {
     RANGES: RANGES,
     getBounds: getBounds,
     status: status,
-    tasksDone: tasksDone
+    tasksDone: tasksDone,
+    buildBarSvg: buildBarSvg
   };
 
   KL.registerWidget('b8-homeostasis/lab-reader', labReader);

@@ -1,8 +1,10 @@
 /* [Opus] b8-ecosystem widgets: "b8-ecosystem/food-web".
  *
  * Mode "web": a rice-field food web of 7 species. Arrows point from the organism that is EATEN to the one that EATS it
- *   (the way food and energy flow). Tap a species, then "Bắt hết loài này" (remove it) or "Thả thêm loài này" (more of it):
- *   every other species shows a badge, up / down / no direct change. "Xem vòng sau" shows the next ring of effects.
+ *   (the way food and energy flow). Tap a species, then "Bắt hết loài này" (remove it) or "Thả thêm loài này" (more of it). The lab asks
+ *   how its prey (or the species that eat it, see ASK_EATERS) may change; only after the answer does every other species show a badge,
+ *   up / down / no direct change. A wrong prediction is compared and does not finish a task: the child tries another species or action
+ *   first, or starts again. "Xem vòng sau" shows the next ring of effects.
  *   "Xem chuỗi tiếp theo" highlights each food chain of the web in turn.
  * Mode "sort": one organism card at a time; the child taps producer, consumer or decomposer.
  * Everything is qualitative: no population numbers are invented.
@@ -21,6 +23,8 @@
  *   ripple(id, how)         next ring ('remove' | 'more'): only species with no direct change; 'up' | 'down' | 'mixed' | 'same'
  *   roleOf(id)              'producer' | 'consumer' | 'decomposer' | null
  *   classify(id, answer)    -> { ok, text: Bi }
+ *   askAbout(id)            { eaters: bool, ids } the neighbours of `id` the prediction question is about
+ *   expected(id, how)       'up' | 'down': the direct change of those neighbours
  *   chainText(chain, lang)  'Lúa → sâu → ếch' / 'Rice → caterpillar → frog'
  * model.draw holds SVG STRING helpers (organism icons, the whole web) that lesson.js reuses, so lesson and widget look alike.
  * Every organism icon is a <g class="org org-<id>">, so a test can count how many of each are drawn in a figure.
@@ -54,6 +58,10 @@
   var WEB_IDS = ['lua', 'sau', 'chau-chau', 'chuot', 'ech', 'ran', 'dai-bang'];
   var SORT_IDS = ['lua', 'sau', 'nam', 'ech', 'co', 'vi-khuan', 'chuot', 'dai-bang', 'chau-chau', 'ran'];
 
+  /* For these species the prediction is about the ones that eat them (rice eats nobody; the caterpillar task is about its enemy);
+   * for the others it is about their prey. */
+  var ASK_EATERS = ['lua', 'sau', 'chau-chau'];
+
   function sp(id) { return SPECIES.filter(function (s) { return s.id === id; })[0] || null; }
   function nodesOf(web) {
     var out = [];
@@ -64,11 +72,7 @@
   /* English verb agreement: 'rice' and 'grass' alone are singular */
   function v(ids, plural, single) { return ids.length === 1 && (ids[0] === 'lua' || ids[0] === 'co') ? single : plural; }
 
-  var ROLE_TEXT = {
-    producer: { vi: 'sinh vật sản xuất', en: 'a producer' },
-    consumer: { vi: 'sinh vật tiêu thụ', en: 'a consumer' },
-    decomposer: { vi: 'sinh vật phân giải', en: 'a decomposer' }
-  };
+  var SORT_HINT = { vi: 'Nó tự tạo chất hữu cơ, ăn sinh vật khác hay phân giải xác, chất thải?', en: 'Does it make its own organic matter, eat others, or break down remains and waste?' };
   var WHY = {
     lua: { vi: 'Lúa có diệp lục, dùng ánh sáng để tự tạo chất hữu cơ từ nước và khí carbon dioxide.', en: 'Rice has chlorophyll and uses light to make its own organic matter from water and carbon dioxide.' },
     co: { vi: 'Cỏ là cây xanh, tự quang hợp tạo chất hữu cơ.', en: 'Grass is a green plant: it makes its own organic matter by photosynthesis.' },
@@ -84,7 +88,7 @@
 
   /* ------------------------------------------------------------------ model */
   var model = {
-    SPECIES: SPECIES, web: WEB, WEB_IDS: WEB_IDS, SORT_IDS: SORT_IDS,
+    SPECIES: SPECIES, web: WEB, WEB_IDS: WEB_IDS, SORT_IDS: SORT_IDS, ASK_EATERS: ASK_EATERS,
     species: sp,
     name: function (id, lang) { var s = sp(id); return s ? s.name[lang || 'vi'] : id; },
     eats: function (id, web) { return (web || WEB).filter(function (e) { return e[1] === id; }).map(function (e) { return e[0]; }); },
@@ -146,31 +150,32 @@
     classify: function (id, answer) {
       var s = sp(id);
       if (!s) return { ok: false, text: { vi: 'Không có sinh vật này.', en: 'Unknown organism.' } };
-      var ok = s.role === answer, w = WHY[id], r = ROLE_TEXT[s.role];
+      var ok = s.role === answer, w = WHY[id];
       if (ok) return { ok: true, text: { vi: 'Chính xác. ' + w.vi, en: 'Right. ' + w.en } };
-      return { ok: false, text: { vi: cap(s.name.vi) + ' không phải ' + ROLE_TEXT[answer].vi + '. ' + w.vi + ' Vậy ' + s.name.vi + ' là ' + r.vi + '.',
-        en: 'Not ' + ROLE_TEXT[answer].en.replace(/^an? /, '') + '. ' + w.en + ' So it is ' + r.en + '.' } };
+      return { ok: false, text: { vi: cap(s.name.vi) + ' không thuộc nhóm này. ' + SORT_HINT.vi, en: 'Not this group. ' + SORT_HINT.en } };
     },
     chainText: function (chain, lang) {
       lang = lang || 'vi';
       return chain.map(function (id, i) { var n = model.name(id, lang); return i ? n : cap(n); }).join(' → ');
     },
-    /** Words for the effect message, e.g. { vi: 'Bắt hết rắn: ...', en: '...' }. */
+    askAbout: function (id) { var eaters = ASK_EATERS.indexOf(id) >= 0; return { eaters: eaters, ids: eaters ? model.eatenBy(id) : model.eats(id) }; },
+    expected: function (id, how) { return model.effect(id, how)[model.askAbout(id).ids[0]]; },
+    /** Words for the effect message, e.g. { vi: 'Bắt hết rắn (lúc đầu): ...', en: '...' }. */
     explain: function (id, how) {
       var e = model.effect(id, how), ups = [], downs = [];
       Object.keys(e).forEach(function (o) { if (e[o] === 'up') ups.push(o); if (e[o] === 'down') downs.push(o); });
       function list(ids, lang) { return ids.map(function (x) { return lang === 'vi' ? model.name(x, 'vi') : sp(x).pl; }).join(', '); }
       var n = sp(id).name, pl = sp(id).pl, vi, en;
       if (how === 'more') {
-        vi = 'Thêm nhiều ' + n.vi + ': ' + (ups.length ? list(ups, 'vi') + ' có thêm thức ăn nên tăng' : 'không loài nào được thêm thức ăn') +
-          (downs.length ? '; ' + list(downs, 'vi') + ' bị ăn nhiều hơn nên giảm.' : '.');
-        en = 'More ' + pl + ': ' + (ups.length ? list(ups, 'en') + v(ups, ' get more food and go up', ' gets more food and goes up') : 'no species gets more food') +
-          (downs.length ? '; ' + list(downs, 'en') + v(downs, ' get eaten more and go down.', ' gets eaten more and goes down.') : '.');
+        vi = 'Thêm nhiều ' + n.vi + ' (lúc đầu): ' + (ups.length ? list(ups, 'vi') + ' có thêm thức ăn nên có thể tăng' : 'không loài nào được thêm thức ăn') +
+          (downs.length ? '; ' + list(downs, 'vi') + ' bị ăn nhiều hơn nên có thể giảm.' : '.');
+        en = 'More ' + pl + ' (at first): ' + (ups.length ? list(ups, 'en') + v(ups, ' get more food and may go up', ' gets more food and may go up') : 'no species gets more food') +
+          (downs.length ? '; ' + list(downs, 'en') + v(downs, ' get eaten more and may go down.', ' gets eaten more and may go down.') : '.');
       } else {
-        vi = 'Bắt hết ' + n.vi + ': ' + (downs.length ? list(downs, 'vi') + ' mất nguồn thức ăn nên giảm' : 'không loài nào mất thức ăn') +
-          (ups.length ? '; ' + list(ups, 'vi') + ' bớt kẻ ăn mình nên tăng.' : '.');
-        en = 'No more ' + pl + ': ' + (downs.length ? list(downs, 'en') + v(downs, ' lose food and go down', ' loses food and goes down') : 'no species loses food') +
-          (ups.length ? '; ' + list(ups, 'en') + v(ups, ' have fewer enemies and go up.', ' has fewer eaters and goes up.') : '.');
+        vi = 'Bắt hết ' + n.vi + ' (lúc đầu): ' + (downs.length ? list(downs, 'vi') + ' mất nguồn thức ăn nên có thể giảm' : 'không loài nào mất thức ăn') +
+          (ups.length ? '; ' + list(ups, 'vi') + ' bớt kẻ ăn mình nên có thể tăng.' : '.');
+        en = 'No more ' + pl + ' (at first): ' + (downs.length ? list(downs, 'en') + v(downs, ' lose food and may go down', ' loses food and may go down') : 'no species loses food') +
+          (ups.length ? '; ' + list(ups, 'en') + v(ups, ' have fewer enemies and may go up.', ' has fewer eaters and may go up.') : '.');
       }
       return { vi: vi, en: en };
     }
@@ -287,6 +292,7 @@
         '<circle cx="20" cy="11" r="6.5" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>';
     }
   };
+
   /** Icon `id` at (cx, cy), scaled by s (1 = about 80 x 80). Extra = more attributes for the <g>. */
   function icon(id, cx, cy, s, extra) {
     return '<g class="org org-' + id + '" transform="translate(' + f1(cx) + ' ' + f1(cy) + ') scale(' + (s || 1) + ')"' + (extra || '') + '>' + ICON[id]() + '</g>';
@@ -313,18 +319,19 @@
     return '<g class="badge badge-' + kind + '"><circle cx="' + x + '" cy="' + y + '" r="12" fill="' + c + '" stroke="#fff" stroke-width="2"/>' + inner + '</g>';
   }
 
-  /* Layout of the web: eagle on top, rice at the bottom; label beside or under each icon so no arrow crosses a label. */
+  /* Layout of the web in 400 x 400: eagle on top, rice at the bottom; labels stay clear of every
+   * circle and arrow. */
   var POS = {
-    'dai-bang': { x: 250, y: 44, lx: 286, ly: 42, anchor: 'start' },
-    ran: { x: 130, y: 105, lx: 94, ly: 103, anchor: 'end' },
-    ech: { x: 70, y: 200, lx: 34, ly: 198, anchor: 'end' },
-    chuot: { x: 310, y: 200, lx: 346, ly: 198, anchor: 'start' },
-    sau: { x: 60, y: 305, lx: 60, ly: 353 },
-    'chau-chau': { x: 190, y: 255, lx: 190, ly: 203, bx: 24, by: 24 },
-    lua: { x: 210, y: 345, lx: 246, ly: 343, anchor: 'start' }
+    'dai-bang': { x: 244, y: 44, lx: 280, ly: 42, anchor: 'start' },
+    ran: { x: 132, y: 105, lx: 96, ly: 103, anchor: 'end' },
+    ech: { x: 84, y: 200, lx: 48, ly: 198, anchor: 'end' },
+    chuot: { x: 294, y: 200, lx: 330, ly: 198, anchor: 'start' },
+    sau: { x: 62, y: 312, lx: 62, ly: 368 },
+    'chau-chau': { x: 188, y: 266, lx: 184, ly: 194, bx: 24, by: 24 },
+    lua: { x: 210, y: 356, lx: 252, ly: 354, anchor: 'start' }
   };
   var R = 30, SCALE = 0.62;
-  /** The whole web as an SVG string, in a 400 x 380 box.
+  /** The whole web as an SVG string, in a 400 x 400 box.
    *  opts: { removed: id, effects: {id: kind}, chain: [ids] (highlighted), selected: id, labels: true } */
   function webSvg(opts) {
     opts = opts || {};
@@ -340,39 +347,50 @@
       s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + R + '" fill="#fff" stroke="' + (sel ? '#7c3aed' : '#cbd5e1') + '" stroke-width="' + (sel ? 4 : 2) + '"' + (dim ? ' opacity="0.4"' : '') + '/>';
       s += icon(id, p.x, p.y, SCALE, dim ? ' opacity="0.3"' : '');
       if (rm === id) s += '<path d="M' + (p.x - 22) + ',' + (p.y - 22) + ' L' + (p.x + 22) + ',' + (p.y + 22) + ' M' + (p.x + 22) + ',' + (p.y - 22) + ' L' + (p.x - 22) + ',' + (p.y + 22) + '" stroke="' + RED + '" stroke-width="5" stroke-linecap="round" class="removed"/>';
-      if (opts.labels !== false) s += T(p.lx, p.ly, model.name(id, 'vi'), model.name(id, 'en'), { size: 18, weight: 700, fill: dim ? '#94a3b8' : INK, anchor: p.anchor || 'middle' });
+      if (opts.labels !== false) s += T(p.lx, p.ly, model.name(id, 'vi'), model.name(id, 'en'), { size: 23, weight: 700, fill: dim ? '#94a3b8' : INK, anchor: p.anchor || 'middle' });
       if (opts.effects && opts.effects[id]) s += badge(p.x + (p.bx || 24), p.y + (p.by || -24), opts.effects[id]);
     });
     return s;
   }
 
-  model.draw = { icon: icon, sun: sun, drop: drop, badge: badge, arrow: arrow, link: link, web: webSvg, POS: POS, R: R, ICON: ICON };
+  model.draw = { icon: icon, sun: sun, drop: drop, badge: badge, arrow: arrow, link: link, web: webSvg, POS: POS, R: R, H: 400, ICON: ICON };
 
   /* ------------------------------------------------------------------ widget */
   function foodWeb(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
     var props = ctx.props || {};
-    var st = { mode: props.mode === 'sort' ? 'sort' : 'web', sel: 'ran', target: null, how: null, ripple: false, chainIdx: -1, seenChains: {},
+    /* plan = action whose question is open, how = action whose result is shown (after the prediction), blocked = last wrong case */
+    var st = { mode: props.mode === 'sort' ? 'sort' : 'web', sel: 'ran', plan: null, pred: null, how: null, ok: false, blocked: null, ripple: false, chainIdx: -1, seenChains: {},
       idx: 0, solved: {} };
+    var reported = {};
+    function markDone(id) {
+      if (!reported[id]) {
+        reported[id] = true;
+        if (ctx && ctx.done) ctx.done(id);
+      }
+    }
+
     KL.ui.addStyle('b8-ecosystem', '.b8e .wk-btn{min-height:48px}.b8e-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}' +
       '.b8e-pane[hidden]{display:none}.b8e-big{flex:1 1 8rem;font-weight:800}.b8e .kl-svg{max-width:460px;display:block;margin:0 auto}' +
       '.b8e svg g[data-role^="sp-"]{cursor:pointer}.b8e-legend{font-size:.85rem;font-weight:700;color:#475569;margin-top:.4rem}' +
-      '.b8e-legend .up{color:#16a34a}.b8e-legend .down{color:#dc2626}.b8e-legend .mixed{color:#ea580c}');
+      '.b8e-pred{background:#fffbeb;border:2px solid #fde68a;border-radius:12px;padding:.7rem;margin-top:.6rem}.b8e button:disabled{opacity:.5;cursor:default}.b8e-big[aria-pressed="true"]{border-color:var(--subj,#7c3aed);background:#f5f3ff}');
     var wrap = h('div.b8e');
     host.appendChild(wrap);
 
     function seg(label, options, get, set, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role });
-      function draw() {
-        KL.ui.clear(box);
-        options.forEach(function (o) {
-          box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value),
-            onclick: function () { set(o.value); draw(); } }, bi(o.label)));
-        });
-      }
+      var box = h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label.vi + ' / ' + label.en }), off = false, btns = [];
+      /* the buttons stay the same elements, so the keyboard focus is not lost after a choice */
+      options.forEach(function (o) {
+        var b = h('button', { type: 'button', 'data-value': String(o.value), onclick: function () { set(o.value); draw(); } }, bi(o.label));
+        btns.push(b); box.appendChild(b);
+      });
+      function draw() { btns.forEach(function (b, i) { b.setAttribute('aria-pressed', get() === options[i].value ? 'true' : 'false'); b.disabled = off; }); }
       draw();
-      var g = h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
+      var lab = h('span.wk-label', null, bi(label));
+      var g = h('div.wk-group', null, [lab, box]);
       g.redraw = draw;
+      g.lock = function (x) { off = x; draw(); };
+      g.ask = function (t) { KL.ui.clear(lab).appendChild(bi(t)); box.setAttribute('aria-label', t.vi + ' / ' + t.en); };
       return g;
     }
     function say(node, text) { KL.ui.clear(node).appendChild(bi(text)); }
@@ -384,113 +402,161 @@
 
     /* ---------- WEB ---------- */
     var webPane = h('div.b8e-pane', { 'data-role': 'web' });
-    var wSvg = S.create(400, 380, { alt: { vi: 'Lưới thức ăn ở ruộng lúa: lúa, sâu, châu chấu, chuột, ếch, rắn, đại bàng. Mũi tên chỉ từ sinh vật bị ăn tới sinh vật ăn nó.',
+    var wSvg = S.create(400, model.draw.H, { alt: { vi: 'Lưới thức ăn ở ruộng lúa: lúa, sâu, châu chấu, chuột, ếch, rắn, đại bàng. Mũi tên chỉ từ sinh vật bị ăn tới sinh vật ăn nó.',
       en: 'Rice-field food web: rice, caterpillar, grasshopper, rat, frog, snake, eagle. Arrows point from the eaten to the eater.' } });
-    wSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 380, rx: 14, fill: '#f8fafc' }));
-    var wG = el('g');
+    wSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: model.draw.H, rx: 14, fill: '#f8fafc' }));
+    wSvg.setAttribute('data-role', 'picture');
+    var wG = el('g', { 'data-role': 'web-picture' });
     wSvg.appendChild(wG);
-    var spSeg = seg({ vi: 'Chọn một loài (hoặc chạm vào hình)', en: 'Pick a species (or tap its picture)' },
+    var spSeg = seg({ vi: '1. Chọn một loài (hoặc chạm vào hình)', en: '1. Pick a species (or tap its picture)' },
       WEB_IDS.map(function (id) { var n = sp(id).name; return { value: id, label: { vi: cap(n.vi), en: cap(n.en) } }; }),
       function () { return st.sel; }, function (v) { pick(v); }, 'species');
-    var btnRemove = h('button.wk-btn.b8e-big', { type: 'button', 'data-role': 'remove', onclick: function () { act('remove'); } }, bi({ vi: 'Bắt hết loài này', en: 'Remove this species' }));
-    var btnMore = h('button.wk-btn.b8e-big', { type: 'button', 'data-role': 'more', onclick: function () { act('more'); } }, bi({ vi: 'Thả thêm loài này', en: 'Add more of this species' }));
+
+    var predBox = h('div.b8e-pred', { 'data-role': 'predict-box' });
+    var predSeg = seg({ vi: '3. Dự đoán', en: '3. Predict' }, [
+      { value: 'up', label: { vi: 'Có thể tăng', en: 'May rise' } },
+      { value: 'down', label: { vi: 'Có thể giảm', en: 'May fall' } },
+      { value: 'same', label: { vi: 'Không đổi', en: 'No change' } }
+    ], function () { return st.pred; }, function (v) { check(v); }, 'predict');
+    predBox.appendChild(predSeg);
+
+    var btnRemove = h('button.wk-btn.b8e-big', { type: 'button', 'data-role': 'remove', onclick: function () { act('remove'); } }, bi({ vi: '2. Bắt hết loài này', en: '2. Remove this species' }));
+    var btnMore = h('button.wk-btn.b8e-big', { type: 'button', 'data-role': 'more', onclick: function () { act('more'); } }, bi({ vi: '2. Thả thêm loài này', en: '2. Add more of this species' }));
     var btnRipple = h('button.wk-btn', { type: 'button', 'data-role': 'ripple', onclick: function () { showRipple(); } }, bi({ vi: 'Xem vòng sau', en: 'See the next ring' }));
     var btnChain = h('button.wk-btn', { type: 'button', 'data-role': 'chain', onclick: function () { nextChain(); } }, bi({ vi: 'Xem chuỗi tiếp theo', en: 'Show the next chain' }));
-    var btnReset = h('button.wk-btn', { type: 'button', 'data-role': 'reset', onclick: function () { reset(); } }, bi({ vi: 'Đặt lại', en: 'Reset' }));
+    var btnReset = h('button.wk-btn', { type: 'button', 'data-role': 'reset', onclick: function () { reset(); } }, bi({ vi: 'Làm lại từ đầu', en: 'Start again' }));
     var wInfo = h('div.wk-readout', { 'data-role': 'info' });
     var wMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-    var legend = h('div.b8e-legend', null, [bi({ vi: 'Huy hiệu: ▲ tăng, ▼ giảm, = không đổi. Mũi tên: từ con bị ăn tới con ăn nó.',
-      en: 'Badges: ▲ up, ▼ down, = no change. Arrows: from the eaten to the eater.' })]);
+    var legend = h('div.b8e-legend', null, [bi({ vi: 'Huy hiệu: ▲ có thể tăng, ▼ có thể giảm, = không đổi trực tiếp. Mũi tên: từ con bị ăn tới con ăn nó.',
+      en: 'Badges: ▲ may rise, ▼ may fall, = no direct change. Arrows: from eaten to eater.' })]);
     webPane.appendChild(wSvg);
     webPane.appendChild(h('div.wk-controls', null, [spSeg]));
     webPane.appendChild(h('div.b8e-acts', null, [btnRemove, btnMore]));
+    webPane.appendChild(predBox);
+    webPane.appendChild(wMsg);
     webPane.appendChild(h('div.b8e-acts', null, [btnRipple, btnChain, btnReset]));
     webPane.appendChild(wInfo);
-    webPane.appendChild(wMsg);
     webPane.appendChild(legend);
     wrap.appendChild(webPane);
 
-    function pick(id) { st.sel = id; spSeg.redraw(); drawWeb(); }
+    function names(ids, lang) { return ids.map(function (x) { return lang === 'vi' ? model.name(x, 'vi') : sp(x).pl; }).join(', '); }
+    /** Back to "no action chosen": no question, no result, no highlighted chain. */
+    function clearCase() { st.plan = null; st.pred = null; st.how = null; st.ok = false; st.ripple = false; st.chainIdx = -1; KL.ui.clear(wInfo); }
+    function pick(id) {
+      st.sel = id; clearCase(); spSeg.redraw(); drawPred();
+      say(wMsg, { vi: 'Con đã chọn ' + model.name(id, 'vi') + '. Bấm **Bắt hết loài này** hoặc **Thả thêm loài này** rồi dự đoán.', en: 'You picked ' + sp(id).pl + '. Press **Remove this species** or **Add more of this species**, then predict.' });
+      drawWeb();
+    }
+    function drawPred() {
+      var a = model.askAbout(st.sel), n = model.name(st.sel, 'vi'), pl = sp(st.sel).pl;
+      btnRemove.setAttribute('aria-pressed', st.plan === 'remove' ? 'true' : 'false'); btnMore.setAttribute('aria-pressed', st.plan === 'more' ? 'true' : 'false');
+      predSeg.lock(!st.plan || !!st.pred);
+      if (!st.plan) { predSeg.ask({ vi: '3. Dự đoán (con chọn việc ở bước 2 trước)', en: '3. Predict (choose an action in step 2 first)' }); return; }
+      predSeg.ask({
+        vi: '3. Dự đoán: nếu ' + (st.plan === 'remove' ? 'bắt hết ' : 'thả thêm ') + n + ', ' + (a.eaters ? 'loài ăn ' + n : 'thức ăn của ' + n) + ' (' + names(a.ids, 'vi') + ') lúc đầu có thể thế nào?',
+        en: '3. Predict: with ' + (st.plan === 'remove' ? 'no ' : 'more ') + pl + ', how may ' + (a.eaters ? 'the animals that eat them' : 'their food') + ' (' + names(a.ids, 'en') + ') change at first?' });
+    }
+    var spots = {};   // the picture is redrawn on each choice: the keyboard focus goes to the new spot
     function drawWeb() {
       var ch = st.chainIdx >= 0 ? model.chains()[st.chainIdx] : null;
-      wG.innerHTML = webSvg({ removed: st.how === 'remove' ? st.target : null, effects: st.how ? effectsOf() : null, chain: ch, selected: st.sel });
-      /* invisible tap targets over each species */
+      wG.innerHTML = webSvg({ removed: st.how === 'remove' ? st.sel : null, effects: st.how ? effectsOf() : null, chain: ch, selected: st.sel });
       WEB_IDS.forEach(function (id) {
         var p = POS[id];
-        var g = el('g', { 'data-role': 'sp-' + id, role: 'button', tabindex: '0', 'aria-label': model.name(id, 'en') }, [el('circle', { cx: p.x, cy: p.y, r: R + 4, fill: '#fff', opacity: 0 })]);
+        var g = el('g', { 'data-role': 'sp-' + id, role: 'button', tabindex: '0', 'aria-label': cap(model.name(id, 'vi')) + ' / ' + cap(model.name(id, 'en')) }, [el('circle', { cx: p.x, cy: p.y, r: R + 4, fill: '#fff', opacity: 0 })]);
         g.addEventListener('click', function () { pick(id); });
-        g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(id); } });
-        wG.appendChild(g);
+        g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(id); if (spots[id].focus) spots[id].focus(); } });
+        wG.appendChild(g); spots[id] = g;
       });
       btnRipple.disabled = !st.how;
     }
     function effectsOf() {
-      var out = {}, e = model.effect(st.target, st.how);
+      var out = {}, e = model.effect(st.sel, st.how);
       Object.keys(e).forEach(function (k) { out[k] = e[k]; });
-      if (st.ripple) { var r = model.ripple(st.target, st.how); Object.keys(r).forEach(function (k) { out[k] = r[k]; }); }
+      if (st.ripple) { var r = model.ripple(st.sel, st.how); Object.keys(r).forEach(function (k) { out[k] = r[k]; }); }
       return out;
     }
+    /** Step 2: opens the question for this species and action. The case predicted wrong last time is closed until another one is tried. */
     function act(how) {
-      st.how = how; st.target = st.sel; st.ripple = false; st.chainIdx = -1;
-      KL.ui.clear(wInfo);
-      say(wMsg, model.explain(st.target, how));
-      if (how === 'remove' && st.target === 'ran') ctx.done('snake');
-      drawWeb();
+      clearCase();
+      if (st.blocked === st.sel + ' ' + how) {
+        say(wMsg, { vi: 'Con vừa xem kết quả của việc này rồi. Con thử loài khác, việc khác, hoặc bấm **Làm lại từ đầu**.', en: 'You have just seen the result of this one. Try another species or action, or press **Start again**.' });
+      } else {
+        st.plan = how;
+        say(wMsg, { vi: 'Con trả lời câu dự đoán ở bước 3, kết quả sẽ hiện sau đó.', en: 'Answer the prediction in step 3; the result comes after that.' });
+      }
+      drawPred(); drawWeb();
+    }
+    var SAYS = { up: { vi: 'có thể tăng', en: 'may rise' }, down: { vi: 'có thể giảm', en: 'may fall' }, same: { vi: 'không đổi', en: 'no change' } };
+    /** Step 3: compares the prediction with the web, then shows the badges. */
+    function check(answer) {
+      if (!st.plan || st.pred) return;
+      st.pred = answer; st.how = st.plan;
+      st.ok = answer === model.expected(st.sel, st.how);
+      st.blocked = st.ok ? null : st.sel + ' ' + st.how;
+      var e = model.explain(st.sel, st.how), said = SAYS[answer];
+      say(wMsg, st.ok ? { vi: 'Khớp dự đoán. ' + e.vi, en: 'Your prediction fits. ' + e.en }
+        : { vi: 'Khác dự đoán: con chọn "' + said.vi + '". ' + e.vi + ' Con thử loài khác hoặc việc khác nhé.', en: 'Not as predicted: you chose "' + said.en + '". ' + e.en + ' Now try another species or action.' });
+      if (st.ok && st.how === 'remove' && st.sel === 'ran') markDone('snake');
+      drawPred(); drawWeb();
     }
     function showRipple() {
       if (!st.how) return;
       st.ripple = true;
-      var r = model.ripple(st.target, st.how), ups = [], downs = [], mixed = [];
+      var r = model.ripple(st.sel, st.how), ups = [], downs = [], mixed = [];
       Object.keys(r).forEach(function (k) { if (r[k] === 'up') ups.push(k); if (r[k] === 'down') downs.push(k); if (r[k] === 'mixed') mixed.push(k); });
-      function list(ids, lang) { return ids.map(function (x) { return lang === 'vi' ? model.name(x, 'vi') : sp(x).pl; }).join(', '); }
-      var vi = 'Vòng sau: ', en = 'Next ring: ';
+      var list = names;
+      var vi = 'Vòng sau (có thể xảy ra): ', en = 'Next ring (may happen): ';
       if (!ups.length && !downs.length && !mixed.length) { vi += 'các loài còn lại không bị ảnh hưởng thêm.'; en += 'the other species feel nothing more.'; }
       else {
         var pv = [], pe = [];
-        if (ups.length) { pv.push(list(ups, 'vi') + ' tăng'); pe.push(list(ups, 'en') + v(ups, ' go up', ' goes up')); }
-        if (downs.length) { pv.push(list(downs, 'vi') + ' giảm'); pe.push(list(downs, 'en') + v(downs, ' go down', ' goes down')); }
+        if (ups.length) { pv.push(list(ups, 'vi') + ' có thể tăng'); pe.push(list(ups, 'en') + v(ups, ' may go up', ' may go up')); }
+        if (downs.length) { pv.push(list(downs, 'vi') + ' có thể giảm'); pe.push(list(downs, 'en') + v(downs, ' may go down', ' may go down')); }
         if (mixed.length) { pv.push(list(mixed, 'vi') + ' bị kéo cả hai chiều'); pe.push(list(mixed, 'en') + ' are pulled both ways'); }
-        vi += pv.join('; ') + '. Một loài thay đổi kéo theo cả những loài không ăn trực tiếp với nó.';
-        en += pe.join('; ') + '. One change spreads to species that never eat it or get eaten by it.';
+        vi += pv.join('; ') + '. Một loài thay đổi có thể kéo theo cả những loài không ăn trực tiếp với nó.';
+        en += pe.join('; ') + '. One change can spread to species that never eat it directly.';
       }
-      if (st.how === 'remove' && (st.target === 'sau' || st.target === 'chau-chau')) {
-        vi += ' Lúa bớt một kẻ ăn, nhưng chuột và loài sâu bọ còn lại tăng lên lại ăn lúa.';
-        en += ' The rice loses one eater, but the rats and the other insect grow and eat the rice.';
-        ctx.done('pest');
+      if (st.how === 'remove' && (st.sel === 'sau' || st.sel === 'chau-chau')) {
+        vi += ' Lúa bớt một kẻ ăn, nhưng chuột và loài sâu bọ còn lại có thể tăng lên rồi ăn lúa.';
+        en += ' Rice loses one eater, but rats and the other insect may grow and eat the rice.';
+        if (st.ok && st.sel === 'sau') markDone('pest');
       }
+      if (!st.ok) { vi += ' Lúc nãy con đoán chưa khớp, nên hãy thử loài khác trước rồi quay lại.'; en += ' Your prediction did not fit, so try another species first and then come back.'; }
       say(wMsg, { vi: vi, en: en });
       drawWeb();
     }
     function nextChain() {
       var all = model.chains();
-      st.chainIdx = (st.chainIdx + 1) % all.length;
-      st.how = null; st.ripple = false;
+      var next = (st.chainIdx + 1) % all.length;
+      clearCase();
+      st.chainIdx = next;
+      drawPred();
       st.seenChains[st.chainIdx] = true;
       var c = all[st.chainIdx];
       KL.ui.clear(wInfo).appendChild(bi({ vi: 'Chuỗi ' + (st.chainIdx + 1) + '/' + all.length + ': ' + model.chainText(c, 'vi'),
         en: 'Chain ' + (st.chainIdx + 1) + '/' + all.length + ': ' + model.chainText(c, 'en') }, 'span', 'wk-value'));
-      var top = c[c.length - 1];
-      say(wMsg, { vi: 'Chuỗi này có ' + c.length + ' mắt xích. Ở đây ' + model.name(top, 'vi') + ' là sinh vật tiêu thụ bậc ' + (c.length - 1) + '.',
-        en: 'This chain has ' + c.length + ' links. Here the ' + model.name(top, 'en') + ' is a consumer of order ' + (c.length - 1) + '.' });
-      if (Object.keys(st.seenChains).length === all.length) ctx.done('chains');
+      say(wMsg, { vi: 'Chuỗi này có ' + c.length + ' mắt xích, bắt đầu từ sinh vật sản xuất là lúa.',
+        en: 'This chain has ' + c.length + ' links, starting from rice as the producer.' });
+      if (Object.keys(st.seenChains).length === all.length) markDone('chains');
       drawWeb();
     }
     function reset() {
-      st.how = null; st.ripple = false; st.chainIdx = -1;
-      KL.ui.clear(wInfo);
+      clearCase();
+      st.blocked = null;
+      drawPred();
       say(wMsg, introWeb());
       drawWeb();
     }
     function introWeb() {
-      return { vi: 'Con chọn một loài, rồi bấm **Bắt hết loài này** hoặc **Thả thêm loài này** để xem các loài khác tăng hay giảm. Bấm **Xem chuỗi tiếp theo** để tìm các chuỗi thức ăn trong lưới.',
-        en: 'Pick a species, then press **Remove this species** or **Add more of this species** to see which others go up or down. Press **Show the next chain** to find the food chains in the web.' };
+      return { vi: 'Con chọn một loài, chọn **bắt hết** hoặc **thả thêm**, rồi dự đoán trước khi thấy kết quả. Bấm **Xem chuỗi tiếp theo** để tìm các chuỗi thức ăn.',
+        en: 'Pick a species, choose **remove** or **add more**, then predict before you see the result. Press **Show the next chain** to find the food chains.' };
     }
 
     /* ---------- SORT ---------- */
     var sortPane = h('div.b8e-pane', { 'data-role': 'sort' });
     var sSvg = S.create(400, 200, { alt: { vi: 'Hình một sinh vật', en: 'A picture of an organism' } });
     sSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 200, rx: 14, fill: '#f8fafc' }));
-    var sG = el('g');
+    sSvg.setAttribute('data-role', 'picture');
+    var sG = el('g', { 'data-role': 'card-picture' });
     sSvg.appendChild(sG);
     var cardLabel = h('div.wk-value', { 'data-role': 'card' });
     var sMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'smsg' });
@@ -512,7 +578,7 @@
     function drawSort() {
       var id = SORT_IDS[st.idx], n = sp(id).name;
       sG.innerHTML = icon(id, 200, 96, 1.9);
-      sSvg.setAttribute('aria-label', n.en);
+      sSvg.setAttribute('aria-label', cap(n.vi) + ' / ' + cap(n.en));
       KL.ui.clear(cardLabel).appendChild(bi({ vi: cap(n.vi), en: cap(n.en) }));
       say(sScore, { vi: 'Đã xếp đúng: ' + solvedCount() + '/' + SORT_IDS.length + ' thẻ', en: 'Sorted correctly: ' + solvedCount() + '/' + SORT_IDS.length + ' cards' });
     }
@@ -521,7 +587,7 @@
       say(sMsg, r.text);
       if (r.ok) {
         st.solved[id] = true;
-        if (solvedCount() === SORT_IDS.length) { ctx.done('sort'); say(sMsg, { vi: r.text.vi + ' Con đã xếp đúng cả ' + SORT_IDS.length + ' thẻ.', en: r.text.en + ' You have sorted all ' + SORT_IDS.length + ' cards.' }); }
+        if (solvedCount() === SORT_IDS.length) { markDone('sort'); say(sMsg, { vi: r.text.vi + ' Con đã xếp đúng cả ' + SORT_IDS.length + ' thẻ.', en: r.text.en + ' You have sorted all ' + SORT_IDS.length + ' cards.' }); }
       }
       drawSort();
     }
@@ -540,6 +606,7 @@
       webPane.hidden = st.mode !== 'web';
       sortPane.hidden = st.mode !== 'sort';
     }
+    drawPred();
     say(wMsg, introWeb());
     drawWeb();
     say(sMsg, { vi: 'Sinh vật này tự tạo chất hữu cơ, ăn sinh vật khác, hay phân giải xác và chất thải?', en: 'Does this organism make its own organic matter, eat other organisms, or break down remains and waste?' });

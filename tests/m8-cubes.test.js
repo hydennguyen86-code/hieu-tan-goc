@@ -295,7 +295,7 @@ test('sumParts: a^3 and b^3 sit in opposite corners of (a + b)^3, the 6 mixed bl
 });
 
 test('mentalCube: the four parts add up to n^3 for every n in MENTAL (and 1..120)', () => {
-  same(M.MENTAL, [11, 9, 21, 19, 101, 99]);
+  same(M.MENTAL, [11, 9, 31, 19, 101, 99]);
   const ns = M.MENTAL.concat(Array.from({ length: 120 }, (_, i) => i + 1));
   ns.forEach((n) => {
     const mc = M.mentalCube(n);
@@ -580,17 +580,24 @@ test('c-sum: (x + 2)(x^2 - 2x + 4) = x^3 + 8 and the distractors are wrong', () 
   q.options.filter((o) => !o.correct).forEach((o) => assert.ok(!textsEqual(T(o), prompt), 'distractor differs: ' + T(o)));
 });
 
-test('p-forget: (x + 2)^3 is x^3 + 6x^2 + 12x + 8, not x^3 + 8', () => {
+test('p-forget: Lan writes 9x for 27x in (x + 3)^3; exactly one term is wrong and it is the marked one', () => {
   const q = practiceOf('p-forget'), ok = correctOption(q);
   assert.equal(q.kind, 'find-error');
-  const claim = q.prompt.en.match(/writes (.+?) =/)[1];
-  assert.equal(claim, '(x + 2)³');
-  assert.ok(!textsEqual(claim, 'x³ + 8'), 'Lan is wrong');
-  const poly = (o) => (T(o).match(/it is (.+)$/) || [])[1];
-  assert.ok(poly(ok) && textsEqual(poly(ok), claim));
-  assert.ok(textsEqual(poly(ok), 'x³ + 6x² + 12x + 8'));
-  q.options.filter((o) => !o.correct && poly(o)).forEach((o) => assert.ok(!textsEqual(poly(o), claim), 'distractor differs: ' + T(o)));
-  assert.equal(q.options.filter((o) => poly(o)).length, 3);
+  for (const lang of ['vi', 'en']) {
+    const [, claim, sum] = q.prompt[lang].match(/(\(x \+ 3\)³) = ([^.]+)\./);
+    assert.ok(!textsEqual(claim, sum), 'Lan is wrong');
+    const right = [1, 9, 27, 27], written = sum.split(' + ');
+    assert.ok(textsEqual(claim, 'x³+9x²+27x+27'));
+    const terms = ['x³', '9x²', '27x', '27'], bad = written.filter((t, i) => !textsEqual(t, terms[i]));
+    assert.equal(written.length, right.length); same(bad, ['9x']);
+    const named = q.options.map((o) => (o.text[lang].match(/(?:Hạng tử|The term) (.+)$/) || [])[1]);
+    same(named, ['9x', undefined, '9x²', '27']);
+    named.forEach((t, i) => { if (t) { assert.ok(written.includes(t)); assert.equal(bad.includes(t), q.options[i].correct === true, t); } });
+  }
+  assert.ok(ok);
+  // the numbers of the feedback: x = 1
+  assert.equal((1 + 3) ** 3, 64); assert.equal(1 + 9 + 9 + 27, 46);
+  assert.ok(q.options[1].feedback.en.includes('= 64') && q.options[1].feedback.en.includes('= 46'));
 });
 
 test('p-minus: (2x - 1)^3 = 8x^3 - 12x^2 + 6x - 1', () => {
@@ -610,22 +617,37 @@ test('p-sort: each expression is equal to its bucket identity (and to no other b
   const ids = q.buckets.map((b) => b.id);
   ids.forEach((i) => ids.forEach((j) => { if (i < j) assert.ok(!fnsEqual(fn[i], fn[j]), 'buckets ' + i + ' and ' + j + ' are different expressions'); }));
   assert.equal(q.items.length, 6);
-  q.items.forEach((it) => {
-    const f = toFn(it.text.en);
-    ids.forEach((id) => assert.equal(fnsEqual(f, fn[id]), id === it.bucket, it.text.en + ' vs bucket ' + id));
+  /* what a and b are in each item: the item must equal its bucket form for that a, b and no other bucket form */
+  const AB = [['x', '5'], ['2', 'x'], ['x', '4'], ['x', '5'], ['3x', '1'], ['5', 'x']], forms = {};
+  q.buckets.forEach((b) => { forms[b.id] = b.label.en; });
+  const put = (form, a, b) => form.replace(/[ab]/g, (c) => '(' + (c === 'a' ? a : b) + ')');
+  same(q.items.map((i) => i.bucket), ['plus', 'minus', 'sum', 'diff', 'plus', 'sum']);
+  q.items.forEach((it, i) => {
+    assert.equal(it.text.vi, it.text.en);
+    ids.forEach((id) => assert.equal(textsEqual(it.text.en, put(forms[id], ...AB[i])), id === it.bucket, it.text.en + ' vs bucket ' + id));
     assert.ok(it.feedback && it.feedback.en && it.feedback.vi, 'item feedback');
+    // the closed form named in the feedback is the same expression, in both languages
+    ['vi', 'en'].forEach((l) => { const f = it.feedback[l].match(/(?:đây là|this is|tích bằng|product is) ([^.]+)\.$/); assert.ok(f, it.feedback[l]); assert.ok(textsEqual(f[1], it.text.en), it.feedback[l]); });
+    // not one of the letter formulas printed in the map or the chains
+    assert.ok(!/[ab]/.test(it.text.en), 'the item uses x, not the formula itself');
   });
   ids.forEach((id) => assert.ok(q.items.filter((i) => i.bucket === id).length >= 1, 'bucket ' + id + ' is used'));
 });
 
-test('p-swap: putting -b for b in (a + b)^3 gives (a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3', () => {
+test('p-swap: b^3 - a^3 is computed for every option; only the marked one is equal', () => {
   const q = practiceOf('p-swap'), ok = correctOption(q);
   assert.equal(q.kind, 'what-if');
-  assert.ok(holds(T(ok)), 'right option is a true identity: ' + T(ok));
-  q.options.filter((o) => !o.correct).forEach((o) => assert.ok(!holds(T(o)), 'wrong option is not an identity: ' + T(o)));
-  // substitution really produces the correct option from (a + b)^3
-  const sub = (a, b) => (a + -b) ** 3;
-  POINTS.forEach((p) => assert.equal(sub(p.a, p.b), val(toFn(T(ok).split('=')[1]), p)));
+  for (const lang of ['vi', 'en']) {
+    assert.ok(q.prompt[lang].includes('b³ − a³')); const given = q.prompt[lang].match(/a³ − b³ = \(a − b\)\(a² \+ ab \+ b²\)/);
+    assert.ok(given && holds(given[0]), 'the identity given in the question is true');
+    same(q.options.map((o) => textsEqual(o.text[lang], 'b³ − a³')), q.options.map((o) => o.correct === true));
+  }
+  // values quoted in the feedback, at a = 2, b = 1
+  const at = (t) => toFn(t)(2, 1, 0);
+  same(q.options.map((o) => at(T(o))), [-7, 7, -3, 9]); assert.equal(at(T(ok)), 1 - 8);
+  assert.ok(q.options[1].feedback.en.includes('−7') && q.options[1].feedback.en.includes('is 7.')); assert.ok(q.options[2].feedback.en.includes('−3') && q.options[2].feedback.en.includes('−7'));
+  assert.ok(textsEqual(T(q.options[3]), 'a³ + b³'), 'the last option is the sum of two cubes');
+  assert.ok(textsEqual('b² + ba + a²', 'a² + ab + b²'));
 });
 
 test('p-layer: the layer a thick has volume a(a + b)^2 = a(a^2 + 2ab + b^2); kind is connect', () => {
@@ -650,6 +672,8 @@ test('p-mixup: x^3 - 8 = (x - 2)(x^2 + 2x + 4), Ha wrote x^2 + 4x + 4', () => {
   q.options.filter((o) => second(o)).forEach((o) => assert.equal(textsEqual('(x-2)(' + second(o) + ')', lhs), o.correct === true, 'second bracket ' + second(o)));
   const first = q.options.find((o) => /first bracket must be (.+)$/.test(T(o)));
   assert.ok(first && !first.correct);
+  same([q.options[3].text.en, q.options[3].text.vi], ['Nothing is wrong', 'Không sai chỗ nào']); // the option gives no reason
+  same([0, 1].map((x) => [x ** 3 - 8, (x - 2) * (x + 2) ** 2]), [[-8, -8], [-7, -9]]); // the two trials in its feedback
   assert.ok(!textsEqual('(x+2)(x²+4x+4)', lhs));
   // x^2 + 4x + 4 is (x + 2)^2, which is what Ha mixed up
   assert.ok(textsEqual('x²+4x+4', '(x+2)²'));
@@ -666,6 +690,7 @@ test('p-21: 21^3 = 9261 = 8000 + 1200 + 60 + 1; each common error is a real slip
   assert.equal(8000 + 1, 8001); assert.equal(8000 + 400 + 60 + 1, 8461); assert.equal(8000 + 1200 + 1, 9201); assert.equal(19 ** 3, 6859);
   q.commonErrors.forEach((e) => assert.ok(e.feedback && e.feedback.en && e.feedback.vi, 'feedback for ' + e.value));
   assert.ok(q.wrongFeedback.en && q.wrongFeedback.vi);
+  assert.ok(q.prompt.vi.includes('21 dm') && q.prompt.en.includes('21 dm')); same(q.unit, { vi: 'dm³', en: 'dm³' });
 });
 
 test('p-order: the steps for x^3 - 27 in order; the last line is (x - 3)(x^2 + 3x + 9) = x^3 - 27', () => {
@@ -697,16 +722,15 @@ test('a-shell: growing a 10 cm cube by 1 cm adds 331 cm^3 = 3a^2b + 3ab^2 + b^3'
   assert.ok(q.wrongFeedback.en && q.wrongFeedback.vi);
 });
 
-test('a-rubik: (4 - 2)(16 + 8 + 4) = 56 is the right option and matches the picture; each distractor is honest arithmetic that is not 56', () => {
+test('a-rubik: (4 - 2)(16 + 8 + 4) evaluates to 56 and matches the picture; each distractor evaluates to a distinct wrong value', () => {
   const q = applyOf('a-rubik'), ok = correctOption(q);
   assert.equal(q.kind, 'real-world'); assert.ok(q.figure && q.figure.svg && q.figure.alt);
-  const parts = (o) => { const [l, r] = T(o).split(' = '); return [l, Number(r)]; };
-  const [l, r] = parts(ok);
-  assert.equal(r, 56); assert.equal(toFn(l)(0, 0, 0), 56); assert.equal(r, 4 ** 3 - 2 ** 3);
+  const valOf = (o) => toFn(T(o))(0, 0, 0);
+  const r = valOf(ok);
+  assert.equal(r, 56); assert.equal(r, 4 ** 3 - 2 ** 3);
   assert.equal(P.rubik.boxes.reduce((t, b) => t + vol(b), 0), r, 'the figure leaves 56 cubes');
-  q.options.forEach((o) => { const [ll, rr] = parts(o); assert.equal(toFn(ll)(0, 0, 0), rr, 'arithmetic of ' + T(o) + ' is honest'); });
-  q.options.filter((o) => !o.correct).forEach((o) => assert.notEqual(parts(o)[1], 56));
-  assert.equal(new Set(q.options.map((o) => parts(o)[1])).size, q.options.length, 'distinct results');
+  q.options.filter((o) => !o.correct).forEach((o) => assert.notEqual(valOf(o), 56));
+  assert.equal(new Set(q.options.map(valOf)).size, q.options.length, 'distinct results');
   assert.equal(M.checkDiff(4, 2).right, 56);
 });
 
@@ -786,7 +810,7 @@ test('summary.links point at m8-identities (and m8-polynomials) and the manifest
   const node = KL.nodes && KL.nodes['m8-cubes'];
   assert.ok(node, 'm8-cubes is in the manifest');
   assert.ok((node.prerequisites || []).includes('m8-identities'));
-  assert.equal(lesson.id, 'm8-cubes'); assert.equal(lesson.version, 4);
+  assert.equal(lesson.id, 'm8-cubes'); assert.equal(lesson.version, 5);
 });
 
 test('review cards and videos: unique ids, both languages present', () => {
@@ -814,3 +838,274 @@ test('the sign labels sit beside their matching power rows', () => {
     assert.ok(m[2].endsWith(i === 1 ? '+' : '−'));
   });
 });
+
+/* ================= 7. The widget played for real, and rule 91 ================= */
+/** Mọi chuỗi vi / en và chữ trong hình của một đối tượng. */
+const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+function allStrings(o, out) {
+  out = out || [];
+  if (typeof o === 'string') { if (o.indexOf('<svg') === 0) [...o.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].forEach((m) => out.push(unesc(m[1].replace(/<[^>]+>/g, '')))); else out.push(o); }
+  else if (o && typeof o === 'object') Object.keys(o).forEach((k) => { if (['id', 'url', 'type', 'kind', 'source'].indexOf(k) < 0) allStrings(o[k], out); });
+  return out;
+}
+
+/* ---------- DOM tối thiểu để bấm thí nghiệm thật trong Node ---------- */
+function openWidget(id, file) {
+  function node(tag) {
+    return { tag, attrs: {}, kids: [], on: {}, style: {}, disabled: false, value: '',
+      get firstChild() { return this.kids[0] || null; },
+      set textContent(v) { this.kids = [{ txt: String(v) }]; },
+      get textContent() { return this.kids.map((k) => (k.txt !== undefined ? k.txt : k.textContent)).join(''); },
+      set className(v) { this.attrs.class = v; }, get className() { return this.attrs.class || ''; },
+      setAttribute(k, v) { this.attrs[k] = String(v); }, getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },
+      removeAttribute(k) { delete this.attrs[k]; },
+      appendChild(c) { this.kids.push(c); return c; }, insertBefore(c, b) { this.kids.splice(Math.max(0, this.kids.indexOf(b)), 0, c); return c; },
+      removeChild(c) { this.kids.splice(this.kids.indexOf(c), 1); return c; },
+      addEventListener(e, f) { (this.on[e] = this.on[e] || []).push(f); },
+      querySelector() { return null; },
+      fire(e) { (this.on[e] || []).slice().forEach((f) => f({ target: this, currentTarget: this, preventDefault() {}, key: '' })); } };
+  }
+  const doc = { createElement: node, createElementNS: (ns, t) => node(t), createTextNode: (s) => ({ txt: String(s) }), getElementById: () => null };
+  const ctx = { document: doc, console }; ctx.window = ctx; ctx.globalThis = ctx;
+  const reg = {}, bi = (b, tag, cls) => {
+    const n = node(tag || 'span'); n.className = ('bi ' + (cls || '')).trim();
+    if (typeof b === 'string') b = { vi: b, en: b };
+    [['vi', b.vi], ['en', b.en]].forEach(([k, s]) => { const x = node('span'); x.className = k; x.textContent = s; n.appendChild(x); });
+    n.isBi = b; return n;
+  };
+  const flat = (el, c) => { if (Array.isArray(c)) c.forEach((x) => flat(el, x)); else if (c != null && c !== false) el.appendChild(typeof c === 'object' ? c : { txt: String(c) }); };
+  ctx.KL = { registerWidget: (k, f) => { reg[k] = f; }, widgets: reg, i18n: { plain: (b) => (typeof b === 'string' ? b : b.vi), strip: (s) => String(s || '') },
+    ui: { bi, addStyle() {}, clear(n) { n.kids = []; return n; }, h(spec, a, kids) {
+      const p = spec.split('.'), n = node(p[0] || 'div'); if (p.length > 1) n.className = p.slice(1).join(' ');
+      Object.keys(a || {}).forEach((k) => { const v = a[k]; if (v == null || v === false) return; if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v); else if (k === 'text') n.textContent = v; else n.setAttribute(k, v === true ? '' : v); });
+      flat(n, kids); return n;
+    } } };
+  const vm = require('node:vm'); vm.createContext(ctx);
+  ['js/svg.js', file].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'), ctx));
+  const host = node('div'), done = [];
+  reg[id](host, { done: (t) => done.push(t) });
+  const all = (f, n, out) => { out = out || []; n = n || host; if (n.tag && f(n)) out.push(n); (n.kids || []).forEach((k) => all(f, k, out)); return out; };
+  const label = (n) => { const b = all((x) => x.isBi, n)[0]; return b ? b.isBi : { vi: n.textContent, en: n.textContent }; };
+  const ser = (n) => (n.txt !== undefined ? n.txt.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    : '<' + n.tag + Object.keys(n.attrs).map((k) => ' ' + k + '="' + n.attrs[k] + '"').join('') + '>' + n.kids.map(ser).join('') + '</' + n.tag + '>');
+  const w = { host, done, all, label, buttons: () => all((n) => n.tag === 'button'),
+    button(s, lang) { return w.buttons().find((b) => label(b)[lang || 'vi'] === s); },
+    click(s, lang) { const b = w.button(s, lang); assert.ok(b, 'không có nút "' + s + '", chỉ có: ' + w.buttons().map((x) => label(x)[lang || 'vi']).join(' | ')); assert.ok(!b.disabled, 'nút bị khoá: ' + s); b.fire('click'); },
+    svgs: () => all((n) => n.tag === 'svg').map(ser), words: () => all((n) => n.isBi).map((n) => n.isBi) };
+  return w;
+}
+
+/* ---------- Luật 91: đo MỌI hình của bài và các trạng thái chính của thí nghiệm. Khung rộng ≤ 400; chữ VI ≥ 21, EN và chữ chung ≥ 18;
+ * bề rộng chữ ước lượng 0,55 × cỡ × số kí tự; chừa 2 px ở cả bốn mép; cộng dồn <g transform>; chữ giống nhau ở hai tiếng không mang lớp vi / en
+ * (nếu không thì mất ở chế độ chỉ tiếng Anh); hai nhãn không đè nhau ở cả ba chế độ; không nét vẽ hay khung nào chạy qua chữ. ---------- */
+const VN91 = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
+const mul91 = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
+function path91(d) {   // M L H V Z, tuyệt đối và tương đối, mỗi 2 px một điểm
+  const out = [], tk = d.match(/[a-zA-Z]|-?\d*\.?\d+/g) || []; let i = 0, c = '', x = 0, y = 0, sx = 0, sy = 0, sub = [];
+  const n = () => { const v = +tk[i++]; assert.ok(Number.isFinite(v), 'số trong path ' + d); return v; };
+  const to = (a, b) => { const k = Math.max(2, Math.ceil(Math.hypot(a - x, b - y) / 2)), p = x, q = y; for (let j = 1; j <= k; j++) sub.push([p + (a - p) * j / k, q + (b - q) * j / k]); x = a; y = b; };
+  while (i < tk.length) {
+    if (/[a-zA-Z]/.test(tk[i])) c = tk[i++];
+    const rel = c === c.toLowerCase(), ox = rel ? x : 0, oy = rel ? y : 0, C = c.toUpperCase();
+    if (C === 'M') { if (sub.length > 1) out.push(sub); x = ox + n(); y = oy + n(); sx = x; sy = y; sub = [[x, y]]; c = rel ? 'l' : 'L'; }
+    else if (C === 'L') { const a = ox + n(), b = oy + n(); to(a, b); } else if (C === 'H') to(ox + n(), y); else if (C === 'V') to(x, oy + n()); else if (C === 'Z') to(sx, sy);
+    else assert.fail('lệnh path ' + c + ' trong ' + d);
+  }
+  if (sub.length > 1) out.push(sub);
+  return out;
+}
+const inside91 = (p, poly) => { let on = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) on = !on; } return on; };
+function checkRule91Svg(svg) {
+  const errs = [], vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);
+  if (!vb) return ['thiếu viewBox'];
+  const W = +vb[1], H = +vb[2], texts = [], shapes = [], stack = [{ m: [1, 0, 0, 1, 0, 0], bi: 0 }];
+  if (W > 400) errs.push('viewBox rộng ' + W + ' > 400');
+  const attr = (a, k) => { const x = new RegExp('(?:^|\\s)' + k + '="([^"]*)"').exec(a); return x ? x[1] : null; };
+  const num = (a, k, d) => { const v = parseFloat(attr(a, k)); return Number.isNaN(v) ? (d || 0) : v; };
+  const shift = (m, a) => {
+    for (const t of (attr(a, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+      const v = t[2].trim().split(/[\s,]+/).map(Number);
+      if (t[1] === 'translate') m = mul91(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+      else if (t[1] === 'scale') m = mul91(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+      else errs.push('transform chưa đo: ' + t[0]);
+    }
+    return m;
+  };
+  let biId = 0, order = 0;
+  for (const tok of svg.matchAll(/<g\b([^>]*)>|<\/g>|<text\b([^>]*)>([\s\S]*?)<\/text>|<(rect|circle|ellipse|line|path|polygon|polyline)\b([^>]*?)\/?>/g)) {
+    const top = stack[stack.length - 1]; order++;
+    if (tok[0] === '</g>') { if (stack.length < 2) errs.push('thừa </g>'); else stack.pop(); continue; }
+    if (tok[1] !== undefined) { stack.push({ m: shift(top.m, tok[1]), bi: /class="bi-svg/.test(tok[1]) ? ++biId : top.bi }); continue; }
+    if (tok[4] !== undefined) {
+      if (/stroke-opacity="0\.55"/.test(tok[5])) continue;   // lưới khối đơn vị: nét mảnh mờ, chữ có viền trắng nên vẫn đọc rõ
+      if (/class="strike"/.test(tok[5])) continue;   // nét gạch bỏ cố ý (hai hạng tử triệt tiêu)
+      const a = tok[5], m = shift(top.m, a), k = tok[4]; let subs;
+      if (k === 'rect') { const x = num(a, 'x'), y = num(a, 'y'), w = num(a, 'width'), h = num(a, 'height'); if (w >= W - 1 && h >= H - 1) continue; subs = path91('M' + x + ',' + y + ' L' + (x + w) + ',' + y + ' L' + (x + w) + ',' + (y + h) + ' L' + x + ',' + (y + h) + ' Z'); }
+      else if (k === 'line') subs = path91('M' + num(a, 'x1') + ',' + num(a, 'y1') + ' L' + num(a, 'x2') + ',' + num(a, 'y2'));
+      else if (k === 'path') subs = path91(attr(a, 'd'));
+      else if (k === 'polygon' || k === 'polyline') subs = path91('M' + attr(a, 'points').trim() + (k === 'polygon' ? ' Z' : ''));
+      else { const rx = num(a, 'rx', num(a, 'r')), ry = num(a, 'ry', num(a, 'r')); subs = [Array.from({ length: 73 }, (_, i) => [num(a, 'cx') + rx * Math.cos(i * Math.PI / 36), num(a, 'cy') + ry * Math.sin(i * Math.PI / 36)])]; }
+      subs = subs.map((s) => s.map((p) => [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]]));
+      if (subs.some((s) => s.some((p) => p[0] < -1 || p[0] > W + 1 || p[1] < -1 || p[1] > H + 1))) errs.push('hình vẽ ra ngoài khung: ' + k);
+      const fill = attr(a, 'fill') || (k === 'line' ? 'none' : '#000000');
+      shapes.push({ order, subs, solid: fill !== 'none' && num(a, 'opacity', 1) === 1 && num(a, 'fill-opacity', 1) === 1 });
+      continue;
+    }
+    const a = tok[2], m = shift(top.m, a), txt = unesc(tok[3].replace(/<[^>]+>/g, '')).trim(); if (!txt) continue;
+    if (/<tspan[^>]*\s(x|y|dx|dy|font-size)=/.test(tok[3])) errs.push('tspan chưa đo: ' + txt);   // tspan chỉ đổi màu thì chữ vẫn liền một dòng
+    const cls = (attr(a, 'class') || '').split(' '), fs91 = m[0] * num(a, 'font-size'), w = txt.length * 0.55 * fs91, x = m[4] + m[0] * num(a, 'x'), y = m[5] + m[3] * num(a, 'y');
+    const an = attr(a, 'text-anchor') || 'start', l = an === 'middle' ? x - w / 2 : an === 'end' ? x - w : x;
+    texts.push({ order, txt, y, fs: fs91, l, r: l + w, t: y - 0.76 * fs91, b: y + 0.2 * fs91, vi: cls.includes('vi'), en: cls.includes('en'), bi: top.bi });
+  }
+  if (stack.length !== 1) errs.push('thiếu </g>');
+  for (let id = 1; id <= biId; id++) {
+    const all = texts.filter((t) => t.bi === id), v = all.filter((t) => t.vi).pop(), e = all.find((t) => t.en);
+    if (!!v !== !!e) errs.push('nhãn thiếu bản kia: ' + all.map((t) => t.txt).join());
+    if (v && e) { if (v.txt === e.txt) errs.push('nhãn song ngữ trùng VI=EN: ' + v.txt); if (e.y - v.y < 1.15 * v.fs - 0.5) errs.push('giãn dòng VI-EN hẹp: ' + v.txt); }
+  }
+  texts.forEach((t) => {
+    if (t.fs < (t.vi ? 21 : 18) - 1e-6) errs.push('cỡ chữ ' + t.fs + (t.vi ? ' (VI): ' : t.en ? ' (EN): ' : ' (chung): ') + t.txt);
+    if ((t.vi || t.en) && !t.bi) errs.push('lớp vi/en ngoài nhóm song ngữ, mất ở một chế độ: ' + t.txt);
+    if (!t.vi && !t.en && (VN91.test(t.txt) || /[a-z]{3}/i.test(t.txt))) errs.push('chữ một thứ tiếng: ' + t.txt);
+    if (t.en && VN91.test(t.txt)) errs.push('tiếng Việt trong dòng EN: ' + t.txt);
+    if (t.l < 2 || t.r > W - 2) errs.push('tràn mép trái/phải [' + t.l.toFixed(0) + ', ' + t.r.toFixed(0) + ']: ' + t.txt);
+    if (t.t < 2) errs.push('tràn mép trên: ' + t.txt);
+    if (t.b > H - 2) errs.push('tràn mép dưới: ' + t.txt);
+    const hit = shapes.some((s) => s.subs.some((sub) => sub.some((p) => p[0] > t.l + 1 && p[0] < t.r - 1 && p[1] > t.y - 0.7 * t.fs && p[1] < t.y &&
+      !shapes.some((c) => c.order > s.order && c.order < t.order && c.solid && c.subs.some((q) => inside91(p, q))))));
+    if (hit) errs.push('nét vẽ chạy qua chữ: ' + t.txt);
+  });
+  [['vi', (t) => !t.en], ['en', (t) => !t.vi], ['vi+en', () => true]].forEach(([mode, f]) => {
+    const on = texts.filter(f);
+    on.forEach((p, i) => on.slice(i + 1).forEach((q) => { if (!(p.r <= q.l + 1 || q.r <= p.l + 1 || p.b <= q.t + 1 || q.b <= p.t + 1)) errs.push('đè chữ (' + mode + '): "' + p.txt + '" và "' + q.txt + '"'); }));
+  });
+  return errs;
+}
+function rule91Negatives() {   // mỗi loại lỗi ít nhất một hình hỏng, kèm hình đúng để chắc bộ kiểm không báo bừa
+  const svg = (s, w) => '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + s + '</svg>';
+  const tx = (x, y, s, size, extra) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (size || 20) + '"' + (extra || '') + '>' + s + '</text>';
+  const pair = (vs, es, ey, v, e, x) => '<g class="bi-svg">' + tx(x || 100, 40, v || 'phần bìa', vs, ' class="vi"') + tx(x || 100, ey, e || 'the card', es, ' class="en"') + '</g>';
+  const good = (s) => assert.deepEqual(checkRule91Svg(svg(s)), []);
+  good('<rect x="100" y="12" width="200" height="90" fill="#fff"/><g transform="translate(100 10)">' + pair(21, 18, 65) + '</g>');
+  good('<line x1="10" y1="80" x2="390" y2="80"/>' + tx(200, 56, 'x² + 1'));
+  const bad = (s, re, w) => { const e = checkRule91Svg(svg(s, w)); assert.ok(e.some((x) => re.test(x)), 'bộ kiểm bỏ lọt ' + re + ': ' + e.join(' | ')); };
+  bad(tx(200, 56, 'x'), /viewBox rộng/, 460);
+  bad(pair(20, 18, 65), /cỡ chữ 20 \(VI\)/); bad(pair(21, 17, 65), /cỡ chữ 17 \(EN\)/); bad(tx(200, 56, 'x²', 17), /cỡ chữ 17 \(chung\)/);
+  bad(tx(392, 56, '1234'), /mép trái\/phải/); bad(tx(8, 56, '1234'), /mép trái\/phải/); bad(tx(200, 14, '1234'), /mép trên/); bad(tx(200, 118, '1234'), /mép dưới/);
+  bad('<g transform="translate(180 0)"><g transform="translate(205 0)">' + tx(0, 56, '1234') + '</g></g>', /mép trái\/phải/);
+  bad('<g transform="translate(0,-40)">' + tx(200, 50, '1234') + '</g>', /mép trên/); bad('<g transform="scale(0.8)">' + tx(200, 56, '1234') + '</g>', /cỡ chữ 16/);
+  bad(tx(200, 56, '1234') + tx(215, 62, '5678'), /đè chữ \(vi\)/);
+  bad(pair(21, 18, 65) + pair(21, 18, 65, 'x', 'the other card', 190), /đè chữ \(en\)/);
+  bad(pair(21, 18, 65, 'x²', 'x²'), /trùng VI=EN/); bad(pair(21, 18, 60), /giãn dòng/);
+  bad(tx(200, 56, 'x²', 21, ' class="vi"'), /mất ở một chế độ/); bad('<g class="bi-svg">' + tx(200, 56, 'x²', 21, ' class="vi"') + '</g>', /thiếu bản kia/);
+  bad(tx(200, 56, 'còn lại'), /một thứ tiếng/);
+  bad('<rect x="180" y="20" width="60" height="60" fill="none"/>' + tx(180, 56, '1234'), /nét vẽ chạy qua/);
+  bad('<line x1="10" y1="50" x2="390" y2="50"/>' + tx(200, 56, '1234'), /nét vẽ chạy qua/); bad('<polygon points="150,20 250,50 150,90" fill="#fff"/>' + tx(240, 56, '1234'), /nét vẽ chạy qua/);
+  bad('<text x="390" y="56" font-size="20"><tspan fill="#000">12</tspan><tspan fill="#111">34</tspan></text>', /mép trái\/phải/); bad('<text x="200" y="56" font-size="20"><tspan dy="9">12</tspan></text>', /tspan chưa đo/);
+  bad('<rect x="360" y="20" width="60" height="60"/>', /ra ngoài khung/);
+}
+
+/** Mọi trạng thái có hình của ba tab, với một số cặp a, b: [[nơi, svg đầy đủ]]. innerHTML của <g> được ghép lại vì DOM thử không phân tích HTML. */
+function pickValue(w, role, v) {
+  const g = w.all((n) => n.getAttribute('data-role') === role)[0], b = w.all((n) => n.tag === 'button', g).find((x) => x.getAttribute('data-value') === String(v));
+  assert.ok(b, 'không có nút ' + role + ' = ' + v); assert.ok(b.getAttribute('disabled') === null, 'nút bị khoá: ' + role + ' = ' + v); b.fire('click');
+}
+function drawing(w) {
+  const s = w.all((n) => n.tag === 'svg')[0], g = s.kids.find((k) => k.tag === 'g'), out = w.svgs()[0];
+  assert.ok(out.includes('<g></g>'), 'lớp vẽ'); return out.replace('<g></g>', '<g>' + (g.innerHTML || '') + '</g>');
+}
+function widgetStates(pairs) {
+  const out = [];
+  [['(a + b)³', 2], ['a³ − b³', 3], ['a³ + b³', 2]].forEach(([tab, n]) => {
+    for (const a of M.VALUES) for (const b of M.VALUES) {
+      if (tab === 'a³ − b³' && b >= a) continue;
+      if (pairs && !pairs.includes(a + ',' + b)) continue;
+      const w = openWidget('m8-cubes/cube-lab', 'lessons/m8-cubes/widgets.js');
+      w.click(tab); pickValue(w, 'a', a); pickValue(w, 'b', b);
+      for (let i = 0; i < n; i++) { if (i) w.all((x) => x.getAttribute('data-role') === 'split')[0].fire('click'); out.push([tab + ' a=' + a + ' b=' + b + ' bước ' + i, drawing(w), w.words()]); }
+    }
+  });
+  return out;
+}
+
+const splitOf = (w) => w.all((n) => n.getAttribute('data-role') === 'split')[0];
+/** Bước làm lấy từ chính lời nhiệm vụ: tên mục và phép tính phải có trong lời, rồi bấm đúng nút mang tên đó. */
+function playTask(id, lang) {
+  const text = steps.explore.tasks.find((t) => t.id === id).text[lang], w = openWidget('m8-cubes/cube-lab', 'lessons/m8-cubes/widgets.js');
+  assert.deepEqual(w.done, [], 'vừa mở thì chưa có nhiệm vụ nào xong');
+  const tab = { 'plus-split': '(a + b)³', 'diff-slabs': 'a³ − b³', 'sum-remove': 'a³ + b³', mental: lang === 'vi' ? 'Tính nhẩm' : 'Mental maths' }[id];
+  assert.ok(text.includes(tab), id + ': lời nêu tên mục ' + tab); w.click(tab, lang); assert.deepEqual(w.done, [], id + ': mới mở mục thì chưa xong');
+  return { w, text };
+}
+test('explore: following the words of each task, in both languages, finishes exactly that task once; stopping early does not', () => {
+  for (const lang of ['vi', 'en']) {
+    let { w, text } = playTask('plus-split', lang);
+    const split = lang === 'vi' ? 'Tách' : 'Split';
+    assert.ok(text.includes(split) && text.includes('2'));
+    w.click(split, lang); w.click(lang === 'vi' ? 'Ghép lại' : 'Put it back', lang); w.click(split, lang); assert.deepEqual(w.done, [], 'cùng một cặp a, b thì chưa đủ');
+    pickValue(w, 'a', 3); assert.deepEqual(w.done, []); w.click(split, lang); assert.deepEqual(w.done, ['plus-split']);
+    pickValue(w, 'b', 2); w.click(split, lang); assert.deepEqual(w.done, ['plus-split'], 'không báo hai lần');
+
+    ({ w, text } = playTask('diff-slabs', lang));
+    w.click(split, lang); assert.deepEqual(w.done, [], 'mới tách thì chưa nằm'); w.click(lang === 'vi' ? 'Đặt nằm' : 'Lay them flat', lang); assert.deepEqual(w.done, ['diff-slabs']);
+
+    ({ w, text } = playTask('sum-remove', lang));
+    assert.ok(text.includes('6')); w.click(lang === 'vi' ? 'Bỏ 6 khối giữa' : 'Take out the 6 middle blocks', lang); assert.deepEqual(w.done, ['sum-remove']);
+
+    ({ w, text } = playTask('mental', lang));
+    const ns = [...text.matchAll(/(\d+)³/g)].map((m) => m[1] + '³'); same(ns, ['11³', '9³']);
+    w.click(ns[0], lang); assert.deepEqual(w.done, []); w.click(ns[1], lang); assert.deepEqual(w.done, ['mental']);
+  }
+  // hai số đều cộng (11 và 31) thì chưa thấy dấu trừ, nhiệm vụ chưa xong
+  const { w } = playTask('mental', 'vi'); w.click('31³'); assert.deepEqual(w.done, []); w.click('19³'); assert.deepEqual(w.done, ['mental']);
+});
+
+test('widget: every name printed on a block sits inside the top face of a block of that kind, and nothing hangs over it', () => {
+  const NAME = { a3: 'a³', a2b: 'a²b', ab2: 'ab²', b3: 'b³', 'slab-a2': 'a²', 'slab-ab': 'ab', 'slab-b2': 'b²' };
+  let n = 0;
+  widgetStates().forEach(([where, svg]) => {
+    const boxes = parseFig(svg).boxes;
+    [...svg.matchAll(/<text x="([-\d.]+)" y="([-\d.]+)"[^>]*font-size="(\d+)"[^>]*>([^<]*)</g)].forEach((m) => {
+      const p = [Number(m[1]), Number(m[2]) - Number(m[3]) * 0.35];
+      const on = boxes.filter((b) => b.polys.some((q) => inside91(p, q))).pop();   // the block drawn last at this point is the one seen
+      assert.ok(on && inside91(p, on.polys[0]), where + ': ' + m[4] + ' trên một mặt trên'); assert.equal(NAME[on.k], m[4], where + ': tên khối'); n++;
+    });
+  });
+  assert.ok(n >= 60, 'đã kiểm ' + n + ' nhãn');
+  // trạng thái cuối của a³ − b³ luôn đủ ba tên
+  widgetStates().filter(([w]) => /^a³ − b³.*bước 2/.test(w)).forEach(([w, svg]) => same([...svg.matchAll(/>(a²|ab|b²)<\/text>/g)].map((m) => m[1]).sort(), ['a²', 'ab', 'b²'].sort(), w));
+});
+
+test('questions: the answers of p-forget, p-swap, p-sort and p-21 are not printed anywhere before the practice step, nor in the widget', () => {
+  const before = allStrings([steps.hook, steps.explore, steps.why, steps.summary, lesson.terms, lesson.summary]);
+  const w = openWidget('m8-cubes/cube-lab', 'lessons/m8-cubes/widgets.js');
+  w.click('Tính nhẩm'); M.MENTAL.forEach((n) => { w.click(n + '³'); w.words().forEach((b) => before.push(b.vi, b.en)); });
+  widgetStates().forEach(([, svg, words]) => { words.forEach((b) => before.push(b.vi, b.en)); allStrings(svg, before); });
+  const sq = (s) => s.replace(/[\s\u00a0]/g, '');
+  const all = before.map(sq);
+  assert.ok(all.some((s) => s.includes(sq('x³ + 3x² + 3x + 1'))), 'bộ đọc thấy được chữ của bài');
+  const secret = ['(x + 3)³', '27x', '(b − a)', 'b³ − a³', '9 261', '9261', '21³', '6x² + 12x'].concat(practiceOf('p-sort').items.map((i) => i.text.en));
+  secret.forEach((x) => { const hit = all.find((s) => s.includes(sq(x)) && !(x === '6x² + 12x' && s.includes('−6x²+12x'))); assert.equal(hit, undefined, x + ' đã có ở: ' + hit); });
+});
+
+test('hook picture: the 2 stands between the lower edge of the blue block and the dashed line of the big cube', () => {
+  const svg = FIG.hook, m = svg.match(/<text x="([-\d.]+)" y="([-\d.]+)"[^>]*font-size="(\d+)"[^>]*>2<\/text>/), b = P.hook.boxes[0], u = uOf('hook');
+  assert.ok(m); const p = [Number(m[1]), Number(m[2]) - 0.35 * Number(m[3])], left = b.polys[2], A = left[0], B = left[1];
+  const d = ((B[0] - A[0]) * (p[1] - A[1]) - (B[1] - A[1]) * (p[0] - A[0])) / Math.hypot(B[0] - A[0], B[1] - A[1]);   // distance below the bottom-left edge
+  const gap = u * Math.cos(Math.PI / 6);   // the dashed edge is one unit further
+  near(d, gap / 2, 1.5, 'halfway between the block and the dashed line');
+});
+
+test('Rule 91 SVG: every picture of the lesson and every widget state', () => {
+  const svgs = [];
+  (function walk(o, p) {
+    if (typeof o === 'string') { if (o.startsWith('<svg')) svgs.push([p, o]); return; }
+    if (o && typeof o === 'object') Object.keys(o).forEach((k) => walk(o[k], p + '.' + k));
+  })(steps, 'steps');
+  assert.equal(svgs.length, 1 + 19 + 1 + 6 + 1 + 2, 'hook, 19 chain pictures, map, 6 key points, apply, p-layer and a-rubik');
+  const st = widgetStates(); assert.equal(st.length, 16 * 2 + 6 * 3 + 16 * 2);
+  const errs = []; svgs.concat(st).forEach(([where, svg]) => checkRule91Svg(svg).forEach((e) => errs.push(where + ': ' + e)));
+  assert.deepEqual(errs, [], errs.join('\n'));
+});
+
+test('Rule 91 SVG validator catches each kind of defect', rule91Negatives);

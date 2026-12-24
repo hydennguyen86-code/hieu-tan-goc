@@ -1,4 +1,4 @@
-/* m4-divide-2digit widgets: "trial-quotient" = Thử thương (chia cho số có hai chữ số).
+/* m4-divide-2digit widgets: "trial-quotient" = Thử thương (chia cho số có hai chữ số, CT GDPT 2018).
  * Pure model: KL.widgets['m4-divide-2digit/trial-quotient'].model (no DOM; shared with lesson.js figures).
  * Counted / verified SVG classes:
  *   - Vertical division digits: <text class="dg" data-row="a|prod|rem|line|d|q" data-col x y>
@@ -6,12 +6,12 @@
 (function (root) {
   'use strict';
   var KL = root.KL;
-  var INK = '#1e293b', MUTED = '#64748b', BLUE = '#1d4ed8', ORANGE = '#c2410c', GREEN = '#15803d', RED = '#dc2626', PURPLE = '#6d28d9';
+  var INK = '#1e293b', BLUE = '#1d4ed8', ORANGE = '#c2410c', GREEN = '#15803d', RED = '#dc2626', PURPLE = '#6d28d9';
 
   var PRESETS = [
-    { id: 'p162', a: 162, d: 27, startQ: 5, roundD: 30, task: 't-162-27', label: { vi: '162 : 27', en: '162 ÷ 27' } },
-    { id: 'p192', a: 192, d: 34, startQ: 6, roundD: 30, task: 't-192-34', label: { vi: '192 : 34', en: '192 ÷ 34' } },
-    { id: 'p315', a: 315, d: 38, startQ: 7, roundD: 40, task: 't-315-38', label: { vi: '315 : 38', en: '315 ÷ 38' } }
+    { id: 'p162', a: 162, d: 27, startQ: 5, task: 't-162-27', label: { vi: '162 : 27', en: '162 ÷ 27' } },
+    { id: 'p192', a: 192, d: 34, startQ: 6, task: 't-192-34', label: { vi: '192 : 34', en: '192 ÷ 34' } },
+    { id: 'p315', a: 315, d: 38, startQ: 7, task: 't-315-38', label: { vi: '315 : 38', en: '315 ÷ 38' } }
   ];
 
   function f1(v) { return +(+v).toFixed(1); }
@@ -20,6 +20,22 @@
     return '<text' + (cls ? ' class="' + cls + '"' : '') + (extra || '') + ' x="' + f1(x) + '" y="' + f1(y) +
       '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 22) + '" font-weight="800" fill="' +
       (fill || INK) + '">' + KL.svg.esc(String(s)) + '</text>';
+  }
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var fs = opts.size || 22;
+    var anchor = opts.anchor || 'middle';
+    var weight = opts.weight || 800;
+    var fill = opts.fill || INK;
+    if (String(vi) === String(en)) {
+      return '<text x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + KL.svg.esc(String(vi)) + '</text>';
+    }
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + KL.svg.esc(String(vi)) + '</text>' +
+      '<text class="en" x="' + f1(x) + '" y="' + f1(y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="600" fill="' + fill + '" opacity="0.82">' + KL.svg.esc(String(en)) + '</text>' +
+      '</g>';
   }
 
   function round10(d) { return Math.round(d / 10) * 10; }
@@ -85,11 +101,11 @@
     return Number.isInteger(q) && Number.isInteger(r) && r >= 0 && r < d && q * d + r === a;
   }
 
-  /** Single-step trial quotient vertical SVG (viewBox 400 x 216), with exact column alignment
-   *  for dividend a, trial product q * d, and remainder. */
+  /** Single-step trial quotient vertical SVG (viewBox 400 x 224), with exact column alignment
+   *  for dividend a, trial product q * d, and remainder.
+   *  opts.hideVerdict: question figure, no verdict strip and no verdict colours (viewBox 400 x 168). */
   function trialSvg(a, d, q, opts) {
     opts = opts || {};
-    var T = KL.svg.t;
     var r = tryQuotient(a, d, q);
     var cell = 34, size = 26;
     var sa = String(a), sp = String(r.prod);
@@ -99,17 +115,16 @@
 
     var yA = 56, yP = 96, yLine = 108, yR = 142;
     var xv = xRight + 28, qx = xv + 20;
-    var statusColor = r.status === 'ok' ? GREEN : (r.status === 'too-big' ? RED : ORANGE);
-    var statusBg = r.status === 'ok' ? '#dcfce7' : (r.status === 'too-big' ? '#fee2e2' : '#ffedd5');
+    var plain = !!opts.hideVerdict, H = plain ? 168 : 224;
+    var statusColor = plain ? INK : r.status === 'ok' ? GREEN : (r.status === 'too-big' ? RED : ORANGE);
+    var statusBg = plain ? '#fff' : r.status === 'ok' ? '#dcfce7' : (r.status === 'too-big' ? '#fee2e2' : '#ffedd5');
 
-    var s = '<svg viewBox="0 0 400 216" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="216" rx="16" fill="#f8fafc"/>';
+    var s = '<svg viewBox="0 0 400 ' + H + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + H + '" rx="16" fill="#f8fafc"/>';
     s += '<g class="col-div" data-a="' + a + '" data-d="' + d + '" data-q="' + q + '">';
 
-    // Dividend digits right-aligned at col 0..n-1
     sa.split('').reverse().forEach(function (ch, c) {
       s += num(colX(c), yA, ch, size, INK, 'middle', 'dg', ' data-row="a" data-col="' + c + '"');
     });
-    // Minus sign and trial product right-aligned in same columns
     s += num(colX(nCols - 1) - 24, yP, '−', size, statusColor);
     sp.split('').reverse().forEach(function (ch, c) {
       s += num(colX(c), yP, ch, size, statusColor, 'middle', 'dg', ' data-row="prod" data-col="' + c + '"');
@@ -121,10 +136,9 @@
         s += num(colX(c), yR, ch, size, statusColor, 'middle', 'dg', ' data-row="rem" data-col="' + c + '"');
       });
     } else {
-      s += num(colX(0), yR, '−' + r.over, 24, RED, 'end');
+      s += T(colX(0) + 8, 128, 'quá to', 'too big', { size: 22, fill: statusColor, anchor: 'end' });   // no negative numbers in grade 4
     }
 
-    // Division frame (Vietnamese style)
     s += '<path d="M' + xv + ',26 V152" stroke="' + INK + '" stroke-width="3.5" stroke-linecap="round"/>';
     s += '<path d="M' + xv + ',68 H' + (xv + 106) + '" stroke="' + INK + '" stroke-width="3.5" stroke-linecap="round"/>';
     s += num(qx + 22, yA, d, size, BLUE, 'middle', 'dg', ' data-row="d" data-col="0"');
@@ -132,15 +146,15 @@
     s += num(qx + 22, 105, q, size, statusColor, 'middle', 'dg', ' data-row="q" data-col="0"');
     s += num(qx + 124, 104, d + '×' + q + '=' + r.prod, 22, statusColor);
     s += '</g>';
+    if (plain) return s + '</svg>';
 
-    // Bottom status banner (bilingual, size 22)
-    s += '<rect x="18" y="160" width="364" height="48" rx="12" fill="' + statusBg + '" stroke="' + statusColor + '" stroke-width="2.5"/>';
+    s += '<rect x="18" y="160" width="364" height="58" rx="12" fill="' + statusBg + '" stroke="' + statusColor + '" stroke-width="2.5"/>';
     if (r.status === 'too-big') {
-      s += T(200, 182, 'Quá to! Vượt ' + r.over + ' → giảm 1', 'Too big! Over by ' + r.over + ' → −1', { size: 22, weight: 800, fill: RED });
+      s += T(200, 184, 'Quá to! Vượt ' + r.over + ' → giảm 1', 'Too big! Over by ' + r.over + ' → −1', { size: 22, weight: 800, fill: RED });
     } else if (r.status === 'too-small') {
-      s += T(200, 182, 'Dư ' + r.rem + ' ≥ ' + d + ' → tăng 1', 'Rem ' + r.rem + ' ≥ ' + d + ' → +1', { size: 22, weight: 800, fill: ORANGE });
+      s += T(200, 184, 'Dư ' + r.rem + ' ≥ ' + d + ' → tăng 1', 'Rem ' + r.rem + ' ≥ ' + d + ' → +1', { size: 22, weight: 800, fill: ORANGE });
     } else {
-      s += T(200, 182, 'Vừa khít! Dư ' + r.rem + ' < ' + d, 'Just right! Rem ' + r.rem + ' < ' + d, { size: 22, weight: 800, fill: GREEN });
+      s += T(200, 184, 'Vừa đúng! Dư ' + r.rem + ' < ' + d, 'Just right! Rem ' + r.rem + ' < ' + d, { size: 22, weight: 800, fill: GREEN });
     }
     return s + '</svg>';
   }
@@ -165,26 +179,21 @@
     var rows = opts.wrongQ != null ? 2 : (calc.steps.length + 1);
     var s = '<g class="col-div" data-a="' + a + '" data-d="' + d + '" data-q="' + qStr + '">';
 
-    // Dividend digits (data-col = 0..n-1 from LEFT for long division alignment)
     sa.split('').forEach(function (ch, i) {
       s += num(colX(i), base(0), ch, size, INK, 'middle', 'dg', ' data-row="a" data-col="' + i + '"');
     });
 
-    // Vertical & horizontal division bars
     var barBottom = base(rows - 1) + 10;
     s += '<path d="M' + xv + ',' + (y0 + 2) + ' V' + barBottom + '" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
     s += '<path d="M' + xv + ',' + (base(0) + 10) + ' H' + f1(qx + Math.max(qStr.length, 2) * qw + 26) + '" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
 
-    // Divisor
     s += num(qx + 22, base(0), d, size, BLUE, 'middle', 'dg', ' data-row="d" data-col="0"');
 
-    // Quotient digits
     qStr.split('').forEach(function (ch, i) {
       var fill = opts.wrongQ != null ? RED : (ch === '0' ? RED : PURPLE);
       s += num(qx + 10 + i * qw, base(1), ch, size, fill, 'middle', 'dg', ' data-row="q" data-col="' + i + '"');
     });
 
-    // Brought-down lines and final remainder aligned strictly under dividend columns
     if (opts.wrongQ == null) {
       calc.steps.forEach(function (st, k) {
         if (st.line) {
@@ -234,7 +243,7 @@
       '.dv4-step .wk-btn{min-width:56px;min-height:52px;font-size:1.35rem;font-weight:800}' +
       '.dv4-qval{font-size:1.25rem;font-weight:900;min-width:8.5rem;text-align:center;color:#1e293b}');
 
-    var st = { presetIdx: 0, q: PRESETS[0].startQ };
+    var st = { presetIdx: 0, q: PRESETS[0].startQ, done: {} };
     var wrap = h('div.dv4-lab');
     host.appendChild(wrap);
 
@@ -243,7 +252,7 @@
       h('div.wk-group', null, [bi({ vi: 'Chọn phép chia', en: 'Choose a division' }, 'span', 'wk-label'), seg])
     ]));
 
-    var svg = S.create(400, 216, { alt: { vi: 'Đặt tính thử thương cho phép chia số có hai chữ số', en: 'Trial quotient board for two-digit division' } });
+    var svg = S.create(400, 224, { alt: { vi: 'Đặt tính thử thương cho phép chia số có hai chữ số', en: 'Trial quotient board for two-digit division' } });
     var g = S.el('g');
     svg.appendChild(g);
     wrap.appendChild(svg);
@@ -290,15 +299,18 @@
       setBi(qLabel, { vi: 'Thương thử: ' + st.q, en: 'Trial: ' + st.q });
 
       if (r.status === 'ok') {
-        ctx.done(p.task);
+        if (!st.done[p.task]) {
+          st.done[p.task] = true;
+          ctx.done(p.task);
+        }
         setBi(msg, {
           vi: 'Đúng thương ' + r.q + '! Thử lại: ' + r.q + ' × ' + p.d + (r.rem ? ' + ' + r.rem : '') + ' = ' + p.a + ' (dư ' + r.rem + ' < ' + p.d + ').',
           en: 'Right quotient ' + r.q + '! Check: ' + r.q + ' × ' + p.d + (r.rem ? ' + ' + r.rem : '') + ' = ' + p.a + ' (rem ' + r.rem + ' < ' + p.d + ').'
         });
       } else if (r.status === 'too-big') {
         setBi(msg, {
-          vi: 'Làm tròn ' + p.d + ' ≈ ' + p.roundD + ' gợi ý thử ' + st.q + ', nhưng ' + p.d + ' × ' + st.q + ' = ' + r.prod + ' lớn hơn ' + p.a + '. Con bấm −1 để giảm thương.',
-          en: 'Rounding ' + p.d + ' ≈ ' + p.roundD + ' suggests ' + st.q + ', but ' + p.d + ' × ' + st.q + ' = ' + r.prod + ' exceeds ' + p.a + '. Tap −1 to lower it.'
+          vi: 'Thử ' + st.q + ': ' + p.d + ' × ' + st.q + ' = ' + r.prod + ', lớn hơn ' + p.a + '. Con bấm −1 để giảm thương.',
+          en: 'Try ' + st.q + ': ' + p.d + ' × ' + st.q + ' = ' + r.prod + ', more than ' + p.a + '. Tap −1 to lower it.'
         });
       } else {
         setBi(msg, {

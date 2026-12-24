@@ -29,7 +29,7 @@
     return round3(d * v * 1e-6);
   }
 
-  /* Weight P = 10 * D_obj * V (N), with V in cm³. */
+  /* Weight P = 10 * D_obj * V (N), with V in cm³ (g ≈ 10 N/kg). */
   function weight(Dobj, volumeCm3) {
     var D = Number(Dobj) || 0;
     var v = Math.max(0, Number(volumeCm3) || 0);
@@ -59,159 +59,95 @@
   function widget(host, ctx) {
     var h = KL.ui.h;
     var bi = KL.ui.bi;
-    var svg = KL.svg;
-
+    var T = KL.svg.t;
     var state = {
       liquid: 'water',
-      object: 'wood',
-      volume: 100,
+      object: null,          // nothing is in the tank until a block is chosen
+      volume: 150,
       sawFloat: false,
       sawSink: false,
       plasticInOil: false,
       plasticInWater: false
     };
-
-    var stageEl = h('div', { className: 'kl-stage' });
-    var infoEl = h('div', { className: 'kl-readout' });
-    var ctrlEl = h('div', { className: 'kl-controls' });
-    host.appendChild(stageEl);
-    host.appendChild(infoEl);
-    host.appendChild(ctrlEl);
+    var reported = {};
+    var ALT = KL.i18n.plain({ vi: 'Bể chất lỏng và khối đang chọn, vẽ đúng phần chìm', en: 'A tank of liquid with the chosen block, submerged part to scale' });
 
     function checkTasks() {
-      var liq = LIQUIDS[state.liquid];
-      var obj = OBJECTS[state.object];
-      if (floats(obj.D, liq.D)) state.sawFloat = true;
+      if (!state.object) return;
+      if (floats(OBJECTS[state.object].D, LIQUIDS[state.liquid].D)) state.sawFloat = true;
       else state.sawSink = true;
       if (state.object === 'plastic' && state.liquid === 'oil') state.plasticInOil = true;
-      if (state.object === 'plastic' && (state.liquid === 'water' || state.liquid === 'brine')) state.plasticInWater = true;
-
+      if (state.object === 'plastic' && state.liquid !== 'oil' && state.plasticInOil) state.plasticInWater = true;   // oil first, then water
       tasksDone(state).forEach(function (id) {
-        if (ctx && ctx.done) ctx.done(id);
+        if (reported[id]) return;
+        reported[id] = true;
+        ctx.done(id);
       });
     }
 
-    function update(patch) {
-      Object.keys(patch).forEach(function (k) { state[k] = patch[k]; });
-      checkTasks();
-      render();
+    function comma(n) { return String(n).replace('.', ','); }
+
+    /* What the tank shows now. A block floating at rest has F_A = P exactly; a sunk one has F_A of its whole volume. */
+    function reading() {
+      var liq = LIQUIDS[state.liquid], obj = OBJECTS[state.object], up = floats(obj.D, liq.D), P = weight(obj.D, state.volume), full = buoyant(liq.d, state.volume);
+      var pct = 100 * obj.D / liq.D;
+      return { up: up, P: P, full: full, FA: up ? P : full, frac: submergedFraction(obj.D, liq.D), pct: (Number.isInteger(pct) ? '= ' : '≈ ') + Math.round(pct) + '%' };
     }
 
-    function render() {
-      KL.ui.clear(stageEl);
-      KL.ui.clear(infoEl);
-      KL.ui.clear(ctrlEl);
-
-      var liq = LIQUIDS[state.liquid];
-      var obj = OBJECTS[state.object];
-      var isFloat = floats(obj.D, liq.D);
-      var frac = submergedFraction(obj.D, liq.D);
-      var vSub = round3(state.volume * frac);
-      var FAfull = buoyant(liq.d, state.volume);
-      var FA = buoyant(liq.d, vSub);
-      var P = weight(obj.D, state.volume);
-
-      var s = svg.create(380, 236, {
-        alt: 'Liquid tank showing whether the selected block floats or sinks with scaled submerged fraction'
-      });
-
-      /* Tank */
-      s.appendChild(svg.el('rect', {
-        x: 12, y: 16, width: 164, height: 204, rx: 10,
-        fill: '#f8fafc', stroke: '#334155', 'stroke-width': 2.5
-      }));
-      /* Liquid surface at y = 72 */
-      s.appendChild(svg.el('rect', {
-        x: 14, y: 72, width: 160, height: 146, rx: 6,
-        fill: liq.color
-      }));
-      s.appendChild(svg.el('line', {
-        x1: 12, y1: 72, x2: 176, y2: 72, stroke: liq.stroke, 'stroke-width': 2.5
-      }));
-
-      /* Block strictly positioned by submergedFraction (height = 52 px) */
-      var bh = 52;
-      var bw = 72;
-      var bx = 58;
-      var by = isFloat ? Math.round(72 - bh * (1 - frac)) : 162;
-      s.appendChild(svg.el('rect', {
-        x: bx, y: by, width: bw, height: bh, rx: 5,
-        fill: obj.color, stroke: '#0f172a', 'stroke-width': 2
-      }));
-
-      var bTxt = svg.el('text', {
-        x: bx + bw / 2, y: by + bh / 2 + 6, 'text-anchor': 'middle',
-        'font-size': 17, 'font-weight': 700, fill: '#ffffff'
-      });
-      bTxt.textContent = Math.round(frac * 100) + '%';
-      s.appendChild(bTxt);
-
-      /* Right data panel */
-      s.appendChild(svg.el('rect', {
-        x: 186, y: 16, width: 184, height: 204, rx: 10,
-        fill: '#f8fafc', stroke: '#cbd5e1', 'stroke-width': 1.5
-      }));
-
-      var lines = [
-        'V = ' + state.volume + ' cm³',
-        'P = ' + P + ' N',
-        'F_A max = ' + FAfull + ' N',
-        'F_A = ' + FA + ' N',
-        isFloat ? 'NỔI / FLOATS' : 'CHÌM / SINKS'
-      ];
-      lines.forEach(function (txt, idx) {
-        var el = svg.el('text', {
-          x: 196, y: 48 + idx * 36, 'font-size': idx === 4 ? 18 : 17,
-          'font-weight': idx === 4 ? 800 : 600,
-          fill: idx === 4 ? (isFloat ? '#15803d' : '#dc2626') : '#0f172a'
-        });
-        el.textContent = txt;
-        s.appendChild(el);
-      });
-
-      stageEl.appendChild(s);
-
-      infoEl.appendChild(bi({
-        vi: (isFloat ? 'Vật nổi (' + Math.round(frac * 100) + '% thể tích chìm trong chất lỏng)' : 'Vật chìm xuống đáy vì P > F_A') +
-            ' — P = ' + P + ' N, F_A khi chìm hoàn toàn = ' + FAfull + ' N.',
-        en: (isFloat ? 'Object floats (' + Math.round(frac * 100) + '% submerged)' : 'Object sinks because P > F_A') +
-            ' — P = ' + P + ' N, full-submersion F_A = ' + FAfull + ' N.'
-      }));
-
-      /* Liquid selector */
-      var row1 = h('div', { className: 'kl-row' });
-      row1.appendChild(bi({ vi: 'Chất lỏng:', en: 'Liquid:' }));
-      Object.keys(LIQUIDS).forEach(function (k) {
-        var btn = h('button', { type: 'button', className: 'kl-btn' + (state.liquid === k ? ' is-active' : '') });
-        btn.appendChild(bi({ vi: LIQUIDS[k].vi, en: LIQUIDS[k].en }));
-        btn.addEventListener('click', function () { update({ liquid: k }); });
-        row1.appendChild(btn);
-      });
-      ctrlEl.appendChild(row1);
-
-      /* Object selector */
-      var row2 = h('div', { className: 'kl-row' });
-      row2.appendChild(bi({ vi: 'Vật mẫu:', en: 'Object:' }));
-      Object.keys(OBJECTS).forEach(function (k) {
-        var btn = h('button', { type: 'button', className: 'kl-btn' + (state.object === k ? ' is-active' : '') });
-        btn.appendChild(bi({ vi: OBJECTS[k].vi, en: OBJECTS[k].en }));
-        btn.addEventListener('click', function () { update({ object: k }); });
-        row2.appendChild(btn);
-      });
-      ctrlEl.appendChild(row2);
-
-      /* Volume selector */
-      var row3 = h('div', { className: 'kl-row' });
-      row3.appendChild(bi({ vi: 'Thể tích V:', en: 'Volume V:' }));
-      [50, 100, 200].forEach(function (v) {
-        var btn = h('button', { type: 'button', className: 'kl-btn' + (state.volume === v ? ' is-active' : '') }, v + ' cm³');
-        btn.addEventListener('click', function () { update({ volume: v }); });
-        row3.appendChild(btn);
-      });
-      ctrlEl.appendChild(row3);
+    /* Liquid surface at y = 86. Block: 60 px high, V / 2 px wide, so its area grows with V and the part under water is to scale. */
+    function picture() {
+      var liq = LIQUIDS[state.liquid], s = '<svg viewBox="0 0 400 282" xmlns="http://www.w3.org/2000/svg" class="kl-svg" role="img" aria-label="' + ALT + '">';
+      function line(y, vi, en, fill) { return T(188, y, vi, en, { size: 23, anchor: 'start', weight: 700, fill: fill || '#0f172a' }); }
+      s += '<rect x="10" y="12" width="160" height="260" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/><rect x="11.5" y="86" width="157" height="184.5" fill="' + liq.color + '"/>' +
+        '<line class="surface" x1="10" y1="86" x2="170" y2="86" stroke="' + liq.stroke + '" stroke-width="2.5"/>' +
+        '<rect x="178" y="12" width="218" height="260" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' + line(38, 'V = ' + state.volume + ' cm³', 'V = ' + state.volume + ' cm³');
+      if (state.object) {
+        var r = reading(), w = state.volume / 2;
+        s += '<rect class="block" x="' + (90 - w / 2) + '" y="' + (r.up ? 86 - 60 * (1 - r.frac) : 210).toFixed(1) + '" width="' + w + '" height="60" rx="4" fill="' + OBJECTS[state.object].color + '" stroke="#0f172a" stroke-width="2"/>' +
+          line(74, 'P = ' + comma(r.P) + ' N', 'P = ' + r.P + ' N', '#dc2626') + line(130, 'F_A = ' + comma(r.FA) + ' N', 'F_A = ' + r.FA + ' N', '#15803d') +
+          (r.up ? line(186, 'NỔI YÊN', 'FLOATS AT REST') + line(240, 'Phần chìm ' + r.pct, 'Submerged ' + r.pct) : line(186, 'CHÌM', 'SINKS'));
+      }
+      return s + '</svg>';
     }
 
-    render();
+    /* The buttons are built once; draw() refreshes the picture, the message and the pressed states. */
+    var figBox = h('div');
+    var msg = h('div.wk-msg', { 'aria-live': 'polite' });
+    var buttons = [];
+    function group(vi, en, key, role, values, label) {
+      return h('div.wk-group', null, [bi({ vi: vi, en: en }, 'div', 'wk-label'), h('div.wk-seg', null, values.map(function (v) {
+        var el = h('button', { type: 'button', 'data-role': role, 'data-value': String(v), onclick: function () { state[key] = v; draw(); checkTasks(); } }, label(v));
+        buttons.push({ el: el, key: key, v: v });
+        return el;
+      }))]);
+    }
+    function name(list) { return function (k) { return bi({ vi: list[k].vi, en: list[k].en }); }; }
+
+    function draw() {
+      var text = { vi: 'Chọn một vật để thả vào bể.', en: 'Choose an object to drop into the tank.' };
+      if (state.object) {
+        var r = reading();
+        text = r.up ? {
+          vi: 'Lúc chìm hẳn, F_A = ' + comma(r.full) + ' N lớn hơn P nên vật nổi lên. Vật nổi yên: F_A = P.',
+          en: 'Fully under, F_A = ' + r.full + ' N is greater than P, so the object rises. Floating at rest: F_A = P.'
+        } : {
+          vi: 'Lúc chìm hẳn, F_A = ' + comma(r.full) + ' N. Vật chìm xuống đáy: P\u00a0>\u00a0F_A.',
+          en: 'Fully under, F_A = ' + r.full + ' N. The object sinks to the bottom: P\u00a0>\u00a0F_A.'
+        };
+      }
+      figBox.innerHTML = picture();
+      KL.ui.clear(msg).appendChild(bi(text));
+      buttons.forEach(function (b) { b.el.setAttribute('aria-pressed', state[b.key] === b.v ? 'true' : 'false'); });
+    }
+
+    host.appendChild(figBox);
+    host.appendChild(msg);
+    host.appendChild(h('div.wk-controls', null, [
+      group('Vật mẫu', 'Object', 'object', 'object-btn', Object.keys(OBJECTS), name(OBJECTS)),
+      group('Chất lỏng', 'Liquid', 'liquid', 'liquid-btn', Object.keys(LIQUIDS), name(LIQUIDS)),
+      group('Thể tích V', 'Volume V', 'volume', 'vol-btn', [60, 150, 300], function (v) { return v + ' cm³'; })
+    ]));
+    draw();
   }
 
   widget.model = {

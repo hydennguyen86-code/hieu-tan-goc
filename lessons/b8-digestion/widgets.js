@@ -1,7 +1,7 @@
 /* [Opus] b8-digestion widgets (KHTN 8, Chương VII): "b8-digestion/food-journey".
  *
  * Two views, all buttons (no dragging):
- *   1. "journey": pick one food (rice = starch, lean meat = protein, cooking oil = lipid, greens = fibre), then press
+ *   1. "journey": nothing is picked at first; pick one food (rice = starch, lean meat = protein, cooking oil = lipid, greens = fibre), then press
  *      "Đi tiếp" to move it one organ along the digestive tract: plate -> mouth -> pharynx -> oesophagus -> stomach ->
  *      small intestine -> large intestine -> anus. The organ glows on the body picture; a second picture shows the
  *      nutrient: a long chain (whole), partly cut (partial), cut into the simplest units (small), or gone into the
@@ -319,7 +319,7 @@
     if (inside) {
       var q = r * 0.55;
       s += '<path d="M' + n1(x - q) + ',' + base + ' L' + n1(x - q) + ',' + n1(base - h + r) + ' A' + n1(q) + ',' + n1(q) + ' 0 0 1 ' + n1(x + q) + ',' + n1(base - h + r) + '" fill="none" stroke="' + C.blood + '" stroke-width="' + n1(Math.max(2, w / 14)) + '"/>' +
-        '<path d="M' + n1(x + q) + ',' + n1(base - h + r) + ' L' + n1(x + q) + ',' + base + '" fill="none" stroke="#2563eb" stroke-width="' + n1(Math.max(2, w / 14)) + '"/>' +
+        '<path d="M' + n1(x + q) + ',' + n1(base - h + r) + ' L' + n1(x + q) + ',' + base + '" fill="none" stroke="#991b1b" stroke-width="' + n1(Math.max(2, w / 14)) + '"/>' +
         '<path d="M' + x + ',' + base + ' L' + x + ',' + n1(base - h + r + q) + '" stroke="' + C.lymph + '" stroke-width="' + n1(Math.max(2.5, w / 10)) + '" stroke-linecap="round"/>';
     }
     return s;
@@ -360,13 +360,14 @@
   };
 
   /* ---------------------------------------------------------------- widget */
+  /* What happens at each stop. What the enzymes do is left to the picture and the food line; no stop says "no enzyme here". */
   var DO = {
-    mouth: { vi: 'Răng cắn, nghiền thức ăn; lưỡi đảo trộn với nước bọt (cơ học). Enzyme trong nước bọt bắt đầu biến tinh bột chín thành đường.', en: 'Teeth bite and grind the food; the tongue mixes it with saliva (mechanical). An enzyme in saliva starts turning cooked starch into sugar.' },
-    pharynx: { vi: 'Khi con nuốt, viên thức ăn đi qua hầu vào thực quản. Ở đây không có enzyme tiêu hoá.', en: 'You swallow: the ball of food passes through the pharynx into the oesophagus. No digestive enzymes here.' },
-    esophagus: { vi: 'Cơ thực quản co bóp từng đợt, đẩy thức ăn xuống dạ dày. Thực quản không tiết enzyme tiêu hoá.', en: 'The muscles of the oesophagus squeeze in waves and push the food down to the stomach. It makes no digestive enzymes.' },
-    stomach: { vi: 'Dạ dày co bóp, nhào trộn thức ăn với dịch vị. Enzyme trong dịch vị bắt đầu cắt protein; acid trong dịch vị diệt bớt vi khuẩn.', en: 'The stomach churns the food with gastric juice. An enzyme in it starts cutting proteins; the acid kills many germs.' },
-    small: { vi: 'Dịch tuỵ, dịch ruột và dịch mật đổ vào, biến tinh bột, protein, lipid thành chất đơn giản, rồi thấm qua lông ruột vào máu và bạch huyết.', en: 'Pancreatic juice, intestinal juice and bile pour in. Starch, protein and lipid become simple substances that pass through the villi into the blood and lymph.' },
-    large: { vi: 'Ruột già hấp thụ thêm nước. Phần không tiêu hoá được, như chất xơ, tạo thành phân.', en: 'The large intestine takes back more water. What could not be digested, like fibre, becomes faeces.' },
+    mouth: { vi: 'Răng cắn, nghiền thức ăn; lưỡi đảo trộn với nước bọt.', en: 'Teeth bite and grind the food; the tongue mixes it with saliva.' },
+    pharynx: { vi: 'Con nuốt, viên thức ăn đi qua hầu vào thực quản. Hình chất dinh dưỡng có đổi không?', en: 'You swallow, and the ball of food passes through the pharynx into the oesophagus. Has the nutrient picture changed?' },
+    esophagus: { vi: 'Cơ co bóp từng đợt, đẩy thức ăn đi. Hình chất dinh dưỡng có đổi không?', en: 'Muscles squeeze in waves and push the food along. Has the nutrient picture changed?' },
+    stomach: { vi: 'Dạ dày co bóp, nhào trộn thức ăn với dịch vị. Acid trong dịch vị diệt bớt vi khuẩn.', en: 'The stomach churns the food with gastric juice. The acid in the juice kills many germs.' },
+    small: { vi: 'Ba loại dịch cùng đổ vào ruột non. Con so hình chất dinh dưỡng với chặng trước.', en: 'Three juices pour into the small intestine. Compare the nutrient picture with the stop before.' },
+    large: { vi: 'Ruột già hấp thụ thêm nước. Phần không tiêu hoá được tạo thành phân.', en: 'The large intestine takes back more water. What could not be digested becomes faeces.' },
     anus: { vi: 'Phân thải ra ngoài qua hậu môn.', en: 'The faeces leave the body through the anus.' }
   };
   function foodMsg(food, place) {
@@ -375,34 +376,34 @@
       rice: {
         whole: { vi: 'Cơm có nhiều tinh bột, là chuỗi dài gồm nhiều đơn vị glucose nối nhau.', en: 'Rice is rich in starch: a long chain of many glucose units joined together.' },
         partial: place === 'mouth'
-          ? { vi: 'Một phần tinh bột đã bị cắt thành đường đôi (2 đơn vị). Vì thế nhai cơm lâu thấy ngọt.', en: 'Part of the starch has been cut into a double sugar (2 units). That is why rice tastes sweet if you chew it long.' }
-          : { vi: 'Ở đây tinh bột không bị cắt thêm. Phần lớn vẫn là chuỗi dài, chờ tới ruột non.', en: 'Here the starch is not cut any further. Most of it is still a long chain, waiting for the small intestine.' },
+          ? { vi: 'Một phần chuỗi đã ngắn đi: có cả đoạn chỉ còn 2 đơn vị, gọi là đường đôi.', en: 'Part of the chain is shorter now: one piece has only 2 units and is called a double sugar.' }
+          : { vi: 'Tinh bột vẫn như lúc rời khỏi miệng.', en: 'The starch is still as it was when it left the mouth.' },
         small: { vi: 'Ở ruột non, tinh bột bị cắt hết thành glucose, chất đơn giản nhất. Glucose thấm vào máu.', en: 'In the small intestine all the starch is cut into glucose, the simplest unit. Glucose passes into the blood.' },
-        absorbed: { vi: 'Glucose đã vào máu, đi nuôi các tế bào. Không còn tinh bột trong ruột.', en: 'The glucose is in the blood, feeding the cells. No starch is left in the gut.' }
+        absorbed: { vi: 'Glucose đã vào máu. Trong ruột không còn tinh bột.', en: 'The glucose is in the blood. No starch is left in the gut.' }
       },
       meat: {
         whole: place === 'plate'
           ? { vi: 'Thịt nạc có nhiều protein, là chuỗi dài gồm nhiều amino acid.', en: 'Lean meat is rich in protein: a long chain of many amino acids.' }
           : { vi: 'Thịt mới bị nghiền nhỏ (cơ học). Protein chưa bị cắt (hoá học).', en: 'The meat is only ground into small bits (mechanical). The protein is not cut yet (chemical).' },
-        partial: { vi: 'Enzyme của dịch vị cắt protein thành những chuỗi ngắn hơn.', en: 'The enzyme in gastric juice cuts the protein into shorter chains.' },
-        small: { vi: 'Enzyme của dịch tuỵ và dịch ruột cắt tiếp thành từng amino acid. Amino acid thấm vào máu.', en: 'Enzymes in pancreatic and intestinal juice cut them into single amino acids, which pass into the blood.' },
+        partial: { vi: 'Chuỗi protein dài đã thành hai chuỗi ngắn hơn.', en: 'The long protein chain has become two shorter chains.' },
+        small: { vi: 'Ở ruột non, protein bị cắt hết thành từng amino acid. Amino acid thấm vào máu.', en: 'In the small intestine all the protein is cut into single amino acids, which pass into the blood.' },
         absorbed: { vi: 'Amino acid đã vào máu để cơ thể xây tế bào mới.', en: 'The amino acids are in the blood. The body uses them to build new cells.' }
       },
       oil: {
         whole: place === 'plate'
           ? { vi: 'Dầu ăn là lipid. Mỗi phân tử lipid gồm glycerol nối với 3 acid béo.', en: 'Cooking oil is a lipid. Each lipid molecule is glycerol joined to 3 fatty acids.' }
-          : { vi: 'Lipid chưa biến đổi hoá học, vẫn chờ dịch mật và dịch tuỵ ở ruột non.', en: 'The lipid is not changed chemically yet. It waits for bile and pancreatic juice in the small intestine.' },
-        small: { vi: 'Dịch mật chia giọt dầu to thành giọt nhỏ. Enzyme cắt lipid thành glycerol và acid béo.', en: 'Bile breaks the big oil drop into small droplets. Enzymes cut the lipid into glycerol and fatty acids.' },
+          : { vi: 'Lipid gần như chưa đổi so với lúc ở trên đĩa.', en: 'The lipid is almost the same as it was on the plate.' },
+        small: { vi: 'Giọt dầu to đã chia thành giọt nhỏ. Lipid tách thành glycerol và acid béo.', en: 'The big oil drop has split into small droplets. The lipid has come apart into glycerol and fatty acids.' },
         absorbed: { vi: 'Glycerol và acid béo đã được hấp thụ, phần lớn đi vào mạch bạch huyết.', en: 'The glycerol and fatty acids have been absorbed, mostly into the lymph vessels.' }
       },
       veg: {
         whole: place === 'large'
           ? { vi: 'Chất xơ tới ruột già vẫn nguyên vẹn, giúp tạo phân mềm để đi ngoài dễ hơn.', en: 'The fibre reaches the large intestine whole. It helps make soft faeces that pass easily.' }
           : place === 'small'
-            ? { vi: 'Enzyme của người không cắt được chất xơ. Cơ thể hấp thụ thẳng vitamin và chất khoáng trong rau, không cần cắt.', en: 'Human enzymes cannot cut fibre. The vitamins and minerals in the greens are absorbed as they are, without cutting.' }
+            ? { vi: 'Enzyme của người không cắt được chất xơ. Vitamin và chất khoáng trong rau thì được hấp thụ luôn, không cần cắt.', en: 'Human enzymes cannot cut fibre. The vitamins and minerals in the greens are absorbed as they are, without cutting.' }
             : place === 'anus'
               ? { vi: 'Chất xơ ra ngoài cùng với phân.', en: 'The fibre leaves the body with the faeces.' }
-              : { vi: 'Rau có nhiều chất xơ. Chất xơ chỉ bị nghiền nhỏ, không bị enzyme cắt.', en: 'Greens are full of fibre. Fibre is only ground up; no enzyme cuts it.' }
+              : (place === 'plate' ? { vi: 'Rau xanh có nhiều chất xơ.', en: 'Greens are rich in fibre.' } : { vi: 'Rau đã bị nghiền nhỏ, nhưng chất xơ vẫn là chất xơ.', en: 'The greens have been ground up, but the fibre is still fibre.' })
       }
     };
     return (M[food.id] || {})[st] || null;
@@ -410,7 +411,8 @@
 
   function journey(host, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi;
-    var st = { view: 'journey', food: 'rice', place: 'plate', seen: {}, tray: [] };
+    var st = { view: 'journey', food: null, place: 'plate', seen: {}, tray: [], reported: {} };
+    function markDone(id) { if (!st.reported[id]) { st.reported[id] = true; ctx.done(id); } }
     KL.ui.addStyle('b8-digestion', '.dg8-lab .wk-btn,.dg8-lab .wk-seg button{min-height:46px;font-size:.95rem}' +
       '.dg8-pane[hidden]{display:none}.dg8-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}.dg8-lab .wk-btn:disabled{opacity:.35;cursor:not-allowed}' +
       '.dg8-fig{max-width:440px;margin:.4rem auto 0}.dg8-fig svg{display:block;width:100%;height:auto}' +
@@ -419,19 +421,16 @@
     var wrap = h('div.dg8-lab');
     host.appendChild(wrap);
 
+    /* the buttons stay the same elements, so the keyboard focus is kept; only aria-pressed changes */
     function seg(label, options, get, set, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role });
-      function draw() {
-        KL.ui.clear(box);
-        options.forEach(function (o) {
-          box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value),
-            onclick: function () { set(o.value); draw(); } }, bi(o.label)));
-        });
-      }
+      var box = h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label.vi + ' / ' + label.en });
+      var buttons = options.map(function (o) {
+        return h('button', { type: 'button', 'aria-pressed': 'false', 'data-value': String(o.value), onclick: function () { set(o.value); draw(); } }, bi(o.label));
+      });
+      function draw() { buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', get() === options[i].value ? 'true' : 'false'); }); }
+      buttons.forEach(function (b) { box.appendChild(b); });
       draw();
-      var grp = h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
-      grp.redraw = draw;
-      return grp;
+      return h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
     }
     function svgBox(markup, alt) {
       var div = h('div.dg8-fig', { role: 'img', 'aria-label': KL.i18n.plain(alt) });
@@ -453,14 +452,13 @@
     var foodSeg = seg({ vi: 'Chọn món', en: 'Pick a food' }, FOODS.map(function (f) { return { value: f.id, label: f.name }; }),
       function () { return st.food; }, function (v) { st.food = v; st.place = 'plate'; drawJourney(); }, 'food');
     var nextBtn = btn('next', { vi: 'Đi tiếp', en: 'Next stop' }, function () {
-      var nx = model.next(st.place);
-      if (!nx) return;
+      var f = food(), nx = model.next(st.place);
+      if (!f || !nx) return;
       st.place = nx;
-      var f = food();
       st.seen[f.id + ':' + nx] = true;
-      if (f.id === 'rice' && nx === 'small') ctx.done('rice');
-      if (f.id === 'meat' && nx === 'stomach') ctx.done('meat');
-      if (f.id === 'oil' && nx === 'small') ctx.done('oil');
+      if (f.id === 'rice' && nx === 'small') markDone('rice');
+      if (f.id === 'meat' && nx === 'stomach') markDone('meat');
+      if (f.id === 'oil' && nx === 'small') markDone('oil');
       drawJourney();
     });
     var againBtn = btn('reset', { vi: 'Làm lại', en: 'Start again' }, function () { st.place = 'plate'; drawJourney(); });
@@ -470,35 +468,36 @@
     jPane.appendChild(h('div.dg8-row', null, [nextBtn, againBtn]));
     jPane.appendChild(molFig);
     jPane.appendChild(jOut); jPane.appendChild(jMsg);
-    function food() { return FOODS.filter(function (f) { return f.id === st.food; })[0]; }
+    function food() { return FOODS.filter(function (f) { return f.id === st.food; })[0] || null; }
     function drawJourney() {
-      var f = food(), n = f.nutrient, place = st.place, state = model.stateAt(n, place), organ = place === 'plate' ? null : place;
+      var f = food(), n = f && f.nutrient, place = st.place, state = f && model.stateAt(n, place), organ = place === 'plate' ? null : place;
       var markup = '<svg viewBox="40 0 320 450" xmlns="http://www.w3.org/2000/svg"><rect x="40" width="320" height="450" rx="16" fill="#f8fafc"/>' +
         body({ hl: organ, bolus: organ }) + '</svg>';
       KL.ui.clear(bodyFig).appendChild(svgBox(markup, { vi: 'Hệ tiêu hoá nhìn từ phía trước. Đang ở: ' + ORGAN[place].vi, en: 'The digestive system seen from the front. Now at: ' + ORGAN[place].en }));
       KL.ui.clear(routeRow);
       ['plate'].concat(ROUTE).forEach(function (p) {
         var i = ROUTE.indexOf(p), cur = ROUTE.indexOf(place);
-        var chip = h('span.dg8-chip' + (i >= 0 && i < cur ? '.done' : ''), { 'aria-current': p === place ? 'true' : 'false', 'data-place': p }, bi(ORGAN[p]));
+        var shown = p === 'plate' || (i >= 0 && i <= cur);
+        var chip = h('span.dg8-chip' + (i >= 0 && i < cur ? '.done' : ''), { 'aria-current': p === place ? 'true' : 'false', 'data-place': p }, bi(shown ? ORGAN[p] : { vi: '?', en: '?' }));
         routeRow.appendChild(chip);
       });
+      nextBtn.disabled = place === 'anus' || !f;
+      KL.ui.clear(molFig); KL.ui.clear(jOut); KL.ui.clear(jMsg);
+      if (!f) { jMsg.appendChild(bi({ vi: 'Con chọn một món ở trên trước nhé.', en: 'Pick a food above first.' })); return; }
       var nutName = NUTRIENTS[n].name;
       KL.ui.clear(molFig).appendChild(svgBox(stateSvg(n, state, place), { vi: 'Hình phân tử ' + nutName.vi + ' lúc này', en: 'The ' + nutName.en + ' molecules right now' }));
-      KL.ui.clear(jOut);
       jOut.appendChild(bi({ vi: 'Đang ở: ' + ORGAN[place].vi, en: 'Now at: ' + ORGAN[place].en }, 'span', 'wk-value'));
       var juices = organ ? model.juiceAt(organ).map(function (id) { return model.gland(id).juice; }) : [];
       if (juices.length) jOut.appendChild(bi({ vi: 'Dịch đổ vào: ' + juices.map(function (j) { return j.vi; }).join(', '), en: 'Juices: ' + juices.map(function (j) { return j.en; }).join(', ') }, 'span', 'wk-value'));
-      var SN = { whole: { vi: 'chưa bị cắt', en: 'not cut yet' }, partial: { vi: 'đã cắt một phần', en: 'partly cut' }, small: { vi: 'thành chất đơn giản', en: 'simple units' }, absorbed: { vi: 'đã vào máu, bạch huyết', en: 'in blood, lymph' } };
-      if (n === 'lipid') SN.absorbed = { vi: 'đã vào bạch huyết', en: 'in the lymph' };
-      if (n === 'fibre') SN.whole = { vi: 'không bị cắt', en: 'never cut' };
+      var SN = { whole: { vi: 'chưa bị cắt', en: 'not cut yet' }, partial: { vi: 'đã cắt một phần', en: 'partly cut' }, small: { vi: 'thành chất đơn giản', en: 'simple units' }, absorbed: { vi: 'đã vào máu', en: 'in the blood' } };
+      if (n === 'lipid') SN.absorbed = { vi: 'phần lớn đã vào bạch huyết', en: 'mostly in the lymph' };
+      if (n === 'fibre') SN.whole = { vi: 'còn nguyên', en: 'still whole' };
       jOut.appendChild(bi({ vi: nutName.vi.charAt(0).toUpperCase() + nutName.vi.slice(1) + ': ' + SN[state].vi, en: nutName.en.charAt(0).toUpperCase() + nutName.en.slice(1) + ': ' + SN[state].en }, 'span', 'wk-value'));
-      KL.ui.clear(jMsg);
       if (organ) jMsg.appendChild(bi(DO[organ]));
       var fm = foodMsg(f, place);
       if (fm) jMsg.appendChild(bi(fm));
-      if (!organ) jMsg.appendChild(bi({ vi: 'Con bấm “Đi tiếp” để đưa miếng ăn vào miệng. Ô bên phải hình dưới là mạch máu (với lipid: mạch bạch huyết).', en: 'Press “Next stop” to put the bite in the mouth. The box on the right of the lower picture is a blood vessel (for lipid: a lymph vessel).' }));
+      if (!organ) jMsg.appendChild(bi({ vi: 'Con bấm “Đi tiếp” để đưa miếng ăn vào miệng. Ô bên phải trong hình chất dinh dưỡng là mạch máu (với lipid: mạch bạch huyết).', en: 'Press “Next stop” to put the bite in the mouth. The box on the right of the nutrient picture is a blood vessel (for lipid: a lymph vessel).' }));
       if (place === 'anus') jMsg.appendChild(bi({ vi: 'Hết đường rồi. Con chọn món khác để so sánh nhé.', en: 'End of the road. Pick another food to compare.' }));
-      nextBtn.disabled = place === 'anus';
     }
 
     /* ---------- view 2: the tray ---------- */
@@ -511,7 +510,7 @@
       });
     });
     tPane.appendChild(trayFig);
-    tPane.appendChild(h('div.dg8-row', { 'data-role': 'dishes' }, DISHES.map(function (d) { return dishBtns[d.id]; })));
+    tPane.appendChild(h('div.dg8-row', { role: 'group', 'data-role': 'dishes', 'aria-label': 'Thêm món vào khay / Add a dish to the tray' }, DISHES.map(function (d) { return dishBtns[d.id]; })));
     tPane.appendChild(h('div.dg8-row', null, [
       btn('undo', { vi: 'Bỏ món vừa thêm', en: 'Remove the last dish' }, function () { st.tray.pop(); st.trayFull = false; drawTray(); }),
       btn('clear', { vi: 'Dọn khay', en: 'Clear the tray' }, function () { st.tray = []; st.trayFull = false; drawTray(); })
@@ -535,12 +534,13 @@
       ['carb', 'protein', 'veg', 'fat', 'sweet'].forEach(function (k) {
         if (r.groups[k]) tOut.appendChild(bi({ vi: GROUP[k].vi + ': ' + r.groups[k], en: GROUP[k].en + ': ' + r.groups[k] }, 'span', 'wk-value'));
       });
-      if (!st.tray.length) m = { vi: 'Con bấm tên món để đặt lên khay (tối đa 5 món). Khay cân đối cần đủ tinh bột, chất đạm và rau quả.', en: 'Tap a dish to put it on the tray (5 at most). A balanced tray needs starchy food, protein food and vegetables or fruit.' };
-      else if (r.ok) m = { vi: 'Khay cân đối! Có tinh bột cho năng lượng, chất đạm để lớn, rau quả cho vitamin, chất khoáng và chất xơ.', en: 'Balanced! Starchy food for energy, protein food to grow, vegetables and fruit for vitamins, minerals and fibre.' };
+      if (!st.tray.length) m = { vi: 'Con bấm tên món để xếp vào khay, tối đa 5 món. Ba nhóm chính là tinh bột, chất đạm và rau, quả.', en: 'Tap dishes to put them on the tray, up to 5. The three main groups are starchy food, protein food, and vegetables or fruit.' };
+      else if (r.ok) m = { vi: 'Khay cân đối: đủ ba nhóm chính, không nhóm nào quá nhiều, không có món nhiều đường.', en: 'A balanced tray: all three main groups, not too much of any, and nothing high in sugar.' };
       else {
         var parts = [];
-        if (r.missing.length) parts.push({ vi: 'Còn thiếu: ' + r.missing.map(function (k) { return GROUP[k].vi; }).join(', ') + '.', en: 'Missing: ' + r.missing.map(function (k) { return GROUP[k].en; }).join(', ') + '.' });
-        if (r.limit.indexOf('sweet') >= 0) parts.push({ vi: 'Nước ngọt nhiều đường, nên thay bằng nước lọc.', en: 'A fizzy drink is full of sugar; have water instead.' });
+        /* never names the missing group nor a better drink: a-minh asks for exactly that */
+        if (r.missing.length) parts.push({ vi: 'Khay còn thiếu ít nhất một nhóm chính. Con xem bảng đếm rồi đổi món nhé.', en: 'The tray still misses at least one main group. Look at the counts and swap a dish.' });
+        if (r.limit.indexOf('sweet') >= 0) parts.push({ vi: 'Khay có món nhiều đường nên chưa được tính là cân đối.', en: 'The tray has something high in sugar, so it does not count as balanced yet.' });
         if (r.limit.indexOf('fat') >= 0) parts.push({ vi: 'Quá nhiều đồ chiên, dầu mỡ chỉ nên ăn ít.', en: 'Too much fried food: eat only a little fat.' });
         ['carb', 'protein', 'veg'].forEach(function (k) {
           if (r.limit.indexOf('too-much-' + k) >= 0) parts.push({ vi: 'Quá nhiều món ' + GROUP[k].vi + '. Ăn nhiều một nhóm không thay được nhóm khác.', en: 'Too much ' + GROUP[k].en + '. Lots of one group cannot replace the others.' });
@@ -549,7 +549,7 @@
       }
       if (st.trayFull) m = { vi: 'Khay đã đủ 5 món. Con bỏ bớt một món trước đã.', en: 'The tray already has 5 dishes. Remove one first.' };
       KL.ui.clear(tMsg).appendChild(bi(m));
-      if (r.ok) ctx.done('tray');
+      if (r.ok) markDone('tray');
     }
 
     wrap.appendChild(jPane); wrap.appendChild(tPane);

@@ -106,7 +106,6 @@
       if (hidden) {
         s += num(c.x + c.w / 2, c.y + c.h / 2 + 9, '?', 26, RED);
       } else {
-        // Draw value inside cell only when it fits comfortably with 14 px margin
         var txtW = String(c.val).length * 14 + 14;
         if (c.w >= txtW && c.h >= 32) {
           s += num(c.x + c.w / 2, c.y + c.h / 2 + 8, c.val, 22, c.stroke);
@@ -132,16 +131,18 @@
     return s + '</svg>';
   }
 
-  /** Vertical column multiplication SVG string (Vietnamese textbook style) with exact grid x-coordinates.
+  /** Vertical column multiplication SVG string with exact grid x-coordinates.
    *  Every digit carries class="dg" data-row="a|b|p1|p2|res" data-col="<0..k>" so tests verify column alignment.
-   *  opts: { xRight, y0, cell, size, showP1, showP2, showRes, hiP2, wrongNoShift, wrapCard, h, title } */
+   *  opts: { xRight, y0, cell, size, showP1, showP2, showRes, hiP2, wrongNoShift, wrongP1, plain }
+   *  plain: every digit in the same ink colour (question figures must not point at the wrong row). */
   function columnMulSvg(a, b, opts) {
     opts = opts || {};
     var st = mulSteps(a, b);
     var cell = opts.cell || 34;
     var size = opts.size || 26;
     var y0 = opts.y0 != null ? opts.y0 : 44;
-    var resVal = opts.wrongNoShift ? st.wrongNoShift : st.total;
+    var p1Shown = opts.wrongP1 != null ? opts.wrongP1 : st.p1;
+    var resVal = opts.wrongP1 != null ? (opts.wrongP1 + st.p2Value) : (opts.wrongNoShift ? st.wrongNoShift : st.total);
     var maxCols = Math.max(String(a).length, String(b).length, String(resVal).length, String(st.p2Digits).length + (opts.wrongNoShift ? 0 : 1));
     var xRight = opts.xRight != null ? opts.xRight : Math.round(200 + (maxCols * cell) / 2 - cell / 2);
 
@@ -159,7 +160,6 @@
     var rightEdge = xRight + cell * 0.6;
     var s = '<g class="col-mul" data-a="' + a + '" data-b="' + b + '" data-shift="' + (opts.wrongNoShift ? '0' : '1') + '">';
 
-    // Optional highlight behind p2
     if (opts.hiP2) {
       var p2Len = String(st.p2Digits).length;
       var p2Shift = opts.wrongNoShift ? 0 : 1;
@@ -169,43 +169,36 @@
         '" rx="8" fill="' + (opts.wrongNoShift ? '#fee2e2' : '#fef3c7') + '" stroke="' + (opts.wrongNoShift ? RED : ORANGE) + '" stroke-width="3"/>';
     }
 
-    // Multiplication sign
     s += num(leftEdge - 6, (yA + yB) / 2 + 2, '×', size, MUTED);
 
-    // Row a
     digitsFromRight(a).forEach(function (d, c) {
       s += num(colX(c), yA, d, size, INK, 'middle', 'dg', ' data-row="a" data-col="' + c + '"');
     });
-    // Row b
     digitsFromRight(b).forEach(function (d, c) {
       s += num(colX(c), yB, d, size, INK, 'middle', 'dg', ' data-row="b" data-col="' + c + '"');
     });
-    // First bar
     s += '<line x1="' + f1(leftEdge - 14) + '" y1="' + f1(yLine1) + '" x2="' + f1(rightEdge) + '" y2="' + f1(yLine1) + '" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
 
-    // Row p1
     if (opts.showP1 !== false) {
-      digitsFromRight(st.p1).forEach(function (d, c) {
-        s += num(colX(c), yP1, d, size, BLUE, 'middle', 'dg', ' data-row="p1" data-col="' + c + '"');
+      digitsFromRight(p1Shown).forEach(function (d, c) {
+        s += num(colX(c), yP1, d, size, opts.plain ? INK : BLUE, 'middle', 'dg', ' data-row="p1" data-col="' + c + '"');
       });
     }
-    // Row p2 (shifted 1 column left unless wrongNoShift)
     if (opts.showP2 !== false) {
       var shift = opts.wrongNoShift ? 0 : 1;
       digitsFromRight(st.p2Digits).forEach(function (d, i) {
         var c = i + shift;
-        s += num(colX(c), yP2, d, size, opts.wrongNoShift ? RED : ORANGE, 'middle', 'dg', ' data-row="p2" data-col="' + c + '"');
+        s += num(colX(c), yP2, d, size, opts.plain ? INK : (opts.wrongNoShift ? RED : ORANGE), 'middle', 'dg', ' data-row="p2" data-col="' + c + '"');
       });
       if (!opts.wrongNoShift && opts.showShiftArrow) {
         s += '<rect x="' + f1(colX(0) - cell * 0.42) + '" y="' + f1(yP2 - size + 4) + '" width="' + f1(cell * 0.84) + '" height="' + f1(size + 4) +
           '" rx="6" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="4 4"/>';
       }
     }
-    // Second bar and result
     if (opts.showRes !== false) {
       s += '<line x1="' + f1(leftEdge - 14) + '" y1="' + f1(yLine2) + '" x2="' + f1(rightEdge) + '" y2="' + f1(yLine2) + '" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>';
       digitsFromRight(resVal).forEach(function (d, c) {
-        s += num(colX(c), yRes, d, size, opts.wrongNoShift ? RED : GREEN, 'middle', 'dg', ' data-row="res" data-col="' + c + '"');
+        s += num(colX(c), yRes, d, size, opts.plain ? INK : (opts.wrongNoShift ? RED : GREEN), 'middle', 'dg', ' data-row="res" data-col="' + c + '"');
       });
     }
     return s + '</g>';
@@ -239,7 +232,7 @@
       '.mx4-reset{margin-top:.2rem}' +
       '.mx4-sum{font-size:1.2rem;font-weight:900;color:#6d28d9;text-align:center;margin:.4rem 0}');
 
-    var st = { a: 24, b: 13 };
+    var st = { a: 24, b: 13, done: {} };
     var wrap = h('div.mx4-lab');
     host.appendChild(wrap);
 
@@ -287,13 +280,13 @@
       });
 
       if (st.a === 25 && st.b === 14) {
-        ctx.done('t-25-14');
+        if (!st.done['t-25-14']) { st.done['t-25-14'] = true; ctx.done('t-25-14'); }
         setBi(msg, { vi: 'Đúng 25 × 14 = 350! Bốn ô là 200 + 50 + 80 + 20 = 350.', en: 'That is 25 × 14 = 350! Four parts: 200 + 50 + 80 + 20 = 350.' });
       } else if (st.a === 34 && st.b === 13) {
-        ctx.done('t-34-13');
+        if (!st.done['t-34-13']) { st.done['t-34-13'] = true; ctx.done('t-34-13'); }
         setBi(msg, { vi: 'Đúng 34 × 13 = 442! Tăng a thêm 10 thì tích tăng thêm đúng 10 × 13 = 130.', en: 'That is 34 × 13 = 442! Adding 10 to a adds 10 × 13 = 130 to the product.' });
       } else if (st.a === 24 && st.b === 23) {
-        ctx.done('t-24-23');
+        if (!st.done['t-24-23']) { st.done['t-24-23'] = true; ctx.done('t-24-23'); }
         setBi(msg, { vi: 'Đúng 24 × 23 = 552! Tăng b thêm 10 thì tích tăng thêm đúng 24 × 10 = 240.', en: 'That is 24 × 23 = 552! Adding 10 to b adds 24 × 10 = 240 to the product.' });
       } else {
         setBi(msg, {

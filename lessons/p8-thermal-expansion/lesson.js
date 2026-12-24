@@ -1,117 +1,83 @@
 /* [Gemini] Lô LO-3 — KHTN 8 KNTT, Chương VI Bài 29 (Sự nở vì nhiệt). Tự soạn 100%. */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t, card = root.KL.svg.card;
+  var S = root.KL.svg, T = S.t, card = S.card;
+  var INK = '#334155', RED = '#b91c1c', BLUE = '#0369a1', COPPER = '#d97706';
+  function label(x, y, vi, en, color, anchor) { return T(x, y, vi, en, { size: 23, weight: 800, fill: color || INK, anchor: anchor || 'middle' }); }
 
-  /* 1. Hook figure: Eiffel Tower (324 m steel) growing +10 cm from winter to summer (magnified top) */
-  var picHook = card(
-    '<line x1="20" y1="154" x2="380" y2="154" stroke="#64748b" stroke-width="2.5"/>' +
-    '<path d="M76,154 L96,52 L116,154 M84,122 H108 M88,90 H104" fill="none" stroke="#334155" stroke-width="3.5" stroke-linejoin="round"/>' +
-    '<line x1="96" y1="52" x2="306" y2="52" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>' +
-    T(96, 178, 'Mùa đông: 324 m', 'Winter: 324 m', { size: 18, weight: 700, fill: '#1d4ed8' }) +
-    '<path d="M248,154 L268,30 L288,154 M256,120 H280 M260,86 H276" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round"/>' +
-    '<path d="M308,52 V30 M302,38 L308,30 L314,38" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>' +
-    '<text x="352" y="47" text-anchor="middle" fill="#dc2626" font-size="18" font-weight="800">+10 cm</text>' +
-    T(288, 178, 'Mùa hè (phóng đại)', 'Summer (magnified)', { size: 18, weight: 700, fill: '#b91c1c' }),
-    218
-  );
+  /* 1. Hook figure: assumed 200 m steel tower, about 7 cm taller when 30 °C warmer (200 × 0.000012 × 30 ≈ 0.07 m); growth exaggerated */
+  var picHook = (function () {
+    function tower(x, top, color) {
+      function at(y) { return (y - top) / (164 - top) * 26; }   // half width at height y
+      function bar(y) { return ' M' + (x - at(y)).toFixed(1) + ',' + y + ' H' + (x + at(y)).toFixed(1); }
+      return '<path class="tower" d="M' + (x - 26) + ',164 L' + x + ',' + top + ' L' + (x + 26) + ',164' + bar(92) + bar(116) + bar(140) + '" fill="none" stroke="' + color + '" stroke-width="4" stroke-linejoin="round"/>';
+    }
+    return card('<rect x="16" y="164" width="368" height="6" rx="3" fill="#94a3b8"/>' + tower(84, 60, INK) + tower(262, 38, RED) +
+      '<path d="M84,60 H330" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6 5"/>' +
+      '<path class="gain" d="M300,38 V60 M292,38 H308" fill="none" stroke="#dc2626" stroke-width="4"/>' +
+      label(152, 120, '200 m', '200 m') + label(350, 48, '7 cm', '7 cm', RED) +
+      label(78, 200, 'Mùa đông', 'Winter', BLUE) + label(270, 200, 'Mùa hè (phóng đại)', 'Summer (exaggerated)', RED), 236);
+  })();
 
-  /* 2. Why chain 1: Exact SGK Table 29.1 bar chart (1 000 cm3 heated +50 C), single shared scale 1 px = 1 cm3 */
-  var picTable = card(
-    T(200, 22, 'Độ tăng thể tích (1 000 cm³, +50 °C)', 'Volume gain (1 000 cm³, +50 °C)', { size: 18, weight: 700, fill: '#1e293b' }) +
-    /* Air: 183 cm3 -> width 183 px */
-    T(104, 82, 'Khí', 'Gases', { size: 18, weight: 700, fill: '#0369a1', anchor: 'end' }) +
-    '<rect x="114" y="72" width="183" height="22" rx="4" fill="#0284c7"/>' +
-    '<text x="305" y="90" fill="#0369a1" font-size="18" font-weight="700">183 cm³</text>' +
-    /* Alcohol: 58 cm3 -> width 58 px */
-    T(104, 126, 'Rượu', 'Alcohol', { size: 18, weight: 700, fill: '#0284c7', anchor: 'end' }) +
-    '<rect x="114" y="116" width="58" height="22" rx="4" fill="#38bdf8"/>' +
-    '<text x="180" y="134" fill="#0284c7" font-size="18" font-weight="700">58 cm³</text>' +
-    /* Aluminum: 3.45 cm3 -> width 4 px */
-    T(104, 170, 'Nhôm', 'Al', { size: 18, weight: 700, fill: '#475569', anchor: 'end' }) +
-    '<rect x="114" y="160" width="4" height="22" rx="1" fill="#64748b"/>' +
-    '<text x="126" y="178" fill="#475569" font-size="18" font-weight="700">3,45 cm³</text>' +
-    /* Copper: 2.55 cm3 -> width 3 px */
-    T(104, 214, 'Đồng', 'Cu', { size: 18, weight: 700, fill: '#b45309', anchor: 'end' }) +
-    '<rect x="114" y="204" width="3" height="22" rx="1" fill="#d97706"/>' +
-    '<text x="126" y="222" fill="#b45309" font-size="18" font-weight="700">2,55 cm³</text>' +
-    /* Iron: 1.80 cm3 -> width 2 px */
-    T(104, 258, 'Sắt', 'Fe', { size: 18, weight: 700, fill: '#334155', anchor: 'end' }) +
-    '<rect x="114" y="248" width="2" height="22" rx="1" fill="#334155"/>' +
-    '<text x="126" y="266" fill="#334155" font-size="18" font-weight="700">1,80 cm³</text>',
-    296
-  );
+  /* 2. Why chain 1: own values, 2 000 cm³ of each warmed from 20 °C to 50 °C, rounded. Volume change = V × 30 × coefficient
+   *    (alcohol 0.00109; aluminum 0.000069; copper 0.000051; iron 0.0000354 per °C); gas at constant pressure = V × 30 / 293.
+   *    Bars: 0.65 px = 1 cm³. The rows are not in order, so that the chart has to be read. */
+  var picChart = card(label(200, 28, '2 000 cm³, từ 20 °C lên 50 °C', '2 000 cm³, from 20 °C to 50 °C') + [
+    ['Đồng', 'Copper', 3.1, '≈ 3,1 cm³', '≈ 3.1 cm³', COPPER], ['Rượu', 'Alcohol', 65, '≈ 65 cm³', '≈ 65 cm³', '#0ea5e9'],
+    ['Sắt', 'Iron', 2.1, '≈ 2,1 cm³', '≈ 2.1 cm³', '#334155'], ['Khí', 'Gas', 205, '≈ 205 cm³', '≈ 205 cm³', '#0284c7'],
+    ['Nhôm', 'Aluminum', 4.1, '≈ 4,1 cm³', '≈ 4.1 cm³', '#64748b']
+  ].map(function (r, i) {
+    var y = 68 + i * 52, w = +(r[2] * 0.65).toFixed(1);
+    return label(112, y + 20, r[0], r[1], INK, 'end') + '<rect class="bar" data-v="' + r[2] + '" x="122" y="' + y + '" width="' + w + '" height="26" fill="' + r[5] + '"/>' + label(132 + w, y + 20, r[3], r[4], '#0f172a', 'start');
+  }).join('') + label(200, 352, 'Khí: áp suất không đổi', 'Gas: constant pressure', BLUE), 388);
 
-  /* 3. Why chain 2: Bimetallic strip (left: cool straight, right: heated curved toward iron) */
-  var picBimetallic = card(
-    /* Left box: cool */
-    '<rect x="14" y="14" width="174" height="156" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>' +
-    T(101, 40, 'Đồng (trên)', 'Copper (top)', { size: 18, weight: 700, fill: '#b45309' }) +
-    '<rect x="34" y="84" width="134" height="11" rx="2" fill="#d97706"/>' +
-    '<rect x="34" y="95" width="134" height="11" rx="2" fill="#475569"/>' +
-    T(101, 134, 'Sắt (dưới)', 'Iron (bottom)', { size: 18, weight: 700, fill: '#334155' }) +
-    T(101, 194, 'Lúc nguội: thẳng', 'Cool: straight', { size: 18, weight: 700, fill: '#334155' }) +
-    /* Right box: heated */
-    '<rect x="212" y="14" width="174" height="156" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>' +
-    T(299, 40, 'Hơ nóng', 'Heated', { size: 18, weight: 700, fill: '#b91c1c' }) +
-    '<path d="M232,84 Q299,100 366,134" fill="none" stroke="#d97706" stroke-width="11" stroke-linecap="round"/>' +
-    '<path d="M232,95 Q299,111 366,145" fill="none" stroke="#475569" stroke-width="11" stroke-linecap="round"/>' +
-    T(299, 194, 'Cong về phía sắt', 'Bends toward iron', { size: 18, weight: 700, fill: '#b91c1c' }),
-    232
-  );
+  /* 3. Why chain 2: strip A expands more. Heated: two arcs with the same centre, A outside, B inside; curve exaggerated */
+  var picBimetallic = (function () {
+    function arc(r) {
+      var p = [];
+      for (var a = -48; a <= 48; a += 4) p.push((296 + r * Math.sin(a * Math.PI / 180)).toFixed(1) + ',' + (184 - r * Math.cos(a * Math.PI / 180)).toFixed(1));
+      return p.join(' ');
+    }
+    return card('<rect x="20" y="92" width="150" height="12" fill="' + COPPER + '"/><rect x="20" y="104" width="150" height="12" fill="#475569"/>' +
+      '<polyline class="outer" points="' + arc(112) + '" fill="none" stroke="' + COPPER + '" stroke-width="12"/><polyline class="inner" points="' + arc(100) + '" fill="none" stroke="#475569" stroke-width="12"/>' +
+      label(95, 30, 'Lúc nguội', 'Cool', BLUE) + label(296, 30, 'Hơ nóng', 'Heated', RED) +
+      '<rect x="20" y="152" width="24" height="12" fill="' + COPPER + '"/>' + label(54, 166, 'A nở nhiều', 'A: more', '#b45309', 'start') +
+      '<rect x="20" y="206" width="24" height="12" fill="#475569"/>' + label(54, 220, 'B nở ít', 'B: less', INK, 'start') +
+      label(296, 220, 'Vẽ phóng đại', 'Exaggerated', '#475569'), 254);
+  })();
 
-  /* 4. Why chain 3: Winter frozen lake layers (0 C ice at top -> 4 C densest water at bottom) */
+  /* 4. Why chain 3: deep lake in winter, ice on top and the densest water at the bottom */
   var picWater = card(
-    '<rect x="20" y="12" width="360" height="50" rx="6" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>' +
-    T(200, 32, 'Băng trên mặt: 0 °C', 'Surface ice: 0 °C', { size: 18, weight: 700, fill: '#0369a1' }) +
-    '<rect x="20" y="64" width="360" height="50" fill="#bae6fd"/>' +
-    T(200, 84, 'Nước lạnh phía trên: 1–3 °C', 'Upper cold water: 1–3 °C', { size: 18, weight: 700, fill: '#0c4a6e' }) +
-    '<rect x="20" y="116" width="360" height="92" rx="6" fill="#7dd3fc" stroke="#0284c7" stroke-width="2"/>' +
-    /* Simple fish icon at 4 C bottom */
-    '<ellipse cx="88" cy="162" rx="22" ry="11" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>' +
-    '<polygon points="64,162 50,152 50,172" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>' +
-    '<circle cx="98" cy="159" r="2.5" fill="#1e293b"/>' +
-    T(246, 142, 'Đáy hồ: 4 °C', 'Lake bottom: 4 °C', { size: 18, weight: 800, fill: '#0c4a6e' }) +
-    T(246, 184, 'Nặng nhất (D lớn nhất)', 'Densest water', { size: 18, weight: 700, fill: '#0c4a6e' }) +
-    T(200, 232, 'Nước nặng nhất ở 4 °C', 'Water is densest at 4 °C', { size: 18, weight: 700, fill: '#1e293b' }),
-    268
+    '<rect x="12" y="10" width="376" height="60" rx="6" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>' + label(200, 36, 'Nước đá: 0 °C', 'Ice: 0 °C', BLUE) +
+    '<rect x="12" y="72" width="376" height="60" fill="#e0f2fe"/>' + label(200, 98, 'Nước: 1 °C, 2 °C, 3 °C', 'Water: 1 °C, 2 °C, 3 °C', '#0c4a6e') +
+    '<rect x="12" y="134" width="376" height="76" rx="6" fill="#7dd3fc"/>' + label(250, 166, 'Đáy hồ: 4 °C', 'Bottom: 4 °C', '#0c4a6e') +
+    '<ellipse cx="88" cy="172" rx="24" ry="12" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><polygon points="64,172 46,160 46,184" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><circle cx="100" cy="169" r="2.5" fill="#1e293b"/>',
+    220
   );
 
-  /* 5. Summary map: 3 states of thermal expansion */
-  var picSummary = card(
-    '<rect x="52" y="8" width="296" height="54" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
-    T(200, 30, 'Khí > Lỏng > Rắn', 'Gas > Liquid > Solid', { size: 18, weight: 800, fill: '#0369a1' }) +
-    '<rect x="12" y="76" width="120" height="114" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>' +
-    T(72, 110, 'Chất rắn', 'Solids', { size: 18, weight: 700, fill: '#334155' }) +
-    T(72, 158, 'Nở ít nhất', 'Least', { size: 18, weight: 700, fill: '#475569' }) +
-    '<rect x="140" y="76" width="120" height="114" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>' +
-    T(200, 110, 'Chất lỏng', 'Liquids', { size: 18, weight: 700, fill: '#0369a1' }) +
-    T(200, 158, 'Nước: 4 °C', 'Water: 4 °C', { size: 18, weight: 700, fill: '#0369a1' }) +
-    '<rect x="268" y="76" width="120" height="114" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>' +
-    T(328, 110, 'Chất khí', 'Gases', { size: 18, weight: 700, fill: '#c2410c' }) +
-    T(328, 158, 'Giống nhau', 'All equal', { size: 18, weight: 700, fill: '#c2410c' }),
-    206
-  );
+  /* 5. Summary map: three states, one row each, and water as the exception */
+  var picSummary = card(label(200, 32, 'Sự nở vì nhiệt', 'Thermal expansion') + [
+    ['Chất khí', 'Gases', 'Nở nhiều nhất', 'Expand most', '#fff7ed', '#ea580c', '#c2410c'],
+    ['Chất lỏng', 'Liquids', 'Nở ít hơn khí', 'Less than gases', '#f0f9ff', '#0284c7', BLUE],
+    ['Chất rắn', 'Solids', 'Nở ít nhất', 'Expand least', '#f1f5f9', '#64748b', INK]
+  ].map(function (r, i) {
+    var y = 70 + i * 66;
+    return '<rect x="8" y="' + y + '" width="384" height="60" rx="10" fill="' + r[4] + '" stroke="' + r[5] + '" stroke-width="2"/>' +
+      label(22, y + 25, r[0], r[1], r[6], 'start') + label(378, y + 25, r[2], r[3], INK, 'end');
+  }).join('') + label(200, 296, 'Riêng nước đặc nhất ở 4 °C', 'Water is densest at 4 °C', BLUE), 332);
 
-  /* 6. Connect figure linking p8-density (D = m/V) to thermal expansion */
-  var picConnect = card(
-    '<rect x="16" y="16" width="368" height="106" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 48, 'Bài Khối lượng riêng: D = m / V', 'Density lesson: D = m / V', { size: 18, weight: 700, fill: '#1d4ed8' }) +
-    T(200, 96, 'Khối lượng m không đổi khi nung nóng', 'Mass m stays constant when heated', { size: 18, weight: 700, fill: '#334155' }) +
-    '<path d="M200 124 V152 M193 143 L200 152 L207 143" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>' +
-    '<rect x="16" y="156" width="368" height="110" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>' +
-    T(200, 188, 'Nở vì nhiệt → Thể tích V tăng', 'Expansion → Volume V increases', { size: 18, weight: 700, fill: '#c2410c' }) +
-    T(200, 238, 'D giảm → Không khí nóng nhẹ, bay lên', 'D drops → Warm air rises', { size: 18, weight: 700, fill: '#9a3412' }),
-    284
-  );
+  /* 6. Connect figure: the same iron ball before and after heating, drawn the same size (no answer text) */
+  var picConnect = card('<circle class="ball" cx="92" cy="104" r="44" fill="#94a3b8" stroke="' + INK + '" stroke-width="4"/><circle class="ball" cx="308" cy="104" r="44" fill="#fb923c" stroke="' + RED + '" stroke-width="4"/>' +
+    S.arrow(158, 104, 242, 104, INK, 5) + label(92, 38, '20 °C', '20 °C', BLUE) + label(308, 38, '300 °C', '300 °C', RED) + label(200, 78, 'm, V, D ?', 'm, V, D ?') +
+    label(200, 182, 'Quả cầu sắt đặc', 'Solid iron ball'), 218);
 
   root.KL.registerLesson({
     id: 'p8-thermal-expansion',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: {
-      vi: 'Vì sao tháp Eiffel cao thêm 10 cm vào mùa hè, và giữa các thanh ray xe lửa luôn phải chừa khe hở?',
-      en: 'Why does the Eiffel Tower grow 10 cm taller in summer, and why do train rails always leave small gaps?'
+      vi: 'Vì sao một toà tháp thép cao thêm vào mùa hè, băng kép dùng để làm gì, và nước có điểm nào khác hầu hết các chất?',
+      en: 'Why does a steel tower stand taller in summer, what is a bimetallic strip for, and how is water unlike most substances?'
     },
     terms: [
       { vi: 'sự nở vì nhiệt', en: 'thermal expansion' },
@@ -130,48 +96,48 @@
       },
       {
         kind: 'search', lang: 'en', source: 'YouTube',
-        title: { vi: 'Vì sao nước nặng nhất ở 4 độ C', en: 'Anomalous expansion of water 4 degrees celsius' },
+        title: { vi: 'Vì sao nước đặc nhất ở 4 độ C', en: 'Anomalous expansion of water 4 degrees celsius' },
         url: 'https://www.youtube.com/results?search_query=anomalous+expansion+of+water+4+degrees+celsius+explained'
       }
     ],
     steps: {
       hook: {
         scenario: {
-          vi: 'Tháp Eiffel bằng thép cao 324 m. Khi đo vào ngày 01/01/1890 (mùa đông) và ngày 01/07/1890 (mùa hè), người ta thấy mùa hè tháp cao hơn tới 10 cm.',
-          en: 'The 324 m steel Eiffel Tower was measured on 1 January 1890 (winter) and 1 July 1890 (summer): in summer it stood 10 cm taller.'
+          vi: 'Giả sử một toà tháp thép mùa đông cao 200 m. Mùa hè nóng hơn 30 °C, người ta đo thấy tháp cao thêm khoảng 7 cm.',
+          en: 'Suppose a steel tower is 200 m tall in winter. In summer it is 30 °C warmer, and the tower measures about 7 cm taller.'
         },
         prompt: {
-          vi: 'Điều gì đã làm cả một toà tháp bằng thép cao thêm 10 cm chỉ sau nửa năm?',
-          en: 'What made an entire steel tower grow 10 cm taller in just six months?'
+          vi: 'Vì sao toà tháp cao thêm khoảng 7 cm?',
+          en: 'Why is the tower about 7 cm taller?'
         },
         figure: {
           svg: picHook,
           alt: {
-            vi: 'Tháp Eiffel mùa đông cao 324 m và mùa hè cao thêm 10 cm (minh hoạ phóng đại).',
-            en: 'Eiffel Tower standing 324 m in winter and 10 cm taller in summer (magnified illustration).'
+            vi: 'Cùng một toà tháp thép: mùa đông cao 200 m, mùa hè cao thêm 7 cm (phần cao thêm vẽ phóng đại).',
+            en: 'The same steel tower: 200 m tall in winter and 7 cm taller in summer (the extra height is exaggerated).'
           }
         },
         options: [
-          { text: { vi: 'Thép nóng lên vào mùa hè nên nở dài ra', en: 'The steel warmed up in summer and expanded' } },
-          { text: { vi: 'Các kỹ sư đã hàn nối thêm một đoạn ăng-ten thép dài 10 cm trên đỉnh tháp', en: 'Engineers welded an extra 10 cm steel antenna onto the top of the tower' } },
-          { text: { vi: 'Mặt đất bên dưới chân tháp đẩy toàn bộ công trình nhô cao lên vào mùa hè', en: 'The ground beneath the legs pushed the whole structure upward in summer' } }
+          { text: { vi: 'Thép nóng lên nên nở dài ra', en: 'The steel warmed and got longer' } },
+          { text: { vi: 'Thép mềm ra nên bị kéo dài', en: 'The steel softened and stretched' } },
+          { text: { vi: 'Nền đất nở ra, đẩy tháp lên', en: 'The ground swelled and lifted it' } }
         ],
         answer: 0,
         reveal: {
-          vi: 'Chất rắn (như thép) nở ra khi nóng lên và co lại khi lạnh đi. Với chiều cao 324 m, độ nở tuy nhỏ theo tỉ lệ nhưng cộng dồn thành tới 10 cm.',
-          en: 'Solids like steel expand when heated and contract when cooled. Across 324 m of height, that expansion adds up to 10 cm.'
+          vi: 'Thép nở ra khi nóng lên và co lại khi lạnh đi. Nóng thêm 30 °C, mỗi mét thép chỉ dài thêm chưa tới nửa mi-li-mét, nhưng 200 m cộng lại thì được khoảng 7 cm.',
+          en: 'Steel expands when warmed and contracts when cooled. Warmed by 30 °C, each meter of steel grows by less than half a millimeter, but over 200 m that adds up to about 7 cm.'
         }
       },
       explore: {
         intro: {
-          vi: 'Chuyển đổi ba chế độ mô phỏng và kéo thanh nhiệt độ để so sánh 5 chất, quan sát băng kép đồng–sắt và tìm đỉnh khối lượng riêng của nước.',
-          en: 'Switch between the three lab modes and drag the temperature slider to compare 5 materials, test a bimetallic strip, and inspect water from 0–8 °C.'
+          vi: 'Có ba chế độ: so sánh 5 chất, băng kép và nước. Con đoán trước, rồi kéo thanh nhiệt độ để kiểm tra.',
+          en: 'There are three modes: compare 5 materials, bimetallic strip and water. Guess first, then drag the temperature slider to check.'
         },
         widget: 'p8-thermal-expansion/expand-lab',
         tasks: [
           { id: 't-compare', text: { vi: 'Ở chế độ So sánh 5 chất, kéo nhiệt độ lên từ 60 °C trở lên.', en: 'In Compare 5 materials mode, raise temperature to 60 °C or higher.' }, auto: true },
           { id: 't-bimetallic', text: { vi: 'Chuyển sang Băng kép và kéo nhiệt độ lên từ 60 °C trở lên.', en: 'Switch to Bimetallic strip and raise temperature to 60 °C or higher.' }, auto: true },
-          { id: 't-water4c', text: { vi: 'Chuyển sang Nước 0–8 °C và đặt đúng nhiệt độ nước nặng nhất.', en: 'Switch to Water 0–8 °C and set the temperature where water is densest.' }, auto: true }
+          { id: 't-water4c', text: { vi: 'Chuyển sang Nước 0–8 °C, tìm nhiệt độ nước đặc nhất rồi bấm nút “Nước đặc nhất ở đây”.', en: 'Switch to Water 0–8 °C, find where water is densest, then press “Densest here”.' }, auto: true }
         ]
       },
       why: {
@@ -180,18 +146,18 @@
             type: 'chain',
             items: [
               {
-                text: { vi: 'Rắn, lỏng, khí nở khi nóng, co khi lạnh: Khí > Lỏng > Rắn (các chất khí nở giống nhau).', en: 'Solids, liquids, and gases expand when heated and contract when cooled: Gas > Liquid > Solid (gases expand equally).' },
-                alt: { vi: 'Biểu đồ Bảng 29.1 độ tăng thể tích của 1000 cm khối khi tăng 50 độ C: khí 183, rượu 58, nhôm 3,45, đồng 2,55, sắt 1,80.', en: 'Bar chart of Table 29.1 volume gain per 1000 cm3 for +50 C: gases 183, alcohol 58, aluminum 3.45, copper 2.55, iron 1.80.' },
-                svg: picTable
+                text: { vi: 'Cùng 2 000 cm³, cùng nóng từ 20 °C lên 50 °C, nhưng thể tích các chất tăng thêm rất khác nhau.', en: 'The same 2 000 cm³, warmed from 20 °C to 50 °C, yet the volumes grow by very different amounts.' },
+                alt: { vi: 'Biểu đồ độ tăng thể tích của 2 000 cm³ mỗi chất: đồng khoảng 3,1 cm³, rượu 65 cm³, sắt 2,1 cm³, khí (áp suất không đổi) 205 cm³, nhôm 4,1 cm³.', en: 'Chart of the volume gained by 2 000 cm³ of each: copper about 3.1 cm³, alcohol 65 cm³, iron 2.1 cm³, gas (constant pressure) 205 cm³, aluminum 4.1 cm³.' },
+                svg: picChart
               },
               {
-                text: { vi: 'Các chất rắn khác nhau nở khác nhau (Nhôm > Đồng > Sắt), nên băng kép đồng–sắt khi nóng cong về phía sắt.', en: 'Different solids expand differently (Aluminum > Copper > Iron), so a heated copper–iron bimetallic strip bends toward iron.' },
-                alt: { vi: 'Băng kép đồng sắt thẳng khi nguội và cong về phía sắt khi hơ nóng.', en: 'Copper-iron bimetallic strip straight when cool and curved toward iron when heated.' },
+                text: { vi: 'Hai kim loại ghép chặt nở khác nhau: khi nóng, thanh dài hơn nằm ngoài vòng cung, thanh ngắn hơn ở trong.', en: 'Two metals joined tightly expand differently: when heated, the longer strip lies outside the curve and the shorter inside.' },
+                alt: { vi: 'Băng kép gồm thanh A nở nhiều và thanh B nở ít: thẳng lúc nguội, cong thành cung khi hơ nóng, A ở ngoài, B ở trong (vẽ phóng đại).', en: 'A strip made of A, which expands more, and B, which expands less: straight when cool, curved when heated with A outside and B inside (exaggerated).' },
                 svg: picBimetallic
               },
               {
-                text: { vi: 'Nước đặc biệt: từ 0 °C đến 4 °C co lại, nặng nhất ở 4 °C nên đáy hồ thường gần 4 °C.', en: 'Water is special: from 0 °C to 4 °C it contracts, peaking in density at 4 °C so winter lake bottoms usually stay near 4 °C.' },
-                alt: { vi: 'Mặt cắt hồ mùa đông với lớp băng 0 độ C trên mặt và lớp nước 4 độ C nặng nhất có cá sống ở đáy hồ.', en: 'Frozen winter lake cross-section with 0 C ice on top and densest 4 C water with fish at the bottom.' },
+                text: { vi: 'Nước từ 0 °C lên 4 °C lại co vào, đặc nhất ở 4 °C: đáy hồ sâu mùa đông gần 4 °C.', en: 'Warmed from 0 °C to 4 °C, water contracts. It is densest at 4 °C, so deep lake bottoms stay near 4 °C.' },
+                alt: { vi: 'Mặt cắt hồ sâu mùa đông: trên cùng là nước đá 0 °C, ở giữa là nước 1 đến 3 °C, đáy hồ 4 °C có cá.', en: 'Cross-section of a deep lake in winter: 0 °C ice on top, water at 1 to 3 °C in the middle and 4 °C at the bottom, with a fish.' },
                 svg: picWater
               }
             ]
@@ -200,48 +166,48 @@
             type: 'callout',
             kind: 'warning',
             text: {
-              vi: '**An toàn nhiệt:** Không rót nước sôi đột ngột vào cốc thuỷ tinh dày kẻo nứt vỡ gây bỏng. Mở nắp lọ kim loại kẹt chỉ ngâm nước ấm, tuyệt đối không hơ lửa.',
-              en: '**Hot-water safety:** Never pour boiling water suddenly into thick glass cups, which can crack and scald you. Loosen stuck metal jar lids in warm water—never over flame.'
+              vi: '**An toàn nhiệt:** Không đổ nước sôi lên lọ thuỷ tinh đang lạnh: lọ có thể vỡ, gây bỏng. Không đun nóng chai, lon đậy kín. Không bỏ chai thuỷ tinh đầy nước vào ngăn đá. Việc nung nóng để người lớn làm.',
+              en: '**Heat safety:** Never pour boiling water onto cold glass: it can shatter and scald you. Never heat a closed bottle or can. Never put a full glass bottle in the freezer. Leave heating to adults.'
             }
           },
           {
             type: 'callout',
             kind: 'myth',
             text: {
-              vi: '**Mọi chất cứ nóng lên là luôn nở ra, không có ngoại lệ.** Sai. Riêng nước khi tăng từ 0 °C lên 4 °C lại co lại (khối lượng riêng tăng) và chỉ bắt đầu nở ra khi nóng trên 4 °C.',
-              en: '**Every substance expands whenever warmed, with zero exceptions.** Wrong. Between 0 °C and 4 °C, water actually contracts (its density rises) and only expands above 4 °C.'
+              vi: '**Mọi chất cứ nóng lên là nở ra, không có ngoại lệ.** Sai. Nước nóng lên từ 0 °C đến 4 °C lại co vào, khối lượng riêng tăng. Trên 4 °C nước mới nở ra.',
+              en: '**Every substance expands when warmed, without exception.** Wrong. Water warmed from 0 °C to 4 °C contracts and its density rises. Only above 4 °C does it expand.'
             }
           },
           {
             type: 'check',
             question: {
-              id: 'p8tx-chk1',
-              type: 'mcq',
-              kind: 'explain',
-              prompt: {
-                vi: 'Dựa vào Bảng 29.1, sắp xếp đúng thứ tự mức độ nở vì nhiệt từ NHIỀU NHẤT đến ÍT NHẤT của ba thể:',
-                en: 'Based on Table 29.1, which order ranks thermal expansion from MOST to LEAST across the three states?'
-              },
-              explain: {
-                vi: 'Khi cùng tăng 50 °C cho 1 000 cm³, chất khí tăng 183 cm³, chất lỏng từ 9 đến 58 cm³, còn chất rắn chỉ từ 1,80 đến 3,45 cm³.',
-                en: 'For 1 000 cm³ heated by 50 °C, gases gain 183 cm³, liquids 9–58 cm³, and solids only 1.80–3.45 cm³.'
-              },
-              options: [
-                {
-                  text: { vi: 'Chất khí > Chất lỏng > Chất rắn', en: 'Gas > Liquid > Solid' },
-                  feedback: { vi: 'Chính xác: chất khí nở nhiều nhất, chất rắn nở ít nhất.', en: 'Exact: gases expand most and solids expand least.' },
-                  correct: true
-                },
-                {
-                  text: { vi: 'Chất rắn nở nhiều nhất, rồi đến chất lỏng và chất khí nở ít nhất', en: 'Solids expand the most, followed by liquids, and gases expand the least' },
-                  feedback: { vi: 'Ngược rồi: trong chất rắn các phân tử liên kết chặt nhất nên nở ít nhất.', en: 'Reversed: tightly bound solids expand the least, while gases expand the most.' }
-                },
-                {
-                  text: { vi: 'Cả ba thể rắn, lỏng và khí đều tăng đúng bằng nhau một thể tích như nhau', en: 'All three states—solids, liquids, and gases—expand by the exact same amount' },
-                  feedback: { vi: 'Chỉ các chất khí khác nhau mới nở giống nhau; còn giữa ba thể thì chênh lệch rất lớn.', en: 'Only different gases expand equally; across the three states the difference is huge.' }
-                }
-              ]
-            }
+                        id: 'p8tx-chk1',
+                        type: 'mcq',
+                        kind: 'explain',
+                        prompt: {
+                          vi: 'Xem biểu đồ (cùng 2 000 cm³, nóng từ 20 °C lên 50 °C). Ba thể khí, lỏng, rắn xếp từ nở nhiều nhất đến ít nhất thế nào?',
+                          en: 'Look at the chart (2 000 cm³ each, from 20 °C to 50 °C). How do gas, liquid and solid rank from most to least expansion?'
+                        },
+                        explain: {
+                          vi: 'Trong biểu đồ, khí tăng khoảng 205 cm³, rượu 65 cm³, ba kim loại chỉ từ 2,1 đến 4,1 cm³. Với các chất này, khí nở nhiều nhất, rồi đến lỏng, rắn nở ít nhất.',
+                          en: 'In the chart, gas gains about 205 cm³, alcohol 65 cm³ and the three metals only 2.1 to 4.1 cm³. For these substances gas expands most, then liquid, then solid.'
+                        },
+                        options: [
+                          {
+                            text: { vi: 'Chất khí nở nhiều nhất, rồi chất lỏng, chất rắn ít nhất', en: 'Gases expand most, then liquids, and solids the least' },
+                            feedback: { vi: 'Đúng: khoảng 205 cm³, rồi 65 cm³, còn ba kim loại đều dưới 5 cm³.', en: 'Right: about 205 cm³, then 65 cm³, while the three metals stay under 5 cm³.' },
+                            correct: true
+                          },
+                          {
+                            text: { vi: 'Chất rắn nở nhiều nhất, rồi đến chất lỏng và chất khí nở ít nhất', en: 'Solids expand the most, followed by liquids, and gases the least' },
+                            feedback: { vi: 'Ngược rồi. Đồng, nhôm, sắt trong biểu đồ có cột ngắn nhất.', en: 'That is reversed. Copper, aluminum and iron have the shortest bars in the chart.' }
+                          },
+                          {
+                            text: { vi: 'Cả ba thể rắn, lỏng và khí đều tăng thể tích như nhau', en: 'All three states expand by the exact same volume' },
+                            feedback: { vi: 'Đọc lại biểu đồ: 205 cm³, 65 cm³ và dưới 5 cm³ chênh nhau rất nhiều.', en: 'Read the chart again: 205 cm³, 65 cm³ and under 5 cm³ are very different.' }
+                          }
+                        ]
+                      }
           }
         ]
       },
@@ -249,28 +215,28 @@
         figure: {
           svg: picSummary,
           alt: {
-            vi: 'Sơ đồ tóm tắt sự nở vì nhiệt: Khí nở nhiều nhất và giống nhau, Lỏng nở vừa (nước đặc biệt ở 4 độ C), Rắn nở ít nhất.',
-            en: 'Summary map: Gases expand most and equally, Liquids moderately (water anomaly at 4 C), Solids least.'
+            vi: 'Tóm tắt: chất khí nở nhiều nhất, chất lỏng nở ít hơn khí, chất rắn nở ít nhất; riêng nước đặc nhất ở 4 °C.',
+            en: 'Summary: gases expand most, liquids less than gases, solids least; water is densest at 4 °C.'
           }
         },
         keyPoints: [
-          { text: { vi: 'Khí nở nhiều nhất (giống nhau), rồi đến lỏng, rắn ít nhất.', en: 'Gases expand most (equally), then liquids, solids least.' }, svg: picTable, alt: { vi: 'Biểu đồ Bảng 29.1 so sánh độ tăng thể tích của khí, lỏng, rắn.', en: 'Table 29.1 chart comparing gas, liquid, and solid expansion.' } },
-          { text: { vi: 'Băng kép đồng–sắt khi hơ nóng cong về phía sắt.', en: 'A heated copper–iron strip bends toward iron.' }, svg: picBimetallic, alt: { vi: 'Băng kép đồng sắt cong về phía sắt khi hơ nóng.', en: 'Copper-iron strip bending toward iron when heated.' } },
-          { text: { vi: 'Nước nặng nhất ở 4 °C, giúp cá sống dưới băng.', en: 'Water is densest at 4 °C, protecting winter aquatic life.' }, svg: picWater, alt: { vi: 'Hồ nước mùa đông có lớp băng 0 độ C và đáy hồ 4 độ C.', en: 'Frozen lake with 0 C ice and 4 C bottom layer.' } }
+          { text: { vi: 'Khí nở nhiều nhất (áp suất không đổi), rồi lỏng, rắn ít nhất.', en: 'Gases expand most (constant pressure), then liquids, solids least.' }, svg: picChart, alt: { vi: 'Biểu đồ độ tăng thể tích: cột của khí dài nhất, rồi đến rượu; cột của ba kim loại rất ngắn.', en: 'Volume-gain chart: gas has the longest bar, then alcohol; the bars of the three metals are very short.' } },
+          { text: { vi: 'Băng kép khi hơ nóng cong về phía thanh nở ít hơn.', en: 'A heated bimetallic strip bends toward the less-expanding metal.' }, svg: picBimetallic, alt: { vi: 'Băng kép thẳng lúc nguội; khi hơ nóng, thanh nở nhiều nằm ngoài, thanh nở ít nằm trong.', en: 'A strip that is straight when cool; when heated, the metal that expands more lies outside and the other inside.' } },
+          { text: { vi: 'Nước đặc nhất ở 4 °C; lạnh hơn hay nóng hơn đều nở ra.', en: 'Water is densest at 4 °C; colder or warmer, it takes up more space.' }, svg: picWater, alt: { vi: 'Hồ sâu mùa đông: nước đá 0 °C trên mặt, đáy hồ 4 °C.', en: 'A deep lake in winter: 0 °C ice on the surface, 4 °C at the bottom.' } }
         ],
         links: [
           {
             lesson: 'p8-thermal-energy',
             note: {
-              vi: 'Ở bài Năng lượng nhiệt và nội năng, vật nhận nhiệt có phân tử chuyển động nhanh hơn và tách xa nhau hơn — đó chính là nguyên nhân làm vật nở ra vì nhiệt.',
-              en: 'From Thermal and Internal Energy, heated molecules move faster and spread farther apart — causing thermal expansion.'
+              vi: 'Ở bài Năng lượng nhiệt và nội năng con đã biết vật càng nóng thì phân tử chuyển động càng nhanh. Khi đó chúng thường cách xa nhau hơn, nên vật nở ra.',
+              en: 'In Thermal and Internal Energy you saw that molecules move faster in a hotter object. They then usually sit farther apart, so the object expands.'
             }
           },
           {
             lesson: 'p8-density',
             note: {
-              vi: 'Ở bài Khối lượng riêng (D = m / V), khi khí hay lỏng nở ra thì thể tích V tăng còn khối lượng m không đổi, nên D giảm làm chất lưu nóng nhẹ hơn và bay lên.',
-              en: 'From Density (D = m / V), expansion raises volume V at constant mass m, lowering D so warm fluids become lighter and rise.'
+              vi: 'Ở bài Khối lượng riêng con đã biết D = m / V. Bài này cho thấy V thay đổi khi nhiệt độ thay đổi.',
+              en: 'In Density you met D = m / V. This lesson shows that V changes when temperature changes.'
             }
           }
         ]
@@ -282,33 +248,33 @@
             type: 'mcq',
             kind: 'connect',
             prompt: {
-              vi: 'Nối với bài Khối lượng riêng (D = m / V): khi đốt nóng không khí bên trong khinh khí cầu, vì sao không khí nóng lại nhẹ hơn không khí lạnh bên ngoài và đẩy khí cầu bay lên?',
-              en: 'Connecting to Density (D = m / V): when air inside a hot-air balloon is heated, why does it become lighter than outside air and lift the balloon?'
+              vi: 'Nối với bài Khối lượng riêng (D = m / V): thầy giáo nung nóng một quả cầu sắt đặc. So với lúc nguội, m, V và D của quả cầu thế nào?',
+              en: 'Linking to Density (D = m / V): a teacher heats a solid iron ball. Compared with when it was cold, how do its m, V and D change?'
             },
             figure: {
               svg: picConnect,
               alt: {
-                vi: 'Sơ đồ nối công thức D = m/V với sự nở vì nhiệt: V tăng, m không đổi nên D giảm làm không khí nóng bay lên.',
-                en: 'Diagram connecting D = m/V to thermal expansion: V rises at constant m, so D drops and warm air rises.'
+                vi: 'Một quả cầu sắt đặc ở 20 °C, rồi được nung tới 300 °C.',
+                en: 'A solid iron ball at 20 °C, then heated to 300 °C.'
               }
             },
             explain: {
-              vi: 'Khi nóng lên, không khí nở ra làm thể tích V tăng trong khi khối lượng m không đổi, nên khối lượng riêng D = m / V giảm nhỏ hơn không khí lạnh xung quanh.',
-              en: 'Heating expands the air so volume V grows while mass m stays constant, lowering density D = m / V below the surrounding cool air.'
+              vi: 'Vật rắn nở ra khi nóng lên: thể tích tăng, khối lượng giữ nguyên, nên khối lượng riêng D = m / V giảm một chút.',
+              en: 'A solid expands when heated: its volume rises and its mass stays the same, so its density D = m / V falls slightly.'
             },
             options: [
               {
-                text: { vi: 'Thể tích V tăng nên khối lượng riêng D giảm', en: 'Volume V increases, so density D decreases' },
-                feedback: { vi: 'Chuẩn xác: khối lượng riêng nhỏ hơn giúp khinh khí cầu chịu lực đẩy Archimedes lớn hơn trọng lượng.', en: 'Spot on: lower density lets the balloon rise in the denser cool air outside.' },
+                text: { vi: 'm không đổi, V tăng, D giảm', en: 'm unchanged, V up, D down' },
+                feedback: { vi: 'Sắt nở ra nên V tăng, lượng sắt vẫn vậy. Cùng m chia cho V lớn hơn thì D nhỏ hơn.', en: 'The iron expands, so V rises while the amount of iron stays the same. The same m divided by a larger V gives a smaller D.' },
                 correct: true
               },
               {
-                text: { vi: 'Nhiệt độ cao làm các phân tử không khí mất hẳn khối lượng m xuống bằng 0', en: 'High heat makes air molecules lose all their mass m down to zero' },
-                feedback: { vi: 'Đốt nóng không làm mất khối lượng của phân tử; nó chỉ làm thể tích V tăng lên.', en: 'Heating never destroys mass; it only increases volume V.' }
+                text: { vi: 'm tăng, V tăng, D không đổi', en: 'm up, V up, D unchanged' },
+                feedback: { vi: 'Nung nóng không thêm sắt vào quả cầu, nên m không tăng.', en: 'Heating adds no iron to the ball, so m does not rise.' }
               },
               {
-                text: { vi: 'Không khí nóng co thể tích V lại thật nhỏ nên khối lượng riêng D tăng mạnh', en: 'Hot air shrinks in volume V so tightly that its density D jumps sharply' },
-                feedback: { vi: 'Chất khí nở ra khi nóng lên chứ không co lại.', en: 'Gases expand when heated rather than shrinking.' }
+                text: { vi: 'm không đổi, V tăng, D tăng', en: 'm unchanged, V up, D up' },
+                feedback: { vi: 'D = m / V. Khi m giữ nguyên mà V lớn hơn thì D phải nhỏ đi.', en: 'D = m / V. If m stays the same and V is larger, D must be smaller.' }
               }
             ]
           },
@@ -317,26 +283,26 @@
             type: 'mcq',
             kind: 'find-error',
             prompt: {
-              vi: 'Minh ghép chặt một thanh đồng và một thanh sắt thành băng kép rồi bảo: "Đồng nở nhiều hơn sắt nên khi hơ nóng, băng kép sẽ cong về phía thanh đồng". Minh sai ở đâu?',
-              en: 'Minh rivets a copper strip and an iron strip together and claims: "Copper expands more than iron, so when heated the strip bends toward copper." Where is Minh wrong?'
+              vi: 'Băng kép nhôm–đồng thẳng ở 20 °C; nhôm nở nhiều hơn đồng. Minh nói: "Nóng lên hay lạnh đi, nó đều cong về phía đồng." Câu nào chỉ đúng chỗ Minh sai?',
+              en: 'An aluminum–copper strip is straight at 20 °C; aluminum expands more than copper. Minh says: "Hotter or colder, it always bends toward copper." Which statement shows the mistake?'
             },
             explain: {
-              vi: 'Thanh đồng dài hơn sẽ nằm ở vòng cung phía ngoài, còn thanh sắt ngắn hơn nằm ở vòng cung phía trong, nên băng kép cong về phía thanh sắt.',
-              en: 'The longer copper strip forms the outer arc while the shorter iron strip forms the inner arc, so the strip bends toward iron.'
+              vi: 'Nhôm nở nhiều hơn khi nóng và cũng co nhiều hơn khi lạnh. Dưới 20 °C, thanh nhôm ngắn hơn nên băng kép cong về phía nhôm.',
+              en: 'Aluminum expands more when heated and also contracts more when cooled. Below 20 °C the aluminum strip is shorter, so the strip bends toward aluminum.'
             },
             options: [
               {
-                text: { vi: 'Băng kép cong về phía sắt vì sắt nở ít hơn', en: 'It bends toward iron, which expands less' },
-                feedback: { vi: 'Rất tốt: kim loại nở nhiều hơn luôn uốn ra mặt ngoài, đẩy băng kép cong về phía kim loại nở ít hơn.', en: 'Well spotted: the faster-expanding metal stays on the outside, curving toward the shorter metal.' },
+                text: { vi: 'Khi lạnh đi, nó cong về phía nhôm', en: 'When cooled, it bends toward aluminum' },
+                feedback: { vi: 'Lạnh đi thì nhôm co lại nhiều hơn nên ngắn hơn đồng. Thanh ngắn hơn nằm phía trong vòng cung.', en: 'When cooled, aluminum contracts more and ends up shorter than copper. The shorter strip is on the inside of the curve.' },
                 correct: true
               },
               {
-                text: { vi: 'Sắt mới là kim loại nở nhiều hơn đồng gấp hai lần khi cùng tăng nhiệt độ', en: 'Iron actually expands twice as much as copper for the same temperature rise' },
-                feedback: { vi: 'Theo Bảng 29.1, đồng tăng 2,55 cm³ còn sắt chỉ tăng 1,80 cm³, nên đồng nở nhiều hơn sắt.', en: 'Per Table 29.1, copper gains 2.55 cm³ while iron gains 1.80 cm³, so copper expands more.' }
+                text: { vi: 'Khi nóng lên, nó cong về phía nhôm', en: 'When heated, it bends toward aluminum' },
+                feedback: { vi: 'Chỗ này Minh nói đúng. Nóng lên thì nhôm dài hơn, nằm phía ngoài, băng kép cong về phía đồng.', en: 'Minh is right here. When heated, aluminum is longer and lies outside, so the strip bends toward copper.' }
               },
               {
-                text: { vi: 'Vì hai thanh bị tán đinh chặt vào nhau nên cả băng kép giữ thẳng hoàn toàn', en: 'Because the two strips are riveted tightly together, the strip stays perfectly straight' },
-                feedback: { vi: 'Chính vì bị ghép chặt mà không trượt được nên hai thanh buộc phải uốn cong.', en: 'Being riveted together prevents sliding, which is exactly why the strip bends.' }
+                text: { vi: 'Khi lạnh đi, nó vẫn giữ thẳng', en: 'When cooled, it stays straight' },
+                feedback: { vi: 'Lạnh đi thì hai kim loại co lại khác nhau mà vẫn bị ghép chặt, nên băng kép phải cong.', en: 'When cooled, the two metals contract by different amounts while joined tightly, so the strip must bend.' }
               }
             ]
           },
@@ -345,26 +311,26 @@
             type: 'mcq',
             kind: 'what-if',
             prompt: {
-              vi: 'Nếu đổ nước đầy tràn tới miệng một chai thuỷ tinh, vặn nắp thật chặt rồi bỏ vào ngăn đá tủ lạnh thì điều gì có nguy cơ xảy ra?',
-              en: 'What is likely to happen if you fill a glass bottle completely to the brim with water, cap it tightly, and place it in a freezer?'
+              vi: 'Nếu đổ nước đầy tràn tới miệng một chai thuỷ tinh, vặn nắp chặt rồi đặt vào ngăn đá (tuyệt đối không tự thử ở nhà), điều gì có nguy cơ xảy ra?',
+              en: 'What is likely to happen if a glass bottle is filled to the brim with water, capped tightly, and placed in a freezer (never try this at home)?'
             },
             explain: {
-              vi: 'Khi hạ nhiệt dưới 4 °C và đông đặc thành nước đá, thể tích nước tăng lên; vì bị thành chai cản trở, lực nở rất lớn có thể làm nứt vỡ chai.',
-              en: 'Below 4 °C and upon freezing into ice, water expands; blocked by the rigid glass, its strong force can crack the bottle.'
+              vi: 'Khi đông đặc thành nước đá, thể tích nước tăng lên (đây là sự nở khi đông đặc, khác với nở vì nhiệt khi đun nóng); bị thành chai cản trở, lực rất lớn có thể làm nứt vỡ chai. Tuyệt đối không tự thử.',
+              en: 'When freezing into ice, water increases in volume (expansion on freezing, distinct from thermal expansion on heating); confined by rigid glass, it can crack the bottle. Never try this at home.'
             },
             options: [
               {
-                text: { vi: 'Chai có thể nứt vỡ vì nước đông đá nở thể tích', en: 'The bottle can crack as freezing water expands' },
-                feedback: { vi: 'Đúng rồi: vì vậy khi làm đá trong chai nhựa hay bình nước luôn phải chừa khoảng trống trên cổ chai.', en: 'Right: always leave headspace before freezing water in a sealed container.' },
+                text: { vi: 'Chai có thể nứt vỡ', en: 'The bottle may crack' },
+                feedback: { vi: 'Đúng rồi: nước nở khi đông đặc (khác với nở vì nhiệt khi nóng lên), nên không bao giờ bỏ chai thuỷ tinh đầy nước vào ngăn đá.', en: 'Right: water expands upon freezing (distinct from thermal expansion), so never freeze a full sealed glass bottle.' },
                 correct: true
               },
               {
-                text: { vi: 'Mực nước tụt xuống chỉ còn một nửa chai vì mọi chất lạnh đi đều co rất mạnh', en: 'The water level drops to half the bottle because cooling always shrinks volume sharply' },
-                feedback: { vi: 'Nước là ngoại lệ đặc biệt: dưới 4 °C và khi đóng băng, thể tích nước tăng lên chứ không giảm.', en: 'Water is the famous exception: below 4 °C and when freezing, its volume increases.' }
+                text: { vi: 'Mực nước tụt xuống', en: 'The water level drops' },
+                feedback: { vi: 'Nước là ngoại lệ: khi đông đặc thành nước đá, thể tích nước tăng lên chứ không giảm.', en: 'Water is an exception: when freezing into ice, its volume increases rather than shrinking.' }
               },
               {
-                text: { vi: 'Nước trong chai không thể đóng băng được vì đã vặn kín nắp không cho khí vào', en: 'The water cannot freeze at all because the tight cap blocks cold air from entering' },
-                feedback: { vi: 'Nhiệt vẫn truyền ra ngoài qua thành thuỷ tinh nên nước vẫn đóng băng và nở ra.', en: 'Heat still leaves through the glass wall, so the water freezes and expands.' }
+                text: { vi: 'Nước không đông được', en: 'The water cannot freeze' },
+                feedback: { vi: 'Nhiệt vẫn truyền từ nước ra ngoài qua thành thuỷ tinh nên nước vẫn đóng băng và nở ra.', en: 'Heat still leaves through the glass wall, so the water freezes and expands.' }
               }
             ]
           },
@@ -373,26 +339,26 @@
             type: 'mcq',
             kind: 'explain',
             prompt: {
-              vi: 'Trong Bảng 29.1 (1 000 cm³ tăng 50 °C), không khí, hơi nước và khí oxygen đều tăng đúng 183 cm³. Kết quả này cho thấy quy luật nào của chất khí?',
-              en: 'In Table 29.1 (1 000 cm³ heated by 50 °C), air, water vapor, and oxygen all expand by exactly 183 cm³. What rule does this show for gases?'
+              vi: 'Ở áp suất không đổi, 900 cm³ không khí hay 900 cm³ oxygen nóng từ 27 °C lên 47 °C đều tăng 60 cm³. Trong cùng điều kiện, 1 800 cm³ nitrogen tăng khoảng bao nhiêu?',
+              en: 'At constant pressure, 900 cm³ of air or 900 cm³ of oxygen warmed from 27 °C to 47 °C each gains 60 cm³. Under the same conditions, about how much does 1 800 cm³ of nitrogen gain?'
             },
             explain: {
-              vi: 'Khác với chất rắn và chất lỏng (mỗi chất nở một kiểu), các chất khí khác nhau nở vì nhiệt giống nhau.',
-              en: 'Unlike solids and liquids (which vary by substance), different gases expand equally when heated.'
+              vi: 'Ở áp suất không đổi, các chất khí khác nhau nở vì nhiệt như nhau. 1 800 cm³ gấp đôi 900 cm³ nên phần tăng là 2 × 60 = 120 cm³.',
+              en: 'At constant pressure different gases expand alike. 1 800 cm³ is twice 900 cm³, so the gain is 2 × 60 = 120 cm³.'
             },
             options: [
               {
-                text: { vi: 'Các chất khí khác nhau nở vì nhiệt giống nhau', en: 'Different gases expand equally when heated' },
-                feedback: { vi: 'Chính xác: đó là điểm khác biệt quan trọng giữa chất khí với chất rắn và chất lỏng.', en: 'Exact: that is a key distinction between gases and solids or liquids.' },
+                text: { vi: '120 cm³', en: '120 cm³' },
+                feedback: { vi: 'Các khí khác nhau nở giống nhau. Thể tích ban đầu gấp đôi nên phần tăng cũng gấp đôi.', en: 'Different gases expand alike. With twice the starting volume, the gain is also twice as large.' },
                 correct: true
               },
               {
-                text: { vi: 'Chỉ có ba loại khí này nở vì nhiệt, còn các chất khí khác thì không nở', en: 'Only these three gases expand when heated, while all other gases stay fixed' },
-                feedback: { vi: 'Mọi chất khí đều nở vì nhiệt và đều có mức nở giống nhau.', en: 'All gases expand thermally and do so at the same rate.' }
+                text: { vi: '60 cm³', en: '60 cm³' },
+                feedback: { vi: '60 cm³ là phần tăng của 900 cm³ khí. Ở đây có 1 800 cm³.', en: '60 cm³ is the gain for 900 cm³ of gas. Here there are 1 800 cm³.' }
               },
               {
-                text: { vi: 'Chất khí nở vì nhiệt ít hơn rượu và dầu hoả trong cùng điều kiện nhiệt độ', en: 'Gases expand less than alcohol and kerosene under the same temperature rise' },
-                feedback: { vi: '183 cm³ lớn hơn gấp hơn ba lần so với 58 cm³ của rượu và 55 cm³ của dầu hoả.', en: '183 cm³ is over three times larger than alcohol’s 58 cm³ and kerosene’s 55 cm³.' }
+                text: { vi: '240 cm³', en: '240 cm³' },
+                feedback: { vi: 'Chỉ thể tích ban đầu gấp đôi, còn nhiệt độ vẫn tăng như trước. Phần tăng gấp đôi, không gấp bốn.', en: 'Only the starting volume is doubled; the temperature rises as before. The gain doubles, it is not four times as large.' }
               }
             ]
           }
@@ -400,8 +366,8 @@
       },
       apply: {
         intro: {
-          vi: 'Vận dụng kiến thức về lực nở vì nhiệt và tính chất đặc biệt của nước vào thiết kế công trình và mẹo an toàn trong đời sống.',
-          en: 'Apply thermal expansion forces and water’s 4 °C anomaly to engineering design and everyday safety.'
+          vi: 'Vận dụng sự nở vì nhiệt vào việc lắp đường ray, mở nắp lọ bị kẹt và cuộc sống của cá trong hồ mùa đông.',
+          en: 'Use thermal expansion to think about laying rails, opening a stuck jar and how fish live in a winter lake.'
         },
         questions: [
           {
@@ -409,26 +375,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Vì sao chỗ tiếp nối hai đầu thanh ray xe lửa luôn có một khe hở nhỏ, còn đường ống dẫn nước nóng đường dài thường có đoạn uốn cong hình chữ U?',
-              en: 'Why do railway tracks leave small gaps between rails, and why do long hot-water pipes include curved U-shaped bends?'
+              vi: 'Hai đội lắp cùng một loại đường ray có mối nối. Đoạn A lắp hôm 10 °C, đoạn B lắp hôm 40 °C. Khe hở ở mối nối lúc lắp nên thế nào?',
+              en: 'Two teams lay the same type of jointed track. Section A is laid on a 10 °C day, section B on a 40 °C day. How should the joint gaps be set on the day?'
             },
             explain: {
-              vi: 'Khi trời nóng hoặc nước nóng chảy qua, kim loại nở dài ra; khe hở và đoạn uốn cong giúp thanh ray, ống dẫn nở tự do mà không sinh lực làm cong vênh hay vỡ ống.',
-              en: 'When heated, metal expands; gaps and U-bends let rails and pipes expand freely without building up buckling forces.'
+              vi: 'Khe hở là chỗ cho ray nở ra. Lắp lúc càng lạnh thì ray còn nở thêm càng nhiều, nên khe phải rộng hơn. Ống dẫn nước nóng dài cũng cần chỗ để nở, nên thường có đoạn uốn cong hình chữ U.',
+              en: 'The gap is room for the rail to expand. The colder it is when laid, the more the rail will still expand, so the gap must be wider. Long hot-water pipes need room too, so they often have U-shaped bends.'
             },
             options: [
               {
-                text: { vi: 'Chừa chỗ cho kim loại nở ra khi nóng để không bị cong vênh', en: 'To leave room for expansion so the metal does not buckle' },
-                feedback: { vi: 'Chuẩn xác: khi bị ngăn cản nở vì nhiệt, chất rắn sinh ra lực cực lớn có thể làm bật đinh và uốn cong cả đường ray thép.', en: 'Spot on: blocked thermal expansion creates huge forces capable of bending steel rails.' },
+                text: { vi: 'Đoạn A để khe rộng hơn', en: 'Wider gaps on section A' },
+                feedback: { vi: 'Ray lắp lúc lạnh còn nở thêm nhiều khi trời nóng, nên cần chừa chỗ nhiều hơn.', en: 'Rails laid when cold still have a lot of expanding to do in hot weather, so they need more room.' },
                 correct: true
               },
               {
-                text: { vi: 'Để tiết kiệm bớt lượng thép chế tạo và giảm khối lượng tổng của cả tuyến đường', en: 'To save steel during manufacturing and lower the total weight of the railway' },
-                feedback: { vi: 'Khe hở chỉ rộng vài mi-li-mét nên không phải để tiết kiệm vật liệu mà để tránh hỏng đường ray khi trời nắng nóng.', en: 'The tiny gaps are for safe expansion in hot weather, not saving steel.' }
+                text: { vi: 'Đoạn B để khe rộng hơn', en: 'Wider gaps on section B' },
+                feedback: { vi: 'Ray lắp hôm 40 °C đã nở gần hết mức, chỉ còn nở thêm chút ít nên cần khe hẹp hơn.', en: 'Rails laid at 40 °C have already done most of their expanding, so they need narrower gaps.' }
               },
               {
-                text: { vi: 'Để nước mưa thoát xuống nhanh hơn và giúp đoàn tàu chạy êm không phát tiếng ồn', en: 'To drain rainwater faster and make trains run silently without clicking noises' },
-                feedback: { vi: 'Ngược lại, khe hở chính là nơi tạo tiếng "xình xịch" khi bánh tàu lăn qua, nhưng bắt buộc phải có để đảm bảo an toàn.', en: 'Those gaps actually cause the rhythmic click-clack sound, yet they are vital for safety.' }
+                text: { vi: 'Hai đoạn để khe bằng nhau', en: 'Equal gaps on both sections' },
+                feedback: { vi: 'Nếu khe bằng nhau thì hôm nắng gắt, ray đoạn A có thể nở kín khe và cong vênh.', en: 'With equal gaps, on a very hot day section A could close its gaps and buckle.' }
               }
             ]
           },
@@ -437,25 +403,25 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Một lọ mứt bằng thuỷ tinh có nắp kim loại vặn quá chặt không mở được. Cách xử lí nào vừa AN TOÀN vừa đúng khoa học nhất?',
-              en: 'A glass jam jar has a metal lid stuck too tight to open. Which method is both SAFE and scientifically sound?'
+              vi: 'Một lọ mứt bằng thuỷ tinh đang lạnh có nắp kim loại vặn quá chặt không mở được. Cách xử lí nào vừa AN TOÀN vừa đúng khoa học nhất?',
+              en: 'A cold glass jam jar has a metal lid stuck too tight to open. Which method is both SAFE and scientifically sound?'
             },
             explain: {
-              vi: 'Nhúng phần nắp kim loại vào nước ấm vài giây: kim loại nở vì nhiệt nhiều hơn thuỷ tinh nên nắp hơi rộng ra, dễ vặn mở mà không làm vỡ lọ hay gây nguy hiểm.',
-              en: 'Dipping the metal lid briefly in warm water expands metal more than glass, loosening the lid safely without shattering the jar.'
+              vi: 'Nhúng phần nắp kim loại vào nước ấm vài giây: kim loại nở vì nhiệt nhiều hơn thuỷ tinh nên nắp hơi rộng ra, dễ vặn mở; tuyệt đối không đổ nước sôi lên lọ thuỷ tinh lạnh vì dễ nứt vỡ gây bỏng.',
+              en: 'Dipping the metal lid briefly in warm water expands metal more than glass, loosening the lid safely; never pour boiling water onto cold glass as it can shatter and scald.'
             },
             options: [
               {
-                text: { vi: 'Ngâm phần nắp kim loại vào nước ấm vài giây rồi vặn', en: 'Dip the metal lid briefly in warm water, then twist open' },
+                text: { vi: 'Ngâm phần nắp kim loại vào nước ấm vài giây rồi vặn mở', en: 'Dip the metal lid briefly in warm water, then twist open' },
                 feedback: { vi: 'Tốt lắm: nước ấm đủ làm nắp kim loại nở rộng hơn cổ lọ thuỷ tinh mà vẫn an toàn cho tay và lọ.', en: 'Great choice: warm water expands the metal lid more than the glass neck safely.' },
                 correct: true
               },
               {
-                text: { vi: 'Đưa thẳng cả chiếc lọ thuỷ tinh lên hơ trực tiếp trên ngọn lửa bếp ga thật lớn', en: 'Hold the entire glass jar directly over a high gas-stove flame for a minute' },
-                feedback: { vi: 'Rất nguy hiểm: lửa trực tiếp dễ làm nứt nổ lọ thuỷ tinh và gây bỏng nặng.', en: 'Dangerous: direct flame can shatter glass and cause severe burns.' }
+                text: { vi: 'Đổ trực tiếp nước sôi 100 °C lên toàn bộ lọ thuỷ tinh đang lạnh', en: 'Pour boiling 100 °C water straight over the entire cold glass jar' },
+                feedback: { vi: 'Nguy hiểm! Nước sôi gặp thuỷ tinh lạnh làm mặt ngoài và mặt trong nở không đều, dễ nứt vỡ lọ và gây bỏng nặng.', en: 'Dangerous! Boiling water on cold glass causes uneven expansion that can shatter the jar and cause scalds.' }
               },
               {
-                text: { vi: 'Đặt cả lọ vào ngăn đá tủ lạnh thật lâu để nắp kim loại nở rộng ra khỏi cổ lọ', en: 'Place the jar in a freezer for hours so the metal lid expands away from the glass' },
+                text: { vi: 'Cho cả lọ vào ngăn đá để nắp kim loại tự nở rộng ra', en: 'Put the jar in a freezer so the metal lid expands wide' },
                 feedback: { vi: 'Lạnh đi thì kim loại co lại nhiều hơn thuỷ tinh, làm nắp càng bó chặt thêm vào cổ lọ.', en: 'Cooling contracts metal more than glass, gripping the jar neck even tighter.' }
               }
             ]
@@ -465,20 +431,20 @@
             type: 'open',
             kind: 'real-world',
             prompt: {
-              vi: 'Ở vùng xứ lạnh, khi nhiệt độ ngoài trời xuống dưới 0 °C làm mặt hồ đóng băng, vì sao cá và các sinh vật thuỷ sinh vẫn có thể sống ở lớp nước gần đáy hồ?',
-              en: 'In cold climates when air drops below 0 °C and a lake freezes on top, why can fish and aquatic life still survive near the lake bottom?'
+              vi: 'Giả sử nước cứ lạnh là co lại cho tới 0 °C, và nước đá chìm. Mùa đông hồ sẽ đóng băng thế nào, và cá gặp khó khăn gì so với thực tế?',
+              en: 'Suppose water kept contracting all the way down to 0 °C, and ice sank. How would a lake freeze in winter, and what trouble would fish face compared with real life?'
             },
             explain: {
-              vi: 'Nước có khối lượng riêng lớn nhất ở 4 °C nên lớp nước 4 °C nặng nhất chìm xuống đáy hồ; các lớp nước lạnh hơn (3 °C, 2 °C, 1 °C) và băng 0 °C nhẹ hơn nổi lên trên, giữ đáy hồ không đóng băng.',
-              en: 'Water is densest at 4 °C, so 4 °C water sinks to the bottom while colder water (3–1 °C) and 0 °C ice stay on top, keeping the bottom liquid.'
+              vi: 'Nhờ nước đặc nhất ở 4 °C và nước đá nổi, hồ sâu đóng băng từ mặt xuống. Nếu ngược lại, băng sẽ dày lên từ đáy.',
+              en: 'Because water is densest at 4 °C and ice floats, a deep lake freezes from the surface down. If it were the other way round, ice would build up from the bottom.'
             },
             model: {
-              vi: 'Vì nước có khối lượng riêng lớn nhất ở 4 °C nên lớp nước 4 °C nặng nhất chìm xuống đáy hồ. Các lớp nước lạnh hơn (3 °C → 0 °C) và lớp băng nhẹ hơn nổi lên trên, tạo mái che giữ cho đáy hồ vẫn ở khoảng 4 °C để cá sống được.',
-              en: 'Water reaches maximum density at 4 °C, so 4 °C water sinks to the bottom. Cooler water (3 °C down to 0 °C) and ice are less dense and float above, insulating the 4 °C liquid bottom where fish survive.'
+              vi: 'Khi đó nước càng lạnh càng đặc nên chìm xuống, đáy hồ lạnh tới 0 °C. Nước đá cũng chìm và dày dần từ đáy lên, cá mất chỗ nước lỏng để sống. Thực tế, nước đặc nhất ở 4 °C và nước đá nổi, nên mặt hồ đóng băng trước, còn nước gần đáy vẫn lỏng.',
+              en: 'Then colder water would always be denser and sink, so the bottom would cool to 0 °C. Ice would sink too and build up from the bottom, leaving fish without liquid water. In reality water is densest at 4 °C and ice floats, so the surface freezes first while the water near the bottom stays liquid.'
             },
             points: [
-              { vi: 'Nêu được nước có khối lượng riêng lớn nhất ở 4 °C nên chìm xuống đáy hồ', en: 'States water is densest at 4 °C and sinks to the lake bottom' },
-              { vi: 'Giải thích nước lạnh hơn (0–3 °C) và băng nhẹ hơn nổi lên trên, giữ đáy không đóng băng', en: 'Explains colder 0–3 °C water and ice float on top, keeping bottom liquid' }
+              { vi: 'Nước lạnh nhất và nước đá ở đáy, hồ đóng băng từ dưới lên, cá mất chỗ sống', en: 'The coldest water and the ice are at the bottom, the lake freezes upward and fish lose their living space' },
+              { vi: 'So với thực tế: nước đặc nhất ở 4 °C, nước đá nổi nên gần đáy vẫn là nước lỏng', en: 'Compared with reality: water is densest at 4 °C and ice floats, so it stays liquid near the bottom' }
             ]
           }
         ]
@@ -488,22 +454,22 @@
           {
             id: 'p8tx-r1',
             front: { vi: 'Chất rắn, chất lỏng, chất khí thay đổi thể tích thế nào khi nóng lên và lạnh đi?', en: 'How do solids, liquids, and gases change volume when heated and cooled?' },
-            back: { vi: 'Nở ra khi nóng lên, co lại khi lạnh đi; mức độ nở: Chất khí > Chất lỏng > Chất rắn.', en: 'They expand when heated and contract when cooled, in order: Gas > Liquid > Solid.' }
+            back: { vi: 'Hầu hết nở ra khi nóng lên, co lại khi lạnh đi; ở cùng điều kiện, chất khí nở nhiều nhất, rồi đến chất lỏng, chất rắn ít nhất. Ngoại lệ: nước từ 0 °C đến 4 °C.', en: 'Most expand when heated and contract when cooled; under the same conditions gases expand most, then liquids, then solids. Exception: water from 0 °C to 4 °C.' }
           },
           {
             id: 'p8tx-r2',
             front: { vi: 'So sánh sự nở vì nhiệt của các chất khác nhau trong cùng một thể.', en: 'How do different substances in the same state compare in thermal expansion?' },
-            back: { vi: 'Các chất rắn, chất lỏng khác nhau nở khác nhau; còn các chất khí khác nhau nở giống nhau.', en: 'Different solids and liquids expand differently, whereas different gases expand equally.' }
+            back: { vi: 'Các chất rắn, chất lỏng khác nhau nở khác nhau; còn các chất khí khác nhau nở giống nhau khi áp suất không đổi.', en: 'Different solids and liquids expand differently, whereas different gases expand equally at constant pressure.' }
           },
           {
             id: 'p8tx-r3',
-            front: { vi: 'Băng kép đồng–sắt cong về phía nào khi hơ nóng? Dùng để làm gì?', en: 'Which way does a heated copper–iron bimetallic strip bend, and what is it used for?' },
-            back: { vi: 'Cong về phía sắt (vì sắt nở ít hơn đồng); dùng làm công tắc đóng ngắt tự động (bàn là, báo cháy).', en: 'Toward iron (which expands less than copper); used in automatic thermal switches (irons, alarms).' }
+            front: { vi: 'Băng kép gồm hai kim loại ghép chặt cong về phía nào khi hơ nóng? Dùng để làm gì?', en: 'Which way does a heated bimetallic strip bend, and what is it used for?' },
+            back: { vi: 'Cong về phía kim loại nở ít hơn; dùng làm công tắc đóng ngắt tự động (bàn là, báo cháy).', en: 'Toward the metal that expands less; used in automatic thermal switches (irons, alarms).' }
           },
           {
             id: 'p8tx-r4',
             front: { vi: 'Sự nở vì nhiệt của nước trong khoảng 0 °C đến 4 °C có gì đặc biệt?', en: 'What is special about water’s thermal expansion between 0 °C and 4 °C?' },
-            back: { vi: 'Từ 0 °C đến 4 °C nước co lại (khối lượng riêng tăng) và đạt khối lượng riêng lớn nhất ở 4 °C.', en: 'From 0 °C to 4 °C water contracts (density rises), reaching maximum density at 4 °C.' }
+            back: { vi: 'Từ 0 °C đến 4 °C nước co lại (khối lượng riêng tăng) và đặc nhất (khối lượng riêng lớn nhất) ở 4 °C.', en: 'From 0 °C to 4 °C water contracts (density rises), becoming densest (maximum density) at 4 °C.' }
           },
           {
             id: 'p8tx-r5',

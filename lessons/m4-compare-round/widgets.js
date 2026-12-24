@@ -4,7 +4,7 @@
  * Pure model: KL.widgets['m4-compare-round/round-line'].model (no DOM). The lesson pictures use the same drawing functions
  * (lineSvg, columnsSvg) so every position in the lesson is computed, never placed by eye.
  *
- * Rules (SGK Toán 4, Kết nối tri thức):
+ * Rules (Chương trình GDPT 2018 lớp 4):
  *   - compare: more digits -> bigger; same number of digits -> compare digit pairs from the left, the first different pair decides.
  *   - round to a place: look at the digit in the place just after it; 0-4 -> round down (keep), 5-9 -> round up (+1, carrying if needed);
  *     all places after the rounding place become 0.
@@ -163,7 +163,7 @@
       if (o.midLabel !== false) labels.push([mid, XM]);
       labels.forEach(function (m) {
         var won = o.result && m[0] === target && m[0] !== mid;
-        if (won) s += '<rect class="won" x="' + (m[1] - 62) + '" y="' + (ay + 28) + '" width="124" height="34" rx="9" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>';
+        if (won) s += '<rect class="won" x="' + (m[1] - 64) + '" y="' + (ay + 28) + '" width="128" height="34" rx="9" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>';
         s += num(m[1], ay + 53, model.format(m[0]), 22, won ? GREEN : m[0] === mid ? MUTED : INK, 'middle', 'mark-label', ' data-value="' + m[0] + '"');
       });
       var pins = o.pins || [{ n: n }];
@@ -217,7 +217,7 @@
   /* ---------------- the widget ---------------- */
   function roundLine(host, ctx) {
     var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi;
-    var st = { mode: 'round', n: 3452000, place: 'hundred-thousands', rounded: false, a: 9999, b: 10000, edited: false };
+    var st = { mode: 'round', n: 3452000, place: 'hundred-thousands', rounded: false, a: 352000, b: 325000, edited: false, done: {} };
     KL.ui.addStyle('m4-compare-round', '.cr4-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}.cr4-row .wk-btn{min-height:52px;font-size:1rem;flex:1 1 4.5rem;padding:.35rem .3rem}' +
       '.cr4-go{background:#dcfce7!important;border-color:#15803d!important}.cr4-big{font-size:1.5rem;font-weight:900;white-space:nowrap}' +
       '.cr4-big .cr4-d{color:#dc2626;text-decoration:underline}.cr4-big .cr4-r{background:#fde047;border-radius:4px}.cr4-sign{color:#dc2626;padding:0 .4rem}' +
@@ -225,7 +225,7 @@
     var wrap = h('div.cr4-lab');
     host.appendChild(wrap);
     var modeSeg = h('div.wk-seg', { role: 'group', 'data-role': 'mode' });
-    var svg = S.create(400, 140, { class: 'cr4-svg', alt: { vi: 'Đoạn tia số giữa hai mốc tròn, số cần làm tròn là một chấm đỏ', en: 'A piece of the number line between two round marks; the number is a red dot' } });
+    var svg = S.create(400, 148, { class: 'cr4-svg', alt: { vi: 'Đoạn tia số giữa hai mốc tròn, số cần làm tròn là một chấm đỏ', en: 'A piece of the number line between two round marks; the number is a red dot' } });
     var g = S.el('g');
     svg.appendChild(g);
     var roundBox = h('div'), compareBox = h('div');
@@ -287,9 +287,9 @@
         pin.getBoundingClientRect();
         root.requestAnimationFrame(function () { pin.style.transform = 'translateX(' + dx + 'px)'; if (lab) lab.style.transform = 'translateX(' + ldx + 'px)'; });
       }
-      if (st.place === 'hundred-thousands' && st.n === 3452000) ctx.done('round-3452');
-      if (st.place === 'hundred-thousands' && st.n === 2960000) ctx.done('carry-2960');
-      if (st.n === b.mid) ctx.done('middle');
+      if (st.place === 'hundred-thousands' && st.n === 3452000 && !st.done['round-3452']) { st.done['round-3452'] = true; ctx.done('round-3452'); }
+      if (st.place === 'hundred-thousands' && st.n === 2960000 && !st.done['carry-2960']) { st.done['carry-2960'] = true; ctx.done('carry-2960'); }
+      if (st.n === b.mid && !st.done['middle']) { st.done['middle'] = true; ctx.done('middle'); }
     }
     function draw() {
       seg(modeSeg, [{ value: 'round', label: { vi: 'Làm tròn', en: 'Round' } }, { value: 'compare', label: { vi: 'So sánh', en: 'Compare' } }],
@@ -300,7 +300,7 @@
     }
     function drawRound() {
       var pl = model.place(st.place), P = Math.pow(10, pl.pow), b = model.bounds(st.n, st.place), dec = model.deciding(st.n, st.place);
-      svg.setAttribute('viewBox', '0 0 400 140');
+      svg.setAttribute('viewBox', '0 0 400 148');
       svg.setAttribute('aria-label', KL.i18n.plain({ vi: 'Tia số từ ' + model.format(b.low) + ' đến ' + model.format(b.high) + ', số ' + model.format(st.n) + ' là chấm đỏ',
         en: 'Number line from ' + model.format(b.low) + ' to ' + model.format(b.high) + '; ' + model.format(st.n) + ' is the red dot' }));
       g.innerHTML = model.lineSvg(st.n, st.place, { y: 2, result: st.rounded });
@@ -366,8 +366,8 @@
           en: 'Both have ' + r.ca + ' digits. From the left, the first different place is the ' + pl.en + ': ' + r.da + ' ' + model.sign(r.da, r.db) + ' ' + r.db + '.' };
       }
       KL.ui.clear(msg).appendChild(bi(m));
-      if (st.a === 9999 && st.b === 10000) ctx.done('compare-9999');
-      if (st.edited && st.a === st.b) ctx.done('make-equal');
+      if (st.a === 9999 && st.b === 10000 && !st.done['compare-9999']) { st.done['compare-9999'] = true; ctx.done('compare-9999'); }
+      if (st.edited && st.a === st.b && !st.done['make-equal']) { st.done['make-equal'] = true; ctx.done('make-equal'); }
     }
     draw();
     return { destroy: function () {} };

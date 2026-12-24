@@ -1,82 +1,107 @@
 /* [Gemini] Lô LO-2 — KHTN 8 KNTT, Chương V Bài 23 (Tác dụng của dòng điện). Tự soạn 100%. */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t, card = root.KL.svg.card;
+  var S = root.KL.svg, card = S.card, INK = '#334155', RED = '#b91c1c', BLUE = '#1e3a8a', COPPER = '#b45309';
 
-  /* 1. Hook figure: one outlet powering an electric kettle, LED desk lamp, and fan */
+  /* Drawing helpers: the same functions as in widgets.js, so the figures and the widget look alike */
+  function label(x, y, vi, en, fill, size) { return S.t(x, y, vi, en, { size: size || 22, weight: 800, fill: fill || INK }); }
+  function sign(x, y, s) { return label(x, y, s, s, s === '+' ? RED : BLUE, 24); }
+  function wire(d) { return '<path class="wire" d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function contact(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="4" fill="#fff" stroke="' + INK + '" stroke-width="2"/>'; }
+  function lever(x, y, on) {
+    return '<path class="switch" d="M' + (x - 19) + ',' + y + ' L' + (x + 19) + ',' + (on ? y : y - 22) + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' + contact(x - 19, y) + contact(x + 19, y);
+  }
+  /** Wall socket with a plug in it: no poles, nothing open. */
+  function socket(x, y) {
+    return '<rect class="socket" x="' + x + '" y="' + y + '" width="34" height="44" rx="6" fill="#fff" stroke="#64748b" stroke-width="2.5"/><rect x="' + (x + 8) + '" y="' + (y + 12) + '" width="22" height="20" rx="4" fill="' + INK + '"/>';
+  }
+  /** Kettle standing on its base; origin = left end of the base, 84 wide, 96 high (steam above when on). */
+  function kettle(x, y, on, k) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')">' +
+      '<path d="M18,-66 Q-12,-64 -8,-38 Q-5,-18 10,-20" fill="none" stroke="' + INK + '" stroke-width="6" stroke-linecap="round"/>' +
+      '<polygon points="60,-58 80,-68 64,-42" fill="#cbd5e1" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<polygon points="18,-72 60,-72 70,-10 8,-10" fill="#e2e8f0" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="22" y="-80" width="34" height="8" rx="3" fill="#94a3b8"/><rect x="0" y="-9" width="78" height="9" rx="3" fill="' + INK + '"/>' +
+      '<path class="coil" d="M18,-22 Q24,-32 30,-22 Q36,-12 42,-22 Q48,-32 54,-22 Q57,-17 60,-22" fill="none" stroke="' + (on ? '#dc2626' : '#94a3b8') + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle class="light" cx="39" cy="-52" r="5" fill="' + (on ? '#dc2626' : '#94a3b8') + '"/>' +
+      (on ? '<path class="steam" d="M84,-74 Q90,-82 84,-90 M94,-70 Q100,-80 94,-88" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>' : '') + '</g>';
+  }
+  /** An LED: (x, y) = middle of its rim; the long leg (left) goes to +, the short leg to −. */
+  function led(x, y, on) {
+    return '<path class="dome" d="M' + (x - 15) + ',' + y + ' V' + (y - 20) + ' Q' + (x - 15) + ',' + (y - 38) + ' ' + x + ',' + (y - 38) + ' Q' + (x + 15) + ',' + (y - 38) + ' ' + (x + 15) + ',' + (y - 20) + ' V' + y + ' Z" fill="' + (on ? '#fde047' : '#e2e8f0') + '" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<rect x="' + (x - 19) + '" y="' + y + '" width="38" height="6" rx="2" fill="#94a3b8"/>' + wire('M' + (x - 7) + ',' + (y + 6) + ' V' + (y + 44) + ' M' + (x + 7) + ',' + (y + 6) + ' V' + (y + 32)) +
+      (on ? '<path class="rays" d="M' + x + ',' + (y - 58) + ' V' + (y - 47) + ' M' + (x - 38) + ',' + (y - 22) + ' H' + (x - 25) + ' M' + (x + 25) + ',' + (y - 22) + ' H' + (x + 38) + ' M' + (x - 29) + ',' + (y - 50) + ' L' + (x - 20) + ',' + (y - 41) + ' M' + (x + 29) + ',' + (y - 50) + ' L' + (x + 20) + ',' + (y - 41) + '" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>' : '');
+  }
+  /** Carbon rod with its middle at x, from y1 to y2; coat = red-brown copper on the part in the solution (below top). */
+  function rod(x, y1, y2, top, coat) {
+    return (coat ? '<rect class="copper" x="' + (x - 12) + '" y="' + (top + 4) + '" width="24" height="' + (y2 - top) + '" rx="5" fill="' + COPPER + '"/>' : '') +
+      '<rect class="rod" x="' + (x - 7) + '" y="' + y1 + '" width="14" height="' + (y2 - y1) + '" rx="3" fill="#475569"/>';
+  }
+  function solution(x, y, w, h) { return '<rect class="solution" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>'; }
+  /** Closed treatment machine on a stand: no cable to anybody. Origin = top left, 96 x 116. */
+  function machine(x, y, on) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><rect x="0" y="0" width="96" height="100" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.5"/>' +
+      '<rect x="10" y="10" width="76" height="44" rx="5" fill="#1e293b"/><path class="pulse" d="' + (on ? 'M16,34 H32 L38,20 L46,48 L52,34 H80' : 'M16,34 H80') + '" fill="none" stroke="' + (on ? '#a7f3d0' : '#64748b') + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M30,66 V88 M19,77 H41" fill="none" stroke="#dc2626" stroke-width="7"/><circle class="light" cx="70" cy="77" r="7" fill="' + (on ? '#22c55e' : '#94a3b8') + '"/>' +
+      '<rect x="8" y="100" width="14" height="14" fill="#64748b"/><rect x="74" y="100" width="14" height="14" fill="#64748b"/></g>';
+  }
+
+  var A = { sign: sign, wire: wire, lever: lever, socket: socket, kettle: kettle, led: led, rod: rod, solution: solution, machine: machine };
+
+  function panel(x, y, w, h, fill, stroke) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>'; }
+
+  /* 1. Hook figure: kettle on a wall socket, LED, and copper plating bath */
   var picHook = card(
-    '<rect x="26" y="42" width="104" height="92" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>' +
-    '<path d="M46,104 Q56,82 66,104 Q76,82 86,104 Q96,82 106,104" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>' +
-    T(78, 162, 'Ấm đun', 'Kettle heats', { size: 18, weight: 700, fill: '#b91c1c' }) +
-    '<rect x="148" y="42" width="104" height="92" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>' +
-    '<circle cx="200" cy="88" r="22" fill="#fde047" stroke="#d97706" stroke-width="2.5"/>' +
-    T(200, 162, 'Đèn LED', 'LED glows', { size: 18, weight: 700, fill: '#b45309' }) +
-    '<rect x="270" y="42" width="104" height="92" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.5"/>' +
-    '<rect x="296" y="66" width="52" height="44" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>' +
-    '<rect x="306" y="54" width="8" height="40" fill="#334155"/>' +
-    '<rect x="330" y="54" width="8" height="40" fill="#c2410c"/>' +
-    T(322, 162, 'Mạ đồng', 'Copper plating', { size: 18, weight: 700, fill: '#0369a1' }),
-    208
+    panel(12, 14, 120, 140, '#fef2f2', '#dc2626') + A.socket(20, 28) + A.wire('M50,50 H58 V142 H40 V136') + A.kettle(40, 138, false, 0.9) +
+    label(72, 182, 'Ấm đun', 'Kettle', '#b91c1c') +
+    panel(140, 14, 120, 140, '#fffbeb', '#d97706') + A.led(200, 92, true) + label(200, 182, 'Đèn LED', 'LED', '#92400e') +
+    panel(268, 14, 120, 140, '#f0f9ff', '#0284c7') + A.solution(284, 66, 88, 74) + A.rod(306, 40, 124, 66, false) +
+    '<circle cx="350" cy="84" r="11" fill="none" stroke="#b45309" stroke-width="5"/><path d="M350,30 V73 M350,95 V126 H358 M350,114 H357" fill="none" stroke="#b45309" stroke-width="4.5"/>' +
+    label(328, 182, 'Mạ đồng', 'Plating', '#0369a1'),
+    216
   );
 
-  /* 2. Why chain 1: Thermal & Light effects (Nichrome wire heating paper + LED) */
+  /* 2. Why chain 1: thermal and light effects */
   var picThermalLight = card(
-    '<rect x="16" y="20" width="176" height="130" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>' +
-    '<path d="M36,96 Q50,68 64,96 Q78,68 92,96 Q106,68 120,96 Q134,68 148,96 Q162,68 176,96" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>' +
-    '<path d="M74,60 Q80,44 74,34 M104,60 Q110,44 104,34 M134,60 Q140,44 134,34" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>' +
-    T(104, 180, 'Nhiệt: dây nóng lên', 'Thermal: wire heats', { size: 18, weight: 700, fill: '#b91c1c' }) +
-    '<rect x="208" y="20" width="176" height="130" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>' +
-    '<circle cx="296" cy="84" r="28" fill="#fde047" stroke="#d97706" stroke-width="3"/>' +
-    '<path d="M296,36 V48 M252,58 L262,66 M340,58 L330,66 M246,84 H258 M334,84 H346" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>' +
-    T(296, 180, 'Sáng: đèn LED 1 chiều', 'Light: 1-way LED', { size: 18, weight: 700, fill: '#b45309' }),
-    218
+    panel(14, 14, 180, 138, '#fef2f2', '#dc2626') +
+    '<path d="M36,106 Q50,78 64,106 Q78,78 92,106 Q106,78 120,106 Q134,78 148,106 Q160,82 172,106" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M74,68 Q80,54 74,42 M104,68 Q110,54 104,42 M134,68 Q140,54 134,42" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>' +
+    label(104, 182, 'Tác dụng nhiệt', 'Thermal effect', '#b91c1c') +
+    panel(206, 14, 180, 138, '#fffbeb', '#d97706') + A.led(296, 92, true) + label(296, 182, 'Sáng: đèn LED', 'Light: LED', '#92400e'),
+    216
   );
 
-  /* 3. Why chain 2: Chemical (CuSO4 electroplating) & Physiological effects */
+  /* 3. Why chain 2: chemical effect (the coated rod is on the − pole) and physiological effect (closed medical machine) */
   var picChemPhys = card(
-    '<rect x="16" y="20" width="176" height="130" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.5"/>' +
-    '<rect x="44" y="56" width="120" height="76" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>' +
-    '<rect x="68" y="38" width="14" height="72" rx="2" fill="#334155"/>' +
-    '<rect x="126" y="38" width="14" height="72" rx="2" fill="#c2410c"/>' +
-    T(75, 34, '+', '+', { size: 18, weight: 800, fill: '#dc2626' }) +
-    T(133, 34, '−', '−', { size: 18, weight: 800, fill: '#2563eb' }) +
-    T(104, 180, 'Hoá: Cu bám cực −', 'Chem: Cu on − rod', { size: 18, weight: 700, fill: '#0369a1' }) +
-    '<rect x="208" y="20" width="176" height="130" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>' +
-    '<path d="M226,86 H262 L274,52 L286,118 L298,86 H328 L340,52 L352,118 L364,86" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-    T(296, 180, 'Sinh lí: cơ và tim', 'Physio: nerves, heart', { size: 18, weight: 700, fill: '#6d28d9' }),
-    218
+    panel(14, 14, 180, 138, '#f0f9ff', '#0284c7') + A.solution(40, 66, 128, 74) + A.rod(74, 46, 128, 66, false) + A.rod(134, 46, 128, 66, true) + A.sign(74, 40, '+') + A.sign(134, 40, '−') +
+    label(104, 182, 'Hoá học: mạ', 'Chemical: plating', '#0369a1') +
+    panel(206, 14, 180, 138, '#f5f3ff', '#7c3aed') + A.machine(248, 26, true) + label(296, 182, 'Sinh lí: y tế', 'Body: medicine', '#6d28d9'),
+    216
   );
 
   /* 4. Summary map */
   var picSummary = card(
-    '<rect x="56" y="10" width="288" height="50" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 35, '4 tác dụng của dòng điện', '4 effects of electric current', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    '<rect x="14" y="76" width="180" height="72" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>' +
-    T(104, 102, 'Nhiệt: ấm, bàn là', 'Thermal: kettle, iron', { size: 18, weight: 700, fill: '#b91c1c' }) +
-    '<rect x="206" y="76" width="180" height="72" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>' +
-    T(296, 102, 'Phát sáng: đèn LED', 'Light: LED bulbs', { size: 18, weight: 700, fill: '#b45309' }) +
-    '<rect x="14" y="160" width="180" height="72" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>' +
-    T(104, 186, 'Hoá học: mạ điện', 'Chemical: plating', { size: 18, weight: 700, fill: '#0369a1' }) +
-    '<rect x="206" y="160" width="180" height="72" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>' +
-    T(296, 186, 'Sinh lí: y tế', 'Physio: medical', { size: 18, weight: 700, fill: '#6d28d9' }),
-    248
+    panel(14, 12, 372, 64, '#dbeafe', '#2563eb') + label(200, 40, '4 tác dụng của dòng điện', '4 effects of current', '#1e3a8a') +
+    panel(14, 88, 180, 66, '#fef2f2', '#dc2626') + label(104, 116, 'Nhiệt: ấm đun', 'Heat: kettle', '#b91c1c') +
+    panel(206, 88, 180, 66, '#fffbeb', '#d97706') + label(296, 116, 'Sáng: đèn LED', 'Light: LED', '#92400e') +
+    panel(14, 166, 180, 66, '#f0f9ff', '#0284c7') + label(104, 194, 'Hoá học: mạ', 'Chemical: plating', '#0369a1') +
+    panel(206, 166, 180, 66, '#f5f3ff', '#7c3aed') + label(296, 194, 'Sinh lí: y tế', 'Body: medicine', '#6d28d9'),
+    246
   );
 
-  /* 5. Connect figure linking p8-circuits (closed circuit & LED polarity) to p8-current-effects */
+  /* 5. Practice 1: copper is on rod A, so A must be on the − pole; switch closed */
   var picConnect = card(
-    '<rect x="16" y="16" width="368" height="114" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 48, 'Bài Mạch điện: chiều dòng điện', 'Circuits lesson: current direction', { size: 18, weight: 700, fill: '#1d4ed8' }) +
-    T(200, 102, 'Mạch kín: dòng đi từ + sang −', 'Closed loop: current + to −', { size: 18, weight: 700, fill: '#334155' }) +
-    '<path d="M200 132 V160 M193 151 L200 160 L207 151" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>' +
-    '<rect x="16" y="164" width="368" height="118" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>' +
-    T(200, 198, 'Đèn LED & bể mạ đều cần đúng cực', 'LED and plating both need right polarity', { size: 18, weight: 700, fill: '#b45309' }) +
-    T(200, 252, 'Đảo cực → LED tắt, đổi cực mạ', 'Flip cell → LED off, swap rod', { size: 18, weight: 700, fill: '#92400e' }),
-    298
+    '<rect class="source" x="160" y="22" width="80" height="40" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' + A.sign(180, 50, '−') + A.sign(220, 50, '+') +
+    A.wire('M160,42 H80 V92 M240,42 H261 M299,42 H320 V92') + A.lever(280, 42, true) +
+    A.solution(36, 116, 328, 86) + A.rod(80, 92, 186, 116, true) + A.rod(320, 92, 186, 116, false) +
+    label(54, 104, 'A', 'A', '#0f172a', 24) + label(346, 104, 'B', 'B', '#0f172a', 24) +
+    label(200, 230, 'Dung dịch copper(II) sulfate', 'Copper(II) sulfate solution', '#0369a1'),
+    266
   );
 
   root.KL.registerLesson({
     id: 'p8-current-effects',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: {
       vi: 'Cùng một dòng điện chạy qua dây dẫn, vì sao lại làm sôi nước, bật sáng đèn LED và mạ được kim loại?',
@@ -106,8 +131,8 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Cùng lấy điện từ mạch điện trong nhà, nhưng ấm siêu tốc lại làm sôi nước, đèn LED phát sáng dịu mắt, còn trong xưởng cơ khí dòng điện giúp mạ lớp đồng sáng bóng lên chìa khoá.',
-          en: 'Drawing from the same electrical supply, a kettle boils water, an LED glows brightly, and a workshop coats keys with shiny copper.'
+          vi: 'Cùng chạy bằng dòng điện, nhưng ấm siêu tốc làm sôi nước, đèn LED phát sáng dịu mắt, còn trong xưởng cơ khí dòng điện giúp mạ lớp đồng sáng bóng lên chìa khoá.',
+          en: 'Powered by electric current, a kettle boils water, an LED glows brightly, and a workshop coats keys with shiny copper.'
         },
         prompt: {
           vi: 'Vì sao cùng là dòng điện nhưng ở mỗi thiết bị lại tạo ra kết quả khác hẳn nhau?',
@@ -116,14 +141,14 @@
         figure: {
           svg: picHook,
           alt: {
-            vi: 'Ba thiết bị dùng điện: ấm đun toả nhiệt, đèn LED phát sáng và bể mạ đồng bám lớp đồng trên cực âm.',
-            en: 'Three electrical devices: a heating kettle, a glowing LED, and a copper electroplating bath.'
+            vi: 'Ba thiết bị dùng điện: ấm đun cắm vào ổ điện trên tường, đèn LED đang sáng và bể mạ đồng cho chiếc chìa khoá.',
+            en: 'Three uses of electricity: a kettle plugged into a wall socket, a glowing LED, and a bath plating a key with copper.'
           }
         },
         options: [
-          { text: { vi: 'Dòng điện có nhiều tác dụng; mỗi thiết bị khai thác một tác dụng chính', en: 'Current has multiple effects, and each device harnesses a main one' } },
-          { text: { vi: 'Mỗi ổ cắm trong nhà cấp một loại hạt điện khác nhau', en: 'Each wall outlet supplies a different kind of electric particle' } },
-          { text: { vi: 'Chỉ có ấm đun mới thật sự cần dòng điện chạy qua', en: 'Only the kettle actually needs electric current flowing through it' } }
+          { text: { vi: 'Mỗi thiết bị tận dụng một tác dụng khác của dòng điện', en: 'Each device uses a different effect of current' } },
+          { text: { vi: 'Mỗi thiết bị dùng một loại dòng điện riêng', en: 'Each device needs its own kind of current' } },
+          { text: { vi: 'Khác nhau chỉ vì dòng điện ở mỗi thiết bị mạnh hay yếu', en: 'Only the strength of the current in each device differs' } }
         ],
         answer: 0,
         reveal: {
@@ -133,15 +158,15 @@
       },
       explore: {
         intro: {
-          vi: 'Chọn lần lượt bốn thiết bị rồi bấm Đóng công tắc để quan sát biểu hiện và gọi tên tác dụng chính của dòng điện.',
-          en: 'Select each of the four devices and toggle the switch to observe the result and identify the main effect.'
+          vi: 'Chọn lần lượt bốn thiết bị. Đoán tác dụng của dòng điện trước, rồi đóng công tắc để kiểm tra.',
+          en: 'Choose the four devices one by one. Guess the effect of the current first, then close the switch to check.'
         },
         widget: 'p8-current-effects/device-lab',
         tasks: [
           { id: 't-thermal', text: { vi: 'Bật ấm đun siêu tốc để quan sát tác dụng nhiệt.', en: 'Turn on the electric kettle to observe the thermal effect.' }, auto: true },
           { id: 't-light', text: { vi: 'Bật đèn LED để quan sát tác dụng phát sáng.', en: 'Turn on the LED bulb to observe the light effect.' }, auto: true },
-          { id: 't-chemical', text: { vi: 'Bật bể mạ đồng CuSO4 để xem đồng bám vào cực âm.', en: 'Turn on the CuSO4 bath to see copper coat the negative rod.' }, auto: true },
-          { id: 't-physio', text: { vi: 'Bật máy sốc điện tim để xem tác dụng sinh lí trong y học.', en: 'Turn on the defibrillator to see the medical physiological effect.' }, auto: true }
+          { id: 't-chemical', text: { vi: 'Bật bể mạ copper(II) sulfate và quan sát hai thỏi than.', en: 'Turn on the copper(II) sulfate bath and watch the two carbon rods.' }, auto: true },
+          { id: 't-physio', text: { vi: 'Trong mô phỏng, bật máy kích thích cơ (y tế) để xem tác dụng sinh lí.', en: 'In the simulator, turn on the medical muscle stimulator to see the physiological effect.' }, auto: true }
         ]
       },
       why: {
@@ -150,13 +175,13 @@
             type: 'chain',
             items: [
               {
-                text: { vi: 'Tác dụng nhiệt làm nóng ấm đun, bàn là. Tác dụng phát sáng giúp đèn LED sáng rõ, tiết kiệm điện.', en: 'Thermal effect heats kettles and irons. Light effect powers energy-saving LEDs.' },
-                alt: { vi: 'Dây đốt nóng đỏ toả nhiệt và đèn LED phát sáng một chiều.', en: 'Glowing heating coil and a one-way glowing LED.' },
+                text: { vi: 'Tác dụng nhiệt làm nóng ấm đun, bàn là. Tác dụng phát sáng làm đèn LED sáng.', en: 'The thermal effect heats kettles and irons. The light effect makes LEDs glow.' },
+                alt: { vi: 'Dây đốt nóng đỏ toả nhiệt và đèn LED đang sáng.', en: 'A red-hot heating wire and a glowing LED.' },
                 svg: picThermalLight
               },
               {
-                text: { vi: 'Tác dụng hoá học mạ kim loại lên cực âm. Tác dụng sinh lí tác động trực tiếp lên cơ và tim.', en: 'Chemical effect plates metal onto the negative pole. Physiological effect acts on muscles and heart.' },
-                alt: { vi: 'Bể mạ đồng với đồng bám lên thỏi than cực âm và sóng nhịp tim của máy sốc điện.', en: 'Copper plating bath with copper on the negative rod and a defibrillator heartbeat wave.' },
+                text: { vi: 'Tác dụng hoá học mạ kim loại lên cực âm. Tác dụng sinh lí tác động lên cơ và hệ thần kinh.', en: 'Chemical effect plates metal onto the negative pole. Physiological effect acts on muscles and nerves.' },
+                alt: { vi: 'Bể mạ copper(II) sulfate với đồng bám lên thỏi than cực âm, và một máy trị liệu trong phòng khám.', en: 'A copper(II) sulfate bath with copper on the negative rod, and a treatment machine in a clinic.' },
                 svg: picChemPhys
               }
             ]
@@ -165,16 +190,16 @@
             type: 'callout',
             kind: 'warning',
             text: {
-              vi: '**An toàn điện:** Không chạm dây hở, ổ cắm 220 V khi tay ướt vì dễ bị điện giật, co cơ, ngạt thở. Thí nghiệm ở nhà chỉ dùng pin 1,5 V cùng người lớn.',
-              en: '**Electrical safety:** Never touch bare wires or 220 V outlets with wet hands—electric shock can be fatal. Home experiments use only 1.5 V batteries with an adult.'
+              vi: '**An toàn điện:** Không chạm dây hở, không thử ổ cắm 220 V hay đồ đang cắm điện. Điện lưới do người lớn xử lí; ở nhà chỉ dùng pin 1,5 V. Không bao giờ cho dòng điện chạy qua cơ thể.',
+              en: '**Electrical safety:** Never touch bare wires, 220 V outlets, or plugged-in devices. Adults handle mains electricity; home tests use only 1.5 V batteries. Never pass a current through the body.'
             }
           },
           {
             type: 'callout',
             kind: 'myth',
             text: {
-              vi: '**Dòng điện chỉ gây tác dụng nhiệt ở bàn là hay ấm đun.** Sai. Mọi dây dẫn có dòng điện chạy qua đều nóng lên ít nhiều; ở quạt hay máy tính, phần nhiệt này là hao phí cần tản nhiệt.',
-              en: '**Current only heats up irons and kettles.** Wrong. Current warms every wire to some degree; in fans or computers, that extra heat is wasted energy that must be cooled.'
+              vi: '**Chỉ bàn là, ấm đun mới nóng lên khi có dòng điện.** Sai. Dây dẫn thông thường có dòng điện chạy qua đều nóng lên ít nhiều. Máy tính dùng lâu cũng ấm.',
+              en: '**Only irons and kettles warm up when current flows.** Wrong. Ordinary wires all warm up to some degree. A computer gets warm after long use too.'
             }
           },
           {
@@ -183,27 +208,21 @@
               id: 'p8ce-chk1',
               type: 'mcq',
               kind: 'explain',
-              prompt: {
-                vi: 'Khi cho dòng điện chạy qua dung dịch muối đồng sunfat với hai thỏi than, lớp đồng màu đỏ nâu bám vào thỏi than nào?',
-                en: 'When current passes through copper sulfate solution between two carbon rods, which rod gets coated with reddish-brown copper?'
-              },
-              explain: {
-                vi: 'Trong thí nghiệm tác dụng hoá học của dòng điện với dung dịch muối đồng, lớp đồng tách ra bám lên thỏi than nối với cực âm của nguồn.',
-                en: 'In copper sulfate electrolysis, copper metal deposits onto the carbon rod connected to the negative terminal.'
-              },
+              prompt: { vi: 'Mạch gồm nguồn điện, bóng đèn sợi đốt và hai thỏi than nhúng trong dung dịch copper(II) sulfate. Quan sát nào cho thấy tác dụng hoá học của dòng điện?', en: 'A circuit has a source, a filament lamp and two carbon rods dipped in copper(II) sulfate solution. Which observation shows the chemical effect of the current?' },
+              explain: { vi: 'Trong một mạch có thể thấy nhiều tác dụng cùng lúc. Tác dụng hoá học nhận ra nhờ chất tách ra khỏi dung dịch. Thí nghiệm này do thầy cô làm.', en: 'One circuit can show several effects at once. The chemical effect is recognised by a substance separating from the solution. A teacher does this experiment.' },
               options: [
                 {
-                  text: { vi: 'Thỏi than nối với cực âm (−) của nguồn điện', en: 'The carbon rod connected to the negative (−) terminal' },
-                  feedback: { vi: 'Chính xác: nhờ hiện tượng này, khi mạ kim loại người ta gắn vật cần mạ vào cực âm.', en: 'Exact: that is why electroplating attaches the object to be plated to the negative terminal.' },
+                  text: { vi: 'Một thỏi than dần phủ lớp màu đỏ nâu', en: 'One carbon rod slowly gains a red-brown coat' },
+                  feedback: { vi: 'Lớp đỏ nâu là đồng tách ra từ dung dịch. Có chất mới tách ra là tác dụng hoá học.', en: 'The red-brown coat is copper separated from the solution. A substance being separated out is the chemical effect.' },
                   correct: true
                 },
                 {
-                  text: { vi: 'Thỏi than nối với cực dương (+) của nguồn điện', en: 'The carbon rod connected to the positive (+) terminal' },
-                  feedback: { vi: 'Đồng bám vào cực âm chứ không bám vào cực dương.', en: 'Copper coats the negative electrode, not the positive one.' }
+                  text: { vi: 'Bóng đèn sáng lên khi đóng công tắc', en: 'The lamp lights when the switch closes' },
+                  feedback: { vi: 'Đèn sáng là tác dụng phát sáng của dòng điện.', en: 'A glowing lamp shows the light effect of the current.' }
                 },
                 {
-                  text: { vi: 'Đồng bám đều nhau lên cả hai thỏi than', en: 'Copper coats both carbon rods equally' },
-                  feedback: { vi: 'Chỉ một cực — cực âm — được phủ lớp đồng tách ra từ dung dịch.', en: 'Only one electrode — the negative rod — receives the copper layer.' }
+                  text: { vi: 'Dây tóc của bóng đèn nóng lên rất nhanh', en: 'The filament in the lamp heats up fast' },
+                  feedback: { vi: 'Dây tóc nóng lên là tác dụng nhiệt của dòng điện.', en: 'A hot filament shows the thermal effect of the current.' }
                 }
               ]
             }
@@ -220,15 +239,15 @@
         },
         keyPoints: [
           { text: { vi: 'Tác dụng nhiệt làm nóng ấm đun, bàn là, nồi cơm.', en: 'Thermal effect heats kettles, irons, and cookers.' }, svg: picThermalLight, alt: { vi: 'Dây đốt nóng đỏ và đèn LED.', en: 'Heating coil and glowing LED.' } },
-          { text: { vi: 'Đèn LED sáng một chiều, ít toả nhiệt và rất bền.', en: 'LEDs light one way, stay cool, and last long.' }, svg: picHook, alt: { vi: 'Ấm đun, đèn LED và bể mạ đồng.', en: 'Kettle, LED bulb, and plating bath.' } },
-          { text: { vi: 'Mạ điện dùng tác dụng hoá học: nối vật vào cực âm.', en: 'Electroplating uses chemical effect at the negative pole.' }, svg: picChemPhys, alt: { vi: 'Bể mạ đồng và sóng nhịp tim.', en: 'Copper plating bath and heartbeat wave.' } }
+          { text: { vi: 'Đèn LED chỉ sáng khi dòng điện đúng chiều.', en: 'An LED lights only when current flows the right way.' }, svg: picHook, alt: { vi: 'Ấm đun, đèn LED và bể mạ đồng.', en: 'Kettle, LED bulb, and plating bath.' } },
+          { text: { vi: 'Mạ điện dùng tác dụng hoá học: nối vật vào cực âm.', en: 'Electroplating uses chemical effect at the negative pole.' }, svg: picChemPhys, alt: { vi: 'Bể mạ copper(II) sulfate và máy trị liệu trong phòng khám.', en: 'A copper(II) sulfate bath and a treatment machine in a clinic.' } }
         ],
         links: [
           {
             lesson: 'p8-circuits',
             note: {
-              vi: 'Ở bài Mạch điện con đã biết dòng điện chạy theo một chiều xác định; chính chiều này quyết định đèn LED có sáng và cực nào được mạ đồng.',
-              en: 'From Electric Circuits, current has a defined direction — which decides whether an LED lights up and which rod gets copper-plated.'
+              vi: 'Ở bài Mạch điện con đã biết dòng điện trong mạch kín chạy từ cực dương, qua các thiết bị, về cực âm của nguồn. Đèn LED chỉ sáng khi được nối đúng chiều đó.',
+              en: 'From Electric Circuits: in a closed loop, current goes from the positive pole through the devices to the negative pole of the source. An LED lights only when it is connected that way round.'
             }
           }
         ]
@@ -239,36 +258,30 @@
             id: 'p8ce-p1',
             type: 'mcq',
             kind: 'connect',
-            prompt: {
-              vi: 'Nối với bài Mạch điện: Lan lắp mạch gồm pin, công tắc và đèn LED đã đóng kín mạch nhưng đèn không sáng. Vì sao đổi ngược hai cực pin thì đèn lại sáng?',
-              en: 'Connecting to Electric Circuits: Lan closed a circuit with a battery and LED, yet it stayed dark. Why did flipping the battery make it glow?'
-            },
+            prompt: { vi: 'Nối với bài Mạch điện: trong bể copper(II) sulfate, đồng đang bám lên thỏi than A. Thầy cô đảo hai cực nguồn điện. Đồng mới tách ra bám vào đâu?', en: 'Connecting to Electric Circuits: in a copper(II) sulfate bath, copper is coating carbon rod A. The teacher reverses the source. Where does newly separated copper go?' },
             figure: {
               svg: picConnect,
               alt: {
-                vi: 'Sơ đồ nối kiến thức chiều dòng điện ở bài Mạch điện với tính chất chỉ cho dòng điện đi qua theo một chiều của đèn LED.',
-                en: 'Diagram connecting current direction from Electric Circuits to one-way LED lighting and plating polarity.'
+                vi: 'Hai thỏi than A và B nhúng trong dung dịch copper(II) sulfate. Thỏi A nối cực âm và có lớp màu đỏ nâu, thỏi B nối cực dương, công tắc đóng.',
+                en: 'Carbon rods A and B stand in copper(II) sulfate solution. Rod A is joined to the negative pole and has a red-brown coat, rod B to the positive pole, with the switch closed.'
               }
             },
-            explain: {
-              vi: 'Đèn LED chỉ cho dòng điện chạy qua và phát sáng theo một chiều xác định; đảo ngược cực pin làm dòng điện chạy đúng chiều của LED.',
-              en: 'An LED only conducts and lights up in one direction; reversing the battery aligns the current with the LED.'
-            },
+            explain: { vi: 'Đồng bám lên A cho biết A đang nối cực âm. Đảo nguồn thì B nối cực âm, nên đồng mới tách ra bám lên B.', en: 'Copper on A tells you A is on the negative pole. After the swap B is on the negative pole, so new copper goes onto B.' },
             options: [
-              {
-                text: { vi: 'Đèn LED chỉ sáng theo một chiều dòng điện', en: 'An LED only lights up in one direction' },
-                feedback: { vi: 'Chuẩn rồi: cực dài của đèn LED cần nối về phía cực dương của nguồn điện.', en: 'Spot on: the longer LED leg connects toward the positive terminal of the cell.' },
-                correct: true
-              },
-              {
-                text: { vi: 'Đổi ngược cực pin làm pin tự tăng thêm năng lượng điện mạnh gấp đôi', en: 'Flipping the battery automatically doubles its electrical energy output' },
-                feedback: { vi: 'Pin giữ nguyên điện áp; đổi cực chỉ làm đảo chiều dòng điện trong mạch.', en: 'Battery voltage stays unchanged; flipping only reverses the current direction.' }
-              },
-              {
-                text: { vi: 'Đèn LED cần thời gian làm nóng dây tóc rồi mới sáng', en: 'The LED needed time to heat up a filament first' },
-                feedback: { vi: 'Đèn LED không có dây tóc nung nóng như bóng sợi đốt.', en: 'LEDs do not use a glowing hot filament.' }
-              }
-            ]
+                {
+                  text: { vi: 'Chỉ bám lên thỏi than B', en: 'Only onto carbon rod B' },
+                  feedback: { vi: 'Lúc đầu A nối cực âm. Đảo nguồn thì B nối cực âm, nên đồng mới bám lên B.', en: 'At first A was on the negative pole. After the swap B is, so new copper goes onto B.' },
+                  correct: true
+                },
+                {
+                  text: { vi: 'Vẫn bám lên thỏi than A', en: 'Still onto carbon rod A' },
+                  feedback: { vi: 'Chỗ đồng bám phụ thuộc vào cực của nguồn, không phụ thuộc vào thỏi nào đã có đồng.', en: 'Where copper goes depends on the pole of the source, not on which rod already has copper.' }
+                },
+                {
+                  text: { vi: 'Không bám lên thỏi nào nữa', en: 'No longer onto either rod' },
+                  feedback: { vi: 'Đảo cực không làm hở mạch. Dòng điện vẫn chạy qua dung dịch, theo chiều ngược lại.', en: 'Reversing the poles does not open the circuit. Current still passes through the solution, the other way.' }
+                }
+              ]
           },
           {
             id: 'p8ce-p2',
@@ -278,81 +291,66 @@
               vi: 'Nam viết vào vở: "Tác dụng nhiệt của dòng điện lúc nào cũng có ích, còn tác dụng sinh lí lúc nào cũng có hại". Câu này sai ở đâu?',
               en: 'Nam wrote: "The thermal effect is always useful, and the physiological effect is always harmful." Where is the mistake?'
             },
-            explain: {
-              vi: 'Cả hai vế đều quá cực đoan: nhiệt ở quạt hay dây tải điện là hao phí có hại, còn tác dụng sinh lí có kiểm soát trong máy sốc điện tim lại cứu sống người bệnh.',
-              en: 'Both halves overgeneralize: heat in fans or power lines is wasted energy, while controlled medical defibrillation saves lives.'
-            },
+            explain: { vi: 'Hai chữ "lúc nào cũng" làm câu của Nam sai. Mỗi tác dụng có ích hay có hại là tuỳ nơi dùng và cách dùng.', en: 'The word "always" makes Nam’s sentence wrong. Whether an effect helps or harms depends on where and how it is used.' },
             options: [
-              {
-                text: { vi: 'Cả hai đều có mặt lợi và hại tuỳ ứng dụng', en: 'Both have useful and harmful sides by use' },
-                feedback: { vi: 'Rất chính xác: nhiệt có ích ở ấm đun nhưng có hại ở máy tính; sinh lí nguy hiểm khi giật điện nhưng hữu ích trong máy sốc tim.', en: 'Well spotted: heat helps in kettles but hurts computers; physiological pulses are dangerous in shocks yet lifesaving in defibrillators.' },
-                correct: true
-              },
-              {
-                text: { vi: 'Tác dụng nhiệt lúc nào cũng chỉ gây hại chứ không ứng dụng được vào đâu', en: 'The thermal effect is always harmful and has no useful household applications' },
-                feedback: { vi: 'Ấm đun, bàn là, nồi cơm điện đều khai thác tác dụng nhiệt có ích.', en: 'Kettles, irons, and rice cookers all rely on useful heating.' }
-              },
-              {
-                text: { vi: 'Dòng điện hoàn toàn không có tác dụng sinh lí lên cơ thể', en: 'Electric current has no physiological effect on bodies' },
-                feedback: { vi: 'Dòng điện đi qua cơ thể làm cơ co giật và ảnh hưởng tim, nên cần hết sức cẩn thận.', en: 'Current through the body causes muscle spasms and heart hazards, so safety is vital.' }
-              }
-            ]
+                {
+                  text: { vi: 'Cả hai đều có mặt lợi và hại tuỳ ứng dụng', en: 'Both have useful and harmful sides by use' },
+                  feedback: { vi: 'Nhiệt có ích ở nồi cơm điện nhưng làm máy tính nóng quá mức. Tác dụng sinh lí nguy hiểm khi bị điện giật nhưng được dùng để chữa một số bệnh.', en: 'Heat is useful in a rice cooker but can overheat a computer. The physiological effect is dangerous in a shock, yet it is used to treat some illnesses.' },
+                  correct: true
+                },
+                {
+                  text: { vi: 'Tác dụng nhiệt luôn chỉ là hao phí chứ không ứng dụng được vào đồ gia dụng', en: 'The thermal effect is always wasted energy and has no useful home uses' },
+                  feedback: { vi: 'Ấm đun, bàn là, nồi cơm điện đều khai thác tác dụng nhiệt có ích.', en: 'Kettles, irons, and rice cookers all rely on useful heating.' }
+                },
+                {
+                  text: { vi: 'Dòng điện không có tác dụng sinh lí', en: 'Current has no physiological effect' },
+                  feedback: { vi: 'Dòng điện đi qua cơ thể làm cơ co giật và ảnh hưởng tim, nên cần hết sức cẩn thận.', en: 'Current through the body causes muscle spasms and heart hazards, so safety is vital.' }
+                }
+              ]
           },
           {
             id: 'p8ce-p3',
             type: 'mcq',
             kind: 'what-if',
-            prompt: {
-              vi: 'Trong xưởng mạ nickel chống gỉ cho chiếc thìa sắt, nếu thợ mạ lỡ nối chiếc thìa vào cực dương (+) thay vì cực âm (−) thì sao?',
-              en: 'In a workshop nickel-plating an iron spoon, what happens if the worker accidentally connects the spoon to the positive (+) terminal?'
-            },
-            explain: {
-              vi: 'Kim loại từ dung dịch muối chỉ bám lên vật nối với cực âm (−); nối nhầm sang cực dương (+) thì lớp mạ không bám lên thìa.',
-              en: 'Metal ions from the bath deposit onto the negative (−) electrode; on the positive terminal, the spoon will not get plated.'
-            },
+            prompt: { vi: 'Trong xưởng mạ nickel, chiếc thìa đồng đã nối đúng cực âm nhưng thợ quên đóng công tắc. Ngâm thìa trong dung dịch muối nickel thì sao?', en: 'In a nickel-plating workshop, a copper spoon is correctly wired to the negative pole, but the worker forgets to close the switch. What happens to the spoon in the nickel salt solution?' },
+            explain: { vi: 'Nối đúng cực là chưa đủ. Phải có dòng điện chạy qua dung dịch thì nickel mới tách ra bám lên thìa. Mạ điện dùng hoá chất, chỉ thợ và thầy cô được làm.', en: 'The right pole is not enough. Current must pass through the solution before nickel separates onto the spoon. Plating uses chemicals, so only workers and teachers do it.' },
             options: [
-              {
-                text: { vi: 'Lớp nickel không bám lên chiếc thìa sắt', en: 'The nickel layer will not coat the iron spoon' },
-                feedback: { vi: 'Đúng rồi: muốn mạ kim loại lên vật nào thì phải nối vật đó vào cực âm (−).', en: 'Right: the object to be plated must always connect to the negative (−) terminal.' },
-                correct: true
-              },
-              {
-                text: { vi: 'Chiếc thìa được mạ lớp nickel dày gấp đôi', en: 'The spoon gets plated twice as thickly' },
-                feedback: { vi: 'Ngược cực làm quá trình mạ không diễn ra trên chiếc thìa.', en: 'Reversing polarity prevents plating onto the spoon.' }
-              },
-              {
-                text: { vi: 'Chiếc thìa tự phát sáng như bóng đèn LED', en: 'The spoon starts glowing like an LED' },
-                feedback: { vi: 'Bể mạ hoạt động theo tác dụng hoá học, không biến thìa sắt thành đèn LED.', en: 'A plating bath uses the chemical effect, not LED light emission.' }
-              }
-            ]
+                {
+                  text: { vi: 'Không có lớp nickel nào bám lên thìa', en: 'No nickel layer forms on the spoon' },
+                  feedback: { vi: 'Mạch hở nên không có dòng điện qua dung dịch. Không có dòng điện thì không có tác dụng hoá học của dòng điện.', en: 'The circuit is open, so no current passes through the solution. Without current there is no chemical effect of current.' },
+                  correct: true
+                },
+                {
+                  text: { vi: 'Lớp nickel vẫn bám, chỉ mỏng hơn', en: 'Nickel still forms, only a thinner layer' },
+                  feedback: { vi: 'Công tắc mở thì dòng điện bằng 0, không phải yếu đi.', en: 'With the switch open the current is zero, not just weaker.' }
+                },
+                {
+                  text: { vi: 'Lớp nickel vẫn bám, chỉ lâu hơn', en: 'Nickel still forms, it just takes longer' },
+                  feedback: { vi: 'Ngâm lâu cũng không thay được dòng điện.', en: 'A longer soak cannot replace the current.' }
+                }
+              ]
           },
           {
             id: 'p8ce-p4',
             type: 'mcq',
             kind: 'explain',
-            prompt: {
-              vi: 'Vì sao đèn LED dần thay thế đèn sợi đốt trong chiếu sáng gia đình?',
-              en: 'Why have LED bulbs largely replaced incandescent filament bulbs at home?'
-            },
-            explain: {
-              vi: 'Đèn LED phát sáng trực tiếp, rất ít toả nhiệt hao phí nên tiết kiệm điện và có tuổi thọ cao hơn nhiều lần đèn sợi đốt.',
-              en: 'LEDs emit light with very little wasted heat, saving electricity and lasting far longer than filament bulbs.'
-            },
+            prompt: { vi: 'Giả sử hai đèn sáng như nhau, nhiệt kế đặt cách đều. Sau 10 phút, số chỉ tăng 1 °C cạnh đèn LED, 8 °C cạnh đèn sợi đốt. Kết luận nào đúng?', en: 'Suppose two lamps are equally bright, with thermometers at equal distances. After 10 minutes, the reading rises 1 °C near the LED and 8 °C near the filament lamp. Which conclusion is right?' },
+            explain: { vi: 'Hai đèn sáng như nhau nhưng đèn sợi đốt toả nhiều nhiệt hơn, tức là hao phí nhiều hơn. Vì vậy nên thay bằng đèn LED.', en: 'The lamps are equally bright, but the filament lamp gives off more heat, which means more waste. That is a reason to switch to LEDs.' },
             options: [
-              {
-                text: { vi: 'Tiết kiệm điện, ít toả nhiệt và rất bền', en: 'Energy-saving, cool-running, and durable' },
-                feedback: { vi: 'Chính xác: đèn LED có thể đạt tuổi thọ tới 100 000 giờ và mát hơn nhiều so với đèn sợi đốt.', en: 'Correct: LEDs can reach 100 000 hours of life while running much cooler.' },
-                correct: true
-              },
-              {
-                text: { vi: 'Đèn LED phát sáng mạnh hơn nhờ nung sợi dây tóc nóng hơn nhiều đèn sợi đốt', en: 'LEDs shine brighter by heating an internal filament much hotter than bulbs' },
-                feedback: { vi: 'Đèn LED không dùng dây tóc nóng đỏ để phát sáng.', en: 'LEDs do not rely on a red-hot filament.' }
-              },
-              {
-                text: { vi: 'Đèn LED hoạt động không cần bất kỳ nguồn điện nào', en: 'LEDs glow without needing any power source' },
-                feedback: { vi: 'Đèn LED vẫn cần dòng điện chạy đúng chiều mới phát sáng.', en: 'LEDs still require electric current flowing in the right direction.' }
-              }
-            ]
+                {
+                  text: { vi: 'Đèn LED toả nhiệt ít hơn đèn sợi đốt', en: 'The LED gives off less heat' },
+                  feedback: { vi: 'Cùng độ sáng, cùng khoảng cách và thời gian, chỗ cạnh đèn LED ấm lên ít hơn.', en: 'With equal brightness, distance and time, the spot near the LED warms up less.' },
+                  correct: true
+                },
+                {
+                  text: { vi: 'Đèn LED không toả ra chút nhiệt nào', en: 'The LED gives off no heat at all' },
+                  feedback: { vi: 'Cạnh đèn LED vẫn tăng 1 °C, nên đèn LED cũng có tác dụng nhiệt.', en: 'It still warmed by 1 °C near the LED, so the LED has a thermal effect too.' }
+                },
+                {
+                  text: { vi: 'Đèn LED toả nhiệt nhiều hơn đèn sợi đốt', en: 'The LED gives off more heat' },
+                  feedback: { vi: 'Số chỉ tăng nhiều hơn ở cạnh đèn sợi đốt: 8 °C so với 1 °C.', en: 'The larger rise is near the filament lamp: 8 °C against 1 °C.' }
+                }
+              ]
           }
         ]
       },
@@ -366,55 +364,49 @@
             id: 'p8ce-a1',
             type: 'mcq',
             kind: 'real-world',
-            prompt: {
-              vi: 'Khi sử dụng quạt điện liên tục nhiều giờ, sờ nhẹ vào vỏ động cơ phía sau thấy ấm lên. Đó là biểu hiện của tác dụng nào và có ích hay không?',
-              en: 'After running an electric fan for hours, the motor housing feels warm. Which effect is this, and is it useful here?'
-            },
-            explain: {
-              vi: 'Dòng điện chạy qua cuộn dây động cơ gây tác dụng nhiệt làm nóng vỏ quạt; ở quạt điện, nhiệt toả ra là năng lượng hao phí không mong muốn.',
-              en: 'Current warming the motor coils is the thermal effect; in a fan, that extra heat is unwanted wasted energy.'
-            },
+            prompt: { vi: 'Quạt điện chạy nhiều giờ thì động cơ ấm lên. Đó là biểu hiện của tác dụng nào của dòng điện, và ở quạt thì có ích không?', en: 'After an electric fan runs for hours, its motor becomes warm. Which effect of current is this, and is it useful in a fan?' },
+            explain: { vi: 'Dòng điện chạy qua cuộn dây làm động cơ nóng lên: đó là tác dụng nhiệt. Quạt cần quay chứ không cần nóng, nên phần nhiệt này là hao phí. Không chạm vào quạt đang cắm điện; khi cần lau, nhờ người lớn rút điện trước.', en: 'Current in the coils warms the motor: that is the thermal effect. A fan needs to spin, not to heat, so this heat is wasted. Never touch a fan that is plugged in; when it needs cleaning, ask an adult to unplug it first.' },
             options: [
-              {
-                text: { vi: 'Tác dụng nhiệt, là hao phí không có ích', en: 'Thermal effect, unwanted wasted heat' },
-                feedback: { vi: 'Chính xác: thiết bị nào có dòng điện cũng toả ít nhiều nhiệt; quạt có khe thoáng để thoát phần nhiệt hao phí này.', en: 'Spot on: current always produces some heat, so fans have vents to release this wasted heat.' },
-                correct: true
-              },
-              {
-                text: { vi: 'Tác dụng hoá học của dòng điện giúp tự bôi trơn trục quay của quạt', en: 'Chemical effect of current that automatically lubricates the fan axle' },
-                feedback: { vi: 'Không có dung dịch điện phân nào trong động cơ quạt; độ ấm đến từ tác dụng nhiệt.', en: 'There is no electrolyte bath in a fan motor; warmth comes from the thermal effect.' }
-              },
-              {
-                text: { vi: 'Tác dụng nhiệt có ích vì quạt được thiết kế để sưởi ấm', en: 'Useful thermal effect since fans are meant to heat rooms' },
-                feedback: { vi: 'Quạt dùng để làm mát không khí, không phải máy sưởi.', en: 'Fans are designed to move air for cooling, not to heat the room.' }
-              }
-            ]
+                {
+                  text: { vi: 'Tác dụng nhiệt, là phần hao phí không có ích', en: 'Thermal effect, unwanted wasted heat here' },
+                  feedback: { vi: 'Chính xác: thiết bị nào có dòng điện cũng toả ít nhiều nhiệt; quạt có khe thoáng để thoát phần nhiệt hao phí này.', en: 'Spot on: current always produces some heat, so fans have vents to release this wasted heat.' },
+                  correct: true
+                },
+                {
+                  text: { vi: 'Tác dụng nhiệt có ích vì động cơ cần nóng lên mới quay đủ tốc độ', en: 'Useful thermal effect since the motor must heat up to spin at full speed' },
+                  feedback: { vi: 'Quạt dùng để làm mát không khí; động cơ quá nóng còn làm giảm tuổi thọ quạt.', en: 'Fans are meant to cool air; overheating actually shortens the motor’s lifespan.' }
+                },
+                {
+                  text: { vi: 'Do ma sát cánh quạt, không do dòng điện', en: 'Only blade friction, not electric heat' },
+                  feedback: { vi: 'Phần lớn nhiệt ở vỏ động cơ đến từ tác dụng nhiệt của dòng điện chạy qua cuộn dây bên trong.', en: 'Most of the motor warmth comes from the thermal effect of current in the wire coils.' }
+                }
+              ]
           },
           {
             id: 'p8ce-a2',
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Trong bệnh viện, bác sĩ dùng máy sốc điện phát một xung điện rất ngắn qua lồng ngực để cấp cứu bệnh nhân bị rung tim. Đây là ứng dụng của tác dụng nào?',
-              en: 'In hospitals, doctors use a defibrillator that sends one very short pulse through the chest to treat a dangerous heart rhythm. Which effect is applied?'
+              vi: 'Trong bệnh viện, chỉ bác sĩ và nhân viên y tế được đào tạo mới vận hành máy sốc điện phát một xung điện rất ngắn qua lồng ngực để cấp cứu bệnh nhân bị rung tim. Đây là ứng dụng của tác dụng nào?',
+              en: 'In hospitals, only trained doctors and medical staff operate a defibrillator that sends one very short pulse through the chest to treat a dangerous heart rhythm. Which effect is applied?'
             },
             explain: {
-              vi: 'Xung điện kiểm soát chặt chẽ tác động trực tiếp lên cơ tim để khôi phục nhịp đập bình thường là ứng dụng y học của tác dụng sinh lí.',
-              en: 'A carefully controlled electrical pulse acting on heart muscle to restore rhythm is a medical use of the physiological effect.'
+              vi: 'Xung điện kiểm soát chặt chẽ tác động lên cơ tim để khôi phục nhịp đập bình thường là ứng dụng y học của tác dụng sinh lí. Thiết bị này chỉ dành cho nhân viên y tế được đào tạo; học sinh tuyệt đối không tự thử xung điện lên cơ thể.',
+              en: 'A strictly controlled pulse acting on heart muscle to restore rhythm is a medical use of the physiological effect. Only trained medical staff may operate it; students must never test electric pulses on the body.'
             },
             options: [
               {
-                text: { vi: 'Tác dụng sinh lí của dòng điện', en: 'Physiological effect of electric current' },
-                feedback: { vi: 'Chuẩn xác: ngoài cấp cứu tim, tác dụng sinh lí còn dùng trong điện châm và vật lí trị liệu dưới sự kiểm soát của bác sĩ.', en: 'Exact: under medical control, the physiological effect also helps in physical therapy.' },
+                text: { vi: 'Tác dụng sinh lí lên cơ tim người bệnh', en: 'Physiological effect on heart muscle' },
+                feedback: { vi: 'Chuẩn xác: chỉ bác sĩ và nhân viên y tế mới được phép vận hành các thiết bị dùng tác dụng sinh lí.', en: 'Exact: only trained doctors and medical staff may operate devices using the physiological effect.' },
                 correct: true
               },
               {
-                text: { vi: 'Tác dụng hoá học của dòng điện', en: 'Chemical effect of electric current' },
-                feedback: { vi: 'Tác dụng hoá học dùng trong mạ điện hay tách kim loại, không dùng để kích nhịp tim.', en: 'Chemical effect is used for electroplating, not restoring heartbeats.' }
+                text: { vi: 'Tác dụng nhiệt làm nóng mạnh lồng ngực để tim đập trở lại', en: 'Thermal effect heating the chest strongly to restart the heart' },
+                feedback: { vi: 'Máy sốc tim dùng xung điện tác động lên cơ tim chứ không làm nóng lồng ngực.', en: 'A defibrillator uses an electrical pulse on heart muscle, not heat.' }
               },
               {
-                text: { vi: 'Tác dụng phát sáng của dòng điện', en: 'Light effect of electric current' },
-                feedback: { vi: 'Máy sốc tim dùng xung điện tác động lên cơ tim, không dùng ánh sáng.', en: 'A defibrillator uses an electric pulse on heart muscle, not light.' }
+                text: { vi: 'Tác dụng hoá học trong mạch máu', en: 'Chemical effect inside blood' },
+                feedback: { vi: 'Tác dụng hoá học dùng trong mạ điện hay tách kim loại, không dùng để kích nhịp tim.', en: 'Chemical effect is used for electroplating, not restoring heartbeats.' }
               }
             ]
           },
@@ -423,20 +415,20 @@
             type: 'open',
             kind: 'real-world',
             prompt: {
-              vi: 'Kể tên 2 thiết bị điện trong nhà con dùng tác dụng nhiệt có ích và nêu 1 quy tắc an toàn khi dùng thiết bị điện ở nơi ẩm ướt (như nhà tắm, bếp).',
-              en: 'Name 2 home appliances that use the thermal effect usefully, and state 1 safety rule for using electrical devices in damp places like bathrooms or kitchens.'
+              vi: 'Kể tên 2 thiết bị điện trong nhà con dùng tác dụng nhiệt có ích và nêu 1 quy tắc an toàn khi ở gần thiết bị điện tại nơi ẩm ướt (như nhà tắm, bếp).',
+              en: 'Name 2 home appliances that use the thermal effect usefully, and state 1 safety rule around electrical devices in damp places like bathrooms or kitchens.'
             },
             explain: {
-              vi: 'Nhiều đồ gia dụng khai thác tác dụng nhiệt như ấm đun siêu tốc, bàn là, nồi cơm điện; nước dẫn điện làm tăng nguy cơ giật điện nên phải lau khô tay trước khi cắm hoặc bật công tắc.',
-              en: 'Appliances like kettles, irons, and rice cookers use useful heating; water increases shock risk, so always dry hands before touching plugs or switches.'
+              vi: 'Nhiều đồ gia dụng khai thác tác dụng nhiệt như ấm đun siêu tốc, bàn là, nồi cơm điện; nước làm tăng nguy cơ bị điện giật, nên để đồ điện xa nước, không chạm vào đồ đang cắm điện và để người lớn cắm, rút điện.',
+              en: 'Appliances like kettles, irons, and rice cookers use useful heating; water increases the risk of a shock, so keep appliances away from water, do not touch plugged-in ones, and let adults plug and unplug them.'
             },
             model: {
-              vi: 'Hai thiết bị dùng tác dụng nhiệt có ích: ấm đun siêu tốc và nồi cơm điện (hoặc bàn là, lò nướng). Quy tắc an toàn: luôn lau khô tay trước khi chạm vào phích cắm hay công tắc, không đặt thiết bị điện gần nước.',
-              en: 'Two appliances using useful heating: electric kettle and rice cooker (or iron, toaster). Safety rule: always dry your hands before touching plugs or switches, and keep electrical devices away from water.'
+              vi: 'Hai thiết bị dùng tác dụng nhiệt có ích: ấm đun siêu tốc và nồi cơm điện (hoặc bàn là, lò nướng). Quy tắc an toàn: để đồ điện xa nước, không chạm vào đồ đang cắm điện (tay ướt càng nguy hiểm), và để người lớn cắm, rút điện 220 V.',
+              en: 'Two appliances using useful heating: electric kettle and rice cooker (or iron, toaster). Safety rule: keep appliances away from water, do not touch plugged-in ones (wet hands are even more dangerous), and let adults handle 220 V plugs and outlets.'
             },
             points: [
               { vi: 'Nêu đúng 2 thiết bị dùng tác dụng nhiệt (ấm đun, bàn là, nồi cơm...)', en: 'Names 2 appliances using useful heating (kettle, iron, cooker)' },
-              { vi: 'Nêu 1 quy tắc an toàn nơi ẩm ướt (tay khô, tránh nước, xa dây hở)', en: 'States 1 concrete damp-area safety rule (dry hands, avoid water)' }
+              { vi: 'Nêu 1 quy tắc an toàn (để xa nước, không chạm đồ đang cắm điện, người lớn rút điện)', en: 'States 1 concrete damp-area safety rule (away from water, no touching plugged-in devices, adults handle outlets)' }
             ]
           }
         ]
@@ -451,11 +443,11 @@
           {
             id: 'p8ce-r2',
             front: { vi: 'Nêu hai ưu điểm nổi bật của đèn LED so với đèn sợi đốt.', en: 'Give two key advantages of LED bulbs over filament bulbs.' },
-            back: { vi: 'Tiết kiệm điện (ít toả nhiệt hao phí) và tuổi thọ rất cao (tới 100 000 giờ).', en: 'Energy-saving (very little wasted heat) and very long lifespan (up to 100 000 hours).' }
+            back: { vi: 'Tiết kiệm điện (ít toả nhiệt hao phí) và tuổi thọ rất cao so với đèn sợi đốt.', en: 'Energy-saving (very little wasted heat) and much longer lifespan than filament bulbs.' }
           },
           {
             id: 'p8ce-r3',
-            front: { vi: 'Khi mạ điện, vật cần mạ phải nối với cực nào của nguồn?', en: 'In electroplating, which terminal must the object be connected to?' },
+            front: { vi: 'Khi mạ đồng trong dung dịch copper(II) sulfate, vật cần mạ nối cực nào?', en: 'In copper(II) sulfate electroplating, which terminal connects to the object?' },
             back: { vi: 'Nối với cực âm (−) của nguồn điện.', en: 'Connect it to the negative (−) terminal of the power source.' }
           },
           {
@@ -465,8 +457,8 @@
           },
           {
             id: 'p8ce-r5',
-            front: { vi: 'Vì sao không được chạm vào ổ cắm 220 V khi tay ướt?', en: 'Why must you never touch a 220 V outlet with wet hands?' },
-            back: { vi: 'Tác dụng sinh lí của dòng điện đi qua cơ thể gây co giật cơ, ngạt thở và nguy hiểm tính mạng.', en: 'The physiological effect of current through the body causes muscle spasms, breathing arrest, and fatal shock.' }
+            front: { vi: 'Vì sao không được chạm vào ổ cắm 220 V hay dây điện hở, nhất là khi tay ướt?', en: 'Why must you never touch a 220 V outlet or bare wire, especially with wet hands?' },
+            back: { vi: 'Dòng điện lớn qua cơ thể gây co giật, ngừng thở và nguy hiểm tính mạng; mọi việc với điện lưới đều do người lớn xử lí.', en: 'Large current through the body causes shock, breathing arrest, and fatal injury; adults must handle mains electricity.' }
           }
         ]
       }

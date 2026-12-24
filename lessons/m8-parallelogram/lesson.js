@@ -1,29 +1,42 @@
 /* Lesson: m8-parallelogram — Hình bình hành (Toán 8 KNTT · Chương III Bài 12). */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t;
   var card = root.KL.svg.card;
+
+  function biSvg(x, y, vi, en, opts) {
+    opts = opts || {};
+    var viSz = opts.size || 21;
+    var enSz = opts.enSize || Math.max(18, Math.round(viSz * 0.86));
+    var anchor = opts.anchor || 'middle';
+    var fill = opts.fill || '#0f172a';
+    var enFill = opts.enFill || '#475569';
+    var weight = opts.weight || 700;
+    var gap = Math.ceil(viSz * 1.15);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + viSz + '" font-weight="' + weight + '" fill="' + fill + '">' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + enSz + '" font-weight="600" fill="' + enFill + '">' + en + '</text>' +
+      '</g>';
+  }
 
   /* Hook figure (distinct from all why-chain figures!): folding scissor gate with 2 linked parallelograms */
   var picHook = card([
-    '<line x1="22" y1="166" x2="378" y2="166" stroke="#64748b" stroke-width="3"/>',
-    '<line x1="58" y1="40" x2="58" y2="164" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>',
-    '<line x1="172" y1="40" x2="172" y2="164" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>',
-    '<line x1="286" y1="40" x2="286" y2="164" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>',
-    /* Exact linked parallelograms: vertical sides = 60, dx = 114, dy = ±30 */
-    '<polygon points="58,54 172,84 172,144 58,114" fill="#dbeafe" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="2.6"/>',
-    '<polygon points="172,84 286,54 286,114 172,144" fill="#dcfce7" fill-opacity="0.72" stroke="#15803d" stroke-width="2.6"/>',
-    '<circle cx="58" cy="54" r="4" fill="#0f172a"/><circle cx="58" cy="114" r="4" fill="#0f172a"/>',
-    '<circle cx="172" cy="84" r="4" fill="#0f172a"/><circle cx="172" cy="144" r="4" fill="#0f172a"/>',
-    '<circle cx="286" cy="54" r="4" fill="#0f172a"/><circle cx="286" cy="114" r="4" fill="#0f172a"/>',
-    '<line x1="308" y1="100" x2="358" y2="100" stroke="#dc2626" stroke-width="2.4"/>',
-    '<polygon points="362,100 352,94 352,106" fill="#dc2626"/>',
-    '<polygon points="304,100 314,94 314,106" fill="#dc2626"/>',
-    '<text x="51" y="30" font-size="19" font-weight="700" fill="#1d4ed8">A</text>',
-    '<text x="165" y="30" font-size="19" font-weight="700" fill="#1d4ed8">B</text>',
-    '<text x="279" y="30" font-size="19" font-weight="700" fill="#15803d">E</text>',
-    T(200, 198, ['Cổng xếp: thanh đối bằng nhau', '⇒ các trụ luôn song song'], 'Equal opposite bars ⇒ always parallel', { size: 18, weight: 700, fill: '#1e3a8a' })
-  ].join(''), 258);
+    '<line x1="22" y1="162" x2="378" y2="162" stroke="#64748b" stroke-width="3"/>',
+    '<line x1="58" y1="38" x2="58" y2="160" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>',
+    '<line x1="172" y1="38" x2="172" y2="160" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>',
+    '<line x1="286" y1="38" x2="286" y2="160" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>',
+    '<polygon points="58,52 172,82 172,142 58,112" fill="#dbeafe" fill-opacity="0.72" stroke="#1d4ed8" stroke-width="2.6"/>',
+    '<polygon points="172,82 286,52 286,112 172,142" fill="#dcfce7" fill-opacity="0.72" stroke="#15803d" stroke-width="2.6"/>',
+    '<circle cx="58" cy="52" r="4" fill="#0f172a"/><circle cx="58" cy="112" r="4" fill="#0f172a"/>',
+    '<circle cx="172" cy="82" r="4" fill="#0f172a"/><circle cx="172" cy="142" r="4" fill="#0f172a"/>',
+    '<circle cx="286" cy="52" r="4" fill="#0f172a"/><circle cx="286" cy="112" r="4" fill="#0f172a"/>',
+    '<line x1="308" y1="98" x2="358" y2="98" stroke="#dc2626" stroke-width="2.4"/>',
+    '<polygon points="362,98 352,92 352,104" fill="#dc2626"/>',
+    '<polygon points="304,98 314,92 314,104" fill="#dc2626"/>',
+    '<text x="51" y="28" font-size="21" font-weight="700" fill="#1d4ed8">A</text>',
+    '<text x="165" y="28" font-size="21" font-weight="700" fill="#1d4ed8">B</text>',
+    '<text x="279" y="28" font-size="21" font-weight="700" fill="#15803d">E</text>',
+    biSvg(200, 198, 'Các trụ luôn song song', 'Gate: posts stay parallel', { size: 21, fill: '#1e3a8a' })
+  ].join(''), 244);
 
   /* Chain 1: Parallelogram definition + opposite sides & angles equal */
   /* Exact coords: A(120,44), B(280,44), C(240,144), D(80,144) -> AB=DC=160, AD=BC=sqrt(11600) */
@@ -35,14 +48,14 @@
     '<line x1="92" y1="97" x2="104" y2="102" stroke="#dc2626" stroke-width="2.4"/>',
     '<line x1="254" y1="90" x2="266" y2="95" stroke="#dc2626" stroke-width="2.4"/>',
     '<line x1="252" y1="97" x2="264" y2="102" stroke="#dc2626" stroke-width="2.4"/>',
-    '<path d="M104,144 A24,24 0 0,0 89,122" fill="none" stroke="#15803d" stroke-width="2.4"/>',
-    '<path d="M256,44 A24,24 0 0,0 271,66" fill="none" stroke="#15803d" stroke-width="2.4"/>',
-    '<text x="102" y="38" font-size="19" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="286" y="40" font-size="19" font-weight="700" fill="#0f172a">B</text>',
-    '<text x="246" y="158" font-size="19" font-weight="700" fill="#0f172a">C</text>',
-    '<text x="58" y="158" font-size="19" font-weight="700" fill="#0f172a">D</text>',
-    T(200, 192, ['AB = CD, AD = BC', 'Â = Ĉ, B̂ = D̂'], 'Opposite sides & angles equal', { size: 18, weight: 700, fill: '#1e3a8a' })
-  ].join(''), 252);
+    '<path d="M142,44 A22,22 0 0,1 111.8,64.4" fill="none" stroke="#15803d" stroke-width="2.4"/>',
+    '<path d="M218,144 A22,22 0 0,1 248.2,123.6" fill="none" stroke="#15803d" stroke-width="2.4"/>',
+    '<text x="100" y="38" font-size="21" font-weight="700" fill="#0f172a">A</text>',
+    '<text x="286" y="40" font-size="21" font-weight="700" fill="#0f172a">B</text>',
+    '<text x="246" y="158" font-size="21" font-weight="700" fill="#0f172a">C</text>',
+    '<text x="58" y="158" font-size="21" font-weight="700" fill="#0f172a">D</text>',
+    biSvg(200, 198, 'AB = CD, AD = BC · Â = Ĉ', 'Equal opposite sides & angles', { size: 21, fill: '#1e3a8a' })
+  ].join(''), 244);
 
   /* Chain 2: Diagonals bisect each other at exact midpoint O(180,94), AC != BD */
   var picDiagonals = card([
@@ -56,57 +69,87 @@
     '<line x1="230" y1="61" x2="236" y2="72" stroke="#1d4ed8" stroke-width="2.2"/>',
     '<line x1="124" y1="114" x2="130" y2="125" stroke="#1d4ed8" stroke-width="2.2"/>',
     '<line x1="130" y1="111" x2="136" y2="122" stroke="#1d4ed8" stroke-width="2.2"/>',
-    '<text x="102" y="38" font-size="19" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="286" y="40" font-size="19" font-weight="700" fill="#0f172a">B</text>',
-    '<text x="246" y="158" font-size="19" font-weight="700" fill="#0f172a">C</text>',
-    '<text x="58" y="158" font-size="19" font-weight="700" fill="#0f172a">D</text>',
-    '<text x="172" y="78" font-size="18" font-weight="700" fill="#0f172a">O</text>',
-    T(200, 192, ['OA = OC, OB = OD', '(nói chung AC ≠ BD)'], 'Diagonals bisect (AC ≠ BD)', { size: 18, weight: 700, fill: '#0f766e' })
-  ].join(''), 252);
+    '<text x="100" y="38" font-size="21" font-weight="700" fill="#0f172a">A</text>',
+    '<text x="286" y="40" font-size="21" font-weight="700" fill="#0f172a">B</text>',
+    '<text x="246" y="158" font-size="21" font-weight="700" fill="#0f172a">C</text>',
+    '<text x="58" y="158" font-size="21" font-weight="700" fill="#0f172a">D</text>',
+    '<text x="172" y="76" font-size="21" font-weight="700" fill="#0f172a">O</text>',
+    biSvg(200, 198, 'OA = OC, OB = OD', 'Diagonals bisect each other', { size: 21, fill: '#0f766e' })
+  ].join(''), 244);
 
   /* Chain 3: Valid sign (AB // CD & AB = CD) vs trap (MN // QP & MQ = NP isosceles trapezoid) */
   var picSigns = card([
-    '<polygon points="62,88 162,88 132,168 32,168" fill="#dcfce7" fill-opacity="0.72" stroke="#15803d" stroke-width="2.2"/>',
-    '<line x1="109" y1="82" x2="115" y2="94" stroke="#15803d" stroke-width="2.4"/>',
-    '<line x1="79" y1="162" x2="85" y2="174" stroke="#15803d" stroke-width="2.4"/>',
-    T(98, 28, ['✓ AB // CD', 'và AB = CD'], 'Same pair // & =', { size: 18, weight: 700, fill: '#15803d' }),
-    T(98, 204, 'Hình bình hành', 'Parallelogram', { size: 18, weight: 700, fill: '#15803d' }),
-    '<line x1="200" y1="14" x2="200" y2="254" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>',
-    '<polygon points="262,88 332,88 362,168 232,168" fill="#fee2e2" fill-opacity="0.72" stroke="#dc2626" stroke-width="2.2"/>',
-    '<line x1="241" y1="125" x2="253" y2="130" stroke="#dc2626" stroke-width="2.4"/>',
-    '<line x1="341" y1="130" x2="353" y2="125" stroke="#dc2626" stroke-width="2.4"/>',
-    T(302, 28, ['✗ MN // QP', 'và MQ = NP'], 'Mixed pairs', { size: 18, weight: 700, fill: '#dc2626' }),
-    T(302, 200, ['Có thể là', 'hình thang cân'], 'Can be iso. trap.', { size: 18, weight: 700, fill: '#dc2626' })
-  ].join(''), 264);
+    '<polygon points="62,74 162,74 132,154 32,154" fill="#dcfce7" fill-opacity="0.72" stroke="#15803d" stroke-width="2.2"/>',
+    '<line x1="109" y1="68" x2="115" y2="80" stroke="#15803d" stroke-width="2.4"/>',
+    '<line x1="79" y1="148" x2="85" y2="160" stroke="#15803d" stroke-width="2.4"/>',
+    '<text x="98" y="38" text-anchor="middle" font-size="21" font-weight="700" fill="#15803d">✓ AB//CD, AB=CD</text>',
+    '<text x="56" y="72" text-anchor="end" font-size="21" font-weight="700" fill="#0f172a">A</text>',
+    '<text x="168" y="72" font-size="21" font-weight="700" fill="#0f172a">B</text>',
+    '<text x="140" y="170" font-size="21" font-weight="700" fill="#0f172a">C</text>',
+    '<text x="26" y="170" text-anchor="end" font-size="21" font-weight="700" fill="#0f172a">D</text>',
+    '<text x="256" y="72" text-anchor="end" font-size="21" font-weight="700" fill="#0f172a">M</text>',
+    '<text x="338" y="72" font-size="21" font-weight="700" fill="#0f172a">N</text>',
+    '<text x="368" y="170" font-size="21" font-weight="700" fill="#0f172a">P</text>',
+    '<text x="226" y="170" text-anchor="end" font-size="21" font-weight="700" fill="#0f172a">Q</text>',
+    biSvg(98, 198, 'Hình bình hành', 'Parallelogram', { size: 21, fill: '#15803d' }),
+    '<line x1="200" y1="54" x2="200" y2="236" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>',
+    '<polygon points="262,74 332,74 362,154 232,154" fill="#fee2e2" fill-opacity="0.72" stroke="#dc2626" stroke-width="2.2"/>',
+    '<line x1="241" y1="111" x2="253" y2="116" stroke="#dc2626" stroke-width="2.4"/>',
+    '<line x1="341" y1="116" x2="353" y2="111" stroke="#dc2626" stroke-width="2.4"/>',
+    '<text x="302" y="38" text-anchor="middle" font-size="21" font-weight="700" fill="#dc2626">✗ MN//QP, MQ=NP</text>',
+    biSvg(302, 198, 'Hình thang cân', 'Isosceles trapezoid', { size: 21, fill: '#dc2626' })
+  ].join(''), 244);
 
-  /* Connect figure (m8pa-p5): Diagonal AC creates alternate interior angles (m7-parallel) */
+  /* Figure for m8pa-p2: concrete isosceles trapezoid EFGH with EF // HG, EF = 6 cm, HG = 10 cm, EH = FG = 5 cm */
+  /* Scale 20 px/cm: H(100,164), G(300,164) [200px = 10cm]; E(140,72.35), F(260,72.35) [120px = 6cm]; h=sqrt(100^2-40^2)=91.65 */
+  var picP2 = card([
+    '<polygon points="140,72.35 260,72.35 300,164 100,164" fill="#fef3c7" fill-opacity="0.7" stroke="#b45309" stroke-width="2.2"/>',
+    '<polyline points="196,67 205,72.35 196,78" fill="none" stroke="#15803d" stroke-width="2.2"/>',
+    '<polyline points="196,158 205,164 196,170" fill="none" stroke="#15803d" stroke-width="2.2"/>',
+    '<line x1="112" y1="114" x2="128" y2="121" stroke="#dc2626" stroke-width="2.5"/>',
+    '<line x1="288" y1="114" x2="272" y2="121" stroke="#dc2626" stroke-width="2.5"/>',
+    '<text x="120" y="68" font-size="21" font-weight="700" fill="#0f172a">E</text>',
+    '<text x="268" y="68" font-size="21" font-weight="700" fill="#0f172a">F</text>',
+    '<text x="308" y="172" font-size="21" font-weight="700" fill="#0f172a">G</text>',
+    '<text x="78" y="172" font-size="21" font-weight="700" fill="#0f172a">H</text>',
+    '<text x="200" y="54" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">6 cm</text>',
+    '<text x="200" y="194" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">10 cm</text>',
+    '<text x="79" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#dc2626">5 cm</text>',
+    '<text x="321" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#dc2626">5 cm</text>'
+  ].join(''), 214);
+
+  /* Connect figure (m8pa-p5): Diagonal AC creates alternate interior angles (does NOT print answer) */
   var picConnect = card([
     '<polygon points="120,42 280,42 240,140 80,140" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>',
     '<line x1="120" y1="42" x2="240" y2="140" stroke="#dc2626" stroke-width="2.4"/>',
     '<path d="M150,42 A30,30 0 0,1 143,61" fill="none" stroke="#dc2626" stroke-width="2.2"/>',
-    '<path d="M210,140 A30,30 0 0,1 217,121" fill="none" stroke="#dc2626" stroke-width="2.2"/>',
-    '<text x="102" y="36" font-size="19" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="286" y="36" font-size="19" font-weight="700" fill="#0f172a">B</text>',
-    '<text x="246" y="156" font-size="19" font-weight="700" fill="#0f172a">C</text>',
-    '<text x="58" y="156" font-size="19" font-weight="700" fill="#0f172a">D</text>',
-    '<text x="156" y="64" font-size="18" font-weight="700" fill="#dc2626">1</text>',
-    '<text x="196" y="132" font-size="18" font-weight="700" fill="#dc2626">2</text>',
-    T(200, 190, ['AB // CD ⇒ Â₁ = Ĉ₂ (so le trong)', '⇒ ΔABC = ΔCDA'], 'Alt. interior ∠A₁ = ∠C₂ ⇒ ΔABC ≅ ΔCDA', { size: 18, weight: 700, fill: '#b91c1c' })
-  ].join(''), 252);
+    '<path d="M210,140 A30,30 0 0,1 217,121" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>',
+    '<text x="100" y="36" font-size="21" font-weight="700" fill="#0f172a">A</text>',
+    '<text x="286" y="36" font-size="21" font-weight="700" fill="#0f172a">B</text>',
+    '<text x="246" y="156" font-size="21" font-weight="700" fill="#0f172a">C</text>',
+    '<text x="58" y="156" font-size="21" font-weight="700" fill="#0f172a">D</text>',
+    '<text x="156" y="64" font-size="21" font-weight="700" fill="#dc2626">1</text>',
+    '<text x="194" y="134" font-size="21" font-weight="700" fill="#1d4ed8">2</text>',
+    biSvg(200, 196, 'AB // CD · đường chéo AC', 'AB // CD · diagonal AC', { size: 21, fill: '#b91c1c' })
+  ].join(''), 242);
 
+  /* Summary figure: visual parallelogram icons + short bilingual labels */
   var picSummary = card([
-    '<rect x="12" y="10" width="376" height="136" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    T(200, 36, 'Tính chất hình bình hành', 'Parallelogram properties', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(200, 90, ['AB = CD · Â = Ĉ · Â + B̂ = 180°', 'OA = OC · OB = OD'], 'Opp. sides/angles = · Diagonals bisect', { size: 18, fill: '#1e293b' }),
+    '<polygon points="44,30 144,30 124,104 24,104" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>',
+    '<polyline points="90,25 99,30 90,35" fill="none" stroke="#1d4ed8" stroke-width="2"/>',
+    '<polyline points="70,99 79,104 70,109" fill="none" stroke="#1d4ed8" stroke-width="2"/>',
+    biSvg(276, 56, 'Cạnh đối bằng nhau', 'Equal opposite sides', { size: 21, fill: '#1d4ed8' }),
 
-    '<rect x="12" y="156" width="376" height="138" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>',
-    T(200, 182, '5 dấu hiệu nhận biết', '5 recognition tests', { size: 18, weight: 700, fill: '#0f766e' }),
-    T(200, 236, ['2 cặp // · 2 cặp = · 1 cặp // và =', 'Góc đối = · Chéo cắt trung điểm'], '2 pairs // or = · 1 pair //&= · Opp. ∠ · Bisect', { size: 18, fill: '#1e293b' })
-  ].join(''), 304);
+    '<polygon points="44,142 144,142 124,216 24,216" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.2"/>',
+    '<line x1="44" y1="142" x2="124" y2="216" stroke="#dc2626" stroke-width="1.8"/>',
+    '<line x1="144" y1="142" x2="24" y2="216" stroke="#1d4ed8" stroke-width="1.8"/>',
+    '<circle cx="84" cy="179" r="3.5" fill="#0f172a"/>',
+    biSvg(276, 168, 'Chéo cắt trung điểm', 'Diagonals bisect', { size: 21, fill: '#0f766e' })
+  ].join(''), 240);
 
   root.KL.registerLesson({
     id: 'm8-parallelogram',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: {
       vi: 'Cổng xếp kéo dãn hay thu gọn mà các trụ vẫn luôn song song nhờ tính chất nào của hình bình hành?',
@@ -155,10 +198,10 @@
           }
         },
         options: [
-          { text: { vi: 'Vì tứ giác có các cạnh đối bằng nhau luôn là hình bình hành nên các cạnh đối song song', en: 'Because a quadrilateral with equal opposite sides is always a parallelogram, so opposite sides stay parallel' } },
-          { text: { vi: 'Vì mọi tứ giác có 4 cạnh bất kì đều có các cạnh đối song song', en: 'Because any quadrilateral always has parallel opposite sides' } },
-          { text: { vi: 'Vì các thanh chéo luôn tạo với trụ đứng một góc cố định 90°', en: 'Because diagonal bars always stay fixed at 90° to the posts' } },
-          { text: { vi: 'Vì hai đường chéo của mỗi ô luôn bằng nhau khi kéo cổng', en: 'Because the two diagonals of each cell always stay equal' } }
+          { text: { vi: 'Cạnh đối bằng nhau tạo hình bình hành nên song song', en: 'Equal opposite sides form a parallelogram, staying parallel' } },
+          { text: { vi: 'Mọi tứ giác bốn cạnh bất kì đều có cạnh đối song song', en: 'Every four-sided polygon always has parallel opposite sides' } },
+          { text: { vi: 'Các thanh chéo luôn giữ góc cố định 90° với trụ đứng', en: 'The diagonal bars stay locked at 90° to the upright posts' } },
+          { text: { vi: 'Hai đường chéo mỗi ô lưới luôn bằng nhau khi kéo cổng', en: 'Both diagonals of each cell stay equal as the gate moves' } }
         ],
         answer: 0,
         reveal: {
@@ -251,7 +294,7 @@
                 },
                 {
                   text: { vi: 'Ĉ = 110° và B̂ = 70°', en: '∠C = 110° and ∠B = 70°' },
-                  feedback: { vi: 'Góc Ĉ đối diện với Â nên Ĉ = 70°, còn B̂ kề cạnh với Â nên bù với 70°.', en: '∠C is opposite ∠A so ∠C = 70°, while ∠B is adjacent and supplementary.' }
+                  feedback: { vi: 'Góc Ĉ đối diện với Â nên Ĉ bằng Â, còn B̂ kề cạnh với Â nên bù với 70°.', en: '∠C is opposite ∠A so ∠C = ∠A, while ∠B is adjacent to ∠A, so it is supplementary to 70°.' }
                 },
                 {
                   text: { vi: 'Ĉ = 70° và B̂ = 70°', en: '∠C = 70° and ∠B = 70°' },
@@ -265,7 +308,7 @@
       summary: {
         figure: {
           svg: picSummary,
-          alt: { vi: 'Tóm tắt tính chất và 5 dấu hiệu nhận biết hình bình hành', en: 'Summary of parallelogram properties and 5 recognition tests' }
+          alt: { vi: 'Tóm tắt tính chất cạnh đối song song bằng nhau và đường chéo cắt tại trung điểm của hình bình hành', en: 'Summary of parallelogram opposite sides and bisecting diagonals' }
         },
         keyPoints: [
           {
@@ -288,15 +331,15 @@
           {
             lesson: 'm8-quadrilaterals',
             note: {
-              vi: 'Ôn lại tổng 360° của tứ giác và phản ví dụ hình thang cân.',
-              en: 'Review the 360° quadrilateral angle sum and the isosceles trapezoid counterexample.'
+              vi: 'Ôn lại tổng bốn góc 360° của tứ giác và các tính chất của hình thang cân.',
+              en: 'Review the 360° angle sum of a quadrilateral and the properties of an isosceles trapezoid.'
             }
           },
           {
             lesson: 'm7-parallel',
             note: {
-              vi: 'Ôn lại góc so le trong của hai đường thẳng song song dùng để chứng minh tính chất hình bình hành.',
-              en: 'Review alternate interior angles of parallel lines used in parallelogram proofs.'
+              vi: 'Ôn lại các cặp góc tạo bởi một đường thẳng cắt hai đường thẳng song song.',
+              en: 'Review the angle pairs formed when a line crosses two parallel lines.'
             }
           }
         ]
@@ -335,27 +378,34 @@
             id: 'm8pa-p2',
             type: 'mcq',
             kind: 'find-error',
+            figure: {
+              svg: picP2,
+              alt: {
+                vi: 'Tứ giác EFGH có EF song song HG, EF = 6 cm, HG = 10 cm, EH = FG = 5 cm',
+                en: 'Quadrilateral EFGH with EF parallel to HG, EF = 6 cm, HG = 10 cm, EH = FG = 5 cm'
+              }
+            },
             prompt: {
-              vi: 'Nam kết luận: “Tứ giác ABCD có AB // CD và AD = BC nên chắc chắn là hình bình hành.” Lỗi sai trong lập luận của Nam là gì?',
-              en: 'Nam claims: “Quadrilateral ABCD has AB // CD and AD = BC, so it must be a parallelogram.” What is Nam’s error?'
+              vi: 'Tứ giác EFGH có EF // HG, EF = 6 cm, HG = 10 cm và EH = FG = 5 cm. Nam kết luận EFGH là hình bình hành. Nam sai ở đâu?',
+              en: 'Quadrilateral EFGH has EF // HG, EF = 6 cm, HG = 10 cm, and EH = FG = 5 cm. Nam concludes EFGH is a parallelogram. Where is Nam wrong?'
             },
             explain: {
-              vi: 'Dấu hiệu nhận biết yêu cầu chính cặp cạnh song song đó phải bằng nhau (AB // CD và AB = CD). Nếu AB // CD và AD = BC thì tứ giác có thể là hình thang cân.',
-              en: 'The test requires the same pair to be both parallel and equal (AB // CD and AB = CD). With AB // CD and AD = BC, it can be an isosceles trapezoid.'
+              vi: 'Cặp cạnh song song là EF = 6 cm và HG = 10 cm, không bằng nhau. EH = FG = 5 cm chỉ là hai cạnh bên, nên EFGH là hình thang cân, không phải hình bình hành.',
+              en: 'The parallel sides are EF = 6 cm and HG = 10 cm, which are not equal. EH = FG = 5 cm are only the legs, so EFGH is an isosceles trapezoid, not a parallelogram.'
             },
             options: [
               {
-                text: { vi: 'Cặp song song khác cặp bằng nhau, nên có thể là hình thang cân', en: 'Parallel pair differs from equal pair; could be an isosceles trapezoid' },
+                text: { vi: 'Hai cạnh song song EF, HG không bằng nhau', en: 'The parallel sides EF and HG are not equal' },
                 correct: true,
-                feedback: { vi: 'Chính xác! Phải là AB // CD và AB = CD mới chắc chắn là hình bình hành.', en: 'Spot on! You need AB // CD and AB = CD on the same pair.' }
+                feedback: { vi: 'Đúng! EF = 6 cm, HG = 10 cm. Cặp cạnh bằng nhau EH, FG lại không phải cặp đã biết song song.', en: 'Correct! EF = 6 cm and HG = 10 cm. The equal pair EH, FG is not the pair known to be parallel.' }
               },
               {
-                text: { vi: 'Vì hình bình hành phải có cả bốn cạnh bằng nhau', en: 'Because a parallelogram must have all four sides equal' },
-                feedback: { vi: 'Hình bình hành chỉ cần từng cặp cạnh đối bằng nhau, không cần cả bốn cạnh bằng nhau.', en: 'A parallelogram only needs opposite sides equal, not all four.' }
+                text: { vi: 'Hai cạnh EH, FG phải dài bằng cạnh EF', en: 'Sides EH and FG must be as long as side EF' },
+                feedback: { vi: 'Hình bình hành chỉ cần các cạnh đối bằng nhau; EH không phải cạnh đối của EF.', en: 'A parallelogram only needs equal opposite sides; EH is not opposite EF.' }
               },
               {
-                text: { vi: 'Nam không sai, điều kiện đó luôn đủ để kết luận hình bình hành', en: 'Nam is right; those conditions always prove a parallelogram' },
-                feedback: { vi: 'Hình thang cân thoả mãn AB // CD và AD = BC nhưng không phải hình bình hành.', en: 'An isosceles trapezoid satisfies AB // CD and AD = BC yet is not a parallelogram.' }
+                text: { vi: 'Hai cạnh EH, FG phải vuông góc với HG', en: 'Sides EH and FG must be perpendicular to HG' },
+                feedback: { vi: 'Hình bình hành không cần góc vuông. Hãy so sánh hai cạnh đã biết là song song.', en: 'A parallelogram needs no right angle. Compare the two sides known to be parallel.' }
               }
             ]
           },
@@ -364,26 +414,26 @@
             type: 'mcq',
             kind: 'what-if',
             prompt: {
-              vi: 'Điều gì xảy ra với ba góc còn lại nếu một hình bình hành ABCD có một góc Â = 90°?',
-              en: 'What happens to the other three angles if parallelogram ABCD has ∠A = 90°?'
+              vi: 'Kéo lệch hình bình hành ABCD sao cho góc Â tăng thêm 15° mà ABCD vẫn là hình bình hành. Ba góc còn lại thay đổi thế nào?',
+              en: 'Parallelogram ABCD is sheared so that ∠A grows by 15° while ABCD stays a parallelogram. How do the other three angles change?'
             },
             explain: {
-              vi: 'Góc đối bằng nhau nên Ĉ = Â = 90°; hai góc kề một cạnh bù nhau nên B̂ = D̂ = 180° − 90° = 90°. Cả bốn góc đều bằng 90°.',
-              en: 'Opposite angles give ∠C = 90°; supplementary adjacent angles give ∠B = ∠D = 180° − 90° = 90°. All four angles become 90°.'
+              vi: 'Góc đối bằng nhau nên Ĉ tăng 15° cùng Â. Góc kề một cạnh bù nhau nên B̂ và D̂ cùng giảm 15°. Tổng vẫn là 360°.',
+              en: 'Opposite angles are equal, so ∠C grows by 15° with ∠A. Adjacent angles are supplementary, so ∠B and ∠D each shrink by 15°. The total stays 360°.'
             },
             options: [
               {
-                text: { vi: 'Cả ba góc B̂, Ĉ, D̂ đều trở thành 90°', en: 'All three angles ∠B, ∠C, and ∠D become 90°' },
+                text: { vi: 'Ĉ tăng 15°, còn B̂ và D̂ giảm 15°', en: '∠C grows by 15°; ∠B and ∠D shrink by 15°' },
                 correct: true,
-                feedback: { vi: 'Đúng! Đây chính là cầu nối sang hình chữ nhật ở bài sau.', en: 'Correct! This directly leads to rectangles in the next lesson.' }
+                feedback: { vi: 'Đúng! Ĉ luôn bằng Â, còn B̂ và D̂ luôn bù với Â.', en: 'Correct! ∠C always equals ∠A, while ∠B and ∠D always stay supplementary to ∠A.' }
               },
               {
-                text: { vi: 'Chỉ có góc Ĉ = 90°, còn B̂ và D̂ vẫn có thể là góc nhọn và góc tù', en: 'Only ∠C becomes 90°; ∠B and ∠D can stay acute and obtuse' },
-                feedback: { vi: 'Hai góc kề cạnh AB bù nhau nên B̂ = 180° − 90° = 90°, không thể khác 90°.', en: 'Adjacent angles sum to 180°, forcing ∠B = 180° − 90° = 90°.' }
+                text: { vi: 'Ĉ giảm 15°, còn B̂ và D̂ tăng 15°', en: '∠C shrinks by 15°; ∠B and ∠D grow by 15°' },
+                feedback: { vi: 'Nếu vậy thì Â và Ĉ không còn bằng nhau, trái với tính chất hai góc đối.', en: 'Then ∠A and ∠C would no longer be equal, which breaks the opposite-angle property.' }
               },
               {
-                text: { vi: 'Không tồn tại hình bình hành nào có góc vuông', en: 'No parallelogram can have a right angle' },
-                feedback: { vi: 'Hình chữ nhật chính là một hình bình hành đặc biệt có góc vuông.', en: 'A rectangle is a special parallelogram with right angles.' }
+                text: { vi: 'Cả ba góc cùng giảm đi 5° mỗi góc', en: 'All three other angles shrink by 5° each' },
+                feedback: { vi: 'Chia đều phần tăng giữ được tổng 360°, nhưng Ĉ sẽ không còn bằng Â.', en: 'Sharing the increase keeps the 360° total, but ∠C would no longer equal ∠A.' }
               }
             ]
           },
@@ -392,26 +442,26 @@
             type: 'mcq',
             kind: 'explain',
             prompt: {
-              vi: 'Tứ giác MNPQ có hai đường chéo MP và NQ cắt nhau tại O sao cho OM = OP = 5 cm và ON = OQ = 4 cm. Kết luận nào đúng?',
-              en: 'Diagonals MP and NQ of quad MNPQ meet at O with OM = OP = 5 cm and ON = OQ = 4 cm. Which conclusion holds?'
+              vi: 'Tứ giác lồi MNPQ có M̂ = 75°, N̂ = 105° và P̂ = 75°. Kết luận nào đúng?',
+              en: 'Convex quadrilateral MNPQ has ∠M = 75°, ∠N = 105°, and ∠P = 75°. Which conclusion holds?'
             },
             explain: {
-              vi: 'O là trung điểm của cả MP và NQ nên theo dấu hiệu nhận biết (Định lí 3), MNPQ là hình bình hành; không cần MP = NQ.',
-              en: 'O is the midpoint of both MP and NQ, so MNPQ is a parallelogram by the diagonal test; MP = NQ is not needed.'
+              vi: 'Q̂ = 360° − (75° + 105° + 75°) = 105°. Vậy M̂ = P̂ và N̂ = Q̂. Tứ giác có các góc đối bằng nhau là hình bình hành (Định lí 3).',
+              en: '∠Q = 360° − (75° + 105° + 75°) = 105°. So ∠M = ∠P and ∠N = ∠Q. A quadrilateral with equal opposite angles is a parallelogram.'
             },
             options: [
               {
-                text: { vi: 'MNPQ là hình bình hành (chéo cắt tại trung điểm)', en: 'MNPQ is a parallelogram (bisecting diagonals)' },
+                text: { vi: 'MNPQ là hình bình hành', en: 'MNPQ is a parallelogram' },
                 correct: true,
-                feedback: { vi: 'Chính xác! Dù MP = 10 cm khác NQ = 8 cm, chỉ cần cắt nhau tại trung điểm mỗi đường là đủ.', en: 'Correct! Even though MP = 10 cm ≠ NQ = 8 cm, bisecting diagonals suffice.' }
+                feedback: { vi: 'Đúng! Q̂ = 360° − 255° = 105° = N̂, nên các góc đối bằng nhau.', en: 'Correct! ∠Q = 360° − 255° = 105° = ∠N, so opposite angles are equal.' }
               },
               {
-                text: { vi: 'MNPQ không phải hình bình hành vì MP ≠ NQ', en: 'MNPQ is not a parallelogram because MP ≠ NQ' },
-                feedback: { vi: 'Hình bình hành không yêu cầu hai đường chéo bằng nhau.', en: 'Parallelograms do not require equal diagonals.' }
+                text: { vi: 'MNPQ là hình thang cân', en: 'MNPQ is an isosceles trapezoid' },
+                feedback: { vi: 'Hình thang cân cần hai góc kề một đáy bằng nhau; ở đây các góc bằng nhau lại đối nhau.', en: 'An isosceles trapezoid needs equal angles on one base; here the equal angles are opposite each other.' }
               },
               {
-                text: { vi: 'Chưa đủ dữ kiện vì chưa biết số đo các góc của MNPQ', en: 'Not enough data without knowing the angles of MNPQ' },
-                feedback: { vi: 'Dấu hiệu hai đường chéo cắt nhau tại trung điểm mỗi đường đã đủ để kết luận.', en: 'The bisecting-diagonals test alone is sufficient.' }
+                text: { vi: 'Chưa đủ dữ kiện để kết luận', en: 'There is not enough information' },
+                feedback: { vi: 'Từ ba góc, ta tính được góc thứ tư. Hãy tính Q̂ rồi so sánh với N̂.', en: 'Three angles give you the fourth. Find ∠Q and compare it with ∠N.' }
               }
             ]
           },
@@ -422,31 +472,31 @@
             figure: {
               svg: picConnect,
               alt: {
-                vi: 'Hình bình hành ABCD kẻ đường chéo AC tạo cặp góc so le trong A1 và C2 bằng nhau',
-                en: 'Parallelogram ABCD with diagonal AC creating equal alternate interior angles A1 and C2'
+                vi: 'Hình bình hành ABCD có đường chéo AC; góc 1 nằm giữa AB và AC tại A, góc 2 nằm giữa CD và AC tại C',
+                en: 'Parallelogram ABCD with diagonal AC; angle 1 lies between AB and AC at A, angle 2 lies between CD and AC at C'
               }
             },
             prompt: {
-              vi: 'Nhớ lại bài Hai đường thẳng song song (lớp 7): khi kẻ đường chéo AC của hình bình hành ABCD, cặp góc Â₁ và Ĉ₂ ở vị trí nào và giúp chứng minh điều gì?',
-              en: 'Recalling Parallel Lines (Grade 7): when drawing diagonal AC of parallelogram ABCD, what angle pair are ∠A₁ and ∠C₂ and what do they prove?'
+              vi: 'Nhớ lại bài Hai đường thẳng song song (lớp 7): đường chéo AC của hình bình hành ABCD tạo ra hai góc Â₁ và Ĉ₂ như hình. Hai góc này có quan hệ gì?',
+              en: 'Recall Parallel Lines (Grade 7): diagonal AC of parallelogram ABCD forms angles A₁ and C₂ as shown. How are these two angles related?'
             },
             explain: {
-              vi: 'Vì AB // CD nên Â₁ = Ĉ₂ (so le trong); kết hợp cặp góc so le trong từ AD // BC và cạnh chung AC, ta có ΔABC = ΔCDA (g.c.g), suy ra AB = CD và AD = BC.',
-              en: 'Since AB // CD, ∠A₁ = ∠C₂ (alternate interior); combined with AD // BC and shared side AC, ΔABC ≅ ΔCDA (ASA), giving AB = CD and AD = BC.'
+              vi: 'AB // CD nên Â₁ = Ĉ₂ (so le trong). Tương tự, AD // BC cho thêm một cặp góc so le trong; cùng với cạnh chung AC ta có ΔABC = ΔCDA (g.c.g), suy ra AB = CD và AD = BC.',
+              en: 'AB // CD gives ∠A₁ = ∠C₂ (alternate interior). Likewise AD // BC gives a second pair; with shared side AC, ΔABC ≅ ΔCDA (ASA), so AB = CD and AD = BC.'
             },
             options: [
               {
-                text: { vi: 'Góc so le trong bằng nhau, suy ra ΔABC = ΔCDA', en: 'Equal alternate interior angles, giving ΔABC ≅ ΔCDA' },
+                text: { vi: 'Bằng nhau, vì là hai góc so le trong', en: 'Equal, as alternate interior angles' },
                 correct: true,
-                feedback: { vi: 'Chuẩn! Chính cặp tam giác bằng nhau này là nền tảng chứng minh các tính chất hình bình hành.', en: 'Spot on! That triangle congruence proves opposite sides and angles are equal.' }
+                feedback: { vi: 'Đúng! AB // CD và AC cắt cả hai, nên hai góc so le trong Â₁ và Ĉ₂ bằng nhau.', en: 'Correct! AB // CD and AC crosses both, so alternate interior angles A₁ and C₂ are equal.' }
               },
               {
-                text: { vi: 'Hai góc kề bù, giúp chứng minh AC vuông góc với BD', en: 'Supplementary angles, proving AC ⊥ BD' },
-                feedback: { vi: 'Â₁ và Ĉ₂ nằm ở hai đỉnh khác nhau (so le trong), và đường chéo hình bình hành không nhất thiết vuông góc.', en: '∠A₁ and ∠C₂ are at different vertices (alternate interior), and diagonals need not be perpendicular.' }
+                text: { vi: 'Bằng nhau, vì là hai góc đồng vị', en: 'Equal, as corresponding angles' },
+                feedback: { vi: 'Hai góc này bằng nhau thật, nhưng chúng nằm giữa AB và CD, ở hai phía của AC, nên không đồng vị.', en: 'They are indeed equal, but they lie between AB and CD on opposite sides of AC, so they are not corresponding.' }
               },
               {
-                text: { vi: 'Hai góc đối đỉnh, giúp chứng minh bốn cạnh bằng nhau', en: 'Vertical angles, proving all four sides equal' },
-                feedback: { vi: 'Hai góc đối đỉnh phải có chung một đỉnh; còn ở đây A và C là hai đỉnh đối diện.', en: 'Vertical angles share a vertex; A and C are opposite vertices.' }
+                text: { vi: 'Bù nhau, vì là hai góc trong cùng phía', en: 'Supplementary, as co-interior angles' },
+                feedback: { vi: 'Hai góc trong cùng phía nằm cùng một phía của AC; Â₁ và Ĉ₂ nằm ở hai phía.', en: 'Co-interior angles lie on the same side of AC; A₁ and C₂ lie on opposite sides.' }
               }
             ]
           },
@@ -455,26 +505,26 @@
             type: 'mcq',
             kind: 'compute',
             prompt: {
-              vi: 'Hình bình hành ABCD có hai đường chéo cắt nhau tại O. Biết AC = 14 cm, độ dài đoạn OA bằng bao nhiêu?',
-              en: 'Diagonals of parallelogram ABCD intersect at O. If AC = 14 cm, what is OA?'
+              vi: 'Hình bình hành ABCD có hai đường chéo cắt nhau tại O. Biết AB = 8 cm, BD = 10 cm và chu vi ΔOAB bằng 20 cm. Độ dài đoạn OA bằng bao nhiêu?',
+              en: 'Diagonals of parallelogram ABCD meet at O. Given AB = 8 cm, BD = 10 cm, and perimeter of ΔOAB is 20 cm, what is OA?'
             },
             explain: {
-              vi: 'Hai đường chéo hình bình hành cắt nhau tại trung điểm mỗi đường nên OA = AC : 2 = 14 : 2 = 7 cm.',
-              en: 'Parallelogram diagonals bisect each other, so OA = AC / 2 = 14 / 2 = 7 cm.'
+              vi: 'Vì hai đường chéo cắt nhau tại trung điểm O nên OB = BD : 2 = 5 cm. Do chu vi ΔOAB là OA + OB + AB = 20 cm nên OA = 20 − 5 − 8 = 7 cm.',
+              en: 'Since diagonals bisect at O, OB = BD / 2 = 5 cm. From perimeter OA + OB + AB = 20 cm, we get OA = 20 − 5 − 8 = 7 cm.'
             },
             options: [
               {
                 text: { vi: '7 cm', en: '7 cm' },
                 correct: true,
-                feedback: { vi: 'Đúng! O là trung điểm AC nên OA = 14 : 2 = 7 cm.', en: 'Correct! O is the midpoint of AC, so OA = 7 cm.' }
+                feedback: { vi: 'Đúng! OB = 10 : 2 = 5 cm, nên OA = 20 − 8 − 5 = 7 cm.', en: 'Correct! OB = 10 / 2 = 5 cm, so OA = 20 − 8 − 5 = 7 cm.' }
+              },
+              {
+                text: { vi: '2 cm', en: '2 cm' },
+                feedback: { vi: '2 cm là do trừ cả đường chéo BD = 10 cm, trong khi chỉ được trừ OB = 5 cm.', en: '2 cm comes from subtracting the whole diagonal BD = 10 cm, when only OB = 5 cm should be subtracted.' }
               },
               {
                 text: { vi: '14 cm', en: '14 cm' },
-                feedback: { vi: '14 cm là cả đường chéo AC, còn OA chỉ là một nửa.', en: '14 cm is the full diagonal AC; OA is half of it.' }
-              },
-              {
-                text: { vi: '28 cm', en: '28 cm' },
-                feedback: { vi: 'OA ngắn hơn AC chứ không dài gấp đôi AC.', en: 'OA is half of AC, not double.' }
+                feedback: { vi: '14 cm là độ dài cả đường chéo AC, còn đề bài hỏi nửa đường chéo OA.', en: '14 cm is the full diagonal AC; the question asks for OA.' }
               }
             ]
           }
@@ -482,8 +532,8 @@
       },
       apply: {
         intro: {
-          vi: 'Vận dụng dấu hiệu nhận biết và tính chất hình bình hành vào cơ cấu chuyển động và đo đạc thực tế.',
-          en: 'Apply parallelogram properties and tests to mechanical linkages and woodworking.'
+          vi: 'Vận dụng dấu hiệu nhận biết và tính chất hình bình hành vào một chiếc đèn học và một khung gỗ.',
+          en: 'Apply parallelogram tests and properties to a desk lamp and a wooden frame.'
         },
         questions: [
           {
@@ -491,26 +541,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Cánh tay đèn học có hai thanh dài AB = CD = 30 cm nối hai khớp thẳng đứng AD = BC = 12 cm. Khi nâng hạ đèn, vì sao đầu đèn luôn giữ nguyên phương thẳng đứng?',
-              en: 'A desk lamp arm has two bars AB = CD = 30 cm linking upright joints AD = BC = 12 cm. Why does the lamp head stay vertical at any height?'
+              vi: 'Cánh tay đèn học là khung hình bình hành: hai thanh dài 30 cm, hai khớp đứng ở đế và ở đầu đèn dài 12 cm. Giả sử thợ lắp nhầm một thanh 32 cm. Khi nâng hạ đèn, điều gì xảy ra?',
+              en: 'A desk lamp arm is a parallelogram frame: two 30 cm bars and two 12 cm upright joints, one at the base and one at the head. Suppose one bar is replaced by a 32 cm bar. What happens when the lamp is raised or lowered?'
             },
             explain: {
-              vi: 'Chiều dài các thanh cứng không đổi (AB = CD, AD = BC) nên ở mọi góc nghiêng ABCD luôn là hình bình hành; do đó cạnh mang đầu đèn luôn song song với trục đế thẳng đứng.',
-              en: 'Rigid bars keep AB = CD and AD = BC at every angle, so ABCD stays a parallelogram and the head joint stays parallel to the vertical base.'
+              vi: 'Khi hai thanh cùng 30 cm, các cạnh đối bằng nhau nên khung luôn là hình bình hành, khớp đầu đèn song song với khớp ở đế. Đổi một thanh thành 32 cm thì mất điều kiện đó và đầu đèn bị nghiêng.',
+              en: 'With both bars 30 cm, opposite sides are equal, so the frame is always a parallelogram and the head joint stays parallel to the base joint. A 32 cm bar breaks this, and the head tilts.'
             },
             options: [
               {
-                text: { vi: 'Các cạnh đối luôn bằng nhau nên ABCD luôn là hình bình hành, suy ra AD // BC', en: 'Opposite sides stay equal so ABCD is always a parallelogram, keeping AD // BC' },
+                text: { vi: 'Đầu đèn bị nghiêng so với khớp ở đế', en: 'The lamp head tilts away from the base joint' },
                 correct: true,
-                feedback: { vi: 'Chính xác! Cơ cấu tay đèn học là ứng dụng kinh điển của dấu hiệu cạnh đối bằng nhau.', en: 'Right! Desk lamp arms rely directly on the equal-opposite-sides test.' }
+                feedback: { vi: 'Đúng! 30 cm ≠ 32 cm nên khung không còn là hình bình hành, hai khớp không còn song song.', en: 'Correct! 30 cm ≠ 32 cm, so the frame is no longer a parallelogram and the two joints are not parallel.' }
               },
               {
-                text: { vi: 'Vì hai đường chéo AC và BD của cánh tay đèn luôn bằng nhau', en: 'Because diagonals AC and BD of the arm always stay equal' },
-                feedback: { vi: 'Khi nâng hạ đèn, một đường chéo dài ra còn đường chéo kia ngắn lại.', en: 'As you raise or lower the lamp, one diagonal lengthens while the other shortens.' }
+                text: { vi: 'Đầu đèn vẫn song song với khớp ở đế', en: 'The lamp head stays parallel to the base joint' },
+                feedback: { vi: 'Hai khớp cùng dài 12 cm chưa đủ; cặp thanh kia cũng phải bằng nhau thì khung mới là hình bình hành.', en: 'Two equal 12 cm joints are not enough; the other pair of bars must be equal too.' }
               },
               {
-                text: { vi: 'Vì bốn góc của cánh tay đèn luôn cố định bằng 90°', en: 'Because all four angles of the arm stay fixed at 90°' },
-                feedback: { vi: 'Các góc thay đổi liên tục khi bạn nâng hạ đèn.', en: 'The joint angles change continuously as you move the lamp.' }
+                text: { vi: 'Cả cánh tay đèn bị khoá cứng', en: 'The whole lamp arm locks and cannot move' },
+                feedback: { vi: 'Khung bốn khớp xoay vẫn cử động được; nó chỉ không giữ được hướng của đầu đèn.', en: 'A four-bar frame can still move; it just cannot hold the direction of the lamp head.' }
               }
             ]
           },
@@ -519,21 +569,21 @@
             type: 'open',
             kind: 'real-world',
             prompt: {
-              vi: 'Một thợ mộc ghép hai thanh gỗ giao nhau tại đúng trung điểm O của mỗi thanh sao cho OA = OC = 25 cm và OB = OD = 18 cm. Hãy tính độ dài AC, BD và giải thích vì sao khung ABCD là hình bình hành nhưng chưa phải hình chữ nhật.',
-              en: 'A carpenter pins two sticks at their midpoints O so OA = OC = 25 cm and OB = OD = 18 cm. Find AC and BD and explain why frame ABCD is a parallelogram but not a rectangle.'
+              vi: 'Một thợ mộc ghim hai thanh gỗ AC và BD tại điểm O, với OA = OC = 25 cm và OB = OD = 18 cm. Tính AC, BD. Tứ giác ABCD là hình gì? Nếu xoay hai thanh quanh O thì ABCD có còn là hình đó không? Giải thích.',
+              en: 'A carpenter pins two sticks AC and BD at point O, with OA = OC = 25 cm and OB = OD = 18 cm. Find AC and BD. What shape is quadrilateral ABCD? If the sticks turn about O, is ABCD still that shape? Explain.'
             },
             explain: {
-              vi: 'AC = 2 × 25 = 50 cm, BD = 2 × 18 = 36 cm. Hai đường chéo cắt nhau tại trung điểm mỗi đường nên ABCD là hình bình hành; vì AC ≠ BD nên khung chưa có góc vuông.',
-              en: 'AC = 50 cm, BD = 36 cm. Bisecting diagonals make ABCD a parallelogram, while AC ≠ BD means it is not a rectangle.'
+              vi: 'AC = 2 × 25 = 50 cm, BD = 2 × 18 = 36 cm. O là trung điểm của cả AC và BD nên ABCD là hình bình hành. Khi xoay, O vẫn là trung điểm của hai thanh nên ABCD vẫn là hình bình hành, chỉ các góc và cạnh thay đổi (miễn là hai thanh không nằm trùng nhau).',
+              en: 'AC = 2 × 25 = 50 cm and BD = 2 × 18 = 36 cm. O is the midpoint of both sticks, so ABCD is a parallelogram. As the sticks turn, O stays the midpoint of both, so ABCD is still a parallelogram; only its angles and sides change (as long as the sticks do not line up).'
             },
             model: {
-              vi: 'Độ dài AC = 2 × 25 = 50 cm và BD = 2 × 18 = 36 cm. Vì O là trung điểm của cả AC và BD nên theo dấu hiệu nhận biết, ABCD là hình bình hành. Tuy nhiên AC = 50 cm khác BD = 36 cm nên khung chưa phải hình chữ nhật.',
-              en: 'AC = 2 × 25 = 50 cm and BD = 2 × 18 = 36 cm. Since O is the midpoint of both AC and BD, ABCD is a parallelogram. Because AC = 50 cm ≠ BD = 36 cm, it is not a rectangle.'
+              vi: 'AC = 2 × 25 = 50 cm và BD = 2 × 18 = 36 cm. Vì O là trung điểm của cả AC và BD nên ABCD là hình bình hành (Định lí 3). Khi xoay hai thanh quanh O, OA = OC và OB = OD không đổi, nên ABCD vẫn là hình bình hành, chỉ các góc và cạnh thay đổi.',
+              en: 'AC = 2 × 25 = 50 cm and BD = 2 × 18 = 36 cm. O is the midpoint of both AC and BD, so ABCD is a parallelogram. When the sticks turn about O, OA = OC and OB = OD do not change, so ABCD is still a parallelogram; only its angles and sides change.'
             },
             points: [
               { vi: 'Tính đúng AC = 50 cm và BD = 36 cm.', en: 'Compute AC = 50 cm and BD = 36 cm.' },
-              { vi: 'Nêu dấu hiệu hai đường chéo cắt nhau tại trung điểm mỗi đường ⇒ ABCD là hình bình hành.', en: 'Cite the bisecting-diagonals test ⇒ ABCD is a parallelogram.' },
-              { vi: 'Chỉ ra AC ≠ BD nên không phải hình chữ nhật.', en: 'Note AC ≠ BD so the frame is not a rectangle.' }
+              { vi: 'Kết luận ABCD là hình bình hành vì hai đường chéo cắt nhau tại trung điểm mỗi đường.', en: 'Conclude ABCD is a parallelogram because its diagonals bisect each other.' },
+              { vi: 'Giải thích khi xoay, O vẫn là trung điểm hai thanh nên ABCD vẫn là hình bình hành.', en: 'Explain that O stays the midpoint of both sticks as they turn, so ABCD is still a parallelogram.' }
             ]
           }
         ]
@@ -563,7 +613,7 @@
           {
             id: 'm8pa-r5',
             front: { vi: 'Hai đường chéo hình bình hành có luôn bằng nhau không?', en: 'Are parallelogram diagonals always equal?' },
-            back: { vi: 'Không! Chúng chỉ cắt nhau tại trung điểm mỗi đường; chỉ bằng nhau trong trường hợp đặc biệt có góc vuông (hình chữ nhật).', en: 'No! They bisect each other, and are equal only when the parallelogram has right angles (a rectangle).' }
+            back: { vi: 'Không! Chúng chỉ cắt nhau tại trung điểm mỗi đường; chỉ bằng nhau khi hình bình hành có góc vuông.', en: 'No! They bisect each other, and are equal only when the parallelogram has right angles.' }
           },
           {
             id: 'm8pa-r6',

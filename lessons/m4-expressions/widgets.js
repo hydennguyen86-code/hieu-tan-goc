@@ -78,7 +78,7 @@
   var model = {
     EXPRS: EXPRS, MIN: MIN, MAX: MAX, LETTER_INK: LETTER_INK,
     tokenize: tokenize, format: format, lettersOf: lettersOf, exprText: exprText,
-    /** The expression id (or any expression text) after putting the numbers in: substitute('rect', {a:5,b:3}) = '(5 + 3) × 2'. */
+    /** The expression id (or any expression text) after putting the numbers in: substitute('rect', {a:6,b:3}) = '(6 + 3) × 2'. */
     substitute: function (idOrText, vars) {
       return format(tokenize(exprText(idOrText)).map(function (t) {
         if (!isLetter(t)) return t;
@@ -218,7 +218,8 @@
 
   function valueMachine(host, ctx) {
     var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi;
-    var st = { expr: 'five-plus-a', vars: { a: 2, b: 4, c: 3 }, seenA: {} };
+    var st = { expr: 'five-plus-a', vars: { a: 2, b: 4, c: 3 }, seenA: {}, done: {} };
+    function mark(id) { if (!st.done[id]) { st.done[id] = true; ctx.done(id); } }
     KL.ui.addStyle('m4-expressions', '.ex4-lab .wk-seg button{min-height:46px;font-size:1rem}.ex4-vars{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;margin-top:.6rem}' +
       '.ex4-var{display:flex;align-items:center;gap:.5rem}.ex4-var[hidden]{display:none}.ex4-var .wk-btn{min-width:52px;min-height:52px;font-size:1.4rem;line-height:1}' +
       '.ex4-var .ex4-val{font-size:1.4rem;font-weight:900;min-width:4.2rem;text-align:center;font-style:normal}.ex4-var .ex4-val i{font-weight:900}' +
@@ -290,11 +291,11 @@
       KL.ui.clear(msg).appendChild(bi(message(e, value)));
       if (e.id === 'five-plus-a') {
         st.seenA[v.a] = true;
-        if (Object.keys(st.seenA).length >= 3) ctx.done('many-values');
+        if (Object.keys(st.seenA).length >= 3 && !st.done['many-values']) { st.done['many-values'] = true; ctx.done('many-values'); }
       }
-      if (e.id === 'rect' && v.a === 5 && v.b === 3) ctx.done('rect-16');
-      if (e.id === 'rect-no-brackets' && v.a === 5 && v.b === 3) ctx.done('fence-11');
-      if (e.id === 'square' && value === 24) ctx.done('square-24');
+      if (e.id === 'rect' && v.a === 6 && v.b === 3 && !st.done['rect-16']) { st.done['rect-16'] = true; ctx.done('rect-16'); }
+      if (e.id === 'rect-no-brackets' && v.a === 6 && v.b === 3 && !st.done['fence-11']) { st.done['fence-11'] = true; ctx.done('fence-11'); }
+      if (e.id === 'square' && value === 24 && !st.done['square-24']) { st.done['square-24'] = true; ctx.done('square-24'); }
     }
     function message(e, value) {
       var v = st.vars;

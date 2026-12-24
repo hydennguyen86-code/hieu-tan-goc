@@ -1,48 +1,62 @@
 /* Lesson: m8-thales — Định lí Thalès trong tam giác (Toán 8 KNTT · Chương IV Bài 15). */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t;
   var card = root.KL.svg.card;
 
-  /* Hook figure (distinct from all why-chain figures): measuring segment EC across a canal.
-   * Exact coords: A(200,26), B(64,174), C(336,174); t=0.4 => D(145.6,85.2), E(254.4,85.2). */
-  var picHook = card([
-    '<rect x="16" y="106" width="368" height="72" rx="8" fill="#dbeafe" stroke="#93c5fd"/>',
-    '<polygon points="200,26 64,174 336,174" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>',
-    '<line x1="145.6" y1="85.2" x2="254.4" y2="85.2" stroke="#0f766e" stroke-width="2.8"/>',
-    '<line x1="64" y1="174" x2="336" y2="174" stroke="#0f766e" stroke-width="2.8"/>',
-    '<circle cx="200" cy="26" r="4" fill="#1d4ed8"/>',
-    '<circle cx="145.6" cy="85.2" r="4" fill="#0f766e"/>',
-    '<circle cx="254.4" cy="85.2" r="4" fill="#0f766e"/>',
-    '<circle cx="64" cy="174" r="4" fill="#1d4ed8"/>',
-    '<circle cx="336" cy="174" r="4" fill="#1d4ed8"/>',
-    '<text x="194" y="20" font-size="19" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="120" y="88" font-size="19" font-weight="700" fill="#0f766e">D</text>',
-    '<text x="262" y="88" font-size="19" font-weight="700" fill="#0f766e">E</text>',
-    '<text x="42" y="182" font-size="19" font-weight="700" fill="#0f172a">B</text>',
-    '<text x="342" y="182" font-size="19" font-weight="700" fill="#0f172a">C</text>',
-    '<text x="132" y="56" font-size="18" font-weight="700" fill="#1d4ed8">8 m</text>',
-    '<text x="234" y="56" font-size="18" font-weight="700" fill="#1d4ed8">10 m</text>',
-    '<text x="50" y="138" font-size="18" font-weight="700" fill="#b45309">12 m</text>',
-    '<text x="314" y="138" font-size="18" font-weight="700" fill="#dc2626">?</text>',
-    T(200, 146, 'Kênh nước (DE // BC)', 'Canal (DE // BC)', { size: 18, weight: 700, fill: '#1e3a8a' }),
-    T(200, 212, 'Đo bờ gần để tính EC', 'Measure near bank to find EC', { size: 18, fill: '#334155' })
-  ].join(''), 252);
+  function biSvg(x, y, vi, en, opts) {
+    opts = opts || {};
+    var viSz = opts.size || 21;
+    var enSz = opts.enSize || Math.max(18, Math.round(viSz * 0.86));
+    var anchor = opts.anchor || 'middle';
+    var fill = opts.fill || '#0f172a';
+    var enFill = opts.enFill || '#475569';
+    var weight = opts.weight || 700;
+    var gap = Math.ceil(viSz * 1.15);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + viSz + '" font-weight="' + weight + '" fill="' + fill + '">' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anchor + '" font-size="' + enSz + '" font-weight="600" fill="' + enFill + '">' + en + '</text>' +
+      '</g>';
+  }
 
-  /* Chain 1: Segment ratio & proportional segments. Scale: 1 cm = 18 px (AB=72, CD=108, EF=108, GH=162). */
-  var picRatios = card([
-    '<line x1="24" y1="54" x2="96" y2="54" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>',
-    '<line x1="24" y1="100" x2="132" y2="100" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>',
-    '<line x1="204" y1="54" x2="312" y2="54" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>',
-    '<line x1="204" y1="100" x2="366" y2="100" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>',
-    '<text x="24" y="42" font-size="18" font-weight="700" fill="#1d4ed8">AB = 4 cm</text>',
-    '<text x="24" y="88" font-size="18" font-weight="700" fill="#0f766e">CD = 6 cm</text>',
-    '<text x="204" y="42" font-size="18" font-weight="700" fill="#1d4ed8">EF = 6 cm</text>',
-    '<text x="204" y="88" font-size="18" font-weight="700" fill="#0f766e">GH = 9 cm</text>',
-    '<rect x="20" y="124" width="360" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>',
-    '<text x="200" y="153" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">AB : CD = 2 : 3 = EF : GH</text>',
-    T(200, 198, ['Cùng đơn vị đo:', 'hai cặp đoạn thẳng tỉ lệ'], 'Same unit: proportional segments', { size: 18, weight: 700, fill: '#334155' })
+  /* Hook figure (distinct from all why-chain figures): the canal crosses EC and BC only; A, B, D, E stay on the near bank.
+   * To scale, 1 m = 8.5 px: AB = 20 m, AC = 25 m. A(170,26), B(86.4,174), C(322.5,174); t = 8/20 = 0.4 => D(136.6,85.2), E(231,85.2). */
+  var picHook = card([
+    '<polygon points="310,60 346,60 232,190 196,190" fill="#bfdbfe" stroke="#60a5fa" stroke-width="1.5"/>',
+    '<polygon points="170,26 86.4,174 322.5,174" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>',
+    '<line x1="136.6" y1="85.2" x2="231" y2="85.2" stroke="#0f766e" stroke-width="2.8"/>',
+    '<line x1="86.4" y1="174" x2="322.5" y2="174" stroke="#0f766e" stroke-width="2.8"/>',
+    '<circle cx="170" cy="26" r="4" fill="#1d4ed8"/>',
+    '<circle cx="136.6" cy="85.2" r="4" fill="#0f766e"/>',
+    '<circle cx="231" cy="85.2" r="4" fill="#0f766e"/>',
+    '<circle cx="86.4" cy="174" r="4" fill="#1d4ed8"/>',
+    '<circle cx="322.5" cy="174" r="4" fill="#1d4ed8"/>',
+    '<text x="170" y="18" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">A</text>',
+    '<text x="127" y="88" text-anchor="end" font-size="21" font-weight="700" fill="#0f766e">D</text>',
+    '<text x="241" y="86" text-anchor="start" font-size="21" font-weight="700" fill="#0f766e">E</text>',
+    '<text x="77" y="184" text-anchor="end" font-size="21" font-weight="700" fill="#0f172a">B</text>',
+    '<text x="332" y="184" text-anchor="start" font-size="21" font-weight="700" fill="#0f172a">C</text>',
+    '<text x="141" y="54" text-anchor="end" font-size="21" font-weight="700" fill="#1d4ed8">8 m</text>',
+    '<text x="213" y="50" text-anchor="start" font-size="21" font-weight="700" fill="#1d4ed8">10 m</text>',
+    '<text x="99" y="136" text-anchor="end" font-size="21" font-weight="700" fill="#b45309">12 m</text>',
+    '<text x="306" y="148" text-anchor="start" font-size="21" font-weight="700" fill="#dc2626">?</text>',
+    '<text x="178" y="140" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">DE // BC</text>',
+    biSvg(200, 214, 'Đo trên bờ để tính EC', 'Measure on bank to find EC', { size: 21, fill: '#334155' })
   ].join(''), 256);
+
+  /* Chain 1: Segment ratio & proportional segments. Scale: 1 cm = 14 px (AB=4→56, CD=10→140; EF=2→28, GH=5→70). */
+  var picRatios = card([
+    '<line x1="24" y1="54" x2="80" y2="54" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>',
+    '<line x1="24" y1="100" x2="164" y2="100" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>',
+    '<line x1="224" y1="54" x2="252" y2="54" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>',
+    '<line x1="224" y1="100" x2="294" y2="100" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>',
+    '<text x="24" y="42" font-size="21" font-weight="700" fill="#1d4ed8">AB = 4 cm</text>',
+    '<text x="24" y="88" font-size="21" font-weight="700" fill="#0f766e">CD = 10 cm</text>',
+    '<text x="224" y="42" font-size="21" font-weight="700" fill="#1d4ed8">EF = 2 cm</text>',
+    '<text x="224" y="88" font-size="21" font-weight="700" fill="#0f766e">GH = 5 cm</text>',
+    '<rect x="20" y="124" width="360" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>',
+    '<text x="200" y="153" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">AB : CD = 2 : 5 = EF : GH</text>',
+    biSvg(200, 202, 'Hai cặp đoạn thẳng tỉ lệ', 'Proportional segment pairs', { size: 21, fill: '#334155' })
+  ].join(''), 246);
 
   /* Chain 2: Direct Thales + corollary on scalene triangle A(160,24), B(54,166), C(346,166), t=1/3.
    * M(124.7,71.3), N(222,71.3). */
@@ -52,14 +66,15 @@
     '<line x1="54" y1="166" x2="346" y2="166" stroke="#0f766e" stroke-width="3"/>',
     '<polyline points="170,66 179,71 170,76" fill="none" stroke="#0f766e" stroke-width="2.2"/>',
     '<polyline points="196,161 205,166 196,171" fill="none" stroke="#0f766e" stroke-width="2.2"/>',
-    '<text x="154" y="19" font-size="19" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="32" y="174" font-size="19" font-weight="700" fill="#0f172a">B</text>',
-    '<text x="352" y="174" font-size="19" font-weight="700" fill="#0f172a">C</text>',
-    '<text x="98" y="76" font-size="19" font-weight="700" fill="#0f766e">M</text>',
-    '<text x="230" y="76" font-size="19" font-weight="700" fill="#0f766e">N</text>',
-    '<text x="180" y="128" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">MN // BC</text>',
-    T(200, 198, ['AM/AB = AN/AC = MN/BC', 'và AM/MB = AN/NC'], 'Parallel line splits sides proportionally', { size: 18, weight: 700, fill: '#1e3a8a' })
-  ].join(''), 258);
+    '<text x="160" y="18" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">A</text>',
+    '<text x="45" y="174" text-anchor="end" font-size="21" font-weight="700" fill="#0f172a">B</text>',
+    '<text x="355" y="174" text-anchor="start" font-size="21" font-weight="700" fill="#0f172a">C</text>',
+    '<text x="115" y="74" text-anchor="end" font-size="21" font-weight="700" fill="#0f766e">M</text>',
+    '<text x="232" y="72" text-anchor="start" font-size="21" font-weight="700" fill="#0f766e">N</text>',
+    '<text x="180" y="128" text-anchor="middle" font-size="21" font-weight="700" fill="#0f766e">MN // BC</text>',
+    '<text x="200" y="198" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">AM/AB = AN/AC = MN/BC</text>',
+    biSvg(200, 228, 'Định lí Thalès và hệ quả', 'Thales theorem & corollary', { size: 21, fill: '#0f766e' })
+  ].join(''), 270);
 
   /* Chain 3: Converse Thales on A(168,26), B(56,162), C(344,162).
    * Parallel cut t=0.4: M(123.2,80.4), N(238.4,80.4). Non-parallel cut t2=0.7: K(291.2,121.2). */
@@ -67,66 +82,91 @@
     '<polygon points="168,26 56,162 344,162" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2.2"/>',
     '<line x1="123.2" y1="80.4" x2="238.4" y2="80.4" stroke="#15803d" stroke-width="3"/>',
     '<line x1="123.2" y1="80.4" x2="291.2" y2="121.2" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="6 4"/>',
-    '<text x="162" y="21" font-size="19" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="34" y="170" font-size="19" font-weight="700" fill="#0f172a">B</text>',
-    '<text x="350" y="170" font-size="19" font-weight="700" fill="#0f172a">C</text>',
-    '<text x="98" y="84" font-size="19" font-weight="700" fill="#15803d">M</text>',
-    '<text x="246" y="82" font-size="19" font-weight="700" fill="#15803d">N</text>',
-    '<text x="298" y="126" font-size="19" font-weight="700" fill="#dc2626">K</text>',
-    T(200, 196, ['✓ AM/MB = AN/NC ⇒ MN // BC', '✗ MK tỉ số lệch ⇒ không // BC'], 'Equal ratios ⇒ parallel; unequal ⇒ tilted', { size: 18, weight: 700, fill: '#15803d' })
-  ].join(''), 258);
+    '<text x="168" y="20" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">A</text>',
+    '<text x="47" y="170" text-anchor="end" font-size="21" font-weight="700" fill="#0f172a">B</text>',
+    '<text x="353" y="170" text-anchor="start" font-size="21" font-weight="700" fill="#0f172a">C</text>',
+    '<text x="113" y="84" text-anchor="end" font-size="21" font-weight="700" fill="#15803d">M</text>',
+    '<text x="250" y="80" text-anchor="start" font-size="21" font-weight="700" fill="#15803d">N</text>',
+    '<text x="306" y="126" text-anchor="start" font-size="21" font-weight="700" fill="#dc2626">K</text>',
+    '<text x="200" y="194" text-anchor="middle" font-size="21" font-weight="700" fill="#15803d">✓ AM/MB = AN/NC ⇒ MN // BC</text>',
+    biSvg(200, 224, 'Tỉ số bằng nhau ⇒ song song', 'Equal ratios ⇒ parallel', { size: 21, fill: '#0f766e' })
+  ].join(''), 266);
 
-  /* Practice 1 figure: A(190,22), B(64,170), C(336,170); t=6/15=0.4 => D(139.6,81.2), E(248.4,81.2). */
+  /* Check figure (m8th-c1): Triangle PQR with ST // QR (renamed vertices, no formula printed).
+   * P(160,26), Q(56,166), R(344,166); t=0.4 => S(118.4,82), T(233.6,82). */
+  var picC1 = card([
+    '<polygon points="160,26 56,166 344,166" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/>',
+    '<line x1="118.4" y1="82" x2="233.6" y2="82" stroke="#0f766e" stroke-width="3"/>',
+    '<polyline points="172,77 181,82 172,87" fill="none" stroke="#0f766e" stroke-width="2.2"/>',
+    '<polyline points="196,161 205,166 196,171" fill="none" stroke="#0f766e" stroke-width="2.2"/>',
+    '<circle cx="118.4" cy="82" r="4" fill="#0f766e"/>',
+    '<circle cx="233.6" cy="82" r="4" fill="#0f766e"/>',
+    '<text x="160" y="20" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">P</text>',
+    '<text x="47" y="174" text-anchor="end" font-size="21" font-weight="700" fill="#0f172a">Q</text>',
+    '<text x="353" y="174" text-anchor="start" font-size="21" font-weight="700" fill="#0f172a">R</text>',
+    '<text x="109" y="84" text-anchor="end" font-size="21" font-weight="700" fill="#0f766e">S</text>',
+    '<text x="245" y="82" text-anchor="start" font-size="21" font-weight="700" fill="#0f766e">T</text>',
+    biSvg(200, 206, 'Tam giác PQR có ST // QR', 'Triangle PQR with ST // QR', { size: 21, fill: '#1e3a8a' })
+  ].join(''), 250);
+
+  /* Practice 1 figure, to scale, 1 cm = 13.5 px: AB = 12 cm, AC = 16 cm.
+   * A(150,26), B(84.1,174), C(307.3,174); t = 3/12 = 0.25 => D(133.5,63), E(189.3,63). */
   var picP1 = card([
-    '<polygon points="190,22 64,170 336,170" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2.2"/>',
-    '<line x1="139.6" y1="81.2" x2="248.4" y2="81.2" stroke="#0f766e" stroke-width="2.8"/>',
-    '<text x="184" y="18" font-size="19" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="42" y="178" font-size="19" font-weight="700" fill="#0f172a">B</text>',
-    '<text x="342" y="178" font-size="19" font-weight="700" fill="#0f172a">C</text>',
-    '<text x="114" y="86" font-size="19" font-weight="700" fill="#0f766e">D</text>',
-    '<text x="256" y="86" font-size="19" font-weight="700" fill="#0f766e">E</text>',
-    '<text x="142" y="54" font-size="18" font-weight="700" fill="#1d4ed8">6</text>',
-    '<text x="82" y="132" font-size="18" font-weight="700" fill="#1d4ed8">9</text>',
-    '<text x="228" y="54" font-size="18" font-weight="700" fill="#1d4ed8">8</text>',
-    '<text x="300" y="132" font-size="18" font-weight="700" fill="#dc2626">x</text>',
-    T(200, 204, 'Cho DE // BC, tìm x = EC', 'Given DE // BC, find x = EC', { size: 18, weight: 700, fill: '#0f766e' })
-  ].join(''), 246);
+    '<polygon points="150,26 84.1,174 307.3,174" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2.2"/>',
+    '<line x1="133.5" y1="63" x2="189.3" y2="63" stroke="#0f766e" stroke-width="2.8"/>',
+    '<text x="150" y="19" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">A</text>',
+    '<text x="75" y="182" text-anchor="end" font-size="21" font-weight="700" fill="#0f172a">B</text>',
+    '<text x="317" y="182" text-anchor="start" font-size="21" font-weight="700" fill="#0f172a">C</text>',
+    '<text x="121" y="74" text-anchor="end" font-size="21" font-weight="700" fill="#0f766e">D</text>',
+    '<text x="205" y="72" text-anchor="start" font-size="21" font-weight="700" fill="#0f766e">E</text>',
+    '<text x="131" y="48" text-anchor="end" font-size="21" font-weight="700" fill="#1d4ed8">3</text>',
+    '<text x="98" y="124" text-anchor="end" font-size="21" font-weight="700" fill="#1d4ed8">9</text>',
+    '<text x="182" y="44" text-anchor="start" font-size="21" font-weight="700" fill="#1d4ed8">4</text>',
+    '<text x="268" y="122" text-anchor="start" font-size="21" font-weight="700" fill="#dc2626">x</text>',
+    biSvg(200, 210, 'Cho DE // BC, tìm x = EC', 'Given DE // BC, find x = EC', { size: 21, fill: '#0f766e' })
+  ].join(''), 254);
 
-  /* Connect figure (m8th-p6): Parallelogram ABCD with PQ // BC cutting AC at O.
-   * A(90,34), B(270,34), C(330,154), D(150,154); t=0.4 => P(162,34), Q(222,154), O(186,82). */
+  /* Connect figure (m8th-p6): parallelogram ABCD with PQ // BC cutting AC at O. To scale, 1 cm = 13 px: AB = 10 cm, AC = 20 cm.
+   * A(80,34), B(210,34), C(310.6,154), D(180.6,154); t = 4/10 = 0.4 => P(132,34), Q(232.6,154), O(172.2,82). */
   var picConnect = card([
-    '<polygon points="90,34 270,34 330,154 150,154" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>',
-    '<line x1="90" y1="34" x2="330" y2="154" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3"/>',
-    '<line x1="162" y1="34" x2="222" y2="154" stroke="#0f766e" stroke-width="2.8"/>',
-    '<circle cx="186" cy="82" r="4.5" fill="#dc2626"/>',
-    '<text x="70" y="36" font-size="19" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="276" y="36" font-size="19" font-weight="700" fill="#0f172a">B</text>',
-    '<text x="336" y="162" font-size="19" font-weight="700" fill="#0f172a">C</text>',
-    '<text x="128" y="162" font-size="19" font-weight="700" fill="#0f172a">D</text>',
-    '<text x="156" y="24" font-size="19" font-weight="700" fill="#0f766e">P</text>',
-    '<text x="218" y="176" font-size="19" font-weight="700" fill="#0f766e">Q</text>',
-    '<text x="196" y="80" font-size="19" font-weight="700" fill="#dc2626">O</text>',
-    T(200, 206, ['Hình bình hành ABCD, PQ // BC', '⇒ AO/AC = AP/AB'], 'Parallelogram ABCD, PQ // BC ⇒ AO/AC = AP/AB', { size: 18, weight: 700, fill: '#1e3a8a' })
-  ].join(''), 264);
+    '<polygon points="80,34 210,34 310.6,154 180.6,154" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>',
+    '<line x1="80" y1="34" x2="310.6" y2="154" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3"/>',
+    '<line x1="132" y1="34" x2="232.6" y2="154" stroke="#0f766e" stroke-width="2.8"/>',
+    '<circle cx="172.2" cy="82" r="4.5" fill="#dc2626"/>',
+    '<text x="70" y="42" text-anchor="end" font-size="21" font-weight="700" fill="#0f172a">A</text>',
+    '<text x="220" y="34" text-anchor="start" font-size="21" font-weight="700" fill="#0f172a">B</text>',
+    '<text x="320" y="162" text-anchor="start" font-size="21" font-weight="700" fill="#0f172a">C</text>',
+    '<text x="171" y="164" text-anchor="end" font-size="21" font-weight="700" fill="#0f172a">D</text>',
+    '<text x="132" y="26" text-anchor="middle" font-size="21" font-weight="700" fill="#0f766e">P</text>',
+    '<text x="232.6" y="176" text-anchor="middle" font-size="21" font-weight="700" fill="#0f766e">Q</text>',
+    '<text x="184" y="78" text-anchor="start" font-size="21" font-weight="700" fill="#dc2626">O</text>',
+    biSvg(200, 208, 'Hình bình hành ABCD · PQ // BC', 'Parallelogram ABCD · PQ // BC', { size: 21, fill: '#1e3a8a' })
+  ].join(''), 252);
 
-  /* Summary diagram: 3 stacked horizontal boxes, width 376 */
+  /* Summary diagram: real mini triangle drawings paired with concise labels */
   var picSummary = card([
-    '<rect x="12" y="10" width="376" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    T(200, 34, 'Thuận và hệ quả: MN // BC', 'Direct & corollary: MN // BC', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(200, 76, 'AM/AB = AN/AC = MN/BC', 'and AM/MB = AN/NC', { size: 18, fill: '#1e293b' }),
+    /* Row 1: Direct Thales triangle */
+    '<polygon points="68,18 22,88 122,88" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>',
+    '<line x1="49" y1="47" x2="90" y2="47" stroke="#0f766e" stroke-width="2.6"/>',
+    biSvg(262, 42, 'Thuận: MN // BC', 'Direct: MN // BC', { size: 21, enSize: 18, fill: '#1d4ed8' }),
+    '<text x="262" y="92" text-anchor="middle" font-size="21" font-weight="700" fill="#1e293b">AM/AB=AN/AC=MN/BC</text>',
 
-    '<rect x="12" y="112" width="376" height="92" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>',
-    T(200, 136, 'Thalès đảo: kiểm tra song song', 'Converse: prove parallel lines', { size: 18, weight: 700, fill: '#0f766e' }),
-    T(200, 178, 'AM/MB = AN/NC ⇒ MN // BC', 'Equal side ratios ⇒ MN // BC', { size: 18, fill: '#1e293b' }),
+    /* Row 2: Converse Thales triangle */
+    '<polygon points="68,116 22,186 122,186" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>',
+    '<line x1="49" y1="145" x2="90" y2="145" stroke="#15803d" stroke-width="2.6"/>',
+    '<line x1="49" y1="145" x2="105" y2="164" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>',
+    biSvg(262, 140, 'Đảo: tỉ số bằng ⇒ //', 'Converse: equal ⇒ //', { size: 21, enSize: 18, fill: '#0f766e' }),
+    '<text x="262" y="190" text-anchor="middle" font-size="21" font-weight="700" fill="#1e293b">AM/MB = AN/NC</text>',
 
-    '<rect x="12" y="214" width="376" height="92" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
-    T(200, 238, 'Bẫy hay gặp', 'Common trap', { size: 18, weight: 700, fill: '#92400e' }),
-    T(200, 280, 'Ghép đúng cặp đoạn tương ứng', 'Match corresponding segments', { size: 18, fill: '#1e293b' })
-  ].join(''), 316);
+    /* Row 3: Matching segments */
+    '<line x1="24" y1="230" x2="72" y2="230" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>',
+    '<line x1="24" y1="256" x2="116" y2="256" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>',
+    biSvg(262, 238, 'Ghép đúng cặp đoạn', 'Pair matching segments', { size: 21, enSize: 18, fill: '#92400e' })
+  ].join(''), 284);
 
   root.KL.registerLesson({
     id: 'm8-thales',
-    version: 1,
+    version: 2,
     minutes: 35,
     summary: {
       vi: 'Kẻ một đường song song cạnh đáy tam giác: vì sao hai cạnh bên luôn bị chia theo đúng cùng một tỉ số?',
@@ -160,24 +200,24 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Nhóm em cần đo khoảng cách EC bên bờ kênh nhưng không thể lội qua. Các bạn cắm cọc tạo tam giác ABC với DE // BC và đo được AD = 8 m, DB = 12 m, AE = 10 m.',
-          en: 'Your team needs distance EC across a canal without wading across. Stakes form triangle ABC with DE // BC, giving AD = 8 m, DB = 12 m, and AE = 10 m.'
+          vi: 'Giả sử nhóm em cần biết khoảng cách EC qua một con kênh. A, B, D, E ở bờ gần, C ở bờ bên kia. Trên bãi đất khô, cách xa mép nước, các bạn cắm cọc sao cho DE // BC và đo được AD = 8 m, DB = 12 m, AE = 10 m.',
+          en: 'Suppose your team needs distance EC across a canal. A, B, D, E are on the near bank and C is on the far bank. On dry ground well back from the water, you set stakes so that DE // BC and measure AD = 8 m, DB = 12 m, AE = 10 m.'
         },
         prompt: {
           vi: 'Không cần qua bờ bên kia, em dự đoán đoạn EC dài bao nhiêu mét?',
-          en: 'Without crossing to the far bank, how long is segment EC?'
+          en: 'Without crossing to the far bank, how many metres long do you predict segment EC is?'
         },
         figure: {
           svg: picHook,
           alt: {
-            vi: 'Đo khoảng cách EC qua kênh nước bằng tam giác ABC có DE song song BC',
-            en: 'Measuring distance EC across a canal using triangle ABC with DE parallel to BC'
+            vi: 'Tam giác ABC có DE song song BC; con kênh cắt ngang EC và BC, điểm C ở bờ bên kia',
+            en: 'Triangle ABC with DE parallel to BC; the canal crosses EC and BC, with C on the far bank'
           }
         },
         options: [
-          { text: { vi: '14 m vì đoạn bên phải hơn đoạn bên trái 2 m nên cộng thêm 4 m', en: '14 m because the right side is 2 m longer, so add 4 m' } },
-          { text: { vi: '15 m vì hai cạnh bên bị chia theo đúng cùng tỉ số 8 : 12', en: '15 m because both sides are split in the same ratio 8 : 12' } },
-          { text: { vi: '12 m vì hai đoạn phía dưới DB và EC phải bằng nhau', en: '12 m because the two lower segments DB and EC must be equal' } }
+          { text: { vi: '14 m, lấy đoạn trên cộng thêm đúng 4 m', en: '14 m, adding 4 m to the upper segment' } },
+          { text: { vi: '15 m, giữ nguyên cùng tỉ số chia 8 : 12', en: '15 m, keeping the same split ratio 8 : 12' } },
+          { text: { vi: '12 m, bằng luôn độ dài đoạn DB đối diện', en: '12 m, equal to the opposite segment DB' } }
         ],
         answer: 1,
         reveal: {
@@ -222,20 +262,20 @@
                   en: 'Segment ratios use the same unit. Two pairs with equal ratios are proportional segments.'
                 },
                 svg: picRatios,
-                alt: { vi: 'Minh hoạ đoạn thẳng tỉ lệ AB : CD = 4 : 6 = 6 : 9 = EF : GH', en: 'Proportional segments AB : CD = 4 : 6 = 6 : 9 = EF : GH' }
+                alt: { vi: 'Minh hoạ đoạn thẳng tỉ lệ AB : CD = 4 : 10 = 2 : 5 = EF : GH', en: 'Proportional segments AB : CD = 4 : 10 = 2 : 5 = EF : GH' }
               },
               {
                 text: {
-                  vi: 'Định lí Thalès: MN // BC tạo các đoạn tương ứng tỉ lệ trên AB, AC; hệ quả cho MN/BC = AM/AB.',
-                  en: "Thales's theorem: MN // BC cuts AB and AC proportionally, and its corollary gives MN/BC = AM/AB."
+                  vi: 'Định lí Thalès: M thuộc AB, N thuộc AC, MN // BC thì AM/AB = AN/AC. Hệ quả: MN/BC = AM/AB.',
+                  en: "Thales's theorem: with M on AB, N on AC, MN // BC gives AM/AB = AN/AC. Corollary: MN/BC = AM/AB."
                 },
                 svg: picDirect,
                 alt: { vi: 'Tam giác ABC có MN song song BC tạo các đoạn thẳng tương ứng tỉ lệ', en: 'Triangle ABC with MN parallel to BC creating proportional segments' }
               },
               {
                 text: {
-                  vi: 'Định lí Thalès đảo: nếu AM/MB = AN/NC (hay AM/AB = AN/AC) thì MN // BC.',
-                  en: 'Converse of Thales: if AM/MB = AN/NC (or AM/AB = AN/AC), then MN // BC.'
+                  vi: 'Định lí Thalès đảo: M thuộc AB, N thuộc AC, nếu AM/MB = AN/NC (hay AM/AB = AN/AC) thì MN // BC.',
+                  en: 'Converse of Thales: with M on AB and N on AC, if AM/MB = AN/NC (or AM/AB = AN/AC), then MN // BC.'
                 },
                 svg: picConverse,
                 alt: { vi: 'So sánh đường MN tỉ số bằng nhau nên song song BC với đường MK tỉ số lệch', en: 'Comparing parallel line MN with equal ratios against tilted line MK' }
@@ -256,27 +296,34 @@
               id: 'm8th-c1',
               type: 'mcq',
               kind: 'explain',
+              figure: {
+                svg: picC1,
+                alt: {
+                  vi: 'Tam giác PQR có đường thẳng ST song song với cạnh đáy QR',
+                  en: 'Triangle PQR with segment ST parallel to base QR'
+                }
+              },
               prompt: {
-                vi: 'Trong tam giác ABC có MN // BC (M thuộc AB, N thuộc AC). Tỉ lệ thức nào sau đây luôn đúng?',
-                en: 'In triangle ABC with MN // BC (M on AB, N on AC), which proportion is always true?'
+                vi: 'Quan sát tam giác PQR có ST // QR trên hình (S thuộc PQ, T thuộc PR). Tỉ lệ thức nào sau đây luôn đúng?',
+                en: 'Look at triangle PQR with ST // QR in the figure (S on PQ, T on PR). Which proportion is always true?'
               },
               explain: {
-                vi: 'Theo định lí Thalès, hai vế phải ghép các đoạn thẳng tương ứng trên AB và AC, ví dụ AM / MB = AN / NC.',
-                en: "By Thales's theorem, both sides must pair corresponding segments on AB and AC, such as AM / MB = AN / NC."
+                vi: 'ST // QR nên các đoạn tương ứng trên PQ và PR tỉ lệ. Đoạn dưới trên cả cạnh ở hai bên bằng nhau: SQ / PQ = TR / PR.',
+                en: 'ST // QR, so matching segments on PQ and PR are proportional. Lower part over whole side is the same on both sides: SQ / PQ = TR / PR.'
               },
               options: [
                 {
-                  text: { vi: 'AM / AB = AN / NC', en: 'AM / AB = AN / NC' },
-                  feedback: { vi: 'Vế trái chia cả cạnh AB, vế phải lại chia đoạn dưới NC nên không tương ứng.', en: 'The left divides by whole AB while the right divides by lower part NC.' }
+                  text: { vi: 'PS / PQ = PT / TR', en: 'PS / PQ = PT / TR' },
+                  feedback: { vi: 'Vế trái chia cho cả cạnh PQ, vế phải lại chia cho đoạn dưới TR nên không tương ứng.', en: 'The left divides by whole side PQ, but the right divides by lower part TR, so they do not match.' }
                 },
                 {
-                  text: { vi: 'AM / MB = AN / NC', en: 'AM / MB = AN / NC' },
+                  text: { vi: 'SQ / PQ = TR / PR', en: 'SQ / PQ = TR / PR' },
                   correct: true,
-                  feedback: { vi: 'Chuẩn xác! Cả hai vế đều lấy đoạn trên chia đoạn dưới tương ứng.', en: 'Exact! Both sides divide the upper part by the corresponding lower part.' }
+                  feedback: { vi: 'Đúng! Cả hai vế đều lấy đoạn dưới chia cho cả cạnh.', en: 'Correct! Both sides divide the lower part by the whole side.' }
                 },
                 {
-                  text: { vi: 'AM / NC = AN / MB', en: 'AM / NC = AN / MB' },
-                  feedback: { vi: 'Hai mẫu số bị đổi chéo sang cạnh đối diện nên không giữ đúng tỉ số.', en: 'The denominators are swapped across sides, breaking the ratio.' }
+                  text: { vi: 'PS / TR = PT / SQ', en: 'PS / TR = PT / SQ' },
+                  feedback: { vi: 'Mẫu số ở mỗi vế lấy từ cạnh bên kia nên các đoạn không tương ứng.', en: 'Each denominator comes from the other side, so the segments do not match.' }
                 }
               ]
             }
@@ -296,12 +343,12 @@
             alt: { vi: 'Tỉ số hai đoạn thẳng cùng đơn vị', en: 'Ratio of two segments in the same unit' }
           },
           {
-            text: { vi: 'MN // BC cho AM/AB = AN/AC = MN/BC và AM/MB = AN/NC.', en: 'MN // BC gives AM/AB = AN/AC = MN/BC and AM/MB = AN/NC.' },
+            text: { vi: 'M ∈ AB, N ∈ AC, MN // BC: AM/AB = AN/AC = MN/BC.', en: 'M on AB, N on AC, MN // BC: AM/AB = AN/AC = MN/BC.' },
             svg: picDirect,
             alt: { vi: 'Định lí Thalès thuận và hệ quả', en: 'Direct Thales and corollary' }
           },
           {
-            text: { vi: 'Thalès đảo dùng tỉ số bằng nhau để chứng minh hai đường song song.', en: 'Converse Thales uses equal ratios to prove lines are parallel.' },
+            text: { vi: 'M ∈ AB, N ∈ AC, AM/MB = AN/NC thì MN // BC.', en: 'M on AB, N on AC, AM/MB = AN/NC gives MN // BC.' },
             svg: picConverse,
             alt: { vi: 'Định lí Thalès đảo', en: 'Converse of Thales' }
           }
@@ -332,29 +379,29 @@
             kind: 'compute',
             figure: {
               svg: picP1,
-              alt: { vi: 'Tam giác ABC có DE song song BC với AD = 6, DB = 9, AE = 8 và EC = x', en: 'Triangle ABC with DE parallel to BC, AD = 6, DB = 9, AE = 8, EC = x' }
+              alt: { vi: 'Tam giác ABC có DE song song BC với AD = 3, DB = 9, AE = 4 và EC = x', en: 'Triangle ABC with DE parallel to BC, AD = 3, DB = 9, AE = 4, EC = x' }
             },
             prompt: {
-              vi: 'Cho tam giác ABC có DE // BC, AD = 6 cm, DB = 9 cm và AE = 8 cm. Độ dài x = EC bằng bao nhiêu?',
-              en: 'In triangle ABC with DE // BC, AD = 6 cm, DB = 9 cm, and AE = 8 cm, what is x = EC?'
+              vi: 'Tam giác ABC có D thuộc AB, E thuộc AC, DE // BC. Biết AD = 3 cm, DB = 9 cm, AE = 4 cm. Độ dài x = EC bằng bao nhiêu?',
+              en: 'In triangle ABC, D is on AB, E is on AC, and DE // BC. Given AD = 3 cm, DB = 9 cm, AE = 4 cm, what is x = EC?'
             },
             explain: {
-              vi: 'Vì DE // BC nên AD / DB = AE / EC, tức 6 / 9 = 8 / x, suy ra x = 8 × 9 : 6 = 12 cm.',
-              en: 'Since DE // BC, AD / DB = AE / EC, so 6 / 9 = 8 / x, giving x = 8 × 9 : 6 = 12 cm.'
+              vi: 'Vì DE // BC nên AD / DB = AE / EC, tức 3 / 9 = 4 / x, suy ra x = 4 × 9 : 3 = 12 cm.',
+              en: 'Since DE // BC, AD / DB = AE / EC, so 3 / 9 = 4 / x, giving x = 4 × 9 : 3 = 12 cm.'
             },
             options: [
               {
-                text: { vi: '11 cm', en: '11 cm' },
-                feedback: { vi: 'Em đã cộng thêm hiệu 9 − 6 = 3 thay vì giữ nguyên tỉ số 6 : 9.', en: 'You added the difference 9 − 6 = 3 instead of keeping the ratio 6 : 9.' }
+                text: { vi: '10 cm', en: '10 cm' },
+                feedback: { vi: 'Em đã cộng thêm hiệu (9 − 3) vào AE thay vì giữ nguyên tỉ số 3 : 9.', en: 'You added the difference (9 − 3) to AE instead of keeping the ratio 3 : 9.' }
               },
               {
                 text: { vi: '12 cm', en: '12 cm' },
                 correct: true,
-                feedback: { vi: 'Đúng rồi! 6 : 9 = 8 : 12 = 2 : 3 nên EC = 12 cm.', en: 'Right! 6 : 9 = 8 : 12 = 2 : 3, so EC = 12 cm.' }
+                feedback: { vi: 'Đúng rồi! 3 : 9 = 4 : 12 = 1 : 3 nên EC = 12 cm.', en: 'Right! 3 : 9 = 4 : 12 = 1 : 3, so EC = 12 cm.' }
               },
               {
-                text: { vi: '20 cm', en: '20 cm' },
-                feedback: { vi: '20 cm là độ dài cả cạnh AC (8 + 12), còn đề hỏi riêng đoạn EC.', en: '20 cm is the whole side AC (8 + 12), while the question asks for EC.' }
+                text: { vi: '16 cm', en: '16 cm' },
+                feedback: { vi: '16 cm là độ dài cả cạnh AC (4 + 12), còn đề hỏi riêng đoạn EC.', en: '16 cm is the whole side AC (4 + 12), while the question asks for EC.' }
               }
             ]
           },
@@ -363,26 +410,26 @@
             type: 'mcq',
             kind: 'find-error',
             prompt: {
-              vi: 'Cho DE // BC với AD = 4, DB = 6, AE = 6. An viết: "AD / AB = AE / EC nên 4 / 10 = 6 / EC ⇒ EC = 15". An sai ở điểm nào?',
-              en: 'Given DE // BC with AD = 4, DB = 6, AE = 6, An wrote: "AD / AB = AE / EC so 4 / 10 = 6 / EC ⇒ EC = 15." What is An’s error?'
+              vi: 'Tam giác ABC có D thuộc AB, E thuộc AC, AD = 3 cm, DB = 7 cm, AE = 9 cm. An viết: "3 / 7 = 9 / EC nên EC = 21 cm." An sai ở đâu?',
+              en: 'In triangle ABC, D is on AB and E is on AC, with AD = 3 cm, DB = 7 cm, AE = 9 cm. An writes: "3 / 7 = 9 / EC, so EC = 21 cm." What is wrong?'
             },
             explain: {
-              vi: 'An ghép cả cạnh AB với đoạn dưới EC không tương ứng. Đúng phải là AD / DB = AE / EC ⇒ 4 / 6 = 6 / EC ⇒ EC = 9.',
-              en: 'An paired whole side AB with lower segment EC. It should be AD / DB = AE / EC ⇒ 4 / 6 = 6 / EC ⇒ EC = 9.'
+              vi: 'Định lí Thalès cần điều kiện DE // BC. Đề chỉ cho D thuộc AB, E thuộc AC, nên chưa tính được EC. Nếu biết thêm DE // BC thì EC = 9 × 7 : 3 = 21 cm.',
+              en: 'Thales needs DE // BC. The problem only says D is on AB and E is on AC, so EC cannot be found yet. If DE // BC were also given, EC = 9 × 7 : 3 = 21 cm.'
             },
             options: [
               {
-                text: { vi: 'An cộng sai tổng AB = 4 + 6 = 10', en: 'An added AB = 4 + 6 = 10 wrongly' },
-                feedback: { vi: 'AB = AD + DB = 4 + 6 = 10 là phép cộng hoàn toàn đúng.', en: 'AB = AD + DB = 4 + 6 = 10 is completely correct.' }
+                text: { vi: 'An phải viết 3 / 10 = 9 / EC mới đúng', en: 'An should have written 3 / 10 = 9 / EC' },
+                feedback: { vi: '3 / 10 là đoạn trên chia cả cạnh, còn 9 / EC là đoạn trên chia đoạn dưới, nên không tương ứng.', en: '3 / 10 is top over whole side, but 9 / EC is top over lower part, so they do not match.' }
               },
               {
-                text: { vi: 'An ghép cả cạnh AB với đoạn dưới EC không tương ứng', en: 'An paired whole side AB with lower segment EC' },
+                text: { vi: 'An chưa biết DE có song song BC không', en: 'An does not know whether DE // BC' },
                 correct: true,
-                feedback: { vi: 'Bắt lỗi trúng phóc! Phải dùng AD / DB = AE / EC để tìm EC = 9.', en: 'Great catch! You must use AD / DB = AE / EC to get EC = 9.' }
+                feedback: { vi: 'Đúng! Đề không cho DE // BC nên chưa được dùng định lí Thalès; EC có thể là số khác.', en: 'Correct! DE // BC is not given, so Thales cannot be used yet; EC could be another length.' }
               },
               {
-                text: { vi: 'An làm đúng hoàn toàn, kết quả EC = 15', en: 'An is completely right, EC = 15' },
-                feedback: { vi: 'Kiểm tra lại: 4 : 6 = 2 : 3 khác 6 : 15 = 2 : 5 nên tỉ lệ không khớp.', en: 'Check again: 4 : 6 = 2 : 3 does not equal 6 : 15 = 2 : 5.' }
+                text: { vi: 'An phải lấy 9 cộng thêm hiệu 7 − 3', en: 'An should have added 7 − 3 to 9' },
+                feedback: { vi: 'Kể cả khi DE // BC, hai cạnh có cùng tỉ số chứ không có cùng hiệu.', en: 'Even when DE // BC, the two sides share a ratio, not a difference.' }
               }
             ]
           },
@@ -391,26 +438,26 @@
             type: 'mcq',
             kind: 'explain',
             prompt: {
-              vi: 'Trên hai cạnh AB, AC của tam giác ABC lấy M, N sao cho AM = 4 cm, MB = 6 cm, AN = 6 cm, NC = 9 cm. Kết luận nào đúng?',
-              en: 'Points M on AB and N on AC satisfy AM = 4 cm, MB = 6 cm, AN = 6 cm, NC = 9 cm. Which conclusion holds?'
+              vi: 'Trên hai cạnh AB, AC của tam giác ABC lấy M thuộc AB, N thuộc AC sao cho AM = 10 cm, MB = 14 cm, AN = 15 cm, NC = 21 cm. Kết luận nào đúng?',
+              en: 'In triangle ABC, M is on side AB and N is on side AC, with AM = 10 cm, MB = 14 cm, AN = 15 cm, NC = 21 cm. Which conclusion is right?'
             },
             explain: {
-              vi: 'Ta có AM : MB = 4 : 6 = 2 : 3 và AN : NC = 6 : 9 = 2 : 3. Hai tỉ số bằng nhau nên theo định lí Thalès đảo, MN // BC.',
-              en: 'AM : MB = 4 : 6 = 2 : 3 and AN : NC = 6 : 9 = 2 : 3. Equal ratios imply MN // BC by the converse of Thales.'
+              vi: 'AM : MB = 10 : 14 = 5 : 7 và AN : NC = 15 : 21 = 5 : 7. M thuộc AB, N thuộc AC và hai tỉ số bằng nhau nên MN // BC (Thalès đảo).',
+              en: 'AM : MB = 10 : 14 = 5 : 7 and AN : NC = 15 : 21 = 5 : 7. M is on AB, N is on AC, and the ratios are equal, so MN // BC (converse of Thales).'
             },
             options: [
               {
-                text: { vi: 'MN // BC theo định lí Thalès đảo', en: 'MN // BC by the converse of Thales' },
+                text: { vi: 'MN song song với BC', en: 'MN is parallel to BC' },
                 correct: true,
-                feedback: { vi: 'Chính xác! Cả hai tỉ số đều bằng 2 : 3 nên MN // BC.', en: 'Correct! Both ratios equal 2 : 3, proving MN // BC.' }
+                feedback: { vi: 'Đúng! 10 : 14 = 15 : 21 = 5 : 7, nên MN // BC theo định lí Thalès đảo.', en: 'Correct! 10 : 14 = 15 : 21 = 5 : 7, so MN // BC by the converse of Thales.' }
               },
               {
-                text: { vi: 'MN không song song BC vì AM = 4 cm khác AN = 6 cm', en: 'MN is not parallel to BC because AM = 4 cm ≠ AN = 6 cm' },
-                feedback: { vi: 'Thalès đảo so sánh tỉ số trên mỗi cạnh, không yêu cầu AM = AN.', en: 'Converse Thales compares ratios on each side, not whether AM = AN.' }
+                text: { vi: 'MN không song song với BC', en: 'MN is not parallel to BC' },
+                feedback: { vi: 'AM khác AN không quan trọng. Hãy rút gọn 10 : 14 và 15 : 21 rồi so sánh.', en: 'AM and AN need not be equal. Simplify 10 : 14 and 15 : 21, then compare.' }
               },
               {
-                text: { vi: 'Chưa đủ dữ kiện vì đề chưa cho số đo góc A', en: 'Not enough data because angle A is unknown' },
-                feedback: { vi: 'Định lí Thalès đảo đúng với mọi góc A bất kì.', en: 'The converse of Thales holds for any angle A.' }
+                text: { vi: 'Phải biết thêm góc A mới kết luận được', en: 'Angle A is needed to decide' },
+                feedback: { vi: 'Định lí Thalès đảo chỉ cần các tỉ số trên hai cạnh, với góc A bất kì.', en: 'The converse of Thales needs only the ratios on two sides, for any angle A.' }
               }
             ]
           },
@@ -419,26 +466,26 @@
             type: 'mcq',
             kind: 'what-if',
             prompt: {
-              vi: 'Ban đầu DE // BC với AD = 6 cm, DB = 6 cm, AE = 5 cm, EC = 5 cm. Nếu giữ nguyên D nhưng đẩy E gần A hơn, điều gì xảy ra?',
-              en: 'Initially DE // BC with AD = 6 cm, DB = 6 cm, AE = 5 cm, EC = 5 cm. If D stays fixed and E moves closer to A, what happens?'
+              vi: 'Tam giác ABC có AB = 10 cm, AC = 40 cm, D thuộc AB, E thuộc AC, DE // BC, AD = 5 cm. Nếu dời D để AD = 7 cm thì AE phải dài bao nhiêu để DE vẫn song song với BC?',
+              en: 'Triangle ABC has AB = 10 cm, AC = 40 cm, D on AB, E on AC, DE // BC, and AD = 5 cm. If D moves so that AD = 7 cm, how long must AE be to keep DE parallel to BC?'
             },
             explain: {
-              vi: 'Đẩy E gần A làm AE giảm và EC tăng nên AE / EC < 1 = AD / DB. Khi tỉ số không còn bằng nhau, DE không còn song song với BC.',
-              en: 'Moving E closer to A shrinks AE and grows EC so AE / EC < 1 = AD / DB. Unequal ratios mean DE is no longer parallel to BC.'
+              vi: 'DE // BC khi AD / AB = AE / AC. Với AD = 7 cm: 7 / 10 = AE / 40, suy ra AE = 40 × 7 : 10 = 28 cm. AD thêm 2 cm nhưng AE phải thêm nhiều hơn 2 cm.',
+              en: 'DE // BC when AD / AB = AE / AC. With AD = 7 cm: 7 / 10 = AE / 40, so AE = 40 × 7 : 10 = 28 cm. AD grows by 2 cm, but AE must grow by more than 2 cm.'
             },
             options: [
               {
-                text: { vi: 'AE / EC giảm đi và DE không còn song song BC', en: 'AE / EC decreases and DE is no longer parallel to BC' },
+                text: { vi: '28 cm', en: '28 cm' },
                 correct: true,
-                feedback: { vi: 'Rất tinh ý! Tỉ số bên phải tụt xuống dưới 1 nên đường DE bị nghiêng khỏi hướng song song BC.', en: 'Sharp observation! The right ratio drops below 1 so DE tilts away from parallel.' }
+                feedback: { vi: 'Đúng! AE / 40 = 7 / 10 nên AE = 28 cm.', en: 'Correct! AE / 40 = 7 / 10, so AE = 28 cm.' }
               },
               {
-                text: { vi: 'AE / EC không đổi vì tổng AE + EC vẫn bằng 10 cm', en: 'AE / EC stays unchanged since AE + EC is still 10 cm' },
-                feedback: { vi: 'Tổng không đổi nhưng tỉ số thay đổi rõ rệt (ví dụ 3 / 7 khác 5 / 5).', en: 'A constant sum does not keep the ratio constant (3 / 7 ≠ 5 / 5).' }
+                text: { vi: '22 cm', en: '22 cm' },
+                feedback: { vi: 'Lúc đầu AE = 20 cm, cộng thêm 2 cm như AD là sai: 22 / 40 khác 7 / 10.', en: 'AE starts at 20 cm. Adding 2 cm as for AD does not work: 22 / 40 is not 7 / 10.' }
               },
               {
-                text: { vi: 'DE vẫn song song BC vì D vẫn là trung điểm cạnh AB', en: 'DE stays parallel to BC since D is still the midpoint of AB' },
-                feedback: { vi: 'Chỉ giữ nguyên một đầu D là chưa đủ; cả hai tỉ số phải bằng nhau mới song song.', en: 'Keeping only D fixed is not enough; both side ratios must match.' }
+                text: { vi: '20 cm', en: '20 cm' },
+                feedback: { vi: '20 cm là vị trí cũ của E. Khi D dời mà E đứng yên thì DE hết song song với BC.', en: '20 cm is the old position of E. If D moves and E stays, DE is no longer parallel to BC.' }
               }
             ]
           },
@@ -447,8 +494,8 @@
             type: 'mcq',
             kind: 'compute',
             prompt: {
-              vi: 'Cho tam giác ABC có MN // BC, AM = 5 cm, AB = 15 cm và BC = 18 cm. Theo hệ quả định lí Thalès, độ dài MN bằng bao nhiêu?',
-              en: 'In triangle ABC with MN // BC, AM = 5 cm, AB = 15 cm, and BC = 18 cm. By the Thales corollary, what is MN?'
+              vi: 'Tam giác ABC có M thuộc AB, N thuộc AC, MN // BC. Biết AM = 5 cm, AB = 15 cm, BC = 18 cm. Độ dài MN bằng bao nhiêu?',
+              en: 'In triangle ABC, M is on AB, N is on AC, and MN // BC. Given AM = 5 cm, AB = 15 cm, BC = 18 cm, what is MN?'
             },
             explain: {
               vi: 'Theo hệ quả định lí Thalès: MN / BC = AM / AB = 5 / 15 = 1 / 3, suy ra MN = 18 : 3 = 6 cm.',
@@ -458,15 +505,15 @@
               {
                 text: { vi: '6 cm', en: '6 cm' },
                 correct: true,
-                feedback: { vi: 'Chuẩn xác! Tỉ số AM : AB = 1 : 3 nên MN = 18 : 3 = 6 cm.', en: 'Spot on! AM : AB = 1 : 3 gives MN = 18 : 3 = 6 cm.' }
+                feedback: { vi: 'Đúng! AM : AB = 1 : 3 nên MN = 18 : 3 = 6 cm.', en: 'Correct! AM : AB = 1 : 3, so MN = 18 : 3 = 6 cm.' }
               },
               {
                 text: { vi: '9 cm', en: '9 cm' },
-                feedback: { vi: '9 cm ứng với tỉ số 1 : 2, còn ở đây AM : AB = 5 : 15 = 1 : 3.', en: '9 cm requires a 1 : 2 ratio, whereas AM : AB = 5 : 15 = 1 : 3.' }
+                feedback: { vi: 'Em đã dùng AM : MB = 5 : 10. Tỉ số MN / BC phải bằng AM / AB, tức 5 : 15.', en: 'You used AM : MB = 5 : 10. MN / BC must equal AM / AB, which is 5 : 15.' }
               },
               {
                 text: { vi: '12 cm', en: '12 cm' },
-                feedback: { vi: '12 cm ứng với MB : AB = 2 : 3, không phải AM : AB.', en: '12 cm matches MB : AB = 2 : 3 instead of AM : AB.' }
+                feedback: { vi: '12 cm ứng với MB : AB = 10 : 15. Tỉ số phải tính từ đỉnh A.', en: '12 cm comes from MB : AB = 10 : 15. The ratio must start from vertex A.' }
               }
             ]
           },
@@ -479,8 +526,8 @@
               alt: { vi: 'Hình bình hành ABCD có PQ song song BC cắt đường chéo AC tại O', en: 'Parallelogram ABCD with PQ parallel to BC meeting diagonal AC at O' }
             },
             prompt: {
-              vi: 'Nối với bài Hình bình hành và Tỉ lệ thức: trong hình bình hành ABCD, kẻ PQ // BC cắt AC tại O. Biết AP = 4 cm, PB = 6 cm, AC = 20 cm. Độ dài AO bằng bao nhiêu?',
-              en: 'Connecting Parallelograms and Proportions: in parallelogram ABCD, PQ // BC meets AC at O. Given AP = 4 cm, PB = 6 cm, AC = 20 cm, what is AO?'
+              vi: 'Nối với bài Hình bình hành và Tỉ lệ thức: hình bình hành ABCD có P thuộc AB, Q thuộc CD, PQ // BC, PQ cắt AC tại O. Biết AP = 4 cm, PB = 6 cm, AC = 20 cm. AO dài bao nhiêu?',
+              en: 'Connecting Parallelograms and Proportions: parallelogram ABCD has P on AB, Q on CD, PQ // BC, and PQ meets AC at O. Given AP = 4 cm, PB = 6 cm, AC = 20 cm, how long is AO?'
             },
             explain: {
               vi: 'Xét tam giác ABC có PO // BC, theo định lí Thalès: AO / AC = AP / AB = 4 / (4 + 6) = 4 / 10 = 2 / 5, suy ra AO = 20 × 2 : 5 = 8 cm.',
@@ -516,26 +563,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Đo bề rộng một con rạch: cắm cọc tạo tam giác ABC với DE // BC (D thuộc AB, E thuộc AC). Đo được AD = 12 m, DB = 18 m và DE = 10 m. Bề rộng BC của con rạch là bao nhiêu?',
-              en: 'To measure a canal width, stakes form triangle ABC with DE // BC (D on AB, E on AC). Measured: AD = 12 m, DB = 18 m, DE = 10 m. What is width BC?'
+              vi: 'Giả sử B ở bờ gần, C ở bờ kia con rạch. Trên bãi đất khô, cách xa mép nước, nhóm em cắm cọc A, D thuộc AB, E thuộc AC, DE // BC và đo AD = 12 m, DB = 18 m, DE = 10 m. BC dài bao nhiêu?',
+              en: 'Suppose B is on the near bank of a canal and C is on the far bank. On dry ground well back from the water, your team stakes A, D on AB and E on AC with DE // BC, and measures AD = 12 m, DB = 18 m, DE = 10 m. How long is BC?'
             },
             explain: {
-              vi: 'AB = AD + DB = 12 + 18 = 30 m. Theo hệ quả định lí Thalès: DE / BC = AD / AB = 12 / 30 = 2 / 5, suy ra BC = 10 × 5 : 2 = 25 m.',
+              vi: 'AB = 12 + 18 = 30 m. Theo hệ quả định lí Thalès: DE / BC = AD / AB = 12 / 30 = 2 / 5, suy ra BC = 10 × 5 : 2 = 25 m.',
               en: 'AB = 12 + 18 = 30 m. By the Thales corollary: DE / BC = AD / AB = 12 / 30 = 2 / 5, so BC = 10 × 5 : 2 = 25 m.'
             },
             options: [
               {
                 text: { vi: '15 m', en: '15 m' },
-                feedback: { vi: 'Em đã dùng nhầm tỉ số AD / DB = 12 / 18 thay vì AD / AB = 12 / 30.', en: 'You used AD / DB = 12 / 18 instead of AD / AB = 12 / 30.' }
+                feedback: { vi: 'Em đã dùng AD / DB = 12 / 18. Với DE và BC phải dùng AD / AB = 12 / 30.', en: 'You used AD / DB = 12 / 18. For DE and BC you must use AD / AB = 12 / 30.' }
               },
               {
                 text: { vi: '25 m', en: '25 m' },
                 correct: true,
-                feedback: { vi: 'Chính xác! AB = 30 m, DE / BC = 12 / 30 = 2 / 5 nên BC = 25 m.', en: 'Correct! AB = 30 m, DE / BC = 12 / 30 = 2 / 5, so BC = 25 m.' }
+                feedback: { vi: 'Đúng! AB = 30 m, DE / BC = 12 / 30 = 2 / 5 nên BC = 25 m.', en: 'Correct! AB = 30 m and DE / BC = 12 / 30 = 2 / 5, so BC = 25 m.' }
               },
               {
                 text: { vi: '30 m', en: '30 m' },
-                feedback: { vi: '30 m là độ dài cạnh AB, không phải bề rộng BC.', en: '30 m is side AB, not the canal width BC.' }
+                feedback: { vi: '30 m là độ dài AB = 12 + 18, không phải BC.', en: '30 m is AB = 12 + 18, not BC.' }
               }
             ]
           },
@@ -544,26 +591,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Bác thợ mộc đóng một thanh giằng ngang MN song song cạnh đáy BC của vì kèo tam giác ABC. Biết AB = 300 cm, AM = 120 cm và BC = 450 cm. Thanh MN dài bao nhiêu?',
-              en: 'A carpenter nails a horizontal brace MN parallel to base BC of roof truss ABC. Given AB = 300 cm, AM = 120 cm, and BC = 450 cm, how long is MN?'
+              vi: 'Giả sử vì kèo mái nhà có dạng tam giác ABC, AB = 300 cm, BC = 270 cm. Bác thợ mộc gắn thanh ngang MN // BC, M thuộc AB, N thuộc AC, với MB = 100 cm. Thanh MN dài bao nhiêu?',
+              en: 'Suppose a roof truss is a triangle ABC with AB = 300 cm and BC = 270 cm. A carpenter fits a crossbar MN // BC, with M on AB, N on AC, and MB = 100 cm. How long is MN?'
             },
             explain: {
-              vi: 'Vì MN // BC nên MN / BC = AM / AB = 120 / 300 = 2 / 5, suy ra MN = 450 × 2 : 5 = 180 cm.',
-              en: 'Since MN // BC, MN / BC = AM / AB = 120 / 300 = 2 / 5, so MN = 450 × 2 : 5 = 180 cm.'
+              vi: 'AM = AB − MB = 300 − 100 = 200 cm. MN // BC nên MN / BC = AM / AB = 200 / 300 = 2 / 3, suy ra MN = 270 × 2 : 3 = 180 cm.',
+              en: 'AM = AB − MB = 300 − 100 = 200 cm. As MN // BC, MN / BC = AM / AB = 200 / 300 = 2 / 3, so MN = 270 × 2 : 3 = 180 cm.'
             },
             options: [
               {
                 text: { vi: '180 cm', en: '180 cm' },
                 correct: true,
-                feedback: { vi: 'Chuẩn không cần chỉnh! 120 : 300 = 2 : 5 nên MN = 450 × 2 : 5 = 180 cm.', en: 'Spot on! 120 : 300 = 2 : 5 gives MN = 450 × 2 : 5 = 180 cm.' }
+                feedback: { vi: 'Đúng! AM = 300 − 100 = 200 cm nên MN = 270 × 200 / 300 = 180 cm.', en: 'Correct! AM = 300 − 100 = 200 cm, so MN = 270 × 200 / 300 = 180 cm.' }
               },
               {
-                text: { vi: '270 cm', en: '270 cm' },
-                feedback: { vi: '270 cm là 3/5 của 450 cm (ứng với MB / AB), không phải AM / AB.', en: '270 cm is 3/5 of 450 cm (matching MB / AB instead of AM / AB).' }
+                text: { vi: '90 cm', en: '90 cm' },
+                feedback: { vi: 'Em đã dùng MB / AB = 100 / 300. Tỉ số phải tính từ đỉnh A, tức là AM / AB.', en: 'You used MB / AB = 100 / 300. The ratio must start from vertex A: AM / AB.' }
               },
               {
-                text: { vi: '225 cm', en: '225 cm' },
-                feedback: { vi: '225 cm là một nửa của 450 cm, chỉ đúng nếu M là trung điểm AB.', en: '225 cm is half of 450 cm, which only holds if M is the midpoint.' }
+                text: { vi: '135 cm', en: '135 cm' },
+                feedback: { vi: '135 cm là một nửa BC, chỉ đúng khi M là trung điểm AB, tức MB = 150 cm.', en: '135 cm is half of BC, which is right only if M is the midpoint of AB, with MB = 150 cm.' }
               }
             ]
           },
@@ -572,16 +619,16 @@
             type: 'open',
             kind: 'real-world',
             prompt: {
-              vi: 'Chiếc thang chữ A đứng trên nền phẳng có một thanh ngang nối hai chân thang. Chỉ dùng thước dây, em làm thế nào để kiểm tra thanh ngang có song song mặt đất không?',
-              en: 'An A-frame ladder stands on flat ground with a crossbar joining its two legs. Using only a tape measure, how do you check if the crossbar is parallel to the ground?'
+              vi: 'Giả sử một người lớn đã dựng thang chữ A trên nền phẳng, chắc; em không trèo lên thang. Chỉ dùng thước dây, em cần đo và so sánh những đoạn nào để biết thanh ngang có song song mặt đất không?',
+              en: 'Suppose an adult has set an A-frame ladder on firm, flat ground, and you do not climb it. Using only a tape measure, which lengths would you measure and compare to tell whether the crossbar is parallel to the ground?'
             },
             explain: {
-              vi: 'Đo từ đỉnh A tới hai đầu thanh ngang (AM, AN) và chiều dài cả hai chân thang (AB, AC). So sánh AM / AB với AN / AC theo định lí Thalès đảo.',
-              en: 'Measure from the top hinge A to both crossbar ends (AM, AN) and both full legs (AB, AC), then compare AM / AB with AN / AC using the converse of Thales.'
+              vi: 'Gọi A là đỉnh thang, M và N là hai đầu thanh ngang, B và C là hai chân thang. Đo AM, AB, AN, AC (chỗ cao nhờ người lớn đo). Nếu AM / AB = AN / AC thì MN // BC theo định lí Thalès đảo, tức là thanh ngang song song mặt đất.',
+              en: 'Let A be the top hinge, M and N the ends of the crossbar, and B and C the feet. Measure AM, AB, AN, AC (ask the adult to measure the high parts). If AM / AB = AN / AC, then MN // BC by the converse of Thales, so the crossbar is parallel to the ground.'
             },
             model: {
-              vi: 'Gọi đỉnh thang là A, hai đầu thanh ngang là M, N và hai chân thang chạm đất là B, C. Dùng thước dây đo AM, AB và AN, AC rồi tính hai tỉ số AM / AB và AN / AC. Theo định lí Thalès đảo, nếu hai tỉ số bằng nhau thì MN // BC (thanh ngang song song mặt đất).',
-              en: 'Label the top hinge A, crossbar ends M and N, and feet B and C. Measure AM, AB, AN, and AC, then compare AM / AB and AN / AC. By the converse of Thales, if the ratios are equal, MN // BC (parallel to the ground).'
+              vi: 'Gọi đỉnh thang là A, hai đầu thanh ngang là M, N và hai chân thang chạm đất là B, C. Đo AM, AB và AN, AC rồi tính hai tỉ số AM / AB và AN / AC. Theo định lí Thalès đảo, nếu hai tỉ số bằng nhau thì MN // BC (thanh ngang song song mặt đất). Đoạn ở trên cao nhờ người lớn đo.',
+              en: 'Label the top hinge A, crossbar ends M and N, and feet B and C. Measure AM, AB, AN, and AC, then compare AM / AB and AN / AC. By the converse of Thales, if the ratios are equal, MN // BC (parallel to the ground). Ask the adult to measure the high parts.'
             },
             points: [
               { vi: 'Đo đúng các đoạn tương ứng trên hai chân thang (AM, AB và AN, AC hoặc AM, MB và AN, NC).', en: 'Measure corresponding segments on both legs (AM, AB and AN, AC, or AM, MB and AN, NC).' },
@@ -612,12 +659,12 @@
           {
             id: 'm8th-r4',
             front: { vi: 'Hệ quả định lí Thalès cho thêm tỉ số nào?', en: 'What extra ratio does the Thales corollary give?' },
-            back: { vi: 'Nếu MN // BC thì MN / BC = AM / AB = AN / AC.', en: 'If MN // BC, then MN / BC = AM / AB = AN / AC.' }
+            back: { vi: 'M thuộc AB, N thuộc AC, MN // BC thì MN / BC = AM / AB = AN / AC.', en: 'With M on AB, N on AC and MN // BC: MN / BC = AM / AB = AN / AC.' }
           },
           {
             id: 'm8th-r5',
             front: { vi: 'Định lí Thalès đảo dùng để chứng minh điều gì?', en: "What does the converse of Thales's theorem prove?" },
-            back: { vi: 'Chứng minh hai đường thẳng song song khi biết AM / MB = AN / NC (hay AM / AB = AN / AC).', en: 'It proves two lines are parallel when AM / MB = AN / NC (or AM / AB = AN / AC).' }
+            back: { vi: 'Chứng minh MN // BC khi M thuộc AB, N thuộc AC và AM / MB = AN / NC (hay AM / AB = AN / AC).', en: 'It proves MN // BC when M is on AB, N is on AC, and AM / MB = AN / NC (or AM / AB = AN / AC).' }
           },
           {
             id: 'm8th-r6',
