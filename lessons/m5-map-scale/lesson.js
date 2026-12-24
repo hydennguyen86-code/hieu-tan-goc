@@ -1,23 +1,25 @@
 /* m5-map-scale — 1 cm trên bản đồ là bao xa ngoài đường? (Toán 5, CT GDPT 2018: Tỉ lệ bản đồ).
  * Grade 5 rules: Vietnamese decimals use comma (4,5; 3,5), English use dot (4.5; 3.5); no %; no area scaling.
- * Every SVG uses viewBox width 400, VI/number font-size >= 22, bilingual labels via KL.svg.t, and exact scale lengths. */
+ * Every SVG uses viewBox width 400, VI/number font-size >= 23, bilingual labels via KL.svg.t, and exact scale lengths. */
 (function (root) {
   'use strict';
   var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
-  var INK = '#1e293b', MUTED = '#64748b', BLUE = '#1d4ed8', GREEN = '#15803d', ORANGE = '#ea580c', PURPLE = '#7c3aed', RED = '#dc2626';
+  var INK = '#1e293b', MUTED = '#64748b', BLUE = '#1d4ed8', GREEN = '#15803d', ORANGE = '#c2410c', PURPLE = '#6d28d9', RED = '#b91c1c';
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  function B(size, fill) { return { size: size || 22, weight: 800, fill: fill || INK }; }
+  /** a number or unit label, the same in both languages */
+  function N(x, y, text, fill, size) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (size || 23) + '" font-weight="800" fill="' + (fill || INK) + '">' + text + '</text>'; }
+  function B(size, fill) { return { size: size || 23, weight: 800, fill: fill || INK }; }
 
   /* ---------- hook: two equal-sized map cards (1 : 2 000 vs 1 : 50 000) with ? ---------- */
   var picHook = card(
     '<rect class="map-card" x="20" y="34" width="156" height="134" rx="14" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="3"/>' +
-    T(98, 70, 'Bản đồ A', 'Map A', B(22, BLUE)) +
+    T(98, 70, 'Bản đồ A', 'Map A', B(23, BLUE)) +
     '<text x="98" y="144" text-anchor="middle" font-size="24" font-weight="800" fill="' + INK + '">1 : 2 000</text>' +
     '<text x="200" y="110" text-anchor="middle" font-size="30" font-weight="800" fill="' + RED + '">?</text>' +
     '<rect class="map-card" x="224" y="34" width="156" height="134" rx="14" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="3"/>' +
-    T(302, 70, 'Bản đồ B', 'Map B', B(22, ORANGE)) +
+    T(302, 70, 'Bản đồ B', 'Map B', B(23, ORANGE)) +
     '<text x="302" y="144" text-anchor="middle" font-size="24" font-weight="800" fill="' + INK + '">1 : 50 000</text>',
     202
   );
@@ -26,12 +28,12 @@
   var picSameUnit = card(
     '<text x="200" y="40" text-anchor="middle" font-size="26" font-weight="800" fill="' + BLUE + '">1 : 1 000</text>' +
     '<rect class="cm-bar-1" x="48" y="66" width="40" height="24" rx="4" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
-    '<text x="68" y="122" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">1 cm</text>' +
+    '<text x="68" y="122" text-anchor="middle" font-size="23" font-weight="800" fill="' + BLUE + '">1 cm</text>' +
     arrow(102, 78, 152, 78, ORANGE, 4.5) +
     '<rect x="162" y="54" width="210" height="50" rx="10" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
     '<text x="267" y="88" text-anchor="middle" font-size="24" font-weight="800" fill="' + GREEN + '">1 000 cm</text>' +
     '<text x="267" y="134" text-anchor="middle" font-size="24" font-weight="800" fill="' + INK + '">= 10 m</text>' +
-    T(200, 174, 'Cùng đơn vị cm', 'Same unit: cm', B(22, MUTED)),
+    T(200, 174, 'Cùng đơn vị cm', 'Same unit: cm', B(23, MUTED)),
     218
   );
 
@@ -39,9 +41,9 @@
   var picToReal = card(
     '<text x="200" y="34" text-anchor="middle" font-size="24" font-weight="800" fill="' + BLUE + '">1 : 4 000</text>' +
     '<rect class="cm-bar-2" x="28" y="64" width="80" height="24" rx="4" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
-    '<text x="68" y="118" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">2 cm</text>' +
+    '<text x="68" y="118" text-anchor="middle" font-size="23" font-weight="800" fill="' + BLUE + '">2 cm</text>' +
     arrow(120, 76, 198, 76, ORANGE, 4.5) +
-    '<text x="159" y="118" text-anchor="middle" font-size="22" font-weight="800" fill="' + ORANGE + '">× 4 000</text>' +
+    '<text x="159" y="118" text-anchor="middle" font-size="23" font-weight="800" fill="' + ORANGE + '">× 4 000</text>' +
     '<rect x="210" y="52" width="168" height="48" rx="10" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
     '<text x="294" y="84" text-anchor="middle" font-size="24" font-weight="800" fill="' + GREEN + '">8 000 cm</text>' +
     '<text x="200" y="162" text-anchor="middle" font-size="26" font-weight="800" fill="' + INK + '">8 000 cm = 80 m</text>',
@@ -50,125 +52,116 @@
 
   /* 280 m = 28 000 cm at 1 : 7 000 -> 4 cm (bar width 160 px = 4 * 40 px; disjoint from all later questions) */
   var picToMap = card(
-    '<text x="200" y="38" text-anchor="middle" font-size="24" font-weight="800" fill="' + PURPLE + '">1 : 7 000</text>' +
-    '<text x="200" y="76" text-anchor="middle" font-size="24" font-weight="800" fill="' + INK + '">280 m = 28 000 cm</text>' +
-    '<text x="200" y="114" text-anchor="middle" font-size="24" font-weight="800" fill="' + ORANGE + '">28 000 : 7 000 = 4 cm</text>' +
-    '<rect class="cm-bar-4" x="120" y="136" width="160" height="26" rx="4" fill="#f3e8ff" stroke="' + PURPLE + '" stroke-width="3"/>' +
-    '<text x="200" y="192" text-anchor="middle" font-size="22" font-weight="800" fill="' + PURPLE + '">4 cm</text>',
-    210
+    N(200, 36, '1 : 7 000', PURPLE, 24) +
+    N(200, 76, '280 m = 28 000 cm', INK, 24) +
+    T(200, 114, '28 000 : 7 000 = 4 cm', '28 000 ÷ 7 000 = 4 cm', B(24, ORANGE)) +
+    '<rect class="cm-bar-4" x="120" y="160" width="160" height="26" rx="4" fill="#f3e8ff" stroke="' + PURPLE + '" stroke-width="3"/>' +
+    N(200, 216, '4 cm', PURPLE),
+    232
   );
 
-  /* ---------- chain 2: graphic scale bar & curved road ---------- */
-  var picScaleBar = (function () {
-    var s = '', i, x0 = 56, w = 72;
-    for (i = 0; i < 4; i++) {
-      s += '<rect class="sb-seg" x="' + (x0 + i * w) + '" y="70" width="' + w + '" height="22" fill="' + (i % 2 === 0 ? INK : '#ffffff') + '" stroke="' + INK + '" stroke-width="2.5"/>';
-    }
-    var labels = ['0', '200', '400', '600', '800 m'];
-    for (i = 0; i < labels.length; i++) {
-      var anc = i === 0 ? 'start' : i === 4 ? 'end' : 'middle';
-      s += '<text x="' + (x0 + i * w) + '" y="124" text-anchor="' + anc + '" font-size="22" font-weight="800" fill="' + INK + '">' + labels[i] + '</text>';
-    }
-    s += T(200, 166, 'Thước tỉ lệ: 1 đoạn = 200 m', 'Scale bar: 1 block = 200 m', B(22, BLUE));
-    return card(s, 214);
-  })();
+  /* ---------- chain 2: graphic scale bars; every label sits under its own mark, the unit is said once below ---------- */
+  function scaleBar(cls, x0, w, labels, color, vi, en) {
+    var s = '';
+    labels.forEach(function (label, i) {
+      if (i) s += '<rect class="' + cls + '" x="' + (x0 + (i - 1) * w) + '" y="54" width="' + w + '" height="24" fill="' + (i % 2 ? color : '#ffffff') + '" stroke="' + color + '" stroke-width="2.5"/>';
+    });
+    labels.forEach(function (label, i) { s += N(x0 + i * w, 112, label); });
+    return card(s + T(200, 154, vi, en, B(23, color)), 198);
+  }
+  var picScaleBar = scaleBar('sb-seg', 40, 76, ['0', '200', '400', '600', '800'], GREEN, 'Số đo tính bằng mét', 'Lengths in metres');
 
   /* same 20 m road at 1 : 1 000 (2 cm = 80 px) vs 1 : 2 000 (1 cm = 40 px) */
   var picScaleZoom = card(
-    T(200, 32, 'Cùng đoạn đường 20 m', 'Same 20 m road', B(22, INK)) +
-    '<text x="96" y="100" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">1 : 1 000</text>' +
+    T(200, 32, 'Cùng đoạn đường 20 m', 'Same 20 m road', B(23, INK)) +
+    '<text x="96" y="100" text-anchor="middle" font-size="23" font-weight="800" fill="' + BLUE + '">1 : 1 000</text>' +
     '<rect class="zoom-bar-2" x="172" y="80" width="80" height="24" rx="4" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
-    '<text x="296" y="100" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">2 cm</text>' +
-    '<text x="96" y="156" text-anchor="middle" font-size="22" font-weight="800" fill="' + ORANGE + '">1 : 2 000</text>' +
+    '<text x="296" y="100" text-anchor="middle" font-size="23" font-weight="800" fill="' + BLUE + '">2 cm</text>' +
+    '<text x="96" y="156" text-anchor="middle" font-size="23" font-weight="800" fill="' + ORANGE + '">1 : 2 000</text>' +
     '<rect class="zoom-bar-1" x="172" y="136" width="40" height="24" rx="4" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="3"/>' +
-    '<text x="296" y="156" text-anchor="middle" font-size="22" font-weight="800" fill="' + ORANGE + '">1 cm</text>',
+    '<text x="296" y="156" text-anchor="middle" font-size="23" font-weight="800" fill="' + ORANGE + '">1 cm</text>',
     194
   );
 
-  /* check 2 figure: scale bar 1 cm = 350 m (3 equal 90 px segments: 0, 350, 700, 1 050 m; does NOT show 1 400 m) */
-  var picScaleBar350 = (function () {
-    var s = '', i, x0 = 65, w = 90;
-    for (i = 0; i < 3; i++) {
-      s += '<rect class="sb350-seg" x="' + (x0 + i * w) + '" y="56" width="' + w + '" height="24" fill="' + (i % 2 === 0 ? BLUE : '#ffffff') + '" stroke="' + BLUE + '" stroke-width="2.5"/>';
-    }
-    var ticks = ['0', '350', '700', '1 050 m'];
-    for (i = 0; i < ticks.length; i++) {
-      var anc = i === 0 ? 'start' : i === 3 ? 'end' : 'middle';
-      s += '<text x="' + (x0 + i * w) + '" y="114" text-anchor="' + anc + '" font-size="22" font-weight="800" fill="' + INK + '">' + ticks[i] + '</text>';
-    }
-    s += T(200, 154, 'Mỗi đoạn dài 1 cm', 'Each block is 1 cm', B(22, MUTED));
-    return card(s, 198);
-  })();
+  /* check 2 figure: scale bar 1 cm = 350 m (3 equal blocks: 0, 350, 700, 1 050 m; does NOT show 1 400 m) */
+  var picScaleBar350 = scaleBar('sb350-seg', 50, 96, ['0', '350', '700', '1 050'], BLUE, 'Mỗi đoạn 1 cm, số là mét', 'Each block 1 cm, in metres');
 
-  /* ---------- summary map: hub-and-spoke cycle around central 1 : n badge (400x480) ---------- */
+  /* ---------- summary map: hub-and-spoke cycle around central 1 : n badge (400x500) ---------- */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="480" rx="16" fill="#f8fafc"/>';
+    var s = '<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="500" rx="16" fill="#f8fafc"/>';
     // 4 quadrant cards
-    s += '<rect class="hub-card" x="12" y="14" width="180" height="162" rx="14" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.5"/>';
-    s += T(102, 50, 'Bản đồ → Thật', 'Map → Real', B(22, BLUE));
-    s += '<text x="102" y="114" text-anchor="middle" font-size="28" font-weight="800" fill="' + INK + '">× n</text>';
-    s += '<text x="102" y="156" text-anchor="middle" font-size="22" font-weight="700" fill="' + MUTED + '">cm → m, km</text>';
+    s += '<rect class="hub-card" x="8" y="14" width="186" height="182" rx="14" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.5"/>';
+    s += T(101, 50, 'Bản đồ → Thật', 'Map → Real', B(23, BLUE));
+    s += N(101, 118, '× n', INK, 28) + N(101, 168, 'cm → m, km', MUTED);
 
-    s += '<rect class="hub-card" x="208" y="14" width="180" height="162" rx="14" fill="#f3e8ff" stroke="' + PURPLE + '" stroke-width="2.5"/>';
-    s += T(298, 50, 'Thật → Bản đồ', 'Real → Map', B(22, PURPLE));
-    s += '<text x="298" y="114" text-anchor="middle" font-size="28" font-weight="800" fill="' + INK + '">: n</text>';
-    s += T(298, 146, 'đổi cm trước', 'to cm first', B(22, MUTED));
+    s += '<rect class="hub-card" x="206" y="14" width="186" height="182" rx="14" fill="#f3e8ff" stroke="' + PURPLE + '" stroke-width="2.5"/>';
+    s += T(299, 50, 'Thật → Bản đồ', 'Real → Map', B(23, PURPLE));
+    s += T(299, 108, ': n', '÷ n', B(28, INK));
+    s += T(299, 164, 'đổi cm trước', 'to cm first', B(23, MUTED));
 
-    s += '<rect class="hub-card" x="12" y="302" width="180" height="164" rx="14" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="2.5"/>';
-    s += T(102, 338, 'n càng lớn', 'Bigger n', B(22, ORANGE));
-    s += T(102, 396, 'thu nhỏ mạnh', 'shrinks more', B(22, INK));
+    s += '<rect class="hub-card" x="8" y="322" width="186" height="164" rx="14" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="2.5"/>';
+    s += T(101, 358, 'n càng lớn', 'Bigger n', B(23, ORANGE));
+    s += T(101, 416, 'thu nhỏ mạnh', 'shrinks more', B(23, INK));
 
-    s += '<rect class="hub-card" x="208" y="302" width="180" height="164" rx="14" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>';
-    s += T(298, 338, 'Thước tỉ lệ', 'Scale bar', B(22, GREEN));
-    s += T(298, 396, 'đọc ngay mét', 'read metres', B(22, INK));
+    s += '<rect class="hub-card" x="206" y="322" width="186" height="164" rx="14" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>';
+    s += T(299, 358, 'Thước tỉ lệ', 'Scale bar', B(23, GREEN));
+    s += T(299, 416, 'đọc ngay mét', 'read metres', B(23, INK));
 
     // connecting lines to center hub
-    s += '<line x1="102" y1="176" x2="170" y2="212" stroke="#94a3b8" stroke-width="3"/>';
-    s += '<line x1="298" y1="176" x2="230" y2="212" stroke="#94a3b8" stroke-width="3"/>';
-    s += '<line x1="102" y1="302" x2="170" y2="266" stroke="#94a3b8" stroke-width="3"/>';
-    s += '<line x1="298" y1="302" x2="230" y2="266" stroke="#94a3b8" stroke-width="3"/>';
+    s += '<line x1="101" y1="196" x2="170" y2="232" stroke="#94a3b8" stroke-width="3"/>';
+    s += '<line x1="299" y1="196" x2="230" y2="232" stroke="#94a3b8" stroke-width="3"/>';
+    s += '<line x1="101" y1="322" x2="170" y2="286" stroke="#94a3b8" stroke-width="3"/>';
+    s += '<line x1="299" y1="322" x2="230" y2="286" stroke="#94a3b8" stroke-width="3"/>';
 
     // center 1 : n badge
-    s += '<rect x="132" y="206" width="136" height="66" rx="33" fill="' + INK + '"/>';
-    s += '<text x="200" y="248" text-anchor="middle" font-size="28" font-weight="800" fill="#ffffff">1 : n</text>';
+    s += '<rect x="132" y="226" width="136" height="66" rx="33" fill="' + INK + '"/>';
+    s += N(200, 268, '1 : n', '#ffffff', 28);
     return s + '</svg>';
   })();
 
   /* ---------- p4 connect figure: two routes from Home to Library at exact 40 px = 1 cm ---------- */
-  /* Blue route: (70,160)->(270,160) [200px=5cm] + (270,160)->(270,80) [80px=2cm] = 280px = 7 cm
-   * Orange route: (70,160)->(70,40) [120px=3cm] + (70,40)->(270,40) [200px=5cm] + (270,40)->(270,80) [40px=1cm] = 360px = 9 cm */
-  var picConnectRoutes = card(
-    '<line class="route-orange" x1="70" y1="160" x2="70" y2="40" stroke="' + ORANGE + '" stroke-width="6" stroke-linecap="round"/>' +
-    '<line class="route-orange" x1="70" y1="40" x2="270" y2="40" stroke="' + ORANGE + '" stroke-width="6" stroke-linecap="round"/>' +
-    '<line class="route-orange" x1="270" y1="40" x2="270" y2="80" stroke="' + ORANGE + '" stroke-width="6" stroke-linecap="round"/>' +
-    '<line class="route-blue" x1="70" y1="160" x2="270" y2="160" stroke="' + BLUE + '" stroke-width="6" stroke-linecap="round"/>' +
-    '<line class="route-blue" x1="270" y1="160" x2="270" y2="80" stroke="' + BLUE + '" stroke-width="6" stroke-linecap="round"/>' +
-    '<circle cx="70" cy="160" r="8" fill="' + GREEN + '"/>' +
-    '<circle cx="270" cy="80" r="8" fill="' + RED + '"/>' +
-    T(64, 194, 'Nhà', 'Home', B(22, GREEN)) +
-    T(334, 82, 'Thư viện', 'Library', B(22, RED)) +
-    '<text x="170" y="30" text-anchor="middle" font-size="22" font-weight="800" fill="' + ORANGE + '">9 cm</text>' +
-    '<text x="170" y="148" text-anchor="middle" font-size="22" font-weight="800" fill="' + BLUE + '">7 cm</text>' +
-    '<text x="278" y="212" text-anchor="middle" font-size="22" font-weight="800" fill="' + INK + '">1 : 6 000</text>',
-    236
-  );
+  /* Orange route: (70,156)->(70,36) [120px=3cm] + (70,36)->(270,36) [200px=5cm] + (270,36)->(270,76) [40px=1cm] = 360px = 9 cm
+   * Blue route: (70,156)->(270,156) [200px=5cm] + (270,156)->(270,76) [80px=2cm] = 280px = 7 cm
+   * A white dot at every whole cm lets the child count; the lengths stand in the key below, never beside one side. */
+  var picConnectRoutes = (function () {
+    function route(cls, color, p) {
+      var s = '', dots = '', i, k, a, b, n;
+      for (i = 0; i + 1 < p.length; i++) {
+        a = p[i]; b = p[i + 1]; n = (Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1])) / 40;
+        s += '<line class="' + cls + '" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="' + color + '" stroke-width="9" stroke-linecap="round"/>';
+        for (k = 1; k <= n; k++) if (i + 2 < p.length || k < n) dots += '<circle class="' + cls + '-dot" cx="' + (a[0] + (b[0] - a[0]) * k / n) + '" cy="' + (a[1] + (b[1] - a[1]) * k / n) + '" r="3" fill="#ffffff"/>';
+      }
+      return s + dots;
+    }
+    return card(
+      route('route-orange', ORANGE, [[70, 156], [70, 36], [270, 36], [270, 76]]) +
+      route('route-blue', BLUE, [[70, 156], [270, 156], [270, 76]]) +
+      '<circle cx="70" cy="156" r="10" fill="' + GREEN + '"/>' +
+      '<circle cx="270" cy="76" r="10" fill="' + RED + '"/>' +
+      N(170, 104, '1 : 6 000') +
+      T(56, 192, 'Nhà', 'Home', B(23, GREEN)) +
+      T(340, 74, 'Thư viện', 'Library', B(23, RED)) +
+      '<circle cx="30" cy="258" r="10" fill="' + ORANGE + '"/>' + T(118, 266, 'cam: 9 cm', 'orange: 9 cm', B(23, ORANGE)) +
+      '<circle cx="222" cy="258" r="10" fill="' + BLUE + '"/>' + T(310, 266, 'xanh: 7 cm', 'blue: 7 cm', B(23, BLUE)),
+      308
+    );
+  })();
 
-  /* ---------- a1 figure: curved walking trail around a pond vs straight 4 cm dashed line ---------- */
+  /* ---------- a1 figure: a walking trail that winds round a pond ---------- */
   var picCurvedTrail = card(
-    '<ellipse cx="200" cy="134" rx="86" ry="38" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>' +
-    '<path d="M56,134 Q200,16 344,134" fill="none" stroke="' + GREEN + '" stroke-width="6" stroke-linecap="round"/>' +
-    '<line x1="56" y1="134" x2="344" y2="134" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="8 6"/>' +
-    '<circle cx="56" cy="134" r="7" fill="' + INK + '"/>' +
-    '<circle cx="344" cy="134" r="7" fill="' + INK + '"/>' +
-    T(56, 174, 'Cổng', 'Gate', B(22, INK)) +
-    T(324, 174, 'Đồi thông', 'Pine hill', B(22, INK)) +
-    '<text x="200" y="128" text-anchor="middle" font-size="22" font-weight="800" fill="' + MUTED + '">4 cm</text>',
-    220
+    '<path d="M130,96 Q160,58 214,72 Q286,66 292,108 Q288,150 224,146 Q150,158 130,96 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>' +
+    T(212, 106, 'Hồ', 'Pond', B(23, '#075985')) +
+    '<path d="M56,120 C70,60 110,34 170,42 C230,50 250,28 300,48 C344,66 330,120 346,138" fill="none" stroke="' + GREEN + '" stroke-width="7" stroke-linecap="round"/>' +
+    '<circle cx="56" cy="120" r="8" fill="' + INK + '"/>' +
+    '<circle cx="346" cy="138" r="8" fill="' + INK + '"/>' +
+    T(56, 160, 'Cổng', 'Gate', B(23, INK)) +
+    T(322, 180, 'Đồi thông', 'Pine hill', B(23, INK)),
+    222
   );
 
   KL.registerLesson({
     id: 'm5-map-scale',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q(
       'Bản đồ tỉ lệ 1 : 2 000 và 1 : 50 000, bản đồ nào thu nhỏ mạnh hơn? Con sẽ biết đo và tính quãng đường thật từ bản đồ.',
@@ -222,14 +215,14 @@
 
       explore: {
         intro: q(
-          'Khung giấy bản đồ chỉ rộng **10 cm**. Con bấm đổi **tỉ lệ** và chọn **tuyến đường** (giả sử) để xem khi nào đoạn đường vừa khung giấy nhé.',
-          'The map sheet is **10 cm** wide. Tap different **scales** and **routes** (assumed) to see when a route fits on the paper.'
+          'Khung giấy bản đồ chỉ rộng **10 cm**. Con chọn **tuyến đường** (giả sử), đoán xem **tỉ lệ** nào vẽ vừa giấy mà lớn nhất, rồi bấm **Vẽ thử**.',
+          'The map sheet is only **10 cm** wide. Pick a **route** (assumed), predict which **scale** fits and draws it largest, then press **Draw it**.'
         ),
         widget: 'm5-map-scale/scale-map',
         tasks: [
-          { id: 't-fit-stadium', auto: true, text: q('Đoạn **Nhà → Sân vận động** (400 m) đang tràn giấy 10 cm. Đổi sang tỉ lệ vừa khung mà hình vẫn lớn nhất.', 'The **Home → Stadium** route (400 m) overflows the 10 cm sheet. Switch to the scale that fits while staying largest.') },
-          { id: 't-fit-museum', auto: true, text: q('Chọn **Nhà → Bảo tàng** (1,5 km) rồi chọn tỉ lệ để vẽ gọn trong giấy 10 cm.', 'Pick **Home → Museum** (1.5 km) and choose the scale that fits inside 10 cm.') },
-          { id: 't-detail-park', auto: true, text: q('Chọn **Nhà → Công viên** (160 m) và chọn tỉ lệ làm đoạn đường hiện **dài nhất** mà vẫn vừa giấy.', 'Pick **Home → Park** (160 m) and choose the scale giving the **longest** drawing that still fits.') }
+          { id: 't-fit-stadium', auto: true, text: q('Chọn **Nhà → Sân vận động** (400 m). Tìm tỉ lệ vừa giấy 10 cm mà hình lớn nhất, rồi bấm **Vẽ thử**.', 'Pick **Home → Stadium** (400 m). Find the scale that fits the 10 cm sheet and draws it largest, then press **Draw it**.') },
+          { id: 't-fit-museum', auto: true, text: q('Chọn **Nhà → Bảo tàng** (1,5 km). Đoán tỉ lệ vừa giấy mà hình lớn nhất, rồi bấm **Vẽ thử**.', 'Pick **Home → Museum** (1.5 km). Predict the scale that fits and draws it largest, then press **Draw it**.') },
+          { id: 't-detail-park', auto: true, text: q('Chọn **Nhà → Công viên** (160 m). Tìm tỉ lệ vẽ đường **dài nhất** mà vẫn vừa giấy, rồi bấm **Vẽ thử**.', 'Pick **Home → Park** (160 m). Find the scale that draws it **longest** and still fits, then press **Draw it**.') }
         ]
       },
 
@@ -251,12 +244,12 @@
             id: 'm5sc-c1', type: 'mcq',
             prompt: q('Trên bản đồ **1 : 50 000**, hai bến xe cách **2 cm** (giả sử). Ngoài đường dài bao xa?', 'On a **1 : 50 000** map, two bus stops are **2 cm** apart (assumed). How far apart are they really?'),
             options: [
-              { text: q('1 km ngoài đường thật', '1 km in real life'), correct: true,
+              { text: q('1 km ngoài đường thật', '1 km on the ground'), correct: true,
                 feedback: q('Chính xác! 2 × 50 000 = 100 000 cm = 1 000 m = 1 km.', 'Exact! 2 × 50 000 = 100 000 cm = 1 000 m = 1 km.') },
-              { text: q('100 km ngoài đường thật', '100 km in real life'),
-                feedback: q('2 × 50 000 = 100 000 là **cm**, không phải mét. Phải chia cho 100 000 mới ra km: 1 km.', '2 × 50 000 = 100 000 is in **cm**, not metres. Divide by 100 000 to get km: 1 km.') },
-              { text: q('10 km ngoài đường thật', '10 km in real life'),
-                feedback: q('Vì 1 km = 1 000 m = 100 000 cm, đổi từ cm sang km cần bỏ 5 chữ số 0, được 1 km.', 'Since 1 km = 1 000 m = 100 000 cm, drop 5 zeros to convert cm to km: 1 km.') }
+              { text: q('100 km ngoài đường thật', '100 km on the ground'),
+                feedback: q('2 × 50 000 = 100 000 là số cm. Con đang coi cm như m. Đổi ra m trước, rồi mới đổi ra km.', '2 × 50 000 = 100 000 is in cm. You treated cm as metres. Change to m first, then to km.') },
+              { text: q('10 km ngoài đường thật', '10 km on the ground'),
+                feedback: q('Từ cm sang km phải bỏ 5 chữ số 0, vì 1 km = 1 000 m = 100 000 cm. Con mới bỏ 4 chữ số.', 'From cm to km you drop 5 zeros, since 1 km = 1 000 m = 100 000 cm. You dropped only 4.') }
             ],
             explain: q('Nhân 2 × 50 000 = 100 000 cm. Đổi 100 000 cm = 1 000 m = 1 km.', 'Multiply 2 × 50 000 = 100 000 cm, which converts to 1 000 m = 1 km.')
           } },
@@ -266,7 +259,7 @@
           ) },
           { type: 'chain', title: q('Thước tỉ lệ và mức thu nhỏ', 'Scale bars and shrinking'), items: [
             { svg: picScaleBar,
-              alt: q('Thước tỉ lệ chia 4 đoạn bằng nhau ghi 0, 200, 400, 600, 800 m.', 'A scale bar divided into four equal blocks marked 0, 200, 400, 600, 800 m.'),
+              alt: q('Thước tỉ lệ chia 4 đoạn bằng nhau ghi 0, 200, 400, 600, 800, mỗi số tính bằng mét.', 'A scale bar divided into four equal blocks marked 0, 200, 400, 600, 800, all in metres.'),
               text: q('Thước tỉ lệ cho đọc ngay độ dài thật mà không cần nhân chia.', 'A scale bar lets you read real distance straight off without multiplying.') },
             { svg: picScaleZoom,
               alt: q('Cùng đoạn đường 20 m: ở tỉ lệ 1 : 1 000 vẽ dài 2 cm, còn ở tỉ lệ 1 : 2 000 vẽ dài 1 cm.', 'Same 20 m road: drawn 2 cm long at 1 : 1 000 and 1 cm long at 1 : 2 000.'),
@@ -276,14 +269,14 @@
             id: 'm5sc-c2', type: 'numeric',
             figure: {
               svg: picScaleBar350,
-              alt: q('Thước tỉ lệ có 3 đoạn 1 cm nối tiếp ghi 0, 350, 700, 1 050 m.', 'Scale bar with three 1 cm blocks marked 0, 350, 700, 1 050 m.')
+              alt: q('Thước tỉ lệ có 3 đoạn 1 cm nối tiếp ghi 0, 350, 700, 1 050, mỗi số tính bằng mét.', 'Scale bar with three 1 cm blocks marked 0, 350, 700, 1 050, all in metres.')
             },
             prompt: q('Thước tỉ lệ ghi **1 cm** là **350 m** (giả sử). Đoạn **4 cm** trên bản đồ dài mấy mét?', 'The scale bar shows **1 cm** equals **350 m** (assumed). How many metres long is a **4 cm** road on this map?'),
             answer: 1400, tolerance: 0, unit: q('m', 'm'),
             commonErrors: [
               { value: 354, feedback: q('354 là cộng 350 + 4. Mỗi 1 cm ứng với 350 m nên 4 cm phải nhân: 350 × 4.', '354 adds 350 + 4. Each 1 cm is 350 m, so multiply 350 × 4.') },
-              { value: 1200, feedback: q('Con quên nhân phần 50 m: 4 × 300 = 1 200 và 4 × 50 = 200, cộng lại là 1 400 m.', 'Do not forget the 50 m part: 4 × 300 = 1 200 and 4 × 50 = 200, total 1 400 m.') },
-              { value: 140, feedback: q('140 bị thiếu một chữ số 0 cuối. 350 × 4 = 1 400 m.', '140 is missing a trailing zero. 350 × 4 = 1 400 m.') }
+              { value: 1200, feedback: q('Con quên phần 50 m của mỗi đoạn. 350 gồm 300 và 50, phải nhân 4 cả hai phần.', 'You left out the 50 m in each block. 350 is 300 and 50: multiply both parts by 4.') },
+              { value: 140, feedback: q('140 m còn chưa tới vạch đầu tiên của thước. Con viết thiếu một chữ số 0.', '140 m does not even reach the first mark on the bar. A zero is missing.') }
             ],
             wrongFeedback: q('Lấy độ dài ứng với 1 cm nhân với số cm: 350 × 4.', 'Multiply the distance for 1 cm by the number of cm: 350 × 4.'),
             explain: q('Mỗi 1 cm ứng với 350 m, nên 4 cm ứng với 350 × 4 = 1 400 m.', 'Each 1 cm stands for 350 m, so 4 cm stands for 350 × 4 = 1 400 m.')
@@ -314,40 +307,40 @@
         questions: [
           {
             id: 'm5sc-p1', type: 'mcq', kind: 'find-error',
-            prompt: q('Trên bản đồ tỉ lệ **1 : 20 000**, đường từ nhà tới chợ dài **4 cm** (giả sử). Minh tính độ dài thật bằng `20 000 : 4 = 5 000 cm`. Minh sai ở đâu?', 'On a **1 : 20 000** map, the road to the market is **4 cm** (assumed). Minh divides `20 000 ÷ 4 = 5 000 cm` for the real length. What is wrong?'),
+            prompt: q('Trên bản đồ **1 : 20 000**, đường tới chợ dài **4 cm** (giả sử). Minh tính độ dài thật: `20 000 : 4 = 5 000 cm`. Vì sao Minh sai?', 'On a **1 : 20 000** map, the market road is **4 cm** (assumed). For the real length Minh gets `20 000 ÷ 4 = 5 000 cm`. Why is it wrong?'),
             options: [
-              { text: q('Phải nhân 4 với 20 000 để ra độ dài thật', 'Multiply 4 by 20 000 for the real length'), correct: true,
-                feedback: q('Đúng rồi! Đi từ bản đồ nhỏ ra đường thật lớn hơn phải làm phép nhân: 4 × 20 000 = 80 000 cm = 800 m.', 'Right! Going from a small map to the larger real road requires multiplying: 4 × 20 000 = 80 000 cm = 800 m.') },
-              { text: q('Minh làm đúng phép chia nhưng đổi sai sang mét', 'Division is right, only the metre step failed'),
-                feedback: q('Nếu chia thì đường 4 cm lại ngắn hơn cả 1 cm (20 000 cm), vô lí. Từ bản đồ ra thực tế phải nhân.', 'Dividing would make 4 cm shorter on the ground than 1 cm (20 000 cm)! Always multiply going from map to real.') },
-              { text: q('Phải cộng 4 với 20 000 vì đi từ nhỏ ra lớn', 'Add 4 and 20 000 to go from map to ground'),
-                feedback: q('Mỗi 1 cm lặp lại 20 000 cm, nên 4 cm là 4 lần 20 000 cm (phép nhân), không phải phép cộng.', 'Each 1 cm repeats 20 000 cm, so 4 cm is 4 times 20 000 cm (multiplication), not addition.') }
+              { text: q('Riêng 1 cm đã là 20 000 cm, nên 4 cm phải dài hơn', '1 cm alone is 20 000 cm, so 4 cm must be longer'), correct: true,
+                feedback: q('Đúng rồi! 4 cm là 4 lần 20 000 cm, tức 4 × 20 000 = 80 000 cm = 800 m.', 'Right! 4 cm is 4 times 20 000 cm: 4 × 20 000 = 80 000 cm = 800 m.') },
+              { text: q('Đường thật phải đo bằng mét, không được dùng cm', 'A real road needs metres, so cm cannot be used'),
+                feedback: q('Tính bằng cm vẫn được, sau đó đổi ra m. Chỗ sai nằm ở phép tính.', 'Working in cm is fine; you can change to m later. The mistake is in the calculation.') },
+              { text: q('Phải lấy 20 000 + 4, vì đường thật dài hơn bản đồ', 'It must be 20 000 + 4, as real roads are longer'),
+                feedback: q('Đường thật dài hơn là đúng, nhưng mỗi cm lặp lại 20 000 cm nên phải tính 4 lần, không cộng thêm 4.', 'Real roads are longer, yes, but every cm repeats 20 000 cm: take it 4 times instead of adding 4.') }
             ],
             explain: q('Tìm độ dài thật phải nhân độ dài bản đồ với n: 4 × 20 000 = 80 000 cm = 800 m.', 'To find real distance, multiply map length by n: 4 × 20 000 = 80 000 cm = 800 m.')
           },
 
           {
             id: 'm5sc-p2', type: 'mcq', kind: 'what-if',
-            prompt: q('Một tấm bản đồ công viên bị rách mất góc ghi tỉ lệ (giả sử). Con đo đoạn đường dài **3 cm** trên bản đồ và biết ngoài đường dài **90 m**. Tỉ lệ của tấm bản đồ là bao nhiêu?', 'The scale corner of a park map is torn off (assumed). A **3 cm** road on the map measures **90 m** on the ground. What is the map’s scale?'),
+            prompt: q('Bản đồ công viên mất góc ghi tỉ lệ (giả sử). Đoạn **3 cm** trên bản đồ ứng với **90 m** ngoài đường. Tỉ lệ bản đồ là bao nhiêu?', 'The scale corner of a park map is torn off (assumed). A **3 cm** map road is **90 m** on the ground. What is the scale?'),
             options: [
               { text: q('Tỉ lệ 1 : 3 000, vì 9 000 cm chia 3 cm', 'Scale 1 : 3 000, from 9 000 cm ÷ 3 cm'), correct: true,
                 feedback: q('Chính xác! Đổi 90 m = 9 000 cm, rồi lấy 9 000 : 3 = 3 000, nên tỉ lệ bản đồ là 1 : 3 000.', 'Exact! Convert 90 m = 9 000 cm, then divide 9 000 ÷ 3 = 3 000, giving scale 1 : 3 000.') },
-              { text: q('Tỉ lệ 1 : 30, vì lấy thẳng 90 m chia 3 cm', 'Scale 1 : 30, dividing 90 m by 3 cm directly'),
-                feedback: q('Con quên đổi 90 m ra cùng đơn vị cm trước khi chia. 90 m = 9 000 cm, chia 3 phải ra 3 000.', 'Convert 90 m to centimetres before dividing: 90 m = 9 000 cm, divided by 3 gives 3 000.') },
-              { text: q('Tỉ lệ 1 : 9 000, vì đổi 90 m bằng 9 000 cm', 'Scale 1 : 9 000, since 90 m equals 9 000 cm'),
-                feedback: q('9 000 cm là độ dài thật của cả 3 cm trên bản đồ. Tỉ lệ 1 : n tính cho 1 cm nên cần chia cho 3: 1 : 3 000.', '9 000 cm corresponds to all 3 cm on the map. Scale 1 : n is for 1 cm, so divide by 3: 1 : 3 000.') }
+              { text: q('Tỉ lệ 1 : 30, vì lấy thẳng 90 m chia 3 cm', 'Scale 1 : 30, dividing 90 m by 3 cm'),
+                feedback: q('Con lấy mét chia cho xăng-ti-mét. Đổi 90 m ra cm trước rồi mới chia.', 'You divided metres by centimetres. Change 90 m to cm first, then divide.') },
+              { text: q('Tỉ lệ 1 : 9 000, vì 90 m là 9 000 cm', 'Scale 1 : 9 000, since 90 m is 9 000 cm'),
+                feedback: q('9 000 cm ứng với cả đoạn 3 cm. Tỉ lệ phải nói cho riêng 1 cm.', '9 000 cm belongs to the whole 3 cm. The scale must be for just 1 cm.') }
             ],
             explain: q('Đổi cùng đơn vị cm: 90 m = 9 000 cm. Chia cho 3 cm trên bản đồ được 3 000, vậy tỉ lệ là 1 : 3 000.', 'Use one unit: 90 m = 9 000 cm. Dividing by 3 cm gives 3 000, so the scale is 1 : 3 000.')
           },
 
           {
             id: 'm5sc-p3', type: 'numeric', kind: 'compute',
-            prompt: q('Một sân trường (giả sử) dài **180 m**. Khi vẽ sơ đồ sân theo tỉ lệ **1 : 4 000**, chiều dài sân trên giấy là bao nhiêu xăng-ti-mét?', 'A school yard (assumed) is **180 m** long. Drawn on a plan at scale **1 : 4 000**, how many centimetres long is it on paper?'),
+            prompt: q('Sân trường (giả sử) dài **180 m**. Vẽ sơ đồ theo tỉ lệ **1 : 4 000**, chiều dài sân trên giấy là mấy xăng-ti-mét?', 'A school yard (assumed) is **180 m** long. At scale **1 : 4 000**, how many centimetres long is it on paper?'),
             answer: 4.5, tolerance: 0, unit: q('cm', 'cm'),
             commonErrors: [
-              { value: 45, feedback: q('45 cm là chia cho 400 thay vì 4 000. Đổi 180 m = 18 000 cm, rồi 18 000 : 4 000 = 4,5 cm.', '45 cm divides by 400 instead of 4 000. 180 m = 18 000 cm, and 18 000 ÷ 4 000 = 4.5 cm.') },
-              { value: 0.045, feedback: q('Con quên đổi 180 m ra cm trước khi chia. 180 m = 18 000 cm, chia 4 000 được 4,5 cm.', 'Convert 180 m to 18 000 cm before dividing by 4 000 to get 4.5 cm.') },
-              { value: 4, feedback: q('18 : 4 = 4 dư 2, tức 4,5 cm (4 cm rưỡi), không bỏ phần thập phân 0,5.', '18 ÷ 4 = 4.5 cm—do not drop the 0.5 decimal part.') }
+              { value: 45, feedback: q('Con chia cho 400 rồi. Mẫu số của tỉ lệ là 4 000, thêm một chữ số 0 nữa.', 'You divided by 400. The scale number is 4 000, with one more zero.') },
+              { value: 0.045, feedback: q('Con quên đổi mét ra xăng-ti-mét. 1 m = 100 cm, đổi xong rồi mới chia.', 'You did not change metres to centimetres. 1 m = 100 cm; convert first, then divide.') },
+              { value: 4, feedback: q('18 chia 4 còn dư 2. Con chia tiếp phần dư để có phần thập phân.', '18 ÷ 4 leaves 2 over. Keep dividing the remainder to get the decimal part.') }
             ],
             wrongFeedback: q('Đổi 180 m = 18 000 cm rồi lấy 18 000 : 4 000.', 'Convert 180 m = 18 000 cm, then divide 18 000 ÷ 4 000.'),
             explain: q('180 m = 18 000 cm. Chiều dài trên sơ đồ là 18 000 : 4 000 = 4,5 cm.', '180 m = 18 000 cm. Length on the plan is 18 000 ÷ 4 000 = 4.5 cm.')
@@ -357,16 +350,16 @@
             id: 'm5sc-p4', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnectRoutes,
-              alt: q('Bản đồ tỉ lệ 1 : 6 000 từ Nhà tới Thư viện: đường xanh dài 7 cm và đường cam dài 9 cm.', 'A 1 : 6 000 map from Home to Library: blue route is 7 cm and orange route is 9 cm.')
+              alt: q('Bản đồ tỉ lệ 1 : 6 000 từ Nhà tới Thư viện: đường xanh dài 7 cm và đường cam dài 9 cm, mỗi xăng-ti-mét có một chấm trắng.', 'A 1 : 6 000 map from Home to Library: the blue route is 7 cm and the orange route is 9 cm, with a white dot at each centimetre.')
             },
-            prompt: q('Nối bài Sơ đồ đường đi và Ki-lô-mét: trên bản đồ tỉ lệ **1 : 6 000** (giả sử), đường xanh dài **7 cm**, đường cam dài **9 cm**. Chọn đường xanh sẽ ngắn hơn ngoài thực tế mấy mét?', 'Connecting to School Routes and Kilometres: on a **1 : 6 000** map (assumed), the blue route is **7 cm** and the orange route is **9 cm**. How many metres shorter is the blue route in real life?'),
+            prompt: q('Trên bản đồ **1 : 6 000** (giả sử), đường xanh dài **7 cm**, đường cam dài **9 cm**. Chọn đường xanh ngắn hơn ngoài thực tế mấy mét?', 'On a **1 : 6 000** map (assumed), the blue route is **7 cm** and the orange route is **9 cm**. How many metres shorter is the blue route?'),
             options: [
-              { text: q('120 m, vì ngắn hơn 2 cm trên bản đồ', '120 m, being 2 cm shorter on the map'), correct: true,
-                feedback: q('Đúng! Đường xanh ngắn hơn 9 − 7 = 2 cm; 2 × 6 000 = 12 000 cm = 120 m.', 'Right! Blue is 9 − 7 = 2 cm shorter; 2 × 6 000 = 12 000 cm = 120 m.') },
-              { text: q('12 m, vì lấy 2 × 6 000 rồi chia 1 000', '12 m, dividing 12 000 cm by 1 000 instead'),
-                feedback: q('1 m = 100 cm, không phải 1 000 cm. Đổi 12 000 cm sang mét là chia 100, được 120 m.', '1 m = 100 cm, not 1 000 cm. Divide 12 000 cm by 100 to get 120 m.') },
-              { text: q('60 m, vì chỉ nhân 1 cm với 6 000 cm', '60 m, scaling only 1 cm instead of 2'),
-                feedback: q('Hai đường chênh nhau 9 − 7 = 2 cm (chứ không phải 1 cm), nên ngoài thực tế chênh 60 × 2 = 120 m.', 'The routes differ by 9 − 7 = 2 cm (not 1 cm), so the real difference is 60 × 2 = 120 m.') }
+              { text: q('120 m, vì kém 2 cm, mỗi cm là 60 m', '120 m: 2 cm less, each cm is 60 m'), correct: true,
+                feedback: q('Đúng! 9 − 7 = 2 cm. Mỗi cm là 6 000 cm = 60 m, nên ngắn hơn 2 × 60 = 120 m.', 'Right! 9 − 7 = 2 cm. Each cm is 6 000 cm = 60 m, so it is 2 × 60 = 120 m shorter.') },
+              { text: q('12 m, vì kém 2 cm, mỗi cm là 6 m', '12 m: 2 cm less, each cm is 6 m'),
+                feedback: q('Con đổi 6 000 cm ra 6 m. Vì 1 m = 100 cm nên 6 000 cm là 60 m.', 'You changed 6 000 cm into 6 m. Since 1 m = 100 cm, 6 000 cm is 60 m.') },
+              { text: q('420 m, vì dài 7 cm, mỗi cm là 60 m', '420 m: 7 cm long, each cm is 60 m'),
+                feedback: q('420 m là cả đường xanh. Đề hỏi đường xanh ngắn hơn đường cam bao nhiêu.', '420 m is the whole blue route. The question asks how much shorter it is than the orange one.') }
             ],
             explain: q('Đường xanh ngắn hơn 2 cm. Với 1 cm = 6 000 cm = 60 m thì 2 cm ứng với 120 m.', 'The blue route is 2 cm shorter. At 1 cm = 60 m, 2 cm equals 120 m.')
           }
@@ -383,29 +376,29 @@
             id: 'm5sc-a1', type: 'mcq', kind: 'real-world',
             figure: {
               svg: picCurvedTrail,
-              alt: q('Con đường màu xanh uốn cong vòng quanh mặt hồ từ Cổng tới Đồi thông; đoạn nối thẳng nét đứt dài 4 cm.', 'A curved green trail winding around a pond from Gate to Pine hill, with a dashed 4 cm straight line across the pond.')
+              alt: q('Đường đi bộ màu xanh lượn quanh hồ từ Cổng tới Đồi thông.', 'A green walking trail winds round a pond from the Gate to Pine hill.')
             },
-            prompt: q('Đường đi bộ quanh hồ trong công viên uốn cong như hình (giả sử). Muốn đo đúng độ dài đường đi trên bản đồ tỉ lệ **1 : 5 000**, con làm cách nào?', 'The park trail curves around a pond as shown (assumed). How should you measure the walking trail accurately on this **1 : 5 000** map?'),
+            prompt: q('Đường quanh hồ uốn cong như hình (giả sử). Muốn đo đúng đường đi trên bản đồ **1 : 5 000**, con làm cách nào?', 'The park trail curves around a pond (assumed). How should you measure the walking trail on this **1 : 5 000** map?'),
             options: [
               { text: q('Đặt sợi chỉ theo đường cong rồi đo sợi chỉ', 'Lay a string along the curve, then measure it'), correct: true,
                 feedback: q('Chính xác! Sợi chỉ uốn sát từng khúc cong, kéo thẳng lên thước sẽ cho đúng chiều dài đường đi bộ rồi mới nhân 5 000.', 'Exact! The string follows every bend; straighten it against a ruler to get the true map length before multiplying by 5 000.') },
-              { text: q('Đặt thước thẳng nối thẳng Cổng tới Đồi thông', 'Place a straight ruler from Gate to Pine Hill'),
+              { text: q('Đặt thước thẳng nối thẳng Cổng tới Đồi thông', 'Put a straight ruler from Gate to Pine Hill'),
                 feedback: q('Nối thẳng đi xuyên qua mặt hồ sẽ ngắn hơn rất nhiều so với con đường đi bộ uốn cong thực tế.', 'A straight ruler cuts across the water and gives a much shorter length than the real curved path.') },
-              { text: q('Đo bề ngang mặt hồ rồi nhân đôi cho đường đi', 'Measure across the pond and double the length'),
-                feedback: q('Mỗi con đường uốn cong khác nhau, không có quy tắc nhân đôi bề ngang hồ. Phải đo trực tiếp theo đường đi.', 'Every trail curves differently—doubling pond width is a guess, not a measurement.') }
+              { text: q('Đo bề ngang mặt hồ rồi nhân đôi kết quả', 'Measure straight across the pond and double it'),
+                feedback: q('Mỗi con đường cong một kiểu, không có quy tắc nhân đôi. Con phải đo đúng theo đường đi.', 'Every trail curves differently, so there is no doubling rule. Measure along the trail itself.') }
             ],
             explain: q('Đường cong phải đo bằng sợi chỉ đặt sát theo nét vẽ, sau đó kéo thẳng đo bằng thước rồi mới nhân với mẫu số tỉ lệ.', 'Measure curved paths by tracing with a string, straightening it along a ruler, then scaling up.')
           },
 
           {
             id: 'm5sc-a2', type: 'mcq', kind: 'real-world',
-            prompt: q('Khung vẽ trên một tờ giấy A4 dài **26 cm** (giả sử). Nếu vẽ con đường dài **9 km** (giả sử) theo tỉ lệ **1 : 30 000**, con đường có vẽ vừa trong khung A4 không?', 'The drawing frame on an A4 sheet is **26 cm** long (assumed). At scale **1 : 30 000**, does a **9 km** road (assumed) fit inside this A4 frame?'),
+            prompt: q('Khung giấy A4 dài **26 cm** (giả sử). Vẽ con đường **9 km** (giả sử) theo tỉ lệ **1 : 30 000**, con đường có vừa khung không?', 'An A4 frame is **26 cm** long (assumed). At scale **1 : 30 000**, does a **9 km** road (assumed) fit inside it?'),
             options: [
               { text: q('Không vừa, vì đoạn vẽ dài tới 30 cm', 'Does not fit, as the drawing is 30 cm'), correct: true,
                 feedback: q('Chính xác! 9 km = 900 000 cm; 900 000 : 30 000 = 30 cm, dài hơn khung 26 cm mất 4 cm nên không vừa.', 'Exact! 9 km = 900 000 cm; 900 000 ÷ 30 000 = 30 cm, which exceeds the 26 cm frame by 4 cm.') },
-              { text: q('Vẽ vừa gọn, vì tính ra chỉ dài 3 cm thôi', 'Fits easily, coming out to only 3 cm long'),
-                feedback: q('Con đổi thiếu một chữ số 0: 1 km = 100 000 cm nên 9 km = 900 000 cm (không phải 90 000 cm), chia 30 000 được 30 cm.', 'You dropped a zero converting km to cm: 9 km = 900 000 cm (not 90 000 cm), divided by 30 000 gives 30 cm.') },
-              { text: q('Vẽ vừa, vì 26 cm chứa được tận 78 km', 'Fits easily, as 26 cm holds up to 78 km'),
+              { text: q('Vẽ vừa, vì tính ra chỉ dài 3 cm thôi', 'Fits easily, coming out to only 3 cm long'),
+                feedback: q('Con đổi thiếu một chữ số 0. 1 km = 100 000 cm, vậy 9 km là bao nhiêu cm?', 'One zero is missing. 1 km = 100 000 cm, so how many cm are in 9 km?') },
+              { text: q('Vẽ vừa, vì 26 cm chứa được 78 km', 'Fits easily, since 26 cm holds 78 km'),
                 feedback: q('26 × 30 000 = 780 000 cm chỉ đổi ra 7,8 km (chia 100 000), không phải 78 km, nên vẫn ngắn hơn 9 km.', '26 × 30 000 = 780 000 cm equals only 7.8 km (divide by 100 000), not 78 km, so 9 km still overflows.') }
             ],
             explain: q('Đổi 9 km = 900 000 cm. Trên giấy cần vẽ 900 000 : 30 000 = 30 cm > 26 cm, nên không vừa khung giấy A4.', '9 km = 900 000 cm. On paper it needs 900 000 ÷ 30 000 = 30 cm > 26 cm, so it does not fit on the A4 frame.')
@@ -429,29 +422,29 @@
 
           {
             id: 'm5sc-a4', type: 'mcq', kind: 'real-world',
-            prompt: q('Trên bản đồ tỉ lệ **1 : 25 000**, đường từ nhà tới sân bóng dài **8 cm** (giả sử). Con có **15 phút** trước giờ đá bóng. Đi bộ 1 km hết 15 phút, đạp xe 1 km hết 5 phút (giả sử). Con chọn cách nào để kịp giờ?', 'On a **1 : 25 000** map, the road to the pitch is **8 cm** (assumed). You have **15 minutes**. Walking 1 km takes 15 min; cycling 1 km takes 5 min (assumed). How should you go to arrive on time?'),
+            prompt: q('Bản đồ **1 : 25 000** ghi đường tới sân bóng dài **8 cm** (giả sử). Con có **15 phút**; đi bộ 1 km hết 15 phút, đạp xe hết 5 phút (giả sử). Chọn cách nào kịp giờ?', 'On a **1 : 25 000** map, the pitch road is **8 cm** (assumed). You have **15 min**; walking 1 km takes 15 min, cycling takes 5 min (assumed). How should you go?'),
             options: [
               { text: q('Đạp xe, vì đường dài 2 km chỉ mất 10 phút', 'Cycle, as the 2 km ride takes 10 minutes'), correct: true,
                 feedback: q('Đúng! 8 × 25 000 = 200 000 cm = 2 km. Đạp xe mất 2 × 5 = 10 phút (kịp), còn đi bộ mất 30 phút (muộn).', 'Right! 8 × 25 000 = 200 000 cm = 2 km. Cycling takes 2 × 5 = 10 min (on time); walking takes 30 min (late).') },
-              { text: q('Đi bộ cũng kịp, vì đổi ra đường dài 200 m', 'Walk, as 200 000 cm gives only 200 m'),
-                feedback: q('200 000 cm chia 100 là **2 000 m** (= 2 km), không phải 200 m. Đi bộ 2 km mất 30 phút sẽ bị muộn.', '200 000 cm divided by 100 is **2 000 m** (2 km), not 200 m. Walking 2 km takes 30 minutes.') },
-              { text: q('Đạp xe cũng không kịp, vì đường dài tới 20 km', 'Even cycling is late, since the road is 20 km'),
-                feedback: q('200 000 cm chia 100 000 là **2 km** (không phải 20 km). Đạp xe 2 km chỉ hết 10 phút nên vẫn kịp giờ.', '200 000 cm divided by 100 000 is **2 km** (not 20 km). Cycling 2 km takes just 10 minutes.') }
+              { text: q('Đi bộ cũng kịp, vì đường chỉ dài 200 m', 'Walking works too, as it is only 200 m'),
+                feedback: q('Con chia 200 000 cho 1 000 rồi. 1 m = 100 cm, con đổi lại ra mét rồi tính xem đi bộ hết mấy phút.', 'You divided 200 000 by 1 000. Since 1 m = 100 cm, change to metres again, then find the walking time.') },
+              { text: q('Đạp xe cũng không kịp, vì đường dài tới 20 km', 'Even cycling is late, as the road is 20 km'),
+                feedback: q('Con mới bỏ 4 chữ số 0. 1 km = 100 000 cm, con đổi lại rồi tính xem đạp xe hết mấy phút.', 'You dropped only 4 zeros. Since 1 km = 100 000 cm, change it again, then find the cycling time.') }
             ],
             explain: q('Quãng đường thật là 8 × 25 000 = 200 000 cm = 2 km. Đạp xe mất 10 phút < 15 phút nên kịp giờ.', 'Real distance is 8 × 25 000 = 200 000 cm = 2 km. Cycling takes 10 min < 15 min, so you make it on time.')
           }
         ],
         mission: q(
           'Cùng bố mẹ mở một bản đồ giấy hoặc bản đồ du lịch ở nhà, tìm dòng ghi tỉ lệ hoặc thước tỉ lệ ở góc bản đồ, rồi đo thử khoảng cách giữa hai địa điểm quen thuộc và đổi ra km nhé.',
-          'With a parent, open a printed map at home, spot its scale or scale bar in the corner, and measure the real distance between two familiar places.'
+          'With a parent, open a paper or tourist map at home, find its scale or scale bar, measure between two familiar places and change it to km.'
         )
       },
 
       review: {
         cards: [
           { id: 'm5sc-r1',
-            front: q('Tỉ lệ bản đồ 1 : 5 000 cho biết điều gì?', 'What does a map scale of 1 : 5 000 mean?'),
-            back: q('1 cm trên bản đồ ứng với 5 000 cm (tức 50 m) ngoài thực tế.', '1 cm on the map stands for 5 000 cm (50 m) in real life.'),
+            front: q('Tỉ lệ bản đồ 1 : 1 000 cho biết điều gì?', 'What does a map scale of 1 : 1 000 mean?'),
+            back: q('1 cm trên bản đồ ứng với 1 000 cm (tức 10 m) ngoài thực tế.', '1 cm on the map stands for 1 000 cm (10 m) in real life.'),
             figure: { svg: picSameUnit, alt: q('1 cm ứng với 1 000 cm cùng đơn vị.', '1 cm stands for 1 000 cm in the same unit.') } },
           { id: 'm5sc-r2',
             front: q('Muốn tìm độ dài thật từ bản đồ tỉ lệ 1 : n, ta làm những bước nào?', 'What steps find the real distance from a 1 : n map?'),
