@@ -205,14 +205,19 @@ D['c6-states'] = async function (page) {
 };
 
 D['c6-oxygen-air'] = async function (page) {
-  const burn = async (size) => {
+  const burn = async (size, time) => {
     await pick(page, 'size', size);
+    await pick(page, 'pred-rise', 'fifth');
+    if (time) await pick(page, 'pred-time', time);
     await tap(page, '[data-role="cover"]');
     await page.locator(EX + '[data-role="jar-out"][data-phase="out"]').waitFor({ timeout: 15000 });
   };
   await burn('250');
   await waitTask(page, 'burn');
-  await burn('500');
+  await burn('500', 'longer');      // pair 250-500
+  await burn('1000', 'longer');     // pair 500-1000
+  await burn('250', 'shorter');     // pair 1000-250: a third pair, the other way round
+  await waitTask(page, 'sizes');
   // grid: 78 nitrogen, 21 oxygen, 1 other
   await pick(page, 'view', 'grid');
   await pick(page, 'gas', 'nitrogen'); await taps(page, '[data-role="plus10"]', 7); await taps(page, '[data-role="plus1"]', 8);
@@ -227,14 +232,18 @@ D['b6-cells'] = async function (page) {
     for (const p of parts) await pick(page, 'parts', p);
     await tap(page, '[data-role="check"]');
   };
+  const guess = async (size, seen) => { await pick(page, 'size', size); await pick(page, 'size-pred', seen); await tap(page, '[data-role="size-check"]'); };
   await build('animal', ['membrane', 'cytoplasm', 'nucleus', 'mito']);
   await waitTask(page, 'animal');
-  await pick(page, 'parts', 'chloro'); await tap(page, '[data-role="check"]');   // a chloroplast in an animal cell
+  await pick(page, 'parts', 'chloro');   // the child's own trial: chloroplasts in an animal cell
+  await pick(page, 'chloro-pred', 'no');
+  await tap(page, '[data-role="check"]');
+  await waitTask(page, 'chloro');
   await build('plant', ['membrane', 'cytoplasm', 'nucleus', 'mito', 'chloro', 'vacuole', 'wall']);
   await build('bacteria', ['membrane', 'cytoplasm', 'nucleoid']);
   await pick(page, 'view', 'size');
-  await pick(page, 'size', 'bacteria');
-  await pick(page, 'size', 'egg');
+  await guess('bacteria', 'micro');
+  await guess('egg', 'eye');
   await waitAll(page, 'b6-cells', ['animal', 'plant', 'bacteria', 'chloro', 'size']);
 };
 
@@ -248,14 +257,15 @@ D['b6-classification'] = async function (page) {
   await waitTask(page, 'walk');
   await walk('bird', [true, true, true]);
   await walk('fish', [false, true]);
-  // game 2: a vague question is refused, then split with real features until every group has one animal
+  await waitTask(page, 'three');
+  // game 2: the reason why each of the two vague questions cannot be used
   await pick(page, 'view', 'build');
-  await pick(page, 'traits', 'big');
+  await pick(page, 'traits', 'big'); await pick(page, 'vague-why', 'vague');
+  await pick(page, 'traits', 'wingsOrBig'); await pick(page, 'vague-why', 'mixed');
   await waitTask(page, 'vague');
-  for (let round = 0; round < 8 && !(await checked(page, 'build')); round++) {
-    for (const t of ['legs', 'wings', 'feathers', 'fur', 'fins']) {
-      if (await page.locator(EX + '[data-role="traits"] [data-value="' + t + '"]:not([disabled])').count()) await pick(page, 'traits', t);
-    }
+  // split until every group has one animal; before each split, how many animals of the group answer "Yes"
+  for (const [trait, yes] of [['legs', 4], ['wings', 2], ['feathers', 1], ['fur', 1], ['fins', 1]]) {
+    await pick(page, 'traits', trait); await pick(page, 'yes-count', String(yes));
   }
   await waitAll(page, 'b6-classification', ['walk', 'three', 'vague', 'build']);
 };
@@ -337,16 +347,19 @@ D['p6-magnifier-microscope'] = async function (page) {
 
 D['b6-cell-division'] = async function (page) {
   const press = async (role) => { await enabled(page, '[data-role="' + role + '"]'); await tap(page, '[data-role="' + role + '"]'); };
-  // grow twice (the cell stops growing), then divide; grow + divide until 3 divisions (each division shows two stages)
-  await press('grow'); await press('grow');
+  // the machine asks before a step that a task is about: a mature cell hardly grows any more
+  await press('grow'); await press('pred-1');
   await waitTask(page, 'grow-limit');
-  await press('divide');
+  // the nucleus divides first
+  await press('divide'); await press('pred-2');
   await waitTask(page, 'first-split');
-  for (let i = 0; i < 2; i++) { await press('grow'); await press('divide'); }
+  // the 2nd division runs without a question; before the 3rd: 8 cells
+  await press('grow'); await press('divide');
+  await press('grow'); await press('divide'); await press('pred-1');
   await waitTask(page, 'three');
-  // quick quiz: 100 cells need 7 divisions (2⁷ = 128, 2⁶ = 64)
+  // quick quiz: from 3 cells to 50 or more -> 5 divisions
   await pick(page, 'view', 'quiz');
-  await taps(page, '[data-role="k-plus"]', 7);
+  await taps(page, '[data-role="k-plus"]', 5);
   await tap(page, '[data-role="check"]');
   await waitAll(page, 'b6-cell-division', ['grow-limit', 'first-split', 'three', 'reach']);
 };

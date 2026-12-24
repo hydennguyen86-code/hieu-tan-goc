@@ -1,14 +1,425 @@
 /* Cell builder model, cell drawings (parts counted by class, biology rules per cell), size ruler, questions, structure
- * and the widget (mounted in a small fake DOM) for b6-cells. Expected values are worked out from the biology, not copied
+ * and the widget (mounted with the app's own js/components.js and js/svg.js, real click events) for b6-cells. Expected values are worked out from the biology, not copied
  * from the code. Vietnamese wording is NOT checked (only non-empty); `en` is checked for no Vietnamese letters. */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { load } = require('./helpers');
+const vm = require('vm');
+const { load, ROOT } = require('./helpers');
 
 const ID = 'b6-cells';
+const H = (function () {
+/* ================= Rule 91 on every figure and widget state. Text width = 0.55 x size x characters (0.62 for what stands side by side); VI and shared text >= 23, EN >= 18
+ * at width 400; 2 px from all four edges; nested <g translate/scale> measured; no two labels on top of each other in VI, EN or VI+EN mode;
+ * no drawn stroke or shape edge through a label; text shared by both languages carries no vi/en class (css hides it otherwise).
+ * Lines with class "strike" cross a number out on purpose: they may run over a bare number, never over words. ===== */
+var VN = /[ăâđêôơưáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
+function attr(tag, k) { var x = tag.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return x ? x[1] : null; }
+function num(tag, k, d) { var v = parseFloat(attr(tag, k)); return Number.isNaN(v) ? d : v; }
+function segment(a, b) {
+  var n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
+  return Array.from({ length: n + 1 }, function (_, i) { return [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]; });
+}
+function pts(tag) { return attr(tag, 'points').trim().split(/\s+/).map(function (s) { return s.split(',').map(Number); }); }
+/** Points along a path (M L H V Q C A Z, capital or small letters): one list for each stroke piece. Arcs are measured as circles. */
+function pathPoints(d) {
+  assert.match(d, /^(?:[MLHVQTCAZmlhvqtcaz]|-?[\d.]+|[\s,])+$/, 'path command not measured: ' + d);
+  var out = [], at = [0, 0], start = [0, 0], SIZE = { M: 2, L: 2, H: 1, V: 1, Q: 4, T: 2, C: 6, A: 7 }, ctl = null;
+  Array.from(d.matchAll(/([MLHVQTCAZ])([^MLHVQTCAZ]*)/gi)).forEach(function (c) {
+    var up = c[1].toUpperCase(), rel = c[1] !== up, all = (c[2].match(/-?(?:\d+\.?\d*|\.\d+)/g) || []).map(Number);
+    if (up === 'Z') { out.push(segment(at, start)); at = start; return; }
+    assert.ok(all.length && all.length % SIZE[up] === 0, 'path numbers: ' + c[0]);
+    for (var n = 0; n < all.length; n += SIZE[up]) {
+      var v = all.slice(n, n + SIZE[up]), a = at, q = [], k = up === 'M' && n ? 'L' : up;
+      if (k === 'H') v = [v[0] + (rel ? a[0] : 0), a[1]];
+      else if (k === 'V') v = [a[0], v[0] + (rel ? a[1] : 0)];
+      else if (k === 'A') { if (rel) { v[5] += a[0]; v[6] += a[1]; } }
+      else if (rel) v = v.map(function (z, i) { return z + a[i % 2]; });
+      if (k === 'T') { v = (ctl ? [2 * a[0] - ctl[0], 2 * a[1] - ctl[1]] : a).concat(v); k = 'Q'; }
+      ctl = k === 'Q' ? v.slice(0, 2) : null;
+      if (k === 'M') { at = start = v; continue; }
+      if (k === 'L' || k === 'H' || k === 'V') { out.push(segment(a, v)); at = v; continue; }
+      if (k === 'A') { out.push(arcPoints(a, v)); at = [v[5], v[6]]; continue; }
+      for (var i = 0; i <= 100; i++) {
+        var u = i / 100, w = 1 - u;
+        q.push([0, 1].map(function (z) { return k === 'Q' ? w * w * a[z] + 2 * u * w * v[z] + u * u * v[2 + z] : w * w * w * a[z] + 3 * u * w * w * v[z] + 3 * u * u * w * v[2 + z] + u * u * u * v[4 + z]; }));
+      }
+      out.push(q); at = v.slice(-2);
+    }
+  });
+  return out;
+}
+function arcPoints(a, v) {
+  var r = v[0], b = [v[5], v[6]], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
+  assert.equal(v[0], v[1], 'only round arcs are measured');
+  r = Math.max(r, d / 2);
+  var h = Math.sqrt(r * r - d * d / 4) * (v[3] === v[4] ? -1 : 1), c = [(a[0] + b[0]) / 2 - h * dy / d, (a[1] + b[1]) / 2 + h * dx / d];
+  var s = Math.atan2(a[1] - c[1], a[0] - c[0]), e = Math.atan2(b[1] - c[1], b[0] - c[0]);
+  if (v[4] && e < s) e += 2 * Math.PI; if (!v[4] && e > s) e -= 2 * Math.PI;
+  return Array.from({ length: 101 }, function (_, i) { var t = s + (e - s) * i / 100; return [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]; });
+}
+function outline(kind, tag) {   // points every 2 px along the drawn stroke
+  if (kind === 'line') return segment([num(tag, 'x1', 0), num(tag, 'y1', 0)], [num(tag, 'x2', 0), num(tag, 'y2', 0)]);
+  if (kind === 'rect') {
+    var x = num(tag, 'x', 0), y = num(tag, 'y', 0), w = num(tag, 'width', 0), h = num(tag, 'height', 0);
+    var c = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+    return c.flatMap(function (a, i) { return segment(a, c[(i + 1) % 4]); });
+  }
+  if (kind === 'path') return pathPoints(attr(tag, 'd')).flat();
+  if (kind === 'circle' || kind === 'ellipse') {
+    var rx = num(tag, kind === 'circle' ? 'r' : 'rx', 0), ry = num(tag, kind === 'circle' ? 'r' : 'ry', 0);
+    return Array.from({ length: 180 }, function (_, i) { return [num(tag, 'cx', 0) + rx * Math.cos(i * Math.PI / 90), num(tag, 'cy', 0) + ry * Math.sin(i * Math.PI / 90)]; });
+  }
+  var p = pts(tag);
+  return p.flatMap(function (a, i) { return i + 1 < p.length ? segment(a, p[i + 1]) : kind === 'polygon' ? segment(a, p[0]) : [a]; });
+}
+function checkRule91Svg(svg, where) {
+  var vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  assert.ok(vb, where + ': missing viewBox');
+  var W = +vb[1], H = +vb[2];
+  assert.doesNotMatch(svg, /NaN|undefined|&amp;amp;|<tspan/, where + ': broken or unmeasured markup');
+  assert.ok(W <= 400, where + ': viewBox width ' + W);
+  /** m = [a, b, c, d, e, f] as in SVG matrix(); k = size factor */
+  function shift(top, tag) {
+    var m = top.m;
+    function mul(p, q) { return [p[0] * q[0] + p[2] * q[1], p[1] * q[0] + p[3] * q[1], p[0] * q[2] + p[2] * q[3], p[1] * q[2] + p[3] * q[3], p[0] * q[4] + p[2] * q[5] + p[4], p[1] * q[4] + p[3] * q[5] + p[5]]; }
+    Array.from((attr(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)).forEach(function (t) {
+      var v = t[2].trim().split(/[\s,]+/).map(Number);
+      assert.ok(v.every(Number.isFinite), where + ': ' + t[0]);
+      if (t[1] === 'translate') m = mul(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+      else if (t[1] === 'scale') m = mul(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+      else if (t[1] === 'rotate') { var g = v[0] * Math.PI / 180, x = v[1] || 0, y = v[2] || 0; m = mul(mul(mul(m, [1, 0, 0, 1, x, y]), [Math.cos(g), Math.sin(g), -Math.sin(g), Math.cos(g), 0, 0]), [1, 0, 0, 1, -x, -y]); }
+      else assert.fail(where + ': ' + t[0] + ' is not measured');
+    });
+    return { m: m, k: Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) };
+  }
+  function place(t, q) { return [t.m[0] * q[0] + t.m[2] * q[1] + t.m[4], t.m[1] * q[0] + t.m[3] * q[1] + t.m[5]]; }
+  var shapes = [], texts = [], stack = [{ m: [1, 0, 0, 1, 0, 0], k: 1, bi: 0 }], biId = 0, order = 0;
+  Array.from(svg.matchAll(/<g\b([^>]*)>|<\/g>|<(rect|line|circle|ellipse|polygon|polyline|path)\b([^>]*)\/>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)).forEach(function (tok) {
+    var top = stack[stack.length - 1], t;
+    order++;
+    if (tok[0] === '</g>') { stack.pop(); assert.ok(stack.length, where + ': extra </g>'); return; }
+    if (tok[1] !== undefined) {
+      t = shift(top, tok[1]);
+      t.bi = (attr(tok[1], 'class') || '').split(' ').includes('bi-svg') ? ++biId : top.bi;
+      stack.push(t); return;
+    }
+    if (tok[2]) {
+      t = shift(top, tok[3]);
+      var p = outline(tok[2], tok[3]).map(function (q) { return place(t, q); });
+      var xs = p.map(function (v) { return v[0]; }), ys = p.map(function (v) { return v[1]; }), fill = attr(tok[3], 'fill');
+      shapes.push({ order: order, strike: attr(tok[3], 'class') === 'strike', kind: tok[2], p: p, l: Math.min.apply(null, xs), r: Math.max.apply(null, xs), t: Math.min.apply(null, ys), b: Math.max.apply(null, ys),
+        solid: tok[2] === 'rect' && fill && fill !== 'none' && attr(tok[3], 'fill-opacity') === null });
+      return;
+    }
+    t = shift(top, tok[4]);
+    var txt = tok[5].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (!txt) return;
+    var cls = (attr(tok[4], 'class') || '').split(' '), size = t.k * num(tok[4], 'font-size', 0), w = txt.length * 0.55 * size;
+    assert.ok(Math.abs(t.m[1]) < 1e-9 && t.m[0] > 0 && Math.abs(t.m[0] - t.m[3]) < 1e-9, where + ': turned or mirrored label');
+    var xy = place(t, [num(tok[4], 'x', 0), num(tok[4], 'y', 0)]), x = xy[0], y = xy[1], anchor = attr(tok[4], 'text-anchor') || 'start';
+    var l = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    var w2 = txt.length * 0.62 * size, l2 = anchor === 'middle' ? x - w2 / 2 : anchor === 'end' ? x - w2 : x;   // the app's bold letters
+    texts.push({ wl: l2, wr: l2 + w2, txt: txt, y: y, fs: size, l: l, r: l + w, t: y - 0.76 * size, b: y + 0.2 * size, vi: cls.includes('vi'), en: cls.includes('en'), bi: top.bi });
+  });
+  assert.equal(stack.length, 1, where + ': missing </g>');
+  for (var id = 1; id <= biId; id++) {
+    var mine = texts.filter(function (t) { return t.bi === id; }), v = mine.find(function (t) { return t.vi; }), e = mine.find(function (t) { return t.en; });
+    if (mine.length === 1 && !v && !e) continue;   // the same text in both languages: one line without a class, always visible
+    assert.ok(v && e, where + ': bi-svg group without both languages');
+    assert.notEqual(v.txt, e.txt, where + ': same text twice');
+    assert.ok(e.y - v.y >= 0.98 * v.fs, where + ': VI-EN gap "' + e.txt + '"');
+  }
+  texts.forEach(function (t) {
+    var name = where + ' "' + t.txt + '"';
+    assert.ok(t.fs >= (t.en ? 18 : 23) - 1e-6, name + ': font-size ' + t.fs);
+    if (t.vi || t.en) assert.ok(t.bi, name + ': vi/en class outside bi-svg');
+    else { var same = t.txt.replace(/(?<![a-zà-ỹ])(?:[ckmµ]?m|nitrogen|oxygen|carbon dioxide|Panthera|leo)(?![a-zà-ỹ])/g, '');   // units and gas names are the same in both languages
+      assert.ok(!(VN.test(same) || /\d[,.]\d/.test(same) || /[a-z]{2}/.test(same)), name + ': no vi/en class'); }
+    if (t.en) assert.ok(!VN.test(t.txt) && !/\d,\d(?!\d\d(?!\d))/.test(t.txt), name + ': Vietnamese in EN');
+    assert.ok(t.l >= 2 && t.r <= W - 2, name + ': canvas overflow [' + t.l.toFixed(1) + ', ' + t.r.toFixed(1) + ']');
+    assert.ok(t.t >= 2 && t.b <= H - 2, name + ': vertical overflow [' + t.t.toFixed(1) + ', ' + t.b.toFixed(1) + '] of ' + H);
+    var back = Math.max.apply(null, [0].concat(shapes.filter(function (s) { return s.solid && s.l <= t.l && s.r >= t.r && s.t <= t.t && s.b >= t.b; }).map(function (s) { return s.order; })));
+    var hit = shapes.find(function (s) { return s.order > back && !(s.strike && /^\d+$/.test(t.txt)) && s.p.some(function (q) { return q[0] > t.l + 1 && q[0] < t.r - 1 && q[1] > t.t + 1 && q[1] < t.b - 1; }); });
+    assert.ok(!hit, name + ': text over a drawn ' + (hit && hit.kind));
+  });
+  var modes = { vi: function (t) { return !t.en; }, en: function (t) { return !t.vi; }, both: function () { return true; } };
+  Object.keys(modes).forEach(function (m) {
+    var on = texts.filter(modes[m]);
+    on.forEach(function (a, i) {
+      on.slice(i + 1).forEach(function (b) {
+        assert.ok(a.r <= b.l + 1 || b.r <= a.l + 1 || a.b <= b.t + 1 || b.b <= a.t + 1, where + ' (' + m + '): label overlap "' + a.txt + '" x "' + b.txt + '"');
+      });
+    });
+  });
+  /* The app's bold letters are wider than 0.55: with 0.62 a character, 7 px stay free beside every label (next label, frame, stroke, canvas). */
+  texts.forEach(function (t) {
+    var name = where + ' "' + t.txt + '"';
+    assert.ok(t.wl >= 7 && t.wr <= W - 7, name + ': too close to the canvas edge [' + t.wl.toFixed(1) + ', ' + t.wr.toFixed(1) + ']');
+    var hold = shapes.filter(function (s) { return s.solid && s.l <= t.l && s.r >= t.r && s.t <= t.t && s.b >= t.b; }), last = hold[hold.length - 1];
+    if (last) assert.ok(t.wl - last.l >= 7 && last.r - t.wr >= 7, name + ': too close to its frame [' + (t.wl - last.l).toFixed(1) + ', ' + (last.r - t.wr).toFixed(1) + ']');
+    if (last) assert.ok(t.t - last.t >= 3 && last.b - t.b >= 3, name + ': touches the top or bottom of its frame');
+    var near = shapes.find(function (s) { return s.order > (last ? last.order : 0) && !s.strike && s.p.some(function (q) { return q[0] > t.wl - 7 && q[0] < t.wr + 7 && q[1] > t.t + 1 && q[1] < t.b - 1; }); });
+    assert.ok(!near, name + ': too close to a drawn ' + (near && near.kind));
+  });
+  Object.keys(modes).forEach(function (m) {
+    var on = texts.filter(modes[m]);
+    on.forEach(function (a, i) {
+      on.slice(i + 1).forEach(function (b) {
+        if (a.b <= b.t + 1 || b.b <= a.t + 1) return;
+        var gap = Math.max(b.wl - a.wr, a.wl - b.wr);
+        assert.ok(gap >= 7, where + ' (' + m + '): labels run together "' + a.txt + '" "' + b.txt + '" ' + gap.toFixed(1));
+      });
+    });
+  });
+  return texts;
+}
+function rule91Negatives() {
+  function svg(inner, w) { return '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>'; }
+  function text(x, y, s, extra, size) { return '<text x="' + x + '" y="' + y + '" ' + (extra || 'text-anchor="middle"') + ' font-size="' + (size || 23) + '">' + s + '</text>'; }
+  function pair(enSize, enY, viSize, vi, en) {
+    return '<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="' + (viSize || 23) + '">' + (vi || 'Cạnh đáy') + '</text><text class="en" x="100" y="' + enY + '" text-anchor="middle" font-size="' + enSize + '">' + (en || 'Base side') + '</text></g>';
+  }
+  function bad(s, re) { assert.throws(function () { checkRule91Svg(s, 'neg'); }, re); }
+  checkRule91Svg(svg('<rect width="400" height="120" fill="#fff"/><g transform="translate(100 10)">' + pair(18, 65) + '</g>' + text(40, 40, 'AB')), 'pos');
+  bad(svg(text(385, 56, 'ABCD')), /canvas overflow/);
+  bad(svg(text(15, 56, 'ABCD')), /canvas overflow/);
+  bad(svg(text(200, 15, 'ABCD')), /vertical overflow/);
+  bad(svg(text(200, 117, 'ABCD')), /vertical overflow/);
+  bad(svg('<g transform="translate(180,0)"><g transform="translate(190 0)">' + text(5, 56, 'ABCD', 'text-anchor="start"') + '</g></g>'), /canvas overflow/);
+  bad(svg('<g transform="scale(0.8)">' + text(200, 56, 'AB') + '</g>'), /font-size/);
+  bad(svg(text(200, 56, 'AB', '', 22)), /font-size 22/);
+  bad(svg(pair(17, 65)), /font-size 17/);
+  bad(svg(pair(18, 65, 22)), /font-size 22/);
+  checkRule91Svg(svg(text(200, 56, '42') + '<line class="strike" x1="180" y1="60" x2="220" y2="40"/>'), 'strike');
+  bad(svg(text(200, 56, 'AB') + '<line class="strike" x1="180" y1="60" x2="220" y2="40"/>'), /over a drawn line/);
+  bad(svg(text(200, 56, 'AB') + text(210, 62, 'CD')), /\(vi\): label overlap/);
+  bad(svg(pair(18, 65) + text(100, 72, 'AB')), /\(en\): label overlap/);
+  bad(svg(pair(18, 65) + '<g class="bi-svg"><text class="vi" x="100" y="68" text-anchor="middle" font-size="23">Đường cao</text><text class="en" x="100" y="100" text-anchor="middle" font-size="18">Height</text></g>'), /\(both\): label overlap/);
+  bad(svg(text(200, 56, 'AB') + '<line x1="180" y1="20" x2="220" y2="90"/>'), /over a drawn line/);
+  bad(svg('<polygon points="200,10 100,110 300,110"/>' + text(160, 56, 'D')), /over a drawn polygon/);
+  bad(svg('<polyline points="180,20 200,50 180,90"/>' + text(200, 56, 'AB')), /over a drawn polyline/);
+  bad(svg('<path d="M180,50 H230 V90"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<path d="M 180 20 Q 200 20 210 90"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<rect x="150" y="20" width="60" height="60" fill="#fff"/>' + text(200, 56, 'ABCD')), /over a drawn rect/);
+  bad(svg('<path d="m180 50 h50 v40"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<path d="M160 50 q10 -20 20 0 t20 0 t20 0"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<path d="M180,50 a20,20 0 0 1 40,0" fill="none"/>' + text(200, 46, 'AB')), /over a drawn path/);
+  bad(svg('<g transform="translate(220 50) scale(-1 1) rotate(90)"><line x1="0" y1="-20" x2="0" y2="60"/></g>' + text(200, 56, 'AB')), /over a drawn line/);
+  bad(svg('<g transform="translate(200 50) scale(-1 1)">' + text(0, 0, 'AB') + '</g>'), /mirrored/);
+  bad(svg(text(200, 56, '1,2 N')), /no vi\/en class/);
+  bad(svg(pair(18, 65, 23, '1,2 N', '1,2 N')), /same text twice/);
+  bad(svg(pair(18, 65, 23, 'nặng 1,2 N', 'weighs 1,2 N')), /Vietnamese in EN/);
+  bad(svg(pair(18, 65, 23, 'DE // BC', 'DE // BC')), /same text twice/);
+  bad(svg('<text class="vi" x="200" y="56" text-anchor="middle" font-size="23">DE</text>'), /outside bi-svg/);
+  bad(svg('<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="23">3 N</text></g>'), /without both languages/);
+  bad(svg(text(200, 56, 'Kênh')), /no vi\/en class/);
+  bad(svg(text(200, 56, 'AB'), 480), /width 480/);
+  bad(svg(text(200, 56, '−2') + text(226, 56, '0')), /run together/);   // reads "−20" in the app
+  bad(svg(text(20, 56, 'AB')), /canvas edge/);
+  bad(svg('<rect x="153" y="20" width="94" height="60" fill="#fff"/>' + text(200, 56, 'ABCDEF')), /close to its frame/);
+  bad(svg('<rect x="100" y="20" width="200" height="42" fill="#fff"/>' + text(200, 56, 'AB')), /top or bottom of its frame/);
+  bad(svg(text(200, 56, 'ABCD') + '<line x1="232" y1="20" x2="232" y2="90"/>'), /close to a drawn line/);
+}
+function allSvgs(root) {
+  var figs = [];
+  (function walk(v, trail) {
+    if (!v || typeof v !== 'object') return;
+    Object.keys(v).forEach(function (k) {
+      if (typeof v[k] === 'string' && v[k].indexOf('<svg') === 0) figs.push([trail + '.' + k, v[k]]);
+      else walk(v[k], trail + '.' + ((v[k] && v[k].id) || k));
+    });
+  })(root, 'steps');
+  return figs;
+}
+
+/* ================= The widget with the app's own KL.ui (js/components.js listens to addEventListener(k.slice(2))) on a small DOM ===== */
+function makeDoc() {
+  function El(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.ls = {}; this.className = ''; this.own = ''; this.html = ''; this.value = ''; this.parentNode = null; this.hidden = false; this.disabled = false; this.style = {}; }
+  El.prototype = {
+    get firstChild() { return this.children[0] || null; },
+    get textContent() { return this.own + this.children.map(function (c) { return c.textContent; }).join(''); },
+    set textContent(v) { this.own = String(v); this.children = []; },
+    get innerHTML() { return this.html; },
+    set innerHTML(v) { this.html = String(v); this.children = []; },
+    setAttribute: function (k, v) { this.attrs[k] = String(v); if (k === 'class') this.className = String(v); if (k === 'value') this.value = String(v); if (k === 'disabled') this.disabled = true; },
+    getAttribute: function (k) { return k in this.attrs ? this.attrs[k] : null; },
+    addEventListener: function (k, f) { (this.ls[k] = this.ls[k] || []).push(f); },   // case-sensitive, as in a browser
+    appendChild: function (c) {
+      if (c.tag === '#frag') { c.children.slice().forEach(this.appendChild, this); return c; }
+      this.children.push(c); c.parentNode = this; return c;
+    },
+    removeChild: function (c) { this.children = this.children.filter(function (x) { return x !== c; }); c.parentNode = null; return c; },
+    focus: function () { El.focused = this; },
+    dispatch: function (type) { var me = this; if (me.disabled) return; (this.ls[type] || []).forEach(function (f) { f({ type: type, target: me, currentTarget: me }); }); },
+    all: function (pred, out) { out = out || []; if (pred(this)) out.push(this); this.children.forEach(function (c) { c.all(pred, out); }); return out; },
+    text: function (lang) { return this.hidden || this.className === (lang === 'vi' ? 'en' : 'vi') ? '' : this.own + this.children.map(function (c) { return c.text(lang); }).join(''); }
+  };
+  return {
+    createElement: function (t) { return new El(t); },
+    createElementNS: function (_, t) { return new El(t); },
+    createTextNode: function (s) { var n = new El('#text'); n.own = String(s); return n; },
+    createDocumentFragment: function () { return new El('#frag'); },
+    get activeElement() { return El.focused || null; },
+    getElementById: function () { return null; }, head: new El('head'), body: new El('body'), documentElement: new El('html')
+  };
+}
+/** Any node built with KL.svg.el, as markup (for the rule-91 measure of widget states). */
+function markup(n) {
+  if (n.tag === '#text') return esc(n.own);
+  var a = Object.keys(n.attrs).map(function (k) { return ' ' + k + '="' + esc(n.attrs[k]) + '"'; }).join(''), inner = esc(n.own) + (n.html || '') + n.children.map(markup).join('');
+  return '<' + n.tag + a + (inner || n.tag === 'g' || n.tag === 'text' ? '>' + inner + '</' + n.tag + '>' : '/>');
+}
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+/** The lesson as plain data of this realm. */
+function readLesson() { return JSON.parse(JSON.stringify(load({ lessons: [ID] }).KL.lessons[ID])); }
+/** Mounts the lesson's widget; edit(source) lets a negative case break the file first. */
+function mount(edit) {
+  var env = load({ lessons: [ID] }), KL = env.KL, calls = [];
+  env.ctx.document = makeDoc();
+  env.run('js/i18n.js');
+  env.run('js/svg.js');   // keeps its document from loading time
+  env.run('js/components.js');
+  var src = fs.readFileSync(path.join(env.ROOT, 'lessons', ID, 'widgets.js'), 'utf8');
+  if (edit) { var changed = edit(src); assert.notEqual(changed, src, 'the negative case edits the file'); src = changed; }
+  delete KL.widgets[KL.lessons[ID].steps.explore.widget];   // registerWidget keeps the first one
+  vm.runInContext(src, env.ctx, { filename: 'widgets.js' });
+  var root = env.ctx.document.createElement('div');
+  KL.widgets[KL.lessons[ID].steps.explore.widget](root, { done: function (t) { calls.push(t); } });
+  function byTag(t) { return root.all(function (e) { return e.tag === t; }); }
+  return {
+    root: root, calls: calls, model: KL.widgets[KL.lessons[ID].steps.explore.widget].model, KL: KL,
+    buttons: function () { return byTag('button'); },
+    slider: function () { return byTag('input')[0]; },
+    /** a button found by its data-* values, clicked like a mouse or the space key does */
+    press: function (data) {
+      var b = byTag('button').filter(function (x) { return Object.keys(data).every(function (k) { return x.getAttribute('data-' + k) === data[k]; }); });
+      assert.equal(b.length, 1, 'one button ' + JSON.stringify(data)); b[0].dispatch('click'); return b[0];
+    },
+    role: function (r) { return root.all(function (e) { return e.getAttribute && e.getAttribute('data-role') === r; })[0]; },
+    shown: function (e) { for (; e; e = e.parentNode) if (e.hidden) return false; return true; },
+    /** the picture on screen, as an svg string */
+    svg: function () { var me = this, p = root.all(function (e) { return e.getAttribute && e.getAttribute('data-role') === 'picture' && me.shown(e); })[0]; return '<svg viewBox="' + p.getAttribute('viewBox') + '">' + p.innerHTML + '</svg>'; },
+    says: function (lang) { return root.children.map(function (e) { return e.text(lang); }).filter(Boolean).join(' | '); }
+  };
+}
+/* ================= Reading order: what a pupil has already seen before each question ================= */
+function svgWords(svg, lang) {
+  return Array.from(svg.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)).filter(function (m) { return attr(m[1], 'class') !== (lang === 'vi' ? 'en' : 'vi'); }).map(function (m) { return m[2]; }).join(' · ');
+}
+function wordsIn(v, lang) {
+  var out = [];
+  (function walk(o) {
+    if (o == null) return;
+    if (typeof o === 'string') { if (o.indexOf('<svg') === 0) out.push(svgWords(o, lang)); return; }
+    if (typeof o !== 'object') return;
+    if (typeof o[lang] === 'string') { out.push(o[lang]); return; }
+    Object.keys(o).forEach(function (k) { walk(o[k]); });
+  })(v);
+  return out.join(' · ');
+}
+/** Scenes in the order of the app: hook, explore + widget states, chain links, callout, check, summary, practice, apply. */
+function scenes(lesson, states, lang) {
+  var S = lesson.steps, out = [];
+  function add(name, v, q) { out.push({ name: name, text: typeof v === 'string' ? v : wordsIn(v, lang), q: q || null }); }
+  add('hook', S.hook);
+  add('explore', [S.explore.intro, S.explore.tasks]);
+  states.forEach(function (s, i) { add('widget state ' + i, s[lang]); });
+  S.why.blocks.forEach(function (b, i) {
+    if (b.type === 'chain') b.items.forEach(function (it, j) { add('chain ' + (j + 1), it); });
+    else add(b.question ? b.question.id : 'why ' + i, b.question || b, b.question);
+  });
+  S.summary.keyPoints.forEach(function (k, i) { add('key point ' + (i + 1), k); });
+  add('summary', [S.summary.figure, S.summary.links]);
+  S.practice.questions.concat(S.apply.questions).forEach(function (q) { add(q.id, q, q); });
+  return out;
+}
+function plain(s) { return s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1').replace(/(?<!(?<!\d)0)(?<=\d),(?=\d{3}(?!\d))/g, '').replace(/(\d),(\d)/g, '$1.$2').replace(/\s+/g, ' ').toLowerCase(); }
+function numbersIn(s) {   // "1 000" is a thousand in VI, "1,000" in EN; any other comma is the Vietnamese decimal comma
+  s = s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
+  return Array.from(plain(s).matchAll(/(?<![\d.])\d+(?:\.\d+)?/g), function (m) { return Number(m[0]); });
+}
+function right(q, lang) { return q.options.find(function (o) { return o.correct; }).text[lang]; }
+function grams(s) { var w = plain(s).replace(/[.,:;?!“”"()]/g, ' ').split(/\s+/).filter(Boolean); return w.slice(2).map(function (_, i) { return w.slice(i, i + 3).join(' '); }); }
+var UNIT = { vi: '%', en: '%' };
+/** Lists every question whose result, or whose whole set of given numbers, was already seen earlier (a figure, a widget state, a chain
+ *  line, a callout, another question with its feedback and explanation), or whose right option copies a sentence already read. */
+function seenBefore(lesson, states, skipData) {   // skipData(scene, question): pairs whose shared numbers mean nothing
+  var bad = [];
+  ['vi', 'en'].forEach(function (lang) {
+    var list = scenes(lesson, states, lang);
+    list.forEach(function (sc, i) {
+      var q = sc.q; if (!q || !(q.type === 'mcq' || q.type === 'numeric')) return;
+      var fig = q.figure ? svgWords(q.figure.svg, lang) + ' ' + q.figure.alt[lang] : '', own = plain(q.prompt[lang] + ' ' + fig), given = Array.from(new Set(numbersIn(q.prompt[lang])));
+      var ans = q.type === 'numeric' ? String(q.answer) : plain(right(q, lang)), g = q.type === 'numeric' ? [] : grams(ans);
+      var re = q.type === 'numeric' ? new RegExp('(?:[=≈] ?' + ans.replace('.', '\\.') + '(?![\\d.])|(?<![\\d.])' + ans.replace('.', '\\.') + ' ?' + (q.unit || UNIT)[lang].toLowerCase() + '(?![a-zà-ỹ/]))') : null;
+      function has(t) { return re ? re.test(t) : t.includes(ans); }
+      if (has(own)) bad.push(lang + ' ' + q.id + ' prints its own answer');
+      list.slice(0, i).forEach(function (old) {
+        var t = plain(old.text), nums = numbersIn(old.text), og = grams(old.text);
+        if (has(t)) bad.push(lang + ' ' + q.id + ': "' + ans + '" already in ' + old.name);
+        else if (g.length >= 3 && g.filter(function (x) { return og.includes(x); }).length / g.length >= 0.6) bad.push(lang + ' ' + q.id + ': option copied from ' + old.name);
+        if (!(skipData && skipData(old.name, q.id)) && given.length >= 2 && given.every(function (n) { return nums.includes(n); })) bad.push(lang + ' ' + q.id + ': data ' + given.join(', ') + ' already in ' + old.name);
+      });
+    });
+  });
+  return bad;
+}
+function checkSeenBefore(lesson, states, id, skipData, allowed) {
+  assert.deepEqual(seenBefore(lesson, states, skipData).filter(function (m) { return !(allowed && allowed.test(m)); }), []);   // allowed: a named coincidence of numbers
+  /* negative cases: a result in a widget line, the right option in a chain line */
+  var Q = questions(lesson), ans = { vi: right(Q[id], 'vi'), en: right(Q[id], 'en') };
+  assert.ok(seenBefore(lesson, states.concat([ans])).some(function (m) { return m.includes(id) && /already in widget/.test(m); }), 'negative: result shown by the widget');
+  var copy = JSON.parse(JSON.stringify(lesson));
+  copy.steps.why.blocks.find(function (b) { return b.items; }).items[0].text = ans;
+  assert.ok(seenBefore(copy, states).some(function (m) { return m.includes(id) && /already in chain 1/.test(m); }), 'negative: right option printed in the chain');
+}
+
+function questions(lesson) {
+  var all = lesson.steps.why.blocks.filter(function (b) { return b.question; }).map(function (b) { return b.question; }).concat(lesson.steps.practice.questions, lesson.steps.apply.questions), by = {};
+  all.forEach(function (q) { by[q.id] = q; });
+  return by;
+}
+/** Sorted numbers of a text; "9 giờ" and "9:00", "10 giờ 17 phút" and "10:17" are the same time. */
+function clocks(s) { return numbersIn(s.replace(/(\d+):00/g, '$1').replace(/(\d+):(\d\d)/g, '$1 h $2')).sort(function (a, b) { return a - b; }); }
+function wordCount(s) { return s.split(/\s+/).filter(Boolean).length; }
+/** One correct option at its fixed place, options all different, numbers equal in VI and EN, prompts and lines short. */
+function checkQuestions(lesson, places) {
+  var Q = questions(lesson);
+  Object.keys(places).forEach(function (id) {
+    var q = Q[id];
+    assert.deepEqual(q.options.map(function (o) { return !!o.correct; }), q.options.map(function (_, i) { return i === places[id]; }), id + ' correct place');
+    ['vi', 'en'].forEach(function (l) { assert.equal(new Set(q.options.map(function (o) { return o.text[l]; })).size, q.options.length, id + ' options differ'); });
+  });
+  Object.keys(Q).forEach(function (id) {
+    var q = Q[id];
+    assert.deepEqual(clocks(q.prompt.vi), clocks(q.prompt.en), id + ' same numbers in VI and EN');
+    (q.options || []).forEach(function (o, i) { assert.deepEqual(clocks(o.text.vi), clocks(o.text.en), id + ' option ' + i); });
+    assert.ok(wordCount(q.prompt.vi) <= 45 && wordCount(q.prompt.en) <= 45, id + ' prompt ' + wordCount(q.prompt.vi) + '/' + wordCount(q.prompt.en));
+  });
+  lesson.steps.why.blocks.forEach(function (b) { (b.items || []).forEach(function (it) { assert.ok(wordCount(it.text.vi) <= 24 && wordCount(it.text.en) <= 26, 'chain line: ' + it.text.vi); }); });
+  return Q;
+}
+/** Correct option the only longest in at most half of the questions, the only shortest in at most a third, in each language. */
+function checkBalance(lesson) {
+  var Q = questions(lesson), qs = Object.keys(Q).map(function (k) { return Q[k]; }).filter(function (q) { return q.type === 'mcq'; });
+  ['vi', 'en'].forEach(function (l) {
+    var long = 0, short = 0;
+    qs.forEach(function (q) {
+      var len = right(q, l).length, rest = q.options.filter(function (o) { return !o.correct; }).map(function (o) { return o.text[l].length; });
+      if (rest.every(function (r) { return r < len; })) long++;
+      if (rest.every(function (r) { return r > len; })) short++;
+    });
+    assert.ok(long <= qs.length / 2 && short <= qs.length / 3, l + ' option lengths: longest ' + long + ', shortest ' + short + ' of ' + qs.length);
+  });
+}
+
+
+  return { makeDoc, attr, num, checkRule91Svg, rule91Negatives, allSvgs, markup, readLesson, mount, seenBefore, checkSeenBefore, checkQuestions, checkBalance, questions, wordCount, numbersIn, plain, svgWords, right };
+}());
+
 const WIDGET = 'b6-cells/cell-builder';
 const { KL } = load({ lessons: [ID] });
 const M = KL.widgets[WIDGET].model;
@@ -124,7 +535,7 @@ const onPart = (S, part, p) => {
   }
 };
 const LABEL_PART = { 'màng tế bào': 'membrane', 'tế bào chất': 'cytoplasm', 'nhân': 'nucleus', 'vật chất di truyền': 'dna', 'vùng nhân': 'nucleoid',
-  'thành tế bào': 'wall', 'lục lạp': 'chloro', 'không bào lớn': 'vacuole', 'nhân / vùng nhân': 'nucleus' };
+  'thành tế bào': 'wall', 'lục lạp': 'chloro', 'không bào lớn': 'vacuole', 'màng nhân': 'nucleus-ring' };
 const LEADER_RE = /<line class="leader" x1="([-\d.]+)" y1="([-\d.]+)" x2="([-\d.]+)" y2="([-\d.]+)"[^>]*\/>(?:<circle[^>]*\/>)?<g class="bi-svg"><text class="vi"[^>]*>([^<]*)<\/text>/g;
 
 /* ---------- every figure of the lesson ---------- */
@@ -138,7 +549,7 @@ const figures = [];
 const [lifePic, jobsPic, shapesPic, sizesPic] = chains[0].items.map(svgOf);
 const [membranePic, cytoPic, nucleusPic, proEuPic] = chains[1].items.map(svgOf);
 const [pairPic, wallPic, chloroPic, vacuolePic] = chains[2].items.map(svgOf);
-const namPic = svgOf(checks[2].figure);
+const onionPic = svgOf(checks[2].figure);
 const rootPic = svgOf(apply.find((q) => q.id === 'b6-cl-apply-root-cell').figure);   // nguồn mở đợt 3: a root cell, no chloroplasts
 const hookPic = svgOf(steps.hook.figure);
 const mapPic = svgOf(steps.summary.figure);
@@ -150,7 +561,7 @@ const cards = steps.review.cards;
 test('the lesson validates, has the expected id, version and structure', () => {
   same([...KL.validate.lesson(lesson)], []);
   assert.equal(lesson.id, ID);
-  assert.equal(lesson.version, 5);   // 12/12/2026: nguồn mở đợt 3
+  assert.equal(lesson.version, 6);   // NC-NEON-62
   same(blocks.map((b) => b.type + (b.kind ? ':' + b.kind : '')), [
     'text', 'chain', 'check', 'callout:myth', 'callout:warning', 'chain', 'check', 'callout:myth', 'chain', 'check', 'callout:myth', 'callout:model']);
   assert.ok(blocks.length <= 14, 'at most 14 blocks in step 3');
@@ -173,14 +584,13 @@ test('manifest: grade 6 biology, no prerequisites, leads to b6-cell-division, re
   assert.ok(KL.nodes['b6-cell-division'].prerequisites.includes(ID), 'the next lesson needs this one');
 });
 
-test('summary.links include b6-cell-division and b7-photosynthesis, both real lessons; the review card names the next lesson', () => {
+test('summary.links include b6-cell-division and b7-photosynthesis, both real lessons; the review card points to the next lesson', () => {
   const ids = steps.summary.links.map((l) => l.lesson);
   assert.ok(ids.includes('b6-cell-division'));
   assert.ok(ids.includes('b7-photosynthesis'));
   steps.summary.links.forEach((l) => { assert.ok(KL.nodes[l.lesson], l.lesson + ' is in the manifest'); bi(l.note, 'link note ' + l.lesson); });
   const card = cards.find((c) => c.id === 'to-division');
-  assert.match(card.back.vi, /Sự lớn lên và sinh sản/);
-  assert.match(card.back.en, /grow and divide|grow and reproduce|growth/i);
+  same([card.front.vi, card.back.vi, card.front.en, card.back.en], ['Nhờ đâu cơ thể con lớn lên?', 'Tế bào lớn lên rồi phân chia, số tế bào tăng. Bài sau học kĩ hơn.', 'What makes your body grow?', 'Cells grow, then divide, so there are more of them. The next lesson explains how.']);
 });
 
 test('safety: step 3 has a warning callout that tells the child to work with "bố mẹ hoặc thầy cô" (glass slides, strong light)', () => {
@@ -392,26 +802,22 @@ test('needsMicroscope: bacteria, animal and plant cells yes; fish egg (1 mm = 1 
   assert.equal(M.needsMicroscope('nothing'), false);
 });
 
-test('rulerX: 1 µm -> 40, 100 µm -> 180, 1 cm -> 320; a power of ten is 70 px', () => {
-  assert.equal(M.rulerX(1), 40);
-  assert.equal(M.rulerX(10), 110);
-  assert.equal(M.rulerX(100), 180);
-  assert.equal(M.rulerX(1000), 250);
-  assert.equal(M.rulerX(10000), 320);
-  for (let e = 0; e < 4; e++) assert.equal(M.rulerX(10 ** (e + 1)) - M.rulerX(10 ** e), 70, 'decade ' + e);
+test('rulerX: 1 µm -> 36, 100 µm -> 252, 1 mm -> 360; a power of ten is 108 px', () => {
+  same([1, 10, 100, 1000].map(M.rulerX), [36, 144, 252, 360]);
+  for (let e = 0; e < 3; e++) assert.equal(M.rulerX(10 ** (e + 1)) - M.rulerX(10 ** e), 108, 'decade ' + e);
 });
 
-test('rulerX is strictly increasing over 1 µm .. 1 cm', () => {
+test('rulerX is strictly increasing over 1 µm .. 1 mm', () => {
   let prev = -Infinity;
-  for (let um = 1; um <= 10000; um *= 1.03) { const x = M.rulerX(um); assert.ok(x > prev, 'at ' + um); prev = x; }
+  for (let um = 1; um <= 1000; um *= 1.03) { const x = M.rulerX(um); assert.ok(x > prev, 'at ' + um); prev = x; }
   let prev2 = -Infinity;
-  for (let um = 1; um <= 10000; um += 7) { const x = M.rulerX(um); assert.ok(x >= prev2, 'non-decreasing at ' + um); prev2 = x; }
+  for (let um = 1; um <= 1000; um += 7) { const x = M.rulerX(um); assert.ok(x >= prev2, 'non-decreasing at ' + um); prev2 = x; }
 });
 
 test('rulerX is logarithmic: equal ratios give equal steps (and a linear scale would not)', () => {
   [2, 3, 10, 100].forEach((r) => {
-    const step = 70 * Math.log10(r);
-    [1, 1.5, 4, 10, 37, 100].forEach((um) => { if (um * r <= 10000) near(M.rulerX(um * r) - M.rulerX(um), step, 0.11, 'x' + r + ' from ' + um); });
+    const step = 108 * Math.log10(r);
+    [1, 1.5, 4, 10, 37, 100].forEach((um) => { if (um * r <= 1000) near(M.rulerX(um * r) - M.rulerX(um), step, 0.11, 'x' + r + ' from ' + um); });
   });
   // 10 -> 100 is as wide as 100 -> 1000; a linear scale would make the second 10 times wider
   assert.equal(M.rulerX(100) - M.rulerX(10), M.rulerX(1000) - M.rulerX(100));
@@ -511,7 +917,6 @@ test('every part of every cell is inside its own drawing: anchors land on the pa
 test('every figure that draws a cell obeys the biology: parts per cell, counted by class', () => {
   let nCells = 0;
   figures.forEach(({ where, fig }) => {
-    const isNam = fig.svg === namPic;
     cellsOf(fig.svg).forEach((c, i) => {
       nCells += 1;
       const w = where + ' cell ' + i + ' (' + c.kind + ')';
@@ -526,8 +931,7 @@ test('every figure that draws a cell obeys the biology: parts per cell, counted 
         assert.ok(!has('wall'), w + ' animal cells have no wall');
         assert.ok(!has('vacuole') && !has('nucleoid'), w);
         assert.ok(has('nucleus') && has('mito') && nRing(c.svg) === 1, w);
-        if (isNam) assert.equal(nPart(c.svg, 'chloro'), 2, 'Nam draws two chloroplasts in an animal cell on purpose');
-        else assert.ok(!has('chloro'), w + ' animal cells have no chloroplast');
+        assert.ok(!has('chloro'), w + ' animal cells have no chloroplast');
       } else {
         assert.equal(c.kind, 'bacteria');
         assert.ok(has('nucleoid'), w + ' bacterium has a nucleoid');
@@ -535,13 +939,13 @@ test('every figure that draws a cell obeys the biology: parts per cell, counted 
         assert.ok(!has('nucleus') && !has('mito') && !has('chloro') && !has('vacuole'), w);
       }
     });
-    // chloroplasts and walls only ever sit inside a plant cell (or Nam's wrong drawing)
+    // chloroplasts and walls only ever sit inside a plant cell (no picture of the lesson puts them in an animal cell)
     const inPlant = cellsOf(fig.svg).filter((c) => c.kind === 'plant');
-    assert.equal(nPart(fig.svg, 'chloro'), inPlant.reduce((s, c) => s + nPart(c.svg, 'chloro'), 0) + (isNam ? 2 : 0), where + ' every chloroplast is in a plant cell');
+    assert.equal(nPart(fig.svg, 'chloro'), inPlant.reduce((s, c) => s + nPart(c.svg, 'chloro'), 0), where + ' every chloroplast is in a plant cell');
     assert.equal(nPart(fig.svg, 'wall'), inPlant.reduce((s, c) => s + nPart(c.svg, 'wall'), 0), where + ' every wall is round a plant cell');
-    assert.equal(nRing(fig.svg), cellsOf(fig.svg).filter((c) => c.kind !== 'bacteria').length, where + ' one nuclear ring per eukaryotic cell, none for bacteria');
+    assert.equal(nRing(fig.svg), fig.svg === onionPic ? 1 : cellsOf(fig.svg).filter((c) => c.kind !== 'bacteria').length, where + ' one nuclear ring per eukaryotic cell, none for bacteria');
   });
-  assert.ok(nCells >= 20, nCells + ' cells checked');
+  assert.ok(nCells >= 19, nCells + ' cells checked');
 });
 
 test('which cells each figure shows (read from the drawing code: leaf/human are small "mini" cells, not cell groups)', () => {
@@ -559,7 +963,7 @@ test('which cells each figure shows (read from the drawing code: leaf/human are 
   same(kinds(wallPic), ['plant']);
   same(kinds(chloroPic), ['plant']);
   same(kinds(vacuolePic), ['plant']);
-  same(kinds(namPic), ['animal']);
+  same(kinds(onionPic), []);   // drawn part by part: its outer edge is the question
   same(kinds(mapPic), ['animal', 'bacteria', 'animal', 'animal', 'plant']);
   same(kinds(applyPic), []);
 });
@@ -600,14 +1004,23 @@ test('figure: "every organism is made of cells": 13 small cells (6 leaf cells wi
   });
 });
 
-test("figure: Nam's drawing (question c-chloro): a skin cell with 2 chloroplasts and 0 cell walls", () => {
-  same([nPart(namPic, 'chloro'), nPart(namPic, 'wall'), nRing(namPic), nPart(namPic, 'mito')], [2, 0, 1, 3]);
-  const q = checks[2];
-  assert.match(q.prompt.vi, /hai lục lạp/);
-  assert.match(q.prompt.en, /two green chloroplasts/);
-  assert.equal(nPart(namPic, 'chloro'), 2, 'the number in the question matches the drawing');
-  const s = shapes(namPic);
-  s.chloro.forEach((e) => assert.ok(s.nucleus && Math.hypot(e.cx - s.nucleus.cx, e.cy - s.nucleus.cy) > s.nucleus.r, 'chloroplasts are in the cytoplasm, not inside the nucleus'));
+test('figure: onion-scale cell (question c-chloro): one nucleus, 3 mitochondria, no chloroplast; the dashed edge does not show the wall', () => {
+  same([nRing(onionPic), nPart(onionPic, 'mito'), nPart(onionPic, 'chloro'), nPart(onionPic, 'wall'), nPart(onionPic, 'membrane')], [1, 3, 0, 0, 0]);
+  assert.match(onionPic, /class="edge-open"[^>]*stroke-dasharray/);
+  const q = checks[2], shown = H.svgWords(onionPic, 'vi') + H.svgWords(onionPic, 'en') + q.figure.alt.vi + q.figure.alt.en;
+  assert.doesNotMatch(shown, /thành|wall|màng|membrane|thực vật|plant/i, 'nothing about the wall in the picture or its alt');
+  assert.match(q.prompt.vi, /vảy hành có nhân, có ti thể, không có lục lạp/);
+  // which of the three offered parts does an animal cell lack?
+  const PART = { 'A cell wall outside the membrane': 'wall', 'A membrane around the nucleus': 'nucleus', 'Cytoplasm inside the membrane': 'cytoplasm' };
+  q.options.forEach((o) => assert.equal(o.correct === true, !REQ.animal.includes(PART[o.text.en]) && REQ.plant.includes(PART[o.text.en]), o.text.en));
+});
+
+test('chloroplasts: nowhere does the lesson say that only plants have them; algae are named', () => {
+  const all = JSON.stringify(H.readLesson()) + widgetSrc;
+  const bad = /[Cc]hỉ (?:có ở )?(?:tế bào )?thực vật (?:mới )?có lục lạp|[Ll]ục lạp chỉ có ở|[Oo]nly plants (?:have|can have) chloroplasts|[Cc]hloroplasts (?:belong|are) only/;
+  assert.doesNotMatch(all, bad);
+  assert.match('Chỉ thực vật mới có lục lạp', bad);   // negative case: the old sentence
+  assert.match(checks[2].explain.vi, /tảo/); assert.match(checks[2].explain.en, /algae/);
 });
 
 test('figure: shapes of cells: the plant cell and the bacterium are the only ones with a wall / nucleoid; a skin and a nerve cell are small cells', () => {
@@ -625,7 +1038,7 @@ test('figure: the "jobs of a cell" picture shows one big cell and two small daug
   cs.forEach((c) => assert.equal(nRing(c.svg), 1));
 });
 
-test('figure: the summary map has 5 cells, and its cell on the top has 3 label lines (membrane, cytoplasm, nucleus / nucleoid)', () => {
+test('figure: the summary map has 5 cells, and its cell on the top has 3 label lines (membrane, cytoplasm, nucleus)', () => {
   assert.equal(count(mapPic, /class="cell cell-/g), 5);
   assert.equal(count(mapPic, /class="leader"/g), 3);
   assert.equal(nPart(mapPic, 'chloro'), 6);
@@ -651,7 +1064,7 @@ test('every label line ends on the part it names (parsed from the figure: line e
       const hit = cells.filter((c) => onPart(c.S, part, p));
       assert.ok(hit.length > 0, where + ': the line for "' + label + '" ends at ' + p + ' which is not on a ' + part);
       if (part === 'nucleoid') hit.forEach((c) => assert.equal(c.kind, 'bacteria', where + ' a nucleoid belongs to a bacterium'));
-      if (part === 'nucleus' || part === 'dna') hit.forEach((c) => assert.notEqual(c.kind, 'bacteria', where + ' a bacterium has no nucleus'));
+      if (part === 'nucleus' || part === 'dna' || part === 'nucleus-ring') hit.forEach((c) => assert.notEqual(c.kind, 'bacteria', where + ' a bacterium has no nucleus'));
       if (part === 'wall' || part === 'chloro' || part === 'vacuole') hit.forEach((c) => assert.equal(c.kind, 'plant', where + ' ' + part + ' is a plant part'));
     });
   });
@@ -668,35 +1081,34 @@ test('every label line in a cell figure has a vi + en label right after it (no s
 });
 
 /* ---------- the size ruler ---------- */
-test('draw.ruler: 5 ticks at 1 µm, 10 µm, 100 µm, 1 mm, 1 cm (x = 40 + 70 log10), equal 70 px apart; zones split at 0.1 mm', () => {
+test('draw.ruler: 4 ticks at 1 µm, 10 µm, 100 µm, 1 mm (x = 36 + 108 log10), equal steps; zones split at 0.1 mm; the bare ruler has neither zones nor bars', () => {
   const svg = M.draw.ruler(100);
-  const want = [['1 µm', 1], ['10 µm', 10], ['100 µm', 100], ['1 mm', 1000], ['1 cm', 10000]];
+  const want = [['1 µm', 1], ['10 µm', 10], ['100 µm', 100], ['1 mm', 1000]];
   same(M.draw.TICKS.map((t) => t[1]), want.map((w) => w[0]));
   want.forEach(([label, um], i) => {
-    const x = 40 + 70 * Math.log10(um);
+    const x = 36 + 108 * i;
+    assert.equal(x, 36 + 108 * Math.log10(um));
     assert.equal(count(svg, new RegExp('<line x1="' + x + '" y1="92" x2="' + x + '" y2="108"', 'g')), 1, label + ' tick at ' + x);
-    assert.equal(count(svg, new RegExp('x="' + x + '"[^>]*y="128"[^>]*>' + label + '<', 'g')), 1, label + ' label under the tick');
-    assert.equal(x, 40 + 70 * i);
+    const t = svg.match(new RegExp('<text x="(\\d+)"[^>]*>' + label + '<'));
+    assert.ok(Math.abs(+t[1] - x) <= 2, label + ' label under the tick');
   });
   const micro = svg.match(/<rect class="zone-micro" x="(\d+)" y="\d+" width="([\d.]+)"/), eye = svg.match(/<rect class="zone-eye" x="([\d.]+)" y="\d+" width="([\d.]+)"/);
-  same([+micro[1], +micro[2]], [30, 150]);
-  same([+eye[1], +eye[2]], [180, 192]);
-  assert.equal(+micro[1] + +micro[2], +eye[1], 'the microscope zone ends exactly where the eye zone starts: 100 µm');
+  assert.equal(+micro[1] + +micro[2], +eye[1], 'the microscope zone ends exactly where the eye zone starts');
+  assert.equal(+eye[1], M.rulerX(100));
+  assert.doesNotMatch(M.draw.ruler(100, null, { bare: true }), /zone-|size-mark/);
 });
 
 test('draw.ruler: size marks cover the right ranges (bacteria 1-10, cell 10-100 shown once, egg a dot at 1 mm); the highlighted one is red', () => {
   const marks = (svg) => [...svg.matchAll(/class="size-mark size-(\w+)" ([^>]*)fill="([^"]+)"/g)].map((r) => ({ id: r[1], attrs: r[2], fill: r[3] }));
   const none = marks(M.draw.ruler(100));
   same(none.map((m) => m.id), ['bacteria', 'animal', 'egg'], 'plant cell not drawn twice');
-  const bact = none[0].attrs, anim = none[1].attrs, egg = none[2].attrs;
-  assert.match(bact, /x="40" y="76" width="70"/);
-  assert.match(anim, /x="110" y="76" width="70"/);
-  assert.match(egg, /cx="250" cy="82" r="7"/);
-  none.forEach((m) => assert.notEqual(m.fill, '#dc2626'));
-  ['bacteria', 'animal', 'egg'].forEach((id) => {
-    const hi = marks(M.draw.ruler(100, id));
-    hi.forEach((m) => assert.equal(m.fill === '#dc2626', m.id === id, id + ' highlighted: ' + m.id));
+  [[none[0], 1, 10], [none[1], 10, 100]].forEach(([m, a, b]) => {   // a gap of 2 px at each end keeps the bars apart
+    const x = H.num(m.attrs, 'x'), w = H.num(m.attrs, 'width');
+    near(x, M.rulerX(a), 2, m.id); near(x + w, M.rulerX(b), 2, m.id);
   });
+  assert.equal(H.num(none[2].attrs, 'cx'), M.rulerX(1000));
+  none.forEach((m) => assert.notEqual(m.fill, '#dc2626'));
+  ['bacteria', 'animal', 'egg'].forEach((id) => marks(M.draw.ruler(100, id)).forEach((m) => assert.equal(m.fill === '#dc2626', m.id === id, id + ' highlighted: ' + m.id)));
   same(marks(M.draw.ruler(100, 'plant')).map((m) => m.id), ['bacteria', 'plant', 'egg'], 'plant highlighted instead of animal');
   same(marks(M.draw.ruler(100, null, { only: ['egg'] })).map((m) => m.id), ['egg']);
 });
@@ -706,19 +1118,14 @@ test('figure: the sizes picture (key point 5): its three label lines end on the 
   assert.equal(kp[4], svg);
   const lines = [...svg.matchAll(/<line class="leader" x1="([-\d.]+)" y1="([-\d.]+)" x2="([-\d.]+)" y2="([-\d.]+)"/g)].map((r) => ({ x: +r[3], y: +r[4] }));
   assert.equal(lines.length, 3);
-  const bars = [...svg.matchAll(/<rect class="size-mark size-(\w+)" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="12"/g)].map((r) => ({ id: r[1], x: +r[2], y: +r[3], w: +r[4] }));
+  const bars = [...svg.matchAll(/<rect class="size-mark size-(\w+)" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="14"/g)].map((r) => ({ id: r[1], x: +r[2], y: +r[3], w: +r[4] }));
   const dot = svg.match(/<circle class="size-mark size-egg" cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/);
   const b = bars.find((x) => x.id === 'bacteria'), c = bars.find((x) => x.id === 'animal');
-  assert.ok(lines[0].x >= b.x && lines[0].x <= b.x + b.w, 'bacteria line is over the bacteria bar');
-  assert.ok(lines[1].x >= c.x && lines[1].x <= c.x + c.w, 'cell line is over the cell bar');
-  assert.ok(lines[0].x < lines[1].x && lines[1].x < lines[2].x, 'left to right: bacteria, cells, egg');
   assert.ok(Math.abs(lines[0].y - b.y) <= 4 && Math.abs(lines[1].y - c.y) <= 4, 'lines stop at the bars');
   assert.ok(Math.hypot(lines[2].x - +dot[1], lines[2].y - +dot[2]) <= +dot[3] + 4, 'egg line stops at the egg dot');
-  // each line points at the middle (in log scale) of its range
-  near(lines[0].x, M.rulerX(Math.sqrt(1 * 10)), 0.2);
+  near(lines[0].x, M.rulerX(Math.sqrt(1 * 10)), 0.2);      // the middle (in log scale) of each range
   near(lines[1].x, M.rulerX(Math.sqrt(10 * 100)), 0.2);
-  // labels
-  [['vi khuẩn', 'bacteria'], ['tế bào người, cây', 'human, plant cells'], ['trứng cá', 'fish egg'], ['cần kính hiển vi', 'needs a microscope'], ['mắt thường thấy', 'seen by the eye']].forEach(([v, e]) => {
+  [['vi khuẩn', 'bacteria'], ['tế bào người, cây', 'human, plant cells'], ['trứng cá', 'fish egg'], ['kính hiển vi', 'microscope'], ['mắt thường', 'naked eye']].forEach(([v, e]) => {
     assert.ok(svg.includes('>' + v + '<') && svg.includes('>' + e + '<'), v);
   });
 });
@@ -761,14 +1168,14 @@ test('the correct options say the right biology (chosen from the cell facts, not
   const right = (q) => q.options.find((o) => o.correct).text;
   assert.match(right(checks[0]).en, /1 mm/);                                      // fish egg ~ 1 mm, bigger than 0.1 mm
   assert.match(right(checks[1]).vi, /nhân sơ/); assert.match(right(checks[1]).en, /prokaryotic/i);
-  assert.match(right(checks[2]).vi, /không có lục lạp/); assert.match(right(checks[2]).en, /no chloroplasts/i);
+  assert.match(right(checks[2]).vi, /^Thành tế bào/); assert.match(right(checks[2]).en, /cell wall/i);
   assert.match(right(practice[1]).vi, /vẫn có màng tế bào/); assert.match(right(practice[1]).en, /cell membrane/i);
   assert.match(right(practice[2]).vi, /Mềm oặt/); assert.match(right(practice[2]).en, /floppy|limp|soft/i);
-  assert.match(right(practice[3]).vi, /trứng cá/); assert.match(right(practice[3]).en, /fish egg/i);
+  assert.match(right(practice[3]).vi, /hạt phấn/); assert.match(right(practice[3]).en, /pollen/i);
   assert.match(right(apply[0]).vi, /Thành tế bào/); assert.match(right(apply[0]).en, /cell wall/i);
   assert.match(right(apply[1]).vi, /hộp/);
   assert.match(right(apply[2]).vi, /Lục lạp/); assert.match(right(apply[2]).en, /chloroplast/i);
-  assert.match(right(apply[3]).vi, /Vi khuẩn.*nhỏ/); assert.match(right(apply[3]).en, /too small|tiny/i);
+  assert.match(right(apply[3]).vi, /thoát ra, vi khuẩn chết/); assert.match(right(apply[3]).en, /leak out and it dies/i);
   // wrong options must not be the same biology
   assert.ok(!checks[1].options.find((o) => /nhân thực/.test(o.text.vi) && o.correct), 'eukaryotic is not the answer to "no nuclear membrane"');
   assert.match(checks[1].options[1].text.en, /[Ee]ukaryotic/);
@@ -810,7 +1217,19 @@ test('p-size-order: bacterium < human skin cell < fish egg < hummingbird, worked
   assert.ok(M.size('bacteria').max <= M.size('animal').min);
   assert.ok(M.size('animal').max < M.size('egg').min);
   bi(q.wrongFeedback, 'wrongFeedback'); bi(q.explain, 'explain');
-  assert.match(q.wrongFeedback.vi, /vài µm/); assert.match(q.wrongFeedback.vi, /10–100 µm/); assert.match(q.wrongFeedback.vi, /1 mm/);
+  // help after a wrong order names no thing and no size
+  same(q.wrongFeedback, { vi: 'So từng cặp, nhớ đổi về cùng một đơn vị trước.', en: 'Compare them in pairs, after changing to the same unit.' });
+  assert.doesNotMatch(q.prompt.vi + q.prompt.en, /cuối|chim|last|bird/i, 'the prompt does not place any item');
+});
+
+test('p-which-eye: through a 10x glass only the pollen grain reaches the 0.1 mm the eye needs', () => {
+  const q = practice[3], size = (o) => +o.text.en.match(/([\d.]+) mm/)[1];
+  same(q.options.map(size), [0.03, 0.005, 0.008, 0.002]);
+  same(q.options.map((o) => +o.text.vi.match(/([\d,]+) mm/)[1].replace(',', '.')), q.options.map(size));
+  same(q.options.map((o) => +(size(o) * 10).toFixed(3)), [0.3, 0.05, 0.08, 0.02]);
+  q.options.forEach((o) => assert.equal(o.correct === true, size(o) * 10 >= M.EYE_UM / 1000, o.text.en));
+  q.options.slice(1).forEach((o) => assert.doesNotMatch(o.feedback.vi + o.feedback.en, /0[.,]0[258]\b/, 'a wrong answer is not worked out for the pupil'));
+  assert.match(q.prompt.vi, /gấp 10 lần/); assert.match(q.prompt.en, /10 times bigger/);
 });
 
 test('p-cells-in-mm: 1 mm = 1 000 µm, so 1 000 / 50 = 20 leaf cells in a row; the wrong answers are the classic slips', () => {
@@ -836,8 +1255,7 @@ test('p-cells-in-mm: 1 mm = 1 000 µm, so 1 000 / 50 = 20 leaf cells in a row; t
   assert.match(q.commonErrors.find((e) => e.value === 2).feedback.vi, /100 µm/);
   assert.match(q.commonErrors.find((e) => e.value === 200).feedback.vi, /10 000 µm/);
   bi(q.wrongFeedback, 'wrongFeedback'); bi(q.unit, 'unit');
-  // 1 mm and 1 cm in the ruler: 1 cm = 10 mm = 10 000 µm
-  assert.equal(M.draw.TICKS[3][0], 1000); assert.equal(M.draw.TICKS[4][0], 10000);
+  assert.equal(M.draw.TICKS[3][0], 1000);   // the 1 mm mark of the ruler
 });
 
 test('question kinds are a mix of the lesson-design kinds (explain, find-error, what-if, predict, compute, real-world)', () => {
@@ -850,9 +1268,7 @@ test('the numbers in the text agree with the model: bacteria 1-10 µm, cells 10-
   const ranges = new Set((text.match(/\d+[–-]\d+ µm/g) || []));
   ranges.forEach((r) => assert.ok(['1–10 µm', '10–100 µm', '1–100 µm'].includes(r), 'unexpected size range ' + r));
   assert.ok(ranges.has('1–10 µm') && ranges.has('10–100 µm'));
-  assert.match(practice[3].options[1].feedback.vi, /1–10 µm/);
-  assert.match(practice[3].options[2].feedback.vi, /10–100 µm/);
-  assert.match(apply[3].options[0].feedback.vi, /1–10 µm/);
+  assert.doesNotMatch(JSON.stringify(practice[3]), /µm/, 'the new sizes question stays in mm');
   assert.equal(M.size('bacteria').min + '–' + M.size('bacteria').max + ' µm', '1–10 µm');
   assert.equal(M.size('animal').min + '–' + M.size('animal').max + ' µm', '10–100 µm');
   assert.equal(M.EYE_UM / 1000, 0.1, '100 µm = 0.1 mm');
@@ -900,279 +1316,222 @@ test('explore: the widget is registered and its five tasks match the ctx.done ca
   bi(steps.explore.intro, 'intro');
 });
 
-function fakeDocument() {
-  class Node {
-    constructor(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.parent = null; this.listeners = {}; this.style = {}; this._html = ''; this.hidden = false; this.disabled = false; }
-    get firstChild() { return this.children[0] || null; }
-    get className() { return this.attrs.class || ''; }
-    set className(v) { this.attrs.class = String(v); }
-    get classList() { const self = this; return { add(c) { if (!self.className.split(' ').includes(c)) self.className = (self.className + ' ' + c).trim(); }, contains(c) { return self.className.split(' ').includes(c); } }; }
-    setAttribute(k, v) { this.attrs[k] = String(v); }
-    getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
-    removeAttribute(k) { delete this.attrs[k]; }
-    appendChild(c) {
-      if (c.tag === '#fragment') { c.children.slice().forEach((x) => this.appendChild(x)); c.children = []; return c; }
-      if (c.parent) c.parent.removeChild(c);
-      c.parent = this; this.children.push(c); return c;
-    }
-    removeChild(c) { const i = this.children.indexOf(c); if (i >= 0) this.children.splice(i, 1); c.parent = null; return c; }
-    insertBefore(c, ref) { if (!ref) return this.appendChild(c); this.appendChild(c); this.children.pop(); this.children.splice(this.children.indexOf(ref), 0, c); return c; }
-    addEventListener(type, fn) { (this.listeners[type] = this.listeners[type] || []).push(fn); }
-    set textContent(v) { this.children = []; this._html = ''; if (v !== '' && v != null) this.appendChild(new TextNode(String(v))); }
-    get textContent() { return this.children.map((c) => c.textContent).join(''); }
-    set innerHTML(v) { this.children = []; this._html = String(v); }
-    get innerHTML() { return this._html; }
-    querySelector() { return null; }
-  }
-  class TextNode { constructor(t) { this.tag = '#text'; this.value = t; this.parent = null; this.children = []; } get textContent() { return this.value; } }
-  const doc = {
-    head: new Node('head'), documentElement: new Node('html'), byId: {},
-    createElement: (t) => new Node(t), createElementNS: (ns, t) => new Node(t),
-    createTextNode: (t) => new TextNode(String(t)), createDocumentFragment: () => new Node('#fragment'),
-    getElementById(id) { return this.byId[id] || null; }
-  };
-  const origAppend = doc.head.appendChild.bind(doc.head);
-  doc.head.appendChild = (c) => { if (c.attrs && c.attrs.id) doc.byId[c.attrs.id] = c; else if (c.id) doc.byId[c.id] = c; return origAppend(c); };
-  Object.defineProperty(Node.prototype, 'id', { get() { return this.attrs.id; }, set(v) { this.attrs.id = v; }, configurable: true });
-  return doc;
-}
-function walkNodes(node, fn) { fn(node); (node.children || []).forEach((c) => walkNodes(c, fn)); }
-function findAll(root, pred) { const out = []; walkNodes(root, (n) => { if (n.tag !== '#text' && pred(n)) out.push(n); }); return out; }
-function click(node) {
-  if (node.disabled) return;
-  const ev = { target: node, type: 'click' };
-  for (let n = node; n; n = n.parent) (n.listeners.click || []).forEach((fn) => fn(ev));
-}
-
-function mount() {
-  const env = load({});
-  env.ctx.document = fakeDocument();
-  ['js/i18n.js', 'js/svg.js', 'js/components.js', 'lessons/' + ID + '/widgets.js'].forEach((f) => env.run(f));
-  const done = [];
-  const host = env.ctx.document.createElement('div');
-  const inst = env.ctx.KL.ui.mountWidget(WIDGET, host, { lessonId: ID, done: (id) => done.push(id) });
-  assert.ok(inst, 'the widget mounted without throwing');
-  assert.deepEqual(env.warnings, [], 'no warnings');
-  const role = (r) => findAll(host, (n) => n.attrs['data-role'] === r)[0];
-  const btn = (box, v) => { const b = findAll(role(box), (x) => x.tag === 'button' && x.attrs['data-value'] === v)[0]; assert.ok(b, box + ' button ' + v); return b; };
+const attrOf = (e, k) => (e && e.getAttribute ? e.getAttribute(k) : null);
+function mount(edit) {
+  const m = H.mount(edit), done = m.calls;
+  const role = (r) => m.role(r);
+  const press = (box, v) => { const b = role(box).all((x) => x.tag === 'button' && attrOf(x, 'data-value') === v); assert.equal(b.length, 1, box + ' ' + v); b[0].dispatch('click'); return b[0]; };
+  const figs = () => m.root.all((n) => /(^|\s)b6c-fig(\s|$)/.test(n.className || attrOf(n, 'class') || ''));
   const api = {
-    host, done, role, warnings: env.warnings,
-    text: (r) => role(r).textContent,
-    view: (v) => click(btn('view', v)),
-    kind: (k) => click(btn('kind', k)),
-    size: (s) => click(btn('size', s)),
-    toggle: (p) => click(btn('parts', p)),
-    pressed: (p) => btn('parts', p).attrs['aria-pressed'] === 'true',
-    pressedParts: () => findAll(role('parts'), (x) => x.tag === 'button' && x.attrs['aria-pressed'] === 'true').map((x) => x.attrs['data-value']),
-    check: () => click(role('check')),
-    clear: () => click(role('clear')),
-    build: (parts) => parts.forEach((p) => { if (!api.pressed(p)) api.toggle(p); }),
-    cellSvg: () => findAll(host, (n) => n.className === 'b6c-fig')[0].innerHTML,
-    figs: () => findAll(host, (n) => n.className === 'b6c-fig')
+    m, done, role, press, figs,
+    text: (r) => role(r).text('vi') + ' | ' + role(r).text('en'),
+    say: (r, l) => role(r).text(l),
+    view: (v) => press('view', v), kind: (k) => press('kind', k), size: (v) => press('size', v),
+    toggle: (p) => press('parts', p), chloroPred: (v) => press('chloro-pred', v), sizePred: (v) => press('size-pred', v),
+    pressedParts: () => role('parts').all((x) => x.tag === 'button' && attrOf(x, 'aria-pressed') === 'true').map((x) => attrOf(x, 'data-value')),
+    check: () => role('check').dispatch('click'), clear: () => role('clear').dispatch('click'), sizeCheck: () => role('size-check').dispatch('click'),
+    build: (parts) => parts.forEach((p) => { if (!api.pressedParts().includes(p)) api.toggle(p); }),
+    make: (k, parts) => { api.kind(k); api.build(parts || REQ[k]); api.check(); },
+    trial: (v) => { api.kind('animal'); api.build(REQ.animal.concat(['chloro'])); api.chloroPred(v); api.check(); },
+    guess: (id, v) => { api.size(id); api.sizePred(v); api.sizeCheck(); },
+    cellSvg: () => H.markup(figs()[0]), rulerSvg: () => H.markup(figs()[1]),
+    uniq: () => [...new Set(done)].sort()
   };
   return api;
 }
+const BAD = { animal: ['membrane', 'cytoplasm', 'nucleus'], plant: REQ.animal, bacteria: ['membrane', 'cytoplasm', 'nucleus'] };   // three wrong first builds
+const TRUE_SIZE = { bacteria: 'micro', animal: 'micro', plant: 'micro', egg: 'eye' };
+const OTHER = { micro: 'eye', eye: 'micro' };
 
-test('widget: starts on "build a cell" with an empty animal cell and no task done', () => {
+test('widget: starts on "build a cell" with an empty animal cell and no task done; pressing Check on nothing is not a first try', () => {
   const w = mount();
-  assert.deepEqual(w.done, []);
+  same(w.done, []);
   assert.equal(w.pressedParts().length, 0);
-  assert.equal(findAll(w.role('parts'), (x) => x.tag === 'button').length, 8, 'eight part buttons');
-  assert.deepEqual(findAll(w.role('parts'), (x) => x.tag === 'button').map((x) => x.attrs['data-value']), ALL_PARTS);
-  assert.match(w.text('msg'), /Tế bào còn trống/);
-  assert.match(w.text('msg'), /The cell is empty/);
-  const svg = w.cellSvg();
-  assert.equal(count(svg, /class="cell cell-animal"/g), 1);
-  assert.equal(count(svg, /class="part part-/g), 0, 'nothing drawn yet');
-  assert.deepEqual(['animal', 'plant', 'bacteria'].map((k) => findAll(w.role('kind'), (x) => x.tag === 'button' && x.attrs['data-value'] === k).length), [1, 1, 1]);
+  same(w.role('parts').all((x) => x.tag === 'button').map((x) => attrOf(x, 'data-value')), ALL_PARTS);
+  assert.match(w.say('msg', 'vi'), /Tế bào còn trống/); assert.match(w.say('msg', 'en'), /The cell is empty/);
+  assert.equal(count(w.cellSvg(), /class="cell cell-animal"/g), 1);
+  assert.equal(count(w.cellSvg(), /class="part part-/g), 0, 'nothing drawn yet');
+  for (let i = 0; i < 6; i++) w.check();
+  same(w.done, []);
+  w.make('animal'); same(w.done, ['animal']);
 });
 
 test('widget: parts appear in the drawing when pressed, disappear when pressed again; "Check" is needed before anything is ticked', () => {
   const w = mount();
-  w.toggle('membrane'); w.toggle('nucleus'); w.toggle('mito');
-  assert.deepEqual(w.pressedParts().sort(), ['membrane', 'mito', 'nucleus']);
-  let svg = w.cellSvg();
-  same([nPart(svg, 'membrane'), nRing(svg), nPart(svg, 'mito'), nPart(svg, 'cytoplasm'), nPart(svg, 'chloro')], [1, 1, 3, 0, 0]);
-  assert.match(w.text('msg'), /Bấm “Kiểm tra”/);
-  assert.match(w.text('msg'), /Press “Check”/);
-  w.toggle('mito');
-  svg = w.cellSvg();
-  assert.equal(nPart(svg, 'mito'), 0);
-  assert.deepEqual(w.done, []);
+  ['membrane', 'nucleus', 'mito'].forEach(w.toggle);
+  same(w.pressedParts().sort(), ['membrane', 'mito', 'nucleus']);
+  same([nPart(w.cellSvg(), 'membrane'), nRing(w.cellSvg()), nPart(w.cellSvg(), 'mito'), nPart(w.cellSvg(), 'cytoplasm')], [1, 1, 3, 0]);
+  assert.match(w.say('msg', 'vi'), /bấm “Kiểm tra”/); assert.match(w.say('msg', 'en'), /press “Check”/);
+  w.toggle('mito'); assert.equal(nPart(w.cellSvg(), 'mito'), 0);
   w.build(REQ.animal);
-  assert.deepEqual(w.done, [], 'a complete cell is not ticked until Check is pressed');
+  same(w.done, [], 'a complete cell is not ticked until Check is pressed');
 });
 
-test('widget: a correct animal cell ticks "animal" and says it is a eukaryote with a nuclear membrane', () => {
+test('widget: each kind built right on its first check ticks its task and says the right biology', () => {
   const w = mount();
-  w.build(REQ.animal);
-  w.check();
-  assert.deepEqual([...new Set(w.done)], ['animal']);
-  assert.match(w.text('msg'), /Đúng rồi/);
-  assert.match(w.text('msg'), /Correct/);
-  assert.match(w.text('msg'), /nhân thực/);
-  assert.match(w.text('msg'), /eukaryotic/);
-  const svg = w.cellSvg();
-  same([nPart(svg, 'mito'), nRing(svg), nPart(svg, 'wall'), nPart(svg, 'chloro')], [3, 1, 0, 0]);
-});
-
-test('widget: a chloroplast in an animal cell ticks "chloro" (not "animal"), and the message says animal cells have none', () => {
-  const w = mount();
-  w.build(REQ.animal.concat(['chloro']));
-  w.check();
-  assert.deepEqual([...new Set(w.done)], ['chloro']);
-  assert.match(w.text('msg'), /Thừa: lục lạp/);
-  assert.match(w.text('msg'), /Does not belong: chloroplasts/);
-  assert.match(w.text('msg'), /không có lục lạp/);
-  assert.match(w.text('msg'), /cannot photosynthesise/);
-  assert.equal(nPart(w.cellSvg(), 'chloro'), 2);
-  // taking it out and checking again ticks "animal"
-  w.toggle('chloro'); w.check();
-  assert.ok(w.done.includes('animal'));
-  assert.match(w.text('msg'), /Đúng rồi/);
-});
-
-test('widget: a plant cell (7 parts) ticks "plant"; missing parts are listed; switching kind clears the parts', () => {
-  const w = mount();
-  w.kind('plant');
-  assert.equal(w.pressedParts().length, 0);
-  w.build(REQ.animal);
-  w.check();
-  assert.deepEqual(w.done, [], 'an animal-style cell is not a plant cell');
-  assert.match(w.text('msg'), /Còn thiếu: lục lạp, không bào lớn, thành tế bào/);
-  assert.match(w.text('msg'), /Missing: chloroplasts, large vacuole, cell wall/);
-  w.build(REQ.plant);
-  w.check();
-  assert.deepEqual([...new Set(w.done)], ['plant']);
-  assert.match(w.text('msg'), /ba thứ tế bào động vật không có/);
-  assert.match(w.text('msg'), /three things animal cells do not have/);
-  const svg = w.cellSvg();
-  same([nPart(svg, 'chloro'), nPart(svg, 'wall'), nPart(svg, 'vacuole'), nPart(svg, 'mito'), nRing(svg)], [6, 1, 1, 2, 1]);
-  w.kind('bacteria');
-  assert.equal(w.pressedParts().length, 0);
-  assert.equal(nPart(w.cellSvg(), 'wall'), 0);
-});
-
-test('widget: a bacterium (membrane, cytoplasm, nucleoid) ticks "bacteria"; an optional wall is not an error; a nucleus is', () => {
-  const w = mount();
-  w.kind('bacteria');
-  w.build(['membrane', 'cytoplasm', 'nucleus']);
-  w.check();
-  assert.deepEqual(w.done, []);
-  assert.match(w.text('msg'), /Thừa: nhân\./);
-  assert.match(w.text('msg'), /không có màng nhân/);
-  assert.match(w.text('msg'), /no nuclear membrane/);
-  assert.match(w.text('msg'), /Còn thiếu: vùng nhân/);
-  assert.match(w.text('msg'), /Missing: nucleoid/);
-  let svg = w.cellSvg();
-  same([nRing(svg), nPart(svg, 'nucleoid')], [1, 0]);
-  w.toggle('nucleus'); w.toggle('nucleoid');
-  w.check();
-  assert.deepEqual([...new Set(w.done)], ['bacteria']);
-  assert.match(w.text('msg'), /vùng nhân, không có màng nhân/);
-  svg = w.cellSvg();
-  same([nRing(svg), nPart(svg, 'nucleoid')], [0, 1]);
+  w.make('animal'); same(w.done, ['animal']); assert.match(w.text('msg'), /tế bào nhân thực.*eukaryotic/);
+  w.make('plant'); same(w.done, ['animal', 'plant']); assert.match(w.text('msg'), /nhân thực.*eukaryotic/);
+  same([nPart(w.cellSvg(), 'chloro'), nPart(w.cellSvg(), 'wall'), nPart(w.cellSvg(), 'vacuole'), nPart(w.cellSvg(), 'mito'), nRing(w.cellSvg())], [6, 1, 1, 2, 1]);
+  w.make('bacteria'); same(w.done, ['animal', 'plant', 'bacteria']);
+  assert.match(w.text('msg'), /chỉ có vùng nhân, không có màng nhân/);
   w.toggle('wall'); w.check();
-  assert.match(w.text('msg'), /Đúng rồi/);
-  assert.match(w.text('msg'), /Thành tế bào ở đây không sai/);
-  assert.match(w.text('msg'), /many bacteria also have a wall/);
-  assert.equal(nPart(w.cellSvg(), 'wall'), 1);
+  assert.match(w.text('msg'), /Con lắp đúng tế bào vi khuẩn.*Nhiều vi khuẩn có thành tế bào/); assert.match(w.text('msg'), /Many bacteria have a cell wall/);
 });
 
-test('widget: every wrong part of every kind gets an explanation in both languages (9 cases)', () => {
+test('widget: a wrong first build locks that kind through Start again, view switch and rebuild; only a NEW kind right at once opens it', () => {
+  const w = mount();
+  w.make('animal'); w.make('plant', BAD.plant);
+  same(w.uniq(), ['animal']);
+  w.make('plant'); same(w.uniq(), ['animal'], 'straight away');
+  assert.match(w.say('msg', 'vi'), /chưa đúng\. Con lắp đúng ngay lần đầu tế bào vi khuẩn, rồi quay lại đây\./);
+  w.clear(); w.make('plant'); same(w.uniq(), ['animal'], 'after Start again');
+  w.view('size'); w.view('build'); w.make('plant'); same(w.uniq(), ['animal'], 'after a view switch');
+  w.make('animal'); w.make('plant'); same(w.uniq(), ['animal'], 'animal cell again opens nothing');
+  w.make('bacteria'); assert.match(w.say('msg', 'vi'), /Con được thử lại phần đã sai/);
+  w.make('plant'); same(w.uniq(), ['animal', 'bacteria', 'plant']);
+});
+
+test('widget: a wrong build never lists or counts the missing parts, and gives a reason for a wrong part', () => {
+  const NAMES = { vi: M.PARTS.map((p) => p.name.vi.toLowerCase()), en: M.PARTS.map((p) => p.name.en.toLowerCase()) };
+  KINDS.forEach((k) => {
+    subsets(REQ[k], REQ[k].length - 1).filter((s) => s.length && !(k === 'animal' && s.includes('chloro'))).forEach((s) => {
+      const w = mount(); w.make(k, s);
+      ['vi', 'en'].forEach((l) => {
+        const t = w.say('msg', l).toLowerCase();
+        assert.match(t, l === 'vi' ? /còn thiếu ít nhất một phần/ : /at least one part is missing/);
+        REQ[k].filter((p) => !s.includes(p)).forEach((p) => assert.ok(!t.includes(NAMES[l][ALL_PARTS.indexOf(p)]), k + ' names ' + p + ': ' + t));
+      });
+    });
+  });
   const wrong = { animal: ['nucleoid', 'chloro', 'vacuole', 'wall'], plant: ['nucleoid'], bacteria: ['nucleus', 'mito', 'chloro', 'vacuole'] };
-  let n = 0;
   Object.keys(wrong).forEach((k) => wrong[k].forEach((p) => {
-    const w = mount();
-    w.kind(k); w.build(REQ[k].concat([p])); w.check();
-    const t = w.text('msg');
-    const name = M.part(p).name;
-    assert.ok(t.includes('Thừa: ' + name.vi.toLowerCase() + '.'), k + '+' + p + ': ' + t);
-    assert.ok(t.includes('Does not belong: ' + name.en.toLowerCase() + '.'), k + '+' + p);
-    assert.doesNotMatch(t, /Còn thiếu/, 'nothing missing');
-    assert.ok(t.length > ('Thừa: ' + name.vi + '.Does not belong: ' + name.en + '.').length + 30, k + '+' + p + ' has an explanation');
-    assert.ok(!w.done.includes(k), k + '+' + p + ' is not ticked');
-    n += 1;
+    const w = mount(); w.kind(k); w.build(REQ[k].concat([p]));
+    if (k === 'animal' && p === 'chloro') w.chloroPred('yes');
+    w.check();
+    assert.doesNotMatch(w.text('msg'), /Còn thiếu|missing/);
+    assert.ok(w.text('msg').length > 100, k + '+' + p + ' has a bilingual explanation');
+    same(w.done, []);
   }));
-  assert.equal(n, 9);
 });
 
-test('widget: "Start again" empties the cell and the message, without ticking anything', () => {
+test('widget: never stuck when all three kinds were built wrong, and from any mix of right and wrong', () => {
   const w = mount();
-  w.build(['membrane', 'wall']);
-  w.check();
-  w.clear();
-  assert.equal(w.pressedParts().length, 0);
-  assert.match(w.text('msg'), /Tế bào còn trống/);
-  assert.equal(count(w.cellSvg(), /class="part part-/g), 0);
-  assert.deepEqual(w.done, []);
+  KINDS.forEach((k) => w.make(k, BAD[k]));
+  assert.match(w.say('msg', 'vi'), /Con được thử lại tất cả các ca\./); assert.match(w.say('msg', 'en'), /You can try every case again\./);
+  KINDS.forEach((k) => w.make(k)); same(w.uniq(), KINDS.slice().sort());
+  // every order of the kinds, every pattern of right / wrong, with the trial first or last: the child can still finish
+  [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].forEach((o) => {
+    for (let mask = 0; mask < 8; mask++) [true, false].forEach((first) => {
+      const v = mount();
+      if (first) v.trial('yes');
+      o.forEach((i, n) => v.make(KINDS[i], mask & (1 << n) ? REQ[KINDS[i]] : BAD[KINDS[i]]));
+      if (!first) v.trial('yes');
+      for (let r = 0; r < 3; r++) { KINDS.forEach((k) => v.make(k)); v.trial('no'); }
+      same(v.uniq(), ['animal', 'bacteria', 'chloro', 'plant'], o + ' ' + mask + ' ' + first);
+    });
+  });
 });
 
-test('widget: the size ruler game: bacteria need a microscope, a fish egg does not; "size" is ticked after seeing both', () => {
+test('widget: chloroplast trial: predict first; "Có" then "Không" does not pay, not even after a rebuild or a solved kind', () => {
   const w = mount();
-  w.view('size');
-  assert.deepEqual(w.done, [], 'seeing only the bacterium is not enough');
-  assert.match(w.text('size-out'), /Vi khuẩn: khoảng 1 µm đến 10 µm/);
-  assert.match(w.text('size-out'), /Bacterium: about 1 µm to 10 µm/);
-  assert.match(w.text('size-out'), /Cần kính hiển vi/);
-  assert.match(w.text('size-out'), /Needs a microscope/);
-  assert.match(w.text('size-msg'), /0,1 mm \(100 µm\)/);
-  assert.match(w.text('size-msg'), /0\.1 mm \(100 µm\)/);
-  let svg = w.cellSvg();   // first figure is the build one (hidden); the ruler is the second figure
-  const figs = w.figs();
-  assert.equal(figs.length, 2);
-  const ruler = figs[1].innerHTML;
-  assert.match(ruler, /class="size-mark size-bacteria"[^>]*fill="#dc2626"/);
-  assert.doesNotMatch(ruler, /class="size-mark size-egg"[^>]*fill="#dc2626"/);
-  w.size('animal');
-  assert.match(w.text('size-out'), /khoảng 10 µm đến 100 µm/);
-  assert.match(w.text('size-out'), /about 10 µm to 100 µm/);
-  assert.match(w.text('size-out'), /Cần kính hiển vi/);
-  w.size('plant');
-  assert.match(w.text('size-out'), /Tế bào thực vật: khoảng 10 µm đến 100 µm/);
-  assert.match(w.figs()[1].innerHTML, /class="size-mark size-plant"[^>]*fill="#dc2626"/);
-  assert.deepEqual(w.done, []);
-  w.size('egg');
-  assert.deepEqual(w.done, ['size']);
+  w.build(REQ.animal.concat(['chloro'])); w.check();
+  same(w.done, [], 'must predict before checking'); assert.match(w.say('msg', 'vi'), /đoán trước/);
+  assert.doesNotMatch(w.cellSvg(), /trial-cross/, 'nothing marked before the check');
+  w.chloroPred('no'); w.check(); same(w.done, ['chloro']);
+  assert.match(w.text('msg'), /^Dự đoán của con đúng\..*Your prediction is right\./);
+  const v = mount(); v.trial('yes');
+  assert.match(v.say('msg', 'vi'), /^Con đoán có, kết quả là không\./); assert.match(v.say('msg', 'en'), /^You predicted yes, the result is no\./);
+  v.chloroPred('no'); v.check(); same(v.done, []);
+  v.clear(); v.trial('no'); same(v.done, [], 'rebuild');
+  v.make('plant', BAD.plant); v.trial('no'); same(v.done, [], 'another kind built wrong');
+  v.make('animal'); v.trial('no'); same(v.uniq(), ['animal', 'chloro'], 'a new kind right at once opens it');
+  // all kinds were solved before the wrong prediction: one must be built again
+  const u = mount(); KINDS.forEach((k) => u.make(k)); u.trial('yes'); u.trial('no'); assert.ok(!u.done.includes('chloro'));
+  assert.match(u.say('msg', 'vi'), /Con lắp đúng ngay lần đầu/); u.make('bacteria'); u.trial('no'); assert.ok(u.done.includes('chloro'));
+});
+
+test('widget: the child\'s own trial is the only animal cell with chloroplasts, and after the check it is crossed out and labelled wrong', () => {
+  ['yes', 'no'].forEach((p) => {
+    const w = mount(); w.trial(p);
+    assert.equal(nPart(w.cellSvg(), 'chloro'), 2); assert.equal(count(w.cellSvg(), /class="trial-cross"/g), 2, 'one cross per chloroplast');
+    assert.match(w.cellSvg(), />sai: lục lạp không ở đây</); assert.match(w.cellSvg(), />wrong: no chloroplasts here</);
+    assert.match(attrOf(w.figs()[0], 'aria-label'), /gạch chéo đỏ/);
+    w.toggle('chloro'); assert.doesNotMatch(w.cellSvg(), /trial-cross|sai:/);
+  });
+  const w = mount(); w.build(['chloro']); assert.match(w.cellSvg(), />con đang thử lục lạp</);
+  w.kind('plant'); w.build(['chloro']); assert.doesNotMatch(w.cellSvg(), /con đang thử/);
+});
+
+test('widget: the size ruler shows no zone, no bar and no answer before the check', () => {
+  const w = mount(); w.view('size');
+  const clean = () => {
+    assert.doesNotMatch(w.rulerSvg(), /zone-|size-mark|kính hiển vi|mắt thường|microscope|naked eye/);
+    assert.match(w.text('size-out'), /: \?/); assert.equal(count(w.rulerSvg(), /<line x1="(36|144|252|360)"/g), 4);
+  };
+  M.SIZES.forEach((s) => { w.size(s.id); clean(); w.sizeCheck(); clean(); w.sizePred(TRUE_SIZE[s.id]); clean(); w.sizeCheck();
+    assert.match(w.rulerSvg(), /zone-micro/); assert.match(w.rulerSvg(), new RegExp('size-' + s.id + '"[^>]*fill="#dc2626"')); assert.equal(count(w.rulerSvg(), /size-mark/g), 1, 'only the thing asked about'); });
   assert.match(w.text('size-out'), /Trứng cá: khoảng 1 mm/);
-  assert.match(w.text('size-out'), /Fish egg: about 1 mm/);
-  assert.match(w.text('size-out'), /Mắt thường thấy được/);
-  assert.match(w.text('size-out'), /Visible to the naked eye/);
-  assert.doesNotMatch(w.text('size-out'), /Cần kính hiển vi/);
-  assert.match(w.text('size-msg'), /khoảng 1 mm/);
-  assert.match(w.text('size-msg'), /about 1 mm/);
-  assert.match(w.figs()[1].innerHTML, /class="size-mark size-egg"[^>]*fill="#dc2626"/);
-  void svg;
+  w.size('bacteria'); clean();
 });
 
-test('widget: the ruler shown in the lab is the same ruler as draw.ruler (5 ticks, log-spaced)', () => {
-  const w = mount();
-  w.view('size');
-  const ruler = w.figs()[1].innerHTML;
-  assert.equal(ruler, ruler.replace(/class="kl-svg"/, ''), 'markup as drawn');
-  assert.equal(count(ruler, /<line x1="(40|110|180|250|320)" y1="92" x2="\1" y2="108"/g), 5);
-  assert.ok(ruler.includes(M.draw.ruler(100, 'bacteria')), 'the same ruler string');
+test('widget "size": bacterium and fish egg right at first guess; a missed one opens only after a new thing', () => {
+  const a = mount(); a.guess('bacteria', 'micro'); same(a.done, []); a.guess('egg', 'eye'); same(a.done, ['size']);
+  const w = mount(); w.guess('bacteria', 'micro'); w.guess('egg', 'micro');
+  assert.match(w.say('size-msg', 'vi'), /^Con đoán cần kính hiển vi, kết quả là mắt thường thấy được\./);
+  w.guess('egg', 'eye'); same(w.done, [], 'straight away');
+  w.guess('bacteria', 'micro'); w.guess('egg', 'eye'); same(w.done, [], 'bacterium again opens nothing');
+  w.view('build'); w.view('size'); w.guess('egg', 'eye'); same(w.done, [], 'view switch');
+  w.guess('plant', 'micro'); w.guess('egg', 'eye'); same(w.done, ['size']);
+  const v = mount(); M.SIZES.forEach((s) => v.guess(s.id, OTHER[TRUE_SIZE[s.id]]));
+  assert.match(v.say('size-msg', 'vi'), /Con được thử lại tất cả các ca\./);
+  v.guess('bacteria', 'micro'); v.guess('egg', 'eye'); same(v.done, ['size'], 'all four wrong: everything opens again');
 });
 
-test('widget: playing everything ticks exactly the five tasks of the lesson, and nothing else', () => {
-  const w = mount();
-  w.build(REQ.animal); w.check();
-  w.kind('plant'); w.build(REQ.plant); w.check();
-  w.kind('bacteria'); w.build(REQ.bacteria); w.check();
-  w.kind('animal'); w.build(REQ.animal.concat(['chloro'])); w.check();
-  w.view('size'); w.size('egg');
-  same([...new Set(w.done)].sort(), steps.explore.tasks.map((t) => t.id).sort());
-  assert.deepEqual(w.warnings, []);
+test('widget "size": the same button every time, in any order, never finishes; any start can still be finished', () => {
+  const ids = M.SIZES.map((s) => s.id), perms = (a) => a.length < 2 ? [a] : a.flatMap((x, i) => perms(a.filter((_, j) => j !== i)).map((p) => [x].concat(p)));
+  perms(ids).forEach((o) => ['micro', 'eye'].forEach((b) => {
+    const w = mount(); for (let r = 0; r < 4; r++) o.forEach((id) => w.guess(id, b)); same(w.done, [], o + ' ' + b);
+  }));
+  perms(ids).forEach((o) => { for (let mask = 0; mask < 16; mask++) {
+    const w = mount(); o.forEach((id, n) => w.guess(id, mask & (1 << n) ? TRUE_SIZE[id] : OTHER[TRUE_SIZE[id]]));
+    for (let r = 0; r < 3; r++) o.forEach((id) => w.guess(id, TRUE_SIZE[id]));
+    same(w.uniq(), ['size'], o + ' ' + mask);
+  } });
 });
 
-test('widget: the drawing has an accessible description (alt) in both languages that lists the parts', () => {
+test('negative cases: without the lock, or when a solved case opens a missed one, the wrong plays above would pay', () => {
+  const noLock = mount((x) => x.replace("return state[id] === 'miss'; }", 'return false; }').replace("if (was === 'ok' || was === 'miss') return out;", ''));
+  noLock.guess('bacteria', 'micro'); noLock.guess('egg', 'micro'); noLock.guess('egg', 'eye'); same(noLock.done, ['size']);
+  const loose = mount((x) => x.replace("if (was === 'ok' || was === 'miss') return out;", "if (was === 'miss') return out;").replace('if (ok && !was) ids', 'if (ok) ids'));
+  loose.guess('bacteria', 'micro'); loose.guess('egg', 'micro'); loose.guess('bacteria', 'micro'); loose.guess('egg', 'eye'); same(loose.done, ['size']);
+});
+
+test('widget: replaying a solved case tells the truth and locks nothing', () => {
+  const w = mount(); w.make('animal'); w.make('animal', BAD.animal);
+  assert.match(w.say('msg', 'vi'), /chưa đúng/); assert.doesNotMatch(w.say('msg', 'vi'), /lần đầu|quay lại/);
+  w.make('animal'); assert.match(w.say('msg', 'vi'), /^Con lắp đúng tế bào động vật\./);
+  w.guess('egg', 'eye'); w.guess('egg', 'micro'); assert.match(w.say('size-msg', 'vi'), /^Con đoán cần kính hiển vi/); assert.doesNotMatch(w.say('size-msg', 'vi'), /quay lại/);
+  w.guess('bacteria', 'micro'); assert.ok(w.done.includes('size'));
+});
+
+test('widget: playing everything ticks exactly the five tasks; the task texts say what the code checks', () => {
   const w = mount();
+  KINDS.forEach((k) => w.make(k)); w.trial('no'); w.guess('bacteria', 'micro'); w.guess('egg', 'eye');
+  same(w.uniq(), steps.explore.tasks.map((t) => t.id).sort());
+  const T = Object.fromEntries(steps.explore.tasks.map((t) => [t.id, t.text.vi]));
+  same(T, {
+    animal: 'Lắp đúng **tế bào động vật** ngay lần kiểm tra đầu.', plant: 'Lắp đúng **tế bào thực vật** ngay lần kiểm tra đầu.', bacteria: 'Lắp đúng **tế bào vi khuẩn** ngay lần kiểm tra đầu.',
+    chloro: 'Thử thêm lục lạp vào tế bào động vật và đoán đúng kết quả ngay lần đầu.', size: 'Ở trò 2, đoán đúng ngay lần đầu cho cả vi khuẩn và trứng cá.' });
+});
+
+test('widget: the drawing has an accessible description that lists the parts; the same buttons stay in the page, so the keyboard focus stays', () => {
+  const w = mount(), before = w.m.buttons();
   w.build(['membrane', 'nucleus']);
-  const f = w.figs()[0];
-  assert.equal(f.attrs.role, 'img');
-  assert.match(f.attrs['aria-label'], /màng tế bào, nhân/);
-  // the aria-label is Vietnamese only (KL.i18n.plain); it must not be empty
-  assert.ok(f.attrs['aria-label'].length > 10);
+  assert.equal(attrOf(w.figs()[0], 'role'), 'img');
+  assert.match(attrOf(w.figs()[0], 'aria-label'), /màng tế bào, nhân/);
+  w.trial('yes'); w.view('size'); w.guess('egg', 'eye');
+  const after = w.m.buttons();
+  assert.equal(after.length, before.length); after.forEach((b, i) => assert.ok(b === before[i], 'button ' + i + ' was not rebuilt'));
 });
 
 /* ================= nguồn mở đợt 3 (12/12/2026; idea only from OpenSciEd, CC BY-NC 4.0; tự soạn theo SGK KHTN 6 Bài 18–19) ================= */
@@ -1192,5 +1551,57 @@ test('nguồn mở đợt 3: root cell has wall and large vacuole but no chlorop
   assert.ok(!/tối|dark|ánh sáng|light/.test(rootPic), 'the picture does not give the reason');
   assert.match(rootPic, />Lá</); assert.match(rootPic, />Rễ</); assert.match(rootPic, />\?</);
   const vi = [...rootPic.matchAll(/<text(?! class="en")[^>]*font-size="(\d+)"/g)].map((m) => +m[1]);
-  assert.ok(vi.length && vi.every((n) => n >= 18), 'Vietnamese text in the picture is at least 18');
+  assert.ok(vi.length && vi.every((n) => n >= 23), 'Vietnamese text in the picture is at least 23');
+});
+
+/* ================= wording, pictures, repeats ================= */
+test('rule 91 on every figure and on the widget pictures', () => {
+  H.rule91Negatives();
+  const figs = H.allSvgs(H.readLesson().steps).filter(([, s]) => !/<image/.test(s));
+  assert.ok(new Set(figs.map((f) => f[1])).size >= 19);
+  figs.forEach(([where, svg]) => H.checkRule91Svg(svg, where));
+  const w = mount();
+  ['yes', 'no'].forEach((p) => { w.kind('animal'); w.build(REQ.animal.concat(['chloro'])); H.checkRule91Svg(w.cellSvg(), 'trial before'); w.chloroPred(p); w.check(); });
+  w.view('size'); M.SIZES.forEach((s) => { w.size(s.id); H.checkRule91Svg(w.rulerSvg(), 'ruler ' + s.id); });
+  const v = mount(); v.trial('no'); H.checkRule91Svg(v.cellSvg(), 'trial after');
+  M.SIZES.forEach((s) => { v.guess(s.id, TRUE_SIZE[s.id]); H.checkRule91Svg(v.rulerSvg(), 'ruler after ' + s.id); });
+  assert.throws(() => H.checkRule91Svg(pairPic.replace(/font-size="23"/, 'font-size="21"'), 'negative'), /font-size 21/);
+  const green = apply.find((q) => q.id === 'a-green').figure;
+  assert.match(green.svg, /<circle/); assert.doesNotMatch(green.svg + JSON.stringify(green.alt), /lục lạp|chloroplast/i, 'a-green figure does not leak the answer');
+});
+
+test('wording limits, option balance, nothing given away before a question', () => {
+  const Ls = H.readLesson();
+  H.checkQuestions(Ls, { 'c-eye': 0, 'c-nucleoid': 0, 'c-chloro': 0, 'p-wall-error': 0, 'p-no-wall': 0, 'p-which-eye': 0, 'a-model': 0, 'a-stack': 0, 'a-green': 0, 'a-handwash': 0, 'b6-cl-apply-root-cell': 0 });
+  H.checkBalance(Ls);
+  const states = [], w = mount(), keep = () => states.push({ vi: w.m.says('vi'), en: w.m.says('en') });
+  keep(); KINDS.forEach((k) => { w.make(k); keep(); }); w.trial('no'); keep(); w.view('size'); M.SIZES.forEach((s) => { w.guess(s.id, TRUE_SIZE[s.id]); keep(); });
+  // p-which-eye: 0.1 mm and "10 times" are the known limit and the glass; the four sizes to compare are new. a-model asks for the name of a known part.
+  H.checkSeenBefore(Ls, states, 'c-eye', (scene, id) => id === 'p-which-eye' && /^widget/.test(scene.name || scene), /a-model: "(?:thành tế bào|the cell wall)" already in/);
+  assert.doesNotMatch(JSON.stringify([Ls.steps.explore, states, Ls.steps.why]), /0[.,]0(?:3|05|08|02) mm/);
+  Ls.steps.why.blocks.forEach((b) => {
+    if (b.type === 'callout') ['vi', 'en'].forEach((l) => assert.ok(H.wordCount(b.text[l]) <= 45, H.wordCount(b.text[l]) + ' ' + b.text[l]));
+    if (b.type === 'text') assert.ok(H.wordCount(b.text.vi) <= 40);
+    if (b.type === 'chain') b.items.forEach((it) => assert.ok(H.wordCount(it.text.vi) <= 24 && H.wordCount(it.text.en) <= 24, it.text.vi + ' ' + H.wordCount(it.text.vi) + '/' + H.wordCount(it.text.en)));
+    if (b.type === 'check') assert.ok(H.wordCount(b.question.prompt.vi) <= 35, H.wordCount(b.question.prompt.vi) + ' ' + b.question.prompt.vi);
+  });
+  Ls.steps.summary.keyPoints.forEach((k) => assert.ok(H.wordCount(k.text.vi) <= 14, k.text.vi));
+  // a torn membrane (a-handwash) and the 10x glass (p-which-eye) come up nowhere earlier
+  const before = JSON.stringify([Ls.steps.hook, Ls.steps.explore, states, Ls.steps.why, Ls.steps.summary]);
+  assert.doesNotMatch(before, /xà phòng|soap|rách|torn|kính lúp của|magnifying glass|hạt phấn|pollen/i);
+});
+
+test('pressed buttons stay readable: dark text on the pale pressed colour', () => {
+  const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4))); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const rules = [...widgetSrc.matchAll(/(\.b6c-[\w. -]*button\[aria-pressed="true"\])\{[^}]*background:(#\w{6});color:(#\w{6})/g)];
+  assert.equal(rules.length, 2);
+  rules.forEach((r) => assert.ok(ratio(r[2], r[3]) >= 4.5, r[1]));
+  assert.ok(ratio('#dbeafe', '#ffffff') < 4.5, 'negative case: white on pale blue');
+});
+
+test('feedback after a wrong option asks or hints, it never states the answer', () => {
+  const Q = H.questions(H.readLesson()), KEY = { 'c-eye': /quá nhỏ|too small|1 mm/, 'c-nucleoid': /vi khuẩn|bacteri/i, 'p-wall-error': /(?:là|có) màng tế bào\.|is the cell membrane|without a cell membrane/i, 'a-stack': /cứng|stiff/, 'a-green': /lục lạp|chloroplast/i, 'b6-cl-apply-root-cell': /tối|ánh sáng|dark|sunlight/ };
+  Object.keys(KEY).forEach((id) => Q[id].options.filter((o) => !o.correct).forEach((o) => assert.doesNotMatch(o.feedback.vi + ' ' + o.feedback.en, KEY[id], id)));
+  assert.match('Màu xanh đến từ diệp lục nằm trong lục lạp.', KEY['a-green']);   // negative case: the old feedback
 });
