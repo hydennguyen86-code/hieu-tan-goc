@@ -430,6 +430,27 @@ D['b8-environment'] = async function (page) {
   await waitAll(page, 'b8-environment', ['predict', 'control', 'impact', 'action']);
 };
 
+D['m8-similar'] = async function (page) {
+  const k = page.locator(EX + 'input[type="range"]').first();
+  await k.focus();
+  await page.keyboard.press('Home');                 // k = 0.5
+  await page.keyboard.press('ArrowRight');           // 0.75
+  await page.keyboard.press('ArrowRight');           // 1 (each key also sends "change", which t-k1 needs)
+  await page.locator(EX + 'button', { hasText: 'c.g.c' }).first().click();
+  await page.locator(EX + 'button', { hasText: 'g.g' }).last().click();
+  await waitAll(page, 'm8-similar', ['t-scale', 't-k1', 't-cgc', 't-gg']);
+};
+
+/* Hình chóp đều: đổi sang chóp tam giác, đổi a, TĂNG h (giảm h không được tính), mở khai triển. */
+D['m8-pyramids'] = async function (page) {
+  await page.locator(EX + 'button', { hasText: 'Chóp tam giác đều' }).first().click();
+  const r = page.locator(EX + 'input[type="range"]');
+  await r.nth(0).focus(); await page.keyboard.press('ArrowRight');   // a: 9 -> 11
+  await r.nth(1).focus(); await page.keyboard.press('ArrowRight');   // h: 6 -> 7
+  await page.locator(EX + 'button', { hasText: 'Khai triển' }).first().click();
+  await waitAll(page, 'm8-pyramids', ['t-switch', 't-edge', 't-height', 't-net']);
+};
+
 D['m9-radical-simplify'] = async function (page) {
   // two numbers through all steps of "factor out", then one simple and one conjugate rationalisation
   await pick(page, 'mode', 'outside');

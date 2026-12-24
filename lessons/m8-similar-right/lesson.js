@@ -3,99 +3,171 @@
   'use strict';
   var T = root.KL.svg.t, card = root.KL.svg.card;
 
-  /* 1. Hook figure: stick + pole shadows under parallel sun rays */
+  /* 1. Hook figure: exact scale 20 px = 1 m (stick 1.5 m -> 30 px, shadow 1 m -> 20 px; pole 9 m -> 180 px, shadow 6 m -> 120 px). */
   var picHook = card(
-    /* cùng tỉ lệ 20 px = 1 m: cọc 1,5 m bóng 1 m; cột cờ 9 m bóng 6 m */
-    '<line x1="16" y1="198" x2="384" y2="198" stroke="#64748b" stroke-width="2.5"/>' +
-    '<polygon points="80,198 80,168 100,198" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>' +
-    '<path d="M80,190 h8 v8" fill="none" stroke="#1d4ed8" stroke-width="2"/>' +
-    T(72, 180, '1,5 m', '1.5 m', { size: 18, weight: 700, fill: '#1e3a8a', anchor: 'end' }) +
-    T(90, 224, '1 m', '1 m', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    '<polygon points="200,198 200,18 320,198" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>' +
-    '<path d="M200,188 h10 v10" fill="none" stroke="#15803d" stroke-width="2"/>' +
-    T(190, 108, '? m', '? m', { size: 19, weight: 800, fill: '#c2410c', anchor: 'end' }) +
-    T(260, 224, '6 m', '6 m', { size: 18, weight: 700, fill: '#14532d' }),
-    250
+    '<line x1="16" y1="200" x2="384" y2="200" stroke="#64748b" stroke-width="2.5"/>' +
+    /* Stick + shadow */
+    '<polygon points="84,200 84,170 104,200" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.6"/>' +
+    '<line x1="84" y1="200" x2="84" y2="170" stroke="#92400e" stroke-width="4"/>' +
+    '<path d="M84,192 h8 v8" fill="none" stroke="#1d4ed8" stroke-width="2"/>' +
+    '<line x1="84" y1="170" x2="104" y2="200" stroke="#eab308" stroke-width="2" stroke-dasharray="4 3"/>' +
+    T(76, 160, '1,5 m', '1.5 m', { size: 23, weight: 700, fill: '#1e3a8a', anchor: 'end' }) +
+    '<text x="94" y="226" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">1 m</text>' +
+    /* Flagpole + flag + shadow */
+    '<polygon points="206,200 206,20 326,200" fill="#dcfce7" stroke="#15803d" stroke-width="2.6"/>' +
+    '<line x1="206" y1="200" x2="206" y2="20" stroke="#334155" stroke-width="4"/>' +
+    '<polygon points="206,20 238,30 206,40" fill="#dc2626"/>' +
+    '<path d="M206,188 h12 v12" fill="none" stroke="#15803d" stroke-width="2"/>' +
+    '<line x1="206" y1="20" x2="326" y2="200" stroke="#eab308" stroke-width="2" stroke-dasharray="5 4"/>' +
+    '<text x="194" y="114" text-anchor="end" font-size="21" font-weight="800" fill="#c2410c">? m</text>' +
+    '<text x="266" y="226" text-anchor="middle" font-size="21" font-weight="700" fill="#14532d">6 m</text>',
+    244
   );
 
-  /* 2. Why chain 1: Three cases for right triangles */
+  /* 2. Why chain 1: three pairs of similar right triangles, all with ratio 1.25; the equal angle, the legs, or the hypotenuse and a leg are marked. */
   var picRightCases = card(
-    '<rect x="12" y="20" width="118" height="178" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    T(71, 62, '1 góc nhọn', '1 acute ang.', { size: 18, weight: 700, fill: '#1d4ed8' }) +
-    T(71, 134, 'bằng nhau', 'equal', { size: 18, weight: 700, fill: '#334155' }) +
-    '<rect x="141" y="20" width="118" height="178" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
-    T(200, 62, '2 cạnh góc', '2 legs', { size: 18, weight: 700, fill: '#047857' }) +
-    T(200, 134, 'vuông tỉ lệ', 'proportional', { size: 18, weight: 700, fill: '#334155' }) +
-    '<rect x="270" y="20" width="118" height="178" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>' +
-    T(329, 62, 'Cạnh huyền', 'Hypotenuse', { size: 18, weight: 700, fill: '#c2410c' }) +
-    T(329, 134, '+ 1 cạnh gv', '+ 1 leg', { size: 18, weight: 700, fill: '#334155' }),
-    218
-  );
-
-  /* 3. Why chain 2: Altitude ratio equals scale factor k */
-  var picAltitude = card(
-    '<polygon points="34,158 142,158 88,92" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>' +
-    '<line x1="88" y1="92" x2="88" y2="158" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="5 4"/>' +
-    T(102, 134, 'h', 'h', { size: 18, weight: 700, fill: '#c2410c' }) +
-    '<polygon points="196,158 366,158 281,46" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>' +
-    '<line x1="281" y1="46" x2="281" y2="158" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="5 4"/>' +
-    T(298, 118, 'h\'', 'h\'', { size: 18, weight: 700, fill: '#c2410c' }) +
-    T(200, 196, 'Tỉ số đường cao h\' : h = k', 'Altitude ratio h\' : h = k', { size: 18, weight: 700, fill: '#1e293b' }),
-    230
-  );
-
-  /* 4. Why chain 3: Homothety / similar figures */
-  var picHomo = card(
-    '<line x1="36" y1="110" x2="342" y2="44" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>' +
-    '<line x1="36" y1="110" x2="342" y2="176" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>' +
-    '<rect x="136" y="88" width="60" height="44" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>' +
-    '<rect x="236" y="66" width="106" height="88" fill="#ffedd5" fill-opacity="0.7" stroke="#c2410c" stroke-width="2.5"/>' +
-    '<circle cx="36" cy="110" r="5" fill="#0f172a"/>' +
-    T(36, 94, 'O', 'O', { size: 18, weight: 700, fill: '#0f172a' }) +
-    T(200, 204, 'Đồng dạng phối cảnh tâm O', 'Homothety from center O', { size: 18, weight: 700, fill: '#9a3412' }),
-    238
-  );
-
-  /* 5. Summary map */
-  var picSummary = card(
-    '<rect x="20" y="10" width="360" height="60" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 38, 'Tam giác vuông & đồng dạng', 'Right & similar shapes', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    '<path d="M200 68 V88 M104 88 H296 M104 88 V106 M296 88 V106" fill="none" stroke="#64748b" stroke-width="2.5"/>' +
-    '<rect x="14" y="106" width="180" height="106" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>' +
-    T(104, 140, '3 TH vuông', '3 right cases', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    T(104, 188, 'h\' : h = k', 'h\' : h = k', { size: 19, weight: 700, fill: '#1d4ed8' }) +
-    '<rect x="206" y="106" width="180" height="106" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>' +
-    T(296, 140, 'Hình đồng dạng', 'Similar shapes', { size: 18, weight: 700, fill: '#9a3412' }) +
-    T(296, 188, 'Tâm O, tỉ số k', 'Center O, ratio k', { size: 18, weight: 700, fill: '#c2410c' }),
+    '<polygon points="10,142 54,142 10,102" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/>' +
+    '<polygon points="66,142 121,142 66,92" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>' +
+    '<path d="M10,133 h9 v9" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>' +
+    '<path d="M66,133 h9 v9" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>' +
+    '<path d="M40,142 A14,14 0 0,1 43.6,132.6" fill="none" stroke="#dc2626" stroke-width="2.4"/>' +
+    '<path d="M107,142 A14,14 0 0,1 110.6,132.6" fill="none" stroke="#dc2626" stroke-width="2.4"/>' +
+    T(67, 184, '1 góc nhọn', 'acute angle', { size: 23, weight: 700, fill: '#1d4ed8' }) +
+    '<line x1="133" y1="22" x2="133" y2="214" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+    '<polygon points="144,142 188,142 144,102" fill="#ecfdf5" stroke="#94a3b8" stroke-width="1.8"/>' +
+    '<polygon points="200,142 255,142 200,92" fill="#d1fae5" stroke="#94a3b8" stroke-width="1.8"/>' +
+    '<polyline points="144,102 144,142 188,142" fill="none" stroke="#059669" stroke-width="3.2"/>' +
+    '<polyline points="200,92 200,142 255,142" fill="none" stroke="#059669" stroke-width="3.2"/>' +
+    '<path d="M144,133 h9 v9" fill="none" stroke="#059669" stroke-width="1.8"/>' +
+    '<path d="M200,133 h9 v9" fill="none" stroke="#059669" stroke-width="1.8"/>' +
+    T(199, 184, '2 cạnh gv', '2 legs', { size: 23, weight: 700, fill: '#047857' }) +
+    '<line x1="266" y1="22" x2="266" y2="214" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+    '<polygon points="278,142 322,142 278,102" fill="#fff7ed" stroke="#94a3b8" stroke-width="1.8"/>' +
+    '<polygon points="334,142 389,142 334,92" fill="#ffedd5" stroke="#94a3b8" stroke-width="1.8"/>' +
+    '<polyline points="278,142 278,102 322,142" fill="none" stroke="#c2410c" stroke-width="3.2"/>' +
+    '<polyline points="334,142 334,92 389,142" fill="none" stroke="#c2410c" stroke-width="3.2"/>' +
+    '<path d="M278,133 h9 v9" fill="none" stroke="#c2410c" stroke-width="1.8"/>' +
+    '<path d="M334,133 h9 v9" fill="none" stroke="#c2410c" stroke-width="1.8"/>' +
+    T(333, 184, 'huyền, gv', 'hyp, leg', { size: 23, weight: 700, fill: '#c2410c' }),
     228
   );
 
-  /* 6. Connect figure linking Pythagoras (m8-pythagoras) to hypotenuse-leg similarity */
-  var picConnect = card(
-    '<rect x="16" y="16" width="368" height="114" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 48, 'Pythagore: c² = a² + b²', 'Pythagoras: c² = a² + b²', { size: 19, weight: 700, fill: '#1d4ed8' }) +
-    T(200, 102, 'Biết huyền và 1 cạnh ⇒ ra cạnh kia', 'Hyp + 1 leg ⇒ other leg', { size: 18, weight: 700, fill: '#334155' }) +
-    '<path d="M200 132 V160 M193 151 L200 160 L207 151" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>' +
-    '<rect x="16" y="164" width="368" height="118" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
-    T(200, 198, 'Đồng dạng cạnh huyền – cạnh gv', 'Hypotenuse–leg similarity', { size: 18, weight: 700, fill: '#047857' }) +
-    T(200, 252, 'Cả 3 cạnh tỉ lệ ⇒ đồng dạng (c.c.c)', 'All 3 sides proportional (SSS)', { size: 18, weight: 700, fill: '#065f46' }),
-    298
+  /* 3. Why chain 2: Altitude ratio equals scale factor k = 1.5 (exact) */
+  var picAltitude = card(
+    '<polygon points="32,162 140,162 86,90" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.8"/>' +
+    '<line x1="86" y1="90" x2="86" y2="162" stroke="#c2410c" stroke-width="2.6" stroke-dasharray="5 4"/>' +
+    '<path d="M86,152 h10 v10" fill="none" stroke="#c2410c" stroke-width="1.8"/>' +
+    '<text x="104" y="136" text-anchor="middle" font-size="21" font-weight="700" fill="#c2410c">h</text>' +
+    '<polygon points="196,162 358,162 277,54" fill="#ecfdf5" stroke="#059669" stroke-width="2.8"/>' +
+    '<line x1="277" y1="54" x2="277" y2="162" stroke="#c2410c" stroke-width="2.6" stroke-dasharray="5 4"/>' +
+    '<path d="M277,152 h10 v10" fill="none" stroke="#c2410c" stroke-width="1.8"/>' +
+    '<text x="298" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#c2410c">h\'</text>' +
+    '<text x="86" y="188" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">ABC</text>' +
+    '<text x="277" y="188" text-anchor="middle" font-size="21" font-weight="700" fill="#047857">A\'B\'C\'</text>' +
+    '<text x="200" y="216" text-anchor="middle" font-size="21" font-weight="700" fill="#1e293b">h\' / h = k</text>',
+    234
   );
 
-  /* 7. Practice find-error figure: two non-similar rectangles 2x3 and 4x5 */
-  var picRects = card(
-    '<rect x="38" y="68" width="90" height="60" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>' +
-    T(83, 56, '3 cm', '3 cm', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    T(83, 152, '2 × 3', '2 × 3', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    '<rect x="196" y="42" width="150" height="120" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>' +
-    T(271, 32, '5 cm', '5 cm', { size: 18, weight: 700, fill: '#9a3412' }) +
-    T(271, 186, '4 × 5', '4 × 5', { size: 18, weight: 700, fill: '#9a3412' }),
+  /* 4. Why chain 3: Exact homothety from O(36,112) with k = 2:
+   * Base rect [136,88]-[196,136] (60x48) -> Scaled [236,64]-[356,160] (120x96). */
+  var picHomo = card(
+    '<line x1="36" y1="112" x2="356" y2="64" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>' +
+    '<line x1="36" y1="112" x2="356" y2="160" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>' +
+    '<line x1="36" y1="112" x2="236" y2="64" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>' +
+    '<line x1="36" y1="112" x2="236" y2="160" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 4"/>' +
+    '<rect x="136" y="88" width="60" height="48" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.6"/>' +
+    '<rect x="236" y="64" width="120" height="96" fill="#ffedd5" fill-opacity="0.7" stroke="#c2410c" stroke-width="2.6"/>' +
+    '<circle cx="36" cy="112" r="5" fill="#0f172a"/>' +
+    '<text x="36" y="94" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">O</text>' +
+    '<text x="200" y="204" text-anchor="middle" font-size="21" font-weight="700" fill="#9a3412">O, k = 2</text>',
+    224
+  );
+
+  /* 5. Summary: similar right triangles (k = 1.25) with altitudes h, h', and a homothety from O (k = 2). */
+  var picSummary = card(
+    '<polygon points="24,154 96,154 24,100" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.4"/>' +
+    '<polygon points="110,154 200,154 110,86.5" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.4"/>' +
+    '<path d="M24,144 h10 v10 M110,144 h10 v10" fill="none" stroke="#1d4ed8" stroke-width="1.8"/>' +
+    '<line x1="24" y1="154" x2="49.9" y2="119.4" stroke="#c2410c" stroke-width="2.4" stroke-dasharray="5 3"/>' +
+    '<line x1="110" y1="154" x2="142.4" y2="110.8" stroke="#c2410c" stroke-width="2.4" stroke-dasharray="5 3"/>' +
+    '<text x="54" y="149" text-anchor="middle" font-size="21" font-weight="700" fill="#c2410c">h</text>' +
+    '<text x="152" y="146" text-anchor="middle" font-size="21" font-weight="700" fill="#c2410c">h\'</text>' +
+    '<text x="110" y="192" text-anchor="middle" font-size="21" font-weight="700" fill="#1d4ed8">h\' / h = k</text>' +
+    '<line x1="214" y1="18" x2="214" y2="204" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+    '<line x1="226" y1="108" x2="386" y2="74" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+    '<line x1="226" y1="108" x2="386" y2="142" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+    '<rect x="274" y="91" width="32" height="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>' +
+    '<rect x="322" y="74" width="64" height="68" fill="#ffedd5" fill-opacity="0.7" stroke="#c2410c" stroke-width="2.2"/>' +
+    '<circle cx="226" cy="108" r="4.5" fill="#0f172a"/>' +
+    '<text x="290" y="200" text-anchor="middle" font-size="21" font-weight="700" fill="#c2410c">O, k</text>',
+    214
+  );
+
+  /* 6. Connect figure (m8sr-p1): real 3-4-5 and 6-8-10 right triangles hiding the 2nd leg as ? */
+  var picConnect = card(
+    /* 1 cm = 14 px: left 3x4x5 -> (46,164)-(102,164)-(46,122); right 6x8x10 -> (210,164)-(322,164)-(210,80) */
+    '<polygon points="46,164 102,164 46,122" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.6"/>' +
+    '<path d="M46,154 h10 v10" fill="none" stroke="#1d4ed8" stroke-width="2"/>' +
+    '<text x="34" y="148" text-anchor="end" font-size="21" font-weight="700" fill="#1e3a8a">3</text>' +
+    '<text x="86" y="136" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">5</text>' +
+    '<text x="74" y="190" text-anchor="middle" font-size="21" font-weight="800" fill="#dc2626">?</text>' +
+    '<polygon points="210,164 322,164 210,80" fill="#dcfce7" stroke="#059669" stroke-width="2.6"/>' +
+    '<path d="M210,152 h12 v12" fill="none" stroke="#059669" stroke-width="2"/>' +
+    '<text x="198" y="128" text-anchor="end" font-size="21" font-weight="700" fill="#065f46">6</text>' +
+    '<text x="282" y="114" text-anchor="middle" font-size="21" font-weight="700" fill="#065f46">10</text>' +
+    '<text x="266" y="190" text-anchor="middle" font-size="21" font-weight="800" fill="#dc2626">?</text>',
     210
+  );
+
+  /* 7. Practice find-error figure: 2 x 3 and 4 x 5 rectangles, 1 cm = 30 px. */
+  var picRects = card(
+    '<rect x="66" y="76" width="90" height="60" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.8"/>' +
+    '<text x="111" y="64" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">3 cm</text>' +
+    '<text x="58" y="114" text-anchor="end" font-size="21" font-weight="700" fill="#1e3a8a">2 cm</text>' +
+    '<rect x="236" y="42" width="150" height="120" fill="#ffedd5" stroke="#c2410c" stroke-width="2.8"/>' +
+    '<text x="311" y="30" text-anchor="middle" font-size="21" font-weight="700" fill="#9a3412">5 cm</text>' +
+    '<text x="228" y="110" text-anchor="end" font-size="21" font-weight="700" fill="#9a3412">4 cm</text>',
+    212
+  );
+
+  /* 8. Apply mirror figure (m8sr-a1): 1 m = 22 px. Eye (80,153), mirror (115.2,186), tree base (291.2,186), top (291.2,21); both rays make 43.15° with the mirror. */
+  var picMirror = card(
+    '<line x1="16" y1="186" x2="384" y2="186" stroke="#64748b" stroke-width="2.5"/>' +
+    '<line x1="80" y1="186" x2="80" y2="162" stroke="#1d4ed8" stroke-width="3.2"/>' +
+    '<circle cx="80" cy="153" r="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>' +
+    '<line x1="291.2" y1="186" x2="291.2" y2="21" stroke="#78350f" stroke-width="5"/>' +
+    '<circle cx="291.2" cy="54" r="33" fill="#bbf7d0" fill-opacity="0.7" stroke="#15803d" stroke-width="2.4"/>' +
+    '<line x1="104" y1="186" x2="126" y2="186" stroke="#0284c7" stroke-width="5"/>' +
+    '<line x1="291.2" y1="21" x2="115.2" y2="186" stroke="#dc2626" stroke-width="2.4"/>' +
+    '<line x1="115.2" y1="186" x2="80" y2="153" stroke="#dc2626" stroke-width="2.4"/>' +
+    '<circle cx="80" cy="153" r="3" fill="#0f172a"/>' +
+    '<path d="M97.2,186 A18,18 0 0,1 102.1,173.7" fill="none" stroke="#dc2626" stroke-width="2"/>' +
+    '<path d="M133.2,186 A18,18 0 0,0 128.3,173.7" fill="none" stroke="#dc2626" stroke-width="2"/>' +
+    T(66, 150, '1,5 m', '1.5 m', { size: 23, weight: 700, fill: '#1e3a8a', anchor: 'end' }) +
+    T(98, 214, '1,6 m', '1.6 m', { size: 23, weight: 700, fill: '#1e3a8a' }) +
+    '<text x="212" y="214" text-anchor="middle" font-size="21" font-weight="700" fill="#14532d">8 m</text>' +
+    '<text x="330" y="114" text-anchor="start" font-size="21" font-weight="700" fill="#c2410c">? m</text>',
+    250
+  );
+
+  /* 9. Apply photo figure (m8sr-a2): 1 cm = 5 px. Small photo 75 x 50 (15 x 10 cm), enlarged photo 180 x 120 (36 x 24 cm). */
+  var picPhoto = card(
+    '<rect x="78" y="96" width="75" height="50" fill="#e0f2fe" stroke="#1d4ed8" stroke-width="2.6"/>' +
+    '<polygon points="84,146 106,118 126,146" fill="#86efac"/>' +
+    '<circle cx="134" cy="112" r="6" fill="#fde047"/>' +
+    '<text x="115.5" y="174" text-anchor="middle" font-size="21" font-weight="700" fill="#1e3a8a">15 cm</text>' +
+    '<text x="70" y="128" text-anchor="end" font-size="21" font-weight="700" fill="#1e3a8a">10 cm</text>' +
+    '<rect x="214" y="42" width="180" height="120" fill="#e0f2fe" stroke="#059669" stroke-width="2.6"/>' +
+    '<polygon points="228,162 281,95 329,162" fill="#86efac"/>' +
+    '<circle cx="348" cy="80" r="14" fill="#fde047"/>' +
+    '<text x="206" y="78" text-anchor="end" font-size="21" font-weight="700" fill="#065f46">24 cm</text>' +
+    '<text x="304" y="192" text-anchor="middle" font-size="21" font-weight="700" fill="#c2410c">? cm</text>',
+    214
   );
 
   root.KL.registerLesson({
     id: 'm8-similar-right',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: {
       vi: 'Chỉ dùng một chiếc cọc và bóng nắng, làm sao đo được chiều cao cột cờ, và khi nào hai hình bất kì đồng dạng?',
@@ -125,8 +197,8 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Cùng một thời điểm nắng trưa, chiếc cọc cắm thẳng đứng cao 1,5 m đổ bóng dài 1 m, còn cột cờ gần đó đổ bóng dài 6 m.',
-          en: 'At the same midday moment, a vertical 1.5 m stick casts a 1 m shadow while a nearby flagpole casts a 6 m shadow.'
+          vi: 'Giả sử trên sân phẳng, cùng một lúc trưa nắng, một cọc thẳng đứng cao 1,5 m đổ bóng dài 1 m, còn cột cờ thẳng đứng đổ bóng dài 6 m. Lưu ý an toàn: khi đo bóng nắng, tuyệt đối không nhìn thẳng vào Mặt Trời.',
+          en: 'Suppose that on level ground, at the same sunny midday moment, an upright 1.5 m stick casts a 1 m shadow and an upright flagpole casts a 6 m shadow. Safety note: when measuring shadows, never look directly at the Sun.'
         },
         prompt: {
           vi: 'Cột cờ cao khoảng bao nhiêu mét?',
@@ -135,8 +207,8 @@
         figure: {
           svg: picHook,
           alt: {
-            vi: 'Hai tam giác vuông tạo bởi cọc 1,5 m bóng 1 m và cột cờ chưa biết chiều cao bóng 6 m.',
-            en: 'Two right triangles formed by a 1.5 m stick with a 1 m shadow and a flagpole with a 6 m shadow.'
+            vi: 'Hai tam giác vuông vẽ đúng tỉ lệ: cọc cao 1,5 m có bóng dài 1 m và cột cờ có bóng dài 6 m.',
+            en: 'Two right triangles drawn to scale: a 1.5 m stick with a 1 m shadow and a flagpole with a 6 m shadow.'
           }
         },
         options: [
@@ -146,8 +218,8 @@
         ],
         answer: 0,
         reveal: {
-          vi: 'Tia nắng song song tạo hai tam giác vuông đồng dạng. Bóng cột gấp 6 lần bóng cọc nên chiều cao cột là 1,5 · 6 = 9 m.',
-          en: 'Parallel sun rays form similar right triangles. The pole’s shadow is 6 times longer, so its height is 1.5 · 6 = 9 m.'
+          vi: 'Cùng một lúc, các tia nắng coi như song song nên hai tam giác vuông đồng dạng. Cột cao 1,5 · (6 : 1) = 9 m. Cộng hiệu (1,5 + 5 = 6,5 m) hay chia ngược (6 : 1,5 = 4 m) đều sai.',
+          en: 'At the same moment the sun rays are taken as parallel, so the two right triangles are similar. The pole is 1.5 · (6 : 1) = 9 m tall. Adding the difference (1.5 + 5 = 6.5 m) or dividing the wrong way (6 : 1.5 = 4 m) is wrong.'
         }
       },
       explore: {
@@ -169,18 +241,18 @@
             type: 'chain',
             items: [
               {
-                text: { vi: 'Hai tam giác vuông đồng dạng nếu có 1 góc nhọn bằng nhau, 2 cạnh góc vuông tỉ lệ, hoặc huyền–cạnh tỉ lệ.', en: 'Right triangles are similar by 1 acute angle, 2 proportional legs, or proportional hypotenuse and 1 leg.' },
-                alt: { vi: 'Ba trường hợp đồng dạng của hai tam giác vuông.', en: 'Three similarity cases for right triangles.' },
+                text: { vi: 'Hai tam giác vuông đồng dạng nếu có 1 góc nhọn bằng nhau, 2 cạnh góc vuông tỉ lệ, hoặc huyền–cạnh tỉ lệ.', en: 'Two right triangles are similar if they have 1 equal acute angle, 2 proportional legs, or a proportional hypotenuse and leg.' },
+                alt: { vi: 'Ba cặp tam giác vuông minh hoạ ba trường hợp đồng dạng.', en: 'Three right-triangle pairs illustrating the three similarity cases.' },
                 svg: picRightCases
               },
               {
-                text: { vi: 'Khi hai tam giác đồng dạng theo tỉ số k, tỉ số hai đường cao tương ứng cũng đúng bằng k.', en: 'When two triangles are similar with ratio k, their corresponding altitudes also share ratio k.' },
-                alt: { vi: 'Hai tam giác đồng dạng có tỉ số đường cao h phẩy trên h bằng k.', en: 'Two similar triangles whose altitudes h prime and h have ratio k.' },
+                text: { vi: '△A\'B\'C\' ∽ △ABC theo tỉ số k thì hai đường cao tương ứng cũng có tỉ số h\' / h = k.', en: 'If △A\'B\'C\' ∽ △ABC with ratio k, then the matching altitudes also have ratio h\' / h = k.' },
+                alt: { vi: 'Tam giác ABC có đường cao h và tam giác đồng dạng A\'B\'C\' lớn hơn có đường cao h\'; h\' / h = k.', en: 'Triangle ABC with altitude h and a larger similar triangle A\'B\'C\' with altitude h\'; h\' / h = k.' },
                 svg: picAltitude
               },
               {
                 text: { vi: 'Phóng to hay thu nhỏ hình H từ tâm O theo tỉ số k tạo hình đồng dạng phối cảnh với H.', en: 'Scaling shape H from center O by factor k creates a homothetic figure similar to H.' },
-                alt: { vi: 'Hình chữ nhật được phóng to theo tia xuất phát từ tâm phối cảnh O.', en: 'Rectangle enlarged along rays starting from center of homothety O.' },
+                alt: { vi: 'Hình chữ nhật được phóng to đúng tỉ số k = 2 theo tia xuất phát từ tâm phối cảnh O.', en: 'Rectangle enlarged by exact factor k = 2 along rays starting from center of homothety O.' },
                 svg: picHomo
               }
             ]
@@ -205,31 +277,31 @@
             type: 'check',
             question: {
               id: 'm8sr-chk1',
-              type: 'mcq',
-              kind: 'explain',
-              prompt: {
-                vi: 'Vì sao hai tam giác vuông chỉ cần một cặp góc nhọn bằng nhau là đủ kết luận đồng dạng?',
-                en: 'Why does just one pair of equal acute angles prove two right triangles similar?'
-              },
-              explain: {
-                vi: 'Cả hai tam giác đã có sẵn một góc vuông 90° bằng nhau, thêm một góc nhọn nữa là đủ hai cặp góc bằng nhau (g.g).',
-                en: 'Both already share a 90° right angle, so one equal acute angle completes AA similarity.'
-              },
-              options: [
-                {
-                  text: { vi: 'Vì đã có sẵn góc 90° bằng nhau nên đủ g.g', en: 'Because both already have a 90° angle, giving AA' },
-                  feedback: { vi: 'Chính xác: góc 90° cộng thêm một góc nhọn bằng nhau là đủ trường hợp g.g.', en: 'Exactly: the 90° angle plus one acute angle satisfies AA.' },
-                  correct: true
+                type: 'mcq',
+                kind: 'explain',
+                prompt: {
+                  vi: 'Miếng gỗ hình △ABC vuông tại A có AB = 4 cm, AC = 5 cm. Cần cưa miếng △DEF vuông tại D với số đo nào để △DEF ∽ △ABC?',
+                  en: 'A wooden piece △ABC has a right angle at A, AB = 4 cm and AC = 5 cm. Which measurements for △DEF, with a right angle at D, give △DEF ∽ △ABC?'
                 },
-                {
-                  text: { vi: 'Vì hai cạnh huyền của tam giác vuông luôn bằng nhau', en: 'Because hypotenuses of right triangles are always equal' },
-                  feedback: { vi: 'Hai cạnh huyền có thể dài ngắn rất khác nhau theo tỉ số k.', en: 'Hypotenuses can differ in length by any positive ratio k.' }
+                explain: {
+                  vi: '△DEF ∽ △ABC thì D ứng với A, E ứng với B, F ứng với C. Hai cạnh góc vuông DE, DF phải cùng gấp một số lần AB, AC: 16 / 4 = 20 / 5 = 4.',
+                  en: 'For △DEF ∽ △ABC, D matches A, E matches B and F matches C. Legs DE and DF must be the same multiple of AB and AC: 16 / 4 = 20 / 5 = 4.'
                 },
-                {
-                  text: { vi: 'Vì hai góc nhọn của mọi tam giác vuông đều bằng 45°', en: 'Because acute angles in right triangles are always 45°' },
-                  feedback: { vi: 'Tổng hai góc nhọn là 90°, nhưng không bắt buộc mỗi góc đều bằng 45°.', en: 'The two acute angles sum to 90°, not necessarily 45° each.' }
-                }
-              ]
+                options: [
+                  {
+                    text: { vi: 'DE = 16 cm, DF = 20 cm', en: 'DE = 16 cm, DF = 20 cm' },
+                    feedback: { vi: 'Đúng! DE / AB = 16 / 4 = 4 và DF / AC = 20 / 5 = 4: hai cạnh góc vuông tỉ lệ.', en: 'Correct! DE / AB = 16 / 4 = 4 and DF / AC = 20 / 5 = 4: the two legs are proportional.' },
+                    correct: true
+                  },
+                  {
+                    text: { vi: 'DE = 20 cm, DF = 16 cm', en: 'DE = 20 cm, DF = 16 cm' },
+                    feedback: { vi: 'Theo thứ tự đỉnh, DE ứng với AB, nhưng 20 / 4 = 5 còn 16 / 5 = 3,2.', en: 'By vertex order DE matches AB, but 20 / 4 = 5 while 16 / 5 = 3.2.' }
+                  },
+                  {
+                    text: { vi: 'DE = 16 cm, EF = 20 cm', en: 'DE = 16 cm, EF = 20 cm' },
+                    feedback: { vi: 'EF là cạnh huyền, không ứng với cạnh góc vuông AC. Khi đó DF = 12 cm, mà 12 / 5 khác 16 / 4.', en: 'EF is the hypotenuse; it does not match leg AC. Then DF = 12 cm, and 12 / 5 is not equal to 16 / 4.' }
+                  }
+                ]
             }
           }
         ]
@@ -238,13 +310,13 @@
         figure: {
           svg: picSummary,
           alt: {
-            vi: 'Sơ đồ gồm ba trường hợp đồng dạng tam giác vuông, tỉ số đường cao bằng k và hình đồng dạng phối cảnh.',
-            en: 'Map of the three right-triangle similarity cases, altitude ratio k, and similar figures.'
+            vi: 'Hình tóm tắt tam giác vuông đồng dạng (h phẩy trên h bằng k) và hình đồng dạng phối cảnh tâm O.',
+            en: 'Visual summary of similar right triangles (h prime over h equals k) and central homothety from O.'
           }
         },
         keyPoints: [
-          { text: { vi: 'Tam giác vuông đồng dạng: 1 góc nhọn, 2 cạnh gv, hoặc huyền–cạnh.', en: 'Right similarity: 1 acute angle, 2 legs, or hypotenuse-leg.' }, svg: picRightCases, alt: { vi: 'Ba trường hợp đồng dạng của hai tam giác vuông.', en: 'Three similarity cases for right triangles.' } },
-          { text: { vi: 'Tỉ số hai đường cao tương ứng bằng đúng tỉ số đồng dạng k.', en: 'Corresponding altitudes share the exact scale factor k.' }, svg: picAltitude, alt: { vi: 'Hai tam giác đồng dạng có tỉ số đường cao bằng k.', en: 'Two similar triangles whose altitudes have ratio k.' } },
+          { text: { vi: 'Tam giác vuông đồng dạng: một góc nhọn, hai cạnh góc vuông, hoặc huyền–cạnh.', en: 'Right triangles are similar by one acute angle, two legs, or hypotenuse–leg.' }, svg: picRightCases, alt: { vi: 'Ba cặp tam giác vuông minh hoạ ba trường hợp đồng dạng.', en: 'Three right-triangle pairs illustrating similarity cases.' } },
+          { text: { vi: 'Tỉ số hai đường cao tương ứng bằng đúng tỉ số đồng dạng k.', en: 'The ratio of matching altitudes equals the similarity ratio k.' }, svg: picAltitude, alt: { vi: 'Hai tam giác đồng dạng có tỉ số đường cao bằng k.', en: 'Two similar triangles whose altitudes have ratio k.' } },
           { text: { vi: 'Hình đồng dạng phối cảnh phóng to hoặc thu nhỏ từ tâm O.', en: 'Homothety enlarges or shrinks a figure from center O.' }, svg: picHomo, alt: { vi: 'Hình chữ nhật đồng dạng phối cảnh qua tâm O.', en: 'Homothetic rectangles from center O.' } }
         ],
         links: [
@@ -258,8 +330,8 @@
           {
             lesson: 'm8-pythagoras',
             note: {
-              vi: 'Định lí Pythagore giải thích vì sao chỉ cần cạnh huyền và một cạnh góc vuông tỉ lệ là cạnh góc vuông còn lại cũng tự động tỉ lệ theo.',
-              en: 'Pythagoras’ theorem explains why proportional hypotenuse and one leg force the second leg to share the same ratio.'
+              vi: 'Trường hợp huyền–cạnh được suy ra nhờ định lí Pythagore: biết cạnh huyền và một cạnh góc vuông thì tính được cạnh còn lại.',
+              en: 'The hypotenuse–leg case follows from Pythagoras’ theorem: the hypotenuse and one leg give the other leg.'
             }
           }
         ]
@@ -271,33 +343,33 @@
             type: 'mcq',
             kind: 'connect',
             prompt: {
-              vi: 'Nối với định lí Pythagore: hai tam giác vuông có cạnh huyền 5 cm, 10 cm và một cạnh góc vuông tương ứng là 3 cm, 6 cm. Cạnh góc vuông còn lại tỉ lệ theo tỉ số nào?',
-              en: 'Connecting to Pythagoras: two right triangles have hypotenuses 5 cm, 10 cm and legs 3 cm, 6 cm. What ratio do their remaining legs share?'
+              vi: 'Nối với định lí Pythagore: hai tam giác vuông có cạnh huyền lần lượt 5 cm và 10 cm, một cạnh góc vuông lần lượt 3 cm và 6 cm. Cạnh góc vuông còn lại của tam giác lớn dài gấp mấy lần của tam giác nhỏ?',
+              en: 'Connecting to Pythagoras: two right triangles have hypotenuses 5 cm and 10 cm, and one leg 3 cm and 6 cm, in that order. How many times as long is the larger triangle’s other leg?'
             },
             figure: {
               svg: picConnect,
               alt: {
-                vi: 'Sơ đồ nối định lí Pythagore với trường hợp đồng dạng cạnh huyền – cạnh góc vuông.',
-                en: 'Diagram connecting Pythagoras’ theorem to hypotenuse-leg similarity.'
+                vi: 'Hai tam giác vuông: hình nhỏ có cạnh huyền 5 cm và một cạnh góc vuông 3 cm, hình lớn có cạnh huyền 10 cm và một cạnh góc vuông 6 cm; cạnh còn lại đánh dấu hỏi.',
+                en: 'Two right triangles: the small one has hypotenuse 5 cm and one leg 3 cm, the large one has hypotenuse 10 cm and one leg 6 cm; the other legs are marked with a question mark.'
               }
             },
             explain: {
-              vi: 'Theo Pythagore, hai cạnh góc vuông còn lại lần lượt là √(5² − 3²) = 4 cm và √(10² − 6²) = 8 cm, nên tỉ số là 8 : 4 = 2.',
-              en: 'By Pythagoras, the remaining legs are √(5² − 3²) = 4 cm and √(10² − 6²) = 8 cm, giving ratio 8 : 4 = 2.'
+              vi: 'Cạnh góc vuông còn lại của tam giác nhỏ là √(5² − 3²) = 4 cm, của tam giác lớn là √(10² − 6²) = 8 cm. Tỉ số là 8 : 4 = 2, bằng tỉ số hai cạnh huyền.',
+              en: 'The smaller triangle’s other leg is √(5² − 3²) = 4 cm, and the larger one’s is √(10² − 6²) = 8 cm. The ratio is 8 : 4 = 2, the same as for the hypotenuses.'
             },
             options: [
               {
-                text: { vi: 'Cũng bằng 2 (tức 4 cm và 8 cm)', en: 'Also 2 (namely 4 cm and 8 cm)' },
-                feedback: { vi: 'Chuẩn xác: Pythagore cho 4 cm và 8 cm, cùng tỉ số 2 nên hai tam giác đồng dạng.', en: 'Exact: Pythagoras yields 4 cm and 8 cm, sharing ratio 2.' },
+                text: { vi: '2 lần', en: '2 times' },
+                feedback: { vi: 'Đúng! Pythagore cho 4 cm và 8 cm, 8 : 4 = 2.', en: 'Correct! Pythagoras gives 4 cm and 8 cm, and 8 : 4 = 2.' },
                 correct: true
               },
               {
-                text: { vi: 'Bằng 4 vì bình phương của 2 là 4', en: 'Equals 4 because 2 squared is 4' },
-                feedback: { vi: '4 là tỉ số bình phương cạnh; khi lấy căn bậc hai thì tỉ số độ dài vẫn là 2.', en: '4 is the ratio of squared sides; taking the square root brings the length ratio back to 2.' }
+                text: { vi: '4 lần', en: '4 times' },
+                feedback: { vi: '4 lần là tỉ số của hai bình phương, 64 : 16. Đề hỏi tỉ số độ dài.', en: '4 times is the ratio of the squares, 64 : 16. The question asks about lengths.' }
               },
               {
-                text: { vi: 'Không xác định được nếu chưa biết góc nhọn', en: 'Cannot be found without an acute angle' },
-                feedback: { vi: 'Biết cạnh huyền và một cạnh góc vuông là tính ngay được cạnh thứ ba nhờ Pythagore.', en: 'Hypotenuse and one leg uniquely determine the third side via Pythagoras.' }
+                text: { vi: 'Chưa tính được', en: 'Cannot be found' },
+                feedback: { vi: 'Biết cạnh huyền và một cạnh góc vuông thì tính được cạnh còn lại nhờ định lí Pythagore.', en: 'With the hypotenuse and one leg, Pythagoras’ theorem gives the other leg.' }
               }
             ]
           },
@@ -307,32 +379,32 @@
             kind: 'find-error',
             prompt: {
               vi: 'Hải nói: "Hình chữ nhật 2 cm × 3 cm đồng dạng với hình chữ nhật 4 cm × 5 cm vì mỗi cạnh đều tăng thêm 2 cm". Hải nhầm ở điểm nào?',
-              en: 'Hai says: "A 2 cm × 3 cm rectangle is similar to a 4 cm × 5 cm one because both sides grow by 2 cm." What is Hai’s error?'
+              en: 'Hai says: "A 2 cm × 3 cm rectangle is similar to a 4 cm × 5 cm one because each side grows by 2 cm." What is Hai’s mistake?'
             },
             figure: {
               svg: picRects,
               alt: {
-                vi: 'Hai hình chữ nhật kích thước 2 nhân 3 và 4 nhân 5 đặt cạnh nhau.',
-                en: 'Two rectangles of sizes 2 by 3 and 4 by 5 side by side.'
+                vi: 'Hai hình chữ nhật vẽ đúng tỉ lệ: hình nhỏ rộng 2 cm, dài 3 cm; hình lớn rộng 4 cm, dài 5 cm',
+                en: 'Two rectangles drawn to scale: the small one is 2 cm by 3 cm, the large one 4 cm by 5 cm'
               }
             },
             explain: {
-              vi: 'Đồng dạng đòi hỏi các cạnh tỉ lệ bằng nhau, nhưng 4 : 2 = 2 còn 5 : 3 ≈ 1,67 không bằng nhau.',
-              en: 'Similarity requires equal side ratios, yet 4 : 2 = 2 while 5 : 3 ≈ 1.67.'
+              vi: 'Hai hình chữ nhật đồng dạng khi các cạnh tương ứng tỉ lệ. Ở đây 4 : 2 = 2 còn 5 : 3 ≈ 1,67, không bằng nhau, nên hai hình không đồng dạng.',
+              en: 'Two rectangles are similar when matching sides are proportional. Here 4 : 2 = 2 but 5 : 3 ≈ 1.67, which are not equal, so the rectangles are not similar.'
             },
             options: [
               {
-                text: { vi: 'Cộng thêm cùng một số làm lệch tỉ số cạnh (4 : 2 ≠ 5 : 3)', en: 'Adding the same amount breaks the ratio (4 : 2 ≠ 5 : 3)' },
-                feedback: { vi: 'Rất chuẩn: muốn đồng dạng phải nhân cùng tỉ số k, không phải cộng thêm 2 cm.', en: 'Spot on: similarity multiplies all sides by k rather than adding 2 cm.' },
+                text: { vi: 'Cộng 2 cm làm lệch tỉ số cạnh', en: 'Adding 2 cm changes the side ratio' },
+                feedback: { vi: 'Đúng! 4 : 2 = 2 còn 5 : 3 ≈ 1,67. Muốn đồng dạng thì mọi cạnh phải nhân với cùng một số.', en: 'Correct! 4 : 2 = 2 but 5 : 3 ≈ 1.67. For similarity, every side must be multiplied by the same number.' },
                 correct: true
               },
               {
-                text: { vi: 'Hình chữ nhật không bao giờ đồng dạng với nhau', en: 'Rectangles can never be similar to one another' },
-                feedback: { vi: 'Ví dụ 2 × 3 và 4 × 6 vẫn đồng dạng với tỉ số k = 2.', en: 'A 2 × 3 rectangle and a 4 × 6 rectangle are similar with k = 2.' }
+                text: { vi: 'Chưa so sánh các góc của hai hình', en: 'The angles were not compared' },
+                feedback: { vi: 'Bốn góc của hình chữ nhật nào cũng bằng 90° nên phần góc đã khớp. Điều cần kiểm tra là tỉ số cạnh.', en: 'Every rectangle has four 90° angles, so the angles already match. The side ratios are what must be checked.' }
               },
               {
-                text: { vi: 'Chỉ cần diện tích tăng gấp đôi là hai hình đồng dạng', en: 'Doubling the area alone makes two shapes similar' },
-                feedback: { vi: 'Diện tích bằng nhau hay gấp đôi không bảo đảm hình giữ đúng tỉ lệ các cạnh.', en: 'Area ratios alone do not guarantee proportional corresponding sides.' }
+                text: { vi: 'Chưa xoay hai hình về cùng chiều', en: 'The shapes were not turned the same way' },
+                feedback: { vi: 'Xoay hình không đổi độ dài cạnh: 2 : 3 vẫn khác 4 : 5.', en: 'Turning a shape does not change its sides: 2 : 3 still differs from 4 : 5.' }
               }
             ]
           },
@@ -341,26 +413,26 @@
             type: 'mcq',
             kind: 'compute',
             prompt: {
-              vi: 'Hai tam giác vuông đồng dạng theo tỉ số k = 5/2. Biết đường cao ứng với cạnh huyền của tam giác nhỏ dài 6 cm, đường cao tương ứng của tam giác lớn dài bao nhiêu?',
-              en: 'Two right triangles are similar with scale factor k = 5/2. If the smaller triangle’s altitude to the hypotenuse is 6 cm, how long is the larger one’s?'
+              vi: 'Hai tam giác vuông đồng dạng theo tỉ số k = 5/2 (tam giác lớn so với tam giác nhỏ). Biết đường cao ứng với cạnh huyền của tam giác nhỏ dài 6 cm, đường cao tương ứng của tam giác lớn dài bao nhiêu?',
+              en: 'Two right triangles are similar with scale factor k = 5/2 (larger to smaller). If the smaller triangle’s altitude to the hypotenuse is 6 cm, how long is the larger one’s?'
             },
             explain: {
-              vi: 'Tỉ số hai đường cao tương ứng bằng đúng tỉ số đồng dạng k, nên h\' = 6 · (5/2) = 15 cm.',
-              en: 'Corresponding altitudes share scale factor k, so h\' = 6 · (5/2) = 15 cm.'
+              vi: 'Tỉ số hai đường cao tương ứng bằng tỉ số đồng dạng k, nên đường cao của tam giác lớn là 6 · (5/2) = 15 cm.',
+              en: 'The ratio of matching altitudes equals the scale factor k, so the larger triangle’s altitude is 6 · (5/2) = 15 cm.'
             },
             options: [
               {
                 text: { vi: '15 cm', en: '15 cm' },
-                feedback: { vi: 'Chính xác: h\' = 6 · (5/2) = 15 cm.', en: 'Correct: h\' = 6 · (5/2) = 15 cm.' },
+                feedback: { vi: 'Đúng! 6 · (5/2) = 15 cm.', en: 'Correct! 6 · (5/2) = 15 cm.' },
                 correct: true
               },
               {
                 text: { vi: '37,5 cm', en: '37.5 cm' },
-                feedback: { vi: '37,5 cm là nhân với k² = 25/4 (dùng cho diện tích, không phải độ dài đường cao).', en: '37.5 cm multiplies by k² = 25/4, which is for area rather than altitude.' }
+                feedback: { vi: '37,5 cm là nhân với k² = 25/4. k² là tỉ số diện tích, không phải tỉ số đường cao.', en: '37.5 cm multiplies by k² = 25/4. k² is the ratio of areas, not of altitudes.' }
               },
               {
-                text: { vi: '12 cm', en: '12 cm' },
-                feedback: { vi: '12 cm là nhân với 2, còn tỉ số k ở đây là 5/2 = 2,5.', en: '12 cm multiplies by 2, while k = 5/2 = 2.5.' }
+                text: { vi: '8,5 cm', en: '8.5 cm' },
+                feedback: { vi: '8,5 cm là lấy 6 + 5/2. Tỉ số đồng dạng dùng để nhân.', en: '8.5 cm is 6 + 5/2. A scale factor multiplies.' }
               }
             ]
           },
@@ -369,26 +441,26 @@
             type: 'mcq',
             kind: 'what-if',
             prompt: {
-              vi: 'Tam giác vuông ABC có một góc nhọn 35°. Nếu tam giác vuông DEF có một góc nhọn 55°, hai tam giác này có đồng dạng không?',
-              en: 'Right triangle ABC has an acute angle of 35°. If right triangle DEF has an acute angle of 55°, are they similar?'
+              vi: '△ABC vuông tại A có một góc nhọn 35°. △DEF vuông tại D có một góc nhọn 55°. Hai tam giác này có đồng dạng không?',
+              en: '△ABC has a right angle at A and an acute angle of 35°. △DEF has a right angle at D and an acute angle of 55°. Are the two triangles similar?'
             },
             explain: {
-              vi: 'Trong △ABC, góc nhọn còn lại là 90° − 35° = 55°, trùng với góc nhọn 55° của △DEF nên chúng đồng dạng.',
-              en: 'In △ABC, the other acute angle is 90° − 35° = 55°, matching DEF’s 55° angle, so they are similar.'
+              vi: 'Trong △ABC, góc nhọn còn lại là 90° − 35° = 55°, bằng góc nhọn 55° của △DEF. Hai tam giác vuông có một góc nhọn bằng nhau nên đồng dạng.',
+              en: 'In △ABC the other acute angle is 90° − 35° = 55°, equal to the 55° angle of △DEF. Right triangles with one equal acute angle are similar.'
             },
             options: [
               {
-                text: { vi: 'Có, vì góc nhọn kia của △ABC đúng bằng 55°', en: 'Yes, because △ABC’s other acute angle is 55°' },
-                feedback: { vi: 'Rất tinh ý: 90° − 35° = 55° nên hai tam giác vuông có góc nhọn tương ứng bằng nhau.', en: 'Great catch: 90° − 35° = 55°, giving a matching acute angle.' },
+                text: { vi: 'Có, chắc chắn đồng dạng', en: 'Yes, certainly similar' },
+                feedback: { vi: 'Đúng! Góc nhọn còn lại của △ABC là 90° − 35° = 55°, bằng góc nhọn của △DEF.', en: 'Correct! The other acute angle of △ABC is 90° − 35° = 55°, equal to the one in △DEF.' },
                 correct: true
               },
               {
-                text: { vi: 'Không, vì 35° khác 55°', en: 'No, because 35° does not equal 55°' },
-                feedback: { vi: 'Hai góc nhọn trong tam giác vuông phụ nhau (tổng 90°), nên cần tính góc nhọn còn lại.', en: 'Acute angles in a right triangle sum to 90°, so always check the complementary angle.' }
+                text: { vi: 'Không đồng dạng', en: 'No, not similar' },
+                feedback: { vi: '35° và 55° thuộc hai tam giác, nhưng mỗi tam giác vuông có hai góc nhọn. Hãy tính góc còn lại.', en: '35° and 55° belong to different triangles, but each right triangle has two acute angles. Find the other one.' }
               },
               {
-                text: { vi: 'Chưa kết luận được vì chưa biết độ dài cạnh huyền', en: 'Cannot tell without knowing the hypotenuse' },
-                feedback: { vi: 'Chỉ cần một cặp góc nhọn bằng nhau là đủ kết luận hai tam giác vuông đồng dạng.', en: 'One pair of equal acute angles already guarantees right-triangle similarity.' }
+                text: { vi: 'Chưa đủ dữ kiện để biết', en: 'Not enough information' },
+                feedback: { vi: 'Hai tam giác vuông có một cặp góc nhọn bằng nhau là đồng dạng, không cần biết cạnh.', en: 'Two right triangles with one pair of equal acute angles are similar; no side is needed.' }
               }
             ]
           }
@@ -396,8 +468,8 @@
       },
       apply: {
         intro: {
-          vi: 'Vận dụng tam giác vuông đồng dạng và hình đồng dạng vào đo đạc thực tế và in ảnh đúng tỉ lệ.',
-          en: 'Apply similar right triangles and similar figures to real-world height measurement and photo scaling.'
+          vi: 'Vận dụng hình đồng dạng để đo chiều cao bằng gương và phóng ảnh đúng tỉ lệ. Khi dùng gương, không nhìn ảnh Mặt Trời trong gương và không hắt nắng vào mắt ai.',
+          en: 'Use similar figures to measure height with a mirror and enlarge a photo in proportion. With a mirror, never look at the Sun’s reflection and never reflect sunlight into anyone’s eyes.'
         },
         questions: [
           {
@@ -405,26 +477,33 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Để đo chiều cao cây phượng trên sân trường, Minh đặt gương phẳng trên mặt đất cách gốc cây 8 m, đứng lùi cách gương 1,6 m sao cho thấy ngọn cây trong gương. Biết mắt Minh cao 1,5 m, cây phượng cao bao nhiêu?',
-              en: 'To measure a schoolyard tree, Minh places a flat mirror 8 m from the trunk and stands 1.6 m from the mirror to see the treetop. With Minh’s eyes 1.5 m high, how tall is the tree?'
+              vi: 'Giả sử một cây phượng mọc thẳng đứng trên sân phẳng. Minh đặt gương nằm ngang cách gốc cây 8 m, rồi đứng cách gương 1,6 m thì thấy ngọn cây trong gương. Mắt Minh cách mặt đất 1,5 m. Cây cao bao nhiêu?',
+              en: 'Suppose a tree stands upright on level ground. Minh lays a mirror flat on the ground 8 m from the trunk, then sees the treetop in it from 1.6 m away. Minh’s eyes are 1.5 m above the ground. How tall is the tree?'
+            },
+            figure: {
+              svg: picMirror,
+              alt: {
+                vi: 'Mắt Minh cao 1,5 m, cách gương 1,6 m; gương nằm ngang trên đất, cách gốc cây 8 m; tia sáng từ ngọn cây phản xạ ở gương tới mắt Minh',
+                en: 'Minh’s eyes are 1.5 m high and 1.6 m from a mirror lying flat on the ground 8 m from the trunk; light from the treetop reflects at the mirror to Minh’s eyes'
+              }
             },
             explain: {
-              vi: 'Góc tới bằng góc phản xạ tạo hai tam giác vuông đồng dạng. Chiều cao cây là 1,5 · (8 : 1,6) = 1,5 · 5 = 7,5 m.',
-              en: 'Equal incidence and reflection angles form similar right triangles. Tree height = 1.5 · (8 : 1.6) = 1.5 · 5 = 7.5 m.'
+              vi: 'Tia sáng tới và tia phản xạ tạo với mặt gương hai góc bằng nhau, nên hai tam giác vuông đồng dạng. Chiều cao cây là 1,5 · (8 : 1,6) = 1,5 · 5 = 7,5 m.',
+              en: 'The incoming and reflected rays make equal angles with the mirror, so the two right triangles are similar. The tree’s height is 1.5 · (8 : 1.6) = 1.5 · 5 = 7.5 m.'
             },
             options: [
               {
                 text: { vi: '7,5 m', en: '7.5 m' },
-                feedback: { vi: 'Chính xác: tỉ số khoảng cách 8 : 1,6 = 5, nên chiều cao cây là 1,5 · 5 = 7,5 m.', en: 'Correct: distance ratio 8 : 1.6 = 5, so tree height is 1.5 · 5 = 7.5 m.' },
+                feedback: { vi: 'Đúng! 8 : 1,6 = 5 nên cây cao 1,5 · 5 = 7,5 m.', en: 'Correct! 8 : 1.6 = 5, so the tree is 1.5 · 5 = 7.5 m tall.' },
                 correct: true
               },
               {
-                text: { vi: '6,0 m', en: '6.0 m' },
-                feedback: { vi: 'Kiểm tra lại thương 8 : 1,6 = 5, không phải 4.', en: 'Recheck 8 : 1.6 = 5, not 4.' }
+                text: { vi: '7,9 m', en: '7.9 m' },
+                feedback: { vi: '7,9 m là cộng hiệu 8 − 1,6 = 6,4 vào 1,5. Hai tam giác đồng dạng thì phải nhân theo tỉ số.', en: '7.9 m adds the difference 8 − 1.6 = 6.4 to 1.5. With similar triangles you must multiply by the ratio.' }
               },
               {
-                text: { vi: '9,6 m', en: '9.6 m' },
-                feedback: { vi: '9,6 m lấy nhầm 8 · 1,6 rồi chia khác tỉ số; phải nhân 1,5 với (8 : 1,6).', en: 'Multiply 1.5 by the ratio (8 : 1.6) = 5.' }
+                text: { vi: '8,5 m', en: '8.5 m' },
+                feedback: { vi: '8,5 m là lấy 8 · 1,6 : 1,5 (làm tròn), ghép nhầm cạnh. Chiều cao cây ứng với chiều cao mắt, 8 m ứng với 1,6 m.', en: '8.5 m is 8 · 1.6 : 1.5 (rounded), which pairs the wrong sides. Tree height matches eye height; 8 m matches 1.6 m.' }
               }
             ]
           },
@@ -433,8 +512,15 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Một bức ảnh gốc cỡ 10 cm × 15 cm cần phóng to đồng dạng để in khổ có cạnh ngắn 24 cm mà không bị méo hình. Cạnh dài bức ảnh sau khi phóng phải là bao nhiêu?',
-              en: 'A 10 cm × 15 cm photo is enlarged similarly without distortion so its short side becomes 24 cm. How long must the long side be?'
+              vi: 'Giả sử một bức ảnh cỡ 10 cm × 15 cm được phóng to mà không bị méo hình. Cạnh ngắn của ảnh mới dài 24 cm. Cạnh dài của ảnh mới dài bao nhiêu?',
+              en: 'Suppose a 10 cm × 15 cm photo is enlarged without distortion. The short side of the new photo is 24 cm. How long is its long side?'
+            },
+            figure: {
+              svg: picPhoto,
+              alt: {
+                vi: 'Ảnh gốc có cạnh ngắn 10 cm, cạnh dài 15 cm; ảnh phóng to có cạnh ngắn 24 cm, cạnh dài chưa biết.',
+                en: 'The original photo has a 10 cm short side and a 15 cm long side; the enlarged photo has a 24 cm short side and an unknown long side.'
+              }
             },
             explain: {
               vi: 'Tỉ số phóng to k = 24 : 10 = 2,4. Cạnh dài mới là 15 · 2,4 = 36 cm.',
@@ -462,12 +548,12 @@
         cards: [
           {
             id: 'm8sr-r1',
-            front: { vi: 'Nêu ba trường hợp đồng dạng của hai tam giác vuông.', en: 'List the three right-triangle similarity cases.' },
+            front: { vi: 'Nhờ có sẵn góc 90°, hai tam giác vuông cần điều kiện gì để đồng dạng?', en: 'With a built-in 90° angle, what conditions prove two right triangles similar?' },
             back: { vi: '1 góc nhọn bằng nhau; 2 cạnh góc vuông tỉ lệ; hoặc cạnh huyền và 1 cạnh góc vuông tỉ lệ.', en: '1 equal acute angle; 2 proportional legs; or proportional hypotenuse and 1 leg.' }
           },
           {
             id: 'm8sr-r2',
-            front: { vi: 'Tỉ số hai đường cao tương ứng của hai tam giác đồng dạng tỉ số k bằng mấy?', en: 'What is the ratio of corresponding altitudes in similar triangles with factor k?' },
+            front: { vi: '△A\'B\'C\' ∽ △ABC theo tỉ số k. Tỉ số hai đường cao tương ứng h\' / h bằng mấy?', en: '△A\'B\'C\' ∽ △ABC with ratio k. What is the ratio h\' / h of the matching altitudes?' },
             back: { vi: 'Bằng đúng tỉ số đồng dạng k.', en: 'It equals the exact scale factor k.' }
           },
           {
@@ -483,7 +569,7 @@
           {
             id: 'm8sr-r5',
             front: { vi: 'Vì sao đo bóng nắng tìm được chiều cao cây mà không cần trèo?', en: 'Why do sun shadows let us measure a tree without climbing it?' },
-            back: { vi: 'Tia nắng song song tạo hai tam giác vuông có góc nhọn bằng nhau nên đồng dạng.', en: 'Parallel sun rays form similar right triangles with equal acute angles.' }
+            back: { vi: 'Cùng một lúc, trên đất phẳng, cọc và cây thẳng đứng: tia nắng song song tạo hai tam giác vuông có góc nhọn bằng nhau nên đồng dạng.', en: 'At the same moment, on level ground, with an upright stick and tree: parallel sun rays make two right triangles with equal acute angles, so they are similar.' }
           }
         ]
       }

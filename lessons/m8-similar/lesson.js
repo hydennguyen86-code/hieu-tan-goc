@@ -1,100 +1,136 @@
 /* [Gemini] Lô LO-1 — Toán 8 tập hai, Chương IX Bài 33–34 (KNTT). Tự soạn 100%. */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t, card = root.KL.svg.card;
+  var card = root.KL.svg.card;
 
-  /* 1. Hook figure: two similar triangles 3-4-5 and 6-8-10 */
+  /** Shared label (same in both languages). */
+  function tx(x, y, s, fill, anchor) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="21" font-weight="700" fill="' + (fill || '#0f172a') + '">' + s + '</text>';
+  }
+  /** Vietnamese line with the English line under it. */
+  function two(x, y, vi, en, fill) {
+    var a = '" x="' + x + '" text-anchor="middle" font-weight="700" fill="' + fill + '" y="';
+    return '<g class="bi-svg"><text class="vi' + a + y + '" font-size="21">' + vi + '</text><text class="en' + a + (y + 24) + '" font-size="18">' + en + '</text></g>';
+  }
+  /** Triangle from its corners [[x, y], ...]. */
+  function tri(p, fill, stroke, w) {
+    return '<polygon points="' + p.map(function (q) { return q.join(','); }).join(' ') + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (w || 2.8) + '"/>';
+  }
+  /** n arcs at corner i of triangle p: the same number of arcs marks equal angles. r = radius of the inner arc. */
+  function arcs(p, i, n, r, col) {
+    var V = p[i], P = p[(i + 1) % 3], Q = p[(i + 2) % 3], out = '';
+    var a = Math.atan2(P[1] - V[1], P[0] - V[0]), b = Math.atan2(Q[1] - V[1], Q[0] - V[0]);
+    if (b - a > Math.PI) b -= 2 * Math.PI;
+    if (a - b > Math.PI) b += 2 * Math.PI;
+    for (var j = 0; j < n; j++) {
+      var line = [];
+      for (var k = 0; k <= 8; k++) {
+        var t = a + (b - a) * k / 8, s = r + 4.5 * j;
+        line.push((V[0] + s * Math.cos(t)).toFixed(1) + ',' + (V[1] + s * Math.sin(t)).toFixed(1));
+      }
+      out += '<polyline points="' + line.join(' ') + '" fill="none" stroke="' + col + '" stroke-width="2.2"/>';
+    }
+    return out;
+  }
+
+  /* 1. Hook figure: exact 3-4-5 and 6-8-10 triangles (1 cm = 14 px, k = 2).
+   * Left: A(30,168), B(100,168), C(55.2,134.4) => AB=70(5), AC=42(3), BC=56(4).
+   * Right: A'(210,168), B'(350,168), C'(260.4,100.8) => A'B'=140(10), A'C'=84(6), B'C'=112(8). */
   var picHook = card(
-    '<polygon points="32,164 112,164 62,104" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>' +
-    T(72, 188, '4', '4', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    T(36, 128, '3', '3', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    T(100, 128, '5', '5', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    '<polygon points="186,164 346,164 246,44" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>' +
-    T(266, 188, '8', '8', { size: 18, weight: 700, fill: '#14532d' }) +
-    T(200, 96, '6', '6', { size: 18, weight: 700, fill: '#14532d' }) +
-    T(312, 96, '10', '10', { size: 18, weight: 700, fill: '#14532d' }),
-    216
+    tri([[30, 168], [100, 168], [55.2, 134.4]], '#dbeafe', '#1d4ed8') +
+    tx(65, 192, '5', '#1e3a8a') + tx(32, 146, '3', '#1e3a8a') + tx(88, 142, '4', '#1e3a8a') +
+    tri([[210, 168], [350, 168], [260.4, 100.8]], '#dcfce7', '#15803d') +
+    tx(280, 192, '10', '#14532d') + tx(220, 128, '6', '#14532d') + tx(320, 126, '8', '#14532d'),
+    214
   );
 
-  /* 2. Why chain 1: Definition — equal angles & proportional sides */
+  /* 2. Why chain 1: Definition: exact k = 2, equal angles carry the same number of arcs */
+  var defA = [[34, 152], [118, 152], [70, 88]], defB = [[200, 152], [368, 152], [272, 24]];
   var picDef = card(
-    '<polygon points="34,148 118,148 70,84" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>' +
-    '<polygon points="200,148 368,148 272,20" fill="#ecfdf5" stroke="#059669" stroke-width="3"/>' +
-    T(76, 174, '△ABC', '△ABC', { size: 18, weight: 700, fill: '#1d4ed8' }) +
-    T(284, 174, '△A\'B\'C\'', '△A\'B\'C\'', { size: 18, weight: 700, fill: '#047857' }) +
-    T(200, 212, 'Góc bằng nhau, cạnh tỉ lệ k', 'Equal angles, side ratio k', { size: 18, weight: 700, fill: '#1e293b' }),
-    248
+    tri(defA, '#eff6ff', '#1d4ed8') + arcs(defA, 0, 1, 14, '#dc2626') + arcs(defA, 1, 2, 12, '#dc2626') + arcs(defA, 2, 3, 9, '#dc2626') +
+    tri(defB, '#ecfdf5', '#059669') + arcs(defB, 0, 1, 14, '#dc2626') + arcs(defB, 1, 2, 12, '#dc2626') + arcs(defB, 2, 3, 9, '#dc2626') +
+    tx(28, 160, 'A', '', 'end') + tx(124, 160, 'B', '', 'start') + tx(70, 80, 'C') +
+    tx(194, 160, 'A\'', '', 'end') + tx(373, 160, 'B\'', '', 'start') + tx(272, 18.5, 'C\'') +
+    tx(76, 184, '△ABC', '#1d4ed8') + tx(284, 184, '△A\'B\'C\'', '#047857') + tx(200, 216, 'A\'B\' / AB = k', '#1e293b'),
+    232
   );
 
   /* 3. Why chain 2: Parallel line cuts two sides (Thales link) */
   var picParallel = card(
-    '<polygon points="90,174 310,174 185,28" fill="#f8fafc" stroke="#1d4ed8" stroke-width="3"/>' +
-    '<line x1="138" y1="101" x2="248" y2="101" stroke="#c2410c" stroke-width="3.5"/>' +
-    T(185, 20, 'A', 'A', { size: 18, weight: 700, fill: '#1e293b' }) +
-    T(74, 182, 'B', 'B', { size: 18, weight: 700, fill: '#1e293b' }) +
-    T(324, 182, 'C', 'C', { size: 18, weight: 700, fill: '#1e293b' }) +
-    T(118, 106, 'M', 'M', { size: 18, weight: 700, fill: '#c2410c' }) +
-    T(266, 106, 'N', 'N', { size: 18, weight: 700, fill: '#c2410c' }) +
-    T(200, 208, 'MN // BC ⇒ △AMN ∽ △ABC', 'MN // BC ⇒ △AMN ∽ △ABC', { size: 18, weight: 700, fill: '#9a3412' }),
-    236
+    tri([[185, 28], [85, 172], [315, 172]], '#f8fafc', '#1d4ed8') +
+    '<line x1="135" y1="100" x2="250" y2="100" stroke="#c2410c" stroke-width="3.2"/>' +
+    tx(185, 20, 'A', '#1e293b') + tx(68, 180, 'B', '#1e293b') + tx(332, 180, 'C', '#1e293b') +
+    tx(114, 106, 'M', '#c2410c') + tx(270, 106, 'N', '#c2410c') +
+    tx(200, 212, 'MN // BC ⇒ △AMN ∽ △ABC', '#9a3412'),
+    232
   );
 
-  /* 4. Why chain 3: Three similarity criteria c.c.c, c.g.c, g.g */
+  /* 4. Why chain 3: Three similarity criteria, each pair with exact scale factor 1.25 */
+  function pair(x) { return [[[x, 142], [x + 44, 142], [x + 18.4, 98]], [[x + 56, 142], [x + 111, 142], [x + 79, 87]]]; }
+  function twoSides(p) { return '<polyline points="' + [p[2], p[0], p[1]].map(function (q) { return q.join(','); }).join(' ') + '" fill="none" stroke="#059669" stroke-width="3.4"/>'; }
+  var sss = pair(10), sas = pair(144), aa = pair(278);
   var picCases = card(
-    '<rect x="14" y="22" width="116" height="176" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    T(72, 62, 'c.c.c', 'SSS', { size: 21, weight: 800, fill: '#1d4ed8' }) +
-    T(72, 134, '3 cạnh tỉ lệ', '3 side ratios', { size: 18, weight: 700, fill: '#334155' }) +
-    '<rect x="142" y="22" width="116" height="176" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
-    T(200, 62, 'c.g.c', 'SAS', { size: 21, weight: 800, fill: '#047857' }) +
-    T(200, 134, '2 cạnh + góc', '2 sides + inc.', { size: 18, weight: 700, fill: '#334155' }) +
-    '<rect x="270" y="22" width="116" height="176" rx="12" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>' +
-    T(328, 62, 'g.g', 'AA', { size: 21, weight: 800, fill: '#c2410c' }) +
-    T(328, 134, '2 góc bằng', '2 equal ang.', { size: 18, weight: 700, fill: '#334155' }),
-    220
+    tri(sss[0], '#eff6ff', '#1d4ed8', 3) + tri(sss[1], '#dbeafe', '#1d4ed8', 3) +
+    two(65, 178, 'c.c.c', 'SSS', '#1d4ed8') +
+    '<line x1="133" y1="24" x2="133" y2="214" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+    sas.map(function (p) { return tri(p, '#ecfdf5', '#94a3b8', 1.8) + twoSides(p) + arcs(p, 0, 1, 14, '#dc2626'); }).join('') +
+    two(199, 178, 'c.g.c', 'SAS', '#047857') +
+    '<line x1="266" y1="24" x2="266" y2="214" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+    aa.map(function (p) { return tri(p, '#fff7ed', '#c2410c', 2.2) + arcs(p, 0, 1, 14, '#dc2626') + arcs(p, 1, 2, 10, '#2563eb'); }).join('') +
+    two(333, 178, 'g.g', 'AA', '#c2410c'),
+    222
   );
 
-  /* 5. Summary map */
+  /* 5. Summary diagram: exact k = 1.75, arrows for k and 1/k */
   var picSummary = card(
-    '<rect x="64" y="12" width="272" height="54" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 42, '△A\'B\'C\' ∽ △ABC (tỉ số k)', '△A\'B\'C\' ∽ △ABC (ratio k)', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    '<path d="M200 66 V86 M72 86 H328 M72 86 V104 M200 86 V104 M328 86 V104" fill="none" stroke="#64748b" stroke-width="2.5"/>' +
-    '<rect x="14" y="104" width="116" height="106" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>' +
-    T(72, 146, 'c.c.c', 'SSS', { size: 20, weight: 700, fill: '#1d4ed8' }) +
-    '<rect x="142" y="104" width="116" height="106" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
-    T(200, 146, 'c.g.c', 'SAS', { size: 20, weight: 700, fill: '#047857' }) +
-    '<rect x="270" y="104" width="116" height="106" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>' +
-    T(328, 146, 'g.g', 'AA', { size: 20, weight: 700, fill: '#c2410c' }),
-    224
+    tri([[32, 150], [116, 150], [68, 86]], '#dbeafe', '#1d4ed8') + tri([[214, 150], [361, 150], [277, 38]], '#dcfce7', '#059669') +
+    '<polyline points="126,104 146,94 166,90 186,94 204,104" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>' +
+    '<polyline points="198,94 206,105 193,106" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>' + tx(166, 80, '× k', '#1d4ed8') +
+    '<polyline points="204,130 186,140 166,144 146,140 126,130" fill="none" stroke="#059669" stroke-width="2.6"/>' +
+    '<polyline points="132,140 124,129 137,128" fill="none" stroke="#059669" stroke-width="2.6"/>' + tx(166, 170, '× 1/k', '#047857') +
+    tx(74, 176, '△ABC', '#1d4ed8') + tx(290, 176, '△A\'B\'C\'', '#047857') +
+    two(200, 208, 'c.c.c · c.g.c · g.g', 'SSS · SAS · AA', '#1e293b'),
+    248
   );
 
-  /* 6. Connect figure: Grade 7 congruent (k = 1) -> Grade 8 similar (any k > 0) */
+  /* 6. Connect figure (m8sm-p1): AB = 5, BC = 7 and NP = 7 at 18 px per cm; M is not drawn. */
   var picConnect = card(
-    '<rect x="16" y="16" width="368" height="114" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 48, 'Lớp 7: Hai tam giác bằng nhau', 'Grade 7: Congruent triangles', { size: 19, weight: 700, fill: '#1d4ed8' }) +
-    T(200, 102, 'Góc bằng nhau, cạnh bằng nhau (k = 1)', 'Equal angles, equal sides (k = 1)', { size: 18, weight: 700, fill: '#334155' }) +
-    '<path d="M200 132 V160 M193 151 L200 160 L207 151" fill="none" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>' +
-    '<rect x="16" y="164" width="368" height="118" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
-    T(200, 198, 'Lớp 8: Hai tam giác đồng dạng', 'Grade 8: Similar triangles', { size: 19, weight: 700, fill: '#047857' }) +
-    T(200, 252, 'Góc bằng nhau, cạnh tỉ lệ k > 0', 'Equal angles, side ratio k > 0', { size: 18, weight: 700, fill: '#065f46' }),
-    298
+    tri([[36, 160], [162, 160], [84.9, 84.4]], '#dbeafe', '#1d4ed8', 2.6) +
+    tx(84.9, 74, 'A') + tx(28, 180, 'B', '', 'end') + tx(168, 180, 'C', '', 'start') + tx(50, 118, '5', '#1d4ed8', 'end') + tx(99, 184, '7', '#1d4ed8') +
+    '<line x1="230" y1="160" x2="356" y2="160" stroke="#047857" stroke-width="3.2"/>' +
+    '<line x1="230" y1="160" x2="246" y2="136" stroke="#047857" stroke-width="2" stroke-dasharray="4 3"/>' +
+    '<line x1="356" y1="160" x2="334" y2="138" stroke="#047857" stroke-width="2" stroke-dasharray="4 3"/>' +
+    tx(222, 180, 'N', '', 'end') + tx(362, 180, 'P', '', 'start') + tx(293, 184, '7', '#047857') + tx(293, 106, 'M ?', '#c2410c'),
+    206
   );
 
-  /* 7. Practice find-error figure: angle NOT included between the two given sides */
+  /* 7. Practice find-error figure: exact Law-of-Cosines coords (1 unit = 14 px).
+   * Left (50° NOT included): B(34,166), C(142.2,166), A(70.0,123.1) => AB=4, AC=6, ∠B=50°, ∠A=99.3° (obtuse).
+   * Right (50° included): P(228,166), Q(354,166), R(282.0,101.7) => PQ=9, PR=6, ∠P=50°, ∠R=88.3° (acute). */
+  var niA = [[34, 166], [142.2, 166], [70, 123.1]], niB = [[228, 166], [354, 166], [282, 101.7]];
   var picNotIncluded = card(
-    '<polygon points="34,162 154,162 104,68" fill="#fff7ed" stroke="#c2410c" stroke-width="3"/>' +
-    T(94, 186, '6', '6', { size: 18, weight: 700, fill: '#9a3412' }) +
-    T(54, 106, '4', '4', { size: 18, weight: 700, fill: '#9a3412' }) +
-    T(124, 148, '50°', '50°', { size: 18, weight: 700, fill: '#dc2626' }) +
-    '<polygon points="212,162 362,162 302,44" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>' +
-    T(288, 186, '9', '9', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    T(244, 96, '6', '6', { size: 18, weight: 700, fill: '#1e3a8a' }) +
-    T(258, 148, '50°', '50°', { size: 18, weight: 700, fill: '#1d4ed8' }),
+    tri(niA, '#fff7ed', '#c2410c') + arcs(niA, 0, 1, 22, '#dc2626') + tx(38, 138, '4', '#9a3412') + tx(118, 136, '6', '#9a3412') + tx(62, 160, '50°', '#dc2626', 'start') +
+    tri(niB, '#eff6ff', '#1d4ed8') + arcs(niB, 0, 1, 22, '#dc2626') + tx(291, 192, '9', '#1e3a8a') + tx(242, 124, '6', '#1e3a8a') + tx(256, 160, '50°', '#dc2626', 'start'),
     214
+  );
+
+  /* 8. Nursery figure (m8sm-a1): OA=18, OB=21, AB=15, OC=6, OD=7, CD=5 m at 11 px per m; AC and BD cross at O(264,79.6). */
+  var picNursery = card(
+    '<ellipse cx="70" cy="122" rx="20" ry="58" fill="#bbf7d0" stroke="#15803d" stroke-width="2" stroke-dasharray="3 3"/>' +
+    '<line x1="70" y1="40" x2="70" y2="205" stroke="#c2410c" stroke-width="2.6" stroke-dasharray="6 4"/>' +
+    '<line x1="70" y1="40" x2="328.7" y2="92.8" stroke="#1d4ed8" stroke-width="2.4"/>' +
+    '<line x1="70" y1="205" x2="328.7" y2="37.8" stroke="#1d4ed8" stroke-width="2.4"/>' +
+    '<line x1="328.7" y1="92.8" x2="328.7" y2="37.8" stroke="#047857" stroke-width="3"/>' +
+    '<circle cx="264" cy="79.6" r="4" fill="#0f172a"/>' +
+    tx(60, 40, 'A', '', 'end') + tx(60, 214, 'B', '', 'end') + tx(338, 112, 'C', '', 'start') + tx(338, 36, 'D', '', 'start') + tx(264, 60, 'O') +
+    tx(44, 130, '? m', '#c2410c', 'end') + tx(170, 46, '18 m', '#1d4ed8') + tx(180, 162, '21 m', '#1d4ed8', 'start') +
+    tx(296, 116, '6 m', '#1d4ed8') + tx(294, 36, '7 m', '#1d4ed8') + tx(338, 72, '5 m', '#047857', 'start'),
+    232
   );
 
   root.KL.registerLesson({
     id: 'm8-similar',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: {
       vi: 'Vì sao hai tam giác to nhỏ khác nhau vẫn giữ nguyên dáng, và cần ít nhất bao nhiêu dữ kiện để kết luận đồng dạng?',
@@ -124,8 +160,8 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Lan cắt hai tam giác giấy: một tam giác có các cạnh 3 cm, 4 cm, 5 cm và một tam giác lớn hơn có các cạnh 6 cm, 8 cm, 10 cm.',
-          en: 'Lan cuts two paper triangles: one with sides 3 cm, 4 cm, 5 cm and a larger one with sides 6 cm, 8 cm, 10 cm.'
+          vi: 'Giả sử Lan cắt hai tam giác giấy: một tam giác có ba cạnh 3 cm, 4 cm, 5 cm và một tam giác lớn hơn có ba cạnh 6 cm, 8 cm, 10 cm.',
+          en: 'Suppose Lan cuts two paper triangles: one with sides 3 cm, 4 cm, 5 cm and a larger one with sides 6 cm, 8 cm, 10 cm.'
         },
         prompt: {
           vi: 'Khi đặt chồng từng góc tương ứng của hai tam giác này lên nhau, con dự đoán điều gì xảy ra?',
@@ -145,8 +181,8 @@
         ],
         answer: 0,
         reveal: {
-          vi: 'Mọi cạnh đều gấp đôi nên các góc tương ứng giữ nguyên tuyệt đối. Đó là hai tam giác đồng dạng với tỉ số k = 2.',
-          en: 'Every side doubles while every corresponding angle stays identical. The two triangles are similar with scale factor k = 2.'
+          vi: 'Đặt chồng từng đỉnh thấy ba góc khớp khít dù mọi cạnh đều gấp đôi — đó là hai tam giác đồng dạng theo tỉ số k = 2 (tam giác lớn so với tam giác nhỏ).',
+          en: 'Stacking each corner shows all three angles fit tightly even though every side doubled — the larger triangle is similar to the smaller one with k = 2.'
         }
       },
       explore: {
@@ -157,7 +193,7 @@
         widget: 'm8-similar/triangle-scaler',
         tasks: [
           { id: 't-scale', text: { vi: 'Kéo thanh k để thấy cạnh đổi tỉ lệ còn góc giữ nguyên.', en: 'Drag k to see sides scale while angles stay fixed.' }, auto: true },
-          { id: 't-k1', text: { vi: 'Đưa k về đúng 1 để thấy hai tam giác bằng nhau.', en: 'Set k to 1 to see congruent triangles.' }, auto: true },
+          { id: 't-k1', text: { vi: 'Đưa k về đúng 1 rồi so sánh từng cặp cạnh.', en: 'Set k to exactly 1, then compare each pair of sides.' }, auto: true },
           { id: 't-cgc', text: { vi: 'Bấm Kiểm tra c.g.c để xem hai cạnh và góc xen giữa.', en: 'Click Check SAS to inspect two sides and the included angle.' }, auto: true },
           { id: 't-gg', text: { vi: 'Bấm Kiểm tra g.g để thấy hai góc bằng nhau đã đủ.', en: 'Click Check AA to see two equal angles suffice.' }, auto: true }
         ]
@@ -168,18 +204,18 @@
             type: 'chain',
             items: [
               {
-                text: { vi: '△A\'B\'C\' ∽ △ABC nghĩa là các góc tương ứng bằng nhau và các cạnh tương ứng tỉ lệ theo tỉ số k.', en: '△A\'B\'C\' ∽ △ABC means corresponding angles are equal and corresponding sides share ratio k.' },
+                text: { vi: '△A\'B\'C\' ∽ △ABC (k = A\'B\'/AB): góc tương ứng bằng nhau, cạnh tỉ lệ k.', en: '△A\'B\'C\' ∽ △ABC (k = A\'B\'/AB): corresponding angles match and side ratios equal k.' },
                 alt: { vi: 'Hai tam giác đồng dạng ABC và A phẩy B phẩy C phẩy có góc bằng nhau và cạnh tỉ lệ k.', en: 'Similar triangles ABC and A prime B prime C prime with equal angles and ratio k.' },
                 svg: picDef
               },
               {
-                text: { vi: 'Đường thẳng song song một cạnh cắt hai cạnh kia tạo ra tam giác mới đồng dạng với tam giác đã cho.', en: 'A line parallel to one side cutting the other two forms a smaller triangle similar to the original.' },
+                text: { vi: 'Đường thẳng song song một cạnh cắt hai cạnh kia tạo ra tam giác mới đồng dạng với tam giác đã cho.', en: 'A line parallel to one side cutting the other two forms a new triangle similar to the original.' },
                 alt: { vi: 'Tam giác ABC có đoạn MN song song với BC tạo nên tam giác AMN đồng dạng tam giác ABC.', en: 'Triangle ABC with segment MN parallel to BC forming triangle AMN similar to ABC.' },
                 svg: picParallel
               },
               {
                 text: { vi: 'Không cần đo đủ 6 yếu tố: chỉ cần c.c.c, c.g.c (góc xen giữa) hoặc g.g là đủ kết luận đồng dạng.', en: 'You need not measure all 6 parts: SSS, SAS (included angle), or AA is enough.' },
-                alt: { vi: 'Ba thẻ tóm tắt ba trường hợp đồng dạng: c.c.c, c.g.c và g.g.', en: 'Three summary cards for similarity cases: SSS, SAS, and AA.' },
+                alt: { vi: 'Ba cặp tam giác minh hoạ ba trường hợp đồng dạng: c.c.c, c.g.c và g.g.', en: 'Three triangle pairs illustrating similarity cases: SSS, SAS, and AA.' },
                 svg: picCases
               }
             ]
@@ -196,8 +232,8 @@
             type: 'callout',
             kind: 'tip',
             text: {
-              vi: 'Thứ tự đỉnh rất quan trọng: viết △A\'B\'C\' ∽ △ABC theo tỉ số k thì △ABC ∽ △A\'B\'C\' theo tỉ số 1/k.',
-              en: 'Vertex order matters: if △A\'B\'C\' ∽ △ABC with ratio k, then △ABC ∽ △A\'B\'C\' with ratio 1/k.'
+              vi: 'Thứ tự đỉnh rất quan trọng: viết △A\'B\'C\' ∽ △ABC theo tỉ số k = A\'B\'/AB thì △ABC ∽ △A\'B\'C\' theo tỉ số 1/k.',
+              en: 'Vertex order matters: if △A\'B\'C\' ∽ △ABC with k = A\'B\'/AB, then △ABC ∽ △A\'B\'C\' with ratio 1/k.'
             }
           },
           {
@@ -207,26 +243,26 @@
               type: 'mcq',
               kind: 'explain',
               prompt: {
-                vi: 'Vì sao chỉ cần hai góc tương ứng bằng nhau (g.g) là đủ kết luận hai tam giác đồng dạng?',
-                en: 'Why are just two pairs of equal angles (AA) enough to prove two triangles similar?'
+                vi: '△MNP có góc M = 55°, góc N = 60°. △XYZ có góc X = 55°. Biết thêm điều nào thì chắc chắn △MNP ∽ △XYZ?',
+                en: '△MNP has angle M = 55° and angle N = 60°. △XYZ has angle X = 55°. Which extra fact makes it certain that △MNP ∽ △XYZ?'
               },
               explain: {
-                vi: 'Tổng ba góc của tam giác luôn bằng 180°, nên hai góc bằng nhau kéo theo góc thứ ba cũng bằng nhau và các cạnh tương ứng tỉ lệ.',
-                en: 'Triangle angles sum to 180°, so two equal angles force the third to match as well, fixing the shape.'
+                vi: 'Đã có góc M = góc X. Thêm góc Y = góc N = 60° là có hai cặp góc bằng nhau nên △MNP ∽ △XYZ (g.g). Hai điều kia chưa đủ để giữ hình dạng của △XYZ.',
+                en: 'Angle M already equals angle X. Adding Y = N = 60° gives two pairs of equal angles, so △MNP ∽ △XYZ (AA). The other two facts do not fix the shape of △XYZ.'
               },
               options: [
                 {
-                  text: { vi: 'Góc thứ ba tự động bằng nhau nhờ tổng 180°', en: 'The third angle automatically matches via the 180° sum' },
-                  feedback: { vi: 'Chính xác. Khi cả ba góc bằng nhau thì hai tam giác có cùng hình dạng và cạnh tỉ lệ.', en: 'Exactly. All three angles match, locking in the same shape and side ratios.' },
-                  correct: true
+                  text: { vi: 'Góc Y = 60°', en: 'Angle Y = 60°' },
+                  correct: true,
+                  feedback: { vi: 'Đúng! Hai cặp góc bằng nhau, M với X và N với Y, là đủ theo g.g.', en: 'Correct! Two pairs of equal angles, M with X and N with Y, are enough by AA.' }
                 },
                 {
-                  text: { vi: 'Hai góc bằng nhau suy ra các cạnh bằng nhau', en: 'Two equal angles force all sides to be equal' },
-                  feedback: { vi: 'Các cạnh chỉ tỉ lệ theo tỉ số k, không nhất thiết bằng nhau.', en: 'Sides are proportional by k, not necessarily equal.' }
+                  text: { vi: 'Cạnh YZ = NP', en: 'Side YZ = NP' },
+                  feedback: { vi: 'Một cặp góc bằng nhau và một cặp cạnh bằng nhau chưa đủ: góc Y vẫn có thể khác 60°.', en: 'One pair of equal angles and one pair of equal sides are not enough: angle Y could still differ from 60°.' }
                 },
                 {
-                  text: { vi: 'Mọi tam giác có hai góc bằng nhau đều là tam giác cân', en: 'Any triangle with two equal angles is isosceles' },
-                  feedback: { vi: 'Ở đây là hai cặp góc tương ứng của hai tam giác khác nhau bằng nhau.', en: 'AA compares two pairs of angles across two different triangles.' }
+                  text: { vi: 'XY = 2 · MN', en: 'XY = 2 · MN' },
+                  feedback: { vi: 'Mới biết một tỉ số cạnh. Muốn dùng c.g.c thì cạnh XZ cũng phải bằng 2 · MP.', en: 'That gives only one side ratio. To use SAS, side XZ must also equal 2 · MP.' }
                 }
               ]
             }
@@ -237,21 +273,21 @@
         figure: {
           svg: picSummary,
           alt: {
-            vi: 'Sơ đồ hai tam giác đồng dạng tỉ số k cùng ba trường hợp c.c.c, c.g.c và g.g.',
-            en: 'Map of similar triangles with scale factor k and three cases: SSS, SAS, AA.'
+            vi: 'Hai tam giác đồng dạng với chiều tỉ số k và 1/k cùng ba trường hợp c.c.c, c.g.c, g.g.',
+            en: 'Similar triangles showing k and 1/k scaling directions with SSS, SAS, and AA.'
           }
         },
         keyPoints: [
           { text: { vi: 'Hai tam giác đồng dạng có góc bằng nhau, cạnh tỉ lệ k.', en: 'Similar triangles have equal angles and side ratio k.' }, svg: picDef, alt: { vi: 'Hai tam giác đồng dạng góc bằng nhau và cạnh tỉ lệ k.', en: 'Two similar triangles with equal angles and scale factor k.' } },
-          { text: { vi: 'Đường song song một cạnh tạo tam giác mới đồng dạng.', en: 'A line parallel to one side forms a similar triangle.' }, svg: picParallel, alt: { vi: 'Tam giác ABC có MN song song BC tạo tam giác AMN đồng dạng.', en: 'Triangle ABC with MN parallel to BC forming similar triangle AMN.' } },
-          { text: { vi: 'Ba trường hợp đồng dạng: c.c.c, c.g.c (góc xen giữa), g.g.', en: 'Three criteria: SSS, SAS (included angle), and AA.' }, svg: picCases, alt: { vi: 'Ba thẻ tóm tắt ba trường hợp đồng dạng c.c.c, c.g.c và g.g.', en: 'Three summary cards for SSS, SAS, and AA.' } }
+          { text: { vi: 'Đường song song một cạnh, cắt hai cạnh kia tạo tam giác đồng dạng.', en: 'A parallel to one side, cutting the other two, forms a similar triangle.' }, svg: picParallel, alt: { vi: 'Tam giác ABC có MN song song BC tạo tam giác AMN đồng dạng.', en: 'Triangle ABC with MN parallel to BC forming similar triangle AMN.' } },
+          { text: { vi: 'Ba trường hợp đồng dạng: c.c.c, c.g.c (góc xen giữa), g.g.', en: 'Three criteria: SSS, SAS (included angle), and AA.' }, svg: picCases, alt: { vi: 'Ba cặp tam giác minh hoạ c.c.c, c.g.c và g.g.', en: 'Three triangle pairs illustrating SSS, SAS, and AA.' } }
         ],
         links: [
           {
             lesson: 'm7-congruent-triangles',
             note: {
-              vi: 'Ở lớp 7 con đã học hai tam giác bằng nhau (c.c.c, c.g.c, g.c.g); đó chính là trường hợp đặc biệt của đồng dạng khi tỉ số k = 1.',
-              en: 'Grade 7 covered congruent triangles (SSS, SAS, ASA), which is the special case of similarity when scale factor k = 1.'
+              vi: 'Ôn lại ba trường hợp bằng nhau của tam giác (c.c.c, c.g.c, g.c.g) và cách viết đúng thứ tự đỉnh tương ứng.',
+              en: 'Review the three congruence cases (SSS, SAS, ASA) and how to write matching vertices in the right order.'
             }
           }
         ]
@@ -262,34 +298,34 @@
             id: 'm8sm-p1',
             type: 'mcq',
             kind: 'connect',
-            prompt: {
-              vi: 'Nối với bài lớp 7 về hai tam giác bằng nhau: nếu △MNP = △ABC thì △MNP có đồng dạng với △ABC không, và tỉ số đồng dạng k bằng mấy?',
-              en: 'Connecting to grade 7 congruence: if △MNP ≅ △ABC, are they similar, and what is the scale factor k?'
-            },
             figure: {
               svg: picConnect,
               alt: {
-                vi: 'Sơ đồ nối hai tam giác bằng nhau lớp 7 (k = 1) với hai tam giác đồng dạng lớp 8 (k > 0).',
-                en: 'Diagram connecting grade 7 congruence (k = 1) to grade 8 similarity (k > 0).'
+                vi: 'Tam giác ABC có AB = 5 cm, BC = 7 cm; bên phải là cạnh NP = 7 cm của tam giác MNP, đỉnh M chưa vẽ',
+                en: 'Triangle ABC with AB = 5 cm and BC = 7 cm; on the right, side NP = 7 cm of triangle MNP with vertex M not drawn'
               }
             },
+            prompt: {
+              vi: 'Nối với hình học lớp 7: cho △MNP ∽ △ABC, biết AB = 5 cm, BC = 7 cm và NP = 7 cm. Kết luận nào chắc chắn đúng?',
+              en: 'Connecting to Grade 7 geometry: △MNP ∽ △ABC with AB = 5 cm, BC = 7 cm and NP = 7 cm. Which conclusion must be true?'
+            },
             explain: {
-              vi: 'Hai tam giác bằng nhau có các góc tương ứng bằng nhau và tỉ số các cạnh tương ứng đều bằng 1, nên chúng đồng dạng với k = 1.',
-              en: 'Congruent triangles have equal angles and every side ratio equals 1, so they are similar with k = 1.'
+              vi: '△MNP ∽ △ABC theo tỉ số k = NP / BC = 7 / 7 = 1. Mọi cặp cạnh tương ứng bằng nhau, mọi cặp góc tương ứng bằng nhau, nên hai tam giác bằng nhau.',
+              en: '△MNP ∽ △ABC with scale factor k = NP / BC = 7 / 7 = 1. All matching sides and all matching angles are equal, so the triangles are congruent.'
             },
             options: [
               {
-                text: { vi: 'Có, đồng dạng với tỉ số k = 1', en: 'Yes, similar with scale factor k = 1' },
-                feedback: { vi: 'Chuẩn xác: bằng nhau là trường hợp đặc biệt của đồng dạng khi k = 1.', en: 'Spot on: congruence is the special case of similarity where k = 1.' },
-                correct: true
+                text: { vi: 'Hai tam giác bằng nhau', en: 'The triangles are congruent' },
+                correct: true,
+                feedback: { vi: 'Đúng! NP tương ứng với BC nên tỉ số đồng dạng là 7 / 7 = 1, mọi cạnh tương ứng bằng nhau.', en: 'Correct! NP matches BC, so the scale factor is 7 / 7 = 1 and all matching sides are equal.' }
               },
               {
-                text: { vi: 'Không, vì hai tam giác đồng dạng phải khác cỡ', en: 'No, because similar triangles must differ in size' },
-                feedback: { vi: 'Tỉ số đồng dạng k là số dương bất kì, kể cả k = 1.', en: 'Scale factor k can be any positive number, including 1.' }
+                text: { vi: 'Hai tam giác khác cỡ', en: 'The triangles differ in size' },
+                feedback: { vi: 'Đồng dạng không bắt buộc phải khác cỡ. Hãy tính tỉ số NP / BC.', en: 'Similar triangles need not differ in size. Work out the ratio NP / BC.' }
               },
               {
-                text: { vi: 'Có, nhưng tỉ số đồng dạng bằng 0', en: 'Yes, but with scale factor k = 0' },
-                feedback: { vi: 'Nếu k = 0 thì mọi cạnh đều bằng 0, không tạo thành tam giác.', en: 'If k = 0, every side would have length 0.' }
+                text: { vi: 'Chưa tính được cạnh MN', en: 'Side MN cannot be found yet' },
+                feedback: { vi: 'Tính được: MN / AB = NP / BC = 7 / 7 nên MN = AB = 5 cm.', en: 'It can be found: MN / AB = NP / BC = 7 / 7, so MN = AB = 5 cm.' }
               }
             ]
           },
@@ -297,34 +333,34 @@
             id: 'm8sm-p2',
             type: 'mcq',
             kind: 'find-error',
-            prompt: {
-              vi: 'Hai tam giác trên hình có tỉ số hai cặp cạnh 4 : 6 = 6 : 9 = 2/3 và cùng có một góc 50°. Nam kết luận chúng đồng dạng theo c.g.c. Nam nhầm chỗ nào?',
-              en: 'The two triangles shown have side ratios 4 : 6 = 6 : 9 = 2/3 and both have a 50° angle. Nam concludes SAS similarity. Where is the mistake?'
-            },
             figure: {
               svg: picNotIncluded,
               alt: {
-                vi: 'Hai tam giác có cạnh 4, 6 và 6, 9; góc 50 độ ở tam giác trái không xen giữa cạnh 4 và 6.',
-                en: 'Two triangles with sides 4, 6 and 6, 9; the 50-degree angle on the left is not between sides 4 and 6.'
+                vi: 'Tam giác trái: cạnh 4 và cạnh đáy không ghi số tạo góc 50 độ, cạnh còn lại là 6. Tam giác phải: cạnh 6 và cạnh đáy 9 tạo góc 50 độ',
+                en: 'Left triangle: side 4 and an unlabelled base form a 50-degree angle, and the third side is 6. Right triangle: side 6 and base 9 form a 50-degree angle'
               }
             },
+            prompt: {
+              vi: 'Hai tam giác trên hình có tỉ số hai cặp cạnh 4 : 6 = 6 : 9 = 2/3 và cùng có một góc 50°. Nam kết luận chúng đồng dạng theo c.g.c. Nam nhầm chỗ nào?',
+              en: 'The two triangles shown have side ratios 4 : 6 = 6 : 9 = 2/3 and both have a 50° angle. Nam concludes they are similar by SAS. Where is Nam’s mistake?'
+            },
             explain: {
-              vi: 'Ở tam giác bên trái, góc 50° không nằm xen giữa hai cạnh 4 và 6, nên không đủ điều kiện áp dụng trường hợp c.g.c.',
-              en: 'In the left triangle, the 50° angle is not between sides 4 and 6, so SAS does not apply.'
+              vi: 'Ở tam giác bên trái, góc 50° nằm giữa cạnh 4 và cạnh đáy, không nằm giữa hai cạnh 4 và 6. Vì vậy không dùng được c.g.c.',
+              en: 'In the left triangle, the 50° angle lies between side 4 and the base, not between sides 4 and 6. So SAS cannot be used.'
             },
             options: [
               {
-                text: { vi: 'Góc 50° ở tam giác trái không xen giữa hai cạnh tỉ lệ', en: 'The 50° angle on the left is not between the two sides' },
-                feedback: { vi: 'Rất chính xác: điều kiện c.g.c đòi hỏi góc bằng nhau phải xen giữa đúng hai cạnh tỉ lệ.', en: 'Sharp catch: SAS requires the equal angle to be included between the two proportional sides.' },
-                correct: true
+                text: { vi: 'Góc 50° bên trái không xen giữa 4 và 6', en: 'Left 50° angle is not between 4 and 6' },
+                correct: true,
+                feedback: { vi: 'Đúng! c.g.c đòi hỏi góc bằng nhau phải xen giữa hai cạnh tỉ lệ ở cả hai tam giác.', en: 'Correct! SAS needs the equal angle to lie between the two proportional sides in both triangles.' }
               },
               {
-                text: { vi: 'Tỉ số 4 : 6 khác với tỉ số 6 : 9', en: 'The ratio 4 : 6 differs from 6 : 9' },
-                feedback: { vi: 'Cả 4 : 6 và 6 : 9 đều rút gọn bằng 2/3; lỗi nằm ở vị trí góc 50°.', en: 'Both 4 : 6 and 6 : 9 equal 2/3; the error is the angle position.' }
+                text: { vi: 'Hai tỉ số 4 : 6 và 6 : 9 không bằng nhau', en: 'Ratios 4 : 6 and 6 : 9 are not equal' },
+                feedback: { vi: 'Cả 4 : 6 và 6 : 9 đều bằng 2/3. Hãy xem lại vị trí của góc 50°.', en: 'Both 4 : 6 and 6 : 9 equal 2/3. Look again at where the 50° angle is.' }
               },
               {
-                text: { vi: 'Phải có thêm góc thứ hai bằng 50° mới kết luận được', en: 'A second 50° angle is needed for SAS' },
-                feedback: { vi: 'Trường hợp c.g.c chỉ cần một cặp góc bằng nhau, miễn là góc xen giữa.', en: 'SAS needs only one equal angle pair, provided it is the included angle.' }
+                text: { vi: 'Phải biết đủ tỉ số của cả ba cặp cạnh', en: 'All three side ratios must be known first' },
+                feedback: { vi: 'Với c.g.c thì hai cặp cạnh là đủ, miễn là góc bằng nhau nằm xen giữa chúng.', en: 'For SAS, two pairs of sides are enough, provided the equal angle lies between them.' }
               }
             ]
           },
@@ -333,26 +369,26 @@
             type: 'mcq',
             kind: 'compute',
             prompt: {
-              vi: 'Cho △A\'B\'C\' ∽ △ABC theo tỉ số k = 3/2. Biết cạnh AB = 8 cm, độ dài cạnh tương ứng A\'B\' bằng bao nhiêu?',
-              en: 'Given △A\'B\'C\' ∽ △ABC with scale factor k = 3/2 and AB = 8 cm, what is the corresponding side A\'B\'?'
+              vi: 'Cho △A\'B\'C\' ∽ △ABC theo tỉ số k = A\'B\'/AB = 3/2. Biết cạnh AB = 8 cm, độ dài cạnh tương ứng A\'B\' bằng bao nhiêu?',
+              en: 'Given △A\'B\'C\' ∽ △ABC with scale factor k = A\'B\'/AB = 3/2 and AB = 8 cm, what is the corresponding side A\'B\'?'
             },
             explain: {
-              vi: 'Vì A\'B\' : AB = k = 3/2 nên A\'B\' = 8 · (3/2) = 12 cm.',
-              en: 'Since A\'B\' : AB = k = 3/2, we get A\'B\' = 8 · (3/2) = 12 cm.'
+              vi: 'Vì A\'B\' / AB = k = 3/2 nên A\'B\' = 8 · (3/2) = 12 cm.',
+              en: 'Since A\'B\' / AB = k = 3/2, we get A\'B\' = 8 · (3/2) = 12 cm.'
             },
             options: [
               {
                 text: { vi: '12 cm', en: '12 cm' },
-                feedback: { vi: 'Tốt lắm: A\'B\' = (3/2) · 8 = 12 cm.', en: 'Well done: A\'B\' = (3/2) · 8 = 12 cm.' },
-                correct: true
+                correct: true,
+                feedback: { vi: 'Đúng! A\'B\' = (3/2) · 8 = 12 cm.', en: 'Correct! A\'B\' = (3/2) · 8 = 12 cm.' }
               },
               {
                 text: { vi: '16/3 cm', en: '16/3 cm' },
-                feedback: { vi: '16/3 cm là nhân với 2/3 (tỉ số ngược của △ABC với △A\'B\'C\').', en: '16/3 cm multiplies by 2/3, which is the reverse ratio.' }
+                feedback: { vi: '16/3 cm là nhân với 2/3, tỉ số của △ABC so với △A\'B\'C\'.', en: '16/3 cm multiplies by 2/3, the ratio of △ABC to △A\'B\'C\'.' }
               },
               {
-                text: { vi: '10 cm', en: '10 cm' },
-                feedback: { vi: 'Cạnh tương ứng thay đổi theo phép nhân với k, không phải cộng thêm.', en: 'Corresponding sides scale by multiplication, not addition.' }
+                text: { vi: '9,5 cm', en: '9.5 cm' },
+                feedback: { vi: '9,5 cm là lấy 8 + 3/2. Tỉ số đồng dạng dùng để nhân, không dùng để cộng.', en: '9.5 cm is 8 + 3/2. A scale factor multiplies; it is not added.' }
               }
             ]
           },
@@ -361,26 +397,26 @@
             type: 'mcq',
             kind: 'what-if',
             prompt: {
-              vi: 'Nếu △A\'B\'C\' ∽ △ABC theo tỉ số k = 3/4, thì △ABC ∽ △A\'B\'C\' theo tỉ số nào?',
-              en: 'If △A\'B\'C\' ∽ △ABC with ratio k = 3/4, what is the scale factor of △ABC ∽ △A\'B\'C\'?'
+              vi: 'Biết △DEF ∽ △ABC, DE = 9 cm và AB = 12 cm. Nếu viết đổi lại thành △ABC ∽ △DEF thì tỉ số đồng dạng bằng bao nhiêu?',
+              en: '△DEF ∽ △ABC with DE = 9 cm and AB = 12 cm. If we rewrite this as △ABC ∽ △DEF, what is the scale factor?'
             },
             explain: {
-              vi: 'Đổi chiều hai tam giác đồng dạng thì tỉ số đồng dạng là nghịch đảo: 1 : (3/4) = 4/3.',
-              en: 'Reversing the order of similar triangles takes the reciprocal ratio: 1 : (3/4) = 4/3.'
+              vi: 'Tỉ số đồng dạng lấy cạnh của tam giác viết trước chia cho cạnh tương ứng của tam giác viết sau. Với △ABC ∽ △DEF, tỉ số là AB / DE = 12 / 9 = 4/3.',
+              en: 'The scale factor is a side of the triangle written first divided by the matching side of the triangle written second. For △ABC ∽ △DEF it is AB / DE = 12 / 9 = 4/3.'
             },
             options: [
               {
                 text: { vi: '4/3', en: '4/3' },
-                feedback: { vi: 'Đúng rồi: đảo thứ tự hai tam giác thì lấy nghịch đảo 1/k = 4/3.', en: 'Right: swapping the order gives the reciprocal 1/k = 4/3.' },
-                correct: true
+                correct: true,
+                feedback: { vi: 'Đúng! △ABC đứng trước nên lấy AB / DE = 12 / 9 = 4/3.', en: 'Correct! △ABC comes first, so take AB / DE = 12 / 9 = 4/3.' }
               },
               {
                 text: { vi: '3/4', en: '3/4' },
-                feedback: { vi: '3/4 là tỉ số từ tam giác nhỏ sang lớn, còn đảo lại phải lớn hơn 1.', en: '3/4 goes small-to-large; the reverse ratio must exceed 1.' }
+                feedback: { vi: '3/4 = DE / AB là tỉ số khi △DEF đứng trước.', en: '3/4 = DE / AB is the ratio when △DEF comes first.' }
               },
               {
-                text: { vi: '1/4', en: '1/4' },
-                feedback: { vi: '1/4 là lấy 1 − 3/4, không phải nghịch đảo của 3/4.', en: '1/4 is 1 − 3/4, not the reciprocal of 3/4.' }
+                text: { vi: '3', en: '3' },
+                feedback: { vi: '3 là hiệu 12 − 9. Tỉ số đồng dạng là thương của hai cạnh tương ứng.', en: '3 is the difference 12 − 9. A scale factor is a quotient of matching sides.' }
               }
             ]
           },
@@ -389,26 +425,26 @@
             type: 'mcq',
             kind: 'explain',
             prompt: {
-              vi: 'Cho △ABC có góc A = 40°, góc B = 75° và △DEF có góc D = 40°, góc F = 65°. Hai tam giác này có đồng dạng không?',
-              en: 'Triangle ABC has A = 40°, B = 75°, and triangle DEF has D = 40°, F = 65°. Are they similar?'
+              vi: '△ABC có góc A = 40°, góc B = 75°. △DEF có góc D = 40°, góc E = 65°. Kết luận nào đúng?',
+              en: '△ABC has angle A = 40° and angle B = 75°. △DEF has angle D = 40° and angle E = 65°. Which conclusion is true?'
             },
             explain: {
-              vi: 'Trong △ABC, góc C = 180° − 40° − 75° = 65° = góc F. Do có góc A = góc D và góc C = góc F nên △ABC ∽ △DEF (g.g).',
-              en: 'In △ABC, C = 180° − 40° − 75° = 65° = F. With A = D and C = F, △ABC ∽ △DEF by AA.'
+              vi: 'Góc C = 180° − 40° − 75° = 65° = góc E, góc A = góc D = 40°. Vậy A ứng với D, B ứng với F, C ứng với E: △ABC ∽ △DFE (g.g).',
+              en: 'C = 180° − 40° − 75° = 65° = E, and A = D = 40°. So A matches D, B matches F, C matches E: △ABC ∽ △DFE (AA).'
             },
             options: [
               {
-                text: { vi: 'Có, đồng dạng theo trường hợp g.g vì góc C = 65° = góc F', en: 'Yes, similar by AA because angle C = 65° = angle F' },
-                feedback: { vi: 'Chính xác: tính góc còn lại C = 65° thấy ngay hai cặp góc bằng nhau.', en: 'Correct: finding the third angle C = 65° reveals two matching pairs.' },
-                correct: true
+                text: { vi: '△ABC ∽ △DFE', en: '△ABC ∽ △DFE' },
+                correct: true,
+                feedback: { vi: 'Đúng! Góc B = góc F = 75° và góc C = góc E = 65°.', en: 'Correct! B = F = 75° and C = E = 65°.' }
               },
               {
-                text: { vi: 'Không, vì 75° khác 65°', en: 'No, because 75° does not equal 65°' },
-                feedback: { vi: 'Đừng vội so góc B với góc F trước khi tính góc thứ ba của mỗi tam giác.', en: 'Always compute the third angle before ruling out a match.' }
+                text: { vi: '△ABC ∽ △DEF', en: '△ABC ∽ △DEF' },
+                feedback: { vi: 'Viết vậy thì B ứng với E, nhưng góc B = 75° còn góc E = 65°.', en: 'That pairs B with E, but B = 75° while E = 65°.' }
               },
               {
-                text: { vi: 'Chưa đủ dữ kiện vì chưa biết độ dài cạnh nào', en: 'Not enough data without any side lengths' },
-                feedback: { vi: 'Trường hợp g.g chỉ cần hai cặp góc tương ứng bằng nhau, không cần cạnh.', en: 'AA needs only two equal angle pairs and no side lengths.' }
+                text: { vi: 'Chúng không đồng dạng', en: 'They are not similar' },
+                feedback: { vi: 'Đừng dừng ở 75° và 65°. Hãy tính góc còn lại của mỗi tam giác rồi so sánh.', en: 'Do not stop at 75° and 65°. Find the remaining angle of each triangle, then compare.' }
               }
             ]
           }
@@ -416,42 +452,42 @@
       },
       apply: {
         intro: {
-          vi: 'Vận dụng hai tam giác đồng dạng vào bản vẽ mô hình và đo khoảng cách gián tiếp.',
-          en: 'Apply similar triangles to scale models and indirect distance measurements.'
+          vi: 'Vận dụng hai tam giác đồng dạng để tìm khoảng cách không đi thẳng tới được và đọc kích thước từ mô hình.',
+          en: 'Use similar triangles to find a distance you cannot walk directly and to read real sizes from a model.'
         },
         questions: [
           {
             id: 'm8sm-a1',
             type: 'mcq',
             kind: 'real-world',
-            prompt: {
-              vi: 'Để đo chiều rộng con rạch AB, nhóm học sinh cắm cọc tạo △AMN với MN // BC, đo được AM = 6 m, AB = 18 m và MN = 5 m. Chiều rộng BC của con rạch bằng bao nhiêu?',
-              en: 'To measure canal width BC, students stake △AMN with MN // BC, measuring AM = 6 m, AB = 18 m, and MN = 5 m. How wide is BC?'
-            },
             figure: {
-              svg: picParallel,
+              svg: picNursery,
               alt: {
-                vi: 'Tam giác ABC có đoạn MN song song BC với AM = 6 m, AB = 18 m, MN = 5 m.',
-                en: 'Triangle ABC with MN parallel to BC where AM = 6 m, AB = 18 m, MN = 5 m.'
+                vi: 'Hai đoạn AC và BD cắt nhau tại O. OA = 18 m, OB = 21 m, OC = 6 m, OD = 7 m, CD = 5 m; vườn ươm có rào nằm giữa A và B',
+                en: 'Segments AC and BD cross at O. OA = 18 m, OB = 21 m, OC = 6 m, OD = 7 m, CD = 5 m; a fenced nursery lies between A and B'
               }
             },
+            prompt: {
+              vi: 'Giả sử vườn ươm có rào nằm giữa A và B. Từ O ngoài rào, kéo dài AO đến C, BO đến D: OA = 18 m, OB = 21 m, OC = 6 m, OD = 7 m, CD = 5 m. Tính AB.',
+              en: 'Suppose a fenced nursery lies between A and B. From O outside the fence, extend AO to C and BO to D: OA = 18 m, OB = 21 m, OC = 6 m, OD = 7 m, CD = 5 m. Find AB.'
+            },
             explain: {
-              vi: 'Vì MN // BC nên △AMN ∽ △ABC, suy ra MN : BC = AM : AB = 6 : 18 = 1/3. Vậy BC = 5 · 3 = 15 m.',
-              en: 'Since MN // BC, △AMN ∽ △ABC, so MN : BC = AM : AB = 6 : 18 = 1/3. Thus BC = 5 · 3 = 15 m.'
+              vi: 'OA / OC = 18 / 6 = 3 và OB / OD = 21 / 7 = 3. Góc AOB = góc COD (đối đỉnh) xen giữa hai cạnh tỉ lệ nên △OAB ∽ △OCD (c.g.c). Vậy AB = 3 · CD = 15 m.',
+              en: 'OA / OC = 18 / 6 = 3 and OB / OD = 21 / 7 = 3. Angles AOB and COD are equal (vertically opposite) and lie between the proportional sides, so △OAB ∽ △OCD (SAS). So AB = 3 · CD = 15 m.'
             },
             options: [
               {
                 text: { vi: '15 m', en: '15 m' },
-                feedback: { vi: 'Chính xác: AB gấp 3 lần AM nên BC gấp 3 lần MN, tức 5 · 3 = 15 m.', en: 'Correct: AB is 3 times AM, so BC is 3 times MN, giving 15 m.' },
-                correct: true
+                correct: true,
+                feedback: { vi: 'Đúng! △OAB ∽ △OCD theo tỉ số 3 nên AB = 3 · 5 = 15 m.', en: 'Correct! △OAB ∽ △OCD with scale factor 3, so AB = 3 · 5 = 15 m.' }
               },
               {
                 text: { vi: '10 m', en: '10 m' },
-                feedback: { vi: '10 m là nhân với (18 − 6) : 6 = 2, nhưng tỉ số đồng dạng phải lấy AB : AM = 18 : 6 = 3.', en: '10 m uses BM : AM = 2 instead of full side AB : AM = 3.' }
+                feedback: { vi: '10 m là nhân 5 với (18 − 6) : 6 = 2. Tỉ số đồng dạng là OA : OC = 18 : 6 = 3.', en: '10 m multiplies 5 by (18 − 6) : 6 = 2. The scale factor is OA : OC = 18 : 6 = 3.' }
               },
               {
                 text: { vi: '17 m', en: '17 m' },
-                feedback: { vi: 'Không cộng thêm hiệu 18 − 6 vào MN; phải nhân theo tỉ số đồng dạng.', en: 'Use the side ratio rather than adding 18 − 6 to MN.' }
+                feedback: { vi: '17 m là cộng hiệu 18 − 6 = 12 vào CD. Các cạnh tương ứng tỉ lệ, không hơn kém nhau một số cố định.', en: '17 m adds the difference 18 − 6 = 12 to CD. Matching sides are proportional; they do not differ by a fixed amount.' }
               }
             ]
           },
@@ -460,12 +496,12 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Một tấm buồm tam giác mô hình có các cạnh 12 cm, 15 cm, 18 cm đồng dạng với tấm buồm thật có cạnh ngắn nhất dài 2,4 m. Cạnh dài nhất của tấm buồm thật là bao nhiêu?',
-              en: 'A model triangular sail has sides 12 cm, 15 cm, 18 cm and is similar to a real sail whose shortest side is 2.4 m. What is the real sail’s longest side?'
+              vi: 'Giả sử một tấm buồm tam giác mô hình có ba cạnh 12 cm, 15 cm, 18 cm đồng dạng với tấm buồm thật có cạnh ngắn nhất dài 2,4 m. Cạnh dài nhất của tấm buồm thật là bao nhiêu?',
+              en: 'Suppose a model triangular sail has sides 12 cm, 15 cm, 18 cm and is similar to a real sail whose shortest side is 2.4 m. What is the real sail’s longest side?'
             },
             explain: {
-              vi: 'Đổi 2,4 m = 240 cm. Tỉ số đồng dạng k = 240 : 12 = 20. Cạnh dài nhất thật là 18 · 20 = 360 cm = 3,6 m.',
-              en: 'Convert 2.4 m = 240 cm. Scale factor k = 240 : 12 = 20. Longest real side = 18 · 20 = 360 cm = 3.6 m.'
+              vi: 'Đổi 2,4 m = 240 cm. Tỉ số đồng dạng của buồm thật so với mô hình là k = 240 : 12 = 20. Cạnh dài nhất thật là 18 · 20 = 360 cm = 3,6 m.',
+              en: 'Convert 2.4 m = 240 cm. Scale factor of real sail to model is k = 240 : 12 = 20. Longest real side = 18 · 20 = 360 cm = 3.6 m.'
             },
             options: [
               {
@@ -490,7 +526,7 @@
           {
             id: 'm8sm-r1',
             front: { vi: 'Hai tam giác đồng dạng có đặc điểm gì?', en: 'What defines two similar triangles?' },
-            back: { vi: 'Các góc tương ứng bằng nhau và các cạnh tương ứng tỉ lệ theo tỉ số k.', en: 'Corresponding angles are equal and corresponding sides share scale factor k.' }
+            back: { vi: 'Các góc tương ứng bằng nhau và các cạnh tương ứng tỉ lệ. Với △A\'B\'C\' ∽ △ABC, tỉ số đồng dạng là k = A\'B\'/AB.', en: 'Corresponding angles are equal and corresponding sides are proportional. For △A\'B\'C\' ∽ △ABC, the scale factor is k = A\'B\'/AB.' }
           },
           {
             id: 'm8sm-r2',
@@ -499,13 +535,13 @@
           },
           {
             id: 'm8sm-r3',
-            front: { vi: 'Nêu ba trường hợp đồng dạng của hai tam giác.', en: 'Name the three triangle similarity criteria.' },
-            back: { vi: 'Cạnh–cạnh–cạnh (c.c.c), cạnh–góc–cạnh (c.g.c), và góc–góc (g.g).', en: 'Side-Side-Side (SSS), Side-Angle-Side (SAS), and Angle-Angle (AA).' }
+            front: { vi: 'Ba dấu hiệu rút gọn để chứng minh hai tam giác thường đồng dạng là gì?', en: 'What are the three shorthand tests for general triangle similarity?' },
+            back: { vi: 'Ba cạnh tỉ lệ (c.c.c), hai cạnh tỉ lệ cùng góc xen giữa bằng nhau (c.g.c), và hai góc bằng nhau (g.g).', en: 'Three proportional sides (SSS), two proportional sides with equal included angle (SAS), and two equal angles (AA).' }
           },
           {
             id: 'm8sm-r4',
-            front: { vi: 'Trong trường hợp c.g.c, góc bằng nhau phải nằm ở đâu?', en: 'In SAS similarity, where must the equal angle be?' },
-            back: { vi: 'Phải nằm xen giữa hai cạnh tỉ lệ tương ứng.', en: 'It must be the included angle between the two proportional sides.' }
+            front: { vi: 'Vì sao hai cạnh tỉ lệ cùng một góc 50° chưa chắc kết luận được đồng dạng c.g.c?', en: 'Why are two proportional sides plus a 50° angle not always enough for SAS similarity?' },
+            back: { vi: 'Góc 50° bắt buộc phải nằm xen giữa đúng hai cạnh tỉ lệ đó; nếu nằm ở vị trí khác thì hai tam giác có thể khác hẳn hình dạng.', en: 'The 50° angle must lie between those two proportional sides; otherwise the two triangles can have completely different shapes.' }
           },
           {
             id: 'm8sm-r5',

@@ -1,119 +1,120 @@
 /* Lesson: m8-angle-bisector — Tính chất đường phân giác của tam giác (Toán 8 KNTT · Chương IV Bài 17). */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t;
   var card = root.KL.svg.card;
 
-  /* Hook figure (distinct from all why-chain figures): triangular garden AB=6m, AC=9m, BC=10m (1m = 26px).
-   * Exact coords: B(70,168), C(330,168), A(141.5,29.4); bisector foot D(174,168) => DB=4m, DC=6m. */
-  var picHook = card([
-    '<polygon points="141.5,29.4 70,168 330,168" fill="#dcfce7" stroke="#15803d" stroke-width="2.4"/>',
-    '<line x1="141.5" y1="29.4" x2="174" y2="168" stroke="#b45309" stroke-width="3.2"/>',
-    '<circle cx="174" cy="168" r="4.5" fill="#b45309"/>',
-    '<path d="M128,56 A30,30 0 0,0 148,58" fill="none" stroke="#dc2626" stroke-width="2.2"/>',
-    '<path d="M148,58 A30,30 0 0,0 166,47" fill="none" stroke="#dc2626" stroke-width="2.2"/>',
-    '<text x="135" y="22" font-size="19" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="48" y="176" font-size="19" font-weight="700" fill="#0f172a">B</text>',
-    '<text x="336" y="176" font-size="19" font-weight="700" fill="#0f172a">C</text>',
-    '<text x="168" y="190" font-size="19" font-weight="700" fill="#b45309">D</text>',
-    '<text x="64" y="100" font-size="18" font-weight="700" fill="#15803d">6 m</text>',
-    '<text x="248" y="96" font-size="18" font-weight="700" fill="#15803d">9 m</text>',
-    '<text x="114" y="160" font-size="18" font-weight="700" fill="#dc2626">?</text>',
-    '<text x="248" y="160" font-size="18" font-weight="700" fill="#dc2626">?</text>',
-    T(200, 214, 'Lối đi AD chia đôi góc A (BC = 10 m)', 'Path AD bisects ∠A (BC = 10 m)', { size: 18, weight: 700, fill: '#14532d' })
-  ].join(''), 256);
+  /** Shared label (same in both languages). */
+  function tx(x, y, s, fill, anchor) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="21" font-weight="700" fill="' + (fill || '#0f172a') + '">' + s + '</text>';
+  }
+  /** Vietnamese line with the English line under it. */
+  function two(x, y, vi, en, fill) {
+    var a = '" x="' + x + '" text-anchor="middle" font-weight="700" fill="' + fill + '" y="';
+    return '<g class="bi-svg"><text class="vi' + a + y + '" font-size="21">' + vi + '</text><text class="en' + a + (y + 24) + '" font-size="18">' + en + '</text></g>';
+  }
+  /** Equal-angle marks at A for bisector AD: one arc with one tick in each half. Points are [x, y]. */
+  function halves(A, B, D, C, r) {
+    function dir(P) { return Math.atan2(P[1] - A[1], P[0] - A[0]); }
+    function at(t, q) { return (A[0] + q * Math.cos(t)).toFixed(1) + ',' + (A[1] + q * Math.sin(t)).toFixed(1); }
+    function mark(points) { return '<polyline points="' + points.join(' ') + '" fill="none" stroke="#dc2626" stroke-width="2.2"/>'; }
+    return [[B, D], [D, C]].map(function (s) {
+      var a = dir(s[0]), b = dir(s[1]), arc = [];
+      for (var i = 0; i <= 8; i++) arc.push(at(a + (b - a) * i / 8, r));
+      return mark(arc) + mark([at((a + b) / 2, r - 5), at((a + b) / 2, r + 5)]);
+    }).join('');
+  }
 
-  /* Chain 1: Angle bisector theorem on scalene A(148,26), B(56,164), C(344,164).
-   * AB=165.86, AC=239.71 => D(173.8,164). */
-  var picTheorem = card([
-    '<polygon points="148,26 56,164 344,164" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2.4"/>',
-    '<line x1="148" y1="26" x2="173.8" y2="164" stroke="#0f766e" stroke-width="3"/>',
-    '<circle cx="173.8" cy="164" r="4.5" fill="#0f766e"/>',
-    '<path d="M132,50 A29,29 0 0,0 153,55" fill="none" stroke="#dc2626" stroke-width="2.2"/>',
-    '<path d="M153,55 A29,29 0 0,0 172,43" fill="none" stroke="#dc2626" stroke-width="2.2"/>',
-    '<text x="142" y="20" font-size="19" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="34" y="172" font-size="19" font-weight="700" fill="#0f172a">B</text>',
-    '<text x="350" y="172" font-size="19" font-weight="700" fill="#0f172a">C</text>',
-    '<text x="168" y="186" font-size="19" font-weight="700" fill="#0f766e">D</text>',
-    T(200, 214, ['AD phân giác góc A', '⇒ DB / DC = AB / AC'], 'Angle bisector AD ⇒ DB / DC = AB / AC', { size: 18, weight: 700, fill: '#1e3a8a' })
-  ].join(''), 264);
+  /* Hook figure: triangular garden AB=7 m, AC=14 m, BC=15 m (1 m = 18 px).
+   * Exact coords: B(60,174), C(330,174), A(106.8,57.0); bisector foot D(150,174) => DB=5 m, DC=10 m. */
+  var picHook = card(
+    '<polygon points="106.8,57.0 60,174 330,174" fill="#dcfce7" stroke="#15803d" stroke-width="2.6"/>' +
+    '<line x1="106.8" y1="57.0" x2="150" y2="174" stroke="#b45309" stroke-width="3.2"/>' +
+    '<circle cx="150" cy="174" r="4.5" fill="#b45309"/>' +
+    halves([106.8, 57], [60, 174], [150, 174], [330, 174], 28) +
+    tx(106.8, 42, 'A') + tx(44, 182, 'B') + tx(346, 182, 'C') + tx(150, 198, 'D', '#b45309') +
+    tx(48, 114, '7 m', '#15803d') + tx(240, 104, '14 m', '#15803d') +
+    tx(104, 164, '?', '#dc2626') + tx(240, 164, '?', '#dc2626') +
+    two(200, 226, 'AD chia đôi góc A, BC = 15 m', 'AD bisects angle A, BC = 15 m', '#14532d'), 262);
+
+  /* Chain 1: Angle bisector theorem on scalene A(148,30), B(56,166), C(344,166).
+   * AB = 164.195, AC = 238.562 => D(173.4,166). */
+  var picTheorem = card(
+    '<polygon points="148,30 56,166 344,166" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2.4"/>' +
+    '<line x1="148" y1="30" x2="173.4" y2="166" stroke="#0f766e" stroke-width="3"/>' +
+    '<circle cx="173.4" cy="166" r="4.5" fill="#0f766e"/>' +
+    halves([148, 30], [56, 166], [173.4, 166], [344, 166], 28) +
+    tx(148, 22, 'A') + tx(40, 174, 'B') + tx(360, 174, 'C') + tx(173.4, 190, 'D', '#0f766e') +
+    tx(200, 224, 'DB / DC = AB / AC', '#1e3a8a'), 248);
 
   /* Chain 2: Proof via BE // AD meeting ray CA at E.
    * Exact coords: A(196,86), B(124,162), C(346,162), D(209.2,162), E(102.6,38.7).
-   * AE = AB = 104.7 and BE // AD. */
-  var picProof = card([
-    '<polygon points="196,86 124,162 346,162" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>',
-    '<line x1="196" y1="86" x2="102.6" y2="38.7" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 3"/>',
-    '<line x1="124" y1="162" x2="102.6" y2="38.7" stroke="#0f766e" stroke-width="2.6"/>',
-    '<line x1="196" y1="86" x2="209.2" y2="162" stroke="#0f766e" stroke-width="2.8"/>',
-    '<circle cx="102.6" cy="38.7" r="4" fill="#7c3aed"/>',
-    '<circle cx="209.2" cy="162" r="4" fill="#0f766e"/>',
-    '<text x="80" y="38" font-size="19" font-weight="700" fill="#7c3aed">E</text>',
-    '<text x="200" y="80" font-size="19" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="102" y="172" font-size="19" font-weight="700" fill="#0f172a">B</text>',
-    '<text x="352" y="172" font-size="19" font-weight="700" fill="#0f172a">C</text>',
-    '<text x="204" y="184" font-size="19" font-weight="700" fill="#0f766e">D</text>',
-    T(200, 212, ['Kẻ BE // AD ⇒ AE = AB', 'Thalès: DB/DC = AE/AC = AB/AC'], 'BE // AD ⇒ AE = AB; Thales gives DB/DC = AB/AC', { size: 18, weight: 700, fill: '#0f766e' })
-  ].join(''), 264);
+   * AE = AB = 104.69 and BE // AD. */
+  var picProof = card(
+    '<polygon points="196,86 124,162 346,162" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>' +
+    '<line x1="196" y1="86" x2="102.6" y2="38.7" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5 3"/>' +
+    '<line x1="124" y1="162" x2="102.6" y2="38.7" stroke="#0f766e" stroke-width="2.6"/>' +
+    '<line x1="196" y1="86" x2="209.2" y2="162" stroke="#0f766e" stroke-width="2.8"/>' +
+    '<circle cx="102.6" cy="38.7" r="4" fill="#7c3aed"/>' +
+    '<circle cx="209.2" cy="162" r="4" fill="#0f766e"/>' +
+    halves([196, 86], [124, 162], [209.2, 162], [346, 162], 24) +
+    tx(86, 42, 'E', '#7c3aed') + tx(208, 78, 'A') + tx(108, 172, 'B') + tx(360, 172, 'C') + tx(209.2, 186, 'D', '#0f766e') +
+    tx(200, 220, 'BE // AD ⇒ AE = AB', '#0f766e') +
+    tx(200, 248, 'DB/DC = AE/AC = AB/AC', '#1e3a8a'), 266);
 
   /* Chain 3: Bisector vs Midpoint trap (scalene left vs isosceles right). */
-  var picTrap = card([
-    /* Left: scalene A(70,38), B(32,156), C(172,156); AB=124, AC=156 => D(94,156), M(102,156) */
-    '<polygon points="68,38 30,156 174,156" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.2"/>',
-    '<line x1="68" y1="38" x2="93.2" y2="156" stroke="#0f766e" stroke-width="2.6"/>',
-    '<circle cx="93.2" cy="156" r="4" fill="#0f766e"/>',
-    '<circle cx="102" cy="156" r="3.5" fill="#dc2626"/>',
-    '<text x="62" y="30" font-size="18" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="80" y="178" font-size="18" font-weight="700" fill="#0f766e">D</text>',
-    '<text x="104" y="178" font-size="18" font-weight="700" fill="#dc2626">M</text>',
-    T(100, 206, ['AB ≠ AC ⇒ D ≠ M', '(lệch về cạnh ngắn)'], 'AB ≠ AC ⇒ D ≠ M', { size: 18, weight: 700, fill: '#b91c1c' }),
+  var picTrap = card(
+    '<polygon points="68,38 30,156 174,156" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.2"/>' +
+    '<line x1="68" y1="38" x2="93.2" y2="156" stroke="#0f766e" stroke-width="2.6"/>' +
+    '<circle cx="93.2" cy="156" r="3.5" fill="#0f766e"/>' +
+    '<circle cx="102" cy="156" r="3.5" fill="#dc2626"/>' +
+    halves([68, 38], [30, 156], [93.2, 156], [174, 156], 22) +
+    tx(68, 28, 'A') + tx(18, 176, 'B') + tx(182, 176, 'C') + tx(84, 182, 'D', '#0f766e') + tx(112, 182, 'M', '#dc2626') +
+    tx(100, 218, 'AB ≠ AC ⇒ D ≠ M', '#b91c1c') +
+    '<line x1="200" y1="14" x2="200" y2="236" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+    '<polygon points="300,38 232,156 368,156" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.2"/>' +
+    '<line x1="300" y1="38" x2="300" y2="156" stroke="#0f766e" stroke-width="2.8"/>' +
+    '<circle cx="300" cy="156" r="4.5" fill="#0f766e"/>' +
+    halves([300, 38], [232, 156], [300, 156], [368, 156], 22) +
+    tx(300, 28, 'A') + tx(220, 176, 'B') + tx(380, 176, 'C') + tx(300, 182, 'D≡M', '#0f766e') +
+    tx(300, 218, 'AB = AC ⇒ D ≡ M', '#0f766e'), 246);
 
-    '<line x1="200" y1="14" x2="200" y2="256" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>',
+  /* Connect figure (m8ab-p6): AB = 10 cm, AC = 14 cm, BC = 12 cm at 14 px per cm; D(186,176), midpoint M(200,176). */
+  var picConnect = card(
+    '<polygon points="144,38.8 116,176 284,176" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/>' +
+    '<line x1="144" y1="38.8" x2="186" y2="176" stroke="#0f766e" stroke-width="3"/>' +
+    '<line x1="144" y1="38.8" x2="200" y2="176" stroke="#b45309" stroke-width="2.6" stroke-dasharray="6 4"/>' +
+    '<circle cx="186" cy="176" r="4" fill="#0f766e"/>' +
+    '<circle cx="200" cy="176" r="4" fill="#b45309"/>' +
+    tx(144, 28, 'A') + tx(104, 184, 'B', '', 'end') + tx(296, 184, 'C', '', 'start') +
+    tx(184, 200, 'D', '#0f766e', 'end') + tx(198, 200, 'M', '#b45309', 'start') +
+    tx(118, 110, '10 cm', '#1d4ed8', 'end') + tx(226, 100, '14 cm', '#1d4ed8', 'start') +
+    tx(200, 228, 'BC = 12 cm', '#1e3a8a'), 240);
 
-    /* Right: isosceles A(300,38), B(232,156), C(368,156) => D = M = (300,156) */
-    '<polygon points="300,38 232,156 368,156" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.2"/>',
-    '<line x1="300" y1="38" x2="300" y2="156" stroke="#0f766e" stroke-width="2.8"/>',
-    '<circle cx="300" cy="156" r="4.5" fill="#0f766e"/>',
-    '<text x="294" y="30" font-size="18" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="278" y="178" font-size="18" font-weight="700" fill="#0f766e">D≡M</text>',
-    T(300, 206, ['Chỉ khi AB = AC', 'thì D trùng trung điểm'], 'Only if AB = AC: D = M', { size: 18, weight: 700, fill: '#0f766e' })
-  ].join(''), 264);
-
-  /* Connect figure (m8ab-p6): Isosceles triangle linking m7-triangle-medians-bisectors. */
-  var picConnect = card([
-    '<polygon points="200,26 80,164 320,164" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/>',
-    '<line x1="200" y1="26" x2="200" y2="164" stroke="#0f766e" stroke-width="3"/>',
-    '<line x1="134" y1="90" x2="146" y2="100" stroke="#1d4ed8" stroke-width="2.4"/>',
-    '<line x1="254" y1="100" x2="266" y2="90" stroke="#1d4ed8" stroke-width="2.4"/>',
-    '<circle cx="200" cy="164" r="4.5" fill="#0f766e"/>',
-    '<text x="194" y="20" font-size="19" font-weight="700" fill="#0f172a">A</text>',
-    '<text x="58" y="172" font-size="19" font-weight="700" fill="#0f172a">B</text>',
-    '<text x="326" y="172" font-size="19" font-weight="700" fill="#0f172a">C</text>',
-    '<text x="180" y="186" font-size="19" font-weight="700" fill="#0f766e">D≡M</text>',
-    T(200, 214, ['AB = AC ⇒ DB/DC = 1', '⇒ phân giác trùng trung tuyến'], 'AB = AC ⇒ DB/DC = 1 ⇒ bisector = median', { size: 18, weight: 700, fill: '#1e3a8a' })
-  ].join(''), 264);
-
-  var picSummary = card([
-    '<rect x="12" y="10" width="376" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    T(200, 34, 'Tính chất đường phân giác', 'Angle bisector theorem', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(200, 76, 'DB / DC = AB / AC (cùng phía)', 'DB / DC = AB / AC (same side)', { size: 18, fill: '#1e293b' }),
-
-    '<rect x="12" y="112" width="376" height="92" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>',
-    T(200, 136, 'Cách tính khi biết tổng BC', 'Finding DB, DC from total BC', { size: 18, weight: 700, fill: '#0f766e' }),
-    T(200, 178, 'DB / BC = AB / (AB + AC)', 'Split BC in ratio AB : AC', { size: 18, fill: '#1e293b' }),
-
-    '<rect x="12" y="214" width="376" height="92" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
-    T(200, 238, 'Bẫy cần tránh', 'Traps to avoid', { size: 18, weight: 700, fill: '#92400e' }),
-    T(200, 280, 'Không đảo tỉ số · D = M chỉ khi AB = AC', 'Do not invert · D = M only if AB = AC', { size: 18, fill: '#1e293b' })
-  ].join(''), 316);
+  /* Summary figure: real geometric comparison (no text boxes). */
+  var picSummary = card(
+    '<polygon points="74,34 26,154 176,154" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.4"/>' +
+    '<line x1="74" y1="34" x2="93.6" y2="154" stroke="#0f766e" stroke-width="3"/>' +
+    '<circle cx="93.6" cy="154" r="4" fill="#0f766e"/>' +
+    halves([74, 34], [26, 154], [93.6, 154], [176, 154], 24) +
+    tx(74, 24, 'A') + tx(18, 176, 'B') + tx(182, 176, 'C') + tx(93.6, 178, 'D', '#0f766e') +
+    tx(100, 212, 'DB/DC = AB/AC', '#1d4ed8') +
+    '<line x1="202" y1="16" x2="202" y2="226" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+    '<polygon points="300,34 230,154 370,154" fill="#ecfdf5" stroke="#0f766e" stroke-width="2.4"/>' +
+    '<line x1="300" y1="34" x2="300" y2="154" stroke="#b45309" stroke-width="3"/>' +
+    '<line x1="259" y1="90" x2="271" y2="98" stroke="#0f766e" stroke-width="2.2"/>' +
+    '<line x1="329" y1="98" x2="341" y2="90" stroke="#0f766e" stroke-width="2.2"/>' +
+    '<circle cx="300" cy="154" r="4" fill="#b45309"/>' +
+    halves([300, 34], [230, 154], [300, 154], [370, 154], 24) +
+    tx(300, 24, 'A') + tx(222, 176, 'B') + tx(380, 176, 'C') + tx(300, 178, 'D≡M', '#b45309') +
+    tx(300, 212, 'AB = AC ⇔ D≡M', '#0f766e'), 236);
 
   root.KL.registerLesson({
     id: 'm8-angle-bisector',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: {
-      vi: 'Kẻ tia phân giác của một góc tam giác: vì sao chân phân giác không ở chính giữa mà lệch về phía cạnh ngắn hơn?',
-      en: 'Draw a triangle angle bisector: why does it land closer to the shorter adjacent side instead of the midpoint?'
+      vi: 'Kẻ đường phân giác của góc giữa hai cạnh dài ngắn khác nhau: vì sao chân phân giác không ở chính giữa mà lệch về phía cạnh ngắn hơn?',
+      en: 'Bisect the angle between two unequal sides of a triangle: why does it land closer to the shorter side, not at the midpoint?'
     },
     terms: [
       { vi: 'đường phân giác của tam giác', en: 'angle bisector of a triangle' },
@@ -143,29 +144,29 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Một mảnh vườn hình tam giác ABC có AB = 6 m, AC = 9 m và BC = 10 m. Bác bảo vệ mở một lối đi thẳng AD chia đôi góc A để ra tới hàng rào BC.',
-          en: 'A triangular garden ABC has AB = 6 m, AC = 9 m, and BC = 10 m. A straight path AD bisects angle A to reach fence BC.'
+          vi: 'Giả sử một mảnh vườn hình tam giác ABC có AB = 7 m, AC = 14 m và BC = 15 m. Bác bảo vệ mở lối đi thẳng AD chia đôi góc A để ra tới hàng rào BC.',
+          en: 'Suppose a triangular garden ABC has AB = 7 m, AC = 14 m, and BC = 15 m. A straight path AD bisects angle A to reach fence BC.'
         },
         prompt: {
-          vi: 'Điểm D chia hàng rào BC (10 m) thành hai đoạn DB và DC dài bao nhiêu?',
-          en: 'How does point D split the 10 m fence BC into DB and DC?'
+          vi: 'Điểm D chia hàng rào BC (15 m) thành hai đoạn DB và DC dài bao nhiêu?',
+          en: 'How does point D split the 15 m fence BC into DB and DC?'
         },
         figure: {
           svg: picHook,
           alt: {
-            vi: 'Mảnh vườn tam giác ABC có AB = 6 m, AC = 9 m, BC = 10 m và lối đi AD chia đôi góc A',
-            en: 'Triangular garden ABC with AB = 6 m, AC = 9 m, BC = 10 m and path AD bisecting angle A'
+            vi: 'Mảnh vườn tam giác ABC có AB = 7 m, AC = 14 m, BC = 15 m và lối đi AD chia đôi góc A',
+            en: 'Triangular garden ABC with AB = 7 m, AC = 14 m, BC = 15 m and path AD bisecting angle A'
           }
         },
         options: [
-          { text: { vi: 'DB = 5 m và DC = 5 m (vì tia phân giác luôn đi qua trung điểm BC)', en: 'DB = 5 m and DC = 5 m (since a bisector always hits the midpoint)' } },
-          { text: { vi: 'DB = 4 m và DC = 6 m (chia theo đúng tỉ số 6 : 9 = 2 : 3)', en: 'DB = 4 m and DC = 6 m (split in exact ratio 6 : 9 = 2 : 3)' } },
-          { text: { vi: 'DB = 6 m và DC = 4 m (lệch về phía cạnh dài hơn AC)', en: 'DB = 6 m and DC = 4 m (shifted toward the longer side AC)' } }
+          { text: { vi: 'DB = 7,5 m và DC = 7,5 m', en: 'DB = 7.5 m and DC = 7.5 m' } },
+          { text: { vi: 'DB = 5 m và DC = 10 m', en: 'DB = 5 m and DC = 10 m' } },
+          { text: { vi: 'DB = 10 m và DC = 5 m', en: 'DB = 10 m and DC = 5 m' } }
         ],
         answer: 1,
         reveal: {
-          vi: 'Đúng là DB = 4 m và DC = 6 m! Đường phân giác AD chia BC theo đúng tỉ số hai cạnh kề AB : AC = 6 : 9 = 2 : 3, nên DB = 10 × 2 / 5 = 4 m và DC = 6 m.',
-          en: 'DB = 4 m and DC = 6 m! Angle bisector AD splits BC in the exact ratio AB : AC = 6 : 9 = 2 : 3, giving DB = 4 m and DC = 6 m.'
+          vi: 'Đúng là DB = 5 m và DC = 10 m! Đường phân giác AD chia BC theo tỉ số hai cạnh kề AB : AC = 7 : 14: DB chiếm một phần, DC chiếm hai phần. Vậy DB = 15 : 3 = 5 m và DC = 10 m (không chia đôi BC khi AB ≠ AC).',
+          en: 'DB = 5 m and DC = 10 m! Angle bisector AD splits BC in the ratio of the adjacent sides AB : AC = 7 : 14: DB takes one part, DC takes two. So DB = 15 / 3 = 5 m and DC = 10 m (BC is not halved when AB ≠ AC).'
         }
       },
 
@@ -178,7 +179,7 @@
         tasks: [
           {
             id: 'left',
-            text: { vi: 'Kéo A sang trái (AB ngắn hơn AC) để thấy D lệch về phía B và DB/DC = AB/AC.', en: 'Move A left (AB < AC) to see D shift toward B while DB/DC = AB/AC.' },
+            text: { vi: 'Kéo A sang trái (hoặc bấm "AB ngắn hơn AC") để thấy D lệch về phía B và DB/DC = AB/AC.', en: 'Move A left (or click "AB shorter than AC") to see D shift toward B while DB/DC = AB/AC.' },
             auto: true
           },
           {
@@ -188,7 +189,7 @@
           },
           {
             id: 'right',
-            text: { vi: 'Kéo A sang phải (AB dài hơn AC) để kiểm chứng DB > DC và hai tỉ số vẫn bằng nhau.', en: 'Move A right (AB > AC) to verify DB > DC while both ratios stay equal.' },
+            text: { vi: 'Kéo A sang phải (hoặc bấm "AB dài hơn AC") để kiểm chứng DB > DC và hai tỉ số vẫn bằng nhau.', en: 'Move A right (or click "AB longer than AC") to verify DB > DC while both ratios stay equal.' },
             auto: true
           }
         ]
@@ -201,8 +202,8 @@
             items: [
               {
                 text: {
-                  vi: 'Đường phân giác góc A chia cạnh đối diện tỉ lệ với hai cạnh kề: DB/DC = AB/AC.',
-                  en: 'Angle bisector AD divides the opposite side proportionally to the adjacent sides: DB/DC = AB/AC.'
+                  vi: 'AD là đường phân giác của ΔABC (D thuộc BC) thì DB/DC = AB/AC: BC chia theo tỉ số hai cạnh kề.',
+                  en: 'If AD bisects angle A of ΔABC (D on BC), then DB/DC = AB/AC: BC splits in the ratio of the adjacent sides.'
                 },
                 svg: picTheorem,
                 alt: { vi: 'Đường phân giác AD của tam giác ABC chia BC theo tỉ số DB / DC = AB / AC', en: 'Angle bisector AD of triangle ABC dividing BC in ratio DB / DC = AB / AC' }
@@ -229,8 +230,8 @@
             type: 'callout',
             kind: 'warning',
             text: {
-              vi: 'Cẩn thận chiều tỉ số: đoạn kề cạnh AB là DB nằm ở tử số cùng phía với AB (DB / DC = AB / AC). Không bao giờ đảo ngược thành DB / DC = AC / AB.',
-              en: 'Watch the ratio order: segment DB sits on the same side as AB, so DB / DC = AB / AC. Never invert it to DB / DC = AC / AB.'
+              vi: 'Chiều tỉ số: DB kề AB, DC kề AC nên DB/DC = AB/AC, đừng viết ngược. Chiều đảo: D nằm giữa B và C mà DB/DC = AB/AC (như 2/5 = 4/10) thì AD là đường phân giác của góc A.',
+              en: 'Ratio order: DB is next to AB and DC is next to AC, so DB/DC = AB/AC; never flip it. Converse: if D is between B and C and DB/DC = AB/AC (such as 2/5 = 4/10), then AD bisects angle A.'
             }
           },
           {
@@ -240,26 +241,26 @@
               type: 'mcq',
               kind: 'explain',
               prompt: {
-                vi: 'Trong tam giác ABC, AD là đường phân giác góc A (D thuộc BC). Biết AB < AC, so sánh nào sau đây đúng?',
-                en: 'In triangle ABC, AD bisects angle A (D on BC). If AB < AC, which comparison is true?'
+                vi: 'Trong ΔABC, AD là đường phân giác của góc A (D thuộc BC), DB = 6,4 cm và DC = 4 cm. Kết luận nào đúng về hai cạnh AB và AC?',
+                en: 'In ΔABC, AD bisects angle A (D on BC), DB = 6.4 cm and DC = 4 cm. Which conclusion about sides AB and AC is true?'
               },
               explain: {
-                vi: 'Vì DB / DC = AB / AC và AB < AC nên DB / DC < 1, suy ra DB < DC.',
-                en: 'Since DB / DC = AB / AC and AB < AC, we get DB / DC < 1, so DB < DC.'
+                vi: 'AD là đường phân giác của góc A nên AB / AC = DB / DC = 6,4 / 4 = 1,6. Chưa biết AB, AC dài bao nhiêu, chỉ biết AB gấp 1,6 lần AC.',
+                en: 'AD bisects angle A, so AB / AC = DB / DC = 6.4 / 4 = 1.6. We do not know the lengths of AB and AC, only that AB is 1.6 times AC.'
               },
               options: [
                 {
-                  text: { vi: 'DB < DC (D nằm gần B hơn)', en: 'DB < DC (D is closer to B)' },
+                  text: { vi: 'AB dài gấp 1,6 lần AC', en: 'AB is 1.6 times as long as AC' },
                   correct: true,
-                  feedback: { vi: 'Chính xác! Cạnh AB ngắn hơn nên đoạn kề DB cũng ngắn hơn DC.', en: 'Correct! Because AB is shorter, adjacent segment DB is shorter than DC.' }
+                  feedback: { vi: 'Đúng! AB / AC = DB / DC = 6,4 / 4 = 1,6.', en: 'Correct! AB / AC = DB / DC = 6.4 / 4 = 1.6.' }
                 },
                 {
-                  text: { vi: 'DB > DC (D nằm gần C hơn)', en: 'DB > DC (D is closer to C)' },
-                  feedback: { vi: 'DB tỉ lệ thuận với AB, không phải tỉ lệ nghịch.', en: 'DB is directly proportional to AB, not inversely proportional.' }
+                  text: { vi: 'AC dài gấp 1,6 lần AB', en: 'AC is 1.6 times as long as AB' },
+                  feedback: { vi: 'DB kề cạnh AB và DB dài hơn DC, nên AB phải là cạnh dài hơn.', en: 'DB is next to AB, and DB is longer than DC, so AB must be the longer side.' }
                 },
                 {
-                  text: { vi: 'DB = DC (D là trung điểm BC)', en: 'DB = DC (D is the midpoint of BC)' },
-                  feedback: { vi: 'DB = DC chỉ xảy ra khi AB = AC (tam giác cân tại A).', en: 'DB = DC holds only when AB = AC (isosceles at A).' }
+                  text: { vi: 'AB dài hơn AC đúng 2,4 cm', en: 'AB is exactly 2.4 cm longer than AC' },
+                  feedback: { vi: 'Tính chất này cho biết tỉ số, không cho biết hiệu. Ví dụ AB = 11,2 cm, AC = 7 cm thì hiệu là 4,2 cm.', en: 'The property gives a ratio, not a difference. For example, AB = 11.2 cm and AC = 7 cm differ by 4.2 cm.' }
                 }
               ]
             }
@@ -270,7 +271,7 @@
       summary: {
         figure: {
           svg: picSummary,
-          alt: { vi: 'Tóm tắt tính chất đường phân giác, cách tính khi biết tổng cạnh đối và các bẫy hay gặp', en: 'Summary of the angle bisector theorem, total-side split, and common traps' }
+          alt: { vi: 'Hình đối chiếu chân phân giác D trên tam giác thường và tam giác cân', en: 'Visual comparison of bisector foot D in scalene and isosceles triangles' }
         },
         keyPoints: [
           {
@@ -284,7 +285,7 @@
             alt: { vi: 'Chứng minh qua BE song song AD', en: 'Proof via BE parallel to AD' }
           },
           {
-            text: { vi: 'Đường phân giác trùng trung tuyến khi và chỉ khi AB = AC.', en: 'The bisector coincides with the median iff AB = AC.' },
+            text: { vi: 'Khi AB ≠ AC, chân D lệch về phía cạnh ngắn hơn.', en: 'When AB ≠ AC, foot D shifts toward the shorter side.' },
             svg: picTrap,
             alt: { vi: 'Phân biệt chân phân giác và trung điểm', en: 'Bisector foot vs midpoint' }
           }
@@ -342,26 +343,26 @@
             type: 'mcq',
             kind: 'find-error',
             prompt: {
-              vi: 'Cho ΔABC có AD là phân giác góc A, AB = 6 cm, AC = 9 cm, DB = 4 cm. Huy viết: "DB / DC = AC / AB nên 4 / DC = 9 / 6 ⇒ DC = 2,67 cm." Huy sai ở đâu?',
-              en: 'In ΔABC, AD bisects ∠A with AB = 6 cm, AC = 9 cm, DB = 4 cm. Huy wrote: "DB / DC = AC / AB so 4 / DC = 9 / 6 ⇒ DC = 2.67 cm." What is Huy’s error?'
+              vi: 'Cho ΔABC có AB = 15 cm, AC = 20 cm, BC = 21 cm, đường phân giác AD (D thuộc BC). Huy viết: "DB / DC = 15 / 20 = 3 / 4 nên DB = 21 × 3 : 4 = 15,75 cm." Huy sai ở đâu?',
+              en: 'In ΔABC, AB = 15 cm, AC = 20 cm, BC = 21 cm, and AD is an angle bisector (D on BC). Huy wrote: "DB / DC = 15 / 20 = 3 / 4, so DB = 21 × 3 / 4 = 15.75 cm." What is Huy’s error?'
             },
             explain: {
-              vi: 'Huy đã đảo ngược vế phải thành AC / AB. Đúng phải là DB / DC = AB / AC = 6 / 9 ⇒ DC = 4 × 9 : 6 = 6 cm.',
-              en: 'Huy inverted the right side to AC / AB. It must be DB / DC = AB / AC = 6 / 9, giving DC = 6 cm.'
+              vi: 'DB / DC = 3 / 4 nghĩa là BC gồm 3 + 4 = 7 phần bằng nhau và DB chiếm 3 phần. Vậy DB = 21 × 3 : 7 = 9 cm, DC = 12 cm.',
+              en: 'DB / DC = 3 / 4 means BC has 3 + 4 = 7 equal parts and DB takes 3 of them. So DB = 21 × 3 / 7 = 9 cm and DC = 12 cm.'
             },
             options: [
               {
-                text: { vi: 'Huy đảo ngược tỉ số hai cạnh kề thành AC / AB thay vì AB / AC', en: 'Huy inverted the adjacent-side ratio to AC / AB instead of AB / AC' },
+                text: { vi: 'Lấy 3/4 làm tỉ số DB / BC', en: 'Used 3/4 as the ratio DB / BC' },
                 correct: true,
-                feedback: { vi: 'Bắt lỗi cực chuẩn! DB kề cạnh AB nên phải viết DB / DC = AB / AC ⇒ DC = 6 cm.', en: 'Spot on! DB is adjacent to AB, so DB / DC = AB / AC ⇒ DC = 6 cm.' }
+                feedback: { vi: 'Đúng! 3/4 là DB so với DC. So với cả BC thì DB chiếm 3/7, nên DB = 9 cm.', en: 'Correct! 3/4 compares DB with DC. Compared with all of BC, DB is 3/7, so DB = 9 cm.' }
               },
               {
-                text: { vi: 'Huy chia sai 4 × 6 : 9', en: 'Huy computed 4 × 6 : 9 wrongly' },
-                feedback: { vi: '24 : 9 ≈ 2,67 là phép tính đúng; lỗi nằm ở việc lập ngược tỉ lệ thức ban đầu.', en: '24 / 9 ≈ 2.67 is arithmetically right; the mistake is the inverted proportion.' }
+                text: { vi: 'Viết ngược tỉ số AB / AC', en: 'Wrote the ratio AB / AC upside down' },
+                feedback: { vi: 'DB kề AB, DC kề AC nên DB / DC = AB / AC = 15 / 20 là đúng chiều. Lỗi nằm ở bước tính DB.', en: 'DB is next to AB and DC is next to AC, so DB / DC = AB / AC = 15 / 20 is the right way round. The error is in finding DB.' }
               },
               {
-                text: { vi: 'Huy làm đúng vì cạnh AC dài hơn nên đoạn DC phải ngắn hơn DB', en: 'Huy is right because longer AC forces shorter DC' },
-                feedback: { vi: 'Ngược lại: cạnh kề dài hơn thì đoạn đối diện tương ứng cũng dài hơn.', en: 'The opposite is true: the longer adjacent side pairs with the longer segment.' }
+                text: { vi: 'Không chia đôi BC để tính DB', en: 'Did not halve BC to find DB' },
+                feedback: { vi: 'Chỉ chia đôi BC khi AB = AC, còn ở đây 15 cm khác 20 cm.', en: 'BC is halved only when AB = AC, but here 15 cm is not 20 cm.' }
               }
             ]
           },
@@ -398,26 +399,26 @@
             type: 'mcq',
             kind: 'what-if',
             prompt: {
-              vi: 'Trong tam giác ABC có phân giác AD, nếu giữ nguyên độ dài AB và BC nhưng kéo dài cạnh AC lớn hơn trước, chân phân giác D dịch chuyển thế nào trên BC?',
-              en: 'In triangle ABC with angle bisector AD, if AB and BC stay fixed while side AC becomes longer, how does foot D move along BC?'
+              vi: 'Tam giác ABC có AB = AC = 14 cm, BC = 18 cm và đường phân giác AD. Nếu tăng AC lên 22 cm, giữ nguyên AB và BC, thì chân phân giác D dịch chuyển thế nào trên BC?',
+              en: 'Triangle ABC has AB = AC = 14 cm, BC = 18 cm and angle bisector AD. If AC increases to 22 cm while AB and BC stay the same, how does D move along BC?'
             },
             explain: {
-              vi: 'Khi AC tăng còn AB không đổi, tỉ số DB / DC = AB / AC giảm đi; vì tổng DB + DC = BC không đổi nên DB giảm và D dịch gần về phía B hơn.',
-              en: 'Increasing AC while fixing AB lowers DB / DC = AB / AC; with fixed BC, DB shrinks so D moves closer to B.'
+              vi: 'Lúc đầu AB = AC nên DB = 18 : 2 = 9 cm. Lúc sau DB / DC = 14 / 22 = 7 / 11 nên DB = 18 × 7 : 18 = 7 cm. D lại gần B thêm 9 − 7 = 2 cm.',
+              en: 'At first AB = AC, so DB = 18 / 2 = 9 cm. Afterwards DB / DC = 14 / 22 = 7 / 11, so DB = 18 × 7 / 18 = 7 cm. D moves 9 − 7 = 2 cm closer to B.'
             },
             options: [
               {
-                text: { vi: 'D dịch chuyển lại gần đỉnh B hơn', en: 'D moves closer to vertex B' },
+                text: { vi: 'Lại gần B thêm 2 cm', en: '2 cm closer to B' },
                 correct: true,
-                feedback: { vi: 'Rất nhạy bén! Tỉ số AB / AC nhỏ đi kéo theo DB nhỏ đi nên D tiến gần B.', en: 'Sharp thinking! A smaller AB / AC ratio shrinks DB, pulling D toward B.' }
+                feedback: { vi: 'Đúng! DB giảm từ 9 cm xuống 7 cm.', en: 'Correct! DB drops from 9 cm to 7 cm.' }
               },
               {
-                text: { vi: 'D dịch chuyển lại gần đỉnh C hơn', en: 'D moves closer to vertex C' },
-                feedback: { vi: 'Nếu D gần C hơn thì DB sẽ lớn lên, trái với việc AB / AC đang giảm.', en: 'Moving toward C would increase DB, contradicting the smaller AB / AC ratio.' }
+                text: { vi: 'Lại gần C thêm 2 cm', en: '2 cm closer to C' },
+                feedback: { vi: 'AC dài ra thì đoạn kề DC cũng dài ra, nên D lùi xa C.', en: 'When AC grows, the segment DC next to it grows too, so D moves away from C.' }
               },
               {
-                text: { vi: 'D đứng yên vì cạnh BC không thay đổi độ dài', en: 'D stays put because side BC keeps the same length' },
-                feedback: { vi: 'Vị trí D phụ thuộc vào tỉ số AB : AC chứ không chỉ độ dài BC.', en: 'The position of D depends on the ratio AB : AC, not just BC.' }
+                text: { vi: 'Đứng yên giữa cạnh BC', en: 'Stays midway on BC' },
+                feedback: { vi: 'D chỉ ở giữa BC khi AB = AC; bây giờ AC = 22 cm.', en: 'D is midway only when AB = AC; now AC = 22 cm.' }
               }
             ]
           },
@@ -426,26 +427,26 @@
             type: 'mcq',
             kind: 'explain',
             prompt: {
-              vi: 'Trên cạnh BC của tam giác ABC (AB = 8 cm, AC = 12 cm), lấy điểm D sao cho DB = 4 cm và DC = 6 cm. Khẳng định nào đúng về đoạn AD?',
-              en: 'On side BC of triangle ABC (AB = 8 cm, AC = 12 cm), point D satisfies DB = 4 cm and DC = 6 cm. What is true about AD?'
+              vi: 'Cho tam giác ABC có AB = 12 cm, AC = 15 cm. Lấy điểm D nằm giữa B và C sao cho DB = 8 cm và DC = 10 cm. Khẳng định nào đúng về đoạn AD?',
+              en: 'In triangle ABC with AB = 12 cm and AC = 15 cm, point D lies between B and C so that DB = 8 cm and DC = 10 cm. What is true about AD?'
             },
             explain: {
-              vi: 'Ta có DB / DC = 4 / 6 = 2 / 3 và AB / AC = 8 / 12 = 2 / 3. Theo chú ý đảo trong SGK, vì D nằm giữa B và C với DB / DC = AB / AC nên AD là đường phân giác góc A.',
-              en: 'DB / DC = 4 / 6 = 2 / 3 = AB / AC = 8 / 12. Since D lies between B and C with DB / DC = AB / AC, AD is the angle bisector of angle A.'
+              vi: 'DB / DC = 8 / 10 = 4 / 5 và AB / AC = 12 / 15 = 4 / 5. Theo chú ý trong SGK, khi D thuộc đoạn BC và DB / DC = AB / AC thì AD là đường phân giác của góc A.',
+              en: 'DB / DC = 8 / 10 = 4 / 5 and AB / AC = 12 / 15 = 4 / 5. By the note in the textbook, when D is on segment BC and DB / DC = AB / AC, AD bisects angle A.'
             },
             options: [
               {
-                text: { vi: 'AD là đường phân giác của góc A', en: 'AD is the angle bisector of angle A' },
+                text: { vi: 'Góc BAD bằng đúng góc CAD', en: 'Angle BAD equals angle CAD' },
                 correct: true,
-                feedback: { vi: 'Chính xác! Tỉ số DB : DC = 4 : 6 = 8 : 12 = AB : AC khẳng định AD chia đôi góc A.', en: 'Correct! DB : DC = 4 : 6 = 8 : 12 = AB : AC confirms AD bisects angle A.' }
+                feedback: { vi: 'Chính xác! Vì D nằm giữa B, C và DB : DC = 4 : 5 = AB : AC nên AD là đường phân giác góc A.', en: 'Correct! With D between B and C and DB : DC = 4 : 5 = AB : AC, AD is the angle bisector of A.' }
               },
               {
-                text: { vi: 'AD là đường trung tuyến ứng với cạnh BC', en: 'AD is the median to side BC' },
-                feedback: { vi: 'DB = 4 cm khác DC = 6 cm nên D không phải trung điểm BC.', en: 'DB = 4 cm ≠ DC = 6 cm, so D is not the midpoint of BC.' }
+                text: { vi: 'Đoạn AD đi qua trung điểm BC', en: 'AD meets the midpoint of BC' },
+                feedback: { vi: 'DB = 8 cm khác DC = 10 cm nên D không phải trung điểm BC.', en: 'DB = 8 cm ≠ DC = 10 cm, so D is not the midpoint of BC.' }
               },
               {
-                text: { vi: 'AD vuông góc với cạnh BC tại D', en: 'AD is perpendicular to BC at D' },
-                feedback: { vi: 'Tỉ số DB / DC = AB / AC cho biết tính chất phân giác, không suy ra góc vuông.', en: 'DB / DC = AB / AC identifies the angle bisector, not a right angle.' }
+                text: { vi: 'Đoạn AD vuông góc cạnh BC', en: 'AD is perpendicular to BC' },
+                feedback: { vi: 'Tỉ số DB / DC = AB / AC chỉ cho biết tính chất phân giác, không suy ra góc vuông.', en: 'DB / DC = AB / AC identifies the angle bisector, not a right angle.' }
               }
             ]
           },
@@ -455,29 +456,32 @@
             kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: { vi: 'Tam giác cân ABC tại A có đường phân giác AD trùng với đường trung tuyến AM', en: 'Isosceles triangle ABC at A where angle bisector AD coincides with median AM' }
+              alt: {
+                vi: 'Tam giác ABC có AB = 10 cm, AC = 14 cm, BC = 12 cm; đường phân giác AD và đường trung tuyến AM cắt BC tại hai điểm D, M gần nhau',
+                en: 'Triangle ABC with AB = 10 cm, AC = 14 cm, BC = 12 cm; angle bisector AD and median AM meet BC at two nearby points D and M'
+              }
             },
             prompt: {
-              vi: 'Nối với bài Đường trung tuyến và phân giác lớp 7: dựa vào tỉ lệ thức DB / DC = AB / AC, khi nào đường phân giác AD của tam giác ABC trùng với đường trung tuyến AM?',
-              en: 'Connecting Grade 7 Medians and Bisectors: using DB / DC = AB / AC, when does angle bisector AD coincide with median AM?'
+              vi: 'Nối với bài về đường trung tuyến ở lớp 7: tam giác ABC có AB = 10 cm, AC = 14 cm, BC = 12 cm, đường phân giác AD và đường trung tuyến AM (D, M thuộc BC). Đoạn DM dài bao nhiêu?',
+              en: 'Connecting to Grade 7 medians: triangle ABC has AB = 10 cm, AC = 14 cm, BC = 12 cm, angle bisector AD and median AM (D and M on BC). How long is DM?'
             },
             explain: {
-              vi: 'Để D trùng trung điểm M của BC thì cần DB = DC, tức DB / DC = 1. Do DB / DC = AB / AC nên điều này xảy ra khi và chỉ khi AB = AC (tam giác ABC cân tại A).',
-              en: 'For D to match midpoint M of BC we need DB = DC, so DB / DC = 1. Since DB / DC = AB / AC, this happens iff AB = AC (isosceles at A).'
+              vi: 'DB / DC = AB / AC = 10 / 14 = 5 / 7 nên DB = 12 × 5 : 12 = 5 cm. M là trung điểm BC nên MB = 6 cm. Vậy DM = 6 − 5 = 1 cm.',
+              en: 'DB / DC = AB / AC = 10 / 14 = 5 / 7, so DB = 12 × 5 / 12 = 5 cm. M is the midpoint of BC, so MB = 6 cm. So DM = 6 − 5 = 1 cm.'
             },
             options: [
               {
-                text: { vi: 'Khi và chỉ khi AB = AC (tam giác ABC cân tại A)', en: 'If and only if AB = AC (triangle ABC is isosceles at A)' },
+                text: { vi: '1 cm', en: '1 cm' },
                 correct: true,
-                feedback: { vi: 'Chuẩn xác! AB = AC kéo theo DB / DC = 1 nên DB = DC, giải thích gọn gàng kiến thức lớp 7.', en: 'Exact! AB = AC forces DB / DC = 1 so DB = DC, cleanly explaining the Grade 7 fact.' }
+                feedback: { vi: 'Đúng! DB = 5 cm còn MB = 6 cm, nên D và M cách nhau 1 cm.', en: 'Correct! DB = 5 cm and MB = 6 cm, so D and M are 1 cm apart.' }
               },
               {
-                text: { vi: 'Khi góc A bằng 90° dù AB và AC dài ngắn khác nhau', en: 'Whenever angle A is 90°, even if AB ≠ AC' },
-                feedback: { vi: 'Trong tam giác vuông không cân (ví dụ 3-4-5), DB / DC = 3 / 4 ≠ 1 nên D không phải trung điểm.', en: 'In a non-isosceles right triangle (like 3-4-5), DB / DC = 3 / 4 ≠ 1 so D is not the midpoint.' }
+                text: { vi: '0 cm', en: '0 cm' },
+                feedback: { vi: '0 cm nghĩa là D trùng M. Điều đó chỉ xảy ra khi AB = AC.', en: '0 cm would mean D and M are the same point. That happens only when AB = AC.' }
               },
               {
-                text: { vi: 'Trong mọi tam giác có ba góc đều nhọn', en: 'In every acute triangle' },
-                feedback: { vi: 'Tam giác nhọn có hai cạnh kề khác nhau vẫn cho DB ≠ DC.', en: 'An acute triangle with unequal adjacent sides still gives DB ≠ DC.' }
+                text: { vi: '2 cm', en: '2 cm' },
+                feedback: { vi: '2 cm là hiệu DC − DB = 7 − 5. Hãy tính khoảng cách từ D đến trung điểm M.', en: '2 cm is the difference DC − DB = 7 − 5. Find the distance from D to the midpoint M.' }
               }
             ]
           }
@@ -486,8 +490,8 @@
 
       apply: {
         intro: {
-          vi: 'Vận dụng tính chất đường phân giác vào chia đất công viên, thiết kế khung gỗ và dựng hình chỉ bằng thước thẳng.',
-          en: 'Apply the angle bisector theorem to park planning, frame sizing, and ruler-only layout.'
+          vi: 'Vận dụng tính chất đường phân giác vào công viên, khung diều và vẽ đường phân giác bằng thước kẻ có chia vạch.',
+          en: 'Apply the angle bisector theorem to a park gate, a kite frame and drawing a bisector with a marked ruler.'
         },
         questions: [
           {
@@ -495,26 +499,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Một công viên hình tam giác ABC có ba cạnh AB = 30 m, AC = 45 m và BC = 50 m. Lối đi thẳng AD chia đôi góc A gặp cạnh BC tại cổng D. Khoảng cách từ cổng D đến góc B là bao nhiêu?',
-              en: 'A triangular park ABC has sides AB = 30 m, AC = 45 m, and BC = 50 m. A path AD bisects angle A and meets BC at gate D. How far is gate D from corner B?'
+              vi: 'Giả sử hàng rào quanh một công viên hình tam giác ABC dài tất cả 121 m, trong đó AB = 35 m, AC = 42 m. Lối đi thẳng AD chia đôi góc A, cổng D nằm trên cạnh BC. Cổng D cách B bao nhiêu mét?',
+              en: 'Suppose the fence around a triangular park ABC is 121 m long in total, with AB = 35 m and AC = 42 m. A straight path AD bisects angle A, and gate D is on side BC. How far is gate D from B?'
             },
             explain: {
-              vi: 'DB / DC = AB / AC = 30 / 45 = 2 / 3. Vậy DB = 50 × 2 : (2 + 3) = 20 m (và DC = 30 m).',
-              en: 'DB / DC = AB / AC = 30 / 45 = 2 / 3. Thus DB = 50 × 2 / (2 + 3) = 20 m (and DC = 30 m).'
+              vi: 'BC = 121 − 35 − 42 = 44 m. DB / DC = AB / AC = 35 / 42 = 5 / 6 nên DB = 44 × 5 : 11 = 20 m.',
+              en: 'BC = 121 − 35 − 42 = 44 m. DB / DC = AB / AC = 35 / 42 = 5 / 6, so DB = 44 × 5 / 11 = 20 m.'
             },
             options: [
               {
                 text: { vi: '20 m', en: '20 m' },
                 correct: true,
-                feedback: { vi: 'Chính xác! Tỉ số 30 : 45 = 2 : 3 chia 50 m thành DB = 20 m và DC = 30 m.', en: 'Correct! Ratio 30 : 45 = 2 : 3 splits 50 m into DB = 20 m and DC = 30 m.' }
+                feedback: { vi: 'Đúng! BC = 44 m, chia theo tỉ số 5 : 6 thì DB = 20 m.', en: 'Correct! BC = 44 m, and splitting it 5 : 6 gives DB = 20 m.' }
               },
               {
-                text: { vi: '25 m', en: '25 m' },
-                feedback: { vi: '25 m là điểm chính giữa BC; vì AB < AC nên cổng D phải gần B hơn.', en: '25 m is the midpoint; since AB < AC, gate D lies closer to B.' }
+                text: { vi: '22 m', en: '22 m' },
+                feedback: { vi: '22 m là một nửa BC. D chỉ ở giữa BC khi AB = AC.', en: '22 m is half of BC. D is midway only when AB = AC.' }
               },
               {
-                text: { vi: '30 m', en: '30 m' },
-                feedback: { vi: '30 m là khoảng cách DC (kề cạnh dài hơn AC = 45 m), còn đề hỏi DB.', en: '30 m is distance DC (next to longer AC = 45 m), not DB.' }
+                text: { vi: '24 m', en: '24 m' },
+                feedback: { vi: '24 m là DC, đoạn kề cạnh AC dài hơn. Đề hỏi khoảng cách từ D đến B.', en: '24 m is DC, the segment next to the longer side AC. The question asks for the distance from D to B.' }
               }
             ]
           },
@@ -523,26 +527,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Khung diều tam giác ABC có AB = 15 cm, AC = 25 cm và thanh nan AD chia đôi góc A. Biết đoạn BD = 6 cm, tổng độ dài cạnh đáy BC của khung diều là bao nhiêu?',
-              en: 'A triangular kite frame ABC has AB = 15 cm, AC = 25 cm, and strut AD bisecting angle A. If BD = 6 cm, what is the full base BC?'
+              vi: 'Giả sử khung diều hình tam giác ABC có AB = 21 cm, AC = 27 cm. Thanh nan AD chia đôi góc A, D nằm trên BC và BD = 7 cm. Cạnh BC dài bao nhiêu?',
+              en: 'Suppose a triangular kite frame ABC has AB = 21 cm and AC = 27 cm. Strut AD bisects angle A, D is on BC, and BD = 7 cm. How long is side BC?'
             },
             explain: {
-              vi: 'Ta có BD / DC = AB / AC = 15 / 25 = 3 / 5 ⇒ 6 / DC = 3 / 5 ⇒ DC = 10 cm. Suy ra BC = 6 + 10 = 16 cm.',
-              en: 'BD / DC = AB / AC = 15 / 25 = 3 / 5 ⇒ 6 / DC = 3 / 5 ⇒ DC = 10 cm. Thus BC = 6 + 10 = 16 cm.'
+              vi: 'BD / DC = AB / AC = 21 / 27 = 7 / 9 nên DC = 9 cm. Vậy BC = 7 + 9 = 16 cm.',
+              en: 'BD / DC = AB / AC = 21 / 27 = 7 / 9, so DC = 9 cm. So BC = 7 + 9 = 16 cm.'
             },
             options: [
               {
-                text: { vi: '10 cm', en: '10 cm' },
-                feedback: { vi: '10 cm mới là đoạn DC; đề hỏi tổng cả cạnh BC = BD + DC.', en: '10 cm is only segment DC; add BD + DC for the full base BC.' }
+                text: { vi: '9 cm', en: '9 cm' },
+                feedback: { vi: '9 cm mới là đoạn DC. Đề hỏi cả cạnh BC = BD + DC.', en: '9 cm is only segment DC. The question asks for all of BC = BD + DC.' }
               },
               {
                 text: { vi: '16 cm', en: '16 cm' },
                 correct: true,
-                feedback: { vi: 'Chuẩn xác! DC = 10 cm nên cả cạnh BC = 6 + 10 = 16 cm.', en: 'Spot on! DC = 10 cm, so full base BC = 6 + 10 = 16 cm.' }
+                feedback: { vi: 'Đúng! DC = 9 cm nên BC = 7 + 9 = 16 cm.', en: 'Correct! DC = 9 cm, so BC = 7 + 9 = 16 cm.' }
               },
               {
-                text: { vi: '12 cm', en: '12 cm' },
-                feedback: { vi: '12 cm là giả sử BD = DC = 6 cm, không đúng vì AB ≠ AC.', en: '12 cm assumes BD = DC = 6 cm, which fails since AB ≠ AC.' }
+                text: { vi: '14 cm', en: '14 cm' },
+                feedback: { vi: '14 cm là coi DC cũng bằng 7 cm, điều chỉ đúng khi AB = AC.', en: '14 cm treats DC as 7 cm too, which is true only when AB = AC.' }
               }
             ]
           },
@@ -551,21 +555,21 @@
             type: 'open',
             kind: 'real-world',
             prompt: {
-              vi: 'Em có một tấm bìa tam giác ABC kích thước AB = 12 cm, AC = 18 cm, BC = 15 cm nhưng không có thước đo góc hay compa — chỉ có thước kẻ có vạch cm. Làm thế nào để xác định đúng điểm D trên BC để vẽ tia phân giác AD?',
-              en: 'You have a cardboard triangle ABC with AB = 12 cm, AC = 18 cm, BC = 15 cm, and only a centimeter ruler (no protractor or compass). How do you locate D on BC to draw angle bisector AD?'
+              vi: 'Giả sử em có tấm bìa hình tam giác ABC với AB = 12 cm, AC = 21 cm, BC = 22 cm và chỉ có một thước kẻ chia vạch, không có thước đo góc hay compa. Làm thế nào để tìm đúng điểm D trên BC rồi vẽ đường phân giác AD?',
+              en: 'Suppose you have a cardboard triangle ABC with AB = 12 cm, AC = 21 cm, BC = 22 cm, and only a ruler with centimetre marks, no protractor or compass. How do you find point D on BC and draw angle bisector AD?'
             },
             explain: {
-              vi: 'Tính tỉ số AB / AC = 12 / 18 = 2 / 3. Chia BC = 15 cm theo tỉ số 2 : 3 được DB = 6 cm và DC = 9 cm. Đo từ B dọc BC đúng 6 cm đánh dấu D rồi nối A với D.',
-              en: 'Compute AB / AC = 12 / 18 = 2 / 3. Split BC = 15 cm in ratio 2 : 3 to get DB = 6 cm and DC = 9 cm. Measure 6 cm from B along BC to mark D, then draw AD.'
+              vi: 'AB / AC = 12 / 21 = 4 / 7. Chia BC = 22 cm theo tỉ số 4 : 7 được DB = 8 cm, DC = 14 cm. Đo 8 cm từ B dọc theo BC, chấm điểm D rồi nối A với D.',
+              en: 'AB / AC = 12 / 21 = 4 / 7. Splitting BC = 22 cm in the ratio 4 : 7 gives DB = 8 cm and DC = 14 cm. Measure 8 cm from B along BC, mark D, then join A to D.'
             },
             model: {
-              vi: 'Ta cần điểm D thuộc BC sao cho DB / DC = AB / AC = 12 / 18 = 2 / 3. Vì DB + DC = 15 cm nên DB = 15 × 2 : 5 = 6 cm (và DC = 9 cm). Chỉ cần dùng thước kẻ đo từ B dọc cạnh BC đúng 6 cm để chấm điểm D rồi kẻ đoạn AD — đó chính là tia phân giác góc A.',
-              en: 'We need D on BC with DB / DC = AB / AC = 12 / 18 = 2 / 3. Since DB + DC = 15 cm, DB = 15 × 2 / 5 = 6 cm (and DC = 9 cm). Measure 6 cm from B along BC with the ruler to mark D, then connect A to D.'
+              vi: 'Em cần điểm D nằm giữa B và C sao cho DB / DC = AB / AC = 12 / 21 = 4 / 7. Vì DB + DC = 22 cm nên DB = 22 × 4 : 11 = 8 cm, DC = 14 cm. Em đặt thước dọc BC, đo 8 cm từ B, chấm điểm D rồi nối A với D. Vì D nằm giữa B, C và DB / DC = AB / AC nên AD là đường phân giác của góc A.',
+              en: 'I need D between B and C with DB / DC = AB / AC = 12 / 21 = 4 / 7. Since DB + DC = 22 cm, DB = 22 × 4 / 11 = 8 cm and DC = 14 cm. I lay the ruler along BC, measure 8 cm from B, mark D and join A to D. D is between B and C and DB / DC = AB / AC, so AD bisects angle A.'
             },
             points: [
-              { vi: 'Lập đúng tỉ số DB / DC = AB / AC = 12 / 18 = 2 / 3.', en: 'Set up DB / DC = AB / AC = 12 / 18 = 2 / 3.' },
-              { vi: 'Tính đúng DB = 6 cm (và DC = 9 cm) từ tổng BC = 15 cm.', en: 'Compute DB = 6 cm (and DC = 9 cm) from BC = 15 cm.' },
-              { vi: 'Dùng thước đo 6 cm từ B trên cạnh BC để đánh dấu D và nối AD.', en: 'Measure 6 cm from B along BC to mark D and draw AD.' }
+              { vi: 'Lập đúng tỉ số DB / DC = AB / AC = 12 / 21 = 4 / 7.', en: 'Set up DB / DC = AB / AC = 12 / 21 = 4 / 7.' },
+              { vi: 'Tính đúng DB = 8 cm (và DC = 14 cm) từ BC = 22 cm.', en: 'Find DB = 8 cm (and DC = 14 cm) from BC = 22 cm.' },
+              { vi: 'Đo 8 cm từ B trên cạnh BC để đánh dấu D rồi nối AD.', en: 'Measure 8 cm from B along BC to mark D, then draw AD.' }
             ]
           }
         ]
@@ -591,12 +595,12 @@
           {
             id: 'm8ab-r4',
             front: { vi: 'Khi nào chân đường phân giác D trùng trung điểm cạnh đối BC?', en: 'When does angle bisector foot D match the midpoint of BC?' },
-            back: { vi: 'Khi và chỉ khi AB = AC (tam giác cân tại A).', en: 'If and only if AB = AC (triangle is isosceles at A).' }
+            back: { vi: 'Hai cạnh kề hai bên góc A phải có độ dài bằng nhau (AB = AC).', en: 'Both sides adjacent to angle A must have equal length (AB = AC).' }
           },
           {
             id: 'm8ab-r5',
-            front: { vi: 'Nhận biết ngược: D thuộc BC thoả DB / DC = AB / AC thì suy ra gì?', en: 'Converse check: if D on BC satisfies DB / DC = AB / AC, what follows?' },
-            back: { vi: 'AD là đường phân giác của góc A.', en: 'AD is the angle bisector of angle A.' }
+            front: { vi: 'Chiều đảo để nhận biết đường phân giác cần đủ những điều kiện nào?', en: 'What conditions are needed for the angle bisector converse?' },
+            back: { vi: 'Điểm D phải nằm giữa B và C đồng thời thoả mãn tỉ số DB / DC = AB / AC thì AD chia đôi góc A.', en: 'Point D must lie between B and C and satisfy DB / DC = AB / AC for AD to bisect angle A.' }
           },
           {
             id: 'm8ab-r6',
