@@ -106,6 +106,7 @@
       checkedTrap: false,
       checkedRect: false
     };
+    var emitted = {};
 
     function currentPts() {
       var base = PRESETS[state.mode].pts;
@@ -122,86 +123,95 @@
 
     function sync() {
       var done = tasksDone(state);
-      for (var i = 0; i < done.length; i++) ctx.done(done[i]);
+      for (var i = 0; i < done.length; i++) {
+        if (!emitted[done[i]]) {
+          emitted[done[i]] = true;
+          ctx.done(done[i]);
+        }
+      }
     }
 
-    function render() {
-      clear(container);
+    /* Buttons and slider are built once; refresh() only updates what they show, so a drag or the keyboard focus is never cut off. */
+    var btns = {};
+    var modeRow = h('div', { class: 'wk-seg' }, ['para', 'isoTrap', 'kite', 'rect'].map(function (k) {
+      btns[k] = h('button', {
+        type: 'button',
+        class: 'wk-btn',
+        'aria-pressed': 'false',
+        onclick: function () {
+          state.mode = k;
+          state.shear = 0;
+          if (k === 'isoTrap') state.checkedTrap = true;
+          if (k === 'rect') state.checkedRect = true;
+          sync();
+          refresh();
+        }
+      }, [bi({ vi: PRESETS[k].vi, en: PRESETS[k].en })]);
+      return btns[k];
+    }));
+
+    var slider = h('input', {
+      type: 'range',
+      class: 'wk-range',
+      min: -45,
+      max: 45,
+      step: 5,
+      value: 0,
+      'aria-label': 'Kéo lệch cạnh trên AB / Shear top side AB',
+      oninput: function (e) {
+        if (state.mode !== 'para') return;
+        state.shear = Number(e.target.value);
+        if (state.shear !== 0) state.sheared = true;
+        sync();
+        refresh();
+      }
+    });
+    var sliderRow = h('div', { class: 'wk-group', style: 'flex:1 1 100%' }, [
+      h('span', { class: 'wk-label' }, [bi({ vi: 'Kéo lệch cạnh trên AB (chỉ với hình bình hành):', en: 'Shear top side AB (parallelogram only):' })]),
+      slider
+    ]);
+    var figBox = h('div');
+    var readout = h('div', { class: 'wk-value' });
+    var msg = h('div', { class: 'wk-msg' });
+
+    function show(box, text) {
+      clear(box);
+      box.appendChild(bi(text));
+    }
+
+    function letter(p, dx, dy, name) {
+      return '<text x="' + (p.x + dx) + '" y="' + (p.y + dy) + '" font-size="21" font-weight="700" fill="#0f172a">' + name + '</text>';
+    }
+
+    function refresh() {
       var pts = currentPts();
       var s = signs(pts);
       var ok = isParallelogram(pts);
+      var kite = state.mode === 'kite';
 
-      var btns = h('div', { class: 'wk-row' });
-      ['para', 'isoTrap', 'kite', 'rect'].forEach(function (k) {
-        btns.appendChild(h('button', {
-          type: 'button',
-          class: 'wk-btn' + (state.mode === k ? ' is-active' : ''),
-          onClick: function () {
-            state.mode = k;
-            state.shear = 0;
-            if (k === 'isoTrap') state.checkedTrap = true;
-            if (k === 'rect') state.checkedRect = true;
-            sync();
-            render();
-          }
-        }, [bi({ vi: PRESETS[k].vi, en: PRESETS[k].en })]));
-      });
+      Object.keys(btns).forEach(function (k) { btns[k].setAttribute('aria-pressed', String(state.mode === k)); });
+      slider.disabled = state.mode !== 'para';
+      if (Number(slider.value) !== state.shear) slider.value = String(state.shear);
 
-      var sliderRow = h('div', { class: 'wk-row' }, [
-        h('span', { class: 'wk-label' }, [bi({ vi: 'Kéo lệch cạnh trên AB:', en: 'Shear top side AB:' })]),
-        h('input', {
-          type: 'range',
-          min: -45,
-          max: 45,
-          step: 5,
-          disabled: state.mode !== 'para',
-          value: state.shear,
-          onInput: function (e) {
-            state.shear = Number(e.target.value);
-            if (state.mode === 'para' && state.shear !== 0) state.sheared = true;
-            sync();
-            render();
-          }
-        })
-      ]);
-
-      var polyStr = pts.map(function (p) { return p.x + ',' + p.y; }).join(' ');
-      var svgHtml = '<svg viewBox="0 0 400 196" style="width:100%;max-width:440px;display:block;margin:8px auto;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1">' +
-        '<polygon points="' + polyStr + '" fill="' + (ok ? '#dbeafe' : '#fef3c7') + '" fill-opacity="0.6" stroke="' + (ok ? '#1d4ed8' : '#b45309') + '" stroke-width="2.5"/>' +
+      figBox.innerHTML = '<svg viewBox="0 0 400 196" style="width:100%;max-width:440px;display:block;margin:8px auto;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1">' +
+        '<polygon points="' + pts.map(function (p) { return p.x + ',' + p.y; }).join(' ') + '" fill="' + (ok ? '#dbeafe' : '#fef3c7') + '" fill-opacity="0.6" stroke="' + (ok ? '#1d4ed8' : '#b45309') + '" stroke-width="2.5"/>' +
         '<line x1="' + pts[0].x + '" y1="' + pts[0].y + '" x2="' + pts[2].x + '" y2="' + pts[2].y + '" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 3"/>' +
         '<line x1="' + pts[1].x + '" y1="' + pts[1].y + '" x2="' + pts[3].x + '" y2="' + pts[3].y + '" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="5 3"/>' +
         '<circle cx="' + s.mAC.x.toFixed(1) + '" cy="' + s.mAC.y.toFixed(1) + '" r="4.5" fill="#dc2626"/>' +
         '<circle cx="' + s.mBD.x.toFixed(1) + '" cy="' + s.mBD.y.toFixed(1) + '" r="3.2" fill="#0f766e"/>' +
-        '<text x="' + (pts[0].x - 18) + '" y="' + (pts[0].y - 6) + '" font-size="18" font-weight="700" fill="#0f172a">A</text>' +
-        '<text x="' + (pts[1].x + 7) + '" y="' + (pts[1].y - 6) + '" font-size="18" font-weight="700" fill="#0f172a">B</text>' +
-        '<text x="' + (pts[2].x + 7) + '" y="' + (pts[2].y + 18) + '" font-size="18" font-weight="700" fill="#0f172a">C</text>' +
-        '<text x="' + (pts[3].x - 19) + '" y="' + (pts[3].y + 18) + '" font-size="18" font-weight="700" fill="#0f172a">D</text>' +
+        letter(pts[0], kite ? -26 : -18, kite ? 0 : -6, 'A') + letter(pts[1], 7, -6, 'B') + letter(pts[2], 7, 18, 'C') + letter(pts[3], kite ? -22 : -19, kite ? -6 : 18, 'D') +
         '</svg>';
-      var figBox = h('div');
-      figBox.innerHTML = svgHtml;
 
-      var readout = h('div', { class: 'wk-value' }, [
-        bi({
-          vi: 'AB = ' + s.ab.toFixed(0) + ', CD = ' + s.cd.toFixed(0) + ' · AD = ' + s.da.toFixed(0) + ', BC = ' + s.bc.toFixed(0) + ' · AC = ' + s.ac.toFixed(0) + ', BD = ' + s.bd.toFixed(0),
-          en: 'AB = ' + s.ab.toFixed(0) + ', CD = ' + s.cd.toFixed(0) + ' · AD = ' + s.da.toFixed(0) + ', BC = ' + s.bc.toFixed(0) + ' · AC = ' + s.ac.toFixed(0) + ', BD = ' + s.bd.toFixed(0)
-        })
-      ]);
-
-      var msg = h('div', { class: 'wk-msg' }, [
-        bi({
-          vi: (ok ? 'Là hình bình hành: hai trung điểm đường chéo trùng nhau' : 'Không phải hình bình hành: hai trung điểm đường chéo tách rời') + (s.diagEqual ? ' · Đặc biệt: AC = BD.' : ' · Lưu ý: AC ≠ BD.'),
-          en: (ok ? 'Parallelogram: both diagonal midpoints coincide' : 'Not a parallelogram: diagonal midpoints do not coincide') + (s.diagEqual ? ' · Special case: AC = BD.' : ' · Note: AC ≠ BD.')
-        })
-      ]);
-
-      container.appendChild(btns);
-      container.appendChild(sliderRow);
-      container.appendChild(figBox);
-      container.appendChild(readout);
-      container.appendChild(msg);
+      var lengths = 'AB = ' + s.ab.toFixed(0) + ', CD = ' + s.cd.toFixed(0) + ' · AD = ' + s.da.toFixed(0) + ', BC = ' + s.bc.toFixed(0) + ' · AC = ' + s.ac.toFixed(0) + ', BD = ' + s.bd.toFixed(0);
+      show(readout, { vi: lengths, en: lengths });
+      show(msg, {
+        vi: (ok ? 'Là hình bình hành: hai trung điểm đường chéo trùng nhau.' : 'Không phải hình bình hành: hai trung điểm đường chéo tách rời.') + (s.diagEqual ? ' Ở hình này AC = BD.' : ' Ở hình này AC ≠ BD.'),
+        en: (ok ? 'Parallelogram: both diagonal midpoints coincide.' : 'Not a parallelogram: the diagonal midpoints are apart.') + (s.diagEqual ? ' Here AC = BD.' : ' Here AC ≠ BD.')
+      });
     }
 
-    render();
+    [h('div', { class: 'wk-controls' }, [modeRow, sliderRow]), figBox, readout, msg].forEach(function (el) { container.appendChild(el); });
+    refresh();
   }
 
   widget.model = model;
