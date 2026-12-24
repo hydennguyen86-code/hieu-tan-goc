@@ -1,153 +1,151 @@
-/* s4-be-seen — Đi bộ lúc trời tối: làm sao để xe thấy con? (Khoa học 4 · CT GDPT 2018 · Năng lượng: Ánh sáng).
- * Original text and SVG drawings for Hiểu Tận Gốc.
+/* s4-be-seen — Đi bộ lúc trời tối: làm sao để xe thấy con? (Chương trình GDPT 2018 lớp 4 · Ánh sáng).
+ * Original text and SVG drawings for Hiểu Tận Gốc (viewBox width 400).
+ * Distances under low beams (dark clothes 20–30 m, light clothes about 60 m, reflector about 125 m): NTF Sweden, leaflet "Fem fakta om reflexer",
+ * seen through search results, PDF not opened. On screen they are always "khoảng / about" and carry no source name.
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
+  var KL = root.KL, card = KL.svg.card, arrow = KL.svg.arrow;
   function barWidth(dist) { return Math.round((dist / 140) * 280); }
 
   var INK = '#1e293b', MUTED = '#475569', BLUE = '#0369a1', GREEN = '#15803d', AMBER = '#b45309', RED = '#dc2626';
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  function lbl(fill, size) { return { size: size || 22, weight: 700, fill: fill || INK }; }
+  function lbl(fill, size) { return { size: size || 21, weight: 800, fill: fill || INK }; }
+  function f1(v) { return +(+v).toFixed(1); }
+  function T(x, y, vi, en, opts) {
+    opts = opts || {};
+    var fs = opts.size || 21;
+    var anchor = opts.anchor || 'middle';
+    var weight = opts.weight || 800;
+    var fill = opts.fill || INK;
+    if (String(vi) === String(en)) {
+      return '<text x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + KL.svg.esc(String(vi)) + '</text>';
+    }
+    var enFs = Math.max(18, Math.round(fs * 0.86));
+    var gap = Math.ceil(fs * 1.15);
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="' + weight + '" fill="' + fill + '">' + KL.svg.esc(String(vi)) + '</text>' +
+      '<text class="en" x="' + f1(x) + '" y="' + f1(y + gap) + '" text-anchor="' + anchor + '" font-size="' + enFs + '" font-weight="600" fill="' + fill + '" opacity="0.82">' + KL.svg.esc(String(en)) + '</text>' +
+      '</g>';
+  }
+  function carrow(cls, x1, y1, x2, y2, color, w) {
+    return arrow(x1, y1, x2, y2, color, w).replace('<path ', '<path class="' + cls + '" data-x1="' + x1 + '" data-y1="' + y1 + '" data-x2="' + x2 + '" data-y2="' + y2 + '" ');
+  }
 
-  /* ---------- SVG helpers (viewBox 400 wide, font >= 21, every text fits boxW - 16) ---------- */
-  var figHook = (function () {
-    var s = '<rect width="400" height="236" rx="16" fill="#0f172a"/>';
-    s += '<rect x="0" y="138" width="400" height="44" fill="#334155"/>';
-    // car on left with bright headlights
-    s += '<rect x="22" y="120" width="76" height="30" rx="8" fill="#3b82f6"/>';
-    s += '<path d="M36,120 L48,102 L80,102 L90,120 Z" fill="#60a5fa"/>';
-    s += '<circle cx="98" cy="134" r="6" fill="#fef08a"/>';
-    s += '<polygon points="102,128 286,92 286,162 102,140" fill="#fef08a" fill-opacity="0.22"/>';
-    // child on right in dark coat
-    s += '<circle cx="322" cy="94" r="11" fill="#fde68a"/>';
-    s += '<rect x="310" y="106" width="24" height="32" rx="6" fill="#1e293b" stroke="#475569" stroke-width="2"/>';
-    s += T(100, 46, 'Đèn xe rất sáng', 'Bright headlights', lbl('#fef08a', 21));
-    s += T(304, 46, 'Con áo tối?', 'Dark coat?', lbl('#e2e8f0', 21));
-    s += T(200, 214, 'Tài xế có thấy con rõ không?', 'Does the driver see you?', lbl('#ffffff', 21));
-    return '<svg viewBox="0 0 400 236" xmlns="http://www.w3.org/2000/svg">' + s + '</svg>';
-  })();
+  /* ---------- SVG figures (400 wide, VI >= 21, EN >= 18): night scenes drawn dark, every label on a light ground ---------- */
+  function at(x, y, k, inner) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + inner + '</g>'; }
+  function night(x, y, w, h, ground) {   // dark scene with a strip of ground
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="#0f172a"/>' +
+      '<rect x="' + x + '" y="' + (y + h - ground) + '" width="' + w + '" height="' + ground + '" fill="#475569"/>';
+  }
+  // car seen from the side, facing right; 0,0 = under the wheels; headlight at (62,-22)
+  var CAR = '<g class="obj-car"><path d="M-40 -28 L-24 -52 L18 -52 L34 -28 Z" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/><rect x="-56" y="-32" width="118" height="24" rx="8" fill="#3b82f6"/>' +
+    '<circle cx="-30" cy="-8" r="10" fill="#0f172a" stroke="#cbd5e1" stroke-width="3"/><circle cx="34" cy="-8" r="10" fill="#0f172a" stroke="#cbd5e1" stroke-width="3"/>' +
+    '<circle class="headlight" cx="60" cy="-22" r="6" fill="#fef08a"/></g>';
+  // walker facing front; 0,0 = under the feet, 78 high
+  function kid(coat, line, strips) {
+    return '<g class="obj-kid"><path d="M-6 -24 L-8 -3 M6 -24 L8 -3" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M-12 -48 L-20 -28 M12 -48 L20 -28" fill="none" stroke="' + line + '" stroke-width="7" stroke-linecap="round"/>' +
+      '<rect x="-13" y="-54" width="26" height="32" rx="7" fill="' + coat + '" stroke="' + line + '" stroke-width="2"/>' +
+      '<circle cx="0" cy="-65" r="10" fill="#f3cfa8"/><path d="M-10 -65 Q-11 -77 0 -77 Q11 -77 10 -65 Q4 -71 -10 -65 Z" fill="#6b4a32"/>' +
+      (strips ? '<rect class="joint-strip" x="-12" y="-42" width="24" height="5" fill="#fef9c3"/><circle class="joint-strip" cx="-19" cy="-30" r="4" fill="#fef08a"/><circle class="joint-strip" cx="19" cy="-30" r="4" fill="#fef08a"/>' +
+        '<circle class="joint-strip" cx="-8" cy="-8" r="4" fill="#fef08a"/><circle class="joint-strip" cx="8" cy="-8" r="4" fill="#fef08a"/>' : '') + '</g>';
+  }
+  var ADULT = at(0, 0, 1.3, kid('#0ea5e9', '#0369a1', false));
+  // coat on its own, 0,0 = centre, about 44 wide
+  function coat(fill, line, strip) {
+    return '<g class="obj-coat"><path d="M-10 -20 L10 -20 L24 -8 L17 4 L13 0 L13 22 L-13 22 L-13 0 L-17 4 L-24 -8 Z" fill="' + fill + '" stroke="' + line + '" stroke-width="2.5"/>' +
+      '<path d="M0 -20 L0 22" fill="none" stroke="' + line + '" stroke-width="2"/>' +
+      (strip ? '<rect x="-12" y="4" width="24" height="7" fill="#fde047" stroke="#a16207" stroke-width="1.5"/>' : '') + '</g>';
+  }
+  var BAG = '<g class="obj-bag"><path d="M-10 -26 Q0 -40 10 -26" fill="none" stroke="#1e3a8a" stroke-width="4"/><rect x="-22" y="-27" width="44" height="54" rx="10" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2.5"/>' +
+    '<rect class="reflector" x="-20" y="-2" width="40" height="9" fill="#fde047" stroke="#a16207" stroke-width="1.5"/></g>';
+  var LAMP = '<g class="obj-lamp"><path d="M0 0 L0 -96 L-26 -96" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/><circle cx="-26" cy="-90" r="8" fill="#fef08a"/></g>';
+
+  var figHook = card(
+    night(12, 12, 376, 156, 40) + '<rect class="sidewalk" x="288" y="128" width="100" height="24" fill="#64748b"/>' +
+    '<polygon points="142,118 306,86 306,160 142,128" fill="#fef08a" fill-opacity="0.22"/>' +
+    at(80, 146, 1, CAR) + at(326, 150, 1, kid('#1e293b', '#475569', false)) +
+    T(100, 198, 'Đèn xe sáng', 'Bright lights', lbl(AMBER, 21)) +
+    T(300, 198, 'Áo tối màu', 'Dark coat', lbl(INK, 21)), 242);
 
   var picEye = card(
-    '<circle cx="72" cy="86" r="24" fill="#fef08a" stroke="#eab308" stroke-width="4"/>' +
-    arrow(108, 86, 178, 86, AMBER) +
-    '<rect x="188" y="62" width="46" height="48" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>' +
-    arrow(244, 86, 304, 86, BLUE) +
-    '<path d="M312,86 Q342,60 372,86 Q342,112 312,86 Z" fill="#ffffff" stroke="' + INK + '" stroke-width="3"/>' +
-    '<circle cx="342" cy="86" r="9" fill="' + INK + '"/>' +
-    T(72, 150, 'Đèn', 'Lamp', lbl(AMBER, 22)) +
-    T(211, 150, 'Vật', 'Object', lbl(INK, 22)) +
-    T(342, 150, 'Mắt', 'Eye', lbl(BLUE, 22)), 184);
+    '<g class="obj-bulb"><circle cx="68" cy="70" r="24" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/><rect x="58" y="93" width="20" height="14" rx="3" fill="#94a3b8"/>' +
+    '<path d="M60 76 L64 64 L68 74 L72 64 L76 76" fill="none" stroke="#b45309" stroke-width="2.5"/></g>' +
+    arrow(102, 74, 170, 74, AMBER) + at(206, 76, 0.95, BAG) + arrow(240, 74, 300, 74, BLUE) +
+    '<path d="M310,74 Q340,48 370,74 Q340,100 310,74 Z" fill="#ffffff" stroke="' + INK + '" stroke-width="3"/>' +
+    '<circle cx="340" cy="74" r="9" fill="' + INK + '"/>' +
+    T(68, 142, 'Đèn', 'Lamp', lbl(AMBER, 21)) + T(206, 142, 'Vật', 'Object', lbl(INK, 21)) + T(340, 142, 'Mắt', 'Eye', lbl(BLUE, 21)), 188);
 
   var picSource = card(
-    '<rect x="14" y="16" width="176" height="156" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>' +
-    '<circle cx="102" cy="70" r="22" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>' +
-    T(102, 128, 'Vật phát sáng', 'Light source', lbl(AMBER, 21)) +
-    T(102, 158, 'Đèn xe, pin', 'Car, torch', lbl(MUTED, 21)) +
-    '<rect x="210" y="16" width="176" height="156" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>' +
-    '<rect x="272" y="50" width="52" height="40" rx="8" fill="#94a3b8" stroke="#334155" stroke-width="3"/>' +
-    '<rect x="276" y="66" width="44" height="8" fill="#fef08a"/>' +
-    T(298, 128, 'Chờ đèn chiếu', 'Lit object', lbl(INK, 21)) +
-    T(298, 158, 'Áo, dải sáng', 'Coat, strip', lbl(MUTED, 21)), 190);
+    '<rect x="12" y="12" width="376" height="104" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2.5"/>' +
+    '<polygon points="128,54 152,42 152,82 128,64" fill="#fde047"/>' + at(76, 82, 0.8, CAR) +
+    T(270, 56, 'Phát sáng', 'Light source', lbl(AMBER, 21)) +
+    '<rect x="12" y="126" width="376" height="104" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5"/>' +
+    at(56, 178, 1.2, coat('#f8fafc', '#475569', false)) + at(122, 180, 1, BAG) +
+    T(270, 170, 'Được chiếu sáng', 'Lit object', lbl(INK, 21)), 242);
 
+  /* Light ray from headlight to reflective strip bounces straight back toward the headlight */
   var picBounce = card(
-    '<rect x="14" y="16" width="372" height="168" rx="12" fill="#0f172a"/>' +
-    '<circle cx="56" cy="88" r="18" fill="#fef08a"/>' +
-    '<rect x="336" y="54" width="24" height="72" rx="6" fill="#facc15" stroke="#ffffff" stroke-width="3"/>' +
-    arrow(80, 74, 326, 74, '#fef08a') +
-    arrow(326, 102, 80, 102, '#4ade80') +
-    T(200, 48, 'Đèn chiếu tới', 'Beam in', lbl('#fef08a', 21)) +
-    T(200, 150, 'Hắt ngược về đèn xe', 'Bounces back to car', lbl('#4ade80', 21)), 200);
+    T(200, 34, 'Đèn chiếu tới', 'Beam in', lbl(AMBER, 21)) +
+    night(12, 74, 376, 116, 30) + at(62, 176, 0.75, CAR) + at(350, 140, 1, BAG) +
+    carrow('ray-in', 116, 140, 322, 140, '#fef08a', 5) + carrow('ray-back', 322, 158, 116, 158, '#4ade80', 5) +
+    T(200, 216, 'Hắt ngược về đèn xe', 'Bounces back to the car', lbl(GREEN, 21)), 254);
 
-  var picDistBars = (function () {
-    var w1 = barWidth(25), w2 = barWidth(60), w3 = barWidth(125);
-    var s = '<rect x="14" y="14" width="372" height="226" rx="12" fill="#0f172a"/>';
-    s += T(200, 44, 'Đèn gần thấy từ khoảng', 'Low beams spot at ~', lbl('#ffffff', 21));
-    // dark 25 m
-    s += T(94, 86, 'Áo tối: 25 m', 'Dark: 25 m', lbl('#f87171', 21));
-    s += '<rect class="bar-dark" x="26" y="96" width="' + w1 + '" height="16" rx="6" fill="#dc2626"/>';
-    // light 60 m
-    s += T(106, 142, 'Áo sáng: 60 m', 'Light: 60 m', lbl('#fbbf24', 21));
-    s += '<rect class="bar-light" x="26" y="152" width="' + w2 + '" height="16" rx="6" fill="#d97706"/>';
-    // reflector 125 m
-    s += T(126, 198, 'Phản quang: 125 m', 'Reflector: 125 m', lbl('#4ade80', 21));
-    s += '<rect class="bar-reflect" x="26" y="208" width="' + w3 + '" height="16" rx="6" fill="#16a34a"/>';
-    return card(s, 254);
-  })();
+  // bars drawn to scale: 2 units for each metre, all three start at the same line
+  function bars(x, y, step, k, h) {
+    var rows = [['dark', 25, '#dc2626', coat('#334155', '#0f172a', false)], ['light', 60, '#d97706', coat('#ffffff', '#64748b', false)], ['reflect', 125, '#16a34a', coat('#334155', '#0f172a', true)]];
+    return rows.map(function (r, i) {
+      return at(x - 32 * k, y + i * step + h / 2, k, r[3]) + '<rect class="bar-' + r[0] + '" x="' + x + '" y="' + (y + i * step) + '" width="' + barWidth(r[1]) + '" height="' + h + '" fill="' + r[2] + '"/>' +
+        T(x + barWidth(r[1]) + 10, y + i * step + h / 2 + 8, r[1] + ' m', r[1] + ' m', { anchor: 'start' });
+    }).join('');
+  }
+  var picDistBars = card(
+    T(200, 34, 'Đèn gần thấy từ khoảng', 'Low beams spot from about', lbl(INK, 21)) + bars(66, 82, 58, 1, 22), 238);
 
   var picJoints = card(
-    '<rect x="14" y="14" width="372" height="196" rx="12" fill="#0f172a"/>' +
-    '<circle cx="116" cy="54" r="14" fill="#fde68a"/>' +
-    '<rect x="98" y="72" width="36" height="52" rx="8" fill="#334155" stroke="#94a3b8" stroke-width="2"/>' +
-    '<line x1="96" y1="80" x2="72" y2="114" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>' +
-    '<line x1="136" y1="80" x2="160" y2="114" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>' +
-    '<line x1="106" y1="124" x2="96" y2="168" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>' +
-    '<line x1="126" y1="124" x2="136" y2="168" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>' +
-    // glowing strips on wrists and ankles
-    '<circle class="joint-strip" cx="76" cy="108" r="7" fill="#fef08a"/>' +
-    '<circle class="joint-strip" cx="156" cy="108" r="7" fill="#fef08a"/>' +
-    '<circle class="joint-strip" cx="98" cy="158" r="7" fill="#fef08a"/>' +
-    '<circle class="joint-strip" cx="134" cy="158" r="7" fill="#fef08a"/>' +
-    T(282, 82, 'Chỗ cử động', 'Moving spots', lbl('#fef08a', 21)) +
-    T(282, 128, 'Nhiều hướng', 'All directions', lbl('#4ade80', 21)), 224);
+    night(12, 12, 176, 200, 26) + at(100, 204, 2.2, kid('#334155', '#94a3b8', true)) +
+    T(294, 76, 'Chỗ cử động', 'Moving spots', lbl(AMBER, 21)) + T(294, 150, 'Nhiều hướng', 'All directions', lbl(GREEN, 21)), 224);
 
   var picWait = card(
-    '<rect x="14" y="14" width="176" height="176" rx="12" fill="#ecfdf5" stroke="' + GREEN + '" stroke-width="2"/>' +
-    '<circle cx="102" cy="52" r="14" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>' +
-    '<rect x="52" y="100" width="100" height="14" rx="4" fill="#cbd5e1"/>' +
-    T(102, 146, 'Chỗ sáng rõ', 'Bright spot', lbl(GREEN, 21)) +
-    T(102, 174, 'Dễ quan sát', 'Easy to see', lbl(INK, 21)) +
-    '<rect x="210" y="14" width="176" height="176" rx="12" fill="#fef2f2" stroke="' + RED + '" stroke-width="2"/>' +
-    '<rect x="242" y="48" width="90" height="44" rx="8" fill="#64748b"/>' +
-    '<line x1="274" y1="54" x2="318" y2="96" stroke="' + RED + '" stroke-width="5" stroke-linecap="round"/>' +
-    '<line x1="318" y1="54" x2="274" y2="96" stroke="' + RED + '" stroke-width="5" stroke-linecap="round"/>' +
-    T(298, 146, 'Chỗ tối khuất', 'Dark, hidden', lbl(RED, 21)) +
-    T(298, 174, 'Xe khó thấy', 'Hard to spot', lbl(MUTED, 21)), 204);
+    '<rect x="8" y="8" width="188" height="216" rx="14" fill="#ecfdf5" stroke="' + GREEN + '" stroke-width="2.5"/>' + night(16, 16, 172, 138, 26) +
+    '<polygon points="130,44 62,142 172,142" fill="#fef08a" fill-opacity="0.35"/>' + at(162, 142, 1.02, LAMP) + at(84, 146, 0.8, ADULT) + at(120, 146, 0.8, kid('#facc15', '#a16207', false)) +
+    T(102, 182, 'Chỗ sáng rõ', 'Bright spot', lbl(GREEN, 21)) +
+    '<rect x="204" y="8" width="188" height="216" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="2.5"/>' + night(212, 16, 172, 138, 26) +
+    at(350, 146, 0.8, kid('#1e293b', '#475569', false)) +
+    '<rect x="226" y="66" width="118" height="66" rx="6" fill="#64748b" stroke="#94a3b8" stroke-width="2"/><circle cx="250" cy="136" r="10" fill="#0f172a" stroke="#cbd5e1" stroke-width="3"/><circle cx="320" cy="136" r="10" fill="#0f172a" stroke="#cbd5e1" stroke-width="3"/>' +
+    '<path d="M262 40 L334 116 M334 40 L262 116" fill="none" stroke="#f87171" stroke-width="7" stroke-linecap="round"/>' +
+    T(298, 182, 'Chỗ tối khuất', 'Dark, hidden', lbl(RED, 21)), 234);
 
-  var picConnect = (function () {
-    var s = '<rect x="14" y="14" width="372" height="144" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>';
-    s += T(200, 48, 'Bài Đường đến trường', 'School route lesson', lbl('#1d4ed8', 21));
-    s += T(200, 96, 'Chọn đường đi an toàn', 'Choosing a safe route', lbl(INK, 21));
-    s += T(200, 134, 'Cần chú ý ánh sáng', 'Notice the lighting', lbl(MUTED, 21));
-    s += arrow(200, 164, 200, 198, MUTED);
-    s += '<rect x="14" y="206" width="372" height="144" rx="12" fill="#ecfdf5" stroke="' + GREEN + '" stroke-width="2"/>';
-    s += T(200, 240, 'Bài Đi bộ lúc trời tối', 'Walking after dark', lbl(GREEN, 21));
-    s += T(200, 288, 'Đèn hậu và phản quang', 'Tail light vs reflector', lbl(INK, 21));
-    s += T(200, 326, 'Hai cách giúp xe thấy?', 'How do drivers spot you?', lbl(MUTED, 21));
-    return card(s, 366);
-  })();
+  /* a1: a real bicycle at night, front lamp off (grey), red tail light on, no words */
+  var picConnect = card(
+    night(12, 12, 376, 210, 42) +
+    '<polygon points="104,96 40,76 40,122" fill="#ef4444" fill-opacity="0.35"/>' +
+    '<g class="obj-bike"><circle cx="136" cy="150" r="36" fill="none" stroke="#cbd5e1" stroke-width="5"/><circle cx="272" cy="150" r="36" fill="none" stroke="#cbd5e1" stroke-width="5"/>' +
+    '<path d="M136 150 L200 150 L168 94 L136 150 M168 94 L248 94 L200 150 M242 74 L272 150" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>' +
+    '<path d="M150 80 L184 80 M168 94 L166 82 M242 74 L262 66" fill="none" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/><circle cx="200" cy="150" r="8" fill="#e2e8f0"/>' +
+    '<path d="M112 100 L140 118" fill="none" stroke="#94a3b8" stroke-width="4"/>' +
+    '<circle class="tail-light" cx="110" cy="98" r="9" fill="#ef4444" stroke="#fecaca" stroke-width="3"/>' +
+    '<path class="front-lamp-off" d="M256 78 L276 72 L276 96 L256 90 Z" fill="#334155" stroke="#94a3b8" stroke-width="3"/><path d="M288 72 L304 96 M304 72 L288 96" fill="none" stroke="#f87171" stroke-width="4" stroke-linecap="round"/></g>', 234);
 
-  /* Summary figure: 3 horizontal bands (distinct from hot-car & life-stages) */
-  var figSummary = (function () {
-    var w1 = barWidth(25), w2 = barWidth(60), w3 = barWidth(125);
-    var s = '<svg viewBox="0 0 400 470" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="470" rx="16" fill="#f8fafc"/>';
-    // Band 1: Light source vs Lit object
-    s += '<rect x="12" y="12" width="376" height="114" rx="12" fill="#ffffff" stroke="#0369a1" stroke-width="2"/>';
-    s += T(200, 44, '1. Phát sáng ≠ Được chiếu sáng', '1. Source ≠ Lit object', lbl(BLUE, 21));
-    s += T(200, 82, 'Đèn xe tự phát sáng', 'Headlights make light', lbl(INK, 21));
-    s += T(200, 112, 'Áo, phản quang cần đèn chiếu', 'Clothes need light on them', lbl(MUTED, 21));
-    // Band 2: Proportional bars
-    s += '<rect x="12" y="138" width="376" height="184" rx="12" fill="#0f172a"/>';
-    s += T(200, 168, 'NTF Thuỵ Điển 2016 (đèn gần)', 'NTF Sweden 2016 (low beam)', lbl('#fef08a', 21));
-    s += T(110, 202, 'Áo tối: 25 m', 'Dark: 25 m', lbl('#f87171', 21));
-    s += '<rect x="26" y="210" width="' + w1 + '" height="12" rx="5" fill="#dc2626"/>';
-    s += T(120, 246, 'Áo sáng: 60 m', 'Light: 60 m', lbl('#fbbf24', 21));
-    s += '<rect x="26" y="254" width="' + w2 + '" height="12" rx="5" fill="#d97706"/>';
-    s += T(140, 290, 'Phản quang: 125 m', 'Reflector: 125 m', lbl('#4ade80', 21));
-    s += '<rect x="26" y="298" width="' + w3 + '" height="12" rx="5" fill="#16a34a"/>';
-    // Band 3: 3 rules
-    s += '<rect x="12" y="334" width="376" height="124" rx="12" fill="#ecfdf5" stroke="' + GREEN + '" stroke-width="2"/>';
-    s += T(200, 366, '3. Giữ an toàn buổi tối', '3. Stay safe after dark', lbl(GREEN, 21));
-    s += T(200, 404, 'Gắn phản quang nhiều hướng', 'Wear strips for all angles', lbl(INK, 21));
-    s += T(200, 438, 'Chọn chỗ chờ sáng, thoáng', 'Pick bright, open spots', lbl(MUTED, 21));
-    return s + '</svg>';
-  })();
+  /* Summary: four picture cells of one size */
+  function cell(x, y, inner, vi, en) {
+    return '<rect x="' + x + '" y="' + y + '" width="186" height="156" rx="12" fill="#ffffff" stroke="#0369a1" stroke-width="2.5"/>' + inner + (vi ? T(x + 93, y + 118, vi, en, lbl(INK, 21)) : '');
+  }
+  function mini(x, y, m, fill, c) {
+    return at(x + 26, y, 0.72, c) + '<rect class="sum-bar" x="' + (x + 50) + '" y="' + (y - 7) + '" width="' + (m * 0.52) + '" height="14" fill="' + fill + '"/>' + T(x + 56 + m * 0.52, y + 8, m + ' m', m + ' m', { anchor: 'start' });
+  }
+  var figSummary = card(
+    cell(10, 10, '<polygon points="98,52 124,36 124,90 98,64" fill="#fde047"/>' + at(58, 82, 0.62, CAR) + at(160, 64, 0.95, coat('#f8fafc', '#475569', false)), 'Đèn tự sáng', 'Lamps glow') +
+    cell(204, 10, '<g class="obj-bars">' + mini(204, 42, 25, '#dc2626', coat('#334155', '#0f172a', false)) + mini(204, 88, 60, '#d97706', coat('#ffffff', '#64748b', false)) + mini(204, 134, 125, '#16a34a', coat('#334155', '#0f172a', true)) + '</g>', '', '') +
+    cell(10, 174, night(18, 182, 170, 74, 18) + at(56, 250, 0.55, CAR) + at(166, 226, 0.7, BAG) + arrow(96, 224, 146, 224, '#fef08a', 4) + arrow(146, 240, 96, 240, '#4ade80', 4), 'Hắt về đèn xe', 'Back to the car') +
+    cell(204, 174, night(212, 182, 170, 74, 14) + '<polygon points="330,192 280,250 362,250" fill="#fef08a" fill-opacity="0.35"/>' + at(352, 250, 0.6, LAMP) + at(294, 252, 0.55, ADULT) + at(320, 252, 0.6, kid('#facc15', '#a16207', true)), 'Có người lớn', 'With an adult'), 340);
 
   KL.registerLesson({
     id: 's4-be-seen',
-    version: 1,
+    version: 2,
     minutes: 20,
     summary: q('Con thấy rõ đèn xe lúc tối, liệu tài xế có thấy con không? Cùng tìm cách để xe nhận ra con từ xa.',
       'You see car headlights clearly at night—can the driver see you? Find out how to be seen from far away.'),
@@ -175,12 +173,12 @@
       hook: {
         scenario: q('Trời chập tối, con mặc áo khoác đen đứng chờ bố bên lề đường. Từ xa, con thấy hai đèn ô tô rất sáng.',
           'At dusk, you wear a black coat waiting by the road. Far away, you see two bright car headlights.'),
-        figure: { svg: figHook, alt: q('Ô tô bật đèn sáng bên trái, bạn nhỏ mặc áo tối đứng bên phải lúc trời tối.', 'A car with bright headlights on the left and a child in a dark coat on the right at night.') },
+        figure: { svg: figHook, alt: q('Ô tô bật đèn sáng bên trái, bạn nhỏ mặc áo tối đứng trên lề bên phải lúc trời tối.', 'A car with bright headlights on the left and a child in a dark coat on the right at night.') },
         prompt: q('Con thấy đèn xe rõ như vậy thì tài xế có thấy rõ con không?', 'Since you see the headlights clearly, does the driver see you clearly too?'),
         options: [
           { text: q('Có, con thấy xe rõ thì xe cũng thấy con rõ', 'Yes, if you see the car clearly it sees you') },
-          { text: q('Chưa chắc, đèn xe tự sáng còn áo tối rất khó thấy', 'Not yet; headlights glow but dark coats hide') },
-          { text: q('Có, vì đèn đường ở xa vẫn đủ làm sáng áo đen', 'Yes, distant streetlamps still light black coats') }
+          { text: q('Chưa chắc, đèn xe tự sáng còn áo tối khó thấy', 'Not yet; headlights glow but dark coats hide') },
+          { text: q('Có, đèn đường ở xa vẫn làm sáng áo đen', 'Yes, distant streetlamps still light black coats') }
         ],
         answer: 1,
         reveal: q('Đèn xe là **vật phát sáng** nên con thấy từ rất xa. Còn con chỉ là **vật được chiếu sáng**: áo tối màu hắt lại rất ít ánh sáng, nên tài xế chỉ thấy khi xe đã đến gần.',
@@ -203,65 +201,65 @@
           { type: 'text', text: q('Vì sao trong đêm tối, có món đồ xe thấy từ xa, có món lại rất khó thấy?',
             'Why are some clothes seen far away at night while others are hard to spot?') },
           { type: 'chain', title: q('Vật phát sáng và vật được chiếu sáng', 'Light sources and lit objects'), items: [
-            { svg: picEye, alt: q('Ánh sáng đi từ đèn tới vật rồi hắt vào mắt người nhìn.', 'Light goes from a lamp to an object and bounces to the eye.'),
+            { svg: picEye, alt: q('Ánh sáng đi từ bóng đèn tới chiếc cặp rồi hắt vào mắt người nhìn.', 'Light goes from a lamp to a bag and bounces to the eye.'),
               text: q('Ta thấy vật khi có ánh sáng từ vật đi vào mắt.', 'We see an object when light from it enters our eyes.') },
-            { svg: picSource, alt: q('Đèn xe, đèn pin là vật phát sáng; áo, dải phản quang là vật được chiếu sáng.', 'Headlights and torches are light sources; coats and reflectors are lit objects.'),
+            { svg: picSource, alt: q('Hàng trên: đèn ô tô là vật phát sáng. Hàng dưới: chiếc áo và cặp có dải phản quang là vật được chiếu sáng.', 'Top row: car headlights are a light source. Bottom row: a coat and a bag with a reflective strip are lit objects.'),
               text: q('Đèn là **vật phát sáng**; áo và **dải phản quang** chỉ được chiếu sáng.', 'Lamps are **light sources**; coats and **reflective strips** need light.') },
             { svg: picBounce, alt: q('Tia đèn xe chiếu tới dải phản quang rồi hắt ngược thẳng về phía đèn xe.', 'Headlight beams hit a reflective strip and bounce straight back to the car.'),
               text: q('Dải phản quang hắt ánh sáng ngược thẳng về phía cái đèn xe.', 'A reflective strip bounces light straight back to the headlights.') }
           ] },
           { type: 'check', question: { id: 's4sn-c1', type: 'mcq', kind: 'explain',
-            prompt: q('Dán dải phản quang lên cặp rồi vào ngõ tối không có đèn. Dải đó có sáng không?',
-              'You stick a reflective strip on your bag and enter a pitch-dark alley with no lights. Does it glow?'),
+            prompt: q('Trong ngõ tối đen, không có chút ánh sáng nào, con nhìn chiếc cặp có dải phản quang. Con thấy gì?',
+              'In a pitch-dark alley with no light at all, you look at a bag with a reflective strip. What do you see?'),
             options: [
-              { text: q('Không, vì nó không phải vật phát sáng', 'No, because it is not a light source'), correct: true,
-                feedback: q('Đúng rồi! Dải phản quang không tự phát sáng, phải có ánh đèn chiếu vào mới sáng loá.', 'Right! A reflector makes no light; a lamp must shine on it first.') },
-              { text: q('Có, vì dải phản quang tự phát sáng trong tối', 'Yes, reflective strips glow on their own'),
-                feedback: q('Chưa đúng. Dải phản quang chỉ là vật được chiếu sáng, không tự phát sáng như đèn pin.', 'Not quite. A reflector is a lit object, not a light source like a torch.') },
-              { text: q('Có, vì ban ngày nó đã hút sẵn ánh nắng', 'Yes, it stored sunlight during the day'),
-                feedback: q('Nhầm với đồ dạ quang rồi. Dải phản quang trên áo, cặp chỉ hắt lại ánh đèn chiếu vào.', 'That is glow-in-the-dark material. Road reflectors bounce headlight beams back.') }
+              { text: q('Không thấy cặp lẫn dải', 'Neither bag nor strip'), correct: true,
+                feedback: q('Đúng rồi. Không có ánh sáng tới thì không vật nào hắt sáng vào mắt.', 'Right. With no light arriving, nothing can bounce light to your eye.') },
+              { text: q('Thấy dải, không thấy cặp', 'The strip but not the bag'),
+                feedback: q('Dải không tự sáng, phải có đèn chiếu vào.', 'The strip makes no light. A lamp must shine on it.') },
+              { text: q('Thấy cả hai mờ mờ', 'Both, but dimly'),
+                feedback: q('Mờ mờ là khi vẫn còn chút ánh sáng. Ở đây không có chút nào.', 'Dim means some light is left. Here there is none.') }
             ],
-            explain: q('Dải phản quang là vật được chiếu sáng, cần có đèn chiếu vào mới hắt sáng.', 'A reflective strip is a lit object; it needs a beam shining on it.') } },
+            explain: q('Cặp và dải đều là vật được chiếu sáng. Không có ánh sáng thì không thấy vật nào.', 'Bag and strip are both lit objects. With no light, neither can be seen.') } },
           { type: 'chain', title: q('Mặc gì và đứng ở đâu lúc trời tối?', 'What to wear and where to wait at night?'), items: [
-            { svg: picDistBars, alt: q('Thanh tỉ lệ khoảng cách xe đèn gần nhận ra: áo tối 25 m, áo sáng 60 m, phản quang 125 m.', 'Proportional bars for low-beam sight: dark 25 m, light 60 m, reflector 125 m.'),
-              text: q('Áo tối 25 m, áo sáng 60 m, phản quang 125 m.', 'Dark 25 m, light 60 m, reflector 125 m.') },
+            { svg: picDistBars, alt: q('Thanh tỉ lệ khoảng cách xe đèn gần nhận ra: áo tối khoảng 25 m, áo sáng khoảng 60 m, phản quang khoảng 125 m.', 'Bars to scale for low-beam sight: dark coat about 25 m, light coat about 60 m, reflector about 125 m.'),
+              text: q('Áo tối khoảng 25 m, áo sáng 60 m, phản quang 125 m.', 'Dark coat about 25 m, light coat 60 m, reflector 125 m.') },
             { svg: picJoints, alt: q('Bạn nhỏ gắn dải phản quang ở chỗ hay cử động để dễ thấy từ nhiều hướng.', 'A child wearing reflective strips on moving spots visible from many angles.'),
               text: q('Gắn phản quang ở chỗ hay cử động để dễ thấy từ nhiều hướng.', 'Place strips on moving spots so cars notice from many angles.') },
-            { svg: picWait, alt: q('Bên trái: chỗ sáng rõ, dễ quan sát. Bên phải: gạch chéo chỗ tối khuất, xe khó thấy.', 'Left: bright open spot, easy to see. Right: crossed out dark hidden spot, hard to spot.'),
-              text: q('Chọn chỗ chờ sáng rõ, thoáng tầm nhìn, tránh chỗ tối khuất.', 'Pick a bright, open waiting spot away from dark blind spots.') }
+            { svg: picWait, alt: q('Bên trái: bạn nhỏ đứng cùng người lớn dưới đèn sáng. Bên phải, bị gạch chéo: bạn nhỏ đứng khuất sau xe tải trong chỗ tối.', 'Left: a child stands with an adult under a bright lamp. Right, crossed out: a child hidden behind a truck in the dark.'),
+              text: q('Chọn chỗ chờ sáng rõ, đi sát lề cùng người lớn.', 'Pick a bright spot, stay by the edge with adults.') }
           ] },
           { type: 'check', question: { id: 's4sn-c2', type: 'mcq', kind: 'explain',
-            prompt: q('Vì sao tài xế thấy dải phản quang rõ từ xa hơn nhiều so với áo trắng?',
-              'Why does a driver spot a reflective strip from much farther away than a plain white shirt?'),
+            prompt: q('Ban ngày bác lái xe thấy áo đen từ rất xa. Vì sao trời tối, xe tới gần mới thấy?',
+              'By day a driver sees a black coat from far away. Why only up close at night?'),
             options: [
-              { text: q('Áo trắng không hắt lại chút ánh sáng nào cả', 'A white shirt bounces back no light at all'),
-                feedback: q('Áo trắng vẫn hắt lại ánh sáng, nhưng hắt toả ra nhiều phía nên lượng về mắt tài xế ít hơn.', 'White shirts do bounce light, just spread in all directions so less reaches the driver.') },
-              { text: q('Dải phản quang hắt phần lớn ánh sáng thẳng về đèn xe', 'The strip sends most light straight back to the car'), correct: true,
-                feedback: q('Chính xác! Ánh sáng tập trung ngược về phía đèn và mắt tài xế nên sáng loá từ rất xa.', 'Yes! Light returns straight toward the headlights and driver, so it shines from afar.') },
-              { text: q('Dải phản quang có pin nhỏ bên trong tự phát đèn', 'The strip hides tiny batteries inside to light up'),
-                feedback: q('Dải phản quang không cần pin và không tự phát sáng, nó chỉ hắt ngược ánh đèn xe.', 'Reflective strips have no batteries; they simply return light from the headlights.') }
+              { text: q('Ban ngày áo đen tự phát sáng nhờ nắng', 'By day the coat glows by itself in the sun'),
+                feedback: q('Áo không tự phát sáng. Nó chỉ hắt lại ánh nắng.', 'The coat makes no light. It only bounces sunlight.') },
+              { text: q('Trời tối, áo chỉ nhận chút ánh đèn xe', 'At night only a little car light reaches it'), correct: true,
+                feedback: q('Đúng rồi. Ít ánh sáng tới áo thì càng ít ánh sáng tới mắt.', 'Right. Less light on the coat means even less light to the eye.') },
+              { text: q('Trời tối, áo đổi sang màu đậm hơn', 'At night the coat turns a darker colour'),
+                feedback: q('Màu áo không đổi. Lượng ánh sáng chiếu vào áo mới đổi.', 'The colour stays the same. The light reaching it changes.') }
             ],
-            explain: q('Áo sáng hắt ánh sáng toả nhiều hướng, còn dải phản quang hắt tập trung ngược về phía đèn xe.', 'Light clothes scatter light widely; reflective strips send it straight back to the headlights.') } },
-          { type: 'callout', kind: 'myth', text: q('**“Áo trắng là đủ.”** Chưa đâu! Theo NTF Thuỵ Điển 2016, đèn gần thấy áo sáng khoảng 60 m, còn phản quang tới 125 m.',
-            '**“White clothes are enough.”** Not quite! Per NTF Sweden 2016, low beams spot light cloth at ~60 m, reflectors at ~125 m.') },
-          { type: 'callout', kind: 'warning', text: q('Xe đạp đi đêm phải có đèn hoặc vật phát sáng (Luật 36/2024/QH15, Điều 20). Khi gặp nguy hiểm, gọi người lớn và số **112**, **114** hoặc **115**.',
-            'Under Vietnam’s Law 36/2024/QH15, Art. 20, bicycles at night must have a light or glowing signal. In danger, alert an adult and call **112**, **114**, or **115**.') }
+            explain: q('Ta thấy vật nhờ ánh sáng từ vật tới mắt. Áo đen hắt lại ít, trời tối lại càng ít.', 'We see things by light coming from them. Black cloth bounces little, and at night even less.') } },
+          { type: 'callout', kind: 'myth', text: q('**“Áo trắng là đủ.”** Chưa đâu! Đèn gần thấy áo sáng từ khoảng 60 m, còn phản quang từ khoảng 125 m.',
+            '**“White clothes are enough.”** Not quite! Low beams spot light clothes from about 60 m, reflectors from about 125 m.') },
+          { type: 'callout', kind: 'warning', text: q('Chỉ gắn dải phản quang chưa đủ: đi buổi tối luôn đi sát lề cùng người lớn, sang đường đúng nơi quy định. Xe đạp đi đêm cần có đèn sáng.',
+            'A reflector alone is not enough: after dark always walk by the edge with an adult and cross properly. Night bikes also need working lights.') }
         ]
       },
 
       summary: {
         figure: { svg: figSummary,
-          alt: q('Ba dải tóm tắt: vật phát sáng khác vật được chiếu sáng; thanh khoảng cách 25 m, 60 m, 125 m theo NTF Thuỵ Điển 2016; gắn phản quang nhiều hướng và chọn chỗ chờ sáng.', 'Three summary bands: light sources vs lit objects; 25 m, 60 m, 125 m bars per NTF Sweden 2016; wear strips for all angles and pick bright open spots.'),
-          caption: q('Ba điều cần nhớ khi đi bộ lúc trời tối.', 'Three key rules for walking after dark.') },
+          alt: q('Bốn ô hình: đèn xe tự sáng còn áo được chiếu sáng; áo tối thấy từ khoảng 25 m, áo sáng khoảng 60 m, phản quang khoảng 125 m; dải phản quang hắt sáng về đèn xe; bạn nhỏ đứng cùng người lớn dưới đèn.', 'Four pictures: headlights glow while a coat is lit; a dark coat is seen from about 25 m, a light one about 60 m, a reflector about 125 m; a strip sends light back to the car; a child stands with an adult under a lamp.'),
+          caption: q('Bốn điều cần nhớ khi đi bộ lúc trời tối.', 'Four things to remember when walking after dark.') },
         keyPoints: [
           { svg: picSource, alt: q('Đèn là vật phát sáng, còn áo và dải phản quang là vật được chiếu sáng.', 'Lamps are light sources; clothes and reflectors are lit objects.'),
             text: q('Đèn tự phát sáng; áo cần đèn chiếu.', 'Lamps make light; clothes need light.') },
           { svg: picBounce, alt: q('Dải phản quang hắt ngược ánh sáng về phía đèn xe.', 'A reflective strip bounces light back to the headlights.'),
             text: q('Phản quang hắt sáng ngược về đèn xe.', 'Reflectors bounce light back to headlights.') },
           { svg: picJoints, alt: q('Gắn phản quang ở chỗ hay cử động để dễ thấy từ nhiều hướng.', 'Reflectors on moving spots visible from many angles.'),
-            text: q('Gắn phản quang ở chỗ dễ thấy.', 'Place strips where beams hit.') },
-          { svg: picWait, alt: q('Chọn chỗ chờ sáng rõ, thoáng tầm nhìn, tránh chỗ tối khuất.', 'Pick a bright, open waiting spot away from dark blind spots.'),
-            text: q('Chờ ở chỗ sáng, thoáng tầm nhìn.', 'Wait in a bright, open spot.') }
+            text: q('Gắn phản quang ở chỗ dễ thấy.', 'Put reflectors where they are easy to see.') },
+          { svg: picWait, alt: q('Chọn chỗ chờ sáng rõ, đi cùng người lớn.', 'Pick a bright spot and stay with adults.'),
+            text: q('Chờ chỗ sáng, đi cùng người lớn.', 'Wait in bright spots with adults.') }
         ],
         links: [
           { lesson: 's3-school-route', note: q('Ở lớp 3 con chọn đường đến trường có vỉa hè; bài này thêm cách giúp xe thấy con khi về muộn lúc trời tối.', 'Grade 3 chose safe routes with sidewalks; this lesson adds how to be seen when walking after dark.') },
@@ -272,17 +270,17 @@
       practice: {
         questions: [
           { id: 's4sn-p1', type: 'mcq', kind: 'find-error',
-            prompt: q('Minh mặc áo xanh đậm đứng bên đường tối và nói: “Tớ thấy đèn xe máy rõ lắm, chắc bác lái xe cũng thấy tớ rồi.” Minh nhầm ở đâu?',
-              'Minh wears a dark blue coat by a dark road and says: “I see the motorbike lamp clearly, so the rider sees me too.” What is Minh’s mistake?'),
+            prompt: q('Bác lái xe khen dải phản quang của Lan sáng rực. Hùng đứng bên đường không thấy sáng, bảo dải hỏng. Hùng nhầm ở đâu?',
+              'A driver says Lan’s reflector shines brightly. Hung, standing by the road, sees no shine and says it is broken. What is wrong?'),
             options: [
-              { text: q('Đèn xe tự phát sáng nên dễ thấy, còn áo tối hắt rất ít sáng', 'Headlights glow bright; dark cloth reflects little'), correct: true,
-                feedback: q('Đúng rồi! Con thấy đèn vì đèn tự phát sáng, không có nghĩa là tài xế đã thấy con trong áo tối.', 'Yes! You see the lamp because it makes light; that does not mean the rider sees your dark coat.') },
-              { text: q('Đèn xe máy chỉ chiếu sang hai bên chứ không chiếu phía trước', 'Motorbike headlights only shine sideways, not ahead'),
-                feedback: q('Đèn xe chiếu về phía trước, nhưng áo tối hắt lại quá ít ánh sáng về mắt người lái.', 'Headlights shine forward, yet dark cloth bounces too little light back to the rider.') },
-              { text: q('Ban đêm mắt người lái xe không thể nhìn thấy bất kì ai', 'At night riders cannot see anyone on the road at all'),
-                feedback: q('Người lái vẫn thấy người đi bộ nếu có đèn đường, áo sáng hoặc dải phản quang.', 'Riders can see pedestrians when there are streetlamps, light clothes or reflectors.') }
+              { text: q('Ánh sáng hắt về phía xe, không về chỗ Hùng', 'Light bounces to the car, not to Hung'), correct: true,
+                feedback: q('Đúng rồi. Chỉ người ở gần đèn xe mới thấy dải sáng rực.', 'Right. Only someone near the headlights sees the bright shine.') },
+              { text: q('Dải chỉ sáng khi Lan đang chạy thật nhanh', 'The strip only shines when Lan runs fast'),
+                feedback: q('Đứng yên dải vẫn hắt sáng khi có đèn chiếu vào.', 'It bounces light even when still, if a lamp shines on it.') },
+              { text: q('Dải cần vài phút mới bắt đầu sáng lên', 'The strip needs a few minutes to light up'),
+                feedback: q('Dải hắt sáng ngay khi đèn chiếu tới, không cần chờ.', 'It bounces light the moment a beam hits it.') }
             ],
-            explain: q('Thấy đèn xe không đồng nghĩa tài xế thấy con, vì đèn tự phát sáng còn con chỉ được chiếu sáng.', 'Seeing headlights does not mean drivers see you: lamps glow, while you only reflect light.') },
+            explain: q('Dải phản quang hắt ánh sáng ngược về nơi phát ra. Người đứng chỗ khác thấy mờ hơn nhiều.', 'A reflector sends light back where it came from. From other places it looks much dimmer.') },
 
           { id: 's4sn-p2', type: 'classify', kind: 'explain',
             prompt: q('Xếp từng vật trên đường buổi tối vào đúng nhóm.', 'Sort each nighttime road item into the right group.'),
@@ -293,50 +291,50 @@
             items: [
               { text: q('Đèn pha ô tô đang bật', 'Car headlights turned on'), bucket: 'src', feedback: q('Đèn pha tự phát ra ánh sáng.', 'Headlights produce their own light.') },
               { text: q('Đèn pin cầm tay đang bật', 'A switched-on torch'), bucket: 'src', feedback: q('Đèn pin tự phát sáng khi bật.', 'A switched-on torch emits light.') },
-              { text: q('Đèn nháy đỏ gắn sau xe đạp', 'A glowing red bike tail light'), bucket: 'src', feedback: q('Đèn nháy có pin tự phát ra ánh sáng.', 'A powered tail light emits its own light.') },
-              { text: q('Dải phản quang trên ba lô', 'Reflective strip on a backpack'), bucket: 'lit', feedback: q('Dải phản quang chỉ hắt lại ánh đèn, không tự phát sáng.', 'A reflector bounces lamp light; it does not glow alone.') },
-              { text: q('Áo khoác màu trắng', 'A white jacket'), bucket: 'lit', feedback: q('Áo trắng chỉ sáng lên khi có đèn chiếu vào.', 'A white jacket is seen only when light hits it.') },
-              { text: q('Biển báo phản quang bên đường', 'A reflective road sign'), bucket: 'lit', feedback: q('Biển báo phản quang hắt lại ánh đèn xe chiếu tới.', 'Reflective signs bounce headlight beams back.') }
+              { text: q('Đèn đường cao áp đang sáng', 'A glowing tall streetlamp'), bucket: 'src', feedback: q('Đèn đường tự phát sáng khi bật điện.', 'A lit streetlamp emits its own light.') },
+              { text: q('Cột mốc trắng bên vệ đường', 'White road marker post'), bucket: 'lit', feedback: q('Cột mốc chỉ thấy rõ khi đèn xe chiếu vào.', 'A marker post is seen only when light shines on it.') },
+              { text: q('Áo mưa màu vàng sáng', 'A bright yellow raincoat'), bucket: 'lit', feedback: q('Áo mưa chỉ sáng lên khi có đèn chiếu vào.', 'A yellow raincoat is seen only when light hits it.') },
+              { text: q('Biển báo giao thông ven đường', 'A roadside traffic sign'), bucket: 'lit', feedback: q('Biển báo hắt lại ánh đèn xe chiếu tới.', 'Traffic signs bounce headlight beams back.') }
             ],
-            explain: q('Đèn đang bật tự phát sáng; áo, ba lô, dải phản quang và biển báo chỉ được chiếu sáng.', 'Switched-on lamps make light; clothes, reflectors and signs are lit objects.') },
+            explain: q('Đèn đang bật tự phát sáng; áo mưa, cột mốc và biển báo chỉ được chiếu sáng.', 'Switched-on lamps make light; raincoats, posts and signs are lit objects.') },
 
           { id: 's4sn-p3', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu tan học lúc 18 giờ và trời đã tối, con đứng chờ mẹ ở cổng trường chỗ nào an toàn nhất?',
               'If school ends at 6 pm and it is already dark, where is the safest spot to wait for Mum?'),
             options: [
-              { text: q('Đứng sát sau đuôi một chiếc ô tô đang đỗ cho đỡ gió', 'Right behind a parked car to block the wind'),
-                feedback: q('Nguy hiểm lắm! Tài xế lùi xe không thấy con đứng phía sau đuôi xe.', 'Dangerous! A reversing driver cannot see you behind the car.') },
-              { text: q('Đứng dưới cột đèn sáng, trên vỉa hè và cách mép đường', 'Under a streetlamp, on the sidewalk back from the curb'), correct: true,
-                feedback: q('Chuẩn rồi! Chỗ sáng trên vỉa hè giúp mẹ và các xe đều thấy con từ xa.', 'Great! Waiting in bright light on the sidewalk lets Mum and drivers see you early.') },
-              { text: q('Đứng dưới lòng đường gần cổng để mẹ tới đón nhanh hơn', 'Step onto the road by the gate so Mum picks you up fast'),
-                feedback: q('Đứng dưới lòng đường lúc trời tối rất dễ bị xe đi qua không thấy kịp.', 'Standing on the road after dark puts you right in the path of cars.') }
+              { text: q('Dưới đèn đường, sát mép lòng đường', 'Under a streetlamp, right at the kerb'),
+                feedback: q('Chỗ sáng nhưng quá sát xe chạy.', 'It is bright but too close to passing cars.') },
+              { text: q('Dưới đèn trong cổng, gần bác bảo vệ', 'Under the gate lamp, near the guard'), correct: true,
+                feedback: q('Đúng rồi. Vừa sáng, vừa xa xe, vừa có người lớn.', 'Right. Bright, away from cars and near an adult.') },
+              { text: q('Trên vỉa hè, phía sau gốc cây to', 'On the sidewalk, behind a big tree'),
+                feedback: q('Xa xe nhưng bị cây che, mẹ và tài xế không thấy con.', 'Away from cars, but hidden from Mum and drivers.') }
             ],
-            explain: q('Lúc trời tối, luôn đứng chờ ở chỗ có đèn sáng, trên vỉa hè và tránh sau xe đang đỗ.', 'After dark, wait under a light on the sidewalk and never behind a parked car.') },
+            explain: q('Chỗ chờ tốt cần đủ ba điều: sáng, xa lòng đường, có người lớn.', 'A good spot has all three: light, distance from the road and an adult.') },
 
           { id: 's4sn-p4', type: 'mcq', kind: 'find-error',
             prompt: q('Lan chỉ dán một miếng phản quang ở mặt sau ba lô rồi bảo: “Vậy xe từ hướng nào tới cũng thấy tớ.” Lan sai ở đâu?',
               'Lan sticks one reflector on the back of her backpack and says: “Now cars from any direction see me.” What is wrong?'),
             options: [
-              { text: q('Xe đi ngược chiều phía trước không chiếu tới mặt sau ba lô', 'Oncoming cars ahead cannot shine light on the back of the bag'), correct: true,
+              { text: q('Xe đi từ phía trước không chiếu tới sau lưng', 'Oncoming cars ahead cannot light up her back'), correct: true,
                 feedback: q('Đúng rồi! Dải phản quang chỉ sáng khi đèn chiếu trúng nó, nên cần gắn cả mặt trước, sau và cổ tay, cổ chân.', 'Yes! A reflector works only where headlights hit it, so wear strips front, back, wrists and ankles.') },
-              { text: q('Dải phản quang dán trên vải ba lô sẽ không thể hắt sáng được', 'Reflective strips stuck on backpack cloth cannot bounce light'),
+              { text: q('Phản quang dán trên vải không hắt sáng được', 'Strips stuck on fabric cannot bounce light'),
                 feedback: q('Dán trên ba lô vẫn hắt sáng tốt nếu có đèn chiếu vào mặt đó.', 'Strips on a backpack work fine whenever headlights shine on that side.') },
-              { text: q('Một miếng phản quang quá nhỏ nên đèn ô tô không chiếu tới', 'One strip is too small for car headlights to ever reach'),
+              { text: q('Một miếng quá nhỏ nên đèn xe không chiếu tới', 'One strip is too tiny for beams to reach'),
                 feedback: q('Vấn đề chính là hướng chiếu: xe đi từ phía trước không chiếu được vào sau lưng con.', 'The main issue is direction: cars coming from ahead do not light up your back.') }
             ],
             explain: q('Cần gắn phản quang cả mặt trước, mặt sau và ở chỗ hay cử động như cổ tay, cổ chân.', 'Wear reflectors on front, back and moving parts like wrists and ankles.') },
 
           { id: 's4sn-p5', type: 'order', kind: 'explain',
-            prompt: q('Con muốn thử ở nhà xem dải trên cặp có phải phản quang thật không. Xếp bốn bước theo đúng thứ tự.',
-              'You want to test at home if a strip on your bag is truly reflective. Put the four steps in order.'),
+            prompt: q('Con muốn thử ở nhà (cùng bố mẹ) xem dải trên cặp có phải phản quang thật không. Xếp bốn bước theo đúng thứ tự.',
+              'You want to test at home (with a parent) if a strip on your bag is truly reflective. Put the four steps in order.'),
             items: [
-              { text: q('Đặt cặp cách vài bước rồi tắt đèn phòng cho tối', 'Set the bag a few steps away and switch off the room light') },
-              { text: q('Cầm đèn pin đưa sát ngang tầm mắt rồi bật đèn', 'Hold the torch right beside your eye and switch it on') },
-              { text: q('Chiếu thẳng tia đèn vào dải trên cặp sách', 'Aim the beam straight at the strip on the bag') },
-              { text: q('Quan sát xem dải có sáng loá ngược về mắt không', 'Watch if the strip shines brightly back at your eye') }
+              { text: q('Đặt cặp lên ghế khi phòng còn sáng', 'Put the bag on a chair while the room is lit') },
+              { text: q('Nhờ bố mẹ tắt đèn phòng', 'Ask a parent to switch off the light') },
+              { text: q('Trong phòng tối, cầm đèn pin ngang tầm mắt chiếu vào cặp', 'In the dark, hold the torch at eye level and shine it on the bag') },
+              { text: q('Nhìn xem dải có sáng rực lên không', 'See whether the strip shines brightly') }
             ],
-            wrongFeedback: q('Tắt đèn phòng và đặt cặp trước, rồi đưa đèn pin sát mắt bật lên, sau đó mới chiếu vào dải và quan sát.', 'Set the bag and switch off the room light first, then hold and switch on the torch by your eye before aiming and observing.'),
-            explain: q('Đưa đèn pin sát mắt mô phỏng vị trí mắt tài xế ngay gần đèn xe.', 'Holding the torch beside your eye mimics a driver sitting right behind the headlights.') }
+            wrongFeedback: q('Con nghĩ xem: việc nào nên làm lúc còn sáng cho khỏi vấp? Muốn thấy dải sáng lên thì phải làm gì trước?', 'Think: which step is safer while you can still see? What must happen before the strip can shine?'),
+            explain: q('Đặt cặp lúc còn sáng cho khỏi vấp, tắt đèn rồi mới chiếu và nhìn. Đèn pin ở ngang tầm mắt giống đèn xe ở gần mắt tài xế. Không chiếu đèn vào mắt ai.', 'Place the bag while it is light so nobody trips; then switch off, shine and look. A torch at eye level is like headlights near the driver. Never shine the torch into anyone’s eyes.') }
         ]
       },
 
@@ -345,47 +343,47 @@
           'Use what you know about light at night to make the safest choices on the way home.'),
         questions: [
           { id: 's4sn-a1', type: 'mcq', kind: 'connect',
-            figure: { svg: picConnect, alt: q('Sơ đồ nối bài Đường đến trường với bài Đi bộ lúc trời tối: so sánh đèn hậu và tấm phản quang.', 'Diagram linking School route with Walking after dark: comparing a tail light and a reflector.') },
-            prompt: q('Nối bài Đường đến trường: 18 giờ 30 trời tối, con cùng bố đi xe đạp qua đoạn đường không có đèn đường. So với tấm phản quang sau yên, vì sao xe đạp cần có thêm đèn hậu đang bật?',
-              'Link to School route: at 6:30 pm after dark, you ride with Dad on an unlit road. Compared with a rear reflector, why does the bike also need a switched-on tail light?'),
+            figure: { svg: picConnect, alt: q('Xe đạp trong đêm: đèn trước bị hỏng, không sáng; đèn hậu màu đỏ ở phía sau đang sáng.', 'A bicycle at night: the front lamp is broken and dark; the red tail light at the back is on.') },
+            prompt: q('Nối bài Đường đến trường: trời tối, đèn trước xe đạp của bố hỏng, đèn hậu còn sáng. Hai bố con nên làm gì?',
+              'Link to School Route: it is dark, Dad’s front bike lamp is broken, the tail light works. What should you both do?'),
             options: [
-              { text: q('Đèn hậu tự phát sáng, còn phản quang cần đèn xe chiếu tới', 'A tail light glows by itself; a reflector needs headlights'), correct: true,
-                feedback: q('Đúng rồi! Đèn hậu là vật phát sáng nên báo hiệu liên tục; tấm phản quang là vật được chiếu sáng, cần có đèn chiếu vào mới hắt sáng.', 'Right! A tail light is a light source that glows on its own; a reflector is a lit object that needs another beam.') },
-              { text: q('Tấm phản quang không hắt lại được ánh sáng từ đèn xe đi phía sau', 'A rear reflector cannot bounce back light from cars behind you'),
-                feedback: q('Tấm phản quang vẫn hắt sáng tốt khi có đèn chiếu tới, nhưng nếu đường tối chưa có đèn chiếu vào thì nó không tự sáng.', 'Reflectors do bounce headlights well, yet in darkness without a beam shining on them they stay dark.') },
-              { text: q('Đèn hậu giúp chiếu sáng rõ mặt đường phía sau để bố nhìn khi đạp', 'A tail light lights up the road behind so Dad can see behind him'),
-                feedback: q('Đèn hậu màu đỏ dùng để xe phía sau nhận ra xe đạp từ xa, không phải để soi đường đi.', 'A red tail light warns drivers behind you from afar; it is not meant to light the road.') }
+              { text: q('Dắt xe trên vỉa hè, tìm chỗ sửa đèn', 'Walk the bike on the sidewalk, get it fixed'), correct: true,
+                feedback: q('Đúng rồi. Thiếu đèn trước thì không thấy đường, xe ngược chiều cũng khó thấy mình.', 'Right. With no front lamp you cannot see the road, and oncoming cars can hardly see you.') },
+              { text: q('Đạp tiếp, vì đèn hậu của xe vẫn sáng tốt', 'Keep riding, since the tail light still works well'),
+                feedback: q('Đèn hậu chỉ báo cho xe phía sau.', 'A tail light only warns traffic behind.') },
+              { text: q('Đạp nhanh hơn để về nhà sớm', 'Ride faster to get home sooner'),
+                feedback: q('Đi nhanh khi không thấy đường càng dễ ngã.', 'Going fast when you cannot see makes a fall more likely.') }
             ],
-            explain: q('Đèn hậu là vật phát sáng (Luật 36/2024/QH15, Điều 20 yêu cầu xe thô sơ đi đêm có đèn hoặc vật phát sáng), còn tấm phản quang chỉ là vật được chiếu sáng.', 'A tail light is a light source (Vietnam’s Law 36/2024/QH15, Art. 20 requires night bikes to have a light or glowing signal), while a reflector is a lit object.') },
+            explain: q('Xe đạp đi đêm cần cả đèn trước và đèn sau.', 'A bike at night needs both a front and a rear light.') },
 
           { id: 's4sn-a2', type: 'mcq', kind: 'real-world',
-            prompt: q('Giả sử đoạn đường quê không đèn cần tài xế thấy con từ ít nhất 80 m. Dựa theo mốc đèn gần (áo tối 25 m, áo sáng 60 m, phản quang 125 m), con chọn gì?',
-              'Suppose an unlit country road needs drivers to spot you at least 80 m away. Using low-beam distances (dark 25 m, light 60 m, reflector 125 m), what do you wear?'),
+            prompt: q('Đường làng tối, An mặc áo trắng, Bình mặc áo đen. Giả sử xe cần 45 m để dừng. Tài xế khó nhận ra ai kịp lúc?',
+              'On a dark lane An wears white, Binh black. Suppose a car needs 45 m to stop. Whom can the driver hardly notice in time?'),
             options: [
-              { text: q('Mặc áo khoác màu trắng là đủ vì áo sáng trông rất nổi', 'A plain white coat is enough because light clothes stand out'),
-                feedback: q('Áo sáng chỉ khoảng 60 m, vẫn nhỏ hơn 80 m nên chưa đủ xa cho đoạn đường này.', 'Light clothes reach ~60 m, still under 80 m, so not far enough here.') },
-              { text: q('Mặc áo có dải phản quang để xe thấy từ khoảng 125 m', 'Clothes with reflective strips so cars see you at ~125 m'), correct: true,
-                feedback: q('Chính xác! 125 m lớn hơn 80 m, cho tài xế đủ khoảng cách để nhận ra con.', 'Spot on! 125 m is well past 80 m, giving drivers plenty of room to see you.') },
-              { text: q('Mặc áo tối màu rồi đi thật sát mép đường bên phải', 'Wear dark clothes and walk very close to the road edge'),
-                feedback: q('Áo tối chỉ thấy ở khoảng 25 m, quá gần so với 80 m nên rất không an toàn.', 'Dark clothes are seen at ~25 m, far too close compared with 80 m.') }
+              { text: q('Cả bạn An và bạn Bình', 'Both An and Binh'),
+                feedback: q('Áo trắng thấy từ khoảng 60 m, còn hơn 45 m. Con xem lại áo đen.', 'White is seen from about 60 m, more than 45 m. Check black again.') },
+              { text: q('Chỉ bạn Bình', 'Only Binh'), correct: true,
+                feedback: q('Đúng rồi. Áo đen khoảng 25 m mới thấy, ít hơn 45 m.', 'Right. Black is seen only from about 25 m, less than 45 m.') },
+              { text: q('Không bạn nào cả', 'Neither of them'),
+                feedback: q('Con so khoảng 25 m với 45 m xem tài xế có thấy kịp không.', 'Compare about 25 m with 45 m. Can the driver notice in time?') }
             ],
-            explain: q('So với mốc 80 m, chỉ dải phản quang (khoảng 125 m) giúp tài xế nhận ra con từ đủ xa.', 'Against an 80 m need, only reflective strips (~125 m) give drivers enough distance.') },
+            explain: q('25 m < 45 m < 60 m. Áo trắng chỉ dư khoảng 15 m, nên cả hai vẫn cần phản quang và đi cùng người lớn.', '25 m < 45 m < 60 m. White leaves only about 15 m to spare, so both still need reflectors and an adult.') },
 
           { id: 's4sn-a3', type: 'mcq', kind: 'real-world',
-            prompt: q('Nam sắp đi bộ học thêm lúc 18 giờ 30 và chỉ nhắn: “Tớ mặc áo khoác trắng rồi.” Đã đủ thông tin để yên tâm đi chưa?',
-              'Nam is walking to class at 6:30 pm and texts only: “I put on a white jacket.” Is that enough information to feel safe?'),
+            prompt: q('Trời tối, Nam nhắn: “Tớ mặc áo trắng rồi, tớ đi bộ sang nhà cậu đây.” Con nhắn lại thế nào?',
+              'It is dark. Nam texts: “I am wearing white, so I am walking over now.” What do you text back?'),
             options: [
-              { text: q('Đủ rồi, áo trắng lúc nào cũng an toàn nhất ban đêm', 'Enough, because a white jacket is always safest at night'),
-                feedback: q('Chưa đủ đâu! Áo trắng chỉ thấy ở khoảng 60 m và ta chưa biết đường có đèn hay Nam có phản quang không.', 'Not enough! White coats show at ~60 m, and we do not know if the road is lit or if Nam has reflectors.') },
-              { text: q('Chưa đủ thông tin: cần biết đường có đèn và áo có phản quang không', 'Not enough info: check if the road is lit and if he has reflectors'), correct: true,
-                feedback: q('Chuẩn xác! Cần hỏi thêm về đèn đường, dải phản quang hai mặt và có người lớn đi cùng không.', 'Exact! Check street lighting, reflectors on both sides, and whether an adult walks with him.') },
-              { text: q('Chắc chắn nguy hiểm, buổi tối không ai được mặc áo trắng', 'Definitely unsafe; nobody should wear white after dark'),
-                feedback: q('Áo trắng tốt hơn áo tối, nhưng ta cần thêm thông tin về đèn đường và dải phản quang để quyết định.', 'White is better than dark, yet we still need to know about streetlamps and reflectors.') }
+              { text: q('Ừ, áo trắng thì xe thấy từ xa rồi', 'OK, cars see white from far away'),
+                feedback: q('Áo trắng thấy từ khoảng 60 m, vẫn chưa đủ an toàn.', 'White is seen from about 60 m, which is still not enough.') },
+              { text: q('Nhờ bố mẹ đưa sang, đeo phản quang nhé', 'Ask a parent to bring you, wear a reflector'), correct: true,
+                feedback: q('Đúng rồi. Trời tối cần cả người lớn và phản quang.', 'Right. After dark Nam needs both an adult and a reflector.') },
+              { text: q('Đi sát lề và đi nhanh lên cho đỡ tối nhé', 'Keep to the edge and hurry before it gets darker'),
+                feedback: q('Đi sát lề là đúng, nhưng một mình lúc trời tối vẫn nguy hiểm.', 'Keeping to the edge is right, but going alone after dark is still risky.') }
             ],
-            explain: q('Khi chưa biết đủ điều kiện ánh sáng trên đường và đồ phản quang, hãy hỏi và kiểm tra thêm trước khi đi.', 'When road lighting and reflector details are missing, check more before heading out.') }
+            explain: q('Áo trắng giúp một phần. Đi buổi tối vẫn cần người lớn và phản quang.', 'White clothes help a little. Walking after dark still needs an adult and a reflector.') }
         ],
-        mission: q('**Thử ở nhà (cùng bố mẹ):**\n1. Mang áo khoác, cặp sách và một vật có dải phản quang vào phòng tối.\n2. Cầm đèn pin sát ngang mắt rồi chiếu lần lượt vào từng món, so độ sáng hắt lại.\n3. Kiểm tra cặp và áo đi học mùa đông của con xem đã có dải phản quang ở cả mặt trước và mặt sau chưa.',
-          '**Try at home (with a parent):**\n1. Bring a coat, school bag and a reflective strip into a dark room.\n2. Hold a torch right beside your eye and shine it on each item to compare brightness.\n3. Check if your winter coat and bag have reflectors on both front and back.')
+        mission: q('**Thử ở nhà (cùng bố mẹ):**\n1. Khi phòng còn sáng, đặt áo khoác, cặp sách và một vật có dải phản quang lên ghế, rồi nhờ bố mẹ tắt đèn.\n2. Cầm đèn pin ngang tầm mắt, chiếu lần lượt vào từng món và so độ sáng. Không chiếu đèn vào mắt ai.\n3. Xem cặp và áo đi học của con đã có dải phản quang ở cả mặt trước và mặt sau chưa.',
+          '**Try at home (with a parent):**\n1. While the room is lit, put a coat, a school bag and something with a reflective strip on a chair; then ask a parent to switch off the light.\n2. Hold a torch at eye level, shine it on each item and compare the brightness. Never shine the torch into anyone’s eyes.\n3. Check if your coat and bag have reflectors on both front and back.')
       },
 
       review: {
