@@ -1,5 +1,6 @@
 /* [Opus] m6-gcd-lcm widgets: "two-beats" = two lamps blinking every a and b seconds on a time line (common multiples, LCM)
  * and two ribbons cut into equal pieces (common divisors, GCD), with the prime-factor way of finding both.
+ * The child predicts first: only the first guess of a pair counts, and the drawing shows nothing that has not happened yet.
  * Pure model: KL.widgets['m6-gcd-lcm/two-beats'].model (no DOM; unit tests in tests/m6-gcd-lcm.test.js).
  */
 (function (root) {
@@ -12,9 +13,39 @@
   function joinEn(list) { return list.join(', '); }
 
   var model = {
-    /** Numbers the lamps can blink with (seconds) and the ribbon lengths (cm) the child can pick. */
-    BEATS: [2, 3, 4, 5, 6, 8, 9, 10, 12, 15],
-    LENGTHS: [8, 12, 18, 20, 24, 30, 36],
+    /** Lamp pairs (seconds) with three guesses for the first shared blink. No pair is used in a question of the lesson. */
+    LAMPS: [
+      { key: '9-12', a: 9, b: 12, guesses: [21, 36, 108] },
+      { key: '6-15', a: 6, b: 15, guesses: [21, 90, 30] },
+      { key: '5-8', a: 5, b: 8, guesses: [40, 13, 1] },
+      { key: '3-11', a: 3, b: 11, guesses: [33, 14, 1] }
+    ],
+    /** Ribbon pairs (cm): guesses for the longest piece, and ways of writing the GCD as [prime, power] lists. */
+    RIBBONS: [
+      { key: '18-27', a: 18, b: 27, guesses: [9, 3, 6], ways: [[[3, 3]], [[3, 2]], [[2, 1], [3, 3]]] },
+      { key: '24-32', a: 24, b: 32, guesses: [4, 8, 6], ways: [[[2, 3]], [[2, 5]], [[2, 3], [3, 1]]] },
+      { key: '10-25', a: 10, b: 25, guesses: [2, 10, 5], ways: [[[5, 2]], [[2, 1], [5, 2]], [[5, 1]]] }
+    ],
+    /** The time line always shows 80 seconds, so its length gives no hint; every lamp pair meets at least twice. */
+    SPAN: 80,
+
+    /** First guesses of a group of cases: only the first guess of a case counts. */
+    book: function (keys) { return { keys: keys, state: {}, guess: {}, seen: {} }; },
+    bookOpen: function (b, key) { return !b.state[key]; },
+    /** Notes the first guess (null: the result was seen without a guess). A right one opens the other missed cases again. */
+    bookPut: function (b, key, guess, ok) {
+      if (b.state[key]) return false;
+      b.state[key] = ok ? 'right' : 'used'; b.guess[key] = guess;
+      if (ok) model.bookReopen(b, key);
+      return true;
+    },
+    bookReopen: function (b, but) {
+      b.keys.forEach(function (k) { if (k !== but && b.state[k] === 'used') { delete b.state[k]; delete b.guess[k]; delete b.seen[k]; } });
+    },
+    /** Every case is used up and at least one was missed: a new round is needed. */
+    bookSpent: function (b) {
+      return b.keys.every(function (k) { return b.state[k]; }) && b.keys.some(function (k) { return b.state[k] === 'used'; });
+    },
 
     /** Greatest common divisor (Euclid). gcd(a, 0) = a. */
     gcd: function (a, b) {
@@ -124,235 +155,320 @@
       var l = model.lcm(a, b);
       return (Math.floor(t / l) + 1) * l;
     },
-    /** Length of the time line: at least 2 rounds of the LCM (and about 24 s), one round when the LCM is 60 or more. */
-    axisEnd: function (a, b) {
-      var l = model.lcm(a, b);
-      return l >= 60 ? l : l * Math.max(2, Math.ceil(24 / l));
+    /** What the first shared blink says about a and b: equal lamps, coprime numbers, one a multiple of the other, or a shared divisor. */
+    meetText: function (a, b) {
+      var l = model.lcm(a, b), g = model.gcd(a, b), p = '(' + a + ', ' + b + ')';
+      if (a === b) return { vi: 'Hai đèn nháy như nhau nên lần nào cũng cùng nháy: BCNN' + p + ' = ' + l + '.', en: 'The lamps blink alike, so they are together every time: LCM' + p + ' = ' + l + '.' };
+      if (g === 1) return { vi: 'BCNN' + p + ' = ' + l + ', đúng bằng ' + a + ' · ' + b + ', vì ' + a + ' và ' + b + ' chỉ có ước chung là 1.', en: 'LCM' + p + ' = ' + l + ', exactly ' + a + ' · ' + b + ', because 1 is the only common divisor of ' + a + ' and ' + b + '.' };
+      if (l === a || l === b) return { vi: 'BCNN' + p + ' = ' + l + ', vì ' + l + ' đã là bội của ' + Math.min(a, b) + '.', en: 'LCM' + p + ' = ' + l + ', because ' + l + ' is already a multiple of ' + Math.min(a, b) + '.' };
+      return { vi: 'BCNN' + p + ' = ' + l + ', nhỏ hơn ' + a + ' · ' + b + ' = ' + (a * b) + ', vì ' + a + ' và ' + b + ' có ước chung ' + g + '.', en: 'LCM' + p + ' = ' + l + ', less than ' + a + ' · ' + b + ' = ' + (a * b) + ', because ' + a + ' and ' + b + ' share the divisor ' + g + '.' };
     }
   };
 
   function twoBeats(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi, C = S.colors;
     var RED = '#dc2626', RED_SOFT = '#fecaca', GREEN = '#16a34a', GREEN_SOFT = '#bbf7d0', GOLD = '#f59e0b', BLUE = '#2563eb';
-    var st = { view: 'mult', a: 4, b: 6, t: 0, ra: 12, rb: 18, piece: 0, found: [], facts: false };
-    KL.ui.addStyle('m6-gcd-lcm', '.gl6-lab .wk-seg button{min-height:44px;min-width:44px}.gl6-pane[hidden]{display:none}' +
+    function keys(list) { return list.map(function (c) { return c.key; }); }
+    var st = { view: 'mult', lamp: model.LAMPS[0], t: 0, rib: model.RIBBONS[0], piece: 0, found: [], facts: false };
+    var books = { lamp: model.book(keys(model.LAMPS)), rib: model.book(keys(model.RIBBONS)), way: model.book(keys(model.RIBBONS)) };
+    var ticked = {};
+    function done(id) { if (!ticked[id]) { ticked[id] = true; ctx.done(id); } }
+    KL.ui.addStyle('m6-gcd-lcm', '.gl6-lab .wk-seg button{min-height:46px;min-width:46px}.gl6-pane[hidden],.gl6-facts[hidden],.gl6-rest[hidden]{display:none}' +
       '.gl6-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.6rem;align-items:flex-end}' +
-      '.gl6-lab .wk-btn{min-height:46px}.gl6-facts{margin:.5rem 0 0;padding:.5rem .9rem;border-radius:12px;background:var(--soft);font-weight:700;line-height:1.5}' +
-      '.gl6-facts[hidden]{display:none}.gl6-facts div{margin:.15rem 0}');
+      '.gl6-lab .wk-btn{min-height:46px}.gl6-pane svg{display:block;width:100%;max-width:560px;height:auto}' +
+      '.gl6-ask{margin-top:.6rem;padding:.6rem .8rem;border-radius:12px;border:2px solid #c2410c;background:#fff7ed;color:#1e293b}' +
+      '.gl6-ask .wk-label{color:#1e293b}.gl6-ask .wk-seg button{min-width:60px;font-size:1.1rem}.gl6-ask button[aria-disabled="true"]{cursor:default}' +
+      '.gl6-ask button[aria-disabled="true"][aria-pressed="false"]{opacity:.5}.gl6-note{margin-top:.4rem;font-weight:700}' +
+      '.gl6-facts{margin:.5rem 0 0;padding:.5rem .9rem;border-radius:12px;background:var(--soft);font-weight:700;line-height:1.5}.gl6-facts .bi{display:block;margin:.15rem 0}.gl6-facts button .bi{display:inline;margin:0}');
     var wrap = h('div.gl6-lab');
     host.appendChild(wrap);
 
+    /* ---------- small helpers ---------- */
+    function same(s) { return { vi: String(s), en: String(s) }; }
+    function join(a, b) { return { vi: a.vi + ' ' + b.vi, en: a.en + ' ' + b.en }; }
+    function say(box, m) { KL.ui.clear(box).appendChild(bi(m)); }
+    /** A row of choice buttons that stay the same elements, so the keyboard focus is kept. */
     function seg(label, options, get, set, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role });
-      function draw() {
-        KL.ui.clear(box);
-        options().forEach(function (o) {
-          box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value),
-            onclick: function () { set(o.value); draw(); } }, bi(o.label)));
-        });
-      }
+      var box = h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': KL.i18n.plain(label) });
+      var btns = options.map(function (o) {
+        var b = h('button', { type: 'button', 'data-value': String(o.value), onclick: function () { set(o.value); draw(); } }, bi(o.label));
+        box.appendChild(b);
+        return b;
+      });
+      function draw() { btns.forEach(function (b, i) { b.setAttribute('aria-pressed', get() === options[i].value ? 'true' : 'false'); }); }
       draw();
-      var g = h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
-      g.redraw = draw;
-      return g;
+      return h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
     }
-    function nums(list) { return function () { return list.map(function (n) { return { value: n, label: { vi: String(n), en: String(n) } }; }); }; }
     function btn(label, role, fn) { return h('button.wk-btn', { type: 'button', 'data-role': role, onclick: fn }, bi(label)); }
-    function text(x, y, s, size, fill, weight, anchor) {
-      return el('text', { x: x, y: y, 'text-anchor': anchor || 'middle', 'font-size': size, 'font-weight': weight || 800, fill: fill || C.ink, text: String(s) });
+    function text(x, y, s, size, fill, anchor) {
+      return el('text', { x: x, y: y, 'text-anchor': anchor || 'middle', 'font-size': size, 'font-weight': 800, fill: fill || C.ink, text: String(s) });
     }
+    function line(x1, y1, x2, y2, color, w, dash) {
+      var a = { x1: x1, y1: y1, x2: x2, y2: y2, stroke: color, 'stroke-width': w, 'stroke-linecap': 'round' };
+      if (dash) a['stroke-dasharray'] = dash;
+      return el('line', a);
+    }
+    function pairs(list, unit) {
+      return list.map(function (c) { return { value: c.key, label: { vi: c.a + ' và ' + c.b + ' ' + unit, en: c.a + ' and ' + c.b + ' ' + unit } }; });
+    }
+    function pick(list, key) { return list.filter(function (c) { return c.key === key; })[0]; }
+    /** The box with three guesses and one line about the state of this case. */
+    function guessBox(label, role, book, current, values, answer, show, texts) {
+      var box = h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': KL.i18n.plain(label) });
+      var note = h('div.gl6-note', { 'aria-live': 'polite', 'data-role': role + '-note' });
+      var btns = [0, 1, 2].map(function (i) {
+        var b = h('button', { type: 'button', onclick: function () {
+          var c = current();
+          if (!model.bookPut(book, c.key, i, values(c)[i] === answer(c))) return;   // only the first guess counts
+          texts.after();
+        } });
+        box.appendChild(b);
+        return b;
+      });
+      function draw() {
+        var c = current(), g = book.guess[c.key], open = model.bookOpen(book, c.key);
+        btns.forEach(function (b, i) {
+          var v = show(values(c)[i]);
+          KL.ui.clear(b).appendChild(bi(same(v)));
+          b.setAttribute('data-value', v);
+          b.setAttribute('aria-pressed', g === i ? 'true' : 'false');
+          b.setAttribute('aria-disabled', open ? 'false' : 'true');
+        });
+        say(note, open ? texts.open : !book.seen[c.key] ? texts.check(show(values(c)[g]))
+          : book.state[c.key] === 'right' ? { vi: 'Con đoán đúng ngay lần đầu.', en: 'You were right first time.' }
+            : join(g === null ? { vi: 'Con chưa đoán nên lượt này không tính.', en: 'You did not predict, so this one does not count.' }
+              : { vi: 'Con đoán ' + show(values(c)[g]) + ', chưa đúng.', en: 'You predicted ' + show(values(c)[g]) + ', not right.' },
+            model.bookSpent(book) ? { vi: 'Con bấm “Làm lại” để có lượt đoán mới.', en: 'Press “Start again” for new guesses.' }
+              : { vi: 'Đoán đúng ngay ở cặp khác thì cặp này mở lại.', en: 'Be right first time at another pair and this pair opens again.' }));
+      }
+      return { node: h('div.gl6-ask', null, [h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]), note]), draw: draw };
+    }
+    /** The result of this case is on screen now. Without a guess before it, the case is used up. */
+    function reveal(book, key) { model.bookPut(book, key, null, false); book.seen[key] = true; }
+    function verdict(book, key) {
+      return book.guess[key] === null ? null : book.state[key] === 'right' ? { vi: 'Con đoán đúng.', en: 'Your prediction is right.' } : { vi: 'Con đoán chưa đúng.', en: 'Your prediction is not right.' };
+    }
+    function withVerdict(book, key, m) { var v = verdict(book, key); return v ? join(v, m) : m; }
+    function newRound(book) { if (model.bookSpent(book)) model.bookReopen(book); }
 
-    wrap.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn cách xem', en: 'View' }, function () { return [
+    wrap.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn cách xem', en: 'View' }, [
       { value: 'mult', label: { vi: 'Hai đèn nháy (bội chung)', en: 'Two blinking lamps (common multiples)' } },
       { value: 'div', label: { vi: 'Cắt hai dải ruy băng (ước chung)', en: 'Cut two ribbons (common divisors)' } }
-    ]; }, function () { return st.view; }, function (v) { st.view = v; show(); }, 'view')]));
-
-    /* the prime-factor way, shared by both views */
-    var facts = h('div.gl6-facts', { 'data-role': 'facts', hidden: true });
-    function drawFacts() {
-      var a = st.view === 'mult' ? st.a : st.ra, b = st.view === 'mult' ? st.b : st.rb, r = model.byFactors(a, b);
-      KL.ui.clear(facts);
-      r.steps.forEach(function (s) { facts.appendChild(bi(s, 'div')); });
-      facts.hidden = !st.facts;
-    }
-    function factsBtn() {
-      return btn({ vi: 'Cách tính bằng thừa số nguyên tố', en: 'Use prime factors' }, 'facts-btn', function () {
-        st.facts = !st.facts; drawFacts(); if (st.facts) ctx.done('factors');
-      });
-    }
+    ], function () { return st.view; }, function (v) { st.view = v; showView(); }, 'view')]));
 
     /* ---------- MULTIPLES: two lamps blink every a and every b seconds ---------- */
     var multPane = h('div.gl6-pane');
-    var multSvg = S.create(640, 300, { alt: { vi: 'Hai đèn nháy trên một trục thời gian, đèn đỏ ở các bội của số thứ nhất, đèn xanh ở các bội của số thứ hai',
-      en: 'Two lamps on a time line: the red one blinks at multiples of the first number, the green one at multiples of the second' } });
+    var multSvg = S.create(400, 214, { alt: { vi: 'Hai đèn nháy trên một trục thời gian, chỉ vẽ những lần đã nháy: đèn đỏ ở hàng trên, đèn xanh ở hàng dưới',
+      en: 'Two lamps on a time line, showing only the blinks so far: the red lamp above, the green lamp below' } });
+    multSvg.setAttribute('data-role', 'mult-svg');
     var multOut = h('div.wk-readout', { 'data-role': 'mult-out' });
     var multMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-    function setPair(key) { return function (v) { st[key] = v; st.t = 0; drawMult(); }; }
+    var lampAsk = guessBox({ vi: 'Đoán giây đầu tiên cùng nháy (BCNN)', en: 'Predict the first shared blink (LCM)' }, 'guess-lcm', books.lamp, function () { return st.lamp; },
+      function (c) { return c.guesses; }, function (c) { return model.lcm(c.a, c.b); }, String, {
+        open: { vi: 'Con đoán trước rồi mới cho đèn nháy.', en: 'Predict first, then let the lamps blink.' },
+        check: function (v) { return { vi: 'Con đoán ' + v + ' giây. Bấm “Nhịp tiếp theo” để kiểm chứng.', en: 'You predicted ' + v + ' seconds. Press “Next blink” to check.' }; },
+        after: function () { drawMult(); }
+      });
+    multPane.appendChild(h('div.gl6-row', null, [seg({ vi: 'Đèn đỏ và đèn xanh nháy mỗi …', en: 'Red and green lamps blink every ...' }, pairs(model.LAMPS, 's').map(function (o) {
+      return { value: o.value, label: { vi: o.label.vi.replace(/ s$/, ' giây'), en: o.label.en } };
+    }), function () { return st.lamp.key; }, function (k) { newRound(books.lamp); st.lamp = pick(model.LAMPS, k); st.t = 0; drawMult(); }, 'lamps')]));
     multPane.appendChild(multSvg);
+    multPane.appendChild(lampAsk.node);
     multPane.appendChild(h('div.gl6-row', null, [
-      seg({ vi: 'Đèn đỏ nháy mỗi … giây', en: 'Red lamp blinks every … s' }, nums(model.BEATS), function () { return st.a; }, setPair('a'), 'a'),
-      seg({ vi: 'Đèn xanh nháy mỗi … giây', en: 'Green lamp blinks every … s' }, nums(model.BEATS), function () { return st.b; }, setPair('b'), 'b')
+      btn({ vi: 'Nhịp tiếp theo', en: 'Next blink' }, 'next', function () { step(model.nextBeat(st.lamp.a, st.lamp.b, st.t)); }),
+      btn({ vi: 'Tới lần cùng nháy', en: 'Jump to blinking together' }, 'together', function () { step(model.nextTogether(st.lamp.a, st.lamp.b, st.t)); }),
+      btn({ vi: 'Làm lại', en: 'Start again' }, 'reset', function () { newRound(books.lamp); st.t = 0; drawMult(); })
     ]));
-    multPane.appendChild(h('div.gl6-row', null, [
-      btn({ vi: 'Nhịp tiếp theo', en: 'Next blink' }, 'next', function () { step(model.nextBeat(st.a, st.b, st.t)); }),
-      btn({ vi: 'Tới lần cùng nháy', en: 'Jump to blinking together' }, 'together', function () { step(model.nextTogether(st.a, st.b, st.t)); }),
-      btn({ vi: 'Làm lại', en: 'Start again' }, 'reset', function () { st.t = 0; drawMult(); })
-    ]));
-    multPane.appendChild(multOut); multPane.appendChild(multMsg);
+    multPane.appendChild(multMsg); multPane.appendChild(multOut);
 
     function step(t) {
-      var end = model.axisEnd(st.a, st.b);
-      st.t = t > end ? 0 : t;
-      drawMult();
-      var l = model.lcm(st.a, st.b);
-      if (st.t === l && st.a !== st.b) {
-        ctx.done('lcm');
-        if (model.coprime(st.a, st.b)) ctx.done('coprime');
+      var c = st.lamp, l = model.lcm(c.a, c.b);
+      st.t = t > model.SPAN ? 0 : t;
+      if (st.t >= l) {
+        reveal(books.lamp, c.key);
+        if (books.lamp.state[c.key] === 'right') done(model.coprime(c.a, c.b) ? 'coprime' : 'lcm');
       }
+      drawMult();
     }
 
     function drawMult() {
-      var a = st.a, b = st.b, t = st.t, N = model.axisEnd(a, b), l = model.lcm(a, b), g = model.gcd(a, b);
-      var X0 = 120, X1 = 610, YA = 70, YB = 170, YAX = 232, unit = (X1 - X0) / N;
+      var a = st.lamp.a, b = st.lamp.b, t = st.t, N = model.SPAN, l = model.lcm(a, b);
+      var X0 = 84, X1 = 376, YA = 56, YB = 118, YAX = 164, unit = (X1 - X0) / N, i;
       var x = function (v) { return +(X0 + v * unit).toFixed(2); };
-      var on = model.lit(a, b, t), i;
+      var on = model.lit(a, b, t), bc = model.commonMultiples(a, b, t);
       S.clear(multSvg);
-      /* the current second (drawn first: the gold guide of the LCM stays visible on top) */
-      multSvg.appendChild(el('path', { d: 'M' + x(t) + ',' + (YA - 34) + ' L' + x(t) + ',' + (YAX - 4), stroke: BLUE, 'stroke-width': 3 }));
-      multSvg.appendChild(el('path', { d: 'M' + (x(t) - 9) + ',' + (YA - 44) + ' L' + (x(t) + 9) + ',' + (YA - 44) + ' L' + x(t) + ',' + (YA - 32) + ' Z', fill: BLUE }));
-      /* common multiples: dashed guides from the red row down to the axis (only the ones already reached are strong) */
-      model.commonMultiples(a, b, N).forEach(function (m) {
-        if (m === 0) return;
-        var done = m <= t;
-        multSvg.appendChild(el('path', { d: 'M' + x(m) + ',' + (YA - 22) + ' L' + x(m) + ',' + YAX, stroke: m === l && done ? GOLD : C.line,
-          'stroke-width': m === l && done ? 5 : 2.5, 'stroke-dasharray': '7 6', opacity: done ? 1 : 0.45 }));
+      /* the current second */
+      multSvg.appendChild(line(x(t), YA - 30, x(t), YAX, BLUE, 3));
+      multSvg.appendChild(el('path', { d: 'M' + (x(t) - 9) + ',' + (YA - 44) + ' L' + (x(t) + 9) + ',' + (YA - 44) + ' L' + x(t) + ',' + (YA - 30) + ' Z', fill: BLUE }));
+      /* shared blinks so far: a dashed guide, a mark and the number on the axis */
+      bc.forEach(function (m) { if (m) multSvg.appendChild(line(x(m), YA, x(m), YAX, m === l ? GOLD : '#94a3b8', m === l ? 5 : 3, '7 6')); });
+      multSvg.appendChild(line(X0, YAX, X1 + 12, YAX, C.ink, 3));
+      multSvg.appendChild(el('path', { d: 'M' + (X1 + 4) + ',' + (YAX - 7) + ' L' + (X1 + 13) + ',' + YAX + ' L' + (X1 + 4) + ',' + (YAX + 7), fill: 'none', stroke: C.ink, 'stroke-width': 3 }));
+      bc.forEach(function (m) {
+        multSvg.appendChild(line(x(m), YAX - 7, x(m), YAX + 7, C.ink, 3));
+        multSvg.appendChild(text(x(m), YAX + 32, m, 24, m === l ? '#b45309' : C.ink));
       });
-      /* time axis */
-      multSvg.appendChild(el('path', { d: 'M' + X0 + ',' + YAX + ' L' + (X1 + 14) + ',' + YAX, stroke: C.ink, 'stroke-width': 3 }));
-      multSvg.appendChild(el('path', { d: 'M' + (X1 + 4) + ',' + (YAX - 7) + ' L' + (X1 + 16) + ',' + YAX + ' L' + (X1 + 4) + ',' + (YAX + 7), fill: 'none', stroke: C.ink, 'stroke-width': 3 }));
-      model.commonMultiples(a, b, N).forEach(function (m) {
-        multSvg.appendChild(el('path', { d: 'M' + x(m) + ',' + (YAX - 8) + ' L' + x(m) + ',' + (YAX + 8), stroke: C.ink, 'stroke-width': 3 }));
-        multSvg.appendChild(text(x(m), YAX + 40, m, 28, m === l && t >= l ? '#b45309' : C.ink));
-      });
-      /* the beats of each lamp: filled once played, hollow ahead */
+      /* the blinks of each lamp so far; nothing is drawn ahead */
       [[a, YA, RED, RED_SOFT], [b, YB, GREEN, GREEN_SOFT]].forEach(function (row) {
-        multSvg.appendChild(el('path', { d: 'M' + X0 + ',' + row[1] + ' L' + X1 + ',' + row[1], stroke: row[3], 'stroke-width': 4 }));
-        model.multiples(row[0], N).forEach(function (m) {
-          var played = m <= t;
-          multSvg.appendChild(el('circle', { cx: x(m), cy: row[1], r: 8, fill: played ? row[2] : '#fff', stroke: row[2], 'stroke-width': 3, 'data-role': 'beat' }));
+        multSvg.appendChild(line(X0, row[1], X1, row[1], row[3], 4));
+        model.multiples(row[0], t).forEach(function (m) {
+          multSvg.appendChild(el('circle', { cx: x(m), cy: row[1], r: 4.5, fill: row[2], stroke: row[2], 'stroke-width': 1, 'data-role': 'beat' }));
         });
       });
-      /* the two lamps (lit when they blink at this second; both lit at 0, the start) */
-      var litA = t === 0 || on.a, litB = t === 0 || on.b;
-      [[YA, litA, RED, RED_SOFT, a], [YB, litB, GREEN, GREEN_SOFT, b]].forEach(function (L) {
+      /* the two lamps (both lit at 0, the start) */
+      [[YA, t === 0 || on.a, RED, RED_SOFT, a], [YB, t === 0 || on.b, GREEN, GREEN_SOFT, b]].forEach(function (L) {
         if (L[1]) for (i = 0; i < 8; i++) {
-          var p0 = S.polar(48, L[0], 34, i * 45), p1 = S.polar(48, L[0], 46, i * 45);
-          multSvg.appendChild(el('path', { d: 'M' + p0.x.toFixed(1) + ',' + p0.y.toFixed(1) + ' L' + p1.x.toFixed(1) + ',' + p1.y.toFixed(1), stroke: L[2], 'stroke-width': 4, 'stroke-linecap': 'round' }));
+          var p0 = S.polar(38, L[0], 24, i * 45), p1 = S.polar(38, L[0], 30, i * 45);
+          multSvg.appendChild(line(p0.x.toFixed(1), p0.y.toFixed(1), p1.x.toFixed(1), p1.y.toFixed(1), L[2], 4));
         }
-        multSvg.appendChild(el('circle', { cx: 48, cy: L[0], r: 28, fill: L[1] ? L[2] : L[3], stroke: L[2], 'stroke-width': 3, 'data-role': 'lamp', 'data-lit': L[1] ? 'yes' : 'no' }));
-        multSvg.appendChild(text(48, L[0] + 10, L[4], 28, L[1] ? '#fff' : C.ink));
+        multSvg.appendChild(el('circle', { cx: 38, cy: L[0], r: 20, fill: L[1] ? L[2] : L[3], stroke: L[2], 'stroke-width': 3, 'data-role': 'lamp', 'data-lit': L[1] ? 'yes' : 'no' }));
+        multSvg.appendChild(text(38, L[0] + 8, L[4], 23, L[1] ? '#fff' : C.ink));
       });
 
       KL.ui.clear(multOut);
-      var ma = model.multiples(a, N).filter(function (m) { return m <= t; }), mb = model.multiples(b, N).filter(function (m) { return m <= t; });
-      var bc = model.commonMultiples(a, b, t);
-      multOut.appendChild(bi({ vi: 'Giây thứ ' + t, en: 'Second ' + t }, 'span', 'wk-value'));
-      multOut.appendChild(bi({ vi: 'Bội của ' + a + ': ' + joinVi(ma) + '; …', en: 'Multiples of ' + a + ': ' + joinEn(ma) + ', …' }, 'span', 'wk-value'));
-      multOut.appendChild(bi({ vi: 'Bội của ' + b + ': ' + joinVi(mb) + '; …', en: 'Multiples of ' + b + ': ' + joinEn(mb) + ', …' }, 'span', 'wk-value'));
-      multOut.appendChild(bi({ vi: 'Bội chung: ' + joinVi(bc) + '; …', en: 'Common multiples: ' + joinEn(bc) + ', …' }, 'span', 'wk-value'));
-      var msg;
-      if (t === 0) msg = { vi: 'Lúc bắt đầu (giây 0) hai đèn cùng nháy. Con bấm “Nhịp tiếp theo”. Giây thứ mấy chúng lại cùng nháy?',
-        en: 'At the start (second 0) both lamps blink. Press “Next blink”. At which second do they blink together again?' };
-      else if (on.both && t === l) msg = l < a * b
-        ? { vi: 'Cùng nháy lần đầu ở giây ' + l + '! BCNN(' + a + ', ' + b + ') = ' + l + ', nhỏ hơn ' + a + ' · ' + b + ' = ' + (a * b) + ' vì ' + a + ' và ' + b + ' có ước chung ' + g + '.',
-          en: 'Together for the first time at second ' + l + '! LCM(' + a + ', ' + b + ') = ' + l + ', less than ' + a + ' · ' + b + ' = ' + (a * b) + ' because ' + a + ' and ' + b + ' share the divisor ' + g + '.' }
-        : { vi: 'Cùng nháy lần đầu ở giây ' + l + '! BCNN(' + a + ', ' + b + ') = ' + l + (a === b ? '.' : ', đúng bằng ' + a + ' · ' + b + ' vì ƯCLN(' + a + ', ' + b + ') = 1.'),
-          en: 'Together for the first time at second ' + l + '! LCM(' + a + ', ' + b + ') = ' + l + (a === b ? '.' : ', exactly ' + a + ' · ' + b + ' because GCD(' + a + ', ' + b + ') = 1.') };
-      else if (on.both) msg = { vi: 'Lại cùng nháy ở giây ' + t + '. Số ' + t + ' cũng là bội của ' + l + '.', en: 'Together again at second ' + t + '. ' + t + ' is also a multiple of ' + l + '.' };
-      else if (on.a) msg = { vi: 'Giây ' + t + ': chỉ đèn đỏ nháy. ' + t + ' là bội của ' + a + ' nhưng không là bội của ' + b + '.', en: 'Second ' + t + ': only the red lamp. ' + t + ' is a multiple of ' + a + ' but not of ' + b + '.' };
-      else msg = { vi: 'Giây ' + t + ': chỉ đèn xanh nháy. ' + t + ' là bội của ' + b + ' nhưng không là bội của ' + a + '.', en: 'Second ' + t + ': only the green lamp. ' + t + ' is a multiple of ' + b + ' but not of ' + a + '.' };
-      KL.ui.clear(multMsg).appendChild(bi(msg));
-      drawFacts();
+      [{ vi: 'Giây thứ ' + t, en: 'Second ' + t },
+        { vi: 'Bội của ' + a + ': ' + joinVi(model.multiples(a, t)) + '; …', en: 'Multiples of ' + a + ': ' + joinEn(model.multiples(a, t)) + ', …' },
+        { vi: 'Bội của ' + b + ': ' + joinVi(model.multiples(b, t)) + '; …', en: 'Multiples of ' + b + ': ' + joinEn(model.multiples(b, t)) + ', …' },
+        { vi: 'Bội chung: ' + joinVi(bc) + '; …', en: 'Common multiples: ' + joinEn(bc) + ', …' }
+      ].forEach(function (m) { multOut.appendChild(bi(m, 'span', 'wk-value')); });
+      say(multMsg, t === 0 ? { vi: 'Lúc bắt đầu (giây 0) hai đèn cùng nháy. Giây thứ mấy chúng lại cùng nháy?', en: 'At the start (second 0) both lamps blink. At which second do they blink together again?' }
+        : on.both && t === l ? withVerdict(books.lamp, st.lamp.key, join({ vi: 'Cùng nháy lần đầu ở giây ' + l + '!', en: 'Together for the first time at second ' + l + '!' }, model.meetText(a, b)))
+          : on.both ? { vi: 'Lại cùng nháy ở giây ' + t + '. Số ' + t + ' cũng là bội của ' + l + '.', en: 'Together again at second ' + t + '. ' + t + ' is also a multiple of ' + l + '.' }
+            : on.a ? { vi: 'Giây ' + t + ': chỉ đèn đỏ nháy. ' + t + ' là bội của ' + a + ' nhưng không là bội của ' + b + '.', en: 'Second ' + t + ': only the red lamp. ' + t + ' is a multiple of ' + a + ' but not of ' + b + '.' }
+              : { vi: 'Giây ' + t + ': chỉ đèn xanh nháy. ' + t + ' là bội của ' + b + ' nhưng không là bội của ' + a + '.', en: 'Second ' + t + ': only the green lamp. ' + t + ' is a multiple of ' + b + ' but not of ' + a + '.' });
+      lampAsk.draw();
     }
 
     /* ---------- DIVISORS: cut two ribbons into equal pieces with nothing left over ---------- */
     var divPane = h('div.gl6-pane');
-    var divSvg = S.create(640, 230, { alt: { vi: 'Hai dải ruy băng vẽ đúng tỉ lệ, cắt thành các đoạn bằng nhau; phần thừa tô đỏ',
-      en: 'Two ribbons drawn to scale and cut into equal pieces; any piece left over is red' } });
+    var divSvg = S.create(400, 186, { alt: { vi: 'Hai dải ruy băng vẽ đúng tỉ lệ, cắt thành các đoạn bằng nhau; phần thừa gạch đỏ',
+      en: 'Two ribbons drawn to scale and cut into equal pieces; any piece left over is struck in red' } });
+    divSvg.setAttribute('data-role', 'div-svg');
     var divOut = h('div.wk-readout', { 'data-role': 'div-out' });
     var divMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'div-msg' });
-    var pieceSeg;
-    function setRibbon(key) { return function (v) { st[key] = v; st.piece = 0; st.found = []; pieceSeg.redraw(); drawDiv(); }; }
+    function gcdOf(c) { return model.gcd(c.a, c.b); }
+    var ribAsk = guessBox({ vi: 'Đoán đoạn dài nhất vừa khít cả hai (ƯCLN)', en: 'Predict the longest piece that fits both (GCD)' }, 'guess-gcd', books.rib, function () { return st.rib; },
+      function (c) { return c.guesses; }, gcdOf, String, {
+        open: { vi: 'Con đoán trước rồi mới cắt.', en: 'Predict first, then cut.' },
+        check: function (v) { return { vi: 'Con đoán ' + v + ' cm. Cắt thử vài độ dài để kiểm chứng.', en: 'You predicted ' + v + ' cm. Try some cuts to check.' }; },
+        after: function () { drawDiv(); }
+      });
+    var pieceBox = h('div.wk-seg', { role: 'group', 'data-role': 'piece', 'aria-label': KL.i18n.plain({ vi: 'Cắt mỗi đoạn dài (cm)', en: 'Cut pieces of (cm)' }) }), pieceBtns = [];
+    function buildPieces() {
+      KL.ui.clear(pieceBox);
+      pieceBtns = model.pieceChoices(st.rib.a, st.rib.b).map(function (d) {
+        var b = h('button', { type: 'button', 'data-value': String(d), onclick: function () { cutAt(d); } }, String(d));
+        pieceBox.appendChild(b);
+        return b;
+      });
+    }
+    divPane.appendChild(h('div.gl6-row', null, [seg({ vi: 'Dải đỏ và dải xanh dài', en: 'Red and green ribbons' }, pairs(model.RIBBONS, 'cm'),
+      function () { return st.rib.key; }, function (k) { newRound(books.rib); newRound(books.way); st.rib = pick(model.RIBBONS, k); st.piece = 0; st.found = []; buildPieces(); drawDiv(); }, 'ribbons')]));
     divPane.appendChild(divSvg);
-    divPane.appendChild(h('div.gl6-row', null, [
-      seg({ vi: 'Dải đỏ dài (cm)', en: 'Red ribbon (cm)' }, nums(model.LENGTHS), function () { return st.ra; }, setRibbon('ra'), 'ra'),
-      seg({ vi: 'Dải xanh dài (cm)', en: 'Green ribbon (cm)' }, nums(model.LENGTHS), function () { return st.rb; }, setRibbon('rb'), 'rb')
-    ]));
-    pieceSeg = seg({ vi: 'Cắt mỗi đoạn dài (cm)', en: 'Cut pieces of (cm)' }, function () { return nums(model.pieceChoices(st.ra, st.rb))(); },
-      function () { return st.piece; }, function (v) { cutAt(v); }, 'piece');
-    divPane.appendChild(h('div.gl6-row', null, [pieceSeg]));
-    divPane.appendChild(divOut); divPane.appendChild(divMsg);
+    divPane.appendChild(ribAsk.node);
+    divPane.appendChild(h('div.gl6-row', null, [h('div.wk-group', null, [bi({ vi: 'Cắt mỗi đoạn dài (cm)', en: 'Cut pieces of (cm)' }, 'span', 'wk-label'), pieceBox])]));
+    divPane.appendChild(divMsg); divPane.appendChild(divOut);
 
     function cutAt(d) {
+      var c = st.rib;
       st.piece = d;
-      var ca = model.cut(st.ra, d), cb = model.cut(st.rb, d);
-      if (ca.fits && cb.fits && st.found.indexOf(d) < 0) { st.found.push(d); st.found.sort(function (x, y) { return x - y; }); }
+      if (model.cut(c.a, d).fits && model.cut(c.b, d).fits && st.found.indexOf(d) < 0) { st.found.push(d); st.found.sort(function (x, y) { return x - y; }); }
+      if (d === gcdOf(c)) {
+        reveal(books.rib, c.key);
+        if (books.rib.state[c.key] === 'right') done('gcd');
+      }
       drawDiv();
-      if (d === model.gcd(st.ra, st.rb) && st.ra !== st.rb) ctx.done('gcd');
     }
 
     function drawDiv() {
-      var A = st.ra, B = st.rb, d = st.piece, X0 = 76, unit = 500 / Math.max(A, B);   // both ribbons to the same scale
+      var A = st.rib.a, B = st.rib.b, d = st.piece, g = gcdOf(st.rib), X0 = 54, unit = 288 / Math.max(A, B);   // both ribbons to the same scale
       S.clear(divSvg);
-      [[A, 30, RED, RED_SOFT], [B, 130, GREEN, GREEN_SOFT]].forEach(function (R) {
-        var len = R[0], y = R[1], c = d ? model.cut(len, d) : null, k;
-        divSvg.appendChild(text(38, y + 36, len, 28, R[2]));
+      [[A, 14, RED, RED_SOFT], [B, 100, GREEN, GREEN_SOFT]].forEach(function (R) {
+        var len = R[0], y = R[1], H = 42, c = d ? model.cut(len, d) : null, k;
+        divSvg.appendChild(text(27, y + 29, len, 24, R[2]));
         if (!c) {
-          divSvg.appendChild(el('rect', { x: X0, y: y, width: len * unit, height: 50, rx: 6, fill: R[3], stroke: R[2], 'stroke-width': 3 }));
+          divSvg.appendChild(el('rect', { x: X0, y: y, width: len * unit, height: H, rx: 6, fill: R[3], stroke: R[2], 'stroke-width': 3 }));
           return;
         }
         for (k = 0; k < c.pieces; k++) {
-          divSvg.appendChild(el('rect', { x: X0 + k * d * unit, y: y, width: d * unit, height: 50, fill: k % 2 ? R[3] : '#fff', stroke: R[2], 'stroke-width': 3, 'data-role': 'piece' }));
+          divSvg.appendChild(el('rect', { x: +(X0 + k * d * unit).toFixed(2), y: y, width: +(d * unit).toFixed(2), height: H, fill: k % 2 ? R[3] : '#fff', stroke: R[2], 'stroke-width': 3, 'data-role': 'part' }));
         }
         if (c.rest) {
-          var rx = X0 + c.pieces * d * unit;
-          divSvg.appendChild(el('rect', { x: rx, y: y, width: c.rest * unit, height: 50, fill: '#fee2e2', stroke: RED, 'stroke-width': 3, 'stroke-dasharray': '6 5', 'data-role': 'rest' }));
-          divSvg.appendChild(el('path', { d: 'M' + (rx + 4) + ',' + (y + 46) + ' L' + (rx + c.rest * unit - 4) + ',' + (y + 4), stroke: RED, 'stroke-width': 3 }));
-          divSvg.appendChild(text(rx + c.rest * unit / 2, y + 82, '+' + c.rest, 26, RED));
+          var rx = X0 + c.pieces * d * unit, rw = c.rest * unit;
+          divSvg.appendChild(el('rect', { x: +rx.toFixed(2), y: y, width: +rw.toFixed(2), height: H, fill: '#fee2e2', stroke: RED, 'stroke-width': 3, 'stroke-dasharray': '6 5', 'data-role': 'rest' }));
+          divSvg.appendChild(line(+(rx + 3).toFixed(2), y + H - 4, +(rx + rw - 3).toFixed(2), y + 4, RED, 3));
+          divSvg.appendChild(text(+(rx + rw / 2).toFixed(2), y + H + 26, '+' + c.rest, 24, RED));
         } else {
-          divSvg.appendChild(el('path', { d: 'M' + (X0 + len * unit + 12) + ',' + (y + 27) + ' l10,12 l20,-26', fill: 'none', stroke: GREEN, 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+          divSvg.appendChild(el('path', { d: 'M' + (X0 + len * unit + 10) + ',' + (y + 23) + ' l9,11 l18,-24', fill: 'none', stroke: GREEN, 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
         }
       });
+      pieceBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-value') === String(d) ? 'true' : 'false'); });
       KL.ui.clear(divOut);
       var msg;
-      if (!d) msg = { vi: 'Con chọn độ dài mỗi đoạn. Đoạn dài nhất nào cắt vừa khít cả hai dải, không thừa chút nào?',
-        en: 'Pick a piece length. What is the longest piece that cuts BOTH ribbons exactly, with nothing left over?' };
+      if (!d) msg = { vi: 'Đoạn dài nhất nào cắt vừa khít cả hai dải, không thừa chút nào?', en: 'What is the longest piece that cuts BOTH ribbons exactly, with nothing left over?' };
       else {
-        var ca = model.cut(A, d), cb = model.cut(B, d), g = model.gcd(A, B);
-        divOut.appendChild(bi({ vi: A + ' : ' + d + ' = ' + ca.pieces + (ca.rest ? ' (dư ' + ca.rest + ')' : ''), en: A + ' ÷ ' + d + ' = ' + ca.pieces + (ca.rest ? ' r ' + ca.rest : '') }, 'span', 'wk-value'));
-        divOut.appendChild(bi({ vi: B + ' : ' + d + ' = ' + cb.pieces + (cb.rest ? ' (dư ' + cb.rest + ')' : ''), en: B + ' ÷ ' + d + ' = ' + cb.pieces + (cb.rest ? ' r ' + cb.rest : '') }, 'span', 'wk-value'));
-        if (ca.fits && cb.fits && d === g) msg = { vi: 'Vừa khít cả hai, và không đoạn nào dài hơn làm được. ƯCLN(' + A + ', ' + B + ') = ' + g + '.',
-          en: 'Both fit exactly, and no longer piece does. GCD(' + A + ', ' + B + ') = ' + g + '.' };
+        var ca = model.cut(A, d), cb = model.cut(B, d);
+        [[A, ca], [B, cb]].forEach(function (r) {
+          divOut.appendChild(bi({ vi: r[0] + ' : ' + d + ' = ' + r[1].pieces + (r[1].rest ? ' (dư ' + r[1].rest + ')' : ''), en: r[0] + ' ÷ ' + d + ' = ' + r[1].pieces + (r[1].rest ? ' r ' + r[1].rest : '') }, 'span', 'wk-value'));
+        });
+        if (ca.fits && cb.fits && d === g) msg = withVerdict(books.rib, st.rib.key, { vi: 'Đoạn ' + g + ' cm vừa khít cả hai, và không đoạn nào dài hơn làm được. ƯCLN(' + A + ', ' + B + ') = ' + g + '.',
+          en: 'Pieces of ' + g + ' cm fit both, and no longer piece does. GCD(' + A + ', ' + B + ') = ' + g + '.' });
         else if (ca.fits && cb.fits) msg = { vi: 'Vừa khít cả hai: ' + d + ' là một ước chung của ' + A + ' và ' + B + '. Còn đoạn dài hơn cũng vừa khít không?',
           en: 'Both fit: ' + d + ' is a common divisor of ' + A + ' and ' + B + '. Is there a longer piece that also fits?' };
         else if (ca.fits) msg = { vi: 'Dải đỏ vừa khít nhưng dải xanh thừa ' + cb.rest + ' cm. ' + d + ' là ước của ' + A + ' nhưng không là ước của ' + B + '.',
           en: 'The red ribbon fits but the green one has ' + cb.rest + ' cm left. ' + d + ' divides ' + A + ' but not ' + B + '.' };
-        else if (cb.fits) msg = { vi: 'Dải xanh vừa khít nhưng dải đỏ thừa ' + ca.rest + ' cm. ' + d + ' là ước của ' + B + ' nhưng không là ước của ' + A + '.',
+        else msg = { vi: 'Dải xanh vừa khít nhưng dải đỏ thừa ' + ca.rest + ' cm. ' + d + ' là ước của ' + B + ' nhưng không là ước của ' + A + '.',
           en: 'The green ribbon fits but the red one has ' + ca.rest + ' cm left. ' + d + ' divides ' + B + ' but not ' + A + '.' };
-        else msg = { vi: 'Cả hai dải đều thừa.', en: 'Both ribbons have some left over.' };
       }
       if (st.found.length) divOut.appendChild(bi({ vi: 'Ước chung đã tìm: {' + joinVi(st.found) + '}', en: 'Common divisors found: {' + joinEn(st.found) + '}' }, 'span', 'wk-value'));
-      KL.ui.clear(divMsg).appendChild(bi(msg));
+      say(divMsg, msg);
+      ribAsk.draw();
       drawFacts();
     }
 
-    var factsRow = h('div.gl6-row', null, [factsBtn()]);
-    wrap.appendChild(multPane); wrap.appendChild(divPane); wrap.appendChild(factsRow); wrap.appendChild(facts);
-    function show() {
-      multPane.hidden = st.view !== 'mult'; divPane.hidden = st.view !== 'div';
-      if (st.view === 'mult') drawMult(); else drawDiv();
+    /* ---------- the prime-factor way, for the two ribbon lengths ---------- */
+    var facts = h('div.gl6-facts', { 'data-role': 'facts', hidden: true });
+    var twoLines = h('div', { 'data-role': 'facts-two' }), restLines = h('div.gl6-rest', { 'aria-live': 'polite', 'data-role': 'facts-rest' });
+    var wayAsk = guessBox({ vi: 'ƯCLN viết thế nào?', en: 'How is the GCD written?' }, 'guess-way', books.way, function () { return st.rib; },
+      function (c) { return c.ways; }, function (c) { return c.ways.filter(function (w) { return model.valueOf(w) === gcdOf(c); })[0]; }, model.formatFactors, {
+        open: { vi: 'Con chọn cách viết ƯCLN từ hai dòng trên.', en: 'Use the two lines above to choose how to write the GCD.' },
+        check: function () { return same(''); },
+        after: function () {
+          var c = st.rib;
+          books.way.seen[c.key] = true;
+          reveal(books.rib, c.key);   // the GCD is on screen now
+          if (books.way.state[c.key] === 'right') done('factors');
+          drawDiv();
+        }
+      });
+    facts.appendChild(twoLines); facts.appendChild(wayAsk.node); facts.appendChild(restLines);
+    var factsBtn = btn({ vi: 'Cách tính bằng thừa số nguyên tố', en: 'Use prime factors' }, 'facts-btn', function () { st.facts = !st.facts; drawFacts(); });
+    divPane.appendChild(h('div.gl6-row', null, [factsBtn,
+      btn({ vi: 'Làm lại', en: 'Start again' }, 'div-reset', function () { newRound(books.rib); newRound(books.way); st.piece = 0; st.found = []; drawDiv(); })]));
+    divPane.appendChild(facts);
+
+    function drawFacts() {
+      var c = st.rib, r = model.byFactors(c.a, c.b), g = books.way.guess[c.key], shown = !!books.way.seen[c.key];
+      facts.hidden = !st.facts;
+      factsBtn.setAttribute('aria-expanded', st.facts ? 'true' : 'false');
+      KL.ui.clear(twoLines); KL.ui.clear(restLines);
+      r.steps.slice(0, 2).forEach(function (s) { twoLines.appendChild(bi(s, 'div')); });
+      wayAsk.draw();
+      restLines.hidden = !shown;
+      if (!shown) return;
+      if (books.way.state[c.key] !== 'right') {
+        var w = c.ways[g], v = model.valueOf(w), W = model.formatFactors(w), bad = [c.a, c.b].filter(function (n) { return n % v !== 0; });
+        restLines.appendChild(bi({ vi: W + (W === String(v) ? '' : ' = ' + v) + ', nhưng ' + bad.join(' và ') + ' không chia hết cho ' + v + '.', en: W + (W === String(v) ? '' : ' = ' + v) + ', but ' + bad.join(' and ') + (bad.length > 1 ? ' are' : ' is') + ' not divisible by ' + v + '.' }, 'div'));
+      }
+      r.steps.slice(2).forEach(function (s) { restLines.appendChild(bi(s, 'div')); });
     }
-    show();
+
+    wrap.appendChild(multPane); wrap.appendChild(divPane);
+    function showView() { multPane.hidden = st.view !== 'mult'; divPane.hidden = st.view !== 'div'; }
+    buildPieces();
+    drawMult();
+    drawDiv();
+    showView();
     return { destroy: function () {} };
   }
   twoBeats.model = model;

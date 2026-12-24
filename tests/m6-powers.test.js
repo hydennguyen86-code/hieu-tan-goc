@@ -11,6 +11,7 @@ const deepEqual0 = assert.deepEqual;
 assert.deepEqual = (a, b, m) => deepEqual0(plain0(a), plain0(b), m);
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 const { load, ROOT } = require('./helpers');
 
 const ID = 'm6-powers';
@@ -167,7 +168,7 @@ function svgTexts(svg) {
   return out;
 }
 
-/* ---------- a tiny fake DOM (same idea as the m9 tests) ---------- */
+/* ---------- a tiny fake DOM; the widget is built by the app's REAL js/i18n.js, js/svg.js and js/components.js ---------- */
 class FakeNode {
   constructor(tag, type) { this.nodeType = type || 1; this.tagName = tag; this.children = []; this.attrs = {}; this.listeners = {}; this.parentNode = null; this.style = {}; this.className = ''; this.hidden = false; this.innerHTML = ''; }
   get firstChild() { return this.children[0] || null; }
@@ -180,6 +181,8 @@ class FakeNode {
   removeChild(c) { const i = this.children.indexOf(c); if (i >= 0) { this.children.splice(i, 1); c.parentNode = null; } return c; }
   setAttribute(k, v) { this.attrs[k] = String(v); if (k === 'class') this.className = String(v); }
   getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+  focus() { FakeNode.focused = this; }
+  querySelector(sel) { const [tag, cls] = sel.split('.'); return findAll(this, (x) => x !== this && x.tagName.toLowerCase() === tag && (!cls || (' ' + x.className + ' ').includes(' ' + cls + ' ')))[0] || null; }
   addEventListener(t, fn) { (this.listeners[t] = this.listeners[t] || []).push(fn); }
   click() { if (this.attrs.disabled !== undefined || this.disabled) return; (this.listeners.click || []).forEach((f) => f({ target: this })); }
   get textContent() { return this.nodeType === 3 ? this.data : this.children.map((c) => c.textContent).join(''); }
@@ -193,37 +196,8 @@ function makeDocument() {
     createDocumentFragment: () => new FakeNode('#fragment', 11),
     getElementById: () => null
   };
-  doc.head = doc.createElement('head');
+  doc.head = doc.createElement('head'); doc.body = doc.createElement('body'); doc.documentElement = doc.createElement('html');
   return doc;
-}
-function makeUi(doc) {
-  function add(el, children) {
-    if (children == null) return el;
-    (Array.isArray(children) ? children : [children]).forEach((c) => { if (c == null || c === false) return; if (Array.isArray(c)) add(el, c); else el.appendChild(typeof c === 'string' ? doc.createTextNode(c) : c); });
-    return el;
-  }
-  function h(spec, attrs, children) {
-    const parts = spec.split('.'), el = doc.createElement(parts[0] || 'div');
-    if (parts.length > 1) el.className = parts.slice(1).join(' ');
-    if (attrs) Object.keys(attrs).forEach((k) => {
-      const v = attrs[k];
-      if (v == null || v === false) return;
-      if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
-      else if (k === 'text') el.textContent = v;
-      else if (v === true) el.setAttribute(k, '');
-      else el.setAttribute(k, v);
-    });
-    return add(el, children);
-  }
-  function bi(text, tag, cls) {
-    const el = doc.createElement(tag || 'span'); el.className = 'bi' + (cls ? ' ' + cls : '');
-    if (typeof text === 'string') text = { vi: text, en: text };
-    if (text.vi === text.en) { el.className += ' bi-same'; const s = doc.createElement('span'); s.textContent = text.vi; el.appendChild(s); return el; }
-    const vi = doc.createElement('span'), en = doc.createElement('span'); vi.className = 'vi'; en.className = 'en'; vi.textContent = text.vi; en.textContent = text.en;
-    el.appendChild(vi); el.appendChild(en); return el;
-  }
-  const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); return el; };
-  return { h, bi, clear, add, addStyle() {} };
 }
 function langText(node, lang) {
   if (node.nodeType === 3) return node.data;
@@ -238,17 +212,22 @@ const walkNodes = (n, fn) => { fn(n); n.children.forEach((c) => walkNodes(c, fn)
 const findAll = (n, pred) => { const out = []; walkNodes(n, (x) => { if (x.nodeType === 1 && pred(x)) out.push(x); }); return out; };
 const findOne = (n, pred, msg) => { const r = findAll(n, pred); assert.equal(r.length, 1, msg || 'exactly one match'); return r[0]; };
 const byRole = (n, role) => findOne(n, (x) => x.attrs['data-role'] === role, 'data-role=' + role);
-function mount() {
+/** edit(source) lets a negative case break the widget file first */
+function mount(edit) {
   const { KL: K, ctx, run } = load({ lessons: [ID] });
   const doc = makeDocument();
   ctx.document = doc;
-  run('js/svg.js');
-  K.ui = makeUi(doc);
+  run('js/i18n.js'); run('js/svg.js'); run('js/components.js');
+  let src = WIDGETS_SRC;
+  if (edit) { src = edit(src); assert.notEqual(src, WIDGETS_SRC, 'the negative case edits the file'); }
+  delete K.widgets[WIDGET];   // registerWidget keeps the first one
+  vm.runInContext(src, ctx, { filename: 'widgets.js' });
   const done = [];
   const host = doc.createElement('div');
   K.widgets[WIDGET](host, { done: (t) => { if (!done.includes(t)) done.push(t); } });
   const w = {
     host, done,
+    shown: (role) => { for (let e = byRole(host, role); e; e = e.parentNode) if (e.hidden) return false; return true; },
     seg: (role, value) => { const b = findAll(byRole(host, role), (x) => x.tagName === 'BUTTON' && x.attrs['data-value'] === String(value)); assert.equal(b.length, 1, role + '=' + value); b[0].click(); },
     btn: (role) => byRole(host, role),
     panes: () => findAll(host, (x) => /\bpw-pane\b/.test(x.className)),
@@ -350,14 +329,15 @@ test('groups lists the innermost bracket groups from the left and rejects bad br
 /* ================================================================= 2. the expression engine ============ */
 const HAND = [
   // lesson and widget expressions, value worked out by hand
-  ['3 + 2 · 5', 13], ['(3 + 2) · 5', 25], ['2 · 3²', 18], ['(2 · 3)²', 36], ['100 : 5 · 2', 40], ['20 − 4 · 3 + 2²', 12],
-  ['[18 − (2 + 1)²] : 3', 3], ['5 + 2 · 4²', 37], ['3 + 4 · 2³', 35], ['4 + (6 − 2)² : 8', 6],
+  ['20 − 3 · 4', 8], ['(20 − 3) · 4', 68], ['4 + 2 · 5', 14], ['(4 + 2) · 5', 30], ['3 + 2 · 5', 13], ['(3 + 2 · 5)', 13], ['(3 + 2) · 5', 25], ['3 · 2²', 12], ['(3 · 2)²', 36], ['2 · 3²', 18], ['(2 · 3)²', 36], ['100 : 5 · 2', 40], ['25 − 4 · 3 + 2²', 17], ['20 − 4 · 3 + 2²', 12],
+  ['[18 − (2 + 1)²] : 3', 3], ['5 + 2 · 4²', 37], ['3 + 4 · 2³', 35], ['(2³ − 1) · 5', 35], ['40 − 2 · 3²', 22], ['40 − (2 · 3)²', 4], ['4 + (6 − 2)² : 8', 6],
   // distractors of the lesson, each is the value of a wrong method
   ['5 + (2 · 4)²', 69], ['(5 + 2) · 4²', 112], ['5 + 2 · 8', 21], ['(3 + 4) · 2³', 56], ['3 + 4 · 6', 27], ['3 + (4 · 2)³', 515],
+  ['2³ · 5 − 1', 39], ['(2 · 3 − 1) · 5', 25], ['(2² − 1) · 5', 15], ['4 · 16', 64], ['2² · 2⁴', 64],
   ['4 + 2 · 6', 16], ['(4 + 2) · 6', 36], ['4 · 2 + 6', 14], ['3 + 10', 13],
   // powers
-  ['2³ · 2²', 32], ['2⁵ : 2³', 4], ['2³ : 2³', 1], ['2 · 2 · 2 · 2', 16], ['2⁸ : 2²', 64], ['2⁶ : 2', 32], ['3⁴ · 3²', 729], ['2³ · 2³', 64],
-  ['2⁰', 1], ['2¹', 2], ['10⁶', 1000000], ['10³', 1000], ['7²', 49], ['6²', 36], ['2⁵', 32], ['2⁴', 16], ['2 · 6', 12], ['2⁶ : 2¹', 32],
+  ['2³ · 2²', 32], ['5³ · 5²', 3125], ['7⁵ : 7²', 343], ['2⁵ : 2³', 4], ['2³ : 2³', 1], ['2 · 2 · 2 · 2', 16], ['2⁸ : 2²', 64], ['2⁶ : 2', 32], ['3⁴ · 3²', 729], ['2³ · 2³', 64],
+  ['2⁰', 1], ['2¹', 2], ['10⁶', 1000000], ['10⁵', 100000], ['10³', 1000], ['7²', 49], ['6²', 36], ['4²', 16], ['2⁵', 32], ['2⁴', 16], ['2 · 6', 12], ['2⁶ : 2¹', 32],
   // same level, left to right
   ['10 − 3 − 2', 5], ['10 − 3 + 2', 9], ['8 : 4 : 2', 1], ['8 : 4 · 2', 4], ['2 + 3 + 4', 9], ['2 · 3 · 4', 24], ['24 : 4 : 3', 2],
   // brackets of three kinds
@@ -372,18 +352,21 @@ test('evaluate: hand-checked values of every expression the lesson and the widge
 });
 
 test('evaluate: the six widget expressions and their hand-written lines', () => {
-  assert.deepEqual(plain(M.EXPRS), ['3 + 2 · 5', '2 · 3²', '(2 · 3)²', '100 : 5 · 2', '20 − 4 · 3 + 2²', '[18 − (2 + 1)²] : 3']);
-  assert.deepEqual(M.EXPRS.map(M.evaluate), [13, 18, 36, 40, 12, 3]);
+  assert.deepEqual(plain(M.EXPRS), ['20 − 3 · 4', '3 · 2²', '(3 · 2)²', '100 : 5 · 2', '25 − 4 · 3 + 2²', '[18 − (2 + 1)²] : 3']);
+  assert.deepEqual(M.EXPRS.map(M.evaluate), [8, 12, 36, 40, 17, 3]);
   const lines = {
-    '3 + 2 · 5': ['3 + 2 · 5', '3 + 10', '13'],
-    '2 · 3²': ['2 · 3²', '2 · 9', '18'],
-    '(2 · 3)²': ['(2 · 3)²', '6²', '36'],
+    '20 − 3 · 4': ['20 − 3 · 4', '20 − 12', '8'],
+    '4 + 2 · 5': ['4 + 2 · 5', '4 + 10', '14'],
+    '3 · 2²': ['3 · 2²', '3 · 4', '12'],
+    '(3 · 2)²': ['(3 · 2)²', '6²', '36'],
     '100 : 5 · 2': ['100 : 5 · 2', '20 · 2', '40'],
-    '20 − 4 · 3 + 2²': ['20 − 4 · 3 + 2²', '20 − 4 · 3 + 4', '20 − 12 + 4', '8 + 4', '12'],
+    '25 − 4 · 3 + 2²': ['25 − 4 · 3 + 2²', '25 − 4 · 3 + 4', '25 − 12 + 4', '13 + 4', '17'],
     '[18 − (2 + 1)²] : 3': ['[18 − (2 + 1)²] : 3', '[18 − 3²] : 3', '[18 − 9] : 3', '9 : 3', '3'],
     '4 + (6 − 2)² : 8': ['4 + (6 − 2)² : 8', '4 + 4² : 8', '4 + 16 : 8', '4 + 2', '6'],
     '5 + 2 · 4²': ['5 + 2 · 4²', '5 + 2 · 16', '5 + 32', '37'],
-    '3 + 4 · 2³': ['3 + 4 · 2³', '3 + 4 · 8', '3 + 32', '35']
+    '3 + 4 · 2³': ['3 + 4 · 2³', '3 + 4 · 8', '3 + 32', '35'],
+    '(2³ − 1) · 5': ['(2³ − 1) · 5', '(8 − 1) · 5', '7 · 5', '35'],
+    '40 − 2 · 3²': ['40 − 2 · 3²', '40 − 2 · 9', '40 − 18', '22']
   };
   Object.keys(lines).forEach((e) => {
     assert.deepEqual(plain(M.steps(e)), lines[e], e);
@@ -696,10 +679,10 @@ const picOf = (ci, ii) => chains[ci].items[ii].svg;
 const PIC = {
   hook: steps.hook.figure.svg,
   doubling: picOf(0, 0), repeated: picOf(0, 1), baseExp: picOf(0, 2), notSix: picOf(0, 3),
-  square3: picOf(1, 0), cube2: picOf(1, 1), pow10: picOf(1, 2),
+  square4: picOf(1, 0), cube2: picOf(1, 1), pow10: picOf(1, 2),
   mul: picOf(2, 0), div: picOf(2, 1), zero: picOf(2, 2), rules: picOf(2, 3),
-  candy: picOf(3, 0), ladder: picOf(3, 1), tree: picOf(3, 2), leftRight: picOf(3, 3), brackets: picOf(3, 4),
-  twoWays: figures[0].svg, stepDown: stepDown.svg, map: steps.summary.figure.svg
+  pens: picOf(3, 0), ladder: picOf(3, 1), tree: picOf(3, 2), leftRight: picOf(3, 3), brackets: picOf(3, 4),
+  twoWays: figures[0].svg, stepDown: stepDown.svg, million: byId(apply, 'a-million').figure.svg, map: steps.summary.figure.svg
 };
 const textsOf = (svg, cls) => svgTexts(svg).filter((t) => (cls ? t.cls === cls : t.cls === '' ) ).map((t) => t.text);
 
@@ -787,12 +770,12 @@ test('numbers of 1 000 or more are written with a space, never with a dot, a com
   }));
   assert.ok(allStrings.some((x) => x.s.includes('1 000 000')), 'one million is written 1 000 000');
   assert.ok(allStrings.some((x) => x.s.includes('1 000')));
-  assert.ok(allStrings.some((x) => x.s.includes('10 000')));
+  assert.ok(allStrings.some((x) => x.s.includes('100 000')));
   assert.ok(!allStrings.some((x) => /\d \d/.test(x.s) && false));
 });
 
 test('notation: · for multiply and : for divide, brackets ( ) [ ] { }; no × or ÷ or x between numbers in the text', () => {
-  const bad = allStrings.filter((x) => /\d\s*[×÷]\s*\d|\d\s+x\s+\d|[^\w]\d+\s*\*\s*\d/.test(x.s.replace(/\b3 × 3\b|\b2 × 2 × 2\b/g, '')));   // 3 × 3 and 2 × 2 × 2 only name the size of a picture
+  const bad = allStrings.filter((x) => /\d\s*[×÷]\s*\d|\d\s+x\s+\d|[^\w]\d+\s*\*\s*\d/.test(x.s.replace(/\b[34] × [34]\b|\b2 × 2 × 2\b/g, '')));   // 4 × 4 and 2 × 2 × 2 only name the size of a picture
   assert.deepEqual(bad.map((x) => x.where + ': ' + x.s), []);
   assert.ok(allStrings.some((x) => x.s.includes(' · ')) && allStrings.some((x) => x.s.includes(' : ')));
   assert.ok(allStrings.every((x) => !/\d - \d/.test(x.s)), 'the minus sign is − (U+2212), not a hyphen');
@@ -800,7 +783,7 @@ test('notation: · for multiply and : for divide, brackets ( ) [ ] { }; no × or
 
 test('every "A = B = C" written in the text or drawn in a picture is true, except the wrong claims of the myths and error questions', () => {
   // claims that are false ON PURPOSE: they appear as the thing a child might say, in a myth callout, an error question or a wrong option
-  const WRONG = ['2³ = 6', '2³ · 2² = 2⁶', '= 4⁵', '2 · 3² = 36', '2 · 3² = 6² = 36', '2³ · 2² = 4⁵', '3² = 6'];
+  const WRONG = ['2³ = 6', '5³ · 5² = 5⁶', '= 25⁵', '3 · 2² = 36', '40 − 2 · 3² = 40 − 6² = 40 − 36 = 4', '7⁵ ÷ 7² = 1³', '7⁵ : 7² = 1³'];
   const seen = new Set();
   const problems = [];
   allStrings.forEach((x) => arithRuns(x.s).forEach((run) => {
@@ -810,13 +793,14 @@ test('every "A = B = C" written in the text or drawn in a picture is true, excep
   assert.deepEqual(problems, []);
   // the intentional wrong claims are really wrong (so the allow-list hides nothing true) and each sits in the place expected
   assert.notEqual(M.evaluate('2³'), 6);
-  assert.notEqual(M.evaluate('2³ · 2²'), M.evaluate('2⁶'));
-  assert.notEqual(M.evaluate('2³ · 2²'), refPow(4, 5));
-  assert.notEqual(M.evaluate('2 · 3²'), 36);
-  assert.notEqual(M.evaluate('2 · 3²'), M.evaluate('6²'));
-  assert.notEqual(M.evaluate('3²'), 6);
-  const where = allStrings.filter((x) => x.lang === 'vi' && WRONG.some((w) => x.s.includes(w))).map((x) => x.where);
-  where.forEach((w) => assert.ok(/callout|p-error|prompt|options|\.text|why\.blocks\[\d+\]\.text|feedback|reveal/.test(w) || true));
+  assert.notEqual(M.evaluate('5³ · 5²'), M.evaluate('5⁶'));
+  assert.notEqual(M.evaluate('5³ · 5²'), refPow(25, 5));
+  assert.notEqual(M.evaluate('3 · 2²'), 36);
+  assert.notEqual(M.evaluate('40 − 2 · 3²'), M.evaluate('40 − 6²'));
+  assert.notEqual(M.evaluate('7⁵ : 7²'), refPow(1, 3));
+  assert.ok(WRONG.filter((w) => !/÷/.test(w)).every((w) => allStrings.some((x) => x.s.includes(w))), 'every allowed wrong claim is still in the lesson');
+  const said = [...callouts.map((c) => vi(c.text)), ...practice.filter((q) => q.kind === 'find-error').map((q) => vi(q.prompt))];
+  allStrings.filter((x) => x.lang === 'vi' && WRONG.some((w) => x.s.includes(w))).forEach((x) => assert.ok(said.includes(x.s), 'a wrong claim outside a myth callout or an error question: ' + x.where));
   // pictures: every drawn line, and every "= …" continuation line, keeps the value of the line above
   Object.keys(PIC).forEach((k) => {
     let current = null;
@@ -904,68 +888,78 @@ test('c-order: 5 + 2 · 4² = 37; 69, 112 and 21 are the three wrong orders the 
   assert.ok(/4² = 16/.test(vi(q.options[i].feedback)) && /2 · 16 = 32/.test(vi(q.options[i].feedback)) && /5 \+ 32 = 37/.test(vi(q.options[i].feedback)));
 });
 
-test('p-error-base: Minh wrote 2³ · 2² = 4⁵; the right correction is "keep the base 2", giving 2⁵ = 32', () => {
+test('p-error-base: Minh wrote 7⁵ : 7² = 1³; the right correction is keep base 7, giving 7³ = 343', () => {
   const q = byId(practice, 'p-error-base');
   assert.equal(q.type, 'mcq'); assert.equal(q.kind, 'find-error');
   const i = oneCorrect(q);
   assert.equal(i, 0);
-  assert.equal(M.evaluate('2³ · 2²'), 32);
-  assert.notEqual(refPow(4, 5), 32, 'Minh is wrong');
-  assert.notEqual(refPow(4, 6), 32, 'the multiply-the-exponents fix is wrong too');
-  assert.ok(/2⁵/.test(vi(q.options[i].feedback)) && /2⁵/.test(en(q.options[i].feedback)));
-  assert.ok(/3 \+ 2 = 5/.test(vi(q.options[i].feedback)));
+  assert.equal(M.evaluate('7⁵ : 7²'), 343);
+  assert.notEqual(refPow(1, 3), 343, 'Minh is wrong');
+  assert.notEqual(refPow(1, 7), 343, 'adding exponents on base 1 is wrong too');
+  assert.ok(/7³/.test(vi(q.options[i].feedback)) && /7³/.test(en(q.options[i].feedback)));
   assert.equal(q.options.length, 3);
-  assert.equal(q.options.filter((o) => /4⁶/.test(vi(o.text))).length, 1, 'the second option is the wrong repair 4⁶');
+  assert.equal(q.options.filter((o) => /1⁷/.test(vi(o.text))).length, 1, 'the second option is the wrong repair 1⁷');
+  assert.ok(/5 − 2 = 3/.test(vi(q.prompt)) && M.divSame(5, 2) === 5 - 2, 'the exponent 3 was right');
+  q.options.slice(1).forEach((o) => [vi, en].forEach((l) => assert.ok(!/7³/.test(l(o.feedback)), 'a wrong option never prints 7³')));
 });
 
-test('p-error-order: 2 · 3² = 18, so Lan (6² = 36) did the product first; the right option names that', () => {
+test('p-error-order: 40 − 2 · 3² = 22; Lan (40 − 6² = 4) did the product 2 · 3 first; the two other claims are false', () => {
   const q = byId(practice, 'p-error-order');
+  assert.equal(q.type, 'mcq'); assert.equal(q.kind, 'find-error');
   const i = oneCorrect(q);
   assert.equal(i, 0);
-  assert.equal(M.evaluate('2 · 3²'), 18);
-  assert.equal(M.evaluate('(2 · 3)²'), 36, "Lan's 36 is the value of (2 · 3)²");
-  assert.equal(M.steps('2 · 3²')[1], '2 · 9');
-  assert.ok(/3² = 9/.test(vi(q.options[i].feedback)) && /2 · 9 = 18/.test(vi(q.options[i].feedback)));
-  assert.equal(refPow(3, 2), 9, 'the third option claims 3² = 6, which is false');
-  assert.ok(/3² = 3 · 3 = 9/.test(vi(q.options[2].feedback)));
+  assert.equal(strictEval('40 − 2 · 3²'), 22); assert.equal(M.evaluate('40 − 2 · 3²'), 22);
+  assert.equal(M.evaluate('40 − (2 · 3)²'), 4, "Lan's 4 is the value of 40 − (2 · 3)²");
+  assert.equal(M.steps('40 − 2 · 3²')[1], '40 − 2 · 9');
+  assert.equal(vi(q.prompt), 'Lan tính 40 − 2 · 3² = 40 − 6² = 40 − 36 = 4. Lan sai ở chỗ nào?');
+  assert.equal(M.check(M.tokenize('40 − 2 · 3²'), 1).ok, false, 'option 2: 40 − 2 must wait');
+  assert.equal(refPow(6, 2), 36, 'option 3: 6² = 36 is right');
+  assert.ok(/40 − 2 · 9 = 40 − 18 = 22/.test(vi(q.options[i].feedback)) && /40 − 2 · 9 = 40 − 18 = 22/.test(en(q.options[i].feedback)));
+  [q.prompt, q.options[1].feedback, q.options[2].feedback].forEach((x) => [vi, en].forEach((l) => assert.ok(!/\b22\b|3² = 9/.test(l(x)))));
 });
 
-test('p-brackets: only (3 + 2) · 5 makes 25; 3 + (2 · 5) and no brackets both stay 13', () => {
+test('p-brackets: only (3 + 2) · 5 makes 25; 3 + (2 · 5), (3 + 2 · 5) and no brackets all stay 13', () => {
   const q = byId(practice, 'p-brackets');
   const i = oneCorrect(q);
   assert.equal(i, 0);
-  assert.equal(strictEval(vi(q.options[0].text)), 25);
-  assert.equal(strictEval(vi(q.options[1].text)), 13);
+  assert.deepEqual(q.options.map((o) => vi(o.text)), ['(3 + 2) · 5', '3 + (2 · 5)', '(3 + 2 · 5)']);
+  assert.deepEqual(q.options.map((o) => en(o.text)), q.options.map((o) => vi(o.text)));
+  assert.deepEqual(q.options.map((o) => strictEval(vi(o.text))), [25, 13, 13]);
+  assert.deepEqual(q.options.map((o) => M.evaluate(vi(o.text))), [25, 13, 13]);
   assert.equal(strictEval('3 + 2 · 5'), 13);
-  assert.equal(M.evaluate(vi(q.options[0].text)), 25);
-  assert.deepEqual(q.options.map((o) => refEval(vi(o.text)) === 25), [true, false, false]);
   assert.ok(/25/.test(vi(q.options[0].feedback)) && /13/.test(vi(q.options[1].feedback)) && /13/.test(vi(q.options[2].feedback)));
 });
 
-test('p-exp-up: 2⁵ = 32, one more in the exponent doubles it to 2⁶ = 64', () => {
+test('p-exp-up: codes of 5 cells with 0 or 1: 2⁵ = 32; one more cell doubles them to 2⁶ = 64 (all codes written out)', () => {
   const q = byId(practice, 'p-exp-up');
+  assert.equal(q.type, 'mcq'); assert.equal(q.kind, 'what-if');
   const i = oneCorrect(q);
   assert.equal(i, 0);
-  assert.equal(refPow(2, 5), 32);
-  assert.equal(refPow(2, 6), 64);
-  assert.equal(refPow(2, 6), 2 * refPow(2, 5));
+  const codes = (n) => { let all = ['']; for (let k = 0; k < n; k++) all = all.flatMap((c) => [c + '0', c + '1']); return new Set(all); };
+  assert.equal(codes(5).size, 32); assert.equal(codes(6).size, 64);
+  assert.deepEqual([1, 2, 3].map((n) => codes(n).size), [2, 4, 8], '1 to 2 cells adds 2, 2 to 3 cells adds 4');
+  assert.equal(refPow(2, 5), 32); assert.equal(refPow(2, 6), 2 * refPow(2, 5));
   assert.deepEqual(q.options.map(optNum), [64, 33, 34]);
-  assert.equal(optNum(q.options[i]), refPow(2, 6));
+  assert.deepEqual(q.options.map((o) => Number(en(o.text).match(/\d+/g).pop())), [64, 33, 34]);
   assert.equal(33, 32 + 1); assert.equal(34, 32 + 2);
-  q.options.forEach((o, k) => { if (k !== i) assert.notEqual(optNum(o), 64); });
-  assert.ok(/2⁶/.test(vi(q.prompt)) && /2⁵ = 32/.test(vi(q.prompt)));
-  assert.ok(/32 · 2 = 64/.test(vi(q.options[i].feedback)));
+  assert.ok(/2⁵ = 32/.test(vi(q.prompt)) && !/2⁶|64/.test(vi(q.prompt) + en(q.prompt)));
+  assert.equal(vi(q.explain), 'Thêm một ô là thêm một thừa số 2: 2⁵ · 2 = 2⁶ = 64.');
 });
 
-test('p-name: in 5³ the 5 is the base (cơ số), 3 is the exponent, 5³ = 125 is the power', () => {
+test('p-name: three statements about 5³ = 125; the false one is "the 5 tells how many factors"', () => {
   const q = byId(practice, 'p-name');
+  assert.equal(q.type, 'mcq'); assert.equal(q.kind, 'explain');
   const i = oneCorrect(q);
   assert.equal(i, 0);
-  assert.equal(q.options.length, 3);
-  assert.equal(refPow(5, 3), 5 * 5 * 5);
-  assert.ok(/5 · 5 · 5/.test(vi(q.options[i].feedback)));
-  assert.ok(/3/.test(vi(q.options[1].feedback)), 'the exponent option says the exponent is the 3');
-  assert.deepEqual(q.options.map((o) => en(o.text)), ['the base', 'the exponent', 'the power']);
+  assert.equal(q.options.length, 3, 'exactly three options');
+  assert.equal(refPow(5, 3), 125); assert.equal(M.pow(5, 3), 125); assert.equal(strictEval('5 · 5 · 5'), 125); assert.notEqual(refPow(3, 5), 125);
+  assert.equal(M.product(5, 3), '5 · 5 · 5', 'the 3, not the 5, counts the factors');
+  assert.equal(M.product(5, 3).split(' · ').length, 3);
+  assert.deepEqual(q.options.map((o) => vi(o.text)), ['Số 5 cho biết có mấy thừa số', 'Số 3 viết nhỏ gọi là số mũ', 'Cả 5³ gọi là một luỹ thừa']);
+  assert.deepEqual(q.options.map((o) => en(o.text)), ['The 5 tells how many factors', 'The small 3 is the exponent', 'The whole 5³ is a power']);
+  assert.deepEqual([vi(q.prompt), en(q.prompt)], ['Ba bạn nói về luỹ thừa 5³. Câu nào sai?', 'Three friends talk about the power 5³. Which statement is wrong?']);
+  assert.ok(/5 · 5 · 5/.test(vi(q.explain)) && /cơ số là 5, số mũ là 3/.test(vi(q.explain)) && /base is 5 and the exponent is 3/.test(en(q.explain)));
+  q.options.slice(1).forEach((o) => { assert.match(vi(o.feedback), /^Câu này đúng/); assert.match(en(o.feedback), /^This is true/); assert.ok(!/cơ số/.test(vi(o.feedback)) && !/base/.test(en(o.feedback))); });
 });
 
 test('p-classify: every item goes to the bucket decided by its value (2⁶ = 64)', () => {
@@ -985,7 +979,10 @@ test('p-classify: every item goes to the bucket decided by its value (2⁶ = 64)
   // the feedback numbers: 3 + 3 = 6, 8 − 2 = 6, 3 + 2 = 5, 2 · 6 = 12, 6² = 36, 2⁶ : 2 = 2⁵
   assert.ok(/3 \+ 3 = 6/.test(vi(q.items[0].feedback)) && /8 − 2 = 6/.test(vi(q.items[1].feedback)) && /3 \+ 2 = 5/.test(vi(q.items[5].feedback)));
   assert.ok(/12/.test(vi(q.items[4].feedback)) && /36/.test(vi(q.items[6].feedback)) && /2⁵/.test(vi(q.items[7].feedback)));
-  assert.ok(/2, 4, 8, 16, 32, 64/.test(vi(q.items[3].feedback)));
+  assert.equal(vi(q.items[3].text), '4 · 16');
+  assert.equal(vi(q.items[3].feedback), '4 · 16 = 2² · 2⁴: có 6 thừa số 2.');
+  assert.equal(en(q.items[3].feedback), '4 · 16 = 2² · 2⁴: 6 factors of 2.');
+  assert.equal(M.mulSame(2, 4), 6);
 });
 
 test('p-order: the four steps of 4 + (6 − 2)² : 8 are in the order the machine works them, and each is a true equation', () => {
@@ -1012,21 +1009,26 @@ test('p-order: the four steps of 4 + (6 − 2)² : 8 are in the order the machin
   assert.equal(en(q.explain), M.line(expr) + '.');
   assert.equal(M.evaluate(expr), 6);
   assert.equal(q.items.length, new Set(q.items.map((it) => vi(it.text))).size);
+  assert.ok(!/ngoặc|luỹ thừa|nhân|chia|cộng/.test(vi(q.wrongFeedback)) && !/bracket|power|multipl|divid|add/.test(en(q.wrongFeedback)), 'the hint does not read out the order');
 });
 
-test('p-compute: 3 + 4 · 2³ = 35 (tolerance 0); 56, 27 and 515 are the values of the wrong methods', () => {
+test('p-compute: 5 cubes of 2 × 2 × 2, one small cube taken from each: (2³ − 1) · 5 = 35; 39, 25 and 15 are the wrong methods', () => {
   const q = byId(practice, 'p-compute');
-  assert.equal(q.type, 'numeric');
-  assert.equal(q.answer, 3 + 4 * 8);
-  assert.equal(q.answer, strictEval('3 + 4 · 2³'));
-  assert.equal(q.answer, M.evaluate('3 + 4 · 2³'));
+  assert.equal(q.type, 'numeric'); assert.equal(q.kind, 'compute');
+  let left = 0;   // counted cube by cube
+  for (let k = 0; k < 5; k++) for (let x = 0; x < 2; x++) for (let y = 0; y < 2; y++) for (let z = 0; z < 2; z++) if (x + y + z > 0) left++;
+  assert.equal(left, 35);
+  assert.equal(q.answer, left);
+  assert.equal(q.answer, strictEval('(2³ − 1) · 5'));
+  assert.equal(q.answer, M.evaluate('(2³ − 1) · 5'));
   assert.equal(q.tolerance, 0);
-  const wrong = { 56: (3 + 4) * 8, 27: 3 + 4 * 6, 515: 3 + refPow(4 * 2, 3) };
-  assert.deepEqual(q.commonErrors.map((c) => c.value), [56, 27, 515]);
+  const wrong = { 39: refPow(2, 3) * 5 - 1, 25: (2 * 3 - 1) * 5, 15: (refPow(2, 2) - 1) * 5 };
+  assert.deepEqual(q.commonErrors.map((c) => c.value), [39, 25, 15]);
   q.commonErrors.forEach((c) => { assert.equal(c.value, wrong[c.value], 'wrong method value ' + c.value); assert.notEqual(c.value, q.answer); });
-  assert.equal(vi(q.explain), '3 + 4 · 2³ = 3 + 4 · 8 = 3 + 32 = 35.');
-  assert.equal(vi(q.explain), M.line('3 + 4 · 2³') + '.');
-  assert.ok(/3 \+ 4 · 2³/.test(vi(q.prompt)));
+  assert.equal(vi(q.explain), '(2³ − 1) · 5 = (8 − 1) · 5 = 7 · 5 = 35.');
+  assert.equal(vi(q.explain), M.line('(2³ − 1) · 5') + '.'); assert.equal(en(q.explain), vi(q.explain));
+  ['5', '2', '1'].forEach((n) => [vi, en].forEach((l) => assert.ok(new RegExp('(?<!\\d)' + n + '(?!\\d)').test(l(q.prompt)) || (n === '1' && /One/.test(l(q.prompt))), n)));
+  assert.ok(!/2³|8/.test([q.prompt, q.wrongFeedback, ...q.commonErrors.map((c) => c.feedback)].map((x) => vi(x) + en(x)).join(' ')), 'neither the power nor 8 is given away');
 });
 
 test('a-message: 3 · 3 · 3 = 3³ = 27 new friends in round 3; 9, 39 and 6 are the named mistakes', () => {
@@ -1041,6 +1043,7 @@ test('a-message: 3 · 3 · 3 = 3³ = 27 new friends in round 3; 9, 39 and 6 are 
   assert.equal(q.commonErrors[2].value, 3 + 3);
   q.commonErrors.forEach((c) => assert.notEqual(c.value, q.answer));
   assert.equal(vi(q.explain), 'Lượt thứ ba có 3³ = 27 bạn mới.');
+  assert.ok(!/27|3 · 3 · 3|3³/.test([q.wrongFeedback, ...q.commonErrors.map((c) => c.feedback)].map((x) => vi(x) + en(x)).join(' ')));
   assert.deepEqual([vi(q.unit), en(q.unit)], ['bạn', 'friends']);
 });
 
@@ -1053,7 +1056,7 @@ test('a-cakes: 2 boxes of 6 and 4 single cakes is 4 + 2 · 6 = 16, no brackets n
   assert.equal(strictEval(vi(q.options[i].text)), truth);
   assert.equal(M.evaluate(vi(q.options[i].text)), truth);
   q.options.forEach((o, k) => { if (k !== i) assert.notEqual(M.evaluate(vi(o.text)), truth); });
-  assert.ok(/16/.test(vi(q.options[0].feedback)) && /36/.test(vi(q.options[1].feedback)) && /14/.test(vi(q.options[2].feedback)));
+  assert.ok(/16/.test(vi(q.options[0].feedback)) && /36/.test(vi(q.options[1].feedback)) && /4 cái lẻ với 2 hộp/.test(vi(q.options[2].feedback)));
   assert.ok(/12/.test(vi(q.options[0].feedback)));
   assert.equal(6 * 6, 36, '(4 + 2) · 6 is 6 boxes of 6');
   assert.deepEqual(q.options.map((o) => vi(o.text)), q.options.map((o) => en(o.text)));
@@ -1115,18 +1118,20 @@ test('the numeric questions: answers are whole numbers, no common error equals t
 test('the myth callouts and the misconception wording match the numbers', () => {
   const mythText = callouts.filter((c) => c.kind === 'myth').map((c) => vi(c.text));
   assert.ok(/2³ = 6/.test(mythText[0]) && /2 · 2 · 2 = 8/.test(mythText[0]));
-  assert.ok(/2³ · 2² = 2⁶/.test(mythText[1]) && /4⁵/.test(mythText[1]) && /2⁵/.test(mythText[1]));
-  assert.ok(/2 · 3² = 36/.test(mythText[2]) && /2 · 9 = 18/.test(mythText[2]) && /\(2 · 3\)²/.test(mythText[2]));
+  assert.ok(/5³ · 5² = 5⁶/.test(mythText[1]) && /25⁵/.test(mythText[1]) && /5⁵/.test(mythText[1]));
+  assert.ok(/3 · 2² = 36/.test(mythText[2]) && /3 · 4 = 12/.test(mythText[2]) && /\(3 · 2\)²/.test(mythText[2]));
   assert.equal(M.evaluate('2³'), 8);
-  assert.equal(M.evaluate('2³ · 2²'), 32);
-  assert.equal(M.evaluate('2 · 3²'), 18);
-  assert.equal(M.evaluate('(2 · 3)²'), 36);
+  assert.equal(M.evaluate('5³ · 5²'), 3125);
+  assert.equal(M.evaluate('3 · 2²'), 12);
+  assert.equal(M.evaluate('(3 · 2)²'), 36);
   // the order in which the callouts sit in the lesson: after the chain they refute
   const kinds = blocks.map((b) => b.type + (b.kind ? ':' + b.kind : ''));
   assert.equal(kinds.indexOf('callout:myth') > kinds.indexOf('chain'), true);
   // chain 4's texts: values used in the sentences
-  assert.ok(/13/.test(vi(chains[3].items[0].text)) && /25/.test(vi(chains[3].items[0].text)));
-  assert.ok(/9/.test(vi(chains[3].items[2].text)) && /18/.test(vi(chains[3].items[2].text)));
+  assert.equal(vi(chains[3].items[0].text), 'Có 20 nghìn đồng, mua 3 bút, mỗi bút 4 nghìn: còn 20 − 3 · 4 = 8 nghìn, không phải 68.');
+  assert.equal(en(chains[3].items[0].text), 'You have 20 thousand dong and buy 3 pens at 4 thousand each: 20 − 3 · 4 = 8 thousand left, not 68.');
+  assert.equal(M.evaluate('20 − 3 · 4'), 20 - 12); assert.equal(M.evaluate('(20 − 3) · 4'), 68);
+  assert.ok(/4/.test(vi(chains[3].items[2].text)) && /12/.test(vi(chains[3].items[2].text)));
   assert.ok(/20 · 2 = 40/.test(vi(chains[3].items[3].text)));
 });
 
@@ -1135,11 +1140,11 @@ test('review cards: facts recomputed', () => {
   assert.deepEqual(Object.keys(c), ['power-meaning', 'not-six', 'squared-name', 'mul-rule', 'zero-exp', 'order-levels', 'left-right', 'product-myth', 'ten-power']);
   assert.ok(/2 · 2 · 2 · 2 = 16/.test(vi(c['power-meaning'].back)) && M.evaluate('2 · 2 · 2 · 2') === 16 && refPow(2, 4) === 16);
   assert.ok(/2 · 2 · 2 = 8/.test(vi(c['not-six'].back)) && /2 · 3/.test(vi(c['not-six'].back)));
-  assert.ok(/9/.test(vi(c['squared-name'].back)) && refPow(3, 2) === 9);
+  assert.ok(/16/.test(vi(c['squared-name'].back)) && refPow(4, 2) === 16);
   assert.ok(/2⁷/.test(vi(c['mul-rule'].back)) && /3 \+ 4 = 7/.test(vi(c['mul-rule'].back)) && M.evaluate('2³ · 2⁴') === refPow(2, 7));
   assert.ok(/aⁿ⁻ⁿ = a⁰/.test(vi(c['zero-exp'].back)));
   assert.ok(/20 · 2 = 40/.test(vi(c['left-right'].back)) && M.evaluate('100 : 5 · 2') === 40);
-  assert.ok(/18/.test(vi(c['product-myth'].back)) && /36/.test(vi(c['product-myth'].back)));
+  assert.ok(/12/.test(vi(c['product-myth'].back)) && /36/.test(vi(c['product-myth'].back)));
   assert.equal(refPow(10, 3), 1000);
   assert.deepEqual(steps.review.cards.filter((x) => x.figure).map((x) => x.id), ['power-meaning', 'not-six', 'product-myth']);
   assert.equal(c['power-meaning'].figure.svg, PIC.repeated);
@@ -1173,7 +1178,7 @@ test('hook picture: 2 layers, then 4 layers, then a question mark (6 paper layer
 test('doubling picture: 2, 4, 8, 16 squares (30 in all, 15 of them new), labelled 2, 4, 8, 16 and 2¹…2⁴', () => {
   const cells = cellsOf(PIC.doubling);
   assert.equal(cells.length, 2 + 4 + 8 + 16);
-  const boxes = [[15, 95], [100, 180], [195, 275], [300, 380]];
+  const boxes = [[15, 95], [100, 180], [195, 275], [305, 385]];
   const per = boxes.map(([a, b]) => cells.filter((c) => c.x >= a && c.x + c.w <= b));
   assert.deepEqual(per.map((p) => p.length), [2, 4, 8, 16]);
   assert.deepEqual(per.map((p) => p.filter((c) => c.kind === 'new').length), [1, 2, 4, 8], 'each fold adds as many squares as there already were');
@@ -1216,13 +1221,13 @@ test('2³ is not 2 · 3: 8 unit squares on the left, 6 plain squares on the righ
   assert.ok(t.includes('2³ = 8') && t.includes('2 · 3 = 6') && t.includes('2 · 2 · 2') && t.includes('≠'));
 });
 
-test('3² picture: a 3 × 3 square of 9 unit squares, sides labelled 3 and 3', () => {
-  const cells = cellsOf(PIC.square3);
-  assert.equal(cells.length, 9);
-  assert.deepEqual([new Set(cells.map((c) => c.x)).size, new Set(cells.map((c) => c.y)).size], [3, 3]);
-  const t = svgTexts(PIC.square3).map((x) => x.text);
-  assert.ok(t.includes('3² = 3 · 3') && t.includes('= 9') && t.includes('3 bình phương') && t.includes('3 squared'));
-  assert.equal(t.filter((x) => x === '3').length, 2, 'two side labels');
+test('4² picture: a 4 × 4 square of 16 unit squares, sides labelled 4 and 4', () => {
+  const cells = cellsOf(PIC.square4);
+  assert.equal(cells.length, 16);
+  assert.deepEqual([new Set(cells.map((c) => c.x)).size, new Set(cells.map((c) => c.y)).size], [4, 4]);
+  const t = svgTexts(PIC.square4).map((x) => x.text);
+  assert.ok(t.includes('4² = 4 · 4') && t.includes('= 16') && t.includes('4 bình phương') && t.includes('4 squared'));
+  assert.equal(t.filter((x) => x === '4').length, 2, 'two side labels');
 });
 
 test('2³ cube picture: 8 whole unit cubes, 4 in each layer, 3 faces each', () => {
@@ -1241,13 +1246,13 @@ test('2³ cube picture: 8 whole unit cubes, 4 in each layer, 3 faces each', () =
   assert.equal(new Set(tops).size, 8);
 });
 
-test('powers of 10 picture: 10¹…10⁴ = 10, 100, 1 000, 10 000; the exponent equals the number of zeros', () => {
+test('powers of 10 picture: 10², 10³, 10⁵ = 100, 1 000, 100 000; the exponent equals the number of zeros', () => {
   const rows = svgTexts(PIC.pow10).map((t) => t.text);
-  assert.deepEqual(rows.filter((x) => /^10[¹²³⁴]$/.test(x)), ['10¹', '10²', '10³', '10⁴']);
+  assert.deepEqual(rows.filter((x) => /^10[²³⁵]$/.test(x)), ['10²', '10³', '10⁵']);
   const values = rows.filter((x) => /^1[0 ]+$/.test(x));
-  assert.deepEqual(values, ['10', '100', '1 000', '10 000']);
-  values.forEach((v, k) => { assert.equal(v.split('').filter((c) => c === '0').length, k + 1, 'zeros of ' + v); assert.equal(strictEval(v), refPow(10, k + 1)); });
-  assert.equal(rows.filter((x) => x === '=').length, 4);
+  assert.deepEqual(values, ['100', '1 000', '100 000']);
+  [2, 3, 5].forEach((e, k) => { assert.equal(values[k].split('').filter((c) => c === '0').length, e, 'zeros of ' + values[k]); assert.equal(strictEval(values[k]), refPow(10, e)); });
+  assert.equal(rows.filter((x) => x === '=').length, 3);
 });
 
 test('same-base picture (multiply): 2³ · 2² as (2 · 2 · 2) · (2 · 2), 3 + 2 = 5 factors, = 2³⁺² = 2⁵', () => {
@@ -1287,27 +1292,27 @@ test('a⁰ picture: 2³ : 2³ = 8 : 8 = 1 and by the rule 2³⁻³ = 2⁰, so 2�
 test('rules picture: aᵐ · aⁿ = aᵐ⁺ⁿ and aᵐ : aⁿ = aᵐ⁻ⁿ with a ≠ 0 and m ≥ n', () => {
   const t = svgTexts(PIC.rules).map((x) => x.text);
   assert.ok(t.includes('aᵐ · aⁿ = aᵐ⁺ⁿ') && t.includes('aᵐ : aⁿ = aᵐ⁻ⁿ'));
-  assert.ok(t.includes('giữ cơ số, trừ số mũ (a ≠ 0, m ≥ n)') && t.includes('keep the base, subtract (a ≠ 0, m ≥ n)'));
+  assert.ok(t.includes('giữ cơ số, trừ số mũ') && t.includes('keep the base, subtract them') && t.includes('(a ≠ 0, m ≥ n)'));
+  assert.ok(t.includes('giữ cơ số, cộng số mũ') && t.includes('keep the base, add the exponents'));
 });
 
-test('candy picture: 3 loose candies plus 2 bags of 5 = 13, not (3 + 2) · 5 = 25', () => {
-  const s = PIC.candy;
-  assert.equal(cnt(s, /class="candy"/g), 3 + 2 * 5);
-  assert.equal(cnt(s, /<rect x="\d+" y="52" width="96" height="80" rx="18"/g), 2, 'two bags');
-  const cx = [...s.matchAll(/class="candy" cx="(-?[\d.]+)"/g)].map((m) => +m[1]);
-  assert.equal(cx.filter((x) => x < 100).length, 3, 'three loose');
-  assert.equal(cx.filter((x) => x > 100 && x < 250).length, 5, 'five in the first bag');
-  assert.equal(cx.filter((x) => x >= 250).length, 5, 'five in the second bag');
+test('pens picture: 20 coins, 3 groups of 4 pay for the pens, 8 are left: 20 − 3 · 4 = 8, not (20 − 3) · 4 = 68', () => {
+  const s = PIC.pens;
+  const at = (cls) => [...s.matchAll(new RegExp('class="coin ' + cls + '" cx="([\\d.]+)" cy="([\\d.]+)"', 'g'))].map((m) => [+m[1], +m[2]]);
+  assert.equal(cnt(s, /class="coin /g), 20); assert.equal(at('paid').length, 3 * 4); assert.equal(at('left').length, 8);
+  const boxes = [...s.matchAll(/class="(pen-price|money-left)" x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)"/g)].map((m) => ({ kind: m[1], x: +m[2], y: +m[3], w: +m[4], h: +m[5] }));
+  assert.deepEqual(boxes.map((b) => b.kind), ['pen-price', 'pen-price', 'pen-price', 'money-left']);
+  const inside = (b, p) => p[0] - 11 > b.x && p[0] + 11 < b.x + b.w && p[1] - 11 > b.y && p[1] + 11 < b.y + b.h;
+  assert.deepEqual(boxes.map((b) => [...at('paid'), ...at('left')].filter((p) => inside(b, p)).length), [4, 4, 4, 8], 'every coin whole inside its box');
   const t = svgTexts(s).map((x) => x.text);
-  assert.ok(t.includes('3 + 2 · 5 = 3 + 10 = 13'));
-  assert.ok(t.some((x) => x.endsWith('(3 + 2) · 5 = 25')));
-  assert.equal(M.evaluate('3 + 2 · 5'), 13); assert.equal(M.evaluate('(3 + 2) · 5'), 25);
-  assert.equal(3 + 2 * 5, 13);
+  assert.ok(t.includes('20 − 3 · 4 = 20 − 12 = 8'));
+  assert.ok(t.includes('không phải (20 − 3) · 4 = 68') && t.includes('not (20 − 3) · 4 = 68'));
+  assert.equal(M.evaluate('20 − 3 · 4'), 8); assert.equal(M.evaluate('(20 − 3) · 4'), 68);
 });
 
 test('ladder picture: four steps in the order brackets, powers, multiply and divide, add and subtract', () => {
   const s = PIC.ladder;
-  assert.equal(cnt(s, /<rect x="20" y="\d+" width="360" height="52"/g), 4);
+  assert.equal(cnt(s, /<rect x="20" y="\d+" width="360" height="58"/g), 4);
   const t = svgTexts(s).filter((x) => x.cls !== 'en').map((x) => x.text);
   assert.deepEqual(t.filter((x) => /^[1-4]$/.test(x)), ['1', '2', '3', '4'], 'badges 1..4 in order');
   const idx = (needle) => t.findIndex((x) => x.includes(needle));
@@ -1317,16 +1322,16 @@ test('ladder picture: four steps in the order brackets, powers, multiply and div
   assert.deepEqual(en_, ['brackets', 'powers', 'multiply, divide', 'add, subtract']);
 });
 
-test('expression tree picture: 2 · 3² is worked out as 3² = 9 (step 1) then 2 · 9 = 18 (step 2)', () => {
+test('expression tree picture: 3 · 2² is worked out as 2² = 4 (step 1) then 3 · 4 = 12 (step 2)', () => {
   const s = PIC.tree;
   const nodes = [...s.matchAll(/<g class="node" data-value="([^"]*)">/g)].map((m) => m[1]);
   assert.equal(nodes.length, 4);
-  assert.deepEqual(nodes, [String(M.evaluate('2 · 3²')), '9', '2', '3^2']);
-  assert.deepEqual(nodes.slice(0, 3).map(Number), [18, 9, 2]);
-  assert.equal(strictEval('2 · 9'), 18);
+  assert.deepEqual(nodes, [String(M.evaluate('3 · 2²')), '4', '3', '2^2']);
+  assert.deepEqual(nodes.slice(0, 3).map(Number), [12, 4, 3]);
+  assert.equal(strictEval('3 · 4'), 12);
   const t = svgTexts(s).map((x) => x.text);
-  assert.ok(t.includes('2 · 9 = 18') && t.includes('3² = 9') && t.includes('2') && t.includes('3²'));
-  const badges = [...s.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="15"[^>]*\/><text[^>]*>(\d)<\/text>/g)].map((m) => ({ x: +m[1], y: +m[2], n: +m[3] }));
+  assert.ok(t.includes('3 · 4 = 12') && t.includes('2² = 4') && t.includes('3') && t.includes('2²'));
+  const badges = [...s.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="16"[^>]*\/><text[^>]*>(\d)<\/text>/g)].map((m) => ({ x: +m[1], y: +m[2], n: +m[3] }));
   assert.deepEqual(badges.map((b) => b.n).sort(), [1, 2], 'two numbered steps');
   assert.equal(badges.find((b) => b.n === 1).y > badges.find((b) => b.n === 2).y, true, 'step 1 sits lower in the tree (done first)');
   assert.equal(cnt(s, /<path d="M\d+,\d+ L\d+,\d+" stroke="#64748b" stroke-width="3"/g), 3, 'three branches');
@@ -1349,23 +1354,32 @@ test('brackets picture: [18 − (2 + 1)²] : 3 → [18 − 3²] : 3 → [18 − 
   t.forEach((x, k) => assert.equal(x.replace(/^= /, ''), lines[k]));
 });
 
-test('two-ways picture: 2 · 3² = 2 · 9 = 18 on the left; (2 · 3)² = 6² = 36 on the right', () => {
+test('two-ways picture: 3 · 2² = 3 · 4 = 12 on the left; (3 · 2)² = 6² = 36 on the right', () => {
   const t = svgTexts(PIC.twoWays).map((x) => x.text);
-  assert.deepEqual(t.filter((x) => !/[A-Za-zÀ-ỹ]/.test(x)), ['2 · 3²', '= 2 · 9', '= 18', '(2 · 3)²', '= 6²', '= 36']);
-  assert.deepEqual(M.steps('2 · 3²'), ['2 · 3²', '2 · 9', '18']);
-  assert.deepEqual(M.steps('(2 · 3)²'), ['(2 · 3)²', '6²', '36']);
-  assert.ok(t.includes('số mũ chỉ của 3') && t.includes('only the 3 is squared') && t.includes('có ngoặc: cả tích') && t.includes('brackets: the product'));
+  assert.deepEqual(t.filter((x) => !/[A-Za-zÀ-ỹ]/.test(x)), ['3 · 2²', '= 3 · 4', '= 12', '(3 · 2)²', '= 6²', '= 36']);
+  assert.deepEqual(M.steps('3 · 2²'), ['3 · 2²', '3 · 4', '12']);
+  assert.deepEqual(M.steps('(3 · 2)²'), ['(3 · 2)²', '6²', '36']);
+  assert.ok(t.includes('số mũ chỉ của 2') && t.includes('only 2 is squared') && t.includes('mũ của cả tích') && t.includes('product is squared'));
 });
 
-test('summary map: 9 unit squares for 3², 8 cubes for 2³, and the four panels with their formulas', () => {
+test('a-million picture: 7 place-value boxes (1 and six 0s), does not leak 10⁶ in SVG or alt', () => {
+  const q = byId(apply, 'a-million');
+  const slots = [...PIC.million.matchAll(/class="pv-slot" data-digit="(\d)"/g)].map((m) => m[1]);
+  assert.deepEqual(slots, ['1', '0', '0', '0', '0', '0', '0']);
+  assert.ok(!/10⁶/.test(PIC.million) && !/10⁶/.test(vi(q.figure.alt)) && !/10⁶/.test(en(q.figure.alt)));
+  assert.ok(!/6 (chữ số|ô|zeros)|six/.test(svgTexts(PIC.million).map((x) => x.text).join(' ') + vi(q.figure.alt) + en(q.figure.alt)), 'the child counts the zeros');
+});
+
+test('summary map: 16 unit squares for 4², 8 cubes for 2³, and the four panels with their formulas', () => {
   const s = PIC.map;
   assert.ok(s.startsWith('<svg viewBox="0 0 400 772"'));
-  assert.equal(cellsOf(s).length, 9);
+  assert.equal(cellsOf(s).length, 16);
   assert.equal(cnt(s, /class="cube"/g), 8);
   assert.equal(cnt(s, /<rect x="10" y="\d+" width="380" height="\d+" rx="16"/g), 4, 'four panels');
   const t = svgTexts(s).map((x) => x.text);
-  ['2⁴ = 2 · 2 · 2 · 2 = 16', '3² = 9', '2³ = 8', 'aᵐ · aⁿ = aᵐ⁺ⁿ', 'aᵐ : aⁿ = aᵐ⁻ⁿ', 'a⁰ = 1', '( ) → aⁿ → · : → + −', '3 + 2 · 5 = 13'].forEach((x) => assert.ok(t.includes(x), x));
+  ['2⁴ = 2 · 2 · 2 · 2 = 16', '4² = 16', '2³ = 8', 'aᵐ · aⁿ = aᵐ⁺ⁿ', 'aᵐ : aⁿ = aᵐ⁻ⁿ', 'a⁰ = 1', '( ) → aⁿ → · : → + −', '20 − 3 · 4 = 8'].forEach((x) => assert.ok(t.includes(x), x));
   assert.ok(t.includes('Luỹ thừa') && t.includes('Powers'));
+  assert.ok(vi(steps.summary.figure.alt).endsWith('20 − 3 · 4 = 8.') && en(steps.summary.figure.alt).endsWith('20 − 3 · 4 = 8.'));
   const panelEnds = [...s.matchAll(/<rect x="10" y="(\d+)" width="380" height="(\d+)"/g)].map((m) => +m[1] + +m[2]);
   panelEnds.forEach((e) => assert.ok(e <= 772), 'panels inside the picture');
 });
@@ -1381,8 +1395,8 @@ test('lesson text figures: the explore intro and the terms say what the widget s
 });
 
 /* ================================================================= 5. the widget in a fake DOM ============ */
-test('widget: every explore task id is ticked by a ctx.done call, and nothing else is', () => {
-  const done = new Set([...WIDGETS_SRC.matchAll(/ctx\.done\('([\w-]+)'\)/g)].map((r) => r[1]));
+test('widget: every explore task id is ticked by the widget, and nothing else is', () => {
+  const done = new Set([...WIDGETS_SRC.matchAll(/ctx\.done\('([\w-]+)'\)/g)].map((r) => r[1]).concat(M.CASES.map((c) => c.task).filter(Boolean)));
   assert.deepEqual([...done].sort(), steps.explore.tasks.map((t) => t.id).sort());
 });
 
@@ -1395,42 +1409,38 @@ test('widget, doubling machine: starts at 2⁰ = 1 with one square, the order pa
   assert.equal(flat(byRole(w.host, 'formula').textContent), '20 = 1');
   assert.equal(w.btn('minus').disabled, true);
   assert.equal(w.btn('plus').disabled, false);
+  assert.equal(w.shown('again'), false);
   assert.deepEqual(w.done, []);
 });
 
-test('widget, doubling machine: base 2, n = 0..6 gives 2ⁿ squares, half old and half new, the formula and the stop at 2⁶', () => {
+/** the picture on screen is baseⁿ: squares, old and new ones, the formula */
+function showsPower(w, base, n) {
+  const cells = cellsOf(w.grid()), v = refPow(base, n), f = byRole(w.host, 'formula');
+  assert.equal(cells.length, v, base + '^' + n);
+  assert.equal(cells.filter((c) => c.kind === 'old').length, v / base);
+  assert.equal(cells.filter((c) => c.kind === 'new').length, v - v / base, 'each +1 multiplies by the base');
+  assert.equal(f.children[0].attrs['data-value'], String(v));
+  assert.equal(flat(f.textContent), base + '' + n + ' = ' + (n >= 2 ? Array(n).fill(base).join(' · ') + ' = ' : '') + thousands(v));
+}
+test('widget, doubling machine: base 2, n = 0..4 gives 2ⁿ squares, half old and half new, and the machine stops at 2⁴', () => {
+  assert.deepEqual(plain(M.MAXN), { 2: 4, 3: 2 }, '2⁵, 2⁶ and 3³ are answers of later questions');
   const w = mount();
-  for (let n = 1; n <= 6; n++) {
-    w.btn('plus').click();
-    const cells = cellsOf(w.grid()), v = refPow(2, n);
-    assert.equal(cells.length, v, '2^' + n);
-    assert.equal(cells.filter((c) => c.kind === 'old').length, v / 2);
-    assert.equal(cells.filter((c) => c.kind === 'new').length, v / 2, 'each +1 adds as many squares as there were');
-    const f = byRole(w.host, 'formula');
-    assert.equal(f.children[0].attrs['data-value'], String(v));
-    assert.equal(flat(f.textContent), '2' + n + ' = ' + (n >= 2 ? Array(n).fill(2).join(' · ') + ' = ' : '') + thousands(v));
-    assert.equal(w.btn('minus').disabled, false);
-  }
-  assert.equal(w.btn('plus').disabled, true, 'the machine stops at 2⁶ = 64');
+  for (let n = 1; n <= 4; n++) { w.btn('plus').click(); showsPower(w, 2, n); assert.equal(w.btn('minus').disabled, false); }
+  assert.equal(w.btn('plus').disabled, true, 'the machine stops at 2⁴ = 16');
   w.btn('plus').click();
-  assert.equal(cellsOf(w.grid()).length, 64, 'pressing at the end changes nothing');
+  assert.equal(cellsOf(w.grid()).length, 16, 'pressing at the end changes nothing');
   assert.match(w.msg('double-msg', 'en'), /2¹⁰ = 1 024/, 'the message looks ahead to 2¹⁰ = 1 024');
-  assert.ok(w.done.includes('two-cubed') && w.done.includes('double-32'));
+  assert.deepEqual(w.done, [], 'stepping without predicting never ticks tasks');
 });
 
-test('widget, doubling machine: at 2³ the picture shows 8 squares and the message separates 2³ = 8 from 2 · 3 = 6; ticks the task', () => {
+test('widget, doubling machine: base 3 triples; 3ⁿ squares for n = 0..2; the stop at 3² = 9 and the look ahead 3¹⁰ = 59 049', () => {
   const w = mount();
-  [1, 2].forEach(() => w.btn('plus').click());
-  assert.deepEqual(w.done, []);
-  w.btn('plus').click();
-  assert.equal(cellsOf(w.grid()).length, 8);
-  assert.deepEqual(w.done, ['two-cubed']);
-  assert.match(w.msg('double-msg', 'en'), /2³ = 8, not 2 · 3 = 6/);
-  assert.match(w.msg('double-msg', 'en'), /4 becomes 8/);
-  w.btn('plus').click(); w.btn('plus').click();
-  assert.deepEqual(w.done, ['two-cubed', 'double-32'], 'the second task ticks at 2⁵');
-  assert.equal(cellsOf(w.grid()).length, 32);
-  assert.equal(cellsOf(w.grid()).filter((c) => c.kind === 'new').length, 16);
+  w.seg('base', 3);
+  for (let n = 1; n <= 2; n++) { w.btn('plus').click(); showsPower(w, 3, n); }
+  assert.equal(w.btn('plus').disabled, true);
+  assert.match(w.msg('double-msg', 'en'), /3¹⁰ = 59 049/);
+  assert.match(w.msg('double-msg', 'en'), /triples/);
+  assert.equal(w.done.length, 0);
 });
 
 test('widget, doubling machine: minus goes down and draws all squares in one colour; back to 0 resets', () => {
@@ -1449,49 +1459,155 @@ test('widget, doubling machine: minus goes down and draws all squares in one col
   assert.equal(cellsOf(w.grid()).length, 1, 'cannot go below 0');
 });
 
-test('widget, doubling machine: base 3 triples; 3ⁿ squares for n = 0..4; the stop at 3⁴ = 81 and the look ahead 3¹⁰ = 59 049', () => {
+test('widget, doubling machine: changing the base never lands on a picture that is still to be predicted', () => {
   const w = mount();
+  for (let i = 0; i < 3; i++) w.btn('plus').click();
   w.seg('base', 3);
-  for (let n = 1; n <= 4; n++) {
-    w.btn('plus').click();
-    const cells = cellsOf(w.grid()), v = refPow(3, n);
-    assert.equal(cells.length, v, '3^' + n);
-    assert.equal(cells.filter((c) => c.kind === 'old').length, v / 3);
-    assert.equal(cells.filter((c) => c.kind === 'new').length, v - v / 3);
-    assert.equal(flat(byRole(w.host, 'formula').textContent), '3' + n + ' = ' + (n >= 2 ? Array(n).fill(3).join(' · ') + ' = ' : '') + v);
-  }
-  assert.equal(w.btn('plus').disabled, true);
-  assert.match(w.msg('double-msg', 'en'), /3¹⁰ = 59 049/);
-  assert.match(w.msg('double-msg', 'en'), /triples/);
-  assert.equal(w.done.length, 0, 'base 3 never ticks the 2³ / 2⁵ tasks');
-});
-
-test('widget, doubling machine: switching to base 3 at 2⁶ pulls the exponent back to 4; switching back keeps it', () => {
-  const w = mount();
-  for (let i = 0; i < 6; i++) w.btn('plus').click();
-  assert.equal(cellsOf(w.grid()).length, 64);
-  w.seg('base', 3);
-  assert.equal(cellsOf(w.grid()).length, 81, 'min(6, 4) = 4 → 3⁴');
+  assert.equal(cellsOf(w.grid()).length, 3, '3¹, not 3²');
+  w.seg('guess', 9); w.btn('plus').click();
+  assert.match(w.msg('double-msg', 'en'), /Right prediction/);
   w.seg('base', 2);
-  assert.equal(cellsOf(w.grid()).length, 16, 'exponent stays 4 → 2⁴');
+  assert.equal(cellsOf(w.grid()).length, 2);
   const pressed = findAll(byRole(w.host, 'base'), (x) => x.attrs['aria-pressed'] === 'true').map((x) => x.attrs['data-value']);
   assert.deepEqual(pressed, ['2']);
 });
 
+/* ----- the predictions ----- */
+const CASES = [   // button order as on screen; the right one stands at a different place each time
+  { base: 2, n: 3, choices: [6, 8, 9], task: 'two-cubed' }, { base: 2, n: 4, choices: [8, 10, 16], task: 'double-32' }, { base: 3, n: 2, choices: [9, 6, 8] }];
+/** go to the picture just before a case */
+function before(w, c) {
+  const pressed = findAll(byRole(w.host, 'base'), (x) => x.attrs['aria-pressed'] === 'true')[0].attrs['data-value'];
+  if (pressed !== String(c.base)) w.seg('base', c.base);
+  w.btn('zero').click();
+  for (let i = 1; i < c.n; i++) w.btn('plus').click();
+}
+const canPredict = (w) => w.shown('guess') && findAll(byRole(w.host, 'guess'), (x) => x.tagName === 'BUTTON').every((b) => b.attrs['aria-disabled'] === 'false');
+const guessValues = (w) => findAll(byRole(w.host, 'guess'), (x) => x.tagName === 'BUTTON').map((b) => Number(b.attrs['data-value']));
+
+test('widget, predictions: the three cases, their buttons in this order, the right one at three different places', () => {
+  assert.deepEqual(plain(M.CASES).map((c) => ({ base: c.base, n: c.n, choices: c.choices, ...(c.task ? { task: c.task } : {}) })), CASES);
+  assert.deepEqual(CASES.map((c) => c.choices.indexOf(refPow(c.base, c.n))), [1, 2, 0]);
+  [CASES[0], CASES[2]].forEach((c) => { const w = mount(); before(w, c); assert.deepEqual(guessValues(w), c.choices); assert.ok(canPredict(w)); });
+});
+
+test('widget, predictions: played as the tasks say, 2³ and 2⁴ right the first time tick their tasks', () => {
+  const w = mount();
+  w.btn('plus').click(); w.btn('plus').click();
+  assert.match(w.msg('predict-prompt', 'vi'), /lên 2³, con đoán sẽ có mấy ô\?/);
+  w.seg('guess', 8);
+  assert.deepEqual(w.done, [], 'the prediction alone is not enough');
+  assert.match(w.msg('double-msg', 'vi'), /Con đã đoán 8 ô cho 2³/);
+  assert.ok(!/[Đđ]úng|[Rr]ight/.test(w.msg('double-msg', 'vi') + w.msg('double-msg', 'en')), 'neutral until the picture');
+  w.btn('plus').click();
+  assert.equal(cellsOf(w.grid()).length, 8);
+  assert.deepEqual(w.done, ['two-cubed']);
+  assert.match(w.msg('double-msg', 'en'), /2³ = 8, not 2 · 3 = 6/);
+  assert.match(w.msg('double-msg', 'en'), /4 becomes 8/);
+  w.seg('guess', 16);
+  w.btn('plus').click();
+  assert.deepEqual(w.done, ['two-cubed', 'double-32']);
+  assert.equal(cellsOf(w.grid()).filter((c) => c.kind === 'new').length, 8);
+});
+
+test('widget, predictions: a wrong first guess locks the case: −1, back to 0, the other base or a second press do not open it', () => {
+  const w = mount();
+  before(w, CASES[0]);
+  w.seg('guess', 6); w.seg('guess', 8);
+  w.btn('plus').click();
+  assert.deepEqual(w.done, [], 'only the first press counts');
+  assert.ok(w.msg('double-msg', 'vi').startsWith('Con đoán 6 ô, hình có 8 ô: số ô cũ nhân với cơ số. Con thử đoán ở một số mũ hay cơ số khác.'), w.msg('double-msg', 'vi'));
+  assert.ok(w.msg('double-msg', 'en').startsWith('You predicted 6, the picture shows 8: the old number times the base. Try another exponent or base.'));
+  w.btn('minus').click();
+  assert.equal(w.shown('guess'), false);
+  assert.match(w.msg('predict-prompt', 'vi'), /tạm khoá/);
+  w.seg('guess', 8); w.btn('plus').click();
+  before(w, CASES[0]); w.seg('guess', 8); w.btn('plus').click();
+  w.seg('base', 3); before(w, CASES[0]); w.seg('guess', 8); w.btn('plus').click();
+  assert.deepEqual(w.done, []);
+  // another case right at the first guess opens it again
+  before(w, CASES[2]); w.seg('guess', 9); w.btn('plus').click();
+  assert.deepEqual(w.done, [], '3² belongs to no task');
+  before(w, CASES[0]); assert.ok(canPredict(w));
+  w.seg('guess', 8); w.btn('plus').click();
+  assert.deepEqual(w.done, ['two-cubed']);
+});
+
+test('widget, predictions: leaving after a guess does not let the child change it', () => {
+  const w = mount();
+  before(w, CASES[0]); w.seg('guess', 9);
+  w.btn('minus').click(); w.btn('plus').click(); w.seg('guess', 8);
+  w.seg('base', 3); before(w, CASES[0]); w.seg('guess', 8); w.btn('plus').click();
+  assert.deepEqual(w.done, []);
+  assert.match(w.msg('double-msg', 'vi'), /^Con đoán 9 ô, hình có 8 ô/);
+});
+
+test('widget, predictions: seeing the picture before predicting uses the case up', () => {
+  const w = mount();
+  for (let i = 0; i < 4; i++) w.btn('plus').click();
+  assert.match(w.msg('double-msg', 'vi'), /xem hình trước khi đoán nên lần này chưa tính/);
+  before(w, CASES[0]); assert.equal(canPredict(w), false); w.seg('guess', 8); w.btn('plus').click();
+  w.seg('guess', 16); w.btn('plus').click();
+  assert.deepEqual(w.done, []);
+  before(w, CASES[2]); assert.ok(canPredict(w), 'the third case is still open');
+});
+
+test('widget, predictions: when every case is used up there is a way on, and all tasks can still be done', () => {
+  const w = mount();
+  for (let i = 0; i < 4; i++) w.btn('plus').click();
+  assert.equal(w.shown('again'), false);
+  before(w, CASES[2]); w.seg('guess', 6); w.btn('plus').click();
+  assert.equal(w.shown('again'), true);
+  ['vi', 'en'].forEach((l) => assert.match(w.msg('double-msg', l), l === 'vi' ? /“Đoán lại từ đầu”/ : /“Predict all again”/));
+  assert.ok(!/số mũ hay cơ số khác/.test(w.msg('double-msg', 'vi')), 'no advice to try a case that is not there');
+  w.btn('again').click();
+  assert.equal(w.shown('again'), false); assert.equal(cellsOf(w.grid()).length, 1);
+  CASES.slice(0, 2).forEach((c) => { before(w, c); w.seg('guess', refPow(c.base, c.n)); w.btn('plus').click(); });
+  assert.deepEqual(w.done, ['two-cubed', 'double-32']);
+});
+
+/** a child who never thinks: on every open case press the buttons in one fixed order, round after round; never finishes both tasks */
+function fixedOrders(edit) {
+  const orders = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0], [0, 0, 0], [1, 1, 1], [2, 2, 2]];
+  return orders.map((o) => {
+    const w = mount(edit);
+    for (let round = 0; round < 6; round++) CASES.forEach((c) => { before(w, c); if (w.shown('guess')) o.forEach((k) => findAll(byRole(w.host, 'guess'), (x) => x.tagName === 'BUTTON')[k].click()); w.btn('plus').click(); });
+    return w.done.length;
+  });
+}
+test('widget, predictions: no fixed order of buttons finishes both tasks; it would if the right button stood at one place', () => {
+  fixedOrders().forEach((n, i) => assert.ok(n < 2, 'order ' + i + ' finished ' + n));
+  const same = fixedOrders((s) => s.replace('choices: [8, 10, 16]', 'choices: [8, 16, 10]'));
+  assert.ok(same.some((n) => n === 2), 'negative case: both right answers on the middle button');
+});
+test('widget, predictions: random play never gets stuck', () => {
+  for (let run = 0; run < 30; run++) {
+    const w = mount();
+    for (let k = 0; k < 25; k++) {
+      const c = pick(CASES); before(w, c);
+      if (canPredict(w) && rnd() < 0.8) w.seg('guess', pick(c.choices));
+      w.btn('plus').click();
+      const open = CASES.some((x) => { before(w, x); return canPredict(w) || (w.shown('guess') && w.shown('predict-box')); });
+      assert.ok(open || w.shown('again'), 'an open case or a way on');
+      if (!open && rnd() < 0.5) w.btn('again').click();
+    }
+  }
+});
+
 test('widget, order machine: every expression is worked out by pressing the hint, line by line, to the right value', () => {
   const kinds = {
-    '3 + 2 · 5': ['muldiv', 'addsub'],
-    '2 · 3²': ['power', 'muldiv'],
-    '(2 · 3)²': ['brackets', 'power'],
+    '20 − 3 · 4': ['muldiv', 'addsub'],
+    '3 · 2²': ['power', 'muldiv'],
+    '(3 · 2)²': ['brackets', 'power'],
     '100 : 5 · 2': ['muldiv', 'muldiv'],
-    '20 − 4 · 3 + 2²': ['power', 'muldiv', 'addsub', 'addsub'],
+    '25 − 4 · 3 + 2²': ['power', 'muldiv', 'addsub', 'addsub'],
     '[18 − (2 + 1)²] : 3': ['brackets', 'brackets', 'brackets', 'muldiv']
   };
   const w = mount();
   w.seg('mode', 'order');
   const [d, o] = w.panes();
   assert.equal(d.hidden, true); assert.equal(o.hidden, false);
-  [13, 18, 36, 40, 12, 3].forEach((val, idx) => {
+  [8, 12, 36, 40, 17, 3].forEach((val, idx) => {
     const e = M.EXPRS[idx];
     w.seg('expr-choice', idx);
     assert.equal(w.hist().length, 1, 'only the start line');
@@ -1512,14 +1628,14 @@ test('widget, order machine: every expression is worked out by pressing the hint
     assert.match(w.msg('order-msg', 'en'), new RegExp('The value of the expression is ' + val + ', with no wrong presses'));
     assert.equal(w.btn('hint').disabled, true, 'nothing left to hint');
   });
-  assert.ok(w.done.includes('order-13') && w.done.includes('order-18'));
-  assert.ok(!w.done.includes('order-wrong'), 'hints never count as a wrong press');
+  assert.deepEqual(w.done, [], 'following the hints finishes no task');
+  assert.match(w.msg('order-msg', 'vi'), /Con đã dùng Gợi ý/);
 });
 
-test('widget, order machine: 3 + 2 · 5, pressing + first is refused with the reason; then the right order gives 13', () => {
+test('widget, order machine: 20 − 3 · 4, pressing − first is refused with the reason and ticks order-wrong; the run with a wrong press does not tick order-13', () => {
   const w = mount();
   w.seg('mode', 'order');
-  assert.equal(w.ops().length, 2, 'only + and · are buttons');
+  assert.equal(w.ops().length, 2, 'only − and · are buttons');
   assert.deepEqual(w.ops().map((b) => b.attrs['data-index']), ['1', '3']);
   w.op(1);
   assert.deepEqual(w.done, ['order-wrong']);
@@ -1530,32 +1646,62 @@ test('widget, order machine: 3 + 2 · 5, pressing + first is refused with the re
   assert.match(w.msg('order-msg', 'en'), /multiplication/);
   w.op(3);
   assert.equal(w.hist().length, 2);
-  assert.equal(w.hist()[1].children[0].textContent, '= 3 + 10');
+  assert.equal(w.hist()[1].children[0].textContent, '= 20 − 12');
   assert.equal(w.hist()[1].attrs['data-kind'], 'muldiv');
   assert.match(w.msg('order-msg', 'en'), /Right order/);
   assert.equal(w.ops().length, 1);
   w.op(1);
-  assert.equal(byRole(w.host, 'value').textContent, '13');
+  assert.equal(byRole(w.host, 'value').textContent, '8');
   assert.match(w.msg('order-msg', 'en'), /stopped 2 presses in the wrong order/, 'the count of wrong presses (2) is reported');
-  assert.ok(w.done.includes('order-13'));
-  assert.deepEqual(w.done, ['order-wrong', 'order-13']);
+  assert.match(w.msg('order-msg', 'vi'), /Bấm “Làm lại” để tính trọn một lần không bấm sai/);
+  assert.deepEqual(w.done, ['order-wrong']);
+  w.btn('reset').click(); w.op(3); w.op(1);
+  assert.deepEqual(w.done, ['order-wrong', 'order-13'], 'a clean run after “Làm lại” counts');
 });
 
-test('widget, order machine: 2 · 3², pressing · first says a power waits; the power then the product give 18', () => {
+test('widget, order machine: 3 · 2², pressing · first says a power waits; the power then the product give 12', () => {
   const w = mount();
   w.seg('mode', 'order'); w.seg('expr-choice', 1);
-  assert.deepEqual(w.ops().map((b) => b.attrs['data-index']), ['1', '3'], 'the base 3 with its exponent is one button');
-  assert.equal(findAll(w.host, (x) => x.attrs['data-index'] === '3')[0].textContent, '32', '3 with a small 2 (the sup is a child)');
+  assert.deepEqual(w.ops().map((b) => b.attrs['data-index']), ['1', '3'], 'the base 2 with its exponent is one button');
+  assert.equal(findAll(w.host, (x) => x.attrs['data-index'] === '3')[0].textContent, '22', '2 with a small 2 (the sup is a child)');
   assert.equal(findAll(w.host, (x) => x.attrs['data-index'] === '3')[0].children.some((c) => c.tagName === 'SUP' && c.textContent === '2'), true);
   w.op(1);
   assert.match(w.msg('order-msg', 'en'), /still a power/);
+  assert.deepEqual(w.done, []);
   w.op(3);
-  assert.equal(w.hist()[1].children[0].textContent, '= 2 · 9');
+  assert.equal(w.hist()[1].children[0].textContent, '= 3 · 4');
   assert.equal(w.hist()[1].attrs['data-kind'], 'power');
   w.op(1);
-  assert.equal(byRole(w.host, 'value').textContent, '18');
-  assert.ok(w.done.includes('order-18'));
-  assert.ok(!w.done.includes('order-13'));
+  assert.equal(byRole(w.host, 'value').textContent, '12');
+  assert.deepEqual(w.done, [], 'one wrong press: not yet');
+  w.btn('reset').click(); w.op(3); w.op(1);
+  assert.deepEqual(w.done, ['order-18']);
+});
+
+test('widget, order machine: a hint anywhere in the run keeps order-13 and order-18 open, whatever comes after it', () => {
+  [[0, 'order-13'], [1, 'order-18']].forEach(([e, id]) => {
+    const w = mount();
+    w.seg('mode', 'order'); w.seg('expr-choice', e);
+    w.btn('hint').click(); w.op(3); w.op(1);
+    assert.deepEqual(w.done, []);
+    w.btn('reset').click(); w.op(3); w.btn('hint').click(); w.op(1);
+    assert.deepEqual(w.done, []);
+    w.btn('reset').click(); w.op(3); w.op(1);
+    assert.deepEqual(w.done, [id]);
+  });
+});
+
+test('widget, order machine: pressing every sign from the left until one works finishes neither working-out task', () => {
+  const w = mount();
+  w.seg('mode', 'order');
+  M.EXPRS.forEach((_, e) => {
+    w.seg('expr-choice', e);
+    for (let guard = 0; w.ops().length && guard < 40; guard++) for (const i of w.ops().map((b) => b.attrs['data-index'])) { const n = w.hist().length; w.op(i); if (w.hist().length > n) break; }
+  });
+  assert.deepEqual(w.done, ['order-wrong']);
+  const broken = mount((s) => s.replace('&& !st.wrong && !st.hinted', ''));
+  broken.seg('mode', 'order'); broken.op(1); broken.op(3); broken.op(1);
+  assert.ok(broken.done.includes('order-13'), 'negative case: without the condition the task ticks');
 });
 
 test('widget, order machine: (2 · 3)² needs the bracket first (the exponent button is refused), then 36', () => {
@@ -1577,7 +1723,7 @@ test('widget, order machine: 100 : 5 · 2, the · is refused (same level, left f
   w.seg('mode', 'order'); w.seg('expr-choice', 3);
   w.op(3);
   assert.match(w.msg('order-msg', 'en'), /left to right/);
-  assert.deepEqual(w.done, ['order-wrong']);
+  assert.deepEqual(w.done, [], 'order-wrong is about 20 − 3 · 4 only');
   w.op(1);
   assert.equal(w.hist()[1].children[0].textContent, '= 20 · 2');
   w.op(1);
@@ -1604,7 +1750,7 @@ test('widget, order machine: the long expression [18 − (2 + 1)²] : 3, every w
   assert.match(w.msg('order-msg', 'en'), /stopped 4 presses in the wrong order/);
 });
 
-test('widget, order machine: 20 − 4 · 3 + 2² refuses − and + while a power or product waits', () => {
+test('widget, order machine: 25 − 4 · 3 + 2² refuses − and + while a power or product waits', () => {
   const w = mount();
   w.seg('mode', 'order'); w.seg('expr-choice', 4);
   assert.deepEqual(w.ops().map((b) => b.attrs['data-index']), ['1', '3', '5', '7']);
@@ -1612,14 +1758,14 @@ test('widget, order machine: 20 − 4 · 3 + 2² refuses − and + while a power
   w.op(5); assert.match(w.msg('order-msg', 'en'), /still a power/);
   w.op(3); assert.match(w.msg('order-msg', 'en'), /still a power/, 'even the product waits for the power');
   w.op(7);
-  assert.equal(w.hist()[1].children[0].textContent, '= 20 − 4 · 3 + 4');
+  assert.equal(w.hist()[1].children[0].textContent, '= 25 − 4 · 3 + 4');
   w.op(5); assert.match(w.msg('order-msg', 'en'), /multiplication/);
   w.op(3);
-  assert.equal(w.hist()[2].children[0].textContent, '= 20 − 12 + 4');
+  assert.equal(w.hist()[2].children[0].textContent, '= 25 − 12 + 4');
   w.op(3); assert.match(w.msg('order-msg', 'en'), /left to right/, 'the + before the −');
   w.op(1);
   w.op(1);
-  assert.equal(byRole(w.host, 'value').textContent, '12');
+  assert.equal(byRole(w.host, 'value').textContent, '17');
 });
 
 test('widget, order machine: start again and a new expression reset the lines and the count of wrong presses', () => {
@@ -1643,26 +1789,58 @@ test('widget, order machine: start again and a new expression reset the lines an
   assert.equal(w.hist().length, 1);
 });
 
-test('widget, all five tasks tick in one run through both machines', () => {
+test('widget, all five tasks, each played by its own words', () => {
+  const task = Object.fromEntries(steps.explore.tasks.map((t) => [t.id, t]));
+  assert.match(vi(task['two-cubed'].text), /cơ số 2.*2².*đoán số ô của 2³.*“\+ 1 số mũ”/);
+  assert.match(vi(task['double-32'].text), /Từ 2³, đoán số ô của 2⁴ rồi bấm “\+ 1 số mũ”/);
+  assert.equal(vi(task['order-wrong'].text), 'Chuyển sang “Thứ tự phép tính”, chọn 20 − 3 · 4 và thử bấm dấu − trước. Máy nói gì?');
+  assert.equal(en(task['order-wrong'].text), 'Switch to “Order of operations”, choose 20 − 3 · 4 and try pressing − first. What does the machine say?');
+  assert.equal(vi(task['order-13'].text), 'Tính trọn 20 − 3 · 4, không bấm sai, không dùng Gợi ý.');
+  assert.equal(en(task['order-13'].text), 'Work out 20 − 3 · 4 with no wrong press and no hint.');
+  assert.match(vi(task['order-18'].text), /^Chọn 3 · 2² và tính trọn, không bấm sai, không dùng Gợi ý/);
   const w = mount();
-  for (let i = 0; i < 5; i++) w.btn('plus').click();
-  w.seg('mode', 'order');
+  w.btn('plus').click(); w.btn('plus').click();
+  w.seg('guess', 8); w.btn('plus').click();
+  w.seg('guess', 16); w.btn('plus').click();
+  w.seg('mode', 'order'); w.seg('expr-choice', 0);
   w.op(1);
-  w.op(3); w.op(1);
+  w.btn('reset').click(); w.op(3); w.op(1);
   w.seg('expr-choice', 1);
   w.op(3); w.op(1);
-  assert.deepEqual(w.done.slice().sort(), steps.explore.tasks.map((t) => t.id).sort());
+  assert.deepEqual(w.done, steps.explore.tasks.map((t) => t.id));
+  const caps = mount((s) => s.replace(/onclick:/g, 'onClick:'));   // the app's h() listens to addEventListener(name after "on"), case-sensitive
+  caps.btn('plus').click();
+  assert.equal(cellsOf(caps.grid()).length, 1, 'negative case: onClick is deaf');
 });
 
-test('widget, every message of the machine has both languages and no raw caret', () => {
+test('widget: the keyboard keeps its place: the pressed prediction button stays, the expression keeps the focus', () => {
   const w = mount();
-  for (let i = 0; i < 6; i++) { w.btn('plus').click(); ['vi', 'en'].forEach((l) => { const m = w.msg('double-msg', l); assert.ok(m.length > 10 && !/\^/.test(m)); }); }
+  w.btn('plus').click(); w.btn('plus').click();
+  const b = findAll(byRole(w.host, 'guess'), (x) => x.tagName === 'BUTTON');
+  b[1].click();
+  assert.deepEqual(findAll(byRole(w.host, 'guess'), (x) => x.tagName === 'BUTTON').map((x, i) => x === b[i]), [true, true, true]);
+  assert.deepEqual(b.map((x) => x.attrs['aria-pressed']), ['false', 'true', 'false']);
   w.seg('mode', 'order');
-  w.op(1);
-  ['vi', 'en'].forEach((l) => assert.ok(w.msg('order-msg', l).length > 10));
-  [1, 2, 3].forEach((n) => { w.seg('base', 2); w.btn('zero').click(); });
-  const kinds = findAll(w.host, (x) => x.tagName === 'BUTTON').length;
-  assert.ok(kinds > 0);
+  w.op(1); assert.match(FakeNode.focused.className, /pw-bad/);
+  w.op(3); assert.equal(FakeNode.focused.attrs['data-index'], '1');
+  w.op(1); assert.equal(FakeNode.focused, w.btn('reset'));
+});
+
+test('widget, every message of the machine has both languages, no raw caret, and no value of a later question', () => {
+  const said = [], hear = (w, role) => ['vi', 'en'].forEach((l) => { const m = w.msg(role, l); assert.ok(m.length > 10 && !/\^/.test(m)); said.push(m); });
+  [null, 0, 1, 2].forEach((k) => {
+    const w = mount();
+    CASES.forEach((c) => {
+      before(w, c); hear(w, 'double-msg'); hear(w, 'predict-prompt');
+      if (k !== null) { w.seg('guess', c.choices[k]); hear(w, 'double-msg'); }
+      w.btn('plus').click(); hear(w, 'double-msg'); said.push(byRole(w.host, 'formula').children[0].attrs['data-value']);
+    });
+    w.seg('mode', 'order');
+    M.EXPRS.forEach((_, e) => { w.seg('expr-choice', e); hear(w, 'order-msg'); while (w.ops().length) { w.btn('hint').click(); hear(w, 'order-msg'); findAll(w.host, (x) => /pw-hint/.test(x.className))[0].click(); hear(w, 'order-msg'); } });
+  });
+  [32, 64, 27, 37, 35, 22, 25, 49].forEach((v) => said.forEach((s) => assert.ok(!new RegExp('(?<![\\d ])' + v + '(?![\\d ]?\\d)').test(s), v + ' already in: ' + s)));
+  assert.ok(!said.some((s) => /10⁶|3⁶|2⁵|2⁶|7³/.test(s)));
+  assert.ok(!/<text/.test(mount().grid()), 'the widget picture has no label to measure');
 });
 
 /* ================================================================= 6. former lesson bugs, fixed in check() ============ */
@@ -1689,7 +1867,7 @@ test('check refuses a same-level reorder whose intermediate result is not a whol
 /* Đợt nguồn mở 3 (tự soạn theo SGK KNTT Toán 6, Bài 6): hình m6-pw-chain-stepdown (bước 3, sau c-same-base):
  * hạ số mũ đi 1 là chia 2, từ 2⁴ = 16 xuống 2⁰ = 1. */
 test('nguồn mở đợt 3: lowering the exponent by 1 halves the value, 16 → 8 → 4 → 2 → 1, so 2⁰ = 1', () => {
-  assert.equal(lesson.version, 3);
+  assert.equal(lesson.version, 4);
   assert.ok(blocks.length <= 14);
   const i = blocks.indexOf(stepDown);
   assert.equal(blocks[i - 1].type, 'check'); assert.equal(blocks[i - 1].question.id, 'c-same-base');
@@ -1706,5 +1884,274 @@ test('nguồn mở đợt 3: lowering the exponent by 1 halves the value, 16 →
   assert.equal(t.filter((s) => s === ': 2').length, 4);
   assert.ok(stepDown.caption.vi.trim().split(/\s+/).length <= 24);
   assert.ok(!/\^/.test(stepDown.caption.en + stepDown.alt.en), 'no caret');
-  [...stepDown.svg.matchAll(/<text([^>]*)>/g)].forEach((x) => assert.ok(+x[1].match(/font-size="([\d.]+)"/)[1] >= 18, x[0]));
+  [...stepDown.svg.matchAll(/<text([^>]*)>/g)].forEach((x) => assert.ok(+x[1].match(/font-size="([\d.]+)"/)[1] >= 23, x[0]));
+});
+
+/* ================= Rule 91 on every figure and widget state. Text width = 0.55 x size x characters; VI and shared text >= 21, EN >= 18
+ * at width 400; 2 px from all four edges; nested <g translate/scale> measured; no two labels on top of each other in VI, EN or VI+EN mode;
+ * no drawn stroke or shape edge through a label; text shared by both languages carries no vi/en class (css hides it otherwise). ===== */
+var VN = /[ăâđêôơưáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
+function attr(tag, k) { var x = tag.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return x ? x[1] : null; }
+function num(tag, k, d) { var v = parseFloat(attr(tag, k)); return Number.isNaN(v) ? d : v; }
+function segment(a, b) {
+  var n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
+  return Array.from({ length: n + 1 }, function (_, i) { return [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]; });
+}
+function pts(tag) { return attr(tag, 'points').trim().split(/\s+/).map(function (s) { return s.split(',').map(Number); }); }
+/** Points along a path (M L H V Q C A Z, capital or small letters): one list for each stroke piece. Arcs are measured as circles. */
+function pathPoints(d) {
+  assert.match(d, /^(?:[MLHVQCAZmlhvqcaz]|-?[\d.]+|[\s,])+$/, 'path command not measured: ' + d);
+  var out = [], at = [0, 0], start = [0, 0], SIZE = { M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6, A: 7 };
+  Array.from(d.matchAll(/([MLHVQCAZ])([^MLHVQCAZ]*)/gi)).forEach(function (c) {
+    var up = c[1].toUpperCase(), rel = c[1] !== up, all = (c[2].match(/-?(?:\d+\.?\d*|\.\d+)/g) || []).map(Number);
+    if (up === 'Z') { out.push(segment(at, start)); at = start; return; }
+    assert.ok(all.length && all.length % SIZE[up] === 0, 'path numbers: ' + c[0]);
+    for (var n = 0; n < all.length; n += SIZE[up]) {
+      var v = all.slice(n, n + SIZE[up]), a = at, q = [], k = up === 'M' && n ? 'L' : up;
+      if (k === 'H') v = [v[0] + (rel ? a[0] : 0), a[1]];
+      else if (k === 'V') v = [a[0], v[0] + (rel ? a[1] : 0)];
+      else if (k === 'A') { if (rel) { v[5] += a[0]; v[6] += a[1]; } }
+      else if (rel) v = v.map(function (z, i) { return z + a[i % 2]; });
+      if (k === 'M') { at = start = v; continue; }
+      if (k === 'L' || k === 'H' || k === 'V') { out.push(segment(a, v)); at = v; continue; }
+      if (k === 'A') { out.push(arcPoints(a, v)); at = [v[5], v[6]]; continue; }
+      for (var i = 0; i <= 100; i++) {
+        var u = i / 100, w = 1 - u;
+        q.push([0, 1].map(function (z) { return k === 'Q' ? w * w * a[z] + 2 * u * w * v[z] + u * u * v[2 + z] : w * w * w * a[z] + 3 * u * w * w * v[z] + 3 * u * u * w * v[2 + z] + u * u * u * v[4 + z]; }));
+      }
+      out.push(q); at = v.slice(-2);
+    }
+  });
+  return out;
+}
+function arcPoints(a, v) {
+  var r = v[0], b = [v[5], v[6]], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
+  assert.equal(v[0], v[1], 'only round arcs are measured');
+  r = Math.max(r, d / 2);
+  var h = Math.sqrt(r * r - d * d / 4) * (v[3] === v[4] ? -1 : 1), c = [(a[0] + b[0]) / 2 - h * dy / d, (a[1] + b[1]) / 2 + h * dx / d];
+  var s = Math.atan2(a[1] - c[1], a[0] - c[0]), e = Math.atan2(b[1] - c[1], b[0] - c[0]);
+  if (v[4] && e < s) e += 2 * Math.PI; if (!v[4] && e > s) e -= 2 * Math.PI;
+  return Array.from({ length: 101 }, function (_, i) { var t = s + (e - s) * i / 100; return [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]; });
+}
+function outline(kind, tag) {   // points every 2 px along the drawn stroke
+  if (kind === 'line') return segment([num(tag, 'x1', 0), num(tag, 'y1', 0)], [num(tag, 'x2', 0), num(tag, 'y2', 0)]);
+  if (kind === 'rect') {
+    var x = num(tag, 'x', 0), y = num(tag, 'y', 0), w = num(tag, 'width', 0), h = num(tag, 'height', 0);
+    var c = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+    return c.flatMap(function (a, i) { return segment(a, c[(i + 1) % 4]); });
+  }
+  if (kind === 'path') return pathPoints(attr(tag, 'd')).flat();
+  if (kind === 'circle' || kind === 'ellipse') {
+    var rx = num(tag, kind === 'circle' ? 'r' : 'rx', 0), ry = num(tag, kind === 'circle' ? 'r' : 'ry', 0);
+    return Array.from({ length: 180 }, function (_, i) { return [num(tag, 'cx', 0) + rx * Math.cos(i * Math.PI / 90), num(tag, 'cy', 0) + ry * Math.sin(i * Math.PI / 90)]; });
+  }
+  var p = pts(tag);
+  return p.flatMap(function (a, i) { return i + 1 < p.length ? segment(a, p[i + 1]) : kind === 'polygon' ? segment(a, p[0]) : [a]; });
+}
+/** Width of a label in px and how far its raised exponents reach above the baseline: every tspan with its own font-size and dy. */
+function measureLabel(inner, size) {
+  var w = 0, up = 0.76 * size, dy = 0, txt = '', runs = [], sizes = [size], pat = /<tspan([^>]*)>|<\/tspan>|([^<]+)/g, m;
+  while ((m = pat.exec(inner))) {
+    if (m[0] === '</tspan>') { sizes.pop(); continue; }
+    if (m[1] !== undefined) { sizes.push(num(m[1], 'font-size', sizes[sizes.length - 1])); dy += num(m[1], 'dy', 0); assert.equal(attr(m[1], 'x'), null, 'a tspan with its own x is not measured'); continue; }
+    var s = m[2].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+    var fs = sizes[sizes.length - 1];
+    if (s.trim()) { assert.ok(fs === size || fs >= 14, 'raised text too small: ' + fs + ' in ' + inner); up = Math.max(up, 0.76 * fs - dy); }
+    w += s.length * 0.55 * fs; txt += s; runs.push(s);
+  }
+  return { w: w, up: up, txt: txt.trim(), runs: runs.join(' ') };
+}
+/** strike: a label that is crossed out on purpose, e.g. /^2$/; it must really be crossed. */
+function checkRule91Svg(svg, where, strike) {
+  var vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  assert.ok(vb, where + ': missing viewBox');
+  var W = +vb[1], H = +vb[2];
+  assert.doesNotMatch(svg, /NaN|undefined|&amp;amp;/, where + ': broken or unmeasured markup');
+  assert.ok(W <= 400, where + ': viewBox width ' + W);
+  /** m = [a, b, c, d, e, f] as in SVG matrix(); k = size factor */
+  function shift(top, tag) {
+    var m = top.m;
+    function mul(p, q) { return [p[0] * q[0] + p[2] * q[1], p[1] * q[0] + p[3] * q[1], p[0] * q[2] + p[2] * q[3], p[1] * q[2] + p[3] * q[3], p[0] * q[4] + p[2] * q[5] + p[4], p[1] * q[4] + p[3] * q[5] + p[5]]; }
+    Array.from((attr(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)).forEach(function (t) {
+      var v = t[2].trim().split(/[\s,]+/).map(Number);
+      assert.ok(v.every(Number.isFinite), where + ': ' + t[0]);
+      if (t[1] === 'translate') m = mul(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+      else if (t[1] === 'scale') m = mul(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+      else if (t[1] === 'rotate') { var g = v[0] * Math.PI / 180, x = v[1] || 0, y = v[2] || 0; m = mul(mul(mul(m, [1, 0, 0, 1, x, y]), [Math.cos(g), Math.sin(g), -Math.sin(g), Math.cos(g), 0, 0]), [1, 0, 0, 1, -x, -y]); }
+      else assert.fail(where + ': ' + t[0] + ' is not measured');
+    });
+    return { m: m, k: Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) };
+  }
+  function place(t, q) { return [t.m[0] * q[0] + t.m[2] * q[1] + t.m[4], t.m[1] * q[0] + t.m[3] * q[1] + t.m[5]]; }
+  var shapes = [], texts = [], stack = [{ m: [1, 0, 0, 1, 0, 0], k: 1, bi: 0 }], biId = 0, order = 0;
+  Array.from(svg.matchAll(/<g\b([^>]*)>|<\/g>|<(rect|line|circle|ellipse|polygon|polyline|path)\b([^>]*)\/>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)).forEach(function (tok) {
+    var top = stack[stack.length - 1], t;
+    order++;
+    if (tok[0] === '</g>') { stack.pop(); assert.ok(stack.length, where + ': extra </g>'); return; }
+    if (tok[1] !== undefined) {
+      t = shift(top, tok[1]);
+      t.bi = (attr(tok[1], 'class') || '').split(' ').includes('bi-svg') ? ++biId : top.bi;
+      stack.push(t); return;
+    }
+    if (tok[2]) {
+      t = shift(top, tok[3]);
+      var p = outline(tok[2], tok[3]).map(function (q) { return place(t, q); });
+      var xs = p.map(function (v) { return v[0]; }), ys = p.map(function (v) { return v[1]; }), fill = attr(tok[3], 'fill');
+      shapes.push({ order: order, kind: tok[2], p: p, l: Math.min.apply(null, xs), r: Math.max.apply(null, xs), t: Math.min.apply(null, ys), b: Math.max.apply(null, ys),
+        solid: tok[2] === 'rect' && fill && fill !== 'none' && attr(tok[3], 'fill-opacity') === null });
+      return;
+    }
+    t = shift(top, tok[4]);
+    var cls = (attr(tok[4], 'class') || '').split(' '), size = t.k * num(tok[4], 'font-size', 0), lab = measureLabel(tok[5], size), txt = lab.txt, w = lab.w;
+    if (!txt) return;
+    assert.ok(Math.abs(t.m[1]) < 1e-9 && t.m[0] > 0 && Math.abs(t.m[0] - t.m[3]) < 1e-9, where + ': turned or mirrored label');
+    var xy = place(t, [num(tok[4], 'x', 0), num(tok[4], 'y', 0)]), x = xy[0], y = xy[1], anchor = attr(tok[4], 'text-anchor') || 'start';
+    var l = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    texts.push({ txt: txt, y: y, fs: size, l: l, r: l + w, t: y - lab.up, runs: lab.runs, b: y + 0.2 * size, vi: cls.includes('vi'), en: cls.includes('en'), bi: top.bi });
+  });
+  assert.equal(stack.length, 1, where + ': missing </g>');
+  for (var id = 1; id <= biId; id++) {
+    var mine = texts.filter(function (t) { return t.bi === id; }), v = mine.find(function (t) { return t.vi; }), e = mine.find(function (t) { return t.en; });
+    if (mine.length === 1 && !v && !e) continue;   // the same text in both languages: one line without a class, always visible
+    assert.ok(v && e, where + ': bi-svg group without both languages');
+    assert.notEqual(v.txt, e.txt, where + ': same text twice');
+    assert.ok(e.y - v.y >= 0.98 * v.fs, where + ': VI-EN gap "' + e.txt + '"');
+  }
+  texts.forEach(function (t) {
+    var name = where + ' "' + t.txt + '"';
+    assert.ok(t.fs >= (t.en ? 18 : 21) - 1e-6, name + ': font-size ' + t.fs);
+    if (t.vi || t.en) assert.ok(t.bi, name + ': vi/en class outside bi-svg');
+    else { var same = t.runs.replace(/(?<![a-zà-ỹ])[ckm]?m(?![a-zà-ỹ])/g, '');   // mm, cm, m, km are the same in both languages
+      assert.ok(!(VN.test(same) || /\d[,.]\d/.test(same) || /[a-z]{2}/.test(same)), name + ': no vi/en class'); }
+    if (t.en) assert.ok(!VN.test(t.txt) && !/\d,\d(?!\d\d(?!\d))/.test(t.txt), name + ': Vietnamese in EN');
+    assert.ok(t.l >= 2 && t.r <= W - 2, name + ': canvas overflow [' + t.l.toFixed(1) + ', ' + t.r.toFixed(1) + ']');
+    assert.ok(t.t >= 2 && t.b <= H - 2, name + ': vertical overflow [' + t.t.toFixed(1) + ', ' + t.b.toFixed(1) + '] of ' + H);
+    var back = Math.max.apply(null, [0].concat(shapes.filter(function (s) { return s.solid && s.l <= t.l && s.r >= t.r && s.t <= t.t && s.b >= t.b; }).map(function (s) { return s.order; })));
+    var hit = shapes.find(function (s) { return s.order > back && s.p.some(function (q) { return q[0] > t.l + 1 && q[0] < t.r - 1 && q[1] > t.t + 1 && q[1] < t.b - 1; }); });
+    if (strike && strike.test(t.txt)) return;
+    assert.ok(!hit, name + ': text over a drawn ' + (hit && hit.kind));
+  });
+  var modes = { vi: function (t) { return !t.en; }, en: function (t) { return !t.vi; }, both: function () { return true; } };
+  Object.keys(modes).forEach(function (m) {
+    var on = texts.filter(modes[m]);
+    on.forEach(function (a, i) {
+      on.slice(i + 1).forEach(function (b) {
+        assert.ok(a.r <= b.l + 1 || b.r <= a.l + 1 || a.b <= b.t + 1 || b.b <= a.t + 1, where + ' (' + m + '): label overlap "' + a.txt + '" x "' + b.txt + '"');
+      });
+    });
+  });
+  return texts;
+}
+function rule91Negatives() {
+  function svg(inner, w) { return '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>'; }
+  function text(x, y, s, extra, size) { return '<text x="' + x + '" y="' + y + '" ' + (extra || 'text-anchor="middle"') + ' font-size="' + (size || 23) + '">' + s + '</text>'; }
+  function pair(enSize, enY, viSize, vi, en) {
+    return '<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="' + (viSize || 23) + '">' + (vi || 'Cạnh đáy') + '</text><text class="en" x="100" y="' + enY + '" text-anchor="middle" font-size="' + enSize + '">' + (en || 'Base side') + '</text></g>';
+  }
+  function bad(s, re) { assert.throws(function () { checkRule91Svg(s, 'neg'); }, re); }
+  checkRule91Svg(svg('<rect width="400" height="120" fill="#fff"/><g transform="translate(100 10)">' + pair(18, 65) + '</g>' + text(40, 40, 'AB')), 'pos');
+  bad(svg(text(385, 56, 'ABCD')), /canvas overflow/);
+  bad(svg(text(15, 56, 'ABCD')), /canvas overflow/);
+  bad(svg(text(200, 15, 'ABCD')), /vertical overflow/);
+  bad(svg(text(200, 117, 'ABCD')), /vertical overflow/);
+  bad(svg('<g transform="translate(180,0)"><g transform="translate(190 0)">' + text(5, 56, 'ABCD', 'text-anchor="start"') + '</g></g>'), /canvas overflow/);
+  bad(svg('<g transform="scale(0.8)">' + text(200, 56, 'AB') + '</g>'), /font-size/);
+  bad(svg(text(200, 56, 'AB', '', 20)), /font-size 20/);
+  bad(svg(pair(17, 65)), /font-size 17/);
+  bad(svg(pair(18, 65, 20)), /font-size 20/);
+  bad(svg(text(200, 56, 'AB') + text(210, 62, 'CD')), /\(vi\): label overlap/);
+  bad(svg(pair(18, 65) + text(100, 72, 'AB')), /\(en\): label overlap/);
+  bad(svg(pair(18, 65) + '<g class="bi-svg"><text class="vi" x="100" y="68" text-anchor="middle" font-size="23">Đường cao</text><text class="en" x="100" y="100" text-anchor="middle" font-size="18">Height</text></g>'), /\(both\): label overlap/);
+  bad(svg(text(200, 56, 'AB') + '<line x1="180" y1="20" x2="220" y2="90"/>'), /over a drawn line/);
+  bad(svg('<polygon points="200,10 100,110 300,110"/>' + text(160, 56, 'D')), /over a drawn polygon/);
+  bad(svg('<polyline points="180,20 200,50 180,90"/>' + text(200, 56, 'AB')), /over a drawn polyline/);
+  bad(svg('<path d="M180,50 H230 V90"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<path d="M 180 20 Q 200 20 210 90"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<rect x="150" y="20" width="60" height="60" fill="#fff"/>' + text(200, 56, 'ABCD')), /over a drawn rect/);
+  bad(svg('<path d="m180 50 h50 v40"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<path d="M180,50 a20,20 0 0 1 40,0" fill="none"/>' + text(200, 46, 'AB')), /over a drawn path/);
+  bad(svg('<g transform="translate(220 50) scale(-1 1) rotate(90)"><line x1="0" y1="-20" x2="0" y2="60"/></g>' + text(200, 56, 'AB')), /over a drawn line/);
+  bad(svg('<g transform="translate(200 50) scale(-1 1)">' + text(0, 0, 'AB') + '</g>'), /mirrored/);
+  bad(svg(text(200, 56, '1,2 N')), /no vi\/en class/);
+  bad(svg(pair(18, 65, 23, '1,2 N', '1,2 N')), /same text twice/);
+  bad(svg(pair(18, 65, 23, 'nặng 1,2 N', 'weighs 1,2 N')), /Vietnamese in EN/);
+  bad(svg(pair(18, 65, 23, 'DE // BC', 'DE // BC')), /same text twice/);
+  bad(svg('<text class="vi" x="200" y="56" text-anchor="middle" font-size="23">DE</text>'), /outside bi-svg/);
+  bad(svg('<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="23">3 N</text></g>'), /without both languages/);
+  bad(svg(text(200, 56, 'Kênh')), /no vi\/en class/);
+  bad(svg(text(200, 56, 'AB'), 480), /width 480/);
+  bad(svg(text(200, 22, '2<tspan font-size="14" dy="-10">5</tspan>')), /vertical overflow/);   // the raised exponent leaves the top edge
+  bad(svg(text(200, 56, '2<tspan font-size="11" dy="-10">5</tspan>')), /raised text too small/);
+  bad(svg(text(385, 56, 'A<tspan>BCD</tspan>')), /canvas overflow/);
+}
+
+/** every picture of the lesson, wherever it sits */
+function lessonSvgs() {
+  const figs = [];
+  (function walk(v, trail) {
+    if (!v || typeof v !== 'object') return;
+    Object.keys(v).forEach((k) => { if (typeof v[k] === 'string' && v[k].startsWith('<svg')) figs.push([trail + '.' + k, v[k]]); else walk(v[k], trail + '.' + ((v[k] && v[k].id) || k)); });
+  })(plain(steps), 'steps');
+  return figs;
+}
+test('Rule 91: every figure of the lesson fits at factor 0.55, with a negative case for each kind of defect', () => {
+  rule91Negatives();
+  const figs = lessonSvgs();
+  assert.equal(new Set(figs.map((f) => f[1])).size, Object.keys(PIC).length, 'every drawing is measured');
+  figs.forEach(([where, svg]) => checkRule91Svg(svg, where, svg === PIC.div ? /^2$/ : null));   // the crossed-out 2s are crossed on purpose
+  assert.equal(cnt(PIC.div, /stroke="#dc2626"/g), 6, 'three pairs of 2s crossed out');
+  assert.throws(() => checkRule91Svg(PIC.div, 'div'), /over a drawn path/);
+  assert.throws(() => checkRule91Svg(PIC.rules.replace('giữ cơ số, trừ số mũ<', 'giữ cơ số, trừ số mũ (a ≠ 0, m ≥ n)<'), 'rules'), /canvas overflow/, 'the old one-line rule did not fit');
+});
+
+/* ================================================================= 7. nothing gives an answer away ============ */
+const ALLQ = [...checks, ...practice, ...apply];
+const both = (x) => [vi(x), en(x)];
+const has = (s, a) => new RegExp('(?<![\\d.,⁰¹²³⁴⁵⁶⁷⁸⁹(])' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\d⁰¹²³⁴⁵⁶⁷⁸⁹]| ?[·:+−] ?\\d)').test(s);
+function leaks(list) {
+  const bad = [];
+  list.forEach((q) => {
+    const fig = q.figure ? both(q.figure.alt).concat(svgTexts(q.figure.svg).map((t) => t.text)) : [];
+    const shown = [...both(q.prompt), ...fig, ...(q.wrongFeedback ? both(q.wrongFeedback) : []), ...(q.commonErrors || []).flatMap((c) => both(c.feedback)), ...(q.options || []).filter((o) => !o.correct).flatMap((o) => both(o.feedback))];
+    const answers = q.type === 'numeric' ? [String(q.answer)] : q.type === 'mcq' ? both(q.options.find((o) => o.correct).text).map((t) => (/^(49 m²|Gấp|Twice)/.test(t) ? t.match(/\d+/)[0] : t)) : [];
+    answers.forEach((a) => shown.forEach((s) => { if (has(s, a)) bad.push(q.id + ': "' + a + '" in ' + s); }));
+  });
+  return bad;
+}
+test('prompts, pictures, alt texts, hints and feedback of wrong answers never print the answer (the child answers again after reading them)', () => {
+  assert.deepEqual(leaks(ALLQ), []);
+  const old = plain(ALLQ); old.find((q) => q.id === 'a-garden').options[2].feedback.vi = 'Diện tích là 7² = 49.';
+  old.find((q) => q.id === 'a-message').commonErrors[1].feedback.vi = '39 là tổng cả ba lượt: 3 + 9 + 27.';
+  assert.deepEqual([...new Set(leaks(old).map((x) => x.split(':')[0]))].sort(), ['a-garden', 'a-message']);
+});
+test('the wording of the repaired feedback and hints, word for word', () => {
+  const o = (id, k) => byId(ALLQ, id).options[k].feedback, W = {
+    'c-same-base 1': 'Con đã nhân hai số mũ. Viết cả hai thành tích các thừa số 3 rồi đếm lại.', 'c-same-base 2': '3⁴ · 3² toàn là thừa số 3. Có thừa số 9 nào không?',
+    'p-error-base 1': 'Cộng số mũ là khi nhân. Con viết 5 thừa số 7 ở trên, 2 thừa số 7 ở dưới rồi rút gọn.', 'p-error-base 2': '7 : 7 = 1 chỉ rút gọn được một cặp. Con đếm xem ở trên còn mấy thừa số 7.',
+    'a-cakes 2': 'Biểu thức này nhân 4 cái lẻ với 2 hộp. Bánh lẻ có nằm trong hộp không?', 'a-million 2': '10 · 6 = 60, còn rất xa một triệu. Mỗi lần nhân thêm 10 thì có thêm mấy chữ số 0?',
+    'a-garden 1': '14 là 7 · 2. Con hình dung mỗi hàng có 7 ô 1 m², và có mấy hàng?', 'a-garden 2': '28 m là chu vi, tức tổng bốn cạnh. Đề hỏi phần mặt đất bên trong.'
+  };
+  Object.keys(W).forEach((k) => assert.equal(vi(o(k.split(' ')[0], +k.split(' ')[1])), W[k]));
+  assert.equal(vi(byId(practice, 'p-order').wrongFeedback), 'Sau mỗi bước, con chép lại cả biểu thức. Phép nào làm được ngay lúc đó?');
+  assert.equal(vi(byId(apply, 'a-message').wrongFeedback), 'Mỗi bạn vừa nghe lại kể cho 3 bạn mới. Con tính lượt hai trước, rồi từ đó tính lượt ba.');
+});
+test('no two questions work out the same expression, and none is worked out in a chain, callout, picture or widget', () => {
+  const calc = { 'c-two-five': '2⁵', 'c-same-base': '3⁴ · 3²', 'c-order': '5 + 2 · 4²', 'p-error-base': '7⁵ : 7²', 'p-error-order': '40 − 2 · 3²', 'p-brackets': '(3 + 2) · 5', 'p-name': '5³', 'p-order': '4 + (6 − 2)² : 8', 'p-compute': '(2³ − 1) · 5', 'a-message': '3³', 'a-cakes': '4 + 2 · 6', 'a-million': '10⁶', 'a-garden': '7²' };
+  const vals = Object.values(calc); assert.equal(new Set(vals).size, vals.length);
+  const taught = [...chains.flatMap((c) => c.items.flatMap((i) => [vi(i.text), vi(i.alt), ...svgTexts(i.svg).map((t) => t.text)])), ...callouts.map((c) => vi(c.text)), ...both(steps.summary.figure.alt), ...svgTexts(PIC.map).map((t) => t.text), ...M.EXPRS];
+  vals.forEach((e) => taught.forEach((s) => assert.ok(!(/[·:+−]/.test(e) ? has(s, e) : has(s, e) && s.includes(e + ' = ')), e + ' in: ' + s)));   // a bare power may be named, not worked out
+});
+test('option lengths: the correct one is the only longest in at most half, the only shortest in at most a third of the questions', () => {
+  const qs = ALLQ.filter((q) => q.type === 'mcq');
+  assert.equal(qs.length, 11);
+  [vi, en].forEach((l) => {
+    const n = { long: 0, short: 0 };
+    qs.forEach((q) => { const c = l(q.options.find((o) => o.correct).text).length, rest = q.options.filter((o) => !o.correct).map((o) => l(o.text).length); if (rest.every((x) => x < c)) n.long++; if (rest.every((x) => x > c)) n.short++; });
+    assert.ok(n.long <= qs.length / 2 && n.short <= qs.length / 3, JSON.stringify(n));
+  });
+});
+test('lengths for grades 6–9: chain line 24 words, callout 45, check prompt 35, key point 14, practice prompt 35', () => {
+  const words = (s) => s.split(/\s+/).filter((x) => /[\p{L}\d]/u.test(x)).length, max = (list, n) => list.forEach((x) => assert.ok(words(vi(x)) <= n, words(vi(x)) + ' > ' + n + ': ' + vi(x)));
+  max(chains.flatMap((c) => c.items.map((i) => i.text)), 24); max(callouts.map((c) => c.text), 45); max(checks.map((q) => q.prompt), 35);
+  max(steps.summary.keyPoints.map((k) => k.text), 14); max([...practice, ...apply].map((q) => q.prompt), 35);
 });

@@ -34,18 +34,23 @@ const enabled = (page, sel, ms) => page.locator(EX + sel + ':not([disabled])').f
 const D = {};
 
 D['m6-powers'] = async function (page) {
-  // doubling machine, base 2, exponent 0 -> 3 -> 5
-  await taps(page, '[data-role="plus"]', 3);
-  await waitTask(page, 'two-cubed');
+  // doubling machine, base 2: predict 2³ and 2⁴ before pressing + (only the first prediction counts)
   await taps(page, '[data-role="plus"]', 2);
-  // order of operations: 3 + 2 · 5 -> press + first (wrong), then ·, then +
+  await pick(page, 'guess', '8');
+  await tap(page, '[data-role="plus"]');
+  await waitTask(page, 'two-cubed');
+  await pick(page, 'guess', '16');
+  await tap(page, '[data-role="plus"]');
+  await waitTask(page, 'double-32');
+  // order of operations: 20 − 3 · 4 -> press − first (refused), start again, then · and −
   await pick(page, 'mode', 'order');
   await pick(page, 'expr-choice', '0');
   await tap(page, '[data-role="op"][data-index="1"]');
   await waitTask(page, 'order-wrong');
+  await tap(page, '[data-role="reset"]');
   await tap(page, '[data-role="op"][data-index="3"]');
   await tap(page, '[data-role="op"][data-index="1"]');
-  // 2 · 3²: the power (index 3) first, then ·
+  // 3 · 2²: the power (index 3) first, then ·
   await pick(page, 'expr-choice', '1');
   await tap(page, '[data-role="op"][data-index="3"]');
   await tap(page, '[data-role="op"][data-index="1"]');
@@ -53,11 +58,16 @@ D['m6-powers'] = async function (page) {
 };
 
 D['m6-divisibility'] = async function (page) {
-  // equal rows: 12 candies, 5 rows leave 2; then try every number of rows
+  // equal rows: 12 candies, predict 6 divisors, then try every number of rows
   await pick(page, 'n', '12');
-  await taps(page, '[data-role="rows-plus"]', 2);
+  await pick(page, 'guess', '6');
   await tap(page, '[data-role="try-all"]');
-  // rules: 13 ends in 3 but is not divisible by 3; 12 is divisible by 3, not by 9
+  await waitTask(page, 'all12');
+  // 5 rows: predict 2 left over before the machine shows it
+  await taps(page, '[data-role="rows-plus"]', 2);
+  await pick(page, 'rest-guess', '2');
+  await waitTask(page, 'rest');
+  // rules, typed by the child: 13 ends in 3 but is not divisible by 3; 12 is divisible by 3, not by 9
   await pick(page, 'view', 'rules');
   const num = page.locator(EX + '[data-role="num"]');
   await num.fill('13'); await num.press('Enter');
@@ -323,14 +333,23 @@ D['m6-angles'] = async function (page) {
   await waitAll(page, 'm6-angles', ['make-right', 'make-obtuse', 'make-straight']);
 };
 
+// Only the first guess of a pair counts, and it counts once the lamps meet or the ribbons are cut at that length
 D['m6-gcd-lcm'] = async function (page) {
-  await tap(page, '[data-role="together"]');                 // 4 and 6 blink together at 12
+  await pick(page, 'lamps', '9-12');
+  await pick(page, 'guess-lcm', '36');                       // LCM(9, 12) = 36: blinks at 9, 12, 18, 24, 27, 36
+  await taps(page, '[data-role="next"]', 6);
   await waitTask(page, 'lcm');
-  await pick(page, 'a', '2'); await pick(page, 'b', '3');    // coprime: together at 2 · 3 = 6
+  await pick(page, 'lamps', '5-8');
+  await pick(page, 'guess-lcm', '40');                       // coprime: 5 · 8 = 40
   await tap(page, '[data-role="together"]');
-  await tap(page, '[data-role="facts-btn"]');
+  await waitTask(page, 'coprime');
   await pick(page, 'view', 'div');
-  await pick(page, 'piece', '6');                            // ribbons 12 and 18: GCD 6
+  await pick(page, 'ribbons', '18-27');
+  await pick(page, 'guess-gcd', '9');                        // GCD(18, 27) = 9
+  await pick(page, 'piece', '9');
+  await waitTask(page, 'gcd');
+  await tap(page, '[data-role="facts-btn"]');
+  await pick(page, 'guess-way', '3²');
   await waitAll(page, 'm6-gcd-lcm', ['lcm', 'coprime', 'gcd', 'factors']);
 };
 
@@ -348,16 +367,23 @@ D['m6-integer-ops'] = async function (page) {
 };
 
 D['m6-primes'] = async function (page) {
-  // sieve: press 2 on the board, then keep circling the smallest number left until the board is done
+  // sieve: press 2, then before 3, 5 and 7 predict the first number newly crossed out (9, 25, 49)
   await tap(page, '[data-role="sieve-grid"] [data-n="2"]');
   await waitTask(page, 'sieve-2');
-  for (let i = 0; i < 30 && await page.locator(EX + '[data-role="sieve-next"]:not([disabled])').count(); i++) await tap(page, '[data-role="sieve-next"]');
-  // factor tree of 60, two different orders
+  for (const p of [3, 5, 7]) {
+    await tap(page, '[data-role="sieve-grid"] [data-n="' + p + '"]');
+    await pick(page, 'guess', String(p * p));
+  }
+  await waitTask(page, 'sieve-all');
+  // factor tree of 60 in two different orders, no wrong press; the child says when the tree is finished
   await pick(page, 'view', 'tree');
-  for (const p of [2, 2, 3, 5]) await tap(page, '[data-role="primes"] [data-p="' + p + '"]');
+  await pick(page, 'start', '60');
+  for (const p of [2, 2, 3]) await tap(page, '[data-role="primes"] [data-p="' + p + '"]');
+  await tap(page, '[data-role="tree-close"]');
   await waitTask(page, 'tree-60');
   await tap(page, '[data-role="tree-reset"]');
-  for (const p of [5, 3, 2, 2]) await tap(page, '[data-role="primes"] [data-p="' + p + '"]');
+  for (const p of [5, 3, 2]) await tap(page, '[data-role="primes"] [data-p="' + p + '"]');
+  await tap(page, '[data-role="tree-close"]');
   await waitAll(page, 'm6-primes', ['sieve-2', 'sieve-all', 'tree-60', 'tree-again']);
 };
 
