@@ -265,20 +265,36 @@ test('p-measure: OA on the left, the angle is 120, answer 120 with 60 and 180 as
   assert.ok(!q.commonErrors.some((e) => e.value === q.answer));
 });
 
-test('p-error: N (55, short sides) is bigger than M (30, long sides) and the correct option says N', () => {
+test('p-error: OA is at 20 and OB at 90 on the inner ring, so the drawn angle is 70, not the 90 Nam says', () => {
   const q = practiceOf('p-error');
   const gs = measured(q.figure, 'p-error');
-  same(degs(gs), [30, 55]);
-  assert.ok(len(gs[0].sides[0]) > len(gs[1].sides[0]), 'M has the longer sides');
-  assert.ok(gs[1].deg > gs[0].deg);
+  same(degs(gs), [90 - 20]);
+  const marks = gs[0].sides.map((s) => Math.round(dir(s) * 10) / 10);
+  same(marks, [20, 90], 'the two sides point at 20 and 90 of the inner ring');
+  assert.ok(/class="protractor"/.test(q.figure.svg));
+  gs[0].sides.forEach((s) => {
+    assert.ok(Math.hypot(s.x1 - 200, s.y1 - 190) < 0.05, 'the vertex is on the centre of the protractor');
+    assert.ok(len(s) > 150, 'the side reaches past the scale');
+  });
+  assert.ok(!gs[0].sides.some((s) => flat(s, 'left') || flat(s, 'right')), 'no side lies on a 0 mark');
+  assert.equal(m.otherRing(90), 90, 'at 90 both rings agree, so Nam did not mix up the rings');
+  assert.equal(Math.abs(m.otherRing(20) - m.otherRing(90)), 70, 'the outer ring gives the same size');
+  for (const lang of ['vi', 'en']) {
+    for (const n of [20, 90]) assert.ok(q.prompt[lang].includes(String(n)) && q.figure.alt[lang].includes(String(n)), lang + ' gives ' + n);
+    assert.doesNotMatch(q.prompt[lang] + q.figure.alt[lang] + q.options.map((o) => o.text[lang]).join(' '), /70/, 'the size is not given away');
+    assert.match(q.explain[lang], /90 − 20 = 70/);
+  }
+  assert.doesNotMatch(q.figure.svg, />70°?</);
   same(q.options.map((o) => !!o.correct), [true, false, false]);
 });
 
-test('p-whatif keeps 40: stretching the sides leaves the angle unchanged', () => {
+test('p-whatif keeps 40: turning the paper leaves the angle unchanged; 140 is the other ring, the third says less than 40', () => {
   const q = practiceOf('p-whatif');
   same(q.options.map((o) => !!o.correct), [true, false, false]);
-  assert.match(q.options[0].text.vi, /40/);
-  assert.ok(!/40/.test(q.options[1].text.vi) && !/40/.test(q.options[2].text.vi));
+  const degIn = (o) => ['vi', 'en'].map((l) => Number(o.text[l].match(/(\d+)°/)[1]));
+  same(q.options.map(degIn), [[40, 40], [m.otherRing(40), m.otherRing(40)], [40, 40]]);
+  assert.match(q.options[2].text.en, /^Under 40°/);
+  assert.doesNotMatch(q.options[0].text.en, /under|less/i);
   assert.match(q.prompt.vi, /40/);
 });
 
@@ -344,13 +360,19 @@ test('p-order: 20 < 75 < right angle < 130 < straight angle, listed from smalles
   same(full.map((d) => m.kind(d)), ['acute', 'acute', 'right', 'obtuse', 'straight']);
 });
 
-test('p-clock (9 o\'clock) and p-straight (6 o\'clock) point to the right and straight angles', () => {
+test('p-clock (9 o\'clock) is a right angle; p-straight (two right angles side by side) is a straight angle', () => {
   const nine = practiceOf('p-clock'), six = practiceOf('p-straight');
   same(nine.options.map((o) => !!o.correct), [true, false, false]);
   same(six.options.map((o) => !!o.correct), [true, false, false]);
-  assert.match(six.options[0].text.vi, /180/);
-  assert.ok(!/180/.test(six.options[1].text.vi) && !/180/.test(six.options[2].text.vi));
-  assert.match(six.options[2].text.vi, /90/, 'the tempting wrong answer says 90');
+  assert.equal(m.kind(90 + 90), 'straight');
+  const hands = (h) => Math.min(h * 30, 360 - h * 30);
+  assert.equal(m.kind(hands(9)), 'right');
+  for (const lang of ['vi', 'en']) {
+    assert.match(six.options[0].text[lang], /180/);
+    assert.ok(!/180/.test(six.options[1].text[lang]) && !/180/.test(six.options[2].text[lang]));
+    assert.match(six.explain[lang], /90° \+ 90° = 180°/);
+    assert.doesNotMatch(six.prompt[lang], /\d/, 'the child has to know that a set square corner is 90');
+  }
 });
 
 test('every question of the lesson has a single answer the validator accepts, and numeric answers are whole degrees in range', () => {
@@ -382,7 +404,7 @@ test('the explore tasks reach the angles the widget reports done: 90 right, past
 /* Đợt nguồn mở 3 (Illustrative Mathematics K–5, Grade 4 Unit 7 "Angles and Angle Measurement", CC BY 4.0, chỉ lấy ý):
  * m4-ang-whatif-open (bước 5, đổi độ mở của p-measure) và m4-ang-apply-door (bước 6, góc nhọn đời thật). */
 test('nguồn mở đợt 3: 120° closed by 30° is a right angle; a cabinet door opened 50° is acute', () => {
-  assert.equal(lesson.version, 4);
+  assert.equal(lesson.version, 5);
   const sizes = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].filter((t) => !/class="en"/.test(t[1]))
     .map((t) => +t[1].match(/font-size="([\d.]+)"/)[1]);
 
@@ -411,4 +433,194 @@ test('nguồn mở đợt 3: 120° closed by 30° is a right angle; a cabinet do
   assert.doesNotMatch(d.figure.svg, /50°|90°|stroke-dasharray/, 'no degrees and no dashed right angle in the picture');
   [d.prompt.vi, d.figure.alt.vi, d.explain.vi, ...d.options.map((o) => o.feedback.vi)].forEach((t) => assert.doesNotMatch(t, /hé/));
   sizes(d.figure.svg).forEach((s) => assert.ok(s >= 22, 'font ' + s));
+});
+
+/* ================= Rule 91 on every figure of the lesson and on the widget picture =================
+ * One character = 0.55 × font size. Measured with the nested translate/scale of the groups: font size (VI and shared text >= 21, EN >= 18 at
+ * width 400), 2 px from the four edges, no two labels on top of each other in VI, EN or VI+EN mode (in EN mode js/svg.js lifts the English
+ * line to the place of the Vietnamese one), VI-EN lines >= 1.1 × size apart. Text that is the same in both languages carries no class,
+ * otherwise css/app.css hides it in EN mode; a "vi" line always has a different "en" line; words outside a pair are errors. */
+const SAME_WORDS = [];   // words written the same in both languages (units, names)
+function rule91(svg, name, o) {
+  o = o || {};
+  const errs = [], bad = (m) => errs.push(name + ': ' + m);
+  const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);
+  if (!vb) return [name + ': missing viewBox'];
+  const W = +vb[1], H = +vb[2], k0 = o.fit ? Math.min(1, 400 / W) : 1;   // fit: a widget picture wider than 400 is shown at width 400
+  if (W > 400 && !o.fit) bad('viewBox width ' + W + ' > 400');
+  if (/NaN|undefined/.test(svg)) bad('NaN or undefined');
+  const at = (tag, key) => { const x = new RegExp('(?:^|\\s)' + key + '="([^"]*)"').exec(tag); return x ? x[1] : null; };
+  const texts = [], stack = [{ k: 1, x: 0, y: 0, bi: 0 }], pairs = new Set();
+  let ids = 0;
+  for (const tok of svg.matchAll(/<g\b([^>]*)>|<\/g>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const top = stack[stack.length - 1];
+    if (tok[0] === '</g>') { stack.pop(); if (!stack.length) return errs.concat(name + ': extra </g>'); continue; }
+    const tag = tok[1] !== undefined ? tok[1] : tok[2], t = { k: top.k, x: top.x, y: top.y, bi: top.bi };
+    for (const f of (at(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+      const v = f[2].trim().split(/[\s,]+/).map(Number);
+      if (f[1] === 'translate') { t.x += t.k * v[0]; t.y += t.k * (v[1] || 0); }
+      else if (f[1] === 'scale' && v.length === 1 && v[0] > 0) t.k *= v[0];
+      else bad('transform ' + f[0] + ' is not measured');
+    }
+    if (tok[1] !== undefined) {
+      if (/(^| )bi-svg( |$)/.test(at(tag, 'class') || '')) { t.bi = ++ids; pairs.add(ids); }
+      stack.push(t);
+      continue;
+    }
+    const txt = tok[3].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (!txt) continue;
+    const cls = (at(tag, 'class') || '').split(' '), fs = t.k * Number(at(tag, 'font-size')), x = t.x + t.k * Number(at(tag, 'x')), y = t.y + t.k * Number(at(tag, 'y'));
+    if (![fs, x, y].every(Number.isFinite) || !fs) { bad('text without x, y or font-size (' + txt + ')'); continue; }
+    const anchor = at(tag, 'text-anchor') || 'start', w = txt.length * fs * 0.55, x1 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    texts.push({ txt, x1, x2: x1 + w, y, fs, vi: cls.includes('vi'), en: cls.includes('en'), bi: t.bi });
+  }
+  if (stack.length !== 1) bad('missing </g>');
+  const box = (t, y) => ({ txt: t.txt, x1: t.x1, x2: t.x2, y1: y - t.fs * 0.85, y2: y + t.fs * 0.25 });
+  const edges = (b) => {
+    if (b.x1 < 2) bad('left clip ' + b.x1.toFixed(1) + ' (' + b.txt + ')');
+    if (b.x2 > W - 2) bad('right clip ' + b.x2.toFixed(1) + ' > ' + (W - 2) + ' (' + b.txt + ')');
+    if (b.y1 < 2) bad('top clip ' + b.y1.toFixed(1) + ' (' + b.txt + ')');
+    if (b.y2 > H - 2) bad('bottom clip ' + b.y2.toFixed(1) + ' > ' + (H - 2) + ' (' + b.txt + ')');
+  };
+  const lifted = new Map();
+  for (const id of pairs) {
+    const mine = texts.filter((t) => t.bi === id), v = mine.find((t) => t.vi), e = mine.find((t) => t.en);
+    if (!v || !e) { bad('bi-svg without both languages (' + mine.map((t) => t.txt).join(' / ') + ')'); continue; }
+    if (v.txt.toLowerCase() === e.txt.toLowerCase()) bad('identical bi-svg "' + v.txt + '" is hidden in EN mode');
+    if (e.y - v.y < 1.1 * v.fs - 1e-6) bad('bi-svg gap ' + (e.y - v.y).toFixed(1) + ' < ' + (1.1 * v.fs).toFixed(1) + ' (' + v.txt + ')');
+    lifted.set(e, v.y);
+  }
+  for (const t of texts) {
+    const min = t.en ? 18 : 21;
+    if (t.fs * k0 < min - 1e-6) bad('font ' + (t.fs * k0).toFixed(1) + ' < ' + min + ' (' + t.txt + ')');
+    if ((t.vi || t.en) && !t.bi) bad('vi/en class outside a pair (' + t.txt + ')');
+    if (!t.vi && !t.en) {
+      const word = (t.txt.match(/[A-Za-zÀ-ỹ]{2,}/g) || []).find((s) => !SAME_WORDS.includes(s));
+      if (word || /[À-ỹđĐ]/.test(t.txt.replace(/[×÷]/g, ''))) bad('word without a vi/en pair (' + t.txt + ')');
+    }
+    if (t.en && /[À-ỹđĐ]/.test(t.txt.replace(/[×÷]/g, ''))) bad('Vietnamese in the English line (' + t.txt + ')');
+    edges(box(t, t.y));
+  }
+  const modes = {
+    vi: texts.filter((t) => !t.en).map((t) => box(t, t.y)),
+    en: texts.filter((t) => !t.vi).map((t) => box(t, lifted.has(t) ? lifted.get(t) : t.y)),
+    both: texts.map((t) => box(t, t.y))
+  };
+  for (const [mode, on] of Object.entries(modes)) on.forEach((a, i) => on.slice(i + 1).forEach((b) => {
+    if (a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2) bad('overlap in ' + mode + ' mode "' + a.txt + '" vs "' + b.txt + '"');
+  }));
+  return errs;
+}
+function allSvgs(o, trail, out) {
+  if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) {
+    if (typeof v === 'string' && v.startsWith('<svg')) out.push([trail + '.' + k, v]); else allSvgs(v, trail + '.' + ((v && v.id) || k), out);
+  }
+  return out;
+}
+
+test('Rule 91: every figure of the lesson', () => {
+  const figs = allSvgs(lesson, 'lesson', []);
+  assert.ok(figs.length >= 25, 'figures: ' + figs.length);
+  assert.deepEqual(figs.flatMap(([where, svg]) => rule91(svg, where)), []);
+});
+
+test('Rule 91: the validator finds each kind of defect', () => {
+  const svg = (inner, w) => '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>';
+  const text = (x, y, s, size, extra) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (size || 22) + '"' + (extra || '') + '>' + s + '</text>';
+  const pair = (vi, en, o) => { o = Object.assign({ y: 40, ey: 66, vs: 22, es: 18, x: 200 }, o); return '<g class="bi-svg">' + text(o.x, o.y, vi, o.vs, ' class="vi"') + text(o.x, o.ey, en, o.es, ' class="en"') + '</g>'; };
+  assert.deepEqual(rule91(svg(pair('Nước', 'Water') + text(60, 50, '3 + 4') + '<g transform="translate(300 20) scale(1.1)">' + text(20, 40, '7') + '</g>'), 'good'), []);
+  const finds = (inner, re, w, o) => assert.ok(rule91(svg(inner, w), 'neg', o).some((e) => re.test(e)), String(re) + ' is found, got: ' + rule91(svg(inner, w), 'neg', o).join('; '));
+  finds(text(15, 60, '12345'), /left clip/);
+  finds(text(385, 60, '12345'), /right clip/);
+  finds(text(200, 14, '12345'), /top clip/);
+  finds(text(200, 118, '12345'), /bottom clip/);
+  finds('<g transform="translate(180 0)"><g transform="translate(190,0)">' + text(10, 60, '12345') + '</g></g>', /right clip/);
+  finds('<g transform="translate(0 -30)">' + text(200, 40, '12345') + '</g>', /top clip/);
+  finds('<g transform="scale(0.8)">' + text(200, 60, '12345') + '</g>', /font 17\.6 < 21/);
+  finds('<g transform="rotate(20)">' + text(200, 60, '12345') + '</g>', /not measured/);
+  finds(text(200, 60, '12345', 20), /font 20\.0 < 21/);
+  finds(pair('Nước', 'Water', { es: 17 }), /font 17\.0 < 18/);
+  finds(text(200, 60, '12345', 24), /font 20\.0 < 21/, 480, { fit: true });
+  finds(text(200, 60, '12345'), /width 480 > 400/, 480);
+  finds(text(200, 60, '1234') + text(220, 66, '5678'), /overlap in vi mode/);
+  finds(pair('Nước', 'Water') + text(200, 76, '1234'), /overlap in both mode "Water"/);
+  finds(pair('Đá', 'Very cold ice') + text(270, 40, '12'), /overlap in en mode/);
+  finds(pair('Nước', 'Water', { ey: 60 }), /bi-svg gap/);
+  finds(pair('90°', '90°'), /identical bi-svg/);
+  finds('<g class="bi-svg">' + text(200, 60, '90°', 22, ' class="vi"') + '</g>', /without both languages/);
+  finds(text(200, 60, '90°', 22, ' class="vi"'), /outside a pair/);
+  finds(text(200, 60, 'đúng 90°'), /word without a vi\/en pair/);
+  finds(pair('Nước', 'Nước đá'), /Vietnamese in the English line/);
+});
+
+/* A tiny DOM, just enough to run the real widget in Node: click its buttons and read its picture. */
+function runWidget(name) {
+  class El {
+    constructor(tag) { this.tag = tag; this.attrs = {}; this.kids = []; this.on = {}; this.style = {}; this.hidden = false; this.disabled = false; this.html = ''; this.own = ''; }
+    get firstChild() { return this.kids[0] || null; }
+    get textContent() { return this.own + this.kids.map((c) => c.textContent).join(''); }
+    set textContent(v) { this.own = String(v); this.kids = []; }
+    get innerHTML() { return this.html; }
+    set innerHTML(v) { this.html = String(v); this.kids = []; }
+    setAttribute(k, v) { this.attrs[k] = String(v); }
+    getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+    appendChild(c) { this.kids.push(c); return c; }
+    removeChild(c) { this.kids = this.kids.filter((x) => x !== c); return c; }
+    addEventListener(k, fn) { this.on[k] = fn; }
+    click() { assert.ok(!('disabled' in this.attrs) && !this.disabled, 'the button is enabled'); this.on.click({ preventDefault() {} }); }
+    all(pred) { return (pred(this) ? [this] : []).concat(this.kids.flatMap((c) => c.all(pred))); }
+    role(r) { return this.all((e) => e.attrs['data-role'] === r)[0]; }
+    out() { return '<' + this.tag + Object.entries(this.attrs).map(([k, v]) => ' ' + k + '="' + v + '"').join('') + '>' + this.own + this.html + this.kids.map((c) => c.out()).join('') + '</' + this.tag + '>'; }
+  }
+  const make = (tag, attrs, kids) => {
+    const n = new El(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === 'text') n.textContent = v; else if (k.startsWith('on')) n.on[k.slice(2)] = v; else n.setAttribute(k, v === true ? '' : v);
+    }
+    [kids].flat(3).forEach((c) => { if (c == null || c === false) return; n.appendChild(typeof c === 'object' ? c : Object.assign(new El('span'), { own: String(c) })); });
+    return n;
+  };
+  const clear = (n) => { n.kids = []; n.html = ''; n.own = ''; return n; };
+  const { KL: K } = load({ lessons: [lesson.id] });
+  K.ui = { h: (spec, attrs, kids) => make(spec.split('.')[0], attrs, kids), bi: (t, tag) => make(tag || 'span', { text: typeof t === 'string' ? t : t.vi }), clear, addStyle() {} };
+  Object.assign(K.svg, { el: make, clear, create: (w, h) => make('svg', { viewBox: '0 0 ' + w + ' ' + h }) });
+  const host = new El('div'), done = [];
+  K.widgets[name](host, { done: (id) => done.push(id) });
+  return { host, done, svgs: () => host.all((e) => e.tag === 'svg').map((s) => s.out()) };
+}
+
+test('Rule 91: the picture of the angle lab at every size, with long and short sides, with and without the protractor', () => {
+  const lab = runWidget('m4-angles/angle-lab');
+  const press = (role, value) => lab.host.role(role).all((e) => e.attrs['data-value'] === value || e.attrs['data-delta'] === value)[0].click();
+  const errs = [], seen = new Set();
+  const look = (name) => lab.svgs().forEach((s) => errs.push(...rule91(s, name)));
+  for (const sides of ['true', 'false']) for (const ruler of ['true', 'false']) {
+    press('sides', sides); press('ruler', ruler);
+    for (let i = 0; i < 18; i++) press('turn', '-10');
+    for (let d = 1; d <= 180; d++) {
+      const [g] = groups(lab.svgs()[0]);
+      assert.equal(g.deg, d); assert.ok(Math.abs(opening(g) - d) <= 0.5);
+      look('lab ' + d + '° sides ' + sides + ' ruler ' + ruler);
+      seen.add(d);
+      press('turn', '1');
+    }
+  }
+  assert.equal(seen.size, 180);
+  assert.deepEqual(errs, []);
+  same([...lab.done].sort(), ['obtuse', 'right', 'sides', 'straight'], 'each task is reported once');
+});
+
+test('questions about the kind of an angle offer plain names only, the same name in every question', () => {
+  const NAME = { acute: ['Góc nhọn', 'Acute angle'], right: ['Góc vuông', 'Right angle'], obtuse: ['Góc tù', 'Obtuse angle'], straight: ['Góc bẹt', 'Straight angle'], none: ['Không có góc nào', 'No angle at all'] };
+  const want = {
+    'c-clock': ['obtuse', ['acute', 'right', 'obtuse', 'straight']], 'p-clock': ['right', ['right', 'obtuse', 'straight']],
+    'm4-ang-whatif-open': ['right', ['right', 'obtuse', 'acute']], 'a-book': ['straight', ['straight', 'obtuse', 'none']],
+    'a-laptop': ['obtuse', ['obtuse', 'right', 'acute']], 'm4-ang-apply-door': ['acute', ['acute', 'right', 'obtuse']]
+  };
+  for (const [id, [right, kinds]] of Object.entries(want)) {
+    const q = id === 'c-clock' ? checkOf(id) : practiceOf(id) || applyOf(id);
+    same(q.options.map((o) => [o.text.vi, o.text.en]), kinds.map((k) => NAME[k]), id);
+    assert.equal(kinds[q.options.findIndex((o) => o.correct)], right, id);
+  }
 });

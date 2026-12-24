@@ -334,7 +334,7 @@ test('pictures in step 3 (why) count what the numbers say', () => {
   counts(bags[2], 'bag chain 3', { apple: 5 + 7, bag: 1 });
   assert.equal(bags[1].svg.includes('data-letter="a"'), true);
   counts(bags[3], 'bag chain 4 (table)', { apple: 0, bag: 0 });
-  counts(bags[4], 'bag chain 5', { apple: 2 + 3 + 4, bag: 3 });
+  counts(bags[4], 'bag chain 5', { apple: 2 + 3 + 5, bag: 3 });
   for (const letter of ['a', 'b', 'c']) assert.equal(bags[4].svg.includes('data-letter="' + letter + '"'), true, 'bag ' + letter);
 
   assert.equal(sticks.length, 4);
@@ -342,21 +342,22 @@ test('pictures in step 3 (why) count what the numbers say', () => {
   assert.equal(M.matches(1) + M.matches(2) + M.matches(3), 21);
   assert.deepEqual([...sticks[0].svg.matchAll(/class="match-row" data-n="(\d+)"/g)].map((x) => Number(x[1])), [1, 2, 3]);
   counts(sticks[1], 'matches 2', { match: 13, 'match-row': 1 });
-  counts(sticks[2], 'matches 3', { match: 13, 'match-row': 1 });
+  counts(sticks[2], 'matches 3', { match: 7, 'match-row': 1 });
   assert.equal(M.matches(4), 13);
+  assert.equal(M.matches(2), 7);
   assert.match(sticks[1].svg, /data-n="4"/);
-  assert.match(sticks[2].svg, /data-n="4"/);
+  assert.match(sticks[2].svg, /data-n="2"/);
   counts(sticks[3], 'matches 4 (steps)', { match: 0 });
 
   assert.equal(perimeter.length, 4);
   counts(perimeter[0], 'perimeter square 3', { cell: 9, 'edge-on': 4, 'edge-off': 0 });
   counts(perimeter[1], 'perimeter square a', { cell: 16, 'edge-on': 4, 'edge-off': 0 });
-  counts(perimeter[2], 'perimeter rect 5x3', { cell: 15, 'edge-on': 4, 'edge-off': 0 });
+  counts(perimeter[2], 'perimeter rect 6x3', { cell: 18, 'edge-on': 4, 'edge-off': 0 });
   counts(perimeter[3], 'perimeter rect a x b', { cell: 15, 'edge-on': 4, 'edge-off': 0 });
 
   assert.equal(figures.length, 2);
-  counts(figures[0], 'two 5x3 rectangles: open fence and full perimeter', { cell: 30, 'edge-on': 7, 'edge-off': 1 });
-  counts(figures[1], '5 x a with a = 3', { plate: 3, apple: 5 * 3 });
+  counts(figures[0], 'two 6x3 rectangles: open fence and full perimeter', { cell: 36, 'edge-on': 7, 'edge-off': 1 });
+  counts(figures[1], '7 x a with a = 2', { plate: 2, apple: 7 * 2 });
 });
 
 test('questions and summary figures', () => {
@@ -403,7 +404,8 @@ test('the hook: three answers, the open one is correct', () => {
 });
 
 test('numeric answers come from the model', () => {
-  assert.equal(correct(checkOf('c-value')), M.evaluate('five-plus-a', { a: 4 }));
+  assert.equal(correct(checkOf('c-value')), 6 + 3);
+  assert.equal(correct(checkOf('c-value')), M.evaluate('6 + a', { a: 3 }));
   assert.equal(correct(checkOf('c-value')), 9);
   assert.equal(correct(checkOf('c-rect')), M.perimeterRect(6, 2));
   assert.equal(correct(checkOf('c-rect')), 16);
@@ -420,19 +422,20 @@ test('numeric answers come from the model', () => {
 });
 
 test('wrong options of the number questions are the classic mistakes, never the right value', () => {
-  // c-value 5 + a, a = 4: 54 is glued digits, 20 is 5 × 4
+  // c-value 6 + a, a = 3: 63 is glued digits, 18 is 6 × 3
   const values = (q) => q.options.map((o) => o.text.en);
-  assert.ok(values(checkOf('c-value')).includes('54'));
-  assert.ok(values(checkOf('c-value')).includes('20'));
+  assert.ok(values(checkOf('c-value')).includes('' + 6 + 3));
+  assert.ok(values(checkOf('c-value')).includes(String(6 * 3)));
+  assert.ok(!M.EXPRS.some((e) => e.text === '6 + a'), 'the machine does not offer the expression of c-value');
   // c-rect: (6 + 2) × 2 = 16; 10 = 6 + 2 × 2; 12 = 6 × 2; 8 = 6 + 2
   const rect = values(checkOf('c-rect')).map((t) => Number(/\d+/.exec(t)[0]));
   assert.ok(rect.includes(M.evaluate('6 + 2 × 2')) && rect.includes(6 * 2) && rect.includes(6 + 2));
   // a-fence: 8 + 5 × 2 = 18 is the "forgot brackets" answer
   const fence = values(applyOf('a-fence')).map((t) => Number(/\d+/.exec(t)[0]));
   assert.ok(fence.includes(M.fenceSides(8, 5).total) && fence.includes(8 * 5) && fence.includes(8 + 5));
-  // p-error: Lan wrote 7 + 3 × 2 = 13 but the right line is (7 + 3) × 2 = 20
-  assert.equal(M.evaluate('7 + 3 × 2'), 13);
-  assert.equal(M.evaluate('(a + b) × 2', { a: 7, b: 3 }), 20);
+  // p-error: Lan wrote (7 + 2) × 3 = 27 but a + b × 3 is 7 + 2 × 3 = 13
+  assert.equal(M.evaluate('(7 + 2) × 3'), 27);
+  assert.equal(M.evaluate('a + b × 3', { a: 7, b: 2 }), 13);
   // p-53: 5 × a with a = 3
   const p53 = values(practiceOf('p-53'));
   assert.ok(p53.includes('53') && p53.includes('8'));
@@ -444,8 +447,17 @@ test('wrong options of the number questions are the classic mistakes, never the 
 test('p-error: the worked correction in the lesson matches the model', () => {
   const q = practiceOf('p-error');
   mcqOf(q);
-  const right = q.options.find((o) => o.correct).feedback.en;
-  assert.ok(right.includes(M.line('(7 + 3) × 2')) || right.includes('(7 + 3) × 2 = 10 × 2 = 20'), right);
+  assert.equal(q.options.findIndex((o) => o.correct), 0);
+  const line = M.line('7 + 2 × 3');
+  assert.equal(line, '7 + 2 × 3 = 7 + 6 = 13');
+  for (const lang of ['vi', 'en']) {
+    // the prompt shows the expression without brackets, the numbers, and Lan's line with brackets she added herself
+    for (const part of ['a = 7', 'b = 2', 'a + b × 3', M.line('(7 + 2) × 3').replace(' = 9 × 3', '')]) assert.ok(q.prompt[lang].includes(part), lang + ': ' + part);
+    assert.ok(!/= 13|[^(]7 \+ 2 × 3/.test(q.prompt[lang]), 'the right line is not in the prompt');
+    assert.ok(q.options[0].feedback[lang].includes(line), lang + ' feedback');
+    assert.ok(q.explain[lang].includes(line), lang + ' explain');
+    q.options.slice(1).forEach((o) => assert.ok(!o.feedback[lang].includes(line), 'a wrong option does not hand over the corrected line'));
+  }
 });
 
 test('p-classify: every item sits in the bucket the model says when a = 3', () => {
@@ -493,6 +505,7 @@ test('p-matches: numeric 16, no tolerance, equals matches(5), each mistake is di
   }
   assert.ok(seen.has(M.evaluate('(1 + n) × 3', { n: 5 })), 'brackets-first mistake 18');
   assert.ok(seen.has(5 * 3), 'forgot the first stick: 15');
+  for (const e of q.commonErrors) for (const lang of ['vi', 'en']) assert.doesNotMatch(e.feedback[lang], /\b16\b/, 'the feedback for ' + e.value + ' does not print the answer');
   assert.ok(q.wrongFeedback.vi && q.wrongFeedback.en);
 });
 
@@ -527,8 +540,8 @@ test('every explore task id is one the widget ticks, and every tick is a task', 
 });
 
 test('the explore tasks can be reached with the model numbers', () => {
-  assert.equal(M.perimeterRect(5, 3), 16, 'task rect-16');
-  assert.equal(M.fenceSides(5, 3).total, 11, 'task fence-11');
+  assert.equal(M.perimeterRect(6, 3), 18, 'task rect-16 (6x3)');
+  assert.equal(M.fenceSides(6, 3).total, 12, 'task fence-11 (6x3)');
   assert.equal(M.perimeterSquare(6), 24, 'task square-24 (a = 6 is within 1..10)');
   const reachable = [];
   for (let a = M.MIN; a <= M.MAX; a++) if (M.perimeterSquare(a) === 24) reachable.push(a);
@@ -545,10 +558,10 @@ test('lesson metadata', () => {
   for (const k of ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']) assert.ok(steps[k]);
 });
 
-/* Đợt nguồn mở 3 (Illustrative Mathematics K–5, Grade 4, CC BY 4.0, chỉ lấy ý): m4-ex-whatif-matches (bước 5, đổi n của p-matches)
+/* Đợt nguồn mở 3 (Illustrative Mathematics K–5, Grade 4, CC BY 4.0, chỉ lấy ý): m4-ex-whatif-matches (bước 5, đổi n từ 3 lên 6)
  * và m4-ex-apply-shop (bước 6, 3 quyển vở giá a nghìn + bút 12 nghìn, a = 8). */
 test('nguồn mở đợt 3: 1 + n × 3 for n = 6 is 19; 3 notebooks at 8 thousand plus a 12 thousand pen cost 36 thousand', () => {
-  assert.equal(lesson.version, 2);
+  assert.equal(lesson.version, 3);
   const sizes = (svg) => [...svg.matchAll(/<text([^>]*)>/g)].filter((t) => !/class="en"/.test(t[1]))
     .map((t) => +t[1].match(/font-size="([\d.]+)"/)[1]);
   const val = (t) => Number(t.replace(/\D/g, ''));
@@ -564,11 +577,14 @@ test('nguồn mở đợt 3: 1 + n × 3 for n = 6 is 19; 3 notebooks at 8 thousa
   assert.equal(w.options.filter((o) => o.correct).length, 1);
   assert.equal(val(right.text.vi), 1 + 6 * 3);
   JSON.parse(JSON.stringify(w.options.filter((o) => !o.correct).map((o) => val(o.text.vi))))
-    .forEach((v) => assert.ok([(1 + 6) * 3, 16 + 4].includes(v), 'wrong option ' + v));
-  assert.match(w.figure.svg, />→  1 \+ 5 × 3 = 16</);
-  assert.match(w.figure.svg, />→  1 \+ 6 × 3 = \?</);
+    .forEach((v) => assert.ok([(1 + 6) * 3, 10 * 2].includes(v), 'wrong option ' + v));
+  assert.match(w.figure.svg, />→  1 \+ 3 × 3 = 10</);
+  assert.match(w.figure.svg, />n = 6</);
+  assert.match(w.figure.svg, />→  \?</);
+  assert.doesNotMatch(w.figure.svg + JSON.stringify(w.figure.alt) + JSON.stringify(w.prompt), /6 × 3|\+ 6/, 'putting 6 in for n is left to the child');
   assert.doesNotMatch(w.figure.svg, />19</, 'the new value is not shown');
-  sizes(w.figure.svg).forEach((s) => assert.ok(s >= 22, 'font ' + s));
+  assert.doesNotMatch(w.figure.svg, />[^<]*\b16\b[^<]*</, 'does not leak p-matches answer 16');
+  sizes(w.figure.svg).forEach((s) => assert.ok(s >= 21, 'font ' + s));
 
   const a = applyOf('m4-ex-apply-shop');
   assert.equal(a.kind, 'real-world');
@@ -584,6 +600,151 @@ test('nguồn mở đợt 3: 1 + n × 3 for n = 6 is 19; 3 notebooks at 8 thousa
   assert.match(a.figure.svg, />12 nghìn</);
   assert.match(a.figure.svg, />Minh hoạ</);
   assert.doesNotMatch(a.figure.svg, />36|36 nghìn/, 'the total is not shown');
-  assert.doesNotMatch(a.prompt.en, /costs a thousand/, 'the letter a is quoted so it is not read as an article');
-  sizes(a.figure.svg).forEach((s) => assert.ok(s >= 22, 'font ' + s));
+  for (const x of [a, applyOf('a-ticket')]) for (const s of [x.prompt, x.explain, ...x.options.flatMap((o) => [o.text, o.feedback])]) assert.doesNotMatch(s.en, /costs? a thousand/, x.id + ': the letter a is quoted so it is not read as an article');
+  sizes(a.figure.svg).forEach((s) => assert.ok(s >= 21, 'font ' + s));
+});
+
+/* ================= Rule 91 on every figure of the lesson and on the widget picture =================
+ * One character = 0.55 × font size. Measured with the nested translate/scale of the groups: font size (VI and shared text >= 21, EN >= 18 at
+ * width 400), 2 px from the four edges, no two labels on top of each other in VI, EN or VI+EN mode (in EN mode js/svg.js lifts the English
+ * line to the place of the Vietnamese one), VI-EN lines >= 1.1 × size apart. Text that is the same in both languages carries no class,
+ * otherwise css/app.css hides it in EN mode; a "vi" line always has a different "en" line; words outside a pair are errors. */
+const SAME_WORDS = ['cm', 'Mai', 'Nam'];   // words written the same in both languages (units, names)
+function rule91(svg, name, o) {
+  o = o || {};
+  const errs = [], bad = (m) => errs.push(name + ': ' + m);
+  const vb = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);
+  if (!vb) return [name + ': missing viewBox'];
+  const W = +vb[1], H = +vb[2], k0 = o.fit ? Math.min(1, 400 / W) : 1;   // fit: a widget picture wider than 400 is shown at width 400
+  if (W > 400 && !o.fit) bad('viewBox width ' + W + ' > 400');
+  if (/NaN|undefined/.test(svg)) bad('NaN or undefined');
+  const at = (tag, key) => { const x = new RegExp('(?:^|\\s)' + key + '="([^"]*)"').exec(tag); return x ? x[1] : null; };
+  const texts = [], stack = [{ k: 1, x: 0, y: 0, bi: 0 }], pairs = new Set();
+  let ids = 0;
+  for (const tok of svg.matchAll(/<g\b([^>]*)>|<\/g>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const top = stack[stack.length - 1];
+    if (tok[0] === '</g>') { stack.pop(); if (!stack.length) return errs.concat(name + ': extra </g>'); continue; }
+    const tag = tok[1] !== undefined ? tok[1] : tok[2], t = { k: top.k, x: top.x, y: top.y, bi: top.bi };
+    for (const f of (at(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)) {
+      const v = f[2].trim().split(/[\s,]+/).map(Number);
+      if (f[1] === 'translate') { t.x += t.k * v[0]; t.y += t.k * (v[1] || 0); }
+      else if (f[1] === 'scale' && v.length === 1 && v[0] > 0) t.k *= v[0];
+      else bad('transform ' + f[0] + ' is not measured');
+    }
+    if (tok[1] !== undefined) {
+      if (/(^| )bi-svg( |$)/.test(at(tag, 'class') || '')) { t.bi = ++ids; pairs.add(ids); }
+      stack.push(t);
+      continue;
+    }
+    const txt = tok[3].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (!txt) continue;
+    const cls = (at(tag, 'class') || '').split(' '), fs = t.k * Number(at(tag, 'font-size')), x = t.x + t.k * Number(at(tag, 'x')), y = t.y + t.k * Number(at(tag, 'y'));
+    if (![fs, x, y].every(Number.isFinite) || !fs) { bad('text without x, y or font-size (' + txt + ')'); continue; }
+    const anchor = at(tag, 'text-anchor') || 'start', w = txt.length * fs * 0.55, x1 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    texts.push({ txt, x1, x2: x1 + w, y, fs, vi: cls.includes('vi'), en: cls.includes('en'), bi: t.bi });
+  }
+  if (stack.length !== 1) bad('missing </g>');
+  const box = (t, y) => ({ txt: t.txt, x1: t.x1, x2: t.x2, y1: y - t.fs * 0.85, y2: y + t.fs * 0.25 });
+  const edges = (b) => {
+    if (b.x1 < 2) bad('left clip ' + b.x1.toFixed(1) + ' (' + b.txt + ')');
+    if (b.x2 > W - 2) bad('right clip ' + b.x2.toFixed(1) + ' > ' + (W - 2) + ' (' + b.txt + ')');
+    if (b.y1 < 2) bad('top clip ' + b.y1.toFixed(1) + ' (' + b.txt + ')');
+    if (b.y2 > H - 2) bad('bottom clip ' + b.y2.toFixed(1) + ' > ' + (H - 2) + ' (' + b.txt + ')');
+  };
+  const lifted = new Map();
+  for (const id of pairs) {
+    const mine = texts.filter((t) => t.bi === id), v = mine.find((t) => t.vi), e = mine.find((t) => t.en);
+    if (!v || !e) { bad('bi-svg without both languages (' + mine.map((t) => t.txt).join(' / ') + ')'); continue; }
+    if (v.txt.toLowerCase() === e.txt.toLowerCase()) bad('identical bi-svg "' + v.txt + '" is hidden in EN mode');
+    if (e.y - v.y < 1.1 * v.fs - 1e-6) bad('bi-svg gap ' + (e.y - v.y).toFixed(1) + ' < ' + (1.1 * v.fs).toFixed(1) + ' (' + v.txt + ')');
+    lifted.set(e, v.y);
+  }
+  for (const t of texts) {
+    const min = t.en ? 18 : 21;
+    if (t.fs * k0 < min - 1e-6) bad('font ' + (t.fs * k0).toFixed(1) + ' < ' + min + ' (' + t.txt + ')');
+    if ((t.vi || t.en) && !t.bi) bad('vi/en class outside a pair (' + t.txt + ')');
+    if (!t.vi && !t.en) {
+      const word = (t.txt.match(/[A-Za-zÀ-ỹ]{2,}/g) || []).find((s) => !SAME_WORDS.includes(s));
+      if (word || /[À-ỹđĐ]/.test(t.txt.replace(/[×÷]/g, ''))) bad('word without a vi/en pair (' + t.txt + ')');
+    }
+    if (t.en && /[À-ỹđĐ]/.test(t.txt.replace(/[×÷]/g, ''))) bad('Vietnamese in the English line (' + t.txt + ')');
+    edges(box(t, t.y));
+  }
+  const modes = {
+    vi: texts.filter((t) => !t.en).map((t) => box(t, t.y)),
+    en: texts.filter((t) => !t.vi).map((t) => box(t, lifted.has(t) ? lifted.get(t) : t.y)),
+    both: texts.map((t) => box(t, t.y))
+  };
+  for (const [mode, on] of Object.entries(modes)) on.forEach((a, i) => on.slice(i + 1).forEach((b) => {
+    if (a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2) bad('overlap in ' + mode + ' mode "' + a.txt + '" vs "' + b.txt + '"');
+  }));
+  return errs;
+}
+function allSvgs(o, trail, out) {
+  if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) {
+    if (typeof v === 'string' && v.startsWith('<svg')) out.push([trail + '.' + k, v]); else allSvgs(v, trail + '.' + ((v && v.id) || k), out);
+  }
+  return out;
+}
+
+test('Rule 91: every figure of the lesson', () => {
+  const figs = allSvgs(lesson, 'lesson', []);
+  assert.ok(figs.length >= 30, 'figures: ' + figs.length);
+  assert.deepEqual(figs.flatMap(([where, svg]) => rule91(svg, where)), []);
+});
+
+test('Rule 91: the validator finds each kind of defect', () => {
+  const svg = (inner, w) => '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>';
+  const text = (x, y, s, size, extra) => '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (size || 22) + '"' + (extra || '') + '>' + s + '</text>';
+  const pair = (vi, en, o) => { o = Object.assign({ y: 40, ey: 66, vs: 22, es: 18, x: 200 }, o); return '<g class="bi-svg">' + text(o.x, o.y, vi, o.vs, ' class="vi"') + text(o.x, o.ey, en, o.es, ' class="en"') + '</g>'; };
+  assert.deepEqual(rule91(svg(pair('Nước', 'Water') + text(60, 50, '3 + 4') + '<g transform="translate(300 20) scale(1.1)">' + text(20, 40, '7') + '</g>'), 'good'), []);
+  const finds = (inner, re, w, o) => assert.ok(rule91(svg(inner, w), 'neg', o).some((e) => re.test(e)), String(re) + ' is found, got: ' + rule91(svg(inner, w), 'neg', o).join('; '));
+  finds(text(15, 60, '12345'), /left clip/);
+  finds(text(385, 60, '12345'), /right clip/);
+  finds(text(200, 14, '12345'), /top clip/);
+  finds(text(200, 118, '12345'), /bottom clip/);
+  finds('<g transform="translate(180 0)"><g transform="translate(190,0)">' + text(10, 60, '12345') + '</g></g>', /right clip/);
+  finds('<g transform="translate(0 -30)">' + text(200, 40, '12345') + '</g>', /top clip/);
+  finds('<g transform="scale(0.8)">' + text(200, 60, '12345') + '</g>', /font 17\.6 < 21/);
+  finds('<g transform="rotate(20)">' + text(200, 60, '12345') + '</g>', /not measured/);
+  finds(text(200, 60, '12345', 20), /font 20\.0 < 21/);
+  finds(pair('Nước', 'Water', { es: 17 }), /font 17\.0 < 18/);
+  finds(text(200, 60, '12345', 24), /font 20\.0 < 21/, 480, { fit: true });
+  finds(text(200, 60, '12345'), /width 480 > 400/, 480);
+  finds(text(200, 60, '1234') + text(220, 66, '5678'), /overlap in vi mode/);
+  finds(pair('Nước', 'Water') + text(200, 76, '1234'), /overlap in both mode "Water"/);
+  finds(pair('Đá', 'Very cold ice') + text(270, 40, '12'), /overlap in en mode/);
+  finds(pair('Nước', 'Water', { ey: 60 }), /bi-svg gap/);
+  finds(pair('90°', '90°'), /identical bi-svg/);
+  finds('<g class="bi-svg">' + text(200, 60, '90°', 22, ' class="vi"') + '</g>', /without both languages/);
+  finds(text(200, 60, '90°', 22, ' class="vi"'), /outside a pair/);
+  finds(text(200, 60, 'đúng 90°'), /word without a vi\/en pair/);
+  finds(pair('Nước', 'Nước đá'), /Vietnamese in the English line/);
+});
+
+test('Rule 91: the picture of the value machine for every expression and every number 1..10', () => {
+  let states = 0;
+  for (const e of M.EXPRS) {
+    const used = M.lettersOf(e.id), errs = [];
+    for (let a = M.MIN; a <= M.MAX; a++) for (let b = M.MIN; b <= M.MAX; b++) for (const c of used.includes('c') ? [1, 5, 10] : [3]) {
+      if (!used.includes('b') && b > M.MIN) continue;
+      errs.push(...rule91('<svg viewBox="0 0 400 250">' + M.pictureSvg(e.id, { a, b, c }) + '</svg>', e.id + ' ' + [a, b, c]));
+      states++;
+    }
+    assert.deepEqual(errs, []);
+  }
+  assert.ok(states > 500, 'states measured: ' + states);
+});
+
+test('hook: Mai and Nam each have two eyes, a head and no stray dot', () => {
+  const kids = steps.hook.figure.svg.split('<g class="kid">').slice(1).map((s) => s.split('</g>')[0]);
+  assert.equal(kids.length, 2);
+  kids.forEach((k) => {
+    const c = [...k.matchAll(/<circle ([^>]*)>/g)].map((m) => ['cx', 'cy', 'r'].map((a) => Number((new RegExp(' ' + a + '="([^"]*)"').exec(' ' + m[1]) || [])[1])));
+    assert.equal(c.length, 3, 'head and two eyes');
+    c.flat().forEach((v) => assert.ok(Number.isFinite(v), 'every circle has cx, cy and r'));
+    const [head, ...eyes] = c;
+    eyes.forEach((e) => assert.ok(Math.hypot(e[0] - head[0], e[1] - head[1]) + e[2] < head[2], 'the eye is inside the face'));
+    assert.ok(eyes[0][0] < head[0] && eyes[1][0] > head[0] && eyes[0][1] === eyes[1][1], 'one eye on each side');
+  });
 });
