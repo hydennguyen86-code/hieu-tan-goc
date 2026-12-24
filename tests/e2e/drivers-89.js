@@ -196,6 +196,48 @@ D['p9-refraction'] = async function (page) {
   await waitAll(page, 'p9-refraction', ['less', 'zero', 'glass', 'reverse', 'tir']);
 };
 
+ D['p8-thermal-energy'] = async function (page) {
+   const min = (v) => tap(page, '[data-min="' + v + '"]');
+   const mass = (v) => tap(page, '[data-mass="' + v + '"]');
+   await mass(100); await min(1); await waitTask(page, 't-heat');
+   await min(3); await waitTask(page, 't-hot');
+   if (await checked(page, 't-mass')) throw new Error('p8-thermal-energy: mass task ticked before 200 g was heated');
+   await mass(200);                                     // still 3 minutes, already seen with 100 g
+   await waitAll(page, 'p8-thermal-energy', ['t-heat', 't-hot', 't-mass']);
+ };
+
+ D['p8-bath-mix'] = async function (page) {
+   await tap(page, '[data-pred-side="mid"]');           // a wrong prediction first
+   if (await checked(page, 'predict-side')) throw new Error('p8-bath-mix: wrong prediction ticked the task');
+   await tap(page, '[data-pred-side="cold"]'); await waitTask(page, 'predict-side');
+   if (await checked(page, 'toggle-loss')) throw new Error('p8-bath-mix: loss ticked before it was switched on');
+   await tap(page, '[data-toggle-loss]');               // 1 L of hot water is already in the tub
+   await waitAll(page, 'p8-bath-mix', ['predict-side', 'toggle-loss']);
+ };
+
+D['p8-heat-transfer'] = async function (page) {
+  const pick = (c, w) => tap(page, '[data-case="' + c + '"]').then(() => tap(page, '[data-way="' + w + '"]'));
+  await pick('metal-rod', 'convection');           // chọn sai trước: không được tích
+  if (await checked(page, 't-conduction')) throw new Error('p8-heat-transfer: wrong way ticked the task');
+  await tap(page, '[data-way="conduction"]'); await waitTask(page, 't-conduction');
+  await pick('water-pot', 'convection'); await waitTask(page, 't-convection');
+  await pick('sun-earth', 'radiation');
+  await waitAll(page, 'p8-heat-transfer', ['t-conduction', 't-convection', 't-radiation']);
+};
+
+D['p8-thermal-expansion'] = async function (page) {
+  const slider = page.locator(EX + '[data-slider="temp"]').first();
+  const right = async (n) => { await slider.focus(); for (let i = 0; i < n; i++) await page.keyboard.press('ArrowRight'); };
+  await right(8); await waitTask(page, 't-compare');                       // 20 -> 60 °C, mỗi nấc 5
+  await tap(page, '[data-mode="bimetallic"]');                             // mở lại từ 20 °C
+  if (await checked(page, 't-bimetallic')) throw new Error('p8-thermal-expansion: bimetal ticked on opening');
+  await right(8); await waitTask(page, 't-bimetallic');
+  await tap(page, '[data-mode="water"]'); await right(3); await tap(page, '[data-check-density]');   // 3 °C: chưa đúng
+  if (await checked(page, 't-water4c')) throw new Error('p8-thermal-expansion: 3 °C ticked the densest-water task');
+  await right(1); await tap(page, '[data-check-density]');
+  await waitAll(page, 'p8-thermal-expansion', ['t-compare', 't-bimetallic', 't-water4c']);
+};
+
 /* Toán 8 wave 1 (PR #29). Factor-block board: for each pair, clear, then tap the factors of the smallest common
  * denominator (read from the widget's own model, the clicks are real). */
 D['m8-fractions-alg-ops'] = async function (page) {
