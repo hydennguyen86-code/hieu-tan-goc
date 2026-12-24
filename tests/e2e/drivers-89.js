@@ -84,6 +84,32 @@ D['c8-reactions'] = async function (page) {
   await waitAll(page, 'c8-reactions', ['sort', 'bubbles', 'water', 'more']);
 };
 
+D['c8-mole'] = async function (page) {
+  for (const s of ['C', 'H2O', 'Fe']) await pick(page, 'substance', s);      // the amount is 1 mol on opening
+  await waitTask(page, 'one-mol');
+  await pick(page, 'amount', '3'); await waitTask(page, 'double');           // iron from 1 mol up to 3 mol
+  await pick(page, 'substance', 'O2'); await pick(page, 'substance', 'N2'); await waitTask(page, 'gas');
+  await pick(page, 'mode', 'balloon'); await pick(page, 'gas', 'H2'); await pick(page, 'gas', 'CO2');
+  await waitAll(page, 'c8-mole', ['one-mol', 'double', 'gas', 'balloon']);
+};
+
+D['c8-solutions'] = async function (page) {
+  const slide = async (v) => { await page.locator(EX + 'input[data-role="slider"]').focus(); for (let k = 0; k < 12 && Number(await page.locator(EX + 'input[data-role="slider"]').inputValue()) < v; k++) await page.keyboard.press('ArrowRight'); };
+  await pick(page, 'mode', 'percent'); await pick(page, 'solute', 'nacl');
+  await slide(16); await waitTask(page, 't-percent');
+  await slide(40); await waitTask(page, 't-saturated');   // 40 g is past the 36 g that 100 g of water dissolves at 20 °C
+  await pick(page, 'mode', 'molar'); await slide(4);      // 0.4 mol
+  await waitAll(page, 'c8-solutions', ['t-percent', 't-saturated', 't-molar']);
+};
+
+D['c8-conservation'] = async function (page) {
+  const plus = async (term, n) => { for (let k = 0; k < n; k++) await tap(page, 'button[data-term="' + term + '"][data-op="plus"]'); };
+  await pick(page, 'equation', 'h2-o2'); await plus('H₂', 1); await plus('H₂O', 1); await waitTask(page, 't-h2o');            // 2 1 2
+  await pick(page, 'equation', 'al-o2'); await plus('Al', 3); await plus('O₂', 2); await plus('Al₂O₃', 1); await waitTask(page, 't-al2o3');   // 4 3 2
+  await pick(page, 'equation', 'fe-o2'); await plus('Fe', 2); await plus('O₂', 1);                                          // 3 2 1
+  await waitAll(page, 'c8-conservation', ['t-h2o', 't-al2o3', 't-fe3o4']);
+};
+
 D['m8-poly-ops'] = async function (page) {
   await pick(page, 'mode', 'mul'); await pick(page, 'preset', '0');      // (x + 2)(x + 3)
   await tap(page, '[data-role="fill"]'); await waitTask(page, 'cross');
