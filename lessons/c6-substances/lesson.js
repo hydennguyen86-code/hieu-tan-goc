@@ -3,7 +3,7 @@
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
+  var KL = root.KL, T = KL.svg.t, card = KL.svg.card;
   var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9';
   var FILL = { blue: '#dbeafe', orange: '#ffedd5', green: '#dcfce7', purple: '#ede9fe', yellow: '#fef3c7', grey: '#f1f5f9', red: '#fee2e2' };
 
@@ -12,156 +12,123 @@
     return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 20) + '" font-weight="800" fill="' + (color || INK) +
       '" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + text + '</text>';
   }
-  function B(x, y, vi, en, size, color) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: color || INK }); }
-  function seg(x1, y1, x2, y2, color, w, dash) {
-    return '<line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(x2) + '" y2="' + r1(y2) + '" stroke="' + color + '" stroke-width="' + (w || 2) + '"' +
-      (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"/>';
-  }
+  function B(x, y, vi, en, color, anchor) { return T(x, y, vi, en, { size: 23, weight: 800, fill: color || INK, anchor: anchor || 'middle' }); }
   function cross(x, y) { return '<path d="M' + x + ',' + y + ' l16,16 M' + (x + 16) + ',' + y + ' l-16,16" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/>'; }
+  function P(d, fill, stroke, w) { return '<path d="' + d + '" fill="' + (fill || 'none') + '" stroke="' + (stroke || 'none') + '" stroke-width="' + (w || 2.5) + '" stroke-linejoin="round" stroke-linecap="round"/>'; }
+  function box(x, y, w, h, fill, stroke) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>'; }
+  function at(x, y, s) { return '<g transform="translate(' + x + ' ' + y + ')">' + s + '</g>'; }
+
+  /* Small drawings of real things, each about 56 wide and centred on (0, 0) */
+  var IC = {
+    bamboo: P('M-8,30 L-8,-30 M8,30 L8,-22', null, GREEN, 7) + P('M-12,10 L-4,10 M-12,-10 L-4,-10 M4,14 L12,14 M4,-6 L12,-6', null, '#bbf7d0', 2.5) +
+      P('M-8,-18 Q-24,-28 -28,-14 Q-16,-10 -8,-18 Z M8,-12 Q22,-26 28,-12 Q18,-4 8,-12 Z M-8,-28 Q4,-40 12,-30 Q2,-22 -8,-28 Z', '#4ade80', GREEN, 2),
+    stone: P('M-28,18 Q-32,-6 -12,-14 Q10,-24 24,-6 Q34,12 24,20 Z', '#a8a29e', '#57534e') + P('M-12,-2 Q-2,-8 8,-4', null, '#e7e5e4', 3),
+    cup: P('M-20,-26 L20,-26 L14,26 L-14,26 Z', '#e0f2fe', BLUE) + P('M-11,-14 L-8,14', null, '#fff', 4),
+    bowl: P('M-28,-10 L28,-10 Q24,20 8,22 L-8,22 Q-24,20 -28,-10 Z', '#fff', '#475569') + P('M-22,2 Q0,12 22,2', null, BLUE, 3),
+    fish: P('M-26,0 Q-6,-22 16,0 Q-6,22 -26,0 Z', '#fdba74', ORANGE) + P('M14,0 L30,-14 L30,14 Z', '#fb923c', ORANGE) + '<circle cx="-14" cy="-3" r="3" fill="' + INK + '"/>',
+    lemonade: P('M-20,-26 L20,-26 L14,28 L-14,28 Z', '#fff', '#475569') + P('M-18,-10 L18,-10 L14,26 L-14,26 Z', '#fef08a') + '<circle cx="14" cy="-26" r="11" fill="#fde047" stroke="#a16207" stroke-width="2"/>' + P('M14,-35 L14,-17 M5,-26 L23,-26', null, '#a16207', 1.5),
+    pot: P('M-24,-10 L24,-10 L22,20 L-22,20 Z', '#cbd5e1', '#475569') + P('M-32,-2 L-24,-2 M24,-2 L32,-2', null, '#475569', 5) + P('M-26,-12 L26,-12 M0,-18 L0,-14', null, '#475569', 4),
+    spoon: '<ellipse cx="-20" cy="0" rx="15" ry="10" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/><rect x="-6" y="-4" width="40" height="8" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="2"/>',
+    onion: P('M-6,4 Q-14,-18 -8,-32 M0,4 Q0,-20 2,-34 M6,4 Q14,-14 12,-30', null, GREEN, 4) + P('M-20,4 L20,4 L14,28 L-14,28 Z', '#b45309', '#78350f'),
+    jar: '<rect x="-22" y="-18" width="44" height="46" rx="7" fill="#fff" stroke="#475569" stroke-width="2.5"/><rect x="-16" y="-28" width="32" height="10" rx="3" fill="#94a3b8"/>' + P('M-17,24 Q0,-2 17,24 Z', '#e2e8f0', '#94a3b8', 1.5),
+    dissolve: P('M-34,-28 L-34,28 L34,28 L34,-28', '#fff', BLUE) + '<rect x="-32" y="-12" width="64" height="38" fill="#93c5fd"/><circle cx="-16" cy="12" r="3.5" fill="#fff"/><circle cx="8" cy="4" r="3.5" fill="#fff"/><circle cx="18" cy="16" r="3.5" fill="#fff"/><circle cx="-6" cy="-2" r="2.5" fill="#fff"/>',
+    char: P('M-42,2 Q0,42 42,2 Z', '#fff', '#475569') + '<ellipse cx="0" cy="2" rx="34" ry="11" fill="#1e293b"/>' + P('M-12,-14 Q-8,-24 -12,-32 M10,-14 Q14,-24 10,-32', null, '#64748b', 2.5),
+    nail: '<rect x="-34" y="-6" width="62" height="12" fill="#94a3b8" stroke="#334155" stroke-width="2"/>' + P('M28,-6 L42,0 L28,6 Z', '#94a3b8', '#334155', 2) + '<rect x="-42" y="-14" width="9" height="28" rx="3" fill="#64748b"/>',
+    rust: '<rect x="-34" y="-6" width="62" height="12" fill="#b45309" stroke="#7c2d12" stroke-width="2"/>' + P('M28,-6 L42,0 L28,6 Z', '#b45309', '#7c2d12', 2) + '<rect x="-42" y="-14" width="9" height="28" rx="3" fill="#9a3412"/>' + '<circle cx="-18" cy="-7" r="4" fill="#92400e"/><circle cx="2" cy="7" r="5" fill="#92400e"/><circle cx="18" cy="-6" r="4" fill="#92400e"/><circle cx="-8" cy="22" r="3" fill="#b45309"/><circle cx="8" cy="25" r="2.5" fill="#b45309"/>'
+  };
+  /* A panel with one or two drawings on top and a label below */
+  function panel(x, y, h, fill, stroke, icons, vi, en, color) {
+    var c = x + 93, n = icons.length;
+    return box(x, y, 186, h, fill, stroke) + icons.map(function (k, i) { return at(n === 1 ? c : c - 42 + i * 84, y + 48, IC[k]); }).join('') + B(c, y + 112, vi, en, color);
+  }
 
   /* Hook figure: two jars of white crystals (salt vs sugar) */
-  var figHook = card(
-    '<rect x="24" y="18" width="164" height="196" rx="14" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-    '<rect x="66" y="42" width="80" height="84" rx="10" fill="#fff" stroke="#475569" stroke-width="2.5"/>' +
-    '<rect x="74" y="30" width="64" height="14" rx="4" fill="#94a3b8"/>' +
-    '<path d="M72,118 Q106,86 140,118 Z" fill="#e2e8f0"/>' +
-    F(106, 78, '?', BLUE, 28) +
-    B(106, 154, 'Lọ A (hạt trắng)', 'Jar A (white grains)', 18, BLUE) +
-    '<rect x="212" y="18" width="164" height="196" rx="14" fill="' + FILL.orange + '" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-    '<rect x="254" y="42" width="80" height="84" rx="10" fill="#fff" stroke="#475569" stroke-width="2.5"/>' +
-    '<rect x="262" y="30" width="64" height="14" rx="4" fill="#94a3b8"/>' +
-    '<path d="M260,118 Q294,86 328,118 Z" fill="#fef3c7"/>' +
-    F(294, 78, '?', ORANGE, 28) +
-    B(294, 154, 'Lọ B (hạt trắng)', 'Jar B (white grains)', 18, ORANGE), 234);
+  function hookJar(x, fill, stroke, vi, en) {
+    var c = x + 93;
+    return box(x, 10, 186, 246, fill, stroke) + '<rect x="' + (c - 45) + '" y="38" width="90" height="92" rx="10" fill="#fff" stroke="#475569" stroke-width="2.5"/>' +
+      '<rect x="' + (c - 36) + '" y="24" width="72" height="14" rx="4" fill="#94a3b8"/>' + P('M' + (c - 38) + ',124 Q' + c + ',84 ' + (c + 38) + ',124 Z', '#e2e8f0', '#94a3b8', 1.5) +
+      F(c, 80, '?', stroke, 32) + B(c, 162, vi, en, stroke) + B(c, 216, 'hạt trắng', 'white grains', INK);
+  }
+  var figHook = card(hookJar(8, FILL.blue, BLUE, 'Lọ A', 'Jar A') + hookJar(206, FILL.orange, ORANGE, 'Lọ B', 'Jar B'), 266);
 
   /* Why chain 1.1: Object classification diagram (natural/man-made & living/non-living) */
   var picObjTypes = card(
-    '<rect x="14" y="14" width="180" height="96" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    B(104, 38, 'Vật thể tự nhiên', 'Natural objects', 18, GREEN) +
-    B(104, 76, 'Cây tre · Hòn đá', 'Bamboo · Stone', 18, INK) +
-    '<rect x="206" y="14" width="180" height="96" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(296, 38, 'Vật thể nhân tạo', 'Man-made objects', 18, BLUE) +
-    B(296, 76, 'Cốc kính · Bát sứ', 'Glass cup · Bowl', 18, INK) +
-    '<rect x="14" y="124" width="180" height="96" rx="12" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
-    B(104, 148, 'Vật sống', 'Living things', 18, PURPLE) +
-    B(104, 186, 'Cây tre · Con cá', 'Bamboo · Fish', 18, INK) +
-    '<rect x="206" y="124" width="180" height="96" rx="12" fill="' + FILL.grey + '" stroke="#64748b" stroke-width="2.2"/>' +
-    B(296, 148, 'Vật không sống', 'Non-living things', 18, INK) +
-    B(296, 186, 'Hòn đá · Cốc kính', 'Stone · Glass cup', 18, MUTED), 236);
+    panel(8, 8, 148, FILL.green, GREEN, ['bamboo', 'stone'], 'Tự nhiên', 'Natural', GREEN) +
+    panel(206, 8, 148, FILL.blue, BLUE, ['cup', 'bowl'], 'Nhân tạo', 'Man-made', BLUE) +
+    panel(8, 166, 148, FILL.purple, PURPLE, ['bamboo', 'fish'], 'Vật sống', 'Living', PURPLE) +
+    panel(206, 166, 148, FILL.grey, MUTED, ['stone', 'cup'], 'Không sống', 'Non-living', INK), 322);
 
   /* Why chain 1.2: Objects are made of substances (1 object -> many substances; 1 substance -> many objects) */
   var picObjVsSub = card(
-    '<rect x="12" y="12" width="376" height="116" rx="12" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
-    B(200, 40, '1 vật thể: Cốc nước chanh', '1 object: Lemonade cup', 18, ORANGE) +
-    B(200, 90, '→ Nước · Đường · Citric acid', '→ Water · Sugar · Citric acid', 18, INK) +
-    '<rect x="12" y="142" width="376" height="116" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(200, 170, '1 chất: Nhôm (Al)', '1 substance: Aluminium (Al)', 18, BLUE) +
-    B(200, 220, '→ Nồi · Thìa · Khung cửa', '→ Pot · Spoon · Frame', 18, INK), 270);
+    box(10, 8, 380, 172, FILL.yellow, ORANGE) + at(54, 62, IC.lemonade) +
+    B(232, 38, '1 vật: nước chanh', '1 object: lemonade', ORANGE) +
+    B(232, 96, 'Nước · Đường', 'Water · Sugar', INK) + B(232, 146, 'và citric acid', 'and citric acid', INK) +
+    box(10, 190, 380, 122, FILL.blue, BLUE) + at(54, 222, IC.pot) +
+    B(236, 220, '1 chất: Nhôm (Al)', '1 substance: aluminium', BLUE) +
+    B(200, 274, 'Nồi · Thìa · Khung cửa', 'Pot · Spoon · Window frame', INK), 320);
 
   /* Why chain 2.1: Sugar dissolving (physical) vs sugar charring into black char (chemical) */
+  function twoLines(x, fill, stroke, icon, a, b, bColor) {
+    return panel(x, 8, 206, fill, stroke, [icon], a[0], a[1], stroke) + B(x + 93, 178, b[0], b[1], bColor);
+  }
   var picSugarCompare = card(
-    '<rect x="14" y="14" width="180" height="212" rx="14" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-    '<rect x="64" y="30" width="80" height="62" rx="8" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    '<rect x="67" y="50" width="74" height="39" rx="4" fill="#93c5fd"/>' +
-    '<circle cx="90" cy="72" r="3.5" fill="#fff"/><circle cx="112" cy="66" r="3.5" fill="#fff"/><circle cx="104" cy="80" r="3.5" fill="#fff"/>' +
-    B(104, 124, 'Đường tan', 'Sugar dissolves', 18, BLUE) +
-    B(104, 180, 'Vẫn là đường', 'Still sugar', 18, INK) +
-    '<rect x="206" y="14" width="180" height="212" rx="14" fill="' + FILL.orange + '" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-    '<path d="M254,70 Q296,100 338,70 Z" fill="#fff" stroke="#475569" stroke-width="2.2"/>' +
-    '<ellipse cx="296" cy="70" rx="34" ry="11" fill="#1e293b"/>' +
-    '<path d="M284,54 Q288,42 284,32 M304,54 Q308,42 304,32" fill="none" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/>' +
-    B(296, 124, 'Đường cháy', 'Sugar burns', 18, ORANGE) +
-    B(296, 180, 'Ra than đen', 'Forms black char', 18, RED), 240);
+    twoLines(8, FILL.blue, BLUE, 'dissolve', ['Đường tan', 'Sugar dissolves'], ['Vẫn là đường', 'Still sugar'], INK) +
+    twoLines(206, FILL.orange, ORANGE, 'char', ['Đường cháy', 'Sugar burns'], ['Ra than đen', 'Black char'], RED), 222);
 
   /* Why chain 2.2: Iron physical properties vs iron rusting (chemical) */
   var picIronRust = card(
-    '<rect x="14" y="14" width="180" height="208" rx="14" fill="' + FILL.grey + '" stroke="#475569" stroke-width="2.5"/>' +
-    '<rect x="60" y="52" width="88" height="12" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2"/>' +
-    '<rect x="54" y="44" width="10" height="28" rx="3" fill="#64748b"/>' +
-    B(104, 108, 'Đinh sắt xám', 'Grey iron nail', 18, INK) +
-    B(104, 164, 'Tính chất vật lí', 'Physical property', 18, BLUE) +
-    '<rect x="206" y="14" width="180" height="208" rx="14" fill="' + FILL.red + '" stroke="' + RED + '" stroke-width="2.5"/>' +
-    '<rect x="252" y="52" width="88" height="12" rx="4" fill="#b45309" stroke="#7c2d12" stroke-width="2"/>' +
-    '<rect x="246" y="44" width="10" height="28" rx="3" fill="#9a3412"/>' +
-    B(296, 108, 'Gỉ nâu xốp', 'Brown rust', 18, RED) +
-    B(296, 164, 'Tính chất hoá học', 'Chemical property', 18, RED), 236);
+    twoLines(8, FILL.grey, '#475569', 'nail', ['Đinh sắt xám', 'Grey iron nail'], ['Vẫn là sắt', 'Still iron'], BLUE) +
+    twoLines(206, FILL.red, RED, 'rust', ['Gỉ nâu xốp', 'Brown rust'], ['Có chất mới', 'New substance'], RED), 222);
 
-  /* Connect figure to c6-states: water boiling (still water -> physical) vs coal burning (CO2 -> chemical) */
-  var picConnectStates = card(
-    '<rect x="14" y="16" width="372" height="92" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(118, 44, 'Bài 10: Nước sôi', 'Lesson 10: Boiling', 18, BLUE) +
-    B(118, 78, 'Lỏng → Hơi nước', 'Liquid → Vapour', 18, INK) +
-    arrow(212, 62, 240, 62, BLUE, 3) +
-    B(314, 44, 'Vẫn là nước', 'Still water', 18, GREEN) +
-    B(314, 78, 'Tính chất vật lí', 'Physical property', 18, BLUE) +
-    '<rect x="14" y="122" width="372" height="92" rx="12" fill="' + FILL.orange + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
-    B(118, 150, 'Đốt than đá', 'Burning coal', 18, ORANGE) +
-    B(118, 184, 'Tạo khí mới CO₂', 'Forms new gas CO₂', 18, INK) +
-    arrow(212, 168, 240, 168, ORANGE, 3) +
-    B(314, 150, 'Có chất mới', 'New substance', 18, RED) +
-    B(314, 184, 'Tính chất hoá học', 'Chemical property', 18, RED), 232);
+  /* c6sb-p3: vapour from the bubbles of boiling water meets a cold glass plate (observation only, no conclusion) */
+  function drop(x, y) { return P('M' + x + ',' + (y - 9) + ' C' + (x + 7) + ',' + (y + 1) + ' ' + (x + 6) + ',' + (y + 8) + ' ' + x + ',' + (y + 8) + ' C' + (x - 6) + ',' + (y + 8) + ' ' + (x - 7) + ',' + (y + 1) + ' ' + x + ',' + (y - 9) + ' Z', '#38bdf8', '#0369a1', 2); }
+  var picBubbleTest = card(
+    '<rect x="39" y="104" width="114" height="61" fill="#bae6fd"/>' + P('M36,88 L36,168 L156,168 L156,88', null, '#475569', 5) +
+    [[62, 148, 8], [96, 130, 10], [128, 150, 7], [78, 118, 6], [122, 120, 8]].map(function (b) { return '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="#f0f9ff" stroke="#0369a1" stroke-width="2"/>'; }).join('') +
+    P('M34,26 L184,46 L182,56 L32,36 Z', '#e0f2fe', BLUE, 3) + drop(74, 56) + drop(110, 61) + drop(148, 66) +
+    B(200, 48, 'tấm kính lạnh', 'cold glass', BLUE, 'start') + B(172, 128, 'nước đang sôi', 'boiling water', ORANGE, 'start') +
+    B(200, 206, 'Giọt này thử ra là nước', 'These drops test as water', INK), 244);
 
-  /* Apply figure: kitchen items (glass cup, aluminium spoon, salt, potted spring onion) */
+  /* Apply figure: 4 kitchen objects drawn neutrally (no answer hints) */
   var figApply = card(
-    '<rect x="14" y="12" width="180" height="114" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(104, 40, 'Cốc thuỷ tinh', 'Glass cup', 18, BLUE) +
-    B(104, 90, 'Làm từ cát', 'Made from sand', 18, MUTED) +
-    '<rect x="206" y="12" width="180" height="114" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    B(296, 40, 'Chậu hành lá', 'Spring onion', 18, GREEN) +
-    B(296, 90, 'Đang mọc tốt', 'Growing plant', 18, MUTED) +
-    '<rect x="14" y="138" width="180" height="114" rx="12" fill="' + FILL.grey + '" stroke="#475569" stroke-width="2.2"/>' +
-    B(104, 166, 'Muỗng nhôm', 'Aluminium spoon', 18, INK) +
-    B(104, 216, 'Dẫn nhiệt tốt', 'Conducts heat', 18, MUTED) +
-    '<rect x="206" y="138" width="180" height="114" rx="12" fill="' + FILL.yellow + '" stroke="' + ORANGE + '" stroke-width="2.2"/>' +
-    B(296, 166, 'Thắng đường', 'Caramelising', 18, ORANGE) +
-    B(296, 216, 'Nâu, mùi thơm', 'Brown, new aroma', 18, MUTED), 266);
+    panel(8, 8, 148, FILL.blue, BLUE, ['cup'], 'Cốc', 'Glass cup', BLUE) +
+    panel(206, 8, 148, FILL.green, GREEN, ['onion'], 'Chậu hành lá', 'Potted onion', GREEN) +
+    panel(8, 166, 148, FILL.grey, '#475569', ['spoon'], 'Muỗng nhôm', 'Aluminium spoon', INK) +
+    panel(206, 166, 148, FILL.yellow, ORANGE, ['jar'], 'Lọ đường', 'Sugar jar', ORANGE), 322);
 
-  /* Summary concept map (480 x 636) */
+  /* Summary concept map, one column so that the letters stay large on a phone */
   var figMap = (function () {
-    var s = '<svg viewBox="0 0 480 636" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="636" fill="#f8fafc"/>';
-    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="218" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    s += '<rect x="50" y="10" width="380" height="76" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
-      T(240, 42, 'SỰ ĐA DẠNG CỦA CHẤT', 'VARIETY OF SUBSTANCES', { size: 21, weight: 800, fill: '#4c1d95' });
-    s += cell(10, 100, GREEN) + B(122, 142, 'Phân loại vật thể', 'Classifying objects', 19, GREEN) +
-      B(122, 198, 'Tự nhiên / Nhân tạo', 'Natural / Man-made', 18, INK) +
-      B(122, 254, 'Vật sống / Không sống', 'Living / Non-living', 18, INK);
-    s += cell(245, 100, BLUE) + B(357, 142, 'Vật thể và chất', 'Objects & substances', 19, BLUE) +
-      B(357, 198, 'Vật thể tạo từ chất', 'Objects made of matter', 18, INK) +
-      B(357, 254, '1 chất → nhiều vật', '1 substance → many', 18, MUTED);
-    s += cell(10, 334, PURPLE) + B(122, 376, 'Tính chất vật lí', 'Physical properties', 19, PURPLE) +
-      B(122, 432, 'Không tạo chất mới', 'No new substance', 18, INK) +
-      B(122, 488, 'Thể, màu, tan, sôi…', 'State, colour, boil…', 18, MUTED);
-    s += cell(245, 334, ORANGE) + B(357, 376, 'Tính chất hoá học', 'Chemical properties', 19, ORANGE) +
-      B(357, 432, 'Tạo ra chất mới', 'Forms new substance', 18, RED) +
-      B(357, 488, 'Cháy, phân huỷ, gỉ…', 'Burn, decay, rust…', 18, MUTED);
-    s += '<rect x="34" y="568" width="412" height="54" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(52, 587) + B(258, 591, 'Nước sôi ≠ Tính chất hoá học', 'Boiling ≠ Chemical property', 18, RED);
-    return s + '</svg>';
+    var s = box(10, 8, 380, 64, FILL.purple, PURPLE) + B(200, 36, 'SỰ ĐA DẠNG CỦA CHẤT', 'VARIETY OF SUBSTANCES', '#4c1d95');
+    [[GREEN, ['Phân loại vật thể', 'Classifying objects'], ['Tự nhiên / Nhân tạo', 'Natural / Man-made'], ['Vật sống / Không sống', 'Living / Non-living']],
+      [BLUE, ['Vật thể và chất', 'Objects and substances'], ['Vật thể tạo từ chất', 'Made of substances'], ['1 chất → nhiều vật', '1 substance → many objects']],
+      [PURPLE, ['Tính chất vật lí', 'Physical properties'], ['Không tạo chất mới', 'No new substance'], ['Thể, màu, tan, sôi…', 'State, colour, boiling…']],
+      [ORANGE, ['Tính chất hoá học', 'Chemical properties'], ['Tạo ra chất mới', 'Forms a new substance'], ['Cháy, phân huỷ, gỉ…', 'Burning, decomposing, rust…']]
+    ].forEach(function (r, i) {
+      var y = 82 + i * 180;
+      s += box(10, y, 380, 170, '#fff', r[0]) + B(200, y + 32, r[1][0], r[1][1], r[0]) + B(200, y + 84, r[2][0], r[2][1], INK) + B(200, y + 134, r[3][0], r[3][1], MUTED);
+    });
+    s += box(10, 802, 380, 64, '#fef2f2', RED) + '<circle cx="36" cy="834" r="15" fill="' + RED + '"/>' + '<rect x="33.5" y="824" width="5" height="12" rx="2" fill="#fff"/><circle cx="36" cy="841" r="2.8" fill="#fff"/>' +
+      B(222, 830, 'Đổi màu ≠ chất mới', 'New colour ≠ new substance', RED);
+    return card(s, 874);
   })();
 
   /* Key point cards (short captions <= 12 words) */
-  var kpNatMan = card(B(200, 56, 'Tự nhiên vs Nhân tạo', 'Natural vs Man-made', 20, GREEN) +
-    B(200, 118, 'Hòn đá, cây tre: tự nhiên', 'Stone, bamboo: natural', 18, INK) +
-    B(200, 174, 'Cốc kính, bát sứ: nhân tạo', 'Glass cup, bowl: man-made', 18, BLUE), 226);
-  var kpLiveNon = card(B(200, 56, 'Vật sống vs Không sống', 'Living vs Non-living', 20, PURPLE) +
-    B(200, 118, 'Vật sống: lớn lên, sinh sản', 'Living: grow & reproduce', 18, INK) +
-    B(200, 174, 'Cây xanh là vật sống!', 'Plants are living things!', 18, GREEN), 226);
-  var kpObjSub = card(B(200, 56, 'Chất tạo nên vật thể', 'Substances make objects', 20, BLUE) +
-    B(200, 118, '1 vật gồm một hay nhiều chất', '1 object: 1 or more substances', 18, INK) +
-    B(200, 174, '1 chất có trong nhiều vật', '1 substance in many objects', 18, MUTED), 226);
-  var kpPhysChem = card(B(200, 56, 'Vật lí vs Hoá học', 'Physical vs Chemical', 20, ORANGE) +
-    B(200, 118, 'Vật lí: không tạo chất mới', 'Physical: no new substance', 18, BLUE) +
-    B(200, 174, 'Hoá học: tạo ra chất mới', 'Chemical: forms new substance', 18, RED), 226);
-  var kpTrap = card(B(166, 62, 'Nước sôi là hoá học', 'Boiling is chemical', 18, RED) + cross(322, 58) +
-    B(166, 142, 'Cây là vật không sống', 'Trees are non-living', 18, RED) + cross(322, 138), 222);
+  var kpNatMan = card(panel(8, 8, 148, FILL.green, GREEN, ['bamboo', 'stone'], 'Tự nhiên', 'Natural', GREEN) + panel(206, 8, 148, FILL.blue, BLUE, ['cup', 'bowl'], 'Nhân tạo', 'Man-made', BLUE), 164);
+  var kpLiveNon = card(panel(8, 8, 148, FILL.purple, PURPLE, ['bamboo', 'fish'], 'Vật sống', 'Living', PURPLE) + panel(206, 8, 148, FILL.grey, MUTED, ['stone', 'cup'], 'Không sống', 'Non-living', INK), 164);
+  var kpObjSub = card(box(10, 8, 380, 84, FILL.yellow, ORANGE) + at(48, 54, IC.lemonade) + B(230, 44, '1 vật: nhiều chất', '1 object: many substances', ORANGE) +
+    box(10, 102, 380, 84, FILL.blue, BLUE) + at(52, 143, IC.pot) + B(232, 138, '1 chất: nhiều vật', '1 substance: many objects', BLUE), 194);
+  var kpPhysChem = card(twoLines(8, FILL.blue, BLUE, 'dissolve', ['Vật lí', 'Physical'], ['vẫn chất cũ', 'same substance'], INK) +
+    twoLines(206, FILL.orange, ORANGE, 'char', ['Hoá học', 'Chemical'], ['ra chất mới', 'new substance'], RED), 222);
+  var kpTrap = card(B(174, 44, 'Sủi bọt là có chất mới', 'Bubbles = new substance', RED) + cross(354, 40) +
+    B(174, 112, 'Cây là vật không sống', 'Trees are non-living', RED) + cross(354, 108), 156);
 
   KL.registerLesson({
     id: 'c6-substances',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: {
-      vi: 'Vì sao cốc thuỷ tinh nhân tạo vẫn làm từ cát tự nhiên, và dựa vào đâu phân biệt tính chất vật lí với hoá học?',
-      en: 'Why can a man-made glass cup come from natural sand, and how do physical and chemical properties differ?'
+      vi: 'Quanh ta có hàng triệu vật thể và chất khác nhau: làm sao phân biệt vật sống với vật không sống, và biết khi nào một chất đã biến thành chất mới?',
+      en: 'Millions of objects and substances surround us: how do we tell living from non-living things, and know when a new substance has formed?'
     },
 
     terms: [
@@ -193,37 +160,37 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Trên kệ bếp có hai lọ thuỷ tinh không dán nhãn, đều chứa hạt trắng giống hệt nhau: một lọ là muối ăn, một lọ là đường trắng.',
-          en: 'Two unlabelled kitchen jars both hold identical white grains: one is table salt and the other is white sugar.'
+          vi: 'Trên kệ bếp có hai lọ thuỷ tinh bị bong nhãn, đều chứa hạt trắng giống nhau: người lớn cho biết một lọ là muối ăn, một lọ là đường trắng.',
+          en: 'Two kitchen jars lost their labels and both hold white grains: an adult tells you one is table salt and the other is white sugar.'
         },
         figure: {
           svg: figHook,
           alt: { vi: 'Hai lọ thuỷ tinh Lọ A và Lọ B đều chứa chất hạt màu trắng có dấu hỏi.', en: 'Two glass jars, Jar A and Jar B, both holding white grains marked with question marks.' }
         },
-        prompt: { vi: 'Vì sao hai chất nhìn bên ngoài giống hệt nhau nhưng vẫn là hai chất khác nhau?', en: 'Why are they two different substances even though they look identical?' },
+        prompt: { vi: 'Vì sao hai chất nhìn bên ngoài giống nhau nhưng vẫn là hai chất khác nhau?', en: 'Why are they two different substances even though they look alike?' },
         options: [
           { text: { vi: 'Mỗi chất có tính chất đặc trưng riêng', en: 'Each has its own characteristic properties' } },
-          { text: { vi: 'Vì chúng đựng trong hai lọ khác nhau', en: 'Because they sit in two separate jars' } },
+          { text: { vi: 'Vì hạt trong lọ này to hơn hạt trong lọ kia', en: 'Because the grains in one jar are bigger' } },
           { text: { vi: 'Vì màu sắc bên ngoài luôn đủ phân biệt', en: 'Because colour alone always tells them apart' } }
         ],
         answer: 0,
         reveal: {
-          vi: 'Mỗi chất có tập hợp **tính chất đặc trưng** riêng (như vị, hay biến đổi khi đun nóng: đường cháy thành than đen có mùi khét, còn muối ăn thì không)! Nhờ đó ta phân biệt được hàng chục triệu chất quanh ta.',
-          en: 'Every substance has its own **characteristic properties** (such as flavour, or heating behaviour: sugar chars black, while salt does not)! That is how we tell millions of substances apart.'
+          vi: 'Mỗi chất có tập hợp **tính chất đặc trưng** riêng! Với chất lạ chưa rõ nhãn, không tự nếm mà cần hỏi người lớn hoặc dán nhãn kỹ; trong thí nghiệm có thầy cô hướng dẫn, khi đun nóng đường phân huỷ thành than đen còn muối ăn thì không.',
+          en: 'Every substance has its own **characteristic properties**! Never taste an unlabelled powder—ask an adult and label jars clearly; in a teacher-led heating demo, sugar decomposes and chars black while salt does not.'
         }
       },
 
       explore: {
         intro: {
-          vi: 'Bấm chọn nút nhóm bên cạnh từng thẻ để phân loại vật thể (Tự nhiên/Nhân tạo, Vật sống/Không sống) và tính chất (Vật lí/Hoá học).',
-          en: 'Click the group button next to each card to sort objects (Natural/Man-made, Living/Non-living) and properties (Physical/Chemical).'
+          vi: 'Bấm chọn nút nhóm bên cạnh từng thẻ để phân loại vật thể và tính chất. Chỉ lần bấm đầu của mỗi thẻ mới được tính đúng; nếu bấm nhầm, con đọc giải thích rồi làm tiếp ở thẻ khác hoặc chọn Bộ thẻ khác.',
+          en: 'Click the group button next to each card to sort objects and properties. Only your first click on each card counts; if you miss one, read why, then go on with other cards or choose Another set.'
         },
         widget: 'c6-substances/sort-lab',
         tasks: [
-          { id: 'sort-origin', auto: true, text: { vi: 'Ở tab Tự nhiên / Nhân tạo, xếp đúng ít nhất 2 vật thể.', en: 'In Natural / Man-made, classify at least 2 objects correctly.' } },
-          { id: 'sort-living', auto: true, text: { vi: 'Chuyển sang tab Vật sống / Không sống và xếp đúng ít nhất 2 vật thể.', en: 'Switch to Living / Non-living and classify at least 2 objects.' } },
-          { id: 'sort-props', auto: true, text: { vi: 'Chuyển sang tab Tính chất vật lí / Hoá học và xếp đúng ít nhất 2 hiện tượng.', en: 'Switch to Physical / Chemical and sort at least 2 phenomena.' } },
-          { id: 'full-board', auto: true, text: { vi: 'Hoàn thành đúng toàn bộ 5 thẻ ở bất kì tab nào.', en: 'Get all 5 cards right on any tab.' } }
+          { id: 'sort-origin', auto: true, text: { vi: 'Ở tab Tự nhiên / Nhân tạo, xếp đúng ngay lần bấm đầu ít nhất 3 vật thể trong một bộ thẻ, có cả hai nhóm.', en: 'In Natural / Man-made, sort at least 3 objects of one set right on the first click, with some in both groups.' } },
+          { id: 'sort-living', auto: true, text: { vi: 'Ở tab Vật sống / Không sống, xếp đúng ngay lần bấm đầu ít nhất 3 vật thể trong một bộ thẻ, có cả hai nhóm.', en: 'In Living / Non-living, sort at least 3 objects of one set right on the first click, with some in both groups.' } },
+          { id: 'sort-props', auto: true, text: { vi: 'Ở tab Tính chất vật lí / Hoá học, xếp đúng ngay lần bấm đầu ít nhất 3 tính chất trong một bộ thẻ, có cả hai nhóm.', en: 'In Physical / Chemical, sort at least 3 properties of one set right on the first click, with some in both groups.' } },
+          { id: 'full-board', auto: true, text: { vi: 'Xếp đúng ngay lần bấm đầu cả 5 thẻ của một bộ thẻ.', en: 'Get all 5 cards of one set right on the first click.' } }
         ]
       },
 
@@ -245,39 +212,39 @@
               { text: { vi: 'Cây xoài ngoài vườn', en: 'Mango tree in a garden' }, correct: true, feedback: { vi: 'Chuẩn! Cây xoài mọc trong tự nhiên, có trao đổi chất, lớn lên và sinh sản nên là vật sống.', en: 'Right! A mango tree is natural and grows, exchanges matter, and reproduces.' } },
               { text: { vi: 'Hòn đá vôi trên núi', en: 'Limestone rock on a hill' }, feedback: { vi: 'Đá vôi là vật thể tự nhiên nhưng không lớn lên hay sinh sản nên là vật không sống.', en: 'Limestone is natural, but it does not grow or reproduce, so it is non-living.' } },
               { text: { vi: 'Cốc thuỷ tinh trên bàn', en: 'Glass cup on a table' }, feedback: { vi: 'Cốc thuỷ tinh do con người chế tạo (nhân tạo) và là vật không sống.', en: 'A glass cup is man-made and non-living.' } },
-              { text: { vi: 'Con rô-bốt đồ chơi', en: 'Toy robot' }, feedback: { vi: 'Rô-bốt chuyển động được nhưng do con người lắp ráp và không sinh sản nên là vật không sống.', en: 'A robot moves, but it is man-made and cannot grow or reproduce.' } }
+              { text: { vi: 'Con rô-bốt đồ chơi', en: 'Toy robot on a shelf' }, feedback: { vi: 'Rô-bốt chuyển động được nhưng do con người lắp ráp và không sinh sản nên là vật không sống.', en: 'A robot moves, but it is man-made and cannot grow or reproduce.' } }
             ],
             explain: { vi: 'Cây xoài (thực vật) là vật thể tự nhiên và là vật sống vì có trao đổi chất, lớn lên, sinh sản.', en: 'A mango tree is both natural and living because plants grow and reproduce.' } } },
           { type: 'callout', kind: 'myth', text: {
-            vi: '**Ngộ nhận:** "Cây cối đứng yên nên là vật không sống" và "Vật thể nhân tạo không chứa chất tự nhiên". Thực vật lớn lên, sinh sản nên là **vật sống**; còn cốc thuỷ tinh nhân tạo vẫn làm từ cát tự nhiên!',
-            en: '**Myth:** "Trees stay still so they are non-living" and "Man-made objects have no natural substances". Plants grow and reproduce, so they are **living**; man-made glass cups are still made from natural sand!'
+            vi: '**Ngộ nhận:** "Cây cối đứng yên nên là vật không sống" và "Mỗi vật thể chỉ gồm một chất duy nhất". Thực vật lớn lên, sinh sản nên là **vật sống**; còn cây bút chì gồm gỗ, than chì, sơn và cả kim loại!',
+            en: '**Myth:** "Trees stay still so they are non-living" and "Each object is made of just one substance". Plants grow and reproduce, so they are **living**; a wooden pencil contains wood, graphite, paint, and metal!'
           } },
           { type: 'chain', title: { vi: 'Tính chất vật lí và tính chất hoá học', en: 'Physical and chemical properties' }, items: [
-            { svg: picSugarCompare, alt: { vi: 'Đường tan trong nước không tạo chất mới (vật lí); đường cháy thành than đen tạo chất mới (hoá học).', en: 'Sugar dissolving forms no new substance (physical); sugar charring black forms a new substance (chemical).' },
+            { svg: picSugarCompare, alt: { vi: 'Đường tan trong nước vẫn là đường (vật lí); đường cháy thành than đen tạo chất mới (hoá học).', en: 'Sugar dissolving stays sugar (physical); sugar charring black forms a new substance (chemical).' },
               text: { vi: '**Tính chất vật lí** không tạo chất mới (thể, màu, tan, sôi); **hoá học** tạo ra **chất mới**.', en: '**Physical properties** form no new substance (state, colour, dissolving); **chemical** ones form a **new substance**.' } },
-            { svg: picIronRust, alt: { vi: 'Đinh sắt cứng màu xám là tính chất vật lí; đinh sắt bị gỉ nâu xốp là tính chất hoá học.', en: 'A hard grey iron nail shows physical properties; rusting into brown flakes is a chemical property.' },
+            { svg: picIronRust, alt: { vi: 'Đinh sắt cứng màu xám không tạo chất mới; đinh sắt bị gỉ nâu xốp tạo ra chất mới.', en: 'A hard grey iron nail forms no new substance; rusting into brown flakes forms a new substance.' },
               text: { vi: 'Sắt cứng, màu xám là tính chất vật lí; sắt biến thành **gỉ sắt** là tính chất hoá học.', en: 'Iron being hard and grey is physical; iron turning into **rust** is a chemical property.' } }
           ] },
           { type: 'callout', kind: 'warning', text: {
-            vi: '**An toàn thí nghiệm:** Tuyệt đối không nếm hay ghé sát mũi ngửi trực tiếp hoá chất lạ. Mọi thí nghiệm đun nóng (như đun đường) chỉ **làm cùng bố mẹ hoặc thầy cô**; không tự đốt lửa ở nhà.',
-            en: '**Lab safety:** Never taste or directly sniff unknown chemicals. Any heating experiment (such as heating sugar) must only be done **with a parent or teacher**; never light flames yourself at home.'
+            vi: '**An toàn thí nghiệm:** Tuyệt đối không nếm hay ghé sát mũi ngửi trực tiếp hoá chất lạ. Mọi thí nghiệm đun nóng (như thắng đường, rất dễ bỏng nặng) chỉ **làm cùng bố mẹ hoặc thầy cô**; không tự đốt lửa ở nhà.',
+            en: '**Lab safety:** Never taste or directly sniff unknown chemicals. Any heating experiment (such as heating sugar, which can cause severe burns) must only be done **with a parent or teacher**; never light flames yourself.'
           } },
           { type: 'check', question: { id: 'c6sb-c2', type: 'mcq',
-            prompt: { vi: 'Dấu hiệu nào cho thấy một sự biến đổi thể hiện tính chất hoá học của chất?', en: 'Which sign shows that a change demonstrates a chemical property?' },
+            prompt: { vi: 'Minh nhỏ vài giọt màu thực phẩm vào cốc nước lọc rồi khuấy đều thấy nước đổi sang màu đỏ. Riêng việc đổi màu này đã đủ kết luận có chất mới tạo thành chưa?', en: 'Minh adds a few drops of food colouring to water and stirs until it turns red. Does this colour change alone prove a new substance formed?' },
             options: [
-              { text: { vi: 'Có chất mới tạo thành', en: 'A new substance is formed' }, correct: true, feedback: { vi: 'Chính xác! Cứ có chất mới sinh ra (như than đen, gỉ sắt, vôi sống) thì đó là tính chất hoá học.', en: 'Exact! Whenever a new substance forms (like char, rust, or quicklime), it is a chemical property.' } },
-              { text: { vi: 'Chất chỉ đổi từ rắn sang lỏng', en: 'It only melts from solid to liquid' }, feedback: { vi: 'Nóng chảy chỉ đổi thể, không tạo chất mới nên là tính chất vật lí.', en: 'Melting only changes state without making a new substance, so it is physical.' } },
-              { text: { vi: 'Chất tan đều trong nước lạnh', en: 'It dissolves in cold water' }, feedback: { vi: 'Hoà tan muối hay đường vào nước không tạo chất mới, đó là tính chất vật lí.', en: 'Dissolving salt or sugar forms no new substance, so it is physical.' } },
-              { text: { vi: 'Vật bị cắt thành nhiều mảnh nhỏ', en: 'It is cut into smaller pieces' }, feedback: { vi: 'Cắt nhỏ chỉ đổi hình dạng, vẫn là chất ban đầu (tính chất vật lí).', en: 'Cutting only changes shape; the substance stays the same (physical).' } }
+              { text: { vi: 'Chưa đủ, vì chỉ trộn màu mà chưa tạo chất mới', en: 'Not enough, mixing colour forms no new substance' }, correct: true, feedback: { vi: 'Đúng. Nước và phẩm màu chỉ trộn đều với nhau, cả hai vẫn là chất cũ.', en: 'Right. The water and the dye only mix; both are still the same substances.' } },
+              { text: { vi: 'Đủ rồi, cứ thấy đổi màu là chắc chắn có chất mới', en: 'Yes, any colour change always proves a new substance' }, feedback: { vi: 'Không phải mọi lần đổi màu đều tạo chất mới: pha màu vào nước chỉ là trộn lẫn, vẫn là các chất cũ.', en: 'Not every colour change makes a new substance: stirring dye into water keeps the original substances.' } },
+              { text: { vi: 'Đủ rồi, vì nước lọc ban đầu vốn không có màu đỏ', en: 'Yes, because clear water had no red colour before' }, feedback: { vi: 'Màu đỏ đến từ chính phẩm màu vừa nhỏ vào chứ không phải chất mới sinh ra.', en: 'The red colour came from the dye you added, not from a newly formed substance.' } },
+              { text: { vi: 'Chưa đủ, chỉ khi có mùi khét mới là biến đổi hoá học', en: 'Not enough, only a burnt smell counts as chemical' }, feedback: { vi: 'Mùi chỉ là một dấu hiệu như màu. Điều cần biết là có chất mới hay không.', en: 'A smell is only a clue, like a colour. What matters is whether a new substance formed.' } }
             ],
-            explain: { vi: 'Tính chất hoá học thể hiện qua sự biến đổi của chất tạo ra chất mới.', en: 'A chemical property is shown when a substance changes into a new substance.' } } }
+            explain: { vi: 'Đổi màu mới chỉ là dấu hiệu. Muốn kết luận, phải biết có chất mới tạo thành hay không.', en: 'A colour change is only a clue. To conclude, you must know whether a new substance formed.' } } }
         ]
       },
 
       summary: {
         figure: {
           svg: figMap,
-          alt: { vi: 'Sơ đồ 4 ô: phân loại vật thể, vật thể và chất, tính chất vật lí, tính chất hoá học và cảnh báo nước sôi không phải tính chất hoá học.', en: 'Four-box map: classifying objects, objects vs substances, physical properties, chemical properties, and warning that boiling is not chemical.' },
+          alt: { vi: 'Sơ đồ 4 ô: phân loại vật thể, vật thể và chất, tính chất vật lí, tính chất hoá học và cảnh báo đổi màu chưa chắc có chất mới.', en: 'Four-box map: classifying objects, objects vs substances, physical properties, chemical properties, and warning that colour change alone does not prove a new substance.' },
           caption: { vi: 'Tóm tắt toàn bài Sự đa dạng của chất trong một sơ đồ.', en: 'All of Variety of Substances in one map.' }
         },
         keyPoints: [
@@ -289,25 +256,25 @@
             text: { vi: 'Mọi vật thể đều được tạo nên từ một hay nhiều chất.', en: 'Every object is made of one or more substances.' } },
           { svg: kpPhysChem, alt: { vi: 'Tính chất vật lí không tạo chất mới, hoá học tạo chất mới.', en: 'Physical makes no new substance; chemical forms a new one.' },
             text: { vi: 'Vật lí không tạo chất mới; hoá học tạo ra chất mới.', en: 'Physical forms no new substance; chemical forms a new one.' } },
-          { svg: kpTrap, alt: { vi: 'Tránh nhầm nước sôi là hoá học và cây là vật không sống.', en: 'Avoid calling boiling chemical or trees non-living.' },
-            text: { vi: 'Nước sôi là vật lí; cây xanh luôn là vật sống.', en: 'Boiling water is physical; plants are always living.' } }
+          { svg: kpTrap, alt: { vi: 'Tránh nhầm sủi bọt là có chất mới và cây là vật không sống.', en: 'Avoid assuming bubbles always mean a new substance or trees are non-living.' },
+            text: { vi: 'Sủi bọt hay đổi màu chưa đủ kết luận có chất mới.', en: 'Bubbles or colour change alone do not prove a new substance.' } }
         ],
         links: [
-          { lesson: 'c6-states', note: { vi: 'Các sự chuyển thể (nóng chảy, sôi, ngưng tụ…) ở Bài 10 đều không tạo chất mới nên thuộc về tính chất vật lí của chất.', en: 'Changes of state (melting, boiling, condensation) in Lesson 10 form no new substance, so they are physical properties.' } }
+          { lesson: 'c6-states', note: { vi: 'Bài 10 cho con xem các hạt của nước sắp xếp thế nào khi nước nóng chảy, sôi và ngưng tụ.', en: 'Lesson 10 shows how the particles of water are arranged when it melts, boils and condenses.' } }
         ]
       },
 
       practice: {
         questions: [
           { id: 'c6sb-p1', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Hùng nói: "Cốc thuỷ tinh là vật thể nhân tạo nên chắc chắn không chứa chất nào có trong tự nhiên." Hùng sai ở đâu?', en: 'Hung says: "A glass cup is man-made, so it cannot contain any natural substance." What is wrong with this?' },
+            prompt: { vi: 'Hùng nói: "Cái bàn này làm từ gỗ, mà gỗ lấy từ cây, nên cái bàn là vật thể tự nhiên." Hùng nhầm ở đâu?', en: 'Hung says: "This table is made of wood, and wood comes from trees, so the table is a natural object." Where is the mistake?' },
             options: [
-              { text: { vi: 'Vật thể nhân tạo vẫn làm từ chất tự nhiên', en: 'Man-made objects can use natural substances' }, correct: true, feedback: { vi: 'Chuẩn! Cốc thuỷ tinh do con người tạo hình nhưng nguyên liệu chính là cát (silic đioxit) có sẵn trong tự nhiên.', en: 'Right! Humans shape glass cups, yet their main raw material is natural sand.' } },
-              { text: { vi: 'Cốc thuỷ tinh là vật thể tự nhiên', en: 'A glass cup is a natural object' }, feedback: { vi: 'Cốc thuỷ tinh do con người sản xuất nên đúng là vật thể nhân tạo.', en: 'A glass cup is manufactured by people, so it is man-made.' } },
-              { text: { vi: 'Cốc thuỷ tinh là một vật sống', en: 'A glass cup is a living thing' }, feedback: { vi: 'Cốc thuỷ tinh không lớn lên hay sinh sản nên là vật không sống.', en: 'A glass cup cannot grow or reproduce, so it is non-living.' } },
-              { text: { vi: 'Cốc thuỷ tinh không chứa chất nào cả', en: 'A glass cup contains no substances' }, feedback: { vi: 'Ở đâu có vật thể là ở đó có chất; cốc thuỷ tinh được tạo nên từ thuỷ tinh.', en: 'Every object is made of matter; the cup is made of glass.' } }
+              { text: { vi: 'Gỗ có sẵn trong tự nhiên, còn cái bàn do người làm', en: 'Wood occurs in nature, but people made the table' }, correct: true, feedback: { vi: 'Đúng. Hỏi về vật thể thì xem ai tạo ra cái bàn, không xem gỗ từ đâu tới.', en: 'Right. For the object, ask who made the table, not where the wood came from.' } },
+              { text: { vi: 'Gỗ đã bị cưa và bào nên gỗ là chất nhân tạo', en: 'The wood was sawn, so it became a man-made substance' }, feedback: { vi: 'Cưa và bào chỉ đổi hình dạng. Trước khi cưa, gỗ đã có trong thân cây chưa?', en: 'Sawing only changes the shape. Was the wood already in the trunk before?' } },
+              { text: { vi: 'Cái bàn là vật sống vì gỗ lấy từ một cây sống', en: 'The table is living, as its wood came from a tree' }, feedback: { vi: 'Cái bàn có lớn lên, có sinh sản không?', en: 'Does the table grow or reproduce?' } },
+              { text: { vi: 'Cái bàn chỉ là vật thể, bên trong không có chất', en: 'The table is only an object and holds no substance' }, feedback: { vi: 'Bỏ hết gỗ đi thì cái bàn còn lại gì?', en: 'If you took away all the wood, what would be left of the table?' } }
             ],
-            explain: { vi: 'Vật thể nhân tạo do con người tạo ra nhưng vẫn có thể được làm từ chất có sẵn trong tự nhiên (như cát, gỗ, sắt).', en: 'Man-made objects are crafted by people, often from natural substances like sand, wood, or iron.' } },
+            explain: { vi: 'Vật thể nhân tạo do con người làm ra, nhưng chất tạo nên nó có thể có sẵn trong tự nhiên.', en: 'A man-made object is made by people, yet the substance in it may occur in nature.' } },
 
           { id: 'c6sb-p2', type: 'classify', kind: 'explain',
             prompt: { vi: 'Xếp mỗi cụm từ sau vào đúng cột: Vật thể hay Chất.', en: 'Sort each item into the right column: Object or Substance.' },
@@ -316,28 +283,28 @@
               { id: 'substance', label: { vi: 'Chất', en: 'Substance' } }
             ],
             items: [
-              { text: { vi: 'Chiếc nồi nhôm', en: 'Aluminium pot' }, bucket: 'object', feedback: { vi: 'Chiếc nồi là một vật thể cụ thể (được làm từ chất nhôm).', en: 'A pot is a specific object (made of the substance aluminium).' } },
-              { text: { vi: 'Nhôm', en: 'Aluminium' }, bucket: 'substance', feedback: { vi: 'Nhôm là chất dùng để làm nồi, thìa, khung cửa…', en: 'Aluminium is a substance used to make pots, spoons, and frames.' } },
+              { text: { vi: 'Chiếc lốp xe đạp', en: 'A bicycle tyre' }, bucket: 'object', feedback: { vi: 'Lốp xe là một vật cụ thể, làm từ cao su và vài chất khác.', en: 'A tyre is a specific thing, made of rubber and a few other substances.' } },
+              { text: { vi: 'Cao su', en: 'Rubber' }, bucket: 'substance', feedback: { vi: 'Cao su là chất làm nên lốp xe, dép, quả bóng.', en: 'Rubber is a substance used in tyres, sandals and balls.' } },
               { text: { vi: 'Quyển vở học sinh', en: 'School notebook' }, bucket: 'object', feedback: { vi: 'Quyển vở là vật thể nhân tạo gồm giấy, mực, ghim sắt.', en: 'A notebook is a man-made object made of paper, ink, and staples.' } },
               { text: { vi: 'Đường trắng', en: 'White sugar' }, bucket: 'substance', feedback: { vi: 'Đường trắng là chất có trong mía, bánh kẹo, nước ngọt.', en: 'Sugar is a substance found in sugarcane, sweets, and drinks.' } },
               { text: { vi: 'Nước tinh khiết', en: 'Pure water' }, bucket: 'substance', feedback: { vi: 'Nước là chất có trong sông, hồ, nước chanh, cơ thể sống.', en: 'Water is a substance present in rivers, lemonade, and living bodies.' } },
-              { text: { vi: 'Cây bút chì gỗ', en: 'Wooden pencil' }, bucket: 'object', feedback: { vi: 'Cây bút chì là vật thể được tạo nên từ gỗ và than chì.', en: 'A pencil is an object made from wood and graphite.' } }
+              { text: { vi: 'Viên gạch xây nhà', en: 'A house brick' }, bucket: 'object', feedback: { vi: 'Viên gạch là một vật cụ thể, làm từ đất sét nung.', en: 'A brick is a specific thing, made of baked clay.' } }
             ],
             explain: { vi: 'Vật thể là đồ vật, sinh vật cụ thể; chất là thành phần tạo nên vật thể.', en: 'Objects are specific items or organisms; substances are the materials they are made of.' } },
 
           { id: 'c6sb-p3', type: 'mcq', kind: 'connect',
             figure: {
-              svg: picConnectStates,
-              alt: { vi: 'Nước sôi từ lỏng sang hơi vẫn là nước (vật lí); đốt than đá tạo khí carbon dioxide mới (hoá học).', en: 'Boiling water changes liquid to vapour (still water, physical); burning coal forms new carbon dioxide gas (chemical).' }
+              svg: picBubbleTest,
+              alt: { vi: 'Hơi từ nồi nước đang sôi gặp tấm kính lạnh, trên kính có giọt; giọt thử ra là nước.', en: 'Vapour from boiling water meets cold glass and drops form; the drops test as water.' }
             },
-            prompt: { vi: 'Liên hệ với Bài 10 (Các thể của chất): khi đun nước sôi ở 100 °C, nước lỏng chuyển thành hơi nước. Đó là tính chất nào của nước?', en: 'Linking with Lesson 10 (States of matter): when water boils at 100 °C, liquid water becomes water vapour. Which property is this?' },
+            prompt: { vi: 'Bình cho rằng nổi bọt là có chất mới. Thầy cho khí trong bọt của nước đang sôi gặp tấm kính lạnh; trên kính đọng những giọt, thử thì đúng là nước. Kết quả này nói gì?', en: 'Binh thinks bubbles mean a new substance. The teacher lets the gas from boiling water\'s bubbles meet cold glass; drops form, and tests show they are water. What does this tell us?' },
             options: [
-              { text: { vi: 'Tính chất vật lí (vẫn là nước)', en: 'Physical property (still water)' }, correct: true, feedback: { vi: 'Chuẩn! Hơi nước vẫn là chất nước, chỉ thay đổi thể chứ không sinh ra chất mới.', en: 'Spot on! Water vapour is still water; only its state changed, with no new substance.' } },
-              { text: { vi: 'Tính chất hoá học (có bọt khí)', en: 'Chemical property (has bubbles)' }, feedback: { vi: 'Bọt khí khi nước sôi chính là hơi nước, không phải chất mới.', en: 'The bubbles in boiling water are water vapour, not a new substance.' } },
-              { text: { vi: 'Vừa vật lí vừa hoá học', en: 'Both physical and chemical' }, feedback: { vi: 'Vì không tạo ra chất mới nên sự sôi chỉ thuộc tính chất vật lí.', en: 'Since no new substance is formed, boiling is purely physical.' } },
-              { text: { vi: 'Không phải tính chất của nước', en: 'Not a property of water' }, feedback: { vi: 'Nhiệt độ sôi 100 °C là tính chất vật lí đặc trưng quan trọng của nước.', en: 'Boiling at 100 °C is a key physical property of water.' } }
+              { text: { vi: 'Bình sai: trong bọt vẫn là nước, chỉ khác thể', en: 'Binh is wrong: the bubbles hold water in another state' }, correct: true, feedback: { vi: 'Đúng. Trước là nước, trong bọt là hơi nước, gặp lạnh lại là nước lỏng: không có chất mới.', en: 'Right. Water before, water vapour in the bubbles, liquid water again when cooled: no new substance.' } },
+              { text: { vi: 'Bình đúng: khí đã biến thành một chất lỏng mới', en: 'Binh is right: the gas became a brand new liquid' }, feedback: { vi: 'Giọt lỏng ấy đã được thử. Nó là chất gì?', en: 'Those drops were tested. What substance are they?' } },
+              { text: { vi: 'Bình đúng: nước sôi ra khí khác, khí ấy lại thành nước', en: 'Binh is right: another gas formed, then became water' }, feedback: { vi: 'Nếu là khí khác thì vì sao chỉ cần làm lạnh đã thành nước ngay?', en: 'If it were another gas, why would cooling alone turn it straight into water?' } },
+              { text: { vi: 'Chưa kết luận được vì chưa đo nhiệt độ của bọt', en: 'Cannot tell, as nobody measured the bubbles\' heat' }, feedback: { vi: 'Muốn biết có chất mới hay không, cần biết nhiệt độ hay cần biết bọt là chất gì?', en: 'To tell whether there is a new substance, do you need its temperature, or what it is?' } }
             ],
-            explain: { vi: 'Nước sôi chuyển từ thể lỏng sang thể khí nhưng không tạo chất mới, nên là tính chất vật lí.', en: 'Boiling changes water from liquid to gas without creating a new substance, so it is physical.' } },
+            explain: { vi: 'Muốn biết có chất mới hay không, phải kiểm tra xem chất thu được là chất gì.', en: 'To know if a new substance formed, test what the substance you get is.' } },
 
           { id: 'c6sb-p4', type: 'classify', kind: 'explain',
             prompt: { vi: 'Xếp mỗi nhận xét sau vào đúng nhóm: Tính chất vật lí hay Tính chất hoá học.', en: 'Sort each statement into Physical property or Chemical property.' },
@@ -347,75 +314,75 @@
             ],
             items: [
               { text: { vi: 'Muối ăn là chất rắn màu trắng, tan trong nước', en: 'Salt is a white solid that dissolves in water' }, bucket: 'physical', feedback: { vi: 'Thể, màu sắc và tính tan không tạo chất mới → vật lí.', en: 'State, colour, and solubility form no new substance → physical.' } },
-              { text: { vi: 'Dây đồng dẫn điện và dẫn nhiệt tốt', en: 'Copper wire conducts electricity and heat well' }, bucket: 'physical', feedback: { vi: 'Tính dẫn điện, dẫn nhiệt là tính chất vật lí.', en: 'Electrical and thermal conductivity are physical properties.' } },
-              { text: { vi: 'Nung đá vôi tạo ra vôi sống xốp và mềm hơn', en: 'Heating limestone produces crumbly quicklime' }, bucket: 'chemical', feedback: { vi: 'Tạo ra chất mới là vôi sống → tính chất hoá học.', en: 'Produces a new substance (quicklime) → chemical property.' } },
-              { text: { vi: 'Đinh sắt để ngoài không khí bị biến thành gỉ nâu', en: 'An iron nail left in air turns into brown rust' }, bucket: 'chemical', feedback: { vi: 'Sắt biến đổi thành chất mới (gỉ sắt) → tính chất hoá học.', en: 'Iron turns into a new substance (rust) → chemical property.' } },
-              { text: { vi: 'Than đá cháy tạo ra khí carbon dioxide', en: 'Coal burns to form carbon dioxide gas' }, bucket: 'chemical', feedback: { vi: 'Sự cháy tạo khí mới carbon dioxide → tính chất hoá học.', en: 'Burning creates new carbon dioxide gas → chemical property.' } },
+              { text: { vi: 'Dầu ăn nổi lên trên mặt nước', en: 'Cooking oil floats on water' }, bucket: 'physical', feedback: { vi: 'Dầu vẫn là dầu, nước vẫn là nước → vật lí.', en: 'The oil is still oil and the water is still water → physical.' } },
+              { text: { vi: 'Gỗ khô cháy trong bếp tạo ra tro và khói', en: 'Dry wood burning in a stove forms ash and smoke' }, bucket: 'chemical', feedback: { vi: 'Gỗ biến đổi tạo ra chất mới (tro, khí) → tính chất hoá học.', en: 'Wood turns into new substances (ash, gases) → chemical property.' } },
+              { text: { vi: 'Lát táo cắt ra để lâu bị thâm nâu', en: 'A cut slice of apple slowly turns brown' }, bucket: 'chemical', feedback: { vi: 'Ở mặt cắt sinh ra chất mới màu nâu → hoá học.', en: 'New brown substances form on the cut surface → chemical.' } },
+              { text: { vi: 'Sữa tươi để ngoài tủ lạnh lâu bị chua', en: 'Fresh milk left out of the fridge turns sour' }, bucket: 'chemical', feedback: { vi: 'Trong sữa sinh ra chất mới có vị chua → hoá học.', en: 'New sour substances form in the milk → chemical.' } },
               { text: { vi: 'Nước đá nóng chảy ở 0 °C', en: 'Ice melts at 0 °C' }, bucket: 'physical', feedback: { vi: 'Nhiệt độ nóng chảy là tính chất vật lí.', en: 'Melting point is a physical property.' } }
             ],
             explain: { vi: 'Không tạo chất mới → tính chất vật lí; tạo ra chất mới → tính chất hoá học.', en: 'No new substance → physical; new substance formed → chemical.' } },
 
           { id: 'c6sb-p5', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Nếu gặp một lọ chất bột màu trắng không có nhãn trong phòng thực hành, cách làm nào đúng nguyên tắc an toàn?', en: 'If you find an unlabelled jar of white powder in the school lab, what is the safe action?' },
+            prompt: { vi: 'Trong giờ thực hành, một lọ chất lỏng không nhãn bị đổ ra mặt bàn và bạn bên cạnh định đưa tay quẹt thử xem có phải nước không. Việc đầu tiên con nên làm là gì?', en: 'In lab class, an unlabelled bottle of clear liquid spills on the desk and a classmate reaches to touch it. What should you do first?' },
             options: [
-              { text: { vi: 'Không nếm, không ngửi trực tiếp, báo thầy cô', en: 'Do not taste or sniff it; tell the teacher' }, correct: true, feedback: { vi: 'Đúng nguyên tắc an toàn! Chất lạ có thể độc hại, không bao giờ tự nếm hay ngửi trực tiếp.', en: 'Safe and right! Unknown substances may be toxic, so never taste or sniff them directly.' } },
-              { text: { vi: 'Nếm một hạt nhỏ xem mặn hay ngọt', en: 'Taste a tiny grain to check salt or sugar' }, feedback: { vi: 'Rất nguy hiểm! Nhiều chất bột trắng trong phòng thí nghiệm là hoá chất độc.', en: 'Dangerous! Many white lab powders are poisonous.' } },
-              { text: { vi: 'Đưa sát mũi hít thật mạnh để đoán mùi', en: 'Hold it close and inhale deeply' }, feedback: { vi: 'Không bao giờ hít trực tiếp khí hay bột lạ vì có thể gây bỏng hoặc ngộ độc đường thở.', en: 'Never inhale directly from a jar; fumes or dust can harm your lungs.' } },
-              { text: { vi: 'Tự lấy đèn cồn đốt thử xem có cháy không', en: 'Heat it with a burner yourself to test' }, feedback: { vi: 'Không tự ý đun đốt chất chưa rõ thành phần vì có thể sinh khí độc hoặc cháy nổ.', en: 'Never heat an unknown substance yourself; it could release toxic gas or ignite.' } }
+              { text: { vi: 'Ngăn bạn không chạm vào và báo ngay thầy cô', en: 'Stop your classmate from touching it and tell the teacher' }, correct: true, feedback: { vi: 'Đúng nguyên tắc an toàn! Chất lỏng không nhãn có thể ăn mòn hoặc gây hại da, phải tránh chạm và báo thầy cô xử lí.', en: 'Safe and right! An unlabelled liquid may irritate or burn skin; keep hands off and alert the teacher.' } },
+              { text: { vi: 'Lấy khăn giấy của mình lau khô bàn thật nhanh', en: 'Wipe the spill quickly with your own tissue paper' }, feedback: { vi: 'Không tự lau hoá chất chưa rõ loại vì chất lỏng có thể thấm qua giấy gây bỏng tay.', en: 'Do not wipe an unknown spill yourself—it can soak through tissue and harm your skin.' } },
+              { text: { vi: 'Đợi vài phút xem chất lỏng có tự bay hơi không', en: 'Wait a few minutes to see if it evaporates away' }, feedback: { vi: 'Chờ chất lỏng tự bay hơi có thể tạo hơi độc trong lớp học và khiến bạn khác vô tình chạm phải.', en: 'Letting it sit may release harmful fumes or let someone else touch it by accident.' } },
+              { text: { vi: 'Đổ thêm nước sạch lên bàn cho loãng bớt rồi học tiếp', en: 'Pour clean water onto the desk to dilute it and continue' }, feedback: { vi: 'Một số hoá chất phản ứng mạnh với nước hoặc lan rộng hơn; luôn báo thầy cô xử lí đúng cách.', en: 'Some chemicals react with water or spread further; always let the teacher handle spills.' } }
             ],
-            explain: { vi: 'Tuyệt đối không nếm, không ngửi trực tiếp hay tự đun đốt hoá chất lạ; luôn báo cho thầy cô.', en: 'Never taste, directly sniff, or heat unknown chemicals; always inform your teacher.' } },
+            explain: { vi: 'Khi gặp chất lạ bị đổ, việc đầu tiên là không chạm vào, giữ khoảng cách và báo ngay cho thầy cô.', en: 'With an unknown spill, keep hands away and notify the teacher immediately.' } },
 
           { id: 'c6sb-p6', type: 'mcq', kind: 'explain',
-            prompt: { vi: 'Vì sao nói "một chất có thể có trong nhiều vật thể khác nhau"? Ví dụ nào đúng nhất?', en: 'Which example best shows that one substance can be found in many different objects?' },
+            prompt: { vi: 'Ví dụ nào cho thấy một chất có thể có trong nhiều vật thể khác nhau?', en: 'Which example shows that one substance can be in many different objects?' },
             options: [
-              { text: { vi: 'Nhôm có trong cái nồi, cái thìa và khung cửa', en: 'Aluminium is in pots, spoons, and window frames' }, correct: true, feedback: { vi: 'Chuẩn! Cùng một chất nhôm nhưng tạo nên nhiều vật thể quen thuộc khác nhau.', en: 'Right! The same substance (aluminium) makes up many different everyday objects.' } },
-              { text: { vi: 'Cốc nước chanh gồm nước, đường và nước cốt chanh', en: 'Lemonade contains water, sugar, and lemon juice' }, feedback: { vi: 'Ví dụ này minh hoạ điều ngược lại: một vật thể gồm nhiều chất.', en: 'That shows the reverse: one object made of several substances.' } },
-              { text: { vi: 'Giọt nước cất chỉ gồm một chất là nước', en: 'A drop of distilled water is just water' }, feedback: { vi: 'Ví dụ này chỉ nói về một vật thể tạo bởi một chất.', en: 'That only shows one object made of a single substance.' } },
-              { text: { vi: 'Đá vôi nung lên tạo thành vôi sống', en: 'Heating limestone forms quicklime' }, feedback: { vi: 'Đây là ví dụ về tính chất hoá học (biến đổi thành chất mới).', en: 'That illustrates a chemical property (forming a new substance).' } }
+              { text: { vi: 'Nước biển, nước mắm và mồ hôi đều có muối ăn', en: 'Sea water, fish sauce and sweat all contain salt' }, correct: true, feedback: { vi: 'Đúng. Một chất là muối ăn, có mặt ở ba nơi khác nhau.', en: 'Right. One substance, salt, is found in three different places.' } },
+              { text: { vi: 'Bát canh rau có nước, muối, rau và chút dầu ăn', en: 'A bowl of soup has water, salt, greens and some oil' }, feedback: { vi: 'Ở đây có mấy vật thể, mấy chất? Đề hỏi một chất ở nhiều vật thể.', en: 'How many objects and how many substances are here? The question asks for one substance in many objects.' } },
+              { text: { vi: 'Đôi đũa, cái bàn và cánh cửa đều ở trong nhà', en: 'Chopsticks, a table and a door are all in one house' }, feedback: { vi: 'Có nhiều vật thể thật, nhưng câu này đã nói tới chất nào chưa?', en: 'There are many objects, but does this name any substance?' } },
+              { text: { vi: 'Giọt nước cất chỉ gồm một chất duy nhất là nước', en: 'A drop of distilled water holds only water' }, feedback: { vi: 'Đó là một vật thể gồm một chất. Còn các vật thể khác đâu?', en: 'That is one object with one substance. Where are the other objects?' } }
             ],
-            explain: { vi: 'Một chất (như nhôm) có thể dùng để chế tạo nhiều vật thể khác nhau (nồi, thìa, khung cửa).', en: 'One substance (like aluminium) can be used in many different objects (pots, spoons, frames).' } }
+            explain: { vi: 'Muối ăn là một chất; nước biển, nước mắm, mồ hôi là những vật thể khác nhau cùng chứa nó.', en: 'Salt is one substance; sea water, fish sauce and sweat are different things that all contain it.' } }
         ]
       },
 
       apply: {
         intro: {
-          vi: 'Quan sát ngay góc bếp quen thuộc: những vật dụng và món ăn hằng ngày chứa đầy ví dụ về vật thể, chất và tính chất vật lí – hoá học.',
-          en: 'Look around a family kitchen: everyday utensils and cooking steps are full of objects, substances, and physical or chemical properties.'
+          vi: 'Quan sát 4 món đồ quen thuộc ở góc bếp dưới đây: cốc thuỷ tinh, chậu hành lá, muỗng nhôm và lọ đường trắng.',
+          en: 'Look at 4 everyday items in the kitchen below: a glass cup, a potted spring onion, an aluminium spoon, and a jar of white sugar.'
         },
         figure: {
           svg: figApply,
-          alt: { vi: 'Bốn ô đồ vật trong bếp: cốc thuỷ tinh, chậu hành lá đang mọc, muỗng nhôm dẫn nhiệt, đường thắng màu nâu.', en: 'Four kitchen items: glass cup, growing potted spring onion, heat-conducting aluminium spoon, caramelising brown sugar.' }
+          alt: { vi: 'Bốn đồ vật trong bếp: cốc thuỷ tinh, chậu hành lá, muỗng nhôm và lọ đường trắng.', en: 'Four kitchen items: a glass cup, a potted spring onion, an aluminium spoon, and a jar of white sugar.' }
         },
         questions: [
           { id: 'c6sb-a1', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Nhìn 4 món trong hình góc bếp ở trên, món nào là vật sống?', en: 'Looking at the 4 kitchen items above, which one is a living thing?' },
+            prompt: { vi: 'Trong 4 món ở hình góc bếp trên, món nào có một phần là vật sống và một phần là vật thể nhân tạo?', en: 'Among the 4 kitchen items above, which one has a living part and a man-made part?' },
             options: [
-              { text: { vi: 'Chậu hành lá đang mọc', en: 'Growing potted spring onion' }, correct: true, feedback: { vi: 'Đúng rồi! Cây hành lá (thực vật) trao đổi chất và lớn lên mỗi ngày nên là vật sống.', en: 'Right! The spring onion plant exchanges matter and grows each day, so it is living.' } },
-              { text: { vi: 'Cốc thuỷ tinh', en: 'Glass cup' }, feedback: { vi: 'Cốc thuỷ tinh là vật thể nhân tạo và là vật không sống.', en: 'A glass cup is man-made and non-living.' } },
-              { text: { vi: 'Muỗng nhôm', en: 'Aluminium spoon' }, feedback: { vi: 'Muỗng nhôm là vật thể nhân tạo, vật không sống.', en: 'An aluminium spoon is man-made and non-living.' } },
-              { text: { vi: 'Đường trắng', en: 'White sugar' }, feedback: { vi: 'Đường là chất, không có khả năng lớn lên hay sinh sản.', en: 'Sugar is a substance and cannot grow or reproduce.' } }
+              { text: { vi: 'Chậu hành lá, gồm cây hành và cái chậu', en: 'The potted onion: the plant and its pot' }, correct: true, feedback: { vi: 'Đúng. Cây hành lớn lên mỗi ngày; cái chậu do con người làm và không lớn lên.', en: 'Right. The onion plant grows every day; people made the pot, and it does not grow.' } },
+              { text: { vi: 'Lọ đường trắng, gồm đường mía và cái lọ', en: 'The sugar jar: cane sugar and its jar' }, feedback: { vi: 'Cây mía là vật sống. Nhưng hạt đường có lớn lên hay sinh sản không?', en: 'Sugar cane is living. But do sugar grains grow or reproduce?' } },
+              { text: { vi: 'Muỗng nhôm, gồm lòng muỗng và cái cán', en: 'The aluminium spoon: bowl and handle' }, feedback: { vi: 'Hai phần này đều do người làm. Phần nào lớn lên được?', en: 'People made both parts. Which one can grow?' } },
+              { text: { vi: 'Cốc thuỷ tinh, gồm thành cốc và đáy cốc', en: 'The glass cup: its sides and its base' }, feedback: { vi: 'Thành cốc và đáy cốc có trao đổi chất hay sinh sản không?', en: 'Do the sides or the base exchange matter or reproduce?' } }
             ],
             explain: { vi: 'Cây hành lá là thực vật, có trao đổi chất và sinh trưởng nên là vật sống.', en: 'Spring onion is a living plant that grows and exchanges matter.' } },
 
           { id: 'c6sb-a2', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Khi mẹ thắng đường làm "nước hàng" kho cá (đun đường trắng chuyển sang màu nâu sẫm, có mùi thơm và vị hơi đắng), đó là tính chất nào của đường?', en: 'When caramelising white sugar for braised fish (it turns dark brown with a new aroma and slightly bitter taste), which property of sugar is shown?' },
+            prompt: { vi: 'Khi bố mẹ thắng đường làm "nước hàng" kho cá (chỉ người lớn làm vì đường nóng dễ bỏng nặng), đường trắng chuyển nâu sẫm, có mùi thơm và vị hơi đắng. Vì sao biết đây là biến đổi hoá học?', en: 'When an adult caramelises sugar for braised fish (adults only, as hot sugar causes severe burns), white sugar turns dark brown with a new aroma and bitter taste. Why is this chemical?' },
             options: [
-              { text: { vi: 'Tính chất hoá học', en: 'Chemical property' }, correct: true, feedback: { vi: 'Chuẩn! Đường đã biến đổi thành chất mới có màu nâu, mùi và vị khác hẳn đường trắng.', en: 'Spot on! Sugar changed into new substances with a dark colour, new aroma, and bitter taste.' } },
-              { text: { vi: 'Tính chất vật lí', en: 'Physical property' }, feedback: { vi: 'Nếu chỉ đổi thể hay hoà tan thì vẫn trắng và ngọt như cũ; ở đây đã sinh ra chất mới.', en: 'A physical change would keep it white and sweet; here new substances formed.' } },
-              { text: { vi: 'Chỉ là sự bay hơi', en: 'Just evaporation' }, feedback: { vi: 'Bay hơi là chuyển thể lỏng sang hơi; đường thắng bị phân huỷ tạo chất mới.', en: 'Evaporation is liquid to vapour; caramelising decomposes sugar into new substances.' } },
-              { text: { vi: 'Chỉ là sự hoà tan', en: 'Just dissolving' }, feedback: { vi: 'Hoà tan đường vào nước giữ nguyên chất đường, không chuyển màu nâu đắng.', en: 'Dissolving sugar in water leaves sugar unchanged and sweet.' } }
+              { text: { vi: 'Đường đã phân huỷ thành chất mới khác màu, mùi, vị', en: 'Sugar decomposed into new substances with new traits' }, correct: true, feedback: { vi: 'Chuẩn! Khi đun nóng, đường bị phân huỷ tạo ra các chất mới có màu nâu, mùi và vị khác hẳn đường trắng ban đầu.', en: 'Spot on! Heating decomposes sugar into new substances with a dark colour, new aroma, and bitter taste.' } },
+              { text: { vi: 'Đường chỉ chảy lỏng ra rồi nguội lại như ban đầu', en: 'Sugar only melted and cools back to white sugar' }, feedback: { vi: 'Nếu chỉ nóng chảy thì nguội lại vẫn là đường trắng ngọt; nước hàng có màu, mùi, vị mới nên không phải chỉ chảy lỏng.', en: 'If it only melted, it would still be white and sweet; caramel has new colour, aroma, and taste.' } },
+              { text: { vi: 'Mọi chất hễ đem đun nóng đều biến thành chất mới', en: 'Every heated substance always forms a new substance' }, feedback: { vi: 'Không đúng: đun nóng nước hay làm chảy bơ chỉ đổi thể chứ không tạo chất mới.', en: 'False: heating water or melting butter only changes state without making a new substance.' } },
+              { text: { vi: 'Đường chỉ hoà tan vào hơi nước bay lên trong nồi nóng', en: 'Sugar simply dissolved into steam inside the hot skillet' }, feedback: { vi: 'Hoà tan đường vào nước vẫn giữ nguyên vị ngọt và màu trong suốt, không biến thành nâu đắng.', en: 'Dissolving sugar keeps it sweet and clear; it does not turn dark brown and bitter.' } }
             ],
-            explain: { vi: 'Thắng đường làm đường biến đổi thành chất mới màu nâu sẫm, thể hiện tính chất hoá học.', en: 'Caramelising turns sugar into new dark-brown substances, showing a chemical property.' } },
+            explain: { vi: 'Thắng đường làm đường phân huỷ tạo ra chất mới màu nâu sẫm, khác hẳn đường trắng nên là biến đổi hoá học (chỉ người lớn thực hiện vì đường nóng dễ gây bỏng nặng).', en: 'Caramelising decomposes sugar into new dark-brown substances, making it a chemical change (adults only, as hot sugar causes severe burns).' } },
 
           { id: 'c6sb-a3', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Múc canh nóng bằng muỗng nhôm thấy cán muỗng nóng lên rất nhanh. Hiện tượng dẫn nhiệt này thể hiện tính chất nào của nhôm?', en: 'Stirring hot soup with an aluminium spoon makes the handle warm up quickly. Which property of aluminium is this?' },
+            prompt: { vi: 'Múc canh nóng bằng muỗng nhôm thấy cán muỗng nóng lên rất nhanh, nhưng khi để nguội muỗng vẫn sáng xám và cứng y như cũ. Điều này cho thấy gì về nhôm?', en: 'Stirring hot soup with an aluminium spoon warms the handle fast, yet once cool the spoon is still grey and hard as before. What does this show about aluminium?' },
             options: [
-              { text: { vi: 'Tính chất vật lí', en: 'Physical property' }, correct: true, feedback: { vi: 'Chính xác! Tính dẫn nhiệt không làm nhôm biến thành chất khác nên là tính chất vật lí.', en: 'Exact! Conducting heat does not turn aluminium into a new substance, so it is physical.' } },
-              { text: { vi: 'Tính chất hoá học', en: 'Chemical property' }, feedback: { vi: 'Muỗng nhôm nóng lên nhưng vẫn là nhôm, không tạo chất mới.', en: 'The spoon gets hot, yet it is still aluminium with no new substance.' } },
-              { text: { vi: 'Sự phân huỷ chất', en: 'Decomposition' }, feedback: { vi: 'Nhôm không bị phân huỷ thành chất khác khi tiếp xúc canh nóng.', en: 'Aluminium does not decompose in hot soup.' } },
-              { text: { vi: 'Sự gỉ sét kim loại', en: 'Metal rusting' }, feedback: { vi: 'Gỉ sét tạo chất mới ở bề mặt sắt, còn dẫn nhiệt chỉ là truyền nhiệt qua kim loại.', en: 'Rusting forms a new substance; conduction simply transfers heat.' } }
+              { text: { vi: 'Nhôm dẫn nhiệt tốt và không biến thành chất mới', en: 'Aluminium conducts heat with no new substance formed' }, correct: true, feedback: { vi: 'Chính xác! Tính dẫn nhiệt không làm nhôm biến thành chất khác nên thuộc tính chất vật lí.', en: 'Exact! Conducting heat does not turn aluminium into another substance, so it is a physical property.' } },
+              { text: { vi: 'Nhôm đã biến đổi hoá học rồi tự hồi lại khi nguội', en: 'Aluminium changed into a new substance and reverted cool' }, feedback: { vi: 'Nhôm không hề tạo chất mới trong canh nóng; nó chỉ truyền nhiệt từ đầu muỗng lên cán.', en: 'Aluminium never formed a new substance; it simply transferred heat along the handle.' } },
+              { text: { vi: 'Cán muỗng nóng lên do nhôm bị gỉ sét trong canh', en: 'The handle heated up because aluminium rusted in soup' }, feedback: { vi: 'Nếu bị biến đổi thành chất mới như gỉ sét thì bề mặt đã đổi màu và xốp đi, không còn sáng cứng như cũ.', en: 'Rusting creates a flaky new substance; here the spoon stays unchanged.' } },
+              { text: { vi: 'Nhôm bị phân huỷ một phần khi gặp nước canh nóng', en: 'Aluminium partly decomposed upon touching hot soup' }, feedback: { vi: 'Nhôm không bị phân huỷ trong nước canh nóng; nhiệt độ canh chỉ truyền qua kim loại.', en: 'Aluminium does not decompose in hot soup; heat merely conducts through the metal.' } }
             ],
-            explain: { vi: 'Tính dẫn nhiệt không tạo chất mới nên là tính chất vật lí của nhôm.', en: 'Thermal conductivity forms no new substance, so it is a physical property of aluminium.' } }
+            explain: { vi: 'Tính dẫn nhiệt không tạo ra chất mới nên là tính chất vật lí của nhôm.', en: 'Thermal conductivity forms no new substance, so it is a physical property of aluminium.' } }
         ],
         mission: {
           vi: 'Cùng bố mẹ chọn 5 đồ vật an toàn trong phòng bếp (ví dụ: cốc thuỷ tinh, muỗng inox, muối ăn, hạt gạo, chậu cây gia vị). Ghi nhanh mỗi món là vật thể tự nhiên hay nhân tạo, vật sống hay không sống, và kể tên 1–2 chất tạo nên nó.',

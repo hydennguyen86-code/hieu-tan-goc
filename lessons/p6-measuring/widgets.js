@@ -4,6 +4,8 @@
  * The child types the GHĐ (largest number written on the tool), the ĐCNN (the size of one division) and the reading.
  * Drawing rule: every mark is drawn at   start + k x (length / number of gaps)   so the gaps are equal, the last number
  * written is the GHĐ, and the reading sits on mark k exactly (the model and the drawing use the same scale object).
+ * A tool whose worked answer has been opened ("Xem cách đọc") never counts any more, also after switching tools and coming back:
+ * the child has to read another tool alone. "Dụng cụ khác" always brings a tool with another range or division.
  * Pure model: KL.widgets['p6-measuring/read-tool'].model (no DOM, unit-tested).
  */
 (function (root) {
@@ -11,20 +13,22 @@
   var KL = root.KL;
 
   /* The tools. min/max/step/label in the tool unit; label = the gap between two numbers written on the tool.
-   * Every option keeps at most 70 gaps so the marks stay at least about 4.5 px apart in the 400-wide drawing. */
+   * Every option keeps at most 70 gaps so the marks stay at least about 4.4 px apart in the 400-wide drawing,
+   * and the written numbers stand at least 7 px apart (the app's bold font: about 0.62 of the type size per character).
+   * No option is the ruler, dial or thermometer of a question of the lesson (c-ruler 0–20/0.5/2, c-dial 0–500/10/100, p-dcnn 2 °C in 5 gaps). */
   var TOOLS = {
     ruler: { unit: 'cm', name: { vi: 'Thước', en: 'Ruler' }, end: { vi: 'đầu băng giấy', en: 'the end of the paper strip' },
       options: [
         { min: 0, max: 10, step: 0.2, label: 1 },
         { min: 0, max: 10, step: 0.5, label: 1 },
-        { min: 0, max: 15, step: 0.5, label: 1 },
-        { min: 0, max: 20, step: 0.5, label: 2 },
-        { min: 0, max: 20, step: 1, label: 2 },
+        { min: 0, max: 15, step: 0.5, label: 5 },
+        { min: 0, max: 25, step: 0.5, label: 5 },
+        { min: 0, max: 20, step: 1, label: 5 },
         { min: 0, max: 30, step: 1, label: 5 }
       ] },
     scale: { unit: 'g', name: { vi: 'Cân đồng hồ', en: 'Dial scale' }, end: { vi: 'đầu kim', en: 'the tip of the needle' },
       options: [
-        { min: 0, max: 500, step: 10, label: 100 },
+        { min: 0, max: 3000, step: 100, label: 500 },
         { min: 0, max: 500, step: 20, label: 100 },
         { min: 0, max: 1000, step: 20, label: 200 },
         { min: 0, max: 1000, step: 50, label: 200 },
@@ -33,9 +37,9 @@
     thermo: { unit: '°C', name: { vi: 'Nhiệt kế', en: 'Thermometer' }, end: { vi: 'đầu cột chất lỏng', en: 'the top of the liquid column' },
       options: [
         { min: 35, max: 42, step: 0.1, label: 1, medical: true },
-        { min: -20, max: 50, step: 1, label: 10 },
-        { min: 0, max: 100, step: 2, label: 10 },
-        { min: -10, max: 110, step: 2, label: 10 }
+        { min: -10, max: 50, step: 1, label: 10 },
+        { min: 0, max: 100, step: 5, label: 20 },
+        { min: -20, max: 100, step: 5, label: 20 }
       ] }
   };
   var KINDS = ['ruler', 'scale', 'thermo'];
@@ -103,6 +107,14 @@
       sc.value = round(o.min + k * o.step, decimals(o.step));
       return sc;
     },
+    /** Name of one drawn tool with its reading: two seeds that draw the very same picture get the same name. */
+    toolKey: function (sc) { return [sc.kind, sc.min, sc.max, sc.step, sc.label, sc.mark].join('|'); },
+    /** The next seed whose tool has another range or division, and is not one of the tools in `seen` (names from toolKey). */
+    nextSeed: function (kind, seed, seen) {
+      var a = model.scale(kind, seed), s = seed, b;
+      do { s++; b = model.scale(kind, s); } while ((a.min === b.min && a.max === b.max && a.step === b.step) || (seen && seen[model.toolKey(b)] && s < seed + 500));
+      return s;
+    },
     /** The reading as a number and as text in both languages. */
     readsAs: function (sc) {
       var k = decimals(sc.step);
@@ -155,7 +167,7 @@
   /* ---------------- the widget ---------------- */
   function readTool(host, ctx) {
     var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
-    var st = { kind: 'ruler', seed: { ruler: 0, scale: 0, thermo: 0 }, tries: 0, solved: false };
+    var st = { kind: 'ruler', seed: { ruler: 0, scale: 0, thermo: 0 }, shown: {}, counted: {} };
     var sc = model.scale(st.kind, 0);
     var W = 400;
     KL.ui.addStyle('p6-measuring', '.ms6 .kl-svg{max-width:520px;display:block;margin:0 auto}' +
@@ -172,12 +184,11 @@
     var msg = h('div.wk-msg.ms6-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
 
     var segBox = h('div.wk-seg', { role: 'group', 'data-role': 'kind' });
-    function drawSeg() {
-      KL.ui.clear(segBox);
-      KINDS.forEach(function (k) {
-        segBox.appendChild(h('button', { type: 'button', 'aria-pressed': st.kind === k ? 'true' : 'false', 'data-value': k,
-          onclick: function () { st.kind = k; fresh(); } }, bi(TOOLS[k].name)));
-      });
+    var seg = KINDS.map(function (k) {
+      return segBox.appendChild(h('button', { type: 'button', 'data-value': k, onclick: function () { st.kind = k; fresh(); } }, bi(TOOLS[k].name)));
+    });
+    function drawSeg() {   // the buttons stay, so a child using the keyboard keeps the focus
+      KINDS.forEach(function (k, i) { seg[i].setAttribute('aria-pressed', st.kind === k ? 'true' : 'false'); });
     }
     function field(role, label) {
       var input = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'data-role': role, 'aria-label': KL.i18n.plain(label),
@@ -190,7 +201,7 @@
     var fVal = field('value', { vi: 'Số đo', en: 'Reading' });
     var checkBtn = h('button.wk-btn', { type: 'button', 'data-role': 'check', onclick: check }, bi({ vi: 'Kiểm tra', en: 'Check' }));
     var showBtn = h('button.wk-btn', { type: 'button', 'data-role': 'show', onclick: show }, bi({ vi: 'Xem cách đọc', en: 'Show how to read it' }));
-    var newBtn = h('button.wk-btn', { type: 'button', 'data-role': 'new', onclick: function () { st.seed[st.kind]++; fresh(); } }, bi({ vi: 'Dụng cụ khác', en: 'Another tool' }));
+    var newBtn = h('button.wk-btn', { type: 'button', 'data-role': 'new', onclick: function () { st.seed[st.kind] = model.nextSeed(st.kind, st.seed[st.kind], st.shown); fresh(); } }, bi({ vi: 'Dụng cụ khác', en: 'Another tool' }));
 
     wrap.appendChild(h('div.wk-controls', null, [h('div.wk-group', null, [bi({ vi: 'Chọn dụng cụ', en: 'Pick a tool' }, 'span', 'wk-label'), segBox])]));
     wrap.appendChild(svg);
@@ -204,7 +215,6 @@
     }
     function fresh() {
       sc = model.scale(st.kind, st.seed[st.kind]);
-      st.tries = 0; st.solved = false;
       [fMax, fStep, fVal].forEach(function (f) { f.input.value = ''; f.input.className = ''; f.unit.textContent = sc.unit; });
       drawSeg(); draw();
       var t = TOOLS[sc.kind];
@@ -240,25 +250,28 @@
       var r = model.checkReading(sc, { max: fMax.input.value, step: fStep.input.value, value: fVal.input.value });
       mark(fMax, r.max.ok); mark(fStep, r.step.ok); mark(fVal, r.value.ok);
       if (r.ok) {
-        if (!st.solved) { st.solved = true; if (ctx && ctx.done) ctx.done(sc.kind); }
         var R = model.readsAs(sc);
-        say([{ vi: 'Đúng cả ba! Số đo là ' + R.vi + '. Bấm "Dụng cụ khác" để thử tiếp.', en: 'All three right! The reading is ' + R.en + '. Press "Another tool" to try again.' }]);
+        if (st.shown[model.toolKey(sc)]) {   // the answer was on the screen: true, but not the child's own reading
+          say([{ vi: 'Ba số khớp với lời giải mẫu nên chưa tính. Bấm “Dụng cụ khác” rồi tự đọc nhé.', en: 'The three numbers match the worked example, so this does not count. Press “Another tool” and read that one yourself.' }]);
+          return;
+        }
+        if (!st.counted[model.toolKey(sc)]) { st.counted[model.toolKey(sc)] = true; if (ctx && ctx.done) ctx.done(sc.kind); }
+        say([{ vi: 'Đúng cả ba! Số đo là ' + R.vi + '. Bấm “Dụng cụ khác” để thử tiếp.', en: 'All three right! The reading is ' + R.en + '. Press “Another tool” to try again.' }]);
         return;
       }
-      st.tries++;
       say(['max', 'step', 'value'].map(function (k) { return WHY[k][r[k].why]; }));
     }
     function show() {
       var t = TOOLS[sc.kind];
-      say([model.solution(sc), { vi: 'Đọc ở ' + t.end.vi + ', mắt nhìn vuông góc với vạch chia.', en: 'Read at ' + t.end.en + ', with your eye square to the scale.' }]);
+      st.shown[model.toolKey(sc)] = true;
+      say([{ vi: 'Đây là lời giải mẫu. Bấm “Dụng cụ khác” rồi tự đọc nhé.', en: 'This is a worked example. Press “Another tool” and read that one yourself.' }, model.solution(sc), { vi: 'Đọc ở ' + t.end.vi + ', mắt nhìn vuông góc với vạch chia.', en: 'Read at ' + t.end.en + ', with your eye square to the scale.' }]);
     }
 
     /* ---- drawing ---- */
     var INK = '#1e293b', RED = '#dc2626';
     function text(x, y, s, opts) {
       opts = opts || {};
-      return el('text', { x: x, y: y, 'text-anchor': opts.anchor || 'middle', 'font-size': opts.size || 18, 'font-weight': opts.weight || 800, fill: opts.fill || INK, text: s,
-        stroke: opts.halo ? '#fff' : null, 'stroke-width': opts.halo ? 5 : null, 'paint-order': opts.halo ? 'stroke' : null });
+      return el('text', { x: x, y: y, 'text-anchor': opts.anchor || 'middle', 'font-size': opts.size || 23, 'font-weight': opts.weight || 800, fill: opts.fill || INK, text: s });
     }
     function add(n) { svg.appendChild(n); return n; }
     /* horizontal scale: marks hang down from y, x from x0 to x0 + len */
@@ -267,55 +280,60 @@
       for (var i = 0; i <= n; i++) {
         var x = +(x0 + len * i / n).toFixed(2), big = i % per === 0, mid = !big && half && i % half === 0;
         add(el('line', { x1: x, y1: y, x2: x, y2: y + (big ? 26 : mid ? 18 : 11), stroke: INK, 'stroke-width': big ? 2 : 1.4, 'data-v': String(round(sc.min + i * sc.step, k)), class: 'tick' }));
-        if (big) add(text(x, y + 46, model.fmt(sc.min + i * sc.step, 'vi')));
+        if (big) add(text(x, y + 50, model.fmt(sc.min + i * sc.step, 'vi')));
       }
     }
     function drawRuler() {
-      var x0 = 26, len = 320, n = model.gaps(sc);
+      var x0 = 26, len = 310, n = model.gaps(sc);
       svg.setAttribute('viewBox', '0 0 400 190');
       var xv = +(x0 + len * sc.mark / n).toFixed(2);
       add(el('rect', { x: 0, y: 0, width: 400, height: 190, rx: 16, fill: '#f8fafc' }));
       /* the strip to measure: left end on mark 0, right end on the reading */
       add(el('rect', { x: x0, y: 40, width: +(xv - x0).toFixed(2), height: 26, rx: 3, fill: '#a7f3d0', stroke: '#047857', 'stroke-width': 2, 'data-role': 'strip', 'data-v': String(sc.value) }));
       add(el('line', { x1: xv, y1: 30, x2: xv, y2: 92, stroke: RED, 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
-      add(el('rect', { x: 14, y: 70, width: 378, height: 80, rx: 6, fill: '#fde68a', stroke: '#a16207', 'stroke-width': 2.5 }));
+      add(el('rect', { x: 8, y: 70, width: 388, height: 80, rx: 6, fill: '#fde68a', stroke: '#a16207', 'stroke-width': 2.5 }));
       hScale(x0, len, 70);
-      add(text(375, 116, sc.unit, { anchor: 'middle' }));
+      add(text(373, 120, sc.unit));
     }
     function drawThermo() {
-      var x0 = 60, len = 316, n = model.gaps(sc);
-      svg.setAttribute('viewBox', '0 0 400 150');
+      var x0 = 64, len = 300, n = model.gaps(sc);
+      svg.setAttribute('viewBox', '0 0 400 160');
       var xv = +(x0 + len * sc.mark / n).toFixed(2);
-      add(el('rect', { x: 0, y: 0, width: 400, height: 150, rx: 16, fill: '#f8fafc' }));
-      add(el('rect', { x: 12, y: 24, width: 380, height: 112, rx: 14, fill: '#fff', stroke: '#94a3b8', 'stroke-width': 2 }));
+      add(el('rect', { x: 0, y: 0, width: 400, height: 160, rx: 16, fill: '#f8fafc' }));
+      add(el('rect', { x: 6, y: 8, width: 388, height: 142, rx: 14, fill: '#fff', stroke: '#94a3b8', 'stroke-width': 2 }));
       /* glass tube and bulb, liquid from the bulb to the reading */
       add(el('rect', { x: 34, y: 54, width: 352, height: 14, rx: 7, fill: '#f1f5f9', stroke: '#64748b', 'stroke-width': 2 }));
       add(el('rect', { x: 34, y: 57, width: +(xv - 34).toFixed(2), height: 8, fill: RED, 'data-role': 'liquid', 'data-v': String(sc.value) }));
       add(el('circle', { cx: 32, cy: 61, r: 14, fill: RED, stroke: '#64748b', 'stroke-width': 2 }));
       hScale(x0, len, 72);
-      add(text(384, 46, '°C', { anchor: 'end' }));
+      add(text(376, 40, '°C', { anchor: 'end' }));
+    }
+    /* Centre of a number written outside the dial on the ray of its mark: as near as possible, but clear of the rim. */
+    function outside(cx, cy, r, deg, s) {
+      var hw = s.length * 0.62 * 23 / 2, hh = 0.47 * 23, a = deg * Math.PI / 180, d = r, x, y;
+      do { d++; x = Math.sin(a) * d; y = -Math.cos(a) * d; } while (Math.hypot(Math.max(0, Math.abs(x) - hw), Math.max(0, Math.abs(y) - hh)) < r + 10);
+      return { x: round(cx + x, 2), y: round(cy + y + 0.27 * 23, 2) };
     }
     function drawScale() {
-      var cx = 200, cy = 160, r = 104;
-      svg.setAttribute('viewBox', '0 0 400 280');
-      add(el('rect', { x: 0, y: 0, width: 400, height: 280, rx: 16, fill: '#f8fafc' }));
-      /* pan with a bag of rice on it, body, dial face */
+      var cx = 200, cy = 184, r = 88;
+      svg.setAttribute('viewBox', '0 0 400 304');
+      add(el('rect', { x: 0, y: 0, width: 400, height: 304, rx: 16, fill: '#f8fafc' }));
+      /* pan with a bag of rice on it, body, dial face; the numbers stand outside the ring so the needle never covers one */
       add(el('path', { d: 'M168,30 Q170,4 200,4 Q230,4 232,30 Z', fill: '#fcd34d', stroke: '#a16207', 'stroke-width': 2 }));
       add(el('rect', { x: 120, y: 30, width: 160, height: 10, rx: 4, fill: '#94a3b8', stroke: '#475569', 'stroke-width': 2 }));
-      add(el('rect', { x: 192, y: 40, width: 16, height: 16, fill: '#475569' }));
-      add(el('rect', { x: 80, y: 50, width: 240, height: 224, rx: 26, fill: '#e2e8f0', stroke: '#475569', 'stroke-width': 2.5 }));
-      add(el('circle', { cx: cx, cy: cy, r: r + 6, fill: '#fff', stroke: '#475569', 'stroke-width': 2.5 }));
-      var n = model.gaps(sc), per = Math.round(sc.label / sc.step), half = per % 2 === 0 ? per / 2 : 0, k = model.decimals(sc.step), labels = [];
+      add(el('rect', { x: 192, y: 40, width: 16, height: 14, fill: '#475569' }));
+      add(el('rect', { x: 20, y: 54, width: 360, height: 240, rx: 26, fill: '#e2e8f0', stroke: '#475569', 'stroke-width': 2.5 }));
+      add(el('circle', { cx: cx, cy: cy, r: r + 3, fill: '#fff', stroke: '#475569', 'stroke-width': 2.5 }));
+      var n = model.gaps(sc), per = Math.round(sc.label / sc.step), half = per % 2 === 0 ? per / 2 : 0, k = model.decimals(sc.step);
       for (var i = 0; i <= n; i++) {
         var v = round(sc.min + i * sc.step, k), deg = -135 + 270 * i / n, big = i % per === 0, mid = !big && half && i % half === 0;
         var p1 = S.onCircle(cx, cy, r, deg), p2 = S.onCircle(cx, cy, r - (big ? 18 : mid ? 13 : 8), deg);
         add(el('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: INK, 'stroke-width': big ? 2.2 : 1.4, 'data-v': String(v), class: 'tick' }));
-        if (big) { var pl = S.onCircle(cx, cy, r - 38, deg); labels.push(text(pl.x, pl.y + 6, model.fmt(v, 'vi'), { size: 18, halo: true })); }
+        if (big) { var t = model.fmt(v, 'vi'), pl = outside(cx, cy, r, deg, t); add(text(pl.x, pl.y, t)); }
       }
-      add(text(cx, cy + 58, 'g', { size: 18 }));
-      var tip = S.onCircle(cx, cy, r - 4, model.angle(sc, sc.value)), tail = S.onCircle(cx, cy, 16, model.angle(sc, sc.value) + 180);
+      add(text(cx, cy + 62, 'g'));
+      var tip = S.onCircle(cx, cy, r - 4, model.angle(sc, sc.value)), tail = S.onCircle(cx, cy, 14, model.angle(sc, sc.value) + 180);
       add(el('line', { x1: tail.x, y1: tail.y, x2: tip.x, y2: tip.y, stroke: RED, 'stroke-width': 3, 'stroke-linecap': 'round', 'data-role': 'needle', 'data-v': String(sc.value) }));
-      labels.forEach(add);
       add(el('circle', { cx: cx, cy: cy, r: 7, fill: RED }));
     }
     function draw() {
