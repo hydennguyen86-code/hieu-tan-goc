@@ -2,13 +2,28 @@
  * Facts from the SGK (Kết nối tri thức): air by volume about 78% nitrogen, 21% oxygen, 1% carbon dioxide, water vapour and
  * other gases; oxygen is a colourless, odourless, tasteless gas, slightly soluble in water, liquefies at −183 °C;
  * oxygen supports burning and life; causes, harms and protection of air pollution.
+ * Checked 24/12/2026: oxygen under a covered candle falls from about 21% to 14-16% when the flame dies, so most of it is left
+ * (https://edu.rsc.org/in-search-of-more-solutions/the-candle-in-the-bell-jar/605.article, https://doi.org/10.1021/ed080p302);
+ * rotten-egg gas rises from hot springs (https://www.usgs.gov/observatories/yvo/news/are-yellowstones-gases-dangerous);
+ * fish gulp at the surface when dissolved oxygen is low (https://pubs.nmsu.edu/_w/W105/index.html).
  * The jar, the 100-square grid and the pie are drawn by the lab's own model (lessons/c6-oxygen-air/widgets.js), so pictures
  * and lab match. Counting classes: <rect class="cell nitrogen|oxygen|other">, <path class="slice ..." data-percent>,
  * <rect class="jar-water" data-rise>, <path class="mark">, <path class="flame">, <path class="smoke">.
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow, onCircle = KL.svg.onCircle;
+  var KL = root.KL, card = KL.svg.card, arrow = KL.svg.arrow, onCircle = KL.svg.onCircle;
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var sz = Math.max(23, o.size || 23), enSz = Math.max(18, Math.round(sz * 0.8));
+    var fill = o.fill || INK, anc = o.anchor || 'middle', w = o.weight || 800;
+    if (vi === en) {
+      return '<text x="' + x + '" y="' + y + '" text-anchor="' + anc + '" font-size="' + sz + '" font-weight="' + w + '" fill="' + fill + '">' + vi + '</text>';
+    }
+    var gap = Math.ceil(sz * 1.15);
+    return '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anc + '" font-size="' + sz + '" font-weight="' + w + '" fill="' + fill + '">' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + gap) + '" text-anchor="' + anc + '" font-size="' + enSz + '" font-weight="600" fill="' + MUTED + '">' + en + '</text></g>';
+  }
   var M = KL.widgets['c6-oxygen-air/air-lab'].model;
   var INK = '#1e293b', MUTED = '#64748b', GREEN = '#15803d', RED = '#dc2626', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9';
   var F = M.FILL;
@@ -111,59 +126,91 @@
   /* ---------- the candle-and-glass experiment ---------- */
   var picHook = card(at(14, 8, 0.8, jar({ covered: true, lit: true })) + at(210, 8, 0.8, jar({ covered: true, lit: false, rise: 0.2 })) +
     arrow(186, 80, 214, 80, MUTED, 4) +
-    T(102, 192, 'lúc đầu', 'at first', L(20)) + T(298, 192, 'nến tắt: còn gì?', 'out: what is left?', L(20, RED)), 230);
+    T(102, 194, 'lúc đầu', 'at first') + T(298, 194, 'nến tắt', 'candle out', L(23, RED)), 234);
 
-  var picA1 = card(at(8, 10, 1, jar({ covered: true, lit: true })) +
-    T(318, 52, 'cốc úp', 'upturned glass', L(20)) + arrow(272, 56, 166, 60, MUTED, 4) +
-    T(318, 168, 'nước vôi trong', 'limewater', L(20, BLUE)) + arrow(258, 176, 210, 180, MUTED, 4), 220);
-  var picA2 = card(at(8, 10, 1, jar({ covered: true, lit: true, rise: 0.1 })) +
-    T(320, 52, 'oxygen giảm dần', 'oxygen runs low', L(18, ORANGE)) + arrow(256, 62, 140, 82, MUTED, 4) +
-    T(322, 112, 'nước dâng dần', 'water slowly rises', L(18, BLUE)) + arrow(264, 152, 162, 150, MUTED, 4), 220);
+  /* the jar at 0.9: glass walls x = 73 and 145, basin 10..208, basin water y = 146.6, glass top y = 11.6 */
+  function jarA(opts) { return at(10, 8, 0.9, jar(opts)); }
+  var picA1 = card(jarA({ covered: true, lit: true }) +
+    T(306, 58, 'cốc úp', 'upturned glass') + arrow(250, 50, 154, 54, MUTED, 4) +
+    T(110, 216, 'nước vôi trong', 'limewater', L(23, BLUE)), 256);
+  var picA2 = card(jarA({ covered: true, lit: true, rise: 0.1 }) +
+    T(308, 52, 'bớt oxygen', 'less oxygen', L(23, ORANGE)) + arrow(226, 46, 130, 64, MUTED, 4) +
+    T(308, 122, 'nước dâng', 'water rises', L(23, BLUE)) + arrow(232, 118, 140, 138, MUTED, 4), 206);
   /* the glass is 150 high inside, so 1/5 of it is 30: the water line sits on the first of the 4 marks */
-  var picA3 = card(at(8, 10, 1, jar({ covered: true, lit: false, rise: 0.2, marks: true })) +
-    '<path d="M164,134 L174,134 L174,164 L164,164" fill="none" stroke="' + BLUE + '" stroke-width="3"/>' + T(182, 158, '1/5', '1/5', { size: 24, weight: 800, fill: BLUE, anchor: 'start' }) +
-    T(318, 52, 'nến tắt', 'candle out', L(20, RED)) + arrow(268, 56, 140, 66, MUTED, 4) +
-    T(318, 140, 'nước dừng lại', 'water stops', L(20, BLUE)), 220);
-  var picA4 = card(at(8, 10, 1, jar({ covered: true, lit: false, rise: 0.2, marks: true })) +
-    '<path d="M164,16 L174,16 L174,132 L164,132" fill="none" stroke="' + INK + '" stroke-width="3"/>' + T(182, 82, '4/5', '4/5', { size: 24, weight: 800, fill: INK, anchor: 'start' }) +
-    T(318, 60, 'vẫn còn khí', 'still gas', L(20)) + T(318, 120, 'chủ yếu', 'mostly', L(20, BLUE)) + T(318, 168, 'nitrogen', 'nitrogen', L(22, BLUE)), 220);
+  var picA3 = card(jarA({ covered: true, lit: false, rise: 0.2, marks: true }) +
+    '<path d="M151,119.6 L160,119.6 L160,146.6 L151,146.6 M160,133 L216,133" fill="none" stroke="' + BLUE + '" stroke-width="3"/>' + T(224, 141, '1/5', '1/5', { size: 24, fill: BLUE, anchor: 'start' }) +
+    T(306, 52, 'nến tắt', 'candle out', L(23, RED)) + arrow(244, 44, 130, 58, MUTED, 4) +
+    T(160, 216, 'nước dâng khoảng 1/5', 'water up about 1/5', L(23, BLUE)), 256);
+  var picA4 = card(jarA({ covered: true, lit: false, rise: 0.2, marks: true }) +
+    '<path d="M151,13 L160,13 L160,118 L151,118" fill="none" stroke="' + INK + '" stroke-width="3"/>' + T(168, 74, '4/5', '4/5', { size: 24, fill: INK, anchor: 'start' }) +
+    T(306, 42, 'vẫn còn khí', 'still gas') + T(306, 110, 'nitrogen', 'nitrogen', L(27, BLUE)) + T(306, 152, 'và oxygen', 'and oxygen', L(23, ORANGE)), 206);
+
+  /* question p-error: a sensor inside the covered glass; the display shows only the two numbers given in the question */
+  var picSensor = (function () {
+    function panel(x, reading, opts) {
+      var s = at(x, 48, 0.8, jar(opts) +
+        '<path d="M168,-4 L168,187 L136,187 L136,82" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>' +
+        '<rect class="sensor" x="127" y="44" width="18" height="40" rx="6" fill="#a7f3d0" stroke="#065f46" stroke-width="3"/>');
+      s += '<rect x="' + (x + 12) + '" y="8" width="162" height="38" rx="8" fill="#ecfdf5" stroke="#065f46" stroke-width="3"/>';
+      return s + T(x + 93, 35, 'oxygen ' + reading, 'oxygen ' + reading, L(23, '#065f46'));
+    }
+    return card(panel(8, '21%', { covered: true, lit: true }) + panel(212, '16%', { covered: true, lit: false, rise: 0.2 }) +
+      T(96, 232, 'lúc đầu', 'at first') + T(300, 232, 'nến vừa tắt', 'candle just out', L(23, RED)), 270);
+  })();
+
+  /* p-bigcup: both glasses are equally wide and the big one is twice as high, so it holds twice the volume; all candles are alike and lit */
+  var picTwoGlasses = (function () {
+    var WY = 212, HALF = 50, EDGE = '#475569';
+    function set(cx, high, candles, name) {
+      var stand = 18 * candles.length, y = WY - high;
+      var s = '<rect x="' + (cx - 84) + '" y="' + WY + '" width="168" height="40" fill="#dbeafe"/>' +
+        '<path d="M' + (cx - 84) + ',' + WY + ' H' + (cx + 84) + '" stroke="#3b82f6" stroke-width="3"/>' +
+        '<rect x="' + (cx - HALF) + '" y="' + y + '" width="' + 2 * HALF + '" height="' + high + '" fill="#ffffff"/>' +
+        '<rect x="' + (cx - stand) + '" y="' + (WY - 16) + '" width="' + 2 * stand + '" height="56" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>';
+      candles.forEach(function (dx) { s += M.candleSvg(cx + dx, WY - 16, true, 30); });
+      return s + '<path class="glass" data-half="' + HALF + '" data-high="' + high + '" d="M' + (cx - HALF) + ',' + (WY + 24) + ' L' + (cx - HALF) + ',' + (y + 10) + ' Q' + (cx - HALF) + ',' + y + ' ' + (cx - HALF + 10) + ',' + y +
+        ' L' + (cx + HALF - 10) + ',' + y + ' Q' + (cx + HALF) + ',' + y + ' ' + (cx + HALF) + ',' + (y + 10) + ' L' + (cx + HALF) + ',' + (WY + 24) + '" fill="none" stroke="' + EDGE + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<path d="M' + (cx - 84) + ',' + (WY - 18) + ' V' + (WY + 40) + ' H' + (cx + 84) + ' V' + (WY - 18) + '" fill="none" stroke="' + EDGE + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>' + T(cx, WY + 72, name[0], name[1]);
+    }
+    return card(set(98, 96, [0], ['cốc nhỏ', 'small glass']) + set(292, 192, [-20, 20], ['cốc to gấp đôi', 'twice the volume']), 322);
+  })();
 
   /* ---------- what air is made of: 78 / 21 / 1 ---------- */
   var PIE_START = 120;   // turn the pie so the 1% sliver points at its label (it covers 116.4°–120°)
   var picPie = (function () {
-    var tip = onCircle(110, 112, 92, 118);
-    return card(M.pieSvg(110, 112, 90, null, PIE_START) +
-      '<path d="M' + tip.x + ',' + tip.y + ' L222,166" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
-      swatch(224, 42, 'nitrogen') + T(256, 62, '78% nitrogen', '78% nitrogen', { size: 20, weight: 800, fill: BLUE, anchor: 'start' }) +
-      swatch(224, 92, 'oxygen') + T(256, 112, '21% oxygen', '21% oxygen', { size: 20, weight: 800, fill: ORANGE, anchor: 'start' }) +
-      swatch(224, 154, 'other') + T(256, 174, '1% khí khác', '1% other gases', { size: 20, weight: 800, fill: PURPLE, anchor: 'start' }), 220);
+    var tip = onCircle(94, 112, 82, 118);
+    return card(M.pieSvg(94, 112, 80, null, PIE_START) +
+      '<path d="M' + tip.x + ',' + tip.y + ' L184,166" stroke="' + PURPLE + '" stroke-width="2.5"/>' +
+      swatch(188, 42, 'nitrogen') + T(220, 62, '78% nitrogen', '78% nitrogen', { fill: BLUE, anchor: 'start' }) +
+      swatch(188, 92, 'oxygen') + T(220, 112, '21% oxygen', '21% oxygen', { fill: ORANGE, anchor: 'start' }) +
+      swatch(188, 154, 'other') + T(220, 174, '1% khí khác', '1% other gases', { fill: PURPLE, anchor: 'start' }), 220);
   })();
-  var picGrid = card(M.gridSvg(12, 12, 18, M.gridCells()) +
-    T(306, 34, '1 ô = 1%', '1 square = 1%', L(20, MUTED)) +
-    swatch(226, 66, 'nitrogen') + T(258, 86, '78 ô', '78 squares', { size: 20, weight: 800, fill: BLUE, anchor: 'start' }) +
-    swatch(226, 114, 'oxygen') + T(258, 134, '21 ô', '21 squares', { size: 20, weight: 800, fill: ORANGE, anchor: 'start' }) +
-    swatch(226, 162, 'other') + T(258, 182, '1 ô', '1 square', { size: 20, weight: 800, fill: PURPLE, anchor: 'start' }), 222);
+  var picGrid = card(M.gridSvg(12, 16, 18, M.gridCells()) +
+    T(306, 34, '1 ô = 1%', '1 square = 1%', L(23, MUTED)) +
+    swatch(226, 70, 'nitrogen') + T(260, 90, '78 ô', '78 squares', { fill: BLUE, anchor: 'start' }) +
+    swatch(226, 124, 'oxygen') + T(260, 144, '21 ô', '21 squares', { fill: ORANGE, anchor: 'start' }) +
+    swatch(226, 178, 'other') + T(260, 198, '1 ô', '1 square', { fill: PURPLE, anchor: 'start' }), 234);
   var picOther = (function () {
     // a glass of ice water with drops on the outside: water vapour from the air
     var s = glass(90, 166, 110, '#e0f2fe');
     s += '<rect x="72" y="80" width="20" height="20" rx="3" fill="#fff" stroke="#93c5fd" stroke-width="2"/><rect x="92" y="104" width="18" height="18" rx="3" fill="#fff" stroke="#93c5fd" stroke-width="2"/>';
     [[52, 76], [126, 70], [56, 112], [128, 106], [62, 142], [120, 140]].forEach(function (d) { s += '<path d="M' + d[0] + ',' + (d[1] - 7) + ' q5,8 0,12 q-5,-4 0,-12 Z" fill="#3b82f6"/>'; });
-    s += table(30, 160, 168) + T(96, 192, 'hơi nước', 'water vapour', L(20, BLUE));
+    s += table(30, 160, 168) + T(94, 196, 'hơi nước', 'water vapour', L(23, BLUE));
     // a tree taking in carbon dioxide
     s += tree(300, 166, 1) + table(240, 370, 168);
     s += arrow(212, 40, 262, 80, PURPLE, 4) + dot(206, 34, 'other', 7);
-    s += T(300, 194, 'carbon dioxide', 'carbon dioxide', L(20, PURPLE));
-    return card(s, 222);
+    s += T(292, 196, 'carbon dioxide', 'carbon dioxide', L(23, PURPLE));
+    return card(s, 230);
   })();
 
   /* ---------- oxygen ---------- */
   var picColorless = (function () {
     var s = '<circle cx="48" cy="100" r="22" fill="#fff" stroke="#1e293b" stroke-width="3"/><circle cx="56" cy="100" r="10" fill="#1e293b"/>';
-    s += '<path d="M76,100 L226,100" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="8 7"/>';
+    s += '<path d="M76,100 L242,100" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="8 7"/>';
     // a closed glass jar full of oxygen: it looks empty
-    s += '<rect x="112" y="36" width="96" height="150" rx="14" fill="#f0f9ff" stroke="#475569" stroke-width="4"/><rect x="128" y="22" width="64" height="18" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="3"/>';
-    s += '<rect x="122" y="140" width="76" height="30" rx="6" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5"/>' + T(160, 161, 'oxygen', 'oxygen', L(18, ORANGE));
-    s += T(318, 56, 'không màu', 'colourless', L(20)) + T(318, 112, 'không mùi', 'no smell', L(20)) + T(318, 168, 'không vị', 'no taste', L(20));
+    s += '<rect x="100" y="36" width="120" height="150" rx="14" fill="#f0f9ff" stroke="#475569" stroke-width="4"/><rect x="128" y="22" width="64" height="18" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="3"/>';
+    s += '<rect x="109" y="138" width="102" height="34" rx="6" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5"/>' + T(160, 163, 'oxygen', 'oxygen', L(23, ORANGE));
+    s += T(318, 50, 'không màu', 'colourless') + T(318, 112, 'không mùi', 'no smell') + T(318, 174, 'không vị', 'no taste');
     return card(s, 220);
   })();
   var picFish = (function () {
@@ -171,93 +218,118 @@
     s += fish(126, 128, 1);
     [[62, 82], [196, 78], [80, 170], [212, 156], [170, 184], [48, 128]].forEach(function (p) { s += dot(p[0], p[1], 'oxygen', 5); });
     s += '<path d="M24,30 L24,198 L238,198 L238,30" fill="none" stroke="#475569" stroke-width="5" stroke-linejoin="round"/>';
-    s += T(318, 76, 'một ít oxygen', 'a little oxygen', L(20, ORANGE)) + T(318, 150, 'hoà tan', 'dissolved', L(20, BLUE)) + arrow(268, 106, 222, 150, MUTED, 4);
+    s += T(318, 66, 'ít oxygen', 'little oxygen', L(23, ORANGE)) + T(318, 150, 'hoà tan', 'dissolved', L(23, BLUE)) + arrow(272, 102, 222, 150, MUTED, 4);
     return card(s, 220);
   })();
   var picFire = card(table(150, 340, 198) + at(200, 198, 2.2, M.candleSvg(0, 0, true, 34)) +
     arrow(96, 64, 168, 82, ORANGE, 5) + arrow(304, 64, 232, 82, ORANGE, 5) + dot(86, 60, 'oxygen', 7) + dot(314, 60, 'oxygen', 7) +
-    T(70, 36, 'oxygen', 'oxygen', L(20, ORANGE)) + T(330, 36, 'oxygen', 'oxygen', L(20, ORANGE)) +
-    T(90, 112, 'sáp nến', 'candle wax', L(20)) + T(90, 164, 'là chất cháy', 'is the fuel', L(20, RED)) + arrow(146, 140, 174, 150, MUTED, 4), 220);
+    T(70, 36, 'oxygen', 'oxygen', L(23, ORANGE)) + T(330, 36, 'oxygen', 'oxygen', L(23, ORANGE)) +
+    T(84, 112, 'sáp nến', 'candle wax') + T(84, 168, 'chất cháy', 'the fuel', L(23, RED)) + arrow(152, 124, 176, 138, MUTED, 4), 220);
   var picBreathe = (function () {
     var s = face(84, 70, 'smile') + '<path d="M52,104 Q84,138 116,104 L128,170 L40,170 Z" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>';
     s += arrow(176, 76, 126, 80, ORANGE, 4) + dot(190, 72, 'oxygen') + dot(206, 90, 'oxygen');
     s += tree(318, 170, 0.9) + arrow(234, 64, 278, 86, ORANGE, 4) + dot(226, 58, 'oxygen');
-    s += T(84, 198, 'người', 'people', L(18)) + T(318, 198, 'cây', 'plants', L(18));
-    return card(s, 232);
+    s += T(84, 202, 'người', 'people') + T(318, 202, 'cây', 'plants');
+    return card(s, 240);
   })();
 
   /* ---------- the air around the Earth ---------- */
   var picRoles = (function () {
     var s = tree(110, 196, 1) + table(40, 180, 198);
-    s += dot(36, 44, 'other', 7) + arrow(46, 50, 88, 100, PURPLE, 4) + T(110, 30, 'carbon dioxide', 'carbon dioxide', L(18, PURPLE));
-    s += cloud(300, 52) + bolt(296, 66) + '<path d="M220,198 L380,198" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>';
+    s += dot(36, 44, 'other', 7) + arrow(46, 50, 88, 100, PURPLE, 4) + T(108, 28, 'carbon dioxide', 'carbon dioxide', L(23, PURPLE));
+    s += cloud(268, 58) + bolt(262, 72) + '<path d="M220,198 L380,198" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>';
     s += '<path d="M240,198 Q300,178 360,198 Z" fill="#a16207"/>';
     [270, 300, 330].forEach(function (x) { s += '<path d="M' + x + ',190 L' + x + ',176 M' + x + ',182 q-9,-2 -10,-10 q8,0 10,8 M' + x + ',178 q8,-4 10,-12 q-9,2 -10,10" fill="#4ade80" stroke="#15803d" stroke-width="2.5"/>'; });
-    s += T(352, 128, 'nitrogen', 'nitrogen', L(20, BLUE));
+    s += T(335, 124, 'nitrogen', 'nitrogen', L(23, BLUE));
     return card(s, 220);
   })();
   var picShield = (function () {
-    var s = '<path d="M-10,220 Q200,10 410,220 Z" fill="#bae6fd"/><path d="M10,220 Q200,90 390,220 Z" fill="#22c55e" stroke="#15803d" stroke-width="3"/>';
+    var s = '<path d="M-10,220 Q200,10 410,220 Z" fill="#bae6fd"/><path d="M10,220 Q200,90 390,220 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>';
     s += '<path d="M-10,220 Q200,10 410,220" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 6"/>';
     // a meteor coming down from the top right, burning up inside the layer of air
-    s += '<path d="M322,22 L250,132" stroke="#f97316" stroke-width="14" stroke-linecap="round" stroke-opacity="0.5"/><path d="M322,22 L254,126" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>';
-    s += '<circle cx="245" cy="140" r="10" fill="#78716c" stroke="#44403c" stroke-width="3"/>';
-    s += T(90, 40, 'thiên thạch', 'meteor', L(20, ORANGE)) + T(90, 88, 'bốc cháy', 'burns up', L(20, RED)) + arrow(146, 84, 228, 134, MUTED, 4);
-    s += T(200, 192, 'Trái Đất', 'Earth', L(20, '#14532d'));
-    s += T(352, 90, 'không khí', 'air', L(18, '#0369a1')) + arrow(356, 116, 350, 180, MUTED, 4);
+    s += '<path d="M278,20 L214,130" stroke="#f97316" stroke-width="14" stroke-linecap="round" stroke-opacity="0.5"/><path d="M278,20 L218,124" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>';
+    s += '<circle cx="209" cy="138" r="10" fill="#78716c" stroke="#44403c" stroke-width="3"/>';
+    s += T(94, 36, 'thiên thạch', 'meteor', L(23, ORANGE)) + T(94, 92, 'bốc cháy', 'burns up', L(23, RED)) + arrow(164, 92, 195, 126, MUTED, 4);
+    s += T(200, 186, 'Trái Đất', 'Earth', L(23, '#052e16'));
+    s += T(328, 80, 'không khí', 'air', L(23, '#0369a1')) + arrow(340, 114, 346, 176, MUTED, 4);
     return card(s, 220);
   })();
+  /* four names do not fit in one row at 23, so the second and the fourth stand one row lower, on a thin line */
   var picSources = card(car(44, 160) + factory(140, 160) + rubbish(266, 160) + volcano(352, 160) + table(10, 390, 162) +
-    T(88, 192, 'xe cộ', 'vehicles', L(18)) + T(172, 192, 'nhà máy', 'factories', L(18)) + T(270, 192, 'đốt rác', 'burning waste', L(18)) + T(362, 192, 'núi lửa', 'volcanoes', L(18, '#713f12')), 220);
+    '<path d="M172,172 L172,218 M350,172 L350,218" stroke="' + MUTED + '" stroke-width="2.5"/>' +
+    T(84, 192, 'xe cộ', 'vehicles') + T(260, 192, 'đốt rác', 'waste fire') + T(172, 244, 'nhà máy', 'factories') + T(334, 244, 'núi lửa', 'volcanoes', L(23, '#713f12')), 280);
   var picHarm = (function () {
     var s = face(70, 98, 'cough', 30) + puff(112, 120, 6, '#cbd5e1') + puff(124, 112, 8, '#cbd5e1') + puff(118, 96, 5, '#cbd5e1');
     s += '<path d="M44,128 Q70,150 96,128 L104,162 L36,162 Z" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>';
     // acid rain on a building
-    s += cloud(200, 50, '#94a3b8');
+    s += '<g transform="translate(26 0)">' + cloud(200, 50, '#94a3b8');
     [[176, 82], [198, 92], [220, 82], [186, 112], [210, 116]].forEach(function (d) { s += '<path d="M' + d[0] + ',' + d[1] + ' l-4,10" stroke="#65a30d" stroke-width="3.5" stroke-linecap="round"/>'; });
     s += '<rect x="168" y="124" width="64" height="40" fill="#e7e5e4" stroke="#57534e" stroke-width="3"/><path d="M160,124 L200,104 L240,124 Z" fill="#d6d3d1" stroke="#57534e" stroke-width="3" stroke-linejoin="round"/>' +
-      '<path d="M180,140 l6,8 l-4,8 M214,134 l-5,10" fill="none" stroke="#57534e" stroke-width="2"/>';
+      '<path d="M180,140 l6,8 l-4,8 M214,134 l-5,10" fill="none" stroke="#57534e" stroke-width="2"/></g>';
     // a warming Earth with a thermometer
     s += '<circle cx="318" cy="114" r="40" fill="#60a5fa" stroke="#1d4ed8" stroke-width="3"/><path d="M292,96 q14,-10 24,0 q8,12 -4,22 q-12,6 -20,-6 Z M322,124 q12,-6 18,6 q-2,14 -14,10 Z" fill="#4ade80"/>';
     s += '<rect x="364" y="58" width="14" height="80" rx="7" fill="#fff" stroke="#475569" stroke-width="3"/><circle cx="371" cy="146" r="12" fill="' + RED + '" stroke="#475569" stroke-width="3"/><rect x="368" y="74" width="7" height="68" fill="' + RED + '"/>';
-    s += T(70, 196, 'bệnh hô hấp', 'lung illness', L(18)) + T(200, 196, 'mưa acid', 'acid rain', L(18, '#4d7c0f')) + T(328, 196, 'ấm lên', 'warming', L(18, RED));
-    return card(s, 220);
+    s += T(86, 192, 'bệnh hô hấp', 'lung illness') + T(230, 192, 'mưa acid', 'acid rain', L(23, '#4d7c0f')) + T(340, 192, 'ấm lên', 'warming', L(23, RED));
+    return card(s, 228);
   })();
   var picProtect = (function () {
     var s = tree(66, 160, 0.95) + '<path d="M30,162 L102,162" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>';
     s += bus(146, 160) + table(136, 266, 162);
     s += sun(300, 50, 15) + windmill(364, 160) + '<path d="M286,160 L298,118 L334,118 L322,160 Z" fill="#1e3a8a" stroke="#475569" stroke-width="3"/><path d="M292,139 L328,139 M310,118 L304,160" stroke="#93c5fd" stroke-width="2"/>';
     s += table(280, 390, 162);
-    s += T(66, 192, 'trồng cây', 'plant trees', L(18, GREEN)) + T(200, 192, 'đi xe buýt', 'take the bus', L(18)) + T(334, 192, 'điện sạch', 'clean power', L(18, '#a16207'));
-    return card(s, 220);
+    s += T(72, 194, 'trồng cây', 'plant trees', L(23, GREEN)) + T(202, 194, 'xe buýt', 'by bus') + T(328, 194, 'điện sạch', 'clean power', L(23, '#854d0e'));
+    return card(s, 228);
   })();
 
   /* ---------- summary: the whole lesson in one picture ---------- */
   var figMap = (function () {
-    var H = 478, s = '<svg viewBox="0 0 400 ' + H + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + H + '" rx="16" fill="#f8fafc"/>';
-    s += '<path d="M200,70 L200,366" stroke="#0369a1" stroke-width="4"/>';
-    s += '<rect x="120" y="8" width="160" height="62" rx="20" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>' + T(200, 38, 'Không khí', 'Air', { size: 26, weight: 800, fill: '#0369a1' });
+    var H = 552, s = '<svg viewBox="0 0 400 ' + H + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + H + '" rx="16" fill="#f8fafc"/>';
+    s += '<rect x="115" y="8" width="170" height="74" rx="20" fill="#e0f2fe" stroke="#0369a1" stroke-width="4"/>' + T(200, 38, 'Không khí', 'Air', { size: 26, fill: '#0369a1' });
     // row 1: what air is made of
-    s += '<rect x="10" y="84" width="380" height="146" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="3"/>';
-    s += M.pieSvg(92, 157, 60, null, PIE_START);
-    s += swatch(178, 96, 'nitrogen') + T(210, 116, '78% nitrogen', '78% nitrogen', { size: 20, weight: 800, fill: BLUE, anchor: 'start' });
-    s += swatch(178, 138, 'oxygen') + T(210, 158, '21% oxygen', '21% oxygen', { size: 20, weight: 800, fill: ORANGE, anchor: 'start' });
-    s += swatch(178, 180, 'other') + T(210, 200, '1% khí khác', '1% other gases', { size: 20, weight: 800, fill: PURPLE, anchor: 'start' });
-    // row 2: oxygen
-    function box(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="182" height="106" rx="14" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    s += box(10, 244, '#fdba74') + box(208, 244, '#fdba74');
-    s += at(101, 302, 1, M.candleSvg(0, 0, true, 22)) + T(101, 322, 'duy trì sự cháy', 'supports burning', L(18, ORANGE));
-    s += face(274, 274, 'smile', 22) + tree(334, 300, 0.42) + dot(304, 266, 'oxygen', 5) + T(299, 322, 'cần cho hô hấp', 'needed to breathe', L(18, ORANGE));
-    // row 3: pollution and protection
-    s += box(10, 362, '#a8a29e') + box(208, 362, '#86efac');
-    s += at(40, 422, 0.5, factory(0, 0, true)) + at(112, 422, 0.55, car(0, 0)) + T(101, 440, 'khói, bụi, khí thải', 'smoke, dust, fumes', L(18, '#57534e'));
-    s += tree(262, 418, 0.5) + at(292, 418, 0.5, bus(0, 0)) + T(299, 440, 'trồng cây, đi xe buýt', 'plant trees, take the bus', L(18, GREEN));
+    s += '<path d="M200,84 L200,94" stroke="#0369a1" stroke-width="4"/><rect x="10" y="96" width="380" height="146" rx="14" fill="#ffffff" stroke="#93c5fd" stroke-width="3"/>';
+    s += M.pieSvg(92, 169, 60, null, PIE_START);
+    s += swatch(178, 108, 'nitrogen') + T(210, 128, '78% nitrogen', '78% nitrogen', { fill: BLUE, anchor: 'start' });
+    s += swatch(178, 150, 'oxygen') + T(210, 170, '21% oxygen', '21% oxygen', { fill: ORANGE, anchor: 'start' });
+    s += swatch(178, 190, 'other') + T(210, 208, '1% khí khác', '1% other gases', { fill: PURPLE, anchor: 'start' });
+    // four rows: picture on the left, words on the right
+    function row(y, stroke, pic, vi, en, fill) {
+      return '<path d="M200,' + (y - 9) + ' L200,' + (y - 1) + '" stroke="#0369a1" stroke-width="4"/><rect x="10" y="' + y + '" width="380" height="64" rx="14" fill="#ffffff" stroke="' + stroke + '" stroke-width="3"/>' +
+        pic + T(108, y + 29, vi, en, { fill: fill, anchor: 'start' });
+    }
+    s += row(254, '#fdba74', at(56, 313, 0.9, M.candleSvg(0, 0, true, 22)), 'duy trì sự cháy', 'supports burning', ORANGE);
+    s += row(328, '#fdba74', face(38, 360, 'smile', 20) + dot(66, 350, 'oxygen', 4) + tree(82, 386, 0.38), 'cần cho hô hấp', 'needed to respire', ORANGE);
+    s += row(402, '#a8a29e', at(16, 460, 0.42, factory(0, 0, true)) + at(66, 460, 0.38, car(0, 0)), 'khói, bụi, khí thải', 'smoke, dust, fumes', '#57534e');
+    s += row(476, '#86efac', tree(33, 534, 0.38) + at(54, 534, 0.42, bus(0, 0)), 'trồng cây, xe buýt', 'plant trees, bus', GREEN);
     return s + '</svg>';
+  })();
+
+  var picDiverClimber = (function () {
+    var s = '<rect x="12" y="34" width="180" height="134" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/>';
+    s += '<path d="M12,48 Q34,40 56,48 T100,48 T144,48 T192,48" fill="none" stroke="#3b82f6" stroke-width="3"/>';
+    // diver with tank on back
+    s += '<rect x="62" y="88" width="16" height="42" rx="7" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>';
+    s += '<circle cx="104" cy="78" r="15" fill="#fcd9b6" stroke="#1e293b" stroke-width="2.5"/>';
+    s += '<rect x="102" y="71" width="16" height="10" rx="4" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/>';
+    s += '<path d="M70,88 Q80,68 106,86" fill="none" stroke="#334155" stroke-width="3"/>';
+    s += '<path d="M86,94 L112,94 L108,136 L82,136 Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>';
+    s += '<path d="M86,136 L72,158 L60,156 M104,136 L114,158 L128,156" fill="none" stroke="#1e3a8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<circle cx="124" cy="72" r="4" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/><circle cx="132" cy="60" r="5" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/><circle cx="126" cy="46" r="3" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>';
+    // high snowy mountain + climber with tank
+    s += '<rect x="208" y="34" width="180" height="134" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>';
+    s += '<path d="M212,168 L284,64 L356,168 Z" fill="#94a3b8" stroke="#475569" stroke-width="2.5" stroke-linejoin="round"/>';
+    s += '<path d="M262,96 L284,64 L306,96 L294,88 L284,98 L274,88 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round"/>';
+    s += '<rect x="308" y="96" width="14" height="32" rx="6" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>';
+    s += '<circle cx="332" cy="84" r="12" fill="#fcd9b6" stroke="#1e293b" stroke-width="2.5"/>';
+    s += '<path d="M315,96 Q320,82 336,90" fill="none" stroke="#334155" stroke-width="2.5"/>';
+    s += '<path d="M322,96 L342,96 L346,132 L318,132 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2.5" stroke-linejoin="round"/>';
+    s += '<path d="M326,132 L320,162 M338,132 L346,162" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>';
+    s += T(102, 194, 'thợ lặn', 'scuba diver', L(23, BLUE)) + T(298, 194, 'leo núi cao', 'high climber', L(23, '#334155'));
+    return card(s, 232);
   })();
 
   KL.registerLesson({
     id: 'c6-oxygen-air',
-    version: 4,
+    version: 5,
     minutes: 35,
     summary: { vi: 'Úp cốc lên ngọn nến, nến tắt mà cốc vẫn đầy khí. Vậy không khí gồm những gì, và oxygen quan trọng ra sao?', en: 'Cover a candle with a glass: it goes out, yet the glass is still full of gas. So what is air made of, and why does oxygen matter?' },
 
@@ -273,7 +345,7 @@
       { vi: 'ô nhiễm không khí', en: 'air pollution' },
       { vi: 'khí thải', en: 'exhaust gases (fumes)' },
       { vi: 'mưa acid', en: 'acid rain' },
-      { vi: 'bình dưỡng khí', en: 'breathing tank (oxygen tank)' }
+      { vi: 'bình khí thở', en: 'breathing tank', note: { vi: 'thợ lặn thường dùng bình không khí nén; bệnh viện dùng bình oxygen theo chỉ định bác sĩ', en: 'divers usually carry compressed-air tanks; hospitals give oxygen under a doctor\'s orders' } }
     ],
 
     videos: [
@@ -297,65 +369,65 @@
     steps: {
       /* 1 ---------------------------------------------------------------- */
       hook: {
-        scenario: { vi: 'Ở lớp, cô giáo đặt cây nến đang cháy vào chậu nước rồi úp một cốc thuỷ tinh lên. Nến cháy thêm một lúc rồi tắt, nước trong chậu dâng lên một chút vào cốc.', en: 'In class, the teacher stands a burning candle in a basin of water and puts a glass over it. The candle burns a little longer, then goes out, and some water rises into the glass.' },
+        scenario: { vi: 'Ở lớp, cô giáo đặt cây nến đang cháy vào chậu nước vôi trong rồi úp một cốc thuỷ tinh lên. Nến cháy thêm một lúc rồi tắt, nước trong chậu dâng lên một chút vào cốc.', en: 'In class, the teacher stands a burning candle in a basin of limewater and puts a glass over it. The candle burns a little longer, then goes out, and some water rises into the glass.' },
         figure: { svg: picHook,
-          alt: { vi: 'Bên trái: nến đang cháy dưới cốc úp trong chậu nước. Bên phải: nến đã tắt, nước dâng lên một chút trong cốc.', en: 'Left: a candle burning under an upturned glass in a basin of water. Right: the candle is out and a little water has risen into the glass.' } },
+          alt: { vi: 'Bên trái: nến đang cháy dưới cốc úp trong chậu nước vôi trong. Bên phải: nến đã tắt, nước dâng lên một chút trong cốc.', en: 'Left: a candle burning under an upturned glass in a basin of limewater. Right: the candle is out and a little water has risen into the glass.' } },
         prompt: { vi: 'Lúc nến tắt, trong cốc còn gì?', en: 'When the candle goes out, what is left in the glass?' },
         options: [
           { text: { vi: 'Không còn gì, vì nến đã đốt hết sạch không khí trong cốc.', en: 'Nothing: the candle has burned up all the air in the glass.' } },
-          { text: { vi: 'Vẫn còn nhiều khí, chủ yếu là nitrogen; chỉ có oxygen là gần hết.', en: 'Still plenty of gas, mostly nitrogen; only the oxygen is nearly gone.' } },
+          { text: { vi: 'Vẫn đầy khí: nhiều nhất là nitrogen, và cả một phần oxygen.', en: 'Still full of gas: mostly nitrogen, and some oxygen too.' } },
           { text: { vi: 'Toàn là khói đen của nến, chiếm hết chỗ không khí cũ.', en: 'Only black smoke from the candle, filling the place of the old air.' } }
         ],
         answer: 1,
-        reveal: { vi: 'Nước chỉ dâng khoảng **1/5** cốc. Phần 4/5 phía trên vẫn là khí, chủ yếu là **nitrogen**. Nến cần **oxygen** để cháy, mà oxygen chỉ chiếm khoảng 1/5 không khí. Oxygen gần hết thì nến tắt, dù cốc vẫn đầy khí.', en: 'The water rises only about **1/5** of the glass. The top 4/5 is still gas, mostly **nitrogen**. The candle needs **oxygen** to burn, and oxygen is only about 1/5 of the air. When the oxygen is nearly used up the candle goes out, although the glass is still full of gas.' }
+        reveal: { vi: 'Trong cốc vẫn đầy khí, nhiều nhất là **nitrogen**. Nến cần đủ **oxygen** mới cháy được: oxygen mới giảm đi một phần, ngọn lửa đã tắt.', en: 'The glass is still full of gas, mostly **nitrogen**. A candle needs enough **oxygen** to burn: when only part of it is used up, the flame already goes out.' }
       },
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: { vi: 'Đây là phòng thí nghiệm ảo, không có lửa thật. Ở phần **Cốc úp nến**, con chọn cỡ cốc, úp lên nến và xem nước dâng tới đâu. Ở phần **Lưới 100 ô**, mỗi ô là 1% không khí: con tô cho đúng thành phần không khí.', en: 'This is a virtual lab with no real fire. In **Candle under a glass**, pick a glass size, cover the candle and see how far the water rises. In **100-square grid**, each square is 1% of the air: colour the grid to match what air is made of.' },
+        intro: { vi: 'Đây là phòng thí nghiệm ảo, không có lửa thật. Ở **Cốc úp nến**, con đoán trước rồi mới úp cốc. Đoán sai thì ca đó khoá lại, cho tới khi con đoán đúng ngay lần đầu ở một ca mới. Ở **Lưới 100 ô**, mỗi ô là 1% không khí.', en: 'This is a virtual lab with no real fire. In **Candle under a glass**, predict first, then cover the candle. A wrong guess locks that case until you get a new case right on the first try. In **100-square grid**, each square is 1% of the air.' },
         widget: 'c6-oxygen-air/air-lab',
         tasks: [
-          { id: 'burn', auto: true, text: { vi: 'Úp cốc lên nến và chờ đến khi nến tắt. Nước dâng lên khoảng bao nhiêu phần cốc?', en: 'Cover the candle and wait until it goes out. About what part of the glass does the water fill?' } },
-          { id: 'sizes', auto: true, text: { vi: 'Làm lại với một cỡ cốc khác. Cốc to hơn thì nến cháy lâu hơn hay ngắn hơn? Nước vẫn dâng khoảng 1/5 chứ?', en: 'Try again with another glass size. Does a bigger glass make the candle burn longer or shorter? Does the water still rise about 1/5?' } },
-          { id: 'grid', auto: true, text: { vi: 'Ở Lưới 100 ô, tô đúng số ô cho nitrogen, oxygen và khí khác.', en: 'In the 100-square grid, colour the right number of squares for nitrogen, oxygen and other gases.' } }
+          { id: 'burn', auto: true, text: { vi: 'Chọn một cỡ cốc, đoán đúng ngay lần đầu nước dâng tới đâu, rồi úp cốc đến khi nến tắt. Lỡ sai, con đoán đúng một cỡ mới rồi quay lại đoán đúng cỡ đã sai.', en: 'Pick a glass size, predict right on the first try how far the water rises, then cover the candle until it goes out. After a miss, get a new size right, then come back and get the missed one right.' } },
+          { id: 'sizes', auto: true, text: { vi: 'Đổi cỡ cốc và đoán đúng ngay lần đầu ở hai cặp cỡ khác nhau: một lần nến cháy lâu hơn cốc trước, một lần ngắn hơn. Đi rồi về cùng một cặp chỉ tính một lần.', en: 'Change the glass and predict right on the first try for two different pairs of sizes: once longer than the last glass, once shorter. Going there and back is still the same pair.' } },
+          { id: 'grid', auto: true, text: { vi: 'Ở Lưới 100 ô, tô đúng đủ 100 ô cho nitrogen, oxygen và khí khác.', en: 'In the 100-square grid, colour all 100 squares to match nitrogen, oxygen and other gases.' } }
         ]
       },
 
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Trong thí nghiệm, nến cháy thêm một lúc rồi tắt, còn nước dâng lên một chút rồi dừng. Hai điều này cho ta biết không khí gồm những gì.', en: 'In the experiment the candle burns a while and goes out, and the water rises a little and then stops. Those two facts tell us what air is made of.' } },
+          { type: 'text', text: { vi: 'Trong thí nghiệm, nến cháy thêm một lúc rồi tắt, còn nước dâng lên một chút rồi dừng. Vì sao lại như thế, và trong cốc còn những khí gì?', en: 'In the experiment the candle burns a while and goes out, and the water rises a little and then stops. Why does that happen, and which gases are still in the glass?' } },
           { type: 'chain', title: { vi: 'Thí nghiệm cốc úp nến', en: 'The candle-under-a-glass experiment' }, items: [
             { svg: picA1, alt: { vi: 'Nến cháy trên giá đỡ trong chậu nước vôi trong, có cốc thuỷ tinh úp lên.', en: 'A candle burning on a stand in a basin of limewater, with a glass turned upside down over it.' },
-              text: { vi: 'Úp cốc lên nến đang cháy trong chậu nước vôi trong. Oxygen trong cốc giúp nến cháy tiếp.', en: 'Put a glass over a burning candle standing in limewater. The oxygen in the glass keeps the candle burning.' } },
+              text: { vi: 'Úp cốc lên nến đang cháy trong chậu nước vôi trong. Nước này hút bớt carbon dioxide do nến sinh ra.', en: 'Cover a burning candle standing in limewater. The limewater soaks up carbon dioxide made by the candle.' } },
             { svg: picA2, alt: { vi: 'Nến vẫn cháy, nước trong cốc đã dâng lên một ít.', en: 'The candle still burns and the water in the glass has risen a little.' },
-              text: { vi: 'Nến dùng dần oxygen. Nước dâng lên chiếm chỗ phần oxygen đã mất.', en: 'The candle uses up the oxygen bit by bit. Water rises to take the place of the oxygen that is gone.' } },
-            { svg: picA3, alt: { vi: 'Nến đã tắt. Cốc chia 5 phần bằng nhau, nước dâng đúng tới vạch thứ nhất, tức 1/5 cốc.', en: 'The candle is out. The glass is split into 5 equal parts and the water reaches the first mark: 1/5 of the glass.' },
-              text: { vi: 'Nến tắt, nước dừng ở khoảng 1/5 cốc. Vậy oxygen chiếm khoảng 1/5 thể tích không khí.', en: 'The candle goes out and the water stops at about 1/5 of the glass. So oxygen is about 1/5 of the air by volume.' } },
-            { svg: picA4, alt: { vi: '4/5 phía trên của cốc vẫn là khí, chủ yếu là nitrogen.', en: 'The top 4/5 of the glass is still gas, mostly nitrogen.' },
-              text: { vi: '4/5 cốc còn lại vẫn là khí, chủ yếu là nitrogen. Nitrogen không duy trì sự cháy nên nến tắt.', en: 'The other 4/5 is still gas, mostly nitrogen. Nitrogen does not support burning, so the candle goes out.' } }
+              text: { vi: 'Nến dùng bớt oxygen. Khí nóng thoát ra một ít, phần còn lại nguội đi co lại, nên nước dâng lên.', en: 'The candle uses some oxygen. A little hot gas escapes, the rest cools and shrinks, so water rises.' } },
+            { svg: picA3, alt: { vi: 'Nến đã tắt. Cốc chia 5 phần bằng nhau, mực nước dâng tới gần vạch thứ nhất, khoảng 1/5 cốc.', en: 'The candle is out. The glass is split into 5 equal parts and the water has risen to about the first mark, about 1/5 of the glass.' },
+              text: { vi: 'Nến tắt, nước dừng ở khoảng 1/5 cốc. Người ta dùng mực nước này để ước lượng phần oxygen.', en: 'The candle goes out and the water stops at about 1/5. People use this level to estimate the oxygen.' } },
+            { svg: picA4, alt: { vi: '4/5 phía trên của cốc vẫn là khí: nitrogen và cả oxygen.', en: 'The top 4/5 of the glass is still gas: nitrogen, and oxygen too.' },
+              text: { vi: '4/5 phía trên vẫn là khí: nhiều nhất là nitrogen, thêm cả phần oxygen nến chưa dùng tới.', en: 'The top 4/5 is still gas: mostly nitrogen, plus the oxygen the candle has not used.' } }
           ] },
           { type: 'callout', kind: 'warning', text: { vi: 'Thí nghiệm này có lửa và cốc thuỷ tinh. Con chỉ xem, hoặc làm cùng bố mẹ hoặc thầy cô ở lớp, không tự làm ở nhà. Đợi cốc nguội rồi mới chạm vào.', en: 'This experiment uses fire and glass. Only watch it, or do it with a parent or teacher at school, never on your own at home. Wait until the glass is cool before touching it.' } },
-          { type: 'callout', kind: 'model', text: { vi: 'Cốc úp nến chỉ là cách đo gần đúng. Nến thường tắt khi oxygen còn quá ít, chưa hết hẳn. Khí carbon dioxide do nến sinh ra bị nước vôi trong hấp thụ. Vì vậy ta chỉ nói oxygen chiếm **khoảng** 1/5.', en: 'The candle test is only an approximate measurement. A candle usually goes out when there is too little oxygen, not when it is all gone. The carbon dioxide the candle makes is soaked up by the limewater. So we only say oxygen is **about** 1/5.' } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Nến tắt vì trong cốc hết không khí."** Không đúng. Nước chỉ dâng khoảng 1/5, nên 4/5 cốc vẫn đầy khí, chủ yếu là nitrogen. Nến tắt vì thiếu oxygen.', en: '**"The candle goes out because the glass has no air left."** Not true. The water rises only about 1/5, so 4/5 of the glass is still full of gas, mostly nitrogen. The candle goes out for lack of oxygen.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Cốc úp nến chỉ cho số ước lượng. Nước dâng còn vì khí nóng nguội đi, và hơn một nửa lượng oxygen vẫn ở trong cốc. Dụng cụ đo chính xác cho biết oxygen chiếm khoảng 21%.', en: 'The candle test gives only an estimate. Water also rises because hot gas cools, and more than half the oxygen is still in the glass. Precise instruments show oxygen is about 21%.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**“Nước dâng 1/5 vì nến đốt hết oxygen.”** Không đúng. Nến tắt khi oxygen vẫn còn nhiều. Mực nước gần 1/5 là nhiều nguyên nhân cộng lại.', en: '**“Water rises 1/5 because the candle burned all the oxygen.”** Not true. The candle goes out with plenty of oxygen left. Several causes add up to a level near 1/5.' } },
           { type: 'chain', title: { vi: 'Không khí gồm những gì?', en: 'What is air made of?' }, items: [
             { svg: picPie, alt: { vi: 'Hình tròn chia theo thể tích: phần nitrogen 78%, phần oxygen 21%, một lát rất mỏng 1% là các khí khác.', en: 'A pie by volume: nitrogen 78%, oxygen 21%, and a very thin 1% slice of other gases.' },
               text: { vi: 'Theo thể tích, không khí có khoảng 78% nitrogen, 21% oxygen và 1% các khí khác.', en: 'By volume, air is about 78% nitrogen, 21% oxygen and 1% other gases.' } },
             { svg: picGrid, alt: { vi: 'Lưới 100 ô: 78 ô xanh là nitrogen, 21 ô cam là oxygen, 1 ô tím là khí khác.', en: 'A 100-square grid: 78 blue squares of nitrogen, 21 orange squares of oxygen, 1 purple square of other gases.' },
-              text: { vi: 'Cứ 100 lít không khí có khoảng 78 lít nitrogen, 21 lít oxygen. Nitrogen nhiều gấp gần 4 lần oxygen.', en: 'Every 100 litres of air hold about 78 litres of nitrogen and 21 of oxygen. There is almost 4 times as much nitrogen as oxygen.' } },
+              text: { vi: 'Trên lưới 100 ô, phần nitrogen chiếm gần gấp 4 lần phần oxygen, còn khí khác chỉ 1 ô.', en: 'On a 100-square grid, nitrogen takes almost 4 times as much space as oxygen, with 1 square left.' } },
             { svg: picOther, alt: { vi: 'Cốc nước đá có giọt nước đọng bên ngoài: không khí có hơi nước. Cái cây lấy khí carbon dioxide từ không khí.', en: 'A glass of ice water with drops on the outside: air holds water vapour. A tree takes carbon dioxide from the air.' },
               text: { vi: '1% còn lại gồm carbon dioxide, hơi nước và khí khác. Cốc nước đá đọng nước bên ngoài vì không khí có hơi nước.', en: 'The last 1% is carbon dioxide, water vapour and other gases. A glass of ice water gets wet outside because air holds water vapour.' } }
           ] },
           { type: 'check', question: { id: 'c-litres', type: 'mcq',
-            prompt: { vi: 'Trong 100 lít không khí có khoảng bao nhiêu lít oxygen?', en: 'About how many litres of oxygen are there in 100 litres of air?' },
+            prompt: { vi: 'Một buồng kín có 100 lít không khí. Giả sử máy hút hết riêng khí oxygen ra ngoài. Trong buồng còn khoảng bao nhiêu lít khí?', en: 'A sealed chamber holds 100 litres of air. Suppose a machine takes out only the oxygen, all of it. About how many litres of gas are left?' },
             options: [
-              { text: { vi: 'Khoảng 21 lít', en: 'About 21 litres' }, correct: true, feedback: { vi: 'Chính xác, oxygen chiếm khoảng 21% thể tích, nên 100 lít có khoảng 21 lít.', en: 'Exactly: oxygen is about 21% by volume, so 100 litres hold about 21 litres.' } },
-              { text: { vi: 'Khoảng 78 lít', en: 'About 78 litres' }, feedback: { vi: '78 lít là phần của nitrogen, khí nhiều nhất. Oxygen chỉ khoảng 21%.', en: '78 litres is the nitrogen, the biggest part. Oxygen is only about 21%.' } },
-              { text: { vi: 'Khoảng 50 lít', en: 'About 50 litres' }, feedback: { vi: 'Không khí không chia đôi oxygen với nitrogen. Trong thí nghiệm, nước chỉ dâng khoảng 1/5 cốc chứ không tới nửa cốc.', en: 'Air is not half oxygen, half nitrogen. In the experiment the water rose only about 1/5 of the glass, not half.' } },
-              { text: { vi: 'Khoảng 1 lít', en: 'About 1 litre' }, feedback: { vi: '1% là phần của carbon dioxide, hơi nước và khí khác gộp lại, không phải oxygen.', en: '1% is carbon dioxide, water vapour and other gases together, not oxygen.' } }
+              { text: { vi: 'Khoảng 79 lít', en: 'About 79 litres' }, correct: true, feedback: { vi: 'Đúng. Phần ở lại gồm nitrogen và khoảng 1% các khí khác.', en: 'Right. What stays is the nitrogen plus about 1% of other gases.' } },
+              { text: { vi: 'Khoảng 78 lít', en: 'About 78 litres' }, feedback: { vi: 'Con đã tính nitrogen. Trong buồng còn khí nào khác nữa không?', en: 'You counted the nitrogen. Is any other gas still in there?' } },
+              { text: { vi: 'Khoảng 50 lít', en: 'About 50 litres' }, feedback: { vi: 'Con đang chia đôi không khí. Xem lại lưới 100 ô: hai phần lớn có bằng nhau không?', en: 'You split the air in half. Look at the 100-square grid again: are the two big parts equal?' } },
+              { text: { vi: 'Khoảng 1 lít', en: 'About 1 litre' }, feedback: { vi: 'Con mới tính các khí khác. Khí nhiều nhất trong không khí có bị hút đi không?', en: 'You counted only the other gases. Was the most plentiful gas taken out?' } }
             ],
-            explain: { vi: 'Oxygen chiếm khoảng 21% thể tích không khí: 100 lít có khoảng 21 lít.', en: 'Oxygen is about 21% of the air by volume: 100 litres hold about 21 litres.' } } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Không khí phần lớn là oxygen."** Sai. Khí nhiều nhất là nitrogen, khoảng 78%. Oxygen chỉ khoảng 21%, chưa tới 1/4 không khí.', en: '**"Air is mostly oxygen."** Wrong. The gas with the most is nitrogen, about 78%. Oxygen is only about 21%, less than 1/4 of the air.' } },
+            explain: { vi: 'Lấy hết oxygen đi, không khí vẫn còn phần lớn thể tích, vì nitrogen chiếm nhiều nhất.', en: 'With all the oxygen gone, most of the volume is still there, because nitrogen is the largest part.' } } },
+          { type: 'callout', kind: 'myth', text: { vi: '**“Khí ta cần để thở phải là khí nhiều nhất.”** Sai. Khí nhiều nhất trong không khí là khí khác; oxygen chưa tới 1/4.', en: '**“The gas we need to breathe must be the most plentiful.”** Wrong. Another gas takes up the most; oxygen is less than 1/4 of the air.' } },
           { type: 'chain', title: { vi: 'Oxygen: tính chất và vai trò', en: 'Oxygen: properties and roles' }, items: [
             { svg: picColorless, alt: { vi: 'Một bình kín đựng oxygen trông như bình rỗng: mắt nhìn xuyên qua được.', en: 'A closed jar of oxygen looks empty: the eye sees straight through it.' },
               text: { vi: 'Ở điều kiện thường, oxygen là chất khí không màu, không mùi, không vị. Vì thế ta không nhìn thấy nó.', en: 'Under normal conditions oxygen is a colourless gas with no smell and no taste. That is why we cannot see it.' } },
@@ -364,7 +436,7 @@
             { svg: picFire, alt: { vi: 'Ngọn nến cháy, oxygen từ hai bên đi vào ngọn lửa. Sáp nến là chất cháy.', en: 'A burning candle with oxygen coming into the flame from both sides. The wax is the fuel.' },
               text: { vi: 'Oxygen **duy trì sự cháy**: nến, gỗ, gas cháy nhờ oxygen. Không có oxygen thì không có sự cháy.', en: 'Oxygen **supports burning**: candles, wood and gas burn with its help. Without oxygen, nothing can burn.' } },
             { svg: picBreathe, alt: { vi: 'Một bạn nhỏ hít oxygen vào, cái cây cũng lấy oxygen để hô hấp.', en: 'A child breathes in oxygen, and a tree also takes in oxygen to respire.' },
-              text: { vi: 'Người, động vật, thực vật đều cần oxygen để hô hấp. Ở đâu có oxygen, ở đó có sự sống.', en: 'People, animals and plants all need oxygen to respire. Where there is oxygen, there is life.' } }
+              text: { vi: 'Người, động vật và thực vật đều cần oxygen để hô hấp, cả ban ngày lẫn ban đêm.', en: 'People, animals and plants all need oxygen to respire, by day and by night.' } }
           ] },
           { type: 'callout', kind: 'myth', text: { vi: '**"Oxygen tự cháy được."** Sai. Oxygen không tự cháy mà **duy trì sự cháy**, nên phải có chất cháy như sáp nến, gỗ hay gas. Bình oxygen ở bệnh viện vẫn phải để xa lửa, vì có oxygen thì lửa cháy rất mạnh.', en: '**"Oxygen burns by itself."** Wrong. Oxygen does not burn; it **supports burning**, so there must be a fuel such as wax, wood or gas. Hospital oxygen tanks are still kept away from flames, because with extra oxygen a fire burns very fiercely.' } },
           { type: 'chain', title: { vi: 'Không khí quanh Trái Đất và ô nhiễm', en: 'The air around the Earth, and pollution' }, items: [
@@ -373,7 +445,7 @@
             { svg: picShield, alt: { vi: 'Lớp không khí bao quanh Trái Đất. Một thiên thạch lao vào và bốc cháy trong lớp không khí.', en: 'A layer of air around the Earth. A meteor rushes in and burns up in the air.' },
               text: { vi: 'Không khí giúp Trái Đất không quá nóng, không quá lạnh. Thiên thạch cọ xát với không khí thì bốc cháy gần hết.', en: 'Air keeps the Earth from getting too hot or too cold. Meteors rubbing against the air burn up almost completely.' } },
             { svg: picSources, alt: { vi: 'Bốn nguồn gây ô nhiễm: xe cộ xả khí thải, nhà máy xả khói, đốt rác, núi lửa phun.', en: 'Four sources of pollution: vehicle fumes, factory smoke, burning waste and an erupting volcano.' },
-              text: { vi: 'Khói, bụi, khí thải làm không khí ô nhiễm. Xe cộ, nhà máy, đốt rác do con người; núi lửa là do tự nhiên.', en: 'Smoke, dust and fumes pollute the air. Vehicles, factories and burning waste come from people; volcanoes are natural.' } },
+              text: { vi: 'Khói, bụi, khí thải làm không khí ô nhiễm. Có nguồn do con người gây ra, có nguồn do tự nhiên.', en: 'Smoke, dust and fumes pollute the air. Some sources come from people, others from nature.' } },
             { svg: picHarm, alt: { vi: 'Một bạn ho vì khói bụi, mưa acid làm hỏng ngôi nhà, Trái Đất ấm lên.', en: 'A child coughing from smoke, acid rain damaging a house, and a warming Earth.' },
               text: { vi: 'Không khí ô nhiễm gây bệnh hô hấp, mưa acid, và làm Trái Đất ấm lên khi carbon dioxide tăng.', en: 'Polluted air causes breathing illnesses and acid rain, and more carbon dioxide warms the Earth.' } },
             { svg: picProtect, alt: { vi: 'Trồng cây, đi xe buýt hay xe đạp, dùng điện gió và điện Mặt Trời.', en: 'Planting trees, taking the bus or a bike, and using wind and solar power.' },
@@ -382,13 +454,13 @@
           { type: 'check', question: { id: 'c-natural', type: 'mcq',
             prompt: { vi: 'Nguyên nhân nào sau đây gây ô nhiễm không khí do tự nhiên?', en: 'Which of these causes air pollution naturally?' },
             options: [
-              { text: { vi: 'Núi lửa phun', en: 'A volcano erupting' }, correct: true, feedback: { vi: 'Phải, núi lửa phun ra tro, bụi và khí độc mà không do con người gây ra.', en: 'Yes: a volcano throws out ash, dust and harmful gases without any help from people.' } },
-              { text: { vi: 'Khí thải ô tô', en: 'Car exhaust' }, feedback: { vi: 'Ô tô do con người chế tạo và lái, nên khí thải ô tô là nguyên nhân từ con người.', en: 'Cars are made and driven by people, so car exhaust is a human cause.' } },
-              { text: { vi: 'Đốt rác thải', en: 'Burning waste' }, feedback: { vi: 'Rác do con người thải ra và đốt đi, nên đây là nguyên nhân từ con người.', en: 'People make the waste and burn it, so this is a human cause.' } },
-              { text: { vi: 'Khói nhà máy', en: 'Factory smoke' }, feedback: { vi: 'Nhà máy do con người xây và vận hành, nên khói nhà máy là nguyên nhân từ con người.', en: 'People build and run factories, so factory smoke is a human cause.' } }
+              { text: { vi: 'Khí mùi trứng thối ở suối nước nóng', en: 'Rotten-egg gas from a hot spring' }, correct: true, feedback: { vi: 'Đúng. Khí này thoát lên từ lòng đất, không ai làm ra nó.', en: 'Right. This gas rises from under the ground; nobody makes it.' } },
+              { text: { vi: 'Khói từ màn bắn pháo hoa đêm hội', en: 'Smoke from festival fireworks' }, feedback: { vi: 'Đêm hội không có người thì có khói này không?', en: 'Would this smoke be there without people at the festival?' } },
+              { text: { vi: 'Bụi do xe tải chở cát chạy qua phố', en: 'Dust from sand trucks in a street' }, feedback: { vi: 'Cát có sẵn trong tự nhiên, nhưng ai làm nó bay lên phố?', en: 'Sand is natural, but who stirs it up in the street?' } },
+              { text: { vi: 'Khói thuốc lá trong một căn phòng', en: 'Cigarette smoke inside a room' }, feedback: { vi: 'Khói này có nếu không ai châm lửa không?', en: 'Would this smoke exist if nobody lit it?' } }
             ],
-            explain: { vi: 'Núi lửa phun là nguyên nhân tự nhiên; xe cộ, nhà máy, đốt rác là do con người.', en: 'A volcano is a natural cause; vehicles, factories and burning waste come from people.' } } },
-          { type: 'callout', kind: 'real', text: { vi: 'Ở bệnh viện, người bệnh khó thở được thở thêm oxygen từ bình. Thợ lặn, người leo núi rất cao và nhà du hành mang bình dưỡng khí, vì nơi đó không có hoặc có ít oxygen.', en: 'In hospitals, patients who struggle to breathe get extra oxygen from a tank. Divers, high mountain climbers and astronauts carry breathing tanks, because there is little or no oxygen where they go.' } }
+            explain: { vi: 'Hỏi: nếu không có con người, nguồn này có còn không? Nếu còn thì đó là nguyên nhân tự nhiên.', en: 'Ask: would this source still be there without people? If so, it is a natural cause.' } } },
+          { type: 'callout', kind: 'real', text: { vi: 'Ở bệnh viện, người khó thở được thở thêm oxygen khi bác sĩ chỉ định. Oxygen ở đó được dùng như một loại thuốc: thở bao nhiêu, trong bao lâu là do bác sĩ quyết định.', en: 'In hospitals, people who struggle to breathe get extra oxygen when a doctor orders it. There it is used like a medicine: the doctor decides how much and for how long.' } }
         ]
       },
 
@@ -401,7 +473,7 @@
           { svg: picGrid, alt: { vi: 'Lưới 100 ô: 78 nitrogen, 21 oxygen, 1 khí khác.', en: 'A 100-square grid: 78 nitrogen, 21 oxygen, 1 other.' },
             text: { vi: 'Không khí: khoảng 78% nitrogen, 21% oxygen, 1% khí khác theo thể tích.', en: 'Air by volume: about 78% nitrogen, 21% oxygen, 1% other gases.' } },
           { svg: picA3, alt: { vi: 'Cốc úp nến: nến tắt, nước dâng khoảng 1/5 cốc.', en: 'Candle under a glass: the candle is out and the water has risen about 1/5.' },
-            text: { vi: 'Cốc úp nến: nước dâng khoảng 1/5, vì oxygen chiếm khoảng 1/5.', en: 'Candle under a glass: water rises about 1/5, as oxygen is about 1/5.' } },
+            text: { vi: 'Cốc úp nến cho số ước lượng; đo chính xác, oxygen khoảng 21%.', en: 'The candle test only gives an estimate; precise measurements show about 21% oxygen.' } },
           { svg: picColorless, alt: { vi: 'Bình oxygen trông như rỗng.', en: 'A jar of oxygen looks empty.' },
             text: { vi: 'Oxygen là khí không màu, không mùi, không vị, ít tan trong nước.', en: 'Oxygen is a colourless, odourless, tasteless gas, slightly soluble in water.' } },
           { svg: picFire, alt: { vi: 'Oxygen đi vào ngọn lửa nến.', en: 'Oxygen going into a candle flame.' },
@@ -420,64 +492,66 @@
       practice: {
         questions: [
           { id: 'p-most', type: 'mcq', kind: 'explain',
-            prompt: { vi: 'Khí nào chiếm phần trăm thể tích lớn nhất trong không khí?', en: 'Which gas has the biggest share of the air by volume?' },
+            prompt: { vi: 'Lọ khí lạ không màu: que đang cháy đưa vào thì tắt, nước vôi trong không đục (carbon dioxide làm đục), làm lạnh không đọng nước. Trong lọ là khí nào?', en: 'A colourless mystery gas puts out a burning stick, leaves limewater clear (carbon dioxide turns it cloudy) and forms no droplets when cooled. Which gas is it?' },
             options: [
-              { text: { vi: 'Nitrogen', en: 'Nitrogen' }, correct: true, feedback: { vi: 'Đúng vậy, nitrogen chiếm khoảng 78%, tức 78 trong 100 ô của lưới.', en: 'That is right: nitrogen is about 78%, 78 of the 100 squares in the grid.' } },
-              { text: { vi: 'Oxygen', en: 'Oxygen' }, feedback: { vi: 'Oxygen quan trọng nhất cho sự sống nhưng chỉ chiếm khoảng 21%. Quan trọng không có nghĩa là nhiều nhất.', en: 'Oxygen matters most for life, but it is only about 21%. Most important does not mean most plentiful.' } },
-              { text: { vi: 'Carbon dioxide', en: 'Carbon dioxide' }, feedback: { vi: 'Carbon dioxide nằm trong phần 1% cùng hơi nước và khí khác, rất ít.', en: 'Carbon dioxide is inside the 1% along with water vapour and other gases: very little.' } },
-              { text: { vi: 'Hơi nước', en: 'Water vapour' }, feedback: { vi: 'Hơi nước có thật trong không khí (cốc nước đá đọng nước), nhưng chỉ thuộc phần 1% nhỏ bé.', en: 'Water vapour is really there (an ice-cold glass gets wet), but it is only part of the small 1%.' } }
+              { text: { vi: 'Nitrogen', en: 'Nitrogen' }, correct: true, feedback: { vi: 'Đúng. Khí này không duy trì sự cháy và không cho hai dấu hiệu kia.', en: 'Right. This gas does not support burning and gives neither of the other two signs.' } },
+              { text: { vi: 'Oxygen', en: 'Oxygen' }, feedback: { vi: 'Oxygen duy trì sự cháy. Que đang cháy đưa vào sẽ thế nào?', en: 'Oxygen supports burning. What would the burning stick do?' } },
+              { text: { vi: 'Carbon dioxide', en: 'Carbon dioxide' }, feedback: { vi: 'Khí này cũng làm que tắt. Con đọc lại dấu hiệu của nước vôi trong.', en: 'This gas also puts the stick out. Read the limewater clue again.' } },
+              { text: { vi: 'Hơi nước', en: 'Water vapour' }, feedback: { vi: 'Con đọc lại dấu hiệu cuối: hơi nước gặp lạnh thì thành gì?', en: 'Read the last clue again: what does water vapour turn into when cooled?' } }
             ],
-            explain: { vi: 'Theo thể tích: nitrogen khoảng 78%, oxygen khoảng 21%, còn lại khoảng 1%.', en: 'By volume: nitrogen about 78%, oxygen about 21%, the rest about 1%.' } },
+            explain: { vi: 'Ta nhận ra một khí không màu nhờ cách nó tác động lên vật khác. Thử với lửa chỉ làm cùng thầy cô.', en: 'We recognise a colourless gas by what it does to other things. Only test with a flame alongside a teacher.' } },
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Minh nói: "Nến trong cốc úp tắt vì nó đã đốt hết sạch không khí trong cốc." Minh sai ở đâu?', en: 'Minh says: "The candle under the glass goes out because it has burned up all the air in the glass." Where is Minh wrong?' },
+            figure: { svg: picSensor, alt: { vi: 'Cốc úp lên nến trong chậu nước, trong cốc có đầu đo. Lúc đầu máy chỉ oxygen 21%; lúc nến vừa tắt máy chỉ 16%.', en: 'A glass over a candle in a basin, with a sensor probe inside. At first the display shows oxygen 21%; as the candle goes out it shows 16%.' } },
+            prompt: { vi: 'Cô đặt máy đo trong cốc úp nến (số giả sử): lúc đầu oxygen là 21%, lúc nến vừa tắt là 16%. Nến đã dùng khoảng bao nhiêu phần lượng oxygen?', en: 'A teacher puts a sensor in the glass (made-up numbers): oxygen is 21% at the start and 16% as the candle goes out. About how much of the oxygen was used?' },
             options: [
-              { text: { vi: 'Nến chỉ dùng oxygen; nitrogen vẫn còn, nên cốc vẫn đầy khí', en: 'The candle only uses oxygen; the nitrogen stays, so the glass is still full of gas' }, correct: true, feedback: { vi: 'Nước chỉ dâng khoảng 1/5 cốc, nên 4/5 cốc vẫn là khí, chủ yếu là nitrogen. Nến tắt vì thiếu oxygen.', en: 'The water rose only about 1/5, so 4/5 of the glass is still gas, mostly nitrogen. The candle goes out for lack of oxygen.' } },
-              { text: { vi: 'Nến tắt vì nước dâng lên chạm vào bấc nến làm ướt nó', en: 'The candle goes out because the rising water reaches the wick and wets it' }, feedback: { vi: 'Nến đứng trên giá đỡ cao, nước chỉ dâng khoảng 1/5 cốc nên không chạm tới bấc. Nến tắt vì thiếu oxygen.', en: 'The candle stands on a tall stand and the water rises only about 1/5, so it never reaches the wick. The candle goes out for lack of oxygen.' } },
-              { text: { vi: 'Minh đúng, vì nếu còn khí thì nến đã cháy tiếp chứ không tắt', en: 'Minh is right: if any gas were left, the candle would keep burning' }, feedback: { vi: 'Không phải khí nào cũng giúp nến cháy. Nitrogen chiếm phần lớn cốc nhưng không duy trì sự cháy.', en: 'Not every gas helps a candle burn. Nitrogen fills most of the glass but does not support burning.' } }
+              { text: { vi: 'Khoảng một phần tư, phần lớn oxygen vẫn còn', en: 'About a quarter; most of the oxygen is still there' }, correct: true, feedback: { vi: 'Đúng. Số đo giảm 5 trong 21 phần, tức gần một phần tư. Nến tắt sớm hơn nhiều so với lúc oxygen hết.', en: 'Right. The reading fell by 5 out of 21, close to a quarter. The candle goes out long before the oxygen is gone.' } },
+              { text: { vi: 'Khoảng ba phần tư, oxygen chỉ còn rất ít', en: 'About three quarters; very little oxygen is left' }, feedback: { vi: 'Con so hai số đo: số còn lại gần số lúc đầu hay gần 0 hơn?', en: 'Compare the two readings: is the last one closer to the first one or to 0?' } },
+              { text: { vi: 'Toàn bộ, vì oxygen hết sạch thì nến mới tắt', en: 'All of it; a candle stops only when it is all gone' }, feedback: { vi: 'Nếu hết sạch thì máy phải chỉ số nào lúc nến tắt?', en: 'If it were all gone, what would the sensor show when the candle goes out?' } }
             ],
-            explain: { vi: 'Chỉ oxygen duy trì sự cháy. Hết oxygen thì nến tắt, dù cốc vẫn còn nhiều nitrogen.', en: 'Only oxygen supports burning. When the oxygen runs out the candle goes out, even with plenty of nitrogen left.' } },
+            explain: { vi: 'Nến cần đủ oxygen mới cháy được. Khi oxygen loãng đi vài phần trăm, nến đã tắt.', en: 'A candle needs enough oxygen to burn. Once oxygen thins out by a few per cent, the flame dies.' } },
 
           { id: 'p-bigcup', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Nếu úp một cốc to gấp đôi lên cây nến giống hệt, điều gì xảy ra?', en: 'If you put a glass twice as big over an identical candle, what happens?' },
+            figure: { svg: picTwoGlasses, alt: { vi: 'Hai chậu nước. Cốc nhỏ úp một cây nến đang cháy. Cốc to gấp đôi úp hai cây nến giống hệt, cũng đang cháy.', en: 'Two basins of water. The small glass covers one burning candle. The glass of twice the volume covers two candles just like it, also burning.' } },
+            prompt: { vi: 'Cốc nhỏ úp một cây nến. Cốc to gấp đôi úp hai cây nến giống hệt cây kia. Theo mô hình ở bước 2, cốc nào có nến tắt trước?', en: 'A small glass covers one candle. A glass twice as big covers two candles just like it. By the step 2 model, in which glass do the candles go out first?' },
             options: [
-              { text: { vi: 'Nến cháy lâu hơn, vì cốc to chứa nhiều oxygen hơn', en: 'It burns longer, because a bigger glass holds more oxygen' }, correct: true, feedback: { vi: 'Cốc to gấp đôi thì có lượng oxygen gấp đôi, nên nến cháy được lâu hơn, khoảng gấp đôi trong mô hình ở bước 2.', en: 'Twice the glass holds twice the oxygen, so the candle burns longer, about twice as long in the step 2 model.' } },
-              { text: { vi: 'Nến cháy lâu như cũ, vì nến vẫn là cây nến cũ', en: 'It burns just as long, because it is the same candle' }, feedback: { vi: 'Nến chỉ cháy khi còn oxygen. Cốc to có nhiều oxygen hơn nên nến cháy được lâu hơn. Ở bước 2, cốc 1000 ml cho nến cháy lâu hơn cốc 500 ml.', en: 'A candle only burns while there is oxygen. A bigger glass has more oxygen, so it lasts longer; in step 2 the 1000 ml glass beat the 500 ml one.' } },
-              { text: { vi: 'Nước dâng lên tới nửa cốc, vì cốc có nhiều oxygen', en: 'The water rises to half the glass, because there is more oxygen' }, feedback: { vi: 'Cốc to có nhiều oxygen hơn, nhưng oxygen vẫn chỉ khoảng 1/5 không khí trong cốc. Nước vẫn dâng khoảng 1/5 cốc.', en: 'A bigger glass has more oxygen, but oxygen is still about 1/5 of the air in it. The water still rises about 1/5.' } }
+              { text: { vi: 'Gần như cùng lúc: gấp đôi oxygen, gấp đôi nến', en: 'About together: twice the oxygen, twice the candles' }, correct: true, feedback: { vi: 'Đúng. Mỗi cây nến trong cốc to vẫn có phần oxygen bằng cây nến trong cốc nhỏ.', en: 'Right. Each candle in the big glass still has the same share of oxygen as the one in the small glass.' } },
+              { text: { vi: 'Cốc nhỏ tắt trước, vì cốc to luôn cháy lâu hơn', en: 'The small one, as a big glass always burns longer' }, feedback: { vi: 'Cốc to cháy lâu hơn khi số nến như nhau. Ở đây số nến có như nhau không?', en: 'A big glass lasts longer when the number of candles is the same. Is it the same here?' } },
+              { text: { vi: 'Cốc to tắt trước, vì hai cây nến đốt nhanh hơn', en: 'The big one, as two candles use it up faster' }, feedback: { vi: 'Hai cây dùng oxygen nhanh hơn thật. Nhưng cốc to có sẵn bao nhiêu oxygen so với cốc nhỏ?', en: 'Two candles do use oxygen faster. But how much oxygen does the big glass start with, compared with the small one?' } }
             ],
-            explain: { vi: 'Lượng oxygen tỉ lệ với thể tích cốc, nên cốc to thì nến cháy lâu hơn. Phần nước dâng thì luôn khoảng 1/5 cốc.', en: 'The oxygen grows with the size of the glass, so a bigger glass burns longer. The water always rises about 1/5 of the glass.' } },
+            explain: { vi: 'Phải so cả lượng oxygen lẫn số cây nến. Đây là mô hình đơn giản; nến thật còn chênh nhau một chút.', en: 'Compare both the oxygen and the number of candles. This is a simple model; real candles differ a little.' } },
 
           { id: 'p-litres', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Một bình chứa 200 lít không khí. Trong bình có khoảng bao nhiêu lít oxygen?', en: 'A tank holds 200 litres of air. About how many litres of oxygen are in it?' },
+            prompt: { vi: 'Một bể kính kín chứa 200 lít không khí thường. Người đo muốn ước lượng thể tích oxygen bên trong: kết quả tính theo tỉ lệ 21% là bao nhiêu lít?', en: 'A sealed glass tank holds 200 litres of ordinary air. Using the 21% share, about how many litres of oxygen are inside?' },
             answer: 42, tolerance: 0, unit: { vi: 'lít', en: 'litres' },
             commonErrors: [
-              { value: 156, feedback: { vi: '156 lít là phần nitrogen (78%). Oxygen chỉ khoảng 21%.', en: '156 litres is the nitrogen (78%). Oxygen is only about 21%.' } },
-              { value: 21, feedback: { vi: '21 lít là oxygen trong 100 lít. Bình có 200 lít, gấp đôi 100 lít.', en: '21 litres is the oxygen in 100 litres. The tank holds 200 litres, twice as much.' } },
-              { value: 40, feedback: { vi: 'Con lấy 1/5 nên ra gần đúng. Tính theo 21% thì được 42 lít.', en: 'You used 1/5, which is close. Using 21% gives 42 litres.' } }
+              { value: 156, feedback: { vi: 'Con vừa tính cho khí nhiều nhất trong không khí. Đề hỏi khí nào?', en: 'You worked out the most plentiful gas in air. Which gas does the question ask about?' } },
+              { value: 21, feedback: { vi: 'Con đã tính đúng cho 100 lít. Bể này chứa bao nhiêu lít?', en: 'That is right for 100 litres. How many litres does this tank hold?' } },
+              { value: 40, feedback: { vi: 'Con đang lấy 1/5 (20%) nên hơi thấp hơn mức 21%. Hãy tính lại theo 21%.', en: 'You used 1/5 (20%), just below 21%. Recalculate using 21%.' } }
             ],
-            wrongFeedback: { vi: 'Cứ 100 lít không khí có khoảng 21 lít oxygen. Vậy 200 lít có bao nhiêu?', en: 'Every 100 litres of air hold about 21 litres of oxygen. So how much in 200 litres?' },
+            wrongFeedback: { vi: 'Tìm 1% của 200 lít trước, rồi lấy đủ số phần trăm của oxygen.', en: 'Find 1% of 200 litres first, then take as many per cent as oxygen has.' },
             explain: { vi: '21% của 200 lít: 200 × 21 : 100 = 42 lít oxygen.', en: '21% of 200 litres: 200 × 21 ÷ 100 = 42 litres of oxygen.' } },
 
           { id: 'p-sort', type: 'classify', kind: 'explain',
             prompt: { vi: 'Mỗi nguồn gây ô nhiễm không khí sau đây là do tự nhiên hay do con người?', en: 'Is each source of air pollution natural or caused by people?' },
             buckets: [ { id: 'nature', label: { vi: 'Tự nhiên', en: 'Natural' } }, { id: 'people', label: { vi: 'Con người', en: 'People' } }, { id: 'both', label: { vi: 'Có thể cả hai', en: 'Could be either' } } ],
             items: [
-              { text: { vi: 'Núi lửa phun', en: 'A volcano erupting' }, bucket: 'nature', feedback: { vi: 'Núi lửa phun là nguyên nhân tự nhiên.', en: 'A volcano erupting is a natural cause.' } },
-              { text: { vi: 'Khí thải ô tô, xe máy', en: 'Car and motorbike exhaust' }, bucket: 'people', feedback: { vi: 'Xe cộ do con người dùng, khí thải là nguyên nhân từ con người.', en: 'People use vehicles, so the exhaust is a human cause.' } },
-              { text: { vi: 'Khói nhà máy', en: 'Factory smoke' }, bucket: 'people', feedback: { vi: 'Nhà máy do con người xây và vận hành.', en: 'People build and run factories.' } },
-              { text: { vi: 'Đốt rác thải', en: 'Burning waste' }, bucket: 'people', feedback: { vi: 'Rác do con người thải ra và đốt.', en: 'People make the waste and burn it.' } },
+              { text: { vi: 'Bão cát từ sa mạc thổi tới', en: 'A desert dust storm' }, bucket: 'nature', feedback: { vi: 'Bão cát do gió mạnh trong tự nhiên cuốn bụi cát lên không khí.', en: 'Dust storms are lifted into the air by natural winds.' } },
+              { text: { vi: 'Khí thải tàu thuỷ chạy dầu', en: 'Exhaust from diesel ships' }, bucket: 'people', feedback: { vi: 'Tàu thuỷ do con người đóng và vận hành, khí thải là nguyên nhân từ con người.', en: 'People build and run ships, so their exhaust is a human cause.' } },
+              { text: { vi: 'Đốt rơm rạ sau vụ gặt', en: 'Burning rice straw after harvest' }, bucket: 'people', feedback: { vi: 'Đốt rơm rạ trên đồng tạo nhiều khói bụi do hoạt động của con người.', en: 'Burning crop straw creates thick smoke from human farming activity.' } },
+              { text: { vi: 'Bụi từ công trường phá dỡ nhà', en: 'Dust from a demolition site' }, bucket: 'people', feedback: { vi: 'Phá dỡ công trình là hoạt động xây dựng của con người.', en: 'Demolition is a human construction activity.' } },
               { text: { vi: 'Cháy rừng', en: 'Forest fires' }, bucket: 'both', feedback: { vi: 'Cháy rừng có thể do sét, nắng nóng (tự nhiên) hoặc do con người đốt, bất cẩn với lửa.', en: 'Forest fires can start from lightning or heat (natural) or from people burning or being careless with fire.' } }
             ],
-            explain: { vi: 'Núi lửa là nguyên nhân tự nhiên; xe cộ, nhà máy, đốt rác do con người; cháy rừng có thể do cả hai.', en: 'Volcanoes are natural; vehicles, factories and burning waste come from people; forest fires can be either.' } },
+            explain: { vi: 'Bão cát là nguyên nhân tự nhiên; tàu thuỷ, đốt rơm rạ, công trường do con người; cháy rừng có thể do cả hai.', en: 'Dust storms are natural; ships, crop burning and demolition come from people; forest fires can be either.' } },
 
           { id: 'p-fish', type: 'mcq', kind: 'explain',
-            prompt: { vi: 'Vì sao cá sống được trong nước?', en: 'Why can fish live in water?' },
+            prompt: { vi: 'Mất điện, máy sục khí của bể cá đông ngừng chạy. Vài giờ sau, cá ngoi lên sát mặt nước há miệng liên tục. Vì sao?', en: 'The power goes out and the air pump of a crowded fish tank stops. Hours later the fish stay at the surface, gulping. Why?' },
             options: [
-              { text: { vi: 'Vì trong nước có một ít oxygen hoà tan để cá thở', en: 'Because water holds a little dissolved oxygen for them to breathe' }, correct: true, feedback: { vi: 'Oxygen ít tan trong nước, nhưng lượng nhỏ hoà tan đó đủ cho cá hô hấp.', en: 'Oxygen dissolves only a little in water, but that small amount is enough for fish to respire.' } },
-              { text: { vi: 'Vì cá là loài duy nhất không cần oxygen để sống', en: 'Because fish are the only animals that need no oxygen' }, feedback: { vi: 'Cá cũng cần oxygen. Đó là lí do bể cá thường có máy sục khí để thêm oxygen vào nước.', en: 'Fish need oxygen too. That is why fish tanks often have an air pump to add oxygen to the water.' } },
-              { text: { vi: 'Vì cá tách nước ra để lấy oxygen có trong nước', en: 'Because fish split water apart to get its oxygen' }, feedback: { vi: 'Cá không tách được nước. Mang cá lấy oxygen hoà tan sẵn trong nước, giống như ta hít oxygen trong không khí.', en: 'Fish cannot split water. Their gills take the oxygen already dissolved in it, just as we breathe oxygen from the air.' } }
+              { text: { vi: 'Oxygen trong nước bị cá dùng dần, được bù quá chậm', en: 'The fish use up the dissolved oxygen faster than it returns' }, correct: true, feedback: { vi: 'Đúng. Nước chỉ chứa ít oxygen. Sát mặt nước có nhiều oxygen hơn vì chỗ đó tiếp xúc với không khí.', en: 'Right. Water holds little oxygen. There is more near the surface, where the water touches the air.' } },
+              { text: { vi: 'Nước lặng thì mang cá không tách nước ra oxygen được', en: 'In still water their gills cannot split water into oxygen' }, feedback: { vi: 'Mang cá không tách nước. Oxygen cá dùng đã có sẵn ở đâu?', en: 'Gills do not split water. Where is the oxygen that fish use?' } },
+              { text: { vi: 'Cá vốn thở bằng miệng, sục khí chỉ để nước đẹp hơn', en: 'Fish breathe by mouth; the pump only makes water pretty' }, feedback: { vi: 'Lúc máy còn chạy, cá có phải ngoi lên không? Vậy bọt khí giúp thêm gì?', en: 'Did the fish come up while the pump ran? So what did the bubbles add?' } }
             ],
-            explain: { vi: 'Oxygen có ở khắp nơi: trong không khí, trong nước, trong đất xốp. Ở đâu có oxygen, ở đó có sự sống.', en: 'Oxygen is everywhere: in air, in water, in loose soil. Where there is oxygen, there is life.' } }
+            explain: { vi: 'Oxygen ít tan trong nước, nên bể đông cá cần sục khí thường xuyên.', en: 'Oxygen dissolves only a little in water, so a crowded tank needs steady bubbling.' } }
         ]
       },
 
@@ -486,32 +560,32 @@
         intro: { vi: 'Oxygen và không khí có mặt trong rất nhiều việc quanh con: nấu ăn, đi lại, thở. Hãy dùng điều vừa học để giải thích.', en: 'Oxygen and air are part of many everyday things: cooking, travelling, breathing. Use what you just learned to explain them.' },
         questions: [
           { id: 'a-diver', type: 'mcq', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 446\" role=\"img\" aria-label=\"Sơ đồ nối vai trò không khí lớp 4 với thành phần oxygen cần cho hô hấp lớp 6\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 4: Không khí quanh ta</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Gr 4: Air around us</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"105\" font-size=\"24\">~21% khí oxygen (O₂)</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"130\" font-size=\"19\">~21% oxygen (O₂)</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"162\" font-size=\"22\">Duy trì hô hấp cho con người</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"185\" font-size=\"18\">Supports human breathing</text></g><path d=\"M200,209 L200,237 M193,228 L200,237 L207,228\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"243\" width=\"372\" height=\"189\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"277\" font-size=\"22\">Dưới nước / Núi cao</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"300\" font-size=\"18\">Underwater / High peaks</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"334\" font-size=\"24\">Thiếu O₂ để hít thở</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"359\" font-size=\"19\">Not enough O₂ to breathe</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"391\" font-size=\"22\">Phải mang bình khí chứa O₂</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"414\" font-size=\"18\">Must carry oxygen tanks</text></g></svg>", alt: {"vi":"Con người cần khí oxygen trong không khí để hô hấp; dưới nước và trên núi cao thiếu oxygen nên phải mang bình khí.","en":"Humans need oxygen from air to breathe; underwater and on high peaks oxygen is scarce, so tanks are required."} },
-            prompt: { vi: 'Vì sao thợ lặn dưới nước và người leo núi rất cao phải mang bình dưỡng khí?', en: 'Why do divers and climbers on very high mountains carry breathing tanks?' },
+            figure: { svg: picDiverClimber, alt: { vi: 'Bên trái: thợ lặn dưới biển đeo bình khí sau lưng. Bên phải: người leo đỉnh núi tuyết cao đeo bình khí thở.', en: 'Left: a scuba diver underwater wearing a tank on their back. Right: a climber on a high snowy peak wearing a breathing tank.' } },
+            prompt: { vi: 'Thợ lặn dưới biển thường mang bình không khí nén, còn người leo đỉnh núi rất cao mang bình khí thở. Điểm chung quan trọng nhất khiến cả hai đều cần mang theo bình là gì?', en: 'Scuba divers usually carry compressed-air tanks, and climbers on very high peaks carry breathing tanks. What main reason do both share for carrying a tank?' },
             options: [
-              { text: { vi: 'Vì nơi đó không có hoặc có rất ít oxygen để thở', en: 'Because there is little or no oxygen to breathe there' }, correct: true, feedback: { vi: 'Dưới nước không có không khí để hít, còn trên núi rất cao không khí loãng nên ít oxygen. Bình dưỡng khí bù phần oxygen thiếu.', en: 'Under water there is no air to breathe in, and high up the air is thin with less oxygen. The tank makes up for it.' } },
-              { text: { vi: 'Vì bình chứa nitrogen, khí cần nhất cho cơ thể người', en: 'Because the tank holds nitrogen, the gas the body needs most' }, feedback: { vi: 'Nitrogen nhiều nhất trong không khí nhưng cơ thể cần oxygen để hô hấp. Bình phải có oxygen.', en: 'Nitrogen is the biggest part of air, but the body needs oxygen to respire. The tank must hold oxygen.' } },
-              { text: { vi: 'Vì bình nặng giúp họ đứng vững, không bị trôi đi', en: 'Because the heavy tank keeps them steady so they do not drift' }, feedback: { vi: 'Bình dưỡng khí để thở chứ không để làm nặng người. Không có oxygen thì người không sống được.', en: 'The tank is for breathing, not for weight. Without oxygen a person cannot live.' } }
+              { text: { vi: 'Vì nơi đó không có hoặc có rất ít oxygen để thở', en: 'Because there is little or no oxygen available to breathe' }, correct: true, feedback: { vi: 'Dưới nước không có không khí để hít, còn trên núi rất cao không khí loãng nên ít oxygen. Thợ lặn thường thở không khí nén từ bình, còn người leo đỉnh rất cao mang bình khí thở để bù oxygen.', en: 'Under water there is no air to breathe in, and high up the air is thin with less oxygen. Divers usually breathe compressed air from their tank, while high-altitude climbers carry breathing tanks.' } },
+              { text: { vi: 'Vì bình chứa nitrogen, khí cần nhất cho cơ thể người', en: 'Because the tank holds nitrogen, the gas the body needs most' }, feedback: { vi: 'Nitrogen có nhiều nhất trong không khí, nhưng cơ thể có dùng khí này để hô hấp không?', en: 'Nitrogen is the biggest part of air, but does the body use it to respire?' } },
+              { text: { vi: 'Vì dưới nước sâu và trên đỉnh núi cao có quá nhiều khí độc', en: 'Because deep water and high peaks are full of poisonous gases' }, feedback: { vi: 'Hai nơi đó không đầy khí độc. Dưới nước có không khí để hít không, còn trên núi rất cao thì sao?', en: 'Those places are not full of poisonous gas. Is there air to breathe in underwater, and what about very high mountains?' } }
             ],
-            explain: { vi: 'Không khí quanh ta có khoảng 21% oxygen. Nơi thiếu oxygen thì phải mang theo nguồn oxygen.', en: 'The air around us is about 21% oxygen. Where oxygen is missing, people must bring their own.' } },
+            explain: { vi: 'Không khí quanh ta có khoảng 21% oxygen. Nơi không có hoặc quá ít oxygen thì cần mang bình khí thở (thợ lặn thường dùng không khí nén, không phải oxygen nguyên chất).', en: 'The air around us is about 21% oxygen. Where oxygen is missing or scarce, people carry breathing tanks (divers usually use compressed air, not pure oxygen).' } },
 
           { id: 'a-fan', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Khi nhóm bếp than, người lớn quạt vào bếp thì than cháy mạnh hơn. Vì sao?', en: 'When lighting a charcoal stove, adults fan it and the coals burn more strongly. Why?' },
+            prompt: { vi: 'Khi nhóm bếp than ở sân thoáng ngoài trời, người lớn quạt vào bếp thì than cháy mạnh hơn. Vì sao?', en: 'When lighting a charcoal stove outdoors in an open yard, adults fan it and the coals burn more strongly. Why?' },
             options: [
-              { text: { vi: 'Quạt đưa thêm không khí, tức thêm oxygen vào bếp', en: 'Fanning brings more air, and so more oxygen, to the fire' }, correct: true, feedback: { vi: 'Không khí mới mang theo oxygen. Có thêm oxygen thì than cháy mạnh hơn, vì oxygen duy trì sự cháy.', en: 'Fresh air carries oxygen. With more oxygen the coals burn harder, because oxygen supports burning.' } },
-              { text: { vi: 'Quạt đưa thêm nitrogen, khí giúp than cháy tốt nhất', en: 'Fanning brings more nitrogen, the gas that helps coal burn best' }, feedback: { vi: 'Nitrogen không duy trì sự cháy; trong cốc úp, nến tắt dù còn rất nhiều nitrogen. Khí giúp cháy là oxygen.', en: 'Nitrogen does not support burning: under the glass the candle went out with lots of nitrogen left. The gas that helps is oxygen.' } },
-              { text: { vi: 'Gió từ quạt tự bốc cháy nên làm lửa to hơn', en: 'The moving air itself catches fire and makes the flame bigger' }, feedback: { vi: 'Không khí không tự cháy, oxygen cũng không tự cháy. Chất cháy là than; oxygen chỉ giúp than cháy.', en: 'Air does not burn, and neither does oxygen. The fuel is the charcoal; oxygen only helps it burn.' } }
+              { text: { vi: 'Quạt đưa thêm không khí, tức thêm oxygen vào bếp', en: 'Fanning brings more air, and so more oxygen, right to the fire' }, correct: true, feedback: { vi: 'Không khí mới mang theo oxygen. Có thêm oxygen thì than cháy mạnh hơn, vì oxygen duy trì sự cháy.', en: 'Fresh air carries oxygen. With more oxygen the coals burn harder, because oxygen supports burning.' } },
+              { text: { vi: 'Quạt đưa thêm nitrogen, khí giúp than cháy tốt nhất', en: 'Fanning brings more nitrogen, the gas that helps coal burn best' }, feedback: { vi: 'Trong cốc úp, nến tắt dù còn rất nhiều nitrogen. Vậy khí này có giúp cháy không?', en: 'Under the glass, the candle went out with lots of nitrogen left. So does this gas help burning?' } },
+              { text: { vi: 'Gió từ quạt tự bốc cháy nên làm lửa to hơn', en: 'The moving air itself catches fire and makes the flame bigger' }, feedback: { vi: 'Không khí không tự cháy; chất cháy là than. Vậy gió mang thêm gì tới cho than?', en: 'Air does not burn; the fuel is the charcoal. So what does the wind bring to the charcoal?' } }
             ],
-            explain: { vi: 'Lửa cần chất cháy và oxygen. Thêm oxygen thì lửa mạnh hơn, hết oxygen thì lửa tắt.', en: 'Fire needs a fuel and oxygen. More oxygen makes it stronger; no oxygen puts it out.' } },
+            explain: { vi: 'Lửa cần chất cháy và oxygen; quạt đưa thêm oxygen giúp than cháy mạnh hơn. Lưu ý: tuyệt đối không đốt bếp than trong phòng kín vì dễ sinh khí độc CO gây ngộ độc, ngạt thở.', en: 'Fire needs fuel and oxygen; fanning brings more oxygen so coals burn stronger. Safety note: never burn charcoal indoors in a closed room because deadly carbon monoxide (CO) can build up.' } },
 
           { id: 'a-co2', type: 'mcq', kind: 'explain',
-            prompt: { vi: 'Một bạn nói: "Carbon dioxide không phải khí độc, nhưng nếu có quá nhiều trong không khí thì không khí cũng bị ô nhiễm." Bạn ấy đúng không?', en: 'A classmate says: "Carbon dioxide is not a poison, but if there is too much of it in the air, the air is still polluted." Are they right?' },
+            prompt: { vi: 'Một bạn nói: "Carbon dioxide vốn có sẵn trong không khí nên dù tăng lên rất nhiều cũng không làm ô nhiễm không khí." Bạn ấy đúng hay sai?', en: 'A classmate says: "Carbon dioxide is already in normal air, so even a large rise does not pollute the air." Are they right?' },
             options: [
-              { text: { vi: 'Đúng, vì thành phần không khí bị thay đổi, Trái Đất ấm lên', en: 'Yes: the make-up of the air changes and the Earth warms up' }, correct: true, feedback: { vi: 'Không khí bị coi là ô nhiễm khi thành phần thay đổi, như carbon dioxide tăng. Carbon dioxide tăng làm Trái Đất ấm lên, băng tan, nước biển dâng.', en: 'Air counts as polluted when its make-up changes, such as more carbon dioxide. More carbon dioxide warms the Earth, melts ice and raises the sea.' } },
-              { text: { vi: 'Sai, vì chỉ khí độc mới làm không khí bị ô nhiễm', en: 'No: only poisonous gases can pollute the air' }, feedback: { vi: 'Ô nhiễm không chỉ do khí độc. Khi oxygen giảm hay carbon dioxide tăng quá mức, không khí cũng bị ô nhiễm.', en: 'Pollution is not only about poisons. When oxygen falls or carbon dioxide rises too much, the air is polluted too.' } },
-              { text: { vi: 'Sai, vì cây cần carbon dioxide nên càng nhiều càng tốt', en: 'No: plants need carbon dioxide, so the more the better' }, feedback: { vi: 'Cây cần carbon dioxide để quang hợp, nhưng quá nhiều thì làm Trái Đất ấm lên. Cần vừa đủ chứ không phải càng nhiều càng tốt.', en: 'Plants need carbon dioxide, but too much warms the Earth. The right amount matters, not "the more the better".' } }
+              { text: { vi: 'Sai, vì thành phần không khí bị thay đổi và Trái Đất ấm lên', en: 'No: the make-up of the air changes and the Earth warms up' }, correct: true, feedback: { vi: 'Carbon dioxide là khí nhà kính: khi tăng quá mức, thành phần không khí thay đổi làm Trái Đất ấm lên; còn trong phòng kín nồng độ quá cao cũng gây ngạt nguy hiểm.', en: 'Carbon dioxide is a greenhouse gas: too much changes the air and warms the Earth, and very high levels in a closed room can also cause suffocation.' } },
+              { text: { vi: 'Đúng, vì chỉ khí độc lạ mới làm không khí bị ô nhiễm', en: 'Yes: only unfamiliar poisons can pollute the air' }, feedback: { vi: 'Ô nhiễm không chỉ do khí độc lạ. Một khí vốn có sẵn mà tăng quá nhiều thì sao?', en: 'Pollution is not only about unfamiliar poisons. What if a gas that is always there increases too much?' } },
+              { text: { vi: 'Đúng, vì cây cần carbon dioxide nên càng nhiều càng tốt', en: 'Yes: plants need carbon dioxide, so the more the better' }, feedback: { vi: 'Cây đúng là cần carbon dioxide để quang hợp. Nhưng khí này còn giữ nhiệt; quá nhiều thì sao?', en: 'Plants do need carbon dioxide. But this gas also traps heat; what happens when there is too much?' } }
             ],
-            explain: { vi: 'Không khí ô nhiễm khi thành phần của nó thay đổi: oxygen giảm, carbon dioxide tăng, có thêm khí độc, khói, bụi.', en: 'Air is polluted when its make-up changes: less oxygen, more carbon dioxide, or added harmful gases, smoke and dust.' } },
+            explain: { vi: 'Không khí ô nhiễm khi thành phần của nó thay đổi: carbon dioxide tăng làm Trái Đất ấm lên (khí nhà kính), còn nồng độ cao trong phòng kín cũng nguy hiểm.', en: 'Air is polluted when its make-up changes: excess carbon dioxide warms the Earth as a greenhouse gas, and high levels in a closed room are dangerous too.' } },
 
           { id: 'a-clean', type: 'multi', kind: 'real-world',
             prompt: { vi: 'Những việc nào giúp giảm ô nhiễm không khí? Chọn tất cả việc đúng.', en: 'Which actions help reduce air pollution? Choose all that apply.' },
@@ -533,7 +607,7 @@
             back: { vi: 'Khoảng 78% nitrogen, 21% oxygen, còn khoảng 1% là carbon dioxide, hơi nước và các khí khác.', en: 'About 78% nitrogen, 21% oxygen, and about 1% carbon dioxide, water vapour and other gases.' },
             figure: { svg: picPie, alt: { vi: 'Hình tròn 78% nitrogen, 21% oxygen, 1% khí khác.', en: 'Pie: 78% nitrogen, 21% oxygen, 1% other gases.' } } },
           { id: 'candle', front: { vi: 'Vì sao nến úp trong cốc tắt mà nước chỉ dâng khoảng 1/5 cốc?', en: 'Why does a covered candle go out while the water rises only about 1/5 of the glass?' },
-            back: { vi: 'Nến dùng hết dần oxygen, mà oxygen chỉ khoảng 1/5 không khí. Phần còn lại chủ yếu là nitrogen, không duy trì sự cháy.', en: 'The candle uses up the oxygen, which is only about 1/5 of the air. The rest is mostly nitrogen, which does not support burning.' } },
+            back: { vi: 'Nến tắt khi oxygen giảm xuống dưới mức nó cần, dù oxygen vẫn còn nhiều. Nước dâng một phần vì khí nóng nguội đi co lại.', en: 'The candle goes out once oxygen falls below what it needs, though plenty is left. Water rises partly because hot gas cools and shrinks.' } },
           { id: 'properties', front: { vi: 'Nêu các tính chất vật lí của oxygen ở điều kiện thường.', en: 'Give the physical properties of oxygen under normal conditions.' },
             back: { vi: 'Chất khí không màu, không mùi, không vị, ít tan trong nước, nặng hơn không khí.', en: 'A colourless, odourless, tasteless gas, slightly soluble in water, heavier than air.' } },
           { id: 'liquid', front: { vi: 'Oxygen có thể ở thể lỏng không? Khi đó nó trông thế nào?', en: 'Can oxygen be a liquid? What does it look like then?' },
@@ -541,7 +615,7 @@
           { id: 'myth-burns', front: { vi: 'Câu sau đúng hay sai: "Oxygen là chất cháy." Vì sao?', en: 'True or false: "Oxygen is a fuel." Why?' },
             back: { vi: 'Sai. Oxygen không tự cháy mà duy trì sự cháy: giúp sáp nến, gỗ, gas cháy.', en: 'False. Oxygen does not burn; it supports burning, helping wax, wood and gas burn.' } },
           { id: 'life', front: { vi: 'Cho ví dụ cho thấy oxygen cần cho sự sống.', en: 'Give an example showing that oxygen is needed for life.' },
-            back: { vi: 'Người, động vật, cây đều hô hấp bằng oxygen; cá thở oxygen hoà tan trong nước; người bệnh khó thở được thở thêm oxygen.', en: 'People, animals and plants respire using oxygen; fish breathe oxygen dissolved in water; patients who struggle to breathe get extra oxygen.' } },
+            back: { vi: 'Người, động vật, cây đều hô hấp bằng oxygen; cá thở oxygen hoà tan trong nước; người bệnh khó thở được thở oxygen theo chỉ định bác sĩ.', en: 'People, animals and plants respire using oxygen; fish breathe oxygen dissolved in water; patients receive oxygen under a doctor\'s orders.' } },
           { id: 'roles', front: { vi: 'Ngoài oxygen, carbon dioxide và nitrogen trong không khí có vai trò gì?', en: 'Besides oxygen, what do the carbon dioxide and nitrogen in air do?' },
             back: { vi: 'Carbon dioxide cần cho cây quang hợp. Khi có sấm sét, một ít nitrogen biến thành chất bón tự nhiên cho cây.', en: 'Carbon dioxide is needed for photosynthesis. In thunderstorms a little nitrogen becomes natural plant food.' } },
           { id: 'pollution', front: { vi: 'Ô nhiễm không khí do đâu và gây hại gì?', en: 'What causes air pollution, and what harm does it do?' },
@@ -556,24 +630,6 @@
 /* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
 (function (root) { root.KL.photoLesson("c6-oxygen-air", [
  {
-  "q": "p-error",
-  "img": "extinguished-candle-jar",
-  "h": 225,
-  "alt": {
-   "vi": "Một cây nến trắng ngắn đã tắt đặt thẳng đứng bên trong chiếc cốc thuỷ tinh úp ngược trên đĩa nước nông đặt trên bàn thí nghiệm.",
-   "en": "A short white candle with an extinguished wick standing inside an inverted clear glass jar in a shallow dish of water on a lab table."
-  }
- },
- {
-  "q": "p-bigcup",
-  "img": "two-jars-and-candles",
-  "h": 225,
-  "alt": {
-   "vi": "Hai chiếc cốc thuỷ tinh trong suốt kích thước khác nhau, một cốc nhỏ và một cốc to gấp đôi, đặt cạnh hai cây nến trắng giống hệt nhau trên bàn thí nghiệm.",
-   "en": "Two clear glass jars, one small and one twice as large, standing beside two identical short unlit white candles on a lab desk."
-  }
- },
- {
   "q": "p-fish",
   "img": "goldfish-in-aquarium",
   "h": 225,
@@ -587,8 +643,8 @@
   "img": "charcoal-stove-fan",
   "h": 225,
   "alt": {
-   "vi": "Một chiếc bếp than đất nhỏ màu xám có vài cục than hồng đặt trên sân gạch, bên cạnh có một chiếc quạt nan đan bằng tre.",
-   "en": "A small round gray clay charcoal stove with gently glowing charcoal pieces and a woven bamboo hand fan beside it on a tiled courtyard."
+   "vi": "Một chiếc bếp than nhỏ màu xám có vài cục than đen đặt trên nền gạch, bên cạnh có một chiếc quạt nan đan bằng tre.",
+   "en": "A small grey charcoal stove holding a few black pieces of charcoal on a tiled floor, with a woven bamboo hand fan beside it."
   }
  }
 ]); })(typeof window !== 'undefined' ? window : globalThis);
