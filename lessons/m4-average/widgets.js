@@ -1,4 +1,4 @@
-/* m4-average/level-bars: 1-screen interactive "San cột" widget.
+/* m4-average/level-bars: 1-screen interactive "San cột" widget (Chương trình GDPT 2018 lớp 4).
  * 3 selectable levels (3, 4, 5 columns) with natural-number averages.
  * Tap "Chuyển 1 khối" to move 1 unit block from the tallest bar to the shortest bar
  * while watching the total stay constant until all bars match the average height.
@@ -8,12 +8,12 @@
   'use strict';
   var KL = root.KL;
 
-  var INK = '#1e293b', VIOLET = '#7c3aed', GREEN = '#15803d', BLUE = '#0284c7', AMBER = '#b45309';
+  var INK = '#1e293b', VIOLET = '#7c3aed', GREEN = '#15803d';
 
   var LEVELS = [
     { id: 'c3', label: { vi: '3 cột', en: '3 bars' }, start: [2, 5, 5] },
-    { id: 'c4', label: { vi: '4 cột', en: '4 bars' }, start: [1, 3, 6, 6] },
-    { id: 'c5', label: { vi: '5 cột', en: '5 bars' }, start: [2, 2, 4, 6, 6] }
+    { id: 'c4', label: { vi: '4 cột', en: '4 bars' }, start: [1, 2, 3, 6] },
+    { id: 'c5', label: { vi: '5 cột', en: '5 bars' }, start: [3, 4, 5, 6, 7] }
   ];
 
   function levelById(id) {
@@ -69,11 +69,11 @@
     var avg = total / n;
     var even = isEven(arr);
     var maxH = 7;
-    var baseY = 178, unitH = 19;
+    var baseY = 200, unitH = 19;
     var padX = 34, availW = 400 - padX * 2;
     var colW = Math.floor(availW / n);
     var boxW = Math.min(48, colW - 14);
-    var out = '<rect x="12" y="12" width="376" height="202" rx="14" fill="#faf5ff" stroke="#d8b4fe" stroke-width="2.5"/>';
+    var out = '<rect x="12" y="12" width="376" height="226" rx="14" fill="#faf5ff" stroke="#d8b4fe" stroke-width="2.5"/>';
     out += '<line x1="26" y1="' + baseY + '" x2="374" y2="' + baseY + '" stroke="#94a3b8" stroke-width="2.5"/>';
 
     if (even) {
@@ -91,10 +91,11 @@
         var y = baseY - (k + 1) * unitH + 2;
         out += '<rect class="bar-block" x="' + x + '" y="' + y + '" width="' + boxW + '" height="' + (unitH - 4) + '" rx="4" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.8"/>';
       }
-      out += '<text x="' + Math.round(cx) + '" y="203" text-anchor="middle" font-size="22" font-weight="800" fill="' + INK + '">' + arr[i] + '</text>';
+      out += '<text x="' + Math.round(cx) + '" y="226" text-anchor="middle" font-size="22" font-weight="800" fill="' + INK + '">' + arr[i] + '</text>';
     }
-    out += '<text x="200" y="38" text-anchor="middle" font-size="22" font-weight="800" fill="' + (even ? GREEN : VIOLET) + '">' +
-      (even ? ('= ' + avg) : ('Σ = ' + total)) + '</text>';
+    var head = even ? ['Mỗi cột: ' + avg, 'Each bar: ' + avg] : ['Tổng: ' + total, 'Total: ' + total], ink = even ? GREEN : VIOLET;
+    out += '<g class="bi-svg"><text class="vi" x="200" y="36" text-anchor="middle" font-size="22" font-weight="800" fill="' + ink + '">' + head[0] + '</text>' +
+      '<text class="en" x="200" y="61" text-anchor="middle" font-size="18" font-weight="700" fill="' + ink + '">' + head[1] + '</text></g>';
     return out;
   }
 
@@ -121,8 +122,16 @@
       bars: levelById('c3').start.slice(),
       moves: 0,
       solved: {},
+      done: {},
       msg: { vi: 'Bấm "Chuyển 1 khối" để san từ cột cao nhất sang cột thấp nhất.', en: 'Tap "Move 1 block" to level from tallest to shortest.' }
     };
+
+    function markDone(id) {
+      if (!st.done[id]) {
+        st.done[id] = true;
+        ctx.done(id);
+      }
+    }
 
     KL.ui.addStyle('m4-average',
       '.m4av-lab .wk-seg{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}' +
@@ -167,7 +176,7 @@
       });
 
       KL.ui.clear(stage);
-      var svg = S.create(400, 226, { alt: { vi: 'Biểu đồ cột khối vuông đang san đều', en: 'Bar chart of unit blocks being leveled' } });
+      var svg = S.create(400, 250, { alt: { vi: 'Biểu đồ cột khối vuông đang san đều', en: 'Bar chart of unit blocks being leveled' } });
       var g = S.el('g');
       g.innerHTML = model.barsSvg(st.bars);
       svg.appendChild(g);
@@ -188,11 +197,11 @@
           if (model.isEven(st.bars)) return;
           st.bars = model.moveOne(st.bars);
           st.moves += 1;
-          ctx.done('move-one');
+          markDone('move-one');
           if (model.isEven(st.bars)) {
             st.solved[st.levelId] = true;
-            ctx.done('level-one');
-            if (solvedCount() >= 2) ctx.done('level-two');
+            markDone('level-one');
+            if (solvedCount() >= 2) markDone('level-two');
             st.msg = {
               vi: 'Bằng nhau rồi! Tổng vẫn là ' + total + ', chia đều cho ' + n + ' cột nên mỗi cột có ' + (total / n) + ' khối.',
               en: 'All even! The total stays ' + total + ', shared across ' + n + ' bars so each has ' + (total / n) + ' blocks.'
