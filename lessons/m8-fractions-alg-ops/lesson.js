@@ -1,31 +1,35 @@
-/* [Qoder-dot11] m8-fractions-alg-ops — Cộng, trừ, nhân, chia phân thức đại số (Toán 8 KNTT, Chương VI Bài 23-24).
- * Toàn bộ câu hỏi, số liệu và hình tự soạn. SGK chỉ dùng để bám phạm vi, thứ tự, thuật ngữ và kiểu dữ liệu thực tế;
- * trang in được ghi trong notes (trang in = trang PDF - 1): Bài 23 = tr. 15-19 (PDF 16-20), Bài 24 = tr. 20-24 (PDF 21-25).
- * Năm cụm kỹ năng kiểu IXL, mỗi câu có q.skills + notes ghi tên cụm:
+/* [Qoder-dot11] m8-fractions-alg-ops — Cộng, trừ, nhân, chia phân thức đại số (Chương trình GDPT 2018 lớp 8).
+ * Toàn bộ câu hỏi, số liệu và hình tự soạn; bám phạm vi, thứ tự và thuật ngữ chương trình GDPT 2018 lớp 8.
+ * Năm cụm kỹ năng, mỗi câu có q.skills + notes ghi tên cụm:
  *   K1 Cộng, trừ hai phân thức cùng mẫu          | K2 Quy đồng rồi cộng, trừ        | K3 Dấu trừ và quy tắc dấu ngoặc
  *   K4 Nhân và chia hai phân thức                | K5 Tính nhanh nhờ tính chất
  * Cơ chế dùng sẵn: q.skills (mọi câu), q.variants (6 câu), o.gate tự soạn (4 câu), ctx.done trong widget khám phá.
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, S = KL.svg, T = S.t, card = S.card, ARROW = S.arrow;
+  var KL = root.KL, S = KL.svg, card = S.card, ARROW = S.arrow;
   var INK = '#1e293b', BLUE = '#2563eb', ORANGE = '#ea580c', GREEN = '#15803d',
     RED = '#dc2626', MUTED = '#64748b', PURPLE = '#7c3aed';
 
-  /* ---------- helpers vẽ ---------- */
+  /* ---------- helpers vẽ (chuẩn Luật 91 SVG) ---------- */
   function ln(x1, y1, x2, y2, color, w, dash) {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + (w || 3) +
       '" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
   }
   function L(x, y, s, color, size, anchor) {
-    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 18) +
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 19) +
       '" font-weight="800" fill="' + (color || INK) + '" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + s + '</text>';
+  }
+  function biT(x, y, vi, en, color, anchor, viSize, enSize) {
+    var vs = viSize || 21, es = enSize || 18, dy = Math.ceil(vs * 1.15) + 1;
+    var anc = anchor || 'middle', col = color || INK;
+    return '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + '" text-anchor="' + anc + '" font-size="' + vs + '" font-weight="800" fill="' + col + '">' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + dy) + '" text-anchor="' + anc + '" font-size="' + es + '" font-weight="700" fill="' + col + '">' + en + '</text></g>';
   }
   function box(x, y, w, h, fill, stroke, dash) {
     return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + fill + '" stroke="' + (stroke || 'none') +
       '" stroke-width="2.5"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
   }
-  /** Phân thức: tử trên vạch, mẫu dưới vạch. Công thức một dòng nên dùng chung cho vi lẫn en. */
   function frac(cx, cy, top, bottom, o) {
     o = o || {};
     var size = o.size || 18, col = o.fill || INK;
@@ -40,7 +44,6 @@
     for (i = 1; i < parts; i++) s += ln(x + i * cw, y, x + i * cw, y + h, edge, 1.5);
     return s + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="none" stroke="' + edge + '" stroke-width="2.5"/>';
   }
-  /** Khối nhân tử căn giữa tại cx; trả về chuỗi svg. */
   function chip(cx, cy, txt, o) {
     o = o || {};
     var size = o.size || 18, w = txt.length * size * 0.56 + 14;
@@ -48,166 +51,200 @@
       '" rx="8" fill="' + (o.fill || '#e0f2fe') + '" stroke="' + (o.edge || BLUE) + '" stroke-width="2"' + (o.dash ? ' stroke-dasharray="5 4"' : '') + '/>' +
       '<text x="' + cx + '" y="' + (cy + size * 0.35).toFixed(1) + '" text-anchor="middle" font-size="' + size + '" font-weight="800" fill="' + (o.ink || '#0c4a6e') + '">' + txt + '</text>';
   }
-  function badge(cx, cy, ok) {
-    var col = ok ? GREEN : RED;
-    return '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="' + (ok ? '#dcfce7' : '#fee2e2') + '" stroke="' + col + '" stroke-width="2"/>' +
-      (ok ? '<path d="M' + (cx - 6) + ' ' + cy + 'l4 5 7 -9" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
-        : '<path d="M' + (cx - 5) + ' ' + (cy - 5) + 'l10 10M' + (cx + 5) + ' ' + (cy - 5) + 'l-10 10" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round"/>');
+  /** Nét gạch bỏ nhân tử (cố ý nằm trên chữ): data-strike để phép kiểm chữ đè nét nhận ra. */
+  function strike(x1, y1, x2, y2) {
+    return '<line data-strike="1" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + RED + '" stroke-width="2.5" stroke-linecap="round"/>';
   }
-
+  /** Mũi tên cong bậc ba, đầu mũi theo tiếp tuyến ở điểm cuối. */
+  function curve(x1, y1, a, b, c, d, x2, y2, color, dash) {
+    var t = Math.atan2(y2 - d, x2 - c), H = 12;
+    var hx = (x2 - H * Math.cos(t - 0.5)).toFixed(1), hy = (y2 - H * Math.sin(t - 0.5)).toFixed(1);
+    var kx = (x2 - H * Math.cos(t + 0.5)).toFixed(1), ky = (y2 - H * Math.sin(t + 0.5)).toFixed(1);
+    return '<path data-from="' + x1 + '" data-to="' + x2 + '" d="M' + x1 + ' ' + y1 + ' C' + a + ' ' + b + ' ' + c + ' ' + d + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="' + color +
+      '" stroke-width="3" stroke-linecap="round"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>' +
+      '<path d="M' + hx + ' ' + hy + ' L' + x2 + ' ' + y2 + ' L' + kx + ' ' + ky + '" fill="none" stroke="' + color + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
   /* ---------- bước 1: mở đầu ---------- */
   var figHook = card(
-    box(118, 26, 270, 96, '#ffffff', MUTED, '6 5') +
-    frac(45, 74, 'x', 'x + 1', { fill: BLUE }) +
-    L(100, 82, '−', INK, 24) +
-    frac(160, 74, '1', 'x − 1', { fill: ORANGE }) + L(205, 82, '+', INK, 20) +
-    frac(250, 74, 'x', 'x + 1', { fill: BLUE }) + L(296, 82, '−', INK, 20) +
-    frac(345, 74, '1', 'x − 1', { fill: ORANGE }) +
-    ln(136, 40, 184, 108, RED, 2.5) + ln(321, 40, 369, 108, RED, 2.5) +
-    T(200, 146, 'hai ô giống nhau, một cộng một trừ', 'same fraction added then subtracted', { size: 18, weight: 700, fill: RED }) +
-    L(200, 196, 'P = x/(x + 1) − x/(x + 1) = ?', PURPLE, 18),
-    214);
+    box(118, 22, 270, 92, '#ffffff', MUTED, '6 5') +
+    frac(48, 68, 'x', 'x + 1', { fill: BLUE }) +
+    L(100, 76, '−', INK, 24) +
+    frac(160, 68, '1', 'x − 1', { fill: ORANGE }) + L(205, 76, '+', INK, 20) +
+    frac(250, 68, 'x', 'x + 1', { fill: BLUE }) + L(296, 76, '−', INK, 20) +
+    frac(345, 68, '1', 'x − 1', { fill: ORANGE }) +
+    biT(200, 146, 'P bằng bao nhiêu?', 'What is P equal to?', PURPLE),
+    186);
 
   /* ---------- bước 3: chuỗi suy luận ---------- */
-  /* K1: cùng mẫu thì đếm tử */
-  var c1a = card(bar(90, 26, 250, 30, 7, 2, '#bfdbfe', BLUE) + L(78, 47, '2/7', BLUE, 18, 'end') +
-    bar(90, 74, 250, 30, 7, 3, '#fed7aa', ORANGE) + L(78, 95, '3/7', ORANGE, 18, 'end') +
-    bar(90, 122, 250, 30, 7, 5, '#bbf7d0', GREEN) + L(78, 143, '5/7', GREEN, 18, 'end') +
-    T(200, 180, 'cùng cỡ ô nên đếm ô được', 'same cell size, so cells count', { size: 18, weight: 700, fill: MUTED }), 205);
+  /* K1: cùng mẫu thì đếm tử (đổi ví dụ khác p-same-add và p-bracket để không lộ đáp án) */
+  var c1a = card(bar(90, 22, 250, 30, 7, 2, '#bfdbfe', BLUE) + L(78, 43, '2/7', BLUE, 18, 'end') +
+    bar(90, 68, 250, 30, 7, 3, '#fed7aa', ORANGE) + L(78, 89, '3/7', ORANGE, 18, 'end') +
+    bar(90, 114, 250, 30, 7, 5, '#bbf7d0', GREEN) + L(78, 135, '5/7', GREEN, 18, 'end') +
+    biT(200, 178, 'Cùng cỡ ô nên đếm ô được', 'Same cell size, so cells count', MUTED), 218);
   var c1b = card(
-    frac(70, 96, '2x', 'x − 5', { fill: BLUE }) + L(126, 104, '+', INK, 22) +
-    frac(200, 96, '10 − 2x', 'x − 5', { fill: ORANGE }) + L(268, 104, '=', INK, 22) +
-    frac(335, 96, '10', 'x − 5', { fill: GREEN }) +
-    T(200, 160, 'cộng tử, giữ nguyên mẫu', 'add the tops, keep the bottom', { size: 18, weight: 700, fill: MUTED }), 185);
+    frac(70, 78, '3x', 'x − 4', { fill: BLUE }) + L(126, 86, '+', INK, 22) +
+    frac(196, 78, '5', 'x − 4', { fill: ORANGE }) + L(254, 86, '=', INK, 22) +
+    frac(326, 78, '3x + 5', 'x − 4', { fill: GREEN }) +
+    biT(200, 152, 'Cộng tử, giữ nguyên mẫu', 'Add the tops, keep the bottom', MUTED), 192);
   var c1c = card(
-    frac(65, 84, '4x + 8', 'x + 2', { fill: BLUE }) + L(132, 92, '=', INK, 22) +
-    frac(215, 84, '4(x + 2)', 'x + 2', { fill: ORANGE }) + L(296, 92, '=', INK, 22) +
-    L(345, 96, '4', GREEN, 28) +
-    ln(212, 92, 246, 66, RED, 2.5) + ln(192, 112, 238, 92, RED, 2.5) +
-    T(200, 158, 'mẫu và tử có nhân tử chung thì cắt', 'cancel the shared factor', { size: 18, weight: 700, fill: MUTED }), 182);
+    frac(65, 74, '3x + 6', 'x + 2', { fill: BLUE }) + L(132, 82, '=', INK, 22) +
+    frac(215, 74, '3(x + 2)', 'x + 2', { fill: ORANGE }) + L(296, 82, '=', INK, 22) +
+    L(345, 86, '3', GREEN, 28) +
+    strike(202, 72, 250, 54) + strike(190, 101, 240, 84) +
+    biT(200, 150, 'Tử và mẫu chung nhân tử thì cắt', 'Cancel the shared factor', MUTED), 190);
 
   /* K2: khác mẫu thì phải cắt lại ô */
-  var c2a = card(bar(90, 26, 250, 30, 2, 1, '#bfdbfe', BLUE) + L(78, 47, '1/2', BLUE, 18, 'end') +
-    bar(90, 78, 250, 30, 3, 1, '#fed7aa', ORANGE) + L(78, 99, '1/3', ORANGE, 18, 'end') +
-    L(368, 70, '≠', RED, 26) +
-    T(200, 142, 'ô khác cỡ: chưa cộng ô được', 'different cell sizes: cannot count yet', { size: 18, weight: 700, fill: RED }), 165);
-  var c2b = card(bar(90, 24, 250, 30, 6, 3, '#bfdbfe', BLUE) + L(78, 45, '3/6', BLUE, 18, 'end') +
-    bar(90, 70, 250, 30, 6, 2, '#fed7aa', ORANGE) + L(78, 91, '2/6', ORANGE, 18, 'end') +
-    bar(90, 116, 250, 30, 6, 5, '#bbf7d0', GREEN) + L(78, 137, '5/6', GREEN, 18, 'end') +
-    T(200, 178, 'cắt cả hai thanh thành 6 ô', 'recut both bars into six cells', { size: 18, weight: 700, fill: MUTED }), 200);
+  var c2a = card(bar(90, 22, 250, 30, 2, 1, '#bfdbfe', BLUE) + L(78, 43, '1/2', BLUE, 18, 'end') +
+    bar(90, 72, 250, 30, 3, 1, '#fed7aa', ORANGE) + L(78, 93, '1/3', ORANGE, 18, 'end') +
+    L(368, 66, '≠', RED, 26) +
+    biT(200, 138, 'Ô khác cỡ: chưa cộng ô được', 'Different cell sizes: cannot add yet', RED), 178);
+  var c2b = card(bar(90, 20, 250, 30, 6, 3, '#bfdbfe', BLUE) + L(78, 41, '3/6', BLUE, 18, 'end') +
+    bar(90, 64, 250, 30, 6, 2, '#fed7aa', ORANGE) + L(78, 85, '2/6', ORANGE, 18, 'end') +
+    bar(90, 108, 250, 30, 6, 5, '#bbf7d0', GREEN) + L(78, 129, '5/6', GREEN, 18, 'end') +
+    biT(200, 172, 'Cắt cả hai thanh thành 6 ô', 'Recut both bars into 6 cells', MUTED), 212);
   var c2c = card(
-    frac(62, 62, '5', 'x² − 4', { fill: BLUE }) + ARROW(108, 62, 168, 62, MUTED, 4) +
-    frac(230, 62, '5', '(x − 2)(x + 2)', { fill: BLUE, size: 18 }) +
-    L(300, 30, '× 1', GREEN, 18) +
-    frac(62, 148, '3', 'x − 2', { fill: ORANGE }) + ARROW(108, 148, 168, 148, MUTED, 4) +
-    frac(230, 148, '3(x + 2)', '(x − 2)(x + 2)', { fill: ORANGE, size: 18 }) +
-    L(320, 116, '× (x + 2)', RED, 18) +
-    T(200, 208, 'nhân tử phụ là (x + 2)', 'the extra factor is (x + 2)', { size: 18, weight: 700, fill: MUTED }), 232);
+    frac(56, 56, '5', 'x² − 4', { fill: BLUE }) + ARROW(102, 56, 156, 56, MUTED, 4) +
+    frac(246, 56, '5', '(x − 2)(x + 2)', { fill: BLUE, size: 18 }) +
+    L(360, 62, '× 1', GREEN, 18) +
+    frac(56, 140, '3', 'x − 2', { fill: ORANGE }) + ARROW(102, 140, 156, 140, MUTED, 4) +
+    frac(246, 140, '3(x + 2)', '(x − 2)(x + 2)', { fill: ORANGE, size: 18 }) +
+    L(360, 146, '×(x+2)', RED, 18) +
+    biT(200, 204, 'Nhân tử phụ là (x + 2)', 'The extra factor is (x + 2)', MUTED), 244);
 
   /* K4: nhân và chia */
   var c3a = card(
-    frac(70, 84, 'A', 'B', { fill: INK }) + L(122, 92, '·', INK, 24) +
-    frac(185, 84, 'C', 'D', { fill: INK }) + L(248, 92, '=', INK, 22) +
-    frac(330, 84, 'AC', 'BD', { fill: GREEN }) +
-    T(200, 152, 'tử nhân tử, mẫu nhân mẫu', 'top times top, bottom times bottom', { size: 18, weight: 700, fill: MUTED }), 176);
+    frac(70, 74, 'A', 'B', { fill: INK }) + L(122, 82, '·', INK, 24) +
+    frac(185, 74, 'C', 'D', { fill: INK }) + L(248, 82, '=', INK, 22) +
+    frac(330, 74, 'AC', 'BD', { fill: GREEN }) +
+    biT(200, 148, 'Tử nhân tử, mẫu nhân mẫu', 'Top times top, bottom times bottom', MUTED), 188);
   var c3b = card(
-    frac(70, 88, '3x', 'x + 2', { fill: BLUE }) + L(128, 96, '·', INK, 24) +
-    frac(205, 88, 'x + 2', '6x²', { fill: ORANGE }) + L(276, 96, '=', INK, 22) +
-    frac(340, 88, '1', '2x', { fill: GREEN }) +
-    ln(48, 116, 92, 96, RED, 2.5) + ln(182, 86, 228, 66, RED, 2.5) +
-    T(200, 156, 'cắt nhân tử chung trước khi nhân', 'cancel the shared factor first', { size: 18, weight: 700, fill: MUTED }), 180);
+    frac(70, 76, '3x', 'x + 2', { fill: BLUE }) + L(128, 84, '·', INK, 24) +
+    frac(205, 76, 'x + 2', '6x²', { fill: ORANGE }) + L(276, 84, '=', INK, 22) +
+    frac(340, 76, '1', '2x', { fill: GREEN }) +
+    strike(46, 103, 94, 86) + strike(181, 73, 229, 56) +
+    biT(200, 152, 'Cắt nhân tử chung trước khi nhân', 'Cancel the shared factor first', MUTED), 192);
   var c3c = card(
-    frac(96, 62, 'A', 'B', { fill: INK }) + L(152, 70, ':', INK, 22) +
-    frac(220, 62, 'C', 'D', { fill: ORANGE }) + L(338, 66, 'C/D ≠ 0', RED, 18) +
-    L(60, 152, '=', MUTED, 22) +
-    frac(126, 144, 'A', 'B', { fill: INK }) + L(182, 152, '·', INK, 24) +
-    frac(250, 144, 'D', 'C', { fill: GREEN }) +
-    ARROW(222, 96, 248, 118, GREEN, 3.5) +
-    T(196, 198, 'phân thức nghịch đảo', 'the reciprocal', { size: 18, weight: 700, fill: GREEN }), 224);
+    frac(96, 56, 'A', 'B', { fill: INK }) + L(152, 64, ':', INK, 22) +
+    frac(220, 56, 'C', 'D', { fill: ORANGE }) + L(338, 60, 'C/D ≠ 0', RED, 18) +
+    L(60, 158, '=', MUTED, 22) +
+    frac(126, 150, 'A', 'B', { fill: INK }) + L(182, 158, '·', INK, 24) +
+    frac(250, 150, 'D', 'C', { fill: GREEN }) +
+    ARROW(224, 90, 243, 122, GREEN, 3.5) +
+    biT(200, 210, 'Phân thức nghịch đảo', 'The reciprocal fraction', GREEN), 250);
 
   /* K3: dấu và ngoặc */
   var c4a = card(
-    frac(58, 62, '1', 'x', { fill: BLUE }) + L(96, 70, '+', INK, 20) +
-    frac(138, 62, '1', 'y', { fill: ORANGE }) + L(182, 70, '−', INK, 20) +
-    frac(228, 62, '1', 'x', { fill: BLUE }) + L(282, 70, '=', INK, 22) +
-    L(340, 74, '1/y', GREEN, 20) +
-    '<path d="M150 100 C 170 132 210 132 228 106" fill="none" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="6 5"/>' +
-    T(190, 152, 'đổi chỗ kèm theo dấu', 'move a term with its sign', { size: 18, weight: 700, fill: PURPLE }), 176);
+    frac(58, 56, '1', 'x', { fill: BLUE }) + L(96, 64, '+', INK, 20) +
+    frac(138, 56, '1', 'y', { fill: ORANGE }) + L(182, 64, '−', INK, 20) +
+    frac(228, 56, '1', 'x', { fill: BLUE }) + L(282, 64, '=', INK, 22) +
+    L(340, 63, '1/y', GREEN, 20) +
+    curve(58, 88, 78, 128, 208, 128, 228, 88, PURPLE, '6 5') +
+    biT(200, 150, 'Đổi chỗ kèm theo dấu', 'Move a term with its sign', PURPLE), 190);
+  /* từng kí tự đặt riêng để hai mũi tên chỉ đúng B và C trong ngoặc */
   var c4b = card(
-    L(200, 62, '− ( B − C )  =  −B + C', INK, 20) +
-    ARROW(112, 78, 160, 96, RED, 4) + ARROW(112, 78, 232, 96, RED, 4) +
-    T(200, 124, 'cả hai hạng tử đều đổi dấu', 'every term inside changes sign', { size: 18, weight: 700, fill: RED }) +
-    L(200, 176, '+ ( B − C )  =  B − C', MUTED, 18), 196);
+    [[84, '−', RED], [108, '('], [130, 'B', BLUE], [156, '−'], [182, 'C', ORANGE], [204, ')'], [232, '='], [262, '−B', BLUE], [292, '+'], [318, 'C', ORANGE]].map(function (p) {
+      return L(p[0], 72, p[1], p[2] || INK, 20);
+    }).join('') +
+    curve(84, 52, 90, 26, 122, 22, 130, 50, RED) + curve(84, 52, 92, 4, 170, 4, 182, 50, RED) +
+    biT(200, 116, 'Cả hai hạng tử đều đổi dấu', 'Every term inside changes sign', RED) +
+    L(200, 178, '+ ( B − C ) = B − C', MUTED, 19), 196);
 
   /* ---------- hình cho các câu kiểm tra ---------- */
   var figSame = card(
-    bar(90, 24, 250, 30, 7, 2, '#bfdbfe', BLUE) + L(78, 45, '2/7', BLUE, 18, 'end') +
-    bar(90, 68, 250, 30, 7, 3, '#fed7aa', ORANGE) + L(78, 89, '3/7', ORANGE, 18, 'end') +
-    ln(90, 112, 90, 122, GREEN, 3) + ln(90, 122, 340, 122, GREEN, 3) + ln(340, 112, 340, 122, GREEN, 3) +
-    T(215, 148, 'bảy ô bằng nhau, không đổi', 'seven equal cells, unchanged', { size: 18, weight: 800, fill: GREEN }), 172);
+    bar(90, 22, 250, 30, 7, 2, '#bfdbfe', BLUE) + L(78, 43, '2/7', BLUE, 18, 'end') +
+    bar(90, 66, 250, 30, 7, 3, '#fed7aa', ORANGE) + L(78, 87, '3/7', ORANGE, 18, 'end') +
+    ln(90, 108, 90, 118, GREEN, 3) + ln(90, 118, 340, 118, GREEN, 3) + ln(340, 108, 340, 118, GREEN, 3) +
+    biT(200, 148, 'Bảy ô bằng nhau, không đổi', 'Seven equal cells, unchanged', GREEN), 188);
+
+  /* check-mtc: mẫu chung Nam ghép và một ô trống, không in nhân tử còn thiếu */
   var figMtc = card(
-    L(64, 84, 'x² − 4', BLUE, 18, 'end') + chip(158, 78, '(x − 2)') + chip(250, 78, '(x + 2)') +
-    L(64, 150, 'x − 2', ORANGE, 18, 'end') + chip(158, 144, '(x − 2)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) +
-    badge(250, 144, true) +
-    T(200, 186, 'nhân tử của mẫu sau đã có ở mẫu trước', 'the second denominator is already inside the first', { size: 18, weight: 700, fill: MUTED }), 210);
+    chip(84, 58, '(x − 3)', { size: 20 }) + L(148, 65, '·', INK, 24) + chip(212, 58, '(x + 1)', { size: 20 }) + L(276, 65, '·', INK, 24) +
+    '<rect x="294" y="37" width="60" height="36" rx="8" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+    L(324, 63, '?', ORANGE, 22) +
+    biT(200, 112, 'Còn thiếu gì?', 'What is missing?', MUTED), 152);
+
   var figMult = card(
-    frac(78, 74, 'A', 'B', { fill: INK }) + L(130, 82, ':', INK, 24) +
-    frac(196, 74, 'C', 'D', { fill: ORANGE }) + L(252, 82, '=', INK, 22) +
-    frac(320, 74, '?', '?', { fill: PURPLE }) +
-    '<path d="M212 108 C 250 140 300 140 322 112" fill="none" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="6 5"/>' +
-    T(200, 168, 'phân thức nào bị lật ngược?', 'which fraction gets flipped?', { size: 18, weight: 700, fill: PURPLE }), 192);
+    frac(84, 62, 'x + 1', 'x', { fill: INK, size: 20 }) + L(152, 70, ':', INK, 24) +
+    frac(206, 62, '2', 'x', { fill: ORANGE, size: 20 }) + L(262, 70, '=', INK, 22) +
+    L(320, 71, '?', PURPLE, 26), 112);
+
   var figFast = card(
-    frac(56, 66, '1', '1·2', { fill: BLUE, size: 18 }) + L(94, 74, '+', INK, 20) +
-    frac(140, 66, '1', '2·3', { fill: BLUE, size: 18 }) + L(182, 74, '+', INK, 20) +
-    frac(228, 66, '1', '3·4', { fill: BLUE, size: 18 }) + L(280, 74, '=', INK, 22) +
-    L(330, 80, '3/4', GREEN, 22) +
-    T(200, 126, 'mỗi số hạng viết thành một hiệu', 'each term becomes a difference', { size: 18, weight: 700, fill: MUTED }) +
-    L(200, 172, '= 1 − 1/4 = 3/4', GREEN, 19), 196);
+    frac(62, 56, '1', '2', { fill: BLUE, size: 20 }) + L(104, 64, '+', INK, 20) +
+    frac(148, 56, '1', '6', { fill: BLUE, size: 20 }) + L(192, 64, '+', INK, 20) +
+    frac(238, 56, '1', '12', { fill: BLUE, size: 20 }) + L(286, 64, '=', INK, 22) +
+    L(332, 66, '?', GREEN, 26) +
+    biT(200, 122, 'Viết mỗi số hạng thành một hiệu', 'Write each term as a difference', MUTED), 162);
+
+  /* p-mtc-choose: KHÔNG in sẵn mẫu thức chung hay bộ 3 nhân tử đáp án */
   var figChoose = card(
-    chip(150, 70, '(x − 3)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) + chip(240, 70, '(x + 3)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) +
-    L(200, 30, 'x² − 9', ORANGE, 18) +
-    chip(150, 160, '(x + 2)', { fill: '#e0f2fe', edge: BLUE, ink: '#0c4a6e' }) + chip(240, 160, '(x + 3)', { fill: '#e0f2fe', edge: BLUE, ink: '#0c4a6e' }) +
-    L(200, 120, 'x² + 5x + 6', BLUE, 18) +
-    T(200, 208, 'mẫu chung gọn nhất?', 'smallest common denominator?', { size: 18, weight: 700, fill: MUTED }), 232);
+    frac(105, 56, '1', 'x² − 9', { fill: ORANGE, size: 19 }) +
+    L(200, 60, ';', MUTED, 22) +
+    frac(295, 56, '1', 'x² + 5x + 6', { fill: BLUE, size: 19 }) +
+    ARROW(105, 96, 165, 134, ORANGE, 3) + ARROW(295, 96, 235, 134, BLUE, 3) +
+    box(90, 140, 220, 64, '#fff7ed', ORANGE, '7 5') +
+    biT(200, 166, 'Mẫu chung = ?', 'Common bottom = ?', ORANGE), 216);
+
+  /* hai chặng sông của a-boat: chỉ ghi dữ kiện, không ghi vận tốc từng chặng */
   var figBoat = card(
-    box(92, 22, 296, 58, '#e0f2fe', BLUE) + T(240, 48, 'xuôi dòng, vận tốc 8 + x', 'downstream, speed 8 + x', { size: 18, weight: 800, fill: '#0c4a6e' }) +
-    box(92, 96, 296, 58, '#dbeafe', ORANGE) + T(240, 122, 'ngược dòng, vận tốc 8 − x', 'upstream, speed 8 − x', { size: 18, weight: 800, fill: '#7c2d12' }) +
-    L(84, 57, '12 km', BLUE, 18, 'end') + L(84, 131, '12 km', ORANGE, 18, 'end') +
-    ln(20, 168, 388, 168, MUTED, 2, '6 5') +
-    T(200, 196, 'tổng thời gian hai chặng = ?', 'total time for both legs = ?', { size: 18, weight: 700, fill: MUTED }), 224);
+    '<rect x="16" y="12" width="368" height="88" rx="10" fill="#e0f2fe" stroke="' + BLUE + '" stroke-width="2"/>' +
+    '<path d="M30,86 Q55,80 80,86 T130,86 T180,86 T230,86 T280,86 T330,86 T370,86" fill="none" stroke="#60a5fa" stroke-width="2.5"/>' +
+    '<path d="M40,56 L82,56 L74,66 L46,66 Z" fill="' + BLUE + '"/><path d="M56,42 L56,56 L70,56 Z" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="2"/>' +
+    ARROW(94, 54, 136, 54, BLUE, 3.5) +
+    biT(262, 42, 'Xuôi dòng 12 km', 'Downstream 12 km', BLUE) +
+    '<rect x="16" y="112" width="368" height="88" rx="10" fill="#ffedd5" stroke="' + ORANGE + '" stroke-width="2"/>' +
+    '<path d="M30,186 Q55,180 80,186 T130,186 T180,186 T230,186 T280,186 T330,186 T370,186" fill="none" stroke="#fb923c" stroke-width="2.5"/>' +
+    '<path d="M318,156 L360,156 L354,166 L326,166 Z" fill="' + ORANGE + '"/><path d="M344,142 L344,156 L330,156 Z" fill="#fdba74" stroke="' + ORANGE + '" stroke-width="2"/>' +
+    ARROW(306, 154, 264, 154, ORANGE, 3.5) +
+    biT(138, 142, 'Ngược dòng 12 km', 'Upstream 12 km', ORANGE) +
+    biT(200, 228, 'Nước lặng: canô chạy 8 km/h', 'Still water: boat at 8 km/h', INK) +
+    biT(200, 282, 'Dòng nước: x km/h', 'Current: x km/h', INK), 318);
+
+  /* p-bracket: chỉ hai phân thức của đề, không gợi bước làm */
   var figBracket = card(
-    L(200, 56, 'A − [ B − ( B + C ) ]', INK, 19) +
-    L(200, 116, '= A − B + B + C', BLUE, 19) +
-    L(200, 172, '= A + C', GREEN, 22) +
-    ARROW(150, 66, 186, 96, RED, 4) + ARROW(150, 66, 250, 96, RED, 4), 192);
+    frac(84, 60, '6x + 1', 'x + 2', { fill: BLUE, size: 20 }) +
+    L(154, 67, '−', INK, 24) +
+    frac(226, 60, '2x − 7', 'x + 2', { fill: ORANGE, size: 20 }) +
+    L(292, 67, '=', INK, 22) + L(338, 69, '?', PURPLE, 26), 110);
+
+  /* a-mult-poly: thẻ nhân tử thực tế thay vì hộp chữ thuần */
+  var figMultPoly = card(
+    biT(200, 28, 'Tử nhân tử, mẫu nhân mẫu', 'Top times top, bottom times bottom', BLUE) +
+    chip(118, 86, '(2x − 1)', { fill: '#dbeafe', edge: BLUE, ink: '#1e3a8a', size: 19 }) +
+    L(200, 92, '·', INK, 24) +
+    chip(282, 86, '(x − 1)', { fill: '#dbeafe', edge: BLUE, ink: '#1e3a8a', size: 19 }) +
+    ln(48, 118, 352, 118, INK, 4) +
+    chip(118, 152, '(x + 3)', { fill: '#fef3c7', edge: ORANGE, ink: '#7c2d12', size: 19 }) +
+    L(200, 158, '·', INK, 24) +
+    chip(282, 152, '2x', { fill: '#fef3c7', edge: ORANGE, ink: '#7c2d12', size: 19 }) +
+    biT(200, 210, 'Khai triển tử: (2x − 1)(x − 1) = ?', 'Expand top: (2x − 1)(x − 1) = ?', GREEN), 250);
 
   /* ---------- tóm tắt ---------- */
   var figSummary = card(
-    box(100, 10, 200, 50, '#ede9fe', PURPLE) + T(200, 32, 'bốn phép tính', 'four operations', { size: 18, weight: 800, fill: PURPLE }) +
-    ln(200, 60, 200, 70, MUTED, 2.5) + ln(24, 70, 24, 271, MUTED, 2.5) + ln(24, 70, 200, 70, MUTED, 2.5) +
-    ln(24, 103, 40, 103, MUTED, 2.5) + ln(24, 159, 40, 159, MUTED, 2.5) + ln(24, 215, 40, 215, MUTED, 2.5) + ln(24, 271, 40, 271, MUTED, 2.5) +
-    box(40, 80, 348, 46, '#ffffff', BLUE) + T(214, 100, 'cùng mẫu → cộng tử', 'same bottom → add tops', { size: 18, weight: 700, fill: BLUE }) +
-    box(40, 136, 348, 46, '#ffffff', ORANGE) + T(214, 156, 'khác mẫu → quy đồng', 'different → common bottom', { size: 18, weight: 700, fill: ORANGE }) +
-    box(40, 192, 348, 46, '#ffffff', GREEN) + T(214, 212, 'nhân → cắt trước', 'multiply → cancel first', { size: 18, weight: 700, fill: GREEN }) +
-    box(40, 248, 348, 46, '#ffffff', RED) + T(214, 268, 'chia → lật ngược', 'divide → flip', { size: 18, weight: 700, fill: RED }), 306);
-  var kp1 = card(frac(120, 56, 'A', 'M', { fill: INK }) + L(168, 62, '+', INK, 20) + frac(222, 56, 'B', 'M', { fill: INK }) +
-    L(272, 62, '=', INK, 20) + frac(340, 56, 'A + B', 'M', { fill: GREEN }), 122);
-  var kp2 = card(chip(104, 56, '(x − 2)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) + chip(200, 56, '(x + 2)', { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }) +
-    chip(296, 56, '(x + 3)', { fill: '#fee2e2', edge: RED, ink: '#7f1d1d', dash: true }) +
-    T(200, 102, 'lấy đủ mỗi nhân tử một lần', 'each factor once', { size: 18, weight: 700, fill: MUTED }), 132);
-  var kp3 = card(L(200, 52, '− ( B − C )', INK, 20) + L(200, 100, '= −B + C', RED, 20), 122);
-  var kp4 = card(frac(110, 60, 'C', 'D', { fill: ORANGE }) +
-    '<path d="M132 88 C 165 112 215 112 240 86" fill="none" stroke="' + GREEN + '" stroke-width="3" stroke-dasharray="6 5"/>' +
-    frac(272, 60, 'D', 'C', { fill: GREEN }), 122);
-  var kp5 = card(L(200, 50, 'x = 4', INK, 20) + ln(176, 60, 224, 28, RED, 3) +
-    T(200, 96, 'mẫu cũ vẫn phải khác 0', 'old bottom stays nonzero', { size: 18, weight: 700, fill: RED }), 128);
+    box(92, 8, 216, 58, '#ede9fe', PURPLE) + biT(200, 32, 'Bốn phép tính', 'Four operations', PURPLE) +
+    ln(200, 66, 200, 76, MUTED, 2.5) + ln(20, 76, 20, 314, MUTED, 2.5) + ln(20, 76, 200, 76, MUTED, 2.5) +
+    ln(20, 110, 36, 110, MUTED, 2.5) + ln(20, 178, 36, 178, MUTED, 2.5) + ln(20, 246, 36, 246, MUTED, 2.5) + ln(20, 314, 36, 314, MUTED, 2.5) +
+    box(36, 82, 352, 58, '#ffffff', BLUE) + biT(212, 106, 'Cùng mẫu → cộng tử', 'Same bottom → add tops', BLUE) +
+    box(36, 150, 352, 58, '#ffffff', ORANGE) + biT(212, 174, 'Khác mẫu → quy đồng', 'Different → common bottom', ORANGE) +
+    box(36, 218, 352, 58, '#ffffff', GREEN) + biT(212, 242, 'Nhân → cắt nhân tử', 'Multiply → cancel first', GREEN) +
+    box(36, 286, 352, 58, '#ffffff', RED) + biT(212, 310, 'Chia → lật phân thức', 'Divide → flip divisor', RED), 356);
+  var kp1 = card(frac(90, 56, 'A', 'M', { fill: INK }) + L(138, 62, '+', INK, 20) + frac(192, 56, 'B', 'M', { fill: INK }) +
+    L(242, 62, '=', INK, 20) + frac(310, 56, 'A + B', 'M', { fill: GREEN }), 116);
+  var kp2 = card(L(104, 40, '(x − 7)²', BLUE, 19) + L(282, 40, '(x − 7)(x + 2)', ORANGE, 19) +
+    ['(x − 7)', '(x − 7)', '(x + 2)'].map(function (f, i) { return chip(104 + 96 * i, 88, f, { fill: '#dcfce7', edge: GREEN, ink: '#14532d' }); }).join('') +
+    biT(200, 142, 'Mỗi nhân tử lấy số lần nhiều nhất', 'Highest count of each factor', MUTED), 182);
+  var kp3 = card(L(200, 48, '− ( B − C )', INK, 20) + L(200, 96, '= −B + C', RED, 20), 116);
+  var kp4 = card(frac(110, 56, 'C', 'D', { fill: ORANGE }) +
+    '<path d="M132 88 C 165 108 215 108 250 88" fill="none" stroke="' + GREEN + '" stroke-width="3" stroke-dasharray="6 5"/>' +
+    frac(272, 56, 'D', 'C', { fill: GREEN }), 116);
+  var kp5 = card(L(200, 46, 'x = 4', INK, 20) + strike(172, 52, 228, 28) +
+    biT(200, 96, 'Mẫu cũ vẫn phải khác 0', 'Old bottom stays nonzero', RED), 136);
 
   var B = function (vi, en) { return { vi: vi, en: en }; };
   var notes = function (vi, en) { return { vi: vi, en: en }; };
 
   root.KL.registerLesson({
     id: 'm8-fractions-alg-ops',
-    version: 4,
+    version: 5,
     minutes: 30,
     summary: B('Bốn phép tính với phân thức: cùng mẫu thì cộng tử, khác mẫu thì quy đồng trước; nhân thì cắt, chia thì lật; bỏ ngoặc có dấu trừ thì đổi dấu.',
       'Four operations on algebraic fractions: add tops over a shared bottom, find a common bottom first, cancel before multiplying, flip to divide.'),
@@ -238,11 +275,11 @@
     steps: {
       /* ---------- 1. MỞ ĐẦU ---------- */
       hook: {
-        scenario: B('Vuông nhìn biểu thức P rồi nói: "Không cần tính, P bằng 0." Trong ngoặc vuông có hai phân thức giống hệt nhau, một cộng một trừ.',
-          'Vuong looks at P and says: "No calculation needed, P is 0." Inside the square bracket two fractions look exactly alike, one added and one subtracted.'),
-        figure: { svg: figHook, alt: B('P bằng x/(x + 1) trừ đi ngoặc vuông chứa 1/(x − 1) cộng x/(x + 1) trừ 1/(x − 1); hai ô 1/(x − 1) bị gạch chéo.',
-          'P equals x/(x + 1) minus a bracket holding 1/(x − 1) plus x/(x + 1) minus 1/(x − 1); the two 1/(x − 1) fractions are crossed out.') },
-        prompt: B('Theo con, Vuông nói đúng hay sai?', 'Is Vuong right or wrong?'),
+        scenario: B('Bách nhìn biểu thức P rồi nói: "Không cần tính, P bằng 0." Trong ngoặc vuông có hai phân thức giống hệt nhau, một cộng một trừ.',
+          'Bach looks at P and says: "No calculation needed, P is 0." Inside the square bracket two fractions look exactly alike, one added and one subtracted.'),
+        figure: { svg: figHook, alt: B('P bằng x/(x + 1) trừ đi ngoặc vuông chứa 1/(x − 1) cộng x/(x + 1) trừ 1/(x − 1).',
+          'P equals x/(x + 1) minus a bracket holding 1/(x − 1) plus x/(x + 1) minus 1/(x − 1).') },
+        prompt: B('Theo con, Bách nói đúng hay sai?', 'Is Bach right or wrong?'),
         options: [{ text: B('Đúng, P = 0', 'Right, P = 0') }, { text: B('Sai rồi, P = x/(x + 1)', 'Wrong, P = x/(x + 1)') },
           { text: B('Sai rồi, P = 1/(x − 1)', 'Wrong, P = 1/(x − 1)') }],
         answer: 0,
@@ -256,8 +293,8 @@
         widget: 'm8-fractions-alg-ops/mtc-board',
         tasks: [
           { id: 'build', text: B('Ghép mẫu chung gọn nhất cho Cặp 1.', 'Build the smallest common bottom for Pair 1.'), auto: true },
-          { id: 'extra', text: B('Ở Cặp 2, xem mỗi phân thức phải nhân thêm gì.', 'On Pair 2, see what each fraction must be multiplied by.'), auto: true },
-          { id: 'repeat', text: B('Cặp 3 có một nhân tử phải lấy hai lần.', 'In Pair 3 one factor has to be taken twice.'), auto: true }
+          { id: 'extra', text: B('Ghép mẫu chung cho Cặp 2, rồi xem mỗi phân thức phải nhân thêm gì.', 'Build a common bottom for Pair 2, then see what each fraction must be multiplied by.'), auto: true },
+          { id: 'repeat', text: B('Ghép mẫu chung gọn nhất cho Cặp 3: có một nhân tử phải lấy hai lần.', 'Build the smallest common bottom for Pair 3: one factor has to be taken twice.'), auto: true }
         ]
       },
       /* ---------- 3. VÌ SAO ---------- */
@@ -267,12 +304,12 @@
             { svg: c1a, alt: B('Ba thanh dài bằng nhau, mỗi thanh chia 7 ô: thanh thứ nhất tô 2 ô, thanh thứ hai tô 3 ô, thanh thứ ba tô 5 ô.',
                 'Three equal bars each split into 7 cells: 2 shaded, then 3 shaded, giving 5 shaded.'),
               text: B('Hai thanh cùng chia 7 ô nên đếm được: 2 ô rồi thêm 3 ô là 5 ô.', 'Both bars are split into 7 cells, so counting works: 2 cells then 3 more make 5.') },
-            { svg: c1b, alt: B('Phân thức 2x/(x − 5) cộng phân thức (10 − 2x)/(x − 5) bằng 10/(x − 5).',
-                'The fraction 2x/(x − 5) plus the fraction (10 − 2x)/(x − 5) equals 10/(x − 5).'),
+            { svg: c1b, alt: B('Phân thức 3x/(x − 4) cộng phân thức 5/(x − 4) bằng (3x + 5)/(x − 4).',
+                'The fraction 3x/(x − 4) plus the fraction 5/(x − 4) equals (3x + 5)/(x − 4).'),
               text: B('Với phân thức cũng vậy: cộng hai tử, giữ nguyên mẫu vì mẫu chỉ cỡ ô.', 'Fractions behave the same way: add the tops and keep the bottom, which only fixes the cell size.') },
-            { svg: c1c, alt: B('Phân thức 4x + 8 trên x + 2 viết thành 4(x + 2) trên x + 2 rồi cắt đi, còn 4.',
-                'The fraction 4x + 8 over x + 2 is written as 4(x + 2) over x + 2, then cancelled, leaving 4.'),
-              text: B('Viết tử thành nhân tử để cắt: 4x + 8 = 4(x + 2), kết quả là 4.', 'Factor the top before cancelling: 4x + 8 = 4(x + 2), so the answer is 4.') }
+            { svg: c1c, alt: B('Phân thức 3x + 6 trên x + 2 viết thành 3(x + 2) trên x + 2 rồi cắt đi, còn 3.',
+                'The fraction 3x + 6 over x + 2 is written as 3(x + 2) over x + 2, then cancelled, leaving 3.'),
+              text: B('Viết tử thành nhân tử để cắt: 3x + 6 = 3(x + 2), kết quả là 3.', 'Factor the top before cancelling: 3x + 6 = 3(x + 2), so the answer is 3.') }
           ] },
           { type: 'chain', title: B('Khác mẫu thì phải cắt lại ô', 'Different bottoms: recut the cells'), items: [
             { svg: c2a, alt: B('Thanh thứ nhất chia đôi tô 1 ô, thanh thứ hai chia ba tô 1 ô, giữa hai thanh là dấu khác.',
@@ -299,8 +336,8 @@
               text: B('Chia là nhân với phân thức nghịch đảo: lật phân thức sau dấu ":" và cần C/D ≠ 0.', 'Dividing means multiplying by the reciprocal: flip the fraction after ":" and require C/D ≠ 0.') }
           ] },
           { type: 'chain', title: B('Dấu đi theo hạng tử', 'The sign travels with the term'), items: [
-            { svg: c4a, alt: B('1/x + 1/y − 1/x đổi chỗ thành 1/x − 1/x + 1/y, mũi tên nối hai ô 1/x, kết quả 1/y.',
-                '1/x + 1/y − 1/x reordered so the two 1/x terms meet, with an arrow between them, giving 1/y.'),
+            { svg: c4a, alt: B('1/x + 1/y − 1/x đổi chỗ thành 1/x − 1/x + 1/y, mũi tên đi từ 1/x thứ nhất tới 1/x thứ hai, kết quả 1/y.',
+                '1/x + 1/y − 1/x reordered as 1/x − 1/x + 1/y, with an arrow from the first 1/x to the second, giving 1/y.'),
               text: B('Đổi chỗ một hạng tử phải mang theo dấu của nó, nên 1/x + 1/y − 1/x = 1/y.', 'Moving a term carries its sign along, so 1/x + 1/y − 1/x = 1/y.') },
             { svg: c4b, alt: B('Âm của ngoặc B trừ C bằng −B cộng C, hai mũi tên đỏ từ dấu trừ tới cả hai hạng tử.',
                 'Minus the bracket B minus C equals −B plus C, with two red arrows from the minus to both terms.'),
@@ -313,83 +350,78 @@
           { type: 'check', question: {
             id: 'check-same-den', type: 'mcq', kind: 'explain', skills: ['reason', 'visual'],
             notes: notes('Cụm 1 · Cộng, trừ hai phân thức cùng mẫu · kiểm tra hiểu', 'Cluster 1 · adding and subtracting same-denominator fractions · understanding check'),
-            prompt: B('Vì sao cộng hai phân thức cùng mẫu thì giữ nguyên mẫu?', 'Why keep the bottom when adding same-bottom fractions?'),
+            prompt: B('Hai thanh trong hình cùng chia 7 ô nên cộng được ngay. Cặp phân thức nào cũng cộng được ngay, không cần quy đồng?', 'Both bars have 7 cells, so they add at once. Which pair also adds at once, with no common bottom to find?'),
             figure: { svg: figSame, alt: B('Hai thanh cùng chia 7 ô, phía dưới là ngoặc ghi bảy ô bằng nhau không đổi.',
               'Two bars both split into 7 cells, with a brace under them saying the seven equal cells are unchanged.') },
             options: [
-              { text: B('Vì mẫu là cỡ ô, ta chỉ đếm thêm ô', 'The bottom is the cell size, only cells are counted'), correct: true,
-                feedback: B('Đúng. Mẫu cho biết một ô to cỡ nào, tử cho biết có bao nhiêu ô như thế.', 'Right. The bottom says how big a cell is, the top says how many.') },
-              { text: B('Vì cộng mẫu thì mẫu bị nhân đôi, số nhỏ đi', 'Adding bottoms doubles the bottom, so it shrinks'),
-                feedback: B('Mẫu không đổi vì cỡ ô không đổi; đó là lí do ta chỉ cộng tử.', 'The bottom does not change because the cell size does not; that is why only tops are added.') },
-              { text: B('Vì quy tắc này chỉ dùng được với số, không dùng với biến', 'The rule only works for numbers, not letters'),
-                feedback: B('Ngược lại: phân thức có biến vẫn cộng được khi hai mẫu giống nhau.', 'The opposite: fractions with a variable still add when the two bottoms match.') },
-              { text: B('Vì tử và mẫu luôn bằng nhau sau khi cộng', 'Tops and bottoms are always equal after adding'),
-                feedback: B('Không có mối liên hệ nào như vậy; hãy thử với 2/7 + 3/7.', 'No such link exists; try it with 2/7 + 3/7.') }
-            ],
-            explain: B('Hai phân thức cùng mẫu là hai đám ô cùng cỡ, nên phép cộng chỉ là đếm số ô: tử cộng tử, mẫu giữ nguyên.',
-              'Same-bottom fractions are piles of equally sized cells, so adding just counts cells: tops add, bottom stays.') } },
+            { text: B('5/(x − 3) và x/(−3 + x)', '5/(x − 3) and x/(−3 + x)'), correct: true,
+              feedback: B('Đúng. −3 + x chính là x − 3, nên hai mẫu giống nhau.', 'Right. −3 + x is just x − 3, so the two bottoms are the same.') },
+            { text: B('5/(x − 3) và 5/(x + 3)', '5/(x − 3) and 5/(x + 3)'),
+              feedback: B('Hai tử giống nhau, còn hai mẫu khác nhau. Mẫu mới quyết định có phải quy đồng không.', 'The tops match but the bottoms differ. The bottoms decide whether you need a common one.') },
+            { text: B('x/(x − 3) và 1/(2(x − 3))', 'x/(x − 3) and 1/(2(x − 3))'),
+              feedback: B('Mẫu sau gấp đôi mẫu trước, nên phải nhân cả tử lẫn mẫu của x/(x − 3) với 2.', 'The second bottom is twice the first, so x/(x − 3) must be multiplied by 2 on top and bottom.') },
+            { text: B('5/(x − 3) và x/(3 − x)', '5/(x − 3) and x/(3 − x)'),
+              feedback: B('3 − x là số đối của x − 3, nên phải đổi dấu trước khi cộng.', '3 − x is the opposite of x − 3, so a sign change comes first.') }
+          ],
+            explain: B('Hai mẫu bằng nhau thì cộng tử, giữ mẫu. Ở đây tổng là (5 + x)/(x − 3).', 'With equal bottoms, add the tops and keep the bottom. Here the sum is (5 + x)/(x − 3).')} },
           { type: 'check', question: {
             id: 'check-mtc', type: 'mcq', kind: 'explain', skills: ['concept', 'visual'],
             notes: notes('Cụm 2 · Quy đồng rồi cộng, trừ · kiểm tra hiểu', 'Cluster 2 · common denominator first · understanding check'),
-            prompt: B('Vì sao mẫu chung của 1/(x² − 4) và 3/(x − 2) là x² − 4?', 'Why is x² − 4 the common bottom of 1/(x² − 4) and 3/(x − 2)?'),
-            figure: { svg: figMtc, alt: B('Hàng trên hai khối (x − 2) và (x + 2) cho mẫu x² − 4; hàng dưới một khối (x − 2) trùng với khối phía trên.',
-              'Top row has blocks (x − 2) and (x + 2) for x² − 4; the bottom row block (x − 2) matches the one above.') },
+            prompt: B('Nam ghép mẫu chung (x − 3)(x + 1) cho 1/(x² − 3x) và 2/(x + 1). Mẫu chung này còn thiếu gì?', 'Nam builds the common bottom (x − 3)(x + 1) for 1/(x² − 3x) and 2/(x + 1). What is it still missing?'),
+            figure: { svg: figMtc, alt: B('Hai khối x − 3 và x + 1 của mẫu chung, bên cạnh là một ô dấu hỏi.',
+              'Blocks x − 3 and x + 1 of the common bottom, with a question-mark box beside them.') },
             options: [
-              { text: B('Vì x² − 4 chứa đủ nhân tử của cả hai mẫu', 'x² − 4 already holds every factor of both'), correct: true,
-                feedback: B('Đúng. x² − 4 = (x − 2)(x + 2), nên chia hết cho cả x − 2 lẫn chính nó.', 'Right. x² − 4 = (x − 2)(x + 2), so both bottoms divide it.') },
-              { text: B('Vì lấy tích hai mẫu luôn cho mẫu chung nhỏ nhất', 'The product of two bottoms is always smallest'),
-                feedback: B('Tích thì dùng được nhưng thừa nhân tử: (x − 2) đã nằm trong x² − 4 rồi.', 'A product works but repeats a factor: (x − 2) is already inside x² − 4.') },
-              { text: B('Vì hai mẫu này không có nhân tử chung nào', 'These two bottoms share no factor at all'),
-                feedback: B('Chúng có nhân tử chung là x − 2, đó chính là lí do mẫu chung gọn hơn tích.', 'They do share x − 2, which is exactly why the common bottom is smaller.') }
-            ],
-            explain: B('Mẫu chung gọn nhất lấy mỗi nhân tử đúng số lần nó xuất hiện nhiều nhất trong hai mẫu, không lấy trùng.',
-              'The smallest common bottom takes each factor as many times as it appears most often, never twice for nothing.') } },
+            { text: B('Nhân tử x', 'The factor x'), correct: true,
+              feedback: B('Đúng. x² − 3x = x(x − 3), nên mẫu chung phải có cả x.', 'Right. x² − 3x = x(x − 3), so the common bottom needs x as well.') },
+            { text: B('Nhân tử 3', 'The factor 3'),
+              feedback: B('3 chỉ là một hạng tử trong x − 3, không phải nhân tử của x² − 3x.', '3 is only a term inside x − 3, not a factor of x² − 3x.') },
+            { text: B('Không thiếu gì', 'Nothing at all'),
+              feedback: B('Con phân tích x² − 3x thành nhân tử rồi so với mẫu chung của Nam.', 'Factor x² − 3x, then compare it with Nam\'s common bottom.') }
+          ],
+            explain: B('x² − 3x = x(x − 3). Mẫu chung gọn nhất là x(x − 3)(x + 1).', 'x² − 3x = x(x − 3). The smallest common bottom is x(x − 3)(x + 1).')} },
           { type: 'check', question: {
             id: 'check-sign', type: 'mcq', kind: 'what-if', skills: ['reason', 'concept'],
             notes: notes('Cụm 3 · Dấu trừ và quy tắc dấu ngoặc · kiểm tra hiểu', 'Cluster 3 · minus signs and brackets · understanding check'),
-            prompt: B('Bỏ ngoặc ở A − [B − (B + C)] thì hạng tử C thành gì?', 'Removing brackets in A − [B − (B + C)], what happens to C?'),
+            prompt: B('Bỏ hết ngoặc trong A − [B − (B + C)]. Trong kết quả, hạng tử C thế nào?', 'Remove all brackets in A − [B − (B + C)]. What happens to C in the result?'),
             options: [
-              { text: B('Thành +C, vì dấu trừ nhân vào từng hạng tử trong ngoặc', 'It becomes +C, since the minus hits every term'), correct: true,
-                feedback: B('Đúng. Mỗi dấu trừ đứng trước ngoặc lật dấu của mọi hạng tử bên trong.', 'Right. Each minus before a bracket flips every term inside it.') },
-              { text: B('Vẫn là −C, vì chỉ hạng tử đầu trong ngoặc đổi dấu', 'Still −C, since only the first term flips'),
-                feedback: B('Sai. Dấu trừ phân phối cho từng hạng tử, không riêng hạng tử đầu.', 'Wrong. The minus spreads to every term, not just the first.') },
-              { text: B('Thành +C, vì C nằm ở cuối nên luôn đổi dấu', 'It becomes +C, since last terms always flip'),
-                feedback: B('Vị trí không quyết định; dấu đứng trước ngoặc mới quyết định.', 'Position decides nothing; the sign in front of the bracket does.') }
-            ],
-            explain: B('A − [B − (B + C)] = A − B + B + C = A + C: ngoặc tròn bị lật dấu rồi, ngoặc vuông lật dấu lần nữa.',
-              'A − [B − (B + C)] = A − B + B + C = A + C: the round bracket flips, then the square bracket flips too.') } },
+            { text: B('Mang dấu cộng', 'It has a plus sign'), correct: true,
+              feedback: B('Đúng. C qua hai dấu trừ nên đổi dấu hai lần: kết quả là A + C.', 'Right. C passes two minus signs, so it flips twice: the result is A + C.') },
+            { text: B('Mang dấu trừ', 'It has a minus sign'),
+              feedback: B('Con mới đổi dấu một lần. C nằm trong cả ngoặc tròn lẫn ngoặc vuông.', 'You flipped it once. C sits inside both the round and the square bracket.') },
+            { text: B('Bị triệt tiêu', 'It cancels out'),
+              feedback: B('Chỉ B triệt tiêu với B. C không có hạng tử nào đối với nó.', 'Only B cancels with B. Nothing in the expression is the opposite of C.') }
+          ],
+            explain: B('A − [B − (B + C)] = A − [B − B − C] = A − [−C] = A + C.', 'A − [B − (B + C)] = A − [B − B − C] = A − [−C] = A + C.')} },
           { type: 'check', question: {
             id: 'check-mult', type: 'mcq', kind: 'explain', skills: ['concept'],
             notes: notes('Cụm 4 · Nhân và chia phân thức · kiểm tra hiểu', 'Cluster 4 · multiplying and dividing fractions · understanding check'),
-            prompt: B('Khi chia A/B cho C/D, phân thức nào bị lật ngược?', 'When dividing A/B by C/D, which fraction gets flipped?'),
-            figure: { svg: figMult, alt: B('A trên B chia C trên D bằng A trên B nhân với ô hỏi đáp bị lật; mũi tên cong từ C/D tới ô đó.',
-              'A over B divided by C over D equals A over B times a flipped question box; a curved arrow goes from C/D to it.') },
+            prompt: B('Tính (x + 1)/x : 2/x, với x ≠ 0.', 'Work out (x + 1)/x : 2/x, for x ≠ 0.'),
+            figure: { svg: figMult, alt: B('Phép chia phân thức (x + 1)/x cho 2/x, kết quả là dấu hỏi.',
+              'The fraction (x + 1)/x divided by 2/x, with a question mark for the result.') },
             options: [
-              { text: B('Phân thức sau dấu chia, là C/D', 'The one after the division sign, C/D'), correct: true,
-                feedback: B('Đúng. Chia cho C/D tức là nhân với nghịch đảo D/C.', 'Right. Dividing by C/D means multiplying by its reciprocal D/C.') },
-              { text: B('Phân thức trước dấu chia, là A/B', 'The one before the division sign, A/B'),
-                feedback: B('Phân thức trước giữ nguyên; chỉ phân thức đem chia mới bị lật.', 'The first fraction stays; only the divisor is turned over.') },
-              { text: B('Cả hai phân thức đều bị lật ngược', 'Both fractions get flipped'),
-                feedback: B('Lật cả hai thì tích không đổi giá trị, tức là con đang làm phép nhân.', 'Flipping both keeps the product the same, so that is a multiplication.') }
-            ],
-            explain: B('A/B : C/D = A/B · D/C, với C/D ≠ 0 (tức là C ≠ 0 và D ≠ 0). Nghịch đảo của C/D là D/C vì tích của chúng bằng 1.',
-              'A/B : C/D = A/B · D/C, with C/D ≠ 0 (so C ≠ 0 and D ≠ 0). D/C is the reciprocal of C/D because their product is 1.') } },
+            { text: B('(x + 1)/2', '(x + 1)/2'), correct: true,
+              feedback: B('Đúng. (x + 1)/x · x/2, cắt x còn (x + 1)/2.', 'Right. (x + 1)/x · x/2, then x cancels and (x + 1)/2 is left.') },
+            { text: B('2/(x + 1)', '2/(x + 1)'),
+              feedback: B('Con lật phân thức đứng trước. Phân thức cần lật là số chia 2/x.', 'You flipped the first fraction. The one to flip is the divisor 2/x.') },
+            { text: B('2(x + 1)/x²', '2(x + 1)/x²'),
+              feedback: B('Con nhân luôn với 2/x mà chưa lật thành x/2.', 'You multiplied by 2/x without turning it into x/2.') }
+          ],
+            explain: B('Chia cho 2/x là nhân với x/2. Thử x = 1: 2 : 2 = 1 và (1 + 1)/2 = 1.', 'Dividing by 2/x means multiplying by x/2. Test x = 1: 2 : 2 = 1 and (1 + 1)/2 = 1.')} },
           { type: 'check', question: {
             id: 'check-fast', type: 'mcq', kind: 'predict', skills: ['reason', 'compute'],
             notes: notes('Cụm 5 · Tính nhanh nhờ tính chất · kiểm tra hiểu', 'Cluster 5 · quick working with properties · understanding check'),
-            prompt: B('Tổng 1/2 + 1/6 + 1/12 tính nhanh nhất bằng cách nào?', 'How is 1/2 + 1/6 + 1/12 quickest to add?'),
-            figure: { svg: figFast, alt: B('Ba phân thức 1 trên 1·2, 1 trên 2·3, 1 trên 3·4 cộng lại bằng 3/4; các số hạng giữa bị gạch.',
-              'Three fractions 1 over 1·2, 1 over 2·3, 1 over 3·4 add to 3/4; the middle terms are crossed out.') },
+            prompt: B('Ta có 1/2 = 1 − 1/2, 1/6 = 1/2 − 1/3, 1/12 = 1/3 − 1/4. Tổng 1/2 + 1/6 + 1/12 còn lại phép tính nào?', 'We have 1/2 = 1 − 1/2, 1/6 = 1/2 − 1/3, 1/12 = 1/3 − 1/4. What is left of the sum 1/2 + 1/6 + 1/12?'),
+            figure: { svg: figFast, alt: B('Ba phân số 1/2, 1/6 và 1/12 cộng lại, kết quả là dấu hỏi.',
+              'The three fractions 1/2, 1/6 and 1/12 added, with a question mark for the result.') },
             options: [
-              { text: B('Viết mỗi số hạng thành hiệu rồi triệt tiêu', 'Write each term as a difference and cancel'), correct: true,
-                feedback: B('1/2 = 1 − 1/2, 1/6 = 1/2 − 1/3, 1/12 = 1/3 − 1/4; còn lại 1 − 1/4 = 3/4.', '1/2 = 1 − 1/2, 1/6 = 1/2 − 1/3, 1/12 = 1/3 − 1/4; what is left is 1 − 1/4 = 3/4.') },
-              { text: B('Quy đồng mẫu ba số hạng rồi cộng tử', 'Find one bottom for three terms, then add'),
-                feedback: B('Cách này ra đáp số nhưng chậm hơn: phải tìm mẫu 12 và cộng ba tử.', 'This works but is slower: a bottom of 12 and three tops to add.') },
-              { text: B('Cộng ba tử được 3 rồi chia 20', 'Add the three tops to get 3, divide by 20'),
-                feedback: B('Tử không tự cộng với một mẫu lấy từ đâu đó; mẫu chung ở đây là 12.', 'Tops cannot be added over a made-up bottom; the shared bottom is 12.') }
-            ],
-            explain: B('1/(n(n + 1)) = 1/n − 1/(n + 1), nên dãy cộng rút thành số đầu trừ số cuối.',
-              '1/(n(n + 1)) = 1/n − 1/(n + 1), so the chain collapses to first minus last.') } }
+            { text: B('1 − 1/4', '1 − 1/4'), correct: true,
+              feedback: B('Đúng. −1/2 gặp +1/2, −1/3 gặp +1/3, nên chỉ còn số đầu và số cuối: 3/4.', 'Right. −1/2 meets +1/2 and −1/3 meets +1/3, so only the first and last are left: 3/4.') },
+            { text: B('1 − 1/2', '1 − 1/2'),
+              feedback: B('Đó mới là hiệu thứ nhất. Con cộng tiếp hai hiệu còn lại nhé.', 'That is only the first difference. Now add the other two.') },
+            { text: B('1/3 − 1/4', '1/3 − 1/4'),
+              feedback: B('Đó là hiệu cuối cùng. Số 1 ở hiệu đầu không bị triệt tiêu.', 'That is the last difference. The 1 in the first difference is not cancelled.') }
+          ],
+            explain: B('1/(n(n + 1)) = 1/n − 1/(n + 1), nên các số ở giữa triệt tiêu.', '1/(n(n + 1)) = 1/n − 1/(n + 1), so the middle numbers cancel.')} }
         ]
       },
       /* ---------- 4. TÓM TẮT ---------- */
@@ -399,7 +431,7 @@
         keyPoints: [
           { svg: kp1, alt: B('A trên M cộng B trên M bằng A + B trên M.', 'A over M plus B over M equals A + B over M.'),
             text: B('Cộng, trừ: chỉ tử đổi, mẫu giữ nguyên.', 'Add or subtract: tops change, bottom stays.') },
-          { svg: kp2, alt: B('Ba khối nhân tử, khối cuối nét đứt vì thừa.', 'Three factor blocks, the last one dashed because it is extra.'),
+          { svg: kp2, alt: B('Hai mẫu (x − 7)² và (x − 7)(x + 2); mẫu chung gồm hai khối x − 7 và một khối x + 2.', 'Bottoms (x − 7)² and (x − 7)(x + 2); the common bottom has two blocks x − 7 and one block x + 2.'),
             text: B('Khác mẫu thì quy đồng nhờ nhân tử phụ.', 'Different bottoms: use the extra factor.') },
           { svg: kp3, alt: B('Âm của ngoặc B trừ C bằng −B cộng C.', 'Minus the bracket B minus C equals −B plus C.'),
             text: B('Bỏ ngoặc có dấu trừ: đổi dấu hết.', 'A minus before a bracket flips all.') },
@@ -434,8 +466,8 @@
               ] } },
             { text: B('(4x − 10)/(x − 5)', '(4x − 10)/(x − 5)'),
               feedback: B('Con lấy 2x − (10 − 2x). Dấu giữa hai phân thức là dấu cộng.', 'You computed 2x − (10 − 2x). The sign between them is a plus.') },
-            { text: B('(12 − 2x)/(x − 5)', '(12 − 2x)/(x − 5)'),
-              feedback: B('2x + 10 − 2x triệt tiêu 2x, không còn 12 − 2x đâu.', 'In 2x + 10 − 2x the 2x cancels, so 12 − 2x does not survive.') }
+            { text: B('10/(x − 5)²', '10/(x − 5)²'),
+              feedback: B('Con nhân hai mẫu. Cộng hai phân thức cùng mẫu thì giữ nguyên mẫu.', 'You multiplied the bottoms. When the bottoms match, keep them.') }
           ],
           explain: B('Hai phân thức đã cùng mẫu nên chỉ việc cộng tử: 2x + (10 − 2x) = 10, được 10/(x − 5).',
             'Both fractions share a bottom, so add tops: 2x + (10 − 2x) = 10, giving 10/(x − 5).'),
@@ -470,8 +502,8 @@
         { id: 'p-mtc-choose', type: 'mcq', kind: 'explain', skills: ['concept', 'visual'],
           notes: notes('Cụm 2 · Quy đồng rồi cộng, trừ · chọn mẫu chung', 'Cluster 2 · common denominator · choosing the smallest'),
           prompt: B('Mẫu chung gọn nhất của 1/(x² − 9) và 1/(x² + 5x + 6) là gì?', 'What is the smallest common bottom of 1/(x² − 9) and 1/(x² + 5x + 6)?'),
-          figure: { svg: figChoose, alt: B('Hai hàng khối nhân tử: (x − 3), (x + 3) và (x + 2), (x + 3).',
-            'Two rows of factor blocks: (x − 3), (x + 3) and (x + 2), (x + 3).') },
+          figure: { svg: figChoose, alt: B('Hai phân thức 1/(x² − 9) và 1/(x² + 5x + 6) chỉ mũi tên xuống ô dấu hỏi tìm mẫu chung.',
+            'Two fractions 1/(x² − 9) and 1/(x² + 5x + 6) pointing to a question-mark box for the common bottom.') },
           options: [
             { text: B('(x − 3)(x + 3)(x + 2)', '(x − 3)(x + 3)(x + 2)'), correct: true,
               feedback: B('x² − 9 = (x − 3)(x + 3) và x² + 5x + 6 = (x + 2)(x + 3); lấy mỗi nhân tử một lần.', 'x² − 9 = (x − 3)(x + 3) and x² + 5x + 6 = (x + 2)(x + 3); take each factor once.') },
@@ -536,39 +568,38 @@
           prompt: B('Toàn lấy mẫu chung x(x − 1) cho 5/x + 3/(1 − x). Với phân thức thứ hai, Toàn cần làm gì trước?',
             'Toan picks the common bottom x(x − 1) for 5/x + 3/(1 − x). What must he do to the second fraction first?'),
           options: [
-            { text: B('Đổi thành −3/(x − 1)', 'Rewrite it as −3/(x − 1)'), correct: true,
+            { text: B('Đổi thành −3/(x − 1)', 'Rewrite as −3/(x − 1)'), correct: true,
               feedback: B('1 − x = −(x − 1), nên 3/(1 − x) = −3/(x − 1).', '1 − x = −(x − 1), so 3/(1 − x) = −3/(x − 1).') },
-            { text: B('Nhân cả tử lẫn mẫu với x − 1', 'Multiply top and bottom by x − 1'),
+            { text: B('Nhân hai bên với x − 1', 'Multiply both by x − 1'),
               feedback: B('Làm vậy mẫu thành (1 − x)(x − 1), không ra x(x − 1). Phải đổi dấu trước.', 'That gives (1 − x)(x − 1), not x(x − 1). The sign must go first.') },
-            { text: B('Giữ nguyên vì 1 − x cũng là x − 1', 'Leave it, since 1 − x is the same as x − 1'),
-              feedback: B('Hai mẫu đối nhau chứ không bằng nhau; thử x = 3 thì 1 − 3 = −2.', 'They are opposites, not equal: at x = 3, 1 − 3 = −2.') }
+            { text: B('Giữ nguyên mẫu 1 − x', 'Keep the bottom 1 − x'),
+              feedback: B('Hai mẫu 1 − x và x − 1 đối nhau chứ không bằng nhau; thử x = 3 thì 1 − 3 = −2.', '1 − x and x − 1 are opposites, not equal: at x = 3, 1 − 3 = −2.') }
           ],
           explain: B('Sau khi đổi dấu, nhân tử phụ của phân thức thứ hai là x, nên tổng là (5(x − 1) − 3x)/(x(x − 1)) = (2x − 5)/(x(x − 1)).',
             'After the sign change its extra factor is x, so the sum is (5(x − 1) − 3x)/(x(x − 1)) = (2x − 5)/(x(x − 1)).'),
           hint: B('Hai mẫu đối nhau thì dấu của tử thay đổi thế nào?', 'When two bottoms are opposites, what happens to the top sign?') },
+        /* p-bracket: trừ cả một tử hai hạng tử rồi viết tử thành tích để cắt; giữ đáp án 4 */
         { id: 'p-bracket', type: 'mcq', kind: 'predict', skills: ['reason', 'compute'],
-          notes: notes('Cụm 3 · Dấu trừ và quy tắc dấu ngoặc', 'Cluster 3 · minus signs and brackets'),
-          prompt: B('Rút gọn (5x)/(x + 1) − [(3x)/(x + 1) − (2x + 4)/(x + 1)] thì được bao nhiêu?',
-            'Simplify (5x)/(x + 1) − [(3x)/(x + 1) − (2x + 4)/(x + 1)].'),
-          figure: { svg: figBracket, alt: B('Ba dòng: A trừ ngoặc vuông B trừ ngoặc tròn B cộng C; bằng A − B + B + C; bằng A + C.',
-            'Three lines: A minus a bracket B minus a bracket B plus C; then A − B + B + C; then A + C.') },
+          notes: notes('Cụm 3 · Dấu trừ và quy tắc dấu ngoặc · trừ cả tử', 'Cluster 3 · minus signs and brackets · subtracting a whole top'),
+          prompt: B('Rút gọn (6x + 1)/(x + 2) − (2x − 7)/(x + 2), với x ≠ −2.', 'Simplify (6x + 1)/(x + 2) − (2x − 7)/(x + 2), for x ≠ −2.'),
+          figure: { svg: figBracket, alt: B('Phân thức (6x + 1)/(x + 2) trừ phân thức (2x − 7)/(x + 2), kết quả là dấu hỏi.',
+              'The fraction (6x + 1)/(x + 2) minus (2x − 7)/(x + 2), with a question mark for the result.') },
           options: [
             { text: B('4', '4'), correct: true,
-              feedback: B('Tử thành 5x − 3x + 2x + 4 = 4x + 4 = 4(x + 1), cắt mẫu còn 4.', 'The top becomes 5x − 3x + 2x + 4 = 4x + 4 = 4(x + 1), which cancels to 4.') },
-            { text: B('−4/(x + 1)', '−4/(x + 1)'),
-              feedback: B('Con bỏ ngoặc mà không đổi dấu: 5x − 3x − 2x − 4 = −4.', 'You dropped the bracket without flipping signs: 5x − 3x − 2x − 4 = −4.'),
-              gate: { prompt: B('Dấu trừ đứng trước ngoặc vuông làm gì với hạng tử cuối?', 'What does the minus before the square bracket do to the last term?'), options: [
-                { text: B('Đổi −(2x + 4) thành +(2x + 4)', 'It turns −(2x + 4) into +(2x + 4)'), correct: true },
-                { text: B('Giữ nguyên vì nó ở cuối ngoặc', 'Nothing, because it is last in the bracket'), feedback: B('Mọi hạng tử trong ngoặc đều đổi dấu.', 'Every term inside the bracket flips.') },
-                { text: B('Đổi dấu riêng hạng tử đầu tiên', 'Only the first term flips'), feedback: B('Chỉ đổi đầu tiên là sót hạng tử sau.', 'Flipping only the first leaves the rest wrong.') }
+              feedback: B('Đúng. Tử là 6x + 1 − 2x + 7 = 4x + 8 = 4(x + 2), cắt x + 2 còn 4.', 'Right. The top is 6x + 1 − 2x + 7 = 4x + 8 = 4(x + 2); cancel x + 2 and 4 is left.') },
+            { text: B('(4x − 6)/(x + 2)', '(4x − 6)/(x + 2)'),
+              feedback: B('Con đổi dấu 2x nhưng quên đổi dấu −7.', 'You flipped the sign of 2x but forgot −7.'),
+              gate: { prompt: B('Bỏ ngoặc trong 6x + 1 − (2x − 7) thì được gì?', 'Remove the bracket in 6x + 1 − (2x − 7). What do you get?'), options: [
+                { text: B('6x + 1 − 2x + 7', '6x + 1 − 2x + 7'), correct: true },
+                { text: B('6x + 1 − 2x − 7', '6x + 1 − 2x − 7') },
+                { text: B('6x + 1 + 2x − 7', '6x + 1 + 2x − 7') }
               ] } },
-            { text: B('4/(x + 1)', '4/(x + 1)'),
-              feedback: B('Con đổi dấu một hạng tử, quên hạng tử kia: 5x − 3x − 2x + 4 = 4.', 'You flipped one term and missed the other: 5x − 3x − 2x + 4 = 4.') },
-            { text: B('(4x + 4)/(x + 1)', '(4x + 4)/(x + 1)'),
-              feedback: B('Đúng tử nhưng chưa rút gọn; 4x + 4 = 4(x + 1) thì cắt được mẫu.', 'Right top but not simplified: 4x + 4 = 4(x + 1) cancels the bottom.') }
+            { text: B('(8x − 6)/(x + 2)', '(8x − 6)/(x + 2)'),
+              feedback: B('Con cộng hai tử. Giữa hai phân thức là dấu trừ.', 'You added the tops. The sign between the fractions is a minus.') },
+            { text: B('8', '8'),
+              feedback: B('Con cắt từng hạng tử: 4x/x + 8/2. Phải viết tử thành 4(x + 2) rồi mới cắt.', 'You cancelled term by term: 4x/x + 8/2. Write the top as 4(x + 2) first.') }
           ],
-          explain: B('Bỏ ngoặc vuông thì cả hai hạng tử bên trong đổi dấu; tử còn 4x + 4, cắt (x + 1) nên kết quả là 4.',
-            'Removing the square bracket flips both terms inside; the top is 4x + 4, and (x + 1) cancels, leaving 4.'),
+          explain: B('6x + 1 − (2x − 7) = 4x + 8 = 4(x + 2), nên phân thức bằng 4 với mọi x ≠ −2.', '6x + 1 − (2x − 7) = 4x + 8 = 4(x + 2), so the value is 4 for every x ≠ −2.'),
           variants: [
             { prompt: B('Rút gọn P = 2/(3x + 1) + [4/(5x − 2) − (4/(5x − 2) + 2/(3x + 1))].',
               'Simplify P = 2/(3x + 1) + [4/(5x − 2) − (4/(5x − 2) + 2/(3x + 1))].'),
@@ -580,20 +611,19 @@
               explain: B('Dấu trừ lật ngoặc tròn, mỗi phân thức có một lượt cộng và một lượt trừ nên P = 0.',
                 'The minus flips the round bracket, so every fraction appears once with + and once with −: P = 0.') }
           ] },
+        /* p-div-error: cắt nhân tử khi phép tính còn là phép chia */
         { id: 'p-div-error', type: 'mcq', kind: 'find-error', skills: ['reason', 'concept'],
-          notes: notes('Cụm 4 · Nhân và chia phân thức · tìm lỗi', 'Cluster 4 · multiplying and dividing · find the error'),
-          prompt: B('Minh viết (x + 2)/3 : (x + 2)/(x − 1) = (x + 2)/3 · (x + 2)/(x − 1). Minh sai ở đâu?',
-            'Minh wrote (x + 2)/3 : (x + 2)/(x − 1) = (x + 2)/3 · (x + 2)/(x − 1). Where is the mistake?'),
+          notes: notes('Cụm 4 · Nhân và chia phân thức · tìm lỗi cắt trước khi lật', 'Cluster 4 · multiplying and dividing · cancelling before flipping'),
+          prompt: B('Minh viết (x + 2)/3 : (x − 1)/(x + 2) = 1/3 : (x − 1)/1 = 1/3 · 1/(x − 1) = 1/(3(x − 1)). Minh sai ở bước nào?', 'Minh writes (x + 2)/3 : (x − 1)/(x + 2) = 1/3 : (x − 1)/1 = 1/3 · 1/(x − 1) = 1/(3(x − 1)). Which step is wrong?'),
           options: [
-            { text: B('Chưa lật phân thức sau dấu chia', 'The divisor was not turned over'), correct: true,
-              feedback: B('Đúng. Phải nhân với (x − 1)/(x + 2), kết quả (x − 1)/3.', 'Right. Multiply by (x − 1)/(x + 2), giving (x − 1)/3.') },
-            { text: B('Quên rút gọn nhân tử x + 2 trước khi tính', 'Forgot to cancel the factor x + 2 before computing'),
-              feedback: B('Cắt nhân tử chung thì vẫn đúng; lỗi nằm ở chỗ chưa lật phân thức chia.', 'Cancelling is fine; the slip is that the divisor was not flipped.') },
-            { text: B('Phải lật phân thức trước dấu chia mới đúng', 'The fraction before the division sign is the one to flip'),
-              feedback: B('Lật phân thức bị chia thì ra một tích khác hẳn.', 'Flipping the dividend gives a quite different product.') }
+            { text: B('Bước cắt x + 2', 'Cancelling x + 2'), correct: true,
+              feedback: B('Đúng. Khi chia, x + 2 ở mẫu phân thức sau sẽ lên tử, nên hai x + 2 nhân với nhau.', 'Right. In a division, the second x + 2 moves up to the top, so the two x + 2 multiply.') },
+            { text: B('Bước lật phân thức', 'Flipping the fraction'),
+              feedback: B('Minh lật (x − 1)/1 thành 1/(x − 1) là đúng. Lỗi nằm trước đó.', 'Turning (x − 1)/1 into 1/(x − 1) is right. The slip comes before it.') },
+            { text: B('Bước nhân hai tử', 'Multiplying the tops'),
+              feedback: B('1 · 1 = 1 là đúng. Con xem lại các bước trước.', '1 · 1 = 1 is right. Check the earlier steps.') }
           ],
-          explain: B('(x + 2)/3 : (x + 2)/(x − 1) = (x + 2)/3 · (x − 1)/(x + 2) = (x − 1)/3, với x ≠ 1 và x ≠ −2.',
-            '(x + 2)/3 : (x + 2)/(x − 1) = (x + 2)/3 · (x − 1)/(x + 2) = (x − 1)/3, for x ≠ 1 and x ≠ −2.') },
+          explain: B('Đổi sang nhân trước rồi mới cắt: (x + 2)/3 · (x + 2)/(x − 1) = (x + 2)²/(3(x − 1)).', 'Switch to multiplying first, then cancel: (x + 2)/3 · (x + 2)/(x − 1) = (x + 2)²/(3(x − 1)).')},
         { id: 'p-classify-op', type: 'classify', kind: 'explain', skills: ['concept', 'reason'],
           notes: notes('Cụm 4 · Nhân và chia phân thức · chọn thao tác đầu', 'Cluster 4 · which first move: multiply, divide or add'),
           prompt: B('Mỗi biểu thức nên bắt đầu bằng việc nào?', 'Which first move suits each expression?'),
@@ -603,9 +633,9 @@
             { id: 'flip', label: B('Lật phân thức sau dấu chia', 'Flip the divisor') }
           ],
           items: [
-            { text: B('3x/(x + 2) · (x + 2)/(6x²)', '3x/(x + 2) · (x + 2)/(6x²)'), bucket: 'cut',
-              feedback: B('Tích thì không cần mẫu chung; cắt (x + 2) và 3x luôn.', 'A product needs no common bottom; cancel (x + 2) and 3x right away.') },
-            { text: B('2/x + 3/(x + 1)', '2/x + 3/(x + 1)'), bucket: 'qd',
+            { text: B('5x/(x − 3) · (x − 3)/(10x²)', '5x/(x − 3) · (x − 3)/(10x²)'), bucket: 'cut',
+              feedback: B('Đây là tích; cắt x − 3 và 5x được ngay.', 'It is a product; cancel x − 3 and 5x right away.') },
+            { text: B('4/x + 1/(x − 2)', '4/x + 1/(x − 2)'), bucket: 'qd',
               feedback: B('Tổng hai phân thức khác mẫu nên phải quy đồng trước.', 'A sum of different bottoms needs a common one first.') },
             { text: B('(x + 2)/3 : (x + 2)/(x − 1)', '(x + 2)/3 : (x + 2)/(x − 1)'), bucket: 'flip',
               feedback: B('Dấu ":" báo hiệu lật phân thức sau nó.', 'The ":" says flip the fraction after it.') },
@@ -618,19 +648,19 @@
           ],
           explain: B('Cộng, trừ khác mẫu mới cần quy đồng; nhân thì cắt; chia thì lật rồi cắt.',
             'Only sums and differences need a common bottom; products cancel, quotients flip then cancel.') },
+        /* p-fast: tổng nào vừa tách đúng thành hiệu vừa triệt tiêu hết ở giữa */
         { id: 'p-fast', type: 'mcq', kind: 'explain', skills: ['reason', 'compute'],
-          notes: notes('Cụm 5 · Tính nhanh nhờ tính chất · dãy triệt tiêu', 'Cluster 5 · quick working · telescoping'),
-          prompt: B('Cách nào tính nhanh nhất tổng 1/(1·2) + 1/(2·3) + 1/(3·4)?', 'Which way is quickest for 1/(1·2) + 1/(2·3) + 1/(3·4)?'),
+          notes: notes('Cụm 5 · Tính nhanh nhờ tính chất · nhận diện dãy triệt tiêu', 'Cluster 5 · quick working · spotting a telescoping sum'),
+          prompt: B('Viết mỗi số hạng 1/(a·b) thành 1/a − 1/b. Tổng nào viết đúng được như vậy và triệt tiêu hết các số ở giữa?', 'Write each term 1/(a·b) as 1/a − 1/b. In which sum is this true for every term, with all middle numbers cancelling?'),
           options: [
-            { text: B('Viết mỗi số hạng thành hiệu rồi triệt tiêu', 'Write each term as a difference, then cancel'), correct: true,
-              feedback: B('1/(n(n + 1)) = 1/n − 1/(n + 1); còn lại 1 − 1/4 = 3/4.', '1/(n(n + 1)) = 1/n − 1/(n + 1); what is left is 1 − 1/4 = 3/4.') },
-            { text: B('Quy đồng mẫu ba số hạng rồi cộng tử', 'Put all three over one bottom, then add'),
-              feedback: B('Vẫn ra đáp số nhưng phải tìm mẫu 12 và cộng ba tử.', 'It works but needs a bottom of 12 and three tops to add.') },
-            { text: B('Cộng ba tử được 3, lấy 3 chia 9', 'Add the tops to get 3, then divide by 9'),
-              feedback: B('Mẫu ở đây là 2, 6, 12 chứ không phải ba mẫu bằng nhau.', 'The bottoms are 2, 6, 12, not three equal ones.') }
+            { text: B('1/(2·3) + 1/(3·4) + 1/(4·5)', '1/(2·3) + 1/(3·4) + 1/(4·5)'), correct: true,
+              feedback: B('Đúng. Tổng còn lại 1/2 − 1/5 = 3/10.', 'Right. The sum leaves 1/2 − 1/5 = 3/10.') },
+            { text: B('1/(2·3) + 1/(4·5) + 1/(6·7)', '1/(2·3) + 1/(4·5) + 1/(6·7)'),
+              feedback: B('Mỗi số hạng viết được, nhưng −1/3 không gặp +1/3 nên không triệt tiêu.', 'Each term can be written so, but −1/3 never meets +1/3, so nothing cancels.') },
+            { text: B('1/(2·3) + 1/(3·5) + 1/(5·8)', '1/(2·3) + 1/(3·5) + 1/(5·8)'),
+              feedback: B('1/3 − 1/5 = 2/15, không bằng 1/(3·5) = 1/15. Hai số ở mẫu phải liên tiếp.', '1/3 − 1/5 = 2/15, not 1/(3·5) = 1/15. The two numbers must be consecutive.') }
           ],
-          explain: B('Tổng = 1 − 1/2 + 1/2 − 1/3 + 1/3 − 1/4 = 1 − 1/4 = 3/4; tính chất kết hợp cho phép bỏ hết số hạng giữa.',
-            'The sum is 1 − 1/2 + 1/2 − 1/3 + 1/3 − 1/4 = 1 − 1/4 = 3/4; associativity drops all middle terms.'),
+          explain: B('Cần hai điều: hai số ở mẫu liên tiếp, và số cuối của mẫu này là số đầu của mẫu sau.', 'Two things are needed: consecutive numbers in each bottom, and each last number starting the next bottom.'),
           variants: [
             { prompt: B('Dùng tính chất của phép nhân, tính nhanh x/y · (x − 1)/(x + 1) · y/x (với x ≠ 0, y ≠ 0, x ≠ −1).',
                 'Use the properties of multiplication to work out x/y · (x − 1)/(x + 1) · y/x quickly (for x ≠ 0, y ≠ 0, x ≠ −1).'),
@@ -647,12 +677,12 @@
       apply: {
         intro: B('Trong bài toán thực tế, mỗi đại lượng hay viết dưới dạng một phân thức. Con hãy đọc kỹ xem mẫu thức nói gì rồi mới tính.',
           'Real problems state each quantity as a fraction. Read what each bottom means before computing.'),
-        figure: { svg: figBoat, alt: B('Hai dải nước: xuôi dòng 12 km với vận tốc 8 + x, ngược dòng 12 km với vận tốc 8 − x.',
-          'Two water lanes: 12 km downstream at speed 8 + x, 12 km upstream at speed 8 − x.') },
+        figure: { svg: figBoat, alt: B('Canô đi 12 km xuôi dòng rồi 12 km ngược dòng; khi nước lặng canô chạy 8 km/h, dòng nước chảy x km/h.',
+          'A boat goes 12 km downstream then 12 km upstream; its still-water speed is 8 km/h and the current is x km/h.') },
         questions: [
           { id: 'a-boat', type: 'mcq', kind: 'real-world', skills: ['apply', 'reason'],
-            notes: notes('Cụm 2 · Quy đồng rồi cộng, trừ · bài toán dòng nước (SGK tr. 19 = PDF 20)',
-              'Cluster 2 · common bottom · river problem (SGK p. 19 = PDF 20)'),
+            notes: notes('Cụm 2 · Quy đồng rồi cộng, trừ · bài toán dòng nước',
+              'Cluster 2 · common bottom · river problem'),
             prompt: B('Canô chạy 12 km xuôi dòng rồi 12 km ngược dòng về chỗ cũ. Vận tốc canô khi nước lặng là 8 km/h, vận tốc dòng nước là x km/h với 0 < x < 8. Phân thức nào là tổng thời gian?',
               'A boat runs 12 km downstream then 12 km back upstream. Its still-water speed is 8 km/h and the current is x km/h, with 0 < x < 8. Which expression gives the total time?'),
             options: [
@@ -677,13 +707,13 @@
                 explain: B('Xuôi 12/12 = 1 giờ, ngược 12/4 = 3 giờ, tổng 4 giờ.', 'Downstream 12/12 = 1 h, upstream 12/4 = 3 h, total 4 h.') }
             ] },
           { id: 'a-mult-poly', type: 'mcq', kind: 'connect', skills: ['compute', 'concept'],
-            notes: notes('Cụm 4 · Nhân và chia phân thức · nối phép nhân đa thức (SGK tr. 20 = PDF 21)',
-              'Cluster 4 · multiplying fractions · links to polynomial products (SGK p. 20 = PDF 21)'),
+            notes: notes('Cụm 4 · Nhân và chia phân thức · nối phép nhân đa thức',
+              'Cluster 4 · multiplying fractions · links to polynomial products'),
             prompt: B('Nhân (2x − 1)/(x + 3) với (x − 1)/(2x) thì tử của tích là đa thức nào?',
               'Multiplying (2x − 1)/(x + 3) by (x − 1)/(2x), which polynomial is the top of the product?'),
             figure: {
-              svg: "<svg viewBox=\"0 0 400 371\" role=\"img\" aria-label=\"Sơ đồ nối nhân phân thức đại số với nhân đa thức\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"139\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Nhân hai phân thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"71\" font-size=\"18\">Multiply two fractions</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"103\" font-size=\"22\">(2x − 1) · (x − 1)</text><text x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"135\" font-size=\"22\">(x + 3) · 2x</text><path d=\"M200,159 L200,187 M193,178 L200,187 L207,178\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"193\" width=\"372\" height=\"164\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"227\" font-size=\"22\">Bài trước: Nhân đa thức</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"250\" font-size=\"18\">Earlier: Multiply polynomials</text></g><text x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"284\" font-size=\"24\">(2x − 1)(x − 1) = ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"316\" font-size=\"22\">Nhân từng hạng tử rồi thu gọn</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"339\" font-size=\"18\">Expand each term and simplify</text></g></svg>",
-              alt: B('Tử của tích chính là phép nhân hai đa thức (2x − 1)(x − 1) đã học ở bài trước.', 'The numerator of the product is the polynomial product (2x − 1)(x − 1) from earlier.')
+              svg: figMultPoly,
+              alt: B('Các thẻ nhân tử (2x − 1) nhân (x − 1) ở trên gạch phân thức, (x + 3) nhân 2x ở dưới.', 'Factor tiles (2x − 1) times (x − 1) above the bar and (x + 3) times 2x below.')
             },
             options: [
               { text: B('2x² − 3x + 1', '2x² − 3x + 1'), correct: true,
@@ -691,52 +721,47 @@
               { text: B('2x² − 3x − 1', '2x² − 3x − 1'),
                 feedback: B('(−1)·(−1) = +1, dấu hằng số bị con đổi sai.', '(−1)·(−1) = +1, the constant sign is wrong.') },
               { text: B('2x² + x − 1', '2x² + x − 1'),
-                feedback: B('Đây là tích (2x + 1)(x − 1); đề bài có 2x − 1.', 'That is (2x + 1)(x − 1); the question has 2x − 1.') }
+                feedback: B('Đó là tích (2x − 1)(x + 1); đề bài nhân với x − 1.', 'That is (2x − 1)(x + 1); the question multiplies by x − 1.') }
             ],
             explain: B('Tử nhân tử theo phép nhân đa thức lớp 8; mẫu là (x + 3)·2x, không rút gọn thêm được.',
               'Tops multiply by the polynomial rule; the bottom is (x + 3)·2x and nothing cancels further.') },
           { id: 'a-domain', type: 'mcq', kind: 'connect', skills: ['concept', 'reason'],
-            notes: notes('Cụm 3 · Dấu và ngoặc, nối điều kiện xác định (SGK tr. 24 = PDF 25)',
-              'Cluster 3 · brackets and the defined condition link (SGK p. 24 = PDF 25)'),
-            prompt: B('Lan rút gọn (x² − 8x + 16)/(16 − x²) + (3x + 12)/(x + 4) thành (2x + 16)/(x + 4), rồi thay x = 4 và kết luận P = 3. Vì sao sai?',
-              'Lan simplified (x² − 8x + 16)/(16 − x²) + (3x + 12)/(x + 4) to (2x + 16)/(x + 4), then substituted x = 4 and claimed P = 3. Why is that wrong?'),
+            notes: notes('Cụm 3 · Dấu và ngoặc, nối điều kiện xác định',
+              'Cluster 3 · brackets and the defined condition link'),
+            prompt: B('Lan rút gọn (x² − 6x + 9)/(9 − x²) + 2x/(x + 3) và viết: “Bằng 1 với mọi x ≠ −3.” Lan còn thiếu điều kiện nào?', 'Lan simplifies (x² − 6x + 9)/(9 − x²) + 2x/(x + 3) and writes: “It is 1 for every x ≠ −3.” Which condition is missing?'),
             options: [
-              { text: B('x = 4 làm mẫu 16 − x² bằng 0', 'x = 4 makes the bottom 16 − x² zero'), correct: true,
-                feedback: B('Biểu thức ban đầu không xác định tại x = 4 nên không có giá trị để tính.', 'The original expression is undefined at x = 4, so there is no value to compute.') },
-              { text: B('Rút gọn xong chỉ cần x + 4 ≠ 0 nên x = 4 dùng được', 'After simplifying only x + 4 ≠ 0 matters, so 4 is fine'),
-                feedback: B('Điều kiện lấy theo mẫu ban đầu, trước khi rút gọn.', 'The condition comes from the original bottoms, before cancelling.'),
-                gate: { prompt: B('Ngoài x ≠ −4, biểu thức ban đầu còn cần điều kiện gì?', 'Besides x ≠ −4, what else does the original expression need?'), options: [
-                  { text: B('x ≠ 4, vì 16 − x² = (4 − x)(4 + x)', 'x ≠ 4, since 16 − x² = (4 − x)(4 + x)'), correct: true },
-                  { text: B('Không cần thêm gì', 'Nothing else'), feedback: B('Mẫu 16 − x² còn có nhân tử 4 − x.', 'The bottom 16 − x² also has the factor 4 − x.') },
-                  { text: B('x ≠ 16', 'x ≠ 16'), feedback: B('16 − x² = 0 khi x² = 16, tức x = 4 hoặc x = −4.', '16 − x² = 0 when x² = 16, so x = 4 or x = −4.') }
-                ] } },
-              { text: B('Giá trị đúng phải là 3,5 vì con tính nhầm tử', 'The value should be 3.5, from a slip in the top'),
-                feedback: B('Tử 2x + 16 tại x = 4 bằng 24, chia 8 được 3; lỗi không ở phép tính.', '2x + 16 is 24 at x = 4, so 3 is the arithmetic; the fault is elsewhere.') }
-            ],
-            explain: B('Với x ≠ ±4 thì P = (2x + 16)/(x + 4); tại x = 12 được 40/16 = 2,5. Còn x = 4 thì biểu thức vô nghĩa.',
-              'For x ≠ ±4 the sum is (2x + 16)/(x + 4), which is 40/16 = 2.5 at x = 12. At x = 4 the expression has no meaning.') },
+            { text: B('x ≠ 3', 'x ≠ 3'), correct: true,
+              feedback: B('Đúng. Tại x = 3, mẫu 9 − x² bằng 0 nên biểu thức ban đầu không xác định.', 'Right. At x = 3 the bottom 9 − x² is 0, so the original expression is undefined.') },
+            { text: B('Không thiếu', 'None'),
+              feedback: B('Kết quả 1 không còn mẫu, nhưng điều kiện phải lấy theo biểu thức ban đầu.', 'The result 1 has no bottom left, but the condition comes from the original expression.'),
+              gate: { prompt: B('Tại x = 3, mẫu 9 − x² bằng bao nhiêu?', 'What is the bottom 9 − x² at x = 3?'), options: [
+                { text: B('0', '0'), correct: true },
+                { text: B('3', '3') },
+                { text: B('18', '18') }
+              ] } },
+            { text: B('x ≠ 9', 'x ≠ 9'),
+              feedback: B('Tại x = 9, mẫu 9 − x² = −72 khác 0. Con tìm x để x² = 9.', 'At x = 9 the bottom is 9 − x² = −72, not 0. Find x with x² = 9.') }
+          ],
+            explain: B('9 − x² = (3 − x)(3 + x) nên x ≠ 3 và x ≠ −3. Với các x này, tổng là (3 − x)/(x + 3) + 2x/(x + 3) = 1.', '9 − x² = (3 − x)(3 + x), so x ≠ 3 and x ≠ −3. For these x the sum is (3 − x)/(x + 3) + 2x/(x + 3) = 1.')},
+          /* đổi ý a-bracket-order: sắp xếp 4 bước rút gọn biểu thức có đổi dấu mẫu và phép chia; đề định rõ làm xong ngoặc trước nên thứ tự là duy nhất */
           { id: 'a-bracket-order', type: 'order', kind: 'explain', skills: ['reason'],
-            notes: notes('Cụm 3 · Dấu trừ và quy tắc dấu ngoặc · thứ tự bước', 'Cluster 3 · minus and brackets · ordering the steps'),
-            prompt: B('Sắp xếp bốn bước để rút gọn P = 2/(3x + 1) + [4/(5x − 2) − (4/(5x − 2) + 2/(3x + 1))].',
-              'Order the four steps that simplify P = 2/(3x + 1) + [4/(5x − 2) − (4/(5x − 2) + 2/(3x + 1))].'),
+            notes: notes('Cụm 3 · Dấu trừ và quy tắc dấu ngoặc · thứ tự bước phối hợp', 'Cluster 3 · minus and brackets · ordering combined steps'),
+            prompt: B('Làm xong ngoặc vuông rồi mới đổi phép chia. Xếp bốn bước rút gọn Q = [2/(x − 1) + 7/(1 − x)] : 1/(x² − 1), với x ≠ ±1.', 'Finish the square bracket before changing the division. Order the four steps that simplify Q = [2/(x − 1) + 7/(1 − x)] : 1/(x² − 1), for x ≠ ±1.'),
             items: [
-              { text: B('Bỏ ngoặc tròn: đổi dấu cả hai hạng tử', 'Drop the round bracket: flip both signs') },
-              { text: B('Bỏ ngoặc vuông: dấu cộng nên giữ nguyên', 'Drop the square bracket: a plus keeps signs') },
-              { text: B('Nhóm theo mẫu: [2/(3x + 1) − 2/(3x + 1)] và [4/(5x − 2) − 4/(5x − 2)]', 'Group by bottom: [2/(3x + 1) − 2/(3x + 1)] and [4/(5x − 2) − 4/(5x − 2)]') },
-              { text: B('Kết luận mỗi nhóm bằng 0 nên P = 0', 'Conclude each group is 0, so P = 0') }
+              { text: B('Đổi mẫu 1 − x thành −(x − 1) để hai phân thức trong ngoặc cùng mẫu', 'Rewrite 1 − x as −(x − 1) so both bracket fractions share a bottom') },
+              { text: B('Cộng hai tử cùng mẫu: (2 − 7)/(x − 1) = −5/(x − 1)', 'Add tops over the shared bottom: (2 − 7)/(x − 1) = −5/(x − 1)') },
+              { text: B('Đổi phép chia thành nhân với nghịch đảo (x² − 1)/1', 'Switch division to multiplying by the reciprocal (x² − 1)/1') },
+              { text: B('Phân tích x² − 1 = (x − 1)(x + 1) rồi cắt (x − 1), còn −5(x + 1)', 'Factor x² − 1 = (x − 1)(x + 1) and cancel (x − 1), leaving −5(x + 1)') }
             ],
-            wrongFeedback: B('Phải bỏ ngoặc từ trong ra ngoài, rồi mới nhóm các phân thức cùng mẫu.',
-              'Brackets come off inside-out; only then can matching bottoms be grouped.'),
-            explain: B('Có tới hai lớp ngoặc nên xử lí ngoặc trước, dùng tính chất giao hoán và kết hợp sau.',
-              'Two layers of brackets: handle them first, then use commutativity and associativity.') },
+            wrongFeedback: B('Tính xong ngoặc vuông trước (đổi dấu mẫu rồi cộng hai tử), sau đó mới lật phân thức chia và rút gọn.', 'Finish the square bracket first (flip the opposite bottom, then add the tops), then flip the divisor and cancel.'),
+            explain: B('Trong ngoặc được −5/(x − 1); nhân với (x − 1)(x + 1) rồi cắt x − 1, còn −5(x + 1).', 'The bracket gives −5/(x − 1); multiply by (x − 1)(x + 1) and cancel x − 1, which leaves −5(x + 1).')},
           { id: 'a-value', type: 'numeric', kind: 'compute', skills: ['compute', 'apply'],
-            notes: notes('Cụm 5 · Tính nhanh nhờ tính chất · rút gọn rồi tính (SGK tr. 24 = PDF 25)',
-              'Cluster 5 · quick working · simplify then evaluate (SGK p. 24 = PDF 25)'),
+            notes: notes('Cụm 5 · Tính nhanh nhờ tính chất · rút gọn rồi tính',
+              'Cluster 5 · quick working · simplify then evaluate'),
             prompt: B('Rút gọn (x² − 8x + 16)/(16 − x²) + (3x + 12)/(x + 4) rồi tính tại x = 12. Nhập kết quả.',
               'Simplify (x² − 8x + 16)/(16 − x²) + (3x + 12)/(x + 4) and evaluate at x = 12. Enter the value.'),
             answer: 2.5, tolerance: 0.01,
-            wrongFeedback: B('Tử chung là 2x + 16; tại x = 12 được 40 chia 16 bằng 2,5.',
-              'The shared top is 2x + 16; at x = 12 that is 40 over 16, so 2.5.'),
+            wrongFeedback: B('Rút gọn phân thức đầu trước, rồi cộng hai tử cùng mẫu x + 4 và thay x = 12.', 'Simplify the first fraction, add the tops over x + 4, then put x = 12.'),
             commonErrors: [
               { value: 6, feedback: B('Con cắt từng hạng tử: 2x/x + 16/4. Chỉ được cắt nhân tử chung của cả tử.', 'You cancelled term by term: 2x/x + 16/4. Only a whole-top factor may be cancelled.') },
               { value: 3, feedback: B('Con mới tính phân thức thứ hai, bỏ sót phân thức đầu.', 'You took only the second fraction and dropped the first.') }
@@ -751,10 +776,10 @@
           back: B('Cộng hoặc trừ tử với nhau, giữ nguyên mẫu. Mẫu là cỡ ô nên không đổi.', 'Add or subtract the tops and keep the bottom, because the bottom is the cell size.') },
         { id: 'rule-mtc', front: B('Tìm mẫu chung gọn nhất bằng cách nào?', 'How is the smallest common bottom found?'),
           back: B('Phân tích mỗi mẫu thành nhân tử, lấy mỗi nhân tử với số lần nhiều nhất rồi nhân lại.', 'Factor each bottom, take every factor the most often it appears, then multiply.') },
-        { id: 'rule-opposite', front: B('Hai mẫu đối nhau, ví dụ 1 − x và x − 1: sử lí sao?', 'Two opposite bottoms such as 1 − x and x − 1: what now?'),
+        { id: 'rule-opposite', front: B('Hai mẫu đối nhau, ví dụ 1 − x và x − 1: xử lí sao?', 'Two opposite bottoms such as 1 − x and x − 1: what now?'),
           back: B('Đổi 3/(1 − x) = −3/(x − 1): dồn dấu trừ lên tử rồi mới quy đồng.', 'Write 3/(1 − x) = −3/(x − 1): move the minus to the top, then find a common bottom.') },
-        { id: 'rule-bracket', front: B('Bỏ ngoặc có dấu trừ phía trước thì làm gì?', 'A bracket with a minus in front: what to do?'),
-          back: B('Đổi dấu mọi hạng tử trong ngoặc, không chỉ hạng tử đầu.', 'Flip the sign of every term inside, not only the first.') },
+        { id: 'rule-bracket', front: B('Khi bỏ ngoặc chứa phân thức có dấu trừ đứng trước, dấu thay đổi ra sao?', 'When dropping a bracket of fractions after a minus, how do signs change?'),
+          back: B('Mọi phân thức bên trong ngoặc đều đổi dấu cộng thành trừ và ngược lại.', 'Every fraction inside the bracket switches plus to minus and minus to plus.') },
         { id: 'rule-div', front: B('Chia hai phân thức?', 'Dividing two fractions?'),
           back: B('Nhân phân thức thứ nhất với nghịch đảo của phân thức thứ hai, với điều kiện phân thức chia khác 0.', 'Multiply the first by the reciprocal of the second, when the divisor is nonzero.') },
         { id: 'myth-add-den', front: B('Vì sao 1/2 + 1/2 không bằng 2/4?', 'Why is 1/2 + 1/2 not 2/4?'),

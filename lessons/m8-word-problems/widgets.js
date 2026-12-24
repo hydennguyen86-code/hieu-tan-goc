@@ -1,7 +1,7 @@
-/* [Qoder] Đợt 11 · Widget dạy của bài m8-word-problems.
+/* [Qoder] Đợt 11 · Widget dạy của bài m8-word-problems (Chương trình GDPT 2018 lớp 8).
  * Hai bảng đại lượng sống: bảng q – v – t (kéo thả biểu thức quãng đường để phương trình tự hiện ra,
- * kèm thanh thời gian hai xe tô màu theo hàng) và bảng tiền lãi hai sổ tiết kiệm (kéo số tiền gửi,
- * xem thanh lãi chồng lên vạch đích 35,5 triệu). Toàn bộ logic số và hình học nằm ở phạm vi mô-đun
+ * kèm thanh thời gian hai xe tô màu theo hàng) và bảng tiền lãi giả sử hai sổ tiết kiệm (kéo số tiền gửi,
+ * xem thanh lãi chồng lên vạch đích WANT); mọi lời, nhãn và thanh trượt của bảng này sinh từ TOTAL, RA, RB, WANT). Toàn bộ logic số và hình học nằm ở phạm vi mô-đun
  * nên tests/m8-word-problems.test.js kiểm tra được, kể cả khi chạy thật trong DOM giả.
  */
 (function (root) {
@@ -9,11 +9,12 @@
   var KL = root.KL;
 
   /* ============================ số liệu của bài ============================ */
-  var BIKE_V = 40, START = 6, TOTAL = 500, RA = 0.08, RB = 0.05, WANT = 35.5;
+  var BIKE_V = 40, START = 6, TOTAL = 300, RA = 0.07, RB = 0.04, WANT = 18, IMAX = 24;
 
   /* ============================ hình nhỏ dùng chung ============================ */
   var RHEAD = '#e2e8f0', RBIKE = '#dbeafe', RCAR = '#ffedd5';
-  var COLS = [82, 86, 86, 134], CX = [6, 88, 174, 260], RY = [10, 56, 102], RH = 46, CHIP_Y = 302, CHIP_H = 30;
+  var COLS = [84, 92, 80, 132], CX = [6, 90, 182, 262], RY = [6, 42, 96], RHS = [36, 54, 54], RH = 54, CHIP_Y = 302, CHIP_H = 30;
+  var ICOLS = [112, 104, 172], ICX = [6, 118, 222], IRY = [6, 60, 114];
 
   /* ============================ logic thuần túy ============================ */
 
@@ -46,14 +47,14 @@
   }
   /** Hai ô q trong bảng, theo đúng thứ tự hàng. */
   function slots() {
-    return [{ name: 'bike', x: CX[3] + 4, y: RY[1] + 3, w: COLS[3] - 8, h: RH - 6 },
-      { name: 'car', x: CX[3] + 4, y: RY[2] + 3, w: COLS[3] - 8, h: RH - 6 }];
+    return [{ name: 'bike', x: CX[3] + 4, y: RY[1] + 6, w: COLS[3] - 8, h: RH - 12 },
+      { name: 'car', x: CX[3] + 4, y: RY[2] + 6, w: COLS[3] - 8, h: RH - 12 }];
   }
   /** Xếp khay biểu thức thành một hàng cân giữa, trả về hình của từng chip. */
   function chipBoxes(list) {
-    var widths = list.map(function (e) { return Math.max(52, Math.round(e.text.length * 8.6 + 24)); });
+    var widths = list.map(function (e) { return Math.max(54, Math.round(e.text.length * 8.8 + 24)); });
     var span = widths.reduce(function (a, b) { return a + b; }, 0) + Math.max(0, list.length - 1) * 8;
-    var x = Math.max(10, (400 - span) / 2), out = [];
+    var x = Math.max(6, (400 - span) / 2), out = [];
     list.forEach(function (e, i) { out.push({ id: e.id, x: x, y: CHIP_Y, w: widths[i], h: CHIP_H }); x += widths[i] + 8; });
     return out;
   }
@@ -66,7 +67,7 @@
   /** Tiền lãi một năm của hai sổ: sổ lãi cao gửi x, sổ kia gửi nốt phần còn lại. */
   function interest(x, rA, rB, total) { return rA * x + rB * (total - x); }
   /** Ngược lại: phải gửi bao nhiêu vào sổ lãi cao để có đúng số lãi muốn. */
-  function solveInterest(want, rA, rB, total) { return rA === rB ? null : (want - rB * total) / (rA - rB); }
+  function solveInterest(want, rA, rB, total) { return rA === rB ? null : Math.round((want - rB * total) / (rA - rB) * 1e6) / 1e6; }
   /** Bài hai xe ngược chiều: số giờ kể từ lúc xe máy chạy, xe kia đi trước headStart giờ. */
   function meetHours(vBike, vCar, dist, headStart) { return (dist + vCar * headStart) / (vBike + vCar); }
   /** Số gọn dạng Việt: tối đa hai chữ số thập phân, dùng dấu phẩy. */
@@ -74,6 +75,17 @@
   /** Cùng số đó viết theo kiểu Anh. */
   function numEn(v) { return String(Math.round(v * 100) / 100); }
   function biNum(v) { return { vi: num(v), en: numEn(v) }; }
+  /** Dấu "=" khi số viết gọn là đúng, "≈" khi đã làm tròn (40 : 30 giờ không phải 1,33 giờ). */
+  function eqSign(v) { return Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 ? '=' : '≈'; }
+  /** 0.07 -> "7%" */
+  function pct(r) { return Math.round(r * 100) + '%'; }
+  /** Các ô của bảng tiền lãi, sinh từ hằng số. */
+  function moneyRows() {
+    return [
+      [{ vi: 'Sổ ' + pct(RA), en: pct(RA) + ' book' }, 'x', { vi: num(RA) + 'x', en: numEn(RA) + 'x' }],
+      [{ vi: 'Sổ ' + pct(RB), en: pct(RB) + ' book' }, TOTAL + ' − x', { vi: num(RB) + '(' + TOTAL + ' − x)', en: numEn(RB) + '(' + TOTAL + ' − x)' }]
+    ];
+  }
   function near(a, b) { return Math.abs(a - b) < 0.005; }
   /** Nhãn đồng hồ hai ngôn ngữ cho kết luận của bài hai xe. */
   function clockText(startHour, delay, vBike, vCar) {
@@ -86,8 +98,9 @@
   /* ============================ widget chính ============================ */
 
   function tableLab(host, ctx) {
-    var h = KL.ui.h, bi = KL.ui.bi, sApi = KL.svg, el = sApi.el, bt = sApi.biText, clear = KL.ui.clear;
-    var state = { delay: 1, vCar: 60, placed: { bike: null, car: null }, money: 100 };
+    var h = KL.ui.h, bi = KL.ui.bi, sApi = KL.svg, el = sApi.el, clear = KL.ui.clear;
+    var state = { delay: 1, vCar: 60, placed: { bike: null, car: null }, money: 100, done: {} };
+    function markDone(id) { if (!state.done[id]) { state.done[id] = true; ctx.done(id); } }
     var picked = null, before = null, swallow = false, chipRects = [];
     var slotRects = slots();
 
@@ -96,23 +109,33 @@
       h('button.wk-btn', { type: 'button', onclick: function () { showPane('money'); } }, [bi({ vi: 'Bảng tiền lãi', en: 'Interest table' })])
     ]));
 
-    /* ---------- ô bảng, ô thả, dải phương trình ---------- */
+    /* ---------- chữ, ô bảng, ô thả, dải phương trình ---------- */
+    /* chữ hai ngôn ngữ: VI 21, EN 18 ở dòng dưới; chữ chung cho cả hai: một dòng, cỡ 18 */
+    function lab(x, y, label, opts) {
+      opts = opts || {};
+      var two = typeof label === 'object' && label.en !== label.vi;
+      function line(cls, yy, size, str) {
+        return el('text', { x: x, y: yy, 'text-anchor': 'middle', 'font-size': size, 'font-weight': opts.weight || 700, fill: opts.fill || '#1e293b', class: cls, text: str });
+      }
+      if (!two) return el('g', { class: 'bi-svg bi-same' }, [line(null, y, 18, typeof label === 'object' ? label.vi : String(label))]);
+      return el('g', { class: 'bi-svg' }, [line('vi', y, 21, label.vi), line('en', y + 25, 18, label.en)]);
+    }
+    function inBox(y, rh, label) { return y + (typeof label === 'object' && label.en !== label.vi ? (rh - 25) / 2 + 7 : rh / 2 + 6); }
     function cell(cvs, x, y, w, rh, label, fill) {
-      cvs.appendChild(el('rect', { x: x, y: y, width: w, height: rh, rx: 6, fill: fill, stroke: '#94a3b8', 'stroke-width': 1.5 }));
-      if (label != null) cvs.appendChild(bt(x + w / 2, y + (typeof label === 'object' && label.en !== label.vi ? 20 : 29), label, { size: 18 }));
+      cvs.appendChild(el('rect', { x: x, y: y, width: w, height: rh, fill: fill, stroke: '#94a3b8', 'stroke-width': 1.5 }));
+      if (label != null) cvs.appendChild(lab(x + w / 2, inBox(y, rh, label), label));
     }
     function drawSlot(cvs, r, text) {
       cvs.appendChild(el('rect', { x: r.x, y: r.y, width: r.w, height: r.h, rx: 6,
-        fill: text ? '#ffffff' : '#f8fafc', stroke: text ? '#16a34a' : '#94a3b8', 'stroke-width': 2,
+        fill: text ? '#ffffff' : '#f8fafc', stroke: text ? (good() ? '#16a34a' : '#2563eb') : '#94a3b8', 'stroke-width': 2,
         'stroke-dasharray': text ? null : '6 4' }));
-      if (text) cvs.appendChild(bt(r.x + r.w / 2, r.y + 26, text, { size: 18, weight: 800 }));
+      if (text) cvs.appendChild(lab(r.x + r.w / 2, r.y + r.h / 2 + 6, text, { weight: 800 }));
     }
     function strip(cvs, y, hgt, text, tone) {
-      var tones = { good: ['#dcfce7', '#16a34a', '#166534'], bad: ['#fee2e2', '#dc2626', '#b91c1c'], idle: ['#f1f5f9', '#cbd5e1', '#64748b'] };
+      var tones = { good: ['#dcfce7', '#16a34a', '#166534'], bad: ['#fee2e2', '#dc2626', '#b91c1c'], idle: ['#f1f5f9', '#cbd5e1', '#475569'] };
       var c = tones[tone] || tones.idle;
-      cvs.appendChild(el('rect', { x: 10, y: y, width: 380, height: hgt, rx: 20, fill: c[0], stroke: c[1], 'stroke-width': 2 }));
-      var two = typeof text === 'object' && text.en !== text.vi;
-      cvs.appendChild(bt(200, y + (two ? 21 : 30), text, { size: 18, weight: 800, fill: c[2] }));
+      cvs.appendChild(el('rect', { x: 6, y: y, width: 388, height: hgt, rx: 14, fill: c[0], stroke: c[1], 'stroke-width': 2 }));
+      cvs.appendChild(lab(200, inBox(y, hgt, text), text, { weight: 800, fill: c[2] }));
     }
 
     /* ---------- bảng q – v – t ---------- */
@@ -131,15 +154,19 @@
       if (state.placed.car === id && where !== 'car') state.placed.car = null;
       state.placed[where] = id;
     }
+    function eqText(b, c, x) {
+      var lead = b + ' = ' + c + ' → x ' + eqSign(x) + ' ';
+      return { vi: lead + num(x), en: lead + numEn(x) };
+    }
     function filled() { return !!(state.placed.bike && state.placed.car); }
     function good() { return isCorrect(state.placed, state.delay, state.vCar); }
 
     function drawMotion() {
       clear(mCanvas);
-      cell(mCanvas, CX[0], RY[0], COLS[0], RH, { vi: 'Xe', en: 'Veh.' }, RHEAD);
-      cell(mCanvas, CX[1], RY[0], COLS[1], RH, 'v (km/h)', RHEAD);
-      cell(mCanvas, CX[2], RY[0], COLS[2], RH, 't (h)', RHEAD);
-      cell(mCanvas, CX[3], RY[0], COLS[3], RH, 'q (km)', RHEAD);
+      cell(mCanvas, CX[0], RY[0], COLS[0], RHS[0], null, RHEAD);
+      cell(mCanvas, CX[1], RY[0], COLS[1], RHS[0], 'v (km/h)', RHEAD);
+      cell(mCanvas, CX[2], RY[0], COLS[2], RHS[0], 't (h)', RHEAD);
+      cell(mCanvas, CX[3], RY[0], COLS[3], RHS[0], 'q (km)', RHEAD);
       cell(mCanvas, CX[0], RY[1], COLS[0], RH, { vi: 'Xe máy', en: 'Bike' }, RBIKE);
       cell(mCanvas, CX[1], RY[1], COLS[1], RH, String(BIKE_V), RBIKE);
       cell(mCanvas, CX[2], RY[1], COLS[2], RH, leadTime(state.delay), RBIKE);
@@ -151,10 +178,10 @@
       drawSlot(mCanvas, slotRects[1], c && c.text);
 
       var x = catchUp(state.delay, BIKE_V, state.vCar);
-      if (good()) strip(mCanvas, 156, 46, b.text + ' = ' + c.text + '  →  x = ' + num(x), 'good');
-      else if (filled()) strip(mCanvas, 156, 46, { vi: 'Chưa khớp: xe nào chạy lâu hơn?', en: 'Not right yet: which vehicle runs longer?' }, 'bad');
-      else strip(mCanvas, 156, 46, { vi: 'Điền đủ hai ô q để thấy phương trình', en: 'Fill both q cells to see the equation' }, 'idle');
-      if (good()) ctx.done('fill');
+      if (good()) strip(mCanvas, 156, 52, eqText(b.text, c.text, x), 'good');
+      else if (filled()) strip(mCanvas, 156, 52, { vi: 'Chưa khớp: xe nào chạy lâu hơn?', en: 'Not yet: which one runs longer?' }, 'bad');
+      else strip(mCanvas, 156, 52, { vi: 'Điền hai ô q để có phương trình', en: 'Fill both q cells to see the equation' }, 'idle');
+      if (good()) markDone('fill');
 
       drawTimeline(x);
       drawTray();
@@ -163,7 +190,7 @@
 
     /* thanh thời gian: hai xe chạy bao lâu thì gặp nhau, tô màu theo hàng của bảng */
     function drawTimeline(x) {
-      var top = 216, axis = top + 50;
+      var top = 220, axis = top + 46;
       mCanvas.appendChild(el('path', { d: 'M40 ' + axis + ' H360', stroke: '#94a3b8', 'stroke-width': 3, 'stroke-linecap': 'round' }));
       if (x == null) return;
       var span = Math.max(1, x + state.delay + 1), per = 320 / span;
@@ -171,12 +198,12 @@
       for (var hh = 0; hh <= span; hh += step) {
         var px = 40 + hh * per;
         mCanvas.appendChild(el('path', { d: 'M' + px.toFixed(1) + ' ' + (axis - 6) + ' V' + (axis + 6), stroke: '#94a3b8', 'stroke-width': 2 }));
-        mCanvas.appendChild(bt(px, axis + 22, tickLabel(START, hh), { size: 18 }));
+        mCanvas.appendChild(lab(px, axis + 25, tickLabel(START, hh)));
       }
       var carStart = 40 + state.delay * per, meet = 40 + (x + state.delay) * per;
-      mCanvas.appendChild(el('rect', { x: 40, y: top, width: Math.max(6, meet - 40), height: 18, rx: 9, fill: RBIKE, stroke: '#2563eb', 'stroke-width': 2 }));
-      mCanvas.appendChild(el('rect', { x: carStart, y: top + 24, width: Math.max(6, meet - carStart), height: 18, rx: 9, fill: RCAR, stroke: '#ea580c', 'stroke-width': 2 }));
-      mCanvas.appendChild(el('path', { d: 'M' + meet.toFixed(1) + ' ' + (top - 8) + ' V' + (axis - 8), stroke: '#16a34a', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
+      mCanvas.appendChild(el('rect', { x: 40, y: top, width: Math.max(6, meet - 40), height: 15, rx: 5, fill: RBIKE, stroke: '#2563eb', 'stroke-width': 2 }));
+      mCanvas.appendChild(el('rect', { x: carStart, y: top + 20, width: Math.max(6, meet - carStart), height: 15, rx: 5, fill: RCAR, stroke: '#ea580c', 'stroke-width': 2 }));
+      mCanvas.appendChild(el('path', { d: 'M' + meet.toFixed(1) + ' ' + (top - 5) + ' V' + (axis + 6), stroke: '#16a34a', 'stroke-width': 2, 'stroke-dasharray': '6 4' }));
     }
 
     /* khay biểu thức: kéo bằng chuột, cảm ứng hoặc bấm chọn rồi bấm ô đích */
@@ -188,7 +215,7 @@
         var g = el('g', { transform: 'translate(' + r.x + ',' + r.y + ')' });
         g.appendChild(el('rect', { x: 0, y: 0, width: r.w, height: r.h, rx: r.h / 2, fill: '#ffffff',
           stroke: picked === r.id ? '#7c3aed' : '#475569', 'stroke-width': picked === r.id ? 3 : 2 }));
-        g.appendChild(bt(r.w / 2, 21, of(r.id).text, { size: 18, weight: 800 }));
+        g.appendChild(lab(r.w / 2, 21, of(r.id).text, { weight: 800 }));
         sApi.drag(mCanvas, g, {
           start: function () { before = picked; picked = r.id; },
           move: function (pt) { g.setAttribute('transform', 'translate(' + (pt.x - r.w / 2) + ',' + (pt.y - r.h / 2) + ')'); },
@@ -231,24 +258,24 @@
     function tell(x) {
       clear(mMsg); clear(mValue);
       if (x == null) { mMsg.appendChild(bi({ vi: 'Ô tô phải chạy nhanh hơn xe máy mới đuổi kịp được.', en: 'The car has to be faster than the bike to catch up.' })); return; }
-      if (!filled()) mMsg.appendChild(bi({ vi: 'Kéo mỗi biểu thức quãng đường vào ô trũng ở đúng hàng.', en: 'Drag each distance expression into the empty cell of its own row.' }));
+      if (!filled()) mMsg.appendChild(bi({ vi: 'Kéo mỗi biểu thức quãng đường vào ô trống ở đúng hàng. Con cũng có thể bấm biểu thức rồi bấm ô.', en: 'Drag each distance expression into the empty cell of its own row. You can also tap the expression, then the cell.' }));
       else if (!good()) mMsg.appendChild(bi({ vi: 'Bảng đã đầy nhưng hai ô chưa đứng đúng hàng.', en: 'The table is full but the two cells are not in the right rows.' }));
       else {
         var clock = clockText(START, state.delay, BIKE_V, state.vCar);
-        mMsg.appendChild(bi({ vi: 'Đúng. Với ' + state.vCar + ' km/h thì ô tô chạy ' + num(x) + ' giờ.',
-          en: 'Right. At ' + state.vCar + ' km/h the car runs ' + numEn(x) + ' hours.' }));
+        mMsg.appendChild(bi({ vi: 'Đúng. Với ' + state.vCar + ' km/h thì ô tô chạy ' + (eqSign(x) === '=' ? '' : 'khoảng ') + num(x) + ' giờ.',
+          en: 'Right. At ' + state.vCar + ' km/h the car runs ' + (eqSign(x) === '=' ? '' : 'about ') + numEn(x) + (x === 1 ? ' hour.' : ' hours.') }));
         mValue.appendChild(bi({ vi: 'Hai xe gặp nhau lúc ' + clock.vi + '.', en: 'The two vehicles meet at ' + clock.en + '.' }));
       }
     }
 
     motion.appendChild(mCanvas);
     motion.appendChild(h('div.wk-controls', null, [
-      sliderGroup({ vi: 'Ô tô đi sau (giờ)', en: 'Car starts later (h)' }, 0, 3, 1, state.delay, function (v) {
+      sliderGroup({ vi: 'Ô tô đi sau (giờ)', en: 'Car starts later (h)' }, 1, 3, 1, state.delay, function (v) {
         state.delay = v; state.placed.bike = null; state.placed.car = null; picked = null;
         drawMotion();
-        if (v !== 1) ctx.done('delay');
+        if (v === 2) markDone('delay');
       }),
-      sliderGroup({ vi: 'Vận tốc ô tô (km/h)', en: 'Car speed (km/h)' }, 50, 90, 10, state.vCar, function (v) {
+      sliderGroup({ vi: 'Vận tốc ô tô (km/h)', en: 'Car speed (km/h)' }, 50, 80, 10, state.vCar, function (v) {
         state.vCar = v; state.placed.bike = null; state.placed.car = null; picked = null;
         drawMotion();
       })
@@ -265,46 +292,39 @@
 
     /* ---------- bảng tiền lãi hai sổ ---------- */
     var moneyPane = h('div.wk-pane');
-    var iCanvas = sApi.create(400, 284, { alt: { vi: 'Bảng lãi suất, vốn, tiền lãi của hai sổ tiết kiệm tô xanh và tô cam, bên dưới là thanh tổng tiền lãi ghép hai đoạn với vạch đích 35,5', en: 'A rate, capital and interest table for two savings books shaded blue and orange, with a stacked total-interest bar and a target line at 35.5' } });
+    var iCanvas = sApi.create(400, 284, { alt: { vi: 'Bảng vốn và tiền lãi của hai sổ tiết kiệm tô xanh và tô cam, bên dưới là thanh tổng tiền lãi ghép hai đoạn với vạch đích ' + num(WANT), en: 'A capital and interest table for two savings books shaded blue and orange, with a stacked total-interest bar and a target line at ' + numEn(WANT) } });
     var iMsg = h('p.wk-msg', { 'aria-live': 'polite' });
     var iValue = h('p.wk-value', { 'aria-live': 'polite' });
 
     function drawMoney() {
       clear(iCanvas);
       var x = state.money, ia = RA * x, ib = RB * (TOTAL - x), sum = interest(x, RA, RB, TOTAL);
-      cell(iCanvas, CX[0], RY[0], COLS[0], RH, { vi: 'Sổ', en: 'Book' }, RHEAD);
-      cell(iCanvas, CX[1], RY[0], COLS[1], RH, { vi: 'lãi suất', en: 'rate' }, RHEAD);
-      cell(iCanvas, CX[2], RY[0], COLS[2], RH, { vi: 'vốn', en: 'capital' }, RHEAD);
-      cell(iCanvas, CX[3], RY[0], COLS[3], RH, { vi: 'tiền lãi', en: 'interest' }, RHEAD);
-      cell(iCanvas, CX[0], RY[1], COLS[0], RH, { vi: 'Sổ 8%', en: '8% book' }, RBIKE);
-      cell(iCanvas, CX[1], RY[1], COLS[1], RH, '8%', RBIKE);
-      cell(iCanvas, CX[2], RY[1], COLS[2], RH, 'x', RBIKE);
-      cell(iCanvas, CX[3], RY[1], COLS[3], RH, { vi: '0,08x', en: '0.08x' }, RBIKE);
-      cell(iCanvas, CX[0], RY[2], COLS[0], RH, { vi: 'Sổ 5%', en: '5% book' }, RCAR);
-      cell(iCanvas, CX[1], RY[2], COLS[1], RH, '5%', RCAR);
-      cell(iCanvas, CX[2], RY[2], COLS[2], RH, TOTAL + ' − x', RCAR);
-      cell(iCanvas, CX[3], RY[2], COLS[3], RH, { vi: '0,05(500 − x)', en: '0.05(500 − x)' }, RCAR);
+      [{ vi: 'Sổ', en: 'Book' }, { vi: 'Vốn', en: 'Capital' }, { vi: 'Tiền lãi', en: 'Interest' }].forEach(function (c, k) { cell(iCanvas, ICX[k], IRY[0], ICOLS[k], RH, c, RHEAD); });
+      moneyRows().forEach(function (row, r) {
+        row.forEach(function (c, k) { cell(iCanvas, ICX[k], IRY[r + 1], ICOLS[k], RH, c, r ? RCAR : RBIKE); });
+      });
 
-      var top = 172, per = 320 / 40, hit = near(sum, WANT);
-      iCanvas.appendChild(el('rect', { x: 40, y: top, width: 320, height: 24, rx: 8, fill: '#f1f5f9', stroke: '#cbd5e1', 'stroke-width': 2 }));
-      iCanvas.appendChild(el('rect', { x: 40, y: top, width: Math.max(0, Math.min(320, ia * per)), height: 24, rx: 6, fill: '#93c5fd' }));
+      var top = 200, per = 320 / IMAX, hit = near(sum, WANT);
+      iCanvas.appendChild(el('rect', { x: 40, y: top, width: 320, height: 24, fill: '#f1f5f9', stroke: '#cbd5e1', 'stroke-width': 2 }));
+      iCanvas.appendChild(el('rect', { x: 40, y: top, width: Math.max(0, Math.min(320, ia * per)), height: 24, fill: '#93c5fd' }));
       iCanvas.appendChild(el('rect', { x: 40 + ia * per, y: top, width: Math.max(0, Math.min(320 - ia * per, ib * per)), height: 24, fill: '#fdba74' }));
-      iCanvas.appendChild(el('path', { d: 'M' + (40 + WANT * per) + ' ' + (top - 10) + ' V' + (top + 34), stroke: hit ? '#16a34a' : '#dc2626', 'stroke-width': 3, 'stroke-dasharray': '5 4' }));
-      iCanvas.appendChild(bt(40, top + 52, '0', { size: 18 }));
-      iCanvas.appendChild(bt(360, top + 52, biNum(40), { size: 18 }));
-      iCanvas.appendChild(bt(200, top + 82, { vi: 'Tổng tiền lãi hai sổ, triệu', en: 'Total interest from both books, million' }, { size: 18 }));
+      iCanvas.appendChild(el('path', { d: 'M' + (40 + WANT * per) + ' ' + (top - 8) + ' V' + (top + 32), stroke: hit ? '#16a34a' : '#dc2626', 'stroke-width': 3, 'stroke-dasharray': '5 4' }));
+      iCanvas.appendChild(lab(40 + WANT * per, top - 13, biNum(WANT), { weight: 800, fill: hit ? '#166534' : '#b91c1c' }));
+      iCanvas.appendChild(lab(40, top + 46, '0'));
+      iCanvas.appendChild(lab(360, top + 46, biNum(IMAX)));
+      iCanvas.appendChild(lab(200, top + 53, { vi: 'Tổng tiền lãi (triệu)', en: 'Total interest (million)' }));
 
       clear(iMsg); clear(iValue);
       if (hit) {
         iMsg.appendChild(bi({ vi: 'Trúng rồi: x = ' + num(x) + ' triệu, sổ kia ' + num(TOTAL - x) + ' triệu.',
           en: 'That is it: x = ' + numEn(x) + ' million and the other book ' + numEn(TOTAL - x) + ' million.' }));
-        iValue.appendChild(bi({ vi: '0,08 · ' + num(x) + ' + 0,05 · ' + num(TOTAL - x) + ' = ' + num(WANT) + ' triệu.',
-          en: '0.08 · ' + numEn(x) + ' + 0.05 · ' + numEn(TOTAL - x) + ' = ' + numEn(WANT) + ' million.' }));
-        ctx.done('interest');
+        iValue.appendChild(bi({ vi: num(RA) + ' · ' + num(x) + ' + ' + num(RB) + ' · ' + num(TOTAL - x) + ' = ' + num(WANT) + ' triệu.',
+          en: numEn(RA) + ' · ' + numEn(x) + ' + ' + numEn(RB) + ' · ' + numEn(TOTAL - x) + ' = ' + numEn(WANT) + ' million.' }));
+        markDone('interest');
       } else {
         iMsg.appendChild(bi(sum < WANT
-          ? { vi: 'Đầu thanh chưa tới vạch đỏ: dịch tiền sang sổ 8%.', en: 'The bar stops short of the red line: move money into the 8% book.' }
-          : { vi: 'Đầu thanh đã vượt vạch đỏ: dịch tiền về sổ 5%.', en: 'The bar passes the red line: move money back to the 5% book.' }));
+          ? { vi: 'Đầu thanh chưa tới vạch đỏ: dịch tiền sang sổ ' + pct(RA) + '.', en: 'The bar stops short of the red line: move money into the ' + pct(RA) + ' book.' }
+          : { vi: 'Đầu thanh đã vượt vạch đỏ: dịch tiền về sổ ' + pct(RB) + '.', en: 'The bar passes the red line: move money back to the ' + pct(RB) + ' book.' }));
         iValue.appendChild(bi({ vi: 'x = ' + num(x) + ' triệu cho tổng lãi ' + num(sum) + ' triệu.',
           en: 'x = ' + numEn(x) + ' million gives ' + numEn(sum) + ' million of interest.' }));
       }
@@ -312,7 +332,7 @@
 
     moneyPane.appendChild(iCanvas);
     moneyPane.appendChild(h('div.wk-controls', null, [
-      sliderGroup({ vi: 'Tiền gửi sổ 8% (triệu)', en: 'Money in the 8% book (million)' }, 0, 500, 25, state.money, function (v) {
+      sliderGroup({ vi: 'Tiền gửi sổ ' + pct(RA) + ' (triệu)', en: 'Money in the ' + pct(RA) + ' book (million)' }, 0, TOTAL, 25, state.money, function (v) {
         state.money = v;
         drawMoney();
       })
@@ -335,9 +355,9 @@
     catchUp: catchUp, catchUpClock: catchUpClock, tickLabel: tickLabel, leadTime: leadTime,
     distExpr: distExpr, tray: tray, slots: slots, chipBoxes: chipBoxes, isCorrect: isCorrect,
     interest: interest, solveInterest: solveInterest, meetHours: meetHours, num: num, numEn: numEn,
-    near: near, clockText: clockText,
-    BIKE_V: BIKE_V, START: START, TOTAL: TOTAL, RA: RA, RB: RB, WANT: WANT,
-    COLS: COLS, CX: CX, RY: RY, RH: RH, CHIP_Y: CHIP_Y
+    near: near, clockText: clockText, eqSign: eqSign, pct: pct, moneyRows: moneyRows,
+    BIKE_V: BIKE_V, START: START, TOTAL: TOTAL, RA: RA, RB: RB, WANT: WANT, IMAX: IMAX,
+    COLS: COLS, CX: CX, RY: RY, RH: RH, RHS: RHS, CHIP_Y: CHIP_Y
   };
   KL.registerWidget('m8-word-problems/table-lab', tableLab);
 })(typeof window === 'undefined' ? globalThis : window);

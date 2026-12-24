@@ -5,13 +5,18 @@
  *    chưa gọn nhất" khi lấy thừa nhân tử. Đọc ra nhân tử phụ của từng phân thức.
  *  - 'bar-lab' (khối widget ở bước 3): hai thanh ô vuông. Muốn cộng số ô thì hai thanh
  *    phải chia cùng cỡ -> hình ảnh của "muốn cộng phân thức phải cùng mẫu".
- * Quy ước chữ: khung SVG rộng 400 nên cỡ chữ >= 16 (AGENTS.md, lớp 6-9); câu hướng dẫn
+ * Quy ước chữ: khung SVG rộng 400, tiếng Việt 21, tiếng Anh và công thức 18; câu hướng dẫn
  * đưa ra HTML (wk-label, wk-value, wk-msg) chứ không vẽ trong SVG. Dấu trừ là U+2212.
  */
 (function (root) {
   'use strict';
   var KL = root.KL;
-  var T = KL.svg.t;                  // nhãn song ngữ trong SVG (một dòng nếu vi === en)
+  /** Nhãn song ngữ trong SVG: Việt 21, Anh 18 (KL.svg.t thu tiếng Anh còn 0,8 lần nên quá nhỏ). */
+  function T(x, y, vi, en, fill) {
+    var a = '" text-anchor="middle" font-weight="800" fill="' + fill + '"';
+    return '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + a + ' font-size="21">' + vi + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + 26) + a + ' font-size="18">' + en + '</text></g>';
+  }
   var MINUS = '−';                     // U+2212, dùng nhất quán với các bài đã hợp nhất
   var INK = '#1e293b', BLUE = '#2563eb', ORANGE = '#ea580c', GREEN = '#15803d',
     RED = '#dc2626', MUTED = '#64748b';
@@ -63,16 +68,16 @@
   /** Viết danh sách nhân tử thành chuỗi công thức: ['(x − 2)', '(x + 2)'] -> '(x − 2)(x + 2)'. */
   function label(list) { return (list && list.length) ? list.join('') : '?'; }
 
-  /* Ba cặp mẫu thức, số liệu tự soạn, lấy cảm hứng từ SGK Bài 23 (tr. 16-17 = PDF 17-18).
-   * x² − 4 = (x − 2)(x + 2); x² + 5x + 6 = (x + 2)(x + 3); x² − 9 = (x − 3)(x + 3);
+  /* Ba cặp mẫu thức tự soạn (khác cặp câu luyện tập để không lộ đáp án).
+   * x² − 4 = (x − 2)(x + 2); x² + 5x + 4 = (x + 1)(x + 4); x² − 16 = (x − 4)(x + 4);
    * x² − 2x + 1 = (x − 1)(x − 1); x² − 1 = (x − 1)(x + 1). */
   var PAIRS = [
     { id: 'pair1', num1: 5, num2: 3, show1: 'x² − 4', show2: 'x − 2',
       den1: ['(x − 2)', '(x + 2)'], den2: ['(x − 2)'],
       pool: ['(x − 2)', '(x + 2)', 'x'] },
-    { id: 'pair2', num1: 1, num2: 4, show1: 'x² + 5x + 6', show2: 'x² − 9',
-      den1: ['(x + 2)', '(x + 3)'], den2: ['(x − 3)', '(x + 3)'],
-      pool: ['(x + 3)', '(x + 2)', '(x − 3)', 'x'] },
+    { id: 'pair2', num1: 1, num2: 4, show1: 'x² + 5x + 4', show2: 'x² − 16',
+      den1: ['(x + 1)', '(x + 4)'], den2: ['(x − 4)', '(x + 4)'],
+      pool: ['(x + 4)', '(x + 1)', '(x − 4)', 'x'] },
     { id: 'pair3', num1: 2, num2: 7, show1: 'x² − 2x + 1', show2: 'x² − 1',
       den1: ['(x − 1)', '(x − 1)'], den2: ['(x − 1)', '(x + 1)'],
       pool: ['(x − 1)', '(x + 1)', '(x − 2)'] }
@@ -91,11 +96,11 @@
   /* ---------- widget 1: bàn ghép mẫu chung ---------- */
   function mtcBoard(host, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi, S = KL.svg;
-    var st = { pair: 0, picked: [] };
+    var st = { pair: 0, picked: [], done: {} };
 
-    var svg = S.create(400, 244, { class: 'fa-svg', alt: {
-      vi: 'Ba hàng khối nhân tử: mẫu chung con ghép, rồi mẫu thức thứ nhất và mẫu thức thứ hai.',
-      en: 'Three rows of factor blocks: the common denominator you built, then each of the two denominators.' } });
+    var svg = S.create(400, 250, { class: 'fa-svg', alt: {
+      vi: 'Các khối nhân tử con đã chọn làm mẫu chung, vẽ lại phía trên từng mẫu thức của cặp; dấu kiểm cho biết phân thức đổi được về mẫu chung ấy, dấu chéo là chưa.',
+      en: 'The factor blocks you chose for the common denominator, drawn again above each denominator of the pair; a tick means that fraction can be rewritten over it, a cross means not yet.' } });
     var pairRow = h('div.wk-seg', { role: 'group', 'aria-label': 'Chọn cặp mẫu thức' });
     var poolRow = h('div.wk-seg', { role: 'group', 'aria-label': 'Nhân tử để chọn' });
     var out = h('div.wk-readout', { 'data-role': 'readout' });
@@ -104,7 +109,7 @@
     host.appendChild(h('div', null, [
       h('div.wk-group', null, [bi({ vi: 'Cặp mẫu thức', en: 'Denominator pair' }, 'span', 'wk-label'), pairRow]),
       svg,
-      h('div.wk-group', null, [bi({ vi: 'Chạm một nhân tử để thêm vào mẫu chung; chạm nhân tử trong một hàng để bỏ ra.', en: 'Tap a factor to add it to the common denominator; tap a block in a row to take it out.' }, 'span', 'wk-label'), poolRow]),
+      h('div.wk-group', null, [bi({ vi: 'Chạm một nhân tử để thêm vào mẫu chung; chạm một khối trong hình để bỏ khối đó ra.', en: 'Tap a factor to add it to the common denominator; tap a block in the picture to take it out.' }, 'span', 'wk-label'), poolRow]),
       h('div.wk-controls', null, [h('button.wk-btn', { type: 'button', 'data-role': 'clear', onclick: function () { st.picked = []; draw(); } },
         bi({ vi: 'Bỏ hết', en: 'Clear' }))]),
       out, msg
@@ -115,16 +120,24 @@
         bi({ vi: 'Cặp ' + (i + 1), en: 'Pair ' + (i + 1) })));
     });
 
+    /* chạm một khối trong hình: bỏ đúng nhân tử đó ra khỏi mẫu chung */
+    svg.addEventListener('click', function (e) {
+      var g = e.target && e.target.closest ? e.target.closest('[data-pick]') : null;
+      if (!g) return;
+      st.picked.splice(Number(g.getAttribute('data-pick')), 1);
+      draw();
+    });
+
     /** Một hàng khối nhân tử căn giữa quanh x = 200; fillFor quyết định màu của từng khối. */
     function row(y, list, size, fillFor) {
       var widths = list.map(function (f) { return Math.max(f.length * size * 0.55 + 14, 34); });
       var gap = 6, x = 200 - widths.reduce(function (a, b) { return a + b + gap; }, 0) / 2 + gap / 2, s = '';
       list.forEach(function (f, i) {
         var col = fillFor(f, i);
-        s += '<rect x="' + x.toFixed(1) + '" y="' + (y - size) + '" width="' + widths[i].toFixed(1) + '" height="' + (size * 1.7) +
+        s += '<g data-pick="' + i + '" style="cursor:pointer"><rect x="' + x.toFixed(1) + '" y="' + (y - size) + '" width="' + widths[i].toFixed(1) + '" height="' + (size * 1.7) +
           '" rx="7" fill="' + col.fill + '" stroke="' + col.edge + '" stroke-width="2"' + (col.dash ? ' stroke-dasharray="5 4"' : '') + '/>';
         s += '<text x="' + (x + widths[i] / 2).toFixed(1) + '" y="' + (y + size * 0.35).toFixed(1) + '" text-anchor="middle" font-size="' + size +
-          '" font-weight="700" fill="' + col.ink + '">' + f + '</text>';
+          '" font-weight="700" fill="' + col.ink + '">' + f + '</text></g>';
         x += widths[i] + gap;
       });
       return s;
@@ -147,18 +160,19 @@
     function draw() {
       var p = PAIRS[st.pair], picked = st.picked, least = mtc(p.den1, p.den2);
       var ok1 = covers(picked, p.den1), ok2 = covers(picked, p.den2);
-      var s = T(200, 22, 'Mẫu chung con ghép', 'Your common denominator', { size: 18, weight: 800, fill: INK });
-      s += picked.length ? row(70, picked, 18, function () { return { fill: '#e0f2fe', edge: BLUE, ink: '#0c4a6e' }; })
-        : '<rect x="140" y="53" width="120" height="30" rx="7" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="5 4"/>';
-      s += check(122, p.show1, ok1);
-      s += picked.length ? row(166, picked, 18, function () { return { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }; })
-        : '<rect x="140" y="149" width="120" height="30" rx="7" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="5 4"/>';
-      s += check(222, p.show2, ok2);
+      var s = T(200, 24, 'Mẫu chung con ghép', 'Your common denominator', INK);
+      s += picked.length ? row(84, picked, 18, function () { return { fill: '#e0f2fe', edge: BLUE, ink: '#0c4a6e' }; })
+        : '<rect x="140" y="66" width="120" height="30" rx="7" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="5 4"/>';
+      s += check(128, p.show1, ok1);
+      s += picked.length ? row(172, picked, 18, function () { return { fill: '#ffedd5', edge: ORANGE, ink: '#7c2d12' }; })
+        : '<rect x="140" y="154" width="120" height="30" rx="7" fill="none" stroke="' + MUTED + '" stroke-width="2" stroke-dasharray="5 4"/>';
+      s += check(218, p.show2, ok2);
       svg.innerHTML = s;
 
       var e1 = extra(p.den1, least), e2 = extra(p.den2, least);
+      var usable = model.usable(picked, p.den1, p.den2), leastOk = model.isLeast(picked, p.den1, p.den2);
       KL.ui.clear(out);
-      out.appendChild(bi({ vi: 'Mẫu chung nhỏ nhất: ' + label(least), en: 'Smallest common denominator: ' + label(least) }, 'span', 'wk-value'));
+      out.appendChild(bi({ vi: 'Mẫu con đang ghép: ' + label(picked), en: 'Your current denominator: ' + label(picked) }, 'span', 'wk-value'));
       function line(den, ok, list) {
         var need = label(extra(list, picked));
         return { vi: den + (ok ? ' đổi được, nhân thêm ' + (need === '?' ? '1' : '×' + need) : ' chưa đổi được'),
@@ -166,10 +180,11 @@
       }
       out.appendChild(bi(line(p.show1, ok1, p.den1), 'span', 'wk-value'));
       out.appendChild(bi(line(p.show2, ok2, p.den2), 'span', 'wk-value'));
-      out.appendChild(bi({ vi: 'Gợi ý nhân tử phụ theo mẫu nhỏ nhất: ' + (e1.length ? '×' + label(e1) : '1') + ' và ' + (e2.length ? '×' + label(e2) : '1'),
-        en: 'Extra factors for the smallest denominator: ' + (e1.length ? '×' + label(e1) : '1') + ' and ' + (e2.length ? '×' + label(e2) : '1') }, 'span', 'wk-value'));
+      if (leastOk) {
+        out.appendChild(bi({ vi: 'Nhân tử phụ tương ứng: ' + (e1.length ? '×' + label(e1) : '1') + ' và ' + (e2.length ? '×' + label(e2) : '1'),
+          en: 'Extra factors: ' + (e1.length ? '×' + label(e1) : '1') + ' and ' + (e2.length ? '×' + label(e2) : '1') }, 'span', 'wk-value'));
+      }
 
-      var usable = model.usable(picked, p.den1, p.den2), leastOk = model.isLeast(picked, p.den1, p.den2);
       var m;
       if (!picked.length) m = { vi: 'Chạm các nhân tử bên dưới để ghép một mẫu chung cho cả hai phân thức.', en: 'Tap the factors below to build one common denominator for both fractions.' };
       else if (!usable) m = { vi: 'Chưa dùng được: vẫn còn một phân thức không đổi về mẫu này.', en: 'Not usable yet: one fraction still cannot be rewritten over this denominator.' };
@@ -177,9 +192,9 @@
       else m = { vi: 'Đúng mẫu chung gọn nhất. Muốn đổi mỗi phân thức, nhân cả tử lẫn mẫu với nhân tử phụ của nó.', en: 'The smallest common denominator. To rewrite a fraction, multiply both its top and bottom by its extra factor.' };
       KL.ui.clear(msg).appendChild(bi(m));
 
-      if (st.pair === 0 && leastOk) ctx.done('build');
-      if (st.pair === 1 && usable && (e1.length || e2.length)) ctx.done('extra');
-      if (st.pair === 2 && leastOk) ctx.done('repeat');
+      if (st.pair === 0 && leastOk && !st.done.build) { st.done.build = true; ctx.done('build'); }
+      if (st.pair === 1 && usable && (e1.length || e2.length) && !st.done.extra) { st.done.extra = true; ctx.done('extra'); }
+      if (st.pair === 2 && leastOk && !st.done.repeat) { st.done.repeat = true; ctx.done('repeat'); }
       KL.ui.clear(poolRow);
       p.pool.forEach(function (f) {
         poolRow.appendChild(h('button.wk-btn', { type: 'button', 'data-add': f, onclick: function () {
@@ -200,7 +215,7 @@
   function barLab(host, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi, S = KL.svg;
     var st = { n1: 1, d1: 2, n2: 1, d2: 3, cut: false };
-    var svg = S.create(400, 216, { class: 'fa-svg', alt: {
+    var svg = S.create(400, 226, { class: 'fa-svg', alt: {
       vi: 'Hai thanh chữ nhật chia ô, tô màu theo tử số; sau khi cắt thì hai thanh có cùng số ô.',
       en: 'Two bars split into cells with the numerators shaded; after recutting both bars have the same number of cells.' } });
     var out = h('div.wk-readout', { 'data-role': 'readout' });
@@ -247,8 +262,8 @@
       s += '<text x="237" y="152" text-anchor="middle" font-size="18" font-weight="800" fill="' + GREEN + '">' +
         (st.cut ? c.N1 + '/' + c.D + ' + ' + c.N2 + '/' + c.D + ' = ' + c.S + '/' + c.D
                : p1 === p2 ? st.n1 + '/' + st.d1 + ' + ' + st.n2 + '/' + st.d2 + ' = ' + (st.n1 + st.n2) + '/' + st.d1 : '? + ? = ?') + '</text>';
-      s += T(237, 186, p1 === p2 ? 'hai thanh cùng cỡ ô' : 'ô khác cỡ, chưa cộng ô được',
-        p1 === p2 ? 'same cell size' : 'different cell sizes', { size: 18, weight: 700, fill: MUTED });
+      s += T(200, 186, p1 === p2 ? 'Hai thanh cùng cỡ ô' : 'Ô khác cỡ, chưa cộng ô được',
+        p1 === p2 ? 'Same cell size' : 'Different cell sizes, cannot add yet', MUTED);
       svg.innerHTML = s;
 
       KL.ui.clear(out);
