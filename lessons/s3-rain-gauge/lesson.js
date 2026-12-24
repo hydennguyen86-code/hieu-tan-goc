@@ -82,6 +82,12 @@
     [0, 10, 20, 30].map(function (mm) { var y = 192 - mm * 3.6; return path('M304,' + y + ' h14', '', INK, 2.4) + F(326, y + 8, String(mm), INK, 22, 'start'); }).join('') +
     F(326, 58, 'mm', INK, 22, 'start'), 236);
 
+  /* Flared jar: mouth 120 wide, body 60 wide; scale 2.8 px per mm (0 at y = 176), water at the 30 mm tick */
+  var picFlared = card(
+    box(10, 10, 380, 206, BLUE) + path('M130,92 H190 V176 H130 Z', '#38bdf8') + path('M100,36 L130,60 V176 H190 V60 L220,36', '', '#334155', 3.2) + path('M130,176 h60 v8 h-60 Z', '#94a3b8', '#334155', 2) +
+    [0, 10, 20, 30, 40].map(function (mm) { var y = 176 - mm * 2.8; return path('M192,' + y + ' h14', '', INK, 2.4) + F(214, y + 8, String(mm), INK, 22, 'start'); }).join('') + F(272, 72, 'mm') +
+    [112, 136, 160, 184, 208].map(function (x, i) { return drop(x, 22 + (i % 2) * 8, 0.7); }).join('') + B(326, 118, '(giả sử)', '(assumed)', 22, BLUE), 226);
+
   /* Apply figure: assumed Week 2 table; the bars above it are 4.5 px per mm, all the same colour */
   var figApply = card(
     box(10, 10, 380, 62, BLUE, FILL.blue) + B(200, 36, 'Mưa Tuần 2 (mm, giả sử)', 'Week 2 rain (mm, assumed)', 22, BLUE) +
@@ -111,8 +117,8 @@
 
   KL.registerLesson({
     id: 's3-rain-gauge',
-    version: 2,
-    minutes: 20,
+    version: 3,
+    minutes: 22,
     summary: {
       vi: 'Tự làm ống đo mưa bằng chai nhựa, làm sao đọc đúng vạch mm và biết hôm nào mưa nhiều nhất?',
       en: 'With a plastic bottle rain gauge, how do you read mm accurately and find the wettest day?'
@@ -167,15 +173,16 @@
 
       explore: {
         intro: {
-          vi: 'Bấm chọn từng ngày (hoặc bấm trực tiếp các cột trên hình) để đọc lượng mưa Tuần 1 (giả sử) rồi hoàn thành hai nhiệm vụ.',
-          en: 'Select each day (or tap the bars directly) to read Week 1 rainfall (assumed), then finish both tasks.'
+          vi: '**Trò 1:** bấm từng ngày để đọc mưa Tuần 1 (giả sử). **Trò 2:** cho mưa vào bốn hộp, xem hộp nào đo đúng.',
+          en: '**Game 1:** tap each day to read Week 1 rainfall (assumed). **Game 2:** make it rain into four boxes and see which one measures correctly.'
         },
         widget: 's3-rain-gauge/rain-gauge',
         tasks: [
           { id: 'try-dry', auto: true, text: { vi: 'Bấm xem một ngày trời không mưa (0 mm).', en: 'Inspect a dry day with no rain (0 mm).' } },
-          { id: 'try-wet', auto: true, text: { vi: 'Bấm xem lượng mưa ngày Thứ Năm.', en: 'Inspect Thursday’s rainfall reading.' } },
           { id: 'check-wettest', auto: true, text: { vi: 'Tìm ngày mưa nhiều nhất trong tuần.', en: 'Find the wettest day of the week.' } },
-          { id: 'check-total', auto: true, text: { vi: 'Tính tổng lượng mưa ba ngày T4, T5 và T6.', en: 'Find the total rainfall for Wed, Thu, and Fri.' } }
+          { id: 'check-total', auto: true, text: { vi: 'Tính tổng lượng mưa ba ngày T4, T5 và T6.', en: 'Find the total rainfall for Wed, Thu, and Fri.' } },
+          { id: 'box-odd', auto: true, text: { vi: 'Ở trò 2, cho mưa rồi tìm một hộp chứng tỏ Nam nói sai.', en: 'In game 2, make it rain and find a box that proves Nam wrong.' } },
+          { id: 'box-rule', auto: true, text: { vi: 'Chọn kiểu hộp đo mưa đúng.', en: 'Choose the kind of box that measures rain correctly.' } }
         ]
       },
 
@@ -254,15 +261,18 @@
             ],
             explain: { vi: 'Mặt nước ở vạch 20 mm; đổi sang cm: 20 mm = 2 cm (vì 10 mm = 1 cm).', en: 'Water is at 20 mm; since 10 mm = 1 cm, 20 mm = 2 cm.' } },
 
-          { id: 's3rg-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Thứ Hai mưa 13 mm. Thứ Ba mưa nhiều hơn Thứ Hai 11 mm (giả sử). Cả hai ngày mưa bao nhiêu mm?', en: 'Monday had 13 mm of rain. Tuesday had 11 mm more than Monday (assumed). How many mm fell over both days?' },
-            answer: 37, tolerance: 0, unit: { vi: 'mm', en: 'mm' },
-            commonErrors: [
-              { value: 24, feedback: { vi: '24 mm mới là Thứ Ba. Đề hỏi cả hai ngày.', en: '24 mm is only Tuesday. The question asks for both days.' } },
-              { value: 15, feedback: { vi: 'Thứ Ba mưa nhiều hơn, không phải ít hơn.', en: 'Tuesday had more rain, not less.' } }
+          { id: 's3rg-p6', type: 'mcq', kind: 'find-error',
+            figure: {
+              svg: picFlared,
+              alt: { vi: 'Lọ có miệng loe rộng hơn thân (giả sử). Thước ở thân lọ có vạch 0 ngang đáy trong, nước ngang vạch 30 mm.', en: 'A jar whose mouth is wider than its body (assumed). The scale starts at 0 on the inside base, and the water is at 30 mm.' }
+            },
+            prompt: { vi: 'Bình hứng mưa bằng lọ này. Bình nói: “Trời mưa đúng 30 mm.” Con nghĩ sao?', en: 'Binh collects rain in this jar and says: “It rained exactly 30 mm.” What do you think?' },
+            options: [
+              { text: { vi: 'Bình sai, mưa thật ít hơn 30 mm', en: 'Binh is wrong; the real rain is less than 30 mm' }, correct: true, feedback: { vi: 'Đúng! Miệng rộng hứng thêm nước, dồn vào thân hẹp nên mực nước cao hơn mưa thật.', en: 'Right! The wide mouth catches extra water, so the level in the narrow body is higher than the real rain.' } },
+              { text: { vi: 'Bình đúng, vì thước chỉ 30 mm', en: 'Binh is right, as the scale shows 30 mm' }, feedback: { vi: 'Con đọc thước đúng rồi. Giờ con so miệng lọ với thân lọ xem.', en: 'You read the scale correctly. Now compare the mouth of the jar with its body.' } },
+              { text: { vi: 'Bình sai, mưa thật nhiều hơn 30 mm', en: 'Binh is wrong; the real rain is more than 30 mm' }, feedback: { vi: 'Miệng lọ này hứng được nhiều nước hay ít nước hơn lọ thẳng?', en: 'Does this mouth catch more or less water than a straight jar?' } }
             ],
-            wrongFeedback: { vi: 'Tìm lượng mưa Thứ Ba trước, rồi mới tính cả hai ngày.', en: 'Find Tuesday’s rain first, then both days.' },
-            explain: { vi: 'Thứ Ba: 13 + 11 = 24 (mm). Cả hai ngày: 13 + 24 = 37 (mm).', en: 'Tuesday: 13 + 11 = 24 mm. Both days: 13 + 24 = 37 mm.' } },
+            explain: { vi: 'Lọ chỉ đo đúng khi miệng rộng bằng thân. Lọ loe làm nước dâng cao hơn mưa thật.', en: 'A jar is right only when its mouth is as wide as its body. A flared jar reads more than the real rain.' } },
 
           { id: 's3rg-p3', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Hai ống giống hệt nhau đặt cạnh nhau. Sau trận mưa, ống của Nam chỉ 18 mm, ống của Lan chỉ 28 mm (giả sử). Lan có thể đã sai ở đâu?', en: 'Two identical gauges stand side by side. After the rain Nam’s reads 18 mm and Lan’s reads 28 mm (assumed). What may Lan have done wrong?' },
@@ -332,7 +342,25 @@
               { text: { vi: 'Để biết ngày mai gió thổi mạnh hay nhẹ', en: 'To know how strong tomorrow’s wind will be' }, feedback: { vi: 'Ống đo mưa chỉ cho biết lượng nước đã rơi, không đo gió.', en: 'A rain gauge shows the rain that fell, not the wind.' } },
               { text: { vi: 'Để biết chắc chắn ngày mai có mưa không', en: 'To know for sure if it rains tomorrow' }, feedback: { vi: 'Số đo là mưa đã rơi. Muốn đoán ngày mai cần thêm nhiều số liệu khác.', en: 'It measures rain already fallen. A forecast needs much more data.' } }
             ],
-            explain: { vi: 'Số liệu lượng mưa giúp nông dân chủ động tưới tiêu và giúp địa phương cảnh báo ngập, lũ kịp thời.', en: 'Rainfall data guides irrigation for crops and provides early flood warnings.' } }
+            explain: { vi: 'Số liệu lượng mưa giúp nông dân chủ động tưới tiêu và giúp địa phương cảnh báo ngập, lũ kịp thời.', en: 'Rainfall data guides irrigation for crops and provides early flood warnings.' } },
+
+          { id: 's3rg-a4', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Bể bơi có thành thẳng đứng, không ai dùng. Đêm qua mưa 15 mm (giả sử), chỉ có nước mưa rơi thẳng vào bể và bể không tràn. Nước bể dâng thêm bao nhiêu?', en: 'A pool has upright walls and nobody used it. Last night it rained 15 mm (assumed); only rain falling straight in was added and nothing overflowed. How much did the water rise?' },
+            options: [
+              { text: { vi: '15 mm, vì thành bể thẳng đứng', en: '15 mm, as the walls are upright' }, correct: true, feedback: { vi: 'Đúng! Bể bơi cũng như một ống đo mưa rất to.', en: 'Right! The pool works like a very big rain gauge.' } },
+              { text: { vi: 'Nhiều hơn 15 mm, vì bể rất rộng', en: 'More than 15 mm, as the pool is wide' }, feedback: { vi: 'Bể rộng hứng nhiều nước hơn, nhưng đáy bể cũng rộng như miệng.', en: 'A wide pool catches more water, but its base is just as wide as its top.' } },
+              { text: { vi: 'Ít hơn 15 mm, vì nước trải rộng ra', en: 'Less than 15 mm, as the water spreads out' }, feedback: { vi: 'Nước trải rộng, nhưng bể cũng hứng mưa trên khắp mặt rộng ấy.', en: 'The water spreads, but the pool also catches rain over that whole width.' } }
+            ],
+            explain: { vi: 'Miệng rộng bằng đáy thì nước dâng đúng bằng lượng mưa, dù là lọ nhỏ hay bể to.', en: 'When the top is as wide as the base, the water rises by exactly the rainfall, in a small jar or a big pool.' } },
+
+          { id: 's3rg-a5', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Ống đo đặt ở sân trường Lan chỉ 20 mm (giả sử). Lan nói: “Hôm nay cả tỉnh mưa 20 mm.” Nói vậy đã chắc chưa?', en: 'The gauge in Lan’s school yard reads 20 mm (assumed). Lan says: “The whole province had 20 mm today.” Is that certain?' },
+            options: [
+              { text: { vi: 'Chưa chắc, nơi khác có thể mưa khác', en: 'Not yet; other places may have had other rain' }, correct: true, feedback: { vi: 'Đúng! Một ống chỉ cho biết mưa ở chỗ đặt ống.', en: 'Right! One gauge only tells you the rain where it stands.' } },
+              { text: { vi: 'Chắc rồi, vì ống đặt ở sân trống', en: 'Yes, as the gauge stands in an open yard' }, feedback: { vi: 'Đặt đúng chỗ thì đo đúng ở sân trường. Còn nơi khác thì sao?', en: 'A good spot gives a correct reading for the school. What about other places?' } },
+              { text: { vi: 'Chắc rồi, vì cả tỉnh chung bầu trời', en: 'Yes, as the province shares one sky' }, feedback: { vi: 'Có khi con phố này mưa mà phố bên lại tạnh.', en: 'Sometimes one street gets rain while the next stays dry.' } }
+            ],
+            explain: { vi: 'Muốn biết mưa cả tỉnh, người ta đặt ống đo ở nhiều nơi rồi so các số với nhau.', en: 'To learn about a whole province, people place gauges in many spots and compare the numbers.' } }
         ],
         mission: {
           vi: 'Cuối tuần này con thử cùng người lớn cắt một chai nhựa thẳng thành, dán thước mm từ đáy trong, đặt ngoài sân trống và ghi lượng mưa 3 ngày nhé.',
