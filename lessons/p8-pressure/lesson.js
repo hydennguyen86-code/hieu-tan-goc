@@ -676,8 +676,8 @@
   "img": "student-standing-sand",
   "h": 225,
   "alt": {
-   "vi": "Một học sinh THCS Việt Nam đứng chân trần bằng cả hai bàn chân trên bãi cát biển mịn màu vàng nhạt dưới nắng.",
-   "en": "A Vietnamese middle school student standing barefoot on both feet on smooth golden beach sand in daylight."
+   "vi": "Hai bàn chân trần đứng cạnh nhau trên cát mịn màu vàng nhạt dưới nắng.",
+   "en": "Two bare feet side by side on smooth, pale golden sand in daylight."
   }
  },
  {
