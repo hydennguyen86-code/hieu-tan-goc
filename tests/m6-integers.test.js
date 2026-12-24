@@ -238,7 +238,8 @@ function checkArrows(svg, rd, expected, o) {
     near(rd.val(a.x2), e, o.tol || 0.02, 'arrow ' + i + ' end');
     if (i > 0 && !o.noColour) assert.equal(a.stroke, e > s ? '#15803d' : '#dc2626', 'arrow ' + i + ' colour: green right, red left');
     if (o.labels !== false) {
-      const mid = (a.x1 + a.x2) / 2;
+      const mid = o.over && o.over[i] !== undefined ? rd.x(o.over[i]) : (a.x1 + a.x2) / 2;
+      assert.ok(mid > Math.min(a.x1, a.x2) && mid < Math.max(a.x1, a.x2), 'the label sits over its own arrow');
       const lab = textsOf(svg).filter((t) => Math.abs(num(t.x) - mid) <= 0.15 && num(t.y) === a.y1 - 9);
       assert.equal(lab.length, 1, 'one label on arrow ' + i);
       assert.equal(lab[0].content, SG(e - s), 'arrow ' + i + ' says how far it goes');
@@ -262,13 +263,13 @@ const FIG = {
   oppSum: B[7].items[0].svg, diff1: B[7].items[1].svg, diff2: B[7].items[2].svg, diffRule: B[7].items[3].svg,
   props: B[9].svg,
   pattern: B[10].items[0].svg, subSmall: B[10].items[1].svg, subNeg: B[10].items[2].svg, subRule: B[10].items[3].svg,
-  map: steps.summary.figure.svg, sub: steps.apply.figure.svg
+  map: steps.summary.figure.svg, sub: steps.apply.questions[0].figure.svg, around: steps.apply.figure.svg
 };
 
 test('figures: the lesson has the expected blocks and every figure is an svg with an alt text in both languages', () => {
   assert.equal(B[1].type, 'chain'); assert.equal(B[2].type, 'chain'); assert.equal(B[5].type, 'chain'); assert.equal(B[7].type, 'chain');
   assert.equal(B[9].type, 'figure'); assert.equal(B[10].type, 'chain');
-  const alts = [steps.hook.figure.alt, steps.summary.figure.alt, steps.apply.figure.alt, B[9].alt];
+  const alts = [steps.hook.figure.alt, steps.summary.figure.alt, steps.apply.figure.alt, steps.apply.questions[0].figure.alt, B[9].alt];
   [1, 2, 5, 7, 10].forEach((i) => B[i].items.forEach((it) => alts.push(it.alt)));
   steps.summary.keyPoints.forEach((k) => { alts.push(k.alt); assert.equal(typeof k.svg, 'string'); });
   Object.keys(FIG).forEach((k) => { assert.ok(FIG[k].startsWith('<svg viewBox="0 0 400 '), k + ' is an svg card'); });
@@ -276,24 +277,26 @@ test('figures: the lesson has the expected blocks and every figure is an svg wit
 });
 
 /* ---------- number lines: ticks evenly spaced, labels in order, 0 at the right place, arrows read from pixels ---------- */
+// Lines whose unit is too short for a number under every tick: which numbers are written.
+const WRITTEN = { axis: [-4, -2, 0, 2, 4], opp: [-4, 0, 4], addNeg: [-8, -6, -4, -2, 0], diff1: [-5, -2, 0, 3], diff2: [-5, -2, 0, 3] };
 const LINES = [
   { name: 'axis', v0: -5, v1: 5 },
   { name: 'compare', v0: -6, v1: 1 },
   { name: 'zero', v0: -3, v1: 3 },
-  { name: 'opp', v0: -4, v1: 4 },
+  { name: 'opp', v0: -5, v1: 5 },
   { name: 'addPos', v0: 0, v1: 8 },
-  { name: 'addNeg', v0: -8, v1: 1 },
+  { name: 'addNeg', v0: -9, v1: 1 },
   { name: 'oppSum', v0: -6, v1: 2 },
   { name: 'diff1', v0: -6, v1: 4 },
   { name: 'diff2', v0: -6, v1: 4 },
-  { name: 'subSmall', v0: -4, v1: 4 },
+  { name: 'subSmall', v0: -5, v1: 3 },
   { name: 'subNeg', v0: -1, v1: 8 }
 ];
 LINES.forEach(({ name, v0, v1 }) => {
   test('figure ' + name + ': ticks at every integer ' + F(v0) + '..' + F(v1) + ', evenly spaced, labelled in order, 0 where it belongs', () => {
     const svg = FIG[name], axes = axesOf(svg);
     assert.equal(axes.length, 1, 'one axis');
-    const rd = readLine(svg, axes[0], v0, v1);
+    const rd = readLine(svg, axes[0], v0, v1, WRITTEN[name]);
     // the long 0 tick is the one and only, at the pixel the scale gives for 0
     const long = axes[0].ticks.filter((t) => Math.abs(t.y1 - axes[0].y) === 11);
     assert.equal(long.length, 1);
@@ -304,7 +307,7 @@ LINES.forEach(({ name, v0, v1 }) => {
 });
 
 test('figure axis: O under 0, green arrow runs right (positive), red arrow runs left (negative)', () => {
-  const svg = FIG.axis, rd = readLine(svg, axesOf(svg)[0], -5, 5);
+  const svg = FIG.axis, rd = readLine(svg, axesOf(svg)[0], -5, 5, WRITTEN.axis);
   const O = textsOf(svg).filter((t) => t.content === 'O');
   assert.equal(O.length, 1); near(rd.val(num(O[0].x)), 0, 0.05, 'O is under the point 0');
   const arrows = arrowsOf(svg);
@@ -348,31 +351,31 @@ test('figure zero: the red zone ends at the 0 tick and the green zone starts the
   assert.ok(tx('số âm') < rd.x(0) && tx('số dương') > rd.x(0));
 });
 
-test('figure opp: 3 and −3 are 3 units from O on opposite sides, each bracket spans 3 units', () => {
-  const svg = FIG.opp, rd = readLine(svg, axesOf(svg)[0], -4, 4);
+test('figure opp: 4 and −4 are 4 units from O on opposite sides, each bracket spans 4 units', () => {
+  const svg = FIG.opp, rd = readLine(svg, axesOf(svg)[0], -5, 5, WRITTEN.opp);
   const dots = circlesAt(svg, rd.y).filter((c) => num(c.r) === 8).map((c) => rd.val(num(c.cx)));
-  assert.equal(dots.length, 2); near(dots[0], -3, 0.02); near(dots[1], 3, 0.02);
+  assert.equal(dots.length, 2); near(dots[0], -4, 0.02); near(dots[1], 4, 0.02);
   const br = []; svg.replace(/d="M([\d.-]+),[\d.-]+ v-8 H([\d.-]+) v8"/g, (_, a, b) => { br.push([num(a), num(b)]); return ''; });
   assert.equal(br.length, 2);
-  near(rd.val(br[0][0]), -3, 0.02); near(rd.val(br[0][1]), 0, 0.02);
-  near(rd.val(br[1][0]), 0, 0.02); near(rd.val(br[1][1]), 3, 0.02);
-  assert.equal(textsOf(svg).filter((t) => t.content === '3' && num(t.y) === 80).length, 2, 'both distances labelled 3');
-  assert.ok(textsOf(svg).some((t) => t.content === '3 và ' + F(-3) + ' là hai số đối'));
+  near(rd.val(br[0][0]), -4, 0.02); near(rd.val(br[0][1]), 0, 0.02);
+  near(rd.val(br[1][0]), 0, 0.02); near(rd.val(br[1][1]), 4, 0.02);
+  assert.equal(textsOf(svg).filter((t) => t.content === '4' && num(t.y) === 90).length, 2, 'both distances labelled 4');
+  assert.ok(textsOf(svg).some((t) => t.content === '4 và ' + F(-4) + ' là hai số đối'));
 });
 
 const ARROWS = [
-  ['addPos', 0, 8, [[0, 3], [3, 7]], 7],
-  ['addNeg', -8, 1, [[0, -3], [-3, -7]], -7],
+  ['addPos', 0, 8, [[0, 3], [3, 8]], 8],
+  ['addNeg', -9, 1, [[0, -2], [-2, -8]], -8],
   ['oppSum', -6, 2, [[0, -5], [-5, 0]], 0],
-  ['diff1', -6, 4, [[0, -5], [-5, -2]], -2],
+  ['diff1', -6, 4, [[0, -5], [-5, -2]], -2, [-3.5]],   // −5 sits left of the middle: the dashed line at −2 would cross it
   ['diff2', -6, 4, [[0, -5], [-5, 3]], 3],
-  ['subSmall', -4, 4, [[0, 2], [2, -3]], -3],
-  ['subNeg', -1, 8, [[0, 4], [4, 7]], 7]
+  ['subSmall', -5, 3, [[0, 2], [2, -4]], -4],
+  ['subNeg', -1, 8, [[0, 4], [4, 6]], 6]
 ];
-ARROWS.forEach(([name, v0, v1, moves, land]) => {
+ARROWS.forEach(([name, v0, v1, moves, land, over]) => {
   test('figure ' + name + ': arrows ' + moves.map((x) => F(x[0]) + '→' + F(x[1])).join(', ') + ', ring at ' + F(land), () => {
-    const svg = FIG[name], rd = readLine(svg, axesOf(svg)[0], v0, v1);
-    checkArrows(svg, rd, moves);
+    const svg = FIG[name], rd = readLine(svg, axesOf(svg)[0], v0, v1, WRITTEN[name]);
+    checkArrows(svg, rd, moves, { over });
     // each move starts where the previous one ended
     assert.equal(moves[0][0], 0); assert.equal(moves[1][0], moves[0][1]);
     assert.equal(moves[1][1], land);
@@ -385,42 +388,72 @@ ARROWS.forEach(([name, v0, v1, moves, land]) => {
 
 test('figures: the equation written under each arrow figure is true and matches the moves', () => {
   const eq = (svg, y) => textsOf(svg).filter((t) => num(t.y) === y).map((t) => t.content);
-  assert.deepEqual(eq(FIG.addPos, 212), ['3 + 4 = 7']);
-  assert.deepEqual(eq(FIG.addNeg, 212), ['(' + F(-3) + ') + (' + F(-4) + ') = ' + F(-7)]);
-  assert.deepEqual(eq(FIG.oppSum, 222), ['(' + F(-5) + ') + 5 = 0']);
-  assert.deepEqual(eq(FIG.diff1, 222), ['(' + F(-5) + ') + 3 = ' + F(-2)]);
-  assert.deepEqual(eq(FIG.diff2, 222), ['(' + F(-5) + ') + 8 = 3']);
-  assert.deepEqual(eq(FIG.subSmall, 222), ['2 ' + MINUS + ' 5 = 2 + (' + F(-5) + ') = ' + F(-3)]);
-  assert.deepEqual(eq(FIG.subNeg, 222), ['4 ' + MINUS + ' (' + F(-3) + ') = 4 + 3 = 7']);
-  assert.equal(3 + 4, 7); assert.equal(-3 + -4, -7); assert.equal(-5 + 5, 0); assert.equal(-5 + 3, -2);
-  assert.equal(-5 + 8, 3); assert.equal(2 - 5, -3); assert.equal(4 - -3, 7);
+  assert.deepEqual(eq(FIG.addPos, 168), ['3 + 5 = 8']);
+  assert.deepEqual(eq(FIG.addNeg, 168), ['(' + F(-2) + ') + (' + F(-6) + ') = ' + F(-8)]);
+  assert.deepEqual(eq(FIG.oppSum, 212), ['(' + F(-5) + ') + 5 = 0']);
+  assert.deepEqual(eq(FIG.diff1, 212), ['(' + F(-5) + ') + 3 = ' + F(-2)]);
+  assert.deepEqual(eq(FIG.diff2, 212), ['(' + F(-5) + ') + 8 = 3']);
+  assert.deepEqual(eq(FIG.subSmall, 212), ['2 ' + MINUS + ' 6 = 2 + (' + F(-6) + ') = ' + F(-4)]);
+  assert.deepEqual(eq(FIG.subNeg, 212), ['4 ' + MINUS + ' (' + F(-2) + ') = 4 + 2 = 6']);
+  assert.equal(3 + 5, 8); assert.equal(-2 + -6, -8); assert.equal(-5 + 5, 0); assert.equal(-5 + 3, -2);
+  assert.equal(-5 + 8, 3); assert.equal(2 - 6, -4); assert.equal(4 - -2, 6);
+});
+
+// The app's font is wide: a number of n characters takes about 0.62·n of its size. "−2" and "0" 23 px apart read as "−20".
+function crowded(svg) {
+  const out = [];
+  axesOf(svg).forEach((ax) => {
+    const row = textsOf(svg).filter((x) => num(x.y) === ax.y + 32 && num(x.x) >= ax.x1 - 1 && num(x.x) <= ax.x2 + 1 && /^−?\d+$/.test(x.content)).sort((p, q) => num(p.x) - num(q.x));
+    for (let i = 1; i < row.length; i++) {
+      const w = (x) => x.content.length * 0.62 * num(x['font-size'] || x.size);
+      const gap = num(row[i].x) - num(row[i - 1].x) - (w(row[i]) + w(row[i - 1])) / 2;
+      if (!(gap >= 7)) out.push(row[i - 1].content + ' ' + row[i].content + ' ' + gap);
+    }
+  });
+  return out;
+}
+test('number lines: neighbouring numbers never run together ("−2" beside "0" must not read "−20")', () => {
+  let n = 0;
+  Object.keys(FIG).forEach((k) => { n += axesOf(FIG[k]).length; assert.deepEqual(crowded(FIG[k]), [], k); });
+  assert.ok(n >= LINES.length + 4, 'found the lines: ' + n);
+  // negative case: the same summary with −2 written under its tick is caught
+  const ax = axesOf(FIG.map).sort((p, q) => p.y - q.y)[2];
+  const zero = textsOf(FIG.map).find((x) => x.content === '0' && num(x.y) === ax.y + 32);
+  const src = FIG.map.split('<text').find((x) => x.includes('x="' + zero.x + '"') && x.includes('y="' + zero.y + '"'));
+  const extra = '<text' + src.slice(0, src.indexOf('</text>') + 7).replace('x="' + zero.x + '"', 'x="' + ax.ticks[7].x1 + '"').replace('>0<', '>−2<');
+  assert.equal(crowded(FIG.map.replace('</svg>', extra + '</svg>')).length, 1);
 });
 
 test('figure map (summary): four number lines, each with ticks at every integer, right labels, right arrows', () => {
   const svg = FIG.map, axes = axesOf(svg);
   assert.equal(axes.length, 4);
-  axes.sort((p, q) => p.y - q.y || p.x1 - q.x1);
+  axes.sort((p, q) => p.y - q.y);
   const [a, b, c, d] = axes;
-  assert.ok(a.y === b.y && c.y === d.y && a.y < c.y && a.x1 < b.x1 && c.x1 < d.x1, 'two rows of two');
+  axes.slice(1).forEach((ax, i) => { assert.equal(ax.y - axes[i].y, 114, 'four rows, evenly spaced'); assert.equal(ax.x1, a.x1); });
   const ra = readLine(svg, a, -6, 1, [-5, -2, 0]);
-  const rb = readLine(svg, b, -4, 4, [-3, 0, 3]);
-  const rc = readLine(svg, c, -8, 0, [-7, -3, 0]);
+  const rb = readLine(svg, b, -5, 5, [-4, 0, 4]);
+  const rc = readLine(svg, c, -9, 0, [-8, 0]);
   const rdd = readLine(svg, d, -6, 4, [-5, 0, 3]);
-  // dots in (a): −5 and −2; in (b): −3 and 3
-  assert.deepEqual(circlesAt(svg, ra.y).filter((x) => num(x.r) === 6 && num(x.cx) < 200).map((x) => Math.round(ra.val(num(x.cx)))), [-5, -2]);
-  assert.deepEqual(circlesAt(svg, rb.y).filter((x) => num(x.r) === 6 && num(x.cx) > 200).map((x) => Math.round(rb.val(num(x.cx)))), [-3, 3]);
-  // arrows of (c): 0→−3, −3→−7 ; of (d): 0→−5, −5→3
-  const inBox = (rd, ax) => (a2) => a2.x1 >= ax.x1 - 30 && a2.x2 <= ax.x2 + 30 && a2.x1 >= ax.x1 - 30 && a2.y1 > 300 && Math.abs(a2.y1 - ax.y) < 60 && a2.x1 > (ax === c ? 0 : 200) - 1 && a2.x1 < (ax === c ? 200 : 400);
-  checkArrows(svg, rc, [[0, -3], [-3, -7]], { pick: inBox(rc, c), labels: false, drops: false });
+  // dots in (a): −5 and −2; in (b): −4 and 4
+  assert.deepEqual(circlesAt(svg, ra.y).filter((x) => num(x.r) === 6).map((x) => Math.round(ra.val(num(x.cx)))), [-5, -2]);
+  assert.deepEqual(circlesAt(svg, rb.y).filter((x) => num(x.r) === 6).map((x) => Math.round(rb.val(num(x.cx)))), [-4, 4]);
+  // arrows of (c): 0→−2, −2→−8 ; of (d): 0→−5, −5→3
+  const inBox = (rd, ax) => (a2) => a2.y1 < ax.y && ax.y - a2.y1 < 60;
+  checkArrows(svg, rc, [[0, -2], [-2, -8]], { pick: inBox(rc, c), labels: false, drops: false });
   checkArrows(svg, rdd, [[0, -5], [-5, 3]], { pick: inBox(rdd, d), labels: false, drops: false });
   const t = textsOf(svg).map((x) => x.content);
-  ['−5 < −2', '3 + (−3) = 0', '(−3) + (−4) = −7', '(−5) + 8 = 3'].forEach((s) => assert.ok(t.includes(s), s));
+  ['−5 < −2', '4 + (−4) = 0', '(−2) + (−6) = −8', '(−5) + 8 = 3'].forEach((s) => assert.ok(t.includes(s), s));
+  // each row says in words what its line shows, in this order
+  const at = (s) => num(textsOf(svg).find((x) => x.content === s).y);
+  [['Trái: nhỏ hơn', 'Left is smaller', a], ['Hai số đối', 'Opposites', b], ['Cùng dấu: cộng', 'Same signs: add', c], ['Khác dấu: trừ', 'Different: subtract', d]].forEach(([vi, en, ax]) => {
+    assert.ok(Math.abs(at(vi) - ax.y) < 40 && Math.abs(at(en) - ax.y) < 40, vi + ' stands beside its line');
+  });
 });
 
 /* ---------- vertical scales: thermometers, height, depth ---------- */
 const vlines = (svg, x1) => tagsOf(svg, 'line').filter((l) => num(l.x1) === x1 && l.y1 === l.y2).map((l) => ({ y: num(l.y1), x2: num(l.x2), stroke: l.stroke, w: num(l['stroke-width']) })).sort((p, q) => p.y - q.y);
 
-test('figure hook: thermometer −8..6, one mark per degree, arrow goes down 4 marks from −2 to −6', () => {
+test('figure hook: thermometer −8..6, one mark per degree, the arrow points down from −1 and does not show where the night ends', () => {
   const svg = FIG.hook, tk = vlines(svg, 97);
   assert.equal(tk.length, 15, 'a mark for every integer −8..6');
   const sp = (tk[tk.length - 1].y - tk[0].y) / 14;                    // top is 6, bottom is −8
@@ -434,18 +467,22 @@ test('figure hook: thermometer −8..6, one mark per degree, arrow goes down 4 m
   const labs = textsOf(svg).filter((t) => t['text-anchor'] === 'end' && num(t.x) === 78).sort((p, q) => num(p.y) - num(q.y));
   assert.deepEqual(labs.map((t) => NUM(t.content)), [6, 4, 2, 0, -2, -4, -6, -8]);
   labs.forEach((t) => near(val(num(t.y) - 6), NUM(t.content), 0.01, 'label ' + t.content + ' level with its mark'));
-  // the arrow: from −2 down to −6 (4 marks); the mercury column top is at −2
-  const ar = arrowsOf(svg).filter((x) => x.x1 === x.x2 && x.x1 === 160);
-  assert.equal(ar.length, 1);
-  near(val(ar[0].y1), -2, 0.01); near(val(ar[0].y2), -6, 0.01);
-  assert.ok(ar[0].y2 > ar[0].y1, 'arrow points down');
+  // the arrow starts at −1, is one mark long and fades out: nothing drawn beside the scale comes near the answer, −5
+  const ar = /<path d="M146,([\d.]+) V([\d.]+) M/.exec(svg); assert.ok(ar);
+  near(val(num(ar[1])), -1, 0.01); near(val(num(ar[2])), -2, 0.01);
+  const fade = tagsOf(svg, 'circle').filter((c) => c['fill-opacity']); assert.equal(fade.length, 2);
+  fade.forEach((c) => assert.ok(val(num(c.cy) + num(c.r)) > -4, 'the fading dots stop well above −5'));
+  const guides = tagsOf(svg, 'line').filter((l) => l['stroke-dasharray']); assert.equal(guides.length, 1, 'one dashed line only');
+  near(val(num(guides[0].y1)), -1, 0.01, 'and it marks −1');
+  textsOf(svg).filter((t) => num(t.x) !== 78).forEach((t) => assert.ok(!t.content.includes(F(-5)), 'the answer is not written: ' + t.content));
+  assert.ok(!/−5|4 vạch|4 marks/.test(steps.hook.figure.alt.vi + steps.hook.figure.alt.en), 'nor told in the alt text');
   const col = tagsOf(svg, 'rect').find((r) => r.fill === '#dc2626');
-  near(val(num(col.y)), -2, 0.01, 'mercury at −2');
-  assert.ok(textsOf(svg).some((t) => t.content === 'Sáng: ' + F(-2) + ' °C'));
-  assert.ok(textsOf(svg).some((t) => t.content === 'Morning: ' + F(-2) + ' °C'));
+  near(val(num(col.y)), -1, 0.01, 'mercury at −1');
+  assert.ok(textsOf(svg).some((t) => t.content === 'Sáng: ' + F(-1) + ' °C'));
+  assert.ok(textsOf(svg).some((t) => t.content === 'Morning: ' + F(-1) + ' °C'));
 });
 
-test('figure therm: thermometer −5..5, blue zone below the 0 mark, mercury at −3 °C', () => {
+test('figure therm: thermometer −5..5, blue zone below the 0 mark, mercury at −4 °C', () => {
   const svg = FIG.therm, tk = vlines(svg, 103);
   assert.equal(tk.length, 11);
   const sp = (tk[10].y - tk[0].y) / 10;
@@ -459,18 +496,18 @@ test('figure therm: thermometer −5..5, blue zone below the 0 mark, mercury at 
   near(val(num(zone.y)), 0, 0.01, 'blue zone starts at 0');
   near(val(num(zone.y) + num(zone.height) - 8), -5, 0.01, 'and reaches the −5 mark');
   const col = tagsOf(svg, 'rect').find((r) => r.fill === '#dc2626' && num(r.width) === 12);
-  near(val(num(col.y)), -3, 0.01, 'mercury at −3');
+  near(val(num(col.y)), -4, 0.01, 'mercury at −4');
   const dash = tagsOf(svg, 'line').find((l) => l['stroke-dasharray'] && l.y1 === l.y2);
-  near(val(num(dash.y1)), -3, 0.01, 'reading line at −3');
-  assert.ok(textsOf(svg).some((t) => t.content === F(-3) + ' °C'));
+  near(val(num(dash.y1)), -4, 0.01, 'reading line at −4');
+  assert.ok(textsOf(svg).some((t) => t.content === F(-4) + ' °C'));
 });
 
 test('figure height: 500 m, 0 m (sea) and −200 m at 0,17 px per metre; plane, sea and submarine on their marks', () => {
-  const svg = FIG.height, tk = vlines(svg, 78);
+  const svg = FIG.height, tk = vlines(svg, 88);
   assert.equal(tk.length, 3);
   const y500 = tk[0].y, y0 = tk[1].y, ym200 = tk[2].y;
   near((y0 - y500) / 500, 0.17, 1e-9, 'px per metre above sea level'); near((ym200 - y0) / 200, 0.17, 1e-9, 'px per metre below sea level');
-  const labs = textsOf(svg).filter((t) => t['text-anchor'] === 'end' && num(t.x) === 72);
+  const labs = textsOf(svg).filter((t) => t['text-anchor'] === 'end' && num(t.x) === 82);
   assert.deepEqual(labs.map((t) => t.content), ['500 m', '0 m', F(-200) + ' m']);
   labs.forEach((t, i) => near(num(t.y) - 6, tk[i].y, 0.01));
   const sea = tagsOf(svg, 'rect').find((r) => r.fill === '#bfdbfe');
@@ -478,6 +515,8 @@ test('figure height: 500 m, 0 m (sea) and −200 m at 0,17 px per metre; plane, 
   const planeY = /d="M176,([\d.]+) Q/.exec(svg); assert.ok(planeY); near(num(planeY[1]), y500, 0.01, 'plane at 500 m');
   const subs = tagsOf(svg, 'ellipse'); assert.equal(subs.length, 1); near(num(subs[0].cy), ym200, 0.01, 'submarine at −200 m');
   assert.ok(y500 < y0 && y0 < ym200, 'above the sea is higher on the page');
+  const word = textsOf(svg).filter((t) => t.content === 'mực nước biển' || t.content === 'sea level'); assert.equal(word.length, 2);
+  word.forEach((t) => assert.ok(num(t.y) < y0 && y0 - num(t.y) < 40, 'the words sit just above the surface, not beside the submarine'));
 });
 
 test('figure sub (apply): 0..−200 m at 0,8 px per metre, submarine at −150 m, dives 60 m to −210 m', () => {
@@ -490,15 +529,27 @@ test('figure sub (apply): 0..−200 m at 0,8 px per metre, submarine at −150 m
   near(sp, 0.8, 1e-9, 'scale 0,8 px per metre');
   tk.forEach((t, i) => near(t.y, tk[0].y + i * 50 * sp, 0.01, 'marks every 50 m'));
   const val = (y) => -(y - tk[0].y) / sp;
-  const sea = tagsOf(svg, 'line').find((l) => l.stroke === '#2563eb' && num(l.x1) === 0 && l.y1 === l.y2);
+  const sea = tagsOf(svg, 'line').find((l) => l.stroke === '#2563eb' && num(l.x2) === 400 && l.y1 === l.y2);
   near(val(num(sea.y1)), 0, 1e-9, 'sea line is 0 m');
   const ell = tagsOf(svg, 'ellipse'); assert.equal(ell.length, 2);
+  assert.ok(!/210/.test(svg.replace(/<[^>]*>/g, ' ')) && !/210/.test(steps.apply.questions[0].figure.alt.vi + steps.apply.questions[0].figure.alt.en), 'the answer is not printed');
   near(val(num(ell[0].cy)), -150, 0.1, 'submarine at −150 m'); near(val(num(ell[1].cy)), -210, 0.1, 'ghost at −210 m');
   const ar = arrowsOf(svg); assert.equal(ar.length, 1);
   near(val(ar[0].y1), -150, 0.1); near(val(ar[0].y2), -210, 0.1);
   near(ar[0].y2 - ar[0].y1, 60 * sp, 0.1, 'arrow length is 60 m');
   assert.ok(textsOf(svg).some((t) => t.content === '60 m'));
   assert.equal(-150 + -60, -210);
+});
+
+test('figure around (apply): fridge, submarine under the sea, building with a basement; no numbers, not the figure of a question', () => {
+  const svg = FIG.around, t = textsOf(svg).map((x) => x.content);
+  assert.deepEqual(t, ['tủ lạnh', 'fridge', 'dưới biển', 'under the sea', 'tầng hầm', 'basement']);
+  steps.apply.questions.forEach((q) => { if (q.figure) assert.notEqual(q.figure.svg, svg); });
+  const c = steps.apply.figure; assert.ok(!/\d|cộng|adding/.test(c.caption.vi + c.caption.en + c.alt.vi + c.alt.en), 'the caption does not tell how to work anything out');
+  const sea = tagsOf(svg, 'rect').find((r) => r.fill === '#bfdbfe'), ell = tagsOf(svg, 'ellipse')[0];
+  assert.ok(num(ell.cx) - num(ell.rx) > num(sea.x) && num(ell.cx) + num(ell.rx) < num(sea.x) + num(sea.width), 'the submarine is inside the sea');
+  const ground = tagsOf(svg, 'line').find((l) => l.stroke === '#78350f'), cellar = tagsOf(svg, 'rect').find((r) => r.fill === '#d6d3d1');
+  assert.equal(num(cellar.y), num(ground.y1), 'the basement starts at ground level');
 });
 
 /* ---------- picture-count figures ---------- */
@@ -513,12 +564,12 @@ test('figure money: 5 coins of 10 = +50 on the left, 2 dashed coins of 10 = −2
   assert.equal(own.length * 10, 50); assert.equal(-debt.length * 10, -20);
 });
 
-test('figure setZ: ℤ shows …, −3, −2, −1, 0, 1, 2, 3, … in order, 3 red negatives and 3 green positives', () => {
+test('figure setZ: ℤ shows …, −2, −1, 0, 1, 2, … in order, 2 red negatives and 2 green positives', () => {
   const svg = FIG.setZ, row = textsOf(svg).filter((t) => num(t.y) === 92).sort((p, q) => num(p.x) - num(q.x));
-  assert.deepEqual(row.map((t) => t.content), ['…', F(-3), F(-2), F(-1), '0', '1', '2', '3', '…']);
+  assert.deepEqual(row.map((t) => t.content), ['…', F(-2), F(-1), '0', '1', '2', '…']);
   const neg = row.filter((t) => t.fill === '#dc2626'), pos = row.filter((t) => t.fill === '#15803d');
-  assert.deepEqual(neg.map((t) => NUM(t.content)), [-3, -2, -1]);
-  assert.deepEqual(pos.map((t) => NUM(t.content)), [1, 2, 3]);
+  assert.deepEqual(neg.map((t) => NUM(t.content)), [-2, -1]);
+  assert.deepEqual(pos.map((t) => NUM(t.content)), [1, 2]);
   assert.ok(textsOf(svg).some((t) => t.content === 'ℤ'));
   const xs = row.map((t) => num(t.x)); for (let i = 1; i < xs.length; i++) assert.ok(xs[i] > xs[i - 1]);
 });
@@ -541,11 +592,11 @@ test('figure props: (−8) + 13 + 8 is paired to 0 and gives 13', () => {
   const alt = B[9].alt.vi; assert.ok(alt.includes('13'));
 });
 
-test('figure parts: −7 is the sign "−" and 7, and (−3) + (−4) = −(3 + 4) = −7', () => {
+test('figure parts: −8 is the sign "−" and 8, and (−2) + (−6) = −(2 + 6) = −8', () => {
   const t = textsOf(FIG.parts).map((x) => x.content);
-  assert.ok(t.includes(MINUS) && t.includes('7'));
-  assert.ok(t.includes('(' + F(-3) + ') + (' + F(-4) + ')') && t.includes('= ' + MINUS + '(3 + 4) = ' + F(-7)));
-  assert.equal(-3 + -4, -(3 + 4)); assert.equal(-(3 + 4), -7);
+  assert.ok(t.includes(MINUS) && t.includes('8'));
+  assert.ok(t.includes('(' + F(-2) + ') + (' + F(-6) + ')') && t.includes('= ' + MINUS + '(2 + 6) = ' + F(-8)));
+  assert.equal(-2 + -6, -(2 + 6)); assert.equal(-(2 + 6), -8);
 });
 
 test('figure diffRule: the two worked sums are right and use the true minus', () => {
@@ -555,11 +606,11 @@ test('figure diffRule: the two worked sums are right and use the true minus', ()
   assert.equal(-5 + 3, -(5 - 3)); assert.equal(-5 + 8, 8 - 5);
 });
 
-test('figure subRule: a − b = a + (−b) and the opposite of −3 is 3', () => {
+test('figure subRule: a − b = a + (−b) and the opposite of −2 is 2', () => {
   const t = textsOf(FIG.subRule).map((x) => x.content);
   assert.ok(t.includes('a ' + MINUS + ' b = a + (' + MINUS + 'b)'));
-  assert.ok(t.includes('số đối của ' + F(-3) + ' là 3') && t.includes('the opposite of ' + F(-3) + ' is 3'));
-  assert.equal(m.opposite(-3), 3);
+  assert.ok(t.includes('số đối của ' + F(-2) + ' là 2') && t.includes('the opposite of ' + F(-2) + ' is 2'));
+  assert.equal(m.opposite(-2), 2);
 });
 
 /* ---------- every figure: arithmetic written in the pictures is true; language and minus rules ---------- */
@@ -631,18 +682,18 @@ test('questions: 14 of them, unique ids, every mcq has exactly one correct optio
   assert.deepEqual(plain(allQ.map((q) => q.type)).sort(), ['classify', 'mcq', 'mcq', 'mcq', 'mcq', 'mcq', 'mcq', 'mcq', 'mcq', 'mcq', 'numeric', 'numeric', 'numeric', 'order'].sort());
 });
 
-test('hook: (−2) + (−4) = −6, so the answer is the −6 °C option; the other two are 2 and 6', () => {
-  const want = -2 + -4;
-  assert.equal(want, -6);
+test('hook: (−1) + (−4) = −5, so the answer is the −5 °C option; the other two are 3 and 5', () => {
+  const want = -1 + -4;
+  assert.equal(want, -5);
   const vals = steps.hook.options.map((o) => NUM(/^(−?\d+) °C/.exec(o.text.vi)[1]));
-  assert.deepEqual(plain(vals), [2, -6, 6]);
+  assert.deepEqual(plain(vals), [3, -5, 5]);
   assert.equal(vals[steps.hook.answer], want);
   assert.equal(vals.filter((v) => v === want).length, 1, 'no distractor equals the answer');
   steps.hook.options.forEach((o) => { assert.ok(o.text.vi && o.text.en); });
-  assert.ok(steps.hook.reveal.vi.includes(F(-6) + ' °C') && steps.hook.reveal.en.includes(F(-6) + ' °C'));
-  assert.ok(steps.hook.scenario.vi.includes(F(-2) + ' °C') && steps.hook.scenario.vi.includes('4 °C'));
-  // distractor reasoning is wrong: 4 − 2 = 2 and 2 + 4 = 6 both drop the minus sign
-  assert.equal(4 - 2, 2); assert.equal(2 + 4, 6);
+  assert.ok(steps.hook.reveal.vi.includes(F(-5) + ' °C') && steps.hook.reveal.en.includes(F(-5) + ' °C'));
+  assert.ok(steps.hook.scenario.vi.includes(F(-1) + ' °C') && steps.hook.scenario.vi.includes('4 °C'));
+  // distractor reasoning is wrong: 4 − 1 = 3 and 1 + 4 = 5 both drop the minus sign
+  assert.equal(4 - 1, 3); assert.equal(1 + 4, 5);
 });
 
 test('check c-compare: of −9 and −6 the greater is −6 (further right)', () => {
@@ -651,20 +702,20 @@ test('check c-compare: of −9 and −6 the greater is −6 (further right)', ()
   assert.equal(q.options[0].correct, true);
   assert.equal(NUM(q.options[0].text.vi), greater);
   assert.equal(NUM(q.options[1].text.vi), -9);
-  assert.equal(q.options[2].text.vi, 'Bằng nhau'); assert.equal(q.options[2].text.en, 'They are equal');
+  assert.equal(q.options[2].text.vi, 'Không so được'); assert.equal(q.options[2].text.en, 'Cannot tell');
   assert.ok(-9 !== -6, 'not equal');
   assert.equal(m.compare(-6, -9), 1);
 });
 
-test('check c-diff: 6 + (−9) = −3; the distractors are 3 (lost sign) and −15 (added as same signs)', () => {
-  const q = Q['c-diff'], want = 6 + -9;
-  assert.equal(want, -3);
+test('check c-diff: 7 + (−19) = −12; the distractors are 12 (lost sign) and −26 (added as same signs)', () => {
+  const q = Q['c-diff'], want = 7 + -19;
+  assert.equal(want, -12);
   const vals = q.options.map((o) => NUM(o.text.vi));
-  assert.deepEqual(plain(vals), [-3, 3, -15]);
+  assert.deepEqual(plain(vals), [-12, 12, -26]);
   assert.equal(vals[q.options.findIndex((o) => o.correct)], want);
   assert.equal(vals.filter((v) => v === want).length, 1);
-  assert.equal(9 - 6, 3); assert.equal(-(6 + 9), -15);
-  assert.equal(m.add(6, -9), want);
+  assert.equal(19 - 7, 12); assert.equal(-(7 + 19), -26);
+  assert.equal(m.add(7, -19), want);
 });
 
 test('check c-sub: 5 − (−2) = 7; the distractors are 3 (5 − 2) and −7', () => {
@@ -685,14 +736,14 @@ test('practice p-order: −7 < −3 < 0 < 2 < 6, items listed in increasing orde
   q.items.forEach((it) => { assert.equal(it.text.vi, it.text.en); assert.equal(it.text.vi, F(NUM(it.text.vi))); });
   assert.deepEqual(vals.slice().sort((a, b) => a - b), vals);
   assert.ok(q.explain.vi.includes(F(-7) + ' < ' + F(-3) + ' < 0 < 2 < 6') && q.explain.en.includes(F(-7) + ' < ' + F(-3) + ' < 0 < 2 < 6'));
-  assert.ok(q.wrongFeedback.vi.includes(F(-7) + ' < ' + F(-3)));
+  assert.ok(!q.wrongFeedback.vi.includes(F(-7) + ' < ' + F(-3)), 'wrongFeedback does not leak order');
 });
 
 test('practice p-sign: every sum or difference sits in the bucket of its sign, and every bucket is used', () => {
   const q = Q['p-sign'];
   assert.deepEqual(plain(q.buckets.map((b) => b.id)), ['neg', 'zero', 'pos']);
-  const table = [['(−6) + (−2)', -6 + -2, 'neg'], ['(−4) + 4', -4 + 4, 'zero'], ['7 + (−3)', 7 + -3, 'pos'],
-    ['(−9) + 5', -9 + 5, 'neg'], ['2 − 6', 2 - 6, 'neg'], ['(−1) − (−8)', -1 - -8, 'pos']];
+  const table = [['(−12) + (−25)', -12 + -25, 'neg'], ['(−17) + 17', -17 + 17, 'zero'], ['7 + (−3)', 7 + -3, 'pos'],
+    ['(−9) + 5', -9 + 5, 'neg'], ['8 − 31', 8 - 31, 'neg'], ['(−1) − (−8)', -1 - -8, 'pos']];
   assert.equal(q.items.length, table.length);
   table.forEach(([text, val, bucket], i) => {
     assert.equal(q.items[i].text.vi, text, 'item ' + i + ' text');
@@ -705,41 +756,55 @@ test('practice p-sign: every sum or difference sits in the bucket of its sign, a
   });
   assert.deepEqual(Array.from(new Set(q.items.map((i) => i.bucket))).sort(), ['neg', 'pos', 'zero']);
   // the model agrees (subtraction as adding the opposite)
-  assert.equal(m.sub(-1, -8), 7); assert.equal(m.sub(2, 6), -4);
+  assert.equal(m.sub(-1, -8), 7); assert.equal(m.sub(8, 31), -23);
+  // no item was worked out before: not in the hook, the tasks, the teaching part, the checks or the summary, also not turned round
+  const seen = []; (function walk(o) { if (typeof o === 'string') seen.push(o.startsWith('<svg') ? textsOf(o).map((t) => t.content).join(' | ') : o); else if (o && typeof o === 'object') Object.keys(o).forEach((k) => walk(o[k])); })([steps.hook, steps.explore, steps.why, steps.summary]);
+  const all = seen.join(' | ');
+  const turned = ['(−25) + (−12)', '17 + (−17)', '(−3) + 7', '5 + (−9)', '8 + (−31)', '(−1) + 8'];
+  table.map((x) => x[0]).concat(turned).forEach((x) => assert.ok(!all.includes(x), x + ' is already in the teaching part'));
+  assert.ok(all.includes('(−2) + (−6)') && all.includes('2 − 6'), 'the search does find what is there');
 });
 
-test('practice p-err-add: (−6) + (−3) is −9, so Minh (who wrote 9) is wrong; the correct option names −9', () => {
+test('practice p-err-add: (−11) + 4 + (−9) has step 2 wrong because (−11) + (−9) = −20, not 20', () => {
   const q = Q['p-err-add'];
-  assert.equal(-6 + -3, -9); assert.notEqual(-6 + -3, 9);
+  assert.equal(-11 + -9, -20); assert.equal(-20 + 4, -16); assert.notEqual(-11 + -9, 20);
   assert.equal(correctOf(q).length, 1);
-  assert.ok(correctOf(q)[0].text.vi.endsWith(F(-9)) && correctOf(q)[0].text.en.endsWith(F(-9)));
+  assert.equal(q.options[0].correct, true);
+  assert.ok(q.options[0].text.vi.includes(F(-20)) && q.options[0].text.en.includes(F(-20)));
+  assert.ok(q.prompt.vi.includes('(' + F(-11) + ') + 4 + (' + F(-9) + ')'));
   const wrong = q.options.filter((o) => !o.correct);
   assert.equal(wrong.length, 2);
-  assert.ok(wrong[0].text.vi.includes('6 ' + MINUS + ' 3') && wrong[0].text.vi.endsWith('3'));
-  assert.ok(wrong.every((o) => !o.text.vi.includes(F(-9))), 'no distractor gives −9');
-  assert.equal(6 - 3, 3);
-  assert.ok(q.prompt.vi.includes('(' + F(-6) + ') + (' + F(-3) + ') = 9'));
+  assert.ok(wrong[0].text.vi.startsWith('Bước 1') && wrong[1].text.vi.startsWith('Bước 3'));
+  wrong.forEach((o) => ['vi', 'en'].forEach((l) => { [F(-20), F(-16)].forEach((x) => assert.ok(!o.text[l].includes(x) && !o.feedback[l].includes(x), 'no wrong option gives ' + x)); assert.ok(!/mất dấu|hai số âm mà|dropped the|Bước 2|Step 2/.test(o.feedback[l]), 'nor points at step 2'); }));
 });
 
-test('practice p-err-sub: 4 − (−6) = 10 (not −2); the step 4 − 6 = −2 itself is fine, so only the first step was wrong', () => {
+test('practice p-err-sub: 14 − (−6) − 9 has step 1 wrong; true value is 11', () => {
   const q = Q['p-err-sub'];
-  assert.equal(4 - -6, 10); assert.equal(4 - 6, -2);
-  assert.ok(correctOf(q)[0].text.vi.endsWith(': 10') && correctOf(q)[0].text.en.endsWith(': 10'));
-  assert.ok(q.options[1].text.vi.includes('4 ' + MINUS + ' 6 phải bằng 2'), 'the distractor claims 4 − 6 = 2, which is false');
-  assert.notEqual(4 - 6, 2);
+  assert.equal(14 - -6 - 9, 11); assert.equal(14 - 6, 8); assert.equal(8 - 9, -1);
   assert.equal(correctOf(q).length, 1);
-  assert.ok(q.options.filter((o) => !o.correct).every((o) => !/: 10$/.test(o.text.vi)));
-  assert.ok(q.prompt.vi.includes('4 ' + MINUS + ' (' + F(-6) + ') = 4 ' + MINUS + ' 6 = ' + F(-2)));
+  assert.equal(q.options[0].correct, true);
+  assert.ok(q.options[0].text.vi.includes('Bước 1') && q.options[0].text.en.includes('Step 1'));
+  assert.ok(q.prompt.vi.includes('14 ' + MINUS + ' (' + F(-6) + ') ' + MINUS + ' 9'));
+  assert.ok(q.options[1].text.vi.includes('6 ' + MINUS + ' 9 trước') && q.options[1].text.en.includes('6 ' + MINUS + ' 9 first'), 'the slip: subtracting from right to left');
+  assert.notEqual(14 - (6 - 9), 14 - 6 - 9);
+  assert.ok(q.options[2].text.vi.includes('8 ' + MINUS + ' 9 phải là 1'), 'the distractor claims 8 − 9 = 1, which is false');
+  assert.notEqual(8 - 9, 1);
+  q.options.slice(1).forEach((o) => ['vi', 'en'].forEach((l) => assert.ok(!/11|[Bb]ước 1|[Ss]tep 1|bước đầu|first step/.test(o.text[l] + o.feedback[l]), 'no wrong option gives 11 or points at step 1')));
 });
 
-test('practice p-whatif: subtracting a negative number always moves the frog right of −2', () => {
+test('practice p-whatif: subtracting a negative always moves the frog right of −2, but past 0 only when it goes more than 2 steps', () => {
   const q = Q['p-whatif'];
   for (let b = -8; b <= -1; b++) assert.ok(-2 - b > -2, '−2 − (' + b + ')');
   for (let b = 1; b <= 8; b++) assert.ok(-2 - b < -2, 'and subtracting a positive moves left');
   assert.equal(correctOf(q).length, 1);
   assert.equal(q.options[0].correct, true);
-  assert.ok(q.options[0].text.vi.startsWith('Bên phải') && q.options[0].text.en.startsWith('Right of'));
-  assert.ok(q.options[1].text.vi.startsWith('Bên trái') && q.options[2].text.vi.startsWith('Đứng yên'));
+  assert.deepEqual([-1, -2, -6].map((b) => m.sub(-2, b)), [-1, 0, 4]);
+  const past = [], not = []; for (let b = -8; b <= -1; b++) (m.sub(-2, b) > 0 ? past : not).push(b);
+  assert.deepEqual(not, [-2, -1]); assert.equal(past.length, 6);               // both kinds exist: "it depends"
+  assert.ok(q.options[0].text.vi.startsWith('Chưa chắc') && q.options[0].text.en.startsWith('Not always'));
+  assert.ok(q.options[1].text.vi.startsWith('Chắc chắn') && q.options[2].text.vi.startsWith('Không bao giờ'));
+  assert.ok(q.options[0].feedback.vi.includes('(−2) − (−1) = −1') && q.options[0].feedback.vi.includes('(−2) − (−6) = 4'));
+  assert.ok(q.explain.vi.includes('hơn 2 bước') && q.explain.en.includes('more than 2 steps'));
   assert.deepEqual(Array.from(m.jumps(-2, '-', -3)), [-2, -1, 0, 1]);
 });
 
@@ -751,6 +816,7 @@ test('practice p-calc-add: (−15) + 9 = −6; common errors 6, −24 and 24 are
   assert.equal(new Set(q.commonErrors.map((e) => e.value)).size, q.commonErrors.length);
   assert.ok(q.explain.vi.includes('(' + F(-15) + ') + 9 = ' + MINUS + '(15 ' + MINUS + ' 9) = ' + F(-6)));
   assert.equal(m.add(-15, 9), q.answer);
+  assert.ok(q.prompt.vi.includes(F(-15) + ' điểm') && q.prompt.vi.includes('cộng thêm 9 điểm') && q.prompt.en.includes(F(-15) + ' points') && q.prompt.en.includes('gains 9 points'));
 });
 
 test('practice p-calc-sub: (−7) − 8 = −15; common errors 1, −1 and 15 are the usual slips, none equals the answer', () => {
@@ -831,10 +897,8 @@ test('review cards: the worked answers are right (−11, −6, 11, the opposite 
 
 /* ---------- every arithmetic claim written in the explanations and feedbacks ---------- */
 const FALSE_ON_PURPOSE = new Set([
-  '(−6) + (−3) = 9',                       // Minh's wrong work in p-err-add
-  '4 − (−6) = 4 − 6 = −2',                 // Lan's wrong work in p-err-sub
-  '(−3) + (−4) = 7',                       // the myth callout
-  '4 − (−3) = 4 − 3'                       // the myth callout
+  '(−2) + (−6) = 8',                       // the myth callout
+  '4 − (−2) = 4 − 2'                       // the myth callout
 ]);
 test('prose: every "a = b = c" arithmetic chain in the lesson text is true, except the learner mistakes quoted on purpose', () => {
   const found = [], bad = new Set();
@@ -849,21 +913,21 @@ test('prose: every "a = b = c" arithmetic chain in the lesson text is true, exce
       });
     } else if (o && typeof o === 'object') Object.keys(o).forEach((k) => walk(o[k], path + '.' + k));
   })(lesson, '');
-  assert.ok(found.length >= 60, 'checked ' + found.length + ' chains');
+  assert.ok(found.length >= 45, 'checked ' + found.length + ' chains');
   const unexpected = Array.from(bad).filter((x) => !FALSE_ON_PURPOSE.has(x));
   assert.deepEqual(unexpected, [], 'false arithmetic in the prose');
   FALSE_ON_PURPOSE.forEach((x) => assert.ok(bad.has(x) || !found.includes(x), 'the deliberate mistake ' + x + ' really is false'));
-  assert.notEqual(-6 + -3, 9); assert.notEqual(4 - -6, 4 - 6); assert.notEqual(-3 + -4, 7); assert.notEqual(4 - -3, 4 - 3);
+  assert.notEqual(-2 + -6, 8); assert.notEqual(4 - -2, 4 - 2);
 });
 
 test('myths named in the lesson are really false', () => {
   assert.equal(-5 > -2, false);                       // "−5 > −2 vì 5 > 2"
-  assert.equal(-3 + -4 === 7, false);                 // "(−3) + (−4) = 7"
-  assert.equal(2 - 5 === -3, true);                   // "2 − 5 không làm được": it is −3
-  assert.notEqual(4 - -3, 4 - 3);                     // "a − (−b) = a − b"
+  assert.equal(-2 + -6 === 8, false);                 // "(−2) + (−6) = 8"
+  assert.equal(2 - 6 === -4, true);                   // "2 − 6 không làm được": it is −4
+  assert.notEqual(4 - -2, 4 - 2);                     // "a − (−b) = a − b"
   assert.equal(m.compare(-5, -2), -1);
-  assert.equal(m.sub(2, 5), -3);
-  assert.equal(m.sub(4, -3), 7);
+  assert.equal(m.sub(2, 6), -4);
+  assert.equal(m.sub(4, -2), 6);
 });
 
 /* ============================================================ text rules over the whole lesson */
@@ -906,23 +970,25 @@ test('text: the same negative numbers appear in vi and en of every answer option
 });
 
 test('text: figure alt texts name the same endpoints in vi and en', () => {
-  const alts = [steps.hook.figure.alt, steps.summary.figure.alt, steps.apply.figure.alt, B[9].alt];
+  const alts = [steps.hook.figure.alt, steps.summary.figure.alt, steps.apply.figure.alt, steps.apply.questions[0].figure.alt, B[9].alt];
   [1, 2, 5, 7, 10].forEach((i) => B[i].items.forEach((it) => alts.push(it.alt)));
   const nums = (s) => (s.match(/−?\d+/g) || []).join(',');
   alts.forEach((a) => assert.equal(nums(a.vi), nums(a.en), 'numbers in alt differ: ' + a.vi.slice(0, 50)));
 });
 
 /* ============================================================ lesson shape and explore tasks */
-test('lesson: registered, valid, no prerequisite links needed, widget and four auto tasks', () => {
+test('lesson: registered, valid, version 4, widget and four auto tasks', () => {
   assert.ok(lesson);
+  assert.equal(lesson.version, 4);
   assert.deepEqual(Array.from(KL.validate.lesson(lesson)), []);
   assert.equal(steps.explore.widget, WIDGET);
   assert.deepEqual(plain(steps.explore.tasks.map((t) => t.id)), ['same', 'diff', 'sub', 'thermo']);
   assert.ok(steps.explore.tasks.every((t) => t.auto === true));
-  assert.ok(steps.explore.tasks[0].text.vi.includes('(' + F(-3) + ') + (' + F(-4) + ')'));
+  assert.ok(steps.explore.tasks[0].text.vi.includes('(' + F(-2) + ') + (' + F(-6) + ')'));
   assert.ok(steps.explore.tasks[1].text.vi.includes('(' + F(-5) + ') + 3') && steps.explore.tasks[1].text.vi.includes('(' + F(-5) + ') + 8'));
-  assert.ok(steps.explore.tasks[2].text.vi.includes('4 ' + MINUS + ' (' + F(-3) + ')'));
-  assert.ok(steps.explore.tasks[3].text.vi.includes(F(-2) + ' °C') && steps.explore.tasks[3].text.vi.includes('4 °C'));
+  assert.ok(steps.explore.tasks[1].text.vi.includes('chưa qua 0') && steps.explore.tasks[1].text.vi.includes('một lần ếch qua 0'), 'task 2 asks for both kinds');
+  assert.ok(steps.explore.tasks[2].text.vi.includes('4 ' + MINUS + ' (' + F(-2) + ')'));
+  assert.ok(steps.explore.tasks[3].text.vi.includes(F(-1) + ' °C') && steps.explore.tasks[3].text.vi.includes('4 °C'));
   assert.equal(lesson.summary && lesson.summary.links, undefined);
   assert.ok(typeof KL.widgets[WIDGET] === 'function' || KL.widgets[WIDGET]);
 });
@@ -1010,8 +1076,25 @@ function mount() {
       }
     },
     go: () => click(role('go')),
-    /** Press Go and wait until the frog has landed. */
-    jump: (hops) => { click(role('go')); api.frames(Math.max(1, hops) * 320 + 400); },
+    guess: (v) => api.press('guess', v),
+    guessRight: () => {
+      const end = m.result(api.val('start'), api.pressed('op')[0], api.val('b'));
+      if (m.inRange(end)) api.press('guess', end);
+    },
+    guessWrong: () => {
+      const end = m.result(api.val('start'), api.pressed('op')[0], api.val('b'));
+      const btns = findAll(role('guess'), (n) => n.tag === 'button');
+      const wrong = btns.find((b) => Number(b.attrs['data-value']) !== end);
+      assert.ok(wrong, 'a wrong guess button exists');
+      click(wrong);
+    },
+    /** Pick a guess (defaults to the right answer if omitted), press Go and wait until the frog has landed. */
+    jump: (hops, pred) => {
+      if (pred === undefined) api.guessRight();
+      else if (pred !== null) api.guess(pred);
+      click(role('go'));
+      api.frames(Math.max(1, hops) * 320 + 400);
+    },
     svg: () => findAll(host, (n) => n.tag === 'svg')[0],
     ticks: () => roles('tick').map((t) => ({ x: NUM(t.attrs.x), y: NUM(t.attrs.y), v: NUM(t.textContent), text: t.textContent })),
     arrow: () => { const a = role('move-arrow'); if (!a) return null; const mm = /^M([\d.-]+),([\d.-]+) L([\d.-]+),([\d.-]+) M/.exec(a.attrs.d); return { x1: NUM(mm[1]), y1: NUM(mm[2]), x2: NUM(mm[3]), y2: NUM(mm[4]), stroke: a.attrs.stroke }; }
@@ -1019,12 +1102,12 @@ function mount() {
   return api;
 }
 
-test('widget: starts on the number line with −3 + (−4), the lesson defaults, and says so with the true minus sign', () => {
+test('widget: starts on the number line with −2 + (−6), the lesson defaults, and says so with the true minus sign', () => {
   const w = mount();
-  assert.equal(w.val('start'), -3); assert.equal(w.val('b'), -4);
-  assert.equal(w.text('start-val'), MINUS + '3'); assert.equal(w.text('b-val'), MINUS + '4');
+  assert.equal(w.val('start'), -2); assert.equal(w.val('b'), -6);
+  assert.equal(w.text('start-val'), MINUS + '2'); assert.equal(w.text('b-val'), MINUS + '6');
   assert.deepEqual(w.pressed('mode'), ['line']); assert.deepEqual(w.pressed('op'), ['+']);
-  assert.equal(w.text('eq'), '(' + MINUS + '3) + (' + MINUS + '4) = ?');
+  assert.equal(w.text('eq'), '(' + MINUS + '2) + (' + MINUS + '6) = ?');
   assert.deepEqual(w.done, []);
   assert.equal(w.role('end-ring'), undefined, 'no landing ring before the jump');
   assert.equal(w.role('move-arrow'), undefined);
@@ -1043,80 +1126,108 @@ test('widget: the number line has a tick label at every integer −8..8, evenly 
 
 test('widget: the stepper buttons move by 1 and stop at −8 and 8', () => {
   const w = mount();
-  w.up('start', 3); assert.equal(w.val('start'), 0);
+  w.up('start', 2); assert.equal(w.val('start'), 0);
   w.up('start', 20); assert.equal(w.val('start'), 8); assert.equal(w.text('start-val'), '8');
   w.down('start', 30); assert.equal(w.val('start'), -8); assert.equal(w.text('start-val'), MINUS + '8');
-  w.up('b', 4); assert.equal(w.val('b'), 0);
+  w.up('b', 6); assert.equal(w.val('b'), 0);
   w.down('b', 20); assert.equal(w.val('b'), -8);
   w.up('b', 20); assert.equal(w.val('b'), 8);
   assert.equal(w.text('eq'), '(' + F(-8) + ') + 8 = ?');
 });
 
-test('widget: jumping −3 + (−4) hops left to −7; arrow reads −3 → −7 off the pixel scale, ring on −7, readout says −7 < −3', () => {
+test('widget: prediction gate blocks jumping without a guess, and wrong guess or clicking all buttons in turn never completes a task', () => {
   const w = mount();
+  // 1. Pressing Go without picking a guess does nothing
+  w.go(); w.frames(500);
+  assert.equal(w.role('end-ring'), undefined);
+  assert.deepEqual(w.done, []);
+  // 2. Picking a wrong guess locks the guess buttons; clicking the right button afterward cannot change it
+  w.guessWrong();
+  const lockedChoice = w.pressed('guess')[0];
+  const btns = findAll(w.role('guess'), (n) => n.tag === 'button');
+  btns.forEach((b) => click(b));
+  assert.deepEqual(w.pressed('guess'), [lockedChoice], 'first guess stays locked against clicking every button');
+  w.go(); w.frames(6 * 320 + 400);
+  assert.ok(w.role('end-ring'), 'frog still hops to show the real landing spot');
+  assert.deepEqual(w.done, [], 'wrong guess must not tick any task');
+  assert.ok(w.text('msg').startsWith('Con đoán ' + F(NUM(lockedChoice)) + ', kết quả là ' + F(-8) + '.') && w.text('msg').includes('Con thử một trường hợp khác rồi hãy quay lại.'), 'prompts learner to try a different pair');
+  // 3. Trying to re-run the same failed pair still does not tick done
+  w.go(); w.frames(6 * 320 + 400);
+  assert.deepEqual(w.done, [], 'same pair after wrong guess still does not complete');
+  // 4. Switching to a different negative pair and predicting right completes "same"
+  w.up('b', 2);                                        // (−2) + (−4) = −6
   w.jump(4);
-  assert.equal(w.text('eq'), '(' + MINUS + '3) + (' + MINUS + '4) = ' + MINUS + '7');
-  assert.ok(w.text('readout').includes('Bắt đầu: ' + MINUS + '3'));
-  assert.ok(w.text('readout').includes('Kết quả: ' + MINUS + '7'));
-  assert.equal(w.text('cmp'), MINUS + '7 < ' + MINUS + '3');
+  assert.deepEqual(w.done, ['same']);
+});
+
+test('widget: jumping −2 + (−6) hops left to −8; arrow reads −2 → −8 off the pixel scale, ring on −8, readout says −8 < −2', () => {
+  const w = mount();
+  w.jump(6);
+  assert.equal(w.text('eq'), '(' + MINUS + '2) + (' + MINUS + '6) = ' + MINUS + '8');
+  assert.ok(w.text('readout').includes('Bắt đầu: ' + MINUS + '2'));
+  assert.ok(w.text('readout').includes('Kết quả: ' + MINUS + '8'));
+  assert.equal(w.text('cmp'), MINUS + '8 < ' + MINUS + '2');
   const t = w.ticks(), sp = (t[16].x - t[0].x) / 16, val = (x) => -8 + (x - t[0].x) / sp;
   const a = w.arrow();
-  near(val(a.x1), -3, 0.001); near(val(a.x2), -7, 0.001);
+  near(val(a.x1), -2, 0.001); near(val(a.x2), -8, 0.001);
   assert.equal(a.stroke, '#dc2626', 'negative direction is red');
-  near(val(NUM(w.role('end-ring').attrs.cx)), -7, 0.001);
-  near(val(NUM(w.role('start-dot').attrs.cx)), -3, 0.001);
-  assert.equal(w.text('move-label'), MINUS + '4');
-  assert.equal(w.roles('hop').length, 4, 'one dashed arc per hop');
+  near(val(NUM(w.role('end-ring').attrs.cx)), -8, 0.001);
+  near(val(NUM(w.role('start-dot').attrs.cx)), -2, 0.001);
+  assert.equal(w.text('move-label'), MINUS + '6');
+  assert.equal(w.roles('hop').length, 6, 'one dashed arc per hop');
   assert.deepEqual(w.done, ['same']);
 });
 
 test('widget: while the frog hops the buttons are locked, the frog moves left one hop at a time, and it lands exactly once', () => {
   const w = mount();
+  w.guessRight();
   w.go();
-  assert.equal(w.role('go').disabled, true);
+  assert.equal(w.role('go').attrs['aria-disabled'], 'true');
   assert.ok(w.text('msg').includes('Ếch đang nhảy'));
-  w.up('start'); assert.equal(w.val('start'), -3, 'start is locked during the jump');
+  w.up('start'); assert.equal(w.val('start'), -2, 'start is locked during the jump');
   w.press('op', '-'); assert.deepEqual(w.pressed('op'), ['+'], 'operation is locked');
   const t = w.ticks(), sp = (t[16].x - t[0].x) / 16, val = (x) => -8 + (x - t[0].x) / sp;
   const seen = [];
-  w.frames(4 * 320 + 400, () => { const f = w.role('frog'); if (f && !w.role('end-ring')) seen.push(val(NUM(f.children[0].attrs.cx))); });
+  w.frames(6 * 320 + 400, () => { const f = w.role('frog'); if (f && !w.role('end-ring')) seen.push(val(NUM(f.children[0].attrs.cx))); });
   assert.ok(seen.length > 20, 'many frames while hopping');
-  seen.forEach((x) => assert.ok(x <= -3 + 1e-6 && x >= -7 - 1e-6, 'frog stays between −3 and −7: ' + x));
+  seen.forEach((x) => assert.ok(x <= -2 + 1e-6 && x >= -8 - 1e-6, 'frog stays between −2 and −8: ' + x));
   for (let i = 1; i < seen.length; i++) assert.ok(seen[i] <= seen[i - 1] + 1e-9, 'frog never moves right');
-  assert.equal(w.role('go').disabled, false, 'unlocked after landing');
+  assert.equal(w.role('go').attrs['aria-disabled'], 'false', 'unlocked after landing');
   assert.deepEqual(w.done, ['same'], 'task reported once');
-  near(val(NUM(w.role('frog').children[0].attrs.cx)), -7, 0.001, 'frog rests on −7');
+  near(val(NUM(w.role('frog').children[0].attrs.cx)), -8, 0.001, 'frog rests on −8');
 });
 
-test('widget: the four tasks tick: same signs, different signs, subtract a negative, thermometer', () => {
+test('widget: the four tasks tick by following the exact explore task examples', () => {
   const w = mount();
-  w.jump(4);                                           // (−3) + (−4)
+  w.jump(6);                                           // (−2) + (−6) = −8
   assert.deepEqual(w.done, ['same']);
-  w.up('b', 5);                                        // b = 1: (−3) + 1, signs differ
-  w.jump(1);
-  assert.deepEqual(w.done, ['same', 'diff']);
-  assert.equal(w.text('eq'), '(' + MINUS + '3) + 1 = ' + MINUS + '2');
-  w.press('op', '-'); w.down('b', 2);                  // −3 − (−1) = −2
-  w.jump(1);
+  setTo(w, 'start', -5); setTo(w, 'b', 3);             // (−5) + 3 = −2
+  w.jump(3);
+  assert.deepEqual(w.done, ['same'], 'one sum is only half of task 2'); assert.ok(w.text('msg').includes('Còn một lần ếch qua 0 nữa.'));
+  assert.equal(w.text('eq'), '(' + MINUS + '5) + 3 = ' + MINUS + '2');
+  setTo(w, 'b', 8); w.jump(8);                         // (−5) + 8 = 3, past 0
+  assert.equal(w.text('eq'), '(' + MINUS + '5) + 8 = 3'); assert.deepEqual(w.done, ['same', 'diff']);
+  setTo(w, 'start', 4); w.press('op', '-'); setTo(w, 'b', -2); // 4 − (−2) = 6
+  w.jump(2);
   assert.deepEqual(w.done, ['same', 'diff', 'sub']);
-  assert.equal(w.text('eq'), '(' + MINUS + '3) ' + MINUS + ' (' + MINUS + '1) = (' + MINUS + '3) + 1 = ' + MINUS + '2');
+  assert.equal(w.text('eq'), '4 ' + MINUS + ' (' + MINUS + '2) = 4 + 2 = 6');
   w.press('mode', 'thermo');
   assert.deepEqual(w.pressed('mode'), ['thermo']);
-  w.jump(1);                                           // thermometer, start −3, still "−", b = −1: rises 1
+  setTo(w, 'start', -1); w.press('op', '-'); setTo(w, 'b', 4); // (−1) − 4 = −5
+  w.jump(4);
   assert.deepEqual(w.done, ['same', 'diff', 'sub', 'thermo']);
   assert.deepEqual([...new Set(w.done)].sort(), plain(steps.explore.tasks.map((t) => t.id)).sort());
 });
 
 test('widget: each task needs its own case; positive sums and zero moves tick nothing', () => {
   const w = mount();
-  w.up('start', 6);                                    // 3
-  w.up('b', 8);                                        // 4: 3 + 4
+  setTo(w, 'start', 3); setTo(w, 'b', 4);              // 3 + 4
   w.jump(4); assert.equal(w.text('eq'), '3 + 4 = 7');
   assert.deepEqual(w.done, [], '3 + 4 is not a "same sign negative" case');
   w.press('op', '-');                                  // 3 − 4 = −1: subtract a positive
   w.jump(4); assert.equal(w.text('eq'), '3 ' + MINUS + ' 4 = 3 + (' + MINUS + '4) = ' + MINUS + '1');
   assert.deepEqual(w.done, [], 'subtracting a positive number does not tick "sub"');
-  w.down('b', 4);                                      // b = 0
+  setTo(w, 'b', 0);
   w.press('op', '+');
   w.jump(0);
   assert.equal(w.text('eq'), '3 + 0 = 3');
@@ -1126,42 +1237,41 @@ test('widget: each task needs its own case; positive sums and zero moves tick no
   assert.ok(w.text('msg').includes('Cộng với 0'));
 });
 
-test('widget: subtracting a negative, 4 − (−3), hops right to 7 and the arrow is green', () => {
+test('widget: subtracting a negative, 4 − (−2), hops right to 6 and the arrow is green', () => {
   const w = mount();
-  w.up('start', 7); assert.equal(w.val('start'), 4);
-  w.press('op', '-'); w.up('b', 1); assert.equal(w.val('b'), -3);
-  w.jump(3);
-  assert.equal(w.text('eq'), '4 ' + MINUS + ' (' + MINUS + '3) = 4 + 3 = 7');
+  setTo(w, 'start', 4);
+  w.press('op', '-'); setTo(w, 'b', -2);
+  w.jump(2);
+  assert.equal(w.text('eq'), '4 ' + MINUS + ' (' + MINUS + '2) = 4 + 2 = 6');
   const t = w.ticks(), sp = (t[16].x - t[0].x) / 16, val = (x) => -8 + (x - t[0].x) / sp;
   const a = w.arrow();
-  near(val(a.x1), 4, 0.001); near(val(a.x2), 7, 0.001); assert.equal(a.stroke, '#15803d');
-  assert.equal(w.text('move-label'), '+3');
-  assert.equal(w.text('cmp'), '7 > 4');
+  near(val(a.x1), 4, 0.001); near(val(a.x2), 6, 0.001); assert.equal(a.stroke, '#15803d');
+  assert.equal(w.text('move-label'), '+2');
+  assert.equal(w.text('cmp'), '6 > 4');
   assert.deepEqual(w.done, ['sub']);
-  assert.ok(w.text('msg').includes('Trừ (' + MINUS + '3) là cộng số đối 3'));
+  assert.ok(w.text('msg').includes('Trừ (' + MINUS + '2) là cộng số đối 2'));
 });
 
 test('widget: a result outside −8..8 is refused with a hint and no jump', () => {
   const w = mount();
-  w.down('b', 4);                                      // b = −8: (−3) + (−8) = −11
+  w.down('b', 2);                                      // b = −8: (−2) + (−8) = −10
   assert.equal(w.val('b'), -8);
   assert.ok(w.text('msg').includes('ngoài đoạn từ ' + MINUS + '8 đến 8'), w.text('msg'));
   w.go(); w.frames(2000);
   assert.equal(w.role('move-arrow'), undefined); assert.equal(w.role('end-ring'), undefined);
-  assert.equal(w.role('go').disabled, false);
+  assert.equal(w.role('go').attrs['aria-disabled'], 'true', 'nothing to jump to'); assert.equal(findAll(w.role('guess'), (n) => n.tag === 'button').length, 0, 'and nothing to predict');
   assert.deepEqual(w.done, []);
-  w.up('b', 4);                                        // back to −4
-  assert.ok(w.text('msg').includes('Chọn số bắt đầu'));
+  w.up('b', 2);                                        // back to −6
+  assert.ok(w.text('msg').includes('dự đoán chỗ ếch dừng'));
 });
 
-test('widget: thermometer mode, column top and arrow read from the pixel scale; falls from −2 °C by 4 °C to −6 °C', () => {
+test('widget: thermometer mode, column top and arrow read from the pixel scale; falls from −1 °C by 4 °C to −5 °C', () => {
   const w = mount();
   w.press('mode', 'thermo');
   assert.deepEqual(w.pressed('mode'), ['thermo']);
   assert.ok(w.text('op').includes('tăng (+)') && w.text('op').includes('giảm (' + MINUS + ')'));
-  w.up('start', 1);                                    // −2
-  assert.equal(w.val('start'), -2);
-  w.press('op', '-'); w.up('b', 8); assert.equal(w.val('b'), 4);   // drop 4
+  setTo(w, 'start', -1);
+  w.press('op', '-'); setTo(w, 'b', 4);
   const tk = w.ticks();                                // labelled every 2 degrees, from −8 (bottom) up to 8
   assert.deepEqual(tk.map((t) => t.v), [-8, -6, -4, -2, 0, 2, 4, 6, 8]);
   const sp = (tk[0].y - tk[8].y) / 16;                 // px per degree
@@ -1169,15 +1279,15 @@ test('widget: thermometer mode, column top and arrow read from the pixel scale; 
   tk.forEach((t, i) => near(t.y, tk[0].y - i * 2 * sp, 1e-9, 'even spacing at ' + t.v));
   const base = tk[0].y - 6;                            // label baseline sits 6 px below its mark: this is the mark of −8
   const level = (y) => -8 + (base - y) / sp;
-  near(level(NUM(w.role('column').attrs.y)), -2, 1e-9, 'column starts at −2');
+  near(level(NUM(w.role('column').attrs.y)), -1, 1e-9, 'column starts at −1');
   w.jump(4);
-  assert.equal(w.text('eq'), '(' + MINUS + '2) ' + MINUS + ' 4 = (' + MINUS + '2) + (' + MINUS + '4) = ' + MINUS + '6');
-  near(level(NUM(w.role('column').attrs.y)), -6, 1e-9, 'column ends at −6');
+  assert.equal(w.text('eq'), '(' + MINUS + '1) ' + MINUS + ' 4 = (' + MINUS + '1) + (' + MINUS + '4) = ' + MINUS + '5');
+  near(level(NUM(w.role('column').attrs.y)), -5, 1e-9, 'column ends at −5');
   const a = w.arrow();
-  near(level(a.y1), -2, 1e-9); near(level(a.y2), -6, 1e-9);
+  near(level(a.y1), -1, 1e-9); near(level(a.y2), -5, 1e-9);
   assert.ok(a.y2 > a.y1, 'arrow points down'); assert.equal(a.stroke, '#dc2626');
   assert.equal(w.text('move-label'), MINUS + '4 °C');
-  assert.equal(w.text('temp'), MINUS + '6 °C');
+  assert.equal(w.text('temp'), MINUS + '5 °C');
   assert.ok(w.text('msg').includes('Trừ 4 là cộng số đối (' + MINUS + '4)'));
   assert.deepEqual(w.done, ['thermo']);
 });
@@ -1189,7 +1299,7 @@ test('widget: thermometer ticks only when a negative temperature is involved', (
   const w = mount();
   w.press('mode', 'thermo');
   setTo(w, 'start', 8); setTo(w, 'b', 2);
-  w.jump(2);                                           // 8 + 2 = 10: out of range, nothing happens
+  w.go(); w.frames(1000);                              // 8 + 2 = 10: out of range, nothing happens
   assert.deepEqual(w.done, []);
   setTo(w, 'b', -3);
   w.jump(3);                                           // 8 + (−3) = 5, all above zero
@@ -1210,7 +1320,7 @@ test('widget: thermometer ticks only when a negative temperature is involved', (
 
 test('widget: switching view or pressing Reset clears the result and restores the defaults', () => {
   const w = mount();
-  w.jump(4);
+  w.jump(6);
   assert.ok(w.role('end-ring'));
   w.press('mode', 'thermo');
   assert.equal(w.role('move-arrow'), undefined, 'switching view clears the landed arrow');
@@ -1218,9 +1328,9 @@ test('widget: switching view or pressing Reset clears the result and restores th
   w.up('start', 5); w.down('b', 2);
   w.click = null;
   click(w.role('reset'));
-  assert.equal(w.val('start'), -3); assert.equal(w.val('b'), -4);
+  assert.equal(w.val('start'), -2); assert.equal(w.val('b'), -6);
   assert.deepEqual(w.pressed('op'), ['+']);
-  assert.equal(w.text('eq'), '(' + MINUS + '3) + (' + MINUS + '4) = ?');
+  assert.equal(w.text('eq'), '(' + MINUS + '2) + (' + MINUS + '6) = ?');
   assert.equal(w.role('end-ring'), undefined);
 });
 
@@ -1244,6 +1354,7 @@ test('widget: every jump from every start and second number in range lands where
     w.down('b', 20); w.up('b', b + 8);
     assert.equal(w.val('start'), a); assert.equal(w.val('b'), b);
     const end = op === '+' ? a + b : a - b;
+    if (end >= -8 && end <= 8) w.guess(end);
     w.go(); w.frames(Math.abs(b) * 320 + 600);
     if (end < -8 || end > 8) { assert.equal(w.role('end-ring'), undefined, a + op + b + ' is refused'); continue; }
     assert.equal(w.text('eq'), m.expr(a, op, b), a + op + b);
@@ -1255,4 +1366,484 @@ test('widget: every jump from every start and second number in range lands where
     assert.equal(w.text('cmp'), F(end) + ' ' + (end < a ? '<' : end > a ? '>' : '=') + ' ' + F(a));
     assert.equal(w.roles('hop').length, Math.abs(b));
   }
+});
+
+/* ============================================================ shared tools: rule 91 measure, length and place of the options */
+const H = (function () {
+/* ================= Rule 91 on every figure and widget state. Text width = 0.55 x size x characters; VI and shared text >= 21, EN >= 18
+ * at width 400; 2 px from all four edges; nested <g translate/scale> measured; no two labels on top of each other in VI, EN or VI+EN mode;
+ * no drawn stroke or shape edge through a label; text shared by both languages carries no vi/en class (css hides it otherwise).
+ * Lines with class "strike" cross a number out on purpose: they may run over a bare number, never over words. ===== */
+var VN = /[ăâđêôơưáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
+function attr(tag, k) { var x = tag.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return x ? x[1] : null; }
+function num(tag, k, d) { var v = parseFloat(attr(tag, k)); return Number.isNaN(v) ? d : v; }
+function segment(a, b) {
+  var n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
+  return Array.from({ length: n + 1 }, function (_, i) { return [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]; });
+}
+function pts(tag) { return attr(tag, 'points').trim().split(/\s+/).map(function (s) { return s.split(',').map(Number); }); }
+/** Points along a path (M L H V Q C A Z, capital or small letters): one list for each stroke piece. Arcs are measured as circles. */
+function pathPoints(d) {
+  assert.match(d, /^(?:[MLHVQCAZmlhvqcaz]|-?[\d.]+|[\s,])+$/, 'path command not measured: ' + d);
+  var out = [], at = [0, 0], start = [0, 0], SIZE = { M: 2, L: 2, H: 1, V: 1, Q: 4, C: 6, A: 7 };
+  Array.from(d.matchAll(/([MLHVQCAZ])([^MLHVQCAZ]*)/gi)).forEach(function (c) {
+    var up = c[1].toUpperCase(), rel = c[1] !== up, all = (c[2].match(/-?(?:\d+\.?\d*|\.\d+)/g) || []).map(Number);
+    if (up === 'Z') { out.push(segment(at, start)); at = start; return; }
+    assert.ok(all.length && all.length % SIZE[up] === 0, 'path numbers: ' + c[0]);
+    for (var n = 0; n < all.length; n += SIZE[up]) {
+      var v = all.slice(n, n + SIZE[up]), a = at, q = [], k = up === 'M' && n ? 'L' : up;
+      if (k === 'H') v = [v[0] + (rel ? a[0] : 0), a[1]];
+      else if (k === 'V') v = [a[0], v[0] + (rel ? a[1] : 0)];
+      else if (k === 'A') { if (rel) { v[5] += a[0]; v[6] += a[1]; } }
+      else if (rel) v = v.map(function (z, i) { return z + a[i % 2]; });
+      if (k === 'M') { at = start = v; continue; }
+      if (k === 'L' || k === 'H' || k === 'V') { out.push(segment(a, v)); at = v; continue; }
+      if (k === 'A') { out.push(arcPoints(a, v)); at = [v[5], v[6]]; continue; }
+      for (var i = 0; i <= 100; i++) {
+        var u = i / 100, w = 1 - u;
+        q.push([0, 1].map(function (z) { return k === 'Q' ? w * w * a[z] + 2 * u * w * v[z] + u * u * v[2 + z] : w * w * w * a[z] + 3 * u * w * w * v[z] + 3 * u * u * w * v[2 + z] + u * u * u * v[4 + z]; }));
+      }
+      out.push(q); at = v.slice(-2);
+    }
+  });
+  return out;
+}
+function arcPoints(a, v) {
+  var r = v[0], b = [v[5], v[6]], dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
+  assert.equal(v[0], v[1], 'only round arcs are measured');
+  r = Math.max(r, d / 2);
+  var h = Math.sqrt(r * r - d * d / 4) * (v[3] === v[4] ? -1 : 1), c = [(a[0] + b[0]) / 2 - h * dy / d, (a[1] + b[1]) / 2 + h * dx / d];
+  var s = Math.atan2(a[1] - c[1], a[0] - c[0]), e = Math.atan2(b[1] - c[1], b[0] - c[0]);
+  if (v[4] && e < s) e += 2 * Math.PI; if (!v[4] && e > s) e -= 2 * Math.PI;
+  return Array.from({ length: 101 }, function (_, i) { var t = s + (e - s) * i / 100; return [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)]; });
+}
+function outline(kind, tag) {   // points every 2 px along the drawn stroke
+  if (kind === 'line') return segment([num(tag, 'x1', 0), num(tag, 'y1', 0)], [num(tag, 'x2', 0), num(tag, 'y2', 0)]);
+  if (kind === 'rect') {
+    var x = num(tag, 'x', 0), y = num(tag, 'y', 0), w = num(tag, 'width', 0), h = num(tag, 'height', 0);
+    var c = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+    return c.flatMap(function (a, i) { return segment(a, c[(i + 1) % 4]); });
+  }
+  if (kind === 'path') return pathPoints(attr(tag, 'd')).flat();
+  if (kind === 'circle' || kind === 'ellipse') {
+    var rx = num(tag, kind === 'circle' ? 'r' : 'rx', 0), ry = num(tag, kind === 'circle' ? 'r' : 'ry', 0);
+    return Array.from({ length: 180 }, function (_, i) { return [num(tag, 'cx', 0) + rx * Math.cos(i * Math.PI / 90), num(tag, 'cy', 0) + ry * Math.sin(i * Math.PI / 90)]; });
+  }
+  var p = pts(tag);
+  return p.flatMap(function (a, i) { return i + 1 < p.length ? segment(a, p[i + 1]) : kind === 'polygon' ? segment(a, p[0]) : [a]; });
+}
+function checkRule91Svg(svg, where) {
+  var vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  assert.ok(vb, where + ': missing viewBox');
+  var W = +vb[1], H = +vb[2];
+  assert.doesNotMatch(svg, /NaN|undefined|&amp;amp;|<tspan/, where + ': broken or unmeasured markup');
+  assert.ok(W <= 400, where + ': viewBox width ' + W);
+  /** m = [a, b, c, d, e, f] as in SVG matrix(); k = size factor */
+  function shift(top, tag) {
+    var m = top.m;
+    function mul(p, q) { return [p[0] * q[0] + p[2] * q[1], p[1] * q[0] + p[3] * q[1], p[0] * q[2] + p[2] * q[3], p[1] * q[2] + p[3] * q[3], p[0] * q[4] + p[2] * q[5] + p[4], p[1] * q[4] + p[3] * q[5] + p[5]]; }
+    Array.from((attr(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)).forEach(function (t) {
+      var v = t[2].trim().split(/[\s,]+/).map(Number);
+      assert.ok(v.every(Number.isFinite), where + ': ' + t[0]);
+      if (t[1] === 'translate') m = mul(m, [1, 0, 0, 1, v[0], v[1] || 0]);
+      else if (t[1] === 'scale') m = mul(m, [v[0], 0, 0, v.length > 1 ? v[1] : v[0], 0, 0]);
+      else if (t[1] === 'rotate') { var g = v[0] * Math.PI / 180, x = v[1] || 0, y = v[2] || 0; m = mul(mul(mul(m, [1, 0, 0, 1, x, y]), [Math.cos(g), Math.sin(g), -Math.sin(g), Math.cos(g), 0, 0]), [1, 0, 0, 1, -x, -y]); }
+      else assert.fail(where + ': ' + t[0] + ' is not measured');
+    });
+    return { m: m, k: Math.sqrt(Math.abs(m[0] * m[3] - m[1] * m[2])) };
+  }
+  function place(t, q) { return [t.m[0] * q[0] + t.m[2] * q[1] + t.m[4], t.m[1] * q[0] + t.m[3] * q[1] + t.m[5]]; }
+  var shapes = [], texts = [], stack = [{ m: [1, 0, 0, 1, 0, 0], k: 1, bi: 0 }], biId = 0, order = 0;
+  Array.from(svg.matchAll(/<g\b([^>]*)>|<\/g>|<(rect|line|circle|ellipse|polygon|polyline|path)\b([^>]*)\/>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)).forEach(function (tok) {
+    var top = stack[stack.length - 1], t;
+    order++;
+    if (tok[0] === '</g>') { stack.pop(); assert.ok(stack.length, where + ': extra </g>'); return; }
+    if (tok[1] !== undefined) {
+      t = shift(top, tok[1]);
+      t.bi = (attr(tok[1], 'class') || '').split(' ').includes('bi-svg') ? ++biId : top.bi;
+      stack.push(t); return;
+    }
+    if (tok[2]) {
+      t = shift(top, tok[3]);
+      var p = outline(tok[2], tok[3]).map(function (q) { return place(t, q); });
+      var xs = p.map(function (v) { return v[0]; }), ys = p.map(function (v) { return v[1]; }), fill = attr(tok[3], 'fill');
+      shapes.push({ order: order, strike: attr(tok[3], 'class') === 'strike', kind: tok[2], p: p, l: Math.min.apply(null, xs), r: Math.max.apply(null, xs), t: Math.min.apply(null, ys), b: Math.max.apply(null, ys),
+        solid: tok[2] === 'rect' && fill && fill !== 'none' && attr(tok[3], 'fill-opacity') === null });
+      return;
+    }
+    t = shift(top, tok[4]);
+    var txt = tok[5].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (!txt) return;
+    var cls = (attr(tok[4], 'class') || '').split(' '), size = t.k * num(tok[4], 'font-size', 0), w = txt.length * 0.55 * size;
+    assert.ok(Math.abs(t.m[1]) < 1e-9 && t.m[0] > 0 && Math.abs(t.m[0] - t.m[3]) < 1e-9, where + ': turned or mirrored label');
+    var xy = place(t, [num(tok[4], 'x', 0), num(tok[4], 'y', 0)]), x = xy[0], y = xy[1], anchor = attr(tok[4], 'text-anchor') || 'start';
+    var l = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    texts.push({ txt: txt, y: y, fs: size, l: l, r: l + w, t: y - 0.76 * size, b: y + 0.2 * size, vi: cls.includes('vi'), en: cls.includes('en'), bi: top.bi });
+  });
+  assert.equal(stack.length, 1, where + ': missing </g>');
+  for (var id = 1; id <= biId; id++) {
+    var mine = texts.filter(function (t) { return t.bi === id; }), v = mine.find(function (t) { return t.vi; }), e = mine.find(function (t) { return t.en; });
+    if (mine.length === 1 && !v && !e) continue;   // the same text in both languages: one line without a class, always visible
+    assert.ok(v && e, where + ': bi-svg group without both languages');
+    assert.notEqual(v.txt, e.txt, where + ': same text twice');
+    assert.ok(e.y - v.y >= 0.98 * v.fs, where + ': VI-EN gap "' + e.txt + '"');
+  }
+  texts.forEach(function (t) {
+    var name = where + ' "' + t.txt + '"';
+    assert.ok(t.fs >= (t.en ? 18 : 21) - 1e-6, name + ': font-size ' + t.fs);
+    if (t.vi || t.en) assert.ok(t.bi, name + ': vi/en class outside bi-svg');
+    else { var same = t.txt.replace(/(?<![a-zà-ỹ])[ck]?m(?![a-zà-ỹ])/g, '');   // cm, m, km are the same in both languages
+      assert.ok(!(VN.test(same) || /\d[,.]\d/.test(same) || /[a-z]{2}/.test(same)), name + ': no vi/en class'); }
+    if (t.en) assert.ok(!VN.test(t.txt) && !/\d,\d(?!\d\d(?!\d))/.test(t.txt), name + ': Vietnamese in EN');
+    assert.ok(t.l >= 2 && t.r <= W - 2, name + ': canvas overflow [' + t.l.toFixed(1) + ', ' + t.r.toFixed(1) + ']');
+    assert.ok(t.t >= 2 && t.b <= H - 2, name + ': vertical overflow [' + t.t.toFixed(1) + ', ' + t.b.toFixed(1) + '] of ' + H);
+    var back = Math.max.apply(null, [0].concat(shapes.filter(function (s) { return s.solid && s.l <= t.l && s.r >= t.r && s.t <= t.t && s.b >= t.b; }).map(function (s) { return s.order; })));
+    var hit = shapes.find(function (s) { return s.order > back && !(s.strike && /^\d+$/.test(t.txt)) && s.p.some(function (q) { return q[0] > t.l + 1 && q[0] < t.r - 1 && q[1] > t.t + 1 && q[1] < t.b - 1; }); });
+    assert.ok(!hit, name + ': text over a drawn ' + (hit && hit.kind));
+  });
+  var modes = { vi: function (t) { return !t.en; }, en: function (t) { return !t.vi; }, both: function () { return true; } };
+  Object.keys(modes).forEach(function (m) {
+    var on = texts.filter(modes[m]);
+    on.forEach(function (a, i) {
+      on.slice(i + 1).forEach(function (b) {
+        assert.ok(a.r <= b.l + 1 || b.r <= a.l + 1 || a.b <= b.t + 1 || b.b <= a.t + 1, where + ' (' + m + '): label overlap "' + a.txt + '" x "' + b.txt + '"');
+      });
+    });
+  });
+  return texts;
+}
+function rule91Negatives() {
+  function svg(inner, w) { return '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>'; }
+  function text(x, y, s, extra, size) { return '<text x="' + x + '" y="' + y + '" ' + (extra || 'text-anchor="middle"') + ' font-size="' + (size || 23) + '">' + s + '</text>'; }
+  function pair(enSize, enY, viSize, vi, en) {
+    return '<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="' + (viSize || 23) + '">' + (vi || 'Cạnh đáy') + '</text><text class="en" x="100" y="' + enY + '" text-anchor="middle" font-size="' + enSize + '">' + (en || 'Base side') + '</text></g>';
+  }
+  function bad(s, re) { assert.throws(function () { checkRule91Svg(s, 'neg'); }, re); }
+  checkRule91Svg(svg('<rect width="400" height="120" fill="#fff"/><g transform="translate(100 10)">' + pair(18, 65) + '</g>' + text(40, 40, 'AB')), 'pos');
+  bad(svg(text(385, 56, 'ABCD')), /canvas overflow/);
+  bad(svg(text(15, 56, 'ABCD')), /canvas overflow/);
+  bad(svg(text(200, 15, 'ABCD')), /vertical overflow/);
+  bad(svg(text(200, 117, 'ABCD')), /vertical overflow/);
+  bad(svg('<g transform="translate(180,0)"><g transform="translate(190 0)">' + text(5, 56, 'ABCD', 'text-anchor="start"') + '</g></g>'), /canvas overflow/);
+  bad(svg('<g transform="scale(0.8)">' + text(200, 56, 'AB') + '</g>'), /font-size/);
+  bad(svg(text(200, 56, 'AB', '', 20)), /font-size 20/);
+  bad(svg(pair(17, 65)), /font-size 17/);
+  bad(svg(pair(18, 65, 20)), /font-size 20/);
+  checkRule91Svg(svg(text(200, 56, '42') + '<line class="strike" x1="180" y1="60" x2="220" y2="40"/>'), 'strike');
+  bad(svg(text(200, 56, 'AB') + '<line class="strike" x1="180" y1="60" x2="220" y2="40"/>'), /over a drawn line/);
+  bad(svg(text(200, 56, 'AB') + text(210, 62, 'CD')), /\(vi\): label overlap/);
+  bad(svg(pair(18, 65) + text(100, 72, 'AB')), /\(en\): label overlap/);
+  bad(svg(pair(18, 65) + '<g class="bi-svg"><text class="vi" x="100" y="68" text-anchor="middle" font-size="23">Đường cao</text><text class="en" x="100" y="100" text-anchor="middle" font-size="18">Height</text></g>'), /\(both\): label overlap/);
+  bad(svg(text(200, 56, 'AB') + '<line x1="180" y1="20" x2="220" y2="90"/>'), /over a drawn line/);
+  bad(svg('<polygon points="200,10 100,110 300,110"/>' + text(160, 56, 'D')), /over a drawn polygon/);
+  bad(svg('<polyline points="180,20 200,50 180,90"/>' + text(200, 56, 'AB')), /over a drawn polyline/);
+  bad(svg('<path d="M180,50 H230 V90"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<path d="M 180 20 Q 200 20 210 90"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<rect x="150" y="20" width="60" height="60" fill="#fff"/>' + text(200, 56, 'ABCD')), /over a drawn rect/);
+  bad(svg('<path d="m180 50 h50 v40"/>' + text(200, 56, 'AB')), /over a drawn path/);
+  bad(svg('<path d="M180,50 a20,20 0 0 1 40,0" fill="none"/>' + text(200, 46, 'AB')), /over a drawn path/);
+  bad(svg('<g transform="translate(220 50) scale(-1 1) rotate(90)"><line x1="0" y1="-20" x2="0" y2="60"/></g>' + text(200, 56, 'AB')), /over a drawn line/);
+  bad(svg('<g transform="translate(200 50) scale(-1 1)">' + text(0, 0, 'AB') + '</g>'), /mirrored/);
+  bad(svg(text(200, 56, '1,2 N')), /no vi\/en class/);
+  bad(svg(pair(18, 65, 23, '1,2 N', '1,2 N')), /same text twice/);
+  bad(svg(pair(18, 65, 23, 'nặng 1,2 N', 'weighs 1,2 N')), /Vietnamese in EN/);
+  bad(svg(pair(18, 65, 23, 'DE // BC', 'DE // BC')), /same text twice/);
+  bad(svg('<text class="vi" x="200" y="56" text-anchor="middle" font-size="23">DE</text>'), /outside bi-svg/);
+  bad(svg('<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="23">3 N</text></g>'), /without both languages/);
+  bad(svg(text(200, 56, 'Kênh')), /no vi\/en class/);
+  bad(svg(text(200, 56, 'AB'), 480), /width 480/);
+}
+function allSvgs(root) {
+  var figs = [];
+  (function walk(v, trail) {
+    if (!v || typeof v !== 'object') return;
+    Object.keys(v).forEach(function (k) {
+      if (typeof v[k] === 'string' && v[k].indexOf('<svg') === 0) figs.push([trail + '.' + k, v[k]]);
+      else walk(v[k], trail + '.' + ((v[k] && v[k].id) || k));
+    });
+  })(root, 'steps');
+  return figs;
+}
+
+function readLesson() { return JSON.parse(JSON.stringify(load({ lessons: [ID] }).KL.lessons[ID])); }
+/* ================= Reading order: what a pupil has already seen before each question ================= */
+function svgWords(svg, lang) {
+  return Array.from(svg.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)).filter(function (m) { return attr(m[1], 'class') !== (lang === 'vi' ? 'en' : 'vi'); }).map(function (m) { return m[2]; }).join(' · ');
+}
+function numbersIn(s) {   // "1 000" is a thousand in VI, "1,000" in EN; any other comma is the Vietnamese decimal comma
+  s = s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
+  return Array.from(plain(s).matchAll(/(?<![\d.])\d+(?:\.\d+)?/g), function (m) { return Number(m[0]); });
+}
+function right(q, lang) { return q.options.find(function (o) { return o.correct; }).text[lang]; }
+function questions(lesson) {
+  var all = lesson.steps.why.blocks.filter(function (b) { return b.question; }).map(function (b) { return b.question; }).concat(lesson.steps.practice.questions, lesson.steps.apply.questions), by = {};
+  all.forEach(function (q) { by[q.id] = q; });
+  return by;
+}
+/** Sorted numbers of a text; "9 giờ" and "9:00", "10 giờ 17 phút" and "10:17" are the same time. */
+function clocks(s) { return numbersIn(s.replace(/(\d+):00/g, '$1').replace(/(\d+):(\d\d)/g, '$1 h $2')).sort(function (a, b) { return a - b; }); }
+function wordCount(s) { return s.split(/\s+/).filter(function (x) { return /[\p{L}\d]/u.test(x); }).length; }
+/** One correct option at its fixed place, options all different, numbers equal in VI and EN, prompts and lines short. */
+function checkQuestions(lesson, places) {
+  var Q = questions(lesson);
+  Object.keys(places).forEach(function (id) {
+    var q = Q[id];
+    assert.deepEqual(q.options.map(function (o) { return !!o.correct; }), q.options.map(function (_, i) { return i === places[id]; }), id + ' correct place');
+    ['vi', 'en'].forEach(function (l) { assert.equal(new Set(q.options.map(function (o) { return o.text[l]; })).size, q.options.length, id + ' options differ'); });
+  });
+  Object.keys(Q).forEach(function (id) {
+    var q = Q[id];
+    assert.deepEqual(clocks(q.prompt.vi), clocks(q.prompt.en.replace(/\bzero\b/g, '0')), id + ' same numbers in VI and EN');
+    (q.options || []).forEach(function (o, i) { assert.deepEqual(clocks(o.text.vi), clocks(o.text.en), id + ' option ' + i); });
+    assert.ok(wordCount(q.prompt.vi) <= 45 && wordCount(q.prompt.en) <= 45, id + ' prompt ' + wordCount(q.prompt.vi) + '/' + wordCount(q.prompt.en));
+  });
+  lesson.steps.why.blocks.forEach(function (b) { (b.items || []).forEach(function (it) { assert.ok(wordCount(it.text.vi) <= 24 && wordCount(it.text.en) <= 26, 'chain line: ' + it.text.vi); }); });
+  return Q;
+}
+/** Correct option the only longest in at most half of the questions, the only shortest in at most a third, in each language. */
+function checkBalance(lesson) {
+  var Q = questions(lesson), qs = Object.keys(Q).map(function (k) { return Q[k]; }).filter(function (q) { return q.type === 'mcq'; });
+  ['vi', 'en'].forEach(function (l) {
+    var long = 0, short = 0;
+    qs.forEach(function (q) {
+      var len = right(q, l).length, rest = q.options.filter(function (o) { return !o.correct; }).map(function (o) { return o.text[l].length; });
+      if (rest.every(function (r) { return r < len; })) long++;
+      if (rest.every(function (r) { return r > len; })) short++;
+    });
+    assert.ok(long <= qs.length / 2 && short <= qs.length / 3, l + ' option lengths: longest ' + long + ', shortest ' + short + ' of ' + qs.length);
+  });
+}
+
+
+  return { checkRule91Svg, rule91Negatives, allSvgs, readLesson, checkQuestions, checkBalance };
+}());
+
+/* ============================================================ Rule 91: every figure and every main state of the widget */
+/** The widget's drawing as an svg string (nodes of the small DOM above). */
+const escXml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function markup(n) {
+  if (n.tag === '#text') return escXml(n.value);
+  const a = Object.keys(n.attrs).map((k) => ' ' + k + '="' + escXml(n.attrs[k]) + '"').join(''), inner = n.children.map(markup).join('');
+  return '<' + n.tag + a + (inner || n.tag === 'g' || n.tag === 'text' ? '>' + inner + '</' + n.tag + '>' : '/>');
+}
+const drawn = (w) => '<svg viewBox="' + w.svg().attrs.viewBox + '">' + w.svg().children.map(markup).join('') + '</svg>';
+
+test('Rule 91: the checker itself catches every kind of defect (four edges, size, overlap, strokes, language)', () => H.rule91Negatives());
+
+test('Rule 91: every figure of the lesson, VI and shared text >= 21, EN >= 18 at width 400, nothing cut, crossed or overlapping', () => {
+  const figs = H.allSvgs(H.readLesson().steps);
+  assert.ok(figs.length >= 28, String(figs.length));
+  figs.forEach(([p, svg]) => H.checkRule91Svg(svg, p));
+  // negative case on a real figure: the old place of the label "−5", crossed by the dashed line at −2
+  const x = /<text x="([\d.]+)" y="87"[^>]*>−5<\/text>/.exec(FIG.diff1); assert.ok(x);
+  assert.throws(() => H.checkRule91Svg(FIG.diff1.replace('x="' + x[1] + '" y="87"', 'x="164" y="87"'), 'neg'), /over a drawn line/);
+});
+
+test('Rule 91: the widget before, during and after the move, in both modes, for starts and results all over the scale', () => {
+  const w = mount(); let n = 0;
+  const look = (name) => { H.checkRule91Svg(drawn(w), name); n++; };
+  for (const mode of ['line', 'thermo']) for (const op of ['+', '-']) for (const a of [-8, -5, -1, 0, 4, 8]) for (const b of [-8, -3, 0, 1, 4, 8]) {
+    const end = m.result(a, op, b), name = [mode, a, op, b].join(' ');
+    w.press('mode', mode); setTo(w, 'start', a); w.press('op', op); setTo(w, 'b', b); look(name + ' before');
+    if (!m.inRange(end)) continue;
+    w.guessRight(); w.go(); w.frames(480); look(name + ' on the way'); w.frames(Math.abs(b) * 320 + 400); look(name + ' landed');
+  }
+  assert.ok(n > 250, String(n));
+});
+
+/* ============================================================ predictions: one book of first guesses for both modes */
+const guessValues = (w) => findAll(w.role('guess'), (n) => n.tag === 'button').map((b) => Number(b.attrs['data-value']));
+const set = (w, a, op, b) => { setTo(w, 'start', a); w.press('op', op); setTo(w, 'b', b); };
+const hop = (w, b) => { w.go(); w.frames(Math.abs(b) * 320 + 600); };
+/** Chooses a case, presses the guess button at a place (or the right one) and lets it run. */
+const play = (w, a, op, b, place) => {
+  set(w, a, op, b);
+  const btns = findAll(w.role('guess'), (n) => n.tag === 'button');
+  click(place === 'right' ? btns.find((x) => Number(x.attrs['data-value']) === m.result(a, op, b)) : place === 'wrong' ? btns.find((x) => Number(x.attrs['data-value']) !== m.result(a, op, b)) : btns[place]);
+  hop(w, b);
+};
+
+test('model: three different guesses for every case, the right one once and at place(); usual slips for the task examples', () => {
+  const spots = { same: new Set(), sub: new Set(), thermo: new Set(), other: new Set() };
+  for (const op of ['+', '-']) for (const a of RANGE) for (const b of RANGE) {
+    const g = Array.from(m.guesses(a, op, b)), r = op === '+' ? a + b : a - b, at = m.place(a, op, b);
+    assert.equal(g.length, 3); assert.equal(new Set(g).size, 3, [a, op, b] + ': ' + g);
+    assert.equal(g[at], r, [a, op, b].join(' ')); g.forEach((v) => assert.ok(Number.isInteger(v) && !Object.is(v, -0)));
+    spots[op === '+' && a < 0 && b < 0 ? 'same' : op === '-' && b < 0 ? 'sub' : op === '-' && b > 0 ? 'thermo' : 'other'].add(at);
+  }
+  // one and the same place can never win all the tasks, whatever cases are tried
+  assert.deepEqual(Array.from(spots.same).sort(), [1, 2]); assert.deepEqual(Array.from(spots.sub).sort(), [0, 2]);
+  assert.deepEqual(Array.from(spots.thermo).sort(), [0, 1]); assert.deepEqual(Array.from(spots.other).sort(), [0, 1, 2]);
+  const sorted = (a, op, b) => Array.from(m.guesses(a, op, b)).sort((x, y) => x - y);
+  assert.deepEqual(sorted(-2, '+', -6), [-8, 4, 8]); assert.deepEqual(sorted(-5, '+', 3), [-8, -2, 2]); assert.deepEqual(sorted(-5, '+', 8), [-3, 3, 13]);
+  assert.deepEqual(sorted(4, '-', -2), [-6, 2, 6]); assert.deepEqual(sorted(-1, '-', 4), [-5, 3, 5]); assert.deepEqual(sorted(2, '-', 5), [-7, -3, 3]);
+  // the examples in the task texts do not all have the right button in the same place
+  assert.ok(new Set([[-2, '+', -6], [-5, '+', 3], [-5, '+', 8], [4, '-', -2], [-1, '-', 4]].map((c) => m.place(...c))).size > 1);
+});
+
+test('widget: nothing gives the result away before the guess, in both modes', () => {
+  const w = mount();
+  for (const [mode, a, op, b] of [['line', -2, '+', -6], ['line', -5, '+', 8], ['line', 4, '-', -2], ['thermo', -1, '-', 4]]) {
+    w.press('mode', mode); set(w, a, op, b);
+    assert.ok(w.text('eq').endsWith('= ?')); assert.equal(w.text('readout'), '');
+    ['move-arrow', 'move-label', 'end-ring', 'hop'].forEach((r) => assert.equal(w.role(r), undefined, r));
+    const r = m.result(a, op, b);
+    assert.ok(!new RegExp('(?<![\\d−])' + F(r) + '(?!\\d)').test(w.text('msg').replace('từ −8 đến 8', '')), w.text('msg'));
+    if (mode === 'thermo') assert.equal(w.text('temp'), F(a) + ' °C', 'the thermometer still shows the start');
+    assert.equal(w.pressed('guess').length, 0);
+  }
+});
+
+test('widget: a missed case stays closed through a second press, Reset, the other mode and a second missed case; a right one elsewhere opens it', () => {
+  const w = mount();
+  play(w, -2, '+', -6, 'wrong'); const mine = w.pressed('guess');
+  const tryIt = (why) => { findAll(w.role('guess'), (n) => n.tag === 'button').forEach((b) => { assert.equal(b.attrs['aria-disabled'], 'true', why); click(b); }); assert.deepEqual(w.pressed('guess'), mine, why); hop(w, -6); assert.deepEqual(w.done, [], why); };
+  tryIt('second press');
+  click(w.role('reset')); assert.ok(w.text('msg').startsWith('Con đã đoán trường hợp này và chưa đúng.')); tryIt('Reset');
+  w.press('mode', 'thermo'); tryIt('thermometer'); w.press('mode', 'line'); tryIt('back to the line');
+  w.up('b'); w.down('b'); tryIt('one step away and back');
+  play(w, -3, '+', -4, 'wrong'); set(w, -2, '+', -6); tryIt('after a second missed case');
+  play(w, 3, '+', 4, 'right'); assert.deepEqual(w.done, []);           // any other case will do; 3 + 4 belongs to no task
+  set(w, -2, '+', -6); assert.deepEqual(w.pressed('guess'), []); assert.equal(w.text('msg'), 'Con được thử lại trường hợp này.You can try this case again.');
+  w.guessRight(); hop(w, -6); assert.deepEqual(w.done, ['same']);
+});
+
+test('widget: watching a case on the thermometer first does not help on the number line, and the other way round', () => {
+  const w = mount();
+  w.press('mode', 'thermo'); play(w, -2, '+', -6, 'wrong'); w.press('mode', 'line');
+  assert.equal(w.val('start'), -2); findAll(w.role('guess'), (n) => n.tag === 'button').forEach(click); hop(w, -6); assert.deepEqual(w.done, []);
+  const v = mount(); play(v, -1, '-', 4, 'wrong'); v.press('mode', 'thermo'); findAll(v.role('guess'), (n) => n.tag === 'button').forEach(click); hop(v, 4); assert.deepEqual(v.done, []);
+  // a right first guess counts only for the mode it was made in, and the child is told to choose other numbers
+  const u = mount(); play(u, -1, '-', 4, 'right'); u.press('mode', 'thermo'); assert.ok(u.text('msg').startsWith('Con đã đoán đúng trường hợp này rồi. Con chọn số khác'));
+  hop(u, 4); assert.deepEqual(u.done, []); play(u, 2, '-', 5, 'right'); assert.deepEqual(u.done, ['thermo']);
+});
+
+test('widget: "diff" needs one sum before 0 and one past 0, in any order; opposites and one kind twice are not enough', () => {
+  const w = mount();
+  play(w, -5, '+', 3, 'right'); play(w, -6, '+', 1, 'right'); play(w, 5, '+', -2, 'right'); assert.deepEqual(w.done, []);
+  play(w, -4, '+', 4, 'right'); assert.deepEqual(w.done, [], '(−4) + 4 stops at 0');
+  play(w, 3, '+', -8, 'wrong'); assert.deepEqual(w.done, []); play(w, 6, '+', -8, 'right'); assert.deepEqual(w.done, ['diff']);
+  const v = mount(); play(v, -4, '+', 4, 'right'); assert.ok(v.text('msg').includes('Lần này ếch dừng đúng ở 0.'));
+  play(v, -5, '+', 8, 'right'); assert.deepEqual(v.done, []); assert.ok(v.text('msg').includes('Còn một lần ếch chưa qua 0 nữa.')); play(v, -5, '+', 3, 'right'); assert.deepEqual(v.done, ['diff']);
+  assert.ok(!/Còn một lần/.test(v.text('msg')), 'nothing is missing any more');
+});
+
+test('widget: "thermo" counts a drop only: a rise from −5 °C does nothing, nor does adding a negative', () => {
+  const w = mount(); w.press('mode', 'thermo');
+  play(w, -5, '+', 3, 'right'); play(w, -1, '+', -4, 'right'); play(w, -3, '-', -4, 'right'); play(w, 7, '-', 3, 'right'); assert.deepEqual(w.done, []);
+  play(w, -1, '-', 4, 'right'); assert.deepEqual(w.done, ['thermo']);
+});
+
+test('widget: the message says whether the first guess was right and stays true when the case is played again', () => {
+  const w = mount();
+  play(w, -2, '+', -6, 'right'); const good = w.text('msg');
+  assert.ok(good.startsWith('Dự đoán của con đúng. Hai số âm:') && good.includes('Your prediction is right. Two negative numbers:'));
+  hop(w, -6); assert.equal(w.text('msg'), good); assert.deepEqual(w.done, ['same'], 'reported once');
+  play(w, 4, '-', -2, 'wrong'); const g = Number(w.pressed('guess')[0]), bad = w.text('msg');
+  assert.ok(bad.startsWith('Con đoán ' + F(g) + ', kết quả là 6.') && bad.includes('Con thử một trường hợp khác rồi hãy quay lại.') && bad.includes('You predicted ' + F(g) + '; the result is 6.') && bad.includes('Try another case, then come back.'));
+  hop(w, -2); assert.equal(w.text('msg'), bad);
+  // the old defect: one step away, back, then the right number: the message must never say "you predicted X, the result is X"
+  w.up('b'); w.down('b'); findAll(w.role('guess'), (n) => n.tag === 'button').forEach(click); hop(w, -2);
+  const mm = /Con đoán (−?\d+), kết quả là (−?\d+)/.exec(w.text('msg')); assert.ok(mm && mm[1] !== mm[2]);
+});
+
+test('widget: messages at the edges are true (0 + (−5), 3 − 0, 0 − 0, −4 + 4, 8 − 8, −8 + 8)', () => {
+  const w = mount();
+  [[0, '+', -5, 'Cộng với 0'], [3, '-', 0, 'Cộng với 0'], [0, '-', 0, 'Cộng với 0'], [-4, '+', 4, 'Tổng bằng 0'], [8, '-', 8, 'Tổng bằng 0'], [-8, '+', 8, 'Tổng bằng 0']].forEach(([a, op, b, say]) => {
+    play(w, a, op, b, 'right'); assert.equal(w.text('eq'), m.expr(a, op, b)); assert.ok(w.text('msg').startsWith('Dự đoán của con đúng.') && w.text('msg').includes(say), w.text('msg'));
+  });
+  assert.deepEqual(w.done, []);
+});
+
+test('widget: pressing by habit does not finish the tasks (same place always, and every fixed order of the three places)', () => {
+  const EX = [['line', -2, '+', -6], ['line', -5, '+', 3], ['line', -5, '+', 8], ['line', 4, '-', -2], ['thermo', -1, '-', 4]];
+  const MORE = [['line', -3, '+', -4], ['line', -1, '+', -2], ['line', 6, '+', -2], ['line', 2, '+', -7], ['line', -3, '-', -4], ['line', 1, '-', -5], ['thermo', 2, '-', 5], ['thermo', -3, '-', 2]];
+  const run = (places, cases) => { const w = mount(); let i = 0; cases.forEach(([mode, a, op, b]) => { w.press('mode', mode); play(w, a, op, b, places[i++ % places.length]); }); return w.done.length; };
+  for (const p of [0, 1, 2]) assert.ok(run([p], EX.concat(MORE, EX, MORE)) < 4, 'always place ' + p);
+  for (const o of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]) { assert.ok(run(o, EX) < 3, 'order ' + o); assert.ok(run(o, EX.concat(EX)) < 4, 'order ' + o + ', the examples twice'); }
+  // and the child who predicts right does finish with the examples of the tasks
+  const w = mount(); EX.forEach(([mode, a, op, b]) => { w.press('mode', mode); play(w, a, op, b, 'right'); }); assert.deepEqual(w.done, ['same', 'diff', 'sub', 'thermo']);
+});
+
+test('widget: never stuck - after many missed cases there is always an open one, and one right guess opens them all', () => {
+  const w = mount(), missed = [];
+  for (const a of [-3, -2, -1]) for (const b of [-4, -3, -2, -1]) { play(w, a, '+', b, 'wrong'); missed.push([a, b]); }
+  assert.deepEqual(w.done, []); play(w, 1, '+', 1, 'right');
+  missed.forEach(([a, b]) => { set(w, a, '+', b); assert.ok(w.text('msg').startsWith('Con được thử lại')); });
+  play(w, -1, '+', -2, 'right'); assert.deepEqual(w.done, ['same']);
+  let open = 0; for (const op of ['+', '-']) for (const a of RANGE) for (const b of RANGE) if (m.inRange(m.result(a, op, b))) open++;
+  assert.ok(open > 400, 'cases to choose from: ' + open);
+});
+
+test('widget: buttons are real, keep their element (keyboard focus) while they change, and sit in div.wk-seg with aria-pressed', () => {
+  const w = mount();
+  ['mode', 'op', 'guess'].forEach((r) => {
+    assert.ok(w.role(r).className.split(' ').includes('wk-seg')); assert.equal(w.role(r).attrs.role, 'group');
+    const before = findAll(w.role(r), (n) => n.tag === 'button'); assert.ok(before.length >= 2);
+    before.forEach((b) => { assert.equal(b.attrs.type, 'button'); assert.ok(['true', 'false'].includes(b.attrs['aria-pressed'])); assert.deepEqual(Object.keys(b.listeners), ['click']); });
+    click(before[1]); const after = findAll(w.role(r), (n) => n.tag === 'button');
+    assert.equal(after.length, before.length); after.forEach((b, i) => assert.equal(b, before[i], r + ' button ' + i + ' is the same element'));
+  });
+  // negative case: an event name with a capital letter would never fire
+  const env = load({}); env.ctx.document = fakeDocument(); ['js/i18n.js', 'js/svg.js', 'js/components.js'].forEach((f) => env.run(f));
+  let hits = 0; click(env.ctx.KL.ui.h('button', { onclick: () => hits++ })); assert.equal(hits, 1); click(env.ctx.KL.ui.h('button', { onClick: () => hits++ })); assert.equal(hits, 1);
+});
+
+/* ============================================================ questions: nothing gives an answer away */
+test('questions: no wrong feedback, hint, picture or alt text of a question prints its answer', () => {
+  const NUMS = { 'c-diff': [F(-12)], 'c-sub': ['7'], 'p-calc-add': [F(-6)], 'p-calc-sub': [F(-15), '15'], 'a-sub': [F(-210), '210'], 'a-fridge': ['22'], 'p-err-add': [F(-20), F(-16)], 'p-err-sub': ['11'] };
+  const has = (s, x) => new RegExp('(?<![\\d−])' + x + '(?!\\d)').test(s.replace(/−22/g, x === '22' ? '' : '−22'));
+  assert.ok(has('ra −12.', F(-12)) && !has('ra −120', F(-12)) && !has('ra −12', '12'));
+  Object.keys(NUMS).forEach((id) => {
+    const q = Q[id], texts = [];
+    (q.options || []).filter((o) => !o.correct).forEach((o) => texts.push(o.feedback));
+    (q.commonErrors || []).forEach((e) => texts.push(e.feedback)); if (q.wrongFeedback) texts.push(q.wrongFeedback);
+    if (q.figure) { texts.push(q.figure.alt); const t = textsOf(q.figure.svg).map((x) => x.content).join(' | '); texts.push({ vi: t, en: t }); }
+    assert.ok(texts.length >= 2, id);
+    texts.forEach((t) => ['vi', 'en'].forEach((l) => NUMS[id].forEach((x) => assert.ok(!has(t[l], x), id + ' tells ' + x + ': ' + t[l]))));
+  });
+  // the answers in words
+  Q['a-shop'].options.slice(1).forEach((o) => assert.ok(!/nên tổng là lỗ|overall it is a loss|= 3|= −3/.test(o.feedback.vi + o.feedback.en)));
+  Q['c-compare'].options.slice(1).forEach((o) => assert.ok(!/−9 nhỏ hơn|−6 lớn hơn|smaller|−6 nằm|−6 is/.test(o.feedback.vi + o.feedback.en)));
+  Q['p-whatif'].options.slice(1).forEach((o) => assert.ok(!/chưa chắc|tuỳ|depends|3|−1,/.test(o.feedback.vi + o.feedback.en)));
+});
+
+test('questions: length of the right option gives nothing away; prompts and chain lines stay short', () => {
+  const L = H.readLesson(); H.checkBalance(L);
+  const mcq = Object.keys(Q).filter((id) => Q[id].type === 'mcq'); assert.equal(mcq.length, 9);
+  H.checkQuestions(L, Object.fromEntries(mcq.map((id) => [id, 0])));
+  allQ.forEach((q) => assert.ok(q.prompt.vi.split(/\s+/).length <= 40, q.id));
+});
+
+/** Calculations with two whole numbers written with their result in a text, as unordered pairs of sizes: "5 − (−2)" and "(−2) + 5" are both "2,5". */
+function pairsIn(s) {
+  const out = new Set(); s = s.replace(/\s+/g, ' ');
+  for (let i = 0; i < s.length; i++) { const mm = /^\(?−?(\d+)\)? [+−] \(?−?(\d+)\)? =/.exec(s.slice(i)); if (mm && !/[\d(−]$|[+−] $/.test(s.slice(0, i))) out.add([+mm[1], +mm[2]].sort((x, y) => x - y).join(',')); }
+  return out;
+}
+test('questions: no calculation of a question was worked out before it, and no two questions share one (own pairs of numbers)', () => {
+  assert.deepEqual(Array.from(pairsIn('5 − (−2) = 5 + 2; (−15) + 9 = −6; 6 − 9 first; 14 + 6 − 9 = 11')).sort(), ['2,5', '9,15']);
+  const OWN = { 'c-diff': [7, -19], 'c-sub': [5, -2], 'p-calc-add': [-15, 9], 'p-calc-sub': [-7, 8], 'a-sub': [-150, 60], 'a-fridge': [4, -18], 'a-shop': [6, -9], 'a-lift': [-2, 5], 'p-err-add': [-11, -9], 'p-err-sub': [14, -6], 'c-compare': [-9, -6] };
+  const key = (p) => p.map(Math.abs).sort((x, y) => x - y).join(',');
+  const words = (o) => { const out = []; (function walk(x) { if (typeof x === 'string') out.push(x.startsWith('<svg') ? textsOf(x).map((t) => t.content).join(' | ') : x); else if (x && typeof x === 'object') Object.keys(x).forEach((k) => walk(x[k])); })(o); return out.join(' | '); };
+  // the teaching part without its check questions, the tasks with what the widget says for their examples
+  const w = mount(), said = [];
+  for (const [mode, a, op, b] of [['line', -2, '+', -6], ['line', -5, '+', 3], ['line', -5, '+', 8], ['line', 4, '-', -2], ['thermo', -1, '-', 4]]) { w.press('mode', mode); play(w, a, op, b, 'right'); said.push(w.text('eq') + ' | ' + w.text('msg')); }
+  const taught = pairsIn([words(steps.hook), words(steps.explore), said.join(' | '), words(B.filter((b) => b.type !== 'check')), words(steps.summary)].join(' | '));
+  assert.ok(taught.has('2,6') && taught.has('3,5') && taught.has('2,4') && taught.has('1,4'), 'the search finds the worked examples');
+  Object.keys(OWN).forEach((id) => assert.ok(!taught.has(key(OWN[id])), id + ' was worked out in the teaching part'));
+  const SAME = 'c-sub,a-lift';            // 5 − (−2) = 7 and (−2) + 5 = 3: same sizes since the first version, but another operation and another answer
+  Object.keys(OWN).forEach((id) => allQ.forEach((q) => {
+    if (q.id === id || SAME === [q.id, id].join(',') || SAME === [id, q.id].join(',')) return;
+    if (id === 'c-compare' && q.id === 'a-shop') return;      // only compared there, never added
+    assert.ok(!pairsIn(words(q)).has(key(OWN[id])), id + ' is worked out in ' + q.id);
+  }));
+  assert.ok(!pairsIn(words(Q['p-whatif'])).has('2,5'), 'p-whatif does not work out the lift, (−2) + 5');
+});
+
+test('questions: the right option of p-whatif is not a sentence read before', () => {
+  const o = Q['p-whatif'].options[0].text, taught = JSON.stringify([steps.explore, B, steps.summary]);
+  assert.ok(!taught.includes(o.vi) && !taught.includes(o.en)); assert.ok(!/chưa chắc|not always|tuỳ/i.test(taught));
+  assert.ok(taught.includes('nên ếch đi sang phải'), 'what is taught, the direction, is now only a wrong option\'s half-truth');
+  assert.ok(Q['p-whatif'].options[1].text.vi.includes('sang phải') && !Q['p-whatif'].options[1].correct);
 });

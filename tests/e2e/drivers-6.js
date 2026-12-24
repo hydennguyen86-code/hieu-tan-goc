@@ -77,52 +77,79 @@ D['m6-divisibility'] = async function (page) {
 };
 
 D['m6-integers'] = async function (page) {
-  const jump = async () => { await tap(page, '[data-role="go"]'); await page.waitForTimeout(200); await enabled(page, '[data-role="go"]'); };
-  // start −3, add, −4: two negatives
+  // each case: predict first (the first guess counts), then jump; the comparison chip appears when the frog has landed
+  const jump = async (guess) => {
+    await pick(page, 'guess', guess);
+    await tap(page, '[data-role="go"]');
+    await page.locator(EX + '[data-role="cmp"]').waitFor({ timeout: 8000 });
+  };
+  // two negatives: (−2) + (−6)
   await tap(page, '[data-role="reset"]');
-  await jump();
-  // (−5) + 3: start −3 -> −5, second −4 -> 3
-  await taps(page, '[data-role="start-down"]', 2);
-  await taps(page, '[data-role="b-up"]', 7);
-  await jump();
-  // 4 − (−3): start −5 -> 4, subtract, second 3 -> −3
+  await jump('-8');
+  // different signs: (−5) + 3 stops before 0, (−5) + 8 goes past 0
+  await taps(page, '[data-role="start-down"]', 3);
+  await taps(page, '[data-role="b-up"]', 9);
+  await jump('-2');
+  await taps(page, '[data-role="b-up"]', 5);
+  await jump('3');
+  // 4 − (−2)
   await taps(page, '[data-role="start-up"]', 9);
   await pick(page, 'op', '-');
-  await taps(page, '[data-role="b-down"]', 6);
-  await jump();
-  // thermometer: −2 °C, drop 4 °C
+  await taps(page, '[data-role="b-down"]', 10);
+  await jump('6');
+  // thermometer: −1 °C drops by 4 °C
   await pick(page, 'mode', 'thermo');
-  await taps(page, '[data-role="start-down"]', 6);
+  await taps(page, '[data-role="start-down"]', 5);
   await pick(page, 'op', '-');
-  await taps(page, '[data-role="b-up"]', 7);
-  await jump();
+  await taps(page, '[data-role="b-up"]', 6);
+  await jump('-5');
   await waitAll(page, 'm6-integers', ['same', 'diff', 'sub', 'thermo']);
 };
 
 D['m6-symmetry'] = async function (page) {
-  const fold = async (n) => { await tap(page, '[data-role="lines"] button[data-line="' + n + '"]'); await page.locator(EX + '[data-role="lines"] button[data-line="' + n + '"][data-ok]').waitFor({ timeout: 5000 }); };
-  const turn = async () => { await tap(page, '[data-role="turn"]'); await page.locator(EX + '[data-role="center"]').waitFor({ timeout: 5000 }); };
+  // predict first (yes = fits, no = does not fit), then fold over line n or do the half-turn
+  const guess = (g) => tap(page, '[data-role="guess"] [data-guess="' + g + '"]');
+  const fold = async (n, g) => { await guess(g); await tap(page, '[data-role="lines"] button[data-line="' + n + '"]'); await page.locator(EX + '[data-role="lines"] button[data-line="' + n + '"][data-ok]').waitFor({ timeout: 5000 }); };
+  const turn = async (g) => { await guess(g); await tap(page, '[data-role="turn"]'); await page.locator(EX + '[data-role="center"]').waitFor({ timeout: 5000 }); };
+  // rectangle: one middle line fits, one diagonal does not
   await tap(page, '[data-role="shapes"] [data-shape="rect"]');
-  for (const n of ['1', '2', '3', '4']) await fold(n);
+  await fold('1', 'yes'); await fold('3', 'no');
+  // square: all four lines fit
   await tap(page, '[data-role="shapes"] [data-shape="square"]');
-  for (const n of ['1', '2', '3', '4']) await fold(n);
+  for (const n of ['1', '2', '3', '4']) await fold(n, 'yes');
+  // parallelogram and N: two folds that do not fit, then the half-turn that fits
   await tap(page, '[data-role="shapes"] [data-shape="para"]');
-  await fold('1'); await turn();
+  await fold('1', 'no'); await fold('2', 'no'); await turn('yes');
   await tap(page, '[data-role="letters"] [data-shape="N"]');
-  await fold('1'); await turn();
+  await fold('1', 'no'); await fold('2', 'no'); await turn('yes');
   await waitAll(page, 'm6-symmetry', ['rectdiag', 'square-4', 'para', 'letter-n']);
 };
 
+// m6-percent: predict first, then check. A missed case opens again only after another case was right first time.
 D['m6-percent'] = async function (page) {
-  // 10% -> 20% -> 25%, then a = 80
+  // grid: 10% -> 25% of 100; a wrong first guess locks the case, 25% of 60 right first time opens it again
   await tap(page, '[data-role="m-plus10"]');
   await taps(page, '[data-role="m-plus1"]', 5);
+  await pick(page, 'grid-guess', 'gt');
+  await tap(page, '[data-role="grid-check"]');
+  await pick(page, 'whole', '60');
+  await pick(page, 'grid-guess', 'lt');
+  await tap(page, '[data-role="grid-check"]');
+  await waitTask(page, 'of');
+  await pick(page, 'whole', '100');
+  await pick(page, 'grid-guess', 'lt');
+  await tap(page, '[data-role="grid-check"]');
   await waitTask(page, 'grid');
-  await pick(page, 'whole', '80');
+  // sale: 100 000 dong, 20% off, 80 000 left to pay; then back up 20%, lower than the old price
   await pick(page, 'mode', 'sale');
   await pick(page, 'price', '100000');
   await pick(page, 'off', '20');
+  await pick(page, 'sale-guess', '80000');
+  await tap(page, '[data-role="sale-check"]');
+  await waitTask(page, 'sale');
   await tap(page, '[data-role="raise"]');
+  await pick(page, 'sale-guess', 'lt');
+  await tap(page, '[data-role="sale-check"]');
   await waitAll(page, 'm6-percent', ['grid', 'of', 'sale', 'back']);
 };
 
@@ -385,6 +412,33 @@ D['m6-primes'] = async function (page) {
   for (const p of [5, 3, 2]) await tap(page, '[data-role="primes"] [data-p="' + p + '"]');
   await tap(page, '[data-role="tree-close"]');
   await waitAll(page, 'm6-primes', ['sieve-2', 'sieve-all', 'tree-60', 'tree-again']);
+};
+
+// m6-fractions: predict first, then check. Guess buttons carry data-guess: A, B, same, short, long, left, right.
+D['m6-fractions'] = async function (page) {
+  const guess = (role, value) => tap(page, '[data-role="' + role + '"] [data-guess="' + value + '"]');
+  // 2/5 and 4/10: equal
+  await tap(page, '[data-role="preset-0"]');
+  await guess('guess', 'same');
+  await tap(page, '[data-role="check"]');
+  await waitTask(page, 'equal');
+  // simplify 4/10: the top alone gets shorter, top and bottom stay the same
+  await tap(page, '[data-role="reduce-B"]');
+  await guess('guess-top', 'short');
+  await guess('guess-both', 'same');
+  await tap(page, '[data-role="check"]');
+  await waitTask(page, 'reduce');
+  // 2/3 and 2/5: same top, A is longer
+  await tap(page, '[data-role="preset-1"]');
+  await guess('guess', 'A');
+  await tap(page, '[data-role="check"]');
+  await waitTask(page, 'same-num');
+  // 2/3 times −1: the top alone goes to the left of 0, top and bottom stay the same
+  await tap(page, '[data-role="negate-A"]');
+  await guess('guess-top', 'left');
+  await guess('guess-both', 'same');
+  await tap(page, '[data-role="check"]');
+  await waitAll(page, 'm6-fractions', ['equal', 'reduce', 'same-num', 'sign']);
 };
 
 module.exports = D;
