@@ -275,13 +275,13 @@
             explain: { vi: 'Vạch 0 phải ở mặt đáy bên trong. Dán thấp hơn thì đáy chai cũng bị tính là mưa.', en: 'Zero belongs at the inside bottom. Set it lower and the base is counted as rain.' } },
 
           { id: 's3rg-p4', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Tuần trước vườn trường được 36 mm nước mưa, tuần này chỉ được 19 mm (giả sử). Cần tưới thêm bao nhiêu mm để vườn đủ nước như tuần trước?', en: 'Last week the school garden got 36 mm of rain, this week only 19 mm (assumed). How many mm must be added to match last week?' },
+            prompt: { vi: 'Tuần này vườn trường được 19 mm nước mưa (giả sử). Bác bảo vệ muốn nước mưa và nước tưới cộng lại bằng 36 mm. Bác cần tưới thêm bao nhiêu mm?', en: 'This week the school garden got 19 mm of rain (assumed). The caretaker wants rain and watering together to make 36 mm. How many mm of water must be added?' },
             answer: 17, tolerance: 0, unit: { vi: 'mm', en: 'mm' },
             commonErrors: [
               { value: 27, feedback: { vi: 'Con xem lại phép trừ có nhớ ở hàng chục.', en: 'Check the borrowing in the tens place.' } },
-              { value: 55, feedback: { vi: '55 là cả hai tuần cộng lại. Đề hỏi phần còn thiếu.', en: '55 is both weeks together. The question asks for the gap.' } }
+              { value: 55, feedback: { vi: '55 là 36 cộng 19. Đề hỏi phần còn thiếu để đủ 36 mm.', en: '55 is 36 plus 19. The question asks for the gap up to 36 mm.' } }
             ],
-            wrongFeedback: { vi: 'Tuần này còn kém tuần trước bao nhiêu mm?', en: 'How many mm is this week short of last week?' },
+            wrongFeedback: { vi: 'Đã có 19 mm, còn thiếu bao nhiêu mm nữa thì đủ 36 mm?', en: 'There are 19 mm already. How many more make 36 mm?' },
             explain: { vi: '36 − 19 = 17 (mm).', en: '36 − 19 = 17 mm.' } },
 
           { id: 's3rg-p5', type: 'mcq', kind: 'what-if',
