@@ -126,29 +126,31 @@ test('the hook draws 3 and 4 ducks at the left pond, then 4 and 3 at the right p
   }
 });
 
-test('the adding chain shows three ducks and four arriving, then seven together', () => {
+test('the adding chain shows six ducks and three arriving, then nine together', () => {
   const { svg, text } = adding[0];
   const ducks = objects(svg, 'duck').length;
   const coming = objects(svg, 'coming').length;
-  assert.deepEqual([ducks - coming, coming], [3, 4]);
+  assert.deepEqual([ducks - coming, coming], [6, 3]);
   assert.deepEqual(numerals(text.vi), [ducks - coming, coming]);
   const together = objects(adding[1].svg, 'duck').length;
   assert.equal(together, ducks);
   assert.equal(objects(adding[1].svg, 'coming').length, 0);
   assert.deepEqual(numerals(adding[1].text.vi), [ducks - coming, coming, together]);
+  assert.equal(objects(adding[2].svg, 'duck').length, 9, 'count-on figure draws 6 + 3 ducks');
+  assert.equal(objects(adding[2].svg, 'coming').length, 3, 'count-on figure marks 3 arriving ducks');
 });
 
-test('the subtracting chain shows two of seven balloons going away, five left, then five plus two', () => {
+test('the subtracting chain shows one of three balloons going away, two left, then two plus one', () => {
   const [away, left, check] = subtracting;
   const total = objects(away.svg, 'balloon').length;
   const removed = objects(away.svg, 'away').length;
-  assert.deepEqual([total, removed], [7, 2]);
+  assert.deepEqual([total, removed], [3, 1]);
   assert.deepEqual(numerals(away.text.vi), [total, removed]);
   const remaining = objects(left.svg, 'balloon').length;
   assert.equal(remaining, total - removed);
   assert.equal(objects(left.svg, 'away').length, 0);
   const checkBalloons = objects(check.svg, 'balloon');
-  const checkLeft = checkBalloons.filter(balloon => ellipseX(check.svg, balloon) < 225).length;
+  const checkLeft = checkBalloons.filter(balloon => ellipseX(check.svg, balloon) < 188).length;
   assert.deepEqual([checkLeft, checkBalloons.length - checkLeft], [remaining, removed]);
   assert.deepEqual(numerals(check.text.vi), [remaining, removed, total]);
 });
@@ -177,23 +179,24 @@ test('a-bus draws five people on the bus and three getting on', () => {
   assert.deepEqual(numerals(options.find(option => option.correct).text.vi), [total]);
 });
 
-test('p-swap-sub draws three apples and p-plus-zero draws six fish', () => {
+test('p-swap-sub draws three apples and p-plus-zero draws six fish and an empty bucket', () => {
   const apples = questionsById.get('p-swap-sub');
   assert.equal(objects(apples.figure.svg, 'apple').length, numerals(apples.prompt.vi)[0]);
   assert.equal(objects(apples.figure.svg, 'apple').length, 3);
   const fish = questionsById.get('p-plus-zero');
   const count = objects(fish.figure.svg, 'fish').length;
   assert.equal(count, 6);
+  assert.equal(objects(fish.figure.svg, 'bucket').length, 1);
   assert.deepEqual(numerals(fish.prompt.vi), [count, 0]);
   assert.deepEqual(numerals(fish.options.find(option => option.correct).text.vi), [count]);
 });
 
-test('p-equals draws seven dots on one side and groups of three and four on the other', () => {
+test('p-equals draws nine dots on one side and groups of six and three on the other', () => {
   const { figure, prompt } = questionsById.get('p-equals');
-  const groups = ['seven', 'three', 'four'].map(kind => objects(figure.svg, kind).length);
-  assert.deepEqual(groups, [7, 3, 4]);
+  const groups = ['nine', 'six', 'three'].map(kind => objects(figure.svg, kind).length);
+  assert.deepEqual(groups, [9, 6, 3]);
   assert.deepEqual(numerals(prompt.vi), groups);
-  assert.equal(objects(figure.svg, 'dot').length, 14);
+  assert.equal(objects(figure.svg, 'dot').length, 18);
   assert.equal(groups[0], groups[1] + groups[2]);
 });
 
@@ -201,11 +204,11 @@ test('the commutative and equality pictures preserve each group of dots', () => 
   const swap = objects(family[0].svg, 'dot');
   const top = swap.filter(([tag]) => Number(attr(tag, 'cy')) < 100);
   const bottom = swap.filter(([tag]) => Number(attr(tag, 'cy')) > 100);
-  const countLeft = row => row.filter(([tag]) => Number(attr(tag, 'cx')) < 120).length;
-  assert.deepEqual([countLeft(top), top.length - countLeft(top)], [3, 4]);
-  assert.deepEqual([countLeft(bottom), bottom.length - countLeft(bottom)], [4, 3]);
+  const countLeft = row => row.filter(([tag]) => Number(attr(tag, 'cx')) < 100).length;
+  assert.deepEqual([countLeft(top), top.length - countLeft(top)], [1, 2]);
+  assert.deepEqual([countLeft(bottom), bottom.length - countLeft(bottom)], [2, 1]);
   const { svg } = family[2];
-  assert.deepEqual(['left', 'right'].map(kind => objects(svg, kind).length), [7, 7]);
+  assert.deepEqual(['left', 'right'].map(kind => objects(svg, kind).length), [3, 3]);
 });
 
 test('number-line figures draw one arc per step, joining the stated start and landings', () => {
@@ -219,7 +222,7 @@ test('number-line figures draw one arc per step, joining the stated start and la
     ['w-hop', hopQuestion.figure.svg, [start, 6, 7]],
     ['count-on chain', adding[2].svg, [countOnStart, ...countOnLandings]],
     ['count-on key point', keyPoint.svg, [keyPointStart, ...keyPointLandings]],
-    ['summary number line', summary.figure.svg, [4, 5, 6]]
+    ['summary number line', summary.figure.svg, [1, 2, 3]]
   ]) {
     const arcs = withClass(svg, 'hop');
     assert.equal(arcs.length, label === 'w-hop' ? steps : stops.length - 1, label);
@@ -303,13 +306,14 @@ test('worked subtraction checks use the label Thử lại: before their inverse 
   const label = /Thử lại:\s*(\d+)\s*\+\s*(\d+)\s*=\s*(\d+)/;
   const sweets = questionsById.get('a-sweets');
   for (const [text, expected] of [
-    [subtracting[2].text.vi, [5, 2, 7]],
-    ...Array.from(sweets.options, option => [option.feedback.vi, [5, 4, 9]])
+    [subtracting[2].text.vi, [2, 1, 3]],
+    [sweets.options.find(o => o.correct).feedback.vi, [5, 4, 9]]
   ]) {
     const match = text.match(label);
     assert.ok(match, text);
     assert.deepEqual(match.slice(1).map(Number), expected);
   }
+  assert.deepEqual(numerals(sweets.options.find(o => !o.correct).feedback.vi), [], 'wrong feedback does not leak answer');
   for (const [path, entry] of lessonEntries(lesson)) {
     if (typeof entry.vi !== 'string') continue;
     for (const match of entry.vi.matchAll(/Thử lại/g)) {
@@ -324,4 +328,196 @@ test('the pending textbook reference and the link to the number-bonds prerequisi
   assert.deepEqual(Array.from(node.prerequisites), ['m1-part-whole']);
   for (const prerequisite of node.prerequisites) assert.ok(summary.links.some(link => link.lesson === prerequisite));
   assert.ok([...practice.questions, ...apply.questions].some(question => question.kind === 'connect'));
+});
+
+test('version is bumped to 2 and p-family hides the missing part with a question mark', () => {
+  assert.equal(lesson.version, 2);
+  const pFamily = questionsById.get('p-family');
+  const texts = [...pFamily.figure.svg.matchAll(/<text\b[^>]*>([^<]+)<\/text>/g)].map(([, t]) => t.trim());
+  assert.ok(texts.includes('?'), 'p-family bond hides 4 with ?');
+  assert.ok(!texts.includes('4'), 'p-family figure does not print answer 4');
+});
+
+function makeFakeDom() {
+  function makeNode(tag) {
+    const classes = new Set();
+    const el = {
+      tagName: tag.toUpperCase(),
+      attrs: {},
+      children: [],
+      listeners: {},
+      className: '',
+      classList: {
+        add(c) { classes.add(c); el.className = [...classes].join(' '); },
+        remove(c) { classes.delete(c); el.className = [...classes].join(' '); },
+        contains(c) { return classes.has(c); }
+      },
+      textContent: '',
+      hidden: false,
+      disabled: false,
+      _innerHTML: '',
+      setAttribute(k, v) {
+        this.attrs[k] = String(v);
+        if (k === 'class') {
+          classes.clear();
+          for (const c of String(v).split(/\s+/).filter(Boolean)) classes.add(c);
+          this.className = String(v);
+        }
+      },
+      getAttribute(k) { return this.attrs[k] ?? null; },
+      appendChild(c) { if (c) this.children.push(c); return c; },
+      addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
+      click() {
+        if (this.disabled) return;
+        for (const fn of (this.listeners.click || [])) fn({ preventDefault() {}, target: this });
+      },
+      querySelectorAll(sel) {
+        const out = [];
+        const walk = n => {
+          if (!n || typeof n !== 'object') return;
+          if (sel.startsWith('.')) {
+            if ((n.className || '').split(/\s+/).includes(sel.slice(1))) out.push(n);
+          } else if (sel.startsWith('[data-')) {
+            const m = sel.match(/\[(data-[\w-]+)="?([^"\]]+)"?\]/);
+            if (m && n.attrs?.[m[1]] === m[2]) out.push(n);
+          }
+          for (const c of (n.children || [])) walk(c);
+        };
+        walk(this);
+        return out;
+      },
+      querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+    };
+    Object.defineProperty(el, 'innerHTML', {
+      get() { return this._innerHTML; },
+      set(html) { this._innerHTML = String(html); }
+    });
+    return el;
+  }
+  return {
+    document: {
+      head: makeNode('head'),
+      createElement(t) { return makeNode(t); },
+      createElementNS(_ns, t) { return makeNode(t); },
+      createTextNode(t) { return { nodeType: 3, textContent: String(t) }; },
+      getElementById() { return null; }
+    },
+    makeNode
+  };
+}
+
+test('number-line widget DOM tasks complete only on real actions', () => {
+  const dom = makeFakeDom();
+  const prevDoc = globalThis.document;
+  const prevUi = KL.ui;
+  const prevSvgCreate = KL.svg.create;
+  globalThis.document = dom.document;
+  function fakeH(tagSpec, attrs, children) {
+    const parts = tagSpec.split('.');
+    const el = dom.makeNode(parts[0] || 'div');
+    if (parts.length > 1) el.setAttribute('class', parts.slice(1).join(' '));
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === 'text') el.textContent = String(v);
+        else if (k === 'hidden') el.hidden = !!v;
+        else if (k.startsWith('on') && k === k.toLowerCase() && typeof v === 'function') el.addEventListener(k.slice(2), v);
+        else if (v != null && v !== false) el.setAttribute(k, String(v));
+      }
+    }
+    const list = Array.isArray(children) ? children : (children != null ? [children] : []);
+    for (const c of list) el.appendChild(typeof c === 'string' ? dom.document.createTextNode(c) : c);
+    return el;
+  }
+  KL.ui = {
+    h: fakeH,
+    bi: obj => fakeH('span', { text: obj?.vi || '' }),
+    clear: el => { el.children = []; el.textContent = ''; return el; },
+    addStyle: () => {}
+  };
+  KL.svg.create = (w, h) => { const s = dom.makeNode('svg'); s.setAttribute('viewBox', `0 0 ${w} ${h}`); return s; };
+  try {
+    const host = dom.makeNode('div');
+    const done = new Set();
+    KL.widgets[id + '/number-line'](host, { done: k => done.add(k) });
+    assert.equal(done.size, 0, 'no task done before clicking');
+
+    const board = host.querySelector('[data-role="nl-board"]');
+    assert.equal(board.getAttribute('data-expr'), '6 + 3 = ?', 'starts at 6 + 3');
+
+    const go = host.querySelector('[data-role="go"]');
+    const opSub = host.querySelector('[data-role="op-sub"]');
+    const aMinus = host.querySelector('[data-role="a-minus"]');
+    const bMinus = host.querySelector('[data-role="b-minus"]');
+    const bPlus = host.querySelector('[data-role="b-plus"]');
+    const vFrame = host.querySelector('[data-role="view-frame"]');
+
+    // switching to frame without pressing Hop does NOT complete frame
+    vFrame.click();
+    assert.equal(done.size, 0);
+
+    // press Hop in frame mode -> add + frame
+    go.click();
+    assert.equal(done.has('add'), true);
+    assert.equal(done.has('frame'), true);
+    assert.equal(done.has('sub'), false);
+
+    // switch to subtraction 6 - 3 -> sub
+    opSub.click();
+    go.click();
+    assert.equal(done.has('sub'), true);
+    assert.equal(done.has('zero'), false);
+
+    // reduce b to 0 -> zero
+    bMinus.click(); bMinus.click(); bMinus.click();
+    go.click();
+    assert.equal(done.has('zero'), true);
+    assert.equal(done.has('too-big'), false);
+
+    // set a=2, b=5 -> too-big
+    for (let i = 0; i < 4; i++) aMinus.click();
+    for (let i = 0; i < 5; i++) bPlus.click();
+    go.click();
+    assert.equal(done.has('too-big'), true);
+  } finally {
+    globalThis.document = prevDoc;
+    KL.ui = prevUi;
+    KL.svg.create = prevSvgCreate;
+  }
+});
+
+function checkSvgBounds(svg, label) {
+  const vb = svg.match(/viewBox="([^"]+)"/)?.[1]?.split(/\s+/).map(Number);
+  if (!vb || vb.length !== 4) return [];
+  const [vx, vy, vw, vh] = vb;
+  const issues = [];
+  for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const a = ' ' + m[1];
+    const txt = m[2].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (!txt) continue;
+    const x = Number(a.match(/\sx="([^"]+)"/)?.[1]);
+    const y = Number(a.match(/\sy="([^"]+)"/)?.[1]);
+    const size = Number(a.match(/\sfont-size="([^"]+)"/)?.[1] || 16);
+    const anchor = a.match(/\stext-anchor="([^"]+)"/)?.[1] || 'start';
+    const cls = a.match(/\sclass="([^"]+)"/)?.[1] || '';
+    if (size < 18) issues.push(`${label}: "${txt}" font-size ${size} < 18`);
+    if (cls.includes('vi') && size < 22) issues.push(`${label}: "${txt}" vi font-size ${size} < 22`);
+    const estW = txt.length * 0.55 * size;
+    const left = anchor === 'middle' ? x - estW / 2 : anchor === 'end' ? x - estW : x;
+    const right = left + estW;
+    const top = y - size * 0.85;
+    const bottom = y + size * 0.2;
+    if (left < vx + 2 || right > vx + vw - 2) issues.push(`${label}: "${txt}" horizontal overflow [${left.toFixed(1)}, ${right.toFixed(1)}] in [${vx}, ${vx + vw}]`);
+    if (top < vy + 2 || bottom > vy + vh - 2) issues.push(`${label}: "${txt}" vertical overflow [${top.toFixed(1)}, ${bottom.toFixed(1)}] in [${vy}, ${vy + vh}]`);
+  }
+  return issues;
+}
+
+test('rule 91: all SVG labels fit all four edges and respect minimum font sizes', () => {
+  const overflowSample = '<svg viewBox="0 0 400 100"><text x="390" y="50" text-anchor="middle" font-size="26" class="vi">chữ tràn mép phải</text></svg>';
+  assert.ok(checkSvgBounds(overflowSample, 'self-test').length > 0, 'self-test must catch overflow');
+  const issues = [];
+  for (const [path, entry] of lessonEntries(lesson)) {
+    if (typeof entry.svg === 'string') issues.push(...checkSvgBounds(entry.svg, path));
+  }
+  assert.deepEqual(issues, []);
 });

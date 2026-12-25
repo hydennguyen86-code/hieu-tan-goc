@@ -48,15 +48,15 @@
       '.nl-row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center}.nl .wk-btn{min-height:56px;font-size:1.1rem;font-weight:800;min-width:3.5rem}' +
       '.nl-views .wk-btn[aria-pressed="true"],.nl-ops .wk-btn[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}' +
       '.nl-n{font-size:2.2rem;font-weight:900;min-width:2.4rem;text-align:center}.nl-sum{font-size:2.4rem;font-weight:900;text-align:center;line-height:1.1}.nl-go{min-width:8rem!important}');
-    var st = { view: 'line', a: 4, op: '+', b: 3, result: null, refused: null };
+    var st = { view: 'line', a: 6, op: '+', b: 3, result: null, refused: null };
     var wrap = h('div.nl'), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'nl-msg' });
     function say(x) { KL.ui.clear(msg).appendChild(bi(x)); if (KL.speak) KL.speak.say(x); }
     var svg = S.create(model.W, model.H, { alt: { vi: 'Tia số từ 0 đến 10 và con ếch', en: 'A number line from 0 to 10 and a frog' } });
     svg.setAttribute('data-role', 'nl-board');
 
-    function btn(text, role, label, onClick) {
+    function btn(text, role, label, handler) {
       var b = h('button.wk-btn', { type: 'button', 'data-role': role, 'aria-label': label ? KL.i18n.plain(label) : null }, typeof text === 'string' ? h('span', { text: text }) : bi(text));
-      b.addEventListener('click', onClick);
+      b.addEventListener('click', handler);
       return b;
     }
     var vLine = btn({ vi: 'Tia số', en: 'Number line' }, 'view-line', null, function () { st.view = 'line'; draw(); });
@@ -133,9 +133,9 @@
       if (r == null) {
         st.result = null; st.refused = st.op === '−'; draw();
         if (st.op === '−') {
-          say({ vi: 'Có ' + st.a + ' thì không bớt được ' + st.b + ', không đủ để bớt.', en: 'With ' + st.a + ' you cannot take away ' + st.b + ': there are not enough.' });
+          say({ vi: 'Có ' + st.a + ', không đủ để bớt ' + st.b + '.', en: 'With ' + st.a + ', not enough to take away ' + st.b + '.' });
           ctx.done('too-big');
-        } else say(st.view === 'frame' ? { vi: 'Quá 10 rồi, khung chỉ có 10 ô.', en: 'That is more than 10: the frame has only 10 cells.' } : { vi: 'Quá 10 rồi, tia số chỉ đến 10.', en: 'That is more than 10: the line stops at 10.' });
+        } else say(st.view === 'frame' ? { vi: 'Quá 10 rồi, khung chỉ có 10 ô.', en: 'Past 10: the frame has only 10 cells.' } : { vi: 'Quá 10 rồi, tia số chỉ đến 10.', en: 'Past 10: the line stops at 10.' });
         return;
       }
       st.result = r; st.refused = null; draw();

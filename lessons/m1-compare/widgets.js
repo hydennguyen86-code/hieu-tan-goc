@@ -15,7 +15,7 @@
   var model = {
     W: 400, H: 240, MAX: 10, TIGHT: 36, LEFT: 26, RIGHT: 374,
     /** rows offered by "Đổi số", in turn: [cups, spoons]. Two of them are equal. */
-    SETS: [[5, 4], [6, 6], [3, 7], [8, 5], [4, 4], [2, 6], [9, 7], [7, 10]],
+    SETS: [[4, 3], [6, 6], [3, 7], [8, 5], [4, 4], [2, 6], [9, 7], [7, 10]],
     wordVi: function (n) { return WORDS_VI[n]; },
     wordEn: function (n) { return WORDS_EN[n]; },
     /** '>' when a is greater, '<' when a is less, '=' when they are equal */
@@ -57,7 +57,7 @@
       '.mc-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}.mc .wk-btn{min-height:56px;font-size:1.05rem;font-weight:800;min-width:5.5rem}' +
       '.mc-thing{cursor:pointer}.mc-signs .wk-btn{font-size:2rem;min-width:4.5rem}.mc-sum{font-size:2.6rem;font-weight:900;text-align:center;line-height:1.1;min-height:1.1em}' +
       '.mc-signs[hidden],.mc-sum[hidden]{display:none}');
-    var st = { set: 0, a: 5, b: 4, paired: 0, spread: false, answered: false };   // starts packed: the task says "Dàn ra", the button says "Dàn ra"
+    var st = { set: 0, a: 4, b: 3, paired: 0, spread: false, answered: false };   // starts packed: the task says "Dàn ra", the button says "Dàn ra"
     var wrap = h('div.mc'), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'mc-msg' });
     function say(x) { KL.ui.clear(msg).appendChild(bi(x)); if (KL.speak) KL.speak.say(x); }
 
@@ -103,9 +103,9 @@
       ctx.done('pair');
       var p = model.pairUp(st.a, st.b);
       // one sentence per message: a tap that cuts a reading never lands between two sentences (see js/speak.js)
-      if (!p.side) say({ vi: 'Vừa đủ cặp, cốc và thìa bằng nhau, con chọn dấu nhé.', en: 'Every cup has a spoon, so they are the same; now pick the sign.' });
-      else if (p.side === 'top') say({ vi: 'Thừa ' + p.leftover + ' cái cốc, cốc nhiều hơn, con chọn dấu nhé.', en: p.leftover + ' cup' + (p.leftover > 1 ? 's' : '') + ' left over, so more cups; now pick the sign.' });
-      else say({ vi: 'Thừa ' + p.leftover + ' cái thìa, thìa nhiều hơn, con chọn dấu nhé.', en: p.leftover + ' spoon' + (p.leftover > 1 ? 's' : '') + ' left over, so more spoons; now pick the sign.' });
+      if (!p.side) say({ vi: 'Vừa đủ cặp, hai hàng bằng nhau, con chọn dấu nhé.', en: 'Every cup has a spoon; pick the sign.' });
+      else if (p.side === 'top') say({ vi: 'Thừa ' + p.leftover + ' cốc, cốc nhiều hơn, con chọn dấu nhé.', en: p.leftover + ' extra cup' + (p.leftover > 1 ? 's' : '') + ', so more cups; pick the sign.' });
+      else say({ vi: 'Thừa ' + p.leftover + ' thìa, thìa nhiều hơn, con chọn dấu nhé.', en: p.leftover + ' extra spoon' + (p.leftover > 1 ? 's' : '') + ', so more spoons; pick the sign.' });
     }
     function pick(s) {
       var right = model.compare(st.a, st.b), line = model.sentence(st.a, st.b);
@@ -117,10 +117,10 @@
         return;
       }
       say(right === '='
-        ? { vi: 'Chưa đúng, hai hàng vừa đủ cặp nên dùng dấu bằng.', en: 'Not yet: every one has a partner, so use equals.' }
+        ? { vi: 'Chưa đúng, con nhìn xem có thừa cái nào không nhé.', en: 'Not yet: check if any cup or spoon is left over.' }
         : s === '='
-          ? { vi: 'Chưa đúng, còn thừa nên không bằng nhau.', en: 'Not yet: some are left over, so they are not the same.' }
-          : { vi: 'Chưa đúng, miệng dấu mở về phía số lớn hơn.', en: 'Not yet: the mouth opens towards the bigger number.' });
+          ? { vi: 'Chưa đúng, vẫn còn đồ thừa, con thử lại nhé.', en: 'Not yet: some are left over, try again.' }
+          : { vi: 'Chưa đúng, con xem hàng nào nhiều hơn rồi chọn lại nhé.', en: 'Not yet: check which row has more and try again.' });
     }
     pairBtn.addEventListener('click', pairOne);
     spreadBtn.addEventListener('click', function () {
