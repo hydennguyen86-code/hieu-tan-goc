@@ -421,9 +421,9 @@ D['b6-lab-field'] = async function (page) {
 };
 
 D['b6-organisms'] = async function (page) {
-  // cards are shown as: Cơ quan, Tế bào, Cơ thể, Mô, Hệ cơ quan; tap them from the smallest level to the largest
-  const cards = page.locator(EX + '.b6or-wrap > .wk-seg').first().locator('button');
-  for (const i of [1, 3, 0, 4, 2]) await cards.nth(i).click();
+  // five cards of the first plant, smallest first, then Check
+  for (const id of ['cell', 'tissue', 'organ', 'system', 'organism']) await tap(page, `.b6or-wrap [data-role="lv-${id}"]`);
+  await tap(page, '.b6or-wrap [data-role="check"]');
   await waitAll(page, 'b6-organisms', ['start-order', 'full-order']);
 };
 
@@ -597,6 +597,47 @@ D['m6-whole-ops'] = async function (page) {
   await guess('1');                                         // 22 = 7 · 3 + 1
   await waitAll(page, 'm6-whole-ops', ['exact', 'remainder', 'change-divisor']);
 };
+
+D['b6-bacteria'] = async function (page) {
+  // for each food: what the bacteria do after a day, then the reason
+  const play = async (food, why) => {
+    await tap(page, `.b6ba-wrap [data-role="m-${food}"]`);
+    await tap(page, '.b6ba-wrap [data-role="pred-slow"]');
+    await tap(page, `.b6ba-wrap [data-role="why-${why}"]`);
+  };
+  await play('fridge', 'cold');
+  await waitTask(page, 'try-preserve');
+  await play('dry', 'thirst');
+  await play('salt', 'thirst');
+  await waitAll(page, 'b6-bacteria', ['try-preserve', 'try-all-three']);
+};
+
+D['b6-viruses'] = async function (page) {
+  const role = (r) => tap(page, '[data-role="' + r + '"]');
+  await role('trait-cell'); await role('pick-bacteria');
+  await role('trait-genetic'); await role('pick-virus');   // wrong: not counted
+  await role('trait-host'); await role('pick-virus');
+  await waitTask(page, 'inspect-one');
+  await role('trait-genetic'); await role('pick-both');    // open again after a new right answer
+  await waitAll(page, 'b6-viruses', ['inspect-one', 'compare-both']);
+};
+
+D['b6-protists-fungi'] = async function (page) {
+  const go = async (sample, feature, group) => {
+    await tap(page, '[data-role="pick-' + sample + '"]');
+    await tap(page, '[data-role="trait-' + feature + '"]');
+    await tap(page, '[data-role="guess-' + group + '"]');
+  };
+  await go('paramecium', 'move', 'protist');
+  await waitTask(page, 'classify-one');
+  await go('greenAlga', 'green', 'plant');   // wrong group: not counted
+  await go('shiitake', 'thread', 'fungus');
+  await go('yeast', 'bud', 'fungus');
+  await go('greenAlga', 'green', 'protist'); // open again after a new right answer
+  await waitAll(page, 'b6-protists-fungi', ['classify-one', 'classify-both']);
+};
+
+module.exports = D;
 
 D['c6-materials'] = async function (page) {
   const role = (r) => tap(page, '[data-role="' + r + '"]');
