@@ -1,181 +1,108 @@
 /* m9-cube-roots - Căn bậc ba và căn thức bậc ba (Toán 9 KNTT, Chương III, Bài 10).
  * Original text, problems and figures; textbook (SGK Toán 9 KNTT Tập 1, tr. 60-62) used only for scope, order and terminology.
+ * Nâng cấp v2: đoán trước rồi mới xem; sửa điều kiện xác định của căn thức bậc ba (∛A tính được khi A tính được, ví dụ ∛(1/(x − 2)) không tính được tại x = 2).
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
-  var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c', PURPLE = '#6d28d9';
-  var FILL = { blue: '#bfdbfe', orange: '#fed7aa', green: '#bbf7d0', purple: '#ddd6fe', yellow: '#fef3c7', grey: '#f1f5f9' };
-  var M = '−';
+  var KL = root.KL, S = KL.svg, card = S.card, arrow = S.arrow;
+  var INK = '#0f172a', RED = '#b91c1c', GREEN = '#166534', BLUE = '#1e3a8a', VIOLET = '#6d28d9', GREY = '#475569';
+  var C30 = Math.sqrt(3) / 2;
 
   function r1(v) { return Math.round(v * 10) / 10; }
-  function F(x, y, text, color, size, anchor) {
-    return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 20) + '" font-weight="800" fill="' + (color || INK) +
-      '" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">' + text + '</text>';
-  }
-  function B(x, y, vi, en, size, color) { return T(x, y, vi, en, { size: size || 18, weight: 800, fill: color || INK }); }
-  function seg(x1, y1, x2, y2, color, w, dash) {
-    return '<line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(x2) + '" y2="' + r1(y2) + '" stroke="' + color + '" stroke-width="' + (w || 2) + '"' +
-      (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linecap="round"/>';
-  }
-  function dot(x, y, color, r, cls) {
-    return '<circle' + (cls ? ' class="' + cls + '"' : '') + ' cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + (r || 7) + '" fill="' + color + '" stroke="#fff" stroke-width="2"/>';
-  }
-  function cross(x, y) { return '<path d="M' + x + ',' + y + ' l18,18 M' + (x + 18) + ',' + y + ' l-18,18" stroke="' + RED + '" stroke-width="4.5" stroke-linecap="round"/>'; }
+  function lab(x, y, vi, en, fill, size, anchor) { return S.t(r1(x), r1(y), vi, en, { size: size || 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, size, anchor) { return lab(x, y, s, s, fill, size, anchor); }
+  function line(d, color, w, extra) { return '<path d="' + d + '" fill="none" stroke="' + (color || GREY) + '" stroke-width="' + (w || 2.5) + '" stroke-linejoin="round"' + (extra || '') + '/>'; }
+  function box(x, y, w, h, stroke, fill) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + (fill || '#ffffff') + '" stroke="' + stroke + '" stroke-width="2.5"/>'; }
+  function dot(x, y, color, cls) { return '<circle' + (cls ? ' class="' + cls + '"' : '') + ' cx="' + r1(x) + '" cy="' + r1(y) + '" r="8" fill="' + color + '"/>'; }
 
-  /** Isometric cube SVG helper: optional n×n grid on each face. */
-  function isoCube(cx, cy, side, n, cTop, cLeft, cRight, stroke) {
-    var dx = side * 0.866, dy = side * 0.5;
-    var top = [cx, cy - side], lt = [cx - dx, cy - dy], rt = [cx + dx, cy - dy],
-        ctr = [cx, cy], lb = [cx - dx, cy + dy], rb = [cx + dx, cy + dy], bot = [cx, cy + side];
-    function poly(pts, fill) {
-      return '<polygon points="' + pts.map(function (p) { return r1(p[0]) + ',' + r1(p[1]); }).join(' ') +
-        '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.2" stroke-linejoin="round"/>';
+  /** Isometric cube round its middle corner (cx, cy); every edge is `s` long. */
+  function cubeOf(cx, cy, s, cls) {
+    var a = s * C30, b = s / 2;
+    function face(p, fill) {
+      return '<polygon' + (cls ? ' class="' + cls + '"' : '') + ' points="' + p.map(function (q) { return r1(cx + q[0]) + ',' + r1(cy + q[1]); }).join(' ') + '" fill="' + fill + '" stroke="' + VIOLET +
+        '" stroke-width="' + (s < 20 ? 1.5 : 2.4) + '" stroke-linejoin="round"/>';
     }
-    var s = poly([top, rt, ctr, lt], cTop) + poly([lt, ctr, bot, lb], cLeft) + poly([ctr, rt, rb, bot], cRight);
-    if (n && n > 1) {
-      for (var i = 1; i < n; i++) {
-        var f = i / n;
-        s += seg(lt[0] + (top[0] - lt[0]) * f, lt[1] + (top[1] - lt[1]) * f, ctr[0] + (rt[0] - ctr[0]) * f, ctr[1] + (rt[1] - ctr[1]) * f, stroke, 1.1);
-        s += seg(top[0] + (rt[0] - top[0]) * f, top[1] + (rt[1] - top[1]) * f, lt[0] + (ctr[0] - lt[0]) * f, lt[1] + (ctr[1] - lt[1]) * f, stroke, 1.1);
-        s += seg(lt[0] + (ctr[0] - lt[0]) * f, lt[1] + (ctr[1] - lt[1]) * f, lb[0] + (bot[0] - lb[0]) * f, lb[1] + (bot[1] - lb[1]) * f, stroke, 1.1);
-        s += seg(lt[0], lt[1] + side * f, ctr[0], ctr[1] + side * f, stroke, 1.1);
-        s += seg(ctr[0] + (rt[0] - ctr[0]) * f, ctr[1] + (rt[1] - ctr[1]) * f, bot[0] + (rb[0] - bot[0]) * f, bot[1] + (rb[1] - bot[1]) * f, stroke, 1.1);
-        s += seg(ctr[0], ctr[1] + side * f, rt[0], rt[1] + side * f, stroke, 1.1);
-      }
-    }
-    return s;
+    return face([[0, -s], [a, -b], [0, 0], [-a, -b]], '#ede9fe') + face([[-a, -b], [0, 0], [0, s], [-a, b]], '#c4b5fd') + face([[0, 0], [a, -b], [a, b], [0, s]], '#a78bfa');
   }
 
-  /* Hook figure: cube box of volume 27 dm³, edge ? dm */
-  var figHook = card(
-    isoCube(120, 118, 66, 0, FILL.blue, '#93c5fd', '#60a5fa', BLUE) +
-    F(120, 128, 'V = 27 dm³', INK, 18) +
-    F(74, 198, '? dm', PURPLE, 22) +
-    B(292, 74, 'Hộp lập phương', 'Cubic box', 19, INK) +
-    F(292, 124, 'x³ = 27', PURPLE, 24) +
-    B(292, 168, 'Cạnh x = ?', 'Edge x = ?', 19, PURPLE), 220);
+  /* Hook: a heap of small cubes and a big cube of unknown size (not to scale on purpose: its size is the question). */
+  var heap = [[52, 132], [86, 138], [120, 130], [152, 138], [68, 108], [104, 106], [138, 110], [86, 82], [122, 84], [104, 58]];
+  var picHook = card(heap.map(function (p) { return cubeOf(p[0], p[1], 13, 'small'); }).join('') + arrow(186, 100, 232, 100, GREY) + line('M312,40 L364,70 V130 L312,160 L260,130 V70 Z M260,70 L312,100 L364,70 M312,100 V160', GREY, 2.4, ' stroke-dasharray="7 5"') +
+    lab(102, 186, '1 000 khối', '1 000 cubes') + same(312, 198, '? cm', RED), 224);
 
-  /* Why chain 1.1: 3×3×3 cube (27 unit cubes, edge 3) */
-  var picCube3 = card(
-    isoCube(118, 114, 68, 3, FILL.purple, '#c4b5fd', '#a78bfa', PURPLE) +
-    F(72, 196, '3', PURPLE, 20) + F(164, 196, '3', PURPLE, 20) +
-    F(294, 72, '3 × 3 × 3 = 27', INK, 20) +
-    F(294, 120, '3³ = 27', BLUE, 24) +
-    F(294, 168, '∛27 = 3', GREEN, 26), 220);
+  /* Definition: volume a, edge x. */
+  var picDef = card(cubeOf(112, 104, 70) + same(82, 130, 'a', BLUE, 26) + same(158, 184, 'x', GREEN, 26) + same(290, 60, 'x³ = a', BLUE, 26) + arrow(290, 78, 290, 122, GREY) + same(290, 160, 'x = ∛a', GREEN, 26), 206);
 
-  /* Why chain 1.2: negative cube roots on number line −4..4 (x0 = 40, u = 40) */
-  var picNegCube = (function () {
-    var x0 = 40, u = 40, y = 114;
-    var s = F(200, 34, '(' + M + '2)³ = ' + M + '8   ⇔   ∛(' + M + '8) = ' + M + '2', ORANGE, 19);
-    s += seg(x0 - 10, y, x0 + 8 * u + 12, y, INK, 3) +
-      '<path d="M' + (x0 + 8 * u + 18) + ',' + y + ' l-10,-6 l0,12 z" fill="' + INK + '"/>';
-    for (var v = -4; v <= 4; v++) {
-      var xv = x0 + (v + 4) * u;
-      s += seg(xv, y - 7, xv, y + 7, INK, 2.5);
-      if (v % 2 === 0) s += F(xv, y + 28, (v < 0 ? M : '') + Math.abs(v), MUTED, 18);
-    }
-    var xm2 = x0 + (-2 + 4) * u, xp2 = x0 + (2 + 4) * u;
-    s += dot(xm2, y, ORANGE, 8, 'pt') + F(xm2, y - 18, '∛(' + M + '8)', ORANGE, 18) +
-      dot(xp2, y, GREEN, 8, 'pt') + F(xp2, y - 18, '∛8', GREEN, 18) +
-      B(200, 178, 'Mỗi số thực có duy nhất một căn bậc ba', 'Every real number has one cube root', 18, INK);
-    return card(s, 224);
+  /* Three equal negative factors, two steps. */
+  var picNeg = card([66, 200, 334].map(function (x) { return box(x - 46, 16, 92, 46, VIOLET) + same(x, 47, '(−2)', GREEN); }).join('') + '<circle cx="133" cy="40" r="4" fill="' + INK + '"/><circle cx="267" cy="40" r="4" fill="' + INK + '"/>' +
+    line('M66,64 V78 H200 V64') + same(133, 106, '+4', RED) + line('M133,114 V126 H334 V64') + same(200, 156, '−8', BLUE) + same(200, 200, '∛(−8) = −2', GREEN, 26), 218);
+
+  /* x on the upper line (72 units for 1), x³ on the lower line (18 units for 1). */
+  var picOne = (function () {
+    var s = line('M44,54 H354 M44,160 H354', INK, 3) + same(376, 62, 'x') + same(376, 168, 'x³');
+    [-2, -1, 0, 1, 2].forEach(function (v) {
+      var a = 200 + 72 * v, b = 200 + 18 * v * v * v;
+      s += line('M' + a + ',46 V62 M' + b + ',152 V168', INK, 2.5) + '<g class="map">' + arrow(a, 66, b, 146, v < 0 ? RED : v ? GREEN : GREY, 3) + '</g>' + same(a, 36, String(v).replace('-', '−'));
+      if (v % 2 === 0) s += same(b, 196, String(v * v * v).replace('-', '−'));
+    });
+    return card(s, 212);
   })();
 
-  /* Why chain 1.3: ∛(a³) = a (NO absolute value!) vs √(a²) = |a| */
-  var picNoAbs = card(
-    '<rect x="16" y="20" width="176" height="122" rx="14" fill="' + FILL.orange + '" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
-    F(104, 62, '√((' + M + '5)²) = 5', ORANGE, 19) + F(104, 108, '√(a²) = |a|', INK, 20) +
-    '<rect x="208" y="20" width="176" height="122" rx="14" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-    F(296, 62, '∛((' + M + '5)³) = ' + M + '5', GREEN, 19) + F(296, 108, '∛(a³) = a', INK, 20) +
-    B(200, 174, 'Căn bậc ba giữ nguyên dấu, không có | |', 'Cube root keeps the sign, no | |', 18, PURPLE), 222);
+  /* There and back: cube then cube root; square then square root. */
+  function trip(y, a, b, c, up, down, color) {
+    return box(16, y, 72, 46, GREY) + same(52, y + 31, a) + box(164, y, 72, 46, GREY) + same(200, y + 31, b) + box(312, y, 72, 46, color) + same(348, y + 31, c, color) +
+      arrow(94, y + 34, 156, y + 34, GREY, 4) + arrow(242, y + 34, 304, y + 34, GREY, 4) + same(125, y + 17, up, BLUE) + same(273, y + 17, down, BLUE);
+  }
+  var picBack = card(trip(20, '−2', '−8', '−2', 'x³', '∛', GREEN) + trip(100, '−2', '+4', '2', 'x²', '√', RED), 166);
 
-  /* Why chain 2.1: comparison table √ vs ∛ */
-  var picCompareTable = card(
-    '<rect x="14" y="14" width="372" height="196" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' +
-    seg(14, 58, 386, 58, '#cbd5e1', 2) + seg(14, 110, 386, 110, '#cbd5e1', 1.5) + seg(14, 162, 386, 162, '#cbd5e1', 1.5) +
-    seg(142, 14, 142, 210, '#cbd5e1', 2) + seg(264, 14, 264, 210, '#cbd5e1', 2) +
-    F(203, 44, '√a', BLUE, 22) + F(325, 44, '∛a', GREEN, 22) +
-    B(78, 82, 'a < 0', 'a < 0', 18, INK) + B(203, 82, 'Không có', 'None', 18, RED) + B(325, 82, 'Có 1 căn âm', '1 neg. root', 18, GREEN) +
-    B(78, 134, 'Lũy thừa', 'Powers', 18, INK) + F(203, 142, '√(a²) = |a|', BLUE, 18) + F(325, 142, '∛(a³) = a', GREEN, 18) +
-    B(78, 184, 'Điều kiện', 'Domain', 18, INK) + F(203, 192, 'A ≥ 0', BLUE, 19) + B(325, 184, 'Mọi A', 'All A', 18, GREEN), 224);
+  /* Substitute first, then take the root. */
+  var picExpr = card(same(200, 42, '∛(3x + 7)', VIOLET, 26) + arrow(200, 54, 200, 86, GREY, 4) + same(222, 79, 'x = −5', INK, 23, 'start') + same(200, 116, '3 · (−5) + 7 = −8', BLUE) +
+    arrow(200, 128, 200, 160, GREY, 4) + same(200, 192, '∛(−8) = −2', GREEN, 26), 210);
 
-  /* Why chain 2.2: cube-root expression ∛A works for any A, including negative */
-  var picCubeExpr = card(
-    '<rect x="18" y="18" width="364" height="84" rx="12" fill="' + FILL.purple + '" stroke="' + PURPLE + '" stroke-width="2.2"/>' +
-    F(200, 52, 'A = 2x ' + M + ' 9   →   ∛(2x ' + M + ' 9)', PURPLE, 19) +
-    F(200, 86, 'x = ' + M + '9  ⇒  ∛(' + M + '27) = ' + M + '3', INK, 19) +
-    '<rect x="18" y="116" width="364" height="106" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2.2"/>' +
-    F(200, 152, '∛((x ' + M + ' 1)³) = x ' + M + ' 1', GREEN, 20) +
-    B(200, 184, 'Không cần điều kiện A ≥ 0', 'No A ≥ 0 condition needed', 18, INK), 240);   /* Claude: khung xanh cao thêm, dòng tiếng Anh từng đè viền */
+  /* Where each expression can be worked out: the whole line, or the line without one point (40 units for 1). */
+  var picCond = card(same(200, 40, '∛(x + 6)', GREEN) + line('M30,62 H370', GREEN, 7, ' class="all"') + line('M200,54 V70', INK) + same(200, 94, '0') +
+    same(200, 138, '∛(1/(x − 2))', RED) + line('M30,162 H269 M291,162 H370', RED, 7, ' class="cut"') + '<circle class="gap" cx="280" cy="162" r="10" fill="#ffffff" stroke="' + RED + '" stroke-width="3"/>' + line('M200,154 V170', INK) + same(200, 194, '0') + same(280, 194, '2', RED), 210);
 
-  /* Summary concept map (480 × 620) */
-  var figMap = (function () {
-    var s = '<svg viewBox="0 0 480 620" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="620" fill="#f8fafc"/>';
-    function cell(x, y, stroke) { return '<rect x="' + x + '" y="' + y + '" width="225" height="215" rx="18" fill="#fff" stroke="' + stroke + '" stroke-width="3"/>'; }
-    s += '<rect x="50" y="10" width="380" height="72" rx="18" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="4"/>' +
-      T(240, 42, 'CĂN BẬC BA & CĂN THỨC', 'CUBE ROOTS & EXPRESSIONS', { size: 21, weight: 800, fill: '#4c1d95' });
-    s += cell(10, 98, BLUE) + F(122, 148, 'x³ = a  ⇔  x = ∛a', BLUE, 19) +
-      F(122, 194, '∛27 = 3,  ∛64 = 4', INK, 18) +
-      B(122, 246, 'Cạnh khối lập phương', 'Cube edge from volume', 18, INK);
-    s += cell(245, 98, ORANGE) + F(357, 148, '∛(' + M + '8) = ' + M + '2', ORANGE, 21) +
-      F(357, 194, '∛(' + M + '27) = ' + M + '3', INK, 19) +
-      B(357, 246, 'Số âm có căn âm', 'Negative has neg. root', 18, INK);
-    s += cell(10, 328, GREEN) + F(122, 376, '(∛a)³ = ∛(a³) = a', GREEN, 20) +
-      F(122, 424, '∛((' + M + '5)³) = ' + M + '5', INK, 19) +
-      B(122, 480, 'Không có trị tuyệt đối', 'No absolute value', 18, INK);
-    s += cell(245, 328, PURPLE) + F(357, 376, '∛A', PURPLE, 26) +
-      F(357, 422, '∛(2x + 5)', INK, 20) +
-      B(357, 480, 'Xác định với mọi A', 'Defined for all A', 18, INK);
-    s += '<rect x="40" y="558" width="400" height="48" rx="14" fill="#fef2f2" stroke="' + RED + '" stroke-width="3"/>' +
-      cross(58, 573) + F(252, 590, '∛8 ≠ 8 : 3', RED, 22);
-    return s + '</svg>';
+  /* ∛2 between 1 and 2, 280 units for 1. */
+  var picEst = card(line('M36,98 H364 M60,88 V108 M340,88 V108', INK, 3) + dot(60 + 280 * (Math.cbrt(2) - 1), 98, VIOLET, 'pt') + lab(132.8, 46, '∛2 ≈ 1,26', '∛2 ≈ 1.26', VIOLET) +
+    same(60, 134, '1') + same(340, 134, '2') + same(62, 170, '1³ → 1', BLUE) + same(338, 170, '2³ → 8', BLUE), 186);
+
+  /* p5: the gap between −3 and −2. */
+  var picGap = (function () {
+    var s = line('M24,78 H376', INK, 3) + line('M120,78 H200', '#c2410c', 9, ' class="gap"') + same(160, 54, '?', '#c2410c', 26);
+    [-4, -3, -2, -1, 0].forEach(function (v) { var x = 360 + 80 * v; s += line('M' + x + ',66 V90', INK, 3) + same(x, 118, v ? '−' + -v : '0'); });
+    return card(s, 134);
   })();
 
-  /* Key point cards */
-  var kpDef = card(F(200, 74, 'x³ = a   ⇔   x = ∛a', BLUE, 24) + F(200, 128, '∛27 = 3,   ∛125 = 5', INK, 21) +
-    B(200, 172, 'Mỗi số thực có 1 căn bậc ba', 'One cube root per real number', 18, MUTED), 218);
-  var kpNeg = card(F(200, 74, '∛(' + M + '8) = ' + M + '2', ORANGE, 26) + F(200, 128, '(' + M + '2)³ = ' + M + '8', INK, 22) +
-    B(200, 172, 'Số âm có căn bậc ba âm', 'Negatives have negative cube roots', 18, MUTED), 218);
-  var kpId = card(F(200, 74, '(∛a)³ = ∛(a³) = a', GREEN, 24) + F(200, 128, '∛((' + M + '4)³) = ' + M + '4', INK, 22) +
-    B(200, 172, 'Không có dấu | |', 'No | | bars', 18, MUTED), 218);
-  var kpExpr = card(F(200, 74, '∛A', PURPLE, 32) + F(200, 128, '∛(A³) = A', INK, 22) +
-    B(200, 172, 'Xác định với mọi biểu thức A', 'Defined for every expression A', 18, MUTED), 218);
-  var kpTrap = card(F(168, 74, '∛8 = 8 : 3', RED, 24) + cross(286, 54) +
-    F(168, 148, '∛(a³) = |a|', RED, 24) + cross(286, 128), 210);
+  /* a1: a cubic tank with water up to exactly half of its height. */
+  var picTank = (function () {
+    var cx = 130, cy = 108, s = 80, a = s * C30, b = s / 2;
+    function P(p) { return p.map(function (q) { return r1(cx + q[0]) + ',' + r1(cy + q[1]); }).join(' '); }
+    function pg(p, fill, cls) { return '<polygon class="' + cls + '" points="' + P(p) + '" fill="' + fill + '" stroke="#0369a1" stroke-width="2.4" stroke-linejoin="round"/>'; }
+    return card(pg([[0, -s], [a, -b], [0, 0], [-a, -b]], 'none', 'rim') + pg([[-a, -b], [0, 0], [0, s], [-a, b]], '#f0f9ff', 'wall') + pg([[0, 0], [a, -b], [a, b], [0, s]], '#e0f2fe', 'wall') +
+      pg([[-a, 0], [0, b], [0, s], [-a, b]], '#7dd3fc', 'water') + pg([[0, b], [a, 0], [a, b], [0, s]], '#38bdf8', 'water') +
+      lab(302, 122, '32 lít', '32 litres', BLUE) + arrow(250, 124, 210, 136, GREY, 4) + lab(66, 204, 'cạnh ?', 'edge ?', RED), 240);
+  })();
 
-  /* Practice connect figure: Grade 6 powers a³ linked to Grade 9 cube root ∛(a³) = a */
-  var picConnectPow = card(
-    '<rect x="24" y="18" width="352" height="72" rx="12" fill="' + FILL.blue + '" stroke="' + BLUE + '" stroke-width="2"/>' +
-    B(200, 44, 'Lớp 6: Lũy thừa bậc ba', 'Grade 6: Cubes (powers of 3)', 18, BLUE) +
-    F(200, 82, '4³ = 4 · 4 · 4 = 64', INK, 19) +
-    arrow(200, 96, 200, 126, PURPLE, 3) +
-    '<rect x="24" y="132" width="352" height="76" rx="12" fill="' + FILL.green + '" stroke="' + GREEN + '" stroke-width="2"/>' +
-    B(200, 158, 'Lớp 9: Phép ngược ∛', 'Grade 9: Inverse operation ∛', 18, GREEN) +
-    F(200, 196, '∛(' + M + '64) = ?', PURPLE, 21), 220);
-
-  /* Apply figure: cubic water tank 64 L = 64 dm³ */
-  var figApply = card(
-    isoCube(124, 118, 66, 0, FILL.blue, '#93c5fd', '#60a5fa', BLUE) +
-    F(124, 126, '64 L = 64 dm³', INK, 18) +
-    F(76, 198, '? dm', PURPLE, 22) +
-    B(294, 74, 'Bể nước lập phương', 'Cubic water tank', 19, INK) +
-    F(294, 126, '1 L = 1 dm³', BLUE, 21) +
-    B(294, 170, 'Cạnh = ∛V', 'Edge = ∛V', 19, GREEN), 220);
+  /* Summary: two opposite journeys, then three rules. */
+  function rule(k, f, vi, en, color) { var y = 236 + 72 * k; return box(14, y, 372, 64, color) + same(98, y + 40, f, color) + lab(286, y + 29, vi, en, INK, 22); }
+  var picMap = card(box(100, 14, 200, 48, GREEN) + same(200, 46, 'x', GREEN, 26) + box(100, 136, 200, 48, BLUE) + same(200, 168, 'a', BLUE, 26) +
+    arrow(172, 68, 172, 128, GREY, 4) + arrow(228, 130, 228, 70, GREY, 4) + lab(156, 92, 'lập phương', 'cube it', BLUE, 22, 'end') + lab(244, 92, 'căn bậc ba', 'cube root', GREEN, 22, 'start') + same(200, 216, 'x³ = a ⇔ x = ∛a') +
+    rule(0, '∛(−8) = −2', 'số âm cũng có', 'negatives too', RED) + rule(1, '∛(a³) = a', 'giữ dấu của a', 'keeps the sign', GREEN) + rule(2, '∛A', 'A tính được', 'A is defined', VIOLET), 458);
 
   KL.registerLesson({
     id: 'm9-cube-roots',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: {
-      vi: 'Vì sao số âm không có căn bậc hai nhưng lại có căn bậc ba, và tại sao ∛(a³) = a mà không cần dấu giá trị tuyệt đối?',
-      en: 'Why do negative numbers have a cube root even though they have no square root, and why is ∛(a³) = a with no absolute value?'
+      vi: 'Vì sao số âm không có căn bậc hai nhưng lại có căn bậc ba? Biết thể tích một khối lập phương, con tìm cạnh bằng cách nào?',
+      en: 'Why do negative numbers have a cube root but no square root? If you know the volume of a cube, how do you find its edge?'
     },
 
     terms: [
       { vi: 'căn bậc ba', en: 'cube root', note: { vi: 'căn bậc ba của số thực a là số thực x sao cho x³ = a, kí hiệu ∛a', en: 'the unique real number x with x³ = a, written ∛a' } },
       { vi: 'chỉ số của căn', en: 'index of a root', note: { vi: 'số 3 trong kí hiệu ∛a gọi là chỉ số của căn', en: 'the 3 in ∛a is the index of the root' } },
-      { vi: 'căn thức bậc ba', en: 'cube root expression', note: { vi: 'biểu thức dạng ∛A, xác định với mọi biểu thức đại số A', en: 'an expression ∛A, defined for every algebraic expression A' } }
+      { vi: 'căn thức bậc ba', en: 'cube root expression', note: { vi: 'biểu thức dạng ∛A, trong đó A là một biểu thức đại số', en: 'an expression ∛A, where A is an algebraic expression' } }
     ],
 
     videos: [
@@ -195,233 +122,240 @@
         title: { vi: 'So sánh căn bậc hai và căn bậc ba (tiếng Anh)', en: 'Square roots vs cube roots explained' },
         url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent('square roots vs cube roots difference') }
     ],
-
     steps: {
       hook: {
         scenario: {
-          vi: 'Một chiếc hộp hình lập phương đựng vừa đúng 27 khối xúc xắc cạnh 1 dm, tức thể tích bằng 27 dm³.',
-          en: 'A cubic box holds exactly 27 unit cubes of edge 1 dm, so its volume is 27 dm³.'
+          vi: 'Con có 1 000 khối gỗ nhỏ, khối nào cũng là hình lập phương cạnh 1 cm. Con xếp tất cả thành một khối lập phương lớn, đặc ruột.',
+          en: 'You have 1 000 small wooden cubes, each with a 1 cm edge. You stack them all into one big solid cube.'
         },
         figure: {
-          svg: figHook,
-          alt: { vi: 'Hình lập phương thể tích 27 dm³ có cạnh ghi dấu hỏi ? dm và phương trình x³ = 27.', en: 'A cube of volume 27 dm³ with its edge marked ? dm and equation x³ = 27.' }
+          svg: picHook,
+          alt: { vi: 'Một đống khối gỗ nhỏ, mũi tên chỉ sang khối lập phương lớn vẽ nét đứt, cạnh ghi dấu hỏi.', en: 'A heap of small cubes and an arrow to a big dashed cube whose edge is marked with a question mark.' }
         },
-        prompt: { vi: 'Cạnh của chiếc hộp lập phương dài bao nhiêu dm?', en: 'How long is each edge of the cubic box?' },
+        prompt: { vi: 'Khối lớn cao khoảng bằng nào?', en: 'About how tall is the big cube?' },
         options: [
-          { text: { vi: '3 dm', en: '3 dm' } },
-          { text: { vi: '9 dm', en: '9 dm' } },
-          { text: { vi: '6 dm', en: '6 dm' } }
+          { text: { vi: '10 cm, cỡ một chiếc cốc uống nước', en: '10 cm, like a drinking glass' } },
+          { text: { vi: '50 cm, cỡ ngang đầu gối người lớn', en: '50 cm, up to an adult’s knee' } },
+          { text: { vi: '100 cm, cỡ ngang bụng người lớn', en: '100 cm, up to an adult’s belly' } }
         ],
         answer: 0,
         reveal: {
-          vi: 'Đáp án là 3 dm! Vì 3 · 3 · 3 = 3³ = 27. Nếu chọn 9 dm (lấy 27 : 3) thì thể tích sẽ là 9³ = 729 dm³, lớn gấp 27 lần! Số 3 gọi là **căn bậc ba** của 27, viết là ∛27 = 3.',
-          en: 'It is 3 dm! Because 3 × 3 × 3 = 3³ = 27. Picking 9 dm (from 27 ÷ 3) would give 9³ = 729 dm³, 27 times too big! The number 3 is the **cube root** of 27, written ∛27 = 3.'
+          vi: 'Khối lớn chỉ cao 10 cm. Một tầng có 10 hàng, mỗi hàng 10 khối, tức là 100 khối, nên 10 tầng là đủ 1 000. Muốn cao 100 cm phải có tới 1 000 000 khối. Đi ngược từ 1 000 về 10 là tìm **căn bậc ba**.',
+          en: 'It is only 10 cm tall. One layer has 10 rows of 10 cubes, so 100 cubes, and 10 layers make 1 000. To reach 100 cm you would need 1 000 000 cubes. Going back from 1 000 to 10 is finding a **cube root**.'
         }
       },
 
       explore: {
         intro: {
-          vi: 'Ở chế độ Xếp khối, chọn cạnh n từ 1 đến 5 để đếm số khối đơn vị. Sau đó chuyển sang chế độ Thể tích → Cạnh để thử căn bậc ba của số âm và số không phải lập phương đúng.',
-          en: 'In Build mode, pick edge n from 1 to 5 to count unit cubes. Then switch to Volume → Edge to test cube roots of negative numbers and non-perfect cubes.'
+          vi: 'Con chọn trò, chọn một số, **đoán** rồi mới bấm Kiểm tra. Mỗi số chỉ tính lần đoán đầu tiên.',
+          en: 'Pick a game, pick a number, **guess**, then press Check. Only your first guess for each number counts.'
         },
         widget: 'm9-cube-roots/cube-builder',
         tasks: [
-          { id: 'build-3', auto: true, text: { vi: 'Ở chế độ Xếp khối, xem khối cạnh n = 3 gồm bao nhiêu khối đơn vị.', en: 'In Build mode, see how many unit cubes make up the n = 3 cube.' } },
-          { id: 'build-other', auto: true, text: { vi: 'Chọn một cạnh khác (ví dụ n = 4 hoặc n = 5) để kiểm tra V = n³ và ∛V = n.', en: 'Pick another edge (e.g. n = 4 or n = 5) to verify V = n³ and ∛V = n.' } },
-          { id: 'find-neg', auto: true, text: { vi: 'Chuyển sang chế độ Thể tích → Cạnh và thử một số âm (ví dụ −8 hoặc −27).', en: 'Switch to Volume → Edge and try a negative number (e.g. −8 or −27).' } },
-          { id: 'find-noncube', auto: true, text: { vi: 'Thử một số không phải lập phương đúng (20 hoặc 100) để xem giá trị gần đúng.', en: 'Try a non-perfect cube (20 or 100) to see its approximate cube root.' } }
+          { id: 'build-3', auto: true, text: { vi: 'Trò Đếm khối: đoán đúng ngay lần đầu ở 3 số khác nhau.', en: 'Count cubes: guess right the first time for 3 different numbers.' } },
+          { id: 'build-other', auto: true, text: { vi: 'Trò Cạnh lẻ: đoán đúng ngay lần đầu ở 3 hộp khác nhau.', en: 'Decimal edges: guess right the first time for 3 different boxes.' } },
+          { id: 'find-neg', auto: true, text: { vi: 'Trò Số âm: đoán đúng ngay lần đầu ở 3 số khác nhau.', en: 'Negatives: guess right the first time for 3 different numbers.' } },
+          { id: 'find-noncube', auto: true, text: { vi: 'Trò Ước lượng: đoán đúng ngay lần đầu ở 3 số khác nhau.', en: 'Estimate: guess right the first time for 3 different numbers.' } }
         ]
       },
 
       why: {
         blocks: [
           { type: 'text', text: {
-            vi: 'Căn bậc hai trả lời câu hỏi x² = a, còn căn bậc ba trả lời câu hỏi x³ = a. Chỉ đổi mũ 2 thành mũ 3 mà quy tắc về dấu thay đổi hẳn!',
-            en: 'Square roots answer x² = a, while cube roots answer x³ = a. Changing the exponent from 2 to 3 completely changes how negative signs behave!'
+            vi: 'Biết cạnh thì lấy cạnh · cạnh · cạnh là ra thể tích. Biết thể tích thì phải đi ngược lại để tìm cạnh.',
+            en: 'If you know the edge, edge · edge · edge gives the volume. If you know the volume, go backwards to find the edge.'
           } },
           { type: 'chain', title: { vi: 'Căn bậc ba của mọi số thực', en: 'Cube roots of every real number' }, items: [
-            { svg: picCube3, alt: { vi: 'Khối lập phương 3 × 3 × 3 gồm 27 khối đơn vị, cạnh 3: 3³ = 27 và ∛27 = 3.', en: 'A 3 × 3 × 3 cube of 27 unit cubes with edge 3: 3³ = 27 and ∛27 = 3.' },
-              text: { vi: '**Căn bậc ba** của số thực a là số x sao cho x³ = a, kí hiệu **∛a**.', en: 'The **cube root** of a real number a is the number x with x³ = a, written **∛a**.' } },
-            { svg: picNegCube, alt: { vi: 'Trục số từ −4 đến 4 đánh dấu ∛(−8) = −2 và ∛8 = 2.', en: 'Number line from −4 to 4 marking ∛(−8) = −2 and ∛8 = 2.' },
-              text: { vi: 'Vì (−2)³ = −8 nên **∛(−8) = −2**. Mọi số thực đều có duy nhất một căn bậc ba.', en: 'Since (−2)³ = −8, **∛(−8) = −2**. Every real number has exactly one cube root.' } },
-            { svg: picNoAbs, alt: { vi: 'So sánh √((−5)²) = |−5| = 5 với ∛((−5)³) = −5.', en: 'Comparing √((−5)²) = |−5| = 5 with ∛((−5)³) = −5.' },
-              text: { vi: 'Ta luôn có **(∛a)³ = ∛(a³) = a** với mọi a — không cần dấu trị tuyệt đối!', en: 'Always **(∛a)³ = ∛(a³) = a** for every real a — no absolute value bars!' } }
+            { svg: picDef, alt: { vi: 'Khối lập phương thể tích a, cạnh x: x³ = a nên x = ∛a.', en: 'A cube of volume a and edge x: x³ = a, so x = ∛a.' },
+              text: { vi: '**Căn bậc ba** của số a là số x sao cho x³ = a, kí hiệu là **∛a**.', en: 'The **cube root** of a number a is the number x with x³ = a, written **∛a**.' } },
+            { svg: picNeg, alt: { vi: 'Ba thừa số −2: hai thừa số đầu cho +4, nhân tiếp −2 được −8.', en: 'Three factors of −2: the first two give +4, and times −2 again gives −8.' },
+              text: { vi: 'Hai số âm nhân nhau ra số dương, nhân thêm một số âm nữa lại ra âm. Vậy ∛(−8) = −2.', en: 'Two negatives multiply to a positive; one more negative makes it negative again. So ∛(−8) = −2.' } },
+            { svg: picOne, alt: { vi: 'Các số −2, −1, 0, 1, 2 nối sang lập phương của chúng trên trục số bên dưới; các mũi tên không gặp nhau.', en: 'The numbers −2, −1, 0, 1, 2 joined to their cubes on a line below; the arrows never meet.' },
+              text: { vi: 'x lớn lên thì x³ cũng lớn lên, không số nào trùng nhau. Vì thế mỗi số thực có **đúng một** căn bậc ba.', en: 'As x grows, x³ grows too, and no two results are the same. So every real number has **exactly one** cube root.' } },
+            { svg: picBack, alt: { vi: '−2 lập phương ra −8, lấy căn bậc ba về −2. −2 bình phương ra +4, lấy căn bậc hai ra 2.', en: '−2 cubed is −8, and the cube root returns −2. −2 squared is +4, and the square root gives 2.' },
+              text: { vi: 'Lập phương giữ dấu nên quay về đúng số cũ: **∛(a³) = (∛a)³ = a**. Bình phương thì làm mất dấu.', en: 'Cubing keeps the sign, so you return to the same number: **∛(a³) = (∛a)³ = a**. Squaring loses the sign.' } }
           ] },
           { type: 'check', question: { id: 'm9cr-c1', type: 'mcq',
-            prompt: { vi: 'Giá trị của ∛(−27) bằng bao nhiêu?', en: 'What is the value of ∛(−27)?' },
+            prompt: { vi: 'Giá trị của ∛(−125) là bao nhiêu?', en: 'What is the value of ∛(−125)?' },
             options: [
-              { text: { vi: '−3', en: '−3' }, correct: true, feedback: { vi: 'Đúng rồi! Vì (−3)³ = (−3)·(−3)·(−3) = −27 nên ∛(−27) = −3.', en: 'Right! Since (−3)³ = −27, ∛(−27) = −3.' } },
-              { text: { vi: '3', en: '3' }, feedback: { vi: '3³ = +27, không phải −27. Căn bậc ba của số âm là số âm.', en: '3³ = +27, not −27. The cube root of a negative number is negative.' } },
-              { text: { vi: '−9', en: '−9' }, feedback: { vi: 'Con đã chia −27 cho 3. Nhưng (−9)³ = −729!', en: 'You divided −27 by 3. But (−9)³ = −729!' } },
-              { text: { vi: 'Không tồn tại', en: 'Does not exist' }, feedback: { vi: 'Chỉ căn bậc hai mới không có cho số âm; căn bậc ba thì tồn tại với mọi số thực.', en: 'Only square roots fail for negatives; cube roots exist for every real number.' } }
+              { text: { vi: '−5', en: '−5' }, correct: true, feedback: { vi: 'Đúng. Ba thừa số âm cho tích âm.', en: 'Right. Three negative factors give a negative product.' } },
+              { text: { vi: '5', en: '5' }, feedback: { vi: 'Con thử lập phương số này xem ra số dương hay số âm.', en: 'Cube this number: is the result positive or negative?' } },
+              { text: { vi: '−25', en: '−25' }, feedback: { vi: 'Con thử nhân hai số −25 trước. Kết quả đã vượt quá 125 chưa?', en: 'Multiply −25 by −25 first. Is that already past 125?' } },
+              { text: { vi: 'Không có', en: 'None' }, feedback: { vi: 'Con nghĩ tới căn bậc hai rồi. Ba số âm nhân nhau thì ra dấu gì?', en: 'That is about square roots. What sign do three negative factors give?' } }
             ],
-            explain: { vi: 'Vì (−3)³ = −27 nên ∛(−27) = −3.', en: 'Because (−3)³ = −27, we have ∛(−27) = −3.' } } },
+            explain: { vi: '(−5) · (−5) = 25, rồi 25 · (−5) = −125. Vậy ∛(−125) = −5.', en: '(−5) · (−5) = 25, then 25 · (−5) = −125. So ∛(−125) = −5.' } } },
           { type: 'callout', kind: 'myth', text: {
-            vi: '**Ngộ nhận:** "Số âm không có căn bậc ba" hoặc "∛(a³) = |a|". Cả hai đều là nhầm từ căn bậc hai sang! Lũy thừa bậc 3 giữ nguyên dấu nên ∛(−8) = −2 và ∛(a³) = a với mọi a.',
-            en: '**Myth:** "Negative numbers have no cube root" or "∛(a³) = |a|". Both come from mixing up square and cube roots! Cubing preserves signs, so ∛(−8) = −2 and ∛(a³) = a.'
+            vi: '“Số âm không có căn bậc ba.” Điều đó chỉ đúng với căn bậc hai, vì bình phương không bao giờ âm. Lập phương thì có thể âm: (−1)³ = −1.',
+            en: '“Negative numbers have no cube root.” That is only true for square roots, because a square is never negative. A cube can be: (−1)³ = −1.'
           } },
-          { type: 'chain', title: { vi: 'So sánh √ và ∛, căn thức bậc ba', en: 'Comparing √ vs ∛ and cube-root expressions' }, items: [
-            { svg: picCompareTable, alt: { vi: 'Bảng so sánh √a và ∛a: với số âm, lũy thừa và điều kiện xác định.', en: 'Comparison table of √a and ∛a for negative numbers, powers, and domain.' },
-              text: { vi: 'So với √a, căn bậc ba ∛a dùng được cho cả số âm và không cần dấu trị tuyệt đối.', en: 'Compared to √a, ∛a works for negative numbers and needs no absolute value.' } },
-            { svg: picCubeExpr, alt: { vi: 'Ví dụ căn thức bậc ba ∛(2x − 9) tại x = −9 bằng −3 và ∛((x − 1)³) = x − 1 không cần điều kiện.', en: 'Example of cube-root expression ∛(2x − 9) at x = −9 giving −3, and ∛((x − 1)³) = x − 1 with no domain restriction.' },
-              text: { vi: '**Căn thức bậc ba** ∛A xác định với mọi biểu thức đại số A, không cần điều kiện A ≥ 0.', en: 'A **cube-root expression** ∛A is defined for every algebraic expression A, no A ≥ 0 needed.' } }
+          { type: 'callout', kind: 'myth', text: {
+            vi: '“∛(a³) = |a|.” Dấu | | chỉ cần cho √(a²). Con thử a = −1: ∛((−1)³) = −1, còn |−1| = 1.',
+            en: '“∛(a³) = |a|.” The | | bars are only needed for √(a²). Try a = −1: ∛((−1)³) = −1, but |−1| = 1.'
+          } },
+          { type: 'chain', title: { vi: 'Căn thức bậc ba và giá trị gần đúng', en: 'Cube-root expressions and estimates' }, items: [
+            { svg: picExpr, alt: { vi: 'Thay x = −5 vào 3x + 7 được −8, rồi ∛(−8) = −2.', en: 'Put x = −5 into 3x + 7 to get −8, then ∛(−8) = −2.' },
+              text: { vi: '**Căn thức bậc ba** có dạng ∛A, với A là một biểu thức. Con thay số vào A trước rồi mới lấy căn.', en: 'A **cube-root expression** has the form ∛A, where A is an expression. Put the number into A first, then take the root.' } },
+            { svg: picCond, alt: { vi: '∛(x + 6) tính được trên cả trục số; ∛(1/(x − 2)) bị hở một điểm tại x = 2.', en: '∛(x + 6) works on the whole number line; ∛(1/(x − 2)) has a hole at x = 2.' },
+              text: { vi: '∛A **xác định** (tính được) khi A tính được, A âm cũng không sao. Nếu A có mẫu thì mẫu phải khác 0.', en: '∛A is **defined** when A itself can be worked out, even if A is negative. If A has a denominator, it must not be 0.' } },
+            { svg: picEst, alt: { vi: 'Trục số từ 1 đến 2, lập phương của hai đầu là 1 và 8, ∛2 ở khoảng 1,26.', en: 'A number line from 1 to 2; the cubes of the ends are 1 and 8, and ∛2 is at about 1.26.' },
+              text: { vi: '∛2 không phải số nguyên. Kẹp 2 giữa hai lập phương liên tiếp: 1³ < 2 < 2³, nên 1 < ∛2 < 2.', en: '∛2 is not a whole number. Trap 2 between two neighbouring cubes: 1³ < 2 < 2³, so 1 < ∛2 < 2.' } }
           ] },
           { type: 'callout', kind: 'tip', text: {
-            vi: 'Tính gần đúng ∛a bằng máy tính cầm tay: bấm phím SHIFT rồi phím căn bậc hai √ (hiện ∛), nhập số a rồi bấm =. Ví dụ ∛12 ≈ 2,29 (làm tròn 2 chữ số thập phân).',
-            en: 'On a scientific calculator: press SHIFT then the √ key (showing ∛), enter a, and press =. For example, ∛12 ≈ 2.29 (rounded to 2 decimal places).'
+            vi: 'Trên nhiều máy tính cầm tay, con bấm SHIFT rồi bấm phím √ để hiện ∛, nhập số rồi bấm dấu bằng. Con thử với ∛2, máy phải ra khoảng 1,26.',
+            en: 'On many calculators, press SHIFT then the √ key to get ∛, type the number and press equals. Try ∛2: you should get about 1.26.'
           } },
           { type: 'check', question: { id: 'm9cr-c2', type: 'mcq',
-            prompt: { vi: 'Căn thức ∛(x − 5) xác định khi nào?', en: 'When is the cube-root expression ∛(x − 5) defined?' },
+            prompt: { vi: 'Con thay x = −4 vào bốn biểu thức dưới đây. Biểu thức nào tính được?', en: 'Put x = −4 into the four expressions below. Which one can be worked out?' },
             options: [
-              { text: { vi: 'Với mọi số thực x', en: 'For every real x' }, correct: true, feedback: { vi: 'Chuẩn! Căn bậc ba tính được cho cả số dương, số 0 và số âm nên không cần điều kiện gì cho x.', en: 'Spot on! Cube roots work for positive, zero, and negative values alike, so all real x work.' } },
-              { text: { vi: 'Khi x ≥ 5', en: 'When x ≥ 5' }, feedback: { vi: 'Đó là điều kiện của căn bậc hai √(x − 5); với căn bậc ba thì x < 5 vẫn tính bình thường.', en: 'That is the condition for √(x − 5); for ∛(x − 5), values with x < 5 work fine.' } },
-              { text: { vi: 'Khi x > 5', en: 'When x > 5' }, feedback: { vi: 'Ngay cả x = 5 (được ∛0 = 0) và x = −3 (được ∛(−8) = −2) đều hoàn toàn xác định.', en: 'Both x = 5 (∛0 = 0) and x = −3 (∛(−8) = −2) are completely defined.' } },
-              { text: { vi: 'Khi x ≠ 5', en: 'When x ≠ 5' }, feedback: { vi: 'Với x = 5 ta có ∛0 = 0, vẫn xác định.', en: 'At x = 5 we get ∛0 = 0, which is defined.' } }
+              { text: { vi: '∛(x − 5)', en: '∛(x − 5)' }, correct: true, feedback: { vi: 'Đúng. Trong căn bậc ba là số âm vẫn được.', en: 'Right. A negative number is fine inside a cube root.' } },
+              { text: { vi: '√(x − 5)', en: '√(x − 5)' }, feedback: { vi: 'Con thay x vào rồi xem dấu của số nằm dưới căn bậc hai.', en: 'Put x in and look at the sign of the number under the square root.' } },
+              { text: { vi: '√(x + 1)', en: '√(x + 1)' }, feedback: { vi: 'Con tính x + 1 trước. Số đó có căn bậc hai không?', en: 'Work out x + 1 first. Does that number have a square root?' } },
+              { text: { vi: '∛(8/(x + 4))', en: '∛(8/(x + 4))' }, feedback: { vi: 'Con tính riêng mẫu x + 4 xem ra bao nhiêu.', en: 'Work out the denominator x + 4 on its own.' } }
             ],
-            explain: { vi: 'Căn thức bậc ba ∛A luôn xác định với mọi giá trị thực của biến.', en: 'A cube-root expression ∛A is defined for all real values of the variable.' } } }
+            explain: { vi: 'Tại x = −4, x − 5 = −9 nên ∛(−9) có giá trị. Hai căn bậc hai gặp số âm là −9 và −3. Biểu thức còn lại có mẫu bằng không.', en: 'At x = −4, x − 5 = −9 and ∛(−9) has a value. The two square roots meet the negative numbers −9 and −3. The last one has a zero denominator.' } } }
         ]
       },
 
       summary: {
         figure: {
-          svg: figMap,
-          alt: { vi: 'Sơ đồ 4 ô: định nghĩa ∛a, căn bậc ba số âm, hằng đẳng thức ∛(a³)=a không có trị tuyệt đối, căn thức bậc ba xác định với mọi A; đáy cảnh báo ∛8 ≠ 8 : 3.', en: 'Four-box map: definition of ∛a, negative cube roots, ∛(a³)=a with no absolute value, domain of ∛A; red warning ∛8 ≠ 8 : 3.' },
-          caption: { vi: 'Tóm tắt cả bài căn bậc ba trong một sơ đồ.', en: 'The whole cube-root lesson in one map.' }
+          svg: picMap,
+          alt: { vi: 'x lập phương thành a, a lấy căn bậc ba về x. Bên dưới: ∛(−8) = −2; ∛(a³) = a; ∛A tính được khi A tính được.', en: 'x is cubed to a, and the cube root takes a back to x. Below: ∛(−8) = −2; ∛(a³) = a; ∛A is defined when A is defined.' },
+          caption: { vi: 'Lập phương và căn bậc ba là hai chiều ngược nhau.', en: 'Cubing and taking a cube root go in opposite directions.' }
         },
         keyPoints: [
-          { svg: kpDef, alt: { vi: 'x³ = a tương đương x = ∛a.', en: 'x³ = a is equivalent to x = ∛a.' },
-            text: { vi: 'Căn bậc ba của a là số x duy nhất mà x³ = a.', en: 'The cube root of a is the unique x with x³ = a.' } },
-          { svg: kpNeg, alt: { vi: '∛(−8) = −2.', en: '∛(−8) = −2.' },
-            text: { vi: 'Số âm vẫn có căn bậc ba và cùng dấu âm.', en: 'Negative numbers have a negative cube root.' } },
-          { svg: kpId, alt: { vi: '(∛a)³ = ∛(a³) = a.', en: '(∛a)³ = ∛(a³) = a.' },
-            text: { vi: '(∛a)³ = ∛(a³) = a, không có dấu |a|.', en: '(∛a)³ = ∛(a³) = a, with no |a|.' } },
-          { svg: kpExpr, alt: { vi: 'Căn thức bậc ba ∛A xác định với mọi A.', en: 'Cube-root expression ∛A is defined for all A.' },
-            text: { vi: 'Căn thức bậc ba ∛A xác định với mọi A.', en: 'Cube-root expression ∛A is defined for all A.' } },
-          { svg: kpTrap, alt: { vi: 'Tránh nhầm ∛8 = 8 : 3 và ∛(a³) = |a|.', en: 'Avoid ∛8 = 8 : 3 and ∛(a³) = |a|.' },
-            text: { vi: 'Không chia cho 3 và không gắn | | vào ∛(a³).', en: 'Never divide by 3 or put | | on ∛(a³).' } }
+          { svg: picDef, alt: { vi: 'Khối lập phương thể tích a, cạnh ∛a', en: 'A cube of volume a and edge ∛a' },
+            text: { vi: 'Căn bậc ba của a là số x duy nhất mà x³ = a.', en: 'The cube root of a is the only x with x³ = a.' } },
+          { svg: picNeg, alt: { vi: 'Ba thừa số −2 nhân nhau ra −8', en: 'Three factors of −2 give −8' },
+            text: { vi: 'Số âm có căn bậc ba, và căn đó cũng âm.', en: 'A negative number has a cube root, and it is negative too.' } },
+          { svg: picBack, alt: { vi: 'Lập phương rồi lấy căn bậc ba thì về số cũ', en: 'Cube, then cube root: back to the same number' },
+            text: { vi: '∛(a³) = (∛a)³ = a với mọi số thực a.', en: '∛(a³) = (∛a)³ = a for every real number a.' } },
+          { svg: picCond, alt: { vi: 'Một trục số liền và một trục số hở một điểm', en: 'One full number line and one with a hole' },
+            text: { vi: '∛A xác định khi A xác định, không cần A ≥ 0.', en: '∛A is defined when A is defined; A ≥ 0 is not needed.' } },
+          { svg: picEst, alt: { vi: '∛2 nằm giữa 1 và 2', en: '∛2 lies between 1 and 2' },
+            text: { vi: 'Ước lượng ∛a: kẹp a giữa hai lập phương liên tiếp.', en: 'To estimate ∛a, trap a between two neighbouring cubes.' } }
         ],
         links: [
-          { lesson: 'm9-square-roots', note: { vi: 'Đối chiếu trực tiếp với Bài 7: √a đòi hỏi a ≥ 0 và √(a²) = |a|, còn ∛a dùng được cho mọi số thực và ∛(a³) = a.', en: 'Compare directly with Lesson 7: √a requires a ≥ 0 and √(a²) = |a|, whereas ∛a works for all reals and ∛(a³) = a.' } },
-          { lesson: 'm6-powers', note: { vi: 'Phép khai căn bậc ba chính là phép làm ngược của lũy thừa bậc ba a³ đã học từ lớp 6.', en: 'Taking a cube root is the exact inverse of cubing a³ from grade 6.' } }
+          { lesson: 'm9-square-roots', note: { vi: '√a cần a ≥ 0 và √(a²) = |a|. Còn ∛a dùng được cho mọi số thực và ∛(a³) = a.', en: '√a needs a ≥ 0, and √(a²) = |a|. But ∛a works for every real number, and ∛(a³) = a.' } },
+          { lesson: 'm6-powers', note: { vi: 'Ở lớp 6 con đã tính lập phương a³. Lấy căn bậc ba là đi ngược lại phép tính đó.', en: 'In grade 6 you worked out cubes a³. Taking a cube root undoes that.' } }
         ]
       },
 
       practice: {
         questions: [
           { id: 'm9cr-p1', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Khánh tính ∛27 = 27 : 3 = 9. Khánh nhầm ở đâu?', en: 'Khanh writes ∛27 = 27 : 3 = 9. What is the mistake?' },
+            prompt: { vi: 'Khánh viết: ∛216 = 216 : 3 = 72. Khánh sai ở đâu?', en: 'Khanh writes: ∛216 = 216 : 3 = 72. Where is the mistake?' },
             options: [
-              { text: { vi: 'Chia 27 cho 3 thay vì tìm x³ = 27', en: 'Dividing by 3 instead of solving x³ = 27' }, correct: true, feedback: { vi: 'Chính xác! Căn bậc ba tìm số tự nhân ba lần ra 27: 3 · 3 · 3 = 27, nên ∛27 = 3.', en: 'Right! A cube root asks what times itself three times gives 27: 3³ = 27, so ∛27 = 3.' } },
-              { text: { vi: 'Tính 27 : 3 = 9 bị sai', en: '27 : 3 = 9 is wrong' }, feedback: { vi: '27 : 3 đúng là 9, nhưng khai căn bậc ba không phải là chia cho 3.', en: '27 : 3 is 9, but taking a cube root is not dividing by 3.' } },
-              { text: { vi: 'Phải thêm dấu ± thành ±9', en: 'Missing a ± sign before 9' }, feedback: { vi: 'Mỗi số thực chỉ có một căn bậc ba, và 9³ = 729 ≠ 27.', en: 'Each real number has one cube root, and 9³ = 729 ≠ 27.' } },
-              { text: { vi: 'Không sai, vì chỉ số căn là 3', en: 'No mistake, since the index is 3' }, feedback: { vi: 'Thử lại: 9³ = 729, khác xa 27.', en: 'Check: 9³ = 729, nowhere near 27.' } }
+              { text: { vi: 'Ba số 72 cộng lại mới ra 216, nhân thì không', en: 'Three 72s add up to 216, they do not multiply to it' }, correct: true, feedback: { vi: 'Đúng. Căn bậc ba hỏi về phép nhân ba thừa số bằng nhau.', en: 'Right. A cube root is about multiplying three equal factors.' } },
+              { text: { vi: 'Chia sai, vì 216 : 3 không bằng 72', en: 'The division is wrong, since 216 : 3 is not 72' }, feedback: { vi: 'Con chia lại 216 cho 3 xem.', en: 'Divide 216 by 3 again.' } },
+              { text: { vi: 'Thiếu dấu ±, vì 216 có hai căn bậc ba trái dấu', en: 'The ± sign is missing, since 216 has two cube roots' }, feedback: { vi: 'Con thử lập phương một số âm. Kết quả có thể là 216 không?', en: 'Cube a negative number. Can the result be 216?' } },
+              { text: { vi: 'Không sai, vì số 3 trên dấu căn là chia cho 3', en: 'No mistake, since the 3 on the root means divide by 3' }, feedback: { vi: 'Con tính 72 · 72 rồi nhân tiếp với 72 xem có về 216 không.', en: 'Work out 72 · 72, then times 72 again. Do you get back to 216?' } }
             ],
-            explain: { vi: '∛27 = 3 vì 3³ = 27; khai căn bậc ba không phải là chia cho 3.', en: '∛27 = 3 because 3³ = 27; taking a cube root is not dividing by 3.' } },
+            explain: { vi: '6 · 6 · 6 = 216 nên ∛216 = 6. Chia cho 3 là tìm ba số bằng nhau có tổng 216, một câu hỏi khác.', en: '6 · 6 · 6 = 216, so ∛216 = 6. Dividing by 3 finds three equal numbers with sum 216, which is a different question.' } },
 
           { id: 'm9cr-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Tính giá trị của biểu thức ∛125 + ∛(−8).', en: 'Compute the value of ∛125 + ∛(−8).' },
+            prompt: { vi: 'Tìm số thực x, biết 2x³ = 54.', en: 'Find the real number x if 2x³ = 54.' },
             answer: 3, tolerance: 0,
             commonErrors: [
-              { value: 7, feedback: { vi: 'Chú ý dấu âm: ∛(−8) = −2, nên 5 + (−2) = 3, không phải 5 + 2 = 7.', en: 'Watch the sign: ∛(−8) = −2, so 5 + (−2) = 3, not 5 + 2 = 7.' } },
-              { value: 117, feedback: { vi: 'Con mới cộng 125 + (−8) = 117; phải tính từng căn bậc ba trước: 5 + (−2) = 3.', en: 'Compute each cube root first: ∛125 = 5 and ∛(−8) = −2, so 5 + (−2) = 3.' } }
+              { value: 27, feedback: { vi: 'Con mới chia hai vế cho 2. Số này là x³, chưa phải x.', en: 'You have only divided both sides by 2. This is x³, not x yet.' } },
+              { value: 9, feedback: { vi: 'Con thử lại: lập phương của 9 rồi nhân 2 có ra 54 không?', en: 'Check it: cube 9, then double it. Do you get 54?' } }
             ],
-            wrongFeedback: { vi: 'Tính ∛125 = 5 và ∛(−8) = −2 rồi cộng lại.', en: 'Find ∛125 = 5 and ∛(−8) = −2, then add them.' },
-            explain: { vi: '∛125 + ∛(−8) = 5 + (−2) = 3.', en: '∛125 + ∛(−8) = 5 + (−2) = 3.' } },
+            wrongFeedback: { vi: 'Con tìm x³ trước, rồi hỏi số nào có lập phương bằng số đó.', en: 'Find x³ first, then ask which number has that cube.' },
+            explain: { vi: 'Chia hai vế cho 2 được x³ = 27. Vì 3 · 3 · 3 = 27 nên x = ∛27 = 3.', en: 'Divide both sides by 2 to get x³ = 27. Since 3 · 3 · 3 = 27, x = ∛27 = 3.' } },
 
           { id: 'm9cr-p3', type: 'mcq', kind: 'what-if',
-            prompt: { vi: 'Nếu a < 0 thì ∛(a³) bằng biểu thức nào?', en: 'If a < 0, what does ∛(a³) equal?' },
+            prompt: { vi: 'Nếu a < 0 thì biểu thức ∛(a³) + √(a²) có giá trị thế nào?', en: 'If a < 0, what is the value of ∛(a³) + √(a²)?' },
             options: [
-              { text: { vi: 'a', en: 'a' }, correct: true, feedback: { vi: 'Chuẩn! Ví dụ a = −4: ∛((−4)³) = ∛(−64) = −4 = a. Không đổi dấu!', en: 'Exact! For a = −4: ∛((−4)³) = ∛(−64) = −4 = a. The sign stays!' } },
-              { text: { vi: '−a', en: '−a' }, feedback: { vi: 'Con đang nhầm với căn bậc hai √(a²) = |a| = −a khi a < 0.', en: 'You are mixing this up with √(a²) = |a| = −a for a < 0.' } },
-              { text: { vi: '|a|', en: '|a|' }, feedback: { vi: 'Thử a = −2: ∛(−8) = −2, còn |−2| = 2 — khác dấu nhau!', en: 'Try a = −2: ∛(−8) = −2, while |−2| = 2 — opposite signs!' } },
-              { text: { vi: 'Không xác định', en: 'Not defined' }, feedback: { vi: 'Số âm vẫn có căn bậc ba nên ∛(a³) luôn xác định với mọi a.', en: 'Negative numbers have cube roots, so ∛(a³) is defined for all a.' } }
+              { text: { vi: 'Bằng 0', en: 'It is 0' }, correct: true, feedback: { vi: 'Đúng. Hai căn cho hai số đối nhau.', en: 'Right. The two roots give opposite numbers.' } },
+              { text: { vi: 'Bằng 2a', en: 'It is 2a' }, feedback: { vi: 'Con thử a = −2. Số √((−2)²) mang dấu gì?', en: 'Try a = −2. What is the sign of √((−2)²)?' } },
+              { text: { vi: 'Bằng −2a', en: 'It is −2a' }, feedback: { vi: 'Con thử a = −2. Số ∛((−2)³) mang dấu gì?', en: 'Try a = −2. What is the sign of ∛((−2)³)?' } },
+              { text: { vi: 'Không tính được', en: 'It is not defined' }, feedback: { vi: 'Con xem số dưới căn bậc hai là a hay a². Số đó có âm không?', en: 'Is the number under the square root a or a²? Can it be negative?' } }
             ],
-            explain: { vi: 'Với mọi số thực a (dù dương hay âm), ∛(a³) = a.', en: 'For every real number a (positive or negative), ∛(a³) = a.' } },
+            explain: { vi: 'Căn bậc ba giữ dấu nên ∛(a³) = a. Căn bậc hai không âm nên √(a²) = |a| = −a. Tổng là a + (−a) = 0.', en: 'The cube root keeps the sign: ∛(a³) = a. A square root is never negative: √(a²) = |a| = −a. The sum is a + (−a) = 0.' } },
 
           { id: 'm9cr-p4', type: 'numeric', kind: 'compute',
             prompt: { vi: 'Tính giá trị của căn thức ∛(2x − 9) tại x = −9.', en: 'Find the value of ∛(2x − 9) at x = −9.' },
             answer: -3, tolerance: 0,
             commonErrors: [
-              { value: 3, feedback: { vi: 'Khi thay x = −9, trong căn là 2 · (−9) − 9 = −27 < 0, nên ∛(−27) = −3, không phải +3.', en: 'At x = −9, the radicand is 2(−9) − 9 = −27 < 0, so ∛(−27) = −3, not +3.' } },
-              { value: -27, feedback: { vi: '−27 mới là giá trị biểu thức trong căn (2x − 9); con cần lấy thêm căn bậc ba: ∛(−27) = −3.', en: '−27 is only the value inside the root (2x − 9); take the cube root to get ∛(−27) = −3.' } }
+              { value: 3, feedback: { vi: 'Con xem lại dấu của số nằm trong căn.', en: 'Check the sign of the number inside the root.' } },
+              { value: -27, feedback: { vi: 'Đây mới là số nằm trong căn. Con còn một bước nữa.', en: 'This is only the number inside the root. One more step.' } }
             ],
-            wrongFeedback: { vi: 'Thay x = −9 vào 2x − 9 được −27, rồi tính ∛(−27).', en: 'Substitute x = −9 into 2x − 9 to get −27, then compute ∛(−27).' },
-            explain: { vi: 'Thay x = −9: 2 · (−9) − 9 = −18 − 9 = −27, nên ∛(−27) = −3.', en: 'At x = −9: 2(−9) − 9 = −18 − 9 = −27, so ∛(−27) = −3.' } },
+            wrongFeedback: { vi: 'Con thay x = −9 vào 2x − 9 trước, rồi tìm số có lập phương bằng kết quả đó.', en: 'Put x = −9 into 2x − 9 first, then find the number whose cube is that result.' },
+            explain: { vi: '2 · (−9) − 9 = −18 − 9 = −27. Vì (−3)³ = −27 nên ∛(−27) = −3.', en: '2 · (−9) − 9 = −18 − 9 = −27. Since (−3)³ = −27, ∛(−27) = −3.' } },
 
           { id: 'm9cr-p5', type: 'mcq', kind: 'connect',
             figure: {
-              svg: picConnectPow,
-              alt: { vi: 'Sơ đồ nối lũy thừa bậc ba lớp 6 (4³ = 64) với phép ngược căn bậc ba lớp 9 ∛(−64).', en: 'Diagram linking grade 6 cubes (4³ = 64) with grade 9 cube root ∛(−64).' }
+              svg: picGap,
+              alt: { vi: 'Trục số từ −4 đến 0, đoạn từ −3 đến −2 được tô đậm và ghi dấu hỏi.', en: 'A number line from −4 to 0; the part from −3 to −2 is thick and marked with a question mark.' }
             },
-            prompt: { vi: 'Từ lũy thừa bậc ba lớp 6 ta biết 4³ = 64. Vậy ∛(−64) bằng bao nhiêu?', en: 'From grade 6 powers you know 4³ = 64. What is ∛(−64)?' },
+            prompt: { vi: 'Trên trục số con đã học từ lớp 6, số nào nằm giữa −3 và −2?', en: 'On the number line you know from grade 6, which number lies between −3 and −2?' },
             options: [
-              { text: { vi: '−4', en: '−4' }, correct: true, feedback: { vi: 'Chuẩn! Vì (−4)³ = −(4³) = −64 nên ∛(−64) = −4.', en: 'Right! Since (−4)³ = −(4³) = −64, ∛(−64) = −4.' } },
-              { text: { vi: '4', en: '4' }, feedback: { vi: '4³ = +64, còn đề cho −64 nên căn bậc ba phải mang dấu âm.', en: '4³ = +64, whereas we need −64, so the root must be negative.' } },
-              { text: { vi: '−8', en: '−8' }, feedback: { vi: '−8 là căn bậc hai âm của 64 (−√64), còn (−8)³ = −512.', en: '−8 is −√64; for cubes, (−8)³ = −512.' } },
-              { text: { vi: 'Không có vì −64 < 0', en: 'None since −64 < 0' }, feedback: { vi: 'Mọi số âm đều có căn bậc ba âm.', en: 'Every negative number has a negative cube root.' } }
+              { text: { vi: '∛(−20)', en: '∛(−20)' }, correct: true, feedback: { vi: 'Đúng. Con đã so sánh với hai lập phương ở hai đầu.', en: 'Right. You compared it with the cubes at the two ends.' } },
+              { text: { vi: '∛(−30)', en: '∛(−30)' }, feedback: { vi: 'Con lập phương −3 rồi so với −30. Số nào nằm bên trái?', en: 'Cube −3 and compare it with −30. Which is further left?' } },
+              { text: { vi: '∛(−6)', en: '∛(−6)' }, feedback: { vi: 'Con lập phương −2 rồi so với −6. Số nào nằm bên trái?', en: 'Cube −2 and compare it with −6. Which is further left?' } },
+              { text: { vi: '∛20', en: '∛20' }, feedback: { vi: 'Con xem số này nằm bên nào của số 0.', en: 'Which side of 0 is this number on?' } }
             ],
-            explain: { vi: '(−4)³ = −64 nên ∛(−64) = −4.', en: '(−4)³ = −64, so ∛(−64) = −4.' } },
+            explain: { vi: '(−3)³ = −27 và (−2)³ = −8. Vì −27 < −20 < −8 nên −3 < ∛(−20) < −2.', en: '(−3)³ = −27 and (−2)³ = −8. Since −27 < −20 < −8, we get −3 < ∛(−20) < −2.' } },
 
           { id: 'm9cr-p6', type: 'classify', kind: 'explain',
-            prompt: { vi: 'Mỗi biểu thức sau có xác định (có nghĩa) hay không? Xếp vào đúng ô.', en: 'Is each expression defined in the real numbers? Sort them.' },
+            prompt: { vi: 'Biểu thức nào tính được với mọi số thực x? Con xếp vào đúng ô.', en: 'Which expressions can be worked out for every real x? Sort them.' },
             buckets: [
-              { id: 'def', label: { vi: 'Xác định', en: 'Defined' } },
-              { id: 'undef', label: { vi: 'Không xác định', en: 'Not defined' } }
+              { id: 'def', label: { vi: 'Tính được với mọi x', en: 'Works for every x' } },
+              { id: 'undef', label: { vi: 'Có x không tính được', en: 'Fails for some x' } }
             ],
             items: [
-              { text: { vi: '∛(−8)', en: '∛(−8)' }, bucket: 'def', feedback: { vi: 'Số âm có căn bậc ba: ∛(−8) = −2.', en: 'Negatives have cube roots: ∛(−8) = −2.' } },
-              { text: { vi: '∛0', en: '∛0' }, bucket: 'def', feedback: { vi: '0³ = 0 nên ∛0 = 0.', en: '0³ = 0, so ∛0 = 0.' } },
-              { text: { vi: '∛(−0,001)', en: '∛(−0.001)' }, bucket: 'def', feedback: { vi: '(−0,1)³ = −0,001 nên ∛(−0,001) = −0,1.', en: '(−0.1)³ = −0.001, so ∛(−0.001) = −0.1.' } },
-              { text: { vi: '√(−8)', en: '√(−8)' }, bucket: 'undef', feedback: { vi: 'Căn bậc hai của số âm không tồn tại trong số thực.', en: 'The square root of a negative number is not real.' } },
-              { text: { vi: '√(−1)', en: '√(−1)' }, bucket: 'undef', feedback: { vi: 'Không có số thực nào bình phương lên bằng −1.', en: 'No real number squared equals −1.' } }
+              { text: { vi: '∛(x − 7)', en: '∛(x − 7)' }, bucket: 'def', feedback: { vi: 'x − 7 âm, dương hay bằng không đều có căn bậc ba.', en: 'x − 7 has a cube root whether it is negative, positive or zero.' } },
+              { text: { vi: '∛(5 − 2x)', en: '∛(5 − 2x)' }, bucket: 'def', feedback: { vi: '5 − 2x luôn là một số thực nên luôn có căn bậc ba.', en: '5 − 2x is always a real number, so it always has a cube root.' } },
+              { text: { vi: '√(x² + 1)', en: '√(x² + 1)' }, bucket: 'def', feedback: { vi: 'x² không âm nên x² + 1 luôn dương, căn bậc hai luôn tính được.', en: 'x² is never negative, so x² + 1 is always positive and the square root always works.' } },
+              { text: { vi: '√(x − 7)', en: '√(x − 7)' }, bucket: 'undef', feedback: { vi: 'Con thử x = 1: dưới căn bậc hai là số âm.', en: 'Try x = 1: the number under the square root is negative.' } },
+              { text: { vi: '∛(3/(x + 1))', en: '∛(3/(x + 1))' }, bucket: 'undef', feedback: { vi: 'Con thử x = −1: mẫu bằng không nên phân thức không tính được.', en: 'Try x = −1: the denominator is zero, so the fraction cannot be worked out.' } }
             ],
-            explain: { vi: 'Căn bậc ba ∛a xác định với mọi số thực a; chỉ căn bậc hai √a mới đòi hỏi a ≥ 0.', en: 'Cube roots ∛a are defined for all real a; only square roots √a require a ≥ 0.' } }
+            explain: { vi: 'Con nhìn biểu thức nằm trong căn. Căn bậc ba chỉ cần số đó tồn tại, căn bậc hai còn cần số đó không âm.', en: 'Look at the expression inside the root. A cube root only needs that number to exist; a square root also needs it not to be negative.' } }
         ]
       },
 
       apply: {
         intro: {
-          vi: 'Biết thể tích V của một bể chứa hoặc thùng hàng hình lập phương, ta tìm ngay độ dài cạnh bằng ∛V (nhớ đổi 1 lít = 1 dm³).',
-          en: 'Knowing the volume V of a cubic tank or crate, you immediately find its edge length via ∛V (remember 1 litre = 1 dm³).'
+          vi: 'Biết một thùng lập phương đựng bao nhiêu lít, con tìm được cạnh của nó, rồi chọn được cỡ thùng vừa ý.',
+          en: 'If you know how many litres a cubic tank holds, you can find its edge and choose the right size.'
         },
         figure: {
-          svg: figApply,
-          alt: { vi: 'Bể nước hình lập phương dung tích 64 lít bằng 64 dm³, cạnh ghi dấu hỏi ? dm.', en: 'A cubic water tank holding 64 L = 64 dm³, edge marked ? dm.' }
+          svg: picTank,
+          alt: { vi: 'Bể kính hình lập phương có 32 lít nước, mực nước cao đúng nửa bể, cạnh ghi dấu hỏi.', en: 'A cubic glass tank with 32 litres of water, exactly half full; its edge is marked with a question mark.' }
         },
         questions: [
           { id: 'm9cr-a1', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Một bể cá hình lập phương chứa đầy được đúng 64 lít nước (1 lít = 1 dm³). Cạnh bên trong của bể dài bao nhiêu dm?', en: 'A cubic fish tank holds exactly 64 litres of water (1 L = 1 dm³). How many dm long is each inside edge?' },
+            prompt: { vi: 'Đổ 32 lít nước vào một bể cá hình lập phương còn rỗng thì nước lên đúng nửa bể. Cạnh trong của bể dài bao nhiêu đề-xi-mét? (1 lít = 1 dm³)', en: 'You pour 32 litres of water into an empty cubic fish tank and it is exactly half full. How many decimetres long is its inside edge? (1 litre = 1 dm³)' },
             answer: 4, tolerance: 0, unit: { vi: 'dm', en: 'dm' },
             commonErrors: [
-              { value: 8, feedback: { vi: '8 là căn bậc hai √64 (cho diện tích), còn thể tích phải lấy căn bậc ba: ∛64 = 4.', en: '8 is the square root √64; for volume, take the cube root: ∛64 = 4.' } },
-              { value: 16, feedback: { vi: '16³ = 4096 dm³, lớn gấp 64 lần bể cá!', en: '16³ = 4096 dm³, 64 times too large!' } }
+              { value: 8, feedback: { vi: 'Số này bình phương lên mới ra thể tích cả bể. Con cần ba thừa số bằng nhau.', en: 'This number squared gives the volume of the full tank. You need three equal factors.' } },
+              { value: 2, feedback: { vi: 'Đây là chiều cao của mực nước, chưa phải cạnh bể.', en: 'This is the height of the water, not the edge of the tank.' } }
             ],
-            wrongFeedback: { vi: 'Đổi 64 L = 64 dm³, rồi tìm x sao cho x³ = 64.', en: 'Convert 64 L = 64 dm³, then solve x³ = 64.' },
-            explain: { vi: 'Thể tích 64 dm³ cho cạnh ∛64 = 4 dm (tức 40 cm).', en: 'A 64 dm³ cube has edge ∛64 = 4 dm (40 cm).' } },
+            wrongFeedback: { vi: 'Con tìm xem đầy bể thì có bao nhiêu lít, rồi mới tìm cạnh.', en: 'Find how many litres fill the whole tank, then find the edge.' },
+            explain: { vi: 'Đầy bể là 32 · 2 = 64 lít, tức 64 dm³. Vì 4 · 4 · 4 = 64 nên cạnh trong là ∛64 = 4 dm, tức 40 cm.', en: 'A full tank is 32 · 2 = 64 litres, or 64 dm³. Since 4 · 4 · 4 = 64, the inside edge is ∛64 = 4 dm, or 40 cm.' } },
 
           { id: 'm9cr-a2', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Thùng tôn A hình lập phương có thể tích 216 dm³, thùng B hình lập phương có thể tích 27 dm³. Cạnh thùng A dài gấp mấy lần cạnh thùng B?', en: 'Cubic tank A has volume 216 dm³ and cubic tank B has volume 27 dm³. How many times longer is A’s edge than B’s?' },
+            prompt: { vi: 'Hộp bỏng ngô cỡ nhỏ và cỡ lớn đều là hình lập phương. Hộp nhỏ đựng 5 lít, hộp lớn đựng 40 lít. Cạnh hộp lớn dài gấp mấy lần cạnh hộp nhỏ?', en: 'A small and a large popcorn box are both cubes. The small one holds 5 litres, the large one 40 litres. How many times as long is the large edge as the small edge?' },
             options: [
-              { text: { vi: '2 lần', en: '2 times' }, correct: true, feedback: { vi: 'Chính xác! Cạnh A là ∛216 = 6 dm, cạnh B là ∛27 = 3 dm, tỉ số là 6 : 3 = 2 lần (cũng bằng ∛(216 : 27) = ∛8 = 2).', en: 'Exact! Edge A is ∛216 = 6 dm and edge B is ∛27 = 3 dm, so 6 ÷ 3 = 2 (also ∛(216 ÷ 27) = ∛8 = 2).' } },
-              { text: { vi: '8 lần', en: '8 times' }, feedback: { vi: '8 là tỉ số thể tích (216 : 27). Tỉ số cạnh là ∛8 = 2 lần.', en: '8 is the volume ratio (216 ÷ 27). The edge ratio is ∛8 = 2.' } },
-              { text: { vi: '4 lần', en: '4 times' }, feedback: { vi: 'Nếu cạnh gấp 4 lần thì thể tích gấp 4³ = 64 lần, không phải 8 lần.', en: 'An edge 4 times longer gives 4³ = 64 times the volume, not 8.' } },
-              { text: { vi: '3 lần', en: '3 times' }, feedback: { vi: 'Nếu cạnh gấp 3 lần thì thể tích gấp 3³ = 27 lần.', en: 'An edge 3 times longer gives 3³ = 27 times the volume.' } }
+              { text: { vi: '2 lần', en: '2 times' }, correct: true, feedback: { vi: 'Đúng. Con không cần biết từng cạnh, chỉ cần tỉ số.', en: 'Right. You only need the ratio, not each edge.' } },
+              { text: { vi: '8 lần', en: '8 times' }, feedback: { vi: 'Đó là tỉ số hai thể tích. Cạnh dài gấp 8 thì thể tích còn gấp nhiều hơn thế.', en: 'That is the ratio of the volumes. With an edge 8 times as long, the volume grows much more than that.' } },
+              { text: { vi: '4 lần', en: '4 times' }, feedback: { vi: 'Con tính 4 · 4 · 4 rồi so với 40 : 5.', en: 'Work out 4 · 4 · 4 and compare it with 40 : 5.' } },
+              { text: { vi: '3 lần', en: '3 times' }, feedback: { vi: 'Con tính 3 · 3 · 3 rồi so với 40 : 5.', en: 'Work out 3 · 3 · 3 and compare it with 40 : 5.' } }
             ],
-            explain: { vi: 'Cạnh A là ∛216 = 6 dm, cạnh B là ∛27 = 3 dm, nên cạnh A gấp 2 lần cạnh B.', en: 'Edge A is ∛216 = 6 dm and edge B is ∛27 = 3 dm, so A’s edge is 2 times B’s.' } },
+            explain: { vi: 'Lấy 40 chia 5, thể tích gấp 8 lần. Cạnh gấp k lần thì thể tích gấp k · k · k lần. Vì 2 · 2 · 2 ra đúng 8 nên k = ∛8 = 2.', en: 'Divide 40 by 5: the volume is 8 times as big. If the edge is k times as long, the volume is k · k · k times as big. Since 2 · 2 · 2 makes exactly 8, k = ∛8 = 2.' } },
 
           { id: 'm9cr-a3', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Một kho lạnh đặt một thùng xốp hình lập phương có thể tích 1 000 lít. Người ta muốn đóng thùng mới hình lập phương có thể tích chỉ bằng một nửa (500 lít). Cạnh thùng mới nằm giữa hai số nguyên nào (tính theo dm)?', en: 'A cold store has a 1000-litre cubic box and wants a smaller cubic box of half the volume (500 L). Between which two whole numbers (in dm) does the new edge lie?' },
+            prompt: { vi: 'Nhà con cần một thùng lập phương hứng đủ 400 lít nước mưa. Cửa hàng chỉ bán thùng có cạnh trong là số nguyên đề-xi-mét. Cỡ nhỏ nhất vẫn đủ chứa là cỡ nào?', en: 'Your family needs a cubic tank for 400 litres of rainwater. The shop only sells tanks whose inside edge is a whole number of decimetres. Which is the smallest size that is big enough?' },
             options: [
-              { text: { vi: '7 dm và 8 dm', en: '7 dm and 8 dm' }, correct: true, feedback: { vi: 'Chuẩn! Vì 7³ = 343 < 500 < 512 = 8³ nên 7 < ∛500 < 8 (gần 7,94 dm, gần sát 8 dm!).', en: 'Spot on! Since 7³ = 343 < 500 < 512 = 8³, we have 7 < ∛500 < 8 (about 7.94 dm!).' } },
-              { text: { vi: '5 dm và 6 dm', en: '5 dm and 6 dm' }, feedback: { vi: 'Cạnh 5 dm chỉ có thể tích 5³ = 125 L, bằng 1/8 chứ không phải 1/2 thùng 1 000 L!', en: 'A 5 dm edge only holds 5³ = 125 L — one-eighth, not half of 1000 L!' } },
-              { text: { vi: '8 dm và 9 dm', en: '8 dm and 9 dm' }, feedback: { vi: 'Vì 8³ = 512 > 500 nên cạnh thùng 500 L phải nhỏ hơn 8 dm một chút.', en: 'Since 8³ = 512 > 500, the 500 L cube edge is just under 8 dm.' } },
-              { text: { vi: '6 dm và 7 dm', en: '6 dm and 7 dm' }, feedback: { vi: '7³ = 343 vẫn nhỏ hơn 500 nên cạnh phải lớn hơn 7 dm.', en: '7³ = 343 is still less than 500, so the edge is greater than 7 dm.' } }
+              { text: { vi: '8 dm', en: '8 dm' }, correct: true, feedback: { vi: 'Đúng. Ở đây phải lấy cỡ lớn hơn thì nước mới không tràn.', en: 'Right. Here you must go up a size so the water does not overflow.' } },
+              { text: { vi: '7 dm', en: '7 dm' }, feedback: { vi: 'Con tính 7 · 7 · 7 rồi so với 400. Nước có tràn không?', en: 'Work out 7 · 7 · 7 and compare it with 400. Does it overflow?' } },
+              { text: { vi: '9 dm', en: '9 dm' }, feedback: { vi: 'Cỡ này đủ chứa. Con thử xem cỡ nhỏ hơn một nấc còn đủ không.', en: 'This is big enough. Is one size smaller still enough?' } },
+              { text: { vi: '20 dm', en: '20 dm' }, feedback: { vi: 'Thùng này cao tới 2 m. Con vừa lấy căn bậc hai của 400 phải không?', en: 'That tank is 2 m tall. Did you take the square root of 400?' } }
             ],
-            explain: { vi: '343 < 500 < 512 tức 7³ < 500 < 8³, nên 7 < ∛500 < 8.', en: '343 < 500 < 512 means 7³ < 500 < 8³, so 7 < ∛500 < 8.' } }
+            explain: { vi: '7³ = 343 còn thiếu, 8³ = 512 thì đủ. ∛400 ≈ 7,37; làm tròn thông thường ra 7 thì thùng lại không đủ chứa.', en: '7³ = 343 is too small, 8³ = 512 is enough. ∛400 ≈ 7.37; ordinary rounding gives 7, but that tank would be too small.' } }
         ],
         mission: {
-          vi: 'Tìm một hộp giấy hoặc bình đựng nước ở nhà có ghi dung tích theo lít hoặc ml (1 000 ml = 1 dm³). Dùng máy tính cầm tay bấm SHIFT + √ để tính xem nếu đổ lượng nước đó vào một hộp hình lập phương thì cạnh hộp dài khoảng bao nhiêu cm.',
-          en: 'Find a bottle or carton at home with its volume in litres or mL (1000 mL = 1 dm³). Use a calculator (SHIFT + √) to find the edge length in cm if that liquid filled a cube.'
+          vi: 'Con tìm một chai nước hoặc hộp sữa có ghi dung tích theo mi-li-lít (1 ml = 1 cm³). Nếu rót hết vào một hộp lập phương thì cạnh hộp dài mấy xăng-ti-mét? Con đoán trước, bấm ∛ trên máy tính, rồi lấy thước đánh dấu độ dài ấy lên vỏ chai để so.',
+          en: 'Find a water bottle or milk carton with its volume in millilitres (1 ml = 1 cm³). If you poured it all into a cube, how many centimetres long would the edge be? Guess first, press ∛ on a calculator, then mark that length on the bottle with a ruler and compare.'
         }
       },
 
@@ -434,11 +368,11 @@
           { id: 'm9cr-r3', front: { vi: 'So sánh √(a²) và ∛(a³).', en: 'Compare √(a²) and ∛(a³).' },
             back: { vi: '√(a²) = |a| (luôn không âm), còn ∛(a³) = a (giữ nguyên dấu của a).', en: '√(a²) = |a| (never negative), while ∛(a³) = a (keeps the sign of a).' } },
           { id: 'm9cr-r4', front: { vi: 'Căn thức bậc ba ∛A xác định khi nào?', en: 'When is a cube-root expression ∛A defined?' },
-            back: { vi: 'Xác định với mọi giá trị của biến (không cần A ≥ 0).', en: 'For all real values of the variable (no A ≥ 0 needed).' } },
+            back: { vi: 'Khi A xác định, không cần A ≥ 0. Nếu A là đa thức thì ∛A xác định với mọi giá trị của biến.', en: 'When A is defined; A ≥ 0 is not needed. If A is a polynomial, ∛A is defined for every value of the variable.' } },
           { id: 'm9cr-r5', front: { vi: 'Cách bấm ∛a trên máy tính cầm tay phổ thông?', en: 'How do you enter ∛a on a scientific calculator?' },
             back: { vi: 'Bấm SHIFT rồi phím √ (hiện ∛), nhập số a rồi bấm =.', en: 'Press SHIFT then √ (shows ∛), enter a, and press =.' } },
-          { id: 'm9cr-r6', front: { vi: 'Thể tích hình lập phương tăng 8 lần thì cạnh tăng mấy lần?', en: 'If a cube’s volume multiplies by 8, how does its edge change?' },
-            back: { vi: 'Cạnh tăng ∛8 = 2 lần.', en: 'Its edge multiplies by ∛8 = 2.' } }
+          { id: 'm9cr-r6', front: { vi: 'Thể tích hình lập phương gấp lên 8 lần thì cạnh gấp lên mấy lần?', en: 'If a cube’s volume is multiplied by 8, what is its edge multiplied by?' },
+            back: { vi: 'Cạnh gấp ∛8 = 2 lần.', en: 'Its edge is multiplied by ∛8 = 2.' } }
         ]
       }
     }

@@ -1,8 +1,7 @@
-/* m9-cube-roots widgets: "cube-builder" (xếp khối lập phương & tìm căn bậc ba).
- *   - Mode 1 (build): pick edge n (1..5), draws an isometric n×n×n cube divided into unit cubes,
- *     counts total unit cubes n³, and verifies ∛(n³) = n.
- *   - Mode 2 (find): pick a volume/number a (including negatives and non-perfect cubes) to test
- *     isPerfectCube(a) and compute exact or approximate ∛a.
+/* m9-cube-roots widget "cube-builder": four short guessing games about cubes and cube roots.
+ *   count: how many small cubes along each edge?   edge: how many litres for a decimal edge?
+ *   neg: cube roots of negative numbers            est: between which two whole numbers?
+ * Guess first, then the picture and the numbers appear. Only the first guess of each number counts.
  * Pure model: KL.widgets['m9-cube-roots/cube-builder'].model (no DOM, unit-testable).
  */
 (function (root) {
@@ -14,7 +13,6 @@
     if (typeof n !== 'number' || !isFinite(n)) return null;
     return n * n * n;
   }
-
   function icbrt(n) {
     if (typeof n !== 'number' || !isFinite(n) || Math.floor(n) !== n) return null;
     var r = Math.round(Math.cbrt(n));
@@ -23,32 +21,18 @@
     if ((r + 1) * (r + 1) * (r + 1) === n) return r + 1;
     return null;
   }
-
-  function isPerfectCube(n) {
-    return icbrt(n) !== null;
-  }
-
+  function isPerfectCube(n) { return icbrt(n) !== null; }
   function cbrt(x) {
     if (typeof x !== 'number' || !isFinite(x)) return null;
     var exact = icbrt(x);
-    if (exact !== null) return exact;
-    return Math.cbrt(x);
+    return exact !== null ? exact : Math.cbrt(x);
   }
-
   function check(a) {
     if (typeof a !== 'number' || !isFinite(a)) return null;
-    var r = cbrt(a);
-    var exact = isPerfectCube(a);
-    return {
-      a: a,
-      root: r,
-      exact: exact,
-      approx: exact ? r : Math.round(r * 100) / 100,
-      reconstructed: r * r * r,
-      ok: Math.abs(r * r * r - a) < 1e-6 * Math.max(1, Math.abs(a))
-    };
+    var r = cbrt(a), exact = isPerfectCube(a);
+    return { a: a, root: r, exact: exact, approx: exact ? r : Math.round(r * 100) / 100, reconstructed: r * r * r,
+      ok: Math.abs(r * r * r - a) < 1e-6 * Math.max(1, Math.abs(a)) };
   }
-
   function fmt(x, places, sep) {
     if (x === null || x === undefined || !isFinite(x)) return '?';
     var neg = x < 0, v = Math.abs(x);
@@ -59,170 +43,214 @@
   function formatVi(x, places) { return fmt(x, places, ','); }
   function formatEn(x, places) { return fmt(x, places, '.'); }
 
-  var model = {
-    EDGES: [1, 2, 3, 4, 5],
-    NUMBERS: [-64, -27, -8, 0, 8, 20, 27, 64, 100, 125],
-    cube: cube,
-    icbrt: icbrt,
-    isPerfectCube: isPerfectCube,
-    cbrt: cbrt,
-    check: check,
-    formatVi: formatVi,
-    formatEn: formatEn
+  /** First tries of a group of cases. A miss locks the case until a NEW case is right the first time;
+   *  when every case left is locked, all of them open again. */
+  function marks(ids) {
+    var ok = {}, lock = {};
+    return {
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
+          }
+        }
+        return out;
+      }
+    };
+  }
+
+  /* Four options in each case; inside a game the right one never sits twice in the same place. NONE = "no such number". */
+  var NONE = 'none', NEED = 3;
+  var CASES = {
+    count: [{ x: 729, options: [27, 81, 9, 10], answer: 2 }, { x: 1331, options: [11, 13, 36, 121], answer: 0 }, { x: 8000, options: [80, 200, 18, 20], answer: 3 }, { x: 1728, options: [14, 12, 42, 144], answer: 1 }],
+    edge: [{ x: 0.5, options: [0.25, 0.125, 1.5, 0.15], answer: 1 }, { x: 0.2, options: [0.6, 0.04, 0.8, 0.008], answer: 3 }, { x: 1.5, options: [3.375, 4.5, 2.25, 1.125], answer: 0 }, { x: 1.1, options: [3.3, 1.21, 1.331, 1.1], answer: 2 }],
+    neg: [{ x: -8, options: [2, -4, NONE, -2], answer: 3 }, { x: -1, options: [-1, 1, NONE, -3], answer: 0 }, { x: -1000, options: [NONE, 10, -10, -100], answer: 2 }, { x: -0.001, options: [0.1, -0.1, -0.01, NONE], answer: 1 }],
+    est: [{ x: 2, options: [0, 2, 1, 10], answer: 2 }, { x: 900, options: [9, 30, 8, 10], answer: 0 }, { x: 1500, options: [38, 12, 10, 11], answer: 3 }, { x: 1100, options: [9, 10, 33, 11], answer: 1 }]   // est: the smaller of the two whole numbers
   };
+  var TASK = { count: 'build-3', edge: 'build-other', neg: 'find-neg', est: 'find-noncube' };
+  var ORDER = ['count', 'edge', 'neg', 'est'];
+
+  var model = { cube: cube, icbrt: icbrt, isPerfectCube: isPerfectCube, cbrt: cbrt, check: check, formatVi: formatVi, formatEn: formatEn,
+    marks: marks, CASES: CASES, TASK: TASK, ORDER: ORDER, NEED: NEED, NONE: NONE };
+
+  /** A number as text: true minus sign, an unbreakable space between thousands, comma or point for decimals. */
+  function str(v, sep) {
+    var p = String(Math.abs(Math.round(v * 1e6) / 1e6)).split('.');
+    return (v < 0 ? MINUS : '') + p[0].replace(/\B(?=(\d{3})+$)/g, '\u00a0') + (p[1] ? sep + p[1] : '');
+  }
+  function num(v) { return { vi: str(v, ','), en: str(v, '.') }; }
+  function par(v) { var n = num(v); return v < 0 ? { vi: '(' + n.vi + ')', en: '(' + n.en + ')' } : n; }
+  /** say('{0}³ = {1}', '…', [bi, bi]) fills the same numbers into both languages. */
+  function say(vi, en, list) {
+    function put(s, l) { return s.replace(/\{(\d)\}/g, function (_, i) { return list[i][l]; }); }
+    return { vi: put(vi, 'vi'), en: put(en, 'en') };
+  }
+  function join(a, b) { return b ? { vi: a.vi + ' ' + b.vi, en: a.en + ' ' + b.en } : a; }
+
+  var GAME = {
+    count: {
+      tab: { vi: 'Đếm khối', en: 'Count cubes' },
+      name: function (c) { return say('{0} khối', '{0} cubes', [num(c.x)]); },
+      ask: function (c) { return say('{0} khối nhỏ xếp vừa đủ thành một khối lập phương đặc. Mỗi cạnh có mấy khối?', '{0} small cubes make one solid big cube, with none left over. How many are along each edge?', [num(c.x)]); },
+      option: function (v) { return say('{0} khối', '{0} cubes', [num(v)]); },
+      hint: function (c, v) { return say('Mỗi cạnh {0} khối thì phải có {0}³ = {1} khối.', 'With {0} along each edge you need {0}³ = {1} cubes.', [num(v), num(cube(v))]); },
+      full: function (c) { var n = cbrt(c.x); return say('Có {0} tầng, mỗi tầng {0} · {0} = {1} khối, tất cả {2} khối. Vậy ∛{2} = {0}.', 'There are {0} layers of {0} · {0} = {1} cubes, {2} in all. So ∛{2} = {0}.', [num(n), num(n * n), num(c.x)]); }
+    },
+    edge: {
+      tab: { vi: 'Cạnh lẻ', en: 'Decimal edges' },
+      name: function (c) { return say('{0} dm', '{0} dm', [num(c.x)]); },
+      ask: function (c) { return say('Hộp lập phương có cạnh trong {0} dm. Hộp đựng bao nhiêu lít? (1 lít = 1 dm³)', 'A cubic box has an inside edge of {0} dm. How many litres does it hold? (1 litre = 1 dm³)', [num(c.x)]); },
+      option: function (v) { return say('{0} lít', v === 1 ? '{0} litre' : '{0} litres', [num(v)]); },
+      hint: function (c, v) {
+        if (Math.abs(v - 3 * c.x) < 1e-9) return say('Con đã cộng ba cạnh lại.', 'You added three edges.', []);
+        if (Math.abs(v - c.x * c.x) < 1e-9) return say('Con mới nhân hai cạnh, đó là diện tích một mặt.', 'You multiplied only two edges: that is the area of one face.', []);
+        return say('Con đặt lại phép nhân ba thừa số và đếm chữ số sau dấu phẩy.', 'Multiply the three factors again and count the decimal places.', []);
+      },
+      full: function (c) { return say('{0} · {0} · {0} = {1} nên hộp đựng {1} lít. Đi ngược lại, ∛{1} = {0}.', '{0} · {0} · {0} = {1}, so the box holds {1} litres. Going back, ∛{1} = {0}.', [num(c.x), num(cube(c.x))]); }
+    },
+    neg: {
+      tab: { vi: 'Số âm', en: 'Negatives' },
+      name: function (c) { return num(c.x); },
+      ask: function (c) { return say('Số nào nhân với chính nó đủ ba thừa số thì ra {0}?', 'Which number, used three times as a factor, gives {0}?', [num(c.x)]); },
+      option: function (v) { return v === NONE ? { vi: 'Không có', en: 'None' } : num(v); },
+      hint: function (c, v) {
+        if (v === NONE) return say('Có một số như thế, con xem dấu ở từng bước nhân.', 'There is one: look at the sign after each step.', []);
+        if (v > 0) return say('Ba số dương nhân nhau không thể ra số âm.', 'Three positive numbers cannot multiply to a negative one.', []);
+        return say('Dấu ổn rồi nhưng độ lớn chưa khớp.', 'The sign is fine but the size does not fit.', []);
+      },
+      full: function (c) { var r = root3(c.x); return say('Hai thừa số đầu nhân nhau ra +{1}, nhân thêm {0} thì ra {2}. Vậy ∛({2}) = {0}.', 'The first two factors give +{1}; times {0} once more gives {2}. So ∛({2}) = {0}.', [num(r), num(r * r), num(c.x)]); }
+    },
+    est: {
+      tab: { vi: 'Ước lượng', en: 'Estimate' },
+      name: function (c) { return say('∛{0}', '∛{0}', [num(c.x)]); },
+      ask: function (c) { return say('∛{0} nằm giữa hai số nguyên liên tiếp nào?', 'Between which two consecutive whole numbers does ∛{0} lie?', [num(c.x)]); },
+      option: function (v) { return say('{0} và {1}', '{0} and {1}', [num(v), num(v + 1)]); },
+      hint: function (c, v) {
+        return cube(v) > c.x ? say('{0}³ = {1} đã lớn hơn {2}.', '{0}³ = {1} is already more than {2}.', [num(v), num(cube(v)), num(c.x)])
+          : say('{0}³ = {1} vẫn nhỏ hơn {2}.', '{0}³ = {1} is still less than {2}.', [num(v + 1), num(cube(v + 1)), num(c.x)]);
+      },
+      full: function (c) { var k = Math.floor(cbrt(c.x)); return say('{0}³ = {1} < {2} < {3} = {4}³. Bấm máy tính được ∛{2} ≈ {5}.', '{0}³ = {1} < {2} < {3} = {4}³. A calculator gives ∛{2} ≈ {5}.', [num(k), num(cube(k)), num(c.x), num(cube(k + 1)), num(k + 1), { vi: formatVi(cbrt(c.x), 2), en: formatEn(cbrt(c.x), 2) }]); }
+    }
+  };
+  function root3(x) { return Math.round(cbrt(x) * 1e6) / 1e6; }
+  var AGAIN = { vi: 'Con đoán đúng một số mới rồi mới quay lại số này.', en: 'Get a new one right before coming back to this one.' };
+  var REOPEN = { vi: 'Con được thử lại tất cả các số còn lại.', en: 'You can try all the remaining ones again.' };
+  var FREED = { vi: 'Số đoán sai lúc trước đã mở lại.', en: 'The one you missed is open again.' };
+  var USED = { vi: 'Số này đã kiểm tra rồi. Con chọn số khác nhé.', en: 'This one is already checked. Pick another one.' };
+
+  /* ---------- pictures, as markup ---------- */
+  var INK = '#0f172a', BLUE = '#1e3a8a', RED = '#b91c1c', GREEN = '#166534', VIOLET = '#6d28d9';
+  var C30 = Math.sqrt(3) / 2;
+  function r1(v) { return Math.round(v * 10) / 10; }
+  /** Isometric cube round its middle corner (cx, cy); every edge is `s` long; n > 1 draws the small cubes on the faces. */
+  function iso(cx, cy, s, n, dashed) {
+    var a = s * C30, b = s / 2, O = [cx, cy], T = [cx, cy - s], L = [cx - a, cy - b], R = [cx + a, cy - b], D = [cx, cy + s], P = [cx - a, cy + b], Q = [cx + a, cy + b], out = '';
+    function face(p, fill) { return '<polygon class="' + (dashed ? 'unit' : 'face') + '" points="' + p.map(function (q) { return r1(q[0]) + ',' + r1(q[1]); }).join(' ') + '" fill="' + (dashed ? 'none' : fill) + '" stroke="' + (dashed ? '#475569' : VIOLET) + '" stroke-width="2.2" stroke-linejoin="round"' + (dashed ? ' stroke-dasharray="6 5"' : '') + '/>'; }
+    function rule(p, q, u, v) { // lines across a face from edge p-q to edge u-v
+      var s2 = '';
+      for (var i = 1; i < n; i++) { var f = i / n; s2 += 'M' + r1(p[0] + (q[0] - p[0]) * f) + ',' + r1(p[1] + (q[1] - p[1]) * f) + ' L' + r1(u[0] + (v[0] - u[0]) * f) + ',' + r1(u[1] + (v[1] - u[1]) * f) + ' '; }
+      return s2;
+    }
+    out = face([T, R, O, L], '#ede9fe') + face([L, O, D, P], '#c4b5fd') + face([O, R, Q, D], '#a78bfa');
+    if (n > 1) out += '<path class="grid" d="' + (rule(L, T, O, R) + rule(T, R, L, O) + rule(L, O, P, D) + rule(L, P, O, D) + rule(O, R, D, Q) + rule(O, D, R, Q)).trim() + '" fill="none" stroke="' + VIOLET + '" stroke-width="' + (n > 12 ? 0.7 : 1.1) + '"/>';
+    return out;
+  }
+  function draw(game, c, open) {
+    var S = KL.svg, out = '<rect width="400" height="232" rx="16" fill="#f8fafc"/>';
+    function lab(x, y, b, fill, anchor) { return S.t(x, y, b.vi, b.en, { size: 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+    function line(d, color, w) { return '<path d="' + d + '" fill="none" stroke="' + (color || '#475569') + '" stroke-width="' + (w || 2.5) + '" stroke-linejoin="round"/>'; }
+    var x = num(c.x), r = cbrt(c.x);
+    if (game === 'count') return out + iso(108, 116, 88, open ? r : 1) + lab(300, 84, say('{0} khối', '{0} cubes', [x])) + lab(300, 154, say('{0} mỗi cạnh', '{0} per edge', [open ? num(r) : { vi: '?', en: '?' }]), open ? GREEN : RED);
+    if (game === 'edge') return out + iso(92, 208 - 56 * c.x, 56 * c.x, 1) + iso(92, 152, 56, 1, true) + lab(288, 56, say('cạnh {0} dm', 'edge {0} dm', [x])) +
+      lab(288, 116, say('{0} lít', '{0} litres', [open ? num(cube(c.x)) : { vi: '?', en: '?' }]), open ? GREEN : RED) + lab(288, 178, { vi: 'nét đứt: 1 lít', en: 'dashed: 1 litre' }, '#334155');
+    if (game === 'neg') {
+      var f = open ? par(root3(c.x)) : { vi: '?', en: '?' };
+      [66, 200, 334].forEach(function (cx) { out += '<rect class="factor" x="' + (cx - 54) + '" y="14" width="108" height="64" rx="12" fill="#ffffff" stroke="' + VIOLET + '" stroke-width="2.5"/>' + lab(cx, f.vi === f.en ? 54 : 43, f, open ? GREEN : RED); });
+      out += '<circle cx="133" cy="46" r="4" fill="' + INK + '"/><circle cx="267" cy="46" r="4" fill="' + INK + '"/>';
+      if (open) out += line('M66,80 V92 H200 V80') + lab(133, 117, say('+{0}', '+{0}', [num(root3(c.x) * root3(c.x))]), RED) + line('M133,' + (f.vi === f.en ? 127 : 150) + ' V160 H334 V80');
+      return out + lab(200, 188, open ? x : say('tích: {0}', 'product: {0}', [x]), BLUE);
+    }
+    if (!open) return out + iso(108, 116, 88, 1) + lab(300, 90, say('V = {0}', 'V = {0}', [x])) + lab(300, 158, say('∛{0} = ?', '∛{0} = ?', [x]), RED);
+    var k = Math.floor(r), px = 90 + 220 * (r - k), txt = say('∛{0} ≈ {1}', '∛{0} ≈ {1}', [x, { vi: formatVi(r, 2), en: formatEn(r, 2) }]), half = txt.vi.length * 7.3 + 10;
+    return out + line('M40,112 H360 M90,101 V123 M310,101 V123', INK, 3) + '<circle class="pt" cx="' + r1(px) + '" cy="112" r="8" fill="' + VIOLET + '"/>' + lab(r1(Math.min(400 - half, Math.max(half, px))), 58, txt, GREEN) +
+      lab(90, 152, num(k)) + lab(310, 152, num(k + 1)) + lab(92, 196, say('{0}³ = {1}', '{0}³ = {1}', [num(k), num(cube(k))]), BLUE) + lab(308, 196, say('{0}³ = {1}', '{0}³ = {1}', [num(k + 1), num(cube(k + 1))]), BLUE);
+  }
 
   function cubeBuilder(host, ctx) {
-    var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
-    var INK = '#1e293b', MUTED = '#64748b', BLUE = '#1d4ed8', GREEN = '#15803d', ORANGE = '#c2410c', PURPLE = '#6d28d9';
-    var st = { mode: 'build', n: 3, a: 27 };
+    var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear;
+    KL.ui.addStyle('m9-cube-roots', '.m9cr-lab .kl-svg{max-width:460px;display:block;margin:.6rem auto}.m9cr-lab .wk-seg button,.m9cr-lab .wk-btn{min-height:46px;min-width:48px}.m9cr-lab .wk-group{margin-top:.6rem}');
+    var st = { game: 'count' }, book = {}, now = {};
+    ORDER.forEach(function (g) { book[g] = marks(CASES[g].map(function (c) { return String(c.x); })); now[g] = { i: 0, pick: null, seen: false, note: null }; });
+    function me() { return now[st.game]; }
+    function item() { return CASES[st.game][me().i]; }
+    function fresh() { var id = String(item().x), b = book[st.game]; return !b.ok[id] && !b.lock[id]; }
 
-    KL.ui.addStyle('m9-cube-roots', '.m9cr-lab .wk-seg button{min-height:44px;min-width:42px}.m9cr-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.6rem;align-items:flex-end}' +
-      '.m9cr-lab [hidden]{display:none}.m9cr-lab .wk-readout{flex-direction:column;align-items:flex-start}.m9cr-big{font-size:1.05rem}');
-    var wrap = h('div.m9cr-lab');
+    var wrap = h('div.m9cr-lab'), redraw = [];
     host.appendChild(wrap);
-    function same(s) { return { vi: s, en: s }; }
-    function snum(v) { return v < 0 ? MINUS + Math.abs(v) : String(v); }
-
-    function seg(label, options, get, set, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role });
-      function draw() {
-        KL.ui.clear(box);
-        options.forEach(function (o) {
-          box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value),
-            onclick: function () { set(o.value); redraw(); } }, bi(o.label)));
+    /** A labelled group of buttons, made once; look(value) is read again after each press. */
+    function seg(role, label, values, look, press) {
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v);
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== o.label.vi) { clear(b.el).appendChild(bi(o.label)); b.was = o.label.vi; }
         });
-      }
-      draw();
-      var g = h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
-      g.redraw = draw;
-      return g;
+      });
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(label)]), h('div.wk-seg', { role: 'group', 'data-role': role }, btns.map(function (b) { return b.el; }))]);
     }
 
-    var modeSeg = seg({ vi: 'Chế độ', en: 'Mode' }, [
-      { value: 'build', label: { vi: 'Xếp khối lập phương', en: 'Build a cube' } },
-      { value: 'find', label: { vi: 'Thể tích → Cạnh (∛a)', en: 'Volume → Edge (∛a)' } }
-    ], function () { return st.mode; }, function (v) { st.mode = v; }, 'mode');
-    wrap.appendChild(h('div.wk-controls', null, [modeSeg]));
+    wrap.appendChild(seg('game', { vi: 'Chọn trò', en: 'Pick a game' }, ORDER, function (g) { return { pressed: st.game === g, label: GAME[g].tab }; }, function (g) { st.game = g; }));
+    wrap.appendChild(seg('case', { vi: 'Chọn số', en: 'Pick a number' }, [0, 1, 2, 3], function (i) {
+      var c = CASES[st.game][i], id = String(c.x), b = book[st.game], m = b.ok[id] ? 'ok' : b.lock[id] ? 'lock' : '', t = GAME[st.game].name(c), s = m === 'ok' ? ' ✓' : m ? ' ✗' : '';
+      return { pressed: me().i === i, mark: m, label: { vi: t.vi + s, en: t.en + s } };
+    }, function (i) {
+      var s = me(), c = CASES[st.game][i];
+      if (book[st.game].lock[String(c.x)]) { s.note = { vi: 'Số này đang để sau. ' + AGAIN.vi, en: 'This one is waiting. ' + AGAIN.en }; return; }
+      s.i = i; s.pick = null; s.seen = false; s.note = null;
+    }));
+    var pic = KL.svg.create(400, 232, { alt: { vi: 'Hình của số đang chọn; đoán xong mới hiện kết quả', en: 'A picture of the chosen number; the result shows after the guess' } });
+    pic.setAttribute('data-role', 'picture');
+    var ask = h('div.wk-readout', { 'data-role': 'ask' }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' }), asked = '';
+    wrap.appendChild(pic); wrap.appendChild(ask);
+    wrap.appendChild(seg('pick', { vi: 'Con đoán', en: 'Your guess' }, [0, 1, 2, 3], function (k) { return { pressed: me().pick === k, label: GAME[st.game].option(item().options[k]) }; }, function (k) {
+      var s = me();
+      if (s.seen && fresh()) s.seen = false;   // opened again: a new guess starts it afresh
+      if (s.seen) { s.note = USED; return; }
+      s.pick = k; s.note = null;
+    }));
+    wrap.appendChild(h('div.wk-controls', null, [h('button.wk-btn', { type: 'button', 'data-role': 'go', onclick: function () { go(); render(); } }, [bi({ vi: 'Kiểm tra', en: 'Check' })])]));
+    wrap.appendChild(msg);
 
-    var svg = S.create(340, 230, { alt: { vi: 'Khối lập phương n × n × n và giá trị căn bậc ba', en: 'An n × n × n cube and its cube root' }, maxWidth: 460 });
-    wrap.appendChild(svg);
-
-    var segEdge = seg({ vi: 'Cạnh n', en: 'Edge n' }, model.EDGES.map(function (n) { return { value: n, label: same(String(n)) }; }),
-      function () { return st.n; }, function (v) { st.n = v; }, 'edge-pick');
-    var segNum = seg({ vi: 'Số a', en: 'Number a' }, model.NUMBERS.map(function (v) { return { value: v, label: same(snum(v)) }; }),
-      function () { return st.a; }, function (v) { st.a = v; }, 'num-pick');
-    var rowBuild = h('div.m9cr-row', null, [segEdge]);
-    var rowFind = h('div.m9cr-row', null, [segNum]);
-    wrap.appendChild(rowBuild); wrap.appendChild(rowFind);
-
-    var out = h('div.wk-readout', { 'data-role': 'out' });
-    var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-    wrap.appendChild(out); wrap.appendChild(msg);
-
-    function text(x, y, s, fill, size, role) {
-      svg.appendChild(el('text', { x: x, y: y, 'text-anchor': 'middle', 'font-size': size || 19, 'font-weight': 800, fill: fill || INK,
-        stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round', text: s, 'data-role': role || null }));
+    function go() {
+      var s = me(), c = item(), g = GAME[st.game], b = book[st.game];
+      if (s.seen || !fresh()) { s.note = USED; return; }
+      if (s.pick === null) { s.note = { vi: 'Con chọn một đáp án trước đã.', en: 'Choose an answer first.' }; return; }
+      var right = s.pick === c.answer, res = b.guess(String(c.x), right);
+      s.seen = true;
+      s.note = right ? join(join({ vi: 'Đúng.', en: 'Right.' }, g.full(c)), res.freed ? FREED : null)
+        : join(join(join({ vi: 'Chưa đúng.', en: 'Not yet.' }, g.hint(c, c.options[s.pick])), g.full(c)), res.reopened ? REOPEN : AGAIN);
+      if (b.count() >= NEED) ctx.done(TASK[st.game]);
     }
-    function line(x1, y1, x2, y2, stroke, w) {
-      svg.appendChild(el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: stroke, 'stroke-width': w || 1.5 }));
+    function render() {
+      redraw.forEach(function (f) { f(); });
+      pic.innerHTML = draw(st.game, item(), me().seen);
+      var q = GAME[st.game].ask(item());
+      if (asked !== q.vi) { clear(ask).appendChild(bi(q)); asked = q.vi; }
+      var n = book[st.game].count();
+      clear(msg).appendChild(bi(me().note || { vi: 'Đoán trước rồi bấm Kiểm tra. Trò này đã đúng ' + n + ' số.', en: 'Guess first, then press Check. Right in this game: ' + n + '.' }));
     }
-
-    /** Draw an isometric n×n×n cube centered around (cx, cy). */
-    function drawIsoCube(n, cx, cy, sidePx) {
-      var dx = sidePx * 0.866, dy = sidePx * 0.5;
-      /* Vertices: top=(cx, cy-sidePx), leftTop=(cx-dx, cy-dy), rightTop=(cx+dx, cy-dy),
-         center=(cx, cy), leftBot=(cx-dx, cy+dy), rightBot=(cx+dx, cy+dy), bottom=(cx, cy+sidePx) */
-      var top = [cx, cy - sidePx], lt = [cx - dx, cy - dy], rt = [cx + dx, cy - dy],
-          ctr = [cx, cy], lb = [cx - dx, cy + dy], rb = [cx + dx, cy + dy], bot = [cx, cy + sidePx];
-      function poly(pts, fill, stroke) {
-        svg.appendChild(el('polygon', { points: pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '),
-          fill: fill, stroke: stroke, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
-      }
-      poly([top, rt, ctr, lt], '#ddd6fe', PURPLE);
-      poly([lt, ctr, bot, lb], '#c4b5fd', PURPLE);
-      poly([ctr, rt, rb, bot], '#a78bfa', PURPLE);
-      /* Subdivide each face into n×n grid */
-      for (var i = 1; i < n; i++) {
-        var f = i / n;
-        /* top face */
-        line(lt[0] + (top[0] - lt[0]) * f, lt[1] + (top[1] - lt[1]) * f, ctr[0] + (rt[0] - ctr[0]) * f, ctr[1] + (rt[1] - ctr[1]) * f, PURPLE, 1.2);
-        line(top[0] + (rt[0] - top[0]) * f, top[1] + (rt[1] - top[1]) * f, lt[0] + (ctr[0] - lt[0]) * f, lt[1] + (ctr[1] - lt[1]) * f, PURPLE, 1.2);
-        /* left face */
-        line(lt[0] + (ctr[0] - lt[0]) * f, lt[1] + (ctr[1] - lt[1]) * f, lb[0] + (bot[0] - lb[0]) * f, lb[1] + (bot[1] - lb[1]) * f, PURPLE, 1.2);
-        line(lt[0], lt[1] + sidePx * f, ctr[0], ctr[1] + sidePx * f, PURPLE, 1.2);
-        /* right face */
-        line(ctr[0] + (rt[0] - ctr[0]) * f, ctr[1] + (rt[1] - ctr[1]) * f, bot[0] + (rb[0] - bot[0]) * f, bot[1] + (rb[1] - bot[1]) * f, PURPLE, 1.2);
-        line(ctr[0], ctr[1] + sidePx * f, rt[0], rt[1] + sidePx * f, PURPLE, 1.2);
-      }
-    }
-
-    function redraw() {
-      [modeSeg, segEdge, segNum].forEach(function (g) { g.redraw(); });
-      rowBuild.hidden = st.mode !== 'build';
-      rowFind.hidden = st.mode !== 'find';
-      S.clear(svg);
-
-      if (st.mode === 'build') {
-        var n = st.n, v = model.cube(n);
-        var sidePx = 38 + n * 10;
-        drawIsoCube(n, 118, 114, sidePx);
-        text(256, 76, n + ' × ' + n + ' × ' + n, INK, 20);
-        text(256, 116, 'V = ' + v, PURPLE, 24, 'vol-label');
-        text(256, 160, '∛' + v + ' = ' + n, GREEN, 24, 'cbrt-label');
-
-        KL.ui.clear(out);
-        out.appendChild(bi({
-          vi: 'Cạnh n = ' + n + '   →   Thể tích V = ' + n + '³ = ' + v + ' khối đơn vị   →   ∛' + v + ' = ' + n,
-          en: 'Edge n = ' + n + '   →   Volume V = ' + n + '³ = ' + v + ' unit cubes   →   ∛' + v + ' = ' + n
-        }, 'span', 'wk-value m9cr-big'));
-        KL.ui.clear(msg);
-        msg.appendChild(bi({
-          vi: 'Mỗi tầng có ' + (n * n) + ' khối đơn vị, xếp ' + n + ' tầng được tất cả ' + v + ' khối. Vì thế cạnh khối lập phương là ∛' + v + ' = ' + n + '.',
-          en: 'Each layer has ' + (n * n) + ' unit cubes, and ' + n + ' layers make ' + v + ' cubes in total. So the cube edge is ∛' + v + ' = ' + n + '.'
-        }));
-
-        if (n === 3) ctx.done('build-3');
-        if (n !== 3) ctx.done('build-other');
-      } else {
-        var res = model.check(st.a);
-        var aStr = snum(st.a);
-        var aPar = st.a < 0 ? '(' + aStr + ')' : aStr;
-        var rVi = formatVi(res.approx, 2), rEn = formatEn(res.approx, 2);
-        var col = res.exact ? GREEN : BLUE;
-        svg.appendChild(el('rect', { x: 24, y: 26, width: 292, height: 176, rx: 16, fill: res.exact ? '#f0fdf4' : '#eff6ff', stroke: col, 'stroke-width': 3 }));
-        text(170, 74, 'a = ' + aStr, INK, 24);
-        text(170, 124, '∛' + aPar + (res.exact ? ' = ' + snum(res.root) : ' ≈ ' + rEn), col, 26, 'find-res');
-        var rPar = res.root < 0 ? '(' + snum(res.root) + ')' : snum(res.root);
-        text(170, 172, res.exact ? rPar + '³ = ' + aStr : 'x³ = ' + aStr, MUTED, 20);
-
-        KL.ui.clear(out);
-        out.appendChild(bi({
-          vi: '∛' + aPar + (res.exact ? ' = ' + snum(res.root) + ' (lập phương đúng)' : ' ≈ ' + rVi + ' (không phải lập phương đúng)'),
-          en: '∛' + aPar + (res.exact ? ' = ' + snum(res.root) + ' (perfect cube)' : ' ≈ ' + rEn + ' (not a perfect cube)')
-        }, 'span', 'wk-value m9cr-big'));
-        KL.ui.clear(msg);
-        if (st.a < 0) {
-          msg.appendChild(bi({
-            vi: 'Khác với căn bậc hai, số âm vẫn có duy nhất một căn bậc ba âm vì (' + snum(res.root) + ')³ = ' + aStr + '!',
-            en: 'Unlike square roots, every negative number has a unique negative cube root because (' + snum(res.root) + ')³ = ' + aStr + '!'
-          }));
-          ctx.done('find-neg');
-        } else if (!res.exact) {
-          msg.appendChild(bi({
-            vi: aStr + ' không phải lập phương của số nguyên nào nên ∛' + aStr + ' ≈ ' + rVi + ' là số vô tỉ (làm tròn 2 chữ số thập phân).',
-            en: aStr + ' is not the cube of any integer, so ∛' + aStr + ' ≈ ' + rEn + ' is irrational (rounded to 2 decimal places).'
-          }));
-          ctx.done('find-noncube');
-        } else {
-          msg.appendChild(bi({
-            vi: aStr + ' là lập phương đúng của ' + snum(res.root) + '. Hãy thử chọn số âm (như −8, −27) hoặc số không phải lập phương (như 20, 100)!',
-            en: aStr + ' is the exact cube of ' + snum(res.root) + '. Try a negative number (like −8, −27) or a non-cube (like 20, 100)!'
-          }));
-        }
-      }
-    }
-
-    redraw();
+    render();
     return { destroy: function () {} };
   }
 

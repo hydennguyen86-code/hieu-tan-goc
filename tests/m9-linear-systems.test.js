@@ -1,199 +1,20 @@
-/* Pure model (line-lab), drawn-to-scale figures, answers and the widget run in a fake DOM for the m9-linear-systems lesson.
- * Every expected value below was worked out by hand (or by an independent exact-fraction Cramer's rule), not copied from the code.
- */
+/* m9-linear-systems: pure model, answers worked out again, figures read back from the SVG, and the four guessing games with real button presses.
+ * Expected values come from an exact-fraction Cramer's rule written here, not from the lesson's code. */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('fs');
-const path = require('path');
-const { load, ROOT } = require('./helpers');
+const { load } = require('./helpers');
+const ID = 'm9-linear-systems';
+const H = require('./lesson-rules')(ID);
 
-const LESSON = 'm9-linear-systems';
-const { KL } = load({ lessons: [LESSON] });
-const W = KL.widgets[LESSON + '/line-lab'];
-const m = W.model;
-const lesson = KL.lessons[LESSON];
-const steps = lesson.steps;
-const SRC_W = fs.readFileSync(path.join(ROOT, 'lessons', LESSON, 'widgets.js'), 'utf8');
-
-/* ---- shared helpers (copied into each test file) ---- */
+const lesson = H.readLesson(), S = lesson.steps, Q = H.questions(lesson);
+const m = load({ lessons: [ID] }).KL.widgets[ID + '/line-lab'].model;
 const MINUS = '−';
+const PLACES = { 'c-count': 0, 'c-add': 0, 'p-bracket': 0, 'p-pair': 0, 'p-change-c': 0, 'p-read': 0, 'p-cancel': 0, 'a-rabbits': 0, 'm9-ls-apply-two-clubs': 0 };
 const same = (a, b, msg) => assert.deepStrictEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)), msg);
-
-/** every { vi, en } pair of strings found anywhere in a value, with its path */
-function biStrings(value, path = '', out = []) {
-  if (Array.isArray(value)) value.forEach((v, i) => biStrings(v, path + '[' + i + ']', out));
-  else if (value && typeof value === 'object') {
-    if (typeof value.vi === 'string' && typeof value.en === 'string') out.push({ path, vi: value.vi, en: value.en });
-    else Object.keys(value).forEach((k) => biStrings(value[k], path + '.' + k, out));
-  }
-  return out;
-}
-/** every inline SVG string (figures) found anywhere in a lesson, with its path */
-function svgStrings(value, path = '', out = []) {
-  if (typeof value === 'string') { if (value.startsWith('<svg')) out.push({ path, svg: value }); }
-  else if (Array.isArray(value)) value.forEach((v, i) => svgStrings(v, path + '[' + i + ']', out));
-  else if (value && typeof value === 'object') Object.keys(value).forEach((k) => svgStrings(value[k], path + '.' + k, out));
-  return out;
-}
-const figureByAlt = (lesson, needle) => {
-  const hits = [];
-  (function walk(v) {
-    if (Array.isArray(v)) v.forEach(walk);
-    else if (v && typeof v === 'object') {
-      if (typeof v.svg === 'string' && v.alt && v.alt.en.includes(needle)) hits.push(v.svg);
-      Object.keys(v).forEach((k) => walk(v[k]));
-    }
-  })(lesson.steps);
-  assert.equal(hits.length, 1, 'exactly one figure with alt containing: ' + needle);
-  return hits[0];
-};
-
-/* ---- reading an SVG string ---- */
-const attrsOf = (s) => { const a = {}; for (const m of s.matchAll(/([\w:-]+)="([^"]*)"/g)) a[m[1]] = m[2]; return a; };
-const decode = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
-/** all elements of one tag name: attributes (numbers kept as strings) */
-const tagsOf = (svg, tag) => [...svg.matchAll(new RegExp('<' + tag + '\\b([^>]*?)/?>', 'g'))].map((m) => attrsOf(m[1]));
-/** <text> elements: { x, y, cls, text (tags removed, entities decoded) } */
-function textsOf(svg) {
-  return [...svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)].map((m) => {
-    const a = attrsOf(m[1]);
-    return { x: parseFloat(a.x), y: parseFloat(a.y), cls: a.class || '', text: decode(m[2].replace(/<\/?[a-zA-Z][^>]*>/g, '')) };   // only real tags are removed: a bare '<' in a label ("1 < 2") is text
-  });
-}
 const num = (v) => parseFloat(v);
-const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, (msg || '') + ' expected ' + b + ' got ' + a + ' (tol ' + tol + ')');
-
-/* ---- checking the arithmetic written in a text: "3 + 1 = 4", "1,4² = 1,96", "16 < 20 < 25", "√25 = 5" ---- */
-const REL = /(≠|≤|≥|≈|=|<|>)/;
-function mathChains(text) {
-  const chars = '0123456789.,+−-·×*:()²√| =<>≤≥≈≠';
-  const found = [];
-  let i = 0;
-  while (i < text.length) {
-    const c = text[i];
-    if (!/[\d(√|]/.test(c)) { i++; continue; }
-    let j = i;
-    while (j < text.length && chars.includes(text[j])) {
-      if ((text[j] === ',' || text[j] === '.') && !(/\d/.test(text[j - 1] || '') && /\d/.test(text[j + 1] || ''))) break;
-      if (text[j] === ':' && !(text[j - 1] === ' ' && text[j + 1] === ' ')) break;   // ':' is a division only between spaces
-      j++;
-    }
-    let chain = text.slice(i, j).replace(/[\s+−\-·×*:]+$/, '');   // trailing operators are not part of it
-    const end = i + chain.length;
-    const before = text.slice(0, i).trimEnd().slice(-1), after = text[end] || '';
-    const bad = /[A-Za-z0-9+−\-·×*:/²(.,]/.test(before) && before !== '' || /[A-Za-z]/.test(after) || /[\u00C0-\u1EF9]/.test(after);
-    const balanced = (chain.match(/\(/g) || []).length === (chain.match(/\)/g) || []).length && (chain.match(/\|/g) || []).length % 2 === 0;
-    if (!bad && balanced && REL.test(chain)) found.push(chain.trim());
-    i = Math.max(j, i + 1);
-  }
-  return found;
-}
-/** null when the chain holds (or cannot be read), otherwise a message */
-function chainProblem(chain) {
-  const decimals = (chain.match(/[.,]\d+/g) || []).reduce((m, d) => Math.max(m, d.length - 1), 0);
-  const parts = chain.split(REL).map((s) => s.trim());
-  const val = (src) => {
-    let s = src.replace(/(\d),(\d)/g, '$1.$2').replace(/−/g, '-').replace(/[·×]/g, '*').replace(/:/g, '/').replace(/²/g, '**2');
-    s = s.replace(/√(\d+(?:\.\d+)?)/g, 'Math.sqrt($1)').replace(/√\(/g, 'Math.sqrt(').replace(/\|([^|]*)\|/g, 'Math.abs($1)');
-    try { return Function('"use strict"; return (' + s + ')')(); } catch (e) { return NaN; }
-  };
-  for (let k = 1; k + 1 < parts.length; k += 2) {
-    const l = val(parts[k - 1]), r = val(parts[k + 1]), op = parts[k];
-    if (Number.isNaN(l) || Number.isNaN(r)) return null;
-    const eps = 1e-9 * Math.max(1, Math.abs(r));
-    const ok = op === '=' ? Math.abs(l - r) <= eps : op === '≠' ? Math.abs(l - r) > eps : op === '<' ? l < r - eps : op === '>' ? l > r + eps :
-      op === '≤' ? l <= r + eps : op === '≥' ? l >= r - eps : Math.abs(l - r) <= 0.5 * Math.pow(10, -decimals) + eps;
-    if (!ok) return chain + '   [' + parts[k - 1] + ' ' + op + ' ' + parts[k + 1] + ' is false: ' + l + ' vs ' + r + ']';
-  }
-  return null;
-}
-const stripMd = (s) => s.replace(/\*\*/g, '');
-/* ---- a tiny fake DOM, just enough for the widgets (they only build elements, set attributes and listen to clicks) ---- */
-class FakeNode {
-  constructor(tag, type) { this.nodeType = type || 1; this.tagName = tag; this.children = []; this.attrs = {}; this.listeners = {}; this.parentNode = null; this.style = {}; this.className = ''; this.hidden = false; this.innerHTML = ''; }
-  get firstChild() { return this.children[0] || null; }
-  appendChild(c) {
-    if (c.tagName === '#fragment') { c.children.slice().forEach((k) => this.appendChild(k)); return c; }
-    if (c.parentNode) c.parentNode.removeChild(c);
-    c.parentNode = this; this.children.push(c); return c;
-  }
-  insertBefore(c, ref) { if (!ref) return this.appendChild(c); if (c.parentNode) c.parentNode.removeChild(c); c.parentNode = this; this.children.splice(this.children.indexOf(ref), 0, c); return c; }
-  removeChild(c) { const i = this.children.indexOf(c); if (i >= 0) { this.children.splice(i, 1); c.parentNode = null; } return c; }
-  setAttribute(k, v) { this.attrs[k] = String(v); if (k === 'class') this.className = String(v); }
-  getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
-  addEventListener(t, fn) { (this.listeners[t] = this.listeners[t] || []).push(fn); }
-  click() { if (this.attrs.disabled !== undefined || this.disabled) return; (this.listeners.click || []).forEach((f) => f({ target: this })); }
-  get textContent() { return this.nodeType === 3 ? this.data : this.children.map((c) => c.textContent).join(''); }
-  set textContent(v) { this.children = []; if (v !== '' && v != null) this.appendChild(Object.assign(new FakeNode('#text', 3), { data: String(v) })); }
-}
-function makeDocument() {
-  const doc = {
-    createElement: (t) => new FakeNode(String(t).toUpperCase()),
-    createElementNS: (ns, t) => new FakeNode(t),
-    createTextNode: (s) => Object.assign(new FakeNode('#text', 3), { data: String(s) }),
-    createDocumentFragment: () => new FakeNode('#fragment', 11),
-    getElementById: () => null,
-  };
-  doc.head = doc.createElement('head');
-  return doc;
-}
-/** minimal KL.ui: h(), bi(), clear(), addStyle(), same API as js/components.js (a bilingual node is <span class="bi"><span class="vi">..</span><span class="en">..</span></span>) */
-function makeUi(doc) {
-  function add(el, children) {
-    if (children == null) return el;
-    (Array.isArray(children) ? children : [children]).forEach((c) => { if (c == null || c === false) return; if (Array.isArray(c)) add(el, c); else el.appendChild(typeof c === 'string' ? doc.createTextNode(c) : c); });
-    return el;
-  }
-  function h(spec, attrs, children) {
-    const parts = spec.split('.'), el = doc.createElement(parts[0] || 'div');
-    if (parts.length > 1) el.className = parts.slice(1).join(' ');
-    if (attrs) Object.keys(attrs).forEach((k) => {
-      const v = attrs[k];
-      if (v == null || v === false) return;
-      if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
-      else if (k === 'text') el.textContent = v;
-      else if (v === true) el.setAttribute(k, '');
-      else el.setAttribute(k, v);
-    });
-    return add(el, children);
-  }
-  function bi(text, tag, cls) {
-    const el = doc.createElement(tag || 'span'); el.className = 'bi' + (cls ? ' ' + cls : '');
-    if (typeof text === 'string') text = { vi: text, en: text };
-    if (text.vi === text.en) { el.className += ' bi-same'; const s = doc.createElement('span'); s.textContent = text.vi; el.appendChild(s); return el; }
-    const vi = doc.createElement('span'), en = doc.createElement('span'); vi.className = 'vi'; en.className = 'en'; vi.textContent = text.vi; en.textContent = text.en;
-    el.appendChild(vi); el.appendChild(en); return el;
-  }
-  const clear = (el) => { while (el.firstChild) el.removeChild(el.firstChild); return el; };
-  return { h, bi, clear, add, addStyle() {} };
-}
-/** the text of a node in one language: bilingual nodes give only their vi or en part */
-function langText(node, lang) {
-  if (node.nodeType === 3) return node.data;
-  const cls = ' ' + node.className + ' ';
-  if (cls.includes(' bi ')) {
-    if (cls.includes(' bi-same ')) return node.textContent;
-    return node.children.filter((c) => c.className === lang).map((c) => c.textContent).join('');
-  }
-  return node.children.map((c) => langText(c, lang)).join('');
-}
-const walkNodes = (n, fn) => { fn(n); n.children.forEach((c) => walkNodes(c, fn)); };
-const findAll = (n, pred) => { const out = []; walkNodes(n, (x) => { if (x.nodeType === 1 && pred(x)) out.push(x); }); return out; };
-const findOne = (n, pred, msg) => { const r = findAll(n, pred); assert.equal(r.length, 1, msg || 'exactly one match'); return r[0]; };
-const byRole = (n, role) => findOne(n, (x) => x.attrs['data-role'] === role, 'data-role=' + role);
-/** mount a registered widget in the fake DOM; returns { host, done: [ids ticked], KL } */
-function mount(id, lessonId) {
-  const { KL, ctx, run } = load({ lessons: [lessonId] });
-  const doc = makeDocument();
-  ctx.document = doc;
-  run('js/svg.js');          // KL.svg picks up the fake document (it reads window.document once, at load)
-  KL.ui = makeUi(doc);
-  const done = [];
-  const host = doc.createElement('div');
-  KL.widgets[id](host, { done: (t) => { if (!done.includes(t)) done.push(t); } });
-  return { host, done, KL };
-}
+const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, (msg || '') + ' expected ' + b + ' got ' + a);
+const attrsOf = (s) => { const a = {}; for (const x of s.matchAll(/([\w:-]+)="([^"]*)"/g)) a[x[1]] = x[2]; return a; };
 
 /* ---- small exact-fraction toolbox (BigInt), independent of the widget code ---- */
 const bgcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) { [a, b] = [b, a % b]; } return a; };
@@ -208,15 +29,6 @@ function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>>
 const ri = (r, lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
 const eq = (a, b, c) => ({ a, b, c });
 
-/** read "2x + 3y = 13", "y = 2x + 1", "x = 1" ... into { a, b, c } meaning ax + by = c (variables moved to the left) */
-function parseEq(text) {
-  const [l, r] = text.replace(/−/g, '-').replace(/\s+/g, '').split('=');
-  const side = (s) => { const t = { x: 0, y: 0, k: 0 }; for (const mm of s.matchAll(/([+-]?)(\d*)([xy]?)/g)) { if (!mm[0]) continue; const v = (mm[1] === '-' ? -1 : 1) * (mm[2] === '' ? 1 : parseInt(mm[2], 10)); if (mm[3]) t[mm[3]] += v; else if (mm[2] !== '') t.k += v; } return t; };
-  const L = side(l), R = side(r);
-  return { a: L.x - R.x, b: L.y - R.y, c: R.k - L.k };
-}
-const parseSystem = (text) => text.split(/ (?:and|và) /).map(parseEq);
-const solveOf = (sys) => m.solve(sys[0].a, sys[0].b, sys[0].c, sys[1].a, sys[1].b, sys[1].c);
 const ratio = (f) => f.n / f.d;
 
 /* ================= 1. the pure model ================= */
@@ -593,774 +405,251 @@ test('view and string-SVG helpers: svgLine, svgPoint and svgGrid are exact', () 
   assert.ok(grid.includes('>x<') && grid.includes('>y<') && grid.includes('>O<'));
 });
 
-/* ================= 2. the lesson content ================= */
-const figs = svgStrings(steps);
-
-/** the grids in a figure: the unit (gap between grid lines / step), the origin from the axes, and what is drawn on each */
-function gridsOf(svg, step) {
-  const out = []; let g = null;
-  for (const t of svg.matchAll(/<(rect|line|circle)\b([^>]*?)\/?>/g)) {
-    const a = attrsOf(t[2]);
-    if (t[1] === 'rect' && a.fill === '#ffffff') { g = { x0: num(a.x), y0: num(a.y), w: num(a.width), h: num(a.height), vx: [], axisX: null, axisY: null, lines: [], dots: [] }; out.push(g); continue; }
-    if (!g) continue;
-    if (t[1] === 'line') {
-      if (a.stroke === '#cbd5e1' && a.x1 === a.x2) g.vx.push(num(a.x1));
-      else if (a.stroke === '#475569' && a['stroke-width'] === '2') { if (a.y1 === a.y2) g.axisY = num(a.y1); else g.axisX = num(a.x1); }
-      else if (a.class === 'eq-line') g.lines.push(a);
-    } else if (t[1] === 'circle' && a.class === 'pt') g.dots.push(a);
-  }
-  out.forEach((q) => {
-    q.u = (q.vx[1] - q.vx[0]) / (step || 1);
-    q.X = (px) => (px - q.axisX) / q.u; q.Y = (py) => (q.axisY - py) / q.u;     // pixels -> maths coordinates
-    q.cols = q.w / q.u; q.rows = q.h / q.u;
-  });
-  return out;
-}
-const fracOf = (s) => { const t = s.replace(MINUS, '-').split('/'); return Number(t[0]) / (t[1] ? Number(t[1]) : 1); };
-const lineKey = (a) => [a['data-a'], a['data-b'], a['data-c']].join(',');
-
-test('every drawn line (line.eq-line) in every figure lies on its equation, with both ends on the border of its grid', () => {
-  let lines = 0;
-  figs.forEach(({ path: p, svg }) => gridsOf(svg).forEach((g, gi) => g.lines.forEach((a) => {
-    lines++;
-    const A = num(a['data-a']), B = num(a['data-b']), C = num(a['data-c']), where = p + ' grid ' + gi + ' ' + lineKey(a);
-    assert.ok(g.u >= 10 && Number.isFinite(g.axisX) && Number.isFinite(g.axisY), 'grid has a readable scale ' + where);
-    const tol = (Math.abs(A) + Math.abs(B)) * 0.06 / g.u + 1e-9;      // the pixels are rounded to 0.1
-    [[a.x1, a.y1], [a.x2, a.y2]].forEach(([px, py]) => {
-      const x = g.X(num(px)), y = g.Y(num(py));
-      near(A * x + B * y, C, tol, 'end is on the line ' + where);
-      assert.ok(num(px) >= g.x0 - 0.1 && num(px) <= g.x0 + g.w + 0.1 && num(py) >= g.y0 - 0.1 && num(py) <= g.y0 + g.h + 0.1, 'inside the grid ' + where);
-      const border = Math.abs(num(px) - g.x0) < 0.11 || Math.abs(num(px) - g.x0 - g.w) < 0.11 || Math.abs(num(py) - g.y0) < 0.11 || Math.abs(num(py) - g.y0 - g.h) < 0.11;
-      assert.ok(border, 'end is on the border ' + where);
-    });
-  })));
-  assert.ok(lines >= 30, 'the lesson draws many lines: ' + lines);
-});
-
-test('every dot (circle.pt) on a grid sits at the coordinates written in its data-x and data-y', () => {
-  let dots = 0;
-  figs.forEach(({ path: p, svg }) => gridsOf(svg).forEach((g) => g.dots.forEach((d) => {
-    dots++;
-    near(g.X(num(d.cx)), fracOf(d['data-x']), 0.06 / g.u + 1e-9, p + ' x of ' + d['data-x']);
-    near(g.Y(num(d.cy)), fracOf(d['data-y']), 0.06 / g.u + 1e-9, p + ' y of ' + d['data-y']);
-  })));
-  assert.ok(dots >= 20, 'dots found: ' + dots);
-});
-
-/** the figures that carry lines, with the equations drawn on each grid (in order) and the dots of each grid */
-const FIGURES = [
-  ['The line x + y = 4 through the 5 blue points', [[[1, 1, 4]]], [[[0, 4], [1, 3], [2, 2], [3, 1], [4, 0], [1, 1]]]],
-  ['A coordinate grid with 5 blue points', [[]], [[[0, 4], [1, 3], [2, 2], [3, 1], [4, 0]]]],
-  ['The blue line x + y = 4 and the orange line x − y = 2 cross', [[[1, 1, 4], [1, -1, 2]]], [[[3, 1]]]],
-  ['A grid with the lines x + y = 4, x − y = 2 and a dashed purple vertical', [[[1, 1, 4], [1, -1, 2], [2, 0, 6]]], [[[3, 1]]]],
-  ['A coordinate grid: the blue line 2x + y = 5 and the orange line x − y = 1', [[[2, 1, 5], [1, -1, 1]]], [[[2, 1]]]],
-  ['Three small grids', [[[1, -1, 0], [1, 1, 2]], [[-1, 1, 1], [-1, 1, -1]], [[1, 1, 1], [2, 2, 2]]], [[[1, 1]], [], []]],
-  ['The line x + y = 4 through (0, 4)', [[[1, 1, 4]]], [[[0, 4], [1, 3], [2, 2], [3, 1], [4, 0]]]],
-  ['The lines x + y = 4 and x − y = 2 cross at (3, 1)', [[[1, 1, 4], [1, -1, 2]]], [[[3, 1]]]],
-  ['Three cases: crossing 1 solution', [[[1, -1, 0], [1, 1, 2]], [[-1, 1, 1], [-1, 1, -1]], [[1, 1, 1], [2, 2, 2]]], [[[1, 1]], [], []]],
-  ['Map: Linear systems in the middle', [[[1, 1, 4]], [[1, 1, 4], [1, -1, 2]], [[1, -1, 0], [1, 1, 2]], [[-1, 1, 1], [-1, 1, -1]], [[1, 1, 1], [2, 2, 2]]], [[[0, 4], [2, 2], [4, 0]], [[3, 1]], [[1, 1]], [], []]]
-];
-FIGURES.forEach(([needle, eqs, dots]) => {
-  test('figure "' + needle.slice(0, 48) + '": the equations, the dots, and the dots lie where they should', () => {
-    const svg = figureByAlt(lesson, needle), grids = gridsOf(svg);
-    assert.equal(grids.length, eqs.length, 'number of grids');
-    grids.forEach((g, i) => {
-      same(g.lines.map((a) => [num(a['data-a']), num(a['data-b']), num(a['data-c'])]), eqs[i], 'equations on grid ' + i);
-      same(g.dots.map((d) => [fracOf(d['data-x']), fracOf(d['data-y'])]), dots[i], 'dots on grid ' + i);
-      // a dot is on a line exactly when the pair satisfies the equation; the solution dot is on all of them
-      g.dots.forEach((d) => {
-        const x = fracOf(d['data-x']), y = fracOf(d['data-y']);
-        const on = g.lines.map((a) => num(a['data-a']) * x + num(a['data-b']) * y === num(a['data-c']));
-        const offLine = needle.startsWith('The line x + y = 4 through the 5') && x === 1 && y === 1;
-        if (g.lines.length) assert.ok(offLine ? on.every((t) => !t) : on.every(Boolean), 'dot (' + x + '; ' + y + ') ' + on.join());
-      });
-    });
-  });
-});
-
-test('the three-case grids: the lines cross, run parallel, or coincide - in the equations and on the picture', () => {
-  for (const needle of ['Three small grids', 'Three cases: crossing 1 solution']) {
-    const svg = figureByAlt(lesson, needle);
-    const kinds = [...svg.matchAll(/<g class="case" data-kind="(\w+)">/g)].map((r) => r[1]);
-    same(kinds, ['one', 'none', 'many']);
-    gridsOf(svg).forEach((g, i) => {
-      const [p, q] = g.lines.map((a) => ({ A: num(a['data-a']), B: num(a['data-b']), C: num(a['data-c']), end: [[num(a.x1), num(a.y1)], [num(a.x2), num(a.y2)]] }));
-      assert.equal(m.solve(p.A, p.B, p.C, q.A, q.B, q.C).kind, kinds[i], 'solve says ' + kinds[i]);
-      // pixel check: direction vectors of the two drawn segments
-      const d1 = [p.end[1][0] - p.end[0][0], p.end[1][1] - p.end[0][1]], d2 = [q.end[1][0] - q.end[0][0], q.end[1][1] - q.end[0][1]];
-      const cross = d1[0] * d2[1] - d1[1] * d2[0];
-      if (kinds[i] === 'one') assert.ok(Math.abs(cross) > 100, 'not parallel');
-      else assert.ok(Math.abs(cross) < 2.5, 'parallel on screen: ' + cross);
-      if (kinds[i] === 'many') {
-        const k = (e) => e.map((c) => c.map((v) => v.toFixed(0)).join(':')).sort().join('|');
-        assert.equal(k(p.end), k(q.end), 'the same segment');
-      }
-      if (kinds[i] === 'none') {
-        const off = (q.end[0][0] - p.end[0][0]) * d1[1] - (q.end[0][1] - p.end[0][1]) * d1[0];
-        assert.ok(Math.abs(off) / Math.hypot(...d1) > 5, 'two different parallel lines, apart on screen');
-      }
-    });
-  }
-});
-
-test('hook figure: 36 heads in 6 rows of 6, a hen and a dog, x + y = 36', () => {
-  const svg = figureByAlt(lesson, 'A pen with 36 heads');
-  const heads = tagsOf(svg, 'circle').filter((c) => c.class === 'head');
-  assert.equal(heads.length, 36);
-  assert.equal(new Set(heads.map((c) => c.cx)).size, 6, '6 columns');
-  assert.equal(new Set(heads.map((c) => c.cy)).size, 6, '6 rows');
-  assert.equal(new Set(heads.map((c) => c.cx + ',' + c.cy)).size, 36, 'no two heads on top of each other');
-  assert.equal((svg.match(/class="hen"/g) || []).length, 1); assert.equal((svg.match(/class="dog"/g) || []).length, 1);
-  assert.ok(textsOf(svg).some((t) => t.text === 'x + y = 36'));
-  assert.ok(textsOf(svg).some((t) => t.text === '36 cái đầu' || t.text === '36 heads'));
-});
-
-test('hens and dogs: 36 heads, 22 hens, 14 dogs and 22 * 2 + 14 * 4 = 100 legs, in text and in pictures', () => {
-  assert.equal(22 + 14, 36); assert.equal(22 * 2 + 14 * 4, 100);
-  // the only way to have 36 heads and 100 legs with whole animals
-  const ways = []; for (let x = 0; x <= 36; x++) { const y = 36 - x; if (2 * x + 4 * y === 100) ways.push([x, y]); }
-  same(ways, [[22, 14]]);
-  assert.equal(36 + 1, 37, 'x + y = 36 has 37 whole solutions: x = 0..36');
-  assert.ok(steps.hook.reveal.vi.includes('37 cách') && steps.hook.reveal.en.includes('37 ways'));
-  assert.ok(steps.hook.reveal.vi.includes('22 gà và 14 chó') && steps.hook.reveal.en.includes('22 hens and 14 dogs'));
-  assert.equal(18 * 2 + 18 * 4, 108, 'the tempting 18 + 18 gives 108 legs, not 100');
-  // the figure of the answer: 22 hens and 14 dogs are drawn, and the sum is written
-  const svg = figureByAlt(lesson, '22 hens and 14 dogs');
-  assert.equal((svg.match(/class="hen"/g) || []).length, 22);
-  assert.equal((svg.match(/class="dog"/g) || []).length, 14);
-  assert.equal((svg.match(/class="hen"/g) || []).length + (svg.match(/class="dog"/g) || []).length, 36, '36 animals drawn');
-  const t = textsOf(svg).map((q) => q.text);
-  assert.ok(t.includes('22 gà') && t.includes('22 hens') && t.includes('14 chó') && t.includes('14 dogs'));
-  assert.ok(t.includes('22 · 2 + 14 · 4 = 44 + 56 = 100'));
-  // hens are in the upper block, dogs in the lower block, none overlapping
-  const pos = [...svg.matchAll(/<g class="(hen|dog)">[\s\S]*?<\/g>/g)].map((r) => r[1] + ':' + (r[0].match(/<ellipse cx="([\d.]+)" cy="([\d.]+)"/) || r[0].match(/<rect x="([\d.]+)" y="([\d.]+)"/)).slice(1, 3).join(','));
-  assert.equal(new Set(pos).size, 36, 'every animal has its own place');
-  // the table figure
-  const tb = textsOf(figureByAlt(lesson, 'Table: hens x, 2 legs each')).map((q) => q.text);
-  ['x', '2', '2x', 'y', '4', '4y', '36', '100', 'x + y = 36', '2x + 4y = 100'].forEach((s) => assert.ok(tb.includes(s), 'table has ' + s));
-});
-
-test('the legs bar is drawn to scale: 72 + 28 = 100 legs, widths in the ratio 72 : 28', () => {
-  const svg = figureByAlt(lesson, 'A bar of 100 legs split into 72');
-  const segs = tagsOf(svg, 'rect').filter((r) => r.class === 'seg');
-  same(segs.map((r) => r['data-legs']), ['72', '28']);
-  const w = segs.map((r) => num(r.width));
-  near(w[0] / w[1], 72 / 28, 1e-6);
-  near((w[0] + w[1]) / 100, 3.4, 1e-9, 'one leg = 3.4 px');
-  near(num(segs[1].x), num(segs[0].x) + w[0], 1e-9, 'the two parts touch');
-  // 36 animals with 2 legs each = 72; 100 - 72 = 28 = 2y; y = 14
-  assert.equal(36 * 2, 72); assert.equal(100 - 72, 28); assert.equal(28 / 2, 14); assert.equal(36 - 14, 22);
-  const solved = m.eliminate(eq(1, 1, 36), eq(2, 4, 100), -2, 1);
-  same(solved, eq(0, 2, 28));
-  const t = textsOf(svg).map((q) => q.text);
-  ['72', '28', '100', '2x + 2y = 72', '2y = 28', 'y = 14'].forEach((s) => assert.ok(t.includes(s), s));
-});
-
-/** stacks of equations written in columns: the third row must be the sum of the first two */
-function stackRows(svg) {
-  const cols = textsOf(svg).filter((t) => [160, 240, 330].includes(t.x));
-  const ys = [...new Set(cols.map((t) => t.y))].sort((a, b) => a - b);
-  return ys.map((y) => [160, 240, 330].map((x) => cols.find((t) => t.y === y && t.x === x).text));
-}
-const cell = (s) => { const t = s.replace(/\s/g, '').replace(/−/g, '-').replace('=', ''); if (t === '0') return 0; const mm = t.match(/^([+-]?)(\d*)([xy]?)$/); assert.ok(mm, 'cell ' + s); return (mm[1] === '-' ? -1 : 1) * (mm[2] === '' ? 1 : parseInt(mm[2], 10)); };
-[['The equations x + y = 4 and x − y = 2 written in columns', [[1, 1, 4], [1, -1, 2]]],
-  ['2x + 3y = 13 plus x + 2y = 8 gives 3x + 5y = 21', [[2, 3, 13], [1, 2, 8]]],
-  ['Multiply x + 2y = 8 by −2', [[2, 3, 13], [-2, -4, -16]]]].forEach(([needle, rows]) => {
-  test('elimination figure "' + needle.slice(0, 40) + '": the bottom row is the sum of the rows above', () => {
-    const r = stackRows(figureByAlt(lesson, needle)).map((row) => row.map(cell));
-    assert.equal(r.length, 3);
-    same(r[2], [r[0][0] + r[1][0], r[0][1] + r[1][1], r[0][2] + r[1][2]], 'sum row');
-    same(r.slice(0, 2), rows, 'the two equations');
-  });
-});
-test('key-point elimination figure is the same sum x + y = 4 plus x − y = 2', () => {
-  const kp = steps.summary.keyPoints.find((k) => k.alt.en.startsWith('x + y = 4 plus x − y = 2'));
-  const r = stackRows(kp.svg).map((row) => row.map(cell));
-  same(r, [[1, 1, 4], [1, -1, 2], [2, 0, 6]]);
-  assert.ok(textsOf(kp.svg).some((t) => t.text === 'x = 3, y = 1'));
-});
-
-test('elimination chain: the numbers in the pictures follow the model step by step', () => {
-  const t = (needle) => textsOf(figureByAlt(lesson, needle)).map((q) => q.text);
-  // x + y = 4, x - y = 2: add -> 2x = 6, x = 3
-  assert.ok(t('written in columns').includes('x = 3'));
-  assert.ok(t('A grid with the lines x + y = 4, x − y = 2 and a dashed').includes('2x = 6'));
-  same(m.eliminate(eq(1, 1, 4), eq(1, -1, 2), 1, 1), eq(2, 0, 6));
-  // adding at once does not cancel: 3x + 5y = 21
-  same(m.eliminate(eq(2, 3, 13), eq(1, 2, 8), 1, 1), eq(3, 5, 21));
-  assert.equal(m.reduced(eq(3, 5, 21)).left, 'both');
-  assert.equal(tagsOf(figureByAlt(lesson, 'crossed out in red: still two unknowns'), 'path').filter((p) => p.class === 'bad').length, 1);
-  // multiply (2) by -2 then add: -y = -3, y = 3; back: x + 6 = 8, x = 2
-  same(m.scale(eq(1, 2, 8), -2), eq(-2, -4, -16));
-  same(m.eliminate(eq(2, 3, 13), eq(1, 2, 8), 1, -2), eq(0, -1, -3));
-  assert.ok(t('Multiply x + 2y = 8 by −2').includes('y = 3'));
-  assert.ok(t('Put y = 3 into x + 2y = 8').includes('x = 8 − 6 = 2'));
-  assert.ok(t('Put y = 3 into x + 2y = 8').includes('(2; 3)'));
-  // the purple line x = 3 passes through the solution
-  assert.ok(m.onLine(2, 0, 6, 3, 1));
-});
-
-test('balance figures (substitution): the weights balance and the picture matches y = 2x, x + y = 9 -> x = 3, y = 6', () => {
-  const count = (svg, cls) => (svg.match(new RegExp('class="' + cls + '"', 'g')) || []).length;
-  const s1 = figureByAlt(lesson, 'Two level balances. Left: one bag y balances two boxes x');
-  assert.equal(count(s1, 'w-y'), 2, 'one y on each balance'); assert.equal(count(s1, 'w-x'), 3, '2 x on the first, 1 x on the second'); assert.equal(count(s1, 'unit'), 9);
-  const s2 = figureByAlt(lesson, 'three boxes x (two with orange edges in place of bag y)');
-  assert.equal(count(s2, 'w-x'), 3); assert.equal(count(s2, 'w-y'), 0); assert.equal(count(s2, 'unit'), 9);
-  assert.equal(3 * 3, 9);
-  const s3 = figureByAlt(lesson, 'A level balance: 3 blue and 6 orange weights');
-  const units = tagsOf(s3, 'rect').filter((r) => r.class === 'unit').map((r) => r.fill);
-  assert.equal(units.length, 18);
-  assert.equal(units.filter((f) => f === '#bfdbfe').length, 3, 'x = 3 blue units');
-  assert.equal(units.filter((f) => f === '#fed7aa').length, 6, 'y = 6 orange units');
-  assert.equal(units.filter((f) => f === '#cbd5e1').length, 9, '9 plain units on the other pan');
-  const sol = m.solve(-2, 1, 0, 1, 1, 9);
-  same([sol.x, sol.y], [{ n: 3, d: 1 }, { n: 6, d: 1 }]);
-  // the key-point balance repeats picture 2
-  assert.equal(count(steps.summary.keyPoints[2].svg, 'w-x'), 3);
-  assert.equal(count(steps.summary.keyPoints[2].svg, 'unit'), 9);
-});
-
-test('bracket figure: 2(y + 1) = 2y + 2 (right, one tick), 2y + 1 is the mistake (one cross), result y = 2, x = 3', () => {
-  const svg = figureByAlt(lesson, 'From x − y = 1, x = y + 1');
-  const t = textsOf(svg).map((q) => q.text);
-  ['x − y = 1  →  x = y + 1', '2x + 3y = 12', '2(y + 1) + 3y = 12', '2y + 2', '2y + 1', '5y = 10, y = 2, x = 3'].forEach((s) => assert.ok(t.includes(s), s));
-  for (const y of [-3, 0, 1, 2.5, 7]) { assert.equal(2 * (y + 1), 2 * y + 2); assert.notEqual(2 * (y + 1), 2 * y + 1); }
-  assert.equal(tagsOf(svg, 'path').filter((p) => p.class === 'ok').length, 1);
-  assert.equal(tagsOf(svg, 'path').filter((p) => p.class === 'bad').length, 1);
-  // 2(y + 1) + 3y = 12 -> 5y = 10 -> y = 2 -> x = 3, and the pair solves the system x - y = 1, 2x + 3y = 12
-  const s = m.solve(1, -1, 1, 2, 3, 12);
-  same([s.x, s.y], [{ n: 3, d: 1 }, { n: 2, d: 1 }]);
-  assert.equal(5 * 2 + 2, 12, '5y + 2 = 12 at y = 2');
-  same(m.frac(11, 5), { n: 11, d: 5 }, 'the mistaken line 2y + 1 + 3y = 12 gives 5y = 11');
-});
-
-test('cinema tickets figure: 60 and 40 thousand, 9 tickets, 440 total, 60x + 40y = 440', () => {
-  const t = textsOf(steps.apply.figure.svg).map((q) => q.text);
-  ['60', '40', '9 vé', '9 tickets', 'tổng 440', 'total 440', 'x + y = 9', '60x + 40y = 440'].forEach((s) => assert.ok(t.includes(s), s));
-  const s = m.solve(1, 1, 9, 60, 40, 440);
-  same([s.x, s.y], [{ n: 4, d: 1 }, { n: 5, d: 1 }]);
-  assert.equal(60 * 4 + 40 * 5, 440);
-});
-
-test('summary map: the sums, the elimination box and the three cases agree with the model', () => {
-  const t = textsOf(figureByAlt(lesson, 'Map: Linear systems in the middle')).map((q) => q.text);
-  ['x = y + 1', '2(y + 1) + 3y = 12', 'y = 2, x = 3', 'x + y = 4', 'x − y = 2', '2x = 6', 'x = 3, y = 1', 'ax + by = c'].forEach((s) => assert.ok(t.includes(s), s));
-  assert.ok(t.includes('(3; 1)'), 'Vietnamese pair label'); assert.ok(t.includes('(3, 1)'), 'English pair label');
-  same(['1', '0', '∞'].map((s) => t.includes(s)), [true, true, true]);
-});
-
-/* ---- the questions ---- */
-const allQuestions = () => {
-  const out = [];
-  steps.practice.questions.forEach((q) => out.push(q));
-  steps.apply.questions.forEach((q) => out.push(q));
-  steps.why.blocks.filter((b) => b.type === 'check').forEach((b) => out.push(b.question));
-  return out;
-};
-
-test('every mcq has exactly one correct option, and every multi has at least 2 correct and 1 wrong', () => {
-  let n = 0;
-  allQuestions().filter((q) => q.type === 'mcq').forEach((q) => { n++; assert.equal(q.options.filter((o) => o.correct).length, 1, q.id); });
-  assert.ok(n >= 8);
-  // the hook is an mcq written with `answer`
-  assert.equal(steps.hook.options.length, 3); assert.ok(steps.hook.answer >= 0 && steps.hook.answer < 3);
-  assert.equal(steps.hook.answer, 1, 'the right hook answer is "not yet: many answers fit"');
-  allQuestions().filter((q) => q.type === 'multi').forEach((q) => { const c = q.options.filter((o) => o.correct).length; assert.ok(c >= 2 && c < q.options.length, q.id); });
-});
-
-test('hook: only x + y = 36 is known, so there is not one answer (18 + 18 is one of many, and it breaks the legs)', () => {
-  assert.match(steps.hook.options[0].text.vi, /18 gà và 18 chó/);
-  assert.match(steps.hook.options[1].text.en, /many different answers/);
-  assert.equal(solveOf([eq(1, 1, 36), eq(1, 1, 36)]).kind, 'many', 'one equation twice: infinitely many');
-  assert.equal(solveOf([eq(1, 1, 36), eq(2, 4, 100)]).kind, 'one', 'two equations: one');
-});
-
-test('numeric answers are right: p-find-y = 2, a-tickets = 5, a-shop = 6, and the common mistakes are other numbers', () => {
-  const find = (id) => allQuestions().find((q) => q.id === id);
-  const checks = [
-    ['p-find-y', 2, () => ratio(m.solve(1, 2, 7, 3, -2, 5).y), [3, 4, 5]],       // x + 2y = 7, 3x - 2y = 5: 4x = 12, x = 3, y = 2
-    ['a-tickets', 5, () => ratio(m.solve(1, 1, 9, 60, 40, 440).y), [4, 9]],      // children = y
-    ['a-shop', 6, () => ratio(m.solve(2, 3, 34, 1, 1, 14).y), [8, 20]]            // notebook = y
-  ];
-  for (const [id, want, calc, wrong] of checks) {
-    const q = find(id);
-    assert.equal(q.type, 'numeric'); assert.equal(q.answer, want, id); assert.equal(calc(), want, id + ' recomputed'); assert.equal(q.tolerance, 0);
-    same(q.commonErrors.map((c) => c.value), wrong, id + ' common errors');
-    q.commonErrors.forEach((c) => assert.notEqual(c.value, want, id + ' a "common error" must be wrong'));
-  }
-  // what each common mistake is, worked out
-  assert.equal(ratio(m.solve(1, 2, 7, 3, -2, 5).x), 3, '3 is x');
-  assert.equal(2 * 2, 4, '4 is 2y'); assert.equal(7 - 3 - 2, 2);
-  assert.equal(ratio(m.solve(1, 1, 9, 60, 40, 440).x), 4, '4 is the number of adult tickets');
-  assert.equal(60 * 4 + 40 * 5, 440);
-  assert.equal(ratio(m.solve(2, 3, 34, 1, 1, 14).x), 8, '8 is the price of a pen');
-  assert.equal(34 - 14, 20, '34 - 14 = 20 is a pen and two notebooks');
-  assert.equal(8 + 2 * 6, 20);
-  assert.equal(2 * 8 + 3 * 6, 34);
-  // the explanation of a-tickets: 60x + 40y - 40(x + y) = 440 - 360
-  same(m.eliminate(eq(60, 40, 440), eq(1, 1, 9), 1, -40), eq(20, 0, 80));
-  same(m.eliminate(eq(2, 3, 34), eq(1, 1, 14), 1, -2), eq(0, 1, 6), 'a-shop: y = 6');
-});
-
-test('a-rabbits: the right system is the one that counts heads and legs; the others are wrong, the right one gives 12 hens and 8 rabbits', () => {
-  const q = allQuestions().find((x) => x.id === 'a-rabbits');
-  const sols = q.options.map((o) => solveOf(parseSystem(o.text.en)));
-  const good = q.options.findIndex((o) => o.correct);
-  same(parseSystem(q.options[good].text.en), [eq(1, 1, 20), eq(2, 4, 56)]);
-  same(sols[good], m.solve(1, 1, 20, 2, 4, 56));
-  same([sols[good].x, sols[good].y], [{ n: 12, d: 1 }, { n: 8, d: 1 }]);
-  assert.equal(12 + 8, 20); assert.equal(12 * 2 + 8 * 4, 56);
-  // the true animals (12; 8) satisfy only the right system
-  q.options.forEach((o, i) => {
-    const [e1, e2] = parseSystem(o.text.en), fits = m.onLine(e1.a, e1.b, e1.c, 12, 8) && m.onLine(e2.a, e2.b, e2.c, 12, 8);
-    assert.equal(fits, i === good, 'option ' + i + ' ' + o.text.en);
-  });
-  // the Vietnamese texts say the same equations
-  q.options.forEach((o) => same(parseSystem(o.text.vi), parseSystem(o.text.en)));
-});
-
-test('c-count (x + y = 3, 2x + 2y = 8): no solution; p-change-c (x + y = 4, x + y = 6): none; (3; 3) fits only the new equation', () => {
-  const qc = allQuestions().find((x) => x.id === 'c-count');
-  assert.equal(m.solve(1, 1, 3, 2, 2, 8).kind, 'none');
-  assert.equal(qc.options.findIndex((o) => o.correct), 0); assert.equal(qc.options[0].text.en, 'No solution');
-  assert.equal(m.solve(1, 1, 3, 2, 2, 6).kind, 'many', 'the feedback: it would have to be 2x + 2y = 6');
-  const q = allQuestions().find((x) => x.id === 'p-change-c');
-  assert.equal(m.solve(1, 1, 4, 1, 1, 6).kind, 'none');
-  assert.equal(m.solve(1, 1, 4, 1, -1, 2).kind, 'one');
-  assert.equal(m.onLine(1, 1, 6, 3, 3), true); assert.equal(m.onLine(1, 1, 4, 3, 3), false); assert.equal(m.onLine(1, 1, 6, 3, 1), false);
-  assert.equal(q.options.filter((o) => o.correct).length, 1); assert.match(q.options.find((o) => o.correct).text.en, /None/);
-});
-
-test('c-add: adding 3x + 2y = 12 and x − 2y = 4 gives 4x = 16; the other options are the common slips', () => {
-  const q = allQuestions().find((x) => x.id === 'c-add');
-  const text = (e) => m.formatEq(e);
-  const e1 = eq(3, 2, 12), e2 = eq(1, -2, 4);
-  assert.equal(q.options.find((o) => o.correct).text.en, text(m.eliminate(e1, e2, 1, 1)));
-  const texts = q.options.map((o) => o.text.en);
-  assert.ok(texts.includes(text(eq(4, 4, 16))), 'forgot the minus: 2y + 2y');
-  assert.ok(texts.includes(text(m.eliminate(e1, e2, 1, -1))), 'the subtraction (1) - (2) gives 2x + 4y = 8');
-  assert.equal(text(m.eliminate(e1, e2, 1, -1)), '2x + 4y = 8');
-  assert.ok(texts.includes('4x = 8'), 'forgot to add the right sides');
-  assert.equal(new Set(texts).size, 4);
-  // 4x = 16: x = 4; 4 - 2y = 4: y = 0
-  const s = m.solve(3, 2, 12, 1, -2, 4); same([s.x, s.y], [{ n: 4, d: 1 }, { n: 0, d: 1 }]);
-});
-
-test('p-pair: of 2x + y = 7 only (3; 1) is a solution; (1; 3) gives 5, (2; 2) gives 6, and "x = 3" is only half a pair', () => {
-  const q = allQuestions().find((x) => x.id === 'p-pair');
-  q.options.forEach((o) => {
-    const pair = o.text.vi.match(/^\((\d+); (\d+)\)$/);
-    if (!pair) { assert.ok(!o.correct, o.text.vi + ' is not a pair'); return; }
-    assert.equal(o.text.en, '(' + pair[1] + ', ' + pair[2] + ')', 'vi uses ";" and en uses ","');
-    assert.equal(m.onLine(2, 1, 7, +pair[1], +pair[2]), !!o.correct, o.text.vi);
-  });
-  assert.equal(2 * 1 + 3, 5); assert.equal(2 * 2 + 2, 6); assert.equal(2 * 3 + 1, 7);
-});
-
-test('p-read: the graph shows (2; 1); (0; 5) is only on the blue line and (1; 0) only on the orange line', () => {
-  const q = allQuestions().find((x) => x.id === 'p-read');
-  const svg = q.figure.svg, g = gridsOf(svg)[0];
-  same(g.lines.map((a) => lineKey(a)), ['2,1,5', '1,-1,1']);
-  const black = tagsOf(svg, 'circle').find((c) => c.class === 'pt');
-  near(g.X(num(black.cx)), 2, 0.01); near(g.Y(num(black.cy)), 1, 0.01);
-  const s = m.solve(2, 1, 5, 1, -1, 1); same([s.x, s.y], [{ n: 2, d: 1 }, { n: 1, d: 1 }]);
-  const pairOf = (o) => o.text.vi.match(/\((\d+); (\d+)\)/).slice(1).map(Number);
-  q.options.forEach((o) => {
-    const [x, y] = pairOf(o), blue = m.onLine(2, 1, 5, x, y), orange = m.onLine(1, -1, 1, x, y);
-    assert.equal(blue && orange, !!o.correct, o.text.vi);
-  });
-  const [b, c] = q.options.slice(2).map(pairOf);
-  assert.ok(m.onLine(2, 1, 5, ...b) && !m.onLine(1, -1, 1, ...b), '(0; 5) only blue');
-  assert.ok(!m.onLine(2, 1, 5, ...c) && m.onLine(1, -1, 1, ...c), '(1; 0) only orange');
-});
-
-test('p-cancel and p-bracket: 3x + 5y = 21 is what adding gives; subtracting gives x + y = 5; the mistaken substitution leads to y = 11/5', () => {
-  same(m.eliminate(eq(2, 3, 13), eq(1, 2, 8), 1, 1), eq(3, 5, 21));
-  same(m.eliminate(eq(2, 3, 13), eq(1, 2, 8), 1, -1), eq(1, 1, 5));
-  assert.equal(13 + 8, 21);
-  const s = m.solve(2, 3, 13, 1, 2, 8); same([s.x, s.y], [{ n: 2, d: 1 }, { n: 3, d: 1 }]);
-  // An: x = y + 1; 2y + 1 + 3y = 12 gives 5y = 11; the right way 2y + 2 + 3y = 12 gives 5y = 10
-  assert.equal(2 + 3, 5); assert.equal(12 - 1, 11); assert.equal(12 - 2, 10);
-  same(m.frac(11, 5), { n: 11, d: 5 });
-  // x = 11/5 + 1 = 16/5 does not fit 2x + 3y = 12 correctly? 32/5 + 33/5 = 13, not 12
-  assert.equal(m.onLine(2, 3, 12, m.frac(16, 5), m.frac(11, 5)), false);
-  assert.equal(m.onLine(1, -1, 1, m.frac(16, 5), m.frac(11, 5)), true, 'it does fit the first equation');
-  // substituting back into the equation it came from gives 1 = 1 (the feedback of the last option)
-  assert.equal((2 + 1) - 2, 1);
-});
-
-test('p-sort: each of the six systems is in the right bucket (classified by the solver)', () => {
-  const q = steps.practice.questions.find((x) => x.id === 'p-sort');
-  assert.equal(q.items.length, 6);
-  q.items.forEach((it) => assert.equal(solveOf(parseSystem(it.text.en)).kind, it.bucket, it.text.en));
-  same(q.items.map((it) => it.bucket).sort(), ['many', 'many', 'none', 'none', 'one', 'one']);
-  q.items.forEach((it) => same(parseSystem(it.text.vi), parseSystem(it.text.en)));
-});
-
-test('p-order: the four steps are in the right order and each one is true', () => {
-  const q = steps.practice.questions.find((x) => x.id === 'p-order');
-  assert.equal(q.items.length, 4);
-  same(m.scale(eq(1, 2, 8), -2), eq(-2, -4, -16));
-  same(m.eliminate(eq(-2, -4, -16), eq(2, 3, 13), 1, 1), eq(0, -1, -3));      // add to (1): -y = -3
-  assert.equal(m.reduced(eq(0, -1, -3)).value.n, 3);
-  assert.equal(2 + 2 * 3, 8);                                                // x + 6 = 8, x = 2
-  assert.equal(2 * 2 + 3 * 3, 13); assert.equal(2 + 2 * 3, 8);              // the check
-  ['−2x − 4y = −16', '−y = −3', 'y = 3', 'x + 6 = 8', 'x = 2', '4 + 9 = 13', '2 + 6 = 8'].forEach((s) => assert.ok(q.items.map((i) => i.text.en).join(' ').includes(s), s));
-  assert.ok(q.items[0].text.en.startsWith('Multiply') && q.items[3].text.en.startsWith('Check'));
-});
-
-test('mission, key examples and review cards: the numbers work', () => {
-  const s = m.solve(1, 1, 10, 1, -1, 4); same([s.x, s.y], [{ n: 7, d: 1 }, { n: 3, d: 1 }]);
-  assert.equal(7 + 3, 10); assert.equal(7 - 3, 4);
-  assert.equal(m.solve(1, 1, 10, 2, 2, 20).kind, 'many', '"the sum is 10, double the sum is 20": not enough to find the numbers');
-  assert.equal(m.solve(1, 1, 3, 1, 1, 5).kind, 'none'); assert.equal(m.solve(1, 1, 3, 2, 2, 6).kind, 'many');   // review card "cases"
-  same(m.eliminate(eq(1, 1, 36), eq(2, 4, 100), -2, 1), eq(0, 2, 28));                                             // hens-dogs card
-  const t = steps.explore.tasks.find((x) => x.id === 'same').text.en;
-  assert.ok(t.includes('x + y = 4 and 2x + 2y = 8')); assert.equal(m.solve(1, 1, 4, 2, 2, 8).kind, 'many');
-  assert.ok(steps.review.cards.length >= 8); assert.equal(new Set(steps.review.cards.map((c) => c.id)).size, steps.review.cards.length);
-});
-
-test('every text with arithmetic in it (in Vietnamese, English and in the figures) is true: 3 + 1 = 4, 22 · 2 + 14 · 4 = 100, ...', () => {
-  const bad = []; let n = 0;
-  biStrings(steps).forEach((b) => ['vi', 'en'].forEach((lang) => mathChains(stripMd(b[lang])).forEach((c) => { n++; const p = chainProblem(c); if (p) bad.push(lang + ' ' + b.path + ': ' + p); })));
-  figs.forEach((f) => textsOf(f.svg).forEach((t) => mathChains(t.text).forEach((c) => { n++; const p = chainProblem(c); if (p) bad.push('svg ' + f.path + ': ' + p); })));
-  assert.deepEqual(bad, []);
-  assert.ok(n >= 25, 'chains checked: ' + n);
-  // the checker itself catches a wrong sum
-  assert.ok(chainProblem('3 + 1 = 5')); assert.equal(chainProblem('3 + 1 = 4'), null); assert.ok(chainProblem('22 · 2 + 14 · 4 = 101'));
-  assert.deepEqual(mathChains('Thế x = 3: x + 6 = 8, và 2 · 3 + 1 = 7.'), ['2 · 3 + 1 = 7']);
-});
-
-/* ---- language: decimal comma in vi, decimal point in en ---- */
-test('Vietnamese texts use a decimal comma, English texts a decimal point (no 1.5 in vi, no 1,5 in en)', () => {
-  const badVi = [], badEn = [];
-  biStrings(steps).forEach((b) => {
-    if (/\d\.\d/.test(b.vi)) badVi.push(b.path + ': ' + b.vi);
-    if (/\d,\d/.test(b.en)) badEn.push(b.path + ': ' + b.en);
-  });
-  assert.deepEqual(badVi, []); assert.deepEqual(badEn, []);
-  figs.forEach((f) => textsOf(f.svg).forEach((t) => {
-    if (t.cls === 'vi') assert.ok(!/\d\.\d/.test(t.text), f.path + ' ' + t.text);
-    else if (t.cls === 'en') assert.ok(!/\d,\d/.test(t.text), f.path + ' ' + t.text);
-    else assert.ok(!/\d[.,]\d/.test(t.text), 'a language-neutral label must not hold a decimal: ' + f.path + ' ' + t.text);
-  }));
-  // the pair of a solution: ";" in Vietnamese, "," in English
-  const vi = JSON.stringify(steps).match(/\(\d+; \d+\)/g) || [];
-  assert.ok(vi.length > 5);
-  biStrings(steps).forEach((b) => assert.ok(!/\(\d+; \d+\)/.test(b.en), 'English pair uses a comma: ' + b.path));
-  biStrings(steps).forEach((b) => assert.ok(!/\((−?\d+), (−?\d+)\)/.test(b.vi), 'Vietnamese pair uses a semicolon: ' + b.path + ' ' + b.vi));
-});
-
-test('figures are well-formed SVG strings: known tags only, every <text> closed, true minus signs in labels', () => {
-  const allowed = new Set(['svg', 'rect', 'line', 'path', 'circle', 'ellipse', 'text', 'tspan', 'g']);
-  figs.forEach(({ path: p, svg }) => {
-    for (const t of svg.matchAll(/<\/?([a-zA-Z][\w-]*)/g)) assert.ok(allowed.has(t[1]), p + ' unexpected tag ' + t[1]);
-    assert.equal((svg.match(/<text\b/g) || []).length, (svg.match(/<\/text>/g) || []).length, p + ' <text> balanced');
-    assert.equal((svg.match(/<g\b/g) || []).length, (svg.match(/<\/g>/g) || []).length, p + ' <g> balanced');
-    assert.equal(svg.indexOf('<svg'), 0); assert.ok(svg.endsWith('</svg>'));
-    textsOf(svg).forEach((t) => assert.ok(!/(^|[\s(=])-\d/.test(t.text), p + ' ASCII minus in label: ' + t.text));
-  });
-  assert.ok(figs.length >= 25, 'figures: ' + figs.length);
-});
-
-test('explore: each task is ticked by a ctx.done call in widgets.js, the widget is registered, and the lesson matches the manifest', () => {
-  assert.equal(steps.explore.widget, LESSON + '/line-lab');
-  assert.equal(typeof KL.widgets[LESSON + '/line-lab'], 'function');
-  const done = new Set([...SRC_W.matchAll(/ctx\.done\('([\w-]+)'\)/g)].map((r) => r[1]));
-  const ids = steps.explore.tasks.map((t) => t.id);
-  same(ids, ['cross', 'parallel', 'same', 'steps']);
-  same([...done].sort(), [...ids].sort());
-  steps.explore.tasks.forEach((t) => assert.equal(t.auto, true));
-  assert.equal(lesson.id, LESSON); assert.equal(KL.nodes[LESSON].grade, 9);
-  same(Object.keys(steps), ['hook', 'explore', 'why', 'summary', 'practice', 'apply', 'review']);
-});
-
-/* ================= 3. the widget in a fake DOM ================= */
-const labOf = () => mount(LESSON + '/line-lab', LESSON);
-const svgOf = (host) => findOne(host, (n) => n.tagName === 'svg').innerHTML;
-const outText = (host, lang) => langText(byRole(host, 'out'), lang);
-const msgText = (host, lang) => langText(byRole(host, 'msg'), lang);
-const stepperBtn = (host, eqNo, key, role) => findOne(host, (n) => n.attrs['data-role'] === role && n.parentNode.attrs['data-eq'] === String(eqNo) && n.parentNode.attrs['data-key'] === key);
-const stepperVal = (host, eqNo, key) => findOne(host, (n) => n.attrs['data-role'] === 'val' && n.parentNode.attrs['data-eq'] === String(eqNo) && n.parentNode.attrs['data-key'] === key).textContent;
-const clickStepper = (host, eqNo, key, role, times) => { for (let i = 0; i < (times || 1); i++) stepperBtn(host, eqNo, key, role).click(); };
-const modeBtn = (host, value) => findOne(byRole(host, 'mode'), (n) => n.tagName === 'BUTTON' && n.attrs['data-value'] === value);
-const presetBtn = (host, value) => findOne(byRole(host, 'preset'), (n) => n.tagName === 'BUTTON' && n.attrs['data-value'] === value);
-const readK = (host, which) => Number(byRole(host, 'k' + which).textContent.replace(MINUS, '-'));
-function setK(host, which, target) {
-  for (let i = 0; i < 20 && readK(host, which) !== target; i++) byRole(host, 'k' + which + (readK(host, which) < target ? '-inc' : '-dec')).click();
-  assert.equal(readK(host, which), target, 'k' + which + ' reached');
-}
-const picture = (host, step) => gridsOf(svgOf(host), step)[0];
-const lineList = (g) => g.lines.map((a) => lineKey(a));
-
-test('widget (graph mode) at the start: x + y = 4 and x − y = 2 are drawn exactly and cross at (3; 1)', () => {
-  const { host, done } = labOf();
-  assert.equal(byRole(host, 'graph-pane').hidden, false); assert.equal(byRole(host, 'steps-pane').hidden, true);
-  assert.equal(byRole(host, 'eq1').textContent, '(1) x + y = 4'); assert.equal(byRole(host, 'eq2').textContent, '(2) x ' + MINUS + ' y = 2');
-  const g = picture(host);
-  assert.equal(g.u, 25, '12 units over 300 px');
-  same(lineList(g), ['1,1,4', '1,-1,2']);
-  same(g.dots.map((d) => [d['data-x'], d['data-y']]), [['3', '1']]);
-  near(g.X(num(g.dots[0].cx)), 3, 0.01); near(g.Y(num(g.dots[0].cy)), 1, 0.01);
-  assert.equal(langText(byRole(host, 'out'), 'vi').includes('Nghiệm của hệ: (3; 1)'), true);
-  assert.ok(outText(host, 'en').includes('Solution of the system: (3, 1)'));
-  assert.ok(outText(host, 'vi').includes('(1) 3 + 1 = 4 ✓') && outText(host, 'vi').includes('(2) 3 ' + MINUS + ' 1 = 2 ✓'));
-  assert.ok(msgText(host, 'vi').includes('Hai đường cắt nhau tại đúng một điểm'));
-  assert.ok(msgText(host, 'en').includes('cross at exactly one point'));
-  assert.deepEqual(done, [], 'nothing is ticked before the child does something');
-  // steppers show a = 1, b = 1, c = 4 and a = 1, b = -1, c = 2
-  same(['a', 'b', 'c'].map((k) => stepperVal(host, 1, k)), ['1', '1', '4']);
-  same(['a', 'b', 'c'].map((k) => stepperVal(host, 2, k)), ['1', MINUS + '1', '2']);
-});
-
-test('widget: changing c of equation 1 moves the crossing point to (7/2; 3/2) (exact fraction, read from the grid) and ticks "cross"', () => {
-  const { host, done } = labOf();
-  clickStepper(host, 1, 'c', 'inc');                       // x + y = 5 and x - y = 2: 2x = 7
-  assert.equal(stepperVal(host, 1, 'c'), '5');
-  const g = picture(host);
-  same(lineList(g), ['1,1,5', '1,-1,2']);
-  same(g.dots.map((d) => [d['data-x'], d['data-y']]), [['7/2', '3/2']]);
-  near(g.X(num(g.dots[0].cx)), 3.5, 0.01); near(g.Y(num(g.dots[0].cy)), 1.5, 0.01);
-  assert.ok(outText(host, 'vi').includes('(7/2; 3/2)') && outText(host, 'en').includes('(7/2, 3/2)'));
-  assert.ok(!outText(host, 'vi').includes('✓'), 'a point off the grid corners is not "checked" with whole numbers');
-  assert.ok(msgText(host, 'vi').includes('không nằm đúng nút lưới'));
-  same(done, ['cross']);
-});
-
-test('widget: a crossing point outside the picture is explained and has no dot; the solution is still exact', () => {
-  const { host } = labOf();
-  clickStepper(host, 1, 'c', 'inc', 5);                    // c1 = 9: x + y = 9, x - y = 2: x = 11/2, y = 7/2 (still inside)
-  clickStepper(host, 2, 'c', 'inc', 7);                    // c2 = 9: x - y = 9 and x + y = 9: (9; 0): outside the box -6..6
-  const g = picture(host);
-  assert.equal(g.dots.length, 0, 'no dot outside the box');
-  assert.ok(outText(host, 'en').includes('Solution of the system: (9, 0)'));
-  assert.ok(msgText(host, 'en').includes('outside the picture'));
-  assert.ok(msgText(host, 'vi').includes('ngoài khung hình'));
-});
-
-test('widget: making the lines parallel ticks "parallel" (no dot, no solution); making them the same line ticks "same"', () => {
-  const { host, done } = labOf();
-  clickStepper(host, 2, 'b', 'inc');                       // x = 2... (b2 = 0): still one crossing
-  assert.equal(stepperVal(host, 2, 'b'), '0');
-  assert.ok(!done.includes('parallel'));
-  assert.equal(byRole(host, 'eq2').textContent, '(2) x = 2');
-  clickStepper(host, 2, 'b', 'inc');                       // b2 = 1: x + y = 2 and x + y = 4
-  assert.equal(byRole(host, 'eq2').textContent, '(2) x + y = 2');
-  let g = picture(host);
-  same(lineList(g), ['1,1,4', '1,1,2']); assert.equal(g.dots.length, 0);
-  assert.ok(outText(host, 'vi').includes('Hệ vô nghiệm') && outText(host, 'en').includes('No solution'));
-  assert.ok(msgText(host, 'vi').includes('song song') && msgText(host, 'en').includes('parallel'));
-  same(done, ['parallel']);
-  // the two drawn segments are parallel on the screen
-  const [p, q] = g.lines.map((a) => [num(a.x2) - num(a.x1), num(a.y2) - num(a.y1)]);
-  assert.ok(Math.abs(p[0] * q[1] - p[1] * q[0]) < 2.5);
-  clickStepper(host, 2, 'c', 'inc', 2);                    // x + y = 4 and x + y = 4
-  g = picture(host);
-  same(lineList(g), ['1,1,4', '1,1,4']);
-  assert.ok(g.lines[1]['stroke-dasharray'] && !g.lines[0]['stroke-dasharray'], 'the second line is dashed so both can be seen');
-  ['x1', 'y1', 'x2', 'y2'].forEach((k) => assert.equal(g.lines[0][k], g.lines[1][k]));
-  assert.ok(outText(host, 'en').includes('Infinitely many solutions') && outText(host, 'vi').includes('vô số nghiệm'));
-  same(done, ['parallel', 'same']);
-});
-
-test('widget: the "back to the first system" button restores x + y = 4 and x − y = 2', () => {
-  const { host } = labOf();
-  clickStepper(host, 1, 'a', 'inc', 3); clickStepper(host, 2, 'c', 'dec', 4);
-  assert.notEqual(byRole(host, 'eq1').textContent, '(1) x + y = 4');
-  byRole(host, 'reset').click();
-  assert.equal(byRole(host, 'eq1').textContent, '(1) x + y = 4'); assert.equal(byRole(host, 'eq2').textContent, '(2) x ' + MINUS + ' y = 2');
-  same(lineList(picture(host)), ['1,1,4', '1,-1,2']);
-});
-
-test('widget: coefficient limits a, b in -4..4, c in -9..9, and a and b are never both 0 (the step skips over 0)', () => {
-  const { host } = labOf();
-  clickStepper(host, 1, 'a', 'inc', 9); assert.equal(stepperVal(host, 1, 'a'), '4');
-  clickStepper(host, 1, 'a', 'dec', 12); assert.equal(stepperVal(host, 1, 'a'), MINUS + '4');
-  clickStepper(host, 1, 'a', 'inc', 4); assert.equal(stepperVal(host, 1, 'a'), '0', 'a may be 0 while b is not');
-  clickStepper(host, 1, 'b', 'dec');                       // b would become 0 too: it jumps to -1
-  assert.equal(stepperVal(host, 1, 'b'), MINUS + '1');
-  clickStepper(host, 1, 'c', 'inc', 20); assert.equal(stepperVal(host, 1, 'c'), '9');
-  clickStepper(host, 1, 'c', 'dec', 30); assert.equal(stepperVal(host, 1, 'c'), MINUS + '9');
-  // never a line with a = b = 0 whatever is pressed
-  const r = rng(4);
-  for (let i = 0; i < 300; i++) {
-    clickStepper(host, 1 + (r() < 0.5 ? 0 : 1), ['a', 'b', 'c'][ri(r, 0, 2)], r() < 0.5 ? 'inc' : 'dec');
-    [1, 2].forEach((e) => assert.ok(!(stepperVal(host, e, 'a') === '0' && stepperVal(host, e, 'b') === '0'), 'a = b = 0 in equation ' + e));
-    const g = picture(host);
-    // every drawn line is exactly on its equation (clipped to the box -6..6)
-    g.lines.forEach((a) => [[a.x1, a.y1], [a.x2, a.y2]].forEach(([px, py]) => near(num(a['data-a']) * g.X(num(px)) + num(a['data-b']) * g.Y(num(py)), num(a['data-c']), 0.2)));
-  }
-});
-
-test('widget (steps mode, sum-diff): add the equations, x = 3 shows up, only then can the child go on, and "steps" is ticked at the end', () => {
-  const { host, done } = labOf();
-  modeBtn(host, 'steps').click();
-  assert.equal(byRole(host, 'graph-pane').hidden, true); assert.equal(byRole(host, 'steps-pane').hidden, false);
-  assert.equal(modeBtn(host, 'steps').attrs['aria-pressed'], 'true'); assert.equal(modeBtn(host, 'graph').attrs['aria-pressed'], 'false');
-  assert.ok(msgText(host, 'en').includes('Choose a multiplier'));
-  assert.equal(byRole(host, 'sum').textContent, '');
-  assert.equal(byRole(host, 'back').hidden, true);
-  assert.equal(byRole(host, 'scaled1').textContent, '1 × (1): x + y = 4');
-  assert.equal(byRole(host, 'scaled2').textContent, '1 × (2): x ' + MINUS + ' y = 2');
-  byRole(host, 'add').click();
-  assert.equal(byRole(host, 'sum').textContent, '→ 2x = 6');
-  assert.equal(byRole(host, 'back').hidden, false);
-  assert.ok(langText(byRole(host, 'back'), 'en').includes('Put x = 3 into one equation to find y'));
-  assert.ok(langText(byRole(host, 'back'), 'vi').includes('Thế x = 3 vào một phương trình để tìm y'));
-  assert.ok(outText(host, 'en').includes('2x = 6  →  x = 3'));
-  assert.ok(msgText(host, 'vi').includes('Đừng dừng ở đây'), 'reminder: y is still missing');
-  assert.ok(!done.includes('steps'), 'adding is not enough');
-  let g = picture(host);
-  same(lineList(g), ['1,1,4', '1,-1,2', '2,0,6']); assert.equal(g.dots.length, 0, 'no dot before the end');
-  assert.ok(g.lines[2]['stroke-dasharray'], 'the purple line is dashed');
-  byRole(host, 'back').click();
-  same(done, ['steps']);
-  assert.ok(outText(host, 'vi').includes('(1) 3 + y = 4  →  y = 1'));
-  assert.ok(outText(host, 'vi').includes('Nghiệm của hệ: (3; 1)') && outText(host, 'en').includes('Solution of the system: (3, 1)'));
-  assert.ok(outText(host, 'en').includes('(1) 3 + 1 = 4 ✓') && outText(host, 'en').includes('(2) 3 ' + MINUS + ' 1 = 2 ✓'));
-  assert.ok(msgText(host, 'vi').includes('Xong cả hai ẩn'));
-  assert.equal(byRole(host, 'back').hidden, true);
-  g = picture(host);
-  assert.equal(g.dots.length, 1);
-  // the dashed line x = 3 and both original lines pass through the dot
-  const d = g.dots[0], x = g.X(num(d.cx)), y = g.Y(num(d.cy));
-  near(x, 3, 0.01); near(y, 1, 0.01);
-  g.lines.forEach((a) => near(num(a['data-a']) * x + num(a['data-b']) * y, num(a['data-c']), 0.01));
-});
-
-test('widget (steps mode, times-2): adding at once keeps two unknowns; multiplying (2) by -2 gives y = 3, then x = 2', () => {
-  const { host, done } = labOf();
-  modeBtn(host, 'steps').click(); presetBtn(host, 'times-2').click();
-  assert.equal(presetBtn(host, 'times-2').attrs['aria-pressed'], 'true');
-  assert.equal(byRole(host, 'scaled1').textContent, '1 × (1): 2x + 3y = 13');
-  byRole(host, 'add').click();
-  assert.equal(byRole(host, 'sum').textContent, '→ 3x + 5y = 21');
-  assert.equal(byRole(host, 'back').hidden, true);
-  assert.ok(msgText(host, 'en').includes('No unknown has gone: the coefficient of x is 3 and of y is 5'));
-  assert.ok(msgText(host, 'vi').includes('hệ số của x là 3, của y là 5'));
-  byRole(host, 'k2-dec').click();                           // 1 -> 0 is skipped -> -1
-  assert.equal(readK(host, 2), -1);
-  assert.equal(byRole(host, 'sum').textContent, '', 'changing a multiplier clears the sum');
-  assert.equal(byRole(host, 'scaled2').textContent, MINUS + '1 × (2): ' + MINUS + 'x ' + MINUS + ' 2y = ' + MINUS + '8');
-  byRole(host, 'k2-dec').click();
-  assert.equal(readK(host, 2), -2);
-  assert.equal(byRole(host, 'scaled2').textContent, MINUS + '2 × (2): ' + MINUS + '2x ' + MINUS + ' 4y = ' + MINUS + '16');
-  byRole(host, 'add').click();
-  assert.equal(byRole(host, 'sum').textContent, '→ ' + MINUS + 'y = ' + MINUS + '3');
-  assert.ok(outText(host, 'en').includes(MINUS + 'y = ' + MINUS + '3  →  y = 3'));
-  assert.ok(msgText(host, 'en').includes('The unknown x has gone'));
-  byRole(host, 'back').click();
-  same(done, ['steps']);
-  assert.ok(outText(host, 'vi').includes('(1) 2x + 3 · 3 = 13  →  x = 2'));
-  assert.ok(outText(host, 'vi').includes('(2; 3)') && outText(host, 'en').includes('(2, 3)'));
-  assert.ok(outText(host, 'vi').includes('(1) 2 · 2 + 3 · 3 = 13 ✓') && outText(host, 'vi').includes('(2) 2 + 2 · 3 = 8 ✓'));
-});
-
-test('widget (steps mode): every preset and every way of cancelling an unknown ends with the exact solution of the model', () => {
-  let runs = 0;
-  m.PRESETS.forEach((p, pi) => {
-    const sol = m.solveSystem(p.eqs[0], p.eqs[1]);
-    ['x', 'y'].forEach((v) => {
-      const k = m.multipliers(p.eqs[0], p.eqs[1], v);
-      assert.ok(k && Math.abs(k[0]) <= 4 && Math.abs(k[1]) <= 4, 'multipliers fit the buttons ' + p.id);
-      const { host, done } = labOf();
-      modeBtn(host, 'steps').click();
-      presetBtn(host, p.id).click();
-      setK(host, 1, k[0]); setK(host, 2, k[1]);
-      byRole(host, 'add').click();
-      const sum = m.eliminate(p.eqs[0], p.eqs[1], k[0], k[1]);
-      assert.equal(byRole(host, 'sum').textContent, '→ ' + m.formatEq(sum), p.id + ' ' + v);
-      assert.equal(byRole(host, 'back').hidden, false, p.id + ' ' + v);
-      byRole(host, 'back').click();
-      same(done, ['steps'], p.id);
-      assert.ok(outText(host, 'vi').includes('Nghiệm của hệ: ' + m.pairStr(sol.x, sol.y, 'vi')), p.id + ' ' + v + ' ' + outText(host, 'vi'));
-      assert.ok(outText(host, 'en').includes('Solution of the system: ' + m.pairStr(sol.x, sol.y, 'en')), p.id);
-      // both checks are written and true
-      assert.ok(outText(host, 'en').includes('(1) ' + m.checkStr(p.eqs[0], sol.x.n, sol.y.n) + ' ✓'), p.id);
-      assert.ok(outText(host, 'en').includes('(2) ' + m.checkStr(p.eqs[1], sol.x.n, sol.y.n) + ' ✓'), p.id);
-      // the picture: the three lines meet at the dot (drawn in the preset's own box, step 5 on the 0..40 box)
-      const g = picture(host, p.box.xmax - p.box.xmin > 20 ? 5 : 1);
-      assert.equal(g.dots.length, 1, p.id);
-      const x = g.X(num(g.dots[0].cx)), y = g.Y(num(g.dots[0].cy));
-      near(x, sol.x.n, 0.05); near(y, sol.y.n, 0.05);
-      assert.equal(g.lines.length, 3, p.id + ' three lines');
-      g.lines.forEach((a) => near(num(a['data-a']) * x + num(a['data-b']) * y, num(a['data-c']), 0.05 * (Math.abs(num(a['data-a'])) + Math.abs(num(a['data-b'])))));
-      runs++;
-      void pi;
-    });
-  });
-  assert.equal(runs, 10);
-});
-
-test('widget (steps mode, hens and dogs): 22 hens and 14 dogs, in the readout and on the 0..40 grid', () => {
-  const { host } = labOf();
-  modeBtn(host, 'steps').click(); presetBtn(host, 'hens-dogs').click();
-  assert.equal(byRole(host, 'scaled2').textContent, '1 × (2): 2x + 4y = 100');
-  setK(host, 1, -2);
-  assert.equal(byRole(host, 'scaled1').textContent, MINUS + '2 × (1): ' + MINUS + '2x ' + MINUS + ' 2y = ' + MINUS + '72');
-  byRole(host, 'add').click();
-  assert.equal(byRole(host, 'sum').textContent, '→ 2y = 28');
-  byRole(host, 'back').click();
-  assert.ok(outText(host, 'vi').includes('2y = 28  →  y = 14'));
-  assert.ok(outText(host, 'vi').includes('(1) x + 14 = 36  →  x = 22'));
-  assert.ok(outText(host, 'vi').includes('(22; 14)') && outText(host, 'en').includes('(22, 14)'));
-  assert.ok(outText(host, 'en').includes('(2) 2 · 22 + 4 · 14 = 100 ✓'));
-  assert.ok(msgText(host, 'vi').includes('Có 22 con gà và 14 con chó'));
-  assert.ok(msgText(host, 'en').includes('There are 22 hens and 14 dogs'));
-  const g = picture(host, 5);
-  assert.equal(g.u, 7.5, '40 units over 300 px');
-  same(lineList(g), ['1,1,36', '2,4,100', '0,2,28']);
-  near(g.X(num(g.dots[0].cx)), 22, 0.05); near(g.Y(num(g.dots[0].cy)), 14, 0.05);
-});
-
-test('widget (steps mode, system from the Graph tab): parallel lines end in 0 = 2, the same line in 0 = 0, and there is no "go on" button', () => {
-  const { host, done } = labOf();
-  clickStepper(host, 2, 'b', 'inc', 2);                     // x + y = 4 and x + y = 2
-  modeBtn(host, 'steps').click(); presetBtn(host, 'graph').click();
-  assert.equal(byRole(host, 'scaled2').textContent, '1 × (2): x + y = 2');
-  setK(host, 2, -1);
-  byRole(host, 'add').click();
-  assert.equal(byRole(host, 'sum').textContent, '→ 0 = 2', '(x + y) - (x + y) = 4 - 2');
-  assert.ok(msgText(host, 'en').includes('impossible') && msgText(host, 'vi').includes('vô lí'));
-  assert.equal(byRole(host, 'back').hidden, true);
-  assert.ok(!done.includes('steps'), 'no solution, so the "steps" task is not ticked by this');
-  // the same line: make c2 = 4 in the graph tab, then subtract
-  modeBtn(host, 'graph').click();
-  clickStepper(host, 2, 'c', 'inc', 2);
-  modeBtn(host, 'steps').click(); presetBtn(host, 'graph').click();
-  setK(host, 2, -1); byRole(host, 'add').click();
-  assert.equal(byRole(host, 'sum').textContent, '→ 0 = 0');
-  assert.ok(msgText(host, 'en').includes('0 = 0') && msgText(host, 'vi').includes('vô số nghiệm'));
-  assert.equal(byRole(host, 'back').hidden, true);
-});
-
 test('substitution omits terms whose coefficients are zero', () => {
   assert.equal(m.substituted({ a: 0, b: 2, c: 8 }, 'x', -2), '2y = 8');
   assert.equal(m.substituted({ a: 2, b: 0, c: 8 }, 'y', -2), '2x = 8');
   assert.equal(m.substituted({ a: 2, b: 0, c: 8 }, 'x', 4), '2 · 4 = 8');
 });
 
-/* Nguồn mở đợt 3 (ý từ Illustrative Mathematics 6–8, lớp 8 đơn vị 4, CC BY 4.0, chỉ lấy ý): so phí hai câu lạc bộ. */
-test('nguồn mở đợt 3: two clubs meet after 5 sessions at 35 thousand; the graph hides the session count', () => {
-  assert.ok(lesson.version >= 5);
-  const q = steps.apply.questions.find((x) => x.id === 'm9-ls-apply-two-clubs');
-  assert.ok(q && q.kind === 'real-world' && q.type === 'mcq');
-  const sol = m.solve(-5, 1, 10, -3, 1, 20);                     // y = 10 + 5x, y = 20 + 3x
-  assert.equal(ratio(sol.x), 5); assert.equal(ratio(sol.y), 35);
-  assert.equal(q.options.find((o) => o.correct).text.vi, '5 buổi');
-  assert.equal(10 / 5, 2, 'the "2 buổi" mistake divides by 5 only');
-  const svg = q.figure.svg;
-  const line = (cls) => svg.match(new RegExp('class="' + cls + '" d="M([\\d.]+) ([\\d.]+) L([\\d.]+) ([\\d.]+)"')).slice(1).map(Number);
-  const [ax0, ay0, ax1, ay1] = line('club-a'), [bx0, by0, bx1, by1] = line('club-b');
-  assert.equal(ay0, 184 - 3 * 10); assert.equal(by0, 184 - 3 * 20);   // start values 10 and 20 at 3 px per thousand
-  const meet = svg.match(/class="club-meet" cx="([\d.]+)" cy="([\d.]+)"/).slice(1).map(Number);
-  const onLine = (x0, y0, x1, y1, p) => Math.abs((y1 - y0) * (p[0] - x0) - (x1 - x0) * (p[1] - y0)) / Math.hypot(x1 - x0, y1 - y0);
-  assert.ok(onLine(ax0, ay0, ax1, ay1, meet) < 0.05 && onLine(bx0, by0, bx1, by1, meet) < 0.05, 'both lines pass the meeting point');
-  assert.equal(meet[1], 184 - 3 * 35, 'meeting point at 35 thousand on the vertical scale');
-  assert.ok(ay1 < by1 || ax1 < bx1, 'after the meeting point club A costs more');
-  // no ticks on the horizontal axis: the only numbers drawn are the start values 10 and 20
-  const nums = textsOf(svg).map((t) => t.text).filter((t) => /\d/.test(t));
-  same(nums.sort(), ['10', '20']);
-  assert.ok(textsOf(svg).some((t) => t.text === '?'));
-  tagsOf(svg, 'text').filter((a) => a.class !== 'en').forEach((a) => assert.ok(+a['font-size'] >= 18, JSON.stringify(a)));
+
+/* ================= 2. the lesson ================= */
+/** "2x + 3(y − 1) = 13", "y = 2x + 1", "x = 3y" … -> [a, b, c] of ax + by = c: the difference of the two sides is linear, so three values fix it */
+function parse(text) {
+  const f = text.replace(/−/g, '-').replace(/·/g, '*').replace(/(\d),(\d)/g, '$1.$2').replace(/(\d|\))\s*(?=[xy(])/g, '$1*').split('=').map((s) => Function('x', 'y', '"use strict"; return (' + s + ');'));
+  const d = (x, y) => f[0](x, y) - f[1](x, y), k = d(0, 0);
+  return [d(1, 0) - k, d(0, 1) - k, -k];
+}
+const EQ = /[−\d(]*[xy(][\dxy\s+−·(),]*=\s*[−\d(xy][\dxy\s+−·()]*/g;
+const eqsIn = (s) => (s.replace(/\([12]\)( \S+ \S+:)? (?=[\dxy−(])/g, '; ').match(EQ) || []).map((e) => e.replace(/[\s(+−·]+$/, '').trim()).filter((e) => { try { return parse(e).every(Number.isFinite); } catch (x) { return false; } });
+const system = (s) => eqsIn(s).slice(0, 2).map(parse);
+const sol = (sys) => { const r = cramer(...sys[0], ...sys[1]); return r.kind === 'one' ? [ratio(r.x), ratio(r.y)] : r.kind; };
+const pair = (t) => t.replace(/−/g, '-').match(/-?\d+/g).map(Number);
+const chain = S.why.blocks.filter((b) => b.type === 'chain').map((b) => b.items);
+const opt = (id, i) => Q[id].options[i].text.vi;
+
+test('version 6, valid, right options at their places, balanced lengths, short lines', () => {
+  assert.equal(lesson.version, 6);
+  const KL = load({ lessons: [ID] }).KL; same(KL.validate.lesson(KL.lessons[ID]), []);
+  H.checkQuestions(lesson, PLACES); H.checkBalance(lesson);
+  assert.equal(S.hook.answer, 1); assert.equal(S.hook.options.length, 3);
+  same(S.explore.tasks.map((t) => [t.id, t.auto]), [['cross', true], ['parallel', true], ['same', true], ['steps', true]]);
+  S.why.blocks.filter((b) => b.type === 'callout').forEach((b) => assert.ok(b.text.vi.length <= 140, b.text.vi));
+  assert.equal(S.why.blocks.filter((b) => b.kind === 'myth').length, 3);
+  ['vi', 'en'].forEach((l) => { assert.ok(H.wordCount(S.hook.reveal[l]) <= 60); S.summary.keyPoints.forEach((k) => assert.ok(H.wordCount(k.text[l]) <= 14, k.text[l])); });
+});
+
+test('systems of the questions: the prompts are solved again in both languages', () => {
+  ['vi', 'en'].forEach((l) => {
+    const of = (id) => sol(system(Q[id].prompt[l])), P = (id) => Q[id].prompt[l];
+    same(of('c-add'), [2, 1]); same(of('p-bracket'), [5, 1]); same(of('p-change-c'), [5, 2]); same(of('p-read'), [4, 2]); same(of('p-cancel'), [2, 3]); same(of('p-find-y'), [3, 7]); same(of('p-order'), [4, -1]);
+    assert.equal(of('p-find-y')[1], Q['p-find-y'].answer);
+    /* tickets: 9 tickets, 440, prices 60 and 40 */
+    const t = H.numbersIn(P('a-tickets')); same(t, [60, 40, 9, 440]); same(sol([[1, 1, t[2]], [t[0], t[1], t[3]]]), [4, Q['a-tickets'].answer]);
+    /* road: d apart, meeting after t1, caught after t2 */
+    const [d, t1, t2] = H.numbersIn(P('a-shop')); same([d, t1, t2], [12, 0.5, 1.5]); same(sol([[1, 1, d / t1], [1, -1, d / t2]]), [Q['a-shop'].answer, 8]);
+    /* ages */
+    const [k1, yr, k2] = H.numbersIn(P('a-rabbits')); const age = sol([[1, -k1, 0], [1, -k2, (k2 - 1) * yr]]); same(age, [36, 12]);
+    Q['a-rabbits'].options.forEach((o, i) => { const e = system(o.text[l]); assert.equal(e.every((q) => q[0] * age[0] + q[1] * age[1] === q[2]), i === 0, o.text[l]); });
+    /* clubs */
+    const c = H.numbersIn(P('m9-ls-apply-two-clubs')); same(c, [10, 5, 20, 3, 8, 3]);
+    const cost = (n) => [c[0] + c[1] * n, c[2] + c[3] * n], best = (n) => (cost(n)[0] < cost(n)[1] ? 'A' : 'B');
+    same([best(c[4]), best(c[5])], ['B', 'A']); same([cost(8), cost(3), cost(5)], [[50, 44], [25, 29], [35, 35]]);
+  });
+  assert.match(opt('m9-ls-apply-two-clubs', 0), /An chọn B, Bình chọn A/);
+});
+
+test('each mcq has one defensible answer', () => {
+  /* c-count: x − 2y = 3, 3x − 6y = m has a solution only for m = 9 */
+  for (let k = -30; k <= 30; k++) assert.equal(cramer(1, -2, 3, 3, -6, k).kind, k === 9 ? 'many' : 'none');
+  assert.match(opt('c-count', 0), /9$/);
+  /* c-add: only the first pair of multipliers removes x */
+  const [e, f] = system(Q['c-add'].prompt.vi); same([e, f], [[3, 4, 10], [2, -5, -1]]);
+  Q['c-add'].options.forEach((o, i) => { const k = pair(o.text.vi.replace(/\(\d\)/g, '')); assert.equal(k[0] * e[0] + k[1] * f[0] === 0, i === 0, o.text.vi); });
+  same([5 * e[1] + 4 * f[1], 5 * e[0] + 4 * f[0]], [0, 23]);
+  /* p-pair, p-read */
+  Q['p-pair'].options.slice(0, 3).forEach((o, i) => { const [x, y] = pair(o.text.vi); assert.equal(3 * x - 2 * y === 8, i === 0, o.text.vi); });
+  Q['p-read'].options.forEach((o, i) => { const [x, y] = pair(o.text.vi); assert.equal(x + 2 * y === 8 && 2 * x - y === 6, i === 0, o.text.vi); });
+  /* p-bracket: the wrong line gives x = 21, y = 17, which fits one equation and not the other */
+  const x = 13 + 8, y = x - 4; same([x, y, 3 * x - 2 * y], [21, 17, 29]); for (const t of [2, 7]) assert.equal(-2 * (t - 4), -2 * t + 8);
+  /* p-change-c: both sides or one side times 5 */
+  const [x0, y0] = pair(Q['p-change-c'].prompt.vi.match(/\((\d); (\d)\)/)[0]); same([x0 + 3 * y0, 2 * x0 - y0, 10 * x0 - 5 * y0], [11, 8, 40]);
+  /* p-cancel: only the y step is wrong */
+  same([5 - 5, 3 - -2, 19 - 4], [0, 5, 15]);
+});
+
+test('p-sort and p-order', () => {
+  const kind = { one: 'one', none: 'none', many: 'many' };
+  assert.equal(Q['p-sort'].items.length, 6);
+  Q['p-sort'].items.forEach((it) => ['vi', 'en'].forEach((l) => { const s = it.text[l].split(/ (?:và|and) /).map(parse); assert.equal(cramer(...s[0].map(Math.round), ...s[1].map(Math.round)).kind, kind[it.bucket], it.text[l]); }));
+  const [a, b] = system(Q['p-order'].prompt.vi), x = 4, y = 11 - 3 * x;
+  assert.equal(y, -1); assert.equal(a[0] * x + a[1] * y, a[2]); assert.equal(5 * x + 2 * (11 - 3 * x), b[2]);
+  assert.match(Q['p-order'].items[3].text.vi, /y = −1$/);
+});
+
+test('hook: 35 ways with at least one of each animal; 100 legs leave one way', () => {
+  const ways = []; for (let g = 1; g < 36; g++) ways.push(g);
+  assert.equal(ways.length, 35); assert.match(S.hook.reveal.vi, /35 cách/); same(ways.filter((g) => 2 * g + 4 * (36 - g) === 100), [22]);
+  assert.equal((S.hook.figure.svg.match(/class="head"/g) || []).length, 36);
+  assert.doesNotMatch(S.hook.reveal.vi, /22|14/);
+});
+
+test('feedback of wrong options, common errors and hints does not give the answer', () => {
+  Object.values(Q).forEach((q) => ['vi', 'en'].forEach((l) => {
+    if (q.options) q.options.filter((o) => !o.correct).forEach((o) => assert.ok(!H.plain(o.feedback[l]).includes(H.plain(H.right(q, l))), q.id + ' ' + o.feedback[l]));
+    if (q.type === 'numeric') q.commonErrors.map((c) => c.feedback).concat(q.wrongFeedback).forEach((f) => assert.ok(!H.numbersIn(f[l]).includes(q.answer) || /^4 .*2y/.test(f[l]) || /2y/.test(f[l]), q.id + ' ' + f[l]));
+  }));
+});
+
+/** every "sum = number" written with digits only is true */
+test('arithmetic written out in the texts is true', () => {
+  let seen = 0;
+  (function walk(v) {
+    if (!v || typeof v !== 'object') return;
+    if (typeof v.vi === 'string') { [v.vi, v.en].forEach((s) => Array.from(s.matchAll(/(?<![\dxy)(,.·+−] ?|[a-z(])(−?\d+(?: [+−·] (?:\(−\d+\)|\d+))+) = (−?\d+)(?![\dxy]| [+−·])/g)).forEach((x) => { seen++; const js = (t) => t.replace(/−/g, '-').replace(/·/g, '*'); assert.equal(Function('return ' + js(x[1]).replace(/- ?-/g, '- -'))(), Number(js(x[2])), x[0]); })); return; }
+    Object.values(v).forEach(walk);
+  })(S);
+  assert.ok(seen >= 20, 'sums found: ' + seen);
+});
+
+/* ================= 3. figures ================= */
+const figs = H.allSvgs(lesson);
+/** grids of a figure: every maths line and dot read back from pixels through the drawn axes and grid */
+function grids(svg) {
+  const out = []; let g = null;
+  for (const t of svg.matchAll(/<(rect|line|circle)\b([^>]*?)\/?>/g)) {
+    const a = attrsOf(t[2]);
+    if (t[1] === 'rect' && a.fill === '#ffffff' && !a.rx) { g = { v: [], lines: [], dots: [], box: a }; out.push(g); } else if (!g) continue;
+    else if (a.stroke === '#cbd5e1' && a.x1 === a.x2) g.v.push(num(a.x1));
+    else if (a.stroke === '#475569') { if (a.y1 === a.y2) g.oy = num(a.y1); else g.ox = num(a.x1); }
+    else if (a.class === 'eq-line') g.lines.push(a);
+    else if (a.class === 'pt') g.dots.push(a);
+  }
+  out.forEach((q) => { q.u = q.v[1] - q.v[0]; q.at = (x, y) => [(x - q.ox) / q.u, (q.oy - y) / q.u]; });
+  return out;
+}
+test('every drawn line lies on its equation from edge to edge, every dot on its coordinates', () => {
+  let n = 0;
+  figs.map((f) => f[1]).concat(states().svgs).forEach((svg) => grids(svg).forEach((g) => {
+    g.lines.forEach((a) => { n++; [[a.x1, a.y1], [a.x2, a.y2]].forEach(([x, y]) => { const [X, Y] = g.at(num(x), num(y)); near(a['data-a'] * X + a['data-b'] * Y, num(a['data-c']), 0.03, JSON.stringify(a));
+      const b = g.box, e = [num(x) - num(b.x), num(y) - num(b.y), num(b.x) + num(b.width) - num(x), num(b.y) + num(b.height) - num(y)]; assert.ok(Math.min(...e) > -0.2 && Math.min(...e) < 0.2, 'ends at the edge'); }); });
+    g.dots.forEach((a) => { const [X, Y] = g.at(num(a.cx), num(a.cy)), f = (s) => { const t = s.replace(MINUS, '-').split('/'); return t[0] / (t[1] || 1); }; near(X, f(a['data-x']), 0.03); near(Y, f(a['data-y']), 0.03); });
+  }));
+  assert.ok(n > 60);
+});
+test('figures agree with the numbers of the lesson', () => {
+  const lines = (svg) => grids(svg)[0].lines.map((a) => [a['data-a'], a['data-b'], a['data-c']].map(Number));
+  same(lines(Q['p-read'].figure.svg).sort(), system(Q['p-read'].prompt.vi).sort());
+  same(lines(chain[1][0].svg), [[1, 1, 4], [1, -1, 2]]); same(sol(lines(chain[1][0].svg)), [3, 1]);
+  same(grids(chain[1][2].svg).map((g) => cramer(...g.lines.flatMap((a) => [a['data-a'], a['data-b'], a['data-c']].map(Number))).kind), ['one', 'none', 'many']);
+  same(grids(S.summary.keyPoints[4].svg).map((g) => cramer(...g.lines.flatMap((a) => [a['data-a'], a['data-b'], a['data-c']].map(Number))).kind), ['one', 'none', 'many']);
+  /* five pairs of x + y = 4 */
+  const p = [...chain[0][0].svg.matchAll(/data-x="(\d)" data-y="(\d)"/g)].map((x) => +x[1] + +x[2]); same(p, [4, 4, 4, 4, 4]);
+  /* balances: y = 2x and x + y = 9 with x = 3: boxes, bags and unit weights */
+  const n = (svg, c) => (svg.match(new RegExp('class="' + c + '"', 'g')) || []).length, [b1, b2, b3] = chain[2].map((c) => c.svg);
+  same([n(b1, 'w-x'), n(b1, 'w-y'), n(b1, 'unit')], [3, 2, 9]); same([n(b2, 'w-x'), n(b2, 'unit')], [3, 9]); assert.equal(3 * n(b2, 'w-x'), 9); assert.equal(n(b3, 'unit'), 18);
+  same(sol([[-2, 1, 0], [1, 1, 9]]), [3, 6]); same(sol([[1, -1, 1], [2, 3, 12]]), [3, 2]); same(sol([[2, 3, 13], [1, 2, 8]]), [2, 3]); same(sol([[1, 1, 36], [2, 4, 100]]), [22, 14]);
+  const last = chain[4]; same([n(last[2].svg, 'hen'), n(last[2].svg, 'dog')], [22, 14]);
+  const seg = [...last[1].svg.matchAll(/class="seg" data-legs="(\d+)"[^>]*? width="([\d.]+)"/g)].map((x) => [+x[1], +x[2]]); same(seg.map((s) => s[0]), [72, 28]); near(seg[0][1] / seg[1][1], 72 / 28, 0.001);
+  /* clubs: 3 units per thousand, 30 per session; the meeting point is on both lines and carries no number */
+  const svg = Q['m9-ls-apply-two-clubs'].figure.svg, l = (c) => svg.match(new RegExp('class="' + c + '" d="M([\\d.]+) ([\\d.]+) L([\\d.]+) ([\\d.]+)"')).slice(1).map(Number), A = l('club-a'), B = l('club-b');
+  same([A, B].map((k) => [(196 - k[1]) / 3, (196 - k[3]) / 3, (k[2] - k[0]) / 30]), [[10, 10 + 5 * 9, 9], [20, 20 + 3 * 9, 9]]);
+  const meet = svg.match(/class="club-meet" cx="([\d.]+)" cy="([\d.]+)"/).slice(1).map(Number); same([(meet[0] - 62) / 30, (196 - meet[1]) / 3], [5, 35]);
+  same(H.numbersIn(H.svgWords(svg, 'vi')).sort(), [10, 20]);
+});
+test('rule 91 on every figure and every widget state', () => {
+  H.rule91Negatives();
+  assert.ok(figs.length >= 25); figs.forEach(([where, svg]) => H.checkRule91Svg(svg, where));
+  states().svgs.forEach((svg, i) => H.checkRule91Svg(svg, 'widget ' + i));
+});
+
+/* ================= 4. the widget ================= */
+const TASKS = ['cross', 'parallel', 'same', 'steps'], ALL = [0, 1, 2, 3];
+const find = (w, role, v) => w.role(role).all((x) => x.tag === 'button' && x.getAttribute('data-value') === String(v))[0];
+const press = (w, role, v) => { const b = find(w, role, v); assert.ok(b && w.shown(b), role + ' ' + v); b.dispatch('click'); };
+const guess = (w, c, p) => { press(w, 'case', c); press(w, 'pick', p); };
+const answers = (g) => Array.from(m.GAMES[g].cases, (c) => c.answer);
+/** all states seen by the child: before, after a right guess, after each wrong guess */
+function states() {
+  const text = [], svgs = [];
+  ALL.forEach((g) => ALL.forEach((c) => ALL.forEach((p) => {
+    const w = H.mount(), snap = () => { svgs.push(w.svg()); text.push({ vi: w.says('vi') + ' · ' + H.svgWords(w.svg(), 'vi'), en: w.says('en') + ' · ' + H.svgWords(w.svg(), 'en') }); };
+    press(w, 'mode', g); press(w, 'case', c); if (!p) snap(); press(w, 'pick', p); snap();
+  })));
+  return { text, svgs };
+}
+
+test('games: one right option each, worked out here', () => {
+  const [cross, par, eqs, add] = m.GAMES.map((g) => g.cases), v = (e) => [e.a, e.b, e.c], place = (c) => c.options.map((o, i) => i);
+  cross.forEach((c) => {
+    const [x, y] = sol(c.to.map(v)); same(place(c).filter((i) => c.options[i][0] === x && c.options[i][1] === y), [c.answer], c.id);
+    c.options.forEach((o, i) => assert.equal(c.to.every((e) => e.a * o[0] + e.b * o[1] === e.c), i === c.answer, c.id));
+    assert.equal(c.from.filter((e, i) => e.c !== c.to[i].c).length, 1); c.from.forEach((e, i) => same([e.a, e.b], [c.to[i].a, c.to[i].b]));
+    assert.ok([...sol(c.from.map(v)), x, y].every((k) => Math.abs(k) < 6), 'inside the picture');
+  });
+  [[par, 'none'], [eqs, 'many']].forEach(([list, want]) => list.forEach((c) => same(place(c).filter((i) => cramer(...v(c.eq), ...v(m.fill(c, c.options[i]))).kind === want), [c.answer], c.id)));
+  par.concat(eqs).forEach((c) => c.options.forEach((o) => { const e = m.fill(c, o), r = cramer(...v(c.eq), ...v(e)); assert.ok(m.linePoints(e.a, e.b, e.c), c.id + ' ' + o + ' is visible'); if (r.kind === 'one') assert.ok(Math.abs(ratio(r.x)) < 6 && Math.abs(ratio(r.y)) < 6, c.id + ' ' + o); }));
+  add.forEach((c) => { const s = [0, 1, 2].map((k) => c.k[0] * v(c.eqs[0])[k] + c.k[1] * v(c.eqs[1])[k]); c.options.forEach((o, i) => assert.equal(o.every((x, k) => x === s[k]), i === c.answer, c.id)); assert.ok((s[0] === 0) !== (s[1] === 0), 'one unknown goes'); });
+  /* the back-substituted values written in the explanations */
+  add.forEach((c) => { const [x, y] = sol(c.eqs.map(v)), got = (t) => Number(c.why.vi.match(new RegExp('(?:.*)' + t + ' = (−?\\d+)'))[1].replace(MINUS, '-')); same([got('x'), got('y')], [x, y], c.id); });
+  same([m.blank(par[0]), m.blank(par[1]), m.blank(eqs[0])], ['2x + □y = 2', '□x + 2y = 4', '−4x + 2y = □']);
+});
+
+test('nothing is done at the start; the right path does each task after 3 systems, as the task text says', () => {
+  const w = H.mount(); same(w.calls, []);
+  S.explore.tasks.forEach((t, g) => { assert.match(t.text.vi, /ngay lần đầu ở 3 hệ/); assert.ok(t.text.vi.includes(m.GAMES[g].name.vi) && t.text.en.includes(m.GAMES[g].name.en)); });
+  ALL.forEach((g) => { const a = answers(g); press(w, 'mode', g); guess(w, 0, a[0]); press(w, 'pick', a[0]); guess(w, 0, a[0]); guess(w, 1, a[1]); assert.ok(!w.calls.includes(TASKS[g])); guess(w, 2, a[2]); assert.ok(w.calls.includes(TASKS[g])); });
+  same(Array.from(new Set(w.calls)), TASKS);
+});
+
+test('the result is hidden before the guess', () => {
+  ALL.forEach((g) => ALL.forEach((c) => {
+    const w = H.mount(); press(w, 'mode', g); press(w, 'case', c); const k = m.GAMES[g].cases[c], n = grids(w.svg())[0];
+    assert.equal(n.lines.length, g === 1 || g === 2 ? 1 : 2); assert.ok(!w.says('vi').includes(k.why.vi));
+    press(w, 'pick', k.answer); assert.ok(w.says('vi').includes(k.why.vi)); assert.ok(grids(w.svg())[0].lines.length > n.lines.length);
+  }));
+});
+
+test('a wrong first guess locks the system; right ones stay; all wrong finishes nothing and is never stuck', () => {
+  ALL.forEach((g) => {
+    const a = answers(g); let w = H.mount(); press(w, 'mode', g);
+    guess(w, 0, (a[0] + 1) % 4); press(w, 'pick', a[0]); assert.match(w.says('vi'), /đã hiện kết quả/); guess(w, 0, a[0]); assert.equal(find(w, 'case', 0).getAttribute('data-mark'), 'lock');
+    guess(w, 1, a[1]); assert.match(w.says('vi'), /đã mở lại/); guess(w, 2, a[2]); same(w.calls, []); guess(w, 0, a[0]); same(w.calls, [TASKS[g]]);
+    w = H.mount(); press(w, 'mode', g); guess(w, 0, a[0]); [1, 2, 3].forEach((c) => guess(w, c, (a[c] + 1) % 4));
+    assert.match(w.says('vi'), /còn lại đã mở lại/); assert.equal(find(w, 'case', 0).getAttribute('data-mark'), 'ok'); same(w.calls, []);
+    guess(w, 1, a[1]); guess(w, 2, a[2]); same(w.calls, [TASKS[g]]);
+  });
+});
+
+test('blind pressing does not finish a task; no simple rhythm of places reaches the target', () => {
+  [[0, 1, 2, 3], [3, 2, 1, 0]].forEach((order) => {
+    ALL.forEach((p) => { const w = H.mount(); ALL.forEach((g) => { press(w, 'mode', g); order.forEach((c) => guess(w, c, p)); }); same(w.calls, [], 'same place ' + p); });
+    [ALL, [3, 2, 1, 0]].forEach((picks) => { const w = H.mount(); ALL.forEach((g) => { press(w, 'mode', g); order.forEach((c) => { press(w, 'case', c); picks.forEach((p) => press(w, 'pick', p)); }); }); same(w.calls, [], 'every button once'); });
+  });
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  ALL.forEach((g) => assert.ok(most(answers(g), 4) < m.NEED, String(answers(g)))); assert.ok(most([0, 1, 2, 3], 4) >= 3, 'negative');
+  assert.equal(new Set(ALL.map((g) => answers(g).join())).size, 4);
+});
+
+test('buttons are made once; negative: a widget that never locks is caught', () => {
+  const w = H.mount(), before = w.buttons(); guess(w, 0, 0); press(w, 'mode', 3); guess(w, 1, 1);
+  const now = w.buttons(); assert.equal(now.length, before.length); now.forEach((b, i) => assert.equal(b, before[i]));
+  const x = H.mount((s) => s.replace('lock[id] = true;', '')); guess(x, 0, (answers(0)[0] + 1) % 4); press(x, 'case', 0); assert.notEqual(find(x, 'case', 0).getAttribute('data-mark'), 'lock');
+});
+
+test('no answer and no system of a question is seen before it', () => {
+  const st = states().text;
+  /* Small whole numbers are on every screen of a lesson on systems, so shared digits mean nothing (skipData). The numeric answers 7, 5, 16 may also stand
+   * in lines such as x + y = 5; what counts is that the whole system of a question never appears earlier, checked just below. */
+  H.checkSeenBefore(lesson, st, 'p-read', () => true, /^(vi|en) (p-find-y|a-tickets|a-shop): "(5|7|16)" already in /);
+  const key = (e) => { const p = parse(e), k = p.find((v) => Math.abs(v) > 1e-9); return p.map((v) => (v / k + 0).toFixed(4)).join(); };
+  ['vi', 'en'].forEach((l) => {
+    const words = (o) => { const out = []; (function walk(v) { if (typeof v === 'string') { if (v.startsWith('<svg')) out.push(...Array.from(v.matchAll(/<text\b[^>]*>([^<]*)</g), (x) => x[1])); } else if (v && typeof v === 'object') { if (typeof v[l] === 'string') out.push(v[l]); else Object.values(v).forEach(walk); } })(o); return out.join(' ; '); };
+    const scenes = [S.hook, ...S.why.blocks.map((b) => b.question || b), S.summary, ...S.practice.questions, ...S.apply.questions], sets = st.map((x) => new Set(eqsIn(x[l]).map(key)));
+    const has = (sys) => sets.some((set) => sys.every((e) => set.has(key(e))));
+    scenes.forEach((sc) => { if (sc.prompt && sc.id) { const sys = eqsIn(sc.prompt[l]).slice(0, 2); if (sys.length) assert.ok(!has(sys), l + ' ' + sc.id + ' ' + sys); } sets.push(new Set(eqsIn(words(sc)).map(key))); });
+    [['x + y = 4', 'x − y = 2'], ['x + y = 36', '2x + 4y = 100'], ['3x + y = −5', 'x − y = 1'], ['5x − 2y = 4', '5x + 3y = 19']].forEach((sys) => assert.ok(has(sys), 'negative: a system that was shown is found: ' + sys));
+  });
 });

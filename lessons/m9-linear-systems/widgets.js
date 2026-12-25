@@ -1,13 +1,11 @@
-/* [Opus] m9-linear-systems widgets: "line-lab" = two straight lines on a coordinate grid.
- *   graph : the child changes a, b, c of  (1) a1x + b1y = c1  and  (2) a2x + b2y = c2  with +/− buttons;
- *           each line is drawn exactly from its equation; the lab shows the crossing point (read on the grid
- *           and checked by substitution), or says "parallel: no solution" / "the same line: infinitely many".
- *   steps : solving by elimination (phương pháp cộng đại số): multiply (1) by k1 and (2) by k2, add them,
- *           read the one-unknown equation, then substitute back to find the other unknown.
- *           The new equation k1·(1) + k2·(2) is itself a line through the same crossing point (drawn dashed).
+/* m9-linear-systems widget "line-lab": two straight lines on a coordinate grid, four guessing games.
+ *   cross    : one equation changes; the child predicts the new crossing point, then sees the line move.
+ *   parallel : the child finds the missing number that makes the lines parallel; same: the number that makes them one line.
+ *   steps    : k1 · (1) + k2 · (2): the child predicts the new equation; its line passes through the same crossing point.
+ * Only the first guess of a case counts. Every line is drawn exactly from its equation.
  * Pure model (no DOM): KL.widgets['m9-linear-systems/line-lab'].model. Whole numbers and exact fractions only,
  * never rounded. A fraction is { n, d } in lowest terms with d > 0. An equation is { a, b, c } meaning ax + by = c.
- * The string SVG helpers (svgGrid, svgLine, svgPoint) are shared with lesson.js so figures and lab look the same.
+ * The string SVG helpers (svgPlane, svgLine, svgPoint) are shared with lesson.js so figures and lab look the same.
  */
 (function (root) {
   'use strict';
@@ -195,6 +193,25 @@
       (o.yLabels || []).forEach(function (t) { s += lab(x0 - 7, v.py(t) + size * 0.35, num(t), 'end'); });
       return s;
     },
+    /** svgGrid for the figures of version 6: edge numbers and axis names at 21-22 units, 7 px clear of every stroke, 0 at the edge instead of O.
+     *  The lowest number of the y-axis is left out: it would sit on the corner number of the x-axis. */
+    svgPlane: function (v, o) {
+      o = o || {};
+      var b = v.box, step = o.step || 1, ink = '#475569', k, s = '';
+      var x0 = v.px(b.xmin), x1 = v.px(b.xmax), y0 = v.py(b.ymax), y1 = v.py(b.ymin), X = v.py(0), Y = v.px(0);
+      s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + Math.round((x1 - x0) * 10) / 10 + '" height="' + Math.round((y1 - y0) * 10) / 10 + '" fill="#ffffff"/>';
+      for (k = b.xmin; k <= b.xmax; k++) s += '<line x1="' + v.px(k) + '" y1="' + y0 + '" x2="' + v.px(k) + '" y2="' + y1 + '" stroke="#cbd5e1" stroke-width="1"/>';
+      for (k = b.ymin; k <= b.ymax; k++) s += '<line x1="' + x0 + '" y1="' + v.py(k) + '" x2="' + x1 + '" y2="' + v.py(k) + '" stroke="#cbd5e1" stroke-width="1"/>';
+      s += '<line x1="' + x0 + '" y1="' + X + '" x2="' + (x1 + 12) + '" y2="' + X + '" stroke="' + ink + '" stroke-width="2"/><path d="M' + (x1 + 12) + ',' + X + ' l-9,-5 v10 z" fill="' + ink + '"/>';
+      s += '<line x1="' + Y + '" y1="' + y1 + '" x2="' + Y + '" y2="' + (y0 - 12) + '" stroke="' + ink + '" stroke-width="2"/><path d="M' + Y + ',' + (y0 - 12) + ' l-5,9 h10 z" fill="' + ink + '"/>';
+      if (o.labels === false) return s;
+      function lab(x, y, t, anchor, size) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="' + (size || 21) + '" font-weight="700" fill="' + ink + '">' + t + '</text>'; }
+      s += lab(x1 + 15, X + 25, 'x', 'middle', 22) + lab(Y + 21, y0 - 8, 'y', 'middle', 22);
+      var low = o.from === undefined ? b.xmin : o.from;   // o.from: first number written
+      for (k = b.xmin; k <= b.xmax; k++) if (k % step === 0 && k >= low) s += lab(v.px(k), y1 + 23, num(k), 'middle');
+      for (k = b.ymin + 1; k <= b.ymax; k++) if (k % step === 0 && k >= low) s += lab(x0 - 9, v.py(k) + 7, num(k), 'end');
+      return s;
+    },
     /** the line ax + by = c clipped to the view's box (exactly from its equation) */
     svgLine: function (v, a, b, c, color, o) {
       o = o || {};
@@ -215,240 +232,205 @@
     }
   };
 
-  /* ================= the lab ================= */
-  function lineLab(host, ctx) {
-    var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi;
-    var C1 = '#2563eb', C2 = '#ea580c', CNEW = '#7c3aed', CPT = '#dc2626';
-    var st = {
-      mode: 'graph',
-      eqs: [Object.assign({}, model.START[0]), Object.assign({}, model.START[1])],
-      changedC: false,
-      preset: 0, k1: 1, k2: 1, sum: null, back: null
-    };
-    KL.ui.addStyle('m9-linear-systems', '.m9l-lab .wk-seg button{min-height:44px;min-width:44px}' +
-      '.m9l-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin-top:.5rem}' +
-      '.m9l-eq{font-weight:800;font-size:1.05rem;min-width:9.5rem}.m9l-eq1{color:#1d4ed8}.m9l-eq2{color:#c2410c}.m9l-new{color:#6d28d9}' +
-      '.m9l-step{display:flex;align-items:center;gap:.2rem}.m9l-step b{min-width:2.2rem;text-align:center;font-size:1rem}' +
-      '.m9l-step span.k{font-weight:800;color:var(--muted);margin-right:.15rem}' +
-      '.m9l-lab [hidden]{display:none!important}.m9l-lab .wk-readout{flex-direction:column;align-items:flex-start}' +
-      '.m9l-lab .wk-btn:disabled{opacity:.35;cursor:not-allowed}');
-    var wrap = h('div.m9l-lab');
-    host.appendChild(wrap);
-    function same(s) { return { vi: s, en: s }; }
-
-    /* mode switch */
-    var modeBox = h('div.wk-seg', { role: 'group', 'data-role': 'mode' });
-    function drawMode() {
-      KL.ui.clear(modeBox);
-      [['graph', { vi: 'Đồ thị', en: 'Graph' }], ['steps', { vi: 'Giải từng bước', en: 'Step by step' }]].forEach(function (m) {
-        modeBox.appendChild(h('button', { type: 'button', 'data-value': m[0], 'aria-pressed': st.mode === m[0] ? 'true' : 'false',
-          onclick: function () { st.mode = m[0]; resetSteps(); redraw(); } }, bi(m[1])));
-      });
-    }
-    wrap.appendChild(h('div.wk-controls', null, [h('div.wk-group', null, [bi({ vi: 'Chế độ', en: 'Mode' }, 'span', 'wk-label'), modeBox])]));
-
-    var svg = S.create(360, 360, { alt: { vi: 'Lưới toạ độ với hai đường thẳng vẽ đúng theo hai phương trình; điểm đỏ là giao điểm nếu có.', en: 'A coordinate grid with two straight lines drawn exactly from the two equations; the red dot is the crossing point, if there is one.' }, maxWidth: 420 });
-    wrap.appendChild(svg);
-
-    /* ---- graph mode: steppers ---- */
-    function stepper(i, key) {
-      var box = h('span.m9l-step', { 'data-role': 'stepper', 'data-eq': String(i + 1), 'data-key': key });
-      var minus = h('button.wk-btn', { type: 'button', 'data-role': 'dec', 'aria-label': key + (i + 1) + ' −1', onclick: function () { bump(i, key, -1); } }, '−');
-      var shown = h('b', { 'data-role': 'val' });
-      var plus = h('button.wk-btn', { type: 'button', 'data-role': 'inc', 'aria-label': key + (i + 1) + ' +1', onclick: function () { bump(i, key, 1); } }, '+');
-      box.appendChild(h('span.k', null, key + ' ='));
-      box.appendChild(minus); box.appendChild(shown); box.appendChild(plus);
-      box.refresh = function () { shown.textContent = num(st.eqs[i][key]); };
-      return box;
-    }
-    function bump(i, key, d) {
-      var e = st.eqs[i], range = key === 'c' ? model.C_RANGE : model.A_RANGE, v = e[key] + d;
-      if (key !== 'c' && v === 0 && e[key === 'a' ? 'b' : 'a'] === 0) v += d;   // a and b are never both 0
-      if (v < range[0] || v > range[1]) return;
-      e[key] = v;
-      if (key === 'c') st.changedC = true;
-      redraw();
-    }
-    var steppers = [], eqLabels = [];
-    var graphPane = h('div', { 'data-role': 'graph-pane' });
-    [0, 1].forEach(function (i) {
-      var lab = h('span.m9l-eq.m9l-eq' + (i + 1), { 'data-role': 'eq' + (i + 1) });
-      eqLabels.push(lab);
-      var row = h('div.m9l-row');
-      ['a', 'b', 'c'].forEach(function (k) { var sp = stepper(i, k); steppers.push(sp); row.appendChild(sp); });
-      graphPane.appendChild(h('div.m9l-row', null, [lab]));
-      graphPane.appendChild(row);
-    });
-    graphPane.appendChild(h('div.m9l-row', null, [h('button.wk-btn', { type: 'button', 'data-role': 'reset', onclick: function () {
-      st.eqs = [Object.assign({}, model.START[0]), Object.assign({}, model.START[1])]; st.changedC = false; redraw();
-    } }, bi({ vi: 'Về hệ ban đầu', en: 'Back to the first system' }))]));
-    wrap.appendChild(graphPane);
-
-    /* ---- steps mode ---- */
-    var stepsPane = h('div', { 'data-role': 'steps-pane' });
-    var presetBox = h('div.wk-seg', { role: 'group', 'data-role': 'preset' });
-    function presetEqs(i) { return i < model.PRESETS.length ? model.PRESETS[i].eqs : st.eqs; }
-    function presetBoxOf(i) { return i < model.PRESETS.length ? model.PRESETS[i].box : BOX; }
-    function drawPresets() {
-      KL.ui.clear(presetBox);
-      model.PRESETS.forEach(function (p, i) {
-        presetBox.appendChild(h('button', { type: 'button', 'data-value': p.id, 'aria-pressed': st.preset === i ? 'true' : 'false',
-          onclick: function () { st.preset = i; resetSteps(); redraw(); } }, bi(i === model.PRESETS.length - 1 ? { vi: 'Gà và chó', en: 'Hens and dogs' } : same('#' + (i + 1)))));
-      });
-      presetBox.appendChild(h('button', { type: 'button', 'data-value': 'graph', 'aria-pressed': st.preset === model.PRESETS.length ? 'true' : 'false',
-        onclick: function () { st.preset = model.PRESETS.length; resetSteps(); redraw(); } }, bi({ vi: 'Hệ đang vẽ ở Đồ thị', en: 'The system from Graph' })));
-    }
-    stepsPane.appendChild(h('div.wk-group', null, [bi({ vi: 'Chọn hệ', en: 'Choose a system' }, 'span', 'wk-label'), presetBox]));
-    var kRows = [], kShown = [];
-    [0, 1].forEach(function (i) {
-      var shown = h('b', { 'data-role': 'k' + (i + 1) });
-      kShown.push(shown);
-      var line = h('span.m9l-eq.m9l-eq' + (i + 1), { 'data-role': 'scaled' + (i + 1) });
-      kRows.push(line);
-      stepsPane.appendChild(h('div.m9l-row', null, [
-        h('span.m9l-step', null, [bi({ vi: 'Nhân (' + (i + 1) + ') với', en: 'Multiply (' + (i + 1) + ') by' }, 'span', 'k'),
-          h('button.wk-btn', { type: 'button', 'data-role': 'k' + (i + 1) + '-dec', onclick: function () { bumpK(i, -1); } }, '−'), shown,
-          h('button.wk-btn', { type: 'button', 'data-role': 'k' + (i + 1) + '-inc', onclick: function () { bumpK(i, 1); } }, '+')]),
-        line]));
-    });
-    function bumpK(i, d) {
-      var key = i ? 'k2' : 'k1', v = st[key] + d;
-      if (v === 0) v += d;
-      if (v < model.K_RANGE[0] || v > model.K_RANGE[1]) return;
-      st[key] = v; st.sum = null; st.back = null; redraw();
-    }
-    var addBtn = h('button.wk-btn', { type: 'button', 'data-role': 'add', onclick: function () {
-      var e = presetEqs(st.preset);
-      st.sum = model.eliminate(e[0], e[1], st.k1, st.k2); st.back = null; redraw();
-    } }, bi({ vi: 'Cộng hai phương trình', en: 'Add the two equations' }));
-    var backBtn = h('button.wk-btn', { type: 'button', 'data-role': 'back', onclick: function () {
-      if (!st.sum) return;
-      var e = presetEqs(st.preset), r = model.reduced(st.sum);
-      if (r.left !== 'x' && r.left !== 'y') return;
-      var use = model.backSubstitute(e[0], r.left, r.value) ? 0 : 1;
-      st.back = { eq: use, r: r, res: model.backSubstitute(e[use], r.left, r.value) };
-      redraw();
-      ctx.done('steps');
-    } });
-    var sumLine = h('span.m9l-eq.m9l-new', { 'data-role': 'sum' });
-    stepsPane.appendChild(h('div.m9l-row', null, [addBtn, sumLine]));
-    stepsPane.appendChild(h('div.m9l-row', null, [backBtn]));
-    wrap.appendChild(stepsPane);
-    function resetSteps() { st.k1 = 1; st.k2 = 1; st.sum = null; st.back = null; }
-
-    var out = h('div.wk-readout', { 'data-role': 'out' });
-    var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-    wrap.appendChild(out); wrap.appendChild(msg);
-    function values(list) { KL.ui.clear(out); list.forEach(function (v) { out.appendChild(bi(v, 'span', 'wk-value')); }); }
-    function say(m) { KL.ui.clear(msg).appendChild(bi(m)); }
-
-    /* ---- drawing ---- */
-    function picture(box, eqs, extra) {
-      var span = box.xmax - box.xmin, u = 300 / span, v = model.view(box, 34, 30, u);
-      var step = span > 20 ? 5 : 1, labStep = span > 20 ? 10 : 2, labs = [];
-      for (var t = Math.ceil(box.xmin / labStep) * labStep; t <= box.xmax; t += labStep) if (t !== 0) labs.push(t);
-      var s = model.svgGrid(v, { step: step, xLabels: labs, yLabels: labs.filter(function (t) { return t !== box.ymin; }), size: 16 });   // ymin would sit on the corner x label
-      s += model.svgLine(v, eqs[0].a, eqs[0].b, eqs[0].c, C1, { width: 4 });
-      s += model.svgLine(v, eqs[1].a, eqs[1].b, eqs[1].c, C2, { width: 4, dash: sameLine(eqs) ? '10 8' : null });
-      return { v: v, s: s + (extra ? extra(v) : '') };
-    }
-    function sameLine(eqs) { return model.solveSystem(eqs[0], eqs[1]).kind === 'many'; }
-    function inside(box, x, y) { var X = value(x), Y = value(y); return X >= box.xmin && X <= box.xmax && Y >= box.ymin && Y <= box.ymax; }
-
-    function drawGraph() {
-      var e = st.eqs, r = model.solveSystem(e[0], e[1]);
-      var pic = picture(BOX, e, function (v) { return r.kind === 'one' && inside(BOX, r.x, r.y) ? model.svgPoint(v, r.x, r.y, CPT, { guides: true, r: 8 }) : ''; });
-      svg.innerHTML = pic.s;
-      eqLabels[0].textContent = '(1) ' + formatEq(e[0]);
-      eqLabels[1].textContent = '(2) ' + formatEq(e[1]);
-      steppers.forEach(function (sp) { sp.refresh(); });
-      var list = [same('(1) ' + formatEq(e[0])), same('(2) ' + formatEq(e[1]))];
-      if (r.kind === 'one') {
-        list.push({ vi: 'Nghiệm của hệ: ' + pairStr(r.x, r.y, 'vi'), en: 'Solution of the system: ' + pairStr(r.x, r.y, 'en') });
-        var whole = r.x.d === 1 && r.y.d === 1;
-        if (whole) { list.push(same('(1) ' + model.checkStr(e[0], r.x.n, r.y.n) + ' ✓')); list.push(same('(2) ' + model.checkStr(e[1], r.x.n, r.y.n) + ' ✓')); }
-        values(list);
-        say(!inside(BOX, r.x, r.y)
-          ? { vi: 'Hai đường cắt nhau tại một điểm nằm ngoài khung hình. Hệ vẫn có đúng một nghiệm ' + pairStr(r.x, r.y, 'vi') + '.', en: 'The lines cross at a point outside the picture. The system still has exactly one solution ' + pairStr(r.x, r.y, 'en') + '.' }
-          : whole
-            ? { vi: 'Hai đường cắt nhau tại đúng một điểm. Con đọc toạ độ theo hai đường nét đứt rồi thế vào cả hai phương trình sẽ thấy đều đúng.', en: 'The lines cross at exactly one point. Read its coordinates along the dashed lines, then put them into both equations: both are true.' }
-            : { vi: 'Giao điểm không nằm đúng nút lưới, nên khó đọc chính xác từ hình. Giải bằng phép thế hay phép cộng mới ra số đúng.', en: 'The crossing point is not on a grid corner, so it is hard to read exactly from the picture. Substitution or elimination gives the exact numbers.' });
-        if (st.changedC) ctx.done('cross');
-      } else if (r.kind === 'none') {
-        values(list.concat([{ vi: 'Hệ vô nghiệm', en: 'No solution' }]));
-        say({ vi: 'Hai đường song song, không bao giờ gặp nhau. Không có cặp (x; y) nào đúng với cả hai phương trình nên hệ vô nghiệm.', en: 'The lines are parallel and never meet. No pair (x, y) makes both equations true: the system has no solution.' });
-        ctx.done('parallel');
-      } else {
-        values(list.concat([{ vi: 'Hệ có vô số nghiệm', en: 'Infinitely many solutions' }]));
-        say({ vi: 'Hai phương trình cho cùng một đường thẳng (đường cam nét đứt nằm đè lên đường xanh). Mọi điểm trên đường đều là nghiệm nên hệ có vô số nghiệm.', en: 'Both equations give the same line (the dashed orange line lies on the blue one). Every point on it is a solution: infinitely many solutions.' });
-        ctx.done('same');
-      }
-    }
-
-    function drawSteps() {
-      var e = presetEqs(st.preset), box = presetBoxOf(st.preset), r = model.solveSystem(e[0], e[1]);
-      var red = st.sum ? model.reduced(st.sum) : null, solved = st.back && st.back.res;
-      var pic = picture(box, e, function (v) {
-        var s = '';
-        if (st.sum && (st.sum.a !== 0 || st.sum.b !== 0)) s += model.svgLine(v, st.sum.a, st.sum.b, st.sum.c, CNEW, { width: 4, dash: '9 7' });
-        if (solved && r.kind === 'one' && inside(box, r.x, r.y)) s += model.svgPoint(v, r.x, r.y, CPT, { guides: true, r: 8 });
-        return s;
-      });
-      svg.innerHTML = pic.s;
-      kShown[0].textContent = num(st.k1); kShown[1].textContent = num(st.k2);
-      kRows[0].textContent = num(st.k1) + ' × (1): ' + formatEq(model.scale(e[0], st.k1));
-      kRows[1].textContent = num(st.k2) + ' × (2): ' + formatEq(model.scale(e[1], st.k2));
-      sumLine.textContent = st.sum ? '→ ' + formatEq(st.sum) : '';
-      var oneLeft = red && (red.left === 'x' || red.left === 'y');
-      backBtn.hidden = !oneLeft || !!solved;
-      if (oneLeft) KL.ui.clear(backBtn).appendChild(bi({ vi: 'Thế ' + red.left + ' = ' + fracStr(red.value) + ' vào một phương trình để tìm ' + (red.left === 'x' ? 'y' : 'x'),
-        en: 'Put ' + red.left + ' = ' + fracStr(red.value) + ' into one equation to find ' + (red.left === 'x' ? 'y' : 'x') }));
-      var list = [same('(1) ' + formatEq(e[0])), same('(2) ' + formatEq(e[1]))];
-      if (!st.sum) {
-        values(list);
-        say({ vi: 'Chọn số nhân cho mỗi phương trình sao cho hệ số của x (hoặc của y) thành hai số đối nhau, rồi bấm Cộng.', en: 'Choose a multiplier for each equation so that the coefficients of x (or of y) become opposite numbers, then press Add.' });
-        return;
-      }
-      if (red.left === 'both') {
-        values(list.concat([same(formatEq(st.sum))]));
-        say({ vi: 'Chưa khử được ẩn nào: hệ số của x là ' + num(st.sum.a) + ', của y là ' + num(st.sum.b) + '. Đường tím vẫn đi qua giao điểm nhưng còn hai ẩn. Chọn lại số nhân.', en: 'No unknown has gone: the coefficient of x is ' + num(st.sum.a) + ' and of y is ' + num(st.sum.b) + '. The purple line still passes through the crossing point, but it has two unknowns. Choose new multipliers.' });
-        return;
-      }
-      if (red.left === 'none') {
-        values(list.concat([same(formatEq(st.sum))]));
-        say(red.truth
-          ? { vi: 'Cả hai ẩn đều mất và còn 0 = 0, luôn đúng. Hai phương trình vẽ ra cùng một đường thẳng nên hệ có vô số nghiệm.', en: 'Both unknowns are gone and 0 = 0 is left, which is always true. The two equations are one line: infinitely many solutions.' }
-          : { vi: 'Cả hai ẩn đều mất và còn ' + formatEq(st.sum) + ', vô lí. Hai đường song song: hệ vô nghiệm.', en: 'Both unknowns are gone and ' + formatEq(st.sum) + ' is left, which is impossible. The lines are parallel: no solution.' });
-        return;
-      }
-      var lv = red.left, other = lv === 'x' ? 'y' : 'x';
-      var lines = list.concat([same(formatEq(st.sum) + '  →  ' + lv + ' = ' + fracStr(red.value))]);
-      if (!solved) {
-        values(lines);
-        say({ vi: 'Ẩn ' + other + ' đã mất vì hai hệ số của nó đối nhau. Ta có ' + lv + ' = ' + fracStr(red.value) + '. Đừng dừng ở đây: còn phải tìm ' + other + '.', en: 'The unknown ' + other + ' has gone because its two coefficients are opposite. So ' + lv + ' = ' + fracStr(red.value) + '. Do not stop here: ' + other + ' is still missing.' });
-        return;
-      }
-      var b = st.back, res = b.res;
-      lines.push(same('(' + (b.eq + 1) + ') ' + model.substituted(e[b.eq], lv, red.value) + '  →  ' + other + ' = ' + fracStr(res.value)));
-      var x = lv === 'x' ? red.value : res.value, y = lv === 'x' ? res.value : red.value;
-      lines.push({ vi: 'Nghiệm của hệ: ' + pairStr(x, y, 'vi'), en: 'Solution of the system: ' + pairStr(x, y, 'en') });
-      if (x.d === 1 && y.d === 1) { lines.push(same('(1) ' + model.checkStr(e[0], x.n, y.n) + ' ✓')); lines.push(same('(2) ' + model.checkStr(e[1], x.n, y.n) + ' ✓')); }
-      values(lines);
-      say(st.preset === model.PRESETS.length - 1
-        ? { vi: 'Có ' + fracStr(x) + ' con gà và ' + fracStr(y) + ' con chó. Đường tím nét đứt đi qua đúng giao điểm của hai đường.', en: 'There are ' + fracStr(x) + ' hens and ' + fracStr(y) + ' dogs. The dashed purple line passes exactly through the crossing point.' }
-        : { vi: 'Xong cả hai ẩn. Đường tím nét đứt (phương trình sau khi cộng) đi qua đúng giao điểm của hai đường.', en: 'Both unknowns found. The dashed purple line (the equation after adding) passes exactly through the crossing point.' });
-    }
-
-    function redraw() {
-      drawMode(); drawPresets();
-      graphPane.hidden = st.mode !== 'graph';
-      stepsPane.hidden = st.mode !== 'steps';
-      if (st.mode === 'graph') drawGraph(); else drawSteps();
-    }
-    redraw();
-    return { destroy: function () {} };
+  /* ================= data of the four games =================
+   * pos = place of the right option (it differs from case to case). Every wrong option is a usual slip, named beside it. */
+  function q(vi, en) { return { vi: vi, en: en }; }
+  function E(a, b, c) { return { a: a, b: b, c: c }; }
+  /* cross: one equation changes; where is the new crossing point? Wrong pairs fit only one equation, or are swapped. */
+  var CROSS = [
+    { id: 'm1', from: [E(1, 1, 2), E(1, -1, 4)], to: [E(1, 1, 2), E(1, -1, -4)], options: [[3, -1], [0, 4], [-1, 3], [0, 2]], answer: 2, why: q('Cộng hai phương trình được 2x = −2, nên x = −1, y = 3.', 'Adding the equations gives 2x = −2, so x = −1, y = 3.') },
+    { id: 'm2', from: [E(2, 1, 4), E(0, 1, 2)], to: [E(2, 1, 4), E(0, 1, -2)], options: [[3, -2], [1, -2], [-2, 3], [0, 4]], answer: 0, why: q('Thế y = −2 vào (1) được 2x = 6, nên x = 3.', 'Put y = −2 into (1): 2x = 6, so x = 3.') },
+    { id: 'm3', from: [E(1, -2, 2), E(1, 1, 5)], to: [E(1, -2, 2), E(1, 1, -1)], options: [[2, 0], [4, -5], [-1, 0], [0, -1]], answer: 3, why: q('Lấy (2) trừ (1) được 3y = −3, nên y = −1, x = 0.', 'Take (1) from (2): 3y = −3, so y = −1, x = 0.') },
+    { id: 'm4', from: [E(3, 1, 3), E(1, -1, 1)], to: [E(3, 1, -5), E(1, -1, 1)], options: [[-2, 1], [-1, -2], [0, -1], [-2, -1]], answer: 1, why: q('Cộng hai phương trình được 4x = −4, nên x = −1, y = −2.', 'Adding the equations gives 4x = −4, so x = −1, y = −2.') }
+  ];
+  /* parallel, same: □ is the missing number; blank is the equation as the child sees it. */
+  var PARALLEL = [
+    { id: 'p1', eq: E(1, 2, 4), hole: 'b', two: E(2, null, 2), options: [2, 4, 1, -4], answer: 1, why: q('2x + 4y gấp đôi x + 2y, còn 2 không gấp đôi 4.', '2x + 4y is double x + 2y, but 2 is not double 4.') },
+    { id: 'p2', eq: E(3, -1, 3), hole: 'a', two: E(null, 2, 4), options: [6, 3, -2, -6], answer: 3, why: q('−6x + 2y là −2 lần 3x − y, còn 4 không phải −2 lần 3.', '−6x + 2y is −2 times 3x − y, but 4 is not −2 times 3.') },
+    { id: 'p3', eq: E(-1, 1, 2), hole: 'b', two: E(3, null, 3), options: [-3, 3, 1, -1], answer: 0, why: q('3x − 3y là −3 lần −x + y, còn 3 không phải −3 lần 2.', '3x − 3y is −3 times −x + y, but 3 is not −3 times 2.') },
+    { id: 'p4', eq: E(2, 1, 3), hole: 'a', two: E(null, 3, 3), options: [2, 4, 6, 3], answer: 2, why: q('6x + 3y gấp ba 2x + y, còn hai vế phải lại bằng nhau.', '6x + 3y is three times 2x + y, but the right sides are equal.') }
+  ];
+  var SAME = [
+    { id: 's1', eq: E(2, -1, 2), hole: 'c', two: E(-4, 2, null), options: [2, 4, -2, -4], answer: 3, why: q('−4x + 2y là −2 lần 2x − y, nên vế phải cũng là −2 lần 2.', '−4x + 2y is −2 times 2x − y, so the right side is −2 times 2 as well.') },
+    { id: 's2', eq: E(1, 3, 3), hole: 'b', two: E(2, null, 6), options: [3, 6, 5, -6], answer: 1, why: q('2x và 6 đều gấp đôi x và 3, nên 3y cũng phải gấp đôi.', '2x and 6 are double x and 3, so 3y must be doubled too.') },
+    { id: 's3', eq: E(3, -2, 6), hole: 'a', two: E(null, 4, -12), options: [6, 1, -6, -3], answer: 2, why: q('4y là −2 lần −2y, −12 là −2 lần 6, nên 3x cũng nhân với −2.', '4y is −2 times −2y and −12 is −2 times 6, so 3x is times −2 too.') },
+    { id: 's4', eq: E(4, 2, 8), hole: 'c', two: E(2, 1, null), options: [4, 8, 16, 6], answer: 0, why: q('2x + y bằng một nửa 4x + 2y, nên vế phải là một nửa của 8.', '2x + y is half of 4x + 2y, so the right side is half of 8.') }
+  ];
+  /* steps: k1 · (1) + k2 · (2); options are equations [a, b, c] */
+  var ADD = [
+    { id: 'a1', eqs: [E(3, 2, 1), E(1, -1, -3)], k: [1, 2], options: [[5, 0, -5], [5, 0, -2], [5, 4, -5], [5, 0, 7]], answer: 0, why: q('2y và −2y triệt tiêu, vế phải là 1 − 6 = −5. Từ đó x = −1, thế ngược được y = 2.', '2y and −2y cancel; the right side is 1 − 6 = −5. So x = −1, and putting it back gives y = 2.') },
+    { id: 'a2', eqs: [E(2, 5, 1), E(2, -1, -5)], k: [1, -1], options: [[0, 4, 6], [4, 4, -4], [0, 6, 6], [0, 6, -4]], answer: 2, why: q('2x và −2x triệt tiêu, 5y + y = 6y, 1 + 5 = 6. Từ đó y = 1, thế ngược được x = −2.', '2x and −2x cancel, 5y + y = 6y, 1 + 5 = 6. So y = 1, and putting it back gives x = −2.') },
+    { id: 'a3', eqs: [E(1, 2, -1), E(3, 4, -1)], k: [-2, 1], options: [[1, 0, -3], [1, 0, 1], [5, 8, -3], [1, 0, -2]], answer: 1, why: q('−4y và 4y triệt tiêu, −2x + 3x = x, 2 − 1 = 1. Thế ngược x = 1 được y = −1.', '−4y and 4y cancel, −2x + 3x = x, 2 − 1 = 1. Putting x = 1 back gives y = −1.') },
+    { id: 'a4', eqs: [E(3, -2, -6), E(2, 3, -4)], k: [2, -3], options: [[0, 5, 0], [12, 5, -24], [0, -13, -24], [0, -13, 0]], answer: 3, why: q('6x và −6x triệt tiêu, −4y − 9y = −13y, −12 + 12 = 0. Từ đó y = 0, thế ngược được x = −2.', '6x and −6x cancel, −4y − 9y = −13y, −12 + 12 = 0. So y = 0, and putting it back gives x = −2.') }
+  ];
+  var GAMES = [
+    { id: 'cross', name: q('Dời đường', 'Move a line'), cases: CROSS },
+    { id: 'parallel', name: q('Song song', 'Parallel'), cases: PARALLEL },
+    { id: 'same', name: q('Trùng nhau', 'Same line'), cases: SAME },
+    { id: 'steps', name: q('Cộng để khử', 'Add to cancel'), cases: ADD }
+  ];
+  var NEED = 3, HOLE = '□';
+  /** the second equation with v in the hole */
+  function fill(c, v) { var e = E(c.two.a, c.two.b, c.two.c); e[c.hole] = v; return e; }
+  function blank(c) { return formatEq(fill(c, 987)).replace('987', HOLE); }
+  /** name of option i of case c in game g */
+  function label(g, c, i) {
+    var o = c.options[i];
+    if (g === 0) return q(pairStr(o[0], o[1], 'vi'), pairStr(o[0], o[1], 'en'));
+    var s = g === 3 ? formatEq(o) : num(o);
+    return q(s, s);
   }
-  lineLab.model = model;
 
+  /** First tries of a group of cases. A miss locks the case until a NEW case is right the first time;
+   *  when every case left is locked, all of them open again. */
+  function marks(ids) {
+    var ok = {}, lock = {};
+    return {
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
+          }
+        }
+        return out;
+      }
+    };
+  }
+  Object.assign(model, { GAMES: GAMES, NEED: NEED, HOLE: HOLE, fill: fill, blank: blank, label: label, marks: marks });
+
+  /* ================= the lab ================= */
+  var C1 = '#2563eb', C2 = '#c2410c', CNEW = '#7c3aed', CPT = '#dc2626', DASH = '13 8';
+  var AGAIN = q(' Con đoán đúng một hệ mới rồi hãy quay lại hệ này.', ' Get a new system right, then come back to this one.');
+  var REOPEN = q(' Các hệ còn lại đã mở lại, con bấm vào một hệ để thử tiếp.', ' The remaining systems are open again. Press one to go on.');
+  var FREED = q(' Hệ đoán sai lúc trước đã mở lại.', ' The ones you missed are open again.');
+  function join(a, b) { return b ? q(a.vi + b.vi, a.en + b.en) : a; }
+
+  function lineLab(host, ctx) {
+    var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear;
+    KL.ui.addStyle('m9-linear-systems', '.m9l .kl-svg{max-width:440px;display:block;margin:.6rem auto}.m9l .wk-seg{flex-wrap:wrap}.m9l .wk-seg button{min-height:46px;min-width:48px}.m9l .wk-group{margin-top:.6rem}' +
+      '.m9l-eqs{list-style:none;margin:.6rem 0 0;padding:0;font-weight:700}.m9l-eqs li{padding:.15rem 0}.m9l-eqs li:nth-child(1){color:#1d4ed8}.m9l-eqs li:nth-child(2){color:#c2410c}');
+    var st = { game: 0, at: [0, 0, 0, 0], shown: [null, null, null, null] };   // shown: { id, pick, right, res } while a result is on screen
+    var book = GAMES.map(function (g) { return marks(g.cases.map(function (c) { return c.id; })); });
+    function now() { return GAMES[st.game].cases[st.at[st.game]]; }
+    var wrap = h('div.m9l'), redraw = [];
+    host.appendChild(wrap);
+
+    /** A labelled group of buttons, made once; look(value) is read again after each press. */
+    function seg(role, name, values, look, press) {
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v), key = o.label.vi + '|' + o.label.en;
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== key) { clear(b.el).appendChild(bi(o.label)); b.was = key; }
+        });
+      });
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(name)]), h('div.wk-seg', { role: 'group', 'data-role': role }, btns.map(function (b) { return b.el; }))]);
+    }
+    var pic = KL.svg.create(400, 372, { alt: q('Lưới toạ độ với các đường thẳng vẽ đúng theo phương trình; đoán xong mới hiện kết quả', 'A coordinate grid with lines drawn exactly from their equations; the result shows after the guess') });
+    pic.setAttribute('data-role', 'picture');
+    var eqs = h('ul.m9l-eqs', { 'data-role': 'eqs' }), ask = h('div.wk-readout', { 'data-role': 'ask' }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
+
+    wrap.appendChild(seg('mode', q('Con chọn trò nào?', 'Which game?'), [0, 1, 2, 3], function (i) { return { pressed: st.game === i, label: GAMES[i].name }; }, function (i) { st.game = i; }));
+    wrap.appendChild(seg('case', q('Hệ thứ', 'System'), [0, 1, 2, 3], function (i) {
+      var b = book[st.game], id = GAMES[st.game].cases[i].id, m = b.ok[id] ? 'ok' : b.lock[id] ? 'lock' : '', t = String(i + 1) + (m === 'ok' ? ' ✓' : m ? ' ✗' : '');
+      return { pressed: st.at[st.game] === i, mark: m, label: q(t, t) };
+    }, function (i) {
+      var g = st.game, id = GAMES[g].cases[i].id;
+      st.at[g] = i;
+      st.shown[g] = book[g].ok[id] || book[g].lock[id] ? { id: id, old: true } : null;
+    }));
+    wrap.appendChild(eqs);
+    wrap.appendChild(pic);
+    wrap.appendChild(ask);
+    wrap.appendChild(seg('pick', q('Con đoán', 'Your guess'), [0, 1, 2, 3], function (i) {
+      var s = st.shown[st.game];
+      return { pressed: !!s && s.pick === i, label: label(st.game, now(), i) };
+    }, function (i) {
+      var g = st.game, c = now();
+      if (st.shown[g]) { st.shown[g].late = true; return; }   // a result is on screen: choose a system first
+      var right = i === c.answer;
+      st.shown[g] = { id: c.id, pick: i, right: right, res: book[g].guess(c.id, right) };
+      if (book[g].count() >= NEED) ctx.done(GAMES[g].id);
+    }));
+    wrap.appendChild(msg);
+
+    /** the number standing in the hole on the picture: the child's own guess, or the right one when an old result is opened */
+    function inHole(c, s) { return c.options[s.pick === undefined ? c.answer : s.pick]; }
+    function draw() {
+      var c = now(), s = st.shown[st.game], v = model.view(BOX, 54, 38, 24), out = model.svgPlane(v, { step: 2 });
+      function L(e, color, o) { return model.svgLine(v, e.a, e.b, e.c, color, o); }
+      function P(e, color, o) { var r = model.solveSystem(e[0], e[1]); return r.kind === 'one' ? model.svgPoint(v, r.x, r.y, color, o || { r: 8 }) : ''; }
+      if (st.game === 0) {
+        if (s) c.from.forEach(function (e, i) { if (e.c !== c.to[i].c) out += L(e, '#94a3b8', { width: 3 }); });
+        var e = s ? c.to : c.from;
+        out += L(e[0], C1) + L(e[1], C2, { dash: DASH }) + P(e, s ? CPT : '#334155', { r: 8, guides: !!s });
+      } else if (st.game === 3) {
+        out += L(c.eqs[0], C1) + L(c.eqs[1], C2, { dash: DASH });
+        if (s) { var n = model.eliminate(c.eqs[0], c.eqs[1], c.k[0], c.k[1]); out += L(n, CNEW, { width: 5, dash: '2 9' }) + P(c.eqs, CPT); }
+      } else {
+        out += L(c.eq, C1, { width: s ? 6 : 4 });
+        if (s) { var two = fill(c, inHole(c, s)); out += L(two, C2, { dash: DASH }) + P([c.eq, two], CPT); }
+      }
+      pic.innerHTML = '<rect width="400" height="372" rx="16" fill="#f8fafc"/>' + out;
+    }
+    function facts() {
+      var c = now(), s = st.shown[st.game], g = st.game, two;
+      if (g === 0) two = s ? c.to : c.from; else if (g === 3) two = c.eqs; else two = [c.eq, null];
+      function row(n, vi, en, text) { return q('(' + n + ') ' + vi + ': ' + text, '(' + n + ') ' + en + ': ' + text); }
+      return [row(1, 'nét liền', 'solid line', formatEq(two[0])),
+        two[1] ? row(2, 'nét đứt', 'dashed line', formatEq(two[1])) : row(2, 'nét đứt', 'dashed line', s ? formatEq(fill(c, inHole(c, s))) : blank(c))];
+    }
+    function question() {
+      var c = now(), g = st.game;
+      if (g === 0) {
+        var i = c.from[0].c !== c.to[0].c ? 0 : 1, f = formatEq(c.to[i]);
+        return q('Đổi phương trình (' + (i + 1) + ') thành ' + f + '. Giao điểm mới ở đâu?', 'Change equation (' + (i + 1) + ') to ' + f + '. Where is the new crossing point?');
+      }
+      if (g === 1) return q('Điền số nào vào ô □ để hai đường song song?', 'Which number in the box □ makes the two lines parallel?');
+      if (g === 2) return q('Điền số nào vào ô □ để hai đường trùng nhau?', 'Which number in the box □ makes the two lines the same?');
+      return q('Nhân (1) với ' + num(c.k[0]) + ', nhân (2) với ' + num(c.k[1]) + ' rồi cộng lại. Con được phương trình nào?', 'Multiply (1) by ' + num(c.k[0]) + ' and (2) by ' + num(c.k[1]) + ', then add. Which equation do you get?');
+    }
+    /** what the child's own wrong option does */
+    function slip(c, i) {
+      var g = st.game, o = c.options[i];
+      if (g === 3) return null;
+      if (g === 0) {
+        var bad = [0, 1].filter(function (k) { return !model.onLine(c.to[k].a, c.to[k].b, c.to[k].c, o[0], o[1]); }).map(function (k) { return '(' + (k + 1) + ')'; });
+        return q('Cặp ' + pairStr(o[0], o[1], 'vi') + ' không đúng với ' + bad.join(' và ') + '. ', 'The pair ' + pairStr(o[0], o[1], 'en') + ' does not fit ' + bad.join(' and ') + '. ');
+      }
+      var one = model.solveSystem(c.eq, fill(c, o)).kind === 'one';
+      return one ? q('Với số ' + num(o) + ' hai đường vẫn cắt nhau. ', 'With ' + num(o) + ' the lines still cross. ') : q('Với số ' + num(o) + ' hai đường chỉ song song. ', 'With ' + num(o) + ' the lines are only parallel. ');
+    }
+    function note() {
+      var g = st.game, s = st.shown[g], n = book[g].count(), c = now();
+      if (!s && n >= NEED) return q('Trò này con đã xong. Con vẫn đoán tiếp được.', 'You have finished this game. You can still go on guessing.');
+      if (!s) return q('Đã đúng ngay lần đầu ' + n + ' trên ' + NEED + ' hệ cần có.', 'Right on the first try: ' + n + ' of the ' + NEED + ' systems you need.');
+      if (s.late) return q('Hệ này đã hiện kết quả. Con chọn một hệ khác nhé.', 'This one already shows its result. Pick another system.');
+      if (s.old) return book[g].ok[s.id] ? join(q('Hệ này con đã đoán đúng. ', 'You got this one right. '), c.why) : join(c.why, AGAIN);
+      if (s.right) return join(join(q('Đúng. ', 'Right. '), c.why), s.res.freed ? FREED : null);
+      return join(join(join(q('Chưa đúng. ', 'Not yet. '), slip(c, s.pick)), c.why), s.res.reopened ? REOPEN : AGAIN);
+    }
+    function render() {
+      redraw.forEach(function (f) { f(); });
+      clear(eqs); facts().forEach(function (f) { eqs.appendChild(h('li', null, [bi(f)])); });
+      clear(ask).appendChild(bi(question()));
+      draw();
+      clear(msg).appendChild(bi(note()));
+    }
+    render();
+  }
+
+  lineLab.model = model;
   KL.registerWidget('m9-linear-systems/line-lab', lineLab);
 })(typeof window !== 'undefined' ? window : globalThis);
