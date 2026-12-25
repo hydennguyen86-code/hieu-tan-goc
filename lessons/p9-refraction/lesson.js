@@ -1,325 +1,204 @@
 /* [Opus] p9-refraction - Khúc xạ ánh sáng / Refraction of light (KHTN 9, Chương II Ánh sáng).
- * Content only; graph data lives in lessons/manifest.js. All words and figures are original.
- * Every ray is computed with the widget model (KL.widgets['p9-refraction/ray-table'].model): n1 sin i = n2 sin r,
- * angles measured from the NORMAL. Indices: air 1, water 1.33, glass 1.5.
- *   air -> water: i = 20 -> r 14.9; i = 45 -> r 32.1; i = 70 -> r 45.0; i = 40 -> r 28.9.  air -> glass: i = 30 -> r 19.5; i = 45 -> r 28.1.
- *   water -> air: i = 32.1 -> r 45 (the same path backwards). Critical angle water -> air 48.8, glass -> air 41.8.
- * Each drawn ray is a <line class="ray" data-kind="incident|refracted" data-deg="..." data-n1 data-n2>.
- * The image of a point under water lies on the backward extension of the ray into the eye, on the vertical through the point.
+ * All words and figures are original. Every ray is computed with the widget model: n1 sin i = n2 sin r, angles from the NORMAL.
+ * Each drawn ray is a <line class="ray" data-kind="incident|refracted" data-deg data-n1 data-n2>.
+ * Indices (light of wavelength 589 nm, 20 °C): fresh water 1.333, crown glass 1.52, flint glass 1.66, glycerine 1.473, diamond 2.419,
+ *   ice (0 °C) 1.309, air (0 °C, 1 atm) 1.000293; c = 2.998 x 10^8 m/s. The lesson rounds them to 1.33, 1.52, 1.66, 1.47, 2.42, 1.31, 1.
+ *   Source: OpenStax, University Physics Volume 3, section 1.1 "The Propagation of Light", Table 1.1,
+ *   https://openstax.org/books/university-physics-volume-3/pages/1-1-the-propagation-of-light, read 2026-12-25.
+ *   Speeds: 300 000 / 1.333 = 225 000 km/s; 300 000 / 1.52 = 197 000 km/s (rounded).
+ *   "Giả sử" values, not data of one real material: blocks X and Y (p-glass), clear plastic (p-index), glass n = 1.6 (angle question).
+ * The image of a point under water lies on the backward extension of the ray into the eye, on the vertical through the point;
+ *   straight from above its depth is d / n (model.apparentPoint, model.apparentDepth).
+ * The idea of raising the angle of incidence step by step comes from PhET Interactive Simulations "Bending Light", University of
+ *   Colorado Boulder, CC BY-NC 4.0, https://phet.colorado.edu (idea only, 12/12/2026).
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t, ARC = KL.svg.arcPath, P = KL.svg.polar;
+  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, ARC = KL.svg.arcPath, polar = KL.svg.polar;
   var M = KL.widgets['p9-refraction/ray-table'].model;
-  var INK = '#1e293b', MUTED = '#64748b', RED = '#dc2626', BLUE = '#1d4ed8', NORMAL = '#475569', ORANGE = '#ea580c', YELLOW = '#d97706',
-    GREEN = '#15803d', PURPLE = '#7c3aed', TEAL = '#0f766e';
-  var WATER = '#cfe8fc', WATER_EDGE = '#3b82f6', GLASS = '#d5f5ef', GLASS_EDGE = '#0f766e';
-  var NW = 1.33, NG = 1.5;
+  var INK = '#0f172a', RED = '#b91c1c', BLUE = '#1d4ed8', GREY = '#64748b', ORANGE = '#c2410c', PURPLE = '#7c3aed', TEAL = '#0f766e', BROWN = '#92400e', LAMP = '#d97706';
+  var WATER = '#cfe8fc', GLASS = '#d5f5ef', NW = 1.33, NG = 1.52;
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  function f1(n) { return String(Math.round(n * 10) / 10); }
-  function r1(n) { return Math.round(n * 1000) / 1000; }
+  function o(vi, en, fvi, fen, ok) { var x = { text: q(vi, en), feedback: q(fvi, fen) }; if (ok) x.correct = true; return x; }
+  function f(v) { return Math.round(v * 100) / 100; }
+  function pt(x, y) { return { x: x, y: y }; }
 
   /* ---------- picture kit ---------- */
-  function pic(inner, h) { return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
-  function lb(color, size, anchor) { return { size: size || 18, weight: 800, fill: color || INK, anchor: anchor }; }
-  function grp(x, y, s, inner) { return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' + inner + '</g>'; }
-  function ln(a, b, color, w, extra) {
-    return '<line x1="' + f1(a.x) + '" y1="' + f1(a.y) + '" x2="' + f1(b.x) + '" y2="' + f1(b.y) + '" stroke="' + color + '" stroke-width="' + (w || 4) + '" stroke-linecap="round"' + (extra || '') + '/>';
+  function lab(x, y, vi, en, fill, anchor, size) { return T(f(x), f(y), vi, en, { size: size || 22, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor, size) { return lab(x, y, s, s, fill, anchor, size); }
+  function line(a, b, color, w, extra) { return '<line x1="' + f(a.x) + '" y1="' + f(a.y) + '" x2="' + f(b.x) + '" y2="' + f(b.y) + '" stroke="' + color + '" stroke-width="' + w + '" stroke-linecap="round"' + (extra || '') + '/>'; }
+  function dash(a, b, color, w, extra) { return line(a, b, color, w || 3, ' stroke-dasharray="8 7"' + (extra || '')); }
+  function head(a, b, color, at) {
+    var u = Math.atan2(b.y - a.y, b.x - a.x), k = at || 0.55, x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k;
+    return '<polygon points="' + [[12, 0], [-6, 9], [-6, -9]].map(function (p) { return f(x + p[0] * Math.cos(u) - p[1] * Math.sin(u)) + ',' + f(y + p[0] * Math.sin(u) + p[1] * Math.cos(u)); }).join(' ') + '" fill="' + color + '"/>';
   }
-  function dashed(a, b, color, w) { return ln(a, b, color || NORMAL, w || 2.5, ' stroke-dasharray="7 6"'); }
-  /* a light ray from a to b with an open arrowhead part way along (direction of travel) */
-  function rl(a, b, color, w, extra, at) {
-    var ang = Math.atan2(b.y - a.y, b.x - a.x), t = at || 0.55, m = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }, k = 12, sw = w || 4;
-    return ln(a, b, color, sw, extra) + '<path d="M' + f1(m.x - k * Math.cos(ang - 0.5)) + ',' + f1(m.y - k * Math.sin(ang - 0.5)) + ' L' + f1(m.x) + ',' + f1(m.y) +
-      ' L' + f1(m.x - k * Math.cos(ang + 0.5)) + ',' + f1(m.y - k * Math.sin(ang + 0.5)) + '" fill="none" stroke="' + color + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  function go(a, b, color, w, at, extra) { return line(a, b, color, w || 5, extra) + head(a, b, color, at); }
+  function arc(I, r, a0, a1, color) { return '<path d="' + ARC(I.x, I.y, r, a0, a1) + '" fill="none" stroke="' + color + '" stroke-width="3.5"/>'; }
+  function dot(p, r, color) { return '<circle cx="' + f(p.x) + '" cy="' + f(p.y) + '" r="' + (r || 5) + '" fill="' + (color || INK) + '"/>'; }
+  function box(x, y, w, h, fill, stroke, rx) { return '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(w) + '" height="' + f(h) + '" rx="' + (rx || 0) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="3"' : '') + '/>'; }
+  function below(y, h, fill, x, w) { return box(x || 0, y, w || 400, h - y, fill || WATER) + line(pt(x || 0, y), pt((x || 0) + (w || 400), y), '#334155', 3); }
+  function normal(x, y0, y1) { return dash(pt(x, y0), pt(x, y1), '#475569', 2.5, ' class="normal"'); }
+  function data(kind, deg, n1, n2) { return ' class="ray" data-kind="' + kind + '" data-deg="' + Math.round(deg * 1000) / 1000 + '" data-n1="' + n1 + '" data-n2="' + n2 + '"'; }
+  /** Incident + refracted ray at I, level boundary. o: i, n1, n2, up (light from below), la, lb, cIn, cOut, w, arcs */
+  function pair(I, k) {
+    var r = M.refract(k.i, k.n1, k.n2), A = M.rayPoint(I.x, I.y, k.la || 105, k.i, k.up ? 'down' : 'up', 'left'), B = M.rayPoint(I.x, I.y, k.lb || 105, r, k.up ? 'up' : 'down', 'right');
+    var s = go(A, I, k.cIn || RED, k.w, 0.5, data('incident', k.i, k.n1, k.n2)) + go(I, B, k.cOut || BLUE, k.w, 0.66, data('refracted', r, k.n1, k.n2));
+    if (k.arcs) s += k.up ? arc(I, 44, 270 - k.i, 270, RED) + arc(I, 36, 90 - r, 90, BLUE) : arc(I, 44, 90, 90 + k.i, RED) + arc(I, 36, 270, 270 + r, BLUE);
+    return s;
   }
-  function arc(cx, cy, r, a0, a1, color, dash) { return '<path d="' + ARC(cx, cy, r, a0, a1) + '" fill="none" stroke="' + color + '" stroke-width="3.5"' + (dash ? ' stroke-dasharray="4 4"' : '') + '/>'; }
-  function letter(x, y, s, color, size) { return '<text x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="middle" font-size="' + (size || 22) + '" font-weight="800" font-style="italic" fill="' + color + '">' + s + '</text>'; }
-  function dot(p, color, r) { return '<circle cx="' + f1(p.x) + '" cy="' + f1(p.y) + '" r="' + (r || 5) + '" fill="' + (color || INK) + '"/>'; }
-  function rayData(kind, deg, n1, n2) { return ' class="ray" data-kind="' + kind + '" data-deg="' + r1(deg) + '" data-n1="' + n1 + '" data-n2="' + n2 + '"'; }
-
-  /* the lower medium (water by default) from y = iy down to y = bot, across x0..x1, with the boundary line */
-  function medium(x0, x1, iy, bot, kind) {
-    var fill = kind === 'glass' ? GLASS : WATER, edge = kind === 'glass' ? GLASS_EDGE : WATER_EDGE;
-    return '<rect x="' + x0 + '" y="' + iy + '" width="' + (x1 - x0) + '" height="' + (bot - iy) + '" fill="' + fill + '"/>' + ln({ x: x0, y: iy }, { x: x1, y: iy }, edge, 3);
-  }
-
-  /* One incident + refracted pair at the point of incidence (ix, iy), drawn from the law.
-   * o: { i, n1, n2, up: incident comes from above (air side) or below, la, lb: lengths, cIn, cOut, arcs, w } */
-  function pair(ix, iy, o) {
-    var r = M.refract(o.i, o.n1, o.n2), up = o.up !== false;
-    var A = M.rayPoint(ix, iy, o.la || 140, o.i, up ? 'up' : 'down', 'left');
-    var B = M.rayPoint(ix, iy, o.lb || 115, r, up ? 'down' : 'up', 'right');
-    var I = { x: ix, y: iy }, s = rl(A, I, o.cIn || RED, o.w || 4.5, rayData('incident', o.i, o.n1, o.n2)) + rl(I, B, o.cOut || BLUE, o.w || 4.5, rayData('refracted', r, o.n1, o.n2), 0.78);
-    if (o.arcs) {
-      s += up ? arc(ix, iy, o.ra || 56, 90, 90 + o.i, o.cIn || RED) : arc(ix, iy, o.ra || 56, 270 - o.i, 270, o.cIn || RED);
-      s += up ? arc(ix, iy, o.rb || 44, 270, 270 + r, o.cOut || BLUE) : arc(ix, iy, o.rb || 44, 90 - r, 90, o.cOut || BLUE);
-      var pi = P(ix, iy, o.ta || 78, up ? 90 + o.i / 2 : 270 - o.i / 2), pr = P(ix, iy, o.tb || 62, up ? 270 + r / 2 : 90 - r / 2);
-      s += letter(pi.x, pi.y + 8, 'i', o.cIn || RED) + letter(pr.x, pr.y + 8, 'r', o.cOut || BLUE);
-    }
-    return { svg: s, A: A, B: B, r: r };
-  }
-  function normalLine(ix, y0, y1) { return dashed({ x: ix, y: y0 }, { x: ix, y: y1 }, NORMAL, 3); }
-
   function eye(x, y, flip) {
     var k = flip ? -1 : 1;
-    return '<path d="M' + (x - 24 * k) + ',' + y + ' Q' + x + ',' + (y - 20) + ' ' + (x + 24 * k) + ',' + y + ' Q' + x + ',' + (y + 20) + ' ' + (x - 24 * k) + ',' + y + ' Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
-      '<circle cx="' + (x + 7 * k) + '" cy="' + y + '" r="7.5" fill="#1d4ed8"/><circle cx="' + (x + 9 * k) + '" cy="' + y + '" r="3.5" fill="#0f172a"/>';
+    return '<path d="M' + (x - 24 * k) + ',' + y + ' Q' + x + ',' + (y - 20) + ' ' + (x + 24 * k) + ',' + y + ' Q' + x + ',' + (y + 20) + ' ' + (x - 24 * k) + ',' + y + ' Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + dot(pt(x + 7 * k, y), 7.5, BLUE);
   }
-  /* a torch (flashlight) whose lens is at point p, pointing along the angle `deg` (screen degrees, atan2 of the beam) */
+  /** A torch whose front is at p, shining along the angle deg on the screen. */
   function torch(p, deg) {
-    return '<g transform="translate(' + f1(p.x) + ',' + f1(p.y) + ') rotate(' + f1(deg) + ')">' +
-      '<rect x="-52" y="-9" width="38" height="18" rx="4" fill="#334155"/><path d="M-16,-9 L0,-15 L0,15 L-16,9 Z" fill="#475569"/>' +
-      '<rect x="-2" y="-15" width="4" height="30" rx="1" fill="#fde68a" stroke="' + YELLOW + '" stroke-width="1.5"/></g>';
+    return '<g transform="translate(' + f(p.x) + ' ' + f(p.y) + ') rotate(' + f(deg) + ')"><rect x="-52" y="-9" width="38" height="18" rx="4" fill="#334155"/><path d="M-16,-9 L0,-15 L0,15 L-16,9 Z" fill="#475569"/><rect x="-2" y="-15" width="4" height="30" fill="#fde68a" stroke="' + LAMP + '" stroke-width="1.5"/></g>';
   }
-  function beamDeg(a, b) { return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI; }
-  function coin(cx, cy, dash) {
-    return '<rect x="' + f1(cx - 18) + '" y="' + f1(cy - 4) + '" width="36" height="8" rx="3" fill="' + (dash ? 'none' : '#f59e0b') + '" stroke="' + (dash ? PURPLE : '#92400e') + '" stroke-width="' + (dash ? 3 : 2) + '"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/>';
-  }
+  function coin(p, ghost) { return '<rect x="' + f(p.x - 18) + '" y="' + f(p.y - 4) + '" width="36" height="8" rx="3" fill="' + (ghost ? 'none' : '#f59e0b') + '" stroke="' + (ghost ? PURPLE : BROWN) + '" stroke-width="' + (ghost ? 3 : 2) + '"' + (ghost ? ' stroke-dasharray="5 4"' : '') + '/>'; }
 
-  /* ---------- the coin in a bowl (hook and chain D): eye, bowl rim and coin chosen so that the rim hides the coin
-   * when the bowl is empty, and the refracted ray clears the rim when it is full (checked: the ray passes x = 100 at y < 104). */
-  var EYE = { x: 34, y: 80 }, RIM_L = { x: 100, y: 104 }, RIM_R = { x: 340, y: 104 }, BOT_L = { x: 130, y: 200 }, BOT_R = { x: 310, y: 200 };
-  var COIN = { x: 242, y: 192 }, YS = 112;
+  /* ---------- the coin in a bowl: the rim hides the coin when the bowl is empty; the bent ray clears the rim when it is full ---------- */
+  var EYE = pt(34, 80), RL = pt(100, 104), RR = pt(340, 104), BL = pt(130, 200), BR = pt(310, 200), COIN = pt(242, 192), YS = 112;
   var COIN_P = M.surfacePoint(COIN, EYE, YS, NW), COIN_IMG = M.apparentPoint(COIN, EYE, YS, NW);
   function bowl(full) {
-    var s = '';
-    if (full) {
-      var xl = RIM_L.x + (BOT_L.x - RIM_L.x) * (YS - RIM_L.y) / (BOT_L.y - RIM_L.y), xr = RIM_R.x + (BOT_R.x - RIM_R.x) * (YS - RIM_R.y) / (BOT_R.y - RIM_R.y);
-      s += '<polygon points="' + f1(xl) + ',' + YS + ' ' + f1(xr) + ',' + YS + ' ' + BOT_R.x + ',' + BOT_R.y + ' ' + BOT_L.x + ',' + BOT_L.y + '" fill="' + WATER + '"/>' +
-        ln({ x: xl, y: YS }, { x: xr, y: YS }, WATER_EDGE, 3);
-    }
-    return s + '<path d="M' + RIM_L.x + ',' + RIM_L.y + ' L' + BOT_L.x + ',' + BOT_L.y + ' L' + BOT_R.x + ',' + BOT_R.y + ' L' + RIM_R.x + ',' + RIM_R.y + '" fill="none" stroke="#78350f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>' +
-      coin(COIN.x, COIN.y + 4);
+    var k = (YS - RL.y) / (BL.y - RL.y), xl = RL.x + (BL.x - RL.x) * k, xr = RR.x + (BR.x - RR.x) * k, s = '';
+    if (full) s = '<polygon points="' + f(xl) + ',' + YS + ' ' + f(xr) + ',' + YS + ' ' + BR.x + ',' + BR.y + ' ' + BL.x + ',' + BL.y + '" fill="' + WATER + '"/>' + line(pt(xl, YS), pt(xr, YS), '#3b82f6', 3);
+    return s + '<path d="M' + RL.x + ',' + RL.y + ' L' + BL.x + ',' + BL.y + ' L' + BR.x + ',' + BR.y + ' L' + RR.x + ',' + RR.y + '" fill="none" stroke="#78350f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>' + coin(pt(COIN.x, COIN.y + 1));
   }
+  var TO_EYE = pt(EYE.x + 22, COIN_P.y + (EYE.y - COIN_P.y) * (COIN_P.x - EYE.x - 22) / (COIN_P.x - EYE.x));
+  var COIN_RAY = go(COIN, COIN_P, ORANGE, 4) + go(COIN_P, TO_EYE, ORANGE, 4, 0.5);
 
-  /* ---------- figures ---------- */
-
-  /* Hook: the empty bowl hides the coin; what happens when water is poured in? */
   var figHook = (function () {
-    /* where the line eye -> near rim meets the far wall of the bowl (it passes above the whole bottom, so the coin is hidden) */
-    var d = { x: RIM_L.x - EYE.x, y: RIM_L.y - EYE.y }, w = { x: BOT_R.x - RIM_R.x, y: BOT_R.y - RIM_R.y };
-    var t = ((RIM_R.x - EYE.x) * w.y - (RIM_R.y - EYE.y) * w.x) / (d.x * w.y - d.y * w.x), far = { x: EYE.x + t * d.x, y: EYE.y + t * d.y };
-    var jug = '<path d="M312,22 L366,22 L360,74 L318,74 Z" fill="#e0f2fe" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
-      '<path d="M312,26 L296,34" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
-      '<path d="M366,32 Q384,42 364,60" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
-      [52, 70, 88].map(function (y) { return '<ellipse cx="292" cy="' + y + '" rx="3" ry="5" fill="' + WATER_EDGE + '"/>'; }).join('');
-    return pic(bowl(false) + dashed(EYE, far, MUTED, 2.5) + eye(EYE.x, EYE.y, false) + jug +
-      T(200, 232, 'Rót nước vào bát thì sao?', 'What if water is poured in?', lb(INK, 18)) +
-      T(COIN.x, 180, '?', '?', lb(RED, 30)), 256);
+    /* the line eye -> near rim, carried on to the far wall: it passes above the bottom, so the coin is hidden */
+    var d = pt(RL.x - EYE.x, RL.y - EYE.y), w = pt(BR.x - RR.x, BR.y - RR.y), t = ((RR.x - EYE.x) * w.y - (RR.y - EYE.y) * w.x) / (d.x * w.y - d.y * w.x);
+    var jug = '<path d="M312,22 L366,22 L360,74 L318,74 Z" fill="#e0f2fe" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/><path d="M312,26 L296,34" stroke="' + INK + '" stroke-width="3"/><path d="M366,32 Q384,42 364,60" fill="none" stroke="' + INK + '" stroke-width="3"/>' +
+      [52, 70, 88].map(function (y) { return '<ellipse cx="292" cy="' + y + '" rx="3" ry="5" fill="#3b82f6"/>'; }).join('');
+    return card(bowl(false) + dash(EYE, pt(EYE.x + t * d.x, EYE.y + t * d.y), GREY, 2.5) + eye(EYE.x, EYE.y) + jug + same(188, 184, '?', RED, 'middle', 30) + lab(200, 236, 'Rót nước vào thì sao?', 'What if water is poured in?'), 270);
   })();
 
-  /* Chain A1: in air a torch beam goes in a straight line */
-  var picAir = pic(torch({ x: 96, y: 96 }, 0) + rl({ x: 98, y: 96 }, { x: 326, y: 96 }, YELLOW, 5) +
-    '<rect x="330" y="40" width="16" height="112" rx="3" fill="#e2e8f0" stroke="' + MUTED + '" stroke-width="2.5"/>' + '<circle cx="330" cy="96" r="9" fill="#fde68a"/>' +
-    T(200, 186, 'trong không khí: đi thẳng', 'in air: a straight line', lb(INK, 18)), 220);
+  /* ---------- chain A ---------- */
+  var picAir = card(torch(pt(92, 90), 0) + go(pt(96, 90), pt(326, 90), LAMP, 6) + box(330, 36, 16, 112, '#e2e8f0', GREY) + lab(200, 188, 'không khí: đi thẳng', 'air: straight on'), 224);
+  var picBend = card(below(125, 256) + dash(pt(200, 125), M.rayPoint(200, 125, 104, 45, 'down', 'right'), '#94a3b8', 3) + pair(pt(200, 125), { i: 45, n1: 1, n2: NW, la: 96, lb: 120, cIn: LAMP, cOut: LAMP, w: 6 }) +
+    torch(M.rayPoint(200, 125, 98, 45, 'up', 'left'), 45) + lab(388, 32, 'không khí', 'air', INK, 'end') + lab(16, 222, 'nước', 'water', INK, 'start'), 256);
+  var picPerp = card(below(125, 256) + go(pt(200, 66), pt(200, 125), LAMP, 6, 0.5, data('incident', 0, 1, NW)) + go(pt(200, 125), pt(200, 238), LAMP, 6, 0.6, data('refracted', 0, 1, NW)) + torch(pt(200, 66), 90) +
+    lab(388, 32, 'không khí', 'air', INK, 'end') + lab(16, 222, 'nước', 'water', INK, 'start') + same(120, 100, 'i = 0°', RED) + same(280, 190, 'r = 0°', BLUE), 256);
 
-  /* Chain A2: from air into water at a slant, the ray bends at the surface (i = 45, r = 32.1) */
-  var picBend = (function () {
-    var I = { x: 200, y: 120 }, p = pair(200, 120, { i: 45, n1: 1, n2: NW, la: 104, lb: 120, cIn: YELLOW, cOut: YELLOW, w: 5 });
-    var ghost = M.rayPoint(200, 120, 96, 45, 'down', 'right');
-    return pic(medium(0, 400, 120, 240) + dashed(I, ghost, '#94a3b8', 2.5) + p.svg + torch(M.rayPoint(200, 120, 106, 45, 'up', 'left'), 45) +
-      T(392, 40, 'không khí', 'air', lb(INK, 18, 'end')) + T(16, 200, 'nước', 'water', lb(WATER_EDGE, 18, 'start')) +
-      T(392, 196, 'nếu đi thẳng', 'if it went straight', lb('#94a3b8', 18, 'end')), 240);
-  })();
+  /* ---------- chain B ---------- */
+  var I0 = pt(200, 135);
+  var picNames = card(below(135, 290) + normal(200, 58, 276) + pair(I0, { i: 45, n1: 1, n2: NW }) + dot(I0, 6) + lab(200, 26, 'pháp tuyến', 'normal') + lab(16, 34, 'tia tới', 'incident ray', RED, 'start') +
+    lab(384, 246, 'tia khúc xạ', 'refracted ray', BLUE, 'end') + same(222, 122, 'I', INK) + lab(16, 170, 'mặt nước', 'water surface', INK, 'start'), 290);
+  function anglePic(extra) { return below(135, 262) + normal(200, 12, 250) + pair(I0, { i: 45, n1: 1, n2: NW, arcs: true }) + dot(I0) + (extra || ''); }
+  var picAngles = card(anglePic(same(16, 34, 'i = 45°', RED, 'start') + same(16, 236, 'r ≈ 32°', BLUE, 'start')), 262);
+  var COMPARE = [[20, PURPLE], [45, RED], [70, TEAL]];
+  var picCompare = card(below(135, 262) + normal(200, 12, 250) + COMPARE.map(function (k) { return pair(I0, { i: k[0], n1: 1, n2: NW, cIn: k[1], cOut: k[1], w: 4, la: 112, lb: 112 }); }).join('') + dot(I0) +
+    same(320, 30, 'i → r') + COMPARE.map(function (k, j) { var s = k[0] + '° → ' + Math.round(M.refract(k[0], 1, NW)) + '°'; return same(320, 58 + j * 28, s, k[1]); }).join(''), 262);
+  var picReverse = card(below(135, 262) + normal(200, 12, 250) + pair(I0, { i: M.refract(45, 1, NW), n1: NW, n2: 1, up: true, arcs: true }) + dot(I0) + same(16, 236, 'i ≈ 32°', RED, 'start') + same(388, 34, 'r = 45°', BLUE, 'end') +
+    lab(16, 34, 'không khí', 'air', INK, 'start') + lab(388, 214, 'nước', 'water', INK, 'end'), 262);
+  /* Check c-surface: 50 deg with the SURFACE, so i = 40 */
+  var figSurface = card(below(135, 262) + normal(200, 12, 250) + pair(I0, { i: 40, n1: 1, n2: NW }) + arc(I0, 62, 130, 180, GREY) + dot(I0) + same(110, 104, '50°', GREY) + same(222, 60, 'i = ?', RED, 'start') + lab(388, 214, 'nước', 'water', INK, 'end'), 262);
 
-  /* Chain A3: straight down (i = 0): no bending */
-  var picPerp = (function () {
-    var top = { x: 200, y: 64 }, I = { x: 200, y: 120 }, bot = { x: 200, y: 226 };
-    return pic(medium(0, 400, 120, 240) + rl(top, I, YELLOW, 5, rayData('incident', 0, 1, NW)) + rl(I, bot, YELLOW, 5, rayData('refracted', 0, 1, NW)) + torch(top, 90) +
-      T(392, 40, 'không khí', 'air', lb(INK, 18, 'end')) + T(16, 200, 'nước', 'water', lb(WATER_EDGE, 18, 'start')) +
-      T(120, 90, 'i = 0°', 'i = 0°', lb(RED, 20)) + T(120, 178, 'r = 0°', 'r = 0°', lb(BLUE, 20)) +
-      T(300, 178, 'không gãy', 'no bending', lb(INK, 18)), 240);
-  })();
-
-  /* Chain B: names and angles. Air above y = 125, water below; I = (200, 125); i = 45, r = 32.1 */
-  var BX = 200, BY = 125;
-  var picNames = (function () {
-    var p = pair(BX, BY, { i: 45, n1: 1, n2: NW });
-    return pic(medium(0, 400, BY, 250) + normalLine(BX, 42, 246) + p.svg + dot({ x: BX, y: BY }) +
-      T(BX, 24, 'pháp tuyến', 'normal', lb(NORMAL, 18)) +
-      T(56, 72, 'tia tới', 'incident ray', lb(RED, 18)) +
-      T(326, 196, 'tia khúc xạ', 'refracted ray', lb(BLUE, 18)) +
-      T(214, 96, 'I (điểm tới)', 'I (point of incidence)', lb(INK, 18, 'start')) +
-      T(14, 156, 'mặt phân cách', 'boundary', lb(WATER_EDGE, 18, 'start')), 250);
-  })();
-  function artAngles(withValues) {
-    var p = pair(BX, BY, { i: 45, n1: 1, n2: NW, arcs: true });
-    return medium(0, 400, BY, 250) + normalLine(BX, 30, 246) + p.svg + dot({ x: BX, y: BY }) +
-      (withValues ? T(16, 34, 'i = 45°', 'i = 45°', lb(RED, 22, 'start')) + T(16, 232, 'r ≈ 32°', 'r ≈ 32°', lb(BLUE, 22, 'start')) : '');
-  }
-  var picAngles = pic(artAngles(true) + T(392, 34, 'đo từ pháp tuyến', 'from the normal', lb(NORMAL, 18, 'end')), 250);
-  var COMPARE = [{ i: 20, c: PURPLE }, { i: 45, c: RED }, { i: 70, c: TEAL }];
-  function artCompare() {
-    return medium(0, 400, BY, 250) + normalLine(BX, 40, 246) +
-      COMPARE.map(function (k) { return pair(BX, BY, { i: k.i, n1: 1, n2: NW, cIn: k.c, cOut: k.c, w: 3.5, la: 118 }).svg; }).join('') + dot({ x: BX, y: BY });
-  }
-  var picCompare = pic(artCompare() + T(330, 30, 'i → r', 'i → r', lb(INK, 18)) +
-    COMPARE.map(function (k, j) { return T(330, 58 + j * 24, k.i + '° → ' + Math.round(M.refract(k.i, 1, NW)) + '°', k.i + '° → ' + Math.round(M.refract(k.i, 1, NW)) + '°', lb(k.c, 18)); }).join(''), 250);
-  var I_BACK = M.refract(45, 1, NW);   // 32.1: going back from water into air along the old refracted ray
-  function artReverse() {
-    var p = pair(BX, BY, { i: I_BACK, n1: NW, n2: 1, up: false, arcs: true, la: 120, lb: 140 });
-    return medium(0, 400, BY, 250) + normalLine(BX, 30, 246) + p.svg + dot({ x: BX, y: BY });
-  }
-  var picReverse = pic(artReverse() + T(16, 232, 'i ≈ 32°', 'i ≈ 32°', lb(RED, 22, 'start')) + T(392, 34, 'r = 45°', 'r = 45°', lb(BLUE, 22, 'end')) +
-    T(16, 34, 'không khí', 'air', lb(INK, 18, 'start')) + T(392, 214, 'nước', 'water', lb(WATER_EDGE, 18, 'end')), 250);
-
-  /* Check: the ray makes 50 deg with the water SURFACE, so i = 40 (r = 28.9) */
-  var figSurface = (function () {
-    var p = pair(BX, BY, { i: 40, n1: 1, n2: NW });
-    var lab = P(BX, BY, 92, 180 - 25);
-    return pic(medium(0, 400, BY, 250) + normalLine(BX, 30, 246) + p.svg + arc(BX, BY, 70, 90 + 40, 180, MUTED, true) + dot({ x: BX, y: BY }) +
-      T(lab.x - 18, lab.y + 4, '50°', '50°', lb(MUTED, 20)) + T(244, 62, 'i = ?', 'i = ?', lb(RED, 22, 'start')) +
-      T(392, 232, 'nước', 'water', lb(WATER_EDGE, 18, 'end')), 250);
-  })();
-
-  /* Chain C1: speed of light, bars to scale (0.9 px per 1000 km/s): 300 000, 225 600 (= 300 000 / 1.33), 200 000 km/s */
-  var picSpeed = (function () {
-    var rows = [
-      { vi: 'không khí', en: 'air', v: M.speed(1), c: '#94a3b8', t: '≈ 300 000 km/s' },
-      { vi: 'nước', en: 'water', v: M.speed(NW), c: WATER_EDGE, t: '≈ 225 000 km/s' },
-      { vi: 'thuỷ tinh', en: 'glass', v: M.speed(NG), c: GLASS_EDGE, t: '≈ 200 000 km/s' }];
-    return pic(rows.map(function (r, k) {
-      var y = 26 + k * 64, w = r.v / 1000 * 0.9;
-      return T(100, y + 20, r.vi, r.en, lb(INK, 18, 'end')) +
-        '<rect class="speed-bar" data-kms="' + Math.round(r.v) + '" x="110" y="' + y + '" width="' + f1(w) + '" height="30" rx="6" fill="' + r.c + '"/>' +
-        T(104 + w, y + 21, r.t, r.t, { size: 18, weight: 800, fill: '#fff', anchor: 'end' });
-    }).join(''), 220);
-  })();
-
-  /* Chain C2: a toy cart rolls at a slant from a smooth floor onto a carpet. The wheel that reaches the carpet first slows
-   * down, so the cart turns towards the normal. Path drawn with the same angles (45 -> 32.1). */
+  /* ---------- chain C ---------- */
+  /* bars to scale: 1.2 px for 1 000 km/s */
+  var picSpeed = card([['không khí: 300 000 km/s', 'air: 300,000 km/s', 300000, '#94a3b8'], ['nước: 225 000 km/s', 'water: 225,000 km/s', 225000, '#3b82f6'], ['thuỷ tinh: 197 000 km/s', 'glass: 197,000 km/s', 197000, TEAL]].map(function (r, k) {
+    return lab(20, 34 + k * 88, r[0], r[1], INK, 'start') + '<rect class="speed-bar" data-kms="' + r[2] + '" x="20" y="' + (70 + k * 88) + '" width="' + f(r[2] / 1000 * 1.2) + '" height="18" rx="6" fill="' + r[3] + '"/>';
+  }).join(''), 282);
+  /* a toy cart rolls at a slant onto a carpet: the wheel that touches the carpet first slows down, the cart turns towards the normal */
   var picCart = (function () {
-    var I = { x: 200, y: 120 }, r = M.refract(45, 1, NW), half = 30;
-    function cart(c, dir, lastSlow) {   // dir: angle of travel from the vertical (deg), towards the lower right
-      var ax = { x: Math.cos(dir * Math.PI / 180), y: -Math.sin(dir * Math.PI / 180) };   // axle, at right angles to the travel
-      var L = { x: c.x - ax.x * half, y: c.y - ax.y * half }, R = { x: c.x + ax.x * half, y: c.y + ax.y * half };
-      function wheel(p, slow) {
-        return '<rect x="' + f1(p.x - 8) + '" y="' + f1(p.y - 13) + '" width="16" height="26" rx="5" fill="' + (slow ? ORANGE : '#334155') + '" transform="rotate(' + f1(-dir) + ' ' + f1(p.x) + ' ' + f1(p.y) + ')"/>';
-      }
-      return ln(L, R, '#334155', 5) + wheel(L, lastSlow === 'both' || lastSlow === 'left') + wheel(R, lastSlow === 'both');
+    var I = pt(200, 120), r = M.refract(45, 1, NW), half = 28;
+    function cart(c, dir, slow) {   // dir: direction of travel, degrees from straight down, towards the right; slow: how many wheels are on the carpet
+      var u = dir * Math.PI / 180, ax = pt(Math.cos(u), -Math.sin(u)), L = pt(c.x - ax.x * half, c.y - ax.y * half), R = pt(c.x + ax.x * half, c.y + ax.y * half);
+      function wheel(p, on) { return '<g transform="translate(' + f(p.x) + ' ' + f(p.y) + ') rotate(' + f(-dir) + ')"><rect x="-8" y="-13" width="16" height="26" rx="5" fill="' + (on ? '#ea580c' : '#334155') + '"/></g>'; }
+      return line(L, R, '#334155', 5) + wheel(L, slow > 0) + wheel(R, slow > 1);
     }
-    var carpet = '<rect x="0" y="120" width="400" height="120" fill="#bbf7d0"/>' + [140, 165, 190, 215].map(function (y) { return ln({ x: 0, y: y }, { x: 400, y: y }, '#86efac', 2, ' stroke-dasharray="3 7"'); }).join('') + ln({ x: 0, y: 120 }, { x: 400, y: 120 }, GREEN, 3);
-    var a = M.rayPoint(200, 120, 150, 45, 'up', 'left'), b = M.rayPoint(200, 120, 125, r, 'down', 'right');
-    return pic(carpet + normalLine(200, 20, 236) + dashed(a, I, MUTED, 3) + dashed(I, b, MUTED, 3) +
-      cart(M.rayPoint(200, 120, 92, 45, 'up', 'left'), 45, null) + cart(I, (45 + r) / 2, 'left') + cart(M.rayPoint(200, 120, 86, r, 'down', 'right'), r, 'both') +
-      T(392, 40, 'sàn nhẵn: nhanh', 'smooth floor: fast', lb(INK, 18, 'end')) + T(14, 204, 'thảm: chậm', 'carpet: slow', lb(GREEN, 18, 'start')), 240);
+    var A = M.rayPoint(200, 120, 128, 45, 'up', 'left'), B = M.rayPoint(200, 120, 118, r, 'down', 'right');
+    return card(below(120, 254, '#bbf7d0') + normal(200, 14, 242) + dash(A, I, GREY, 3) + dash(I, B, GREY, 3) + cart(M.rayPoint(200, 120, 84, 45, 'up', 'left'), 45, 0) + cart(I, (45 + r) / 2, 1) + cart(M.rayPoint(200, 120, 84, r, 'down', 'right'), r, 2) +
+      lab(388, 34, 'sàn: nhanh', 'floor: fast', INK, 'end') + lab(16, 218, 'thảm: chậm', 'carpet: slow', INK, 'start'), 254);
+  })();
+  var picIndex = card(same(200, 44, 'n = c / v', INK, 'middle', 32) + [['#e2e8f0', 'không khí: n ≈ 1', 'air: n ≈ 1'], [WATER, 'nước: n ≈ 1,33', 'water: n ≈ 1.33'], [GLASS, 'thuỷ tinh: n ≈ 1,52', 'glass: n ≈ 1.52']].map(function (r, k) {
+    return box(40, 74 + k * 62, 40, 40, r[0], GREY, 8) + lab(98, 96 + k * 62, r[1], r[2], INK, 'start');
+  }).join(''), 262);
+  var picRatio = card(same(70, 38, 'i', RED) + same(180, 38, 'r', BLUE) + same(298, 38, 'sin i / sin r') + line(pt(24, 54), pt(376, 54), '#94a3b8', 2.5) + [20, 45, 70].map(function (i, k) {
+    var r = M.refract(i, 1, NW), y = 86 + k * 58, a = M.num(r, 1, true), b = M.num(M.ratio(i, r), 2, true);
+    return same(70, y, i + '°', RED) + lab(180, y, a.vi + '°', a.en + '°', BLUE) + lab(298, y, b.vi, b.en);
+  }).join(''), 240);
+  function frac(x, y, a, b) { return same(x, y - 10, a) + line(pt(x - 36, y), pt(x + 36, y), INK, 3) + same(x, y + 24, b); }
+  var picLaw = card(below(135, 270, '#dbeafe', 14, 190) + normal(108, 22, 254) + pair(pt(108, 135), { i: 45, n1: 1, n2: NW, arcs: true, la: 88, lb: 100 }) + dot(pt(108, 135)) +
+    frac(272, 92, 'sin i', 'sin r') + same(318, 100, '= n', INK, 'start') + lab(300, 184, 'từ không khí', 'from air') + lab(300, 234, 'vào chất có n', 'into index n'), 270);
+  var picRelative = card(box(14, 14, 190, 116, '#f1f5f9') + below(130, 256, '#dbeafe', 14, 190) + normal(108, 22, 246) + pair(pt(108, 130), { i: 50, n1: NW, n2: NG, la: 82, lb: 82 }) + dot(pt(108, 130)) + same(180, 42, 'n1') + same(40, 240, 'n2') +
+    frac(250, 116, 'sin i', 'sin r') + same(306, 124, '=') + frac(356, 116, 'n2', 'n1'), 268);
+
+  /* ---------- chain D ---------- */
+  var picCoinRay = card(bowl(true) + dash(pt(COIN_P.x, YS - 52), pt(COIN_P.x, YS + 46), '#475569', 2.5) + COIN_RAY + eye(EYE.x, EYE.y) + lab(COIN.x, 232, 'đồng xu', 'coin', BROWN) + lab(388, 34, 'lệch xa pháp tuyến', 'away from the normal', ORANGE, 'end'), 268);
+  var picCoinImage = card(bowl(true) + COIN_RAY + dash(COIN_P, COIN_IMG, PURPLE, 3) + coin(COIN_IMG, true) + eye(EYE.x, EYE.y) + lab(388, 34, 'chỗ mắt thấy', 'where it seems to be', PURPLE, 'end') + line(pt(318, 66), pt(COIN_IMG.x + 24, COIN_IMG.y - 6), PURPLE, 2) + lab(COIN.x, 232, 'chỗ thật', 'where it really is', BROWN), 268);
+  /* a straight chopstick in a tank, seen from the upper right: each point under water seems higher (on the vertical through it) */
+  var SEYE = pt(368, 52), TY = 120, SU = pt(Math.sin(35 * Math.PI / 180), Math.cos(35 * Math.PI / 180)), STOP = pt(70, 30), SA = pt(70 + SU.x * 90 / SU.y, TY), SB = pt(SA.x + SU.x * 110, TY + SU.y * 110);
+  var SIMG = M.apparentPoint(SB, SEYE, TY, NW), SP = M.surfacePoint(SB, SEYE, TY, NW);
+  var picStick = card(box(30, TY, 300, 226 - TY, WATER) + '<path d="M30,60 L30,226 L330,226 L330,60" fill="none" stroke="#94a3b8" stroke-width="4"/>' + line(pt(30, TY), pt(330, TY), '#3b82f6', 3) +
+    line(SA, SB, '#b45309', 9, ' class="stick-real" opacity="0.3" stroke-dasharray="10 9"') + line(STOP, SA, '#b45309', 9) + line(SA, SIMG, '#b45309', 9, ' class="stick-image"') +
+    go(SB, SP, ORANGE, 3) + go(SP, pt(SEYE.x - 20, SP.y + (SEYE.y - SP.y) * (SEYE.x - 20 - SP.x) / (SEYE.x - SP.x)), ORANGE, 3, 0.5) + dash(SP, SIMG, PURPLE, 2.5) + eye(SEYE.x, SEYE.y, true) + lab(200, 256, 'nét mờ: chỗ thật', 'faint: where it really is'), 290);
+  /* a basin 12 cm deep, looked at from straight above: 12 px for 1 cm */
+  var picDepth = (function () {
+    var top = 80, k = 12, real = top + 12 * k, seen = top + M.apparentDepth(12, NW) * k;
+    function dim(x, y1, color) { return line(pt(x, top), pt(x, y1), color, 3) + line(pt(x - 6, top), pt(x + 6, top), color, 3) + line(pt(x - 6, y1), pt(x + 6, y1), color, 3); }
+    return card(box(20, top, 120, real - top, WATER) + line(pt(20, top), pt(140, top), '#3b82f6', 3) + '<path d="M20,62 L20,' + real + ' L140,' + real + ' L140,62" fill="none" stroke="' + GREY + '" stroke-width="5"/>' +
+      line(pt(26, seen), pt(134, seen), PURPLE, 3, ' stroke-dasharray="8 6" class="seen-bottom" data-cm="' + f(M.apparentDepth(12, NW)) + '"') + eye(80, 32) + go(pt(80, real - 4), pt(80, 54), ORANGE, 4) +
+      dim(162, real, BLUE) + dim(188, seen, PURPLE) + lab(206, 126, 'trông: ≈ 9 cm', 'looks: ≈ 9 cm', PURPLE, 'start') + lab(162, 256, 'thật: 12 cm', 'real: 12 cm', BLUE, 'start'), 288);
   })();
 
-  /* Chain C3: refractive index */
-  var picIndex = pic(T(200, 46, 'n = c / v', 'n = c / v', lb(INK, 32)) +
-    T(200, 80, 'c: trong chân không, v: trong môi trường', 'c: in a vacuum, v: in the material', { size: 18, weight: 700, fill: MUTED }) +
-    [{ c: '#e2e8f0', e: '#94a3b8', n: 1, vi: 'không khí: n ≈ 1', en: 'air: n ≈ 1' },
-      { c: WATER, e: WATER_EDGE, n: NW, vi: 'nước: n ≈ 1,33', en: 'water: n ≈ 1.33' },
-      { c: GLASS, e: GLASS_EDGE, n: NG, vi: 'thuỷ tinh: n ≈ 1,5', en: 'glass: n ≈ 1.5' }].map(function (r, k) {
-      var y = 122 + k * 40;
-      return '<rect x="96" y="' + (y - 18) + '" width="26" height="26" rx="5" fill="' + r.c + '" stroke="' + r.e + '" stroke-width="2.5"/>' + T(134, y, r.vi, r.en, lb(INK, 18, 'start'));
-    }).join(''), 240);
-
-  /* Chain C4: sin i / sin r stays 1.33 for every angle (computed from the law, as in the ray table) */
-  var picRatio = (function () {
-    var s = T(80, 36, 'i', 'i', lb(RED, 20)) + T(180, 36, 'r', 'r', lb(BLUE, 20)) + T(300, 36, 'sin i / sin r', 'sin i / sin r', lb(INK, 20)) +
-      ln({ x: 30, y: 48 }, { x: 370, y: 48 }, '#cbd5e1', 2.5);
-    [20, 45, 70].forEach(function (i, k) {
-      var r = M.refract(i, 1, NW), y = 84 + k * 48, rr = M.num(r, 1, true), q2 = M.num(M.ratio(i, r), 2, true);
-      s += T(80, y, i + '°', i + '°', lb(RED, 20)) + T(180, y, rr.vi + '°', rr.en + '°', lb(BLUE, 20)) + T(300, y, q2.vi, q2.en, lb(INK, 20));
-    });
-    return pic(s, 240);
-  })();
-
-  /* Chain C5: the law, with the fraction drawn as a fraction */
-  function artLaw(ix, iy) {
-    var p = pair(ix, iy, { i: 45, n1: 1, n2: NW, arcs: true, la: 112, lb: 100, ra: 46, rb: 38, ta: 66, tb: 56 });
-    return normalLine(ix, iy - 110, iy + 105) + p.svg + dot({ x: ix, y: iy });
-  }
-  var picLaw = pic(medium(0, 400, 130, 260) + artLaw(110, 130) +
-    letter(270, 62, 'sin i', INK, 22) + ln({ x: 226, y: 72 }, { x: 314, y: 72 }, INK, 3) + letter(270, 98, 'sin r', INK, 22) +
-    '<text x="322" y="80" font-size="26" font-weight="800" fill="' + INK + '">= n</text>' +
-    T(300, 172, 'từ không khí', 'from air', lb(INK, 18)) + T(300, 214, 'vào môi trường n', 'into a material of index n', lb(INK, 18)), 260);
-
-  /* Chain D: coin in a bowl full of water */
-  var COIN_RAY = rl(COIN, COIN_P, ORANGE, 3.5) + rl(COIN_P, { x: EYE.x + 22, y: COIN_P.y + (EYE.y - COIN_P.y) * (COIN_P.x - EYE.x - 22) / (COIN_P.x - EYE.x) }, ORANGE, 3.5, null, 0.5);
-  var picCoinRay = pic(bowl(true) + dashed({ x: COIN_P.x, y: YS - 46 }, { x: COIN_P.x, y: YS + 44 }, NORMAL, 2.5) + COIN_RAY + eye(EYE.x, EYE.y, false) +
-    T(COIN.x, 226, 'đồng xu', 'coin', lb('#92400e', 18)) + T(EYE.x + 6, 128, 'mắt', 'eye', lb(INK, 18)) +
-    T(392, 40, 'lệch xa pháp tuyến', 'bends away from the normal', lb(ORANGE, 18, 'end')), 252);
-  function artCoinImage() {
-    return bowl(true) + COIN_RAY + dashed(COIN_P, COIN_IMG, PURPLE, 3) + coin(COIN_IMG.x, COIN_IMG.y, true) + eye(EYE.x, EYE.y, false);
-  }
-  var picCoinImage = pic(artCoinImage() + T(COIN.x + 24, COIN_IMG.y + 6, 'ảnh', 'image', lb(PURPLE, 18, 'start')) +
-    T(COIN.x, 226, 'vật (chỗ thật)', 'object (where it really is)', lb('#92400e', 18)), 252);
-
-  /* Chain D3: a chopstick in a tank of water, seen from the upper right. Each point of the underwater part is seen
-   * higher (on the vertical through it), so the chopstick looks bent at the surface. */
-  var STICK = { top: { x: 70, y: 30 }, A: null, B: null }, TY = 120, TEYE = { x: 368, y: 52 };
-  (function () {
-    var dir = { x: 0.5736, y: 0.8192 };   // 35 deg from the vertical
-    var tA = (TY - STICK.top.y) / dir.y;
-    STICK.A = { x: STICK.top.x + dir.x * tA, y: TY };
-    STICK.B = { x: STICK.A.x + dir.x * 110, y: TY + dir.y * 110 };
-  })();
-  var STICK_IMG = M.apparentPoint(STICK.B, TEYE, TY, NW), STICK_P = M.surfacePoint(STICK.B, TEYE, TY, NW);
-  var picStick = pic('<rect x="30" y="' + TY + '" width="300" height="' + (226 - TY) + '" fill="' + WATER + '"/>' +
-    '<path d="M30,60 L30,226 L330,226 L330,60" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linejoin="round"/>' + ln({ x: 30, y: TY }, { x: 330, y: TY }, WATER_EDGE, 3) +
-    ln(STICK.A, STICK.B, '#b45309', 9, ' opacity="0.3" stroke-dasharray="10 7"') +
-    ln(STICK.top, STICK.A, '#b45309', 9) + ln(STICK.A, STICK_IMG, '#b45309', 9, ' class="stick-image"') +
-    rl(STICK.B, STICK_P, ORANGE, 2.5) + rl(STICK_P, { x: TEYE.x - 20, y: STICK_P.y + (TEYE.y - STICK_P.y) * (TEYE.x - 20 - STICK_P.x) / (TEYE.x - STICK_P.x) }, ORANGE, 2.5, null, 0.5) +
-    dashed(STICK_P, STICK_IMG, PURPLE, 2.5) + eye(TEYE.x, TEYE.y, true) +
-    T(STICK.B.x - 34, 192, 'chỗ thật', 'real position', lb(MUTED, 18, 'end')) + T(130, 248, 'đũa trông như gãy ở mặt nước', 'the chopstick looks bent at the surface', lb(INK, 18)), 272);
-
-  /* Chain D4: a pool 2 m deep looks about 1.5 m deep from straight above (2 / 1.33 = 1.50). 60 px per metre. */
-  var picPool = (function () {
-    var top = 70, k = 60, real = top + 2 * k, seen = top + M.apparentDepth(2, NW) * k;
-    return pic('<rect x="40" y="' + top + '" width="170" height="' + (real - top) + '" fill="' + WATER + '"/>' + ln({ x: 40, y: top }, { x: 210, y: top }, WATER_EDGE, 3) +
-      '<path d="M40,' + (top - 16) + ' L40,' + real + ' L210,' + real + ' L210,' + (top - 16) + '" fill="none" stroke="#64748b" stroke-width="5" stroke-linejoin="round"/>' +
-      ln({ x: 44, y: seen }, { x: 206, y: seen }, PURPLE, 3, ' stroke-dasharray="8 6" class="seen-bottom" data-m="' + r1(M.apparentDepth(2, NW)) + '"') +
-      eye(125, 30, false) + rl({ x: 125, y: real - 4 }, { x: 125, y: 48 }, ORANGE, 3, null, 0.5) +
-      ln({ x: 232, y: top }, { x: 232, y: real }, BLUE, 3) + ln({ x: 226, y: real }, { x: 238, y: real }, BLUE, 3) + ln({ x: 226, y: top }, { x: 238, y: top }, BLUE, 3) +
-      ln({ x: 262, y: top }, { x: 262, y: seen }, PURPLE, 3) + ln({ x: 256, y: seen }, { x: 268, y: seen }, PURPLE, 3) + ln({ x: 256, y: top }, { x: 268, y: top }, PURPLE, 3) +
-      T(272, 132, 'trông: ≈ 1,5 m', 'looks: ≈ 1.5 m', lb(PURPLE, 18, 'start')) + T(244, 210, 'thật: 2 m', 'real: 2 m', lb(BLUE, 18, 'start')), 240);
-  })();
-
-  /* Summary: the whole lesson as a picture map */
+  /* ---------- summary map: question -> compare the indices -> three cases -> what the eye sees ---------- */
   var figMap = (function () {
-    function panel(y, art, l) {
-      return '<rect x="12" y="' + y + '" width="376" height="248" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5"/>' +
-        grp(36, y + 8, 0.82, '<rect width="400" height="250" rx="12" fill="#f8fafc"/>' + art) +
-        T(200, y + 230, l[0], l[1], lb(l[2] || INK, 18));
+    function down(y) { return go(pt(200, y), pt(200, y + 26), GREY, 4, 0.7); }
+    function row(y, art, a, b, c, color) {
+      return box(12, y, 376, 152, '#ffffff', color, 14) + art + lab(172, y + 34, a[0], a[1], INK, 'start') + same(172, y + 87, b, color, 'start', 24) + lab(172, y + 114, c[0], c[1], INK, 'start');
     }
-    var perp = medium(0, 400, BY, 250) + normalLine(BX, 30, 246) + rl({ x: BX, y: 40 }, { x: BX, y: BY }, RED, 5) + rl({ x: BX, y: BY }, { x: BX, y: 236 }, BLUE, 5) +
-      T(110, 92, 'i = 0°', 'i = 0°', lb(RED, 26)) + T(110, 200, 'r = 0°', 'r = 0°', lb(BLUE, 26));
-    return '<svg viewBox="0 0 400 1160" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1160" fill="#f8fafc"/>' +
-      '<rect x="12" y="10" width="376" height="96" rx="18" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="3"/>' +
-      T(200, 42, 'Khúc xạ ánh sáng', 'Refraction of light', lb('#1e3a8a', 22)) +
-      T(200, 88, 'n = c / v  ·  sin i / sin r = n', 'n = c / v  ·  sin i / sin r = n', lb(INK, 18)) +
-      panel(120, artAngles(false), ['Không khí → nước: r < i', 'Air → water: r < i', BLUE]) +
-      panel(380, artReverse(), ['Nước → không khí: r > i', 'Water → air: r > i', RED]) +
-      panel(640, perp, ['Chiếu vuông góc: không gãy', 'Straight in: no bending']) +
-      panel(900, artCoinImage(), ['Ảnh nằm cao hơn vật', 'The image is higher', PURPLE]) +
-      '</svg>';
+    function art(y, n1, n2, i) {
+      var I = pt(90, y + 73), s = box(24, y + 12, 132, 61, n1 > n2 ? WATER : '#f1f5f9') + box(24, y + 73, 132, 61, n1 > n2 ? '#f1f5f9' : WATER) + line(pt(24, y + 73), pt(156, y + 73), '#334155', 2.5) + normal(90, y + 16, y + 130);
+      return i ? s + pair(I, { i: i, n1: n1, n2: n2, la: 58, lb: 58 }) : s + go(pt(90, y + 16), I, RED, 5, 0.5, data('incident', 0, n1, n2)) + go(I, pt(90, y + 130), BLUE, 5, 0.6, data('refracted', 0, n1, n2));
+    }
+    var s = box(12, 10, 376, 66, '#dbeafe', BLUE, 16) + lab(200, 38, 'Tia sáng gãy về phía nào?', 'Which way does the ray bend?', '#1e3a8a') + down(80);
+    s += lab(200, 136, 'So chiết suất hai bên', 'Compare the two indices') + same(200, 190, 'sin i / sin r = n2 / n1') + down(202);
+    s += row(236, art(236, 1, NW, 45), ['n2 lớn hơn n1', 'n2 larger than n1'], 'r < i', ['gần pháp tuyến', 'toward normal'], BLUE);
+    s += row(396, art(396, NW, 1, 32), ['n2 nhỏ hơn n1', 'n2 smaller than n1'], 'r > i', ['xa pháp tuyến', 'away from normal'], RED);
+    s += row(556, art(556, 1, NW, 0), ['chiếu vuông góc', 'straight in'], 'i = r = 0°', ['không gãy', 'no bending'], TEAL);
+    s += down(714) + lab(200, 768, 'Nước ra không khí, tới mắt', 'From water into air, to the eye') + '<g transform="translate(0 756)">' + bowl(true) + COIN_RAY + dash(COIN_P, COIN_IMG, PURPLE, 3) + coin(COIN_IMG, true) + eye(EYE.x, EYE.y) + '</g>' + lab(200, 994, 'ảnh cao hơn vật thật', 'image above the real thing', PURPLE);
+    return '<svg viewBox="0 0 400 1030" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="1030" fill="#f8fafc"/>' + s + '</svg>';
   })();
 
-  /* Added 12/12/2026 (idea only from PhET Interactive Simulations "Bending Light", University of Colorado Boulder, CC BY-NC 4.0, https://phet.colorado.edu: changing the angle of incidence; words and pictures our own) */
-  /* What-if on c-glass: the old pair (i = 30°, r = 19.5°) drawn faint; the new incident ray at 60° drawn bold; its refracted ray is NOT drawn ("r = ?"). */
-  var picAngle60Q = (function () {
-    var I = { x: 200, y: 110 };
-    var oldA = M.rayPoint(I.x, I.y, 92, 30, 'up', 'left'), oldB = M.rayPoint(I.x, I.y, 100, M.refract(30, 1, NG), 'down', 'right');
-    var newA = M.rayPoint(I.x, I.y, 160, 60, 'up', 'left');
-    return pic(medium(14, 386, I.y, 214, 'glass') + normalLine(I.x, 18, 210) +
-      ln(oldA, I, '#94a3b8', 3, rayData('incident', 30, 1, NG) + ' stroke-dasharray="8 6"') +
-      ln(I, oldB, '#94a3b8', 3, rayData('refracted', M.refract(30, 1, NG), 1, NG) + ' stroke-dasharray="8 6"') +
-      rl(newA, I, RED, 4.5, ' class="ray-new" data-deg="60"') +
-      dot(I, INK, 5) +
-      T(162, 24, '30°', '30°', lb('#64748b', 18)) + T(92, 96, 'i = 60°', 'i = 60°', lb(RED, 19)) +
-      T(330, 44, 'Không khí', 'Air', lb(INK, 18)) +
-      T(110, 186, 'Thuỷ tinh, n = 1,5', 'Glass, n = 1.5', lb(GLASS_EDGE, 18)) +
-      T(300, 170, 'r = ?', 'r = ?', lb(ORANGE, 20)), 220);
+  /* ---------- pictures of the questions (never the answer) ---------- */
+  /* p-measure: glass face tilted 20 deg; true i = 40, r = 25.0 from the true normal; Minh's "normal" is upright */
+  var figTilt = (function () {
+    var I = pt(200, 140), t = Math.tan(20 * Math.PI / 180), r = M.refract(40, 1, NG);
+    var A = polar(I.x, I.y, 118, 150), B = polar(I.x, I.y, 118, 290 + r);
+    return card('<polygon class="block" points="0,' + f(140 + 200 * t) + ' 400,' + f(140 - 200 * t) + ' 400,270 0,270" fill="' + GLASS + '"/>' + line(pt(0, 140 + 200 * t), pt(400, 140 - 200 * t), '#334155', 3, ' class="face"') +
+      dash(pt(200, 16), pt(200, 256), '#475569', 2.5, ' class="minh"') + go(A, I, RED, 5, 0.5, ' class="tilted" data-kind="incident"') + go(I, B, BLUE, 5, 0.66, ' class="tilted" data-kind="refracted"') +
+      arc(I, 46, 90, 150, RED) + arc(I, 38, 270, 290 + r, BLUE) + dot(I) + same(164, 76, 'i', RED) + same(224, 216, 'r', BLUE) + lab(16, 34, 'không khí', 'air', INK, 'start') + lab(16, 240, 'thuỷ tinh', 'glass', INK, 'start'), 270);
   })();
+  /* p-perp: half cylinder of glass, the ray aims at the centre O */
+  var figHalf = (function () {
+    var O = pt(236, 130), A = polar(O.x, O.y, 200, 155), F = polar(O.x, O.y, 100, 155);
+    return card('<path class="half" d="M236,30 A100,100 0 0 0 236,230 Z" fill="' + GLASS + '" stroke="' + TEAL + '" stroke-width="3"/>' + go(A, F, RED, 5, 0.5, ' class="aim"') + dot(O, 6) + same(260, 138, 'O') + same(182, 130, '?', ORANGE, 'middle', 30) + line(pt(254, 58), pt(212, 66), INK, 2) + lab(388, 64, 'thuỷ tinh', 'glass', INK, 'end') + lab(16, 236, 'không khí', 'air', INK, 'start'), 270);
+  })();
+  var figBlocks = card(below(120, 270, GLASS, 14, 178) + below(120, 270, '#e0e7ff', 208, 178) + normal(103, 16, 214) + normal(297, 16, 214) + pair(pt(103, 120), { i: 50, n1: 1, n2: 1.33, la: 92, lb: 92 }) + pair(pt(297, 120), { i: 50, n1: 1, n2: 1.66, la: 92, lb: 92 }) +
+    lab(103, 238, 'khối X', 'block X') + lab(297, 238, 'khối Y', 'block Y'), 270);
+  /* p-reverse: 1 = the true path, 2 = straight, 3 = bends at the mirror point of 1 */
+  var FE = pt(52, 40), FF = pt(330, 236), FP = M.surfacePoint(FF, FE, 140, NW), FS = FE.x + (FF.x - FE.x) * 100 / 196, FQ = pt(2 * FS - FP.x, 140);
+  var figFish = card(below(140, 290) + go(FF, FP, RED, 4, 0.55, ' class="way" data-way="1"') + go(FP, FE, RED, 4, 0.5, ' class="way" data-way="1"') + dash(FF, FE, INK, 3, ' class="way" data-way="2"') + line(FF, FQ, PURPLE, 3.5, ' class="way" data-way="3" stroke-dasharray="1 8"') + line(FQ, FE, PURPLE, 3.5, ' class="way" data-way="3" stroke-dasharray="1 8"') +
+    eye(FE.x - 6, FE.y) + '<ellipse cx="350" cy="236" rx="26" ry="14" fill="#fb923c"/><polygon points="372,236 390,222 390,250" fill="#fb923c"/>' + dot(pt(336, 233), 3.5) + [[FP.x, '1', RED], [FS, '2', INK], [FQ.x, '3', PURPLE]].map(function (k) { return box(k[0] - 15, 125, 30, 30, '#ffffff', k[2], 8) + same(k[0], 147, k[1], k[2]); }).join('') + lab(16, 256, 'nước', 'water', INK, 'start'), 290);
+  /* the angle question: the old pair faint, the new incident ray bold, its refracted ray not drawn */
+  var figRaise = card(below(130, 262, GLASS) + normal(200, 12, 250) + line(M.rayPoint(200, 130, 100, 35, 'up', 'left'), pt(200, 130), '#94a3b8', 4, data('incident', 35, 1, 1.6)) + line(pt(200, 130), M.rayPoint(200, 130, 105, M.refract(35, 1, 1.6), 'down', 'right'), '#94a3b8', 4, data('refracted', M.refract(35, 1, 1.6), 1, 1.6)) +
+    go(M.rayPoint(200, 130, 130, 70, 'up', 'left'), pt(200, 130), RED, 5, 0.5, ' class="ray-new" data-deg="70"') + dot(pt(200, 130)) + same(104, 34, '35°', GREY) + same(44, 72, '70°', RED) + same(284, 206, 'r = ?', BLUE, 'start') + lab(16, 214, 'thuỷ tinh', 'glass', INK, 'start'), 262);
+  /* a-pool: camera above a tank 2 m deep */
+  var figTank = card(box(40, 100, 180, 140, WATER) + line(pt(40, 100), pt(220, 100), '#3b82f6', 3) + '<path d="M40,80 L40,240 L220,240 L220,80" fill="none" stroke="' + GREY + '" stroke-width="5"/>' + box(104, 20, 52, 30, '#334155', null, 6) + box(118, 50, 24, 12, '#0f172a') +
+    dash(pt(130, 68), pt(130, 230), ORANGE, 3) + line(pt(250, 100), pt(250, 240), BLUE, 3) + line(pt(243, 100), pt(257, 100), BLUE, 3) + line(pt(243, 240), pt(257, 240), BLUE, 3) + same(270, 178, '2 m', BLUE, 'start') + lab(176, 38, 'máy ảnh', 'camera', INK, 'start'), 262);
+  /* a-pebble: only the place where the eye sees the pebble is marked */
+  var PE = pt(40, 44), PB = pt(270, 214), PIMG = M.apparentPoint(PB, PE, 110, NW), PP = M.surfacePoint(PB, PE, 110, NW);
+  var figPebble = card('<polygon points="96,110 344,110 326,224 114,224" fill="' + WATER + '"/>' + '<path d="M90,84 L114,224 L326,224 L350,84" fill="none" stroke="' + GREY + '" stroke-width="5" stroke-linejoin="round"/>' + line(pt(95, 110), pt(345, 110), '#3b82f6', 3) + dash(pt(PE.x + 22, PE.y + 22 * (PP.y - PE.y) / (PP.x - PE.x)), pt(PIMG.x - 13, PIMG.y - 13 * (PP.y - PE.y) / (PP.x - PE.x)), GREY, 3) +
+    '<ellipse class="seen-pebble" cx="' + f(PIMG.x) + '" cy="' + f(PIMG.y) + '" rx="13" ry="9" fill="#e2e8f0" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="5 4"/>' + eye(PE.x, PE.y) + lab(384, 34, 'chỗ con thấy', 'where you see it', PURPLE, 'end') + line(pt(312, 64), pt(PIMG.x + 9, PIMG.y - 12), PURPLE, 2), 244);
 
   KL.registerLesson({
     id: 'p9-refraction',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: q('Đồng xu khuất sau thành bát bỗng hiện ra khi rót nước vào. Ánh sáng đã đi đường nào?', 'A coin hidden by the side of a bowl comes into view when water is poured in. Which way did the light go?'),
 
@@ -356,32 +235,32 @@
     steps: {
       /* 1 ---------------------------------------------------------------- */
       hook: {
-        scenario: q('Con đặt một đồng xu dưới đáy cái bát, rồi lùi dần ra sau cho tới khi thành bát vừa che khuất đồng xu. Con giữ yên đầu. Bây giờ một bạn rót nước từ từ vào bát.',
-          'You put a coin at the bottom of a bowl, then step back until the side of the bowl just hides it. You keep your head still. Now a friend slowly pours water into the bowl.'),
-        figure: { svg: figHook, alt: q('Cái bát cắt ngang, đồng xu nằm dưới đáy. Đường nhìn từ mắt đi sát miệng bát và chạm vào thành bát bên kia, không tới được đồng xu. Một cái bình đang rót nước.',
+        scenario: q('Con đặt một đồng xu dưới đáy bát rồi lùi dần, tới khi thành bát vừa che khuất đồng xu. Con giữ yên đầu. Một bạn rót nước từ từ vào bát.',
+          'You put a coin at the bottom of a bowl and step back until the side of the bowl just hides it. You keep your head still. A friend slowly pours water into the bowl.'),
+        figure: { svg: figHook, alt: q('Cái bát cắt ngang, đồng xu nằm dưới đáy. Đường nhìn từ mắt đi sát miệng bát rồi chạm thành bát bên kia, không tới được đồng xu. Một cái bình đang rót nước.',
           'A bowl seen in cross-section with a coin on the bottom. The line of sight from the eye skims the rim and hits the far side, missing the coin. A jug is pouring water.') },
         prompt: q('Khi bát đầy nước, con có nhìn thấy đồng xu không?', 'When the bowl is full of water, can you see the coin?'),
         options: [
-          { text: q('Không thấy, vì thành bát vẫn che đồng xu như cũ.', 'No: the side of the bowl still hides the coin as before.') },
-          { text: q('Thấy lại đồng xu, dù con và cái bát không dịch chuyển.', 'Yes, the coin comes into view, though you and the bowl have not moved.') },
-          { text: q('Không thấy, vì nước làm ánh sáng yếu đi nên đồng xu càng khuất.', 'No: water weakens the light, so the coin is even harder to see.') }
+          { text: q('Không, vì thành bát vẫn che đồng xu như cũ', 'No, the side of the bowl still hides the coin') },
+          { text: q('Có, dù mắt con và cái bát vẫn đứng yên', 'Yes, though your eye and the bowl stay still') },
+          { text: q('Không, vì nước làm đồng xu mờ hẳn đi', 'No, because the water makes the coin too faint') }
         ],
         answer: 1,
-        reveal: q('Đồng xu hiện ra. Ánh sáng từ đồng xu đi lên, tới mặt nước thì gãy khúc, ngả thấp xuống, vượt qua miệng bát rồi vào mắt con. Mắt tưởng ánh sáng đi thẳng, nên thấy đồng xu như nổi cao lên. Tia sáng gãy khúc ở mặt nước như vậy gọi là **hiện tượng khúc xạ ánh sáng**.',
-          'The coin appears. Light from the coin travels up, bends at the water surface, tilts lower, clears the rim and enters your eye. Your eye assumes light travels straight, so the coin seems to be lifted up. A ray bending at the water surface like this is called **refraction of light**.')
+        reveal: q('Đồng xu hiện ra. Ánh sáng từ đồng xu lên tới mặt nước thì gãy khúc, ngả thấp xuống, vượt qua miệng bát rồi vào mắt con. Tia sáng gãy khúc như vậy gọi là **khúc xạ ánh sáng**.',
+          'The coin comes into view. Light from the coin bends at the water surface, tilts lower, clears the rim and enters your eye. This bending is called **refraction of light**.')
       },
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: q('Bàn tia sáng: không khí ở trên, nước hoặc thuỷ tinh ở dưới. Nét đứt dọc là **pháp tuyến**. Con bấm nút để đổi góc tới, đổi môi trường và đổi chiều ánh sáng, rồi so sánh góc tới i với góc khúc xạ r.',
-          'The ray table: air on top, water or glass below. The dashed upright line is the **normal**. Press the buttons to change the angle of incidence, the material and the direction of the light, then compare the angle of incidence i with the angle of refraction r.'),
+        intro: q('Không khí ở trên, nước hoặc thuỷ tinh ở dưới. Nét đứt dọc là **pháp tuyến**. Góc tới i và góc khúc xạ r đều đo từ nét này. Con chọn một trường hợp, đoán, rồi xem tia sáng. Chỉ lần đoán đầu được tính.',
+          'Air is above, water or glass below. The dashed upright line is the **normal**. The angle of incidence i and the angle of refraction r are both measured from it. Pick a case, guess, then see the ray. Only the first guess counts.'),
         widget: 'p9-refraction/ray-table',
         tasks: [
-          { id: 'less', auto: true, text: q('Chiếu từ không khí vào nước. Thử ít nhất ba góc tới khác nhau. Góc khúc xạ r lớn hơn hay nhỏ hơn góc tới i?', 'Shine from air into water. Try at least three different angles of incidence. Is r bigger or smaller than i?') },
-          { id: 'zero', auto: true, text: q('Đưa góc tới về 0°, tức là chiếu vuông góc với mặt nước. Tia sáng có bị gãy không?', 'Bring the angle of incidence down to 0°, shining at right angles to the water. Does the ray bend?') },
-          { id: 'glass', auto: true, text: q('Đổi nước thành thuỷ tinh, giữ nguyên góc tới. Tia khúc xạ lệch lại gần pháp tuyến nhiều hơn hay ít hơn?', 'Swap the water for glass, keeping the same angle of incidence. Does the refracted ray bend more or less towards the normal?') },
-          { id: 'reverse', auto: true, text: q('Đổi chiều cho ánh sáng đi từ dưới ra không khí. Bây giờ r lớn hơn hay nhỏ hơn i?', 'Reverse the light so it goes from below out into air. Is r bigger or smaller than i now?') },
-          { id: 'tir', auto: true, text: q('Vẫn cho ánh sáng đi từ dưới ra, con tăng góc tới thật lớn. Tới một lúc tia khúc xạ biến mất. Con ghi lại góc tới lúc đó.', 'Still going from below, make the angle of incidence very large. At some point the refracted ray disappears. Note the angle when that happens.') }
+          { id: 'less', auto: true, text: q('Phần **Đi xuống**: đoán đúng ngay lần đầu 4 trường hợp. Khi chiếu xiên, r lớn hơn hay nhỏ hơn i?', '**Going down**: get 4 cases right on the first guess. At a slant, is r larger or smaller than i?') },
+          { id: 'zero', auto: true, text: q('Vẫn phần **Đi xuống**: trong các trường hợp đúng có đủ số 2 và số 5, hai lần chiếu vuông góc.', 'Still **Going down**: your right cases include 2 and 5, the two with light at right angles.') },
+          { id: 'glass', auto: true, text: q('Vẫn phần **Đi xuống**: trong các trường hợp đúng có đủ số 3 và số 6, hai lần chiếu xiên vào thuỷ tinh.', 'Still **Going down**: your right cases include 3 and 6, the two with light slanting into glass.') },
+          { id: 'reverse', auto: true, text: q('Phần **Đi lên**: đoán đúng ngay lần đầu 4 trường hợp. Bây giờ r lớn hơn hay nhỏ hơn i?', '**Going up**: get 4 cases right on the first guess. Is r larger or smaller than i now?') },
+          { id: 'tir', auto: true, text: q('Vẫn phần **Đi lên**: trong các trường hợp đúng có đủ số 2 và số 5. Hai lần đó có gì lạ?', 'Still **Going up**: your right cases include 2 and 5. What is strange about those two?') }
         ],
         phet: {
           sim: 'bending-light', locale: 'vi',
@@ -394,103 +273,103 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: q('Ở lớp 7, con đã biết ánh sáng đi thẳng trong không khí và bị hắt lại ở mặt gương. Bài này xem điều gì xảy ra khi ánh sáng **đi qua** mặt nước.',
-            'In grade 7 you learned that light travels straight in air and bounces off a mirror. This lesson looks at what happens when light **goes through** a water surface.') },
           { type: 'chain', title: q('Ánh sáng đi qua mặt nước', 'Light crossing a water surface'), items: [
             { svg: picAir, alt: q('Đèn pin chiếu một tia sáng thẳng tới bức tường.', 'A torch shines a straight ray onto a wall.'),
-              text: q('Trong không khí, ánh sáng đi theo đường thẳng. Con đã học điều này ở lớp 7.', 'In air, light travels in a straight line. You learned this in grade 7.') },
-            { svg: picBend, alt: q('Đèn pin chiếu xiên xuống mặt nước. Tia sáng gãy khúc tại mặt nước; nét đứt xám chỉ đường tia sẽ đi nếu không gãy.', 'A torch shines at a slant onto water. The ray bends at the surface; a grey dashed line shows where it would go if it did not bend.'),
-              text: q('Chiếu xiên từ không khí vào nước, tia sáng **gãy khúc** ngay tại mặt nước, rồi lại đi thẳng trong nước.', 'Shining at a slant from air into water, the ray **bends** right at the surface, then goes straight again in the water.') },
-            { svg: picPerp, alt: q('Đèn pin chiếu thẳng đứng xuống nước. Tia sáng đi thẳng, không gãy: góc tới 0°, góc khúc xạ 0°.', 'A torch shines straight down into water. The ray goes straight on: angle of incidence 0°, angle of refraction 0°.'),
-              text: q('Tia gãy khúc ở mặt phân cách gọi là **hiện tượng khúc xạ ánh sáng**. Chiếu vuông góc thì tia đi thẳng, không gãy.', 'A ray bending at the boundary is called **refraction of light**. Shine straight in, at right angles, and the ray does not bend.') }
+              text: q('Trong không khí, ánh sáng đi theo đường thẳng, như con đã học ở lớp 7.', 'In air, light travels in a straight line, as you learned in grade 7.') },
+            { svg: picBend, alt: q('Đèn pin chiếu xiên xuống mặt nước. Tia sáng gãy khúc tại mặt nước; nét đứt xám chỉ đường đi nếu không gãy.', 'A torch shines at a slant onto water. The ray bends at the surface; a grey dashed line shows the way without bending.'),
+              text: q('Chiếu xiên vào nước, tia sáng **gãy khúc** ngay tại mặt nước rồi lại đi thẳng. Đó là **khúc xạ ánh sáng**.', 'Shining at a slant into water, the ray **bends** right at the surface, then goes straight again. This is **refraction of light**.') },
+            { svg: picPerp, alt: q('Đèn pin chiếu thẳng đứng xuống nước. Tia sáng đi thẳng: góc tới 0°, góc khúc xạ 0°.', 'A torch shines straight down into water. The ray goes straight on: angle of incidence 0°, angle of refraction 0°.'),
+              text: q('Chiếu vuông góc với mặt nước thì tia sáng đi thẳng, không gãy.', 'When the light comes in at right angles to the surface, the ray does not bend.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**"Ánh sáng lúc nào cũng đi thẳng."** Điều này chỉ đúng khi ánh sáng đi trong một môi trường trong suốt và đồng tính, như không khí hay nước. Đi xiên qua mặt phân cách thì tia bị gãy.',
-            '**"Light always goes in a straight line."** That is only true inside one clear, uniform material such as air or water. Crossing a boundary at a slant, the ray bends.') },
+          { type: 'callout', kind: 'myth', text: q('**“Ánh sáng lúc nào cũng đi thẳng.”** Chỉ đúng trong một chất trong suốt và đồng đều. Đi xiên sang chất khác, tia có thể gãy.',
+            '**“Light always goes straight.”** That holds only inside one clear, uniform material. Crossing into another at a slant, the ray can bend.') },
           { type: 'chain', title: q('Gọi tên và đo góc', 'Names and angles'), items: [
             { svg: picNames, alt: q('Tia tới màu đỏ gặp mặt nước tại điểm tới I. Pháp tuyến nét đứt vuông góc với mặt nước. Tia khúc xạ màu xanh đi xuống trong nước.', 'A red incident ray meets the water at the point of incidence I. The dashed normal is at right angles to the surface. The blue refracted ray goes down into the water.'),
-              text: q('Tia tới gặp mặt phân cách tại **điểm tới I**, đi tiếp thành **tia khúc xạ**. **Pháp tuyến** vuông góc với mặt phân cách.', 'The incident ray meets the boundary at the **point of incidence I** and goes on as the **refracted ray**. The **normal** is at right angles to the boundary.') },
+              text: q('**Tia tới** gặp mặt nước tại **điểm tới I** rồi thành **tia khúc xạ**. **Pháp tuyến** qua I, vuông góc với mặt nước.', 'The **incident ray** meets the water at the **point of incidence I** and becomes the **refracted ray**. The **normal** is perpendicular to the surface at I.') },
             { svg: picAngles, alt: q('Góc i giữa tia tới và pháp tuyến bằng 45°. Góc r giữa tia khúc xạ và pháp tuyến khoảng 32°.', 'Angle i between the incident ray and the normal is 45°. Angle r between the refracted ray and the normal is about 32°.'),
               text: q('**Góc tới** i nằm giữa tia tới và pháp tuyến. **Góc khúc xạ** r nằm giữa tia khúc xạ và pháp tuyến.', 'The **angle of incidence** i is between the incident ray and the normal. The **angle of refraction** r is between the refracted ray and the normal.') },
-            { svg: picCompare, alt: q('Ba tia tới 20°, 45°, 70° cho ba tia khúc xạ khoảng 15°, 32°, 45°, đều gần pháp tuyến hơn tia tới.', 'Incident rays at 20°, 45° and 70° give refracted rays at about 15°, 32° and 45°, all closer to the normal.'),
-              text: q('Từ không khí vào nước, r luôn nhỏ hơn i, tia khúc xạ lệch gần pháp tuyến. i tăng thì r cũng tăng.', 'From air into water, r is always smaller than i: the refracted ray bends towards the normal. When i grows, r grows too.') },
-            { svg: picReverse, alt: q('Tia sáng đi từ nước ra không khí với góc tới khoảng 32°, ló ra với góc khúc xạ 45°, lệch xa pháp tuyến.', 'A ray goes from water into air with an angle of incidence of about 32° and leaves at 45°, bending away from the normal.'),
-              text: q('Cho ánh sáng đi ngược từ nước ra không khí, tia đi đúng đường cũ. Lúc này r lớn hơn i.', 'Send the light back from water into air and it follows the same path. Now r is bigger than i.') }
+            { svg: picCompare, alt: q('Ba tia tới 20°, 45°, 70° cho ba tia khúc xạ khoảng 15°, 32°, 45°.', 'Incident rays at 20°, 45° and 70° give refracted rays at about 15°, 32° and 45°.'),
+              text: q('Chiếu xiên từ không khí vào nước, r luôn nhỏ hơn i: tia lệch gần pháp tuyến. i tăng thì r cũng tăng.', 'Slanting from air into water, r is always smaller than i: the ray bends toward the normal. When i grows, r grows too.') },
+            { svg: picReverse, alt: q('Tia sáng đi từ nước ra không khí với góc tới khoảng 32°, ló ra với góc khúc xạ 45°.', 'A ray goes from water into air with an angle of incidence of about 32° and leaves at 45°.'),
+              text: q('Chiếu ngược từ nước ra, ánh sáng theo đúng đường cũ. Lúc này r lớn hơn i: tia lệch xa pháp tuyến.', 'Send the light back out of the water and it follows the same path. Now r is larger than i: away from the normal.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**"Góc tới là góc giữa tia sáng và mặt nước."** Sai. Góc tới và góc khúc xạ đều đo từ **pháp tuyến**. Góc với mặt nước cộng với góc tới luôn bằng 90°.',
-            '**"The angle of incidence is between the ray and the water surface."** Wrong. Both angles are measured from the **normal**. The angle with the surface plus the angle of incidence always make 90°.') },
+          { type: 'callout', kind: 'myth', text: q('**“Góc tới là góc giữa tia sáng và mặt nước.”** Không phải. Cả i và r đều đo từ **pháp tuyến**.',
+            '**“The angle of incidence is between the ray and the water surface.”** It is not. Both i and r are measured from the **normal**.') },
           { type: 'check', question: { id: 'c-surface', type: 'mcq',
             figure: { svg: figSurface, alt: q('Tia sáng chiếu xuống mặt nước, hợp với mặt nước một góc 50° (cung xám). Góc tới i chưa biết.', 'A ray strikes the water making 50° with the surface (grey arc). The angle of incidence i is unknown.') },
             prompt: q('Tia sáng hợp với mặt nước một góc 50°. Góc tới i bằng bao nhiêu?', 'A ray makes 50° with the water surface. What is the angle of incidence i?'),
             options: [
-              { text: q('40°', '40°'), correct: true, feedback: q('Góc tới đo từ pháp tuyến, mà pháp tuyến vuông góc với mặt nước, nên i = 90° − 50° = 40°.', 'The angle of incidence is measured from the normal, which is at right angles to the surface: i = 90° − 50° = 40°.') },
-              { text: q('50°', '50°'), feedback: q('50° là góc với mặt nước. Góc tới phải đo từ pháp tuyến (nét đứt dọc).', '50° is the angle with the surface. The angle of incidence is measured from the normal (the dashed upright line).') },
-              { text: q('≈ 29°', '≈ 29°'), feedback: q('Khoảng 29° là góc khúc xạ r trong nước. Đề hỏi góc tới i ở phía không khí.', 'About 29° is the angle of refraction r in the water. The question asks for the angle of incidence i, on the air side.') }
+              o('40°', '40°', 'Pháp tuyến vuông góc với mặt nước, nên i = 90° − 50° = 40°.', 'The normal is at right angles to the surface, so i = 90° − 50° = 40°.', true),
+              o('50°', '50°', '50° là góc với mặt nước. Con tìm pháp tuyến trong hình rồi đo lại từ đó.', '50° is the angle with the surface. Find the normal in the picture and measure from there.'),
+              o('29°', '29°', 'Con đang tìm góc ở phía trong nước. Góc tới nằm ở phía không khí.', 'That is the angle on the water side. The angle of incidence is on the air side.')
             ],
-            explain: q('Luôn tìm pháp tuyến trước, rồi mới đo góc tới và góc khúc xạ.', 'Always find the normal first, then measure the angles of incidence and refraction.') } },
+            explain: q('Con tìm pháp tuyến trước, rồi mới đo góc.', 'Find the normal first, then measure the angle.') } },
           { type: 'chain', title: q('Vì sao tia sáng bị gãy?', 'Why does the ray bend?'), items: [
-            { svg: picSpeed, alt: q('Ba thanh dài theo tỉ lệ: tốc độ ánh sáng trong không khí khoảng 300 000 km/s, trong nước khoảng 225 000 km/s, trong thuỷ tinh khoảng 200 000 km/s.', 'Three bars to scale: light travels at about 300,000 km/s in air, 225,000 km/s in water and 200,000 km/s in glass.'),
-              text: q('Ánh sáng đi trong nước và thuỷ tinh chậm hơn trong không khí. Tốc độ thay đổi ngay ở mặt phân cách.', 'Light travels more slowly in water and glass than in air. The speed changes right at the boundary.') },
-            { svg: picCart, alt: q('Xe đồ chơi lăn xiên từ sàn nhẵn vào thảm. Bánh bên trái chạm thảm trước, chậm lại, nên xe quay về phía pháp tuyến.', 'A toy cart rolls at a slant from a smooth floor onto a carpet. The left wheel reaches the carpet first and slows down, so the cart turns towards the normal.'),
-              text: q('Giống xe đồ chơi lăn xiên từ sàn nhẵn vào thảm, bánh chạm thảm trước chậm lại nên xe đổi hướng.', 'Like a toy cart rolling at a slant from a smooth floor onto a carpet: the wheel that reaches the carpet first slows down, so the cart turns.') },
-            { svg: picIndex, alt: q('Công thức n = c / v. Không khí n khoảng 1, nước khoảng 1,33, thuỷ tinh khoảng 1,5.', 'The formula n = c / v. Air n is about 1, water about 1.33, glass about 1.5.'),
-              text: q('**Chiết suất** n = c/v cho biết ánh sáng chậm đi mấy lần. n càng lớn, tia càng lệch gần pháp tuyến.', 'The **refractive index** n = c/v tells how many times slower light goes. The bigger n, the more the ray bends towards the normal.') },
+            { svg: picSpeed, alt: q('Ba thanh dài theo tỉ lệ: ánh sáng đi trong không khí khoảng 300 000 km/s, trong nước khoảng 225 000 km/s, trong thuỷ tinh khoảng 197 000 km/s.', 'Three bars to scale: light travels at about 300,000 km/s in air, 225,000 km/s in water and 197,000 km/s in glass.'),
+              text: q('Ánh sáng đi trong nước và thuỷ tinh chậm hơn trong không khí. Tốc độ đổi ngay ở mặt phân cách.', 'Light travels more slowly in water and glass than in air. The speed changes right at the boundary.') },
+            { svg: picCart, alt: q('Xe đồ chơi lăn xiên từ sàn vào thảm. Bánh chạm thảm trước chậm lại, nên xe quay về phía pháp tuyến.', 'A toy cart rolls at a slant from the floor onto a carpet. The wheel that touches the carpet first slows down, so the cart turns toward the normal.'),
+              text: q('Giống chiếc xe lăn xiên vào thảm. Bánh chạm thảm trước chậm lại trước, nên xe đổi hướng.', 'It is like a cart rolling at a slant onto a carpet. The wheel that touches first slows down first, so the cart turns.') },
+            { svg: picIndex, alt: q('Công thức n = c / v. Không khí n khoảng 1, nước khoảng 1,33, thuỷ tinh khoảng 1,52.', 'The formula n = c / v. Air n is about 1, water about 1.33, glass about 1.52.'),
+              text: q('**Chiết suất** n = c / v, với c là tốc độ ánh sáng trong chân không, v là tốc độ trong chất đó.', 'The **refractive index** is n = c / v: c is the speed of light in a vacuum, v its speed in the material.') },
             { svg: picRatio, alt: q('Bảng: góc tới 20°, 45°, 70° cho góc khúc xạ 14,9°, 32,1°, 45,0°; sin i / sin r đều bằng 1,33.', 'Table: angles of incidence 20°, 45°, 70° give angles of refraction 14.9°, 32.1°, 45.0°; sin i / sin r is 1.33 every time.'),
-              text: q('Ở bàn tia sáng, đổi góc tới mấy lần thì sin i / sin r vẫn ≈ 1,33, đúng chiết suất của nước.', 'On the ray table, however often you change the angle, sin i / sin r stays about 1.33, the refractive index of water.') },
-            { svg: picLaw, alt: q('Tia tới, pháp tuyến và tia khúc xạ với góc i, r; bên cạnh là công thức sin i chia sin r bằng n, khi ánh sáng đi từ không khí vào môi trường có chiết suất n.', 'An incident ray, the normal and a refracted ray with angles i and r; next to them, sin i over sin r equals n, for light going from air into a material of index n.'),
-              text: q('**Định luật khúc xạ**: tia khúc xạ nằm trong mặt phẳng tới, bên kia pháp tuyến; sin i / sin r không đổi.', '**Law of refraction**: the refracted ray lies in the plane of incidence, on the other side of the normal; sin i / sin r stays the same.') }
+              text: q('Từ không khí vào nước, dù góc tới nào thì sin i / sin r cũng ≈ 1,33, bằng chiết suất của nước.', 'From air into water, sin i / sin r stays about 1.33 for every angle. That is the refractive index of water.') },
+            { svg: picLaw, alt: q('Tia tới, pháp tuyến và tia khúc xạ; bên cạnh là công thức sin i chia sin r bằng n, khi ánh sáng đi từ không khí vào chất có chiết suất n.', 'An incident ray, the normal and a refracted ray; next to them, sin i over sin r equals n, for light going from air into a material of index n.'),
+              text: q('**Định luật khúc xạ**: tia khúc xạ nằm trong mặt phẳng tới, ở bên kia pháp tuyến; sin i / sin r không đổi.', '**Law of refraction**: the refracted ray is in the plane of incidence, across the normal from the incident ray; sin i / sin r is constant.') },
+            { svg: picRelative, alt: q('Tia sáng đi từ chất có chiết suất n1 sang chất có chiết suất n2. Công thức sin i chia sin r bằng n2 chia n1.', 'A ray goes from a material of index n1 into one of index n2. The formula: sin i over sin r equals n2 over n1.'),
+              text: q('Tổng quát, sin i / sin r = n2 / n1, gọi là **chiết suất tỉ đối**. n2 > n1: lệch gần pháp tuyến.', 'In general, sin i / sin r = n2 / n1, the **relative index**. If n2 > n1, the ray bends toward the normal.') }
           ] },
-          { type: 'callout', kind: 'model', text: q('Xe đồ chơi chỉ là hình ảnh so sánh, ánh sáng không có bánh xe. Chiết suất ở đây đã làm tròn: không khí ≈ 1, nước ≈ 1,33, thuỷ tinh ≈ 1,5 (tuỳ loại thuỷ tinh).',
-            'The toy cart is only a comparison: light has no wheels. The indices here are rounded: air ≈ 1, water ≈ 1.33, glass ≈ 1.5 (it depends on the kind of glass).') },
+          { type: 'callout', kind: 'model', text: q('Xe đồ chơi chỉ là hình ảnh so sánh. Chiết suất ở đây đã làm tròn, và mỗi loại thuỷ tinh có một chiết suất khác nhau.',
+            'The toy cart is only a comparison. The indices here are rounded, and each kind of glass has its own index.') },
           { type: 'check', question: { id: 'c-glass', type: 'mcq',
-            prompt: q('Tia sáng đi từ không khí vào thuỷ tinh (n = 1,5) với góc tới 30°. Góc khúc xạ gần nhất với số nào?', 'A ray goes from air into glass (n = 1.5) with an angle of incidence of 30°. Which is closest to the angle of refraction?'),
+            prompt: q('Tia sáng đi từ không khí vào một loại thuỷ tinh nặng có n = 1,66, góc tới 64°. Góc khúc xạ gần nhất với số nào? Cho sin 64° ≈ 0,9.', 'A ray goes from air into a heavy glass with n = 1.66, angle of incidence 64°. Which is closest to the angle of refraction? Use sin 64° ≈ 0.9.'),
             options: [
-              { text: q('19°', '19°'), correct: true, feedback: q('sin r = sin 30° : 1,5 = 0,5 : 1,5 ≈ 0,33, nên r ≈ 19°. Vào thuỷ tinh thì r < i.', 'sin r = sin 30° / 1.5 = 0.5 / 1.5 ≈ 0.33, so r ≈ 19°. Going into glass, r < i.') },
-              { text: q('30°', '30°'), feedback: q('30° là khi tia không gãy. Chỉ chiếu vuông góc (i = 0°) thì tia mới không gãy.', '30° would mean no bending. A ray goes straight on only when it comes in at right angles (i = 0°).') },
-              { text: q('49°', '49°'), feedback: q('49° lớn hơn góc tới, tức là tia lệch xa pháp tuyến. Điều đó xảy ra khi đi từ thuỷ tinh ra không khí, không phải đi vào.', '49° is bigger than i, so the ray would bend away from the normal. That happens going OUT of glass into air, not in.') }
+              o('33°', '33°', 'sin r = 0,9 : 1,66 ≈ 0,54, bấm máy được r ≈ 33°.', 'sin r = 0.9 / 1.66 ≈ 0.54, and the calculator gives r ≈ 33°.', true),
+              o('39°', '39°', 'Con đã lấy 64° chia cho 1,66. Định luật nói về sin của góc, không phải số đo góc.', 'You divided 64° by 1.66. The law is about the sines of the angles, not the angles themselves.'),
+              o('64°', '64°', 'Góc giữ nguyên nghĩa là tia không gãy. Ở đây tia đi xiên và tốc độ ánh sáng có thay đổi.', 'An unchanged angle means no bending. Here the ray is slanted and the speed of light changes.')
             ],
-            explain: q('Từ không khí vào môi trường có chiết suất n: sin r = sin i : n, nên r luôn nhỏ hơn i.', 'From air into a material of index n: sin r = sin i / n, so r is always smaller than i.') } },
-          { type: 'chain', title: q('Đồng xu "nổi lên", đũa "gãy"', 'A coin that "rises", a chopstick that "bends"'), items: [
+            explain: q('Từ không khí vào chất có chiết suất n: sin r = sin i : n. Tìm sin r trước, rồi mới tìm r.', 'From air into a material of index n: sin r = sin i / n. Find sin r first, then r.') } },
+          { type: 'chain', title: q('Đồng xu “nổi lên”, đũa “gãy”', 'A coin that “rises”, a chopstick that “breaks”'), items: [
             { svg: picCoinRay, alt: q('Bát đầy nước. Tia sáng từ đồng xu đi lên, tới mặt nước thì lệch xa pháp tuyến, vượt qua miệng bát và vào mắt.', 'A bowl full of water. A ray from the coin travels up, bends away from the normal at the surface, clears the rim and enters the eye.'),
-              text: q('Ánh sáng từ đồng xu đi lên. Ra khỏi mặt nước, tia lệch xa pháp tuyến, vượt qua miệng bát rồi vào mắt.', 'Light from the coin travels up. Leaving the water it bends away from the normal, clears the rim and enters the eye.') },
-            { svg: picCoinImage, alt: q('Đường kéo dài nét đứt của tia vào mắt đi ngược vào trong nước, tới ảnh của đồng xu nằm cao hơn đồng xu thật.', 'The dashed backward extension of the ray into the eye goes back into the water, to the image of the coin, higher than the real coin.'),
-              text: q('Mắt tưởng ánh sáng luôn đi thẳng nên lần ngược theo nét đứt, thấy đồng xu ở chỗ cao hơn chỗ thật.', 'The eye assumes light always goes straight, so it traces back along the dashed line and sees the coin higher than it really is.') },
-            { svg: picStick, alt: q('Chiếc đũa cắm xiên vào bể nước. Phần đũa trong nước trông cao lên so với chỗ thật (nét mờ), nên đũa trông như gãy ở mặt nước.', 'A chopstick dipped at a slant into a tank of water. The part under water looks higher than where it really is (faint), so the chopstick looks bent at the surface.'),
-              text: q('Mọi điểm của phần đũa trong nước đều trông cao lên. Vì thế đũa trông như gãy ở mặt nước.', 'Every point of the part under water looks higher. So the chopstick looks bent at the surface.') },
-            { svg: picPool, alt: q('Bể nước sâu 2 m. Nhìn thẳng từ trên xuống, đáy bể trông chỉ sâu khoảng 1,5 m.', 'A pool 2 m deep. Looking straight down, the bottom seems only about 1.5 m deep.'),
-              text: q('Nhìn thẳng xuống, đáy bể sâu 2 m trông chỉ sâu khoảng 1,5 m, vì 2 : 1,33 ≈ 1,5.', 'Looking straight down, a pool 2 m deep looks only about 1.5 m deep, because 2 / 1.33 ≈ 1.5.') }
+              text: q('Ánh sáng từ đồng xu ra khỏi nước thì lệch xa pháp tuyến, vượt qua miệng bát rồi vào mắt.', 'Leaving the water, light from the coin bends away from the normal, clears the rim and enters the eye.') },
+            { svg: picCoinImage, alt: q('Nét đứt kéo dài ngược tia vào mắt, đi tới ảnh của đồng xu nằm cao hơn đồng xu thật.', 'A dashed line carries the ray into the eye backward, to the image of the coin, higher than the real coin.'),
+              text: q('Mắt lần ngược theo đường thẳng, nên thấy đồng xu ở chỗ cao hơn chỗ thật.', 'The eye traces back along a straight line, so it sees the coin higher than it really is.') },
+            { svg: picStick, alt: q('Chiếc đũa cắm xiên vào bể nước. Phần dưới nước trông cao hơn chỗ thật (nét mờ), nên đũa trông như gãy ở mặt nước.', 'A chopstick slants into a tank of water. The part under water looks higher than where it really is (faint), so the chopstick looks broken at the surface.'),
+              text: q('Mọi điểm của phần đũa dưới nước đều trông cao lên, nên đũa trông như gãy ở mặt nước.', 'Every point under water looks higher, so the chopstick looks broken at the surface.') },
+            { svg: picDepth, alt: q('Chậu nước sâu 12 cm. Nhìn thẳng từ trên xuống, đáy chậu trông chỉ sâu khoảng 9 cm.', 'A basin of water 12 cm deep. From straight above, the bottom looks only about 9 cm deep.'),
+              text: q('Nhìn thẳng từ trên xuống, độ sâu trông thấy = độ sâu thật : n. Chậu nước 12 cm trông chỉ khoảng 9 cm.', 'From straight above, the depth you see = the real depth / n. A 12 cm basin of water looks only about 9 cm deep.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**"Cái đũa bị nước làm gãy thật."** Rút đũa ra thì đũa vẫn thẳng. Chỉ có ánh sáng từ phần đũa trong nước bị gãy khúc ở mặt nước, nên mắt thấy đũa gãy.',
-            '**"The water really bends the chopstick."** Pull it out and it is still straight. Only the light from the underwater part bends at the surface, so the eye sees a bent chopstick.') },
-          { type: 'callout', kind: 'warning', text: q('Làm thí nghiệm cùng bố mẹ. Dùng **đèn pin**, không dùng bút laser. Không chiếu đèn vào mắt ai. Lau khô nước đổ ra sàn để khỏi trơn ngã.',
-            'Do the experiments with a parent. Use a **torch**, not a laser pointer. Never shine light into anyone\'s eyes. Wipe up spilt water so nobody slips.') }
+          { type: 'callout', kind: 'myth', text: q('**“Nước làm cái đũa gãy thật.”** Rút ra thì đũa vẫn thẳng. Chỉ có ánh sáng gãy khúc ở mặt nước.',
+            '**“The water really breaks the chopstick.”** Pull it out and it is still straight. Only the light bends at the surface.') },
+          { type: 'callout', kind: 'warning', text: q('Nước luôn sâu hơn con thấy. Đừng nhìn đáy mà đoán nông rồi nhảy xuống. Không chiếu đèn pin hay bút laser vào mắt ai.',
+            'Water is always deeper than it looks. Never judge it shallow by eye and jump in. Never shine a torch or a laser pointer into anyone’s eyes.') }
         ]
       },
 
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: figMap,
-          alt: q('Sơ đồ: ở giữa là Khúc xạ ánh sáng với n = c/v và sin i / sin r. Bốn nhánh: từ không khí vào nước r nhỏ hơn i; từ nước ra không khí r lớn hơn i; chiếu vuông góc thì không gãy; ảnh của đồng xu trong nước nằm cao hơn đồng xu thật.',
-            'Diagram: Refraction of light in the centre with n = c/v and sin i / sin r. Four branches: from air into water r is smaller than i; from water into air r is bigger than i; straight in there is no bending; the image of a coin under water is higher than the real coin.'),
-          caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
+          alt: q('Sơ đồ bắt đầu từ câu hỏi: tia sáng gãy về phía nào? So chiết suất hai bên, sin i / sin r = n2 / n1. Nếu n2 lớn hơn n1 thì r < i, gần pháp tuyến. Nếu n2 nhỏ hơn n1 thì r > i, xa pháp tuyến. Chiếu vuông góc thì không gãy. Ánh sáng từ nước ra không khí tới mắt nên ảnh đồng xu cao hơn đồng xu thật.',
+            'The map starts from a question: which way does the ray bend? Compare the two indices, sin i / sin r = n2 / n1. If n2 is larger than n1, r < i, toward the normal. If n2 is smaller than n1, r > i, away from the normal. Straight in: no bending. Light goes from water into air to the eye, so the image of the coin is above the real coin.'),
+          caption: q('Đọc từ trên xuống: so chiết suất hai bên trước, rồi mới biết tia gãy về phía nào.', 'Read from the top: compare the two indices first, then you know which way the ray bends.') },
         keyPoints: [
           { svg: picBend, alt: q('Tia sáng gãy khúc tại mặt nước.', 'A ray bends at the water surface.'),
-            text: q('Đi xiên qua mặt phân cách, tia sáng bị gãy, đó là khúc xạ.', 'Crossing a boundary at a slant, a ray bends: that is refraction.') },
+            text: q('Đi xiên sang chất khác, tia sáng gãy khúc ở mặt phân cách.', 'Slanting into another material, a ray bends at the boundary.') },
           { svg: picAngles, alt: q('Góc i và góc r đo từ pháp tuyến.', 'Angles i and r are measured from the normal.'),
             text: q('Góc tới i và góc khúc xạ r đều đo từ pháp tuyến.', 'Both i and r are measured from the normal.') },
           { svg: picCompare, alt: q('Ba tia từ không khí vào nước, tia khúc xạ gần pháp tuyến hơn.', 'Three rays from air into water; the refracted rays are closer to the normal.'),
             text: q('Không khí vào nước: r < i. Nước ra không khí: r > i.', 'Air into water: r < i. Water into air: r > i.') },
           { svg: picPerp, alt: q('Tia chiếu vuông góc đi thẳng.', 'A ray coming straight in goes straight on.'),
-            text: q('Chiếu vuông góc (i = 0°) thì tia đi thẳng, không gãy.', 'Straight in (i = 0°): the ray does not bend.') },
+            text: q('Chiếu vuông góc thì tia không gãy.', 'Straight in, the ray does not bend.') },
           { svg: picLaw, alt: q('Định luật khúc xạ: sin i / sin r = n.', 'The law of refraction: sin i / sin r = n.'),
-            text: q('n = c/v. Từ không khí vào: sin i / sin r = n.', 'n = c/v. From air: sin i / sin r = n.') },
+            text: q('Từ không khí: sin i / sin r = n = c / v.', 'From air: sin i / sin r = n = c / v.') },
           { svg: picCoinImage, alt: q('Ảnh của đồng xu cao hơn đồng xu thật.', 'The image of the coin is higher than the real coin.'),
-            text: q('Vật trong nước trông cao hơn chỗ thật, nên đũa trông như gãy.', 'Things under water look higher, so a chopstick looks bent.') }
+            text: q('Vật dưới nước trông cao hơn chỗ thật.', 'Things under water look higher than they are.') }
         ],
         links: [
-          { lesson: 'p7-reflection', note: q('Pháp tuyến và cách đo góc giống hệt bài phản xạ. Khác ở chỗ phản xạ thì góc phản xạ bằng góc tới, còn khúc xạ thì r khác i (trừ khi i = 0°).',
-            'The normal and the way we measure angles are exactly as in the reflection lesson. The difference: in reflection the two angles are equal, in refraction r differs from i (unless i = 0°).') },
-          { lesson: 'p7-light-shadow', note: q('Ánh sáng đi thẳng trong một môi trường đồng tính, như ở bài tia sáng và vùng tối. Tia sáng chỉ gãy khi đi xiên qua mặt phân cách.',
-            'Light travels straight inside one uniform material, as in the lesson on rays and shadows. It only bends when it crosses a boundary at a slant.') }
+          { lesson: 'p7-reflection', note: q('Pháp tuyến và cách đo góc giống hệt bài phản xạ. Khác ở chỗ góc phản xạ luôn bằng góc tới, còn khi khúc xạ, r thường khác i.',
+            'The normal and the way we measure angles are the same as in the reflection lesson. The difference: the angle of reflection always equals i, but in refraction r usually differs from i.') },
+          { lesson: 'p7-light-shadow', note: q('Trong một chất đồng đều, ánh sáng đi thẳng, như ở bài tia sáng và vùng tối. Tia chỉ gãy ở chỗ đổi chất.',
+            'Inside one uniform material light goes straight, as in the lesson on rays and shadows. It bends only where the material changes.') }
         ]
       },
 
@@ -498,155 +377,132 @@
       practice: {
         questions: [
           { id: 'p-measure', type: 'mcq', kind: 'find-error',
-            prompt: q('Chiếu đèn từ không khí vào nước với góc tới 45°. Minh đo góc giữa tia khúc xạ và **mặt nước** được 58°, rồi ghi "góc khúc xạ r = 58°". Minh sai ở đâu?',
-              'Light goes from air into water with an angle of incidence of 45°. Minh measures 58° between the refracted ray and the **water surface**, and writes "angle of refraction r = 58°". What is wrong?'),
+            figure: { svg: figTilt, alt: q('Mặt trên của khối thuỷ tinh nằm nghiêng. Tia tới và tia khúc xạ gặp nhau trên mặt đó. Nét đứt Minh kẻ thẳng đứng; góc i và góc r đều đo từ nét đứt.', 'The top face of the glass block is tilted. The incident and refracted rays meet on it. Minh’s dashed line is upright; angles i and r are measured from the dashed line.') },
+            prompt: q('Khối thuỷ tinh đặt nghiêng. Hai tia sáng vẽ đúng. Nét đứt là pháp tuyến do Minh kẻ, rồi Minh đánh dấu góc i và góc r. Minh sai ở đâu?', 'The glass block is tilted. The two rays are right. The dashed line is the normal Minh drew, and then Minh marked angles i and r. What is wrong?'),
             options: [
-              { text: q('Phải đo từ pháp tuyến, nên r = 90° − 58° = 32°', 'It must be measured from the normal: r = 90° − 58° = 32°'), correct: true,
-                feedback: q('Góc khúc xạ nằm giữa tia khúc xạ và pháp tuyến. Pháp tuyến vuông góc với mặt nước, nên r = 90° − 58° = 32°, nhỏ hơn 45° như bàn tia sáng cho thấy.', 'The angle of refraction is between the refracted ray and the normal. The normal is at right angles to the surface, so r = 90° − 58° = 32°, smaller than 45° as the ray table showed.') },
-              { text: q('Không sai, vì góc khúc xạ đo từ mặt nước là đúng cách', 'Nothing: measuring the angle of refraction from the surface is right'),
-                feedback: q('Nếu đo từ mặt nước thì r = 58° lớn hơn i = 45°, tức là tia lệch xa pháp tuyến. Nhưng từ không khí vào nước, tia luôn lệch lại gần pháp tuyến.', 'Measured from the surface, r = 58° would be bigger than i = 45°, bending away from the normal. But from air into water, the ray always bends towards the normal.') },
-              { text: q('Sai vì r phải bằng góc tới, giống như phản xạ: 45°', 'Wrong because r must equal i, as in reflection: 45°'),
-                feedback: q('Góc bằng nhau là luật của phản xạ. Khi khúc xạ, tia đổi hướng, nên r khác i (trừ khi i = 0°).', 'Equal angles is the law of reflection. In refraction the ray changes direction, so r differs from i (unless i = 0°).') }
+              o('Pháp tuyến phải vuông góc với mặt nghiêng', 'The normal must be perpendicular to the face', 'Pháp tuyến đi theo mặt phân cách, mặt nghiêng thì pháp tuyến cũng nghiêng.', 'The normal goes with the boundary: when the face tilts, the normal tilts too.', true),
+              o('Góc i phải đo từ mặt thuỷ tinh tới tia tới', 'Angle i must be measured from the glass face', 'Góc với mặt phân cách không phải là góc tới. Con xem lại góc tới nằm giữa hai đường nào.', 'The angle with the boundary is not the angle of incidence. Check which two lines it lies between.'),
+              o('Tia khúc xạ phải cùng phía nét đứt với tia tới', 'The refracted ray must stay on the incident side', 'Nếu cùng phía thì tia đã quay ngược lại. Con nhìn hai tia ở hình đồng xu trong bát.', 'On the same side the ray would turn back on itself. Look at the two rays of the coin in the bowl.')
             ],
-            explain: q('Góc tới và góc khúc xạ đều đo từ pháp tuyến. Góc với mặt nước = 90° − góc đo từ pháp tuyến.', 'Both angles are measured from the normal. The angle with the surface = 90° minus the angle from the normal.') },
+            explain: q('Con tìm mặt phân cách trước. Pháp tuyến luôn vuông góc với mặt đó, dù mặt nằm ngang, thẳng đứng hay nghiêng.', 'Find the boundary first. The normal is always at right angles to it, whether it is level, upright or tilted.') },
 
           { id: 'p-perp', type: 'mcq', kind: 'predict',
-            prompt: q('Con chiếu đèn pin thẳng đứng từ trên xuống mặt nước trong chậu, vuông góc với mặt nước. Tia sáng trong nước đi thế nào?', 'You shine a torch straight down onto the water in a basin, at right angles to the surface. How does the ray go in the water?'),
+            figure: { svg: figHalf, alt: q('Khối thuỷ tinh hình nửa đường tròn, tâm O nằm giữa mặt phẳng. Tia sáng từ không khí tới mặt cong, hướng đúng vào O. Trong thuỷ tinh có dấu hỏi.', 'A half-round glass block with centre O in the middle of the flat side. A ray in air reaches the curved face, aimed exactly at O. There is a question mark inside the glass.') },
+            prompt: q('Con chiếu một tia sáng vào mặt cong của khối thuỷ tinh nửa hình tròn, hướng đúng vào tâm O. Qua mặt cong, tia sáng đi thế nào?', 'You shine a ray at the curved face of a half-round glass block, aimed exactly at the centre O. How does the ray go after the curved face?'),
             options: [
-              { text: q('Đi thẳng xuống đáy, không đổi hướng', 'Straight down to the bottom, no change of direction'), correct: true,
-                feedback: q('Góc tới bằng 0° thì góc khúc xạ cũng bằng 0°. Ở bàn tia sáng, đưa góc tới về 0° thì tia không gãy.', 'With i = 0°, r = 0° too. On the ray table, at 0° the ray did not bend.') },
-              { text: q('Gãy lệch sang một bên, vì đi vào môi trường mới', 'It bends to one side, because it enters a new material'),
-                feedback: q('Vào môi trường mới thì tốc độ đổi, nhưng tia chỉ gãy khi đi xiên. Chiếu vuông góc thì cả "hai bánh xe" chạm thảm cùng lúc, nên không rẽ.', 'The speed changes, but the ray only bends when it comes in at a slant. Straight in, both "wheels" reach the carpet together, so there is no turn.') },
-              { text: q('Bị hắt ngược lên hết, không đi vào nước được', 'It all bounces back up and cannot enter the water'),
-                feedback: q('Chỉ một phần nhỏ ánh sáng bị phản xạ. Phần lớn vẫn đi vào nước, nên đáy chậu được chiếu sáng.', 'Only a little of the light is reflected. Most of it enters the water, which is why the bottom of the basin is lit.') }
+              o('Đi thẳng tiếp tới O', 'It goes straight to O', 'Bán kính vuông góc với đường tròn, nên tia này trùng với pháp tuyến và i = 0°.', 'A radius is at right angles to the circle, so this ray lies on the normal and i = 0°.', true),
+              o('Gãy lên phía trên O', 'It bends up, above O', 'Con thử kẻ pháp tuyến của mặt cong tại điểm tới, rồi đo góc tới xem được mấy độ.', 'Draw the normal of the curved face at the point of incidence, then measure the angle of incidence.'),
+              o('Gãy xuống phía dưới O', 'It bends down, below O', 'Vào thuỷ tinh, tia lệch gần pháp tuyến. Nhưng ở mặt cong, pháp tuyến tại điểm tới đi qua đâu?', 'Going into glass, a ray bends toward the normal. But where does the normal of the curved face go here?')
             ],
-            explain: q('Tia sáng chiếu vuông góc với mặt phân cách thì truyền thẳng, không bị khúc xạ.', 'A ray that meets the boundary at right angles goes straight on without refracting.') },
+            explain: q('Vì vậy trong phòng thí nghiệm người ta hay dùng khối nửa hình tròn: tia chỉ còn gãy ở mặt phẳng, dễ đo góc.', 'That is why school labs use a half-round block: the ray bends only at the flat side, which makes the angles easy to measure.') },
 
           { id: 'p-glass', type: 'mcq', kind: 'what-if',
-            prompt: q('Góc tới vẫn là 45°, nhưng con đổi nước (n = 1,33) thành thuỷ tinh (n = 1,5). Góc khúc xạ thay đổi thế nào?', 'The angle of incidence stays at 45°, but you swap the water (n = 1.33) for glass (n = 1.5). How does the angle of refraction change?'),
+            figure: { svg: figBlocks, alt: q('Hai khối trong suốt X và Y. Tia tới hai bên như nhau. Tia khúc xạ trong Y nằm gần pháp tuyến hơn trong X.', 'Two clear blocks X and Y with the same incident ray. The refracted ray in Y is closer to the normal than in X.') },
+            prompt: q('Hai khối trong suốt X và Y, cùng góc tới 50°. Trong X, r ≈ 35°. Thay X bằng Y thì r chỉ còn ≈ 27°. Ánh sáng đi trong Y so với trong X thế nào?', 'Two clear blocks X and Y, the same angle of incidence, 50°. In X, r ≈ 35°. With Y in place of X, r is only ≈ 27°. How fast is light in Y compared with X?'),
             options: [
-              { text: q('Nhỏ hơn: khoảng 28° thay vì 32°', 'Smaller: about 28° instead of 32°'), correct: true,
-                feedback: q('Thuỷ tinh có chiết suất lớn hơn, ánh sáng đi chậm hơn nữa, nên tia lệch gần pháp tuyến hơn: sin r = 0,707 : 1,5 ≈ 0,47, r ≈ 28°.', 'Glass has a bigger index and slows light more, so the ray bends closer to the normal: sin r = 0.707 / 1.5 ≈ 0.47, r ≈ 28°.') },
-              { text: q('Lớn hơn, vì thuỷ tinh đặc hơn nên đẩy tia ra xa', 'Bigger, because glass is denser and pushes the ray away'),
-                feedback: q('Chiết suất lớn hơn làm tia lệch **lại gần** pháp tuyến, không phải ra xa. Con thử ở bàn tia sáng, đổi sang thuỷ tinh sẽ thấy r giảm.', 'A bigger index bends the ray **towards** the normal, not away. Try it on the ray table: switch to glass and r goes down.') },
-              { text: q('Không đổi, vì góc tới vẫn là 45°', 'No change, because i is still 45°'),
-                feedback: q('Góc khúc xạ phụ thuộc cả góc tới lẫn chiết suất. Đổi môi trường là đổi n, nên r đổi.', 'The angle of refraction depends on both i and the index. A new material means a new n, so r changes.') }
+              o('Trong Y chậm hơn', 'It is slower in Y', 'r nhỏ hơn nên sin i / sin r lớn hơn, tức là n của Y lớn hơn. Mà n = c / v.', 'A smaller r gives a larger sin i / sin r, so Y has the larger n. And n = c / v.', true),
+              o('Trong Y nhanh hơn', 'It is faster in Y', 'Con so n của hai khối bằng sin i / sin r trước. Rồi xem trong n = c / v, n tăng thì v thế nào.', 'First compare the two values of n with sin i / sin r. Then see what happens to v in n = c / v when n grows.'),
+              o('Hai khối như nhau', 'It is the same in both', 'Góc tới như nhau nhưng góc khúc xạ khác nhau. Nếu tốc độ như nhau thì hai tia khúc xạ phải giống hệt.', 'The angles of incidence match but the angles of refraction do not. With equal speeds the two refracted rays would be identical.')
             ],
-            explain: q('Cùng góc tới, môi trường có chiết suất càng lớn thì góc khúc xạ càng nhỏ.', 'For the same angle of incidence, the bigger the index, the smaller the angle of refraction.') },
+            explain: q('Tia càng gãy gần pháp tuyến thì n càng lớn, ánh sáng trong chất đó đi càng chậm.', 'The closer the ray bends to the normal, the larger n is and the slower light travels in that material.') },
 
           { id: 'p-index', type: 'numeric', kind: 'compute',
-            prompt: q('Ánh sáng đi trong một loại thuỷ tinh với tốc độ khoảng 200 000 km/s. Trong chân không, tốc độ ánh sáng là c = 300 000 km/s. Chiết suất của loại thuỷ tinh này bằng bao nhiêu?',
-              'Light travels through a kind of glass at about 200,000 km/s. In a vacuum its speed is c = 300,000 km/s. What is the refractive index of this glass?'),
+            prompt: q('Giả sử trong cùng một khoảng thời gian rất ngắn, ánh sáng đi được 15 cm trong chân không, nhưng chỉ đi được 10 cm trong một loại nhựa trong. Chiết suất của loại nhựa này là bao nhiêu?',
+              'Suppose that in the same very short time, light travels 15 cm in a vacuum but only 10 cm in a clear plastic. What is the refractive index of this plastic?'),
             answer: 1.5, tolerance: 0.01,
             commonErrors: [
-              { value: 0.67, feedback: q('0,67 là v : c, con chia ngược rồi. Chiết suất n = c : v, luôn lớn hơn 1 vì ánh sáng trong môi trường đi chậm hơn trong chân không.', '0.67 is v / c, upside down. n = c / v, always more than 1, because light is slower in a material than in a vacuum.') },
-              { value: 100000, feedback: q('100 000 là hiệu hai tốc độ. Chiết suất phải là thương của c chia cho v.', '100,000 is the difference of the two speeds. The index is a quotient: c divided by v.') }
+              { value: 0.67, feedback: q('0,67 là v : c, con chia ngược rồi. Chiết suất của nhựa hay nước đều lớn hơn 1.', '0.67 is v / c, upside down. Plastics and water all have an index above 1.') },
+              { value: 5, feedback: q('5 là hiệu hai quãng đường. Chiết suất cho biết ánh sáng chậm đi mấy lần.', '5 is the difference of the two distances. The index tells how many times slower light goes.') }
             ],
-            wrongFeedback: q('Dùng n = c : v với c = 300 000 km/s và v = 200 000 km/s.', 'Use n = c / v with c = 300,000 km/s and v = 200,000 km/s.'),
-            explain: q('n = c : v = 300 000 : 200 000 = 1,5. Ánh sáng trong thuỷ tinh này chậm hơn trong chân không 1,5 lần.', 'n = c / v = 300,000 / 200,000 = 1.5. Light in this glass is 1.5 times slower than in a vacuum.') },
+            wrongFeedback: q('Cùng thời gian thì quãng đường tỉ lệ với tốc độ. Con dùng n = c : v.', 'In the same time, distance is in proportion to speed. Use n = c / v.'),
+            explain: q('Cùng thời gian nên c : v = 15 : 10. Trong chân không, ánh sáng đi nhanh gấp rưỡi trong nhựa.', 'The time is the same, so c / v = 15 / 10. In a vacuum light goes one and a half times as fast as in the plastic.') },
 
           { id: 'p-sort', type: 'classify', kind: 'explain',
-            prompt: q('Mỗi trường hợp sau, tia khúc xạ lệch thế nào so với tia tới?', 'In each case, how does the refracted ray turn compared with the incident ray?'),
+            prompt: q('Con so chiết suất hai bên rồi xếp. Không khí có n ≈ 1.', 'Compare the two indices, then sort. Air has n ≈ 1.'),
             buckets: [
-              { id: 'toward', label: q('r < i: lệch gần pháp tuyến', 'r < i: towards the normal') },
-              { id: 'away', label: q('r > i: lệch xa pháp tuyến', 'r > i: away from the normal') },
+              { id: 'toward', label: q('Lệch gần pháp tuyến', 'Toward the normal') },
+              { id: 'away', label: q('Lệch xa pháp tuyến', 'Away from the normal') },
               { id: 'none', label: q('Không gãy', 'No bending') }
             ],
             items: [
-              { text: q('Từ không khí vào nước, i = 40°', 'Air into water, i = 40°'), bucket: 'toward', feedback: q('Vào môi trường ánh sáng đi chậm hơn thì tia lệch gần pháp tuyến, r ≈ 29°.', 'Into a slower material, the ray bends towards the normal: r ≈ 29°.') },
-              { text: q('Từ không khí vào thuỷ tinh, i = 60°', 'Air into glass, i = 60°'), bucket: 'toward', feedback: q('Thuỷ tinh có chiết suất n = 1,5 lớn hơn không khí nên r ≈ 35°.', 'Glass has n = 1.5, more than air: r ≈ 35°.') },
-              { text: q('Từ nước ra không khí, i = 30°', 'Water into air, i = 30°'), bucket: 'away', feedback: q('Ra môi trường ánh sáng đi nhanh hơn thì tia lệch xa pháp tuyến, r ≈ 42°.', 'Into a faster material, the ray bends away from the normal: r ≈ 42°.') },
-              { text: q('Từ thuỷ tinh ra không khí, i = 20°', 'Glass into air, i = 20°'), bucket: 'away', feedback: q('Ra không khí thì r > i, tính được r ≈ 31°.', 'Out into air, r > i: r ≈ 31°.') },
-              { text: q('Từ không khí vào nước, i = 0°', 'Air into water, i = 0°'), bucket: 'none', feedback: q('Chiếu vuông góc thì r = 0°, tia đi thẳng.', 'Straight in, r = 0°: the ray goes straight on.') },
-              { text: q('Từ nước vào thuỷ tinh, i = 40°', 'Water into glass, i = 40°'), bucket: 'toward', feedback: q('Thuỷ tinh (1,5) có chiết suất lớn hơn nước (1,33), nên tia vẫn lệch gần pháp tuyến, r ≈ 35°.', 'Glass (1.5) has a bigger index than water (1.33), so the ray still bends towards the normal: r ≈ 35°.') }
+              { text: q('Không khí → nước đá (1,31), i = 25°', 'Air → ice (1.31), i = 25°'), bucket: 'toward', feedback: q('n tăng từ 1 lên 1,31 nên r < i, r ≈ 19°.', 'n goes up from 1 to 1.31, so r < i: r ≈ 19°.') },
+              { text: q('Nước (1,33) → kim cương (2,42), i = 60°', 'Water (1.33) → diamond (2.42), i = 60°'), bucket: 'toward', feedback: q('n tăng nên r < i, r ≈ 28°.', 'n goes up, so r < i: r ≈ 28°.') },
+              { text: q('Nước (1,33) → nước đá (1,31), i = 30°', 'Water (1.33) → ice (1.31), i = 30°'), bucket: 'away', feedback: q('n giảm một chút nên r lớn hơn i một chút, r ≈ 31°.', 'n goes down a little, so r is a little larger than i: r ≈ 31°.') },
+              { text: q('Kim cương (2,42) → nước (1,33), i = 20°', 'Diamond (2.42) → water (1.33), i = 20°'), bucket: 'away', feedback: q('n giảm nên r > i, r ≈ 38°.', 'n goes down, so r > i: r ≈ 38°.') },
+              { text: q('Không khí → kim cương (2,42), i = 0°', 'Air → diamond (2.42), i = 0°'), bucket: 'none', feedback: q('Chiếu vuông góc thì r = 0°, dù n khác nhau nhiều.', 'Straight in, r = 0°, however different the indices are.') },
+              { text: q('Glycerine (1,47) → thuỷ tinh nặng (1,66), i = 45°', 'Glycerine (1.47) → heavy glass (1.66), i = 45°'), bucket: 'toward', feedback: q('n tăng nên r < i, r ≈ 39°.', 'n goes up, so r < i: r ≈ 39°.') }
             ],
-            explain: q('Đi vào môi trường có chiết suất lớn hơn thì r < i; vào môi trường có chiết suất nhỏ hơn thì r > i; i = 0° thì không gãy.', 'Into a material with a bigger index, r < i; into a smaller index, r > i; at i = 0° there is no bending.') },
+            explain: q('Sang chất có n lớn hơn thì r < i. Sang chất có n nhỏ hơn thì r > i. Khi i = 0° thì không gãy.', 'Into a larger n, r < i. Into a smaller n, r > i. At i = 0° there is no bending.') },
 
           { id: 'p-why', type: 'mcq', kind: 'explain',
-            prompt: q('Vì sao tia sáng bị gãy khúc khi đi xiên từ không khí vào nước?', 'Why does a ray bend when it goes at a slant from air into water?'),
+            prompt: q('Trong cốc có hai lớp chất lỏng trong suốt khác nhau, không trộn lẫn. Tia sáng đi xiên qua mặt phân cách mà không gãy chút nào. Cách giải thích nào hợp lí nhất?', 'A glass holds two different clear liquids in layers that do not mix. A ray crosses their boundary at a slant and does not bend at all. Which explanation fits best?'),
             options: [
-              { text: q('Vì tốc độ ánh sáng trong nước nhỏ hơn trong không khí', 'Because light travels more slowly in water than in air'), correct: true,
-                feedback: q('Tốc độ đổi ở mặt phân cách. Phần chùm sáng vào nước trước bị chậm lại trước, nên cả chùm đổi hướng, như xe đồ chơi lăn vào thảm.', 'The speed changes at the boundary. The side of the beam that enters first slows first, so the whole beam turns, like the toy cart on the carpet.') },
-              { text: q('Vì nước nặng hơn không khí nên kéo tia sáng chúi xuống', 'Because water is heavier than air and pulls the ray down'),
-                feedback: q('Nếu nước kéo tia xuống thì tia đi từ nước ra không khí cũng phải chúi xuống. Thực tế tia đó lại lệch xa pháp tuyến, đi theo đúng đường cũ.', 'If water pulled rays down, a ray leaving water would also dip. In fact it bends away from the normal, back along the old path.') },
-              { text: q('Vì mặt nước hút tia sáng lại gần như nam châm', 'Because the water surface attracts the ray like a magnet'),
-                feedback: q('Nếu mặt nước hút tia thì tia phải lệch về phía mặt nước, tức xa pháp tuyến. Thực tế từ không khí vào nước, tia lệch lại gần pháp tuyến.', 'If the surface attracted the ray, it would bend towards the surface, away from the normal. In fact from air into water it bends towards the normal.') }
+              o('Ánh sáng đi trong hai chất nhanh như nhau', 'Light is equally fast in both liquids', 'Tốc độ không đổi thì chiết suất hai bên bằng nhau và tia không có lí do gì để gãy.', 'With no change of speed the two indices are equal, and nothing makes the ray bend.', true),
+              o('Hai chất lỏng có khối lượng riêng bằng nhau', 'The two liquids have equal densities', 'Hai chất nặng như nhau vẫn có thể làm tia gãy. Mà nếu nặng bằng nhau thì chúng đã không nằm thành hai lớp.', 'Equal densities would not stop the bending. And with equal densities they would not settle in two layers.'),
+              o('Hai chất lỏng đều trong suốt và không màu', 'The two liquids are both clear and colourless', 'Không khí và nước cũng trong suốt, không màu, vậy mà tia vẫn gãy ở mặt nước.', 'Air and water are clear and colourless too, yet a ray bends at the water surface.')
             ],
-            explain: q('Ánh sáng bị khúc xạ vì tốc độ ánh sáng thay đổi khi đi từ môi trường này sang môi trường khác.', 'Light refracts because its speed changes as it passes from one material into another.') },
+            explain: q('Tia gãy vì tốc độ ánh sáng thay đổi, không phải vì chất nặng hay nhẹ. Hai chất cùng chiết suất thì mặt phân cách gần như không nhìn thấy.', 'A ray bends because the speed of light changes, not because a material is heavy or light. With equal indices, the boundary almost disappears from view.') },
 
           { id: 'p-reverse', type: 'mcq', kind: 'what-if',
-            prompt: q('Từ không khí vào nước, tia tới 45° cho tia khúc xạ khoảng 32°. Nếu chiếu ngược từ trong nước, góc tới 32°, thì tia ló ra không khí thế nào?',
-              'From air into water, an incident ray at 45° gives a refracted ray at about 32°. If light goes the other way, from the water at 32°, how does it leave into air?'),
+            figure: { svg: figFish, alt: q('Mắt ở trên mặt nước, con cá ở dưới nước. Ba đường nối cá với mắt: đường 1 gãy ở chỗ gần cá hơn, đường 2 thẳng, đường 3 gãy ở chỗ gần mắt hơn.', 'An eye above the water and a fish below it. Three paths join them: path 1 bends nearer the fish, path 2 is straight, path 3 bends nearer the eye.') },
+            prompt: q('Ánh sáng từ con cá tới mắt con theo đường 1. Còn ánh sáng từ mặt con xuống tới mắt cá thì đi theo đường nào?', 'Light from the fish reaches your eye along path 1. Which path does light from your face take down to the fish’s eye?'),
             options: [
-              { text: q('Đi đúng đường tia tới cũ, r ≈ 45°', 'Back along the old incident ray, r ≈ 45°'), correct: true,
-                feedback: q('Đường đi của ánh sáng đảo chiều được, đi ngược lại thì tia theo đúng đường cũ. Ở bàn tia sáng, chiều từ dưới ra cho r > i.', 'Light paths can be reversed: going back, the ray follows the same path. On the ray table, from below gave r > i.') },
-              { text: q('Vẫn lệch gần pháp tuyến, r ≈ 24°', 'Still towards the normal, r ≈ 24°'),
-                feedback: q('Lệch gần pháp tuyến chỉ xảy ra khi đi vào môi trường có chiết suất lớn hơn. Ra không khí thì ngược lại.', 'Bending towards the normal only happens going into a bigger index. Out into air it is the other way.') },
-              { text: q('Không gãy nữa, vẫn đi tiếp với r = 32°', 'No bending this time, still at r = 32°'),
-                feedback: q('Tia vẫn đi xiên qua mặt phân cách nên vẫn bị khúc xạ. Chỉ khi i = 0° thì tia mới không gãy.', 'The ray still crosses the boundary at a slant, so it still refracts. Only at i = 0° is there no bending.') }
+              o('Vẫn là đường 1, đi ngược lại', 'Path 1 again, the other way', 'Đổi chiều, ánh sáng đi lại đúng đường cũ, nên con thấy cá thì cá cũng thấy con.', 'Reversed, light retraces its path. So if you can see the fish, the fish can see you.', true),
+              o('Đường 2, thẳng một mạch', 'Path 2, straight down to it', 'Tia này vẫn đi xiên qua mặt nước, nơi tốc độ ánh sáng thay đổi.', 'This ray still crosses the surface at a slant, where the speed of light changes.'),
+              o('Đường 3, gãy gần mắt con', 'Path 3, bending near you', 'Con kẻ pháp tuyến ở chỗ gãy của đường 3. Vào nước mà tia lại lệch xa pháp tuyến.', 'Draw the normal where path 3 bends. Going into water, that ray would turn away from the normal.')
             ],
-            explain: q('Khi đổi chiều, ánh sáng đi đúng đường cũ, nên từ nước ra không khí thì r > i.', 'Reversed, light retraces its path: from water into air, r > i.') },
+            explain: q('Từ nước ra không khí, r > i. Đi ngược lại vào nước, r < i. Hai góc chỉ đổi vai cho nhau, đường đi không đổi.', 'From water into air, r > i. Going back into the water, r < i. The two angles swap roles; the path stays the same.') },
 
           { id: 'p9-ref-whatif-change-angle', type: 'mcq', kind: 'what-if',
-            prompt: q('Chiếu tia sáng từ không khí vào thuỷ tinh (n = 1,5) với góc tới 30° thì góc khúc xạ khoảng 19,5°. Nếu tăng góc tới lên 60°, góc khúc xạ mới thế nào?',
-              'Shining light from air into glass (n = 1.5) at 30° gives a 19.5° refracted angle. If you raise the angle of incidence to 60°, what happens to r?'),
-            figure: { svg: picAngle60Q, alt: q('Tia sáng chiếu từ không khí vào thuỷ tinh n = 1,5 với góc tới tăng từ 30° lên 60°, kèm dấu hỏi cho góc khúc xạ mới.', 'Light ray entering glass (n = 1.5) from air with incidence angle raised from 30° to 60°, with a question mark for the new refracted angle.') },
+            figure: { svg: figRaise, alt: q('Tia cũ màu xám có góc tới 35°. Tia mới màu đỏ có góc tới 70°. Góc khúc xạ mới chưa biết.', 'The old grey ray has an angle of incidence of 35°. The new red ray has 70°. The new angle of refraction is unknown.') },
+            prompt: q('Chiếu từ không khí vào một loại thuỷ tinh có n = 1,6. Khi i = 35° thì r ≈ 21°. Tăng i gấp đôi, thành 70°, thì r bằng bao nhiêu?', 'Light goes from air into a glass with n = 1.6. At i = 35°, r ≈ 21°. Double i to 70°. What is r now?'),
             options: [
-              { text: q('Tăng lên khoảng 35°, nhưng vẫn nhỏ hơn 60°', 'Increases to about 35°, still smaller than 60°'), correct: true,
-                feedback: q('Đúng! Theo định luật khúc xạ, sin r = sin 60° / 1,5 ≈ 0,577 nên r ≈ 35,3° (lớn hơn 19,5° nhưng vẫn nhỏ hơn i = 60°).', 'Right! By Snell\'s law, sin r = sin 60° / 1.5 ≈ 0.577, so r ≈ 35.3° (larger than 19.5° but still less than 60°).') },
-              { text: q('Giữ nguyên 19,5° vì chiết suất thuỷ tinh không đổi', 'Stays 19.5° because glass keeps the same index'),
-                feedback: q('Tỉ số sin i / sin r không đổi bằng 1,5, nên khi góc tới i tăng thì góc khúc xạ r cũng phải tăng theo.', 'The ratio sin i / sin r stays 1.5, so when angle i increases, refracted angle r must also increase.') },
-              { text: q('Tăng gấp đôi lên đúng 39° vì góc tới tăng gấp đôi', 'Exactly doubles to 39° because i doubled'),
-                feedback: q('Định luật khúc xạ tỉ lệ theo sin i và sin r chứ không tỉ lệ thẳng theo số đo góc, nên r ≈ 35,3° chứ không phải 39°.', 'Refraction relates sin i and sin r, not the raw angles directly, so r ≈ 35.3° rather than 39°.') }
+              o('Lớn hơn 21°, nhỏ hơn 42°', 'More than 21°, less than 42°', 'sin 70° chưa gấp đôi sin 35°, nên r cũng chưa gấp đôi. Bấm máy được r ≈ 36°.', 'sin 70° is less than twice sin 35°, so r less than doubles. The calculator gives r ≈ 36°.', true),
+              o('Đúng 42°, vì i gấp đôi', 'Exactly 42°, as i doubled', 'Tỉ số không đổi là sin i / sin r, không phải i / r. Con thử tính sin 70° : sin 35°.', 'The constant ratio is sin i / sin r, not i / r. Try working out sin 70° / sin 35°.'),
+              o('Vẫn 21°, vì n không đổi', 'Still 21°, as n is the same', 'n không đổi nghĩa là sin i / sin r không đổi. Khi sin i lớn lên thì sin r phải thế nào?', 'The same n means the same sin i / sin r. If sin i grows, what must sin r do?')
             ],
-            explain: q('Vì sin i / sin r = 1,5 nên khi i = 60° ta có sin r = sin 60° / 1,5 ≈ 0,577 ⇒ r ≈ 35,3°.', 'Since sin i / sin r = 1.5, at i = 60° we get sin r = sin 60° / 1.5 ≈ 0.577, giving r ≈ 35.3°.') }
+            explain: q('i tăng thì r tăng, nhưng không tỉ lệ thuận. sin r = sin 70° : 1,6 ≈ 0,587.', 'When i grows, r grows, but not in proportion. sin r = sin 70° / 1.6 ≈ 0.587.') }
         ]
       },
 
       /* 6 ---------------------------------------------------------------- */
       apply: {
-        intro: q('Khúc xạ có ở quanh con: bể cá, bể bơi, cốc nước trên bàn. Biết vật trong nước trông cao hơn chỗ thật giúp con khỏi nhầm, và giữ an toàn khi ở gần nước.',
-          'Refraction is all around you: fish tanks, swimming pools, a glass of water on the table. Knowing that things under water look higher than they are keeps you from being fooled, and keeps you safe near water.'),
+        intro: q('Con đã biết vật dưới nước trông không đúng chỗ thật. Bây giờ con dùng điều đó để quyết định.',
+          'You know that things under water are not where they seem to be. Now use that to decide.'),
         questions: [
           { id: 'a-pool', type: 'numeric', kind: 'connect',
-            figure: { svg: "<svg viewBox=\"0 0 400 497\" role=\"img\" aria-label=\"Sơ đồ nối truyền thẳng ánh sáng lớp 7 với khúc xạ ánh sáng làm đáy bể trông nông hơn\"><rect x=\"14\" y=\"14\" width=\"372\" height=\"217\" rx=\"12\" fill=\"#EFF6FF\" stroke=\"#2563EB\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"48\" font-size=\"22\">Lớp 7: Truyền thẳng trong 1</text><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"76\" font-size=\"22\">môi trường</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1D4ED8\" font-weight=\"700\" y=\"99\" font-size=\"18\">Gr 7: Straight line in 1 medium</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"133\" font-size=\"24\">Nước → Không khí</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#1E3A8A\" font-weight=\"700\" y=\"158\" font-size=\"19\">Water → Air</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"190\" font-size=\"22\">Tia sáng bị gãy xa pháp tuyến</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#334155\" y=\"213\" font-size=\"18\">Ray bends away from normal</text></g><path d=\"M200,237 L200,265 M193,256 L200,265 L207,256\" fill=\"none\" stroke=\"#64748B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"271\" width=\"372\" height=\"212\" rx=\"12\" fill=\"#ECFDF5\" stroke=\"#059669\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"305\" font-size=\"22\">Mắt nhìn đáy bể</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" font-weight=\"700\" y=\"328\" font-size=\"18\">Apparent depth</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"362\" font-size=\"24\">Ảnh ảo cao hơn đáy thật</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"387\" font-size=\"19\">The image looks higher than the</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#065F46\" font-weight=\"700\" y=\"410\" font-size=\"19\">real bottom</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"442\" font-size=\"22\">Đáy bể trông nông hơn 2 m</text><text class=\"en\" x=\"200\" text-anchor=\"middle\" fill=\"#047857\" y=\"465\" font-size=\"18\">Bottom looks shallower than 2 m</text></g></svg>", alt: {"vi":"Tia sáng từ đáy bể khúc xạ khi đi từ nước ra không khí nên mắt thấy ảnh đáy bể nông hơn độ sâu thật.","en":"Light from the pool floor refracts leaving water into air, making the floor appear shallower."} },
-            figure: { svg: picPool, alt: q('Bể nước sâu 2 m, nhìn thẳng từ trên xuống thì đáy trông nông hơn.', 'A pool 2 m deep; looking straight down, the bottom seems shallower.') },
-            prompt: q('Một bể bơi sâu 2 m. Nhìn thẳng từ trên xuống, đáy bể trông chỉ sâu khoảng bao nhiêu mét? (Chiết suất của nước là 1,33; làm tròn tới 0,1 m.)',
-              'A swimming pool is 2 m deep. Looking straight down, about how deep does the bottom seem? (The refractive index of water is 1.33; round to 0.1 m.)'),
+            figure: { svg: figTank, alt: q('Máy ảnh treo phía trên bể cá, chụp thẳng xuống. Nước sâu 2 m.', 'A camera hangs above a fish tank, pointing straight down. The water is 2 m deep.') },
+            prompt: q('Ở thuỷ cung, máy ảnh treo trên cao chụp thẳng xuống đáy một bể sâu 2 m. Muốn đáy bể rõ nét, phải chỉnh máy như chụp vật ở dưới mặt nước bao nhiêu mét? (n = 1,33; làm tròn tới 0,1 m)',
+              'At an aquarium, a camera hangs above a tank 2 m deep and points straight down. To get the bottom sharp, it must be set as for an object how far below the surface? (n = 1.33; round to 0.1 m)'),
             answer: 1.5, tolerance: 0.05, unit: q('m', 'm'),
             commonErrors: [
-              { value: 2.7, feedback: q('2 × 1,33 ≈ 2,7 m là nhân. Đáy bể trông **nông hơn**, nên phải chia: 2 : 1,33.', '2 × 1.33 ≈ 2.7 m is multiplying. The bottom looks **shallower**, so divide: 2 / 1.33.') },
-              { value: 2, feedback: q('2 m là độ sâu thật. Ánh sáng từ đáy bị khúc xạ ở mặt nước nên đáy trông cao lên.', '2 m is the real depth. Light from the bottom refracts at the surface, so the bottom seems raised.') }
+              { value: 2.7, feedback: q('Con đã nhân với 1,33. Đáy bể trông nông hơn hay sâu hơn thật?', 'You multiplied by 1.33. Does the bottom look shallower or deeper than it is?') },
+              { value: 2, feedback: q('2 m là độ sâu thật. Ánh sáng vào máy ảnh đã gãy ở mặt nước, nên máy “thấy” đáy ở chỗ khác.', '2 m is the real depth. The light entering the camera bent at the surface, so the camera “sees” the bottom somewhere else.') }
             ],
-            wrongFeedback: q('Nhìn thẳng xuống, độ sâu trông thấy bằng độ sâu thật chia cho chiết suất.', 'Looking straight down, the depth you see is the real depth divided by the index.'),
-            explain: q('2 : 1,33 ≈ 1,5 m. Bể trông nông hơn thật, nên đừng bao giờ nhảy xuống chỗ chưa biết sâu bao nhiêu.', '2 / 1.33 ≈ 1.5 m. A pool looks shallower than it is, so never jump into water when you do not know how deep it is.') },
+            wrongFeedback: q('Máy ảnh cũng như mắt: nó thấy ảnh của đáy bể. Con xem lại độ sâu trông thấy của chậu nước.', 'A camera is like an eye: it sees the image of the bottom. Look again at how deep the basin of water looked.'),
+            explain: q('2 : 1,33 ≈ 1,5 m. Bể trông nông hơn thật tới nửa mét, nên không bao giờ nhìn đáy mà đoán độ sâu để nhảy xuống.', '2 / 1.33 ≈ 1.5 m. The tank looks half a metre shallower than it is, so never judge depth by eye and jump in.') },
 
           { id: 'a-pebble', type: 'mcq', kind: 'real-world',
-            prompt: q('Con muốn dùng que chạm vào một viên sỏi dưới đáy chậu nước, nhìn xiên từ bên cạnh. Con nên chọc que tới chỗ nào?', 'You want to touch a pebble at the bottom of a basin of water with a stick, looking in at a slant. Where should you aim the stick?'),
+            figure: { svg: figPebble, alt: q('Mắt nhìn chếch xuống chậu nước. Nét đứt nối mắt với chỗ con thấy viên sỏi trong nước.', 'An eye looks down at a slant into a basin of water. A dashed line joins the eye to the place where you see the pebble.') },
+            prompt: q('Con nhìn chếch vào chậu nước và muốn chạm đầu que vào viên sỏi dưới đáy ngay lần đầu. Con đưa đầu que tới đâu?', 'You look at a slant into a basin of water and want to touch a pebble on the bottom with a stick at the first try. Where do you put the tip?'),
             options: [
-              { text: q('Thấp hơn chỗ con nhìn thấy viên sỏi một chút', 'A little lower than where you see the pebble'), correct: true,
-                feedback: q('Ảnh của viên sỏi nằm cao hơn viên sỏi thật, như ảnh đồng xu trong bát. Vì thế phải nhắm thấp hơn chỗ mình thấy.', 'The image of the pebble is higher than the real pebble, like the coin in the bowl. So aim below where you see it.') },
-              { text: q('Đúng chỗ con nhìn thấy viên sỏi, vì mắt không lừa', 'Exactly where you see it, because eyes do not lie'),
-                feedback: q('Mắt lần ngược theo đường thẳng, nhưng ánh sáng đã gãy ở mặt nước. Chỗ con thấy là ảnh, cao hơn viên sỏi thật.', 'The eye traces back in a straight line, but the light bent at the surface. What you see is the image, higher than the real pebble.') },
-              { text: q('Cao hơn chỗ con thấy, vì nước đẩy viên sỏi nổi lên', 'Higher than where you see it, because water lifts the pebble'),
-                feedback: q('Viên sỏi vẫn nằm ở đáy. Chỉ có ảnh của viên sỏi mới trông cao lên, nên que phải chọc thấp hơn chứ không cao hơn.', 'The pebble is still on the bottom. Only its image looks raised, so the stick must go lower, not higher.') }
+              o('Thấp hơn chỗ con thấy', 'Lower than where you see it', 'Cái con thấy là ảnh. Viên sỏi thật nằm sâu hơn ảnh.', 'What you see is the image. The real pebble is deeper than its image.', true),
+              o('Đúng chỗ con nhìn thấy', 'Exactly where you see it', 'Mắt lần ngược theo đường thẳng, còn ánh sáng thì đã gãy ở mặt nước.', 'The eye traces back in a straight line, but the light has bent at the surface.'),
+              o('Cao hơn chỗ con thấy', 'Higher than where you see it', 'Con nhớ lại đồng xu trong bát: ảnh và đồng xu, cái nào ở gần mặt nước hơn?', 'Think of the coin in the bowl: which was nearer the surface, the image or the coin?')
             ],
-            explain: q('Vật trong nước trông cao hơn chỗ thật, nên phải nhắm thấp hơn chỗ mình nhìn thấy.', 'Things under water look higher than they are, so aim lower than where you see them.') },
+            explain: q('Một số loài chim bắt cá từ trên cao cũng phải nhắm lệch như vậy.', 'Birds that catch fish from above have to correct their aim in the same way.') },
 
           { id: 'a-legs', type: 'mcq', kind: 'real-world',
-            prompt: q('Đứng trong bể bơi và nhìn xuống, con thấy chân mình trông ngắn hơn bình thường. Vì sao?', 'Standing in a pool and looking down, your legs look shorter than usual. Why?'),
+            prompt: q('Đứng trong bể nước ngang hông, con cúi nhìn thẳng xuống thì thấy chân mình ngắn đi. Phần nào của chân trông bị nâng lên nhiều nhất?', 'Standing waist-deep in a pool, you look straight down and your legs look shorter. Which part of your legs looks raised the most?'),
             options: [
-              { text: q('Ánh sáng từ chân gãy ở mặt nước nên chân trông nâng lên', 'Light from the legs bends at the surface, so they look raised'), correct: true,
-                feedback: q('Mỗi điểm của chân trong nước đều trông cao lên, bàn chân ở sâu nhất trông nâng lên nhiều nhất, nên cả chân trông ngắn lại.', 'Every point of the legs under water looks raised, the deepest (the feet) most of all, so the legs look shorter.') },
-              { text: q('Nước lạnh làm chân co lại thật, lên bờ mới dài ra', 'Cold water really shrinks your legs until you get out'),
-                feedback: q('Chân không co lại, giống cái đũa rút khỏi nước vẫn thẳng. Chỉ có hình ảnh mắt nhìn thấy bị thay đổi.', 'Your legs do not shrink, just as a chopstick out of the water is still straight. Only what the eye sees changes.') },
-              { text: q('Mặt nước phản xạ như gương nên con chỉ thấy ảnh của chân', 'The surface reflects like a mirror, so you see a reflection'),
-                feedback: q('Ánh sáng từ chân đi **xuyên qua** mặt nước lên mắt con, đó là khúc xạ. Ảnh phản xạ trên mặt nước thì nằm ở phía trên, không phải chân con.', 'Light from your legs goes **through** the surface up to your eyes: that is refraction. A reflection in the surface would show what is above the water, not your legs.') }
+              o('Bàn chân', 'The feet', 'Độ sâu trông thấy = độ sâu thật : n, nên chỗ càng sâu thì phần bị nâng lên càng nhiều.', 'The depth you see = the real depth / n, so the deeper the point, the more it is raised.', true),
+              o('Đầu gối', 'The knees', 'Con tính thử cho đầu gối sâu 40 cm và một điểm khác sâu 80 cm: mỗi chỗ trông nâng lên bao nhiêu?', 'Try a knee 40 cm deep and another point 80 cm deep: how much does each one seem to rise?'),
+              o('Mọi phần như nhau', 'All parts equally', 'Nếu chỗ nào cũng nâng lên bằng nhau thì cả chân chỉ dời lên, đâu có ngắn đi.', 'If every part rose by the same amount, the whole leg would just shift up, not get shorter.')
             ],
-            explain: q('Khúc xạ ở mặt nước làm vật trong nước trông cao hơn và gần hơn so với thật.', 'Refraction at the surface makes things under water look higher and closer than they really are.') }
+            explain: q('Chỗ sát mặt nước hầu như không đổi, còn chỗ sâu nhất nâng lên nhiều nhất. Vì vậy chân trông ngắn lại.', 'Points near the surface hardly move, while the deepest point rises the most. That is why the legs look shorter.') }
         ],
-        mission: q('Cùng bố mẹ, con làm lại thí nghiệm đồng xu: đặt đồng xu dưới đáy một cái bát không trong suốt, lùi lại tới khi vừa khuất, rồi nhờ bố mẹ rót nước từ từ vào bát. Sau đó cắm một chiếc đũa xiên vào cốc nước và nhìn từ bên cạnh. Chỉ dùng nước thường và đèn pin, không dùng bút laser, không chiếu đèn vào mắt.',
-          'With a parent, redo the coin experiment: put a coin at the bottom of a bowl you cannot see through, step back until it just disappears, then ask your parent to pour water in slowly. Then dip a chopstick at a slant into a glass of water and look from the side. Use only tap water and a torch, never a laser pointer, and do not shine light into anyone\'s eyes.')
+        mission: q('Cùng bố mẹ, con đặt đồng xu dưới đáy một cái bát không trong suốt, lùi lại tới khi vừa khuất, rồi nhờ bố mẹ rót nước từ từ. Sau đó cắm xiên chiếc đũa vào cốc nước, nhìn từ trên rồi nhìn từ bên cạnh. Xong thì lau khô nước trên sàn.',
+          'With a parent, put a coin at the bottom of a bowl you cannot see through. Step back until it just disappears, then ask your parent to pour water in slowly. Next, stand a chopstick at a slant in a glass of water and look from above, then from the side. Wipe up any water on the floor.')
       },
 
       /* 7 ---------------------------------------------------------------- */
@@ -657,8 +513,8 @@
           { id: 'measure', front: q('Góc tới và góc khúc xạ đo từ đâu? Vì sao không đo từ mặt nước?', 'What are the angles of incidence and refraction measured from? Why not from the surface?'),
             back: q('Đo từ pháp tuyến tại điểm tới. Góc với mặt nước bằng 90° trừ góc tới, đó là một góc khác.', 'From the normal at the point of incidence. The angle with the surface is 90° minus the angle of incidence: a different angle.'),
             figure: { svg: picAngles, alt: q('Góc i và góc r đo từ pháp tuyến.', 'Angles i and r measured from the normal.') } },
-          { id: 'in-out', front: q('Từ không khí vào nước thì r so với i thế nào? Ngược lại thì sao?', 'From air into water, how does r compare with i? And the other way?'),
-            back: q('Không khí vào nước: r < i, tia lệch gần pháp tuyến. Nước ra không khí: r > i, tia lệch xa pháp tuyến.', 'Air into water: r < i, towards the normal. Water into air: r > i, away from the normal.') },
+          { id: 'in-out', front: q('Chiếu xiên từ không khí vào nước thì r so với i thế nào? Ngược lại thì sao?', 'At a slant from air into water, how does r compare with i? And the other way?'),
+            back: q('Không khí vào nước: r < i, tia lệch gần pháp tuyến. Nước ra không khí: r > i, tia lệch xa pháp tuyến.', 'Air into water: r < i, toward the normal. Water into air: r > i, away from the normal.') },
           { id: 'straight-in', front: q('Chiếu ánh sáng vuông góc với mặt nước thì tia có bị gãy không? Vì sao?', 'If light hits the water at right angles, does it bend? Why?'),
             back: q('Không. Góc tới 0° thì góc khúc xạ cũng 0°, tia đi thẳng.', 'No. With i = 0°, r = 0° too: the ray goes straight on.') },
           { id: 'index', front: q('Chiết suất của nước khoảng 1,33 nghĩa là gì?', 'What does a refractive index of about 1.33 for water mean?'),
@@ -669,7 +525,7 @@
           { id: 'chopstick', front: q('Đũa cắm xiên vào cốc nước trông như gãy. Đũa có gãy thật không? Vì sao?', 'A chopstick dipped at a slant into water looks bent. Is it really bent? Why?'),
             back: q('Không. Ánh sáng từ phần đũa trong nước gãy khúc ở mặt nước, nên mắt thấy phần đó cao hơn chỗ thật.', 'No. Light from the underwater part bends at the surface, so the eye sees that part higher than it really is.') },
           { id: 'vs-reflection', front: q('Phản xạ và khúc xạ ánh sáng khác nhau thế nào? Cho ví dụ.', 'How do reflection and refraction differ? Give examples.'),
-            back: q('Phản xạ: tia hắt trở lại môi trường cũ, góc phản xạ bằng góc tới (gương). Khúc xạ: tia đi sang môi trường mới, r khác i (đũa trong cốc nước).', 'Reflection: the ray bounces back into the same material, equal angles (a mirror). Refraction: the ray goes into the new material, r differs from i (a chopstick in water).') }
+            back: q('Phản xạ: tia hắt trở lại môi trường cũ, góc phản xạ bằng góc tới (gương). Khúc xạ: tia đi sang môi trường mới, chiếu xiên thì r khác i (đũa trong cốc nước).', 'Reflection: the ray bounces back into the same material, equal angles (a mirror). Refraction: the ray goes into the new material, and at a slant r differs from i (a chopstick in water).') }
         ]
       }
     }
@@ -677,15 +533,6 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 /* <anh-ai> Sinh tự động bởi tools/anh-ai.js từ ảnh Z-Image đã soát. Đừng sửa tay. */
 (function (root) { root.KL.photoLesson("p9-refraction", [
- {
-  "q": "a-pebble",
-  "img": "pebble-in-water-basin",
-  "h": 225,
-  "alt": {
-   "vi": "Một chậu nhựa trong suốt chứa đầy nước tĩnh đặt trên sân nắng, dưới đáy có một viên sỏi xám nhẵn và phía trên có chiếc que gỗ mảnh.",
-   "en": "A clear plastic basin of clean still water on a sunny courtyard floor with a smooth gray pebble at the bottom and a thin wooden stick held above."
-  }
- },
  {
   "q": "a-legs",
   "img": "child-standing-in-pool",

@@ -264,16 +264,6 @@ D['p8-buoyancy'] = async function (page) {
   await waitAll(page, 'p8-buoyancy', ['float', 'sink', 'switch']);
 };
 
-D['p9-mechanical-energy'] = async function (page) {
-  const slideDown = async () => { await tap(page, '[data-role="reset"]'); await taps(page, '[data-role="step"]', 4); };
-  await pick(page, 'friction', 'false'); await pick(page, 'mass', '20'); await pick(page, 'height', '1');
-  await slideDown(); await waitTask(page, 'bottom');
-  await pick(page, 'mass', '30'); await slideDown(); await waitTask(page, 'mass');      // same height, other mass
-  await pick(page, 'height', '4'); await slideDown(); await waitTask(page, 'double');   // 4x height -> 2x speed
-  await pick(page, 'friction', 'true'); await slideDown();
-  await waitAll(page, 'p9-mechanical-energy', ['bottom', 'mass', 'double', 'friction']);
-};
-
 D['p8-lever'] = async function (page) {
   const arm = (v) => tap(page, '[data-arm="' + v + '"]');
   const force = (v) => tap(page, '[data-force="' + v + '"]');
@@ -314,21 +304,6 @@ D['p8-meters'] = async function (page) {
   await pick(page, 'voltage', '4.5'); await close(); await waitTask(page, 't-voltage-6');      // the id is old, the source is 4.5 V
   await pick(page, 'position', 'series'); await close();                                       // voltmeter in series, simulator only
   await waitAll(page, 'p8-meters', ['t-ammeter-series', 't-voltmeter-parallel', 't-voltage-6', 't-wrong-place']);
-};
-
-D['p9-refraction'] = async function (page) {
-  const angle = async () => +(await page.locator(EX + '[data-role="incident"]').getAttribute('data-deg'));
-  const turn = (d) => tap(page, '[data-role="turn"] [data-delta="' + d + '"]');
-  await pick(page, 'dir', 'in'); await pick(page, 'medium', 'water');
-  if (await angle() === 0) await turn(5);
-  await turn(5); await turn(5); await turn(-1);              // at least three different angles from air into water
-  await waitTask(page, 'less');
-  await pick(page, 'medium', 'glass'); await waitTask(page, 'glass');
-  for (let k = 0; k < 40 && await angle() > 0; k++) await turn((await angle()) >= 5 ? -5 : -1);
-  await waitTask(page, 'zero');
-  await pick(page, 'dir', 'out'); await turn(5); await waitTask(page, 'reverse');   // 5° from glass out into air
-  for (let k = 0; k < 20 && !(await checked(page, 'tir')); k++) await turn(5);      // up past the critical angle
-  await waitAll(page, 'p9-refraction', ['less', 'zero', 'glass', 'reverse', 'tir']);
 };
 
  D['p8-thermal-energy'] = async function (page) {

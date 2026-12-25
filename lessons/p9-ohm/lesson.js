@@ -1,115 +1,123 @@
+/* p9-ohm. Every circuit, meter reading and coil of wire is made up ("giả sử") and worked out again in the test.
+ * Sources (read 2026-12-25):
+ * - Resistivity at 20 °C (silver 1.59, copper 1.68, iron 9.71, nichrome 100, all x 10⁻⁸ Ωm; aluminium 2.65): HyperPhysics, Georgia State University,
+ *   "Resistivity and Temperature Coefficient at 20 C", https://hyperphysics.gsu.edu/hbase/Tables/rstiv.html . Aluminium 2.82: BYU Cleanroom, "Resistivities for common metals",
+ *   https://cleanroom.byu.edu/resistivities . The lesson rounds to copper 1.7, aluminium 2.8, iron 10, nichrome 100; no answer depends on the rounding.
+ * - A hot lamp filament has a much larger resistance than a cold one: Electronics Notes, "Resistance of a Filament Lamp: why is it Non-Ohmic",
+ *   https://www.electronics-notes.com/articles/basic_concepts/resistance/why-is-filament-incandescent-lamp-nonohmic.php
+ * - A metal object across the two posts of a 9 V battery is a short circuit and can start a fire; cover the posts with tape: Idaho Department of Insurance (State Fire Marshal),
+ *   "9-Volt Battery Safety", https://doi.idaho.gov/psa/9-volt-battery-safety/
+ * All figures are drawn for this lesson. */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
+  /* ---------- drawing kit ---------- */
+  var INK = '#1e293b', LINE = '#334155', BLUE = '#1e3a8a', RED = '#b91c1c', GREEN = '#166534', BROWN = '#92400e';
+  function lab(x, y, vi, en, fill, anchor, size) { return T(x, y, vi, en, { size: size || 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor, size) { return lab(x, y, s, s, fill, anchor, size); }
+  function dec(x, y, s, fill, anchor, size) { return lab(x, y, s, s.replace(/,/g, '.'), fill, anchor, size); }
+  function num(x, y, s) { return s.indexOf(',') > 0 ? dec(x, y, s) : same(x, y, s); }
+  function box(x, y, w, h, fill, line) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + (fill || '#ffffff') + '" stroke="' + (line || '#94a3b8') + '" stroke-width="2"/>'; }
+  function wire(d, w) { return '<path d="' + d + '" fill="none" stroke="' + LINE + '" stroke-width="' + (w || 4) + '"/>'; }
+  function dot(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="5" fill="' + LINE + '"/>'; }
+  /** battery on a horizontal wire: long thin plate and short thick plate, 12 apart */
+  function battery(x, y) { return wire('M' + (x - 6) + ',' + (y - 17) + ' V' + (y + 17)) + wire('M' + (x + 6) + ',' + (y - 9) + ' V' + (y + 9), 8); }
+  /** resistor lying on a wire, its value written inside */
+  function res(cx, y, w, s) { return '<rect class="res" x="' + (cx - w / 2) + '" y="' + (y - 20) + '" width="' + w + '" height="40" fill="#fed7aa" stroke="' + BROWN + '" stroke-width="3"/>' + same(cx, y + 8, s); }
+
   function figHook() {
-    var inner = [
-      '<rect x="14" y="14" width="156" height="184" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>',
-      T(92, 40, 'Mắc nối tiếp', 'Series circuit', { size: 16, weight: 700, fill: '#991b1b' }),
-      '<line x1="30" y1="106" x2="154" y2="106" stroke="#334155" stroke-width="3"/>',
-      '<circle cx="66" cy="106" r="14" fill="#fca5a5" stroke="#dc2626" stroke-width="2.5"/>',
-      '<circle cx="118" cy="106" r="14" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>',
-      T(92, 168, '1 đèn cháy -> tắt hết', '1 out -> all go off', { size: 15, fill: '#991b1b' }),
-
-      '<rect x="190" y="14" width="156" height="184" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>',
-      T(268, 40, 'Mắc song song', 'Parallel circuit', { size: 16, weight: 700, fill: '#065f46' }),
-      '<line x1="214" y1="86" x2="322" y2="86" stroke="#334155" stroke-width="3"/>',
-      '<line x1="214" y1="126" x2="322" y2="126" stroke="#334155" stroke-width="3"/>',
-      '<circle cx="268" cy="86" r="13" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>',
-      '<circle cx="268" cy="126" r="13" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>',
-      T(268, 168, 'Đèn kia vẫn sáng', 'Other stays lit', { size: 15, fill: '#047857' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+    function strip(L, E, y, on) {
+      var s = '';
+      for (var i = 0; i < 4; i++) {
+        var x = L + 52 + 25 * i;
+        if (on) s += '<circle cx="' + x + '" cy="' + y + '" r="13" fill="#fef08a"/>';
+        s += '<circle class="' + (on ? 'lit' : 'dark') + '" cx="' + x + '" cy="' + y + '" r="8" fill="' + (on ? '#facc15' : '#cbd5e1') + '" stroke="' + (on ? '#a16207' : '#64748b') + '" stroke-width="3"/>';
+      }
+      return (on ? wire('M' + L + ',' + y + ' H' + E) : wire('M' + L + ',' + y + ' H' + (L + 12) + ' L' + (L + 28) + ',' + (y - 14) + ' M' + (L + 32) + ',' + y + ' H' + E)) + s;
+    }
+    function side(x, vi, en, two) {
+      var L = x + 20, E = x + 166, M = x + 93;
+      return box(x, 10, 186, 226) + lab(M, 38, vi, en, BLUE) + wire('M' + (M - 6) + ',206 H' + L + ' V88 M' + E + ',88 V206 H' + (M + 6)) + strip(L, E, 88, true) + strip(L, E, 146, two) + battery(M, 206) +
+        (two ? same(M, 182, '?', RED, 'middle', 25) : '');
+    }
+    return card(side(9, 'Bật một dải', 'One strip on', false) + side(205, 'Bật cả hai', 'Both on', true), 246);
   }
-
-  function figOhmLaw() {
-    var inner = [
-      '<rect x="14" y="14" width="332" height="182" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      '<line x1="56" y1="154" x2="178" y2="154" stroke="#0f172a" stroke-width="2.5"/>',
-      '<line x1="56" y1="154" x2="56" y2="48" stroke="#0f172a" stroke-width="2.5"/>',
-      '<line x1="56" y1="154" x2="164" y2="58" stroke="#dc2626" stroke-width="3.5"/>',
-      T(172, 174, 'U (V)', 'U (V)', { size: 15, weight: 700, fill: '#0f172a' }),
-      T(40, 56, 'I', 'I', { size: 15, weight: 700, fill: '#0f172a' }),
-      '<rect x="196" y="48" width="136" height="106" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>',
-      T(264, 86, 'I = U / R', 'I = U / R', { size: 18, weight: 700, fill: '#1d4ed8' }),
-      T(264, 128, '1 Ω = 1 V / 1 A', '1 Ω = 1 V / 1 A', { size: 15, fill: '#334155' })
-    ];
-    return '<svg viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  function figCompare() {
+    function row(y, r, i, w) {
+      return same(48, y + 8, '12 V', BLUE) + wire('M84,' + y + ' H128') + res(174, y, 92, r) + wire('M220,' + y + ' H238') + '<path class="flow" d="M240,' + (y - w / 2) + ' H280 V' + (y - w / 2 - 7) + ' L302,' + y + ' L280,' + (y + w / 2 + 7) + ' V' + (y + w / 2) + ' H240 Z" fill="' + RED + '"/>' + dec(350, y + 8, i, RED);
+    }
+    return card(row(48, '24 Ω', '0,5 A', 15) + row(130, '60 Ω', '0,2 A', 6), 180);
   }
-
-  function figWireRes() {
-    var inner = [
-      '<rect x="14" y="14" width="332" height="180" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      '<rect x="52" y="66" width="256" height="28" rx="10" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>',
-      T(180, 46, 'R = ρ · l / S (Ω)', 'R = ρ · l / S (Ω)', { size: 17, weight: 700, fill: '#92400e' }),
-      T(180, 134, 'Dây dài -> R lớn · Tiết diện lớn -> R nhỏ', 'Longer -> higher R · Wider -> lower R', { size: 15, weight: 700, fill: '#78350f' }),
-      T(180, 168, 'Đồng 1,7·10⁻⁸ · Nhôm 2,8·10⁻⁸ Ωm', 'Cu 1.7e-8 · Al 2.8e-8 Ωm', { size: 15, fill: '#92400e' })
-    ];
-    return '<svg viewBox="0 0 360 208" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  /** I (A) against U (V): origin (80, 200), 18 px a volt, 250 px an ampere */
+  function gx(u) { return 80 + 18 * u; }
+  function gy(i) { return 200 - 250 * i; }
+  function axes() { return wire('M80,16 V200 H388', 3) + same(94, 34, 'I (A)', INK, 'start') + same(354, 230, 'U (V)', INK); }
+  function guide(u, i) { return '<path d="M80,' + gy(i) + ' H' + gx(u) + ' V200" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>'; }
+  function point(u, i, c) { return '<circle class="point" data-u="' + u + '" data-i="' + i + '" cx="' + gx(u) + '" cy="' + gy(i) + '" r="7" fill="' + c + '"/>'; }
+  function figGraph() {
+    var s = axes();
+    [[4, 0.2], [8, 0.4], [12, 0.6]].forEach(function (p) { s += guide(p[0], p[1]) + dec(68, gy(p[1]) + 8, String(p[1]).replace('.', ','), INK, 'end') + same(gx(p[0]), 230, String(p[0])); });
+    return card(s + '<path class="line" d="M80,200 L' + gx(13.2) + ',' + gy(0.66) + '" stroke="' + RED + '" stroke-width="4"/>' + point(4, 0.2, RED) + point(8, 0.4, RED) + point(12, 0.6, RED), 242);
   }
-
-  function figSeriesParallel() {
-    var inner = [
-      '<rect x="14" y="14" width="156" height="180" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(92, 42, 'Nối tiếp', 'Series', { size: 16, weight: 700, fill: '#1e40af' }),
-      T(92, 98, 'I = I1 = I2', 'I = I1 = I2', { size: 16, weight: 700, fill: '#0f172a' }),
-      T(92, 152, 'R_tđ = R1 + R2', 'R_eq = R1 + R2', { size: 15, weight: 700, fill: '#1d4ed8' }),
-
-      '<rect x="190" y="14" width="156" height="180" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>',
-      T(268, 42, 'Song song', 'Parallel', { size: 16, weight: 700, fill: '#065f46' }),
-      T(268, 98, 'I = I1 + I2', 'I = I1 + I2', { size: 16, weight: 700, fill: '#0f172a' }),
-      T(268, 152, '1/R_tđ = 1/R1+1/R2', '1/R_eq = 1/R1+1/R2', { size: 15, weight: 700, fill: '#047857' })
-    ];
-    return '<svg viewBox="0 0 360 208" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  function figTwoLines() {
+    return card(axes() + guide(6, 0.6) + guide(6, 0.2) + dec(68, gy(0.6) + 8, '0,6', INK, 'end') + dec(68, gy(0.2) + 8, '0,2', INK, 'end') + same(gx(6), 230, '6') +
+      '<path class="line" d="M80,200 L' + gx(7) + ',' + gy(0.7) + '" stroke="' + RED + '" stroke-width="4"/><path class="line" d="M80,200 L' + gx(13) + ',' + gy(13 / 30).toFixed(2) + '" stroke="' + BLUE + '" stroke-width="4" stroke-dasharray="14 6"/>' +
+      point(6, 0.6, RED) + point(6, 0.2, BLUE) + same(230, 34, 'A', RED, 'middle', 25) + same(338, 98, 'B', BLUE, 'middle', 25), 242);
   }
-
-  function figSummaryMap() {
-    var inner = [
-      '<rect x="92" y="12" width="176" height="50" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>',
-      T(180, 34, 'Điện trở & Định luật Ohm', 'Resistance & Ohm\'s law', { size: 15, weight: 700, fill: '#312e81' }),
-      '<line x1="130" y1="62" x2="88" y2="110" stroke="#475569" stroke-width="2.5"/>',
-      '<line x1="230" y1="62" x2="272" y2="110" stroke="#475569" stroke-width="2.5"/>',
-      '<rect x="14" y="112" width="148" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(88, 142, 'I = U / R', 'I = U / R', { size: 16, weight: 700, fill: '#1e40af' }),
-      T(88, 174, 'R = ρ · l / S', 'R = ρ · l / S', { size: 15, fill: '#1d4ed8' }),
-      '<rect x="198" y="112" width="148" height="86" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>',
-      T(272, 142, 'Nối tiếp / Song song', 'Series / Parallel', { size: 15, weight: 700, fill: '#065f46' }),
-      T(272, 174, 'R_tđ & dòng điện I', 'R_eq & current I', { size: 15, fill: '#047857' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  function figLaw() {
+    return card(box(100, 12, 200, 54, '#dbeafe', BLUE) + same(200, 48, 'I = U / R', BLUE, 'middle', 27) + dec(200, 104, '12 V : 24 Ω = 0,5 A', INK) + wire('M30,146 H370', 2) +
+      same(110, 184, 'U = I · R', BROWN) + same(290, 184, 'R = U / I', GREEN), 204);
   }
-
-  function figKpCard(bg, st, vi, en) {
-    return '<svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="12" y="12" width="296" height="116" rx="14" fill="' + bg + '" stroke="' + st + '" stroke-width="2.5"/>' +
-      T(160, 62, vi, en, { size: 17, weight: 700, fill: '#0f172a' }) +
-      '</svg>';
+  function figLength() {
+    function w(y, len, r) { return '<rect class="len" x="24" y="' + y + '" width="' + len + '" height="16" rx="8" fill="#f59e0b" stroke="' + BROWN + '" stroke-width="2"/>' + same(350, y + 16, r); }
+    return card(w(34, 130, '3 Ω') + w(94, 260, '6 Ω') + lab(24, 156, 'dài gấp đôi', 'twice as long', BROWN, 'start'), 192);
   }
-
-  function figConnectPower() {
-    var inner = [
-      '<rect x="14" y="16" width="148" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(88, 48, 'Định luật Ohm', 'Ohm\'s law', { size: 16, weight: 700, fill: '#1e40af' }),
-      T(88, 112, 'Tìm I = U / R', 'Find I = U / R', { size: 15, fill: '#1d4ed8' }),
-      '<line x1="166" y1="97" x2="192" y2="97" stroke="#334155" stroke-width="3"/>',
-      '<polygon points="195,97 185,91 185,103" fill="#334155"/>',
-      '<rect x="198" y="16" width="148" height="162" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(272, 48, 'Công suất (Bài 13)', 'Power (Lesson 13)', { size: 15, weight: 700, fill: '#92400e' }),
-      T(272, 112, 'Tính P = U · I', 'Compute P = U · I', { size: 15, fill: '#78350f' })
-    ];
-    return '<svg viewBox="0 0 360 194" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  function figSection() {
+    function w(y, r, o) {
+      return '<rect x="60" y="' + (y - r) + '" width="210" height="' + 2 * r + '" fill="#f59e0b" stroke="' + BROWN + '" stroke-width="2"/><circle class="cut" cx="60" cy="' + y + '" r="' + r + '" fill="#fde68a" stroke="' + BROWN + '" stroke-width="2"/>' + same(340, y + 8, o);
+    }
+    return card(w(40, 14, '6 Ω') + w(106, 19.8, '3 Ω') + lab(40, 166, 'tiết diện gấp đôi', 'twice the area', BROWN, 'start'), 202);
+  }
+  function figRho() {
+    function row(y, vi, en, rho) { return lab(20, y, vi, en, INK, 'start') + '<rect class="rho" data-rho="' + rho + '" x="140" y="' + (y - 18) + '" width="' + (1.7 * rho).toFixed(2) + '" height="20" fill="#f59e0b"/>' + (rho % 1 ? dec(330, y, String(rho).replace('.', ',')) : same(350, y, String(rho))); }
+    return card(box(80, 12, 240, 50, '#fef3c7', BROWN) + same(200, 45, 'R = ρ · l / S', BROWN, 'middle', 26) + same(20, 98, 'ρ (10⁻⁸ Ωm)', INK, 'start', 22) + row(140, 'Đồng', 'Copper', 1.7) + row(194, 'Nhôm', 'Aluminium', 2.8) + row(248, 'Nicrom', 'Nichrome', 100), 284);
+  }
+  function meter(x, y, s) { var two = s.indexOf(',') > 0, h = two ? 31 : 21, w = two ? 44 : 38; return '<rect class="meter" x="' + (x - w) + '" y="' + (y - h) + '" width="' + 2 * w + '" height="' + 2 * h + '" rx="8" fill="#ffffff" stroke="' + RED + '" stroke-width="3"/>' + dec(x, two ? y - 1 : y + 8, s, RED); }
+  function figOnePath() {
+    return card(wire('M194,190 H40 V56 H360 V190 H206') + battery(200, 190) + res(102, 56, 76, '3 Ω') + res(298, 56, 76, '6 Ω') + meter(48, 126, '1 A') + meter(200, 56, '1 A') + meter(352, 126, '1 A') + same(200, 158, '9 V', BLUE), 222);
+  }
+  function figAdd() {
+    return card(wire('M20,58 H380') + res(110, 58, 76, '3 Ω') + res(270, 58, 152, '6 Ω') + same(110, 110, '3 V', BLUE) + same(270, 110, '6 V', BLUE) +
+      arrow(200, 122, 200, 150) + wire('M20,182 H380') + res(200, 182, 228, '9 Ω') + same(200, 232, '9 V', BLUE), 250);
+  }
+  function figTwoPaths() {
+    return card(wire('M194,236 H34 V56 H356 V236 H206 M112,56 V136 H356') + dot(112, 56) + dot(356, 136) + battery(200, 236) + res(284, 56, 84, '12 Ω') + res(284, 136, 84, '20 Ω') + meter(178, 56, '0,5 A') + meter(178, 136, '0,3 A') + meter(56, 176, '0,8 A') + same(200, 206, '6 V', BLUE), 268);
+  }
+  function figSmaller() {
+    function bar(y, vi, en, r, s, c, line) { return lab(18, y + 20, vi, en, line, 'start') + '<rect class="ohm" data-r="' + r + '" x="80" y="' + y + '" width="' + 11 * r + '" height="26" fill="' + c + '" stroke="' + line + '" stroke-width="2"/>' + dec(350, y + 20, s, line); }
+    return card(bar(22, 'R₁', 'R₁', 12, '12 Ω', '#fed7aa', BROWN) + bar(74, 'R₂', 'R₂', 20, '20 Ω', '#fed7aa', BROWN) + bar(126, 'Rtđ', 'Req', 7.5, '7,5 Ω', '#93c5fd', BLUE) + same(200, 208, '6 V : 12 Ω + 6 V : 20 Ω', INK, 'middle', 22) + dec(200, 242, '= 0,8 A = 6 V : 7,5 Ω', INK, 'middle', 22), 278);
+  }
+  function figCoils() {
+    function row(i, vi, en, rho, area) {
+      var y = 100 + 54 * i;
+      return '<circle class="cut" data-s="' + area + '" cx="36" cy="' + (y - 6) + '" r="' + (9 * Math.sqrt(area.replace(',', '.'))).toFixed(2) + '" fill="#fdba74" stroke="' + BROWN + '" stroke-width="2"/>' + lab(66, y, vi, en, INK, 'start') + num(196, y, rho) + num(330, y, area);
+    }
+    return card(same(196, 34, 'ρ (10⁻⁸ Ωm)', INK, 'middle', 21) + lab(330, 34, 'S (mm²)', 'Area (mm²)') + wire('M14,68 H386', 2) + row(0, 'Nhôm', 'Aluminium', '2,8', '2') + row(1, 'Đồng', 'Copper', '1,7', '1') + row(2, 'Sắt', 'Iron', '10', '4') + row(3, 'Đồng', 'Copper', '1,7', '0,5'), 300);
+  }
+  function figMap() {
+    function row(y, vi, en, i, r) { return box(8, y, 384, 108) + lab(20, y + 30, vi, en, GREEN, 'start') + same(265, y + 32, i, INK, 'middle', 21) + lab(250, y + 74, r, r.replace('tđ', 'eq'), INK, 'middle', 22); }
+    return card(box(110, 12, 180, 46, '#dbeafe', BLUE) + same(200, 43, 'I = U / R', BLUE) + arrow(200, 62, 200, 84) + box(90, 92, 220, 46, '#fef3c7', BROWN) + same(200, 123, 'R = ρ · l / S', BROWN) +
+      arrow(200, 142, 200, 164) + row(172, 'Nối tiếp', 'Series', 'I = I₁ = I₂', 'Rtđ = R₁ + R₂') + row(288, 'Song song', 'Parallel', 'I = I₁ + I₂', '1/Rtđ = 1/R₁ + 1/R₂'), 404);
   }
 
   KL.registerLesson({
     id: 'p9-ohm',
-    version: 1,
+    version: 2,
     minutes: 30,
-    summary: q(
-      'Vì sao mắc thêm điện trở song song lại làm dòng điện mạch chính tăng lên chứ không giảm đi?',
-      'Why does adding another resistor in parallel increase main current instead of reducing it?'
-    ),
+    summary: q('Điện trở nào cũng cản dòng điện. Vậy mà mắc thêm một điện trở, có khi dòng điện lại mạnh lên. Vì sao?', 'Every resistor holds the current back. Yet adding one more can make the current stronger. Why?'),
     terms: [
       { vi: 'điện trở R', en: 'resistance R' },
       { vi: 'ôm (Ω)', en: 'ohm (Ω)' },
@@ -127,289 +135,215 @@
     ],
     steps: {
       hook: {
-        scenario: q(
-          'Trong phòng học có nhiều bóng đèn dùng chung nguồn điện. Khi một bóng đèn bị cháy, các bóng đèn còn lại vẫn sáng bình thường.',
-          'A classroom has several lamps on the same supply. When one bulb burns out, the rest stay brightly lit.'
-        ),
-        figure: {
-          svg: figHook(),
-          alt: q('Bên trái: mạch nối tiếp, một đèn hỏng cả mạch tắt. Bên phải: mạch song song, đèn còn lại vẫn sáng.', 'Left: series circuit goes out if one bulb fails. Right: parallel circuit keeps the other bulb lit.')
-        },
-        prompt: q('Các bóng đèn trong phòng học phải được mắc theo kiểu nào?', 'How must the classroom lamps be wired?'),
-        options: [
-          { text: q('Mắc song song thành các nhánh riêng', 'Wired in parallel on separate branches') },
-          { text: q('Mắc nối tiếp liên tiếp nhau trên một dây', 'Wired in series along one single path') },
-          { text: q('Mắc ngẫu nhiên thế nào cũng như nhau', 'Wired either way with the same effect') }
-        ],
+        scenario: q('Đèn lều cắm trại có hai dải đèn giống nhau, mắc song song vào một bộ pin. Dải nào cũng cản dòng điện. Con đang bật một dải, rồi bật thêm dải thứ hai.', 'A camping lamp has two identical light strips in parallel on one battery pack. Each strip holds the current back. One strip is on, then you switch on the second.'),
+        figure: { svg: figHook(), alt: q('Bên trái, pin nuôi một dải đèn, dải kia còn hở công tắc. Bên phải, cả hai dải cùng sáng, dòng điện từ pin ghi dấu hỏi.', 'On the left the battery feeds one strip and the other strip’s switch is open. On the right both strips are lit, with a question mark for the current from the battery.') },
+        prompt: q('Con đoán dòng điện chạy ra từ pin thay đổi thế nào?', 'How do you think the current from the battery changes?'),
+        options: [{ text: q('Mạnh lên', 'It gets stronger') }, { text: q('Yếu đi', 'It gets weaker') }, { text: q('Không đổi', 'It stays the same') }],
         answer: 0,
-        reveal: q(
-          'Đúng rồi! Mắc song song tạo ra các nhánh riêng biệt nên khi một nhánh bị hở (đèn cháy), dòng điện vẫn chạy qua các nhánh còn lại bình thường.',
-          'Right! Parallel wiring gives each lamp its own branch, so if one fails, current still flows through the others.'
-        )
+        reveal: q('Dòng điện mạnh lên. Dải thứ hai cũng cản dòng điện, nhưng nó nằm trên một đường đi riêng. Pin phải đẩy thêm một dòng nữa qua đường mới này, nên pin cũng mau hết hơn.',
+          'The current gets stronger. The second strip holds the current back too, but it sits on a path of its own. The battery has to push an extra current along this new path, so it also runs down sooner.')
       },
       explore: {
-        intro: q(
-          'Chọn kiểu mắc nối tiếp hoặc song song, rồi kéo R1, R2 và U để xem điện trở tương đương R_tđ và cường độ dòng điện I thay đổi thế nào.',
-          'Switch between series and parallel, then adjust R1, R2, and U to observe equivalent resistance R_eq and current I.'
-        ),
+        intro: q('Có hai trò, mỗi trò sáu câu. Con đoán trước rồi hình mới hiện kết quả. Lần đoán đầu của mỗi câu mới được tính.', 'There are two games with six questions each. Guess first, then the picture shows the result. Only your first guess counts.'),
         widget: 'p9-ohm/two-resistors',
         tasks: [
-          { id: 'p9oh-t1', auto: true, text: q('Ở chế độ Mắc nối tiếp, đổi R1 hoặc R2 để kiểm tra R_tđ = R1 + R2.', 'In Series mode, change R1 or R2 to check R_eq = R1 + R2.') },
-          { id: 'p9oh-t2', auto: true, text: q('Chuyển sang Mắc song song và quan sát R_tđ nhỏ hơn cả R1 lẫn R2.', 'Switch to Parallel mode and observe R_eq is smaller than both R1 and R2.') }
+          { id: 'p9oh-t1', auto: true, text: q('Trò “Mạnh lên hay yếu đi”. Con đoán đúng ngay lần đầu ở 4 câu.', 'Game “Stronger or weaker”. Get 4 questions right on the first guess.') },
+          { id: 'p9oh-t2', auto: true, text: q('Trò “Điện trở cả đoạn”. Con đoán đúng ngay lần đầu ở 4 câu.', 'Game “Total resistance”. Get 4 questions right on the first guess.') }
         ]
       },
       why: {
         blocks: [
           {
             type: 'chain',
-            title: q('Điện trở, định luật Ohm và cách mắc mạch', 'Resistance, Ohm\'s law, and circuit wiring'),
+            title: q('Điện trở và định luật Ohm', 'Resistance and Ohm’s law'),
             items: [
-              {
-                svg: figOhmLaw(),
-                alt: q('Đồ thị I theo U là đường thẳng qua gốc toạ độ; định luật Ohm I = U / R.', 'I vs U graph is a straight line through origin; Ohm\'s law I = U / R.'),
-                text: q('Định luật Ohm: I = U / R. Điện trở R đặc trưng cho mức cản trở dòng điện (đơn vị Ω).', 'Ohm\'s law: I = U / R. Resistance R measures opposition to current (unit Ω).')
-              },
-              {
-                svg: figWireRes(),
-                alt: q('Công thức R = ρ·l/S và điện trở suất đồng, nhôm theo Bảng 11.3.', 'Formula R = ρ·l/S with copper and aluminum resistivities from Table 11.3.'),
-                text: q('Điện trở dây dẫn R = ρ · l / S: tỉ lệ thuận chiều dài l, tỉ lệ nghịch tiết diện S.', 'Wire resistance R = ρ · l / S: proportional to length l, inversely to area S.')
-              },
-              {
-                svg: figSeriesParallel(),
-                alt: q('Mạch nối tiếp: I = I1 = I2, R_tđ = R1 + R2. Mạch song song: I = I1 + I2, 1/R_tđ = 1/R1 + 1/R2.', 'Series: I = I1 = I2, R_eq = R1 + R2. Parallel: I = I1 + I2, 1/R_eq = 1/R1 + 1/R2.'),
-                text: q('Nối tiếp: I như nhau, R_tđ = R1 + R2. Song song: I = I1 + I2, 1/R_tđ = 1/R1 + 1/R2.', 'Series: equal I, R_eq = R1 + R2. Parallel: I = I1 + I2, 1/R_eq = 1/R1 + 1/R2.')
-              }
+              { svg: figCompare(), alt: q('Cùng 12 V, điện trở 24 Ω cho dòng 0,5 A, điện trở 60 Ω chỉ cho 0,2 A.', 'At the same 12 V, a 24 Ω resistor lets 0.5 A through, a 60 Ω one only 0.2 A.'),
+                text: q('Cùng hiệu điện thế U, vật cản càng nhiều thì dòng điện I càng yếu. Mức cản ấy là điện trở R (Ω).', 'At the same voltage U, more hindrance means a weaker current I. That is resistance R, measured in ohms (Ω).') },
+              { svg: figGraph(), alt: q('Đồ thị I theo U của một điện trở; ba điểm đo ở 4 V, 8 V và 12 V nằm trên một đường thẳng qua gốc toạ độ.', 'I against U for one resistor; the three points at 4 V, 8 V and 12 V lie on a straight line through the origin.'),
+                text: q('Giữ nguyên điện trở, U gấp mấy lần thì I gấp bấy nhiêu. Đồ thị là đường thẳng qua gốc toạ độ.', 'With the same resistor, I grows as many times as U does. The graph is a straight line through the origin.') },
+              { svg: figLaw(), alt: q('I = U / R, ví dụ 12 V chia 24 Ω bằng 0,5 A; từ đó U = I · R và R = U / I.', 'I = U / R, for example 12 V divided by 24 Ω is 0.5 A; so U = I · R and R = U / I.'),
+                text: q('Gộp hai ý lại thành định luật Ohm: I = U / R. Biết hai số thì tìm được số thứ ba.', 'Put the two ideas together and you get Ohm’s law: I = U / R. Two of the numbers give you the third.') }
             ]
           },
-          {
-            type: 'text',
-            text: q(
-              'Mắc thêm nhánh song song mở thêm đường cho dòng điện nên R_tđ giảm và I mạch chính tăng. Chập điện làm R giảm rất nhỏ khiến I tăng vọt, dễ gây cháy nổ.',
-              'Adding a parallel branch opens another path so R_eq drops and main current rises. A short circuit makes R tiny, spiking current and risking fire.'
-            )
-          },
-          {
-            type: 'callout',
-            kind: 'warning',
-            text: q(
-              'Thí nghiệm ở trường chỉ dùng nguồn một chiều điện áp thấp (như 6 V, 12 V) có giáo viên hướng dẫn. Tuyệt đối không chạm tay hay cắm dây trần vào ổ điện lưới 220 V.',
-              'School labs use low-voltage DC supplies (6 V, 12 V) under teacher supervision. Never touch or insert bare wires into 220 V mains outlets.'
-            )
-          },
+          { type: 'callout', kind: 'model', text: q('I chỉ tỉ lệ với U khi R không đổi, tức là nhiệt độ gần như không đổi. Dây tóc bóng đèn càng nóng thì R càng lớn.', 'I is proportional to U only while R is constant, so the temperature must hardly change. A lamp filament has a larger R when hotter.') },
           {
             type: 'check',
             question: {
-              id: 'p9oh-c1',
-              type: 'mcq',
-              prompt: q('Đồ thị biểu diễn sự phụ thuộc của cường độ dòng điện I vào hiệu điện thế U giữa hai đầu một điện trở có dạng nào?', 'What shape is the graph of current I versus voltage U across a resistor?'),
+              id: 'p9oh-c1', type: 'mcq',
+              prompt: q('Một điện trở có R không đổi. Đặt vào nó 3 V thì dòng điện là 0,6 A. Nếu đặt vào 9 V thì dòng điện là bao nhiêu?', 'A resistor has a constant R. At 3 V the current is 0.6 A. What is the current at 9 V?'),
               options: [
-                { text: q('Đường thẳng đi qua gốc toạ độ', 'Straight line through the origin'), correct: true, feedback: q('Chính xác! Vì I tỉ lệ thuận với U nên đồ thị là đường thẳng đi qua gốc toạ độ.', 'Correct! Because I is directly proportional to U, the graph is a straight line through (0, 0).') },
-                { text: q('Đường cong parabol hướng lên phía trên trục hoành', 'Upward-curving parabola above the axis'), feedback: q('I tỉ lệ thuận bậc nhất với U chứ không tỉ lệ với U bình phương.', 'I is linearly proportional to U, not U squared.') },
-                { text: q('Đường thẳng nằm ngang song song với trục hiệu điện thế', 'Horizontal line parallel to the voltage axis'), feedback: q('Nếu nằm ngang thì I không đổi khi U tăng, trái với định luật Ohm.', 'A flat line means I never changes with U, contradicting Ohm\'s law.') },
-                { text: q('Đường thẳng đi xuống vì U tăng thì I giảm dần', 'Downward line since I drops as U rises'), feedback: q('U tăng thì I tăng tỉ lệ thuận, nên đồ thị đi lên từ gốc toạ độ.', 'As U increases, I increases proportionally.') }
+                { text: q('1,8 A', '1.8 A'), correct: true, feedback: q('U gấp ba nên I cũng gấp ba.', 'U is three times as large, so I is too.') },
+                { text: q('0,6 A', '0.6 A'), feedback: q('Dòng điện đứng yên thì đồ thị phải nằm ngang. Con xem lại đồ thị.', 'If the current stayed the same, the graph would be flat. Look at it again.') },
+                { text: q('0,2 A', '0.2 A'), feedback: q('Pin mạnh hơn thì đẩy dòng điện mạnh hơn hay yếu hơn?', 'Does a stronger battery push a stronger or a weaker current?') },
+                { text: q('6,6 A', '6.6 A'), feedback: q('Con đã cộng thêm 6 cho cả hai số. Vôn và ampe không cộng như vậy được.', 'You added 6 to both numbers. Volts and amperes cannot be added like that.') }
               ],
-              explain: q('Cường độ dòng điện I tỉ lệ thuận với hiệu điện thế U nên đồ thị là đường thẳng đi qua gốc toạ độ.', 'Current I is proportional to voltage U, giving a straight line through the origin.')
+              explain: q('Từ 3 V lên 9 V là gấp ba, nên I = 0,6 · 3 = 1,8 A. Cách khác là tìm R = 3 : 0,6 = 5 Ω rồi lấy 9 : 5.', 'From 3 V to 9 V is three times, so I = 0.6 · 3 = 1.8 A. Or find R = 3 : 0.6 = 5 Ω, then 9 : 5.')
             }
-          }
+          },
+          {
+            type: 'chain',
+            title: q('Dây dẫn cũng có điện trở', 'Wires have resistance too'),
+            items: [
+              { svg: figLength(), alt: q('Hai dây cùng cỡ, dây dài gấp đôi có điện trở 6 Ω thay vì 3 Ω.', 'Two wires of the same thickness; the one twice as long has 6 Ω instead of 3 Ω.'),
+                text: q('Dây dài gấp đôi thì dòng điện bị cản trên quãng đường gấp đôi, nên điện trở gấp đôi.', 'In a wire twice as long, the current is held back over twice the distance, so the resistance doubles.') },
+              { svg: figSection(), alt: q('Hai dây dài bằng nhau, dây có tiết diện gấp đôi có điện trở 3 Ω thay vì 6 Ω.', 'Two wires of the same length; the one with twice the area has 3 Ω instead of 6 Ω.'),
+                text: q('Tiết diện là diện tích mặt cắt của dây. Tiết diện gấp đôi thì lối đi rộng gấp đôi, điện trở còn một nửa.', 'The cross-section is the area of the cut end. Twice the area is a path twice as wide, so half the resistance.') },
+              { svg: figRho(), alt: q('Công thức R = ρ · l / S; điện trở suất của đồng 1,7, nhôm 2,8, nicrom khoảng 100, tính theo 10⁻⁸ Ωm.', 'The formula R = ρ · l / S; resistivity of copper 1.7, aluminium 2.8, nichrome about 100, in 10⁻⁸ Ωm.'),
+                text: q('Mỗi chất có điện trở suất ρ riêng. Dây dẫn điện cần ρ nhỏ, dây nung của bếp cần ρ lớn.', 'Each material has its own resistivity ρ. Connecting wire needs a small ρ, the heating wire of a hotplate a large one.') }
+            ]
+          },
+          { type: 'callout', kind: 'myth', text: q('“Dây điện không có điện trở.” Thật ra có, chỉ là rất nhỏ. Dây càng dài và càng mảnh thì điện trở càng đáng kể.', '“Wires have no resistance.” They do, only a very small one. The longer and thinner the wire, the more it matters.') },
+          {
+            type: 'chain',
+            title: q('Hai cách mắc điện trở', 'Two ways to join resistors'),
+            items: [
+              { svg: figOnePath(), alt: q('Mạch nối tiếp 9 V có điện trở 3 Ω và 6 Ω; ba ampe kế ở ba chỗ đều chỉ 1 A.', 'A 9 V series circuit with 3 Ω and 6 Ω; three ammeters in three places all read 1 A.'),
+                text: q('Mắc nối tiếp thì chỉ có một đường đi. Dòng điện ở đâu trên đường ấy cũng bằng nhau: I = I₁ = I₂.', 'In series there is only one path. The current is the same all along it: I = I₁ = I₂.') },
+              { svg: figAdd(), alt: q('Điện trở 3 Ω nhận 3 V, điện trở 6 Ω nhận 6 V; cả đoạn như một điện trở 9 Ω nhận 9 V.', 'The 3 Ω resistor gets 3 V, the 6 Ω one 6 V; together they act like one 9 Ω resistor with 9 V.'),
+                text: q('Bị cản hai lần liên tiếp nên điện trở tương đương Rtđ = R₁ + R₂. Hai điện trở chia nhau hiệu điện thế.', 'The current is held back twice in a row, so the equivalent resistance is Req = R₁ + R₂. The resistors share the voltage.') },
+              { svg: figTwoPaths(), alt: q('Mạch song song 6 V; nhánh 12 Ω có 0,5 A, nhánh 20 Ω có 0,3 A, mạch chính có 0,8 A.', 'A 6 V parallel circuit; the 12 Ω branch carries 0.5 A, the 20 Ω branch 0.3 A, the main wire 0.8 A.'),
+                text: q('Mắc song song thì nhánh nào cũng nhận trọn hiệu điện thế. Dòng điện chia ra rồi gộp lại: I = I₁ + I₂.', 'In parallel each branch gets the full voltage. The current splits, then joins again: I = I₁ + I₂.') },
+              { svg: figSmaller(), alt: q('Điện trở 12 Ω song song với 20 Ω thì cả đoạn như một điện trở 7,5 Ω.', 'A 12 Ω resistor in parallel with a 20 Ω one acts like a single 7.5 Ω resistor.'),
+                text: q('Thêm nhánh là thêm đường đi, nên Rtđ nhỏ hơn từng điện trở. Ta tính bằng 1/Rtđ = 1/R₁ + 1/R₂.', 'A new branch is a new path, so Req is smaller than either resistor. We use 1/Req = 1/R₁ + 1/R₂.') }
+            ]
+          },
+          { type: 'callout', kind: 'myth', text: q('“Qua bóng đèn thứ nhất, dòng điện bị dùng bớt.” Không phải. Bóng đèn lấy năng lượng, còn dòng điện vẫn đi tiếp đủ.', '“The first lamp uses up some of the current.” No. The lamp takes energy, while all of the current goes on.') },
+          { type: 'callout', kind: 'warning', text: q('Con chỉ thử mạch điện với pin nhỏ. Đừng nối thẳng hai cực pin với nhau. Đừng đụng vào ổ điện hay dây điện trong nhà.', 'Try circuits only with small batteries. Never join the two ends of a battery directly. Keep away from sockets and house wiring.') }
         ]
       },
       summary: {
-        figure: {
-          svg: figSummaryMap(),
-          alt: q('Sơ đồ tổng hợp Định luật Ohm, công thức điện trở dây dẫn và mạch nối tiếp / song song.', 'Summary map of Ohm\'s law, wire resistance, and series/parallel circuits.'),
-          caption: q('Bốn công thức cốt lõi của mạch điện một chiều.', 'Four core formulas for DC circuits.')
-        },
+        figure: { svg: figMap(), alt: q('Định luật Ohm I = U / R; điện trở dây R = ρ · l / S; nối tiếp cộng điện trở, song song cộng dòng điện và cộng các nghịch đảo.', 'Ohm’s law I = U / R; wire resistance R = ρ · l / S; in series add resistances, in parallel add currents and add the reciprocals.'),
+          caption: q('Nhìn cách mắc trước, tìm điện trở cả đoạn, rồi mới dùng I = U / R.', 'Look at the wiring first, find the total resistance, then use I = U / R.') },
         keyPoints: [
-          {
-            svg: figKpCard('#eff6ff', '#2563eb', 'I = U / R', 'I = U / R'),
-            alt: q('Định luật Ohm.', 'Ohm\'s law.'),
-            text: q('Định luật Ohm: I=U/R (đơn vị A, V, Ω).', 'Ohm\'s law: I=U/R (units A, V, Ω).')
-          },
-          {
-            svg: figKpCard('#fef3c7', '#d97706', 'R = ρ · l / S', 'R = ρ · l / S'),
-            alt: q('Điện trở dây dẫn.', 'Wire resistance.'),
-            text: q('Dây dẫn: R=ρ·l/S, phụ thuộc chất, l, S.', 'Wire: R=ρ·l/S, depends on material, l, S.')
-          },
-          {
-            svg: figKpCard('#e0e7ff', '#4f46e5', 'Nối tiếp: R1 + R2', 'Series: R1 + R2'),
-            alt: q('Đoạn mạch nối tiếp.', 'Series circuit.'),
-            text: q('Nối tiếp: I=I1=I2 và R_tđ=R1+R2.', 'Series: I=I1=I2 and R_eq=R1+R2.')
-          },
-          {
-            svg: figKpCard('#ecfdf5', '#10b981', 'Song song: I1 + I2', 'Parallel: I1 + I2'),
-            alt: q('Đoạn mạch song song.', 'Parallel circuit.'),
-            text: q('Song song: I=I1+I2, 1/R_tđ=1/R1+1/R2.', 'Parallel: I=I1+I2, 1/R_eq=1/R1+1/R2.')
-          }
+          { svg: figLaw(), alt: q('Công thức I = U / R và hai cách viết khác.', 'The formula I = U / R and its two other forms.'), text: q('Định luật Ohm: I = U / R, khi R không đổi.', 'Ohm’s law: I = U / R, when R is constant.') },
+          { svg: figRho(), alt: q('Công thức R = ρ · l / S và ba chất.', 'The formula R = ρ · l / S and three materials.'), text: q('Dây dài, mảnh thì điện trở lớn: R = ρ · l / S.', 'Long, thin wires resist more: R = ρ · l / S.') },
+          { svg: figOnePath(), alt: q('Mạch nối tiếp, dòng điện bằng nhau ở ba chỗ.', 'A series circuit with the same current in three places.'), text: q('Nối tiếp: I như nhau, Rtđ = R₁ + R₂.', 'Series: same I, Req = R₁ + R₂.') },
+          { svg: figTwoPaths(), alt: q('Mạch song song, dòng điện chia vào hai nhánh.', 'A parallel circuit, the current splits into two branches.'), text: q('Song song: U như nhau, I = I₁ + I₂.', 'Parallel: same U, I = I₁ + I₂.') }
         ],
-        links: [
-          {
-            lesson: 'p9-electric-power',
-            note: q(
-              'Biết cường độ dòng điện I từ định luật Ohm giúp ta tính ngay năng lượng điện W = U·I·t và công suất điện P = U·I ở Bài 13.',
-              'Finding current I via Ohm\'s law lets you compute electrical energy W = U·I·t and power P = U·I in Lesson 13.'
-            )
-          }
-        ]
+        links: [{ lesson: 'p9-electric-power', note: q('Tìm được dòng điện I rồi, con tính tiếp được máy dùng điện nhanh hay chậm bằng P = U · I.', 'Once you have the current I, you can work out how fast a device uses electricity with P = U · I.') }]
       },
       practice: {
         questions: [
           {
-            id: 'p9oh-p1',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: q(
-              'Tuấn nói: "Trong mạch nối tiếp gồm hai bóng đèn, dòng điện đi qua bóng đèn thứ nhất bị dùng bớt nên dòng qua bóng đèn thứ hai nhỏ hơn." Lỗi sai ở đâu?',
-              'Tuan says: "In a series circuit of two bulbs, the first bulb uses up some current, so less current reaches the second." What is wrong?'
-            ),
+            id: 'p9oh-p1', type: 'mcq', kind: 'find-error',
+            prompt: q('R₁ = 8 Ω và R₂ = 16 Ω mắc nối tiếp vào pin 12 V. Tú tính I₁ = 12 : 8 = 1,5 A và I₂ = 12 : 16 = 0,75 A. Tú sai ở đâu?', 'R₁ = 8 Ω and R₂ = 16 Ω are in series on a 12 V battery. Tu works out I₁ = 12 : 8 = 1.5 A and I₂ = 12 : 16 = 0.75 A. What is the mistake?'),
             options: [
-              { text: q('Mạch nối tiếp có I bằng nhau tại mọi điểm', 'Series circuits have equal current everywhere'), correct: true, feedback: q('Đúng! I = I1 = I2; bóng đèn chuyển hoá năng lượng điện chứ không làm giảm cường độ dòng điện.', 'Right! I = I1 = I2; bulbs convert energy rather than consuming electric current.') },
-              { text: q('Dòng điện đi qua đèn thứ hai luôn lớn gấp đôi đèn thứ nhất', 'Current in the second bulb is always double the first'), feedback: q('Cường độ dòng điện tại mọi điểm trên mạch nối tiếp là như nhau.', 'Current is identical at every point in a series circuit.') },
-              { text: q('Mạch nối tiếp không cho dòng điện chạy qua hai bóng đèn', 'Series circuits cannot carry current through two bulbs'), feedback: q('Mạch kín nối tiếp vẫn có dòng điện chạy qua cả hai bóng đèn.', 'A closed series circuit carries current through both bulbs.') },
-              { text: q('Bóng đèn thứ nhất làm tăng điện trở của đèn thứ hai', 'The first bulb changes the second bulb\'s resistance'), feedback: q('Mỗi đèn có điện trở riêng; điện trở tương đương cả mạch bằng tổng hai điện trở.', 'Each bulb keeps its resistance; total resistance is their sum.') }
+              { text: q('Tú cho mỗi điện trở nhận đủ 12 V', 'Tu gave each resistor the full 12 V'), correct: true, feedback: q('12 V là của cả đoạn, hai điện trở phải chia nhau.', 'The 12 V is for the whole part, so the two resistors share it.') },
+              { text: q('Tú phải lấy 12 V nhân với điện trở', 'Tu should multiply 12 V by the resistance'), feedback: q('Nếu nhân thì điện trở càng lớn, dòng điện lại càng mạnh.', 'With multiplying, a larger resistance would give a stronger current.') },
+              { text: q('Tú quên cộng I₁ với I₂ để ra dòng điện', 'Tu forgot to add I₁ and I₂ for the current'), feedback: q('Cộng hai dòng điện chỉ dùng khi mạch có hai nhánh.', 'You add two currents only when the circuit has two branches.') },
+              { text: q('Tú phải đổi 12 V sang ampe rồi mới chia', 'Tu should change 12 V to amperes, then divide'), feedback: q('Vôn và ampe đo hai thứ khác nhau, không đổi qua lại được.', 'Volts and amperes measure different things, so one cannot become the other.') }
             ],
-            explain: q('Trong đoạn mạch nối tiếp, cường độ dòng điện như nhau tại mọi điểm: I = I1 = I2.', 'In a series circuit, current is identical at every point: I = I1 = I2.')
+            explain: q('Rtđ = 8 + 16 = 24 Ω, nên cả hai điện trở cùng có I = 12 : 24 = 0,5 A. Tú ra hai dòng điện khác nhau, đó cũng là dấu hiệu sai.', 'Req = 8 + 16 = 24 Ω, so both resistors carry I = 12 : 24 = 0.5 A. Two different currents in series are already a sign of a mistake.')
           },
           {
-            id: 'p9oh-p2',
-            type: 'numeric',
-            kind: 'compute',
-            prompt: q(
-              'Ví dụ minh hoạ: Mắc nối tiếp hai điện trở R1 = 4 Ω và R2 = 8 Ω vào nguồn điện hiệu điện thế 24 V. Tính cường độ dòng điện trong mạch (đơn vị A).',
-              'Example: Connect R1 = 4 Ω and R2 = 8 Ω in series across a 24 V source. Calculate the circuit current (in A).'
-            ),
-            answer: 2,
-            unit: q('A', 'A'),
-            wrongFeedback: q('R_tđ = 4 + 8 = 12 Ω; I = U : R_tđ = 24 : 12 = 2 A.', 'R_eq = 4 + 8 = 12 Ω; I = U / R_eq = 24 / 12 = 2 A.'),
-            explain: q('R_tđ = R1 + R2 = 12 Ω, suy ra I = U : R_tđ = 24 : 12 = 2 A.', 'R_eq = 12 Ω, so I = 24 / 12 = 2 A.')
+            id: 'p9oh-p2', type: 'numeric', kind: 'compute',
+            prompt: q('Hai điện trở R₁ = 4 Ω và R₂ = 8 Ω mắc nối tiếp vào nguồn 24 V. Cường độ dòng điện trong mạch là bao nhiêu ampe?', 'Resistors R₁ = 4 Ω and R₂ = 8 Ω are in series on a 24 V supply. What is the current in amperes?'),
+            answer: 2, unit: q('A', 'A'),
+            wrongFeedback: q('Dòng điện phải đi qua cả hai điện trở. Con tìm điện trở của cả đoạn trước, rồi mới dùng định luật Ohm.', 'The current goes through both resistors. Find the resistance of the whole part first, then use Ohm’s law.'),
+            explain: q('Rtđ = 4 + 8 = 12 Ω, nên I = 24 : 12 = 2 A.', 'Req = 4 + 8 = 12 Ω, so I = 24 : 12 = 2 A.')
           },
           {
-            id: 'p9oh-p3',
-            type: 'numeric',
-            kind: 'compute',
-            prompt: q(
-              'Ví dụ minh hoạ: Mắc song song hai điện trở R1 = 15 Ω và R2 = 30 Ω. Tính điện trở tương đương của đoạn mạch (đơn vị Ω).',
-              'Example: Connect R1 = 15 Ω and R2 = 30 Ω in parallel. Find the equivalent resistance (in Ω).'
-            ),
-            answer: 10,
-            unit: q('Ω', 'Ω'),
-            wrongFeedback: q('1/R_tđ = 1/15 + 1/30 = 3/30 = 1/10 -> R_tđ = 10 Ω.', '1/R_eq = 1/15 + 1/30 = 3/30 = 1/10 -> R_eq = 10 Ω.'),
-            explain: q('1/R_tđ = 1/15 + 1/30 = 1/10, suy ra R_tđ = 10 Ω (nhỏ hơn cả 15 Ω).', '1/R_eq = 1/15 + 1/30 = 1/10, so R_eq = 10 Ω.')
+            id: 'p9oh-p3', type: 'numeric', kind: 'compute',
+            prompt: q('Hai điện trở R₁ = 15 Ω và R₂ = 30 Ω mắc song song. Điện trở tương đương của đoạn mạch là bao nhiêu ôm?', 'Resistors R₁ = 15 Ω and R₂ = 30 Ω are in parallel. What is their equivalent resistance in ohms?'),
+            answer: 10, unit: q('Ω', 'Ω'),
+            wrongFeedback: q('Kết quả phải nhỏ hơn điện trở nhỏ nhất. Con cộng hai phân số nghịch đảo, rồi nhớ lật ngược lại.', 'The result must be smaller than the smallest resistor. Add the two reciprocals, then remember to turn the fraction over.'),
+            explain: q('1/Rtđ = 1/15 + 1/30 = 3/30 = 1/10, nên Rtđ = 10 Ω.', '1/Req = 1/15 + 1/30 = 3/30 = 1/10, so Req = 10 Ω.')
           },
           {
-            id: 'p9oh-p4',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: q('Có hai dây đồng cùng chiều dài nhưng dây A có tiết diện lớn gấp đôi dây B. So sánh điện trở của hai dây.', 'Two copper wires have equal length, but wire A has twice the cross-sectional area of wire B. Compare their resistances.'),
+            id: 'p9oh-p4', type: 'mcq', kind: 'what-if',
+            prompt: q('Một sợi dây đồng bị kéo giãn cho dài gấp đôi. Vì lượng đồng vẫn thế nên tiết diện chỉ còn một nửa. Điện trở của sợi dây thay đổi thế nào?', 'A copper wire is stretched to twice its length. The amount of copper is the same, so its cross-section is halved. How does its resistance change?'),
             options: [
-              { text: q('Điện trở dây A bằng một nửa dây B', 'Wire A has half the resistance of wire B'), correct: true, feedback: q('Chính xác! Theo R = ρ · l / S, tiết diện S tăng gấp đôi thì R giảm một nửa.', 'Correct! By R = ρ · l / S, doubling area S halves resistance R.') },
-              { text: q('Điện trở dây A lớn gấp đôi điện trở dây B', 'Wire A has twice the resistance of wire B'), feedback: q('Tiết diện S nằm ở mẫu số nên S lớn hơn thì R phải nhỏ hơn.', 'Area S is in the denominator, so wider wire means lower resistance.') },
-              { text: q('Hai dây có điện trở hoàn toàn bằng nhau vì cùng làm bằng đồng', 'Both have identical resistance since both are copper'), feedback: q('Cùng vật liệu (cùng ρ) nhưng khác tiết diện S thì R vẫn khác nhau.', 'Same material still gives different R when area S differs.') },
-              { text: q('Điện trở dây A lớn gấp bốn lần điện trở dây B', 'Wire A has four times the resistance of wire B'), feedback: q('R tỉ lệ nghịch bậc nhất với S, nên S gấp đôi làm R giảm một nửa.', 'R is inversely proportional to S, so doubling S halves R.') }
+              { text: q('Tăng gấp bốn', 'It becomes four times as large'), correct: true, feedback: q('Cả chiều dài lẫn tiết diện đều làm điện trở tăng.', 'Both the length and the cross-section raise the resistance.') },
+              { text: q('Tăng gấp đôi', 'It becomes twice as large'), feedback: q('Con mới tính một thay đổi. Sợi dây có hai thứ cùng đổi.', 'You used only one change. Two things about the wire changed.') },
+              { text: q('Không thay đổi', 'It stays the same as before'), feedback: q('Hai thay đổi này không bù nhau. Con xét riêng từng cái một.', 'The two changes do not cancel out. Look at them one at a time.') },
+              { text: q('Còn một nửa', 'It drops to half as large'), feedback: q('Dây mảnh đi thì lối đi của dòng điện rộng ra hay hẹp lại?', 'In a thinner wire, is the path for the current wider or narrower?') }
             ],
-            explain: q('R = ρ · l / S tỉ lệ nghịch với tiết diện S nên S gấp đôi thì R giảm đi một nửa.', 'R = ρ · l / S is inversely proportional to S, so doubling S halves R.')
+            explain: q('Trong R = ρ · l / S, l gấp đôi làm R gấp 2, S còn một nửa lại làm R gấp 2 nữa. Vậy R gấp 2 · 2 = 4 lần.', 'In R = ρ · l / S, doubling l makes R 2 times as large, and halving S makes it 2 times larger again. So R is 2 · 2 = 4 times as large.')
           },
           {
-            id: 'p9oh-p5',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q('Trong đoạn mạch song song gồm hai nhánh có cường độ lần lượt là I1 và I2, cường độ dòng điện mạch chính I bằng gì?', 'In a two-branch parallel circuit with branch currents I1 and I2, what is the main current I?'),
+            id: 'p9oh-p5', type: 'mcq', kind: 'explain',
+            prompt: q('Điện trở 10 Ω và 30 Ω mắc song song. Ampe kế ở nhánh 10 Ω chỉ 0,6 A, ở nhánh 30 Ω chỉ 0,2 A. Vì sao hai số chỉ khác nhau?', 'A 10 Ω and a 30 Ω resistor are in parallel. The ammeter in the 10 Ω branch reads 0.6 A, in the 30 Ω branch 0.2 A. Why do they differ?'),
             options: [
-              { text: q('Tổng hai nhánh: I = I1 + I2', 'Sum of branches: I = I1 + I2'), correct: true, feedback: q('Tuyệt vời! Dòng điện mạch chính chia ra các nhánh nên I = I1 + I2.', 'Great! Main current splits into the branches, so I = I1 + I2.') },
-              { text: q('Bằng nhau trên mọi nhánh: I = I1 = I2', 'Equal everywhere: I = I1 = I2'), feedback: q('I = I1 = I2 là đặc điểm của đoạn mạch nối tiếp, không phải song song.', 'I = I1 = I2 holds for series circuits, not parallel.') },
-              { text: q('Hiệu hai nhánh: I = I1 − I2', 'Difference of branches: I = I1 − I2'), feedback: q('Dòng điện mạch chính luôn lớn hơn từng nhánh riêng lẻ.', 'Main current is always larger than each individual branch.') },
-              { text: q('Bằng trung bình cộng hai dòng nhánh', 'Equal to the average of the two branches'), feedback: q('Dòng mạch chính là tổng (không chia đôi) của các dòng điện nhánh.', 'Main current is the sum, not the average, of branch currents.') }
+              { text: q('Cùng hiệu điện thế, nhánh 10 Ω cản ít hơn', 'At the same voltage, the 10 Ω branch resists less'), correct: true, feedback: q('Điện trở lớn gấp ba thì dòng điện chỉ còn một phần ba.', 'Three times the resistance leaves a third of the current.') },
+              { text: q('Nhánh 10 Ω nhận hiệu điện thế lớn gấp ba', 'The 10 Ω branch gets three times the voltage'), feedback: q('Con thử tính U = I · R cho từng nhánh rồi so.', 'Work out U = I · R for each branch and compare.') },
+              { text: q('Nhánh 10 Ω dùng bớt điện, nhánh kia nhận phần thừa', 'The 10 Ω branch uses some, the other gets the rest'), feedback: q('Dòng điện chia ra cùng lúc ở chỗ rẽ, không nhánh nào đi trước.', 'The current splits all at once at the junction; no branch goes first.') },
+              { text: q('Nhánh 10 Ω gần pin hơn nên nhận dòng mạnh hơn', 'The 10 Ω branch is nearer the battery, so it gets more'), feedback: q('Đổi chỗ hai nhánh thì số chỉ ở mỗi điện trở vẫn thế.', 'Swap the two branches and each resistor keeps its reading.') }
             ],
-            explain: q('Trong đoạn mạch song song, cường độ dòng điện mạch chính bằng tổng cường độ các mạch nhánh: I = I1 + I2.', 'In parallel circuits, main current equals the sum of branch currents: I = I1 + I2.')
+            explain: q('U ở hai nhánh là 0,6 · 10 = 6 V và 0,2 · 30 = 6 V, bằng nhau. Dòng điện ở mạch chính là 0,6 + 0,2 = 0,8 A.', 'The voltages are 0.6 · 10 = 6 V and 0.2 · 30 = 6 V, the same. The main current is 0.6 + 0.2 = 0.8 A.')
           },
           {
-            id: 'p9oh-p6',
-            type: 'mcq',
-            kind: 'connect',
-            figure: {
-              svg: figConnectPower(),
-              alt: q('Sơ đồ nối Định luật Ohm tìm I = U/R sang Bài 13 Công suất điện P = U·I.', 'Diagram linking Ohm\'s law I = U/R to Lesson 13 Electric power P = U·I.')
-            },
-            prompt: q('Nếu giữ nguyên hiệu điện thế U của nguồn nhưng thay bằng điện trở R nhỏ hơn một nửa, cường độ dòng điện I thay đổi ra sao?', 'Keeping source voltage U fixed, if you replace R with half the resistance, what happens to current I?'),
+            id: 'p9oh-p6', type: 'mcq', kind: 'connect',
+            figure: { svg: figTwoLines(), alt: q('Đồ thị I theo U của điện trở A (nét liền) và B (nét đứt). Ở 6 V, A có 0,6 A, B có 0,2 A.', 'I against U for resistor A (solid line) and B (dashed line). At 6 V, A carries 0.6 A and B 0.2 A.') },
+            prompt: q('Hai đường thẳng là đồ thị của hai điện trở A và B. Điện trở của A và của B, cái nào lớn hơn?', 'The two straight lines belong to resistors A and B. Which resistance is larger?'),
             options: [
-              { text: q('Tăng gấp đôi', 'Doubles'), correct: true, feedback: q('Đúng rồi! Theo I = U / R, R giảm một nửa thì I tăng gấp đôi (nên công suất tiêu thụ cũng tăng).', 'Right! By I = U / R, halving R doubles I.') },
-              { text: q('Giảm đi một nửa so với ban đầu', 'Drops to half its initial value'), feedback: q('I tỉ lệ nghịch với R nên R giảm thì I phải tăng.', 'I is inversely proportional to R, so smaller R means larger I.') },
-              { text: q('Giữ nguyên không đổi vì nguồn U không đổi', 'Stays unchanged since voltage U is fixed'), feedback: q('Dòng điện phụ thuộc cả U lẫn R; R nhỏ hơn cản trở dòng ít hơn.', 'Current depends on both U and R; smaller R opposes less.') },
-              { text: q('Giảm về bằng 0 A ngay lập tức', 'Drops immediately to 0 A'), feedback: q('Chỉ khi mạch hở dòng điện mới bằng 0 A.', 'Current is zero only in an open circuit.') }
+              { text: q('B lớn gấp ba lần A', 'B is three times A'), correct: true, feedback: q('Đường thoải hơn nghĩa là cùng số vôn mà dòng điện yếu hơn.', 'A flatter line means a weaker current at the same volts.') },
+              { text: q('A lớn gấp ba lần B', 'A is three times B'), feedback: q('Con đọc dòng điện của từng đường ở cùng 6 V rồi dùng định luật Ohm.', 'Read the current of each line at the same 6 V, then use Ohm’s law.') },
+              { text: q('A lớn hơn B 0,4 Ω', 'A is 0.4 Ω more than B'), feedback: q('Con vừa trừ hai dòng điện, đơn vị của nó là ampe.', 'You subtracted two currents, and their unit is the ampere.') },
+              { text: q('A và B bằng nhau', 'A and B are equal'), feedback: q('Cùng đi qua gốc toạ độ chưa đủ. Con xem thêm độ dốc.', 'Both going through the origin is not enough. Look at the slopes too.') }
             ],
-            explain: q('Theo định luật Ohm I = U / R, khi U không đổi mà R giảm một nửa thì I tăng gấp đôi.', 'By I = U / R, with fixed U, halving R doubles I.')
+            explain: q('R của A là 6 : 0,6 = 10 Ω, R của B là 6 : 0,2 = 30 Ω. Trên đồ thị I theo U, đường càng dốc thì điện trở càng nhỏ.', 'R of A is 6 : 0.6 = 10 Ω, R of B is 6 : 0.2 = 30 Ω. On a graph of I against U, the steeper line has the smaller resistance.')
           }
         ]
       },
       apply: {
-        intro: q('Vận dụng kiến thức điện trở, điện trở suất và cách mắc mạch vào thực tế đời sống.', 'Apply resistance, resistivity, and circuit wiring to everyday life.'),
+        intro: q('Con chọn dây, chọn cách mắc và giữ an toàn với pin. Các tình huống là giả sử.', 'Choose a wire, choose a circuit and stay safe with batteries. The situations in these questions are made up.'),
         questions: [
           {
-            id: 'p9oh-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Theo Bảng 11.3, đồng có điện trở suất 1,70·10⁻⁸ Ωm, còn bạc 1,47·10⁻⁸ Ωm và nhôm 2,80·10⁻⁸ Ωm. Vì sao dây điện gia đình thường làm bằng đồng?', 'Copper has resistivity 1.70e-8 Ωm, silver 1.47e-8, aluminum 2.80e-8. Why is household wiring usually copper?'),
+            id: 'p9oh-a1', type: 'mcq', kind: 'real-world',
+            figure: { svg: figCoils(), alt: q('Bốn cuộn dây: nhôm ρ 2,8 tiết diện 2 mm²; đồng ρ 1,7 tiết diện 1 mm²; sắt ρ 10 tiết diện 4 mm²; đồng ρ 1,7 tiết diện 0,5 mm². ρ tính theo 10⁻⁸ Ωm.', 'Four coils: aluminium ρ 2.8, area 2 mm²; copper ρ 1.7, area 1 mm²; iron ρ 10, area 4 mm²; copper ρ 1.7, area 0.5 mm². ρ is in 10⁻⁸ Ωm.') },
+            prompt: q('Bóng đèn 12 V ở cuối vườn bị tối vì dây nối quá dài. Bố có bốn cuộn dây dài bằng nhau như trong hình. Dùng cuộn nào thì điện trở của dây nhỏ nhất?', 'A 12 V lamp at the end of the garden is dim because its wire is so long. Dad has four coils of equal length, as in the picture. Which one has the smallest resistance?'),
             options: [
-              { text: q('Dẫn điện tốt và giá hợp lí hơn bạc nhiều', 'Good conductor and far cheaper than silver'), correct: true, feedback: q('Rất thực tế! Bạc dẫn điện tốt hơn một chút nhưng quá đắt; đồng dẫn điện tốt và bền kinh tế.', 'Practical! Silver conducts slightly better but is far too expensive; copper balances performance and cost.') },
-              { text: q('Vì đồng có điện trở suất lớn nhất trong mọi kim loại', 'Because copper has the highest resistivity of all metals'), feedback: q('Ngược lại, dây dẫn điện cần điện trở suất nhỏ để ít hao phí năng lượng.', 'Wires need low resistivity to minimize energy loss.') },
-              { text: q('Vì nhôm hoàn toàn không dẫn điện nên không làm dây được', 'Because aluminum cannot conduct electricity at all'), feedback: q('Nhôm vẫn dẫn điện tốt và nhẹ nên thường dùng làm đường dây điện cao áp.', 'Aluminum conducts well and is light, so it is used in high-voltage power lines.') },
-              { text: q('Vì đồng nhẹ hơn nhôm rất nhiều lần trên cùng kích thước', 'Because copper is much lighter than aluminum'), feedback: q('Nhôm nhẹ hơn đồng, còn đồng dẫn điện tốt hơn nhôm.', 'Aluminum is lighter; copper is chosen indoors for lower resistance.') }
+              { text: q('Nhôm 2 mm²', 'Aluminium, 2 mm²'), correct: true, feedback: q('Cùng chiều dài thì chỉ cần so ρ chia cho S.', 'With equal lengths you only need to compare ρ divided by S.') },
+              { text: q('Đồng 1 mm²', 'Copper, 1 mm²'), feedback: q('Con mới so chất làm dây. Con xem thêm tiết diện.', 'You compared only the materials. Look at the cross-sections too.') },
+              { text: q('Sắt 4 mm²', 'Iron, 4 mm²'), feedback: q('Con mới so tiết diện. Con xem thêm điện trở suất.', 'You compared only the cross-sections. Look at the resistivity too.') },
+              { text: q('Đồng 0,5 mm²', 'Copper, 0.5 mm²'), feedback: q('Dây này mảnh nhất. Dây mảnh cho dòng điện qua dễ hơn hay khó hơn?', 'This is the thinnest wire. Does a thin wire let the current through more or less easily?') }
             ],
-            explain: q('Đồng có điện trở suất rất nhỏ (chỉ sau bạc) và giá thành hợp lí nên phổ biến cho dây điện gia đình.', 'Copper has very low resistivity (second only to silver) at a reasonable cost.')
+            explain: q('ρ chia S lần lượt là 1,4; 1,7; 2,5 và 3,4. Dây có điện trở nhỏ thì chiếm ít vôn hơn, nên đèn sáng hơn. Dây trong nhà hay dùng đồng vì đồng dẫn tốt mà rẻ hơn bạc nhiều.', 'ρ divided by S is 1.4, 1.7, 2.5 and 3.4. A wire with less resistance takes fewer volts, so the lamp is brighter. Wires at home are often copper, a good conductor far cheaper than silver.')
           },
           {
-            id: 'p9oh-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Khi dây điện bị hở vỏ làm hai lõi dây chạm thẳng vào nhau ("chập điện"), vì sao dễ gây hoả hoạn?', 'When bare live wires touch directly (a short circuit), why can a fire start easily?'),
+            id: 'p9oh-a2', type: 'mcq', kind: 'real-world',
+            prompt: q('Con bỏ viên pin 9 V vào ngăn kéo có chìa khoá. Chìa khoá chạm vào cả hai cực pin và nóng rực lên. Vì sao?', 'You drop a 9 V battery into a drawer with some keys. A key touches both battery posts and gets very hot. Why?'),
             options: [
-              { text: q('Điện trở rất nhỏ làm dòng điện tăng vọt, nóng mạnh', 'Tiny resistance makes current spike and overheat'), correct: true, feedback: q('Chính xác! Theo I = U / R, khi R gần bằng 0 thì I tăng rất lớn làm dây nóng đỏ, cháy lớp vỏ.', 'Correct! By I = U / R, near-zero R causes huge current that overheats wires.') },
-              { text: q('Điện trở tăng lên vô cùng lớn khiến nguồn điện bị nổ', 'Resistance becomes infinite and explodes the source'), feedback: q('Chập mạch làm điện trở giảm cực nhỏ chứ không tăng lớn.', 'A short circuit drops resistance close to zero, not infinity.') },
-              { text: q('Dòng điện giảm ngay về 0 A làm mất điện toàn nhà', 'Current drops immediately to 0 A across the home'), feedback: q('Trước khi cầu chì hoặc aptomat ngắt, dòng điện tăng vọt rất nguy hiểm.', 'Before a breaker trips, current spikes dangerously high.') },
-              { text: q('Hiệu điện thế lưới điện tự tăng gấp mười lần', 'Mains voltage jumps ten times higher'), feedback: q('Hiệu điện thế nguồn vẫn giữ khoảng 220 V; chính R giảm đột ngột làm I tăng vọt.', 'Mains voltage stays around 220 V; the sudden drop in R spikes I.') }
+              { text: q('Chìa khoá có điện trở rất nhỏ nên dòng rất mạnh', 'The key’s tiny resistance lets a huge current flow'), correct: true, feedback: q('Theo I = U / R, số chia càng nhỏ thì I càng lớn.', 'In I = U / R, the smaller the divisor, the larger I is.') },
+              { text: q('Chìa khoá có điện trở rất lớn nên giữ nhiệt lại', 'The key’s huge resistance keeps all the heat inside'), feedback: q('Kim loại dẫn điện tốt hay kém? Con xem lại bảng ρ.', 'Is metal a good or a poor conductor? Look at the ρ table again.') },
+              { text: q('Chìa khoá làm số vôn của pin tăng lên rất cao', 'The key makes the voltage of the battery shoot up'), feedback: q('Một miếng kim loại không thể tăng số vôn của viên pin.', 'A piece of metal cannot raise the volts of a battery.') },
+              { text: q('Chìa khoá chặn dòng điện lại nên pin bị dồn ứ', 'The key blocks the current, so it piles up inside'), feedback: q('Chạm cả hai cực thì mạch kín hay mạch hở?', 'When both posts are touched, is the circuit closed or open?') }
             ],
-            explain: q('Chập điện làm điện trở mạch giảm cực nhỏ, theo định luật Ohm dòng điện tăng đột biến gây toả nhiệt mạnh và cháy.', 'A short circuit makes R tiny, so Ohm\'s law gives a huge current surge and fire risk.')
+            explain: q('Đó là đoản mạch, dòng điện lớn làm kim loại nóng và có thể gây cháy. Con dán băng dính lên hai cực trước khi cất. Dây điện trong nhà bị chập cũng vậy nhưng nguy hiểm hơn nhiều, nên nhà cần có cầu dao tự ngắt.', 'This is a short circuit: the large current heats the metal and can start a fire. Tape over the posts before you store the battery. House wires can short too, far more dangerously, so a home needs circuit breakers.')
           },
           {
-            id: 'p9oh-a3',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Tại sao ti vi, quạt điện, tủ lạnh và bóng đèn trong nhà đều được mắc song song vào mạng điện?', 'Why are TVs, fans, refrigerators, and lamps in a house wired in parallel?'),
+            id: 'p9oh-a3', type: 'mcq', kind: 'real-world',
+            prompt: q('Con lắp hai bóng đèn 3 V cho nhà búp bê, dùng nguồn pin 3 V. Con muốn cả hai sáng bình thường và tắt được từng bóng. Con mắc thế nào?', 'You put two 3 V lamps in a doll’s house, with a 3 V battery pack. Both must shine normally, and you want to switch each one off alone. How do you wire them?'),
             options: [
-              { text: q('Hoạt động độc lập, tắt hay hỏng 1 thiết bị không ảnh hưởng thiết bị khác', 'Run independently; turning off or losing one leaves others working'), correct: true, feedback: q('Đúng chuẩn! Mắc song song giúp bật/tắt từng thiết bị độc lập và cùng nhận hiệu điện thế định mức.', 'Spot on! Parallel wiring allows independent switching and proper rated voltage.') },
-              { text: q('Để tăng điện trở tương đương của toàn nhà lên thật lớn', 'To maximize the total resistance of the whole house'), feedback: q('Mắc song song thực chất làm giảm điện trở tương đương so với từng nhánh.', 'Parallel wiring actually lowers equivalent resistance.') },
-              { text: q('Để mọi thiết bị đều có cùng cường độ dòng điện như nhau', 'So every appliance carries the exact same current'), feedback: q('Tủ lạnh và bóng đèn cần cường độ dòng điện rất khác nhau; cùng I là mạch nối tiếp.', 'Appliances draw different currents; equal current is series wiring.') },
-              { text: q('Để khi tắt công tắc bóng đèn thì tủ lạnh cũng tự tắt theo', 'So switching off a lamp also turns off the fridge'), feedback: q('Tủ lạnh phải chạy liên tục ngay cả khi ta tắt hết đèn ngủ.', 'A fridge must stay on even when lights are switched off.') }
+              { text: q('Song song, mỗi nhánh một công tắc', 'In parallel, a switch in each branch'), correct: true, feedback: q('Mỗi bóng có đủ 3 V và một đường đi riêng.', 'Each lamp gets the full 3 V and a path of its own.') },
+              { text: q('Nối tiếp, cạnh mỗi bóng một công tắc', 'In series, a switch next to each lamp'), feedback: q('Con thử mở một công tắc rồi lần theo đường đi của dòng điện.', 'Open one switch and follow the path of the current.') },
+              { text: q('Song song, một công tắc ở mạch chính', 'In parallel, one switch in the main wire'), feedback: q('Hai bóng sáng tốt, nhưng công tắc này điều khiển mấy bóng?', 'Both lamps shine well, but how many does this switch control?') },
+              { text: q('Nối tiếp, một công tắc ở cạnh pin', 'In series, one switch next to the battery'), feedback: q('Hai bóng phải chia nhau 3 V. Con xem chúng còn sáng bình thường không.', 'The two lamps must share 3 V. Will they still shine normally?') }
             ],
-            explain: q('Mắc song song giúp các thiết bị điện gia đình hoạt động độc lập và nhận đúng hiệu điện thế định mức.', 'Parallel wiring lets home appliances operate independently at the same supply voltage.')
+            explain: q('Đèn, quạt, tủ lạnh trong nhà cũng mắc song song. Máy nào cũng nhận đủ hiệu điện thế, và tắt máy này thì máy kia vẫn chạy.', 'Lamps, fans and the fridge at home are wired in parallel too. Each gets the full voltage, and one can be off while the others run.')
           },
           {
-            id: 'p9oh-a4',
-            type: 'open',
-            kind: 'explain',
-            prompt: q('So sánh đặc điểm cường độ dòng điện và điện trở tương đương của đoạn mạch hai điện trở mắc nối tiếp với mắc song song.', 'Compare current and equivalent resistance for two resistors in series versus in parallel.'),
+            id: 'p9oh-a4', type: 'open', kind: 'explain',
+            prompt: q('Bạn con nói “Thêm điện trở thì dòng điện lúc nào cũng yếu đi”. Con trả lời bạn, có so sánh nối tiếp với song song và một ví dụ bằng số.', 'A friend says, “Adding a resistor always makes the current weaker.” Answer your friend. Compare series with parallel and give one example with numbers.'),
             points: [
-              q('Nối tiếp: I = I1 = I2 và R_tđ = R1 + R2 (lớn hơn từng điện trở)', 'Series: I = I1 = I2 and R_eq = R1 + R2 (larger than each resistor)'),
-              q('Song song: I = I1 + I2 và 1/R_tđ = 1/R1 + 1/R2 (nhỏ hơn từng điện trở)', 'Parallel: I = I1 + I2 and 1/R_eq = 1/R1 + 1/R2 (smaller than each)')
+              q('Nối tiếp thì I = I₁ = I₂ và Rtđ = R₁ + R₂, lớn hơn từng điện trở, nên dòng điện yếu đi', 'In series I = I₁ = I₂ and Req = R₁ + R₂, larger than each resistor, so the current gets weaker'),
+              q('Song song thì I = I₁ + I₂ và Rtđ nhỏ hơn từng điện trở, nên dòng điện mạch chính mạnh lên', 'In parallel I = I₁ + I₂ and Req is smaller than each resistor, so the main current gets stronger'),
+              q('Ví dụ dùng cùng một hiệu điện thế và tính đúng I = U / R', 'The example keeps the same voltage and uses I = U / R correctly')
             ],
-            model: q(
-              'Ở mạch nối tiếp, cường độ dòng điện bằng nhau tại mọi điểm (I = I1 = I2) và điện trở tương đương bằng tổng R_tđ = R1 + R2. Ở mạch song song, dòng mạch chính bằng tổng dòng các nhánh (I = I1 + I2) và 1/R_tđ = 1/R1 + 1/R2 nên R_tđ nhỏ hơn từng điện trở thành phần.',
-              'In series, current is identical everywhere (I = I1 = I2) and R_eq = R1 + R2. In parallel, main current equals the sum of branch currents (I = I1 + I2) and 1/R_eq = 1/R1 + 1/R2, so R_eq is smaller than each individual resistor.'
-            ),
-            explain: q('Mạch nối tiếp cộng điện trở và giữ nguyên I; mạch song song cộng dòng nhánh và giảm R tương đương.', 'Series circuits add resistances with equal I; parallel circuits add branch currents and lower R_eq.')
+            model: q('Bạn chỉ đúng với mắc nối tiếp. Ví dụ pin 6 V và điện trở 6 Ω cho dòng 1 A. Mắc nối tiếp thêm 6 Ω nữa thì Rtđ = 12 Ω, dòng điện còn 0,5 A. Nếu mắc song song thì mỗi nhánh có 1 A, mạch chính có 2 A. Khi ấy Rtđ chỉ còn 3 Ω, vì dòng điện có thêm một đường đi.',
+              'You are right only for series. A 6 V battery with a 6 Ω resistor gives 1 A. Add another 6 Ω in series and Req = 12 Ω, so the current drops to 0.5 A. In parallel each branch carries 1 A, so the main wire carries 2 A. Then Req is only 3 Ω, because the current has another path.'),
+            explain: q('Cách mắc mới quyết định. Thêm vào cùng một đường thì cản nhiều hơn, mở thêm đường mới thì dòng điện chạy dễ hơn.', 'The wiring decides. One more on the same path holds the current back more; a new path lets more current through.')
           }
         ],
-        mission: q(
-          'Quan sát bảng công tắc đèn trong nhà (không mở nắp ổ điện) để kiểm chứng rằng tắt một đèn không làm quạt hay đèn khác tắt — minh chứng thực tế của cách mắc song song.',
-          'Observe wall switches at home (never open outlets) to confirm turning off one lamp leaves other lights or fans running—everyday proof of parallel wiring.'
-        )
+        mission: q('Tối nay con tắt một bóng đèn rồi xem quạt và các đèn khác có tắt theo không. Sau đó con vẽ sơ đồ mạch giải thích điều vừa thấy. Con chỉ bấm công tắc, không mở hay chạm vào ổ điện.', 'Tonight, switch off one lamp and see whether the fan and the other lamps go off too. Then draw a circuit that explains what you saw. Only use the switches; never open or touch a socket.')
       },
       review: {
         cards: [
-          { id: 'p9oh-r1', front: q('Phát biểu và công thức định luật Ohm?', 'State Ohm\'s law and its formula?'), back: q('I tỉ lệ thuận với U và tỉ lệ nghịch với R: I = U / R (A, V, Ω).', 'I is proportional to U and inversely proportional to R: I = U / R (A, V, Ω).') },
+          { id: 'p9oh-r1', front: q('Phát biểu và công thức định luật Ohm?', 'State Ohm\'s law and its formula?'), back: q('Khi R không đổi, I tỉ lệ thuận với U và tỉ lệ nghịch với R: I = U / R (A, V, Ω).', 'With R constant, I is proportional to U and inversely proportional to R: I = U / R (A, V, Ω).') },
           { id: 'p9oh-r2', front: q('Công thức tính điện trở đoạn dây dẫn?', 'Formula for wire resistance?'), back: q('R = ρ · l / S (ρ: điện trở suất Ωm, l: chiều dài m, S: tiết diện m²).', 'R = ρ · l / S (ρ: resistivity Ωm, l: length m, S: area m²).') },
-          { id: 'p9oh-r3', front: q('Cường độ dòng điện và R_tđ của mạch nối tiếp?', 'Current and R_eq in a series circuit?'), back: q('I = I1 = I2 = ... = In và R_tđ = R1 + R2 + ... + Rn.', 'I = I1 = I2 = ... = In and R_eq = R1 + R2 + ... + Rn.') },
-          { id: 'p9oh-r4', front: q('Cường độ dòng điện và R_tđ của mạch song song?', 'Current and R_eq in a parallel circuit?'), back: q('I = I1 + I2 + ... + In và 1/R_tđ = 1/R1 + 1/R2 + ... + 1/Rn.', 'I = I1 + I2 + ... + In and 1/R_eq = 1/R1 + 1/R2 + ... + 1/Rn.') },
-          { id: 'p9oh-r5', front: q('Vì sao mắc thêm điện trở song song làm R_tđ giảm?', 'Why does adding a parallel resistor lower R_eq?'), back: q('Mở thêm nhánh dẫn cho dòng điện đi qua nên tổng cường độ I tăng và R_tđ giảm.', 'It adds another path for current, raising total current I and lowering R_eq.') },
+          { id: 'p9oh-r3', front: q('Cường độ dòng điện và điện trở tương đương Rtđ của mạch nối tiếp?', 'Current and equivalent resistance Req in a series circuit?'), back: q('I = I₁ = I₂ và Rtđ = R₁ + R₂. Có thêm điện trở thì cộng thêm vào Rtđ.', 'I = I₁ = I₂ and Req = R₁ + R₂. With more resistors, add each one to Req.') },
+          { id: 'p9oh-r4', front: q('Cường độ dòng điện và điện trở tương đương Rtđ của mạch song song?', 'Current and equivalent resistance Req in a parallel circuit?'), back: q('I = I₁ + I₂ và 1/Rtđ = 1/R₁ + 1/R₂. Mỗi nhánh thêm vào thì cộng thêm một số hạng.', 'I = I₁ + I₂ and 1/Req = 1/R₁ + 1/R₂. With more branches, add a term for each one.') },
+          { id: 'p9oh-r5', front: q('Vì sao mắc thêm điện trở song song làm Rtđ giảm?', 'Why does adding a parallel resistor lower Req?'), back: q('Mở thêm nhánh dẫn cho dòng điện đi qua nên tổng cường độ I tăng và Rtđ giảm.', 'It adds another path for current, raising total current I and lowering Req.') },
           { id: 'p9oh-r6', front: q('Quy đổi 1 kΩ và 1 MΩ sang ôm (Ω)?', 'Convert 1 kΩ and 1 MΩ to ohms (Ω)?'), back: q('1 kΩ = 1 000 Ω; 1 MΩ = 1 000 000 Ω.', '1 kΩ = 1,000 Ω; 1 MΩ = 1,000,000 Ω.') }
         ]
       }
