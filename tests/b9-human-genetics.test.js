@@ -179,11 +179,11 @@ test(ID + ': riskLevel keeps its order from unrelated to close', () => {
 });
 
 /* ===== Widget: what counts ===== */
-test(ID + ': three first guesses finish each task; nothing is done at the start', () => {
+test(ID + ': four first guesses finish each task; nothing is done at the start', () => {
   const w = H.mount(); assert.deepEqual(w.calls, []);
   check(w); assert.match(w.says('vi'), /Con đoán trước/); assert.deepEqual(w.calls, []);
   names.forEach((g) => {
-    const v = H.mount(); play(v, g, 0, true); play(v, g, 1, true); assert.deepEqual(v.calls, []);
+    const v = H.mount(); play(v, g, 0, true); play(v, g, 1, true); play(v, g, 2, true); assert.deepEqual(v.calls, []);
     play(v, g, 1, true); assert.deepEqual(v.calls, [], 'the same picture twice counts once');
     play(v, g, 4, true); assert.deepEqual([...new Set(v.calls)], [TASK[g]]);
   });
@@ -226,4 +226,14 @@ test(ID + ': the picture gives nothing away before the check; buttons are kept',
   assert.equal(btn(w, 'mode', 'home').getAttribute('aria-pressed'), 'true');
   const src = fs.readFileSync(path.join(__dirname, '..', 'lessons', ID, 'widgets.js'), 'utf8');
   assert.match(src, /min-height:46px/);
+});
+
+test(ID + ': ' + 'widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const games = names.map((g) => [g, Array.from(GAMES[g].cases, (c, i) => place(g, i)), 3, H.mount().model.NEED]);
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 2, 0, 0, 1], 3) >= 4, 'negative: the old places can be beaten');
 });

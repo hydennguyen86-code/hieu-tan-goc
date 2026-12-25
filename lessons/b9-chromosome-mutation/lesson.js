@@ -166,9 +166,9 @@
         ),
         widget: 'b9-chromosome-mutation/chrom-editor',
         tasks: [
-          { id: 'b9cm-t1', auto: true, text: q('Mở Gọi tên. So NST trước và sau, đoán đúng ngay lần đầu ở 3 hình.', 'Open Name it. Compare before and after; get 3 pictures right on the first guess.') },
-          { id: 'b9cm-t2', auto: true, text: q('Mở Xếp đoạn. Đoán đúng dãy chữ sau đột biến ngay lần đầu ở 3 hình.', 'Open New order. Guess the letters after the mutation, right the first time, for 3 pictures.') },
-          { id: 'b9cm-t3', auto: true, text: q('Mở Đếm NST. Đoán đúng loại tế bào ngay lần đầu ở 3 hình.', 'Open Count. Guess the kind of cell, right the first time, for 3 pictures.') }
+          { id: 'b9cm-t1', auto: true, text: q('Mở Gọi tên. So NST trước và sau, đoán đúng ngay lần đầu ở 4 hình.', 'Open Name it. Compare before and after; get 4 pictures right on the first guess.') },
+          { id: 'b9cm-t2', auto: true, text: q('Mở Xếp đoạn. Đoán đúng dãy chữ sau đột biến ngay lần đầu ở 4 hình.', 'Open New order. Guess the letters after the mutation, right the first time, for 4 pictures.') },
+          { id: 'b9cm-t3', auto: true, text: q('Mở Đếm NST. Đoán đúng loại tế bào ngay lần đầu ở 4 hình.', 'Open Count. Guess the kind of cell, right the first time, for 4 pictures.') }
         ]
       },
       why: {

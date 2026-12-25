@@ -46,7 +46,7 @@
       ask: b('Hai người tô vàng là con chú, con bác.', 'The two yellow people are cousins: their fathers are brothers.'),
       why: b('Ông bà chung là đời 1, hai anh em trai là đời 2, hai người này là đời 3. Luật cấm kết hôn.', 'The shared grandparents are generation 1, the two brothers 2, these two 3. The law forbids marriage.'),
       tree: { n: { p: ['m', 200, 0], q: ['f', 270, 0], s: ['m', 150, 1], t: ['m', 320, 1], a: ['m', 150, 2], b: ['f', 320, 2] }, c: [['p', 'q']], k: { s: ['p', 'q'], t: ['p', 'q'], a: ['s'], b: ['t'] } } },
-    { id: 'half', order: ['g3', 'g2', 'out'], answer: 'g2', pair: ['a', 'b'],
+    { id: 'half', order: ['g3', 'out', 'g2'], answer: 'g2', pair: ['a', 'b'],
       ask: b('Hai người tô vàng có cùng mẹ nhưng khác bố.', 'The two yellow people have the same mother but different fathers.'),
       why: b('Mẹ chung là đời 1, hai con là đời 2. Khác bố vẫn là họ hàng gần. Luật cấm kết hôn.', 'The shared mother is generation 1, her two children are 2. Different fathers, still close kin. The law forbids marriage.'),
       tree: { n: { p: ['m', 135, 0], q: ['f', 235, 0], r: ['m', 335, 0], a: ['m', 185, 1], b: ['f', 285, 1] }, c: [['p', 'q'], ['q', 'r']], k: { a: ['p', 'q'], b: ['q', 'r'] } } },
@@ -67,7 +67,7 @@
   /* ---------- Game 2: how many ways can the allele a reach the baby? ---------- */
   var WAY = { w0: b('Không đường nào', 'No way'), w1: b('Một đường', 'One way'), w2: b('Hai đường', 'Two ways') };
   var WAYS = [
-    { id: 'strangers', order: ['w2', 'w1', 'w0'], answer: 'w1',
+    { id: 'strangers', order: ['w2', 'w0', 'w1'], answer: 'w1',
       ask: b('Bố và mẹ của em bé không có họ hàng. Ông nội mang Aa.', 'The baby\'s parents are not related. The father\'s father is Aa.'),
       why: b('Allele a chỉ đi qua phía bố. Em bé nhận nhiều nhất một a, nên không thể là aa.', 'The allele a comes only through the father. The baby gets one a at most, so it cannot be aa.'),
       tree: { n: { p: ['m', 90, 0], q: ['f', 150, 0], u: ['m', 250, 0], v: ['f', 310, 0], a: ['m', 150, 1], b: ['f', 250, 1], z: ['?', 200, 2] }, c: [['p', 'q'], ['u', 'v'], ['a', 'b']], k: { a: ['p', 'q'], b: ['u', 'v'], z: ['a', 'b'] }, aa: ['p'] },
@@ -112,7 +112,7 @@
     { id: 'kin-or-not', order: ['same', 'A', 'B'], answer: 'A', trees: [cousins(100, 'p'), strangers(300, 'p')],
       ask: b('Nhà A: bố mẹ là anh em họ, ông chung mang Aa. Nhà B: bố mẹ không họ hàng, ông nội mang Aa.', 'Family A: the parents are cousins and their shared grandfather is Aa. Family B: the parents are not related; the father\'s father is Aa.'),
       why: b('Nhà A có hai đường cho a, cơ hội là 1/64. Nhà B chỉ có một đường nên em bé không thể là aa.', 'Family A has two ways for a: a chance of 1/64. Family B has only one way, so the baby cannot be aa.') },
-    { id: 'near-or-far', order: ['B', 'same', 'A'], answer: 'B', trees: [second(100), cousins(300, 'p')],
+    { id: 'near-or-far', order: ['same', 'B', 'A'], answer: 'B', trees: [second(100), cousins(300, 'p')],
       ask: b('Nhà A: bố mẹ có chung cụ. Nhà B: bố mẹ có chung ông bà. Một người ở đời 1 mang Aa.', 'Family A: the parents share great-grandparents. Family B: the parents share grandparents. One person in generation 1 is Aa.'),
       why: b('Mỗi lần truyền, a chỉ có một nửa cơ hội đi tiếp. Nhà A qua 8 lần truyền, nhà B chỉ 6 lần.', 'At each step a has only half a chance to go on. Family A needs 8 steps, family B only 6.') },
     { id: 'grandpa-or-grandma', order: ['A', 'B', 'same'], answer: 'same', trees: [cousins(100, 'p'), cousins(300, 'q')],
@@ -133,7 +133,7 @@
     home: { task: 'b9hg-t3', name: b('So hai nhà', 'Compare two families'), cases: HOMES, words: HOME, h: 268,
       tell: b('Người tô đỏ mang Aa, những người khác không mang a. Em bé nhà nào dễ nhận đủ hai allele a hơn?', 'Red people are Aa; nobody else has a. Which baby is more likely to get two alleles a?') }
   };
-  var NEED = 3;
+  var NEED = 4;
 
   /* ---------- pictures ---------- */
   var INK = '#0f172a', RED = '#b91c1c';

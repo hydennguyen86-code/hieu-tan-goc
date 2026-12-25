@@ -145,7 +145,7 @@ test(ID + ': widget answers follow from the letters and the counts', () => {
     const same = c.sets.every((n) => n === c.sets[0]);
     assert.equal(c.options[c.answer], !same ? 'aneuploid' : c.sets[0] === 2 ? 'normal' : 'polyploid', c.id);
   });
-  /* six pictures a game: no place and no name is right three times */
+  /* six pictures a game: no place and no name is right four times */
   m.GAMES.forEach((g) => {
     assert.equal(g.cases.length, 6);
     [0, 1, 2].forEach((k) => assert.ok(g.cases.filter((c) => c.answer === k).length < m.NEED));
@@ -166,10 +166,10 @@ test(ID + ': widget opens with nothing done and shows nothing before the guess',
 
 test(ID + ': the tasks are done exactly as their texts say', () => {
   const w = H.mount();
-  S.explore.tasks.forEach((t, i) => { assert.match(t.text.vi, /ngay lần đầu.*3 hình/); assert.match(t.text.en, /first.*|3 pictures/); assert.ok(t.text.vi.includes(w.model.GAMES[i].name.vi) && t.text.en.includes(w.model.GAMES[i].name.en)); });
+  S.explore.tasks.forEach((t, i) => { assert.match(t.text.vi, /ngay lần đầu.*4 hình/); assert.match(t.text.en, /4 pictures/); assert.ok(t.text.vi.includes(w.model.GAMES[i].name.vi) && t.text.en.includes(w.model.GAMES[i].name.en)); });
   [0, 1, 2].forEach((g) => {
     press(w, 'mode', g); const a = answers(g);
-    guess(w, 0, a[0]); press(w, 'pick', a[0]); guess(w, 0, a[0]); guess(w, 1, a[1]);
+    guess(w, 0, a[0]); press(w, 'pick', a[0]); guess(w, 0, a[0]); guess(w, 1, a[1]); guess(w, 3, a[3]);
     assert.equal(w.calls.includes(TASKS[g]), false, 'the same picture does not count twice');
     guess(w, 2, a[2]); assert.ok(w.calls.includes(TASKS[g]));
   });
@@ -180,7 +180,7 @@ test(ID + ': a wrong first guess locks the picture until a new one is right', ()
   const w = H.mount(), a = answers(0), wrong = (c) => (a[c] + 1) % 3;
   guess(w, 0, wrong(0)); assert.match(w.says('vi'), /Chưa đúng/); press(w, 'pick', a[0]); assert.match(w.says('vi'), /đã hiện kết quả/);
   guess(w, 0, a[0]); assert.equal(find(w, 'case', 0).getAttribute('data-mark'), 'lock');
-  guess(w, 1, a[1]); assert.match(w.says('vi'), /đã mở lại/); guess(w, 2, a[2]); assert.deepEqual(w.calls, []);
+  guess(w, 1, a[1]); assert.match(w.says('vi'), /đã mở lại/); guess(w, 2, a[2]); guess(w, 3, a[3]); assert.deepEqual(w.calls, []);
   guess(w, 0, a[0]); assert.deepEqual(w.calls, ['b9cm-t1']);
 });
 
@@ -189,7 +189,7 @@ test(ID + ': all wrong finishes nothing and is never stuck', () => {
     const w = H.mount(), a = answers(g); press(w, 'mode', g);
     a.forEach((x, c) => guess(w, c, (x + 1) % 3));
     assert.match(w.says('vi'), /đã mở lại, con bấm/); assert.deepEqual(w.calls, []);
-    [5, 0, 1].forEach((c) => guess(w, c, a[c])); assert.deepEqual(w.calls, [TASKS[g]]);
+    [5, 0, 1, 2].forEach((c) => guess(w, c, a[c])); assert.deepEqual(w.calls, [TASKS[g]]);
   });
 });
 
@@ -215,4 +215,14 @@ test(ID + ': buttons are made once; negative: a widget that never locks is caugh
 test(ID + ': sources stand at the top of the lesson file', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'lessons', ID, 'lesson.js'), 'utf8').slice(0, 2600);
   ['msdmanuals.com', 'medlineplus.gov', '2026-12-25'].forEach((s) => assert.ok(src.includes(s), s));
+});
+
+test(ID + ': ' + 'widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const m = plainCopy(model()), games = m.GAMES.map((g) => [g.id, g.cases.map((c) => c.answer), 3, m.NEED]);
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 0, 2, 1, 0, 2], 3) >= 4, 'negative: the old places can be beaten');
 });

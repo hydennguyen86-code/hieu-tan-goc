@@ -197,3 +197,13 @@ test(ID + ': a second guess on a question does not count', () => {
   m.tap('case', 0); m.tap('pick', g.cases[0].answer);   // free again after new right answers
   assert.deepEqual(m.done(), ['b9ev-t1']);
 });
+
+test(ID + ': ' + 'widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const m = H.mount().model, games = Array.from(m.GAMES, (g) => [g.id, Array.from(g.cases, (c) => c.answer), 3, m.NEED]);
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 2, 1, 0], 3) >= 3, 'negative: the old places can be beaten');
+});

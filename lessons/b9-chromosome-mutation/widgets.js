@@ -45,15 +45,15 @@
   var NAMES = [
     { id: 'n1', before: ['ABCDEF'], after: ['ABEF'], hot: 'CD', options: ['duplication', 'deletion', 'inversion'], answer: 1,
       why: q('Đoạn C và D không còn nữa, NST ngắn đi.', 'Pieces C and D are gone; the chromosome is shorter.') },
-    { id: 'n2', before: ['ABCDEF'], after: ['AEDCBF'], hot: 'BCDE', options: ['inversion', 'translocation', 'deletion'], answer: 0,
+    { id: 'n2', before: ['ABCDEF'], after: ['AEDCBF'], hot: 'BCDE', options: ['deletion', 'translocation', 'inversion'], answer: 2,
       why: q('Vẫn đủ sáu đoạn, chỉ B-C-D-E đọc ngược lại.', 'All six pieces are there; only B-C-D-E reads backwards.') },
     { id: 'n3', before: ['ABCD', 'XYZ'], after: ['ABCZ', 'XYD'], hot: 'DZ', options: ['duplication', 'inversion', 'translocation'], answer: 2,
       why: q('D và Z đổi chỗ cho nhau giữa hai NST khác cặp.', 'D and Z changed places between two different chromosomes.') },
-    { id: 'n4', before: ['ABCDE'], after: ['ABCBCDE'], hot: 'BC', options: ['inversion', 'duplication', 'translocation'], answer: 1,
+    { id: 'n4', before: ['ABCDE'], after: ['ABCBCDE'], hot: 'BC', options: ['duplication', 'inversion', 'translocation'], answer: 0,
       why: q('B-C xuất hiện hai lần liền nhau, NST dài ra.', 'B-C appears twice in a row; the chromosome is longer.') },
     { id: 'n5', before: ['ABC', 'XYZW'], after: ['ABCW', 'XYZ'], hot: 'W', options: ['translocation', 'duplication', 'deletion'], answer: 0,
       why: q('Đoạn W rời NST bên phải sang gắn vào NST bên trái.', 'Piece W left the right chromosome and joined the left one.') },
-    { id: 'n6', before: ['ABCDE'], after: ['ABEDC'], hot: 'CDE', options: ['deletion', 'translocation', 'inversion'], answer: 2,
+    { id: 'n6', before: ['ABCDE'], after: ['ABEDC'], hot: 'CDE', options: ['deletion', 'inversion', 'translocation'], answer: 1,
       why: q('Khúc cuối C-D-E quay ngược ngay tại chỗ.', 'The end piece C-D-E turned around in place.') }
   ];
   function and(a, b) { return q(a + ' và ' + b, a + ' and ' + b); }
@@ -63,9 +63,9 @@
     { id: 'o2', before: ['ABCDEF'], after: ['ABEDCF'], hot: 'CDE', ask: q('Đoạn C-D-E bị đảo. Dãy mới là gì?', 'Piece C-D-E is inverted. What is the new row?'),
       options: ['A-B-F', 'A-B-D-E-C-F', 'A-B-E-D-C-F'], answer: 2, why: q('Cả khúc quay nửa vòng nên E đứng trước, C đứng sau.', 'The whole piece makes a half turn, so E comes first and C last.') },
     { id: 'o3', before: ['ABCDE'], after: ['ABCDDE'], hot: 'D', ask: q('Đoạn D bị lặp. Dãy mới là gì?', 'Piece D is duplicated. What is the new row?'),
-      options: ['A-B-C-E', 'A-B-C-D-D-E', 'A-B-C-C-D-E'], answer: 1, why: q('Bản sao của D nằm ngay cạnh D.', 'The copy of D sits right next to D.') },
+      options: ['A-B-C-E', 'A-B-C-C-D-E', 'A-B-C-D-D-E'], answer: 2, why: q('Bản sao của D nằm ngay cạnh D.', 'The copy of D sits right next to D.') },
     { id: 'o4', before: ['ABCD'], after: ['ABCBCD'], hot: 'BC', ask: q('Đoạn B-C bị lặp. Dãy mới là gì?', 'Piece B-C is duplicated. What is the new row?'),
-      options: ['A-C-B-D', 'A-D', 'A-B-C-B-C-D'], answer: 2, why: q('Cả khúc B-C được chép thêm một lần, vẫn đúng chiều.', 'The whole piece B-C is copied once more, in the same direction.') },
+      options: ['A-C-B-D', 'A-B-C-B-C-D', 'A-D'], answer: 1, why: q('Cả khúc B-C được chép thêm một lần, vẫn đúng chiều.', 'The whole piece B-C is copied once more, in the same direction.') },
     { id: 'o5', before: ['ABCDE'], after: ['ADCBE'], hot: 'BCD', ask: q('Đoạn B-C-D bị đảo. Dãy mới là gì?', 'Piece B-C-D is inverted. What is the new row?'),
       options: ['A-E', 'A-D-C-B-E', 'E-D-C-B-A'], answer: 1, why: q('Chỉ khúc B-C-D quay ngược, A và E đứng yên.', 'Only B-C-D turns around; A and E stay put.') },
     { id: 'o6', before: ['ABC', 'XYZ'], after: ['ABZ', 'XYC'], hot: 'CZ', ask: q('Hai NST khác cặp đổi đoạn C và Z cho nhau. Kết quả là gì?', 'Two different chromosomes swap pieces C and Z. What is the result?'),
@@ -74,9 +74,9 @@
   /* sets: how many chromosomes of each kind are in the cell. */
   var CELLS = [
     { id: 'c1', sets: [2, 2, 3], options: ['normal', 'aneuploid', 'polyploid'], answer: 1, why: q('Chỉ một loại có ba chiếc, các loại khác vẫn đủ đôi.', 'Only one kind has three; the others are still in pairs.') },
-    { id: 'c2', sets: [3, 3, 3], options: ['aneuploid', 'normal', 'polyploid'], answer: 2, why: q('Loại nào cũng có ba chiếc, tức là đủ ba bộ.', 'Every kind has three, so there are three full sets.') },
+    { id: 'c2', sets: [3, 3, 3], options: ['polyploid', 'normal', 'aneuploid'], answer: 0, why: q('Loại nào cũng có ba chiếc, tức là đủ ba bộ.', 'Every kind has three, so there are three full sets.') },
     { id: 'c3', sets: [2, 2, 2], options: ['normal', 'polyploid', 'aneuploid'], answer: 0, why: q('Loại nào cũng có đúng hai chiếc.', 'Every kind has exactly two.') },
-    { id: 'c4', sets: [3, 1, 2], options: ['aneuploid', 'polyploid', 'normal'], answer: 0, why: q('Tổng vẫn là 6, nhưng một loại thừa và một loại thiếu.', 'The total is still 6, but one kind has an extra and one is short.') },
+    { id: 'c4', sets: [3, 1, 2], options: ['normal', 'polyploid', 'aneuploid'], answer: 2, why: q('Tổng vẫn là 6, nhưng một loại thừa và một loại thiếu.', 'The total is still 6, but one kind has an extra and one is short.') },
     { id: 'c5', sets: [2, 2, 2, 2], options: ['polyploid', 'aneuploid', 'normal'], answer: 2, why: q('Loài này có bốn cặp, cặp nào cũng đủ hai chiếc.', 'This species has four pairs, and each pair is complete.') },
     { id: 'c6', sets: [4, 4, 4], options: ['aneuploid', 'polyploid', 'normal'], answer: 1, why: q('Loại nào cũng có bốn chiếc, tức là đủ bốn bộ.', 'Every kind has four, so there are four full sets.') }
   ];
@@ -86,7 +86,7 @@
     { id: 'order', task: 'b9cm-t2', name: q('Xếp đoạn', 'New order'), cases: ORDERS },
     { id: 'count', task: 'b9cm-t3', name: q('Đếm NST', 'Count'), cases: CELLS }
   ];
-  var NEED = 3;
+  var NEED = 4;
 
   var INK = '#0f172a', RED = '#b91c1c', LINE = '#334155', FILL = ['#dbeafe', '#fde68a'];
   /** Rows of lettered pieces; two chromosomes stand side by side. */

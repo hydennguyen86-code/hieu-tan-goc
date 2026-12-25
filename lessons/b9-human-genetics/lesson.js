@@ -177,9 +177,9 @@
         intro: q('Hình vuông là nam, hình tròn là nữ, hình thoi là em bé. Mỗi hình con đoán trước rồi mới bấm **Kiểm tra**. Chỉ lần kiểm tra đầu tiên được tính.', 'Squares are male, circles are female, a diamond is the baby. For each picture, guess first, then press **Check**. Only the first check counts.'),
         widget: 'b9-human-genetics/consanguinity-risk',
         tasks: [
-          { id: 'b9hg-t1', auto: true, text: q('Ở trò **Đời thứ mấy?**, đoán đúng ngay lần đầu 3 hình khác nhau.', 'In **Which generation?**, get 3 different pictures right the first time.') },
-          { id: 'b9hg-t2', auto: true, text: q('Mở **Đường của allele a**, đoán đúng ngay lần đầu 3 hình khác nhau.', 'Open **Ways for allele a** and get 3 different pictures right the first time.') },
-          { id: 'b9hg-t3', auto: true, text: q('Mở **So hai nhà**, đoán đúng ngay lần đầu 3 hình khác nhau.', 'Open **Compare two families** and get 3 different pictures right the first time.') }
+          { id: 'b9hg-t1', auto: true, text: q('Ở trò **Đời thứ mấy?**, đoán đúng ngay lần đầu 4 hình khác nhau.', 'In **Which generation?**, get 4 different pictures right the first time.') },
+          { id: 'b9hg-t2', auto: true, text: q('Mở **Đường của allele a**, đoán đúng ngay lần đầu 4 hình khác nhau.', 'Open **Ways for allele a** and get 4 different pictures right the first time.') },
+          { id: 'b9hg-t3', auto: true, text: q('Mở **So hai nhà**, đoán đúng ngay lần đầu 4 hình khác nhau.', 'Open **Compare two families** and get 4 different pictures right the first time.') }
         ]
       },
 

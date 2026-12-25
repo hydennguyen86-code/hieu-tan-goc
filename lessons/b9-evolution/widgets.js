@@ -48,9 +48,9 @@
   var GAMES = [
     { id: 'hunt', task: 'b9ev-t1', name: b('Đi săn', 'The hunt'), cases: [
       { id: 'clean', scene: 'light', caught: 'dark', ask: b('Ban ngày, chim tìm bướm trên thân bạch dương trắng. Con nào dễ bị bắt hơn?', 'By day, a bird looks for moths on a white birch trunk. Which one is easier to catch?'),
-        options: [LIGHT, DARK, EVEN], answer: 1, why: b('Cánh sẫm nổi bật trên vỏ trắng, chim thấy ngay.', 'Dark wings stand out on white bark, so the bird sees them at once.') },
+        options: [LIGHT, EVEN, DARK], answer: 2, why: b('Cánh sẫm nổi bật trên vỏ trắng, chim thấy ngay.', 'Dark wings stand out on white bark, so the bird sees them at once.') },
       { id: 'soot', scene: 'dark', caught: 'light', ask: b('Ban ngày, khói than đã phủ đen vỏ cây. Con nào dễ bị bắt hơn?', 'By day, coal smoke has blackened the bark. Which one is easier to catch?'),
-        options: [DARK, EVEN, LIGHT], answer: 2, why: b('Trên vỏ đen, cánh sáng lại thành ra nổi bật.', 'On black bark, it is the light wings that stand out.') },
+        options: [DARK, LIGHT, EVEN], answer: 1, why: b('Trên vỏ đen, cánh sáng lại thành ra nổi bật.', 'On black bark, it is the light wings that stand out.') },
       { id: 'night', scene: 'night', caught: 'both', ask: b('Đêm tối, dơi săn bướm bằng tiếng vọng. Con nào dễ bị bắt hơn?', 'In the dark, a bat hunts moths by echo. Which one is easier to catch?'),
         options: [DARK, EVEN, LIGHT], answer: 1, why: b('Dơi dò bằng âm thanh nên màu cánh không giúp gì.', 'The bat finds them by sound, so wing colour does not help.') },
       { id: 'lichen', scene: 'lichen', caught: 'dark', ask: b('Ban ngày, cành cây phủ địa y xám nhạt lốm đốm. Con nào dễ bị bắt hơn?', 'By day, a branch is covered in pale, speckled lichen. Which one is easier to catch?'),
@@ -58,23 +58,23 @@
     ] },
     { id: 'herd', task: 'b9ev-t2', name: b('Cả đàn', 'The population'), cases: [
       { id: 'up', bark: 'dark', birds: true, dark: 2, ask: b('Rừng ám khói, có chim ăn bướm. Sau 3 đời, số bướm sẫm trong 10 con sẽ thế nào?', 'A sooty wood with birds. After 3 generations, how many moths in 10 will be dark?'),
-        options: [LESS, SAME, MORE], answer: 2, why: b('Con sẫm được vỏ cây che nên sống sót và đẻ nhiều hơn.', 'Dark ones are hidden by the bark, so they survive and breed more.') },
+        options: [MORE, SAME, LESS], answer: 0, why: b('Con sẫm được vỏ cây che nên sống sót và đẻ nhiều hơn.', 'Dark ones are hidden by the bark, so they survive and breed more.') },
       { id: 'none', bark: 'dark', birds: true, dark: 0, ask: b('Rừng ám khói, có chim, nhưng cả đàn không con nào mang allele cánh sẫm và không có đột biến mới. Sau 3 đời, số bướm sẫm sẽ thế nào?', 'A sooty wood with birds, but no moth carries the dark allele and no new mutation occurs. After 3 generations, how many dark moths will there be?'),
         options: [MORE, SAME, LESS], answer: 1, why: b('Rất cần cánh sẫm cũng không tự có. Chọn lọc chỉ giữ được thứ đã có sẵn.', 'Dark wings would help, but need does not create them. Selection only keeps what is already there.') },
       { id: 'down', bark: 'light', birds: true, dark: 8, ask: b('Rừng sạch, vỏ cây trắng, có chim. Sau 3 đời, số bướm sẫm trong 10 con sẽ thế nào?', 'A clean wood with white bark and birds. After 3 generations, how many moths in 10 will be dark?'),
-        options: [LESS, MORE, SAME], answer: 0, why: b('Nơi này con sẫm dễ bị thấy nên để lại ít con hơn.', 'Here dark ones are easy to see, so they leave fewer young.') },
+        options: [MORE, LESS, SAME], answer: 1, why: b('Nơi này con sẫm dễ bị thấy nên để lại ít con hơn.', 'Here dark ones are easy to see, so they leave fewer young.') },
       { id: 'free', bark: 'dark', birds: false, dark: 5, ask: b('Rừng ám khói nhưng không có chim, và hai dạng đẻ nhiều như nhau. Sau 3 đời, số bướm sẫm trong 10 con sẽ thế nào?', 'A sooty wood without birds, and both forms breed equally. After 3 generations, how many moths in 10 will be dark?'),
         options: [MORE, LESS, SAME], answer: 2, why: b('Không ai bắt theo màu thì màu nào cũng để lại số con như nhau.', 'If nothing hunts by colour, both colours leave equal numbers of young.') }
     ] },
     { id: 'one', task: 'b9ev-t3', name: b('Một con', 'One moth'), cases: [
       { id: 'stay', scene: 'dark', from: 'light', to: 'light', ask: b('Một con bướm cánh sáng sống ở rừng ám khói tới già. Cánh của nó sẽ thế nào?', 'A light moth lives in a sooty wood all its life. What happens to its wings?'),
-        options: [b('Sẫm dần cho dễ trốn', 'Darken to hide better'), b('Vẫn sáng như cũ', 'Stay light'), b('Sẫm khi thấy chim', 'Darken when birds come')], answer: 1, why: b('Màu cánh do gene. Một con không tiến hoá, chỉ quần thể mới tiến hoá.', 'Wing colour comes from genes. A single moth does not evolve; populations do.') },
+        options: [b('Sẫm dần cho dễ trốn', 'Darken to hide better'), b('Sẫm khi thấy chim', 'Darken when birds come'), b('Vẫn sáng như cũ', 'Stay light')], answer: 2, why: b('Màu cánh do gene. Một con không tiến hoá, chỉ quần thể mới tiến hoá.', 'Wing colour comes from genes. A single moth does not evolve; populations do.') },
       { id: 'paint', scene: 'light', from: 'paint', to: 'light', ask: b('Người ta tô đen cánh một con bướm sáng, rồi cho nó ghép đôi với một con sáng khác. Con của chúng có cánh màu gì?', 'Someone paints a light moth black, and it mates with another light moth. What wings will their young have?'),
-        options: [b('Cánh sáng', 'Light wings'), b('Cánh sẫm', 'Dark wings'), b('Nửa sáng, nửa sẫm', 'Half light, half dark')], answer: 0, why: b('Lớp màu tô không nằm trong gene nên không truyền cho con.', 'Paint is not in the genes, so it is not passed on.') },
+        options: [b('Cánh sẫm', 'Dark wings'), b('Cánh sáng', 'Light wings'), b('Nửa sáng, nửa sẫm', 'Half light, half dark')], answer: 1, why: b('Lớp màu tô không nằm trong gene nên không truyền cho con.', 'Paint is not in the genes, so it is not passed on.') },
       { id: 'where', scene: 'two', from: null, to: 'dark', ask: b('Đột biến làm cánh sẫm có thể xảy ra ở rừng nào?', 'In which wood can the dark-wing mutation happen?'),
-        options: [b('Chỉ ở rừng ám khói', 'Only in the sooty one'), b('Chỉ ở rừng sạch', 'Only in the clean one'), b('Ở cả hai rừng', 'In both woods')], answer: 2, why: b('Đột biến ngẫu nhiên, không chờ lúc cần mới có. Chọn lọc mới tuỳ nơi sống.', 'Mutation is random and does not wait until it is needed. Only selection depends on the place.') },
+        options: [b('Chỉ ở rừng ám khói', 'Only in the sooty one'), b('Ở cả hai rừng', 'In both woods'), b('Chỉ ở rừng sạch', 'Only in the clean one')], answer: 1, why: b('Đột biến ngẫu nhiên, không chờ lúc cần mới có. Chọn lọc mới tuỳ nơi sống.', 'Mutation is random and does not wait until it is needed. Only selection depends on the place.') },
       { id: 'pass', scene: 'dark', from: 'dark', to: 'dark', ask: b('Một con bướm sẫm sống sót nhờ vỏ cây đen. Nó truyền cho con thứ gì giúp con cũng khó bị thấy?', 'A dark moth survives thanks to black bark. What does it pass on that makes its young hard to see too?'),
-        options: [b('Lớp muội trên cánh', 'The soot on its wings'), b('Allele cánh sẫm', 'The dark-wing allele'), b('Kinh nghiệm trốn chim', 'Its skill at hiding')], answer: 1, why: b('Con nhận gene từ bố mẹ, không nhận muội than hay kinh nghiệm.', 'The young receive genes from their parents, not soot or experience.') }
+        options: [b('Allele cánh sẫm', 'The dark-wing allele'), b('Lớp muội trên cánh', 'The soot on its wings'), b('Kinh nghiệm trốn chim', 'Its skill at hiding')], answer: 0, why: b('Con nhận gene từ bố mẹ, không nhận muội than hay kinh nghiệm.', 'The young receive genes from their parents, not soot or experience.') }
     ] }
   ];
   var NEED = 3;
