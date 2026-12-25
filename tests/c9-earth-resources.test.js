@@ -234,7 +234,7 @@ test(ID + ': a second guess on a question does not count', () => {
   m.tap('mode', 1);
   m.tap('pick', (g.cases[0].answer + 1) % 3); m.tap('pick', g.cases[0].answer);
   m.tap('case', 1); m.tap('case', 0); m.tap('pick', g.cases[0].answer);
-  m.tap('case', 1); m.tap('pick', g.cases[1].answer); m.tap('case', 2); m.tap('pick', g.cases[2].answer);
+  m.tap('case', 1); m.tap('pick', g.cases[1].answer); m.tap('case', 2); m.tap('pick', g.cases[2].answer); m.tap('case', 3); m.tap('pick', g.cases[3].answer);
   assert.deepEqual(m.calls, []);
   m.tap('case', 0); m.tap('pick', g.cases[0].answer);   // free again after a new right answer
   assert.deepEqual(m.done(), ['c9er-t2']);
@@ -243,4 +243,14 @@ test(ID + ': a second guess on a question does not count', () => {
 test(ID + ': case buttons follow the game: 8, then 6', () => {
   const m = game(), shown = () => m.role('case').all((e) => e.tag === 'button' && !e.hidden).length;
   assert.equal(shown(), 8); m.tap('mode', 1); assert.equal(shown(), 6);
+});
+
+test(ID + ': ' + 'widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const games = Array.from(H.mount().model.GAMES, (g) => [g.id, Array.from(g.cases, (c) => c.answer), 3, g.need]);
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 0, 2, 2, 1, 0, 0, 2], 3) >= 4, 'negative: the old places can be beaten');
 });

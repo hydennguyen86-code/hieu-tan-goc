@@ -44,13 +44,13 @@
   var ELEC = { vi: 'Điện phân nóng chảy', en: 'Molten electrolysis' }, HEAT = { vi: 'Nung với C hoặc CO', en: 'Heat with C or CO' }, WET = { vi: 'Hoà tan rồi đẩy ra', en: 'Dissolve, then displace' };
   /* Extraction cases: the right method comes from method(id). */
   var METALS = [
-    { id: 'Mg', ask: { vi: 'Mg có trong MgCl₂, lấy từ nước biển. Tách Mg bằng cách nào?', en: 'Mg is found in MgCl₂ from sea water. How is Mg extracted?' }, options: [HEAT, ELEC, WET], answer: 1,
+    { id: 'Mg', ask: { vi: 'Mg có trong MgCl₂, lấy từ nước biển. Tách Mg bằng cách nào?', en: 'Mg is found in MgCl₂ from sea water. How is Mg extracted?' }, options: [ELEC, HEAT, WET], answer: 0,
       why: { vi: 'Mg hoạt động mạnh, than không tách nổi. Phải dùng dòng điện trên MgCl₂ nóng chảy.', en: 'Mg is highly reactive, so carbon cannot free it. It takes a current through molten MgCl₂.' } },
     { id: 'Ag', ask: { vi: 'Hợp chất của Ag lẫn trong quặng, chỉ có rất ít. Tách Ag bằng cách nào?', en: 'The ore holds only a little of a silver compound. How is Ag extracted?' }, options: [HEAT, ELEC, WET], answer: 2,
       why: { vi: 'Ag hoạt động yếu. Hoà thành muối tan rồi thả kim loại mạnh hơn vào là Ag tách ra.', en: 'Ag is not very reactive. Dissolve it as a salt, add a more reactive metal, and Ag comes out.' } },
-    { id: 'Fe', ask: { vi: 'Fe có trong Fe₂O₃ của quặng hematite. Tách Fe bằng cách nào?', en: 'Fe is found in Fe₂O₃ in hematite ore. How is Fe extracted?' }, options: [HEAT, WET, ELEC], answer: 0,
+    { id: 'Fe', ask: { vi: 'Fe có trong Fe₂O₃ của quặng hematite. Tách Fe bằng cách nào?', en: 'Fe is found in Fe₂O₃ in hematite ore. How is Fe extracted?' }, options: [ELEC, WET, HEAT], answer: 2,
       why: { vi: 'Fe hoạt động vừa phải nên CO lấy được oxygen của nó. Cách này rẻ hơn dùng điện.', en: 'Fe is moderately reactive, so CO can take its oxygen. This costs less than using electricity.' } },
-    { id: 'Ca', ask: { vi: 'Ca có trong CaCl₂. Tách Ca bằng cách nào?', en: 'Ca is found in CaCl₂. How is Ca extracted?' }, options: [WET, HEAT, ELEC], answer: 2,
+    { id: 'Ca', ask: { vi: 'Ca có trong CaCl₂. Tách Ca bằng cách nào?', en: 'Ca is found in CaCl₂. How is Ca extracted?' }, options: [WET, ELEC, HEAT], answer: 1,
       why: { vi: 'Ca hoạt động rất mạnh, lại phản ứng với nước. Phải điện phân CaCl₂ nóng chảy.', en: 'Ca is very reactive and also reacts with water. It takes electrolysis of molten CaCl₂.' } },
     { id: 'Au', ask: { vi: 'Au nằm thành hạt li ti trong đá. Tách Au bằng cách nào?', en: 'Au sits as tiny grains inside rock. How is Au extracted?' }, options: [ELEC, WET, HEAT], answer: 1,
       why: { vi: 'Au hoạt động rất yếu. Hoà các hạt nhỏ vào dung dịch đặc biệt rồi dùng kim loại khác đẩy ra.', en: 'Au is hardly reactive. The tiny grains are dissolved in a special solution, then another metal pushes Au out.' } },
@@ -60,16 +60,16 @@
   /* Material tests: pic says what is drawn before and after the guess. */
   var TESTS = [
     { id: 'cast', name: { vi: 'Gang', en: 'Cast iron' }, ask: { vi: 'Đập búa mạnh vào giữa một thanh gang. Thanh gang thế nào?', en: 'Hit the middle of a cast iron bar hard with a hammer. What happens?' },
-      options: [{ vi: 'Cong xuống', en: 'It bends' }, { vi: 'Móp một chỗ', en: 'It gets a dent' }, { vi: 'Gãy đôi', en: 'It snaps' }], answer: 2,
+      options: [{ vi: 'Cong xuống', en: 'It bends' }, { vi: 'Gãy đôi', en: 'It snaps' }, { vi: 'Móp một chỗ', en: 'It gets a dent' }], answer: 1,
       why: { vi: 'Gang cứng nhưng giòn, đập mạnh thì gãy chứ không cong.', en: 'Cast iron is hard but brittle: a strong blow breaks it instead of bending it.' } },
     { id: 'rain', name: { vi: 'Thép', en: 'Steel' }, ask: { vi: 'Để thanh thép thường không sơn ngoài mưa một tháng. Thanh thép thế nào?', en: 'Leave an unpainted plain steel bar in the rain for a month. What happens?' },
       options: [{ vi: 'Bị gỉ', en: 'It rusts' }, { vi: 'Vẫn sáng', en: 'It stays shiny' }, { vi: 'Bị tan dần', en: 'It dissolves' }], answer: 0,
       why: { vi: 'Thép vẫn là sắt là chính nên gặp nước và oxygen thì gỉ.', en: 'Steel is still mostly iron, so water and oxygen make it rust.' } },
     { id: 'inox', name: { vi: 'Inox', en: 'Stainless' }, ask: { vi: 'Lấy giấy ráp chà xước thìa inox rồi để ngoài mưa. Chỗ xước thế nào?', en: 'Scratch a stainless steel spoon with sandpaper and leave it in the rain. What about the scratch?' },
-      options: [{ vi: 'Gỉ rất nhanh', en: 'It rusts fast' }, { vi: 'Vẫn khó gỉ', en: 'It still resists rust' }, { vi: 'Gỉ rồi lan ra', en: 'Rust spreads out' }], answer: 1,
+      options: [{ vi: 'Vẫn khó gỉ', en: 'It still resists rust' }, { vi: 'Gỉ rất nhanh', en: 'It rusts fast' }, { vi: 'Gỉ rồi lan ra', en: 'Rust spreads out' }], answer: 0,
       why: { vi: 'Cr có ở khắp khối kim loại. Chỗ xước gặp oxygen lại có ngay lớp che mới.', en: 'Cr is all through the metal. The scratch meets oxygen and a new thin shield forms at once.' } },
     { id: 'load', name: { vi: 'Treo nặng', en: 'Heavy load' }, ask: { vi: 'Treo cùng một vật nặng lên thanh nhôm nguyên chất và thanh đuy-ra to bằng nhau, rồi bỏ vật ra. Thanh nào còn bị cong?', en: 'Hang the same heavy load on a pure aluminium bar and a duralumin bar of equal size, then take it off. Which bar stays bent?' },
-      options: [{ vi: 'Thanh nhôm', en: 'Aluminium' }, { vi: 'Thanh đuy-ra', en: 'Duralumin' }, { vi: 'Không thanh nào', en: 'Neither' }], answer: 0,
+      options: [{ vi: 'Không thanh nào', en: 'Neither' }, { vi: 'Thanh đuy-ra', en: 'Duralumin' }, { vi: 'Thanh nhôm', en: 'Aluminium' }], answer: 2,
       why: { vi: 'Nhôm nguyên chất mềm nên cong hẳn. Đuy-ra có thêm Cu, Mg, Mn nên bền hơn nhiều.', en: 'Pure aluminium is soft, so it stays bent. Duralumin has Cu, Mg and Mn added and is much stronger.' } },
     { id: 'scale', name: { vi: 'Cân thử', en: 'Weigh' }, ask: { vi: 'Đặt hai khối to bằng nhau lên cân: bên trái là đuy-ra, bên phải là thép. Cân lệch thế nào?', en: 'Put two blocks of equal size on a balance: duralumin on the left, steel on the right. Which way does it tip?' },
       options: [{ vi: 'Đuy-ra nặng hơn', en: 'Duralumin is heavier' }, { vi: 'Hai bên bằng nhau', en: 'Both weigh the same' }, { vi: 'Thép nặng hơn', en: 'Steel is heavier' }], answer: 2,
@@ -78,7 +78,7 @@
       options: [{ vi: 'Gãy đôi', en: 'It snaps' }, { vi: 'Cong mà không gãy', en: 'It bends, no break' }, { vi: 'Vỡ vụn', en: 'It shatters' }], answer: 1,
       why: { vi: 'Thép ít carbon hơn gang nên không giòn: bị đập thì cong.', en: 'Steel has less carbon than cast iron, so it is not brittle: a blow bends it.' } }
   ];
-  var NEED = 3;
+  var NEED = 4;
 
   var AGAIN = { vi: ' Con làm đúng một câu mới rồi mới quay lại câu này.', en: ' Get a new one right before coming back to this one.' };
   var REOPEN = { vi: ' Con được thử lại tất cả các câu còn lại.', en: ' You can try all the remaining ones again.' };

@@ -52,7 +52,7 @@
 
   var UP = b('Tăng', 'Goes up'), DOWN = b('Giảm', 'Goes down'), SAME = b('Không đổi', 'Stays the same');
   var GAMES = [
-    { id: 'air', task: 'c9er-t1', need: 4, name: b('CO₂ trong không khí', 'CO₂ in the air'), cases: [
+    { id: 'air', task: 'c9er-t1', need: 5, name: b('CO₂ trong không khí', 'CO₂ in the air'), cases: [
       { id: 'photosynthesis', ask: b('Ban ngày, cây xanh quang hợp. Việc này làm CO₂ trong không khí thế nào?', 'By day, a green tree photosynthesises. What does this do to CO₂ in the air?'),
         options: [UP, DOWN, SAME], answer: 1, why: b('Lá lấy CO₂ và nước để làm ra đường.', 'Leaves take in CO₂ and water to make sugar.') },
       { id: 'fossil-burning', ask: b('Nhà máy điện đốt than đá. CO₂ trong không khí thế nào?', 'A power station burns coal. What happens to CO₂ in the air?'),
@@ -64,21 +64,21 @@
       { id: 'limestone-kiln', ask: b('Một lò nung đá vôi thành vôi sống. CO₂ trong không khí thế nào?', 'A kiln turns limestone into quicklime. What happens to CO₂ in the air?'),
         options: [DOWN, UP, SAME], answer: 1, why: b('Đá vôi bị nung thì tách ra CO₂.', 'Heated limestone gives off CO₂.') },
       { id: 'diamond', ask: b('Một viên kim cương nằm trong tủ kính. CO₂ trong không khí thế nào?', 'A diamond sits in a glass case. What happens to CO₂ in the air?'),
-        options: [SAME, DOWN, UP], answer: 0, why: b('Kim cương là carbon, nhưng ở nhiệt độ thường nó nằm yên, không thành CO₂.', 'Diamond is carbon, but at room temperature it just stays there and does not become CO₂.') },
+        options: [DOWN, SAME, UP], answer: 1, why: b('Kim cương là carbon, nhưng ở nhiệt độ thường nó nằm yên, không thành CO₂.', 'Diamond is carbon, but at room temperature it just stays there and does not become CO₂.') },
       { id: 'respiration', ask: b('Ban đêm, con trâu ngủ và thở đều. Việc này làm CO₂ trong không khí thế nào?', 'At night, a buffalo sleeps and breathes. What does this do to CO₂ in the air?'),
         options: [UP, DOWN, SAME], answer: 0, why: b('Mọi sinh vật hô hấp đều thải CO₂, cả lúc ngủ.', 'Living things give off CO₂ when they respire, even asleep.') },
       { id: 'wildfire', ask: b('Một khu rừng bị cháy. CO₂ trong không khí thế nào?', 'A forest burns. What happens to CO₂ in the air?'),
-        options: [SAME, DOWN, UP], answer: 2, why: b('Carbon trong gỗ và lá cháy thành CO₂.', 'Carbon in wood and leaves burns to CO₂.') }
+        options: [UP, DOWN, SAME], answer: 0, why: b('Carbon trong gỗ và lá cháy thành CO₂.', 'Carbon in wood and leaves burns to CO₂.') }
     ] },
-    { id: 'trail', task: 'c9er-t2', need: 3, name: b('Lần theo carbon', 'Follow the carbon'), cases: [
+    { id: 'trail', task: 'c9er-t2', need: 4, name: b('Lần theo carbon', 'Follow the carbon'), cases: [
       { id: 'smoke', ask: b('Nhà máy đốt than đá. Carbon trong khói trước đó nằm ở đâu?', 'A power station burns coal. Where was the carbon in its smoke before?'),
-        options: [b('Trong cây rừng', 'In forest trees'), b('Trong lòng đất', 'Under the ground'), b('Trong nước biển', 'In sea water')], answer: 1, why: b('Than đã bị vùi dưới đất hàng trăm triệu năm.', 'The coal was buried for hundreds of millions of years.') },
+        options: [b('Trong lòng đất', 'Under the ground'), b('Trong cây rừng', 'In forest trees'), b('Trong nước biển', 'In sea water')], answer: 0, why: b('Than đã bị vùi dưới đất hàng trăm triệu năm.', 'The coal was buried for hundreds of millions of years.') },
       { id: 'rice', ask: b('Cây lúa lớn lên, thân lá chứa nhiều carbon. Carbon đó chủ yếu lấy từ đâu?', 'A rice plant grows and stores carbon in its leaves. Where does most of it come from?'),
-        options: [b('Từ không khí', 'From the air'), b('Từ đất bùn', 'From the mud'), b('Từ phân bón', 'From fertiliser')], answer: 0, why: b('Lúa lấy CO₂ qua lá. Rễ chủ yếu lấy nước và muối khoáng.', 'Rice takes CO₂ in through its leaves. Roots mainly take water and minerals.') },
+        options: [b('Từ phân bón', 'From fertiliser'), b('Từ đất bùn', 'From the mud'), b('Từ không khí', 'From the air')], answer: 2, why: b('Lúa lấy CO₂ qua lá. Rễ chủ yếu lấy nước và muối khoáng.', 'Rice takes CO₂ in through its leaves. Roots mainly take water and minerals.') },
       { id: 'shell', ask: b('Con ốc biển xây vỏ bằng CaCO₃. Carbon trong vỏ chủ yếu lấy từ đâu?', 'A sea snail builds a CaCO₃ shell. Where does most of that carbon come from?'),
         options: [b('Từ cát đáy biển', 'From the sea bed'), b('Từ ánh nắng', 'From sunlight'), b('Từ nước biển', 'From sea water')], answer: 2, why: b('Trong nước biển có carbon hoà tan. Vỏ ốc tích lại lâu ngày có thể thành đá vôi.', 'Sea water holds dissolved carbon. Over a long time, piled-up shells can become limestone.') },
       { id: 'kiln', ask: b('Một lò nung đá vôi chạy bằng điện, không đốt gì, mà vẫn có CO₂ bay ra. Carbon đó ở đâu ra?', 'A lime kiln runs on electricity and burns nothing, yet CO₂ comes out. Where is that carbon from?'),
-        options: [b('Từ dòng điện', 'From the current'), b('Từ không khí nóng', 'From the hot air'), b('Từ chính đá vôi', 'From the limestone')], answer: 2, why: b('Trong CaCO₃ có sẵn carbon. Nung đá là carbon thoát ra thành CO₂.', 'CaCO₃ already holds carbon. Heating the rock releases it as CO₂.') },
+        options: [b('Từ dòng điện', 'From the current'), b('Từ chính đá vôi', 'From the limestone'), b('Từ không khí nóng', 'From the hot air')], answer: 1, why: b('Trong CaCO₃ có sẵn carbon. Nung đá là carbon thoát ra thành CO₂.', 'CaCO₃ already holds carbon. Heating the rock releases it as CO₂.') },
       { id: 'breath', ask: b('Con trâu thở ra CO₂. Carbon trong đó lấy từ đâu?', 'A buffalo breathes out CO₂. Where does that carbon come from?'),
         options: [b('Từ nước nó uống', 'From the water it drank'), b('Từ cỏ nó ăn', 'From the grass it ate'), b('Từ khí nó hít vào', 'From the air it took in')], answer: 1, why: b('Cơ thể dùng chất hữu cơ trong cỏ để lấy năng lượng rồi thải CO₂.', 'The body uses food from the grass for energy, then gives off CO₂.') },
       { id: 'log', ask: b('Một khúc gỗ mục dần rồi biến mất trong rừng. Phần lớn carbon của nó đi đâu?', 'A log rots away in a forest. Where does most of its carbon go?'),

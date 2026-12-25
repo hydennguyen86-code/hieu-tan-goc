@@ -148,7 +148,7 @@
         intro: q('**Pha cồn:** đoán độ cồn rồi mới pha. **Gặp natri:** đoán xem natri thay được mấy nguyên tử H. Mỗi câu chỉ tính lần đoán đầu. Đây là phòng thí nghiệm trên máy, con không làm thật ở nhà.', '**Dilute alcohol:** guess the degree, then mix. **Meet sodium:** guess how many H atoms sodium replaces. Only the first guess of each case counts. This is a lab on screen, not something to try at home.'),
         widget: 'c9-ethanol/alcohol-degree',
         tasks: [
-          { id: 'c9et-t1', auto: true, text: q('Mở Pha cồn. Đoán đúng ngay lần đầu ở 3 câu khác nhau.', 'Open Dilute alcohol. Guess right the first time in 3 different cases.') },
+          { id: 'c9et-t1', auto: true, text: q('Mở Pha cồn. Đoán đúng ngay lần đầu ở 4 câu khác nhau.', 'Open Dilute alcohol. Guess right the first time in 4 different cases.') },
           { id: 'c9et-t2', auto: true, text: q('Mở Gặp natri. Đoán đúng ngay lần đầu ở 4 chất khác nhau.', 'Open Meet sodium. Guess right the first time for 4 different substances.') }
         ]
       },

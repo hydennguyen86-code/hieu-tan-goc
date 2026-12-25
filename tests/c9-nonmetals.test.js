@@ -108,7 +108,7 @@ test('hook picture shows no result', function () {
 });
 
 /* ===== Widget ===== */
-const LAMP_OK = [1, 1, 2, 0, 0, 1, 2, 2], MOVE_OK = [1, 0, 2, 2, 1, 0], OK = { lamp: LAMP_OK, move: MOVE_OK };
+const LAMP_OK = [1, 1, 2, 0, 0, 1, 0, 2], MOVE_OK = [0, 2, 2, 1, 1, 0], OK = { lamp: LAMP_OK, move: MOVE_OK };
 function find(w, role, v) { return w.role(role).all(function (x) { return x.tag === 'button' && x.getAttribute('data-value') === String(v); })[0]; }
 function press(w, role, v) { const b = find(w, role, v); assert.ok(b && w.shown(b), role + ' ' + v); b.dispatch('click'); }
 function play(w, g, i, p) { press(w, g + '-case', i); press(w, g + '-pick', p); }
@@ -133,9 +133,9 @@ test('widget: opens with nothing done and no result', function () {
 });
 
 test('widget: doing what the task texts say completes them', function () {
-  assert.match(S.explore.tasks[0].text.vi, /4 mẫu.*cả kim loại và phi kim/); assert.match(S.explore.tasks[1].text.vi, /4 cặp/);
+  assert.match(S.explore.tasks[0].text.vi, /5 mẫu.*cả kim loại và phi kim/); assert.match(S.explore.tasks[1].text.vi, /4 cặp/);
   let w = open('lamp');
-  [0, 3, 5, 7].forEach(function (i) { play(w, 'lamp', i, LAMP_OK[i]); }); assert.deepEqual(w.calls, [], 'four non-metals are not enough');
+  [0, 2, 3, 5, 7].forEach(function (i) { play(w, 'lamp', i, LAMP_OK[i]); }); assert.deepEqual(w.calls, [], 'five non-metals are not enough');
   play(w, 'lamp', 1, 1); assert.deepEqual(Array.from(new Set(w.calls)), ['c9nm-t1']);
   press(w, 'mode', 'move'); [0, 1, 2].forEach(function (i) { play(w, 'move', i, MOVE_OK[i]); }); assert.ok(!w.calls.includes('c9nm-t2'));
   play(w, 'move', 2, MOVE_OK[2]); assert.ok(!w.calls.includes('c9nm-t2'), 'the same pair does not count twice');
@@ -229,4 +229,14 @@ test('both languages everywhere, no school-book or lesson codes', function () {
     }
     Object.keys(o).forEach(function (k) { walk(o[k], at + '.' + k); });
   })(lesson, 'lesson');
+});
+
+test('widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const m = model(), games = [['lamp', Array.from(m.SAMPLES, (s) => s.order.indexOf(s.result)), 3, m.NEED.lamp], ['move', Array.from(m.PAIRS, (p) => p.order.indexOf(p.kind)), 3, m.NEED.move]];
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 1, 2, 0, 0, 1, 2, 2], 3) >= 4, 'negative: the old places can be beaten');
 });

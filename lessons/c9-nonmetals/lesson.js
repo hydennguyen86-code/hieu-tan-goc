@@ -141,7 +141,7 @@
         ),
         widget: 'c9-nonmetals/element-sorter',
         tasks: [
-          { id: 'c9nm-t1', auto: true, text: q('Đèn có sáng không? Đoán đúng ngay lần đầu 4 mẫu, trong đó có cả kim loại và phi kim.', 'Does the lamp light? Guess 4 samples right the first time, with both metals and non-metals among them.') },
+          { id: 'c9nm-t1', auto: true, text: q('Đèn có sáng không? Đoán đúng ngay lần đầu 5 mẫu, trong đó có cả kim loại và phi kim.', 'Does the lamp light? Guess 5 samples right the first time, with both metals and non-metals among them.') },
           { id: 'c9nm-t2', auto: true, text: q('Electron đi đâu? Đoán đúng ngay lần đầu 4 cặp nguyên tử.', 'Where do electrons go? Guess 4 pairs of atoms right the first time.') }
         ]
       },

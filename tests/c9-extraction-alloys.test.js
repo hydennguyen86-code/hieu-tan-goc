@@ -91,7 +91,7 @@ test('pictures: atoms as many as in the equations; metal under the melt; slag ov
 });
 
 /* ===== Widget ===== */
-const OK = { metal: [1, 2, 0, 2, 1, 0], test: [2, 0, 1, 0, 2, 1] }, TASK = { metal: 'c9ea-t1', test: 'c9ea-t2' };
+const OK = { metal: [0, 2, 2, 1, 1, 0], test: [1, 0, 0, 2, 2, 1] }, TASK = { metal: 'c9ea-t1', test: 'c9ea-t2' };
 const btn = (w, role, v) => w.role(role).all((x) => x.tag === 'button' && x.getAttribute('data-value') === String(v))[0];
 const press = (w, role, v) => btn(w, role, v).dispatch('click');
 function play(w, i, p) { press(w, 'case', i); press(w, 'pick', p); }
@@ -112,11 +112,11 @@ test('widget: data are right and the right places are mixed', () => {
   [0, 1, 2].forEach((p) => Object.values(OK).forEach((a) => assert.equal(a.filter((x) => x === p).length, 2)));
 });
 
-test('widget: three different right first guesses finish each task, as the task says', () => {
-  S.explore.tasks.forEach((t) => { assert.match(t.text.vi, /ngay lần đầu.* 3 /); assert.match(t.text.en, /first time.* 3 /); });
+test('widget: four different right first guesses finish each task, as the task says', () => {
+  S.explore.tasks.forEach((t) => { assert.match(t.text.vi, /ngay lần đầu.* 4 /); assert.match(t.text.en, /first time.* 4 /); });
   ['metal', 'test'].forEach((g) => {
     const w = H.mount(); press(w, 'mode', g);
-    play(w, 0, OK[g][0]); press(w, 'pick', OK[g][0]); play(w, 1, OK[g][1]); assert.deepEqual(w.calls, []);
+    play(w, 0, OK[g][0]); press(w, 'pick', OK[g][0]); play(w, 1, OK[g][1]); play(w, 3, OK[g][3]); assert.deepEqual(w.calls, []);
     play(w, 0, OK[g][0]); assert.deepEqual(w.calls, [], 'the same case does not count twice');
     play(w, 5, OK[g][5]); assert.deepEqual(w.calls, [TASK[g]]);
   });
@@ -124,10 +124,10 @@ test('widget: three different right first guesses finish each task, as the task 
 
 test('widget: a wrong guess shows why and locks the case until a new one is right', () => {
   const w = H.mount();
-  play(w, 0, 0); assert.match(w.says('vi'), /Chưa đúng.*than không tách nổi/); assert.match(w.says('en'), /Not yet.*carbon cannot free it/); assert.match(w.svg(), /MgCl₂ → Mg/);
-  press(w, 'pick', 1); assert.match(w.says('vi'), /để sau/); assert.equal(btn(w, 'case', 0).getAttribute('data-mark'), 'lock');
-  play(w, 1, 2); assert.match(w.says('vi'), /đã mở lại/); play(w, 2, 0); assert.deepEqual(w.calls, []);
-  play(w, 0, 1); assert.deepEqual(w.calls, ['c9ea-t1']);
+  play(w, 0, 1); assert.match(w.says('vi'), /Chưa đúng.*than không tách nổi/); assert.match(w.says('en'), /Not yet.*carbon cannot free it/); assert.match(w.svg(), /MgCl₂ → Mg/);
+  press(w, 'pick', 0); assert.match(w.says('vi'), /để sau/); assert.equal(btn(w, 'case', 0).getAttribute('data-mark'), 'lock');
+  play(w, 1, 2); assert.match(w.says('vi'), /đã mở lại/); play(w, 2, 2); play(w, 3, 1); assert.deepEqual(w.calls, []);
+  play(w, 0, 0); assert.deepEqual(w.calls, ['c9ea-t1']);
 });
 
 test('widget: never stuck, and no blind rhythm finishes', () => {
@@ -135,12 +135,12 @@ test('widget: never stuck, and no blind rhythm finishes', () => {
     let w = H.mount(); press(w, 'mode', g);
     for (let i = 0; i < 6; i++) play(w, i, (OK[g][i] + 1) % 3);
     assert.match(w.says('vi'), /thử lại tất cả/); assert.deepEqual(w.calls, []);
-    [0, 1, 2].forEach((i) => play(w, i, OK[g][i])); assert.deepEqual(w.calls, [TASK[g]]);
+    [0, 1, 2, 3].forEach((i) => play(w, i, OK[g][i])); assert.deepEqual(w.calls, [TASK[g]]);
     [0, 1, 2].forEach((p) => { w = H.mount(); press(w, 'mode', g); for (let k = 0; k < 24; k++) play(w, k % 6, p); assert.deepEqual(w.calls, [], 'always ' + p); });
     w = H.mount(); press(w, 'mode', g); for (let i = 0; i < 6; i++) { press(w, 'case', i); [0, 1, 2].forEach((p) => press(w, 'pick', p)); } assert.deepEqual(w.calls, [], 'every button in order');
     w = H.mount(); w.buttons().forEach((b) => b.dispatch('click')); assert.deepEqual(w.calls, []);
   });
-  const x = H.mount((s) => s.replace('lock[id] = true;', '')); [0, 1, 2].forEach((i) => [0, 1, 2].forEach((p) => play(x, i, p))); assert.deepEqual(x.calls, ['c9ea-t1'], 'negative: the lock is what stops this');
+  const x = H.mount((s) => s.replace('lock[id] = true;', '')); [0, 1, 2, 3].forEach((i) => [0, 1, 2].forEach((p) => play(x, i, p))); assert.deepEqual(x.calls, ['c9ea-t1'], 'negative: the lock is what stops this');
 });
 
 test('widget: buttons are made once and are big enough; app colours untouched', () => {
@@ -199,4 +199,14 @@ test('language: both sides filled, no old wording, right decimal marks', () => {
     Object.keys(o).forEach((k) => walk(o[k], at + '.' + k));
   })(lesson, 'lesson');
   assert.doesNotMatch(JSON.stringify(S), /55[,.]5 °C|C, Si, Mn thành oxide khí/);
+});
+
+test('widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const m = H.mount().model, games = [['metal', Array.from(m.METALS, (c) => c.answer), 3, m.NEED], ['test', Array.from(m.TESTS, (c) => c.answer), 3, m.NEED]];
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 2, 0, 2, 1, 0], 3) >= 3, 'negative: the old places can be beaten');
 });

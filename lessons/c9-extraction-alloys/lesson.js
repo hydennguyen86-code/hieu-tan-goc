@@ -157,8 +157,8 @@
         intro: q('**Tách kim loại:** xem kim loại đứng ở đâu trong dãy hoạt động rồi đoán cách tách. **Thử vật liệu:** đoán trước, kết quả hiện sau. Mỗi câu chỉ tính lần đoán đầu tiên.', '**Extract a metal:** see where the metal stands in the reactivity series, then guess the method. **Test a material:** guess first, the result shows after. Only the first guess of each one counts.'),
         widget: 'c9-extraction-alloys/metal-extractor',
         tasks: [
-          { id: 'c9ea-t1', auto: true, text: q('Mở Tách kim loại. Đoán đúng cách tách ngay lần đầu cho 3 kim loại khác nhau.', 'Open Extract a metal. Guess the right method the first time for 3 different metals.') },
-          { id: 'c9ea-t2', auto: true, text: q('Mở Thử vật liệu. Đoán đúng ngay lần đầu ở 3 phép thử khác nhau.', 'Open Test a material. Guess right the first time in 3 different tests.') }
+          { id: 'c9ea-t1', auto: true, text: q('Mở Tách kim loại. Đoán đúng cách tách ngay lần đầu cho 4 kim loại khác nhau.', 'Open Extract a metal. Guess the right method the first time for 4 different metals.') },
+          { id: 'c9ea-t2', auto: true, text: q('Mở Thử vật liệu. Đoán đúng ngay lần đầu ở 4 phép thử khác nhau.', 'Open Test a material. Guess right the first time in 4 different tests.') }
         ]
       },
 

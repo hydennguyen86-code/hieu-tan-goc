@@ -140,8 +140,8 @@
         intro: b('Mỗi cụm ba quả cầu trên trời là một phân tử CO₂. Con đoán trước, rồi xem carbon đi đâu. Chỉ lần đoán đầu của mỗi câu được tính.', 'Each cluster of three balls in the sky is a CO₂ molecule. Guess first, then see where the carbon goes. Only your first guess on each question counts.'),
         widget: 'c9-earth-resources/carbon-cycle',
         tasks: [
-          { id: 'c9er-t1', auto: true, text: b('Trò CO₂ trong không khí: đoán đúng ngay lần đầu ít nhất 4 câu, có đủ cả tăng, giảm và không đổi.', 'CO₂ in the air: get at least 4 questions right first time, with at least one “up”, one “down” and one “no change”.') },
-          { id: 'c9er-t2', auto: true, text: b('Trò Lần theo carbon: đoán đúng ngay lần đầu ít nhất 3 câu.', 'Follow the carbon: get at least 3 questions right first time.') }
+          { id: 'c9er-t1', auto: true, text: b('Trò CO₂ trong không khí: đoán đúng ngay lần đầu ít nhất 5 câu, có đủ cả tăng, giảm và không đổi.', 'CO₂ in the air: get at least 5 questions right first time, with at least one “up”, one “down” and one “no change”.') },
+          { id: 'c9er-t2', auto: true, text: b('Trò Lần theo carbon: đoán đúng ngay lần đầu ít nhất 4 câu.', 'Follow the carbon: get at least 4 questions right first time.') }
         ]
       },
 

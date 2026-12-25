@@ -41,10 +41,10 @@
   function deg(n) { return { vi: n + '°', en: n + '°' }; }
   /* v: mL taken, from: its degree (100 = pure ethanol), total: mL of solution at the end. */
   var MIX = [
-    { id: 'm1', v: 25, from: 100, total: 50, options: [deg(25), deg(50), deg(75)], answer: 1,
+    { id: 'm1', v: 25, from: 100, total: 50, options: [deg(50), deg(25), deg(75)], answer: 0,
       ask: { vi: 'Rót 25 mL cồn nguyên chất, thêm nước cho đủ 50 mL dung dịch. Được cồn bao nhiêu độ?', en: 'Take 25 mL of pure ethanol and add water up to 50 mL of solution. What is the alcohol degree?' },
       why: { vi: 'Cồn chiếm 25 mL trong 50 mL, tức là 50 mL trong mỗi 100 mL.', en: 'Ethanol is 25 mL out of 50 mL, which is 50 mL in every 100 mL.' } },
-    { id: 'm2', v: 40, from: 100, total: 50, options: [deg(80), deg(40), deg(10)], answer: 0,
+    { id: 'm2', v: 40, from: 100, total: 50, options: [deg(10), deg(40), deg(80)], answer: 2,
       ask: { vi: 'Rót 40 mL cồn nguyên chất, thêm nước cho đủ 50 mL dung dịch. Được cồn bao nhiêu độ?', en: 'Take 40 mL of pure ethanol and add water up to 50 mL of solution. What is the alcohol degree?' },
       why: { vi: 'Có 40 mL trong 50 mL. Nếu lấy gấp đôi thành 100 mL thì có 80 mL cồn.', en: 'There are 40 mL in 50 mL. Double it to 100 mL and there are 80 mL of ethanol.' } },
     { id: 'm3', v: 20, from: 100, total: 80, options: [deg(20), deg(33), deg(25)], answer: 2,
@@ -53,7 +53,7 @@
     { id: 'm4', v: 50, from: 90, total: 100, options: [deg(50), deg(45), deg(90)], answer: 1,
       ask: { vi: 'Rót 50 mL cồn 90°, thêm nước cho đủ 100 mL dung dịch. Được cồn bao nhiêu độ?', en: 'Take 50 mL of 90° alcohol and add water up to 100 mL of solution. What is the alcohol degree?' },
       why: { vi: '50 mL cồn 90° chỉ có 45 mL cồn nguyên chất. Thêm nước thì 45 mL ấy vẫn còn nguyên.', en: '50 mL of 90° alcohol holds only 45 mL of pure ethanol. Adding water leaves those 45 mL unchanged.' } },
-    { id: 'm5', v: 45, from: 100, total: 60, options: [deg(45), deg(15), deg(75)], answer: 2,
+    { id: 'm5', v: 45, from: 100, total: 60, options: [deg(45), deg(75), deg(15)], answer: 1,
       ask: { vi: 'Rót 45 mL cồn nguyên chất, thêm nước cho đủ 60 mL dung dịch. Được cồn bao nhiêu độ?', en: 'Take 45 mL of pure ethanol and add water up to 60 mL of solution. What is the alcohol degree?' },
       why: { vi: 'Cồn chiếm ba phần tư dung dịch, nên trong 100 mL có 75 mL cồn.', en: 'Ethanol is three quarters of the solution, so 100 mL holds 75 mL of ethanol.' } },
     { id: 'm6', v: 50, from: 100, total: 96, water: 50,
@@ -67,11 +67,11 @@
   var SODIUM = [
     { id: 's1', name: 'CH₃–CH₃', chain: 'HCCH', h: 6, picks: [0, 1, 6], answer: 0,
       why: { vi: 'Cả 6 nguyên tử H đều gắn với C. Natri không thay được, không có bọt khí.', en: 'All 6 H atoms are bonded to C. Sodium cannot replace them, so there are no bubbles.' } },
-    { id: 's2', name: 'CH₃–OH', chain: 'HCOH', h: 4, picks: [0, 4, 1], answer: 2, why: OHWHY },
+    { id: 's2', name: 'CH₃–OH', chain: 'HCOH', h: 4, picks: [0, 1, 4], answer: 1, why: OHWHY },
     { id: 's3', name: 'CH₃–CH₂–OH', chain: 'HCCOH', h: 6, picks: [6, 1, 0], answer: 1, why: OHWHY },
     { id: 's4', name: 'CH₃–O–CH₃', chain: 'HCOCH', h: 6, picks: [1, 6, 0], answer: 2,
       why: { vi: 'Chất này có O nhưng O nối với hai C, không gắn H nào. Natri không thay được H, không có bọt khí.', en: 'There is an O here, but it joins two C atoms and holds no H. Sodium replaces nothing, so there are no bubbles.' } },
-    { id: 's5', name: 'CH₂=CH₂', chain: 'C=C', h: 4, picks: [4, 0, 1], answer: 1,
+    { id: 's5', name: 'CH₂=CH₂', chain: 'C=C', h: 4, picks: [4, 1, 0], answer: 2,
       why: { vi: 'Có liên kết đôi, nhưng 4 nguyên tử H vẫn gắn với C. Không có bọt khí.', en: 'There is a double bond, but the 4 H atoms are still bonded to C. There are no bubbles.' } },
     { id: 's6', name: 'CH₃–CH₂–CH₂–OH', chain: 'HCCCOH', h: 8, picks: [1, 0, 8], answer: 0, why: OHWHY }
   ];
@@ -101,7 +101,7 @@
     return { atoms: atoms, bonds: bonds };
   }
 
-  var NEED = { mix: 3, sodium: 4 };
+  var NEED = { mix: 4, sodium: 4 };
   var model = { degree: degree, isAntiseptic: isAntiseptic, marks: marks, MIX: MIX, SODIUM: SODIUM, molecule: molecule, NEED: NEED };
 
   var AGAIN = { vi: ' Con làm đúng một câu mới rồi quay lại câu này.', en: ' Get a new one right, then come back to this one.' };

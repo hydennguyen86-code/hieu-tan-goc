@@ -193,3 +193,13 @@ test('widget pictures: rule 91, liquid to scale, replaced H atoms', () => {
 test('no answer is readable before its question', () => {
   H.checkSeenBefore(lesson, states.map((s) => s[2]), 'c9et-p6');
 });
+
+test('widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const games = Object.keys(LIST).map((g) => [g, Array.from(LIST[g], (c) => c.answer), 3, model.NEED[g]]);
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 0, 2, 1, 2, 0], 3) >= 3, 'negative: the old places can be beaten');
+});

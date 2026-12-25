@@ -60,7 +60,7 @@
     { id: 'diamond', el: 'C', look: 'gem', color: '#e0f2fe', line: '#0369a1', name: { vi: 'Kim cương', en: 'Diamond' }, result: 'off', order: ['bright', 'off', 'dim'],
       ask: { vi: 'Viên kim cương trong suốt.', en: 'A clear diamond.' },
       why: { vi: 'Kim cương cũng là carbon như than chì, nhưng không dẫn điện.', en: 'Diamond is carbon too, like graphite, but it does not conduct.' } },
-    { id: 'Al', el: 'Al', look: 'bar', color: '#e2e8f0', line: '#475569', name: { vi: 'Nhôm', en: 'Aluminium' }, result: 'bright', order: ['dim', 'off', 'bright'],
+    { id: 'Al', el: 'Al', look: 'bar', color: '#e2e8f0', line: '#475569', name: { vi: 'Nhôm', en: 'Aluminium' }, result: 'bright', order: ['bright', 'off', 'dim'],
       ask: { vi: 'Thanh nhôm nhẹ, màu trắng bạc.', en: 'A light, silvery bar of aluminium.' },
       why: { vi: 'Nhôm nhẹ nhưng là kim loại, dẫn điện tốt.', en: 'Aluminium is light, but it is a metal and conducts well.' } },
     { id: 'Br', el: 'Br', look: 'liquid', color: '#b45309', line: '#7c2d12', name: { vi: 'Bromine', en: 'Bromine' }, result: 'off', order: ['bright', 'dim', 'off'],
@@ -72,13 +72,13 @@
   function pair(id, a, b, kind, order, eq, why) { return { id: id, a: a, b: b, kind: kind, order: order, eq: eq, why: why }; }
   var OUTER = { K: 1, Mg: 2, Ca: 2, H: 1, C: 4, O: 6, S: 6, Br: 7, Cl: 7 };
   var PAIRS = [
-    pair('KBr', 'K', 'Br', 'ab', ['ba', 'ab', 'share'], '2K + Br₂ → 2KBr',
+    pair('KBr', 'K', 'Br', 'ab', ['ab', 'ba', 'share'], '2K + Br₂ → 2KBr',
       { vi: 'Kim loại K nhường 1 electron thành K⁺. Phi kim Br nhận 1 electron thành Br⁻.', en: 'The metal K gives 1 electron and becomes K⁺. The non-metal Br takes 1 and becomes Br⁻.' }),
-    pair('HCl', 'H', 'Cl', 'share', ['share', 'ab', 'ba'], 'H₂ + Cl₂ → 2HCl',
+    pair('HCl', 'H', 'Cl', 'share', ['ba', 'ab', 'share'], 'H₂ + Cl₂ → 2HCl',
       { vi: 'Hai phi kim gặp nhau: không bên nào nhường hẳn, chúng góp chung electron. Không có ion.', en: 'Two non-metals meet: neither gives electrons away, they share them. There are no ions.' }),
     pair('CaS', 'S', 'Ca', 'ba', ['ab', 'share', 'ba'], 'Ca + S → CaS',
       { vi: 'Kim loại Ca nhường 2 electron thành Ca²⁺. Phi kim S nhận 2 electron thành S²⁻.', en: 'The metal Ca gives 2 electrons and becomes Ca²⁺. The non-metal S takes 2 and becomes S²⁻.' }),
-    pair('CO2', 'C', 'O', 'share', ['ba', 'ab', 'share'], 'C + O₂ → CO₂',
+    pair('CO2', 'C', 'O', 'share', ['ba', 'share', 'ab'], 'C + O₂ → CO₂',
       { vi: 'C và O đều là phi kim nên góp chung electron. Cháy trong oxygen không có nghĩa là tạo ion.', en: 'C and O are both non-metals, so they share electrons. Burning in oxygen does not have to make ions.' }),
     pair('H2O', 'O', 'H', 'share', ['ab', 'share', 'ba'], '2H₂ + O₂ → 2H₂O',
       { vi: 'H và O đều là phi kim. Trong phân tử nước, chúng góp chung electron.', en: 'H and O are both non-metals. In a water molecule they share electrons.' }),
@@ -90,11 +90,11 @@
     var g = k === 'ab' ? p.a : p.b, t = k === 'ab' ? p.b : p.a;
     return { vi: g + ' nhường, ' + t + ' nhận', en: g + ' gives, ' + t + ' takes' };
   }
-  var NEED = 4;
-  /** Four right first guesses; in the lamp game both a metal and a non-metal must be among them. */
+  var NEED = { lamp: 5, move: 4 };
+  /** Five right first guesses in the lamp game, four with the electrons; in the lamp game both a metal and a non-metal must be among them. */
   function lampDone(ok) {
     var got = SAMPLES.filter(function (s) { return ok[s.id]; });
-    return got.length >= NEED && got.some(function (s) { return isMetal(s.el); }) && got.some(function (s) { return !isMetal(s.el); });
+    return got.length >= NEED.lamp && got.some(function (s) { return isMetal(s.el); }) && got.some(function (s) { return !isMetal(s.el); });
   }
 
   /* ---------- pictures ---------- */
@@ -163,7 +163,7 @@
     move: { task: 'c9nm-t2', list: PAIRS, right: function (c) { return c.kind; }, tab: { vi: 'Electron đi đâu?', en: 'Where do electrons go?' }, pickCase: { vi: 'Con chọn cặp', en: 'Pick a pair' },
       name: function (c) { return { vi: c.a + ' và ' + c.b, en: c.a + ' and ' + c.b }; }, label: moveLabel,
       ask: function (c) { return { vi: 'Chấm xanh là electron lớp ngoài cùng. ' + c.a + ' phản ứng với ' + c.b + ' thì electron thế nào?', en: 'Blue dots are outer-shell electrons. When ' + c.a + ' reacts with ' + c.b + ', what do the electrons do?' }; },
-      draw: drawPair, full: function (c) { var only = c.kind === 'share'; return { vi: c.why.vi + (only ? ' Hình chỉ vẽ các electron góp chung. ' : ' ') + c.eq, en: c.why.en + (only ? ' The picture shows only the shared electrons. ' : ' ') + c.eq }; }, done: function (b) { return b.count() >= NEED; } }
+      draw: drawPair, full: function (c) { var only = c.kind === 'share'; return { vi: c.why.vi + (only ? ' Hình chỉ vẽ các electron góp chung. ' : ' ') + c.eq, en: c.why.en + (only ? ' The picture shows only the shared electrons. ' : ' ') + c.eq }; }, done: function (b) { return b.count() >= NEED.move; } }
   };
 
   function widget(container, ctx) {
