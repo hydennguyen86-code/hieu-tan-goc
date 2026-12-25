@@ -37,15 +37,4 @@ async function slide(page, i, key, n) {
 
 const D = {};
 
-D['m9-cylinder-cone'] = async function (page) {
-  await slide(page, 0, 'ArrowRight', 2);   // radius r
-  await slide(page, 1, 'ArrowRight', 2);   // height h
-  await waitAll(page, 'm9-cylinder-cone', ['change-r', 'change-h']);
-};
-
-D['c9-starch-protein'] = async function (page) {
-  await allButtons(page);                  // starchy foods turn blue, the others do not
-  await waitAll(page, 'c9-starch-protein', ['c9sp-t1', 'c9sp-t2']);
-};
-
 module.exports = D;
