@@ -117,8 +117,14 @@ test('answer pictures use no red or green marks for right/wrong (find-error uses
 
 test('the why step has a myth callout about water plants', () => {
   const myths = why.blocks.filter(b => b.type === 'callout' && b.kind === 'myth');
-  assert.ok(myths.some(b => /sen/.test(b.text.vi) && /dưới nước/.test(b.text.vi)));
+  assert.ok(myths.some(b => /bèo tây/.test(b.text.vi) && /dưới nước/.test(b.text.vi)));
   assert.ok(why.blocks.length >= 3 && why.blocks.length <= 12);
+});
+
+test('lesson version is 3 and tired fish uses curved closed eye without X', () => {
+  assert.equal(lesson.version, 3);
+  const tiredFish = widget.draw.fish('#fb923c', '#9a3412', 'tired');
+  assert.doesNotMatch(tiredFish, /M-38,-9 L-30,-1/);
 });
 
 test('English text has no Vietnamese diacritics', () => {
@@ -139,6 +145,43 @@ test('no text in the lesson pictures is smaller than 26 in a 400-wide frame', ()
   }
 });
 
+test('rule 91: all SVG text fits within 4 edges and font size >= 18', () => {
+  function checkSvg(svg, label) {
+    const vb = svg.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+    if (!vb) return [];
+    const W = +vb[1], H = +vb[2];
+    const errs = [];
+    for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+      const attrs = m[1], inner = m[2].replace(/<[^>]+>/g, '');
+      const x = +(attrs.match(/\sx="(-?[\d.]+)"/) || [0, 0])[1];
+      const y = +(attrs.match(/\sy="(-?[\d.]+)"/) || [0, 0])[1];
+      const sz = +(attrs.match(/\sfont-size="([\d.]+)"/) || [0, 0])[1];
+      const anc = (attrs.match(/\stext-anchor="([^"]+)"/) || [0, 'start'])[1];
+      if (sz < 18) errs.push(`${label}: font-size ${sz} < 18 ("${inner}")`);
+      const estW = inner.length * 0.55 * sz;
+      const left = anc === 'middle' ? x - estW / 2 : anc === 'end' ? x - estW : x;
+      const right = anc === 'middle' ? x + estW / 2 : anc === 'end' ? x : x + estW;
+      const top = y - sz * 0.85, bottom = y + sz * 0.25;
+      if (left < 2) errs.push(`${label}: left ${left.toFixed(1)} < 2 ("${inner}")`);
+      if (right > W - 2) errs.push(`${label}: right ${right.toFixed(1)} > ${W - 2} ("${inner}")`);
+      if (top < 2) errs.push(`${label}: top ${top.toFixed(1)} < 2 ("${inner}")`);
+      if (bottom > H - 2) errs.push(`${label}: bottom ${bottom.toFixed(1)} > ${H - 2} ("${inner}")`);
+    }
+    return errs;
+  }
+  for (const [trail, entry] of entries(lesson)) {
+    if (typeof entry.svg === 'string' && !isPhoto(entry.svg)) {
+      assert.deepEqual(checkSvg(entry.svg, trail), []);
+    }
+  }
+  for (const [name, fn] of Object.entries(widget.draw.zoom)) {
+    const svg = `<svg viewBox="0 0 400 220">${fn()}</svg>`;
+    assert.deepEqual(checkSvg(svg, `zoom.${name}`), []);
+  }
+  const bad = '<svg viewBox="0 0 400 220"><text x="390" y="40" font-size="26" text-anchor="middle">Chữ quá dài bị tràn mép phải</text></svg>';
+  assert.ok(checkSvg(bad, 'self-test').length > 0);
+});
+
 test('the textbook reference is marked pending', () => {
   assert.match(KL.nodes[id].ref.vi, /chờ đối chiếu SGK/);
   const source = fs.readFileSync(path.join(ROOT, 'lessons', id, 'lesson.js'), 'utf8');
@@ -155,4 +198,61 @@ test('the widget ticks every explore task (fish, lotus, frog)', () => {
   assert.equal(model.habitatOf('frog'), 'both');
   const source = fs.readFileSync(path.join(ROOT, 'lessons', id, 'widgets.js'), 'utf8');
   assert.match(source, /ctx\.done\(id\)/);
+});
+
+test('fake DOM widget interaction: wrong drops never tick done; exact drops tick all 3 tasks', () => {
+  function makeEl(tag) {
+    return {
+      tagName: tag.toUpperCase(), attrs: {}, children: [], listeners: {},
+      classList: { _s: new Set(), add(c) { this._s.add(c); }, remove(c) { this._s.delete(c); }, toggle(c, v) { if (v) this._s.add(c); else this._s.delete(c); } },
+      setAttribute(k, v) { this.attrs[k] = String(v); },
+      getAttribute(k) { return this.attrs[k] ?? null; },
+      removeAttribute(k) { delete this.attrs[k]; },
+      appendChild(c) { this.children.push(c); return c; },
+      addEventListener(ev, fn) { (this.listeners[ev] ||= []).push(fn); },
+      click() { for (const fn of this.listeners.click || []) fn({}); }
+    };
+  }
+  function findRole(el, role) {
+    if (el.attrs && el.attrs['data-role'] === role) return el;
+    for (const c of el.children || []) { const f = findRole(c, role); if (f) return f; }
+    return null;
+  }
+  const { KL: kl } = load({ lessons: [id] });
+  kl.ui = {
+    addStyle() {},
+    clear(el) { el.children = []; return el; },
+    bi(b) { return { text: b }; },
+    h(spec, attrs, children) {
+      const el = makeEl(spec.split('.')[0]);
+      if (attrs && typeof attrs === 'object' && !Array.isArray(attrs)) {
+        for (const [k, v] of Object.entries(attrs)) {
+          if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+          else el.setAttribute(k, v);
+        }
+      }
+      const list = Array.isArray(children) ? children : children ? [children] : [];
+      for (const c of list) if (c) el.appendChild(c);
+      return el;
+    }
+  };
+  const host = makeEl('div');
+  const done = [];
+  kl.widgets[id + '/sort'](host, { done: t => done.push(t) });
+  assert.deepEqual(done, []);
+
+  // Wrong drop: fish -> land must not tick done
+  findRole(host, 'item-fish').click();
+  findRole(host, 'zone-land').click();
+  assert.deepEqual(done, []);
+  assert.equal(findRole(host, 'hb-board').getAttribute('data-last'), 'wrong');
+
+  // Right drops: fish -> water, lotus -> water, frog -> both
+  findRole(host, 'item-fish').click();
+  findRole(host, 'zone-water').click();
+  findRole(host, 'item-lotus').click();
+  findRole(host, 'zone-water').click();
+  findRole(host, 'item-frog').click();
+  findRole(host, 'zone-both').click();
+  assert.deepEqual(done, ['fish', 'lotus', 'frog']);
 });

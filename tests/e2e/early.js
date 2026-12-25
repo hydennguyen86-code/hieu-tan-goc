@@ -251,13 +251,13 @@ async function explore(page, id) {
     assert.equal(await page.textContent('[data-role="mlb-sum"]'), '');
     await tap(page, '[data-role="op-add"]');
     assert.equal(await page.textContent('[data-role="mlb-sum"]'), '9 + 3 = 12');
-    await tap(page, '[data-role="next-problem"]');   // problem 2, the trap: An has 3 more -> Bin 6
+    await tap(page, '[data-role="next-problem"]');   // problem 2, the trap: An has 3 more -> Bin 7
     assert.equal(await page.getAttribute(board, 'data-problem'), 'trap');
     await tap(page, '[data-role="op-add"]');   // before building the bar: the widget asks for the bar first
     for (let i = 0; i < 3; i++) await tap(page, '[data-role="b-minus"]');
     await tap(page, '[data-role="op-sub"]');
-    assert.equal(await page.textContent('[data-role="mlb-sum"]'), '9 − 3 = 6');
-    await tap(page, '[data-role="next-problem"]');   // problem 3: 2 fewer -> 6
+    assert.equal(await page.textContent('[data-role="mlb-sum"]'), '10 − 3 = 7');
+    await tap(page, '[data-role="next-problem"]');   // problem 3: 2 fewer -> 7
     for (let i = 0; i < 2; i++) await tap(page, '[data-role="b-minus"]');
     await tap(page, '[data-role="op-sub"]');
     await tap(page, '[data-role="next-problem"]');   // problem 4: how many more, 11 and 7

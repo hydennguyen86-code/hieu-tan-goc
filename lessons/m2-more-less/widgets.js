@@ -16,10 +16,10 @@
     PROBLEMS: [
       { id: 'more', known: 9, relation: 'more', amount: 3, ask: 'other',
         text: { vi: 'An có 9 viên bi. Bin nhiều hơn An 3 viên. Bin có mấy viên?', en: 'An has 9 marbles. Bin has 3 more than An. How many does Bin have?' } },
-      { id: 'trap', known: 9, relation: 'less', amount: 3, ask: 'other',
-        text: { vi: 'An có 9 viên bi. An nhiều hơn Bin 3 viên. Bin có mấy viên?', en: 'An has 9 marbles. An has 3 more than Bin. How many does Bin have?' } },
-      { id: 'less', known: 8, relation: 'less', amount: 2, ask: 'other',
-        text: { vi: 'An có 8 viên bi. Bin ít hơn An 2 viên. Bin có mấy viên?', en: 'An has 8 marbles. Bin has 2 fewer than An. How many does Bin have?' } },
+      { id: 'trap', known: 10, relation: 'less', amount: 3, ask: 'other',
+        text: { vi: 'An có 10 viên bi. An nhiều hơn Bin 3 viên. Bin có mấy viên?', en: 'An has 10 marbles. An has 3 more than Bin. How many does Bin have?' } },
+      { id: 'less', known: 9, relation: 'less', amount: 2, ask: 'other',
+        text: { vi: 'An có 9 viên bi. Bin ít hơn An 2 viên. Bin có mấy viên?', en: 'An has 9 marbles. Bin has 2 fewer than An. How many does Bin have?' } },
       { id: 'compare', a: 11, b: 7, ask: 'diff',
         text: { vi: 'An có 11 viên bi, Bin có 7 viên. An nhiều hơn Bin mấy viên?', en: 'An has 11 marbles and Bin has 7. How many more does An have?' } }
     ],
@@ -32,7 +32,7 @@
     },
     /** '+' or '−' */
     opFor: function (p) { return p.ask !== 'diff' && p.relation === 'more' ? '+' : '−'; },
-    /** the written sum of a problem, e.g. '9 − 3 = 6' or '11 − 7 = 4' */
+    /** the written sum of a problem, e.g. '10 − 3 = 7' or '11 − 7 = 4' */
     sumFor: function (p) {
       if (p.ask === 'diff') return Math.max(p.a, p.b) + ' − ' + Math.min(p.a, p.b) + ' = ' + model.solve(p);
       return p.known + ' ' + model.opFor(p) + ' ' + p.amount + ' = ' + model.solve(p);
@@ -86,16 +86,16 @@
       if (st.solved || prob().ask === 'diff') return;
       st.b = Math.max(0, Math.min(model.MAX, v));
       draw();
-      if (built()) say({ vi: 'Hai thanh đã khớp với đề. Giờ con chọn phép cộng hay phép trừ.', en: 'The bars match the problem. Now choose add or subtract.' });
+      if (built()) say({ vi: 'Hai thanh khớp đề rồi, con chọn cộng hay trừ.', en: 'The bars match. Now choose add or subtract.' });
     }
     function pick(op) {
       var p = prob();
       if (st.solved) return;
-      if (!built()) { say({ vi: 'Con dựng thanh của Bin cho khớp đề trước nhé.', en: 'First build Bin\'s bar to match the problem.' }); return; }
+      if (!built()) { say({ vi: 'Con dựng thanh của Bin cho khớp đề trước nhé.', en: 'Build Bin\'s bar to match the problem first.' }); return; }
       if (op !== model.opFor(p)) {
-        say(p.ask === 'diff' ? { vi: 'Hỏi nhiều hơn mấy viên là so sánh hai số, nên làm phép trừ.', en: 'How many more means comparing two numbers: subtract.' }
-          : model.opFor(p) === '−' ? { vi: 'Thanh của Bin ngắn hơn thanh của An, nên làm phép trừ.', en: 'Bin\'s bar is shorter than An\'s, so subtract.' }
-            : { vi: 'Thanh của Bin dài hơn thanh của An, nên làm phép cộng.', en: 'Bin\'s bar is longer than An\'s, so add.' });
+        say(p.ask === 'diff' ? { vi: 'Tìm phần thừa ra giữa hai thanh, con chọn lại nhé.', en: 'Find the extra part between the bars. Try again.' }
+          : model.opFor(p) === '−' ? { vi: 'Thanh của Bin ngắn hơn An, con chọn lại nhé.', en: 'Bin\'s bar is shorter than An\'s. Try again.' }
+            : { vi: 'Thanh của Bin dài hơn An, con chọn lại nhé.', en: 'Bin\'s bar is longer than An\'s. Try again.' });
         return;
       }
       st.solved = true;
