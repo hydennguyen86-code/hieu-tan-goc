@@ -102,7 +102,7 @@ test('question pictures: true proportions, no answer drawn', () => {
 });
 
 /* ===== Widget ===== */
-const EQ = [1, 2, 0, 1, 2], SORT = [1, 0, 3, 2, 1];
+const EQ = [2, 2, 0, 1, 0], SORT = [2, 1, 3, 2, 0], NEED = { setup: 4, roots: 3 };
 function find(w, role, v) { const e = w.role(role); return v === undefined ? e : e.all((x) => x.tag === 'button' && x.getAttribute('data-value') === String(v))[0]; }
 function press(w, role, v) { const b = find(w, role, v); if (w.shown(b)) b.dispatch('click'); return b; }
 function answer(w, i, p) { press(w, 'case', i); if (find(w, 'case', i).getAttribute('data-mark') === 'lock') return; press(w, 'pick', p); press(w, 'check'); }
@@ -120,7 +120,7 @@ test('widget: every story has one right equation, right roots and one right choi
     const want = keep.length === 2 ? 'Nhận cả hai' : keep.length ? 'Chỉ nhận ' + String(keep[0]) : 'Loại cả hai';
     assert.equal(c.picks[c.pick].vi, want); assert.equal(new Set(Array.from(c.picks, (p) => p.vi)).size, 4);
   });
-  [EQ, SORT].forEach((k) => [0, 1, 2, 3].forEach((p) => assert.ok(k.filter((x) => x === p).length < m.NEED)));
+  assert.deepEqual({ ...m.NEED }, NEED);
 });
 
 test('widget: nothing done at the start, no result before the check', () => {
@@ -133,8 +133,8 @@ test('widget: nothing done at the start, no result before the check', () => {
 
 test('widget: doing the task texts completes each task', () => {
   const w = H.mount(), t = S.explore.tasks;
-  t.forEach((x) => { assert.match(x.text.vi, /ngay lần đầu ở 3 chuyện/); assert.match(x.text.en, /first time in 3/); });
-  answer(w, 0, EQ[0]); answer(w, 0, EQ[0]); answer(w, 1, EQ[1]); assert.deepEqual(w.calls, [], 'the same story does not count twice');
+  t.forEach((x, i) => { const n = i ? NEED.roots : NEED.setup; assert.match(x.text.vi, new RegExp('ngay lần đầu ở ' + n + ' chuyện')); assert.match(x.text.en, new RegExp('first time in ' + n)); });
+  answer(w, 0, EQ[0]); answer(w, 0, EQ[0]); answer(w, 1, EQ[1]); answer(w, 3, EQ[3]); assert.deepEqual(w.calls, [], 'the same story does not count twice');
   answer(w, 2, EQ[2]); assert.deepEqual(w.calls, ['try-overshoot']);
   press(w, 'mode', 'roots'); [3, 4].forEach((i) => answer(w, i, SORT[i])); assert.equal(w.calls.includes('match-target'), false);
   answer(w, 2, SORT[2]); assert.ok(w.calls.includes('match-target'));
@@ -145,7 +145,7 @@ test('widget: a wrong story waits for a NEW right one; a second guess does not c
     const K = mode === 'setup' ? EQ : SORT, w = H.mount(); press(w, 'mode', mode);
     answer(w, 0, (K[0] + 1) % 3); assert.match(w.says('vi'), /Chưa đúng\..*quay lại chuyện này/); assert.equal(find(w, 'case', 0).getAttribute('data-mark'), 'lock');
     press(w, 'pick', K[0]); press(w, 'check'); assert.match(w.says('vi'), /kiểm tra rồi/);
-    answer(w, 1, K[1]); assert.match(w.says('vi'), /đã mở lại/); answer(w, 2, K[2]); assert.deepEqual(w.calls, []);
+    answer(w, 1, K[1]); assert.match(w.says('vi'), /đã mở lại/); for (let i = 2; i < NEED[mode]; i++) answer(w, i, K[i]); assert.deepEqual(w.calls, []);
     answer(w, 0, K[0]); assert.equal(w.calls.length, 1);
   });
 });
@@ -155,7 +155,7 @@ test('widget: all wrong finishes nothing and is never stuck; no fixed place fini
     const K = mode === 'setup' ? EQ : SORT, N = mode === 'setup' ? 3 : 4;
     let w = H.mount(); press(w, 'mode', mode);
     K.forEach((k, i) => answer(w, i, (k + 1) % N)); assert.match(w.says('vi'), /thử lại các chuyện/); assert.deepEqual(w.calls, []);
-    press(w, 'pick', K[4]); press(w, 'check'); answer(w, 0, K[0]); answer(w, 1, K[1]); assert.equal(w.calls.length, 1, 'the last story can be tried again at once');
+    press(w, 'pick', K[4]); press(w, 'check'); for (let i = 0; i < NEED[mode] - 1; i++) answer(w, i, K[i]); assert.equal(w.calls.length, 1, 'the last story can be tried again at once');
     for (let p = 0; p < N; p++) {
       w = H.mount(); press(w, 'mode', mode);
       for (let k = 0; k < 25; k++) answer(w, k % 5, p);
@@ -166,7 +166,7 @@ test('widget: all wrong finishes nothing and is never stuck; no fixed place fini
     assert.deepEqual(w.calls, []);
   });
   const x = H.mount((s) => s.replace('lock[id] = true;', ''));   // negative: a file that never locks
-  [0, 1, 2].forEach((i) => { answer(x, i, 0); answer(x, i, 1); answer(x, i, 2); }); assert.deepEqual(x.calls.length > 0, true);
+  [0, 1, 2, 3].forEach((i) => { answer(x, i, 0); answer(x, i, 1); answer(x, i, 2); }); assert.deepEqual(x.calls.length > 0, true);
 });
 
 test('widget: pictures after the check are to scale', () => {
@@ -229,4 +229,14 @@ test('both languages everywhere, decimals written the right way, no shouting pra
     }
     Object.keys(o).forEach((k) => walk(o[k], at + '.' + k));
   })(lesson, 'lesson');
+});
+
+test('widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const m = model(), games = [['setup', Array.from(m.CASES, (c) => c.eq), 3, m.NEED.setup], ['roots', Array.from(m.CASES, (c) => c.pick), 4, m.NEED.roots]];
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 2, 0, 1, 2], 3) >= 4, 'negative: the old places can be beaten');
 });

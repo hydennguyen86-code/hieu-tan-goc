@@ -111,11 +111,11 @@ test('widget: nothing done and no line at the start; right first guesses finish 
     const w = start(m);
     assert.deepEqual(w.calls, []); assert.doesNotMatch(w.svg(), /class="(a|xy|common)"/); assert.doesNotMatch(w.says('vi'), /Đúng\.|Chưa đúng/);
     [0, 1, 2, 3, 4, 5].forEach((i) => press(w, 'case', i)); assert.deepEqual(w.calls, [], 'looking is not enough');
-    guess(w, 0, right(m, 0)); press(w, 'pick', right(m, 0)); press(w, 'case', 0); press(w, 'pick', right(m, 0)); guess(w, 3, right(m, 3));
+    guess(w, 0, right(m, 0)); press(w, 'pick', right(m, 0)); press(w, 'case', 0); press(w, 'pick', right(m, 0)); guess(w, 3, right(m, 3)); guess(w, 5, right(m, 5));
     assert.match(w.svg(), /class="common"/); assert.deepEqual(w.calls, [], 'one case counts once');
     guess(w, 4, right(m, 4)); assert.deepEqual(done(w), [TASK[m]]);
   });
-  S.explore.tasks.forEach((t) => { assert.match(t.text.vi, /ngay lần đầu.* 3 hình/); assert.match(t.text.en, /first time.* 3 cases/); });
+  S.explore.tasks.forEach((t) => { assert.match(t.text.vi, /ngay lần đầu.* 4 hình/); assert.match(t.text.en, /first time.* 4 cases/); });
 });
 
 test('widget: a miss waits for a NEW right case; a second guess does not count', () => {
@@ -125,7 +125,7 @@ test('widget: a miss waits for a NEW right case; a second guess does not count',
     press(w, 'pick', right(m, 0)); assert.match(w.says('vi'), /để sau/); assert.equal(button(w, 'case', 0).getAttribute('data-mark'), 'lock');
     press(w, 'mode', n); guess(w, 0, right(n, 0)); press(w, 'mode', m); assert.equal(button(w, 'case', 0).getAttribute('data-mark'), 'lock', 'the other game frees nothing');
     guess(w, 1, right(m, 1)); assert.match(w.says('vi'), /đã mở lại/);
-    guess(w, 0, right(m, 0)); assert.deepEqual(w.calls, []); guess(w, 2, right(m, 2)); assert.deepEqual(done(w), [TASK[m]]);
+    guess(w, 0, right(m, 0)); guess(w, 3, right(m, 3)); assert.deepEqual(w.calls, []); guess(w, 2, right(m, 2)); assert.deepEqual(done(w), [TASK[m]]);
   });
 });
 
@@ -134,7 +134,7 @@ test('widget: all wrong finishes nothing and is never stuck; blind patterns do n
     let w = start(m);
     for (let round = 0; round < 3; round++) for (let i = 0; i < 6; i++) guess(w, i, wrong(m, i));
     assert.deepEqual(w.calls, []); assert.match(w.says('vi'), /mở lại/);
-    [0, 1, 2].forEach((i) => guess(w, i, right(m, i))); assert.deepEqual(done(w), [TASK[m]]);
+    [0, 1, 2, 3].forEach((i) => guess(w, i, right(m, i))); assert.deepEqual(done(w), [TASK[m]]);
     [0, 1, 2].forEach((p) => {
       w = start(m); for (let k = 0; k < 18; k++) guess(w, k % 6, SETS[m][k % 6].order[p]); assert.deepEqual(w.calls, [], 'always place ' + p);
       w = start(m); for (let k = 0; k < 18; k++) guess(w, k % 6, SETS[m][k % 6].order[(k + p) % 3]); assert.deepEqual(w.calls, [], 'turning places ' + p);
@@ -143,7 +143,7 @@ test('widget: all wrong finishes nothing and is never stuck; blind patterns do n
     w = start(m); for (let i = 0; i < 6; i++) { press(w, 'case', i); Array.from(SETS[m][i].order).forEach((v) => press(w, 'pick', v)); } assert.deepEqual(w.calls, [], 'every button once in order');
   });
   const x = start('line', (s) => s.replace('lock[id] = true;', ''));   // negative: a file that never locks
-  [0, 1, 2].forEach((i) => { guess(x, i, wrong('line', i)); press(x, 'pick', right('line', i)); }); assert.deepEqual(done(x), ['hit-tan']);
+  [0, 1, 2, 3].forEach((i) => { guess(x, i, wrong('line', i)); press(x, 'pick', right('line', i)); }); assert.deepEqual(done(x), ['hit-tan']);
 });
 
 test('widget: buttons are made once, pictures are to scale', () => {
@@ -208,4 +208,14 @@ test('wrong feedback never states the answer; both languages everywhere', () => 
     }
     Object.keys(o).forEach((k) => walk(o[k], at + '.' + k));
   })(lesson, 'lesson');
+});
+
+test('widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const games = MODES.map((m) => [m, SETS[m].map((c) => Array.from(c.order).indexOf(M.answer(m, c))), 3, M.NEED]);
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 0, 2, 2, 1, 0], 3) >= 4, 'negative: the old places can be beaten');
 });

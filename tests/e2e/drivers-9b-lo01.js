@@ -27,15 +27,15 @@ module.exports = D;
 });
 
 add(function (module) {
-/* m9-line-circle: real clicks only; three right first guesses in each game (geometry worked out from the case numbers). */
+/* m9-line-circle: real clicks only; four right first guesses in each game (geometry worked out from the case numbers). */
 const EX = '.step-body[data-step="explore"] ';
 const tap = (page, role, value) => page.locator(EX + '[data-role="' + role + '"] [data-value="' + value + '"]').first().click();
 module.exports = {
   'm9-line-circle': async function (page) {
-    const play = { line: ['2', '0', '1'], turn: ['x', 'y', 'none'] };   // cases 1–3 of each game
+    const play = { line: ['2', '0', '1', '1'], turn: ['x', 'y', 'none', 'x'] };   // cases 1–4 of each game
     for (const mode of ['line', 'turn']) {
       await tap(page, 'mode', mode);
-      for (let i = 0; i < 3; i++) { await tap(page, 'case', i); await tap(page, 'pick', play[mode][i]); }
+      for (let i = 0; i < 4; i++) { await tap(page, 'case', i); await tap(page, 'pick', play[mode][i]); }
     }
     for (const id of ['hit-out', 'hit-tan']) {
       let ok = false;
@@ -47,16 +47,16 @@ module.exports = {
 });
 
 add(function (module) {
-/* Explore-step driver for m9-quadratic-problems: real clicks only; one wrong first guess, then three right stories in each part. */
+/* Explore-step driver for m9-quadratic-problems: real clicks only; one wrong first guess, then four right stories in Set up and three in Sort the roots. */
 const EX = '.step-body[data-step="explore"] ';
 module.exports = {
   'm9-quadratic-problems': async function (page) {
     const pick = (role, v) => page.locator(EX + '[data-role="' + role + '"] [data-value="' + v + '"]').first().click();
     const answer = async (story, option) => { await pick('case', story); await pick('pick', option); await page.locator(EX + '[data-role="check"]').first().click(); };
     await pick('mode', 'setup');
-    for (const [s, o] of [[0, 0], [1, 2], [2, 0], [4, 2]]) await answer(s, o);   // the garden is missed first
+    for (const [s, o] of [[0, 0], [1, 2], [2, 0], [3, 1], [4, 0]]) await answer(s, o);   // the garden is missed first
     await pick('mode', 'roots');
-    for (const [s, o] of [[0, 1], [2, 3], [3, 2]]) await answer(s, o);
+    for (const [s, o] of [[0, 2], [2, 3], [3, 2]]) await answer(s, o);
     const ids = ['try-overshoot', 'match-target'];
     for (let i = 0; i < 80; i++) {
       const on = await Promise.all(ids.map((t) => page.locator('[data-task="' + t + '"]').isChecked()));
@@ -80,7 +80,7 @@ module.exports = {
       await page.click(W + '[data-role="easy-check"]');
     }
     await seg('mode', 'pick');
-    for (const [i, k] of [[0, 1], [1, 0], [2, 2], [3, 2]]) { await seg('pick-case', i); await seg('pick-op', k); }
+    for (const [i, k] of [[0, 0], [1, 2], [2, 2], [3, 1]]) { await seg('pick-case', i); await seg('pick-op', k); }
     for (const id of ['measure-45', 'change-dist']) await page.waitForFunction((t) => { const c = document.querySelector('[data-task="' + t + '"]'); return c && c.checked; }, id, { timeout: 8000 });
   }
 };

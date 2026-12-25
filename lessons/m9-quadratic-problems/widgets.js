@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   var KL = root.KL;
-  var DIFF = 4, TARGET = 60, NEED = 3;
+  var DIFF = 4, TARGET = 60, NEED = { setup: 4, roots: 3 };
 
   function round2(n) { return Math.round(n * 100) / 100; }
   function area(x, diff) {
@@ -49,15 +49,15 @@
   var CASES = [
     { id: 'garden', name: { vi: 'Mảnh vườn', en: 'Garden' }, std: [1, 4, -60], roots: [6, -10], keep: [6],
       story: { vi: 'Vườn chữ nhật có chiều dài hơn chiều rộng 4 m, diện tích 60 m². Gọi x (m) là chiều rộng.', en: 'A rectangular garden is 4 m longer than it is wide. Its area is 60 m². Let x (m) be the width.' },
-      eqs: [same('x + (x + 4) = 60'), same('x(x + 4) = 60'), same('4x = 60')], eq: 1,
+      eqs: [same('x + (x + 4) = 60'), same('4x = 60'), same('x(x + 4) = 60')], eq: 2,
       why: { vi: 'Chiều dài là x + 4. Diện tích là dài nhân rộng nên x(x + 4) = 60.', en: 'The length is x + 4. Area is length times width, so x(x + 4) = 60.' },
-      picks: [BOTH, only('6'), only('−10'), NONE], pick: 1,
+      picks: [BOTH, only('−10'), only('6'), NONE], pick: 2,
       sort: { vi: 'Chiều rộng không thể âm nên loại −10. Với x = 6 thì dài 10 m, 6 · 10 = 60.', en: 'A width cannot be negative, so drop −10. With x = 6 the length is 10 m, and 6 · 10 = 60.' } },
     { id: 'cross', name: { vi: 'Lối đi chữ thập', en: 'Crossing paths' }, std: [1, -26, 48], roots: [24, 2], keep: [2],
       story: { vi: 'Vườn 16 m × 10 m có hai lối đi cắt nhau thành chữ thập, đều rộng x (m). Phần đất trồng còn 112 m².', en: 'A 16 m × 10 m garden has two paths that cross, both x (m) wide. The planted ground left is 112 m².' },
       eqs: [same('(16 − 2x)(10 − 2x) = 112'), same('160 − 16x − 10x = 112'), same('(16 − x)(10 − x) = 112')], eq: 2,
       why: { vi: 'Dồn bốn mảnh đất lại thì được hình chữ nhật có hai cạnh 16 − x và 10 − x.', en: 'Push the four pieces together and you get a rectangle with sides 16 − x and 10 − x.' },
-      picks: [only('2'), only('24'), BOTH, NONE], pick: 0,
+      picks: [only('24'), only('2'), BOTH, NONE], pick: 1,
       sort: { vi: 'Vườn chỉ rộng 10 m nên không thể có lối đi 24 m. Với x = 2 thì 14 · 8 = 112.', en: 'The garden is only 10 m wide, so a 24 m path cannot fit. With x = 2, 14 · 8 = 112.' } },
     { id: 'fence', name: { vi: 'Rào sát tường', en: 'Fence by a wall' }, std: [2, -14, 20], roots: [5, 2], keep: [5, 2],
       story: { vi: 'Có 14 m lưới để rào ba phía của một luống rau, phía còn lại là bức tường. Luống có diện tích 20 m². Gọi x (m) là cạnh vuông góc với tường.', en: 'You have 14 m of netting for three sides of a bed; a wall is the fourth side. The bed covers 20 m². Let x (m) be the side at right angles to the wall.' },
@@ -73,9 +73,9 @@
       sort: { vi: 'Số dãy phải là số nguyên dương, mà không nghiệm nào như vậy. Trả lời: 45 ghế không xếp kiểu này được.', en: 'The number of rows must be a positive whole number, and neither root is. Answer: 45 chairs cannot be arranged this way.' } },
     { id: 'sheet', name: { vi: 'Cắt tấm bìa', en: 'Cut a card' }, std: [1, -11, 10], roots: [10, 1], keep: [10],
       story: { vi: 'Bìa hình vuông cạnh x (cm). Cắt bỏ một dải rộng 3 cm ở bên phải và một dải rộng 8 cm ở bên dưới, còn lại 14 cm².', en: 'A square card has side x (cm). Cut off a strip 3 cm wide on the right and a strip 8 cm wide at the bottom; 14 cm² is left.' },
-      eqs: [same('x² − 3 − 8 = 14'), same('(x + 3)(x + 8) = 14'), same('(x − 3)(x − 8) = 14')], eq: 2,
+      eqs: [same('(x − 3)(x − 8) = 14'), same('(x + 3)(x + 8) = 14'), same('x² − 3 − 8 = 14')], eq: 0,
       why: { vi: 'Phần còn lại là hình chữ nhật có hai cạnh x − 3 và x − 8.', en: 'What is left is a rectangle with sides x − 3 and x − 8.' },
-      picks: [only('1'), only('10'), NONE, BOTH], pick: 1,
+      picks: [only('10'), only('1'), NONE, BOTH], pick: 0,
       sort: { vi: 'Bìa cạnh 1 cm thì lấy đâu ra dải 8 cm mà cắt, nên loại 1. Với x = 10 thì 7 · 2 = 14.', en: 'You cannot cut an 8 cm strip from a 1 cm card, so drop 1. With x = 10, 7 · 2 = 14.' } }
   ];
   var model = { area: area, solveGarden: solveGarden, marks: marks, CASES: CASES, NEED: NEED };
@@ -147,7 +147,7 @@
       var right = st.pick[m] === (m === 'setup' ? c.eq : c.pick), res = b.guess(c.id, right);
       st.seen[m] = c.id;
       st.note[m] = join(join(right ? { vi: 'Đúng.', en: 'Right.' } : { vi: 'Chưa đúng.', en: 'Not yet.' }, m === 'setup' ? c.why : c.sort), right ? (res.freed ? FREED : null) : res.reopened ? REOPEN : AGAIN);
-      if (b.count() >= NEED) ctx.done(task[m]);
+      if (b.count() >= NEED[m]) ctx.done(task[m]);
     }
 
     /* ---------- pictures: u units for 1 m (or 1 cm); before the check x is only a sketch, never a root ---------- */

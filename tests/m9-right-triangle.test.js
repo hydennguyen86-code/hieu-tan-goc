@@ -92,7 +92,7 @@ test('chain: the bold sides are the ones of the formula', () => {
 });
 
 /* ===== Widget ===== */
-const EASY_OK = ['9,5', '11', '12', '7.5'], PICK_OK = [1, 0, 2, 2, 1, 0];
+const EASY_OK = ['9,5', '11', '12', '7.5'], PICK_OK = [0, 2, 2, 1, 1, 0];
 function but(w, role, v) { const e = w.role(role); return v === undefined ? e : e.all((x) => x.tag === 'button' && x.getAttribute('data-value') === String(v))[0]; }
 function press(w, role, v) { const b = but(w, role, v); assert.ok(b && w.shown(b), role + ' ' + v); b.dispatch('click'); }
 function easy(w, i, v) { press(w, 'easy-case', i); if (but(w, 'easy-case', i).getAttribute('data-mark') === 'lock') return; w.role('easy-input').value = String(v); press(w, 'easy-check'); }
@@ -108,8 +108,6 @@ test('widget data: answers follow from the numbers; exactly one calculation is r
     const t = c.angle * RAD, L = c.have === 'hyp' ? c.len : c.have === 'opp' ? c.len / Math.sin(t) : c.len / Math.cos(t), side = { hyp: L, opp: L * Math.sin(t), adj: L * Math.cos(t) };
     c.ops.forEach((o, k) => assert.equal(Math.abs(M.value(c, o) - side[c.want]) < 1e-9, k === PICK_OK[i], c.id + ' ' + o));
   });
-  /* pressing the same place, or walking the places up or down, never gives 4 right answers in one round */
-  [0, 1, 2].forEach((s) => [0, 1, 2].forEach((r) => assert.ok(PICK_OK.filter((k, i) => ((k - s * i) % 3 + 3) % 3 === r).length < M.NEED.pick)));
 });
 test('widget: nothing done at the start, no result before the answer', () => {
   const w = H.mount(); assert.deepEqual(w.calls, []);
@@ -131,8 +129,8 @@ test('widget: a wrong answer shows why, then waits for a new right one', () => {
   easy(w, 0, 8); assert.match(w.says('vi'), /thiếu phần từ mắt xuống đất.*9,5 m/); assert.match(w.says('en'), /below your eyes.*9\.5 m/);
   w.role('easy-input').value = '9,5'; press(w, 'easy-check'); assert.match(w.says('vi'), /để sau/); assert.deepEqual(w.calls, []);
   easy(w, 1, 11); assert.match(w.says('vi'), /đã mở lại/); assert.deepEqual(w.calls, []); easy(w, 0, '9.5'); assert.deepEqual(w.calls, ['measure-45']);
-  press(w, 'mode', 'pick'); pick(w, 0, 0); assert.match(w.says('vi'), /cos nối cạnh kề với cạnh huyền.*21,1 m/); press(w, 'pick-op', 1); assert.match(w.says('vi'), /để sau/);
-  [1, 2, 3].forEach((i) => pick(w, i, PICK_OK[i])); assert.equal(w.calls.length, 1, 'the second try did not count'); pick(w, 0, 1); assert.ok(w.calls.includes('change-dist'));
+  press(w, 'mode', 'pick'); pick(w, 0, 1); assert.match(w.says('vi'), /cos nối cạnh kề với cạnh huyền.*21,1 m/); press(w, 'pick-op', 0); assert.match(w.says('vi'), /để sau/);
+  [1, 2, 3].forEach((i) => pick(w, i, PICK_OK[i])); assert.equal(w.calls.length, 1, 'the second try did not count'); pick(w, 0, 0); assert.ok(w.calls.includes('change-dist'));
 });
 test('widget: all wrong completes nothing and is never stuck', () => {
   let w = H.mount(); [0, 1, 2, 3].forEach((i) => easy(w, i, 99)); assert.match(w.says('vi'), /mở lại/); assert.deepEqual(w.calls, []);
@@ -206,4 +204,14 @@ test('both languages everywhere: decimal comma in VI, point in EN, no Vietnamese
     }
     Object.keys(o).forEach((k) => walk(o[k], at + '.' + k));
   })(lesson, 'lesson');
+});
+
+test('widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const games = [['pick', Array.from(M.PICK, M.pickAnswer), 3, M.NEED.pick]];
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 0, 2, 2, 1, 0], 3) >= 4, 'negative: the old places can be beaten');
 });

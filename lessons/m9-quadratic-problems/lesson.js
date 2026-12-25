@@ -107,7 +107,7 @@
         intro: q('Có 5 chuyện để con chọn. Ở **Lập phương trình**, con chọn phương trình đúng với chuyện. Ở **Lọc nghiệm**, con xem nghiệm nào dùng được. Mỗi chuyện chỉ tính lần kiểm tra đầu tiên.', 'There are 5 stories to pick from. In **Set up**, choose the equation that fits the story. In **Sort the roots**, decide which roots can be used. Only the first check of each story counts.'),
         widget: 'm9-quadratic-problems/garden',
         tasks: [
-          { id: 'try-overshoot', auto: true, text: q('Mở Lập phương trình. Chọn đúng ngay lần đầu ở 3 chuyện khác nhau.', 'Open Set up. Choose right the first time in 3 different stories.') },
+          { id: 'try-overshoot', auto: true, text: q('Mở Lập phương trình. Chọn đúng ngay lần đầu ở 4 chuyện khác nhau.', 'Open Set up. Choose right the first time in 4 different stories.') },
           { id: 'match-target', auto: true, text: q('Mở Lọc nghiệm. Chọn đúng ngay lần đầu ở 3 chuyện khác nhau.', 'Open Sort the roots. Choose right the first time in 3 different stories.') }
         ]
       },

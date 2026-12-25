@@ -56,13 +56,13 @@
 
   /* Game 2. have / want: which side of the angle is known / asked (hyp, opp, adj). ops: "s" multiplies, "/s" divides by. */
   var PICK = [
-    { id: 'cable', angle: 25, have: 'hyp', len: 50, want: 'opp', scale: 5, ops: ['cos', 'sin', 'tan'],
+    { id: 'cable', angle: 25, have: 'hyp', len: 50, want: 'opp', scale: 5, ops: ['sin', 'cos', 'tan'],
       ask: { vi: 'Cáp treo dài 50 m, dốc 25°. Đầu trên cao hơn đầu dưới bao nhiêu mét?', en: 'A 50 m cable slopes at 25°. How many metres higher is its top end?' }, name: { vi: 'độ cao', en: 'height' } },
-    { id: 'roof', angle: 32, have: 'hyp', len: 6, want: 'adj', scale: 28, ops: ['cos', 'sin', 'tan'],
+    { id: 'roof', angle: 32, have: 'hyp', len: 6, want: 'adj', scale: 28, ops: ['tan', 'sin', 'cos'],
       ask: { vi: 'Thanh kèo dài 6 m, dốc 32°. Từ mép mái vào tới giữa nhà theo phương ngang là bao nhiêu mét?', en: 'A 6 m roof beam slopes at 32°. How far is it across, from the edge to the middle of the house?' }, name: { vi: 'bề ngang', en: 'width' } },
     { id: 'lamp', angle: 50, have: 'adj', len: 9, want: 'opp', scale: 13, ops: ['sin', 'cos', 'tan'],
       ask: { vi: 'Máy ngắm đặt sát đất, cách cột đèn 9 m, thấy đỉnh cột ở góc 50°. Cột cao bao nhiêu mét?', en: 'A sighting tool on the ground, 9 m from a lamp post, sees its top at 50°. How tall is the post?' }, name: { vi: 'chiều cao', en: 'height' } },
-    { id: 'boat', angle: 28, have: 'opp', len: 30, want: 'adj', scale: 4, ops: ['tan', 'cos', 'cot'],
+    { id: 'boat', angle: 28, have: 'opp', len: 30, want: 'adj', scale: 4, ops: ['tan', 'cot', 'cos'],
       ask: { vi: 'Vách đá cao 30 m. Từ thuyền nhìn lên đỉnh vách thấy góc 28°. Thuyền cách vách bao nhiêu mét?', en: 'A cliff is 30 m high. From a boat its top is seen at 28°. How far is the boat from the cliff?' }, name: { vi: 'khoảng cách', en: 'distance' } },
     { id: 'stairs', angle: 33, have: 'opp', len: 6, want: 'hyp', scale: 17, ops: ['sin', '/sin', '/cos'],
       ask: { vi: 'Thang cuốn dốc 33°, đưa người lên cao 6 m. Thang dài bao nhiêu mét?', en: 'An escalator slopes at 33° and lifts people 6 m. How long is it?' }, name: { vi: 'chiều dài thang', en: 'length' } },

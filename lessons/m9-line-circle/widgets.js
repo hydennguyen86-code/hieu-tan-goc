@@ -54,8 +54,8 @@
   var LINES = [
     { id: 'l1', given: 'r', r: 4, d: 2.5, order: ['2', '0', '1'] },
     { id: 'l2', given: 'dia', r: 3, d: 4, order: ['1', '2', '0'] },
-    { id: 'l3', given: 'r', r: 3.6, d: 3.6, order: ['0', '1', '2'] },
-    { id: 'l4', given: 'dia', r: 2.5, d: 2.5, order: ['2', '0', '1'] },
+    { id: 'l3', given: 'r', r: 3.6, d: 3.6, order: ['0', '2', '1'] },
+    { id: 'l4', given: 'dia', r: 2.5, d: 2.5, order: ['2', '1', '0'] },
     { id: 'l5', given: 'r', r: 2, d: 3.4, order: ['1', '0', '2'] },
     { id: 'l6', given: 'dia', r: 3.5, d: 3, order: ['2', '1', '0'] }
   ];
@@ -63,12 +63,12 @@
   var TURNS = [
     { id: 't1', deg: 70, order: ['none', 'x', 'y'] },
     { id: 't2', deg: 96, order: ['y', 'none', 'x'] },
-    { id: 't3', deg: 90, order: ['x', 'y', 'none'] },
+    { id: 't3', deg: 90, order: ['none', 'y', 'x'] },
     { id: 't4', deg: 85, order: ['none', 'y', 'x'] },
-    { id: 't5', deg: 90, equal: true, order: ['y', 'none', 'x'] },
-    { id: 't6', deg: 112, order: ['y', 'x', 'none'] }
+    { id: 't5', deg: 90, equal: true, order: ['y', 'x', 'none'] },
+    { id: 't6', deg: 112, order: ['x', 'y', 'none'] }
   ];
-  var NEED = 3, UNIT = 24;
+  var NEED = 4, UNIT = 24;
   function answer(mode, c) { return mode === 'line' ? String(relation(c.d, c.r).intersections) : second(c.deg); }
 
   /* ---------- pictures ---------- */

@@ -202,8 +202,8 @@
           'There are two games: **Move the line** and **Turn around A**. Each has 6 cases. Read the measures and guess; then the picture appears. Only the first guess of each case counts.'),
         widget: 'm9-line-circle/move-line',
         tasks: [
-          { id: 'hit-tan', text: q('Ở trò Dời đường thẳng, đoán đúng ngay lần đầu số điểm chung ở 3 hình.', 'In Move the line, guess the number of common points right the first time in 3 cases.'), auto: true },
-          { id: 'hit-out', text: q('Ở trò Xoay quanh A, đoán đúng ngay lần đầu chỗ gặp nhau ở 3 hình.', 'In Turn around A, guess right the first time where they meet in 3 cases.'), auto: true }
+          { id: 'hit-tan', text: q('Ở trò Dời đường thẳng, đoán đúng ngay lần đầu số điểm chung ở 4 hình.', 'In Move the line, guess the number of common points right the first time in 4 cases.'), auto: true },
+          { id: 'hit-out', text: q('Ở trò Xoay quanh A, đoán đúng ngay lần đầu chỗ gặp nhau ở 4 hình.', 'In Turn around A, guess right the first time where they meet in 4 cases.'), auto: true }
         ]
       },
 
