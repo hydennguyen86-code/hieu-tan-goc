@@ -756,4 +756,63 @@ D['m6-decimals'] = async function (page) {
   await waitAll(page, 'm6-decimals', ['round-down', 'round-up', 'round-neg']);
 };
 
+D['p6-weight-gravity'] = async function (page) {
+  const guess = async (item, i) => {
+    await tap(page, `.p6wg-wrap [data-role="item-${item}"]`);
+    await tap(page, `.p6wg-wrap [data-role="guess-${i}"]`);
+  };
+  await guess('book', 0);   // wrong: closed until another object is guessed right
+  await guess('apple', 1);
+  await guess('book', 3);
+  await waitTask(page, 'try-two');
+  await guess('bag', 0);
+  await guess('mystery', 2);
+  await waitAll(page, 'p6-weight-gravity', ['try-two', 'try-all']);
+};
+
+D['p6-friction-drag'] = async function (page) {
+  const role = (r) => tap(page, `.p6fd-wrap [data-role="${r}"]`);
+  const play = async (id, picks) => {
+    await role(`case-${id}`);
+    for (const p of picks) await role(`opt-${p}`);
+    await role('check');
+  };
+  await play('load', ['same']);   // wrong: closed until another challenge is right
+  await play('rank', ['ice', 'wood', 'carpet']);
+  await play('load', ['more']);
+  await waitTask(page, 'try-two');
+  await play('grip', ['two-carpet']);
+  await waitAll(page, 'p6-friction-drag', ['try-two', 'try-all']);
+};
+
+D['p6-energy-forms'] = async function (page) {
+  const go = async (item, form) => {
+    await tap(page, '[data-role="case-' + item + '"]');
+    await tap(page, '[data-role="form-' + form + '"]');
+  };
+  await go('windFan', 'kinetic');
+  await go('foodFuel', 'chemical');
+  await waitTask(page, 'try-two');
+  await go('campfire', 'light');      // only one of the two forms: not counted
+  await go('damWater', 'potential');  // a new right answer opens the campfire again
+  await go('battery', 'electrical');
+  await go('campfire', 'both');
+  await waitAll(page, 'p6-energy-forms', ['try-two', 'try-five']);
+};
+
+D['p6-energy-saving'] = async function (page) {
+  const go = async (device, useful, waste) => {
+    await tap(page, '[data-role="dev-' + device + '"]');
+    await tap(page, '[data-role="useful-' + useful + '"]');
+    await tap(page, '[data-role="waste-' + waste + '"]');
+  };
+  await go('ledLamp', 'light', 'heat');
+  await go('fan', 'kinetic', 'heat');
+  await waitTask(page, 'try-two');
+  await go('electricStove', 'thermal', 'none');  // wrong waste: not counted
+  await go('incandescent', 'light', 'heat');     // a new right answer opens the stove again
+  await go('electricStove', 'thermal', 'heat');
+  await waitAll(page, 'p6-energy-saving', ['try-two', 'try-all']);
+};
+
 module.exports = D;
