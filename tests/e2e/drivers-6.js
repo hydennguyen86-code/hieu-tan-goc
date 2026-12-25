@@ -353,12 +353,17 @@ D['m6-lines'] = async function (page) {
 };
 
 D['m6-data'] = async function (page) {
-  // every bar starts at 4, a press is ±2: 12, 20, 16, 8
+  // tab 1: every bar starts at 4, a press is ±2: 12, 20, 16, 8
   const ups = [4, 8, 6, 2];
   for (let i = 0; i < 4; i++) await taps(page, '[data-role="inc-' + i + '"]', ups[i]);
   await tap(page, '[data-role="check"]');
   await waitTask(page, 'build-bars');
-  await tap(page, '[data-role="diff-1"]');   // Tổ 2: 20 = 8 + 12
+  // tab 2: one "more" chart and one "fewer" chart, right on the first try
+  await tap(page, '[data-mode="read"]');
+  await tap(page, '[data-case="c1"]');
+  await tap(page, '[data-role="choices"] [data-guess="2"]');   // 28 = 16 + 12
+  await tap(page, '[data-case="c4"]');
+  await tap(page, '[data-role="choices"] [data-guess="3"]');   // 30 = 70 − 40
   await waitAll(page, 'm6-data', ['build-bars', 'read-diff']);
 };
 
@@ -576,6 +581,35 @@ D['m6-whole-ops'] = async function (page) {
   await nudge(page, '[data-role="div-slider"]', 'ArrowRight');
   await guess('1');                                         // 22 = 7 · 3 + 1
   await waitAll(page, 'm6-whole-ops', ['exact', 'remainder', 'change-divisor']);
+};
+
+D['m6-chance'] = async function (page) {
+  // tab 1: predict, toss, count the heads on screen, choose heads / 10; two right rounds in a row
+  for (let i = 0; i < 25 && !(await checked(page, 'toss-10')); i++) {
+    await tap(page, '[data-predict="4-6"]');
+    await tap(page, '[data-role="toss"]');
+    const heads = await page.locator(EX + '[data-role="picture"] .coin-S').count();
+    const texts = await page.locator(EX + '[data-role="choices"] button').allTextContents();
+    const at = texts.findIndex((t) => parseFloat(t.trim().replace(',', '.')) === heads / 10);
+    await tap(page, '[data-pick="' + at + '"]');
+    await tap(page, '[data-role="next"]');
+  }
+  await waitTask(page, 'toss-10');
+  // tab 2: one prediction, then find the row whose dots lie closest together; two right rounds in a row
+  await tap(page, '[data-mode="many"]');
+  await tap(page, '[data-predict="close"]');
+  for (let i = 0; i < 25 && !(await checked(page, 'toss-100')); i++) {
+    await tap(page, '[data-role="toss"]');
+    const at = await page.locator(EX + '[data-role="picture"] svg').evaluate((svg) => {
+      const lines = [...svg.querySelectorAll('.scale')].map((l) => +l.getAttribute('y1')), rows = lines.map(() => []);
+      svg.querySelectorAll('.dot').forEach((d) => rows[lines.findIndex((y) => +d.getAttribute('cy') < y)].push(+d.getAttribute('data-p')));
+      const wide = rows.map((r) => Math.max(...r) - Math.min(...r));
+      return wide.indexOf(Math.min(...wide));
+    });
+    await tap(page, '[data-pick="' + at + '"]');
+    await tap(page, '[data-role="next"]');
+  }
+  await waitAll(page, 'm6-chance', ['toss-10', 'toss-100']);
 };
 
 module.exports = D;
