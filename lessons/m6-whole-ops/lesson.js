@@ -1,120 +1,106 @@
 /* Lesson: m6-whole-ops — Bốn phép tính với số tự nhiên (Toán 6 KNTT · Chương I Bài 4–5). */
+/* Nâng cấp v2: đối chiếu Chương trình GDPT 2018 môn Toán lớp 6 (phép cộng, trừ, nhân, chia có dư số tự nhiên). */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t;
-  var card = root.KL.svg.card;
+  var card = root.KL.svg.card, esc = root.KL.svg.esc;
+  var INK = '#0f172a', BLUE = '#1d4ed8', TEAL = '#0f766e', BROWN = '#92400e', RED = '#b91c1c', GREY = '#475569', GOLD = '#b45309';
 
-  /* Hook figure (distinct from all why-chain figures): 45 students boarding 16-seat buses. */
-  var picHook = card([
-    '<rect x="18" y="16" width="110" height="88" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>',
-    '<circle cx="42" cy="108" r="9" fill="#334155"/><circle cx="104" cy="108" r="9" fill="#334155"/>',
-    T(73, 42, 'Xe 1', 'Bus 1', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    '<text x="73" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">16 / 16</text>',
+  /* One bold label. The same text in both languages is one line without a class (it stays visible in EN mode). */
+  function N(x, y, s, fill, size, anchor) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 23) + '" font-weight="700" fill="' + (fill || INK) + '">' + esc(s) + '</text>';
+  }
+  function T(x, y, vi, en, fill, anchor) {
+    var a = 'text-anchor="' + (anchor || 'middle') + '" font-weight="700" fill="' + (fill || INK) + '"';
+    return '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + '" font-size="23" ' + a + '>' + esc(vi) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + 25) + '" font-size="18" ' + a + '>' + esc(en) + '</text></g>';
+  }
+  function box(x, y, w, h, fill, stroke, rx, extra) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx === undefined ? 8 : rx) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"' + (extra || '') + '/>';
+  }
+  function line(x1, y1, x2, y2, stroke, w) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + stroke + '" stroke-width="' + (w || 2) + '" stroke-linecap="round"/>';
+  }
+  function dots(n, cols, x, y, dx, dy, r, fill, cls) {   // n dots, row by row
+    var s = '';
+    for (var i = 0; i < n; i++) s += '<circle class="' + cls + '" cx="' + (x + (i % cols) * dx) + '" cy="' + (y + Math.floor(i / cols) * dy) + '" r="' + r + '" fill="' + fill + '"/>';
+    return s;
+  }
 
-    '<rect x="145" y="16" width="110" height="88" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>',
-    '<circle cx="169" cy="108" r="9" fill="#334155"/><circle cx="231" cy="108" r="9" fill="#334155"/>',
-    T(200, 42, 'Xe 2', 'Bus 2', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    '<text x="200" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">16 / 16</text>',
+  /* Hook: two buses with 16 heads each, 13 children still waiting. */
+  function bus(x) {
+    return box(x, 18, 128, 92, '#dbeafe', '#2563eb', 12) + box(x + 7, 27, 114, 42, '#ffffff', '#60a5fa', 5) + dots(16, 8, x + 15, 38, 14, 20, 5, BLUE, 'seat') +
+      '<circle cx="' + (x + 30) + '" cy="112" r="11" fill="#334155"/><circle cx="' + (x + 98) + '" cy="112" r="11" fill="#334155"/>';
+  }
+  var picHook = card(bus(10) + bus(146) + line(286, 123, 392, 123, '#a16207', 4) + dots(13, 5, 298, 48, 20, 28, 7, '#d97706', 'wait') +
+    T(74, 146, '16 chỗ', '16 seats', BLUE) + T(210, 146, '16 chỗ', '16 seats', BLUE) + T(336, 146, '13 bạn', '13 kids', BROWN), 186);
 
-    '<rect x="272" y="16" width="110" height="88" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>',
-    T(327, 42, 'Còn lại', 'Left', { size: 18, weight: 700, fill: '#b45309' }),
-    '<text x="327" y="90" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">13 HS</text>',
+  /* Chain 1: swapping. Two bars in both orders, one 3 x 5 block turned round. */
+  function bar(x, y, w, s, blue) { return box(x, y, w, 36, blue ? '#dbeafe' : '#d1fae5', blue ? '#2563eb' : '#0f766e', 5) + N(x + w / 2, y + 26, s, blue ? BLUE : TEAL); }
+  var picSwap = card(bar(20, 16, 64, 'a', true) + bar(84, 16, 104, 'b') + bar(20, 60, 104, 'b') + bar(124, 60, 64, 'a', true) + N(296, 62, 'a + b = b + a') +
+    dots(15, 5, 34, 124, 18, 18, 6, '#7c3aed', 'wide') + dots(15, 3, 148, 116, 18, 18, 6, '#7c3aed', 'tall') + N(296, 160, 'a · b = b · a'), 206);
 
-    '<rect x="18" y="130" width="364" height="40" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>',
-    '<text x="200" y="156" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">45 = 16 × 2 + 13</text>',
-    T(200, 198, 'Cần mấy xe để chở đủ 45 bạn?', 'How many buses for all 45?', { size: 18, weight: 700, fill: '#334155' })
-  ].join(''), 234);
+  /* Chain 2: grouping. The bars are 17, 6 and 4 units long; the frame shows what is added first. */
+  function triple(y, first) {
+    var u = 12, x = 38, w = [17 * u, 6 * u, 4 * u], names = ['17', '6', '4'], fills = [['#dbeafe', '#2563eb', BLUE], ['#d1fae5', '#0f766e', TEAL], ['#fef3c7', '#b45309', GOLD]], s = '', at = x;
+    for (var i = 0; i < 3; i++) { s += box(at, y, w[i], 34, fills[i][0], fills[i][1], 4, ' class="unit"') + N(at + w[i] / 2, y + 25, names[i], fills[i][2]); at += w[i]; }
+    var a = first ? x : x + w[0], b = first ? x + w[0] + w[1] : at;
+    return s + '<path d="M' + a + ',' + (y + 42) + ' v8 H' + b + ' v-8" fill="none" stroke="' + RED + '" stroke-width="3"/>';
+  }
+  var picGroup = card(triple(12, true) + N(200, 92, '(17 + 6) + 4') + triple(114, false) + N(200, 194, '17 + (6 + 4)'), 212);
 
-  /* Chain 1: Addition properties & subtraction condition in N. */
-  var picAddSub = card([
-    '<rect x="16" y="12" width="368" height="90" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    T(200, 38, 'Phép cộng: giao hoán, kết hợp', 'Addition: comm. & associative', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    '<text x="200" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">a+b = b+a · (a+b)+c = a+(b+c)</text>',
+  /* Chain 3: 5 of 14 sweets are taken away; 14 of 5 cannot be. */
+  function crossed(n, x, y, dx) { var s = ''; for (var i = 0; i < n; i++) s += line(x + i * dx - 8, y + 8, x + i * dx + 8, y - 8, RED, 3); return s; }
+  var picSub = card(dots(14, 14, 30, 32, 26, 0, 9, '#f59e0b', 'have') + crossed(5, 30 + 9 * 26, 32, 26) + N(200, 80, '14 − 5 = 9', TEAL) + line(24, 100, 376, 100, '#cbd5e1', 2) +
+    dots(5, 5, 30, 130, 26, 0, 9, '#f59e0b', 'few') + T(200, 178, '5 − 14: không đủ để bớt', '5 − 14: not enough to take', RED), 222);
 
-    '<rect x="16" y="114" width="368" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
-    T(200, 140, 'Phép trừ trong ℕ: cần a ≥ b', 'Subtraction in ℕ: needs a ≥ b', { size: 18, weight: 700, fill: '#92400e' }),
-    '<text x="200" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">15 − 9 = 6 (✓) · 9 − 15 ∉ ℕ (✗)</text>'
-  ].join(''), 218);
+  /* Chain 4: a tiled yard, 4 rows, 6 + 5 columns. */
+  function tiles(x, y, cols, rows, a, fill, stroke, cls) {
+    var s = '';
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) s += '<rect class="' + cls + '" x="' + (x + c * a) + '" y="' + (y + r * a) + '" width="' + a + '" height="' + a + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5"/>';
+    return s;
+  }
+  var picDist = card(tiles(64, 40, 6, 4, 26, '#dbeafe', '#2563eb', 'left') + tiles(220, 40, 5, 4, 26, '#d1fae5', '#0f766e', 'right') + N(36, 100, '4') + N(142, 28, '6', BLUE) + N(285, 28, '5', TEAL) +
+    N(200, 176, '4·(6 + 5) = 4·6 + 4·5') + N(200, 212, 'a·(b + c) = a·b + a·c', '#7c3aed'), 230);
 
-  /* Chain 2: Multiplication & distributive property via area rectangles. */
-  var picMulProps = card([
-    '<rect x="34" y="28" width="160" height="88" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>',
-    '<rect x="194" y="28" width="120" height="88" fill="#d1fae5" stroke="#0f766e" stroke-width="2"/>',
-    '<text x="18" y="78" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">a</text>',
-    '<text x="114" y="20" text-anchor="middle" font-size="19" font-weight="700" fill="#1d4ed8">b</text>',
-    '<text x="254" y="20" text-anchor="middle" font-size="19" font-weight="700" fill="#0f766e">c</text>',
-    '<text x="114" y="78" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">a · b</text>',
-    '<text x="254" y="78" text-anchor="middle" font-size="19" font-weight="700" fill="#065f46">a · c</text>',
-    '<rect x="16" y="132" width="368" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>',
-    '<text x="200" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">a · (b + c) = a · b + a · c</text>',
-    T(200, 204, 'Phân phối giúp đặt thừa số chung', 'Distributive law factors terms', { size: 18, fill: '#334155' })
-  ].join(''), 238);
+  /* Chain 5: egg trays of 5. 20 eggs fill 4 trays; 23 eggs leave 3. */
+  function trays(y, n, cls) {
+    var s = '', q = Math.floor(n / 5), r = n % 5;
+    for (var i = 0; i < q; i++) s += box(12 + i * 76, y, 70, 46, '#dbeafe', '#2563eb', 8) + dots(5, 3, 27 + i * 76, y + 14, 20, 19, 7, '#f59e0b', cls);
+    return s + dots(r, 3, 330, y + 23, 22, 0, 7, '#dc2626', cls);
+  }
+  var picEggs = card(trays(14, 20, 'e20') + N(200, 92, '20 = 5 · 4', TEAL) + trays(114, 23, 'e23') + N(200, 192, '23 = 5 · 4 + 3', BROWN), 210);
 
-  /* Chain 3: Exact division vs division with remainder (a = b*q + r, 0 <= r < b). */
-  var picDivMod = card([
-    '<rect x="18" y="14" width="364" height="48" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>',
-    '<text x="200" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#065f46">a = b · q + r</text>',
-    '<rect x="18" y="74" width="174" height="84" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>',
-    T(105, 100, 'Chia hết: r = 0', 'Exact: r = 0', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    '<text x="105" y="146" text-anchor="middle" font-size="18" fill="#1e293b">24 = 6 · 4 + 0</text>',
-    '<rect x="208" y="74" width="174" height="84" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
-    T(295, 100, 'Có dư: 0 < r < b', 'Rem.: 0 < r < b', { size: 18, weight: 700, fill: '#92400e' }),
-    '<text x="295" y="146" text-anchor="middle" font-size="18" fill="#1e293b">26 = 6 · 4 + 2</text>',
-    T(200, 188, 'Bắt buộc: b ≠ 0 và 0 ≤ r < b', 'Required: b ≠ 0 and 0 ≤ r < b', { size: 18, weight: 700, fill: '#b91c1c' })
-  ].join(''), 224);
+  /* Chain 6: the four names, each in its own colour. */
+  function part(x, y, s, vi, en, fill, stroke, ink) { return box(x, y, 186, 78, fill, stroke, 10) + N(x + 19, y + 46, s, ink, 24) + T(x + 107, y + 34, vi, en, ink); }
+  var picNames = card(N(200, 40, 'a = b · q + r', INK, 30) + part(8, 60, 'a', 'số bị chia', 'dividend', '#f1f5f9', '#475569', INK) + part(206, 60, 'b', 'số chia', 'divisor', '#dbeafe', '#2563eb', BLUE) +
+    part(8, 148, 'q', 'thương', 'quotient', '#d1fae5', '#0f766e', TEAL) + part(206, 148, 'r', 'số dư', 'remainder', '#fee2e2', '#dc2626', RED) + N(200, 260, '0 ≤ r < b', RED, 28), 280);
 
-  /* Chain 4: Smart grouping for mental math. */
-  var picMental = card([
-    '<rect x="18" y="16" width="174" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    '<text x="105" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="#1d4ed8">25 × 4 = 100</text>',
-    '<text x="105" y="68" text-anchor="middle" font-size="18" fill="#334155">5 × 2 = 10</text>',
+  /* Chain 7: three number cards; the two that make 100 are joined first. */
+  function num(x, s, fill, stroke, ink) { return box(x, 52, 76, 54, fill, stroke, 8) + N(x + 38, 88, s, ink, 28); }
+  var picMental = card(num(42, '50', '#dbeafe', '#2563eb', BLUE) + num(162, '19', '#f1f5f9', '#475569', INK) + num(282, '2', '#dbeafe', '#2563eb', BLUE) + N(140, 87, '·') + N(260, 87, '·') +
+    '<path d="M80,48 Q200,-20 320,48" fill="none" stroke="' + TEAL + '" stroke-width="3"/>' + N(200, 42, '100', TEAL) + N(200, 146, '(50 · 2) · 19 = 100 · 19') + N(200, 180, '= 1 900', TEAL), 198);
 
-    '<rect x="208" y="16" width="174" height="64" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>',
-    '<text x="295" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="#0f766e">125 × 8 = 1 000</text>',
-    '<text x="295" y="68" text-anchor="middle" font-size="18" fill="#334155">50 × 2 = 100</text>',
+  /* Question p6: five rows of seats, every seat drawn. */
+  var picSeats = card([11, 13, 15, 17, 19].map(function (n, i) {
+    var y = 34 + i * 36, s = N(26, y + 8, String(n), GREY);
+    for (var k = 0; k < n; k++) s += '<rect class="seat-' + n + '" x="' + (222 + (k - (n - 1) / 2) * 17 - 6) + '" y="' + (y - 9) + '" width="12" height="18" rx="4" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>';
+    return s;
+  }).join(''), 212);
 
-    '<rect x="18" y="96" width="364" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>',
-    '<text x="200" y="128" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">25 × 17 × 4 = (25 × 4) × 17 = 1 700</text>',
-    T(200, 178, 'Ghép cặp tròn trăm, nghìn để nhẩm', 'Pair 100 or 1 000 for mental math', { size: 18, fill: '#334155' })
-  ].join(''), 214);
-
-  /* Connect figure (m6wo-p6): Repeated addition (multiplication) vs repeated multiplication (powers, m6-powers). */
-  var picConnect = card([
-    '<rect x="18" y="14" width="174" height="118" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>',
-    T(105, 40, 'Cộng lặp → Nhân', 'Repeat + → ×', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    '<text x="105" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">5 + 5 + 5</text>',
-    '<text x="105" y="118" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">= 5 × 3 = 15</text>',
-
-    '<rect x="208" y="14" width="174" height="118" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>',
-    T(295, 40, 'Nhân lặp → Luỹ thừa', 'Repeat × → Power', { size: 18, weight: 700, fill: '#92400e' }),
-    '<text x="295" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">5 × 5 × 5</text>',
-    '<text x="295" y="118" text-anchor="middle" font-size="20" font-weight="700" fill="#b45309">= 5³ = 125</text>',
-
-    T(200, 162, 'Đừng nhầm 5³ với 5 × 3!', 'Do not confuse 5³ with 5 × 3!', { size: 18, weight: 700, fill: '#b91c1c' })
-  ].join(''), 198);
-
-  /* Summary diagram: 3 stacked boxes. */
-  var picSummary = card([
-    '<rect x="12" y="10" width="376" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    T(200, 34, 'Cộng & trừ trong ℕ', 'Add & subtract in ℕ', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(200, 74, 'Cộng: giao hoán; trừ cần a ≥ b', 'Add: comm.; sub needs a ≥ b', { size: 18, fill: '#1e293b' }),
-
-    '<rect x="12" y="112" width="376" height="92" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>',
-    T(200, 136, 'Nhân & phân phối', 'Multiply & distributive', { size: 18, weight: 700, fill: '#0f766e' }),
-    T(200, 176, 'a(b+c)=ab+ac; cặp 25×4, 125×8', 'a(b+c)=ab+ac; 25×4, 125×8', { size: 18, fill: '#1e293b' }),
-
-    '<rect x="12" y="214" width="376" height="92" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
-    T(200, 238, 'Chia hết & chia có dư', 'Exact & remainder div', { size: 18, weight: 700, fill: '#92400e' }),
-    T(200, 278, 'a = b·q + r (b ≠ 0, 0 ≤ r < b)', 'a = b·q + r (b ≠ 0, 0 ≤ r < b)', { size: 18, fill: '#1e293b' })
-  ].join(''), 318);
+  /* Summary: three rows, a small drawing and a short label. */
+  function row(i, icon, label, fill, stroke) { return box(10, 10 + i * 78, 380, 68, fill, stroke, 12) + icon + label; }
+  var picSummary = card(
+    row(0, box(24, 30, 26, 28, '#bfdbfe', '#2563eb', 4) + box(50, 30, 44, 28, '#a7f3d0', '#0f766e', 4), T(246, 38, 'Đổi chỗ, nhóm lại', 'Swap and regroup', BLUE), '#eff6ff', '#2563eb') +
+    row(1, tiles(24, 104, 4, 3, 12, '#bfdbfe', '#2563eb', 's') + tiles(72, 104, 2, 3, 12, '#a7f3d0', '#0f766e', 's'), N(246, 130, 'a·(b + c) = a·b + a·c', TEAL, 21), '#ecfdf5', '#0f766e') +
+    row(2, box(24, 182, 44, 36, '#dbeafe', '#2563eb', 6) + dots(5, 3, 34, 193, 12, 14, 4.5, '#f59e0b', 's') + dots(2, 2, 80, 200, 14, 0, 4.5, '#dc2626', 's'), N(246, 208, 'a = b·q + r, r < b', RED), '#fffbeb', '#b45309'), 248);
 
   root.KL.registerLesson({
     id: 'm6-whole-ops',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: {
-      vi: '45 học sinh đi xe 16 chỗ: phép chia ra thương 2, nhưng vì sao vẫn phải thuê tới 3 xe — và số dư luôn phải nhỏ hơn số chia?',
-      en: '45 students ride 16-seat buses: division gives quotient 2, yet why do you need 3 buses — and why is remainder always less than divisor?'
+      vi: '45 học sinh đi xe 16 chỗ. Phép chia cho thương 2 và số dư 13. Vậy phải thuê mấy xe?',
+      en: '45 students travel in 16-seat buses. The division gives quotient 2 and remainder 13. So how many buses do they need?'
     },
     terms: [
       { vi: 'tính chất giao hoán', en: 'commutative property' },
@@ -145,52 +131,49 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Lớp 6A có 45 học sinh đi tham quan bằng xe 16 chỗ ngồi. Ta tính 45 = 16 × 2 + 13 (thương 2, dư 13).',
-          en: 'Class 6A has 45 students going on a trip in 16-seat buses. We compute 45 = 16 × 2 + 13 (quotient 2, remainder 13).'
+          vi: 'Lớp 6A có 45 học sinh (giả sử) đi tham quan bằng xe 16 chỗ cho học sinh. Bạn lớp trưởng tính: 45 = 16 · 2 + 13.',
+          en: 'Class 6A has 45 students (assumed) going on a trip. Each bus has 16 seats for students. The class monitor works out: 45 = 16 · 2 + 13.'
         },
         prompt: {
-          vi: 'Cần thuê ít nhất bao nhiêu xe 16 chỗ để chở hết cả 45 học sinh?',
-          en: 'What is the minimum number of 16-seat buses needed for all 45 students?'
+          vi: 'Phải thuê ít nhất mấy xe để cả lớp cùng đi?',
+          en: 'What is the smallest number of buses that takes the whole class?'
         },
         figure: {
           svg: picHook,
-          alt: {
-            vi: '45 học sinh xếp lên hai xe 16 chỗ đầy và còn dư 13 bạn',
-            en: '45 students filling two 16-seat buses with 13 students left over'
-          }
+          alt: { vi: 'Hai xe, mỗi xe 16 chỗ đã kín, và 13 bạn đứng chờ', en: 'Two buses with all 16 seats taken, and 13 children waiting' }
         },
         options: [
-          { text: { vi: '2 xe vì thương của phép chia 45 cho 16 bằng 2', en: '2 buses because the quotient of 45 divided by 16 is 2' } },
-          { text: { vi: '3 xe vì 13 bạn còn dư vẫn cần thêm 1 xe nữa', en: '3 buses because the remaining 13 students still need 1 more bus' } },
-          { text: { vi: '4 xe vì làm tròn 45 lên 60 rồi chia cho 16', en: '4 buses by rounding 45 up to 60 and dividing by 16' } }
+          { text: { vi: 'Thuê 2 xe', en: 'Rent 2 buses' } },
+          { text: { vi: 'Thuê 3 xe', en: 'Rent 3 buses' } },
+          { text: { vi: 'Thuê 15 xe', en: 'Rent 15 buses' } }
         ],
         answer: 1,
         reveal: {
-          vi: 'Chính xác là 3 xe! Hai xe chỉ chở được 16 × 2 = 32 bạn; 13 bạn còn dư bắt buộc cần thêm 1 xe thứ ba. Phép chia có dư trong thực tế luôn phải nhìn kĩ số dư!',
-          en: 'It is 3 buses! Two buses only hold 16 × 2 = 32 students; the 13 leftover students require a third bus. Real-life remainder problems always depend on how you handle the remainder!'
+          vi: 'Hai xe chở được 16 · 2 = 32 bạn, còn 13 bạn chưa có chỗ nên phải thêm một xe nữa: 3 xe. Số dư 13 là số bạn, không phải số xe.',
+          en: 'Two buses take 16 · 2 = 32 students. The other 13 still have no seat, so one more bus is needed: 3 buses. The remainder 13 counts students, not buses.'
         }
       },
 
       explore: {
         intro: {
-          vi: 'Kéo thanh trượt chọn tổng số đồ vật a và cỡ mỗi nhóm b để xem các nhóm đầy (thương q) và phần lẻ (số dư r).',
-          en: 'Drag the sliders for total items a and group size b to see full groups (quotient q) and leftovers (remainder r).'
+          vi: 'Ở cả ba mục, con đoán trước rồi máy mới xếp quả vào khay. Mỗi phép chia chỉ tính lần đoán đầu.',
+          en: 'In all three tabs you predict first, then the balls are packed into trays. Only your first try on each division counts.'
         },
         widget: 'm6-whole-ops/divmod-lab',
         tasks: [
           {
             id: 'exact',
-            text: { vi: 'Chỉnh a và b sao cho phép chia hết (số dư r = 0, không còn chấm lẻ).', en: 'Adjust a and b to get exact division (remainder r = 0, no leftover dots).' },
+            text: { vi: 'Mục 1: đoán đúng ngay lần đầu thương q, ở 2 phép chia hết khác nhau.', en: 'Tab 1: get the quotient q right on the first try, for 2 different exact divisions.' },
             auto: true
           },
           {
             id: 'remainder',
-            text: { vi: 'Chỉnh để xuất hiện phép chia có dư (r > 0) và kiểm tra công thức a = b · q + r.', en: 'Adjust to create a remainder (r > 0) and verify a = b · q + r.' },
+            text: { vi: 'Mục 2: đoán đúng ngay lần đầu số dư r, ở 2 phép chia có dư khác nhau.', en: 'Tab 2: get the remainder r right on the first try, for 2 different divisions with a remainder.' },
             auto: true
           },
           {
             id: 'change-divisor',
-            text: { vi: 'Thay đổi cỡ nhóm b và quan sát số dư r luôn thoả mãn 0 ≤ r < b.', en: 'Change group size b and observe that remainder r always satisfies 0 ≤ r < b.' },
+            text: { vi: 'Mục 3: kéo thanh trượt đổi số chia b. Đoán đúng ngay lần đầu ở 2 số chia cho hai số dư khác nhau.', en: 'Tab 3: slide to change the divisor b. Be right on the first try for 2 divisors that give two different remainders.' },
             auto: true
           }
         ]
@@ -202,36 +185,44 @@
             type: 'chain',
             items: [
               {
-                text: {
-                  vi: 'Phép cộng giao hoán, kết hợp. Trong ℕ, phép trừ a − b cần a ≥ b.',
-                  en: 'Addition is commutative and associative. In ℕ, subtraction a − b requires a ≥ b.'
-                },
-                svg: picAddSub,
-                alt: { vi: 'Tính chất phép cộng và điều kiện phép trừ trong tập hợp số tự nhiên', en: 'Addition properties and subtraction condition in natural numbers' }
+                text: { vi: 'Đổi chỗ hai số hạng, tổng không đổi. Đổi chỗ hai thừa số, tích không đổi. Đó là tính chất giao hoán.', en: 'Swap two addends and the sum stays the same. Swap two factors and the product stays the same. This is the commutative property.' },
+                svg: picSwap,
+                alt: { vi: 'Hai thanh a, b ghép theo hai thứ tự vẫn dài bằng nhau; 15 chấm xếp 3 hàng 5 hoặc 5 hàng 3', en: 'Bars a and b joined in either order have the same length; 15 dots as 3 rows of 5 or 5 rows of 3' }
               },
               {
-                text: {
-                  vi: 'Phép nhân có tính giao hoán, kết hợp và phân phối đối với phép cộng: a(b + c) = ab + ac.',
-                  en: 'Multiplication is commutative, associative, and distributive over addition: a(b + c) = ab + ac.'
-                },
-                svg: picMulProps,
-                alt: { vi: 'Minh hoạ tính chất phân phối a(b + c) = ab + ac bằng hình chữ nhật', en: 'Area diagram illustrating distributive law a(b + c) = ab + ac' }
+                text: { vi: 'Cộng ba số, nhóm hai số nào trước cũng được. Nhân ba số cũng vậy. Đó là tính chất kết hợp.', en: 'When adding three numbers, you may group either pair first. The same holds for multiplying. This is the associative property.' },
+                svg: picGroup,
+                alt: { vi: 'Ba thanh 17, 6, 4: hàng trên nhóm 17 và 6 trước, hàng dưới nhóm 6 và 4 trước', en: 'Three bars 17, 6, 4: the top row groups 17 and 6 first, the bottom row groups 6 and 4 first' }
               },
               {
-                text: {
-                  vi: 'Với b ≠ 0, viết duy nhất a = bq + r (0 ≤ r < b); r = 0 là chia hết.',
-                  en: 'For b ≠ 0, uniquely a = bq + r (0 ≤ r < b). When r = 0, division is exact.'
-                },
-                svg: picDivMod,
-                alt: { vi: 'So sánh phép chia hết r = 0 và phép chia có dư 0 < r < b', en: 'Comparing exact division r = 0 and remainder division 0 < r < b' }
+                text: { vi: 'Nhân một số với một tổng: nhân số đó với từng số hạng, rồi cộng lại. Đó là tính chất phân phối.', en: 'To multiply a number by a sum, multiply it by each addend, then add. This is the distributive property.' },
+                svg: picDist,
+                alt: { vi: 'Sân lát gạch 4 hàng, gồm phần 6 cột và phần 5 cột ghép lại', en: 'A tiled yard with 4 rows, made of a part with 6 columns and a part with 5 columns' }
               },
               {
-                text: {
-                  vi: 'Nhờ giao hoán, kết hợp và phân phối, ta ghép cặp tròn trăm (25 × 4, 125 × 8) để tính nhẩm nhanh.',
-                  en: 'Using commutative, associative, and distributive laws, pair friendly factors (25 × 4, 125 × 8) to compute mentally.'
-                },
+                text: { vi: 'Khi tính nhẩm, ta đổi chỗ và nhóm các số để có tròn chục, tròn trăm, tròn nghìn trước.', en: 'In mental maths, swap and group the numbers to get whole tens, hundreds or thousands first.' },
                 svg: picMental,
-                alt: { vi: 'Các cặp số tròn trăm tròn nghìn giúp tính nhẩm nhanh', en: 'Friendly pairs 25 × 4 = 100 and 125 × 8 = 1 000 for mental math' }
+                alt: { vi: 'Ba thẻ 50, 19, 2: nối 50 với 2 trước để được 100', en: 'Three cards 50, 19, 2: join 50 and 2 first to get 100' }
+              }
+            ]
+          },
+          {
+            type: 'chain',
+            items: [
+              {
+                text: { vi: 'Phép trừ thì khác. Trong tập hợp số tự nhiên ℕ, a − b chỉ tính được khi a ≥ b.', en: 'Subtraction is different. In the set of natural numbers ℕ, a − b can be done only when a ≥ b.' },
+                svg: picSub,
+                alt: { vi: 'Có 14 viên kẹo, bớt 5 còn 9; có 5 viên thì không bớt được 14', en: 'From 14 sweets, 5 are taken and 9 are left; from 5 sweets you cannot take 14' }
+              },
+              {
+                text: { vi: 'Xếp trứng vào khay 5 quả. 20 quả vừa hết 4 khay: chia hết. 23 quả còn lẻ 3: chia có dư.', en: 'Pack eggs in trays of 5. 20 eggs fill 4 trays exactly: an exact division. 23 eggs leave 3: a division with remainder.' },
+                svg: picEggs,
+                alt: { vi: 'Bốn khay 5 quả đựng hết 20 quả; với 23 quả thì còn 3 quả ngoài khay', en: 'Four trays of 5 hold all 20 eggs; with 23 eggs, 3 stay outside' }
+              },
+              {
+                text: { vi: 'Chia a cho b (b khác 0) được thương q và số dư r. Số dư luôn nhỏ hơn số chia.', en: 'Dividing a by b (b not 0) gives a quotient q and a remainder r. The remainder is always smaller than the divisor.' },
+                svg: picNames,
+                alt: { vi: 'a = b · q + r với a là số bị chia, b là số chia, q là thương, r là số dư', en: 'a = b · q + r where a is the dividend, b the divisor, q the quotient and r the remainder' }
               }
             ]
           },
@@ -239,8 +230,8 @@
             type: 'callout',
             kind: 'warning',
             text: {
-              vi: 'Ba lỗi cần tránh: (1) chia cho 0 (phép chia không xác định khi b = 0); (2) để số dư r ≥ b; (3) áp dụng giao hoán cho phép trừ hoặc phép chia.',
-              en: 'Three traps to avoid: (1) dividing by 0 (undefined when b = 0); (2) leaving remainder r ≥ b; (3) swapping order in subtraction or division.'
+              vi: 'Lỗi hay gặp: đổi chỗ hai số trong phép chia. Chia 12 cái bánh cho 4 bạn, mỗi bạn được 3 cái. Chia 4 cái bánh cho 12 bạn thì khác hẳn.',
+              en: 'Common trap: swapping the numbers in a division. Share 12 buns among 4 children and each gets 3. Sharing 4 buns among 12 children is quite different.'
             }
           },
           {
@@ -250,26 +241,26 @@
               type: 'mcq',
               kind: 'explain',
               prompt: {
-                vi: 'Khi chia một số tự nhiên cho 7, số dư lớn nhất có thể nhận được là bao nhiêu?',
-                en: 'When dividing a natural number by 7, what is the largest possible remainder?'
+                vi: 'Cô Hà xếp trứng vào các khay 7 quả cho tới khi không đầy thêm được khay nào (giả sử). Nhiều nhất có thể còn lẻ mấy quả?',
+                en: 'Ms Ha packs eggs into trays of 7 until no other tray can be filled (assumed). What is the largest number of eggs that can be left over?'
               },
               explain: {
-                vi: 'Trong phép chia có dư cho b = 7, số dư r phải thoả mãn 0 ≤ r < 7, nên r ∈ {0; 1; 2; 3; 4; 5; 6}; lớn nhất là 6.',
-                en: 'When dividing by b = 7, remainder r must satisfy 0 ≤ r < 7, so r ∈ {0; 1; 2; 3; 4; 5; 6}; the largest is 6.'
+                vi: 'Số quả lẻ là số dư khi chia cho 7, nên phải nhỏ hơn 7. Số lớn nhất nhỏ hơn 7 là 6.',
+                en: 'The eggs left over are the remainder when dividing by 7, so there are fewer than 7. The largest number less than 7 is 6.'
               },
               options: [
                 {
                   text: { vi: '6', en: '6' },
                   correct: true,
-                  feedback: { vi: 'Chính xác! Nếu số dư lên tới 7 thì ta đã gom thêm được 1 nhóm đầy nữa rồi.', en: 'Exact! A remainder of 7 would form one more complete group.' }
+                  feedback: { vi: 'Đúng rồi! Thêm một quả nữa là đầy một khay.', en: 'Right! One more egg would fill a tray.' }
                 },
                 {
                   text: { vi: '7', en: '7' },
-                  feedback: { vi: 'Số dư luôn phải nhỏ hơn hẳn số chia (r < 7); dư 7 nghĩa là chia hết.', en: 'The remainder must be strictly less than the divisor (r < 7).' }
+                  feedback: { vi: 'Còn lẻ 7 quả thì cô Hà có xếp thêm được khay nào không?', en: 'With 7 eggs left, could Ms Ha fill another tray?' }
                 },
                 {
-                  text: { vi: '8', en: '8' },
-                  feedback: { vi: '8 lớn hơn số chia 7 nên không bao giờ là số dư hợp lệ.', en: '8 exceeds the divisor 7, so it can never be a valid remainder.' }
+                  text: { vi: '0', en: '0' },
+                  feedback: { vi: '0 quả là khi vừa khít. Câu hỏi cần trường hợp còn lẻ nhiều nhất.', en: '0 is when they fit exactly. The question asks for the largest possible number left.' }
                 }
               ]
             }
@@ -280,43 +271,43 @@
       summary: {
         figure: {
           svg: picSummary,
-          alt: { vi: 'Tóm tắt bốn phép tính với số tự nhiên và phép chia có dư', en: 'Summary of four operations and division with remainder' }
+          alt: { vi: 'Tóm tắt: giao hoán và kết hợp, phân phối, phép chia có dư', en: 'Summary: commutative and associative, distributive, division with remainder' }
         },
         keyPoints: [
           {
-            text: { vi: 'Cộng và nhân đều có tính chất giao hoán, kết hợp.', en: 'Both addition and multiplication are commutative and associative.' },
-            svg: picAddSub,
-            alt: { vi: 'Cộng và trừ trong N', en: 'Addition and subtraction in N' }
+            text: { vi: 'Phép cộng và phép nhân được đổi chỗ, nhóm lại.', en: 'In addition and multiplication you may swap and regroup.' },
+            svg: picSwap,
+            alt: { vi: 'Hai thanh a, b và 15 chấm xếp theo hai cách', en: 'Bars a and b, and 15 dots, arranged in two ways' }
           },
           {
-            text: { vi: 'Tính chất phân phối: a(b + c) = ab + ac giúp tính nhanh.', en: 'Distributive law a(b + c) = ab + ac speeds up calculations.' },
-            svg: picMulProps,
-            alt: { vi: 'Tính chất phân phối', en: 'Distributive property' }
+            text: { vi: 'Phân phối: a·(b + c) = a·b + a·c.', en: 'Distributive: a·(b + c) = a·b + a·c.' },
+            svg: picDist,
+            alt: { vi: 'Sân gạch 4 hàng, 6 cột và 5 cột', en: 'A tiled yard with 4 rows, 6 and 5 columns' }
           },
           {
-            text: { vi: 'Chia có dư: a = bq + r, số dư nhỏ hơn b.', en: 'Division: a = bq + r, remainder less than b.' },
-            svg: picDivMod,
-            alt: { vi: 'Phép chia hết và có dư', en: 'Exact and remainder division' }
+            text: { vi: 'Phép chia có dư: số dư luôn nhỏ hơn số chia.', en: 'Division with remainder: the remainder is always smaller than the divisor.' },
+            svg: picEggs,
+            alt: { vi: 'Khay trứng 5 quả: 20 quả vừa hết, 23 quả còn lẻ 3', en: 'Trays of 5 eggs: 20 fit exactly, 23 leave 3' }
           },
           {
-            text: { vi: 'Ghép 25×4 = 100, 125×8 = 1 000 để tính nhẩm.', en: 'Group 25 × 4 = 100 and 125 × 8 = 1 000 for mental math.' },
+            text: { vi: 'Tính nhẩm: tìm số tròn trăm, tròn nghìn trước.', en: 'Mental maths: look for whole hundreds or thousands first.' },
             svg: picMental,
-            alt: { vi: 'Tính nhẩm nhanh', en: 'Mental math pairs' }
+            alt: { vi: 'Nối thẻ 50 với thẻ 2 trước', en: 'Join cards 50 and 2 first' }
           }
         ],
         links: [
           {
             lesson: 'm6-sets',
             note: {
-              vi: 'Tập hợp ℕ quy định điều kiện a ≥ b cho phép trừ và b ∈ ℕ* (tức b ≠ 0) cho phép chia.',
-              en: 'Set ℕ sets the rules a ≥ b for subtraction and b ∈ ℕ* (b ≠ 0) for division.'
+              vi: 'Bài trước cho biết ℕ gồm những số nào. Vì thế 5 − 14 không có kết quả trong ℕ.',
+              en: 'The earlier lesson says which numbers are in ℕ. That is why 5 − 14 has no result in ℕ.'
             }
           },
           {
             lesson: 'm6-powers',
             note: {
-              vi: 'Phép nhân nhiều thừa số bằng nhau dẫn trực tiếp tới phép nâng lên luỹ thừa.',
-              en: 'Multiplying repeated equal factors leads directly to powers.'
+              vi: 'Nhân nhiều thừa số bằng nhau thì có cách viết gọn hơn: luỹ thừa.',
+              en: 'Multiplying many equal factors has a shorter way of writing: powers.'
             }
           }
         ]
@@ -329,26 +320,26 @@
             type: 'mcq',
             kind: 'compute',
             prompt: {
-              vi: 'Dùng tính chất phân phối của phép nhân đối với phép cộng để tính nhanh: 37 × 64 + 37 × 36.',
-              en: 'Use the distributive property to compute quickly: 37 × 64 + 37 × 36.'
+              vi: 'Tính bằng cách nhanh nhất: 37 · 99 + 37.',
+              en: 'Work out the quickest way: 37 · 99 + 37.'
             },
             explain: {
-              vi: 'Đặt thừa số chung 37: 37 × (64 + 36) = 37 × 100 = 3 700.',
-              en: 'Factor out 37: 37 × (64 + 36) = 37 × 100 = 3 700.'
+              vi: '37 chính là 37 · 1. Vậy 37 · 99 + 37 · 1 = 37 · (99 + 1) = 37 · 100 = 3 700.',
+              en: '37 is the same as 37 · 1. So 37 · 99 + 37 · 1 = 37 · (99 + 1) = 37 · 100 = 3 700.'
             },
             options: [
               {
                 text: { vi: '3 700', en: '3 700' },
                 correct: true,
-                feedback: { vi: 'Chuẩn xác! 64 + 36 = 100 nên 37 × 100 = 3 700 trong một giây.', en: 'Spot on! 64 + 36 = 100, so 37 × 100 = 3 700 instantly.' }
+                feedback: { vi: 'Đúng rồi! 99 lần 37, thêm một lần 37 nữa là 100 lần.', en: 'Right! 99 times 37 and one more 37 make 100 times.' }
               },
               {
-                text: { vi: '3 370', en: '3 370' },
-                feedback: { vi: 'Kiểm tra tổng trong ngoặc: 64 + 36 = 100, không phải 91.', en: 'Check the sum inside brackets: 64 + 36 = 100.' }
+                text: { vi: '3 663', en: '3 663' },
+                feedback: { vi: 'Con mới tính 37 · 99, còn phải cộng thêm 37.', en: 'That is only 37 · 99. There is still 37 to add.' }
               },
               {
-                text: { vi: '7 400', en: '7 400' },
-                feedback: { vi: 'Em đã cộng hai lần thừa số 37 thành 74 rồi mới nhân 100!', en: 'You added the two 37s into 74 before multiplying by 100!' }
+                text: { vi: '7 326', en: '7 326' },
+                feedback: { vi: 'Con đã cộng 37 với 37 rồi mới nhân 99. Số 37 đứng sau chỉ cộng một lần.', en: 'You added 37 and 37, then multiplied by 99. The last 37 is added only once.' }
               }
             ]
           },
@@ -357,26 +348,26 @@
             type: 'mcq',
             kind: 'find-error',
             prompt: {
-              vi: 'Khi chia 53 cho 6, Bình viết: 53 = 6 × 7 + 11 và kết luận thương là 7, số dư là 11. Bình sai ở đâu?',
-              en: 'Dividing 53 by 6, Binh wrote 53 = 6 × 7 + 11 and concluded quotient 7, remainder 11. What is Binh’s error?'
+              vi: 'Có 53 cái bánh, xếp vào hộp 6 cái (giả sử). Bình viết 53 = 6 · 7 + 11 rồi ghi: “7 hộp đầy, lẻ 11 cái”. Sửa lại thế nào?',
+              en: 'There are 53 cakes for boxes of 6 (assumed). Binh writes 53 = 6 · 7 + 11 and notes: “7 full boxes, 11 left”. How should it be corrected?'
             },
             explain: {
-              vi: 'Tuy 6 × 7 + 11 = 53 nhưng số dư 11 lớn hơn số chia 6, vi phạm điều kiện 0 ≤ r < 6. Đúng là 53 = 6 × 8 + 5 (thương 8, dư 5).',
-              en: 'Although 6 × 7 + 11 = 53, remainder 11 exceeds divisor 6, breaking 0 ≤ r < 6. Correct: 53 = 6 × 8 + 5 (quotient 8, remainder 5).'
+              vi: '11 cái lẻ vẫn đầy thêm được một hộp 6 cái và còn 5 cái: 53 = 6 · 8 + 5.',
+              en: 'The 11 left over can still fill one more box of 6, leaving 5: 53 = 6 · 8 + 5.'
             },
             options: [
               {
-                text: { vi: 'Tính sai vì 6 × 7 + 11 không bằng 53', en: 'Arithmetic error: 6 × 7 + 11 ≠ 53' },
-                feedback: { vi: '6 × 7 + 11 = 42 + 11 = 53 là đúng về mặt cộng nhân, nhưng chưa phải phép chia có dư chuẩn.', en: '6 × 7 + 11 = 53 is arithmetically true, yet it violates the remainder rule.' }
+                text: { vi: '9 hộp đầy, lẻ 1 cái', en: '9 full boxes, 1 left' },
+                feedback: { vi: 'Con thử 6 · 9 xem có đủ bánh không.', en: 'Work out 6 · 9. Are there enough cakes?' }
               },
               {
-                text: { vi: 'Số dư 11 lớn hơn số chia 6; đúng phải là thương 8, dư 5', en: 'Remainder 11 exceeds divisor 6; correct is quotient 8, remainder 5' },
+                text: { vi: '8 hộp đầy, lẻ 5 cái', en: '8 full boxes, 5 left' },
                 correct: true,
-                feedback: { vi: 'Bắt lỗi trúng phóc! Từ 11 còn tách thêm được 1 nhóm 6 nữa, nên thương là 8 và dư 5.', en: 'Great catch! Another group of 6 fits inside 11, giving quotient 8 and remainder 5.' }
+                feedback: { vi: 'Đúng rồi! Phép tính của Bình không sai, nhưng số lẻ còn lớn hơn một hộp.', en: 'Right! Binh’s sum is not wrong, but the number left is more than one box.' }
               },
               {
-                text: { vi: 'Số 53 chia hết cho 6 nên không có số dư', en: '53 is divisible by 6 with no remainder' },
-                feedback: { vi: '6 × 8 = 48 và 6 × 9 = 54, nên 53 không chia hết cho 6.', en: '6 × 8 = 48 and 6 × 9 = 54, so 53 is not divisible by 6.' }
+                text: { vi: '8 hộp đầy, lẻ 11 cái', en: '8 full boxes, 11 left' },
+                feedback: { vi: 'Thêm một hộp đầy thì số bánh lẻ cũng phải bớt đi.', en: 'If one more box is filled, the number left must go down too.' }
               }
             ]
           },
@@ -385,26 +376,26 @@
             type: 'mcq',
             kind: 'explain',
             prompt: {
-              vi: 'Với hai số tự nhiên a, b ∈ ℕ, điều kiện để thực hiện được phép trừ a − b trong ℕ và phép chia a : b là gì?',
-              en: 'For natural numbers a, b ∈ ℕ, what conditions allow a − b in ℕ and division a : b?'
+              vi: 'An nhập hai số tự nhiên a, b. Máy tính a − b và a : b (chia hết hoặc có dư). Chỉ dùng số tự nhiên, cặp nào máy tính được cả hai?',
+              en: 'An types two natural numbers a, b. The machine works out a − b and a : b (exact or with remainder). Using only natural numbers, which pair lets it do both?'
             },
             explain: {
-              vi: 'Trong ℕ, phép trừ a − b cần a ≥ b; phép chia a : b cần số chia khác 0 (b ≠ 0).',
-              en: 'In ℕ, subtraction a − b requires a ≥ b; division a : b requires a nonzero divisor (b ≠ 0).'
+              vi: '8 − 8 = 0 và 8 : 8 = 1. Còn 5 − 8 không có trong ℕ, và không chia được cho 0.',
+              en: '8 − 8 = 0 and 8 : 8 = 1. But 5 − 8 is not in ℕ, and dividing by 0 is impossible.'
             },
             options: [
               {
-                text: { vi: 'Phép trừ cần a ≥ b; phép chia cần b ≠ 0', en: 'Subtraction needs a ≥ b; division needs b ≠ 0' },
+                text: { vi: 'a = 8 và b = 8', en: 'a = 8 and b = 8' },
                 correct: true,
-                feedback: { vi: 'Chính xác! Không bao giờ chia cho 0, và trong ℕ số bị trừ không được nhỏ hơn số trừ.', en: 'Correct! Never divide by 0, and in ℕ the minuend cannot be less than the subtrahend.' }
+                feedback: { vi: 'Đúng rồi! Hai số bằng nhau vẫn trừ được, kết quả là 0.', en: 'Right! Two equal numbers can be subtracted; the result is 0.' }
               },
               {
-                text: { vi: 'Phép trừ cần a > b; phép chia cần a > b', en: 'Subtraction needs a > b; division needs a > b' },
-                feedback: { vi: 'Trừ hai số bằng nhau vẫn được 0 (a = b), và 3 : 5 vẫn chia có dư được (thương 0, dư 3).', en: 'Subtracting equal numbers gives 0 (a = b), and 3 : 5 gives quotient 0, remainder 3.' }
+                text: { vi: 'a = 5 và b = 8', en: 'a = 5 and b = 8' },
+                feedback: { vi: 'Phép chia này được: thương 0, dư 5. Con thử lại phép trừ.', en: 'This division works: quotient 0, remainder 5. Check the subtraction.' }
               },
               {
-                text: { vi: 'Cả hai phép tính đều thực hiện được với mọi a, b ∈ ℕ', en: 'Both operations work for all a, b ∈ ℕ' },
-                feedback: { vi: 'Thử 3 − 5 (không nằm trong ℕ) và 5 : 0 (không xác định) sẽ thấy ngay giới hạn.', en: 'Try 3 − 5 (not in ℕ) and 5 : 0 (undefined) to see why conditions are needed.' }
+                text: { vi: 'a = 8 và b = 0', en: 'a = 8 and b = 0' },
+                feedback: { vi: 'Phép trừ này được. Con xem lại số chia.', en: 'This subtraction works. Look at the divisor again.' }
               }
             ]
           },
@@ -413,26 +404,26 @@
             type: 'mcq',
             kind: 'what-if',
             prompt: {
-              vi: 'Một số tự nhiên a chia cho 9 được thương q và dư 5 (a = 9 · q + 5). Nếu tăng a thêm 4 đơn vị rồi chia cho 9, kết quả thay đổi thế nào?',
-              en: 'A natural number a divided by 9 gives quotient q and remainder 5 (a = 9 · q + 5). If a increases by 4 and is divided by 9, what happens?'
+              vi: 'Số tự nhiên a chia cho 9 được thương q, dư 5. Thêm 4 vào a rồi lại chia cho 9 thì thương và số dư thay đổi thế nào?',
+              en: 'A natural number a divided by 9 gives quotient q and remainder 5. Add 4 to a and divide by 9 again. How do the quotient and remainder change?'
             },
             explain: {
-              vi: 'a + 4 = 9 · q + 5 + 4 = 9 · q + 9 = 9 · (q + 1). Do đó phép chia mới trở thành chia hết với thương tăng 1 và số dư bằng 0.',
-              en: 'a + 4 = 9 · q + 5 + 4 = 9 · (q + 1). The new division is exact: quotient rises by 1 and remainder becomes 0.'
+              vi: 'Phần lẻ 5 thêm 4 thành 9, vừa đủ một nhóm nữa. Vậy a + 4 = 9 · (q + 1): thương tăng 1, dư 0.',
+              en: 'The 5 left over plus 4 makes 9, exactly one more group. So a + 4 = 9 · (q + 1): the quotient goes up by 1, the remainder is 0.'
             },
             options: [
               {
-                text: { vi: 'Thương giữ nguyên q và số dư thành 9', en: 'Quotient stays q and remainder becomes 9' },
-                feedback: { vi: 'Số dư không thể bằng số chia 9; 9 đơn vị dư ghép thành 1 nhóm đầy nữa!', en: 'Remainder cannot equal divisor 9; 9 leftover units form 1 more full group!' }
+                text: { vi: 'Thương vẫn là q, dư 9', en: 'Quotient still q, remainder 9' },
+                feedback: { vi: 'Con xem 9 đơn vị lẻ có gom thành nhóm được nữa không.', en: 'Can the 9 left over still make a group?' }
               },
               {
-                text: { vi: 'Trở thành phép chia hết: thương tăng 1 (q + 1) và số dư bằng 0', en: 'Becomes exact: quotient increases by 1 (q + 1) and remainder is 0' },
+                text: { vi: 'Thương là q + 1, dư 0', en: 'Quotient q + 1, remainder 0' },
                 correct: true,
-                feedback: { vi: 'Tư duy rất sắc! 5 + 4 = 9 gom đủ một nhóm chia 9 nên thương tăng thêm 1.', en: 'Sharp reasoning! 5 + 4 = 9 completes one more group of 9, raising quotient by 1.' }
+                feedback: { vi: 'Đúng rồi! Phần lẻ vừa đủ thêm một nhóm 9.', en: 'Right! What was left over now makes one more group of 9.' }
               },
               {
-                text: { vi: 'Thương tăng 4 (q + 4) và số dư vẫn là 5', en: 'Quotient increases by 4 (q + 4) and remainder stays 5' },
-                feedback: { vi: 'Tăng số bị chia thêm 4 đơn vị chứ không phải tăng thêm 4 lần số chia 9.', en: 'We added 4 to the dividend, not 4 times the divisor 9.' }
+                text: { vi: 'Thương là q + 4, dư 5', en: 'Quotient q + 4, remainder 5' },
+                feedback: { vi: 'Muốn thương tăng 4 thì phải thêm vào a bốn nhóm 9.', en: 'For the quotient to go up by 4, four groups of 9 must be added to a.' }
               }
             ]
           },
@@ -441,26 +432,26 @@
             type: 'mcq',
             kind: 'compute',
             prompt: {
-              vi: 'Áp dụng tính chất giao hoán và kết hợp của phép nhân để tính nhanh: 25 × 17 × 4.',
-              en: 'Use commutative and associative properties of multiplication to compute: 25 × 17 × 4.'
+              vi: 'Con tính nhẩm: 25 · 17 · 4 bằng bao nhiêu?',
+              en: 'Work it out in your head: what is 25 · 17 · 4?'
             },
             explain: {
-              vi: '25 × 17 × 4 = (25 × 4) × 17 = 100 × 17 = 1 700.',
-              en: '25 × 17 × 4 = (25 × 4) × 17 = 100 × 17 = 1 700.'
+              vi: 'Nhân 25 với 4 trước: 25 · 17 · 4 = (25 · 4) · 17 = 100 · 17 = 1 700.',
+              en: 'Multiply 25 by 4 first: 25 · 17 · 4 = (25 · 4) · 17 = 100 · 17 = 1 700.'
             },
             options: [
               {
                 text: { vi: '1 700', en: '1 700' },
                 correct: true,
-                feedback: { vi: 'Rất nhanh! Ghép 25 × 4 = 100 rồi nhân 17 ra ngay 1 700.', en: 'Super fast! Pair 25 × 4 = 100 then multiply by 17 to get 1 700.' }
+                feedback: { vi: 'Đúng rồi! Con đã tìm ra hai số có tích tròn trăm.', en: 'Right! You found the two numbers whose product is a whole hundred.' }
               },
               {
                 text: { vi: '1 070', en: '1 070' },
-                feedback: { vi: '17 × 100 phải thêm hai chữ số 0 vào cuối 17, tức 1 700.', en: '17 × 100 appends two zeros to 17, giving 1 700.' }
+                feedback: { vi: 'Con xem lại cách nhân một số với 100: hai chữ số 0 đứng ở đâu?', en: 'Check how to multiply by 100: where do the two zeros go?' }
               },
               {
                 text: { vi: '425', en: '425' },
-                feedback: { vi: '425 mới là 25 × 17, em chưa nhân tiếp với 4.', en: '425 is only 25 × 17; you still need to multiply by 4.' }
+                feedback: { vi: 'Đó mới là 25 · 17. Con còn một thừa số chưa nhân.', en: 'That is only 25 · 17. One factor is still missing.' }
               }
             ]
           },
@@ -469,30 +460,30 @@
             type: 'mcq',
             kind: 'connect',
             figure: {
-              svg: picConnect,
-              alt: { vi: 'So sánh phép cộng lặp 5 + 5 + 5 = 5 × 3 với phép nhân lặp 5 × 5 × 5 = 5 mũ 3', en: 'Comparing repeated addition 5 + 5 + 5 = 5 × 3 with repeated multiplication 5 × 5 × 5 = 5³' }
+              svg: picSeats,
+              alt: { vi: 'Năm hàng ghế có 11, 13, 15, 17 và 19 ghế', en: 'Five rows with 11, 13, 15, 17 and 19 seats' }
             },
             prompt: {
-              vi: 'Nối với bài Luỹ thừa: so sánh hai biểu thức 5 + 5 + 5 và 5 × 5 × 5, khẳng định nào đúng?',
-              en: 'Connecting to Powers: comparing 5 + 5 + 5 and 5 × 5 × 5, which statement is true?'
+              vi: 'Rạp chiếu phim nhỏ có năm hàng ghế như hình (giả sử). Phép nhân nào cho đúng tổng số ghế?',
+              en: 'A small cinema has five rows of seats as in the picture (assumed). Which product gives the total number of seats?'
             },
             explain: {
-              vi: 'Cộng 3 số hạng bằng 5 là phép nhân 5 × 3 = 15; còn nhân 3 thừa số bằng 5 là luỹ thừa 5³ = 125.',
-              en: 'Adding three 5s is multiplication 5 × 3 = 15; multiplying three 5s is the power 5³ = 125.'
+              vi: 'Nhóm lại: 11 + 19 = 30, 13 + 17 = 30, còn 15. Tổng là 75, bằng năm hàng đều 15 ghế: 15 là số trung bình cộng.',
+              en: 'Regroup: 11 + 19 = 30, 13 + 17 = 30, and 15. The total is 75, the same as five equal rows of 15: 15 is the average.'
             },
             options: [
               {
-                text: { vi: '5 + 5 + 5 = 5 × 3 = 15, còn 5 × 5 × 5 = 5³ = 125', en: '5 + 5 + 5 = 5 × 3 = 15, while 5 × 5 × 5 = 5³ = 125' },
+                text: { vi: '5 · 15', en: '5 · 15' },
                 correct: true,
-                feedback: { vi: 'Tuyệt vời! Phân biệt rõ cộng lặp (nhân) và nhân lặp (luỹ thừa) giúp tránh sai rất nhiều bài tập.', en: 'Excellent! Separating repeated addition (×) from repeated multiplication (power) prevents many errors.' }
+                feedback: { vi: 'Đúng rồi! Dời ghế từ hàng dài sang hàng ngắn thì năm hàng bằng nhau.', en: 'Right! Move seats from the long rows to the short ones and all five rows are equal.' }
               },
               {
-                text: { vi: 'Cả hai đều bằng 5³ = 15 vì đều có ba số 5', en: 'Both equal 5³ = 15 because both have three 5s' },
-                feedback: { vi: '5³ là 5 × 5 × 5 = 125, hoàn toàn khác 5 × 3 = 15.', en: '5³ is 5 × 5 × 5 = 125, totally different from 5 × 3 = 15.' }
+                text: { vi: '5 · 11', en: '5 · 11' },
+                feedback: { vi: 'Phép này coi hàng nào cũng ngắn như hàng đầu.', en: 'This treats every row as short as the first one.' }
               },
               {
-                text: { vi: '5 × 5 × 5 = 5 × 3 = 15, còn 5 + 5 + 5 = 5³', en: '5 × 5 × 5 = 5 × 3 = 15, while 5 + 5 + 5 = 5³' },
-                feedback: { vi: 'Em đã đảo ngược định nghĩa của phép nhân và phép nâng lên luỹ thừa.', en: 'You swapped the definitions of multiplication and exponentiation.' }
+                text: { vi: '5 · 19', en: '5 · 19' },
+                feedback: { vi: 'Phép này coi hàng nào cũng dài như hàng cuối.', en: 'This treats every row as long as the last one.' }
               }
             ]
           }
@@ -501,8 +492,8 @@
 
       apply: {
         intro: {
-          vi: 'Vận dụng phép chia có dư và tính chất phân phối vào đóng hàng và mua sắm thực tế.',
-          en: 'Apply division with remainder and the distributive property to packing and shopping.'
+          vi: 'Con dùng phép chia có dư và cách tính nhanh để đóng hàng, kiểm kho, mua vở.',
+          en: 'Use division with remainder and quick calculation to pack goods, check stock and buy notebooks.'
         },
         questions: [
           {
@@ -510,26 +501,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Một xưởng đóng 140 chai nước vào các thùng, mỗi thùng xếp đúng 12 chai. Hỏi đóng đầy được bao nhiêu thùng và còn dư mấy chai?',
-              en: 'A workshop packs 140 bottles into boxes of 12 bottles each. How many full boxes are packed and how many bottles remain?'
+              vi: 'Xưởng có 140 chai nước, đóng thùng 12 chai (giả sử). Thùng nào đủ 12 chai mới được giao. Hôm nay giao được mấy thùng, để lại mấy chai?',
+              en: 'A workshop has 140 bottles of water, packed 12 to a box (assumed). Only boxes with all 12 bottles are sent out. How many boxes go today, and how many bottles stay?'
             },
             explain: {
-              vi: 'Thực hiện phép chia có dư: 140 = 12 × 11 + 8. Vậy đóng đầy được 11 thùng và còn dư 8 chai.',
-              en: 'Perform division with remainder: 140 = 12 × 11 + 8. That gives 11 full boxes with 8 bottles left over.'
+              vi: '140 = 12 · 11 + 8. Giao 11 thùng, để lại 8 chai. Ở đây không thêm thùng cho phần dư, khác với bài thuê xe.',
+              en: '140 = 12 · 11 + 8. 11 boxes go and 8 bottles stay. Here no box is added for the remainder, unlike the bus problem.'
             },
             options: [
               {
-                text: { vi: '11 thùng đầy, dư 8 chai', en: '11 full boxes, 8 bottles left' },
+                text: { vi: 'Giao 11 thùng, để lại 8 chai', en: '11 boxes go, 8 bottles stay' },
                 correct: true,
-                feedback: { vi: 'Chính xác! 12 × 11 = 132 chai, còn dư 140 − 132 = 8 chai.', en: 'Correct! 12 × 11 = 132 bottles, leaving 140 − 132 = 8 bottles.' }
+                feedback: { vi: 'Đúng rồi! 8 chai không đủ một thùng nên phải để lại.', en: 'Right! 8 bottles do not fill a box, so they stay.' }
               },
               {
-                text: { vi: '10 thùng đầy, dư 20 chai', en: '10 full boxes, 20 bottles left' },
-                feedback: { vi: '20 chai dư vẫn đóng đầy thêm được 1 thùng 12 chai nữa!', en: '20 leftover bottles can still fill 1 more box of 12!' }
+                text: { vi: 'Giao 10 thùng, để lại 20 chai', en: '10 boxes go, 20 bottles stay' },
+                feedback: { vi: '20 chai để lại có đóng thêm được thùng nào không?', en: 'Can the 20 bottles left fill another box?' }
               },
               {
-                text: { vi: '12 thùng đầy, dư 4 chai', en: '12 full boxes, 4 bottles left' },
-                feedback: { vi: '12 thùng đầy cần tới 12 × 12 = 144 chai, nhiều hơn 140 chai.', en: '12 full boxes need 12 × 12 = 144 bottles, more than 140.' }
+                text: { vi: 'Giao 12 thùng, để lại 0 chai', en: '12 boxes go, 0 bottles stay' },
+                feedback: { vi: 'Con tính 12 · 12 xem xưởng có đủ chai không.', en: 'Work out 12 · 12. Does the workshop have enough bottles?' }
               }
             ]
           },
@@ -538,26 +529,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Hiệu sách nhập 8 thùng vở kẻ ngang (25 quyển/thùng) và 8 thùng vở ô li (15 quyển/thùng). Tổng số quyển vở nhập về là bao nhiêu?',
-              en: 'A bookstore receives 8 boxes of lined notebooks (25 each) and 8 boxes of grid notebooks (15 each). How many notebooks in total?'
+              vi: 'Hiệu sách nhập 8 thùng vở kẻ ngang, mỗi thùng 25 quyển, và 8 thùng vở ô li, mỗi thùng ít hơn 10 quyển (giả sử). Nhập về tất cả bao nhiêu quyển?',
+              en: 'A bookshop receives 8 boxes of lined notebooks, 25 in each, and 8 boxes of squared notebooks, with 10 fewer in each (assumed). How many notebooks arrive in all?'
             },
             explain: {
-              vi: 'Dùng tính chất phân phối: 8 × 25 + 8 × 15 = 8 × (25 + 15) = 8 × 40 = 320 quyển vở.',
-              en: 'By the distributive property: 8 × 25 + 8 × 15 = 8 × (25 + 15) = 8 × 40 = 320 notebooks.'
+              vi: 'Mỗi thùng vở ô li có 25 − 10 = 15 quyển. Tổng là 8 · 25 + 8 · 15 = 8 · (25 + 15) = 8 · 40 = 320 quyển.',
+              en: 'Each box of squared notebooks has 25 − 10 = 15. In all: 8 · 25 + 8 · 15 = 8 · (25 + 15) = 8 · 40 = 320 notebooks.'
             },
             options: [
               {
                 text: { vi: '280 quyển', en: '280 notebooks' },
-                feedback: { vi: 'Kiểm tra lại phép cộng 25 + 15 = 40, rồi nhân 8 × 40 = 320.', en: 'Recheck 25 + 15 = 40, then 8 × 40 = 320.' }
+                feedback: { vi: 'Con đã lấy 8 · 25 + 8 · 10. Số 10 là phần ít hơn, chưa phải số vở trong thùng.', en: 'You took 8 · 25 + 8 · 10. The 10 is how many fewer, not how many are in a box.' }
               },
               {
                 text: { vi: '320 quyển', en: '320 notebooks' },
                 correct: true,
-                feedback: { vi: 'Chuẩn không cần chỉnh! 8 × (25 + 15) = 8 × 40 = 320 quyển.', en: 'Spot on! 8 × (25 + 15) = 8 × 40 = 320 notebooks.' }
+                feedback: { vi: 'Đúng rồi! Ghép mỗi thùng kẻ ngang với một thùng ô li được 40 quyển, có 8 cặp.', en: 'Right! Pair each lined box with a squared box: 40 notebooks, and there are 8 pairs.' }
               },
               {
-                text: { vi: '640 quyển', en: '640 notebooks' },
-                feedback: { vi: '640 = 16 × 40 — em đã cộng hai số 8 lại trước khi nhân tổng 25 + 15.', en: '640 = 16 × 40 — you added the two 8s instead of factoring out 8.' }
+                text: { vi: '390 quyển', en: '390 notebooks' },
+                feedback: { vi: 'Con mới bớt 10 quyển một lần. Mỗi thùng vở ô li đều ít hơn 10 quyển.', en: 'You took away 10 only once. Every squared box has 10 fewer.' }
               }
             ]
           },
@@ -566,19 +557,19 @@
             type: 'open',
             kind: 'real-world',
             prompt: {
-              vi: 'Em có 200 000 đồng để mua vở giá 12 000 đồng mỗi quyển. Em mua được nhiều nhất bao nhiêu quyển và còn thừa bao nhiêu tiền? Hãy viết rõ phép chia có dư.',
-              en: 'You have 200 000 VND to buy notebooks costing 12 000 VND each. What is the maximum number of notebooks you can buy, and how much change remains? Show the remainder division.'
+              vi: 'Con có 200 000 đồng, mỗi quyển vở giá 12 000 đồng (giả sử). Con mua được nhiều nhất mấy quyển, còn thừa bao nhiêu tiền? Con viết phép tính và giải thích vì sao con trả lời như vậy.',
+              en: 'You have 200 000 VND and each notebook costs 12 000 VND (assumed). What is the largest number of notebooks you can buy, and how much money is left? Write the calculation and explain your answer.'
             },
             explain: {
-              vi: 'Chia 200 000 cho 12 000 (hoặc 200 cho 12): 200 000 = 12 000 × 16 + 8 000. Mua được nhiều nhất 16 quyển, còn thừa 8 000 đồng.',
-              en: 'Divide 200 000 by 12 000: 200 000 = 12 000 × 16 + 8 000. You can buy at most 16 notebooks with 8 000 VND left.'
+              vi: 'Chia 200 000 cho 12 000: 200 000 = 12 000 · 16 + 8 000. Mua được nhiều nhất 16 quyển, còn thừa 8 000 đồng.',
+              en: 'Divide 200 000 by 12 000: 200 000 = 12 000 · 16 + 8 000. You can buy at most 16 notebooks with 8 000 VND left.'
             },
             model: {
-              vi: 'Ta thực hiện phép chia có dư: 200 000 = 12 000 × 16 + 8 000 (vì 12 000 × 16 = 192 000 và 8 000 < 12 000). Vì 8 000 đồng không đủ mua thêm 1 quyển nên em mua được nhiều nhất 16 quyển vở và còn thừa 8 000 đồng.',
-              en: 'Using division with remainder: 200 000 = 12 000 × 16 + 8 000 (since 12 000 × 16 = 192 000 and 8 000 < 12 000). Because 8 000 VND is not enough for another notebook, you can buy at most 16 notebooks and have 8 000 VND left.'
+              vi: 'Ta thực hiện phép chia có dư: 200 000 = 12 000 · 16 + 8 000 (vì 12 000 · 16 = 192 000 và 8 000 < 12 000). Vì 8 000 đồng không đủ mua thêm 1 quyển nên con mua được nhiều nhất 16 quyển vở và còn thừa 8 000 đồng.',
+              en: 'Using division with remainder: 200 000 = 12 000 · 16 + 8 000 (since 12 000 · 16 = 192 000 and 8 000 < 12 000). Because 8 000 VND is not enough for another notebook, you can buy at most 16 notebooks and have 8 000 VND left.'
             },
             points: [
-              { vi: 'Viết đúng phép chia có dư 200 000 = 12 000 × 16 + 8 000.', en: 'Write the exact remainder division 200 000 = 12 000 × 16 + 8 000.' },
+              { vi: 'Viết đúng phép chia có dư 200 000 = 12 000 · 16 + 8 000.', en: 'Write the exact remainder division 200 000 = 12 000 · 16 + 8 000.' },
               { vi: 'Kết luận mua được nhiều nhất 16 quyển (không làm tròn lên).', en: 'Conclude at most 16 notebooks (do not round up).' },
               { vi: 'Nêu đúng số tiền thừa là 8 000 đồng (nhỏ hơn giá 1 quyển).', en: 'State the leftover change of 8 000 VND (less than one notebook).' }
             ]
@@ -611,12 +602,12 @@
           {
             id: 'm6wo-r5',
             front: { vi: 'Hai cặp tích tròn trăm, tròn nghìn hay dùng để tính nhẩm?', en: 'Two friendly products used for fast mental math?' },
-            back: { vi: '25 × 4 = 100 và 125 × 8 = 1 000.', en: '25 × 4 = 100 and 125 × 8 = 1 000.' }
+            back: { vi: '25 · 4 = 100 và 125 · 8 = 1 000.', en: '25 · 4 = 100 and 125 · 8 = 1 000.' }
           },
           {
             id: 'm6wo-r6',
-            front: { vi: 'Trong bài toán thực tế, khi nào lấy thương q, khi nào lấy q + 1?', en: 'In word problems, when do you take q vs q + 1?' },
-            back: { vi: 'Hỏi số hộp đầy / số đồ mua được tối đa → lấy q; hỏi số xe / số hộp tối thiểu để chứa hết (khi r > 0) → lấy q + 1.', en: 'Full boxes / max items bought → take q; minimum buses / boxes to fit everyone (when r > 0) → take q + 1.' }
+            front: { vi: 'Trong bài toán thực tế, khi nào lấy thương q, khi nào lấy q + 1?', en: 'In word problems, when do you take q, and when q + 1?' },
+            back: { vi: 'Hỏi có mấy hộp đầy, mua được nhiều nhất mấy món: lấy q. Hỏi cần ít nhất mấy xe, mấy hộp để chứa hết mà còn dư: lấy q + 1.', en: 'How many full boxes, or how many things you can buy at most: take q. The fewest buses or boxes that hold everything when something is left over: take q + 1.' }
           }
         ]
       }

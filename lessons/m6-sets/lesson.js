@@ -1,154 +1,115 @@
 /* Lesson: m6-sets — Tập hợp và số tự nhiên (Toán 6 KNTT · Chương I Bài 1–3). */
+/* Nâng cấp v2: đối chiếu Chương trình GDPT 2018 môn Toán lớp 6 (tập hợp, hệ thập phân, số La Mã 1–30, tia số). */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t;
-  var card = root.KL.svg.card;
+  var card = root.KL.svg.card, esc = root.KL.svg.esc;
+  var INK = '#0f172a', BLUE = '#1d4ed8', TEAL = '#0f766e', BROWN = '#92400e', RED = '#b91c1c', GREY = '#475569';
 
-  /* Hook figure (distinct from all why-chain figures): same digit set {0; 2; 5} forming 205 vs 502. */
-  var picHook = card([
-    '<rect x="20" y="10" width="360" height="58" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
-    T(200, 34, 'Cùng tập thẻ: {0; 2; 5}', 'Same digit set: {0; 2; 5}', { size: 18, weight: 700, fill: '#92400e' }),
+  /* One bold label. The same text in both languages is one line without a class (it stays visible in EN mode). */
+  function N(x, y, s, fill, size, anchor) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 23) + '" font-weight="700" fill="' + (fill || INK) + '">' + esc(s) + '</text>';
+  }
+  function T(x, y, vi, en, fill, anchor) {
+    var a = 'text-anchor="' + (anchor || 'middle') + '" font-weight="700" fill="' + (fill || INK) + '"';
+    return '<g class="bi-svg"><text class="vi" x="' + x + '" y="' + y + '" font-size="23" ' + a + '>' + esc(vi) + '</text>' +
+      '<text class="en" x="' + x + '" y="' + (y + 25) + '" font-size="18" ' + a + '>' + esc(en) + '</text></g>';
+  }
+  function box(x, y, w, h, fill, stroke, rx, extra) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx === undefined ? 8 : rx) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"' + (extra || '') + '/>';
+  }
+  function line(x1, y1, x2, y2, stroke, w) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + stroke + '" stroke-width="' + (w || 2) + '" stroke-linecap="round"/>';
+  }
+  /* A wooden number token, wide enough for two digits. */
+  function token(x, y, s, fill, stroke, ink) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="26" fill="' + (fill || '#ffffff') + '" stroke="' + (stroke || '#3b82f6') + '" stroke-width="2"/>' + N(x, y + 8, s, ink);
+  }
+  /* A digit card on a tray. */
+  function digit(x, y, s, fill) { return box(x, y, 46, 54, '#ffffff', '#94a3b8', 7) + N(x + 23, y + 37, s, fill, 28); }
 
-    '<rect x="22" y="76" width="164" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>',
-    '<rect x="34" y="88" width="40" height="46" rx="6" fill="#ffffff" stroke="#3b82f6"/>',
-    '<rect x="84" y="88" width="40" height="46" rx="6" fill="#ffffff" stroke="#3b82f6"/>',
-    '<rect x="134" y="88" width="40" height="46" rx="6" fill="#ffffff" stroke="#3b82f6"/>',
-    '<text x="54" y="119" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">2</text>',
-    '<text x="104" y="119" text-anchor="middle" font-size="22" font-weight="700" fill="#64748b">0</text>',
-    '<text x="154" y="119" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">5</text>',
-    '<text x="104" y="158" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">205</text>',
+  /* Hook: the same three digit cards on two trays, 205 and 502. */
+  function tray(x, digits, fill, stroke) {
+    return box(x, 60, 176, 84, fill, stroke, 12) + digits.map(function (d, i) { return digit(x + 12 + i * 53, 75, String(d), d === 5 ? RED : d === 2 ? BLUE : GREY); }).join('');
+  }
+  var picHook = card(T(200, 28, 'Cùng ba thẻ 0; 2; 5', 'The same cards 0; 2; 5', BROWN) + tray(14, [2, 0, 5], '#eff6ff', '#2563eb') + tray(210, [5, 0, 2], '#ecfdf5', '#0f766e') +
+    N(200, 178, '502 − 205 = 297'), 196);
 
-    '<rect x="214" y="76" width="164" height="92" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>',
-    '<rect x="226" y="88" width="40" height="46" rx="6" fill="#ffffff" stroke="#10b981"/>',
-    '<rect x="276" y="88" width="40" height="46" rx="6" fill="#ffffff" stroke="#10b981"/>',
-    '<rect x="326" y="88" width="40" height="46" rx="6" fill="#ffffff" stroke="#10b981"/>',
-    '<text x="246" y="119" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">5</text>',
-    '<text x="296" y="119" text-anchor="middle" font-size="22" font-weight="700" fill="#64748b">0</text>',
-    '<text x="346" y="119" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">2</text>',
-    '<text x="296" y="158" text-anchor="middle" font-size="18" font-weight="700" fill="#065f46">502</text>',
+  /* Chain 1 and 2: the set H of four tokens in a ring. 15 lies outside. */
+  function ring() {
+    return '<ellipse cx="150" cy="86" rx="132" ry="72" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>' +
+      token(96, 58, '11') + token(182, 52, '12') + token(120, 118, '13') + token(206, 112, '14');
+  }
+  var picList = card(ring() + N(312, 62, 'H', BLUE, 34) + N(200, 192, 'H = {11; 12; 13; 14}'), 210);
+  var picIn = card(ring() + token(338, 86, '15', '#fee2e2', '#dc2626', '#991b1b') + N(110, 192, '12 ∈ H', TEAL) + N(312, 192, '15 ∉ H', RED), 210);
 
-    T(200, 198, 'Vì sao đổi vị trí lại hơn 297 đơn vị?', 'Why does swapping add 297?', { size: 18, weight: 700, fill: '#334155' })
-  ].join(''), 234);
+  /* Chain 3: two shelves of tokens, the second one without 0. */
+  function shelf(y, name, list, fill, stroke, ink) {
+    return N(36, y + 8, name, ink, 28) + list.map(function (n) { return token(100 + n * 62, y, String(n), fill, stroke, ink); }).join('') + N(352, y + 6, '…', ink, 28) + line(68, y + 34, 384, y + 34, '#a16207', 5);
+  }
+  var picN = card(shelf(42, 'ℕ', [0, 1, 2, 3], '#eff6ff', '#2563eb', BLUE) + shelf(128, 'ℕ*', [1, 2, 3], '#ecfdf5', '#0f766e', TEAL), 180);
 
-  /* Chain 1: Set notation, ∈ / ∉, two ways to describe a set. */
-  var picSets = card([
-    '<ellipse cx="145" cy="84" rx="112" ry="58" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>',
-    '<text x="48" y="42" font-size="19" font-weight="700" fill="#1d4ed8">P</text>',
-    '<text x="92" y="76" font-size="20" font-weight="700" fill="#0f172a">0   1   2</text>',
-    '<text x="92" y="108" font-size="20" font-weight="700" fill="#0f172a">3   4   5</text>',
-    '<circle cx="326" cy="84" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>',
-    '<text x="326" y="91" text-anchor="middle" font-size="20" font-weight="700" fill="#991b1b">7</text>',
-    '<text x="286" y="44" font-size="18" font-weight="700" fill="#15803d">3 ∈ P</text>',
-    '<text x="286" y="138" font-size="18" font-weight="700" fill="#dc2626">7 ∉ P</text>',
-    '<rect x="16" y="156" width="368" height="36" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>',
-    '<text x="200" y="180" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">P = {0; 1; 2; 3; 4; 5} = {n ∈ ℕ | n &lt; 6}</text>',
-    T(200, 218, 'Liệt kê phần tử hoặc nêu dấu hiệu', 'List elements or state a rule', { size: 18, fill: '#334155' })
-  ].join(''), 252);
+  /* Number ray: value -> x, equal steps, arrow at the right end. */
+  function ray(y, x0, step, from, to, end) {
+    var s = line(x0, y, end, y, INK, 3) + '<polygon points="' + end + ',' + (y - 8) + ' ' + (end + 14) + ',' + y + ' ' + end + ',' + (y + 8) + '" fill="' + INK + '"/>';
+    for (var n = from; n <= to; n++) s += line(x0 + (n - from) * step, y - 7, x0 + (n - from) * step, y + 7, INK, 2.5);
+    return s;
+  }
+  /* Chain 4: the same H between the two gates 10 and 15. */
+  var picRule = card(ray(74, 40, 62, 10, 15, 366) +
+    [11, 12, 13, 14].map(function (n) { return '<circle class="in" cx="' + (40 + (n - 10) * 62) + '" cy="74" r="9" fill="#2563eb"/>'; }).join('') +
+    [10, 15].map(function (n) { return line(40 + (n - 10) * 62, 30, 40 + (n - 10) * 62, 86, '#dc2626', 5); }).join('') +
+    [10, 11, 12, 13, 14, 15].map(function (n) { return N(40 + (n - 10) * 62, 114, String(n), n === 10 || n === 15 ? RED : BLUE); }).join('') +
+    N(200, 160, 'H = {x ∈ ℕ | 10 < x < 15}'), 180);
 
-  /* Chain 2: Decimal place-value table for 4 508. */
-  var picPlaceValue = card([
-    '<rect x="16" y="16" width="368" height="114" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>',
-    '<line x1="108" y1="16" x2="108" y2="130" stroke="#cbd5e1" stroke-width="1.4"/>',
-    '<line x1="200" y1="16" x2="200" y2="130" stroke="#cbd5e1" stroke-width="1.4"/>',
-    '<line x1="292" y1="16" x2="292" y2="130" stroke="#cbd5e1" stroke-width="1.4"/>',
-    '<line x1="16" y1="54" x2="384" y2="54" stroke="#cbd5e1" stroke-width="1.4"/>',
-    '<line x1="16" y1="92" x2="384" y2="92" stroke="#cbd5e1" stroke-width="1.4"/>',
-    T(62, 40, 'Nghìn', '1 000s', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(154, 40, 'Trăm', '100s', { size: 18, weight: 700, fill: '#0f766e' }),
-    T(246, 40, 'Chục', '10s', { size: 18, weight: 700, fill: '#64748b' }),
-    T(338, 40, 'Đơn vị', '1s', { size: 18, weight: 700, fill: '#b45309' }),
-    '<text x="62" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">4</text>',
-    '<text x="154" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#0f766e">5</text>',
-    '<text x="246" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#64748b">0</text>',
-    '<text x="338" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#b45309">8</text>',
-    '<text x="62" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">4 000</text>',
-    '<text x="154" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#065f46">500</text>',
-    '<text x="246" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">0</text>',
-    '<text x="338" y="118" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">8</text>',
-    '<text x="200" y="162" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">4 508 = 4×1 000 + 5×100 + 0×10 + 8</text>',
-    T(200, 194, 'Mỗi hàng gấp 10 lần hàng bên phải', 'Each place is 10 times the right', { size: 18, fill: '#334155' })
-  ].join(''), 230);
+  /* Chain 5: ten units make one ten, ten tens make one hundred; the digit 4 in three places. */
+  function grid(x, y, cols, rows, a, fill, stroke) {
+    var s = '';
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) s += '<rect class="cell" x="' + (x + c * a) + '" y="' + (y + r * a) + '" width="' + a + '" height="' + a + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1"/>';
+    return s;
+  }
+  var arrowBack = root.KL.svg.arrow;
+  var picTen = card(grid(24, 16, 10, 10, 9, '#dbeafe', '#2563eb') + grid(202, 16, 1, 10, 9, '#d1fae5', '#0f766e') + grid(340, 97, 1, 1, 9, '#fef3c7', '#b45309') +
+    arrowBack(182, 60, 132, 60, '#64748b', 4) + arrowBack(322, 60, 232, 60, '#64748b', 4) +
+    N(69, 140, '100', BLUE) + N(207, 140, '10', TEAL) + N(344, 140, '1', '#b45309') +
+    box(20, 156, 360, 46, '#ffffff', '#94a3b8') + N(200, 187, '444 = 400 + 40 + 4'), 216);
 
-  /* Chain 3: Roman numerals 1 to 30. */
-  var picRoman = card([
-    '<rect x="18" y="16" width="108" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    '<text x="72" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">I = 1</text>',
-    '<text x="72" y="66" text-anchor="middle" font-size="18" fill="#334155">IV = 4</text>',
+  /* Chain 6: a clock with Roman numerals at 9 o'clock, the five parts, one number put together. */
+  function tile(x, y, w, s, fill, stroke, ink) { return box(x, y, w, 46, fill, stroke) + N(x + w / 2, y + 31, s, ink); }
+  var picRoman = card('<circle cx="92" cy="96" r="80" fill="#ffffff" stroke="#b45309" stroke-width="4"/>' + N(92, 44, 'XII', BROWN) + N(141, 104, 'III', BROWN) + N(92, 164, 'VI', BROWN) + N(44, 104, 'IX', BROWN) +
+    line(92, 96, 92, 54, INK, 3) + line(92, 96, 72, 96, '#dc2626', 5) + '<circle cx="92" cy="96" r="5" fill="' + INK + '"/>' +
+    tile(190, 18, 94, 'I = 1', '#eff6ff', '#2563eb', BLUE) + tile(294, 18, 94, 'V = 5', '#eff6ff', '#2563eb', BLUE) + tile(190, 74, 198, 'X = 10', '#eff6ff', '#2563eb', BLUE) +
+    tile(184, 130, 100, 'IV = 4', '#ecfdf5', '#0f766e', TEAL) + tile(290, 130, 100, 'IX = 9', '#ecfdf5', '#0f766e', TEAL) + N(200, 212, 'XVIII = 10 + 5 + 3 = 18'), 230);
 
-    '<rect x="146" y="16" width="108" height="60" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>',
-    '<text x="200" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#0f766e">V = 5</text>',
-    '<text x="200" y="66" text-anchor="middle" font-size="18" fill="#334155">IX = 9</text>',
+  /* Chain 7: the ray from the origin O. */
+  var picRay = card(ray(84, 40, 62, 0, 5, 366) + '<circle cx="164" cy="84" r="9" fill="#0f766e"/><circle cx="350" cy="84" r="9" fill="#0f766e"/>' + N(40, 64, 'O', RED) +
+    [0, 1, 2, 3, 4, 5].map(function (n) { return N(40 + n * 62, 122, String(n), n === 2 || n === 5 ? TEAL : INK); }).join('') +
+    '<path d="M164,68 Q257,20 350,68" fill="none" stroke="#0f766e" stroke-width="3"/>' + N(257, 34, '2 < 5', TEAL) + T(200, 156, 'Bên trái: số nhỏ hơn', 'On the left: smaller', INK), 200);
 
-    '<rect x="274" y="16" width="108" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
-    '<text x="328" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#92400e">X = 10</text>',
-    '<text x="328" y="66" text-anchor="middle" font-size="18" fill="#334155">XXX = 30</text>',
+  /* Question p6: what 10, 10² and 10³ look like. The number of the question is not in the picture. */
+  function plates(x, y, n) {   // ten plates of 10 x 10 seen from the front, shifted: 10 x 10 x 10
+    var s = '';
+    for (var i = n - 1; i > 0; i--) s += '<rect class="plate" x="' + (x + i * 4) + '" y="' + (y - i * 4) + '" width="60" height="60" fill="#fde68a" stroke="#b45309" stroke-width="1"/>';
+    return s + grid(x, y, 10, 10, 6, '#fef3c7', '#b45309');
+  }
+  var picConnect = card(grid(22, 24, 10, 1, 10, '#d1fae5', '#0f766e') + N(134, 37, '10', TEAL, 23, 'start') +
+    grid(38, 58, 10, 10, 6, '#dbeafe', '#2563eb') + N(134, 96, '10² = 10 · 10', BLUE, 23, 'start') +
+    plates(22, 176, 10) + N(134, 200, '10³ = 10 · 10 · 10', '#b45309', 23, 'start'), 250);
 
-    '<rect x="18" y="92" width="364" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>',
-    '<text x="200" y="120" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">XIV = 10 + 4 = 14  ·  XIX = 10 + 9 = 19</text>',
-    T(200, 166, ['Không có số 0; viết IV thay IIII'], 'No zero; write IV instead of IIII', { size: 18, weight: 700, fill: '#b91c1c' })
-  ].join(''), 208);
-
-  /* Chain 4: Number ray N and N*. */
-  var picNumberLine = card([
-    '<line x1="28" y1="78" x2="368" y2="78" stroke="#1e293b" stroke-width="2.6"/>',
-    '<polygon points="368,72 382,78 368,84" fill="#1e293b"/>',
-    '<circle cx="48" cy="78" r="5" fill="#dc2626"/>',
-    '<circle cx="100" cy="78" r="4.5" fill="#1d4ed8"/>',
-    '<circle cx="152" cy="78" r="4.5" fill="#1d4ed8"/>',
-    '<circle cx="204" cy="78" r="4.5" fill="#1d4ed8"/>',
-    '<circle cx="256" cy="78" r="4.5" fill="#1d4ed8"/>',
-    '<circle cx="308" cy="78" r="4.5" fill="#1d4ed8"/>',
-    '<text x="48" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">0</text>',
-    '<text x="100" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">1</text>',
-    '<text x="152" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">2</text>',
-    '<text x="204" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">3</text>',
-    '<text x="256" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">4</text>',
-    '<text x="308" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">5</text>',
-    '<text x="48" y="54" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">O</text>',
-    '<path d="M 100 50 Q 204 28 308 50" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3"/>',
-    T(204, 34, '2 < 5 (trái → nhỏ hơn)', '2 < 5 (left = smaller)', { size: 18, weight: 700, fill: '#0f766e' }),
-    '<text x="200" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">ℕ = {0; 1; 2; ...}  ·  ℕ* = {1; 2; 3; ...}</text>',
-    T(200, 178, '0 thuộc ℕ nhưng 0 không thuộc ℕ*', '0 is in ℕ but not in ℕ*', { size: 18, fill: '#334155' })
-  ].join(''), 214);
-
-  /* Connect figure (m6st-p6): Linking decimal place value with powers of 10 (m6-powers). */
-  var picConnect = card([
-    '<rect x="18" y="16" width="364" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    '<text x="200" y="48" text-anchor="middle" font-size="20" font-weight="700" fill="#1d4ed8">5 307</text>',
-    '<rect x="18" y="82" width="112" height="62" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.5"/>',
-    '<text x="74" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#065f46">5 × 1 000</text>',
-    '<text x="74" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">5 × 10³</text>',
-    '<rect x="144" y="82" width="112" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>',
-    '<text x="200" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#92400e">3 × 100</text>',
-    '<text x="200" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">3 × 10²</text>',
-    '<rect x="270" y="82" width="112" height="62" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>',
-    '<text x="326" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">0×10 + 7</text>',
-    '<text x="326" y="132" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">+ 7</text>',
-    T(200, 178, 'Mỗi hàng là một luỹ thừa của 10', 'Each place is a power of 10', { size: 18, weight: 700, fill: '#1e3a8a' })
-  ].join(''), 214);
-
-  /* Summary diagram: 3 stacked boxes. */
-  var picSummary = card([
-    '<rect x="12" y="10" width="376" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    T(200, 34, 'Tập hợp: { ... }, ∈ và ∉', 'Sets: { ... }, ∈ and ∉', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(200, 72, 'Liệt kê 1 lần hoặc nêu tính chất', 'List once or state a rule', { size: 18, fill: '#1e293b' }),
-
-    '<rect x="12" y="106" width="376" height="86" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>',
-    T(200, 130, 'Hệ thập phân và số La Mã (1–30)', 'Decimal places & Roman (1–30)', { size: 18, weight: 700, fill: '#0f766e' }),
-    T(200, 168, '10 hàng dưới = 1 hàng trên', '10 in one place = 1 in next', { size: 18, fill: '#1e293b' }),
-
-    '<rect x="12" y="202" width="376" height="86" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
-    T(200, 226, 'Thứ tự trên tia số: ℕ và ℕ*', 'Order on ray: ℕ and ℕ*', { size: 18, weight: 700, fill: '#92400e' }),
-    T(200, 264, 'a < b nằm trái; 0 ∈ ℕ, 0 ∉ ℕ*', 'a < b left; 0 ∈ ℕ, 0 ∉ ℕ*', { size: 18, fill: '#1e293b' })
-  ].join(''), 300);
+  /* Summary: four rows, a small drawing and a short label. */
+  function row(i, icon, vi, en, fill, stroke, ink) { return box(10, 10 + i * 78, 380, 68, fill, stroke, 12) + icon + T(244, 38 + i * 78, vi, en, ink); }
+  var picSummary = card(
+    row(0, '<ellipse cx="54" cy="44" rx="32" ry="24" fill="#ffffff" stroke="#2563eb" stroke-width="2"/><circle cx="44" cy="44" r="6" fill="#2563eb"/><circle cx="64" cy="44" r="6" fill="#2563eb"/><circle cx="96" cy="44" r="6" fill="#dc2626"/>', 'Tập hợp: ∈ hoặc ∉', 'Sets: ∈ or ∉', '#eff6ff', '#2563eb', BLUE) +
+    row(1, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (k) { return grid(24 + (k % 4) * 13, 104 + Math.floor(k / 4) * 13, 1, 1, 8, '#fef3c7', '#b45309'); }).join('') + root.KL.svg.arrow(78, 119, 90, 119, '#64748b', 2) + grid(98, 97, 1, 10, 5, '#d1fae5', '#0f766e'), '10 đơn vị = 1 chục', '10 ones = 1 ten', '#ecfdf5', '#0f766e', TEAL) +
+    row(2, '<circle cx="62" cy="200" r="26" fill="#ffffff" stroke="#b45309" stroke-width="3"/>' + line(62, 200, 62, 184, INK, 2.5) + line(62, 200, 50, 200, '#dc2626', 4), 'Số La Mã 1–30', 'Roman numerals 1–30', '#fffbeb', '#b45309', BROWN) +
+    row(3, line(24, 278, 82, 278, INK, 3) + '<polygon points="82,270 96,278 82,286" fill="' + INK + '"/><circle cx="34" cy="278" r="6" fill="#0f766e"/><circle cx="66" cy="278" r="6" fill="#0f766e"/>', 'Tia số: trái < phải', 'Ray: left < right', '#f8fafc', '#475569', INK), 326);
 
   root.KL.registerLesson({
     id: 'm6-sets',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: {
-      vi: 'Cùng ba chữ số 0, 2, 5: vì sao trong tập hợp {0; 2; 5} thứ tự không quan trọng, còn khi viết số 205 và 502 lại khác hẳn nhau?',
-      en: 'Same digits 0, 2, 5: why does order not matter in set {0; 2; 5}, yet 205 and 502 have totally different values?'
+      vi: 'Cùng ba chữ số 0, 2, 5: đổi chỗ trong tập hợp thì không sao, vì sao đổi chỗ trong một số thì 205 thành 502?',
+      en: 'The same digits 0, 2, 5: swapping them in a set changes nothing, so why does swapping them in a number turn 205 into 502?'
     },
     terms: [
       { vi: 'tập hợp', en: 'set' },
@@ -179,52 +140,49 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Từ cùng một tập hợp ba thẻ chữ số {0; 2; 5}, Minh xếp thành số 205, còn Nam đổi chỗ hai thẻ để xếp thành số 502.',
-          en: 'From the same set of three digit cards {0; 2; 5}, Minh forms 205 while Nam swaps two cards to form 502.'
+          vi: 'Từ cùng tập hợp ba thẻ chữ số {0; 2; 5}, Minh xếp thành số 205. Nam đổi chỗ hai thẻ và được số 502.',
+          en: 'From the same set of three digit cards {0; 2; 5}, Minh makes 205. Nam swaps two cards and gets 502.'
         },
         prompt: {
-          vi: 'Cùng gồm đúng ba chữ số 0, 2, 5, vì sao 502 lại lớn hơn 205 tới 297 đơn vị?',
-          en: 'Using the exact same digits 0, 2, 5, why is 502 larger than 205 by 297?'
+          vi: 'Vẫn ba chữ số 0, 2, 5, vì sao 502 lớn hơn 205 tới 297 đơn vị?',
+          en: 'The digits are still 0, 2, 5, so why is 502 larger than 205 by as much as 297?'
         },
         figure: {
           svg: picHook,
-          alt: {
-            vi: 'So sánh hai số 205 và 502 tạo từ cùng tập thẻ chữ số {0; 2; 5}',
-            en: 'Comparing 205 and 502 formed from the same digit card set {0; 2; 5}'
-          }
+          alt: { vi: 'Hai khay cùng ba thẻ chữ số: một khay xếp 205, một khay xếp 502', en: 'Two trays with the same three digit cards: one shows 205, the other 502' }
         },
         options: [
-          { text: { vi: 'Vì trong hệ thập phân, mỗi vị trí (hàng) quyết định giá trị gấp 10 lần hàng bên phải', en: 'Because in the decimal system, each place gives 10 times the value of the place to its right' } },
-          { text: { vi: 'Vì số 502 có nhiều chữ số hơn số 205 nên giá trị lớn hơn', en: 'Because 502 has more digits than 205, making its value larger' } },
-          { text: { vi: 'Vì tập hợp {5; 0; 2} có tổng các phần tử lớn hơn tập hợp {2; 0; 5}', en: 'Because set {5; 0; 2} has a larger sum of elements than set {2; 0; 5}' } }
+          { text: { vi: 'Chữ số đứng bên trái đáng giá hơn', en: 'A digit further left is worth more' } },
+          { text: { vi: 'Các chữ số của 502 có tổng lớn hơn', en: 'The digits of 502 have a larger sum' } },
+          { text: { vi: 'Tập hợp {5; 0; 2} lớn hơn {2; 0; 5}', en: 'The set {5; 0; 2} is larger than {2; 0; 5}' } }
         ],
         answer: 0,
         reveal: {
-          vi: 'Đúng rồi! Trong tập hợp, thứ tự viết không đổi bản chất ({2; 0; 5} = {5; 0; 2}). Nhưng trong hệ thập phân, chữ số 5 ở hàng trăm có giá trị 500, còn ở hàng đơn vị chỉ là 5!',
-          en: 'Exactly! In a set, order does not matter ({2; 0; 5} = {5; 0; 2}). In the decimal system, digit 5 in the hundreds place is worth 500, not 5!'
+          vi: 'Chữ số 5 ở hàng trăm đáng giá 500, ở hàng đơn vị chỉ đáng giá 5. Tập hợp thì khác: {2; 0; 5} và {5; 0; 2} là một, vì thứ tự viết không quan trọng.',
+          en: 'The digit 5 is worth 500 in the hundreds place but only 5 in the ones place. A set is different: {2; 0; 5} and {5; 0; 2} are the same set, because the order of writing does not matter.'
         }
       },
 
       explore: {
         intro: {
-          vi: 'Chạm vào từng cột hàng để đọc giá trị của chữ số trong hệ thập phân, đổi thử chữ số, rồi chuyển sang thẻ Số La Mã để xem cách viết từ 1 đến 30.',
-          en: 'Click each place column to inspect its decimal value, adjust digits, then switch to Roman Numerals to explore 1 to 30.'
+          vi: 'Ở cả ba mục, con đoán trước rồi máy mới cho xem kết quả. Mỗi số chỉ tính lần đoán đầu.',
+          en: 'In all three tabs you predict first, then the result appears. Only your first try on each number counts.'
         },
         widget: 'm6-sets/place-value',
         tasks: [
           {
             id: 'inspect',
-            text: { vi: 'Chạm vào một cột hàng bất kì (ví dụ hàng trăm hoặc hàng nghìn) để xem giá trị chữ số.', en: 'Click any place column (such as hundreds or thousands) to inspect its digit value.' },
+            text: { vi: 'Mục 1: đoán đúng ngay lần đầu giá trị của chữ số viền đỏ, ở 2 số khác nhau.', en: 'Tab 1: get the value of the red-framed digit right on the first try, for 2 different numbers.' },
             auto: true
           },
           {
             id: 'change-digit',
-            text: { vi: 'Tăng hoặc giảm một chữ số để thấy tổng phân tích tự cập nhật theo từng hàng.', en: 'Increase or decrease a digit to watch the expanded sum update by place.' },
+            text: { vi: 'Mục 2: thêm 1 đơn vị, 1 chục hoặc 1 trăm. Đoán đúng ngay lần đầu số mới, ở 2 số khác nhau.', en: 'Tab 2: add 1 one, 1 ten or 1 hundred. Get the new number right on the first try, for 2 different numbers.' },
             auto: true
           },
           {
             id: 'roman',
-            text: { vi: 'Mở mục Số La Mã và kéo đến số 14 (XIV) hoặc 19 (XIX) để thấy quy tắc cụm IV, IX.', en: 'Open Roman Numerals and slide to 14 (XIV) or 19 (XIX) to see the IV, IX rule.' },
+            text: { vi: 'Mục 3: đoán đúng ngay lần đầu cách viết bằng số La Mã, ở 2 số khác nhau.', en: 'Tab 3: get the Roman numeral right on the first try, for 2 different numbers.' },
             auto: true
           }
         ]
@@ -236,36 +194,24 @@
             type: 'chain',
             items: [
               {
-                text: {
-                  vi: 'Tập hợp viết bằng chữ in hoa, phần tử trong {…} cách bằng dấu chấm phẩy; dùng ∈, ∉.',
-                  en: 'Sets use capital letters with elements inside {…} separated by semicolons; use ∈ and ∉.'
-                },
-                svg: picSets,
-                alt: { vi: 'Minh hoạ tập hợp P = {0; 1; 2; 3; 4; 5} với 3 thuộc P và 7 không thuộc P', en: 'Set P = {0; 1; 2; 3; 4; 5} showing 3 ∈ P and 7 ∉ P' }
+                text: { vi: 'Đặt tên tập hợp bằng chữ in hoa. Viết các phần tử trong dấu { }, cách nhau bởi dấu chấm phẩy.', en: 'Name a set with a capital letter. Write its elements inside { }, separated by semicolons.' },
+                svg: picList,
+                alt: { vi: 'Vòng tròn tên H chứa bốn thẻ số 11, 12, 13, 14', en: 'A ring named H holding the four tokens 11, 12, 13, 14' }
               },
               {
-                text: {
-                  vi: 'Trong hệ thập phân, cứ 10 đơn vị ở một hàng bằng 1 đơn vị ở hàng liền trước bên trái.',
-                  en: 'In the decimal system, 10 units in one place equal 1 unit in the place immediately to its left.'
-                },
-                svg: picPlaceValue,
-                alt: { vi: 'Bảng giá trị hàng của số 4 508 trong hệ thập phân', en: 'Decimal place-value table for 4 508' }
+                text: { vi: 'Số 12 nằm trong H: 12 ∈ H, đọc là “12 thuộc H”. Số 15 nằm ngoài: 15 ∉ H, “không thuộc”.', en: '12 is inside H: 12 ∈ H, read “12 belongs to H”. 15 is outside: 15 ∉ H, “does not belong”.' },
+                svg: picIn,
+                alt: { vi: 'Thẻ 12 ở trong vòng H, thẻ 15 ở ngoài vòng', en: 'Token 12 is inside the ring H, token 15 is outside' }
               },
               {
-                text: {
-                  vi: 'Số La Mã 1–30 ghép từ I, V, X cùng IV, IX; không có số 0.',
-                  en: 'Roman numerals 1 to 30 combine I (1), V (5), X (10) plus IV (4), IX (9); there is no zero.'
-                },
-                svg: picRoman,
-                alt: { vi: 'Các kí hiệu số La Mã I, V, X, IV, IX và ví dụ XIV, XIX', en: 'Roman numeral symbols I, V, X, IV, IX and examples XIV, XIX' }
+                text: { vi: 'Các số 0; 1; 2; 3; … tạo thành tập hợp số tự nhiên ℕ. Bỏ số 0 ra thì được ℕ*.', en: 'The numbers 0; 1; 2; 3; … form the set of natural numbers ℕ. Take out 0 and you get ℕ*.' },
+                svg: picN,
+                alt: { vi: 'Kệ ℕ có các thẻ 0, 1, 2, 3 và tiếp nữa; kệ ℕ* bắt đầu từ thẻ 1', en: 'Shelf ℕ holds tokens 0, 1, 2, 3 and so on; shelf ℕ* starts at token 1' }
               },
               {
-                text: {
-                  vi: 'Trên tia số gốc O, số nhỏ hơn nằm bên trái. Tập ℕ gồm cả 0, còn ℕ* bỏ 0.',
-                  en: 'On ray O, smaller numbers lie left. ℕ includes 0, while ℕ* excludes 0.'
-                },
-                svg: picNumberLine,
-                alt: { vi: 'Tia số tự nhiên gốc O minh hoạ thứ tự và sự khác nhau giữa N và N sao', en: 'Natural number ray from O showing order and difference between ℕ and ℕ*' }
+                text: { vi: 'Thay vì liệt kê, có thể nêu dấu hiệu đặc trưng của các phần tử. Dấu gạch đứng đọc là “sao cho”.', en: 'Instead of listing, you can state what all the elements have in common. The vertical bar is read “such that”.' },
+                svg: picRule,
+                alt: { vi: 'Trên tia số, các số 11, 12, 13, 14 nằm giữa hai vạch chắn 10 và 15', en: 'On the number ray, 11, 12, 13, 14 lie between the two gates 10 and 15' }
               }
             ]
           },
@@ -273,9 +219,29 @@
             type: 'callout',
             kind: 'warning',
             text: {
-              vi: 'Ba lỗi hay gặp: (1) viết lặp phần tử trong tập hợp; (2) nhầm 0 ∈ ℕ* (sai, 0 chỉ thuộc ℕ); (3) viết bốn chữ I liền nhau như IIII thay vì IV.',
-              en: 'Three common traps: (1) repeating an element in a set; (2) thinking 0 ∈ ℕ* (false, 0 is only in ℕ); (3) writing four I’s like IIII instead of IV.'
+              vi: 'Lỗi hay gặp: viết lặp một phần tử. Tập hợp các chữ cái trong từ “NGANG” là {N; G; A}, dù N và G đều xuất hiện hai lần.',
+              en: 'Common trap: writing an element twice. The set of letters in the Vietnamese word “NGANG” is {N; G; A}, even though N and G both appear twice.'
             }
+          },
+          {
+            type: 'chain',
+            items: [
+              {
+                text: { vi: 'Trong hệ thập phân, cứ 10 đơn vị ở một hàng thì bằng 1 đơn vị ở hàng liền trước, bên trái nó.', en: 'In the decimal system, 10 units in one place make 1 unit in the next place to the left.' },
+                svg: picTen,
+                alt: { vi: 'Mười ô ghép thành một thanh, mười thanh ghép thành một tấm; 444 = 400 + 40 + 4', en: 'Ten squares make a rod, ten rods make a plate; 444 = 400 + 40 + 4' }
+              },
+              {
+                text: { vi: 'Số La Mã từ 1 đến 30 ghép từ năm phần: I, V, X, IV, IX. Số La Mã không có số 0.', en: 'Roman numerals from 1 to 30 are built from five parts: I, V, X, IV, IX. There is no Roman zero.' },
+                svg: picRoman,
+                alt: { vi: 'Đồng hồ số La Mã và năm thẻ I = 1, V = 5, X = 10, IV = 4, IX = 9', en: 'A clock with Roman numerals and five tiles I = 1, V = 5, X = 10, IV = 4, IX = 9' }
+              },
+              {
+                text: { vi: 'Trên tia số gốc O, số nằm bên trái nhỏ hơn số nằm bên phải.', en: 'On the number ray from O, a number on the left is smaller than a number on the right.' },
+                svg: picRay,
+                alt: { vi: 'Tia số gốc O có các vạch từ 0 đến 5; điểm 2 ở bên trái điểm 5', en: 'The number ray from O with marks 0 to 5; point 2 is to the left of point 5' }
+              }
+            ]
           },
           {
             type: 'check',
@@ -284,26 +250,26 @@
               type: 'mcq',
               kind: 'explain',
               prompt: {
-                vi: 'Khẳng định nào sau đây là đúng về số 0 trong hai tập hợp ℕ và ℕ*?',
-                en: 'Which statement is true about 0 in the sets ℕ and ℕ*?'
+                vi: 'Mỗi ngày lớp 6B ghi lại số bạn vắng mặt. Hôm nay cả lớp đi học đủ. Số ghi hôm nay thuộc tập hợp nào?',
+                en: 'Every day class 6B writes down how many students are absent. Today everyone came. Which set does today’s number belong to?'
               },
               explain: {
-                vi: 'Tập hợp số tự nhiên ℕ = {0; 1; 2; ...} có số 0, còn tập hợp số tự nhiên khác 0 là ℕ* = {1; 2; 3; ...} không có số 0.',
-                en: 'The natural numbers ℕ = {0; 1; 2; ...} include 0, whereas nonzero natural numbers ℕ* = {1; 2; 3; ...} exclude 0.'
+                vi: 'Đi học đủ nghĩa là vắng 0 bạn. Số 0 thuộc ℕ, nhưng đã bị bỏ ra khỏi ℕ*.',
+                en: 'Everyone came, so 0 students are absent. 0 belongs to ℕ, but it was taken out of ℕ*.'
               },
               options: [
                 {
-                  text: { vi: '0 ∈ ℕ và 0 ∈ ℕ*', en: '0 ∈ ℕ and 0 ∈ ℕ*' },
-                  feedback: { vi: 'Kí hiệu dấu sao ở ℕ* dùng để loại số 0 ra khỏi tập hợp số tự nhiên.', en: 'The asterisk in ℕ* specifically excludes 0 from the natural numbers.' }
+                  text: { vi: 'Thuộc cả ℕ và ℕ*', en: 'Both ℕ and ℕ*' },
+                  feedback: { vi: 'Con viết ra số bạn vắng hôm nay, rồi tìm số đó trên từng kệ ℕ và ℕ*.', en: 'Write down how many are absent today, then look for that number on each shelf, ℕ and ℕ*.' }
                 },
                 {
-                  text: { vi: '0 ∈ ℕ nhưng 0 ∉ ℕ*', en: '0 ∈ ℕ but 0 ∉ ℕ*' },
+                  text: { vi: 'Thuộc ℕ, không thuộc ℕ*', en: 'In ℕ, but not in ℕ*' },
                   correct: true,
-                  feedback: { vi: 'Chuẩn xác! Số 0 là số tự nhiên nhỏ nhất nên 0 ∈ ℕ, còn ℕ* bắt đầu từ 1.', en: 'Exact! 0 is the smallest natural number so 0 ∈ ℕ, while ℕ* starts at 1.' }
+                  feedback: { vi: 'Đúng rồi! Hôm nay vắng 0 bạn, và số 0 chỉ có trong ℕ.', en: 'Right! 0 students are absent today, and 0 is only in ℕ.' }
                 },
                 {
-                  text: { vi: '0 ∉ ℕ và 0 ∉ ℕ*', en: '0 ∉ ℕ and 0 ∉ ℕ*' },
-                  feedback: { vi: 'Trong Toán 6 Kết nối tri thức, 0 là phần tử đầu tiên của tập hợp ℕ.', en: 'In this curriculum, 0 is the first element of ℕ.' }
+                  text: { vi: 'Không thuộc ℕ, không thuộc ℕ*', en: 'In neither ℕ nor ℕ*' },
+                  feedback: { vi: 'Không vắng bạn nào thì vẫn ghi được một số. Con nghĩ xem đó là số mấy.', en: 'Even when nobody is absent there is a number to write. Which one is it?' }
                 }
               ]
             }
@@ -314,36 +280,41 @@
       summary: {
         figure: {
           svg: picSummary,
-          alt: { vi: 'Tóm tắt tập hợp, hệ thập phân, số La Mã và thứ tự số tự nhiên', en: 'Summary of sets, decimal places, Roman numerals, and order' }
+          alt: { vi: 'Tóm tắt: tập hợp, hệ thập phân, số La Mã và tia số', en: 'Summary: sets, the decimal system, Roman numerals and the number ray' }
         },
         keyPoints: [
           {
-            text: { vi: 'Mỗi phần tử chỉ liệt kê một lần; dùng ∈ và ∉.', en: 'List each set element once; use ∈ and ∉.' },
-            svg: picSets,
-            alt: { vi: 'Kí hiệu tập hợp', en: 'Set notation' }
+            text: { vi: 'Mỗi phần tử của tập hợp chỉ viết một lần.', en: 'Write each element of a set only once.' },
+            svg: picIn,
+            alt: { vi: 'Vòng H chứa 11, 12, 13, 14; số 15 ở ngoài', en: 'Ring H holds 11, 12, 13, 14; 15 is outside' }
           },
           {
-            text: { vi: 'Giá trị mỗi chữ số phụ thuộc hàng của nó trong hệ thập phân.', en: 'Each digit’s value depends on its decimal place.' },
-            svg: picPlaceValue,
-            alt: { vi: 'Hệ thập phân', en: 'Decimal place value' }
+            text: { vi: 'ℕ có số 0, còn ℕ* thì không.', en: 'ℕ contains 0, but ℕ* does not.' },
+            svg: picN,
+            alt: { vi: 'Kệ ℕ có thẻ 0, kệ ℕ* bắt đầu từ 1', en: 'Shelf ℕ has token 0, shelf ℕ* starts at 1' }
           },
           {
-            text: { vi: 'Số La Mã 1–30 dùng I, V, X, IV, IX và không có 0.', en: 'Roman numerals 1–30 use I, V, X, IV, IX with no zero.' },
+            text: { vi: 'Một chữ số đáng giá bao nhiêu là tuỳ hàng nó đứng.', en: 'What a digit is worth depends on its place.' },
+            svg: picTen,
+            alt: { vi: 'Ô, thanh 10 ô và tấm 100 ô', en: 'A square, a rod of 10 and a plate of 100' }
+          },
+          {
+            text: { vi: 'Số La Mã 1–30 ghép từ I, V, X, IV, IX.', en: 'Roman numerals 1–30 are built from I, V, X, IV, IX.' },
             svg: picRoman,
-            alt: { vi: 'Số La Mã', en: 'Roman numerals' }
+            alt: { vi: 'Đồng hồ và các thẻ số La Mã', en: 'A clock and Roman numeral tiles' }
           },
           {
-            text: { vi: 'Số nhỏ hơn nằm bên trái; 0 ∈ ℕ, 0 ∉ ℕ*.', en: 'Smaller numbers lie left; 0 ∈ ℕ, 0 ∉ ℕ*.' },
-            svg: picNumberLine,
-            alt: { vi: 'Tia số tự nhiên', en: 'Natural number ray' }
+            text: { vi: 'Trên tia số, số nhỏ hơn nằm bên trái.', en: 'On the number ray, the smaller number is on the left.' },
+            svg: picRay,
+            alt: { vi: 'Tia số từ 0 đến 5', en: 'The number ray from 0 to 5' }
           }
         ],
         links: [
           {
             lesson: 'm6-powers',
             note: {
-              vi: 'Giá trị các hàng 10, 100, 1 000 trong hệ thập phân chính là các luỹ thừa của 10 (10¹, 10², 10³).',
-              en: 'Decimal place values 10, 100, 1 000 are powers of 10 (10¹, 10², 10³).'
+              vi: 'Giá trị các hàng 10, 100, 1 000 chính là các luỹ thừa của 10.',
+              en: 'The place values 10, 100, 1 000 are the powers of 10.'
             }
           }
         ]
@@ -356,26 +327,26 @@
             type: 'mcq',
             kind: 'explain',
             prompt: {
-              vi: 'Cho tập hợp A = {x ∈ ℕ | 3 < x ≤ 7}. Cách viết tập hợp A bằng cách liệt kê phần tử nào sau đây là đúng?',
-              en: 'Given set A = {x ∈ ℕ | 3 < x ≤ 7}, which listing of elements is correct?'
+              vi: 'Cho tập hợp A = {x ∈ ℕ | 3 < x ≤ 7}. Liệt kê các phần tử của A thế nào là đúng?',
+              en: 'Given the set A = {x ∈ ℕ | 3 < x ≤ 7}, which list of its elements is correct?'
             },
             explain: {
-              vi: 'Vì 3 < x nên không lấy số 3; vì x ≤ 7 nên lấy cả số 7. Vậy A = {4; 5; 6; 7}.',
-              en: 'Because 3 < x, exclude 3; because x ≤ 7, include 7. Thus A = {4; 5; 6; 7}.'
+              vi: '3 < x nên không lấy số 3. x ≤ 7 nên lấy cả số 7. Vậy A = {4; 5; 6; 7}.',
+              en: '3 < x, so 3 is left out. x ≤ 7, so 7 is included. Hence A = {4; 5; 6; 7}.'
             },
             options: [
               {
                 text: { vi: 'A = {3; 4; 5; 6; 7}', en: 'A = {3; 4; 5; 6; 7}' },
-                feedback: { vi: 'Dấu < chặt ở 3 < x nghĩa là x phải lớn hơn hẳn 3, không lấy 3.', en: 'The strict < in 3 < x excludes 3.' }
+                feedback: { vi: 'Con xem lại 3 < x: số 3 có lớn hơn chính nó không?', en: 'Look at 3 < x again: is 3 greater than itself?' }
               },
               {
                 text: { vi: 'A = {4; 5; 6; 7}', en: 'A = {4; 5; 6; 7}' },
                 correct: true,
-                feedback: { vi: 'Rất chính xác! Không lấy 3 nhưng lấy 7 nhờ dấu ≤.', en: 'Very accurate! Exclude 3 and include 7 because of ≤.' }
+                feedback: { vi: 'Đúng rồi! Dấu < bỏ số 3, dấu ≤ giữ số 7.', en: 'Right! The sign < drops 3, the sign ≤ keeps 7.' }
               },
               {
                 text: { vi: 'A = {4; 5; 6}', en: 'A = {4; 5; 6}' },
-                feedback: { vi: 'Dấu ≤ (nhỏ hơn hoặc bằng) ở x ≤ 7 cho phép lấy cả số 7.', en: 'The ≤ symbol in x ≤ 7 includes 7.' }
+                feedback: { vi: 'Con xem lại dấu ≤: đọc là “nhỏ hơn hoặc bằng”.', en: 'Look at the sign ≤ again: it reads “less than or equal to”.' }
               }
             ]
           },
@@ -384,26 +355,26 @@
             type: 'mcq',
             kind: 'find-error',
             prompt: {
-              vi: 'Lan viết số 24 bằng số La Mã là XXIIII vì nghĩ 24 = 10 + 10 + 1 + 1 + 1 + 1. Lan đã vi phạm quy tắc nào?',
-              en: 'Lan wrote 24 in Roman numerals as XXIIII, thinking 24 = 10 + 10 + 1 + 1 + 1 + 1. Which rule did Lan break?'
+              vi: 'Lan viết số 24 bằng số La Mã là XXIIII và bị cô giáo gạch. Cách nào sửa đúng?',
+              en: 'Lan wrote 24 in Roman numerals as XXIIII and the teacher crossed it out. Which correction is right?'
             },
             explain: {
-              vi: 'Trong hệ số La Mã, không viết bốn chữ I liền nhau; số 4 được viết là cụm IV nên 24 viết đúng là XXIV.',
-              en: 'In Roman numerals, four I’s are never written in a row; 4 is written as IV, so 24 is XXIV.'
+              vi: '24 gồm 2 chục và 4 đơn vị: phần chục viết trước, còn 4 viết là IV. Ghép lại được XXIV. Chữ I không viết quá ba lần liền nhau.',
+              en: '24 is 2 tens and 4 ones: the tens come first, and 4 is written IV. Together: XXIV. The letter I is never written more than three times in a row.'
             },
             options: [
               {
-                text: { vi: 'Không được viết chữ X hai lần liền nhau', en: 'X cannot be written twice in a row' },
-                feedback: { vi: 'Chữ X được phép lặp tối đa ba lần (X = 10, XX = 20, XXX = 30).', en: 'X can repeat up to three times (X = 10, XX = 20, XXX = 30).' }
+                text: { vi: 'XXVI', en: 'XXVI' },
+                feedback: { vi: 'Phần cuối VI là 5 + 1. Con so với 4.', en: 'The ending VI is 5 + 1. Compare it with 4.' }
               },
               {
-                text: { vi: 'Không viết IIII cho số 4 mà phải dùng cụm IV, nên đúng là XXIV', en: 'Do not write IIII for 4; use IV, so 24 is XXIV' },
+                text: { vi: 'XXIV', en: 'XXIV' },
                 correct: true,
-                feedback: { vi: 'Bắt lỗi chuẩn! Số 4 luôn viết là IV, vì vậy 24 = XX + IV = XXIV.', en: 'Great catch! 4 is always IV, so 24 = XX + IV = XXIV.' }
+                feedback: { vi: 'Đúng rồi! Bốn chữ I được thay bằng cụm IV.', en: 'Right! The four I’s are replaced by the pair IV.' }
               },
               {
-                text: { vi: 'Số 24 phải viết là XXVI vì 20 cộng 4', en: '24 must be written XXVI for 20 plus 4' },
-                feedback: { vi: 'VI có giá trị 5 + 1 = 6, nên XXVI là 26 chứ không phải 24.', en: 'VI equals 5 + 1 = 6, so XXVI is 26, not 24.' }
+                text: { vi: 'IVXX', en: 'IVXX' },
+                feedback: { vi: 'Con xem lại thứ tự: phần chục phải đứng trước phần đơn vị.', en: 'Check the order: the tens must stand before the ones.' }
               }
             ]
           },
@@ -412,26 +383,26 @@
             type: 'mcq',
             kind: 'compute',
             prompt: {
-              vi: 'Trong số tự nhiên 27 405, chữ số 7 nằm ở hàng nào và có giá trị bằng bao nhiêu?',
-              en: 'In the natural number 27 405, what place is digit 7 in and what is its value?'
+              vi: 'Đồng hồ xe buýt chỉ 27 405 km (giả sử). Khi chép vào sổ, bác tài ghi nhầm chữ số 7 thành 0. Số trong sổ thiếu bao nhiêu?',
+              en: 'A bus odometer shows 27 405 km (assumed). Copying it down, the driver writes 0 instead of the digit 7. How much is missing in the notebook?'
             },
             explain: {
-              vi: 'Đếm từ phải sang trái: 5 (đơn vị), 0 (chục), 4 (trăm), 7 (nghìn), 2 (chục nghìn). Vậy chữ số 7 ở hàng nghìn, giá trị 7 000.',
-              en: 'From right to left: 5 (ones), 0 (tens), 4 (hundreds), 7 (thousands), 2 (ten-thousands). Digit 7 is worth 7 000.'
+              vi: 'Đếm từ phải sang trái: đơn vị, chục, trăm, nghìn. Chữ số 7 ở hàng nghìn nên đáng giá 7 000. Ghi thành 0 là thiếu 7 000 km.',
+              en: 'From right to left: ones, tens, hundreds, thousands. The digit 7 is in the thousands place, so it is worth 7 000. Writing 0 loses 7 000 km.'
             },
             options: [
               {
-                text: { vi: 'Hàng trăm, giá trị 700', en: 'Hundreds place, value 700' },
-                feedback: { vi: 'Hàng trăm là chữ số 4; chữ số 7 đứng ngay bên trái hàng trăm.', en: 'Digit 4 is in the hundreds place; 7 sits one place left of it.' }
+                text: { vi: '7 km', en: '7 km' },
+                feedback: { vi: 'Con đếm từ phải sang trái xem chữ số 7 đứng ở hàng nào.', en: 'Count from right to left: which place is the digit 7 in?' }
               },
               {
-                text: { vi: 'Hàng nghìn, giá trị 7 000', en: 'Thousands place, value 7 000' },
+                text: { vi: '7 000 km', en: '7 000 km' },
                 correct: true,
-                feedback: { vi: 'Đúng rồi! 27 405 = 20 000 + 7 000 + 400 + 5.', en: 'Right! 27 405 = 20 000 + 7 000 + 400 + 5.' }
+                feedback: { vi: 'Đúng rồi! Sổ ghi 20 405 km, còn đồng hồ chỉ 27 405 km.', en: 'Right! The notebook says 20 405 km, the odometer 27 405 km.' }
               },
               {
-                text: { vi: 'Hàng chục nghìn, giá trị 70 000', en: 'Ten-thousands place, value 70 000' },
-                feedback: { vi: 'Hàng chục nghìn là chữ số 2 (giá trị 20 000), không phải chữ số 7.', en: 'Digit 2 is in the ten-thousands place (20 000), not 7.' }
+                text: { vi: '70 000 km', en: '70 000 km' },
+                feedback: { vi: 'Con đếm lại: chữ số đứng đầu là 2, chữ số 7 đứng ngay sau nó.', en: 'Count again: the first digit is 2, and 7 comes right after it.' }
               }
             ]
           },
@@ -440,26 +411,26 @@
             type: 'mcq',
             kind: 'what-if',
             prompt: {
-              vi: 'Cho số 3 418. Nếu đổi chỗ hai chữ số 3 và 8 cho nhau, số mới thay đổi như thế nào so với số ban đầu?',
-              en: 'Given 3 418, if digits 3 and 8 swap places, how does the new number change compared to the original?'
+              vi: 'Bảng đếm khách đang hiện 3 418 (giả sử). Người trực tăng chữ số hàng nghìn thêm 5, rồi giảm chữ số hàng đơn vị đi 5. Số trên bảng thay đổi thế nào?',
+              en: 'A visitor counter shows 3 418 (assumed). The keeper raises the thousands digit by 5, then lowers the ones digit by 5. How does the number change?'
             },
             explain: {
-              vi: 'Đổi chỗ 3 và 8 được 8 413. Hiệu hai số là 8 413 − 3 418 = 4 995, nên số mới tăng thêm 4 995 đơn vị.',
-              en: 'Swapping 3 and 8 gives 8 413. Since 8 413 − 3 418 = 4 995, the new number increases by 4 995.'
+              vi: 'Tăng 5 nghìn rồi giảm 5 đơn vị: 5 000 − 5 = 4 995. Thử lại: số mới là 8 413, và 8 413 − 3 418 = 4 995.',
+              en: 'Up by 5 thousands, then down by 5 ones: 5 000 − 5 = 4 995. Check: the new number is 8 413, and 8 413 − 3 418 = 4 995.'
             },
             options: [
               {
-                text: { vi: 'Tăng thêm 5 000 đơn vị', en: 'Increases by 5 000' },
-                feedback: { vi: 'Hàng nghìn tăng 5 000 (từ 3 000 lên 8 000), nhưng hàng đơn vị lại giảm đi 5 (từ 8 xuống 3)!', en: 'Thousands rise by 5 000, but ones drop by 5 (from 8 to 3)!' }
+                text: { vi: 'Tăng thêm 5 000', en: 'It goes up by 5 000' },
+                feedback: { vi: 'Con mới tính hàng nghìn. Hàng đơn vị cũng đổi nữa.', en: 'You only counted the thousands. The ones changed too.' }
               },
               {
-                text: { vi: 'Tăng thêm 4 995 đơn vị', en: 'Increases by 4 995' },
+                text: { vi: 'Tăng thêm 4 995', en: 'It goes up by 4 995' },
                 correct: true,
-                feedback: { vi: 'Tính nhẩm quá sắc! Hàng nghìn tăng 5 000, hàng đơn vị giảm 5 nên tổng tăng 4 995.', en: 'Sharp mental math! +5 000 in thousands and −5 in ones gives +4 995.' }
+                feedback: { vi: 'Đúng rồi! Tăng 5 nghìn nhưng chỉ giảm 5 đơn vị.', en: 'Right! Up by 5 thousands, but down by only 5 ones.' }
               },
               {
-                text: { vi: 'Không đổi vì tổng các chữ số vẫn bằng 16', en: 'Unchanged because the digit sum is still 16' },
-                feedback: { vi: 'Tổng chữ số giữ nguyên, nhưng giá trị vị trí đã đổi hẳn từ 3 418 thành 8 413.', en: 'The digit sum stays 16, yet place values jump from 3 418 to 8 413.' }
+                text: { vi: 'Vẫn giữ nguyên', en: 'It stays the same' },
+                feedback: { vi: 'Con so hai lần đổi: một lần ở hàng nghìn, một lần ở hàng đơn vị. Chúng có bằng nhau không?', en: 'Compare the two changes: one in the thousands place, one in the ones place. Are they equal?' }
               }
             ]
           },
@@ -468,26 +439,26 @@
             type: 'mcq',
             kind: 'explain',
             prompt: {
-              vi: 'Trên tia số tự nhiên, biết điểm a nằm bên trái điểm b, và điểm b nằm bên trái điểm c. Kết luận nào luôn đúng?',
-              en: 'On the natural number ray, point a lies left of b, and b lies left of c. Which conclusion always holds?'
+              vi: 'Trên tia số, điểm a nằm bên trái điểm b, điểm b nằm bên trái điểm c. Kết luận nào luôn đúng?',
+              en: 'On the number ray, point a is to the left of b, and b is to the left of c. Which conclusion is always true?'
             },
             explain: {
-              vi: 'Theo tính chất bắc cầu của thứ tự: a < b và b < c suy ra a < c, tức là điểm a nằm bên trái điểm c.',
-              en: 'By the transitive property of order, a < b and b < c imply a < c, so a lies to the left of c.'
+              vi: 'a < b và b < c thì a < c. Đó là tính chất bắc cầu của thứ tự.',
+              en: 'If a < b and b < c, then a < c. This is the transitive property of order.'
             },
             options: [
               {
                 text: { vi: 'a < c và b nằm giữa a và c', en: 'a < c and b lies between a and c' },
                 correct: true,
-                feedback: { vi: 'Chính xác! Đó chính là tính chất bắc cầu của thứ tự số tự nhiên.', en: 'Correct! That is the transitive property of natural number order.' }
+                feedback: { vi: 'Đúng rồi! Điểm a còn ở bên trái điểm c xa hơn cả điểm b.', en: 'Right! Point a is even further left of c than b is.' }
               },
               {
-                text: { vi: 'a, b, c chắc chắn là ba số tự nhiên liên tiếp', en: 'a, b, c must be three consecutive numbers' },
-                feedback: { vi: 'Chưa chắc liên tiếp — ví dụ a = 1, b = 4, c = 10 vẫn thoả mãn a < b < c.', en: 'Not necessarily consecutive — for example 1 < 4 < 10 also satisfies this.' }
+                text: { vi: 'a, b, c là ba số liên tiếp', en: 'a, b, c are three numbers in a row' },
+                feedback: { vi: 'Con thử a = 1, b = 4, c = 10 xem có đúng như đề không.', en: 'Try a = 1, b = 4, c = 10. Does that fit the question?' }
               },
               {
-                text: { vi: 'c < a vì tia số hướng sang phải', en: 'c < a because the ray points right' },
-                feedback: { vi: 'Càng sang phải số càng lớn, nên c ở bên phải nhất là số lớn nhất.', en: 'Numbers grow toward the right, so c on the far right is the largest.' }
+                text: { vi: 'c < a và b nằm giữa a và c', en: 'c < a and b lies between a and c' },
+                feedback: { vi: 'Con vẽ tia số, chấm ba điểm theo đề, rồi so lại a với c.', en: 'Draw a ray, mark the three points as described, then compare a and c again.' }
               }
             ]
           },
@@ -497,29 +468,29 @@
             kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: { vi: 'Biểu diễn số 5 307 bằng tổng các chữ số nhân với luỹ thừa của 10', en: 'Writing 5 307 using digits multiplied by powers of 10' }
+              alt: { vi: 'Thanh 10 ô; tấm 10² = 10 · 10 ô; khối 10³ = 10 · 10 · 10 ô', en: 'A rod of 10 squares; a plate of 10² = 10 · 10; a block of 10³ = 10 · 10 · 10' }
             },
             prompt: {
-              vi: 'Nối với bài Luỹ thừa: khi biểu diễn số 5 307 trong hệ thập phân bằng luỹ thừa của 10, cách viết nào sau đây đúng?',
-              en: 'Connecting to Powers: when writing 5 307 in decimal form with powers of 10, which expression is correct?'
+              vi: 'Hình cho thấy 10² và 10³ là gì. Tổng nào bằng số 5 307?',
+              en: 'The picture shows what 10² and 10³ mean. Which sum equals 5 307?'
             },
             explain: {
-              vi: '5 307 = 5 × 1 000 + 3 × 100 + 0 × 10 + 7 = 5 × 10³ + 3 × 10² + 7.',
-              en: '5 307 = 5 × 1 000 + 3 × 100 + 0 × 10 + 7 = 5 × 10³ + 3 × 10² + 7.'
+              vi: '10³ = 1 000 và 10² = 100. Số 5 307 có 5 nghìn, 3 trăm, 0 chục, 7 đơn vị nên bằng 5 · 10³ + 3 · 10² + 7.',
+              en: '10³ = 1 000 and 10² = 100. The number 5 307 has 5 thousands, 3 hundreds, 0 tens and 7 ones, so it equals 5 · 10³ + 3 · 10² + 7.'
             },
             options: [
               {
-                text: { vi: '5 × 10³ + 3 × 10² + 7', en: '5 × 10³ + 3 × 10² + 7' },
+                text: { vi: '5 · 10³ + 3 · 10² + 7', en: '5 · 10³ + 3 · 10² + 7' },
                 correct: true,
-                feedback: { vi: 'Tuyệt vời! 1 000 = 10³, 100 = 10², hàng chục bằng 0 nên bỏ qua 0 × 10¹.', en: 'Great! 1 000 = 10³, 100 = 10², and 0 tens drops out cleanly.' }
+                feedback: { vi: 'Đúng rồi! Hàng chục là 0 nên không cần viết.', en: 'Right! There are 0 tens, so that part is not written.' }
               },
               {
-                text: { vi: '5 × 10⁴ + 3 × 10³ + 7', en: '5 × 10⁴ + 3 × 10³ + 7' },
-                feedback: { vi: '10⁴ = 10 000 (hàng chục nghìn), còn chữ số 5 chỉ ở hàng nghìn (10³).', en: '10⁴ = 10 000 (ten-thousands), while 5 is in the thousands place (10³).' }
+                text: { vi: '5 · 10⁴ + 3 · 10³ + 7', en: '5 · 10⁴ + 3 · 10³ + 7' },
+                feedback: { vi: 'Con tính 10³ được bao nhiêu, rồi nhân với 3 để so.', en: 'Work out 10³, multiply it by 3 and compare.' }
               },
               {
-                text: { vi: '5 × 10³ + 3 × 10¹ + 7', en: '5 × 10³ + 3 × 10¹ + 7' },
-                feedback: { vi: '3 × 10¹ chỉ bằng 30, tạo thành số 5 037 chứ không phải 5 307.', en: '3 × 10¹ is only 30, giving 5 037 instead of 5 307.' }
+                text: { vi: '5 · 10³ + 3 · 10 + 7', en: '5 · 10³ + 3 · 10 + 7' },
+                feedback: { vi: '3 · 10 chỉ là 3 chục. Con xem chữ số 3 đứng ở hàng nào.', en: '3 · 10 is only 3 tens. Which place is the digit 3 in?' }
               }
             ]
           }
@@ -528,8 +499,8 @@
 
       apply: {
         intro: {
-          vi: 'Vận dụng tập hợp, hệ thập phân và số La Mã vào đọc mục lục sách và lịch hằng năm.',
-          en: 'Apply sets, decimal place value, and Roman numerals to book chapters and calendar months.'
+          vi: 'Con dùng số La Mã, tập hợp và hệ thập phân vào sách truyện, tờ lịch và thẻ chữ số.',
+          en: 'Use Roman numerals, sets and the decimal system with a storybook, a calendar and digit cards.'
         },
         questions: [
           {
@@ -537,26 +508,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Một cuốn truyện đánh số chương bằng số La Mã. Em đang đọc hết chương XIX thì chương kế tiếp mang số mấy và tương ứng chương thứ bao nhiêu?',
-              en: 'A storybook numbers its chapters in Roman numerals. After finishing chapter XIX, what is the next chapter numeral and number?'
+              vi: 'Một cuốn truyện đánh số chương bằng số La Mã. Con vừa đọc xong chương XIX. Chương tiếp theo ghi số nào?',
+              en: 'A storybook numbers its chapters in Roman numerals. You have just finished chapter XIX. What is written on the next chapter?'
             },
             explain: {
-              vi: 'XIX = 10 + 9 = 19. Số tự nhiên liền sau 19 là 20, viết bằng số La Mã là XX.',
-              en: 'XIX = 10 + 9 = 19. The next natural number is 20, written XX in Roman numerals.'
+              vi: 'XIX = 10 + 9 = 19. Số liền sau là 20, viết là XX.',
+              en: 'XIX = 10 + 9 = 19. The next number is 20, written XX.'
             },
             options: [
               {
-                text: { vi: 'Chương XX (chương 20)', en: 'Chapter XX (chapter 20)' },
+                text: { vi: 'Chương XX', en: 'Chapter XX' },
                 correct: true,
-                feedback: { vi: 'Chính xác! XIX là 19 nên liền sau là XX (20).', en: 'Correct! XIX is 19, so the next chapter is XX (20).' }
+                feedback: { vi: 'Đúng rồi! Sau 19 là 20.', en: 'Right! After 19 comes 20.' }
               },
               {
-                text: { vi: 'Chương XII (chương 12)', en: 'Chapter XII (chapter 12)' },
-                feedback: { vi: 'Em đã nhầm XIX (19) thành XI (11); chú ý chữ X đứng sau chữ I tạo cụm IX = 9.', en: 'You mistook XIX (19) for XI (11); IX at the end equals 9.' }
+                text: { vi: 'Chương XIXI', en: 'Chapter XIXI' },
+                feedback: { vi: 'Không thêm I vào sau cụm IX được. Con đổi XIX ra số thường trước.', en: 'You cannot add I after the pair IX. Turn XIX into an ordinary number first.' }
               },
               {
-                text: { vi: 'Chương XXII (chương 22)', en: 'Chapter XXII (chapter 22)' },
-                feedback: { vi: 'XXII là 22, nghĩa là đã nhảy qua hai chương 20 và 21.', en: 'XXII is 22, skipping chapters 20 and 21.' }
+                text: { vi: 'Chương XXI', en: 'Chapter XXI' },
+                feedback: { vi: 'Con đổi XIX và XXI ra số thường xem cách nhau mấy đơn vị.', en: 'Turn XIX and XXI into ordinary numbers. How far apart are they?' }
               }
             ]
           },
@@ -565,26 +536,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Gọi T là tập hợp các tháng trong năm dương lịch có đúng 30 ngày. Khẳng định nào sau đây đúng?',
-              en: 'Let T be the set of calendar months with exactly 30 days. Which statement is true?'
+              vi: 'Gọi T là tập hợp các tháng dương lịch có đúng 30 ngày. Khẳng định nào đúng?',
+              en: 'Let T be the set of calendar months that have exactly 30 days. Which statement is true?'
             },
             explain: {
-              vi: 'Các tháng có đúng 30 ngày là tháng 4, 6, 9, 11. Tháng 2 có 28 hoặc 29 ngày, còn tháng 7 có 31 ngày, nên tháng 9 ∈ T và tháng 7 ∉ T.',
-              en: 'Months with exactly 30 days are April (4), June (6), September (9), and November (11). Thus September ∈ T and July ∉ T.'
+              vi: 'T = {tháng 4; tháng 6; tháng 9; tháng 11}. Tháng 9 có trong T. Tháng 7 có 31 ngày nên không thuộc T.',
+              en: 'T = {April; June; September; November}. September is in T. July has 31 days, so it is not in T.'
             },
             options: [
               {
-                text: { vi: 'Tháng 2 ∈ T vì tháng 2 có ít hơn 31 ngày', en: 'February ∈ T because it has fewer than 31 days' },
-                feedback: { vi: 'Tập T đòi hỏi đúng 30 ngày; tháng 2 chỉ có 28 hoặc 29 ngày nên tháng 2 ∉ T.', en: 'Set T requires exactly 30 days; February has 28 or 29 days, so February ∉ T.' }
+                text: { vi: 'Tháng 2 ∈ T và tháng 7 ∉ T', en: 'February ∈ T and July ∉ T' },
+                feedback: { vi: 'Con xem lại tháng 2: tháng này có mấy ngày?', en: 'Check February again: how many days does it have?' }
               },
               {
                 text: { vi: 'Tháng 9 ∈ T và tháng 7 ∉ T', en: 'September ∈ T and July ∉ T' },
                 correct: true,
-                feedback: { vi: 'Chuẩn không cần chỉnh! T = {tháng 4; tháng 6; tháng 9; tháng 11}.', en: 'Spot on! T = {April; June; September; November}.' }
+                feedback: { vi: 'Đúng rồi! Cả hai kí hiệu đều dùng đúng.', en: 'Right! Both symbols are used correctly.' }
               },
               {
                 text: { vi: 'Tháng 4 ∈ T và tháng 8 ∈ T', en: 'April ∈ T and August ∈ T' },
-                feedback: { vi: 'Tháng 7 và tháng 8 là hai tháng liên tiếp đều có 31 ngày nên tháng 8 ∉ T.', en: 'Both July and August have 31 days, so August ∉ T.' }
+                feedback: { vi: 'Con xem lại tháng 8 trên tờ lịch: tháng này có mấy ngày?', en: 'Check August on a calendar: how many days does it have?' }
               }
             ]
           },
@@ -593,8 +564,8 @@
             type: 'open',
             kind: 'real-world',
             prompt: {
-              vi: 'Cho tập hợp bốn thẻ chữ số {0; 2; 5; 8}. Ghép cả bốn thẻ để tạo số tự nhiên có bốn chữ số khác nhau lớn nhất và nhỏ nhất. Em giải thích cách xếp nhé.',
-              en: 'Given four digit cards {0; 2; 5; 8}, arrange all four to make the largest and smallest 4-digit numbers. Explain your placement.'
+              vi: 'Cho tập hợp bốn thẻ chữ số {0; 2; 5; 8}. Dùng cả bốn thẻ, con xếp số có bốn chữ số lớn nhất và số có bốn chữ số nhỏ nhất. Vì sao con xếp như vậy?',
+              en: 'Given four digit cards {0; 2; 5; 8}, use all four to make the largest and the smallest four-digit number. Why did you arrange them that way?'
             },
             explain: {
               vi: 'Số lớn nhất xếp chữ số lớn nhất ở hàng cao nhất: 8 520. Số nhỏ nhất đặt chữ số khác 0 nhỏ nhất (2) ở hàng nghìn rồi xếp tăng dần: 2 058.',
