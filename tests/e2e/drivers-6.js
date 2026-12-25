@@ -371,12 +371,11 @@ D['m6-data'] = async function (page) {
 };
 
 D['p6-sun-solar-system'] = async function (page) {
-  // start: Kim, Thuỷ, Trái Đất, Hoả, Thổ, Mộc, … -> move Kim tinh down once and Thổ tinh down once
-  const down = (row) => page.locator(EX + '.p6ss-row').nth(row).locator('button').filter({ hasText: /Xuống/ }).click();
-  await down(0);
+  // start: Venus, Earth, Mercury, Saturn, Mars, Jupiter, Neptune, Uranus; up-3 moves the planet in place 3 up
+  await tap(page, '[data-role="up-3"]');
   await waitTask(page, 'try-move');
-  await down(4);
-  await byText(page, /Kiểm tra thứ tự/).click();
+  for (const n of [2, 5, 6, 8]) await tap(page, '[data-role="up-' + n + '"]');
+  await tap(page, '[data-role="check"]');
   await waitAll(page, 'p6-sun-solar-system', ['try-move', 'solve-order']);
 };
 
@@ -754,6 +753,43 @@ D['m6-decimals'] = async function (page) {
   await guess('n1', '-5');      // -4.6 to the nearest whole number
   await guess('n4', '-6.5');    // -6.53 to the nearest tenth
   await waitAll(page, 'm6-decimals', ['round-down', 'round-up', 'round-neg']);
+};
+
+D['b6-plants'] = async function (page) {
+  const go = async (sample, clue, group) => {
+    await tap(page, '[data-role="pick-' + sample + '"]');
+    await tap(page, '[data-role="trait-' + clue + '"]');
+    await tap(page, '[data-role="guess-' + group + '"]');
+  };
+  await go('bean', 'seedClosed', 'angiosperm');
+  await go('moss', 'sporePlain', 'fern');       // wrong group: not counted
+  await go('cycad', 'seedOpen', 'gymnosperm');
+  await waitTask(page, 'try-two');
+  await go('clover', 'sporeTubes', 'fern');
+  await go('moss', 'sporePlain', 'moss');       // open again after a new right answer
+  await waitAll(page, 'b6-plants', ['try-two', 'try-all']);
+};
+
+D['b6-animals'] = async function (page) {
+  const go = async (animal, clue, group) => {
+    await tap(page, '[data-role="pick-' + animal + '"]');
+    await tap(page, '[data-role="trait-' + clue + '"]');
+    await tap(page, '[data-role="guess-' + group + '"]');
+  };
+  await go('penguin', 'feathers', 'bird');
+  await go('seahorse', 'gills', 'reptile');   // wrong group: not counted
+  await go('crab', 'joints', 'arthropod');
+  await waitTask(page, 'try-two');
+  await go('seahorse', 'gills', 'fish');      // open again after a new right answer
+  await go('platypus', 'fur', 'mammal');
+  await waitAll(page, 'b6-animals', ['try-two', 'try-four']);
+};
+
+D['b6-biodiversity'] = async function (page) {
+  // each pair: which place has more kinds of plants (left, right, same), then why; only the first guess counts
+  const pairs = [['desert-rainforest', 'right', 'water'], ['desert-tundra', 'same', 'each'], ['iceland-srilanka', 'right', 'cold'], ['borneo-arabia', 'left', 'water']];
+  for (const [id, more, why] of pairs) for (const role of ['case-' + id, 'more-' + more, 'why-' + why]) await tap(page, '[data-role="' + role + '"]');
+  await waitAll(page, 'b6-biodiversity', ['compare-both', 'spot-water-role']);
 };
 
 module.exports = D;
