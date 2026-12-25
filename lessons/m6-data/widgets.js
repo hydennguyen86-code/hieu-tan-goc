@@ -1,266 +1,227 @@
 /* m6-data widgets (Toán 6 tập hai, Chương IX Bài 38–41, Kết nối tri thức).
- * "bar-chart-lab": interactive bar chart builder matching a 4-group frequency table.
- * Pure model: KL.widgets['m6-data/bar-chart-lab'].model (no DOM).
- * All data are self-written (not copied from SGK).
+ * "bar-chart-lab": tab 1 builds a bar chart from a table (no numbers on the bars until they are right);
+ * tab 2 reads a chart: which team has exactly so many more, or fewer, than the marked team?
+ * - Only the first answer on a chart counts. A wrong one stays closed until ANOTHER chart is right on the first try.
+ *   When every chart left has been missed, all of them open again, so nobody gets stuck.
+ * - Changing tab, choosing the same chart again or "Start again" clears nothing in tab 2.
+ * Pure model: KL.widgets['m6-data/bar-chart-lab'].model (no DOM). All data are self-written (not copied from SGK).
  */
 (function (root) {
   'use strict';
   var KL = root.KL;
+  var INK = '#1e293b', LINE = '#64748b', GRID = '#cbd5e1', BLUE = '#2563eb', RUST = '#c2410c', GREEN = '#15803d';
 
-  var INK = '#1e293b', MUTED = '#64748b', LINE = '#64748b', GRID = '#e2e8f0', PAPER = '#f8fafc';
-  var COLORS = ['#2563eb', '#16a34a', '#ea580c', '#7c3aed'];
-
-  function esc(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
   function r2(v) { return Math.round(v * 100) / 100; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-  /** Pure function: compute exact bar pixel heights for data values at given scale (px per unit). */
+  /** Bar heights in pixels for the values at a scale of so many px per unit; never below 0. */
   function barHeights(data, scale) {
     if (!Array.isArray(data)) return [];
     var s = Number(scale) || 0;
-    return data.map(function (v) {
-      var val = Math.max(0, Number(v) || 0);
-      return r2(val * s);
-    });
+    return data.map(function (v) { return r2(Math.max(0, Number(v) || 0) * s); });
   }
 
-  /** Pure chart geometry frame (vertical axis starts at 0). */
-  function frame(o) {
-    o = o || {};
-    var w = o.w || 360, h = o.h || 260;
-    var g = {
-      w: w, h: h,
-      x0: o.left === undefined ? 58 : o.left,
-      x1: w - (o.right === undefined ? 18 : o.right),
-      y0: o.top === undefined ? 64 : o.top,
-      zeroY: o.zeroY === undefined ? 196 : o.zeroY,
-      maxV: o.maxV || 24,
-      step: o.step || 4
-    };
-    g.scale = (g.zeroY - g.y0) / g.maxV;
-    g.ticks = [];
-    for (var v = 0; v <= g.maxV + 1e-9; v += g.step) {
-      g.ticks.push({ v: v, y: r2(g.zeroY - v * g.scale) });
+  var TEAMS = [1, 2, 3, 4].map(function (i) { return { vi: 'Tổ ' + i, en: 'Team ' + i }; });
+  var DATASET = { title: { vi: 'Số sách đọc trong tháng', en: 'Books read this month' }, labels: TEAMS, target: [12, 20, 16, 8], start: 4, move: 2, max: 24, step: 4, every: 2 };
+
+  /* Every chart has three tempting bars: the right one, one whose value IS the number asked for, and one that differs the wrong way.
+   * No numbers here are the data or the answer of a question of the lesson. */
+  var CASES = [
+    { id: 'c1', kind: 'more', gap: 12, ref: 0, vals: [16, 12, 28, 4], max: 28, step: 4, every: 2, title: { vi: 'Số vở đã góp', en: 'Notebooks given' }, unit: { vi: 'quyển vở', en: 'notebooks' } },
+    { id: 'c2', kind: 'fewer', gap: 9, ref: 3, vals: [9, 30, 12, 21], max: 30, step: 3, every: 2, title: { vi: 'Số chai nhựa đã nhặt', en: 'Bottles picked up' }, unit: { vi: 'chai', en: 'bottles' } },
+    { id: 'c3', kind: 'more', gap: 8, ref: 1, vals: [20, 12, 8, 4], max: 20, step: 2, every: 2, title: { vi: 'Số bức tranh đã vẽ', en: 'Pictures drawn' }, unit: { vi: 'bức tranh', en: 'pictures' } },
+    { id: 'c4', kind: 'fewer', gap: 40, ref: 0, vals: [70, 110, 40, 30], max: 110, step: 10, every: 2, title: { vi: 'Số điểm trò chơi', en: 'Game points' }, unit: { vi: 'điểm', en: 'points' } }
+  ];
+  function choices(c) { return [0, 1, 2, 3].filter(function (i) { return i !== c.ref; }); }
+  function answer(c) { return c.vals.indexOf(c.vals[c.ref] + (c.kind === 'more' ? c.gap : -c.gap)); }
+
+  /* ---------- state of tab 2 ---------- */
+  function createState() { return { at: 0, guess: {}, solved: {}, locked: {}, again: false }; }
+  function current(s) { return CASES[s.at]; }
+  /* Every chart left was missed: they open again, but only once the child leaves the result now on screen. */
+  function choose(s, idx) {
+    if (s.again) { s.again = false; Object.keys(s.locked).forEach(function (id) { delete s.guess[id]; }); s.locked = {}; }
+    s.at = idx;
+  }
+  function nextIdx(s) {
+    for (var k = 1; k <= CASES.length; k++) {
+      var i = (s.at + k) % CASES.length, id = CASES[i].id;
+      if (s.guess[id] === undefined || (s.again && s.locked[id])) return i;
     }
-    return g;
+    return (s.at + 1) % CASES.length;
   }
-
-  /** Exact bar rectangles using barHeights(values, g.scale). */
-  function barRects(values, g) {
-    var heights = barHeights(values, g.scale);
-    var n = values.length;
-    var pitch = (g.x1 - g.x0) / n;
-    var bw = Math.min(48, pitch * 0.62);
-    return values.map(function (v, i) {
-      var bh = heights[i];
-      var cx = r2(g.x0 + i * pitch + pitch / 2);
-      return {
-        i: i, v: v,
-        x: r2(cx - bw / 2),
-        y: r2(g.zeroY - bh),
-        w: r2(bw),
-        h: bh,
-        cx: cx
-      };
-    });
+  function guess(s, team) {
+    var c = current(s);
+    if (s.guess[c.id] !== undefined) return false;   // this chart is already used up
+    s.guess[c.id] = team;
+    if (team === answer(c)) {
+      s.solved[c.id] = true;
+      Object.keys(s.locked).forEach(function (id) { delete s.guess[id]; });
+      s.locked = {};
+      return true;
+    }
+    s.locked[c.id] = true;
+    s.again = CASES.every(function (x) { return s.solved[x.id] || s.locked[x.id]; });
+    return true;
   }
+  /** Which kinds of chart ("more", "fewer") were right on the first try. */
+  function kinds(s) { return ['more', 'fewer'].filter(function (k) { return CASES.some(function (c) { return c.kind === k && s.solved[c.id]; }); }); }
 
-  var DATASET = {
-    title: { vi: 'Số sách đọc trong tháng', en: 'Books read this month' },
-    labels: [
-      { vi: 'Tổ 1', en: 'Gr 1' },
-      { vi: 'Tổ 2', en: 'Gr 2' },
-      { vi: 'Tổ 3', en: 'Gr 3' },
-      { vi: 'Tổ 4', en: 'Gr 4' }
-    ],
-    target: [12, 20, 16, 8],
-    maxV: 24,
-    step: 4
-  };
-
-  /** Check which widget tasks are complete from state. */
   function tasksDone(state) {
-    var s = state || {};
-    var cur = Array.isArray(s.values) ? s.values : [];
-    var tgt = Array.isArray(s.target) ? s.target : DATASET.target;
+    var s = state || {}, cur = Array.isArray(s.values) ? s.values : [], tgt = Array.isArray(s.target) ? s.target : DATASET.target;
     var matched = cur.length === tgt.length && tgt.every(function (v, i) { return cur[i] === v; });
-    return {
-      matchChart: matched && !!s.checked,
-      pickDiff: s.diffPick === 1
-    };
+    return { matchChart: matched && !!s.checked, pickDiff: s.read ? kinds(s.read).length === 2 : s.diffPick === 1 };
   }
 
-  /** Bilingual SVG text helper (viewBox width 360 -> font-size >= 16 meets 14 * 360 / 340 = 14.82). */
-  function biText(x, y, vi, en, o) {
-    o = o || {};
-    var sz = o.size || 18;
-    var enSz = Math.max(15, Math.round(sz * 0.85));
-    var anchor = o.anchor || 'middle';
-    var fill = o.fill || INK;
-    var w = o.weight || 700;
-    if (!en || en === vi) {
-      return '<text x="' + r2(x) + '" y="' + r2(y) + '" text-anchor="' + anchor + '" font-size="' + sz + '" font-weight="' + w + '" fill="' + fill + '">' + esc(vi) + '</text>';
+  /* ---------- picture (viewBox 400) ---------- */
+  function tx(x, y, s, fill, anchor) { return '<text x="' + r2(x) + '" y="' + r2(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="23" font-weight="700" fill="' + (fill || INK) + '">' + esc(s) + '</text>'; }
+  function pair(x, y, t, fill) {
+    return '<g class="bi-svg"><text class="vi" x="' + r2(x) + '" y="' + r2(y) + '" text-anchor="middle" font-size="23" font-weight="700" fill="' + (fill || INK) + '">' + esc(t.vi) + '</text>' +
+      '<text class="en" x="' + r2(x) + '" y="' + r2(y + 24) + '" text-anchor="middle" font-size="18" fill="' + (fill || INK) + '">' + esc(t.en) + '</text></g>';
+  }
+  /** o = { title, vals, max, step, every, marks: [text above each bar or ''], fills: [colour] } */
+  function chart(o) {
+    var x0 = 60, x1 = 384, top = 104, zero = 254, scale = (zero - top) / o.max, hs = barHeights(o.vals, scale), pitch = (x1 - x0) / o.vals.length, s = pair(200, 30, o.title);
+    for (var v = 0, i = 0; v <= o.max; v += o.step, i++) {
+      var y = r2(zero - v * scale);
+      if (v) s += '<line class="grid" x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '" stroke="' + GRID + '" stroke-width="1.5"/>';
+      if (i % o.every === 0) s += tx(x0 - 9, y + 8, v, LINE, 'end');
     }
-    return '<g class="bi-svg">' +
-      '<text class="vi" x="' + r2(x) + '" y="' + r2(y) + '" text-anchor="' + anchor + '" font-size="' + sz + '" font-weight="' + w + '" fill="' + fill + '">' + esc(vi) + '</text>' +
-      '<text class="en" x="' + r2(x) + '" y="' + r2(y + Math.round(sz * 1.05)) + '" text-anchor="' + anchor + '" font-size="' + enSz + '" font-weight="600" fill="' + MUTED + '">' + esc(en) + '</text>' +
-      '</g>';
-  }
-
-  function renderChartSvg(values, target, checked) {
-    var g = frame({ w: 360, h: 256, maxV: DATASET.maxV, step: DATASET.step, top: 58, zeroY: 196 });
-    var rects = barRects(values, g);
-    var out = '<svg viewBox="0 0 ' + g.w + ' ' + g.h + '" xmlns="http://www.w3.org/2000/svg">';
-    out += '<rect width="' + g.w + '" height="' + g.h + '" rx="14" fill="' + PAPER + '"/>';
-    out += biText(g.w / 2, 24, DATASET.title.vi, DATASET.title.en, { size: 18, weight: 800 });
-    g.ticks.forEach(function (t) {
-      if (t.v > 0) out += '<line x1="' + g.x0 + '" y1="' + t.y + '" x2="' + g.x1 + '" y2="' + t.y + '" stroke="' + GRID + '" stroke-width="1.5"/>';
-      out += '<text x="' + (g.x0 - 8) + '" y="' + r2(t.y + 6) + '" text-anchor="end" font-size="16" font-weight="700" fill="' + MUTED + '">' + t.v + '</text>';
+    o.vals.forEach(function (val, j) {
+      var cx = x0 + pitch * (j + 0.5), y = r2(zero - hs[j]), m = String(o.marks[j]);
+      s += '<rect class="bar" data-v="' + val + '" x="' + r2(cx - 25) + '" y="' + y + '" width="50" height="' + hs[j] + '" fill="' + o.fills[j] + '"/>';
+      if (m) { var w = m.length * 14.3 + 15; s += '<rect class="tag" x="' + r2(cx - w / 2) + '" y="' + (y - 30) + '" width="' + r2(w) + '" height="30" fill="#f8fafc"/>' + tx(cx, y - 8, m, o.fills[j]); }
+      s += pair(cx, zero + 28, TEAMS[j]);
     });
-    out += '<path d="M' + g.x0 + ',' + (g.y0 - 8) + ' V' + g.zeroY + ' H' + g.x1 + '" fill="none" stroke="' + LINE + '" stroke-width="2.5" stroke-linecap="round"/>';
-    rects.forEach(function (b, i) {
-      var fill = COLORS[i % COLORS.length];
-      if (checked) fill = (b.v === target[i]) ? '#16a34a' : '#dc2626';
-      out += '<rect class="bar" data-i="' + i + '" data-v="' + b.v + '" x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + Math.max(0, b.h) + '" rx="5" fill="' + fill + '"/>';
-      out += '<text x="' + b.cx + '" y="' + r2(b.y - 6) + '" text-anchor="middle" font-size="17" font-weight="800" fill="' + INK + '">' + b.v + '</text>';
-      out += biText(b.cx, g.zeroY + 24, DATASET.labels[i].vi, DATASET.labels[i].en, { size: 16, weight: 700 });
-    });
-    out += '</svg>';
-    return out;
+    return '<svg viewBox="0 0 400 320" aria-hidden="true">' + s + '<path d="M' + x0 + ',' + (top - 8) + ' V' + zero + ' H' + x1 + '" fill="none" stroke="' + INK + '" stroke-width="2.5"/></svg>';
+  }
+  function buildPicture(values, checked) {
+    var all = checked && values.every(function (v, i) { return v === DATASET.target[i]; });
+    return chart({ title: DATASET.title, vals: values, max: DATASET.max, step: DATASET.step, every: DATASET.every,
+      marks: values.map(function (v, i) { return !checked ? '' : all ? v : v === DATASET.target[i] ? '✓' : '✗'; }),
+      fills: values.map(function (v, i) { return !checked ? BLUE : v === DATASET.target[i] ? GREEN : RUST; }) });
+  }
+  function readPicture(s) {
+    var c = current(s), g = s.guess[c.id], right = answer(c);
+    return chart({ title: c.title, vals: c.vals, max: c.max, step: c.step, every: c.every, marks: c.vals.map(function (v) { return g === undefined ? '' : v; }),
+      fills: c.vals.map(function (v, i) { return i === c.ref ? RUST : g !== undefined && i === right ? GREEN : BLUE; }) });
   }
 
-  var model = {
-    DATASET: DATASET,
-    barHeights: barHeights,
-    frame: frame,
-    barRects: barRects,
-    tasksDone: tasksDone,
-    renderChartSvg: renderChartSvg
-  };
-
-  function mount(host, ctx) {
-    var ui = KL.ui, h = ui.h, bi = ui.bi;
-    ui.addStyle('m6-data-bar',
-      '.m6db-wrap{display:flex;flex-direction:column;gap:.55rem}' +
-      '.m6db-tbl{border-collapse:collapse;width:100%;max-width:380px;font-size:.95rem}' +
-      '.m6db-tbl th,.m6db-tbl td{border:1px solid #cbd5e1;padding:.25rem .45rem;text-align:center;font-weight:700}' +
-      '.m6db-tbl th{background:#eff6ff;color:#1e3a8a}' +
-      '.m6db-svg svg{display:block;width:100%;max-width:380px}' +
-      '.m6db-ctrls{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;max-width:380px}' +
-      '.m6db-col{display:flex;flex-direction:column;align-items:center;gap:.2rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:.3rem .2rem}' +
-      '.m6db-row{display:flex;gap:.25rem}' +
-      '.m6db-btn{border:1px solid #94a3b8;background:#fff;border-radius:8px;padding:.2rem .55rem;font-weight:800;cursor:pointer}' +
-      '.m6db-btn:hover{background:#eff6ff}'
-    );
-
-    var state = { values: [4, 4, 4, 4], target: DATASET.target.slice(), checked: false, diffPick: null };
-    var wrap = h('div.m6db-wrap');
-    var tbl = h('table.m6db-tbl');
-    var headRow = h('tr', null, [h('th', null, bi({ vi: 'Tổ', en: 'Group' }))].concat(
-      DATASET.labels.map(function (lb) { return h('th', null, bi(lb)); })
-    ));
-    var valRow = h('tr', null, [h('th', null, bi({ vi: 'Số sách', en: 'Books' }))].concat(
-      DATASET.target.map(function (v) { return h('td', null, String(v)); })
-    ));
-    tbl.appendChild(headRow);
-    tbl.appendChild(valRow);
-
-    var svgHost = h('div.m6db-svg', { 'data-role': 'chart' });
-    var ctrls = h('div.m6db-ctrls');
-    var actions = h('div.wk-seg');
-    var qWrap = h('div.wk-seg');
-    var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-
-    function say(t) { ui.clear(msg).appendChild(bi(t)); }
-
-    function adjust(i, delta) {
-      state.checked = false;
-      state.values[i] = Math.max(0, Math.min(DATASET.maxV, state.values[i] + delta));
-      draw();
+  /* ---------- words, always worked out from the state ---------- */
+  function list(a) { return a.join(', '); }
+  function buildMessage(values, checked) {
+    if (!checked) return { tone: '', vi: 'Bấm + hoặc − để đổi chiều cao cột. Con đọc số ở trục đứng.', en: 'Press + or − to change a bar. Read the numbers on the vertical axis.' };
+    var bad = TEAMS.filter(function (t, i) { return values[i] !== DATASET.target[i]; });
+    if (!bad.length) return { tone: 'ok', vi: 'Đúng rồi! Cả 4 cột đều cao đúng như bảng.', en: 'Right! All 4 bars match the table.' };
+    return { tone: 'warn', vi: 'Chưa khớp bảng: ' + list(bad.map(function (t) { return t.vi; })) + '. Con xem mỗi vạch trên trục là mấy quyển.', en: 'Not matching the table: ' + list(bad.map(function (t) { return t.en; })) + '. Check how many books one mark stands for.' };
+  }
+  function question(c) {
+    var t = TEAMS[c.ref];
+    return c.kind === 'more' ? { vi: 'Tổ nào có nhiều hơn ' + t.vi + ' đúng ' + c.gap + ' ' + c.unit.vi + '?', en: 'Which team has exactly ' + c.gap + ' more ' + c.unit.en + ' than ' + t.en + '?' }
+      : { vi: 'Tổ nào có ít hơn ' + t.vi + ' đúng ' + c.gap + ' ' + c.unit.vi + '?', en: 'Which team has exactly ' + c.gap + ' fewer ' + c.unit.en + ' than ' + t.en + '?' };
+  }
+  function readMessage(s) {
+    var c = current(s), g = s.guess[c.id], a = answer(c), R = TEAMS[c.ref];
+    if (g === undefined) return { tone: '', vi: 'Con đọc hai cột ở trục đứng rồi chọn. Số hiện ra sau khi con chọn.', en: 'Read both bars on the vertical axis, then choose. The numbers appear after you choose.' };
+    var hi = Math.max(c.vals[a], c.vals[c.ref]), lo = Math.min(c.vals[a], c.vals[c.ref]);
+    var fact = { vi: TEAMS[a].vi + ' có ' + c.vals[a] + ', ' + R.vi + ' có ' + c.vals[c.ref] + ': ' + hi + ' − ' + lo + ' = ' + c.gap + '.', en: TEAMS[a].en + ' has ' + c.vals[a] + ', ' + R.en + ' has ' + c.vals[c.ref] + ': ' + hi + ' − ' + lo + ' = ' + c.gap + '.' };
+    if (s.solved[c.id]) {
+      var left = kinds(s).length < 2;
+      return { tone: 'ok', vi: 'Đúng rồi! ' + fact.vi + (left ? c.kind === 'more' ? ' Giờ con tìm biểu đồ hỏi "ít hơn".' : ' Giờ con tìm biểu đồ hỏi "nhiều hơn".' : ''), en: 'Right! ' + fact.en + (left ? c.kind === 'more' ? ' Now find a chart that asks "fewer".' : ' Now find a chart that asks "more".' : '') };
     }
-
-    function check() {
-      state.checked = true;
-      var done = tasksDone(state);
-      draw();
-      if (done.matchChart) {
-        if (ctx && ctx.done) ctx.done('build-bars');
-        say({
-          vi: 'Chính xác! Cả 4 cột đều đúng chiều cao theo bảng (12, 20, 16, 8).',
-          en: 'Spot on! All 4 bars match the table heights (12, 20, 16, 8).'
-        });
-      } else {
-        var wrong = [];
-        state.values.forEach(function (v, i) { if (v !== state.target[i]) wrong.push(DATASET.labels[i].vi); });
-        say({
-          vi: 'Cột màu đỏ chưa khớp bảng: ' + wrong.join(', ') + '. Chỉnh lại rồi bấm Kiểm tra nhé.',
-          en: 'Red bars do not match the table yet. Adjust them and press Check again.'
-        });
-      }
-    }
-
-    function pickDiff(idx) {
-      state.diffPick = idx;
-      var done = tasksDone(state);
-      draw();
-      if (done.pickDiff) {
-        if (ctx && ctx.done) ctx.done('read-diff');
-        say({
-          vi: 'Đúng! Tổ 2 đọc 20 quyển, nhiều hơn Tổ 4 (8 quyển) đúng 20 − 8 = 12 quyển.',
-          en: 'Right! Group 2 read 20 books, which is 20 − 8 = 12 more than Group 4 (8).'
-        });
-      } else {
-        say({
-          vi: 'Chưa đúng. Tổ 4 có 8 quyển; tìm tổ có 8 + 12 = 20 quyển.',
-          en: 'Not quite. Group 4 has 8 books; find the group with 8 + 12 = 20 books.'
-        });
-      }
-    }
-
-    function draw() {
-      svgHost.innerHTML = renderChartSvg(state.values, state.target, state.checked);
-      ui.clear(ctrls);
-      DATASET.labels.forEach(function (lb, i) {
-        var col = h('div.m6db-col', null, [
-          h('strong', null, bi(lb)),
-          h('div.m6db-row', null, [
-            h('button.m6db-btn', { type: 'button', 'data-role': 'dec-' + i, onclick: function () { adjust(i, -2); } }, '−'),
-            h('button.m6db-btn', { type: 'button', 'data-role': 'inc-' + i, onclick: function () { adjust(i, 2); } }, '+')
-          ])
-        ]);
-        ctrls.appendChild(col);
-      });
-      ui.clear(actions);
-      actions.appendChild(h('button', { type: 'button', 'data-role': 'check', onclick: check }, bi({ vi: 'Kiểm tra biểu đồ', en: 'Check chart' })));
-      actions.appendChild(h('button', { type: 'button', 'data-role': 'reset', onclick: function () { state.values = [4, 4, 4, 4]; state.checked = false; draw(); } }, bi({ vi: 'Đặt lại', en: 'Reset' })));
-
-      ui.clear(qWrap);
-      DATASET.labels.forEach(function (lb, i) {
-        qWrap.appendChild(h('button', {
-          type: 'button',
-          'data-role': 'diff-' + i,
-          'aria-pressed': String(state.diffPick === i),
-          onclick: function () { pickDiff(i); }
-        }, bi(lb)));
-      });
-    }
-
-    wrap.appendChild(h('div.wk-label', null, bi({ vi: '1. Chỉnh chiều cao 4 cột cho khớp bảng số liệu:', en: '1. Adjust the 4 bars to match the data table:' })));
-    wrap.appendChild(tbl);
-    wrap.appendChild(svgHost);
-    wrap.appendChild(ctrls);
-    wrap.appendChild(actions);
-    wrap.appendChild(h('div.wk-label', null, bi({ vi: '2. Tổ nào đọc nhiều hơn Tổ 4 đúng 12 quyển?', en: '2. Which group read exactly 12 more books than Group 4?' })));
-    wrap.appendChild(qWrap);
-    wrap.appendChild(msg);
-    host.appendChild(wrap);
-
-    draw();
-    say({ vi: 'Dùng nút + / − để chỉnh từng cột rồi bấm Kiểm tra biểu đồ.', en: 'Use + / − to adjust each bar, then press Check chart.' });
-    return { destroy: function () { ui.clear(host); } };
+    var d = c.vals[g] - c.vals[c.ref], n = Math.abs(d);
+    var why = c.vals[g] === c.gap ? { vi: TEAMS[g].vi + ' có đúng ' + c.gap + ', nhưng câu hỏi là hơn kém nhau ' + c.gap + '. ', en: TEAMS[g].en + ' has exactly ' + c.gap + ', but the question is about a difference of ' + c.gap + '. ' }
+      : { vi: TEAMS[g].vi + (d > 0 ? ' nhiều hơn ' : ' ít hơn ') + R.vi + ' ' + n + '. ', en: TEAMS[g].en + ' has ' + n + (d > 0 ? ' more' : ' fewer') + ' than ' + R.en + '. ' };
+    return { tone: 'warn', vi: 'Chưa đúng. ' + why.vi + fact.vi + (s.again ? ' Các biểu đồ còn lại đã mở lại, con chọn tiếp nhé.' : ' Đúng một biểu đồ khác thì biểu đồ này mở lại.'),
+      en: 'Not quite. ' + why.en + fact.en + (s.again ? ' The charts left are open again, so go on.' : ' Get another chart right and this one opens again.') };
   }
 
-  mount.model = model;
-  KL.registerWidget('m6-data/bar-chart-lab', mount);
-})(typeof window !== 'undefined' ? window : globalThis);
+  var model = { DATASET: DATASET, CASES: CASES, TEAMS: TEAMS, barHeights: barHeights, choices: choices, answer: answer, createState: createState, current: current, choose: choose, nextIdx: nextIdx, guess: guess, kinds: kinds,
+    tasksDone: tasksDone, buildPicture: buildPicture, readPicture: readPicture };
+
+  function widget(host, ctx) {
+    var ui = KL.ui, h = ui.h, bi = ui.bi, clear = ui.clear;
+    ui.addStyle('m6db-w',
+      '.m6db table{border-collapse:collapse;width:100%;max-width:440px;margin:8px auto}.m6db th,.m6db td{border:1px solid #cbd5e1;padding:4px 3px;text-align:center;font-weight:700;line-height:1.2}.m6db th{background:#eff6ff;color:#1e3a8a}' +
+      '.m6db [data-role="picture"] svg{display:block;width:100%;max-width:440px;margin:8px auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px}' +
+      '.m6db .wk-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.m6db .wk-seg button,.m6db .wk-btn{min-height:44px;min-width:44px}' +
+      '.m6db-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:440px;margin:8px auto}.m6db-cols>div{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-weight:700}' +
+      '.m6db .wk-seg button[aria-pressed="true"]{background:#dbeafe;color:#1e3a8a;border-color:#1d4ed8}.m6db .wk-seg button[aria-pressed="true"] .en{color:#334155}' +
+      '.m6db [data-role="choices"] button:disabled{cursor:default;opacity:.6}.m6db [data-role="choices"] button[aria-pressed="true"]:disabled{opacity:1}' +
+      '.m6db [data-role="choices"] button.hit{background:#dcfce7;color:#14532d;border-color:#15803d;opacity:1}' +
+      '.m6db [data-role="msg"].ok{background:#dcfce7;color:#14532d}.m6db [data-role="msg"].warn{background:#fef3c7;color:#713f12}.m6db [data-role="msg"] .en{color:#334155}');
+
+    var state = { mode: 'build', values: DATASET.target.map(function () { return DATASET.start; }), checked: false, read: createState() };
+    function report() {
+      var d = tasksDone(state);
+      if (ctx && ctx.done) { if (d.matchChart) ctx.done('build-bars'); if (d.pickDiff) ctx.done('read-diff'); }
+    }
+
+    var TABS = { build: { vi: '1. Dựng biểu đồ', en: '1. Build a chart' }, read: { vi: '2. Đọc biểu đồ', en: '2. Read a chart' } };
+    var tabs = h('div.wk-seg', { role: 'group', 'data-role': 'mode-tabs' }, Object.keys(TABS).map(function (m) {
+      return h('button', { type: 'button', 'data-mode': m, onclick: function () { state.mode = m; render(); } }, bi(TABS[m]));
+    }));
+    var pic = h('div', { 'data-role': 'picture' });
+    var msg = h('div.wk-msg', { 'data-role': 'msg', role: 'status', 'aria-live': 'polite' });
+
+    /* tab 1: every button is made once, so the keyboard stays where it is */
+    var table = h('table', { 'data-role': 'table' }, [
+      h('tr', null, [h('th', null, bi({ vi: 'Tổ', en: 'Team' }))].concat([1, 2, 3, 4].map(function (i) { return h('th', null, String(i)); }))),
+      h('tr', null, [h('th', null, bi({ vi: 'Số sách', en: 'Books' }))].concat(DATASET.target.map(function (v) { return h('td', null, String(v)); })))
+    ]);
+    function step(i, d) {
+      return h('button.wk-btn', { type: 'button', 'data-role': (d > 0 ? 'inc-' : 'dec-') + i, 'aria-label': (d > 0 ? '+ ' : '− ') + TEAMS[i].vi, onclick: function () {
+        state.checked = false; state.values[i] = Math.max(0, Math.min(DATASET.max, state.values[i] + d * DATASET.move)); render();
+      } }, d > 0 ? '+' : '−');
+    }
+    var cols = h('div.m6db-cols', null, TEAMS.map(function (t, i) { return h('div', null, [step(i, 1), step(i, -1)]); }));
+    var buildRow = h('div.wk-row', null, [
+      h('button.wk-btn', { type: 'button', 'data-role': 'check', onclick: function () { state.checked = true; report(); render(); } }, bi({ vi: 'Kiểm tra', en: 'Check' })),
+      h('button.wk-btn', { type: 'button', 'data-role': 'reset', onclick: function () { state.checked = false; state.values = state.values.map(function () { return DATASET.start; }); render(); } }, bi({ vi: 'Làm lại', en: 'Start again' }))
+    ]);
+
+    /* tab 2 */
+    var caseRow = h('div.wk-seg', { role: 'group', 'data-role': 'cases' }, CASES.map(function (c, i) {
+      return h('button', { type: 'button', 'data-case': c.id, onclick: function () { choose(state.read, i); render(); } });
+    }));
+    var ask = h('div.wk-value', { 'data-role': 'question' });
+    var choiceRow = h('div.wk-seg', { role: 'group', 'data-role': 'choices' });
+    var next = h('button.wk-btn', { type: 'button', 'data-role': 'next', onclick: function () {
+      choose(state.read, nextIdx(state.read)); render();
+      if (choiceRow.children[0] && choiceRow.children[0].focus) choiceRow.children[0].focus({ preventScroll: true });
+    } }, bi({ vi: 'Biểu đồ khác', en: 'Another chart' }));
+    var buildTop = h('div', null, [table]), buildEnd = h('div', null, [cols, buildRow]);
+    var readTop = h('div', null, [h('div.wk-row', null, [caseRow]), ask]), readMid = h('div.wk-row', null, [choiceRow]), readEnd = h('div.wk-row', null, [next]);
+    host.appendChild(h('div.m6db', null, [h('div.wk-row', null, [tabs]), buildTop, readTop, pic, buildEnd, readMid, msg, readEnd]));
+
+    function show(e, on) { e.hidden = !on; e.style.display = on ? '' : 'none'; }
+    function render() {
+      var build = state.mode === 'build', s = state.read, c = current(s), g = s.guess[c.id], right = answer(c);
+      Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === state.mode)); });
+      [buildTop, buildEnd].forEach(function (e) { show(e, build); });
+      [readTop, readMid, readEnd].forEach(function (e) { show(e, !build); });
+      Array.prototype.forEach.call(caseRow.children, function (b, i) {
+        var id = CASES[i].id, mark = s.solved[id] ? ' ✓' : s.locked[id] && !(s.again && i !== s.at) ? ' ✗' : '';
+        clear(b).appendChild(bi({ vi: 'Biểu đồ ' + (i + 1) + mark, en: 'Chart ' + (i + 1) + mark }));
+        b.setAttribute('aria-pressed', String(i === s.at));
+      });
+      clear(ask).appendChild(bi(question(c)));
+      clear(choiceRow);
+      choices(c).forEach(function (i) {
+        choiceRow.appendChild(h('button' + (g !== undefined && i === right ? '.hit' : ''), { type: 'button', 'data-guess': String(i), 'aria-pressed': String(g === i), disabled: g !== undefined, onclick: function () {
+          if (!guess(s, i)) return;
+          report(); render();
+          if (next.focus) next.focus({ preventScroll: true });   // the clicked button is gone: keep the keyboard here
+        } }, bi(TEAMS[i])));
+      });
+      pic.innerHTML = build ? buildPicture(state.values, state.checked) : readPicture(s);
+      var t = build ? buildMessage(state.values, state.checked) : readMessage(s);
+      msg.setAttribute('class', 'wk-msg' + (t.tone ? ' ' + t.tone : ''));
+      clear(msg).appendChild(bi({ vi: t.vi, en: t.en }));
+    }
+    render();
+  }
+
+  widget.model = model;
+  KL.registerWidget('m6-data/bar-chart-lab', widget);
+})(typeof window === 'undefined' ? globalThis : window);
