@@ -104,7 +104,7 @@ test('review cards show the triangle of their own angle', () => {
 });
 
 /* ===== Widget ===== */
-const SIZE_OK = [1, 2, 0, 2, 0, 1], ANGLE_OK = [2, 0, 1, 1, 2, 0], KINDS = [['size', SIZE_OK, 'scale-same'], ['angle', ANGLE_OK, 'pick-angle']];
+const SIZE_OK = [1, 2, 2, 0, 0, 1], ANGLE_OK = [0, 1, 1, 2, 2, 0], KINDS = [['size', SIZE_OK, 'scale-same'], ['angle', ANGLE_OK, 'pick-angle']];
 function but(w, role, v) { return w.role(role).all((x) => x.tag === 'button' && x.getAttribute('data-value') === String(v))[0]; }
 function press(w, role, v) { const b = but(w, role, v); assert.ok(b && w.shown(b), role + ' ' + v); b.dispatch('click'); }
 function play(w, kind, i, k) { press(w, kind + '-case', i); if (but(w, kind + '-case', i).getAttribute('data-mark') === 'lock') return; press(w, kind + '-pick', k); }
@@ -123,7 +123,6 @@ test('widget data: answers follow from the numbers', () => {
     Object.keys(c.show).forEach((k) => near(Number(c.show[k].replace('≈ ', '').replace(',', '.')), L[k], c.show[k].includes('≈') ? 0.05 : 1e-9, c.id));
     assert.equal(Object.keys(c.show).length, 2);
   });
-  KINDS.forEach(([, ok]) => [0, 1, 2].forEach((s) => [0, 1, 2].forEach((r) => assert.ok(ok.filter((k, i) => ((k - s * i) % 3 + 3) % 3 === r).length < M.NEED))));
 });
 test('widget: nothing done at the start, no result before the guess', () => {
   const w = H.mount(); assert.deepEqual(w.calls, []);
@@ -216,4 +215,14 @@ test('both languages everywhere: decimal comma in VI, point in EN, no Vietnamese
     }
     Object.keys(o).forEach((k) => walk(o[k], at + '.' + k));
   })(lesson, 'lesson');
+});
+
+test('widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const games = [['size', Array.from(M.STRETCH, (c) => c.answer), 3, M.NEED], ['angle', Array.from(M.ANGLES, (c) => c.options.indexOf(c.angle)), 3, M.NEED]];
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 2, 0, 2, 0, 1], 3) >= 4, 'negative: the old places can be beaten');
 });

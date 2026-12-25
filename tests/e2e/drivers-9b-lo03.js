@@ -10,24 +10,24 @@ const W = '.step-body[data-step="explore"] [data-widget] ';
 module.exports = {
   'm9-trig-ratios': async function (page) {
     const seg = (role, v) => page.click(W + '[data-role="' + role + '"] [data-value="' + v + '"]');
-    for (const [i, k] of [[0, 1], [1, 2], [2, 0], [3, 2]]) { await seg('size-case', i); await seg('size-pick', k); }
+    for (const [i, k] of [[0, 1], [1, 2], [2, 2], [3, 0]]) { await seg('size-case', i); await seg('size-pick', k); }
     await seg('mode', 'angle');
-    for (const [i, k] of [[0, 2], [1, 0], [2, 1], [3, 1]]) { await seg('angle-case', i); await seg('angle-pick', k); }
+    for (const [i, k] of [[0, 0], [1, 1], [2, 1], [3, 2]]) { await seg('angle-case', i); await seg('angle-pick', k); }
     for (const id of ['scale-same', 'pick-angle']) await page.waitForFunction((t) => { const c = document.querySelector('[data-task="' + t + '"]'); return c && c.checked; }, id, { timeout: 8000 });
   }
 };
 });
 
 add(function (module) {
-/* m9-cyclic-quad: real clicks only; three right first guesses in each game (from the angles of the cases). */
+/* m9-cyclic-quad: real clicks only; four right first guesses in each game (from the angles of the cases). */
 const EX = '.step-body[data-step="explore"] ';
 const tap = (page, role, value) => page.locator(EX + '[data-role="' + role + '"] [data-value="' + value + '"]').first().click();
 module.exports = {
   'm9-cyclic-quad': async function (page) {
-    const play = { sum: ['in', 'out', 'on'], place: ['out', 'on', 'in'] };   // cases 1–3 of each game
+    const play = { sum: ['in', 'out', 'on', 'in'], place: ['out', 'on', 'in', 'on'] };   // cases 1–4 of each game
     for (const mode of ['sum', 'place']) {
       await tap(page, 'mode', mode);
-      for (let i = 0; i < 3; i++) { await tap(page, 'case', i); await tap(page, 'pick', play[mode][i]); }
+      for (let i = 0; i < 4; i++) { await tap(page, 'case', i); await tap(page, 'pick', play[mode][i]); }
     }
     for (const id of ['hit-in', 'hit-out']) {
       let ok = false;
@@ -44,9 +44,9 @@ const W = '.step-body[data-step="explore"] [data-widget] ';
 module.exports = {
   'm9-circum-incircle': async function (page) {
     const seg = (role, v) => page.click(W + '[data-role="' + role + '"] [data-value="' + v + '"]');
-    for (const [i, k] of [[0, 1], [1, 0], [2, 2]]) { await seg('where-case', i); await seg('where-pick', k); }
+    for (const [i, k] of [[0, 0], [1, 2], [2, 2], [3, 1]]) { await seg('where-case', i); await seg('where-pick', k); }
     await seg('mode', 'lines');
-    for (const [i, k] of [[0, 1], [1, 2], [2, 0], [3, 2]]) { await seg('lines-case', i); await seg('lines-pick', k); }
+    for (const [i, k] of [[0, 1], [1, 0], [2, 0], [3, 2]]) { await seg('lines-case', i); await seg('lines-pick', k); }
     for (const id of ['hit-right', 'hit-obtuse']) await page.waitForFunction((t) => { const c = document.querySelector('[data-task="' + t + '"]'); return c && c.checked; }, id, { timeout: 8000 });
   }
 };
@@ -64,7 +64,7 @@ module.exports = {
       await page.click(W + '[data-role="count-check"]');
     }
     await seg('mode', 'chart');
-    for (const [i, k] of [[0, 2], [1, 0], [2, 1], [4, 2]]) { await seg('chart-case', i); await seg('chart-pick', k); }
+    for (const [i, k] of [[0, 2], [1, 1], [2, 1], [4, 2]]) { await seg('chart-case', i); await seg('chart-pick', k); }
     for (const id of ['try-width-4', 'try-width-10']) await page.waitForFunction((t) => { const c = document.querySelector('[data-task="' + t + '"]'); return c && c.checked; }, id, { timeout: 8000 });
   }
 };

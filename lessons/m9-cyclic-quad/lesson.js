@@ -207,8 +207,8 @@
           'In each case the circle passes through A, B and C, while D may be inside, on or outside it. Guess first, then see the result. Only the first guess of each case counts.'),
         widget: 'm9-cyclic-quad/drag-d',
         tasks: [
-          { id: 'hit-in', auto: true, text: q('Mở Nhìn hình đoán tổng. Đoán đúng ngay lần đầu ở 3 hình khác nhau.', 'Open See D, guess the sum. Guess right the first time in 3 different cases.') },
-          { id: 'hit-out', auto: true, text: q('Mở Biết góc đoán chỗ của D. Đoán đúng ngay lần đầu ở 3 hình khác nhau.', 'Open Know the angles, place D. Guess right the first time in 3 different cases.') }
+          { id: 'hit-in', auto: true, text: q('Mở Nhìn hình đoán tổng. Đoán đúng ngay lần đầu ở 4 hình khác nhau.', 'Open See D, guess the sum. Guess right the first time in 4 different cases.') },
+          { id: 'hit-out', auto: true, text: q('Mở Biết góc đoán chỗ của D. Đoán đúng ngay lần đầu ở 4 hình khác nhau.', 'Open Know the angles, place D. Guess right the first time in 4 different cases.') }
         ]
       },
 

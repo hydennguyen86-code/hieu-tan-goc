@@ -57,7 +57,7 @@
       why: { vi: 'Nhóm này có 5 người, cả mẫu có 20 người: 5 : 20 · 100% = 25%.', en: 'This group has 5 people and the whole sample has 20: 5 : 20 · 100% = 25%.' } },
     { id: 'gop', name: { vi: 'Gộp nhóm', en: 'Joining' },
       ask: { vi: 'Gộp hai nhóm [0; 5) và [5; 10) thành [0; 10). Cột mới ứng với bao nhiêu phần trăm?', en: 'Join [0; 5) and [5; 10) into [0; 10). What percentage does the new column stand for?' },
-      options: [{ vi: '55%', en: '55%' }, { vi: '27,5%', en: '27.5%' }, { vi: '45%', en: '45%' }], answer: 0,
+      options: [{ vi: '27,5%', en: '27.5%' }, { vi: '55%', en: '55%' }, { vi: '45%', en: '45%' }], answer: 1,
       before: { width: 5, show: 'f', only: [0, 1], lit: [0, 1] }, after: { width: 10, show: 'f', only: [0], lit: [0] },
       why: { vi: 'Không ai thuộc cả hai nhóm, nên số người cộng lại, phần trăm cũng cộng lại: 10% + 45% = 55%.', en: 'Nobody is in both groups, so the people add up and so do the percentages: 10% + 45% = 55%.' } },
     { id: 'tong', name: { vi: 'Tổng', en: 'Total' },

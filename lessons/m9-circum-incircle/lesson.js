@@ -164,7 +164,7 @@
           'O is the point equally far from the three **corners** of a triangle. Predict where O is, then practise choosing which lines to draw for each job. Only your first guess on each picture counts.'),
         widget: 'm9-circum-incircle/drag-vertex',
         tasks: [
-          { id: 'hit-right', auto: true, text: q('Ở phần **O nằm đâu?**, đoán đúng ngay lần đầu ở 3 tam giác.', 'In **Where is O?**, guess right the first time for 3 triangles.') },
+          { id: 'hit-right', auto: true, text: q('Ở phần **O nằm đâu?**, đoán đúng ngay lần đầu ở 4 tam giác.', 'In **Where is O?**, guess right the first time for 4 triangles.') },
           { id: 'hit-obtuse', auto: true, text: q('Mở phần **Vẽ đường nào?**, chọn đúng ngay lần đầu ở 4 việc.', 'Open **Which lines?** and choose right the first time for 4 jobs.') }
         ]
       },

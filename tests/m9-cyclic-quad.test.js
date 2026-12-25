@@ -149,12 +149,12 @@ test('widget: opens with nothing done and shows no sum and no circle before the 
 
 test('widget: the tasks can be done exactly as their texts say, a second guess never counts', () => {
   const w = H.mount(), t = lesson.steps.explore.tasks;
-  t.forEach((x) => { assert.match(x.text.vi, /ngay lần đầu ở 3 hình/); assert.match(x.text.en, /first time in 3/); });
+  t.forEach((x) => { assert.match(x.text.vi, /ngay lần đầu ở 4 hình/); assert.match(x.text.en, /first time in 4/); });
   assert.ok(t[0].text.vi.includes(find(w, 'mode', 'sum').text('vi')) && t[1].text.vi.includes(find(w, 'mode', 'place').text('vi')));
   assert.ok(t[0].text.en.includes(find(w, 'mode', 'sum').text('en')) && t[1].text.en.includes(find(w, 'mode', 'place').text('en')));
-  play(w, 'sum', 0); play(w, 'sum', 0); play(w, 'sum', 1); play(w, 'sum', 1); assert.deepEqual(w.calls, []);
+  play(w, 'sum', 0); play(w, 'sum', 0); play(w, 'sum', 1); play(w, 'sum', 1); play(w, 'sum', 2); assert.deepEqual(w.calls, []);
   play(w, 'sum', 4); assert.deepEqual([...new Set(w.calls)], ['hit-in']);
-  press(w, 'mode', 'place'); play(w, 'place', 5); play(w, 'place', 3); assert.deepEqual([...new Set(w.calls)], ['hit-in']); play(w, 'place', 2);
+  press(w, 'mode', 'place'); play(w, 'place', 5); play(w, 'place', 3); play(w, 'place', 0); assert.deepEqual([...new Set(w.calls)], ['hit-in']); play(w, 'place', 2);
   assert.deepEqual([...new Set(w.calls)].sort(), t.map((x) => x.id).sort());
 });
 
@@ -163,9 +163,9 @@ test('widget: a miss shows why and waits for a NEW right case; all wrong opens e
     const w = H.mount(), cs = w.model[GAMES[mode]]; press(w, 'mode', mode);
     play(w, mode, 0, other(cs[0])); assert.match(w.says('vi'), /Chưa đúng\./); assert.ok(w.says('vi').includes((cs[0].b + cs[0].d) + '°'));
     press(w, 'pick', truth(cs[0])); assert.match(w.says('vi'), /đang để sau/); play(w, mode, 0); assert.match(w.says('vi'), /đang để sau/);
-    play(w, mode, 1); assert.match(w.says('vi'), /đã mở lại/); play(w, mode, 2); assert.deepEqual(w.calls, []); play(w, mode, 0); assert.equal(w.calls.length, 1);
+    play(w, mode, 1); assert.match(w.says('vi'), /đã mở lại/); play(w, mode, 2); play(w, mode, 3); assert.deepEqual(w.calls, []); play(w, mode, 0); assert.equal(w.calls.length, 1);
     const z = H.mount(); press(z, 'mode', mode); cs.forEach((c, i) => play(z, mode, i, other(c)));
-    assert.match(z.says('vi'), /mở lại cho con thử/); assert.deepEqual(z.calls, []); [0, 1, 2].forEach((i) => play(z, mode, i)); assert.equal(z.calls.length, 1);
+    assert.match(z.says('vi'), /mở lại cho con thử/); assert.deepEqual(z.calls, []); [0, 1, 2, 3].forEach((i) => play(z, mode, i)); assert.equal(z.calls.length, 1);
   });
 });
 
@@ -181,7 +181,7 @@ test('widget: no fixed button, fixed word or left-to-right rhythm finishes a tas
 test('widget: buttons are made once; negative: a file that never locks', () => {
   const w = H.mount(), before = w.buttons(); play(w, 'sum', 0, 'on'); press(w, 'mode', 'place'); play(w, 'place', 3);
   assert.equal(w.buttons().length, before.length); w.buttons().forEach((b, i) => assert.equal(b, before[i]));
-  const x = H.mount((s) => s.replace('lock[id] = true;', '')); [0, 1, 2].forEach((i) => { play(x, 'sum', i, other(x.model.SUMS[i])); play(x, 'sum', i); });
+  const x = H.mount((s) => s.replace('lock[id] = true;', '')); [0, 1, 2, 3].forEach((i) => { play(x, 'sum', i, other(x.model.SUMS[i])); play(x, 'sum', i); });
   assert.deepEqual(x.calls, ['hit-in'], 'the lock is what stops a second try');
   const src = fs.readFileSync(path.join(load({}).ROOT, 'lessons', ID, 'widgets.js'), 'utf8'), css = src.match(/addStyle\('m9-cq-w',([\s\S]*?)\);/)[1];
   assert.doesNotMatch(css, /[;{]color|background|aria-pressed/); assert.match(css, /min-height:46px/);
@@ -237,4 +237,14 @@ test('both languages everywhere, decimal comma and point, no shortened words', (
     }
     Object.keys(o).forEach((k) => walk(o[k], at + '.' + k));
   })(lesson, 'lesson');
+});
+
+test('widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const m = H.mount().model, games = Object.keys(GAMES).map((g) => [g, Array.from(m[GAMES[g]], (c) => c.order.indexOf(truth(c))), 3, m.NEED]);
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 0, 0, 2, 1, 2], 3) >= 3, 'negative: the old places can be beaten');
 });

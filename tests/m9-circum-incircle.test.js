@@ -115,8 +115,8 @@ test('widget: opens with nothing done, no circle and no centre before the guess'
   });
 });
 test('widget: the tasks can be done as their texts say; the same picture does not count twice', () => {
-  const [a, b] = S.explore.tasks; assert.match(a.text.vi, /O nằm đâu\?.*3 tam giác/); assert.match(a.text.en, /Where is O\?.*3 triangles/); assert.match(b.text.vi, /Vẽ đường nào\?.*4 việc/); assert.match(b.text.en, /Which lines\?.*4 jobs/); assert.deepEqual({ ...m.NEED }, { where: 3, lines: 4 });
-  const w = H.mount(); [0, 1].forEach((i) => go(w, 'where', i, ok(m.WHERE[i]))); go(w, 'where', 0, ok(m.WHERE[0])); assert.deepEqual(w.calls, []); go(w, 'where', 2, ok(m.WHERE[2])); assert.deepEqual(w.calls, ['hit-right']);
+  const [a, b] = S.explore.tasks; assert.match(a.text.vi, /O nằm đâu\?.*4 tam giác/); assert.match(a.text.en, /Where is O\?.*4 triangles/); assert.match(b.text.vi, /Vẽ đường nào\?.*4 việc/); assert.match(b.text.en, /Which lines\?.*4 jobs/); assert.deepEqual({ ...m.NEED }, { where: 4, lines: 4 });
+  const w = H.mount(); [0, 1, 3].forEach((i) => go(w, 'where', i, ok(m.WHERE[i]))); go(w, 'where', 0, ok(m.WHERE[0])); assert.deepEqual(w.calls, []); go(w, 'where', 2, ok(m.WHERE[2])); assert.deepEqual(w.calls, ['hit-right']);
   press(w, 'mode', 'lines'); [0, 1, 2].forEach((i) => go(w, 'lines', i, ok(m.LINES[i]))); assert.equal(w.calls.length, 1); go(w, 'lines', 3, ok(m.LINES[3])); assert.deepEqual(w.calls, ['hit-right', 'hit-obtuse']);
 });
 test('widget: a miss shows why and locks the case until a new one is right', () => {
@@ -144,7 +144,7 @@ test('widget: no blind pressing finishes a task', () => {
 });
 test('widget: buttons are made once; the lock is what stops a second try; app colours stay', () => {
   const w = H.mount(), before = w.buttons(); go(w, 'where', 0, 0); press(w, 'mode', 'lines'); go(w, 'lines', 2, 1); w.buttons().forEach((b, i) => assert.equal(b, before[i])); assert.equal(w.buttons().length, before.length);
-  const x = H.mount((s) => s.replace('lock[id] = true;', '')); [0, 1, 2].forEach((i) => { go(x, 'where', i, bad(m.WHERE[i])); go(x, 'where', i, ok(m.WHERE[i])); }); assert.deepEqual(x.calls, ['hit-right']);
+  const x = H.mount((s) => s.replace('lock[id] = true;', '')); [0, 1, 2, 3].forEach((i) => { go(x, 'where', i, bad(m.WHERE[i])); go(x, 'where', i, ok(m.WHERE[i])); }); assert.deepEqual(x.calls, ['hit-right']);
   const css = fs.readFileSync(path.join(load({}).ROOT, 'lessons', ID, 'widgets.js'), 'utf8').match(/addStyle\('m9-circum-incircle-w',([^\n]*)\);/)[1]; assert.match(css, /min-height:46px/); assert.doesNotMatch(css, /[;{]color|background/);
 });
 function states() {
@@ -196,4 +196,14 @@ test('both languages everywhere, decimal marks, no shouting', () => {
     }
     Object.keys(o).forEach((k) => walk(o[k], at + '.' + k));
   })(lesson, 'lesson');
+});
+
+test('widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const games = Object.keys(LIST).map((g) => [g, Array.from(LIST[g], ok), 3, m.NEED[g]]);
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([1, 0, 2, 2, 1, 0], 3) >= 4, 'negative: the old places can be beaten');
 });

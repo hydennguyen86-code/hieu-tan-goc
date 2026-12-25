@@ -63,10 +63,10 @@
     { id: 'steeper', mo: 2, ma: 1, ask: 'angle', options: [SAME, TWICE, { vi: 'Lớn hơn, chưa tới gấp 2', en: 'Grows, but does not double' }], answer: 2,
       q: { vi: 'Chỉ kéo cạnh đối dài gấp 2, cạnh kề để nguyên. Góc α sẽ thế nào?', en: 'Stretch only the opposite side to 2 times its length. What happens to angle α?' },
       why: { vi: 'Góc từ khoảng 37° lên khoảng 56°. Cạnh gấp đôi không làm góc gấp đôi.', en: 'The angle goes from about 37° to about 56°. Doubling a side does not double the angle.' } },
-    { id: 'small', mo: 0.5, ma: 0.5, ask: 'hyp', options: [HALF, SAME, TWICE], answer: 0,
+    { id: 'small', mo: 0.5, ma: 0.5, ask: 'hyp', options: [TWICE, SAME, HALF], answer: 2,
       q: { vi: 'Thu nhỏ cả hình còn một nửa. Cạnh huyền sẽ thế nào?', en: 'Shrink the whole shape to half its size. What happens to the hypotenuse?' },
       why: { vi: 'Thu nhỏ hình thì cạnh nào cũng ngắn lại, cạnh huyền từ 5 còn 2,5.', en: 'Every side gets shorter, so the hypotenuse goes from 5 to 2.5.' } },
-    { id: 'wide', mo: 1, ma: 2, ask: 'opp/adj', options: [TWICE, SAME, HALF], answer: 2,
+    { id: 'wide', mo: 1, ma: 2, ask: 'opp/adj', options: [HALF, SAME, TWICE], answer: 0,
       q: { vi: 'Chỉ kéo cạnh kề dài gấp 2, cạnh đối để nguyên. Tỉ số cạnh đối / cạnh kề sẽ thế nào?', en: 'Stretch only the adjacent side to 2 times its length. What happens to the ratio opposite / adjacent?' },
       why: { vi: 'Tỉ số từ 3/4 thành 3/8. Lần này góc α cũng nhỏ đi.', en: 'The ratio goes from 3/4 to 3/8. This time angle α gets smaller too.' } },
     { id: 'mid', mo: 1.5, ma: 1.5, ask: 'angle', options: [SAME, { vi: 'Gấp 1,5', en: 'Grows 1.5 times' }, { vi: 'Nhỏ đi', en: 'Gets smaller' }], answer: 0,
@@ -83,10 +83,10 @@
 
   /* Game 2. show: the two known sides, as printed; flip: the angle sits on the right. */
   var ANGLES = [
-    { id: 'iso', angle: 45, hyp: 5 * Math.SQRT2, show: { opp: '5', adj: '5' }, flip: false, options: [30, 60, 45] },
-    { id: 'half', angle: 30, hyp: 8, show: { opp: '4', hyp: '8' }, flip: true, options: [30, 45, 60] },
+    { id: 'iso', angle: 45, hyp: 5 * Math.SQRT2, show: { opp: '5', adj: '5' }, flip: false, options: [45, 60, 30] },
+    { id: 'half', angle: 30, hyp: 8, show: { opp: '4', hyp: '8' }, flip: true, options: [45, 30, 60] },
     { id: 'steep', angle: 60, hyp: 6, show: { adj: '3', hyp: '6' }, flip: false, options: [45, 60, 30] },
-    { id: 'iso2', angle: 45, hyp: 6 * Math.SQRT2, show: { opp: '6', hyp: '≈ 8,5' }, flip: true, options: [60, 45, 30] },
+    { id: 'iso2', angle: 45, hyp: 6 * Math.SQRT2, show: { opp: '6', hyp: '≈ 8,5' }, flip: true, options: [60, 30, 45] },
     { id: 'steep2', angle: 60, hyp: 10, show: { opp: '≈ 8,7', hyp: '10' }, flip: true, options: [30, 45, 60] },
     { id: 'half2', angle: 30, hyp: 12, show: { adj: '≈ 10,4', hyp: '12' }, flip: false, options: [30, 60, 45] }
   ];

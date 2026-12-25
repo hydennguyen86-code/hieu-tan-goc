@@ -112,7 +112,7 @@ test('apply chart: the four columns are 3.6 units for 1% and touch; p5: gaps in 
 });
 
 /* ===== Widget ===== */
-const COUNT = [3, 5, 5, 4, 3], PICK = [2, 0, 1, 0, 2];
+const COUNT = [3, 5, 5, 4, 3], PICK = [2, 1, 1, 0, 2];
 const find = (w, role, v) => { const e = w.role(role); return v === undefined ? e : e.all((x) => x.tag === 'button' && x.getAttribute('data-value') === String(v))[0]; };
 const press = (w, role, v) => { const b = find(w, role, v); assert.ok(b && w.shown(b), role + ' ' + v); b.dispatch('click'); };
 const type = (w, v) => { find(w, 'count-input').value = String(v); press(w, 'count-check'); };
@@ -123,7 +123,7 @@ test('widget data: every right option and every sentence follows from the data',
   const W5 = plain(M.groupCounts(M.WAIT_DATA, 0, 5)), W10 = plain(M.groupCounts(M.WAIT_DATA, 0, 10)), C = M.CASES;
   assert.deepEqual(plain(M.groupCounts(M.SAMPLE_DATA, 10, 4)).map((b) => b.count), COUNT); assert.deepEqual(C.map((c) => c.answer).join(), PICK.join());
   assert.deepEqual(W5.map((b) => b.relFreq), [10, 45, 25, 20]); assert.deepEqual(W10.map((b) => b.relFreq), [55, 45]);
-  assert.equal(C[0].options[2].vi, W5[2].relFreq + '%'); assert.equal(C[1].options[0].vi, W10[0].relFreq + '%'); assert.equal(C[1].options[1].en, (10 + 45) / 2 + '%');
+  assert.equal(C[0].options[2].vi, W5[2].relFreq + '%'); assert.equal(C[1].options[1].vi, W10[0].relFreq + '%'); assert.equal(C[1].options[0].en, (10 + 45) / 2 + '%');
   assert.deepEqual(plain(M.groupCounts(M.WAIT_DATA, 0, 20)).map((b) => b.relFreq), [100]);
   assert.deepEqual(plain(M.groupCounts(M.WAIT_DATA.concat(M.WAIT_DATA), 0, 5)).map((b) => b.relFreq), [10, 45, 25, 20]);
 });
@@ -143,7 +143,7 @@ test('widget: the tasks can be done exactly as their texts say', () => {
   assert.match(t[0].text.vi, /ngay lần đầu ở 3 nhóm/); assert.match(t[0].text.en, /first time for 3 /); assert.match(t[1].text.vi, /lần đầu 4 câu/); assert.match(t[1].text.en, /4 different/);
   assert.equal(M.NEED.count, 3); assert.equal(M.NEED.chart, 4);
   count(w, 1); type(w, 5); count(w, 0); assert.deepEqual(w.calls, [], 'the same group does not count twice'); count(w, 3); assert.deepEqual(w.calls, ['try-width-4']);
-  press(w, 'mode', 'chart'); [0, 1, 2].forEach((i) => chart(w, i)); press(w, 'chart-pick', 1); assert.deepEqual(w.calls, ['try-width-4']); chart(w, 4);
+  press(w, 'mode', 'chart'); [0, 1, 2].forEach((i) => chart(w, i)); press(w, 'chart-pick', PICK[2]); assert.deepEqual(w.calls, ['try-width-4']); chart(w, 4);
   assert.deepEqual(w.calls, t.map((x) => x.id));
 });
 
@@ -245,4 +245,14 @@ test('both languages everywhere, number style, sample size is always n', () => {
     Object.keys(o).forEach((k) => walk(o[k], at + '.' + k));
   })(lesson, 'lesson');
   assert.doesNotMatch(JSON.stringify(H.allSvgs(S).map((f) => H.svgWords(f[1], 'vi'))), /ᵢ|\bN\b/);
+});
+
+test('widget: no simple rhythm of places (same, fixed step, alternating, to and fro) reaches the target', () => {
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  const games = [['chart', Array.from(M.CASES, (c) => c.answer), 3, M.NEED.chart]];
+  games.forEach(([name, a, n, need]) => { assert.ok(a.every((v) => v >= 0 && v < n) && most(a, n) < need, name + ' ' + a.join('')); });
+  assert.ok(most([2, 0, 1, 0, 2], 3) >= 4, 'negative: the old places can be beaten');
 });

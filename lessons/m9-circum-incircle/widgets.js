@@ -95,10 +95,10 @@
 
   /* Game 1: two angles are given, the third decides where O is. O is not always in the middle of the picture. */
   var WHERE = [
-    { id: 'w1', A: 35, B: 55, cx: 170, cy: 128, turn: 200, order: ['out', 'on', 'in'], answer: 'on' },
-    { id: 'w2', A: 62, B: 70, cx: 225, cy: 136, turn: 214, order: ['in', 'out', 'on'], answer: 'in' },
+    { id: 'w1', A: 35, B: 55, cx: 170, cy: 128, turn: 200, order: ['on', 'out', 'in'], answer: 'on' },
+    { id: 'w2', A: 62, B: 70, cx: 225, cy: 136, turn: 214, order: ['out', 'on', 'in'], answer: 'in' },
     { id: 'w3', A: 38, B: 42, cx: 205, cy: 152, turn: 176, order: ['on', 'in', 'out'], answer: 'out' },
-    { id: 'w4', A: 48, B: 42, cx: 232, cy: 130, turn: 158, order: ['in', 'out', 'on'], answer: 'on' },
+    { id: 'w4', A: 48, B: 42, cx: 232, cy: 130, turn: 158, order: ['in', 'on', 'out'], answer: 'on' },
     { id: 'w5', A: 30, B: 43, cx: 168, cy: 152, turn: 190, order: ['on', 'out', 'in'], answer: 'out' },
     { id: 'w6', A: 46, B: 54, cx: 200, cy: 124, turn: 186, order: ['in', 'on', 'out'], answer: 'in' }
   ];
@@ -106,20 +106,20 @@
   var LINES = [
     { id: 'l1', A: 44, B: 62, cx: 200, cy: 120, turn: 202, to: 'corner', order: ['median', 'perp', 'bisector'],
       ask: { vi: 'Dựng một cột loa cách đều ba góc của khoảng sân tam giác.', en: 'Put up a loudspeaker equally far from the three corners of a triangular yard.' } },
-    { id: 'l2', A: 70, B: 40, cx: 200, cy: 120, turn: 205, to: 'side', order: ['perp', 'median', 'bisector'],
+    { id: 'l2', A: 70, B: 40, cx: 200, cy: 120, turn: 205, to: 'side', order: ['bisector', 'median', 'perp'],
       ask: { vi: 'Đặt vòi tưới cách đều ba bờ rào của mảnh đất tam giác.', en: 'Place a sprinkler equally far from the three fences of a triangular plot.' } },
     { id: 'l3', A: 48, B: 80, cx: 200, cy: 120, turn: 210, to: 'side', order: ['bisector', 'perp', 'median'],
       ask: { vi: 'Vẽ một đường tròn chạm cả ba cạnh của tam giác.', en: 'Draw a circle that touches all three sides of the triangle.' } },
     { id: 'l4', A: 82, B: 54, cx: 200, cy: 120, turn: 220, to: 'corner', order: ['bisector', 'median', 'perp'],
       ask: { vi: 'Vẽ một đường tròn đi qua cả ba đỉnh của tam giác.', en: 'Draw a circle that passes through all three corners of the triangle.' } },
-    { id: 'l5', A: 58, B: 42, cx: 200, cy: 120, turn: 196, to: 'side', order: ['median', 'bisector', 'perp'],
+    { id: 'l5', A: 58, B: 42, cx: 200, cy: 120, turn: 196, to: 'side', order: ['median', 'perp', 'bisector'],
       ask: { vi: 'Khoan một lỗ cách đều ba mép của tấm nhựa tam giác.', en: 'Drill a hole equally far from the three edges of a triangular plastic sheet.' } },
-    { id: 'l6', A: 66, B: 73, cx: 200, cy: 120, turn: 216, to: 'corner', order: ['perp', 'bisector', 'median'],
+    { id: 'l6', A: 66, B: 73, cx: 200, cy: 120, turn: 216, to: 'corner', order: ['bisector', 'perp', 'median'],
       ask: { vi: 'Đặt cục phát wifi cách đều ba nhà ở ba đỉnh tam giác.', en: 'Place a wifi box equally far from three houses at the corners of a triangle.' } }
   ];
   [WHERE, LINES].forEach(function (l) { l.forEach(function (k) { k.R = l === WHERE ? 88 : 92; }); });
   LINES.forEach(function (k) { k.answer = k.to === 'corner' ? 'perp' : 'bisector'; });
-  var NEED = { where: 3, lines: 4 };
+  var NEED = { where: 4, lines: 4 };
   var OPT = {
     'in': { vi: 'Trong tam giác', en: 'Inside the triangle' }, on: { vi: 'Trên một cạnh', en: 'On one side' }, out: { vi: 'Ngoài tam giác', en: 'Outside the triangle' },
     perp: { vi: 'Ba đường trung trực', en: 'Perpendicular bisectors' }, bisector: { vi: 'Ba đường phân giác', en: 'Angle bisectors' }, median: { vi: 'Ba đường trung tuyến', en: 'Medians' }

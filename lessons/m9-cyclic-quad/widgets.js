@@ -90,18 +90,18 @@
     { id: 's2', b: 72, d: 83, mid: 86, b0: 280, dir: 92, order: ['out', 'in', 'on'] },
     { id: 's3', b: 98, d: 82, mid: 90, b0: 255, dir: 112, order: ['on', 'out', 'in'] },
     { id: 's4', b: 88, d: 119, mid: 84, b0: 284, dir: 78, order: ['out', 'on', 'in'] },
-    { id: 's5', b: 57, d: 123, mid: 95, b0: 270, dir: 76, order: ['in', 'on', 'out'] },
-    { id: 's6', b: 109, d: 53, mid: 90, b0: 278, dir: 84, order: ['in', 'on', 'out'] }
+    { id: 's5', b: 57, d: 123, mid: 95, b0: 270, dir: 76, order: ['in', 'out', 'on'] },
+    { id: 's6', b: 109, d: 53, mid: 90, b0: 278, dir: 84, order: ['in', 'out', 'on'] }
   ];
   var PLACES = [
-    { id: 'p1', b: 74, d: 87, mid: 92, b0: 258, dir: 88, order: ['in', 'on', 'out'] },
+    { id: 'p1', b: 74, d: 87, mid: 92, b0: 258, dir: 88, order: ['out', 'on', 'in'] },
     { id: 'p2', b: 113, d: 67, mid: 88, b0: 276, dir: 104, order: ['out', 'on', 'in'] },
     { id: 'p3', b: 58, d: 144, mid: 92, b0: 282, dir: 96, order: ['on', 'in', 'out'] },
-    { id: 'p4', b: 86, d: 94, mid: 94, b0: 264, dir: 72, order: ['on', 'out', 'in'] },
+    { id: 'p4', b: 86, d: 94, mid: 94, b0: 264, dir: 72, order: ['in', 'out', 'on'] },
     { id: 'p5', b: 67, d: 92, mid: 88, b0: 262, dir: 84, order: ['in', 'on', 'out'] },
     { id: 'p6', b: 102, d: 99, mid: 90, b0: 286, dir: 92, order: ['in', 'out', 'on'] }
   ];
-  var NEED = 3, W = 400, HT = 320, OX = 200, OY = 184, R = 92;
+  var NEED = 4, W = 400, HT = 320, OX = 200, OY = 184, R = 92;
   function place(c) { return c.b + c.d === 180 ? 'on' : c.b + c.d > 180 ? 'in' : 'out'; }
 
   function at(deg, r) { var a = deg * Math.PI / 180; return { x: OX + r * Math.cos(a), y: OY - r * Math.sin(a) }; }
