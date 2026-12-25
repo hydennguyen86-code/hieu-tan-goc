@@ -1,108 +1,121 @@
+/* Lesson: c9-organic-alkanes, v2. Sources read 2026-12-25:
+ * - NIST Chemistry WebBook, boiling points (Mask=4): propane 231.1 K (−42 °C), butane 273 ± 1 K (−0.5 °C in tables), isobutane 262 ± 2 K:
+ *   https://webbook.nist.gov/cgi/cbook.cgi?ID=C74986&Mask=4 (C106978, C75285). C₁₈H₃₈ melts at 301 K (28 °C), C₂₅H₅₂ at 327 K (54 °C), so long
+ *   alkanes are solid in a warm room: C593453, C629992. Enthalpy of combustion of the gases (to liquid water): methane 890.7 kJ/mol,
+ *   butane 2877.5 kJ/mol; a3 rounds them to 890 and 2 880.
+ * - Memorial University (Canada), Wöhler made urea in the laboratory in 1828: https://www.mun.ca/biology/scarr/4270_Wohler_Synthesis_of_Urea.html
+ *   (search summary only). Historians add that this alone did not end the "vital force" idea, so the lesson only says that he made it.
+ * - Cold weather, butane stops turning into gas near −0.5 °C while propane still does (search summary only): https://outdoors.org/?p=135878
+ * - GE Appliances, yellow or sooty flames come from an air-flow or gas-pressure problem, call a technician:
+ *   https://products.geappliances.com/appliance/gea-support-search-content?contentId=16965
+ * - Vietnam Fire and Rescue Police advice for a gas smell (open doors, no switches, go outside, call):
+ *   https://lsvn.vn/cuc-canh-sat-pccc-va-cnch-khuyen-cao-an-toan-trong-su-dung-gas-a183076.html (read for lesson c9-fuels)
+ */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL, S = KL.svg, card = S.card;
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
-  function figHook() {
-    var inner = [
-      '<rect x="14" y="14" width="156" height="184" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>',
-      T(92, 42, 'Hợp chất hữu cơ', 'Organic compounds', { size: 15, weight: 700, fill: '#065f46' }),
-      T(92, 102, 'CH₄, C₄H₁₀', 'CH₄, C₄H₁₀', { size: 16, weight: 700, fill: '#047857' }),
-      T(92, 158, 'C₂H₅OH, CH₃COOH', 'C₂H₅OH, CH₃COOH', { size: 15, fill: '#047857' }),
-
-      '<rect x="190" y="14" width="156" height="184" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(268, 42, 'Vô cơ chứa C', 'Inorganic with C', { size: 15, weight: 700, fill: '#92400e' }),
-      T(268, 102, 'CO, CO₂', 'CO, CO₂', { size: 16, weight: 700, fill: '#b45309' }),
-      T(268, 158, 'H₂CO₃, CaCO₃', 'H₂CO₃, CaCO₃', { size: 15, fill: '#78350f' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  /* ---------- pictures ---------- */
+  var INK = '#0f172a', GREY = '#334155', BLUE = '#1d4ed8', RED = '#b91c1c', AMBER = '#92400e', GREEN = '#065f46';
+  function lab(x, y, vi, en, fill, size, anchor) { return S.t(x, y, vi, en, { size: size || 22, weight: 700, fill: fill || INK, anchor: anchor || 'middle' }); }
+  function same(x, y, s, fill, size, anchor) { return lab(x, y, s, s, fill, size, anchor); }
+  function rect(x, y, w, h, fill, line, rx, cls) { return '<rect' + (cls ? ' class="' + cls + '"' : '') + ' x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '" fill="' + fill + '"' + (line ? ' stroke="' + line + '" stroke-width="2.5"' : '') + '/>'; }
+  function circle(x, y, r, fill, line, cls) { return '<circle' + (cls ? ' class="' + cls + '"' : '') + ' cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '"' + (line ? ' stroke="' + line + '" stroke-width="2"' : '') + '/>'; }
+  function path(d, fill, line, w) { return '<path d="' + d + '" fill="' + (fill || 'none') + '"' + (line ? ' stroke="' + line + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"' : '') + '/>'; }
+  function flame(x, y, w, h, fill, line) { return path('M' + x + ',' + (y - h) + ' C' + (x + w * 0.7) + ',' + (y - h * 0.5) + ' ' + (x + w * 0.6) + ',' + y + ' ' + x + ',' + y + ' C' + (x - w * 0.6) + ',' + y + ' ' + (x - w * 0.7) + ',' + (y - h * 0.5) + ' ' + x + ',' + (y - h) + ' Z', fill, line, 2); }
+  /** Structural formula: atoms [symbol, x, y], bonds [from, to]. Lines stop before the letters. */
+  function molecule(atoms, bonds) {
+    var s = '';
+    bonds.forEach(function (b) {
+      var a = atoms[b[0]], c = atoms[b[1]], d = Math.hypot(c[1] - a[1], c[2] - a[2]), ux = (c[1] - a[1]) / d, uy = (c[2] - a[2]) / d, p = a[0].length > 1 ? 23 : 17, r = c[0].length > 1 ? 23 : 17;
+      s += '<line class="bd" x1="' + (a[1] + ux * p).toFixed(1) + '" y1="' + (a[2] + uy * p).toFixed(1) + '" x2="' + (c[1] - ux * r).toFixed(1) + '" y2="' + (c[2] - uy * r).toFixed(1) + '" stroke="' + INK + '" stroke-width="3"/>';
+    });
+    atoms.forEach(function (a) { s += same(a[1], a[2] + 8, a[0], a[0] === 'H' ? BLUE : a[0] === 'O' ? RED : INK); });
+    return s;
   }
-
-  function figOrganicTypes() {
-    var inner = [
-      '<rect x="14" y="14" width="332" height="184" rx="12" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>',
-      T(180, 42, 'Phân loại hợp chất hữu cơ', 'Classifying organic compounds', { size: 15, weight: 700, fill: '#0f172a' }),
-      '<rect x="28" y="66" width="144" height="114" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>',
-      T(100, 96, 'Hydrocarbon', 'Hydrocarbons', { size: 15, weight: 700, fill: '#065f46' }),
-      T(100, 142, 'Chỉ C và H (CH₄)', 'Only C & H (CH₄)', { size: 15, fill: '#047857' }),
-      '<rect x="188" y="66" width="144" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(260, 96, 'Dẫn xuất HC', 'Derivatives', { size: 15, weight: 700, fill: '#1e40af' }),
-      T(260, 142, 'Thêm O, N, Cl…', 'Plus O, N, Cl…', { size: 15, fill: '#1d4ed8' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  /** Open chain with every H drawn. heavy = symbols from left to right, first one at (x, y); C gets H above and below, the ends get H too. */
+  function chain(heavy, x, y, sx, sy, tailH) {
+    var atoms = heavy.map(function (e, i) { return [e, x + i * sx, y]; }), bonds = heavy.slice(1).map(function (_, i) { return [i, i + 1]; });
+    function H(i, dx, dy) { bonds.push([i, atoms.push(['H', atoms[i][1] + dx, y + dy]) - 1]); }
+    H(0, -sx, 0);
+    heavy.forEach(function (e, i) { if (e === 'C') { H(i, 0, -sy); H(i, 0, sy); } });
+    if (tailH !== false) H(heavy.length - 1, sx, 0);
+    return molecule(atoms, bonds);
   }
-
-  function figAlkaneSeries() {
-    var inner = [
-      '<rect x="14" y="14" width="332" height="184" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(180, 40, '4 alkane đầu tiên (CₙH₂ₙ₊₂)', 'First 4 alkanes (CₙH₂ₙ₊₂)', { size: 15, weight: 700, fill: '#1e40af' }),
-      '<rect x="28" y="64" width="144" height="50" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>',
-      T(100, 90, 'CH₄ · Methane', 'CH₄ · Methane', { size: 15, weight: 700, fill: '#1d4ed8' }),
-      '<rect x="188" y="64" width="144" height="50" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>',
-      T(260, 90, 'C₂H₆ · Ethane', 'C₂H₆ · Ethane', { size: 15, weight: 700, fill: '#1d4ed8' }),
-      '<rect x="28" y="128" width="144" height="50" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>',
-      T(100, 154, 'C₃H₈ · Propane', 'C₃H₈ · Propane', { size: 15, weight: 700, fill: '#0f766e' }),
-      '<rect x="188" y="128" width="144" height="50" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>',
-      T(260, 154, 'C₄H₁₀ · Butane', 'C₄H₁₀ · Butane', { size: 15, weight: 700, fill: '#0f766e' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  function flaskUp(x, y, liquid) {   // conical flask standing, mouth on top at (x, y), 130 high
+    return path('M' + (x - 14) + ',' + y + ' V' + (y + 40) + ' L' + (x - 52) + ',' + (y + 124) + ' H' + (x + 52) + ' L' + (x + 14) + ',' + (y + 40) + ' V' + y, '#ffffff', GREY, 3) +
+      (liquid ? path('M' + (x - 37) + ',' + (y + 92) + ' L' + (x - 50) + ',' + (y + 121) + ' H' + (x + 50) + ' L' + (x + 37) + ',' + (y + 92) + ' Z', liquid, GREY, 2) : '');
   }
+  function candle(x, y) { return rect(x - 14, y - 60, 28, 60, '#fef3c7', AMBER, 3) + path('M' + x + ',' + (y - 60) + ' V' + (y - 70), null, INK, 3) + flame(x, y - 70, 20, 30, '#fbbf24', AMBER); }
 
-  function figCombustion() {
-    var inner = [
-      '<rect x="14" y="14" width="332" height="184" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>',
-      T(180, 42, 'Phản ứng cháy toả nhiệt mạnh', 'Strongly exothermic combustion', { size: 15, weight: 700, fill: '#9a3412' }),
-      T(180, 96, 'C₃H₈ + 5O₂ → 3CO₂ + 4H₂O', 'C₃H₈ + 5O₂ → 3CO₂ + 4H₂O', { size: 16, weight: 700, fill: '#c2410c' }),
-      T(180, 146, 'Làm mờ bình (H₂O) · Đục nước vôi (CO₂)', 'Mists glass (H₂O) · Cloudy limewater', { size: 15, fill: '#7c2d12' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
-  }
+  var picHook = card(rect(150, 74, 100, 176, '#e0f2fe', GREY, 12) + rect(154, 128, 92, 118, '#bae6fd', null, 8) + path('M154,128 H246', null, '#0369a1', 3) + rect(158, 44, 84, 30, '#cbd5e1', GREY, 4) + circle(172, 38, 13, '#94a3b8', GREY) + rect(206, 28, 34, 16, '#dc2626', GREY, 4) +
+    same(200, 202, '?', RED, 34), 266);
 
-  function figSummaryMap() {
-    var inner = [
-      '<rect x="86" y="12" width="188" height="50" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5"/>',
-      T(180, 34, 'Hợp chất hữu cơ', 'Organic compounds', { size: 16, weight: 700, fill: '#065f46' }),
-      '<line x1="130" y1="62" x2="88" y2="110" stroke="#475569" stroke-width="2.5"/>',
-      '<line x1="230" y1="62" x2="272" y2="110" stroke="#475569" stroke-width="2.5"/>',
-      '<rect x="14" y="112" width="148" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(88, 142, 'Alkane (CₙH₂ₙ₊₂)', 'Alkanes (CₙH₂ₙ₊₂)', { size: 15, weight: 700, fill: '#1e40af' }),
-      T(88, 174, 'Mạch hở, liên kết đơn', 'Open, single bonds', { size: 15, fill: '#1d4ed8' }),
-      '<rect x="198" y="112" width="148" height="86" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>',
-      T(272, 142, 'Ứng dụng nhiên liệu', 'Fuel applications', { size: 15, weight: 700, fill: '#9a3412' }),
-      T(272, 174, 'Gas, xăng, dầu, nến', 'LPG, petrol, wax', { size: 15, fill: '#c2410c' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
-  }
+  var picOrganic = card(rect(12, 12, 182, 216, '#ecfdf5', '#047857', 12) + rect(206, 12, 182, 216, '#f1f5f9', GREY, 12) + lab(103, 46, 'Hữu cơ', 'Organic', GREEN) + lab(297, 46, 'Vô cơ', 'Inorganic') +
+    path('M44,112 H76 V124 Q84,130 84,140 V176 H36 V140 Q36,130 44,124 Z', '#fde68a', AMBER, 3) + same(60, 212, 'C₄H₁₀', INK, 21) + candle(145, 176) + same(145, 212, 'C₂₅H₅₂', INK, 21) +
+    '<ellipse cx="250" cy="142" rx="27" ry="35" fill="#fef3c7" stroke="#92400e" stroke-width="3"/>' + same(255, 212, 'CaCO₃', INK, 21) +
+    path('M322,104 L328,176 H364 L370,104', '#e0f2fe', GREY, 3) + circle(338, 160, 5, '#fff', GREY) + circle(352, 146, 5, '#fff', GREY) + circle(340, 130, 5, '#fff', GREY) + circle(354, 118, 5, '#fff', GREY) + same(345, 212, 'CO₂', INK, 21), 240);
 
-  function figKpCard(bg, st, vi, en) {
-    return '<svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="12" y="12" width="296" height="116" rx="14" fill="' + bg + '" stroke="' + st + '" stroke-width="2.5"/>' +
-      T(160, 62, vi, en, { size: 17, weight: 700, fill: '#0f172a' }) +
-      '</svg>';
+  /* symbol, then one stub for each valence */
+  function stubs(e, x, y, n, fill) {
+    var dir = { 1: [180], 2: [180, 0], 3: [180, 0, 90], 4: [180, 0, 90, 270] }[n];
+    return dir.map(function (g) { var a = g * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return '<line class="stub ' + e + '" x1="' + (x + 17 * c).toFixed(1) + '" y1="' + (y + 17 * s).toFixed(1) + '" x2="' + (x + 38 * c).toFixed(1) + '" y2="' + (y + 38 * s).toFixed(1) + '" stroke="' + INK + '" stroke-width="4"/>'; }).join('') + same(x, y + 8, e, fill, 24);
   }
+  var picValence = card(stubs('C', 58, 70, 4, INK) + stubs('N', 156, 70, 3, GREEN) + stubs('O', 252, 70, 2, RED) + stubs('H', 352, 70, 1, BLUE) + same(58, 150, 'IV') + same(156, 150, 'III') + same(252, 150, 'II') + same(352, 150, 'I'), 172);
 
-  function figConnectNonmetals() {
-    var inner = [
-      '<rect x="14" y="16" width="148" height="162" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(88, 48, 'Phi kim (Bài 21)', 'Non-metals (L21)', { size: 15, weight: 700, fill: '#92400e' }),
-      T(88, 112, 'C, H, O, N, Cl', 'C, H, O, N, Cl', { size: 15, fill: '#78350f' }),
-      '<line x1="166" y1="97" x2="192" y2="97" stroke="#334155" stroke-width="3"/>',
-      '<polygon points="195,97 185,91 185,103" fill="#334155"/>',
-      '<rect x="198" y="16" width="148" height="162" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>',
-      T(272, 48, 'Hữu cơ (Bài 22)', 'Organic (L22)', { size: 15, weight: 700, fill: '#065f46' }),
-      T(272, 112, 'Liên kết cộng hoá trị', 'Covalent bonds', { size: 15, fill: '#047857' })
-    ];
-    return '<svg viewBox="0 0 360 194" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
-  }
+  var picChains = card(molecule([['C', 90, 44], ['C', 160, 44], ['C', 230, 44], ['C', 300, 44]], [[0, 1], [1, 2], [2, 3]]) +
+    molecule([['C', 40, 124], ['C', 104, 124], ['C', 168, 124], ['C', 104, 188]], [[0, 1], [1, 2], [1, 3]]) +
+    molecule([['C', 270, 124], ['C', 334, 124], ['C', 334, 188], ['C', 270, 188]], [[0, 1], [1, 2], [2, 3], [3, 0]]), 216);
+
+  var picIsomers = card(chain(['C', 'C', 'O'], 78, 72, 54, 46) + path('M294,36 L302,112 H350 L358,36', '#ffffff', GREY, 3) + path('M298,70 L302,110 H350 L354,70 Z', '#bae6fd', '#0369a1', 2) +
+    '<line x1="16" y1="142" x2="384" y2="142" stroke="#94a3b8" stroke-width="2"/>' +
+    molecule([['C', 78, 212], ['O', 132, 212], ['C', 186, 212], ['H', 24, 212], ['H', 78, 166], ['H', 78, 258], ['H', 186, 166], ['H', 186, 258], ['H', 240, 212]], [[0, 1], [1, 2], [3, 0], [4, 0], [5, 0], [6, 2], [7, 2], [2, 8]]) +
+    rect(288, 172, 76, 80, '#ffffff', GREY, 8) + [[304, 188], [334, 196], [350, 216], [310, 218], [332, 238], [302, 240]].map(function (p) { return circle(p[0], p[1], 6, '#fdba74', GREY); }).join(''), 284);
+
+  var picFamily = card(rect(10, 12, 184, 200, '#eff6ff', BLUE, 12) + rect(206, 12, 184, 200, '#fff7ed', AMBER, 12) + lab(102, 46, 'Chỉ có C, H', 'Only C and H', BLUE) + lab(298, 46, 'Có thêm O, N', 'Also O, N, Cl', AMBER) +
+    ['CH₄', 'C₂H₄', 'C₆H₆'].map(function (f, i) { return same(102, 104 + 42 * i, f); }).join('') + ['CH₃–Cl', 'C₂H₅–OH', 'CH₃–NH₂'].map(function (f, i) { return same(298, 104 + 42 * i, f); }).join(''), 224);
+
+  var picFour = card(['CH₄', 'CH₃–CH₃', 'CH₃–CH₂–CH₃', 'CH₃–CH₂–CH₂–CH₃'].map(function (f, i) {
+    var y = 14 + 50 * i; return rect(12, y, 376, 42, i % 2 ? '#eff6ff' : '#ffffff', '#93c5fd', 8) + same(62, y + 29, ['CH₄', 'C₂H₆', 'C₃H₈', 'C₄H₁₀'][i], BLUE) + same(258, y + 29, f);
+  }).join(''), 222);
+
+  /* butane: 4 C, a pair of H on each, one more H at each end */
+  var picFormula = card([0, 1, 2, 3].map(function (i) { return rect(92 + 60 * i, 26, 36, 144, '#dbeafe', null, 8, 'pair'); }).join('') + rect(32, 78, 36, 40, '#fde68a', null, 8, 'end') + rect(332, 78, 36, 40, '#fde68a', null, 8, 'end') +
+    chain(['C', 'C', 'C', 'C'], 110, 98, 60, 52) + same(200, 208, '2 · 4 + 2 = 10 H'), 226);
+
+  var picTest = card('<g transform="translate(96 160) scale(1 -1)">' + flaskUp(0, 0) + '</g>' + [[70, 54], [84, 66], [110, 58], [124, 72], [76, 82], [104, 86], [96, 46]].map(function (p) { return circle(p[0], p[1], 4, '#7dd3fc', '#0369a1', 'dew'); }).join('') +
+    flame(96, 158, 14, 26, '#fbbf24', AMBER) + rect(91, 162, 10, 34, '#94a3b8', GREY, 3) + rect(84, 196, 24, 34, '#dc2626', GREY, 5) + S.arrow(176, 110, 222, 110, GREY, 5) + flaskUp(304, 36, '#e2e8f0') +
+    [[274, 140], [290, 148], [304, 138], [318, 149], [332, 141]].map(function (p) { return circle(p[0], p[1], 3, '#ffffff', GREY, 'cloud'); }).join('') + lab(280, 196, 'Nước vôi vẩn đục', 'Cloudy limewater', INK, 22), 240);
+
+  var EQ = '2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O';
+  var picBurn = card(same(200, 44, EQ, INK, 21) + path('M140,96 H260 V134 Q260,146 248,146 H152 Q140,146 140,134 Z', '#cbd5e1', GREY, 3) + path('M260,106 H304', null, GREY, 7) + [158, 186, 214, 242].map(function (x) { return flame(x, 186, 18, 32, '#60a5fa', BLUE); }).join('') + rect(130, 188, 140, 12, '#475569', GREY, 4) +
+    path('M168,86 q-7,-8 0,-15 M200,86 q-7,-8 0,-15 M232,86 q-7,-8 0,-15', null, '#64748b', 3), 214);
+
+  function pot(x, dirty) { return path('M' + (x - 52) + ',74 H' + (x + 52) + ' V106 Q' + (x + 52) + ',118 ' + (x + 40) + ',118 H' + (x - 40) + ' Q' + (x - 52) + ',118 ' + (x - 52) + ',106 Z', '#e2e8f0', GREY, 3) + (dirty ? path('M' + (x - 50) + ',108 Q' + (x - 48) + ',116 ' + (x - 40) + ',116 H' + (x + 40) + ' Q' + (x + 48) + ',116 ' + (x + 50) + ',108 Z', '#111827', '#111827', 4) : ''); }
+  var picPoor = card(lab(102, 28, 'Đủ oxygen', 'Enough O₂') + lab(298, 28, 'Thiếu oxygen', 'Too little O₂') + pot(102) + pot(298, true) + [66, 90, 114, 138].map(function (x) { return flame(x, 166, 18, 34, '#60a5fa', BLUE); }).join('') + [262, 286, 310, 334].map(function (x) { return flame(x, 166, 20, 40, '#fbbf24', AMBER); }).join('') +
+    rect(42, 168, 120, 10, '#475569', GREY, 3) + rect(238, 168, 120, 10, '#475569', GREY, 3) + same(102, 214, 'CO₂, H₂O') + lab(298, 214, 'Muội than, CO', 'Soot, CO', RED), 250);
+
+  function tube(x, color) { return path('M' + (x - 30) + ',26 V128 A30,30 0 0 0 ' + (x + 30) + ',128 V26', '#ffffff', GREY, 3) + path('M' + (x - 28) + ',66 V128 A28,28 0 0 0 ' + (x + 28) + ',128 V66 Z', color, null) + rect(x - 14, 62, 28, 22, '#fef3c7', AMBER, 3, 'wax'); }
+  var picInert = card(tube(110, '#fce7f3') + tube(290, '#dbeafe') + lab(110, 196, 'Acid loãng', 'Dilute acid') + lab(290, 196, 'Base loãng', 'Dilute base'), 232);
+
+  var picStates = card(path('M42,66 H90 V84 Q112,92 112,112 V156 H20 V112 Q20,92 42,84 Z', '#fca5a5', RED, 3) + rect(54, 48, 24, 18, '#94a3b8', GREY, 3) + path('M162,74 H216 L236,94 V156 H162 Z', '#fde68a', AMBER, 3) + rect(172, 58, 26, 16, '#475569', GREY, 3) + rect(178, 104, 42, 34, '#fffbeb', AMBER, 4) + candle(334, 156) +
+    same(66, 190, 'C₃H₈', INK, 21) + same(200, 190, 'C₈H₁₈', INK, 21) + same(334, 190, 'C₂₅H₅₂', INK, 21) + lab(66, 222, 'Khí', 'Gas') + lab(200, 222, 'Lỏng', 'Liquid') + lab(334, 222, 'Rắn', 'Solid'), 252);
+
+  var picSalt = card(rect(10, 12, 184, 170, '#ffffff', GREY, 12) + rect(206, 12, 184, 170, '#ffffff', GREY, 12) + circle(66, 98, 34, '#e9d5ff', '#6b21a8') + circle(138, 98, 34, '#bbf7d0', '#047857') + same(66, 106, 'Na⁺') + same(138, 106, 'Cl⁻') +
+    molecule([['C', 292, 98], ['H', 240, 98], ['H', 292, 50], ['H', 292, 146]], [[0, 1], [0, 2], [0, 3]]) + same(320, 107, '?', RED, 24) + same(358, 106, 'Cl', '#047857'), 194);
+
+  var picSummary = card(rect(110, 8, 180, 56, '#ecfdf5', '#047857', 10) + lab(200, 32, 'Hữu cơ', 'Organic', GREEN) + path('M150,64 L102,88 M250,64 L298,88', null, GREY, 3) + rect(12, 90, 182, 56, '#eff6ff', BLUE, 10) + lab(103, 114, 'Hydrocarbon', 'Hydrocarbons', BLUE, 22) + rect(206, 90, 182, 56, '#fff7ed', AMBER, 10) + lab(297, 114, 'Dẫn xuất', 'Derivatives', AMBER) +
+    path('M103,146 V170', null, GREY, 3) + rect(12, 172, 182, 58, '#dbeafe', BLUE, 10) + lab(103, 197, 'Alkane', 'Alkanes', BLUE) + S.arrow(200, 197, 232, 197, GREY, 4) + same(310, 190, 'CO₂ + H₂O') + lab(310, 218, 'Toả nhiệt', 'Heat', RED), 252);
 
   KL.registerLesson({
     id: 'c9-organic-alkanes',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q(
-      'Vì sao CO₂ và CaCO₃ có carbon mà không phải chất hữu cơ, và vì sao alkane là nguồn nhiên liệu quen thuộc?',
-      'Why are CO₂ and CaCO₃ not organic despite having carbon, and why are alkanes such common fuels?'
+      'Vỏ trứng có carbon mà không phải chất hữu cơ, xăng lại là chất hữu cơ. Vì sao? Và vì sao gas, xăng, nến cùng một họ alkane?',
+      'Eggshell contains carbon yet is not organic, while petrol is. Why? And why do cooking gas, petrol and candles belong to one family, the alkanes?'
     ),
     terms: [
       { vi: 'hợp chất hữu cơ', en: 'organic compound' },
@@ -121,118 +134,108 @@
     steps: {
       hook: {
         scenario: q(
-          'Khí gas nấu ăn (butane C₄H₁₀), giấm ăn (CH₃COOH), khí thải CO₂ và đá vôi (CaCO₃) đều chứa nguyên tố carbon. Nhưng hoá học lại chia chúng vào hai nhóm khác nhau!',
-          'Cooking gas (butane C₄H₁₀), vinegar (CH₃COOH), exhaust CO₂, and limestone (CaCO₃) all contain carbon—yet chemistry puts them in two different groups!'
+          'Con nhìn chiếc bật lửa trong suốt mà người lớn hay dùng để châm bếp. Bên trong có chất lỏng trong veo như nước.',
+          'Look at the clear lighter that grown-ups use to light a stove. Inside there is a liquid as clear as water.'
         ),
-        figure: {
-          svg: figHook(),
-          alt: q('CH₄, C₄H₁₀, C₂H₅OH, CH₃COOH là hợp chất hữu cơ; còn CO, CO₂, H₂CO₃, CaCO₃ là hợp chất vô cơ chứa carbon.', 'CH₄, C₄H₁₀, C₂H₅OH, CH₃COOH are organic; CO, CO₂, H₂CO₃, CaCO₃ are inorganic carbon compounds.')
-        },
-        prompt: q('Chất nào sau đây tuy có nguyên tố carbon nhưng thuộc nhóm hợp chất vô cơ?', 'Which substance contains carbon yet belongs to inorganic compounds?'),
+        figure: { svg: picHook, alt: q('Chiếc bật lửa trong suốt có chất lỏng bên trong, trên chất lỏng là dấu hỏi.', 'A clear lighter with a liquid inside, marked with a question mark.') },
+        prompt: q('Con đoán chất lỏng đó là gì?', 'What do you think the liquid is?'),
         options: [
-          { text: q('CO₂ và muối carbonate như CaCO₃', 'CO₂ and carbonate salts like CaCO₃') },
-          { text: q('Methane (CH₄) và butane (C₄H₁₀)', 'Methane (CH₄) and butane (C₄H₁₀)') },
-          { text: q('Ethylic alcohol (C₂H₅OH) và acetic acid (CH₃COOH)', 'Ethylic alcohol (C₂H₅OH) and acetic acid (CH₃COOH)') }
+          { text: q('Butane, bình thường là chất khí', 'Butane, normally a gas') },
+          { text: q('Xăng, giống xăng của xe máy', 'Petrol, as used in motorbikes') },
+          { text: q('Cồn, giống cồn sát khuẩn tay', 'Alcohol, as in hand sanitiser') }
         ],
         answer: 0,
         reveal: q(
-          'Đúng rồi! Hợp chất của carbon là hợp chất hữu cơ, trừ carbon monoxide (CO), carbon dioxide (CO₂), acid H₂CO₃ và các muối carbonate (như CaCO₃).',
-          'Right! Carbon compounds are organic except CO, CO₂, carbonic acid (H₂CO₃), and carbonate salts (like CaCO₃).'
+          'Đó là butane, C₄H₁₀. Trong phòng ấm, butane là chất khí. Ở trong bật lửa, butane bị nén chặt nên thành chất lỏng. Butane thuộc họ alkane. Con chỉ nhìn thôi, đừng nghịch bật lửa nhé.',
+          'It is butane, C₄H₁₀. In a warm room butane is a gas. Inside the lighter it is squeezed so tightly that it becomes a liquid. Butane belongs to the alkane family. Just look, and never play with a lighter.'
         )
       },
       explore: {
         intro: q(
-          'Kéo thanh trượt số nguyên tử carbon (n từ 1 đến 4) để tự lắp phân tử methane, ethane, propane, butane và kiểm tra công thức CₙH₂ₙ₊₂.',
-          'Drag the carbon count slider (n = 1 to 4) to build methane, ethane, propane, and butane and verify CₙH₂ₙ₊₂.'
+          '**Gắn H:** đoán xem khung phân tử cần thêm mấy nguyên tử H. **Xếp nhóm:** đoán xem chất thuộc nhóm nào. Mỗi câu chỉ tính lần đoán đầu.',
+          '**Add the H:** guess how many H atoms a skeleton needs. **Sort:** guess which group a substance belongs to. Only your first guess counts.'
         ),
         widget: 'c9-organic-alkanes/alkane-builder',
         tasks: [
-          { id: 'c9oa-t1', auto: true, text: q('Tăng n lên 3 hoặc 4 để xem mạch carbon và công thức cấu tạo của propane hoặc butane.', 'Increase n to 3 or 4 to view the carbon chain of propane or butane.') },
-          { id: 'c9oa-t2', auto: true, text: q('So sánh phân tử nhỏ nhất (n = 1) và butane (n = 4) xem mỗi carbon luôn có mấy liên kết đơn.', 'Compare the smallest alkane (n = 1) with butane (n = 4) to see each carbon\'s 4 single bonds.') }
+          { id: 'c9oa-t1', auto: true, text: q('Mở Gắn H. Đoán đúng ngay lần đầu ở 4 câu khác nhau.', 'Open Add the H. Guess right the first time in 4 different cases.') },
+          { id: 'c9oa-t2', auto: true, text: q('Mở Xếp nhóm. Đoán đúng ngay lần đầu ở 4 chất khác nhau.', 'Open Sort. Guess right the first time for 4 different substances.') }
         ]
       },
       why: {
         blocks: [
           {
             type: 'chain',
-            title: q('Hợp chất hữu cơ, dãy alkane và phản ứng cháy', 'Organic compounds, alkanes, and combustion'),
+            title: q('Hợp chất hữu cơ là gì?', 'What is an organic compound?'),
             items: [
-              {
-                svg: figOrganicTypes(),
-                alt: q('Hợp chất hữu cơ chia làm 2 loại: hydrocarbon (chỉ C và H) và dẫn xuất hydrocarbon (thêm O, N, Cl…).', 'Organic compounds split into hydrocarbons (C and H only) and hydrocarbon derivatives (plus O, N, Cl…).'),
-                text: q('Hợp chất hữu cơ chia thành hydrocarbon (chỉ C, H) và dẫn xuất hydrocarbon (thêm O, N, Cl…).', 'Organic compounds split into hydrocarbons (C and H only) and derivatives (also containing O, N, Cl…).')
-              },
-              {
-                svg: figAlkaneSeries(),
-                alt: q('Bốn alkane đầu: CH₄ methane, C₂H₆ ethane, C₃H₈ propane, C₄H₁₀ butane theo công thức CₙH₂ₙ₊₂.', 'First 4 alkanes: methane CH₄, ethane C₂H₆, propane C₃H₈, butane C₄H₁₀ following CₙH₂ₙ₊₂.'),
-                text: q('Alkane là hydrocarbon mạch hở chỉ có liên kết đơn, công thức chung CₙH₂ₙ₊₂ (n ≥ 1).', 'Alkanes are open-chain hydrocarbons with only single bonds and general formula CₙH₂ₙ₊₂ (n ≥ 1).')
-              },
-              {
-                svg: figCombustion(),
-                alt: q('Đốt alkane toả nhiệt mạnh tạo CO₂ làm đục nước vôi trong và H₂O làm mờ thành bình.', 'Burning alkanes releases strong heat, forming CO₂ (clouds limewater) and H₂O (mists glass).'),
-                text: q('Alkane cháy toả nhiệt mạnh tạo chủ yếu CO₂ và H₂O nên được dùng rộng rãi làm nhiên liệu.', 'Alkanes burn exothermically to form mainly CO₂ and H₂O, making them widely used fuels.')
-              }
+              { svg: picOrganic, alt: q('Hữu cơ: gas C₄H₁₀, nến C₂₅H₅₂. Vô cơ: vỏ trứng CaCO₃, khí CO₂ trong nước ngọt.', 'Organic: cooking gas C₄H₁₀, candle wax C₂₅H₅₂. Inorganic: eggshell CaCO₃, CO₂ gas in fizzy drinks.'),
+                text: q('Hợp chất hữu cơ là hợp chất của carbon. Một số ít ngoại lệ được xếp vào vô cơ, như CO, CO₂, muối carbonate.', 'Organic compounds are compounds of carbon. A few exceptions count as inorganic, such as CO, CO₂ and carbonate salts.') },
+              { svg: picValence, alt: q('C có bốn gạch nối, N ba gạch, O hai gạch, H một gạch.', 'C has four bonds, N three, O two, H one.'),
+                text: q('Carbon luôn có hoá trị IV. Mỗi gạch nối là một cặp electron góp chung, gọi là liên kết cộng hoá trị.', 'In organic compounds carbon always has valence IV. Each line is a shared pair of electrons, called a covalent bond.') },
+              { svg: picChains, alt: q('Bốn nguyên tử C nối thành mạch không nhánh, mạch có nhánh và mạch vòng. Hình không vẽ các nguyên tử H.', 'Four C atoms joined as an unbranched chain, a branched chain and a ring. The H atoms are not drawn.'),
+                text: q('Các C nối được với nhau thành mạch không nhánh, có nhánh hoặc vòng. Vì thế có rất nhiều chất hữu cơ.', 'C atoms can join into unbranched chains, branched chains or rings. That is why there are so many organic compounds.') },
+              { svg: picIsomers, alt: q('Hai cách nối của C₂H₆O. Cách trên là cồn, chất lỏng. Cách dưới là dimethyl ether, chất khí.', 'Two ways to join C₂H₆O. The upper one is ethanol, a liquid. The lower one is dimethyl ether, a gas.'),
+                text: q('Cùng là C₂H₆O mà nối theo hai trật tự thì ra hai chất khác hẳn. Công thức cấu tạo cho thấy trật tự ấy.', 'Both are C₂H₆O, but two bonding orders give two quite different substances. A structural formula shows that order.') }
+            ]
+          },
+          { type: 'text', text: q('**Công thức phân tử** cho biết có những nguyên tử nào, mỗi loại mấy nguyên tử. **Công thức cấu tạo** cho biết thêm nguyên tử nào nối với nguyên tử nào, bằng liên kết đơn hay đôi.', 'A **molecular formula** tells which atoms there are and how many of each. A **structural formula** also tells which atom is joined to which, by a single or a double bond.') },
+          {
+            type: 'chain',
+            title: q('Họ alkane', 'The alkane family'),
+            items: [
+              { svg: picFamily, alt: q('Hydrocarbon: CH₄, C₂H₄, C₆H₆. Dẫn xuất: CH₃Cl, C₂H₅OH, CH₃NH₂.', 'Hydrocarbons: CH₄, C₂H₄, C₆H₆. Derivatives: CH₃Cl, C₂H₅OH, CH₃NH₂.'),
+                text: q('Hydrocarbon chỉ gồm C và H. Có thêm O, N, Cl… thì gọi là dẫn xuất của hydrocarbon.', 'Hydrocarbons have only C and H. With O, N, Cl… as well, a compound is called a hydrocarbon derivative.') },
+              { svg: picFour, alt: q('CH₄; C₂H₆ là CH₃–CH₃; C₃H₈ là CH₃–CH₂–CH₃; C₄H₁₀ là CH₃–CH₂–CH₂–CH₃.', 'CH₄; C₂H₆ is CH₃–CH₃; C₃H₈ is CH₃–CH₂–CH₃; C₄H₁₀ is CH₃–CH₂–CH₂–CH₃.'),
+                text: q('Alkane là hydrocarbon mạch hở, chỉ có liên kết đơn. Bốn chất đầu tiên là methane, ethane, propane, butane.', 'Alkanes are open-chain hydrocarbons with single bonds only. The first four are methane, ethane, propane and butane.') },
+              { svg: picFormula, alt: q('Phân tử butane: bốn C, mỗi C giữ một cặp H, hai đầu mạch thêm hai H.', 'A butane molecule: four C atoms, a pair of H on each, and one more H at each end.'),
+                text: q('Mỗi C giữ hai H, hai đầu mạch thêm hai H nữa. Vì vậy alkane có công thức chung CₙH₂ₙ₊₂.', 'Each C holds two H, and the two chain ends add two more. So the general formula of alkanes is CₙH₂ₙ₊₂.') }
             ]
           },
           {
-            type: 'text',
-            text: q(
-              'Trong hợp chất hữu cơ, carbon luôn hoá trị IV, tạo mạch thẳng, nhánh hoặc vòng. Khác cấu tạo cho tính chất khác hẳn.',
-              'In organic compounds, carbon always has valence IV and links into unbranched, branched, or ring chains. Different structures with the same formula yield very different properties.'
-            )
+            type: 'chain',
+            title: q('Alkane cháy và được dùng làm gì?', 'How alkanes burn and what they are for'),
+            items: [
+              { svg: picTest, alt: q('Đốt butane dưới bình khô úp ngược, thành bình đọng hơi nước. Rót nước vôi trong vào bình thì nước vôi vẩn đục.', 'Butane burns under a dry upturned flask and water mist forms inside. Limewater poured into the flask turns cloudy.'),
+                text: q('Thầy cô đốt butane dưới bình khô, thành bình mờ hơi nước. Rót nước vôi trong vào, nước vôi vẩn đục vì có CO₂.', 'A teacher burns butane under a dry flask and water mist forms inside. Limewater poured in turns cloudy because of CO₂.') },
+              { svg: picBurn, alt: q('Bếp gas đun nồi. ' + EQ + '.', 'A gas stove heating a pot. ' + EQ + '.'),
+                text: q('Đủ oxygen, alkane cháy hoàn toàn thành CO₂ và nước, toả nhiều nhiệt. Nhờ vậy ta dùng alkane làm nhiên liệu.', 'With enough oxygen, alkanes burn completely to CO₂ and water and give off much heat. That is why we use them as fuels.') },
+              { svg: picPoor, alt: q('Đủ oxygen thì lửa xanh, đáy nồi sạch. Thiếu oxygen thì lửa vàng, đáy nồi bám muội than và có khí CO.', 'With enough oxygen the flame is blue and the pot stays clean. With too little, the flame is yellow, soot sticks to the pot and CO forms.'),
+                text: q('Thiếu oxygen, một phần alkane cháy dở thành muội than và khí CO rất độc, không màu, không mùi.', 'With too little oxygen, part of the alkane burns only halfway to soot and CO, a very toxic gas with no colour or smell.') },
+              { svg: picInert, alt: q('Mẩu nến nằm trong ống acid loãng và ống base loãng, không có gì xảy ra.', 'Pieces of candle wax in dilute acid and in dilute base. Nothing happens.'),
+                text: q('Ở nhiệt độ thường, alkane khá trơ. Alkane không phản ứng với acid, base và nhiều chất khác.', 'At room temperature alkanes are rather unreactive. They do not react with acids, bases and many other substances.') },
+              { svg: picStates, alt: q('Bình gas chứa C₃H₈ ở thể khí khi thoát ra, can xăng có C₈H₁₈ lỏng, cây nến có C₂₅H₅₂ rắn.', 'A gas bottle with C₃H₈, a gas once let out; a petrol can with liquid C₈H₁₈; a candle with solid C₂₅H₅₂.'),
+                text: q('Phân tử càng dài càng hút nhau mạnh. Mạch ngắn là khí, dài hơn là xăng dầu lỏng, dài nữa là nến rắn.', 'Longer molecules attract each other more. Short chains are gases, longer ones are liquid petrol and diesel, still longer ones solid wax.') }
+            ]
           },
-          {
-            type: 'callout',
-            kind: 'warning',
-            text: q(
-              'Khí gas (propane, butane) rất dễ cháy nổ; khi ngửi thấy mùi gas rò rỉ trong bếp, tuyệt đối không bật công tắc điện hay đánh lửa mà phải khoá van và mở thoáng cửa.',
-              'LPG gas (propane, butane) is highly flammable; if you smell a leak, never flip switches or light sparks—shut the valve and ventilate immediately.'
-            )
-          },
+          { type: 'callout', kind: 'warning', text: q('Con không tự châm bếp gas, bật lửa hay xăng. Nếu ngửi thấy mùi gas, đừng chạm vào công tắc điện. Con mở cửa, ra ngoài rồi báo người lớn.', 'Never light a gas stove, a lighter or petrol yourself. If you smell gas, do not touch any electric switch. Open the door, go outside and tell an adult.') },
+          { type: 'callout', kind: 'myth', text: q('“Hữu cơ nghĩa là sạch.” Trên nhãn rau, chữ này nói về cách trồng. Trong hoá học, xăng và nhựa cũng là chất hữu cơ.', '“Organic means clean.” On a vegetable label the word is about farming. In chemistry, petrol and plastics are organic too.') },
+          { type: 'callout', kind: 'myth', text: q('“Chỉ cơ thể sống mới tạo ra chất hữu cơ.” Không phải. Năm 1828, nhà hoá học Wöhler đã làm ra urea trong phòng thí nghiệm.', '“Only living things can make organic compounds.” Not so. In 1828 the chemist Wöhler made urea in his laboratory.') },
           {
             type: 'check',
             question: {
-              id: 'c9oa-c1',
-              type: 'mcq',
-              prompt: q('Tại sao ethylic alcohol (CH₃–CH₂–OH) và dimethyl ether (CH₃–O–CH₃) đều có công thức phân tử C₂H₆O nhưng tính chất lại khác hẳn nhau?', 'Why do ethylic alcohol (CH₃–CH₂–OH) and dimethyl ether (CH₃–O–CH₃) share formula C₂H₆O yet have very different properties?'),
+              id: 'c9oa-c1', type: 'mcq',
+              prompt: q('Cặp nào là hai chất khác nhau nhưng có cùng công thức phân tử?', 'Which pair shows two different substances with the same molecular formula?'),
               options: [
-                { text: q('Vì trật tự liên kết các nguyên tử (công thức cấu tạo) khác nhau', 'Because the bonding order of atoms (structural formula) differs'), correct: true, feedback: q('Chính xác! Tính chất hợp chất hữu cơ phụ thuộc đồng thời vào thành phần phân tử và cấu tạo hoá học.', 'Correct! Organic properties depend on both molecular composition and structural arrangement.') },
-                { text: q('Vì ethylic alcohol chứa nhiều nguyên tử carbon hơn dimethyl ether', 'Because ethylic alcohol has more carbon atoms than dimethyl ether'), feedback: q('Cả hai đều có đúng 2 nguyên tử C, 6 nguyên tử H và 1 nguyên tử O.', 'Both have exactly 2 C, 6 H, and 1 O atoms.') },
-                { text: q('Vì một chất là hợp chất vô cơ còn chất kia là kim loại', 'Because one is inorganic and the other is a metal'), feedback: q('Cả hai đều là dẫn xuất của hydrocarbon thuộc nhóm hợp chất hữu cơ.', 'Both are organic hydrocarbon derivatives.') },
-                { text: q('Vì trong dimethyl ether nguyên tử carbon có hoá trị II', 'Because carbon has valence II in dimethyl ether'), feedback: q('Trong mọi hợp chất hữu cơ, carbon luôn có hoá trị IV.', 'Carbon always has valence IV in organic compounds.') }
+                { text: q('CH₃–\u2060CH₂–\u2060CH₂–\u2060OH và CH₃–\u2060CH₂–\u2060O–\u2060CH₃', 'CH₃–\u2060CH₂–\u2060CH₂–\u2060OH and CH₃–\u2060CH₂–\u2060O–\u2060CH₃'), correct: true, feedback: q('Cùng là C₃H₈O, nhưng O nằm ở hai chỗ khác nhau trong mạch.', 'Both are C₃H₈O, but O sits in different places in the chain.') },
+                { text: q('CH₃–\u2060CH₂–\u2060CH₂–\u2060OH và HO–\u2060CH₂–\u2060CH₂–\u2060CH₃', 'CH₃–\u2060CH₂–\u2060CH₂–\u2060OH and HO–\u2060CH₂–\u2060CH₂–\u2060CH₃'), feedback: q('Con thử đọc công thức thứ hai từ phải sang trái xem trật tự nối có đổi không.', 'Read the second formula from right to left. Has the order of the atoms changed?') },
+                { text: q('CH₃–\u2060CH₂–\u2060CH₃ và CH₃–\u2060CH₂–\u2060CH₂–\u2060CH₃', 'CH₃–\u2060CH₂–\u2060CH₃ and CH₃–\u2060CH₂–\u2060CH₂–\u2060CH₃'), feedback: q('Đây là hai chất khác nhau. Con đếm lại số C ở mỗi bên nhé.', 'These are different substances. Count the C atoms on each side.') },
+                { text: q('CH₃–\u2060CH₃ và CH₂=CH₂', 'CH₃–\u2060CH₃ and CH₂=CH₂'), feedback: q('Số C bằng nhau rồi. Con đếm tiếp số H.', 'The numbers of C match. Now count the H atoms.') }
               ],
-              explain: q('Cùng công thức phân tử C₂H₆O nhưng trật tự liên kết khác nhau nên tạo hai chất hữu cơ có tính chất vật lí và hoá học khác hẳn nhau.', 'Sharing formula C₂H₆O with different bonding orders produces two distinct compounds with different properties.')
+              explain: q('Muốn biết có cùng công thức phân tử không thì đếm từng loại nguyên tử. Muốn biết có phải hai chất không thì xem nguyên tử nào nối với nguyên tử nào. Viết ngược lại vẫn là một chất.', 'To compare molecular formulas, count each kind of atom. To see if there are two substances, look at which atom is joined to which. Writing a formula backwards does not make a new substance.')
             }
           }
         ]
       },
       summary: {
         figure: {
-          svg: figSummaryMap(),
-          alt: q('Sơ đồ tổng kết hợp chất hữu cơ, dãy alkane CₙH₂ₙ₊₂ và các dạng nhiên liệu.', 'Concept map of organic compounds, CₙH₂ₙ₊₂ alkanes, and fuel applications.'),
-          caption: q('Hợp chất hữu cơ, cấu tạo alkane và ứng dụng nhiên liệu.', 'Organic compounds, alkane structure, and fuel uses.')
+          svg: picSummary,
+          alt: q('Hữu cơ chia thành hydrocarbon và dẫn xuất. Alkane thuộc hydrocarbon, cháy cho CO₂, H₂O và toả nhiệt.', 'Organic compounds split into hydrocarbons and derivatives. Alkanes are hydrocarbons; they burn to CO₂ and H₂O and give off heat.'),
+          caption: q('Alkane đứng ở đâu trong thế giới chất hữu cơ.', 'Where alkanes sit in the organic world.')
         },
         keyPoints: [
-          {
-            svg: figKpCard('#ecfdf5', '#10b981', 'HCHC: chứa C (trừ CO₂…)', 'Organic: C (not CO₂…)'),
-            alt: q('Định nghĩa hợp chất hữu cơ và phân loại.', 'Definition and classification of organic compounds.'),
-            text: q('HCHC chứa C (trừ CO, CO₂, muối carbonate).', 'Organic has C (except CO, CO₂, carbonates).')
-          },
-          {
-            svg: figKpCard('#eff6ff', '#2563eb', 'Hoá trị IV · Mạch C', 'Valence IV · C chains'),
-            alt: q('Carbon luôn hoá trị IV và tạo mạch carbon.', 'Carbon always has valence IV and forms chains.'),
-            text: q('Carbon hoá trị IV, tạo mạch thẳng, nhánh, vòng.', 'Carbon has valence IV, forming open or ring chains.')
-          },
-          {
-            svg: figKpCard('#fef3c7', '#d97706', 'Alkane: CₙH₂ₙ₊₂', 'Alkane: CₙH₂ₙ₊₂'),
-            alt: q('Công thức chung của alkane mạch hở liên kết đơn.', 'General formula of single-bonded open-chain alkanes.'),
-            text: q('Alkane mạch hở liên kết đơn: CH₄, C₂H₆, C₃H₈, C₄H₁₀.', 'Single-bond open alkanes: CH₄, C₂H₆, C₃H₈, C₄H₁₀.')
-          },
-          {
-            svg: figKpCard('#fff7ed', '#ea580c', 'Cháy → CO₂ + H₂O', 'Burns → CO₂ + H₂O'),
-            alt: q('Phản ứng cháy toả nhiệt mạnh dùng làm nhiên liệu.', 'Exothermic combustion powers fuels.'),
-            text: q('Cháy toả nhiệt mạnh → dùng làm gas, xăng, dầu, nến.', 'Exothermic burning powers LPG, petrol, diesel, wax.')
-          }
+          { svg: picOrganic, alt: q('Hai nhóm hữu cơ và vô cơ.', 'The organic and inorganic groups.'), text: q('Hữu cơ là hợp chất của carbon, trừ CO, CO₂, muối carbonate…', 'Organic: compounds of carbon, except CO, CO₂, carbonates…') },
+          { svg: picChains, alt: q('Mạch không nhánh, có nhánh, vòng.', 'Unbranched, branched and ring chains.'), text: q('Carbon hoá trị IV. Trật tự nối khác nhau thì ra chất khác nhau.', 'Carbon has valence IV. A different bonding order gives a different substance.') },
+          { svg: picFormula, alt: q('Butane với bốn cặp H và hai H ở đầu mạch.', 'Butane with four pairs of H and two H at the ends.'), text: q('Alkane mạch hở, chỉ có liên kết đơn, công thức CₙH₂ₙ₊₂.', 'Alkanes: open chain, single bonds only, formula CₙH₂ₙ₊₂.') },
+          { svg: picPoor, alt: q('Lửa xanh khi đủ oxygen, lửa vàng khi thiếu.', 'A blue flame with enough oxygen, a yellow one without.'), text: q('Alkane cháy toả nhiệt, cho CO₂ và nước. Thiếu oxygen sinh CO độc.', 'Alkanes burn to CO₂ and water. Too little oxygen gives toxic CO.') }
         ],
         links: [
           {
@@ -247,153 +250,122 @@
       practice: {
         questions: [
           {
-            id: 'c9oa-p1',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: q(
-              'An nhìn công thức ethylene CH₂=CH₂ và nói: "Vì chỉ chứa carbon và hydrogen nên ethylene cũng là một alkane." An sai ở đâu?',
-              'An sees ethylene CH₂=CH₂ and says: "Since it only has carbon and hydrogen, ethylene is also an alkane." What is wrong?'
-            ),
+            id: 'c9oa-p1', type: 'mcq', kind: 'find-error',
+            prompt: q('Minh viết công thức cấu tạo của propane là CH₃–CH₃–CH₃. Minh sai ở đâu?', 'Minh writes the structural formula of propane as CH₃–CH₃–CH₃. What is wrong?'),
             options: [
-              { text: q('Ethylene có nối đôi (=), alkane toàn nối đơn', 'Ethylene has a double bond; alkanes have single bonds'), correct: true, feedback: q('Chính xác! Ethylene là hydrocarbon nhưng thuộc loại alkene, không phải alkane.', 'Correct! Ethylene is a hydrocarbon, specifically an alkene, not an alkane.') },
-              { text: q('Ethylene là dẫn xuất của hydrocarbon vì có chứa nguyên tố oxygen', 'Ethylene is a hydrocarbon derivative containing oxygen'), feedback: q('Ethylene (C₂H₄) chỉ gồm C và H nên vẫn là hydrocarbon.', 'Ethylene (C₂H₄) contains only C and H, so it is a hydrocarbon.') },
-              { text: q('Ethylene là hợp chất vô cơ giống như khí CO₂', 'Ethylene is an inorganic compound like CO₂'), feedback: q('Ethylene là hợp chất hữu cơ sinh ra từ một số quả chín.', 'Ethylene is an organic compound released by ripening fruit.') },
-              { text: q('Alkane bắt buộc phải có ít nhất một liên kết đôi trong phân tử', 'Alkanes must contain at least one double bond'), feedback: q('Ngược lại, alkane là hydrocarbon mạch hở chỉ chứa toàn liên kết đơn.', 'Alkanes are open-chain hydrocarbons with single bonds only.') }
+              { text: q('C ở giữa có tới năm liên kết', 'The middle C has five bonds'), correct: true, feedback: q('Ba liên kết với H và hai liên kết với C, vượt quá hoá trị IV.', 'Three bonds to H and two to C, more than valence IV allows.') },
+              { text: q('Hai C ở đầu còn thiếu một H', 'The two end C atoms lack one H'), feedback: q('Mỗi C ở đầu nối với một C và ba H. Con cộng lại xem đã đủ bốn chưa.', 'Each end C is joined to one C and three H. Does that make four?') },
+              { text: q('Phải có một liên kết đôi giữa hai C', 'Two C atoms need a double bond'), feedback: q('Tên propane có đuôi -ane, thuộc họ alkane. Con nhớ lại họ này dùng loại liên kết nào.', 'Propane ends in -ane, so it is an alkane. Recall which kind of bond this family uses.') },
+              { text: q('Ba C phải nối khép thành vòng', 'The three C atoms must form a ring'), feedback: q('Alkane là họ mạch hở. Con đếm số liên kết của từng C xem.', 'Alkanes have open chains. Try counting the bonds of each C.') }
             ],
-            explain: q('Alkane chỉ gồm hydrocarbon mạch hở có toàn liên kết đơn; ethylene (CH₂=CH₂) có liên kết đôi nên không phải alkane.', 'Alkanes have only single bonds; ethylene (CH₂=CH₂) has a double bond so it is not an alkane.')
+            explain: q('Viết đúng phải là CH₃–CH₂–CH₃. Viết xong công thức nào, con đếm liên kết của từng C, đủ bốn mới đúng.', 'It should be CH₃–CH₂–CH₃. After writing any formula, count the bonds of each C. There must be exactly four.')
           },
           {
-            id: 'c9oa-p2',
-            type: 'numeric',
-            kind: 'compute',
-            prompt: q(
-              'Ví dụ minh hoạ: Theo công thức chung CₙH₂ₙ₊₂ của alkane, một phân tử alkane mạch hở có 5 nguyên tử carbon sẽ có bao nhiêu nguyên tử hydrogen?',
-              'Example: Using the alkane general formula CₙH₂ₙ₊₂, how many hydrogen atoms are in an alkane molecule with 5 carbon atoms?'
-            ),
+            id: 'c9oa-p2', type: 'numeric', kind: 'compute',
+            prompt: q('Trong dầu hoả có một alkane mà mỗi phân tử chứa 26 nguyên tử hydrogen. Phân tử ấy có bao nhiêu nguyên tử carbon?', 'Kerosene contains an alkane with 26 hydrogen atoms in each molecule. How many carbon atoms does that molecule have?'),
             answer: 12,
-            unit: q('nguyên tử H', 'H atoms'),
-            wrongFeedback: q('Thay n = 5 vào 2n + 2: 2 × 5 + 2 = 12 nguyên tử hydrogen (C₅H₁₂).', 'Substitute n = 5 into 2n + 2: 2 × 5 + 2 = 12 hydrogen atoms (C₅H₁₂).'),
-            explain: q('Với n = 5, số nguyên tử H là 2 × 5 + 2 = 12 (công thức C₅H₁₂).', 'For n = 5, hydrogen count is 2 × 5 + 2 = 12 (C₅H₁₂).')
+            unit: q('nguyên tử C', 'C atoms'),
+            wrongFeedback: q('Con bớt hai H ở hai đầu mạch trước, rồi chia đều số H còn lại cho các C.', 'First take away the two H at the chain ends, then share the rest among the C atoms.'),
+            explain: q('2n + 2 = 26 nên n = 12, công thức phân tử là C₁₂H₂₆.', '2n + 2 = 26, so n = 12 and the molecular formula is C₁₂H₂₆.')
           },
           {
-            id: 'c9oa-p3',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: q('Trong thí nghiệm đốt bật lửa gas (butane) úp ngược bình tam giác rồi rót nước vôi trong vào lắc đều, hiện tượng nào chứng tỏ sản phẩm có cả hơi nước và khí CO₂?', 'In burning a butane lighter under an inverted flask and then shaking with limewater, what proves both water vapor and CO₂ formed?'),
+            id: 'c9oa-p3', type: 'mcq', kind: 'what-if',
+            prompt: q('Có hai bình khí mất nhãn, một bình methane, một bình hydrogen H₂. Nếu cô giáo đốt từng khí dưới một bình khô rồi rót nước vôi trong vào, dấu hiệu nào chỉ ra methane?', 'Two gas bottles lost their labels: one is methane, one is hydrogen, H₂. If the teacher burns each gas under a dry flask and then pours in limewater, which sign points to methane?'),
             options: [
-              { text: q('Thành bình mờ (H₂O) và nước vôi hoá đục (CO₂)', 'Walls mist (H₂O) and limewater turns cloudy (CO₂)'), correct: true, feedback: q('Tuyệt vời! Hơi nước ngưng tụ làm mờ thành bình, còn CO₂ phản ứng nước vôi trong tạo kết tủa trắng làm đục.', 'Great! Water condenses to mist the glass, while CO₂ turns limewater milky.') },
-              { text: q('Bình tam giác chuyển sang màu xanh lam và không có khí nào sinh ra', 'The flask turns bright blue with no gas produced'), feedback: q('Đốt butane tạo hơi nước làm mờ thành bình và khí CO₂ làm đục nước vôi trong.', 'Burning butane forms misting water vapor and CO₂ that clouds limewater.') },
-              { text: q('Nước vôi trong sôi bùng lên còn thành bình vẫn hoàn toàn khô ráo', 'Limewater boils violently while the flask stays totally dry'), feedback: q('Hơi nước sinh ra làm mờ ẩm thành bình trước khi rót nước vôi trong.', 'Water vapor mists the dry flask wall before limewater is added.') },
-              { text: q('Thành bình bám đầy kim loại trắng sáng còn nước vôi trong suốt', 'Shiny white metal coats the glass while limewater stays clear'), feedback: q('Butane chỉ gồm C và H nên khi cháy không tạo kim loại.', 'Butane contains only C and H, so combustion cannot produce metal.') }
+              { text: q('Nước vôi trong bị vẩn đục', 'The limewater turns cloudy'), correct: true, feedback: q('Chỉ methane có carbon, nên chỉ methane cháy ra CO₂.', 'Only methane contains carbon, so only methane burns to CO₂.') },
+              { text: q('Thành bình mờ hơi nước', 'Water mist forms on the glass'), feedback: q('Hai khí đều có hydrogen. Vậy dấu hiệu này xuất hiện ở mấy bình?', 'Both gases contain hydrogen. So in how many flasks will this appear?') },
+              { text: q('Bình nóng lên khi khí cháy', 'The flask warms as the gas burns'), feedback: q('Khí nào trong hai khí này cháy cũng toả nhiệt, nên chưa phân biệt được.', 'Both gases give off heat when they burn, so this does not tell them apart.') },
+              { text: q('Nước vôi trong vẫn trong suốt', 'The limewater stays clear'), feedback: q('Nước vôi không đổi nghĩa là không có CO₂. Khí nào cháy mà không ra CO₂?', 'Unchanged limewater means no CO₂. Which gas burns without making CO₂?') }
             ],
-            explain: q('Đốt butane sinh H₂O làm mờ thành bình tam giác và CO₂ làm đục dung dịch nước vôi trong.', 'Butane combustion yields H₂O (misting the flask) and CO₂ (turning limewater cloudy).')
+            explain: q('CH₄ + 2O₂ → CO₂ + 2H₂O, còn 2H₂ + O₂ → 2H₂O. Hai bình đều mờ hơi nước, nhưng chỉ một bình có CO₂.', 'CH₄ + 2O₂ → CO₂ + 2H₂O, while 2H₂ + O₂ → 2H₂O. Both flasks get water mist, but only one has CO₂.')
           },
           {
-            id: 'c9oa-p4',
-            type: 'mcq',
-            kind: 'connect',
-            figure: {
-              svg: figConnectNonmetals(),
-              alt: q('Sơ đồ nối Phi kim Bài 21 (C, H, O, N, Cl) với Hợp chất hữu cơ Bài 22 (liên kết cộng hoá trị).', 'Diagram linking Lesson 21 Non-metals (C, H, O, N, Cl) with Lesson 22 Organic compounds (covalent bonds).')
-            },
-            prompt: q('Kết nối với Bài 21 (Phi kim), vì hợp chất hữu cơ được tạo thành chủ yếu từ các nguyên tố phi kim (C, H, O, N, Cl…), loại liên kết hoá học chủ yếu trong phân tử là gì?', 'Connecting to Lesson 21 (Non-metals), since organic molecules are built mainly from non-metals (C, H, O, N, Cl…), what is their primary chemical bond type?'),
+            id: 'c9oa-p4', type: 'mcq', kind: 'connect',
+            figure: { svg: picSalt, alt: q('Bên trái là ion Na⁺ và Cl⁻ của muối ăn. Bên phải là phân tử CH₃Cl, chỗ nối giữa C và Cl để dấu hỏi.', 'Left: the ions Na⁺ and Cl⁻ of table salt. Right: a CH₃Cl molecule with a question mark between C and Cl.') },
+            prompt: q('Trong muối ăn, chlorine nhận hẳn một electron của kim loại natri. Còn trong CH₃Cl, chlorine liên kết với carbon thế nào?', 'In table salt, chlorine takes one electron completely from the metal sodium. How is chlorine bonded to carbon in CH₃Cl?'),
             options: [
-              { text: q('Liên kết cộng hoá trị (dùng chung cặp electron)', 'Covalent bonds (shared electron pairs)'), correct: true, feedback: q('Chính xác! Các phi kim liên kết với nhau bằng cách dùng chung cặp electron tạo liên kết đơn (-) hoặc đôi (=).', 'Correct! Non-metals share electron pairs to form single (-) or double (=) covalent bonds.') },
-              { text: q('Liên kết ion giữa kim loại kiềm và phi kim', 'Ionic bonds between alkali metals and non-metals'), feedback: q('Liên kết ion là đặc trưng của hợp chất giữa kim loại và phi kim như NaCl.', 'Ionic bonding typifies metal–non-metal salts like NaCl.') },
-              { text: q('Liên kết kim loại giúp dẫn điện tốt như dây đồng', 'Metallic bonds giving copper-like conductivity'), feedback: q('Hợp chất hữu cơ chủ yếu từ phi kim, không có liên kết kim loại.', 'Organic molecules are made of non-metals, not metallic lattices.') },
-              { text: q('Không có liên kết nào giữa các nguyên tử carbon', 'No bonds between carbon atoms at all'), feedback: q('Các nguyên tử carbon liên kết cộng hoá trị trực tiếp với nhau tạo nên mạch carbon.', 'Carbon atoms covalently bond directly to one another forming carbon chains.') }
+              { text: q('Hai bên góp chung một cặp electron', 'The two share one pair of electrons'), correct: true, feedback: q('C và Cl đều là phi kim, và chlorine ở đây có hoá trị I.', 'C and Cl are both non-metals, and chlorine has valence I here.') },
+              { text: q('Hai bên góp chung hai cặp electron', 'The two share two pairs of electrons'), feedback: q('Khi đó C có ba gạch với H và hai gạch với Cl. Con đếm xem có quá không.', 'Then C would have three lines to H and two to Cl. Count whether that is too many.') },
+              { text: q('Chlorine lấy hẳn một electron của carbon', 'Chlorine takes one electron from carbon'), feedback: q('Natri là kim loại nên dễ nhường electron. Con xem carbon là kim loại hay phi kim.', 'Sodium is a metal, so it gives up an electron easily. Is carbon a metal or a non-metal?') },
+              { text: q('Carbon lấy hẳn một electron của chlorine', 'Carbon takes one electron from chlorine'), feedback: q('Chlorine rất khó nhường electron. Hai phi kim gặp nhau thì thường làm cách khác.', 'Chlorine hardly ever gives up an electron. Two non-metals usually do something else.') }
             ],
-            explain: q('Vì cấu tạo chủ yếu từ phi kim nên liên kết hoá học chủ yếu trong hợp chất hữu cơ là liên kết cộng hoá trị.', 'Because they are built mostly from non-metals, organic compounds feature predominantly covalent bonds.')
+            explain: q('Chất hữu cơ chủ yếu gồm phi kim như C, H, O, N, Cl, nên liên kết trong phân tử chủ yếu là liên kết cộng hoá trị.', 'Organic compounds are mostly made of non-metals such as C, H, O, N, Cl, so the bonds in their molecules are mainly covalent.')
           },
           {
-            id: 'c9oa-p5',
-            type: 'numeric',
-            kind: 'compute',
-            prompt: q(
-              'Ví dụ minh hoạ: Trong phương trình đốt cháy hoàn toàn propane C₃H₈ + 5O₂ → 3CO₂ + 4H₂O (t°), nếu đốt cháy hết 2 mol C₃H₈ thì thu được bao nhiêu mol khí CO₂?',
-              'Example: In complete combustion C₃H₈ + 5O₂ → 3CO₂ + 4H₂O (heat), how many moles of CO₂ form when 2 mol of C₃H₈ burn completely?'
-            ),
+            id: 'c9oa-p5', type: 'numeric', kind: 'compute',
+            prompt: q('Đốt cháy hoàn toàn 2 mol propane C₃H₈. Con tự cân bằng phương trình rồi tính số mol CO₂ thu được.', 'Burn 2 mol of propane, C₃H₈, completely. Balance the equation yourself, then find how many moles of CO₂ form.'),
             answer: 6,
             unit: q('mol', 'mol'),
-            wrongFeedback: q('Theo phương trình, 1 mol C₃H₈ tạo ra 3 mol CO₂. Vậy 2 mol C₃H₈ tạo ra 2 × 3 = 6 mol CO₂.', 'From the equation, 1 mol C₃H₈ yields 3 mol CO₂, so 2 mol C₃H₈ yields 2 × 3 = 6 mol CO₂.'),
-            explain: q('Tỉ lệ mol CO₂ : C₃H₈ = 3 : 1, nên 2 mol C₃H₈ tạo 2 × 3 = 6 mol CO₂.', 'The CO₂ : C₃H₈ ratio is 3 : 1, so 2 mol C₃H₈ produces 2 × 3 = 6 mol CO₂.')
+            wrongFeedback: q('Mọi nguyên tử C của propane đều đi vào CO₂. Con xem một phân tử C₃H₈ cho được mấy phân tử CO₂.', 'Every C atom of propane ends up in CO₂. How many CO₂ molecules can one C₃H₈ molecule give?'),
+            explain: q('C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. 1 mol propane cho 3 mol CO₂, nên 2 mol cho 2 · 3 = 6 mol CO₂.', 'C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. 1 mol of propane gives 3 mol of CO₂, so 2 mol give 2 · 3 = 6 mol of CO₂.')
           },
           {
-            id: 'c9oa-p6',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q('Nhóm chất nào sau đây chỉ gồm các dẫn xuất của hydrocarbon?', 'Which group contains ONLY hydrocarbon derivatives?'),
+            id: 'c9oa-p6', type: 'mcq', kind: 'explain',
+            prompt: q('Chất hữu cơ X cháy hoàn toàn trong oxygen, chỉ sinh ra CO₂ và H₂O. Lan nói: “Vậy X chắc chắn là hydrocarbon.” Con thấy sao?', 'Organic compound X burns completely in oxygen and gives only CO₂ and H₂O. Lan says, “Then X must be a hydrocarbon.” What do you think?'),
             options: [
-              { text: q('CH₃Cl, C₂H₅OH, CH₃COOH', 'CH₃Cl, C₂H₅OH, CH₃COOH'), correct: true, feedback: q('Chuẩn xác! Cả ba đều là hợp chất hữu cơ ngoài C và H còn có Cl hoặc O.', 'Spot on! All three are organic compounds containing Cl or O besides C and H.') },
-              { text: q('CH₄, C₂H₆, C₃H₈', 'CH₄, C₂H₆, C₃H₈'), feedback: q('Cả ba chất này chỉ gồm C và H nên là hydrocarbon (alkane), không phải dẫn xuất.', 'All three contain only C and H, so they are hydrocarbons (alkanes).') },
-              { text: q('CO₂, CaCO₃, H₂SO₄', 'CO₂, CaCO₃, H₂SO₄'), feedback: q('Đây đều là các hợp chất vô cơ, không phải hợp chất hữu cơ.', 'These are all inorganic compounds.') },
-              { text: q('C₄H₁₀, CH₂=CH₂, CH₃–CH₃', 'C₄H₁₀, CH₂=CH₂, CH₃–CH₃'), feedback: q('Cả ba đều chỉ chứa C và H nên thuộc nhóm hydrocarbon.', 'All three contain only C and H, so they are hydrocarbons.') }
+              { text: q('Chưa chắc, X có thể có cả oxygen', 'Not certain, X may contain oxygen too'), correct: true, feedback: q('O trong sản phẩm có thể đến từ X hoặc từ khí oxygen.', 'The O in the products may come from X or from the oxygen gas.') },
+              { text: q('Chưa chắc, X có thể có cả nitrogen', 'Not certain, X may contain nitrogen too'), feedback: q('Nếu vậy thì sản phẩm phải có thêm chất chứa N. Đề bài chỉ có CO₂ và H₂O.', 'Then some product would contain N. Here there are only CO₂ and H₂O.') },
+              { text: q('Lan đúng, vì chỉ hydrocarbon mới cháy', 'Lan is right, only hydrocarbons burn'), feedback: q('Cồn C₂H₅OH cũng cháy được. Con xem cồn có phải hydrocarbon không.', 'Ethanol, C₂H₅OH, burns as well. Is it a hydrocarbon?') },
+              { text: q('Lan đúng, vì CO₂ và H₂O chỉ có C và H', 'Lan is right, CO₂ and H₂O have only C and H'), feedback: q('Con đọc lại hai công thức ấy, còn một nguyên tố nữa.', 'Read the two formulas again. There is one more element.') }
             ],
-            explain: q('Dẫn xuất của hydrocarbon là hợp chất hữu cơ mà ngoài C (và thường có H) còn có nguyên tố khác như O, N, Cl…', 'Hydrocarbon derivatives contain C (usually H) plus other elements such as O, N, or Cl.')
+            explain: q('Có CO₂ thì X có C, có H₂O thì X có H. Ví dụ cồn C₂H₅OH cũng chỉ cháy ra CO₂ và H₂O nhưng lại là dẫn xuất của hydrocarbon.', 'CO₂ shows that X has C, and H₂O shows that X has H. Ethanol, C₂H₅OH, also burns to just CO₂ and H₂O, yet it is a hydrocarbon derivative.')
           }
         ]
       },
       apply: {
-        intro: q('Vận dụng kiến thức về alkane và phản ứng cháy vào sử dụng nhiên liệu an toàn, hiệu quả.', 'Apply alkane combustion and fuel properties to safe, practical everyday situations.'),
+        intro: q('Con chọn bình gas cho chuyến đi lạnh, giúp cả nhà nấu ăn an toàn và so lượng CO₂ thải ra.', 'Choose a gas bottle for a cold trip, help your family cook safely and compare how much CO₂ is released.'),
         questions: [
           {
-            id: 'c9oa-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Khí gas hoá lỏng (LPG) nạp trong bình bếp gas và bật lửa có thành phần chính là hai alkane nào?', 'Liquefied petroleum gas (LPG) in kitchen gas cylinders and lighters consists mainly of which two alkanes?'),
+            id: 'c9oa-a1', type: 'mcq', kind: 'real-world',
+            prompt: q('Nhà An cắm trại trên núi, trời lạnh −5 °C, nấu ăn ngoài trời. Propane sôi ở −42 °C, butane sôi ở khoảng −0,5 °C. Nên mang bình gas nào?', 'An’s family is camping on a mountain at −5 °C and cooking in the open air. Propane boils at −42 °C, butane at about −0.5 °C. Which gas bottle should they take?'),
             options: [
-              { text: q('Propane (C₃H₈) và butane (C₄H₁₀)', 'Propane (C₃H₈) and butane (C₄H₁₀)'), correct: true, feedback: q('Đúng chuẩn! Propane và butane dễ nén thành lỏng trong bình, khi mở van hoá hơi và cháy toả nhiệt lớn.', 'Spot on! Propane and butane liquefy easily under pressure and burn with strong heat.') },
-              { text: q('Nến paraffin rắn và đá vôi CaCO₃ nghiền mịn', 'Solid paraffin wax and crushed CaCO₃ limestone'), feedback: q('Nến paraffin là alkane rắn, còn CaCO₃ là chất vô cơ không cháy.', 'Paraffin is a solid alkane, and CaCO₃ is non-flammable inorganic limestone.') },
-              { text: q('Khí carbon dioxide (CO₂) và khí nitrogen (N₂)', 'Carbon dioxide (CO₂) and nitrogen (N₂)'), feedback: q('CO₂ và N₂ không cháy được, thậm chí CO₂ còn dùng để dập lửa.', 'CO₂ and N₂ do not burn; CO₂ is actually used to extinguish fires.') },
-              { text: q('Giấm ăn (CH₃COOH) và phân đạm urea CO(NH₂)₂', 'Vinegar (CH₃COOH) and urea fertilizer CO(NH₂)₂'), feedback: q('Đó là các dẫn xuất hydrocarbon không dùng làm khí gas đun nấu.', 'Those are hydrocarbon derivatives, not cooking gas fuels.') }
+              { text: q('Bình chứa nhiều propane', 'One with plenty of propane'), correct: true, feedback: q('Ở −5 °C, propane vẫn hoá hơi và phun ra bếp được.', 'At −5 °C propane still turns to gas and reaches the burner.') },
+              { text: q('Bình chỉ chứa butane', 'One with butane only'), feedback: q('Con so −5 °C với nhiệt độ sôi của butane. Lúc này butane là lỏng hay khí?', 'Compare −5 °C with the boiling point of butane. Is it a liquid or a gas now?') },
+              { text: q('Bình nào cũng như nhau', 'Either one works just as well'), feedback: q('Hai chất đều cháy tốt, nhưng phải thành khí thì mới ra tới bếp.', 'Both burn well, but they must turn into gas to reach the burner.') },
+              { text: q('Bình butane đem hơ nóng trước', 'Butane, heated over a fire first'), feedback: q('Hơ nóng bình gas rất nguy hiểm. Áp suất tăng, bình có thể nổ.', 'Heating a gas bottle is very dangerous. The pressure rises and it may explode.') }
             ],
-            explain: q('Khí propane (C₃H₈) và butane (C₄H₁₀) dễ hoá lỏng và cháy toả nhiệt mạnh nên dùng làm nhiên liệu cho bật lửa và bếp gas.', 'Propane and butane liquefy easily and burn exothermically, powering lighters and gas stoves.')
+            explain: q('Gas trong bình ở thể lỏng, phải hoá hơi mới cháy được ở bếp. Trời lạnh hơn nhiệt độ sôi thì butane gần như nằm yên trong bình. Bếp gas chỉ dùng ngoài trời, không mang vào lều.', 'The fuel in the bottle is liquid and must turn into gas to burn at the stove. Below its boiling point, butane mostly stays in the bottle. Use a gas stove outdoors only, never inside a tent.')
           },
           {
-            id: 'c9oa-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Khi bếp gas bị thiếu không khí (thiếu oxygen), ngọn lửa chuyển màu vàng và làm đen đáy nồi. Lớp muội đen đó là gì và còn nguy cơ sinh khí độc nào?', 'When a gas stove lacks air (oxygen), the flame turns yellow and blackens pot bottoms. What is that black soot and what toxic gas may form?'),
+            id: 'c9oa-a2', type: 'mcq', kind: 'real-world',
+            prompt: q('Bếp gas nhà Bình cháy lửa vàng, đáy nồi ngày càng đen. Cách nào giúp gas cháy hết hơn?', 'The gas stove at Binh’s home burns yellow and the pots get blacker. What would help the gas burn more completely?'),
             options: [
-              { text: q('Muội than (C) và khí độc CO (cháy thiếu O₂)', 'Carbon soot (C) and toxic CO gas'), correct: true, feedback: q('Chính xác! SGK lưu ý alkane cháy không hoàn toàn tạo một lượng nhỏ muội than (C) và khí độc CO.', 'Correct! Incomplete alkane combustion creates carbon soot (C) and toxic CO gas.') },
-              { text: q('Oxide sắt màu đen và khí oxygen dư thừa', 'Black iron oxide and excess oxygen gas'), feedback: q('Gas là alkane chỉ gồm C và H, không tạo oxide sắt và đang thiếu oxygen chứ không dư.', 'LPG contains only C and H, and soot signals oxygen shortage, not excess.') },
-              { text: q('Hơi nước tinh khiết đóng băng dưới đáy nồi', 'Pure water vapor freezing under the pot'), feedback: q('Đáy nồi đang rất nóng, lớp đen bám là muội than (đơn chất carbon).', 'The hot pot bottom cannot freeze water; the black deposit is carbon soot.') },
-              { text: q('Muối ăn NaCl kết tinh từ ngọn lửa gas', 'Table salt NaCl crystallizing from the flame'), feedback: q('Khí gas không chứa Na hay Cl nên không thể tạo NaCl.', 'LPG contains neither Na nor Cl.') }
+              { text: q('Nhờ người lớn gọi thợ thông lỗ khí', 'Ask an adult to have the air holes cleaned'), correct: true, feedback: q('Không khí vào đủ thì gas cháy hết, lửa xanh trở lại.', 'With enough air the gas burns fully and the flame turns blue again.') },
+              { text: q('Nhờ người lớn vặn lửa to hết cỡ', 'Ask an adult to turn the flame up fully'), feedback: q('Gas ra nhiều hơn mà không khí vẫn thiếu thì muội còn nhiều hơn.', 'More gas with the same lack of air makes even more soot.') },
+              { text: q('Đóng hết cửa bếp cho lửa khỏi tạt', 'Close every window to steady the flame'), feedback: q('Bếp càng kín càng thiếu oxygen, khí CO càng dễ tích lại.', 'A closed kitchen has even less oxygen, and CO can build up.') },
+              { text: q('Mua nồi có đáy dày hơn để đun', 'Buy pots with a thicker base'), feedback: q('Nồi nào cũng sẽ đen, vì muội sinh ra từ ngọn lửa.', 'Any pot will turn black, because the soot comes from the flame.') }
             ],
-            explain: q('Khi thiếu oxygen, một phần alkane cháy không hoàn toàn tạo muội than (C) làm đen nồi và khí độc CO.', 'With insufficient oxygen, incomplete combustion produces carbon soot (C) and toxic CO gas.')
+            explain: q('Muội than là dấu hiệu gas cháy dở vì thiếu oxygen, và lúc đó có thể sinh cả CO. Trong khi chờ sửa, cả nhà tắt bếp và mở cửa cho thoáng.', 'Soot is a sign that gas is burning only partly for lack of oxygen, and CO may form as well. Until it is fixed, keep the stove off and the windows open.')
           },
           {
-            id: 'c9oa-a3',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Dựa vào bảng SGK (nhiệt lượng đốt 1 mol: CH₄ 891 kJ / 16 g; C₄H₁₀ 2 878 kJ / 58 g), nếu đốt cùng 1 gam mỗi chất thì methane hay butane toả nhiều nhiệt hơn?', 'From the textbook table (1 mol heat: CH₄ 891 kJ / 16 g; C₄H₁₀ 2 878 kJ / 58 g), does burning 1 g of methane or 1 g of butane release more heat?'),
+            id: 'c9oa-a3', type: 'mcq', kind: 'real-world',
+            prompt: q('Đốt 1 mol methane CH₄ toả khoảng 890 kJ, đốt 1 mol butane C₄H₁₀ toả khoảng 2 880 kJ. Để có cùng một lượng nhiệt, đốt chất nào thải ra ít CO₂ hơn?', 'Burning 1 mol of methane, CH₄, gives about 890 kJ; 1 mol of butane, C₄H₁₀, gives about 2,880 kJ. For the same amount of heat, which one releases less CO₂?'),
             options: [
-              { text: q('Methane (~55,7 kJ/g) cao hơn butane (~49,6 kJ/g)', 'Methane (~55.7 kJ/g) beats butane (~49.6 kJ/g)'), correct: true, feedback: q('Chuẩn xác! 891 : 16 ≈ 55,7 kJ/g lớn hơn 2 878 : 58 ≈ 49,6 kJ/g.', 'Spot on! 891 / 16 ≈ 55.7 kJ/g beats 2 878 / 58 ≈ 49.6 kJ/g.') },
-              { text: q('Butane toả nhiều nhiệt hơn tính trên 1 gam vì 2 878 lớn hơn 891', 'Butane releases more heat per gram since 2 878 > 891'), feedback: q('2 878 kJ là cho 58 g butane (1 mol), cần chia cho khối lượng mol mới so được theo 1 gam.', '2 878 kJ is for 58 g (1 mol); divide by molar mass to compare per gram.') },
-              { text: q('Hai chất toả ra nhiệt lượng trên 1 gam hoàn toàn bằng nhau', 'Both release the exact same heat per gram'), feedback: q('Tỉ số 891 : 16 và 2 878 : 58 khác nhau rõ rệt (~55,7 so với ~49,6 kJ/g).', 'The ratios 891/16 and 2878/58 differ clearly (~55.7 vs ~49.6 kJ/g).') },
-              { text: q('Cả hai chất không toả nhiệt khi đốt cháy trong không khí', 'Neither releases heat when burned in air'), feedback: q('Cả methane và butane đều cháy toả nhiệt rất mạnh.', 'Both methane and butane burn strongly exothermically.') }
+              { text: q('Đốt methane', 'Burning methane'), correct: true, feedback: q('Mỗi mol CO₂ đi kèm 890 kJ, còn butane là 2 880 : 4 = 720 kJ.', 'Each mole of CO₂ comes with 890 kJ; for butane it is 2,880 : 4 = 720 kJ.') },
+              { text: q('Đốt butane', 'Burning butane'), feedback: q('Một mol butane toả nhiều nhiệt hơn thật, nhưng cũng sinh nhiều CO₂ hơn. Con chia nhiệt cho số mol CO₂.', 'One mole of butane does give more heat, but also more CO₂. Divide the heat by the moles of CO₂.') },
+              { text: q('Hai chất bằng nhau', 'Both the same'), feedback: q('Con tính xem với mỗi chất, ứng với 1 mol CO₂ thì có bao nhiêu kJ.', 'For each fuel, work out how many kJ come with 1 mol of CO₂.') },
+              { text: q('Không chất nào có CO₂', 'Neither makes CO₂'), feedback: q('Cả hai đều chứa carbon. Khi cháy hoàn toàn, carbon ấy đi đâu?', 'Both contain carbon. Where does it go when they burn completely?') }
             ],
-            explain: q('Tính trên 1 gam: CH₄ toả 891 : 16 ≈ 55,7 kJ/g, cao hơn C₄H₁₀ (2 878 : 58 ≈ 49,6 kJ/g).', 'Per gram: CH₄ yields 891 / 16 ≈ 55.7 kJ/g, higher than C₄H₁₀ (2 878 / 58 ≈ 49.6 kJ/g).')
+            explain: q('1 mol CH₄ cho 1 mol CO₂, 1 mol C₄H₁₀ cho 4 mol CO₂. Methane thải ít CO₂ hơn, nhưng vẫn có thải. Methane rò ra cũng làm Trái Đất nóng lên, nên phải giữ đường ống thật kín.', '1 mol of CH₄ gives 1 mol of CO₂; 1 mol of C₄H₁₀ gives 4 mol. Methane releases less CO₂, but not none. Leaked methane also warms the Earth, so pipes must be kept tight.')
           },
           {
-            id: 'c9oa-a4',
-            type: 'open',
-            kind: 'explain',
-            prompt: q('Trình bày ba dạng nhiên liệu chính ứng dụng từ alkane trong đời sống và nêu một lưu ý an toàn khi sử dụng bếp gas ở nhà.', 'List the three main fuel forms made from alkanes in daily life and give one safety rule for using a gas stove at home.'),
+            id: 'c9oa-a4', type: 'open', kind: 'explain',
+            prompt: q('Em con hỏi: “Gas trong bếp, xăng, cây nến trông khác hẳn nhau, sao lại cùng họ alkane?” Con giải thích cho em và dặn em một điều để an toàn.', 'A younger child asks, “Cooking gas, petrol and candles look so different. How can they all be alkanes?” Explain, and give one safety rule.'),
             points: [
-              q('Ba dạng: khí hoá lỏng (gas, bật lửa), lỏng (xăng, dầu diesel), rắn (nến paraffin)', 'Three forms: liquefied gas (LPG, lighters), liquid (petrol, diesel), solid (paraffin wax)'),
-              q('An toàn: giữ bếp thoáng, khoá van sau khi nấu, không bật điện khi ngửi mùi gas', 'Safety: ventilate kitchen, shut valve after cooking, never flip switches if smelling gas')
+              q('Giống nhau: chỉ có C và H, mạch hở, liên kết đơn, cháy toả nhiệt nên đều làm nhiên liệu.', 'Alike: only C and H, open chains, single bonds; they burn and give off heat, so all are fuels.'),
+              q('Khác nhau: mạch ngắn thì là khí, dài hơn là chất lỏng, dài nữa là chất rắn.', 'Different: short chains are gases, longer ones liquids, still longer ones solids.'),
+              q('An toàn: không nghịch lửa gần gas, xăng. Có mùi gas thì ra ngoài và báo người lớn.', 'Safety: no playing with fire near gas or petrol. If you smell gas, go outside and tell an adult.')
             ],
             model: q(
-              'Alkane làm ba dạng nhiên liệu: khí hoá lỏng (propane, butane cho bếp gas, bật lửa), lỏng (xăng, dầu hoả, diesel, phản lực) và rắn (nến paraffin). Dùng bếp gas cần giữ thoáng khí và khoá van sau khi nấu.',
-              'Alkanes serve as three fuel forms: liquefied gas (propane, butane for stoves and lighters), liquid fuels (petrol, kerosene, diesel, jet fuel), and solid fuel (paraffin candles). Keep kitchens ventilated for complete combustion and always close the gas valve after cooking.'
+              'Ba thứ này chủ yếu gồm các alkane, phân tử chỉ có C và H nối nhau bằng liên kết đơn. Gas bếp có mạch 3 đến 4 C nên là khí. Xăng có mạch dài hơn nên là chất lỏng. Nến có mạch rất dài nên rắn. Cả ba đều cháy và toả nhiệt. Em đừng nghịch lửa, nhất là gần xăng và bình gas.',
+              'All three are mostly alkanes, molecules with only C and H joined by single bonds. Cooking gas has chains of 3 to 4 C, so it is a gas. Petrol has longer chains, so it is liquid. Candle wax has very long chains, so it is solid. All of them burn and give off heat. Never play with fire, above all near petrol or a gas bottle.'
             ),
-            explain: q('Đủ 3 trạng thái nhiên liệu (khí hoá lỏng, lỏng, rắn) và biện pháp an toàn khi dùng gas.', 'Covers all 3 fuel states (gas, liquid, solid) plus practical gas stove safety.')
+            explain: q('Cùng kiểu cấu tạo thì cháy giống nhau. Khác độ dài mạch thì khác thể khí, lỏng, rắn.', 'The same kind of structure means they burn alike. Different chain lengths make them gas, liquid or solid.')
           }
         ],
         mission: q(
-          'Cùng bố mẹ kiểm tra vị trí van khoá bình gas và độ thông thoáng của gian bếp nhà em, đồng thời quan sát màu ngọn lửa bếp gas (xanh chứng tỏ cháy đủ oxygen).',
-          'With your parents, check the gas cylinder shut-off valve and kitchen ventilation, and observe the blue flame indicating complete combustion.'
+          'Dùng đất nặn hoặc giấy vo viên làm “nguyên tử” và que tăm làm liên kết. Con lắp propane, rồi thử lắp hai chất cùng công thức C₄H₁₀. Nhớ đếm đủ bốn que quanh mỗi C.',
+          'Use modelling clay or paper balls as atoms and toothpicks as bonds. Build propane, then try two substances with the formula C₄H₁₀. Check that every C has four sticks.'
         )
       },
       review: {
