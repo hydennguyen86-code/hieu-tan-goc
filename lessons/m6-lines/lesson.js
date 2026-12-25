@@ -1,152 +1,89 @@
 /* Lesson: m6-lines — Điểm, đường thẳng, tia, đoạn thẳng, trung điểm (Toán 6 KNTT · Chương VIII Bài 32–35). */
+/* Nâng cấp v2: đối chiếu Chương trình GDPT 2018 môn Toán lớp 6 (điểm, đường thẳng, tia, đoạn thẳng, trung điểm). Hình tự vẽ bằng KL.svg. */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t;
-  var card = root.KL.svg.card;
+  var S = root.KL.svg, card = S.card;
+  var INK = '#0f172a', RED = '#b91c1c', BLUE = '#1d4ed8', GREEN = '#0f766e', AMBER = '#92400e';
+  function lab(x, y, vi, en, fill, anchor) { return S.t(x, y, vi, en, { size: 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor) { return lab(x, y, s, s, fill, anchor); }
+  function line(x1, y1, x2, y2, color, w, more) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (color || BLUE) + '" stroke-width="' + (w || 3) + '"' + (more || '') + '/>'; }
+  function dot(x, y, color, cls) { return '<circle' + (cls ? ' class="' + cls + '"' : '') + ' cx="' + x + '" cy="' + y + '" r="6" fill="' + (color || BLUE) + '"/>'; }
+  var DASH = ' stroke-dasharray="6 4"';
 
-  /* Hook figure (distinct from all why-chain figures): M(200,48) equidistant from A(140,128) and B(260,128).
-   * Exact scale 1 cm = 20 px: AB = 120 px (6 cm), MA = MB = sqrt(60^2 + 80^2) = 100 px (5 cm). */
-  var picHook = card([
-    '<line x1="140" y1="128" x2="260" y2="128" stroke="#1d4ed8" stroke-width="3"/>',
-    '<line x1="200" y1="48" x2="140" y2="128" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5 3"/>',
-    '<line x1="200" y1="48" x2="260" y2="128" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5 3"/>',
-    /* Equal-length tick marks on MA and MB */
-    '<line x1="164" y1="84" x2="176" y2="92" stroke="#0f766e" stroke-width="2.2"/>',
-    '<line x1="236" y1="84" x2="224" y2="92" stroke="#0f766e" stroke-width="2.2"/>',
+  /* Hook: 20 units for 1 cm. AB = 120 (6 cm); MA = MB = 100 (5 cm). */
+  var picHook = card(line(140, 128, 260, 128) + line(200, 48, 140, 128, GREEN, 2.5, DASH) + line(200, 48, 260, 128, GREEN, 2.5, DASH) +
+    dot(140, 128) + dot(260, 128) + dot(200, 48, RED) + same(118, 136, 'A', BLUE) + same(282, 136, 'B', BLUE) + same(200, 34, 'M', RED) +
+    same(126, 84, '5 cm', GREEN) + same(274, 84, '5 cm', GREEN) + same(200, 158, '6 cm', BLUE), 176);
 
-    '<circle cx="140" cy="128" r="5.5" fill="#1d4ed8"/>',
-    '<circle cx="260" cy="128" r="5.5" fill="#1d4ed8"/>',
-    '<circle cx="200" cy="48" r="6" fill="#dc2626"/>',
+  /* A straight line runs to both edges of the picture; a ray runs to one edge. No arrowheads. */
+  var picOn = card(line(0, 78, 400, 78, AMBER, 4) + dot(130, 78, RED) + dot(262, 36, BLUE) + same(24, 62, 'd', AMBER) + same(130, 112, 'M ∈ d', RED) + same(282, 44, 'N ∉ d', BLUE, 'start'), 130);
 
-    '<text x="122" y="134" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">A</text>',
-    '<text x="278" y="134" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">B</text>',
-    '<text x="200" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">M</text>',
-    '<text x="142" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">5 cm</text>',
-    '<text x="258" y="84" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">5 cm</text>',
-    '<text x="200" y="152" text-anchor="middle" font-size="18" font-weight="700" fill="#1e3a8a">6 cm</text>',
+  var fan = [20, 65, 110, 155].map(function (g) { var p = S.polar(100, 84, 68, g), q = S.polar(100, 84, 68, g + 180); return line(+p.x.toFixed(1), +p.y.toFixed(1), +q.x.toFixed(1), +q.y.toFixed(1), '#64748b', 2.5); }).join('');
+  var picTwo = card(fan + dot(100, 84, RED) + same(56, 90, 'A', RED) +
+    '<polygon class="ruler" points="226,117.6 372,38 384.5,60.8 238.5,140.4" fill="#fde68a" stroke="#b45309" stroke-width="2"/>' + line(212, 125.3, 392, 27.1, BLUE, 3.5) + dot(240, 110, RED) + dot(350, 50, RED) +
+    same(230, 92, 'A', RED) + same(336, 34, 'B', RED) + lab(100, 180, 'nhiều đường', 'many lines') + lab(300, 180, 'một đường', 'one line', BLUE), 216);
 
-    T(200, 184, 'MA = MB = 5 cm: M là trung điểm?', 'MA = MB = 5 cm: is M midpoint?', { size: 18, weight: 700, fill: '#334155' })
-  ].join(''), 220);
+  var picCollinear = card(line(0, 62, 400, 62) + dot(70, 62, RED) + dot(180, 62, RED) + dot(310, 62, RED) + dot(240, 112, '#475569') + same(70, 42, 'A', RED) + same(180, 42, 'B', RED) + same(310, 42, 'C', RED) + same(264, 120, 'D', '#475569'), 140);
 
-  /* Chain 1: Point on/off line, collinearity, parallel & intersecting lines. */
-  var picPointLine = card([
-    '<line x1="24" y1="54" x2="194" y2="54" stroke="#1d4ed8" stroke-width="2.4"/>',
-    '<circle cx="88" cy="54" r="5" fill="#1d4ed8"/>',
-    '<circle cx="148" cy="24" r="5" fill="#dc2626"/>',
-    '<text x="34" y="42" font-size="18" font-style="italic" font-weight="700" fill="#1d4ed8">d</text>',
-    '<text x="88" y="80" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">M ∈ d</text>',
-    '<text x="164" y="34" font-size="18" font-weight="700" fill="#dc2626">N ∉ d</text>',
+  var sleepers = [246, 282, 318, 354].map(function (x) { return '<rect x="' + x + '" y="34" width="14" height="96" fill="#d6b48a" stroke="#92400e" stroke-width="1.5"/>'; }).join('');
+  var picPair = card(line(22, 34, 178, 132, RED, 3.5) + line(22, 132, 178, 34, BLUE, 3.5) + dot(100, 83, INK) + sleepers + line(228, 52, 400, 52, GREEN, 4) + line(228, 112, 400, 112, GREEN, 4) +
+    same(210, 60, 'a', GREEN) + same(210, 120, 'b', GREEN) + lab(100, 170, 'Cắt nhau', 'They cross') + lab(312, 170, 'Song song', 'Parallel', GREEN), 206);
 
-    /* Parallel lines a // b on right */
-    '<line x1="226" y1="36" x2="374" y2="36" stroke="#0f766e" stroke-width="2.4"/>',
-    '<line x1="226" y1="74" x2="374" y2="74" stroke="#0f766e" stroke-width="2.4"/>',
-    '<text x="234" y="28" font-size="18" font-style="italic" font-weight="700" fill="#0f766e">a</text>',
-    '<text x="234" y="98" font-size="18" font-style="italic" font-weight="700" fill="#0f766e">b</text>',
-    '<text x="330" y="61" text-anchor="middle" font-size="18" font-weight="700" fill="#065f46">a // b</text>',
+  var picRay = card('<rect x="16" y="66" width="60" height="28" rx="6" fill="#475569"/><polygon points="76,66 96,56 96,104 76,94" fill="#334155"/>' + line(104, 80, 400, 80, '#d97706', 4) + dot(104, 80, RED) +
+    same(118, 116, 'O', RED) + same(374, 116, 'x', '#b45309') + lab(246, 34, 'tia Ox', 'ray Ox', '#b45309'), 134);
 
-    '<rect x="16" y="112" width="368" height="106" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    T(200, 136, 'Qua 2 điểm: chỉ 1 đường thẳng', 'Through 2 points: 1 unique line', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(200, 184, 'Cắt nhau (1 điểm) · Song song (0)', 'Intersect (1 pt) · Parallel (0)', { size: 18, weight: 700, fill: '#0f172a' })
-  ].join(''), 230);
+  var picOpposite = card(line(0, 66, 200, 66, RED, 4) + line(200, 66, 400, 66, BLUE, 4) + dot(200, 66, INK) + same(24, 48, 'x', RED) + same(200, 46, 'O') + same(376, 48, 'y', BLUE) + lab(96, 104, 'tia Ox', 'ray Ox', RED) + lab(304, 104, 'tia Oy', 'ray Oy', BLUE), 142);
 
-  /* Chain 2: Point O on line xy creating opposite rays Ox and Oy. */
-  var picRay = card([
-    '<line x1="28" y1="74" x2="200" y2="74" stroke="#dc2626" stroke-width="3"/>',
-    '<line x1="200" y1="74" x2="372" y2="74" stroke="#1d4ed8" stroke-width="3"/>',
-    '<polygon points="24,74 36,67 36,81" fill="#dc2626"/>',
-    '<polygon points="376,74 364,67 364,81" fill="#1d4ed8"/>',
-    '<circle cx="200" cy="74" r="6" fill="#0f172a"/>',
+  /* Ruler: 44 units for 1 cm, mark 0 at x = 40; AB = 7 cm. */
+  var marks = '';
+  for (var i = 0; i <= 7; i++) marks += line(40 + 44 * i, 86, 40 + 44 * i, 97, INK, 2) + same(40 + 44 * i, 120, String(i));
+  var picSegment = card('<rect class="ruler" x="18" y="86" width="364" height="44" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>' + marks + line(40, 58, 348, 58, BLUE, 5) + line(40, 64, 40, 84, '#64748b', 2, DASH) + line(348, 64, 348, 84, '#64748b', 2, DASH) + dot(40, 58) + dot(348, 58) +
+    same(40, 40, 'A', BLUE) + same(348, 40, 'B', BLUE) + same(194, 40, '7 cm', BLUE), 146);
 
-    '<text x="42" y="54" font-size="18" font-style="italic" font-weight="700" fill="#dc2626">x</text>',
-    '<text x="200" y="54" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">O</text>',
-    '<text x="358" y="54" text-anchor="end" font-size="18" font-style="italic" font-weight="700" fill="#1d4ed8">y</text>',
-    '<text x="114" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">Ox</text>',
-    '<text x="286" y="104" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Oy</text>',
+  /* 26 units for 1 cm: AB = 9 cm, BC = 4 cm. */
+  var picSum = card(line(31, 64, 265, 64, BLUE, 5) + line(265, 64, 369, 64, '#c2410c', 5) + dot(31, 64) + dot(265, 64, RED) + dot(369, 64, '#c2410c') + same(31, 44, 'A', BLUE) + same(265, 44, 'B', RED) + same(369, 44, 'C', '#c2410c') +
+    same(148, 98, '9 cm', BLUE) + same(317, 98, '4 cm', '#c2410c') + same(200, 138, '9 + 4 = 13 (cm)'), 156);
 
-    '<rect x="16" y="118" width="368" height="106" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
-    T(200, 142, 'Hai tia đối nhau: Ox và Oy', 'Opposite rays: Ox and Oy', { size: 18, weight: 700, fill: '#92400e' }),
-    T(200, 190, 'Chung gốc O + tạo đường thẳng xy', 'Shared origin O + straight line xy', { size: 18, weight: 700, fill: '#0f172a' })
-  ].join(''), 236);
+  /* A paper strip with its fold in the middle; one stroke on each equal half. */
+  var picMidpoint = card('<rect x="60" y="54" width="280" height="44" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' + line(200, 54, 200, 98, '#d97706', 2, DASH) + line(60, 76, 340, 76, GREEN, 4) + line(130, 66, 130, 86, RED, 3) + line(270, 66, 270, 86, RED, 3) + dot(60, 76, GREEN) + dot(200, 76, RED) + dot(340, 76, GREEN) +
+    same(36, 84, 'A', GREEN) + same(364, 84, 'B', GREEN) + same(200, 42, 'M', RED) + same(200, 130, 'MA = MB', RED), 148);
 
-  /* Chain 3: Segment AC with point B between A and C (AB = 4 cm = 160 px, BC = 2 cm = 80 px, scale 40 px/cm). */
-  var picSegment = card([
-    '<line x1="80" y1="68" x2="320" y2="68" stroke="#1d4ed8" stroke-width="3.2"/>',
-    '<circle cx="80" cy="68" r="6" fill="#1d4ed8"/>',
-    '<circle cx="240" cy="68" r="6" fill="#dc2626"/>',
-    '<circle cx="320" cy="68" r="6" fill="#1d4ed8"/>',
+  var picC1 = card(line(0, 66, 400, 66, '#475569') + dot(100, 66) + dot(200, 66, RED) + dot(300, 66) + same(24, 48, 'x', '#475569') + same(376, 48, 'y', '#475569') + same(100, 46, 'A', BLUE) + same(200, 46, 'O', RED) + same(300, 46, 'B', BLUE), 90);
+  var picP2 = card(line(0, 66, 400, 66, '#475569') + [[80, 'A'], [190, 'B'], [320, 'C']].map(function (p) { return dot(p[0], 66) + same(p[0], 46, p[1], BLUE); }).join(''), 90);
+  var picP3 = card(line(0, 66, 400, 66, '#475569') + dot(140, 66) + dot(260, 66) + same(140, 46, 'A', BLUE) + same(260, 46, 'B', BLUE), 90);
 
-    '<text x="80" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">A</text>',
-    '<text x="240" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">B</text>',
-    '<text x="320" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">C</text>',
-    '<text x="160" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">4 cm</text>',
-    '<text x="280" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">2 cm</text>',
+  /* p4: 28 units for 1 cm. AC = 12 cm, AB = 4 cm, the arrow is 2 cm long. */
+  var picP4 = card(line(32, 66, 368, 66, BLUE, 4) + dot(32, 66) + dot(144, 66, RED) + dot(368, 66) + S.arrow(144, 44, 200, 44, RED, 4) + same(172, 28, '2 cm', RED) + same(32, 98, 'A', BLUE) + same(88, 98, '4 cm', BLUE) + same(144, 98, 'B', RED) + same(368, 98, 'C', BLUE) +
+    '<path d="M32,112 V128 M368,112 V128 M32,120 H368" fill="none" stroke="#475569" stroke-width="2.5"/>' + same(200, 150, '12 cm', '#475569'), 168);
 
-    '<rect x="16" y="114" width="368" height="86" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>',
-    T(200, 140, 'B nằm giữa A và C:', 'B lies between A and C:', { size: 18, weight: 700, fill: '#065f46' }),
-    '<text x="200" y="188" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">AB + BC = AC  (4 + 2 = 6 cm)</text>'
-  ].join(''), 214);
+  /* p5: a ruler broken on the left, 32 units for 1 cm; mark 3 at x = 52, mark 11.5 at x = 324. */
+  var broken = '';
+  for (i = 3; i <= 13; i++) broken += line(52 + 32 * (i - 3), 88, 52 + 32 * (i - 3), 101, INK, 2) + (i < 13 ? line(68 + 32 * (i - 3), 88, 68 + 32 * (i - 3), 95, INK, 1.5) : '') + (i % 2 ? same(52 + 32 * (i - 3), 123, String(i)) : '');
+  var picP5 = card('<polygon class="ruler" points="24,88 394,88 394,134 26,134 36,122 24,111 34,99" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>' + broken + line(52, 60, 324, 60, BLUE, 5) + line(52, 66, 52, 86, '#64748b', 2, DASH) + line(324, 66, 324, 86, '#64748b', 2, DASH) + dot(52, 60) + dot(324, 60) + same(52, 42, 'A', BLUE) + same(324, 42, 'B', BLUE), 150);
 
-  /* Chain 4: True midpoint M of AB with SGK equal-segment tick marks (AM = MB = 120 px). */
-  var picMidpoint = card([
-    '<line x1="80" y1="68" x2="320" y2="68" stroke="#0f766e" stroke-width="3.2"/>',
-    '<line x1="140" y1="58" x2="140" y2="78" stroke="#dc2626" stroke-width="2.4"/>',
-    '<line x1="260" y1="58" x2="260" y2="78" stroke="#dc2626" stroke-width="2.4"/>',
-    '<circle cx="80" cy="68" r="6" fill="#0f766e"/>',
-    '<circle cx="200" cy="68" r="6.5" fill="#dc2626"/>',
-    '<circle cx="320" cy="68" r="6" fill="#0f766e"/>',
+  /* p6: number line, 36 units for 1, zero at x = 200 (not written). */
+  var ticks = '';
+  for (i = -5; i <= 5; i++) ticks += line(200 + 36 * i, 58, 200 + 36 * i, 74, INK, 2);
+  var picConnect = card(S.arrow(6, 66, 394, 66, INK, 3) + ticks + dot(56, 66, RED) + dot(344, 66) + same(56, 44, 'A', RED) + same(344, 44, 'B', BLUE) + same(56, 104, '−4', RED) + same(344, 104, '4', BLUE), 122);
 
-    '<text x="80" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">A</text>',
-    '<text x="200" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">M</text>',
-    '<text x="320" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">B</text>',
+  /* a1: the pitch from above; peg C is off the line through A and B. */
+  var picPegs = card('<rect x="14" y="14" width="372" height="142" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><path d="M50,104 L210,72 L350,104" fill="none" stroke="#a16207" stroke-width="3.5"/>' + dot(50, 104, RED) + dot(210, 72, RED) + dot(350, 104, RED) + same(50, 138, 'A', RED) + same(210, 54, 'C', RED) + same(350, 138, 'B', RED), 170);
 
-    '<rect x="16" y="102" width="368" height="106" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    T(200, 126, 'Trung điểm M cần đủ 2 điều kiện', 'Midpoint M needs 2 conditions', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(200, 174, 'M giữa A, B & MA = MB = AB/2', 'M between A,B & MA=MB=AB/2', { size: 18, weight: 700, fill: '#0f172a' })
-  ].join(''), 220);
+  /* a2: 90 units for 1 m; the plank runs from x = 38 to x = 362, the seats are 0.4 m from the ends. */
+  function kid(x, c) { return '<circle class="seat" cx="' + x + '" cy="26" r="12" fill="#fcd9b6" stroke="#92400e" stroke-width="2"/><rect x="' + (x - 10) + '" y="39" width="20" height="26" rx="6" fill="' + c + '"/>'; }
+  var picSeesaw = card(kid(74, '#2563eb') + kid(326, '#dc2626') + '<rect class="plank" x="38" y="66" width="324" height="9" fill="#b45309"/><polygon points="200,76 186,102 214,102" fill="#475569"/>' +
+    '<path d="M38,112 V128 M74,112 V128 M326,112 V128 M362,112 V128 M38,120 H362" fill="none" stroke="#475569" stroke-width="2.5"/>' + lab(50, 154, '0,4 m', '0.4 m') + lab(200, 154, '2,8 m', '2.8 m') + lab(350, 154, '0,4 m', '0.4 m'), 194);
 
-  /* Connect figure (m6li-p6): Number line (m6-integers) as opposite rays Ox, Ox' with 0 as midpoint of -4 and +4.
-   * Exact scale: x=56 is -4, x=200 is 0, x=344 is +4 (36 px per unit). */
-  var picConnect = card([
-    '<line x1="28" y1="74" x2="372" y2="74" stroke="#334155" stroke-width="2.8"/>',
-    '<polygon points="24,74 36,67 36,81" fill="#334155"/>',
-    '<polygon points="376,74 364,67 364,81" fill="#334155"/>',
-    '<circle cx="56" cy="74" r="6" fill="#dc2626"/>',
-    '<circle cx="200" cy="74" r="6.5" fill="#0f766e"/>',
-    '<circle cx="344" cy="74" r="6" fill="#1d4ed8"/>',
-
-    '<text x="56" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">A (−4)</text>',
-    '<text x="200" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">O (0)</text>',
-    '<text x="344" y="52" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">B (+4)</text>',
-    '<text x="128" y="102" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">OA = 4</text>',
-    '<text x="272" y="102" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">OB = 4</text>',
-
-    '<rect x="16" y="118" width="368" height="72" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>',
-    T(200, 144, 'Trục số ℤ: hai tia đối chung gốc O', 'Integer line: opposite rays at O', { size: 18, weight: 700, fill: '#065f46' })
-  ].join(''), 204);
-
-  /* Summary diagram: 3 stacked boxes. */
-  var picSummary = card([
-    '<rect x="12" y="10" width="376" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    T(200, 34, 'Điểm & đường thẳng', 'Points & lines', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(200, 74, 'M ∈ d; 2 điểm → 1 đường thẳng; a // b', 'M ∈ d; 2 points → 1 line; a // b', { size: 18, fill: '#1e293b' }),
-
-    '<rect x="12" y="112" width="376" height="92" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
-    T(200, 136, 'Tia & hai tia đối nhau', 'Rays & opposite rays', { size: 18, weight: 700, fill: '#92400e' }),
-    T(200, 176, 'Đọc gốc trước (Ox); đối: chung gốc', 'Name origin first; same origin', { size: 18, fill: '#1e293b' }),
-
-    '<rect x="12" y="214" width="376" height="92" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>',
-    T(200, 238, 'Đoạn thẳng & trung điểm', 'Segments & midpoints', { size: 18, weight: 700, fill: '#0f766e' }),
-    T(200, 278, 'B giữa A,C: AB+BC=AC; MA=MB=AB/2', 'Between: AB+BC=AC; MA=MB=AB/2', { size: 18, fill: '#1e293b' })
-  ].join(''), 318);
+  var picSummary = card(line(12, 34, 100, 34) + dot(36, 34, RED) + dot(78, 34, RED) + lab(116, 40, 'Hai điểm, một đường', 'Two points, one line', BLUE, 'start') +
+    line(12, 100, 56, 100, RED, 4) + line(56, 100, 100, 100, BLUE, 4) + dot(56, 100, INK) + lab(116, 106, 'Hai tia đối nhau', 'Opposite rays', INK, 'start') +
+    line(16, 166, 72, 166, BLUE, 5) + line(72, 166, 98, 166, '#c2410c', 5) + dot(16, 166) + dot(72, 166, RED) + dot(98, 166, '#c2410c') + same(116, 174, 'AB + BC = AC', INK, 'start') +
+    line(16, 220, 98, 220, GREEN, 4) + dot(16, 220, GREEN) + dot(57, 220, RED) + dot(98, 220, GREEN) + same(116, 228, 'MA = MB', GREEN, 'start'), 250);
 
   root.KL.registerLesson({
     id: 'm6-lines',
-    version: 1,
+    version: 2,
     minutes: 35,
-    summary: {
-      vi: 'Một điểm M cách đều hai đầu mút A và B (MA = MB = 5 cm), nhưng vì sao M vẫn có thể không phải trung điểm của đoạn AB?',
-      en: 'Point M is equally far from A and B (MA = MB = 5 cm), yet why might M still NOT be the midpoint of segment AB?'
-    },
+    summary: { vi: 'Điểm M cách đều hai đầu A và B. Như thế đã đủ để M là trung điểm của AB chưa? Con kéo điểm, đo và đoán để tìm ra.', en: 'Point M is equally far from A and B. Is that enough to make M the midpoint of AB? Move the point, measure and predict to find out.' },
     terms: [
       { vi: 'ba điểm thẳng hàng', en: 'collinear points' },
       { vi: 'hai tia đối nhau', en: 'opposite rays' },
@@ -174,55 +111,25 @@
     ],
     steps: {
       hook: {
-        scenario: {
-          vi: 'Cho đoạn thẳng AB dài 6 cm. Bạn An lấy một điểm M nằm phía trên đoạn thẳng AB sao cho MA = 5 cm và MB = 5 cm, rồi kết luận M là trung điểm của AB.',
-          en: 'Given segment AB of length 6 cm, An places point M above segment AB with MA = 5 cm and MB = 5 cm, and calls M the midpoint of AB.'
-        },
-        prompt: {
-          vi: 'Kết luận của An đúng hay sai, và vì sao?',
-          en: 'Is An’s conclusion right or wrong, and why?'
-        },
-        figure: {
-          svg: picHook,
-          alt: {
-            vi: 'Điểm M nằm ngoài đoạn AB dài 6 cm nhưng có MA = MB = 5 cm',
-            en: 'Point M lying off 6 cm segment AB with MA = MB = 5 cm'
-          }
-        },
+        scenario: { vi: 'An chọn điểm M ở phía trên đoạn thẳng AB dài 6 cm, sao cho MA = 5 cm và MB = 5 cm. An bảo: “M là trung điểm của AB.”', en: 'An picks point M above segment AB, which is 6 cm long, so that MA = 5 cm and MB = 5 cm. An says, “M is the midpoint of AB.”' },
+        prompt: { vi: 'Theo con, M đã là trung điểm của AB chưa?', en: 'Do you think M is the midpoint of AB?' },
+        figure: { svg: picHook, alt: { vi: 'Đoạn thẳng AB dài 6 cm, điểm M ở phía trên, cách A và cách B đều 5 cm.', en: 'Segment AB is 6 cm long; point M is above it, 5 cm from A and 5 cm from B.' } },
         options: [
-          { text: { vi: 'Đúng vì chỉ cần MA = MB là đủ khẳng định M là trung điểm', en: 'Right because MA = MB alone is enough for a midpoint' } },
-          { text: { vi: 'Sai vì M không nằm giữa A và B (ba điểm A, M, B không thẳng hàng)', en: 'Wrong because M is not between A and B (A, M, B are not collinear)' } },
-          { text: { vi: 'Sai chỉ vì 5 cm là số lẻ không chia hết cho 2', en: 'Wrong only because 5 cm is an odd number' } }
+          { text: { vi: 'Rồi, MA và MB dài bằng nhau', en: 'Yes, MA and MB are equally long' } },
+          { text: { vi: 'Chưa, M không ở trên đoạn AB', en: 'No, M is not on segment AB' } },
+          { text: { vi: 'Chưa, MA và MB phải là 6 cm', en: 'No, MA and MB must be 6 cm' } }
         ],
         answer: 1,
-        reveal: {
-          vi: 'Kết luận của An sai! Trung điểm M của AB bắt buộc thoả mãn cả hai điều kiện: nằm giữa A, B (thẳng hàng) và cách đều A, B (MA = MB = AB/2 = 3 cm).',
-          en: 'An is wrong! The midpoint M of AB must satisfy BOTH conditions: lying between A and B (collinear) AND being equidistant (MA = MB = AB/2 = 3 cm).'
-        }
+        reveal: { vi: 'M chưa phải trung điểm. M cách đều hai đầu nhưng nằm ngoài đoạn AB. Trung điểm phải nằm trên đoạn AB, ở đây là chỗ cách mỗi đầu 3 cm.', en: 'M is not the midpoint. It is equally far from both ends, but it is not on segment AB. The midpoint must be on the segment, here 3 cm from each end.' }
       },
 
       explore: {
-        intro: {
-          vi: 'Kéo điểm M chạy dọc theo đoạn thẳng AB (hoặc kéo lên trên đoạn AB) để quan sát độ dài MA, MB và kiểm tra khi nào M thật sự là trung điểm.',
-          en: 'Drag point M along segment AB (or lift it off AB) to watch MA and MB and see when M truly becomes the midpoint.'
-        },
+        intro: { vi: 'Con kéo M để xem hai sợi dây MA, MB dài ngắn thế nào. Sau đó con chỉ được biết ba độ dài và phải đoán M nằm ở đâu.', en: 'Move M to see how the strings MA and MB change. After that you only get three lengths and must work out where M is.' },
         widget: 'm6-lines/midpoint-lab',
         tasks: [
-          {
-            id: 'on-segment',
-            text: { vi: 'Đặt M nằm trên đoạn AB (không ở chính giữa) và kiểm tra MA + MB = AB.', en: 'Place M on segment AB (off-center) and verify MA + MB = AB.' },
-            auto: true
-          },
-          {
-            id: 'find-midpoint',
-            text: { vi: 'Kéo M đến đúng trung điểm của AB sao cho MA = MB = AB / 2.', en: 'Slide M to the exact midpoint of AB where MA = MB = AB / 2.' },
-            auto: true
-          },
-          {
-            id: 'off-line',
-            text: { vi: 'Nâng M lên khỏi đường thẳng AB sao cho MA = MB nhưng M không còn là trung điểm.', en: 'Lift M off line AB so MA = MB holds yet M is no longer the midpoint.' },
-            auto: true
-          }
+          { id: 'on-segment', text: { vi: 'Trò “Đoán chỗ của M”: đoán đúng 2 lượt M ở trên đoạn AB mà lệch về một đầu. Giữa hai lượt đó không đoán sai.', en: 'Game “Where is M?”: find 2 cases with M on segment AB but nearer one end, with no wrong guess in between.' }, auto: true },
+          { id: 'find-midpoint', text: { vi: 'Đoán đúng 2 lượt M là trung điểm của AB. Giữa hai lượt đó không đoán sai.', en: 'Find 2 cases with M at the midpoint of AB, with no wrong guess in between.' }, auto: true },
+          { id: 'off-line', text: { vi: 'Đoán đúng 2 lượt M ở ngoài đoạn AB mà MA = MB. Giữa hai lượt đó không đoán sai.', en: 'Find 2 cases with M off segment AB although MA = MB, with no wrong guess in between.' }, auto: true }
         ]
       },
 
@@ -231,379 +138,200 @@
           {
             type: 'chain',
             items: [
-              {
-                text: {
-                  vi: 'Qua hai điểm phân biệt chỉ có đúng một đường thẳng. Hai đường thẳng phân biệt hoặc cắt nhau hoặc song song.',
-                  en: 'Exactly one line passes through two distinct points. Two distinct lines either intersect or are parallel.'
-                },
-                svg: picPointLine,
-                alt: { vi: 'Điểm thuộc và không thuộc đường thẳng cùng hai đường thẳng song song', en: 'Points on/off a line and two parallel lines' }
-              },
-              {
-                text: {
-                  vi: 'Tia gốc O viết gốc trước (tia Ox). Hai tia đối nhau phải chung gốc và tạo thành một đường thẳng.',
-                  en: 'A ray names its origin first (ray Ox). Opposite rays share an origin and form a straight line.'
-                },
-                svg: picRay,
-                alt: { vi: 'Hai tia đối nhau Ox và Oy chung gốc O tạo thành đường thẳng xy', en: 'Opposite rays Ox and Oy sharing origin O to form line xy' }
-              },
-              {
-                text: {
-                  vi: 'Đoạn thẳng AB gồm A, B và các điểm giữa chúng. Nếu B nằm giữa A, C thì AB + BC = AC.',
-                  en: 'Segment AB holds A, B, and points between. If B is between A and C, then AB + BC = AC.'
-                },
-                svg: picSegment,
-                alt: { vi: 'Đoạn thẳng AC có B nằm giữa với AB = 4 cm và BC = 2 cm', en: 'Segment AC with B between A and C: AB = 4 cm and BC = 2 cm' }
-              },
-              {
-                text: {
-                  vi: 'Trung điểm M của đoạn AB là điểm nằm giữa A, B và cách đều A, B (MA = MB = AB / 2).',
-                  en: 'Midpoint M of AB lies between A and B and is equidistant from them (MA = MB = AB / 2).'
-                },
-                svg: picMidpoint,
-                alt: { vi: 'Trung điểm M chia đoạn AB thành hai phần bằng nhau có kí hiệu gạch đôi', en: 'Midpoint M dividing segment AB into two equal halves with tick marks' }
-              }
+              { text: { vi: 'Hạt M xâu trên sợi dây d: M thuộc d, viết M ∈ d. Hạt N không thuộc d, viết N ∉ d.', en: 'Bead M is on string d: M lies on d, written M ∈ d. Bead N is not on d, written N ∉ d.' },
+                svg: picOn, alt: { vi: 'Đường thẳng d kéo dài hai phía, điểm M nằm trên d, điểm N nằm ngoài d.', en: 'Line d runs on both ways; point M is on d, point N is off d.' } },
+              { text: { vi: 'Qua một điểm A, con kẻ được rất nhiều đường thẳng. Qua hai điểm A và B, con chỉ kẻ được một.', en: 'Through one point A you can draw very many lines. Through two points A and B you can draw only one.' },
+                svg: picTwo, alt: { vi: 'Bên trái bốn đường thẳng cùng đi qua điểm A, bên phải một đường thẳng kẻ theo thước qua A và B.', en: 'On the left, four lines pass through point A; on the right, one line drawn along a ruler through A and B.' } },
+              { text: { vi: 'Ba điểm A, B, C cùng nằm trên một đường thẳng: chúng thẳng hàng. Điểm D không thẳng hàng với A và B.', en: 'Points A, B, C lie on one line: they are collinear. Point D is not collinear with A and B.' },
+                svg: picCollinear, alt: { vi: 'Ba điểm A, B, C nằm trên một đường thẳng, điểm D nằm ngoài đường đó.', en: 'Points A, B, C on one line and point D off that line.' } },
+              { text: { vi: 'Trên một tờ giấy, hai đường thẳng khác nhau hoặc cắt nhau tại một điểm, hoặc song song, viết a // b.', en: 'On one sheet of paper, two different lines either cross at one point or are parallel, written a // b.' },
+                svg: picPair, alt: { vi: 'Bên trái hai đường thẳng cắt nhau, bên phải hai thanh ray a và b song song.', en: 'On the left two lines cross; on the right rails a and b are parallel.' } },
+              { text: { vi: 'Tia Ox như vệt đèn pin: bắt đầu ở gốc O rồi kéo dài mãi về phía x. Tên tia viết gốc trước.', en: 'Ray Ox is like a torch beam: it starts at its origin O and goes on forever towards x. Write the origin first.' },
+                svg: picRay, alt: { vi: 'Đèn pin đặt ở O, vệt sáng đi thẳng về phía x đến hết hình.', en: 'A torch at O; its beam goes straight towards x to the edge of the picture.' } },
+              { text: { vi: 'Hai tia Ox và Oy có chung gốc O và ghép lại thành một đường thẳng: đó là hai tia đối nhau.', en: 'Rays Ox and Oy share the origin O and together make one line: they are opposite rays.' },
+                svg: picOpposite, alt: { vi: 'Điểm O nằm trên đường thẳng xy, chia nó thành tia Ox màu đỏ và tia Oy màu xanh.', en: 'Point O on line xy splits it into a red ray Ox and a blue ray Oy.' } }
             ]
           },
-          {
-            type: 'callout',
-            kind: 'warning',
-            text: {
-              vi: 'Ba lỗi hay gặp: (1) viết ngược tên tia Ox thành xO; (2) gọi hai tia khác gốc là đối nhau; (3) thấy MA = MB mà quên kiểm tra M có nằm giữa A, B không.',
-              en: 'Three traps: (1) writing ray Ox backwards as xO; (2) calling rays with different origins opposite; (3) assuming MA = MB without checking M is between A and B.'
-            }
-          },
+          { type: 'callout', kind: 'warning', text: { vi: 'Hai đường thẳng không gặp nhau trong hình vẽ thì chưa chắc song song. Đường thẳng kéo dài mãi về hai phía, có thể chúng gặp nhau ở ngoài tờ giấy.', en: 'Two lines that do not meet in a drawing are not always parallel. Lines go on forever both ways, so they may meet beyond the paper.' } },
           {
             type: 'check',
-            question: {
-              id: 'm6li-c1',
-              type: 'mcq',
-              kind: 'explain',
-              prompt: {
-                vi: 'Cho điểm O nằm giữa hai điểm A và B trên đường thẳng xy. Hai tia nào sau đây là hai tia đối nhau?',
-                en: 'Point O lies between A and B on line xy. Which pair of rays are opposite rays?'
-              },
-              explain: {
-                vi: 'Hai tia OA và OB có chung gốc O và hợp lại tạo thành đường thẳng AB (xy), nên OA và OB là hai tia đối nhau.',
-                en: 'Rays OA and OB share origin O and combine to form line AB (xy), so they are opposite rays.'
-              },
-              options: [
-                {
-                  text: { vi: 'Tia OA và tia OB', en: 'Ray OA and ray OB' },
-                  correct: true,
-                  feedback: { vi: 'Chính xác! Chúng chung gốc O và hướng về hai phía ngược nhau trên cùng đường thẳng.', en: 'Exact! They share origin O and point in opposite directions along the line.' }
-                },
-                {
-                  text: { vi: 'Tia AO và tia BO', en: 'Ray AO and ray BO' },
-                  feedback: { vi: 'Tia AO có gốc A, tia BO có gốc B — hai tia khác gốc không thể đối nhau!', en: 'Ray AO starts at A and ray BO starts at B — different origins cannot be opposite!' }
-                },
-                {
-                  text: { vi: 'Tia AB và tia AO', en: 'Ray AB and ray AO' },
-                  feedback: { vi: 'Vì O nằm giữa A và B nên tia AB và tia AO trùng nhau (cùng hướng), không đối nhau.', en: 'Since O is between A and B, rays AB and AO coincide rather than oppose.' }
-                }
-              ]
-            }
+            question:
+              {
+                id: 'm6li-c1', type: 'mcq', kind: 'explain',
+                figure: { svg: picC1, alt: { vi: 'Đường thẳng xy có ba điểm theo thứ tự A, O, B.', en: 'Line xy with three points in the order A, O, B.' } },
+                prompt: { vi: 'Điểm O nằm giữa hai điểm A và B trên đường thẳng xy. Cặp tia nào là hai tia đối nhau?', en: 'Point O lies between points A and B on line xy. Which pair of rays are opposite rays?' },
+                explain: { vi: 'Chữ đứng trước là gốc. Tia OA và tia OB cùng bắt đầu ở O, một tia đi về phía x, một tia đi về phía y.', en: 'The first letter is the origin. Rays OA and OB both start at O; one goes towards x, the other towards y.' },
+                options: [
+                  { text: { vi: 'Tia OA và tia OB', en: 'Ray OA and ray OB' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã nhìn chữ đứng trước trong tên tia.', en: 'Right. You looked at the first letter of each name.' } },
+                  { text: { vi: 'Tia AO và tia BO', en: 'Ray AO and ray BO' },
+                feedback: { vi: 'Con đặt đầu bút vào gốc của từng tia. Có phải cùng một chỗ không?', en: 'Put your pencil on the origin of each ray. Is it the same place?' } },
+                  { text: { vi: 'Tia AB và tia AO', en: 'Ray AB and ray AO' },
+                feedback: { vi: 'Con vạch hai tia này từ A. Chúng đi về mấy phía?', en: 'Trace these two rays from A. Do they go two ways?' } }
+                ]
+              }
+          },
+          {
+            type: 'chain',
+            items: [
+              { text: { vi: 'Đoạn thẳng AB dừng ở hai đầu mút A và B, nên con đo được độ dài của nó.', en: 'Segment AB stops at its two endpoints A and B, so you can measure its length.' },
+                svg: picSegment, alt: { vi: 'Đoạn thẳng AB đặt dọc thước, đầu A ở vạch 0, đầu B ở vạch 7.', en: 'Segment AB along a ruler, A at mark 0 and B at mark 7.' } },
+              { text: { vi: 'Điểm B nằm giữa A và C thì hai đoạn nhỏ ghép lại vừa đúng đoạn lớn: AB + BC = AC.', en: 'When B is between A and C, the two small segments make up the big one: AB + BC = AC.' },
+                svg: picSum, alt: { vi: 'Đoạn AB 9 cm nối tiếp đoạn BC 4 cm thành đoạn AC.', en: 'Segment AB of 9 cm followed by BC of 4 cm makes AC.' } },
+              { text: { vi: 'Gấp đôi băng giấy, nếp gấp M là trung điểm của AB: M nằm giữa A, B và cách đều A, B.', en: 'Fold a strip in half: the crease M is the midpoint of AB. It lies between A and B, equally far from both.' },
+                svg: picMidpoint, alt: { vi: 'Băng giấy có nếp gấp M ở giữa, hai nửa MA và MB có cùng dấu gạch.', en: 'A paper strip with crease M in the middle; the halves MA and MB carry the same mark.' } }
+            ]
           }
         ]
       },
 
       summary: {
-        figure: {
-          svg: picSummary,
-          alt: { vi: 'Tóm tắt điểm, đường thẳng, tia, đoạn thẳng và trung điểm', en: 'Summary of points, lines, rays, segments and midpoints' }
-        },
+        figure: { svg: picSummary, alt: { vi: 'Bốn hình nhỏ: đường thẳng qua hai điểm, hai tia đối nhau, cộng độ dài hai đoạn, trung điểm.', en: 'Four small pictures: a line through two points, opposite rays, adding two lengths, a midpoint.' } },
         keyPoints: [
-          {
-            text: { vi: 'Qua hai điểm phân biệt luôn có duy nhất một đường thẳng.', en: 'Two distinct points determine exactly one straight line.' },
-            svg: picPointLine,
-            alt: { vi: 'Điểm và đường thẳng', en: 'Points and lines' }
-          },
-          {
-            text: { vi: 'Hai tia đối nhau phải chung gốc và tạo thành đường thẳng.', en: 'Opposite rays share an origin and form a straight line.' },
-            svg: picRay,
-            alt: { vi: 'Hai tia đối nhau', en: 'Opposite rays' }
-          },
-          {
-            text: { vi: 'Khi B nằm giữa A và C thì AB + BC = AC.', en: 'When B is between A and C, AB + BC = AC.' },
-            svg: picSegment,
-            alt: { vi: 'Độ dài đoạn thẳng', en: 'Segment length addition' }
-          },
-          {
-            text: { vi: 'Trung điểm M nằm giữa A, B và MA = MB = AB/2.', en: 'Midpoint M lies between A, B with MA = MB = AB/2.' },
-            svg: picMidpoint,
-            alt: { vi: 'Trung điểm đoạn thẳng', en: 'Midpoint of a segment' }
-          }
+          { text: { vi: 'Qua hai điểm khác nhau chỉ có một đường thẳng.', en: 'Only one line passes through two different points.' },
+            svg: picTwo, alt: { vi: 'Đường thẳng qua hai điểm', en: 'A line through two points' } },
+          { text: { vi: 'Hai đường thẳng song song thì không có điểm chung.', en: 'Parallel lines have no point in common.' },
+            svg: picPair, alt: { vi: 'Hai đường cắt nhau và hai đường song song', en: 'Two crossing lines and two parallel lines' } },
+          { text: { vi: 'Hai tia đối nhau: chung gốc và ghép thành một đường thẳng.', en: 'Opposite rays: one origin, and together they make a line.' },
+            svg: picOpposite, alt: { vi: 'Hai tia đối nhau', en: 'Opposite rays' } },
+          { text: { vi: 'Khi B nằm giữa A và C thì AB + BC = AC.', en: 'When B is between A and C, AB + BC = AC.' },
+            svg: picSum, alt: { vi: 'Cộng độ dài hai đoạn', en: 'Adding two lengths' } },
+          { text: { vi: 'Trung điểm nằm giữa hai đầu mút và cách đều hai đầu mút.', en: 'A midpoint lies between the endpoints, equally far from both.' },
+            svg: picMidpoint, alt: { vi: 'Trung điểm của đoạn thẳng', en: 'The midpoint of a segment' } }
         ],
         links: [
-          {
-            lesson: 'm6-integers',
-            note: {
-              vi: 'Trục số nguyên chính là một đường thẳng có gốc O chia thành hai tia đối nhau (tia dương và tia âm).',
-              en: 'The integer number line is a straight line split at origin O into opposite positive and negative rays.'
-            }
-          }
+          { lesson: 'm6-integers', note: { vi: 'Trục số là một đường thẳng. Điểm gốc O chia nó thành hai tia đối nhau: phía số dương và phía số âm.', en: 'The number line is a straight line. Its origin O splits it into two opposite rays: the positive side and the negative side.' } }
         ]
       },
 
       practice: {
         questions: [
           {
-            id: 'm6li-p1',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: {
-              vi: 'Cho đoạn thẳng AB dài 10 cm. Gọi M là trung điểm của AB, rồi gọi N là trung điểm của MB. Độ dài đoạn NB bằng bao nhiêu?',
-              en: 'Segment AB has length 10 cm. M is the midpoint of AB, and N is the midpoint of MB. What is the length of NB?'
-            },
-            explain: {
-              vi: 'M là trung điểm AB nên MB = 10 : 2 = 5 cm. N là trung điểm MB nên NB = 5 : 2 = 2,5 cm.',
-              en: 'Since M is the midpoint of AB, MB = 10 : 2 = 5 cm. Since N is the midpoint of MB, NB = 5 : 2 = 2.5 cm.'
-            },
+            id: 'm6li-p1', type: 'mcq', kind: 'compute',
+            prompt: { vi: 'Sợi dây AB dài 10 cm có một nút thắt N. Đoạn AN dài gấp ba lần đoạn NB. Đoạn NB dài bao nhiêu?', en: 'A string AB is 10 cm long and has a knot N. Part AN is three times as long as part NB. How long is NB?' },
+            explain: { vi: 'N nằm giữa A và B nên AN + NB = AB. AN bằng 3 đoạn như NB, vậy cả dây bằng 4 đoạn như thế: NB = 10 : 4 = 2,5 cm.', en: 'N is between A and B, so AN + NB = AB. AN is 3 parts like NB, so the string is 4 such parts: NB = 10 : 4 = 2.5 cm.' },
             options: [
-              {
-                text: { vi: '5 cm', en: '5 cm' },
-                feedback: { vi: '5 cm là độ dài MB; N là trung điểm của MB nên phải chia đôi lần nữa.', en: '5 cm is MB; N is the midpoint of MB so halve it once more.' }
-              },
-              {
-                text: { vi: '2,5 cm', en: '2.5 cm' },
-                correct: true,
-                feedback: { vi: 'Chuẩn xác! 10 : 2 = 5 cm rồi 5 : 2 = 2,5 cm.', en: 'Spot on! 10 : 2 = 5 cm, then 5 : 2 = 2.5 cm.' }
-              },
-              {
-                text: { vi: '7,5 cm', en: '7.5 cm' },
-                feedback: { vi: '7,5 cm là độ dài AN (5 + 2,5), còn đề hỏi đoạn NB.', en: '7.5 cm is AN (5 + 2.5), whereas the question asks for NB.' }
-              }
+              { text: { vi: '5 cm', en: '5 cm' },
+                feedback: { vi: 'Nếu NB dài như thế thì AN dài bao nhiêu? Có gấp ba lần không?', en: 'If NB were that long, how long would AN be? Is it three times as long?' } },
+              { text: { vi: '2,5 cm', en: '2.5 cm' }, correct: true,
+                feedback: { vi: 'Đúng. Nút thắt không phải trung điểm của sợi dây.', en: 'Right. The knot is not the midpoint of the string.' } },
+              { text: { vi: '7,5 cm', en: '7.5 cm' },
+                feedback: { vi: 'Con đọc lại đề: NB là đoạn dài hay đoạn ngắn?', en: 'Read the question again: is NB the long part or the short part?' } }
             ]
           },
           {
-            id: 'm6li-p2',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: {
-              vi: 'Cho ba điểm A, B, C thẳng hàng theo thứ tự đó. Hùng nói: "Tia AB và tia BC là hai tia đối nhau vì chúng cùng nằm trên một đường thẳng." Hùng sai ở đâu?',
-              en: 'Points A, B, C are collinear in that order. Hung says: "Rays AB and BC are opposite rays because they lie on one line." What is Hung’s error?'
-            },
-            explain: {
-              vi: 'Tia AB có gốc A, còn tia BC có gốc B (khác gốc nhau, thậm chí cùng hướng sang phải). Hai tia đối nhau phải chung gốc và ngược hướng, chẳng hạn BA và BC.',
-              en: 'Ray AB starts at A while ray BC starts at B (different origins, same direction). Opposite rays must share an origin and point oppositely, like BA and BC.'
-            },
+            id: 'm6li-p2', type: 'mcq', kind: 'find-error',
+            figure: { svg: picP2, alt: { vi: 'Đường thẳng có ba điểm theo thứ tự A, B, C.', en: 'A line with three points in the order A, B, C.' } },
+            prompt: { vi: 'Ba điểm A, B, C thẳng hàng theo thứ tự đó. Hùng nói: “Tia AB và tia BC là hai tia đối nhau.” Sửa tên một tia thế nào để câu của Hùng đúng?', en: 'Points A, B, C are collinear in that order. Hung says, “Rays AB and BC are opposite rays.” How can you change one ray to make this true?' },
+            explain: { vi: 'Tia AB có gốc A, tia BC có gốc B nên câu của Hùng sai. Đổi thành tia BA thì cả hai tia cùng có gốc B và đi về hai phía.', en: 'Ray AB starts at A and ray BC starts at B, so Hung is wrong. With ray BA, both rays start at B and go opposite ways.' },
             options: [
-              {
-                text: { vi: 'Tia AB và BC không chung gốc (và cùng hướng); đúng phải là BA và BC', en: 'Rays AB and BC have different origins (and same direction); BA and BC are opposite' },
-                correct: true,
-                feedback: { vi: 'Bắt lỗi quá chuẩn! Muốn đối nhau, hai tia bắt buộc phải chung một gốc B.', en: 'Great catch! Opposite rays must share the exact same origin B.' }
-              },
-              {
-                text: { vi: 'Ba điểm A, B, C không thể tạo thành hai tia nào đối nhau', en: 'Three collinear points A, B, C cannot form any opposite rays' },
-                feedback: { vi: 'Tại điểm nằm giữa B, hai tia BA và BC chính là một cặp tia đối nhau!', en: 'At the middle point B, rays BA and BC do form an opposite pair!' }
-              },
-              {
-                text: { vi: 'Hùng viết sai thứ tự chữ: tia AB thực ra chính là tia BA', en: 'Hung miswrote the letters: ray AB is actually the same as ray BA' },
-                feedback: { vi: 'Tia có gốc cố định ở chữ cái đầu tiên, nên tia AB (gốc A) hoàn toàn khác tia BA (gốc B).', en: 'A ray’s first letter fixes its origin, so ray AB (origin A) differs from ray BA (origin B).' }
-              }
+              { text: { vi: 'Đổi tia AB thành tia BA', en: 'Change ray AB to ray BA' }, correct: true,
+                feedback: { vi: 'Đúng. Đổi thứ tự hai chữ là đổi gốc của tia.', en: 'Right. Swapping the letters changes the origin.' } },
+              { text: { vi: 'Đổi tia BC thành tia AC', en: 'Change ray BC to ray AC' },
+                feedback: { vi: 'Bây giờ hai tia cùng bắt đầu ở A. Chúng có đi ngược nhau không?', en: 'Now both rays start at A. Do they go opposite ways?' } },
+              { text: { vi: 'Đổi tia BC thành tia CB', en: 'Change ray BC to ray CB' },
+                feedback: { vi: 'Con chỉ tay vào gốc của tia AB rồi gốc của tia CB xem sao.', en: 'Point to the origin of ray AB, then to the origin of ray CB.' } }
             ]
           },
           {
-            id: 'm6li-p3',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: {
-              vi: 'Điểm khác nhau cốt lõi giữa đường thẳng AB, tia AB và đoạn thẳng AB là gì?',
-              en: 'What is the core difference between line AB, ray AB, and segment AB?'
-            },
-            explain: {
-              vi: 'Đường thẳng AB kéo dài vô tận hai phía; tia AB bị giới hạn ở gốc A và kéo dài vô tận về phía B; đoạn thẳng AB bị giới hạn ở cả hai đầu mút A và B nên có độ dài hữu hạn.',
-              en: 'Line AB extends forever both ways; ray AB starts at A and extends past B; segment AB ends at both A and B with finite length.'
-            },
+            id: 'm6li-p3', type: 'mcq', kind: 'explain',
+            figure: { svg: picP3, alt: { vi: 'Đường thẳng đi qua hai điểm A và B.', en: 'A line through points A and B.' } },
+            prompt: { vi: 'Điểm C thuộc tia AB nhưng không thuộc đoạn thẳng AB. Điểm C nằm ở phần nào của đường thẳng AB?', en: 'Point C is on ray AB but not on segment AB. Which part of line AB is C on?' },
+            explain: { vi: 'Đường thẳng AB kéo dài mãi về hai phía. Tia AB đi từ A qua B rồi đi tiếp mãi. Đoạn thẳng AB dừng lại ở B. Vậy C ở phần quá B.', en: 'Line AB goes on forever both ways. Ray AB goes from A through B and on forever. Segment AB stops at B. So C is past B.' },
             options: [
-              {
-                text: { vi: 'Đường thẳng vô tận 2 phía; tia có 1 gốc A; đoạn thẳng có 2 đầu mút A, B', en: 'Line extends both ways; ray has 1 origin A; segment has 2 endpoints A, B' },
-                correct: true,
-                feedback: { vi: 'Chính xác! Chỉ có đoạn thẳng mới đo được độ dài hữu hạn.', en: 'Exact! Only a line segment has a finite measurable length.' }
-              },
-              {
-                text: { vi: 'Cả ba hình đều có cùng độ dài bằng khoảng cách giữa A và B', en: 'All three shapes share the same length equal to distance AB' },
-                feedback: { vi: 'Đường thẳng và tia kéo dài vô tận nên không có độ dài hữu hạn.', en: 'Lines and rays extend infinitely and have no finite length.' }
-              },
-              {
-                text: { vi: 'Tia AB có hai đầu mút còn đoạn thẳng AB chỉ có một gốc', en: 'Ray AB has two endpoints while segment AB has one origin' },
-                feedback: { vi: 'Em bị đảo ngược: tia có 1 gốc, còn đoạn thẳng mới có 2 đầu mút.', en: 'That is reversed: a ray has 1 origin, while a segment has 2 endpoints.' }
-              }
+              { text: { vi: 'Phần kéo dài quá điểm B', en: 'The part past point B' }, correct: true,
+                feedback: { vi: 'Đúng. Tia đi tiếp, còn đoạn thẳng thì dừng.', en: 'Right. The ray goes on, but the segment stops.' } },
+              { text: { vi: 'Phần kéo dài quá điểm A', en: 'The part past point A' },
+                feedback: { vi: 'Tia AB bắt đầu ở đâu và đi về phía nào?', en: 'Where does ray AB start, and which way does it go?' } },
+              { text: { vi: 'Phần giữa hai điểm A và B', en: 'The part between A and B' },
+                feedback: { vi: 'Đoạn thẳng AB gồm những điểm nào? Con đọc lại đề nhé.', en: 'Which points make up segment AB? Read the question again.' } }
             ]
           },
           {
-            id: 'm6li-p4',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: {
-              vi: 'Trên đoạn thẳng AC dài 12 cm, điểm B nằm giữa A và C với AB = 4 cm. Nếu dịch điểm B dọc theo AC về phía C thêm 2 cm, nhận xét nào đúng?',
-              en: 'On 12 cm segment AC, B lies between A and C with AB = 4 cm. If B moves 2 cm toward C along AC, which statement holds?'
-            },
-            explain: {
-              vi: 'Khi dịch B về phía C thêm 2 cm: AB mới = 4 + 2 = 6 cm, BC mới = 12 − 6 = 6 cm. Vậy B trở thành trung điểm của đoạn AC.',
-              en: 'Moving B 2 cm toward C gives AB = 6 cm and BC = 12 − 6 = 6 cm, so B becomes the midpoint of AC.'
-            },
+            id: 'm6li-p4', type: 'mcq', kind: 'what-if',
+            figure: { svg: picP4, alt: { vi: 'Đoạn AC 12 cm vẽ đúng tỉ lệ, B cách A 4 cm, mũi tên dài 2 cm chỉ từ B về phía C.', en: 'Segment AC of 12 cm to scale, B is 4 cm from A, an arrow 2 cm long points from B towards C.' } },
+            prompt: { vi: 'Đoạn thẳng AC dài 12 cm, điểm B nằm giữa A và C, AB = 4 cm. Dịch B dọc theo AC về phía C thêm 2 cm thì điều gì xảy ra?', en: 'Segment AC is 12 cm long, B is between A and C, and AB = 4 cm. What happens if B moves 2 cm along AC towards C?' },
+            explain: { vi: 'Lúc này AB = 4 + 2 = 6 cm và BC = 12 − 6 = 6 cm. B nằm giữa A, C và cách đều hai đầu.', en: 'Now AB = 4 + 2 = 6 cm and BC = 12 − 6 = 6 cm. B is between A and C, equally far from both.' },
             options: [
-              {
-                text: { vi: 'AB tăng lên 6 cm, BC giảm còn 6 cm và B trở thành trung điểm của AC', en: 'AB rises to 6 cm, BC drops to 6 cm, and B becomes the midpoint of AC' },
-                correct: true,
-                feedback: { vi: 'Quá chuẩn! AB = BC = 6 cm và B nằm giữa A, C nên B là trung điểm AC.', en: 'Spot on! AB = BC = 6 cm with B between A and C makes B the midpoint.' }
-              },
-              {
-                text: { vi: 'Cả AB và BC đều tăng thêm 2 cm nên AC dài thành 16 cm', en: 'Both AB and BC grow by 2 cm, making AC 16 cm long' },
-                feedback: { vi: 'A và C đứng yên nên tổng AB + BC = AC luôn giữ nguyên 12 cm.', en: 'A and C stay fixed, so AB + BC = AC remains 12 cm.' }
-              },
-              {
-                text: { vi: 'AB giảm còn 2 cm còn BC tăng lên 10 cm', en: 'AB shrinks to 2 cm while BC grows to 10 cm' },
-                feedback: { vi: 'Dịch B về phía C tức là đi xa A hơn, nên AB phải tăng lên 6 cm.', en: 'Moving B toward C moves it away from A, so AB increases to 6 cm.' }
-              }
+              { text: { vi: 'B thành trung điểm của AC', en: 'B is the midpoint of AC' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã tính lại cả hai đoạn.', en: 'Right. You worked out both parts again.' } },
+              { text: { vi: 'Đoạn AC dài thêm 2 cm', en: 'AC gets 2 cm longer' },
+                feedback: { vi: 'Hai đầu mút A và C có dịch chuyển không?', en: 'Do the endpoints A and C move?' } },
+              { text: { vi: 'Đoạn AB ngắn đi 2 cm', en: 'AB gets 2 cm shorter' },
+                feedback: { vi: 'Đi về phía C thì B xa A hơn hay gần A hơn?', en: 'Moving towards C, does B get farther from A or nearer?' } }
             ]
           },
           {
-            id: 'm6li-p5',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: {
-              vi: 'Vì thước thẳng bị gãy đầu vạch 0, Hoa đặt điểm A trùng vạch 3 cm thì thấy điểm B trùng vạch 11,5 cm. Đoạn thẳng AB dài bao nhiêu?',
-              en: 'With a broken ruler missing 0, Hoa aligns A with 3 cm and reads B at 11.5 cm. What is the length of segment AB?'
-            },
-            explain: {
-              vi: 'Độ dài đoạn thẳng AB là hiệu hai số chỉ trên thước: 11,5 − 3 = 8,5 cm.',
-              en: 'Segment length is the difference of readings: 11.5 − 3 = 8.5 cm.'
-            },
+            id: 'm6li-p5', type: 'mcq', kind: 'compute',
+            figure: { svg: picP5, alt: { vi: 'Thước gãy đầu trái, đầu A ở vạch 3, đầu B ở giữa vạch 11 và vạch 12.', en: 'A ruler broken on the left; A is at mark 3, B is halfway between marks 11 and 12.' } },
+            prompt: { vi: 'Thước của Hoa bị gãy mất đoạn đầu. Hoa đặt điểm A ở vạch 3 cm, điểm B ở vạch 11,5 cm. Đoạn thẳng AB dài bao nhiêu?', en: 'The start of Hoa’s ruler has broken off. She puts A at the 3 cm mark and B at the 11.5 cm mark. How long is segment AB?' },
+            explain: { vi: 'Vạch 3 đến vạch 11,5 cách nhau 11,5 − 3 = 8,5 cm. Thước gãy vẫn đo được nếu con nhớ vạch bắt đầu.', en: 'From mark 3 to mark 11.5 is 11.5 − 3 = 8.5 cm. A broken ruler still works if you remember the starting mark.' },
             options: [
-              {
-                text: { vi: '8,5 cm', en: '8.5 cm' },
-                correct: true,
-                feedback: { vi: 'Chính xác! Luôn lấy vạch cuối trừ vạch đầu: 11,5 − 3 = 8,5 cm.', en: 'Correct! Always subtract the starting mark: 11.5 − 3 = 8.5 cm.' }
-              },
-              {
-                text: { vi: '11,5 cm', en: '11.5 cm' },
-                feedback: { vi: '11,5 cm chỉ đúng khi điểm A đặt ở vạch 0; ở đây A đặt ở vạch 3 cm.', en: '11.5 cm only works when A is at 0; here A starts at 3 cm.' }
-              },
-              {
-                text: { vi: '14,5 cm', en: '14.5 cm' },
-                feedback: { vi: 'Em phải trừ đi đoạn 3 cm không dùng tới, không cộng thêm.', en: 'Subtract the unused 3 cm instead of adding it.' }
-              }
+              { text: { vi: '8,5 cm', en: '8.5 cm' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã để ý vạch bắt đầu.', en: 'Right. You noticed the starting mark.' } },
+              { text: { vi: '11,5 cm', en: '11.5 cm' },
+                feedback: { vi: 'Đo như thế thì điểm A phải ở vạch nào?', en: 'For that reading, where would A have to be?' } },
+              { text: { vi: '14,5 cm', en: '14.5 cm' },
+                feedback: { vi: 'Số này còn lớn hơn cả vạch cuối của AB. Có hợp lí không?', en: 'This is more than the last mark of AB. Does that make sense?' } }
             ]
           },
           {
-            id: 'm6li-p6',
-            type: 'mcq',
-            kind: 'connect',
-            figure: {
-              svg: picConnect,
-              alt: { vi: 'Trục số nguyên với điểm A ở âm 4, gốc O ở 0 và điểm B ở dương 4', en: 'Integer number line with A at −4, origin O at 0, and B at +4' }
-            },
-            prompt: {
-              vi: 'Nối với bài Số nguyên: trên trục số, điểm A biểu diễn −4 và điểm B biểu diễn +4. Điểm nào là trung điểm của đoạn thẳng AB?',
-              en: 'Connecting to Integers: on a number line, A is at −4 and B is at +4. Which point is the midpoint of segment AB?'
-            },
-            explain: {
-              vi: 'Gốc O (biểu diễn số 0) nằm giữa A và B trên trục số, và có OA = OB = 4 đơn vị, nên O là trung điểm của đoạn thẳng AB.',
-              en: 'Origin O (at 0) lies between A and B with OA = OB = 4 units, so O is the midpoint of AB.'
-            },
+            id: 'm6li-p6', type: 'mcq', kind: 'connect',
+            figure: { svg: picConnect, alt: { vi: 'Trục số có vạch từng đơn vị, điểm A ở −4, điểm B ở 4.', en: 'A number line with a mark for each unit, A at −4 and B at 4.' } },
+            prompt: { vi: 'Trên trục số, điểm A biểu diễn số −4 và điểm B biểu diễn số 4. Trung điểm của đoạn thẳng AB biểu diễn số nào?', en: 'On a number line, A stands for −4 and B stands for 4. Which number does the midpoint of segment AB stand for?' },
+            explain: { vi: 'Đoạn AB dài 8 đơn vị, một nửa là 4 đơn vị. Từ A đếm sang phải 4 đơn vị thì đến gốc O, tức là số 0.', en: 'AB is 8 units long and half of it is 4 units. Counting 4 units right from A brings you to the origin O, the number 0.' },
             options: [
-              {
-                text: { vi: 'Điểm O (số 0) vì O nằm giữa A, B và OA = OB = 4', en: 'Point O (0) because O lies between A, B and OA = OB = 4' },
-                correct: true,
-                feedback: { vi: 'Tuyệt vời! Hai số đối nhau trên trục số luôn có gốc O làm trung điểm.', en: 'Great! Opposite numbers on a number line always have origin O as their midpoint.' }
-              },
-              {
-                text: { vi: 'Điểm biểu diễn số +2 vì 4 : 2 = 2', en: 'Point +2 because 4 : 2 = 2' },
-                feedback: { vi: '+2 là trung điểm của đoạn OB (từ 0 đến 4), không phải đoạn AB dài 8 đơn vị.', en: '+2 is the midpoint of OB (0 to 4), not the 8-unit segment AB.' }
-              },
-              {
-                text: { vi: 'Không có trung điểm vì −4 là số âm không có độ dài', en: 'No midpoint exists because −4 is negative' },
-                feedback: { vi: 'Độ dài đoạn thẳng luôn dương: OA = 4 và OB = 4 nên AB = 8 đơn vị.', en: 'Segment length is always positive: OA = 4 and OB = 4, so AB = 8 units.' }
-              }
+              { text: { vi: 'Số 0', en: 'The number 0' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã tìm vị trí, không chỉ tìm độ dài.', en: 'Right. You found the place, not only the length.' } },
+              { text: { vi: 'Số 2', en: 'The number 2' },
+                feedback: { vi: 'Con đếm số vạch từ chỗ này đến A rồi đến B. Hai bên có bằng nhau không?', en: 'Count the marks from here to A and to B. Are they equal?' } },
+              { text: { vi: 'Số 4', en: 'The number 4' },
+                feedback: { vi: 'Con xem trên trục số: điểm nào đang ở đó rồi?', en: 'Look at the number line: which point is already there?' } }
             ]
           }
         ]
       },
 
       apply: {
-        intro: {
-          vi: 'Vận dụng đường thẳng qua hai điểm, độ dài đoạn thẳng và trung điểm vào sân thể thao và đời sống.',
-          en: 'Apply unique lines, segment lengths, and midpoints to sports fields and everyday tools.'
-        },
+        intro: { vi: 'Con dùng đường thẳng, độ dài và trung điểm để kẻ sân bóng, làm bập bênh và tìm đường đến trường.', en: 'Use lines, lengths and midpoints to mark a pitch, build a seesaw and find the way to school.' },
         questions: [
           {
-            id: 'm6li-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: {
-              vi: 'Khi kẻ đường biên thẳng trên sân bóng đá, người ta chỉ cần đóng đúng 2 cái cọc ở hai đầu rồi căng chặt sợi dây qua 2 cọc đó. Cơ sở hình học của cách làm này là gì?',
-              en: 'To paint a straight touchline on a football pitch, workers drive 2 stakes at the ends and stretch a tight string between them. Which geometric fact explains this?'
-            },
-            explain: {
-              vi: 'Có một và chỉ một đường thẳng đi qua hai điểm phân biệt, nên hai cọc cố định xác định duy nhất một đường biên thẳng.',
-              en: 'Exactly one straight line passes through two distinct points, so two stakes uniquely fix the line.'
-            },
+            id: 'm6li-a1', type: 'mcq', kind: 'real-world',
+            figure: { svg: picPegs, alt: { vi: 'Sân cỏ nhìn từ trên xuống: dây đi từ cọc A, vòng qua cọc C rồi đến cọc B.', en: 'The pitch from above: the string goes from peg A round peg C to peg B.' } },
+            prompt: { vi: 'Vạch biên sân bóng phải đi thẳng qua hai góc sân A và B. Bác thợ căng dây qua ba cọc A, C, B như hình nhìn từ trên xuống. Bác nên làm gì?', en: 'The touchline must run straight through corners A and B. The worker stretches a string round pegs A, C, B, seen from above. What should the worker do?' },
+            explain: { vi: 'Hai cọc A và B đã cho đúng một đường thẳng. Ba điểm A, C, B không thẳng hàng nên cọc C kéo dây lệch đi.', en: 'Pegs A and B already fix exactly one line. Points A, C, B are not collinear, so peg C pulls the string off it.' },
             options: [
-              {
-                text: { vi: 'Qua hai điểm phân biệt có một và chỉ một đường thẳng', en: 'Exactly one straight line passes through two distinct points' },
-                correct: true,
-                feedback: { vi: 'Chính xác! Đây là ứng dụng quen thuộc của thợ xây, nông dân và sân thể thao.', en: 'Correct! Builders, farmers, and groundskeepers rely on this every day.' }
-              },
-              {
-                text: { vi: 'Hai điểm bất kì luôn tạo thành hai đường thẳng song song', en: 'Any two points always create two parallel lines' },
-                feedback: { vi: 'Hai điểm phân biệt chỉ xác định một đường thẳng duy nhất nối qua chúng.', en: 'Two distinct points determine a single line passing through them.' }
-              },
-              {
-                text: { vi: 'Đường thẳng chỉ có thể vẽ khi biết trung điểm trước', en: 'A line can only be drawn after finding its midpoint' },
-                feedback: { vi: 'Chỉ cần hai đầu mút là sợi dây căng đã tạo thẳng ngay mà không cần tìm trung điểm.', en: 'Only the two end stakes are needed to pull the string straight.' }
-              }
+              { text: { vi: 'Nhổ cọc C, giữ cọc A và cọc B', en: 'Pull out C, keep pegs A and B' }, correct: true,
+                feedback: { vi: 'Đúng. Thêm cọc ở sai chỗ chỉ làm dây lệch.', en: 'Right. An extra peg in the wrong place only bends the string.' } },
+              { text: { vi: 'Nhổ cọc A, giữ cọc C và cọc B', en: 'Pull out A, keep pegs C and B' },
+                feedback: { vi: 'Khi đó dây có còn đi qua cả hai góc sân không?', en: 'Would the string still pass through both corners?' } },
+              { text: { vi: 'Giữ cả ba cọc, kéo dây căng hơn', en: 'Keep all three, pull the string tighter' },
+                feedback: { vi: 'Dây căng hơn có rời khỏi cọc C được không?', en: 'Can a tighter string get away from peg C?' } }
             ]
           },
           {
-            id: 'm6li-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: {
-              vi: 'Một chiếc bập bênh có thanh gỗ thẳng dài 3,6 m. Để bập bênh cân bằng, trục đỡ phải đặt tại trung điểm thanh gỗ. Trục đỡ cách mỗi đầu thanh gỗ bao nhiêu mét?',
-              en: 'A seesaw uses a straight 3.6 m wooden plank. To balance, the pivot is placed at the plank’s midpoint. How far is the pivot from each end?'
-            },
-            explain: {
-              vi: 'Trung điểm chia đoạn thẳng 3,6 m thành hai phần bằng nhau: 3,6 : 2 = 1,8 m.',
-              en: 'The midpoint splits 3.6 m into two equal halves: 3.6 : 2 = 1.8 m.'
-            },
+            id: 'm6li-a2', type: 'mcq', kind: 'real-world',
+            figure: { svg: picSeesaw, alt: { vi: 'Thanh bập bênh vẽ đúng tỉ lệ: mỗi bạn ngồi cách đầu thanh 0,4 m, hai bạn cách nhau 2,8 m.', en: 'A seesaw plank to scale: each child sits 0.4 m from an end, and they are 2.8 m apart.' } },
+            prompt: { vi: 'Hai bạn nặng bằng nhau chơi bập bênh (giả sử). Mỗi bạn ngồi cách đầu thanh gỗ gần mình 0,4 m, hai bạn cách nhau 2,8 m. Trục đỡ ở trung điểm thanh gỗ. Trục cách mỗi đầu thanh bao nhiêu?', en: 'Suppose two equally heavy children ride a seesaw. Each sits 0.4 m from the nearer end, and they are 2.8 m apart. The pivot is at the midpoint of the plank. How far is it from each end?' },
+            explain: { vi: 'Cả thanh gỗ dài 0,4 + 2,8 + 0,4 = 3,6 m. Trung điểm cách mỗi đầu 3,6 : 2 = 1,8 m.', en: 'The whole plank is 0.4 + 2.8 + 0.4 = 3.6 m. The midpoint is 3.6 : 2 = 1.8 m from each end.' },
             options: [
-              {
-                text: { vi: '1,8 m', en: '1.8 m' },
-                correct: true,
-                feedback: { vi: 'Đúng rồi! 3,6 : 2 = 1,8 m tính từ mỗi đầu ghế ngồi.', en: 'Right! 3.6 : 2 = 1.8 m from each seat end.' }
-              },
-              {
-                text: { vi: '1,3 m', en: '1.3 m' },
-                feedback: { vi: '1,3 + 1,3 = 2,6 m, nhỏ hơn độ dài thanh gỗ 3,6 m.', en: '1.3 + 1.3 = 2.6 m, shorter than the 3.6 m plank.' }
-              },
-              {
-                text: { vi: '7,2 m', en: '7.2 m' },
-                feedback: { vi: '7,2 m là nhân đôi thay vì chia đôi độ dài thanh gỗ.', en: '7.2 m doubles instead of halving the plank length.' }
-              }
+              { text: { vi: '1,8 m', en: '1.8 m' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã tính cả hai đoạn ở hai đầu thanh.', en: 'Right. You counted both end pieces.' } },
+              { text: { vi: '1,4 m', en: '1.4 m' },
+                feedback: { vi: 'Đó là khoảng cách từ trục đến chỗ ngồi. Đề hỏi đến đâu?', en: 'That is from the pivot to a seat. Where does the question ask to?' } },
+              { text: { vi: '3,6 m', en: '3.6 m' },
+                feedback: { vi: 'Trục mà cách mỗi đầu như thế thì cả thanh dài bao nhiêu?', en: 'If the pivot were that far from each end, how long would the plank be?' } }
             ]
           },
           {
-            id: 'm6li-a3',
-            type: 'open',
-            kind: 'real-world',
-            prompt: {
-              vi: 'Trên một con đường thẳng, nhà Minh (A), hiệu sách (B) và trường học (C) nằm theo đúng thứ tự đó. Biết nhà Minh cách trường 1,2 km và hiệu sách nằm đúng chính giữa đoạn đường từ nhà đến trường. Tính khoảng cách từ nhà Minh đến hiệu sách (theo mét) và giải thích vì sao.',
-              en: 'Along a straight road, Minh’s house (A), a bookstore (B), and school (C) lie in that order. House to school is 1.2 km, and the bookstore is at the midpoint. Find the distance from house to bookstore in meters and explain.'
-            },
-            explain: {
-              vi: 'Đổi 1,2 km = 1 200 m. Vì B là trung điểm của đoạn AC nên AB = AC : 2 = 1 200 : 2 = 600 m.',
-              en: 'Convert 1.2 km = 1 200 m. Since B is the midpoint of AC, AB = 1 200 : 2 = 600 m.'
-            },
-            model: {
-              vi: 'Bước 1: Đổi AC = 1,2 km = 1 200 m. Bước 2: Vì ba vị trí A, B, C thẳng hàng theo thứ tự đó và B ở chính giữa nên B là trung điểm của đoạn thẳng AC. Bước 3: Khoảng cách từ nhà Minh đến hiệu sách là AB = AC : 2 = 1 200 : 2 = 600 m.',
-              en: 'Step 1: Convert AC = 1.2 km = 1 200 m. Step 2: Since A, B, C are collinear in order with B centered, B is the midpoint of AC. Step 3: Distance AB = AC : 2 = 1 200 : 2 = 600 m.'
-            },
+            id: 'm6li-a3', type: 'open', kind: 'real-world',
+            prompt: { vi: 'Đường thẳng từ nhà Minh (A) đến trường (C) dài 1,2 km, dọc đường có hiệu sách (B). Giả sử Minh đi đều, AB và BC cùng hết 8 phút. B có là trung điểm của AC không, vì sao? AB dài bao nhiêu mét?', en: 'The straight road from Minh’s home (A) to school (C) is 1.2 km long, with a bookshop (B) on it. Suppose Minh walks steadily and AB and BC each take 8 minutes. Is B the midpoint of AC? Why? How many metres is AB?' },
+            explain: { vi: 'B nằm giữa A và C. Minh đi đều mà hai đoạn hết thời gian như nhau nên AB = BC. Vậy B là trung điểm của AC. Đổi 1,2 km = 1 200 m, AB = 1 200 : 2 = 600 m.', en: 'B is between A and C. Minh walks steadily and both parts take the same time, so AB = BC. So B is the midpoint of AC. 1.2 km = 1,200 m, and AB = 1,200 : 2 = 600 m.' },
+            model: { vi: 'Hiệu sách ở trên đường thẳng từ nhà đến trường nên B nằm giữa A và C. Minh đi đều, hai đoạn đều hết 8 phút nên AB = BC. B có đủ hai điều kiện nên là trung điểm của AC. Đổi 1,2 km = 1 200 m. AB = 1 200 : 2 = 600 m.', en: 'The bookshop is on the straight road from home to school, so B is between A and C. Minh walks steadily and each part takes 8 minutes, so AB = BC. B meets both conditions, so it is the midpoint of AC. 1.2 km = 1,200 m. AB = 1,200 : 2 = 600 m.' },
             points: [
-              { vi: 'Đổi đúng 1,2 km = 1 200 m.', en: 'Convert 1.2 km = 1 200 m.' },
-              { vi: 'Xác định đúng B là trung điểm đoạn thẳng AC.', en: 'Identify B as the midpoint of segment AC.' },
-              { vi: 'Tính đúng AB = 1 200 : 2 = 600 m.', en: 'Compute AB = 1 200 : 2 = 600 m.' }
+              { vi: 'Nói được B nằm giữa A và C.', en: 'Say that B is between A and C.' },
+              { vi: 'Giải thích vì sao AB = BC: đi đều và hết thời gian như nhau.', en: 'Explain why AB = BC: a steady walk and equal times.' },
+              { vi: 'Đổi ki-lô-mét ra mét rồi tính AB.', en: 'Change kilometres to metres, then find AB.' }
             ]
           }
         ]
@@ -611,36 +339,18 @@
 
       review: {
         cards: [
-          {
-            id: 'm6li-r1',
-            front: { vi: 'Có bao nhiêu đường thẳng đi qua hai điểm phân biệt A và B?', en: 'How many straight lines pass through two distinct points A and B?' },
-            back: { vi: 'Có một và chỉ một đường thẳng đi qua hai điểm phân biệt A và B.', en: 'There is one and only one straight line through two distinct points A and B.' }
-          },
-          {
-            id: 'm6li-r2',
-            front: { vi: 'Khi nào ba điểm A, B, C được gọi là thẳng hàng?', en: 'When are three points A, B, C called collinear?' },
-            back: { vi: 'Khi cả ba điểm cùng thuộc một đường thẳng.', en: 'When all three points lie on the same straight line.' }
-          },
-          {
-            id: 'm6li-r3',
-            front: { vi: 'Điều kiện để hai tia Ox và Oy là hai tia đối nhau?', en: 'Conditions for rays Ox and Oy to be opposite rays?' },
-            back: { vi: 'Phải có chung gốc O và hợp lại tạo thành một đường thẳng xy.', en: 'They must share origin O and together form a straight line xy.' }
-          },
-          {
-            id: 'm6li-r4',
-            front: { vi: 'Khi điểm B nằm giữa A và C, độ dài ba đoạn thẳng liên hệ thế nào?', en: 'When B lies between A and C, how are the three segment lengths related?' },
-            back: { vi: 'AB + BC = AC.', en: 'AB + BC = AC.' }
-          },
-          {
-            id: 'm6li-r5',
-            front: { vi: 'Hai điều kiện bắt buộc để M là trung điểm của đoạn thẳng AB?', en: 'Two mandatory conditions for M to be the midpoint of segment AB?' },
-            back: { vi: '(1) M nằm giữa A và B; và (2) M cách đều A, B (MA = MB = AB / 2).', en: '(1) M lies between A and B; and (2) M is equidistant from A and B (MA = MB = AB / 2).' }
-          },
-          {
-            id: 'm6li-r6',
-            front: { vi: 'Hai đường thẳng song song có bao nhiêu điểm chung?', en: 'How many common points do two parallel lines have?' },
-            back: { vi: 'Không có điểm chung nào (0 điểm chung); kí hiệu a // b.', en: 'No common points (0 points); written a // b.' }
-          }
+          { id: 'm6li-r1', front: { vi: 'Có bao nhiêu đường thẳng đi qua hai điểm khác nhau A và B?', en: 'How many lines pass through two different points A and B?' },
+            back: { vi: 'Chỉ có một đường thẳng.', en: 'Only one line.' } },
+          { id: 'm6li-r2', front: { vi: 'Khi nào ba điểm A, B, C thẳng hàng?', en: 'When are three points A, B, C collinear?' },
+            back: { vi: 'Khi cả ba điểm cùng nằm trên một đường thẳng.', en: 'When all three lie on one line.' } },
+          { id: 'm6li-r3', front: { vi: 'Hai tia Ox và Oy đối nhau khi nào?', en: 'When are rays Ox and Oy opposite rays?' },
+            back: { vi: 'Khi chúng chung gốc O và ghép lại thành đường thẳng xy.', en: 'When they share the origin O and together make line xy.' } },
+          { id: 'm6li-r4', front: { vi: 'Điểm B nằm giữa A và C. Ba độ dài AB, BC, AC liên hệ thế nào?', en: 'B lies between A and C. How are the lengths AB, BC and AC related?' },
+            back: { vi: 'AB + BC = AC.', en: 'AB + BC = AC.' } },
+          { id: 'm6li-r5', front: { vi: 'Muốn M là trung điểm của đoạn thẳng AB thì cần hai điều kiện nào?', en: 'Which two conditions make M the midpoint of segment AB?' },
+            back: { vi: 'M nằm giữa A và B. M cách đều A và B: MA = MB = AB : 2.', en: 'M lies between A and B. M is equally far from A and B: MA = MB = AB : 2.' } },
+          { id: 'm6li-r6', front: { vi: 'Hai đường thẳng song song có mấy điểm chung? Viết kí hiệu thế nào?', en: 'How many points do two parallel lines share? How do you write it?' },
+            back: { vi: 'Không có điểm chung nào. Viết a // b.', en: 'None. Write a // b.' } }
         ]
       }
     }

@@ -1,138 +1,149 @@
 /* p9-power-bank — Sạc dự phòng có được mang lên máy bay?
  * Liên môn: KHTN 9 (Bài 13: Năng lượng của dòng điện và công suất điện, KNTT tr. 64–66)
  *         × Toán 9 (Bài 6: Bất phương trình bậc nhất một ẩn, KNTT).
- * Quy chuẩn: IATA DGR 2026 (ấn bản 67) & Chỉ thị 3557/CT-CHK (Cục Hàng không VN, ban hành 24/06/2026, hiệu lực 01/07/2026).
+ * Nguồn quy định và an toàn (đều đọc ngày 2026-12-25; hình tự vẽ, không chép chữ hay hình):
+ * - Cục Hàng không Việt Nam, Chỉ thị 3557/CT-CHK ngày 24/06/2026, hiệu lực 01/07/2026. Đọc toàn văn qua bản đăng lại của LuatVietnam
+ *   (chưa thấy bản trên trang của Cục): https://luatvietnam.vn/giao-thong/chi-thi-3557-ct-chk-2026-dam-bao-an-toan-van-chuyen-sac-du-phong-trong-hanh-ly-hanh-khach-438547-d1.html
+ *   Tối đa 2 cục, xách tay, không quá 100 Wh; trên 100 đến 160 Wh phải được hãng chấp thuận trước; không sạc lại, không dùng để sạc máy khác,
+ *   lấy ra để chỗ dễ quan sát; bảo vệ riêng từng cục. Chỉ thị KHÔNG có điều nào nói về nhãn mờ.
+ * - IATA, DGR ấn bản 68, "Principaux changements" mục 2.3.1.4 và 2.3.5.8 (chỉ đọc bản tóm tắt thay đổi, không đọc trọn DGR): từ 01/01/2027 hành khách
+ *   không được mang sạc dự phòng lithium-ion trên 100 Wh, tối đa 2 cục.
+ *   https://www.iata.org/contentassets/9dece0d6bb3c41d2bd95456b18215908/dgr-68-fr-significant-changes.pdf
+ * - IATA, Guidance to Operators – Power Banks, 31/03/2026 (đọc phần đầu, đến mục Operator Approval): mức 100–160 Wh không đưa vào ấn bản 68.
+ *   https://www.iata.org/contentassets/90f8038b0eea42069554b2f4530f49ea/guidance-to-operators---power-banks.pdf
+ * - IATA, Passengers Travelling with Lithium Batteries, 31/03/2026 (đọc trang 1–4): Wh = Ah × V; không kiểm được số Wh thì hãng có thể không cho mang.
+ *   https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/passengers_travelling_with_lithium_batteries.pdf
+ * - FAA, PackSafe – Lithium Batteries (cập nhật 11/08/2026): pin nóng, phồng, bốc khói thì báo ngay phi hành đoàn; pin hỏng không được mang.
+ *   https://www.faa.gov/hazmat/packsafe/lithium-batteries
+ * - NFPA, Lithium-Ion Battery Safety: ngừng dùng khi có mùi lạ, nóng quá, phồng; không bỏ thùng rác. https://www.nfpa.org/education-and-research/home-fire-safety/lithium-ion-batteries
+ * - US EPA, Used Lithium-Ion Batteries: đem tới điểm thu gom riêng. https://www.epa.gov/recycle/used-lithium-ion-batteries
+ * Các câu hỏi không phụ thuộc chỗ hai quy định khác nhau (sạc dự phòng trên 100 đến 160 Wh).
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
-  var INK = '#1e293b', PAPER = '#f8fafc';
-  var BLUE = '#2563eb', GREEN = '#15803d', AMBER = '#b45309', RED = '#dc2626', SLATE = '#475569';
+  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
+  var INK = '#1e293b', LINE = '#334155', BLUE = '#2563eb', GREEN = '#15803d', AMBER = '#b45309', RED = '#dc2626';
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  function svgWrap(w, h, body) {
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="' + w + '" height="' + h + '" rx="14" fill="' + PAPER + '"/>' + body + '</svg>';
+  function L(x, y, vi, en, fill, anchor) { return T(x, y, vi, en, { size: 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function rect(x, y, w, h, fill, stroke, rx, more) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 10 : rx) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"' + (more || '') + '/>'; }
+  function path(d, stroke, width, fill, more) { return '<path d="' + d + '" fill="' + (fill || 'none') + '" stroke="' + stroke + '" stroke-width="' + (width || 3) + '" stroke-linecap="round" stroke-linejoin="round"' + (more || '') + '/>'; }
+  function tick(cx, cy, k) { return path('M' + (cx - 11 * k) + ',' + cy + ' l' + 8 * k + ',' + 9 * k + ' l' + 15 * k + ',' + -18 * k, GREEN, 6); }
+  function cross(cx, cy, r) { return path('M' + (cx - r) + ',' + (cy - r) + ' l' + 2 * r + ',' + 2 * r + ' M' + (cx + r) + ',' + (cy - r) + ' l' + -2 * r + ',' + 2 * r, RED, 6); }
+  /** A power bank: a case, a socket on top and four lamps at the bottom. */
+  function bank(x, y, w, h, fill, stroke) {
+    var s = '<g class="bank">' + rect(x + w / 2 - 14, y - 9, 28, 12, '#94a3b8', LINE, 3) + rect(x, y, w, h, fill, stroke, 14);
+    for (var i = 0; i < 4; i++) s += '<circle cx="' + (x + w / 2 - 18 + 12 * i) + '" cy="' + (y + h - 10) + '" r="3.5" fill="' + (i < 3 ? '#22c55e' : '#cbd5e1') + '"/>';
+    return s + '</g>';
   }
+  /** One cell lying down, plus end on the right. */
+  function cell(x, y, w, h) { return '<g class="cell">' + rect(x + w, y + h / 2 - 9, 9, 18, '#94a3b8', LINE, 2) + rect(x, y, w, h, '#dcfce7', GREEN, 8) + '</g>'; }
 
-  /* Hook: hai cục sạc cùng ghi 16 000 mAh nhưng khác hiệu điện thế lõi (3,7 V và 7,4 V) */
+  /* ---------- Hook ---------- */
   function figHook() {
-    var s = [
-      T(180, 24, 'Cùng ghi 16 000 mAh, khác lõi V', 'Same 16,000 mAh, different cell V', { size: 16, weight: 800, fill: INK }),
-      '<rect x="16" y="54" width="154" height="168" rx="12" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.5"/>',
-      T(93, 76, 'Cục A (điện thoại)', 'Pack A (phone)', { size: 15, weight: 700, fill: BLUE }),
-      T(93, 114, '16 000 mAh', '16,000 mAh', { size: 16, weight: 800, fill: INK }),
-      T(93, 152, 'U = 3,7 V', 'U = 3.7 V', { size: 16, weight: 800, fill: BLUE }),
-      T(93, 190, 'Năng lượng: ? Wh', 'Energy: ? Wh', { size: 15, weight: 700, fill: SLATE }),
-
-      '<rect x="190" y="54" width="154" height="168" rx="12" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="2.5"/>',
-      T(267, 76, 'Cục B (máy quay)', 'Pack B (camera)', { size: 15, weight: 700, fill: AMBER }),
-      T(267, 114, '16 000 mAh', '16,000 mAh', { size: 16, weight: 800, fill: INK }),
-      T(267, 152, 'U = 7,4 V', 'U = 7.4 V', { size: 16, weight: 800, fill: AMBER }),
-      T(267, 190, 'Năng lượng: ? Wh', 'Energy: ? Wh', { size: 15, weight: 700, fill: SLATE })
-    ];
-    return svgWrap(360, 236, s.join(''));
+    function one(x, name, vi, en, fill, stroke) { return L(x + 85, 26, name, name) + bank(x, 48, 170, 174, fill, stroke) + L(x + 85, 90, '16 000 mAh', '16,000 mAh') + L(x + 85, 154, vi, en); }
+    return card(one(20, 'A', '3,7 V', '3.7 V', '#dbeafe', BLUE) + one(210, 'B', '7,4 V', '7.4 V', '#fef3c7', AMBER), 236);
   }
 
-  /* Why 1: Công thức đổi mAh sang Wh */
+  /* ---------- Why: from mAh to Wh ---------- */
+  /* Four equal parts of charge on both sides; at twice the voltage each part carries two blocks of energy. */
+  function figCharge() {
+    function side(x, vi, en, k) {
+      var s = rect(x, 14, 176, 176, '#ffffff', '#94a3b8', 12) + L(x + 88, 46, vi, en);
+      for (var i = 0; i < 4; i++) {
+        var cx = x + 28 + 40 * i;
+        s += '<circle class="charge" cx="' + cx + '" cy="166" r="13" fill="#bfdbfe" stroke="' + BLUE + '" stroke-width="2.5"/>';
+        for (var j = 0; j < k; j++) s += '<rect class="energy" x="' + (cx - 11) + '" y="' + (128 - 25 * j) + '" width="22" height="21" rx="4" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>';
+      }
+      return s;
+    }
+    return card(side(16, '3,7 V', '3.7 V', 1) + side(208, '7,4 V', '7.4 V', 2), 204);
+  }
   function figFormula() {
-    var s = [
-      T(180, 24, 'Đổi dung lượng sang năng lượng', 'Convert capacity to energy', { size: 16, weight: 800, fill: INK }),
-      '<rect x="18" y="56" width="324" height="68" rx="12" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.5"/>',
-      '<text x="180" y="96" text-anchor="middle" font-size="19" font-weight="800" fill="' + BLUE + '">W (Wh) = U (V) · Q (mAh) / 1 000</text>',
-      '<rect x="18" y="136" width="324" height="62" rx="10" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>',
-      T(180, 160, 'Từ W = U · I · t (KHTN 9 Bài 13)', 'From W = U · I · t (Sci 9 L13)', { size: 15, weight: 700, fill: GREEN })
-    ];
-    return svgWrap(360, 212, s.join(''));
+    return card(rect(170, 50, 9, 22, '#94a3b8', LINE, 2) + rect(18, 20, 154, 82, '#dcfce7', GREEN, 10) + L(95, 54, '5 000 mAh', '5,000 mAh') + arrow(194, 61, 250, 61) + L(310, 69, '5 Ah', '5 Ah', BLUE) +
+      rect(24, 124, 352, 66, '#ffedd5', '#9a3412', 10) + L(200, 152, '3,7 V · 5 Ah = 18,5 Wh', '3.7 V · 5 Ah = 18.5 Wh'), 206);
+  }
+  function figSeries() {
+    return card(path('M24,64 H50 M179,64 H214 M343,64 H376', LINE, 4) + cell(50, 34, 120, 60) + cell(214, 34, 120, 60) + L(110, 60, '3,7 V', '3.7 V') + L(274, 60, '3,7 V', '3.7 V') +
+      L(200, 136, '3,7 + 3,7 = 7,4 V', '3.7 + 3.7 = 7.4 V', BLUE), 180);
+  }
+  function figParallel() {
+    return card(path('M24,83 H70 M110,47 H70 V119 H110 M299,47 H330 V119 H299 M330,83 H376', LINE, 4) + cell(110, 17, 180, 60) + cell(110, 89, 180, 60) + L(200, 43, '2 000 mAh', '2,000 mAh') + L(200, 115, '2 000 mAh', '2,000 mAh') +
+      L(200, 182, '2 000 + 2 000 = 4 000 mAh', '2,000 + 2,000 = 4,000 mAh', BLUE), 224);
+  }
+  /* Q axis: x = 40 + 0.008 Q, so 40 000 mAh is at 360 */
+  function figInequality() {
+    var x = Math.round((40 + 0.008 * 100000 / 3.7) * 10) / 10;
+    return card(L(200, 34, '3,7 · Q / 1 000 ≤ 100', '3.7 · Q / 1,000 ≤ 100') + arrow(40, 104, 384, 104, '#94a3b8', 4) + path('M40,104 H' + x, GREEN, 10, null, ' class="solution"') +
+      '<circle class="limit" cx="' + x + '" cy="104" r="9" fill="' + GREEN + '"/>' + path('M40,92 V116', LINE, 3) + L(40, 146, '0', '0') + L(x, 146, '27 027 mAh', '27,027 mAh', GREEN), 184);
   }
 
-  /* Why 2: Thước 3 miền bất phương trình 0–200 Wh (vẽ đúng tỉ lệ tuyến tính) */
-  function figThresholds() {
-    /* x(w) = 24 + (w / 200) * 312 => x(0)=24, x(100)=180, x(160)=273.6, x(200)=336 */
-    var s = [
-      T(180, 24, 'Ba miền bất phương trình (Wh)', 'Three inequality zones (Wh)', { size: 16, weight: 800, fill: INK }),
-      '<rect x="24" y="68" width="156" height="44" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2" data-zone="ok" data-max="100"/>',
-      '<rect x="180" y="68" width="93.6" height="44" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="2" data-zone="approve" data-max="160"/>',
-      '<rect x="273.6" y="68" width="62.4" height="44" fill="#fee2e2" stroke="' + RED + '" stroke-width="2" data-zone="ban" data-max="200"/>',
-      '<text x="102" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="' + GREEN + '">≤ 100 Wh</text>',
-      '<text x="226.8" y="96" text-anchor="middle" font-size="15" font-weight="800" fill="' + AMBER + '">100–160</text>',
-      '<text x="304.8" y="96" text-anchor="middle" font-size="15" font-weight="800" fill="' + RED + '">&gt; 160</text>',
-      '<text x="24" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="' + SLATE + '">0</text>',
-      '<text x="180" y="134" text-anchor="middle" font-size="16" font-weight="800" fill="' + GREEN + '">100</text>',
-      '<text x="273.6" y="134" text-anchor="middle" font-size="16" font-weight="800" fill="' + AMBER + '">160</text>',
-      '<text x="336" y="134" text-anchor="middle" font-size="15" font-weight="700" fill="' + RED + '">200</text>',
-      T(180, 164, 'Xách tay | Xin hãng (tối đa 2) | Cấm', 'Carry-on | Airline OK (max 2) | Ban', { size: 15, weight: 700, fill: INK })
-    ];
-    return svgWrap(360, 206, s.join(''));
+  /* ---------- Why: on the plane ---------- */
+  /* Gauge: x = 30 + 1.7 Wh */
+  function gx(wh) { return Math.round((30 + 1.7 * wh) * 10) / 10; }
+  function zones(y, h) {
+    function z(a, b, fill, stroke, id) { return '<rect data-zone="' + id + '" x="' + gx(a) + '" y="' + y + '" width="' + (gx(b) - gx(a)).toFixed(1) + '" height="' + h + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>'; }
+    return z(0, 100, '#dcfce7', GREEN, 'ok') + z(100, 160, '#fef3c7', AMBER, 'approve') + z(160, 200, '#fee2e2', RED, 'ban');
+  }
+  function figGauge() {
+    return card(T(115, 36, 'tự mang', 'just take it', { size: 22, weight: 700, fill: GREEN }) + T(251, 36, 'hỏi hãng', 'ask airline', { size: 22, weight: 700, fill: AMBER }) + T(351, 36, 'không', 'no', { size: 22, weight: 700, fill: RED }) +
+      zones(76, 52) + tick(113, 102, 1) + L(251, 110, '?', '?', AMBER) + cross(336, 102, 11) + L(30, 158, '0', '0') + L(200, 158, '100 Wh', '100 Wh') + L(302, 158, '160', '160'), 176);
+  }
+  function backpack(x, y) {
+    return path('M' + (x + 45) + ',' + (y + 12) + ' C' + (x + 45) + ',' + (y - 22) + ' ' + (x + 105) + ',' + (y - 22) + ' ' + (x + 105) + ',' + (y + 12), LINE, 6) + rect(x, y + 8, 150, 128, '#dbeafe', BLUE, 26);
+  }
+  function pouch(x, y) { return '<g class="pouch">' + bank(x + 9, y + 18, 34, 56, '#ffffff', LINE).replace(/<circle[^>]*>/g, '') + rect(x, y, 52, 82, '#ffffff', AMBER, 6, ' fill-opacity="0.35" stroke-dasharray="6 4"') + '</g>'; }
+  function figPacking() {
+    var suitcase = path('M272,34 V18 H320 V34', LINE, 6) + rect(226, 34, 140, 118, '#e2e8f0', LINE, 12) + path('M250,34 V152 M342,34 V152', '#94a3b8', 4) + '<circle cx="250" cy="158" r="7" fill="' + LINE + '"/><circle cx="342" cy="158" r="7" fill="' + LINE + '"/>' + bank(278, 64, 36, 60, '#ffffff', LINE).replace(/<circle[^>]*>/g, '');
+    return card(backpack(30, 24) + pouch(46, 52) + pouch(112, 52) + tick(180, 40, 1) + suitcase + cross(296, 94, 34) + L(105, 192, 'xách tay', 'carry-on', GREEN) + L(296, 192, 'ký gửi', 'checked bag', RED), 226);
+  }
+  function figCabin() {
+    var phone = rect(262, 74, 48, 84, '#1e293b', LINE, 9) + rect(268, 82, 36, 64, '#bfdbfe', '#bfdbfe', 3);
+    var cable = path('M133,57 C133,22 286,22 286,70', '#64748b', 5, null, ' stroke-dasharray="9 8"');
+    return card(rect(24, 158, 352, 16, '#cbd5e1', LINE, 6) + path('M60,174 V210 M340,174 V210', LINE, 6) + cable + bank(98, 68, 70, 90, '#fef3c7', AMBER) + phone + cross(210, 33, 14), 218);
+  }
+  function figHeat() {
+    var heat = [270, 300, 330].map(function (x) { return path('M' + x + ',58 c-10,-12 10,-20 0,-34', RED, 4); }).join('');
+    return card(rect(30, 84, 140, 44, '#dcfce7', GREEN, 8) + rect(170, 97, 10, 18, '#94a3b8', LINE, 2) + path('M230,84 Q300,48 370,84 V128 Q300,164 230,128 Z', RED, 3, '#fee2e2') + rect(370, 97, 10, 18, '#94a3b8', LINE, 2) + heat +
+      L(100, 188, 'bình thường', 'normal', GREEN) + L(300, 188, 'phồng, nóng', 'swollen, hot', RED), 224);
   }
 
-  /* Why 3: Quy định 3557/CT-CHK & giới hạn thông tin trên nhãn */
-  function figRule3557() {
-    var s = [
-      T(180, 24, 'Chỉ thị 3557/CT-CHK (từ 01/07/2026)', 'Directive 3557/CT-CHK (01/07/2026)', { size: 15, weight: 800, fill: RED }),
-      '<rect x="16" y="54" width="156" height="136" rx="12" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>',
-      T(94, 82, 'Hành lý xách tay', 'Carry-on only', { size: 15, weight: 700, fill: GREEN }),
-      T(94, 126, 'Tối đa 2 cục mỗi người.', 'Max 2 packs per person.', { size: 15, weight: 700, fill: INK }),
-      T(94, 166, 'Bọc riêng từng cục.', 'Pack each unit separately.', { size: 15, weight: 700, fill: AMBER }),
-
-      '<rect x="188" y="54" width="156" height="136" rx="12" fill="#fef2f2" stroke="' + RED + '" stroke-width="2"/>',
-      T(266, 82, 'Nhãn phải rõ số', 'Label must be clear', { size: 15, weight: 700, fill: RED }),
-      T(266, 126, 'Ghi Wh hoặc V & mAh', 'Shows Wh or V & mAh', { size: 15, weight: 700, fill: INK }),
-      T(266, 166, 'Cấm ký gửi khoang hàng', 'No checked baggage', { size: 15, weight: 700, fill: RED })
-    ];
-    return svgWrap(360, 206, s.join(''));
+  /* ---------- Summary ---------- */
+  function figSummary() {
+    return card(bank(24, 28, 150, 92, '#dbeafe', BLUE) + L(99, 74, 'V, mAh', 'V, mAh') + arrow(186, 74, 262, 74) + rect(276, 42, 100, 62, '#ffedd5', '#9a3412', 10) + L(326, 81, 'Wh', 'Wh') +
+      L(326, 150, 'so mức', 'compare', INK) + arrow(262, 112, 262, 184) +
+      zones(196, 40) + L(200, 264, '100', '100') + L(302, 264, '160', '160') +
+      arrow(115, 244, 115, 300) + arrow(251, 244, 251, 300) + arrow(342, 244, 342, 300) +
+      T(100, 332, 'tối đa 2 cục', 'at most 2', { size: 22, weight: 700, fill: GREEN }) + T(251, 332, 'hỏi hãng', 'ask airline', { size: 22, weight: 700, fill: AMBER }) + T(351, 332, 'không', 'no', { size: 22, weight: 700, fill: RED }), 372);
   }
+  function figKpFormula() { return card(bank(16, 36, 126, 110, '#dbeafe', BLUE) + L(79, 88, 'V, mAh', 'V, mAh') + arrow(154, 90, 188, 90) + rect(198, 56, 188, 68, '#ffedd5', '#9a3412', 10) + L(292, 98, 'V · Ah = Wh', 'V · Ah = Wh'), 172); }
 
-  /* Connect figure: ghép KHTN 9 (W = U·I·t) + Toán 9 (ax ≤ b) */
-  function figConnect() {
-    var s = [
-      T(180, 24, 'Ghép Vật lí 9 và Toán 9', 'Combine Physics 9 and Maths 9', { size: 16, weight: 800, fill: INK }),
-      '<rect x="14" y="54" width="146" height="122" rx="12" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.5"/>',
-      T(87, 82, 'KHTN 9 (Bài 13)', 'Science 9 (L13)', { size: 15, weight: 700, fill: BLUE }),
-      '<text x="87" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="' + INK + '">W = U · Q / 1000</text>',
-
-      '<text x="180" y="122" text-anchor="middle" font-size="22" font-weight="800" fill="' + AMBER + '">+</text>',
-
-      '<rect x="200" y="54" width="146" height="122" rx="12" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2.5"/>',
-      T(273, 82, 'Toán 9 (Bài 6)', 'Maths 9 (L6)', { size: 15, weight: 700, fill: GREEN }),
-      '<text x="273" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="' + INK + '">W ≤ 100 Wh</text>'
-    ];
-    return svgWrap(360, 194, s.join(''));
+  /* ---------- Figures of questions ---------- */
+  function figCamera() {
+    return card(rect(60, 58, 190, 104, '#e2e8f0', LINE, 16) + rect(92, 40, 60, 18, '#cbd5e1', LINE, 5) + '<circle cx="138" cy="110" r="38" fill="#ffffff" stroke="' + LINE + '" stroke-width="4"/><circle cx="138" cy="110" r="22" fill="#93c5fd" stroke="' + LINE + '" stroke-width="3"/>' +
+      rect(262, 44, 112, 132, '#dcfce7', GREEN, 10) + L(318, 84, '14,4 V', '14.4 V') + L(318, 146, 'Q mAh', 'Q mAh'), 200);
   }
-
-  function figSummaryMap() {
-    var s = [
-      T(180, 24, 'Quy trình kiểm tra sạc dự phòng', 'Power bank flight check', { size: 16, weight: 800, fill: INK }),
-      '<rect x="16" y="54" width="328" height="46" rx="10" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>',
-      T(180, 72, '1. Tính W (Wh) = U (V) · Q (mAh) / 1 000', '1. Compute W (Wh) = U (V) · Q (mAh) / 1,000', { size: 15, weight: 700, fill: BLUE }),
-      '<rect x="16" y="110" width="328" height="46" rx="10" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>',
-      T(180, 128, '2. So ngưỡng: ≤ 100 | 100–160 | > 160 Wh', '2. Compare: ≤ 100 | 100–160 | > 160 Wh', { size: 15, weight: 700, fill: GREEN }),
-      '<rect x="16" y="166" width="328" height="46" rx="10" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="2"/>',
-      T(180, 184, '3. Đối chiếu quy định Việt Nam và hãng bay.', '3. Check Vietnam and airline rules.', { size: 15, weight: 700, fill: AMBER })
-    ];
-    return svgWrap(360, 226, s.join(''));
-  }
-
-  function figKpCard(bg, st, vi, en) {
-    return '<svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="10" y="10" width="300" height="100" rx="14" fill="' + bg + '" stroke="' + st + '" stroke-width="2.5"/>' +
-      T(160, 52, vi, en, { size: 16, weight: 700, fill: INK }) + '</svg>';
+  function figRewire() {
+    var small = function (x, y) { return cell(x, y, 52, 34); };
+    return card(path('M14,87 H26 M87,87 H105 M166,87 H180', LINE, 4) + small(26, 70) + small(105, 70) + arrow(190, 87, 226, 87) +
+      path('M234,87 H254 M276,57 H254 V117 H276 M337,57 H362 V117 H337 M362,87 H386', LINE, 4) + small(276, 40) + small(276, 100) + L(97, 172, 'nối tiếp', 'in series') + L(308, 172, 'song song', 'in parallel'), 208);
   }
 
   KL.registerLesson({
     id: 'p9-power-bank',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q(
-      'Vì sao hai cục sạc cùng ghi 16 000 mAh lại có thể một cục qua cửa an ninh sân bay, còn cục kia bị yêu cầu xin phép?',
-      'Why can two 16,000 mAh power banks face completely different rules at airport security?'
+      'Hai cục sạc dự phòng cùng ghi 16 000 mAh. Vì sao một cục được tự mang lên máy bay, còn cục kia thì không?',
+      'Two power banks both say 16,000 mAh. Why can you simply take one on a plane, but not the other?'
     ),
     terms: [
       { vi: 'oát-giờ (Wh)', en: 'watt-hour (Wh)', note: q('đơn vị đo năng lượng điện: 1 Wh = 1 W · 1 h = 3 600 J', 'unit of electrical energy: 1 Wh = 1 W · 1 h = 3,600 J') },
-      { vi: 'miliampe-giờ (mAh)', en: 'milliamp-hour (mAh)', note: q('điện lượng danh định của pin; cần nhân hiệu điện thế U mới ra năng lượng Wh', 'nominal battery charge capacity; must multiply by voltage U to get Wh') },
-      { vi: 'hiệu điện thế lõi pin (U)', en: 'nominal cell voltage (U)', note: q('thường là 3,7 V với pin lithium-ion 1 ngăn, hoặc 7,4 V với 2 ngăn nối tiếp', 'typically 3.7 V for single-cell Li-ion or 7.4 V for 2 cells in series') },
-      { vi: 'bất phương trình bậc nhất', en: 'linear inequality', note: q('dạng a·Q ≤ b giúp tìm dung lượng tối đa thoả ngưỡng năng lượng cho phép', 'form a·Q ≤ b used to find the maximum allowed capacity') }
+      { vi: 'miliampe-giờ (mAh)', en: 'milliamp-hour (mAh)', note: q('cho biết pin đưa ra được bao nhiêu điện tích; phải nhân với số V mới ra năng lượng', 'tells how much charge a battery can deliver; multiply by the voltage to get energy') },
+      { vi: 'hiệu điện thế của bộ pin (U)', en: 'battery voltage (U)', note: q('một lõi lithium-ion thường ghi 3,6 V hoặc 3,7 V; hai lõi 3,7 V nối tiếp thành 7,4 V', 'one lithium-ion cell is usually marked 3.6 V or 3.7 V; two 3.7 V cells in series make 7.4 V') },
+      { vi: 'bất phương trình bậc nhất', en: 'linear inequality', note: q('ở đây có dạng a·Q ≤ b, dùng để tìm dung lượng lớn nhất còn trong giới hạn', 'here a·Q ≤ b, used to find the largest capacity within the limit') },
+      { vi: 'IATA', en: 'IATA', note: q('Hiệp hội Vận tải Hàng không Quốc tế, nơi ra quy định về hàng nguy hiểm mà các hãng bay dùng', 'International Air Transport Association; airlines use its rules on dangerous goods') }
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'YouTube', verified: '2026-12-19', title: q('Quy định pin dự phòng lên máy bay và cách đổi ra Wh', 'Power-bank flight rules and converting to Wh'), url: 'https://www.youtube.com/watch?v=r5Ag6Law8BA' },
@@ -144,121 +155,172 @@
     steps: {
       hook: {
         scenario: q(
-          'Ở cửa soi chiếu sân bay có hai cục sạc dự phòng cùng ghi 16 000 mAh: cục A dùng lõi 3,7 V, cục B dùng lõi 7,4 V. Quy định hàng không đặt ngưỡng xách tay trực tiếp là 100 Wh.',
-          'At airport security, two power banks both read 16,000 mAh: Pack A has a 3.7 V cell, Pack B has a 7.4 V pack. Airline rules set a 100 Wh direct carry-on threshold.'
+          'Nhà con sắp đi máy bay. Trên bàn có hai cục sạc dự phòng đều ghi 16 000 mAh. Cục A ghi thêm 3,7 V. Cục B có hai lõi nối tiếp nên ghi 7,4 V.',
+          'Your family is about to fly. Two power banks on the table both say 16,000 mAh. Bank A also says 3.7 V. Bank B has two cells in series, so it says 7.4 V.'
         ),
         figure: {
           svg: figHook(),
-          alt: q('Hai cục sạc dự phòng cùng ghi 16 000 mAh: cục A lõi 3,7 V và cục B lõi 7,4 V.', 'Two 16,000 mAh power banks: Pack A at 3.7 V and Pack B at 7.4 V.')
+          alt: q('Hai cục sạc dự phòng cùng ghi 16 000 mAh. Cục A ghi 3,7 V, cục B ghi 7,4 V.', 'Two power banks both marked 16,000 mAh. Bank A says 3.7 V, bank B says 7.4 V.')
         },
-        prompt: q('Có thể kết luận cả hai cục cùng ghi 16 000 mAh đều được mang xách tay không cần hỏi hãng bay không?', 'Can we conclude both 16,000 mAh packs qualify for carry-on without airline approval?'),
+        prompt: q('Cục sạc không quá 100 Wh thì được tự mang lên máy bay. Con đoán mấy cục được tự mang?', 'A bank of at most 100 Wh may simply be taken on board. How many of these two qualify?'),
         options: [
-          { text: q('Có, vì cả hai đều ghi 16 000 mAh nên cùng năng lượng và nhỏ hơn mức giới hạn.', 'Yes, both say 16,000 mAh so they hold the same energy under the limit.') },
-          { text: q('Không, vì ngưỡng tính theo Wh phụ thuộc cả dung lượng mAh lẫn hiệu điện thế U.', 'No, the limit uses Wh, which depends on both mAh and cell voltage U.') },
-          { text: q('Không, vì mọi cục sạc từ 16 000 mAh trở lên đều bị cấm hoàn toàn trên máy bay.', 'No, every power bank rated 16,000 mAh or above is banned on flights.') }
+          { text: q('Cả hai cục', 'Both of them') },
+          { text: q('Chỉ một cục', 'Only one') },
+          { text: q('Không cục nào', 'Neither one') }
         ],
         answer: 1,
         reveal: q(
-          'Đúng! Quy định tính theo oát-giờ (Wh) chứ không theo mAh. Cục A có W = 3,7 · 16 = 59,2 Wh (≤ 100 Wh), còn cục B có W = 7,4 · 16 = 118,4 Wh (> 100 Wh, phải xin hãng bay chấp thuận).',
-          'Right! Airline rules use watt-hours (Wh), not mAh. Pack A has 3.7 × 16 = 59.2 Wh (≤ 100 Wh), while Pack B has 7.4 × 16 = 118.4 Wh (> 100 Wh, requiring airline approval).'
+          'Chỉ cục A. Số Wh là năng lượng, bằng số V nhân số mAh rồi chia cho 1 000. Cục A có 3,7 · 16 000 / 1 000 = 59,2 Wh. Cục B có 7,4 · 16 000 / 1 000 = 118,4 Wh, vượt 100 Wh dù số mAh y hệt.',
+          'Only bank A. Wh is energy: volts times mAh, divided by 1,000. Bank A has 3.7 · 16,000 / 1,000 = 59.2 Wh. Bank B has 7.4 · 16,000 / 1,000 = 118.4 Wh, above 100 Wh with the very same mAh.'
         )
       },
       explore: {
         intro: q(
-          'Dự đoán trước vùng năng lượng của cục sạc 30 000 mAh (3,7 V) và ngưỡng mAh tối đa cho lõi 3,7 V để mở thước kiểm tra Wh tương tác.',
-          'First predict the zone for a 30,000 mAh (3.7 V) pack and the max mAh for a 3.7 V cell to unlock the interactive Wh threshold gauge.'
+          'Có hai trò, mỗi trò sáu bộ pin. Con tính nháp số Wh = V · mAh / 1 000, đoán trước, rồi thước đo mới hiện kết quả. Chỉ lần đoán đầu tiên được tính.',
+          'There are two games with six batteries each. Work out Wh = V · mAh / 1,000 on paper and guess; only then does the gauge show the result. Only your first guess counts.'
         ),
         widget: 'p9-power-bank/power-bank-check',
         tasks: [
-          { id: 'predict-label', auto: true, text: q('Dự đoán cục sạc 30 000 mAh (lõi 3,7 V) rơi vào vùng nào (≤ 100 Wh, 100–160 Wh hay > 160 Wh).', 'Predict which zone a 30,000 mAh (3.7 V) pack falls into (≤ 100, 100–160, or > 160 Wh).') },
-          { id: 'predict-max-mah', auto: true, text: q('Dự đoán mức nghìn mAh nguyên lớn nhất cho lõi 3,7 V vẫn thoả W ≤ 100 Wh.', 'Predict the highest whole thousand-mAh rating for a 3.7 V cell keeping W ≤ 100 Wh.') }
+          { id: 'predict-label', auto: true, text: q('Trò Xếp mức Wh: đoán đúng ngay lần đầu ở 4 bộ pin.', 'Game Find the level: get 4 batteries right on your first guess.') },
+          { id: 'predict-max-mah', auto: true, text: q('Trò Chọn cỡ lớn nhất: đoán đúng ngay lần đầu ở 4 bộ pin.', 'Game Pick the largest: get 4 batteries right on your first guess.') }
         ]
       },
       why: {
         blocks: [
           {
             type: 'chain',
-            title: q('Từ công thức năng lượng điện đến bất phương trình an ninh sân bay', 'From electrical energy to airport security inequalities'),
+            title: q('Từ mAh sang Wh', 'From mAh to Wh'),
             items: [
               {
+                svg: figCharge(),
+                alt: q('Hai bên đều có bốn phần điện tích. Bên 3,7 V mỗi phần mang một khối năng lượng, bên 7,4 V mỗi phần mang hai khối.', 'Both sides have four parts of charge. At 3.7 V each part carries one block of energy, at 7.4 V each carries two.'),
+                text: q('Số mAh cho biết có bao nhiêu điện tích. Số V cho biết mỗi phần điện tích mang nhiều hay ít năng lượng.', 'The mAh tells how much charge there is. The voltage tells how much energy each part of the charge carries.')
+              },
+              {
                 svg: figFormula(),
-                alt: q('Công thức W (Wh) = U (V) nhân Q (mAh) chia 1 000, suy từ W = U I t.', 'Formula W (Wh) = U (V) times Q (mAh) divided by 1,000, derived from W = U I t.'),
-                text: q('Từ W = UIt (KHTN 9 Bài 13), đổi 1 Ah = 1 000 mAh được W = U·Q/1000 (Wh).', 'From W = UIt (Sci 9 L13), 1 Ah = 1,000 mAh gives W = U·Q/1000 (Wh).')
+                alt: q('Pin điện thoại 5 000 mAh đổi thành 5 Ah, rồi 3,7 V nhân 5 Ah bằng 18,5 Wh.', 'A 5,000 mAh phone battery becomes 5 Ah, then 3.7 V times 5 Ah is 18.5 Wh.'),
+                text: q('Con đã biết W = U·I·t. Số mAh chính là I·t, nên đổi ra Ah rồi nhân với số V thì được Wh.', 'You know W = U·I·t. The mAh figure is I·t, so change it to Ah and multiply by the voltage to get Wh.')
               },
               {
-                svg: figThresholds(),
-                alt: q('Thước 3 miền năng lượng: 0 đến 100 Wh xách tay, 100 đến 160 Wh xin hãng, trên 160 Wh cấm.', 'Three energy zones: 0 to 100 Wh carry-on, 100 to 160 Wh airline approval, over 160 Wh banned.'),
-                text: q('IATA DGR 2026 (ấn bản 67): ≤100 Wh xách tay; 100–160 Wh xin hãng (tối đa 2); >160 Wh cấm.', 'IATA DGR 2026 (67th ed.): ≤100 Wh carry-on; 100–160 Wh airline OK (max 2); >160 Wh banned.')
+                svg: figSeries(),
+                alt: q('Hai lõi pin 3,7 V nối đuôi nhau, cả bộ có 7,4 V.', 'Two 3.7 V cells joined end to end give 7.4 V.'),
+                text: q('Hai lõi giống nhau mắc nối tiếp thì số V cộng lại, còn số mAh vẫn như một lõi.', 'With two equal cells in series the voltages add up, while the mAh stays that of one cell.')
               },
               {
-                svg: figRule3557(),
-                alt: q('Chỉ thị 3557/CT-CHK hiệu lực 01/07/2026: hành lý xách tay, tối đa 2 cục mỗi người, bọc riêng từng cục, nhãn rõ.', 'Directive 3557/CT-CHK effective 01/07/2026: carry-on only, max 2 packs per person, pack separately, clear label.'),
-                text: q('Chỉ thị 3557/CT-CHK (từ 01/07/2026) siết thêm cách mang và dùng sạc trên tàu bay.', 'Directive 3557/CT-CHK (from 01/07/2026) tightens how power banks are carried and used on board.')
+                svg: figParallel(),
+                alt: q('Hai lõi pin 2 000 mAh mắc song song, cả bộ có 4 000 mAh.', 'Two 2,000 mAh cells in parallel give 4,000 mAh.'),
+                text: q('Mắc song song thì ngược lại, số mAh cộng lại, còn số V vẫn như một lõi.', 'In parallel it is the other way round: the mAh add up, while the voltage stays that of one cell.')
+              },
+              {
+                svg: figInequality(),
+                alt: q('Bất phương trình 3,7 nhân Q chia 1 000 không quá 100; trên trục Q, phần nghiệm chạy từ 0 đến 27 027 mAh.', 'The inequality 3.7 times Q over 1,000 at most 100; on the Q axis the solutions run from 0 to 27,027 mAh.'),
+                text: q('Biết số V, con giải W ≤ 100 là ra số mAh lớn nhất. Chia cho số dương nên dấu ≤ giữ nguyên.', 'Knowing the voltage, solve W ≤ 100 to find the largest mAh. We divide both sides by a positive number, so ≤ stays.')
               }
             ]
           },
           {
-            type: 'text',
-            text: q(
-              'Hãng bay có thể đặt mức chặt hơn IATA; xem quy định của hãng trước ngày bay.',
-              'Airlines may be stricter than IATA; check your airline\'s rules before flying.'
-            )
-          },
-          {
             type: 'callout',
-            kind: 'warning',
-            text: q(
-              'Tuyệt đối không để sạc dự phòng trong hành lý ký gửi, không mang cục pin phồng rộp hoặc nứt vỏ, và bọc riêng để tránh đoản mạch các cực kim loại.',
-              'Never place power banks in checked luggage, never carry swollen or damaged batteries, and store each pack separately to prevent short circuits.'
-            )
+            kind: 'tip',
+            text: q('Nhãn thường có vài số V. Con lấy số V đi cùng số mAh của lõi pin, đừng lấy số 5 V của cổng ra.', 'A label often shows several voltages. Use the one next to the cell’s mAh, not the 5 V of the output port.')
           },
           {
             type: 'check',
             question: {
               id: 'p9pb-w1',
               type: 'mcq',
-              prompt: q('Vì sao quy định hàng không đặt giới hạn theo Wh thay vì đặt chung một mức mAh cho mọi loại pin?', 'Why do aviation rules set limits in Wh instead of a single mAh cap for all batteries?'),
+              prompt: q('Cục X ghi 22 000 mAh, 3,7 V. Cục Y ghi 9 500 mAh, 14,8 V. Theo mức 100 Wh, con được tự mang cục nào?', 'Bank X says 22,000 mAh, 3.7 V. Bank Y says 9,500 mAh, 14.8 V. By the 100 Wh limit, which may you simply take?'),
               options: [
-                { text: q('Vì nhiệt lượng cháy nổ phụ thuộc tổng năng lượng W, còn mAh chưa nhân với hiệu điện thế U.', 'Because thermal hazard depends on total energy W, while mAh omits cell voltage U.'), correct: true, feedback: q('Chính xác! Cùng số mAh nhưng U gấp đôi sẽ chứa năng lượng gấp đôi.', 'Correct! At the same mAh, double the voltage means double the energy.') },
-                { text: q('Vì đơn vị mAh chỉ dùng cho pin máy ảnh còn Wh chỉ dùng riêng cho pin điện thoại.', 'Because mAh is only for camera batteries while Wh is only for phone batteries.'), feedback: q('Cả hai đều có thể ghi mAh và Wh; Wh phản ánh đúng năng lượng tích trữ hơn.', 'Both types can list mAh and Wh; Wh accurately reflects stored energy.') },
-                { text: q('Vì 1 Wh luôn nhỏ hơn 1 mAh nên viết bằng Wh giúp con số trên nhãn trông gọn hơn.', 'Because 1 Wh is always smaller than 1 mAh, making label numbers shorter to print.'), feedback: q('Wh và mAh đo hai đại lượng khác nhau (năng lượng và điện lượng), không so lớn bé trực tiếp.', 'Wh and mAh measure different quantities (energy vs charge), not the same unit.') },
-                { text: q('Vì số mAh trên vỏ đo ở cổng ra 5 V nên không dùng được.', 'Because the printed mAh is measured at the 5 V output, so it is unusable.'), feedback: q('mAh ghi theo lõi pin; cần nhân với U của lõi để ra Wh.', 'mAh is rated at the cell; multiply by the cell voltage to get Wh.') }
+                { text: q('Chỉ cục X', 'Only bank X'), correct: true, feedback: q('X có 81,4 Wh, còn Y tới 140,6 Wh.', 'X holds 81.4 Wh, while Y holds 140.6 Wh.') },
+                { text: q('Chỉ cục Y', 'Only bank Y'), feedback: q('Con mới so số mAh. Con nhân thêm số V của từng cục rồi so lại.', 'You compared only the mAh. Multiply each by its voltage and compare again.') },
+                { text: q('Cả X và Y', 'Both X and Y'), feedback: q('Con tính riêng số Wh của từng cục, nhớ dùng đúng số V ghi trên cục đó.', 'Work out the Wh of each bank separately, using the voltage printed on that bank.') },
+                { text: q('Không cục nào', 'Neither one'), feedback: q('Có thể con đã quên chia cho 1 000 hoặc lấy nhầm số V. Con tính lại từng cục.', 'You may have forgotten to divide by 1,000 or used the wrong voltage. Work out each one again.') }
               ],
-              explain: q('Tổng năng lượng tích trữ quyết định mức độ rủi ro khi sự cố nhiệt là W = U · I · t (Wh), không phải riêng điện lượng mAh.', 'Total stored energy W = U · I · t (Wh) governs thermal risk, not mAh alone.')
+              explain: q('X: 3,7 · 22 000 / 1 000 = 81,4 Wh. Y: 14,8 · 9 500 / 1 000 = 140,6 Wh. Cục ít mAh hơn lại chứa nhiều năng lượng hơn.', 'X: 3.7 · 22,000 / 1,000 = 81.4 Wh. Y: 14.8 · 9,500 / 1,000 = 140.6 Wh. The bank with fewer mAh holds more energy.')
             }
+          },
+          {
+            type: 'callout',
+            kind: 'myth',
+            text: q('“Cứ dưới 20 000 mAh là mang được.” Chưa chắc. Nhìn mỗi số mAh thì chưa biết cục sạc chứa bao nhiêu năng lượng.', '“Anything under 20,000 mAh is fine.” Not always. The mAh alone does not tell how much energy a bank holds.')
+          },
+          {
+            type: 'chain',
+            title: q('Mang lên máy bay thế nào cho đúng', 'Taking it on a plane the right way'),
+            items: [
+              {
+                svg: figHeat(),
+                alt: q('Bên trái là lõi pin phẳng bình thường. Bên phải là lõi pin phồng lên và toả nóng.', 'On the left a normal flat cell. On the right a cell that has swollen and gives off heat.'),
+                text: q('Lõi pin bị móp, bị chập hoặc sạc quá mức có thể tự nóng rất nhanh rồi cháy. Nhiều Wh thì cháy mạnh hơn.', 'A crushed, short-circuited or overcharged cell can heat itself up very fast and catch fire. More Wh means a bigger fire.')
+              },
+              {
+                svg: figGauge(),
+                alt: q('Thước từ 0 đến 200 Wh có ba phần. Đến 100 Wh thì tự mang, trên 100 đến 160 Wh phải hỏi hãng, trên 160 Wh thì không được mang.', 'A scale from 0 to 200 Wh in three parts. Up to 100 Wh you may just take it, above 100 up to 160 Wh you must ask the airline, above 160 Wh is not allowed.'),
+                text: q('Đến 100 Wh thì tự mang, trên 100 đến 160 Wh hỏi hãng. Từ 2027, IATA cấm trên 100 Wh.', 'Up to 100 Wh: just take it; above 100 to 160 Wh: ask the airline. From 2027, IATA bans anything above 100 Wh.')
+              },
+              {
+                svg: figPacking(),
+                alt: q('Ba lô xách tay có hai cục sạc, mỗi cục trong một túi riêng, có dấu đúng. Vali ký gửi có cục sạc bị gạch chéo.', 'A carry-on backpack holds two banks, each in its own pouch, with a tick. A checked suitcase with a bank is crossed out.'),
+                text: q('Mỗi người mang tối đa 2 cục trong hành lý xách tay. Mỗi cục để một túi riêng để các cực không bị chập.', 'Each person may take at most 2, in carry-on bags. Keep each in its own pouch so the contacts cannot short-circuit.')
+              },
+              {
+                svg: figCabin(),
+                alt: q('Trên bàn gập có một cục sạc và một điện thoại. Dây nối hai thứ bị gạch chéo.', 'A power bank and a phone lie on a tray table. The cable between them is crossed out.'),
+                text: q('Trên máy bay, con lấy cục sạc ra để chỗ dễ thấy. Không cắm máy khác vào, cũng không sạc lại cục sạc.', 'On board, take the bank out and keep it in plain sight. Do not charge anything from it, and do not recharge it.')
+              }
+            ]
+          },
+          {
+            type: 'text',
+            text: q(
+              'Ba mức Wh trên theo Chỉ thị 3557 của Cục Hàng không Việt Nam, từ 01/07/2026. Từ 01/01/2027, IATA không cho hành khách mang sạc dự phòng trên 100 Wh. Con nhớ xem trang của hãng trước ngày bay.',
+              'These levels come from Directive 3557 of Vietnam’s aviation authority, from 1 July 2026. From 1 January 2027, IATA bans passengers from taking banks above 100 Wh. Check the airline’s website before you fly.'
+            )
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: q(
+              'Cục sạc phồng, móp hay nóng lạ thì ngừng dùng, báo người lớn. Đừng chọc, ép hay bỏ thùng rác. Bốc khói thì tránh xa, gọi 114.',
+              'If a bank is swollen, dented or oddly hot, stop using it and tell an adult. Never pierce, press or bin it. If it smokes, get away and call 114.'
+            )
+          },
+          {
+            type: 'callout',
+            kind: 'myth',
+            text: q('“Cục sạc nhỏ xíu thì bỏ vali ký gửi cũng được.” Sai. Lớn hay nhỏ, sạc dự phòng đều phải ở hành lý xách tay.', '“A tiny power bank can go in a checked suitcase.” False. Large or small, power banks belong in carry-on bags.')
           }
         ]
       },
       summary: {
         figure: {
-          svg: figSummaryMap(),
-          alt: q('Sơ đồ 3 bước kiểm tra sạc dự phòng: tính Wh, so ngưỡng 100 và 160 Wh, tuân thủ quy định xách tay.', '3-step power bank check: calculate Wh, compare against 100 and 160 Wh, follow carry-on rules.')
+          svg: figSummary(),
+          alt: q('Từ số V và mAh trên nhãn tính ra Wh, rồi so với mức 100 và 160 Wh. Đến 100 Wh mang tối đa 2 cục, trên 100 đến 160 Wh hỏi hãng, trên 160 Wh không được mang.', 'From V and mAh on the label work out Wh, then compare with 100 and 160 Wh. Up to 100 Wh take at most 2, above 100 up to 160 Wh ask the airline, above 160 Wh is not allowed.')
         },
         keyPoints: [
           {
-            svg: figKpCard('#eff6ff', BLUE, 'W = U · Q / 1 000', 'W = U · Q / 1,000'),
-            alt: q('Công thức đổi mAh sang Wh.', 'Formula converting mAh to Wh.'),
-            text: q('Đổi sang Wh: W = U·Q/1000.', 'Convert to Wh: W = U·Q/1000.')
+            svg: figKpFormula(),
+            alt: q('Số V nhân số Ah ra số Wh.', 'Volts times Ah gives Wh.'),
+            text: q('Đổi mAh ra Ah, nhân với số V thì được Wh.', 'Change mAh to Ah, multiply by the voltage to get Wh.')
           },
           {
-            svg: figKpCard('#f0fdf4', GREEN, '≤ 100 | 100–160 | > 160', '≤ 100 | 100–160 | > 160'),
-            alt: q('Ba vùng bất phương trình năng lượng.', 'Three energy inequality zones.'),
-            text: q('≤100 Wh xách tay; 100–160 Wh xin hãng; >160 Wh cấm.', '≤100 Wh carry-on; 100–160 Wh approval; >160 Wh banned.')
+            svg: figGauge(),
+            alt: q('Thước Wh có mốc 100 và 160.', 'A Wh scale with marks at 100 and 160.'),
+            text: q('Mua cục không quá 100 Wh thì dễ mang đi nhất.', 'A bank of at most 100 Wh is the easiest to travel with.')
           },
           {
-            svg: figKpCard('#fef3c7', AMBER, 'Chỉ thị 3557/CT-CHK', 'Directive 3557/CT-CHK'),
-            alt: q('Chỉ thị 3557/CT-CHK hiệu lực 01/07/2026.', 'Directive 3557/CT-CHK effective 01/07/2026.'),
-            text: q('Chỉ thị 3557/CT-CHK (01/07/2026): xách tay tối đa 2 cục.', 'Directive 3557/CT-CHK (01/07/2026): carry-on max 2 packs.')
+            svg: figPacking(),
+            alt: q('Hai cục sạc trong ba lô xách tay, mỗi cục một túi; không để trong vali ký gửi.', 'Two banks in a carry-on backpack, each in a pouch; none in the checked suitcase.'),
+            text: q('Xách tay, tối đa 2 cục, bọc riêng, không dùng khi bay.', 'Carry-on, at most 2, packed separately, not used in flight.')
           }
         ],
         links: [
           {
             lesson: 'p9-electric-power',
-            note: q('Ôn lại công thức năng lượng dòng điện W = U · I · t và công suất điện ở KHTN 9 Bài 13.', 'Review electrical energy W = U · I · t and electric power in Science 9 Lesson 13.')
+            note: q('Công thức W = U·I·t ở bài đó giúp con đổi mAh sang Wh.', 'The formula W = U·I·t from that lesson lets you turn mAh into Wh.')
           },
           {
             lesson: 'm9-inequalities',
-            note: q('Ôn lại cách lập và giải bất phương trình bậc nhất một ẩn a·x ≤ b ở Toán 9.', 'Review setting up and solving linear inequalities a·x ≤ b in Maths 9.')
+            note: q('Cách giải a·x ≤ b ở bài đó giúp con tìm số mAh lớn nhất.', 'Solving a·x ≤ b from that lesson lets you find the largest mAh.')
           }
         ]
       },
@@ -268,182 +330,156 @@
             id: 'p9pb-p1',
             type: 'numeric',
             kind: 'compute',
-            prompt: q(
-              'Một cục sạc dự phòng có dung lượng 15 000 mAh và hiệu điện thế lõi 3,7 V. Năng lượng của cục sạc này bằng bao nhiêu Wh?',
-              'A power bank is rated 15,000 mAh with a 3.7 V nominal cell. What is its energy in Wh?'
-            ),
+            prompt: q('Một cục sạc dự phòng ghi 15 000 mAh, 3,7 V. Cục sạc chứa bao nhiêu Wh?', 'A power bank says 15,000 mAh, 3.7 V. How many Wh does it hold?'),
             answer: 55.5,
             tolerance: 0.1,
             unit: q('Wh', 'Wh'),
-            wrongFeedback: q('Dùng công thức W = U · Q / 1 000 = 3,7 · 15 000 / 1 000 = 55,5 Wh.', 'Use W = U · Q / 1,000 = 3.7 × 15,000 / 1,000 = 55.5 Wh.'),
-            explain: q('W = 3,7 · 15 000 / 1 000 = 3,7 · 15 = 55,5 Wh (nhỏ hơn 100 Wh nên đủ điều kiện mang xách tay).', 'W = 3.7 × 15,000 / 1,000 = 55.5 Wh (under 100 Wh, allowed in carry-on).')
+            wrongFeedback: q('Con đổi số mAh ra Ah trước, rồi nhân với số V.', 'First change the mAh to Ah, then multiply by the voltage.'),
+            explain: q('15 000 mAh = 15 Ah. W = 3,7 · 15 = 55,5 Wh.', '15,000 mAh = 15 Ah. W = 3.7 · 15 = 55.5 Wh.')
           },
           {
             id: 'p9pb-p2',
             type: 'numeric',
             kind: 'compute',
-            prompt: q(
-              'Một bộ pin LiFePO4 có hiệu điện thế lõi 3,2 V muốn thoả ngưỡng xách tay không cần xin phép (W ≤ 100 Wh). Dung lượng tối đa của pin bằng bao nhiêu mAh?',
-              'A LiFePO4 battery pack with a 3.2 V nominal cell must stay within the 100 Wh carry-on limit (W ≤ 100 Wh). What is its maximum capacity in mAh?'
-            ),
+            prompt: q('Có loại lõi pin lithium chỉ 3,2 V. Cục sạc dùng một lõi như thế được ghi nhiều nhất bao nhiêu mAh để không quá 100 Wh?', 'One kind of lithium cell has only 3.2 V. What is the largest mAh for a bank with one such cell to stay within 100 Wh?'),
             answer: 31250,
             unit: q('mAh', 'mAh'),
-            wrongFeedback: q('Giải bất phương trình 3,2 · Q / 1 000 ≤ 100 ⇒ 0,0032 · Q ≤ 100 ⇒ Q ≤ 31 250 mAh.', 'Solve 3.2 · Q / 1,000 ≤ 100 ⇒ 0.0032 · Q ≤ 100 ⇒ Q ≤ 31,250 mAh.'),
-            explain: q('Từ 3,2 · Q / 1 000 ≤ 100 suy ra Q ≤ 100 · 1 000 / 3,2 = 31 250 mAh.', 'From 3.2 · Q / 1,000 ≤ 100 we get Q ≤ 100,000 / 3.2 = 31,250 mAh.')
+            wrongFeedback: q('Gọi dung lượng là Q (mAh). Con viết số Wh theo Q, cho không quá 100 rồi giải.', 'Call the capacity Q (mAh). Write the Wh in terms of Q, make it at most 100 and solve.'),
+            explain: q('3,2 · Q / 1 000 ≤ 100 nên Q ≤ 100 000 / 3,2, tức là Q ≤ 31 250.', '3.2 · Q / 1,000 ≤ 100, so Q ≤ 100,000 / 3.2, that is Q ≤ 31,250.')
           },
           {
             id: 'p9pb-p3',
             type: 'mcq',
             kind: 'find-error',
-            prompt: q(
-              'Nam có cục sạc cũ bị trầy mất dòng Wh và điện áp V, trên vỏ chỉ còn thấy số 10 000 mAh nên khẳng định: "Chắc chắn qua cửa an ninh sân bay!". Lỗi lập luận của Nam là gì?',
-              'Nam’s old power bank has both Wh and V scratched off, showing only 10,000 mAh. He claims: "It will definitely pass airport security!" What is his mistake?'
-            ),
+            prompt: q('Nhãn cục sạc của Nam bị xước, chỉ còn đọc được 12 500 mAh. Nam nói: “Chắc chắn chưa tới 100 Wh.” Nam sai ở đâu?', 'The label on Nam’s bank is scratched; only 12,500 mAh can be read. Nam says, “It is surely under 100 Wh.” Where is the mistake?'),
             options: [
-              { text: q('Nhãn thiếu Wh và U nên không đủ dữ kiện xác minh năng lượng, có thể bị từ chối.', 'Missing Wh and U leaves no way to verify energy, so security may refuse it.'), correct: true, feedback: q('Đúng! Nhãn chỉ cho biết phần còn đọc được; thiếu U và Wh thì không chứng minh được W ≤ 100 Wh.', 'Right! A label only shows what is legible; without U or Wh you cannot verify W ≤ 100 Wh.') },
-              { text: q('Mọi cục sạc ghi 10 000 mAh đều vượt ngưỡng 100 Wh nên luôn bị tịch thu.', 'Every 10,000 mAh power bank exceeds 100 Wh and is always confiscated.'), feedback: q('Nếu lõi 3,7 V thì 10 000 mAh chỉ là 37 Wh; vấn đề là nhãn bị mờ nên không xác định được U.', 'At 3.7 V, 10,000 mAh is only 37 Wh; the issue is the missing voltage/Wh marking.') },
-              { text: q('Sạc dự phòng bị trầy vỏ phải chuyển xuống hành lý ký gửi mới được mang đi.', 'Any scratched power bank must be placed in checked baggage instead of carry-on.'), feedback: q('Sạc dự phòng tuyệt đối cấm để trong hành lý ký gửi dù vỏ mới hay cũ.', 'Power banks are strictly forbidden in checked baggage regardless of condition.') },
-              { text: q('Chỉ cần nói miệng với nhân viên an ninh là pin 3,7 V thì chắc chắn được qua.', 'Simply telling security staff that it is a 3.7 V pack guarantees clearance.'), feedback: q('Quy định yêu cầu thông số hiển thị rõ ràng trên thiết bị, không dựa vào lời nói miệng.', 'Rules require clearly marked ratings on the battery, not verbal estimates.') }
+              { text: q('Nam chưa biết số V mà đã nói về số Wh', 'Nam talks about Wh without knowing the voltage'), correct: true, feedback: q('Thiếu số V thì chưa tính được năng lượng.', 'Without the voltage, the energy cannot be worked out.') },
+              { text: q('Nam quên rằng 12 500 mAh luôn vượt 100 Wh', 'Nam forgets that 12,500 mAh is always over 100 Wh'), feedback: q('Con thử với một lõi 3,7 V xem có vượt 100 Wh không.', 'Try it with a single 3.7 V cell. Does it go over 100 Wh?') },
+              { text: q('Nam quên chia 12 500 cho 1 000 để ra số Wh', 'Nam forgets to divide 12,500 by 1,000 to get Wh'), feedback: q('Chia cho 1 000 mới đổi mAh sang Ah. Ah vẫn chưa phải năng lượng.', 'Dividing by 1,000 only turns mAh into Ah. Ah is not energy yet.') },
+              { text: q('Nam quên rằng nhãn xước làm pin yếu đi', 'Nam forgets that a scratched label weakens a battery'), feedback: q('Vết xước trên nhãn không đụng tới lõi pin bên trong.', 'A scratch on the label does not touch the cell inside.') }
             ],
-            explain: q('Nhãn thiếu cả Wh lẫn U không đủ căn cứ tính năng lượng; an ninh sân bay có quyền từ chối thiết bị không rõ thông số.', 'Without Wh or U printed on the pack, energy cannot be verified and security can deny boarding.')
+            explain: q('Với 3,7 V, cục đó có 46,25 Wh. Với 14,8 V thì tới 185 Wh. Không đọc được số Wh hay số V, hãng bay có thể không cho mang.', 'At 3.7 V the bank holds 46.25 Wh. At 14.8 V it holds 185 Wh. If neither Wh nor V can be read, the airline may refuse it.')
           },
           {
             id: 'p9pb-p4',
             type: 'mcq',
             kind: 'connect',
             figure: {
-              svg: figConnect(),
-              alt: q('Sơ đồ ghép công thức W = U Q / 1 000 của KHTN 9 và bất phương trình W <= 100 Wh của Toán 9.', 'Diagram combining Science 9 W = U Q / 1,000 with Maths 9 inequality W <= 100 Wh.')
+              svg: figCamera(),
+              alt: q('Máy quay và bộ pin rời ghi 14,4 V, Q mAh.', 'A camera and its spare battery marked 14.4 V, Q mAh.')
             },
-            prompt: q(
-              'Ghép công thức KHTN 9 và bất phương trình Toán 9: với pin máy quay có lõi U = 7,4 V và dung lượng Q (mAh), bất phương trình nào diễn tả đúng điều kiện mang xách tay không cần xin phép hãng bay?',
-              'Combining Science 9 and Maths 9: for a 7.4 V camera battery of capacity Q (mAh), which inequality states the carry-on rule without airline approval?'
-            ),
+            prompt: q('Bộ pin rời của máy quay ghi 14,4 V và Q mAh. Bất phương trình nào cho biết bộ pin không quá 100 Wh?', 'A camera’s spare battery is marked 14.4 V and Q mAh. Which inequality says that it has at most 100 Wh?'),
             options: [
-              { text: q('0,0074 · Q ≤ 100', '0.0074 · Q ≤ 100'), correct: true, feedback: q('Chuẩn xác! W = 7,4 · Q / 1 000 = 0,0074 · Q, đặt W ≤ 100 cho ngay 0,0074 · Q ≤ 100.', 'Spot on! W = 7.4 · Q / 1,000 = 0.0074 · Q, so W ≤ 100 gives 0.0074 · Q ≤ 100.') },
-              { text: q('7,4 · Q ≤ 100', '7.4 · Q ≤ 100'), feedback: q('Bạn quên chia 1 000 để đổi từ mAh sang Ah.', 'You forgot to divide by 1,000 to convert mAh to Ah.') },
-              { text: q('Q / 7,4 ≤ 100', 'Q / 7.4 ≤ 100'), feedback: q('Phải nhân U với Q (W = U · I · t), không phải chia Q cho U.', 'Multiply U by Q (W = U · I · t), do not divide Q by U.') },
-              { text: q('0,0074 · Q > 160', '0.0074 · Q > 160'), feedback: q('Bất phương trình này mô tả miền bị cấm hoàn toàn, không phải miền xách tay.', 'That inequality describes the banned zone, not carry-on.') }
+              { text: q('0,0144 · Q ≤ 100', '0.0144 · Q ≤ 100'), correct: true, feedback: q('Q mAh là Q / 1 000 Ah, nhân 14,4 thành 0,0144 · Q.', 'Q mAh is Q / 1,000 Ah; times 14.4 gives 0.0144 · Q.') },
+              { text: q('14,4 · Q ≤ 100', '14.4 · Q ≤ 100'), feedback: q('Thử Q = 1 000 thì vế trái ra 14 400 Wh, bằng hàng trăm cục pin điện thoại. Con xem lại đơn vị của Q.', 'Try Q = 1,000: the left side gives 14,400 Wh, like hundreds of phone batteries. Check the unit of Q.') },
+              { text: q('Q / 14,4 ≤ 100', 'Q / 14.4 ≤ 100'), feedback: q('Viết như thế thì số V càng cao, năng lượng càng nhỏ. Con nhớ lại W = U·I·t.', 'Written this way, a higher voltage would mean less energy. Think back to W = U·I·t.') },
+              { text: q('0,0144 · Q ≥ 100', '0.0144 · Q ≥ 100'), feedback: q('Con thử một bộ pin rất nhỏ, ví dụ Q = 1 000, xem có thoả không.', 'Test a very small battery, say Q = 1,000. Does it satisfy this?') }
             ],
-            explain: q('Đổi Q (mAh) sang Ah bằng Q/1 000 nên W = 7,4 · Q / 1 000 = 0,0074 · Q ≤ 100.', 'Converting Q (mAh) to Ah gives W = 7.4 · Q / 1,000 = 0.0074 · Q ≤ 100.')
+            explain: q('W = 14,4 · Q / 1 000 = 0,0144 · Q (Wh). “Không quá 100” viết là ≤ 100.', 'W = 14.4 · Q / 1,000 = 0.0144 · Q (Wh). “At most 100” is written ≤ 100.')
           },
           {
             id: 'p9pb-p5',
             type: 'mcq',
             kind: 'what-if',
-            prompt: q(
-              'Cùng dung lượng 25 000 mAh, nếu đổi từ pin lõi 3,7 V sang pin lõi 7,4 V thì trạng thái mang lên máy bay thay đổi thế nào?',
-              'At the same 25,000 mAh rating, how does flight eligibility change if cell voltage switches from 3.7 V to 7.4 V?'
-            ),
+            figure: {
+              svg: figRewire(),
+              alt: q('Hai lõi pin giống nhau, lúc đầu nối tiếp, sau đổi sang song song.', 'Two equal cells, first in series, then in parallel.')
+            },
+            prompt: q('Cục sạc có hai lõi nối tiếp, ghi 8 500 mAh, 7,4 V. Nếu nhà máy mắc hai lõi đó song song, nhãn mới sẽ thế nào?', 'A bank has two cells in series and says 8,500 mAh, 7.4 V. If the factory joined the same cells in parallel, what would the new label be?'),
             options: [
-              { text: q('Từ được xách tay (92,5 Wh) chuyển sang bị cấm hoàn toàn (185 Wh)', 'Switches from carry-on allowed (92.5 Wh) to completely banned (185 Wh)'), correct: true, feedback: q('Đúng! 3,7 · 25 = 92,5 Wh ≤ 100, còn 7,4 · 25 = 185 Wh > 160 nên bị cấm.', 'Right! 3.7 × 25 = 92.5 Wh ≤ 100, while 7.4 × 25 = 185 Wh > 160 is banned.') },
-              { text: q('Cả hai đều được mang xách tay vì 25 000 mAh nằm dưới ngưỡng an toàn', 'Both stay allowed in carry-on because 25,000 mAh is below the limit'), feedback: q('Khi U gấp đôi lên 7,4 V, năng lượng tăng lên 185 Wh, vượt cả trần 160 Wh.', 'Doubling U to 7.4 V raises energy to 185 Wh, above the 160 Wh ban limit.') },
-              { text: q('Từ được xách tay (92,5 Wh) chuyển sang vùng xin phép hãng (140 Wh)', 'Switches from carry-on (92.5 Wh) to the airline-approval zone (140 Wh)'), feedback: q('Kiểm tra phép nhân: 7,4 · 25 = 185 Wh, đã vượt mốc 160 Wh chứ không phải 140 Wh.', 'Recheck: 7.4 × 25 = 185 Wh, which exceeds 160 Wh, not 140 Wh.') },
-              { text: q('Năng lượng giảm một nửa vì hiệu điện thế tăng thì dòng điện giảm', 'Energy drops by half because higher voltage reduces current'), feedback: q('Với cùng Q = 25 Ah, W = U · Q tăng tỉ lệ thuận với U.', 'At fixed Q = 25 Ah, W = U · Q scales directly with U.') }
+              { text: q('17 000 mAh, vẫn dưới 100 Wh', '17,000 mAh, still under 100 Wh'), correct: true, feedback: q('Số mAh gấp đôi, số V còn một nửa, nên số Wh giữ nguyên.', 'Twice the mAh, half the voltage, so the Wh stays the same.') },
+              { text: q('17 000 mAh, vượt quá 100 Wh', '17,000 mAh, now over 100 Wh'), feedback: q('Con đã đổi số mAh. Khi mắc song song, số V của cả bộ có còn 7,4 V không?', 'You changed the mAh. In parallel, is the voltage of the pack still 7.4 V?') },
+              { text: q('8 500 mAh, vẫn dưới 100 Wh', '8,500 mAh, still under 100 Wh'), feedback: q('Khi mắc song song, hai lõi cùng góp dòng điện. Con xem lại số mAh.', 'In parallel both cells feed the current together. Look at the mAh again.') },
+              { text: q('8 500 mAh, vượt quá 100 Wh', '8,500 mAh, now over 100 Wh'), feedback: q('Vẫn hai lõi ấy, không ai thêm năng lượng vào. Con xét lại cả hai con số.', 'They are the same two cells; nobody added energy. Check both numbers again.') }
             ],
-            explain: q('Với 25 000 mAh: ở 3,7 V có 92,5 Wh (≤ 100, xách tay); ở 7,4 V có 185 Wh (> 160, cấm mang).', 'At 25,000 mAh: 3.7 V gives 92.5 Wh (carry-on); 7.4 V gives 185 Wh (> 160 Wh, banned).')
+            explain: q('Song song: 8 500 + 8 500 = 17 000 mAh, 3,7 V. Trước và sau đều là 62,9 Wh, vì vẫn là hai lõi ấy.', 'In parallel: 8,500 + 8,500 = 17,000 mAh at 3.7 V. Before and after it is 62.9 Wh, because the cells are the same.')
           },
           {
             id: 'p9pb-p6',
             type: 'mcq',
             kind: 'explain',
-            prompt: q(
-              'Vì sao các quy định hàng không đều cấm để sạc dự phòng trong hành lý ký gửi và yêu cầu để ở hành lý xách tay dễ quan sát?',
-              'Why do aviation rules ban power banks from checked baggage and require keeping them visible in carry-on?'
-            ),
+            prompt: q('Khoang hàng còn rộng chỗ. Vì sao vẫn phải mang sạc dự phòng theo người lên khoang khách?', 'There is plenty of room in the cargo hold. Why must power banks still travel in the cabin with people?'),
             options: [
-              { text: q('Để tiếp viên phát hiện và dập sự cố quá nhiệt kịp thời trong khoang khách', 'So crew can spot and handle overheating incidents quickly in the cabin'), correct: true, feedback: q('Đúng! Pin lithium có thể quá nhiệt do đoản mạch; xử lí sớm trong khoang khách an toàn hơn nhiều.', 'Right! Lithium cells can overheat from shorts; rapid cabin response is far safer.') },
-              { text: q('Vì khoang hàng rất lạnh làm pin hết điện trước khi hạ cánh', 'Because the cold cargo hold drains the battery before landing'), feedback: q('Nhiệt độ không phải lí do; rủi ro là cháy ở nơi không ai tiếp cận được.', 'Cold is not the reason; the risk is a fire nobody can reach.') },
-              { text: q('Vì hành khách cần lấy sạc dự phòng ra để cắm sạc điện thoại suốt chuyến bay', 'Because passengers need to plug in and charge phones throughout the flight'), feedback: q('Phương án này không giải thích vì sao cấm ký gửi.', 'This does not explain the checked-baggage ban.') },
-              { text: q('Vì máy soi hành lý ký gửi không thể nhìn thấy vật liệu kim loại bên trong pin', 'Because checked-baggage X-ray machines cannot detect metal inside batteries'), feedback: q('Máy soi thấy pin rất rõ; lí do nằm ở khả năng phát hiện và chữa cháy kịp thời.', 'Scanners see batteries clearly; the reason is early detection and fire response.') }
+              { text: q('Pin gặp sự cố thì có người phát hiện và dập ngay', 'If a battery fails, someone notices and acts at once'), correct: true, feedback: q('Xử lí từ lúc mới bốc khói thì khó thành đám cháy lớn.', 'Acting at the first smoke keeps it from growing into a big fire.') },
+              { text: q('Khoang hàng lạnh quá nên pin hết sạch điện', 'The hold is so cold that batteries run flat'), feedback: q('Hết điện chỉ bất tiện thôi. Con nghĩ tới điều nguy hiểm khi lõi pin hỏng.', 'A flat battery is only a nuisance. Think of the danger when a cell fails.') },
+              { text: q('Hành khách cần dùng để sạc điện thoại khi bay', 'Passengers need them to charge phones in the air'), feedback: q('Con nhớ lại quy định dùng sạc dự phòng trong lúc bay.', 'Remember the rule about using power banks during the flight.') },
+              { text: q('Máy soi hành lý không nhìn thấy pin trong vali', 'Baggage scanners cannot see batteries in a case'), feedback: q('Pin có kim loại nên hiện rất rõ trên máy soi.', 'Batteries contain metal, so scanners show them clearly.') }
             ],
-            explain: q('Khi pin lithium gặp sự cố nhiệt trong khoang khách, phi hành đoàn có thể phát hiện khói và xử lí ngay bằng bình chữa cháy.', 'If a lithium battery overheats in the cabin, flight crew can detect and extinguish it immediately.')
+            explain: q('Lõi pin hỏng nóng lên rất nhanh. Dưới khoang hàng không ai ở cạnh để thấy khói và xử lí sớm.', 'A failing cell heats up very fast. Down in the hold, nobody is there to see the smoke and act early.')
           }
         ]
       },
       apply: {
-        intro: q('Vận dụng công thức Wh, bất phương trình và Chỉ thị 3557/CT-CHK (hiệu lực 01/07/2026) vào chuẩn bị hành lý bay.', 'Apply Wh formulas, inequalities, and Directive 3557/CT-CHK (effective 01/07/2026) to flight packing.'),
+        intro: q('Giờ con tự quyết định như khi đi máy bay thật.', 'Now decide for yourself, as on a real trip.'),
         questions: [
           {
             id: 'p9pb-a1',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Theo Chỉ thị 3557/CT-CHK của Cục Hàng không Việt Nam (áp dụng từ 01/07/2026), hành khách mang 1 cục sạc 10 000 mAh — 3,7 V (37 Wh) trên chuyến bay nội địa phải thực hiện đúng điều nào?',
-              'Under Vietnam CAAV Directive 3557/CT-CHK (effective 01/07/2026), what must a passenger carrying one 10,000 mAh — 3.7 V (37 Wh) pack on a domestic flight do?'
-            ),
+            prompt: q('Máy bay đang bay. Cục sạc con để trên bàn gập bỗng nóng rực và phồng lên. Con làm gì trước tiên?', 'The plane is in the air. The power bank on your tray table suddenly gets very hot and swells. What do you do first?'),
             options: [
-              { text: q('Mang xách tay, đặt nơi dễ quan sát và không dùng sạc thiết bị suốt chuyến bay', 'Keep in carry-on, place visibly, and do not charge devices during the flight'), correct: true, feedback: q('Chính xác! Đó là các yêu cầu bắt buộc từ 01/07/2026 theo Chỉ thị 3557/CT-CHK.', 'Correct! Those are the mandatory rules from 01/07/2026 under Directive 3557/CT-CHK.') },
-              { text: q('Gửi trong vali ký gửi vì 37 Wh nhỏ hơn rất nhiều so với ngưỡng 100 Wh', 'Pack it in checked luggage because 37 Wh is far below the 100 Wh limit'), feedback: q('Mọi sạc dự phòng đều bị cấm ký gửi, kể cả loại dung lượng nhỏ 37 Wh.', 'All power banks are banned from checked baggage, even small 37 Wh ones.') },
-              { text: q('Mang xách tay và thoải mái cắm sạc điện thoại khi máy bay đã đạt độ cao ổn định', 'Keep in carry-on and freely charge phones once the plane reaches cruise altitude'), feedback: q('Chỉ thị 3557/CT-CHK không cho phép dùng sạc dự phòng để sạc thiết bị khác trong suốt thời gian ở trên tàu bay.', 'Directive 3557/CT-CHK prohibits using power banks to charge devices throughout the flight.') },
-              { text: q('Phải nộp đơn xin chấp thuận trước của hãng hàng không vì có chứa pin lithium', 'Apply for prior airline approval simply because it contains a lithium battery'), feedback: q('Chỉ mức > 100 Wh đến 160 Wh mới cần hãng bay chấp thuận; 37 Wh ≤ 100 Wh.', 'Only packs over 100 Wh up to 160 Wh require prior approval; 37 Wh ≤ 100 Wh.') }
+              { text: q('Báo tiếp viên ngay và không cầm vào nó', 'Tell the crew at once and do not pick it up'), correct: true, feedback: q('Tiếp viên có dụng cụ và được tập để xử lí việc này.', 'The crew have the equipment and training for this.') },
+              { text: q('Cất nó vào ba lô rồi để lên ngăn hành lý', 'Put it in your bag, up in the overhead locker'), feedback: q('Trong ngăn kín có quần áo, giấy, và không ai nhìn thấy khói.', 'A closed locker holds clothes and paper, and nobody sees the smoke.') },
+              { text: q('Cắm điện thoại vào để xả bớt điện trong pin', 'Plug in your phone to drain some of its energy'), feedback: q('Lấy điện ra càng làm lõi pin nóng thêm.', 'Drawing current heats the cell even more.') },
+              { text: q('Bọc nó trong áo khoác rồi để xuống dưới ghế', 'Wrap it in a jacket and put it under the seat'), feedback: q('Áo giữ nhiệt và dễ bắt lửa.', 'A jacket traps heat and burns easily.') }
             ],
-            explain: q('Chỉ thị 3557/CT-CHK (từ 01/07/2026): sạc dự phòng chỉ đi hành lý xách tay, đặt ở nơi dễ quan sát và không sử dụng trên tàu bay.', 'Directive 3557/CT-CHK (from 01/07/2026): carry-on only, kept visible, and no use on board.')
+            explain: q('Pin nóng, phồng hay bốc khói trên máy bay thì báo tiếp viên ngay, kể cả khi chưa có lửa.', 'If a battery on a plane is hot, swelling or smoking, tell the crew at once, even if there is no flame yet.')
           },
           {
             id: 'p9pb-a2',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Hành khách có 3 cục sạc rõ nhãn: cục A (37 Wh), cục B (99 Wh) và cục C (120 Wh). Theo giới hạn tối đa 2 cục và ngưỡng 100 Wh, phương án nào mang được mà KHÔNG cần xin phép hãng bay trước?',
-              'A traveler owns 3 clearly labeled packs: A (37 Wh), B (99 Wh), and C (120 Wh). Given max 2 packs and the 100 Wh rule, which option requires NO prior airline approval?'
-            ),
+            prompt: q('Con có cục A ghi 37 Wh, cục B ghi 99 Wh, cục C ghi 10 000 mAh, 12 V. Sáng mai bay nên không kịp hỏi hãng. Con xếp đồ thế nào?', 'Bank A says 37 Wh, bank B says 99 Wh, bank C says 10,000 mAh, 12 V. You fly tomorrow and cannot ask the airline in time. How do you pack?'),
             options: [
-              { text: q('Mang cục A và cục B trong hành lý xách tay (bỏ lại cục C)', 'Carry Pack A and Pack B in carry-on (leave Pack C behind)'), correct: true, feedback: q('Đúng! Số lượng là 2 cục và cả hai đều thoả W ≤ 100 Wh.', 'Right! Count is 2 packs and both satisfy W ≤ 100 Wh.') },
-              { text: q('Mang cả 3 cục A, B, C vì trung bình mỗi cục nhỏ hơn 100 Wh', 'Carry all 3 packs because their average is below 100 Wh'), feedback: q('Vượt giới hạn tối đa 2 cục và cục C (120 Wh) cần hãng chấp thuận.', 'Exceeds the 2-pack limit, and Pack C (120 Wh) requires approval.') },
-              { text: q('Mang cục A và cục C trong xách tay, còn cục B để hành lý ký gửi', 'Put A and C in carry-on and place Pack B in checked baggage'), feedback: q('Cấm ký gửi sạc dự phòng, hơn nữa cục C (120 Wh) phải xin phép hãng.', 'Checked baggage is banned, and Pack C (120 Wh) requires prior approval.') },
-              { text: q('Mang cục B và cục C vì cả hai đều dưới mức cấm 160 Wh', 'Carry Pack B and Pack C since both are under the 160 Wh ban'), feedback: q('Cục C (120 Wh) vượt 100 Wh nên phải được hãng bay chấp thuận trước.', 'Pack C (120 Wh) exceeds 100 Wh and needs prior airline approval.') }
+              { text: q('Xách tay A và B, để C ở nhà', 'Carry on A and B, leave C at home'), correct: true, feedback: q('Đủ hai cục, cục nào cũng không quá 100 Wh.', 'That is two banks, each within 100 Wh.') },
+              { text: q('Xách tay cả ba cục A, B và C', 'Carry on all three: A, B and C'), feedback: q('Con đếm lại số cục một người được mang.', 'Count again how many one person may take.') },
+              { text: q('Xách tay B và C, để A ở nhà', 'Carry on B and C, leave A at home'), feedback: q('Cục C chưa ghi số Wh. Con tính thử xem.', 'Bank C does not state its Wh. Work it out.') },
+              { text: q('Xách tay A và B, ký gửi cục C', 'Carry on A and B, check in C'), feedback: q('Con nhớ lại chỗ nào không được để sạc dự phòng.', 'Remember where a power bank must never go.') }
             ],
-            explain: q('Tối đa 2 cục và không cần xin phép đòi hỏi mỗi cục đều ≤ 100 Wh: chỉ cặp A (37 Wh) và B (99 Wh) đạt.', 'Max 2 packs without approval requires each ≤ 100 Wh: only A (37 Wh) and B (99 Wh) qualify.')
+            explain: q('C có 12 · 10 000 / 1 000 = 120 Wh, vượt mức tự mang. A và B vừa đủ 2 cục, đều không quá 100 Wh.', 'C holds 12 · 10,000 / 1,000 = 120 Wh, over the limit. A and B make 2 banks, both within 100 Wh.')
           },
           {
             id: 'p9pb-a3',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Cục sạc ghi 10 000 mAh ở lõi 3,7 V (37 Wh). Khi sạc điện thoại qua cổng ra 5 V với hiệu suất chuyển đổi giả sử 80%, điện lượng thực nhận ở mức 5 V gần giá trị nào nhất?',
-              'A pack is rated 10,000 mAh at 3.7 V (37 Wh). Charging a phone via a 5 V port at an assumed 80% efficiency delivers roughly how many mAh at 5 V?'
-            ),
+            prompt: q('Cục sạc có lõi 10 000 mAh, 3,7 V. Cổng ra là 5 V, giả sử 80% năng lượng tới được cổng ra. Ở mức 5 V, cục sạc cấp được khoảng bao nhiêu mAh?', 'A bank’s cell is 10,000 mAh, 3.7 V. The output is 5 V, and suppose 80% of the energy reaches it. About how many mAh can it deliver at 5 V?'),
             options: [
-              { text: q('Khoảng 5 900 mAh', 'About 5,900 mAh'), correct: true, feedback: q('Chuẩn! Năng lượng hữu ích = 37 · 0,80 = 29,6 Wh; chia cho 5 V được 5,92 Ah = 5 920 mAh.', 'Spot on! Useful energy = 37 × 0.80 = 29.6 Wh; dividing by 5 V gives 5.92 Ah = 5,920 mAh.') },
-              { text: q('Đúng 10 000 mAh', 'Exactly 10,000 mAh'), feedback: q('10 000 mAh tính ở 3,7 V; khi nâng lên 5 V và có hao phí nhiệt thì số mAh ở 5 V giảm mạnh.', '10,000 mAh is at 3.7 V; stepping up to 5 V plus heat loss lowers delivered mAh.') },
-              { text: q('Khoảng 8 000 mAh', 'About 8,000 mAh'), feedback: q('Bạn mới nhân 80% nhưng chưa đổi từ hiệu điện thế 3,7 V sang cổng ra 5 V.', 'You applied 80% but forgot the step-up from 3.7 V to 5 V.') },
-              { text: q('Khoảng 13 500 mAh', 'About 13,500 mAh'), feedback: q('Nâng điện áp từ 3,7 V lên 5 V làm điện lượng giảm chứ không tăng.', 'Stepping voltage up from 3.7 V to 5 V reduces charge capacity, not increases it.') }
+              { text: q('Khoảng 5 900 mAh', 'About 5,900 mAh'), correct: true, feedback: q('Con đã tính qua năng lượng rồi mới đổi về mAh.', 'You went through the energy, then back to mAh.') },
+              { text: q('Đúng 10 000 mAh', 'Exactly 10,000 mAh'), feedback: q('Số mAh đó tính ở 3,7 V. Lên 5 V, mỗi phần điện tích cần nhiều năng lượng hơn.', 'That mAh is at 3.7 V. At 5 V each part of the charge needs more energy.') },
+              { text: q('Khoảng 8 000 mAh', 'About 8,000 mAh'), feedback: q('Con đã tính hao phí, nhưng chưa xét việc đổi từ 3,7 V lên 5 V.', 'You allowed for the loss, but not for the step from 3.7 V up to 5 V.') },
+              { text: q('Khoảng 13 500 mAh', 'About 13,500 mAh'), feedback: q('Con thử tính ngược số Wh ở cổng ra xem có nhiều hơn lúc đầu không.', 'Work out the Wh at the output. Is it more than the bank had at first?') }
             ],
-            explain: q('W_ích = 37 · 0,80 = 29,6 Wh ⇒ Q_5V = 29,6 / 5 = 5,92 Ah = 5 920 mAh ≈ 5 900 mAh.', 'Useful energy = 37 × 0.80 = 29.6 Wh ⇒ Q_5V = 29.6 / 5 = 5.92 Ah = 5,920 mAh ≈ 5,900 mAh.')
+            explain: q('Lõi có 3,7 · 10 = 37 Wh. Tới cổng ra còn 37 · 0,8 = 29,6 Wh. Ở 5 V, đó là 29,6 / 5 = 5,92 Ah. Vì thế nhiều cục sạc ghi thêm một số mAh nhỏ hơn cho cổng ra.', 'The cell holds 3.7 · 10 = 37 Wh. The output gets 37 · 0.8 = 29.6 Wh. At 5 V that is 29.6 / 5 = 5.92 Ah. This is why many banks also print a smaller mAh for the output.')
           },
           {
             id: 'p9pb-a4',
             type: 'open',
             kind: 'real-world',
-            prompt: q(
-              'Trước khi ra sân bay, em hãy nêu quy trình 3 bước kiểm tra một cục sạc dự phòng để chắc chắn hợp lệ và an toàn theo quy định hiện hành.',
-              'Before heading to the airport, outline a 3-step checklist to verify a power bank is compliant and safe under current rules.'
-            ),
+            prompt: q('Mai nhà con bay. Con viết ba bước để kiểm tra một cục sạc dự phòng trước khi cho vào túi.', 'Your family flies tomorrow. Write three steps for checking a power bank before you pack it.'),
             points: [
-              q('Đọc nhãn Wh rõ ràng; nếu chỉ có V và mAh thì tính W = U · Q / 1 000', 'Read clear Wh label; if only V and mAh appear, compute W = U · Q / 1,000'),
-              q('So sánh ngưỡng: ≤ 100 Wh xách tay, 100–160 Wh xin hãng (tối đa 2), > 160 Wh cấm', 'Check limits: ≤ 100 Wh carry-on, 100–160 Wh approval (max 2), > 160 Wh banned'),
-              q('Chỉ mang xách tay, bọc riêng chống đoản mạch, đặt dễ thấy và không dùng trên bay', 'Carry-on only, protect terminals, keep visible, and do not use during flight')
+              q('Nhìn vỏ: không phồng, móp, nứt; nhãn còn đọc được', 'Look at the case: not swollen, dented or cracked; label readable'),
+              q('Tìm số Wh trên nhãn, hoặc tính từ số V và mAh, rồi so với 100 Wh', 'Find the Wh on the label, or work it out from V and mAh, then compare with 100 Wh'),
+              q('Xách tay tối đa 2 cục, bọc riêng, không dùng khi bay', 'Carry on at most 2, packed separately, not used in flight')
             ],
             model: q(
-              'Bước 1: Kiểm tra nhãn vỏ còn rõ Wh (hoặc tính W = U · Q / 1 000) và vỏ không phồng nứt. Bước 2: Đối chiếu bất phương trình (≤ 100 Wh xách tay, 100–160 Wh xin hãng, > 160 Wh cấm). Bước 3: Mang tối đa 2 cục trong hành lý xách tay, để nơi dễ quan sát và không dùng trên máy bay.',
-              'Step 1: Confirm clear Wh markings (or compute W = U · Q / 1,000) and an undamaged casing. Step 2: Check limits (≤ 100 Wh carry-on, 100–160 Wh airline approval, > 160 Wh banned). Step 3: Pack at most 2 in carry-on, keep visible, and do not use in flight.'
+              'Bước 1, con xem vỏ có phồng, móp, nứt không và nhãn còn rõ không. Bước 2, con đọc số Wh, hoặc lấy số V nhân số mAh rồi chia 1 000, xem có quá 100 Wh không. Bước 3, con bọc riêng từng cục, để trong hành lý xách tay, tối đa 2 cục, rồi xem lại quy định của hãng.',
+              'Step 1: check that the case is not swollen, dented or cracked and that the label is clear. Step 2: read the Wh, or multiply V by mAh and divide by 1,000, and see if it is over 100 Wh. Step 3: pack each bank separately in carry-on, at most 2, and check the airline’s rules again.'
             ),
-            explain: q('Kiểm tra đủ nhãn năng lượng, bất phương trình ngưỡng Wh và quy tắc xách tay theo Chỉ thị 3557/CT-CHK.', 'Verify energy markings, Wh thresholds, and carry-on safety rules under Directive 3557/CT-CHK.')
+            explain: q('Ba bước trả lời ba câu hỏi: cục sạc còn lành không, chứa bao nhiêu năng lượng, và mang thế nào.', 'The three steps answer three questions: is the bank undamaged, how much energy does it hold, and how should it travel?')
           }
         ],
         mission: q(
-          'Tìm một cục sạc dự phòng ở nhà, đọc thông số V, mAh, Wh in trên thân máy rồi tự nhân U · Q / 1 000 xem có khớp con số Wh nhà sản xuất ghi không.',
-          'Check a power bank at home: read its printed V, mAh, and Wh ratings, then compute U · Q / 1,000 to verify it matches the printed Wh.'
+          'Tìm một cục sạc dự phòng ở nhà, chỉ đọc nhãn, đừng cạy vỏ. Con nhân số V của lõi với số mAh, chia 1 000 rồi so với số Wh in trên vỏ.',
+          'Find a power bank at home. Just read the label; do not open the case. Multiply the cell voltage by the mAh, divide by 1,000 and compare with the printed Wh.'
         )
       },
       review: {
         cards: [
-          { id: 'p9pb-r1', front: q('Công thức đổi từ mAh sang Wh?', 'Formula to convert mAh to Wh?'), back: q('W (Wh) = U (V) · Q (mAh) / 1 000 (suy từ W = U · I · t).', 'W (Wh) = U (V) · Q (mAh) / 1,000 (from W = U · I · t).') },
-          { id: 'p9pb-r2', front: q('Ba ngưỡng năng lượng pin lithium khi đi máy bay (IATA DGR 2026, ấn bản 67)?', 'Three lithium battery flight thresholds (IATA DGR 2026, 67th ed.)?'), back: q('≤ 100 Wh xách tay; > 100 đến ≤ 160 Wh cần hãng bay chấp thuận (tối đa 2); > 160 Wh cấm.', '≤ 100 Wh carry-on; > 100 to ≤ 160 Wh needs airline approval (max 2); > 160 Wh banned.') },
-          { id: 'p9pb-r3', front: q('Quy định mới tại Việt Nam theo Chỉ thị 3557/CT-CHK (từ 01/07/2026)?', 'Vietnam rule under Directive 3557/CT-CHK (from 01/07/2026)?'), back: q('Tối đa 2 cục, chỉ mang hành lý xách tay, đặt nơi dễ quan sát và không dùng sạc thiết bị trên máy bay.', 'Max 2 packs, carry-on only, kept in plain sight, and no charging devices during flight.') },
-          { id: 'p9pb-r4', front: q('Vì sao cục sạc bị trầy mất dòng V và Wh có thể bị từ chối ở sân bay?', 'Why can a pack with scratched-off V and Wh be refused at security?'), back: q('Nhãn chỉ cung cấp phần đọc được; thiếu V và Wh thì không đủ căn cứ tính năng lượng Wh.', 'Labels only prove what is legible; without V and Wh, energy cannot be verified.') },
-          { id: 'p9pb-r5', front: q('Với pin lõi 3,7 V, dung lượng tối đa để W ≤ 100 Wh gần bằng bao nhiêu?', 'For a 3.7 V cell, roughly what max mAh satisfies W ≤ 100 Wh?'), back: q('Q ≤ 100 / 0,0037 ≈ 27 027 mAh (thực tế thường chọn tối đa 27 000 mAh).', 'Q ≤ 100 / 0.0037 ≈ 27,027 mAh (in practice capped at 27,000 mAh).') }
+          { id: 'p9pb-r1', front: q('Đổi từ mAh sang Wh thế nào?', 'How do you turn mAh into Wh?'), back: q('W (Wh) = U (V) · Q (mAh) / 1 000, suy ra từ W = U·I·t.', 'W (Wh) = U (V) · Q (mAh) / 1,000, which comes from W = U·I·t.') },
+          { id: 'p9pb-r2', front: q('Ba mức Wh của sạc dự phòng khi đi máy bay ở Việt Nam (Chỉ thị 3557)?', 'The three Wh levels for power banks on flights in Vietnam (Directive 3557)?'), back: q('Đến 100 Wh thì tự mang. Trên 100 đến 160 Wh phải được hãng đồng ý. Trên 160 Wh không được mang. Theo IATA, từ 01/01/2027 cục trên 100 Wh cũng bị cấm.', 'Up to 100 Wh you may just take it. Above 100 up to 160 Wh the airline must agree. Above 160 Wh is not allowed. Under IATA rules, from 1 January 2027 banks above 100 Wh are banned too.') },
+          { id: 'p9pb-r3', front: q('Mang sạc dự phòng lên máy bay ở Việt Nam phải nhớ gì (Chỉ thị 3557)?', 'What must you remember when flying with power banks in Vietnam (Directive 3557)?'), back: q('Tối đa 2 cục, chỉ để hành lý xách tay, bọc riêng. Khi bay thì để chỗ dễ thấy, không dùng và không sạc lại.', 'At most 2, carry-on only, packed separately. In flight keep them in plain sight, do not use them and do not recharge them.') },
+          { id: 'p9pb-r4', front: q('Vì sao cục sạc mất cả số V lẫn số Wh trên nhãn có thể bị từ chối?', 'Why can a bank with neither V nor Wh on its label be refused?'), back: q('Chỉ có số mAh thì không tính được năng lượng, nên hãng không kiểm tra được mức Wh.', 'The mAh alone does not give the energy, so the airline cannot check the Wh.') },
+          { id: 'p9pb-r5', front: q('Pin 3,7 V thì nhiều nhất khoảng bao nhiêu mAh để không quá 100 Wh?', 'For a 3.7 V battery, about how many mAh at most to stay within 100 Wh?'), back: q('Q ≤ 100 000 / 3,7, tức là khoảng 27 000 mAh.', 'Q ≤ 100,000 / 3.7, that is about 27,000 mAh.') }
         ]
       }
     }

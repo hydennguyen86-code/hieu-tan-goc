@@ -1,149 +1,125 @@
+/* Lesson: m9-frequency — Tần số, tần số tương đối, ghép nhóm và biểu đồ (Toán 9, Chương VII).
+ * Nâng cấp v2: đối chiếu Chương trình GDPT 2018 môn Toán lớp 9 (bảng tần số, tần số tương đối, ghép nhóm; biểu đồ cột, quạt tròn, đoạn thẳng).
+ * Every data set here is invented for this lesson (the texts say "giả sử"). Every bar, slice and strip is drawn from the data below. */
 (function (root) {
   'use strict';
-  var KL = root.KL;
+  var KL = root.KL, S = KL.svg, card = S.card;
   var q = function (vi, en) { return { vi: vi, en: en }; };
   var search = function (term) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term); };
+  var INK = '#0f172a', LINE = '#475569', BLUE = '#1e3a8a', AMBER = '#92400e', GREEN = '#166534', RED = '#b91c1c';
+  var FILL = ['#bfdbfe', '#fed7aa', '#bbf7d0'], EDGE = ['#1d4ed8', '#c2410c', '#15803d'], TEXT = [BLUE, AMBER, GREEN];
 
-  var PAPER = '#f8fafc';
-  var INK = '#1e293b';
-  var MUTED = '#64748b';
-  var BLUE = '#2563eb';
-  var GREEN = '#16a34a';
-  var ORANGE = '#ea580c';
-  var RED = '#dc2626';
-  var PURPLE = '#7c3aed';
-  var GRID = '#e2e8f0';
+  function lab(x, y, vi, en, fill, size, anchor) { return S.t(x, y, vi, en, { size: size || 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, size, anchor) { return lab(x, y, s, s, fill, size, anchor); }
+  function r2(v) { return Math.round(v * 100) / 100; }
+  function rect(cls, x, y, w, h, fill, line) { return '<rect class="' + cls + '" x="' + r2(x) + '" y="' + r2(y) + '" width="' + r2(w) + '" height="' + r2(h) + '" fill="' + fill + '" stroke="' + line + '" stroke-width="2.5"/>'; }
+  function path(d, color, w) { return '<path d="' + d + '" fill="none" stroke="' + (color || LINE) + '" stroke-width="' + (w || 2.5) + '"/>'; }
+  function sum(a) { return a.reduce(function (s, v) { return s + v; }, 0); }
 
-  var FIG_HOOK = '<svg viewBox="0 0 360 205" width="100%">' +
-    '<rect width="360" height="205" rx="10" fill="' + PAPER + '"/>' +
-    '<rect x="24" y="54" width="144" height="86" rx="8" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>' +
-    '<rect x="192" y="54" width="144" height="86" rx="8" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>' +
-    '<circle cx="180" cy="97" r="22" fill="#fef2f2" stroke="' + RED + '" stroke-width="2.2"/>' +
-    '<text x="180" y="103" text-anchor="middle" font-size="16" font-weight="700" fill="' + RED + '">160</text>' +
-    '<text x="96" y="102" text-anchor="middle" font-size="16" font-weight="700" fill="' + BLUE + '">[150; 160)</text>' +
-    '<text x="264" y="102" text-anchor="middle" font-size="16" font-weight="700" fill="' + GREEN + '">[160; 170)</text>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="180" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="' + INK + '">Chiều cao 160 cm xếp vào nhóm nào?</text>' +
-    '<text class="en en-swap" x="180" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="' + INK + '">Which interval holds height 160 cm?</text>' +
-    '<text class="vi" x="180" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="' + ORANGE + '">Nửa khoảng [a; b): lấy a, không lấy b</text>' +
-    '<text class="en en-swap" x="180" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="' + ORANGE + '">Half-open [a; b): includes a, excludes b</text>' +
-    '</g></svg>';
+  /* Hook: numbers of cyclists, 7 units for 1 student. */
+  function wheel(x) { return '<circle cx="' + x + '" cy="186" r="17" fill="none" stroke="#475569" stroke-width="4"/>'; }
+  var picHook = card(lab(200, 32, 'Số bạn đi xe đạp', 'Students who cycle') +
+    rect('bar', 70, 215 - 18 * 7, 60, 18 * 7, FILL[0], EDGE[0]) + rect('bar', 270, 215 - 15 * 7, 60, 15 * 7, FILL[1], EDGE[1]) + path('M40,215 H360', INK) +
+    same(100, 79, '18', BLUE) + same(300, 100, '15', AMBER) + wheel(177) + wheel(225) + path('M177,186 L190,160 H214 L200,186 Z M225,186 L212,150 H222 M190,160 L187,150 M180,150 H194', '#475569', 4) +
+    lab(100, 243, '9A: 45 bạn', '9A: 45 students', BLUE) + lab(300, 243, '9B: 30 bạn', '9B: 30 students', AMBER), 280);
 
-  var FIG_CHAIN_1 = '<svg viewBox="0 0 360 190" width="100%">' +
-    '<rect width="360" height="190" rx="10" fill="' + PAPER + '"/>' +
-    '<rect x="20" y="22" width="152" height="142" rx="8" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="1.8"/>' +
-    '<rect x="188" y="22" width="152" height="142" rx="8" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="1.8"/>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="96" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="' + BLUE + '">Tần số (mᵢ)</text>' +
-    '<text class="en en-swap" x="96" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="' + BLUE + '">Frequency (mᵢ)</text>' +
-    '<text class="vi" x="96" y="92" text-anchor="middle" font-size="15" fill="' + INK + '">Số lần xuất hiện</text>' +
-    '<text class="en en-swap" x="96" y="92" text-anchor="middle" font-size="15" fill="' + INK + '">Number of times</text>' +
-    '<text class="vi" x="264" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="' + GREEN + '">Tần số tương đối</text>' +
-    '<text class="en en-swap" x="264" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="' + GREEN + '">Relative freq (fᵢ)</text>' +
-    '</g>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="96" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="' + BLUE + '">Tổng = N</text>' +
-    '<text class="en en-swap" x="96" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="' + BLUE + '">Total = N</text>' +
-    '<text class="vi" x="264" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="' + GREEN + '">Tổng = 100%</text>' +
-    '<text class="en en-swap" x="264" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="' + GREEN + '">Total = 100%</text>' +
-    '</g>' +
-    '<text x="264" y="96" text-anchor="middle" font-size="16" font-weight="700" fill="' + GREEN + '">fᵢ = (mᵢ / N) · 100%</text>' +
-    '</svg>';
+  /* Breakfast of 20 students. */
+  var FOOD = [12, 5, 3], FOODS = [['phở', 'noodles'], ['xôi', 'sticky rice'], ['bánh mì', 'bread']];
+  var picCount = card(FOOD.map(function (m, k) {
+    var x = 80 + 120 * k, s = '';
+    for (var i = 0; i < m; i++) s += '<circle class="dot' + k + '" cx="' + x + '" cy="' + (200 - 13 * i) + '" r="6" fill="' + FILL[k] + '" stroke="' + EDGE[k] + '" stroke-width="2"/>';
+    return s + same(x, 200 - 13 * m - 4, 'm = ' + m, TEXT[k]) + lab(x, 238, FOODS[k][0], FOODS[k][1], TEXT[k]);
+  }).join('') + path('M20,211 H380', INK), 274);
 
-  var FIG_CHAIN_2 = '<svg viewBox="0 0 360 190" width="100%">' +
-    '<rect width="360" height="190" rx="10" fill="' + PAPER + '"/>' +
-    '<line x1="36" y1="106" x2="324" y2="106" stroke="' + INK + '" stroke-width="2.5"/>' +
-    '<circle cx="80" cy="106" r="7" fill="' + BLUE + '"/>' +
-    '<circle cx="180" cy="106" r="7" fill="#fff" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-    '<circle cx="180" cy="106" r="4" fill="' + GREEN + '"/>' +
-    '<circle cx="280" cy="106" r="7" fill="#fff" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-    '<text x="80" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">10</text>' +
-    '<text x="180" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="' + RED + '">15</text>' +
-    '<text x="280" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">20</text>' +
-    '<text x="130" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="' + BLUE + '">[10; 15)</text>' +
-    '<text x="230" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="' + GREEN + '">[15; 20)</text>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="180" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="' + INK + '">Quy ước ghép nhóm [aᵢ; aᵢ₊₁)</text>' +
-    '<text class="en en-swap" x="180" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="' + INK + '">Half-open grouping [aᵢ; aᵢ₊₁)</text>' +
-    '<text class="vi" x="180" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="' + RED + '">15 thuộc [15; 20), không thuộc [10; 15)</text>' +
-    '<text class="en en-swap" x="180" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="' + RED + '">15 belongs to [15; 20), not [10; 15)</text>' +
-    '</g></svg>';
+  /* A strip of 20 equal cells. */
+  var picStrip = (function () {
+    var s = '', at = 0;
+    FOOD.forEach(function (m, k) {
+      for (var i = 0; i < m; i++) s += '<rect class="cell' + k + '" x="' + (30 + 17 * (at + i)) + '" y="56" width="17" height="44" fill="' + FILL[k] + '" stroke="' + EDGE[k] + '" stroke-width="1.5"/>';
+      var mid = 30 + 17 * (at + m / 2);
+      s += same(mid, 42, m + '/20', TEXT[k]) + same(mid, 132, m * 5 + '%', TEXT[k]);
+      at += m;
+    });
+    return card(s + path('M30,146 V160 H370 V146', INK) + same(200, 190, '100%'), 206);
+  })();
 
-  var FIG_CHAIN_3 = '<svg viewBox="0 0 360 210" width="100%">' +
-    '<rect width="360" height="210" rx="10" fill="' + PAPER + '"/>' +
-    '<line x1="46" y1="168" x2="334" y2="168" stroke="' + INK + '" stroke-width="1.6"/>' +
-    '<line x1="46" y1="168" x2="46" y2="38" stroke="' + INK + '" stroke-width="1.6"/>' +
-    '<rect x="64" y="118" width="60" height="50" fill="#bfdbfe" stroke="' + BLUE + '" stroke-width="1.5"/>' +
-    '<rect x="124" y="78" width="60" height="90" fill="#bfdbfe" stroke="' + BLUE + '" stroke-width="1.5"/>' +
-    '<rect x="184" y="78" width="60" height="90" fill="#bfdbfe" stroke="' + BLUE + '" stroke-width="1.5"/>' +
-    '<rect x="244" y="118" width="60" height="50" fill="#bfdbfe" stroke="' + BLUE + '" stroke-width="1.5"/>' +
-    '<polyline fill="none" stroke="' + ORANGE + '" stroke-width="3" points="94,118 154,78 214,78 274,118"/>' +
-    '<circle cx="94" cy="118" r="4.5" fill="' + ORANGE + '"/>' +
-    '<circle cx="154" cy="78" r="4.5" fill="' + ORANGE + '"/>' +
-    '<circle cx="214" cy="78" r="4.5" fill="' + ORANGE + '"/>' +
-    '<circle cx="274" cy="118" r="4.5" fill="' + ORANGE + '"/>' +
-    '<text x="94" y="190" text-anchor="middle" font-size="15" fill="' + INK + '">12,5</text>' +
-    '<text x="154" y="190" text-anchor="middle" font-size="15" fill="' + INK + '">17,5</text>' +
-    '<text x="214" y="190" text-anchor="middle" font-size="15" fill="' + INK + '">22,5</text>' +
-    '<text x="274" y="190" text-anchor="middle" font-size="15" fill="' + INK + '">27,5</text>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="188" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">Cột ghép nhóm &amp; đoạn thẳng qua giá trị đại diện</text>' +
-    '<text class="en en-swap" x="188" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">Histogram &amp; polygon via interval midpoints</text>' +
-    '</g></svg>';
+  /* Pie chart: each angle is 360° · f, clockwise from 12 o'clock. */
+  var picPie = (function () {
+    var cx = 200, cy = 126, R = 88, a = 0, s = '';
+    FOOD.forEach(function (m, k) {
+      var f = m / 20, b = a + 360 * f, p = S.onCircle(cx, cy, R, a), z = S.onCircle(cx, cy, R, b), mid = S.onCircle(cx, cy, k === 2 ? R + 32 : 54, (a + b) / 2);
+      s += '<path class="slice" d="M' + cx + ',' + cy + ' L' + p.x + ',' + p.y + ' A' + R + ',' + R + ' 0 ' + (b - a > 180 ? 1 : 0) + ' 1 ' + z.x + ',' + z.y + ' Z" fill="' + FILL[k] + '" stroke="' + EDGE[k] + '" stroke-width="2.5"/>' +
+        same(mid.x, r2(mid.y + 8), f * 100 + '%', TEXT[k]);
+      a = b;
+    });
+    return card(s + same(200, 248, '360° · 25% = 90°', AMBER), 264);
+  })();
 
-  var FIG_CONNECT = '<svg viewBox="0 0 360 190" width="100%">' +
-    '<rect width="360" height="190" rx="10" fill="' + PAPER + '"/>' +
-    '<rect x="16" y="24" width="152" height="140" rx="8" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="1.8"/>' +
-    '<rect x="192" y="24" width="152" height="140" rx="8" fill="#f5f3ff" stroke="' + PURPLE + '" stroke-width="1.8"/>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="92" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="' + BLUE + '">Lớp 8: Rời rạc</text>' +
-    '<text class="en en-swap" x="92" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="' + BLUE + '">Gr 8: Discrete</text>' +
-    '<text class="vi" x="268" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="' + PURPLE + '">Lớp 9: Ghép nhóm</text>' +
-    '<text class="en en-swap" x="268" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="' + PURPLE + '">Gr 9: Grouped</text>' +
-    '<text class="vi" x="92" y="96" text-anchor="middle" font-size="15" fill="' + INK + '">Ít giá trị khác nhau</text>' +
-    '<text class="en en-swap" x="92" y="96" text-anchor="middle" font-size="15" fill="' + INK + '">Few distinct values</text>' +
-    '<text class="vi" x="268" y="96" text-anchor="middle" font-size="15" fill="' + INK + '">Nhiều số đo liên tục</text>' +
-    '<text class="en en-swap" x="268" y="96" text-anchor="middle" font-size="15" fill="' + INK + '">Many continuous data</text>' +
-    '<text class="vi" x="92" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="' + BLUE + '">Cột rời nhau</text>' +
-    '<text class="en en-swap" x="92" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="' + BLUE + '">Separated bars</text>' +
-    '<text class="vi" x="268" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="' + PURPLE + '">Cột liền kề [a; b)</text>' +
-    '<text class="en en-swap" x="268" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="' + PURPLE + '">Adjacent bars [a; b)</text>' +
-    '</g></svg>';
+  /* A plant exactly on the edge of two groups, 40 units for 1 cm. */
+  var picEdge = card(rect('left', 40, 72, 160, 54, FILL[0], EDGE[0]) + rect('right', 200, 72, 160, 54, FILL[1], EDGE[1]) + same(120, 107, '[8; 12)', BLUE) + same(280, 107, '[12; 16)', AMBER) +
+    '<circle cx="200" cy="38" r="9" fill="#15803d"/>' + same(180, 46, '12 cm', GREEN, 23, 'end') + S.arrow(215, 38, 262, 62, '#c2410c', 4) +
+    [8, 12, 16].map(function (v) { return same(40 + 40 * (v - 8), 156, String(v)); }).join(''), 172);
 
-  var FIG_APPLY = '<svg viewBox="0 0 360 210" width="100%">' +
-    '<rect width="360" height="210" rx="10" fill="' + PAPER + '"/>' +
-    '<line x1="46" y1="166" x2="334" y2="166" stroke="' + INK + '" stroke-width="1.6"/>' +
-    '<line x1="46" y1="166" x2="46" y2="40" stroke="' + INK + '" stroke-width="1.6"/>' +
-    '<rect x="64" y="126" width="60" height="40" fill="' + BLUE + '" opacity="0.85"/>' +
-    '<rect x="124" y="76" width="60" height="90" fill="' + GREEN + '" opacity="0.85"/>' +
-    '<rect x="184" y="96" width="60" height="70" fill="' + ORANGE + '" opacity="0.85"/>' +
-    '<rect x="244" y="146" width="60" height="20" fill="' + PURPLE + '" opacity="0.85"/>' +
-    '<text x="94" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="' + BLUE + '">20%</text>' +
-    '<text x="154" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="' + GREEN + '">45%</text>' +
-    '<text x="214" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="' + ORANGE + '">25%</text>' +
-    '<text x="274" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="' + PURPLE + '">10%</text>' +
-    '<text x="94" y="188" text-anchor="middle" font-size="15" fill="' + INK + '">[4;6)</text>' +
-    '<text x="154" y="188" text-anchor="middle" font-size="15" fill="' + INK + '">[6;8)</text>' +
-    '<text x="214" y="188" text-anchor="middle" font-size="15" fill="' + INK + '">[8;10)</text>' +
-    '<text x="274" y="188" text-anchor="middle" font-size="15" fill="' + INK + '">[10;12)</text>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="188" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">Thời gian tự học/tuần của 40 học sinh (giờ)</text>' +
-    '<text class="en en-swap" x="188" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">Weekly self-study hours of 40 students</text>' +
-    '</g></svg>';
+  /* Heights of 20 bean plants, groups 4 cm wide. */
+  var PLANT = { from: 8, width: 4, m: [3, 8, 6, 3] };
+  var picTable = (function () {
+    var s = '', y = 70;
+    s += lab(92, 34, 'Cao (cm)', 'Height (cm)') + same(230, 44, 'm') + same(325, 44, 'f') + path('M16,' + y + ' H384', INK);
+    PLANT.m.forEach(function (m, i) {
+      var a = PLANT.from + i * PLANT.width;
+      s += same(92, y + 27, '[' + a + '; ' + (a + PLANT.width) + ')', BLUE) + same(230, y + 27, String(m)) + same(325, y + 27, m * 5 + '%', AMBER);
+      y += 38; s += path('M16,' + y + ' H384', '#94a3b8', 1.5);
+    });
+    return card(s + lab(92, y + 26, 'Tổng', 'Total') + same(230, y + 32, String(sum(PLANT.m))) + same(325, y + 32, sum(PLANT.m) * 5 + '%', AMBER) + path('M168,16 V' + (y + 54) + ' M278,16 V' + (y + 54), '#94a3b8', 1.5), y + 66);
+  })();
+
+  /** Touching columns: x0 left end, u units for 1 on the axis, h units for 1%. */
+  function columns(o) {
+    var s = '', w = o.width * o.u;
+    o.f.forEach(function (f, i) {
+      s += rect('bar', o.x0 + i * w, o.base - f * o.h, w, f * o.h, o.pale ? '#e0f2fe' : FILL[i % 2], o.pale ? '#7dd3fc' : EDGE[i % 2]);
+      if (!o.pale) s += same(r2(o.x0 + (i + 0.5) * w), r2(o.base - f * o.h - 10), f + '%', TEXT[i % 2]);
+    });
+    s += path('M' + (o.x0 - 14) + ',' + o.base + ' H' + (o.x0 + o.f.length * w + 14), INK);
+    if (!o.pale) for (var i = 0; i <= o.f.length; i++) s += same(o.x0 + i * w, o.base + 28, String(o.from + i * o.width));
+    return s;
+  }
+  var PF = PLANT.m.map(function (m) { return m * 100 / 20; });
+  var picColumns = card(columns({ x0: 56, u: 18, width: 4, from: 8, f: PF, h: 3, base: 166 }) + lab(200, 224, 'Chiều cao (cm)', 'Height (cm)'), 260);
+  var picPolygon = (function () {
+    var p = PF.map(function (f, i) { return [56 + 72 * i + 36, 146 - 3 * f]; });
+    return card(columns({ x0: 56, u: 18, width: 4, from: 8, f: PF, h: 3, base: 146, pale: true }) + '<polyline class="poly" points="' + p.map(function (v) { return v.join(','); }).join(' ') + '" fill="none" stroke="#b91c1c" stroke-width="4"/>' +
+      p.map(function (v, i) { return '<circle class="pt" cx="' + v[0] + '" cy="' + v[1] + '" r="6.5" fill="#b91c1c"/>' + same(v[0], 174, String(10 + 4 * i), RED); }).join('') + same(200, 216, '(8 + 12) : 2 = 10', RED), 234);
+  })();
+
+  /* p2: ways of going to school, 25 students; the last share is wrong on purpose. */
+  var picP2 = (function () {
+    var rows = [['Đi bộ', 'Walking', 5, 20], ['Xe đạp', 'Bike', 10, 40], ['Xe buýt', 'Bus', 6, 24], ['Người nhà chở', 'Family ride', 4, 18]], s = same(248, 34, 'm') + same(334, 34, 'f'), y = 46;
+    rows.forEach(function (r) {
+      s += path('M12,' + y + ' H388', '#94a3b8', 1.5) + lab(108, y + 24, r[0], r[1], INK, 22) + same(248, y + 34, String(r[2])) + same(334, y + 34, r[3] + '%', AMBER);
+      y += 56;
+    });
+    return card(s + path('M208,12 V' + (y - 4) + ' M286,12 V' + (y - 4), '#94a3b8', 1.5), y + 4);
+  })();
+
+  /* p5: the same four heights, with gaps and without. */
+  var picP5 = card([50, 110, 80, 40].map(function (h, i) { return rect('gap', 24 + 40 * i, 150 - h, 26, h, FILL[0], EDGE[0]) + rect('touch', 220 + 40 * i, 150 - h, 40, h, FILL[1], EDGE[1]); }).join('') +
+    path('M14,150 H190 M210,150 H390', INK) + same(97, 182, 'A', BLUE) + same(300, 182, 'B', AMBER), 198);
+
+  /* Apply: travel times of 50 students, groups 10 minutes wide. */
+  var picApply = card(columns({ x0: 44, u: 7.8, width: 10, from: 0, f: [24, 36, 28, 12], h: 3.6, base: 176 }) + lab(200, 234, 'Thời gian (phút)', 'Time (minutes)'), 270);
 
   KL.registerLesson({
     id: 'm9-frequency',
-    version: 1,
+    version: 2,
     minutes: 30,
-    summary: q(
-      'Làm sao tóm tắt hàng chục số liệu đo thực tế bằng bảng tần số tương đối và biểu đồ ghép nhóm?',
-      'How do you summarize dozens of measurements using relative frequency tables and grouped charts?'
-    ),
+    summary: q('18 bạn đi xe đạp có chắc là nhiều hơn 15 bạn không? Con đếm, đổi ra phần trăm, chia nhóm rồi vẽ biểu đồ để so cho đúng.', 'Are 18 cyclists always more than 15? Count, turn counts into percentages, group the data and draw charts to compare fairly.'),
     terms: [
-      { vi: 'Tần số (mᵢ)', en: 'Frequency (mᵢ)', note: q('Số lần một giá trị hoặc nhóm giá trị xuất hiện trong mẫu số liệu cỡ N.', 'Number of times a value or interval appears in a dataset of size N.') },
-      { vi: 'Tần số tương đối (fᵢ)', en: 'Relative frequency (fᵢ)', note: q('Tỉ số phần trăm fᵢ = (mᵢ / N) · 100%; tổng tất cả fᵢ luôn bằng 100%.', 'Percentage fᵢ = (mᵢ / N) · 100%; all fᵢ always sum to 100%.') },
-      { vi: 'Nhóm nửa khoảng [a; b)', en: 'Half-open interval [a; b)', note: q('Gồm các số x thỏa mãn a ≤ x < b: lấy đầu mút trái a, không lấy đầu mút phải b.', 'Contains values a ≤ x < b: includes left endpoint a, excludes right endpoint b.') },
-      { vi: 'Giá trị đại diện', en: 'Interval midpoint', note: q('Trung bình cộng hai đầu mút xᵢ = (a + b) / 2, dùng để vẽ biểu đồ đoạn thẳng.', 'Average of endpoints xᵢ = (a + b) / 2, used to plot frequency polygons.') }
+      { vi: 'Tần số (m)', en: 'Frequency (m)', note: q('Số lần một giá trị xuất hiện trong mẫu số liệu.', 'How many times a value appears in the data.') },
+      { vi: 'Cỡ mẫu (n)', en: 'Sample size (n)', note: q('Số lượng số liệu trong mẫu, bằng tổng các tần số.', 'How many data values there are; the sum of all frequencies.') },
+      { vi: 'Tần số tương đối (f)', en: 'Relative frequency (f)', note: q('Tần số chia cho cỡ mẫu, viết thành phần trăm: f = m : n · 100%.', 'Frequency divided by sample size, as a percentage: f = m : n · 100%.') },
+      { vi: 'Nhóm [a; b)', en: 'Group [a; b)', note: q('Gồm các số x với a ≤ x < b: có lấy a, không lấy b.', 'All x with a ≤ x < b: a is in, b is not.') },
+      { vi: 'Giá trị đại diện', en: 'Midpoint of a group', note: q('Số ở chính giữa nhóm: (a + b) : 2.', 'The number in the middle of the group: (a + b) : 2.') }
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-17', title: { vi: 'Bảng và biểu đồ tần số', en: 'Frequency tables and charts' }, url: 'https://www.youtube.com/watch?v=_lfh_SoX8H4' },
@@ -154,228 +130,210 @@
     ],
     steps: {
       hook: {
-        scenario: q('Khi thống kê chiều cao 40 học sinh lớp 9, thầy giáo chia các nhóm [150; 160) và [160; 170) (đơn vị cm).', 'When recording heights of 40 ninth-graders, the teacher creates intervals [150; 160) and [160; 170) cm.'),
-        figure: { svg: FIG_HOOK, alt: q('Số đo 160 cm nằm ở ranh giới giữa hai nhóm [150; 160) và [160; 170)', 'Height 160 cm at the boundary between [150; 160) and [160; 170)') },
-        text: q('Bạn Nam cao đúng 160 cm — nằm ngay tại ranh giới giữa hai nhóm.', 'Nam is exactly 160 cm tall — right on the boundary between the two groups.'),
-        prompt: q('Theo quy ước nửa khoảng [a; b), chiều cao 160 cm của Nam được xếp vào nhóm nào?', 'Under the half-open [a; b) convention, which interval includes Nam’s 160 cm height?'),
+        scenario: q('Giả sử lớp 9A có 45 bạn, trong đó 18 bạn đi xe đạp đến trường. Lớp 9B có 30 bạn, trong đó 15 bạn đi xe đạp.', 'Suppose class 9A has 45 students and 18 of them cycle to school. Class 9B has 30 students and 15 of them cycle.'),
+        figure: { svg: picHook, alt: q('Hai cột: lớp 9A có 18 bạn đi xe đạp trong 45 bạn, lớp 9B có 15 bạn trong 30 bạn.', 'Two bars: 18 cyclists out of 45 in class 9A, 15 out of 30 in class 9B.') },
+        prompt: q('Ở lớp nào, đi xe đạp phổ biến hơn?', 'In which class is cycling more common?'),
         options: [
-          { text: q('Chỉ xếp vào nhóm [160; 170).', 'Only into [160; 170).') },
-          { text: q('Xếp vào cả hai nhóm [150; 160) và [160; 170) để không bỏ sót.', 'Into both [150; 160) and [160; 170) so nothing is missed.') },
-          { text: q('Chỉ xếp vào nhóm [150; 160) vì 160 đứng ở cuối nhóm đầu.', 'Only into [150; 160) since 160 ends the first group.') }
+          { text: q('Ở lớp 9B', 'In class 9B') },
+          { text: q('Ở lớp 9A', 'In class 9A') },
+          { text: q('Hai lớp như nhau', 'The same in both') }
         ],
         answer: 0,
-        reveal: q('Chính xác! Dấu ngoặc vuông "[" lấy đầu mút trái 160, còn ngoặc tròn ")" không lấy 160 ở nhóm trước — nhờ đó không bao giờ bị đếm trùng!', 'Spot on! Square bracket "[" includes 160 while parenthesis ")" excludes it from the previous bin — preventing double counting!')
+        reveal: q('Lớp 9A đông hơn nên số 18 chưa nói hết. 18 trong 45 bạn là 40%, còn 15 trong 30 bạn là 50%. Vậy ở lớp 9B đi xe đạp phổ biến hơn. Muốn so hai lớp khác sĩ số, con phải so phần trăm.', 'Class 9A is bigger, so 18 does not tell the whole story. 18 out of 45 is 40%, while 15 out of 30 is 50%. Cycling is more common in 9B. To compare classes of different sizes, compare percentages.')
       },
       explore: {
-        intro: q('Thay đổi độ rộng nhóm (4, 5 hoặc 10 phút) cho cùng bộ 20 số liệu thời gian làm bài để xem bảng và biểu đồ thay đổi ra sao.', 'Switch bin widths (4, 5, or 10 minutes) for the same 20 study-time values to see how the table and chart update.'),
+        intro: q('**Đếm vào nhóm:** gõ số lượng rồi mới kiểm tra. **Đoán biểu đồ:** chọn câu trả lời, hình mới đổi. Mỗi câu chỉ tính lần trả lời đầu tiên.', '**Count into groups:** type how many, then check. **Predict the chart:** choose an answer, then the picture changes. Only your first answer to each one counts.'),
         widget: 'm9-frequency/group-data',
         tasks: [
-          { id: 'try-width-4', auto: true, text: q('Chọn độ rộng nhóm 4 phút để xem số nhóm tăng thành 5 và kiểm tra tổng vẫn là 100%.', 'Select width 4 min to see 5 bins and verify the total stays 100%.') },
-          { id: 'try-width-10', auto: true, text: q('Chọn độ rộng nhóm 10 phút để thấy hai nhóm lớn [10; 20) và [20; 30).', 'Select width 10 min to compare the two wide bins [10; 20) and [20; 30).') }
+          { id: 'try-width-4', auto: true, text: q('Mở Đếm vào nhóm. Gõ đúng số lượng ngay lần đầu ở 3 nhóm khác nhau, mỗi nhóm rộng 4 phút.', 'Open Count into groups. Type the right number the first time for 3 different groups, each 4 minutes wide.') },
+          { id: 'try-width-10', auto: true, text: q('Mở Đoán biểu đồ. Đoán đúng ngay lần đầu 4 câu khác nhau, trong đó có câu đổi sang nhóm rộng 10 phút.', 'Open Predict the chart. Get 4 different questions right the first time; some of them change to groups 10 minutes wide.') }
         ]
       },
       why: {
         blocks: [
           {
             type: 'chain',
-            title: q('Từ số liệu thô đến biểu đồ tần số tương đối ghép nhóm', 'From raw data to grouped relative frequency charts'),
+            title: q('Từ số lần đến phần trăm', 'From counts to percentages'),
             items: [
-              { svg: FIG_CHAIN_1, alt: q('So sánh tần số mᵢ và tần số tương đối fᵢ = mᵢ/N × 100%', 'Comparing frequency mᵢ and relative frequency fᵢ'), text: q('Tần số mᵢ là số lần xuất hiện; tần số tương đối fᵢ = (mᵢ / N) · 100% có tổng bằng 100%.', 'Frequency mᵢ counts occurrences; relative frequency fᵢ = (mᵢ/N)·100% sums to 100%.') },
-              { svg: FIG_CHAIN_2, alt: q('Quy ước nửa khoảng [10; 15) và [15; 20) không đếm trùng biên', 'Half-open intervals [10; 15) and [15; 20) prevent double counting'), text: q('Khi số liệu trải rộng, ghép thành các nửa khoảng [aᵢ; aᵢ₊₁) gồm aᵢ ≤ x < aᵢ₊₁.', 'For spread-out data, group into half-open intervals [aᵢ; aᵢ₊₁) with aᵢ ≤ x < aᵢ₊₁.') },
-              { svg: FIG_CHAIN_3, alt: q('Biểu đồ cột ghép nhóm và biểu đồ đoạn thẳng qua giá trị đại diện', 'Grouped histogram and line polygon through midpoints'), text: q('Biểu đồ cột vẽ các cột liền kề; biểu đồ đoạn thẳng nối giá trị đại diện xᵢ = (a + b)/2.', 'Histograms use adjacent bars; line polygons connect interval midpoints xᵢ = (a+b)/2.') }
+              { svg: picCount, alt: q('Mỗi chấm là một bạn: 12 bạn ăn phở, 5 bạn ăn xôi, 3 bạn ăn bánh mì.', 'One dot for each student: 12 had noodles, 5 sticky rice, 3 bread.'), text: q('Giả sử 20 bạn kể món ăn sáng. Mỗi món được kể mấy lần, đó là tần số m của món ấy.', 'Suppose 20 students name their breakfast. How many times a dish is named is its frequency m.') },
+              { svg: picStrip, alt: q('Dải 20 ô bằng nhau: 12 ô là 60%, 5 ô là 25%, 3 ô là 15%.', 'A strip of 20 equal cells: 12 cells are 60%, 5 are 25%, 3 are 15%.'), text: q('Chia dải 100% cho n = 20 bạn. Phần của mỗi món là tần số tương đối f = m : n · 100%.', 'Share a 100% strip among n = 20 students. Each dish gets its relative frequency f = m : n · 100%.') },
+              { svg: picPie, alt: q('Hình quạt tròn: ba phần 60%, 25% và 15%; phần 25% là góc vuông.', 'A pie chart with parts of 60%, 25% and 15%; the 25% part is a right angle.'), text: q('Cuộn dải ấy thành hình tròn: 100% là 360°, nên mỗi quạt có số đo 360° · f.', 'Roll the strip into a circle: 100% is 360°, so each slice measures 360° · f.') }
             ]
           },
-          {
-            type: 'callout',
-            kind: 'warning',
-            text: q('Hai lỗi hay mất điểm nhất: (1) đếm trùng giá trị biên vào cả hai nhóm liền kề làm tổng tần số lớn hơn N; (2) cộng các tần số tương đối không ra 100%.', 'Two classic pitfalls: (1) double-counting boundary values into two adjacent bins so total > N; (2) relative frequencies not summing to 100%.')
-          },
-          {
-            type: 'callout',
-            kind: 'tip',
-            text: q('Khi so sánh hai lớp có sĩ số khác nhau (ví dụ 35 bạn và 50 bạn), hãy dùng tần số tương đối (%) thay vì tần số đếm để so sánh công bằng.', 'When comparing two groups of different sizes (e.g., 35 vs 50 students), use relative frequency (%) for a fair comparison.')
-          },
+          { type: 'callout', kind: 'myth', text: q('Tần số 8 không có nghĩa là 8%. Chỉ khi có đúng 100 số liệu thì hai số ấy mới trùng nhau.', 'A frequency of 8 does not mean 8%. The two match only when there are exactly 100 data values.') },
           {
             type: 'check',
             question: {
-              id: 'm9fq-chk-1',
-              type: 'mcq',
-              kind: 'predict',
-              prompt: q('Trong một khảo sát gồm N = 50 học sinh, có 15 học sinh chọn môn Bóng đá. Tần số tương đối của giá trị này là bao nhiêu?', 'In a survey of N = 50 students, 15 chose Soccer. What is its relative frequency?'),
+              id: 'm9fq-chk-1', type: 'mcq', kind: 'predict',
+              prompt: q('Giả sử mỗi bạn trong lớp chọn một môn: đá cầu 14 bạn, bơi 12, cầu lông 8, cờ vua 6. Tần số tương đối của đá cầu là bao nhiêu?', 'Suppose each student in a class picks one sport: shuttlecock kicking 14, swimming 12, badminton 8, chess 6. What is the relative frequency of shuttlecock kicking?'),
               options: [
-                { text: q('15% vì tần số đếm bằng 15 học sinh.', '15% because the count is 15 students.'), feedback: q('15 mới là tần số mᵢ; cần chia cho tổng N = 50 rồi nhân 100%.', '15 is only the count mᵢ; divide by N = 50 and multiply by 100%.') },
-                { text: q('30%.', '30%.'), correct: true, feedback: q('Chuẩn xác! f = (15 / 50) · 100% = 30%.', 'Exact! f = (15 / 50) · 100% = 30%.') },
-                { text: q('35% vì lấy 50 trừ 15.', '35% by subtracting 15 from 50.'), feedback: q('50 − 15 = 35 là số học sinh không chọn Bóng đá, không phải phần trăm.', '50 − 15 = 35 is the remaining count, not a percentage.') },
-                { text: q('0,3% vì quên nhân thêm 100 khi đổi ra phần trăm.', '0.3% by forgetting to multiply by 100.'), feedback: q('15 / 50 = 0,3 = 30%, không phải 0,3%.', '15 / 50 = 0.3 = 30%, not 0.3%.') }
+                { text: q('14%', '14%'), feedback: q('14 là số bạn. Lớp này có đủ 100 bạn không?', '14 is a number of students. Are there 100 students in this class?') },
+                { text: q('35%', '35%'), correct: true, feedback: q('Đúng. Con đã tự tìm ra cỡ mẫu trước khi chia.', 'Right. You worked out the sample size before dividing.') },
+                { text: q('40%', '40%'), feedback: q('Con cộng ra sĩ số rồi, nhưng chưa so số bạn đá cầu với sĩ số ấy.', 'You found the class size, but have not compared the 14 students with it.') },
+                { text: q('54%', '54%'), feedback: q('Con vừa so với các bạn chọn môn khác. Phải so với cả lớp, tính cả các bạn đá cầu.', 'You compared with those who chose other sports. Compare with the whole class, these 14 included.') }
               ],
-              explain: q('Tần số tương đối f = (15 / 50) · 100% = 30%.', 'Relative frequency f = (15 / 50) · 100% = 30%.')
+              explain: q('Cỡ mẫu n = 14 + 12 + 8 + 6 = 40. Vậy f = 14 : 40 · 100% = 35%.', 'The sample size is n = 14 + 12 + 8 + 6 = 40. So f = 14 : 40 · 100% = 35%.')
             }
           },
           {
+            type: 'chain',
+            title: q('Từ số đo đến biểu đồ ghép nhóm', 'From measurements to a grouped chart'),
+            items: [
+              { svg: picEdge, alt: q('Cây cao đúng 12 cm ở ranh giới hai nhóm, mũi tên chỉ sang nhóm [12; 16).', 'A plant exactly 12 cm tall on the edge of two groups; the arrow points to [12; 16).'), text: q('Số đo hiếm khi trùng nhau nên con gom thành nhóm. Nhóm [a; b) lấy a, không lấy b.', 'Measurements rarely repeat, so put them into groups. The group [a; b) takes a but not b.') },
+              { svg: picTable, alt: q('Bảng chiều cao 20 cây đậu: bốn nhóm có 3, 8, 6, 3 cây, ứng với 15%, 40%, 30%, 15%.', 'Heights of 20 bean plants: four groups of 3, 8, 6 and 3 plants, or 15%, 40%, 30% and 15%.'), text: q('Giả sử đo 20 cây đậu. Đếm m của từng nhóm rồi tính f, con có bảng ghép nhóm.', 'Suppose you measure 20 bean plants. Count m for each group, then work out f: that is the grouped table.') },
+              { svg: picColumns, alt: q('Bốn cột sát nhau từ 8 đến 24 cm, cao 15%, 40%, 30%, 15%.', 'Four touching columns from 8 to 24 cm, with heights 15%, 40%, 30% and 15%.'), text: q('Hết nhóm này là sang ngay nhóm kia nên các cột đứng sát nhau. Cột cao theo f.', 'One group ends where the next begins, so the columns touch. Each height shows f.') },
+              { svg: picPolygon, alt: q('Bốn điểm ở giữa bốn nhóm, tại 10, 14, 18 và 22, nối thành đường gấp khúc.', 'Four points in the middle of the groups, at 10, 14, 18 and 22, joined by line segments.'), text: q('Vẽ dạng đoạn thẳng thì mỗi nhóm chỉ còn một điểm, đặt ở giá trị đại diện (a + b) : 2.', 'In a line chart each group becomes one point, placed at the midpoint (a + b) : 2.') }
+            ]
+          },
+          { type: 'callout', kind: 'myth', text: q('Số đo ở ranh giới không được ghi vào cả hai nhóm. Ghi như thế, một cây bị đếm hai lần và tổng vượt quá n.', 'A value on the edge must not go into both groups. That counts one plant twice, and the total goes over n.') },
+          { type: 'callout', kind: 'tip', text: q('Các f cộng lại phải được 100%. Nếu đã làm tròn thì có thể lệch chút xíu, như 33,3% + 33,3% + 33,3% = 99,9%.', 'All the f values must add up to 100%. After rounding, they may be slightly off, as in 33.3% + 33.3% + 33.3% = 99.9%.') },
+          {
             type: 'check',
             question: {
-              id: 'm9fq-chk-2',
-              type: 'mcq',
-              kind: 'predict',
-              prompt: q('Để vẽ biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng, ta chọn giá trị đại diện nào cho nhóm [20; 30)?', 'To plot a grouped relative frequency polygon, which representative midpoint is used for [20; 30)?'),
+              id: 'm9fq-chk-2', type: 'mcq', kind: 'predict',
+              prompt: q('Trong một bảng ghép nhóm, nhóm [12; 18) có tần số tương đối 35%. Trên biểu đồ dạng đoạn thẳng, con chấm điểm nào cho nhóm này?', 'In a grouped table, the group [12; 18) has a relative frequency of 35%. Which point do you mark for it in the line chart?'),
               options: [
-                { text: q('20 vì đầu mút trái luôn nằm trong nửa khoảng.', '20 since the left endpoint is included.'), feedback: q('Giá trị đại diện là trung bình cộng hai đầu mút, không phải đầu mút trái.', 'The midpoint is the average of both endpoints, not the left endpoint.') },
-                { text: q('25.', '25.'), correct: true, feedback: q('Chính xác! Giá trị đại diện xᵢ = (20 + 30) / 2 = 25.', 'Correct! Midpoint xᵢ = (20 + 30) / 2 = 25.') },
-                { text: q('30 vì lấy đầu mút phải làm mốc đại diện.', '30 using the right endpoint.'), feedback: q('30 thậm chí không thuộc nửa khoảng [20; 30).', '30 is not even inside [20; 30).') },
-                { text: q('10 vì độ rộng của nhóm bằng 30 − 20 = 10.', '10 since the bin width is 30 − 20 = 10.'), feedback: q('10 là độ rộng nhóm (hiệu), còn giá trị đại diện là (20 + 30)/2 = 25.', '10 is the bin width; the midpoint is (20 + 30)/2 = 25.') }
+                { text: q('(12; 35)', '(12; 35)'), feedback: q('Ở 12 mới là mép trái của nhóm. Các số liệu trong nhóm nằm về cả hai phía của điểm này chưa?', '12 is only the left edge. Do the data in this group lie on both sides of that point?') },
+                { text: q('(15; 35)', '(15; 35)'), correct: true, feedback: q('Đúng. Điểm nằm giữa nhóm và cao bằng cột của nhóm.', 'Right. The point is in the middle of the group, as high as its column.') },
+                { text: q('(18; 35)', '(18; 35)'), feedback: q('Số 18 còn không thuộc nhóm này. Con xem lại dấu ngoặc tròn.', '18 is not even in this group. Look at the round bracket again.') },
+                { text: q('(6; 35)', '(6; 35)'), feedback: q('6 là độ rộng của nhóm, không phải một chỗ nằm trong nhóm.', '6 is the width of the group, not a place inside it.') }
               ],
-              explain: q('Giá trị đại diện của nhóm [a; b) là trung điểm x = (a + b)/2 = (20 + 30)/2 = 25.', 'The representative value of [a; b) is its midpoint (20 + 30)/2 = 25.')
+              explain: q('Giá trị đại diện là (12 + 18) : 2 = 15. Chiều cao là 35. Vậy chấm điểm (15; 35).', 'The midpoint is (12 + 18) : 2 = 15. The height is 35. So mark (15; 35).')
             }
           }
         ]
       },
       summary: {
-        figure: { svg: FIG_CHAIN_3, alt: q('Biểu đồ cột và đoạn thẳng ghép nhóm', 'Grouped histogram and frequency polygon') },
+        figure: { svg: picTable, alt: q('Bảng ghép nhóm chiều cao 20 cây đậu, có cột m, cột f và dòng tổng.', 'Grouped table of 20 plant heights with columns m and f and a total row.') },
         keyPoints: [
-          { svg: FIG_CHAIN_1, alt: q('Tần số tương đối', 'Relative frequency'), text: q('Tần số tương đối fᵢ = (mᵢ/N)·100%, tổng luôn bằng 100%.', 'Relative frequency fᵢ = (mᵢ/N)·100% always sums to 100%.') },
-          { svg: FIG_CHAIN_2, alt: q('Nửa khoảng [a; b)', 'Half-open [a; b)'), text: q('Nhóm [a; b) gồm a≤x<b, không đếm trùng giá trị biên.', 'Interval [a; b) means a≤x<b, never double-counting boundaries.') },
-          { svg: FIG_CHAIN_3, alt: q('Giá trị đại diện', 'Interval midpoint'), text: q('Biểu đồ đoạn thẳng nối giá trị đại diện (a+b)/2.', 'Frequency polygons connect interval midpoints (a+b)/2.') }
+          { svg: picStrip, alt: q('Dải 20 ô', 'A strip of 20 cells'), text: q('Tần số tương đối f = m : n · 100%.', 'Relative frequency: f = m : n · 100%.') },
+          { svg: picPie, alt: q('Hình quạt tròn', 'A pie chart'), text: q('Quạt của mỗi giá trị có số đo 360° · f.', 'The slice for each value measures 360° · f.') },
+          { svg: picEdge, alt: q('Số 12 thuộc nhóm bên phải', '12 goes to the right-hand group'), text: q('Nhóm [a; b): lấy a, không lấy b.', 'Group [a; b): a is in, b is not.') },
+          { svg: picPolygon, alt: q('Cột và đường nối các điểm giữa nhóm', 'Columns and a line through the midpoints'), text: q('Cột ghép nhóm sát nhau; dạng đoạn thẳng nối các điểm giữa nhóm.', 'Grouped columns touch; the line chart joins the midpoints.') }
         ],
         links: [
-          { lesson: 'm8-data-charts', note: q('Nâng cấp từ bảng tần số và biểu đồ rời rạc lớp 8 sang dữ liệu ghép nhóm liên tục lớp 9.', 'Builds on Grade 8 discrete charts to handle continuous grouped intervals in Grade 9.') }
+          { lesson: 'm8-data-charts', note: q('Ở lớp 8 con đã phân biệt số liệu rời rạc và số liệu liên tục. Số liệu liên tục rất hay phải chia nhóm.', 'In grade 8 you told discrete data from continuous data. Continuous data very often needs grouping.') }
         ]
       },
       practice: {
         questions: [
           {
-            id: 'm9fq-p1',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: q('Cho mẫu số liệu 8 điểm kiểm tra: 6; 7; 7,5; 8; 8; 8,5; 9; 10. Tần số của nhóm [7; 8) là bao nhiêu?', 'Given 8 scores: 6, 7, 7.5, 8, 8, 8.5, 9, 10. What is the frequency of interval [7; 8)?'),
+            id: 'm9fq-p1', type: 'mcq', kind: 'compute',
+            prompt: q('Giả sử 8 bạn chạy 60 m hết số giây như sau: 8,0; 8,4; 8,5; 8,5; 8,9; 9,0; 9,3; 9,6. Tần số tương đối của nhóm [8,5; 9,0) là bao nhiêu?', 'Suppose 8 students run 60 m in these times, in seconds: 8.0; 8.4; 8.5; 8.5; 8.9; 9.0; 9.3; 9.6. What is the relative frequency of the group [8.5; 9.0)?'),
             options: [
-              { text: q('4 vì đếm gồm 7; 7,5; 8 và 8.', '4 counting 7, 7.5, 8, and 8.'), feedback: q('Nhóm [7; 8) không lấy đầu mút phải 8; hai điểm 8 thuộc nhóm [8; 9).', '[7; 8) excludes 8; both 8s belong to [8; 9).') },
-              { text: q('2.', '2.'), correct: true, feedback: q('Chính xác! Chỉ có 7 và 7,5 thỏa mãn 7 ≤ x < 8 nên tần số bằng 2.', 'Correct! Only 7 and 7.5 satisfy 7 ≤ x < 8, giving frequency 2.') },
-              { text: q('1 vì chỉ lấy duy nhất 7,5 nằm nghiêm ngặt giữa 7 và 8.', '1 counting only 7.5 strictly between 7 and 8.'), feedback: q('Dấu "[" lấy đầu mút trái 7, nên phải đếm cả 7 và 7,5.', 'Bracket "[" includes 7, so count both 7 and 7.5.') },
-              { text: q('3 vì đếm cả 6; 7 và 7,5.', '3 counting 6, 7, and 7.5.'), feedback: q('6 nhỏ hơn 7 nên không thuộc nhóm [7; 8).', '6 is less than 7, so it is outside [7; 8).') }
+              { text: q('50%', '50%'), feedback: q('Con xem lại bạn chạy hết 9,0 giây. Bạn ấy thuộc nhóm này hay nhóm sau?', 'Look at the student with 9.0 seconds. Is that this group or the next one?') },
+              { text: q('37,5%', '37.5%'), correct: true, feedback: q('Đúng. Con lấy 8,5 và để 9,0 sang nhóm sau.', 'Right. You kept 8.5 and left 9.0 to the next group.') },
+              { text: q('25%', '25%'), feedback: q('Con xem lại hai đầu mút: dấu ngoặc nào lấy, dấu nào không lấy?', 'Check the two ends: which bracket includes its number and which does not?') },
+              { text: q('12,5%', '12.5%'), feedback: q('Con mới đếm số nằm hẳn bên trong. Dấu ngoặc vuông nói gì về 8,5?', 'You counted only what is strictly inside. What does the square bracket say about 8.5?') }
             ],
-            explain: q('Nhóm [7; 8) gồm các giá trị 7 ≤ x < 8: chỉ có 7 và 7,5, nên tần số là 2.', '[7; 8) includes 7 ≤ x < 8: only 7 and 7.5, so frequency is 2.')
+            explain: q('Nhóm này gồm 8,5; 8,5 và 8,9, tức là 3 số. Vậy f = 3 : 8 · 100% = 37,5%.', 'The group holds 8.5, 8.5 and 8.9, so 3 values. Then f = 3 : 8 · 100% = 37.5%.')
           },
           {
-            id: 'm9fq-p2',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: q('Một bảng tần số tương đối gồm 4 nhóm ghi các tỉ lệ: 15%, 35%, 30%, 25%. Bảng này sai ở điểm nào?', 'A 4-bin relative frequency table lists: 15%, 35%, 30%, 25%. What is wrong with this table?'),
+            id: 'm9fq-p2', type: 'mcq', kind: 'find-error',
+            figure: { svg: picP2, alt: q('Bảng: đi bộ 5 bạn, 20%; xe đạp 10 bạn, 40%; xe buýt 6 bạn, 24%; người nhà chở 4 bạn, 18%.', 'Table: walking 5, 20%; bike 10, 40%; bus 6, 24%; family ride 4, 18%.') },
+            prompt: q('Giả sử hỏi 25 bạn, mỗi bạn nói một cách đến trường. Cột m đều đúng, nhưng cột f có đúng một ô sai. Ô sai ở dòng nào?', 'Suppose 25 students each name one way of getting to school. Column m is right, but exactly one cell in column f is wrong. Which row is it in?'),
             options: [
-              { text: q('Tổng các tần số tương đối bằng 105% ≠ 100%.', 'The relative frequencies sum to 105% ≠ 100%.'), correct: true, feedback: q('Phát hiện rất nhanh! 15% + 35% + 30% + 25% = 105% — có thể đã đếm trùng giá trị biên hoặc tính nhầm.', 'Quick catch! 15 + 35 + 30 + 25 = 105% — likely from double-counting a boundary or arithmetic error.') },
-              { text: q('Tần số tương đối không được phép là bội số của 5%.', 'Relative frequencies cannot be multiples of 5%.'), feedback: q('Khi N = 20 hoặc 40, các phần trăm hoàn toàn có thể là bội của 5%.', 'For N = 20 or 40, multiples of 5% are completely normal.') },
-              { text: q('Thiếu một nhóm có tần số tương đối bằng 0%.', 'Missing a group with 0% relative frequency.'), feedback: q('Không cần nhóm 0%; lỗi là tổng đang vượt quá 100%.', 'A 0% bin is unnecessary; the error is summing over 100%.') },
-              { text: q('Các tỉ lệ phải sắp xếp theo thứ tự tăng dần từ trái sang phải.', 'Percentages must be sorted in ascending order.'), feedback: q('Các nhóm sắp xếp theo giá trị số liệu tăng dần, không phải theo tỉ lệ %.', 'Bins are ordered by data values, not by percentages.') }
+              { text: q('Người nhà chở', 'Family ride'), correct: true, feedback: q('Đúng. Cột f cộng lại được 102% nên chắc chắn có ô sai.', 'Right. Column f adds up to 102%, so one cell must be wrong.') },
+              { text: q('Đi xe buýt', 'Taking the bus'), feedback: q('Mỗi bạn chiếm 4%. Con nhân thử với số bạn ở dòng này.', 'Each student is worth 4%. Multiply by the number in this row.') },
+              { text: q('Đi xe đạp', 'Riding a bike'), feedback: q('So với dòng đi bộ, số bạn gấp đôi. Phần trăm có gấp đôi không?', 'This row has twice as many students as walking. Is the percentage twice as big?') },
+              { text: q('Đi bộ đến trường', 'Walking to school'), feedback: q('5 bạn là một phần mấy của 25 bạn? Con đổi ra phần trăm rồi so.', 'What fraction of 25 is 5? Turn it into a percentage and compare.') }
             ],
-            explain: q('Tổng tần số tương đối của mọi bảng thống kê đầy đủ phải bằng 100%, ở đây tổng là 105% nên chắc chắn sai.', 'A complete relative frequency table must sum to 100%; here it totals 105%.')
+            explain: q('4 : 25 · 100% = 16%, không phải 18%. Sửa lại thì 20% + 40% + 24% + 16% = 100%.', '4 : 25 · 100% = 16%, not 18%. After fixing it, 20% + 40% + 24% + 16% = 100%.')
           },
           {
-            id: 'm9fq-p3',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: q('Bảng tần số tương đối của N = 40 sản phẩm có 4 nhóm, trong đó ba nhóm đầu chiếm 20%, 35%, 30%. Nhóm thứ tư có bao nhiêu sản phẩm?', 'A relative frequency table of N = 40 items has 4 groups; the first three are 20%, 35%, and 30%. How many items are in the fourth group?'),
+            id: 'm9fq-p3', type: 'mcq', kind: 'compute',
+            prompt: q('Giả sử 36 bạn bình chọn nơi dã ngoại, mỗi bạn chọn một nơi. Có 8 bạn chọn đi biển. Khi vẽ biểu đồ hình quạt tròn, quạt “đi biển” có số đo bao nhiêu độ?', 'Suppose 36 students vote for a trip, one place each. 8 of them choose the beach. In the pie chart, how many degrees is the “beach” slice?'),
             options: [
-              { text: q('15 sản phẩm vì 100% − 85% = 15%.', '15 items because 100% − 85% = 15%.'), feedback: q('15% là tần số tương đối, cần nhân với N = 40 để ra số sản phẩm.', '15% is the percentage; multiply by N = 40 to get the count.') },
-              { text: q('6 sản phẩm.', '6 items.'), correct: true, feedback: q('Chính xác! Nhóm thứ tư chiếm 100% − (20% + 35% + 30%) = 15%, ứng với 40 · 15% = 6 sản phẩm.', 'Correct! Group 4 is 15%, which equals 40 · 0.15 = 6 items.') },
-              { text: q('8 sản phẩm vì lấy 40 chia đều cho 5.', '8 items by dividing 40 by 5.'), feedback: q('8 sản phẩm tương ứng 20%, không phải 15%.', '8 items would be 20%, not 15%.') },
-              { text: q('12 sản phẩm vì 30% của 40 là 12.', '12 items since 30% of 40 is 12.'), feedback: q('30% là tỉ lệ của nhóm thứ ba, còn nhóm thứ tư là 15%.', '30% is the third group; the fourth group is 15%.') }
+              { text: q('29°', '29°'), feedback: q('Con coi 8 bạn là 8% của hình tròn. Cả lớp có bao nhiêu bạn?', 'You treated 8 students as 8% of the circle. How many students are there in all?') },
+              { text: q('80°', '80°'), correct: true, feedback: q('Đúng. Hình tròn được chia đều cho cả 36 bạn.', 'Right. The circle is shared equally among all 36 students.') },
+              { text: q('8°', '8°'), feedback: q('Nếu mỗi bạn chỉ được 1° thì 36 bạn có lấp đầy hình tròn không?', 'If each student got only 1°, would 36 students fill the circle?') },
+              { text: q('22°', '22°'), feedback: q('Khoảng 22 là số phần trăm. Cả hình tròn là 100% nhưng có bao nhiêu độ?', 'About 22 is the percentage. The whole circle is 100%, but how many degrees?') }
             ],
-            explain: q('Tần số tương đối nhóm 4 là 100% − 85% = 15%. Tần số tương ứng là 40 · 15% = 6 sản phẩm.', 'Fourth group share is 15%, so its frequency is 40 · 15% = 6 items.')
+            explain: q('360° chia cho 36 bạn thì mỗi bạn được 10°. 8 bạn được 8 · 10° = 80°.', '360° shared among 36 students gives 10° each. 8 students get 8 · 10° = 80°.')
           },
           {
-            id: 'm9fq-p4',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: q('Nếu gộp hai nhóm liền kề [10; 15) (tần số tương đối 20%) và [15; 20) (tần số tương đối 30%) thành một nhóm lớn [10; 20), điều gì xảy ra với tần số tương đối của nhóm mới?', 'If adjacent bins [10; 15) (20%) and [15; 20) (30%) are merged into [10; 20), what happens to the new bin’s relative frequency?'),
+            id: 'm9fq-p4', type: 'mcq', kind: 'what-if',
+            prompt: q('Giả sử một bảng ghép nhóm có [0; 10) 8 bạn, [10; 20) 12 bạn, [20; 30) 5 bạn. Nếu muốn đổi thành hai nhóm [0; 15) và [15; 30) mà chỉ có bảng này, con làm được gì?', 'Suppose a grouped table has [0; 10) 8 students, [10; 20) 12 students, [20; 30) 5 students. If you want two groups, [0; 15) and [15; 30), and have only this table, what can you do?'),
             options: [
-              { text: q('Bằng 25% vì lấy trung bình cộng của 20% và 30%.', 'Becomes 25% by averaging 20% and 30%.'), feedback: q('Gộp hai nhóm là cộng số phần tử của cả hai nhóm, không phải lấy trung bình.', 'Merging bins adds their counts and percentages rather than averaging.') },
-              { text: q('Bằng 50% (tổng 20% + 30%).', 'Becomes 50% (sum 20% + 30%).'), correct: true, feedback: q('Rất chuẩn! Hai nửa khoảng [10; 15) và [15; 20) rời nhau nên tần số tương đối cộng trực tiếp: 20% + 30% = 50%.', 'Spot on! Disjoint intervals [10; 15) and [15; 20) add directly: 20% + 30% = 50%.') },
-              { text: q('Giảm xuống dưới 50% vì phải trừ đi các giá trị tại biên 15.', 'Drops below 50% by subtracting boundary values at 15.'), feedback: q('Giá trị 15 chỉ nằm trong [15; 20), chưa từng nằm ở [10; 15) nên không bị trùng.', '15 was only in [15; 20), never in [10; 15), so there is no overlap.') },
-              { text: q('Không xác định được nếu chưa biết cỡ mẫu N.', 'Cannot be determined without knowing sample size N.'), feedback: q('Vì hai nhóm không giao nhau, tổng tỉ lệ phần trăm luôn là 20% + 30% = 50% với mọi N.', 'Since the bins are disjoint, the combined share is always 20% + 30% = 50%.') }
+              { text: q('Ghi nhóm [0; 15) có 14 bạn', 'Write 14 students for [0; 15)'), feedback: q('Con chia đôi 12 bạn của nhóm giữa. Có gì chắc rằng họ trải đều hai bên số 15?', 'You split the middle 12 in half. What makes sure they spread evenly around 15?') },
+              { text: q('Phải tìm lại số liệu gốc để đếm', 'Go back to the raw data and count'), correct: true, feedback: q('Đúng. Bảng không cho biết 12 bạn ở giữa nằm bên nào của số 15.', 'Right. The table does not say on which side of 15 the middle 12 lie.') },
+              { text: q('Ghi nhóm [0; 15) có 20 bạn', 'Write 20 students for [0; 15)'), feedback: q('Có thể có bạn ở nhóm giữa ứng với số 17. Bạn ấy có thuộc [0; 15) không?', 'A student in the middle group might have the value 17. Is that in [0; 15)?') },
+              { text: q('Ghi nhóm [0; 15) có 8 bạn', 'Write 8 students for [0; 15)'), feedback: q('Có thể có bạn ở nhóm giữa ứng với số 11. Con đã bỏ sót bạn ấy chưa?', 'A student in the middle group might have the value 11. Have you left that one out?') }
             ],
-            explain: q('Do [10; 15) và [15; 20) không có phần tử chung, hợp của chúng là [10; 20) có tần số tương đối 20% + 30% = 50%.', 'Because [10; 15) and [15; 20) are disjoint, their union [10; 20) has relative frequency 20% + 30% = 50%.')
+            explain: q('Số 15 cắt ngang nhóm [10; 20). Đã ghép nhóm thì không còn thấy từng số liệu, nên nhóm [0; 15) có thể có từ 8 đến 20 bạn.', 'The number 15 cuts through [10; 20). Grouping hides the single values, so [0; 15) may hold anything from 8 to 20 students.')
           },
           {
-            id: 'm9fq-p5',
-            type: 'mcq',
-            kind: 'connect',
-            figure: { svg: FIG_CONNECT, alt: q('So sánh biểu đồ cột rời rạc lớp 8 và biểu đồ ghép nhóm lớp 9', 'Comparing Grade 8 discrete bar chart vs Grade 9 grouped histogram') },
-            prompt: q('Nối với kiến thức biểu đồ lớp 8: vì sao biểu đồ tần số tương đối ghép nhóm dạng cột vẽ các cột liền kề sát nhau, còn biểu đồ cột rời rạc lớp 8 vẽ các cột tách nhau?', 'Connecting to Grade 8 charts: why do grouped histograms draw adjacent touching bars while discrete bar charts leave gaps?'),
+            id: 'm9fq-p5', type: 'mcq', kind: 'connect',
+            figure: { svg: picP5, alt: q('Biểu đồ A có các cột cách nhau, biểu đồ B có các cột sát nhau.', 'Chart A has columns with gaps, chart B has touching columns.') },
+            prompt: q('Ở lớp 8 con đã học số liệu rời rạc và số liệu liên tục. Số liệu nào của một lớp hợp với kiểu vẽ ở biểu đồ B?', 'In grade 8 you met discrete and continuous data. Which data about a class suits the style of chart B?'),
             options: [
-              { text: q('Vì các nhóm [aᵢ; aᵢ₊₁) là các khoảng liên tiếp nhau trên trục số.', 'Because intervals [aᵢ; aᵢ₊₁) are contiguous ranges along the number line.'), correct: true, feedback: q('Hiểu bản chất rất tốt! Đầu mút phải của nhóm trước chính là đầu mút trái của nhóm sau nên các cột ghép sát nhau.', 'Deep understanding! Each bin’s right edge is the next bin’s left edge, so bars touch continuously.') },
-              { text: q('Vì vẽ sát nhau để tiết kiệm giấy hơn khi có nhiều nhóm.', 'Only to save horizontal space on paper.'), feedback: q('Cột liền kề thể hiện tính liên tục của khoảng số liệu, không phải để tiết kiệm chỗ.', 'Touching bars represent continuous intervals, not space-saving.') },
-              { text: q('Vì biểu đồ ghép nhóm không có trục tung ghi phần trăm.', 'Because grouped charts omit the vertical percentage axis.'), feedback: q('Cả hai loại biểu đồ đều có trục tung biểu diễn tần số hoặc tần số tương đối.', 'Both chart types have a vertical axis.') },
-              { text: q('Vì dữ liệu ghép nhóm chỉ dùng cho dữ liệu định tính như màu sắc.', 'Because grouped charts are only for categorical data like colors.'), feedback: q('Ngược lại: ghép nhóm dùng cho dữ liệu định lượng (số đo liên tục), còn màu sắc là dữ liệu định tính.', 'The opposite: grouped histograms are for continuous quantitative data.') }
+              { text: q('Quãng đường từ nhà đến trường', 'Distance from home to school'), correct: true, feedback: q('Đúng. Quãng đường đo được liên tục, hết nhóm này sang nhóm kia.', 'Right. Distance is measured, so one group runs on into the next.') },
+              { text: q('Số anh chị em ruột của mỗi bạn', 'Number of brothers and sisters'), feedback: q('Giữa 1 và 2 anh chị em còn giá trị nào nữa không?', 'Is there any value between 1 and 2 brothers or sisters?') },
+              { text: q('Nhóm máu của từng bạn trong lớp', 'Blood type of each student'), feedback: q('Nhóm máu là tên gọi. Hai tên cạnh nhau có nối liền trên trục số không?', 'Blood types are names. Do two names join up on a number line?') },
+              { text: q('Môn thể thao mỗi bạn thích nhất', 'Favourite sport of each student'), feedback: q('Đổi chỗ hai môn thì biểu đồ vẫn đúng. Với các nhóm số đo có đổi chỗ được không?', 'You can swap two sports and the chart is still right. Can you swap groups of measurements?') }
             ],
-            explain: q('Biểu đồ cột ghép nhóm vẽ các cột sát nhau để thể hiện trục hoành là dãy các khoảng số liên tiếp [a₁; a₂), [a₂; a₃), ...', 'Adjacent bars visually indicate consecutive numeric intervals [a₁; a₂), [a₂; a₃), ...')
+            explain: q('Quãng đường là số liệu liên tục, chia thành các nhóm nối tiếp trên trục số nên cột sát nhau. Ba loại kia là các giá trị tách rời nên cột có khe hở.', 'Distance is continuous: its groups follow one another on the number line, so columns touch. The other three have separate values, so there are gaps.')
           },
           {
-            id: 'm9fq-p6',
-            type: 'mcq',
-            kind: 'predict',
-            prompt: q('Lớp 9A (40 học sinh) có 12 bạn đạt Giỏi; lớp 9B (30 học sinh) có 12 bạn đạt Giỏi. Tần số tương đối học sinh Giỏi của lớp nào cao hơn?', 'Class 9A (40 students) has 12 honor students; Class 9B (30 students) has 12 honor students. Which class has a higher relative frequency?'),
+            id: 'm9fq-p6', type: 'mcq', kind: 'predict',
+            prompt: q('Giả sử một câu lạc bộ có 32 bạn, trong đó 16 bạn biết bơi. Có thêm 8 bạn mới vào, chưa bạn nào biết bơi. Tần số và tần số tương đối của “biết bơi” thay đổi thế nào?', 'Suppose a club has 32 members and 16 of them can swim. 8 new members join, and none of them can swim. How do the frequency and the relative frequency of “can swim” change?'),
             options: [
-              { text: q('Hai lớp bằng nhau vì cùng có 12 học sinh đạt Giỏi.', 'Both are equal since each has 12 honor students.'), feedback: q('12 là tần số, nhưng sĩ số hai lớp khác nhau (40 so với 30).', '12 is the count, but class sizes differ (40 vs 30).') },
-              { text: q('Lớp 9A cao hơn vì tổng sĩ số 40 lớn hơn 30.', 'Class 9A is higher since 40 > 30.'), feedback: q('Chia cho mẫu số lớn hơn sẽ cho tỉ lệ nhỏ hơn: 12/40 = 30% < 40%.', 'Dividing by a larger denominator yields a smaller percentage.') },
-              { text: q('Lớp 9B cao hơn (40% so với 30%).', 'Class 9B is higher (40% vs 30%).'), correct: true, feedback: q('Chuẩn xác! 9A đạt 12/40 = 30%, còn 9B đạt 12/30 = 40%.', 'Exact! 9A is 12/40 = 30%, while 9B is 12/30 = 40%.') },
-              { text: q('Không so sánh được vì cỡ mẫu N khác nhau.', 'Cannot be compared since sample sizes differ.'), feedback: q('Chính tần số tương đối sinh ra để so sánh công bằng khi N khác nhau.', 'Relative frequency is specifically designed for comparing different sample sizes.') }
+              { text: q('Tần số và tần số tương đối đều giữ nguyên', 'Both the frequency and the relative frequency stay the same'), feedback: q('Số bạn biết bơi giờ được so với bao nhiêu bạn?', 'How many members are the swimmers compared with now?') },
+              { text: q('Tần số và tần số tương đối đều giảm', 'Both the frequency and the relative frequency go down'), feedback: q('Có bạn nào biết bơi rời câu lạc bộ không?', 'Did any swimmer leave the club?') },
+              { text: q('Tần số giữ nguyên, tần số tương đối giảm', 'The frequency stays the same, the relative frequency goes down'), correct: true, feedback: q('Đúng. Vẫn từng ấy bạn biết bơi, nhưng cỡ mẫu đã lớn hơn.', 'Right. There are just as many swimmers, but the sample is larger.') },
+              { text: q('Tần số tăng, tần số tương đối giữ nguyên', 'The frequency goes up, the relative frequency stays the same'), feedback: q('Tần số ở đây chỉ đếm các bạn biết bơi. Các bạn mới có biết bơi không?', 'This frequency counts swimmers only. Can the new members swim?') }
             ],
-            explain: q('Tần số tương đối của 9A là 12/40 = 30%, của 9B là 12/30 = 40%, nên lớp 9B cao hơn.', '9A has 12/40 = 30% and 9B has 12/30 = 40%, so 9B is higher.')
+            explain: q('Vẫn có 16 bạn biết bơi. Lúc đầu là 16 : 32 = 50%, sau đó là 16 : 40 = 40%.', 'There are still 16 swimmers. At first that is 16 : 32 = 50%, then 16 : 40 = 40%.')
           }
         ]
       },
       apply: {
-        intro: q('Biểu đồ bên dưới thống kê thời gian tự học mỗi tuần (giờ) của N = 40 học sinh lớp 9 chia thành 4 nhóm: [4; 6) 20%, [6; 8) 45%, [8; 10) 25%, [10; 12) 10%.', 'The chart shows weekly self-study hours of N = 40 ninth-graders across 4 bins: [4; 6) 20%, [6; 8) 45%, [8; 10) 25%, [10; 12) 10%.'),
-        figure: { svg: FIG_APPLY, alt: q('Biểu đồ tần số tương đối ghép nhóm thời gian tự học của 40 học sinh', 'Grouped relative frequency chart of 40 students self-study hours') },
-        mission: q('Đọc biểu đồ tần số tương đối ghép nhóm để rút ra số lượng học sinh và tỉ lệ đạt mục tiêu tự học.', 'Read the grouped relative frequency chart to compute student counts and target-meeting shares.'),
+        intro: q('Giả sử nhà trường muốn mở xe đưa đón. Con chọn ngẫu nhiên 50 bạn, hỏi thời gian đi từ nhà đến trường rồi vẽ biểu đồ này. Mỗi cột là một nhóm rộng 10 phút.', 'Suppose your school plans a school bus. You pick 50 students at random, ask how long their trip to school takes, and draw this chart. Each column is a group 10 minutes wide.'),
+        figure: { svg: picApply, alt: q('Biểu đồ cột ghép nhóm: từ 0 đến dưới 10 phút 24%, đến dưới 20 phút 36%, đến dưới 30 phút 28%, đến dưới 40 phút 12%.', 'Grouped columns: 0 to under 10 minutes 24%, to under 20 minutes 36%, to under 30 minutes 28%, to under 40 minutes 12%.') },
+        mission: q('Con mở một trang sách, đếm số chữ trong 20 câu rồi chia nhóm [0; 5), [5; 10), [10; 15)… Lập bảng m và f, vẽ biểu đồ cột. Câu của sách thường dài bao nhiêu chữ?', 'Open a page of a book, count the words in 20 sentences and use the groups [0; 5), [5; 10), [10; 15)… Make a table of m and f and draw the columns. How long are most sentences?'),
         questions: [
           {
-            id: 'm9fq-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Có bao nhiêu học sinh tự học từ 6 giờ đến dưới 8 giờ mỗi tuần (nhóm [6; 8))?', 'How many students study from 6 to under 8 hours per week (bin [6; 8))?'),
+            id: 'm9fq-a1', type: 'mcq', kind: 'real-world',
+            prompt: q('Xe chạy thử chỉ chở những bạn trong số 50 bạn này đi mất từ 20 phút trở lên. Xe cần ít nhất bao nhiêu chỗ cho học sinh?', 'The trial bus takes only those of these 50 students whose trip lasts 20 minutes or more. What is the smallest number of student seats it needs?'),
             options: [
-              { text: q('45 học sinh vì cột [6; 8) ghi 45%.', '45 students because the bar shows 45%.'), feedback: q('Cả lớp chỉ có N = 40 học sinh; cần tính 45% của 40.', 'Total class size is only 40; compute 45% of 40.') },
-              { text: q('18 học sinh.', '18 students.'), correct: true, feedback: q('Chính xác! Tần số nhóm [6; 8) là 40 · 45% = 18 học sinh.', 'Correct! Frequency of [6; 8) is 40 · 0.45 = 18 students.') },
-              { text: q('16 học sinh vì 40% của 40 là 16.', '16 students using 40% of 40.'), feedback: q('Tỉ lệ nhóm [6; 8) là 45%, không phải 40%: 40 · 0,45 = 18.', 'The bar is 45%, not 40%: 40 · 0.45 = 18.') },
-              { text: q('20 học sinh vì lấy một nửa tổng số học sinh.', '20 students as half the class.'), feedback: q('Một nửa là 50%, ở đây nhóm [6; 8) chiếm 45% = 18 học sinh.', 'Half is 50%; here [6; 8) is 45% = 18 students.') }
+              { text: q('40 chỗ', '40 seats'), feedback: q('Con đã chọn đúng cột, nhưng số con cộng được là phần trăm. Có bao nhiêu bạn được hỏi?', 'You chose the right columns, but your sum is a percentage. How many students were asked?') },
+              { text: q('20 chỗ', '20 seats'), correct: true, feedback: q('Đúng. Con đã gộp hai cột rồi đổi phần trăm ra số bạn.', 'Right. You joined two columns and turned the percentage into students.') },
+              { text: q('14 chỗ', '14 seats'), feedback: q('Bạn đi mất 35 phút có được lên xe không? Con xem đã tính bạn ấy chưa.', 'Would a student with a 35-minute trip get on? Check that you counted that one.') },
+              { text: q('38 chỗ', '38 seats'), feedback: q('Bạn đi mất 15 phút có được lên xe này không? Con xem lại các cột đã chọn.', 'Would a student with a 15-minute trip get on this bus? Check which columns you used.') }
             ],
-            explain: q('Nhóm [6; 8) có tần số tương đối 45%, ứng với 40 · 45% = 18 học sinh.', 'Bin [6; 8) has 45% relative frequency, which is 40 · 45% = 18 students.')
+            explain: q('Từ 20 phút trở lên có hai cột: 28% + 12% = 40%. 40% của 50 bạn là 20 bạn, nên cần 20 chỗ.', 'Two columns are 20 minutes or more: 28% + 12% = 40%. 40% of 50 is 20 students, so 20 seats.')
           },
           {
-            id: 'm9fq-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Nhà trường đặt mục tiêu học sinh tự học ít nhất 8 giờ/tuần. Tỉ lệ học sinh đạt mục tiêu là bao nhiêu?', 'The school sets a goal of at least 8 self-study hours/week. What percentage of students meet this goal?'),
+            id: 'm9fq-a2', type: 'mcq', kind: 'real-world',
+            prompt: q('Cả trường có 600 bạn. Nhà trường muốn ưu tiên các bạn đi mất từ 30 phút trở lên. Dựa vào mẫu này, con dự đoán khoảng bao nhiêu bạn được ưu tiên?', 'The whole school has 600 students. The school wants to put first those whose trip takes 30 minutes or more. From this sample, about how many students is that?'),
             options: [
-              { text: q('25% vì chỉ tính nhóm [8; 10).', '25% counting only [8; 10).'), feedback: q('Ít nhất 8 giờ gồm cả nhóm [8; 10) lẫn nhóm [10; 12).', 'At least 8 hours includes both [8; 10) and [10; 12).') },
-              { text: q('35%.', '35%.'), correct: true, feedback: q('Chuẩn! Cộng hai nhóm từ 8 giờ trở lên: 25% + 10% = 35% (tức 14 học sinh).', 'Spot on! Sum both bins from 8 hours up: 25% + 10% = 35% (14 students).') },
-              { text: q('80% vì cộng cả nhóm [6; 8) vào.', '80% by including [6; 8) too.'), feedback: q('Nhóm [6; 8) là các bạn học dưới 8 giờ (ngoặc tròn không lấy 8).', '[6; 8) is strictly under 8 hours (parenthesis excludes 8).') },
-              { text: q('10% vì chỉ tính nhóm cao nhất [10; 12).', '10% counting only the top bin [10; 12).'), feedback: q('Cần cộng thêm 25% của nhóm [8; 10).', 'Add the 25% from [8; 10) as well.') }
+              { text: q('Khoảng 6 bạn', 'About 6 students'), feedback: q('Đó là số bạn trong mẫu. Ngoài 50 bạn được hỏi, trường còn nhiều bạn khác.', 'That is the number in the sample. The school has many more than the 50 you asked.') },
+              { text: q('Khoảng 72 bạn', 'About 72 students'), correct: true, feedback: q('Đúng. Mẫu chọn ngẫu nhiên nên con dùng được tỉ lệ của mẫu cho cả trường.', 'Right. The sample is random, so its percentage can stand for the whole school.') },
+              { text: q('Khoảng 12 bạn', 'About 12 students'), feedback: q('12 trên biểu đồ là phần trăm. Phần trăm của bao nhiêu bạn?', 'The 12 in the chart is a percentage. A percentage of how many students?') },
+              { text: q('Khoảng 50 bạn', 'About 50 students'), feedback: q('Con thử lại: 50 bạn trong 600 bạn có bằng tỉ lệ ghi trên cột cuối không?', 'Check it: is 50 out of 600 the percentage shown on the last column?') }
             ],
-            explain: q('Từ 8 giờ trở lên gồm hai nhóm [8; 10) (25%) và [10; 12) (10%), tổng cộng 35%.', 'At least 8 hours covers [8; 10) (25%) and [10; 12) (10%), totaling 35%.')
+            explain: q('Nhóm từ 30 phút trở lên chiếm 12%. 12% của 600 là 72 bạn. Đây là số dự đoán, số thật có thể lệch một chút.', 'The group from 30 minutes up is 12%. 12% of 600 is 72 students. It is an estimate; the real number may differ a little.')
           },
           {
-            id: 'm9fq-a3',
-            type: 'open',
-            kind: 'explain',
-            prompt: q('Dựa vào biểu đồ, hãy cho biết nhóm thời gian tự học nào phổ biến nhất và giải thích vì sao cần kiểm tra tổng phần trăm các cột bằng 100%.', 'From the chart, identify the most common study-hour group and explain why the bar percentages must sum to 100%.'),
+            id: 'm9fq-a3', type: 'open', kind: 'explain',
+            prompt: q('An nhìn biểu đồ và nói: “Nhóm [10; 20) đông nhất.” Bình nói: “Có bạn đi mất đúng 39 phút.” Câu nào chắc chắn đúng, câu nào chưa chắc? Vì sao?', 'An looks at the chart and says, “The group [10; 20) is the largest.” Binh says, “Someone needs exactly 39 minutes.” Which statement is certain, which is not, and why?'),
             points: [
-              q('Nhóm phổ biến nhất là [6; 8) giờ với 45% (18 học sinh).', 'Most common group is [6; 8) hours at 45% (18 students).'),
-              q('Mọi học sinh thuộc đúng một nửa khoảng [a; b), không sót và không trùng.', 'Every student falls in exactly one [a; b) bin, with no omissions or overlaps.'),
-              q('Do đó tổng tần số tương đối 20% + 45% + 25% + 10% bắt buộc bằng 100%.', 'Thus relative frequencies 20% + 45% + 25% + 10% must total 100%.')
+              q('Câu của An chắc chắn đúng: cột [10; 20) cao nhất, 36%, tức 18 bạn.', 'An is certainly right: the column [10; 20) is the highest, 36%, or 18 students.'),
+              q('Câu của Bình chưa chắc: biểu đồ chỉ cho biết có 6 bạn trong nhóm [30; 40).', 'Binh’s statement is not certain: the chart only says that 6 students are in [30; 40).'),
+              q('Muốn biết có ai đi 39 phút thì phải xem số liệu gốc.', 'To know whether anyone needs 39 minutes, look at the raw data.')
             ],
-            model: q('Nhóm phổ biến nhất là [6; 8) giờ (45%). Tổng 20% + 45% + 25% + 10% = 100% giúp xác nhận mọi học sinh đều được đếm đúng một lần, không bỏ sót hay đếm trùng biên.', 'The mode bin is [6; 8) hours (45%). Checking 20% + 45% + 25% + 10% = 100% confirms every student was counted exactly once without boundary overlaps.'),
-            explain: q('Tổng 100% là phép kiểm tra nhanh bảo đảm phân nhóm đầy đủ và không trùng lặp.', 'Summing to 100% is a quick sanity check that grouping is exhaustive and mutually exclusive.')
+            model: q('Câu của An chắc chắn đúng vì cột [10; 20) cao nhất, 36% là 18 bạn. Câu của Bình chưa chắc: 6 bạn ở nhóm [30; 40) có thể đi 31, 35 hay 39 phút. Muốn biết thì xem lại số liệu gốc.', 'An is certainly right: the column [10; 20) is the highest, and 36% is 18 students. Binh’s statement is not certain: the 6 students in [30; 40) may need 31, 35 or 39 minutes. The raw data would tell.'),
+            explain: q('Biểu đồ ghép nhóm cho thấy nhóm nào nhiều, nhóm nào ít, nhưng giấu đi từng số liệu.', 'A grouped chart shows which groups are large or small, but hides the single values.')
           }
         ]
       },
       review: {
         cards: [
-          { id: 'r-fq-1', front: q('Công thức tính tần số tương đối fᵢ và tổng của tất cả fᵢ?', 'Formula for relative frequency fᵢ and sum of all fᵢ?'), back: q('fᵢ = (mᵢ / N) · 100%; tổng tất cả fᵢ luôn bằng 100%.', 'fᵢ = (mᵢ / N) · 100%; sum of all fᵢ is always 100%.'), figure: { svg: FIG_CHAIN_1, alt: q('Tần số và tần số tương đối', 'Frequency vs relative frequency') } },
-          { id: 'r-fq-2', front: q('Nửa khoảng [a; b) chứa những giá trị x nào?', 'Which x values belong to half-open interval [a; b)?'), back: q('Các giá trị thỏa mãn a ≤ x < b (lấy a, không lấy b).', 'Values with a ≤ x < b (includes a, excludes b).'), figure: { svg: FIG_CHAIN_2, alt: q('Nửa khoảng [10; 15) và [15; 20)', 'Half-open intervals') } },
-          { id: 'r-fq-3', front: q('Giá trị đại diện của nhóm [a; b) tính thế nào?', 'How is the midpoint of [a; b) computed?'), back: q('xᵢ = (a + b) / 2, dùng để vẽ biểu đồ tần số tương đối ghép nhóm dạng đoạn thẳng.', 'xᵢ = (a + b) / 2, used for grouped relative frequency polygons.'), figure: { svg: FIG_CHAIN_3, alt: q('Biểu đồ đoạn thẳng', 'Frequency polygon') } },
-          { id: 'r-fq-4', front: q('Khi nào dùng tần số tương đối thay cho tần số đếm?', 'When should you use relative frequency over raw count?'), back: q('Khi so sánh tỉ trọng giữa các tập số liệu có cỡ mẫu N khác nhau.', 'When comparing distributions across datasets with different sample sizes N.'), figure: { svg: FIG_APPLY, alt: q('Biểu đồ 40 học sinh', '40-student chart') } },
-          { id: 'r-fq-5', front: q('Khác biệt hình vẽ giữa biểu đồ cột rời rạc và cột ghép nhóm?', 'Visual difference between discrete bar chart and grouped histogram?'), back: q('Biểu đồ ghép nhóm vẽ các cột liền kề sát nhau vì các khoảng [aᵢ; aᵢ₊₁) liên tiếp.', 'Grouped histograms draw touching adjacent bars for consecutive intervals.'), figure: { svg: FIG_CONNECT, alt: q('Rời rạc và ghép nhóm', 'Discrete vs grouped') } }
+          { id: 'r-fq-1', front: q('Tính tần số tương đối f thế nào? Các f cộng lại được bao nhiêu?', 'How do you find the relative frequency f? What do all the f values add up to?'), back: q('f = m : n · 100%, với m là tần số, n là cỡ mẫu. Cộng lại được 100% (đã làm tròn thì có thể lệch chút xíu).', 'f = m : n · 100%, where m is the frequency and n the sample size. They add up to 100% (rounding may shift it slightly).'), figure: { svg: picStrip, alt: q('Dải 20 ô chia thành 60%, 25% và 15%', 'A strip of 20 cells split into 60%, 25% and 15%') } },
+          { id: 'r-fq-2', front: q('Nhóm [a; b) gồm những số x nào?', 'Which numbers x are in the group [a; b)?'), back: q('Các số x với a ≤ x < b: lấy a, không lấy b.', 'All x with a ≤ x < b: a is in, b is not.'), figure: { svg: picEdge, alt: q('Số 12 thuộc [12; 16), không thuộc [8; 12)', '12 is in [12; 16), not in [8; 12)') } },
+          { id: 'r-fq-3', front: q('Giá trị đại diện của nhóm [a; b) tính thế nào, dùng để làm gì?', 'How do you find the midpoint of the group [a; b), and what is it for?'), back: q('(a + b) : 2. Dùng để chấm điểm khi vẽ biểu đồ ghép nhóm dạng đoạn thẳng.', '(a + b) : 2. It tells where to mark the point in a grouped line chart.'), figure: { svg: picPolygon, alt: q('Đường nối các điểm ở giữa nhóm', 'A line joining the midpoints') } },
+          { id: 'r-fq-4', front: q('Khi nào nên so tần số tương đối thay vì so tần số?', 'When should you compare relative frequencies instead of frequencies?'), back: q('Khi hai mẫu có cỡ mẫu n khác nhau, như hai lớp khác sĩ số.', 'When two samples have different sizes n, like two classes of different sizes.'), figure: { svg: picHook, alt: q('18 trong 45 bạn và 15 trong 30 bạn', '18 out of 45 and 15 out of 30 students') } },
+          { id: 'r-fq-5', front: q('Vì sao các cột của biểu đồ ghép nhóm đứng sát nhau?', 'Why do the columns of a grouped chart touch?'), back: q('Vì các nhóm nối tiếp nhau trên trục số: hết nhóm này là sang ngay nhóm kia.', 'Because the groups follow one another on the number line: one ends where the next begins.'), figure: { svg: picColumns, alt: q('Bốn cột sát nhau', 'Four touching columns') } }
         ]
       }
     }
