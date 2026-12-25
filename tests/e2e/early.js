@@ -232,17 +232,17 @@ async function explore(page, id) {
     assert.equal(await page.locator('[data-role="nl-board"] .nl-missing').count(), 3, 'ten frame: 3 missing dots are shown');
   } else if (id === 'm2-add-sub-20') {
     await listen(page);
-    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '8 + 5 = ?');
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '7 + 5 = ?');
+    for (let i = 0; i < 3; i++) await tap(page, '[data-role="move"]');
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '7 + 5 = 7 + 3 + 2 = 12');
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-left'), '10', 'the left frame is full');
+    await tap(page, '[data-role="a-plus"]');   // 8 + 5: two dots make ten
     for (let i = 0; i < 2; i++) await tap(page, '[data-role="move"]');
     assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '8 + 5 = 8 + 2 + 3 = 13');
-    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-left'), '10', 'the left frame is full');
-    await tap(page, '[data-role="a-plus"]');   // 9 + 5: one dot makes ten
-    await tap(page, '[data-role="move"]');
-    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '9 + 5 = 9 + 1 + 4 = 14');
     await tap(page, '[data-role="mode-sub"]');
-    for (let i = 0; i < 5; i++) await tap(page, '[data-role="take"]');
-    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '13 − 5 = 13 − 3 − 2 = 8');
-    assert.equal(await page.locator('[data-role="tf-board"] .tf-gone').count(), 5, '5 dots crossed out');
+    for (let i = 0; i < 7; i++) await tap(page, '[data-role="take"]');
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '12 − 7 = 12 − 2 − 5 = 5');
+    assert.equal(await page.locator('[data-role="tf-board"] .tf-gone').count(), 7, '7 dots crossed out');
   } else if (id === 'm2-more-less') {
     await listen(page);
     const board = '[data-role="mlb-board"]';
@@ -287,21 +287,21 @@ async function explore(page, id) {
   } else if (id === 'm2-add-sub-100') {
     await listen(page);
     const board = '[data-role="ab-board"]';
-    assert.equal(await page.getAttribute(board, 'data-cubes'), '13');
+    assert.equal(await page.getAttribute(board, 'data-cubes'), '12');
     await tap(page, '[data-role="swap"]');   // 10 cubes -> 1 rod
-    assert.equal(await page.getAttribute(board, 'data-expr'), '38 + 25 = 63');
+    assert.equal(await page.getAttribute(board, 'data-expr'), '38 + 24 = 62');
     assert.equal(await page.getAttribute(board, 'data-rods'), '6');
     await tap(page, '[data-role="mode-sub"]');
-    await tap(page, '[data-role="take"]');   // 2 cubes are not enough to take 7
-    assert.equal(await page.locator(board + ' .ab-missing').count(), 5, '5 missing cubes are shown');
+    await tap(page, '[data-role="take"]');   // 1 cube is not enough to take 3
+    assert.equal(await page.locator(board + ' .ab-missing').count(), 2, '2 missing cubes are shown');
+    await tap(page, '[data-role="break"]');
+    await tap(page, '[data-role="take"]');
+    assert.equal(await page.getAttribute(board, 'data-expr'), '61 − 23 = 38');
+    assert.equal(await page.getAttribute(board, 'data-rods'), '3'); assert.equal(await page.getAttribute(board, 'data-cubes'), '8');
+    await tap(page, '[data-role="next-sum"]');   // 52 − 17: the next sum
     await tap(page, '[data-role="break"]');
     await tap(page, '[data-role="take"]');
     assert.equal(await page.getAttribute(board, 'data-expr'), '52 − 17 = 35');
-    assert.equal(await page.getAttribute(board, 'data-rods'), '3'); assert.equal(await page.getAttribute(board, 'data-cubes'), '5');
-    await tap(page, '[data-role="next-sum"]');   // 63 − 28: a third sum
-    await tap(page, '[data-role="break"]');
-    await tap(page, '[data-role="take"]');
-    assert.equal(await page.getAttribute(board, 'data-expr'), '63 − 28 = 35');
   } else if (id === 's1-sky') {
     await listen(page);
     const board = '[data-role="sky-board"]';

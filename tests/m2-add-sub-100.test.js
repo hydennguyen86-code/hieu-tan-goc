@@ -122,7 +122,7 @@ test('the hook shows each addend as bundles and loose sticks', () => {
   assert.deepEqual(numerals(hook.options[hook.answer].text.vi), [a + b]);
 });
 
-test('the place-value cards show three rods and eight cubes and the addition chain regroups thirteen cubes', () => {
+test('the place-value cards show tens rods and ones cubes and the addition chain regroups cubes', () => {
   const [value, tens, ones] = numerals(chains[0][0].text.vi);
   assert.deepEqual([tens, ones], placeValue(value));
   assert.deepEqual(blockCounts(chains[0][0].svg), [tens, ones]);
@@ -237,7 +237,8 @@ test('the marked numerical answers and carry decisions follow from the prompts',
   const corrected = forgotten.options.find(option => option.correct);
   assert.deepEqual(numerals(corrected.text.vi), [missingCarry]);
   assert.deepEqual(numerals(corrected.text.en), [missingCarry]);
-  assert.equal(Number(labels(corrected.svg).slice(-2).join('')), a + b);
+  assert.equal(labels(corrected.svg)[0], String(missingCarry));
+  assert.notEqual(labels(corrected.svg).slice(-2).join(''), String(a + b));
 
   const noCarry = questionsById.get('p-no-carry');
   const [left, right] = numerals(noCarry.prompt.vi);
@@ -316,6 +317,7 @@ test('feedback that checks subtraction labels a true inverse addition', () => {
 });
 
 test('the manifest marks the textbook reference pending and explains every prerequisite', () => {
+  assert.equal(lesson.version, 4);
   const node = KL.nodes[id];
   assert.equal(node.grade, 2);
   assert.match(node.ref.vi, /chờ đối chiếu SGK/);
@@ -326,4 +328,92 @@ test('the manifest marks the textbook reference pending and explains every prere
     assert.match(note.en, /ones column.*adding and subtracting across 10/);
     assert.ok(questions.some(question => question.kind === 'connect'));
   }
+});
+
+test('blocks widget completes all three explore tasks on real clicks', () => {
+  function makeEl(tag) {
+    return {
+      tagName: tag.toUpperCase(), attrs: {}, children: [], listeners: {},
+      className: '', hidden: false, disabled: false, innerHTML: '', textContent: '',
+      classList: { add() {}, remove() {} },
+      setAttribute(k, v) { this.attrs[k] = String(v); },
+      getAttribute(k) { return this.attrs[k]; },
+      appendChild(c) { if (c) this.children.push(c); return c; },
+      addEventListener(ev, fn) { (this.listeners[ev] ||= []).push(fn); },
+      click() { if (this.disabled) return; (this.listeners.click || []).forEach(fn => fn({ target: this })); }
+    };
+  }
+  function walk(node, out = []) {
+    if (!node || typeof node !== 'object') return out;
+    out.push(node);
+    for (const c of node.children || []) walk(c, out);
+    return out;
+  }
+  const origUi = KL.ui, origSvg = KL.svg;
+  KL.ui = {
+    h(spec, attrs, children) {
+      const parts = spec.split('.');
+      const el = makeEl(parts[0] || 'div');
+      if (parts.length > 1) el.className = parts.slice(1).join(' ');
+      if (attrs) for (const [k, v] of Object.entries(attrs)) {
+        if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+        else if (v != null) el.setAttribute(k, v);
+      }
+      const list = Array.isArray(children) ? children : children != null ? [children] : [];
+      for (const c of list) el.appendChild(typeof c === 'string' ? { textContent: c } : c);
+      return el;
+    },
+    bi(b) { return { textContent: b?.vi || '' }; },
+    clear(el) { el.children = []; return el; },
+    addStyle() {}
+  };
+  KL.svg = Object.assign({}, origSvg, { create() { return makeEl('svg'); } });
+  try {
+    const host = makeEl('div'), done = new Set();
+    KL.widgets[id + '/blocks'](host, { done: taskId => done.add(taskId) });
+    const byRole = r => walk(host).find(n => n.attrs && n.attrs['data-role'] === r);
+    assert.equal(done.size, 0);
+    // 38 + 24 -> swap -> carry
+    byRole('swap').click();
+    assert.equal(done.has('carry'), true);
+    // Next sum (48 + 26) -> swap
+    byRole('next-sum').click();
+    byRole('swap').click();
+    // Switch to sub (61 - 23) -> break -> take -> borrow & three
+    byRole('mode-sub').click();
+    byRole('break').click();
+    byRole('take').click();
+    assert.equal(done.has('borrow'), true);
+    assert.equal(done.has('three'), true);
+  } finally {
+    KL.ui = origUi; KL.svg = origSvg;
+  }
+});
+
+function checkSvgBounds(svg, label) {
+  const vb = svg.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+  assert.ok(vb, label + ': viewBox');
+  const W = Number(vb[1]), H = Number(vb[2]);
+  const decode = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  for (const [, tag, raw] of svg.matchAll(/(<text\b[^>]*>)([^<]*)<\/text>/g)) {
+    const txt = decode(raw).trim();
+    if (!txt) continue;
+    const x = Number(attr(tag, 'x') || 0), y = Number(attr(tag, 'y') || 0);
+    const fs = Number(attr(tag, 'font-size') || 16);
+    const anchor = attr(tag, 'text-anchor') || 'start';
+    const w = txt.length * fs * 0.56;
+    const left = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    const right = anchor === 'middle' ? x + w / 2 : anchor === 'end' ? x : x + w;
+    assert.ok(left >= 2, label + ' left overflow: ' + txt);
+    assert.ok(right <= W - 2, label + ' right overflow: ' + txt);
+    assert.ok(y - fs * 0.85 >= 0, label + ' top overflow: ' + txt);
+    assert.ok(y + fs * 0.25 <= H, label + ' bottom overflow: ' + txt);
+  }
+}
+
+test('all SVG text labels stay inside the 4 edges of their viewBox (Rule 91)', () => {
+  for (const [path, entry] of lessonEntries(lesson)) {
+    if (typeof entry.svg === 'string') checkSvgBounds(entry.svg, path);
+  }
+  assert.throws(() => checkSvgBounds('<svg viewBox="0 0 100 100"><text x="95" y="50" font-size="24">OVERFLOW</text></svg>', 'bad'));
 });
