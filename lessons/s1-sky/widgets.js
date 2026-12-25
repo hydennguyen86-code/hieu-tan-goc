@@ -158,12 +158,12 @@
     /** Tell the child what happened, and tick the tasks. Called when a move is finished (not on every slider pixel). */
     function react() {
       var hr = st.hour;
-      if (hr === 6) { say({ vi: 'Mặt Trời mọc ở phía đông. Bóng cây ngả dài.', en: 'The Sun rises in the east. The tree shadow is long.' }); ctx.done('morning'); }
-      else if (hr === 12) { say({ vi: 'Mặt Trời lên cao. Bóng cây ngắn lại ngay dưới gốc.', en: 'The Sun is high. The tree shadow is short, right under the tree.' }); ctx.done('noon'); }
-      else if (hr === 18) say({ vi: 'Mặt Trời lặn ở phía tây. Bóng cây lại dài.', en: 'The Sun sets in the west. The tree shadow is long again.' });
-      else if (hr > 18) { say({ vi: 'Mặt Trời lặn ở phía tây. Trời tối, trăng và sao hiện ra.', en: 'The Sun has set in the west. It is dark; the Moon and stars come out.' }); ctx.done('evening'); }
+      if (hr === 6) { say({ vi: 'Mặt Trời mọc phía đông. Bóng cây ngả dài.', en: 'The Sun rises in the east. The shadow is long.' }); ctx.done('morning'); }
+      else if (hr === 12) { say({ vi: 'Mặt Trời lên cao. Bóng cây ngắn nhất, ngay dưới gốc.', en: 'The Sun is high. The shadow is shortest, right under the tree.' }); ctx.done('noon'); }
+      else if (hr === 18) say({ vi: 'Mặt Trời lặn phía tây. Bóng cây lại dài.', en: 'The Sun sets in the west. The shadow is long.' });
+      else if (hr > 18) { say({ vi: 'Trời tối rồi, Mặt Trăng và sao hiện ra.', en: 'It is dark; the Moon and stars come out.' }); ctx.done('evening'); }
       else if (hr < 12) say({ vi: 'Buổi sáng. Mặt Trời đang lên cao dần.', en: 'Morning. The Sun is climbing higher.' });
-      else say({ vi: 'Buổi chiều. Mặt Trời xuống thấp dần, bóng dài ra.', en: 'Afternoon. The Sun is going lower; the shadow grows.' });
+      else say({ vi: 'Buổi chiều. Mặt Trời xuống thấp dần, bóng dài ra.', en: 'Afternoon. The Sun goes lower; the shadow grows.' });
     }
     function set(hr, tell) {
       st.hour = Math.max(model.MIN, Math.min(model.MAX, Math.round(hr)));

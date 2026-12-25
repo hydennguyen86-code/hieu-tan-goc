@@ -13,9 +13,9 @@
   var KL = root.KL;
 
   var model = {
-    W: 400, H: 250, MID: 200, ROD_DX: 19, CUBE: 22, COLS: 6,
-    ADD: [[38, 25], [47, 36], [56, 27], [29, 14]],
-    SUB: [[52, 17], [63, 28], [40, 13], [71, 45]],
+    W: 400, H: 250, MID: 200, ROD_DX: 19, CUBE: 22, COLS: 5,
+    ADD: [[38, 24], [48, 26], [56, 28], [29, 14]],
+    SUB: [[61, 23], [52, 17], [40, 13], [71, 45]],
     toBlocks: function (n) { return { tens: Math.floor(n / 10), ones: n % 10 }; },
     /** column addition: ones digit written, carry (0/1), tens digit of the sum, sum */
     addColumns: function (a, b) {
@@ -28,7 +28,7 @@
       return { borrow: borrow, ones: a % 10 + 10 * borrow - b % 10, tens: Math.floor(a / 10) - borrow - Math.floor(b / 10), diff: a - b };
     },
     /** position of cube i (0-based) in the ones column */
-    cubeAt: function (i) { return { x: model.MID + 16 + (i % model.COLS) * (model.CUBE + 4), y: 54 + Math.floor(i / model.COLS) * (model.CUBE + 4) }; },
+    cubeAt: function (i) { return { x: model.MID + 24 + (i % model.COLS) * (model.CUBE + 5), y: 54 + Math.floor(i / model.COLS) * (model.CUBE + 5) }; },
     rodAt: function (i) { return { x: 14 + i * model.ROD_DX, y: 52 }; }
   };
 

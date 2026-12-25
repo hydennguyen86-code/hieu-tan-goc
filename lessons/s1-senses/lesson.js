@@ -65,6 +65,12 @@
       '<circle cx="-20" cy="-6" r="7" fill="' + INK + '"/><circle cx="20" cy="-6" r="7" fill="' + INK + '"/><path d="M-4,4 Q0,16 6,12" stroke="' + LINE + '" stroke-width="3" fill="none"/>' +
       '<path d="M-18,26 Q0,40 18,26" stroke="' + LINE + '" stroke-width="4" fill="#f472b6"/><ellipse cx="-58" cy="0" rx="8" ry="14" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="3"/><ellipse cx="58" cy="0" rx="8" ry="14" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="3"/>');
   }
+  function warmCup(x, y, s) {
+    return g(x, y, s, '<path d="M-24,-18 L24,-18 L18,24 L-18,24 Z" fill="#fef3c7" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M22,-10 C38,-10 38,14 20,14" fill="none" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="-16" rx="22" ry="6" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>' +
+      '<path d="M-8,-28 q-4,-8 0,-16 M8,-28 q-4,-8 0,-16" stroke="#94a3b8" stroke-width="3" fill="none" stroke-linecap="round"/>');
+  }
   function darkBox(inner) { return '<rect x="0" y="0" width="160" height="120" rx="14" fill="#0b1120"/>' + (inner || ''); }
 
   /* ---------- figures ---------- */
@@ -73,9 +79,9 @@
 
   var chainEye = card(eye(110, 110, 1.7) + arrow(190, 110, 250, 110, '#64748b', 5) + flower(310, 96, 1.3), 220);
   var chainEar = card(ear(100, 110, 1.6) + waves(160, 110, 3, 1) + bell(300, 100, 1.4) + waves(250, 110, 2, -1), 220);
-  var chainNose = card(nose(100, 116, 1.6) + bread(290, 140, 1.4) + smell(270, 100) + smell(300, 96), 220);
+  var chainNose = card(nose(100, 116, 1.6) + flower(296, 102, 1.3) + smell(206, 118), 220);
   var chainTongue = card(mouth(110, 110, 1.6) + candy(290, 110, 1.6), 220);
-  var chainSkin = card(hand(110, 130, 1.6) + ice(290, 120, 1.6), 220);
+  var chainSkin = card(hand(110, 130, 1.6) + warmCup(290, 124, 1.4), 220);
 
   var chainLight = card(lamp(70, 50) + arrow(88, 64, 168, 122, '#f59e0b', 5) + ball(200, 140, 30) + arrow(240, 130, 285, 115, '#64748b', 5) + eye(330, 110, 1.1), 220);
   var chainDark = card('<rect x="20" y="20" width="360" height="180" rx="14" fill="#0b1120"/>' + eye(330, 110, 1.1) + T(160, 128, '?', '?', { size: 56, weight: 800, fill: '#fde68a' }), 220);
@@ -83,27 +89,36 @@
   var chainStill = card(drum(150, 100, 1.4, false) + ear(320, 110, 1.3) + cross(320, 110, 30), 220);
 
   var figSummary = (function () {
-    var spots = [[80, 60, eye(80, 60, 0.9), 'nhìn', 'see'], [320, 60, ear(320, 60, 1.0), 'nghe', 'hear'], [60, 200, nose(60, 200, 0.95), 'ngửi', 'smell'],
-      [200, 290, mouth(200, 290, 0.9), 'nếm', 'taste'], [340, 200, hand(340, 210, 0.95), 'chạm', 'touch']];
+    var boxes = [
+      { x: 14, y: 14, draw: eye(70, 62, 1.0) + lamp(140, 52), vi: 'nhìn', en: 'see' },
+      { x: 210, y: 14, draw: ear(268, 62, 1.0) + bell(340, 62, 0.85), vi: 'nghe', en: 'hear' },
+      { x: 14, y: 196, draw: nose(66, 246, 0.95) + mouth(140, 246, 0.85), vi: 'ngửi, nếm', en: 'smell, taste' },
+      { x: 210, y: 196, draw: hand(268, 254, 0.9) + warmCup(340, 248, 0.85), vi: 'chạm', en: 'touch' }
+    ];
     var s = '';
-    spots.forEach(function (p) { s += '<line x1="200" y1="160" x2="' + p[0] + '" y2="' + p[1] + '" stroke="#cbd5e1" stroke-width="4"/>'; });
-    s += face(200, 160, 0.9);
-    spots.forEach(function (p, i) {
-      s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="40" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' + p[2];
-      var ly = i === 3 ? p[1] + 66 : p[1] + 70;
-      s += T(p[0], ly, p[3], p[4], { size: 26, weight: 800, fill: INK });
+    boxes.forEach(function (b) {
+      s += '<rect x="' + b.x + '" y="' + b.y + '" width="176" height="166" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="3"/>' + b.draw;
+      s += T(b.x + 88, b.y + 114, b.vi, b.en, { size: 26, weight: 800, fill: INK });
     });
-    return card(s, 400);
+    return card(s, 376);
   })();
 
   var kpEye = card(lamp(80, 50) + rays(80, 50) + eye(260, 110, 1.6), 180);
   var kpEar = card(drum(110, 90, 1.2, true) + ear(300, 90, 1.4), 180);
   var kpNose = card(nose(120, 96, 1.4) + flower(290, 70, 1.2) + smell(220, 110), 180);
   var kpTongue = card(mouth(120, 90, 1.4) + candy(290, 90, 1.4), 180);
-  var kpSkin = card(hand(120, 110, 1.4) + ice(290, 90, 1.4), 180);
+  var kpSkin = card(hand(120, 110, 1.4) + warmCup(290, 100, 1.3), 180);
 
   var figBell = card(bell(200, 100, 1.8) + waves(270, 100, 3, 1) + waves(130, 100, 3, -1), 220);
-  var figNoseBlocked = card(nose(130, 110, 1.6) + '<rect x="92" y="138" width="78" height="14" rx="7" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>' + bread(300, 140, 1.3) + smell(285, 100), 220);
+  var figTwoDrums = card(drum(106, 128, 0.95, true) + drum(294, 128, 0.95, false) + arrow(294, 24, 294, 96, '#2563eb', 6), 220);
+  var figNoseBlocked = card(
+    '<circle cx="116" cy="112" r="54" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="4"/>' +
+    '<path d="M62,102 Q70,48 116,50 Q162,48 170,102 Q154,74 116,74 Q78,74 62,102 Z" fill="#1e293b"/>' +
+    '<circle cx="96" cy="102" r="6" fill="' + INK + '"/><circle cx="136" cy="102" r="6" fill="' + INK + '"/>' +
+    '<circle cx="116" cy="122" r="10" fill="#ef4444" stroke="#b91c1c" stroke-width="2.5"/>' +
+    '<path d="M98,136 Q116,126 134,136 L146,184 Q116,192 86,184 Z" fill="#fff" stroke="#94a3b8" stroke-width="3"/>' +
+    '<circle cx="144" cy="170" r="13" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="3"/>' +
+    bread(302, 146, 1.3) + smell(286, 102), 220);
   var figCovered = card(drum(110, 100, 1.3, true) + ear(280, 110, 1.4) + hand(318, 126, 1.1), 220);
   var figIceCup = card('<path d="M150,60 L250,60 L238,190 L162,190 Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="4" stroke-linejoin="round"/>' + ice(185, 120, 0.8) + ice(215, 150, 0.8), 220);
   var figBreadSmell = card(bread(200, 150, 1.8) + smell(180, 96) + smell(220, 90), 220);
@@ -112,7 +127,7 @@
 
   var lesson = {
     id: 's1-senses',
-    version: 3,
+    version: 4,
     minutes: 15,
     summary: q('Trong phòng tối om, mắt con có thấy gì không? Con thử xem nhé.', 'In a pitch-dark room, can your eyes see anything? Let us try.'),
     terms: [
@@ -161,16 +176,16 @@
           { type: 'chain', title: q('Mỗi giác quan làm một việc', 'Each sense has a job'), items: [
             { text: q('Mắt để nhìn.', 'Eyes are for seeing.'), svg: chainEye, alt: q('Con mắt nhìn bông hoa.', 'An eye looking at a flower.') },
             { text: q('Tai để nghe.', 'Ears are for hearing.'), svg: chainEar, alt: q('Cái tai nghe tiếng chuông kêu.', 'An ear hearing a ringing bell.') },
-            { text: q('Mũi để ngửi.', 'The nose is for smelling.'), svg: chainNose, alt: q('Cái mũi ngửi mùi bánh mì thơm.', 'A nose smelling warm bread.') },
+            { text: q('Mũi để ngửi.', 'The nose is for smelling.'), svg: chainNose, alt: q('Cái mũi ngửi mùi bông hoa thơm.', 'A nose smelling a sweet flower.') },
             { text: q('Lưỡi để nếm.', 'The tongue is for tasting.'), svg: chainTongue, alt: q('Cái miệng có lưỡi và viên kẹo.', 'A mouth with a tongue, and a sweet.') },
-            { text: q('Da biết nóng, lạnh.', 'Skin feels hot and cold.'), svg: chainSkin, alt: q('Bàn tay và viên đá lạnh.', 'A hand and a cold ice cube.') }
+            { text: q('Da biết ấm, lạnh, mềm, cứng.', 'Skin feels warm, cold, soft, hard.'), svg: chainSkin, alt: q('Bàn tay chạm vào cốc sữa ấm.', 'A hand touching a warm cup of milk.') }
           ] },
           { type: 'check', question: {
             id: 'w-bell', type: 'mcq', prompt: q('Con nghe tiếng chuông bằng gì?', 'What do you hear the bell with?'),
             figure: { svg: figBell, alt: q('Cái chuông đang kêu, có vòng tiếng hai bên.', 'A bell ringing, with sound lines on both sides.') },
             options: [
-              { text: q('Tai', 'Ears'), svg: pic(ear(80, 60, 1.3)), alt: q('Cái tai.', 'An ear.'), correct: true, feedback: q('Đúng. Tai nghe được tiếng chuông.', 'Yes. Ears hear the bell.') },
-              { text: q('Mắt', 'Eyes'), svg: pic(eye(80, 60, 1.5)), alt: q('Con mắt.', 'An eye.'), feedback: q('Mắt thấy cái chuông, nhưng tiếng kêu thì tai mới nghe được.', 'Eyes see the bell, but only ears hear its sound.') }
+              { text: q('Tai', 'Ears'), svg: pic(ear(80, 60, 1.3)), alt: q('Cái tai.', 'An ear.'), correct: true, feedback: q('Đúng rồi. Tai giúp con nghe tiếng chuông.', 'Right. Your ears hear the bell.') },
+              { text: q('Mắt', 'Eyes'), svg: pic(eye(80, 60, 1.5)), alt: q('Con mắt.', 'An eye.'), feedback: q('Con nhìn các vòng tiếng quanh chuông. Bộ phận nào nghe tiếng động?', 'Look at the sound lines by the bell. Which part hears sound?') }
             ],
             explain: q('Tiếng động thì tai nghe. Hình ảnh thì mắt nhìn.', 'Sounds are for ears. Pictures are for eyes.')
           } },
@@ -178,16 +193,16 @@
             { text: q('Có đèn chiếu, mắt thấy quả bóng.', 'Light shines: the eye sees the ball.'), svg: chainLight, alt: q('Bóng đèn chiếu sáng quả bóng, mũi tên từ quả bóng tới con mắt.', 'A lamp lights the ball; an arrow goes from the ball to the eye.') },
             { text: q('Tối om thì mắt không thấy.', 'Pitch dark: the eye sees nothing.'), svg: chainDark, alt: q('Căn phòng tối om, con mắt và dấu hỏi.', 'A pitch-dark room, an eye and a question mark.') },
             { text: q('Gõ trống, mặt trống rung.', 'Hit the drum: its skin shakes.'), svg: chainHit, alt: q('Dùi gõ vào trống, hạt gạo nảy lên, có vạch rung.', 'A stick hits the drum, rice grains jump, shaking lines.') },
-            { text: q('Trống đứng yên thì không kêu.', 'A still drum makes no sound.'), svg: chainStill, alt: q('Cái trống đứng yên và cái tai bị gạch chéo.', 'A still drum and a crossed-out ear.') }
+            { text: q('Mặt trống hết rung thì hết kêu.', 'When the skin stops shaking, sound stops.'), svg: chainStill, alt: q('Cái trống đứng yên và cái tai bị gạch chéo.', 'A still drum and a crossed-out ear.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('Có bạn nghĩ nhìn kĩ sẽ thấy trong bóng tối. Nhưng không có ánh sáng thì mắt không thấy được.', 'Some think staring hard helps in the dark. Without light, eyes cannot see.') },
-          { type: 'callout', kind: 'warning', text: q('Không nhìn thẳng Mặt Trời. Không nhét đồ vào tai, mũi. Không nếm thứ lạ. Tránh tiếng quá to.', 'Never look straight at the Sun. Never put things in your ears or nose. Never taste strange things. Keep away from very loud noise.') },
+          { type: 'callout', kind: 'myth', text: q('Tối lờ mờ vẫn có chút ánh sáng. Tối om không có ánh sáng thì mắt không thấy.', 'Dim light still has a little light. In pitch dark with no light, eyes see nothing.') },
+          { type: 'callout', kind: 'warning', text: q('Không nhìn thẳng Mặt Trời. Không nhét đồ vào tai, mũi. Không nếm thứ lạ.', 'Never look straight at the Sun. Never put things in ears or nose. Never taste strange things.') },
           { type: 'check', question: {
-            id: 'w-still', type: 'mcq', prompt: q('Mặt trống đứng yên. Trống có kêu không?', 'The drum skin is still. Does the drum make a sound?'),
-            figure: { svg: card(drum(200, 96, 1.5, false), 220), alt: q('Cái trống đứng yên, hạt gạo nằm yên.', 'A still drum, the rice grains lying still.') },
+            id: 'w-still', type: 'mcq', prompt: q('Nhìn trống có mũi tên. Trống đó có kêu không?', 'Look at the arrow drum. Does it make a sound?'),
+            figure: { svg: figTwoDrums, alt: q('Hai cái trống: trống bên trái có hạt gạo nảy, trống bên phải có mũi tên chỉ vào và hạt gạo nằm yên.', 'Two drums: the left drum has jumping rice, the right drum has an arrow and still rice.') },
             options: [
-              { text: q('Không kêu', 'No sound'), svg: pic(ear(80, 60, 1.2) + cross(80, 60, 34, GREY)), alt: q('Cái tai bị gạch chéo: không nghe thấy gì.', 'A crossed-out ear: nothing to hear.'), correct: true, feedback: q('Đúng. Mặt trống không rung thì không có tiếng.', 'Yes. The skin is not shaking, so there is no sound.') },
-              { text: q('Có kêu', 'It makes a sound'), svg: pic(ear(56, 60, 1.2) + waves(96, 60, 3, 1)), alt: q('Cái tai và các vạch tiếng.', 'An ear and sound lines.'), feedback: q('Tiếng trống chỉ có khi mặt trống rung. Trống đứng yên thì im lặng.', 'A drum only sounds while its skin shakes. A still drum is quiet.') }
+              { text: q('Không kêu', 'No sound'), svg: pic(ear(80, 60, 1.2) + cross(80, 60, 34, GREY)), alt: q('Cái tai bị gạch chéo: không nghe thấy gì.', 'A crossed-out ear: nothing to hear.'), correct: true, feedback: q('Đúng rồi. Hạt gạo nằm yên vì mặt trống không rung.', 'Right. The rice is still because the drum is not shaking.') },
+              { text: q('Đang kêu', 'Has sound'), svg: pic(ear(56, 60, 1.2) + waves(96, 60, 3, 1)), alt: q('Cái tai và các vạch tiếng.', 'An ear and sound lines.'), feedback: q('Con nhìn hạt gạo trên trống có mũi tên. Hạt gạo có nảy không?', 'Look at the rice on the arrow drum. Is it jumping?') }
             ],
             explain: q('Vật rung thì phát ra tiếng. Không rung thì không có tiếng.', 'Shaking things make sound. No shaking, no sound.')
           } }
@@ -195,47 +210,47 @@
       },
       summary: {
         links: [{ lesson: 'm1-numbers-10', note: { vi: 'Đếm đủ 5 giác quan và đồ vật quanh con.', en: 'Count all 5 senses and objects around you.' } }],
-        figure: { svg: figSummary, alt: q('Khuôn mặt bạn nhỏ ở giữa. Xung quanh: mắt để nhìn, tai để nghe, mũi để ngửi, miệng và lưỡi để nếm, bàn tay để chạm.', 'A child’s face in the middle. Around it: eyes to see, ears to hear, a nose to smell, a mouth and tongue to taste, a hand to touch.') },
+        figure: { svg: figSummary, alt: q('Bốn ô giác quan: mắt và đèn để nhìn, tai và chuông để nghe, mũi và miệng để ngửi và nếm, bàn tay và cốc sữa ấm để chạm.', 'Four sense boxes: eye and lamp to see, ear and bell to hear, nose and mouth to smell and taste, hand and warm cup to touch.') },
         keyPoints: [
           { text: q('Mắt nhìn, cần ánh sáng.', 'Eyes see, with light.'), svg: kpEye, alt: q('Bóng đèn sáng và con mắt.', 'A shining lamp and an eye.') },
           { text: q('Tai nghe vật rung.', 'Ears hear shaking things.'), svg: kpEar, alt: q('Cái trống đang rung và cái tai.', 'A shaking drum and an ear.') },
           { text: q('Mũi ngửi mùi.', 'Noses smell.'), svg: kpNose, alt: q('Cái mũi và bông hoa thơm.', 'A nose and a sweet flower.') },
           { text: q('Lưỡi nếm vị.', 'Tongues taste.'), svg: kpTongue, alt: q('Cái miệng và viên kẹo.', 'A mouth and a sweet.') },
-          { text: q('Da biết nóng, lạnh.', 'Skin feels hot and cold.'), svg: kpSkin, alt: q('Bàn tay và viên đá.', 'A hand and an ice cube.') }
+          { text: q('Da biết khi con chạm.', 'Skin feels what you touch.'), svg: kpSkin, alt: q('Bàn tay và cốc sữa ấm.', 'A hand and a warm cup of milk.') }
         ]
       },
       practice: {
         questions: [
           { id: 'p-blocked-nose', type: 'mcq', kind: 'find-error',
             prompt: q('Na nói ngạt mũi vẫn ngửi rõ. Na nói đúng không?', 'Na says: a blocked nose still smells well. Is Na right?'),
-            figure: { svg: figNoseBlocked, alt: q('Cái mũi bị bịt, bên cạnh là bánh mì thơm.', 'A blocked nose next to warm bread.') },
+            figure: { svg: figNoseBlocked, alt: q('Bạn nhỏ mũi đỏ đang cầm khăn giấy, bên cạnh là ổ bánh mì thơm.', 'A child with a red nose holding a tissue, next to warm bread.') },
             options: [
-              { text: q('Na sai', 'Na is wrong'), svg: pic(nose(60, 60, 1.1) + smell(104, 84) + cross(112, 62, 22, GREY)), alt: q('Cái mũi, hơi thơm bị gạch chéo: ngửi kém đi.', 'A nose, and the smell crossed out: smelling less.'), correct: true, feedback: q('Đúng. Mũi bị tắc thì mùi khó vào, nên ngửi kém đi.', 'Yes. A blocked nose lets little smell in, so you smell less.') },
-              { text: q('Na đúng', 'Na is right'), svg: pic(nose(70, 60, 1.1) + smell(110, 70)), alt: q('Mũi ngửi thấy mùi.', 'A nose smelling.'), feedback: q('Khi bị cảm, mũi tắc, con thấy đồ ăn kém thơm. Mũi cần thông mới ngửi rõ.', 'When you have a cold, food smells weaker. A nose must be clear to smell well.') }
+              { text: q('Na sai', 'Na is wrong'), svg: pic(nose(60, 60, 1.1) + smell(104, 84) + cross(112, 62, 22, GREY)), alt: q('Cái mũi, hơi thơm bị gạch chéo: ngửi kém đi.', 'A nose, and the smell crossed out: smelling less.'), correct: true, feedback: q('Đúng rồi. Mũi bị tắc nên ngửi kém đi.', 'Right. A blocked nose smells less well.') },
+              { text: q('Na đúng', 'Na is right'), svg: pic(nose(70, 60, 1.1) + smell(110, 70)), alt: q('Mũi ngửi thấy mùi.', 'A nose smelling.'), feedback: q('Con nhớ lại lúc bị cảm nghẹt mũi. Lúc đó con có ngửi rõ không?', 'Think of having a cold and blocked nose. Can you smell well then?') }
             ],
             explain: q('Mũi thông thì mới ngửi rõ mùi.', 'A clear nose smells best.') },
           { id: 'p-covered-ears', type: 'mcq', kind: 'what-if',
             prompt: q('Con bịt tai lại. Tiếng trống thế nào?', 'You cover your ears. How does the drum sound?'),
             figure: { svg: figCovered, alt: q('Cái trống đang kêu, bàn tay che lên cái tai.', 'A drum sounding, a hand covering an ear.') },
             options: [
-              { text: q('Nghe nhỏ đi', 'Quieter'), svg: pic(ear(52, 60, 0.9) + hand(84, 76, 0.7) + waves(128, 60, 1, 1)), alt: q('Tai bị che, chỉ một vạch tiếng nhỏ.', 'A covered ear, one small sound line.'), correct: true, feedback: q('Đúng. Tay chặn bớt tiếng, nên nghe nhỏ đi.', 'Yes. Your hands block some sound, so it is quieter.') },
-              { text: q('Nghe to hơn', 'Louder'), svg: pic(ear(50, 60, 0.9) + waves(90, 60, 3, 1)), alt: q('Tai và ba vạch tiếng to.', 'An ear and three big sound lines.'), feedback: q('Bịt tai thì tiếng khó vào tai hơn. Vì vậy tiếng nghe nhỏ đi, không to hơn.', 'Covering your ears lets less sound in. So it sounds quieter, not louder.') }
+              { text: q('Nghe nhỏ đi', 'Sounds quieter'), svg: pic(ear(52, 60, 0.9) + hand(84, 76, 0.7) + waves(128, 60, 1, 1)), alt: q('Tai bị che, chỉ một vạch tiếng nhỏ.', 'A covered ear, one small sound line.'), correct: true, feedback: q('Đúng rồi. Bàn tay chặn bớt tiếng vào tai.', 'Right. Your hands block some sound from your ears.') },
+              { text: q('Nghe to hơn', 'Sounds louder'), svg: pic(ear(50, 60, 0.9) + waves(90, 60, 3, 1)), alt: q('Tai và ba vạch tiếng to.', 'An ear and three big sound lines.'), feedback: q('Con thử lấy tay che nhẹ hai tai xem tiếng xung quanh đổi thế nào?', 'Try gently covering your ears. How do the sounds around you change?') }
             ],
-            explain: q('Tiếng phải vào được tai thì mới nghe rõ.', 'Sound has to reach your ears for you to hear it well.') },
+            explain: q('Tay chặn bớt tiếng vào tai. Con nhớ tránh tiếng quá to nhé.', 'Hands block some sound. Remember to keep away from very loud noise.') },
           { id: 'p-ice', type: 'mcq', kind: 'explain',
             prompt: q('Cái gì giúp con biết cốc nước đá lạnh?', 'What tells you the ice water is cold?'),
             figure: { svg: figIceCup, alt: q('Cốc nước có hai viên đá.', 'A glass of water with two ice cubes.') },
             options: [
-              { text: q('Da tay', 'The skin of my hand'), svg: pic(hand(80, 70, 1.2)), alt: q('Bàn tay.', 'A hand.'), correct: true, feedback: q('Đúng. Da tay chạm vào cốc và biết cốc lạnh.', 'Yes. The skin of your hand touches the glass and feels the cold.') },
-              { text: q('Tai', 'My ears'), svg: pic(ear(80, 60, 1.3)), alt: q('Cái tai.', 'An ear.'), feedback: q('Tai để nghe tiếng. Nóng hay lạnh thì da mới biết.', 'Ears are for sounds. Skin is what feels hot and cold.') }
+              { text: q('Da tay', 'My hand'), svg: pic(hand(80, 70, 1.2)), alt: q('Bàn tay.', 'A hand.'), correct: true, feedback: q('Đúng rồi. Da tay chạm vào cốc là biết lạnh.', 'Right. The skin on your hand touches the glass and feels cold.') },
+              { text: q('Tai con', 'My ears'), svg: pic(ear(80, 60, 1.3)), alt: q('Cái tai.', 'An ear.'), feedback: q('Con cầm cốc nước đá bằng bộ phận nào để thấy lạnh?', 'Which part holds the cold glass to feel the chill?') }
             ],
-            explain: q('Da cho con biết nóng, lạnh, mềm, cứng.', 'Skin tells you hot, cold, soft and hard.') },
+            explain: q('Da cho con biết ấm, lạnh, mềm, cứng.', 'Skin tells you warm, cold, soft and hard.') },
           { id: 'p-bread', type: 'mcq', kind: 'real-world',
             prompt: q('Con biết bánh mì thơm nhờ gì?', 'How do you know the bread smells nice?'),
             figure: { svg: figBreadSmell, alt: q('Ổ bánh mì có hơi thơm bay lên.', 'A loaf of bread with a nice smell rising.') },
             options: [
-              { text: q('Mũi', 'My nose'), svg: pic(nose(80, 60, 1.3)), alt: q('Cái mũi.', 'A nose.'), correct: true, feedback: q('Đúng. Mũi ngửi thấy mùi thơm của bánh.', 'Yes. Your nose smells the bread.') },
-              { text: q('Lưỡi', 'My tongue'), svg: pic(mouth(80, 60, 1.3)), alt: q('Cái miệng và lưỡi.', 'A mouth and tongue.'), feedback: q('Lưỡi nếm vị khi ăn. Mùi thơm bay tới thì mũi ngửi.', 'The tongue tastes when you eat. A smell in the air is for the nose.') }
+              { text: q('Mũi ngửi', 'My nose'), svg: pic(nose(80, 60, 1.3)), alt: q('Cái mũi.', 'A nose.'), correct: true, feedback: q('Đúng rồi. Mũi giúp con ngửi mùi bánh thơm.', 'Right. Your nose smells the warm bread.') },
+              { text: q('Lưỡi nếm', 'My tongue'), svg: pic(mouth(80, 60, 1.3)), alt: q('Cái miệng và lưỡi.', 'A mouth and tongue.'), feedback: q('Con chưa ăn bánh, chỉ thấy hơi thơm bay lên. Bộ phận nào ngửi mùi?', 'You have not eaten it yet, only smelled it. Which part smells?') }
             ],
             explain: q('Mùi thì mũi ngửi, vị thì lưỡi nếm.', 'Smells are for the nose; tastes are for the tongue.') }
         ]
@@ -247,16 +262,16 @@
             prompt: q('Thấy viên kẹo lạ dưới đất, con làm gì?', 'You find a strange sweet on the floor. What do you do?'),
             figure: { svg: figCandyFloor, alt: q('Viên kẹo lạ nằm trên sàn nhà.', 'A strange sweet lying on the floor.') },
             options: [
-              { text: q('Báo bố mẹ', 'Tell a parent'), svg: pic('<circle cx="50" cy="44" r="16" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="3"/><rect x="36" y="62" width="28" height="40" rx="8" fill="#2563eb"/><circle cx="112" cy="58" r="12" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="3"/><rect x="102" y="72" width="20" height="30" rx="6" fill="#22c55e"/>'), alt: q('Bạn nhỏ đi tới chỗ bố mẹ.', 'A child going to a parent.'), correct: true, feedback: q('Đúng. Đồ lạ có thể bẩn hoặc độc. Báo bố mẹ là an toàn.', 'Yes. Strange things may be dirty or harmful. Telling a parent is safe.') },
-              { text: q('Nếm thử', 'Taste it'), svg: pic(mouth(64, 62, 1) + candy(126, 50, 0.7)), alt: q('Cái miệng sắp ăn viên kẹo.', 'A mouth about to eat the sweet.'), feedback: q('Không nếm đồ lạ. Kẹo rơi dưới đất có thể bẩn hoặc độc.', 'Never taste strange things. A sweet from the floor may be dirty or harmful.') }
+              { text: q('Báo bố mẹ', 'Tell a parent'), svg: pic('<circle cx="50" cy="44" r="16" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="3"/><rect x="36" y="62" width="28" height="40" rx="8" fill="#2563eb"/><circle cx="112" cy="58" r="12" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="3"/><rect x="102" y="72" width="20" height="30" rx="6" fill="#22c55e"/>'), alt: q('Bạn nhỏ đi tới chỗ bố mẹ.', 'A child going to a parent.'), correct: true, feedback: q('Đúng rồi. Báo bố mẹ giúp con luôn an toàn.', 'Right. Telling a parent keeps you safe.') },
+              { text: q('Nếm thử', 'Taste it now'), svg: pic(mouth(64, 62, 1) + candy(126, 50, 0.7)), alt: q('Cái miệng sắp ăn viên kẹo.', 'A mouth about to eat the sweet.'), feedback: q('Viên kẹo rơi dưới sàn có thể bẩn. Con nên hỏi ai trước?', 'A sweet on the floor may be dirty. Who should you ask first?') }
             ],
             explain: q('Thấy đồ ăn lạ thì không nếm, báo người lớn.', 'Do not taste strange food; tell a grown-up.') },
           { id: 'a-sun', type: 'mcq', kind: 'real-world',
-            prompt: q('Trời nắng to. Con có nhìn thẳng Mặt Trời không?', 'It is very sunny. Do you look straight at the Sun?'),
-            figure: { svg: figSunny, alt: q('Bạn nhỏ đội mũ dưới trời nắng to.', 'A child in a cap under a bright sun.') },
+            prompt: q('Trưa nắng chói, con có nhìn lên Mặt Trời không?', 'Bright noon sun: do you look up at it?'),
+            figure: { svg: figSunny, alt: q('Bạn nhỏ đội mũ đứng ngoài sân chơi buổi trưa nắng chói.', 'A child in a cap at the bright midday playground.') },
             options: [
-              { text: q('Không nhìn', 'No'), svg: pic('<circle cx="80" cy="66" r="24" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="3"/><path d="M50,54 Q80,24 110,54 Z" fill="#2563eb"/><path d="M68,72 q6,4 12,0 M86,72 q6,4 12,0" stroke="' + INK + '" stroke-width="3" fill="none"/>'), alt: q('Bạn nhỏ đội mũ, nhìn xuống.', 'A child in a cap looking down.'), correct: true, feedback: q('Đúng. Ánh nắng quá mạnh làm hỏng mắt. Đội mũ và nhìn xuống.', 'Yes. Strong sunlight hurts the eyes. Wear a cap and look away.') },
-              { text: q('Nhìn lâu', 'Stare at it'), svg: pic(eye(56, 74, 0.9) + sun(124, 36, 14) + arrow(84, 64, 106, 48, '#64748b', 4)), alt: q('Con mắt nhìn thẳng lên Mặt Trời.', 'An eye looking straight up at the Sun.'), feedback: q('Không được nhìn thẳng Mặt Trời. Ánh nắng mạnh làm đau và hỏng mắt.', 'Never look straight at the Sun. Strong light can hurt your eyes.') }
+              { text: q('Không nhìn', 'Look away'), svg: pic('<circle cx="80" cy="66" r="24" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="3"/><path d="M50,54 Q80,24 110,54 Z" fill="#2563eb"/><path d="M68,72 q6,4 12,0 M86,72 q6,4 12,0" stroke="' + INK + '" stroke-width="3" fill="none"/>'), alt: q('Bạn nhỏ đội mũ, nhìn xuống.', 'A child in a cap looking down.'), correct: true, feedback: q('Đúng rồi. Đội mũ và tránh nhìn Mặt Trời giúp giữ mắt.', 'Right. Wearing a hat and looking away keeps your eyes safe.') },
+              { text: q('Nhìn thẳng', 'Stare up'), svg: pic(eye(56, 74, 0.9) + sun(124, 36, 14) + arrow(84, 64, 106, 48, '#64748b', 4)), alt: q('Con mắt nhìn thẳng lên Mặt Trời.', 'An eye looking straight up at the Sun.'), feedback: q('Ánh nắng trưa rất chói, làm đau mắt. Mắt con có nên nhìn lên đó?', 'Midday sun is very bright and hurts eyes. Should you look at it?') }
             ],
             explain: q('Mắt cần ánh sáng, nhưng ánh sáng quá mạnh làm hỏng mắt.', 'Eyes need light, but light that is too strong hurts them.') }
         ],
@@ -268,7 +283,7 @@
           { id: 'c-drum', front: q('Tiếng trống từ đâu ra?', 'Where does the drum sound come from?'), back: q('Mặt trống rung.', 'The shaking drum skin.'), figure: { svg: kpEar, alt: q('Cái trống đang rung và cái tai.', 'A shaking drum and an ear.') } },
           { id: 'c-nose', front: q('Ngạt mũi thì ngửi thế nào?', 'With a blocked nose, how well do you smell?'), back: q('Ngửi kém đi.', 'Less well.') },
           { id: 'c-strange', front: q('Thấy đồ ăn lạ, có nếm không?', 'Do you taste strange food?'), back: q('Không. Báo bố mẹ.', 'No. Tell a parent.') },
-          { id: 'c-skin', front: q('Da giúp con biết gì?', 'What does your skin tell you?'), back: q('Nóng, lạnh, mềm, cứng.', 'Hot, cold, soft, hard.') }
+          { id: 'c-skin', front: q('Da giúp con biết gì?', 'What does your skin tell you?'), back: q('Ấm, lạnh, mềm, cứng.', 'Warm, cold, soft, hard.') }
         ]
       }
     }

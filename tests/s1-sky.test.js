@@ -224,3 +224,101 @@ test('the widget completes every explore task', () => {
     assert.ok(calls.has(task.id), `Missing ctx.done('${task.id}')`);
   }
 });
+
+test('version is bumped to 3', () => {
+  assert.equal(lesson.version, 3);
+});
+
+test('widget DOM interaction completes tasks only at target hours', () => {
+  function makeEl(tag) {
+    return {
+      tagName: tag.toUpperCase(), attrs: {}, children: [], listeners: {},
+      className: '', hidden: false, disabled: false, value: '', innerHTML: '', textContent: '',
+      setAttribute(k, v) { this.attrs[k] = String(v); },
+      getAttribute(k) { return this.attrs[k]; },
+      appendChild(c) { if (c) this.children.push(c); return c; },
+      addEventListener(ev, fn) { (this.listeners[ev] ||= []).push(fn); },
+      click() { if (this.disabled) return; (this.listeners.click || []).forEach(fn => fn({ target: this })); },
+      emit(ev) { (this.listeners[ev] || []).forEach(fn => fn({ target: this })); }
+    };
+  }
+  function walk(node, out = []) {
+    if (!node || typeof node !== 'object') return out;
+    out.push(node);
+    for (const c of node.children || []) walk(c, out);
+    return out;
+  }
+  const origUi = KL.ui, origSvg = KL.svg;
+  KL.ui = {
+    h(spec, attrs, children) {
+      const parts = spec.split('.');
+      const el = makeEl(parts[0] || 'div');
+      if (parts.length > 1) el.className = parts.slice(1).join(' ');
+      if (attrs) for (const [k, v] of Object.entries(attrs)) {
+        if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+        else el.setAttribute(k, v);
+      }
+      const list = Array.isArray(children) ? children : children != null ? [children] : [];
+      for (const c of list) el.appendChild(typeof c === 'string' ? { textContent: c } : c);
+      return el;
+    },
+    bi(b) { return { textContent: b?.vi || '' }; },
+    clear(el) { el.children = []; return el; },
+    addStyle() {}
+  };
+  KL.svg = Object.assign({}, origSvg, { create() { return makeEl('svg'); } });
+  try {
+    const host = makeEl('div'), done = [];
+    KL.widgets[id + '/day-slider'](host, { done: t => done.push(t) });
+    const byRole = r => walk(host).find(n => n.attrs && n.attrs['data-role'] === r);
+    assert.deepEqual(done, [], 'no task done on load');
+    byRole('hour-plus').click(); // 10h
+    assert.deepEqual(done, [], '10h does not complete any task');
+    const range = byRole('hour-range');
+    range.value = '18'; range.emit('change');
+    assert.ok(!done.includes('evening'), '18h is not past 18h');
+    byRole('hour-6').click();
+    assert.ok(done.includes('morning'), '6h completes morning');
+    byRole('hour-12').click();
+    assert.ok(done.includes('noon'), '12h completes noon');
+    byRole('hour-20').click();
+    assert.ok(done.includes('evening'), '20h completes evening');
+  } finally {
+    KL.ui = origUi;
+    KL.svg = origSvg;
+  }
+});
+
+function checkSvgBounds(svg, label) {
+  const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  if (!vb) return [];
+  const W = +vb[1], H = +vb[2], issues = [];
+  for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const attr = m[1], raw = m[2].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (!raw) continue;
+    const x = +(attr.match(/\sx="(-?[\d.]+)"/) || [])[1];
+    const y = +(attr.match(/\sy="(-?[\d.]+)"/) || [])[1];
+    const size = +(attr.match(/\sfont-size="([\d.]+)"/) || [])[1];
+    const anchor = (attr.match(/\stext-anchor="([^"]+)"/) || [])[1] || 'start';
+    const isEn = /\sclass="en"/.test(attr);
+    if (!Number.isFinite(size) || size < 18) issues.push(`${label}: size ${size} < 18 ("${raw}")`);
+    if (!isEn && W >= 400 && size < 22) issues.push(`${label}: VI size ${size} < 22 ("${raw}")`);
+    const w = raw.length * 0.55 * size;
+    const left = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    const right = anchor === 'middle' ? x + w / 2 : anchor === 'end' ? x : x + w;
+    if (left < 2 || right > W - 2 || y - size * 0.85 < 2 || y + size * 0.25 > H - 2) {
+      issues.push(`${label}: "${raw}" out of [${W}x${H}] (L=${left.toFixed(1)}, R=${right.toFixed(1)}, y=${y})`);
+    }
+  }
+  return issues;
+}
+
+test('rule 91: all SVG text fits within 4 edges and meets minimum size', () => {
+  const issues = [];
+  for (const [trail, entry] of lessonEntries(lesson)) {
+    if (typeof entry.svg === 'string') issues.push(...checkSvgBounds(entry.svg, trail));
+  }
+  assert.deepEqual(issues, []);
+  const badSvg = '<svg viewBox="0 0 400 100"><text x="380" y="50" font-size="26" text-anchor="middle">Chữ bị tràn mép phải</text></svg>';
+  assert.ok(checkSvgBounds(badSvg, 'overflow-check').length > 0, 'overflow self-test must catch clipped centered text');
+});
