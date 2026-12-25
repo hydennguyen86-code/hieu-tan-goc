@@ -1440,7 +1440,7 @@ KL.defineManifest({
       ref: { vi: 'KHTN 9 · Chương IX Bài 30–31', en: 'Science 9 · Chapter IX Lessons 30–31' },
       prerequisites: ['c9-lipid-sugars'], related: [] },
     { id: 'c9-fish-sauce-grade', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
-      title: { vi: 'Đọc độ đạm trên chai nước mắm', en: 'Reading the protein grade on fish sauce' },
+      title: { vi: 'Đọc độ đạm trên chai nước mắm', en: 'Reading the nitrogen grade on fish sauce' },
       ref: { vi: 'Liên môn KHTN 9 Protein · Toán 9 Hệ phương trình bậc nhất hai ẩn', en: 'Cross-subject: Science 9 Proteins · Maths 9 systems of linear equations' },
       prerequisites: [], related: ['c9-starch-protein', 'm9-linear-systems'] },
     { id: 'c9-polymers', grade: 9, subject: 'chemistry', owner: 'Gemini-SGK',
