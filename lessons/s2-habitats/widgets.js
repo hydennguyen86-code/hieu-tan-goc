@@ -21,38 +21,38 @@
   var ITEMS = [
     { id: 'fish', home: 'water', label: q('Cá', 'Fish'),
       reason: q('Cá có vây để bơi, có mang để thở dưới nước.', 'A fish has fins to swim and gills to breathe in water.'),
-      hint: q('Cá thở bằng mang, lên cạn là chết. Cá chỉ sống dưới nước.', 'A fish breathes with gills and dies on land. It lives only in water.') },
+      hint: q('Cá chép thở bằng mang trong nước, không sống được trên cạn.', 'A carp breathes with gills in water, so it cannot live on land.') },
     { id: 'shrimp', home: 'water', label: q('Tôm', 'Shrimp'),
-      reason: q('Tôm có nhiều chân bơi và vỏ cứng. Tôm thở dưới nước.', 'A shrimp has many swimming legs and a hard shell. It breathes in water.'),
-      hint: q('Tôm không phải cá, nhưng tôm cũng chỉ sống dưới nước.', 'A shrimp is not a fish, but it also lives only in water.') },
+      reason: q('Tôm có nhiều chân bơi và vỏ cứng, thở dưới nước.', 'A shrimp has many swimming legs and a hard shell, breathing in water.'),
+      hint: q('Tôm không phải cá, nhưng tôm chỉ sống dưới nước, con thử lại nhé.', 'A shrimp is not a fish, but it lives only in water. Try again.') },
     { id: 'crab', home: 'water', label: q('Cua', 'Crab'),
-      reason: q('Cua có mai cứng và hai càng. Cua sống dưới nước.', 'A crab has a hard shell and two claws. It lives in water.'),
-      hint: q('Cua không phải cá, nhưng cua sống dưới nước, trong ao và ruộng.', 'A crab is not a fish, but it lives in water, in ponds and rice fields.') },
+      reason: q('Cua có mai cứng và hai càng, sống dưới nước.', 'A crab has a hard shell and two claws, living in water.'),
+      hint: q('Cua không phải cá, nhưng cua sống dưới ao và ruộng nước, con thử lại nhé.', 'A crab is not a fish, but it lives in ponds and wet fields. Try again.') },
     { id: 'duck', home: 'both', label: q('Vịt', 'Duck'),
-      reason: q('Chân vịt có màng để bơi dưới ao. Vịt cũng đi lại, ngủ trên bờ.', 'A duck has webbed feet to swim in the pond. It also walks and sleeps on land.'),
-      hint: q('Vịt bơi dưới ao, rồi lên bờ đi lại và ngủ. Vịt ở cả hai nơi.', 'A duck swims in the pond, then walks and sleeps on land. It uses both places.'),
+      reason: q('Chân vịt có màng để bơi dưới ao, còn đi lại và ngủ trên bờ.', 'A duck has webbed feet to swim in ponds, and walks and sleeps on land.'),
+      hint: q('Vịt bơi dưới ao, rồi lên bờ đi lại và ngủ, con chọn lại nhé.', 'A duck swims in the pond, then walks and sleeps on land. Try again.'),
       hints: {
-        land: q('Vịt còn bơi giỏi dưới ao nhờ chân có màng. Vịt ở cả hai nơi.', 'A duck also swims well with its webbed feet. It uses both places.'),
-        water: q('Vịt còn lên bờ đi lại, ngủ và đẻ trứng. Vịt ở cả hai nơi.', 'A duck also walks, sleeps and lays eggs on land. It uses both places.')
+        land: q('Vịt còn bơi giỏi dưới ao nhờ chân có màng, con thử ô khác nhé.', 'A duck also swims well with webbed feet. Try another box.'),
+        water: q('Vịt còn lên bờ đi lại, ngủ và đẻ trứng, con thử ô khác nhé.', 'A duck also walks, sleeps and lays eggs on land. Try another box.')
       } },
     { id: 'hen', home: 'land', label: q('Gà', 'Hen'),
       reason: q('Chân gà có ngón rời, móng khoẻ để bới đất tìm mồi.', 'A hen has separate toes and strong claws to scratch the ground for food.'),
-      hint: q('Chân gà không có màng, gà không bơi được. Gà sống trên cạn.', 'A hen has no webbed feet and cannot swim. It lives on land.') },
+      hint: q('Chân gà không có màng nên gà không bơi được, con thử ô khác nhé.', 'A hen has no webbed feet and cannot swim. Try another box.') },
     { id: 'cat', home: 'land', label: q('Mèo', 'Cat'),
       reason: q('Chân mèo có đệm thịt, đi êm trên mặt đất.', 'A cat has soft paw pads to walk quietly on the ground.'),
-      hint: q('Mèo không sống dưới nước. Mèo sống trên cạn, trong nhà và ngoài vườn.', 'A cat does not live in water. It lives on land, in homes and gardens.') },
+      hint: q('Mèo đi trên mặt đất và không sống dưới nước, con thử ô khác nhé.', 'A cat walks on land and does not live in water. Try another box.') },
     { id: 'frog', home: 'both', label: q('Ếch', 'Frog'),
-      reason: q('Chân sau của ếch dài, có màng. Ếch bơi dưới ao và nhảy trên bờ.', 'A frog has long webbed back legs. It swims in the pond and hops on the bank.'),
-      hint: q('Ếch vừa bơi dưới ao, vừa nhảy trên bờ. Con chọn ô "Cả hai".', 'A frog swims in the pond and hops on the bank. Choose "Both".') },
+      reason: q('Chân sau của ếch dài, có màng, thích chỗ ẩm bên bờ ao.', 'A frog has long webbed back legs, and likes damp pond banks.'),
+      hint: q('Ếch cần chỗ ẩm, vừa bơi dưới ao vừa nhảy trên bờ, con thử ô khác nhé.', 'A frog needs damp spots, swims in ponds and hops on banks. Try another box.') },
     { id: 'lotus', home: 'water', label: q('Sen', 'Lotus'),
-      reason: q('Lá sen to, nổi trên mặt nước. Rễ sen bám trong bùn đáy ao.', 'Lotus leaves are big and float on the water. Its roots hold the mud at the bottom.'),
-      hint: q('Không phải cây nào cũng sống trên cạn. Sen sống dưới nước.', 'Not every plant lives on land. A lotus lives in water.') },
+      reason: q('Lá sen to nổi trên mặt nước, rễ sen bám trong bùn đáy ao.', 'Lotus leaves float on the water, and its roots hold the pond mud.'),
+      hint: q('Không phải cây nào cũng ở trên cạn, sen mọc dưới ao, con thử lại nhé.', 'Not every plant lives on land, a lotus grows in ponds. Try again.') },
     { id: 'hyacinth', home: 'water', label: q('Bèo tây', 'Water hyacinth'),
-      reason: q('Bèo tây có cuống phồng giúp nổi, rễ thả trong nước.', 'A water hyacinth has puffy stalks to float and roots hanging in the water.'),
-      hint: q('Không phải cây nào cũng sống trên cạn. Bèo tây nổi trên mặt ao.', 'Not every plant lives on land. A water hyacinth floats on the pond.') },
+      reason: q('Bèo tây có cuống phồng giúp nổi, rễ thả trong nước.', 'A water hyacinth has puffy stalks to float, with roots in water.'),
+      hint: q('Không phải cây nào cũng ở trên cạn, bèo tây nổi trên mặt ao.', 'Not every plant lives on land, a water hyacinth floats on ponds.') },
     { id: 'tree', home: 'land', label: q('Cây bàng', 'Tropical almond tree'),
       reason: q('Cây bàng có rễ bám sâu vào đất để hút nước.', 'The tree has roots deep in the soil to take up water.'),
-      hint: q('Cây bàng cần rễ bám trong đất. Cây bàng sống trên cạn.', 'This tree needs its roots in the soil. It lives on land.') }
+      hint: q('Cây bàng cần rễ bám sâu trong đất, con thử ô khác nhé.', 'This tree needs roots deep in the soil. Try another box.') }
   ];
   var BY = {};
   ITEMS.forEach(function (it) { BY[it.id] = it; });
@@ -79,14 +79,15 @@
 
   function fish(c, dark, mood) {
     c = c || '#38bdf8'; dark = dark || '#0369a1';
-    var eye = mood === 'tired' ? '<path d="M-38,-9 L-30,-1 M-30,-9 L-38,-1" stroke="' + INK + '" stroke-width="2.5" stroke-linecap="round"/>' : eyeDot(-33, -5, 5);
+    var eye = mood === 'tired' ? '<path d="M-38,-5 Q-34,0 -30,-5" stroke="' + INK + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>' : eyeDot(-33, -5, 5);
     var mouth = mood === 'happy' ? '<path d="M-44,4 Q-38,10 -32,5" stroke="' + INK + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>' : '<path d="M-45,4 L-38,4" stroke="' + INK + '" stroke-width="2.5" stroke-linecap="round"/>';
-    return '<path d="M30,0 L56,-22 L50,0 L56,22 Z" fill="' + c + '" stroke="' + dark + '" stroke-width="3" stroke-linejoin="round"/>' +
+    var body = '<path d="M30,0 L56,-22 L50,0 L56,22 Z" fill="' + c + '" stroke="' + dark + '" stroke-width="3" stroke-linejoin="round"/>' +
       '<path d="M-16,-19 Q2,-42 20,-18 Z" fill="' + c + '" stroke="' + dark + '" stroke-width="3" stroke-linejoin="round"/>' +
       '<ellipse cx="-4" cy="0" rx="42" ry="22" fill="' + c + '" stroke="' + dark + '" stroke-width="3"/>' +
       '<path d="M-14,8 Q6,8 16,22 Q-2,22 -14,8 Z" fill="' + c + '" stroke="' + dark + '" stroke-width="2.5" stroke-linejoin="round"/>' +
       '<path d="M-22,-15 Q-13,0 -22,15" stroke="' + dark + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
       '<path d="M0,-8 q6,4 0,8 M12,-8 q6,4 0,8" stroke="' + dark + '" stroke-width="2" fill="none" opacity=".6"/>' + eye + mouth;
+    return mood === 'tired' ? '<g transform="rotate(8) scale(1 0.88)">' + body + '</g>' : body;
   }
   function shrimp() {
     var C = '#fb923c', D = '#9a3412', s = '';
@@ -112,7 +113,7 @@
     s += '<ellipse cx="0" cy="4" rx="32" ry="20" fill="' + C + '" stroke="' + D + '" stroke-width="3"/><path d="M-14,14 Q0,20 14,14" stroke="' + D + '" stroke-width="2.5" fill="none"/>';
     return s;
   }
-  function webFoot(c, d) { return '<path d="M0,0 L-14,12 L-6,10 L0,15 L6,10 L14,12 Z" fill="' + c + '" stroke="' + d + '" stroke-width="2" stroke-linejoin="round"/>'; }
+  function webFoot(c, d) { return '<path d="M0,0 L-14,12 Q-7,10 0,15 Q7,10 14,12 Z" fill="' + c + '" stroke="' + d + '" stroke-width="2" stroke-linejoin="round"/><path d="M0,0 L-14,12 M0,0 L0,15 M0,0 L14,12" stroke="' + d + '" stroke-width="2" stroke-linecap="round"/>'; }
   function duck() {
     var B = '#fde047', D = '#a16207', O = '#f97316', OD = '#9a3412';
     return '<path d="M2,26 L0,34 M18,26 L18,34" stroke="' + OD + '" stroke-width="4" stroke-linecap="round"/>' + g(0, 34, 1, webFoot(O, OD)) + g(18, 34, 1, webFoot(O, OD)) +
@@ -203,11 +204,11 @@
   var WATER = '#bae6fd', GRASS = '#bbf7d0', MUD = '#a8a29e', SOIL = '#d6a77a';
   function bigWebFoot(x, y, s) {
     return g(x, y, s, '<path d="M0,-40 L0,0" stroke="#9a3412" stroke-width="8" stroke-linecap="round"/>' +
-      '<path d="M0,0 L-34,34 Q-17,30 -14,40 Q0,32 14,40 Q17,30 34,34 Z" fill="#f97316" stroke="#9a3412" stroke-width="3.5" stroke-linejoin="round"/>' +
-      '<path d="M0,0 L-30,32 M0,0 L0,36 M0,0 L30,32" stroke="#9a3412" stroke-width="2.5"/>');
+      '<path d="M0,0 L-32,32 Q-16,28 0,40 Q16,28 32,32 Z" fill="#fdba74" stroke="#9a3412" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<path d="M0,0 L-32,32 M0,0 L0,40 M0,0 L32,32" stroke="#c2410c" stroke-width="6" stroke-linecap="round"/>');
   }
   function bigHenFoot(x, y, s) {
-    return g(x, y, s, '<path d="M0,-40 L0,0 M0,0 L-30,30 M0,0 L0,40 M0,0 L30,30 M0,-4 L-8,-16" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" fill="none"/>' +
+    return g(x, y, s, '<path d="M0,-40 L0,0 M0,0 L-30,30 M0,0 L0,40 M0,0 L30,30" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" fill="none"/>' +
       '<path d="M-30,30 l-6,6 M0,40 l0,8 M30,30 l6,6" stroke="#57534e" stroke-width="4" stroke-linecap="round"/>');
   }
   var ZOOM = {
@@ -227,18 +228,18 @@
         '<path d="M-10,26 L60,10 L56,34 L64,48 L40,44 L22,54 Z" fill="#86efac" stroke="#166534" stroke-width="3" stroke-linejoin="round"/>' +
         '<path d="M-10,26 L60,10 M-10,26 L64,48 M-10,26 L22,54" stroke="#166534" stroke-width="2.5"/>';
       return '<rect x="0" y="0" width="400" height="220" rx="16" fill="' + GRASS + '"/><path d="M200,0 L384,0 Q400,0 400,16 L400,204 Q400,220 384,220 L200,220 Z" fill="' + WATER + '"/>' +
-        g(100, 128, 1.4, leg) + g(310, 150, 1.0, frog()) + lab(90, 40, 'màng chân', 'webbed feet') + point(120, 74, 160, 170) + lab(296, 40, 'chân sau dài', 'long back legs') + point(250, 76, 118, 108);
+        g(100, 128, 1.4, leg) + g(310, 150, 1.0, frog()) + lab(90, 40, 'màng chân', 'webbed feet') + point(120, 74, 160, 170) + lab(292, 40, 'chân sau dài', 'long back legs') + point(250, 76, 118, 108);
     },
     lotus: function () {
       return '<rect x="0" y="0" width="400" height="220" rx="16" fill="#e0f2fe"/><rect x="0" y="80" width="400" height="140" fill="' + WATER + '"/><path d="M0,190 L400,190 L400,204 Q400,220 384,220 L16,220 Q0,220 0,204 Z" fill="' + MUD + '"/>' +
         '<path d="M170,80 Q164,140 170,192 M206,72 Q214,140 202,192" stroke="#15803d" stroke-width="5" fill="none"/>' +
         '<path d="M170,192 l-14,12 M170,192 l12,14 M202,192 l-10,14 M202,192 l14,10" stroke="#57534e" stroke-width="3.5" stroke-linecap="round"/>' +
         lotusPad(170, 80, 56, 15) + lotusFlower(206, 70, 1.3) +
-        lab(80, 40, 'lá nổi', 'floating leaf') + point(84, 74, 128, 84) + lab(310, 130, 'rễ trong bùn', 'roots in mud') + point(300, 160, 220, 196);
+        lab(80, 40, 'lá nổi', 'floating leaf') + point(84, 74, 128, 84) + lab(296, 130, 'rễ trong bùn', 'roots in mud') + point(288, 160, 220, 196);
     },
     hyacinth: function () {
       return '<rect x="0" y="0" width="400" height="220" rx="16" fill="#e0f2fe"/><rect x="0" y="104" width="400" height="116" fill="' + WATER + '"/><path d="M0,104 L400,104 L400,204 Q400,220 384,220 L16,220 Q0,220 0,204 Z" fill="' + WATER + '"/>' +
-        g(236, 96, 1.6, hyacinth()) + lab(86, 40, 'cuống phồng', 'puffy stalks') + point(150, 72, 196, 102) + lab(100, 186, 'rễ trong nước', 'roots in water') + point(190, 160, 220, 140);
+        g(236, 96, 1.6, hyacinth()) + lab(96, 40, 'cuống phồng', 'puffy stalks') + point(156, 72, 196, 102) + lab(110, 178, 'rễ trong nước', 'roots in water') + point(196, 160, 220, 140);
     },
     tree: function () {
       return '<rect x="0" y="0" width="400" height="220" rx="16" fill="#e0f2fe"/><path d="M0,140 L400,140 L400,204 Q400,220 384,220 L16,220 Q0,220 0,204 Z" fill="' + SOIL + '"/>' +

@@ -56,6 +56,111 @@ function rows(svg, kind) {
   return counts;
 }
 
+function makeFakeDom() {
+  function makeEl(tag) {
+    const el = {
+      tagName: String(tag).toUpperCase(),
+      attrs: {},
+      children: [],
+      listeners: {},
+      textContent: '',
+      innerHTML: '',
+      hidden: false,
+      disabled: false,
+      classList: {
+        set: new Set(),
+        add(c) { this.set.add(c); el.attrs.class = [...this.set].join(' '); },
+        remove(c) { this.set.delete(c); el.attrs.class = [...this.set].join(' '); },
+        toggle(c, f) { const on = f === undefined ? !this.set.has(c) : !!f; on ? this.add(c) : this.remove(c); return on; },
+        contains(c) { return this.set.has(c); }
+      },
+      setAttribute(k, v) {
+        el.attrs[k] = String(v);
+        if (k === 'class') { el.classList.set = new Set(String(v).split(/\s+/).filter(Boolean)); }
+      },
+      getAttribute(k) { return k in el.attrs ? el.attrs[k] : null; },
+      removeAttribute(k) { delete el.attrs[k]; },
+      appendChild(child) { if (child) el.children.push(child); return child; },
+      removeChild(child) { const i = el.children.indexOf(child); if (i >= 0) el.children.splice(i, 1); return child; },
+      addEventListener(type, fn) { (el.listeners[type] = el.listeners[type] || []).push(fn); },
+      click() { if (el.disabled) return; for (const fn of el.listeners.click || []) fn({ target: el, currentTarget: el }); }
+    };
+    Object.defineProperty(el, 'firstChild', { get() { return el.children[0] || null; } });
+    return el;
+  }
+  function findAll(root, pred, out = []) {
+    if (pred(root)) out.push(root);
+    for (const c of root.children || []) findAll(c, pred, out);
+    return out;
+  }
+  const origDoc = globalThis.document;
+  const fakeDoc = {
+    createElement(tag) { return makeEl(tag); },
+    createElementNS(ns, tag) { return makeEl(tag); },
+    createTextNode(t) { return { nodeType: 3, textContent: String(t), children: [] }; },
+    head: makeEl('head'),
+    getElementById() { return null; }
+  };
+  return { makeEl, findAll, fakeDoc, restore() { globalThis.document = origDoc; } };
+}
+
+function checkTextBounds(svg, label) {
+  const vb = svg.match(/viewBox="([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)"/);
+  assert.ok(vb, label + ' missing viewBox');
+  const [, vx, vy, vw, vh] = vb.map(Number);
+  const errors = [];
+  const stack = [{ dx: 0, dy: 0 }];
+  const tokens = svg.matchAll(/<(\/?)([a-zA-Z][\w:-]*)\b([^>]*)>|([^<]+)/g);
+  let inText = null;
+  for (const m of tokens) {
+    if (m[4] !== undefined) {
+      if (inText) inText.text += m[4];
+      continue;
+    }
+    const closing = m[1] === '/';
+    const tag = m[2].toLowerCase();
+    const attrs = m[3] || '';
+    const selfClose = attrs.trim().endsWith('/');
+    if (tag === 'g') {
+      if (closing) { if (stack.length > 1) stack.pop(); }
+      else if (!selfClose) {
+        const prev = stack[stack.length - 1];
+        const tr = attrs.match(/\btransform="translate\(([\d.-]+)[,\s]+([\d.-]+)\)"/);
+        stack.push({ dx: prev.dx + (tr ? Number(tr[1]) : 0), dy: prev.dy + (tr ? Number(tr[2]) : 0) });
+      }
+    } else if (tag === 'text') {
+      if (!closing) {
+        const cur = stack[stack.length - 1];
+        const x = Number(attr(' ' + attrs, 'x') || 0) + cur.dx;
+        const y = Number(attr(' ' + attrs, 'y') || 0) + cur.dy;
+        const size = Number(attr(' ' + attrs, 'font-size') || 16);
+        const anchor = attr(' ' + attrs, 'text-anchor') || 'start';
+        const cls = attr(' ' + attrs, 'class') || '';
+        inText = { x, y, size, anchor, cls, text: '' };
+      } else if (inText) {
+        const t = inText.text.trim();
+        if (t) {
+          if (vw === 400 && inText.size < 18) errors.push(`${label}: font-size ${inText.size} < 18 for "${t}"`);
+          const w = t.length * 0.55 * inText.size;
+          let left = inText.x, right = inText.x + w;
+          if (inText.anchor === 'middle') { left = inText.x - w / 2; right = inText.x + w / 2; }
+          else if (inText.anchor === 'end') { left = inText.x - w; right = inText.x; }
+          const top = inText.y - inText.size * 0.85;
+          const bottom = inText.y + inText.size * 0.25;
+          if (left < vx + 2 || right > vx + vw - 2) errors.push(`${label}: "${t}" x [${left.toFixed(1)}, ${right.toFixed(1)}] outside [${vx + 2}, ${vx + vw - 2}]`);
+          if (top < vy + 2 || bottom > vy + vh - 2) errors.push(`${label}: "${t}" y [${top.toFixed(1)}, ${bottom.toFixed(1)}] outside [${vy + 2}, ${vy + vh - 2}]`);
+        }
+        inText = null;
+      }
+    }
+  }
+  return errors;
+}
+
+test('version is bumped to 2', () => {
+  assert.equal(lesson.version, 2);
+});
+
 test('diff and bracket describe both bars for every pair from 0 to 20', () => {
   for (let a = 0; a <= 20; a++) {
     for (let b = 0; b <= 20; b++) {
@@ -95,6 +200,85 @@ test('every widget problem has the operation, equation and starting bars implied
   }
 });
 
+test('widget DOM interaction completes tasks only after building the bar and picking the right op', () => {
+  const dom = makeFakeDom();
+  const prevDoc = globalThis.document;
+  globalThis.document = dom.fakeDoc;
+  try {
+    const { KL: kl2, ctx: vmCtx } = load({ lessons: [id] });
+    vmCtx.document = dom.fakeDoc;
+    kl2.ui = {
+      h(sel, attrs, children) {
+        const parts = String(sel).split('.');
+        const el = dom.makeEl(parts[0] || 'div');
+        if (parts.length > 1) el.setAttribute('class', parts.slice(1).join(' '));
+        if (attrs && typeof attrs === 'object') {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (k === 'text') el.textContent = String(v);
+            else if (v !== undefined && v !== null) el.setAttribute(k, v);
+          }
+        }
+        const list = Array.isArray(children) ? children : (children ? [children] : []);
+        for (const ch of list) if (ch) el.appendChild(typeof ch === 'string' ? dom.fakeDoc.createTextNode(ch) : ch);
+        return el;
+      },
+      bi(x) {
+        const sp = dom.makeEl('span');
+        sp.textContent = typeof x === 'string' ? x : (x && (x.vi || x.en) || '');
+        return sp;
+      },
+      clear(el) { el.children = []; el.textContent = ''; return el; },
+      addStyle() {}
+    };
+    kl2.svg.create = function (w, h) {
+      const s = dom.makeEl('svg');
+      s.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      return s;
+    };
+    const host = dom.makeEl('div');
+    const done = [];
+    kl2.widgets[id + '/bars'](host, { done: task => done.push(task) });
+    assert.deepEqual(done, [], 'no task done before clicking');
+
+    const byRole = r => dom.findAll(host, e => e.getAttribute && e.getAttribute('data-role') === r)[0];
+    const bPlus = byRole('b-plus'), bMinus = byRole('b-minus');
+    const opAdd = byRole('op-add'), opSub = byRole('op-sub'), nextP = byRole('next-problem');
+
+    // Task 1: more (9 + 3 = 12). Clicking + before building bar does not complete
+    opAdd.click();
+    assert.deepEqual(done, []);
+    bPlus.click(); bPlus.click(); bPlus.click();
+    // Picking wrong op (−) does not complete
+    opSub.click();
+    assert.deepEqual(done, []);
+    opAdd.click();
+    assert.deepEqual(done, ['more']);
+
+    // Task 2: trap (10 − 3 = 7)
+    nextP.click();
+    bMinus.click(); bMinus.click(); bMinus.click();
+    opAdd.click();
+    assert.deepEqual(done, ['more']);
+    opSub.click();
+    assert.deepEqual(done, ['more', 'trap']);
+
+    // Task 3: less (9 − 2 = 7)
+    nextP.click();
+    bMinus.click(); bMinus.click();
+    opSub.click();
+    assert.deepEqual(done, ['more', 'trap', 'less']);
+
+    // Task 4: compare (11 − 7 = 4)
+    nextP.click();
+    opAdd.click();
+    assert.deepEqual(done, ['more', 'trap', 'less']);
+    opSub.click();
+    assert.deepEqual(done, ['more', 'trap', 'less', 'compare']);
+  } finally {
+    globalThis.document = prevDoc;
+  }
+});
+
 test('the hook and trap check show the known marbles and ask for the shorter bar', () => {
   const trap = questionsById.get('w-trap');
   for (const [figure, story] of [[hook.figure, hook.scenario], [trap.figure, trap.prompt]]) {
@@ -107,7 +291,7 @@ test('the hook and trap check show the known marbles and ask for the shorter bar
   assert.deepEqual(numerals(hook.options[hook.answer].text.vi), [known - gap]);
 });
 
-test('the worked bars draw six and nine, eight and six, and eleven and seven blocks', () => {
+test('the worked bars draw matching blocks for more, fewer and compare chains', () => {
   const [more, less, compare] = chains;
   const [sweets] = numerals(more[0].text.vi);
   assert.equal(count(more[0].svg, 'candy'), sweets);
@@ -272,4 +456,17 @@ test('the manifest marks the textbook reference pending and explains every prere
     assert.match(note.en, /adding or subtracting across 10/);
     assert.ok(questions.some(question => question.kind === 'connect'));
   }
+});
+
+test('rule 91: all SVG labels stay inside all 4 edges and font size >= 18 (self-test catches overflow)', () => {
+  const bad = '<svg viewBox="0 0 400 200"><text x="390" y="100" text-anchor="middle" font-size="26">Chữ tràn mép phải</text></svg>';
+  assert.ok(checkTextBounds(bad, 'self-test').length > 0, 'overflow self-test must fail');
+
+  const allErrors = [];
+  for (const [trail, entry] of lessonEntries(lesson)) {
+    if (typeof entry.svg === 'string' && entry.svg.includes('<svg')) {
+      allErrors.push(...checkTextBounds(entry.svg, trail));
+    }
+  }
+  assert.deepEqual(allErrors, []);
 });

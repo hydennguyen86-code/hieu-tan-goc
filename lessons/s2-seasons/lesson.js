@@ -3,10 +3,15 @@
  * Kết nối tri thức grade-2 book has this exact lesson; lesson name, number and wording have not been checked.
  * Wording from the Gemini draft (Gemini sua tieng Viet/tnxh-lop1-2/gemini-3-bai.md, s2-seasons), adapted to the schema.
  * Idea of the topic also in CK-12 1st Grade for Utah SEEd, 1.1.2 Time of Year (ideas only, nothing copied).
+ * Medical fact checked for p-thin & a-winter: colds are caused by viruses, not directly by cold air (CDC, About Common
+ * Cold, 2024: https://www.cdc.gov/common-cold/about/index.html; Johns Hopkins Medicine, Common Cold:
+ * https://www.hopkinsmedicine.org/health/conditions-and-diseases/common-cold; NHS, Common cold:
+ * https://www.nhs.uk/conditions/common-cold/). Hence thin clothes in cold air make you cold and unwell, without claiming
+ * cold air directly causes a viral cold.
  * Facts kept simple and safe: Northern Viet Nam has four seasons (xuân, hạ, thu, đông); Southern Viet Nam has two (mùa mưa,
- * mùa khô). Winter in the North is cold and "hầu như không có tuyết" (snow only rarely, on high mountains such as Sa Pa).
- * No months are given for any season. The map is a schematic outline; only the far North and the far South are tinted,
- * the middle is left grey on purpose (its climate is not part of this lesson).
+ * mùa khô); Central Viet Nam differs. Winter in the North is cold and "hầu như không có tuyết" (snow only rarely, on high
+ * mountains such as Sa Pa). No months are given for any season. The map is a schematic outline; only the far North and the
+ * far South are tinted, the middle is left grey on purpose (its climate is not part of this lesson).
  * Grade 2: picture answers, three options each (so the read-aloud "why wrong" gate has two real reasons); option pictures
  * show what the option says, never which one is right. Find-error marks are neutral grey.
  * All text and drawings are original.
@@ -86,24 +91,23 @@
   var dressRain = dressCard(A.rainCloud(110, 80, 1.2) + A.rainCloud(150, 150, 0.6), 'raincoat');
   var dressHot = dressCard(A.sun(110, 100, 34), 'tshirt');
 
-  var figSouthQ = card(vnMap(60, 10, 13.5, 'south') + T(280, 140, '?', '?', { size: 64, weight: 800, fill: GREY }), 220);
-  var figNorthQ = card(vnMap(60, 10, 13.5, 'north') + T(280, 140, '?', '?', { size: 64, weight: 800, fill: GREY }), 220);
+  var figSouthQ = card(vnMap(26, 10, 13.5, 'south') +
+    '<rect x="170" y="20" width="100" height="176" rx="12" fill="#dbeafe" stroke="#64748b" stroke-width="2.5"/>' +
+    A.rainCloud(220, 74, 0.72) + A.palm(220, 186, 0.42) +
+    '<rect x="284" y="20" width="100" height="176" rx="12" fill="#fef3c7" stroke="#64748b" stroke-width="2.5"/>' +
+    A.sun(334, 72, 20, '#ea580c') + A.palm(334, 186, 0.42) +
+    '<path d="M294,186 l22,4 l22,-4 l24,4" stroke="#92400e" stroke-width="3" fill="none"/>', 220);
+  var figNorthQ = card(vnMap(32, 10, 13.5, 'north') +
+    '<rect x="180" y="20" width="196" height="176" rx="12" fill="#cbd5e1" stroke="#64748b" stroke-width="2.5"/>' +
+    A.tree(240, 186, 0.82, 'winter') + A.wind(326, 86, 0.95) + A.cloud(316, 48, 0.65, '#e2e8f0'), 220);
 
   var figSummary = (function () {
-    var rows = [
-      [iconRow(NORTH4, 80, 0, 34, 0.5), 'Miền Bắc: 4 mùa', 'North: 4 seasons'],
-      [iconRow(SOUTH2, 80, 0, 52, 0.7), 'Miền Nam: 2 mùa', 'South: 2 seasons'],
-      [A.g(34, 0, 0.6, A.sun(0, 0, 14)) + A.rainCloud(82, -6, 0.45) + A.wind(128, 0, 0.55), 'Thời tiết đổi', 'Weather changes'],
-      [A.garment('coat', 36, 0, 0.5) + A.garment('tshirt', 82, 0, 0.5) + A.garment('raincoat', 128, 4, 0.5), 'Mặc hợp mùa', 'Dress to fit']
-    ];
-    var o = '<rect x="50" y="14" width="300" height="70" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>' + label(200, 46, 'Các mùa trong năm', 'Seasons of the year', 28);
-    rows.forEach(function (r, i) {
-      var y = 100 + i * 96;
-      o += '<rect x="10" y="' + y + '" width="380" height="84" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="3"/>';
-      o += '<g transform="translate(10 ' + (y + 42) + ')">' + r[0] + '</g>';
-      o += label(160, y + 40, r[1], r[2], 26, INK, 'start');
-    });
-    return card(o, 490);
+    var box = function (x, y) { return '<rect x="' + x + '" y="' + y + '" width="180" height="184" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2.5"/>'; };
+    var o = box(14, 14) + iconRow(NORTH4, 104, 72, 38, 0.56) + label(104, 148, 'Bắc: 4 mùa', 'North: 4', 26);
+    o += box(206, 14) + iconRow(SOUTH2, 296, 72, 62, 0.76) + label(296, 148, 'Nam: 2 mùa', 'South: 2', 26);
+    o += box(14, 212) + A.g(54, 272, 0.62, A.sun(0, 0, 14)) + A.rainCloud(104, 266, 0.46) + A.wind(152, 272, 0.55) + label(104, 346, 'Trời thay đổi', 'Weather shifts', 26);
+    o += box(206, 212) + A.garment('coat', 246, 272, 0.5) + A.garment('tshirt', 296, 272, 0.5) + A.garment('raincoat', 346, 276, 0.5) + label(296, 346, 'Mặc hợp mùa', 'Dress to fit', 26);
+    return card(o, 412);
   })();
 
   var kpWeather = card(A.sun(80, 90, 34) + A.rainCloud(200, 70, 1) + A.wind(320, 90, 1.2), 180);
@@ -112,12 +116,12 @@
   var kpDress = card(A.garment('coat', 80, 92, 1.3) + A.garment('tshirt', 200, 92, 1.3) + A.garment('raincoat', 320, 100, 1.3), 180);
 
   var figFourQ = (function () {
-    var o = '', cx = 200, cy = 110, r = 90, fills = ['#fce7f3', '#fef9c3', '#ffedd5', '#e0f2fe'];
+    var o = '', cx = 200, cy = 110, r = 92, fills = ['#fce7f3', '#fef9c3', '#ffedd5', '#e0f2fe'];
     for (var i = 0; i < 4; i++) {
       var a0 = -Math.PI / 2 + i * Math.PI / 2, a1 = a0 + Math.PI / 2;
       o += '<path d="M' + cx + ',' + cy + ' L' + (cx + r * Math.cos(a0)).toFixed(1) + ',' + (cy + r * Math.sin(a0)).toFixed(1) + ' A' + r + ',' + r + ' 0 0,1 ' + (cx + r * Math.cos(a1)).toFixed(1) + ',' + (cy + r * Math.sin(a1)).toFixed(1) + ' Z" fill="' + fills[i] + '" stroke="#64748b" stroke-width="3"/>';
       var am = a0 + Math.PI / 4;
-      o += T((cx + r * 0.55 * Math.cos(am)).toFixed(1), (cy + r * 0.55 * Math.sin(am) + 12).toFixed(1), '?', '?', { size: 36, weight: 800, fill: GREY });
+      o += A.seasonIcon(NORTH4[i], Number((cx + r * 0.56 * Math.cos(am)).toFixed(1)), Number((cy + r * 0.56 * Math.sin(am)).toFixed(1)), 0.72);
     }
     return card(o, 220);
   })();
@@ -147,17 +151,20 @@
   var picSnowAll = pic('<rect width="160" height="120" rx="14" fill="#cbd5e1"/><path d="M0,84 Q40,70 80,82 Q120,70 160,82 V106 Q160,120 146,120 H14 Q0,120 0,106 Z" fill="#fff" stroke="#94a3b8" stroke-width="2"/>' +
     A.snowflake(30, 36, 0.6) + A.snowflake(80, 24, 0.7) + A.snowflake(128, 40, 0.6) + A.snowflake(56, 62, 0.5) + A.snowflake(108, 66, 0.5));
   var picKid = function (inner) { return pic(A.child(44, 112, 0.6, 'tshirt', 'ok') + inner); };
+  var picSunHat = pic('<ellipse cx="80" cy="76" rx="58" ry="18" fill="#fde68a" stroke="#a16207" stroke-width="3"/><path d="M46,72 Q46,30 80,30 Q114,30 114,72 Z" fill="#fef08a" stroke="#a16207" stroke-width="3"/><path d="M48,66 Q80,74 112,66" stroke="#ea580c" stroke-width="5" fill="none"/>');
+  var picClothJacket = pic('<path d="M58,24 H102 L126,38 L134,82 L120,84 L114,54 L114,98 H46 V54 L40,84 L26,82 L34,38 Z" fill="#93c5fd" stroke="#1e40af" stroke-width="3" stroke-linejoin="round"/><path d="M80,24 V98" stroke="#1e40af" stroke-width="3"/>');
+  var picThinLong = pic('<path d="M62,24 Q80,34 98,24 L126,38 L134,82 L120,84 L114,54 L114,96 H46 V54 L40,84 L26,82 L34,38 Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="3" stroke-linejoin="round"/><path d="M80,30 V96" stroke="#0369a1" stroke-width="2"/><circle cx="85" cy="48" r="2.5" fill="#0369a1"/><circle cx="85" cy="66" r="2.5" fill="#0369a1"/>');
 
   var lesson = {
     id: 's2-seasons',
-    version: 2,
+    version: 3,
     minutes: 15,
     summary: q('Vì sao bạn ở miền Bắc mặc áo ấm, bạn ở miền Nam lại mặc áo mưa?', 'Why does a child in the North wear a warm coat while a child in the South wears a raincoat?'),
     terms: [
       { vi: 'mùa xuân', en: 'spring', note: q('Trời ấm dần, cây ra lộc, hoa nở.', 'It gets warmer; buds and flowers come out.') },
       { vi: 'mùa hạ', en: 'summer', note: q('Mùa nắng nhiều, trời nóng nhất năm.', 'The sunny, hottest season of the year.') },
       { vi: 'mùa thu', en: 'autumn', note: q('Trời mát, lá vàng rơi.', 'Cool weather; yellow leaves fall.') },
-      { vi: 'mùa đông', en: 'winter', note: q('Trời lạnh, có gió rét.', 'Cold, with chilly winds.') },
+      { vi: 'mùa đông', en: 'winter', note: q('Trời trở lạnh, nhiều cây rụng lá.', 'Chilly weather; many trees lose leaves.') },
       { vi: 'mùa mưa', en: 'rainy season', note: q('Mùa có nhiều mưa ở miền Nam.', 'The season with lots of rain in the South.') },
       { vi: 'mùa khô', en: 'dry season', note: q('Mùa ít mưa, nắng nhiều ở miền Nam.', 'The season with little rain and lots of sun in the South.') },
       { vi: 'thời tiết', en: 'weather' }
@@ -185,7 +192,7 @@
           { text: q('Đều có hai mùa', 'All have two'), svg: regionsPic(SOUTH2, SOUTH2), alt: q('Bản đồ nhỏ, miền Bắc và miền Nam đều có hai hình mưa và nắng.', 'A small map; the North and the South both show rain and sun.') }
         ],
         answer: 1,
-        reveal: q('Không giống nhau. Miền Bắc có bốn mùa: xuân, hạ, thu, đông. Miền Nam có hai mùa: mùa mưa và mùa khô.', 'Not the same. The North has four seasons: spring, summer, autumn, winter. The South has two: a rainy season and a dry season.')
+        reveal: q('Không giống nhau. Miền Bắc có bốn mùa rõ rệt, miền Nam có hai mùa, còn miền Trung lại có nét riêng.', 'Not the same. The North has four distinct seasons, the South has two, and Central Viet Nam has its own pattern.')
       },
       explore: {
         intro: q('Con chọn miền, chọn mùa, rồi chọn áo cho bạn nhỏ.', 'Pick a region and a season, then choose clothes for the child.'),
@@ -199,45 +206,45 @@
       why: {
         blocks: [
           { type: 'chain', title: q('Miền Bắc có bốn mùa', 'The North has four seasons'), items: [
-            { text: q('Mùa xuân ấm dần, cây ra lộc, hoa nở.', 'Spring gets warmer; buds and flowers come out.'), svg: chainSpring, alt: q('Cây có hoa hồng, trời xanh nhạt, nắng dịu.', 'A tree with pink flowers, a pale blue sky, soft sun.') },
+            { text: q('Mùa xuân ấm dần, cây ra lộc.', 'Spring gets warmer and buds open.'), svg: chainSpring, alt: q('Cây có hoa hồng, trời xanh nhạt, nắng dịu.', 'A tree with pink flowers, a pale blue sky, soft sun.') },
             { text: q('Mùa hạ trời nắng, nóng nhất năm.', 'Summer is sunny, the hottest season.'), svg: chainSummer, alt: q('Mặt Trời to, cây xanh có hoa đỏ, bạn nhỏ mặc áo thun.', 'A big sun, a green tree with red flowers, a child in a T-shirt.') },
             { text: q('Mùa thu trời mát, lá vàng rơi.', 'Autumn is cool; yellow leaves fall.'), svg: chainAutumn, alt: q('Cây lá vàng, lá rơi trong gió.', 'A tree with yellow leaves, leaves falling.') },
-            { text: q('Mùa đông trời lạnh, có gió rét.', 'Winter is cold, with chilly winds.'), svg: chainWinter, alt: q('Cây trụi lá, trời xám, gió thổi, bạn nhỏ mặc áo khoác ấm.', 'A bare tree, a grey sky, wind, a child in a warm coat.') }
+            { text: q('Mùa đông trời trở lạnh, cây rụng lá.', 'Winter turns chilly and trees lose leaves.'), svg: chainWinter, alt: q('Cây trụi lá, trời xám, gió thổi, bạn nhỏ mặc áo khoác ấm.', 'A bare tree, a grey sky, wind, a child in a warm coat.') }
           ] },
           { type: 'chain', title: q('Miền Nam có hai mùa', 'The South has two seasons'), items: [
             { text: q('Mùa mưa: trời mưa nhiều.', 'Rainy season: lots of rain.'), svg: chainRainy, alt: q('Mây xám, mưa rơi, cây dừa, bạn nhỏ mặc áo mưa.', 'Grey clouds, rain, a coconut palm, a child in a raincoat.') },
             { text: q('Mùa khô: ít mưa, nắng nhiều.', 'Dry season: little rain, lots of sun.'), svg: chainDry, alt: q('Nắng to, đất khô, cây dừa, bạn nhỏ mặc áo thun.', 'Strong sun, dry ground, a coconut palm, a child in a T-shirt.') }
           ] },
           { type: 'check', question: {
-            id: 'w-south', type: 'mcq', prompt: q('Miền Nam Việt Nam có những mùa nào?', 'Which seasons does Southern Viet Nam have?'),
-            figure: { svg: figSouthQ, alt: q('Bản đồ Việt Nam, phần miền Nam tô cam, bên cạnh có dấu hỏi.', 'A map of Viet Nam with the South in orange and a question mark.') },
+            id: 'w-south', type: 'mcq', prompt: q('Nhìn hai hình mưa và nắng khô, miền Nam có hai mùa nào?', 'From the rain and dry sun pictures, which seasons are in the South?'),
+            figure: { svg: figSouthQ, alt: q('Bản đồ tô cam miền Nam và hai hình: mây mưa trên cây dừa, nắng to trên đất khô.', 'Map with the South in orange and two scenes: rain clouds over a palm, strong sun over dry ground.') },
             options: [
-              { text: q('Bốn mùa xuân, hạ, thu, đông', 'Spring, summer, autumn, winter'), svg: picNorth4, alt: q('Bốn hình: hoa, Mặt Trời, lá vàng, mũ len.', 'Four pictures: a flower, the Sun, a yellow leaf, a wool hat.'), feedback: q('Bốn mùa xuân, hạ, thu, đông là ở miền Bắc. Miền Nam có mùa mưa và mùa khô.', 'Those four seasons are in the North. The South has a rainy and a dry season.') },
-              { text: q('Mùa mưa và mùa khô', 'Rainy and dry seasons'), svg: picSouth2, alt: q('Đám mây mưa và Mặt Trời.', 'A rain cloud and the Sun.'), correct: true, feedback: q('Đúng rồi. Miền Nam có mùa mưa và mùa khô.', 'Yes. The South has a rainy season and a dry season.') },
-              { text: q('Chỉ có mùa nóng', 'Only a hot season'), svg: picOneSun, alt: q('Chỉ một Mặt Trời.', 'Just one Sun.'), feedback: q('Miền Nam ấm quanh năm, nhưng có hai mùa rõ: mùa mưa và mùa khô.', 'The South is warm all year, but it has two clear seasons: rainy and dry.') }
+              { text: q('Xuân, hạ, thu và đông', 'Four northern seasons'), svg: picNorth4, alt: q('Bốn hình: hoa, Mặt Trời, lá vàng, mũ len.', 'Four pictures: a flower, the Sun, a yellow leaf, a wool hat.'), feedback: q('Đó là bốn mùa ở miền Bắc. Con nhìn lại hai bức tranh của miền Nam xem có mấy mùa?', 'Those four are in the North. Look again at the two pictures for the South.') },
+              { text: q('Mùa mưa và mùa khô', 'Rainy and dry seasons'), svg: picSouth2, alt: q('Đám mây mưa và Mặt Trời.', 'A rain cloud and the Sun.'), correct: true, feedback: q('Đúng rồi. Miền Nam có mùa mưa và mùa khô.', 'Right. Southern Viet Nam has a rainy season and a dry season.') },
+              { text: q('Chỉ có một mùa nóng', 'Only one hot season'), svg: picOneSun, alt: q('Chỉ một Mặt Trời.', 'Just one Sun.'), feedback: q('Trời miền Nam ấm quanh năm, nhưng con nhìn hình bên trái xem còn có thời tiết gì nữa?', 'The South is warm all year, yet look at the left picture: what else happens?') }
             ],
-            explain: q('Miền Nam có hai mùa: mùa mưa và mùa khô.', 'The South has two seasons: a rainy season and a dry season.')
+            explain: q('Miền Nam có mùa mưa và mùa khô.', 'Southern Viet Nam has a rainy season and a dry season.')
           } },
-          { type: 'callout', kind: 'myth', text: q('Có bạn nghĩ mùa đông ở đâu cũng có tuyết. Mùa đông miền Bắc lạnh, nhưng hầu như không có tuyết.', 'Some think winter brings snow everywhere. Winter in the North is cold, but it almost never snows.') },
+          { type: 'callout', kind: 'myth', text: q('Có bạn nghĩ cả nước đều có mùa giống nhau. Miền Bắc bốn mùa, miền Nam hai mùa, còn miền Trung lại khác.', 'Some think all of Viet Nam shares the same seasons. The North has four, the South two, and Central Viet Nam differs.') },
           { type: 'chain', title: q('Mặc theo thời tiết', 'Dress for the weather'), items: [
             { text: q('Trời lạnh: mặc áo khoác ấm.', 'Cold: wear a warm coat.'), svg: dressCold, alt: q('Gió lạnh, bạn nhỏ mặc áo khoác, đội mũ len.', 'Cold wind; a child in a coat and a wool hat.') },
             { text: q('Trời mưa: mặc áo mưa.', 'Rain: wear a raincoat.'), svg: dressRain, alt: q('Mây mưa, bạn nhỏ mặc áo mưa.', 'Rain clouds; a child in a raincoat.') },
             { text: q('Trời nóng: mặc áo thun mát.', 'Hot: wear a cool T-shirt.'), svg: dressHot, alt: q('Mặt Trời to, bạn nhỏ mặc áo thun.', 'A big sun; a child in a T-shirt.') }
           ] },
           { type: 'check', question: {
-            id: 'w-winter', type: 'mcq', prompt: q('Mùa đông ở miền Bắc, trời thế nào?', 'What is winter like in the North?'),
-            figure: { svg: figNorthQ, alt: q('Bản đồ Việt Nam, phần miền Bắc tô xanh, bên cạnh có dấu hỏi.', 'A map of Viet Nam with the North in blue and a question mark.') },
+            id: 'w-winter', type: 'mcq', prompt: q('Nhìn hình miền Bắc vào mùa đông, trời lúc này thế nào?', 'Look at the North in winter. What is the weather like?'),
+            figure: { svg: figNorthQ, alt: q('Bản đồ tô xanh miền Bắc và hình cây trụi lá dưới mây xám và luồng gió thổi.', 'Map with the North in blue and a bare tree under grey clouds with blowing wind.') },
             options: [
-              { text: q('Lạnh, có gió rét', 'Cold and windy'), svg: picColdWind, alt: q('Cây trụi lá và gió thổi.', 'A bare tree and wind.'), correct: true, feedback: q('Đúng rồi. Mùa đông miền Bắc lạnh, có gió rét.', 'Yes. Winter in the North is cold and windy.') },
-              { text: q('Tuyết phủ trắng khắp nơi', 'Snow everywhere'), svg: picSnowAll, alt: q('Mặt đất trắng và nhiều bông tuyết.', 'White ground and many snowflakes.'), feedback: q('Mùa đông miền Bắc lạnh, nhưng hầu như không có tuyết. Chỉ thỉnh thoảng có tuyết trên núi cao như Sa Pa.', 'Winter in the North is cold, but it almost never snows. Snow falls only now and then on high mountains like Sa Pa.') },
-              { text: q('Nắng nóng như mùa hạ', 'Hot like summer'), svg: picOneSun, alt: q('Một Mặt Trời to.', 'A big Sun.'), feedback: q('Nắng nóng nhất là mùa hạ. Mùa đông thì trời lạnh.', 'Summer is the hottest season. Winter is cold.') }
+              { text: q('Lạnh, có gió rét', 'Cold with chilly wind'), svg: picColdWind, alt: q('Cây trụi lá và gió thổi.', 'A bare tree and wind.'), correct: true, feedback: q('Đúng rồi. Mùa đông miền Bắc lạnh và có gió rét.', 'Right. Winter in the North is cold with chilly wind.') },
+              { text: q('Tuyết rơi trắng trời', 'Snow falls everywhere'), svg: picSnowAll, alt: q('Mặt đất trắng và nhiều bông tuyết.', 'White ground and many snowflakes.'), feedback: q('Con nhìn hình xem có tuyết rơi không? Mùa đông miền Bắc hầu như không có tuyết.', 'Do you see snow in the picture? Winter in the North almost never snows.') },
+              { text: q('Nắng nóng cả ngày', 'Hot and sunny all day'), svg: picOneSun, alt: q('Một Mặt Trời to.', 'A big Sun.'), feedback: q('Hình có mây xám, gió và cây trụi lá. Con đoán xem trời lúc đó nóng hay lạnh?', 'The picture shows grey clouds, wind and bare branches. Is it hot or cold?') }
             ],
             explain: q('Mùa đông miền Bắc lạnh, có gió rét, hầu như không có tuyết.', 'Winter in the North is cold and windy, and it almost never snows.')
           } }
         ]
       },
       summary: {
-        figure: { svg: figSummary, alt: q('Ý giữa: Các mùa trong năm. Bốn ô: miền Bắc bốn mùa, miền Nam hai mùa, thời tiết đổi theo mùa, mặc áo hợp mùa.', 'Middle: seasons of the year. Four boxes: the North has four seasons, the South two, weather changes, dress to fit the season.') },
+        figure: { svg: figSummary, alt: q('Bốn ô: miền Bắc bốn mùa, miền Nam hai mùa, thời tiết thay đổi theo mùa, mặc áo hợp mùa.', 'Four boxes: North 4 seasons, South 2 seasons, weather shifts, dress to fit.') },
         keyPoints: [
           { text: q('Mỗi mùa thời tiết khác nhau.', 'Each season has its own weather.'), svg: kpWeather, alt: q('Mặt Trời, mây mưa và gió.', 'The Sun, a rain cloud and wind.') },
           { text: q('Miền Bắc có bốn mùa.', 'The North has four seasons.'), svg: kpNorth, alt: q('Bốn ô: hoa xuân, Mặt Trời mùa hạ, lá vàng mùa thu, mũ len mùa đông.', 'Four boxes: a spring flower, the summer Sun, an autumn leaf, a winter wool hat.') },
@@ -248,38 +255,38 @@
       practice: {
         questions: [
           { id: 'p-four', type: 'mcq', kind: 'explain',
-            prompt: q('Bốn mùa ở miền Bắc gồm những mùa nào?', 'What are the four seasons in the North?'),
-            figure: { svg: figFourQ, alt: q('Vòng tròn chia bốn phần, mỗi phần có dấu hỏi.', 'A circle in four parts, each with a question mark.') },
+            prompt: q('Nhìn bốn dấu hiệu trong vòng tròn, đó là bốn mùa nào?', 'Look at the four signs in the circle. Which four seasons are they?'),
+            figure: { svg: figFourQ, alt: q('Vòng tròn chia bốn phần: hoa nở, Mặt Trời nắng, lá vàng, mũ len ấm.', 'A circle in four parts: a blossom, bright sun, yellow leaf, warm wool hat.') },
             options: [
-              { text: q('Mưa, nắng, gió, bão', 'Rain, sun, wind, storm'), svg: picWeather4, alt: q('Mây mưa, Mặt Trời, gió và cơn bão xoáy.', 'A rain cloud, the Sun, wind and a swirling storm.'), feedback: q('Mưa, nắng, gió, bão là thời tiết. Bốn mùa là xuân, hạ, thu, đông.', 'Rain, sun and wind are weather. The four seasons are spring, summer, autumn, winter.') },
-              { text: q('Chỉ mùa mưa, mùa khô', 'Only rainy and dry'), svg: picSouth2, alt: q('Đám mây mưa và Mặt Trời.', 'A rain cloud and the Sun.'), feedback: q('Mùa mưa và mùa khô là hai mùa ở miền Nam. Miền Bắc có bốn mùa.', 'Rainy and dry are the two seasons of the South. The North has four.') },
-              { text: q('Xuân, hạ, thu, đông', 'Spring, summer, autumn, winter'), svg: picNorth4, alt: q('Bốn hình: hoa, Mặt Trời, lá vàng, mũ len.', 'Four pictures: a flower, the Sun, a yellow leaf, a wool hat.'), correct: true, feedback: q('Đúng rồi. Miền Bắc có bốn mùa: xuân, hạ, thu, đông.', 'Yes. The North has spring, summer, autumn and winter.') }
+              { text: q('Mưa, nắng, gió, bão', 'Rain, sun, wind, storm'), svg: picWeather4, alt: q('Mây mưa, Mặt Trời, gió và cơn bão xoáy.', 'A rain cloud, the Sun, wind and a swirling storm.'), feedback: q('Mưa, nắng, gió, bão là thời tiết từng ngày. Con gọi tên bốn mùa trong năm nhé.', 'Rain, sun, wind and storm are daily weather. Name the four seasons of the year.') },
+              { text: q('Mùa mưa và mùa khô', 'Rainy and dry seasons'), svg: picSouth2, alt: q('Đám mây mưa và Mặt Trời.', 'A rain cloud and the Sun.'), feedback: q('Hình có tới bốn ô khác nhau: hoa nở, nắng to, lá vàng, mũ len. Đó là bốn mùa nào?', 'The circle has four different scenes: blossom, sun, yellow leaf, wool hat. Which four?') },
+              { text: q('Xuân, hạ, thu, đông', 'Spring, summer, autumn, winter'), svg: picNorth4, alt: q('Bốn hình: hoa, Mặt Trời, lá vàng, mũ len.', 'Four pictures: a flower, the Sun, a yellow leaf, a wool hat.'), correct: true, feedback: q('Đúng rồi. Bốn dấu hiệu đó là xuân, hạ, thu, đông ở miền Bắc.', 'Right. Those four signs are spring, summer, autumn and winter.') }
             ],
-            explain: q('Miền Bắc có bốn mùa là xuân, hạ, thu và đông.', 'Northern Viet Nam has four seasons: spring, summer, autumn and winter.') },
+            explain: q('Miền Bắc có bốn mùa: xuân, hạ, thu và đông.', 'Northern Viet Nam has four seasons: spring, summer, autumn and winter.') },
           { id: 'p-snow', type: 'mcq', kind: 'find-error',
             prompt: q('Bạn Minh nói mùa đông ở đâu cũng có tuyết. Đúng không?', 'Minh says winter brings snow everywhere. Is that right?'),
             figure: { svg: figMinh, alt: q('Bạn Minh và bóng nói có bông tuyết.', 'Minh with a speech bubble showing snowflakes.') },
             options: [
-              { text: q('Minh nói đúng', 'Minh is right'), svg: pic(A.child(50, 112, 0.6, 'tshirt', 'ok') + mark(112, 60, 26, 'tick')), alt: q('Bạn Minh và dấu tích màu xám.', 'Minh and a grey tick.'), feedback: q('Mùa đông miền Bắc lạnh nhưng hầu như không có tuyết. Chỉ thỉnh thoảng có tuyết trên núi cao như Sa Pa.', 'Winter in the North is cold but it almost never snows. Snow falls only now and then on high mountains like Sa Pa.') },
-              { text: q('Minh nói sai', 'Minh is wrong'), svg: pic(A.child(50, 112, 0.6, 'tshirt', 'ok') + mark(112, 60, 24, 'cross')), alt: q('Bạn Minh và dấu chéo màu xám.', 'Minh and a grey cross.'), correct: true, feedback: q('Đúng rồi. Mùa đông trời lạnh, nhưng không phải nơi nào cũng có tuyết.', 'Yes. Winter is cold, but it does not snow everywhere.') }
+              { text: q('Minh nói đúng', 'Minh is right'), svg: pic(A.child(50, 112, 0.6, 'tshirt', 'ok') + mark(112, 60, 26, 'tick')), alt: q('Bạn Minh và dấu tích màu xám.', 'Minh and a grey tick.'), feedback: q('Con nhớ lại mùa đông miền Bắc xem: có phải nơi nào cũng có tuyết rơi không?', 'Think of winter in the North: does snow fall everywhere there?') },
+              { text: q('Minh nói sai', 'Minh is wrong'), svg: pic(A.child(50, 112, 0.6, 'tshirt', 'ok') + mark(112, 60, 24, 'cross')), alt: q('Bạn Minh và dấu chéo màu xám.', 'Minh and a grey cross.'), correct: true, feedback: q('Đúng rồi. Mùa đông miền Bắc lạnh nhưng hầu như không có tuyết, chỉ hiếm gặp trên núi cao như Sa Pa.', 'Right. Winter in the North is cold yet almost never snows, only rarely on high peaks like Sa Pa.') }
             ],
             explain: q('Mùa đông trời lạnh, nhưng không phải nơi nào cũng có tuyết rơi.', 'Winter is cold, but it does not snow everywhere.') },
           { id: 'p-thin', type: 'mcq', kind: 'what-if',
             prompt: q('Nếu trời mùa đông lạnh mà con mặc áo mỏng thì sao?', 'If you wear thin clothes in cold winter, what happens?'),
             figure: { svg: figThinShirt, alt: q('Ngoài cửa sổ gió lạnh, chiếc áo thun mỏng để trên ghế.', 'Cold wind outside the window; a thin T-shirt on a chair.') },
             options: [
-              { text: q('Trời tự ấm lên', 'The weather turns warm'), svg: pic('<rect x="66" y="14" width="20" height="78" rx="10" fill="#fff" stroke="#475569" stroke-width="3"/><rect x="71" y="24" width="10" height="68" rx="5" fill="#ef4444"/><circle cx="76" cy="96" r="14" fill="#ef4444" stroke="#475569" stroke-width="3"/>' + A.sun(124, 40, 12)), alt: q('Nhiệt kế lên cao và Mặt Trời.', 'A thermometer going up and the Sun.'), feedback: q('Trời vẫn lạnh. Con phải chọn quần áo hợp thời tiết.', 'The air stays cold. You need clothes that fit the weather.') },
-              { text: q('Con dễ bị cảm lạnh', 'You may catch a cold'), svg: picKid(A.wind(118, 52, 0.7) + '<path d="M18,40 q-6,8 0,16 M70,40 q6,8 0,16" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>'), alt: q('Bạn nhỏ mặc áo mỏng, run vì gió lạnh.', 'A child in thin clothes shivering in the cold wind.'), correct: true, feedback: q('Đúng rồi. Áo mỏng không giữ ấm, con dễ bị lạnh và cảm lạnh.', 'Yes. Thin clothes do not keep you warm, so you may get cold and catch a cold.') },
-              { text: q('Cơ thể luôn ấm áp', 'You stay warm'), svg: pic(A.child(52, 112, 0.6, 'tshirt', 'happy') + A.sun(118, 44, 14)), alt: q('Bạn nhỏ mặc áo mỏng, cười vui.', 'A smiling child in thin clothes.'), feedback: q('Áo mỏng không giữ ấm được khi trời lạnh. Con cần mặc áo ấm.', 'Thin clothes cannot keep you warm in cold weather. You need warm clothes.') }
+              { text: q('Trời tự ấm lên', 'The weather turns warm'), svg: pic('<rect x="66" y="14" width="20" height="78" rx="10" fill="#fff" stroke="#475569" stroke-width="3"/><rect x="71" y="24" width="10" height="68" rx="5" fill="#ef4444"/><circle cx="76" cy="96" r="14" fill="#ef4444" stroke="#475569" stroke-width="3"/>' + A.sun(124, 40, 12)), alt: q('Nhiệt kế lên cao và Mặt Trời.', 'A thermometer going up and the Sun.'), feedback: q('Áo con mặc có làm gió ngoài cửa sổ hết lạnh được không? Con nghĩ lại nhé.', 'Can a thin shirt make the cold wind outside stop? Think again.') },
+              { text: q('Con bị lạnh, dễ ốm', 'You get cold, feel unwell'), svg: picKid(A.wind(118, 52, 0.7) + '<path d="M18,40 q-6,8 0,16 M70,40 q6,8 0,16" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>'), alt: q('Bạn nhỏ mặc áo mỏng, run vì gió lạnh.', 'A child in thin clothes shivering in the cold wind.'), correct: true, feedback: q('Đúng rồi. Áo mỏng không giữ ấm được, con dễ bị lạnh và mệt.', 'Right. Thin clothes do not keep you warm, so you get cold and unwell.') },
+              { text: q('Cơ thể vẫn thấy ấm áp', 'Your body stays warm inside'), svg: pic(A.child(52, 112, 0.6, 'tshirt', 'happy') + A.sun(118, 44, 14)), alt: q('Bạn nhỏ mặc áo mỏng, cười vui.', 'A smiling child in thin clothes.'), feedback: q('Ngoài trời đang có gió lạnh mà mặc áo thun mỏng thì cơ thể có giữ ấm được không?', 'With cold wind outside, can a thin T-shirt keep your body warm?') }
             ],
             explain: q('Trời lạnh, mặc ấm giúp con giữ ấm cơ thể.', 'In cold weather, warm clothes keep your body warm.') },
           { id: 'p-summer', type: 'mcq', kind: 'real-world',
             prompt: q('Mùa hạ trời nắng nóng. Việc nào hợp nhất?', 'Summer is hot and sunny. Which fits best?'),
             figure: { svg: figSummerDay, alt: q('Trời nắng to, cây xanh có hoa đỏ.', 'A strong sun and a green tree with red flowers.') },
             options: [
-              { text: q('Mặc áo len chạy nắng', 'Wear wool in the sun'), svg: pic(A.child(56, 112, 0.6, 'coat', 'hot') + A.sun(122, 36, 14)), alt: q('Bạn nhỏ mặc áo dày dưới trời nắng.', 'A child in thick clothes under the sun.'), feedback: q('Trời nắng nóng mà mặc áo len sẽ rất bí và dễ mệt.', 'Thick wool in the hot sun makes you too hot and tired.') },
-              { text: q('Đắp chăn dày ngoài sân', 'A thick blanket outside'), svg: pic('<path d="M24,110 Q20,50 56,40 Q92,50 88,110 Z" fill="#a78bfa" stroke="#5b21b6" stroke-width="3"/><circle cx="56" cy="36" r="14" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/>' + A.sun(124, 36, 14)), alt: q('Bạn nhỏ trùm chăn dày dưới trời nắng.', 'A child wrapped in a thick blanket under the sun.'), feedback: q('Đắp chăn dày chỉ hợp lúc trời lạnh, không hợp ngày hè nắng nóng.', 'Thick blankets are for cold days, not hot summer days.') },
-              { text: q('Đi bơi cùng bố mẹ', 'Swim with parents'), svg: pic('<rect x="10" y="64" width="140" height="46" rx="10" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/><circle cx="50" cy="60" r="12" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/><circle cx="84" cy="62" r="9" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/><circle cx="114" cy="58" r="12" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/><path d="M20,80 q10,-6 20,0 t20,0 t20,0 t20,0 t20,0 t20,0" stroke="#fff" stroke-width="3" fill="none"/>' + A.g(136, 26, 0.6, A.sun(0, 0, 14))), alt: q('Ba người đang bơi trong hồ nước.', 'Three people swimming in a pool.'), correct: true, feedback: q('Đúng rồi. Trời nóng, đi bơi cùng bố mẹ thật mát.', 'Yes. On a hot day, swimming with your parents is nice and cool.') }
+              { text: q('Mặc áo len ra sân', 'Wear wool outside'), svg: pic(A.child(56, 112, 0.6, 'coat', 'hot') + A.sun(122, 36, 14)), alt: q('Bạn nhỏ mặc áo dày dưới trời nắng.', 'A child in thick clothes under the sun.'), feedback: q('Trời đang nắng gắt, mặc áo len sẽ rất bí và nóng. Con chọn việc mát hơn nhé.', 'Under a hot sun, wool makes you sweaty and tired. Pick something cooler.') },
+              { text: q('Đắp chăn dày ngoài sân', 'A thick blanket outside'), svg: pic('<path d="M24,110 Q20,50 56,40 Q92,50 88,110 Z" fill="#a78bfa" stroke="#5b21b6" stroke-width="3"/><circle cx="56" cy="36" r="14" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/>' + A.sun(124, 36, 14)), alt: q('Bạn nhỏ trùm chăn dày dưới trời nắng.', 'A child wrapped in a thick blanket under the sun.'), feedback: q('Chăn dày dùng để giữ ấm lúc trời lạnh. Ngày nắng nóng con chọn việc nào mát hơn?', 'Thick blankets keep you warm in the cold. What feels cool on a hot day?') },
+              { text: q('Đi bơi cùng bố mẹ', 'Swim with parents'), svg: pic('<rect x="10" y="64" width="140" height="46" rx="10" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/><circle cx="50" cy="60" r="12" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/><circle cx="84" cy="62" r="9" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/><circle cx="114" cy="58" r="12" fill="#fcd9b6" stroke="#9a3412" stroke-width="3"/><path d="M20,80 q10,-6 20,0 t20,0 t20,0 t20,0 t20,0 t20,0" stroke="#fff" stroke-width="3" fill="none"/>' + A.g(136, 26, 0.6, A.sun(0, 0, 14))), alt: q('Ba người đang bơi trong hồ nước.', 'Three people swimming in a pool.'), correct: true, feedback: q('Đúng rồi. Trời nóng, đi bơi cùng bố mẹ vừa mát vừa an toàn.', 'Right. On a hot day, swimming with parents is cool and safe.') }
             ],
             explain: q('Mỗi mùa thời tiết khác nhau, nên việc vui chơi cũng đổi theo.', 'Each season has its own weather, so our activities change too.') }
         ]
@@ -291,20 +298,18 @@
             prompt: q('Mùa mưa ở miền Nam, con nhớ mang gì đi học?', 'In the Southern rainy season, what do you bring to school?'),
             figure: { svg: figRainDoor, alt: q('Bạn nhỏ đeo cặp ở cửa, ngoài trời mây xám.', 'A child with a school bag at the door; grey clouds outside.') },
             options: [
-              { text: q('Áo mưa hoặc ô', 'A raincoat or an umbrella'), svg: pic(A.garment('raincoat', 50, 66, 0.8) + '<path d="M96,56 Q122,22 148,56 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/><path d="M122,56 V96 q0,8 -8,8" stroke="#1e3a8a" stroke-width="4" fill="none" stroke-linecap="round"/>'), alt: q('Chiếc áo mưa và chiếc ô.', 'A raincoat and an umbrella.'), correct: true, feedback: q('Đúng rồi. Áo mưa hoặc ô giúp con không bị ướt.', 'Yes. A raincoat or an umbrella keeps you dry.') },
-              { text: q('Khăn len thật dày', 'A thick wool scarf'), svg: pic('<ellipse cx="80" cy="40" rx="38" ry="16" fill="none" stroke="#7f1d1d" stroke-width="18"/><ellipse cx="80" cy="40" rx="38" ry="16" fill="none" stroke="#dc2626" stroke-width="12"/>' +
-              '<path d="M92,50 L110,100 L94,104 L80,54 Z M74,52 L66,104 L50,100 L60,50 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/>' +
-              '<path d="M55,84 L70,87 M86,86 L102,82" stroke="#fde68a" stroke-width="4"/><path d="M52,100 l-2,10 M58,102 l-2,10 M64,103 l-2,10 M96,104 l2,10 M102,103 l2,10 M108,101 l2,10" stroke="#7f1d1d" stroke-width="3" stroke-linecap="round"/>'), alt: q('Chiếc khăn len đỏ.', 'A red wool scarf.'), feedback: q('Khăn len dùng lúc trời lạnh. Mùa mưa con cần áo mưa để khỏi ướt.', 'A wool scarf is for cold days. In the rainy season you need a raincoat.') },
-              { text: q('Chỉ cần kính râm', 'Just sunglasses'), svg: pic('<circle cx="56" cy="62" r="22" fill="#1e293b"/><circle cx="104" cy="62" r="22" fill="#1e293b"/><path d="M78,58 Q80,52 82,58 M34,56 L14,46 M126,56 L146,46" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>'), alt: q('Chiếc kính râm.', 'A pair of sunglasses.'), feedback: q('Kính râm che nắng, không che được mưa. Con nhớ mang áo mưa hay ô.', 'Sunglasses block the sun, not the rain. Bring a raincoat or an umbrella.') }
+              { text: q('Áo mưa hoặc ô', 'Raincoat or umbrella'), svg: pic(A.garment('raincoat', 50, 66, 0.8) + '<path d="M96,56 Q122,22 148,56 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/><path d="M122,56 V96 q0,8 -8,8" stroke="#1e3a8a" stroke-width="4" fill="none" stroke-linecap="round"/>'), alt: q('Chiếc áo mưa và chiếc ô.', 'A raincoat and an umbrella.'), correct: true, feedback: q('Đúng rồi. Áo mưa hoặc ô giúp con không bị ướt khi trời mưa.', 'Right. A raincoat or an umbrella keeps you dry in the rain.') },
+              { text: q('Mũ vải rộng vành', 'A wide cloth sunhat'), svg: picSunHat, alt: q('Chiếc mũ vải rộng vành.', 'A wide cloth sunhat.'), feedback: q('Mũ vải che nắng tốt nhưng gặp mưa to sẽ thấm ướt hết. Con chọn đồ chống nước nhé.', 'A cloth hat blocks sun, yet heavy rain soaks right through it. Pick waterproof gear.') },
+              { text: q('Áo khoác vải', 'A light cloth jacket'), svg: picClothJacket, alt: q('Chiếc áo khoác vải xanh.', 'A blue cloth jacket.'), feedback: q('Áo khoác vải gặp mưa sẽ thấm nước rất nhanh. Con chọn đồ che mưa không thấm nhé.', 'A cloth jacket gets wet fast in the rain. Pick gear that keeps water out.') }
             ],
             explain: q('Mang áo mưa hoặc ô giúp con không bị ướt khi trời mưa.', 'A raincoat or an umbrella keeps you dry when it rains.') },
           { id: 'a-winter', type: 'mcq', kind: 'real-world',
             prompt: q('Trời mùa đông lạnh, con mặc gì khi ra ngoài?', 'It is a cold winter day. What do you wear outside?'),
             figure: { svg: figWardrobe, alt: q('Ngoài cửa sổ gió lạnh, bên cạnh là tủ quần áo.', 'Cold wind outside the window, and a wardrobe.') },
             options: [
-              { text: q('Áo ba lỗ, quần đùi', 'A vest and shorts'), svg: pic('<path d="M34,24 H44 Q56,46 68,24 H78 Q76,40 84,50 V96 H28 V50 Q36,40 34,24 Z" fill="#fb923c" stroke="#9a3412" stroke-width="3" stroke-linejoin="round"/><path d="M96,50 H144 V76 L128,100 L120,76 L112,100 L96,76 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="3" stroke-linejoin="round"/>'), alt: q('Áo ba lỗ và quần đùi.', 'A vest and shorts.'), feedback: q('Mặc phong phanh lúc trời lạnh, con dễ bị lạnh và cảm lạnh.', 'Thin clothes in cold air can make you cold and catch a cold.') },
-              { text: q('Áo tắm đi biển', 'A swimsuit'), svg: pic('<path d="M56,20 L62,46 Q80,56 98,46 L104,20 L110,22 L106,60 Q110,90 100,104 L60,104 Q50,90 54,60 L50,22 Z" fill="#ec4899" stroke="#9d174d" stroke-width="3" stroke-linejoin="round"/>'), alt: q('Bộ đồ bơi.', 'A swimsuit.'), feedback: q('Áo tắm dùng khi đi bơi lúc trời nóng. Trời lạnh con cần áo khoác ấm.', 'A swimsuit is for swimming on hot days. Cold weather needs a warm coat.') },
-              { text: q('Áo khoác ấm và mũ', 'A warm coat and a hat'), svg: pic(A.garment('coat', 52, 66, 0.82) + A.hat(124, 64, 0.8)), alt: q('Áo khoác ấm và mũ len.', 'A warm coat and a wool hat.'), correct: true, feedback: q('Đúng rồi. Áo khoác và mũ len giữ ấm cho con.', 'Yes. A coat and a wool hat keep you warm.') }
+              { text: q('Áo thun cộc tay', 'A short T-shirt'), svg: pic(A.garment('tshirt', 80, 62, 0.95)), alt: q('Chiếc áo thun cộc tay.', 'A short-sleeve T-shirt.'), feedback: q('Áo thun cộc tay để hở tay và rất mỏng. Trời gió lạnh con chọn đồ giữ ấm hơn nhé.', 'A short T-shirt is thin and bare-armed. Pick warmer clothes for cold wind.') },
+              { text: q('Áo sơ mi dài tay mỏng', 'A thin long-sleeve shirt'), svg: picThinLong, alt: q('Chiếc áo sơ mi dài tay mỏng.', 'A thin long-sleeve shirt.'), feedback: q('Áo dài tay nhưng vải mỏng vẫn không chắn được gió lạnh. Con chọn đồ dày hơn nhé.', 'Long sleeves alone are too thin to block chilly wind. Pick thicker, warmer gear.') },
+              { text: q('Áo khoác ấm và mũ', 'A warm coat and a hat'), svg: pic(A.garment('coat', 52, 66, 0.82) + A.hat(124, 64, 0.8)), alt: q('Áo khoác ấm và mũ len.', 'A warm coat and a wool hat.'), correct: true, feedback: q('Đúng rồi. Áo khoác dày và mũ len giữ ấm cho cơ thể con.', 'Right. A warm coat and wool hat keep your body warm.') }
             ],
             explain: q('Mặc đủ ấm khi trời lạnh giúp con giữ ấm cơ thể.', 'Dressing warmly in cold weather keeps your body warm.') }
         ],
