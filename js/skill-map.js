@@ -929,7 +929,7 @@
     S('p9-ia-effects', 'p9-induction-ac', 'tác dụng của dòng điện xoay chiều, an toàn điện', 'effects of AC and electrical safety', 'p9ia-p1 p9ia-p5 p9ia-p6 p9ia-a1 p9ia-a2'),
     S('p9-es-fossil', 'p9-energy-sources', 'vòng năng lượng, năng lượng hoá thạch', 'the energy cycle and fossil energy', 'p9es-c1 p9es-p2 p9es-p5 p9es-a3'),
     S('p9-es-renew', 'p9-energy-sources', 'năng lượng tái tạo và dùng năng lượng hiệu quả', 'renewable energy and efficient use', 'p9es-p1 p9es-p3 p9es-p4 p9es-p6 p9es-a1 p9es-a2 p9es-a4'),
-    S('p9-rs-count', 'p9-rooftop-solar', 'giờ nắng tương đương, điện mỗi tấm và bất phương trình số tấm pin', 'peak sun hours, energy per panel and the inequality for panel count', 'p9rs-w1 p9rs-p1 p9rs-p4 p9rs-p6 p9rs-a1 p9rs-a4'),
+    S('p9-rs-count', 'p9-rooftop-solar', 'sản lượng riêng mỗi ngày, điện mỗi tấm và bất phương trình số tấm pin', 'daily specific yield, energy per panel and the inequality for panel count', 'p9rs-w1 p9rs-p1 p9rs-p4 p9rs-p6 p9rs-a1 p9rs-a4'),
     S('p9-rs-conditions', 'p9-rooftop-solar', 'nhiệt độ, bóng che và vị trí lắp ảnh hưởng tới điện của pin', 'how heat, shading and placement change panel output', 'p9rs-p2 p9rs-p3 p9rs-p5 p9rs-a2 p9rs-a3')
   ];
   var hoa9 = [
