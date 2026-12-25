@@ -1,143 +1,213 @@
+/* Widget for m9-quadratic-problems: five stories. First choose the equation, then sort its roots. Only the first check of each story counts. */
 (function (root) {
   'use strict';
   var KL = root.KL;
-  var ui = KL.ui;
+  var DIFF = 4, TARGET = 60, NEED = 3;
 
-  var PAPER = '#f8fafc';
-  var INK = '#1e293b';
-  var MUTED = '#64748b';
-  var BLUE = '#2563eb';
-  var GREEN = '#16a34a';
-  var ORANGE = '#ea580c';
-  var RED = '#dc2626';
-
-  var DIFF = 4;
-  var TARGET = 60;
-
-  function round2(n) {
-    return Math.round(n * 100) / 100;
-  }
-
+  function round2(n) { return Math.round(n * 100) / 100; }
   function area(x, diff) {
     var d = typeof diff === 'number' ? diff : DIFF;
     if (x <= 0) return 0;
     return round2(x * (x + d));
   }
-
   function solveGarden(target, diff) {
-    var t = typeof target === 'number' ? target : TARGET;
-    var d = typeof diff === 'number' ? diff : DIFF;
-    var disc = d * d + 4 * t;
-    var r = Math.sqrt(disc);
+    var t = typeof target === 'number' ? target : TARGET, d = typeof diff === 'number' ? diff : DIFF, r = Math.sqrt(d * d + 4 * t);
     var x1 = round2((-d + r) / 2);
-    var x2 = round2((-d - r) / 2);
+    return { valid: x1, rejected: round2((-d - r) / 2), length: round2(x1 + d) };
+  }
+
+  /** First tries of a group of cases. A miss locks the case until a NEW case is right the first time;
+   *  when every case left is locked, all of them open again. */
+  function marks(ids) {
+    var ok = {}, lock = {};
     return {
-      valid: x1,
-      rejected: x2,
-      length: round2(x1 + d)
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
+          }
+        }
+        return out;
+      }
     };
   }
 
-  var model = {
-    area: area,
-    solveGarden: solveGarden
-  };
+  function same(s) { return { vi: s, en: s }; }
+  function only(vi, en) { return { vi: 'Chỉ nhận ' + vi, en: 'Keep only ' + (en || vi) }; }
+  var BOTH = { vi: 'Nhận cả hai', en: 'Keep both' }, NONE = { vi: 'Loại cả hai', en: 'Drop both' };
 
-  function fmt(n) {
-    return String(round2(n)).replace('.', ',');
-  }
+  /* std: a, b, c of ax² + bx + c = 0; roots: larger positive ones first; keep: the roots that fit the story. */
+  var CASES = [
+    { id: 'garden', name: { vi: 'Mảnh vườn', en: 'Garden' }, std: [1, 4, -60], roots: [6, -10], keep: [6],
+      story: { vi: 'Vườn chữ nhật có chiều dài hơn chiều rộng 4 m, diện tích 60 m². Gọi x (m) là chiều rộng.', en: 'A rectangular garden is 4 m longer than it is wide. Its area is 60 m². Let x (m) be the width.' },
+      eqs: [same('x + (x + 4) = 60'), same('x(x + 4) = 60'), same('4x = 60')], eq: 1,
+      why: { vi: 'Chiều dài là x + 4. Diện tích là dài nhân rộng nên x(x + 4) = 60.', en: 'The length is x + 4. Area is length times width, so x(x + 4) = 60.' },
+      picks: [BOTH, only('6'), only('−10'), NONE], pick: 1,
+      sort: { vi: 'Chiều rộng không thể âm nên loại −10. Với x = 6 thì dài 10 m, 6 · 10 = 60.', en: 'A width cannot be negative, so drop −10. With x = 6 the length is 10 m, and 6 · 10 = 60.' } },
+    { id: 'cross', name: { vi: 'Lối đi chữ thập', en: 'Crossing paths' }, std: [1, -26, 48], roots: [24, 2], keep: [2],
+      story: { vi: 'Vườn 16 m × 10 m có hai lối đi cắt nhau thành chữ thập, đều rộng x (m). Phần đất trồng còn 112 m².', en: 'A 16 m × 10 m garden has two paths that cross, both x (m) wide. The planted ground left is 112 m².' },
+      eqs: [same('(16 − 2x)(10 − 2x) = 112'), same('160 − 16x − 10x = 112'), same('(16 − x)(10 − x) = 112')], eq: 2,
+      why: { vi: 'Dồn bốn mảnh đất lại thì được hình chữ nhật có hai cạnh 16 − x và 10 − x.', en: 'Push the four pieces together and you get a rectangle with sides 16 − x and 10 − x.' },
+      picks: [only('2'), only('24'), BOTH, NONE], pick: 0,
+      sort: { vi: 'Vườn chỉ rộng 10 m nên không thể có lối đi 24 m. Với x = 2 thì 14 · 8 = 112.', en: 'The garden is only 10 m wide, so a 24 m path cannot fit. With x = 2, 14 · 8 = 112.' } },
+    { id: 'fence', name: { vi: 'Rào sát tường', en: 'Fence by a wall' }, std: [2, -14, 20], roots: [5, 2], keep: [5, 2],
+      story: { vi: 'Có 14 m lưới để rào ba phía của một luống rau, phía còn lại là bức tường. Luống có diện tích 20 m². Gọi x (m) là cạnh vuông góc với tường.', en: 'You have 14 m of netting for three sides of a bed; a wall is the fourth side. The bed covers 20 m². Let x (m) be the side at right angles to the wall.' },
+      eqs: [same('x(14 − 2x) = 20'), same('x(14 − x) = 20'), same('x(7 − x) = 20')], eq: 0,
+      why: { vi: 'Hai cạnh x lấy mất 2x mét lưới. Cạnh song song với tường còn 14 − 2x.', en: 'The two x sides use 2x metres of netting. The side along the wall gets 14 − 2x.' },
+      picks: [only('2'), NONE, only('5'), BOTH], pick: 3,
+      sort: { vi: 'Với x = 2 thì cạnh kia 10 m. Với x = 5 thì cạnh kia 4 m. Cả hai luống đều rào được và có diện tích 20 m².', en: 'With x = 2 the other side is 10 m. With x = 5 it is 4 m. Both beds can be fenced and cover 20 m².' } },
+    { id: 'seats', name: { vi: 'Xếp ghế', en: 'Rows of chairs' }, std: [2, 1, -45], roots: [4.5, -5], keep: [],
+      story: { vi: 'Muốn xếp 45 ghế thành x dãy đều nhau. Số ghế mỗi dãy nhiều hơn hai lần số dãy là 1.', en: 'You want to put 45 chairs in x equal rows. The number in each row is 1 more than twice the number of rows.' },
+      eqs: [same('x + 2x + 1 = 45'), same('x(2x + 1) = 45'), same('x · 2(x + 1) = 45')], eq: 1,
+      why: { vi: 'Mỗi dãy có 2x + 1 ghế, có x dãy nên tổng là x(2x + 1).', en: 'Each row has 2x + 1 chairs and there are x rows, so the total is x(2x + 1).' },
+      picks: [only('4,5', '4.5'), only('−5'), NONE, BOTH], pick: 2,
+      sort: { vi: 'Số dãy phải là số nguyên dương, mà không nghiệm nào như vậy. Trả lời: 45 ghế không xếp kiểu này được.', en: 'The number of rows must be a positive whole number, and neither root is. Answer: 45 chairs cannot be arranged this way.' } },
+    { id: 'sheet', name: { vi: 'Cắt tấm bìa', en: 'Cut a card' }, std: [1, -11, 10], roots: [10, 1], keep: [10],
+      story: { vi: 'Bìa hình vuông cạnh x (cm). Cắt bỏ một dải rộng 3 cm ở bên phải và một dải rộng 8 cm ở bên dưới, còn lại 14 cm².', en: 'A square card has side x (cm). Cut off a strip 3 cm wide on the right and a strip 8 cm wide at the bottom; 14 cm² is left.' },
+      eqs: [same('x² − 3 − 8 = 14'), same('(x + 3)(x + 8) = 14'), same('(x − 3)(x − 8) = 14')], eq: 2,
+      why: { vi: 'Phần còn lại là hình chữ nhật có hai cạnh x − 3 và x − 8.', en: 'What is left is a rectangle with sides x − 3 and x − 8.' },
+      picks: [only('1'), only('10'), NONE, BOTH], pick: 1,
+      sort: { vi: 'Bìa cạnh 1 cm thì lấy đâu ra dải 8 cm mà cắt, nên loại 1. Với x = 10 thì 7 · 2 = 14.', en: 'You cannot cut an 8 cm strip from a 1 cm card, so drop 1. With x = 10, 7 · 2 = 14.' } }
+  ];
+  var model = { area: area, solveGarden: solveGarden, marks: marks, CASES: CASES, NEED: NEED };
 
-  function buildSvg(x) {
-    var a = area(x, DIFF);
-    var isMatch = Math.abs(a - TARGET) < 0.01;
-    var color = isMatch ? GREEN : (a < TARGET ? BLUE : ORANGE);
-    var rectW = Math.min(240, Math.max(80, Math.round((x + DIFF) * 18)));
-    var rectH = Math.min(108, Math.max(40, Math.round(x * 14)));
-    var rx = Math.round((360 - rectW) / 2);
-    var ry = Math.round(98 - rectH / 2);
+  function join(a, b) { return b ? { vi: a.vi + ' ' + b.vi, en: a.en + ' ' + b.en } : a; }
+  var AGAIN = { vi: 'Con làm đúng một chuyện mới rồi quay lại chuyện này.', en: 'Get a new story right, then come back to this one.' };
+  var REOPEN = { vi: 'Con được thử lại các chuyện còn lại.', en: 'You can try the remaining stories again.' };
+  var FREED = { vi: 'Chuyện làm sai lúc trước đã mở lại.', en: 'The story you missed is open again.' };
 
-    var statusVi = isMatch
-      ? 'Đạt mục tiêu 60 m²! Chọn x = 6 m (loại x = −10)'
-      : (a < TARGET ? 'Nhỏ hơn 60 m² — thử tăng chiều rộng x' : 'Lớn hơn 60 m² — thử giảm chiều rộng x');
-    var statusEn = isMatch
-      ? 'Matches 60 m²! Keep x = 6 m (reject x = −10)'
-      : (a < TARGET ? 'Under 60 m² — try increasing width x' : 'Over 60 m² — try decreasing width x');
+  function widget(container, ctx) {
+    var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear, S = KL.svg;
+    KL.ui.addStyle('m9-quadratic-problems-w', '.m9qp .kl-svg{max-width:460px;display:block;margin:.6rem auto}.m9qp .wk-seg button,.m9qp .wk-btn{min-height:46px;min-width:48px}.m9qp .wk-group{margin-top:.6rem}.m9qp button[hidden]{display:none}');
+    var ids = CASES.map(function (c) { return c.id; });
+    var book = { setup: marks(ids), roots: marks(ids) }, task = { setup: 'try-overshoot', roots: 'match-target' };
+    var st = { mode: 'setup', at: { setup: 0, roots: 0 }, pick: { setup: null, roots: null }, seen: { setup: null, roots: null }, note: { setup: null, roots: null } };
+    function now() { return CASES[st.at[st.mode]]; }
+    function options(c) { return st.mode === 'setup' ? c.eqs : c.picks; }
 
-    return '<svg viewBox="0 0 360 210" width="100%" role="img" aria-label="Mô phỏng diện tích mảnh vườn chữ nhật">' +
-      '<rect width="360" height="210" rx="10" fill="' + PAPER + '"/>' +
-      '<rect x="' + rx + '" y="' + ry + '" width="' + rectW + '" height="' + rectH + '" rx="6" fill="' + (isMatch ? '#dcfce7' : '#eff6ff') + '" stroke="' + color + '" stroke-width="2.5"/>' +
-      '<g class="bi-svg">' +
-      '<text class="vi" x="180" y="' + (ry - 8) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">Dài = x + 4 = ' + fmt(x + DIFF) + ' m</text>' +
-      '<text class="en en-swap" x="180" y="' + (ry - 8) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">Length = x + 4 = ' + round2(x + DIFF) + ' m</text>' +
-      '<text class="vi" x="180" y="' + (ry + rectH / 2 + 6) + '" text-anchor="middle" font-size="16" font-weight="700" fill="' + color + '">S = ' + fmt(a) + ' m²</text>' +
-      '<text class="en en-swap" x="180" y="' + (ry + rectH / 2 + 6) + '" text-anchor="middle" font-size="16" font-weight="700" fill="' + color + '">Area = ' + round2(a) + ' m²</text>' +
-      '<text class="vi" x="' + Math.max(54, rx - 8) + '" y="' + (ry + rectH / 2 + 5) + '" text-anchor="end" font-size="15" font-weight="700" fill="' + MUTED + '">x = ' + fmt(x) + ' m</text>' +
-      '<text class="en en-swap" x="' + Math.max(54, rx - 8) + '" y="' + (ry + rectH / 2 + 5) + '" text-anchor="end" font-size="15" font-weight="700" fill="' + MUTED + '">x = ' + round2(x) + ' m</text>' +
-      '</g>' +
-      '<rect x="14" y="164" width="332" height="34" rx="8" fill="' + (isMatch ? '#f0fdf4' : '#f1f5f9') + '" stroke="' + color + '" stroke-width="1.5"/>' +
-      '<g class="bi-svg">' +
-      '<text class="vi" x="180" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="' + color + '">' + statusVi + '</text>' +
-      '<text class="en en-swap" x="180" y="186" text-anchor="middle" font-size="15" font-weight="700" fill="' + color + '">' + statusEn + '</text>' +
-      '</g></svg>';
-  }
+    var wrap = h('div.m9qp'), redraw = [];
+    container.appendChild(wrap);
+    /** A labelled group of buttons, made once; look(value) is read again after each press. */
+    function seg(role, label, values, look, press) {
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v);
+          b.el.hidden = !o;
+          if (!o) return;
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== o.label.vi) { clear(b.el).appendChild(bi(o.label)); b.was = o.label.vi; }
+        });
+      });
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(label)]), h('div.wk-seg', { role: 'group', 'data-role': role }, btns.map(function (b) { return b.el; }))]);
+    }
+    var story = h('div.wk-readout', { 'data-role': 'story' }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' }), told = '';
+    var pic = S.create(400, 232, { alt: { vi: 'Hình vẽ của chuyện đang chọn', en: 'Picture of the chosen story' } });
+    pic.setAttribute('data-role', 'picture');
 
-  function mount(el, ctx) {
-    ui.addStyle('m9-qp-style', [
-      '.m9qp-wrap{display:flex;flex-direction:column;gap:10px}',
-      '.m9qp-ctrl{display:flex;flex-direction:column;gap:8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px}',
-      '.m9qp-row{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#1e293b}',
-      '.m9qp-row input[type=range]{flex:1;accent-color:#16a34a}',
-      '.m9qp-info{font-size:14px;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px}'
-    ].join(''));
+    wrap.appendChild(seg('mode', { vi: 'Con làm phần nào?', en: 'Which part?' }, ['setup', 'roots'], function (v) {
+      return { pressed: st.mode === v, label: v === 'setup' ? { vi: 'Lập phương trình', en: 'Set up' } : { vi: 'Lọc nghiệm', en: 'Sort the roots' } };
+    }, function (v) { st.mode = v; }));
+    wrap.appendChild(seg('case', { vi: 'Chọn một chuyện', en: 'Pick a story' }, [0, 1, 2, 3, 4], function (i) {
+      var b = book[st.mode], id = CASES[i].id, m = b.ok[id] ? 'ok' : b.lock[id] ? 'lock' : '', t = m === 'ok' ? ' ✓' : m ? ' ✗' : '';
+      return { pressed: st.at[st.mode] === i, mark: m, label: { vi: CASES[i].name.vi + t, en: CASES[i].name.en + t } };
+    }, function (i) {
+      var m = st.mode;
+      if (book[m].lock[CASES[i].id]) { st.note[m] = join({ vi: 'Chuyện này đang để sau.', en: 'This story is waiting.' }, AGAIN); return; }
+      st.at[m] = i; st.pick[m] = null; st.seen[m] = null; st.note[m] = null;
+    }));
+    wrap.appendChild(story);
+    wrap.appendChild(pic);
+    wrap.appendChild(seg('pick', { vi: 'Con chọn', en: 'Your choice' }, [0, 1, 2, 3], function (i) {
+      var o = options(now())[i];
+      return o ? { pressed: st.pick[st.mode] === i, label: o } : null;
+    }, function (i) {
+      var m = st.mode, id = now().id;
+      if (st.seen[m] && !book[m].ok[id] && !book[m].lock[id]) st.seen[m] = null;   // opened again: a new guess starts it afresh
+      if (st.seen[m]) { st.note[m] = { vi: 'Chuyện này kiểm tra rồi. Con chọn chuyện khác nhé.', en: 'This story has been checked. Pick another one.' }; return; }
+      st.pick[m] = i; st.note[m] = null;
+    }));
+    wrap.appendChild(h('div.wk-controls', null, [h('button.wk-btn', { type: 'button', 'data-role': 'check', onclick: function () { check(); render(); } }, [bi({ vi: 'Kiểm tra', en: 'Check' })])]));
+    wrap.appendChild(msg);
 
-    var state = { x: 4, sawOver: false, sawMatch: false };
-    var wrap = ui.h('div.m9qp-wrap');
-    var ctrl = ui.h('div.m9qp-ctrl');
-    var row = ui.h('div.m9qp-row');
-    var label = ui.h('span', { style: 'min-width:130px' });
-    var slider = ui.h('input', { type: 'range', min: 1, max: 10, step: 0.5, value: 4 });
-    var svgHost = ui.h('div');
-    var info = ui.h('div.m9qp-info');
-
-    function update(val) {
-      state.x = val;
-      var a = area(val, DIFF);
-      if (ctx && ctx.done) {
-        if (a > TARGET) {
-          state.sawOver = true;
-          ctx.done('try-overshoot');
-        }
-        if (Math.abs(a - TARGET) < 0.01) {
-          state.sawMatch = true;
-          ctx.done('match-target');
-        }
-      }
-      render();
+    function check() {
+      var m = st.mode, c = now(), b = book[m];
+      if (st.seen[m] || b.ok[c.id] || b.lock[c.id]) { st.note[m] = { vi: 'Chuyện này kiểm tra rồi. Con chọn chuyện khác nhé.', en: 'This story has been checked. Pick another one.' }; return; }
+      if (st.pick[m] === null) { st.note[m] = { vi: 'Con chọn một ô trước rồi hãy kiểm tra.', en: 'Choose an answer before you check.' }; return; }
+      var right = st.pick[m] === (m === 'setup' ? c.eq : c.pick), res = b.guess(c.id, right);
+      st.seen[m] = c.id;
+      st.note[m] = join(join(right ? { vi: 'Đúng.', en: 'Right.' } : { vi: 'Chưa đúng.', en: 'Not yet.' }, m === 'setup' ? c.why : c.sort), right ? (res.freed ? FREED : null) : res.reopened ? REOPEN : AGAIN);
+      if (b.count() >= NEED) ctx.done(task[m]);
     }
 
-    slider.oninput = function () { update(Number(slider.value)); };
+    /* ---------- pictures: u units for 1 m (or 1 cm); before the check x is only a sketch, never a root ---------- */
+    var INK = '#0f172a', BLUE = '#1e3a8a', RED = '#b91c1c', GREEN = '#166534';
+    function lab(x, y, s, fill, anchor) { return S.t(x, y, s, s, { size: 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+    function rect(cls, x, y, w, k, fill, line, more) { return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + k + '" fill="' + fill + '" stroke="' + line + '" stroke-width="3"' + (more || '') + '/>'; }
+    var DASH = ' stroke-dasharray="7 5"';
+    function line(d, color, w) { return '<path d="' + d + '" fill="none" stroke="' + (color || INK) + '" stroke-width="' + (w || 2.5) + '"/>'; }
+    function bed(x, y, w, k) { return rect('bed', x, y, w, k, '#bbf7d0', GREEN); }
+    /* open: '' before the check, 'setup' or 'roots' after it */
+    var DRAW = {
+      garden: function (open) {
+        var x = open === 'roots' ? 6 : 5, u = 18, w = (x + 4) * u, k = x * u, l = 212 - w / 2, t = 110 - k / 2;
+        return bed(l, t, w, k) + lab(l - 12, t + k / 2 + 8, open === 'roots' ? '6 m' : 'x', RED, 'end') + lab(l + w / 2, t + k + 30, open === 'roots' ? '10 m' : open ? 'x + 4' : '?', BLUE);
+      },
+      cross: function (open) {
+        var x = open === 'roots' ? 2 : 3, u = 14, l = 108, t = 38, W = 16 * u, H = 10 * u, p = x * u, a = (W - p) / 2, b = (H - p) / 2;
+        if (open === 'setup') return rect('plot', l, t, W, H, 'none', '#94a3b8', DASH) + [[0, 0], [a, 0], [0, b], [a, b]].map(function (q) { return bed(l + q[0], t + q[1], a, b); }).join('') + lab(l + a, t + 2 * b + 28, '16 − x', BLUE) + lab(l - 12, t + b + 8, '10 − x', BLUE, 'end');
+        return rect('plot', l, t, W, H, '#e7d8b8', '#92400e') + [[0, 0], [a + p, 0], [0, b + p], [a + p, b + p]].map(function (q) { return bed(l + q[0], t + q[1], a, b); }).join('') +
+          lab(l + W / 2, t - 12, '16 m') + lab(l - 12, t + H / 2 + 8, '10 m', INK, 'end') +
+          line('M' + (l + a) + ',188 V200 M' + (l + a + p) + ',188 V200 M' + (l + a) + ',194 H' + (l + a + p), RED) + lab(l + W / 2, 223, open ? '2 m' : 'x', RED);
+      },
+      fence: function (open) {
+        function plot(l, x, u, side, base) {
+          var w = (14 - 2 * x) * u, k = x * u;
+          return bed(l, 52, w, k) + lab(l - 10, 52 + k / 2 + 8, side, RED, 'end') + lab(l + w / 2, 52 + k + 30, base, BLUE);
+        }
+        var wall = '<rect class="wall" x="14" y="30" width="372" height="20" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>';
+        return wall + (open === 'roots' ? plot(64, 2, 16, '2 m', '10 m') + plot(296, 5, 16, '5 m', '4 m') : plot(104, 3, 24, 'x', open ? '14 − 2x' : '?') + lab(308, 96, 'x', RED, 'start'));
+      },
+      seats: function (open) {
+        var n = open === 'roots' ? 4 : 3, m = open === 'roots' ? 10 : 7, s = '', i, j;
+        for (j = 0; j < n; j++) for (i = 0; i < m; i++) s += '<rect class="seat" x="' + (106 + 26 * i) + '" y="' + (34 + 30 * j) + '" width="18" height="18" rx="4" fill="#fdba74" stroke="#92400e" stroke-width="2"/>';
+        if (open === 'roots') {
+          for (i = 0; i < 10; i++) s += '<rect class="' + (i < 5 ? 'seat' : 'gap') + '" x="' + (106 + 26 * i) + '" y="154" width="18" height="18" rx="4" fill="' + (i < 5 ? '#fdba74' : 'none') + '" stroke="' + (i < 5 ? '#92400e' : RED) + '" stroke-width="2"' + (i < 5 ? '' : ' stroke-dasharray="4 3"') + '/>';
+          return s + line('M52,150 L78,176 M78,150 L52,176', RED, 5);
+        }
+        return s + line('M92,34 V112 M86,34 H98 M86,112 H98', RED) + lab(76, 81, 'x', RED, 'end') + line('M106,130 H280 M106,124 V136 M280,124 V136', BLUE) + lab(193, 166, open ? '2x + 1' : '?', BLUE);
+      },
+      sheet: function (open) {
+        var x = open === 'roots' ? 10 : 12, u = open === 'roots' ? 15 : 12, l = 136, t = 38, W = x * u, w = (x - 3) * u, k = (x - 8) * u;
+        return rect('card', l, t, W, W, '#fee2e2', RED, DASH) + bed(l, t, w, k) + (open ? lab(l + w / 2, t - 12, open === 'roots' ? '7 cm' : 'x − 3', BLUE) + lab(l - 12, t + k / 2 + 8, open === 'roots' ? '2 cm' : 'x − 8', BLUE, 'end') : lab(l + W / 2, t - 12, 'x', BLUE) + lab(l - 12, t + W / 2 + 8, 'x', BLUE, 'end')) +
+          line('M' + (l + w) + ',' + (t + W + 10) + ' H' + (l + W) + ' M' + (l + w) + ',' + (t + W + 4) + ' v12 M' + (l + W) + ',' + (t + W + 4) + ' v12') + lab(l + W + 12, t + W + 20, '3 cm', INK, 'start') +
+          line('M' + (l + W + 12) + ',' + (t + k) + ' V' + (t + W - 4) + ' M' + (l + W + 6) + ',' + (t + k) + ' h12 M' + (l + W + 6) + ',' + (t + W - 4) + ' h12') + lab(l + W + 28, t + (k + W) / 2 + 6, '8 cm', INK, 'start');
+      }
+    };
 
     function render() {
-      ui.clear(label);
-      label.appendChild(ui.bi({ vi: 'Chiều rộng x = ' + fmt(state.x) + ' m', en: 'Width x = ' + state.x + ' m' }, 'span'));
-      svgHost.innerHTML = buildSvg(state.x);
-      ui.clear(info);
-      info.appendChild(ui.bi({
-        vi: 'Phương trình: x(x + 4) = 60 ⇔ x² + 4x − 60 = 0 có hai nghiệm x₁ = 6 (thỏa mãn x > 0) và x₂ = −10 (loại).',
-        en: 'Equation: x(x + 4) = 60 ⇔ x² + 4x − 60 = 0 has roots x₁ = 6 (valid, x > 0) and x₂ = −10 (rejected).'
-      }, 'span'));
+      var m = st.mode, c = now(), root2 = { vi: '', en: '' };
+      redraw.forEach(function (f) { f(); });
+      if (m === 'roots') root2 = { vi: 'Phương trình có hai nghiệm: ' + c.roots.map(fmt).join(' và ') + '.', en: 'The equation has two roots: ' + c.roots.map(fmtEn).join(' and ') + '.' };
+      if (told !== m + c.id) { clear(story).appendChild(bi(m === 'roots' ? join(c.story, root2) : c.story)); told = m + c.id; }
+      pic.innerHTML = '<rect width="400" height="232" rx="16" fill="#f8fafc"/>' + DRAW[c.id](st.seen[m] === c.id ? m : '');
+      clear(msg).appendChild(bi(st.note[m] || { vi: 'Con chọn rồi bấm Kiểm tra. Đã đúng ' + book[m].count() + ' chuyện.', en: 'Choose, then press Check. Right so far: ' + book[m].count() + '.' }));
     }
-
-    row.appendChild(label);
-    row.appendChild(slider);
-    ctrl.appendChild(row);
-    wrap.appendChild(ctrl);
-    wrap.appendChild(svgHost);
-    wrap.appendChild(info);
-    el.appendChild(wrap);
+    function fmtEn(n) { return String(n).replace('-', '−'); }
+    function fmt(n) { return fmtEn(n).replace('.', ','); }
     render();
   }
 
-  mount.model = model;
-  KL.registerWidget('m9-quadratic-problems/garden', mount);
+  widget.model = model;
+  KL.registerWidget('m9-quadratic-problems/garden', widget);
 })(typeof window !== 'undefined' ? window : globalThis);
