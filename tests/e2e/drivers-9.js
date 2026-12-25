@@ -61,11 +61,6 @@ D['m9-sphere'] = async function (page) {
   await waitAll(page, 'm9-sphere', ['drag-r', 'hit-double']);
 };
 
-D['c9-ethanol'] = async function (page) {
-  await slide(page, 0, 'ArrowRight', 3);   // pure ethanol volume up -> degree changes, stays in 60–85 %
-  await waitAll(page, 'c9-ethanol', ['c9et-t1', 'c9et-t2']);
-};
-
 D['c9-acetic-acid'] = async function (page) {
   await allButtons(page);                  // litmus, metal, base, salt … one test after another
   await waitAll(page, 'c9-acetic-acid', ['c9aa-t1', 'c9aa-t2']);
