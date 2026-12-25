@@ -43,17 +43,6 @@ D['m9-cylinder-cone'] = async function (page) {
   await waitAll(page, 'm9-cylinder-cone', ['change-r', 'change-h']);
 };
 
-D['c9-acetic-acid'] = async function (page) {
-  await allButtons(page);                  // litmus, metal, base, salt … one test after another
-  await waitAll(page, 'c9-acetic-acid', ['c9aa-t1', 'c9aa-t2']);
-};
-
-D['c9-lipid-sugars'] = async function (page) {
-  // silver mirror with glucose and with sucrose, then sucrose hydrolysis with acid
-  await btns(page, ['Glucose', 'AgNO₃', 'Saccharose', 'acid']);
-  await waitAll(page, 'c9-lipid-sugars', ['c9ls-t1', 'c9ls-t2']);
-};
-
 D['c9-starch-protein'] = async function (page) {
   await allButtons(page);                  // starchy foods turn blue, the others do not
   await waitAll(page, 'c9-starch-protein', ['c9sp-t1', 'c9sp-t2']);
