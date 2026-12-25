@@ -1,162 +1,94 @@
 /* Lesson: m6-angles — Góc và số đo góc (Toán 6 KNTT · Chương VIII Bài 36–37). */
+/* Nâng cấp v2: đối chiếu Chương trình GDPT 2018 môn Toán lớp 6 (góc, điểm trong của góc, số đo góc, các góc đặc biệt). Hình tự vẽ bằng KL.svg.
+ * Góc dựng thang khoảng 75° (quy tắc 1 : 4): https://www.hse.gov.uk/work-at-height/ladders/types-of-ladder.htm, truy cập 2026-12-25. */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t;
-  var card = root.KL.svg.card;
-
-  function pt(cx, cy, r, deg) {
-    var rad = (deg * Math.PI) / 180;
-    return { x: +(cx + r * Math.cos(rad)).toFixed(1), y: +(cy - r * Math.sin(rad)).toFixed(1) };
+  var S = root.KL.svg, card = S.card;
+  var INK = '#0f172a', RED = '#b91c1c', BLUE = '#1d4ed8', GREEN = '#0f766e', AMBER = '#92400e', GREY = '#475569';
+  function lab(x, y, vi, en, fill, anchor) { return S.t(x, y, vi, en, { size: 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor) { return lab(x, y, s, s, fill, anchor); }
+  function n(v) { return +v.toFixed(1); }
+  function pt(cx, cy, r, deg) { var p = S.polar(cx, cy, r, deg); return { x: n(p.x), y: n(p.y) }; }
+  function line(x1, y1, x2, y2, color, w, more) { return '<line' + (more || '') + ' x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (color || BLUE) + '" stroke-width="' + (w || 3) + '"/>'; }
+  function dot(x, y, color) { return '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + (color || BLUE) + '"/>'; }
+  function side(x, y, r, deg, color, w) { var p = pt(x, y, r, deg); return line(x, y, p.x, p.y, color, w, ' class="side"'); }
+  /** A side of an angle is a ray: drawn from (x, y) to the edge of the box [left, top, right, bottom]. */
+  function ray(x, y, deg, box, color, w) {
+    var c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180), k = [];
+    if (c > 1e-9) k.push((box[2] - x) / c); if (c < -1e-9) k.push((box[0] - x) / c);
+    if (s > 1e-9) k.push((y - box[1]) / s); if (s < -1e-9) k.push((y - box[3]) / s);
+    return side(x, y, Math.min.apply(null, k), deg, color, w);
   }
+  function arc(x, y, r, a0, a1, color) { return '<path d="' + S.arcPath(x, y, r, a0, a1) + '" fill="none" stroke="' + (color || RED) + '" stroke-width="3"/>'; }
+  function square(x, y, color) { return '<path d="M' + (x + 18) + ',' + y + ' V' + (y - 18) + ' H' + x + '" fill="none" stroke="' + (color || RED) + '" stroke-width="3"/>'; }
 
-  /* Hook figure (distinct from all why-chain figures): two exact 45-deg angles, short sides (58px) vs long sides (116px). */
-  var h1 = pt(48, 128, 58, 45);
-  var h1a = pt(48, 128, 26, 45);
-  var h2 = pt(214, 128, 116, 45);
-  var h2a = pt(214, 128, 26, 45);
-  var picHook = card([
-    /* Left 45 deg angle (short rays = 58 px) */
-    '<line x1="48" y1="128" x2="106" y2="128" stroke="#1d4ed8" stroke-width="3"/>',
-    '<line x1="48" y1="128" x2="' + h1.x + '" y2="' + h1.y + '" stroke="#1d4ed8" stroke-width="3"/>',
-    '<path d="M 74 128 A 26 26 0 0 0 ' + h1a.x + ' ' + h1a.y + '" fill="none" stroke="#dc2626" stroke-width="2.4"/>',
-    '<circle cx="48" cy="128" r="4.5" fill="#1d4ed8"/>',
-    '<text x="40" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">A</text>',
-    '<text x="98" y="114" font-size="18" font-weight="700" fill="#dc2626">45°</text>',
+  /* Hook: both angles are 45°; the sides are 58 and 116 units long. */
+  var picHook = card(side(48, 128, 58, 0) + side(48, 128, 58, 45) + arc(48, 128, 26, 0, 45) + dot(48, 128) + same(48, 160, 'A', BLUE) + same(126, 112, '45°', RED) +
+    side(214, 128, 116, 0, GREEN) + side(214, 128, 116, 45, GREEN) + arc(214, 128, 26, 0, 45) + dot(214, 128, GREEN) + same(214, 160, 'B', GREEN) + same(276, 112, '?', RED), 176);
 
-    /* Right 45 deg angle (long rays = 116 px, 2x longer) */
-    '<line x1="214" y1="128" x2="330" y2="128" stroke="#0f766e" stroke-width="3"/>',
-    '<line x1="214" y1="128" x2="' + h2.x + '" y2="' + h2.y + '" stroke="#0f766e" stroke-width="3"/>',
-    '<path d="M 240 128 A 26 26 0 0 0 ' + h2a.x + ' ' + h2a.y + '" fill="none" stroke="#dc2626" stroke-width="2.4"/>',
-    '<circle cx="214" cy="128" r="4.5" fill="#0f766e"/>',
-    '<text x="206" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">B</text>',
-    '<text x="264" y="114" font-size="18" font-weight="700" fill="#dc2626">?°</text>',
+  var B1 = [0, 0, 400, 172];
+  var picParts = card(ray(96, 126, 0, B1) + ray(96, 126, 55, B1) + arc(96, 126, 34, 0, 55) + dot(96, 126, RED) + same(96, 158, 'O', RED) + same(376, 112, 'x', BLUE) + same(148, 26, 'y', BLUE) +
+    lab(44, 104, 'đỉnh', 'vertex', RED) + lab(262, 82, 'cạnh Ox', 'side Ox', BLUE) + lab(76, 34, 'cạnh Oy', 'side Oy', BLUE), 172);
 
-    T(200, 180, 'Cạnh góc B dài gấp đôi: B lớn hơn?', 'B has 2× longer rays: is B bigger?', { size: 18, weight: 700, fill: '#334155' })
-  ].join(''), 218);
+  var picInside = card('<polygon points="70,130 ' + n(70 + 130 / Math.tan(48 * Math.PI / 180)) + ',0 400,0 400,130" fill="#dcfce7"/>' + ray(70, 130, 0, [0, 0, 400, 172]) + ray(70, 130, 48, [0, 0, 400, 172]) + dot(70, 130) +
+    dot(250, 72, GREEN) + dot(230, 130, RED) + dot(76, 48, GREY) + same(274, 80, 'M', GREEN) + same(230, 160, 'K', RED) + same(52, 56, 'N', GREY) + same(70, 162, 'O', BLUE) + same(376, 118, 'x', BLUE) + same(146, 24, 'y', BLUE), 174);
 
-  /* Chain 1: Angle vertex O, sides Ox, Oy (55 deg exact), interior point M, exterior point N. */
-  var p1y = pt(64, 128, 114, 55);
-  var p1a = pt(64, 128, 28, 55);
-  var p1M = pt(64, 128, 68, 26);
-  var picParts = card([
-    '<line x1="64" y1="128" x2="188" y2="128" stroke="#1d4ed8" stroke-width="2.8"/>',
-    '<line x1="64" y1="128" x2="' + p1y.x + '" y2="' + p1y.y + '" stroke="#1d4ed8" stroke-width="2.8"/>',
-    '<path d="M 92 128 A 28 28 0 0 0 ' + p1a.x + ' ' + p1a.y + '" fill="none" stroke="#0f766e" stroke-width="2.2"/>',
-    '<circle cx="64" cy="128" r="5" fill="#1d4ed8"/>',
-    '<circle cx="' + p1M.x + '" cy="' + p1M.y + '" r="5.5" fill="#15803d"/>',
-    '<circle cx="46" cy="54" r="5.5" fill="#dc2626"/>',
+  /** Protractor with centre (200, 180): one mark for each 5°, two rings of numbers; the inner ring starts at the right, the outer ring at the left. */
+  var CX = 200, CY = 180;
+  function protractor() {
+    var out = '<path class="protractor" d="M32,180 A168,168 0 0 1 368,180" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><rect x="32" y="180" width="336" height="8" fill="#fde68a"/>';
+    for (var a = 0; a <= 180; a += 5) { var p = pt(CX, CY, a % 10 ? 165 : a % 30 ? 162 : 160, a), q = pt(CX, CY, 168, a); out += line(p.x, p.y, q.x, q.y, '#b45309', a % 30 ? 1.2 : 2.4, ' class="tick"'); }
+    for (a = 0; a <= 180; a += 30) {
+      var flat = a % 180 === 0, i = S.polar(CX, CY, flat ? 82 : 92, a), o = S.polar(CX, CY, flat ? 124 : 135, a), up = flat ? -9 : 8;
+      out += '<g class="inner">' + same(n(i.x), n(i.y + up), String(a), AMBER) + '</g><g class="outer">' + same(n(o.x), n(o.y + up), String(180 - a), GREY) + '</g>';
+    }
+    return out;
+  }
+  var B2 = [0, 0, 400, 228];
+  var picPlace = card(protractor() + ray(CX, CY, 0, B2) + ray(CX, CY, 45, B2, GREY, 2) + dot(CX, CY, RED) + same(CX, 214, 'O', RED) + same(384, 168, 'x', BLUE), 228);
+  var picRead = card(protractor() + ray(CX, CY, 0, B2) + ray(CX, CY, 45, B2, RED, 4) + arc(CX, CY, 34, 0, 45) + dot(CX, CY) + same(CX, 214, 'O', BLUE) + same(384, 168, 'x', BLUE) + same(384, 32, 'y', RED) + same(290, 216, '45°', RED), 228);
 
-    '<text x="50" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">O</text>',
-    '<text x="196" y="134" font-size="18" font-style="italic" font-weight="700" fill="#1d4ed8">x</text>',
-    '<text x="' + (p1y.x + 8) + '" y="' + (p1y.y + 4) + '" font-size="18" font-style="italic" font-weight="700" fill="#1d4ed8">y</text>',
-    '<text x="' + (p1M.x + 12) + '" y="' + (p1M.y + 6) + '" font-size="18" font-weight="700" fill="#15803d">M</text>',
-    '<text x="30" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">N</text>',
+  function panel(x, inner, vi, en, color) { return '<rect x="' + x + '" y="12" width="182" height="120" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' + inner + lab(x + 91, 164, vi, en, color); }
+  function box(x) { return [x, 12, x + 182, 132]; }
+  var picRight = card(panel(12, '<polygon class="setsquare" points="50,112 50,42 160,112" fill="#fde68a" stroke="#b45309" stroke-width="2"/>' + ray(50, 112, 0, box(12)) + ray(50, 112, 90, box(12)) + square(50, 112) + dot(50, 112), 'vuông 90°', 'right 90°', RED) +
+    panel(206, ray(236, 112, 0, box(206), GREEN) + ray(236, 112, 40, box(206), GREEN) + arc(236, 112, 34, 0, 40) + dot(236, 112, GREEN), 'nhọn', 'acute', GREEN), 202);
+  var picObtuse = card(panel(12, ray(120, 108, 0, box(12), '#c2410c') + ray(120, 108, 145, box(12), '#c2410c') + arc(120, 108, 28, 0, 145) + dot(120, 108, '#c2410c'), 'tù', 'obtuse', '#c2410c') +
+    panel(206, ray(297, 96, 0, box(206)) + ray(297, 96, 180, box(206)) + arc(297, 96, 28, 0, 180) + dot(297, 96), 'bẹt 180°', 'straight 180°'), 202);
 
-    '<rect x="218" y="22" width="170" height="122" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>',
-    T(303, 50, 'Đỉnh O; Ox, Oy', 'Vertex O; Ox, Oy', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(303, 102, 'M trong, N ngoài', 'M inside, N out', { size: 18, weight: 700, fill: '#065f46' }),
+  function fan(x, y, r, a0, a1, count, fill) {
+    var out = '<path d="' + S.arcPath(x, y, r, a0, a1).replace('M', 'M' + x + ',' + y + ' L') + ' Z" fill="' + fill + '" stroke="' + AMBER + '" stroke-width="2"/>';
+    for (var i = 0; i < count; i++) out += side(x, y, r, a0 + (a1 - a0) * i / (count - 1), AMBER, i && i < count - 1 ? 2 : 4.5);
+    return out + dot(x, y, INK);
+  }
+  var picCompare = card(fan(46, 130, 110, 20, 60, 4, '#fecaca') + fan(280, 130, 82, 32.5, 147.5, 7, '#bfdbfe') + same(176, 126, '40°', RED) + same(280, 34, '115°', BLUE), 156);
 
-    T(200, 178, 'Kí hiệu: góc xOy (hoặc yOx)', 'Notation: angle xOy (or yOx)', { size: 18, fill: '#334155' })
-  ].join(''), 214);
+  var picP1 = card(fan(200, 172, 122, 30, 150, 7, '#fde68a') + arc(200, 172, 134, 70, 90) + same(224, 26, '20°', RED), 192);
+  var picP2 = card(protractor() + ray(CX, CY, 180, B2) + ray(CX, CY, 45, B2, RED, 4) + dot(CX, CY) + same(CX, 214, 'O', BLUE) + same(16, 168, 'x', BLUE) + same(384, 32, 'y', RED), 228);
+  var picP3 = card(side(50, 132, 130, 0) + side(50, 132, 130, 50) + dot(50, 132) + dot(300, 62, GREEN) + dot(116, 132, RED) + same(50, 162, 'O', BLUE) + same(300, 44, 'P', GREEN) + same(116, 162, 'Q', RED) + same(196, 140, 'x', BLUE) + same(146, 26, 'y', BLUE), 178);
+  var picP4 = card(side(150, 140, 118, 0, GREY, 7) + side(150, 140, 118, 55, GREY, 7) + arc(150, 140, 46, 0, 55) + dot(150, 140, INK) + same(226, 112, '55°', RED), 162);
+  var picP6 = card(ray(200, 118, 0, [0, 0, 400, 158], GREY) + ray(200, 118, 180, [0, 0, 400, 158], GREY) + ray(200, 118, 120, [0, 0, 400, 158], RED, 5) + arc(200, 118, 32, 120, 180) + dot(200, 118, INK) +
+    same(24, 104, 'x', GREY) + same(376, 104, 'y', GREY) + same(116, 24, 'z', RED) + same(200, 148, 'O') + same(136, 98, '60°', RED), 162);
 
-  /* Chain 2: Protractor reading 60 deg (not 120 deg) from right-side 0 mark. */
-  var pr60 = pt(200, 134, 96, 60);
-  var picProtractor = card([
-    /* Protractor semicircle radius 92 centered at (200, 134) */
-    '<path d="M 108 134 A 92 92 0 0 1 292 134 Z" fill="#fef3c7" fill-opacity="0.45" stroke="#d97706" stroke-width="2"/>',
-    '<line x1="200" y1="134" x2="316" y2="134" stroke="#1d4ed8" stroke-width="3"/>',
-    '<line x1="200" y1="134" x2="' + pr60.x + '" y2="' + pr60.y + '" stroke="#dc2626" stroke-width="3"/>',
-    '<circle cx="200" cy="134" r="5" fill="#0f172a"/>',
+  /* a1: each ladder is 120 units long; its angle with the ground is 75°, 50° or 88°. */
+  function ladder(x, deg, name) {
+    var top = pt(x, 146, 120, deg), out = line(x, 146, top.x, top.y, AMBER, 7, ' class="ladder"'), i, p;
+    for (i = 1; i < 8; i++) { p = S.polar(x, 146, 15 * i, deg); out += '<circle cx="' + n(p.x) + '" cy="' + n(p.y) + '" r="2" fill="#fde68a"/>'; }
+    return '<rect x="' + n(top.x + 0.5) + '" y="16" width="10" height="130" fill="#94a3b8"/>' + out + same(n((x + top.x) / 2), 180, name);
+  }
+  var picLadder = card(line(8, 147.5, 392, 147.5, '#4d7c0f', 4) + ladder(48, 75, 'A') + ladder(160, 50, 'B') + ladder(330, 88, 'C'), 194);
 
-    '<text x="200" y="156" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">O</text>',
-    '<text x="312" y="156" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">0°</text>',
-    '<text x="92" y="156" text-anchor="middle" font-size="18" fill="#64748b">180°</text>',
-    '<text x="200" y="34" text-anchor="middle" font-size="18" fill="#92400e">90°</text>',
-    '<text x="' + (pr60.x + 26) + '" y="' + (pr60.y + 6) + '" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">60°</text>',
+  var B3 = [0, 0, 400, 176];
+  var picRoads = card(ray(150, 146, 0, B3, GREY, 7) + ray(150, 146, 40, B3, GREY, 7) + ray(150, 146, 105, B3, GREY, 7) + arc(150, 146, 58, 0, 40) + arc(150, 146, 44, 40, 105, BLUE) + dot(150, 146, RED) +
+    same(240, 128, '40°', RED) + same(182, 84, '65°', BLUE) + same(122, 156, 'O', RED) + same(374, 128, 'a', GREY) + same(314, 46, 'b', GREY) + same(94, 28, 'c', GREY), 176);
 
-    T(200, 186, 'Đọc đúng vòng bắt đầu từ vạch 0°!', 'Read the scale starting from 0°!', { size: 18, weight: 700, fill: '#991b1b' })
-  ].join(''), 222);
-
-  /* Chain 3: Four special angle kinds drawn to exact trig angles: 45, 90, 130, 180. */
-  var t45 = pt(26, 94, 52, 45);
-  var t130 = pt(246, 94, 46, 130);
-  var picTypes = card([
-    /* Acute 45° */
-    '<line x1="26" y1="94" x2="78" y2="94" stroke="#1d4ed8" stroke-width="2.6"/>',
-    '<line x1="26" y1="94" x2="' + t45.x + '" y2="' + t45.y + '" stroke="#1d4ed8" stroke-width="2.6"/>',
-    '<text x="52" y="122" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">45°</text>',
-    T(52, 148, 'Nhọn', 'Acute', { size: 18, fill: '#334155' }),
-
-    /* Right 90° */
-    '<line x1="122" y1="94" x2="174" y2="94" stroke="#0f766e" stroke-width="2.6"/>',
-    '<line x1="122" y1="94" x2="122" y2="42" stroke="#0f766e" stroke-width="2.6"/>',
-    '<rect x="122" y="80" width="14" height="14" fill="none" stroke="#0f766e" stroke-width="2"/>',
-    '<text x="148" y="122" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">90°</text>',
-    T(148, 148, 'Vuông', 'Right', { size: 18, fill: '#334155' }),
-
-    /* Obtuse 130° */
-    '<line x1="246" y1="94" x2="292" y2="94" stroke="#d97706" stroke-width="2.6"/>',
-    '<line x1="246" y1="94" x2="' + t130.x + '" y2="' + t130.y + '" stroke="#d97706" stroke-width="2.6"/>',
-    '<text x="252" y="122" text-anchor="middle" font-size="18" font-weight="700" fill="#b45309">130°</text>',
-    T(252, 148, 'Tù', 'Obtuse', { size: 18, fill: '#334155' }),
-
-    /* Straight 180° */
-    '<line x1="312" y1="94" x2="386" y2="94" stroke="#dc2626" stroke-width="2.6"/>',
-    '<circle cx="349" cy="94" r="4.5" fill="#dc2626"/>',
-    '<text x="349" y="122" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">180°</text>',
-    T(349, 148, 'Bẹt', 'Straight', { size: 18, fill: '#334155' })
-  ].join(''), 186);
-
-  /* Chain 4: Ordering and comparing angles by degree measure. */
-  var picCompare = card([
-    '<rect x="16" y="12" width="368" height="106" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    T(200, 36, 'So sánh góc qua số đo độ', 'Compare angles by degree measure', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(200, 84, '0° < Nhọn < 90° < Tù < 180°', '0° < Acute < 90° < Obtuse < 180°', { size: 18, weight: 700, fill: '#0f172a' }),
-
-    '<rect x="16" y="128" width="368" height="106" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>',
-    T(200, 152, 'Độ dài cạnh không đổi số đo', 'Ray length never changes angle', { size: 18, weight: 700, fill: '#065f46' }),
-    T(200, 200, 'Mỗi góc có số đo 0° đến 180°', 'Every angle is 0° to 180°', { size: 18, weight: 700, fill: '#0f172a' })
-  ].join(''), 246);
-
-  /* Connect figure (m6an-p6): Straight angle 180 deg split by ray Oz at 60 deg (preview of m7-angles linear pair). */
-  var c60 = pt(200, 126, 92, 60);
-  var picConnect = card([
-    '<line x1="68" y1="126" x2="332" y2="126" stroke="#1d4ed8" stroke-width="3"/>',
-    '<line x1="200" y1="126" x2="' + c60.x + '" y2="' + c60.y + '" stroke="#dc2626" stroke-width="3"/>',
-    '<circle cx="200" cy="126" r="5" fill="#0f172a"/>',
-    '<text x="64" y="148" text-anchor="middle" font-size="18" font-style="italic" font-weight="700" fill="#1d4ed8">y</text>',
-    '<text x="200" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">O</text>',
-    '<text x="336" y="148" text-anchor="middle" font-size="18" font-style="italic" font-weight="700" fill="#1d4ed8">x</text>',
-    '<text x="' + (c60.x + 12) + '" y="' + (c60.y + 6) + '" font-size="18" font-style="italic" font-weight="700" fill="#dc2626">z</text>',
-    '<text x="246" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#dc2626">60°</text>',
-    '<text x="150" y="102" text-anchor="middle" font-size="18" font-weight="700" fill="#0f766e">120°</text>',
-
-    T(200, 180, 'Góc bẹt 180° = 60° + 120° (lớp 7)', 'Straight 180° = 60° + 120° (Gr. 7)', { size: 18, weight: 700, fill: '#334155' })
-  ].join(''), 216);
-
-  /* Summary diagram: 3 stacked boxes. */
-  var picSummary = card([
-    '<rect x="12" y="10" width="376" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
-    T(200, 34, 'Cấu tạo góc & điểm trong', 'Angle parts & interior', { size: 18, weight: 700, fill: '#1d4ed8' }),
-    T(200, 74, '2 tia chung gốc O; cạnh ≠ điểm trong', '2 rays from O; sides ≠ interior', { size: 18, fill: '#1e293b' }),
-
-    '<rect x="12" y="112" width="376" height="92" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>',
-    T(200, 136, 'Đo góc bằng thước đo độ', 'Measuring with a protractor', { size: 18, weight: 700, fill: '#92400e' }),
-    T(200, 176, 'Tâm trùng đỉnh; đọc vòng từ 0°', 'Center on vertex; read from 0°', { size: 18, fill: '#1e293b' }),
-
-    '<rect x="12" y="214" width="376" height="92" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>',
-    T(200, 238, 'Bốn loại góc đặc biệt', 'Four special angle types', { size: 18, weight: 700, fill: '#0f766e' }),
-    T(200, 278, 'Nhọn (<90°), Vuông, Tù, Bẹt (180°)', 'Acute (<90°), Right, Obtuse, 180°', { size: 18, fill: '#1e293b' })
-  ].join(''), 318);
+  function small(x, y, deg, vi, en, color) { return side(x, y, 62, 0, color, 4) + side(x, y, 62, deg, color, 4) + dot(x, y, INK) + (deg === 90 ? square(x, y) : arc(x, y, 22, 0, deg)) + lab(deg > 120 ? x : x + 30, y + 34, vi, en, color); }
+  var picSummary = card(small(68, 78, 40, 'nhọn', 'acute', GREEN) + small(262, 78, 90, 'vuông', 'right', RED) + small(100, 200, 145, 'tù', 'obtuse', '#c2410c') + small(294, 200, 180, 'bẹt', 'straight', BLUE), 274);
 
   root.KL.registerLesson({
     id: 'm6-angles',
-    version: 1,
+    version: 2,
     minutes: 30,
-    summary: {
-      vi: 'Vẽ hai cạnh của góc dài gấp đôi thì góc có lớn lên không, và làm sao không bao giờ đọc nhầm vòng trong – vòng ngoài của thước đo góc?',
-      en: 'Does doubling the ray lengths make an angle bigger, and how do you avoid reading the wrong protractor scale?'
-    },
+    summary: { vi: 'Kéo dài hai cạnh thì góc có lớn hơn không? Con xoay tia, tập nhìn góc bằng mắt rồi đo lại bằng thước.', en: 'Does an angle get bigger when its sides get longer? Turn a ray, judge the angle by eye, then measure it.' },
     terms: [
       { vi: 'góc, đỉnh và cạnh của góc', en: 'angle, vertex and sides' },
       { vi: 'điểm trong của góc', en: 'interior point of an angle' },
@@ -184,55 +116,25 @@
     ],
     steps: {
       hook: {
-        scenario: {
-          vi: 'Góc A có số đo 45°. Ở bên cạnh, góc B mở rộng đúng bằng góc A nhưng hai tia cạnh được vẽ dài gấp đôi góc A.',
-          en: 'Angle A measures 45°. Beside it, angle B opens the exact same amount as A, but its two rays are drawn twice as long.'
-        },
-        prompt: {
-          vi: 'Số đo của góc B so với góc A như thế nào?',
-          en: 'How does the measure of angle B compare to angle A?'
-        },
-        figure: {
-          svg: picHook,
-          alt: {
-            vi: 'Hai góc 45 độ giống hệt độ mở nhưng góc B có hai cạnh vẽ dài gấp đôi góc A',
-            en: 'Two 45-degree angles with identical opening where angle B has rays twice as long as angle A'
-          }
-        },
+        scenario: { vi: 'Lan vẽ góc A bằng 45°. Minh đặt giấy bóng lên, tô lại góc đó, rồi kéo dài hai cạnh cho dài gấp đôi. Hình của Minh là góc B.', en: 'Lan draws angle A of 45°. Minh traces it on thin paper, then makes both sides twice as long. Minh’s drawing is angle B.' },
+        prompt: { vi: 'Theo con, góc B bằng bao nhiêu độ?', en: 'How many degrees do you think angle B is?' },
+        figure: { svg: picHook, alt: { vi: 'Góc A 45° có hai cạnh ngắn; góc B có hai cạnh dài gấp đôi và ghi dấu hỏi.', en: 'Angle A of 45° has short sides; angle B has sides twice as long and a question mark.' } },
         options: [
-          { text: { vi: 'Góc B bằng 90° vì cạnh dài gấp đôi nên góc lớn gấp đôi', en: 'Angle B is 90° because doubling the sides doubles the angle' } },
-          { text: { vi: 'Góc B vẫn bằng 45° vì độ lớn góc chỉ phụ thuộc độ mở giữa hai tia', en: 'Angle B is still 45° because angle size depends only on the opening between rays' } },
-          { text: { vi: 'Góc B nhỏ hơn 45° vì hai tia dài ra nhìn hẹp hơn', en: 'Angle B is under 45° because longer rays look narrower' } }
+          { text: { vi: '90°, gấp đôi góc A', en: '90°, twice angle A' } },
+          { text: { vi: '45°, bằng góc A', en: '45°, equal to angle A' } },
+          { text: { vi: 'Bé hơn 45°, vì trông hẹp hơn', en: 'Less than 45°, it looks narrower' } }
         ],
         answer: 1,
-        reveal: {
-          vi: 'Chính xác là 45°! Hai cạnh của góc là hai tia kéo dài vô tận, nên đoạn vẽ dài hay ngắn không hề làm thay đổi độ mở — số đo góc B vẫn đúng bằng 45°.',
-          en: 'It is still 45°! An angle’s sides are rays that extend forever, so how long you draw them never changes the opening — angle B still measures 45°.'
-        }
+        reveal: { vi: 'Góc B vẫn bằng 45°. Số đo góc cho biết hai cạnh mở rộng đến đâu, không cho biết cạnh dài hay ngắn. Minh chỉ kéo dài cạnh nên góc không đổi.', en: 'Angle B is still 45°. The measure tells how wide the sides open, not how long they are. Minh only made the sides longer, so the angle stays the same.' }
       },
 
       explore: {
-        intro: {
-          vi: 'Kéo thanh trượt để xoay tia Oy trên thước đo góc, quan sát số đo độ và xem góc đổi qua các loại nhọn, vuông, tù, bẹt.',
-          en: 'Drag the slider to rotate ray Oy on the protractor, watch the degree measure, and see the angle switch between acute, right, obtuse, and straight.'
-        },
+        intro: { vi: 'Tia Ox nằm mỗi lượt một hướng. Con xoay tia Oy, nhìn bằng mắt cho vừa ý rồi mới bấm “Đo góc”. Lần đo đầu mới được tính.', en: 'Ray Ox points a different way each time. Turn ray Oy, judge by eye, and only then press “Measure”. Only the first measurement counts.' },
         widget: 'm6-angles/protractor-lab',
         tasks: [
-          {
-            id: 'make-right',
-            text: { vi: 'Xoay tia Oy về đúng góc vuông (90°) và quan sát kí hiệu ô vuông.', en: 'Rotate ray Oy to an exact right angle (90°) and spot the square mark.' },
-            auto: true
-          },
-          {
-            id: 'make-obtuse',
-            text: { vi: 'Xoay tia Oy sang góc tù (lớn hơn 90° và nhỏ hơn 180°).', en: 'Rotate ray Oy into an obtuse angle (between 90° and 180°).' },
-            auto: true
-          },
-          {
-            id: 'make-straight',
-            text: { vi: 'Xoay tia Oy tới 180° để tạo góc bẹt (hai tia đối nhau).', en: 'Rotate ray Oy to 180° to form a straight angle (opposite rays).' },
-            auto: true
-          }
+          { id: 'make-right', text: { vi: 'Phần Góc vuông: làm được 2 lượt mà lần đo đầu lệch 90° không quá 5°.', en: 'Right angle: in 2 rounds, get within 5° of 90° at the first measurement.' }, auto: true },
+          { id: 'make-obtuse', text: { vi: 'Phần Góc tù: làm được 2 lượt mà lần đo đầu lệch số độ đã cho không quá 10°.', en: 'Obtuse angle: in 2 rounds, get within 10° of the given size at the first measurement.' }, auto: true },
+          { id: 'make-straight', text: { vi: 'Phần Góc bẹt: làm được 2 lượt mà lần đo đầu lệch 180° không quá 5°.', en: 'Straight angle: in 2 rounds, get within 5° of 180° at the first measurement.' }, auto: true }
         ]
       },
 
@@ -241,386 +143,196 @@
           {
             type: 'chain',
             items: [
-              {
-                text: {
-                  vi: 'Góc là hình gồm hai tia chung gốc (đỉnh O, hai cạnh Ox, Oy). Điểm trên cạnh không phải điểm trong.',
-                  en: 'An angle consists of two rays sharing origin O (vertex and sides). Points on the sides are not interior points.'
-                },
-                svg: picParts,
-                alt: { vi: 'Đỉnh O, hai cạnh Ox Oy, điểm trong M và điểm ngoài N của góc', en: 'Vertex O, sides Ox Oy, interior point M, and exterior point N' }
-              },
-              {
-                text: {
-                  vi: 'Đo góc: đặt tâm thước trùng đỉnh O, một cạnh qua vạch 0°, đọc số đo trên đúng vòng bắt đầu từ 0°.',
-                  en: 'Place protractor center on vertex O, align one side with 0°, and read along the scale starting at 0°.'
-                },
-                svg: picProtractor,
-                alt: { vi: 'Đặt thước đo góc đo góc 60 độ đọc từ vạch 0 độ bên phải', en: 'Protractor measuring a 60-degree angle starting from 0 degrees on the right' }
-              },
-              {
-                text: {
-                  vi: 'Phân loại: góc nhọn (0° < α < 90°), góc vuông (90°), góc tù (90° < α < 180°), góc bẹt (180°).',
-                  en: 'Types: acute (0° < α < 90°), right (90°), obtuse (90° < α < 180°), straight (180°).'
-                },
-                svg: picTypes,
-                alt: { vi: 'Minh hoạ đúng tỉ lệ bốn loại góc: 45 độ nhọn, 90 độ vuông, 130 độ tù và 180 độ bẹt', en: 'Scale drawings of acute 45°, right 90°, obtuse 130°, and straight 180° angles' }
-              },
-              {
-                text: {
-                  vi: 'Mỗi góc có số đo không vượt quá 180°; ta so sánh hai góc bằng cách so sánh số đo của chúng.',
-                  en: 'Every angle measures at most 180°; we compare two angles by comparing their degree measures.'
-                },
-                svg: picCompare,
-                alt: { vi: 'Thứ tự tăng dần số đo các góc đặc biệt và tính bất biến theo độ dài cạnh', en: 'Ascending order of special angles and independence of ray length' }
-              }
+              { text: { vi: 'Góc xOy gồm hai tia Ox và Oy chung gốc O. Điểm O là đỉnh, hai tia là hai cạnh của góc.', en: 'Angle xOy is made of two rays Ox and Oy from one origin O. O is the vertex; the rays are the sides.' },
+                svg: picParts, alt: { vi: 'Hai tia Ox và Oy cùng đi từ O đến hết hình, ghi tên đỉnh và hai cạnh.', en: 'Rays Ox and Oy both run from O to the edge; the vertex and the sides are named.' } },
+              { text: { vi: 'Điểm M nằm giữa hai cạnh: M là điểm trong của góc. Điểm K trên cạnh và điểm N bên ngoài thì không phải.', en: 'Point M lies between the two sides: it is an interior point. K on a side and N outside are not.' },
+                svg: picInside, alt: { vi: 'Miền giữa hai cạnh tô xanh, M ở trong miền đó, K trên cạnh Ox, N ở ngoài.', en: 'The region between the sides is green; M is in it, K is on side Ox, N is outside.' } },
+              { text: { vi: 'Muốn đo góc, con đặt tâm thước trùng đỉnh O và cho vạch 0 nằm trên cạnh Ox.', en: 'To measure an angle, put the centre of the protractor on vertex O and a 0 mark on side Ox.' },
+                svg: picPlace, alt: { vi: 'Thước đo góc có tâm ở O, vạch 0 của vòng trong nằm trên tia Ox.', en: 'A protractor with its centre at O; the 0 of the inner ring lies on ray Ox.' } },
+              { text: { vi: 'Đọc số ở chỗ cạnh Oy cắt thước, trên vòng có số 0 nằm ở Ox. Góc này bằng 45°.', en: 'Read where side Oy crosses the protractor, on the ring whose 0 is at Ox. This angle is 45°.' },
+                svg: picRead, alt: { vi: 'Cạnh Oy cắt thước ở giữa số 30 và số 60 của vòng trong.', en: 'Side Oy crosses the protractor halfway between 30 and 60 on the inner ring.' } }
+            ]
+          },
+          { type: 'callout', kind: 'warning', text: { vi: 'Trên thước có hai vòng số ngược chiều nhau. Trước khi đọc, con tìm số 0 nằm trên cạnh thứ nhất rồi đếm tiếp theo đúng vòng đó.', en: 'A protractor has two rings of numbers running opposite ways. First find the 0 on one side of the angle, then keep counting along that ring.' } },
+          {
+            type: 'chain',
+            items: [
+              { text: { vi: 'Góc ở chỗ vuông của ê ke là góc vuông, bằng 90°. Góc nhỏ hơn góc vuông là góc nhọn.', en: 'The square corner of a set square is a right angle, 90°. An angle smaller than that is acute.' },
+                svg: picRight, alt: { vi: 'Bên trái ê ke đặt khít góc vuông, bên phải một góc hẹp hơn.', en: 'On the left a set square fits a right angle; on the right a narrower angle.' } },
+              { text: { vi: 'Góc lớn hơn góc vuông nhưng nhỏ hơn 180° là góc tù. Hai tia đối nhau tạo thành góc bẹt, bằng 180°.', en: 'An angle larger than a right angle but less than 180° is obtuse. Two opposite rays make a straight angle, 180°.' },
+                svg: picObtuse, alt: { vi: 'Bên trái một góc tù, bên phải hai cạnh nằm trên một đường thẳng.', en: 'On the left an obtuse angle; on the right the two sides lie on one line.' } },
+              { text: { vi: 'Góc nào có số đo lớn hơn thì góc đó lớn hơn, dù cạnh dài hay ngắn.', en: 'The angle with the larger measure is the larger angle, whether its sides are long or short.' },
+                svg: picCompare, alt: { vi: 'Chiếc quạt nan dài mở 40°, chiếc quạt nan ngắn mở 115°.', en: 'A fan with long ribs opens 40°; a fan with short ribs opens 115°.' } }
             ]
           },
           {
-            type: 'callout',
-            kind: 'warning',
-            text: {
-              vi: 'Hai lỗi phổ biến nhất: (1) đọc nhầm vòng trong và vòng ngoài trên thước đo góc (nhìn ước lượng nhọn hay tù trước khi chốt số!); (2) nghĩ vẽ cạnh dài hơn thì góc lớn hơn.',
-              en: 'Two top traps: (1) reading the wrong protractor scale (always eyeball acute vs obtuse first!); (2) thinking longer drawn rays make a larger angle.'
-            }
-          },
-          {
             type: 'check',
-            question: {
-              id: 'm6an-c1',
-              type: 'mcq',
-              kind: 'explain',
-              prompt: {
-                vi: 'Cho các góc có số đo 63°; 90°; 135°; 180°. Góc nào là góc tù?',
-                en: 'Given angles measuring 63°, 90°, 135°, and 180°, which one is an obtuse angle?'
-              },
-              explain: {
-                vi: 'Góc tù có số đo lớn hơn 90° và nhỏ hơn 180°. Trong bốn góc đã cho, chỉ có 135° thoả mãn 90° < 135° < 180°.',
-                en: 'An obtuse angle lies strictly between 90° and 180°. Only 135° satisfies 90° < 135° < 180°.'
-              },
-              options: [
-                {
-                  text: { vi: '63°', en: '63°' },
-                  feedback: { vi: '63° nhỏ hơn 90° nên là góc nhọn.', en: '63° is less than 90°, so it is acute.' }
-                },
-                {
-                  text: { vi: '135°', en: '135°' },
-                  correct: true,
-                  feedback: { vi: 'Chính xác! 90° < 135° < 180° nên đây là góc tù.', en: 'Exact! 90° < 135° < 180° makes it an obtuse angle.' }
-                },
-                {
-                  text: { vi: '180°', en: '180°' },
-                  feedback: { vi: '180° là góc bẹt (hai tia đối nhau), không phải góc tù.', en: '180° is a straight angle (opposite rays), not obtuse.' }
-                }
-              ]
-            }
+            question:
+              {
+                id: 'm6an-c1', type: 'mcq', kind: 'explain',
+                prompt: { vi: 'Chiếc quạt giấy mở rộng hơn góc vuông của ê ke. Hai nan ngoài cùng chưa nằm trên một đường thẳng. Góc giữa hai nan đó có thể là bao nhiêu độ?', en: 'A paper fan is open wider than the right angle of a set square. Its two outer ribs are not yet in one line. What could the angle between them be?' },
+                explain: { vi: 'Mở rộng hơn góc vuông thì lớn hơn 90°. Hai nan chưa thẳng hàng thì nhỏ hơn 180°. Chỉ 135° nằm giữa hai số đó, là góc tù.', en: 'Wider than a right angle means more than 90°. Not in one line means less than 180°. Only 135° is between them; it is obtuse.' },
+                options: [
+                  { text: { vi: '63°', en: '63°' },
+                feedback: { vi: 'Đặt ê ke lên góc này thì quạt có rộng hơn ê ke không?', en: 'If you put a set square on this angle, is the fan wider?' } },
+                  { text: { vi: '135°', en: '135°' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã dùng cả hai điều đề cho.', en: 'Right. You used both facts.' } },
+                  { text: { vi: '180°', en: '180°' },
+                feedback: { vi: 'Góc này có hai cạnh nằm thế nào? Con đọc lại câu thứ hai.', en: 'How do the sides of this angle lie? Read the second sentence again.' } }
+                ]
+              }
           }
         ]
       },
 
       summary: {
-        figure: {
-          svg: picSummary,
-          alt: { vi: 'Tóm tắt cấu tạo góc, cách đo bằng thước đo độ và bốn loại góc đặc biệt', en: 'Summary of angle parts, protractor use, and four special angle types' }
-        },
+        figure: { svg: picSummary, alt: { vi: 'Bốn góc nhỏ: góc nhọn, góc vuông, góc tù và góc bẹt.', en: 'Four small angles: acute, right, obtuse and straight.' } },
         keyPoints: [
-          {
-            text: { vi: 'Góc gồm hai tia chung gốc; hai tia đối nhau tạo góc bẹt.', en: 'An angle is two rays from one vertex; opposite rays form a straight angle.' },
-            svg: picParts,
-            alt: { vi: 'Đỉnh, cạnh và điểm trong của góc', en: 'Vertex, sides and interior point' }
-          },
-          {
-            text: { vi: 'Đặt tâm thước trùng đỉnh O và đọc đúng vòng từ vạch 0°.', en: 'Align protractor center on O and read from the 0° scale.' },
-            svg: picProtractor,
-            alt: { vi: 'Đo góc bằng thước đo độ', en: 'Using a protractor' }
-          },
-          {
-            text: { vi: 'Nhọn < 90°; Vuông = 90°; 90° < Tù < 180°; Bẹt = 180°.', en: 'Acute < 90°; Right = 90°; 90° < Obtuse < 180°; Straight = 180°.' },
-            svg: picTypes,
-            alt: { vi: 'Bốn loại góc đặc biệt', en: 'Four special angles' }
-          },
-          {
-            text: { vi: 'Số đo góc chỉ phụ thuộc độ mở, không phụ thuộc độ dài cạnh.', en: 'Angle measure depends only on opening, never on drawn ray length.' },
-            svg: picCompare,
-            alt: { vi: 'So sánh số đo góc', en: 'Comparing angle measures' }
-          }
+          { text: { vi: 'Góc gồm hai tia chung gốc; gốc chung là đỉnh.', en: 'An angle is two rays from one origin, the vertex.' },
+            svg: picParts, alt: { vi: 'Đỉnh và hai cạnh của góc', en: 'The vertex and sides of an angle' } },
+          { text: { vi: 'Tâm thước đặt ở đỉnh, vạch 0 nằm trên một cạnh.', en: 'Protractor centre on the vertex, 0 on one side.' },
+            svg: picPlace, alt: { vi: 'Cách đặt thước đo góc', en: 'Placing a protractor' } },
+          { text: { vi: 'Góc nhọn nhỏ hơn góc vuông; góc vuông bằng 90°.', en: 'An acute angle is smaller than a right angle, which is 90°.' },
+            svg: picRight, alt: { vi: 'Góc vuông và góc nhọn', en: 'A right angle and an acute angle' } },
+          { text: { vi: 'Góc tù lớn hơn góc vuông nhưng nhỏ hơn góc bẹt.', en: 'An obtuse angle is between a right angle and a straight angle.' },
+            svg: picObtuse, alt: { vi: 'Góc tù và góc bẹt', en: 'An obtuse angle and a straight angle' } },
+          { text: { vi: 'Kéo dài cạnh không làm góc lớn hơn.', en: 'Longer sides do not make an angle larger.' },
+            svg: picCompare, alt: { vi: 'Hai chiếc quạt nan dài, nan ngắn', en: 'Fans with long and short ribs' } }
         ],
         links: [
-          {
-            lesson: 'm6-lines',
-            note: {
-              vi: 'Góc được tạo từ hai tia chung gốc, và góc bẹt 180° chính là hai tia đối nhau từ bài trước.',
-              en: 'Angles are built from two rays sharing an origin, and a 180° straight angle is a pair of opposite rays.'
-            }
-          },
-          {
-            lesson: 'm7-angles',
-            note: {
-              vi: 'Sang lớp 7, em sẽ học tiếp hai góc kề bù (tổng bằng góc bẹt 180°) và hai góc đối đỉnh.',
-              en: 'In Grade 7, you will build on this with supplementary linear pairs (summing to 180°) and vertical angles.'
-            }
-          }
+          { lesson: 'm6-lines', note: { vi: 'Hai tia đối nhau trong bài đó chính là hai cạnh của góc bẹt.', en: 'The opposite rays in that lesson are the sides of a straight angle.' } },
+          { lesson: 'm7-angles', note: { vi: 'Lên lớp 7, con dùng góc bẹt 180° để tính góc kề bù và góc đối đỉnh.', en: 'In grade 7 you use the 180° straight angle to find supplementary and vertical angles.' } }
         ]
       },
 
       practice: {
         questions: [
           {
-            id: 'm6an-p1',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: {
-              vi: 'Trên mặt đồng hồ, mỗi khoảng giữa hai số liên tiếp ứng với góc 30°. Lúc đúng 4 giờ, góc tạo bởi kim giờ và kim phút bằng bao nhiêu độ và là góc gì?',
-              en: 'On a clock face, each hour gap spans 30°. At exactly 4:00, what is the angle between the hour and minute hands, and what kind is it?'
-            },
-            explain: {
-              vi: 'Lúc 4 giờ, hai kim cách nhau 4 khoảng: 4 × 30° = 120°. Vì 90° < 120° < 180° nên đây là góc tù.',
-              en: 'At 4:00, the hands span 4 gaps: 4 × 30° = 120°. Since 90° < 120° < 180°, it is obtuse.'
-            },
+            id: 'm6an-p1', type: 'mcq', kind: 'compute',
+            figure: { svg: picP1, alt: { vi: 'Chiếc quạt có các nan cách đều nhau, một khe ghi 20°.', en: 'A fan with evenly spaced ribs; one gap is marked 20°.' } },
+            prompt: { vi: 'Chiếc quạt giấy có 7 nan, hai nan cạnh nhau tạo góc 20°. Góc giữa hai nan ngoài cùng bằng bao nhiêu độ, là góc gì?', en: 'A paper fan has 7 ribs, and neighbouring ribs make 20°. What is the angle between the two outer ribs, and what kind is it?' },
+            explain: { vi: '7 nan chỉ tạo 6 khe, mỗi khe 20°, nên góc cần tìm là tích 6 · 20°. Tích này lớn hơn 90° và nhỏ hơn 180° nên là góc tù.', en: '7 ribs make only 6 gaps of 20° each, so the angle is the product 6 · 20°. It is more than 90° and less than 180°, so it is obtuse.' },
             options: [
-              {
-                text: { vi: '120° — góc tù', en: '120° — obtuse angle' },
-                correct: true,
-                feedback: { vi: 'Chuẩn xác! 4 × 30° = 120°, lớn hơn 90° và nhỏ hơn 180°.', en: 'Spot on! 4 × 30° = 120°, between 90° and 180°.' }
-              },
-              {
-                text: { vi: '90° — góc vuông', en: '90° — right angle' },
-                feedback: { vi: '90° ứng với 3 giờ (3 × 30°), còn 4 giờ mở rộng hơn góc vuông.', en: '90° is at 3:00 (3 × 30°); 4:00 opens wider than a right angle.' }
-              },
-              {
-                text: { vi: '40° — góc nhọn', en: '40° — acute angle' },
-                feedback: { vi: 'Mỗi khoảng giờ là 30° (360° : 12), không phải 10°.', en: 'Each hour gap is 30° (360° : 12), not 10°.' }
-              }
+              { text: { vi: '120°, góc tù', en: '120°, obtuse' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã đếm khe chứ không đếm nan.', en: 'Right. You counted gaps, not ribs.' } },
+              { text: { vi: '140°, góc tù', en: '140°, obtuse' },
+                feedback: { vi: 'Con đếm xem giữa các nan có mấy khe.', en: 'Count the gaps between the ribs.' } },
+              { text: { vi: '20°, góc nhọn', en: '20°, acute' },
+                feedback: { vi: 'Đó là góc giữa hai nan nào? Con tìm hai nan ngoài cùng.', en: 'Which two ribs make that angle? Find the two outer ribs.' } }
             ]
           },
           {
-            id: 'm6an-p2',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: {
-              vi: 'Đo một góc nhọn xOy, Nam đặt tia Ox trùng vạch 0° ở vòng trong. Thấy tia Oy đi qua vạch 60° (vòng trong) và 120° (vòng ngoài), Nam ghi xOy = 120°. Nam sai ở đâu?',
-              en: 'Measuring an acute angle xOy, Nam aligns Ox with 0° on the inner scale. Seeing Oy at 60° (inner) and 120° (outer), Nam writes 120°. What is Nam’s mistake?'
-            },
-            explain: {
-              vi: 'Nam đặt vạch 0° ở vòng trong nhưng lại đọc kết quả ở vòng ngoài. Đọc đúng vòng trong thì góc xOy = 60° (khớp với việc đây là góc nhọn).',
-              en: 'Nam started at 0° on the inner scale but read from the outer scale. Reading the inner scale gives 60° (matching an acute angle).'
-            },
+            id: 'm6an-p2', type: 'mcq', kind: 'find-error',
+            figure: { svg: picP2, alt: { vi: 'Thước đo góc có tâm ở O, tia Ox chỉ sang trái, tia Oy chỉ lên phía bên phải.', en: 'A protractor with its centre at O; ray Ox points left, ray Oy points up to the right.' } },
+            prompt: { vi: 'Nam đo góc xOy như trong hình rồi viết: “Đây là góc nhọn.” Nam sai ở bước nào?', en: 'Nam measures angle xOy as in the picture and writes, “This is an acute angle.” Which step went wrong?' },
+            explain: { vi: 'Cạnh Ox nằm ở số 0 của vòng ngoài nên phải đọc vòng ngoài: Oy ở giữa 120 và 150, tức 135°. Nam đọc vòng trong được 45°.', en: 'Side Ox is at the 0 of the outer ring, so read that ring: Oy is halfway between 120 and 150, that is 135°. Nam read 45° on the inner ring.' },
             options: [
-              {
-                text: { vi: 'Nam đọc nhầm sang vòng ngoài; số đo đúng là 60°', en: 'Nam read the outer scale by mistake; the true measure is 60°' },
-                correct: true,
-                feedback: { vi: 'Bắt lỗi trúng phóc! Nhìn mắt đã thấy góc nhọn nên số đo không thể là 120°.', en: 'Great catch! Eyeballing shows it is acute, so 120° is immediately impossible.' }
-              },
-              {
-                text: { vi: 'Nam phải lấy trung bình cộng (60° + 120°) : 2 = 90°', en: 'Nam should average (60° + 120°) : 2 = 90°' },
-                feedback: { vi: 'Hai vòng luôn có tổng bằng 180°; chỉ cần đọc đúng vòng bắt đầu từ vạch 0°.', en: 'The two scales always sum to 180°; simply read the scale starting at 0°.' }
-              },
-              {
-                text: { vi: 'Thước đo góc bị in ngược nên không đo được góc này', en: 'The protractor is printed backwards and cannot measure this angle' },
-                feedback: { vi: 'Mọi thước đo góc chuẩn đều có hai vòng ngược chiều để đo được cả từ trái lẫn phải.', en: 'Every standard protractor has dual scales so you can measure from either side.' }
-              }
+              { text: { vi: 'Đọc số trên thước', en: 'Reading the number' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã tìm số 0 trên cạnh Ox trước.', en: 'Right. You found the 0 on side Ox first.' } },
+              { text: { vi: 'Đặt tâm của thước', en: 'Placing the centre' },
+                feedback: { vi: 'Con nhìn đỉnh O và tâm thước. Hai điểm có trùng nhau không?', en: 'Look at O and the centre of the protractor. Are they together?' } },
+              { text: { vi: 'Đặt cạnh Ox vào vạch 0', en: 'Putting side Ox on a 0 mark' },
+                feedback: { vi: 'Con nhìn đầu bên trái của thước. Có số 0 nào ở đó không?', en: 'Look at the left end of the protractor. Is there a 0 there?' } }
             ]
           },
           {
-            id: 'm6an-p3',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: {
-              vi: 'Cho góc xOy không phải góc bẹt và một điểm P nằm trên cạnh Ox (P khác O). Điểm P có phải là điểm trong của góc xOy không?',
-              en: 'Given a non-straight angle xOy and point P lying on side Ox (P ≠ O), is P an interior point of angle xOy?'
-            },
-            explain: {
-              vi: 'Theo định nghĩa, các điểm nằm trên hai cạnh của góc (và các điểm bên ngoài) không phải là điểm trong của góc.',
-              en: 'By definition, points lying on the sides of an angle (as well as outside points) are not interior points.'
-            },
+            id: 'm6an-p3', type: 'mcq', kind: 'explain',
+            figure: { svg: picP3, alt: { vi: 'Hai cạnh Ox, Oy vẽ ngắn; điểm P ở xa phía bên phải, điểm Q trên cạnh Ox.', en: 'Short sides Ox and Oy; point P is far to the right, point Q is on side Ox.' } },
+            prompt: { vi: 'Hình chỉ vẽ một phần hai cạnh của góc xOy. Trong hai điểm P và Q, điểm nào là điểm trong của góc?', en: 'The picture shows only part of the sides of angle xOy. Of the points P and Q, which are interior points?' },
+            explain: { vi: 'Hai cạnh là hai tia nên còn kéo dài mãi. Khi kéo dài, P nằm giữa hai cạnh nên là điểm trong. Q nằm trên cạnh Ox nên không phải.', en: 'The sides are rays, so they go on forever. Once extended, P is between them, so it is interior. Q is on side Ox, so it is not.' },
             options: [
-              {
-                text: { vi: 'Không, vì các điểm nằm trên hai cạnh không phải điểm trong của góc', en: 'No, because points on the sides are not interior points of the angle' },
-                correct: true,
-                feedback: { vi: 'Chính xác! Điểm trong phải nằm hẳn bên trong phần mở giữa hai tia Ox và Oy.', en: 'Exact! An interior point must lie strictly inside the opening between Ox and Oy.' }
-              },
-              {
-                text: { vi: 'Có, vì điểm P thuộc góc xOy nên tự động là điểm trong', en: 'Yes, because P belongs to angle xOy so it is automatically interior' },
-                feedback: { vi: 'Điểm trên cạnh thuộc biên của góc, chứ không nằm bên trong góc.', en: 'Points on a side lie on the boundary, not inside the angle.' }
-              },
-              {
-                text: { vi: 'Chỉ là điểm trong khi góc xOy là góc tù', en: 'Only interior when angle xOy is obtuse' },
-                feedback: { vi: 'Dù là góc nhọn, vuông hay tù, điểm nằm trên cạnh không bao giờ là điểm trong.', en: 'Whether acute, right, or obtuse, points on the sides are never interior.' }
-              }
+              { text: { vi: 'Chỉ có điểm P', en: 'Only point P' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã kéo dài hai cạnh trong đầu.', en: 'Right. You extended the sides in your mind.' } },
+              { text: { vi: 'Điểm P và điểm Q', en: 'Both P and Q' },
+                feedback: { vi: 'Con xem Q nằm giữa hai cạnh hay nằm ngay trên một cạnh.', en: 'Is Q between the sides, or right on one of them?' } },
+              { text: { vi: 'Không có điểm nào', en: 'Neither point' },
+                feedback: { vi: 'Con đặt thước kéo dài hai cạnh rồi nhìn lại.', en: 'Use a ruler to extend both sides, then look again.' } }
             ]
           },
           {
-            id: 'm6an-p4',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: {
-              vi: 'Nếu mở chiếc compa từ góc 55° rộng thêm 45° nữa thì góc mới tạo bởi hai chân compa thuộc loại góc nào?',
-              en: 'If you open a compass from 55° by an extra 45°, what kind of angle do its two legs now form?'
-            },
-            explain: {
-              vi: 'Số đo góc mới là 55° + 45° = 100°. Vì 90° < 100° < 180° nên góc mới chuyển từ góc nhọn sang góc tù.',
-              en: 'The new angle measures 55° + 45° = 100°. Since 90° < 100° < 180°, it becomes an obtuse angle.'
-            },
+            id: 'm6an-p4', type: 'mcq', kind: 'what-if',
+            figure: { svg: picP4, alt: { vi: 'Com-pa mở 55°, hai chân dài bằng nhau.', en: 'A pair of compasses open 55° with equal legs.' } },
+            prompt: { vi: 'Com-pa đang mở 55°. Con mở thêm 45° rồi kéo một chân com-pa dài gấp đôi. Góc giữa hai chân lúc này là bao nhiêu?', en: 'A pair of compasses is open 55°. You open it 45° more, then make one leg twice as long. What is the angle between the legs now?' },
+            explain: { vi: 'Mở thêm thì góc lớn lên: 55° + 45° = 100°, là góc tù. Kéo dài chân com-pa không làm góc thay đổi.', en: 'Opening it more makes the angle bigger: 55° + 45° = 100°, which is obtuse. A longer leg does not change the angle.' },
             options: [
-              {
-                text: { vi: 'Góc tù (100°)', en: 'Obtuse angle (100°)' },
-                correct: true,
-                feedback: { vi: 'Rất nhanh! 55° + 45° = 100°, vượt qua góc vuông 90° thành góc tù.', en: 'Quick work! 55° + 45° = 100°, passing 90° into an obtuse angle.' }
-              },
-              {
-                text: { vi: 'Góc vuông (90°)', en: 'Right angle (90°)' },
-                feedback: { vi: '55° + 45° = 100°, đã lớn hơn góc vuông 10° rồi.', en: '55° + 45° = 100°, which is 10° past a right angle.' }
-              },
-              {
-                text: { vi: 'Vẫn là góc nhọn', en: 'Still an acute angle' },
-                feedback: { vi: 'Góc nhọn phải nhỏ hơn 90°, trong khi 100° > 90°.', en: 'An acute angle must be under 90°, while 100° > 90°.' }
-              }
+              { text: { vi: '100°, góc tù', en: '100°, obtuse' }, correct: true,
+                feedback: { vi: 'Đúng. Chỉ việc mở thêm làm góc thay đổi.', en: 'Right. Only the opening changes the angle.' } },
+              { text: { vi: '110°, gấp đôi góc cũ', en: '110°, twice as much' },
+                feedback: { vi: 'Khi chân com-pa dài ra, độ mở có đổi không?', en: 'When a leg gets longer, does the opening change?' } },
+              { text: { vi: '10°, góc nhọn', en: '10°, acute' },
+                feedback: { vi: 'Mở thêm thì hai chân gần nhau hay xa nhau hơn?', en: 'When you open it more, do the legs get closer or farther apart?' } }
             ]
           },
           {
-            id: 'm6an-p5',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: {
-              vi: 'Sắp xếp bốn góc sau theo thứ tự số đo tăng dần: A = 92°, B = 89°, C = 180°, D = 90°.',
-              en: 'Order these four angles from smallest to largest: A = 92°, B = 89°, C = 180°, D = 90°.'
-            },
-            explain: {
-              vi: 'So sánh số đo: 89° < 90° < 92° < 180°, nên thứ tự tăng dần là B < D < A < C (nhọn < vuông < tù < bẹt).',
-              en: 'Comparing degrees: 89° < 90° < 92° < 180°, so B < D < A < C (acute < right < obtuse < straight).'
-            },
+            id: 'm6an-p5', type: 'mcq', kind: 'compute',
+            prompt: { vi: 'Góc A bằng 92°, góc B bằng 89°, góc C là góc bẹt, góc D là góc vuông. Xếp bốn góc từ bé đến lớn.', en: 'Angle A is 92°, angle B is 89°, angle C is a straight angle and angle D is a right angle. Order them from smallest to largest.' },
+            explain: { vi: 'Góc bẹt bằng 180°, góc vuông bằng 90°. So bốn số: 89° < 90° < 92° < 180°, nên thứ tự là B, D, A, C.', en: 'A straight angle is 180° and a right angle is 90°. Compare: 89° < 90° < 92° < 180°, so the order is B, D, A, C.' },
             options: [
-              {
-                text: { vi: 'B < D < A < C', en: 'B < D < A < C' },
-                correct: true,
-                feedback: { vi: 'Chính xác! Đúng thứ tự kinh điển: nhọn (89°) < vuông (90°) < tù (92°) < bẹt (180°).', en: 'Correct! The classic order: acute (89°) < right (90°) < obtuse (92°) < straight (180°).' }
-              },
-              {
-                text: { vi: 'D < B < A < C', en: 'D < B < A < C' },
-                feedback: { vi: '89° nhỏ hơn 90° nên B phải đứng trước D.', en: '89° is smaller than 90°, so B comes before D.' }
-              },
-              {
-                text: { vi: 'B < A < D < C', en: 'B < A < D < C' },
-                feedback: { vi: '90° (D) nhỏ hơn 92° (A) nên D đứng trước A.', en: '90° (D) is smaller than 92° (A), so D precedes A.' }
-              }
+              { text: { vi: 'B, D, A, C', en: 'B, D, A, C' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã đổi tên góc ra số độ.', en: 'Right. You turned the names into degrees.' } },
+              { text: { vi: 'B, A, D, C', en: 'B, A, D, C' },
+                feedback: { vi: 'Con đổi góc D ra số độ rồi so lại với góc A.', en: 'Write angle D in degrees and compare it with A again.' } },
+              { text: { vi: 'C, A, D, B', en: 'C, A, D, B' },
+                feedback: { vi: 'Con đọc lại đề: xếp theo chiều nào?', en: 'Read again: which way should they be ordered?' } }
             ]
           },
           {
-            id: 'm6an-p6',
-            type: 'mcq',
-            kind: 'connect',
-            figure: {
-              svg: picConnect,
-              alt: { vi: 'Góc bẹt xOy 180 độ bị tia Oz chia thành góc xOz 60 độ và góc yOz 120 độ', en: 'Straight angle xOy (180°) split by ray Oz into 60° and 120° angles' }
-            },
-            prompt: {
-              vi: 'Nhắc nhẹ sang lớp 7 (Góc ở vị trí đặc biệt): góc bẹt xOy = 180° bị tia Oz chia thành góc xOz = 60° và góc yOz. Góc yOz bằng bao nhiêu độ?',
-              en: 'Previewing Grade 7 Angles: straight angle xOy = 180° is split by ray Oz into xOz = 60° and yOz. What is the measure of angle yOz?'
-            },
-            explain: {
-              vi: 'Hai góc hợp lại thành góc bẹt 180° nên yOz = 180° − 60° = 120° (lên lớp 7 ta gọi đây là hai góc kề bù).',
-              en: 'Together they form the 180° straight angle, so yOz = 180° − 60° = 120° (called a linear pair in Grade 7).'
-            },
+            id: 'm6an-p6', type: 'mcq', kind: 'connect',
+            figure: { svg: picP6, alt: { vi: 'Đường thẳng xy, thanh chắn Oz đi lên nghiêng về phía x, góc xOz ghi 60°.', en: 'Line xy and barrier Oz leaning towards x; angle xOz is marked 60°.' } },
+            prompt: { vi: 'Thanh chắn Oz đang mở trên con đường thẳng xy, góc xOz = 60°. Góc zOy ở phía bên kia bằng bao nhiêu độ?', en: 'Barrier Oz is raised over the straight road xy, and angle xOz = 60°. How many degrees is angle zOy on the other side?' },
+            explain: { vi: 'Hai tia Ox và Oy đối nhau nên góc xOy là góc bẹt, bằng 180°. Tia Oz chia góc bẹt làm hai phần: 180° − 60° = 120°.', en: 'Rays Ox and Oy are opposite, so angle xOy is a straight angle, 180°. Ray Oz splits it in two: 180° − 60° = 120°.' },
             options: [
-              {
-                text: { vi: '120°', en: '120°' },
-                correct: true,
-                feedback: { vi: 'Tuyệt vời! 60° + 120° = 180° — bước đệm nhẹ nhàng cho bài Góc lớp 7.', en: 'Great! 60° + 120° = 180° — a smooth stepping stone to Grade 7 Angles.' }
-              },
-              {
-                text: { vi: '30°', en: '30°' },
-                feedback: { vi: '30° = 90° − 60° chỉ đúng nếu xOy là góc vuông, còn đây là góc bẹt 180°.', en: '30° = 90° − 60° fits a right angle, whereas xOy is a 180° straight angle.' }
-              },
-              {
-                text: { vi: '60°', en: '60°' },
-                feedback: { vi: '60° + 60° = 120°, chưa đủ bằng góc bẹt 180°.', en: '60° + 60° = 120°, short of the 180° straight angle.' }
-              }
+              { text: { vi: '120°', en: '120°' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã nhìn ra góc bẹt trên con đường.', en: 'Right. You saw the straight angle along the road.' } },
+              { text: { vi: '30°', en: '30°' },
+                feedback: { vi: 'Hai góc này ghép lại thành góc vuông hay góc bẹt?', en: 'Do the two angles together make a right angle or a straight angle?' } },
+              { text: { vi: '60°', en: '60°' },
+                feedback: { vi: 'Thanh chắn nghiêng về một phía. Hai góc trông có bằng nhau không?', en: 'The barrier leans to one side. Do the two angles look equal?' } }
             ]
           }
         ]
       },
 
       apply: {
-        intro: {
-          vi: 'Vận dụng số đo góc và phân loại góc vào an toàn đặt thang, đồng hồ và đếm góc.',
-          en: 'Apply angle measures and classification to ladder safety, clocks, and counting angles.'
-        },
+        intro: { vi: 'Con dùng số đo góc để xem thang, đọc đồng hồ và nhìn ngã rẽ trên đường.', en: 'Use angle measures to look at a ladder, read a clock and study a road junction.' },
         questions: [
           {
-            id: 'm6an-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: {
-              vi: 'Theo khuyến nghị an toàn khi đặt thang dựa tường, góc nghiêng giữa chân thang và mặt đất nên đạt khoảng 75° để thang không bị trượt hay lật ngửa. Góc 75° thuộc loại góc nào?',
-              en: 'For safe ladder placement against a wall, the angle between the ladder and the ground should be about 75° to avoid slipping or tipping. What kind of angle is 75°?'
-            },
-            explain: {
-              vi: 'Vì 0° < 75° < 90° nên góc 75° là góc nhọn (nhỏ hơn góc vuông 15°).',
-              en: 'Since 0° < 75° < 90°, 75° is an acute angle (15° less than a right angle).'
-            },
+            id: 'm6an-a1', type: 'mcq', kind: 'real-world',
+            figure: { svg: picLadder, alt: { vi: 'Ba chiếc thang ghi A, B, C dựa vào ba bức tường với độ nghiêng khác nhau.', en: 'Three ladders marked A, B, C lean on three walls at different slopes.' } },
+            prompt: { vi: 'Người lớn dựng thang tựa vào tường. Lời khuyên an toàn: góc giữa thang và mặt đất khoảng 75°. Trong hình, cách dựng nào gần lời khuyên nhất?', en: 'An adult leans a ladder on a wall. The safety advice is about 75° between the ground and the ladder. Which ladder in the picture is closest to this?' },
+            explain: { vi: '75° là góc nhọn, chỉ kém góc vuông 15°. Thang B ngả nhiều, chân dễ trượt. Thang C gần như thẳng đứng, dễ đổ ra sau. Chỉ người lớn được dựng và giữ thang.', en: '75° is acute, only 15° less than a right angle. Ladder B leans a lot, so its foot may slip. Ladder C is almost upright and may tip back. Only adults may put up and hold a ladder.' },
             options: [
-              {
-                text: { vi: 'Góc nhọn', en: 'Acute angle' },
-                correct: true,
-                feedback: { vi: 'Chính xác! 75° nhỏ hơn 90° nên là góc nhọn.', en: 'Correct! 75° is less than 90°, so it is acute.' }
-              },
-              {
-                text: { vi: 'Góc vuông', en: 'Right angle' },
-                feedback: { vi: 'Góc vuông đúng bằng 90° — dựng thang 90° sát tường rất dễ bị lật ngửa!', en: 'A right angle is 90° — standing a ladder straight up at 90° tips backward!' }
-              },
-              {
-                text: { vi: 'Góc tù', en: 'Obtuse angle' },
-                feedback: { vi: 'Góc tù phải lớn hơn 90°, còn 75° nhỏ hơn 90°.', en: 'An obtuse angle exceeds 90°, whereas 75° is smaller.' }
-              }
+              { text: { vi: 'Thang A', en: 'Ladder A' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã so góc với góc vuông.', en: 'Right. You compared the angle with a right angle.' } },
+              { text: { vi: 'Thang B', en: 'Ladder B' },
+                feedback: { vi: 'Góc này gần một nửa góc vuông. 75° có gần góc vuông hơn không?', en: 'This is about half a right angle. Is 75° nearer to a right angle?' } },
+              { text: { vi: 'Thang C', en: 'Ladder C' },
+                feedback: { vi: 'Góc này gần như là góc vuông. Con so 75° với 90° xem kém bao nhiêu.', en: 'This is almost a right angle. How far is 75° from 90°?' } }
             ]
           },
           {
-            id: 'm6an-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: {
-              vi: 'Vào đúng 3 giờ và đúng 6 giờ, kim giờ và kim phút trên mặt đồng hồ lần lượt tạo thành hai loại góc đặc biệt nào?',
-              en: 'At exactly 3:00 and 6:00, which two special angles do the hour and minute hands form respectively?'
-            },
-            explain: {
-              vi: 'Lúc 3 giờ: 3 × 30° = 90° (góc vuông). Lúc 6 giờ: 6 × 30° = 180° (hai kim tạo hai tia đối nhau — góc bẹt).',
-              en: 'At 3:00: 3 × 30° = 90° (right angle). At 6:00: 6 × 30° = 180° (opposite rays — straight angle).'
-            },
+            id: 'm6an-a2', type: 'mcq', kind: 'real-world',
+            prompt: { vi: 'Con nhìn đồng hồ kim ở hai thời điểm. Lần đầu, kim giờ và kim phút tạo góc vuông. Lần sau, hai kim tạo góc bẹt. Đó là hai lúc nào?', en: 'You look at a clock twice. First the hour and minute hands make a right angle. Later they make a straight angle. Which two times are they?' },
+            explain: { vi: 'Mặt đồng hồ có 12 khoảng bằng nhau, mỗi khoảng 360° : 12 = 30°. Lúc 3 giờ: 3 · 30° = 90°. Lúc 6 giờ: 6 · 30° = 180°.', en: 'A clock face has 12 equal gaps of 360° : 12 = 30° each. At 3:00: 3 · 30° = 90°. At 6:00: 6 · 30° = 180°.' },
             options: [
-              {
-                text: { vi: 'Góc nhọn và góc tù', en: 'Acute and obtuse' },
-                feedback: { vi: '3 giờ đúng bằng 90° (vuông) và 6 giờ đúng bằng 180° (bẹt).', en: '3:00 is exactly 90° (right) and 6:00 is exactly 180° (straight).' }
-              },
-              {
-                text: { vi: 'Góc vuông (90°) và góc bẹt (180°)', en: 'Right angle (90°) and straight angle (180°)' },
-                correct: true,
-                feedback: { vi: 'Đúng rồi! Hai mốc giờ quen thuộc cho ta đúng hai góc chuẩn 90° và 180°.', en: 'Right! Those two familiar times show the exact 90° and 180° benchmarks.' }
-              },
-              {
-                text: { vi: 'Góc vuông (90°) và góc tù (150°)', en: 'Right angle (90°) and obtuse angle (150°)' },
-                feedback: { vi: '150° là lúc 5 giờ, còn 6 giờ hai kim thẳng hàng tạo góc 180°.', en: '150° occurs at 5:00; at 6:00 the hands form a 180° straight line.' }
-              }
+              { text: { vi: 'Lúc 3 giờ và lúc 12 giờ', en: 'At 3:00 and at 12:00' },
+                feedback: { vi: 'Con vẽ hai kim lúc 12 giờ. Chúng có chỉ hai phía ngược nhau không?', en: 'Draw the hands at 12:00. Do they point opposite ways?' } },
+              { text: { vi: 'Lúc 3 giờ và lúc 6 giờ', en: 'At 3:00 and at 6:00' }, correct: true,
+                feedback: { vi: 'Đúng. Con đã đếm các khoảng giữa hai kim.', en: 'Right. You counted the gaps between the hands.' } },
+              { text: { vi: 'Lúc 4 giờ và lúc 6 giờ', en: 'At 4:00 and at 6:00' },
+                feedback: { vi: 'Con đặt góc ê ke vào hai kim lúc 4 giờ. Có khít không?', en: 'Put a set square on the hands at 4:00. Does it fit?' } }
             ]
           },
           {
-            id: 'm6an-a3',
-            type: 'open',
-            kind: 'real-world',
-            prompt: {
-              vi: 'Cho ba tia chung gốc Oa, Ob, Oc (không có hai tia nào đối nhau). Hỏi có tất cả bao nhiêu góc tạo thành từ hai trong ba tia đó? Hãy kể tên đủ các góc đó và cho biết nếu tia Ob nằm giữa Oa, Oc với aOb = 40°, bOc = 65° thì góc aOc là loại góc gì.',
-              en: 'Given three rays Oa, Ob, Oc sharing origin O (no two opposite), how many angles can be formed from pairs of these rays? Name all of them, and if Ob lies between Oa and Oc with aOb = 40° and bOc = 65°, classify angle aOc.'
-            },
-            explain: {
-              vi: 'Có 3 góc: aOb, bOc và aOc. Góc aOc = 40° + 65° = 105°; vì 90° < 105° < 180° nên aOc là góc tù.',
-              en: 'There are 3 angles: aOb, bOc, and aOc. Angle aOc = 40° + 65° = 105°; since 90° < 105° < 180°, aOc is obtuse.'
-            },
-            model: {
-              vi: 'Ba tia chung gốc Oa, Ob, Oc tạo thành tất cả 3 góc: góc aOb, góc bOc và góc aOc. Khi tia Ob nằm giữa Oa và Oc, số đo góc aOc = 40° + 65° = 105°. Vì 90° < 105° < 180° nên góc aOc là góc tù.',
-              en: 'Three rays Oa, Ob, Oc form 3 angles in total: aOb, bOc, and aOc. With Ob between Oa and Oc, angle aOc = 40° + 65° = 105°. Since 90° < 105° < 180°, angle aOc is an obtuse angle.'
-            },
+            id: 'm6an-a3', type: 'open', kind: 'real-world',
+            figure: { svg: picRoads, alt: { vi: 'Ba con đường đi ra từ O, góc aOb ghi 40°, góc bOc ghi 65°.', en: 'Three roads leave O; angle aOb is marked 40° and angle bOc 65°.' } },
+            prompt: { vi: 'Ba con đường thẳng Oa, Ob, Oc cùng đi ra từ ngã rẽ O, đường Ob nằm giữa. Góc aOb = 40°, góc bOc = 65°. Kể tên mọi góc có đỉnh O. Góc nào lớn nhất, bao nhiêu độ và là góc gì?', en: 'Three straight roads Oa, Ob, Oc leave junction O, with Ob in the middle. Angle aOb = 40° and angle bOc = 65°. Name every angle with vertex O. Which is largest, how many degrees, and what kind?' },
+            explain: { vi: 'Cứ hai tia chung gốc O tạo một góc nên có ba góc: aOb, bOc, aOc. Góc aOc = 40° + 65° = 105° là lớn nhất, và là góc tù.', en: 'Every two rays from O make an angle, so there are three: aOb, bOc and aOc. Angle aOc = 40° + 65° = 105° is the largest, and it is obtuse.' },
+            model: { vi: 'Có ba góc: aOb, bOc và aOc. Tia Ob nằm giữa nên góc aOc = 40° + 65° = 105°. Đây là góc lớn nhất. 105° lớn hơn 90° và nhỏ hơn 180° nên góc aOc là góc tù.', en: 'There are three angles: aOb, bOc and aOc. Ob is in the middle, so angle aOc = 40° + 65° = 105°. This is the largest. 105° is more than 90° and less than 180°, so angle aOc is obtuse.' },
             points: [
-              { vi: 'Đếm đúng 3 góc và kể đủ tên: aOb, bOc, aOc.', en: 'Count 3 angles and name all three: aOb, bOc, aOc.' },
-              { vi: 'Tính đúng aOc = 40° + 65° = 105°.', en: 'Compute aOc = 40° + 65° = 105°.' },
-              { vi: 'Phân loại đúng 105° là góc tù (90° < 105° < 180°).', en: 'Classify 105° as an obtuse angle (90° < 105° < 180°).' }
+              { vi: 'Ghép từng cặp đường để kể đủ các góc, không bỏ sót góc ngoài cùng.', en: 'Pair up the roads to name all the angles, including the outer one.' },
+              { vi: 'Tính số đo góc lớn nhất từ hai góc đã biết.', en: 'Work out the largest angle from the two given ones.' },
+              { vi: 'So số đo đó với 90° và 180° để gọi tên loại góc.', en: 'Compare it with 90° and 180° to name its kind.' }
             ]
           }
         ]
@@ -628,36 +340,18 @@
 
       review: {
         cards: [
-          {
-            id: 'm6an-r1',
-            front: { vi: 'Định nghĩa góc và các thành phần của góc xOy?', en: 'Definition and parts of angle xOy?' },
-            back: { vi: 'Góc là hình gồm hai tia chung gốc. Gốc chung O là đỉnh, hai tia Ox và Oy là hai cạnh của góc.', en: 'An angle is formed by two rays sharing an origin O (vertex); rays Ox and Oy are its sides.' }
-          },
-          {
-            id: 'm6an-r2',
-            front: { vi: 'Góc bẹt là gì và có số đo bao nhiêu độ?', en: 'What is a straight angle and what is its measure?' },
-            back: { vi: 'Là góc tạo bởi hai tia đối nhau; có số đo bằng 180°.', en: 'An angle formed by two opposite rays; it measures 180°.' }
-          },
-          {
-            id: 'm6an-r3',
-            front: { vi: 'Điểm nằm trên cạnh của góc có phải điểm trong của góc không?', en: 'Is a point on a side of an angle an interior point?' },
-            back: { vi: 'Không! Chỉ các điểm nằm hẳn bên trong phần mở giữa hai cạnh mới là điểm trong.', en: 'No! Only points strictly inside the opening between the two sides are interior points.' }
-          },
-          {
-            id: 'm6an-r4',
-            front: { vi: 'Ba bước đo góc bằng thước đo góc?', en: 'Three steps to measure an angle with a protractor?' },
-            back: { vi: '(1) Tâm thước trùng đỉnh O; (2) Một cạnh đi qua vạch 0°; (3) Đọc vạch cạnh kia trên đúng vòng bắt đầu từ 0°.', en: '(1) Center on vertex O; (2) Align one ray with 0°; (3) Read the other ray on the scale starting from 0°.' }
-          },
-          {
-            id: 'm6an-r5',
-            front: { vi: 'Phân loại góc nhọn, góc vuông, góc tù theo số đo?', en: 'Classify acute, right, and obtuse angles by degrees?' },
-            back: { vi: 'Góc nhọn: 0° < α < 90°; góc vuông: α = 90°; góc tù: 90° < α < 180°.', en: 'Acute: 0° < α < 90°; right: α = 90°; obtuse: 90° < α < 180°.' }
-          },
-          {
-            id: 'm6an-r6',
-            front: { vi: 'Kéo dài hai cạnh của góc có làm tăng số đo góc không?', en: 'Does extending the sides of an angle increase its measure?' },
-            back: { vi: 'Không! Độ lớn của góc chỉ phụ thuộc vào độ mở giữa hai tia cạnh.', en: 'No! Angle size depends solely on the opening between its two rays.' }
-          }
+          { id: 'm6an-r1', front: { vi: 'Góc xOy gồm những gì? Đâu là đỉnh, đâu là cạnh?', en: 'What makes up angle xOy? Which is the vertex and which are the sides?' },
+            back: { vi: 'Hai tia Ox và Oy chung gốc O. O là đỉnh, hai tia Ox và Oy là hai cạnh.', en: 'Two rays Ox and Oy from one origin O. O is the vertex; rays Ox and Oy are the sides.' } },
+          { id: 'm6an-r2', front: { vi: 'Góc bẹt là góc thế nào, bằng bao nhiêu độ?', en: 'What is a straight angle, and how many degrees is it?' },
+            back: { vi: 'Góc có hai cạnh là hai tia đối nhau, bằng 180°.', en: 'An angle whose sides are opposite rays; it is 180°.' } },
+          { id: 'm6an-r3', front: { vi: 'Điểm nằm trên cạnh của góc có phải điểm trong của góc không?', en: 'Is a point on a side of an angle an interior point?' },
+            back: { vi: 'Không. Điểm trong phải nằm giữa hai cạnh.', en: 'No. An interior point must lie between the two sides.' } },
+          { id: 'm6an-r4', front: { vi: 'Đo góc bằng thước đo góc gồm ba bước nào?', en: 'What are the three steps for measuring an angle with a protractor?' },
+            back: { vi: 'Đặt tâm thước ở đỉnh. Cho vạch 0 nằm trên một cạnh. Đọc số ở cạnh kia, trên vòng có số 0 đó.', en: 'Put the centre on the vertex. Put a 0 mark on one side. Read the number at the other side, on the ring with that 0.' } },
+          { id: 'm6an-r5', front: { vi: 'Góc nhọn, góc vuông, góc tù khác nhau thế nào?', en: 'How do acute, right and obtuse angles differ?' },
+            back: { vi: 'Góc nhọn nhỏ hơn 90°. Góc vuông bằng 90°. Góc tù lớn hơn 90° và nhỏ hơn 180°.', en: 'Acute is less than 90°. Right is 90°. Obtuse is more than 90° and less than 180°.' } },
+          { id: 'm6an-r6', front: { vi: 'Kéo dài hai cạnh của góc 40° lên gấp đôi thì góc bằng bao nhiêu?', en: 'You make the sides of a 40° angle twice as long. How big is the angle now?' },
+            back: { vi: 'Vẫn 40°. Số đo chỉ phụ thuộc hai cạnh mở rộng đến đâu.', en: 'Still 40°. The measure depends only on how wide the sides open.' } }
         ]
       }
     }

@@ -1,94 +1,121 @@
+/* Lesson: b9-chromosomes-division (Nhiễm sắc thể, nguyên phân, giảm phân, Sinh 9). Nâng cấp v2: đối chiếu Chương trình GDPT 2018 môn KHTN 9.
+ * Sources, all read 2026-12-25:
+ * - Human 46 chromosomes, 23 pairs: MedlinePlus Genetics (NIH), "How many chromosomes do people have?", https://medlineplus.gov/genetics/understanding/basics/howmanychromosomes/
+ * - Dog 2n = 78: Szczerbal & Switonski 2021, "Clinical Cytogenetics of the Dog: A Review", Animals 11(4):947, https://www.mdpi.com/2076-2615/11/4/947/html
+ * - Chicken 2n = 78: Griffin et al. 2026, "Chromosome evolution in birds", Encyclopedia 6(6), https://doi.org/10.3390/encyclopedia6060130 (read at https://kar.kent.ac.uk/115606/)
+ * - Corn 20, rice 24, tomato 24, pea 14, cabbage 18, fruit fly 8, chimpanzee 48: list citing Simmonds and others, https://en.wikipedia.org/wiki/List_of_organisms_by_chromosome_count
+ * - One egg from each primary oocyte, polar bodies degenerate; four sperm from each primary spermatocyte: OpenStax Biology 2e, 43.3,
+ *   https://openstax.org/books/biology-2e/pages/43-3-human-reproductive-anatomy-and-gametogenesis
+ * - Blood cells stopped in metaphase to look at chromosomes: Thermo Fisher protocol "Preparation of Peripheral Blood Cells for Chromosome Analysis",
+ *   https://www.thermofisher.com/us/en/home/references/protocols/immunology/immunology-protocols/preparation-of-peripheral-blood-cells-for-chromosome-analysis.html
+ */
 (function (root) {
   'use strict';
   var KL = root.KL;
-  var S = KL.svg;
+  var S = KL.svg, card = S.card, INK = '#0f172a';
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  function tile(inner) {
-    return '<svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="190" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
+  function lab(x, y, vi, en, fill, anchor) { return S.t(x, y, vi, en, { size: 22, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor) { return lab(x, y, s, s, fill, anchor); }
+
+  /* Chromosomes: token = size (L, M, S) + parent (1 mother, 2 father) + x when it has two sister chromatids.
+   * One path.ct for each chromatid, one circle.cen for each centromere, so every drawing can be counted. */
+  var LEN = { L: 36, M: 25, S: 15 }, RED = '#dc2626', BLUE = '#1d4ed8';
+  function chr(tok, x, y) {
+    var h = LEN[tok[0]] / 2, dad = tok[1] === '2', two = tok[2] === 'x', c = dad ? BLUE : RED;
+    var d = two ? ['M-8,' + -h + ' Q3,0 -8,' + h, 'M8,' + -h + ' Q-3,0 8,' + h] : ['M0,' + -h + ' V' + h];
+    return '<g class="chr" data-c="' + tok + '" transform="translate(' + x + ' ' + y + ')">' + d.map(function (p) {
+      return '<path class="ct" d="' + p + '" fill="none" stroke="' + c + '" stroke-width="7" stroke-linecap="round"/>' + (dad ? '<path class="band" d="' + p + '" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="3 4"/>' : '');
+    }).join('') + '<circle class="cen" cx="0" cy="0" r="3.5" fill="#0f172a"/></g>';
+  }
+  function list(s) { return s.split(' ').filter(Boolean); }
+  function row(toks, cx, y, gap) {
+    return toks.map(function (t, i) { return chr(t, cx + (i - (toks.length - 1) / 2) * gap, y); }).join('');
+  }
+  /** What lies in a 120 x 124 cell. "a|b" = two groups on their way to the two ends. */
+  function inside(s) {
+    var g = s.split('|');
+    if (g.length === 2) return row(list(g[0]), 60, 33, /x/.test(s) ? 28 : 17) + row(list(g[1]), 60, 91, /x/.test(s) ? 28 : 17);
+    var t = list(s), per = t.length === 4 || t.length === 6 ? 2 : t.length > 6 ? 4 : t.length, rows = [], all = -6;
+    while (t.length) rows.push(t.splice(0, per));
+    var hs = rows.map(function (r) { var h = Math.max.apply(null, r.map(function (k) { return LEN[k[0]]; })) + 7; all += h + 6; return h; }), y = 62 - all / 2;
+    return rows.map(function (r, i) { var out = row(r, 60, y + hs[i] / 2, per === 4 ? 22 : 32); y += hs[i] + 6; return out; }).join('');
+  }
+  function cell(x, y, k, s, line, wide, zoom) {
+    return '<g class="cell" data-s="' + s + '" transform="translate(' + x + ' ' + y + ') scale(' + k + ')"><rect x="0" y="0" width="120" height="124" rx="34" fill="#fefce8" stroke="' + (line || '#a16207') + '" stroke-width="' + (wide || 3) + '"/>' + (zoom ? '<g transform="translate(' + 60 * (1 - zoom) + ' ' + 62 * (1 - zoom) + ') scale(' + zoom + ')">' + inside(s) + '</g>' : inside(s)) + '</g>';
+  }
+  /** A small cell with few chromosomes: they are drawn 1.5 times bigger. */
+  function small(x, y, k, s) { return cell(x, y, k, s, null, null, 1.5); }
+  function big(tok, x, y, k) { return '<g transform="translate(' + x + ' ' + y + ') scale(' + k + ')">' + chr(tok, 0, 0) + '</g>'; }
+  /** A big dividing cell (200 x 200) with spindle lines. One group = a row in the middle; two groups = on their way to the ends. */
+  function spindle(x, y, s) {
+    var g = s.split('|').map(list), out = '<rect x="' + x + '" y="' + y + '" width="200" height="200" rx="60" fill="#fefce8" stroke="#a16207" stroke-width="3"/>', body = '';
+    var cx = x + 100, gap = /x/.test(s) ? 42 : 34, top = y + 12, end = y + 188;
+    function put(toks, cy, poles) {
+      toks.forEach(function (t, i) {
+        var px = cx + (i - (toks.length - 1) / 2) * gap;
+        poles.forEach(function (p) { out += '<path class="spin" d="M' + cx + ',' + p + ' L' + px + ',' + cy + '" stroke="#94a3b8" stroke-width="1.8" fill="none"/>'; });
+        body += '<g transform="translate(' + px + ' ' + cy + ') scale(1.4)">' + chr(t, 0, 0) + '</g>';
+      });
+    }
+    if (g.length === 1) put(g[0], y + 100, [top, end]); else { put(g[0], y + 58, [top]); put(g[1], y + 142, [end]); }
+    return '<g class="cell" data-s="' + s + '">' + out + body + '</g>';
   }
 
-  var figHook = S.card(
-    '<rect x="16" y="22" width="174" height="176" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>' +
-    S.t(103, 62, 'Người (Human)', 'Human', { size: 19, weight: 700, fill: '#1e3a8a' }) +
-    S.t(103, 126, '2n = 46 NST', '2n = 46 chr.', { size: 20, weight: 700, fill: '#1d4ed8' }) +
-    '<rect x="210" y="22" width="174" height="176" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
-    S.t(297, 62, 'Gà (Chicken)', 'Chicken', { size: 19, weight: 700, fill: '#92400e' }) +
-    S.t(297, 126, '2n = 78 NST', '2n = 78 chr.', { size: 20, weight: 700, fill: '#b45309' }),
-    220
-  );
+  /* Hook: a cut finger, one skin cell with 46, two new cells with "?". */
+  function skin(x, y, r, s) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#ffe4d6" stroke="#c2410c" stroke-width="3"/><circle cx="' + x + '" cy="' + y + '" r="' + (r - 14) + '" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>' + same(x, y + 8, s, '#5b21b6'); }
+  var figHook = card(
+    '<path d="M26,206 V74 Q26,34 62,34 Q98,34 98,74 V206" fill="#fcd9bd" stroke="#9a5b34" stroke-width="3"/><path d="M42,70 Q42,46 62,46 Q82,46 82,70 Q62,80 42,70" fill="#fff1e8" stroke="#9a5b34" stroke-width="2"/>' +
+    '<path d="M30,150 h64" stroke="#e8b48f" stroke-width="3"/><path d="M50,118 q12,-8 24,2" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M76,118 L140,104" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>' + skin(184, 104, 42, '46') +
+    S.arrow(232, 88, 272, 64) + S.arrow(232, 120, 272, 146) + skin(322, 56, 40, '?') + skin(322, 156, 40, '?') + lab(196, 190, 'tế bào da', 'skin cell'), 226);
 
-  var figChromStruct = tile(
-    '<rect x="16" y="20" width="308" height="150" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>' +
-    S.t(170, 56, 'NST kép ở kì giữa', 'Metaphase chromosome', { size: 20, weight: 700, fill: '#0c4a6e' }) +
-    S.t(170, 102, '2 chromatid chị em + tâm động', '2 sister chromatids + centromere', { size: 19, fill: '#0369a1' }) +
-    S.t(170, 142, 'Cấu tạo: DNA + protein histone', 'Made of DNA + histone proteins', { size: 19, fill: '#334155' })
-  );
+  /* DNA -> DNA around histones -> packed chromosome. */
+  function wave(up) { var d = 'M16,78', x = 16, k; for (k = 0; k < 5; k++, x += 20) d += ' Q' + (x + 10) + ',' + (78 + (k % 2 === up ? -26 : 26)) + ' ' + (x + 20) + ',78'; return d; }
+  var beads = '';
+  [172, 206, 240].forEach(function (x, i) { var y = i % 2 ? 92 : 64; beads += '<circle class="bead" cx="' + x + '" cy="' + y + '" r="14" fill="#fbbf24" stroke="#92400e" stroke-width="2"/><path d="M' + (x - 14) + ',' + (y - 6) + ' Q' + x + ',' + (y + 3) + ' ' + (x + 14) + ',' + (y - 6) + ' M' + (x - 14) + ',' + (y + 5) + ' Q' + x + ',' + (y + 14) + ' ' + (x + 14) + ',' + (y + 5) + '" fill="none" stroke="#7c3aed" stroke-width="3"/>'; });
+  var figPack = card('<path d="' + wave(0) + '" fill="none" stroke="#7c3aed" stroke-width="4"/><path d="' + wave(1) + '" fill="none" stroke="#a78bfa" stroke-width="4"/>' + same(66, 146, 'DNA', '#5b21b6') +
+    S.arrow(124, 78, 148, 78) + beads + lab(206, 146, 'quấn histone', 'on histones', '#92400e') + S.arrow(264, 78, 292, 78) + big('L1', 332, 74, 2.4) + lab(332, 146, 'NST', 'chromosome', '#991b1b'), 184);
 
-  var figPloidy = tile(
-    '<rect x="14" y="22" width="148" height="146" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>' +
-    S.t(88, 64, 'Lưỡng bội 2n', 'Diploid 2n', { size: 19, weight: 700, fill: '#166534' }) +
-    S.t(88, 120, 'TB sinh dưỡng', 'Body cells', { size: 19, fill: '#15803d' }) +
-    '<rect x="178" y="22" width="148" height="146" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
-    S.t(252, 64, 'Đơn bội n', 'Haploid n', { size: 19, weight: 700, fill: '#92400e' }) +
-    S.t(252, 120, 'Giao tử', 'Gametes', { size: 19, fill: '#b45309' })
-  );
+  var figPairs = card(big('M1', 214, 44, 1.2) + lab(234, 50, 'từ mẹ', 'from mother', '#991b1b', 'start') + big('M2', 214, 106, 1.2) + lab(234, 112, 'từ bố', 'from father', '#1e3a8a', 'start') + same(270, 172, '2n = 4') + cell(20, 14, 1.35, 'L1 L2 S1 S2'), 196);
+  var figGamete = card(cell(14, 16, 1, 'L1 L2 S1 S2') + S.arrow(142, 78, 176, 78) + small(186, 26, 0.8, 'L1 S2') + small(290, 26, 0.8, 'L2 S1') + same(74, 172, '2n = 4') + same(234, 160, 'n = 2') + same(338, 160, 'n = 2'), 188);
 
-  var figMitosis = tile(
-    '<circle cx="72" cy="95" r="36" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>' +
-    S.t(72, 90, '1 TB 2n', '1 cell 2n', { size: 19, weight: 700, fill: '#1e3a8a' }) +
-    S.arrow(114, 95, 172, 95, '#16a34a', 4) +
-    '<circle cx="242" cy="54" r="32" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>' +
-    S.t(242, 50, '2n', '2n', { size: 20, weight: 700, fill: '#166534' }) +
-    '<circle cx="242" cy="136" r="32" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>' +
-    S.t(242, 132, '2n', '2n', { size: 20, weight: 700, fill: '#166534' })
-  );
+  var KINDS = [['Gà', 'Chicken', 78], ['Người', 'Human', 46], ['Lúa', 'Rice', 24], ['Ruồi giấm', 'Fruit fly', 8]];
+  var figSpecies = card(KINDS.map(function (k, i) { var y = 14 + 52 * i; return lab(12, y + 18, k[0], k[1], INK, 'start') + '<rect class="bar" x="146" y="' + y + '" width="' + 2.4 * k[2] + '" height="26" rx="4" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>' + same(146 + 2.4 * k[2] + 12, y + 21, String(k[2]), '#1e3a8a', 'start'); }).join(''), 220);
 
-  var figMeiosis = tile(
-    '<circle cx="64" cy="95" r="34" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>' +
-    S.t(64, 90, '1 TB 2n', '1 cell 2n', { size: 19, weight: 700, fill: '#1e3a8a' }) +
-    S.arrow(104, 95, 152, 95, '#d97706', 4) +
-    '<circle cx="198" cy="54" r="28" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
-    S.t(198, 50, 'n', 'n', { size: 20, weight: 700, fill: '#92400e' }) +
-    '<circle cx="274" cy="54" r="28" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
-    S.t(274, 50, 'n', 'n', { size: 20, weight: 700, fill: '#92400e' }) +
-    '<circle cx="198" cy="136" r="28" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
-    S.t(198, 132, 'n', 'n', { size: 20, weight: 700, fill: '#92400e' }) +
-    '<circle cx="274" cy="136" r="28" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
-    S.t(274, 132, 'n', 'n', { size: 20, weight: 700, fill: '#92400e' })
-  );
+  var figDouble = card(lab(62, 30, 'NST đơn', 'single', '#991b1b') + big('L1', 62, 122, 2.8) + S.arrow(106, 122, 156, 122) + lab(214, 30, 'NST kép', 'doubled', '#991b1b') + big('L1x', 214, 122, 2.8) +
+    '<path d="M228,122 H268" stroke="#0f172a" stroke-width="2.5"/>' + lab(276, 128, 'tâm động', 'centromere', INK, 'start') + lab(214, 214, '2 chromatid chị em', '2 sister chromatids'), 246);
 
-  var figSummary = S.card(
-    '<rect x="16" y="18" width="176" height="184" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>' +
-    S.t(104, 52, 'Nguyên phân', 'Mitosis', { size: 19, weight: 700, fill: '#166534' }) +
-    S.t(104, 104, '1 TB 2n → 2 TB 2n', '1 (2n) → 2 (2n)', { size: 19, fill: '#15803d' }) +
-    S.t(104, 156, 'Sinh trưởng · Vô tính', 'Growth · Asexual', { size: 19, fill: '#334155' }) +
-    '<rect x="208" y="18" width="176" height="184" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
-    S.t(296, 52, 'Giảm phân', 'Meiosis', { size: 19, weight: 700, fill: '#92400e' }) +
-    S.t(296, 104, '1 TB 2n → 4 TB n', '1 (2n) → 4 (n)', { size: 19, fill: '#b45309' }) +
-    S.t(296, 156, 'Tạo giao tử · Đa dạng', 'Gametes · Diversity', { size: 19, fill: '#334155' }),
-    220
-  );
+  function stage(s, vi, en, vi2, en2) { return card(spindle(14, 14, s) + lab(306, 84, vi, en, '#5b21b6') + lab(306, 146, vi2, en2), 228); }
+  var figMeta = stage('L1x L2x S1x S2x', 'Kì giữa', 'Metaphase', 'một hàng', 'one row');
+  var figAna = stage('L1 L2 S1 S2|L1 L2 S1 S2', 'Kì sau', 'Anaphase', 'bản rời nhau', 'copies part');
+  var figMeio1 = stage('L1x S2x|L2x S1x', 'Giảm phân I', 'Meiosis I', 'cặp rời nhau', 'pairs part');
+  function anaCell(x, s) { return cell(x, 48, 1.15, s); }
+  var figMeio2 = card(lab(200, 30, 'Giảm phân II', 'Meiosis II', '#5b21b6') + '<g transform="translate(0 18)">' + anaCell(44, 'L1 S2|L1 S2') + anaCell(218, 'L2 S1|L2 S1') + '</g>', 222);
+  var figMito = card(cell(10, 14, 1, 'L1 L2 S1 S2') + S.arrow(136, 76, 162, 76) + cell(172, 22, 0.86, 'L1 L2 S1 S2') + cell(284, 22, 0.86, 'L1 L2 S1 S2') + same(70, 172, '2n = 4') + same(224, 160, '2n = 4') + same(336, 160, '2n = 4'), 188);
+  function four(y, a, b) { return [a, a, b, b].map(function (s, i) { return small(14 + 94 * i, y, 0.74, s); }).join(''); }
+  var figFour = card(four(12, 'L1 S2', 'L2 S1') + lab(200, 134, 'hoặc', 'or') + four(168, 'L1 S1', 'L2 S2'), 270);
+  var figJoin = card(small(12, 30, 0.86, 'L1 S2') + same(136, 90, '+') + small(154, 30, 0.86, 'L2 S2') + S.arrow(262, 82, 284, 82) + cell(290, 28, 0.82, 'L1 L2 S2 S2') +
+    lab(64, 164, 'trứng', 'egg', '#991b1b') + lab(184, 164, 'tinh trùng', 'sperm', '#1e3a8a') + same(64, 214, 'n = 2') + same(180, 214, 'n = 2') + lab(336, 164, 'hợp tử', 'zygote') + same(336, 214, '2n = 4'), 232);
 
-  var figConnect = S.card(
-    '<rect x="16" y="34" width="154" height="142" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>' +
-    S.t(93, 76, 'Bài 39: Tái bản DNA', 'L39: DNA replication', { size: 19, weight: 700, fill: '#1e3a8a' }) +
-    S.t(93, 130, '1 DNA → 2 DNA giống', '1 DNA → 2 copies', { size: 19, fill: '#1d4ed8' }) +
-    S.arrow(176, 105, 224, 105, '#0f766e', 4) +
-    '<rect x="230" y="34" width="154" height="142" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>' +
-    S.t(307, 76, 'Bài 42–43: NST kép', 'L42–43: Chromosomes', { size: 19, weight: 700, fill: '#166534' }) +
-    S.t(307, 130, '2 chromatid chị em', '2 sister chromatids', { size: 19, fill: '#15803d' }),
-    210
-  );
+  var figSummary = card(lab(200, 28, 'Nguyên phân', 'Mitosis', '#166534') + cell(16, 56, 0.72, 'L1 L2 S1 S2') + S.arrow(112, 100, 138, 100) + cell(150, 56, 0.72, 'L1 L2 S1 S2') + cell(246, 56, 0.72, 'L1 L2 S1 S2') +
+    lab(200, 180, 'Giảm phân', 'Meiosis', '#92400e') + cell(16, 212, 0.72, 'L1 L2 S1 S2') + S.arrow(112, 256, 130, 256) + small(138, 228, 0.51, 'L1 S2') + small(202, 228, 0.51, 'L1 S2') + small(266, 228, 0.51, 'L2 S1') + small(330, 228, 0.51, 'L2 S1'), 314);
+
+  var figC2 = card(spindle(100, 12, 'L1x M2x S1x|L2x M1x S2x'), 224);
+
+  /* p5: one pair after copying; the gene sits at the same height on all four chromatids. */
+  function box(x, s) { return '<rect x="' + (x - 18) + '" y="42" width="36" height="36" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>' + same(x, 68, s); }
+  function gene(x) { return '<rect class="gene" x="' + (x - 13) + '" y="56" width="26" height="9" rx="2" fill="#facc15" stroke="#0f172a" stroke-width="2"/>'; }
+  var figP5 = card(big('L1x', 114, 96, 3) + big('L2x', 290, 96, 3) + gene(99) + gene(129) + gene(275) + gene(305) + same(66, 68, 'A', '#991b1b') + box(172, '1') + same(240, 68, 'a', '#1e3a8a') + box(348, '2'), 190);
 
   KL.registerLesson({
     id: 'b9-chromosomes-division',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q(
-      'Nhiễm sắc thể đóng gói DNA thế nào, và vì sao nguyên phân tạo 2 tế bào 2n còn giảm phân tạo 4 tế bào n?',
-      'How do chromosomes pack DNA, and why does mitosis make 2 diploid cells while meiosis makes 4 haploid cells?'
+      'Tế bào da chia đôi mà không mất nhiễm sắc thể nào, còn trứng và tinh trùng chỉ có một nửa. Con xem từng cặp nhiễm sắc thể đi đâu khi tế bào chia.',
+      'A skin cell splits in two and loses no chromosome, yet eggs and sperm have only half. See where each chromosome pair goes when a cell divides.'
     ),
     terms: [
       q('nhiễm sắc thể (NST)', 'chromosome'),
@@ -108,37 +135,28 @@
     ],
     steps: {
       hook: {
-        scenario: q(
-          'Theo bảng số lượng nhiễm sắc thể của các loài, tế bào sinh dưỡng của người có 2n = 46 NST, còn ở gà là 2n = 78 NST.',
-          'According to species chromosome tables, human body cells have 2n = 46 chromosomes, whereas chicken cells have 2n = 78.'
-        ),
-        prompt: q(
-          'Từ hai con số 46 ở người và 78 ở gà, kết luận nào sau đây là đúng?',
-          'From 46 in humans and 78 in chickens, which conclusion is correct?'
-        ),
-        figure: { svg: figHook, alt: q('So sánh bộ nhiễm sắc thể của người 2n = 46 và gà 2n = 78', 'Comparing diploid chromosome counts: human 2n = 46 and chicken 2n = 78') },
+        scenario: q('Con bị đứt tay, vài ngày sau vết thương lành. Tế bào da ở đó đã chia đôi để có thêm tế bào mới. Một tế bào da có 46 nhiễm sắc thể (NST).',
+          'You cut your finger, and a few days later it has healed. Skin cells there split in two to make new ones. One skin cell has 46 chromosomes.'),
+        prompt: q('Một tế bào da chia thành hai. Mỗi tế bào mới có bao nhiêu NST?', 'One skin cell splits into two. How many chromosomes does each new cell have?'),
+        figure: { svg: figHook, alt: q('Ngón tay bị đứt; một tế bào da có 46 nhiễm sắc thể chia thành hai tế bào chưa biết số', 'A cut finger; one skin cell with 46 chromosomes splits into two cells with unknown numbers') },
         options: [
-          { text: q('Số lượng NST không phản ánh mức độ tiến hoá của loài', 'Chromosome count does not reflect a species’ evolutionary level') },
-          { text: q('Gà có nhiều NST hơn nên gà tiến hoá hơn loài người', 'Chickens have more chromosomes so they are more evolved than humans') },
-          { text: q('Hai loài có cùng số NST chắc chắn là cùng một loài', 'Any two species with the same chromosome count must be one species') }
+          { text: q('46 NST', '46 chromosomes') },
+          { text: q('23 NST', '23 chromosomes') },
+          { text: q('92 NST', '92 chromosomes') }
         ],
         answer: 0,
-        reveal: q(
-          'Chính xác! Mỗi loài có bộ NST đặc trưng về số lượng, hình dạng và cấu trúc; số NST nhiều hơn không có nghĩa là tiến hoá hơn (cà chua và lúa nước đều có 2n = 24 nhưng là hai loài khác nhau).',
-          'Right! Each species has a characteristic chromosome number, shape, and structure; more chromosomes does not mean more evolved (tomato and rice both have 2n = 24 yet are distinct species).'
-        )
+        reveal: q('Vẫn là 46. Trước khi chia, tế bào chép mỗi NST thành hai bản giống nhau. Hai bản tách ra, mỗi tế bào mới nhận một bản. Trứng và tinh trùng thì chỉ có 23 NST, vì chúng sinh ra từ giảm phân.',
+          'Still 46. Before it splits, the cell copies each chromosome. The two copies part, and each new cell gets one. Eggs and sperm have only 23, because they come from meiosis.')
       },
 
       explore: {
-        intro: q(
-          'Chọn Nguyên phân hoặc Giảm phân và thử các loài quen thuộc (Ruồi giấm, Đậu hà lan, Lúa nước, Người, Gà) để so sánh số tế bào con và số NST.',
-          'Choose Mitosis or Meiosis and test familiar species (fruit fly, pea, rice, human, chicken) to compare daughter cells and chromosome counts.'
-        ),
+        intro: q('Hai NST cùng cỡ là một cặp: chiếc đỏ từ mẹ, chiếc xanh vạch trắng từ bố. Chấm đen là chỗ hai bản dính nhau, gọi là **tâm động**. Con đọc câu hỏi, chọn hình A, B hoặc C. Mỗi câu chỉ tính lần đoán đầu tiên.',
+          'Two chromosomes of the same size are a pair: the red one from the mother, the blue one with white stripes from the father. The black dot, where two copies join, is the **centromere**. Read the question and pick A, B or C. Only the first guess counts.'),
         widget: 'b9-chromosomes-division/cell-divider',
         tasks: [
-          { id: 'b9cd-t1', auto: true, text: q('Chạy Nguyên phân cho một loài và ghi nhận số tế bào con cùng số NST.', 'Run Mitosis for a species and note daughter cell and chromosome counts.') },
-          { id: 'b9cd-t2', auto: true, text: q('Chuyển sang Giảm phân cùng loài đó để thấy số NST giảm đi một nửa.', 'Switch to Meiosis for the same species to see chromosomes halve.') },
-          { id: 'b9cd-t3', auto: false, text: q('Nêu điểm khác biệt lớn nhất về kết quả giữa nguyên phân và giảm phân.', 'State the main difference in outcomes between mitosis and meiosis.') }
+          { id: 'b9cd-t1', auto: true, text: q('Mở Nguyên phân. Đoán đúng ngay lần đầu ở 4 câu khác nhau.', 'Open Mitosis. Get 4 different questions right on the first guess.') },
+          { id: 'b9cd-t2', auto: true, text: q('Mở Giảm phân. Đoán đúng ngay lần đầu ở 4 câu khác nhau.', 'Open Meiosis. Get 4 different questions right on the first guess.') },
+          { id: 'b9cd-t3', auto: false, text: q('Nói thành lời cho một người nghe: tế bào con của hai cách chia khác nhau ở điểm nào?', 'Tell someone in your own words: how do the daughter cells of the two ways differ?') }
         ]
       },
 
@@ -146,405 +164,204 @@
         blocks: [
           {
             type: 'chain',
-            title: q('Cấu trúc nhiễm sắc thể và bộ NST 2n, n', 'Chromosome structure and 2n, n sets'),
+            title: q('Nhiễm sắc thể', 'Chromosomes'),
             items: [
-              {
-                svg: figChromStruct,
-                alt: q('Nhiễm sắc thể kép ở kì giữa gồm 2 chromatid chị em gắn ở tâm động', 'Metaphase chromosome with 2 sister chromatids joined at centromere'),
-                text: q('NST gồm DNA và protein histone đóng gói hệ gene trong nhân; kì giữa có 2 chromatid chị em gắn tâm động.', 'Chromosomes contain DNA and histones packing the genome; at metaphase, 2 sister chromatids join at a centromere.')
-              },
-              {
-                svg: figPloidy,
-                alt: q('So sánh bộ nhiễm sắc thể lưỡng bội 2n ở tế bào sinh dưỡng và đơn bội n ở giao tử', 'Comparing diploid 2n body cells and haploid n gametes'),
-                text: q('Tế bào sinh dưỡng mang bộ NST lưỡng bội (2n) từng cặp tương đồng; giao tử mang bộ đơn bội (n).', 'Body cells carry a diploid set (2n) in homologous pairs; gametes carry a haploid set (n).')
-              }
+              { svg: figPack, alt: q('Sợi DNA quấn quanh các hạt histone rồi cuộn thành nhiễm sắc thể', 'A DNA thread winds around histone beads and packs into a chromosome'),
+                text: q('Sợi DNA rất dài quấn quanh protein histone rồi cuộn chặt thành NST. Các gene nằm nối nhau dọc theo NST.', 'A very long DNA thread winds around histone proteins and packs into a chromosome. Genes sit one after another along it.') },
+              { svg: figPairs, alt: q('Tế bào có hai cặp nhiễm sắc thể tương đồng, mỗi cặp một chiếc từ mẹ và một chiếc từ bố', 'A cell with two homologous pairs; in each pair one is from the mother and one from the father'),
+                text: q('Trong tế bào cơ thể, NST đi thành cặp tương đồng. Bộ NST có đủ các cặp là bộ lưỡng bội, kí hiệu 2n.', 'In body cells chromosomes come in homologous pairs. A set with complete pairs is diploid, written 2n.') },
+              { svg: figGamete, alt: q('Tế bào 2n = 4 và hai giao tử n = 2, mỗi giao tử có một chiếc của mỗi cặp', 'A cell with 2n = 4 and two gametes with n = 2, each with one of each pair'),
+                text: q('Trứng và tinh trùng là giao tử. Chúng chỉ có một chiếc của mỗi cặp, gọi là bộ đơn bội n.', 'Eggs and sperm are gametes. They carry only one of each pair, the haploid set n.') },
+              { svg: figSpecies, alt: q('Số nhiễm sắc thể trong tế bào cơ thể: gà 78, người 46, lúa 24, ruồi giấm 8', 'Chromosomes in a body cell: chicken 78, human 46, rice 24, fruit fly 8'),
+                text: q('Mỗi loài có bộ NST riêng, không chỉ khác số lượng mà còn khác hình dạng và cấu trúc.', 'Each species has its own set. Not only the number differs, but also the shape and structure.') },
+              { svg: figDouble, alt: q('Một nhiễm sắc thể đơn được chép thành nhiễm sắc thể kép có hai chromatid dính nhau ở tâm động', 'A single chromosome is copied into a doubled one with two chromatids joined at the centromere'),
+                text: q('Trước khi chia, DNA tái bản. NST đơn thành một NST kép, có hai chromatid chị em dính nhau ở tâm động.', 'Before division the DNA replicates. A single chromosome becomes one doubled chromosome: two sister chromatids joined at the centromere.') }
             ]
           },
-          {
-            type: 'callout',
-            kind: 'tip',
-            text: q(
-              'Hệ gene người dài khoảng 3 tỉ cặp nucleotide nhưng xếp gọn trong nhân 5 μm nhờ NST. Ví dụ: ruồi giấm 2n = 8, đậu hà lan 14, lúa và cà chua 24, người 46, gà 78.',
-              'The human genome (3 billion base pairs) packs into a 5 μm nucleus via chromosomes. Examples: fruit fly 2n = 8, pea 14, rice and tomato 24, human 46, chicken 78.'
-            )
-          },
+          { type: 'callout', kind: 'myth', text: q('Gà có nhiều NST hơn người, nhưng không vì thế mà gà tiến hoá hơn. Số NST nhiều hay ít không cho biết mức độ tiến hoá.', 'Chickens have more chromosomes than humans, but that does not make them more evolved. The number says nothing about how evolved a species is.') },
           {
             type: 'check',
             question: {
-              id: 'b9cd-c1',
-              type: 'mcq',
-              kind: 'explain',
-              prompt: q(
-                'Ở kì nào của quá trình phân bào, nhiễm sắc thể đóng xoắn cực đại và quan sát hình dạng rõ nhất dưới kính hiển vi?',
-                'During which stage of cell division are chromosomes maximally condensed and clearest under a microscope?'
-              ),
+              id: 'b9cd-c1', type: 'mcq', kind: 'explain',
+              prompt: q('Tế bào rễ ngô có 2n = 20. Tế bào vừa chép xong NST và chưa chia. Lúc này trong tế bào có gì?', 'A corn root cell has 2n = 20. It has just copied its chromosomes and has not divided yet. What is in the cell now?'),
               options: [
-                {
-                  text: q('Kì giữa (trạng thái NST kép)', 'Metaphase (duplicated chromosomes)'),
-                  correct: true,
-                  feedback: q('Chính xác! Ở kì giữa, NST đóng xoắn cực đại nên hiện rõ hình dạng đặc trưng gồm 2 chromatid chị em gắn ở tâm động.', 'Correct! At metaphase, chromosomes reach maximum condensation, clearly showing 2 sister chromatids joined at the centromere.')
-                },
-                {
-                  text: q('Kì trung gian khi DNA đang tháo xoắn để tái bản và phiên mã', 'Interphase when DNA unwinds for replication and transcription'),
-                  feedback: q('Ở kì trung gian NST ở dạng sợi mảnh giãn xoắn nên khó quan sát rõ hình dạng đặc trưng.', 'During interphase, chromosomes are uncoiled threads and hard to distinguish individually.')
-                },
-                {
-                  text: q('Chỉ quan sát được khi tế bào đã chết khô hoàn toàn', 'Only visible after the cell has completely dried and died'),
-                  feedback: q('Ta quan sát NST rõ nhất ở tế bào đang phân chia tại kì giữa khi nhuộm màu kiềm tính.', 'Chromosomes are clearest in dividing cells at metaphase with basic dyes.')
-                },
-                {
-                  text: q('Chỉ quan sát được trong màng tế bào chất ngoài nhân', 'Only visible inside the outer plasma membrane'),
-                  feedback: q('NST nằm trong nhân tế bào sinh vật nhân thực, không nằm trong màng sinh chất.', 'Chromosomes reside inside the eukaryotic nucleus, not in the plasma membrane.')
-                }
+                { text: q('20 NST, 40 chromatid', '20 chromosomes, 40 chromatids'), correct: true, feedback: q('Đúng. Hai chromatid còn chung một tâm động thì vẫn là một NST.', 'Right. While two chromatids share a centromere, they are one chromosome.') },
+                { text: q('40 NST, 40 chromatid', '40 chromosomes, 40 chromatids'), feedback: q('Con đếm theo tâm động thử xem. Hai chromatid đang dính nhau có mấy tâm động?', 'Try counting centromeres. How many do two joined chromatids have?') },
+                { text: q('40 NST, 80 chromatid', '40 chromosomes, 80 chromatids'), feedback: q('Con đã nhân đôi hai lần. Tế bào này mới chép mấy lần?', 'You doubled twice. How many times has this cell copied?') },
+                { text: q('20 NST, 20 chromatid', '20 chromosomes, 20 chromatids'), feedback: q('Con vẽ thử một NST sau khi chép. Nó có mấy chromatid?', 'Draw one chromosome after copying. How many chromatids does it have?') }
               ],
-              explain: q('Ở kì giữa phân bào, NST ở trạng thái kép và đóng xoắn cực đại nên quan sát hình dạng, kích thước rõ nhất.', 'At metaphase, duplicated chromosomes are maximally condensed, making their shapes clearest.')
+              explain: q('Đếm NST thì đếm tâm động. Chép xong, mỗi NST có thêm một chromatid nhưng vẫn một tâm động, nên có 20 NST kép và 20 · 2 = 40 chromatid.', 'Count chromosomes by their centromeres. After copying, each one gains a chromatid but keeps one centromere: 20 doubled chromosomes and 20 · 2 = 40 chromatids.')
             }
           },
           {
             type: 'chain',
-            title: q('Nguyên phân và giảm phân', 'Mitosis and meiosis'),
+            title: q('Nguyên phân', 'Mitosis'),
             items: [
-              {
-                svg: figMitosis,
-                alt: q('Nguyên phân tạo 2 tế bào con có bộ nhiễm sắc thể 2n giống mẹ', 'Mitosis produces 2 daughter cells with diploid 2n sets identical to parent'),
-                text: q('Nguyên phân (1 lần chia) tạo 2 tế bào con 2n giống mẹ, giúp sinh trưởng, liền mô và sinh sản vô tính.', 'Mitosis (1 division) yields 2 identical 2n cells for growth, tissue repair, and asexual reproduction.')
-              },
-              {
-                svg: figMeiosis,
-                alt: q('Giảm phân qua 2 lần chia tạo 4 tế bào con đơn bội n', 'Meiosis undergoes 2 divisions to produce 4 haploid n daughter cells'),
-                text: q('Giảm phân (2 lần chia) tạo 4 giao tử đơn bội n, giúp ổn định 2n qua thụ tinh và tạo biến dị.', 'Meiosis (2 divisions) forms 4 haploid n gametes, maintaining 2n via fertilization and creating variation.')
-              }
+              { svg: figMeta, alt: q('Bốn nhiễm sắc thể kép xếp thành một hàng giữa tế bào', 'Four doubled chromosomes in one row across the middle of the cell'),
+                text: q('Ở kì giữa, các NST kép xếp thành một hàng giữa tế bào. Lúc này NST cuộn chặt nhất nên hiện rõ.', 'At metaphase the doubled chromosomes stand in one row in the middle. They are packed most tightly now, so each one shows clearly.') },
+              { svg: figAna, alt: q('Các chromatid chị em tách nhau, mỗi phía có đủ bốn nhiễm sắc thể đơn', 'Sister chromatids split; each side has all four single chromosomes'),
+                text: q('Ở kì sau, hai chromatid chị em tách nhau đi về hai phía. Phía nào cũng có một bản của từng NST.', 'At anaphase the sister chromatids split and move to opposite sides. Each side gets one copy of every chromosome.') },
+              { svg: figMito, alt: q('Một tế bào 2n = 4 thành hai tế bào con 2n = 4 giống nhau', 'One cell with 2n = 4 becomes two identical cells with 2n = 4'),
+                text: q('Hai tế bào con giống hệt tế bào mẹ. Lớn lên, thay tế bào già, sinh sản vô tính đều nhờ nguyên phân.', 'Both daughter cells match the mother cell. Growth, replacing old cells and asexual reproduction all rely on mitosis.') }
             ]
           },
           {
-            type: 'callout',
-            kind: 'myth',
-            text: q(
-              'Tránh hai ngộ nhận: (1) Số NST nhiều không đồng nghĩa tiến hoá cao hơn; (2) Giảm phân chỉ xảy ra ở tế bào sinh dục giai đoạn chín để tạo giao tử, không xảy ra ở mọi tế bào cơ thể.',
-              'Avoid two myths: (1) more chromosomes does not mean higher evolution; (2) meiosis occurs only in maturing germ cells to make gametes, not in all body cells.'
-            )
+            type: 'chain',
+            title: q('Giảm phân', 'Meiosis'),
+            items: [
+              { svg: figMeio1, alt: q('Hai chiếc của mỗi cặp đi về hai phía, mỗi chiếc vẫn có hai chromatid', 'The two chromosomes of each pair go to opposite sides, each still with two chromatids'),
+                text: q('Lần chia đầu (giảm phân I), hai NST của mỗi cặp tương đồng rời nhau. Chromatid chị em vẫn dính nhau.', 'In the first division (meiosis I) the two chromosomes of each homologous pair part. Sister chromatids stay joined.') },
+              { svg: figMeio2, alt: q('Hai tế bào cùng chia, trong mỗi tế bào các chromatid chị em tách nhau', 'Two cells divide; in each one the sister chromatids split'),
+                text: q('NST không chép thêm. Lần chia sau (giảm phân II), chromatid chị em mới tách nhau, tạo bốn tế bào con n.', 'There is no more copying. In the second division (meiosis II) the sister chromatids split, making four n daughter cells.') },
+              { svg: figFour, alt: q('Hai cách các cặp rời nhau cho các tế bào con mang tổ hợp nhiễm sắc thể khác nhau', 'Two ways the pairs can part give daughter cells with different combinations'),
+                text: q('Các cặp rời nhau độc lập, nên tế bào con mang những tổ hợp NST từ mẹ và từ bố khác nhau.', 'The pairs part independently, so daughter cells carry different mixes of the mother’s and father’s chromosomes.') },
+              { svg: figJoin, alt: q('Trứng n = 2 gặp tinh trùng n = 2 tạo hợp tử 2n = 4', 'An egg with n = 2 meets a sperm with n = 2 and makes a zygote with 2n = 4'),
+                text: q('Trứng gặp tinh trùng thì n thêm n thành 2n. Hợp tử nguyên phân nhiều lần để lớn thành cơ thể.', 'When egg meets sperm, n plus n makes 2n. The zygote then goes through mitosis many times to grow into a body.') }
+            ]
           },
+          { type: 'callout', kind: 'myth', text: q('Bốn tế bào con không phải lúc nào cũng là bốn giao tử. Ở nữ, chỉ một tế bào lớn thành trứng, các tế bào kia rất nhỏ rồi tiêu biến.', 'Four daughter cells are not always four gametes. In females only one large cell becomes the egg; the others are tiny and break down.') },
+          { type: 'callout', kind: 'tip', text: q('Tế bào nào giảm phân? Chỉ tế bào sinh dục ở giai đoạn chín. Hình ở đây vẽ gọn, chưa vẽ lúc hai NST tương đồng đổi đoạn cho nhau.', 'Which cells do meiosis? Only maturing germ cells. These drawings are simplified: they leave out homologous chromosomes swapping pieces.') },
           {
             type: 'check',
             question: {
-              id: 'b9cd-c2',
-              type: 'mcq',
-              kind: 'explain',
-              prompt: q(
-                'Quá trình giảm phân xảy ra ở loại tế bào nào và tạo ra bao nhiêu tế bào con từ 1 tế bào mẹ?',
-                'In which cells does meiosis occur, and how many daughter cells arise from 1 parent cell?'
-              ),
+              id: 'b9cd-c2', type: 'mcq', kind: 'explain',
+              figure: { svg: figC2, alt: q('Tế bào đang chia, mỗi phía có ba nhiễm sắc thể kép: một dài, một vừa, một ngắn', 'A dividing cell; each side has three doubled chromosomes: one long, one medium, one short') },
+              prompt: q('Một tế bào của loài có 2n = 6 đang chia như trong hình. Đây là lúc nào?', 'A cell of a species with 2n = 6 is dividing as in the picture. Which moment is this?'),
               options: [
-                {
-                  text: q('Tế bào sinh dục giai đoạn chín; tạo 4 tế bào con đơn bội (n)', 'Maturing germ cells; produces 4 haploid (n) daughter cells'),
-                  correct: true,
-                  feedback: q('Chuẩn xác! Từ 1 tế bào sinh dục chín (2n), giảm phân qua 2 lần phân chia tạo 4 tế bào con đơn bội (n).', 'Spot on! From 1 maturing germ cell (2n), two meiotic divisions yield 4 haploid (n) cells.')
-                },
-                {
-                  text: q('Mọi tế bào da và tế bào cơ của cơ thể; tạo 2 tế bào con (2n)', 'All skin and muscle cells of the body; produces 2 diploid cells'),
-                  feedback: q('Tế bào da, cơ là tế bào sinh dưỡng thực hiện nguyên phân tạo 2 tế bào 2n, không giảm phân.', 'Skin and muscle cells are body cells that undergo mitosis to make 2 diploid cells.')
-                },
-                {
-                  text: q('Tế bào sinh dục chín; tạo 2 tế bào con có bộ NST tăng gấp đôi (4n)', 'Maturing germ cells; produces 2 daughter cells with doubled 4n sets'),
-                  feedback: q('Giảm phân làm số NST giảm đi một nửa (từ 2n xuống n) và tạo 4 tế bào con.', 'Meiosis halves chromosome count (2n to n) and forms 4 daughter cells.')
-                },
-                {
-                  text: q('Chỉ xảy ra ở vi khuẩn không có nhân thực để tạo 4 bào tử', 'Only in bacteria without nuclei to produce 4 spores'),
-                  feedback: q('Giảm phân là cơ chế tạo giao tử ở sinh vật nhân thực sinh sản hữu tính.', 'Meiosis produces gametes in sexually reproducing eukaryotes.')
-                }
+                { text: q('Kì sau của giảm phân I', 'Anaphase of meiosis I'), correct: true, feedback: q('Đúng. Con đã nhìn xem cái gì đang rời nhau.', 'Right. You checked what is moving apart.') },
+                { text: q('Kì sau của nguyên phân', 'Anaphase of mitosis'), feedback: q('Con nhìn từng NST đang đi về một phía. Chromatid chị em đã rời nhau chưa?', 'Look at each moving chromosome. Have its sister chromatids split yet?') },
+                { text: q('Kì sau của giảm phân II', 'Anaphase of meiosis II'), feedback: q('Lúc đó mỗi tế bào chỉ còn một chiếc của mỗi cặp. Con tìm xem trong hình có đủ cả hai chiếc cùng cỡ không.', 'By then a cell has only one of each pair. Does this one still have both of the same size?') },
+                { text: q('Kì giữa của nguyên phân', 'Metaphase of mitosis'), feedback: q('Ở kì giữa, các NST đứng ở đâu trong tế bào? Con so với hình.', 'Where do chromosomes stand at metaphase? Compare with the picture.') }
               ],
-              explain: q('Giảm phân diễn ra ở tế bào sinh dục giai đoạn chín, từ 1 tế bào (2n) qua 2 lần chia tạo 4 tế bào con đơn bội (n).', 'Meiosis occurs in maturing germ cells, turning 1 diploid (2n) cell into 4 haploid (n) cells via 2 divisions.')
+              explain: q('Mỗi NST vẫn có hai chromatid, còn hai chiếc cùng cỡ thì đi về hai phía. Các cặp tương đồng chỉ rời nhau như vậy ở lần chia đầu của giảm phân.', 'Each chromosome still has two chromatids, while the two of the same size go to opposite sides. Homologous pairs part like this only in the first division of meiosis.')
             }
           }
         ]
       },
 
       summary: {
-        figure: { svg: figSummary, alt: q('Sơ đồ tổng kết so sánh nguyên phân và giảm phân', 'Summary comparison of mitosis and meiosis') },
+        figure: { svg: figSummary, alt: q('Nguyên phân cho hai tế bào con đủ cặp; giảm phân cho bốn tế bào con, mỗi tế bào một chiếc của mỗi cặp', 'Mitosis gives two cells with complete pairs; meiosis gives four cells with one of each pair') },
         keyPoints: [
-          { svg: figChromStruct, alt: q('Cấu trúc nhiễm sắc thể', 'Chromosome structure'), text: q('NST gồm DNA và protein histone; kì giữa có 2 chromatid gắn tâm động.', 'Chromosomes contain DNA and histones; metaphase shows 2 chromatids at a centromere.') },
-          { svg: figPloidy, alt: q('Bộ 2n và bộ n', 'Diploid 2n and haploid n'), text: q('Tế bào sinh dưỡng mang bộ 2n; giao tử mang bộ n.', 'Body cells are diploid (2n); gametes are haploid (n).') },
-          { svg: figHook, alt: q('Số NST đặc trưng loài', 'Species chromosome count'), text: q('Số NST đặc trưng cho loài nhưng không phản ánh mức độ tiến hoá.', 'Chromosome counts are species-specific but do not measure evolution.') },
-          { svg: figMitosis, alt: q('Kết quả nguyên phân', 'Mitosis outcome'), text: q('Nguyên phân: 1 tế bào 2n tạo 2 tế bào con 2n giống mẹ.', 'Mitosis: 1 diploid cell forms 2 identical diploid daughter cells.') },
-          { svg: figMeiosis, alt: q('Kết quả giảm phân', 'Meiosis outcome'), text: q('Giảm phân: 1 tế bào 2n tạo 4 tế bào con đơn bội n.', 'Meiosis: 1 diploid cell forms 4 haploid daughter cells.') }
+          { svg: figPack, alt: q('DNA cuộn thành nhiễm sắc thể', 'DNA packed into a chromosome'), text: q('NST gồm DNA quấn quanh protein histone, mang gene.', 'A chromosome is DNA wound around histones, and it carries genes.') },
+          { svg: figDouble, alt: q('Nhiễm sắc thể đơn và kép', 'Single and doubled chromosome'), text: q('NST kép có hai chromatid chị em, chung một tâm động.', 'A doubled chromosome has two sister chromatids and one centromere.') },
+          { svg: figGamete, alt: q('Bộ 2n và bộ n', 'Sets 2n and n'), text: q('Tế bào cơ thể có bộ 2n, giao tử có bộ n.', 'Body cells have 2n, gametes have n.') },
+          { svg: figMito, alt: q('Kết quả nguyên phân', 'Result of mitosis'), text: q('Nguyên phân: hai tế bào con 2n, giống tế bào mẹ.', 'Mitosis: two 2n daughter cells, like the mother cell.') },
+          { svg: figFour, alt: q('Kết quả giảm phân', 'Result of meiosis'), text: q('Giảm phân: bốn tế bào con n, mang tổ hợp NST khác nhau.', 'Meiosis: four n daughter cells with different mixes of chromosomes.') }
         ],
         links: [
-          {
-            lesson: 'b9-dna-gene',
-            note: q(
-              'Ôn lại tái bản DNA (Bài 39) để hiểu vì sao trước khi nguyên phân hay giảm phân, mỗi NST nhân đôi thành 2 chromatid chị em giống hệt nhau.',
-              'Review DNA replication (Lesson 39) to see why each chromosome duplicates into 2 identical sister chromatids before division.'
-            )
-          }
+          { lesson: 'b9-dna-gene', note: q('Hai chromatid chị em giống nhau vì DNA tái bản theo nguyên tắc bổ sung. Con xem lại cách DNA được chép.', 'Sister chromatids match because DNA is copied by base pairing. Look again at how DNA is copied.') }
         ]
       },
 
       practice: {
         questions: [
           {
-            id: 'b9cd-p1',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: q(
-              'Ở người, tế bào sinh dục chín có bộ NST 2n = 46. Khi 1 tế bào này hoàn thành giảm phân sẽ tạo ra bao nhiêu tế bào con và mỗi tế bào có mấy NST?',
-              'In humans, a maturing germ cell has 2n = 46 chromosomes. After completing meiosis, how many daughter cells form and how many chromosomes are in each?'
-            ),
+            id: 'b9cd-p1', type: 'mcq', kind: 'compute',
+            prompt: q('Trong bao phấn cây lúa (2n = 24) có 5 tế bào giảm phân xong. Có tất cả bao nhiêu tế bào con, mỗi tế bào có mấy NST?', 'In a rice anther (2n = 24), 5 cells finish meiosis. How many daughter cells are there in all, and how many chromosomes are in each?'),
             options: [
-              {
-                text: q('4 tế bào con, mỗi tế bào có 23 NST', '4 daughter cells, each with 23 chromosomes'),
-                correct: true,
-                feedback: q('Chính xác! Giảm phân từ 1 tế bào mẹ (2n = 46) tạo 4 tế bào con đơn bội, mỗi tế bào có n = 46 : 2 = 23 NST.', 'Correct! Meiosis of 1 parent cell (2n = 46) produces 4 haploid cells, each with n = 46 : 2 = 23 chromosomes.')
-              },
-              {
-                text: q('2 tế bào con giống mẹ, mỗi tế bào vẫn giữ nguyên 46 NST', '2 identical daughter cells, each still keeping 46 chromosomes'),
-                feedback: q('Đó là kết quả của nguyên phân, không phải giảm phân.', 'That is the outcome of mitosis, not meiosis.')
-              },
-              {
-                text: q('4 tế bào con, mỗi tế bào đều giữ nguyên 46 NST như tế bào mẹ', '4 daughter cells, each keeping all 46 chromosomes like the parent'),
-                feedback: q('Trong giảm phân, số NST giảm đi một nửa còn n = 23 chứ không giữ nguyên 46.', 'In meiosis, chromosome number halves to n = 23 rather than staying at 46.')
-              },
-              {
-                text: q('2 tế bào con, mỗi tế bào chỉ còn 23 NST đơn bội', '2 daughter cells, each with only 23 haploid chromosomes'),
-                feedback: q('Giảm phân trải qua 2 lần phân chia liên tiếp nên tạo ra 4 tế bào con, không phải 2.', 'Meiosis involves 2 consecutive divisions, yielding 4 daughter cells, not 2.')
-              }
+              { text: q('20 tế bào con, mỗi tế bào 12 NST', '20 daughter cells, 12 chromosomes in each'), correct: true, feedback: q('Đúng. Con đã tính cả hai lần chia.', 'Right. You counted both divisions.') },
+              { text: q('10 tế bào con, mỗi tế bào 12 NST', '10 daughter cells, 12 chromosomes in each'), feedback: q('Con mới tính một lần chia. Sau đó các tế bào còn chia nữa không?', 'You counted one division. Do the cells divide again after it?') },
+              { text: q('20 tế bào con, mỗi tế bào 24 NST', '20 daughter cells, 24 chromosomes in each'), feedback: q('Nếu hạt phấn vẫn đủ 24 NST thì sau khi thụ tinh, cây con sẽ có bao nhiêu?', 'If pollen kept all 24, how many would the new plant have after fertilization?') },
+              { text: q('10 tế bào con, mỗi tế bào 24 NST', '10 daughter cells, 24 chromosomes in each'), feedback: q('Đó là kết quả khi 5 tế bào nguyên phân một lần.', 'That is what 5 cells give after one mitosis.') }
             ],
-            explain: q('1 tế bào mẹ (2n = 46) giảm phân qua 2 lần chia tạo 4 tế bào con đơn bội, mỗi tế bào có n = 46 : 2 = 23 NST.', '1 diploid cell (2n = 46) undergoes 2 meiotic divisions to form 4 haploid cells with n = 46 : 2 = 23 chromosomes each.')
+            explain: q('Mỗi tế bào chia hai lần ra 4 tế bào con, nên 5 · 4 = 20. Mỗi tế bào con giữ một chiếc của mỗi cặp, 24 : 2 = 12 NST.', 'Each cell divides twice and gives 4, so 5 · 4 = 20. Each daughter cell keeps one of each pair: 24 : 2 = 12 chromosomes.')
           },
           {
-            id: 'b9cd-p2',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: q(
-              'Minh xem bảng NST thấy lúa nước và cà chua đều có 2n = 24 nên kết luận: "Lúa nước và cà chua chắc chắn có bộ NST giống hệt nhau." Minh sai ở đâu?',
-              'Minh sees rice and tomato both have 2n = 24 and concludes their chromosome sets are identical. Where is Minh mistaken?'
-            ),
+            id: 'b9cd-p2', type: 'mcq', kind: 'find-error',
+            prompt: q('Minh viết: “Tế bào cơ thể của chó và của gà đều có 78 NST. Vậy chó và gà có chung một bộ NST.” Minh sai ở đâu?', 'Minh writes: “Body cells of dogs and of chickens both have 78 chromosomes. So dogs and chickens share one chromosome set.” Where is the mistake?'),
             options: [
-              {
-                text: q('Cùng số lượng 24 nhưng khác hình dạng và cấu trúc NST', 'Same count of 24, yet different chromosome shapes and structures'),
-                correct: true,
-                feedback: q('Bắt lỗi chuẩn xác! Bộ NST đặc trưng cho loài không chỉ ở số lượng mà còn ở hình dạng, kích thước và cấu trúc gene trên NST.', 'Great catch! A species’ chromosome set is defined by shape, size, and gene structure, not count alone.')
-              },
-              {
-                text: q('Thực ra cà chua không hề có nhiễm sắc thể trong nhân tế bào', 'Tomatoes actually have no chromosomes in their cell nuclei'),
-                feedback: q('Cà chua là sinh vật nhân thực có bộ NST lưỡng bội 2n = 24.', 'Tomatoes are eukaryotes with a diploid set of 2n = 24 chromosomes.')
-              },
-              {
-                text: q('Số lượng 2n = 24 chứng tỏ lúa nước và cà chua là cùng một loài', 'Having 2n = 24 proves rice and tomato belong to one species'),
-                feedback: q('Hai loài khác nhau vẫn có thể tình cờ có cùng số lượng NST.', 'Two distinct species can happen to share the same chromosome count.')
-              },
-              {
-                text: q('Lúa nước có bộ đơn bội n = 24 chứ không phải lưỡng bội 2n = 24', 'Rice has haploid n = 24 rather than diploid 2n = 24'),
-                feedback: q('Theo bảng SGK, lúa nước có 2n = 24 và n = 12.', 'Per the textbook table, rice has 2n = 24 and n = 12.')
-              }
+              { text: q('Chỉ so số lượng thì chưa đủ để kết luận', 'Comparing only the number is not enough to conclude'), correct: true, feedback: q('Đúng. Hai chùm chìa khoá có cùng số chìa vẫn mở những ổ khác nhau.', 'Right. Two key rings with the same number of keys still open different locks.') },
+              { text: q('Chó phải nhiều NST hơn vì là động vật có vú', 'Dogs must have more because they are mammals'), feedback: q('Con nhìn lại số NST của người và của gà. Số NST có đi theo nhóm động vật không?', 'Look again at the numbers for humans and chickens. Does the number follow the animal group?') },
+              { text: q('Số 78 là của giao tử, không phải tế bào cơ thể', 'The number 78 is for gametes, not for body cells'), feedback: q('Giao tử chỉ giữ một chiếc của mỗi cặp. Con thử tính số NST trong trứng gà.', 'A gamete keeps one of each pair. Work out the number in a hen’s egg cell.') },
+              { text: q('Tế bào cơ thể của gà không có cặp tương đồng', 'Body cells of chickens have no homologous pairs'), feedback: q('Gà con nhận NST từ cả gà trống lẫn gà mái. Con nghĩ xem điều đó tạo ra gì.', 'A chick gets chromosomes from both the rooster and the hen. Think what that makes.') }
             ],
-            explain: q('Lúa nước và cà chua cùng có 2n = 24 nhưng khác nhau về hình dạng, kích thước và cấu trúc NST đặc trưng của từng loài.', 'Rice and tomato both have 2n = 24 but differ in chromosome shape, size, and gene structure.')
+            explain: q('Hai con số bằng nhau chỉ là trùng hợp. NST của chó và của gà khác nhau về hình dạng, kích thước và các gene nằm trên đó.', 'The equal numbers are a coincidence. Dog and chicken chromosomes differ in shape, size and the genes they carry.')
           },
           {
-            id: 'b9cd-p3',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: q(
-              'Điều gì sẽ xảy ra với bộ NST của loài sinh sản hữu tính nếu giao tử được tạo ra bằng nguyên phân (giữ nguyên 2n) thay vì giảm phân (còn n)?',
-              'What would happen to a sexually reproducing species’ chromosome set if gametes formed by mitosis (2n) instead of meiosis (n)?'
-            ),
+            id: 'b9cd-p3', type: 'mcq', kind: 'what-if',
+            prompt: q('Ruồi giấm có 2n = 8. Giả sử đời nào trứng và tinh trùng cũng do nguyên phân tạo ra. Ruồi cháu (sau hai đời) có bao nhiêu NST trong mỗi tế bào?', 'Fruit flies have 2n = 8. Suppose eggs and sperm came from mitosis in every generation. How many chromosomes would a grandchild fly (two generations later) have in each cell?'),
             options: [
-              {
-                text: q('Bộ NST sẽ tăng gấp đôi sau mỗi thế hệ thụ tinh (2n → 4n → 8n)', 'Chromosome count would double every generation after fertilization (2n → 4n → 8n)'),
-                correct: true,
-                feedback: q('Đúng hướng! Nếu giao tử đều là 2n thì thụ tinh tạo hợp tử 4n, rồi 8n... Nhờ giảm phân giảm còn n nên thụ tinh mới khôi phục đúng 2n.', 'Good reasoning! Two 2n gametes would form a 4n zygote, then 8n; meiosis halving to n lets fertilization restore 2n.')
-              },
-              {
-                text: q('Bộ NST của loài sẽ giảm một nửa sau mỗi thế hệ cho tới khi bằng 0', 'The species’ chromosome count would halve each generation until reaching 0'),
-                feedback: q('Kết hợp hai giao tử 2n làm tổng số NST tăng gấp đôi (2n + 2n = 4n), không giảm.', 'Combining two 2n gametes doubles the set (2n + 2n = 4n), rather than halving it.')
-              },
-              {
-                text: q('Bộ NST của loài vẫn giữ nguyên ổn định là 2n qua mọi thế hệ', 'The chromosome set would still remain stable at 2n across generations'),
-                feedback: q('Chỉ khi giảm phân tạo giao tử n thì thụ tinh (n + n = 2n) mới giữ ổn định bộ 2n.', 'Only when meiosis produces n gametes can fertilization (n + n = 2n) maintain 2n.')
-              },
-              {
-                text: q('Cơ thể con sinh ra sẽ không có bất kì phân tử DNA nào trong nhân', 'Offspring would have no DNA molecules inside their nuclei'),
-                feedback: q('Trái lại, hợp tử nhận gấp đôi lượng NST và DNA (4n).', 'On the contrary, the zygote would receive double the normal chromosomes and DNA (4n).')
-              }
+              { text: q('32 NST', '32 chromosomes'), correct: true, feedback: q('Đúng. Con đã tính đủ hai lần thụ tinh.', 'Right. You counted both fertilizations.') },
+              { text: q('16 NST', '16 chromosomes'), feedback: q('Đó mới là ruồi con. Ruồi con lại tạo trứng và tinh trùng rồi thụ tinh thêm lần nữa.', 'That is only the child. It makes eggs and sperm too, and fertilization happens again.') },
+              { text: q('24 NST', '24 chromosomes'), feedback: q('Con đang cộng thêm 8 ở mỗi đời. Ở đời thứ hai, mỗi giao tử mang bao nhiêu NST?', 'You added 8 each time. In the second generation, how many does each gamete carry?') },
+              { text: q('8 NST', '8 chromosomes'), feedback: q('Số NST chỉ giữ nguyên khi giao tử mang một nửa. Giao tử ở đây mang bao nhiêu?', 'The number stays only if gametes carry half. How many do these gametes carry?') }
             ],
-            explain: q('Nhờ giảm phân tạo giao tử đơn bội n, thụ tinh (n + n) mới khôi phục bộ 2n ổn định; nếu không giảm phân, số NST sẽ tăng gấp đôi qua từng thế hệ.', 'Meiosis creates haploid n gametes so fertilization restores 2n; without it, chromosome counts would double each generation.')
+            explain: q('Trứng và tinh trùng đều mang 8 nên ruồi con có 8 + 8 = 16. Đời sau 16 + 16 = 32. Giảm phân giúp số NST của loài không tăng mãi như vậy.', 'Egg and sperm each carry 8, so the child has 8 + 8 = 16. The next one has 16 + 16 = 32. Meiosis keeps the number from growing like this.')
           },
           {
-            id: 'b9cd-p4',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q(
-              'Khi em bị trầy da nhẹ ở đầu gối và vết thương dần liền lại sau vài ngày, quá trình phân bào nào đã tạo ra các tế bào da mới thay thế?',
-              'When a scraped knee heals over several days, which cell division process produces the new replacement skin cells?'
-            ),
+            id: 'b9cd-p4', type: 'mcq', kind: 'explain',
+            prompt: q('Bệnh viện muốn đếm NST trong tế bào bạch cầu nên cho tế bào phân chia rồi dùng chất làm chúng dừng lại. Nên dừng tế bào vào lúc nào?', 'A hospital wants to count the chromosomes in white blood cells. It lets the cells divide, then stops them with a chemical. When should the cells be stopped?'),
             options: [
-              {
-                text: q('Nguyên phân', 'Mitosis'),
-                correct: true,
-                feedback: q('Chính xác! Nguyên phân tạo ra các tế bào sinh dưỡng mới có bộ NST 2n giống hệt tế bào ban đầu để thay thế mô bị tổn thương.', 'Correct! Mitosis creates new diploid (2n) body cells identical to original skin cells to repair the tissue.')
-              },
-              {
-                text: q('Giảm phân để tạo ra các giao tử đơn bội n ở vùng da trầy', 'Meiosis producing haploid n gametes at the scraped skin'),
-                feedback: q('Giảm phân chỉ xảy ra ở tế bào sinh dục chín để tạo giao tử, không dùng để liền vết thương da.', 'Meiosis occurs only in maturing germ cells for gamete production, not skin healing.')
-              },
-              {
-                text: q('Thụ tinh giữa hai tế bào da để tạo hợp tử mới', 'Fertilization between two skin cells to form a new zygote'),
-                feedback: q('Thụ tinh là sự kết hợp giữa giao tử đực và giao tử cái, không xảy ra ở tế bào da.', 'Fertilization joins male and female gametes, not skin cells.')
-              },
-              {
-                text: q('Đột biến mất toàn bộ nhiễm sắc thể trong nhân tế bào da', 'Mutation deleting all chromosomes from skin cell nuclei'),
-                feedback: q('Liền vết thương dựa vào nguyên phân giữ nguyên bộ NST 2n bình thường.', 'Wound healing relies on mitosis preserving the normal 2n set.')
-              }
+              { text: q('Khi NST xếp hàng ở giữa tế bào', 'When chromosomes line up mid-cell'), correct: true, feedback: q('Đúng. Lúc này từng chiếc ngắn, dày và dễ đếm.', 'Right. Each one is short, thick and easy to count now.') },
+              { text: q('Khi DNA trong nhân đang tái bản', 'When the DNA in the nucleus is being copied'), feedback: q('Lúc DNA được chép, NST là sợi dài và mảnh. Con có đếm được một mớ sợi rối không?', 'During copying, chromosomes are long thin threads. Could you count a tangle of threads?') },
+              { text: q('Khi hai tế bào con vừa tách khỏi nhau', 'When two daughter cells have just separated'), feedback: q('Lúc này NST bắt đầu giãn ra trong nhân mới. Con nghĩ xem như thế có dễ nhìn không.', 'By now chromosomes are loosening in the new nuclei. Would they be easy to see?') },
+              { text: q('Khi tế bào đang lớn, chưa chép NST', 'While the cell grows, before copying'), feedback: q('Ở tế bào chưa chuẩn bị chia, NST giãn dài trong nhân. Con thử hình dung khi soi kính hiển vi.', 'In a cell not ready to divide, chromosomes are stretched out. Imagine that under a microscope.') }
             ],
-            explain: q('Nguyên phân tạo các tế bào con 2n giống hệt tế bào mẹ, giúp cơ thể sinh trưởng và thay thế tế bào già hoặc tổn thương.', 'Mitosis generates identical 2n daughter cells for growth and replacing aged or damaged cells.')
+            explain: q('Đó là kì giữa. Các NST kép cuộn chặt nhất và nằm riêng từng chiếc, nên chụp ảnh rồi đếm được.', 'That is metaphase. The doubled chromosomes are packed most tightly and lie apart, so they can be photographed and counted.')
           },
           {
-            id: 'b9cd-p5',
-            type: 'mcq',
-            kind: 'connect',
-            figure: { svg: figConnect, alt: q('Liên hệ tái bản DNA Bài 39 với nhiễm sắc thể kép gồm 2 chromatid chị em', 'Connecting Lesson 39 DNA replication to duplicated chromosomes with 2 sister chromatids') },
-            prompt: q(
-              'Liên hệ Bài 39 (Tái bản DNA): trước khi bước vào nguyên phân, vì sao mỗi NST lại ở trạng thái kép gồm 2 chromatid chị em giống hệt nhau?',
-              'Connecting to Lesson 39 (DNA replication): why does each chromosome consist of 2 identical sister chromatids before mitosis?'
-            ),
+            id: 'b9cd-p5', type: 'mcq', kind: 'connect',
+            figure: { svg: figP5, alt: q('Một cặp nhiễm sắc thể kép; chiếc đỏ có một chromatid ghi A, chiếc xanh có một chromatid ghi a, hai chromatid còn lại là ô 1 và ô 2', 'One pair of doubled chromosomes; one red chromatid is marked A, one blue chromatid is marked a; the other two are box 1 and box 2') },
+            prompt: q('Một cây đậu có kiểu gene Aa. Trong một tế bào, cặp NST mang gene này vừa tái bản xong. Ô 1 và ô 2 trong hình là allele nào?', 'A pea plant has the genotype Aa. In one cell, the pair carrying this gene has just replicated. Which alleles are in box 1 and box 2?'),
             options: [
-              {
-                text: q('Vì DNA trong NST đã tái bản tạo 2 bản sao giống hệt nhau', 'Because chromosomal DNA replicated into 2 identical copies'),
-                correct: true,
-                feedback: q('Kết nối chuẩn xác! Tái bản DNA theo nguyên tắc bổ sung và bán bảo toàn tạo 2 phân tử DNA con giống hệt nhau nằm trong 2 chromatid chị em.', 'Spot-on link! Semiconservative DNA replication creates 2 identical DNA copies housed in the 2 sister chromatids.')
-              },
-              {
-                text: q('Vì hai tế bào con đã gộp lại thành một tế bào trước khi phân chia', 'Because two daughter cells fused together before dividing'),
-                feedback: q('NST nhân đôi từ chính DNA bên trong 1 tế bào mẹ, không phải do hai tế bào gộp lại.', 'Chromosomes duplicate from the parent cell’s own DNA, not by two cells fusing.')
-              },
-              {
-                text: q('Vì protein histone tự biến đổi hoá học thành phân tử DNA mới', 'Because histone proteins chemically transform into new DNA'),
-                feedback: q('DNA mới được tổng hợp bằng quá trình tái bản DNA từ mạch khuôn DNA ban đầu.', 'New DNA is synthesized by DNA replication from the original DNA template.')
-              },
-              {
-                text: q('Vì tế bào vừa hoàn thành quá trình dịch mã tổng hợp mRNA', 'Because the cell just finished translation to synthesize mRNA'),
-                feedback: q('Dịch mã tạo chuỗi polypeptide (protein), còn nhân đôi vật chất di truyền là tái bản DNA.', 'Translation builds polypeptides; duplicating genetic material is DNA replication.')
-              }
+              { text: q('Ô 1 là A, ô 2 là a', 'Box 1 is A, box 2 is a'), correct: true, feedback: q('Đúng. Mỗi chromatid mới là bản chép của chính chiếc bên cạnh.', 'Right. Each new chromatid is a copy of the one beside it.') },
+              { text: q('Ô 1 là a, ô 2 là A', 'Box 1 is a, box 2 is A'), feedback: q('Chiếc màu đỏ mang A. Khi DNA của nó được chép, chữ có đổi không?', 'The red one carries A. When its DNA is copied, does the letter change?') },
+              { text: q('Cả hai ô đều là A', 'Both boxes are A'), feedback: q('Ô 2 nằm trên chiếc màu xanh. Bản gốc ở chiếc đó mang chữ gì?', 'Box 2 is on the blue one. Which letter does its original carry?') },
+              { text: q('Mỗi ô là A hay a đều được', 'Each box can be either A or a'), feedback: q('Hai chromatid chị em do cùng một sợi DNA chép ra. Con so với cách ghép cặp A–T, G–C.', 'Sister chromatids are copied from one DNA molecule. Think of the pairing A–T, G–C.') }
             ],
-            explain: q('Trước khi phân bào, DNA trong NST tái bản tạo 2 bản sao giống hệt nhau, đóng gói cùng histone thành 2 chromatid chị em gắn ở tâm động.', 'Before division, chromosomal DNA replicates into 2 identical copies packed with histones into 2 sister chromatids.')
+            explain: q('DNA tái bản cho hai bản giống nhau, nên hai chromatid của cùng một NST mang cùng allele. Hai NST tương đồng thì có thể mang allele khác nhau.', 'Replication makes two equal copies, so the two chromatids of one chromosome carry the same allele. Homologous chromosomes may carry different ones.')
           },
           {
-            id: 'b9cd-p6',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q(
-              'Ở loài sinh sản hữu tính, vì sao đời con có sự đa dạng di truyền phong phú hơn nhiều so với sinh sản vô tính?',
-              'In sexually reproducing species, why do offspring show far greater genetic diversity than in asexual reproduction?'
-            ),
+            id: 'b9cd-p6', type: 'mcq', kind: 'explain',
+            prompt: q('Một cây hoa tự thụ phấn. Con gieo hạt của cây thì cây con ra nhiều màu hoa. Con giâm cành thì cây con chỉ có một màu. Vì sao gieo hạt lại ra nhiều màu?', 'A flower plant pollinates itself. Its seeds grow into plants with several flower colours. Its cuttings all have one colour. Why do the seeds give several colours?'),
             options: [
-              {
-                text: q('Nhờ giảm phân tạo nhiều loại giao tử và thụ tinh ngẫu nhiên', 'Meiosis forms diverse gametes and fertilization combines them randomly'),
-                correct: true,
-                feedback: q('Đúng trọng tâm! Giảm phân phân li độc lập các NST tạo nhiều loại giao tử khác nhau, kết hợp ngẫu nhiên khi thụ tinh tạo biến dị tổ hợp phong phú.', 'Right on target! Meiosis generates varied gametes that combine randomly at fertilization to create rich genetic recombination.')
-              },
-              {
-                text: q('Vì sinh sản hữu tính chỉ dùng nguyên phân nên mọi cá thể con đều giống hệt nhau', 'Because sexual reproduction uses only mitosis making all offspring identical'),
-                feedback: q('Nguyên phân tạo các cá thể giống hệt nhau (đặc trưng của sinh sản vô tính), không tạo biến dị tổ hợp.', 'Mitosis produces identical offspring (asexual reproduction), not recombination diversity.')
-              },
-              {
-                text: q('Vì mỗi lần thụ tinh số lượng NST của loài tăng lên gấp ba lần', 'Because each fertilization triples the species’ chromosome count'),
-                feedback: q('Thụ tinh kết hợp giao tử n đực và n cái để giữ ổn định bộ NST 2n.', 'Fertilization joins male n and female n gametes to maintain a stable 2n set.')
-              },
-              {
-                text: q('Vì giao tử không chứa nhiễm sắc thể nào nên đời con tự tạo gene mới', 'Because gametes contain no chromosomes so offspring invent new genes'),
-                feedback: q('Mỗi giao tử mang bộ NST đơn bội n truyền gene từ bố và mẹ sang con.', 'Each gamete carries a haploid n chromosome set passing parental genes to offspring.')
-              }
+              { text: q('Mỗi hạt nhận một tổ hợp NST riêng', 'Each seed gets its own mix of chromosomes'), correct: true, feedback: q('Đúng. Giao tử đã khác nhau, lại gặp nhau ngẫu nhiên.', 'Right. The gametes already differ, and they meet by chance.') },
+              { text: q('Mỗi hạt có nhiều NST hơn tế bào của cành', 'Each seed has more chromosomes than a cutting'), feedback: q('Phôi trong hạt do hai giao tử n gặp nhau. Con cộng lại rồi so với tế bào cành.', 'The embryo in a seed comes from two n gametes. Add them and compare with a cutting.') },
+              { text: q('Hạt lớn lên nhờ giảm phân, cành thì không', 'Seeds grow by meiosis, but cuttings do not'), feedback: q('Nếu cây lớn lên nhờ giảm phân thì sau mỗi lần chia, số NST trong tế bào sẽ ra sao?', 'If a plant grew by meiosis, what would happen to its chromosome number each time?') },
+              { text: q('Hạt chỉ nhận NST từ hạt phấn, không từ noãn', 'Seeds get chromosomes from pollen only'), feedback: q('Nếu chỉ nhận từ hạt phấn thì tế bào phôi có đủ cặp tương đồng không?', 'If they came only from pollen, would the embryo have complete pairs?') }
             ],
-            explain: q('Giảm phân tạo nhiều loại giao tử đơn bội khác nhau về nguồn gốc NST; thụ tinh kết hợp ngẫu nhiên tạo ra nhiều biến dị tổ hợp.', 'Meiosis generates varied haploid gametes; random fertilization creates abundant genetic recombination.')
+            explain: q('Khi giảm phân, các cặp NST rời nhau độc lập nên có nhiều loại giao tử. Thụ tinh ghép chúng ngẫu nhiên. Cành giâm lớn lên nhờ nguyên phân nên giữ nguyên bộ gene của cây mẹ.', 'In meiosis the pairs part independently, so there are many kinds of gametes, and fertilization joins them by chance. A cutting grows by mitosis, so it keeps the parent’s genes.')
           }
         ]
       },
 
       apply: {
-        intro: q(
-          'Vận dụng cơ chế nguyên phân và giảm phân để giải thích các ứng dụng công nghệ sinh học và y học hiện đại.',
-          'Apply mitosis and meiosis mechanisms to explain modern biotechnology and medical applications.'
-        ),
-        mission: q(
-          'So sánh một ứng dụng của nguyên phân (như nuôi cấy mô hoa lan) với một ứng dụng của giảm phân và thụ tinh (như IVF).',
-          'Compare one application of mitosis (such as orchid tissue culture) with one of meiosis and fertilization (such as IVF).'
-        ),
+        intro: q('Con chọn cách làm cho một vườn lan, rồi theo dõi một phôi trong phòng thụ tinh ống nghiệm.', 'Choose a method for an orchid garden, then follow an embryo in an IVF lab.'),
+        mission: q('Lấy 8 sợi len gồm hai màu và hai độ dài, buộc thành 4 NST kép của tế bào 2n = 4. Con di chuyển chúng qua nguyên phân, rồi qua giảm phân, và đếm NST trong từng tế bào con.', 'Take 8 pieces of yarn in two colours and two lengths. Tie them into the 4 doubled chromosomes of a cell with 2n = 4. Move them through mitosis, then meiosis, and count the chromosomes in each daughter cell.'),
         questions: [
           {
-            id: 'b9cd-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q(
-              'Kĩ thuật nuôi cấy mô thực vật giúp nhân nhanh hàng nghìn cây giống (như hoa lan, chuối) giữ nguyên đặc tính quý của cây mẹ. Kĩ thuật này dựa trên cơ sở sinh học nào?',
-              'Plant tissue culture rapidly multiplies thousands of saplings (like orchids or bananas) keeping the parent’s prized traits. What biological process does it rely on?'
-            ),
+            id: 'b9cd-a1', type: 'mcq', kind: 'real-world',
+            prompt: q('Vườn lan có một cây lai cho hoa rất lạ. Chủ vườn cần 500 cây có hoa y hệt cây đó. Nên chọn cách nào?', 'An orchid garden has one hybrid plant with very unusual flowers. The owner needs 500 plants with exactly the same flowers. Which way is best?'),
             options: [
-              {
-                text: q('Nguyên phân tạo tế bào con 2n giống hệt cây mẹ', 'Mitosis producing 2n daughter cells identical to the parent'),
-                correct: true,
-                feedback: q('Chính xác! Nuôi cấy mô thực vật và nuôi cấy tế bào gốc đều dựa trên nguyên phân để nhân nhanh các tế bào giữ nguyên bộ gene 2n ban đầu.', 'Correct! Plant tissue culture and stem-cell culture rely on mitosis to multiply cells with the exact same 2n genome.')
-              },
-              {
-                text: q('Giảm phân tạo giao tử đơn bội n để làm giảm một nửa bộ NST cây con', 'Meiosis creating haploid n gametes to halve sapling chromosomes'),
-                feedback: q('Nuôi cấy mô cần giữ nguyên bộ NST 2n và đặc tính tốt của cây mẹ, nên dựa vào nguyên phân.', 'Tissue culture preserves the parent’s 2n set and traits via mitosis, not meiosis.')
-              },
-              {
-                text: q('Gây đột biến mất hàng loạt NST để mỗi cây con mang một kiểu hình khác nhau', 'Inducing massive chromosome loss so every sapling looks different'),
-                feedback: q('Mục tiêu của nuôi cấy mô là nhân nhanh đồng loạt cây giống đồng nhất với cây mẹ.', 'Tissue culture aims to multiply uniform plants matching the parent.')
-              },
-              {
-                text: q('Ngăn cản hoàn toàn sự tái bản DNA để tế bào ngừng phân chia', 'Blocking DNA replication completely so cells stop dividing'),
-                feedback: q('Muốn nhân nhanh từ mô nhỏ thành nhiều cây con, tế bào phải tái bản DNA và nguyên phân liên tục.', 'Growing many plants from tissue requires repeated DNA replication and mitosis.')
-              }
+              { text: q('Lấy một mẩu mô của cây đó đem nuôi cấy', 'Take a bit of its tissue and culture it'), correct: true, feedback: q('Đúng. Mọi tế bào mới đều mang bộ NST của cây đó.', 'Right. Every new cell carries that plant’s chromosome set.') },
+              { text: q('Cho cây đó tự thụ phấn rồi gieo hạt', 'Let it pollinate itself and sow the seeds'), feedback: q('Cây lai có những cặp allele khác nhau. Khi tạo giao tử, các cặp đó đi đâu?', 'A hybrid has pairs of different alleles. Where do those go when gametes form?') },
+              { text: q('Lai cây đó với cây có hoa giống nhất', 'Cross it with the most similar plant'), feedback: q('Cây con nhận một nửa số NST từ cây kia. Con nghĩ xem hoa có còn y hệt không.', 'The young plants get half their chromosomes from the other plant. Will the flowers stay the same?') },
+              { text: q('Nuôi từng hạt phấn của cây đó thành cây', 'Grow each of its pollen grains into a plant'), feedback: q('Hạt phấn mang bộ n. So với cây ban đầu, nó thiếu gì?', 'A pollen grain carries n. What is missing compared with the first plant?') }
             ],
-            explain: q('Nuôi cấy mô thực vật dựa vào nguyên phân để nhân nhanh số lượng lớn cây con mang bộ NST 2n giống hệt cây mẹ.', 'Plant tissue culture relies on mitosis to rapidly produce large numbers of 2n plants identical to the parent.')
+            explain: q('Nuôi cấy mô dựa vào nguyên phân nên cây con có bộ gene như cây ban đầu. Nuôi cấy tế bào gốc cũng dựa vào nguyên phân. Các cách còn lại đều qua giảm phân nên cây con khác đi.', 'Tissue culture relies on mitosis, so the young plants have the same genes as the first one. Stem-cell culture relies on it too. The other ways go through meiosis, so the plants differ.')
           },
           {
-            id: 'b9cd-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q(
-              'Trong hỗ trợ sinh sản bằng thụ tinh trong ống nghiệm (IVF), bác sĩ cho trứng (n) và tinh trùng (n) kết hợp tạo hợp tử (2n), rồi nuôi phôi phát triển vài ngày trước khi chuyển vào tử cung. Quá trình này kết hợp những cơ chế nào?',
-              'In in-vitro fertilization (IVF), egg (n) and sperm (n) fuse into a zygote (2n), which develops into an embryo before transfer. Which mechanisms are combined?'
-            ),
+            id: 'b9cd-a2', type: 'mcq', kind: 'real-world',
+            prompt: q('Trong thụ tinh ống nghiệm, trứng và tinh trùng gặp nhau ngoài cơ thể, phôi lớn vài ngày rồi được đưa vào tử cung. Ở bước nào một tế bào từ 23 NST thành 46 NST?', 'In IVF an egg and a sperm meet outside the body. The embryo grows for a few days and is then placed in the womb. At which step does a cell go from 23 to 46 chromosomes?'),
             options: [
-              {
-                text: q('Giảm phân tạo giao tử n, thụ tinh tạo 2n và nguyên phân phát triển phôi', 'Meiosis forms n gametes, fertilization restores 2n, and mitosis grows the embryo'),
-                correct: true,
-                feedback: q('Chuẩn xác! Giao tử n hình thành nhờ giảm phân; thụ tinh khôi phục hợp tử 2n; sau đó hợp tử nguyên phân liên tiếp tạo phôi nhiều tế bào.', 'Spot on! Meiosis makes n gametes, fertilization restores the 2n zygote, and mitosis divides it into a multicellular embryo.')
-              },
-              {
-                text: q('Chỉ có giảm phân diễn ra từ lúc tạo giao tử cho đến khi phôi lớn thành cơ thể', 'Only meiosis occurs from gamete formation through full embryo growth'),
-                feedback: q('Sau khi tạo hợp tử 2n, phôi phát triển nhờ nguyên phân chứ không phải giảm phân.', 'After forming the 2n zygote, embryo growth occurs via mitosis, not meiosis.')
-              },
-              {
-                text: q('Chỉ có nguyên phân tạo ra trứng 2n và tinh trùng 2n rồi gộp thành phôi 4n', 'Only mitosis makes 2n eggs and sperm that fuse into a 4n embryo'),
-                feedback: q('Trứng và tinh trùng là giao tử đơn bội n tạo ra từ giảm phân để hợp tử có đúng 2n = 46 NST.', 'Eggs and sperm are haploid n gametes from meiosis so the zygote has 2n = 46.')
-              },
-              {
-                text: q('Phôi phát triển mà không cần bất kì quá trình phân chia tế bào nào', 'The embryo grows without any cell division taking place'),
-                feedback: q('Từ 1 tế bào hợp tử phát triển thành phôi nhiều tế bào bắt buộc phải qua nhiều lần nguyên phân.', 'Developing from a single-cell zygote into an embryo requires repeated mitosis.')
-              }
+              { text: q('Khi nhân tinh trùng kết hợp với nhân trứng', 'When the sperm nucleus joins the egg nucleus'), correct: true, feedback: q('Đúng. Hai bộ n gộp lại, các NST có đôi trở lại.', 'Right. Two n sets come together, and the chromosomes are in pairs again.') },
+              { text: q('Khi hợp tử chia thành phôi có hai tế bào', 'When the zygote divides into a two-cell embryo'), feedback: q('Lần chia này là nguyên phân. Trước và sau khi chia, số NST của một tế bào có khác không?', 'This division is mitosis. Does the number in one cell differ before and after?') },
+              { text: q('Khi phôi lớn lên có hàng chục tế bào', 'When the embryo grows to dozens of cells'), feedback: q('Số tế bào tăng lên. Con xem số NST trong từng tế bào có tăng theo không.', 'The number of cells goes up. Does the number inside each cell go up too?') },
+              { text: q('Khi phôi được đưa vào tử cung người mẹ', 'When the embryo is placed in the mother’s womb'), feedback: q('Đưa phôi vào tử cung là đổi chỗ ở. Việc đó có thêm NST nào vào tế bào không?', 'Moving the embryo changes where it lives. Does that add any chromosome to a cell?') }
             ],
-            explain: q('IVF vận dụng đủ ba quá trình: giảm phân tạo trứng và tinh trùng (n), thụ tinh tạo hợp tử (2n) và nguyên phân giúp phôi phát triển.', 'IVF combines meiosis (n gametes), fertilization (2n zygote), and mitosis (embryo growth).')
+            explain: q('Giảm phân tạo trứng và tinh trùng có 23 NST. Thụ tinh gộp thành 23 + 23 = 46. Từ đó phôi lớn lên nhờ nguyên phân nên tế bào nào cũng giữ 46.', 'Meiosis makes eggs and sperm with 23. Fertilization joins them: 23 + 23 = 46. After that the embryo grows by mitosis, so each cell keeps 46.')
           },
           {
-            id: 'b9cd-a3',
-            type: 'open',
-            kind: 'explain',
-            prompt: q(
-              'So sánh ngắn gọn nguyên phân và giảm phân về: nơi xảy ra, số lần phân chia, số tế bào con và bộ NST của tế bào con.',
-              'Briefly compare mitosis and meiosis by: location, number of divisions, daughter cell count, and daughter chromosome set.'
-            ),
+            id: 'b9cd-a3', type: 'open', kind: 'explain',
+            prompt: q('Bạn con nói: “Giảm phân chỉ là hai lần nguyên phân nối nhau.” Con giải thích cho bạn vì sao nói vậy chưa đúng.', 'Your friend says: “Meiosis is just two mitoses in a row.” Explain why that is not right.'),
             points: [
-              q('Nguyên phân ở tế bào sinh dưỡng, 1 lần chia, tạo 2 tế bào con 2n giống mẹ.', 'Mitosis occurs in body cells, 1 division, making 2 identical 2n cells.'),
-              q('Giảm phân ở tế bào sinh dục chín, 2 lần chia, tạo 4 tế bào con đơn bội n.', 'Meiosis occurs in maturing germ cells, 2 divisions, making 4 haploid n cells.'),
-              q('Nguyên phân giúp sinh trưởng/vô tính; giảm phân tạo giao tử cho sinh sản hữu tính.', 'Mitosis supports growth/asexual reproduction; meiosis makes gametes for sexual reproduction.')
+              q('Giảm phân chỉ chép NST một lần rồi chia hai lần; hai lần nguyên phân thì chép hai lần.', 'Meiosis copies the chromosomes once and divides twice; two mitoses copy them twice.'),
+              q('Ở giảm phân I, các NST tương đồng rời nhau, còn nguyên phân tách chromatid chị em.', 'In meiosis I homologous chromosomes part, while mitosis splits sister chromatids.'),
+              q('Giảm phân cho 4 tế bào con n khác nhau; hai lần nguyên phân cho 4 tế bào 2n giống nhau.', 'Meiosis gives 4 different n cells; two mitoses give 4 equal 2n cells.')
             ],
-            model: q(
-              'Nguyên phân xảy ra ở tế bào sinh dưỡng (và sinh sản đang sinh trưởng), gồm 1 lần chia tạo 2 tế bào con có bộ NST 2n giống hệt mẹ. Giảm phân xảy ra ở tế bào sinh dục giai đoạn chín, gồm 2 lần phân chia tạo 4 tế bào con có bộ NST đơn bội n giảm đi một nửa.',
-              'Mitosis occurs in body cells with 1 division, producing 2 diploid (2n) daughter cells identical to the parent. Meiosis occurs in maturing germ cells with 2 divisions, producing 4 haploid (n) daughter cells with half the chromosome count.'
-            ),
-            explain: q('Câu trả lời tốt so sánh rõ 4 tiêu chí: loại tế bào, số lần chia, số tế bào con và bộ NST (2n so với n).', 'A strong answer contrasts all 4 criteria: cell type, divisions, daughter cell count, and ploidy (2n vs n).')
+            model: q('Cả hai đều cho 4 tế bào con. Hai lần nguyên phân thì chép NST hai lần, nên 4 tế bào con đều 2n như tế bào mẹ. Giảm phân chỉ chép một lần. Lần chia đầu tách các cặp tương đồng, lần sau mới tách chromatid chị em, nên 4 tế bào con chỉ còn n và mang tổ hợp NST khác nhau.',
+              'Both give 4 daughter cells. Two mitoses copy the chromosomes twice, so all 4 cells are 2n like the mother cell. Meiosis copies only once. The first division parts homologous pairs and only the second splits sister chromatids, so the 4 cells have n and carry different mixes.'),
+            explain: q('Câu trả lời tốt nêu được số lần chép NST, cái gì rời nhau ở lần chia đầu, và bộ NST của tế bào con.', 'A good answer gives the number of copyings, what parts in the first division, and the set in the daughter cells.')
           }
         ]
       },

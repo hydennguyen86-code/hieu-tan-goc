@@ -1,10 +1,9 @@
-/* [Opus] m9-square-roots widgets: "square-stretch" (hình vuông co giãn).
- *   area    : press +/− to set the area S (0..50). A square of area S stands on a number line, drawn to scale on a unit grid:
- *             its side ends exactly at √S on the line. Perfect squares give a whole side; otherwise the two neighbouring
- *             perfect squares k² < S < (k + 1)² are drawn as dashed outlines, so k < √S < k + 1.
- *   abs     : choose A (−8..8): A² and √(A²) = |A|, shown as the distance from A to 0 on a number line.
- *   formula : choose a, b among 0, 1, 4, 9, 16, 25, 36 and compare √(a + b) with √a + √b, as lengths at the same scale.
- * Pure model: KL.widgets['m9-square-roots/square-stretch'].model (no DOM, unit-testable).
+/* [Opus] m9-square-roots widget "square-stretch": four guessing games, the result shows only after the guess.
+ *   side  : the side of a square of area S; the square then stands on a number line, on a unit grid, between its neighbours k² and (k + 1)².
+ *   count : the numbers x with x² = a; then the graph of y = x² is cut by the line y = a.
+ *   abs   : √(A²) for a given A; then the distance from A to 0 on a number line.
+ *   sum   : √(a + b); then the three squares of area a, b and a + b at one scale.
+ * Only the first guess of a question counts. Pure functions: KL.widgets['m9-square-roots/square-stretch'].model.
  */
 (function (root) {
   'use strict';
@@ -82,228 +81,204 @@
     clamp: function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   };
 
-  function squareStretch(host, ctx) {
-    var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
-    var INK = '#1e293b', MUTED = '#64748b', BLUE = '#1d4ed8', ORANGE = '#c2410c', GREEN = '#15803d', PURPLE = '#6d28d9', RED = '#dc2626';
-    var st = { mode: 'area', S: 7, A: -5, a: 9, b: 16 };
-    var seen = { perfect: false, other: false, two: false, neg: false, unequal: false };
+  function q(vi, en) { return { vi: vi, en: en == null ? vi : en }; }
 
-    KL.ui.addStyle('m9-square-roots', '.m9r-lab .wk-seg button{min-height:46px;min-width:46px}.m9r-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.6rem;align-items:flex-end}' +
-      '.m9r-lab [hidden]{display:none}.m9r-big{font-size:1.1rem}.m9r-lab .wk-readout{flex-direction:column;align-items:flex-start}');
-    var wrap = h('div.m9r-lab');
-    host.appendChild(wrap);
-    function same(s) { return { vi: s, en: s }; }
-    function both(x, places) { return { vi: formatVi(x, places), en: formatEn(x, places) }; }
-
-    /* a row of toggle buttons */
-    function seg(label, options, get, set, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role });
-      function draw() {
-        KL.ui.clear(box);
-        options.forEach(function (o) {
-          box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value),
-            onclick: function () { set(o.value); redraw(); } }, bi(o.label)));
-        });
-      }
-      draw();
-      var g = h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
-      g.redraw = draw;
-      return g;
-    }
-    /* a row of step buttons (−5, −1, +1, +5) */
-    function steps(label, list, apply, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role });
-      list.forEach(function (d) {
-        box.appendChild(h('button', { type: 'button', 'data-step': String(d), 'aria-label': (d > 0 ? '+' : MINUS) + Math.abs(d),
-          onclick: function () { apply(d); redraw(); } }, bi(same((d > 0 ? '+' : MINUS) + Math.abs(d)))));
-      });
-      return h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
-    }
-
-    var modeSeg = seg({ vi: 'Chế độ', en: 'Mode' }, [
-      { value: 'area', label: { vi: 'Hình vuông', en: 'Square' } },
-      { value: 'abs', label: same('√(A²)') },
-      { value: 'formula', label: { vi: 'Thử công thức', en: 'Test a formula' } }
-    ], function () { return st.mode; }, function (v) { st.mode = v; }, 'mode');
-    wrap.appendChild(h('div.wk-controls', null, [modeSeg]));
-
-    var svg = S.create(340, 340, { alt: { vi: 'Hình vẽ đúng tỉ lệ trên lưới ô vuông đơn vị và trục số', en: 'A picture drawn to scale on a grid of unit squares and a number line' }, maxWidth: 460 });
-    wrap.appendChild(svg);
-
-    var rowArea = h('div.m9r-row', null, [steps({ vi: 'Diện tích S (từ 0 đến 50)', en: 'Area S (0 to 50)' }, [-5, -1, 1, 5],
-      function (d) { st.S = model.clamp(st.S + d, model.MIN, model.MAX); }, 'area-steps')]);
-    var rowAbs = h('div.m9r-row', null, [steps({ vi: 'Số A (từ −8 đến 8)', en: 'Number A (−8 to 8)' }, [-1, 1],
-      function (d) { st.A = model.clamp(st.A + d, model.A_MIN, model.A_MAX); }, 'a-steps')]);
-    var segA = seg(same('a ='), model.SQUARES.map(function (n) { return { value: n, label: same(String(n)) }; }), function () { return st.a; }, function (v) { st.a = v; }, 'a');
-    var segB = seg(same('b ='), model.SQUARES.map(function (n) { return { value: n, label: same(String(n)) }; }), function () { return st.b; }, function (v) { st.b = v; }, 'b');
-    var rowFormula = h('div.m9r-row', null, [segA, segB]);
-    wrap.appendChild(rowArea); wrap.appendChild(rowAbs); wrap.appendChild(rowFormula);
-
-    var out = h('div.wk-readout', { 'data-role': 'out' });
-    var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-    wrap.appendChild(out); wrap.appendChild(msg);
-
-    function values(list) { KL.ui.clear(out); list.forEach(function (v) { out.appendChild(bi(v, 'span', 'wk-value m9r-big')); }); }
-    function say(m) { KL.ui.clear(msg).appendChild(bi(m)); }
-    function text(x, y, s, fill, size, anchor, role) {
-      svg.appendChild(el('text', { x: x, y: y, 'text-anchor': anchor || 'middle', 'font-size': size || 18, 'font-weight': 800, fill: fill || INK,
-        stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round', text: s, 'data-role': role || null }));
-    }
-    function line(x1, y1, x2, y2, stroke, w, dash) {
-      svg.appendChild(el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: stroke, 'stroke-width': w || 2, 'stroke-dasharray': dash || null, 'stroke-linecap': 'round' }));
-    }
-    function r2(v) { return Math.round(v * 100) / 100; }
-    function sq(n) { return n + '²'; }
-
-    /* ---------- area mode: square of area S on a number line, u px per unit in both directions ---------- */
-    function drawArea() {
-      var U = 34, X0 = 34, BASE = 286, N = 8, info = model.areaInfo(st.S), s = info.side, k = info.bounds[0];
-      svg.setAttribute('viewBox', '0 0 340 340');
-      /* unit grid 8 × 8 */
-      for (var i = 0; i <= N; i++) {
-        line(X0 + i * U, BASE - N * U, X0 + i * U, BASE, '#e2e8f0', 1);
-        line(X0, BASE - i * U, X0 + N * U, BASE - i * U, '#e2e8f0', 1);
-      }
-      /* the square of area S */
-      if (s > 0) {
-        svg.appendChild(el('rect', { x: X0, y: r2(BASE - s * U), width: r2(s * U), height: r2(s * U), fill: '#ddd6fe', 'fill-opacity': 0.85,
-          stroke: PURPLE, 'stroke-width': 3, 'data-role': 'square', 'data-side': r2(s) }));
-        if (info.exact) {
-          for (var c = 1; c < s; c++) {
-            line(X0 + c * U, BASE - s * U, X0 + c * U, BASE, PURPLE, 1, null);
-            line(X0, BASE - c * U, X0 + s * U, BASE - c * U, PURPLE, 1, null);
+  /** First tries of a group of cases. A miss locks the case until a NEW case is right the first time;
+   *  when every case left is locked, all of them open again. */
+  function marks(ids) {
+    var ok = {}, lock = {};
+    return {
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
           }
         }
-        if (s * U >= 40) {
-          /* not a perfect square: keep the label inside the dashed square k² (or above the square when k² is too small), never across its edge */
-          var lw = info.exact ? s * U : k * U;
-          if (info.exact || lw >= 56) text(X0 + lw / 2, BASE - lw / 2 + 7, 'S = ' + st.S, PURPLE, 20, 'middle', 'area-label');
-          else text(X0 + s * U / 2, BASE - s * U - 10, 'S = ' + st.S, PURPLE, 20, 'middle', 'area-label');
-        }
+        return out;
       }
-      /* the neighbouring perfect squares (dashed) when S is not a perfect square */
-      if (!info.exact) {
-        [k + 1, k].forEach(function (m, j) {
-          if (m <= 0) return;
-          svg.appendChild(el('rect', { x: X0, y: BASE - m * U, width: m * U, height: m * U, fill: 'none', stroke: j ? BLUE : ORANGE,
-            'stroke-width': 2.5, 'stroke-dasharray': '7 5', 'data-role': j ? 'low-square' : 'high-square', 'data-side': m }));
+    };
+  }
+
+  function between(k) { return q('Giữa ' + k + ' và ' + (k + 1), 'Between ' + k + ' and ' + (k + 1)); }
+  function just(n) { return q('Bằng ' + n, 'Exactly ' + n); }
+  function only(s) { return q('Chỉ ' + s, 'Only ' + s); }
+  function pair(s, en) { return q(s + ' và ' + MINUS + s, (en || s) + ' and ' + MINUS + (en || s)); }
+  var NONE = q('Không có số nào', 'No number');
+
+  var SIDE = [
+    { id: 'a12', S: 12, options: [just(6), between(4), between(3), just(3)], answer: 2, why: q('3² = 9 còn 4² = 16, mà 9 < 12 < 16.', '3² = 9 and 4² = 16, and 9 < 12 < 16.') },
+    { id: 'a25', S: 25, options: [just(5), between(12), between(5), between(4)], answer: 0, why: q('5² = 25 nên cạnh đúng bằng 5.', '5² = 25, so the side is exactly 5.') },
+    { id: 'a18', S: 18, options: [just(4), just(9), between(3), between(4)], answer: 3, why: q('4² = 16 còn 5² = 25, mà 16 < 18 < 25.', '4² = 16 and 5² = 25, and 16 < 18 < 25.') },
+    { id: 'a60', S: 60, options: [just(30), between(7), between(5), between(8)], answer: 1, why: q('7² = 49 còn 8² = 64, mà 49 < 60 < 64.', '7² = 49 and 8² = 64, and 49 < 60 < 64.') }
+  ];
+  var COUNT = [
+    { id: 'c1', a: 1, options: [only('1'), pair('1'), pair('0,5', '0.5'), NONE], answer: 1, why: q('1² = 1, mà (−1)² cũng bằng 1.', '1² = 1, and (−1)² is 1 too.') },
+    { id: 'c-4', a: -4, options: [only(MINUS + '2'), pair('2'), only('2'), NONE], answer: 3, why: q('Bình phương nào cũng từ 0 trở lên, nên không số nào cho −4.', 'Every square is 0 or more, so no number gives −4.') },
+    { id: 'c0', a: 0, options: [only('0'), NONE, q('0 và 1', '0 and 1'), q('Mọi số', 'Every number')], answer: 0, why: q('0² = 0. Số khác 0 thì bình phương lớn hơn 0.', '0² = 0. Any other number has a square above 0.') },
+    { id: 'c6', a: 6, options: [only('√6'), pair('3'), pair('√6'), NONE], answer: 2, why: q('√6 và −√6 đều có bình phương bằng 6. Còn 3² = 9.', '√6 and −√6 both have the square 6. But 3² = 9.') }
+  ];
+  var ABS = [
+    { id: 'm3', A: -3, options: [q(MINUS + '3'), q('9'), pair('3'), q('3')], answer: 3, why: q('(−3)² = 9 và √9 = 3.', '(−3)² = 9 and √9 = 3.') },
+    { id: 'p6', A: 6, options: [q('6'), q(MINUS + '6'), q('36'), pair('6')], answer: 0, why: q('6² = 36 và √36 = 6.', '6² = 36 and √36 = 6.') },
+    { id: 'm8', A: -8, options: [q('64'), q(MINUS + '8'), q('8'), pair('8')], answer: 2, why: q('(−8)² = 64 và √64 = 8.', '(−8)² = 64 and √64 = 8.') },
+    { id: 'm25', A: -2.5, options: [q(MINUS + '2,5', MINUS + '2.5'), q('2,5', '2.5'), q('6,25', '6.25'), pair('2,5', '2.5')], answer: 1, why: q('(−2,5)² = 6,25 và √6,25 = 2,5.', '(−2.5)² = 6.25 and √6.25 = 2.5.') }
+  ];
+  var SUM = [
+    { id: 's36', a: 36, b: 64, options: [q('14'), q('10'), q('50'), q('100')], answer: 1, why: q('36 + 64 = 100 và √100 = 10. Cộng hai cạnh lại thì được 14.', '36 + 64 = 100 and √100 = 10. Adding the two sides gives 14.') },
+    { id: 's144', a: 144, b: 25, options: [q('17'), q('169'), q('84,5', '84.5'), q('13')], answer: 3, why: q('144 + 25 = 169 và √169 = 13. Cộng hai cạnh lại thì được 17.', '144 + 25 = 169 and √169 = 13. Adding the two sides gives 17.') },
+    { id: 's4', a: 4, b: 5, options: [q('2 + √5'), q('4,5', '4.5'), q('3'), q('9')], answer: 2, why: q('4 + 5 = 9 và √9 = 3. Còn 2 + √5 ≈ 4,24.', '4 + 5 = 9 and √9 = 3. But 2 + √5 ≈ 4.24.') },
+    { id: 's0', a: 0, b: 64, options: [q('8'), q('64'), q('32'), q('0')], answer: 0, why: q('0 + 64 = 64 và √64 = 8. Ở đây cộng hai cạnh cũng ra 8, chỉ vì có số 0.', '0 + 64 = 64 and √64 = 8. Adding the sides gives 8 here too, only because one number is 0.') }
+  ];
+  function show(v, sep) { return fmt(v, null, sep); }
+  var GAMES = [
+    { id: 'side', task: 'perfect', name: q('Tìm cạnh', 'Find the side'), cases: SIDE, H: 316,
+      ask: function (c) { return q('Hình vuông có diện tích ' + c.S + '. Cạnh dài bao nhiêu?', 'A square has area ' + c.S + '. How long is its side?'); } },
+    { id: 'count', task: 'two', name: q('Tìm x', 'Find x'), cases: COUNT, H: 300,
+      ask: function (c) { return q('Những số nào có bình phương bằng ' + show(c.a, ',') + '?', 'Which numbers have the square ' + show(c.a, '.') + '?'); } },
+    { id: 'abs', task: 'abs-neg', name: q('Căn của A²', 'Root of A²'), cases: ABS, H: 200,
+      ask: function (c) { return q('A = ' + show(c.A, ',') + '. Con đoán √(A²) bằng bao nhiêu?', 'A = ' + show(c.A, '.') + '. What is √(A²)?'); } },
+    { id: 'sum', task: 'formula', name: q('Căn của tổng', 'Root of a sum'), cases: SUM, H: 230,
+      ask: function (c) { return q('√(' + c.a + ' + ' + c.b + ') bằng bao nhiêu?', 'What is √(' + c.a + ' + ' + c.b + ')?'); } }
+  ];
+  var NEED = 3;
+  model.marks = marks; model.GAMES = GAMES; model.NEED = NEED;
+
+  /* ---------- pictures, as SVG strings ---------- */
+  var INK = '#1e293b', MUTED = '#475569', BLUE = '#1d4ed8', ORANGE = '#c2410c', GREEN = '#15803d', PURPLE = '#6d28d9';
+  function r2(v) { return Math.round(v * 100) / 100; }
+  function text(x, y, vi, en, fill) { return KL.svg.t(r2(x), r2(y), vi, en, { size: 22, weight: 800, fill: fill || INK }); }
+  function same(x, y, s, fill) { return text(x, y, s, s, fill); }
+  function line(x1, y1, x2, y2, stroke, w, dash) {
+    return '<line x1="' + r2(x1) + '" y1="' + r2(y1) + '" x2="' + r2(x2) + '" y2="' + r2(y2) + '" stroke="' + stroke + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="7 5"' : '') + '/>';
+  }
+  function box(cls, x, base, w, fill, stroke, dash) {
+    return '<rect class="' + cls + '" x="' + r2(x) + '" y="' + r2(base - w) + '" width="' + r2(w) + '" height="' + r2(w) + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3"' + (dash ? ' stroke-dasharray="7 5"' : '') + '/>';
+  }
+  function dot(cls, x, y, fill) { return '<circle class="' + cls + '" cx="' + r2(x) + '" cy="' + r2(y) + '" r="7" fill="' + fill + '" stroke="#ffffff" stroke-width="2"/>'; }
+  function axis(x1, x2, y) { return line(x1, y, x2, y, INK, 3) + '<path d="M' + (x2 + 8) + ',' + y + ' l-10,-6 v12 z" fill="' + INK + '"/>'; }
+
+  var DRAW = {
+    side: function (c, open) {
+      if (!open) return box('blank', 120, 230, 160, '#ddd6fe', PURPLE, true) + same(200, 158, 'S = ' + c.S, PURPLE) + same(200, 266, '?', PURPLE);
+      var i = areaInfo(c.S), k = i.bounds[0], top = i.exact ? k : k + 1, U = 200 / top, X = 40, Y = 248, s = '', t;
+      for (t = 0; t <= top; t++) s += line(X + t * U, Y - 200, X + t * U, Y, '#cbd5e1', 1) + line(X, Y - t * U, X + 200, Y - t * U, '#cbd5e1', 1);
+      s = box('square', X, Y, i.side * U, '#ddd6fe', PURPLE) + s;
+      if (!i.exact) s += box('high', X, Y, (k + 1) * U, 'none', ORANGE, true) + box('low', X, Y, k * U, 'none', BLUE, true);
+      s += axis(X - 8, X + 200 + 2 * U, Y);
+      for (t = 0; t <= top + 1; t++) s += line(X + t * U, Y - 7, X + t * U, Y + 7, INK, 2.5) + same(X + t * U, Y + 28, String(t), !i.exact && t === k ? BLUE : !i.exact && t === k + 1 ? ORANGE : MUTED);
+      return s + dot('root', X + i.side * U, Y, GREEN) + same(X + i.side * U, Y + 56, '√' + c.S, GREEN) + same(200, 30, i.exact ? k + ' · ' + k + ' = ' + c.S : i.low + ' < ' + c.S + ' < ' + i.high, PURPLE);
+    },
+    count: function (c, open) {
+      if (!open) return '<rect class="blank" x="90" y="90" width="220" height="110" rx="14" fill="#ffffff" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="7 5"/>' + same(200, 136, 'x² = ' + show(c.a, ','), PURPLE) + same(200, 178, 'x = ?', INK);
+      var X = 200, Y = 190, U = 42, V = 22, d = '', n, y = Y - c.a * V;
+      for (n = 0; n <= 60; n++) { var x = -2.6 + 5.2 * n / 60; d += (n ? ' L' : 'M') + r2(X + x * U) + ',' + r2(Y - x * x * V); }
+      var s = line(X, 24, X, Y, '#94a3b8', 2) + axis(40, 362, Y) + '<path class="curve" d="' + d + '" fill="none" stroke="' + PURPLE + '" stroke-width="3.5"/>' +
+        '<line class="level" x1="40" y1="' + y + '" x2="360" y2="' + y + '" stroke="' + ORANGE + '" stroke-width="3" stroke-dasharray="7 5"/>' + same(352, y - 11, 'a = ' + show(c.a, ','), ORANGE);
+      roots(c.a).forEach(function (v) {
+        var w = isPerfectSquare(c.a) ? show(v, ',') : (v < 0 ? MINUS : '') + '√' + c.a;
+        s += (c.a ? line(X + v * U, y, X + v * U, Y, GREEN, 2, true) : '') + dot('hit', X + v * U, y, GREEN) + same(X + v * U, Y + 30, w, GREEN);
+      });
+      return s;
+    },
+    abs: function (c, open) {
+      var X = 200, Y = 120, U = 19, r = Math.abs(c.A), s = axis(22, 374, Y), t;
+      for (t = -9; t <= 9; t++) s += line(X + t * U, Y - (t ? 5 : 9), X + t * U, Y + (t ? 5 : 9), INK, 2);
+      s += dot('point', X + c.A * U, Y, c.A < 0 ? ORANGE : BLUE) + text(X + c.A * U, Y + 34, show(c.A, ','), show(c.A, '.'), c.A < 0 ? ORANGE : BLUE) + same(X, Y + 34, '0', MUTED);
+      if (!open) return s + '<rect class="blank" x="110" y="18" width="180" height="50" rx="12" fill="#ffffff" stroke="' + PURPLE + '" stroke-width="3" stroke-dasharray="7 5"/>' + same(200, 51, '√(A²) = ?', PURPLE);
+      if (c.A < 0) s += dot('image', X + r * U, Y, GREEN) + text(X + r * U, Y + 34, show(r, ','), show(r, '.'), GREEN);
+      return s + '<path class="reach" d="M' + r2(X + c.A * U) + ',76 V96 M' + X + ',76 V96 M' + r2(X + c.A * U) + ',86 H' + X + '" fill="none" stroke="' + GREEN + '" stroke-width="4"/>' + same(200, 44, '√(A²) = |A|', PURPLE);
+    },
+    sum: function (c, open) {
+      var ra = Math.sqrt(c.a), rb = Math.sqrt(c.b), rs = Math.sqrt(c.a + c.b), U = Math.min(45, 330 / (ra + rb + rs), 150 / rs), X = 20, Y = 190, G = X + (ra + rb) * U + 24;
+      function side(n) { return isPerfectSquare(n) ? String(isqrt(n)) : '√' + n; }
+      var s = same(200, 28, '√(' + c.a + ' + ' + c.b + ')' + (open ? ' = ' + rs : ' = ?'), PURPLE);
+      if (ra) s += box('sq-a', X, Y, ra * U, '#bfdbfe', BLUE) + same(X + ra * U / 2, Y - ra * U / 2 + 8, String(c.a), BLUE);
+      s += box('sq-b', X + ra * U, Y, rb * U, '#fed7aa', ORANGE) + same(X + (ra + rb / 2) * U, Y - rb * U / 2 + 8, String(c.b), ORANGE);
+      if (!open) return s + box('blank', G, Y, 80, 'none', '#64748b', true) + same(G + 40, Y - 32, '?', MUTED);
+      return s + box('sq-sum', G, Y, rs * U, '#bbf7d0', GREEN) + same(G + rs * U / 2, Y - rs * U / 2 + 8, String(c.a + c.b), GREEN) + same(G + rs * U / 2, Y + 28, String(rs), GREEN) +
+        same(X + (ra + rb) * U / 2, Y + 28, side(c.a) + ' + ' + side(c.b) + (isPerfectSquare(c.b) ? ' = ' + (ra + rb) : ' > ' + rs), INK);
+    }
+  };
+
+  var AGAIN = q(' Con đoán đúng một câu mới rồi hãy quay lại câu này.', ' Get a new one right, then come back to this one.');
+  var REOPEN = q(' Các câu còn lại đã mở lại, con bấm số câu để thử tiếp.', ' The remaining ones are open again. Press a number to go on.');
+  var FREED = q(' Câu đoán sai lúc trước đã mở lại.', ' The ones you missed are open again.');
+  function join(a, b) { return b ? q(a.vi + b.vi, a.en + b.en) : a; }
+
+  function squareStretch(host, ctx) {
+    var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear;
+    KL.ui.addStyle('m9-square-roots', '.m9r .kl-svg{max-width:460px;display:block;margin:.6rem auto}.m9r .wk-seg{flex-wrap:wrap}.m9r .wk-seg button{min-height:46px;min-width:48px}.m9r .wk-group{margin-top:.6rem}');
+    var st = { game: 0, at: [0, 0, 0, 0], shown: [null, null, null, null] };   // shown: { id, pick, right, res } while a result is on screen
+    var book = GAMES.map(function (g) { return marks(g.cases.map(function (c) { return c.id; })); });
+    function now() { return GAMES[st.game].cases[st.at[st.game]]; }
+    var wrap = h('div.m9r'), redraw = [];
+    host.appendChild(wrap);
+
+    /** A labelled group of buttons, made once; look(value) is read again after each press. */
+    function seg(role, label, values, look, press) {
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v), key = o.label.vi + '|' + o.label.en;
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== key) { clear(b.el).appendChild(bi(o.label)); b.was = key; }
         });
-      }
-      /* number line along the bottom side */
-      line(X0 - 8, BASE, X0 + N * U + 14, BASE, INK, 3);
-      svg.appendChild(el('path', { d: 'M' + (X0 + N * U + 18) + ',' + BASE + ' l-10,-6 l0,12 z', fill: INK }));
-      for (var t = 0; t <= N; t++) {
-        line(X0 + t * U, BASE - 7, X0 + t * U, BASE + 7, INK, 2.5);
-        text(X0 + t * U, BASE + 26, String(t), (!info.exact && (t === k || t === k + 1)) ? (t === k ? BLUE : ORANGE) : MUTED, 17, 'middle');
-      }
-      /* the point √S on the line */
-      svg.appendChild(el('circle', { cx: r2(X0 + s * U), cy: BASE, r: 7, fill: GREEN, stroke: '#fff', 'stroke-width': 2, 'data-role': 'root-point', 'data-x': r2(s) }));
-      text(r2(X0 + s * U), BASE + 48, '√' + st.S, GREEN, 18, 'middle', 'root-label');
-
-      var A = both(info.approx, 2);
-      var sideLine = info.exact ? same('√' + st.S + ' = ' + info.approx) : { vi: '√' + st.S + ' ≈ ' + A.vi, en: '√' + st.S + ' ≈ ' + A.en };
-      var lines = [{ vi: 'Diện tích S = ' + st.S + ', cạnh = ' + sideLine.vi, en: 'Area S = ' + st.S + ', side = ' + sideLine.en }];
-      if (!info.exact) lines.push(same(info.low + ' < ' + st.S + ' < ' + info.high + '  ⇒  ' + k + ' < √' + st.S + ' < ' + (k + 1)));
-      if (st.S === 0) lines.push({ vi: 'Số 0 chỉ có một căn bậc hai là 0.', en: '0 has only one square root: 0.' });
-      else lines.push(info.exact
-        ? { vi: 'Căn bậc hai của ' + st.S + ': ' + info.approx + ' và ' + MINUS + info.approx, en: 'Square roots of ' + st.S + ': ' + info.approx + ' and ' + MINUS + info.approx }
-        : { vi: 'Căn bậc hai của ' + st.S + ': √' + st.S + ' và ' + MINUS + '√' + st.S, en: 'Square roots of ' + st.S + ': √' + st.S + ' and ' + MINUS + '√' + st.S });
-      values(lines);
-      if (info.exact && st.S > 0) say({ vi: st.S + ' là số chính phương (' + sq(info.approx) + ' = ' + st.S + '), nên cạnh là số nguyên ' + info.approx + '. Đếm thử số ô trong hình vuông tím nhé.',
-        en: st.S + ' is a perfect square (' + sq(info.approx) + ' = ' + st.S + '), so the side is the whole number ' + info.approx + '. Count the cells in the purple square.' });
-      else if (st.S === 0) say({ vi: 'Diện tích bằng 0 thì cạnh bằng 0, hình vuông co lại thành một điểm.', en: 'Area 0 means side 0: the square shrinks to a point.' });
-      else {
-        var sqA = both(info.approx * info.approx, 4);
-        say({ vi: st.S + ' nằm giữa hai số chính phương ' + info.low + ' và ' + info.high + ', nên cạnh nằm giữa ' + k + ' và ' + (k + 1) + '. Số ' + A.vi + ' chỉ là gần đúng: ' + A.vi + '² = ' + sqA.vi + ', chưa đúng bằng ' + st.S + '.',
-          en: st.S + ' lies between the perfect squares ' + info.low + ' and ' + info.high + ', so the side is between ' + k + ' and ' + (k + 1) + '. ' + A.en + ' is only approximate: ' + A.en + '² = ' + sqA.en + ', not exactly ' + st.S + '.' });
-      }
-      if (info.exact && st.S > 0) seen.perfect = true;
-      if (!info.exact) seen.other = true;
-      if (st.S === 2) seen.two = true;
-      if (seen.perfect && seen.other) ctx.done('perfect');
-      if (seen.two) ctx.done('two');
+      });
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(label)]), h('div.wk-seg', { role: 'group', 'data-role': role }, btns.map(function (b) { return b.el; }))]);
     }
+    var pic = KL.svg.create(400, 316, { alt: q('Hình của câu đang chọn; đoán xong mới hiện kết quả', 'The picture of this question; the result shows after the guess') });
+    pic.setAttribute('data-role', 'picture');
+    var say = h('div.wk-readout', { 'data-role': 'ask' }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
 
-    /* ---------- abs mode: A, A², √(A²) = |A| on a number line from −8 to 8 ---------- */
-    function drawAbs() {
-      var U = 19, X0 = 18, Y = 150, A = st.A, r = model.absSqrtSq(A);
-      function px(v) { return X0 + (v + 8) * U; }
-      svg.setAttribute('viewBox', '0 0 340 225');
-      line(X0 - 8, Y, px(8) + 12, Y, INK, 3);
-      svg.appendChild(el('path', { d: 'M' + (px(8) + 16) + ',' + Y + ' l-10,-6 l0,12 z', fill: INK }));
-      for (var t = -8; t <= 8; t++) {
-        line(px(t), Y - (t % 2 ? 4 : 7), px(t), Y + (t % 2 ? 4 : 7), INK, 2);
-        if (t % 2 === 0) text(px(t), Y + 28, (t < 0 ? MINUS : '') + Math.abs(t), MUTED, 16);
-      }
-      /* distance from 0 to A, drawn above the line */
-      if (A !== 0) {
-        var yb = Y - 34;
-        line(px(Math.min(0, A)), yb, px(Math.max(0, A)), yb, GREEN, 4);
-        line(px(0), yb - 8, px(0), yb + 8, GREEN, 3); line(px(A), yb - 8, px(A), yb + 8, GREEN, 3);
-        text((px(0) + px(A)) / 2, yb - 12, String(r), GREEN, 18, 'middle', 'distance');
-      }
-      svg.appendChild(el('circle', { cx: px(A), cy: Y, r: 8, fill: A < 0 ? ORANGE : BLUE, stroke: '#fff', 'stroke-width': 2, 'data-role': 'a-point', 'data-x': A }));
-      if (A < 0) svg.appendChild(el('circle', { cx: px(r), cy: Y, r: 8, fill: GREEN, stroke: '#fff', 'stroke-width': 2, 'data-role': 'abs-point', 'data-x': r }));
-      text(px(A), Y + 56, 'A', A < 0 ? ORANGE : BLUE, 18);
-      if (A < 0) text(px(r), Y + 56, '|A|', GREEN, 18);
-      text(170, 46, '√(A²) = |A|', PURPLE, 24, 'middle');
+    wrap.appendChild(seg('mode', q('Con chọn trò nào?', 'Which game?'), [0, 1, 2, 3], function (i) { return { pressed: st.game === i, label: GAMES[i].name }; }, function (i) { st.game = i; }));
+    wrap.appendChild(seg('case', q('Câu số', 'Question'), [0, 1, 2, 3], function (i) {
+      var b = book[st.game], id = GAMES[st.game].cases[i].id, m = b.ok[id] ? 'ok' : b.lock[id] ? 'lock' : '';
+      return { pressed: st.at[st.game] === i, mark: m, label: q(String(i + 1) + (m === 'ok' ? ' ✓' : m ? ' ✗' : '')) };
+    }, function (i) {
+      var g = st.game, id = GAMES[g].cases[i].id;
+      st.at[g] = i;
+      st.shown[g] = book[g].ok[id] || book[g].lock[id] ? { id: id, old: true } : null;
+    }));
+    wrap.appendChild(say);
+    wrap.appendChild(pic);
+    wrap.appendChild(seg('pick', q('Con đoán', 'Your guess'), [0, 1, 2, 3], function (i) {
+      var s = st.shown[st.game];
+      return { pressed: !!s && s.pick === i, label: now().options[i] };
+    }, function (i) {
+      var g = st.game, c = now();
+      if (st.shown[g]) { st.shown[g].late = true; return; }   // a result is on screen: choose a question first
+      var right = i === c.answer;
+      st.shown[g] = { id: c.id, pick: i, right: right, res: book[g].guess(c.id, right) };
+      if (book[g].count() >= NEED) ctx.done(GAMES[g].task);
+    }));
+    wrap.appendChild(msg);
 
-      var a = (A < 0 ? MINUS : '') + Math.abs(A), aPar = A < 0 ? '(' + a + ')' : a;
-      values([
-        same('A = ' + a + ',  A² = ' + aPar + '² = ' + A * A),
-        same('√(A²) = √' + A * A + ' = ' + r + ' = |' + a + '|')
-      ]);
-      if (A < 0) say({ vi: 'A âm, nhưng A² = ' + A * A + ' vẫn dương, và √' + A * A + ' là số không âm. Vì thế √(A²) = ' + r + ', bằng −A, chứ không bằng A.',
-        en: 'A is negative, but A² = ' + A * A + ' is positive, and √' + A * A + ' is never negative. So √(A²) = ' + r + ', which is −A, not A.' });
-      else if (A === 0) say({ vi: 'A = 0 thì A² = 0 và √0 = 0.', en: 'A = 0 gives A² = 0 and √0 = 0.' });
-      else say({ vi: 'A dương thì √(A²) = A. Bây giờ con bấm − để thử một số âm xem.', en: 'For a positive A, √(A²) = A. Now press − to try a negative number.' });
-      if (A < 0) { seen.neg = true; ctx.done('abs-neg'); }
+    function note() {
+      var g = st.game, s = st.shown[g], n = book[g].count(), c = now();
+      if (!s) return q('Con đoán trước, hình kết quả hiện sau. Đã đúng ' + n + ' trên ' + NEED + ' câu cần có.', 'Guess first, then the result shows. Right so far: ' + n + ' of the ' + NEED + ' you need.');
+      if (s.late) return q('Câu này đã hiện kết quả. Con chọn một câu khác nhé.', 'This one already shows its result. Pick another one.');
+      if (s.old) return book[g].ok[s.id] ? join(q('Câu này con đã đoán đúng. ', 'You got this one right. '), c.why) : join(c.why, AGAIN);
+      return join(join(s.right ? q('Đúng. ', 'Right. ') : q('Chưa đúng. ', 'Not yet. '), c.why), s.right ? (s.res.freed ? FREED : null) : s.res.reopened ? REOPEN : AGAIN);
     }
-
-    /* ---------- formula mode: √a + √b and √(a + b) as lengths at one scale ---------- */
-    function drawFormula() {
-      var a = st.a, b = st.b, ra = Math.sqrt(a), rb = Math.sqrt(b), c = model.sumCheck(a, b), rs = c.left;
-      /* one scale for all three squares, as large as the width allows (at most 30 px per unit) */
-      var U = Math.min(30, Math.floor(280 / (ra + rb + rs || 1))), X0 = 16, BASE = 166;
-      svg.setAttribute('viewBox', '0 0 340 230');
-      var gx = X0 + (ra + rb) * U + 24;     /* the right group starts after the left one */
-      if (ra > 0) svg.appendChild(el('rect', { x: X0, y: BASE - ra * U, width: ra * U, height: ra * U, fill: '#bfdbfe', stroke: BLUE, 'stroke-width': 2.5, 'data-role': 'sq-a', 'data-side': ra }));
-      if (rb > 0) svg.appendChild(el('rect', { x: r2(X0 + ra * U), y: BASE - rb * U, width: rb * U, height: rb * U, fill: '#fed7aa', stroke: ORANGE, 'stroke-width': 2.5, 'data-role': 'sq-b', 'data-side': rb }));
-      if (rs > 0) svg.appendChild(el('rect', { x: r2(gx), y: r2(BASE - rs * U), width: r2(rs * U), height: r2(rs * U), fill: '#bbf7d0', stroke: GREEN, 'stroke-width': 2.5, 'data-role': 'sq-sum', 'data-side': r2(rs) }));
-      if (ra * U >= 30) text(X0 + ra * U / 2, BASE - ra * U / 2 + 6, String(a), BLUE, 17);
-      if (rb * U >= 30) text(X0 + ra * U + rb * U / 2, BASE - rb * U / 2 + 6, String(b), ORANGE, 17);
-      if (rs * U >= 30) text(gx + rs * U / 2, BASE - rs * U / 2 + 6, String(a + b), GREEN, 17);
-      /* length bars under the bases */
-      var yb = BASE + 18;
-      if (ra > 0) line(X0 + 2, yb, X0 + ra * U - 2, yb, BLUE, 5);
-      if (rb > 0) line(X0 + ra * U + 2, yb, X0 + (ra + rb) * U - 2, yb, ORANGE, 5);
-      if (rs > 0) line(gx + 2, yb, gx + rs * U - 2, yb, GREEN, 5);
-      var L = both(rs, 2);
-      var left = c.equal || model.isPerfectSquare(a + b) ? same(formatEn(r2(rs))) : { vi: '≈ ' + L.vi, en: '≈ ' + L.en };
-      /* language-neutral labels: a whole number, or √n when the root is not whole (the decimal is in the HTML readout) */
-      if (ra + rb > 0) text(X0 + (ra + rb) * U / 2, yb + 26, String(ra + rb), RED, 18, 'middle', 'sum-length');
-      if (rs > 0) text(gx + rs * U / 2, yb + 26, model.isPerfectSquare(a + b) ? String(rs) : '√' + (a + b), GREEN, 18, 'middle', 'root-length');
-      values([
-        model.isPerfectSquare(a + b) ? same('√(' + a + ' + ' + b + ') = √' + (a + b) + ' = ' + rs) : { vi: '√(' + a + ' + ' + b + ') = √' + (a + b) + ' ' + left.vi, en: '√(' + a + ' + ' + b + ') = √' + (a + b) + ' ' + left.en },
-        same('√' + a + ' + √' + b + ' = ' + ra + ' + ' + rb + ' = ' + (ra + rb)),
-        same(c.equal ? '√(a + b) = √a + √b' : '√(a + b) ≠ √a + √b')
-      ]);
-      say(c.equal
-        ? { vi: 'Hai bên bằng nhau chỉ vì a hoặc b bằng 0. Con chọn hai số đều khác 0 thử xem.', en: 'The two sides are equal only because a or b is 0. Pick two numbers that are not 0.' }
-        : { vi: 'Hình vuông xanh lá có diện tích ' + (a + b) + ', bằng tổng hai hình vuông kia, nhưng cạnh của nó ngắn hơn ' + (ra + rb) + '. Cộng diện tích không phải là cộng cạnh.',
-            en: 'The green square has area ' + (a + b) + ', the two other squares together, but its side is shorter than ' + (ra + rb) + '. Adding areas is not adding sides.' });
-      if (!c.equal) { seen.unequal = true; ctx.done('formula'); }
+    function render() {
+      var g = GAMES[st.game];
+      redraw.forEach(function (f) { f(); });
+      clear(say).appendChild(bi(g.ask(now())));
+      pic.setAttribute('viewBox', '0 0 400 ' + g.H);
+      pic.innerHTML = '<rect width="400" height="' + g.H + '" rx="16" fill="#f8fafc"/>' + DRAW[g.id](now(), !!st.shown[st.game]);
+      clear(msg).appendChild(bi(note()));
     }
-
-    function redraw() {
-      [modeSeg, segA, segB].forEach(function (g) { g.redraw(); });
-      S.clear(svg);
-      rowArea.hidden = st.mode !== 'area'; rowAbs.hidden = st.mode !== 'abs'; rowFormula.hidden = st.mode !== 'formula';
-      if (st.mode === 'area') drawArea();
-      else if (st.mode === 'abs') drawAbs();
-      else drawFormula();
-    }
-    redraw();
+    render();
     return { destroy: function () {} };
   }
   squareStretch.model = model;

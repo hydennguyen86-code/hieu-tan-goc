@@ -1,117 +1,105 @@
+/* Lesson: c9-nonmetals — Phi kim, so với kim loại (Khoa học tự nhiên 9, phần Hoá học).
+ * Sources, read 2026-12-25:
+ * - RSC Periodic Table, periodic-table.rsc.org/element/N/name: sulfur (m.p. 115.21 °C; most of it goes into sulfuric acid; vulcanisation, fungicide; SO₂ is toxic),
+ *   copper (1084.6 °C), iron (1538 °C), iodine (113.7 °C, black shiny solid), bromine (liquid), chlorine (yellow-green poisonous gas, disinfects water, PVC),
+ *   carbon (graphite: pencils, motor brushes; diamond: drilling, electrical insulator; activated charcoal: purification).
+ * - CDC, About Water Disinfection with Chlorine and Chloramine: up to 4 mg/L is considered safe in drinking water. https://www.cdc.gov/drinking-water/about/about-water-disinfection-with-chlorine-and-chloramine.html
+ * - CDC, Chlorine chemical fact sheet: toxic gas; do not mix household cleaners. https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/chlorine.html
+ * - New Jersey Department of Health, Hazard Alert – Mixing Cleaners: bleach with vinegar, lemon juice or toilet bowl cleaners gives off toxic gas. https://www.nj.gov/health/workplacehealthandsafety/occupational-health-surveillance/Hazard_Alert-Mixing-Cleaners.pdf
+ * - ATSDR, Medical Management Guidelines for Sulfur Dioxide: severe irritant of the airways. https://wwwn.cdc.gov/TSP/MMG/MMGDetails.aspx?mmgid=249&toxid=46
+ * - University of Nebraska–Lincoln Extension G1489, Activated Carbon Filtration: adsorption on the pore surface; does not remove bacteria or viruses; filters fill up. https://extensionpubs.unl.edu/publication/g1489/na/html/view
+ * - Wikipedia: Gallium (metal, m.p. 29.76 °C, melts in the hand), Mercury (liquid metal), Ebonite (hard rubber, 25% sulfur or more, once used for battery cases), Graphite (layers slide). */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL, S = KL.svg, T = S.t, card = S.card;
+  var INK = '#0f172a', BLUE = '#1e3a8a', AMBER = '#92400e', GREEN = '#166534', GREY = '#334155';
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
+  function lab(x, y, vi, en, fill, anchor) { return T(x, y, vi, en, { size: 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor) { return lab(x, y, s, s, fill, anchor); }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function dot(x, y, cls, color, r) { return '<circle class="' + cls + '" cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + (r || 5) + '" fill="' + color + '"/>'; }
+  function line(d, color, w) { return '<path d="' + d + '" fill="none" stroke="' + (color || GREY) + '" stroke-width="' + (w || 4) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
 
-  function figHook() {
-    var inner = [
-      '<rect x="14" y="14" width="156" height="184" rx="12" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>',
-      T(92, 42, 'Than chì & Than hoạt tính', 'Graphite & Charcoal', { size: 15, weight: 700, fill: '#0f172a' }),
-      '<rect x="52" y="76" width="80" height="46" rx="8" fill="#334155"/>',
-      T(92, 168, 'Đều là phi kim C', 'Both are carbon', { size: 15, fill: '#475569' }),
-
-      '<rect x="190" y="14" width="156" height="184" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(268, 42, 'Lưu huỳnh & Chlorine', 'Sulfur & Chlorine', { size: 15, weight: 700, fill: '#92400e' }),
-      '<circle cx="246" cy="100" r="22" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/>',
-      '<circle cx="294" cy="100" r="22" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.5"/>',
-      T(268, 168, 'Rắn (S) và khí (Cl₂)', 'Solid (S) & gas (Cl₂)', { size: 15, fill: '#78350f' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  /* outer electrons: one on each side first, the side facing the other atom first, then pairs */
+  function electrons(x, y, r, n, face) {
+    var second = [180, 90, 270, 0], s = '';
+    [0, 180, 90, 270].forEach(function (side, i) {
+      if (i >= n) return;
+      (second.indexOf(side) < n - 4 ? [-13, 13] : [0]).forEach(function (d) { var a = (face + side + d) * Math.PI / 180; s += dot(x + r * Math.cos(a), y + r * Math.sin(a), 'e', '#1d4ed8'); });
+    });
+    return s;
+  }
+  function atom(x, y, el, n, face, metal) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="44" fill="#ffffff" stroke="' + (metal ? '#1d4ed8' : '#b45309') + '" stroke-width="3"/>' + electrons(x, y, 44, n, face) + same(x, y + 8, el);
+  }
+  function lamp(x, y, on) {
+    var s = '<circle cx="' + x + '" cy="' + y + '" r="22" fill="' + (on ? '#fde047' : '#e2e8f0') + '" stroke="#334155" stroke-width="3"/>' + line('M' + (x - 9) + ',' + (y + 6) + ' l5,-13 l4,13 l4,-13 l5,13', GREY, 2.5);
+    for (var i = 0; on && i < 8; i++) { var a = i * Math.PI / 4; s += line('M' + r1(x + 29 * Math.cos(a)) + ',' + r1(y + 29 * Math.sin(a)) + ' L' + r1(x + 40 * Math.cos(a)) + ',' + r1(y + 40 * Math.sin(a)), '#ca8a04', 3.5); }
+    return s;
   }
 
-  function figUses() {
-    var inner = [
-      '<rect x="14" y="14" width="332" height="184" rx="12" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>',
-      T(180, 40, 'Ứng dụng 3 phi kim quan trọng', 'Uses of 3 key non-metals', { size: 15, weight: 700, fill: '#0f172a' }),
-      '<rect x="26" y="64" width="96" height="118" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>',
-      T(74, 96, 'Carbon (C)', 'Carbon (C)', { size: 15, weight: 700, fill: '#1e293b' }),
-      T(74, 144, 'Hấp phụ, bút chì', 'Adsorb, pencils', { size: 15, fill: '#475569' }),
-      '<rect x="132" y="64" width="96" height="118" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>',
-      T(180, 96, 'Lưu huỳnh (S)', 'Sulfur (S)', { size: 15, weight: 700, fill: '#854d0e' }),
-      T(180, 144, 'H₂SO₄, cao su', 'H₂SO₄, rubber', { size: 15, fill: '#a16207' }),
-      '<rect x="238" y="64" width="96" height="118" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>',
-      T(286, 96, 'Chlorine (Cl₂)', 'Chlorine (Cl₂)', { size: 15, weight: 700, fill: '#166534' }),
-      T(286, 144, 'Khử trùng, Javel', 'Disinfect, bleach', { size: 15, fill: '#15803d' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
-  }
+  /* hook: battery, lamp (not lit yet) and a pencil sharpened at both ends, its lead closing the circuit */
+  var picHook = card(line('M60,98 V60 H174 M226,60 H340 V178 H318 M82,178 H60 V138') + line('M36,102 H84 M48,134 H72 M60,102 V98 M60,134 V138', GREY, 5) + line('M96,94 h12 M102,88 v12', '#b91c1c', 3) +
+    '<circle cx="200" cy="60" r="26" fill="#ffffff" stroke="#334155" stroke-width="3"/>' + same(200, 68, '?') +
+    '<rect x="124" y="164" width="152" height="28" fill="#fbbf24" stroke="#92400e" stroke-width="3"/><polygon points="124,164 124,192 90,178" fill="#fde68a" stroke="#92400e" stroke-width="3"/><polygon points="276,164 276,192 310,178" fill="#fde68a" stroke="#92400e" stroke-width="3"/>' +
+    '<polygon points="98,175 98,181 82,178" fill="#0f172a" stroke="#0f172a" stroke-width="5"/><polygon points="302,175 302,181 318,178" fill="#0f172a" stroke="#0f172a" stroke-width="5"/>', 220);
 
-  function figPhysicalDiff() {
-    var inner = [
-      '<rect x="14" y="14" width="156" height="184" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(92, 42, 'Kim loại', 'Metals', { size: 15, weight: 700, fill: '#1e40af' }),
-      T(92, 92, 'Dẫn điện tốt', 'Good conductors', { size: 15, fill: '#1d4ed8' }),
-      T(92, 136, 'Hầu hết rắn (trừ Hg)', 'Mostly solid (not Hg)', { size: 15, fill: '#1d4ed8' }),
-      T(92, 176, 't°nc, D thường cao', 'Higher m.p. & density', { size: 15, fill: '#1d4ed8' }),
+  var picForms = card(
+    '<rect x="28" y="66" width="62" height="24" fill="#fbbf24" stroke="#92400e" stroke-width="3"/><polygon points="90,66 90,90 116,78" fill="#fde68a" stroke="#92400e" stroke-width="3"/><polygon points="108,75 108,81 118,78" fill="#0f172a" stroke="#0f172a" stroke-width="4"/>' + line('M40,112 q14,-12 28,0 q14,12 28,0', '#475569', 4) +
+    '<polygon points="152,68 176,44 224,44 248,68 200,122" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>' + line('M152,68 H248 M184,68 L200,122 L216,68 L200,44 Z', '#0369a1', 2) +
+    '<polygon points="288,118 296,86 326,82 336,100 330,120" fill="#334155" stroke="#0f172a" stroke-width="3"/><polygon points="318,84 326,56 356,58 372,88 344,98" fill="#475569" stroke="#0f172a" stroke-width="3"/><polygon points="338,120 346,98 374,92 380,118" fill="#334155" stroke="#0f172a" stroke-width="3"/>' +
+    lab(70, 160, 'Than chì', 'Graphite') + lab(200, 160, 'Kim cương', 'Diamond') + lab(330, 160, 'Than gỗ', 'Charcoal'), 200);
 
-      '<rect x="190" y="14" width="156" height="184" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(268, 42, 'Phi kim', 'Non-metals', { size: 15, weight: 700, fill: '#92400e' }),
-      T(268, 92, 'Thường không dẫn điện', 'Usually insulators', { size: 15, fill: '#78350f' }),
-      T(268, 136, 'Rắn, lỏng (Br₂), khí', 'Solid, liquid, gas', { size: 15, fill: '#78350f' }),
-      T(268, 176, 't°nc, D thường thấp', 'Lower m.p. & density', { size: 15, fill: '#78350f' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
-  }
+  /* one grain of activated carbon: dye molecules (diamonds in the water, dots on the wall) sit on the walls of its pores */
+  var PORES = [[92, 76, 22], [150, 62, 17], [146, 118, 24], [84, 134, 18], [196, 96, 18], [196, 148, 17]];
+  var picAdsorb = card('<rect x="14" y="14" width="372" height="172" rx="14" fill="#e0f2fe"/><polygon points="50,72 84,34 164,28 222,56 234,120 214,174 128,178 62,164 42,120" fill="#334155" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>' +
+    PORES.map(function (p) { return '<circle class="pore" cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="#e0f2fe"/>' + [20, 110, 200, 290].map(function (d) { var a = (d + p[0]) * Math.PI / 180; return dot(p[0] + (p[2] - 5) * Math.cos(a), p[1] + (p[2] - 5) * Math.sin(a), 'stuck', '#be185d'); }).join(''); }).join('') +
+    [[270, 48], [318, 40], [356, 66], [290, 142], [344, 150]].map(function (p) { return dot(p[0], p[1], 'free', '#be185d'); }).join('') + S.arrow(306, 102, 250, 102, '#be185d', 4) +
+    lab(128, 214, 'Hạt than', 'Carbon grain') + lab(306, 214, 'Chất màu', 'Dye', '#9d174d'), 250);
 
-  function figChemDiff() {
-    var inner = [
-      '<rect x="14" y="14" width="332" height="184" rx="12" fill="#f8fafc" stroke="#4f46e5" stroke-width="2"/>',
-      T(180, 42, 'Khác nhau về tính chất hoá học', 'Chemical differences', { size: 15, weight: 700, fill: '#312e81' }),
-      '<rect x="28" y="66" width="144" height="114" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(100, 96, 'Kim loại: nhường e', 'Metal: loses e⁻', { size: 15, weight: 700, fill: '#1e40af' }),
-      T(100, 142, 'Na⁺ · Oxide base MgO', 'Na⁺ · Basic MgO', { size: 15, fill: '#1d4ed8' }),
-      '<rect x="188" y="66" width="144" height="114" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(260, 96, 'Phi kim: nhận e', 'Non-metal: gains e⁻', { size: 15, weight: 700, fill: '#92400e' }),
-      T(260, 142, 'Cl⁻ · Oxide acid SO₂', 'Cl⁻ · Acidic SO₂', { size: 15, fill: '#78350f' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
-  }
+  function chainLine(y) { var d = 'M20,' + y; for (var x = 40; x <= 380; x += 20) d += ' L' + x + ',' + (y + ((x / 20) % 2 ? 0 : 14)); return line(d, '#0f766e', 5); }
+  var picSulfur = card(chainLine(36) + chainLine(172) + [80, 200, 320].map(function (x) {
+    return line('M' + x + ',50 V61 M' + x + ',101 V109 M' + x + ',149 V186', '#a16207', 5) + [81, 129].map(function (y) { return '<circle class="s" cx="' + x + '" cy="' + y + '" r="20" fill="#fde047" stroke="#a16207" stroke-width="3"/>' + same(x, y + 8, 'S'); }).join('');
+  }).join('') + lab(200, 222, 'Cầu nối lưu huỳnh', 'Sulfur bridges'), 256);
 
-  function figSummaryMap() {
-    var inner = [
-      '<rect x="86" y="12" width="188" height="50" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>',
-      T(180, 34, 'Phi kim vs Kim loại', 'Non-metals vs Metals', { size: 16, weight: 700, fill: '#92400e' }),
-      '<line x1="130" y1="62" x2="88" y2="110" stroke="#475569" stroke-width="2.5"/>',
-      '<line x1="230" y1="62" x2="272" y2="110" stroke="#475569" stroke-width="2.5"/>',
-      '<rect x="14" y="112" width="148" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(88, 142, 'Vật lí', 'Physical', { size: 15, weight: 700, fill: '#1e40af' }),
-      T(88, 174, 'Dẫn điện, thể, t°nc', 'Conduct, state, m.p.', { size: 15, fill: '#1d4ed8' }),
-      '<rect x="198" y="112" width="148" height="86" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>',
-      T(272, 142, 'Hoá học', 'Chemical', { size: 15, weight: 700, fill: '#065f46' }),
-      T(272, 174, 'Ion âm/dương, oxide', 'Ions & oxides', { size: 15, fill: '#047857' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
-  }
+  var picChlorine = card(
+    '<path d="M22,62 H110 Q134,62 134,86 V100 H106 V90 H22 Z" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>' + line('M66,62 V42 M44,40 H88', '#475569', 6) + '<path d="M120,112 C112,126 108,132 108,139 A12,12 0 0 0 132,139 C132,132 128,126 120,112 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="3"/>' +
+    '<path d="M262,150 V84 Q262,70 276,68 V46 H314 V68 Q328,70 328,84 V150 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><rect x="272" y="28" width="46" height="18" rx="4" fill="#1d4ed8"/>' + line('M278,98 H312 M278,114 H312 M278,130 H300', '#1d4ed8', 4) +
+    lab(104, 184, 'Nước máy', 'Tap water') + lab(296, 184, 'Nước Javel', 'Bleach'), 218);
 
-  function figKpCard(bg, st, vi, en) {
-    return '<svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="12" y="12" width="296" height="116" rx="14" fill="' + bg + '" stroke="' + st + '" stroke-width="2.5"/>' +
-      T(160, 62, vi, en, { size: 17, weight: 700, fill: '#0f172a' }) +
-      '</svg>';
-  }
+  /* melting points, 0.125 px for 1 °C */
+  var MELT = [['Fe', 1538, '#1d4ed8', '1 538 °C'], ['Cu', 1085, '#1d4ed8', '1 085 °C'], ['S', 115, '#d97706', '115 °C'], ['I₂', 114, '#d97706', '114 °C']];
+  var picMelt = card(MELT.map(function (m, i) { var y = 22 + i * 40; return same(38, y + 21, m[0]) + '<rect class="melt" x="68" y="' + y + '" width="' + r1(m[1] * 0.125) + '" height="28" fill="' + m[2] + '"/>' + same(68 + r1(m[1] * 0.125) + 10, y + 21, m[3], INK, 'start'); }).join('') +
+    lab(200, 206, 'Nhiệt độ nóng chảy', 'Melting point'), 240);
 
-  function figConnectMetals() {
-    var inner = [
-      '<rect x="14" y="16" width="148" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(88, 48, 'Kim loại (Bài 18)', 'Metals (Lesson 18)', { size: 15, weight: 700, fill: '#1e40af' }),
-      T(88, 112, 'Nhường e → Na⁺, MgO', 'Lose e⁻ → Na⁺, MgO', { size: 15, fill: '#1d4ed8' }),
-      '<line x1="166" y1="97" x2="192" y2="97" stroke="#334155" stroke-width="3"/>',
-      '<polygon points="195,97 185,91 185,103" fill="#334155"/>',
-      '<rect x="198" y="16" width="148" height="162" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(272, 48, 'Phi kim (Bài 21)', 'Non-metals (L21)', { size: 15, weight: 700, fill: '#92400e' }),
-      T(272, 112, 'Nhận e → Cl⁻, SO₂', 'Gain e⁻ → Cl⁻, SO₂', { size: 15, fill: '#78350f' })
-    ];
-    return '<svg viewBox="0 0 360 194" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
-  }
+  function jar(x, inside) { return inside + '<path d="M' + (x - 44) + ',34 V126 Q' + (x - 44) + ',140 ' + (x - 30) + ',140 H' + (x + 30) + ' Q' + (x + 44) + ',140 ' + (x + 44) + ',126 V34" fill="none" stroke="#475569" stroke-width="4"/>'; }
+  var picStates = card(
+    jar(74, '<rect x="32" y="36" width="84" height="100" fill="#ecfccb"/>' + [[50, 54], [92, 62], [66, 86], [100, 104], [48, 118]].map(function (p) { return dot(p[0], p[1], 'gas', '#65a30d', 6); }).join('')) +
+    jar(200, '<rect x="158" y="92" width="84" height="45" fill="#b45309"/>') +
+    jar(326, '<polygon points="288,136 300,104 322,98 342,106 364,136" fill="#fde047" stroke="#a16207" stroke-width="3"/>') +
+    lab(74, 172, 'Khí Cl₂', 'Cl₂ gas') + lab(200, 172, 'Br₂ lỏng', 'Br₂ liquid') + lab(326, 172, 'S rắn', 'S solid'), 206);
+
+  var picIons = card(atom(90, 70, 'Na', 1, 0, true) + atom(310, 70, 'Cl', 7, 180, false) + S.arrow(152, 70, 246, 70, '#1d4ed8') + line('M90,126 V150 M310,126 V150', '#64748b', 4) + line('M82,142 L90,151 L98,142 M302,142 L310,151 L318,142', '#64748b', 4) + same(90, 182, 'Na⁺', BLUE) + same(310, 182, 'Cl⁻', AMBER) + same(200, 52, '1e'), 204);
+
+  function flame(x, c1, c2) { return '<path d="M' + x + ',44 C' + (x + 34) + ',78 ' + (x + 30) + ',112 ' + x + ',114 C' + (x - 30) + ',112 ' + (x - 34) + ',78 ' + x + ',44 Z" fill="' + c1 + '"/><path d="M' + x + ',74 C' + (x + 16) + ',92 ' + (x + 14) + ',110 ' + x + ',112 C' + (x - 14) + ',110 ' + (x - 16) + ',92 ' + x + ',74 Z" fill="' + c2 + '"/>'; }
+  function burn(x, inner) { return '<rect x="' + (x - 64) + '" y="24" width="128" height="112" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="4"/>' + inner; }
+  var picOxides = card(burn(104, flame(104, '#fef9c3', '#ffffff') + line('M60,52 l12,9 M148,52 l-12,9 M54,86 h14 M154,86 h-14', '#fef9c3', 4)) + burn(296, flame(296, '#3b82f6', '#bfdbfe')) +
+    same(104, 168, 'MgO') + same(296, 168, 'SO₂') + lab(104, 198, 'Oxide base', 'Basic oxide', BLUE) + lab(296, 198, 'Oxide acid', 'Acidic oxide', AMBER), 232);
+
+  var picSummary = card('<rect x="12" y="12" width="182" height="236" rx="14" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/><rect x="206" y="12" width="182" height="236" rx="14" fill="#fffbeb" stroke="#b45309" stroke-width="3"/>' +
+    lab(103, 42, 'Kim loại', 'Metal', BLUE) + lab(297, 42, 'Phi kim', 'Non-metal', AMBER) + lamp(103, 114, true) + lamp(297, 114, false) +
+    same(103, 192, 'Na⁺', BLUE) + same(297, 192, 'Cl⁻', AMBER) + same(103, 230, 'MgO', BLUE) + same(297, 230, 'SO₂', AMBER), 260);
+
+  var picMgCl = card(atom(100, 80, 'Mg', 2, 0, true) + atom(300, 80, 'Cl', 7, 180, false) + same(200, 88, '?'), 160);
 
   KL.registerLesson({
     id: 'c9-nonmetals',
-    version: 1,
+    version: 2,
     minutes: 25,
     summary: q(
-      'Vì sao than hoạt tính lọc được nước, lưu huỳnh làm bền lốp xe, và phi kim khác kim loại ở điểm nào?',
-      'Why does activated carbon filter water, sulfur strengthen tires, and how do non-metals differ from metals?'
+      'Vì sao than hoạt tính lọc được mùi, lưu huỳnh làm lốp xe bền hơn, và phi kim khác kim loại ở điểm nào?',
+      'Why does activated carbon filter out smells, why does sulfur make tyres last, and how do non-metals differ from metals?'
     ),
     terms: [
       { vi: 'phi kim', en: 'non-metal' },
@@ -130,280 +118,222 @@
     steps: {
       hook: {
         scenario: q(
-          'Ruột bút chì đen nhánh (than chì) dẫn điện được, lưu huỳnh lại là bột vàng cách điện, còn chlorine lại là khí vàng lục khử trùng nước. Chúng đều thuộc nhóm nào?',
-          'Dark pencil lead (graphite) conducts weakly, sulfur is a yellow insulating powder, and chlorine is a greenish gas disinfecting water. What group do they share?'
+          'Con vót nhọn hai đầu một cây bút chì rồi nối nó vào mạch pin 3 V có đèn LED nhỏ. Ruột bút chì là than chì trộn đất sét. Than chì là một dạng của carbon, mà carbon là phi kim. Chỉ làm với pin nhỏ, không bao giờ với ổ điện.',
+          'You sharpen a pencil at both ends and connect it into a 3 V battery circuit with a small LED. The lead is graphite mixed with clay. Graphite is a form of carbon, and carbon is a non-metal. Use small batteries only, never a mains socket.'
         ),
-        figure: {
-          svg: figHook(),
-          alt: q('Carbon (than chì, than hoạt tính), lưu huỳnh (rắn) và chlorine (khí) đều là phi kim nhưng khác hẳn nhau về trạng thái.', 'Carbon (graphite, charcoal), solid sulfur, and gaseous chlorine are all non-metals in different states.')
-        },
-        prompt: q('Nhận xét nào đúng về trạng thái tồn tại của các phi kim ở nhiệt độ thường?', 'Which statement is true about the physical states of non-metals at room temperature?'),
+        figure: { svg: picHook, alt: q('Mạch điện gồm pin, đèn và cây bút chì vót hai đầu; đèn chưa biết sáng hay tắt.', 'A circuit with a battery, a lamp and a pencil sharpened at both ends; we do not know yet if the lamp lights.') },
+        prompt: q('So với khi nối bằng dây đồng, đèn sẽ thế nào?', 'Compared with using a copper wire, what will the lamp do?'),
         options: [
-          { text: q('Có thể tồn tại ở cả ba thể: rắn, lỏng (bromine) và khí', 'Can exist in all three states: solid, liquid (bromine), and gas') },
-          { text: q('Mọi phi kim ở nhiệt độ thường đều là chất khí không màu', 'Every non-metal at room temperature is a colorless gas') },
-          { text: q('Mọi phi kim đều cứng và sáng bóng ánh kim như sắt', 'All non-metals are hard and shiny like iron') }
+          { text: q('Đèn sáng, nhưng yếu hơn', 'It lights, but less brightly') },
+          { text: q('Đèn không sáng chút nào', 'It does not light at all') },
+          { text: q('Đèn sáng y như dây đồng', 'It lights just as brightly') }
         ],
         answer: 0,
         reveal: q(
-          'Đúng rồi! Ở nhiệt độ thường, phi kim rất đa dạng: khí (O₂, N₂, Cl₂, H₂), lỏng (Br₂) và rắn (C, S, P, Si).',
-          'Right! At room temperature, non-metals span gases (O₂, N₂, Cl₂, H₂), liquid (Br₂), and solids (C, S, P, Si).'
+          'Than chì dẫn điện được nên đèn sáng, nhưng ruột bút chì cản dòng điện nhiều hơn dây đồng. Nhiều phi kim khác thì không dẫn điện. Vậy phi kim khác kim loại ở nhiều điểm, nhưng điểm nào cũng có vài ngoại lệ.',
+          'Graphite conducts, so the lamp lights, but the pencil lead resists the current more than copper. Many other non-metals do not conduct. So non-metals differ from metals in many ways, but each rule has a few exceptions.'
         )
       },
       explore: {
         intro: q(
-          'Phân loại từng nguyên tố vào cột Kim loại hoặc Phi kim, rồi bấm Nguyên tố tiếp để khám phá đặc điểm riêng của chúng.',
-          'Classify each element as Metal or Non-metal, then tap Next element to see its properties.'
+          'Có hai trò. **Đèn có sáng không?** lắp từng mẫu vào mạch điện. **Electron đi đâu?** cho hai nguyên tử gặp nhau. Con chọn một câu, đoán, rồi mới thấy kết quả. Mỗi câu chỉ tính lần đoán đầu tiên.',
+          'There are two games. **Does the lamp light?** puts samples in a circuit. **Where do electrons go?** lets two atoms meet. Pick a case, guess, then see the result. Only the first guess of each case counts.'
         ),
         widget: 'c9-nonmetals/element-sorter',
         tasks: [
-          { id: 'c9nm-t1', auto: true, text: q('Phân loại đúng nguyên tố đầu tiên để xem giải thích tính chất.', 'Classify the first element correctly to view its property explanation.') },
-          { id: 'c9nm-t2', auto: true, text: q('Phân loại đúng ít nhất 3 nguyên tố khác nhau (cả kim loại và phi kim).', 'Classify at least 3 elements correctly across metals and non-metals.') }
+          { id: 'c9nm-t1', auto: true, text: q('Đèn có sáng không? Đoán đúng ngay lần đầu 5 mẫu, trong đó có cả kim loại và phi kim.', 'Does the lamp light? Guess 5 samples right the first time, with both metals and non-metals among them.') },
+          { id: 'c9nm-t2', auto: true, text: q('Electron đi đâu? Đoán đúng ngay lần đầu 4 cặp nguyên tử.', 'Where do electrons go? Guess 4 pairs of atoms right the first time.') }
         ]
       },
       why: {
         blocks: [
           {
             type: 'chain',
-            title: q('Ứng dụng phi kim và so sánh vật lí – hoá học với kim loại', 'Non-metal uses and physical/chemical comparison with metals'),
+            title: q('Phi kim dùng làm gì?', 'What are non-metals used for?'),
             items: [
-              {
-                svg: figUses(),
-                alt: q('Ba phi kim thiết thực: carbon (than hoạt tính hấp phụ, bút chì), lưu huỳnh (H₂SO₄, lưu hoá cao su), chlorine (khử trùng, Javel).', 'Three practical non-metals: carbon, sulfur, and chlorine.'),
-                text: q('Carbon dùng lọc màu/mùi, làm ruột bút chì; lưu huỳnh sản xuất H₂SO₄, lưu hoá cao su; chlorine khử trùng nước.', 'Carbon filters odors/colors; sulfur makes H₂SO₄ and vulcanizes rubber; chlorine disinfects water.')
-              },
-              {
-                svg: figPhysicalDiff(),
-                alt: q('Kim loại dẫn điện tốt, hầu hết rắn; phi kim thường không dẫn điện, có thể rắn/lỏng/khí, t°nc và D thấp hơn.', 'Metals conduct well and are mostly solid; non-metals usually insulate, exist in all 3 states, with lower m.p. and density.'),
-                text: q('Phần lớn phi kim không dẫn điện, có nhiệt độ nóng chảy, sôi và khối lượng riêng nhỏ hơn kim loại.', 'Most non-metals do not conduct electricity and have lower melting/boiling points and densities than metals.')
-              },
-              {
-                svg: figChemDiff(),
-                alt: q('Kim loại nhường e tạo ion dương và oxide base (MgO); phi kim nhận e tạo ion âm và oxide acid (SO₂).', 'Metals lose e⁻ for cations and basic oxides (MgO); non-metals gain e⁻ for anions and acidic oxides (SO₂).'),
-                text: q('Khi phản ứng, kim loại nhường e tạo ion dương và oxide base; phi kim nhận e tạo ion âm và oxide acid.', 'Metals lose electrons to form cations and basic oxides; non-metals gain electrons to form anions and acidic oxides.')
-              }
+              { svg: picForms, alt: q('Bút chì có ruột than chì, viên kim cương và mấy cục than gỗ.', 'A pencil with a graphite lead, a diamond and some lumps of charcoal.'),
+                text: q('Than chì và kim cương chỉ gồm nguyên tử carbon, một phi kim. Than gỗ cũng gần như toàn carbon.', 'Graphite and diamond are made only of carbon, a non-metal. Charcoal is mostly carbon too.') },
+              { svg: picAdsorb, alt: q('Hạt than hoạt tính có nhiều lỗ; phân tử chất màu bám trên thành các lỗ.', 'A grain of activated carbon with many pores; dye molecules stick to the pore walls.'),
+                text: q('Than hoạt tính đầy lỗ nhỏ. Chất màu, chất mùi bám lên thành lỗ. Đó là tính hấp phụ.', 'Activated carbon is full of tiny pores. Dyes and smells stick to the pore walls. This is adsorption.') },
+              { svg: picSulfur, alt: q('Hai mạch cao su nối với nhau bằng những cầu nguyên tử lưu huỳnh.', 'Two rubber chains joined by bridges of sulfur atoms.'),
+                text: q('Phần lớn lưu huỳnh dùng làm sulfuric acid. Trong lốp xe, lưu huỳnh nối các mạch cao su lại: lưu hoá.', 'Most sulfur is made into sulfuric acid. In tyres it links the rubber chains: vulcanisation.') },
+              { svg: picChlorine, alt: q('Vòi nước máy đang nhỏ giọt và một chai nước Javel.', 'A dripping water tap and a bottle of bleach.'),
+                text: q('Chlorine dùng để khử trùng nước, làm nước Javel, tẩy trắng giấy vải và sản xuất nhựa.', 'Chlorine is used to disinfect water, make bleach, whiten paper and cloth, and produce plastics.') }
             ]
           },
           {
-            type: 'text',
-            text: q(
-              'Ngoại lệ cần nhớ: silicon tinh khiết là chất bán dẫn; than chì (carbon) dẫn điện nhưng yếu hơn kim loại; kim loại thuỷ ngân (Hg) ở thể lỏng.',
-              'Key exceptions: pure silicon is a semiconductor; graphite (carbon) conducts electricity weakly; mercury (Hg) is a liquid metal.'
-            )
+            type: 'chain',
+            title: q('Phi kim khác kim loại ở đâu?', 'How do non-metals differ from metals?'),
+            items: [
+              { svg: picMelt, alt: q('Bốn thanh ngang: sắt 1 538 °C, đồng 1 085 °C, lưu huỳnh 115 °C, iodine 114 °C.', 'Four bars: iron 1 538 °C, copper 1 085 °C, sulfur 115 °C, iodine 114 °C.'),
+                text: q('Phần lớn phi kim nóng chảy, sôi ở nhiệt độ thấp hơn và có khối lượng riêng nhỏ hơn kim loại.', 'Most non-metals melt and boil at lower temperatures and are less dense than metals.') },
+              { svg: picStates, alt: q('Ba lọ: khí chlorine vàng lục, bromine lỏng nâu đỏ, lưu huỳnh rắn màu vàng.', 'Three jars: yellow-green chlorine gas, red-brown liquid bromine, solid yellow sulfur.'),
+                text: q('Vì thế ở nhiệt độ phòng, phi kim có cả khí, lỏng, rắn. Kim loại hầu hết là chất rắn.', 'So at room temperature non-metals can be gases, liquids or solids. Most metals are solids.') },
+              { svg: picIons, alt: q('Nguyên tử Na có 1 electron ngoài cùng chuyển sang nguyên tử Cl có 7, tạo ion Na⁺ và Cl⁻.', 'A Na atom with 1 outer electron passes it to a Cl atom with 7, giving Na⁺ and Cl⁻ ions.'),
+                text: q('Kim loại có ít electron ngoài cùng nên dễ nhường, thành ion dương. Phi kim dễ nhận thêm, thành ion âm.', 'Metals have few outer electrons and give them away, forming positive ions. Non-metals take electrons, forming negative ions.') },
+              { svg: picOxides, alt: q('Magnesium cháy sáng trắng tạo MgO; lưu huỳnh cháy lửa xanh tạo SO₂.', 'Magnesium burns with a white light to give MgO; sulfur burns with a blue flame to give SO₂.'),
+                text: q('Với oxygen, kim loại thường tạo oxide base (2Mg + O₂ → 2MgO), phi kim thường tạo oxide acid (S + O₂ → SO₂).', 'With oxygen, metals usually form basic oxides (2Mg + O₂ → 2MgO) and non-metals usually form acidic oxides (S + O₂ → SO₂).') }
+            ]
           },
-          {
-            type: 'callout',
-            kind: 'warning',
-            text: q(
-              'Khí chlorine (Cl₂) và khí SO₂ sinh ra khi đốt lưu huỳnh đều độc hại với đường hô hấp; tuyệt đối không tự trộn chất tẩy rửa hay đốt lưu huỳnh ở nhà.',
-              'Chlorine gas (Cl₂) and SO₂ from burning sulfur are toxic to inhale; never mix household bleaches or burn sulfur at home.'
-            )
-          },
+          { type: 'callout', kind: 'myth',
+            text: q('Phi kim nào cũng cách điện? Không. Than chì dẫn điện, dù kém kim loại. Silicon tinh khiết là chất bán dẫn, dùng làm chip.', 'Are all non-metals insulators? No. Graphite conducts, though less well than metals. Pure silicon is a semiconductor, used in chips.') },
+          { type: 'callout', kind: 'myth',
+            text: q('Trong SO₂ có ion âm không? Không. S và O đều là phi kim nên góp chung electron. Phi kim chỉ thành ion âm khi nhận electron.', 'Are there negative ions in SO₂? No. S and O are both non-metals, so they share electrons. A non-metal becomes a negative ion only when it takes electrons.') },
+          { type: 'callout', kind: 'warning',
+            text: q('Khí chlorine và SO₂ đều độc. Không trộn nước Javel với chất tẩy bồn cầu hay bất cứ acid nào. Không đốt lưu huỳnh hay hoá chất ở nhà.', 'Chlorine gas and SO₂ are both toxic. Never mix bleach with toilet cleaner or any acid. Never burn sulfur or other chemicals at home.') },
           {
             type: 'check',
             question: {
-              id: 'c9nm-c1',
-              type: 'mcq',
-              prompt: q('Tính chất nào giúp than hoạt tính (dạng carbon vô định hình) được dùng trong mặt nạ phòng độc và máy lọc nước?', 'Which property allows activated carbon to be used in gas masks and water filters?'),
+              id: 'c9nm-c1', type: 'mcq',
+              prompt: q('Bỏ 10 g than chì nguyên cục vào cốc nước màu A, 10 g than hoạt tính vào cốc B giống hệt. Cốc nào nhạt màu nhanh hơn, vì sao?', 'Put a 10 g lump of graphite in a cup of coloured water A, and 10 g of activated carbon in an identical cup B. Which fades faster, and why?'),
               options: [
-                { text: q('Tính hấp phụ chất khí, chất màu, mùi', 'Adsorption of gases, colors, and odors'), correct: true, feedback: q('Chính xác! Bột than gỗ, than hoạt tính có bề mặt xốp hấp phụ mạnh chất khí và chất tan.', 'Correct! Activated carbon has a porous surface that strongly adsorbs gases and dissolved colors.') },
-                { text: q('Tính dẫn điện vượt trội hơn hẳn kim loại đồng và bạc', 'Electrical conductivity far higher than copper and silver'), feedback: q('Than hoạt tính lọc sạch nhờ tính hấp phụ, không phải tính dẫn điện.', 'Activated carbon purifies by adsorption, not conductivity.') },
-                { text: q('Tính dẻo dễ kéo thành sợi kim loại sáng bóng', 'Ductility to be drawn into shiny metallic wires'), feedback: q('Tính dẻo và ánh kim là đặc trưng của kim loại, không phải than hoạt tính.', 'Ductility and lustre are metal properties, not activated carbon\'s.') },
-                { text: q('Phản ứng mãnh liệt với nước tạo thành khí oxygen', 'Violent reaction with water producing oxygen gas'), feedback: q('Than hoạt tính không phản ứng với nước tạo oxygen; nó giữ tạp chất bằng cơ chế hấp phụ.', 'Activated carbon does not react with water; it traps impurities by adsorption.') }
+                { text: q('Cốc B, vì ở đó chất màu có nhiều chỗ bám hơn', 'Cup B, because the dye has more places to stick'), correct: true, feedback: q('Đúng. Cùng khối lượng nhưng bề mặt rộng hẹp rất khác nhau.', 'Right. The mass is the same, but the surfaces are very different.') },
+                { text: q('Cốc A, vì cục than đặc chứa được nhiều màu hơn', 'Cup A, because a solid lump can hold more dye'), feedback: q('Con xem lại hình hạt than: chất màu nằm ở đâu, trong ruột phần than đặc hay chỗ khác?', 'Look at the picture of the grain again: is the dye inside the solid part, or somewhere else?') },
+                { text: q('Hai cốc như nhau, vì đều là 10 g carbon', 'Both the same, because each has 10 g of carbon'), feedback: q('Một tờ giấy vo tròn và tờ giấy mở phẳng nặng như nhau. Rắc bột lên, tờ nào dính nhiều hơn?', 'A sheet of paper weighs the same crumpled or flat. If you sprinkle powder on it, which holds more?') },
+                { text: q('Cốc B, vì than tan vào nước rồi phá huỷ chất màu', 'Cup B, because the carbon dissolves and destroys the dye'), feedback: q('Than không tan trong nước. Lọc đi thì than vẫn còn nguyên trên giấy lọc.', 'Carbon does not dissolve in water. Filter it and the carbon is still there on the paper.') }
               ],
-              explain: q('Than hoạt tính có tính hấp phụ, giữ lại các phân tử khí độc, chất màu và chất mùi trên bề mặt.', 'Activated carbon adsorbs toxic gases, dyes, and odor molecules onto its surface.')
+              explain: q('Hấp phụ là bám trên bề mặt. Than hoạt tính có vô số lỗ nhỏ nên bề mặt rộng hơn cục than chì đặc rất nhiều, dù khối lượng bằng nhau.', 'Adsorption happens on a surface. Activated carbon has countless pores, so its surface is far larger than that of a solid graphite lump of the same mass.')
             }
           }
         ]
       },
       summary: {
-        figure: {
-          svg: figSummaryMap(),
-          alt: q('Sơ đồ so sánh phi kim và kim loại trên hai mặt vật lí và hoá học.', 'Concept map comparing non-metals and metals physically and chemically.'),
-          caption: q('Hai mặt khác nhau cơ bản giữa phi kim và kim loại.', 'Physical and chemical contrasts between non-metals and metals.')
-        },
+        figure: { svg: picSummary, alt: q('Hai cột: kim loại có đèn sáng, Na⁺, MgO; phi kim có đèn tắt, Cl⁻, SO₂.', 'Two columns: metal with a lit lamp, Na⁺, MgO; non-metal with an unlit lamp, Cl⁻, SO₂.'),
+          caption: q('Từ trên xuống: tính dẫn điện thường gặp, loại ion, oxide.', 'From top to bottom: usual conductivity, type of ion, oxide.') },
         keyPoints: [
-          {
-            svg: figKpCard('#f1f5f9', '#475569', 'C: hấp phụ · S: cao su', 'C: adsorb · S: rubber'),
-            alt: q('Ứng dụng thực tiễn của carbon, lưu huỳnh và chlorine.', 'Practical uses of carbon, sulfur, and chlorine.'),
-            text: q('Than hoạt tính lọc mùi; S lưu hoá cao su; Cl₂ khử trùng.', 'Charcoal filters; S vulcanizes rubber; Cl₂ disinfects.')
-          },
-          {
-            svg: figKpCard('#eff6ff', '#2563eb', 'Vật lí: không dẫn điện', 'Physical: insulators'),
-            alt: q('Phi kim thường không dẫn điện, t°nc và D thấp hơn.', 'Non-metals usually insulate with lower m.p. and density.'),
-            text: q('Phi kim thường không dẫn điện (trừ than chì dẫn yếu).', 'Non-metals mostly insulate (graphite conducts weakly).')
-          },
-          {
-            svg: figKpCard('#fef3c7', '#d97706', 'KL nhường e · PK nhận e', 'Metal loses · Non-metal gains'),
-            alt: q('Phản ứng 2Na + Cl₂ → 2NaCl.', 'Reaction 2Na + Cl₂ → 2NaCl.'),
-            text: q('Kim loại tạo ion dương (Na⁺); phi kim tạo ion âm (Cl⁻).', 'Metals form cations (Na⁺); non-metals form anions (Cl⁻).')
-          },
-          {
-            svg: figKpCard('#ecfdf5', '#10b981', 'Oxide base vs Oxide acid', 'Basic vs Acidic oxides'),
-            alt: q('MgO là oxide base còn SO₂ là oxide acid.', 'MgO is a basic oxide while SO₂ is an acidic oxide.'),
-            text: q('KL + O₂ → oxide base (MgO); PK + O₂ → oxide acid (SO₂).', 'Metal + O₂ → basic oxide; Non-metal + O₂ → acidic oxide.')
-          }
+          { svg: picAdsorb, alt: q('Chất màu bám trên thành lỗ của hạt than', 'Dye stuck to the pore walls of a carbon grain'), text: q('Than hoạt tính giữ màu, mùi trên bề mặt: tính hấp phụ.', 'Activated carbon holds dyes and smells on its surface: adsorption.') },
+          { svg: picSulfur, alt: q('Cầu nối lưu huỳnh giữa hai mạch cao su', 'Sulfur bridges between two rubber chains'), text: q('Lưu huỳnh làm sulfuric acid, lưu hoá cao su. Chlorine khử trùng nước.', 'Sulfur: sulfuric acid, vulcanised rubber. Chlorine: disinfecting water.') },
+          { svg: picMelt, alt: q('Sắt, đồng nóng chảy cao hơn lưu huỳnh, iodine nhiều', 'Iron and copper melt far higher than sulfur and iodine'), text: q('Phi kim thường không dẫn điện, nóng chảy thấp, khối lượng riêng nhỏ.', 'Non-metals usually do not conduct, melt low and have low density.') },
+          { svg: picIons, alt: q('Na nhường 1 electron cho Cl', 'Na gives 1 electron to Cl'), text: q('Kim loại nhường electron cho phi kim: ion dương và ion âm.', 'Metals give electrons to non-metals: positive and negative ions.') },
+          { svg: picOxides, alt: q('Mg cháy tạo MgO, S cháy tạo SO₂', 'Mg burns to MgO, S burns to SO₂'), text: q('Kim loại thường tạo oxide base, phi kim thường tạo oxide acid.', 'Metals usually form basic oxides, non-metals usually form acidic oxides.') }
         ],
         links: [
-          {
-            lesson: 'c9-metals',
-            note: q(
-              'Đối chiếu trực tiếp tính dẫn điện, tính dẻo và phản ứng tạo oxide của kim loại (Bài 18) với phi kim ở bài này.',
-              'Directly contrasts the conductivity, ductility, and oxide formation of metals (Lesson 18) with non-metals here.'
-            )
-          }
+          { lesson: 'c9-metals', note: q('Kim loại dẫn điện tốt, dễ nhường electron. Con so từng tính chất với phi kim ở bài này.', 'Metals conduct well and give electrons easily. Compare each property with the non-metals here.') }
         ]
       },
       practice: {
         questions: [
           {
-            id: 'c9nm-p1',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: q(
-              'Lan nói: "Mọi phi kim đều không dẫn điện và ở nhiệt độ thường tất cả phi kim đều là chất khí." Lan mắc hai lỗi sai nào?',
-              'Lan says: "No non-metal conducts electricity, and at room temperature all non-metals are gases." Which two errors did Lan make?'
-            ),
+            id: 'c9nm-p1', type: 'mcq', kind: 'find-error',
+            prompt: q('Gallium nóng chảy ở khoảng 30 °C, để trong lòng bàn tay là chảy, và dẫn điện tốt. Minh nói: “Nóng chảy thấp như vậy thì gallium là phi kim.” Minh sai ở đâu?', 'Gallium melts at about 30 °C, so it melts in your palm, and it conducts electricity well. Minh says: “It melts so low that it must be a non-metal.” Where is the mistake?'),
             options: [
-              { text: q('Than chì dẫn điện yếu; có phi kim rắn, lỏng (Br₂)', 'Graphite conducts weakly; solids and liquid Br₂ exist'), correct: true, feedback: q('Chính xác! Than chì dẫn điện (yếu hơn kim loại), Si bán dẫn; phi kim có đủ rắn, lỏng (Br₂) và khí.', 'Correct! Graphite conducts weakly, Si is a semiconductor, and non-metals span solids, liquid Br₂, and gases.') },
-              { text: q('Mọi phi kim đều dẫn điện tốt hơn đồng và đều ở thể lỏng', 'All non-metals conduct better than copper and are liquids'), feedback: q('Phần lớn phi kim không dẫn điện và chỉ có bromine là phi kim lỏng ở nhiệt độ thường.', 'Most non-metals insulate, and only bromine is liquid at room temperature.') },
-              { text: q('Thuỷ ngân là phi kim rắn còn kim cương là kim loại dẫn điện', 'Mercury is a solid non-metal while diamond is a conducting metal'), feedback: q('Thuỷ ngân là kim loại lỏng, còn kim cương là một dạng đơn chất của phi kim carbon.', 'Mercury is a liquid metal; diamond is a form of the non-metal carbon.') },
-              { text: q('Chỉ có chlorine mới là phi kim rắn ở nhiệt độ thường', 'Only chlorine is a solid non-metal at room temperature'), feedback: q('Chlorine ở thể khí, còn carbon, lưu huỳnh, phosphorus là phi kim rắn.', 'Chlorine is a gas; carbon, sulfur, and phosphorus are solids.') }
+              { text: q('Chỉ nhìn nhiệt độ nóng chảy, bỏ qua tính dẫn điện', 'He looks only at the melting point, not at conductivity'), correct: true, feedback: q('Đúng. Phải xem nhiều tính chất cùng lúc.', 'Right. Look at several properties together.') },
+              { text: q('Nhớ ngược, phi kim phải nóng chảy cao hơn kim loại', 'He has it backwards: non-metals should melt higher'), feedback: q('Con xem lại hình bốn thanh nhiệt độ: hai thanh ngắn là của chất nào?', 'Look at the four bars again: which substances have the short ones?') },
+              { text: q('Tin số đo sai, vì nóng chảy thấp thì không dẫn điện tốt', 'He trusts a wrong reading: low-melting things cannot conduct well'), feedback: q('Con nhớ lại thuỷ ngân trong trò đèn sáng: thể lỏng ở nhiệt độ phòng, còn đèn thì sao?', 'Remember mercury in the lamp game: it is a liquid at room temperature, and what did the lamp do?') },
+              { text: q('Quên rằng chất nóng chảy trong tay phải là chất bán dẫn', 'He forgets that anything melting in the hand is a semiconductor'), feedback: q('Bơ cũng chảy trong tay. Nhiệt độ nóng chảy có cho biết chất đó dẫn điện ra sao không?', 'Butter melts in the hand too. Does a melting point tell you how something conducts?') }
             ],
-            explain: q('Than chì dẫn điện (yếu hơn kim loại), Si là bán dẫn; ở nhiệt độ thường phi kim có cả rắn (C, S, P), lỏng (Br₂) và khí (O₂, N₂, Cl₂).', 'Graphite conducts weakly and Si is a semiconductor; non-metals exist as solids, liquid Br₂, and gases.')
+            explain: q('Kim loại **thường** nóng chảy cao, nhưng có ngoại lệ. Gallium dẫn điện tốt và là kim loại. Một tính chất thôi thì chưa đủ để kết luận.', 'Metals **usually** melt at high temperatures, but there are exceptions. Gallium conducts well and is a metal. One property alone is not enough to decide.')
           },
           {
-            id: 'c9nm-p2',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: q('Đốt riêng mẫu magnesium (Mg) và mẫu lưu huỳnh (S) trong bình chứa khí oxygen, ta thu được hai oxide. Nếu phân loại hai oxide này thì kết quả ra sao?', 'Burning magnesium (Mg) and sulfur (S) separately in oxygen yields two oxides. How do these two oxides classify?'),
+            id: 'c9nm-p2', type: 'mcq', kind: 'what-if',
+            prompt: q('Trong phòng thí nghiệm, cô giáo cho calcium oxide CaO vào cốc nước A, phosphorus pentoxide P₂O₅ vào cốc nước B. Nhúng quỳ tím vào từng cốc thì giấy có màu gì?', 'In the school lab, the teacher adds calcium oxide CaO to water in cup A and phosphorus pentoxide P₂O₅ to water in cup B. What colour does litmus paper turn in each cup?'),
             options: [
-              { text: q('MgO là oxide base; SO₂ là oxide acid', 'MgO is a basic oxide; SO₂ is an acidic oxide'), correct: true, feedback: q('Đúng chuẩn! Kim loại Mg tạo oxide base MgO, còn phi kim S tạo oxide acid SO₂.', 'Spot on! Metal Mg forms basic oxide MgO, while non-metal S forms acidic oxide SO₂.') },
-              { text: q('Cả MgO và SO₂ đều là oxide base giống nhau', 'Both MgO and SO₂ are basic oxides'), feedback: q('SO₂ là oxide của phi kim lưu huỳnh nên là oxide acid, không phải oxide base.', 'SO₂ is an oxide of non-metal sulfur, so it is an acidic oxide.') },
-              { text: q('MgO là oxide acid; SO₂ là oxide base', 'MgO is an acidic oxide; SO₂ is a basic oxide'), feedback: q('Em bị đảo ngược loại oxide của kim loại và phi kim rồi.', 'You swapped the oxide types of metals and non-metals.') },
-              { text: q('Cả hai đều không tạo oxide vì oxygen không phản ứng phi kim', 'Neither forms an oxide because oxygen ignores non-metals'), feedback: q('Cả Mg và S đều cháy trong oxygen tạo ra MgO và SO₂.', 'Both Mg and S burn in oxygen to produce MgO and SO₂.') }
+              { text: q('Cốc A xanh, cốc B đỏ', 'Cup A blue, cup B red'), correct: true, feedback: q('Đúng. Con đã xét nguyên tố đi cùng oxygen.', 'Right. You looked at the element that joins with oxygen.') },
+              { text: q('Cốc A đỏ, cốc B xanh', 'Cup A red, cup B blue'), feedback: q('Con xem Ca và P, chất nào là kim loại, rồi nhớ lại acid làm quỳ tím đổi sang màu gì.', 'Which of Ca and P is a metal? Then recall the colour that acids give to litmus.') },
+              { text: q('Cả hai cốc đều đỏ', 'Both cups turn red'), feedback: q('Hai oxide này đều có oxygen, nhưng nguyên tố còn lại có cùng loại không?', 'Both oxides contain oxygen, but is the other element of the same kind?') },
+              { text: q('Cả hai cốc vẫn tím', 'Both cups stay purple'), feedback: q('Giấy chỉ giữ màu tím khi nước trung tính. Hai oxide này đều phản ứng với nước.', 'The paper stays purple only in neutral water. Both of these oxides react with water.') }
             ],
-            explain: q('Kim loại tác dụng oxygen thường tạo oxide base (2Mg + O₂ → 2MgO); phi kim thường tạo oxide acid (S + O₂ → SO₂).', 'Metals with oxygen typically yield basic oxides (MgO); non-metals yield acidic oxides (SO₂).')
+            explain: q('Ca là kim loại, CaO là oxide base: CaO + H₂O → Ca(OH)₂, dung dịch base. P là phi kim, P₂O₅ là oxide acid: P₂O₅ + 3H₂O → 2H₃PO₄, dung dịch acid.', 'Ca is a metal and CaO is a basic oxide: CaO + H₂O → Ca(OH)₂, a base. P is a non-metal and P₂O₅ is an acidic oxide: P₂O₅ + 3H₂O → 2H₃PO₄, an acid.')
           },
           {
-            id: 'c9nm-p3',
-            type: 'mcq',
-            kind: 'connect',
-            figure: {
-              svg: figConnectMetals(),
-              alt: q('Sơ đồ nối Kim loại Bài 18 (nhường e tạo Na⁺) với Phi kim Bài 21 (nhận e tạo Cl⁻).', 'Diagram linking Lesson 18 Metals (lose e⁻ → Na⁺) with Lesson 21 Non-metals (gain e⁻ → Cl⁻).')
-            },
-            prompt: q('Kết nối với Bài 18 (Kim loại), trong phản ứng 2Na + Cl₂ → 2NaCl, quá trình nhường – nhận electron diễn ra thế nào?', 'Connecting to Lesson 18 (Metals), in 2Na + Cl₂ → 2NaCl, how does electron transfer occur?'),
+            id: 'c9nm-p3', type: 'mcq', kind: 'connect',
+            figure: { svg: picMgCl, alt: q('Nguyên tử Mg có 2 electron ngoài cùng, nguyên tử Cl có 7 electron ngoài cùng.', 'A Mg atom with 2 outer electrons and a Cl atom with 7 outer electrons.') },
+            prompt: q('Nguyên tử Mg có 2 electron lớp ngoài cùng, nguyên tử Cl có 7. Khi Mg cháy trong khí chlorine, electron đi thế nào?', 'A Mg atom has 2 outer electrons and a Cl atom has 7. When Mg burns in chlorine gas, how do the electrons move?'),
             options: [
-              { text: q('Nguyên tử Na nhường 1e tạo Na⁺; nguyên tử Cl nhận 1e tạo Cl⁻', 'Each Na atom loses 1e⁻ to form Na⁺; each Cl atom gains 1e⁻ to form Cl⁻'), correct: true, feedback: q('Chính xác! Kim loại dễ nhường electron tạo ion dương, phi kim dễ nhận electron tạo ion âm.', 'Correct! Metals lose electrons to form cations, while non-metals gain electrons to form anions.') },
-              { text: q('Nguyên tử Na nhận 1e tạo Na⁻; nguyên tử Cl nhường 1e tạo Cl⁺', 'Na gains 1e⁻ to form Na⁻; Cl loses 1e⁻ to form Cl⁺'), feedback: q('Ngược chiều rồi: kim loại Na nhường electron còn phi kim Cl nhận electron.', 'That is reversed: metal Na loses electrons and non-metal Cl gains them.') },
-              { text: q('Cả Na và Cl đều nhường electron ra ngoài không khí', 'Both Na and Cl lose electrons into the air'), feedback: q('Phải có bên nhường (kim loại Na) và bên nhận (phi kim Cl) để tạo hợp chất ion NaCl.', 'One must donate (metal Na) and the other accept (non-metal Cl) to form NaCl.') },
-              { text: q('Không có sự nhường hay nhận electron nào xảy ra', 'No electron transfer happens at all'), feedback: q('Phản ứng giữa kim loại Na và phi kim Cl₂ là sự chuyển electron rõ rệt tạo ion Na⁺ và Cl⁻.', 'The Na + Cl₂ reaction transfers electrons to produce Na⁺ and Cl⁻ ions.') }
+              { text: q('Mỗi Mg nhường 2 electron, chia cho hai Cl', 'Each Mg gives 2 electrons, one to each of two Cl'), correct: true, feedback: q('Đúng. Cả ba nguyên tử đều có lớp ngoài cùng bền.', 'Right. All three atoms end with a stable outer shell.') },
+              { text: q('Mỗi Mg nhường 1 electron cho đúng một Cl', 'Each Mg gives 1 electron to just one Cl atom'), feedback: q('Lúc đó lớp ngoài cùng của Mg còn mấy electron? Mg đã bền chưa?', 'How many outer electrons would Mg still have? Is it stable yet?') },
+              { text: q('Mỗi Cl nhường 7 electron cho một Mg', 'Each Cl gives all 7 electrons to one Mg atom'), feedback: q('Cl cần có 8 electron ngoài cùng. Nhường đi 7 hay thêm vào thì nhanh hơn?', 'Cl needs 8 outer electrons. Which is quicker: losing 7 or adding some?') },
+              { text: q('Mg và Cl góp chung electron, không có ion', 'Mg and Cl share electrons, so there are no ions'), feedback: q('Cách đó gặp ở hai phi kim với nhau. Ở đây có một nguyên tố là kim loại.', 'That happens between two non-metals. Here one of the elements is a metal.') }
             ],
-            explain: q('Trong phản ứng giữa kim loại và phi kim: Na → Na⁺ + 1e và Cl + 1e → Cl⁻.', 'Between metals and non-metals: Na → Na⁺ + 1e⁻ and Cl + 1e⁻ → Cl⁻.')
+            explain: q('Mg → Mg²⁺ + 2e. Mỗi Cl chỉ thiếu 1 electron: Cl + 1e → Cl⁻. Vậy một Mg cần hai Cl: Mg + Cl₂ → MgCl₂.', 'Mg → Mg²⁺ + 2e. Each Cl lacks just 1 electron: Cl + 1e → Cl⁻. So one Mg needs two Cl: Mg + Cl₂ → MgCl₂.')
           },
           {
-            id: 'c9nm-p4',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q('Tại sao trong sản xuất lốp xe, người ta cần thực hiện quá trình lưu hoá cao su bằng lưu huỳnh?', 'Why is sulfur vulcanization used when manufacturing rubber tires?'),
+            id: 'c9nm-p4', type: 'mcq', kind: 'explain',
+            prompt: q('Dây chun mềm và vỏ bình ắc quy kiểu cũ rất cứng đều làm được từ cao su thiên nhiên. Loại cứng được trộn nhiều lưu huỳnh hơn hẳn. Vì sao nó cứng?', 'Soft rubber bands and the very hard cases of old car batteries can both be made from natural rubber. The hard kind is mixed with much more sulfur. Why is it hard?'),
             options: [
-              { text: q('Tạo cầu nối lưu huỳnh giúp cao su bền, đàn hồi', 'Creates sulfur bridges for tougher rubber'), correct: true, feedback: q('Chuẩn xác! Các cầu nối lưu huỳnh liên kết các mạch cao su giúp lốp xe chịu mài mòn và bền hơn nhiều.', 'Spot on! Sulfur cross-links connect rubber chains, making tires much stronger and more elastic.') },
-              { text: q('Làm cho cao su dẫn điện tốt như dây đồng', 'Makes rubber conduct electricity as well as copper wire'), feedback: q('Cao su lưu hoá vẫn cách điện tốt, mục đích chính là tăng độ bền và đàn hồi.', 'Vulcanized rubber stays an insulator; the goal is strength and elasticity.') },
-              { text: q('Biến cao su thành khí để bơm căng ruột xe', 'Turns rubber into gas to inflate the tire tube'), feedback: q('Lưu hoá tạo cấu trúc rắn chắc đàn hồi, không biến cao su thành khí.', 'Vulcanization strengthens solid rubber rather than turning it into gas.') },
-              { text: q('Làm cao su tan hoàn toàn trong nước mưa cho dễ rửa', 'Makes rubber dissolve completely in rainwater'), feedback: q('Lốp xe cần không thấm và bền trong nước, không thể tan trong nước.', 'Tires must stay durable and insoluble in water.') }
+              { text: q('Các mạch cao su bị giữ chặt với nhau, khó trượt', 'The rubber chains are held tightly and can hardly slide'), correct: true, feedback: q('Đúng. Càng nhiều chỗ nối thì mạng càng khó biến dạng.', 'Right. The more links there are, the harder the network is to bend.') },
+              { text: q('Lưu huỳnh lấp kín lỗ khí nên cao su đặc như đá', 'Sulfur fills the air holes, so the rubber is solid like stone'), feedback: q('Con xem lại hình lưu hoá: nguyên tử S nằm trong lỗ khí hay gắn vào đâu?', 'Look at the vulcanisation picture: are the S atoms in air holes, or attached to something?') },
+              { text: q('Lưu huỳnh cắt mạch cao su thành nhiều mẩu ngắn, cứng', 'Sulfur cuts the rubber chains into many short, hard pieces'), feedback: q('Dây xích bị cắt vụn thì chắc hơn hay rời ra?', 'If a chain is cut into bits, does it get stronger or fall apart?') },
+              { text: q('Lưu huỳnh biến thành sulfuric acid, làm khô cao su', 'Sulfur turns into sulfuric acid, which dries out the rubber'), feedback: q('Muốn có sulfuric acid, nhà máy phải qua nhiều phản ứng với oxygen và nước. Khi trộn cao su không có các bước đó.', 'Making sulfuric acid takes several reactions with oxygen and water. Mixing rubber has none of those steps.') }
             ],
-            explain: q('Lưu hoá cao su tạo các cầu nối lưu huỳnh giữa các mạch cao su, hình thành mạng lưới bền chắc và đàn hồi hơn.', 'Vulcanization forms sulfur bridges between rubber chains, creating a tougher, more elastic network.')
+            explain: q('Ít cầu nối S thì mạch cao su còn duỗi ra, co lại được: mềm và đàn hồi. Rất nhiều cầu nối thì các mạch gần như không nhúc nhích, cao su thành cứng.', 'With few S bridges the chains can still stretch and spring back: soft and elastic. With very many bridges the chains can hardly move and the rubber becomes hard.')
           },
           {
-            id: 'c9nm-p5',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q('Dạng đơn chất carbon nào có độ cứng rất cao, dùng làm mũi khoan và dao cắt kính?', 'Which elemental form of carbon is extremely hard and used for drill bits and glass cutters?'),
+            id: 'c9nm-p5', type: 'mcq', kind: 'explain',
+            prompt: q('Than chì mềm, chỉ cần miết nhẹ là để lại vết trên giấy. Kim cương thì cắt được kính. Cả hai đều là carbon. Vì sao chúng khác nhau đến vậy?', 'Graphite is so soft that a light rub leaves a mark on paper. Diamond can cut glass. Both are carbon. Why are they so different?'),
             options: [
-              { text: q('Kim cương', 'Diamond'), correct: true, feedback: q('Đúng rồi! Kim cương là dạng đơn chất carbon siêu cứng dùng làm trang sức, mũi khoan, dao cắt kính.', 'Right! Diamond is an ultra-hard carbon allotrope used in jewelry, drill bits, and glass cutters.') },
-              { text: q('Than chì (graphite)', 'Graphite'), feedback: q('Than chì mềm, dễ tách lớp nên dùng làm ruột bút chì và chất bôi trơn, không cắt được kính.', 'Graphite is soft and flaky, used for pencil leads and lubricants, not glass cutting.') },
-              { text: q('Bột than gỗ (than hoạt tính)', 'Wood charcoal (activated carbon)'), feedback: q('Than gỗ xốp, mềm, chuyên dùng nhờ tính hấp phụ khử màu và khử mùi.', 'Wood charcoal is porous and soft, valued for adsorption.') },
-              { text: q('Khí carbon dioxide (CO₂)', 'Carbon dioxide gas (CO₂)'), feedback: q('CO₂ là hợp chất khí, không phải đơn chất carbon.', 'CO₂ is a gaseous compound, not elemental carbon.') }
+              { text: q('Các nguyên tử carbon sắp xếp theo cách khác nhau', 'Their carbon atoms are arranged in different ways'), correct: true, feedback: q('Đúng. Cùng loại nguyên tử, khác cách xếp thì khác tính chất.', 'Right. Same atoms, different arrangement, different properties.') },
+              { text: q('Nguyên tử carbon trong kim cương to và nặng hơn', 'The carbon atoms in diamond are bigger and heavier'), feedback: q('Nguyên tử carbon thường nào cũng có 6 proton. Vậy cỡ của chúng có đổi theo viên đá không?', 'Every carbon atom has 6 protons. Would its size change from one stone to another?') },
+              { text: q('Kim cương có lẫn một ít kim loại rất cứng', 'Diamond contains a little of some very hard metal'), feedback: q('Kim cương trong suốt gần như chỉ có carbon mà vẫn cứng nhất.', 'A clear diamond is almost pure carbon and is still the hardest.') },
+              { text: q('Than chì bị ẩm nên mềm, sấy khô thì cứng lại', 'Graphite is damp; it would turn hard if you dried it'), feedback: q('Ruột bút chì để trong ngăn bàn khô cả năm thì có cắt được kính không?', 'After a year in a dry drawer, can a pencil lead cut glass?') }
             ],
-            explain: q('Kim cương là dạng đơn chất của carbon rất cứng, ứng dụng làm đồ trang sức, mũi khoan, dao cắt kính.', 'Diamond is a super-hard form of carbon used for jewelry, drills, and glass cutters.')
+            explain: q('Trong than chì, nguyên tử xếp thành từng lớp, các lớp dễ trượt lên nhau. Trong kim cương, mỗi nguyên tử nối chắc với 4 nguyên tử khác theo mọi phía.', 'In graphite the atoms form layers that slide over each other easily. In diamond each atom is firmly bonded to 4 others in all directions.')
           },
           {
-            id: 'c9nm-p6',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q('Ứng dụng nào sau đây là của đơn chất phi kim chlorine (Cl₂)?', 'Which of the following is an application of elemental chlorine (Cl₂)?'),
+            id: 'c9nm-p6', type: 'mcq', kind: 'explain',
+            prompt: q('Khí chlorine rất độc. Vậy mà nước máy khử trùng bằng chlorine, nếu đạt chuẩn, vẫn an toàn để dùng. Vì sao?', 'Chlorine gas is very toxic. Yet tap water disinfected with chlorine, if it meets the standard, is safe to use. Why?'),
             options: [
-              { text: q('Khử trùng nước, sản xuất Javel, tẩy trắng', 'Disinfecting water, making Javel bleach'), correct: true, feedback: q('Chính xác! Chlorine còn dùng sản xuất nhựa và hydrochloric acid.', 'Correct! Chlorine is also used to make plastics and hydrochloric acid.') },
-              { text: q('Làm lõi dây điện cao thế thay cho nhôm và đồng', 'Making high-voltage power cable cores instead of Al and Cu'), feedback: q('Chlorine là chất khí không dẫn điện, không thể làm lõi dây điện.', 'Chlorine is a non-conducting gas and cannot form wire cores.') },
-              { text: q('Làm ruột bút chì và chất bôi trơn ổ trục máy', 'Making pencil leads and machine lubricants'), feedback: q('Đó là ứng dụng của than chì (carbon), không phải chlorine.', 'That is graphite (carbon), not chlorine.') },
-              { text: q('Chế tạo vỏ máy bay siêu nhẹ chịu lực lớn', 'Building lightweight high-strength aircraft bodies'), feedback: q('Vỏ máy bay làm từ hợp kim đuy-ra (nền nhôm), không phải chlorine.', 'Aircraft bodies use duralumin (aluminium alloy), not chlorine.') }
+              { text: q('Lượng chlorine trong nước được giữ ở mức rất thấp', 'The amount of chlorine in the water is kept very low'), correct: true, feedback: q('Đúng. Độc hay không còn tuỳ vào lượng.', 'Right. Whether something is toxic also depends on the amount.') },
+              { text: q('Chlorine chỉ độc ở thể khí, tan vào nước là hết độc', 'Chlorine is toxic only as a gas; in water it is harmless'), feedback: q('Nước Javel đậm đặc cũng là chất lỏng. Uống vào có sao không?', 'Concentrated bleach is a liquid too. Would it be fine to drink?') },
+              { text: q('Chlorine gặp nước thì biến hết thành muối ăn', 'Chlorine turns completely into table salt in water'), feedback: q('Muối ăn NaCl cần có Na. Trong khí chlorine và nước tinh khiết có Na không?', 'Table salt, NaCl, needs Na. Is there any Na in chlorine gas or pure water?') },
+              { text: q('Vi khuẩn đã hút hết chlorine trước khi nước tới nhà', 'Germs soak up all the chlorine before the water arrives'), feedback: q('Nước máy đôi khi thoảng mùi chlorine. Điều đó cho biết gì?', 'Tap water sometimes smells slightly of chlorine. What does that tell you?') }
             ],
-            explain: q('Chlorine dùng để khử trùng nước sinh hoạt, sản xuất nước Javel, tẩy trắng vải sợi, bột giấy, sản xuất nhựa và HCl.', 'Chlorine disinfects drinking water, makes Javel bleach, bleaches pulp/textiles, and produces plastics and HCl.')
+            explain: q('Nhà máy nước chỉ cho một lượng rất nhỏ, đủ diệt vi khuẩn mà chưa hại người. Còn khí chlorine đậm đặc thì làm tổn thương mắt và phổi.', 'Water plants add only a tiny amount, enough to kill germs without harming people. Concentrated chlorine gas damages the eyes and lungs.')
           }
         ]
       },
       apply: {
-        intro: q('Vận dụng kiến thức về phi kim và sự khác nhau với kim loại vào đời sống hằng ngày.', 'Apply non-metal properties and contrasts with metals to everyday life.'),
+        intro: q('Con dùng tính chất của phi kim để chọn vật liệu, xử lí nước và lau nhà an toàn.', 'Use the properties of non-metals to choose a material, treat water and clean safely.'),
         questions: [
           {
-            id: 'c9nm-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Vì sao khẩu trang than hoạt tính giúp hạn chế mùi khói bụi và khí độc tốt hơn khẩu trang vải thông thường?', 'Why do activated-carbon masks filter smoke odors and toxic fumes better than plain cloth masks?'),
+            id: 'c9nm-a1', type: 'mcq', kind: 'real-world',
+            prompt: q('Nước giếng nhà bác Ba trong, không mùi, nhưng phiếu xét nghiệm ghi có vi khuẩn. Bác lắp một cốc lọc chỉ có than hoạt tính. Đã uống ngay được chưa?', 'Uncle Ba’s well water is clear and has no smell, but a lab test found bacteria. He fits a filter that contains only activated carbon. Is the water ready to drink?'),
             options: [
-              { text: q('Than hoạt tính hấp phụ khí độc, mùi trên bề mặt', 'Activated carbon adsorbs odor and toxic gases'), correct: true, feedback: q('Chính xác! Ngoài cản bụi cơ học, than hoạt tính còn hấp phụ các phân tử mùi và khí độc.', 'Correct! Beyond blocking dust, activated carbon adsorbs odor and toxic gas molecules.') },
-              { text: q('Lớp than hoạt tính phát ra dòng điện làm tan biến khói bụi', 'The carbon layer emits electricity that vaporizes dust'), feedback: q('Khẩu trang không có nguồn điện; hiệu quả đến từ tính hấp phụ của than hoạt tính.', 'Masks have no power source; their effect comes from adsorption.') },
-              { text: q('Than hoạt tính phản ứng tạo khí chlorine để khử trùng không khí', 'Activated carbon releases chlorine gas to disinfect air'), feedback: q('Khí chlorine rất độc nếu hít phải; than hoạt tính chỉ giữ tạp chất trên bề mặt.', 'Inhaling chlorine gas is dangerous; activated carbon simply traps molecules on its surface.') },
-              { text: q('Than hoạt tính có ánh kim phản xạ toàn bộ khí độc ra ngoài', 'Activated carbon has metallic lustre reflecting gases away'), feedback: q('Than hoạt tính là phi kim đen xốp, không có ánh kim.', 'Activated carbon is dull black and porous, not metallic.') }
+              { text: q('Chưa, than không diệt vi khuẩn, vẫn phải đun sôi', 'No, carbon does not kill bacteria, so boil it first'), correct: true, feedback: q('Đúng. Mỗi cách xử lí nước chỉ lo được một số thứ.', 'Right. Each treatment deals with only some things.') },
+              { text: q('Được, than hoạt tính giữ lại mọi thứ lẫn trong nước', 'Yes, activated carbon catches everything in the water'), feedback: q('Than giữ tốt chất màu, chất mùi. Phiếu xét nghiệm đang báo thứ gì?', 'Carbon is good at catching dyes and smells. What did the lab test find?') },
+              { text: q('Được, nước trong và không mùi nghĩa là đã sạch', 'Yes, clear water with no smell is already clean'), feedback: q('Vi khuẩn nhỏ đến mức phải nhìn qua kính hiển vi. Mắt con có thấy được trong cốc nước không?', 'Bacteria are so small that you need a microscope. Could you see them in a glass of water?') },
+              { text: q('Chưa, phải chờ than tan hết vào nước rồi mới uống', 'No, wait until the carbon has dissolved, then drink'), feedback: q('Than không tan trong nước, chờ bao lâu cũng vậy.', 'Carbon does not dissolve in water, however long you wait.') }
             ],
-            explain: q('Nhờ tính hấp phụ, lớp than hoạt tính trong khẩu trang giữ lại các phân tử khí độc và mùi khó chịu.', 'Through adsorption, activated carbon in masks traps odor and harmful gas molecules.')
+            explain: q('Than hoạt tính giữ chất màu, chất mùi trên bề mặt nhưng không loại được vi khuẩn. Nước có vi khuẩn cần khử trùng, chẳng hạn đun sôi. Lõi than dùng lâu còn bị bám kín, phải thay đúng hạn.', 'Activated carbon holds dyes and smells on its surface but does not remove bacteria. Water with bacteria needs disinfecting, for example by boiling. The carbon also fills up with time and must be replaced on schedule.')
           },
           {
-            id: 'c9nm-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Trong pin khô 1,5 V (dùng cho đồng hồ treo tường), thanh đen ở chính giữa làm điện cực dẫn điện làm từ chất gì?', 'In a 1.5 V dry-cell battery (for a wall clock), what material makes up the black conducting center rod?'),
+            id: 'c9nm-a2', type: 'mcq', kind: 'real-world',
+            prompt: q('Trong máy khoan có một miếng nhỏ luôn tì vào trục đang quay để đưa dòng điện vào. Miếng này phải dẫn điện, trơn và chịu nóng tốt. Nên làm bằng chất nào?', 'Inside an electric drill, a small block presses on the spinning shaft to bring in the current. It must conduct, be slippery and stand heat. Which substance fits?'),
             options: [
-              { text: q('Than chì (graphite) — phi kim dẫn điện', 'Graphite — conducting carbon'), correct: true, feedback: q('Đúng chuẩn! Dù là phi kim, than chì vẫn dẫn điện (yếu hơn kim loại) và bền hoá học nên làm điện cực rất tốt.', 'Spot on! Though a non-metal, graphite conducts electricity and resists corrosion, making a great electrode.') },
-              { text: q('Lưu huỳnh nguyên chất vì lưu huỳnh dẫn điện rất mạnh', 'Pure sulfur because sulfur conducts electricity strongly'), feedback: q('Lưu huỳnh là phi kim cách điện, không thể làm điện cực pin.', 'Sulfur is an insulator and cannot serve as a battery electrode.') },
-              { text: q('Kim cương vì kim cương dẫn điện tốt nhất trong các phi kim', 'Diamond because diamond is the best non-metal conductor'), feedback: q('Kim cương không dẫn điện và rất đắt, không dùng làm lõi pin khô.', 'Diamond does not conduct electricity and is far too expensive.') },
-              { text: q('Bromine rắn vì bromine có màu tối và dẫn điện', 'Solid bromine because it is dark and conductive'), feedback: q('Bromine ở nhiệt độ thường là chất lỏng độc, không dẫn điện.', 'Bromine is a toxic non-conducting liquid at room temperature.') }
+              { text: q('Than chì (C)', 'Graphite (C)'), correct: true, feedback: q('Đúng. Chất này đạt cả ba yêu cầu.', 'Right. It meets all three needs.') },
+              { text: q('Kim cương (C)', 'Diamond (C)'), feedback: q('Trong trò đèn sáng, lắp kim cương vào mạch thì đèn ra sao?', 'In the lamp game, what did the lamp do with diamond in the circuit?') },
+              { text: q('Lưu huỳnh (S)', 'Sulfur (S)'), feedback: q('Con kiểm tra lại hai điều: tính dẫn điện và nhiệt độ nóng chảy trong hình bốn thanh.', 'Check two things: whether it conducts, and its melting point in the picture with four bars.') },
+              { text: q('Sodium (Na)', 'Sodium (Na)'), feedback: q('Sodium dẫn điện, nhưng chảy ở khoảng 98 °C và phản ứng mạnh với hơi ẩm.', 'Sodium conducts, but it melts at about 98 °C and reacts strongly with moisture.') }
             ],
-            explain: q('Than chì là ngoại lệ phi kim dẫn điện được, ứng dụng làm điện cực trong pin và bể điện phân.', 'Graphite is a conducting non-metal used as electrodes in batteries and electrolysis cells.')
+            explain: q('Than chì là phi kim dẫn điện, các lớp nguyên tử trượt lên nhau nên trơn, lại chịu được nhiệt độ cao. Thợ sửa máy gọi miếng này là chổi than.', 'Graphite is a non-metal that conducts, its layers of atoms slide so it is slippery, and it stands high temperatures. Repairers call this part a carbon brush.')
           },
           {
-            id: 'c9nm-a3',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Tại sao trong thí nghiệm SGK, khi rót nước màu pha loãng chảy qua phễu chứa lớp bột than gỗ, nước chảy xuống cốc lại mất màu?', 'In the textbook experiment, why does diluted colored water turn clear after passing through a funnel of powdered wood charcoal?'),
+            id: 'c9nm-a3', type: 'mcq', kind: 'real-world',
+            prompt: q('Bình lau sàn bằng nước Javel pha loãng. Thấy còn mùi, Bình định đổ thêm giấm ăn vào xô để khử mùi. Con khuyên Bình thế nào?', 'Binh is mopping the floor with diluted bleach. It still smells, so Binh plans to pour vinegar into the bucket to remove the smell. What do you advise?'),
             options: [
-              { text: q('Bột than gỗ hấp phụ các phân tử chất màu', 'Wood charcoal adsorbed the dye molecules'), correct: true, feedback: q('Rất chuẩn! Đây chính là thí nghiệm trực quan minh hoạ tính hấp phụ của carbon vô định hình.', 'Spot on! This experiment directly demonstrates adsorption by amorphous carbon.') },
-              { text: q('Bột than gỗ đã đun sôi nước làm chất màu bay hơi hết', 'Charcoal boiled the water so all dye evaporated'), feedback: q('Thí nghiệm làm ở nhiệt độ thường, không có sự đun sôi.', 'The experiment runs at room temperature without boiling.') },
-              { text: q('Than gỗ tan hết vào nước biến nước màu thành dung dịch trong suốt', 'Charcoal dissolved completely into a clear solution'), feedback: q('Than gỗ không tan trong nước và được giữ lại bởi lớp bông trong phễu.', 'Wood charcoal is insoluble in water and stays on the cotton filter.') },
-              { text: q('Chất màu tự biến mất vì gặp bông gòn chứ không liên quan bột than', 'The dye vanished due to the cotton, unrelated to charcoal'), feedback: q('Bông chỉ giữ bột than không rơi xuống cốc; chính bột than gỗ hấp phụ chất màu.', 'Cotton only holds the charcoal powder; charcoal adsorbs the dye.') }
+              { text: q('Đừng đổ, hai thứ này gặp nhau có thể sinh khí độc', 'Don’t: the two together can give off a toxic gas'), correct: true, feedback: q('Đúng. Con đã nhận ra giấm thuộc loại chất nào.', 'Right. You spotted what kind of substance vinegar is.') },
+              { text: q('Cứ đổ, giấm ăn được nên pha với gì cũng an toàn', 'Go ahead: vinegar is food, so it is safe with anything'), feedback: q('Giấm có vị chua. Vị đó cho biết trong giấm có loại chất nào?', 'Vinegar tastes sour. What kind of substance does that point to?') },
+              { text: q('Cứ đổ, miễn là đeo khẩu trang vải khi lau nhà', 'Go ahead, as long as a cloth mask is worn while mopping'), feedback: q('Khẩu trang vải cản bụi. Phân tử khí nhỏ hơn hạt bụi rất nhiều.', 'A cloth mask stops dust. Gas molecules are far smaller than dust grains.') },
+              { text: q('Đừng đổ, giấm làm sàn ố vàng, ngoài ra không sao', 'Don’t: vinegar stains the floor, but nothing else happens'), feedback: q('Con lo cho sàn nhà rồi. Còn người đang đứng cạnh xô thì sao?', 'You thought about the floor. What about the person standing by the bucket?') }
             ],
-            explain: q('Bột than gỗ hấp phụ các phân tử chất màu lên bề mặt, làm dung dịch chảy qua bị mất màu.', 'Wood charcoal adsorbs dye molecules onto its surface, decolorizing the filtrate.')
+            explain: q('Giấm có acetic acid. Acid làm nước Javel giải phóng khí chlorine độc, kích ứng mắt và phổi. Muốn hết mùi thì mở cửa cho thoáng và lau lại bằng nước sạch. Lỡ trộn và ngửi thấy mùi hắc, ra chỗ thoáng ngay và báo người lớn.', 'Vinegar contains acetic acid. Acids make bleach release toxic chlorine gas, which irritates the eyes and lungs. To clear the smell, open the windows and mop with clean water. If they were mixed and you smell sharp fumes, go to fresh air at once and tell an adult.')
           },
           {
-            id: 'c9nm-a4',
-            type: 'open',
-            kind: 'explain',
-            prompt: q('Nêu hai điểm khác nhau cơ bản về tính chất vật lí và hai điểm khác nhau cơ bản về tính chất hoá học giữa phi kim và kim loại.', 'State two main physical differences and two main chemical differences between non-metals and metals.'),
+            id: 'c9nm-a4', type: 'open', kind: 'explain',
+            prompt: q('Phòng thí nghiệm có hai mẫu rắn mất nhãn, một là kim loại, một là phi kim. Nêu hai tính chất vật lí để phân biệt, và hai điểm khác nhau khi chúng tham gia phản ứng hoá học.', 'A lab has two solid samples without labels: one metal, one non-metal. Give two physical properties to tell them apart, and two ways they differ in chemical reactions.'),
             points: [
-              q('Vật lí: phi kim thường không dẫn điện; t° nóng chảy, sôi và khối lượng riêng nhỏ hơn', 'Physical: non-metals mostly insulate; lower melting/boiling points and density'),
-              q('Hoá học: phi kim nhận e tạo ion âm; tác dụng O₂ tạo oxide acid (kim loại tạo oxide base)', 'Chemical: non-metals gain e⁻ (anions) and form acidic oxides (metals form basic oxides)')
+              q('Vật lí: thử dẫn điện; so nhiệt độ nóng chảy hoặc khối lượng riêng', 'Physical: test conductivity; compare melting point or density'),
+              q('Hoá học: kim loại nhường electron thành ion dương, phi kim nhận electron thành ion âm', 'Chemical: metals give electrons and form positive ions, non-metals take electrons and form negative ions'),
+              q('Oxide: kim loại thường cho oxide base, phi kim thường cho oxide acid', 'Oxides: metals usually give basic oxides, non-metals usually give acidic oxides')
             ],
             model: q(
-              'Vật lí: phần lớn phi kim không dẫn điện và có nhiệt độ nóng chảy, sôi, khối lượng riêng nhỏ hơn kim loại. Hoá học: phi kim nhận e tạo ion âm (kim loại tạo ion dương); tác dụng O₂ tạo oxide acid (kim loại tạo oxide base).',
-              'Physically, most non-metals do not conduct electricity and have lower melting/boiling points and densities than metals. Chemically, non-metals gain electrons to form anions and react with oxygen to form acidic oxides, whereas metals lose electrons and form basic oxides.'
+              'Lắp vào mạch pin và đèn: kim loại dẫn điện tốt, phi kim thường không dẫn. Phi kim thường có khối lượng riêng nhỏ hơn. Kim loại nhường electron thành ion dương, phi kim nhận thành ion âm. Với oxygen, kim loại thường tạo oxide base, phi kim thường tạo oxide acid.',
+              'In a circuit with a lamp, a metal conducts well and a non-metal usually does not. Non-metals are usually less dense. Metals give electrons (positive ions), non-metals take them (negative ions). With oxygen, metals usually form basic oxides, non-metals acidic oxides.'
             ),
-            explain: q('So sánh đầy đủ hai mặt vật lí (dẫn điện, t°nc/D) và hoá học (nhường/nhận e, loại oxide).', 'Covers both physical (conductivity, m.p./density) and chemical (electron transfer, oxide type) contrasts.')
+            explain: q('Một phép thử có thể gặp ngoại lệ. Kết hợp vài tính chất thì kết luận mới chắc.', 'One test may meet an exception. Combining several properties makes the conclusion safer.')
           }
         ],
-        mission: q(
-          'Kiểm tra lõi lọc của máy lọc nước hoặc hộp khẩu trang than hoạt tính ở nhà và giải thích cho người thân biết vai trò hấp phụ của lớp carbon.',
-          'Check a home water filter cartridge or activated-carbon mask box and explain carbon\'s adsorption role to your family.'
-        )
+        mission: q('Tìm ở nhà một thứ có than hoạt tính, như lõi lọc nước, khẩu trang hoặc túi khử mùi. Đọc trên nhãn xem bao lâu phải thay, rồi giải thích cho cả nhà vì sao dùng lâu thì than hết tác dụng.', 'Find something at home with activated carbon, such as a water filter, a mask or an odour bag. Read the label to see how often to replace it, then explain to your family why the carbon stops working after a while.')
       },
       review: {
         cards: [
