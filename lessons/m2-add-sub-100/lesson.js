@@ -271,7 +271,7 @@
         intro: q('Cộng, trừ có nhớ quanh em.', 'Regrouping around us.'),
         questions: [
           { id: 'a-pages', type: 'mcq', kind: 'real-world',
-            prompt: q('Quyển truyện có 45 trang. Bin đã đọc 28 trang. Còn bao nhiêu trang chưa đọc?', 'A storybook has 45 pages. Bin has read 28. How many pages are left?'),
+            prompt: q('Truyện có 45 trang. Bin đã đọc 28 trang. Còn bao nhiêu trang?', 'A storybook has 45 pages. Bin has read 28. How many pages are left?'),
             figure: { svg: figBook, alt: q('Quyển truyện ghi 45 trang, đã đọc 28 trang. Hỏi còn mấy trang.', 'A book of 45 pages, 28 already read. How many are left?') },
             options: [
               { text: q('17 trang', '17 pages'), svg: numCard(17), alt: q('Số 17.', 'The number 17.'), correct: true, feedback: q('Đúng rồi. Đổi 1 chục: 15 − 8 = 7, 3 − 2 = 1. Thử lại: 17 + 28 = 45.', 'Correct. Break a ten: 15 − 8 = 7, 3 − 2 = 1. Check: 17 + 28 = 45.') },

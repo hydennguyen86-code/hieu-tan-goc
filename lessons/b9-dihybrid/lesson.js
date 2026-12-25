@@ -213,7 +213,7 @@
           { type: 'callout', kind: 'myth', text: q('Cứ 16 hạt là có đúng 9 hạt vàng, trơn? Không. Đó là tỉ lệ dự kiến. Đếm càng nhiều hạt thì kết quả thường càng gần.', 'Do any 16 seeds include exactly 9 yellow, round ones? No. The ratio is what we expect. The more seeds you count, the closer you usually get.') },
           { type: 'check', question: {
             id: 'b9dh-c1', type: 'mcq', kind: 'compute',
-            prompt: q('Cà chua F₁ dị hợp hai cặp gene phân li độc lập, tự thụ phấn cho 320 cây F₂. Giả sử cao trội hơn lùn, đỏ trội hơn vàng. Khoảng bao nhiêu cây lùn, quả đỏ?',
+            prompt: q('Cà chua F₁ dị hợp hai cặp gene phân li độc lập, tự thụ phấn cho 320 cây F₂. Cao trội hơn lùn, đỏ trội hơn vàng. Khoảng bao nhiêu cây lùn, quả đỏ?',
               'An F₁ tomato, heterozygous for two independent genes, selfs and gives 320 F₂ plants. Suppose tall is dominant over dwarf, and red over yellow. About how many are dwarf with red fruit?'),
             options: [
               opt('60 cây', '60 plants', 'Lùn chiếm 1/4, quả đỏ chiếm 3/4. Nhân lại rồi nhân với 320.', 'Dwarf is 1/4 and red is 3/4. Multiply them, then multiply by 320.', true),
