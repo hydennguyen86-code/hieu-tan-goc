@@ -280,7 +280,7 @@
             ],
             explain: q('Còn lại thì làm phép trừ. Thử lại bằng phép cộng.', 'What is left: subtract. Check with an addition.') },
           { id: 'a-notebooks', type: 'mcq', kind: 'real-world',
-            prompt: q('Lớp 2A góp 36 quyển vở, lớp 2B góp 27 quyển. Tất cả bao nhiêu quyển?', 'Class 2A gives 36 notebooks and class 2B gives 27. How many altogether?'),
+            prompt: q('Lớp 2A góp 36 quyển vở, lớp 2B góp 27. Tất cả bao nhiêu quyển?', 'Class 2A gives 36 notebooks and class 2B gives 27. How many altogether?'),
             figure: { svg: figNotebooks, alt: q('Lớp 2A: 3 thanh chục và 6 khối. Lớp 2B: 2 thanh chục và 7 khối.', 'Class 2A: 3 rods and 6 cubes. Class 2B: 2 rods and 7 cubes.') },
             options: [
               { text: q('63 quyển', '63 notebooks'), svg: numCard(63), alt: q('Số 63.', 'The number 63.'), correct: true, feedback: q('Đúng rồi. 6 + 7 = 13 viết 3 nhớ 1, 3 + 2 thêm 1 là 6.', 'Correct. 6 + 7 = 13: write 3, carry 1; 3 + 2 plus 1 is 6.') },
