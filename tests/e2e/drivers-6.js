@@ -343,12 +343,15 @@ D['m6-shapes'] = async function (page) {
 };
 
 D['m6-lines'] = async function (page) {
-  // M starts at 3 cm on AB: 3.5 (on the segment), then 5 (the midpoint), then 0.5 cm above it (MA = MB, off the line)
+  // move M once, then guess all seven cards of the first set right: 2 on AB, 2 midpoints, 3 off AB
   await nudge(page, 'input[data-k="mx"]', 'ArrowRight');
-  await waitTask(page, 'on-segment');
-  await nudge(page, 'input[data-k="mx"]', 'ArrowRight', 3);
-  await waitTask(page, 'find-midpoint');
-  await nudge(page, 'input[data-k="my"]', 'ArrowRight');
+  await tap(page, '[data-step="my:1"]');
+  await pick(page, 'mode', 'guess');
+  const answers = ['mid', 'off', 'on', 'off', 'on', 'mid', 'off'];
+  for (let i = 0; i < answers.length; i++) {
+    await pick(page, 'card', String(i));
+    await pick(page, 'guess', answers[i]);
+  }
   await waitAll(page, 'm6-lines', ['on-segment', 'find-midpoint', 'off-line']);
 };
 
@@ -420,11 +423,23 @@ D['b6-organisms'] = async function (page) {
 };
 
 D['m6-angles'] = async function (page) {
-  // 45° -> 90° (9 steps of 5°), then 95° (obtuse), then the end of the slider: 180°
-  await nudge(page, 'input[data-k="deg"]', 'ArrowRight', 9);
+  // two rounds of each kind; presses of 20° and 5° turn Oy from its start to the wanted size
+  const round = async function (kind, i, turns) {
+    await pick(page, 'kind', kind);
+    await pick(page, 'round', String(i));
+    for (const t of turns) await taps(page, '[data-step="' + t[0] + '"]', t[1]);
+    await tap(page, '[data-role="measure"]');
+  };
+  await round('right', 0, [['-20', 2], ['-5', 2]]);                                    // Ox 20°, Oy 340° -> 290°
+  await round('right', 1, [['-20', 3], ['-5', 2]]);                                    // Ox 325°, Oy 305° -> 235°
   await waitTask(page, 'make-right');
-  await nudge(page, 'input[data-k="deg"]', 'ArrowRight');
-  await nudge(page, 'input[data-k="deg"]', 'End');
+  await round('obtuse', 0, [['20', 2], ['5', 2]]);                                     // Ox 25°, Oy 85° -> 135°
+  await round('obtuse', 1, [['-20', 2]]);                                              // Ox 70°, Oy 340° -> 300°
+  await waitTask(page, 'make-obtuse');
+  await round('straight', 0, [['-20', 7], ['-5', 1]]);                                 // Ox 15°, Oy 340° -> 195°
+  await pick(page, 'round', '1');
+  await nudge(page, 'input[data-k="deg"]', 'ArrowRight', 29);                          // Ox 75°, Oy 110° -> 255°
+  await tap(page, '[data-role="measure"]');
   await waitAll(page, 'm6-angles', ['make-right', 'make-obtuse', 'make-straight']);
 };
 
@@ -576,6 +591,39 @@ D['m6-whole-ops'] = async function (page) {
   await nudge(page, '[data-role="div-slider"]', 'ArrowRight');
   await guess('1');                                         // 22 = 7 · 3 + 1
   await waitAll(page, 'm6-whole-ops', ['exact', 'remainder', 'change-divisor']);
+};
+
+D['m6-fraction-ops'] = async function (page) {
+  // two sums right on the first try in tabs 1 and 2; in tab 3 one "find a part" story and one "find the whole" story
+  const guess = async (id, value) => { await tap(page, '[data-case="' + id + '"]'); await tap(page, '[data-role="choices"] [data-guess="' + value + '"]'); };
+  await tap(page, '[data-mode="same-denom"]');
+  await guess('s1', '5/8');     // 3/8 + 2/8
+  await guess('s2', '7/10');    // 1/10 + 6/10
+  await waitTask(page, 'same-denom');
+  await tap(page, '[data-mode="diff-denom"]');
+  await guess('d1', '5/12');    // 1/4 + 1/6 = 3/12 + 2/12
+  await guess('d2', '7/8');     // 1/2 + 3/8 = 4/8 + 3/8
+  await waitTask(page, 'diff-denom');
+  await tap(page, '[data-mode="two-probs"]');
+  await guess('w1', 'A');       // 28 m is the whole roll
+  await guess('p1', 'B');       // 27 sweets are the coloured part
+  await waitAll(page, 'm6-fraction-ops', ['same-denom', 'diff-denom', 'two-probs']);
+};
+
+D['m6-decimals'] = async function (page) {
+  // two numbers whose digit stays, two whose digit goes up, two negative ones, each right on the first try
+  const guess = async (id, value) => { await tap(page, '[data-case="' + id + '"]'); await tap(page, '[data-role="choices"] [data-guess="' + value + '"]'); };
+  await tap(page, '[data-mode="pos"]');
+  await guess('c1', '6.2');     // 6.24 to the nearest tenth
+  await guess('c5', '70');      // 72.6 to the nearest ten
+  await waitTask(page, 'round-down');
+  await guess('c2', '8');       // 7.62 to the nearest whole number
+  await guess('c6', '20');      // 18.3 to the nearest ten
+  await waitTask(page, 'round-up');
+  await tap(page, '[data-mode="neg"]');
+  await guess('n1', '-5');      // -4.6 to the nearest whole number
+  await guess('n4', '-6.5');    // -6.53 to the nearest tenth
+  await waitAll(page, 'm6-decimals', ['round-down', 'round-up', 'round-neg']);
 };
 
 module.exports = D;
