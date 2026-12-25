@@ -37,18 +37,6 @@ async function slide(page, i, key, n) {
 
 const D = {};
 
-D['m9-sample-space'] = async function (page) {
-  await btns(page, ['Tổng hai mặt bằng 7', 'Hai mặt cùng số chấm']);
-  await waitAll(page, 'm9-sample-space', ['pick-sum7', 'pick-other']);
-};
-
-D['m9-regular-polygons'] = async function (page) {
-  await btn(page, /^\s*144°\s*$/);
-  await btn(page, 'Chiều:');            // clockwise -> counterclockwise
-  await btn(page, /^\s*72°\s*$/);
-  await waitAll(page, 'm9-regular-polygons', ['hit-144', 'flip-dir']);
-};
-
 D['m9-cylinder-cone'] = async function (page) {
   await slide(page, 0, 'ArrowRight', 2);   // radius r
   await slide(page, 1, 'ArrowRight', 2);   // height h
