@@ -148,8 +148,8 @@
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'YouTube', verified: '2026-12-20', title: q('VTV24: Điện mặt trời mái nhà giúp tiết kiệm tiền điện thế nào?', 'VTV24: How rooftop solar cuts the power bill (Vietnamese)'), url: 'https://www.youtube.com/watch?v=I-nslTMUxCs' },
-      { kind: 'search', lang: 'en', source: 'YouTube', title: q('How peak sun hours determine solar panel count (tiếng Anh)', 'How peak sun hours determine solar panel count (English)'), url: search('peak sun hours calculate how many solar panels needed') },
-      { kind: 'search', lang: 'en', source: 'YouTube', title: q('How partial shading and heat affect solar panels (tiếng Anh)', 'How partial shading and heat affect solar panels (English)'), url: search('partial shading bypass diode temperature coefficient solar panel') }
+      { kind: 'search', lang: 'en', source: 'YouTube', title: q('Giờ nắng đỉnh và cách tính số tấm pin (tiếng Anh)', 'How peak sun hours determine solar panel count (English)'), url: search('peak sun hours calculate how many solar panels needed') },
+      { kind: 'search', lang: 'en', source: 'YouTube', title: q('Bóng che và sức nóng ảnh hưởng tới tấm pin thế nào (tiếng Anh)', 'How partial shading and heat affect solar panels (English)'), url: search('partial shading bypass diode temperature coefficient solar panel') }
     ],
     steps: {
       hook: {

@@ -68,7 +68,7 @@
   function big(n) { return q(group(n, ' '), group(n, ',')); }
   function dec(n) { return q(String(n).replace('.', ','), String(n)); }
   var LEVEL_NAMES = [q('Đến 100 Wh', 'Up to 100 Wh'), q('Trên 100 đến 160 Wh', 'Above 100 up to 160 Wh'), q('Trên 160 Wh', 'Above 160 Wh')];
-  var MEANS = [q('Con được tự mang theo.', 'You may simply take it.'), q('Theo Chỉ thị 3557, phải được hãng đồng ý trước.', 'Under Directive 3557 the airline must agree first.'), q('Không được mang lên máy bay.', 'It is not allowed on the plane.')];
+  var MEANS = [q('Con được tự mang theo.', 'You may simply take it.'), q('Đến hết năm 2026 phải được hãng đồng ý trước. Từ 01/01/2027, IATA không cho mang.', 'Until the end of 2026 the airline must agree first. From 1 January 2027, IATA does not allow it.'), q('Không được mang lên máy bay.', 'It is not allowed on the plane.')];
 
   function ask(c) {
     var v = dec(c.v);

@@ -308,7 +308,7 @@
               { text: q('41 NST', '41 chromosomes'), correct: true, feedback: q('Đúng. Chỉ một cặp bị lỗi nên chỉ lệch một chiếc.', 'Right. Only one pair went wrong, so the count is off by one.') },
               { text: q('60 NST', '60 chromosomes'), feedback: q('Muốn có ba bộ thì mọi cặp đều phải thừa. Ở đây mấy cặp bị lỗi?', 'Three sets need every pair to have an extra. How many pairs went wrong here?') }
             ],
-            explain: q('Giao tử thường có 40 : 2 = 20 chiếc, trứng này có 21. Hợp tử có 21 + 20 = 41 chiếc, là lệch bội. Ở người, thừa một NST 18 theo cách này gây hội chứng Edward.', 'A normal gamete has 40 : 2 = 20; this egg has 21. The zygote has 21 + 20 = 41, an aneuploidy. In humans, an extra chromosome 18 arising this way causes Edwards syndrome.')
+            explain: q('Giao tử thường có 40 : 2 = 20 chiếc, trứng này có 21. Hợp tử có 21 + 20 = 41 chiếc, là lệch bội. Ở người, thừa một NST 18 theo cách này gây hội chứng Edwards.', 'A normal gamete has 40 : 2 = 20; this egg has 21. The zygote has 21 + 20 = 41, an aneuploidy. In humans, an extra chromosome 18 arising this way causes Edwards syndrome.')
           },
           {
             id: 'b9cm-p5', type: 'mcq', kind: 'explain',
@@ -383,7 +383,7 @@
           { id: 'b9cm-r2', front: q('Mất đoạn và lặp đoạn khác nhau thế nào về số lượng gene?', 'How do deletion and duplication differ in gene count?'), back: q('Mất đoạn làm giảm số lượng gene trên NST; lặp đoạn làm tăng số bản sao của một đoạn gene.', 'Deletion reduces gene count on a chromosome; duplication increases copies of a gene segment.') },
           { id: 'b9cm-r3', front: q('Đảo đoạn có làm thay đổi số lượng đoạn trên NST không?', 'Does inversion change the number of segments on a chromosome?'), back: q('Không; đảo đoạn chỉ quay ngược 180° trình tự các đoạn gene trên NST đó.', 'No; inversion only rotates the order of gene segments by 180 degrees.') },
           { id: 'b9cm-r4', front: q('Nêu 2 ví dụ đột biến cấu trúc NST ở người.', 'Name 2 structural chromosome mutations in humans.'), back: q('Mất đoạn cánh ngắn NST số 5 gây hội chứng mèo kêu; chuyển đoạn giữa NST số 9 và 22 gây ung thư bạch cầu tuỷ mạn tính.', 'Short-arm deletion on chromosome 5 causes cri-du-chat; translocation between chromosomes 9 and 22 causes chronic myeloid leukemia.') },
-          { id: 'b9cm-r5', front: q('Phân biệt lệch bội và đa bội.', 'Distinguish aneuploidy from polyploidy.'), back: q('Lệch bội tăng/giảm NST ở một vài cặp (Down 3 NST 21, Edward 3 NST 18, Klinefelter XXY); đa bội tăng đều mọi cặp (> 2n: 3n, 4n, 6n).', 'Aneuploidy alters one or a few pairs (Down 3 chr 21, Edward 3 chr 18, Klinefelter XXY); polyploidy multiplies every set (> 2n: 3n, 4n, 6n).') },
+          { id: 'b9cm-r5', front: q('Phân biệt lệch bội và đa bội.', 'Distinguish aneuploidy from polyploidy.'), back: q('Lệch bội tăng/giảm NST ở một vài cặp (Down 3 NST 21, Edwards 3 NST 18, Klinefelter XXY); đa bội tăng đều mọi cặp (> 2n: 3n, 4n, 6n).', 'Aneuploidy alters one or a few pairs (Down 3 chr 21, Edwards 3 chr 18, Klinefelter XXY); polyploidy multiplies every set (> 2n: 3n, 4n, 6n).') },
           { id: 'b9cm-r6', front: q('Kể 3 giống đa bội có ích trong nông nghiệp và thuỷ sản.', 'Name 3 useful polyploid varieties in farming and aquaculture.'), back: q('Dưa hấu/chuối/nho 3n không hạt, củ cải đường 3n = 27, lúa mì 6n, bông 4n, tôm sú 3n lớn nhanh.', 'Seedless 3n watermelon/banana/grape, 3n = 27 sugar beet, 6n wheat, 4n cotton, and fast-growing 3n tiger shrimp.') }
         ]
       }

@@ -267,8 +267,8 @@
           {
             type: 'callout',
             kind: 'myth',
-            text: q('Đường tan không biến mất: nó tách thành những hạt nhỏ đến mức mắt không thấy. Muốn biết trong nước còn chất gì, con không nếm thử mà nhờ người lớn làm bay hơi hết nước rồi xem.',
-              'Dissolved sugar does not vanish: it splits into bits too small to see. To find out what is in the water, do not taste it; ask an adult to evaporate the water and look.')
+            text: q('Đường tan không biến mất: nó tách thành những hạt nhỏ đến mức mắt không thấy. Muốn biết đường còn trong nước không, con không nếm thử mà nhờ người lớn làm bay hơi hết nước rồi xem.',
+              'Dissolved sugar does not vanish: it splits into bits too small to see. To check that the sugar is still there, do not taste it; ask an adult to evaporate the water and look.')
           },
           {
             type: 'check',

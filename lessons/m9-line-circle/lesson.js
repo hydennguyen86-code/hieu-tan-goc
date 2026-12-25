@@ -250,7 +250,7 @@
             prompt: q('Hai tiếp tuyến MA, MB của (O) có tiếp điểm A, B. Biết MA = 12 cm và góc AMB = 50°. Tính MB và góc AMO.', 'MA and MB are tangents to (O) at A and B. MA = 12 cm and angle AMB = 50°. Find MB and angle AMO.'),
             options: options([
               ['MB = 12 cm, góc AMO = 25°', 'MB = 12 cm, angle AMO = 25°', 'Đúng. MO chia góc AMB thành hai góc bằng nhau.', 'Right. MO splits angle AMB into two equal angles.'],
-              ['MB = 12 cm, góc AMO = 50°', 'MB = 12 cm, angle AMO = 50°', 'Con tìm tia MO trên hình. Tia ấy nằm ở đâu so với MA và MB?', 'Find ray MO in the picture. Where is it compared with MA and MB?'],
+              ['MB = 12 cm, góc AMO = 50°', 'MB = 12 cm, angle AMO = 50°', 'Con vẽ hình rồi tìm tia MO. Tia ấy nằm ở đâu so với MA và MB?', 'Sketch it and find ray MO. Where is it compared with MA and MB?'],
               ['MB = 6 cm, góc AMO = 25°', 'MB = 6 cm, angle AMO = 25°', 'Góc ổn rồi. Con gấp hình theo OM, đầu A sẽ rơi vào đâu?', 'The angle is fine. Fold the picture along OM: where does A land?']
             ]),
             explain: q('Hai tiếp tuyến cắt nhau tại M nên MB = MA = 12 cm. Tia MO là phân giác của góc AMB nên góc AMO = 50° : 2 = 25°.', 'The tangents meet at M, so MB = MA = 12 cm. Ray MO bisects angle AMB, so angle AMO = 50° : 2 = 25°.')

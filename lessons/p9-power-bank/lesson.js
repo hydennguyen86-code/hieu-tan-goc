@@ -255,7 +255,7 @@
               {
                 svg: figGauge(),
                 alt: q('Thước từ 0 đến 200 Wh có ba phần. Đến 100 Wh thì tự mang, trên 100 đến 160 Wh phải hỏi hãng, trên 160 Wh thì không được mang.', 'A scale from 0 to 200 Wh in three parts. Up to 100 Wh you may just take it, above 100 up to 160 Wh you must ask the airline, above 160 Wh is not allowed.'),
-                text: q('Ở Việt Nam, đến 100 Wh thì tự mang, trên 100 đến 160 Wh phải được hãng đồng ý, hơn nữa thì không.', 'In Vietnam, up to 100 Wh you may just take it; above 100 up to 160 Wh the airline must agree; more is not allowed.')
+                text: q('Đến 100 Wh thì tự mang, trên 100 đến 160 Wh hỏi hãng. Từ 2027, IATA cấm trên 100 Wh.', 'Up to 100 Wh: just take it; above 100 to 160 Wh: ask the airline. From 2027, IATA bans anything above 100 Wh.')
               },
               {
                 svg: figPacking(),

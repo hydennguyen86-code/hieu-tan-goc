@@ -233,7 +233,7 @@
             options: [
               { text: q('8 đội', '8 teams'), correct: true, feedback: q('Mỗi đội đá 7 trận, và 8 · 7 : 2 = 28.', 'Each team plays 7 games, and 8 · 7 : 2 = 28.') },
               { text: q('7 đội', '7 teams'), feedback: q('Con thay x = 7 vào công thức. Được 28 trận chưa?', 'Put x = 7 into the formula. Do you get 28 games?') },
-              { text: q('14 đội', '14 teams'), feedback: q('Nếu lấy 28 : 2 thì mỗi đội chỉ đá một trận. Đề bảo đội nào gặp đội nào?', 'With 28 : 2, each team would play only once. Who plays whom in this cup?') }
+              { text: q('14 đội', '14 teams'), feedback: q('Con thay x = 14 vào công thức: 14 · 13 : 2 được bao nhiêu trận? Có bằng 28 không?', 'Put x = 14 into the formula: how many games is 14 · 13 : 2? Is it 28?') }
             ],
             explain: q('x(x − 1)/2 = 28 thành x² − x − 56 = 0. Δ = 1 + 224 = 225 = 15², nghiệm là 8 và −7. Số đội không thể âm nên có 8 đội.', 'x(x − 1)/2 = 28 becomes x² − x − 56 = 0. Δ = 1 + 224 = 225 = 15², so the roots are 8 and −7. A number of teams cannot be negative, so there are 8.')
           },

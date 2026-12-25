@@ -101,7 +101,7 @@
   };
   var GROUPS = { protist: { vi: 'Nguyên sinh vật', en: 'Protist' }, fungus: { vi: 'Nấm', en: 'Fungus' }, plant: { vi: 'Thực vật', en: 'Plant' } };
   var SAMPLES = {
-    paramecium: { id: 'paramecium', group: 'protist', feature: 'move', others: ['green', 'thread'], start: 1, name: { vi: 'Trùng giày', en: 'Paramecium' }, draw: function () { return paramecium(200, 74, 1.5); },
+    paramecium: { id: 'paramecium', group: 'protist', feature: 'move', others: ['green', 'bud'], start: 1, name: { vi: 'Trùng giày', en: 'Paramecium' }, draw: function () { return paramecium(200, 74, 1.5); },
       note: { vi: 'Nó chỉ có một tế bào có nhân, quanh thân có lông để bơi.', en: 'It is one cell with a nucleus, with hairs all round for swimming.' } },
     shiitake: { id: 'shiitake', group: 'fungus', feature: 'thread', others: ['green', 'move'], start: 0, name: { vi: 'Nấm hương', en: 'Shiitake' }, draw: function () { return box(60, 96, 280, 44, '#92400e', INK, 8) + mushroom(200, 98, 1.4, '#8a5a34') + threads(200, 98, 1.2); },
       note: { vi: 'Các sợi lấy thức ăn từ gỗ. Nó không có lục lạp.', en: 'The threads take food from the wood. It has no chloroplasts.' } },

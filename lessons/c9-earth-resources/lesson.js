@@ -167,7 +167,7 @@
             item(picSilicon, 'Đống cát SiO₂, phiến silicon tinh khiết, rồi chip và pin Mặt Trời', 'A heap of sand SiO₂, a wafer of pure silicon, then a chip and a solar panel',
               'Người ta tách silicon ra, làm thật sạch, được chất bán dẫn để làm chip và pin Mặt Trời.', 'Silicon is separated out and made very pure. This semiconductor goes into chips and solar cells.')
           ] },
-          { type: 'callout', kind: 'warning', text: b('Vôi sống gặp nước hay mồ hôi thì nóng rực, gây bỏng da, hỏng mắt. Con không tôi vôi, thử acid ở nhà. Dính vôi thì rửa ngay thật nhiều nước.', 'Quicklime heats up fiercely with water or sweat and burns skin and eyes. Never slake lime or try acids at home. If lime touches you, rinse at once with lots of water.') },
+          { type: 'callout', kind: 'warning', text: b('Vôi sống gặp nước, mồ hôi thì nóng rực, bỏng da, hỏng mắt. Con không tôi vôi, thử acid ở nhà. Dính vôi: xối ngay nhiều nước, gọi người lớn.', 'Quicklime heats up fiercely with water or sweat and burns skin and eyes. Never slake lime or try acids at home. If lime touches you, rinse at once with lots of water and call an adult.') },
           { type: 'check', question: {
             id: 'c9er-chk1', type: 'mcq', kind: 'explain',
             prompt: b('Khi nấu cát (SiO₂), đá vôi (CaCO₃) và soda (Na₂CO₃) thành thuỷ tinh, hỗn hợp sủi bọt CO₂. Bọt khí ấy do nguyên liệu nào sinh ra?', 'When sand (SiO₂), limestone (CaCO₃) and soda (Na₂CO₃) are melted into glass, CO₂ bubbles appear. Which raw materials do they come from?'),

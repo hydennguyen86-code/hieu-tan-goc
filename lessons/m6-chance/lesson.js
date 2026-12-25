@@ -40,7 +40,7 @@
     return '<g class="die-' + n + '"><rect x="' + x + '" y="' + y + '" width="48" height="48" rx="9" fill="#ffffff" stroke="' + INK + '" stroke-width="2.5"/>' +
       PIPS[n].map(function (p) { return '<circle class="pip" cx="' + (x + 24 + 12.5 * p[0]) + '" cy="' + (y + 24 + 12.5 * p[1]) + '" r="4.6" fill="' + INK + '"/>'; }).join('') + '</g>';
   }
-  var picEvent = card(lb(200, 32, q('Số chấm chia hết cho 3', 'The dots divide by 3')) +
+  var picEvent = card(lb(200, 32, q('Số chấm chia hết cho 3', 'Dots divisible by 3')) +
     rect(24, 74, 146, 184, '#f0fdf4', GREEN, ' rx="12"') + rect(182, 74, 194, 184, PAPER, LINE, ' rx="12"') +
     lb(97, 104, q('xảy ra', 'happens'), { fill: GREEN }) + lb(279, 104, q('không xảy ra', 'does not happen')) +
     die(41, 168, 3) + die(105, 168, 6) + [1, 2, 4, 5].map(function (n, i) { return die(224 + 62 * (i % 2), 140 + 57 * Math.floor(i / 2), n); }).join(''), 274);
@@ -160,7 +160,7 @@
               { svg: picBag, alt: q('Túi có bóng đỏ, bóng xanh, bóng vàng; mũi tên chỉ sang ba quả bóng riêng.', 'A bag with a red, a blue and a yellow ball; an arrow points to the three balls one by one.'),
                 text: q('Nhắm mắt lấy một quả bóng: có thể ra đỏ, xanh hoặc vàng. Đó là các kết quả có thể.', 'Take one ball with your eyes shut: it can be red, blue or yellow. These are the possible outcomes.') },
               { svg: picEvent, alt: q('Mặt 3 và mặt 6 nằm trong ô xảy ra; mặt 1, 2, 4, 5 nằm trong ô không xảy ra.', 'Faces 3 and 6 are in the box "happens"; faces 1, 2, 4 and 5 are in "does not happen".'),
-                text: q('Sự kiện "số chấm chia hết cho 3" xảy ra khi ra mặt 3 hoặc mặt 6. Ra mặt khác thì không.', 'The event "the dots divide by 3" happens with a 3 or a 6. With any other face it does not.') },
+                text: q('Sự kiện "số chấm chia hết cho 3" xảy ra khi ra mặt 3 hoặc mặt 6. Ra mặt khác thì không.', 'The event "the number of dots is divisible by 3" happens with a 3 or a 6. With any other face it does not.') },
               { svg: picCaps, alt: q('25 chiếc nắp chai sau khi tung, 11 chiếc nằm ngửa.', '25 bottle caps after tossing; 11 lie open side up.'),
                 text: q('Tung nắp chai 25 lần thì có 11 lần nắp nằm ngửa. Ta viết n = 25 và k = 11.', 'Toss a bottle cap 25 times and it lands open side up 11 times. We write n = 25 and k = 11.') },
               { svg: picRatio, alt: q('Xác suất thực nghiệm bằng k trên n, bằng 11 trên 25, bằng 0,44.', 'Experimental probability is k over n, which is 11 over 25, or 0.44.'),
@@ -200,7 +200,7 @@
         figure: { svg: picSummary, alt: q('Bốn dòng: ba quả bóng, con xúc xắc, phân số k trên n, hai hàng chấm.', 'Four rows: three balls, a die, the fraction k over n, two rows of dots.') },
         keyPoints: [
           { svg: picBag, alt: q('Túi bóng và ba kết quả.', 'A bag of balls and three outcomes.'), text: q('Kết quả có thể: kể cả những kết quả chưa ra lần nào.', 'Possible outcomes include those that have not come up yet.') },
-          { svg: picEvent, alt: q('Sự kiện số chấm chia hết cho 3.', 'The event "the dots divide by 3".'), text: q('Sự kiện xảy ra hay không là tuỳ kết quả vừa ra.', 'Whether an event happens depends on the outcome.') },
+          { svg: picEvent, alt: q('Sự kiện số chấm chia hết cho 3.', 'The event "the number of dots is divisible by 3".'), text: q('Sự kiện xảy ra hay không là tuỳ kết quả vừa ra.', 'Whether an event happens depends on the outcome.') },
           { svg: picRatio, alt: q('k trên n.', 'k over n.'), text: q('Xác suất thực nghiệm: số lần xảy ra chia cho số lần thử.', 'Experimental probability: times it happens divided by trials.') },
           { svg: picSpread, alt: q('Tung 10 lần và tung 200 lần.', '10 tosses and 200 tosses.'), text: q('Thử nhiều lần thì tỉ số thường ít lệch hơn.', 'With many trials the ratio is usually less far off.') }
         ],
@@ -350,7 +350,7 @@
       review: {
         cards: [
           { id: 'r-outcomes', front: q('Muốn kể các kết quả có thể, con dựa vào đâu?', 'How do you list the possible outcomes?'), back: q('Dựa vào vật đem thử: trong túi có gì, xúc xắc có mặt nào. Kết quả chưa ra lần nào vẫn phải kể.', 'Look at the thing you use: what is in the bag, which faces the die has. Outcomes that have not come up yet still count.'), figure: { svg: picBag, alt: q('Túi có ba quả bóng.', 'A bag with three balls.') } },
-          { id: 'r-event', front: q('Gieo được mặt 4 chấm. Sự kiện "số chấm chia hết cho 3" có xảy ra không?', 'A die shows 4 dots. Does the event "the dots divide by 3" happen?'), back: q('Không, vì 4 không chia hết cho 3. Nó chỉ xảy ra khi ra mặt 3 hoặc mặt 6.', 'No, because 4 does not divide by 3. It happens only with a 3 or a 6.'), figure: { svg: picEvent, alt: q('Các mặt xúc xắc chia thành hai ô.', 'The faces of a die in two boxes.') } },
+          { id: 'r-event', front: q('Gieo được mặt 4 chấm. Sự kiện "số chấm chia hết cho 3" có xảy ra không?', 'A die shows 4 dots. Does the event "the number of dots is divisible by 3" happen?'), back: q('Không, vì 4 không chia hết cho 3. Nó chỉ xảy ra khi ra mặt 3 hoặc mặt 6.', 'No, because 4 is not divisible by 3. It happens only with a 3 or a 6.'), figure: { svg: picEvent, alt: q('Các mặt xúc xắc chia thành hai ô.', 'The faces of a die in two boxes.') } },
           { id: 'r-formula', front: q('Tính xác suất thực nghiệm thế nào?', 'How do you work out experimental probability?'), back: q('Lấy số lần sự kiện xảy ra (k) chia cho số lần thử (n).', 'Divide the times the event happens (k) by the number of trials (n).'), figure: { svg: picRatio, alt: q('k trên n, ví dụ 11 trên 25.', 'k over n, for example 11 over 25.') } },
           { id: 'r-stable', front: q('Vì sao nên thử nhiều lần?', 'Why should you do many trials?'), back: q('Thử ít lần thì tỉ số dễ lệch nhiều. Thử nhiều lần thì tỉ số thường ít lệch hơn, dù không phải lần nào cũng thế.', 'With few trials the ratio can easily be far off. With many it is usually less far off, though not every single time.'), figure: { svg: picSpread, alt: q('Tỉ số của các bạn tung 10 lần và tung 200 lần.', 'Ratios of friends with 10 tosses and with 200 tosses.') } },
           { id: 'r-bounds', front: q('Con tính được xác suất thực nghiệm lớn hơn 1. Con làm gì?', 'You get an experimental probability above 1. What do you do?'), back: q('Kiểm lại số đã đếm. Số lần xảy ra không thể nhiều hơn số lần thử.', 'Check your counts. An event cannot happen more often than the number of trials.'), figure: { svg: picLine, alt: q('Đường thẳng từ 0 đến 1.', 'A line from 0 to 1.') } }

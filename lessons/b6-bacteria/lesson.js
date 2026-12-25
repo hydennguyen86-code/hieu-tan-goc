@@ -133,7 +133,7 @@
             items: [
               { svg: picShapes, alt: q('Ba thẻ: vi khuẩn hình que, hình cầu, hình xoắn.', 'Three cards: rod-shaped, ball-shaped and spiral bacteria.'), text: q('Vi khuẩn nhỏ đến mức phải soi kính hiển vi, thường có hình que, hình cầu hoặc hình xoắn.', 'Bacteria are so small that you need a microscope; most are rods, balls or spirals.') },
               { svg: picCell, alt: q('Một tế bào vi khuẩn có thành, màng, tế bào chất và vùng nhân.', 'A bacterial cell with its wall, membrane, cytoplasm and nucleoid.'), text: q('Mỗi vi khuẩn là một tế bào. Vật chất di truyền nằm ở vùng nhân, không có màng bao quanh.', 'Each bacterium is one cell. Its genetic material lies in the nucleoid, with no membrane around it.') },
-              { svg: picMove, alt: q('Trong nước, một vi khuẩn quẫy roi, một vi khuẩn bám vào đá bằng lông.', 'In water, one bacterium swings its flagellum; another holds on to a stone with hairs.'), text: q('Nhiều loài có roi quẫy như mái chèo, hoặc có lông để bám.', 'Many kinds have a flagellum that works like an oar, or hairs for holding on.') }
+              { svg: picMove, alt: q('Trong nước, một vi khuẩn quay roi để bơi, một vi khuẩn bám vào đá bằng lông.', 'In water, one bacterium spins its flagellum to swim; another holds on to a stone with hairs.'), text: q('Nhiều loài có roi quay như chân vịt để bơi, hoặc có lông để bám.', 'Many kinds have a flagellum that spins like a propeller, or hairs for holding on.') }
             ]
           },
           {
@@ -239,7 +239,7 @@
               { text: q('Đặc nhanh hơn khi dùng hộp B', 'Thick sooner than with B'), feedback: q('Con nghĩ xem hấp thật nóng thì vi khuẩn khoẻ hơn hay yếu đi.', 'Does strong heat make bacteria stronger or weaker?') },
               { text: q('Đặc lại nhưng không hề chua', 'Thick, yet not sour at all'), feedback: q('Sữa đặc lại là nhờ thứ gì do vi khuẩn làm ra?', 'What do the bacteria make that turns milk thick?') }
             ],
-            explain: q('Giữ lạnh chỉ làm vi khuẩn chậm lại, nên hộp B dùng làm giống được. Khi làm sữa chua, con làm cùng người lớn.', 'Cold only slows bacteria down, so B works as a starter. Make yogurt together with a grown-up.')
+            explain: q('Giữ lạnh chỉ làm vi khuẩn chậm lại, nên hộp B dùng làm giống được. Mẻ sữa hỏng thì bỏ đi, không uống. Khi làm sữa chua, con làm cùng người lớn.', 'Cold only slows bacteria down, so B works as a starter. Throw a failed batch away; do not drink it. Make yogurt together with a grown-up.')
           },
           {
             id: 'b6ba-p5', type: 'mcq', kind: 'explain',

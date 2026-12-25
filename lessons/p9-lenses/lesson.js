@@ -273,8 +273,8 @@
           {
             type: 'text',
             text: q(
-              'Ảnh thật hứng được trên màn vì ánh sáng tới đúng chỗ đó. Ở chỗ ảnh ảo không có ánh sáng nào tới, ta chỉ thấy khi nhìn qua thấu kính.',
-              'A screen catches a real image because light really arrives there. No light arrives at a virtual image; you see it only by looking through the lens.'
+              'Ảnh thật hứng được trên màn vì ánh sáng tới đúng chỗ đó. Ở ảnh ảo, các tia không gặp nhau thật, ta chỉ thấy khi nhìn qua thấu kính.',
+              'A screen catches a real image because light really arrives there. At a virtual image the rays do not really meet, so a screen cannot catch it; you see it only by looking through the lens.'
             )
           },
           {
