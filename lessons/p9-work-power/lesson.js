@@ -1,121 +1,85 @@
+/* p9-work-power. Every situation, force, distance and time is made up ("giả sử") and worked out again in the test.
+ * Sources (read 2026-12-25):
+ * - Holding a load still or carrying it on level ground does no work on it, though the muscles still use energy:
+ *   OpenStax, "College Physics 2e", 7.1 Work: The Scientific Definition, https://openstax.org/books/college-physics-2e/pages/7-1-work-the-scientific-definition
+ * - 1 hp = 746 W; a person running up stairs reaches a few hundred watts (538 W in the example):
+ *   OpenStax, "College Physics 2e", 7.7 Power, https://openstax.org/books/college-physics-2e/pages/7-7-power
+ * - The heart gives about 1 W to the blood at rest: MDCalc, "Cardiac Power Output (CPO)", https://www.mdcalc.com/calc/10494/cardiac-power-output-cpo (seen as a search result);
+ *   about 1 J a beat is the value used at school.
+ * All figures are drawn for this lesson. */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
+  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
+  /* ---------- drawing kit ---------- */
+  var INK = '#1e293b', LINE = '#334155', BLUE = '#1d4ed8', RED = '#b91c1c', GREEN = '#15803d', BROWN = '#92400e';
+  function lab(x, y, vi, en, fill, anchor, size) { return T(x, y, vi, en, { size: size || 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor, size) { return lab(x, y, s, s, fill, anchor, size); }
+  function box(x, y, w, h, fill, line) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="12" fill="' + (fill || '#ffffff') + '" stroke="' + (line || '#94a3b8') + '" stroke-width="2"/>'; }
+  function ground(y, x1, x2) { return '<path d="M' + (x1 || 10) + ',' + y + ' H' + (x2 || 390) + '" stroke="' + LINE + '" stroke-width="4"/>'; }
+  function crate(x, bottom, ghost) {
+    return '<rect class="' + (ghost ? 'ghost' : 'load') + '" x="' + (x - 24) + '" y="' + (bottom - 34) + '" width="48" height="34" fill="' + (ghost ? 'none' : '#fbbf24') + '" stroke="' + (ghost ? '#94a3b8' : BROWN) + '" stroke-width="3"' + (ghost ? ' stroke-dasharray="6 5"' : '') + '/>';
+  }
+  function cart(x, y, ghost) {   // the middle of the cart is x, the wheels stand on y
+    var c = ghost ? '#94a3b8' : BLUE, d = ghost ? ' stroke-dasharray="6 5"' : '';
+    return '<path d="M' + (x - 34) + ',' + (y - 58) + ' L' + (x - 24) + ',' + (y - 14) + ' H' + (x + 26) + ' V' + (y - 46) + ' H' + (x - 31) + '" fill="' + (ghost ? 'none' : '#bfdbfe') + '" stroke="' + c + '" stroke-width="3" stroke-linejoin="round"' + d + '/><circle cx="' + (x - 16) + '" cy="' + (y - 7) + '" r="6" fill="' + (ghost ? 'none' : LINE) + '" stroke="' + c + '" stroke-width="2"/><circle cx="' + (x + 18) + '" cy="' + (y - 7) + '" r="6" fill="' + (ghost ? 'none' : LINE) + '" stroke="' + c + '" stroke-width="2"/>';
+  }
+  function force(x1, y1, x2, y2) { return arrow(x1, y1, x2, y2, RED, 6).replace('<path', '<path class="force"'); }
+  function dash(x1, y1, x2, y2, cls) { return '<line class="' + (cls || 'way') + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (cls === 'along' ? GREEN : BLUE) + '" stroke-width="' + (cls === 'along' ? 8 : 4) + '"' + (cls === 'along' ? '' : ' stroke-dasharray="8 6"') + '/>'; }
+  function clock(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="24" fill="#ffffff" stroke="' + LINE + '" stroke-width="4"/><path d="M' + x + ',' + (y - 16) + ' V' + y + ' H' + (x + 11) + '" fill="none" stroke="' + LINE + '" stroke-width="4" stroke-linecap="round"/>'; }
+  function pusher(x, y) { return '<circle cx="' + x + '" cy="' + (y - 78) + '" r="10" fill="#fed7aa" stroke="' + LINE + '" stroke-width="3"/><path d="M' + (x - 2) + ',' + (y - 67) + ' L' + (x - 10) + ',' + (y - 34) + ' L' + (x - 2) + ',' + y + ' M' + (x - 10) + ',' + (y - 34) + ' L' + (x - 28) + ',' + y + ' M' + (x - 4) + ',' + (y - 60) + ' L' + (x + 24) + ',' + (y - 58) + '" fill="none" stroke="' + LINE + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'; }
+
   function figHook() {
-    var inner = [
-      '<rect x="14" y="14" width="156" height="184" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(92, 40, 'Đứng yên giữ tạ', 'Holding bar still', { size: 16, weight: 700, fill: '#1e40af' }),
-      '<line x1="48" y1="104" x2="136" y2="104" stroke="#1e293b" stroke-width="6"/>',
-      '<rect x="40" y="88" width="14" height="32" rx="3" fill="#475569"/>',
-      '<rect x="130" y="88" width="14" height="32" rx="3" fill="#475569"/>',
-      T(92, 168, 's = 0 -> A = 0', 's = 0 -> A = 0', { size: 15, weight: 700, fill: '#1d4ed8' }),
-
-      '<rect x="190" y="14" width="156" height="184" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>',
-      T(268, 40, 'Nâng tạ lên cao', 'Lifting bar up', { size: 16, weight: 700, fill: '#065f46' }),
-      '<line x1="224" y1="86" x2="312" y2="86" stroke="#1e293b" stroke-width="6"/>',
-      '<rect x="216" y="70" width="14" height="32" rx="3" fill="#16a34a"/>',
-      '<rect x="306" y="70" width="14" height="32" rx="3" fill="#16a34a"/>',
-      '<line x1="268" y1="138" x2="268" y2="104" stroke="#16a34a" stroke-width="4"/>',
-      '<polygon points="268,96 260,108 276,108" fill="#16a34a"/>',
-      T(268, 168, 's > 0 -> A = F·s', 's > 0 -> A = F·s', { size: 15, weight: 700, fill: '#047857' })
-    ];
-    return '<svg viewBox="0 0 360 212" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+    return card(ground(214) + '<circle cx="150" cy="104" r="15" fill="#fed7aa" stroke="' + LINE + '" stroke-width="4"/><path d="M150,120 V168 M126,214 L134,190 L150,168 L166,190 L174,214 M106,52 L120,90 L150,126 L180,90 L194,52" fill="none" stroke="' + LINE + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M46,50 H254" stroke="#64748b" stroke-width="6"/><rect x="36" y="16" width="16" height="68" rx="4" fill="#475569"/><rect x="58" y="26" width="10" height="48" rx="3" fill="#94a3b8"/><rect x="248" y="16" width="16" height="68" rx="4" fill="#475569"/><rect x="232" y="26" width="10" height="48" rx="3" fill="#94a3b8"/>' +
+      clock(330, 92) + lab(330, 152, '10 giây', '10 seconds', INK), 230);
   }
-
-  function figWorkFormula() {
-    var inner = [
-      '<rect x="14" y="14" width="332" height="180" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>',
-      '<rect x="44" y="80" width="70" height="46" rx="6" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2.5"/>',
-      '<line x1="114" y1="103" x2="226" y2="103" stroke="#dc2626" stroke-width="4"/>',
-      '<polygon points="232,103 218,95 218,111" fill="#dc2626"/>',
-      T(170, 80, 'Lực F', 'Force F', { size: 16, weight: 700, fill: '#b91c1c' }),
-      '<line x1="44" y1="142" x2="286" y2="142" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="6,4"/>',
-      T(180, 168, 'Quãng đường s -> A = F · s (J)', 'Distance s -> A = F · s (J)', { size: 16, weight: 700, fill: '#0f172a' })
-    ];
-    return '<svg viewBox="0 0 360 208" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  function figPush() {
+    return card(ground(150) + cart(120, 150, true) + pusher(226, 150) + cart(286, 150) + force(318, 118, 374, 118) + lab(330, 64, 'Lực đẩy', 'Push', RED) + dash(120, 170, 286, 170) + lab(203, 200, 'Xe chạy tới', 'The cart moves', BLUE), 232);
   }
-
-  function figPowerFormula() {
-    var inner = [
-      '<rect x="14" y="14" width="156" height="174" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(92, 42, 'Xe 1: 500 J / 10 s', 'Lift 1: 500 J / 10 s', { size: 15, weight: 700, fill: '#92400e' }),
-      '<rect x="42" y="96" width="100" height="24" rx="5" fill="#fbbf24"/>',
-      T(92, 156, '50 J mỗi giây', '50 J per second', { size: 15, weight: 700, fill: '#78350f' }),
-
-      '<rect x="190" y="14" width="156" height="174" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>',
-      T(268, 42, 'Xe 2: 700 J / 15 s', 'Lift 2: 700 J / 15 s', { size: 15, weight: 700, fill: '#065f46' }),
-      '<rect x="218" y="96" width="94" height="24" rx="5" fill="#34d399"/>',
-      T(268, 156, '~46,7 J mỗi giây', '~46.7 J per second', { size: 15, weight: 700, fill: '#047857' })
-    ];
-    return '<svg viewBox="0 0 360 202" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  function figWork() {   // 80 px a metre
+    return card(ground(130) + cart(90, 130, true) + cart(250, 130) + force(284, 98, 362, 98) + same(326, 70, 'F = 50 N', RED) + dash(90, 150, 250, 150, 'along') + same(170, 186, 's = 2 m', GREEN) + same(200, 226, 'A = F · s = 50 · 2 = 100 J', INK), 244);
   }
-
+  function figZero() {
+    return card(ground(170) + '<path d="M176,152 V120 H214 V92 H256 V152 Z" fill="#fb923c" stroke="#9a3412" stroke-width="3"/><path d="M168,162 V60 M168,110 H112" stroke="' + LINE + '" stroke-width="5" fill="none"/><circle cx="192" cy="158" r="11" fill="' + LINE + '"/><circle cx="240" cy="158" r="11" fill="' + LINE + '"/>' + crate(138, 108) +
+      force(138, 68, 138, 20) + lab(122, 40, 'Lực nâng', 'Lift force', RED, 'end', 22) + arrow(276, 122, 352, 122, BLUE) + lab(308, 74, 'Hướng đi', 'Motion', BLUE) + same(200, 208, 'A = 0', INK, 'middle', 25), 226);
+  }
+  function figPart() {   // 40 px a metre: 4 m across, 3 m up, 5 m along the path
+    return card(ground(186) + crate(90, 186, true) + crate(250, 66) + dash(90, 186, 250, 66) + dash(250, 186, 250, 66, 'along') + same(150, 118, '5 m', BLUE, 'end') + same(266, 140, '3 m', GREEN, 'start') + force(296, 72, 296, 22) + same(314, 54, 'F', RED, 'start') + same(200, 226, 'A = F · 3', INK, 'middle', 25), 244);
+  }
+  function figRace() {   // one block = 100 J in each second
+    function row(y, A, t, p, fill) {
+      var s = same(16, y, A + ' J', INK, 'start') + same(116, y, t + ' s', INK, 'start');
+      for (var i = 0; i < p / 100; i++) s += '<rect class="block" x="' + (178 + 48 * i) + '" y="' + (y - 24) + '" width="44" height="30" rx="4" fill="' + fill + '" stroke="' + LINE + '" stroke-width="2"/>';
+      return s + same(388, y, p + ' W', GREEN, 'end');
+    }
+    return card(lab(202, 36, 'Mỗi giây làm được', 'Done each second', GREEN) + row(104, 600, 3, 200, '#86efac') + row(164, 900, 9, 100, '#86efac'), 192);
+  }
+  function figWatt() {   // 100 px a metre
+    return card(ground(166) + '<circle class="ghost" cx="120" cy="148" r="15" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 5"/><circle class="load" cx="120" cy="48" r="15" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/><path d="M120,33 V24" stroke="#166534" stroke-width="4"/>' + force(84, 74, 84, 28) + same(68, 60, '1 N', RED, 'end') + dash(154, 148, 154, 48, 'along') + same(168, 106, '1 m', GREEN, 'start') + clock(290, 70) + same(290, 130, '1 s') + same(200, 206, 'P = 1 J : 1 s = 1 W', INK, 'middle', 25), 224);
+  }
   function figUnits() {
-    var inner = [
-      '<rect x="14" y="14" width="332" height="78" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(180, 40, 'Công A: 1 J = 1 N·m', 'Work A: 1 J = 1 N·m', { size: 16, weight: 700, fill: '#1e40af' }),
-      T(180, 70, '1 kJ = 1 000 J · 1 cal = 4,186 J', '1 kJ = 1,000 J · 1 cal = 4.186 J', { size: 15, fill: '#1d4ed8' }),
-
-      '<rect x="14" y="106" width="332" height="78" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(180, 132, 'Công suất P: 1 W = 1 J/s', 'Power P: 1 W = 1 J/s', { size: 16, weight: 700, fill: '#92400e' }),
-      T(180, 162, '1 kW = 1 000 W · 1 HP = 746 W', '1 kW = 1,000 W · 1 HP = 746 W', { size: 15, fill: '#78350f' })
-    ];
-    return '<svg viewBox="0 0 360 198" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+    return card(box(9, 10, 382, 118, '#eff6ff', BLUE) + '<path d="M34,58 C34,36 52,40 56,42 C60,40 78,36 78,58 C78,78 64,90 56,86 C48,90 34,78 34,58 Z" fill="#fca5a5" stroke="#b91c1c" stroke-width="3"/><path d="M56,42 V28" stroke="' + GREEN + '" stroke-width="4"/>' + lab(98, 42, '1 kJ = 1 000 J', '1 kJ = 1,000 J', BLUE, 'start') + lab(98, 95, '1 cal = 4,186 J', '1 cal = 4.186 J', BLUE, 'start') +
+      box(9, 140, 382, 108, '#fef3c7', BROWN) + '<g transform="translate(52 192)"><rect x="-26" y="-6" width="34" height="28" rx="6" fill="#93c5fd" stroke="#1e3a8a" stroke-width="3"/><circle cx="16" cy="8" r="14" fill="#60a5fa" stroke="#1e3a8a" stroke-width="3"/><path d="M16,-6 V-28 M-28,28 H30" stroke="#1e3a8a" stroke-width="6"/></g>' + lab(98, 176, '1 kW = 1 000 W', '1 kW = 1,000 W', BROWN, 'start') + same(98, 232, '1 HP = 746 W', BROWN, 'start'), 260);
   }
-
-  function figSummaryMap() {
-    var inner = [
-      '<rect x="92" y="12" width="176" height="52" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>',
-      T(180, 34, 'Truyền năng lượng', 'Energy transfer', { size: 16, weight: 700, fill: '#312e81' }),
-
-      '<line x1="130" y1="64" x2="88" y2="112" stroke="#475569" stroke-width="2.5"/>',
-      '<line x1="230" y1="64" x2="272" y2="112" stroke="#475569" stroke-width="2.5"/>',
-
-      '<rect x="14" y="114" width="148" height="86" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(88, 144, 'Công A = F · s', 'Work A = F · s', { size: 16, weight: 700, fill: '#1e40af' }),
-      T(88, 174, 'Đơn vị: jun (J)', 'Unit: joule (J)', { size: 15, fill: '#1d4ed8' }),
-
-      '<rect x="198" y="114" width="148" height="86" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
-      T(272, 144, 'Công suất P = A / t', 'Power P = A / t', { size: 16, weight: 700, fill: '#92400e' }),
-      T(272, 174, 'Đơn vị: oát (W)', 'Unit: watt (W)', { size: 15, fill: '#78350f' })
-    ];
-    return '<svg viewBox="0 0 360 214" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  function figMap() {
+    return card(box(14, 12, 168, 44, '#fee2e2', RED) + same(98, 42, 'F (N)', RED) + box(218, 12, 168, 44, '#dbeafe', BLUE) + same(302, 42, 's (m)', BLUE) + arrow(110, 60, 150, 88) + arrow(290, 60, 250, 88) +
+      box(60, 94, 280, 50, '#dcfce7', GREEN) + same(200, 127, 'A = F · s (J)', GREEN, 'middle', 25) + arrow(200, 150, 200, 200) + same(222, 184, ': t', INK, 'start') + clock(310, 176) +
+      box(60, 208, 280, 50, '#fef3c7', BROWN) + same(200, 241, 'P = A : t (W)', BROWN, 'middle', 25), 270);
   }
-
-  function figKpCard(bg, st, vi, en) {
-    return '<svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="12" y="12" width="296" height="116" rx="14" fill="' + bg + '" stroke="' + st + '" stroke-width="2.5"/>' +
-      T(160, 62, vi, en, { size: 17, weight: 700, fill: '#0f172a' }) +
-      '</svg>';
-  }
-
-  function figConnectEnergy() {
-    var inner = [
-      '<rect x="14" y="16" width="148" height="162" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>',
-      T(88, 48, 'Thực hiện công', 'Doing work', { size: 16, weight: 700, fill: '#1e40af' }),
-      T(88, 112, 'Đẩy xe đi đoạn s', 'Push cart by s', { size: 15, fill: '#1d4ed8' }),
-
-      '<line x1="166" y1="97" x2="192" y2="97" stroke="#334155" stroke-width="3"/>',
-      '<polygon points="195,97 185,91 185,103" fill="#334155"/>',
-
-      '<rect x="198" y="16" width="148" height="162" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>',
-      T(272, 48, 'Cơ năng tăng', 'Energy increases', { size: 16, weight: 700, fill: '#065f46' }),
-      T(272, 112, 'Xe có động năng', 'Cart gains KE', { size: 15, fill: '#047857' })
-    ];
-    return '<svg viewBox="0 0 360 194" xmlns="http://www.w3.org/2000/svg">' + inner.join('') + '</svg>';
+  function figShelf() {   // 80 px a metre
+    return card(ground(196) + '<path d="M196,76 H330 M322,76 V196" stroke="' + BROWN + '" stroke-width="6" fill="none"/>' +
+      '<path class="bag" d="M224,73 V42 Q224,30 236,30 H264 Q276,30 276,42 V73 Z" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="3"/><path d="M240,30 V20 H260 V30" fill="none" stroke="' + BLUE + '" stroke-width="4"/>' +
+      '<path class="ghost" d="M94,193 V162 Q94,150 106,150 H134 Q146,150 146,162 V193 Z" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 5"/>' + same(120, 132, '40 N') + '<path d="M210,82 V192 M202,92 L210,82 L218,92 M202,182 L210,192 L218,182" fill="none" stroke="' + LINE + '" stroke-width="3"/>' + lab(228, 142, '1,5 m', '1.5 m', INK, 'start'), 212);
   }
 
   KL.registerLesson({
     id: 'p9-work-power',
-    version: 1,
+    version: 2,
     minutes: 30,
-    summary: q(
-      'Khi nào một lực thực hiện công cơ học và vì sao máy làm nhiều công hơn chưa chắc có công suất lớn hơn?',
-      'When does a force do mechanical work, and why can more work still mean lower power?'
-    ),
+    summary: q('Mệt nhoài mà vật lí vẫn bảo công bằng 0. Khi nào lực mới sinh công, và làm nhiều có chắc là mạnh hơn?', 'You are worn out, yet physics says the work is 0. When does a force do work, and does doing more mean having more power?'),
     terms: [
       { vi: 'công cơ học', en: 'mechanical work' },
       { vi: 'jun (J)', en: 'joule (J)' },
@@ -132,279 +96,198 @@
     ],
     steps: {
       hook: {
-        scenario: q(
-          'Một vận động viên nâng thanh tạ lên cao rồi đứng yên giữ nguyên trên vai suốt 10 giây.',
-          'A weightlifter lifts a barbell and then holds it completely still on their shoulders for 10 seconds.'
-        ),
-        figure: {
-          svg: figHook(),
-          alt: q('Bên trái: đứng yên giữ tạ (s = 0, công A = 0). Bên phải: nâng tạ lên cao (s > 0, công A = F·s).', 'Left: holding bar still (s = 0, A = 0). Right: lifting bar up (s > 0, A = F·s).')
-        },
-        prompt: q('Trong 10 giây đứng yên giữ tạ đó, lực giữ tạ có thực hiện công cơ học không?', 'During those 10 seconds of holding still, does the holding force do mechanical work?'),
+        scenario: q('Một vận động viên đã nâng xong thanh tạ. Bây giờ người đó đứng im, giữ tạ trên đầu suốt 10 giây, tay run lên vì mỏi.', 'A weightlifter has finished lifting a barbell. Now they stand still and hold it overhead for 10 seconds, arms shaking with effort.'),
+        figure: { svg: figHook(), alt: q('Vận động viên đứng im giữ thanh tạ trên đầu, đồng hồ bên cạnh chỉ 10 giây.', 'A weightlifter standing still with a barbell overhead, next to a clock marked 10 seconds.') },
+        prompt: q('Trong 10 giây đó, tay có truyền thêm năng lượng cho thanh tạ không?', 'During those 10 seconds, do the arms give the barbell any more energy?'),
         options: [
-          { text: q('Không, vì thanh tạ không dịch chuyển (s = 0)', 'No, because the barbell does not move (s = 0)') },
-          { text: q('Có, vì vận động viên phải dùng lực rất lớn và mỏi tay', 'Yes, because the lifter uses a huge force and tires') },
-          { text: q('Có, và công tăng dần theo thời gian giữ tạ', 'Yes, and the work grows with holding time') }
+          { text: q('Không truyền thêm chút nào', 'No, none at all') },
+          { text: q('Có, vì tay phải gồng rất mạnh', 'Yes, because the arms push very hard') },
+          { text: q('Có, giữ càng lâu càng nhiều', 'Yes, and more the longer they hold') }
         ],
         answer: 0,
-        reveal: q(
-          'Đúng rồi! Trong vật lí, công cơ học chỉ có khi lực làm vật dịch chuyển theo hướng của lực; khi đứng yên thì s = 0 nên A = 0.',
-          'Right! In physics, mechanical work requires displacement along the force; when stationary, s = 0 so A = 0.'
-        )
+        reveal: q('Không chút nào. Thanh tạ không lên cao hơn, cũng không chạy nhanh hơn, nên năng lượng của tạ giữ nguyên. Vật lí nói lực của tay lúc đó không sinh công. Người vẫn mỏi, vì cơ bắp gồng lên vẫn tốn năng lượng của cơ thể.',
+          'None at all. The barbell gets no higher and no faster, so its energy stays the same. Physics says the arms do no work on it then. The lifter still gets tired, because tense muscles keep using the body’s own energy.')
       },
       explore: {
-        intro: q(
-          'Kéo các thanh trượt lực F, độ cao nâng s và thời gian t để xem công A và công suất P thay đổi thế nào.',
-          'Drag the force F, height s, and time t sliders to explore how work A and power P change.'
-        ),
+        intro: q('Có hai trò, mỗi trò sáu câu. Con nhìn hình rồi đoán, đoán xong hình mới hiện kết quả. Lần đoán đầu của mỗi câu mới được tính.', 'There are two games with six questions each. Look at the picture and guess; then the result appears. Only your first guess counts.'),
         widget: 'p9-work-power/lift-crate',
         tasks: [
-          { id: 'p9wp-t1', auto: true, text: q('Chỉnh lực F và độ cao s để tạo ra công A ≥ 2 000 J.', 'Adjust F and s to produce work A ≥ 2,000 J.') },
-          { id: 'p9wp-t2', auto: true, text: q('Giảm thời gian xuống t ≤ 4 s sao cho công suất P ≥ 400 W.', 'Lower time to t ≤ 4 s so that power P ≥ 400 W.') }
+          { id: 'p9wp-t1', auto: true, text: q('Trò “Công bao nhiêu”. Con đoán đúng ngay lần đầu ở 4 câu.', 'Game “How much work”. Get 4 questions right on the first guess.') },
+          { id: 'p9wp-t2', auto: true, text: q('Trò “Ai công suất lớn”. Con đoán đúng ngay lần đầu ở 4 câu.', 'Game “Who has more power”. Get 4 questions right on the first guess.') }
         ]
       },
       why: {
         blocks: [
           {
             type: 'chain',
-            title: q('Từ công cơ học đến công suất', 'From mechanical work to power'),
+            title: q('Khi nào lực sinh công?', 'When does a force do work?'),
             items: [
-              {
-                svg: figWorkFormula(),
-                alt: q('Lực F kéo vật dịch chuyển đoạn s theo hướng lực: A = F·s (J).', 'Force F moves an object distance s along the force: A = F·s (J).'),
-                text: q('Công là số đo năng lượng truyền qua tương tác. Khi lực cùng hướng dịch chuyển: A = F · s.', 'Work measures energy transferred by interaction. Along the force direction: A = F · s.')
-              },
-              {
-                svg: figPowerFormula(),
-                alt: q('So sánh 2 xe nâng SGK: 500 J trong 10 s (50 W) lớn hơn 700 J trong 15 s (~46,7 W).', 'Comparing two lifts: 500 J in 10 s (50 W) beats 700 J in 15 s (~46.7 W).'),
-                text: q('Công suất là tốc độ thực hiện công: P = A / t. Làm cùng công nhanh hơn thì công suất lớn hơn.', 'Power is the rate of doing work: P = A / t. Doing the same work faster means higher power.')
-              },
-              {
-                svg: figUnits(),
-                alt: q('Đơn vị công J, kJ, cal và đơn vị công suất W, kW, HP (1 HP = 746 W).', 'Work units J, kJ, cal and power units W, kW, HP (1 HP = 746 W).'),
-                text: q('Công đo bằng J, kJ, cal, BTU; công suất đo bằng W, kW, HP (1 HP = 746 W).', 'Work uses J, kJ, cal, BTU; power uses W, kW, HP (1 HP = 746 W).')
-              }
+              { svg: figPush(), alt: q('Một người đẩy xe hàng từ chỗ cũ (nét đứt) tới chỗ mới, lực đẩy hướng tới trước.', 'A person pushes a cart from its old place (dashed) to a new one; the push points forward.'),
+                text: q('Con đẩy, xe đang đứng yên bắt đầu chạy. Năng lượng đã truyền từ con sang xe.', 'You push, and a cart at rest starts to move. Energy has passed from you to the cart.') },
+              { svg: figWork(), alt: q('Lực 50 N đẩy xe đi 2 m theo hướng của lực, công là 100 J.', 'A 50 N force pushes a cart 2 m along its own direction; the work is 100 J.'),
+                text: q('Phần năng lượng lực truyền đi gọi là công. Lực không đổi, vật đi theo hướng của lực thì A = F · s.', 'The energy a force passes on is called work. For a steady force, with motion along it, A = F · s.') },
+              { svg: figZero(), alt: q('Xe nâng giữ thùng hàng và chạy ngang. Lực nâng hướng lên, hướng đi nằm ngang, công bằng 0.', 'A forklift holds a crate and drives sideways. The lift force points up, the motion is level, the work is 0.'),
+                text: q('Lực vuông góc với hướng đi không đẩy vật tới, cũng không cản lại. Công của lực đó bằng 0.', 'A force at right angles to the motion neither pushes the object on nor holds it back. Its work is 0.') },
+              { svg: figPart(), alt: q('Thùng hàng đi chéo 5 m, lên cao 3 m. Lực F hướng lên, công là F nhân 3.', 'A crate moves 5 m on a slant and gets 3 m higher. The force F points up; the work is F times 3.'),
+                text: q('Vật đi chéo thì chỉ tính phần đi theo hướng của lực. Ở đây là 3 m, không phải 5 m.', 'On a slanted path, count only the part along the force: here 3 m, not 5 m.') }
             ]
           },
-          {
-            type: 'text',
-            text: q(
-              'Lực vuông góc hướng dịch chuyển có công bằng 0. Công suất cũng đo tốc độ chuyển hoá năng lượng (đèn 50 W chuyển 50 J/s).',
-              'A force perpendicular to motion does zero work. Power also measures energy rate (a 50 W bulb uses 50 J/s).'
-            )
-          },
+          { type: 'callout', kind: 'myth', text: q('“Mệt nghĩa là đã sinh công.” Không hẳn. Con đẩy bức tường toát mồ hôi, nhưng tường đứng yên thì chẳng nhận năng lượng nào từ lực đẩy.', '“Being tired means you did work.” Not quite. Push a wall until you sweat: it stays put, so your push gives it no energy.') },
           {
             type: 'check',
             question: {
-              id: 'p9wp-c1',
-              type: 'mcq',
-              prompt: q(
-                'Một người xách xô nước đi đều trên sân nằm ngang. Lực nâng thẳng đứng của tay có thực hiện công cơ học không?',
-                'A person carries a bucket steadily across a flat yard. Does the upward force do mechanical work?'
-              ),
+              id: 'p9wp-c1', type: 'mcq',
+              prompt: q('Con đẩy xe siêu thị chạy thẳng trên sàn nằm ngang. Xe chịu lực đẩy hướng tới trước, trọng lực và lực đỡ của sàn. Những lực nào sinh công lên xe?', 'You push a shopping cart straight across a level floor. It feels your forward push, gravity and the support of the floor. Which of them do work on the cart?'),
               options: [
-                { text: q('Không, vì lực nâng vuông góc hướng đi ngang', 'No, upward force is perpendicular to motion'), correct: true, feedback: q('Chính xác! Lực vuông góc với phương dịch chuyển thì công của lực đó bằng 0.', 'Correct! A force perpendicular to displacement does zero work.') },
-                { text: q('Có, bằng trọng lượng xô nước nhân quãng đường đi ngang', 'Yes, equal to bucket weight times the horizontal distance'), feedback: q('Công thức A = F · s chỉ dùng khi vật dịch chuyển theo hướng của lực.', 'A = F · s only applies when displacement is along the force.') },
-                { text: q('Có, miễn là người đó đi thật nhanh trên sân', 'Yes, as long as the person walks very fast'), feedback: q('Đi nhanh hay chậm vẫn vuông góc phương thẳng đứng nên công lực nâng vẫn bằng 0.', 'Speed does not change the 90-degree angle; upward work stays zero.') },
-                { text: q('Chỉ bằng 0 khi chiếc xô rỗng không có nước', 'Only zero when the bucket is empty'), feedback: q('Dù xô nặng hay nhẹ, lực thẳng đứng vuông góc dịch chuyển ngang đều cho công bằng 0.', 'Heavy or light, a vertical force perpendicular to horizontal motion does zero work.') }
+                { text: q('Chỉ có lực đẩy', 'Only the push'), correct: true, feedback: q('Xe đi ngang, hai lực còn lại đều thẳng đứng.', 'The cart moves level, and the other two forces are vertical.') },
+                { text: q('Chỉ có trọng lực', 'Only gravity'), feedback: q('Con xem xe có đi xuống thấp hơn chút nào không.', 'Check whether the cart gets any lower.') },
+                { text: q('Lực đẩy và trọng lực', 'The push and gravity'), feedback: q('Con so hướng của từng lực với hướng xe chạy.', 'Compare the direction of each force with the way the cart goes.') },
+                { text: q('Cả ba lực', 'All three forces'), feedback: q('Có lực tác dụng thôi chưa đủ. Con xem vật có đi theo hướng của lực đó không.', 'A force alone is not enough. Check whether the object moves along that force.') }
               ],
-              explain: q('Khi phương của lực vuông góc với phương dịch chuyển thì công của lực đó bằng 0.', 'When a force is perpendicular to the direction of motion, its work is zero.')
+              explain: q('Trọng lực kéo xuống, sàn đỡ lên, cả hai vuông góc với hướng xe chạy nên công bằng 0. Chỉ lực đẩy cùng hướng với xe.', 'Gravity pulls down and the floor pushes up, both at right angles to the motion, so their work is 0. Only the push points the way the cart goes.')
             }
-          }
+          },
+          {
+            type: 'chain',
+            title: q('Làm nhanh hay chậm?', 'How fast is the work done?'),
+            items: [
+              { svg: figRace(), alt: q('Máy trên làm 600 J trong 3 s, mỗi giây 200 J. Máy dưới làm 900 J trong 9 s, mỗi giây 100 J.', 'The top machine does 600 J in 3 s, 200 J each second. The bottom one does 900 J in 9 s, 100 J each second.'),
+                text: q('Máy dưới làm nhiều công hơn nhưng lâu hơn. Muốn biết máy nào làm nhanh, con tính công trong mỗi giây.', 'The bottom machine does more work but takes longer. To see which is faster, find the work done each second.') },
+              { svg: figWatt(), alt: q('Quả táo nặng 1 N được nâng lên 1 m trong 1 s, công suất 1 W.', 'An apple weighing 1 N is lifted 1 m in 1 s; the power is 1 W.'),
+                text: q('Công trong mỗi giây gọi là công suất, P = A : t. Mỗi giây 1 J là 1 W.', 'Work done each second is called power, P = A : t. One joule each second is 1 W.') },
+              { svg: figUnits(), alt: q('Công và năng lượng: 1 kJ = 1 000 J, 1 cal = 4,186 J. Công suất: 1 kW = 1 000 W, 1 HP = 746 W.', 'Work and energy: 1 kJ = 1,000 J, 1 cal = 4.186 J. Power: 1 kW = 1,000 W, 1 HP = 746 W.'),
+                text: q('Jun đo công, oát đo công suất. Máy bơm, xe máy còn hay ghi mã lực, viết tắt là HP.', 'Joules measure work, watts measure power. Pumps and motorbikes are often marked in horsepower, HP.') }
+            ]
+          },
+          { type: 'callout', kind: 'tip', text: q('Đèn, bếp cũng có công suất, đó là số jun điện năng chuyển hoá mỗi giây. Điều hoà hay ghi BTU/h, 1 BTU/h khoảng 0,293 W.', 'Lamps and hobs have power too: the joules of electrical energy converted each second. Air conditioners use BTU/h; 1 BTU/h is about 0.293 W.') },
+          { type: 'callout', kind: 'myth', text: q('“Công suất lớn thì sinh nhiều công.” Chưa chắc. Máy mạnh chỉ chạy một giây có thể làm ít công hơn máy yếu chạy cả giờ.', '“More power means more work.” Not always. A strong machine running for one second may do less work than a weak one running for an hour.') },
+          { type: 'callout', kind: 'model', text: q('Bài này coi lực không đổi và vật được nâng đều, nên lực nâng bằng trọng lượng. Vật 1 kg nặng khoảng 10 N.', 'Here forces stay the same and loads rise steadily, so the lifting force equals the weight. A mass of 1 kg weighs about 10 N.') }
         ]
       },
       summary: {
-        figure: {
-          svg: figSummaryMap(),
-          alt: q('Sơ đồ nối Truyền năng lượng với Công A = F·s (J) và Công suất P = A/t (W).', 'Diagram linking Energy transfer to Work A = F·s (J) and Power P = A/t (W).'),
-          caption: q('Công đo năng lượng truyền; công suất đo tốc độ thực hiện công.', 'Work measures energy transferred; power measures how fast.')
-        },
+        figure: { svg: figMap(), alt: q('Lực F nhân với quãng đường s theo hướng của lực được công A; chia A cho thời gian t được công suất P.', 'Force F times the distance s along the force gives the work A; dividing A by the time t gives the power P.'),
+          caption: q('Có công rồi, chia cho thời gian mới ra công suất.', 'Once you have the work, divide by the time to get the power.') },
         keyPoints: [
-          {
-            svg: figKpCard('#eff6ff', '#2563eb', 'A = F · s (J)', 'A = F · s (J)'),
-            alt: q('Công thức công cơ học A = F·s.', 'Formula A = F·s.'),
-            text: q('Công cơ học: A = F·s, đơn vị jun (J).', 'Mechanical work: A = F·s, unit joule (J).')
-          },
-          {
-            svg: figKpCard('#f1f5f9', '#64748b', 'Đứng yên / vuông góc', 'Still / perpendicular'),
-            alt: q('Trường hợp công bằng 0.', 'Zero work cases.'),
-            text: q('Vật đứng yên hoặc đi vuông góc phương lực thì A = 0.', 'Still or perpendicular motion gives A = 0.')
-          },
-          {
-            svg: figKpCard('#fef3c7', '#d97706', 'P = A / t (W)', 'P = A / t (W)'),
-            alt: q('Công thức công suất P = A/t.', 'Formula P = A/t.'),
-            text: q('Công suất: P = A/t, đơn vị oát (W).', 'Power: P = A/t, unit watt (W).')
-          },
-          {
-            svg: figKpCard('#ecfdf5', '#10b981', '1 HP = 746 W', '1 HP = 746 W'),
-            alt: q('Quy đổi đơn vị công suất.', 'Power unit conversions.'),
-            text: q('Đổi đơn vị: 1 kJ=1000 J, 1 kW=1000 W, 1 HP=746 W.', 'Units: 1 kJ=1000 J, 1 kW=1000 W, 1 HP=746 W.')
-          }
+          { svg: figWork(), alt: q('Lực 50 N đẩy xe đi 2 m, công 100 J.', 'A 50 N force pushes a cart 2 m: 100 J of work.'), text: q('Công A = F · s, đo bằng jun (J).', 'Work A = F · s, measured in joules (J).') },
+          { svg: figPart(), alt: q('Vật đi chéo 5 m, lên cao 3 m, chỉ tính 3 m.', 'The load moves 5 m on a slant, 3 m up; only 3 m count.'), text: q('Quãng đường s chỉ tính theo hướng của lực.', 'The distance s counts only along the force.') },
+          { svg: figZero(), alt: q('Lực nâng vuông góc với hướng đi, công bằng 0.', 'The lift force is at right angles to the motion; the work is 0.'), text: q('Vật đứng yên hoặc đi vuông góc với lực thì A = 0.', 'If the object stays still or moves at right angles, A = 0.') },
+          { svg: figWatt(), alt: q('Nâng quả táo 1 N lên 1 m trong 1 s, công suất 1 W.', 'Lifting a 1 N apple 1 m in 1 s: 1 W.'), text: q('Công suất P = A : t, đo bằng oát (W).', 'Power P = A : t, measured in watts (W).') }
         ],
-        links: [
-          {
-            lesson: 'p9-mechanical-energy',
-            note: q(
-              'Thực hiện công là cách truyền năng lượng làm thay đổi động năng và thế năng đã học ở Bài 2–3 (Động năng, Thế năng và Cơ năng).',
-              'Doing work transfers energy, changing kinetic and potential energy from Mechanical Energy.'
-            )
-          }
-        ]
+        links: [{ lesson: 'p9-mechanical-energy', note: q('Ở bài Cơ năng con đã gặp động năng và thế năng. Sinh công lên vật là cách làm hai năng lượng đó tăng lên.', 'In the lesson on mechanical energy you met kinetic and potential energy. Doing work on an object is a way to raise them.') }]
       },
       practice: {
         questions: [
           {
-            id: 'p9wp-p1',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q('Trường hợp nào sau đây có thực hiện công cơ học?', 'In which situation is mechanical work being done?'),
+            id: 'p9wp-p1', type: 'mcq', kind: 'explain',
+            prompt: q('Con ném quả bóng. Sau khi rời tay, bóng bay thêm 10 m mới chạm đất. Trong 10 m đó, tay con có sinh công lên bóng không?', 'You throw a ball. After leaving your hand it flies 10 m before landing. Over those 10 m, does your hand do work on the ball?'),
             options: [
-              { text: q('Xe nâng đưa thùng hàng lên sàn xe tải', 'A forklift lifts a crate onto a truck'), correct: true, feedback: q('Chuẩn xác! Lực nâng hướng lên làm thùng hàng dịch chuyển lên trên.', 'Spot on! The upward force moves the crate upward.') },
-              { text: q('Học sinh ngồi yên đọc sách trên ghế', 'A student sits still reading a book'), feedback: q('Không có quãng đường dịch chuyển nên không có công cơ học.', 'No displacement occurs, so no mechanical work is done.') },
-              { text: q('Người đẩy mạnh hết sức vào bức tường gạch đứng im', 'Someone pushes hard against a solid brick wall'), feedback: q('Tường không dịch chuyển (s = 0) nên công cơ học bằng 0.', 'The wall does not move (s = 0), so work is zero.') },
-              { text: q('Vận động viên đứng yên giữ tạ trên cao', 'A lifter stands motionless holding a barbell'), feedback: q('Thanh tạ đứng yên nên lực giữ không thực hiện công.', 'The barbell does not move, so no mechanical work is done.') }
+              { text: q('Không, vì tay không còn đẩy bóng', 'No, the hand no longer pushes it'), correct: true, feedback: q('Muốn sinh công thì phải có lực tác dụng lên bóng.', 'To do work, a force must act on the ball.') },
+              { text: q('Không, vì bóng nhẹ nên không đáng kể', 'No, the ball is too light to matter'), feedback: q('Con thử thay bằng quả tạ nặng. Lí do này còn đúng không?', 'Try a heavy shot instead. Does this reason still hold?') },
+              { text: q('Có, vì bóng bay được là nhờ tay ném', 'Yes, it flies because the hand threw it'), feedback: q('Tay đã truyền năng lượng lúc ném. Con xem lúc bóng đang bay, tay còn chạm bóng không.', 'The hand gave energy during the throw. In flight, is it still touching the ball?') },
+              { text: q('Có, bằng lực ném nhân với 10 m', 'Yes, the throwing force times 10 m'), feedback: q('F và s phải ứng với cùng một đoạn đường. Con xem lực ném có mặt trên đoạn nào.', 'F and s must belong to the same stretch. On which stretch does the throwing force act?') }
             ],
-            explain: q('Chỉ có công cơ học khi có lực tác dụng làm vật dịch chuyển theo hướng của lực.', 'Mechanical work occurs only when a force moves an object along its direction.')
+            explain: q('Tay chỉ sinh công trong đoạn ngắn lúc còn đẩy bóng. Khi bóng bay, chỉ còn trọng lực và sức cản không khí tác dụng lên bóng.', 'The hand does work only over the short stretch while it pushes the ball. In flight, only gravity and air resistance act on it.')
           },
           {
-            id: 'p9wp-p2',
-            type: 'numeric',
-            kind: 'compute',
-            prompt: q(
-              'Ví dụ minh hoạ: Một người kéo thùng hàng bằng lực không đổi 300 N đi được 4 m theo hướng của lực. Tính công đã thực hiện (đơn vị J).',
-              'Example: A worker pulls a crate with a steady 300 N force over 4 m along the force direction. Find the work done (in J).'
-            ),
-            answer: 1200,
-            unit: q('J', 'J'),
-            wrongFeedback: q('Áp dụng công thức A = F · s = 300 · 4 = 1 200 J.', 'Use A = F · s = 300 · 4 = 1,200 J.'),
-            explain: q('A = F · s = 300 · 4 = 1 200 J.', 'A = F · s = 300 · 4 = 1,200 J.')
+            id: 'p9wp-p2', type: 'numeric', kind: 'compute',
+            prompt: q('Bác bảo vệ đẩy cánh cổng sắt trượt ngang bằng lực 300 N, cùng hướng cổng chạy. Trong 10 giây, cổng trượt được 4 m. Lực đẩy sinh công bao nhiêu jun?', 'A guard slides a steel gate sideways with a 300 N push in the direction it moves. In 10 seconds the gate slides 4 m. How many joules of work does the push do?'),
+            answer: 1200, unit: q('J', 'J'),
+            wrongFeedback: q('Đề cho ba số nhưng công chỉ cần hai. Con xem lại công phụ thuộc những gì.', 'The question gives three numbers, but work needs only two. Check what work depends on.'),
+            explain: q('Công của lực đẩy là 300 · 4 = 1 200 J. Thời gian chỉ cần khi tính công suất.', 'The push does 300 · 4 = 1,200 J of work. Time matters only for power.')
           },
           {
-            id: 'p9wp-p3',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: q(
-              'Nam nói: "Xe nâng 2 làm công 700 J lớn hơn xe nâng 1 làm công 500 J, nên chắc chắn xe nâng 2 có công suất lớn hơn." Lỗi sai ở đâu?',
-              'Nam says: "Forklift 2 does 700 J while Forklift 1 does 500 J, so Forklift 2 must have higher power." What is the error?'
-            ),
+            id: 'p9wp-p3', type: 'mcq', kind: 'find-error',
+            prompt: q('Máy bơm thứ nhất ghi 500 W, máy thứ hai ghi 1 HP. Nam nói: “500 lớn hơn 1 nên máy thứ nhất mạnh hơn.” Nam sai ở đâu?', 'One pump is marked 500 W, another 1 HP. Nam says, “500 is greater than 1, so the first pump is stronger.” What is his mistake?'),
             options: [
-              { text: q('Chưa chia cho thời gian (P = A / t)', 'Ignored time taken (P = A / t)'), correct: true, feedback: q('Đúng! Ví dụ 500 J trong 10 s (50 W) lại có công suất lớn hơn 700 J trong 15 s (~46,7 W).', 'Right! For example, 500 J in 10 s (50 W) beats 700 J in 15 s (~46.7 W).') },
-              { text: q('Công suất chỉ phụ thuộc lực nâng, không phụ thuộc công', 'Power depends only on force, not on work'), feedback: q('Công suất P = A / t phụ thuộc cả công A lẫn thời gian t.', 'Power P = A / t depends on both work A and time t.') },
-              { text: q('Đơn vị công suất là jun (J), không cần chia thời gian', 'Power is measured in joules without dividing by time'), feedback: q('Jun là đơn vị công; công suất đo bằng oát (1 W = 1 J/s).', 'Joules measure work; power is measured in watts (1 W = 1 J/s).') },
-              { text: q('Hai xe nâng luôn cùng công suất nếu nâng cùng độ cao', 'Two lifts always have equal power at the same height'), feedback: q('Khác trọng lượng và thời gian sẽ cho công suất khác nhau.', 'Different weights and times give different powers.') }
+              { text: q('Nam so hai số chưa cùng đơn vị', 'He compares numbers in different units'), correct: true, feedback: q('Đổi về cùng một đơn vị thì mới so được.', 'They can be compared only in the same unit.') },
+              { text: q('Nam chưa nhân với thời gian máy chạy', 'He did not multiply by the running time'), feedback: q('Nhân với thời gian thì ra công. Nam đang hỏi máy nào mạnh hơn.', 'That would give the work. Nam is asking which pump is stronger.') },
+              { text: q('Nam quên rằng HP là đơn vị đo công', 'He forgot that HP is a unit of work'), feedback: q('Con xem lại HP nằm cùng nhóm với J hay với W.', 'Check whether HP belongs with J or with W.') },
+              { text: q('Nam chưa đổi cả hai số ra jun', 'He did not change both numbers to joules'), feedback: q('Jun đo công. Con xem số ghi trên máy bơm đo đại lượng nào.', 'Joules measure work. Check which quantity the pump labels give.') }
             ],
-            explain: q('Muốn so sánh công suất phải xét cả công A và thời gian t qua P = A / t.', 'Comparing power requires both work A and time t via P = A / t.')
+            explain: q('1 HP = 746 W, lớn hơn 500 W. Vậy máy thứ hai mới mạnh hơn.', '1 HP = 746 W, which is more than 500 W. So the second pump is the stronger one.')
           },
           {
-            id: 'p9wp-p4',
-            type: 'numeric',
-            kind: 'compute',
-            prompt: q(
-              'Ví dụ minh hoạ: Một động cơ thực hiện công 2 400 J trong thời gian 8 s. Tính công suất của động cơ (đơn vị W).',
-              'Example: A motor performs 2,400 J of work in 8 s. Calculate its power (in W).'
-            ),
-            answer: 300,
-            unit: q('W', 'W'),
-            wrongFeedback: q('Tính theo công thức P = A / t = 2 400 : 8 = 300 W.', 'Use P = A / t = 2,400 / 8 = 300 W.'),
-            explain: q('P = A / t = 2 400 : 8 = 300 W.', 'P = A / t = 2,400 / 8 = 300 W.')
+            id: 'p9wp-p4', type: 'numeric', kind: 'compute',
+            prompt: q('Thang nâng ở nhà kho đưa đều một thùng hàng nặng 400 N lên cao 6 m, hết 8 giây. Lực nâng thùng có công suất bao nhiêu oát?', 'A warehouse hoist lifts a 400 N crate steadily by 6 m in 8 seconds. What is the power of the force lifting the crate, in watts?'),
+            answer: 300, unit: q('W', 'W'),
+            wrongFeedback: q('Bài này có hai bước. Con tìm công của lực nâng trước, rồi xem mỗi giây làm được bao nhiêu.', 'This takes two steps. Find the work of the lifting force first, then how much is done each second.'),
+            explain: q('Công là 400 · 6 = 2 400 J. Công suất là 2 400 : 8 = 300 W.', 'The work is 400 · 6 = 2,400 J. The power is 2,400 : 8 = 300 W.')
           },
           {
-            id: 'p9wp-p5',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: q('Nếu một cần cẩu thực hiện cùng một công A nhưng rút ngắn thời gian xuống còn một nửa, công suất thay đổi thế nào?', 'If a crane does the same work A in half the time, how does its power change?'),
+            id: 'p9wp-p5', type: 'mcq', kind: 'what-if',
+            prompt: q('Máy nâng đang đưa mỗi lượt một bao gạo lên kho. Nếu mỗi lượt đưa hai bao như thế, lên cùng độ cao, mà chỉ mất nửa thời gian cũ, công suất nâng gạo thay đổi thế nào?', 'A hoist takes one sack of rice up per trip. What if it took two such sacks to the same height in half the time? How would its lifting power change?'),
             options: [
-              { text: q('Tăng gấp đôi', 'Doubles'), correct: true, feedback: q('Đúng rồi! Vì P = A / t, giữ nguyên A và giảm t một nửa thì P tăng gấp 2 lần.', 'Right! Since P = A / t, halving t for the same A doubles P.') },
-              { text: q('Giảm một nửa', 'Halves'), feedback: q('Thời gian t ở mẫu số nên t giảm thì P phải tăng.', 'Time t is in the denominator, so shorter time means higher power.') },
-              { text: q('Không đổi', 'Stays unchanged'), feedback: q('Làm cùng công nhanh gấp đôi nghĩa là công suất tăng gấp đôi.', 'Doing the same work twice as fast requires twice the power.') },
-              { text: q('Tăng gấp bốn lần', 'Quadruples'), feedback: q('Công suất tỉ lệ nghịch bậc nhất với t nên chỉ tăng gấp đôi.', 'Power is inversely proportional to t, so it doubles.') }
+              { text: q('Gấp 4 lần', '4 times as much'), correct: true, feedback: q('Công và thời gian cùng thay đổi, con đã tính cả hai.', 'Both the work and the time change, and you counted both.') },
+              { text: q('Gấp đôi', 'Twice as much'), feedback: q('Con mới tính một thay đổi. Đề có hai thay đổi.', 'You counted one change. There are two in the question.') },
+              { text: q('Vẫn như cũ', 'The same as before'), feedback: q('Hai thay đổi này không bù cho nhau. Con xét từng cái một.', 'The two changes do not cancel out. Take them one at a time.') },
+              { text: q('Còn một nửa', 'Half as much'), feedback: q('Làm xong nhanh hơn thì công trong mỗi giây tăng hay giảm?', 'If it finishes sooner, does the work each second go up or down?') }
             ],
-            explain: q('Theo P = A / t, cùng công A mà thời gian giảm một nửa thì công suất tăng gấp đôi.', 'By P = A / t, halving time for the same work doubles the power.')
+            explain: q('Hai bao thì công gấp đôi. Thời gian còn một nửa thì công mỗi giây lại gấp đôi nữa. Vậy công suất gấp 2 · 2 = 4 lần.', 'Two sacks double the work. Half the time doubles the work per second again. So the power is 2 · 2 = 4 times as much.')
           },
           {
-            id: 'p9wp-p6',
-            type: 'mcq',
-            kind: 'connect',
-            figure: {
-              svg: figConnectEnergy(),
-              alt: q('Sơ đồ nối Thực hiện công đẩy xe đi đoạn s với Cơ năng tăng (xe có động năng).', 'Diagram linking Doing work pushing a cart over s to increased kinetic energy.')
-            },
-            prompt: q('Một người đẩy xe hàng đứng yên chạy trên sàn ngang một đoạn s. Vì sao xe hàng có động năng?', 'A person pushes a still cart across a flat floor over distance s. Why does the cart gain kinetic energy?'),
+            id: 'p9wp-p6', type: 'mcq', kind: 'connect',
+            figure: { svg: figShelf(), alt: q('Cặp sách nặng 40 N được nâng từ sàn lên kệ cao 1,5 m.', 'A 40 N school bag is lifted from the floor to a shelf 1.5 m high.') },
+            prompt: q('Con nâng đều chiếc cặp 40 N từ sàn lên kệ cao 1,5 m rồi đặt yên. So với lúc ở sàn, năng lượng của cặp thay đổi thế nào?', 'You lift a 40 N bag steadily from the floor onto a shelf 1.5 m high and leave it there. How has its energy changed since it was on the floor?'),
             options: [
-              { text: q('Người đã thực hiện công truyền năng lượng', 'Work transferred energy to the cart'), correct: true, feedback: q('Chính xác! Thực hiện công truyền năng lượng từ người sang xe, làm tăng động năng của xe.', 'Correct! Doing work transfers energy to the cart, increasing its kinetic energy.') },
-              { text: q('Xe hàng tự sinh ra động năng khi bánh xe chạm sàn', 'The cart creates kinetic energy on its own'), feedback: q('Năng lượng không tự sinh ra mà truyền từ người đẩy qua thực hiện công.', 'Energy is not created from nothing; it transfers via work.') },
-              { text: q('Do trọng lực hướng xuống thực hiện công trên sàn ngang', 'Because downward gravity did work along the flat floor'), feedback: q('Trọng lực vuông góc với sàn ngang nên công của trọng lực bằng 0.', 'Gravity is perpendicular to the horizontal floor and does zero work.') },
-              { text: q('Vì động năng không liên quan gì đến công cơ học', 'Because kinetic energy is unrelated to mechanical work'), feedback: q('Công cơ học chính là số đo phần năng lượng truyền cho vật.', 'Mechanical work directly measures the energy transferred.') }
+              { text: q('Thêm 60 J, do tay con truyền sang', 'It has 60 J more, given by your hands'), correct: true, feedback: q('Công của lực nâng đã thành thế năng của cặp.', 'The work of the lift became potential energy of the bag.') },
+              { text: q('Thêm 60 J, do cặp tự sinh ra', 'It has 60 J more, made by the bag itself'), feedback: q('Năng lượng không tự sinh ra. Con tìm xem cặp nhận từ đâu.', 'Energy is never made from nothing. Find where the bag got it.') },
+              { text: q('Thêm 40 J, bằng trọng lượng của cặp', 'It has 40 J more, equal to its weight'), feedback: q('40 là số niutơn, không phải số jun. Con còn thiếu độ cao.', '40 is in newtons, not joules. The height is still missing.') },
+              { text: q('Không đổi, vì cặp lại nằm yên', 'No change, because the bag is still again'), feedback: q('Nằm yên thì động năng bằng 0. Con xem thế năng có đổi không.', 'At rest the kinetic energy is 0. Check the potential energy.') }
             ],
-            explain: q('Thực hiện công là hình thức truyền năng lượng giúp vật tăng động năng hoặc thế năng.', 'Doing work transfers energy, increasing an object\'s kinetic or potential energy.')
+            explain: q('Lực nâng sinh công 40 · 1,5 = 60 J. Cặp nằm yên trên kệ nên phần năng lượng này là thế năng.', 'The lifting force does 40 · 1.5 = 60 J of work. The bag rests on the shelf, so this energy is potential energy.')
           }
         ]
       },
       apply: {
-        intro: q('Vận dụng công thức công và công suất để so sánh thiết bị và đọc thông số thực tế.', 'Apply work and power formulas to compare machines and read real ratings.'),
+        intro: q('Con dùng công và công suất để chọn máy, đo chính mình và phân xử một cuộc cãi nhau. Số liệu là giả sử.', 'Use work and power to choose a pump, measure yourself and settle an argument. The numbers are made up.'),
         questions: [
           {
-            id: 'p9wp-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q(
-              'Ví dụ minh hoạ: Hai máy kéo nâng vật: máy I làm công 600 J trong 12 s, máy II làm công 400 J trong 5 s. Máy nào có công suất lớn hơn?',
-              'Example: Machine I does 600 J in 12 s; Machine II does 400 J in 5 s. Which machine has higher power?'
-            ),
+            id: 'p9wp-a1', type: 'mcq', kind: 'real-world',
+            prompt: q('Nhà Lan cần đưa 1 000 lít nước, nặng 10 000 N, lên bể cao 12 m trong 10 phút. Coi như không hao phí. Máy nào nhỏ nhất mà vẫn kịp?', 'Lan’s family must raise 1,000 litres of water, weighing 10,000 N, to a tank 12 m up in 10 minutes. Ignore losses. Which is the smallest pump that makes it in time?'),
             options: [
-              { text: q('Máy II (80 W lớn hơn 50 W của máy I)', 'Machine II (80 W exceeds Machine I\'s 50 W)'), correct: true, feedback: q('Rất chính xác! P1 = 600 : 12 = 50 W, còn P2 = 400 : 5 = 80 W.', 'Spot on! P1 = 600 / 12 = 50 W, whereas P2 = 400 / 5 = 80 W.') },
-              { text: q('Máy I vì thực hiện công 600 J lớn hơn', 'Machine I because 600 J is more work'), feedback: q('Máy I làm nhiều công hơn nhưng mất tới 12 s nên tốc độ sinh công nhỏ hơn.', 'Machine I does more work but takes 12 s, giving a lower rate.') },
-              { text: q('Hai máy có công suất bằng nhau', 'Both machines have equal power'), feedback: q('600 : 12 = 50 W khác với 400 : 5 = 80 W.', '600 / 12 = 50 W is not equal to 400 / 5 = 80 W.') },
-              { text: q('Không so sánh được vì thiếu khối lượng vật', 'Cannot compare without knowing mass'), feedback: q('Đã biết đủ công A và thời gian t nên tính trực tiếp P = A / t.', 'Both work A and time t are given, so P = A / t applies directly.') }
+              { text: q('Máy 250 W', 'The 250 W pump'), correct: true, feedback: q('Con đã đổi phút ra giây rồi mới chia.', 'You turned minutes into seconds before dividing.') },
+              { text: q('Máy 125 W', 'The 125 W pump'), feedback: q('Con tính xem trong 10 phút máy này làm được bao nhiêu jun.', 'Work out how many joules this pump does in 10 minutes.') },
+              { text: q('Máy 750 W', 'The 750 W pump'), feedback: q('Máy này kịp giờ. Con xem còn máy nào nhỏ hơn mà vẫn kịp không.', 'This one makes it. Is there a smaller one that still does?') },
+              { text: q('Máy 12 000 W', 'The 12,000 W pump'), feedback: q('Oát là jun trên giây. Con xem lại đơn vị của thời gian.', 'A watt is a joule per second. Check the unit of the time.') }
             ],
-            explain: q('So sánh P = A / t: máy I đạt 50 W, máy II đạt 80 W nên máy II mạnh hơn.', 'Comparing P = A / t: Machine I is 50 W and Machine II is 80 W.')
+            explain: q('Công cần làm là 10 000 · 12 = 120 000 J, trong 600 giây. Vậy cần ít nhất 200 W. Máy thật luôn có hao phí nên phải chọn máy lớn hơn mức này nhiều.', 'The work needed is 10,000 · 12 = 120,000 J in 600 seconds, so at least 200 W. Real pumps lose energy, so you would choose one well above this.')
           },
           {
-            id: 'p9wp-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Trên một bóng đèn ghi công suất 50 W. Con số đó cho biết điều gì?', 'A light bulb is rated at 50 W. What does this rating mean?'),
+            id: 'p9wp-a2', type: 'mcq', kind: 'real-world',
+            prompt: q('Con muốn biết công suất nâng cơ thể mình khi đi đều lên cầu thang. Con cần đo những gì?', 'You want to find your power in lifting your own body as you walk steadily up some stairs. What must you measure?'),
             options: [
-              { text: q('Mỗi giây chuyển hoá 50 J điện năng', 'Converts 50 J of energy each second'), correct: true, feedback: q('Đúng chuẩn! 1 W = 1 J/s nên 50 W nghĩa là chuyển hoá 50 J năng lượng mỗi giây.', 'Exactly! 1 W = 1 J/s, so 50 W means 50 J of energy converted every second.') },
-              { text: q('Bóng đèn chỉ dùng được tối đa 50 giây rồi tự hỏng', 'The bulb lasts only 50 seconds before burning out'), feedback: q('Oát (W) là đơn vị công suất, không phải thời gian sử dụng.', 'Watts measure power, not lifespan in seconds.') },
-              { text: q('Bóng đèn chịu được lực đẩy tối đa 50 N', 'The bulb withstands a maximum push of 50 N'), feedback: q('Lực đo bằng niutơn (N), còn W là tốc độ chuyển hoá năng lượng.', 'Force is in newtons (N); watts measure energy rate.') },
-              { text: q('Mỗi phút bóng đèn tiêu thụ đúng 50 J điện năng', 'It uses 50 J of electrical energy each minute'), feedback: q('1 W = 1 J/s tính theo mỗi giây chứ không phải mỗi phút.', '1 W = 1 J/s is per second, not per minute.') }
+              { text: q('Trọng lượng, độ cao cầu thang và thời gian', 'Your weight, the height of the stairs and the time'), correct: true, feedback: q('Ba số này đủ để tính công rồi chia cho thời gian.', 'These three give the work, then you divide by the time.') },
+              { text: q('Trọng lượng, chiều dài dốc thang và thời gian', 'Your weight, the slanting length of the stairs and the time'), feedback: q('Lực nâng cơ thể hướng thẳng lên. Con xem chiều dài dốc có theo hướng đó không.', 'The force lifting you points straight up. Does the slanting length go that way?') },
+              { text: q('Trọng lượng và độ cao cầu thang, không cần gì thêm', 'Your weight and the height of the stairs, nothing else'), feedback: q('Hai số này mới cho biết công. Đi nhanh hay chậm thì sao?', 'These two give only the work. What about going fast or slowly?') },
+              { text: q('Số bậc thang và thời gian đi hết cầu thang', 'The number of steps and the time to climb them all'), feedback: q('Người nặng, người nhẹ leo cùng số bậc thì công có như nhau không?', 'Do a heavy and a light person do the same work on the same steps?') }
             ],
-            explain: q('Công suất 50 W nghĩa là thiết bị chuyển hoá 50 J năng lượng trong mỗi giây.', 'A 50 W rating means 50 J of energy converted every second.')
+            explain: q('Ví dụ con nặng 450 N, lên cao 3 m trong 9 giây thì P = 450 · 3 : 9 = 150 W.', 'For example, if you weigh 450 N and go up 3 m in 9 seconds, P = 450 · 3 : 9 = 150 W.')
           },
           {
-            id: 'p9wp-a3',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Biết mỗi lần đập tim người thực hiện công khoảng 1 J. Dùng đồng hồ bấm giây, em ước lượng công suất của tim thế nào?', 'Each heartbeat does about 1 J of work. Using a stopwatch, how can you estimate the heart\'s power?'),
+            id: 'p9wp-a3', type: 'mcq', kind: 'real-world',
+            prompt: q('Lúc nghỉ, mỗi nhịp tim sinh công khoảng 1 J để đẩy máu đi. Con đếm được 36 nhịp trong 30 giây. Công suất đẩy máu của tim khoảng bao nhiêu?', 'At rest, each heartbeat does about 1 J of work pushing blood. You count 36 beats in 30 seconds. About how much power does the heart put into the blood?'),
             options: [
-              { text: q('Đếm N nhịp trong t giây, tính P = N / t', 'Count N beats in t s, find P = N / t'), correct: true, feedback: q('Rất hay! Tổng công N · 1 J chia cho thời gian đo t (giây) ra công suất tính bằng W.', 'Clever! Total work N · 1 J divided by t seconds gives power in watts.') },
-              { text: q('Lấy tổng số nhịp đập N nhân với thời gian đo t (giây)', 'Multiply the total number of beats N by time t'), feedback: q('Công suất bằng công chia cho thời gian, không phải nhân.', 'Power equals work divided by time, not multiplied.') },
-              { text: q('Lấy thời gian t chia cho số nhịp đập N', 'Divide time t by the number of beats N'), feedback: q('t / N là thời gian một nhịp đập (giây), không phải công suất (W).', 't / N is the period of one beat in seconds, not power.') },
-              { text: q('Đo nhiệt độ cơ thể thay vì đếm nhịp tim', 'Measure body temperature instead of counting beats'), feedback: q('Nhiệt độ không cho biết số lần tim thực hiện công mỗi giây.', 'Temperature does not give heartbeats per second.') }
+              { text: q('1,2 W', '1.2 W'), correct: true, feedback: q('Con đã tìm tổng công rồi chia cho số giây.', 'You found the total work and divided by the seconds.') },
+              { text: q('36 W', '36 W'), feedback: q('36 J là công trong cả lần đếm. Con xem mỗi giây được bao nhiêu.', '36 J is the work for the whole count. How much is it each second?') },
+              { text: q('0,83 W', '0.83 W'), feedback: q('Con xem lại công suất là công chia cho thời gian, hay ngược lại.', 'Is power work divided by time, or the other way round?') },
+              { text: q('1 080 W', '1,080 W'), feedback: q('Số này lớn hơn cả một mã lực. Con xem lại phép tính với thời gian.', 'This is more than one horsepower. Check what you did with the time.') }
             ],
-            explain: q('Tổng công tim thực hiện trong t giây là N · 1 J, nên công suất P = N / t (W).', 'Total work in t seconds is N · 1 J, so power is P = N / t (W).')
+            explain: q('36 nhịp sinh công khoảng 36 J trong 30 giây, nên P = 36 : 30 = 1,2 W. Nhỏ thôi, nhưng tim làm việc suốt ngày đêm.', '36 beats do about 36 J in 30 seconds, so P = 36 : 30 = 1.2 W. It is small, but the heart works day and night.')
           },
           {
-            id: 'p9wp-a4',
-            type: 'open',
-            kind: 'explain',
-            prompt: q('Giải thích vì sao hai bạn có trọng lượng như nhau leo cùng cầu thang thì làm công bằng nhau, nhưng bạn chạy nhanh hơn lại có công suất lớn hơn.', 'Explain why two equal-weight students climbing the same stairs do equal work, yet the faster one has higher power.'),
+            id: 'p9wp-a4', type: 'open', kind: 'explain',
+            prompt: q('An và Bình nặng bằng nhau, cùng leo từ tầng 1 lên tầng 3. An mất 20 giây, Bình mất 60 giây. Bình nói: “Tớ leo lâu hơn nên tớ sinh nhiều công hơn.” Con trả lời Bình thế nào?', 'An and Binh weigh the same and both climb from floor 1 to floor 3. An takes 20 seconds, Binh 60 seconds. Binh says, “I climbed longer, so I did more work.” What would you answer?'),
             points: [
-              q('Cùng trọng lượng và độ cao h nên công A = F · h bằng nhau', 'Same weight and height h mean equal work A = F · h'),
-              q('Bạn chạy nhanh hơn có thời gian t nhỏ hơn nên P = A / t lớn hơn', 'The faster student has smaller time t, so P = A / t is larger')
+              q('Cùng trọng lượng, cùng độ cao nên công nâng cơ thể A = F · s bằng nhau', 'Same weight and same height, so the work of lifting the body, A = F · s, is equal'),
+              q('Thời gian không có trong công thức tính công', 'Time is not in the formula for work'),
+              q('An leo nhanh gấp ba nên công suất P = A : t gấp ba', 'An climbs three times as fast, so the power P = A : t is three times as large')
             ],
-            model: q(
-              'Hai bạn có cùng trọng lượng và cùng leo lên độ cao như nhau nên công cơ học thực hiện là bằng nhau (A = F · s). Tuy nhiên, bạn chạy lên nhanh hơn tốn ít thời gian t hơn, nên theo P = A / t công suất của bạn đó lớn hơn.',
-              'Both students have the same weight and climb the same height, so they do equal work (A = F · s). Because the faster student takes less time t, P = A / t gives them higher power.'
-            ),
-            explain: q('Công suất phụ thuộc cả công đã làm và thời gian thực hiện công đó.', 'Power depends on both the work done and the time taken.')
+            model: q('Hai bạn nặng bằng nhau và lên cùng độ cao, nên công nâng cơ thể bằng nhau. Leo lâu hay mau không làm công này thay đổi. Cái khác nhau là công suất. An chỉ mất một phần ba thời gian nên công suất gấp ba Bình.',
+              'You both weigh the same and go up the same height, so the work of lifting your bodies is equal. Taking longer does not change that work. What differs is the power. An needs only a third of the time, so An’s power is three times Binh’s.'),
+            explain: q('Công xét lực và quãng đường. Công suất xét thêm thời gian.', 'Work looks at force and distance. Power also looks at time.')
           }
         ],
-        mission: q(
-          'Đọc nhãn công suất (ghi theo W) trên 3 thiết bị điện trong nhà (ví dụ bóng đèn, quạt máy, nồi cơm điện) và thử ước lượng xem mỗi thiết bị chuyển hoá bao nhiêu jun điện năng trong 1 giây.',
-          'Read the watt (W) rating on 3 home appliances (such as a lamp, fan, or rice cooker) to see how many joules each converts per second.'
-        )
+        mission: q('Con đo công suất đi cầu thang của mình. Đo độ cao một bậc rồi nhân với số bậc, bấm giờ một lượt đi bình thường. Trọng lượng lấy số kg nhân 10. Con vịn tay vịn, không chạy, không vừa đi vừa nhìn đồng hồ, nhờ người nhà bấm giờ giúp.', 'Measure your power on the stairs. Measure the height of one step, multiply by the number of steps and time one normal walk up. For your weight, multiply your kg by 10. Hold the rail, do not run or watch the clock as you climb, and let someone at home do the timing.')
       },
       review: {
         cards: [

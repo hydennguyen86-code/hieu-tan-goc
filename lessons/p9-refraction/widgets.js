@@ -1,15 +1,7 @@
-/* [Opus] p9-refraction widgets.
- *
- * "p9-refraction/ray-table": a ray table. Air is always on top, the chosen medium (water n = 1.33 or glass n = 1.5) below.
- * Buttons change the angle of incidence (0-85 deg), the medium and the direction of the light
- * (air -> medium, coming from the upper left; or medium -> air, coming from the lower left).
- * The incident ray, the dashed normal and the refracted ray are drawn at the computed angles, measured from the NORMAL
- * (n1 sin i = n2 sin r). A faint reflected ray is always drawn too (a little light always bounces back).
- * Medium -> air beyond the critical angle: no refracted ray (total internal reflection, the next lesson).
- *
- * The pure maths lives in KL.widgets['p9-refraction/ray-table'].model (no DOM). The lesson figures use the same model,
- * so every ray in the lesson is drawn from these functions.
- * Angles: degrees. Geometry helpers use SVG coordinates (y grows downwards); the boundary between the media is horizontal.
+/* Widget for p9-refraction: predict how the ray goes on, then see it. Two games: "down" (air -> water / glass) and "up"
+ * (water / glass -> air). Only the first guess of each case counts. When both are done, a free ray table opens.
+ * Every ray is computed with n1 sin i = n2 sin r, angles measured from the normal. Air 1, water 1.33, crown glass 1.52
+ * (source: see the top of lesson.js). KL.widgets['p9-refraction/ray-table'].model has no DOM; lesson.js draws with it too.
  */
 (function (root) {
   'use strict';
@@ -19,7 +11,7 @@
   var MEDIA = {
     air:   { id: 'air',   n: 1,    name: { vi: 'không khí', en: 'air' } },
     water: { id: 'water', n: 1.33, name: { vi: 'nước', en: 'water' } },
-    glass: { id: 'glass', n: 1.5,  name: { vi: 'thuỷ tinh', en: 'glass' } }
+    glass: { id: 'glass', n: 1.52,  name: { vi: 'thuỷ tinh', en: 'glass' } }
   };
   var I_MAX = 85;
 
@@ -115,151 +107,238 @@
     }
   };
 
-  /* ---------- the widget ---------- */
-  var INK = '#1e293b', RED = '#dc2626', BLUE = '#1d4ed8', NORMAL = '#475569', FAINT = '#fdba74', ORANGE = '#ea580c';
-  var FILL = { water: '#cfe8fc', glass: '#d5f5ef' }, EDGE = { water: '#3b82f6', glass: '#0f766e' };
+  /* ---------- guessing games ---------- */
+  /** First tries of a group of cases. A miss locks the case until a NEW case is right the first time;
+   *  when every case left is locked, all of them open again. Cases already right stay right. */
+  function marks(ids) {
+    var ok = {}, lock = {};
+    return {
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
+          }
+        }
+        return out;
+      }
+    };
+  }
+  var OPT = {
+    near: { vi: 'Gãy lại gần pháp tuyến', en: 'Bends toward the normal' },
+    far: { vi: 'Gãy ra xa pháp tuyến', en: 'Bends away from the normal' },
+    straight: { vi: 'Đi thẳng, không gãy', en: 'Goes straight, no bend' },
+    none: { vi: 'Không có tia nào ra ngoài', en: 'No ray gets out' },
+    nearer: { vi: 'Gần pháp tuyến hơn tia xám', en: 'Closer to the normal than the grey ray' },
+    farther: { vi: 'Xa pháp tuyến hơn tia xám', en: 'Farther from the normal than the grey ray' },
+    onit: { vi: 'Trùng với tia xám', en: 'Right on the grey ray' }
+  };
+  /* i: angle of incidence; ref: another ray shown in grey before the guess; side 'right': the light comes from the right */
+  var DOWN = [
+    { id: 'd1', m: 'water', i: 50, options: ['near', 'straight', 'far'],
+      ask: { vi: 'Chiếu xiên từ không khí vào nước, góc tới 50°. Nét chấm là hướng đi thẳng. Tia trong nước sẽ thế nào?', en: 'Light goes at a slant from air into water, angle of incidence 50°. The dots show the straight way. What will the ray do in the water?' } },
+    { id: 'd2', m: 'water', i: 0, options: ['near', 'straight', 'far'],
+      ask: { vi: 'Bây giờ chiếu vuông góc với mặt nước, góc tới 0°. Tia trong nước sẽ thế nào?', en: 'Now the light comes in at right angles to the water, angle of incidence 0°. What will the ray do in the water?' } },
+    { id: 'd3', m: 'glass', i: 50, ref: { m: 'water', i: 50 }, options: ['farther', 'nearer', 'onit'],
+      ask: { vi: 'Thay nước bằng thuỷ tinh, góc tới vẫn 50°. Tia xám là tia lúc còn nước. Tia trong thuỷ tinh nằm ở đâu?', en: 'Glass replaces the water, the angle of incidence is still 50°. The grey ray is the one in water. Where is the ray in the glass?' } },
+    { id: 'd4', m: 'water', i: 65, ref: { m: 'water', i: 50, both: true }, options: ['onit', 'nearer', 'farther'],
+      ask: { vi: 'Vẫn là nước, nhưng tăng góc tới từ 50° (tia xám) lên 65°. Tia mới trong nước nằm ở đâu?', en: 'Still water, but the angle of incidence goes from 50° (grey) up to 65°. Where is the new ray in the water?' } },
+    { id: 'd5', m: 'glass', i: 0, options: ['near', 'far', 'straight'],
+      ask: { vi: 'Đổi sang thuỷ tinh và chiếu vuông góc với mặt kính. Tia trong thuỷ tinh sẽ thế nào?', en: 'Now glass, with the light at right angles to its surface. What will the ray do in the glass?' } },
+    { id: 'd6', m: 'glass', i: 35, side: 'right', options: ['near', 'far', 'straight'],
+      ask: { vi: 'Lần này đèn ở bên phải, chiếu xiên vào thuỷ tinh, góc tới 35°. Nét chấm là hướng đi thẳng. Tia sẽ thế nào?', en: 'This time the lamp is on the right, shining at a slant into glass, angle of incidence 35°. The dots show the straight way. What will the ray do?' } }
+  ];
+  var UP = [
+    { id: 'u1', m: 'water', i: 30, options: ['near', 'none', 'far'],
+      ask: { vi: 'Đèn ở dưới nước, chiếu xiên lên, góc tới 30°. Nét chấm là hướng đi thẳng. Tia sẽ thế nào khi tới mặt nước?', en: 'The lamp is under water, shining up at a slant, angle of incidence 30°. The dots show the straight way. What happens at the surface?' } },
+    { id: 'u2', m: 'water', i: 60, options: ['none', 'near', 'far'],
+      ask: { vi: 'Vẫn từ trong nước, tăng góc tới lên 60°. Tia sẽ thế nào khi tới mặt nước?', en: 'Still from the water, the angle of incidence goes up to 60°. What happens at the surface?' } },
+    { id: 'u3', m: 'glass', i: 30, ref: { m: 'water', i: 30 }, options: ['farther', 'onit', 'nearer'],
+      ask: { vi: 'Thay nước bằng thuỷ tinh, góc tới 30°. Tia xám là tia ra khỏi nước lúc trước. Tia ra khỏi thuỷ tinh nằm ở đâu?', en: 'Glass replaces the water, angle of incidence 30°. The grey ray is the one that left the water. Where is the ray that leaves the glass?' } },
+    { id: 'u4', m: 'water', i: 45, options: ['none', 'far', 'near'],
+      ask: { vi: 'Trở lại với nước, góc tới 45°. Tia sẽ thế nào khi tới mặt nước?', en: 'Back to water, angle of incidence 45°. What happens at the surface?' } },
+    { id: 'u5', m: 'glass', i: 45, options: ['near', 'none', 'far'],
+      ask: { vi: 'Góc tới vẫn 45°, nhưng đèn ở trong thuỷ tinh. Tia sẽ thế nào khi tới mặt kính?', en: 'The angle of incidence is still 45°, but the lamp is inside glass. What happens at the surface?' } },
+    { id: 'u6', m: 'water', i: 35.1683, ref: { m: 'water', i: 50, down: true }, options: ['nearer', 'farther', 'onit'],
+      ask: { vi: 'Tia xám đi từ không khí vào nước. Bây giờ đèn ở dưới nước, chiếu ngược lên dọc theo tia xám. Tia ra không khí nằm ở đâu?', en: 'The grey ray went from air into water. Now a lamp under water shines back up along it. Where is the ray in the air?' } }
+  ];
+  var NEED = 4;
+  /** What really happens, worked out from the law (never typed in). */
+  function truth(kind, c) {
+    var s = model.state(c.i, c.m, kind === 'down' ? 'in' : 'out');
+    if (c.ref) {
+      var g = c.ref.down ? c.ref.i : model.state(c.ref.i, c.ref.m, kind === 'down' ? 'in' : 'out').r;
+      return Math.abs(s.r - g) < 0.01 ? 'onit' : s.r < g ? 'nearer' : 'farther';
+    }
+    return s.tir ? 'none' : s.bends === 'toward' ? 'near' : s.bends === 'away' ? 'far' : 'straight';
+  }
+  DOWN.forEach(function (c) { c.answer = c.options.indexOf(truth('down', c)); });
+  UP.forEach(function (c) { c.answer = c.options.indexOf(truth('up', c)); });
+  /** Tasks finished with these cases right. */
+  function finished(kind, ok) {
+    function has(list) { return list.every(function (k) { return ok[k]; }); }
+    if (Object.keys(ok).length < NEED) return [];
+    if (kind === 'down') return ['less'].concat(has(['d2', 'd5']) ? ['zero'] : [], has(['d3', 'd6']) ? ['glass'] : []);
+    return ['reverse'].concat(has(['u2', 'u5']) ? ['tir'] : []);
+  }
+  model.marks = marks; model.DOWN = DOWN; model.UP = UP; model.OPT = OPT; model.NEED = NEED; model.truth = truth; model.finished = finished;
 
-  function f1(x) { return String(Math.round(x * 10) / 10); }
-  function ln(a, b, color, w, extra) {
-    return '<line x1="' + f1(a.x) + '" y1="' + f1(a.y) + '" x2="' + f1(b.x) + '" y2="' + f1(b.y) + '" stroke="' + color + '" stroke-width="' + (w || 4) + '" stroke-linecap="round"' + (extra || '') + '/>';
+  function deg(x) { return Math.round(x) + '°'; }
+  function why(kind, c) {
+    var s = model.state(c.i, c.m, kind === 'down' ? 'in' : 'out'), m = MEDIA[c.m].name, i = deg(c.i), r = s.tir ? '' : deg(s.r);
+    if (c.id === 'd4') return { vi: 'i lớn lên thì r cũng lớn lên, từ 35° thành ' + r + '. Nhưng r vẫn nhỏ hơn i.', en: 'When i grows, r grows too, from 35° to ' + r + '. But r is still smaller than i.' };
+    if (c.id === 'd3') return { vi: 'Thuỷ tinh có chiết suất lớn hơn nước, tia gãy nhiều hơn: r ≈ ' + r + ' thay vì 35°.', en: 'Glass has a higher index than water, so the ray bends more: r ≈ ' + r + ' instead of 35°.' };
+    if (c.id === 'u3') return { vi: 'Ra khỏi thuỷ tinh, tia gãy nhiều hơn khi ra khỏi nước: r ≈ ' + r + ' thay vì 42°.', en: 'Leaving glass, the ray bends more than when leaving water: r ≈ ' + r + ' instead of 42°.' };
+    if (c.id === 'u6') return { vi: 'Đi ngược lại, ánh sáng theo đúng đường cũ.', en: 'Going back, light follows the same path.' };
+    if (s.tir) return { vi: 'Góc tới ' + i + ' quá lớn, ánh sáng bị hắt lại hết vào ' + m.vi + '. Bài sau con sẽ học kĩ hơn.', en: 'At ' + i + ' the angle is too large: all the light bounces back into the ' + m.en + '. The next lesson explains this.' };
+    if (c.i === 0) return { vi: 'Tia tới nằm ngay trên pháp tuyến: i = 0° thì r = 0°.', en: 'The ray comes in along the normal: i = 0° gives r = 0°.' };
+    return kind === 'down' ? { vi: 'i = ' + i + ' mà r chỉ ≈ ' + r + '. Vào ' + m.vi + ', r nhỏ hơn i.', en: 'i = ' + i + ' but r is only ≈ ' + r + '. Going into ' + m.en + ', r is smaller than i.' }
+      : { vi: 'i = ' + i + ' mà r ≈ ' + r + '. Từ ' + m.vi + ' ra không khí, r lớn hơn i.', en: 'i = ' + i + ' but r ≈ ' + r + '. From ' + m.en + ' into air, r is larger than i.' };
   }
-  /* a ray with an open arrowhead part way along, showing which way the light goes */
-  function ray(a, b, color, w, extra, at) {
-    var ang = Math.atan2(b.y - a.y, b.x - a.x), t = at || 0.55, m = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }, k = 13, sw = w || 4;
-    return ln(a, b, color, sw, extra) + '<path d="M' + f1(m.x - k * Math.cos(ang - 0.5)) + ',' + f1(m.y - k * Math.sin(ang - 0.5)) + ' L' + f1(m.x) + ',' + f1(m.y) +
-      ' L' + f1(m.x - k * Math.cos(ang + 0.5)) + ',' + f1(m.y - k * Math.sin(ang + 0.5)) + '" fill="none" stroke="' + color + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  function join(a, b) { return b ? { vi: a.vi + ' ' + b.vi, en: a.en + ' ' + b.en } : a; }
+
+  /* ---------- picture ---------- */
+  var RED = '#b91c1c', BLUE = '#1d4ed8', GREY = '#64748b', FILL = { water: '#cfe8fc', glass: '#d5f5ef' };
+  function f1(x) { return String(Math.round(x * 100) / 100); }
+  function line(a, b, color, w, extra) {
+    return '<line x1="' + f1(a.x) + '" y1="' + f1(a.y) + '" x2="' + f1(b.x) + '" y2="' + f1(b.y) + '" stroke="' + color + '" stroke-width="' + w + '" stroke-linecap="round"' + (extra || '') + '/>';
   }
-  function txt(x, y, s, size, color, anchor) {
-    return '<text x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + size + '" font-weight="800" fill="' + color + '">' + s + '</text>';
+  function arrowAt(a, b, color, t) {
+    var u = Math.atan2(b.y - a.y, b.x - a.x), x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+    return '<polygon points="' + [[13, 0], [-7, 10], [-7, -10]].map(function (p) { return f1(x + p[0] * Math.cos(u) - p[1] * Math.sin(u)) + ',' + f1(y + p[0] * Math.sin(u) + p[1] * Math.cos(u)); }).join(' ') + '" fill="' + color + '"/>';
   }
-  /* arc between two rays at the point of incidence, angles given as polar degrees (0 = right, counter-clockwise) */
-  function arcP(cx, cy, r, a0, a1, color) { return '<path d="' + KL.svg.arcPath(cx, cy, r, a0, a1) + '" fill="none" stroke="' + color + '" stroke-width="3.5"/>'; }
+  /** o: { kind, m, i, side, ref, open, dots } */
+  function draw(o) {
+    var S = KL.svg, X = 200, Y = 132, L = 108, down = o.kind === 'down', from = o.side === 'right' ? 'right' : 'left', to = from === 'left' ? 'right' : 'left';
+    var s = model.state(o.i, o.m, down ? 'in' : 'out'), I = { x: X, y: Y }, src = down ? 'up' : 'down', dst = down ? 'down' : 'up';
+    function P(len, d, v, h) { return model.rayPoint(X, Y, len, d, v, h); }
+    function arc(r, d, v, h, color) {
+      if (d < 1) return '';
+      var mid = v === 'up' ? 90 : 270, end = mid + (v === 'up' ? 1 : -1) * (h === 'left' ? d : -d);
+      return '<path d="' + S.arcPath(X, Y, r, mid, end) + '" fill="none" stroke="' + color + '" stroke-width="3.5"/>';
+    }
+    function big(x, y, vi, en, color, anchor) { return S.t(x, y, vi, en, { size: 22, weight: 700, fill: color, anchor: anchor }); }
+    var g = '<rect width="400" height="278" rx="16" fill="#f8fafc"/><rect y="' + Y + '" width="400" height="' + (278 - Y) + '" fill="' + FILL[o.m] + '"/>' +
+      line({ x: 0, y: Y }, { x: 400, y: Y }, '#334155', 3) + line({ x: X, y: 12 }, { x: X, y: 266 }, '#475569', 2.5, ' class="normal" stroke-dasharray="8 7"');
+    if (o.ref) {
+      var rs = model.state(o.ref.i, o.ref.m, down || o.ref.down ? 'in' : 'out'), dash = ' stroke-dasharray="7 6"';
+      if (o.ref.down) g += line(P(L, rs.i, 'up', to), I, GREY, 4, ' class="ref"' + dash) + line(I, P(L, rs.r, 'down', from), GREY, 4, ' class="ref"' + dash);
+      else { if (o.ref.both) g += line(P(L, rs.i, src, from), I, GREY, 4, ' class="ref"' + dash); g += line(I, P(L, rs.r, dst, to), GREY, 4, ' class="ref"' + dash); }
+    } else if (o.dots && o.i > 0) g += line(I, P(L, o.i, dst, to), '#94a3b8', 3.5, ' class="straight" stroke-dasharray="1 9"');
+    var A = P(L, o.i, src, from);
+    g += line(A, I, RED, 6, ' class="ray" data-kind="incident"') + arrowAt(A, I, RED, 0.5) + arc(40, o.i, src, from, RED);
+    if (o.open) {
+      if (o.i > 0) g += line(I, P(L * 0.8, o.i, src, to), RED, s.tir ? 6 : 2.5, ' class="ray" data-kind="reflected"' + (s.tir ? '' : ' stroke-dasharray="3 8"'));
+      if (!s.tir) { var B = P(L, s.r, dst, to); g += line(I, B, BLUE, 6, ' class="ray" data-kind="refracted"') + arrowAt(I, B, BLUE, 0.62) + arc(34, s.r, dst, to, BLUE); }
+    }
+    var it = 'i = ' + deg(o.i), rt = 'r ≈ ' + (s.tir ? '' : deg(s.r));
+    if (s.r === 0) rt = 'r = 0°';
+    g += big(16, down ? 32 : 246, it, it, RED, 'start');
+    if (o.open && !s.tir) g += big(16, down ? 246 : 32, rt, rt, BLUE, 'start');
+    var name = MEDIA[o.m].name;
+    return g + big(388, 32, 'không khí', 'air', '#0f172a', 'end') + big(388, 246, name.vi, name.en, '#0f172a', 'end');
+  }
+  model.draw = function (o) { return draw(o); };
 
   function rayTable(host, ctx) {
-    var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi, N = model.num;
-    var W = 400, H = 340, IX = 200, IY = 170, R = 122;
-    var st = { i: 45, medium: 'water', dir: 'in' }, seenIn = {};
-    KL.ui.addStyle('p9-refraction', '.rf9-lab .kl-svg{max-width:480px;display:block;margin:0 auto}.rf9-lab .wk-btn,.rf9-lab .wk-seg button{min-height:48px;font-size:1rem}' +
-      '.rf9-turn{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;margin:.5rem 0}.rf9-row{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.4rem}' +
-      '.rf9-lab .wk-value.big{font-size:1.1rem}');
-    var wrap = h('div.rf9-lab');
+    var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear;
+    KL.ui.addStyle('p9rf-w', '.p9rf .kl-svg{max-width:460px;display:block;margin:.6rem auto}.p9rf .wk-seg button{min-height:46px;min-width:48px}.p9rf .wk-group{margin-top:.6rem}.p9rf input[type=range]{width:100%;max-width:340px;min-height:46px}');
+    var GAMES = { down: { cases: DOWN }, up: { cases: UP } }, wrap = h('div.p9rf'), redraw = [], mode = 'down', tip = null;
+    Object.keys(GAMES).forEach(function (k) { var g = GAMES[k]; g.book = marks(g.cases.map(function (c) { return c.id; })); g.at = 0; g.pick = null; g.note = null; });
     host.appendChild(wrap);
-    var svg = S.create(W, H, { alt: { vi: 'Bàn tia sáng: không khí ở trên, nước hoặc thuỷ tinh ở dưới, pháp tuyến nét đứt, tia tới và tia khúc xạ với góc i, r đo từ pháp tuyến.',
-      en: 'Ray table: air on top, water or glass below, a dashed normal, the incident and refracted rays with angles i and r measured from the normal.' } });
-    svg.setAttribute('data-role', 'table');
-    wrap.appendChild(svg);
+    function ready() { return GAMES.down.book.count() >= NEED && GAMES.up.book.count() >= NEED; }
 
-    var turn = h('div.rf9-turn', { role: 'group', 'data-role': 'turn' });
-    [-5, -1, 1, 5].forEach(function (dlt) {
-      var label = (dlt > 0 ? '+' : '−') + Math.abs(dlt) + '°';
-      turn.appendChild(h('button.wk-btn', { type: 'button', 'data-delta': String(dlt),
-        'aria-label': KL.i18n.plain({ vi: (dlt > 0 ? 'Tăng góc tới ' : 'Giảm góc tới ') + Math.abs(dlt) + ' độ', en: (dlt > 0 ? 'Increase the angle of incidence by ' : 'Decrease the angle of incidence by ') + Math.abs(dlt) + ' degrees' }),
-        onclick: function () { st.i = Math.max(0, Math.min(I_MAX, st.i + dlt)); draw(); } }, bi({ vi: label, en: label })));
-    });
-    wrap.appendChild(h('div.wk-group', null, [bi({ vi: 'Góc tới i (0° đến 85°)', en: 'Angle of incidence i (0° to 85°)' }, 'span', 'wk-label'), turn]));
-
-    function seg(label, options, get, set, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role });
-      function paint() {
-        KL.ui.clear(box);
-        options.forEach(function (o) {
-          box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': String(o.value),
-            onclick: function () { set(o.value); draw(); } }, bi(o.label)));
+    /** A labelled group of buttons, made once; look(value) is read again after each press. */
+    function seg(role, label, values, look, press) {
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v);
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== o.label.vi) { clear(b.el).appendChild(bi(o.label)); b.was = o.label.vi; }
         });
-      }
-      paint();
-      var g = h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
-      g.paint = paint;
-      return g;
+      });
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(label)]), h('div.wk-seg', { role: 'group', 'data-role': role }, btns.map(function (b) { return b.el; }))]);
     }
-    var medSeg = seg({ vi: 'Môi trường ở dưới', en: 'Material below' }, [
-      { value: 'water', label: { vi: 'Nước (n = 1,33)', en: 'Water (n = 1.33)' } },
-      { value: 'glass', label: { vi: 'Thuỷ tinh (n = 1,5)', en: 'Glass (n = 1.5)' } }
-    ], function () { return st.medium; }, function (v) { st.medium = v; }, 'medium');
-    var dirSeg = seg({ vi: 'Chiều ánh sáng', en: 'Direction of the light' }, [
-      { value: 'in', label: { vi: 'Không khí → xuống dưới', en: 'Air → into the material' } },
-      { value: 'out', label: { vi: 'Từ dưới → ra không khí', en: 'From the material → out into air' } }
-    ], function () { return st.dir; }, function (v) { st.dir = v; }, 'dir');
-    wrap.appendChild(h('div.rf9-row', null, [medSeg, dirSeg]));
-    var out = h('div.wk-readout', { 'data-role': 'readout' });
-    var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-    wrap.appendChild(out); wrap.appendChild(msg);
+    var NAMES = { down: { vi: 'Đi xuống', en: 'Going down' }, up: { vi: 'Đi lên', en: 'Going up' }, free: { vi: 'Tự thử', en: 'Free play' } };
+    wrap.appendChild(seg('mode', { vi: 'Con chọn phần nào?', en: 'Which part?' }, ['down', 'up', 'free'], function (v) { return { pressed: mode === v, label: NAMES[v] }; }, function (v) {
+      tip = null;
+      if (v === 'free' && !ready()) { tip = { vi: 'Con đoán đúng 4 trường hợp ở cả hai phần đầu thì phần này mở.', en: 'Get 4 cases right in both of the first two parts to open this one.' }; return; }
+      mode = v;
+    }));
+    var tipBox = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'tip' });
+    wrap.appendChild(tipBox);
+    redraw.push(function () { tipBox.hidden = !tip; clear(tipBox); if (tip) tipBox.appendChild(bi(tip)); });
 
-    function draw() {
-      var s = model.state(st.i, st.medium, st.dir), m = MEDIA[s.medium], inDir = s.dir === 'in', i = s.i, r = s.r;
-      var med = { vi: m.name.vi, en: m.name.en }, nTxt = N(m.n, 2);
-      var g = '<rect width="' + W + '" height="' + IY + '" fill="#f8fafc"/>' +
-        '<rect y="' + IY + '" width="' + W + '" height="' + (H - IY) + '" fill="' + FILL[m.id] + '"/>' +
-        ln({ x: 0, y: IY }, { x: W, y: IY }, EDGE[m.id], 3);
-      /* the normal, dashed, through the point of incidence */
-      g += ln({ x: IX, y: 14 }, { x: IX, y: H - 14 }, NORMAL, 2.5, ' stroke-dasharray="8 6"');
-      var A, B, Rf;   // start of the incident ray, end of the refracted ray, end of the reflected ray
-      if (inDir) {
-        A = model.rayPoint(IX, IY, R, i, 'up', 'left');
-        Rf = model.rayPoint(IX, IY, R * 0.8, i, 'up', 'right');
-        B = r === null ? null : model.rayPoint(IX, IY, R, r, 'down', 'right');
-      } else {
-        A = model.rayPoint(IX, IY, R, i, 'down', 'left');
-        Rf = model.rayPoint(IX, IY, R * 0.8, i, 'down', 'right');
-        B = r === null ? null : model.rayPoint(IX, IY, R, r, 'up', 'right');
-      }
-      g += ray({ x: IX, y: IY }, Rf, s.tir ? ORANGE : FAINT, s.tir ? 4 : 2.5, ' data-role="reflected"' + (s.tir ? '' : ' opacity="0.8"'));
-      g += ray(A, { x: IX, y: IY }, RED, 4.5, ' data-role="incident" data-deg="' + i + '"');
-      if (B) g += ray({ x: IX, y: IY }, B, BLUE, 4.5, ' data-role="refracted" data-deg="' + round(r, 3) + '"', 0.78);
-      /* angle arcs, measured from the normal */
-      var up = inDir;
-      if (i > 0) {
-        g += up ? arcP(IX, IY, 58, 90, 90 + i, RED) : arcP(IX, IY, 58, 270 - i, 270, RED);
-        var pi = S.polar(IX, IY, 80, up ? 90 + Math.max(i, 14) / 2 : 270 - Math.max(i, 14) / 2);
-        g += txt(pi.x, pi.y + 7, 'i', 22, RED);
-      }
-      if (B && r > 0) {
-        g += up ? arcP(IX, IY, 46, 270, 270 + r, BLUE) : arcP(IX, IY, 46, 90 - r, 90, BLUE);
-        var pr = S.polar(IX, IY, 70, up ? 270 + Math.max(r, 14) / 2 : 90 - Math.max(r, 14) / 2);
-        g += txt(pr.x, pr.y + 7, 'r', 22, BLUE);
-      }
-      g += '<circle cx="' + IX + '" cy="' + IY + '" r="5" fill="' + INK + '"/>';
-      /* medium names, in the corners away from the rays */
-      svg.innerHTML = g;
-      svg.appendChild(S.biText(W - 12, 28, { vi: 'Không khí (n ≈ 1)', en: 'Air (n ≈ 1)' }, { size: 18, weight: 800, fill: INK, anchor: 'end' }));
-      svg.appendChild(S.biText(W - 12, H - 30, { vi: (m.id === 'water' ? 'Nước' : 'Thuỷ tinh') + ' (n = ' + nTxt.vi + ')', en: (m.id === 'water' ? 'Water' : 'Glass') + ' (n = ' + nTxt.en + ')' }, { size: 18, weight: 800, fill: EDGE[m.id], anchor: 'end' }));
-      svg.appendChild(S.biText(12, inDir ? H - 30 : 28, { vi: 'pháp tuyến: nét đứt', en: 'normal: dashed' }, { size: 18, weight: 700, fill: NORMAL, anchor: 'start' }));
-
-      /* readout and message (in HTML, not in the picture) */
-      KL.ui.clear(out);
-      out.appendChild(bi({ vi: 'Góc tới i = ' + i + '°', en: 'Angle of incidence i = ' + i + '°' }, 'span', 'wk-value big'));
-      var rv = r === null ? { vi: 'Không có tia khúc xạ', en: 'No refracted ray' } : { vi: 'Góc khúc xạ r ≈ ' + N(r, 1).vi + '°', en: 'Angle of refraction r ≈ ' + N(r, 1).en + '°' };
-      var rEl = bi(rv, 'span', 'wk-value big'); rEl.setAttribute('data-role', 'r'); out.appendChild(rEl);
-      if (r !== null && i > 0) {
-        var q = model.ratio(i, r);
-        out.appendChild(bi({ vi: 'sin i / sin r ≈ ' + N(q, 2, true).vi, en: 'sin i / sin r ≈ ' + N(q, 2, true).en }, 'span', 'wk-value'));
-      }
-      var mm;
-      if (s.tir) {
-        mm = { vi: 'Góc tới lớn hơn khoảng ' + N(s.critical, 1).vi + '° nên không có tia khúc xạ: ánh sáng bị hắt lại hết vào trong ' + med.vi + '. Đó là phản xạ toàn phần, con sẽ học ở bài sau.',
-          en: 'The angle of incidence is above about ' + N(s.critical, 1).en + '°, so there is no refracted ray: all the light bounces back into the ' + med.en + '. That is total internal reflection, the next lesson.' };
-      } else if (i === 0) {
-        mm = { vi: 'Chiếu vuông góc với mặt phân cách (i = 0°) thì tia sáng đi thẳng, không bị gãy, nên r = 0°.', en: 'Shining at right angles to the boundary (i = 0°), the ray goes straight on without bending: r = 0°.' };
-      } else if (inDir) {
-        mm = { vi: 'Từ không khí vào ' + med.vi + ': r nhỏ hơn i, tia khúc xạ lệch lại gần pháp tuyến. Tia mờ màu cam là phần nhỏ ánh sáng bị phản xạ.',
-          en: 'From air into ' + med.en + ': r is smaller than i, the refracted ray bends towards the normal. The faint orange ray is the little light that is reflected.' };
-      } else {
-        mm = { vi: 'Từ ' + med.vi + ' ra không khí: r lớn hơn i, tia khúc xạ lệch xa pháp tuyến.', en: 'From ' + med.en + ' out into air: r is bigger than i, the refracted ray bends away from the normal.' };
-      }
-      KL.ui.clear(msg).appendChild(bi(mm));
-      medSeg.paint(); dirSeg.paint();
-
-      /* tasks */
-      if (inDir && i > 0) { seenIn[i] = true; if (Object.keys(seenIn).length >= 3) ctx.done('less'); }
-      if (i === 0) ctx.done('zero');
-      if (inDir && s.medium === 'glass' && i > 0) ctx.done('glass');
-      if (!inDir && i > 0 && !s.tir) ctx.done('reverse');
-      if (s.tir) ctx.done('tir');
+    function guess(k, i) {
+      var g = GAMES[k], c = g.cases[g.at], b = g.book;
+      if (b.ok[c.id]) { g.note = { vi: 'Trường hợp này con đoán đúng rồi. Chọn số khác nhé.', en: 'You already have this one. Pick another number.' }; return; }
+      if (b.lock[c.id]) { g.note = { vi: 'Trường hợp này đang để sau. Con đoán đúng một số mới đã.', en: 'This one is waiting. Get a new number right first.' }; return; }
+      if (g.pick !== null) { g.note = { vi: 'Số này vừa hiện kết quả. Con chọn lại số này ở hàng trên để đoán lại, hoặc chọn số khác.', en: 'This one has just been shown. Pick its number again above to guess again, or pick another.' }; return; }
+      var right = i === c.answer, res = b.guess(c.id, right);
+      g.pick = i;
+      g.note = join(join({ vi: right ? 'Đúng.' : 'Chưa đúng.', en: right ? 'Right.' : 'Not yet.' }, why(k, c)),
+        right ? (res.freed ? { vi: 'Số đoán sai lúc trước đã mở lại.', en: 'The number you missed is open again.' } : null)
+          : res.reopened ? { vi: 'Con được đoán lại tất cả các số còn lại.', en: 'You can try all the remaining numbers again.' }
+            : { vi: 'Con đoán đúng một số mới rồi quay lại số này.', en: 'Get a new number right, then come back to this one.' });
+      finished(k, b.ok).forEach(function (t) { ctx.done(t); });
     }
-    draw();
+    function panel(k, alt) {
+      var g = GAMES[k], pic = S.create(400, 278, { alt: alt }), ask = h('div.wk-readout', { 'data-role': 'ask-' + k }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg-' + k }), asked = -1;
+      pic.setAttribute('data-role', 'picture');
+      var node = h('div', { 'data-role': 'panel-' + k }, [
+        seg(k + '-case', { vi: 'Chọn một trường hợp', en: 'Pick a case' }, g.cases.map(function (_, i) { return i; }), function (i) {
+          var id = g.cases[i].id, m = g.book.ok[id] ? 'ok' : g.book.lock[id] ? 'lock' : '', t = String(i + 1) + (m === 'ok' ? ' ✓' : m ? ' ✗' : '');
+          return { pressed: g.at === i, mark: m, label: { vi: t, en: t } };
+        }, function (i) { g.at = i; g.pick = null; g.note = null; }),
+        ask, pic,
+        seg(k + '-pick', { vi: 'Con đoán', en: 'Your guess' }, [0, 1, 2], function (i) { return { pressed: g.pick === i, label: OPT[g.cases[g.at].options[i]] }; }, function (i) { guess(k, i); }),
+        msg]);
+      redraw.push(function () {
+        node.hidden = mode !== k;
+        var c = g.cases[g.at];
+        if (asked !== g.at) { clear(ask).appendChild(bi(c.ask)); asked = g.at; }
+        pic.innerHTML = draw({ kind: k, m: c.m, i: c.i, side: c.side, ref: c.ref, dots: true, open: g.pick !== null });
+        clear(msg).appendChild(bi(g.note || { vi: 'Con đoán rồi mới thấy tia sáng. Đã đúng ' + g.book.count() + ' trường hợp.', en: 'Guess first, then you see the ray. Right so far: ' + g.book.count() + '.' }));
+      });
+      return node;
+    }
+    wrap.appendChild(panel('down', { vi: 'Không khí ở trên, nước hoặc thuỷ tinh ở dưới, pháp tuyến nét đứt và tia tới; đoán xong mới hiện tia khúc xạ', en: 'Air above, water or glass below, the dashed normal and the incident ray; the refracted ray shows after the guess' }));
+    wrap.appendChild(panel('up', { vi: 'Tia tới đi từ nước hoặc thuỷ tinh lên không khí; đoán xong mới hiện tia khúc xạ', en: 'The incident ray goes from water or glass up into air; the refracted ray shows after the guess' }));
+
+    /* ---------- free ray table, open after both games ---------- */
+    var st = { i: 40, m: 'water', kind: 'down' }, picF = S.create(400, 278, { alt: { vi: 'Bàn tia sáng, con tự đổi góc tới', en: 'Ray table, you change the angle of incidence' } }), out = h('div.wk-readout', { 'aria-live': 'polite', 'data-role': 'free-out' });
+    picF.setAttribute('data-role', 'picture');
+    var lab = { vi: 'Kéo để đổi góc tới i', en: 'Drag to change the angle of incidence i' };
+    var input = h('input', { type: 'range', min: 0, max: 85, step: 5, value: st.i, 'data-role': 'free-i', 'aria-label': KL.i18n && KL.i18n.plain ? KL.i18n.plain(lab) : lab.vi, oninput: function () { st.i = Number(input.value); render(); } });
+    var free = h('div', { 'data-role': 'panel-free' }, [
+      seg('free-m', { vi: 'Chất ở dưới', en: 'Material below' }, ['water', 'glass'], function (v) { return { pressed: st.m === v, label: v === 'water' ? { vi: 'Nước (n ≈ 1,33)', en: 'Water (n ≈ 1.33)' } : { vi: 'Thuỷ tinh (n ≈ 1,52)', en: 'Glass (n ≈ 1.52)' } }; }, function (v) { st.m = v; }),
+      seg('free-dir', { vi: 'Chiều ánh sáng', en: 'Direction of the light' }, ['down', 'up'], function (v) { return { pressed: st.kind === v, label: NAMES[v] }; }, function (v) { st.kind = v; }),
+      picF, h('div.wk-group', null, [h('span.wk-label', null, [bi(lab)]), input]), out]);
+    wrap.appendChild(free);
+    redraw.push(function () {
+      free.hidden = mode !== 'free';
+      if (mode !== 'free') return;
+      var s = model.state(st.i, st.m, st.kind === 'down' ? 'in' : 'out');
+      picF.innerHTML = draw({ kind: st.kind, m: st.m, i: st.i, open: true });
+      var r = s.tir ? null : model.num(s.r, 1), q = s.tir || !st.i ? null : model.num(model.ratio(st.i, s.r), 2, true);
+      clear(out).appendChild(bi(s.tir ? { vi: 'i = ' + st.i + '°, không có tia khúc xạ.', en: 'i = ' + st.i + '°, no refracted ray.' }
+        : join({ vi: 'i = ' + st.i + '°, r ≈ ' + r.vi + '°.', en: 'i = ' + st.i + '°, r ≈ ' + r.en + '°.' }, q ? { vi: 'sin i : sin r ≈ ' + q.vi, en: 'sin i / sin r ≈ ' + q.en } : null)));
+    });
+
+    function render() { redraw.forEach(function (fn) { fn(); }); }
+    render();
     return { destroy: function () {} };
   }
   rayTable.model = model;
-
   KL.registerWidget('p9-refraction/ray-table', rayTable);
 })(typeof window !== 'undefined' ? window : globalThis);
