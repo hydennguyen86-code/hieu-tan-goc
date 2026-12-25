@@ -381,8 +381,14 @@ D['p6-sun-solar-system'] = async function (page) {
 };
 
 D['p6-magnifier-microscope'] = async function (page) {
-  for (const re of [/Chọn vật kính/, /Bật công tắc đèn/, /Đặt tiêu bản/, /Nhìn thị kính/, /Vặn ốc nhỏ/]) await byText(page, re).click();
-  await byText(page, /Kiểm tra thứ tự/).click();
+  const round = async (ids) => {
+    for (const id of ids) await tap(page, '[data-role="act-' + id + '"]');
+    await tap(page, '[data-role="check"]');
+  };
+  await round(['turn-light', 'place-lower', 'select-lens', 'raise-coarse', 'fine-focus']);   // cracks the slide
+  await waitTask(page, 'p6mm-t1');
+  await tap(page, '[data-role="reset"]');
+  await round(['select-lens', 'turn-light', 'place-lower', 'raise-coarse', 'fine-focus']);
   await waitAll(page, 'p6-magnifier-microscope', ['p6mm-t1', 'p6mm-t2']);
 };
 
@@ -754,6 +760,48 @@ D['m6-decimals'] = async function (page) {
   await guess('n1', '-5');      // -4.6 to the nearest whole number
   await guess('n4', '-6.5');    // -6.53 to the nearest tenth
   await waitAll(page, 'm6-decimals', ['round-down', 'round-up', 'round-neg']);
+};
+
+D['p6-star-north'] = async function (page) {
+  // part 1: two cities right at the first guess (21 degrees = 2 fists, 38 degrees = 4 fists)
+  await tap(page, '[data-pred-fists="2"]');
+  await tap(page, '[data-city="seoul"]');
+  await tap(page, '[data-pred-fists="4"]');
+  await waitTask(page, 'predict-fists');
+  // part 2: two nights right at the first guess, then 4 hours with the slider (moved by keys)
+  await tap(page, '[data-pred-spot="3"]');
+  await tap(page, '[data-night="april"]');
+  await tap(page, '[data-pred-spot="1"]');
+  await page.locator('[data-role="night-hours"]').focus();
+  for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
+  await waitAll(page, 'p6-star-north', ['predict-fists', 'rotate-sky']);
+};
+
+D['p6-intro-safety'] = async function (page) {
+  // sign and safe action right at the first try, situation by situation
+  for (const id of ['electric', 'hot', 'corrosive']) {
+    await tap(page, '[data-scene="' + id + '"]');
+    await tap(page, '[data-sign="' + id + '"]');
+    await tap(page, '[data-action="good"]');
+  }
+  await waitAll(page, 'p6-intro-safety', ['p6is-t1', 'p6is-t2']);
+};
+
+D['b6-lab-cells'] = async function (page) {
+  await tap(page, '[data-role="try"]');            // cover first: the work gets stuck
+  await tap(page, '[data-role="up-peel"]');        // peel, cover, blot, mount, focus
+  await waitTask(page, 'b6lc-t1');
+  await tap(page, '[data-role="up-mount"]');
+  await tap(page, '[data-role="up-mount"]');       // peel, mount, cover, blot, focus
+  await tap(page, '[data-role="try"]');
+  await waitTask(page, 'b6lc-t2');
+  await tap(page, '[data-role="mode-fault"]');
+  const go = async (slide, why) => { await tap(page, '[data-role="case-' + slide + '"]'); await tap(page, '[data-role="why-' + why + '"]'); };
+  await go('fold', 'pale');                        // wrong: closed until a new one is right
+  await go('thick', 'thick');
+  await go('off', 'off');
+  await go('pale', 'pale');
+  await waitAll(page, 'b6-lab-cells', ['b6lc-t1', 'b6lc-t2', 'b6lc-t3']);
 };
 
 module.exports = D;
