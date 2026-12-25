@@ -1,135 +1,123 @@
+/* Lesson: b9-chromosome-mutation — Đột biến nhiễm sắc thể (KHTN 9, Bài 46). */
+/* Nâng cấp v2. Nguồn đã đối chiếu, đọc ngày 2026-12-25:
+ * - t(9;22): MSD Manual (bản cho nhân viên y tế), "Chronic Myeloid Leukemia (CML)", https://www.msdmanuals.com/professional/hematology-and-oncology/leukemias/chronic-myeloid-leukemia-cml
+ *   (NST Philadelphia có ở 90–95 % ca bạch cầu tuỷ MẠN tính); MedlinePlus Genetics (NIH), "Chronic myeloid leukemia",
+ *   https://medlineplus.gov/genetics/condition/chronic-myeloid-leukemia/ (xuất hiện trong đời, chỉ ở tế bào máu bệnh, nhìn chung không di truyền). Sách học ghi "cấp tính".
+ * - Mèo kêu: MedlinePlus Genetics, "Cri-du-chat syndrome", https://medlineplus.gov/genetics/condition/cri-du-chat-syndrome/ (mất đoạn đầu cánh ngắn NST số 5).
+ * - Down: MedlinePlus Genetics, "Down syndrome", https://medlineplus.gov/genetics/condition/down-syndrome/ (phần lớn do ba NST 21, sai sót ngẫu nhiên khi tạo giao tử).
+ * - Dưa hấu 22 / 33 / 44 NST: UF/IFAS Extension, "Watermelon, Seedless", https://edis.ifas.ufl.edu/publication/MV152 ; NC State University, "Seedless Watermelon Breeding",
+ *   https://cucurbitbreeding.wordpress.ncsu.edu/watermelon-breeding/seedless-watermelon-breeding/ (đọc qua trích đoạn tìm kiếm).
+ * - Ruồi giấm mắt dẹt là lặp đoạn trên NST X: https://pmc.ncbi.nlm.nih.gov/articles/PMC5105861/ ; tôm sú 3n lớn nhanh hơn 2n: Mahidol University,
+ *   "Triploid Penaeus monodon: Sex ratio and growth rate", https://repository.li.mahidol.ac.th/handle/123456789/13421 (đọc qua trích đoạn tìm kiếm). */
 (function (root) {
   'use strict';
-  var KL = root.KL;
-  var S = {
-    wrap: function (w, h, inner) {
-      return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>';
-    },
-    rect: function (x, y, w, h, o) {
-      o = o || {};
-      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' +
-        (o.rx ? ' rx="' + o.rx + '"' : '') +
-        (o.fill ? ' fill="' + o.fill + '"' : '') +
-        (o.stroke ? ' stroke="' + o.stroke + '"' : '') +
-        (o.sw ? ' stroke-width="' + o.sw + '"' : '') + '/>';
-    },
-    line: function (x1, y1, x2, y2, o) {
-      o = o || {};
-      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' +
-        (o.stroke ? ' stroke="' + o.stroke + '"' : '') +
-        (o.sw ? ' stroke-width="' + o.sw + '"' : '') + '/>';
-    },
-    t: function (x, y, vi, en, o) {
-      o = o || {};
-      return KL.svg.t(x, y, vi, en, {
-        size: o.size || 19,
-        anchor: o.anchor || 'middle',
-        fill: o.fill,
-        weight: o.bold ? 700 : o.weight
-      });
-    }
-  };
-
+  var KL = root.KL, S = KL.svg, card = S.card;
+  var INK = '#0f172a', RED = '#b91c1c', GREEN = '#166534', BLUE = '#1e3a8a', AMBER = '#92400e', LINE = '#334155';
   function q(vi, en) { return { vi: vi, en: en }; }
+  function lab(x, y, vi, en, fill, anchor) { return S.t(x, y, vi, en, { size: 22, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor) { return lab(x, y, s, s, fill, anchor); }
 
-  function figHook() {
-    return S.wrap(400, 220, [
-      S.rect(8, 8, 384, 204, { rx: 12, fill: '#0f172a', stroke: '#334155', sw: 1.5 }),
-      S.t(200, 34, 'Dưa hấu lưỡng bội và tam bội', 'Diploid vs triploid watermelon', { size: 19, anchor: 'middle', fill: '#fbbf24', bold: true }),
-      S.rect(20, 68, 170, 126, { rx: 10, fill: '#1e293b', stroke: '#64748b', sw: 2 }),
-      S.t(105, 108, 'Thể 2n: có hạt', '2n: has seeds', { size: 19, anchor: 'middle', fill: '#f8fafc', bold: true }),
-      S.t(105, 156, 'Bình thường', 'Normal set', { size: 19, anchor: 'middle', fill: '#94a3b8' }),
-      S.rect(210, 68, 170, 126, { rx: 10, fill: '#064e3b', stroke: '#34d399', sw: 2 }),
-      S.t(295, 108, 'Thể 3n: quả to', '3n: large fruit', { size: 19, anchor: 'middle', fill: '#34d399', bold: true }),
-      S.t(295, 156, 'Không hạt', 'Seedless', { size: 19, anchor: 'middle', fill: '#f8fafc' })
-    ].join(''));
+  /* One chromosome: short arm up, long arm down, waist (centromere) at y. */
+  function chrom(x, y, up, down, fill, w, cls) {
+    w = w || 16;
+    function arm(top, h) { return '<rect class="' + (cls || 'arm') + '" x="' + (x - w / 2) + '" y="' + top + '" width="' + w + '" height="' + h + '" rx="' + Math.min(w, h) / 2 + '" fill="' + fill + '" stroke="' + LINE + '" stroke-width="2"/>'; }
+    return arm(y - up, up) + arm(y, down);
   }
+  /* A strip of lettered pieces, 36 wide. hot: letters drawn with a thick red frame. */
+  function strip(x, y, letters, fill, hot) {
+    return letters.split('').map(function (c, i) {
+      var h = hot && hot.indexOf(c) >= 0;
+      return '<rect class="seg" x="' + (x + 36 * i) + '" y="' + y + '" width="36" height="36" fill="' + (h ? '#fecaca' : fill) + '" stroke="' + (h ? RED : LINE) + '" stroke-width="' + (h ? 4 : 2) + '"/>' + same(x + 36 * i + 18, y + 25.5, c);
+    }).join('');
+  }
+  function cell(x, y, rx, ry, fill) { return '<ellipse class="cell" cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + (ry || rx) + '" fill="' + (fill || '#fef9c3') + '" stroke="#a16207" stroke-width="3"/>'; }
 
-  function figStruct4() {
-    return S.wrap(400, 220, [
-      S.rect(8, 8, 384, 204, { rx: 12, fill: '#0f172a', stroke: '#334155', sw: 1.5 }),
-      S.t(200, 32, '4 dạng đột biến cấu trúc NST', '4 structural mutation types', { size: 19, anchor: 'middle', fill: '#fbbf24', bold: true }),
-      S.rect(20, 58, 172, 66, { rx: 10, fill: '#450a0a', stroke: '#f87171', sw: 2 }),
-      S.t(106, 86, 'Mất đoạn', 'Deletion', { size: 19, anchor: 'middle', fill: '#ffffff', bold: true }),
-      S.rect(208, 58, 172, 66, { rx: 10, fill: '#0c4a6e', stroke: '#38bdf8', sw: 2 }),
-      S.t(294, 86, 'Lặp đoạn', 'Duplication', { size: 19, anchor: 'middle', fill: '#ffffff', bold: true }),
-      S.rect(20, 136, 172, 66, { rx: 10, fill: '#312e81', stroke: '#818cf8', sw: 2 }),
-      S.t(106, 164, 'Đảo đoạn', 'Inversion', { size: 19, anchor: 'middle', fill: '#ffffff', bold: true }),
-      S.rect(208, 136, 172, 66, { rx: 10, fill: '#7c2d12', stroke: '#fb923c', sw: 2 }),
-      S.t(294, 164, 'Chuyển đoạn', 'Translocation', { size: 19, anchor: 'middle', fill: '#ffffff', bold: true })
-    ].join(''));
+  /* Half melon; seeds: black and full, or small white empty coats. */
+  function melon(cx, full) {
+    var s = '<circle cx="' + cx + '" cy="92" r="72" fill="#166534"/><circle cx="' + cx + '" cy="92" r="64" fill="#ecfccb"/><circle cx="' + cx + '" cy="92" r="57" fill="#f87171"/>';
+    for (var i = 0; i < 12; i++) {
+      var p = S.onCircle(cx, 92, i % 2 ? 40 : 27, 30 * i);
+      if (full) s += '<ellipse class="seed" cx="' + p.x + '" cy="' + p.y + '" rx="4" ry="7" fill="#1c1917"/>';
+      else if (i % 3 === 0) s += '<ellipse class="coat" cx="' + p.x + '" cy="' + p.y + '" rx="2" ry="4" fill="#ffffff" stroke="#e7e5e4"/>';
+    }
+    return s;
   }
+  var figHook = card(melon(104, true) + melon(296, false) + lab(104, 196, '22 NST', '22 chromosomes') + lab(296, 196, '33 NST', '33 chromosomes'), 232);
 
-  function figStructEffect() {
-    return S.wrap(400, 220, [
-      S.rect(8, 8, 384, 204, { rx: 12, fill: '#0f172a', stroke: '#334155', sw: 1.5 }),
-      S.t(200, 34, 'Ví dụ đột biến cấu trúc (SGK)', 'Structural mutation examples', { size: 19, anchor: 'middle', fill: '#fbbf24', bold: true }),
-      S.rect(20, 64, 360, 62, { rx: 10, fill: '#450a0a', stroke: '#f87171', sw: 2 }),
-      S.t(200, 92, 'Mất đoạn NST 5: mèo kêu', 'Chr 5 deletion: cri-du-chat', { size: 19, anchor: 'middle', fill: '#ffffff', bold: true }),
-      S.rect(20, 138, 360, 62, { rx: 10, fill: '#7c2d12', stroke: '#fb923c', sw: 2 }),
-      S.t(200, 166, 'Chuyển đoạn 9 & 22: bạch cầu', 'Chr 9 & 22 transloc: leukemia', { size: 19, anchor: 'middle', fill: '#ffffff', bold: true })
-    ].join(''));
-  }
+  /* Breaks: whole chromosome, then the same one in two pieces; rays coming in from the left. */
+  function ray(y) { return '<path d="M24,' + y + ' q9,-12 18,0 q9,12 18,0 q9,-12 18,0 q9,12 18,0" fill="none" stroke="#7c3aed" stroke-width="4"/>'; }
+  var figBreak = card(ray(70) + ray(110) + chrom(160, 72, 46, 96, '#93c5fd', 26) + S.arrow(200, 96, 248, 96, '#64748b') + chrom(300, 72, 46, 40, '#93c5fd', 26) +
+    '<g transform="rotate(24 340 158)"><rect x="327" y="126" width="26" height="54" rx="6" fill="#93c5fd" stroke="' + LINE + '" stroke-width="2"/></g>' + lab(64, 214, 'phóng xạ', 'radiation', '#6d28d9') + lab(312, 214, 'đứt rời', 'broken', RED), 248);
 
-  function figAneuploidy() {
-    return S.wrap(400, 220, [
-      S.rect(8, 8, 384, 204, { rx: 12, fill: '#0f172a', stroke: '#334155', sw: 1.5 }),
-      S.t(200, 32, 'Đột biến lệch bội (1 vài cặp)', 'Aneuploidy (one or a few pairs)', { size: 19, anchor: 'middle', fill: '#fbbf24', bold: true }),
-      S.rect(20, 64, 170, 130, { rx: 10, fill: '#1e293b', stroke: '#f87171', sw: 2 }),
-      S.t(105, 102, 'Down: 3 NST 21', 'Down: 3 chr 21', { size: 19, anchor: 'middle', fill: '#f87171', bold: true }),
-      S.t(105, 152, '2n + 1 = 47', '2n + 1 = 47', { size: 19, anchor: 'middle', fill: '#ffffff' }),
-      S.rect(210, 64, 170, 130, { rx: 10, fill: '#1e293b', stroke: '#fb923c', sw: 2 }),
-      S.t(295, 102, 'Edward: 3 NST 18', 'Edward: 3 chr 18', { size: 19, anchor: 'middle', fill: '#fb923c', bold: true }),
-      S.t(295, 152, 'Klinefelter: XXY', 'Klinefelter: XXY', { size: 19, anchor: 'middle', fill: '#ffffff' })
-    ].join(''));
-  }
+  /* Loss and doubling / turning and moving, pieces G H I K L. */
+  var figLossDup = card(lab(200, 32, 'Mất đoạn', 'Deletion', RED) + strip(12, 62, 'GHIKL', '#dbeafe', 'HI') + S.arrow(206, 80, 244, 80) + strip(262, 62, 'GKL', '#dbeafe') +
+    lab(200, 144, 'Lặp đoạn', 'Duplication', RED) + strip(24, 174, 'GHI', '#dbeafe', 'HI') + S.arrow(144, 192, 190, 192) + strip(204, 174, 'GHIHI', '#dbeafe', 'HI'), 228);
+  var figInvMove = card(lab(200, 32, 'Đảo đoạn', 'Inversion', RED) + strip(12, 62, 'GHIK', '#dbeafe', 'HI') + S.arrow(176, 80, 222, 80) + strip(244, 62, 'GIHK', '#dbeafe', 'HI') +
+    lab(200, 144, 'Chuyển đoạn', 'Translocation', RED) + strip(12, 174, 'GHIK', '#dbeafe', 'K') + strip(12, 222, 'UV', '#fde68a') + S.arrow(176, 214, 222, 214) + strip(244, 174, 'GHI', '#dbeafe') + strip(244, 222, 'UVK', '#fde68a', 'K'), 272);
 
-  function figPolyploidy() {
-    return S.wrap(400, 220, [
-      S.rect(8, 8, 384, 204, { rx: 12, fill: '#0f172a', stroke: '#334155', sw: 1.5 }),
-      S.t(200, 32, 'Đột biến đa bội (tăng đều > 2n)', 'Polyploidy (all sets > 2n)', { size: 19, anchor: 'middle', fill: '#34d399', bold: true }),
-      S.rect(20, 64, 170, 130, { rx: 10, fill: '#1e293b', stroke: '#64748b', sw: 2 }),
-      S.t(105, 102, 'Củ cải đường 2n', 'Sugar beet 2n', { size: 19, anchor: 'middle', fill: '#f8fafc', bold: true }),
-      S.t(105, 152, '2n = 18 NST', '2n = 18 chroms', { size: 19, anchor: 'middle', fill: '#94a3b8' }),
-      S.rect(210, 64, 170, 130, { rx: 10, fill: '#064e3b', stroke: '#34d399', sw: 2 }),
-      S.t(295, 102, 'Tam bội 3n', 'Triploid 3n', { size: 19, anchor: 'middle', fill: '#34d399', bold: true }),
-      S.t(295, 152, '3n = 27 NST', '3n = 27 chroms', { size: 19, anchor: 'middle', fill: '#ffffff' })
-    ].join(''));
-  }
+  /* Pair of chromosome 5: about 1 unit for 1.5 million base pairs (short arm 48, whole 181); the right one has lost 24 at the tip. */
+  var figCri = card(chrom(140, 62, 32, 89, '#93c5fd', 24, 'five') + chrom(240, 62, 16, 89, '#93c5fd', 24, 'five') + '<rect x="228" y="30" width="24" height="16" fill="none" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="4 3"/>' + S.arrow(306, 38, 264, 38, RED) +
+    lab(318, 46, 'thiếu', 'lost', RED, 'start') + lab(190, 186, 'cặp NST số 5', 'chromosome 5 pair'), 220);
 
-  function figSummary() {
-    return S.wrap(400, 220, [
-      S.rect(8, 8, 384, 204, { rx: 12, fill: '#0f172a', stroke: '#334155', sw: 1.5 }),
-      S.t(200, 32, 'Hai nhóm đột biến NST', 'Two chromosome mutation groups', { size: 19, anchor: 'middle', fill: '#fbbf24', bold: true }),
-      S.rect(20, 60, 172, 136, { rx: 10, fill: '#312e81', stroke: '#818cf8', sw: 2 }),
-      S.t(106, 98, 'Cấu trúc NST', 'Structural', { size: 19, anchor: 'middle', fill: '#ffffff', bold: true }),
-      S.t(106, 148, 'Mất · Lặp · Đảo · Chuyển', 'Del · Dup · Inv · Trans', { size: 19, anchor: 'middle', fill: '#c7d2fe' }),
-      S.rect(208, 60, 172, 136, { rx: 10, fill: '#064e3b', stroke: '#34d399', sw: 2 }),
-      S.t(294, 98, 'Số lượng NST', 'Numerical', { size: 19, anchor: 'middle', fill: '#ffffff', bold: true }),
-      S.t(294, 148, 'Lệch bội · Đa bội', 'Aneuploid · Polyploid', { size: 19, anchor: 'middle', fill: '#a7f3d0' })
-    ].join(''));
+  /* Fruit flies from the side: round eye, narrow eye. */
+  function fly(cx, rx) {
+    return '<path d="M' + (cx - 18) + ',98 l-14,30 M' + (cx - 4) + ',100 l0,30 M' + (cx + 8) + ',98 l14,28 M' + (cx + 58) + ',48 l10,-18 M' + (cx + 48) + ',44 l2,-20" stroke="#92400e" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="' + (cx - 50) + '" cy="86" rx="36" ry="21" fill="#fcd34d" stroke="#92400e" stroke-width="3"/><path d="M' + (cx - 62) + ',67 V105 M' + (cx - 46) + ',66 V106" stroke="#92400e" stroke-width="5"/>' +
+      '<ellipse cx="' + (cx - 4) + '" cy="80" rx="28" ry="25" fill="#fcd34d" stroke="#92400e" stroke-width="3"/><circle cx="' + (cx + 46) + '" cy="78" r="34" fill="#fcd34d" stroke="#92400e" stroke-width="3"/>' +
+      '<ellipse cx="' + (cx - 44) + '" cy="56" rx="46" ry="14" fill="#e0f2fe" fill-opacity="0.85" stroke="#64748b" stroke-width="2.5"/><ellipse class="eye" cx="' + (cx + 52) + '" cy="76" rx="' + rx + '" ry="23" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>';
   }
+  var figFly = card(fly(104, 18) + fly(298, 5) + lab(108, 166, 'mắt thường', 'usual eye') + lab(292, 166, 'mắt dẹt', 'narrow eye', RED), 200);
 
-  function figConnectGeneVsChrom() {
-    return S.wrap(400, 220, [
-      S.rect(8, 8, 384, 204, { rx: 12, fill: '#0f172a', stroke: '#334155', sw: 1.5 }),
-      S.t(200, 32, 'Đột biến gene vs Đột biến NST', 'Gene vs Chromosome mutation', { size: 19, anchor: 'middle', fill: '#fbbf24', bold: true }),
-      S.rect(20, 64, 172, 130, { rx: 10, fill: '#0c4a6e', stroke: '#38bdf8', sw: 2 }),
-      S.t(106, 102, 'Đột biến gene', 'Gene mutation', { size: 19, anchor: 'middle', fill: '#ffffff', bold: true }),
-      S.t(106, 152, 'Đổi cặp nucleotide', 'Alters base pairs', { size: 19, anchor: 'middle', fill: '#38bdf8' }),
-      S.rect(208, 64, 172, 130, { rx: 10, fill: '#7c2d12', stroke: '#fb923c', sw: 2 }),
-      S.t(294, 102, 'Đột biến NST', 'Chrom mutation', { size: 19, anchor: 'middle', fill: '#ffffff', bold: true }),
-      S.t(294, 152, 'Đổi đoạn / số NST', 'Alters segment / count', { size: 19, anchor: 'middle', fill: '#fdba74' })
-    ].join(''));
+  /* The pair stays together: 24 + 23 = 47. One chromosome 21 is drawn as a small amber rod. */
+  function rods(x, y, n) { var s = ''; for (var i = 0; i < n; i++) s += chrom(x + 24 * (i - (n - 1) / 2), y - 6, 9, 24, '#fbbf24', 15, 'rod'); return s; }
+  var figGamete = card(cell(76, 74, 50) + rods(76, 74, 2) + same(150, 82, '+') + cell(210, 74, 34) + rods(210, 74, 1) + S.arrow(254, 74, 282, 74) + cell(338, 74, 50) + rods(338, 74, 3) +
+    lab(76, 154, 'trứng', 'egg') + lab(206, 154, 'tinh trùng', 'sperm') + lab(338, 154, 'hợp tử', 'zygote') + same(76, 212, '24') + same(142, 212, '+') + same(206, 212, '23') + same(270, 212, '=') + same(338, 212, '47', RED), 230);
+
+  /* Two pairs unchanged, one group of three. */
+  function group(x, y, n, up, down, fill, cls) { var s = ''; for (var i = 0; i < n; i++) s += chrom(x + 22 * (i - (n - 1) / 2), y, up, down, fill, 16, cls); return s; }
+  var figAneu = card(group(60, 66, 2, 34, 46, '#93c5fd', 'g1') + group(140, 66, 2, 20, 44, '#86efac', 'g2') + '<rect x="196" y="24" width="86" height="96" rx="12" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>' + group(239, 66, 3, 9, 24, '#fbbf24', 'g3') + group(338, 66, 2, 20, 44, '#d8b4fe', 'g4') +
+    lab(239, 154, 'ba NST 21', 'three no. 21', RED) + lab(80, 154, 'đủ cặp', 'full pairs'), 190);
+
+  /* Sets of three different chromosomes. */
+  function set(x, y) { return chrom(x - 20, y, 20, 26, '#93c5fd', 12, 's1') + chrom(x, y, 10, 26, '#86efac', 12, 's2') + chrom(x + 20, y, 7, 13, '#fbbf24', 12, 's3'); }
+  function box(x, w, n) { var s = '<rect class="ploidy" x="' + x + '" y="14" width="' + w + '" height="166" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>'; for (var i = 0; i < n; i++) s += set(x + (n > 2 ? (i % 2 ? w - 34 : 34) : w / 2), 46 + (n > 2 ? Math.floor(i / 2) : i) * 78); return s; }
+  var figPoly = card(box(14, 92, 2) + box(116, 132, 3) + box(258, 132, 4) + same(60, 212, '2n = 22') + same(182, 212, '3n = 33') + same(324, 212, '4n = 44'), 230);
+
+  /* Same leaf, 1.5 times as long and wide. */
+  function leaf(cx, base, k, fill) {
+    function p(a, b) { return (cx + a * k).toFixed(1) + ',' + (base - b * k).toFixed(1); }
+    return '<path d="M' + p(0, 0) + ' C' + p(-50, 20) + ' ' + p(-36, 76) + ' ' + p(0, 100) + ' C' + p(36, 76) + ' ' + p(50, 20) + ' ' + p(0, 0) + ' Z" fill="' + fill + '" stroke="#14532d" stroke-width="3"/><path d="M' + p(0, -14) + ' L' + p(0, 92) + ' M' + p(0, 30) + ' L' + p(-24, 50) + ' M' + p(0, 30) + ' L' + p(24, 50) + ' M' + p(0, 54) + ' L' + p(-19, 72) + ' M' + p(0, 54) + ' L' + p(19, 72) + '" stroke="#14532d" stroke-width="2.5" fill="none"/>';
   }
+  var figLeaf = card(leaf(110, 166, 1, '#86efac') + leaf(284, 166, 1.45, '#4ade80') + lab(110, 214, 'cây 2n', '2n plant') + lab(284, 214, 'cây 4n', '4n plant'), 248);
+
+  /* Three of a kind cannot be shared equally by two cells. */
+  var figOdd = card(cell(200, 58, 60, 46) + group(200, 52, 3, 14, 30, '#93c5fd', 'odd') + S.arrow(142, 92, 100, 120) + S.arrow(258, 92, 300, 120) + cell(84, 166, 44) + group(84, 160, 2, 14, 30, '#93c5fd', 'odd') + cell(316, 166, 44) + group(316, 160, 1, 14, 30, '#93c5fd', 'odd') +
+    lab(200, 160, 'chia lệch', 'uneven', RED), 224);
+
+  /* Crops: ear of wheat, open cotton boll. */
+  function wheat(x) { var s = '<path d="M' + x + ',170 V40" stroke="#a16207" stroke-width="4"/>'; for (var i = 0; i < 5; i++) s += '<ellipse cx="' + (x - 12) + '" cy="' + (44 + 20 * i) + '" rx="7" ry="13" fill="#facc15" stroke="#a16207" stroke-width="2" transform="rotate(-25 ' + (x - 12) + ' ' + (44 + 20 * i) + ')"/><ellipse cx="' + (x + 12) + '" cy="' + (44 + 20 * i) + '" rx="7" ry="13" fill="#facc15" stroke="#a16207" stroke-width="2" transform="rotate(25 ' + (x + 12) + ' ' + (44 + 20 * i) + ')"/>'; return s + '<ellipse cx="' + x + '" cy="28" rx="7" ry="14" fill="#facc15" stroke="#a16207" stroke-width="2"/>'; }
+  function cotton(x) { return '<path d="M' + x + ',170 V110" stroke="#4d7c0f" stroke-width="5"/><path d="M' + (x - 52) + ',92 Q' + x + ',150 ' + (x + 52) + ',92 L' + x + ',112 Z" fill="#a16207"/>' + [[-28, 76], [28, 76], [0, 54], [0, 90]].map(function (p) { return '<circle cx="' + (x + p[0]) + '" cy="' + p[1] + '" r="27" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>'; }).join(''); }
+  var figCrops = card(wheat(110) + cotton(286) + lab(110, 204, 'lúa mì 6n', 'wheat, 6n') + lab(286, 204, 'bông 4n', 'cotton, 4n'), 238);
+
+  /* Summary: a broken chromosome, an odd group, full sets. */
+  function row(k, inner, vi, en) { var y = 10 + 84 * k; return '<rect x="12" y="' + y + '" width="376" height="76" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/><g transform="translate(0 ' + y + ')">' + inner + '</g>' + lab(280, y + 36, vi, en); }
+  function trio(n) { return group(58, 34, n[0], 18, 24, '#93c5fd', 'k1') + group(136, 34, n[1], 10, 22, '#fbbf24', 'k2'); }
+  var figSummary = card(row(0, strip(24, 20, 'GIHK', '#dbeafe', 'HI').replace(/<g class="bi-svg">.*?<\/g>/g, ''), 'Đổi cấu trúc', 'Structure') + row(1, trio([2, 3]), 'Lệch bội', 'Aneuploidy') + row(2, trio([3, 3]), 'Đa bội', 'Polyploidy'), 266);
+
+  /* p1: a light microscope, nothing on the slide. */
+  var figMicro = card('<path d="M120,186 H280" stroke="#0f172a" stroke-width="14" stroke-linecap="round"/><path d="M236,180 C300,150 290,70 226,56" fill="none" stroke="#475569" stroke-width="16"/><g transform="rotate(-20 200 70)"><rect x="184" y="14" width="32" height="92" rx="6" fill="#94a3b8" stroke="#0f172a" stroke-width="3"/><rect x="190" y="2" width="20" height="16" fill="#0f172a"/><rect x="190" y="106" width="20" height="18" fill="#475569"/></g><rect x="150" y="142" width="100" height="10" fill="#0f172a"/><rect x="176" y="136" width="52" height="5" fill="#7dd3fc"/>', 206);
+
+  /* p5: chromosomes 9 and 22 of a diseased blood cell, 0.9 unit for 1 million base pairs: 138 → 161 and 51 → 28 (breaks near 133 and 23). */
+  function mb(x, short, all) { return chrom(x, 60, short * 0.9, (all - short) * 0.9, '#cbd5e1', 22, 'ph'); }
+  var figNine = card(mb(84, 43, 138) + mb(130, 43, 161) + mb(270, 15, 51) + mb(316, 15, 28) + lab(107, 204, 'cặp số 9', 'pair 9') + lab(293, 204, 'cặp số 22', 'pair 22'), 238);
 
   KL.registerLesson({
     id: 'b9-chromosome-mutation',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q(
-      'Vì sao dưa hấu tam bội lại to và không hạt, còn thừa một chiếc NST số 21 lại gây hội chứng Down?',
-      'Why are triploid watermelons large and seedless, while one extra chromosome 21 causes Down syndrome?'
+      'Dưa hấu không hạt có thêm hẳn một bộ nhiễm sắc thể. Vì sao cùng là đột biến mà có loại gây bệnh, có loại lại cho giống cây tốt?',
+      'A seedless watermelon has one extra full set of chromosomes. Why do some chromosome mutations cause disease while others give useful crops?'
     ),
     terms: [
       q('Đột biến cấu trúc NST', 'Structural chromosome mutation'),
@@ -155,299 +143,237 @@
     steps: {
       hook: {
         scenario: q(
-          'Ngoài chợ có bán dưa hấu không hạt quả rất to. Người bán nói đó là giống tam bội (3n) tạo ra nhờ đột biến nhiễm sắc thể. Một bạn nghe thấy từ "đột biến" liền lo lắng rằng mọi đột biến NST đều có hại.',
-          'A market sells large seedless watermelons labeled triploid (3n), created by chromosome mutation. Hearing the word "mutation," a student worries that every chromosome mutation must be harmful.'
+          'Hai quả dưa hấu đều chín, đều ngọt. Quả bên trái đầy hạt đen. Quả bên phải chỉ có vài vỏ hạt trắng, mỏng và rỗng. Tế bào của cây dưa bên phải có tới 33 nhiễm sắc thể (NST).',
+          'Two ripe, sweet watermelons. The left one is full of black seeds. The right one has only a few thin, empty white seed coats. Cells of the plant on the right have 33 chromosomes.'
         ),
-        prompt: q(
-          'Nhận xét nào đúng về đột biến đa bội ở thực vật như dưa hấu 3n hay chuối 3n?',
-          'Which statement is accurate about polyploidy in plants like 3n watermelon or 3n banana?'
-        ),
-        figure: { svg: figHook(), alt: q('So sánh dưa hấu 2n có hạt và dưa hấu 3n quả to không hạt', 'Diploid seeded watermelon vs triploid large seedless watermelon') },
+        prompt: q('Con đoán xem vì sao quả bên phải không có hạt chắc?', 'Why do you think the right one has no full seeds?'),
+        figure: { svg: figHook, alt: q('Quả dưa 22 NST có nhiều hạt đen; quả dưa 33 NST chỉ có vài vỏ hạt trắng nhỏ.', 'The 22-chromosome melon has many black seeds; the 33-chromosome melon has only a few small white seed coats.') },
         options: [
-          { text: q('Luôn làm cây còi cọc, chết non và không thể dùng trong nông nghiệp', 'It always stunts plants, kills them early, and has no farming use') },
-          { text: q('Giúp cơ quan sinh dưỡng lớn, sinh trưởng nhanh và nhiều giống cho quả không hạt', 'It often yields larger organs, fast growth, and seedless fruit varieties') },
-          { text: q('Chỉ xảy ra khi chiếu phóng xạ mạnh vào hạt dưa hấu ngoài ruộng', 'It happens only when heavy radiation hits watermelon seeds in the field') }
+          { text: q('Quả được hái sớm nên hạt chưa kịp lớn', 'It was picked early, before its seeds grew') },
+          { text: q('Cây có ba bộ NST nên khó tạo giao tử', 'With three chromosome sets it can hardly make gametes') },
+          { text: q('Người trồng đã tiêm thuốc làm tan hạt', 'The grower injected something to dissolve the seeds') }
         ],
         answer: 1,
         reveal: q(
-          'Không phải mọi đột biến NST đều có hại: thể đa bội phổ biến ở thực vật, thường có tế bào lớn, cơ quan sinh dưỡng to, chống chịu tốt và tạo giống quả không hạt có giá trị kinh tế.',
-          'Not all chromosome mutations are harmful: polyploidy is common in plants and often produces larger organs, vigorous growth, and economically valuable seedless fruits.'
+          'Dưa thường có hai bộ NST, dưa này có ba. Ba bộ không chia đều cho hai giao tử được, nên gần như không có hạt chắc. Đây là một đột biến NST và nó có ích cho người trồng. Còn những đột biến NST khác thì sao?',
+          'A usual melon has two chromosome sets, this one has three. Three sets cannot be shared equally by two gametes, so there are almost no full seeds. This is a chromosome mutation, and growers find it useful. What about the others?'
         )
       },
       explore: {
         intro: q(
-          'Chọn từng dạng đột biến cấu trúc trên thanh NST gồm 5 đoạn A, B, C, D, E để quan sát số lượng và thứ tự các đoạn thay đổi ra sao.',
-          'Select each structural mutation type on the 5-segment chromosome A, B, C, D, E to see how segment count and order change.'
+          'Mỗi trò có 6 hình. Con chọn một hình, nhìn kĩ rồi bấm vào điều con đoán. Đoán xong mới thấy kết quả. Mỗi hình chỉ tính lần đoán đầu tiên.',
+          'Each game has 6 pictures. Pick one, look closely, then press your guess. The result shows after the guess. Only the first guess for each picture counts.'
         ),
         widget: 'b9-chromosome-mutation/chrom-editor',
         tasks: [
-          { id: 'b9cm-t1', auto: true, text: q('So sánh Mất đoạn (còn 4 đoạn) và Lặp đoạn (tăng lên 6 đoạn).', 'Compare Deletion (4 segments left) with Duplication (6 segments).') },
-          { id: 'b9cm-t2', auto: true, text: q('Chọn Đảo đoạn để thấy số đoạn giữ nguyên 5 nhưng thứ tự B-C-D đảo ngược.', 'Pick Inversion to see the count stay 5 while B-C-D reverses.') },
-          { id: 'b9cm-t3', auto: true, text: q('Chọn Chuyển đoạn để xem đoạn M từ NST khác gắn thêm vào cuối.', 'Pick Translocation to see segment M from another chromosome attach.') }
+          { id: 'b9cm-t1', auto: true, text: q('Mở Gọi tên. So NST trước và sau, đoán đúng ngay lần đầu ở 3 hình.', 'Open Name it. Compare before and after; get 3 pictures right on the first guess.') },
+          { id: 'b9cm-t2', auto: true, text: q('Mở Xếp đoạn. Đoán đúng dãy chữ sau đột biến ngay lần đầu ở 3 hình.', 'Open New order. Guess the letters after the mutation, right the first time, for 3 pictures.') },
+          { id: 'b9cm-t3', auto: true, text: q('Mở Đếm NST. Đoán đúng loại tế bào ngay lần đầu ở 3 hình.', 'Open Count. Guess the kind of cell, right the first time, for 3 pictures.') }
         ]
       },
       why: {
         blocks: [
           {
             type: 'chain',
-            title: q('1. Đột biến cấu trúc nhiễm sắc thể', '1. Structural chromosome mutations'),
+            title: q('Khi một đoạn NST thay đổi', 'When a piece of a chromosome changes'),
             items: [
-              {
-                svg: figStruct4(),
-                alt: q('Bốn dạng đột biến cấu trúc: mất đoạn, lặp đoạn, đảo đoạn, chuyển đoạn', 'Four structural mutations: deletion, duplication, inversion, translocation'),
-                text: q('Bốn dạng chính gồm mất đoạn, lặp đoạn, đảo đoạn và chuyển đoạn; xảy ra tự phát hoặc do tác nhân môi trường.', 'The four main types are deletion, duplication, inversion, and translocation, arising spontaneously or from environmental agents.')
-              },
-              {
-                svg: figStructEffect(),
-                alt: q('Mất đoạn NST 5 gây hội chứng mèo kêu; chuyển đoạn NST 9 và 22 gây ung thư bạch cầu', 'Chr 5 deletion causes cri-du-chat; chr 9 and 22 translocation causes leukemia'),
-                text: q('Thường gây mất cân bằng gene (mèo kêu, bạch cầu), nhưng cũng tạo nguyên liệu tiến hoá.', 'Often disrupts gene balance (cri-du-chat, leukemia), yet also fuels evolution.')
-              }
+              { svg: figBreak, alt: q('Một NST nguyên vẹn, sau đó đứt thành hai khúc; bên trái có tia phóng xạ.', 'A whole chromosome, then the same one broken in two; rays come from the left.'),
+                text: q('Khi tế bào phân chia, NST có lúc đứt hoặc chia nhầm. Phóng xạ và một số hoá chất khiến chuyện này nhiều lên.', 'Chromosomes can break or be shared wrongly when cells divide. Radiation and some chemicals make this more likely.') },
+              { svg: figLossDup, alt: q('Mất đoạn: G H I K L thành G K L. Lặp đoạn: G H I thành G H I H I.', 'Deletion: G H I K L becomes G K L. Duplication: G H I becomes G H I H I.'),
+                text: q('Mất đoạn làm NST thiếu gene. Lặp đoạn làm một số gene có thêm bản sao.', 'A deletion leaves the chromosome short of genes. A duplication gives some genes extra copies.') },
+              { svg: figInvMove, alt: q('Đảo đoạn: G H I K thành G I H K. Chuyển đoạn: khúc K sang NST có khúc U V.', 'Inversion: G H I K becomes G I H K. Translocation: piece K moves to the chromosome with U and V.'),
+                text: q('Đảo đoạn là một khúc quay ngược ngay tại chỗ. Chuyển đoạn là một khúc sang gắn vào NST khác.', 'In an inversion, a piece turns around in place. In a translocation, a piece moves to a different chromosome.') },
+              { svg: figCri, alt: q('Cặp NST số 5, một chiếc thiếu khúc đầu của cánh ngắn.', 'The chromosome 5 pair; one of them lacks the tip of its short arm.'),
+                text: q('Một khúc NST mang nhiều gene. Em bé thiếu khúc này ở NST số 5 mắc hội chứng mèo kêu và chậm phát triển.', 'One piece carries many genes. A baby missing this piece of chromosome 5 has cri-du-chat syndrome and develops more slowly.') },
+              { svg: figFly, alt: q('Hai con ruồi giấm: một con mắt tròn, một con mắt hẹp.', 'Two fruit flies: one with a round eye, one with a narrow eye.'),
+                text: q('Thừa gene cũng làm cơ thể khác đi. Ruồi giấm mắt dẹt có một đoạn bị lặp trên NST X.', 'Extra genes change the body too. Bar-eyed fruit flies have a doubled piece on the X chromosome.') }
             ]
+          },
+          {
+            type: 'check',
+            question: {
+              id: 'b9cm-c1', type: 'mcq', kind: 'explain',
+              prompt: q('Một NST có các đoạn M-N-P-Q-R-S. Sau đột biến, nó thành M-R-Q-P-N-S. Chuyện gì đã xảy ra?', 'A chromosome has pieces M-N-P-Q-R-S. After a mutation it reads M-R-Q-P-N-S. What happened?'),
+              options: [
+                { text: q('Khúc N-P-Q-R đứt ra rồi mất hẳn', 'Piece N-P-Q-R broke off and was lost'), feedback: q('Con tìm lại từng chữ N, P, Q, R trong dãy mới xem còn hay mất.', 'Look for each of N, P, Q and R in the new row. Are they gone?') },
+                { text: q('Khúc N-P-Q-R có thêm một bản sao', 'Piece N-P-Q-R got an extra copy'), feedback: q('Có thêm bản sao thì dãy phải dài ra. Con đếm số đoạn trước và sau.', 'An extra copy makes the row longer. Count the pieces before and after.') },
+                { text: q('Khúc N-P-Q-R đứt ra rồi nối ngược lại', 'Piece N-P-Q-R broke off and rejoined backwards'), correct: true, feedback: q('Đúng. Vẫn đủ sáu đoạn, chỉ bốn đoạn giữa đọc theo chiều ngược.', 'Right. All six pieces are there; the middle four just read backwards.') },
+                { text: q('Khúc N-P-Q-R đổi chỗ với NST khác', 'Piece N-P-Q-R was swapped with another chromosome'), feedback: q('Nếu đổi với NST khác thì phải thấy chữ lạ. Dãy mới có chữ nào lạ không?', 'A swap would bring in new letters. Do you see any?') }
+              ],
+              explain: q('Hai đầu M và S đứng yên. Đoạn giữa N-P-Q-R đọc ngược thành R-Q-P-N, đó là đảo đoạn. Gene không mất, nhưng gene nằm đúng chỗ đứt có thể hỏng.', 'M and S stay in place. The middle, N-P-Q-R, now reads R-Q-P-N: an inversion. No gene is lost, but a gene right at a break can be damaged.')
+            }
           },
           {
             type: 'chain',
-            title: q('2. Đột biến số lượng nhiễm sắc thể', '2. Numerical chromosome mutations'),
+            title: q('Khi số NST thay đổi', 'When the number of chromosomes changes'),
             items: [
-              {
-                svg: figAneuploidy(),
-                alt: q('Lệch bội: hội chứng Down 3 NST 21, Edward 3 NST 18, Klinefelter XXY', 'Aneuploidy: Down 3 chr 21, Edward 3 chr 18, Klinefelter XXY'),
-                text: q('Lệch bội đổi số NST ở vài cặp (Down 3 NST 21, Edward 3 NST 18, Klinefelter XXY).', 'Aneuploidy alters a few pairs (Down 3 chr 21, Edward 3 chr 18, Klinefelter XXY).')
-              },
-              {
-                svg: figPolyploidy(),
-                alt: q('Củ cải đường lưỡng bội 2n = 18 và tam bội 3n = 27', 'Diploid sugar beet 2n = 18 and triploid 3n = 27'),
-                text: q('Đa bội tăng đều mọi cặp > 2n (củ cải đường 3n = 27, chuối 3n, lúa mì 6n, bông 4n).', 'Polyploidy multiplies all sets > 2n (3n = 27 sugar beet, 3n banana, 6n wheat, 4n cotton).')
-              }
+              { svg: figGamete, alt: q('Trứng 24 NST gặp tinh trùng 23 NST thành hợp tử 47 NST.', 'An egg with 24 chromosomes meets a sperm with 23; the zygote has 47.'),
+                text: q('Khi tạo giao tử, có lúc một cặp NST không tách đôi. Một giao tử nhận thừa một chiếc.', 'When gametes form, a pair sometimes fails to separate. One gamete gets one chromosome too many.') },
+              { svg: figAneu, alt: q('Các cặp NST đủ hai chiếc, riêng nhóm số 21 có ba chiếc.', 'Pairs with two chromosomes each, but three copies of chromosome 21.'),
+                text: q('Lệch bội là chỉ một vài cặp đổi số chiếc. Ba NST 21 là hội chứng Down, bộ XXY là hội chứng Klinefelter.', 'In aneuploidy only a few pairs change. Three copies of chromosome 21 is Down syndrome; XXY is Klinefelter syndrome.') },
+              { svg: figPoly, alt: q('Hai, ba và bốn bộ NST của dưa hấu: 22, 33 và 44 chiếc.', 'Two, three and four chromosome sets of watermelon: 22, 33 and 44.'),
+                text: q('Đa bội là mọi cặp cùng tăng. Cây có ba bộ là tam bội (3n), bốn bộ là tứ bội (4n).', 'In polyploidy every pair grows in number. Three sets make a triploid (3n), four sets a tetraploid (4n).') },
+              { svg: figLeaf, alt: q('Lá cây 4n to hơn lá cây 2n.', 'The leaf of a 4n plant is bigger than that of a 2n plant.'),
+                text: q('Tế bào đa bội nhiều DNA hơn và thường to hơn. Vì thế lá, thân, củ của cây cũng thường to hơn.', 'Polyploid cells hold more DNA and are often larger, so leaves, stems and roots are often bigger too.') },
+              { svg: figOdd, alt: q('Tế bào có ba NST cùng loại chia thành một tế bào hai chiếc và một tế bào một chiếc.', 'A cell with three chromosomes of one kind splits into one with two and one with one.'),
+                text: q('Ba chiếc cùng loại không chia đều cho hai tế bào được. Giao tử hỏng gần hết nên cây 3n rất ít hạt.', 'Three of a kind cannot be split evenly between two cells. Most gametes fail, so 3n plants have very few seeds.') },
+              { svg: figCrops, alt: q('Bông lúa mì 6n và quả bông 4n.', 'An ear of 6n wheat and a 4n cotton boll.'),
+                text: q('Đa bội từng giúp tự nhiên có thêm loài cây mới. Lúa mì (6n) và cây bông (4n) đều là cây đa bội.', 'Polyploidy has helped new plant species appear in nature. Bread wheat (6n) and cotton (4n) are both polyploids.') }
             ]
           },
           {
-            type: 'callout',
-            kind: 'tip',
-            text: q(
-              'Phân biệt lệch bội và đa bội: lệch bội chỉ thay đổi ở một hoặc vài cặp (ví dụ 2n + 1 = 47 ở người), còn đa bội tăng theo bội số nguyên ở mọi cặp (3n, 4n, 6n).',
-              'Aneuploidy changes only one or a few pairs (e.g., 2n + 1 = 47 in humans), whereas polyploidy multiplies every set together (3n, 4n, 6n).'
-            )
-          },
-          {
             type: 'check',
             question: {
-              id: 'b9cm-c1',
-              type: 'mcq',
-              kind: 'explain',
-              prompt: q(
-                'Một NST có trình tự đoạn A-B-C-D-E bị biến đổi thành A-D-C-B-E. Đây là dạng đột biến cấu trúc nào?',
-                'A chromosome with segments A-B-C-D-E changes into A-D-C-B-E. Which structural mutation is this?'
-              ),
+              id: 'b9cm-c2', type: 'mcq', kind: 'explain',
+              prompt: q('Lúa có 2n = 24, tức là 12 cặp NST. Một cây lúa có 26 NST, hai chiếc thừa nằm ở hai cặp khác nhau. Đó là dạng nào?', 'Rice has 2n = 24, which is 12 pairs. One rice plant has 26 chromosomes; the two extra ones belong to two different pairs. Which kind is it?'),
               options: [
-                { text: q('Mất đoạn vì đoạn B đã biến mất khỏi vị trí ban đầu', 'Deletion because segment B disappeared from its starting spot'), feedback: q('Đoạn B vẫn còn trên NST, chỉ đổi vị trí do quay ngược 180°.', 'Segment B is still present; it simply reversed position by 180 degrees.') },
-                { text: q('Lặp đoạn vì số lượng đoạn trên NST đã tăng lên gấp đôi', 'Duplication because the total segment count doubled'), feedback: q('Cả trước và sau vẫn có đúng 5 đoạn A, B, C, D, E.', 'Both before and after still contain exactly 5 segments A, B, C, D, E.') },
-                { text: q('Đảo đoạn (B-C-D quay ngược thành D-C-B)', 'Inversion (B-C-D flipped into D-C-B)'), correct: true, feedback: q('Chính xác! Đảo đoạn không làm thay đổi số lượng đoạn mà chỉ đảo ngược trình tự.', 'Spot on! Inversion keeps the segment count unchanged while reversing their order.') },
-                { text: q('Chuyển đoạn vì có thêm đoạn mới từ NST khác gắn vào', 'Translocation because a new segment from another chromosome attached'), feedback: q('Không có đoạn mới nào từ NST khác xuất hiện ở đây.', 'No segment from another chromosome was added here.') }
+                { text: q('Đa bội, loại 3n', 'Polyploidy, the 3n kind'), feedback: q('3n nghĩa là cặp nào cũng có ba chiếc. Con thử tính số NST khi đó.', '3n means three of every kind. Work out how many chromosomes that makes.') },
+                { text: q('Lệch bội ở hai cặp', 'Aneuploidy in two pairs'), correct: true, feedback: q('Đúng. Mười cặp còn lại vẫn đủ hai chiếc.', 'Right. The other ten pairs still have two each.') },
+                { text: q('Đa bội, loại 4n', 'Polyploidy, the 4n kind'), feedback: q('4n là bốn bộ NST. Thêm hai chiếc có đủ thành bộ mới không?', '4n is four full sets. Do two more chromosomes make a new set?') },
+                { text: q('Lặp đoạn ở hai NST', 'Duplication in two chromosomes'), feedback: q('Lặp đoạn làm một NST dài thêm. Lúc đó số chiếc NST có tăng không?', 'A duplication makes a chromosome longer. Does the count go up then?') }
               ],
-              explain: q('Đảo đoạn xảy ra khi một đoạn NST đứt ra, quay ngược 180° và nối lại, biến A-B-C-D-E thành A-D-C-B-E.', 'Inversion occurs when a segment breaks, rotates 180 degrees, and rejoins, turning A-B-C-D-E into A-D-C-B-E.')
+              explain: q('Một bộ của lúa là 12 chiếc. Muốn thành tam bội phải thêm cả 12, ở đây chỉ thêm hai. Hỏi có bao nhiêu cặp thay đổi thì chắc hơn là chỉ nhìn tổng số.', 'One rice set is 12 chromosomes. A triploid needs all 12 more; here there are only two. Asking how many pairs changed is safer than looking at the total.')
             }
           },
           {
-            type: 'check',
-            question: {
-              id: 'b9cm-c2',
-              type: 'mcq',
-              kind: 'explain',
-              prompt: q(
-                'Hội chứng Edward ở người có bộ NST 2n + 1 = 47 (thừa một chiếc ở cặp số 18) thuộc dạng đột biến nào?',
-                'Edward syndrome in humans has 2n + 1 = 47 chromosomes (an extra chromosome 18). Which mutation category is this?'
-              ),
-              options: [
-                { text: q('Đột biến đa bội vì tổng số NST đã lớn hơn bộ lưỡng bội 2n', 'Polyploidy because the total chromosome count exceeds 2n'), feedback: q('Đa bội phải tăng đều ở tất cả các cặp (3n = 69), không phải tăng ở riêng cặp số 18.', 'Polyploidy multiplies every pair (3n = 69), not just pair 18.') },
-                { text: q('Đột biến lệch bội (tăng ở một cặp NST)', 'Aneuploidy (extra in one pair)'), correct: true, feedback: q('Đúng rồi! Thay đổi số lượng ở một hoặc một số cặp NST là đột biến lệch bội.', 'Right! Changing chromosome count in one or a few pairs is aneuploidy.') },
-                { text: q('Đột biến lặp đoạn vì cặp số 18 có thêm một đoạn nhỏ lặp lại', 'Duplication because pair 18 repeated a short segment'), feedback: q('Hội chứng Edward thừa hẳn một chiếc NST số 18 (đột biến số lượng), không chỉ lặp một đoạn.', 'Edward syndrome adds an entire chromosome 18 (numerical), not just a segment.') },
-                { text: q('Đột biến đảo đoạn xảy ra trong quá trình phiên mã mRNA', 'Inversion occurring during mRNA transcription'), feedback: q('Đột biến lệch bội liên quan đến số lượng NST trong phân bào, không phải phiên mã.', 'Aneuploidy involves chromosome counts during cell division, not transcription.') }
-              ],
-              explain: q('Lệch bội là biến đổi số lượng ở một hoặc một số cặp NST tương đồng, như Down (3 NST 21), Edward (3 NST 18) và Klinefelter (XXY).', 'Aneuploidy alters chromosome number in one or a few pairs, such as Down (3 chr 21), Edward (3 chr 18), and Klinefelter (XXY).')
-            }
+            type: 'callout', kind: 'myth',
+            text: q('Nhiều người tưởng hội chứng Down là do cha mẹ làm sai điều gì. Phần lớn là do ngẫu nhiên lúc tạo giao tử, không phải lỗi của ai.', 'Many people think Down syndrome comes from something the parents did. Mostly it happens by chance as gametes form. It is nobody’s fault.')
+          },
+          {
+            type: 'callout', kind: 'myth',
+            text: q('Nghe “đột biến” đừng vội sợ. Có đột biến gây bệnh, có đột biến không lợi cũng không hại, có đột biến cho giống cây tốt.', 'Do not fear the word “mutation”. Some cause disease, some do neither good nor harm, and some give good crops.')
+          },
+          {
+            type: 'callout', kind: 'warning',
+            text: q('Đừng nhìn vẻ ngoài mà đoán ai đó có hội chứng gì. Chỉ bác sĩ, dựa vào xét nghiệm NST, mới kết luận được.', 'Never guess from someone’s looks that they have a syndrome. Only a doctor, using a chromosome test, can tell.')
           }
         ]
       },
       summary: {
-        figure: { svg: figSummary(), alt: q('Tóm tắt đột biến cấu trúc và số lượng NST', 'Summary of structural and numerical chromosome mutations') },
+        figure: { svg: figSummary, alt: q('Ba kiểu: đổi cấu trúc, lệch bội có một nhóm ba chiếc, đa bội có mọi nhóm ba chiếc.', 'Three kinds: changed structure, aneuploidy with one group of three, polyploidy with every group of three.') },
         keyPoints: [
-          { svg: figStruct4(), alt: q('Bốn dạng đột biến cấu trúc NST', 'Four structural mutation types'), text: q('Cấu trúc gồm mất đoạn, lặp đoạn, đảo đoạn, chuyển đoạn.', 'Structural types are deletion, duplication, inversion, translocation.') },
-          { svg: figStructEffect(), alt: q('Hội chứng mèo kêu và ung thư bạch cầu', 'Cri-du-chat and leukemia'), text: q('Đột biến cấu trúc dễ gây rối loạn nhưng tạo nguyên liệu tiến hoá.', 'Structural changes often harm balance yet fuel evolution.') },
-          { svg: figAneuploidy(), alt: q('Hội chứng Down, Edward, Klinefelter', 'Down, Edward, Klinefelter syndromes'), text: q('Lệch bội thay đổi một vài cặp, như Down có 3 NST 21.', 'Aneuploidy alters a few pairs, like Down with 3 chr 21.') },
-          { svg: figPolyploidy(), alt: q('Củ cải đường 2n = 18 và 3n = 27', 'Sugar beet 2n = 18 and 3n = 27'), text: q('Đa bội tăng đều mọi cặp (> 2n), nhiều lợi ích ở cây trồng.', 'Polyploidy multiplies all sets (> 2n), often useful in crops.') }
+          { svg: figLossDup, alt: q('Mất đoạn và lặp đoạn', 'Deletion and duplication'), text: q('Đột biến cấu trúc gồm mất, lặp, đảo và chuyển đoạn.', 'Structural mutations are deletion, duplication, inversion and translocation.') },
+          { svg: figAneu, alt: q('Một nhóm có ba chiếc', 'One group has three'), text: q('Vài cặp đổi số chiếc là lệch bội, mọi cặp là đa bội.', 'A few pairs change: aneuploidy. Every pair changes: polyploidy.') },
+          { svg: figCri, alt: q('NST số 5 thiếu một khúc', 'A chromosome 5 with a piece missing'), text: q('Thừa hay thiếu nhiều gene thường gây hại cho người và động vật.', 'Many missing or extra genes usually harm people and animals.') },
+          { svg: figLeaf, alt: q('Lá cây 4n to hơn', 'The 4n leaf is bigger'), text: q('Cây đa bội thường có lá, thân, củ to.', 'Polyploid plants often have big leaves, stems and roots.') },
+          { svg: figOdd, alt: q('Ba chiếc chia lệch', 'Three do not split evenly'), text: q('Cây tam bội rất ít hạt vì giao tử hỏng gần hết.', 'Triploids have very few seeds because most gametes fail.') }
         ],
         links: [
-          {
-            lesson: 'b9-chromosomes-division',
-            note: q('Rối loạn phân li NST trong giảm phân (Bài 43) là nguyên nhân chính tạo giao tử thừa/thiếu NST gây lệch bội.', 'Chromosome nondisjunction in meiosis (Lesson 43) creates extra/missing gametes causing aneuploidy.')
-          },
-          {
-            lesson: 'b9-translation-mutation',
-            note: q('Khác đột biến gene (Bài 41) chỉ đổi một vài cặp nucleotide, đột biến NST làm đổi hẳn đoạn lớn hoặc số lượng chiếc NST.', 'Unlike gene mutations (Lesson 41) altering base pairs, chromosome mutations change whole segments or chromosome counts.')
-          }
+          { lesson: 'b9-chromosomes-division', note: q('Ở bài giảm phân, con đã thấy các cặp NST tách đôi. Khi một cặp không tách, giao tử thừa hoặc thiếu một chiếc.', 'In the meiosis lesson you saw pairs separate. When one pair does not, a gamete has one chromosome too many or too few.') },
+          { lesson: 'b9-translation-mutation', note: q('Đột biến gene chỉ đụng tới một gene. Đột biến NST đụng tới cả khúc nhiều gene, hoặc nguyên cả chiếc NST.', 'A gene mutation touches one gene. A chromosome mutation touches a piece with many genes, or whole chromosomes.') }
         ]
       },
       practice: {
         questions: [
           {
-            id: 'b9cm-p1',
-            type: 'mcq',
-            kind: 'connect',
-            figure: { svg: figConnectGeneVsChrom(), alt: q('So sánh đột biến gene và đột biến nhiễm sắc thể', 'Comparing gene mutation and chromosome mutation') },
-            prompt: q(
-              'Liên hệ Bài 41 (Đột biến gene): điểm khác biệt cơ bản nhất giữa đột biến gene và đột biến nhiễm sắc thể là gì?',
-              'Connecting to Lesson 41 (Gene mutation): what is the core difference between gene mutation and chromosome mutation?'
-            ),
+            id: 'b9cm-p1', type: 'mcq', kind: 'connect',
+            figure: { svg: figMicro, alt: q('Kính hiển vi quang học', 'A light microscope') },
+            prompt: q('Bài trước con đã học đột biến gene. Kĩ thuật viên nhuộm NST rồi soi bằng kính hiển vi quang học. Thay đổi nào soi như vậy không thể thấy?', 'You have already learned about gene mutations. A technician stains chromosomes and looks through a light microscope. Which change cannot be seen this way?'),
             options: [
-              { text: q('Đột biến gene chỉ xảy ra ở động vật, còn đột biến NST chỉ xảy ra ở thực vật', 'Gene mutations happen only in animals, whereas chromosome mutations happen only in plants'), feedback: q('Cả hai loại đột biến đều xảy ra ở mọi nhóm sinh vật có cấu tạo tế bào.', 'Both mutation types occur across animals, plants, and other cellular organisms.') },
-              { text: q('Đột biến gene đổi cặp nucleotide; NST đổi đoạn hay số chiếc', 'Gene alters base pairs; chromosome alters segments or counts'), correct: true, feedback: q('Chuẩn xác! Quy mô biến đổi ở mức NST lớn hơn rất nhiều so với một điểm trên phân tử DNA.', 'Exact! Chromosome-level changes affect far larger regions than single-gene base-pair changes.') },
-              { text: q('Đột biến gene không bao giờ di truyền, còn đột biến NST luôn di truyền cho con', 'Gene mutations never inherit, while chromosome mutations always pass to offspring'), feedback: q('Cả hai đều là biến dị di truyền khi xảy ra ở tế bào sinh dục hoặc sinh sản sinh dưỡng.', 'Both are heritable when present in germ cells or vegetatively propagated tissues.') },
-              { text: q('Đột biến NST luôn có lợi cho người, còn đột biến gene luôn gây tử vong', 'Chromosome mutations always help humans, while gene mutations are always lethal'), feedback: q('Đa số đột biến lệch bội và mất đoạn lớn ở người đều gây bệnh nặng.', 'Most human aneuploidies and large deletions cause serious disorders.') }
+              { text: q('Tế bào chỉ có 45 NST', 'The cell has only 45 chromosomes'), feedback: q('Dưới kính, con đếm được từng chiếc NST. Thiếu một chiếc thì số đếm ra sao?', 'You can count single chromosomes. What happens to the count if one is missing?') },
+              { text: q('Một cặp A–T đổi thành G–C', 'One A–T pair turned into G–C'), correct: true, feedback: q('Đúng. Một cặp nucleotide quá nhỏ so với cả chiếc NST.', 'Right. One base pair is tiny next to a whole chromosome.') },
+              { text: q('Một NST bị mất nửa cánh dài', 'One chromosome lost half its long arm'), feedback: q('Con so chiếc này với chiếc cùng cặp. Hai chiếc còn dài bằng nhau không?', 'Compare it with its partner. Are they still equally long?') },
+              { text: q('Tế bào có tới ba bộ NST', 'The cell has three chromosome sets'), feedback: q('Thêm cả một bộ thì trên kính có thêm bao nhiêu chiếc?', 'With a whole extra set, how many more chromosomes would be in view?') }
             ],
-            explain: q('Đột biến gene biến đổi một hay vài cặp nucleotide trong một gene; đột biến NST biến đổi cấu trúc đoạn chứa nhiều gene hoặc số lượng NST.', 'Gene mutations alter a few base pairs within a gene; chromosome mutations alter multi-gene segments or entire chromosome numbers.')
+            explain: q('Một NST dài hàng chục triệu cặp nucleotide. Đổi một cặp thì hình dạng và số lượng NST vẫn y nguyên, phải đọc trình tự DNA mới biết. Đột biến NST lớn thì soi kính là thấy.', 'A chromosome is tens of millions of base pairs long. Changing one pair alters neither its shape nor the count, so the DNA has to be read. Large chromosome mutations show under a microscope.')
           },
           {
-            id: 'b9cm-p2',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: q(
-              'Bạn Lan viết vào vở: "Đột biến nhiễm sắc thể chỉ phát sinh khi cơ thể bị nhiễm phóng xạ, không bao giờ tự xảy ra trong tự nhiên." Câu nào chỉ ra đúng chỗ sai?',
-              'Lan writes: "Chromosome mutations arise only from radiation exposure and never happen naturally." Which statement identifies the error?'
-            ),
+            id: 'b9cm-p2', type: 'mcq', kind: 'find-error',
+            prompt: q('Khoa viết: “Vườn nhà mình không có phóng xạ, nên cây trong vườn không bao giờ có đột biến NST.” Khoa nhầm ở đâu?', 'Khoa writes: “There is no radiation in our garden, so its plants never get chromosome mutations.” Where is the mistake?'),
             options: [
-              { text: q('Sai, đột biến NST còn phát sinh tự phát khi phân bào', 'Wrong, chromosome mutations also arise spontaneously'), correct: true, feedback: q('Chính xác! Tác nhân môi trường làm tăng tần số đột biến, nhưng đột biến tự phát vẫn tồn tại ở tần số thấp.', 'Correct! Environmental agents raise mutation rates, yet spontaneous errors also occur naturally.') },
-              { text: q('Đúng, vì tế bào sống luôn phân chia chính xác tuyệt đối nếu không có phóng xạ', 'Right, because living cells always divide with zero errors unless hit by radiation'), feedback: q('Quá trình tái bản và phân li NST vẫn có tỉ lệ sai sót tự phát dù không có phóng xạ.', 'Replication and chromosome segregation still have a small spontaneous error rate.') },
-              { text: q('Sai, vì phóng xạ không hề gây ra bất kì đột biến nhiễm sắc thể nào', 'Wrong, because radiation never causes any chromosome mutations'), feedback: q('Phóng xạ là tác nhân vật lí mạnh làm đứt gãy hoặc rối loạn phân li NST.', 'Radiation is a strong physical mutagen that breaks chromosomes or disrupts segregation.') },
-              { text: q('Sai, vì đột biến NST chỉ do ăn uống thiếu vitamin tạo thành', 'Wrong, because chromosome mutations come solely from vitamin deficiency'), feedback: q('Thiếu vitamin không phải nguyên nhân trực tiếp gây đứt đoạn hay đổi số lượng NST.', 'Vitamin deficiency is not the direct cause of structural or numerical chromosome changes.') }
+              { text: q('Tế bào của cây vẫn có lúc tự chia NST không đều', 'Plant cells sometimes share chromosomes unevenly by themselves'), correct: true, feedback: q('Đúng. Phóng xạ làm đột biến nhiều lên, chứ không phải nguyên nhân duy nhất.', 'Right. Radiation raises the number of mutations; it is not the only cause.') },
+              { text: q('Phóng xạ chỉ làm cháy lá, không đụng tới NST', 'Radiation only burns leaves and never touches chromosomes'), feedback: q('Con xem lại hình đầu tiên của phần giải thích. Tia chiếu vào thì NST thế nào?', 'Look again at the first picture of the explanation. What do rays do to a chromosome?') },
+              { text: q('Cây không có NST nên không thể có đột biến NST', 'Plants have no chromosomes, so they cannot have such mutations'), feedback: q('Con nhớ lại quả dưa hấu đầu bài. Người ta đếm được gì trong tế bào của cây?', 'Think of the watermelons at the start. What was counted in the plant’s cells?') },
+              { text: q('Chỉ cây mọc từ hạt mới có thể có đột biến NST', 'Only plants grown from seed can have chromosome mutations'), feedback: q('Cây trồng bằng cành vẫn lớn lên nhờ tế bào phân chia. Lúc chia có thể có nhầm lẫn không?', 'A plant grown from a cutting still grows by cell division. Can that go wrong?') }
             ],
-            explain: q('Đột biến NST có thể phát sinh tự phát do rối loạn trong tế bào hoặc do các tác nhân vật lí, hoá học, sinh học từ môi trường.', 'Chromosome mutations can arise spontaneously during cell processes or be induced by physical, chemical, or biological agents.')
+            explain: q('Mỗi lần tế bào phân chia đều có một khả năng nhỏ bị nhầm. Cây có rất nhiều tế bào nên dù không gặp phóng xạ hay hoá chất, đột biến NST vẫn thỉnh thoảng xuất hiện.', 'Every cell division has a small chance of error. A plant has a huge number of cells, so chromosome mutations appear now and then even without radiation or chemicals.')
           },
           {
-            id: 'b9cm-p3',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: q(
-              'Củ cải đường lưỡng bội có 2n = 18 nhiễm sắc thể. Một cây củ cải đường thể tam bội (3n) có bao nhiêu nhiễm sắc thể trong tế bào sinh dưỡng?',
-              'Diploid sugar beet has 2n = 18 chromosomes. How many chromosomes does a triploid (3n) sugar beet body cell contain?'
-            ),
+            id: 'b9cm-p3', type: 'mcq', kind: 'compute',
+            prompt: q('Củ cải đường thường có 2n = 18 NST. Mỗi tế bào lá của một cây củ cải đường tam bội có bao nhiêu NST?', 'Usual sugar beet has 2n = 18 chromosomes. How many chromosomes are in each leaf cell of a triploid sugar beet?'),
             options: [
-              { text: q('19 NST (tăng thêm 1 chiếc ở một cặp)', '19 chromosomes (adding 1 to one pair)'), feedback: q('2n + 1 = 19 là thể lệch bội (thể ba), không phải thể tam bội 3n.', '2n + 1 = 19 is aneuploid (trisomy), not triploid 3n.') },
-              { text: q('27 NST (vì n = 9 nên 3n = 27)', '27 chromosomes (since n = 9, 3n = 27)'), correct: true, feedback: q('Chuẩn! Từ 2n = 18 suy ra n = 9, nên thể tam bội 3n có 3 × 9 = 27 NST.', 'Exact! From 2n = 18 we get n = 9, so 3n = 3 × 9 = 27 chromosomes.') },
-              { text: q('36 NST (gấp đôi bộ 2n thành 4n)', '36 chromosomes (doubling 2n to 4n)'), feedback: q('36 là bộ tứ bội 4n, còn đề bài hỏi thể tam bội 3n.', '36 is tetraploid 4n, while the question asks for triploid 3n.') },
-              { text: q('54 NST (nhân 3 lần bộ 2n)', '54 chromosomes (3 times 2n)'), feedback: q('54 = 6n là thể lục bội; tam bội là 3n chứ không phải 3 × 2n.', '54 = 6n is hexaploid; triploid is 3n, not 3 × 2n.') }
+              { text: q('19 NST', '19 chromosomes'), feedback: q('Con chỉ thêm một chiếc ở một cặp. Chữ “tam bội” nói về cả bộ NST.', 'You added one chromosome to one pair. “Triploid” is about whole sets.') },
+              { text: q('27 NST', '27 chromosomes'), correct: true, feedback: q('Đúng. Con đã tìm số NST của một bộ trước rồi mới nhân.', 'Right. You found the size of one set first, then multiplied.') },
+              { text: q('36 NST', '36 chromosomes'), feedback: q('Con đã gấp đôi số NST của cây thường. Như thế là mấy bộ?', 'You doubled the usual number. How many sets is that?') },
+              { text: q('54 NST', '54 chromosomes'), feedback: q('Con đã nhân ba con số 18. Nhưng 18 là một bộ hay hai bộ?', 'You multiplied 18 by three. But is 18 one set or two?') }
             ],
-            explain: q('Với 2n = 18 thì bộ đơn bội n = 9, nên thể tam bội 3n có 3 × 9 = 27 NST (đúng ví dụ củ cải đường trong SGK).', 'With 2n = 18, n = 9, so a triploid 3n plant has 3 × 9 = 27 chromosomes (matching the textbook sugar beet example).')
+            explain: q('2n là hai bộ, nên một bộ là 18 : 2 = 9 chiếc. Ba bộ là 3 · 9 = 27 chiếc.', '2n means two sets, so one set is 18 : 2 = 9 chromosomes. Three sets make 3 · 9 = 27.')
           },
           {
-            id: 'b9cm-p4',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: q(
-              'Nếu trong giảm phân tạo trứng ở người, cặp NST số 21 không phân li rồi trứng thừa đó thụ tinh với tinh trùng bình thường, hợp tử tạo thành sẽ có bao nhiêu NST?',
-              'If chromosome pair 21 fails to separate during human egg meiosis and the extra-chromosome egg meets a normal sperm, how many chromosomes will the zygote have?'
-            ),
+            id: 'b9cm-p4', type: 'mcq', kind: 'what-if',
+            prompt: q('Chuột nhà có 2n = 40. Khi tạo trứng, một cặp NST không tách và trứng nhận cả hai chiếc. Trứng này gặp tinh trùng bình thường thì hợp tử có bao nhiêu NST?', 'House mice have 2n = 40. As an egg forms, one pair fails to separate and the egg keeps both. It meets a normal sperm. How many chromosomes does the zygote have?'),
             options: [
-              { text: q('45 NST (thiếu một chiếc ở cặp số 21)', '45 chromosomes (missing one in pair 21)'), feedback: q('Trứng thừa mang 24 NST cộng tinh trùng bình thường 23 NST sẽ ra 47, không phải 45.', 'An egg with 24 chromosomes plus a normal 23-chromosome sperm gives 47, not 45.') },
-              { text: q('46 NST vì tinh trùng sẽ tự bỏ đi một chiếc số 21 để bù lại', '46 chromosomes because the sperm drops one chromosome 21 to balance'), feedback: q('Tinh trùng không tự xoá NST khi thụ tinh.', 'Sperm do not delete a chromosome during fertilization.') },
-              { text: q('47 NST (có 3 chiếc NST số 21, gây hội chứng Down)', '47 chromosomes (three copies of chromosome 21, causing Down syndrome)'), correct: true, feedback: q('Đúng vậy! 24 + 23 = 47 NST (2n + 1), là cơ chế phổ biến nhất gây hội chứng Down.', 'Yes! 24 + 23 = 47 chromosomes (2n + 1), the most common cause of Down syndrome.') },
-              { text: q('69 NST (tăng gấp rưỡi toàn bộ 23 cặp NST)', '69 chromosomes (increasing all 23 pairs by half)'), feedback: q('Chỉ riêng cặp số 21 không phân li nên chỉ tăng 1 chiếc, tạo 47 NST.', 'Only pair 21 failed to separate, adding just 1 chromosome to reach 47.') }
+              { text: q('39 NST', '39 chromosomes'), feedback: q('Số này hợp với trứng bị thiếu. Trứng ở đây nhận thêm hay mất đi?', 'That fits an egg with one missing. Did this egg gain or lose?') },
+              { text: q('40 NST', '40 chromosomes'), feedback: q('Tinh trùng không biết trứng bị thừa để bỏ bớt. Con cộng lại từng giao tử.', 'The sperm cannot drop one to make up for it. Add up the two gametes.') },
+              { text: q('41 NST', '41 chromosomes'), correct: true, feedback: q('Đúng. Chỉ một cặp bị lỗi nên chỉ lệch một chiếc.', 'Right. Only one pair went wrong, so the count is off by one.') },
+              { text: q('60 NST', '60 chromosomes'), feedback: q('Muốn có ba bộ thì mọi cặp đều phải thừa. Ở đây mấy cặp bị lỗi?', 'Three sets need every pair to have an extra. How many pairs went wrong here?') }
             ],
-            explain: q('Giao tử (n + 1 = 24) kết hợp giao tử bình thường (n = 23) tạo hợp tử 2n + 1 = 47 có 3 NST số 21 (hội chứng Down).', 'An n + 1 (24) gamete plus a normal n (23) gamete forms a 2n + 1 = 47 zygote with trisomy 21 (Down syndrome).')
+            explain: q('Giao tử thường có 40 : 2 = 20 chiếc, trứng này có 21. Hợp tử có 21 + 20 = 41 chiếc, là lệch bội. Ở người, thừa một NST 18 theo cách này gây hội chứng Edward.', 'A normal gamete has 40 : 2 = 20; this egg has 21. The zygote has 21 + 20 = 41, an aneuploidy. In humans, an extra chromosome 18 arising this way causes Edwards syndrome.')
           },
           {
-            id: 'b9cm-p5',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q(
-              'Bệnh ung thư bạch cầu tuỷ cấp tính được SGK nhắc đến liên quan tới dạng đột biến cấu trúc nào?',
-              'Which structural chromosome mutation is cited in the textbook as linked to acute myeloid leukemia?'
-            ),
+            id: 'b9cm-p5', type: 'mcq', kind: 'explain',
+            figure: { svg: figNine, alt: q('Cặp số 9 có một chiếc dài hơn chiếc kia; cặp số 22 có một chiếc ngắn hơn chiếc kia.', 'In pair 9 one chromosome is longer than the other; in pair 22 one is shorter.') },
+            prompt: q('Bệnh bạch cầu tuỷ mạn tính là một loại ung thư máu. Tế bào bệnh thường vẫn đủ 46 NST, nhưng một chiếc số 9 dài ra và một chiếc số 22 ngắn đi. Đột biến nào giải thích được cả hai?', 'Chronic myeloid leukemia is a blood cancer. Diseased cells usually still have 46 chromosomes, but one number 9 is longer and one number 22 is shorter. Which mutation explains both?'),
             options: [
-              { text: q('Mất đoạn trên cánh ngắn của NST số 5', 'Deletion on the short arm of chromosome 5'), feedback: q('Mất đoạn cánh ngắn NST số 5 gây hội chứng mèo kêu (cri-du-chat).', 'Deletion on chromosome 5 causes cri-du-chat syndrome.') },
-              { text: q('Lặp đoạn trên NST giới tính X giống ở ruồi giấm mắt dẹt', 'Duplication on the X chromosome like bar-eye fruit flies'), feedback: q('Đó là ví dụ lặp đoạn ở ruồi giấm, không phải ung thư bạch cầu ở người.', 'That is the fruit-fly duplication example, not human leukemia.') },
-              { text: q('Chuyển đoạn giữa NST số 9 và NST số 22', 'Translocation between chromosome 9 and chromosome 22'), correct: true, feedback: q('Chính xác! Chuyển đoạn giữa hai NST không tương đồng số 9 và 22 là ví dụ điển hình trong SGK.', 'Correct! Translocation between non-homologous chromosomes 9 and 22 is the textbook example.') },
-              { text: q('Đa bội hoá toàn bộ bộ NST lên mức 4n', 'Polyploidization of the entire chromosome set to 4n'), feedback: q('Đa bội thuộc nhóm đột biến số lượng, không phải đột biến cấu trúc.', 'Polyploidy is a numerical mutation, not a structural one.') }
+              { text: q('Mất một đoạn ở NST số 22', 'Loss of a piece of chromosome 22'), feedback: q('Cách này giải thích được chiếc số 22. Còn chiếc số 9 dài ra thì vì sao?', 'That accounts for number 22. But why is number 9 longer?') },
+              { text: q('Lặp một đoạn ở NST số 9', 'A doubled piece in chromosome 9'), feedback: q('Cách này giải thích được chiếc số 9. Còn chiếc số 22 ngắn đi thì vì sao?', 'That accounts for number 9. But why is number 22 shorter?') },
+              { text: q('Chuyển đoạn giữa hai NST này', 'A translocation between the two'), correct: true, feedback: q('Đúng. Hai chiếc đổi khúc dài ngắn khác nhau nên bên dài ra, bên ngắn đi.', 'Right. They swapped pieces of unequal length, so one grew and one shrank.') },
+              { text: q('Tế bào thừa một NST số 9', 'One extra chromosome 9 in the cell'), feedback: q('Thừa một chiếc thì tổng số NST phải đổi. Con xem lại con số trong đề.', 'An extra one would change the total. Check the number in the question.') }
             ],
-            explain: q('SGK nêu hai ví dụ người: mất đoạn cánh ngắn NST số 5 (hội chứng mèo kêu) và chuyển đoạn giữa NST số 9 và 22 (ung thư bạch cầu).', 'The textbook gives two human cases: chromosome 5 deletion (cri-du-chat) and chromosome 9–22 translocation (leukemia).')
+            explain: q('Đột biến này xuất hiện trong tế bào máu khi người ta đã ra đời, không truyền cho con. Sách học của con có thể ghi “cấp tính”; tài liệu y khoa ghi “mạn tính”.', 'This mutation arises in blood cells during a person’s life and is not passed to children. Your school book may say “acute”; medical sources say “chronic”.')
           },
           {
-            id: 'b9cm-p6',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: q(
-              'Vì sao trong trồng trọt, người ta ưa chuộng giống cây đa bội (như dâu tằm hay củ cải đường 3n) khi thu hoạch thân, lá hoặc củ?',
-              'Why do farmers favor polyploid crops (such as 3n mulberry or sugar beet) when harvesting stems, leaves, or roots?'
-            ),
+            id: 'b9cm-p6', type: 'mcq', kind: 'what-if',
+            prompt: q('Giả sử cả bốn loại cây dưới đây đều có giống tam bội. Bốn nhà cùng đổi sang giống tam bội. Nhà nào dễ mất mùa nhất?', 'Suppose all four plants below come in a triploid variety and all four growers switch to it. Who is most likely to lose the harvest?'),
             options: [
-              { text: q('Vì cây đa bội không cần ánh sáng mặt trời và nước tưới vẫn lớn nhanh', 'Because polyploid plants grow rapidly without sunlight or water'), feedback: q('Cây đa bội vẫn quang hợp và hút nước như mọi thực vật khác.', 'Polyploid plants still require sunlight and water like other plants.') },
-              { text: q('Tế bào to, cơ quan sinh dưỡng lớn, chống chịu tốt', 'Larger cells, bigger organs, stronger resilience'), correct: true, feedback: q('Tuyệt vời! Cơ quan sinh dưỡng to và sinh trưởng mạnh giúp tăng năng suất thân, lá, củ.', 'Great! Larger vegetative organs and vigorous growth raise stem, leaf, and root yields.') },
-              { text: q('Vì cây đa bội lẻ (3n) luôn tạo ra rất nhiều hạt chắc để làm giống vụ sau', 'Because odd polyploids (3n) always produce abundant fertile seeds for next season'), feedback: q('Cây đa bội lẻ (3n) thường bất thụ nên cho quả không hạt.', 'Odd polyploids (3n) are typically sterile and yield seedless fruit.') },
-              { text: q('Vì cây đa bội có số NST ít hơn một nửa so với cây lưỡng bội 2n', 'Because polyploids have half as many chromosomes as 2n plants'), feedback: q('Cây đa bội có số bộ NST lớn hơn 2n (3n, 4n, 6n...), không phải ít hơn.', 'Polyploids have more chromosome sets than 2n (3n, 4n, 6n...), not fewer.') }
+              { text: q('Nhà trồng dâu lấy lá nuôi tằm', 'The one growing mulberry leaves for silkworms'), feedback: q('Nhà này cần lá. Cây tam bội có kém lá đi không?', 'This grower needs leaves. Do triploids make poor leaves?') },
+              { text: q('Nhà trồng đậu xanh lấy hạt', 'The one growing mung beans for their seeds'), correct: true, feedback: q('Đúng. Muốn chọn giống phải xem mình thu hoạch phần nào của cây.', 'Right. Choosing a variety depends on which part you harvest.') },
+              { text: q('Nhà trồng cải củ lấy củ', 'The one growing radishes for their roots'), feedback: q('Củ lớn lên nhờ tế bào thường phân chia, không cần giao tử.', 'Roots grow from ordinary cells dividing. They need no gametes.') },
+              { text: q('Nhà trồng dưa hấu lấy quả', 'The one growing watermelons for their fruit'), feedback: q('Con nhớ lại quả dưa bên phải ở đầu bài. Quả đó có bán được không?', 'Remember the melon on the right at the start. Could it be sold?') }
             ],
-            explain: q('Thể đa bội ở thực vật có hàm lượng DNA tăng, tế bào lớn, cơ quan sinh dưỡng to, sinh trưởng nhanh và chống chịu tốt.', 'Plant polyploids have more DNA per cell, larger vegetative organs, faster growth, and better stress tolerance.')
+            explain: q('Hạt cần giao tử tốt, mà cây 3n hầu như không có. Đậu xanh 3n sẽ gần như không cho hạt. Lá, củ và phần thịt quả thì vẫn thu được.', 'Seeds need working gametes, and 3n plants have almost none. A 3n mung bean would give hardly any beans. Leaves, roots and fruit flesh can still be harvested.')
           }
         ]
       },
       apply: {
-        intro: q(
-          'Vận dụng kiến thức về đột biến cấu trúc và số lượng NST vào thực tế nông nghiệp và nuôi trồng thuỷ sản.',
-          'Apply structural and numerical chromosome mutations to farming and aquaculture.'
-        ),
-        mission: q(
-          'Giải thích cơ sở khoa học của các giống cây trồng, vật nuôi đa bội và cách phân biệt tác động của đột biến NST.',
-          'Explain the scientific basis of polyploid crops and aquaculture breeds and weigh chromosome mutation impacts.'
-        ),
+        intro: q('Con là người đi mua giống, trồng cây và trả lời thắc mắc của khách. Mỗi việc cần một quyết định.', 'You buy young stock, grow plants and answer customers. Each job needs a decision.'),
+        mission: q('Cắt hai dải giấy khác màu, chia mỗi dải thành 6 ô và ghi chữ. Cắt rồi dán lại để làm đủ bốn dạng đột biến cấu trúc, đố người nhà gọi tên.', 'Cut two paper strips of different colours, mark 6 boxes on each and write letters in them. Cut and tape them to show all four structural mutations, then ask your family to name each one.'),
         questions: [
           {
-            id: 'b9cm-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q(
-              'Trong nuôi trồng thuỷ sản, người ta tạo ra giống tôm sú tam bội (3n) có tốc độ lớn nhanh và năng suất cao. Cơ sở khoa học của giống tôm này là gì?',
-              'In aquaculture, breeders produce triploid (3n) black tiger shrimp that grow faster with higher yield. What is their scientific basis?'
-            ),
+            id: 'b9cm-a1', type: 'mcq', kind: 'real-world',
+            prompt: q('Một trại bán tôm sú giống và nói đó là tôm tam bội, lớn nhanh. Con muốn kiểm tra trước khi mua. Cách nào chắc nhất?', 'A hatchery sells young tiger shrimp and says they are fast-growing triploids. You want to check before buying. Which way is the most reliable?'),
             options: [
-              { text: q('Ứng dụng đột biến đa bội làm tăng số bộ NST từ 2n lên 3n', 'Applying polyploidy to raise the chromosome set from 2n to 3n'), correct: true, feedback: q('Chính xác! Tôm sú 3n là ví dụ thực tế trong SGK về ứng dụng thể đa bội trong chọn giống.', 'Right! Triploid black tiger shrimp is a textbook example of polyploidy in breeding.') },
-              { text: q('Ứng dụng đột biến mất đoạn để xoá bớt một nửa số gene trên NST', 'Applying deletion to remove half the genes on each chromosome'), feedback: q('Mất đoạn lớn thường làm giảm sức sống, không tạo giống tôm 3n lớn nhanh.', 'Large deletions typically reduce viability rather than creating fast-growing 3n shrimp.') },
-              { text: q('Ứng dụng đột biến lệch bội làm mất cặp NST giới tính', 'Applying aneuploidy to remove the sex chromosome pair'), feedback: q('Tôm sú 3n thuộc đột biến đa bội (tăng đều tất cả các cặp lên 3n), không phải lệch bội.', 'Triploid shrimp is polyploidy (all sets tripled to 3n), not aneuploidy.') },
-              { text: q('Chiếu tia UV trực tiếp lên tôm trưởng thành trước khi thu hoạch', 'Exposing adult shrimp to UV light right before harvest'), feedback: q('Tạo thể tam bội thực hiện ở giai đoạn phôi/trứng thụ tinh, không phải chiếu UV lên tôm trưởng thành.', 'Triploidy is induced at the fertilized egg stage, not by shining UV on adults.') }
+              { text: q('Đếm NST trong tế bào của vài con tôm', 'Count the chromosomes in cells of a few shrimp'), correct: true, feedback: q('Đúng. Tam bội là nói về số bộ NST nên phải đếm đúng thứ đó.', 'Right. Triploid is about chromosome sets, so check exactly that.') },
+              { text: q('Cân từng con, con nào nặng là tam bội', 'Weigh each one; the heavy ones are triploid'), feedback: q('Tôm được ăn nhiều cũng nặng. Cân nặng có nói được số NST không?', 'Well-fed shrimp are heavy too. Does weight tell you the chromosome number?') },
+              { text: q('Nhìn màu vỏ, con nào sẫm là tam bội', 'Look at the shells; the dark ones are triploid'), feedback: q('Màu vỏ còn đổi theo nước và thức ăn. Con cần thứ gắn thẳng với chữ “tam bội”.', 'Shell colour also changes with water and food. Look for something tied directly to “triploid”.') },
+              { text: q('Đọc một gene xem có cặp nucleotide nào đổi', 'Read one gene to see if a base pair has changed'), feedback: q('Cách này tìm đột biến gene. Tam bội có cần gene nào đổi trình tự không?', 'That finds a gene mutation. Does a triploid need any gene to change its sequence?') }
             ],
-            explain: q('Ngoài thực vật (dưa hấu 3n, chuối 3n, lúa mì 6n, bông 4n), thể đa bội còn được ứng dụng ở một số loài thuỷ sản như tôm sú 3n.', 'Besides crops (3n watermelon, 3n banana, 6n wheat, 4n cotton), polyploidy is also used in aquaculture such as 3n tiger shrimp.')
+            explain: q('Tôm tam bội có ba bộ NST, đếm là biết. Trong các thử nghiệm, tôm sú 3n lớn nhanh hơn tôm 2n, nhưng con to chưa chắc đã là 3n.', 'A triploid has three chromosome sets, so counting settles it. In trials 3n tiger shrimp grew faster than 2n ones, but a big shrimp is not always 3n.')
           },
           {
-            id: 'b9cm-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q(
-              'Một nhà vườn trồng giống chuối 3n không hạt muốn nhân rộng diện tích cho vụ tới. Vì sao nhà vườn phải tách chồi (nhân giống sinh dưỡng) thay vì gieo hạt?',
-              'A grower raising seedless 3n bananas wants to expand next season. Why must they propagate via shoots (vegetative propagation) instead of sowing seeds?'
-            ),
+            id: 'b9cm-a2', type: 'mcq', kind: 'real-world',
+            prompt: q('Bác Tư có một cây chuối tam bội rất ngon và muốn thêm nhiều cây giống hệt như vậy. Bác nên làm cách nào?', 'A farmer has one excellent triploid banana plant and wants many more exactly like it. What is the best way?'),
             options: [
-              { text: q('Vì cây chuối 3n có hạt quá to nên không nảy mầm được trong đất ẩm', 'Because 3n banana seeds are too large to sprout in moist soil'), feedback: q('Chuối tam bội không tạo hạt hữu thụ bình thường, chứ không phải do hạt quá to.', 'Triploid bananas do not produce normal fertile seeds.') },
-              { text: q('Thể 3n bất thụ, quả không hạt nên cần tách chồi', 'Triploids are sterile and seedless, needing shoots'), correct: true, feedback: q('Chuẩn xác! Chính sự bất thụ ở 3n tạo nên quả không hạt ngon ngọt, đồng thời đòi hỏi nhân giống bằng chồi.', 'Spot on! Sterility in 3n creates seedless fruit and makes shoot propagation necessary.') },
-              { text: q('Vì tách chồi sẽ biến chuối 3n quay trở lại thành giống chuối rừng 2n có hạt', 'Because shoot propagation turns 3n bananas back into seeded 2n wild bananas'), feedback: q('Nhân giống sinh dưỡng giữ nguyên bộ NST 3n của cây mẹ.', 'Vegetative propagation preserves the mother plant’s 3n chromosome set.') },
-              { text: q('Vì chuối là loài không bao giờ có nhiễm sắc thể trong tế bào thân', 'Because banana stem cells never contain chromosomes'), feedback: q('Mọi tế bào sinh dưỡng của cây chuối 3n đều có đầy đủ bộ NST 3n.', 'Every body cell of a 3n banana carries the full 3n chromosome set.') }
+              { text: q('Gom hạt trong những quả chín để gieo', 'Collect seeds from ripe fruit and sow them'), feedback: q('Con thử nhớ lần gần nhất ăn chuối. Con có thấy hạt nào gieo được không?', 'Think of the last banana you ate. Did you see any seed you could sow?') },
+              { text: q('Tách các chồi con mọc từ gốc đem trồng', 'Split off the shoots at its base and plant them'), correct: true, feedback: q('Đúng. Chồi lớn lên nhờ nguyên phân nên giữ đủ ba bộ NST của cây mẹ.', 'Right. Shoots grow by mitosis, so they keep all three chromosome sets.') },
+              { text: q('Lấy phấn chuối rừng thụ phấn cho cây', 'Pollinate it with pollen from wild bananas'), feedback: q('Con của hai cây khác nhau có giống hệt một cây không? Cây 3n có giao tử tốt không?', 'Is the offspring of two plants identical to one of them? Does a 3n plant have good gametes?') },
+              { text: q('Chiếu tia phóng xạ vào hoa cho đậu hạt', 'Expose its flowers to radiation to get seeds'), feedback: q('Tia phóng xạ gây thêm sai hỏng ngẫu nhiên, lại nguy hiểm. Bác cần cây giống hệt cơ mà.', 'Radiation adds random damage and is dangerous. The farmer wants identical plants.') }
             ],
-            explain: q('Thể tam bội (3n) có số bộ NST lẻ nên thường không tạo giao tử bình thường (quả không hạt); nhân giống sinh dưỡng giúp giữ nguyên đặc tính quý.', 'Odd polyploids (3n) rarely produce normal gametes (giving seedless fruit), so vegetative propagation keeps the valuable trait intact.')
+            explain: q('Tách chồi là nhân giống không cần giao tử, nên không bị vướng chuyện ba bộ NST. Các cây con giống nhau nên cũng dễ cùng mắc một bệnh, cần chọn chồi khoẻ.', 'Splitting shoots needs no gametes, so the three sets cause no trouble. The new plants are all alike, so one disease can hit them all. Choose healthy shoots.')
           },
           {
-            id: 'b9cm-a3',
-            type: 'open',
-            kind: 'real-world',
-            prompt: q(
-              'Em hãy nêu 1 ví dụ cho thấy đột biến NST gây hại ở người và 1 ví dụ cho thấy đột biến NST có lợi trong chọn giống cây trồng.',
-              'Give 1 example of a harmful chromosome mutation in humans and 1 example of a beneficial chromosome mutation in crop breeding.'
-            ),
+            id: 'b9cm-a3', type: 'open', kind: 'real-world',
+            prompt: q('Một người khách thấy bảng “dưa hấu tam bội” liền nói: “Đột biến nào cũng có hại, tôi không mua.” Con trả lời người đó thế nào? Nêu một ví dụ có ích, một ví dụ gây bệnh và giải thích.', 'A customer sees the sign “triploid watermelon” and says: “Every mutation is harmful. I won’t buy it.” What would you answer? Give one useful example, one that causes disease, and explain.'),
             points: [
-              q('Nêu 1 ví dụ gây hại ở người (Down thừa NST 21, mèo kêu mất đoạn NST 5).', 'Name 1 harmful human case (Down trisomy 21 or chr 5 deletion).'),
-              q('Nêu 1 ví dụ có lợi ở cây trồng (dưa hấu/chuối 3n không hạt, lúa mì 6n).', 'Name 1 useful crop case (3n seedless watermelon/banana, 6n wheat).'),
-              q('Giải thích ngắn vì sao cùng là đột biến NST nhưng tác động khác nhau.', 'Briefly explain why the same broad category can be harmful or useful.')
+              q('Nêu một đột biến NST có ích và nói rõ ích ở chỗ nào.', 'Names a useful chromosome mutation and says what it is good for.'),
+              q('Nêu một đột biến NST gây bệnh ở người và nói NST nào thay đổi.', 'Names one that causes disease in people and says which chromosome changed.'),
+              q('Giải thích vì sao thừa hay thiếu vài NST thường hại hơn tăng đều cả bộ.', 'Explains why a few extra or missing chromosomes often do more harm than whole extra sets.')
             ],
             model: q(
-              'Ở người, thừa một NST số 21 (2n + 1 = 47) gây hội chứng Down do mất cân bằng hệ gene. Ngược lại, ở cây trồng, thể đa bội như dưa hấu 3n hoặc chuối 3n cho quả to, không hạt và năng suất cao, rất có ích trong chọn giống.',
-              'In humans, an extra chromosome 21 (2n + 1 = 47) causes Down syndrome by disrupting gene balance. In crops, 3n watermelon or banana yields large seedless fruit with higher productivity.'
+              'Không phải đột biến nào cũng có hại. Dưa hấu tam bội gần như không có hạt, ăn rất tiện. Còn thiếu một đoạn NST số 5 gây hội chứng mèo kêu. Thừa hoặc thiếu một phần làm các gene mất cân bằng. Tăng đều cả bộ thì các gene vẫn cân nhau, nhất là cây chịu được khá tốt.',
+              'Not every mutation is harmful. A triploid watermelon has almost no seeds and is easy to eat. But a missing piece of chromosome 5 causes cri-du-chat syndrome. Losing or gaining a part throws the genes off balance, while whole extra sets keep them in proportion, and plants in particular cope well with that.'
             ),
-            explain: q('Đột biến lệch bội ở người gây mất cân bằng hệ gene, còn đa bội ở thực vật thường tăng kích thước cơ quan sinh dưỡng và năng suất.', 'Human aneuploidy disrupts gene balance, whereas plant polyploidy often boosts organ size and crop yield.')
+            explain: q('Có hại hay không tuỳ vào gene nào thay đổi, thay đổi bao nhiêu và ở loài nào.', 'Whether it is harmful depends on which genes change, by how much, and in which species.')
           }
         ]
       },
@@ -456,7 +382,7 @@
           { id: 'b9cm-r1', front: q('Đột biến nhiễm sắc thể gồm hai nhóm lớn nào?', 'What are the two major groups of chromosome mutations?'), back: q('Đột biến cấu trúc NST (mất, lặp, đảo, chuyển đoạn) và đột biến số lượng NST (lệch bội, đa bội).', 'Structural mutations (deletion, duplication, inversion, translocation) and numerical mutations (aneuploidy, polyploidy).') },
           { id: 'b9cm-r2', front: q('Mất đoạn và lặp đoạn khác nhau thế nào về số lượng gene?', 'How do deletion and duplication differ in gene count?'), back: q('Mất đoạn làm giảm số lượng gene trên NST; lặp đoạn làm tăng số bản sao của một đoạn gene.', 'Deletion reduces gene count on a chromosome; duplication increases copies of a gene segment.') },
           { id: 'b9cm-r3', front: q('Đảo đoạn có làm thay đổi số lượng đoạn trên NST không?', 'Does inversion change the number of segments on a chromosome?'), back: q('Không; đảo đoạn chỉ quay ngược 180° trình tự các đoạn gene trên NST đó.', 'No; inversion only rotates the order of gene segments by 180 degrees.') },
-          { id: 'b9cm-r4', front: q('Nêu 2 ví dụ đột biến cấu trúc ở người trong SGK.', 'Name 2 human structural mutation examples from the textbook.'), back: q('Mất đoạn cánh ngắn NST số 5 gây hội chứng mèo kêu; chuyển đoạn giữa NST số 9 và 22 gây ung thư bạch cầu tuỷ cấp tính.', 'Short-arm deletion on chromosome 5 causes cri-du-chat; translocation between chromosomes 9 and 22 causes acute myeloid leukemia.') },
+          { id: 'b9cm-r4', front: q('Nêu 2 ví dụ đột biến cấu trúc NST ở người.', 'Name 2 structural chromosome mutations in humans.'), back: q('Mất đoạn cánh ngắn NST số 5 gây hội chứng mèo kêu; chuyển đoạn giữa NST số 9 và 22 gây ung thư bạch cầu tuỷ mạn tính.', 'Short-arm deletion on chromosome 5 causes cri-du-chat; translocation between chromosomes 9 and 22 causes chronic myeloid leukemia.') },
           { id: 'b9cm-r5', front: q('Phân biệt lệch bội và đa bội.', 'Distinguish aneuploidy from polyploidy.'), back: q('Lệch bội tăng/giảm NST ở một vài cặp (Down 3 NST 21, Edward 3 NST 18, Klinefelter XXY); đa bội tăng đều mọi cặp (> 2n: 3n, 4n, 6n).', 'Aneuploidy alters one or a few pairs (Down 3 chr 21, Edward 3 chr 18, Klinefelter XXY); polyploidy multiplies every set (> 2n: 3n, 4n, 6n).') },
           { id: 'b9cm-r6', front: q('Kể 3 giống đa bội có ích trong nông nghiệp và thuỷ sản.', 'Name 3 useful polyploid varieties in farming and aquaculture.'), back: q('Dưa hấu/chuối/nho 3n không hạt, củ cải đường 3n = 27, lúa mì 6n, bông 4n, tôm sú 3n lớn nhanh.', 'Seedless 3n watermelon/banana/grape, 3n = 27 sugar beet, 6n wheat, 4n cotton, and fast-growing 3n tiger shrimp.') }
         ]
