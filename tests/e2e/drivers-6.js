@@ -411,18 +411,16 @@ D['b6-cell-division'] = async function (page) {
 };
 
 D['b6-lab-field'] = async function (page) {
-  // the yes/no key: moss (no vessels), fern (vessels, no seeds), gymnosperm (seeds, no fruit), angiosperm (fruit)
-  const answer = async (q, yes) => {
-    const row = page.locator(EX + 'span').filter({ hasText: q }).first().locator('xpath=ancestor::div[1]');
-    await row.locator('button').filter({ hasText: yes ? /Có/ : /Không/ }).first().click();
-  };
-  const Q1 = /^1\. Thân cây/, Q2 = /^2\. Cây có tạo hạt/, Q3 = /^3\. Cây có hoa/;
-  await answer(Q1, false);
+  const go = async (sample, group) => { await tap(page, '[data-role="case-' + sample + '"]'); await tap(page, '[data-role="out-' + group + '"]'); };
+  await go('s2', 'angiosperm');                    // wrong: closed until a new one is right
+  await go('s1', 'fern');
   await waitTask(page, 'b6lf-t1');
-  await answer(Q1, true); await answer(Q2, false);
-  await answer(Q2, true); await answer(Q3, false);
-  await answer(Q3, true);
-  await waitAll(page, 'b6-lab-field', ['b6lf-t1', 'b6lf-t2']);
+  await go('s2', 'pending');
+  await waitTask(page, 'b6lf-t3');
+  await go('s3', 'moss');
+  await go('s4', 'angiosperm');
+  await go('s6', 'gymnosperm');
+  await waitAll(page, 'b6-lab-field', ['b6lf-t1', 'b6lf-t2', 'b6lf-t3']);
 };
 
 D['b6-organisms'] = async function (page) {
@@ -760,6 +758,20 @@ D['m6-decimals'] = async function (page) {
   await guess('n4', '-6.5');    // -6.53 to the nearest tenth
   await waitAll(page, 'm6-decimals', ['round-down', 'round-up', 'round-neg']);
 };
+
+D['b6-lab-microbes'] = async function (page) {
+  const go = async (batch, out) => { await tap(page, '[data-role="case-' + batch + '"]'); await tap(page, '[data-role="out-' + out + '"]'); };
+  await go('b3', 'short');                         // wrong reason: closed until a new one is right
+  await go('b2', 'good');
+  await go('b3', 'killed');
+  await waitTask(page, 'b6lm-t1');
+  await go('b5', 'good');
+  await waitTask(page, 'b6lm-t2');
+  await go('b4', 'nostarter');
+  await waitAll(page, 'b6-lab-microbes', ['b6lm-t1', 'b6lm-t2', 'b6lm-t3']);
+};
+
+module.exports = D;
 
 D['p6-star-north'] = async function (page) {
   // part 1: two cities right at the first guess (21 degrees = 2 fists, 38 degrees = 4 fists)
