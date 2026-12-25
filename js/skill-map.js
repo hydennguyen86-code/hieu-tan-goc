@@ -857,7 +857,7 @@
     S('m9-rs-factor', 'm9-radical-simplify', 'đưa thừa số ra ngoài, vào trong dấu căn và gộp căn đồng dạng', 'moving factors in and out of roots, combining like radicals', 'm9rs-c1 m9rs-c2 m9rs-p2 m9rs-p3 m9rs-p4 m9rs-p6 m9rs-a1 m9rs-a2'),
     S('m9-rs-rationalize', 'm9-radical-simplify', 'khử mẫu và trục căn thức ở mẫu', 'clearing denominators and rationalising', 'm9rs-p1 m9rs-p5 m9rs-a3'),
     S('m9-cr-def', 'm9-cube-roots', 'căn bậc ba của một số và vận dụng vào khối lập phương', 'cube roots of numbers and cube volumes', 'm9cr-c1 m9cr-p1 m9cr-p2 m9cr-p3 m9cr-p5 m9cr-a1 m9cr-a2 m9cr-a3'),
-    S('m9-cr-expr', 'm9-cube-roots', 'căn thức bậc ba xác định với mọi biểu thức', 'cube-root expressions are defined for every value', 'm9cr-c2 m9cr-p4 m9cr-p6'),
+    S('m9-cr-expr', 'm9-cube-roots', 'điều kiện xác định và giá trị của căn thức bậc ba', 'when cube-root expressions are defined, and their values', 'm9cr-c2 m9cr-p4 m9cr-p6'),
     S('m9-qd-disc', 'm9-quadratic', 'nhận biết phương trình bậc hai và xét số nghiệm qua biệt thức Δ', 'identifying quadratics and counting roots via discriminant', 'check-sign linear sign negative m9-quad-whatif-flip-a'),
     S('m9-qd-apply', 'm9-quadratic', 'giải phương trình bậc hai và vận dụng vào bài toán thực tế', 'solving quadratics and real-world problems', 'repeat garden roots m9-quad-apply-arch-height'),
     S('m9-ia-def', 'm9-inscribed-angles', 'nhận biết góc nội tiếp và liên hệ với cung, góc ở tâm', 'inscribed angles, arcs and central angles', 'check-vertex vertex same-arc half'),

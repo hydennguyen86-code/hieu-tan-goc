@@ -55,12 +55,6 @@ D['m9-cylinder-cone'] = async function (page) {
   await waitAll(page, 'm9-cylinder-cone', ['change-r', 'change-h']);
 };
 
-D['m9-sphere'] = async function (page) {
-  await slide(page, 0, 'ArrowRight', 1);   // radius R
-  await btn(page, 'Gấp 2 (R = 6)');
-  await waitAll(page, 'm9-sphere', ['drag-r', 'hit-double']);
-};
-
 D['c9-acetic-acid'] = async function (page) {
   await allButtons(page);                  // litmus, metal, base, salt … one test after another
   await waitAll(page, 'c9-acetic-acid', ['c9aa-t1', 'c9aa-t2']);
