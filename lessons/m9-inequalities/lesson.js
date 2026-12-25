@@ -1,174 +1,154 @@
 /* m9-inequalities — Bất đẳng thức và bất phương trình bậc nhất một ẩn
  * (Toán 9 tập một, Chương II Bài 5–6, Kết nối tri thức; trang 32–43).
  * All examples, diagrams and exercises are self-written (not copied from SGK).
+ * v2: prices, weights and data use are invented for the lesson ("giả sử") except the 630 kg lift, a common rated load.
  */
 (function (root) {
   'use strict';
-  var KL = root.KL;
-  var INK = '#1e293b', MUTED = '#64748b', LINE = '#64748b', PAPER = '#f8fafc';
-  var BLUE = '#2563eb', GREEN = '#16a34a', ORANGE = '#ea580c', PURPLE = '#7c3aed', RED = '#dc2626';
+  var KL = root.KL, S = KL.svg, card = S.card;
+  var INK = '#0f172a', RED = '#b91c1c', GREEN = '#166534', BLUE = '#1e3a8a', ORANGE = '#9a3412', GREY = '#475569';
 
   function q(vi, en) { return { vi: vi, en: en }; }
+  function o(vi, en, fvi, fen, correct) { var x = { text: q(vi, en), feedback: q(fvi, fen) }; if (correct) x.correct = true; return x; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  function esc(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function lab(x, y, vi, en, fill, anchor, size) { return S.t(x, y, vi, en, { size: size || 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor, size) { return lab(x, y, s, s, fill, anchor, size); }
+  function minus(v) { return String(v).replace('-', '−'); }
+
+  /* ---------- number lines ---------- */
+  function axis(y, x1, x2) { return '<path class="axis" d="M' + x1 + ',' + y + ' H' + x2 + ' M' + (x2 - 9) + ',' + (y - 6) + ' L' + x2 + ',' + y + ' L' + (x2 - 9) + ',' + (y + 6) + '" fill="none" stroke="#64748b" stroke-width="2.5"/>'; }
+  function tick(x, y) { return '<path d="M' + r1(x) + ',' + (y - 8) + ' V' + (y + 8) + '" stroke="#64748b" stroke-width="2.5"/>'; }
+  /** The solutions: a thick line from the end point x to "to"; a filled end belongs to them (≤, ≥), an empty end does not (<, >). */
+  function ray(y, x, to, closed, color) {
+    return '<line class="ray" x1="' + r1(x) + '" y1="' + y + '" x2="' + to + '" y2="' + y + '" stroke="' + color + '" stroke-width="7"/>' +
+      '<circle class="end-' + (closed ? 'closed' : 'open') + '" cx="' + r1(x) + '" cy="' + y + '" r="8" fill="' + (closed ? color : '#ffffff') + '" stroke="' + color + '" stroke-width="3.5"/>';
   }
-  function r2(v) { return Math.round(v * 100) / 100; }
-
-  function T(x, y, vi, en, o) {
-    o = o || {};
-    var sz = o.size || 17;
-    var enSz = Math.max(15, Math.round(sz * 0.88));
-    var anc = o.anchor || 'middle';
-    var fill = o.fill || INK;
-    var w = o.weight || 700;
-    if (!en || en === vi) {
-      return '<text x="' + r2(x) + '" y="' + r2(y) + '" text-anchor="' + anc + '" font-size="' + sz + '" font-weight="' + w + '" fill="' + fill + '">' + esc(vi) + '</text>';
-    }
-    return '<g class="bi-svg">' +
-      '<text class="vi" x="' + r2(x) + '" y="' + r2(y) + '" text-anchor="' + anc + '" font-size="' + sz + '" font-weight="' + w + '" fill="' + fill + '">' + esc(vi) + '</text>' +
-      '<text class="en" x="' + r2(x) + '" y="' + r2(y + Math.round(sz * 1.05)) + '" text-anchor="' + anc + '" font-size="' + enSz + '" font-weight="600" fill="' + MUTED + '">' + esc(en) + '</text>' +
-      '</g>';
+  function dotA(x, y) { return '<circle class="pa" cx="' + x + '" cy="' + y + '" r="8" fill="#2563eb"/>'; }
+  function dotB(x, y) { return '<rect class="pb" x="' + (x - 7) + '" y="' + (y - 7) + '" width="14" height="14" fill="#ea580c"/>'; }
+  var U = 28;
+  function at(v) { return 200 + U * v; }
+  /** a < b on the upper line, the two results on the lower line, 28 units for 1. */
+  function twoLines(a, b, a2, b2, op, opX, end) {
+    var y1 = 62, y2 = 152;
+    return card(axis(y1, 14, 388) + axis(y2, 14, 388) + tick(200, y1) + tick(200, y2) + same(200, 40, '0', GREY, 'middle', 22) + same(200, 186, '0', GREY, 'middle', 22) +
+      S.arrow(at(a), y1 + 14, at(a2), y2 - 14, '#2563eb', 3) + S.arrow(at(b), y1 + 14, at(b2), y2 - 14, '#ea580c', 3) +
+      dotA(at(a), y1) + dotB(at(b), y1) + dotA(at(a2), y2) + dotB(at(b2), y2) +
+      same(at(a), 40, minus(a), BLUE, 'middle', 22) + same(at(b), 40, minus(b), ORANGE, 'middle', 22) + same(at(a2), 186, minus(a2), BLUE, 'middle', 22) + same(at(b2), 186, minus(b2), ORANGE, 'middle', 22) +
+      lab(opX, 100, op.vi, op.en, INK) + lab(200, 224, end.vi, end.en, INK), 258);
   }
+  var picShift = twoLines(-1, 2, -4, -1, q('trừ 3', 'minus 3'), 320, q('−1 < 2 nên −4 < −1', '−1 < 2, so −4 < −1'));
+  var picStretch = twoLines(-1, 3, -2, 6, q('nhân 2', 'times 2'), 74, q('−1 < 3 nên −2 < 6', '−1 < 3, so −2 < 6'));
+  var picFlip = twoLines(1, 3, -1, -3, q('nhân −1', 'times −1'), 58, q('1 < 3 nhưng −1 > −3', '1 < 3 but −1 > −3'));
 
-  function svgWrap(w, h, body) {
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="' + w + '" height="' + h + '" rx="14" fill="' + PAPER + '"/>' + body + '</svg>';
+  /* Hook: the bars stand for the wrong answers, Nam's is shorter. No score is shown. */
+  function face(y, color) { return '<circle cx="40" cy="' + (y - 14) + '" r="13" fill="#fcd9b6" stroke="#92400e" stroke-width="2"/><path d="M18,' + (y + 26) + ' Q18,' + (y + 2) + ' 40,' + (y + 2) + ' Q62,' + (y + 2) + ' 62,' + (y + 26) + ' Z" fill="' + color + '"/>'; }
+  var picHook = card(face(46, '#2563eb') + face(122, '#ea580c') +
+    '<rect class="wrong" x="84" y="30" width="80" height="34" rx="8" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.5"/><rect class="wrong" x="84" y="106" width="150" height="34" rx="8" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>' +
+    lab(182, 52, 'Nam: a câu sai', 'Nam: a wrong', BLUE, 'start') + lab(250, 118, 'Hoa: b câu', 'Hoa: b wrong', ORANGE, 'start') +
+    lab(200, 184, 'Mỗi câu sai ghi −5 điểm', 'Each wrong answer: −5 points', INK) +
+    same(130, 254, '−5a', BLUE) + '<rect x="176" y="226" width="48" height="42" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2.5"/>' + same(200, 255, '?', RED) + same(270, 254, '−5b', ORANGE), 284);
+
+  /* A lift: the rated load is still allowed, "under" leaves it out. */
+  var picLift = card('<rect x="26" y="66" width="150" height="140" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="3"/><path d="M101,66 V206" stroke="#475569" stroke-width="2.5"/><path d="M88,126 L78,136 L88,146 M114,126 L124,136 L114,146" fill="none" stroke="#475569" stroke-width="3"/>' +
+    lab(101, 32, 'Tối đa 630 kg', 'At most 630 kg', INK) +
+    axis(92, 214, 388) + ray(92, 330, 214, true, '#15803d') + same(296, 62, 'm ≤ 630', GREEN) +
+    axis(182, 214, 388) + ray(182, 330, 214, false, '#1d4ed8') + same(296, 152, 'm < 630', BLUE), 222);
+
+  /* Four phrases, four signs. */
+  function phrase(k, vi, en, sign, left, closed, color) {
+    var y = 10 + 64 * k;
+    return '<rect x="8" y="' + y + '" width="384" height="58" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>' + lab(20, y + 25, vi, en, INK, 'start', 22) + same(281, y + 37, sign, color, 'middle', 26) +
+      '<path d="M306,' + (y + 29) + ' H382" stroke="#64748b" stroke-width="2.5"/>' + ray(y + 29, 344, left ? 306 : 382, closed, color);
   }
+  var picWords = card(phrase(0, 'tối đa, không quá', 'at most, no more than', '≤', true, true, '#166534') + phrase(1, 'ít nhất, tối thiểu', 'at least, minimum', '≥', false, true, '#166534') +
+    phrase(2, 'dưới, ít hơn', 'under, less than', '<', true, false, '#1e3a8a') + phrase(3, 'trên, nhiều hơn', 'over, more than', '>', false, false, '#1e3a8a'), 270);
 
-  /* 1. HOOK figure (distinct from all why figures): traffic speed limit signs */
-  function picHook() {
-    var s = T(180, 24, 'Biển báo giới hạn tốc độ (km/h)', 'Speed limit signs (km/h)', { size: 17, weight: 800 });
-    s += '<circle cx="96" cy="108" r="42" fill="#ffffff" stroke="' + RED + '" stroke-width="8"/>';
-    s += '<text x="96" y="118" text-anchor="middle" font-size="28" font-weight="800" fill="' + INK + '">60</text>';
-    s += T(96, 174, 'Tối đa: v ≤ 60', 'Max: v ≤ 60', { size: 16, fill: RED });
-
-    s += '<circle cx="264" cy="108" r="42" fill="' + BLUE + '" stroke="' + BLUE + '" stroke-width="4"/>';
-    s += '<text x="264" y="118" text-anchor="middle" font-size="28" font-weight="800" fill="#ffffff">50</text>';
-    s += T(264, 174, 'Tối thiểu: v ≥ 50', 'Min: v ≥ 50', { size: 16, fill: BLUE });
-    return svgWrap(360, 210, s);
+  /* Heights a < b < c: 84, 112 and 140 units. */
+  function kid(x, h, color, letter) {
+    var top = 176 - h;
+    return '<path class="kid" d="M' + x + ',176 V' + top + '" stroke="' + color + '" stroke-width="3" stroke-dasharray="7 5"/><circle cx="' + (x + 36) + '" cy="' + (top + 16) + '" r="16" fill="#fcd9b6" stroke="#92400e" stroke-width="2"/><rect x="' + (x + 20) + '" y="' + (top + 34) + '" width="32" height="' + (h - 34) + '" rx="10" fill="' + color + '"/>' + same(x - 18, 176 - h / 2, letter, INK);
   }
+  var picTrans = card('<path d="M20,176 H380" stroke="#475569" stroke-width="3"/>' + kid(56, 84, '#2563eb', 'a') + kid(176, 112, '#ea580c', 'b') + kid(296, 140, '#15803d', 'c') +
+    lab(200, 216, 'a < b và b < c nên a < c', 'a < b and b < c, so a < c', INK), 252);
 
-  /* Why step 1: Cộng cùng một số giữ nguyên chiều */
-  function picAddShift() {
-    var s = T(180, 24, 'Cộng cùng số c: trượt cả hai điểm', 'Add c: both points shift equally', { size: 16, weight: 800 });
-    s += '<line x1="24" y1="92" x2="336" y2="92" stroke="' + LINE + '" stroke-width="2.5"/>';
-    s += '<circle cx="96" cy="92" r="7" fill="' + BLUE + '"/>';
-    s += '<text x="96" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="' + BLUE + '">a</text>';
-    s += '<circle cx="176" cy="92" r="7" fill="' + ORANGE + '"/>';
-    s += '<text x="176" y="76" text-anchor="middle" font-size="17" font-weight="800" fill="' + ORANGE + '">b</text>';
+  /* Eggs: 4 thousand each, 30 thousand in the purse. */
+  function egg(x, y) { return '<ellipse class="egg" cx="' + x + '" cy="' + y + '" rx="13" ry="16" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>'; }
+  var picEggs = card('<rect x="20" y="22" width="160" height="66" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>' + lab(100, 50, '30 nghìn', '30 thousand', GREEN) +
+    egg(222, 54) + lab(248, 50, '4 nghìn', '4 thousand', ORANGE, 'start') +
+    same(200, 128, '4x ≤ 30', INK, 'middle', 28) + S.arrow(200, 138, 200, 162, '#64748b', 3) + same(200, 192, '4x − 30 ≤ 0', INK, 'middle', 28) +
+    lab(200, 230, 'dạng a·x + b ≤ 0, với a ≠ 0', 'form a·x + b ≤ 0, with a ≠ 0', GREY), 266);
+  function eggs(n, y) { var s = ''; for (var i = 0; i < n; i++) s += egg(28 + 31 * i, y); return s; }
+  function yes(x, y) { return '<path d="M' + x + ',' + y + ' l9,11 l17,-24" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>'; }
+  function no(x, y) { return '<path d="M' + x + ',' + (y - 12) + ' l22,22 m0,-22 l-22,22" fill="none" stroke="#b91c1c" stroke-width="6" stroke-linecap="round"/>'; }
+  var picTry = card('<g class="try">' + eggs(5, 34) + '</g>' + same(150, 84, '4 · 5 = 20 ≤ 30', GREEN) + yes(290, 76) + '<path d="M20,106 H380" stroke="#cbd5e1" stroke-width="2"/>' +
+    '<g class="try">' + eggs(8, 140) + '</g>' + same(150, 190, '4 · 8 = 32 > 30', RED) + no(290, 182), 212);
 
-    s += '<path d="M104,104 Q146,126 184,104" fill="none" stroke="' + BLUE + '" stroke-width="2.5"/>';
-    s += '<path d="M184,104 Q226,126 264,104" fill="none" stroke="' + ORANGE + '" stroke-width="2.5"/>';
-    s += '<text x="146" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="' + BLUE + '">+c</text>';
-    s += '<text x="226" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="' + ORANGE + '">+c</text>';
-
-    s += '<line x1="24" y1="162" x2="336" y2="162" stroke="' + LINE + '" stroke-width="2.5"/>';
-    s += '<circle cx="186" cy="162" r="7" fill="' + BLUE + '"/>';
-    s += '<text x="186" y="186" text-anchor="middle" font-size="16" font-weight="800" fill="' + BLUE + '">a + c</text>';
-    s += '<circle cx="266" cy="162" r="7" fill="' + ORANGE + '"/>';
-    s += '<text x="266" y="186" text-anchor="middle" font-size="16" font-weight="800" fill="' + ORANGE + '">b + c</text>';
-    return svgWrap(360, 206, s);
-  }
-
-  /* Why step 2: Nhân số âm đổi chiều (lật gương qua gốc 0) */
-  function picNegFlip() {
-    var s = T(180, 24, 'Nhân số âm: lật gương qua 0', 'Multiply by negative: mirror across 0', { size: 16, weight: 800, fill: RED });
-    s += '<line x1="24" y1="98" x2="336" y2="98" stroke="' + LINE + '" stroke-width="2.5"/>';
-    s += '<line x1="180" y1="84" x2="180" y2="112" stroke="' + INK + '" stroke-width="2.5"/>';
-    s += '<text x="180" y="130" text-anchor="middle" font-size="16" font-weight="800" fill="' + INK + '">0</text>';
-    s += '<circle cx="220" cy="98" r="7" fill="' + BLUE + '"/>';
-    s += '<text x="220" y="80" text-anchor="middle" font-size="17" font-weight="800" fill="' + BLUE + '">2</text>';
-    s += '<circle cx="280" cy="98" r="7" fill="' + ORANGE + '"/>';
-    s += '<text x="280" y="80" text-anchor="middle" font-size="17" font-weight="800" fill="' + ORANGE + '">5</text>';
-
-    s += '<circle cx="140" cy="98" r="7" fill="' + BLUE + '"/>';
-    s += '<text x="140" y="80" text-anchor="middle" font-size="17" font-weight="800" fill="' + BLUE + '">−2</text>';
-    s += '<circle cx="80" cy="98" r="7" fill="' + ORANGE + '"/>';
-    s += '<text x="80" y="80" text-anchor="middle" font-size="17" font-weight="800" fill="' + ORANGE + '">−5</text>';
-
-    s += '<rect x="26" y="148" width="308" height="46" rx="10" fill="#fef2f2" stroke="' + RED + '" stroke-width="2"/>';
-    s += '<text x="180" y="177" text-anchor="middle" font-size="17" font-weight="800" fill="' + RED + '">2 < 5   nhưng   −2 > −5</text>';
-    return svgWrap(360, 210, s);
-  }
-
-  /* Why step 3: Giải bất phương trình bậc nhất ax + b < 0 */
-  function picSolveLinear() {
-    var s = T(180, 24, 'Giải ax + b < 0 (a ≠ 0)', 'Solve ax + b < 0 (a ≠ 0)', { size: 17, weight: 800 });
-    s += '<rect x="70" y="54" width="220" height="36" rx="10" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>';
-    s += '<text x="180" y="78" text-anchor="middle" font-size="17" font-weight="800" fill="' + BLUE + '">ax < −b</text>';
-    s += '<path d="M126,90 L94,116 M234,90 L266,116" stroke="' + LINE + '" stroke-width="2.5"/>';
-
-    s += '<rect x="16" y="118" width="154" height="66" rx="10" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>';
-    s += T(93, 140, 'Nếu a > 0', 'If a > 0', { size: 16, fill: GREEN });
-    s += '<text x="93" y="174" text-anchor="middle" font-size="17" font-weight="800" fill="' + INK + '">x < −b/a</text>';
-
-    s += '<rect x="190" y="118" width="154" height="66" rx="10" fill="#fef2f2" stroke="' + RED + '" stroke-width="2"/>';
-    s += T(267, 140, 'Nếu a < 0', 'If a < 0', { size: 16, fill: RED });
-    s += '<text x="267" y="174" text-anchor="middle" font-size="17" font-weight="800" fill="' + RED + '">x > −b/a</text>';
-    return svgWrap(360, 200, s);
-  }
-
-  /* Connect figure: m8-linear-eq (one point) vs m9-inequalities (ray) */
-  function picConnectM8() {
-    var s = T(180, 24, 'Phương trình vs Bất phương trình', 'Equation vs Inequality', { size: 17, weight: 800 });
-    s += '<rect x="18" y="58" width="324" height="62" rx="10" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>';
-    s += '<text x="32" y="84" text-anchor="start" font-size="16" font-weight="800" fill="' + BLUE + '">2x − 6 = 0  →  x = 3</text>';
-    s += '<line x1="36" y1="104" x2="324" y2="104" stroke="' + LINE + '" stroke-width="2"/>';
-    s += '<circle cx="196" cy="104" r="6" fill="' + BLUE + '"/>';
-
-    s += '<rect x="18" y="132" width="324" height="64" rx="10" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>';
-    s += '<text x="32" y="158" text-anchor="start" font-size="16" font-weight="800" fill="' + GREEN + '">2x − 6 ≤ 0  →  x ≤ 3</text>';
-    s += '<line x1="36" y1="180" x2="324" y2="180" stroke="' + LINE + '" stroke-width="2"/>';
-    s += '<line x1="36" y1="180" x2="196" y2="180" stroke="' + GREEN + '" stroke-width="5"/>';
-    s += '<circle cx="196" cy="180" r="6" fill="' + GREEN + '"/>';
-    return svgWrap(360, 212, s);
-  }
-
-  /* Apply figure: taxi budget */
-  function picTaxi() {
-    var s = T(180, 24, 'Bài toán ngân sách đi taxi', 'Taxi budget problem', { size: 17, weight: 800 });
-    s += '<rect x="18" y="60" width="324" height="44" rx="10" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>';
-    s += T(180, 82, 'Mở cửa: 15 nghìn + 12 nghìn / km', 'Base: 15k + 12k per km', { size: 16, fill: BLUE });
-    s += '<rect x="18" y="114" width="324" height="44" rx="10" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>';
-    s += '<text x="180" y="142" text-anchor="middle" font-size="18" font-weight="800" fill="' + GREEN + '">15 + 12x ≤ 180</text>';
-    s += T(180, 182, 'Có 180 nghìn, đi tối đa bao nhiêu km?', 'With 180k, max whole km?', { size: 16, fill: INK });
-    return svgWrap(360, 214, s);
-  }
-
-  /* Summary overview map */
-  function picMap() {
-    var rows = [
-      { t: q('Cộng / trừ', 'Add / sub'), n: q('giữ nguyên chiều BĐT', 'keeps direction'), c: BLUE },
-      { t: q('Nhân / chia > 0', 'Mul / div > 0'), n: q('giữ nguyên chiều BĐT', 'keeps direction'), c: GREEN },
-      { t: q('Nhân / chia < 0', 'Mul / div < 0'), n: q('ĐỔI CHIỀU ngay lập tức', 'FLIPS direction'), c: RED },
-      { t: q('Ngưỡng < vs ≤', 'Strict vs ≤'), n: q('chú ý điểm mút khi lấy nguyên', 'check endpoint for integers'), c: PURPLE }
-    ];
-    var s = T(180, 24, 'Sơ đồ bất đẳng thức & BPT', 'Inequalities overview', { size: 18, weight: 800 });
+  /* Steps of a solution, then the solutions on the number line (unit u, 0 at x0). */
+  function steps(rows, notes, line, foot) {
+    var out = '', y = 34;
     rows.forEach(function (r, i) {
-      var y = 58 + i * 56;
-      s += '<rect x="14" y="' + y + '" width="332" height="48" rx="10" fill="#ffffff" stroke="' + r.c + '" stroke-width="2.5"/>';
-      s += T(84, y + 20, r.t.vi, r.t.en, { size: 15, fill: r.c });
-      s += T(244, y + 20, r.n.vi, r.n.en, { size: 15, fill: INK });
+      out += typeof r === 'string' ? same(126, y, r, i === rows.length - 1 ? GREEN : INK) : lab(126, y, r.vi, r.en, GREEN);
+      if (i < rows.length - 1) { out += S.arrow(126, y + 9, 126, y + 35, '#64748b', 3) + lab(250, y + 24, notes[i].vi, notes[i].en, BLUE, 'start'); y += 62; }
     });
-    return svgWrap(360, 290, s);
+    y += typeof rows[rows.length - 1] === 'string' ? 34 : 54;
+    out += axis(y, 14, 388) + tick(line.x0, y) + same(line.x0, y + 36, '0', GREY) + ray(y, line.x0 + line.u * line.end, line.right ? 374 : 18, line.closed, '#15803d') +
+      (typeof line.label === 'string' ? same(line.x0 + line.u * line.end, y + 36, line.label, GREEN) : lab(line.x0 + line.u * line.end, y + 36, line.label.vi, line.label.en, GREEN));
+    y += typeof line.label === 'string' ? 72 : 94;
+    return card(out + lab(200, y, foot.vi, foot.en, foot.fill), y + 36);
   }
+  var picPos = steps(['4x − 30 ≤ 0', '4x ≤ 30', q('x ≤ 7,5', 'x ≤ 7.5')], [q('cộng 30', 'add 30'), q('chia 4', 'divide by 4')], { x0: 60, u: 30, end: 7.5, closed: true, right: false, label: q('7,5', '7.5') }, { vi: 'số 4 dương: giữ chiều', en: '4 is positive: keep the sign', fill: GREEN });
+  var picNeg = steps(['−5x − 10 < 0', '−5x < 10', 'x > −2'], [q('cộng 10', 'add 10'), q('chia −5', 'divide by −5')], { x0: 200, u: 28, end: -2, closed: false, right: true, label: '−2' }, { vi: 'số −5 âm: đổi chiều', en: '−5 is negative: flip the sign', fill: RED });
+  var picBoth = steps(['5x − 1 > 2x + 11', '5x − 2x > 11 + 1', '3x > 12', 'x > 4'], [q('chuyển vế', 'move terms'), q('thu gọn', 'simplify'), q('chia 3', 'divide by 3')], { x0: 140, u: 28, end: 4, closed: false, right: true, label: '4' }, { vi: 'chuyển vế thì đổi dấu', en: 'moved terms change sign', fill: BLUE });
+
+  /* The two cases of ax + b < 0. */
+  function half(x, sign, res, left, color, note) {
+    return '<rect x="' + x + '" y="100" width="186" height="146" rx="12" fill="#ffffff" stroke="' + color + '" stroke-width="2.5"/>' + same(x + 93, 130, sign, color) + same(x + 93, 164, res, INK) +
+      '<path d="M' + (x + 20) + ',188 H' + (x + 166) + '" stroke="#64748b" stroke-width="2.5"/>' + ray(188, x + 93, left ? x + 20 : x + 166, false, color) + lab(x + 93, 216, note.vi, note.en, color, 'middle', 22);
+  }
+  var picGeneral = card(same(200, 34, 'a·x + b < 0') + same(200, 72, 'a·x < −b') + half(8, 'a > 0', 'x < −b/a', true, '#166534', q('giữ chiều', 'keep')) + half(206, 'a < 0', 'x > −b/a', false, '#b91c1c', q('đổi chiều', 'flip')), 256);
+
+  /* Summary: what is done to a < b, and what comes out. */
+  function rule(y, vi, en, res, noteVi, noteEn, color) {
+    return '<rect x="8" y="' + y + '" width="384" height="84" rx="12" fill="#ffffff" stroke="' + color + '" stroke-width="2.5"/>' + lab(84, y + 48, vi, en, INK, 'middle', 22) + S.arrow(160, y + 42, 192, y + 42, '#64748b', 3) +
+      same(294, y + 28, res, color, 'middle', 22) + lab(294, y + 54, noteVi, noteEn, color, 'middle', 22);
+  }
+  var picMap = card(same(200, 36, 'a < b', INK, 'middle', 26) + S.arrow(200, 44, 200, 62, '#64748b', 3) +
+    rule(68, 'cộng c', 'add c', 'a + c < b + c', 'giữ chiều', 'keep the sign', '#1e3a8a') + rule(158, 'nhân c > 0', 'times c > 0', 'a·c < b·c', 'giữ chiều', 'keep the sign', '#166534') + rule(248, 'nhân c < 0', 'times c < 0', 'a·c > b·c', 'đổi chiều', 'flip the sign', '#b91c1c') +
+    S.arrow(200, 336, 200, 356, '#64748b', 3) + lab(200, 384, 'dùng để giải a·x + b < 0', 'used to solve a·x + b < 0', INK), 420);
+
+  /* p6: the equation of grade 8 gives one point. 0 and 3 are 60 units apart per 1. */
+  var picP6 = card(same(200, 38, '2x − 6 = 0') + axis(100, 14, 388) + tick(40, 100) + '<circle class="root" cx="220" cy="100" r="9" fill="#2563eb"/>' + same(40, 136, '0', GREY) + same(220, 136, '3', BLUE) + same(130, 82, '?', RED) + same(304, 82, '?', RED), 154);
+
+  /* a1: 5 000 MB drawn 360 units long; 1 000 MB are kept, one hour of video takes 700 MB. */
+  var picData = card('<rect class="all" x="20" y="62" width="360" height="46" fill="#ffffff" stroke="#475569" stroke-width="3"/><rect class="kept" x="308" y="62" width="72" height="46" fill="#fed7aa" stroke="#c2410c" stroke-width="3"/><rect class="hour" x="20" y="62" width="50.4" height="46" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/>' +
+    lab(200, 28, 'còn 5 000 MB', '5 000 MB left', INK) + lab(20, 138, '1 giờ: 700 MB', '1 hour: 700 MB', BLUE, 'start', 22) + lab(388, 138, 'giữ 1 000 MB', 'keep 1 000 MB', ORANGE, 'end', 22), 174);
+  /* a2: a single ticket and a month card. */
+  var picPool = card('<path d="M16,34 H180 V66 a9,9 0 0 0 0,18 V114 H16 V84 a9,9 0 0 0 0,-18 Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/><rect x="216" y="24" width="168" height="100" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>' +
+    lab(98, 68, '30 nghìn', '30 thousand', BLUE) + lab(300, 68, '250 nghìn', '250 thousand', GREEN) + lab(100, 150, 'một lần bơi', 'one swim', INK) + lab(300, 150, 'bơi cả tháng', 'a whole month', INK) +
+    '<path class="water" d="M20,196 q15,-12 30,0 q15,12 30,0 q15,-12 30,0 q15,12 30,0 q15,-12 30,0 q15,12 30,0 q15,-12 30,0 q15,12 30,0 q15,-12 30,0 q15,12 30,0 q15,-12 30,0 q15,12 30,0" fill="none" stroke="#0284c7" stroke-width="4"/>', 212);
+
+  /* Review: 2.6 with "at most" and with "at least"; 60 units for 1, 0 at x = 40. */
+  function whole(y, vi, en, end, n) {
+    var s = lab(20, y - 62, vi, en, INK, 'start') + axis(y, 14, 388);
+    for (var i = 0; i <= 5; i++) s += tick(40 + 60 * i, y) + same(40 + 60 * i, y + 36, String(i), i === n ? RED : GREY);
+    return s + ray(y, 196, end, true, '#15803d') + '<circle class="pick" cx="' + (40 + 60 * n) + '" cy="' + y + '" r="6" fill="#b91c1c" stroke="#ffffff" stroke-width="2"/>';
+  }
+  var picRound = card(whole(92, 'tối đa 2,6 thì lấy 2', 'at most 2.6: take 2', 18, 2) + whole(222, 'ít nhất 2,6 thì lấy 3', 'at least 2.6: take 3', 374, 3), 274);
 
   KL.registerLesson({
     id: 'm9-inequalities',
-    version: 1,
+    version: 2,
     minutes: 35,
-    summary: q(
-      'Vì sao nhân hai vế bất đẳng thức với số âm lại phải đảo chiều, còn cộng số âm thì không?',
-      'Why does multiplying an inequality by a negative flip the sign, while adding a negative does not?'
-    ),
+    summary: q('Khi nào dấu của một bất đẳng thức giữ nguyên, khi nào phải đổi? Con thử trên trục số, rồi dùng để tính dung lượng mạng và chọn vé bơi.',
+      'When does the sign of an inequality stay, and when must it change? Try it on a number line, then use it for phone data and pool tickets.'),
 
     terms: [
-      { vi: 'bất đẳng thức', en: 'inequality', note: q('hệ thức dạng a > b, a < b, a ≥ b hoặc a ≤ b biểu thị quan hệ thứ tự', 'a relation a > b, a < b, a ≥ b, or a ≤ b expressing order') },
-      { vi: 'cùng chiều / ngược chiều', en: 'same / opposite direction', note: q('hai BĐT dùng cùng loại dấu (như < và <) là cùng chiều; trái loại là ngược chiều', 'two inequalities with matching signs are same direction; reversed are opposite') },
+      { vi: 'bất đẳng thức', en: 'inequality', note: q('hai số hay hai biểu thức nối với nhau bằng dấu <, >, ≤ hoặc ≥', 'two numbers or expressions joined by <, >, ≤ or ≥') },
+      { vi: 'cùng chiều / ngược chiều', en: 'same / opposite direction', note: q('1 < 2 và 3 < 7 cùng chiều; 1 < 2 và 7 > 3 ngược chiều', '1 < 2 and 3 < 7 have the same direction; 1 < 2 and 7 > 3 have opposite directions') },
       { vi: 'tính chất bắc cầu', en: 'transitive property', note: q('nếu a < b và b < c thì a < c', 'if a < b and b < c, then a < c') },
-      { vi: 'bất phương trình bậc nhất một ẩn', en: 'linear inequality in one variable', note: q('dạng ax + b < 0 (hoặc >, ≤, ≥) với a, b đã cho và a ≠ 0', 'form ax + b < 0 (or >, ≤, ≥) with a ≠ 0') },
-      { vi: 'nghiệm của bất phương trình', en: 'solution of an inequality', note: q('giá trị x₀ thay vào làm bất phương trình trở thành khẳng định đúng', 'a value x₀ that makes the inequality a true statement') }
+      { vi: 'bất phương trình bậc nhất một ẩn', en: 'linear inequality in one unknown', note: q('có dạng ax + b < 0 (hoặc >, ≤, ≥), trong đó a, b là số đã cho và a ≠ 0', 'has the form ax + b < 0 (or >, ≤, ≥), where a and b are given numbers and a ≠ 0') },
+      { vi: 'nghiệm của bất phương trình', en: 'solution of an inequality', note: q('số mà khi thay vào x thì được một khẳng định đúng', 'a number that gives a true statement when it replaces x') }
     ],
 
     videos: [
@@ -181,28 +161,27 @@
 
     steps: {
       hook: {
-        scenario: q('Trên cao tốc có biển tốc độ tối đa 60 km/h (viền đỏ) và biển tốc độ tối thiểu 50 km/h (nền xanh).',
-          'A road shows a max speed sign of 60 km/h (red ring) and a min speed sign of 50 km/h (blue disc).'),
-        figure: { svg: picHook(), alt: q('Biển báo tốc độ tối đa 60 (v ≤ 60) màu đỏ và biển tốc độ tối thiểu 50 (v ≥ 50) màu xanh.', 'Red max-speed 60 sign (v ≤ 60) and blue min-speed 50 sign (v ≥ 50).') },
-        text: q('Nếu một xe chạy đúng 60 km/h thì có vi phạm biển tốc độ tối đa không?', 'If a car drives at exactly 60 km/h, does it violate the max-speed sign?'),
-        prompt: q('Kí hiệu nào diễn tả đúng tốc độ v được phép với biển tối đa 60 km/h?', 'Which notation correctly describes allowed speeds v for max 60 km/h?'),
+        scenario: q('Trong một trò đố vui, mỗi câu sai bị ghi −5 điểm. Nam sai a câu, Hoa sai b câu, và Nam sai ít hơn Hoa: a < b.',
+          'In a quiz game, each wrong answer scores −5 points. Nam gets a questions wrong, Hoa gets b wrong, and Nam has fewer mistakes: a < b.'),
+        figure: { svg: picHook, alt: q('Thanh câu sai của Nam ngắn hơn của Hoa. Bên dưới là −5a, một ô dấu hỏi và −5b.', 'The bar of wrong answers is shorter for Nam than for Hoa. Below are −5a, a box with a question mark, and −5b.') },
+        prompt: q('Điểm bị ghi của Nam là −5a, của Hoa là −5b. So sánh nào đúng?', 'Nam gets −5a points and Hoa gets −5b points. Which comparison is right?'),
         options: [
-          { text: q('v < 60 (không được bằng 60)', 'v < 60 (cannot equal 60)') },
-          { text: q('v ≤ 60 (nhỏ hơn hoặc bằng 60)', 'v ≤ 60 (less than or equal to 60)') },
-          { text: q('v ≥ 60 (từ 60 trở lên)', 'v ≥ 60 (60 or higher)') }
+          { text: q('−5a < −5b, dấu giữ nguyên như a < b', '−5a < −5b, the same sign as in a < b') },
+          { text: q('−5a > −5b, dấu ngược lại với a < b', '−5a > −5b, the opposite sign to a < b') },
+          { text: q('Chưa so được vì chưa biết a và b', 'We cannot tell without knowing a and b') }
         ],
         answer: 1,
-        reveal: q('"Tối đa 60" nghĩa là không vượt quá 60, tức v ≤ 60 — chạy đúng 60 km/h vẫn hợp lệ.',
-          '"At most 60" means not exceeding 60, i.e. v ≤ 60 — driving at exactly 60 km/h is allowed.')
+        reveal: q('Thử Nam sai 1 câu, Hoa sai 3 câu: Nam bị −5 điểm, Hoa bị −15 điểm. Số −5 lớn hơn −15, nên −5a > −5b. Nhân hai vế với số âm −5 đã làm dấu đổi chiều.',
+          'Say Nam has 1 wrong and Hoa has 3: Nam gets −5 points, Hoa gets −15. The number −5 is greater than −15, so −5a > −5b. Multiplying both sides by the negative number −5 changed the sign.')
       },
 
       explore: {
-        intro: q('Đổi hệ số a (dương sang âm) trên trục nghiệm để quan sát chiều bất đẳng thức lật ngược, rồi tìm nghiệm nguyên lớn nhất.',
-          'Switch coefficient a between positive and negative to watch the ray flip, then find the largest integer solution.'),
+        intro: q('**Giữ hay đổi dấu:** chọn một phép tính, đoán dấu, rồi xem hai điểm chạy trên trục số. **Tìm số nguyên:** chọn một bất phương trình rồi thử từng số vào x. Mỗi câu chỉ tính lần đoán đầu tiên.',
+          '**Keep or change:** pick an operation, guess the sign, then watch the two points move. **Find the integer:** pick an inequality and try numbers for x. Only the first guess of each one counts.'),
         widget: 'm9-inequalities/ineq-ray',
         tasks: [
-          { id: 'flip-neg', auto: true, text: q('Chọn một hệ số a < 0 (như a = −2) và quan sát dấu bất đẳng thức đổi chiều.', 'Pick a negative coefficient (like a = −2) and observe the sign flip.') },
-          { id: 'max-int', auto: true, text: q('Chọn đúng số nguyên lớn nhất thỏa mãn 2x − 7 < 0.', 'Pick the largest integer satisfying 2x − 7 < 0.') }
+          { id: 'flip-neg', auto: true, text: q('Đoán đúng dấu ngay lần đầu ở 4 phép tính khác nhau.', 'Guess the sign right the first time for 4 different operations.') },
+          { id: 'max-int', auto: true, text: q('Mở Tìm số nguyên. Chọn đúng ngay lần đầu ở 4 bất phương trình khác nhau.', 'Open Find the integer. Choose right the first time for 4 different inequalities.') }
         ]
       },
 
@@ -210,210 +189,199 @@
         blocks: [
           {
             type: 'chain',
-            title: q('Quy tắc thứ tự và cách giải bất phương trình bậc nhất', 'Order rules and solving linear inequalities'),
+            title: q('Bất đẳng thức trên trục số', 'Inequalities on the number line'),
             items: [
-              {
-                svg: picAddShift(),
-                alt: q('Hai điểm a, b trên trục số cùng trượt sang phải thêm c nên a + c vẫn đứng trái b + c.', 'Two points a and b shift right by c, keeping a + c to the left of b + c.'),
-                text: q('Cộng (hoặc trừ) cùng một số vào hai vế chỉ trượt trục số, nên chiều BĐT không đổi.', 'Adding or subtracting the same number shifts the line, keeping the direction unchanged.')
-              },
-              {
-                svg: picNegFlip(),
-                alt: q('Trên trục số: 2 đứng trái 5, nhưng sau khi nhân −1 thì −2 đứng phải −5 nên −2 > −5.', 'On the number line 2 < 5, but multiplying by −1 mirrors them across 0 so −2 > −5.'),
-                text: q('Nhân (hoặc chia) hai vế với số âm giống lật gương qua 0 nên phải ĐỔI CHIỀU ngay.', 'Multiplying or dividing by a negative mirrors across 0, so you must FLIP the sign.')
-              },
-              {
-                svg: picSolveLinear(),
-                alt: q('Sơ đồ giải ax + b < 0: chuyển vế ax < −b; nếu a > 0 thì x < −b/a, nếu a < 0 thì x > −b/a.', 'Diagram for ax + b < 0: ax < −b; if a > 0 then x < −b/a, if a < 0 then x > −b/a.'),
-                text: q('Giải ax + b < 0: chuyển vế ax < −b, rồi chia cho a (chú ý đổi chiều nếu a < 0).', 'To solve ax + b < 0: write ax < −b, then divide by a (flipping the sign if a < 0).')
-              }
+              { svg: picLift, alt: q('Thang máy ghi tối đa 630 kg. Trục số của m ≤ 630 có đầu tô đặc, của m < 630 có đầu rỗng.', 'A lift marked at most 630 kg. The line for m ≤ 630 ends in a filled dot, the line for m < 630 in an empty dot.'),
+                text: q('Thang máy chở tối đa 630 kg: khối lượng m ≤ 630, đúng 630 kg vẫn được. “Dưới 630 kg” là m < 630.', 'A lift carries at most 630 kg: the load m ≤ 630, exactly 630 kg is still fine. “Under 630 kg” is m < 630.') },
+              { svg: picWords, alt: q('Bốn cách nói và bốn dấu, mỗi dấu có một nửa trục số.', 'Four phrases and four signs, each with half of a number line.'),
+                text: q('Đầu tô đặc: lấy cả số ở mép (≤, ≥). Đầu rỗng: không lấy số ở mép (<, >).', 'Filled end: the end number is included (≤, ≥). Empty end: it is left out (<, >).') },
+              { svg: picTrans, alt: q('Ba bạn đứng cạnh nhau, bạn sau cao hơn bạn trước, chiều cao a, b, c.', 'Three children side by side, each taller than the one before, with heights a, b, c.'),
+                text: q('An thấp hơn Bình, Bình thấp hơn Chi, vậy An thấp hơn Chi. Đó là tính chất bắc cầu.', 'An is shorter than Binh, Binh is shorter than Chi, so An is shorter than Chi. This is the transitive property.') },
+              { svg: picShift, alt: q('Hai điểm −1 và 2 cùng trượt sang trái 3 đơn vị, thành −4 và −1.', 'The points −1 and 2 both slide 3 units to the left, to −4 and −1.'),
+                text: q('Cộng hay trừ cùng một số thì hai điểm trượt đi như nhau. Điểm bên trái vẫn ở bên trái, nên giữ chiều.', 'Add or subtract the same number and both points slide alike. The left one stays on the left, so keep the sign.') },
+              { svg: picStretch, alt: q('Hai điểm −1 và 3 nhân 2 thành −2 và 6, vẫn đúng thứ tự.', 'The points −1 and 3 times 2 become −2 and 6, in the same order.'),
+                text: q('Nhân với số dương thì hai điểm giãn ra hoặc co lại, không đổi chỗ cho nhau, nên giữ chiều.', 'Multiply by a positive number and the points spread out or move closer, but never swap, so keep the sign.') },
+              { svg: picFlip, alt: q('Hai điểm 1 và 3 nhân −1 thành −1 và −3, hai mũi tên cắt nhau.', 'The points 1 and 3 times −1 become −1 and −3; the two arrows cross.'),
+                text: q('Nhân với số âm thì hai điểm lật qua số 0 và đổi chỗ cho nhau, nên phải đổi chiều. Chia cũng vậy.', 'Multiply by a negative number and the points flip across 0 and swap places, so change the sign. Dividing works the same way.') }
             ]
           },
-          {
-            type: 'callout',
-            kind: 'warning',
-            text: q('Hai lỗi hay gặp nhất: quên đổi chiều khi chia cho hệ số âm, và nhầm dấu < với ≤ khi đếm nghiệm nguyên tại điểm mút.',
-              'Two top pitfalls: forgetting to flip the sign when dividing by a negative, and confusing < with ≤ at an integer boundary.')
-          },
+          { type: 'callout', kind: 'myth',
+            text: q('**Ngộ nhận:** cứ thấy số âm là đổi chiều. Cộng hay trừ một số âm chỉ làm hai điểm trượt đi. Chỉ nhân hay chia **hai vế** với số âm mới đổi chiều.',
+              '**Myth:** any negative number changes the sign. Adding or subtracting one only slides the points. Only multiplying or dividing **both sides** by a negative number does it.') },
           {
             type: 'check',
             question: {
-              id: 'm9in-w1',
-              type: 'mcq',
-              kind: 'explain',
-              prompt: q('Cho a < b. Khẳng định nào sau đây luôn ĐÚNG?',
-                'Given a < b, which statement is ALWAYS true?'),
+              id: 'm9in-w1', type: 'mcq', kind: 'explain',
+              prompt: q('Cho a < b, chưa biết a, b âm hay dương. Bất đẳng thức nào chắc chắn đúng?', 'Given a < b, where a and b may be negative or positive. Which inequality is certainly true?'),
               options: [
-                { text: q('−3a + 1 > −3b + 1', '−3a + 1 > −3b + 1'), correct: true, feedback: q('Đúng: nhân −3 đổi chiều thành −3a > −3b, cộng 1 giữ nguyên chiều.', 'Right: multiplying by −3 flips to −3a > −3b; adding 1 keeps the direction.') },
-                { text: q('−3a + 1 < −3b + 1', '−3a + 1 < −3b + 1'), feedback: q('Nhân hai vế với số âm −3 phải đổi chiều từ < sang >.', 'Multiplying by negative −3 must flip < to >.') },
-                { text: q('2a > 2b', '2a > 2b'), feedback: q('Nhân số dương 2 phải giữ nguyên chiều 2a < 2b.', 'Multiplying by positive 2 keeps 2a < 2b.') },
-                { text: q('a − 5 > b − 5', 'a − 5 > b − 5'), feedback: q('Trừ cùng số 5 giữ nguyên chiều a − 5 < b − 5.', 'Subtracting 5 keeps a − 5 < b − 5.') }
+                o('4 − 7a > 4 − 7b', '4 − 7a > 4 − 7b', 'Đúng. Phép nhân làm đổi chiều, phép cộng thì không.', 'Right. The multiplication changes the sign, the addition does not.', true),
+                o('4 − 7a < 4 − 7b', '4 − 7a < 4 − 7b', 'Con thử a = 1, b = 2 rồi tính hai vế.', 'Try a = 1, b = 2 and work out both sides.'),
+                o('a² < b²', 'a² < b²', 'Con thử a = −3, b = 1. Bình phương lên thì số nào lớn hơn?', 'Try a = −3, b = 1. Which square is greater?'),
+                o('a − 7 > b − 7', 'a − 7 > b − 7', 'Hai điểm cùng trượt sang trái 7 đơn vị. Chúng có đổi chỗ cho nhau không?', 'Both points slide 7 units to the left. Do they swap places?')
               ],
-              explain: q('Từ a < b, nhân −3 (âm) được −3a > −3b, rồi cộng 1 vào hai vế được −3a + 1 > −3b + 1.', 'From a < b, multiplying by −3 gives −3a > −3b, and adding 1 gives −3a + 1 > −3b + 1.')
+              explain: q('Nhân hai vế của a < b với −7 được −7a > −7b. Cộng 4 vào hai vế thì giữ chiều: 4 − 7a > 4 − 7b.', 'Multiply both sides of a < b by −7: −7a > −7b. Adding 4 to both sides keeps the sign: 4 − 7a > 4 − 7b.')
             }
-          }
+          },
+          {
+            type: 'chain',
+            title: q('Giải bất phương trình bậc nhất một ẩn', 'Solving a linear inequality'),
+            items: [
+              { svg: picEggs, alt: q('Có 30 nghìn đồng, mỗi quả trứng 4 nghìn: 4x ≤ 30, viết lại thành 4x − 30 ≤ 0.', 'There are 30 thousand dong and an egg costs 4 thousand: 4x ≤ 30, rewritten as 4x − 30 ≤ 0.'),
+                text: q('Có 30 nghìn đồng, mua x quả trứng giá 4 nghìn: 4x ≤ 30. Đây là bất phương trình bậc nhất một ẩn.', 'With 30 thousand dong, buy x eggs at 4 thousand each: 4x ≤ 30. This is a linear inequality in one unknown.') },
+              { svg: picTry, alt: q('5 quả trứng hết 20 nghìn, đủ tiền. 8 quả hết 32 nghìn, không đủ.', '5 eggs cost 20 thousand, which is enough money. 8 eggs cost 32 thousand, which is not.'),
+                text: q('Thay x = 5 thấy đúng, nên 5 là một nghiệm. Thay x = 8 thấy sai, nên 8 không phải nghiệm.', 'x = 5 makes it true, so 5 is a solution. x = 8 makes it false, so 8 is not a solution.') },
+              { svg: picPos, alt: q('4x − 30 ≤ 0, cộng 30 được 4x ≤ 30, chia 4 được x ≤ 7,5. Trục số tô về bên trái, đầu 7,5 tô đặc.', '4x − 30 ≤ 0; add 30: 4x ≤ 30; divide by 4: x ≤ 7.5. The line is shaded to the left with a filled end at 7.5.'),
+                text: q('Giải là tìm mọi nghiệm. Đưa số về một vế, rồi chia cho hệ số của x. Chia số dương thì giữ chiều.', 'Solving means finding every solution. Move the numbers to one side, then divide by the number before x. Positive: keep the sign.') },
+              { svg: picNeg, alt: q('−5x − 10 < 0, cộng 10 được −5x < 10, chia −5 được x > −2. Trục số tô về bên phải, đầu −2 rỗng.', '−5x − 10 < 0; add 10: −5x < 10; divide by −5: x > −2. The line is shaded to the right with an empty end at −2.'),
+                text: q('Hệ số của x âm thì lúc chia phải đổi chiều. Thử x = 0: −10 < 0, đúng.', 'If the number before x is negative, change the sign when dividing. Test x = 0: −10 < 0, true.') },
+              { svg: picBoth, alt: q('5x − 1 > 2x + 11, chuyển vế được 5x − 2x > 11 + 1, thu gọn 3x > 12, chia 3 được x > 4.', '5x − 1 > 2x + 11; move terms: 5x − 2x > 11 + 1; simplify: 3x > 12; divide by 3: x > 4.'),
+                text: q('Hai vế đều có x thì chuyển hết x về một vế, số về vế kia. Số hạng nào chuyển vế thì đổi dấu.', 'If x is on both sides, move all x terms to one side and numbers to the other. A moved term changes its own sign.') },
+              { svg: picGeneral, alt: q('Từ a·x < −b: nếu a > 0 thì x < −b/a, nếu a < 0 thì x > −b/a.', 'From a·x < −b: if a > 0 then x < −b/a; if a < 0 then x > −b/a.'),
+                text: q('Với ax + b < 0 (a ≠ 0), chia cho a: a dương thì giữ chiều, a âm thì đổi chiều.', 'For ax + b < 0 (a ≠ 0), divide by a: keep the sign if a is positive, change it if a is negative.') }
+            ]
+          },
+          { type: 'callout', kind: 'myth',
+            text: q('**Ngộ nhận:** x < 10 thì x lớn nhất là 9. Chỉ đúng khi x là số nguyên. Số 9,8 hay 9,99 cũng nhỏ hơn 10.',
+              '**Myth:** if x < 10, the greatest x is 9. That is true only for integers. The numbers 9.8 and 9.99 are less than 10 too.') },
+          { type: 'callout', kind: 'tip',
+            text: q('Giải xong, con thử một số trong phần tô và một số ở ngoài. Số trong phải làm bất phương trình đúng, số ngoài phải làm nó sai.',
+              'When you finish, test one number inside the shaded part and one outside. The first must make the inequality true, the second must make it false.') }
         ]
       },
 
       summary: {
-        figure: { svg: picMap(), alt: q('Sơ đồ 4 quy tắc bất đẳng thức và bất phương trình bậc nhất.', 'Overview map of 4 inequality rules.') },
+        figure: { svg: picMap, alt: q('Từ a < b: cộng, trừ hay nhân với số dương thì giữ chiều, nhân với số âm thì đổi chiều. Các quy tắc này dùng để giải bất phương trình.', 'From a < b: adding, subtracting or multiplying by a positive number keeps the sign, a negative number changes it. These rules solve linear inequalities.') },
         keyPoints: [
-          { svg: picAddShift(), alt: q('Cộng cùng số giữ chiều.', 'Adding keeps sign.'), text: q('Cộng hoặc trừ cùng một số giữ nguyên chiều BĐT.', 'Adding or subtracting the same number keeps the sign.') },
-          { svg: picNegFlip(), alt: q('Nhân số âm đổi chiều.', 'Negative flips sign.'), text: q('Nhân hay chia cho số âm bắt buộc đổi chiều BĐT.', 'Multiplying or dividing by a negative flips the sign.') },
-          { svg: picSolveLinear(), alt: q('Giải BPT bậc nhất.', 'Solving linear inequality.'), text: q('Giải ax + b < 0: chuyển vế rồi chia cho a.', 'Solve ax + b < 0: move b, then divide by a.') }
+          { svg: picWords, alt: q('Bốn cách nói và bốn dấu', 'Four phrases and four signs'), text: q('Tối đa: ≤. Ít nhất: ≥. Dưới: <. Trên: >.', 'At most: ≤. At least: ≥. Under: <. Over: >.') },
+          { svg: picShift, alt: q('Hai điểm cùng trượt', 'Both points slide'), text: q('Cộng hoặc trừ cùng một số thì giữ chiều.', 'Adding or subtracting the same number keeps the sign.') },
+          { svg: picFlip, alt: q('Hai điểm lật qua 0', 'Both points flip across 0'), text: q('Nhân, chia hai vế với số âm thì đổi chiều.', 'Multiplying or dividing both sides by a negative changes the sign.') },
+          { svg: picPos, alt: q('Các bước giải', 'The steps of solving'), text: q('Giải: chuyển vế, rồi chia cho hệ số của x.', 'Solve: move terms, then divide by the number before x.') }
         ],
         links: [
-          { lesson: 'm8-linear-eq', note: q('So sánh nghiệm duy nhất của phương trình bậc nhất lớp 8 với miền nghiệm của bất phương trình lớp 9.', 'Compare the single root of a Grade 8 linear equation with an inequality’s ray of solutions.') }
+          { lesson: 'm8-linear-eq', note: q('Các bước chuyển vế, thu gọn giống hệt lúc giải phương trình lớp 8. Chỉ khác ở bước chia, con phải nhìn dấu của số chia.', 'Moving terms and simplifying work just as for Grade 8 equations. The dividing step is different: look at the sign of the number you divide by.') }
         ]
       },
 
       practice: {
         questions: [
           {
-            id: 'm9in-p1',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q('Bất phương trình nào sau đây KHÔNG phải bất phương trình bậc nhất một ẩn x?',
-              'Which of the following is NOT a linear inequality in one variable x?'),
+            id: 'm9in-p1', type: 'mcq', kind: 'explain',
+            prompt: q('Bất phương trình nào **không** đưa được về dạng bậc nhất một ẩn x?', 'Which inequality **cannot** be rewritten as a linear inequality in x?'),
             options: [
-              { text: q('−4x + 9 ≥ 0', '−4x + 9 ≥ 0'), feedback: q('Có dạng ax + b ≥ 0 với a = −4 ≠ 0 nên là BPT bậc nhất.', 'Has form ax + b ≥ 0 with a = −4 ≠ 0, so it is linear.') },
-              { text: q('0,5x − 3 < 0', '0.5x − 3 < 0'), feedback: q('Có hệ số a = 0,5 ≠ 0 nên là BPT bậc nhất.', 'Has a = 0.5 ≠ 0, so it is linear.') },
-              { text: q('x² − 9 > 0', 'x² − 9 > 0'), correct: true, feedback: q('Đúng: x² − 9 là đa thức bậc hai, không phải bậc nhất.', 'Right: x² − 9 has degree 2, not degree 1.') },
-              { text: q('−7x ≤ 0', '−7x ≤ 0'), feedback: q('Có dạng ax + b ≤ 0 với a = −7 ≠ 0, b = 0.', 'Has a = −7 ≠ 0 and b = 0, so it is linear.') }
+              o('9 − 4x ≥ 0', '9 − 4x ≥ 0', 'Con viết số hạng có x lên trước, rồi xem hệ số của x có bằng 0 không.', 'Write the x term first, then check whether its coefficient is 0.'),
+              o('0,5x < x + 3', '0.5x < x + 3', 'Con chuyển x sang trái rồi thu gọn. Hệ số của x còn lại là bao nhiêu?', 'Move x to the left and simplify. What coefficient does x have now?'),
+              o('2(x − 5) > 2x', '2(x − 5) > 2x', 'Đúng. Thu gọn xong thì x biến mất.', 'Right. After simplifying, x is gone.', true),
+              o('−8x ≤ 0', '−8x ≤ 0', 'Dạng ax + b cho phép b = 0. Con xem hệ số a.', 'The form ax + b allows b = 0. Look at a.')
             ],
-            explain: q('BPT bậc nhất một ẩn có dạng ax + b < 0 (>, ≤, ≥) với a ≠ 0 và bậc của x là 1; x² − 9 có bậc 2.', 'A linear inequality has degree 1 in x; x² − 9 has degree 2.')
+            explain: q('2(x − 5) > 2x thành 2x − 10 > 2x, rồi 0x − 10 > 0. Hệ số của x bằng 0 nên không phải bậc nhất. Ba câu kia đều có hệ số của x khác 0.', '2(x − 5) > 2x becomes 2x − 10 > 2x, then 0x − 10 > 0. The coefficient of x is 0, so it is not linear. In the other three it is not 0.')
           },
           {
-            id: 'm9in-p2',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: q('Giải bất phương trình −3x + 12 ≤ 0.',
-              'Solve −3x + 12 ≤ 0.'),
+            id: 'm9in-p2', type: 'mcq', kind: 'compute',
+            prompt: q('Giải bất phương trình −4x + 24 ≤ 0.', 'Solve −4x + 24 ≤ 0.'),
             options: [
-              { text: q('x ≤ 4', 'x ≤ 4'), feedback: q('Con quên đổi chiều khi chia hai vế của −3x ≤ −12 cho −3.', 'You forgot to flip the sign when dividing −3x ≤ −12 by −3.') },
-              { text: q('x ≥ 4', 'x ≥ 4'), correct: true, feedback: q('Đúng: −3x ≤ −12 ⇒ x ≥ 4 (chia cho −3 đổi chiều).', 'Right: −3x ≤ −12 ⇒ x ≥ 4 (sign flips when dividing by −3).') },
-              { text: q('x ≥ −4', 'x ≥ −4'), feedback: q('Chia (−12) cho (−3) ra dương 4, không phải −4.', '(−12) ÷ (−3) equals +4, not −4.') },
-              { text: q('x ≤ −4', 'x ≤ −4'), feedback: q('Kiểm tra lại cả dấu thương (−12)/(−3) = 4 và chiều BĐT.', 'Recheck both (−12)/(−3) = 4 and the direction flip.') }
+              o('x ≤ 6', 'x ≤ 6', 'Con thử x = 0: 24 ≤ 0 đúng hay sai? Số 0 có nằm trong đáp số của con không?', 'Test x = 0: is 24 ≤ 0 true? Is 0 inside your answer?'),
+              o('x ≥ 6', 'x ≥ 6', 'Đúng. Số chia −4 là số âm.', 'Right. The divisor −4 is negative.', true),
+              o('x ≥ −6', 'x ≥ −6', 'Con thử x = 0: 24 ≤ 0 đúng hay sai? Xem lại dấu của thương.', 'Test x = 0: is 24 ≤ 0 true? Check the sign of the quotient.'),
+              o('x ≤ −6', 'x ≤ −6', 'Con thử x = −10: vế trái là 64. 64 ≤ 0 đúng hay sai?', 'Test x = −10: the left side is 64. Is 64 ≤ 0 true?')
             ],
-            explain: q('−3x + 12 ≤ 0 ⇒ −3x ≤ −12 ⇒ x ≥ (−12)/(−3) = 4.', '−3x + 12 ≤ 0 ⇒ −3x ≤ −12 ⇒ x ≥ 4.')
+            explain: q('−4x ≤ −24. Chia hai vế cho −4 và đổi chiều: x ≥ 6. Thử x = 10: −40 + 24 = −16 ≤ 0, đúng.', '−4x ≤ −24. Divide both sides by −4 and change the sign: x ≥ 6. Test x = 10: −40 + 24 = −16 ≤ 0, true.')
           },
           {
-            id: 'm9in-p3',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: q('Giải bất phương trình 2x + 7 > 5x − 5.',
-              'Solve 2x + 7 > 5x − 5.'),
+            id: 'm9in-p3', type: 'mcq', kind: 'compute',
+            prompt: q('Giải bất phương trình 7x + 10 < 5x − 4.', 'Solve 7x + 10 < 5x − 4.'),
             options: [
-              { text: q('x < 4', 'x < 4'), correct: true, feedback: q('Đúng: 2x − 5x > −5 − 7 ⇒ −3x > −12 ⇒ x < 4.', 'Right: −3x > −12 ⇒ x < 4.') },
-              { text: q('x > 4', 'x > 4'), feedback: q('Từ −3x > −12 chia cho −3 phải đổi chiều thành x < 4.', 'Dividing −3x > −12 by −3 flips > to <.') },
-              { text: q('x < −4', 'x < −4'), feedback: q('(−12) : (−3) = 4, không phải −4.', '(−12) ÷ (−3) = 4, not −4.') },
-              { text: q('x > −4', 'x > −4'), feedback: q('Thử x = 5: VT = 17, VP = 20, mà 17 > 20 là sai.', 'Test x = 5: 17 > 20 is false.') }
+              o('x < −7', 'x < −7', 'Đúng. Số bị chia âm, nhưng số chia 2 dương.', 'Right. The number divided is negative, but the divisor 2 is positive.', true),
+              o('x > −7', 'x > −7', 'Con thử x = 0: 10 < −4 đúng hay sai? Xem lại con chia cho số nào.', 'Test x = 0: is 10 < −4 true? Check which number you divided by.'),
+              o('x < 3', 'x < 3', 'Con thử x = 0: 10 < −4 đúng hay sai? Xem lại số 10 lúc chuyển vế.', 'Test x = 0: is 10 < −4 true? Check what happened to 10 when it moved.'),
+              o('x < 7', 'x < 7', 'Con thử x = 0: 10 < −4 đúng hay sai? Xem lại dấu của thương.', 'Test x = 0: is 10 < −4 true? Check the sign of the quotient.')
             ],
-            explain: q('Chuyển vế: 2x − 5x > −5 − 7 ⇒ −3x > −12 ⇒ x < 4.', 'Collect terms: −3x > −12 ⇒ x < 4.')
+            explain: q('7x − 5x < −4 − 10, tức 2x < −14. Chia cho 2 là số dương nên giữ chiều: x < −7.', '7x − 5x < −4 − 10, so 2x < −14. Dividing by 2, a positive number, keeps the sign: x < −7.')
           },
           {
-            id: 'm9in-p4',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: q('Bình giải −2x − 8 > 0 như sau: −2x > 8 ⇒ x > −4. Bình sai ở bước nào?',
-              'Binh solves −2x − 8 > 0 as: −2x > 8 ⇒ x > −4. Where is Binh’s mistake?'),
+            id: 'm9in-p4', type: 'mcq', kind: 'find-error',
+            prompt: q('Bình giải 7x > 9x như sau: chia hai vế cho x được 7 > 9, vô lí, nên bất phương trình vô nghiệm. Bình sai ở đâu?', 'Binh solves 7x > 9x like this: divide both sides by x to get 7 > 9, which is false, so there is no solution. Where is the mistake?'),
             options: [
-              { text: q('Chia cho −2 nhưng giữ nguyên dấu >, đáng lẽ phải đổi thành x < −4', 'Divided by −2 without flipping >, should be x < −4'), correct: true, feedback: q('Đúng: chia hai vế cho số âm −2 bắt buộc đổi chiều từ > sang <.', 'Right: dividing by negative −2 must flip > to <.') },
-              { text: q('Chuyển −8 sang vế phải bị sai dấu', 'Moved −8 to the right with the wrong sign'), feedback: q('Cộng 8 vào hai vế được −2x > 8 là hoàn toàn đúng.', 'Adding 8 to both sides rightly gives −2x > 8.') },
-              { text: q('8 chia cho −2 phải bằng 4', '8 divided by −2 should be 4'), feedback: q('8 : (−2) = −4 là đúng dấu thương.', '8 ÷ (−2) = −4 is correct.') }
+              o('Chia cho x khi chưa biết x âm hay dương', 'Dividing by x without knowing its sign', 'Đúng. Thử x = −1: −7 > −9, vậy vẫn có nghiệm.', 'Right. Try x = −1: −7 > −9, so there are solutions.', true),
+              o('Chia cho x thì lúc nào cũng phải đổi chiều', 'Dividing by x always changes the sign', 'Nếu luôn thành 7 < 9 thì mọi x đều là nghiệm. Con thử x = 2 vào 7x > 9x.', 'If it always became 7 < 9, every x would work. Test x = 2 in 7x > 9x.'),
+              o('Kết luận 7 > 9 là vô lí mới là chỗ sai', 'Calling 7 > 9 false is the mistake', 'Số 7 nằm bên nào của số 9 trên trục số?', 'On which side of 9 is 7 on the number line?')
             ],
-            explain: q('Bước −2x > 8 đúng, nhưng khi chia hai vế cho −2 phải đổi chiều thành x < −4.', '−2x > 8 is right, but dividing by −2 must flip the inequality to x < −4.')
+            explain: q('x có thể âm, dương hoặc bằng 0 nên không được chia cho x. Chuyển vế: 7x − 9x > 0, tức −2x > 0, nên x < 0.', 'x can be negative, positive or 0, so we must not divide by it. Move terms: 7x − 9x > 0, so −2x > 0 and x < 0.')
           },
           {
-            id: 'm9in-p5',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: q('So sánh hai bất phương trình x < 5 và x ≤ 5. Khi tìm số nguyên lớn nhất thỏa mãn, kết quả thay đổi thế nào?',
-              'Compare x < 5 and x ≤ 5. How does the largest integer solution change?'),
+            id: 'm9in-p5', type: 'mcq', kind: 'what-if',
+            prompt: q('Bài 1: 2x < 14. Bài 2: 2x < 15. Mỗi bài tìm số nguyên x lớn nhất. Nếu đổi dấu < thành ≤ thì số tìm được thay đổi ở bài nào?', 'Problem 1: 2x < 14. Problem 2: 2x < 15. Find the greatest integer x in each. If < becomes ≤, in which problem does that integer change?'),
             options: [
-              { text: q('Với x < 5 là 4; với x ≤ 5 là 5', 'For x < 5 it is 4; for x ≤ 5 it is 5'), correct: true, feedback: q('Đúng: dấu < không lấy điểm mút 5, còn dấu ≤ có lấy 5.', 'Right: < excludes the endpoint 5, while ≤ includes 5.') },
-              { text: q('Cả hai đều có số nguyên lớn nhất là 5', 'Both have largest integer 5'), feedback: q('5 < 5 là khẳng định sai nên 5 không thuộc nghiệm của x < 5.', '5 < 5 is false, so 5 is not a solution of x < 5.') },
-              { text: q('Cả hai đều có số nguyên lớn nhất là 4', 'Both have largest integer 4'), feedback: q('5 ≤ 5 là đúng nên 5 là nghiệm của x ≤ 5.', '5 ≤ 5 is true, so 5 satisfies x ≤ 5.') }
+              o('Chỉ thay đổi ở bài 1', 'It changes only in problem 1', 'Đúng. Chỉ bài 1 có số ở mép là số nguyên.', 'Right. Only problem 1 has an integer at the end point.', true),
+              o('Chỉ thay đổi ở bài 2', 'It changes only in problem 2', 'Con chia 15 cho 2. Số ở mép có phải số nguyên không?', 'Divide 15 by 2. Is the end point an integer?'),
+              o('Thay đổi ở cả hai bài', 'It changes in both problems', 'Dấu ≤ chỉ thêm đúng một số, là số ở mép. Con tìm số ở mép của từng bài.', 'The sign ≤ adds just one number, the end point. Find the end point of each problem.')
             ],
-            explain: q('Dấu < là so sánh ngặt (loại 5 → lớn nhất là 4), còn dấu ≤ nhận cả điểm mút 5.', '< is strict (excluding 5 → max integer 4), while ≤ includes 5.')
+            explain: q('Bài 1: x < 7 thì lớn nhất là 6, x ≤ 7 thì lớn nhất là 7. Bài 2: x < 7,5 hay x ≤ 7,5 thì số nguyên lớn nhất vẫn là 7.', 'Problem 1: for x < 7 it is 6, for x ≤ 7 it is 7. Problem 2: for x < 7.5 or x ≤ 7.5 the greatest integer is still 7.')
           },
           {
-            id: 'm9in-p6',
-            type: 'mcq',
-            kind: 'connect',
-            figure: { svg: picConnectM8(), alt: q('So sánh 2x − 6 = 0 cho một điểm x = 3 với 2x − 6 ≤ 0 cho cả nửa trục x ≤ 3.', 'Comparing 2x − 6 = 0 (single point x = 3) with 2x − 6 ≤ 0 (shaded ray x ≤ 3).') },
-            prompt: q('Nhìn hình so sánh 2x − 6 = 0 (lớp 8) và 2x − 6 ≤ 0 (lớp 9), khác biệt lớn nhất về tập nghiệm là gì?',
-              'Looking at 2x − 6 = 0 (Grade 8) vs 2x − 6 ≤ 0 (Grade 9), what is the main difference in solutions?'),
+            id: 'm9in-p6', type: 'mcq', kind: 'connect',
+            figure: { svg: picP6, alt: q('Trên trục số có một chấm ở số 3, nghiệm của 2x − 6 = 0. Hai bên chấm là hai dấu hỏi.', 'A number line with a dot at 3, the solution of 2x − 6 = 0, and a question mark on each side of the dot.') },
+            prompt: q('Ở lớp 8, con giải 2x − 6 = 0 được x = 3. Bây giờ thay x = 0 vào 2x − 6 ≤ 0 thì thấy đúng. Nghiệm của 2x − 6 ≤ 0 gồm những số nào?', 'In Grade 8 you solved 2x − 6 = 0 and got x = 3. Now x = 0 makes 2x − 6 ≤ 0 true. Which numbers are the solutions of 2x − 6 ≤ 0?'),
             options: [
-              { text: q('Phương trình có 1 điểm x = 3, còn BPT có vô số nghiệm trên cả nửa trục x ≤ 3', 'The equation gives one point x = 3, while the inequality gives infinitely many points x ≤ 3'), correct: true, feedback: q('Đúng: điểm x = 3 chính là ranh giới chia trục số thành miền đúng và miền sai.', 'Right: x = 3 is the boundary dividing the line into true and false regions.') },
-              { text: q('Cả hai đều chỉ có đúng 1 nghiệm', 'Both have only 1 solution'), feedback: q('Mọi số nhỏ hơn hoặc bằng 3 (như 2, 0, −5...) đều thỏa 2x − 6 ≤ 0.', 'Every number ≤ 3 (like 2, 0, −5) satisfies 2x − 6 ≤ 0.') },
-              { text: q('BPT không bao giờ chứa nghiệm của phương trình tương ứng', 'An inequality never contains the equation’s root'), feedback: q('Với dấu ≤ hoặc ≥, điểm mút x = 3 vẫn là nghiệm.', 'With ≤ or ≥, the boundary x = 3 is included.') }
+              o('Số 3 và mọi số bên trái nó', 'The number 3 and all numbers to its left', 'Đúng. Số 0 cho biết phải lấy phía nào.', 'Right. The number 0 tells you which side to take.', true),
+              o('Số 3 và mọi số bên phải nó', 'The number 3 and all numbers to its right', 'Số 0 vừa thử đúng nằm ở phía nào của số 3?', 'On which side of 3 is 0, the number that worked?'),
+              o('Chỉ có hai số là 0 và 3', 'Only the two numbers 0 and 3', 'Con thử thêm x = 1 và x = 2,5.', 'Try x = 1 and x = 2.5 as well.')
             ],
-            explain: q('Nghiệm của PT bậc nhất là 1 điểm ranh giới; nghiệm của BPT bậc nhất là cả một tia (vô số số thực).', 'A linear equation gives one boundary point; a linear inequality gives a whole ray of solutions.')
+            explain: q('Số 3 làm hai vế bằng nhau nên chia trục số thành hai phía. Một phía đúng, một phía sai. Dấu ≤ lấy cả số 3, nên x ≤ 3.', 'At 3 the two sides are equal, so 3 splits the number line in two. One side is true, the other is false. The sign ≤ includes 3, so x ≤ 3.')
           }
         ]
       },
 
       apply: {
-        intro: q('Dùng bất phương trình bậc nhất để tính quãng đường taxi tối đa và số tiền gửi tiết kiệm tối thiểu (chú ý quy tắc làm tròn nguyên).',
-          'Use linear inequalities for taxi budgets and minimum savings deposits, watching whole-number rounding.'),
-        figure: { svg: picTaxi(), alt: q('Bảng giá taxi: mở cửa 15 nghìn + 12 nghìn/km, ngân sách tối đa 180 nghìn dẫn đến 15 + 12x ≤ 180.', 'Taxi fare: 15k base + 12k/km, max budget 180k giving 15 + 12x ≤ 180.') },
-        mission: q('Lập một bất phương trình cho kế hoạch mua sách vở trong ngân sách 150 nghìn của em và tìm số quyển tối đa.',
-          'Write an inequality for buying notebooks on a 150k VND budget and find the maximum whole count.'),
+        intro: q('Con dùng bất phương trình để chia dung lượng mạng và chọn vé bơi. Các con số đều là giả sử.', 'Use inequalities to share out phone data and choose a pool ticket. All the numbers are made up.'),
+        mission: q('Con chọn một món nhà hay mua và xem giá. Giả sử có 150 nghìn đồng, con viết bất phương trình, tìm số lượng nhiều nhất mua được, rồi nhân lại để thử.',
+          'Choose something your family often buys and look up its price. Suppose you have 150 thousand dong. Write an inequality, find the greatest number you can buy, then multiply back to check.'),
         questions: [
           {
-            id: 'm9in-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            figure: { svg: picTaxi(), alt: q('Bất phương trình ngân sách taxi 15 + 12x ≤ 180.', 'Taxi budget inequality 15 + 12x ≤ 180.') },
-            prompt: q('Hãng taxi tính giá mở cửa 15 nghìn đồng và 12 nghìn đồng mỗi km. Với 180 nghìn đồng, hành khách đi được tối đa bao nhiêu km nguyên?',
-              'A taxi charges 15k VND base plus 12k VND per km. With 180k VND, what is the maximum whole number of km you can travel?'),
+            id: 'm9in-a1', type: 'mcq', kind: 'real-world',
+            figure: { svg: picData, alt: q('Thanh 5 000 MB. Một phần 1 000 MB được giữ lại, một phần 700 MB cho một giờ xem phim.', 'A bar of 5 000 MB. One part, 1 000 MB, is kept; another part, 700 MB, is for one hour of video.') },
+            prompt: q('Giả sử điện thoại còn 5 000 MB. Con muốn giữ lại ít nhất 1 000 MB để nhắn tin. Mỗi giờ xem phim tốn 700 MB. Con xem được nhiều nhất mấy giờ trọn?', 'Suppose your phone has 5 000 MB left. You want to keep at least 1 000 MB for messages. One hour of video uses 700 MB. What is the greatest number of full hours you can watch?'),
             options: [
-              { text: q('13 km', '13 km'), correct: true, feedback: q('Đúng: 15 + 12x ≤ 180 ⇒ x ≤ 165/12 = 13,75 → làm tròn xuống tối đa 13 km nguyên.', 'Right: 15 + 12x ≤ 180 ⇒ x ≤ 13.75 → round down to at most 13 whole km.') },
-              { text: q('14 km', '14 km'), feedback: q('Đi 14 km tốn 15 + 12·14 = 183 nghìn, vượt quá 180 nghìn!', '14 km costs 183k VND, exceeding 180k!') },
-              { text: q('15 km', '15 km'), feedback: q('Con quên trừ 15 nghìn tiền mở cửa trước khi chia cho 12.', 'You forgot to subtract the 15k base fare before dividing by 12.') },
-              { text: q('12 km', '12 km'), feedback: q('12 km chỉ tốn 159 nghìn, vẫn đủ tiền đi thêm 1 km nữa.', '12 km costs only 159k, leaving enough for 1 more km.') }
+              o('5 giờ', '5 hours', 'Đúng. Xem thêm một giờ nữa thì phần giữ lại bị hụt.', 'Right. One more hour would eat into the part you keep.', true),
+              o('6 giờ', '6 hours', '6 giờ tốn 4 200 MB. Con tính xem còn lại bao nhiêu.', '6 hours use 4 200 MB. Work out what is left.'),
+              o('7 giờ', '7 hours', '7 giờ tốn 4 900 MB. Phần giữ lại để nhắn tin còn đủ không?', '7 hours use 4 900 MB. Is there enough left for messages?'),
+              o('4 giờ', '4 hours', '4 giờ tốn 2 800 MB, còn 2 200 MB. Con xem thêm được nữa không?', '4 hours use 2 800 MB and leave 2 200 MB. Could you watch more?')
             ],
-            explain: q('15 + 12x ≤ 180 ⇒ 12x ≤ 165 ⇒ x ≤ 13,75. Vì không vượt quá 180 nghìn nên chỉ đi được tối đa 13 km nguyên.', '15 + 12x ≤ 180 ⇒ x ≤ 13.75, so at most 13 whole km fit within 180k.')
+            explain: q('Gọi x là số giờ: 5 000 − 700x ≥ 1 000, tức 700x ≤ 4 000, nên x ≤ 5,71… Số giờ trọn lớn nhất là 5. Thử lại: 5 000 − 3 500 = 1 500 MB.', 'Let x be the hours: 5 000 − 700x ≥ 1 000, so 700x ≤ 4 000 and x ≤ 5.71… The greatest whole number is 5. Check: 5 000 − 3 500 = 1 500 MB.')
           },
           {
-            id: 'm9in-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Ngân hàng trả lãi suất tiết kiệm 6%/năm. Muốn nhận tiền lãi hằng năm ít nhất 35 triệu đồng, cần gửi ít nhất bao nhiêu triệu đồng (làm tròn đến hàng triệu)?',
-              'A bank pays 6% annual interest. To earn at least 35 million VND per year, what is the minimum deposit (rounded to the nearest million)?'),
+            id: 'm9in-a2', type: 'mcq', kind: 'real-world',
+            figure: { svg: picPool, alt: q('Vé 30 nghìn đồng cho một lần bơi và thẻ 250 nghìn đồng cho cả tháng.', 'A ticket of 30 thousand dong for one swim and a card of 250 thousand dong for a whole month.') },
+            prompt: q('Giả sử bể bơi bán vé lẻ 30 nghìn đồng một lần, hoặc thẻ tháng 250 nghìn đồng bơi bao nhiêu lần cũng được. Con phải đi ít nhất mấy lần một tháng thì mua thẻ rẻ hơn?', 'Suppose a pool sells single tickets at 30 thousand dong, or a month card at 250 thousand dong for any number of swims. At least how many swims a month make the card cheaper?'),
             options: [
-              { text: q('583 triệu đồng', '583 million VND'), feedback: q('583 × 0,06 = 34,98 triệu < 35 triệu; phải làm tròn LÊN để đạt "ít nhất".', '583 × 0.06 = 34.98M < 35M; must round UP for "at least".') },
-              { text: q('584 triệu đồng', '584 million VND'), correct: true, feedback: q('Đúng: 0,06x ≥ 35 ⇒ x ≥ 583,33... → làm tròn lên thành 584 triệu đồng.', 'Right: 0.06x ≥ 35 ⇒ x ≥ 583.33... → round up to 584 million VND.') },
-              { text: q('580 triệu đồng', '580 million VND'), feedback: q('580 × 0,06 = 34,8 triệu, chưa đủ 35 triệu.', '580 × 0.06 = 34.8M, short of 35M.') },
-              { text: q('600 triệu đồng', '600 million VND'), feedback: q('600 triệu cho lãi 36 triệu, cao hơn mức tối thiểu cần tìm.', '600M yields 36M, higher than the minimum needed.') }
+              o('8 lần', '8 swims', '8 vé lẻ hết 240 nghìn. Con so với giá thẻ.', '8 single tickets cost 240 thousand. Compare that with the card.'),
+              o('9 lần', '9 swims', 'Đúng. Bớt đi một lần thì vé lẻ lại rẻ hơn.', 'Right. With one swim fewer, single tickets are cheaper.', true),
+              o('10 lần', '10 swims', '10 lần thì mua thẻ rẻ hơn thật. Nhưng ít hơn 10 lần thì sao?', 'With 10 swims the card is cheaper. But what about fewer than 10?'),
+              o('7 lần', '7 swims', '7 vé lẻ hết 210 nghìn. Con so với giá thẻ.', '7 single tickets cost 210 thousand. Compare that with the card.')
             ],
-            explain: q('0,06x ≥ 35 ⇒ x ≥ 35 / 0,06 ≈ 583,33. Để lãi đạt ít nhất 35 triệu phải làm tròn lên: 584 triệu đồng.', '0.06x ≥ 35 ⇒ x ≥ 583.33..., so rounding up gives at least 584 million VND.')
+            explain: q('Gọi x là số lần bơi. Thẻ rẻ hơn khi 30x > 250, tức x > 8,33… Số nguyên nhỏ nhất là 9: 9 vé lẻ hết 270 nghìn, đắt hơn thẻ.', 'Let x be the number of swims. The card is cheaper when 30x > 250, so x > 8.33… The smallest integer is 9: 9 single tickets cost 270 thousand, more than the card.')
           },
           {
-            id: 'm9in-a3',
-            type: 'open',
-            kind: 'real-world',
-            prompt: q('Tại sao ở câu taxi (x ≤ 13,75) ta lấy 13 còn ở câu tiết kiệm (x ≥ 583,33) ta lại lấy 584, dù theo quy tắc làm tròn thông thường 13,75 gần 14 và 583,33 gần 583?',
-              'Why did the taxi problem (x ≤ 13.75) round down to 13 while the savings problem (x ≥ 583.33) rounded up to 584, opposite to standard rounding?'),
+            id: 'm9in-a3', type: 'open', kind: 'real-world',
+            prompt: q('Câu xem phim có x ≤ 5,71… và lấy 5. Câu bể bơi có x > 8,33… và lấy 9. Vì sao không làm tròn như bình thường thành 6 và 8?', 'The video question gives x ≤ 5.71… and we take 5. The pool question gives x > 8.33… and we take 9. Why not round in the usual way to 6 and 8?'),
             points: [
-              q('Với tối đa (≤ 13,75), làm tròn lên 14 vượt tiền nên lấy 13', 'For at-most (≤ 13.75), 14 exceeds budget so take 13'),
-              q('Với ít nhất (≥ 583,33), làm tròn xuống 583 thiếu lãi nên lấy 584', 'For at-least (≥ 583.33), 583 falls short so take 584')
+              q('Số 6 lớn hơn 5,71… nên không thỏa mãn x ≤ 5,71…', '6 is greater than 5.71…, so it does not satisfy x ≤ 5.71…'),
+              q('Số 8 nhỏ hơn 8,33… nên không thỏa mãn x > 8,33…', '8 is less than 8.33…, so it does not satisfy x > 8.33…'),
+              q('Phải chọn số nguyên nằm trong miền nghiệm, rồi thử lại bằng tình huống thật.', 'Choose an integer among the solutions, then check it in the real situation.')
             ],
-            model: q('Làm tròn theo ràng buộc bất phương trình khác làm tròn gần nhất: với "tối đa" (x ≤ 13,75) phải làm tròn xuống 13 để không vượt tiền có sẵn; với "ít nhất" (x ≥ 583,33) phải làm tròn lên 584 để đảm bảo đạt đủ mục tiêu.',
-              'Inequality rounding respects the bound: "at most" (x ≤ 13.75) rounds down to 13 so you stay within budget; "at least" (x ≥ 583.33) rounds up to 584 so you meet the target.'),
-            explain: q('Luôn thay ngược số nguyên vừa chọn vào bất phương trình gốc để chắc chắn nó thỏa mãn ràng buộc thực tế.', 'Always plug your rounded integer back into the inequality to confirm it meets the real-world bound.')
+            model: q('Làm tròn bình thường chỉ tìm số gần nhất, không để ý số đó có phải nghiệm không. Xem 6 giờ thì chỉ còn 800 MB, thiếu phần giữ lại. Bơi 8 lần thì vé lẻ hết 240 nghìn, vẫn rẻ hơn thẻ. Vì vậy câu “nhiều nhất” phải lùi xuống 5, câu “ít nhất” phải tiến lên 9.',
+              'Usual rounding finds the nearest number and does not ask whether it is a solution. Watching 6 hours leaves only 800 MB, too little to keep. For 8 swims, single tickets cost 240 thousand, still less than the card. So the “at most” question goes down to 5 and the “at least” question goes up to 9.'),
+            explain: q('Chọn xong số nguyên, con luôn thay lại vào bất phương trình đầu tiên để thử.', 'After choosing an integer, always put it back into the first inequality to test it.')
           }
         ]
       },
 
       review: {
         cards: [
-          { id: 'r-add', front: q('Cộng hoặc trừ cùng một số vào hai vế bất đẳng thức có đổi chiều không?', 'Does adding or subtracting the same number flip an inequality?'), back: q('Không — cộng hay trừ bất kì số nào (dương hay âm) đều giữ nguyên chiều bất đẳng thức.', 'No — adding or subtracting any real number keeps the direction unchanged.'), figure: { svg: picAddShift(), alt: q('Cộng cùng số giữ nguyên chiều.', 'Adding keeps direction.') } },
-          { id: 'r-mul', front: q('Khi nào phải đổi chiều bất đẳng thức?', 'When must you flip an inequality sign?'), back: q('Khi nhân hoặc chia cả hai vế cho cùng một số ÂM (c < 0).', 'Whenever you multiply or divide both sides by a NEGATIVE number (c < 0).'), figure: { svg: picNegFlip(), alt: q('Nhân số âm lật gương qua 0.', 'Multiplying by negative mirrors across 0.') } },
-          { id: 'r-trans', front: q('Tính chất bắc cầu của bất đẳng thức phát biểu thế nào?', 'What is the transitive property of inequalities?'), back: q('Nếu a < b và b < c thì a < c (tương tự cho >, ≤, ≥).', 'If a < b and b < c, then a < c (similarly for >, ≤, ≥).'), figure: { svg: picMap(), alt: q('Sơ đồ tính chất bất đẳng thức.', 'Inequality rules map.') } },
-          { id: 'r-lin', front: q('Nêu công thức nghiệm của bất phương trình ax + b < 0 (a ≠ 0).', 'What is the solution of ax + b < 0 (a ≠ 0)?'), back: q('Nếu a > 0 thì x < −b/a; nếu a < 0 thì x > −b/a.', 'If a > 0 then x < −b/a; if a < 0 then x > −b/a.'), figure: { svg: picSolveLinear(), alt: q('Sơ đồ giải ax + b < 0.', 'Diagram solving ax + b < 0.') } },
-          { id: 'r-round', front: q('Giải bài toán thực tế có "tối đa" và "ít nhất" làm tròn nguyên ra sao?', 'How do you round integers for "at most" vs "at least" problems?'), back: q('"Tối đa" (≤) làm tròn xuống để không vượt ngưỡng; "ít nhất" (≥) làm tròn lên để đủ mục tiêu.', '"At most" (≤) rounds down; "at least" (≥) rounds up to meet the target.'), figure: { svg: picTaxi(), alt: q('Bài toán ngân sách taxi.', 'Taxi budget problem.') } }
+          { id: 'r-add', front: q('Cộng hoặc trừ cùng một số vào hai vế bất đẳng thức có đổi chiều không?', 'Does adding or subtracting the same number flip an inequality?'), back: q('Không. Cộng hay trừ bất kì số nào (dương hay âm) đều giữ nguyên chiều bất đẳng thức.', 'No. Adding or subtracting any number, positive or negative, keeps the direction unchanged.'), figure: { svg: picShift, alt: q('Hai điểm cùng trượt sang trái 3 đơn vị.', 'Both points slide 3 units to the left.') } },
+          { id: 'r-mul', front: q('Khi nào phải đổi chiều bất đẳng thức?', 'When must you flip an inequality sign?'), back: q('Khi nhân hoặc chia cả hai vế cho cùng một số **âm** (c < 0).', 'When you multiply or divide both sides by the same **negative** number (c < 0).'), figure: { svg: picFlip, alt: q('Nhân −1 thì hai điểm lật qua 0 và đổi chỗ.', 'Times −1, the two points flip across 0 and swap.') } },
+          { id: 'r-trans', front: q('Tính chất bắc cầu của bất đẳng thức phát biểu thế nào?', 'What is the transitive property of inequalities?'), back: q('Nếu a < b và b < c thì a < c (tương tự cho >, ≤, ≥).', 'If a < b and b < c, then a < c (similarly for >, ≤, ≥).'), figure: { svg: picTrans, alt: q('Ba bạn có chiều cao a, b, c tăng dần.', 'Three children with growing heights a, b, c.') } },
+          { id: 'r-lin', front: q('Nêu công thức nghiệm của bất phương trình ax + b < 0 (a ≠ 0).', 'What is the solution of ax + b < 0 (a ≠ 0)?'), back: q('Nếu a > 0 thì x < −b/a; nếu a < 0 thì x > −b/a.', 'If a > 0 then x < −b/a; if a < 0 then x > −b/a.'), figure: { svg: picGeneral, alt: q('Hai trường hợp a > 0 và a < 0.', 'The two cases a > 0 and a < 0.') } },
+          { id: 'r-round', front: q('Bài toán thực tế cần số nguyên. Hỏi “tối đa” và hỏi “ít nhất” thì lấy số nguyên thế nào?', 'A real problem needs a whole number. How do you choose it for “at most” and for “at least”?'), back: q('“Tối đa” (≤) thì làm tròn xuống để không vượt ngưỡng; “ít nhất” (≥) thì làm tròn lên để đủ mục tiêu.', '“At most” (≤): round down so you stay within the limit. “At least” (≥): round up so you reach the target.'), figure: { svg: picRound, alt: q('Tối đa 2,6 thì lấy 2, ít nhất 2,6 thì lấy 3.', 'At most 2.6: take 2. At least 2.6: take 3.') } }
         ]
       }
     }
