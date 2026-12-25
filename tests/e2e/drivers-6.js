@@ -578,4 +578,55 @@ D['m6-whole-ops'] = async function (page) {
   await waitAll(page, 'm6-whole-ops', ['exact', 'remainder', 'change-divisor']);
 };
 
+D['c6-materials'] = async function (page) {
+  const role = (r) => tap(page, '[data-role="' + r + '"]');
+  await role('item-window');
+  await role('prop-elastic-grip');
+  for (const [item, prop, mat] of [['pot-body', 'strong-rigid', 'metal'], ['tire', 'elastic-grip', 'rubber'], ['window', 'clear-light', 'glass']]) {
+    await role('item-' + item);
+    await role('prop-' + prop);
+    await role('mat-' + mat);
+  }
+  await waitAll(page, 'c6-materials', ['pick-item', 'match-material']);
+};
+
+D['c6-fuels-food'] = async function (page) {
+  const role = (r) => tap(page, '[data-role="' + r + '"]');
+  await role('air-low');
+  await role('pred-steady');
+  for (const [air, pred, fix] of [['good', 'steady', 'keep'], ['low', 'smoke', 'open']]) {
+    await role('air-' + air);
+    await role('pred-' + pred);
+    await role('fix-' + fix);
+  }
+  await waitAll(page, 'c6-fuels-food', ['test-low', 'test-good']);
+};
+
+D['c6-mixtures'] = async function (page) {
+  await tap(page, '[data-role="sample-salt"]');
+  await tap(page, '[data-role="pred-solution"]');
+  await tap(page, '[data-role="sample-starch"]');
+  await tap(page, '[data-role="pred-emulsion"]');   // wrong: not counted
+  await tap(page, '[data-role="sample-oil"]');
+  await tap(page, '[data-role="pred-emulsion"]');
+  await waitTask(page, 'try-two');
+  await tap(page, '[data-role="sample-starch"]');   // open again after a new right guess
+  await tap(page, '[data-role="pred-suspension"]');
+  await waitAll(page, 'c6-mixtures', ['try-two', 'find-all-three']);
+};
+
+D['c6-separation'] = async function (page) {
+  const go = async (mix, prop, method) => {
+    await tap(page, '[data-role="mix-' + mix + '"]');
+    await tap(page, '[data-role="prop-' + prop + '"]');
+    await tap(page, '[data-role="method-' + method + '"]');
+  };
+  await go('salt-water', 'sol-solid', 'evaporate');
+  await go('oil-water', 'two-liquids', 'filter');   // wrong method: not counted
+  await go('sand-water', 'insol-solid', 'filter');
+  await waitTask(page, 'solve-two');
+  await go('oil-water', 'two-liquids', 'extract');  // open again after a new right answer
+  await waitAll(page, 'c6-separation', ['solve-two', 'solve-all-three']);
+};
+
 module.exports = D;
