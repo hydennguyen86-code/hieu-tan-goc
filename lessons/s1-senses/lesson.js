@@ -195,7 +195,7 @@
             { text: q('Gõ trống, mặt trống rung.', 'Hit the drum: its skin shakes.'), svg: chainHit, alt: q('Dùi gõ vào trống, hạt gạo nảy lên, có vạch rung.', 'A stick hits the drum, rice grains jump, shaking lines.') },
             { text: q('Mặt trống hết rung thì hết kêu.', 'When the skin stops shaking, sound stops.'), svg: chainStill, alt: q('Cái trống đứng yên và cái tai bị gạch chéo.', 'A still drum and a crossed-out ear.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('Tối lờ mờ vẫn có chút ánh sáng. Tối om không có ánh sáng thì mắt không thấy.', 'Dim light still has a little light. In pitch dark with no light, eyes see nothing.') },
+          { type: 'callout', kind: 'myth', text: q('Có bạn nghĩ nhìn kĩ sẽ thấy trong tối om. Không có ánh sáng thì mắt không thấy.', 'Some think you can see in pitch dark if you look hard. With no light, eyes see nothing.') },
           { type: 'callout', kind: 'warning', text: q('Không nhìn thẳng Mặt Trời. Không nhét đồ vào tai, mũi. Không nếm thứ lạ.', 'Never look straight at the Sun. Never put things in ears or nose. Never taste strange things.') },
           { type: 'check', question: {
             id: 'w-still', type: 'mcq', prompt: q('Nhìn trống có mũi tên. Trống đó có kêu không?', 'Look at the arrow drum. Does it make a sound?'),

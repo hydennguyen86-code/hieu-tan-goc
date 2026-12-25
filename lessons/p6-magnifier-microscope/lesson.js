@@ -210,8 +210,8 @@
           { text: q('Cả hai thứ đều thấy rõ', 'Both of them, clearly') }
         ],
         answer: 0,
-        reveal: q('Kính lúp chỉ làm vật trông to hơn vài lần đến vài chục lần. Tế bào lá quá nhỏ nên phải dùng kính hiển vi.',
-          'A magnifier only makes things look a few times to about twenty times bigger. Leaf cells are too small, so they need a microscope.')
+        reveal: q('Kính lúp chỉ làm vật trông to hơn khoảng 3 đến 20 lần. Tế bào lá quá nhỏ nên phải dùng kính hiển vi.',
+          'A magnifier only makes things look about 3 to 20 times bigger. Leaf cells are too small, so they need a microscope.')
       },
       explore: {
         intro: q('Con điều khiển chiếc kính hiển vi này. Bấm từng việc theo thứ tự con nghĩ là đúng và xem hình thay đổi.', 'You are in charge of this microscope. Press the actions in the order you think is right and watch the picture change.'),
@@ -306,7 +306,7 @@
               { text: q('Ốc nhỏ ở thân kính', 'The fine knob'), feedback: q('Vặn ốc này thì vật kính nhích, hay tiêu bản được giữ?', 'Does this knob move the objective or hold the slide?') },
               { text: q('Đèn dưới bàn kính', 'The lamp under the stage'), feedback: q('Tiêu bản đang thiếu ánh sáng hay thiếu chỗ giữ?', 'Is the slide short of light or of something to hold it?') }
             ],
-            explain: q('Hai thanh kẹp đè nhẹ lên hai đầu lam kính. Nhờ vậy mẫu nằm yên trên vùng sáng.', 'The two clips press lightly on both ends of the slide, so the sample stays over the light.')
+            explain: q('Hai thanh kẹp đè nhẹ lên hai đầu tiêu bản. Nhờ vậy mẫu nằm yên trên vùng sáng.', 'The two clips press lightly on both ends of the slide, so the sample stays over the light.')
           },
           {
             id: 'p6mm-p2',

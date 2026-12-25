@@ -229,7 +229,7 @@
       hook: {
         scenario: q('Khoa xem phim về hoang mạc rồi nói: “Nơi nào nóng thì cũng ít loài như nhau thôi.”', 'After a film about deserts Khoa says: “All hot places have equally few species.”'),
         figure: { svg: picHook(), alt: q('Bên trái là hoang mạc cát dưới nắng. Bên phải là rừng mưa có mây, mưa và cây cối.', 'Left: a sandy desert in the sun. Right: a rainforest with clouds, rain and trees.') },
-        text: q('Hoang mạc và rừng mưa trong hình đều nóng quanh năm.', 'The desert and the rainforest in the picture are both hot all year.'),
+        text: q('Hoang mạc và rừng mưa trong hình đều là nơi nóng.', 'The desert and the rainforest in the picture are both hot places.'),
         prompt: q('Con đoán xem: nơi nào có nhiều loài cây hơn?', 'Make a guess: which place has more kinds of plants?'),
         options: [
           { text: q('Hai nơi có số loài gần bằng nhau', 'Both have about as many species') },

@@ -165,7 +165,7 @@
               { svg: picHydro, alt: q('Một đoạn chuỗi bốn glucose bị nước cắt thành bốn glucose rời. (C₆H₁₀O₅)ₙ + nH₂O → nC₆H₁₂O₆.', 'Water cuts a piece of chain with four glucose units into four loose ones. (C₆H₁₀O₅)ₙ + nH₂O → nC₆H₁₂O₆.'),
                 text: q('Đun với acid hoặc có enzyme, nước cắt các chỗ nối. Tinh bột và cellulose đều thuỷ phân thành glucose.', 'With hot acid or an enzyme, water cuts the links. Starch and cellulose are both hydrolysed into glucose.') },
               { svg: picBody, alt: q('Trong ruột non, chuỗi tinh bột bị cắt thành glucose rồi vào máu. Chuỗi cellulose đi thẳng qua.', 'In the small intestine the starch chain is cut into glucose, which enters the blood. The cellulose chain passes straight through.'),
-                text: q('Người chỉ có enzyme cắt tinh bột. Cellulose đi qua ruột mà không cho glucose, nhưng là chất xơ giúp ruột làm việc tốt.', 'People have an enzyme for starch only. Cellulose passes through and gives no glucose, but as fibre it helps the bowel work well.') },
+                text: q('Trong hai chất, người chỉ có enzyme cắt tinh bột. Cellulose qua ruột không cho glucose, nhưng là chất xơ tốt cho ruột.', 'Of these two, people have an enzyme for starch only. Cellulose gives no glucose, but as fibre it helps the bowel work well.') },
               { svg: picUse, alt: q('Lọ hồ dán, tờ giấy và chiếc áo vải bông.', 'A jar of glue, a sheet of paper and a cotton shirt.'),
                 text: q('Tinh bột làm thức ăn, hồ dán, ethylic alcohol. Cellulose làm giấy, vải và đồ gỗ.', 'Starch is used for food, glue and ethanol. Cellulose is used for paper, cloth and wooden things.') }
             ]

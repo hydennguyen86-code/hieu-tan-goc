@@ -383,7 +383,7 @@
           {
             id: 'p9lr-r3',
             front: { vi: 'Bát sứ, phễu chiết, lưới tản nhiệt', en: 'Porcelain basin, funnel, gauze' },
-            back: { vi: 'Đun nóng chất rắn, tách chất lỏng chiết, phân tán nhiệt khi đốt.', en: 'Heat solids, separate immiscible liquids, spread burner heat.' }
+            back: { vi: 'Bát sứ: đun cho nước bay hơi, nung chất rắn. Phễu chiết: tách hai chất lỏng không tan vào nhau. Lưới tản nhiệt: trải nhiệt đều dưới đáy cốc.', en: 'Basin: boil water away, heat solids. Separating funnel: split two liquids that do not mix. Wire gauze: spread heat evenly under the beaker.' }
           },
           {
             id: 'p9lr-r4',

@@ -203,7 +203,7 @@
             { text: q('An có 10 viên, Bin có 8 viên.', 'An has 10 marbles, Bin has 8.'), svg: chainDiff1, alt: q('Hàng trên 10 viên bi của An, hàng dưới 8 viên bi của Bin, xếp thẳng cột.', 'Top row: An\'s 10 marbles. Bottom row: Bin\'s 8, lined up.') },
             { text: q('Phần thừa ra: 10 − 8 = 2 viên.', 'The extra part: 10 − 8 = 2.'), svg: chainDiff2, alt: q('Thanh 10 ô và thanh 8 ô. Hai ô thừa ra có ngoặc ghi 2. 10 − 8 = 2.', 'Bars of 10 and 8 blocks. The 2 extra blocks have a bracket marked 2. 10 − 8 = 2.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('Hỏi nhiều hơn bao nhiêu là so sánh. Vẽ hai thanh, tìm phần thừa ra.', 'How many more means comparing. Draw two bars and find the extra part.') },
+          { type: 'callout', kind: 'myth', text: q('Hỏi nhiều hơn bao nhiêu thì đừng cộng. Vẽ hai thanh, tìm phần thừa ra.', 'How many more? Don\'t add. Draw two bars and find the extra part.') },
           { type: 'check', question: {
             id: 'w-diff', type: 'mcq', prompt: q('Lan có 12 bông hoa, Hoa có 8 bông. Lan nhiều hơn Hoa mấy bông?', 'Lan has 12 flowers, Hoa has 8. How many more does Lan have?'),
             figure: { svg: figFlowers, alt: q('Hàng trên 12 bông hoa của Lan, hàng dưới 8 bông của Hoa, xếp thẳng cột.', 'Top row: Lan\'s 12 flowers. Bottom row: Hoa\'s 8, lined up.') },
@@ -293,8 +293,8 @@
       },
       review: {
         cards: [
-          { id: 'c-more', front: q('Nhiều hơn 4 thì làm phép gì?', '4 more: which operation?'), back: q('Phép cộng, thêm 4.', 'Addition: add 4.'), figure: { svg: kpMore, alt: q('Thanh dài hơn 4 ô.', 'A bar 4 blocks longer.') } },
-          { id: 'c-less', front: q('Ít hơn 2 thì làm phép gì?', '2 fewer: which operation?'), back: q('Phép trừ, bớt 2.', 'Subtraction: take away 2.') },
+          { id: 'c-more', front: q('Mai nhiều hơn Na 4 cái. Tìm số kẹo của Mai thì làm phép gì?', 'Mai has 4 more than Na. Which operation finds Mai\'s number?'), back: q('Phép cộng, thêm 4.', 'Addition: add 4.'), figure: { svg: kpMore, alt: q('Thanh dài hơn 4 ô.', 'A bar 4 blocks longer.') } },
+          { id: 'c-less', front: q('Na ít hơn Mai 2 cái. Tìm số kẹo của Na thì làm phép gì?', 'Na has 2 fewer than Mai. Which operation finds Na\'s number?'), back: q('Phép trừ, bớt 2.', 'Subtraction: take away 2.') },
           { id: 'c-diff', front: q('Hỏi nhiều hơn bao nhiêu thì làm sao?', 'How many more: what do you do?'), back: q('Vẽ hai thanh, tìm phần thừa ra.', 'Draw two bars and find the extra part.') },
           { id: 'c-trap', front: q('An có 12, nhiều hơn Bin 5. Bin có mấy?', 'An has 12, 5 more than Bin. How many has Bin?'), back: q('Bin ít hơn An. 12 − 5 = 7.', 'Bin has fewer. 12 − 5 = 7.'), figure: { svg: kpWho, alt: q('An 12, hơn Bin 5. Bin có 12 − 5 = 7.', 'An 12, 5 more than Bin. Bin has 12 − 5 = 7.') } },
           { id: 'c-bars', front: q('Trước khi chọn phép tính, con làm gì?', 'What do you do before choosing + or −?'), back: q('Vẽ hai thanh, xem ai nhiều hơn.', 'Draw two bars and see who has more.') }

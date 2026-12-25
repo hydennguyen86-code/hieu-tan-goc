@@ -350,7 +350,7 @@
           { id: 'c9al-r3', front: q('Vì sao ethylene dễ tham gia phản ứng cộng?', 'Why does ethylene readily undergo addition?'), back: q('Vì trong liên kết đôi C=C có một liên kết kém bền, dễ bị phá vỡ khi phản ứng.', 'Because one bond in the C=C double bond is weaker and breaks easily.') },
           { id: 'c9al-r4', front: q('Viết phương trình cháy và phản ứng cộng bromine của ethylene.', 'Write the combustion and bromine addition equations of ethylene.'), back: q('C₂H₄ + 3O₂ → 2CO₂ + 2H₂O (t°); C₂H₄ + Br₂ → C₂H₄Br₂ (làm mất màu nước bromine).', 'C₂H₄ + 3O₂ → 2CO₂ + 2H₂O; C₂H₄ + Br₂ → C₂H₄Br₂ (decolorizes bromine water).') },
           { id: 'c9al-r5', front: q('Phản ứng trùng hợp ethylene tạo ra sản phẩm nào?', 'What does ethylene polymerization produce?'), back: q('nCH₂=CH₂ → (–CH₂–CH₂–)ₙ (t°, p, xúc tác) tạo nhựa polyethylene (PE).', 'nCH₂=CH₂ → (–CH₂–CH₂–)ₙ (heat, pressure, catalyst) forming polyethylene (PE).') },
-          { id: 'c9al-r6', front: q('Kể 4 ứng dụng chính của ethylene trong SGK.', 'Name 4 main textbook applications of ethylene.'), back: q('Sản xuất nhựa PE và PVC, tổng hợp ethylic alcohol, tổng hợp acetic acid, kích thích quả mau chín, làm dung môi.', 'Making PE and PVC plastics, synthesizing ethanol and acetic acid, ripening fruit, making solvents.') }
+          { id: 'c9al-r6', front: q('Kể các ứng dụng chính của ethylene.', 'Name the main uses of ethylene.'), back: q('Sản xuất nhựa PE và PVC, tổng hợp ethylic alcohol, tổng hợp acetic acid, kích thích quả mau chín, làm dung môi.', 'Making PE and PVC plastics, synthesizing ethanol and acetic acid, ripening fruit, making solvents.') }
         ]
       }
     }

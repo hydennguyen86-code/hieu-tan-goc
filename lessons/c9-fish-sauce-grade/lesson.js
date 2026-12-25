@@ -79,7 +79,7 @@
   var picMix = card(same(62, 32, '20°N', RED) + jug(62, 200, 84, 146, 44, '#f0c987') + grams(20, 62, 193, 7, 11) + same(62, 228, '1 L', INK) + same(126, 156, '+', INK, 26) +
     same(190, 32, '8°N', RED) + jug(190, 200, 84, 146, 88, '#f8e3bd') + grams(16, 190, 193, 4, 18) + same(190, 228, '2 L', INK) + right(244, 274, 148) +
     same(332, 32, '12°N', RED) + jug(332, 200, 84, 146, 132, '#f5d9a5') + grams(36, 332, 188, 6, 12) + same(332, 228, '3 L', INK), 240);
-  var picSystem = card(jug(58, 118, 80, 78, 20, '#f0c987') + jug(172, 118, 80, 78, 46, '#f8e3bd') + right(224, 262, 84) + jug(326, 118, 80, 88, 78, '#f5d9a5') +
+  var picSystem = card(jug(58, 118, 80, 78, 16, '#f0c987') + jug(172, 118, 80, 78, 62, '#f8e3bd') + right(224, 262, 84) + jug(326, 118, 80, 88, 78, '#f5d9a5') +
     same(58, 28, '18°N', RED) + same(172, 28, '8°N', RED) + same(326, 24, '10°N', RED) + same(58, 146, 'x (L)', INK) + same(172, 146, 'y (L)', INK) + same(326, 146, '2 L', INK) +
     lab(24, 188, 'Thể tích', 'Volume', SKY, 22, 'start') + same(270, 188, 'x + y = 2', INK) + lab(24, 240, 'Gam nitrogen', 'Grams of nitrogen', VIOLET, 22, 'start') + same(290, 240, '18x + 8y = 20', INK), 276);
   function offer(cx, n, name, vi, en, vi2, en2) { return same(cx, 30, name, INK) + jug(cx, 122, 84, 78, 62, '#f5d9a5') + grams(n, cx, 112, 4, 17) + lab(cx, 152, vi, en, INK) + lab(cx, 210, vi2, en2, RED); }
@@ -330,15 +330,15 @@
       review: {
         cards: [
           { id: 'c9fs-r1', front: { vi: 'Độ đạm (°N) in trên chai nước mắm đo đại lượng nào và có nguồn gốc từ chất gì?', en: 'What does nitrogen grade (°N) on a fish sauce bottle measure, and where does it come from?' },
-            back: { vi: '°N là số gam nitơ toàn phần trong 1 lít (g N/L), phần lớn đến từ protein cá thuỷ phân thành peptide và amino acid, có cả một phần ammonia.', en: '°N is grams of total nitrogen per litre (g N/L), mostly from fish protein hydrolysed into peptides and amino acids, with some ammonia too.' } },
-          { id: 'c9fs-r2', front: { vi: 'Tính tổng số gam nitơ toàn phần trong một chai nước mắm và đơn giá mỗi gam nitơ như thế nào?', en: 'How do you calculate total nitrogen in a bottle and its cost per gram of nitrogen?' },
+            back: { vi: '°N là số gam nitrogen tổng trong 1 lít (g N/L), phần lớn đến từ protein cá thuỷ phân thành peptide và amino acid, có cả một phần ammonia.', en: '°N is grams of total nitrogen per litre (g N/L), mostly from fish protein hydrolysed into peptides and amino acids, with some ammonia too.' } },
+          { id: 'c9fs-r2', front: { vi: 'Tính số gam nitrogen tổng trong một chai nước mắm và đơn giá mỗi gam nitrogen như thế nào?', en: 'How do you calculate total nitrogen in a bottle and its cost per gram of nitrogen?' },
             back: { vi: 'Đổi thể tích sang lít rồi tính m_N = °N × V (L); sau đó lấy giá chai chia cho m_N.', en: 'Convert volume to liters, compute m_N = °N × V (L), then divide bottle price by m_N.' } },
           { id: 'c9fs-r3', front: { vi: 'Khi pha trộn hai loại nước mắm có độ đạm khác nhau thành 1 lít, ta lập hệ hai phương trình dựa vào hai điều nào?', en: 'When blending two fish sauces of different grades into 1 litre, which two facts give the linear system?' },
-            back: { vi: 'Thể tích coi như cộng lại được (x + y = 1), và tổng gam nitơ giữ nguyên (a·x + b·y = c·1).', en: 'Volumes are taken to add up (x + y = 1), and the total grams of nitrogen stay the same (a·x + b·y = c·1).' } },
-          { id: 'c9fs-r4', front: { vi: 'Khi thêm nước lọc vào nước mắm 40°N để pha nước chấm, tổng gam nitơ và độ đạm thay đổi ra sao?', en: 'When diluting 40°N fish sauce with plain water, how do total nitrogen grams and °N grade change?' },
-            back: { vi: 'Tổng gam nitơ không đổi vì nước lọc không chứa nitơ, còn độ đạm (°N) giảm tỉ lệ nghịch với tổng thể tích.', en: 'Total nitrogen stays constant because water has no nitrogen, while °N drops inversely with total volume.' } },
+            back: { vi: 'Thể tích coi như cộng lại được (x + y = 1), và tổng gam nitrogen giữ nguyên (a·x + b·y = c·1).', en: 'Volumes are taken to add up (x + y = 1), and the total grams of nitrogen stay the same (a·x + b·y = c·1).' } },
+          { id: 'c9fs-r4', front: { vi: 'Khi thêm nước lọc vào nước mắm 40°N để pha nước chấm, tổng gam nitrogen và độ đạm thay đổi ra sao?', en: 'When diluting 40°N fish sauce with plain water, how do total nitrogen grams and °N grade change?' },
+            back: { vi: 'Tổng gam nitrogen không đổi vì nước lọc không chứa nitrogen, còn độ đạm (°N) giảm tỉ lệ nghịch với tổng thể tích.', en: 'Total nitrogen stays constant because water has no nitrogen, while °N drops inversely with total volume.' } },
           { id: 'c9fs-r5', front: { vi: 'Vì sao không được dùng duy nhất chỉ số °N trên nhãn để suy tỉ lệ đạm amino acid hay kết luận hàng giả?', en: 'Why can you not use a single °N number on a label to infer amino-acid share or claim a fake?' },
-            back: { vi: 'Nhãn chỉ cho biết đúng chỉ tiêu được in (tổng nitơ); không suy vượt dữ liệu và không quy chụp hàng giả chỉ từ một nhãn.', en: 'A label only tells what is printed (total nitrogen); never infer beyond the data or claim counterfeit from a label alone.' } }
+            back: { vi: 'Nhãn chỉ cho biết đúng chỉ tiêu được in (nitrogen tổng); không suy vượt dữ liệu và không quy chụp hàng giả chỉ từ một nhãn.', en: 'A label only tells what is printed (total nitrogen); never infer beyond the data or claim counterfeit from a label alone.' } }
         ]
       }
     }

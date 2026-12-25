@@ -430,7 +430,7 @@
               { text: q('Nước (1,33) → nước đá (1,31), i = 30°', 'Water (1.33) → ice (1.31), i = 30°'), bucket: 'away', feedback: q('n giảm một chút nên r lớn hơn i một chút, r ≈ 31°.', 'n goes down a little, so r is a little larger than i: r ≈ 31°.') },
               { text: q('Kim cương (2,42) → nước (1,33), i = 20°', 'Diamond (2.42) → water (1.33), i = 20°'), bucket: 'away', feedback: q('n giảm nên r > i, r ≈ 38°.', 'n goes down, so r > i: r ≈ 38°.') },
               { text: q('Không khí → kim cương (2,42), i = 0°', 'Air → diamond (2.42), i = 0°'), bucket: 'none', feedback: q('Chiếu vuông góc thì r = 0°, dù n khác nhau nhiều.', 'Straight in, r = 0°, however different the indices are.') },
-              { text: q('Glycerine (1,47) → thuỷ tinh nặng (1,66), i = 45°', 'Glycerine (1.47) → heavy glass (1.66), i = 45°'), bucket: 'toward', feedback: q('n tăng nên r < i, r ≈ 39°.', 'n goes up, so r < i: r ≈ 39°.') }
+              { text: q('Glycerol (1,47) → thuỷ tinh nặng (1,66), i = 45°', 'Glycerol (1.47) → heavy glass (1.66), i = 45°'), bucket: 'toward', feedback: q('n tăng nên r < i, r ≈ 39°.', 'n goes up, so r < i: r ≈ 39°.') }
             ],
             explain: q('Sang chất có n lớn hơn thì r < i. Sang chất có n nhỏ hơn thì r > i. Khi i = 0° thì không gãy.', 'Into a larger n, r < i. Into a smaller n, r > i. At i = 0° there is no bending.') },
 

@@ -177,7 +177,7 @@
             explain: q('Chân vịt có màng da nối các ngón, nên đẩy nước rất giỏi.', 'A duck has skin between its toes, so it pushes water well.')
           } },
           { type: 'figure', svg: figPond, alt: q('Mặt ao có lá sen, hoa sen và cây bèo tây nổi trên nước.', 'A pond with lotus leaves, a lotus flower and a floating water hyacinth.'), caption: q('Có những loài cây mọc ngay trên mặt ao.', 'Some plants grow right on the pond surface.') },
-          { type: 'callout', kind: 'myth', text: q('Có bạn nghĩ cây nào cũng chỉ sống trên cạn. Nhưng bèo tây lại nổi ngay dưới nước.', 'Some think all plants live only on land. Yet water hyacinth floats right in water.') }
+          { type: 'callout', kind: 'myth', text: q('Có bạn nghĩ cây nào cũng chỉ sống trên cạn. Nhưng bèo tây sống dưới nước, lá nổi trên mặt nước.', 'Some think all plants live only on land. Yet water hyacinth lives in water, with its leaves floating on top.') }
         ]
       },
       summary: {
@@ -206,7 +206,7 @@
             figure: { svg: figNamCrab, alt: q('Bạn Nam đứng trên bờ, chỉ tay vào con cua dưới nước.', 'Nam stands on the bank, pointing at a crab in the water.') },
             options: [
               { text: q('Nam nói sai', 'Nam is wrong'), svg: pic(kid(56, 62, 1, '#2563eb') + cross(118, 60)), alt: q('Bạn Nam và dấu gạch chéo màu xám.', 'Nam and a grey cross.'), correct: true, feedback: q('Đúng rồi. Cua có mai cứng và hai càng, không có vây như cá.', 'Right. A crab has a hard shell and two claws, not fish fins.') },
-              { text: q('Nam nói đúng', 'Nam is right'), svg: pic(kid(56, 62, 1, '#2563eb') + tick(118, 60)), alt: q('Bạn Nam và dấu tích màu xám.', 'Nam and a grey tick.'), feedback: q('Con nhìn kỹ hình con cua xem nó có vây, mang hay có mai và càng?', 'Look closely at the crab: does it have fins and gills, or a shell and claws?') }
+              { text: q('Nam nói đúng', 'Nam is right'), svg: pic(kid(56, 62, 1, '#2563eb') + tick(118, 60)), alt: q('Bạn Nam và dấu tích màu xám.', 'Nam and a grey tick.'), feedback: q('Con nhìn kỹ hình con cua xem nó có vây, hay có mai và càng?', 'Look closely at the crab: does it have fins, or a shell and claws?') }
             ],
             explain: q('Dưới nước có cá, tôm, cua. Không phải con nào cũng là cá.', 'Fish, shrimp and crabs live in water. Not all of them are fish.') },
           { id: 'p-fish-grass', type: 'mcq', kind: 'what-if',

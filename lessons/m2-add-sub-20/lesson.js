@@ -167,7 +167,7 @@
       hook: {
         scenario: q('Khay trái có 8 cái bánh, khay phải có 5 cái.', 'The left tray has 8 cookies, the right tray has 5.'),
         figure: { svg: figHook, alt: q('Hai khay mười ô. Khay trái có 8 cái bánh, khay phải có 5 cái bánh.', 'Two ten-cell trays. The left one holds 8 cookies, the right one 5.') },
-        prompt: q('Hai khay có tất cả mấy cái bánh?', 'How many cookies are there altogether?'),
+        prompt: q('Hai khay có tất cả bao nhiêu cái bánh?', 'How many cookies are there altogether?'),
         options: [
           { text: q('12 cái', '12 cookies'), svg: numCard(12), alt: q('Số 12.', 'The number 12.') },
           { text: q('13 cái', '13 cookies'), svg: numCard(13), alt: q('Số 13.', 'The number 13.') },
@@ -197,7 +197,7 @@
             { text: q('Đủ 10, thêm 2 là 12.', '10, and 2 more, makes 12.'), svg: chainAdd3, alt: q('Khung trái đủ 10, khung phải 2 chấm. 7 + 3 + 2 = 12, vậy 7 + 5 = 12.', 'A full frame and 2 dots. 7 + 3 + 2 = 12, so 7 + 5 = 12.') }
           ] },
           { type: 'callout', kind: 'tip', text: q('7 cần 3 để đủ 10. Vì vậy tách 5 thành 3 và 2.', '7 needs 3 to make 10. So split 5 into 3 and 2.') },
-          { type: 'callout', kind: 'myth', text: q('Khi đếm tiếp từ 7, con bắt đầu đếm từ 8, không đếm lại số 7.', 'When counting on from 7, start at 8 and do not count 7 again.') },
+          { type: 'callout', kind: 'tip', text: q('Khi đếm tiếp từ 7, con bắt đầu đếm từ 8, không đếm lại số 7.', 'When counting on from 7, start at 8 and do not count 7 again.') },
           { type: 'check', question: {
             id: 'w-nine', type: 'mcq', prompt: q('9 + 4 bằng mấy?', 'What is 9 + 4?'),
             figure: { svg: figNine, alt: q('Khung trái có 9 chấm đỏ, khung phải có 4 chấm xanh.', 'The left frame has 9 red dots, the right frame 4 blue dots.') },
@@ -213,7 +213,7 @@
             { text: q('Bớt 2 chấm lẻ, còn 10.', 'Take the 2 loose dots: 10 are left.'), svg: chainSub2, alt: q('2 chấm lẻ bị gạch. Còn khung đủ 10 chấm.', 'The 2 loose dots are crossed out. A full frame of 10 is left.') },
             { text: q('Bớt tiếp 5, còn 5.', 'Take 5 more: 5 are left.'), svg: chainSub3, alt: q('Gạch thêm 5 chấm trong khung. Còn 5 chấm. 12 − 2 − 5 = 5, vậy 12 − 7 = 5.', '5 more dots crossed out. 5 are left. 12 − 2 − 5 = 5, so 12 − 7 = 5.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('Gặp 12 − 7, con bớt 2 chấm lẻ về 10 rồi bớt tiếp 5 chấm trong khung.', 'For 12 − 7, take 2 loose dots to reach 10, then take 5 from the frame.') },
+          { type: 'callout', kind: 'myth', text: q('12 − 7 không bằng 15. Đừng lấy 7 − 2. Bớt 2 về 10 rồi bớt tiếp 5.', '12 − 7 is not 15. Don\'t do 7 − 2. Take 2 to reach 10, then 5 more.') },
           { type: 'check', question: {
             id: 'w-twelve', type: 'mcq', prompt: q('12 − 4 bằng mấy?', 'What is 12 − 4?'),
             figure: { svg: figTwelve, alt: q('Một khung đủ 10 chấm và 2 chấm lẻ. 12 − 4 = ?', 'A full frame of 10 and 2 loose dots. 12 − 4 = ?') },
@@ -281,7 +281,7 @@
         intro: q('Cộng, trừ qua 10 ở nhà nào.', 'Adding and subtracting across 10 at home.'),
         questions: [
           { id: 'a-eggs', type: 'mcq', kind: 'real-world',
-            prompt: q('Mẹ có 9 quả trứng, mua thêm 6 quả. Có tất cả mấy quả?', 'Mum has 9 eggs and buys 6 more. How many eggs now?'),
+            prompt: q('Mẹ có 9 quả trứng, mua thêm 6 quả. Có tất cả bao nhiêu quả?', 'Mum has 9 eggs and buys 6 more. How many eggs now?'),
             figure: { svg: figEggs, alt: q('Khay mười ô có 9 quả trứng. Cái bát bên cạnh có 6 quả trứng.', 'A ten-cell tray holds 9 eggs. A bowl beside it holds 6 eggs.') },
             options: [
               { text: q('15 quả', '15 eggs'), svg: numCard(15), alt: q('Số 15.', 'The number 15.'), correct: true, feedback: q('Đúng rồi. 9 thêm 1 là 10, thêm 5 quả nữa là 15.', 'Correct. 9 and 1 make 10, and 5 more eggs make 15.') },

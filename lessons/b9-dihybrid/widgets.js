@@ -258,7 +258,7 @@
 
     function sayPaint() {
       var k = KIND[st.brush], both = st.found.YW && st.found.GR;
-      if (both && (st.note === 'right' || !st.note)) return q('Đủ cả hai kiểu. Mỗi kiểu có 3 ô trong 16 ô. Con đánh dấu việc thứ ba nhé.', 'Both kinds are complete. Each has 3 of the 16 boxes. Now tick the third task.');
+      if (both && (st.note === 'right' || st.note === 'kept' || !st.note)) return q('Đủ cả hai kiểu. Mỗi kiểu có 3 ô trong 16 ô. Con đánh dấu việc thứ ba nhé.', 'Both kinds are complete. Each has 3 of the 16 boxes. Now tick the third task.');
       if (st.note === 'right' || st.note === 'kept') return q('Các ô ' + k.vi + ' đã đủ. Con chọn kiểu còn lại.', 'All ' + k.en + ' boxes are found. Choose the other kind.');
       if (st.note === 'wrong') return q('Có ô chọn nhầm. Con xem lại từng ô có A không, có B không.', 'At least one box is wrong. For each box, look for an A and for a B.');
       if (st.note === 'miss') return q('Các ô đã chọn đều đúng, nhưng vẫn còn thiếu.', 'Every box you chose is right, but some are missing.');

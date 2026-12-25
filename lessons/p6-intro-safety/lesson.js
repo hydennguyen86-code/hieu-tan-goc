@@ -209,7 +209,7 @@
               { svg: picListen(), alt: q('Thầy cô đứng cạnh giá ống nghiệm, một bạn đứng nghe.', 'A teacher stands by a rack of test tubes while a child listens.'),
                 text: q('Con chỉ làm thí nghiệm theo lời thầy cô.', 'Do experiments only as the teacher tells you.') },
               { svg: picTell(), alt: q('Một bạn gọi thầy cô vì có mảnh thuỷ tinh vỡ dưới sàn.', 'A child calls the teacher because of broken glass on the floor.'),
-                text: q('Khi có sự cố, việc đầu tiên là báo thầy cô.', 'When something goes wrong, tell the teacher first.') },
+                text: q('Thấy đồ vỡ hay hoá chất đổ, con báo thầy cô trước tiên.', 'If something breaks or spills, tell the teacher first.') },
               { svg: picRinse(), alt: q('Bàn tay đặt dưới vòi nước đang chảy.', 'A hand under running water.'),
                 text: q('Hoá chất dính vào người thì rửa ngay dưới vòi nước chảy.', 'If a chemical gets on you, rinse at once under running water.') },
               { svg: picRoll(), alt: q('Ba bước: 1 đứng lại, 2 nằm xuống, 3 lăn người.', 'Three steps: 1 stop, 2 lie down, 3 roll.'),
@@ -246,7 +246,7 @@
           { svg: picBranches(), alt: q('Năm lĩnh vực của khoa học tự nhiên.', 'The five branches of natural science.'), text: q('Khoa học tự nhiên có năm lĩnh vực chính.', 'Natural science has five main branches.') },
           { svg: picLife(), alt: q('Hạt thành cây rồi cho hạt mới.', 'A seed becomes a plant and gives new seeds.'), text: q('Vật sống trao đổi chất, lớn lên và sinh sản.', 'Living things exchange matter, grow and reproduce.') },
           { svg: picSigns(), alt: q('Ba biển cảnh báo.', 'Three warning signs.'), text: q('Biển tam giác vàng báo mối nguy.', 'A yellow triangle warns of danger.') },
-          { svg: picTell(), alt: q('Một bạn gọi thầy cô.', 'A child calls the teacher.'), text: q('Có sự cố, con báo thầy cô trước tiên.', 'If something goes wrong, tell the teacher first.') }
+          { svg: picTell(), alt: q('Một bạn gọi thầy cô.', 'A child calls the teacher.'), text: q('Đồ vỡ, hoá chất đổ: con báo thầy cô trước tiên.', 'Something broken or spilt: tell the teacher first.') }
         ],
         links: [
           { lesson: 'p6-magnifier-microscope', note: q('Dùng kính lúp và kính hiển vi đúng cách, an toàn.', 'Using magnifiers and microscopes well and safely.') }
@@ -321,7 +321,7 @@
               { text: q('Thuốc thừa trôi xuống ao cá', 'Extra spray washes into the fish pond'), correct: true, feedback: q('Đúng rồi. Con đã nhìn ra xung quanh thửa ruộng.', 'Right. You looked around the field.') },
               { text: q('Thuốc đặc làm sâu mau lớn', 'Strong spray makes insects grow'), feedback: q('Thuốc trừ sâu dùng để làm gì?', 'What is insect spray for?') },
               { text: q('Thuốc đặc khó thấy bằng mắt', 'Strong spray is hard to see'), feedback: q('Con tìm trong hình thứ có thể bị hại.', 'Find something in the picture that could be harmed.') },
-              { text: q('Thuốc thừa làm rau hết xanh', 'Extra spray makes the plants pale'), feedback: q('Ngoài rau, trong hình còn có gì ở gần đó?', 'Besides the plants, what else is nearby in the picture?') }
+              { text: q('Thuốc thừa làm rau mau lớn', 'Extra spray makes the plants grow fast'), feedback: q('Ngoài rau, trong hình còn có gì ở gần đó?', 'Besides the plants, what else is nearby in the picture?') }
             ],
             explain: q('Khoa học giúp ích khi dùng đúng cách. Dùng quá liều có thể hại người, cá và nguồn nước.', 'Science helps when it is used properly. Too much can harm people, fish and water.')
           },

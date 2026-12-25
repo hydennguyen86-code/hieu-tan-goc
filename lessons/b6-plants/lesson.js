@@ -313,7 +313,7 @@
               id: 'b6pl-w1',
               type: 'mcq',
               kind: 'explain',
-              prompt: q('Con gặp một cây xanh nhỏ xíu có bào tử. Nó là rêu hay một cây dương xỉ còn non? Việc nào giúp con biết chắc?',
+              prompt: q('Thầy cô đưa con một cây xanh nhỏ xíu có bào tử. Nó là rêu hay một cây dương xỉ còn non? Việc nào giúp con biết chắc?',
                 'You find a tiny green plant with spores. Is it a moss or a young fern? What would tell you for sure?'),
               options: [
                 { text: q('Cắt ngang thân rồi soi kính lúp', 'Cut the stem and use a magnifier'), correct: true, feedback: q('Đúng rồi. Con đang tìm các ống nhỏ trong thân.', 'Right. You are looking for the tiny tubes in the stem.') },

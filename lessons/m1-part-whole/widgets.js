@@ -57,7 +57,7 @@
         out += '<circle class="pw-bead pw-' + b.side + '" data-bead="' + i + '" cx="' + b.x + '" cy="70" r="' + model.R + '" fill="' + (red ? '#ef4444' : '#3b82f6') + '" stroke="' + (red ? '#7f1d1d' : '#1e3a8a') + '" stroke-width="2.5"/>';
       });
       var mids = model.layout(st.n, st.right), la = mids.filter(function (b) { return b.side === 'left'; }), rb = mids.filter(function (b) { return b.side === 'right'; });
-      var midL = la.length ? (la[0].x + la[la.length - 1].x) / 2 : 100, midR = rb.length ? (rb[0].x + rb[rb.length - 1].x) / 2 : 300;
+      var midL = la.length ? (la[0].x + la[la.length - 1].x) / 2 : 25, midR = rb.length ? (rb[0].x + rb[rb.length - 1].x) / 2 : 375;
       out += '<text x="' + midL + '" y="140" text-anchor="middle" font-size="40" font-weight="800" fill="#b91c1c">' + a() + '</text>';
       out += '<text x="' + midR + '" y="140" text-anchor="middle" font-size="40" font-weight="800" fill="#1d4ed8">' + st.right + '</text>';
       svg.innerHTML = out;

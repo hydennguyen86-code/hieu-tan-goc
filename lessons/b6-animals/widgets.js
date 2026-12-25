@@ -96,7 +96,7 @@
       note: { vi: 'Nó bơi đứng người, nhưng vẫn có xương sống và chiếc vây nhỏ trên lưng.', en: 'It swims upright, yet it has a backbone and a small fin on its back.' } },
     platypus: { group: 'mammal', tempt: ['bird', 'reptile'], feature: 'fur', others: ['feathers', 'dryScales'], start: 0, name: { vi: 'Thú mỏ vịt', en: 'Platypus' }, draw: function () { return platypus(118, 84); }, zoom: zoomFur, part: { vi: 'Da phóng to', en: 'Skin, enlarged' },
       note: { vi: 'Nó có mỏ và đẻ trứng, nhưng con non vẫn bú sữa mẹ.', en: 'It has a bill and lays eggs, yet its young drink milk.' } },
-    snail: { group: 'mollusc', tempt: ['annelid', 'arthropod'], feature: 'shell', others: ['joints', 'wetSkin'], start: 1, name: { vi: 'Ốc sên', en: 'Snail' }, draw: function () { return snail(124, 90, 1.5); }, zoom: zoomShell, part: { vi: 'Khi bị chạm', en: 'When touched' },
+    snail: { group: 'mollusc', tempt: ['annelid', 'arthropod'], feature: 'shell', others: ['joints', 'dryScales'], start: 1, name: { vi: 'Ốc sên', en: 'Snail' }, draw: function () { return snail(124, 90, 1.5); }, zoom: zoomShell, part: { vi: 'Khi bị chạm', en: 'When touched' },
       note: { vi: 'Nó bò bằng phần thịt mềm dưới bụng, không có chân.', en: 'It creeps on the soft part under its body and has no legs.' } },
     newt: { group: 'amphibian', tempt: ['fish', 'reptile'], feature: 'wetSkin', others: ['gills', 'dryScales'], start: 2, name: { vi: 'Cá cóc Tam Đảo', en: 'Tam Dao newt' }, draw: function () { return lizard(100, 86, 1.02, false); }, zoom: zoomSkin, part: { vi: 'Da phóng to', en: 'Skin, enlarged' },
       note: { vi: 'Tên có chữ cá, nhưng nó có bốn chân và không có vảy.', en: 'Its Vietnamese name says “fish”, but it has four legs and no scales.' } }

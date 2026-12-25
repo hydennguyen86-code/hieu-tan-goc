@@ -240,7 +240,7 @@
             { text: q('Đêm đến, trời tối, có trăng và sao.', 'At night it is dark; the Moon and stars show.'), svg: chainNight, alt: q('Bầu trời đêm tối, có Mặt Trăng và bảy ngôi sao. Ngôi nhà sáng đèn.', 'A dark night sky with the Moon and seven stars. A house with a lit window.') },
             { text: q('Có ngày, trăng mờ hiện trên trời xanh.', 'Some days, a pale Moon shows in the blue sky.'), svg: chainDayMoon, alt: q('Trời xanh buổi sáng: Mặt Trời bên phải, trăng mờ bên trái.', 'A blue morning sky: the Sun on the right, a pale Moon on the left.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('Ánh nắng ban ngày rất chói, làm mờ ánh sáng yếu của các ngôi sao.', 'Bright daytime sunlight hides the faint light of the stars.') },
+          { type: 'callout', kind: 'myth', text: q('Có bạn nghĩ ban ngày sao biến mất. Sao vẫn ở đó, nắng chói nên con không thấy.', 'Some think stars vanish by day. They are still there; bright sunlight hides them.') },
           { type: 'check', question: {
             id: 'w-night', type: 'mcq', prompt: q('Trời tối rồi. Con thấy gì trên trời?', 'It is dark now. What do you see in the sky?'),
             figure: { svg: figNightAsk, alt: q('Trời tối, ngôi nhà sáng đèn, bạn nhỏ chỉ lên trời, có dấu hỏi.', 'A dark sky, a house with a lit window, a child pointing up, a question mark.') },
@@ -288,20 +288,20 @@
             ],
             explain: q('Mặt Trời càng lên cao thì bóng của con càng ngắn.', 'The higher the Sun is, the shorter your shadow gets.') },
           { id: 'p-day-moon', type: 'mcq', kind: 'find-error',
-            prompt: q('Nhìn trời xanh này. Lan nói chỉ đêm có trăng, đúng không?', 'Look at this blue sky. Is Lan right, night only?'),
+            prompt: q('Nhìn trời xanh này. Lan nói chỉ đêm có trăng, đúng không?', 'Look at this blue sky. Lan says the Moon shows only at night. Is Lan right?'),
             figure: { svg: figLanMoon, alt: q('Bầu trời xanh ban ngày có Mặt Trời bên phải và vầng trăng mờ bên trái, bạn nhỏ chỉ lên trời.', 'A blue daytime sky with the Sun on the right and a pale Moon on the left; a child points up.') },
             options: [
               { text: q('Sai rồi', 'No, wrong'), svg: mark('x'), alt: q('Dấu gạch chéo màu xám.', 'A grey cross.'), correct: true, feedback: q('Đúng rồi. Con thấy vầng trăng mờ ngay trên trời xanh kia.', 'Right. You can see the pale Moon right there in the blue sky.') },
               { text: q('Đúng rồi', 'Yes, right'), svg: mark('tick'), alt: q('Dấu tích màu xám.', 'A grey tick.'), feedback: q('Con nhìn khắp bầu trời trong tranh. Ngoài Mặt Trời còn có gì nữa?', 'Look all over the sky in the picture. What else is there besides the Sun?') }
             ],
-            explain: q('Con thấy trăng ban đêm, và cả một số ngày ban ngày.', 'We can see the Moon at night, and on some days too.') }
+            explain: q('Con thấy trăng ban đêm, có hôm thấy cả ban ngày.', 'We can see the Moon at night, and on some days too.') }
         ]
       },
       apply: {
         intro: q('Nhìn bầu trời quanh con.', 'Look at the sky around you.'),
         questions: [
           { id: 'a-bright-sun', type: 'mcq', kind: 'real-world',
-            prompt: q('Con tìm hướng Mặt Trời trên sân. Con giữ mắt thế nào?', 'You check where the Sun is. How keep your eyes safe?'),
+            prompt: q('Con tìm hướng Mặt Trời trên sân. Con giữ mắt thế nào?', 'You check where the Sun is. How do you keep your eyes safe?'),
             figure: { svg: figBrightSun, alt: q('Sân trường nắng sáng, bạn nhỏ đội mũ xanh đứng ngoài sân.', 'A sunny schoolyard; a child in a blue cap stands outside.') },
             options: [
               { text: q('Không nhìn Mặt Trời', 'Look away'), svg: pic('<circle cx="80" cy="66" r="24" fill="' + SKIN + '" stroke="' + LINE + '" stroke-width="3"/><path d="M50,54 Q80,24 110,54 Z" fill="#2563eb"/><path d="M68,72 q6,4 12,0 M86,72 q6,4 12,0" stroke="' + INK + '" stroke-width="3" fill="none"/>'), alt: q('Bạn nhỏ đội mũ, nhìn xuống.', 'A child in a cap looking down.'), correct: true, feedback: q('Đúng rồi. Con nhìn bóng dưới đất để đoán hướng nắng nhé.', 'Right. Look at shadows on the ground to tell where the Sun is.') },
@@ -309,7 +309,7 @@
             ],
             explain: q('Không nhìn thẳng vào Mặt Trời để bảo vệ đôi mắt con.', 'Do not look straight at the Sun, to keep your eyes safe.') },
           { id: 'a-school-shadow', type: 'mcq', kind: 'real-world',
-            prompt: q('Sáng sớm nắng thấp. Bóng con trên sân trường thế nào?', 'Early morning, low sun. How is your schoolyard shadow?'),
+            prompt: q('Sáng sớm nắng thấp. Bóng con trên sân trường thế nào?', 'Early morning, low sun. What is your shadow like in the schoolyard?'),
             figure: { svg: figSchool, alt: q('Buổi sáng sớm, Mặt Trời thấp bên phải. Bạn nhỏ đeo cặp đi tới cổng trường, có vòng nét đứt dưới đất bên trái.', 'Early morning: the Sun is low on the right. A child with a school bag walks to the gate; a dashed outline on the ground to the left.') },
             options: [
               { text: q('Bóng dài', 'Long shadow'), svg: pic(mini(8, { who: 'child', sun: false })), alt: q('Bóng bạn nhỏ trải dài trên đường.', 'The child’s shadow stretches along the road.'), correct: true, feedback: q('Đúng rồi. Nắng sáng còn thấp nên bóng con đổ dài.', 'Right. The morning Sun is low, so your shadow stretches long.') },

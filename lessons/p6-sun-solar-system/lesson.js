@@ -283,7 +283,7 @@
             options: [
               { text: q('Hoả tinh', 'Mars'), correct: true, feedback: q('Đúng rồi. Con đã xem cả số và đơn vị.', 'Right. You looked at both the numbers and the units.') },
               { text: q('Thuỷ tinh', 'Mercury'), feedback: q('59 gì? Con đổi ra giờ rồi so lại.', '59 of what? Change it to hours and compare.') },
-              { text: q('Kim tinh', 'Venus'), feedback: q('Số 243 gần 24, nhưng đơn vị ở đó là gì?', 'The digits look like 24, but what is the unit?') },
+              { text: q('Kim tinh', 'Venus'), feedback: q('Số 243 trông hơi giống 24, nhưng đơn vị ở đó là gì?', 'The digits look like 24, but what is the unit?') },
               { text: q('Cả ba như nhau', 'All three alike'), feedback: q('Con xếp ba khoảng thời gian từ ngắn đến dài xem.', 'Put the three times in order, shortest first.') }
             ],
             explain: q('24,6 giờ chỉ lâu hơn 24 giờ khoảng 36 phút. Thuỷ tinh và Kim tinh quay rất chậm, tính bằng ngày.', '24.6 hours is only about 36 minutes more than 24 hours. Mercury and Venus spin so slowly that we count in days.')

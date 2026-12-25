@@ -62,7 +62,7 @@
   }
   var STEPS = [
     { id: 'peel', vi: 'Lột màng mỏng của vảy hành', en: 'Peel the thin onion skin' },
-    { id: 'mount', vi: 'Trải màng vào giọt nước', en: 'Lay the skin in a water drop' },
+    { id: 'mount', vi: 'Trải màng vào giọt nước, nhỏ thuốc nhuộm', en: 'Lay the skin in a water drop, add stain' },
     { id: 'cover', vi: 'Đậy lamen', en: 'Put on the coverslip' },
     { id: 'blot', vi: 'Thấm nước thừa', en: 'Soak up the extra water' },
     { id: 'focus', vi: 'Soi bằng kính hiển vi', en: 'Look through the microscope' }

@@ -114,6 +114,7 @@
   function verdict(ids) {
     var s = simulate(ids);
     if (checkOrder(ids).ok) return q('Đúng thứ tự! Tiêu bản còn nguyên và ảnh rõ nét.', 'The order is right! The slide is safe and the picture is sharp.');
+    if (s.cracked) return TROUBLE.crack;   // the picture shows the broken slide, so the text must say so too
     if (s.trouble) return TROUBLE[s.trouble];
     return ids.indexOf('turn-light') === 0
       ? q('Ảnh rõ, nhưng con chỉnh sáng khi chưa có vật kính. Mỗi vật kính cần độ sáng khác nhau, nên chọn kính trước sẽ đỡ phải chỉnh lại.', 'The picture is sharp, but you set the brightness with no objective in place. Each one needs a different brightness, so choosing it first saves setting it again.')

@@ -74,7 +74,7 @@
     molecule([['C', 78, 212], ['O', 132, 212], ['C', 186, 212], ['H', 24, 212], ['H', 78, 166], ['H', 78, 258], ['H', 186, 166], ['H', 186, 258], ['H', 240, 212]], [[0, 1], [1, 2], [3, 0], [4, 0], [5, 0], [6, 2], [7, 2], [2, 8]]) +
     rect(288, 172, 76, 80, '#ffffff', GREY, 8) + [[304, 188], [334, 196], [350, 216], [310, 218], [332, 238], [302, 240]].map(function (p) { return circle(p[0], p[1], 6, '#fdba74', GREY); }).join(''), 284);
 
-  var picFamily = card(rect(10, 12, 184, 200, '#eff6ff', BLUE, 12) + rect(206, 12, 184, 200, '#fff7ed', AMBER, 12) + lab(102, 46, 'Chỉ có C, H', 'Only C and H', BLUE) + lab(298, 46, 'Có thêm O, N', 'Also O, N, Cl', AMBER) +
+  var picFamily = card(rect(10, 12, 184, 200, '#eff6ff', BLUE, 12) + rect(206, 12, 184, 200, '#fff7ed', AMBER, 12) + lab(102, 46, 'Chỉ có C, H', 'Only C and H', BLUE) + lab(298, 46, 'Có O, N, Cl', 'Also O, N, Cl', AMBER) +
     ['CH₄', 'C₂H₄', 'C₆H₆'].map(function (f, i) { return same(102, 104 + 42 * i, f); }).join('') + ['CH₃–Cl', 'C₂H₅–OH', 'CH₃–NH₂'].map(function (f, i) { return same(298, 104 + 42 * i, f); }).join(''), 224);
 
   var picFour = card(['CH₄', 'CH₃–CH₃', 'CH₃–CH₂–CH₃', 'CH₃–CH₂–CH₂–CH₃'].map(function (f, i) {
@@ -170,7 +170,7 @@
               { svg: picOrganic, alt: q('Hữu cơ: gas C₄H₁₀, nến C₂₅H₅₂. Vô cơ: vỏ trứng CaCO₃, khí CO₂ trong nước ngọt.', 'Organic: cooking gas C₄H₁₀, candle wax C₂₅H₅₂. Inorganic: eggshell CaCO₃, CO₂ gas in fizzy drinks.'),
                 text: q('Hợp chất hữu cơ là hợp chất của carbon. Một số ít ngoại lệ được xếp vào vô cơ, như CO, CO₂, muối carbonate.', 'Organic compounds are compounds of carbon. A few exceptions count as inorganic, such as CO, CO₂ and carbonate salts.') },
               { svg: picValence, alt: q('C có bốn gạch nối, N ba gạch, O hai gạch, H một gạch.', 'C has four bonds, N three, O two, H one.'),
-                text: q('Carbon luôn có hoá trị IV. Mỗi gạch nối là một cặp electron góp chung, gọi là liên kết cộng hoá trị.', 'In organic compounds carbon always has valence IV. Each line is a shared pair of electrons, called a covalent bond.') },
+                text: q('Trong chất hữu cơ, carbon luôn có hoá trị IV. Mỗi gạch là một cặp electron góp chung: liên kết cộng hoá trị.', 'In organic compounds carbon always has valence IV. Each line is a shared pair of electrons, called a covalent bond.') },
               { svg: picChains, alt: q('Bốn nguyên tử C nối thành mạch không nhánh, mạch có nhánh và mạch vòng. Hình không vẽ các nguyên tử H.', 'Four C atoms joined as an unbranched chain, a branched chain and a ring. The H atoms are not drawn.'),
                 text: q('Các C nối được với nhau thành mạch không nhánh, có nhánh hoặc vòng. Vì thế có rất nhiều chất hữu cơ.', 'C atoms can join into unbranched chains, branched chains or rings. That is why there are so many organic compounds.') },
               { svg: picIsomers, alt: q('Hai cách nối của C₂H₆O. Cách trên là cồn, chất lỏng. Cách dưới là dimethyl ether, chất khí.', 'Two ways to join C₂H₆O. The upper one is ethanol, a liquid. The lower one is dimethyl ether, a gas.'),
@@ -282,11 +282,11 @@
           {
             id: 'c9oa-p4', type: 'mcq', kind: 'connect',
             figure: { svg: picSalt, alt: q('Bên trái là ion Na⁺ và Cl⁻ của muối ăn. Bên phải là phân tử CH₃Cl, chỗ nối giữa C và Cl để dấu hỏi.', 'Left: the ions Na⁺ and Cl⁻ of table salt. Right: a CH₃Cl molecule with a question mark between C and Cl.') },
-            prompt: q('Trong muối ăn, chlorine nhận hẳn một electron của kim loại natri. Còn trong CH₃Cl, chlorine liên kết với carbon thế nào?', 'In table salt, chlorine takes one electron completely from the metal sodium. How is chlorine bonded to carbon in CH₃Cl?'),
+            prompt: q('Trong muối ăn, chlorine nhận hẳn một electron của kim loại sodium. Còn trong CH₃Cl, chlorine liên kết với carbon thế nào?', 'In table salt, chlorine takes one electron completely from the metal sodium. How is chlorine bonded to carbon in CH₃Cl?'),
             options: [
               { text: q('Hai bên góp chung một cặp electron', 'The two share one pair of electrons'), correct: true, feedback: q('C và Cl đều là phi kim, và chlorine ở đây có hoá trị I.', 'C and Cl are both non-metals, and chlorine has valence I here.') },
               { text: q('Hai bên góp chung hai cặp electron', 'The two share two pairs of electrons'), feedback: q('Khi đó C có ba gạch với H và hai gạch với Cl. Con đếm xem có quá không.', 'Then C would have three lines to H and two to Cl. Count whether that is too many.') },
-              { text: q('Chlorine lấy hẳn một electron của carbon', 'Chlorine takes one electron from carbon'), feedback: q('Natri là kim loại nên dễ nhường electron. Con xem carbon là kim loại hay phi kim.', 'Sodium is a metal, so it gives up an electron easily. Is carbon a metal or a non-metal?') },
+              { text: q('Chlorine lấy hẳn một electron của carbon', 'Chlorine takes one electron from carbon'), feedback: q('Sodium là kim loại nên dễ nhường electron. Con xem carbon là kim loại hay phi kim.', 'Sodium is a metal, so it gives up an electron easily. Is carbon a metal or a non-metal?') },
               { text: q('Carbon lấy hẳn một electron của chlorine', 'Carbon takes one electron from chlorine'), feedback: q('Chlorine rất khó nhường electron. Hai phi kim gặp nhau thì thường làm cách khác.', 'Chlorine hardly ever gives up an electron. Two non-metals usually do something else.') }
             ],
             explain: q('Chất hữu cơ chủ yếu gồm phi kim như C, H, O, N, Cl, nên liên kết trong phân tử chủ yếu là liên kết cộng hoá trị.', 'Organic compounds are mostly made of non-metals such as C, H, O, N, Cl, so the bonds in their molecules are mainly covalent.')

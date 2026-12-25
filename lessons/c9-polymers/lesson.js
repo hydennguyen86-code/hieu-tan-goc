@@ -107,7 +107,7 @@
 
   var picPVC = card(joined(3, 72, 'Cl'), 136);
   function tube(x, fill, inner) { return path('M' + (x - 30) + ',24 V124 A30,30 0 0 0 ' + (x + 30) + ',124 V24', '#ffffff') + '<path d="M' + (x - 28) + ',66 V124 A28,28 0 0 0 ' + (x + 28) + ',124 V66 Z" fill="' + fill + '"/>' + (inner || ''); }
-  var picBromine = card(tube(100, '#f1f5f9', [[92, 134], [108, 112], [94, 92]].map(function (p) { return round(p[0], p[1], 6, '#ffffff', '#64748b'); }).join('')) + tube(300, '#f59e0b', [[288, 132], [306, 138], [314, 122]].map(function (p) { return round(p[0], p[1], 8, '#ffffff', '#0369a1'); }).join('')) + same(352, 104, '?', RED, 34) + lab(100, 190, 'Có ethylene', 'With ethylene', '#0f766e') + lab(300, 190, 'Có hạt PE', 'With PE pellets', SKY), 226);
+  var picBromine = card(tube(100, '#f1f5f9', [[92, 134], [108, 112], [94, 92]].map(function (p) { return round(p[0], p[1], 6, '#ffffff', '#64748b'); }).join('')) + tube(300, '#f59e0b', [[288, 132], [306, 138], [314, 122]].map(function (p) { return round(p[0], p[1], 8, '#ffffff', '#0369a1'); }).join('')) + same(352, 104, '?', RED, 34) + lab(100, 190, 'Có ethylene', 'With ethylene', '#0f766e') + lab(300, 190, 'Vừa thả PE', 'PE just added', SKY), 226);
 
   var picSummary = card(box(10, 12, 380, 278, '#f0fdfa', '#0f766e') + lab(200, 44, 'Monomer nối thành polymer', 'Monomers join into a polymer', '#0f766e') + joined(3, 138, 'H') + same(200, 224, '(–CH₂–CH₂–)ₙ', INK, 24) + lab(200, 256, 'n là số mắt xích', 'n counts the units', AMBER) +
     box(10, 300, 380, 188, '#faf5ff', VIOLET) + lab(200, 332, 'Bốn vật liệu', 'Four materials', VIOLET) + lab(104, 384, 'Chất dẻo', 'Plastics', SKY) + lab(296, 384, 'Tơ', 'Fibres', VIOLET) + lab(104, 446, 'Cao su', 'Rubber', RED) + lab(296, 446, 'Composite', 'Composites', AMBER) +
@@ -300,7 +300,7 @@
           },
           {
             id: 'c9po-p5', type: 'mcq', kind: 'connect',
-            figure: { svg: picBromine, alt: q('Ống có ethylene đã mất màu. Ống có hạt PE còn màu cam, bên cạnh là dấu hỏi.', 'The tube with ethylene has lost its colour. The tube with PE pellets is still orange, with a question mark beside it.') },
+            figure: { svg: picBromine, alt: q('Ống có ethylene đã mất màu. Ống kia vừa cho hạt PE vào nước bromine, chưa biết kết quả, bên cạnh là dấu hỏi.', 'The tube with ethylene has lost its colour. PE pellets have just gone into the bromine water in the other tube; the result is not known yet, so there is a question mark.') },
             prompt: q('Ở bài Alkene, ethylene làm mất màu nước bromine. Cô lắc vài hạt nhựa PE sạch với nước bromine trong phòng thí nghiệm. Màu có mất nhanh như thế không?', 'In the lesson on alkenes, ethylene takes the colour out of bromine water. In the lab a teacher shakes clean PE pellets with bromine water. Does the colour go just as fast?'),
             options: [
               { id: 'a', correct: true, text: q('Không, vì mạch PE không còn nối đôi', 'No, as the PE chain has no double bonds left'), feedback: q('Nối đôi đã mở ra để nối các phân tử với nhau.', 'The double bonds have opened to join the molecules.') },

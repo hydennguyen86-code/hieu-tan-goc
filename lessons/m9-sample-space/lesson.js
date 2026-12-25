@@ -182,7 +182,7 @@
               { svg: picFormula, alt: q('P(A) bằng n(A) chia n(Ω), luôn từ 0 đến 1.', 'P(A) equals n(A) over n(Ω), always from 0 to 1.'),
                 text: q('Sáu bộ dễ lấy như nhau nên chỉ cần chia số bộ thuận lợi cho tổng số bộ, P(A) = 4/6.', 'All six outfits are equally likely, so divide the favourable ones by the total, P(A) = 4/6.') },
               { svg: picSpinner, alt: q('Đĩa quay có phần A bằng một phần tư, phần B bằng ba phần tư.', 'A spinner with A one quarter and B three quarters.'),
-                text: q('Đĩa có hai phần A, B nhưng P(A) không phải 1/2. Phần B rộng gấp ba nên kim dừng ở đó nhiều hơn.', 'The spinner has two parts, yet P(A) is not 1/2. Part B is three times as wide, so it wins more often.') }
+                text: q('Đĩa có hai phần A, B nhưng P(A) không phải 1/2. Phần B rộng gấp ba nên kim dừng ở đó nhiều hơn.', 'The spinner has two parts, yet P(A) is not 1/2. Part B is three times as wide, so the pointer stops there more often.') }
             ]
           },
           {

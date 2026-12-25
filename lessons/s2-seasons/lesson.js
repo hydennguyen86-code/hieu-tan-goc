@@ -216,10 +216,10 @@
             { text: q('Mùa khô: ít mưa, nắng nhiều.', 'Dry season: little rain, lots of sun.'), svg: chainDry, alt: q('Nắng to, đất khô, cây dừa, bạn nhỏ mặc áo thun.', 'Strong sun, dry ground, a coconut palm, a child in a T-shirt.') }
           ] },
           { type: 'check', question: {
-            id: 'w-south', type: 'mcq', prompt: q('Nhìn hai hình mưa và nắng khô, miền Nam có hai mùa nào?', 'From the rain and dry sun pictures, which seasons are in the South?'),
+            id: 'w-south', type: 'mcq', prompt: q('Nhìn hai hình bên bản đồ, miền Nam có những mùa nào?', 'Look at the two pictures by the map. Which seasons does the South have?'),
             figure: { svg: figSouthQ, alt: q('Bản đồ tô cam miền Nam và hai hình: mây mưa trên cây dừa, nắng to trên đất khô.', 'Map with the South in orange and two scenes: rain clouds over a palm, strong sun over dry ground.') },
             options: [
-              { text: q('Xuân, hạ, thu và đông', 'Four northern seasons'), svg: picNorth4, alt: q('Bốn hình: hoa, Mặt Trời, lá vàng, mũ len.', 'Four pictures: a flower, the Sun, a yellow leaf, a wool hat.'), feedback: q('Đó là bốn mùa ở miền Bắc. Con nhìn lại hai bức tranh của miền Nam xem có mấy mùa?', 'Those four are in the North. Look again at the two pictures for the South.') },
+              { text: q('Xuân, hạ, thu và đông', 'Spring, summer, autumn, winter'), svg: picNorth4, alt: q('Bốn hình: hoa, Mặt Trời, lá vàng, mũ len.', 'Four pictures: a flower, the Sun, a yellow leaf, a wool hat.'), feedback: q('Đó là bốn mùa ở miền Bắc. Con nhìn lại hai bức tranh của miền Nam xem có mấy mùa?', 'Those four are in the North. Look again at the two pictures for the South.') },
               { text: q('Mùa mưa và mùa khô', 'Rainy and dry seasons'), svg: picSouth2, alt: q('Đám mây mưa và Mặt Trời.', 'A rain cloud and the Sun.'), correct: true, feedback: q('Đúng rồi. Miền Nam có mùa mưa và mùa khô.', 'Right. Southern Viet Nam has a rainy season and a dry season.') },
               { text: q('Chỉ có một mùa nóng', 'Only one hot season'), svg: picOneSun, alt: q('Chỉ một Mặt Trời.', 'Just one Sun.'), feedback: q('Trời miền Nam ấm quanh năm, nhưng con nhìn hình bên trái xem còn có thời tiết gì nữa?', 'The South is warm all year, yet look at the left picture: what else happens?') }
             ],

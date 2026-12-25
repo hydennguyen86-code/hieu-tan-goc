@@ -640,8 +640,6 @@ D['b6-protists-fungi'] = async function (page) {
   await waitAll(page, 'b6-protists-fungi', ['classify-one', 'classify-both']);
 };
 
-module.exports = D;
-
 D['c6-materials'] = async function (page) {
   const role = (r) => tap(page, '[data-role="' + r + '"]');
   await role('item-window');
@@ -693,8 +691,6 @@ D['c6-separation'] = async function (page) {
   await waitAll(page, 'c6-separation', ['solve-two', 'solve-all-three']);
 };
 
-module.exports = D;
-
 D['m6-chance'] = async function (page) {
   // tab 1: predict, toss, count the heads on screen, choose heads / 10; two right rounds in a row
   for (let i = 0; i < 25 && !(await checked(page, 'toss-10')); i++) {
@@ -723,8 +719,6 @@ D['m6-chance'] = async function (page) {
   }
   await waitAll(page, 'm6-chance', ['toss-10', 'toss-100']);
 };
-
-module.exports = D;
 
 D['m6-fraction-ops'] = async function (page) {
   // two sums right on the first try in tabs 1 and 2; in tab 3 one "find a part" story and one "find the whole" story
@@ -771,8 +765,6 @@ D['b6-lab-microbes'] = async function (page) {
   await waitAll(page, 'b6-lab-microbes', ['b6lm-t1', 'b6lm-t2', 'b6lm-t3']);
 };
 
-module.exports = D;
-
 D['p6-star-north'] = async function (page) {
   // part 1: two cities right at the first guess (21 degrees = 2 fists, 38 degrees = 4 fists)
   await tap(page, '[data-pred-fists="2"]');
@@ -815,8 +807,6 @@ D['b6-lab-cells'] = async function (page) {
   await waitAll(page, 'b6-lab-cells', ['b6lc-t1', 'b6lc-t2', 'b6lc-t3']);
 };
 
-module.exports = D;
-
 D['b6-plants'] = async function (page) {
   const go = async (sample, clue, group) => {
     await tap(page, '[data-role="pick-' + sample + '"]');
@@ -853,8 +843,6 @@ D['b6-biodiversity'] = async function (page) {
   for (const [id, more, why] of pairs) for (const role of ['case-' + id, 'more-' + more, 'why-' + why]) await tap(page, '[data-role="' + role + '"]');
   await waitAll(page, 'b6-biodiversity', ['compare-both', 'spot-water-role']);
 };
-
-module.exports = D;
 
 D['p6-weight-gravity'] = async function (page) {
   const guess = async (item, i) => {

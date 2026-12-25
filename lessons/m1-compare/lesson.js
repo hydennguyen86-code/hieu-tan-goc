@@ -310,7 +310,7 @@
               { text: q('Sai rồi', 'That is wrong'), svg: markPic('6 > 8', false), alt: q('6 > 8 và dấu gạch chéo bên cạnh.', '6 > 8 with a cross beside it.'), correct: true, feedback: q('Đúng rồi. 6 bé hơn 8 nên phải viết 6 < 8.', 'Yes. 6 is less than 8, so write 6 < 8.') },
               { text: q('Đúng rồi', 'That is right'), svg: markPic('6 > 8', true), alt: q('6 > 8 và dấu tích bên cạnh.', '6 > 8 with a tick beside it.'), feedback: q('Con đếm chấm bên trái rồi bên phải, xem lại chiều dấu nhé.', 'Count the dots on the left and right, then check the sign.') }
             ],
-            explain: q('Đổi chỗ hai số thì phải đổi dấu.', 'Swap the two numbers and you must turn the sign round.') },
+            explain: q('6 bé hơn 8 nên dấu mở về phía số 8: 6 < 8.', '6 is less than 8, so the sign opens towards the 8: 6 < 8.') },
           { id: 'p-plus-one', type: 'mcq', kind: 'what-if',
             prompt: q('Thêm 1 kẹo vào hàng trên thì sao?', 'What if we add 1 sweet to the top row?'),
             figure: { svg: figPlusOne, alt: q('Bốn kẹo trên, bốn kẹo dưới, nối vừa đủ. Một cái kẹo nữa sắp thêm vào hàng trên.', 'Four sweets on top, four below, all paired. One more sweet is about to join the top row.') },

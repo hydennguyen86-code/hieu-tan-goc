@@ -159,7 +159,7 @@
       hook: {
         scenario: q('Có 38 que tính, thêm 24 que nữa.', 'There are 38 sticks, and 24 more.'),
         figure: { svg: figHook, alt: q('3 bó mười que và 8 que rời, cộng 2 bó mười que và 4 que rời.', '3 bundles of ten and 8 sticks, plus 2 bundles of ten and 4 sticks.') },
-        prompt: q('Có tất cả mấy que tính?', 'How many sticks are there altogether?'),
+        prompt: q('Có tất cả bao nhiêu que tính?', 'How many sticks are there altogether?'),
         options: [
           { text: q('52 que', '52 sticks'), svg: numCard(52), alt: q('Số 52.', 'The number 52.') },
           { text: q('62 que', '62 sticks'), svg: numCard(62), alt: q('Số 62.', 'The number 62.') }
@@ -182,14 +182,14 @@
             { text: q('46 là 4 chục và 6 đơn vị.', '46 is 4 tens and 6 ones.'), svg: chain46, alt: q('Bảng chục và đơn vị: 4 thanh chục và 6 khối đơn vị.', 'A tens and ones mat: 4 rods of ten and 6 single cubes.') },
             { text: q('Đặt tính: đơn vị thẳng cột đơn vị.', 'Line up ones under ones.'), svg: chainAlign, alt: q('Phép tính cột 46 + 7. Số 7 nằm thẳng dưới số 6, trong cột đơn vị.', 'The column sum 46 + 7. The 7 sits under the 6, in the ones column.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('Tính 46 + 7 thì viết 7 dưới số 6, thẳng cột đơn vị.', 'For 46 + 7, write the 7 under the 6, in the ones column.') },
+          { type: 'callout', kind: 'myth', text: q('Tính 46 + 7, đừng viết 7 dưới số 4. Viết 7 dưới số 6, thẳng cột đơn vị.', 'For 46 + 7, don\'t write 7 under the 4. Write it under the 6, in the ones column.') },
           { type: 'chain', title: q('Cộng có nhớ', 'Adding with a carry'), items: [
             { text: q('38 + 24: có 8 + 4 = 12 khối.', '38 + 24: 8 + 4 = 12 cubes.'), svg: chainCarry1, alt: q('5 thanh chục và 12 khối đơn vị, của hai số 38 và 24.', '5 rods and 12 cubes, from 38 and 24.') },
             { text: q('Đổi 10 khối lấy 1 thanh.', 'Swap 10 cubes for 1 rod.'), svg: chainCarry2, alt: q('10 khối mờ xếp hai hàng năm được khoanh lại, đổi thành một thanh chục mới màu xanh lá. Còn 2 khối.', '10 faded cubes in two rows of five are circled and swapped for a new green rod. 2 cubes are left.') },
             { text: q('Viết 2, nhớ 1. Được 62.', 'Write 2, carry 1. It makes 62.'), svg: chainCarry3, alt: q('Phép tính cột 38 + 24 = 62, có số nhớ 1 nhỏ trên hàng chục.', 'The column sum 38 + 24 = 62, with a small carried 1 over the tens.') }
           ] },
           { type: 'check', question: {
-            id: 'w-carry', type: 'mcq', prompt: q('47 + 36 bằng mấy?', 'What is 47 + 36?'),
+            id: 'w-carry', type: 'mcq', prompt: q('47 + 36 bằng bao nhiêu?', 'What is 47 + 36?'),
             figure: { svg: fig4736, alt: q('7 thanh chục và 13 khối đơn vị, của hai số 47 và 36.', '7 rods and 13 cubes, from 47 and 36.') },
             options: [
               { text: q('83', '83'), svg: numCard(83), alt: q('Số 83.', 'The number 83.'), correct: true, feedback: q('Đúng rồi. 7 + 6 = 13 viết 3 nhớ 1, 4 + 3 thêm 1 là 8.', 'Correct. 7 + 6 = 13: write 3, carry 1; 4 + 3 plus 1 is 8.') },
@@ -203,7 +203,7 @@
             { text: q('Đổi 1 thanh lấy 10 khối.', 'Swap 1 rod for 10 cubes.'), svg: chainBorrow2, alt: q('Còn 4 thanh chục và 12 khối đơn vị.', 'Now 4 rods and 12 cubes.') },
             { text: q('Bớt 7 khối và 1 thanh, còn 35.', 'Take 7 cubes and 1 rod: 35 left.'), svg: chainBorrow3, alt: q('Gạch 7 khối và 1 thanh. Còn 3 thanh và 5 khối. 52 − 17 = 35.', '7 cubes and 1 rod crossed out. 3 rods and 5 cubes are left. 52 − 17 = 35.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('Gặp 52 − 17, vì 2 không đủ bớt 7 nên con đổi 1 chục lấy 10 đơn vị.', 'For 52 − 17, 2 is too small for 7, so break 1 ten into 10 ones.') },
+          { type: 'callout', kind: 'myth', text: q('52 − 17 không bằng 45. Đừng lấy 7 − 2. Hãy đổi 1 chục lấy 10 đơn vị.', '52 − 17 is not 45. Don\'t do 7 − 2. Break 1 ten into 10 ones.') },
           { type: 'check', question: {
             id: 'w-borrow', type: 'mcq', prompt: q('64 − 27 bằng mấy?', 'What is 64 − 27?'),
             figure: { svg: fig6427, alt: q('6 thanh chục và 4 khối đơn vị. 64 − 27 = ?', '6 rods and 4 cubes. 64 − 27 = ?') },
@@ -257,7 +257,7 @@
             ],
             explain: q('Đơn vị thẳng cột đơn vị, chục thẳng cột chục.', 'Ones under ones, tens under tens.') },
           { id: 'p-sub', type: 'mcq', kind: 'connect',
-            prompt: q('72 − 36 bằng mấy?', 'What is 72 − 36?'),
+            prompt: q('72 − 36 bằng bao nhiêu?', 'What is 72 − 36?'),
             figure: { svg: fig7236, alt: q('7 thanh chục và 2 khối đơn vị. 72 − 36 = ?', '7 rods and 2 cubes. 72 − 36 = ?') },
             options: [
               { text: q('36', '36'), svg: numCard(36), alt: q('Số 36.', 'The number 36.'), correct: true, feedback: q('Đúng rồi. Đổi 1 chục: 12 − 6 = 6, còn 6 chục trừ 3 chục là 3 chục.', 'Correct. Break a ten: 12 − 6 = 6; 6 tens minus 3 tens is 3 tens.') },
@@ -271,7 +271,7 @@
         intro: q('Cộng, trừ có nhớ quanh em.', 'Regrouping around us.'),
         questions: [
           { id: 'a-pages', type: 'mcq', kind: 'real-world',
-            prompt: q('Quyển truyện có 45 trang. Bin đã đọc 28 trang. Còn mấy trang chưa đọc?', 'A storybook has 45 pages. Bin has read 28. How many pages are left?'),
+            prompt: q('Quyển truyện có 45 trang. Bin đã đọc 28 trang. Còn bao nhiêu trang chưa đọc?', 'A storybook has 45 pages. Bin has read 28. How many pages are left?'),
             figure: { svg: figBook, alt: q('Quyển truyện ghi 45 trang, đã đọc 28 trang. Hỏi còn mấy trang.', 'A book of 45 pages, 28 already read. How many are left?') },
             options: [
               { text: q('17 trang', '17 pages'), svg: numCard(17), alt: q('Số 17.', 'The number 17.'), correct: true, feedback: q('Đúng rồi. Đổi 1 chục: 15 − 8 = 7, 3 − 2 = 1. Thử lại: 17 + 28 = 45.', 'Correct. Break a ten: 15 − 8 = 7, 3 − 2 = 1. Check: 17 + 28 = 45.') },
@@ -280,7 +280,7 @@
             ],
             explain: q('Còn lại thì làm phép trừ. Thử lại bằng phép cộng.', 'What is left: subtract. Check with an addition.') },
           { id: 'a-notebooks', type: 'mcq', kind: 'real-world',
-            prompt: q('Lớp 2A góp 36 quyển vở, lớp 2B góp 27 quyển. Tất cả mấy quyển?', 'Class 2A gives 36 notebooks and class 2B gives 27. How many altogether?'),
+            prompt: q('Lớp 2A góp 36 quyển vở, lớp 2B góp 27 quyển. Tất cả bao nhiêu quyển?', 'Class 2A gives 36 notebooks and class 2B gives 27. How many altogether?'),
             figure: { svg: figNotebooks, alt: q('Lớp 2A: 3 thanh chục và 6 khối. Lớp 2B: 2 thanh chục và 7 khối.', 'Class 2A: 3 rods and 6 cubes. Class 2B: 2 rods and 7 cubes.') },
             options: [
               { text: q('63 quyển', '63 notebooks'), svg: numCard(63), alt: q('Số 63.', 'The number 63.'), correct: true, feedback: q('Đúng rồi. 6 + 7 = 13 viết 3 nhớ 1, 3 + 2 thêm 1 là 6.', 'Correct. 6 + 7 = 13: write 3, carry 1; 3 + 2 plus 1 is 6.') },

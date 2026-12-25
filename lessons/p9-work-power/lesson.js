@@ -159,7 +159,7 @@
                 text: q('Jun đo công, oát đo công suất. Máy bơm, xe máy còn hay ghi mã lực, viết tắt là HP.', 'Joules measure work, watts measure power. Pumps and motorbikes are often marked in horsepower, HP.') }
             ]
           },
-          { type: 'callout', kind: 'tip', text: q('Đèn, bếp cũng có công suất, đó là số jun điện năng chuyển hoá mỗi giây. Điều hoà hay ghi BTU/h, 1 BTU/h khoảng 0,293 W.', 'Lamps and hobs have power too: the joules of electrical energy converted each second. Air conditioners use BTU/h; 1 BTU/h is about 0.293 W.') },
+          { type: 'callout', kind: 'tip', text: q('Đèn, bếp có công suất điện. Số BTU/h trên điều hoà là công suất làm lạnh, không phải công suất điện. 1 BTU/h khoảng 0,293 W.', 'Lamps and hobs have electrical power. The BTU/h on an air conditioner is its cooling power, not its electrical power. 1 BTU/h is about 0.293 W.') },
           { type: 'callout', kind: 'myth', text: q('“Công suất lớn thì sinh nhiều công.” Chưa chắc. Máy mạnh chỉ chạy một giây có thể làm ít công hơn máy yếu chạy cả giờ.', '“More power means more work.” Not always. A strong machine running for one second may do less work than a weak one running for an hour.') },
           { type: 'callout', kind: 'model', text: q('Bài này coi lực không đổi và vật được nâng đều, nên lực nâng bằng trọng lượng. Vật 1 kg nặng khoảng 10 N.', 'Here forces stay the same and loads rise steadily, so the lifting force equals the weight. A mass of 1 kg weighs about 10 N.') }
         ]
