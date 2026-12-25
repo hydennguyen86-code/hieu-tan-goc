@@ -1,95 +1,157 @@
+/* Lesson: b9-translation-mutation — Dịch mã, từ gene đến tính trạng, đột biến gene (KHTN 9, Bài 40–41). */
+/* Nâng cấp v2. Nguồn đã đối chiếu, đọc ngày 2026-12-25 (chỗ nào chỉ đọc trích đoạn tìm kiếm thì ghi rõ):
+ * - Cà chua giàu GABA: Nonaka và cộng sự, Scientific Reports 7 (2017), "Efficient increase of GABA content in tomato fruits by targeted mutagenesis",
+ *   https://pmc.ncbi.nlm.nih.gov/articles/PMC5539196/ (trích đoạn: đặt codon kết thúc ngay trước đoạn tự kìm hãm của enzyme GAD, GABA tăng 7–15 lần);
+ *   Scientific American, "CRISPR-Edited Tomatoes Are Supposed to Help You Chill Out", https://www.scientificamerican.com/article/crispr-edited-tomatoes-are-supposed-to-help-you-chill-out/
+ *   (quả bán ở Nhật: khoảng 4–5 lần; bằng chứng về lợi ích sức khoẻ còn yếu). Sách học ghi 5–6 lần. Bài chỉ nói "gấp vài lần" và không hứa tốt cho sức khoẻ.
+ * - Hồng cầu hình liềm: ClinVar (NCBI), HBB c.20A>T, GAG > GTG, Glu > Val, https://www.ncbi.nlm.nih.gov/clinvar/variation/15333/ (trích đoạn);
+ *   MedlinePlus Genetics (NIH), "Sickle cell disease", https://medlineplus.gov/genetics/condition/sickle-cell-disease/ (bệnh lặn, cần hai bản gene đổi; người mang một bản thường
+ *   không có triệu chứng); CDC, "What Is Sickle Cell Trait?", https://www.cdc.gov/sickle-cell/sickle-cell-trait/ (trích đoạn). Sách học ghi chung "người mang allele đột biến bị mắc bệnh".
+ * - Đa số đột biến không gây ảnh hưởng hoặc có hại, đột biến có lợi hiếm: UC Berkeley, Understanding Evolution, "The effects of mutations",
+ *   https://evolution.berkeley.edu/dna-and-mutations/the-effects-of-mutations/ . Sách học ghi "đa số là lặn và có hại".
+ * - UUU ứng với Phe, năm 1961: American Chemical Society, "Deciphering the Genetic Code", https://www.acs.org/education/whatischemistry/landmarks/geneticcode.html (trích đoạn).
+ * - Đổi Cys thành Ala ngay trên tRNA: Chapeville và cộng sự, PNAS 48 (1962) 1086–1092, "On the role of soluble ribonucleic acid in coding for amino acids" (trích đoạn).
+ * - Lúa VND95-20 là giống đột biến, chịu mặn: IAEA (2007), https://www.iaea.org/node/95115 (trích đoạn). Lúa CM5 chịu mặn: theo sách học, chưa tìm được nguồn thứ hai.
+ * - Đột biến do chiếu xạ là ngẫu nhiên, phải chọn lọc: IAEA, "Mutation induction", https://www.iaea.org/node/13246 (trích đoạn).
+ * - Cẩm tú cầu: UMass Extension, "Hydrangeas: color and fertilizing", https://www.umass.edu/agriculture-food-environment/home-lawn-garden/fact-sheets/growing-tips-hydrangeas-color-fertilizing (trích đoạn).
+ * - Aflatoxin làm hỏng DNA, mốc ăn sâu vào trong, bỏ hạt mốc: WHO, "Mycotoxins", https://www.who.int/news-room/fact-sheets/detail/mycotoxins . Rang chỉ giảm một phần:
+ *   https://agris.fao.org/search/en/records/647369b908fd68d546063239 (trích đoạn).
+ * - Tránh nắng 10–16 giờ, mũ rộng vành, bóng râm: WHO, "Ultraviolet radiation", https://www.who.int/news-room/fact-sheets/detail/ultraviolet-radiation (trích đoạn). */
 (function (root) {
   'use strict';
-  var KL = root.KL;
-  var S = KL.svg;
-
+  var KL = root.KL, S = KL.svg, card = S.card;
+  var INK = '#0f172a', RED = '#b91c1c', GREEN = '#166534', BLUE = '#1e3a8a', AMBER = '#92400e', LINE = '#334155';
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  function tile(inner) {
-    return '<svg viewBox="0 0 340 190" xmlns="http://www.w3.org/2000/svg"><rect width="340" height="190" rx="16" fill="#f8fafc"/>' + inner + '</svg>';
+  function lab(x, y, vi, en, fill, anchor) { return S.t(x, y, vi, en, { size: 22, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor) { return lab(x, y, s, s, fill, anchor); }
+
+  /* One codon: a box 70 wide with up to three letters, 21 apart. hot: places (0, 1, 2) of changed letters, marked by a bar under the letter. */
+  function codon(x, y, letters, fill, hot) {
+    var w = letters.length === 3 ? 70 : 21 * letters.length + 7;
+    var s = '<rect class="codon" data-c="' + letters + '" x="' + x + '" y="' + y + '" width="' + w + '" height="40" rx="8" fill="' + (fill || '#dbeafe') + '" stroke="' + (hot ? RED : LINE) + '" stroke-width="' + (hot ? 3.5 : 2) + '"/>';
+    letters.split('').forEach(function (c, i) {
+      s += same(x + 14 + 21 * i, y + 26, c);
+      if (hot && hot.indexOf(i) >= 0) s += '<path d="M' + (x + 7 + 21 * i) + ',' + (y + 34) + ' h14" stroke="' + RED + '" stroke-width="4"/>';
+    });
+    return s;
   }
+  function strip(x, y, list, fill) { return list.map(function (c, i) { return codon(x + 76 * i, y, c, fill); }).join(''); }
+  /* One amino acid: a round bead with its short name. */
+  function bead(x, y, name, fill) { return '<rect class="bead" data-a="' + name + '" x="' + x + '" y="' + y + '" width="70" height="36" rx="18" fill="' + (fill || '#fde68a') + '" stroke="' + AMBER + '" stroke-width="2"/>' + same(x + 35, y + 26, name); }
+  function octagon(cx, cy, r) {
+    var p = [];
+    for (var i = 0; i < 8; i++) { var a = Math.PI / 8 + i * Math.PI / 4; p.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); }
+    return '<polygon class="stop" points="' + p.join(' ') + '" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/><path d="M' + (cx - r * 0.5) + ',' + cy + ' h' + r + '" stroke="#ffffff" stroke-width="5"/>';
+  }
+  function link(x1, x2, y) { return '<path d="M' + x1 + ',' + y + ' H' + x2 + '" stroke="' + AMBER + '" stroke-width="5"/>'; }
 
-  var figHook = S.card(
-    '<rect x="16" y="22" width="174" height="176" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
-    S.t(103, 62, 'Cà chua thường', 'Regular tomato', { size: 19, weight: 700, fill: '#991b1b' }) +
-    S.t(103, 126, 'Hàm lượng GABA 1×', 'GABA level 1×', { size: 19, fill: '#b91c1c' }) +
-    '<rect x="210" y="22" width="174" height="176" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>' +
-    S.t(297, 62, 'Cà chua đột biến', 'Mutant tomato', { size: 19, weight: 700, fill: '#166534' }) +
-    S.t(297, 126, 'Giàu GABA gấp 5–6×', '5–6× higher GABA', { size: 19, fill: '#15803d' }),
-    220
-  );
+  function tomato(cx, cy, r) {
+    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + r * 1.12 + '" ry="' + r + '" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/><path d="M' + cx + ',' + (cy - r + 4) + ' l-22,-4 l14,12 l-6,14 l14,-12 l14,12 l-6,-14 l14,-12 z" fill="#16a34a" stroke="#14532d" stroke-width="2"/><path d="M' + cx + ',' + (cy - r + 2) + ' v-14" stroke="#14532d" stroke-width="5"/>';
+  }
+  /* An enzyme with, or without, its tail. */
+  function enzyme(cx, cy, tail) {
+    return (tail ? '<path class="tail" d="M' + (cx + 24) + ',' + cy + ' q10,-18 20,0 q10,18 20,0" fill="none" stroke="#ea580c" stroke-width="9" stroke-linecap="round"/>' : '') +
+      '<path d="M' + (cx - 34) + ',' + (cy - 12) + ' q14,-26 42,-14 q28,8 18,30 q-12,24 -40,16 q-32,-6 -20,-32 z" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="3"/>';
+  }
+  var figHook = card(tomato(92, 72, 42) + S.arrow(92, 158, 92, 128) + enzyme(84, 192, true) + '<path d="M200,24 V226" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7 6"/>' +
+    tomato(308, 72, 42) + S.arrow(308, 158, 308, 128) + enzyme(308, 192, false) + '<circle cx="372" cy="100" r="19" fill="#ffffff" stroke="' + RED + '" stroke-width="3"/>' + same(372, 108, '?', RED) +
+    lab(100, 256, 'cây thường', 'usual plant') + lab(304, 256, 'cây đột biến', 'mutant plant', RED), 288);
 
-  var figCodon = tile(
-    '<rect x="14" y="20" width="312" height="150" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>' +
-    S.t(170, 56, 'Mã bộ ba (Codon)', 'Triplet code (Codon)', { size: 20, weight: 700, fill: '#0c4a6e' }) +
-    S.t(170, 102, '4³ = 64 codon · 20 amino acid', '4³ = 64 codons · 20 amino acids', { size: 19, fill: '#0369a1' }) +
-    S.t(170, 142, '61 mã hoá · 3 kết thúc', '61 coding · 3 stop', { size: 19, fill: '#334155' })
-  );
+  /* How many amino acids one, two and three letters can name: 4, 16 and 64 squares; 20 are needed. */
+  function squares(x, y, cols, n) {
+    var s = '';
+    for (var i = 0; i < n; i++) s += '<rect class="n' + n + '" x="' + (x + 16 * (i % cols)) + '" y="' + (y + 16 * Math.floor(i / cols)) + '" width="16" height="16" fill="' + (i < 20 ? '#fbbf24' : '#e2e8f0') + '" stroke="' + LINE + '" stroke-width="1.5"/>';
+    return s;
+  }
+  var figSize = card(squares(30, 142, 4, 4) + squares(154, 94, 4, 16) + squares(256, 30, 8, 64) + same(62, 188, '4') + same(186, 188, '16') + same(320, 188, '64') +
+    lab(62, 222, 'một chữ', '1 letter') + lab(186, 222, 'hai chữ', '2 letters') + lab(320, 222, 'ba chữ', '3 letters'), 256);
 
-  var figTranslate = tile(
-    '<rect x="18" y="22" width="304" height="58" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>' +
-    S.t(170, 52, 'Ribosome + tRNA', 'Ribosome + tRNA', { size: 20, weight: 700, fill: '#92400e' }) +
-    S.arrow(170, 84, 170, 114, '#d97706', 4) +
-    '<rect x="18" y="118" width="304" height="54" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>' +
-    S.t(170, 146, 'mRNA → Chuỗi polypeptide', 'mRNA → Polypeptide chain', { size: 19, weight: 700, fill: '#166534' })
-  );
+  /* Start, meaning, stop. */
+  var figCodes = card(codon(34, 24, 'AUG', '#bbf7d0') + codon(165, 24, 'UCA') + codon(296, 24, 'UGA', '#fecaca') + S.arrow(69, 74, 69, 98) + S.arrow(200, 74, 200, 98) + S.arrow(331, 74, 331, 98) +
+    bead(34, 108, 'Met') + bead(165, 108, 'Ser') + octagon(331, 126, 22) + lab(69, 176, 'mở đầu', 'start', GREEN) + lab(331, 176, 'kết thúc', 'stop', RED), 208);
 
-  var figFlow = tile(
-    '<rect x="16" y="22" width="136" height="58" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>' +
-    S.t(84, 52, 'Gene (DNA)', 'Gene (DNA)', { size: 19, weight: 700, fill: '#1e3a8a' }) +
-    S.arrow(156, 51, 184, 51, '#2563eb', 3.5) +
-    '<rect x="188" y="22" width="136" height="58" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
-    S.t(256, 52, 'mRNA', 'mRNA', { size: 19, weight: 700, fill: '#0c4a6e' }) +
-    S.arrow(256, 84, 256, 106, '#0284c7', 3.5) +
-    '<rect x="188" y="110" width="136" height="58" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
-    S.t(256, 140, 'Protein', 'Protein', { size: 19, weight: 700, fill: '#92400e' }) +
-    S.arrow(184, 139, 156, 139, '#16a34a', 3.5) +
-    '<rect x="16" y="110" width="136" height="58" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>' +
-    S.t(84, 140, 'Tính trạng', 'Trait', { size: 19, weight: 700, fill: '#166534' })
-  );
+  /* Two tRNAs in the ribosome; each anticodon is complementary to its codon. */
+  function trna(x, codonY, anti) { return '<path d="M' + (x + 35) + ',' + (codonY - 48) + ' V' + (codonY - 106) + '" stroke="#0f766e" stroke-width="9"/>' + codon(x, codonY - 48, anti, '#99f6e4'); }
+  var figRibo = card('<ellipse cx="200" cy="156" rx="118" ry="100" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>' + strip(51, 194, ['AUG', 'CAC', 'UUC', 'GAA']) + trna(127, 194, 'GUG') + trna(203, 194, 'AAG') +
+    link(100, 140, 70) + bead(46, 52, 'Met') + bead(127, 52, 'His') + bead(203, 52, 'Phe') + same(357, 170, 'tRNA', '#0f766e') + '<path d="M318,163 H282" stroke="#0f766e" stroke-width="3"/>' + same(357, 264, 'mRNA', BLUE), 280);
 
-  var figMutTypes = tile(
-    '<rect x="14" y="22" width="96" height="146" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>' +
-    S.t(62, 68, 'Thay thế', 'Sub', { size: 19, weight: 700, fill: '#1e3a8a' }) +
-    S.t(62, 126, '1 bộ ba', '1 codon', { size: 18, fill: '#1e40af' }) +
-    '<rect x="122" y="22" width="96" height="146" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>' +
-    S.t(170, 68, 'Thêm 1', 'Insert', { size: 19, weight: 700, fill: '#991b1b' }) +
-    S.t(170, 126, 'Dịch khung', 'Shift', { size: 18, fill: '#b91c1c' }) +
-    '<rect x="230" y="22" width="96" height="146" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
-    S.t(278, 68, 'Mất 1', 'Delete', { size: 19, weight: 700, fill: '#92400e' }) +
-    S.t(278, 126, 'Dịch khung', 'Shift', { size: 18, fill: '#b45309' })
-  );
+  /* The stop codon frees the chain; the chain folds. */
+  var figFold = card(strip(89, 18, ['CAC', 'UUC', 'UAG']) + octagon(276, 88, 20) + bead(16, 128, 'Met') + link(86, 98, 146) + bead(98, 128, 'His') + link(168, 180, 146) + bead(180, 128, 'Phe') + S.arrow(262, 146, 296, 146) +
+    '<path d="M312,150 q4,-36 32,-26 q24,10 4,28 q-24,16 0,28 q34,6 34,-26 q0,-30 -22,-38" fill="none" stroke="#d97706" stroke-width="11" stroke-linecap="round"/>' + lab(133, 204, 'chuỗi', 'chain') + lab(332, 216, 'cuộn lại', 'folded'), 246);
 
-  var figSummary = S.card(
-    '<rect x="16" y="18" width="176" height="184" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>' +
-    S.t(104, 52, 'Dịch mã & Tính trạng', 'Translation & Traits', { size: 19, weight: 700, fill: '#0c4a6e' }) +
-    S.t(104, 104, '64 codon · AUG · Pro', '64 codons · AUG · Pro', { size: 19, fill: '#0369a1' }) +
-    S.t(104, 156, 'Gene → mRNA → Protein', 'Gene → mRNA → Protein', { size: 19, fill: '#334155' }) +
-    '<rect x="208" y="18" width="176" height="184" rx="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>' +
-    S.t(296, 52, 'Đột biến gene', 'Gene mutations', { size: 19, weight: 700, fill: '#991b1b' }) +
-    S.t(296, 104, 'Thay · Thêm · Mất', 'Sub · Ins · Del', { size: 19, fill: '#b91c1c' }) +
-    S.t(296, 156, 'Lợi · Hại · Trung tính', 'Good · Harm · Neutral', { size: 19, fill: '#334155' }),
-    220
-  );
+  function helix(x, y, n) {
+    var a = 'M' + x + ',' + y, b = 'M' + x + ',' + (y + 40), r = '';
+    for (var i = 0; i < n; i++) {
+      var up = i % 2 ? -40 : 40, x0 = x + 34 * i;
+      a += ' c12,0 22,' + up + ' 34,' + up; b += ' c12,0 22,' + -up + ' 34,' + -up;
+      r += '<path d="M' + (x0 + 5) + ',' + (y + 4) + ' V' + (y + 36) + ' M' + (x0 + 29) + ',' + (y + 4) + ' V' + (y + 36) + '" stroke="#94a3b8" stroke-width="3"/>';
+    }
+    return r + '<path d="' + a + '" fill="none" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/><path d="' + b + '" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/>';
+  }
+  function roundCell(cx, cy, r) { return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r * 0.42 + '" fill="#f87171"/>'; }
+  function blob(cx, cy) { return '<circle cx="' + (cx - 17) + '" cy="' + (cy - 15) + '" r="19" fill="#fca5a5" stroke="#7f1d1d" stroke-width="2.5"/><circle cx="' + (cx + 17) + '" cy="' + (cy - 15) + '" r="19" fill="#fdba74" stroke="#7f1d1d" stroke-width="2.5"/><circle cx="' + (cx - 17) + '" cy="' + (cy + 17) + '" r="19" fill="#fdba74" stroke="#7f1d1d" stroke-width="2.5"/><circle cx="' + (cx + 17) + '" cy="' + (cy + 17) + '" r="19" fill="#fca5a5" stroke="#7f1d1d" stroke-width="2.5"/>'; }
+  /* Haemoglobin as the example: gene, mRNA, protein of four parts, red blood cell. */
+  var figFlow = card(helix(30, 32, 3) + same(81, 106, 'GENE') + S.arrow(156, 52, 238, 52) + '<path d="M262,52 q12,-22 24,0 q12,22 24,0 q12,-22 24,0 q12,22 24,0" fill="none" stroke="#0369a1" stroke-width="7" stroke-linecap="round"/>' + same(310, 106, 'mRNA') +
+    S.arrow(310, 118, 310, 146) + blob(310, 188) + same(310, 254, 'PROTEIN') + S.arrow(246, 188, 146, 188) + roundCell(84, 188, 38) + lab(84, 254, 'tính trạng', 'trait'), 288);
 
-  var figConnect = S.card(
-    '<rect x="16" y="34" width="154" height="142" rx="14" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>' +
-    S.t(93, 76, 'Bài 39: Phiên mã', 'L39: Transcription', { size: 19, weight: 700, fill: '#1e3a8a' }) +
-    S.t(93, 130, 'DNA: GGG → GGT', 'DNA: GGG → GGT', { size: 19, fill: '#1d4ed8' }) +
-    S.arrow(176, 105, 224, 105, '#0f766e', 4) +
-    '<rect x="230" y="34" width="154" height="142" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>' +
-    S.t(307, 76, 'Bài 40: Dịch mã', 'L40: Translation', { size: 19, weight: 700, fill: '#166534' }) +
-    S.t(307, 130, 'mRNA: CCC → ?', 'mRNA: CCC → ?', { size: 19, fill: '#15803d' }),
-    210
-  );
+  /* Same rice, two fields. */
+  function rice(cx, base, k, leafFill) {
+    var s = '';
+    [[-46, 54], [-30, 96], [-8, 120], [14, 116], [34, 92], [48, 50]].forEach(function (p) { s += '<path d="M' + cx + ',' + base + ' Q' + (cx + p[0] * 0.2 * k).toFixed(1) + ',' + (base - p[1] * 0.8 * k).toFixed(1) + ' ' + (cx + p[0] * k).toFixed(1) + ',' + (base - p[1] * k).toFixed(1) + '" fill="none" stroke="' + leafFill + '" stroke-width="8" stroke-linecap="round"/>'; });
+    return s;
+  }
+  function ground(x, w, y, fill) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="24" rx="8" fill="' + fill + '"/>'; }
+  var figEnv = card(ground(24, 160, 158, '#a16207') + rice(104, 160, 1.1, '#16a34a') + ground(216, 160, 158, '#a16207') + rice(296, 160, 0.8, '#eab308') + lab(104, 214, 'đủ đạm', 'enough nitrogen') + lab(296, 214, 'thiếu đạm', 'low nitrogen'), 246);
+
+  /* Base pairs, 28 for one pair; hot: place of a changed pair; gap: place where one was lost. */
+  function pairs(x, y, top, hot, gap) {
+    var P = { A: 'T', T: 'A', G: 'C', C: 'G' };
+    return top.split('').map(function (c, i) {
+      var h = i === hot;
+      return '<rect class="pair" x="' + (x + 28 * i) + '" y="' + y + '" width="28" height="62" fill="' + (h ? '#fecaca' : '#e0f2fe') + '" stroke="' + (h ? RED : LINE) + '" stroke-width="' + (h ? 4 : 2) + '"/>' + same(x + 28 * i + 14, y + 25, c) + same(x + 28 * i + 14, y + 53, P[c]);
+    }).join('') + (gap === undefined ? '' : '<path d="M' + (x + 28 * gap) + ',' + (y - 2) + ' l-8,-12 h16 z M' + (x + 28 * gap) + ',' + (y + 64) + ' l-8,12 h16 z" fill="' + RED + '"/>');
+  }
+  var figTypes = card(lab(100, 34, 'ban đầu', 'original') + pairs(44, 66, 'GACT') + lab(300, 34, 'thay 1 cặp', '1 pair swapped', RED) + pairs(244, 66, 'GGCT', 1) +
+    lab(100, 170, 'thêm 1 cặp', '1 pair added', RED) + pairs(30, 216, 'GTACT', 1) + lab(300, 170, 'mất 1 cặp', '1 pair lost', RED) + pairs(258, 216, 'GCT', undefined, 1), 304);
+
+  function wave(y) { return '<path d="M100,' + y + ' q9,-12 18,0 q9,12 18,0 q9,-12 18,0" fill="none" stroke="#7c3aed" stroke-width="4"/>'; }
+  var figCause = card('<circle cx="54" cy="74" r="28" fill="#facc15" stroke="#ca8a04" stroke-width="3"/><path d="M54,34 V22 M54,114 V126 M14,74 H4 M26,46 L18,38 M82,46 L90,38 M26,102 L18,110 M82,102 L90,110" stroke="#ca8a04" stroke-width="4"/>' + wave(62) + wave(88) +
+    pairs(176, 44, 'CATGGAC', 4) + lab(116, 164, 'tia UV', 'UV rays', '#6d28d9') + lab(292, 164, 'một cặp bị đổi', 'one pair changed', RED), 196);
+
+  /* UUA with one letter swapped: same meaning, other meaning, stop. */
+  function result(y, c, i, end) { return S.arrow(110, 128, 158, y + 20) + codon(170, y, c, '#dbeafe', [i]) + S.arrow(252, y + 20, 286, y + 20) + end; }
+  var figThree = card(codon(28, 90, 'UUA') + bead(28, 140, 'Leu') + result(22, 'UUG', 2, bead(300, 24, 'Leu')) + result(104, 'UCA', 1, bead(300, 106, 'Ser')) + result(186, 'UAA', 1, octagon(335, 206, 21)), 248);
+
+  /* The fourth letter is lost: every group after it is read anew. */
+  var figShift = card(lab(200, 32, 'ban đầu', 'original') + strip(51, 62, ['AUG', 'CAC', 'GUA', 'UUC']) + [ 'Met', 'His', 'Val', 'Phe' ].map(function (a, i) { return bead(51 + 76 * i, 108, a); }).join('') +
+    lab(200, 176, 'mất chữ thứ tư', 'fourth letter lost', RED) + codon(51, 206, 'AUG') + codon(127, 206, 'ACG', '#fee2e2', [0, 1, 2]) + codon(203, 206, 'UAU', '#fee2e2', [0, 1, 2]) + codon(279, 206, 'UC', '#fee2e2', [0, 1]) + bead(51, 252, 'Met') + bead(127, 252, 'Thr') + bead(203, 252, 'Tyr'), 304);
+
+  function sickle(cx, cy) { return '<path d="M' + (cx - 48) + ',' + (cy + 18) + ' C' + (cx - 30) + ',' + (cy - 46) + ' ' + (cx + 34) + ',' + (cy - 46) + ' ' + (cx + 50) + ',' + (cy + 20) + ' C' + (cx + 26) + ',' + (cy - 14) + ' ' + (cx - 22) + ',' + (cy - 14) + ' ' + (cx - 48) + ',' + (cy + 18) + ' Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>'; }
+  var figSickle = card(codon(69, 18, 'GAG') + S.arrow(104, 66, 104, 82) + bead(69, 90, 'Glu') + S.arrow(104, 132, 104, 150) + roundCell(104, 194, 36) + S.arrow(166, 38, 230, 38, RED) + codon(253, 18, 'GUG', '#fee2e2', [1]) + S.arrow(288, 66, 288, 82) + bead(253, 90, 'Val') + S.arrow(288, 132, 288, 150) + sickle(288, 196) +
+    lab(104, 262, 'hình đĩa', 'disc') + lab(288, 262, 'hình liềm', 'sickle'), 292);
+
+  function salt(x, y) { return '<rect x="' + x + '" y="' + y + '" width="11" height="11" fill="#ffffff" stroke="#64748b" stroke-width="2"/>'; }
+  var figRice = card(ground(20, 360, 158, '#a16207') + '<rect x="20" y="146" width="360" height="12" fill="#bae6fd"/>' + rice(90, 156, 1, '#16a34a') + rice(200, 156, 1.05, '#16a34a') + rice(310, 156, 1, '#16a34a') + [40, 78, 122, 160, 214, 250, 290, 338].map(function (x, i) { return salt(x, 163 + (i % 2) * 4); }).join('') + lab(200, 212, 'ruộng nhiễm mặn', 'salty field'), 244);
+
+  /* Summary: template strand, mRNA, chain. */
+  var figSummary = card(strip(51, 16, ['TAC', 'AGA', 'CTT', 'ATT'], '#e0e7ff') + S.arrow(120, 64, 120, 100) + lab(140, 88, 'phiên mã', 'transcription', GREEN, 'start') + strip(51, 118, ['AUG', 'UCU', 'GAA', 'UAA']) + S.arrow(120, 166, 120, 202) + lab(140, 190, 'dịch mã', 'translation', GREEN, 'start') +
+    link(116, 210, 238) + bead(51, 220, 'Met') + bead(127, 220, 'Ser') + bead(203, 220, 'Glu') + octagon(314, 238, 21), 276);
+
+  /* p2: the paper of An, with nothing under the third codon. */
+  var figAn = card('<rect x="20" y="14" width="360" height="136" rx="6" fill="#fffef5" stroke="#a8a29e" stroke-width="2.5"/>' + strip(51, 30, ['AUG', 'GCA', 'UGA', 'CCU']) + bead(51, 92, 'Met') + bead(127, 92, 'Ala') + '<rect x="203" y="92" width="70" height="36" rx="18" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 5"/>' + bead(279, 92, 'Pro'), 166);
+
+  /* p5: the template triplet before and after, and two rows of the codon table. */
+  function family(y, list, name) { return list.map(function (c, i) { return '<rect class="cell" x="' + (16 + 64 * i) + '" y="' + y + '" width="60" height="38" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="2"/>' + same(46 + 64 * i, y + 26, c); }).join('') + S.arrow(276, y + 19, 304, y + 19) + bead(314, y + 1, name); }
+  var figTable = card(lab(200, 32, 'mạch khuôn DNA', 'DNA template strand') + codon(94, 60, 'CCA', '#e0e7ff') + S.arrow(178, 80, 222, 80) + codon(236, 60, 'CCG', '#fee2e2', [2]) + '<path d="M16,120 H384" stroke="#94a3b8" stroke-width="2"/>' + lab(200, 148, 'bảng codon mRNA', 'mRNA codon table') + family(178, ['GGU', 'GGC', 'GGA', 'GGG'], 'Gly') + family(226, ['CCU', 'CCC', 'CCA', 'CCG'], 'Pro'), 280);
 
   KL.registerLesson({
     id: 'b9-translation-mutation',
-    version: 1,
+    version: 2,
     minutes: 30,
     summary: q(
-      'Làm sao mã bộ ba trên mRNA tạo ra protein và tính trạng, và điều gì xảy ra khi một cặp nucleotide bị đột biến?',
-      'How do mRNA triplet codons build proteins and traits, and what happens when one base pair mutates?'
+      'Tế bào đọc mRNA từng ba chữ một để làm ra protein. Đổi, thêm hay mất một chữ thì protein và tính trạng ra sao?',
+      'A cell reads mRNA three letters at a time to build a protein. What happens to the protein and the trait when one letter is swapped, added or lost?'
     ),
     terms: [
       q('mã di truyền (codon)', 'genetic code (codon)'),
@@ -109,448 +171,263 @@
     ],
     steps: {
       hook: {
-        scenario: q(
-          'Các nhà khoa học tạo được giống cà chua đột biến giàu chất GABA cao hơn 5 đến 6 lần so với giống thường, giúp hỗ trợ sức khoẻ.',
-          'Scientists developed a mutant tomato variety with 5 to 6 times more GABA than regular tomatoes, offering health benefits.'
-        ),
-        prompt: q(
-          'Ví dụ giống cà chua giàu GABA này cho thấy nhận định nào đúng về đột biến gene?',
-          'What does this high-GABA tomato example show about gene mutations?'
-        ),
-        figure: { svg: figHook, alt: q('So sánh cà chua thường và cà chua đột biến giàu GABA gấp 5 đến 6 lần', 'Comparing regular tomato and mutant tomato with 5 to 6 times more GABA') },
+        scenario: q('Trong quả cà chua có một protein làm ra chất GABA. Các nhà khoa học gây đột biến ở gene của protein này. Protein mới bị cụt một đoạn ở đuôi.', 'Inside a tomato, one protein makes a substance called GABA. Scientists caused a mutation in the gene for this protein. The new protein is missing a piece of its tail.'),
+        prompt: q('Con đoán xem lượng GABA trong quả cà chua đột biến thế nào?', 'What do you think happens to the amount of GABA in the mutant tomato?'),
+        figure: { svg: figHook, alt: q('Bên trái là quả cà chua và protein còn nguyên đuôi. Bên phải là quả cà chua có dấu hỏi và protein bị cụt đuôi.', 'Left: a tomato and its protein with a tail. Right: a tomato with a question mark and its protein without the tail.') },
         options: [
-          { text: q('Đột biến có thể có lợi, có hại hoặc trung tính', 'Mutations can be beneficial, harmful, or neutral') },
-          { text: q('Đột biến lúc nào cũng gây bệnh và có hại', 'Mutations always cause disease and harm') },
-          { text: q('Đột biến chỉ xảy ra ở động vật, không có ở cây', 'Mutations occur only in animals, not plants') }
+          { text: q('Nhiều hơn hẳn quả thường', 'Much more than in a usual one') },
+          { text: q('Ít hơn hẳn quả thường', 'Much less than in a usual one') },
+          { text: q('Không còn chút GABA nào', 'No GABA is left at all') }
         ],
         answer: 0,
-        reveal: q(
-          'Chính xác! Đột biến gene có thể có hại, trung tính hoặc có lợi (như cà chua giàu GABA, lúa CM5), tuỳ tổ hợp gene và môi trường.',
-          'Right! Gene mutations can be harmful, neutral, or beneficial (like high-GABA tomatoes or CM5 rice), depending on genotype and environment.'
-        )
+        reveal: q('Quả đột biến có GABA gấp vài lần quả thường. Đoạn đuôi bị mất vốn là cái phanh của protein. Mất phanh, protein làm GABA mạnh hơn. Vì sao chỉ sửa một chỗ nhỏ trên gene mà protein lại cụt? Con thử tự gây đột biến ở phần khám phá.', 'The mutant tomato has several times more GABA. The lost tail was the brake of the protein. Without the brake it makes GABA faster. Why can one small change in a gene cut a protein short? Make some mutations yourself in the Explore part.')
       },
-
       explore: {
-        intro: q(
-          'Thử gây đột biến thay thế, thêm hoặc mất 1 nucleotide trên đoạn mRNA mẫu AUG-CCC-GAA để quan sát số bộ ba bị ảnh hưởng.',
-          'Test substituting, inserting, or deleting 1 nucleotide in mRNA AUG-CCC-GAA to observe how many codons change.'
-        ),
+        intro: q('mRNA là một dãy chữ A, U, G, C, mỗi chữ là một nucleotide. Tế bào đọc từng ba chữ, gọi là một codon. Mỗi codon ứng với một amino acid hoặc báo dừng. Con xem bảng codon rồi đoán chuỗi amino acid mới. Mỗi đoạn chỉ tính lần đoán đầu.', 'mRNA is a row of letters A, U, G, C; each letter is one nucleotide. A cell reads three letters at a time, called a codon. Each codon stands for one amino acid or says stop. Use the codon table to predict the new amino acid chain. Only the first guess for each piece counts.'),
         widget: 'b9-translation-mutation/point-mutation',
         tasks: [
-          { id: 'b9tm-t1', auto: true, text: q('Chọn Thay thế 1 nu và quan sát số bộ ba bị đổi.', 'Select Substitute 1 nt and observe how many codons change.') },
-          { id: 'b9tm-t2', auto: true, text: q('Chọn Thêm 1 nu hoặc Mất 1 nu để thấy hiện tượng dịch khung đọc.', 'Select Insert 1 nt or Delete 1 nt to observe a frameshift.') },
-          { id: 'b9tm-t3', auto: false, text: q('So sánh vì sao thêm hoặc mất 1 nu thường ảnh hưởng nhiều bộ ba hơn thay thế.', 'Compare why inserting or deleting 1 nt usually alters more codons than substitution.') }
+          { id: 'b9tm-t1', auto: true, text: q('Mở Thay một chữ. Đoán đúng ngay lần đầu ở 4 đoạn mRNA.', 'Open Swap a letter. Get 4 pieces of mRNA right on the first guess.') },
+          { id: 'b9tm-t2', auto: true, text: q('Mở Thêm hoặc mất. Đoán đúng chuỗi mới ngay lần đầu ở 4 đoạn mRNA.', 'Open Add or lose. Guess the new chain, right the first time, for 4 pieces of mRNA.') },
+          { id: 'b9tm-t3', auto: false, text: q('Tự trả lời rồi đánh dấu: thay một chữ và mất một chữ, cách nào làm đổi nhiều codon hơn, vì sao?', 'Answer for yourself, then tick: which changes more codons, swapping one letter or losing one, and why?') }
         ]
       },
-
       why: {
         blocks: [
           {
             type: 'chain',
-            title: q('Từ mã bộ ba đến dịch mã và tính trạng', 'From triplet codons to translation and traits'),
+            title: q('mRNA được dịch thành protein', 'How mRNA becomes protein'),
             items: [
-              {
-                svg: figCodon,
-                alt: q('4 loại nucleotide tạo 64 codon mã hoá 20 loại amino acid', '4 nucleotides form 64 codons for 20 amino acids'),
-                text: q('4 loại nucleotide ghép bộ ba tạo 64 codon: 61 mã hoá 20 amino acid, 3 mã kết thúc.', '4 nucleotides form 64 codons: 61 code for 20 amino acids and 3 are stop codons.')
-              },
-              {
-                svg: figTranslate,
-                alt: q('Ribosome và tRNA dịch mã khuôn mRNA tạo chuỗi polypeptide', 'Ribosome and tRNA translate mRNA into a polypeptide chain'),
-                text: q('Tại ribosome, tRNA mang amino acid khớp codon trên mRNA để nối chuỗi polypeptide.', 'At the ribosome, tRNA brings amino acids matching mRNA codons to build a polypeptide.')
-              },
-              {
-                svg: figFlow,
-                alt: q('Sơ đồ dòng thông tin từ gene sang mRNA sang protein đến tính trạng', 'Flow diagram from gene to mRNA to protein to trait'),
-                text: q('Thông tin đi theo gene → mRNA → protein → tính trạng; môi trường cũng tác động biểu hiện.', 'Information flows gene → mRNA → protein → trait, while environment also shapes expression.')
-              }
+              { svg: figSize, alt: q('Bốn ô, mười sáu ô và sáu mươi tư ô vuông; hai mươi ô cần dùng được tô vàng.', 'Four, sixteen and sixty-four squares; the twenty that are needed are yellow.'),
+                text: q('Có 20 loại amino acid, mRNA chỉ có 4 chữ. Ghép đôi được 16 kiểu, chưa đủ. Ghép ba được 64 kiểu.', 'There are 20 amino acids but only 4 letters. Pairs give 16 codes, too few. Triplets give 64.') },
+              { svg: figCodes, alt: q('Codon AUG ứng với Met và mở đầu, UCA ứng với Ser, UGA là biển dừng.', 'Codon AUG means Met and start, UCA means Ser, UGA is a stop sign.'),
+                text: q('61 codon ứng với amino acid. Ba codon UAA, UAG, UGA báo kết thúc. AUG vừa mở đầu vừa ứng với Met.', '61 codons stand for amino acids. UAA, UAG and UGA say stop. AUG means start and also stands for Met.') },
+              { svg: figRibo, alt: q('Ribosome màu tím ôm lấy mRNA. Hai tRNA mang His và Phe, bộ ba đối mã GUG và AAG khớp với CAC và UUC.', 'A purple ribosome holds the mRNA. Two tRNAs carry His and Phe; anticodons GUG and AAG fit CAC and UUC.'),
+                text: q('Ribosome (khối tím) trượt dọc mRNA. Mỗi tRNA mang một amino acid và có bộ ba đối mã khớp với codon.', 'The ribosome (purple) slides along the mRNA. Each tRNA carries one amino acid and has an anticodon that fits the codon.') },
+              { svg: figFold, alt: q('Gặp codon UAG, chuỗi Met, His, Phe rời ra rồi cuộn lại.', 'At codon UAG the chain Met, His, Phe comes off and folds.'),
+                text: q('Các amino acid nối thành chuỗi polypeptide. Gặp codon kết thúc, chuỗi rời ribosome rồi cuộn lại thành protein.', 'Amino acids join into a polypeptide chain. At a stop codon the chain leaves the ribosome and folds into a protein.') }
             ]
           },
-          {
-            type: 'callout',
-            kind: 'tip',
-            text: q(
-              'Năm 1961, Nirenberg và Matthaei dùng mRNA nhân tạo CCC...CCC tạo chuỗi chỉ gồm proline (Pro). Codon AUG vừa mở đầu dịch mã vừa mã hoá methionine (Met).',
-              'In 1961, Nirenberg and Matthaei used artificial mRNA CCC...CCC to synthesize pure proline chains. Codon AUG both starts translation and codes methionine (Met).'
-            )
-          },
-          {
-            type: 'check',
-            question: {
-              id: 'b9tm-c1',
-              type: 'mcq',
-              kind: 'explain',
-              prompt: q(
-                'Vì sao mã di truyền phải là mã bộ ba chứ không phải mã 1 hoặc 2 nucleotide?',
-                'Why must the genetic code be a triplet code rather than 1 or 2 nucleotides?'
-              ),
+          { type: 'callout', kind: 'tip', text: q('Năm 1961, Nirenberg và Matthaei cho mRNA toàn chữ U vào ống nghiệm. Chuỗi tạo ra toàn Phe, vậy UUU ứng với Phe.', 'In 1961 Nirenberg and Matthaei put mRNA made only of U into a test tube. The chain was all Phe, so UUU stands for Phe.') },
+          { type: 'callout', kind: 'myth', text: q('Nhiều bạn tưởng mỗi chữ trên mRNA ứng với một amino acid. Phải đủ ba chữ liền nhau mới thành một codon.', 'Many people think each mRNA letter stands for one amino acid. It takes three letters in a row to make a codon.') },
+          { type: 'check', question:
+            {
+              id: 'b9tm-c1', type: 'mcq', kind: 'explain',
+              prompt: q('Giả sử có một sinh vật mà mRNA chỉ gồm 2 loại nucleotide, protein vẫn cần 20 loại amino acid. Mỗi codon của sinh vật này phải dài ít nhất bao nhiêu?', 'Suppose a living thing has only 2 kinds of nucleotide in its mRNA, but its proteins still need 20 amino acids. How long must each codon be, at least?'),
               options: [
-                {
-                  text: q('4¹ = 4 và 4² = 16 không đủ 20 amino acid; 4³ = 64 mới đủ', '4¹ = 4 and 4² = 16 cannot cover 20 amino acids; 4³ = 64 suffices'),
-                  correct: true,
-                  feedback: q('Chính xác! Có 20 loại amino acid nên phải ghép bộ ba (4³ = 64 tổ hợp) mới đủ mã hoá.', 'Correct! With 20 amino acids, triplets (4³ = 64 combinations) are the smallest size that suffices.')
-                },
-                {
-                  text: q('Vì mỗi tế bào sinh vật chỉ chứa đúng 3 loại nucleotide tham gia tạo mRNA', 'Because every living cell contains only 3 nucleotide types for mRNA'),
-                  feedback: q('mRNA có 4 loại nucleotide là A, U, G, C chứ không phải 3 loại.', 'mRNA has 4 nucleotide types (A, U, G, C), not 3.')
-                },
-                {
-                  text: q('Vì chiều dài của mọi phân tử mRNA trong nhân đều chỉ bằng đúng 3 nucleotide', 'Because every mRNA molecule in the nucleus is exactly 3 nucleotides long'),
-                  feedback: q('Một phân tử mRNA có hàng trăm đến hàng nghìn nucleotide ghép thành nhiều bộ ba nối tiếp.', 'An mRNA molecule has hundreds or thousands of nucleotides forming many consecutive codons.')
-                },
-                {
-                  text: q('Vì ribosome chỉ có thể bám chặt vào đúng 3 phân tử protein cùng một lúc', 'Because a ribosome can only attach to 3 protein molecules at once'),
-                  feedback: q('Ribosome đọc các bộ ba nucleotide trên mRNA để lắp ráp chuỗi polypeptide.', 'Ribosomes read nucleotide triplets on mRNA to assemble polypeptides.')
-                }
+                { text: q('5 nucleotide', '5 nucleotides'), correct: true,
+                  feedback: q('2 · 2 · 2 · 2 · 2 = 32 kiểu, đã đủ cho 20 loại.', '2 · 2 · 2 · 2 · 2 = 32 codons, enough for 20.') },
+                { text: q('3 nucleotide', '3 nucleotides'),
+                  feedback: q('Bộ ba đủ dùng khi có 4 loại nucleotide. Ở đây mỗi vị trí chỉ có 2 cách chọn, con đếm lại số kiểu.', 'Triplets are enough with 4 kinds of nucleotide. Here each place has only 2 choices; count the codons again.') },
+                { text: q('4 nucleotide', '4 nucleotides'),
+                  feedback: q('2 · 2 · 2 · 2 = 16 kiểu. Con so số này với số loại amino acid cần có.', '2 · 2 · 2 · 2 = 16 codons. Compare that with the number of amino acids needed.') },
+                { text: q('10 nucleotide', '10 nucleotides'),
+                  feedback: q('Con đã lấy 20 chia 2. Mỗi chữ thêm vào làm số kiểu nhân lên, không phải cộng lên.', 'You divided 20 by 2. Each extra letter multiplies the number of codons; it does not add to it.') }
               ],
-              explain: q('4¹ = 4 và 4² = 16 đều nhỏ hơn 20 loại amino acid, nên mã di truyền phải là mã bộ ba (4³ = 64).', 'Since 4¹ = 4 and 4² = 16 are below 20 amino acids, the code must be triplets (4³ = 64).')
-            }
+              explain: q('Mỗi vị trí có 2 cách chọn. Codon 4 chữ chỉ có 16 kiểu, codon 5 chữ có 32 kiểu. 32 lớn hơn 20 nên 5 là độ dài ngắn nhất đủ dùng.', 'Each place has 2 choices. Four letters give only 16 codons, five letters give 32. Since 32 is more than 20, 5 is the shortest length that works.')
+            } },
+          {
+            type: 'chain',
+            title: q('Từ gene đến tính trạng', 'From gene to trait'),
+            items: [
+              { svg: figFlow, alt: q('Gene, mRNA, protein bốn phần rồi hồng cầu, nối nhau bằng mũi tên.', 'A gene, mRNA, a four-part protein and a red blood cell, joined by arrows.'),
+                text: q('Gene được phiên mã thành mRNA, mRNA được dịch mã thành protein. Protein làm việc trong cơ thể nên tạo ra tính trạng.', 'A gene is copied into mRNA, and mRNA is translated into protein. The protein works in the body, and that gives the trait.') },
+              { svg: figEnv, alt: q('Khóm lúa xanh cao ở ruộng đủ đạm, khóm lúa vàng thấp ở ruộng thiếu đạm.', 'Tall green rice where nitrogen is enough, short yellow rice where it is low.'),
+                text: q('Môi trường cũng góp phần. Cùng một giống lúa, ruộng đủ đạm lá xanh, ruộng thiếu đạm lá vàng và cây thấp.', 'The surroundings matter too. The same rice is green with enough nitrogen, but yellow and short with too little.') }
+            ]
           },
           {
             type: 'chain',
-            title: q('Đột biến gene và ba dạng đột biến điểm', 'Gene mutations and three point mutation types'),
+            title: q('Khi gene bị đột biến', 'When a gene mutates'),
             items: [
-              {
-                svg: figMutTypes,
-                alt: q('Ba dạng đột biến điểm gồm thay thế, thêm và mất một cặp nucleotide', 'Three point mutations: substitution, insertion, and deletion'),
-                text: q('Đột biến điểm gồm thay thế, thêm hoặc mất 1 cặp nucleotide; thêm hay mất gây dịch khung.', 'Point mutations include substitution, insertion, or deletion of 1 base pair; insertion/deletion shifts the frame.')
-              },
-              {
-                svg: figHook,
-                alt: q('So sánh cà chua thường và cà chua đột biến giàu GABA gấp 5 đến 6 lần', 'Comparing regular tomato and mutant tomato with 5 to 6 times more GABA'),
-                text: q('Đột biến gene có thể có hại, trung tính hoặc có lợi tuỳ tổ hợp gene và môi trường.', 'Gene mutations can be harmful, neutral, or beneficial depending on genotype and environment.')
-              }
+              { svg: figTypes, alt: q('Bốn đoạn DNA: ban đầu, thay một cặp, thêm một cặp, mất một cặp.', 'Four pieces of DNA: original, one pair swapped, one pair added, one pair lost.'),
+                text: q('Đột biến gene là biến đổi trong cấu trúc gene. Đột biến điểm chỉ dính tới một cặp nucleotide: thay thế, thêm hoặc mất.', 'A gene mutation is a change in the structure of a gene. A point mutation involves one base pair: swapped, added or lost.') },
+              { svg: figCause, alt: q('Mặt trời chiếu tia UV vào một đoạn DNA, một cặp nucleotide bị đổi.', 'The sun sends UV rays to a piece of DNA; one base pair is changed.'),
+                text: q('Đột biến xảy ra ngẫu nhiên, có khi do chép sai DNA. Tia UV, tia X, một số hoá chất làm tăng đột biến.', 'Mutations happen at random, sometimes just from a copying mistake. UV rays, X-rays and some chemicals make them more likely.') },
+              { svg: figThree, alt: q('UUA đổi một chữ thành UUG vẫn là Leu, thành UCA là Ser, thành UAA là biển dừng.', 'UUA with one letter swapped: UUG is still Leu, UCA is Ser, UAA is a stop sign.'),
+                text: q('Thay một cặp chỉ chạm tới một codon. Codon mới có thể cùng nghĩa, đổi amino acid hoặc báo dừng sớm.', 'Swapping one pair touches only one codon. The new codon may mean the same, change the amino acid or say stop early.') },
+              { svg: figShift, alt: q('Sau khi mất chữ thứ tư, CAC và GUA thành ACG và UAU, His và Val thành Thr và Tyr.', 'After the fourth letter is lost, CAC and GUA become ACG and UAU; His and Val become Thr and Tyr.'),
+                text: q('Thêm hay mất một cặp thì các chữ phía sau dồn đi. Khung đọc lệch từ chỗ đó trở đi.', 'When one pair is added or lost, the letters after it move along. The reading frame is shifted from there on.') },
+              { svg: figSickle, alt: q('GAG, Glu và hồng cầu hình đĩa; GUG, Val và hồng cầu hình liềm.', 'GAG, Glu and a disc-shaped red cell; GUG, Val and a sickle-shaped red cell.'),
+                text: q('Ở allele hồng cầu hình liềm, GAG thành GUG, Glu thành Val. Các hemoglobin dính nhau, hồng cầu cong như lưỡi liềm.', 'In the sickle-cell allele, GAG becomes GUG and Glu becomes Val. Haemoglobin sticks together and red cells bend like a sickle.') },
+              { svg: figRice, alt: q('Ba khóm lúa xanh tốt trên ruộng nhiễm mặn.', 'Three healthy rice plants in a salty field.'),
+                text: q('Có đột biến giúp ích cho người trồng. VND95-20 và CM5 là các giống lúa đột biến chịu được đất mặn.', 'Some mutations help growers. VND95-20 and CM5 are mutant rice varieties that can live in salty soil.') }
             ]
           },
-          {
-            type: 'callout',
-            kind: 'myth',
-            text: q(
-              'Tránh hai ngộ nhận: (1) Không phải mỗi nucleotide mã hoá 1 amino acid mà là từng bộ ba; (2) Đột biến tự nhiên (tần số 10⁻⁶–10⁻⁴) đa số lặn và có hại nhưng vẫn có nhiều đột biến có lợi cho chọn giống.',
-              'Avoid two myths: (1) triplets—not single bases—code amino acids; (2) spontaneous mutations (10⁻⁶–10⁻⁴) are mostly recessive and harmful, yet many are beneficial for breeding.'
-            )
-          },
-          {
-            type: 'check',
-            question: {
-              id: 'b9tm-c2',
-              type: 'mcq',
-              kind: 'explain',
-              prompt: q(
-                'Dạng đột biến điểm nào thường làm thay đổi nhiều bộ ba mã hoá nhất từ vị trí đột biến trở về sau?',
-                'Which point mutation usually alters the most codons from the mutation site onward?'
-              ),
+          { type: 'callout', kind: 'myth', text: q('Nghe “đột biến” nhiều người nghĩ ngay tới bệnh. Thật ra nhiều đột biến trung tính, một số có hại, một ít có lợi.', '“Mutation” makes many people think of disease. In fact many mutations are neutral, some are harmful and a few are helpful.') },
+          { type: 'callout', kind: 'real', text: q('Người bệnh hồng cầu hình liềm thường nhận allele này từ cả bố và mẹ. Mang một allele thường không có triệu chứng. Đây không phải lỗi của ai.', 'People with sickle-cell disease usually got this allele from both parents. One copy usually gives no symptoms. It is nobody’s fault.') },
+          { type: 'callout', kind: 'warning', text: q('Từ 10 giờ đến 16 giờ, con tìm bóng râm, đội mũ rộng vành, mặc áo dài tay. Chỉ chụp X-quang khi bác sĩ yêu cầu.', 'From 10 a.m. to 4 p.m., stay in the shade, wear a wide hat and long sleeves. Have X-rays only when a doctor asks for them.') },
+          { type: 'check', question:
+            {
+              id: 'b9tm-c2', type: 'mcq', kind: 'explain',
+              prompt: q('Một gene mất 3 cặp nucleotide liền nhau, vừa trọn một codon. Vì sao thường ít gây rối hơn khi chỉ mất 1 cặp?', 'A gene loses 3 base pairs in a row, exactly one codon. Why does this often do less damage than losing only 1 pair?'),
               options: [
-                {
-                  text: q('Thêm hoặc mất 1 cặp nucleotide', 'Inserting or deleting 1 base pair'),
-                  correct: true,
-                  feedback: q('Chuẩn xác! Thêm hoặc mất 1 cặp nucleotide làm dịch khung đọc bộ ba từ vị trí đột biến trở về cuối gene.', 'Spot on! Inserting or deleting 1 base pair shifts the reading frame for all downstream codons.')
-                },
-                {
-                  text: q('Thay thế 1 cặp nucleotide này bằng 1 cặp nucleotide khác loại', 'Substituting 1 base pair with a different base pair'),
-                  feedback: q('Thay thế 1 cặp nucleotide chỉ ảnh hưởng tối đa 1 bộ ba ngay tại vị trí đột biến.', 'Substituting 1 base pair affects at most 1 codon at that exact position.')
-                },
-                {
-                  text: q('Không có dạng đột biến điểm nào làm thay đổi trình tự codon của mRNA', 'No point mutation ever changes the mRNA codon sequence'),
-                  feedback: q('Đột biến trên mạch khuôn DNA sẽ truyền sang trình tự codon trên mRNA khi phiên mã.', 'Mutations on the DNA template are copied into mRNA codons during transcription.')
-                },
-                {
-                  text: q('Chỉ xảy ra khi tế bào bị mất hoàn toàn ribosome trong tế bào chất', 'Only occurs when cells completely lose cytoplasmic ribosomes'),
-                  feedback: q('Đột biến điểm là biến đổi cấu trúc gene trên DNA, không phải mất ribosome.', 'Point mutations alter gene sequence on DNA, not ribosome presence.')
-                }
+                { text: q('Các codon phía sau vẫn được đọc đúng nhóm cũ', 'The codons after it are still read in the same groups'), correct: true,
+                  feedback: q('Mất trọn một nhóm ba thì ranh giới các nhóm sau không xê dịch.', 'With one whole group gone, the borders of the later groups do not move.') },
+                { text: q('Ribosome tự thêm lại ba chữ đã bị mất trên mRNA', 'The ribosome puts the three lost letters back in the mRNA'),
+                  feedback: q('Ribosome chỉ đọc mRNA, không sửa chữ trên đó.', 'A ribosome only reads the mRNA; it does not repair the letters.') },
+                { text: q('Chuỗi polypeptide vẫn có đủ số amino acid', 'The polypeptide still has the full number of amino acids'),
+                  feedback: q('Con đếm lại xem mất một codon thì chuỗi còn dài như trước không.', 'Count again: with one codon gone, is the chain as long as before?') },
+                { text: q('Mất càng nhiều cặp thì hậu quả càng nhẹ', 'The more pairs are lost, the milder the effect'),
+                  feedback: q('Con thử với 4 cặp: chia lại nhóm ba xem phần sau có còn như cũ không.', 'Try it with 4 pairs: make groups of three again and look at what follows.') }
               ],
-              explain: q('Thêm hoặc mất 1 cặp nucleotide gây dịch khung đọc từ vị trí đột biến trở về sau, làm đổi nhiều codon liên tiếp.', 'Insertion or deletion of 1 base pair causes a frameshift, changing many consecutive downstream codons.')
-            }
-          }
+              explain: q('Mất 3 cặp làm chuỗi thiếu một amino acid, phần sau vẫn đúng. Mất 1 cặp làm lệch cả phần sau. Tuy vậy, nếu amino acid bị thiếu rất quan trọng thì protein vẫn có thể hỏng.', 'Losing 3 pairs removes one amino acid and the rest stays right. Losing 1 pair shifts everything after it. Still, if the missing amino acid is a key one, the protein can fail.')
+            } }
         ]
       },
-
       summary: {
-        figure: { svg: figSummary, alt: q('Sơ đồ tổng kết dịch mã, từ gene đến tính trạng và đột biến gene', 'Summary map of translation, gene to trait, and gene mutations') },
+        figure: { svg: figSummary, alt: q('Mạch khuôn DNA phiên mã thành mRNA, mRNA dịch mã thành chuỗi Met, Ser, Glu rồi dừng.', 'A DNA template strand is copied into mRNA; the mRNA is translated into Met, Ser, Glu, then stop.') },
         keyPoints: [
-          { svg: figCodon, alt: q('64 codon mã di truyền', '64 genetic codons'), text: q('64 codon gồm 61 mã hoá 20 amino acid và 3 mã kết thúc.', '64 codons include 61 for 20 amino acids and 3 stop codons.') },
-          { svg: figTranslate, alt: q('Quá trình dịch mã', 'Translation process'), text: q('Ribosome và tRNA dịch mã mRNA tạo chuỗi polypeptide.', 'Ribosomes and tRNA translate mRNA into polypeptide chains.') },
-          { svg: figFlow, alt: q('Gene đến tính trạng', 'Gene to trait'), text: q('Gene → mRNA → protein → tính trạng, chịu tác động môi trường.', 'Gene → mRNA → protein → trait, shaped by environment.') },
-          { svg: figMutTypes, alt: q('Ba dạng đột biến điểm', 'Three point mutations'), text: q('Đột biến điểm gồm thay thế, thêm hoặc mất 1 cặp nucleotide.', 'Point mutations include substitution, insertion, or deletion of 1 base pair.') },
-          { svg: figHook, alt: q('Đột biến có lợi và có hại', 'Beneficial and harmful mutations'), text: q('Đột biến có thể có lợi, có hại hoặc trung tính tuỳ môi trường.', 'Mutations can be beneficial, harmful, or neutral by environment.') }
+          { svg: figCodes, alt: q('Codon mở đầu, codon của Ser và codon kết thúc', 'A start codon, a codon for Ser and a stop codon'), text: q('64 codon gồm 61 codon ứng với amino acid và 3 codon kết thúc.', 'Of 64 codons, 61 stand for amino acids and 3 say stop.') },
+          { svg: figRibo, alt: q('Ribosome và hai tRNA trên mRNA', 'A ribosome and two tRNAs on mRNA'), text: q('Ribosome đọc mRNA, tRNA mang amino acid tới để nối thành chuỗi.', 'Ribosomes read mRNA; tRNA brings amino acids to build the chain.') },
+          { svg: figFlow, alt: q('Gene, mRNA, protein và hồng cầu', 'Gene, mRNA, protein and a red blood cell'), text: q('Gene → mRNA → protein → tính trạng. Môi trường cũng góp phần.', 'Gene → mRNA → protein → trait. The surroundings also matter.') },
+          { svg: figTypes, alt: q('Ba dạng đột biến điểm', 'Three kinds of point mutation'), text: q('Đột biến điểm là thay thế, thêm hoặc mất một cặp nucleotide.', 'Point mutations: one base pair swapped, added or lost.') },
+          { svg: figRice, alt: q('Lúa đột biến trên ruộng mặn', 'Mutant rice in a salty field'), text: q('Đột biến gene có thể trung tính, có hại hoặc có lợi.', 'Gene mutations can be neutral, harmful or helpful.') }
         ],
         links: [
-          {
-            lesson: 'b9-dna-gene',
-            note: q(
-              'Ôn lại phiên mã từ mạch khuôn DNA sang mRNA (Bài 39) để thấy rõ vì sao đột biến trên DNA làm đổi codon trên mRNA.',
-              'Review transcription from DNA to mRNA (Lesson 39) to see how DNA mutations alter mRNA codons.'
-            )
-          }
+          { lesson: 'b9-dna-gene',
+            note: q('Ở bài về DNA con đã học phiên mã. Mạch khuôn đổi một chữ thì chữ tương ứng trên mRNA cũng đổi theo.', 'You learned transcription in the lesson on DNA. When one letter of the template strand changes, the matching mRNA letter changes too.') }
         ]
       },
-
       practice: {
         questions: [
           {
-            id: 'b9tm-p1',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: q(
-              'Trong 64 codon trên mRNA có 3 codon kết thúc (UAA, UAG, UGA) không mã hoá amino acid. Hỏi có bao nhiêu codon mã hoá amino acid?',
-              'Out of 64 mRNA codons, 3 are stop codons (UAA, UAG, UGA) coding no amino acid. How many codons code for amino acids?'
-            ),
+            id: 'b9tm-p1', type: 'mcq', kind: 'compute',
+            prompt: q('Tính từ codon mở đầu tới hết codon kết thúc, một mRNA dài 456 nucleotide. Chuỗi polypeptide vừa dịch mã xong có bao nhiêu amino acid?', 'From the start codon to the end of the stop codon, an mRNA is 456 nucleotides long. How many amino acids are in the chain just after translation?'),
             options: [
-              {
-                text: q('61 codon', '61 codons'),
-                correct: true,
-                feedback: q('Chính xác! Lấy 64 − 3 = 61 codon mã hoá cho 20 loại amino acid (trong đó AUG vừa mở đầu vừa mã hoá Met).', 'Correct! 64 − 3 = 61 codons encoding 20 amino acids (AUG starts translation and codes Met).')
-              },
-              {
-                text: q('20 codon vì chỉ có đúng 20 loại amino acid trong tự nhiên', '20 codons because there are only 20 natural amino acids'),
-                feedback: q('Nhiều codon khác nhau có thể cùng mã hoá một loại amino acid; số codon mã hoá là 64 − 3 = 61.', 'Multiple codons can code for the same amino acid; coding codons equal 64 − 3 = 61.')
-              },
-              {
-                text: q('60 codon vì phải trừ thêm codon mở đầu AUG không mã hoá', '60 codons because start codon AUG supposedly codes nothing'),
-                feedback: q('Codon AUG vừa mở đầu dịch mã vừa mã hoá amino acid methionine (Met), nên vẫn tính trong 61 codon.', 'AUG both starts translation and codes methionine (Met), so it counts among the 61.')
-              },
-              {
-                text: q('64 codon vì mọi bộ ba trên mRNA đều mã hoá amino acid', '64 codons because every mRNA triplet codes an amino acid'),
-                feedback: q('Ba codon kết thúc UAA, UAG, UGA không mã hoá amino acid nào.', 'The three stop codons UAA, UAG, and UGA do not code for any amino acid.')
-              }
+              { text: q('151 amino acid', '151 amino acids'), correct: true,
+                feedback: q('456 : 3 = 152 codon, bớt codon kết thúc.', '456 : 3 = 152 codons, minus the stop codon.') },
+              { text: q('152 amino acid', '152 amino acids'),
+                feedback: q('Con đã đếm mọi codon. Có phải codon nào cũng mang tới một amino acid không?', 'You counted every codon. Does every codon bring an amino acid?') },
+              { text: q('150 amino acid', '150 amino acids'),
+                feedback: q('Con đã bớt cả AUG. Con xem lại AUG có ứng với amino acid nào không.', 'You also took away AUG. Check whether AUG stands for an amino acid.') },
+              { text: q('456 amino acid', '456 amino acids'),
+                feedback: q('Con đang tính mỗi chữ một amino acid. Ribosome đọc mấy chữ một lần?', 'You gave one amino acid to each letter. How many letters does a ribosome read at a time?') }
             ],
-            explain: q('Trong 64 codon có 3 codon kết thúc không mã hoá amino acid, nên còn 64 − 3 = 61 codon mã hoá amino acid.', 'Of 64 codons, 3 are stop codons, leaving 64 − 3 = 61 amino-acid coding codons.')
+            explain: q('456 : 3 = 152 codon. Codon cuối chỉ báo kết thúc nên còn 152 − 1 = 151 amino acid. AUG vẫn được tính vì ứng với Met.', '456 : 3 = 152 codons. The last one only says stop, so 152 − 1 = 151 amino acids. AUG counts because it stands for Met.')
           },
           {
-            id: 'b9tm-p2',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: q(
-              'An nói: "Mỗi nucleotide trên mRNA mã hoá 1 amino acid, nên đoạn mRNA dài 9 nucleotide sẽ tạo 9 amino acid." An sai ở đâu?',
-              'An says: "Each mRNA nucleotide codes 1 amino acid, so a 9-nucleotide mRNA makes 9 amino acids." Where is An wrong?'
-            ),
+            id: 'b9tm-p2', type: 'mcq', kind: 'find-error',
+            figure: { svg: figAn, alt: q('Bài của An: dưới AUG ghi Met, dưới GCA ghi Ala, dưới UGA để trống, dưới CCU ghi Pro.', 'An’s paper: Met under AUG, Ala under GCA, nothing under UGA, Pro under CCU.') },
+            prompt: q('An dịch đoạn mRNA AUG-GCA-UGA-CCU từ trái sang phải thành chuỗi Met – Ala – Pro. Bảng codon ghi GCA là Ala, CCU là Pro. Bài của An sai ở đâu?', 'An translates the mRNA AUG-GCA-UGA-CCU from left to right as Met – Ala – Pro. The codon table says GCA is Ala and CCU is Pro. Where is the mistake?'),
             options: [
-              {
-                text: q('3 nucleotide mới lập 1 codon, nên 9 nu ứng với 3 codon', '3 nucleotides form 1 codon, so 9 nt equal 3 codons'),
-                correct: true,
-                feedback: q('Bắt lỗi chuẩn xác! Mã di truyền là mã bộ ba: 9 : 3 = 3 codon chứ không phải 9 amino acid.', 'Great catch! The genetic code is read in triplets: 9 : 3 = 3 codons, not 9 amino acids.')
-              },
-              {
-                text: q('Đoạn mRNA dài 9 nucleotide phải mã hoá tới 27 amino acid mới đúng', 'A 9-nucleotide mRNA must code for 27 amino acids instead'),
-                feedback: q('Phải chia 9 cho 3 (9 : 3 = 3 codon), không phải nhân 9 với 3.', 'Divide 9 by 3 (9 : 3 = 3 codons), do not multiply by 3.')
-              },
-              {
-                text: q('mRNA không tham gia dịch mã mà chỉ có DNA trực tiếp tạo amino acid', 'mRNA never joins translation; only DNA directly builds amino acids'),
-                feedback: q('mRNA là mạch khuôn trực tiếp cho ribosome đọc mã trong quá trình dịch mã.', 'mRNA is the direct template read by ribosomes during translation.')
-              },
-              {
-                text: q('Mỗi amino acid cần tới 4 nucleotide liên tiếp trên tRNA để mã hoá', 'Each amino acid requires 4 consecutive nucleotides on tRNA'),
-                feedback: q('Mã di truyền là bộ ba (3 nucleotide trên mRNA khớp bộ ba đối mã 3 nucleotide trên tRNA).', 'The code uses triplets (3 nucleotides on mRNA paired with 3-nt anticodons on tRNA).')
-              }
+              { text: q('An dịch tiếp sau một codon kết thúc', 'An went on after a stop codon'), correct: true,
+                feedback: q('Ribosome đã nhả chuỗi ở UGA nên không tới được CCU.', 'The ribosome lets the chain go at UGA and never reaches CCU.') },
+              { text: q('An viết Met trong khi AUG chỉ để mở đầu', 'An wrote Met although AUG is only a start sign'),
+                feedback: q('AUG làm hai việc một lúc. Con xem lại hình các loại codon.', 'AUG does two jobs at once. Look again at the picture of the kinds of codon.') },
+              { text: q('An gộp ba chữ trong khi phải đọc từng chữ', 'An grouped three letters instead of reading one by one'),
+                feedback: q('Bảng codon có 64 kiểu, kiểu nào cũng gồm ba chữ.', 'The table has 64 codons, and each one has three letters.') },
+              { text: q('An dịch từ mRNA trong khi phải dịch từ DNA', 'An used mRNA, but translation reads DNA directly'),
+                feedback: q('Con nhớ lại ribosome trượt dọc theo phân tử nào.', 'Remember which molecule the ribosome slides along.') }
             ],
-            explain: q('Mã di truyền là mã bộ ba (3 nucleotide = 1 codon), nên 9 nucleotide tương ứng 9 : 3 = 3 codon.', 'The genetic code is a triplet code (3 nucleotides = 1 codon), so 9 nucleotides equal 9 : 3 = 3 codons.')
+            explain: q('UGA là codon kết thúc. Chuỗi đúng chỉ có Met – Ala, phần CCU phía sau không được dịch.', 'UGA is a stop codon. The right chain is only Met – Ala; the CCU after it is not translated.')
           },
           {
-            id: 'b9tm-p3',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: q(
-              'Nếu đoạn mRNA AUG-CCC-GAA bị mất nucleotide thứ 4 (chữ C đầu của bộ ba thứ 2), khung đọc các bộ ba thay đổi ra sao?',
-              'If mRNA AUG-CCC-GAA loses its 4th nucleotide (first C of codon 2), how does the codon reading frame change?'
-            ),
+            id: 'b9tm-p3', type: 'mcq', kind: 'what-if',
+            prompt: q('Hai allele đột biến của cùng một gene. Allele M mất 1 cặp nucleotide ở gần đầu vùng mã hoá, allele N mất 1 cặp ở gần cuối. Protein nào thường khác bản gốc nhiều hơn?', 'Two mutant alleles come from the same gene. Allele M lost 1 base pair near the start of the coding part, allele N lost 1 pair near the end. Which protein usually differs more from the original?'),
             options: [
-              {
-                text: q('AUG giữ nguyên; các bộ ba từ vị trí 4 bị dịch khung', 'AUG stays intact; codons from site 4 shift frame'),
-                correct: true,
-                feedback: q('Đúng rồi! Mất chữ C ở vị trí 4 giữ nguyên bộ ba đầu AUG nhưng phần sau dồn thành CCG-AA (dịch khung đọc).', 'Right! Losing the 4th base leaves AUG unchanged while shifting the rest to CCG-AA.')
-              },
-              {
-                text: q('Chỉ bộ ba đầu AUG bị biến đổi, hai bộ ba đứng sau giữ nguyên', 'Only codon 1 (AUG) changes while codons 2 and 3 stay identical'),
-                feedback: q('Vị trí thứ 4 nằm ở bộ ba thứ 2 nên AUG không đổi, còn từ bộ ba thứ 2 trở đi bị dịch khung.', 'Site 4 is in codon 2, so AUG stays intact and downstream codons shift.')
-              },
-              {
-                text: q('Cả ba bộ ba đều giữ nguyên trình tự giống hệt mạch mRNA ban đầu', 'All three codons keep the exact original sequence unchanged'),
-                feedback: q('Mất 1 nucleotide làm thay đổi độ dài và khung đọc từ vị trí mất trở về sau.', 'Deleting 1 nucleotide changes length and shifts the downstream reading frame.')
-              },
-              {
-                text: q('Đoạn mRNA tự động nhân đôi thành 18 nucleotide để bù lại chỗ mất', 'The mRNA automatically doubles to 18 nucleotides to fill the gap'),
-                feedback: q('mRNA không tự nhân đôi để bù nucleotide bị mất.', 'mRNA does not double itself to replace a deleted nucleotide.')
-              }
+              { text: q('Protein do allele M tạo ra', 'The protein made from allele M'), correct: true,
+                feedback: q('Phần nằm sau chỗ mất ở allele M dài hơn nhiều.', 'Much more of allele M lies after the lost pair.') },
+              { text: q('Protein do allele N tạo ra', 'The protein made from allele N'),
+                feedback: q('Con đánh dấu chỗ mất rồi xem phần nào của mRNA bị chia nhóm lại.', 'Mark the lost pair, then see which part of the mRNA is grouped anew.') },
+              { text: q('Hai protein khác bản gốc như nhau', 'Both proteins differ equally'),
+                feedback: q('Số cặp mất bằng nhau, nhưng số codon bị ảnh hưởng thì sao?', 'The same number of pairs is lost, but what about the number of codons affected?') },
+              { text: q('Hai protein vẫn y như bản gốc', 'Both stay just like the original'),
+                feedback: q('Con thử bỏ một chữ trong một dãy rồi chia lại nhóm ba.', 'Take one letter out of a row and make groups of three again.') }
             ],
-            explain: q('Mất nucleotide ở vị trí 4 giữ nguyên bộ ba trước đó (AUG) nhưng làm dịch khung đọc các bộ ba từ vị trí 4 trở về sau.', 'Deleting nucleotide 4 preserves AUG before it but shifts the reading frame from site 4 onward.')
+            explain: q('Khung đọc lệch từ chỗ mất trở đi. Ở allele M gần như cả chuỗi bị đọc sai, ở allele N phần lớn chuỗi vẫn đúng.', 'The frame is shifted from the lost pair onwards. In allele M almost the whole chain is misread; in allele N most of it is still right.')
           },
           {
-            id: 'b9tm-p4',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q(
-              'Trong dịch mã, phân tử nào mang amino acid đến ribosome và khớp bộ ba đối mã với codon trên mRNA?',
-              'During translation, which molecule brings amino acids to the ribosome and pairs its anticodon with mRNA?'
-            ),
+            id: 'b9tm-p4', type: 'mcq', kind: 'explain',
+            prompt: q('Trên một tRNA đang mang Cys, các nhà khoa học đổi Cys thành Ala, còn bộ ba đối mã giữ nguyên. Trong ống nghiệm chỉ tRNA này nhận codon của Cys. Khi ribosome đọc codon đó thì sao?', 'On a tRNA carrying Cys, scientists turned the Cys into Ala and left the anticodon as it was. In the test tube only this tRNA fits the codon for Cys. What happens when a ribosome reads that codon?'),
             options: [
-              {
-                text: q('Phân tử tRNA (RNA vận chuyển)', 'Transfer RNA (tRNA)'),
-                correct: true,
-                feedback: q('Chính xác! tRNA có một đầu gắn amino acid và một bộ ba đối mã bắt cặp bổ sung với codon trên mRNA.', 'Correct! tRNA carries an amino acid and pairs its anticodon with the mRNA codon.')
-              },
-              {
-                text: q('Phân tử DNA mạch kép nằm cố định trong nhân tế bào', 'Double-stranded DNA staying fixed inside the nucleus'),
-                feedback: q('DNA làm khuôn phiên mã trong nhân, không trực tiếp vận chuyển amino acid tới ribosome.', 'DNA serves as the nuclear transcription template and does not carry amino acids.')
-              },
-              {
-                text: q('Phân tử tinh bột dự trữ năng lượng trong tế bào thực vật', 'Starch molecules storing energy in plant cells'),
-                feedback: q('Tinh bột là carbohydrate dự trữ, không tham gia vận chuyển amino acid.', 'Starch is a storage carbohydrate, not an amino acid carrier.')
-              },
-              {
-                text: q('Phân tử khí ethylene điều hoà quá trình chín của quả', 'Ethylene gas regulating fruit ripening'),
-                feedback: q('Ethylene là hormone thực vật giúp quả chín, không phải phân tử dịch mã.', 'Ethylene is a plant ripening hormone, not a translation carrier.')
-              }
+              { text: q('Ala được nối vào chuỗi polypeptide', 'Ala is added to the polypeptide'), correct: true,
+                feedback: q('Codon chỉ khớp với bộ ba đối mã, còn tRNA mang gì thì nối nấy.', 'A codon only fits the anticodon; whatever the tRNA carries is added.') },
+              { text: q('Cys vẫn được nối vào chuỗi', 'Cys is still added to the chain'),
+                feedback: q('Con xem lúc này trên tRNA còn Cys không.', 'Check whether there is any Cys left on that tRNA.') },
+              { text: q('Ribosome dừng lại và nhả chuỗi ra', 'The ribosome stops and drops the chain'),
+                feedback: q('Việc nhả chuỗi xảy ra ở loại codon nào?', 'At which kind of codon is the chain released?') },
+              { text: q('Codon đó tự đổi thành codon của Ala', 'That codon turns into a codon for Ala'),
+                feedback: q('Dịch mã chỉ đọc mRNA, chữ trên mRNA không đổi.', 'Translation only reads the mRNA; its letters do not change.') }
             ],
-            explain: q('tRNA (RNA vận chuyển) mang amino acid đặc hiệu và có bộ ba đối mã khớp bổ sung với codon trên mRNA tại ribosome.', 'tRNA delivers specific amino acids and matches its anticodon to mRNA codons at the ribosome.')
+            explain: q('Thí nghiệm này làm thật năm 1962. Bộ ba đối mã quyết định tRNA vào codon nào, ribosome không kiểm tra amino acid tRNA đang mang.', 'This was really done in 1962. The anticodon decides which codon a tRNA goes to; the ribosome does not check the amino acid it carries.')
           },
           {
-            id: 'b9tm-p5',
-            type: 'mcq',
-            kind: 'connect',
-            figure: { svg: figConnect, alt: q('Liên hệ phiên mã Bài 39 với dịch mã Bài 40 khi DNA đổi từ GGG sang GGT', 'Connecting Lesson 39 transcription to Lesson 40 translation when DNA changes GGG to GGT') },
-            prompt: q(
-              'Liên hệ Bài 39 (Phiên mã tạo RNA): nếu một đột biến thay thế làm bộ ba GGG trên mạch khuôn DNA đổi thành GGT, codon tương ứng trên mRNA sẽ đổi thành gì?',
-              'Connecting to Lesson 39 (Transcription): if a substitution changes DNA template triplet GGG to GGT, what does the mRNA codon become?'
-            ),
+            id: 'b9tm-p5', type: 'mcq', kind: 'connect',
+            figure: { svg: figTable, alt: q('Trên mạch khuôn DNA, CCA đổi thành CCG. Bảng codon có một hàng của Gly và một hàng của Pro.', 'On the DNA template strand CCA changes to CCG. The codon table has one row for Gly and one for Pro.') },
+            prompt: q('Ở bài về DNA con đã học phiên mã. Một đột biến đổi bộ ba CCA trên mạch khuôn DNA thành CCG. Con dùng bảng trong hình. Codon mRNA và amino acid đổi thế nào?', 'You learned transcription in the lesson on DNA. A mutation changes the triplet CCA on the DNA template strand to CCG. Use the table in the picture. What happens to the mRNA codon and the amino acid?'),
             options: [
-              {
-                text: q('Đổi từ CCC thành CCA', 'Changes from CCC to CCA'),
-                correct: true,
-                feedback: q('Kết nối chuẩn xác! Theo nguyên tắc bổ sung phiên mã (G–C, T–A), DNA GGT phiên mã thành mRNA CCA.', 'Spot-on link! By transcription pairing (G–C, T–A), DNA GGT transcribes to mRNA CCA.')
-              },
-              {
-                text: q('Giữ nguyên CCC vì phiên mã không phụ thuộc trình tự DNA', 'Stays CCC because transcription ignores the DNA sequence'),
-                feedback: q('Phiên mã dựa trực tiếp trên mạch khuôn DNA theo nguyên tắc bổ sung.', 'Transcription directly follows complementary pairing on the DNA template.')
-              },
-              {
-                text: q('Đổi thành CCT có chứa nucleotide loại thymine (T)', 'Changes to CCT containing the base thymine (T)'),
-                feedback: q('RNA không có T (chỉ có A, U, G, C), hơn nữa T trên DNA bắt cặp với A trên mRNA.', 'RNA has no T (only A, U, G, C), and DNA T pairs with mRNA A.')
-              },
-              {
-                text: q('Đổi ngược lại thành quá trình tái bản DNA mạch kép', 'Reverses into double-stranded DNA replication'),
-                feedback: q('Đột biến trên DNA vẫn phiên mã sang mRNA theo nguyên tắc bổ sung A–U, T–A, G–C, C–G.', 'Mutated DNA still transcribes to mRNA via A–U, T–A, G–C, C–G.')
-              }
+              { text: q('GGU thành GGC, vẫn là Gly', 'GGU becomes GGC, still Gly'), correct: true,
+                feedback: q('Chữ thứ ba đổi nhưng cả bốn codon GG… đều cùng nghĩa.', 'The third letter changes, but all four GG… codons mean the same.') },
+              { text: q('GGT thành GGC, vẫn là Gly', 'GGT becomes GGC, still Gly'),
+                feedback: q('Con tìm chữ T trong bảng codon mRNA xem có không.', 'Look for the letter T in the mRNA codon table.') },
+              { text: q('CCA thành CCG, vẫn là Pro', 'CCA becomes CCG, still Pro'),
+                feedback: q('Đó là chữ trên mạch khuôn DNA. mRNA phải ghép bổ sung với mạch này.', 'Those are the letters of the DNA template. The mRNA must pair with them.') },
+              { text: q('GGA thành GGG, vẫn là Gly', 'GGA becomes GGG, still Gly'),
+                feedback: q('Hai chữ đầu đúng rồi. Con ghép lại chữ thứ ba theo nguyên tắc bổ sung.', 'The first two letters are right. Pair the third one again.') }
             ],
-            explain: q('Theo nguyên tắc bổ sung phiên mã (G–C, T–A), bộ ba DNA GGT phiên mã thành codon CCA trên mRNA thay vì CCC.', 'By transcription base pairing (G–C, T–A), DNA GGT transcribes into mRNA codon CCA instead of CCC.')
+            explain: q('C ghép với G, A ghép với U, G ghép với C. Vậy GGU thành GGC. Cả hai đều ứng với Gly nên protein không đổi. Đây là một đột biến trung tính.', 'C pairs with G, A with U, G with C. So GGU becomes GGC. Both stand for Gly and the protein stays the same. This mutation is neutral.')
           },
           {
-            id: 'b9tm-p6',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q(
-              'Cây cẩm tú cầu có cùng kiểu gene nhưng trồng ở đất có độ pH khác nhau lại ra hoa màu khác nhau. Hiện tượng này cho thấy điều gì?',
-              'Hydrangea plants with identical genotypes produce different flower colors in soils of different pH. What does this show?'
-            ),
+            id: 'b9tm-p6', type: 'mcq', kind: 'explain',
+            prompt: q('Cô Lan giâm một cành của cây cẩm tú cầu hoa xanh lam sang chậu đất khác, ít chua hơn. Cành lớn lên cho hoa màu hồng. Kết luận nào đúng?', 'Lan takes a cutting from a hydrangea with blue flowers and plants it in another soil, less acidic than before. The new plant has pink flowers. Which conclusion is right?'),
             options: [
-              {
-                text: q('Tính trạng do kiểu gene quy định và chịu tác động môi trường', 'Traits depend on genotype and environmental conditions'),
-                correct: true,
-                feedback: q('Đúng trọng tâm! Kiểu gene quy định khả năng tổng hợp protein, còn môi trường (như pH đất) ảnh hưởng đến sự biểu hiện tính trạng.', 'Right on target! Genotype guides protein synthesis while environment (like soil pH) shapes trait expression.')
-              },
-              {
-                text: q('Tính trạng màu hoa chỉ do độ pH đất quyết định, không liên quan đến gene', 'Flower color depends only on soil pH with zero gene involvement'),
-                feedback: q('Cả kiểu gene lẫn điều kiện môi trường đều góp phần tạo nên tính trạng biểu hiện.', 'Both genotype and environment contribute to the expressed trait.')
-              },
-              {
-                text: q('Độ pH đất luôn biến cây cẩm tú cầu thành một loài thực vật khác hẳn', 'Soil pH always turns hydrangea into a completely different species'),
-                feedback: q('Cây vẫn giữ nguyên loài và kiểu gene, chỉ thay đổi màu hoa biểu hiện theo pH đất.', 'The species and genotype stay the same; only flower color expression shifts with pH.')
-              },
-              {
-                text: q('Cây cẩm tú cầu không chứa phân tử DNA hay protein trong cánh hoa', 'Hydrangea petals contain neither DNA nor protein molecules'),
-                feedback: q('Mọi tế bào thực vật sống đều có DNA và protein tham gia tạo sắc tố hoa.', 'All living plant cells contain DNA and proteins involved in flower pigments.')
-              }
+              { text: q('Kiểu gene vẫn vậy, đất làm màu hoa khác đi', 'The genotype is the same; the soil changed the colour'), correct: true,
+                feedback: q('Cành giâm mang nguyên bộ gene của cây cũ.', 'A cutting has all the genes of the old plant.') },
+              { text: q('Đất mới đã gây đột biến ở gene màu hoa', 'The new soil caused a mutation in the colour gene'),
+                feedback: q('Con thử nghĩ xem đem cành này trồng lại đất cũ thì hoa sẽ ra màu gì.', 'Think about what colour it would be if you moved it back to the old soil.') },
+              { text: q('Màu hoa do đất tạo ra, gene không góp gì', 'Soil alone makes the colour; genes do nothing'),
+                feedback: q('Nhiều loài hoa khác trồng ở đúng loại đất đó lại không đổi màu.', 'Many other flowers in the same soil do not change colour.') },
+              { text: q('Cành giâm đã nhận thêm gene mới từ đất', 'The cutting took up new genes from the soil'),
+                feedback: q('Rễ hút nước và chất khoáng, không hút gene.', 'Roots take in water and minerals, not genes.') }
             ],
-            explain: q('Gene quy định protein và tính trạng, nhưng điều kiện môi trường (như pH đất ở cẩm tú cầu) cũng tác động đến sự biểu hiện tính trạng.', 'Genes specify proteins and traits, while environmental factors like soil pH also affect expression.')
+            explain: q('Gene cho cây khả năng tạo chất màu, còn đất chua hay không quyết định chất màu ấy hiện lam hay hồng. Tính trạng là kết quả của cả gene và môi trường.', 'Genes let the plant make the pigment; the acidity of the soil decides whether it looks blue or pink. A trait comes from both genes and surroundings.')
           }
         ]
       },
-
       apply: {
-        intro: q(
-          'Vận dụng kiến thức dịch mã và đột biến gene vào chọn giống cây trồng và bảo vệ sức khoẻ hằng ngày.',
-          'Apply translation and gene mutation concepts to crop breeding and everyday health protection.'
-        ),
-        mission: q(
-          'Tìm hiểu thêm một ví dụ đột biến có lợi ở cây trồng Việt Nam (như lúa CM5) và liệt kê 2 cách hạn chế tiếp xúc tia UV, hoá chất gây đột biến.',
-          'Explore one beneficial crop mutation in Vietnam (like CM5 rice) and list 2 ways to limit UV and chemical mutagens.'
-        ),
+        intro: q('Con dùng điều vừa học để chọn giống lúa, giữ an toàn trong bếp và giải thích một đột biến.', 'Use what you have learned to choose rice plants, stay safe in the kitchen and explain a mutation.'),
+        mission: q('Con viết một dãy từ có ba chữ cái, ví dụ CON CUA ĐEN. Xoá một chữ cái ở từ đầu rồi chia lại từng nhóm ba. Đố cả nhà đọc được, rồi giải thích vì sao đột biến mất một cặp làm lệch khung đọc.', 'Write a row of three-letter words, such as THE CAT SAT. Rub out one letter in the first word and make groups of three again. Ask your family to read it, then explain how losing one base pair shifts the reading frame.'),
         questions: [
           {
-            id: 'b9tm-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q(
-              'Viện Di truyền Nông nghiệp tạo giống lúa đột biến CM5 năng suất cao, chịu rét và chịu mặn tốt; còn bệnh thiếu máu hồng cầu hình liềm ở người do thay 1 cặp T–A thành A–T. Hai ví dụ này chứng tỏ điều gì?',
-              'Vietnam’s Agricultural Genetics Institute bred mutant CM5 rice with high yield and salt/cold tolerance, while sickle-cell anemia stems from one T–A to A–T change. What do both prove?'
-            ),
+            id: 'b9tm-a1', type: 'mcq', kind: 'real-world',
+            prompt: q('Giả sử một nhóm chiếu tia gamma vào 10 000 hạt lúa để tìm giống chịu mặn, rồi gieo thành cây. Bước tiếp theo nào hợp lí nhất?', 'Suppose a team treats 10,000 rice seeds with gamma rays, looking for a variety that can stand salt, and grows the plants. Which next step makes the most sense?'),
             options: [
-              {
-                text: q('Đột biến vừa có thể gây hại vừa tạo nguồn chọn giống quý', 'Mutations can both cause harm and supply valuable breeding traits'),
-                correct: true,
-                feedback: q('Chính xác! Đột biến gene có hai mặt: có thể gây bệnh di truyền nhưng cũng cung cấp biến dị quý cho chọn giống (lúa CM5, cà chua giàu GABA).', 'Correct! Gene mutations have two sides: causing genetic disorders yet providing valuable breeding traits.')
-              },
-              {
-                text: q('Mọi đột biến thay thế 1 cặp nucleotide đều gây cùng một bệnh ở mọi loài', 'Every single-base substitution causes the exact same disease across species'),
-                feedback: q('Hậu quả đột biến phụ thuộc gene bị đột biến, tổ hợp gene và môi trường, không giống nhau ở mọi loài.', 'Mutation effects depend on the gene, genotype, and environment, varying widely across species.')
-              },
-              {
-                text: q('Giống lúa đột biến CM5 hoàn toàn không thay đổi cấu trúc gene nào', 'Mutant CM5 rice has no changes in any gene structure at all'),
-                feedback: q('Đột biến gene bản chất là biến đổi trong cấu trúc của gene tạo ra allele mới.', 'Gene mutations inherently alter gene structure to create new alleles.')
-              },
-              {
-                text: q('Bệnh thiếu máu hồng cầu hình liềm ở người do ăn gạo lúa CM5 gây ra', 'Sickle-cell anemia in humans is caused by eating CM5 rice'),
-                feedback: q('Hai ví dụ hoàn toàn độc lập: lúa CM5 là giống cây chọn tạo an toàn, còn hồng cầu hình liềm là bệnh di truyền ở allele Hbβ.', 'The two examples are unrelated: CM5 is a safe crop variety, while sickle-cell anemia involves the human Hbβ allele.')
-              }
+              { text: q('Trồng thử trên đất mặn, giữ lại cây sống khoẻ', 'Test the plants in salty soil and keep the strong ones'), correct: true,
+                feedback: q('Phải thử mới biết cây nào mang đột biến cần tìm.', 'Only a test shows which plants carry the mutation they want.') },
+              { text: q('Lấy hạt mọi cây, vì cây nào cũng đã chịu mặn', 'Keep seeds from all plants, as all can now stand salt'),
+                feedback: q('Tia gamma đâu biết người ta cần tính trạng nào.', 'Gamma rays do not know which trait people want.') },
+              { text: q('Chiếu thêm nhiều lần tới khi gene chịu mặn hiện ra', 'Add more rays until the salt gene has to appear'),
+                feedback: q('Thêm tia là thêm đột biến ở chỗ bất kì, cây còn dễ chết hơn.', 'More rays mean more mutations anywhere, and more plants die.') },
+              { text: q('Bỏ hết các cây, vì cây đột biến thì luôn yếu', 'Throw all plants away, as mutants are always weak'),
+                feedback: q('Con nhớ lại các giống lúa trong phần giải thích.', 'Remember the rice varieties in the explanation part.') }
             ],
-            explain: q('Đột biến gene có thể gây bệnh hại (hồng cầu hình liềm) nhưng cũng là nguồn nguyên liệu quý cho chọn giống (lúa CM5, cà chua giàu GABA).', 'Gene mutations can cause disorders (sickle-cell anemia) or provide valuable traits for breeding (CM5 rice, high-GABA tomatoes).')
+            explain: q('Đột biến ngẫu nhiên, phần lớn không giúp gì hoặc có hại. Người chọn giống phải trồng thử rất nhiều cây, chọn cây tốt qua nhiều vụ.', 'Mutations are random; most do not help or are harmful. Breeders test very many plants and choose good ones over many seasons.')
           },
           {
-            id: 'b9tm-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q(
-              'Biện pháp nào sau đây giúp hạn chế tiếp xúc với các tác nhân vật lí và hoá học gây đột biến gene có hại trong đời sống?',
-              'Which everyday habit helps reduce exposure to physical and chemical agents that cause harmful gene mutations?'
-            ),
+            id: 'b9tm-a2', type: 'mcq', kind: 'real-world',
+            prompt: q('Một số nấm mốc trên lạc tạo ra aflatoxin, chất có thể làm hỏng DNA. Con thấy vài hạt lạc đã mốc xanh. Nên làm gì với những hạt đó?', 'Some moulds on peanuts make aflatoxin, a substance that can damage DNA. You find a few peanuts with green mould. What should you do with those peanuts?'),
             options: [
-              {
-                text: q('Che chắn tia UV khi nắng gắt và tránh hoá chất độc hại', 'Block UV in harsh sun and avoid toxic chemicals'),
-                correct: true,
-                feedback: q('Chuẩn xác! Tia UV mạnh, tia X quá liều và hoá chất ô nhiễm là tác nhân gây đột biến; phòng tránh đúng cách giúp bảo vệ DNA tế bào.', 'Spot on! Strong UV, excessive X-rays, and toxic chemicals are mutagens; proper protection safeguards DNA.')
-              },
-              {
-                text: q('Đứng phơi nắng gắt giữa trưa không che chắn để tăng hấp thụ tia UV', 'Stand unprotected in harsh midday sun to absorb more UV light'),
-                feedback: q('Tia UV cường độ mạnh có thể gây tổn thương DNA và đột biến ở tế bào da.', 'Intense UV radiation can damage DNA and cause mutations in skin cells.')
-              },
-              {
-                text: q('Chụp tia X y tế liên tục mỗi tuần dù không có chỉ định của bác sĩ', 'Take medical X-rays every week without a doctor’s order'),
-                feedback: q('Tia X là bức xạ ion hoá có thể gây đột biến; chỉ chụp khi thật sự cần theo chỉ định bác sĩ.', 'X-rays are ionizing radiation that can cause mutations; only use when medically prescribed.')
-              },
-              {
-                text: q('Đốt rác thải nhựa ngay trong phòng kín để khử mùi không khí', 'Burn plastic waste inside a closed room to deodorize the air'),
-                feedback: q('Khói đốt nhựa sinh ra nhiều hoá chất độc hại gây ô nhiễm và tăng nguy cơ đột biến.', 'Burning plastic releases toxic pollutants that increase mutation risks.')
-              }
+              { text: q('Bỏ đi, không ăn và cũng không cho gà ăn', 'Throw them away and do not feed them to chickens'), correct: true,
+                feedback: q('Mốc ăn sâu vào trong hạt nên không gỡ sạch được.', 'Mould grows deep into the nut and cannot be cleaned off.') },
+              { text: q('Rang thật kĩ ở lửa to rồi ăn bình thường', 'Roast them well on high heat, then eat them'),
+                feedback: q('Rang giết được nấm mốc, nhưng aflatoxin chịu nhiệt nên vẫn còn lại.', 'Roasting kills the mould, but aflatoxin stands heat and some is left.') },
+              { text: q('Rửa sạch lớp mốc, để ráo rồi đem nấu xôi', 'Wash off the mould, dry them and cook them with rice'),
+                feedback: q('Lớp mốc nhìn thấy chỉ là phần bên ngoài.', 'The mould you can see is only the outside part.') },
+              { text: q('Phơi nắng cho lớp mốc khô rồi cất ăn dần', 'Dry the mould in the sun and store them to eat later'),
+                feedback: q('Mốc khô đi nhưng chất độc đã tạo ra thì không bay mất.', 'The mould dries, but the poison already made does not go away.') }
             ],
-            explain: q('Tia UV mạnh, tia X không cần thiết và hoá chất ô nhiễm là tác nhân gây đột biến nên cần che chắn nắng và tránh hoá chất độc hại.', 'Strong UV, unnecessary X-rays, and toxic pollutants are mutagens, so sun protection and chemical safety matter.')
+            explain: q('Aflatoxin là một chất gây đột biến và có thể gây ung thư gan. Con bỏ hạt mốc, hạt đổi màu, hạt teo. Lạc mới mua thì cất chỗ khô, mát và không để quá lâu.', 'Aflatoxin causes mutations and can cause liver cancer. Throw away mouldy, discoloured or shrivelled nuts. Keep fresh peanuts dry and cool, and not for too long.')
           },
           {
-            id: 'b9tm-a3',
-            type: 'open',
-            kind: 'explain',
-            prompt: q(
-              'Giải thích ngắn gọn vì sao thay thế 1 cặp nucleotide trong gene có thể làm đổi tính trạng cơ thể (nêu đủ gene → mRNA → protein → tính trạng).',
-              'Briefly explain why substituting 1 base pair in a gene can alter an organism’s trait (include gene → mRNA → protein → trait).'
-            ),
+            id: 'b9tm-a3', type: 'open', kind: 'explain',
+            prompt: q('Cùng là thay một cặp nucleotide, có khi tính trạng đổi, có khi không. Con giải thích cả hai trường hợp, đi từ gene tới mRNA, protein và tính trạng.', 'Swapping one base pair sometimes changes a trait and sometimes does not. Explain both cases, going from gene to mRNA, protein and trait.'),
             points: [
-              q('Đột biến trên gene làm đổi codon tương ứng trên mRNA khi phiên mã.', 'A gene mutation changes the matching mRNA codon during transcription.'),
-              q('Codon mới có thể làm đổi amino acid trong chuỗi polypeptide khi dịch mã.', 'The new codon can replace an amino acid in the polypeptide during translation.'),
-              q('Protein đổi cấu trúc hoặc chức năng dẫn đến thay đổi tính trạng biểu hiện.', 'Altered protein structure or function leads to a changed trait.')
+              q('Gene đổi một cặp thì khi phiên mã, một codon trên mRNA đổi theo.', 'One pair changes in the gene, so one codon changes in the mRNA.'),
+              q('Codon mới ứng với amino acid khác, protein làm việc khác đi, tính trạng có thể đổi.', 'The new codon stands for another amino acid, the protein works differently, and the trait may change.'),
+              q('Codon mới cùng nghĩa với codon cũ thì protein và tính trạng giữ nguyên.', 'If the new codon means the same as the old one, the protein and the trait stay the same.')
             ],
-            model: q(
-              'Khi 1 cặp nucleotide trên gene bị thay thế, phiên mã tạo mRNA mang codon mới. Khi dịch mã tại ribosome, codon mới có thể gắn amino acid khác vào chuỗi polypeptide, làm đổi cấu trúc và chức năng protein, từ đó làm biến đổi tính trạng cơ thể.',
-              'When 1 base pair in a gene is substituted, transcription makes mRNA with a new codon. During translation at the ribosome, this codon can insert a different amino acid into the polypeptide, altering protein structure and function and changing the trait.'
-            ),
-            explain: q('Câu trả lời đầy đủ nối đúng 4 mắt xích: gene (DNA) → mRNA → protein → tính trạng.', 'A complete answer links all 4 steps: gene (DNA) → mRNA → protein → trait.')
+            model: q('Thay một cặp trên gene làm một codon trên mRNA đổi. Nếu codon mới ứng với amino acid khác thì protein có thể đổi hình dạng và làm việc khác đi, tính trạng đổi theo, như ở hồng cầu hình liềm. Nếu codon mới vẫn ứng với amino acid cũ thì protein y như trước, tính trạng không đổi.', 'Swapping one pair in the gene changes one codon in the mRNA. If the new codon stands for another amino acid, the protein may change shape and work differently, and the trait changes, as in sickle cells. If the new codon still stands for the old amino acid, the protein is the same and so is the trait.'),
+            explain: q('Bài làm tốt có đủ bốn mắt xích và nói được vì sao có codon đổi mà amino acid không đổi.', 'A good answer has all four links and says why a codon can change while the amino acid does not.')
           }
         ]
       },
