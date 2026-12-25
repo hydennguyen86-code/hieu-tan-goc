@@ -292,13 +292,19 @@ D['p6-spring'] = async function (page) {
 };
 
 D['m6-sets'] = async function (page) {
-  // the widget has no data-role: buttons are found by their text, as a child reads them
-  const btn = (re) => page.locator(EX + '.wk-btn').filter({ hasText: re }).first();
-  await btn(/Hàng trăm/).click();
+  // pick a number, then guess: two numbers right on the first try in each of the three tabs
+  const guess = async (id, value) => { await tap(page, '[data-case="' + id + '"]'); await tap(page, '[data-role="choices"] [data-guess="' + value + '"]'); };
+  await tap(page, '[data-mode="inspect"]');
+  await guess('c1', '600');          // 3 619: the 6 is in the hundreds place
+  await guess('c3', '6000');         // 6 247: the 6 is in the thousands place
   await waitTask(page, 'inspect');
-  await page.locator(EX + '.wk-btn').getByText('+1', { exact: true }).first().click();
-  await btn(/Số La Mã/).click();
-  await page.locator(EX + '.wk-btn').getByText('19', { exact: true }).first().click();
+  await tap(page, '[data-mode="change-digit"]');
+  await guess('d1', '2693');         // 2 683 + 10
+  await guess('d2', '5057');         // 4 957 + 100, with a carry
+  await waitTask(page, 'change-digit');
+  await tap(page, '[data-mode="roman"]');
+  await guess('r2', 'XVI');
+  await guess('r1', 'XXIX');
   await waitAll(page, 'm6-sets', ['inspect', 'change-digit', 'roman']);
 };
 
@@ -310,10 +316,29 @@ async function nudge(page, sel, key, n) {
 }
 
 D['m6-shapes'] = async function (page) {
-  await nudge(page, 'input[type="range"]', 'ArrowRight');          // resize the rectangle
+  const type = async function (kind, value) {
+    await page.locator(EX + '[data-role="' + kind + '-input"]').fill(String(value));
+    await tap(page, '[data-role="' + kind + '-check"]');
+  };
+  // rectangle 7 by 3, then 9 by 3 (only the first check of a size counts)
+  await type('rect', 21);
+  await nudge(page, '[data-role="rect-a"]', 'ArrowRight');
+  await type('rect', 27);
   await waitTask(page, 'resize-rect');
-  await byText(page, /Hình bình hành/).click();
-  await byText(page, /Cắt ghép thành hình chữ nhật/).click();
+  // parallelogram, base 7: tilted to height 4, then to height 3
+  await pick(page, 'mode', 'para');
+  await nudge(page, '[data-role="para-tilt"]', 'ArrowRight');
+  await type('para', 28);
+  await nudge(page, '[data-role="para-tilt"]', 'ArrowRight');
+  await type('para', 21);
+  await waitTask(page, 'switch-para');
+  // cut and move: area the same, sides 9 and 4, perimeter smaller
+  await pick(page, 'mode', 'cut');
+  for (const c of [['0', '1'], ['1', '0'], ['2', '2']]) {
+    await pick(page, 'cut-case', c[0]);
+    await pick(page, 'cut-pick', c[1]);
+    await tap(page, '[data-role="cut-go"]');
+  }
   await waitAll(page, 'm6-shapes', ['resize-rect', 'switch-para', 'cut-move']);
 };
 
@@ -424,15 +449,25 @@ D['m6-gcd-lcm'] = async function (page) {
 };
 
 D['m6-integer-ops'] = async function (page) {
-  // Bài 1: 20 − (12 − 5 + 3): a minus before the bracket flips every sign inside
-  const terms = () => page.locator(EX + '.wk-row').filter({ hasText: /Chạm số hạng/ }).first().locator('button');
-  for (let i = 0; i < 3; i++) await terms().nth(i).click();
-  await byText(page, /Kiểm tra kết quả/).click();
+  // signs first, then Check; the first check of a case counts, two right cases for each kind of bracket
+  const signs = async function (id, list) {
+    await tap(page, '[data-value="' + id + '"]');
+    for (let i = 0; i < 3; i++) await pick(page, 'sign-' + i, list[i]);
+    await tap(page, '[data-role="check"]');
+  };
+  await signs('m1', ['-', '+', '-']);
+  await signs('m2', ['+', '-', '+']);
   await waitTask(page, 'minus-bracket');
-  // Bài 3: a plus before the bracket keeps the signs
-  await byText(page, /Bài 3/).click();
-  await byText(page, /Kiểm tra kết quả/).click();
-  await byText(page, /Ước số nguyên/).click();
+  await signs('p1', ['+', '-', '+']);
+  await signs('p2', ['-', '+', '-']);
+  await waitTask(page, 'plus-bracket');
+  // divisor cards: 10 -> −5, 2, −10 and 9 -> −3, 9, −9 (places in the row of six)
+  await pick(page, 'mode', 'divisors');
+  for (const c of [['0', ['0', '3', '4']], ['2', ['1', '3', '5']]]) {
+    await pick(page, 'number', c[0]);
+    for (const k of c[1]) await pick(page, 'cards', k);
+    await tap(page, '[data-role="check-div"]');
+  }
   await waitAll(page, 'm6-integer-ops', ['minus-bracket', 'plus-bracket', 'divisors']);
 };
 
@@ -522,6 +557,25 @@ D['p6-earth-moon-scale'] = async function (page) {
   await nudge(page, '[data-role="earth-slider"]', 'ArrowRight', 2);
   await guess('overflow');
   await waitAll(page, 'p6-earth-moon-scale', ['predict-moon-ball', 'test-sizes']);
+};
+
+D['m6-whole-ops'] = async function (page) {
+  // predict the quotient, then the remainder; two divisions right on the first try in each tab
+  const guess = (value) => tap(page, '[data-role="choices"] [data-guess="' + value + '"]');
+  await tap(page, '[data-mode="exact"]');
+  await tap(page, '[data-case="e1"]'); await guess('4');    // 28 : 7
+  await tap(page, '[data-case="e2"]'); await guess('6');    // 30 : 5
+  await waitTask(page, 'exact');
+  await tap(page, '[data-mode="remainder"]');
+  await tap(page, '[data-case="m1"]'); await guess('3');    // 33 = 6 · 5 + 3
+  await tap(page, '[data-case="m3"]'); await guess('7');    // 39 = 8 · 4 + 7
+  await waitTask(page, 'remainder');
+  await tap(page, '[data-mode="change-divisor"]');          // 22 balls, the divisor starts at 5
+  await nudge(page, '[data-role="div-slider"]', 'ArrowRight');
+  await guess('4');                                         // 22 = 6 · 3 + 4
+  await nudge(page, '[data-role="div-slider"]', 'ArrowRight');
+  await guess('1');                                         // 22 = 7 · 3 + 1
+  await waitAll(page, 'm6-whole-ops', ['exact', 'remainder', 'change-divisor']);
 };
 
 module.exports = D;
