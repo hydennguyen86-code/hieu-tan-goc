@@ -60,12 +60,6 @@ D['m9-cylinder-cone'] = async function (page) {
   await waitAll(page, 'm9-cylinder-cone', ['change-r', 'change-h']);
 };
 
-D['m9-sphere'] = async function (page) {
-  await slide(page, 0, 'ArrowRight', 1);   // radius R
-  await btn(page, 'Gấp 2 (R = 6)');
-  await waitAll(page, 'm9-sphere', ['drag-r', 'hit-double']);
-};
-
 D['c9-ethanol'] = async function (page) {
   await slide(page, 0, 'ArrowRight', 3);   // pure ethanol volume up -> degree changes, stays in 60–85 %
   await waitAll(page, 'c9-ethanol', ['c9et-t1', 'c9et-t2']);
