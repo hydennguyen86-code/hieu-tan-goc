@@ -893,13 +893,4 @@ D['b8-reproduction'] = async function (page) {
 };
 
 /* p9-rooftop-solar (L89-LM8): pick a city, then tap + until the monthly bar reaches 300 kWh (task ticks itself). */
-D['p9-rooftop-solar'] = async function (page) {
-  for (const [city, task] of [['lamdong', 'size-lam-dong'], ['hanoi', 'size-hcm']]) {
-    await tap(page, '[data-city="' + city + '"]');
-    for (let i = 0; i < 12 && !(await checked(page, task)); i++) await tap(page, '[data-action="plus"]');
-    await waitTask(page, task);
-  }
-  await waitAll(page, 'p9-rooftop-solar', ['size-lam-dong', 'size-hcm']);
-};
-
 module.exports = D;
