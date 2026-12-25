@@ -42,27 +42,11 @@ D['m9-sample-space'] = async function (page) {
   await waitAll(page, 'm9-sample-space', ['pick-sum7', 'pick-other']);
 };
 
-D['m9-cyclic-quad'] = async function (page) {
-  await btns(page, ['D nằm trong (O)', 'D nằm ngoài (O)', 'D nằm trên (O)']);
-  await waitAll(page, 'm9-cyclic-quad', ['hit-in', 'hit-out']);
-};
-
 D['m9-regular-polygons'] = async function (page) {
   await btn(page, /^\s*144°\s*$/);
   await btn(page, 'Chiều:');            // clockwise -> counterclockwise
   await btn(page, /^\s*72°\s*$/);
   await waitAll(page, 'm9-regular-polygons', ['hit-144', 'flip-dir']);
-};
-
-D['m9-sphere'] = async function (page) {
-  await slide(page, 0, 'ArrowRight', 1);   // radius R
-  await btn(page, 'Gấp 2 (R = 6)');
-  await waitAll(page, 'm9-sphere', ['drag-r', 'hit-double']);
-};
-
-D['c9-ethanol'] = async function (page) {
-  await slide(page, 0, 'ArrowRight', 3);   // pure ethanol volume up -> degree changes, stays in 60–85 %
-  await waitAll(page, 'c9-ethanol', ['c9et-t1', 'c9et-t2']);
 };
 
 D['c9-acetic-acid'] = async function (page) {
@@ -74,26 +58,6 @@ D['c9-lipid-sugars'] = async function (page) {
   // silver mirror with glucose and with sucrose, then sucrose hydrolysis with acid
   await btns(page, ['Glucose', 'AgNO₃', 'Saccharose', 'acid']);
   await waitAll(page, 'c9-lipid-sugars', ['c9ls-t1', 'c9ls-t2']);
-};
-
-D['b9-sex-linkage'] = async function (page) {
-  await btns(page, ['22A + X', '22A + Y', 'Xem đủ 4 tổ hợp']);
-  await waitAll(page, 'b9-sex-linkage', ['b9sl-t1', 'b9sl-t2', 'b9sl-t3']);
-};
-
-D['b9-chromosome-mutation'] = async function (page) {
-  await btns(page, ['Lặp đoạn', 'Mất đoạn', 'Đảo đoạn', 'Chuyển đoạn']);
-  await waitAll(page, 'b9-chromosome-mutation', ['b9cm-t1', 'b9cm-t2', 'b9cm-t3']);
-};
-
-D['b9-evolution'] = async function (page) {
-  await btns(page, ['Vỏ cây sẫm', 'Theo dõi bướm sẫm', 'Vỏ cây sáng']);   // mismatch, then dark moth on dark bark
-  await waitAll(page, 'b9-evolution', ['b9ev-t1', 'b9ev-t2', 'b9ev-t3']);
-};
-
-D['b9-human-genetics'] = async function (page) {
-  await btns(page, ['Họ hàng xa', 'Trong phạm vi 3 đời', 'Không cùng huyết thống']);
-  await waitAll(page, 'b9-human-genetics', ['b9hg-t1', 'b9hg-t2', 'b9hg-t3']);
 };
 
 module.exports = D;

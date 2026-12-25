@@ -857,7 +857,7 @@
     S('m9-rs-factor', 'm9-radical-simplify', 'đưa thừa số ra ngoài, vào trong dấu căn và gộp căn đồng dạng', 'moving factors in and out of roots, combining like radicals', 'm9rs-c1 m9rs-c2 m9rs-p2 m9rs-p3 m9rs-p4 m9rs-p6 m9rs-a1 m9rs-a2'),
     S('m9-rs-rationalize', 'm9-radical-simplify', 'khử mẫu và trục căn thức ở mẫu', 'clearing denominators and rationalising', 'm9rs-p1 m9rs-p5 m9rs-a3'),
     S('m9-cr-def', 'm9-cube-roots', 'căn bậc ba của một số và vận dụng vào khối lập phương', 'cube roots of numbers and cube volumes', 'm9cr-c1 m9cr-p1 m9cr-p2 m9cr-p3 m9cr-p5 m9cr-a1 m9cr-a2 m9cr-a3'),
-    S('m9-cr-expr', 'm9-cube-roots', 'căn thức bậc ba xác định với mọi biểu thức', 'cube-root expressions are defined for every value', 'm9cr-c2 m9cr-p4 m9cr-p6'),
+    S('m9-cr-expr', 'm9-cube-roots', 'điều kiện xác định và giá trị của căn thức bậc ba', 'when cube-root expressions are defined, and their values', 'm9cr-c2 m9cr-p4 m9cr-p6'),
     S('m9-qd-disc', 'm9-quadratic', 'nhận biết phương trình bậc hai và xét số nghiệm qua biệt thức Δ', 'identifying quadratics and counting roots via discriminant', 'check-sign linear sign negative m9-quad-whatif-flip-a'),
     S('m9-qd-apply', 'm9-quadratic', 'giải phương trình bậc hai và vận dụng vào bài toán thực tế', 'solving quadratics and real-world problems', 'repeat garden roots m9-quad-apply-arch-height'),
     S('m9-ia-def', 'm9-inscribed-angles', 'nhận biết góc nội tiếp và liên hệ với cung, góc ở tâm', 'inscribed angles, arcs and central angles', 'check-vertex vertex same-arc half'),
@@ -929,7 +929,7 @@
     S('p9-ia-effects', 'p9-induction-ac', 'tác dụng của dòng điện xoay chiều, an toàn điện', 'effects of AC and electrical safety', 'p9ia-p1 p9ia-p5 p9ia-p6 p9ia-a1 p9ia-a2'),
     S('p9-es-fossil', 'p9-energy-sources', 'vòng năng lượng, năng lượng hoá thạch', 'the energy cycle and fossil energy', 'p9es-c1 p9es-p2 p9es-p5 p9es-a3'),
     S('p9-es-renew', 'p9-energy-sources', 'năng lượng tái tạo và dùng năng lượng hiệu quả', 'renewable energy and efficient use', 'p9es-p1 p9es-p3 p9es-p4 p9es-p6 p9es-a1 p9es-a2 p9es-a4'),
-    S('p9-rs-count', 'p9-rooftop-solar', 'giờ nắng tương đương, điện mỗi tấm và bất phương trình số tấm pin', 'peak sun hours, energy per panel and the inequality for panel count', 'p9rs-w1 p9rs-p1 p9rs-p4 p9rs-p6 p9rs-a1 p9rs-a4'),
+    S('p9-rs-count', 'p9-rooftop-solar', 'sản lượng riêng mỗi ngày, điện mỗi tấm và bất phương trình số tấm pin', 'daily specific yield, energy per panel and the inequality for panel count', 'p9rs-w1 p9rs-p1 p9rs-p4 p9rs-p6 p9rs-a1 p9rs-a4'),
     S('p9-rs-conditions', 'p9-rooftop-solar', 'nhiệt độ, bóng che và vị trí lắp ảnh hưởng tới điện của pin', 'how heat, shading and placement change panel output', 'p9rs-p2 p9rs-p3 p9rs-p5 p9rs-a2 p9rs-a3')
   ];
   var hoa9 = [

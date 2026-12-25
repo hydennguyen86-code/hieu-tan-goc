@@ -343,22 +343,30 @@ D['m6-shapes'] = async function (page) {
 };
 
 D['m6-lines'] = async function (page) {
-  // M starts at 3 cm on AB: 3.5 (on the segment), then 5 (the midpoint), then 0.5 cm above it (MA = MB, off the line)
+  // move M once, then guess all seven cards of the first set right: 2 on AB, 2 midpoints, 3 off AB
   await nudge(page, 'input[data-k="mx"]', 'ArrowRight');
-  await waitTask(page, 'on-segment');
-  await nudge(page, 'input[data-k="mx"]', 'ArrowRight', 3);
-  await waitTask(page, 'find-midpoint');
-  await nudge(page, 'input[data-k="my"]', 'ArrowRight');
+  await tap(page, '[data-step="my:1"]');
+  await pick(page, 'mode', 'guess');
+  const answers = ['mid', 'off', 'on', 'off', 'on', 'mid', 'off'];
+  for (let i = 0; i < answers.length; i++) {
+    await pick(page, 'card', String(i));
+    await pick(page, 'guess', answers[i]);
+  }
   await waitAll(page, 'm6-lines', ['on-segment', 'find-midpoint', 'off-line']);
 };
 
 D['m6-data'] = async function (page) {
-  // every bar starts at 4, a press is ±2: 12, 20, 16, 8
+  // tab 1: every bar starts at 4, a press is ±2: 12, 20, 16, 8
   const ups = [4, 8, 6, 2];
   for (let i = 0; i < 4; i++) await taps(page, '[data-role="inc-' + i + '"]', ups[i]);
   await tap(page, '[data-role="check"]');
   await waitTask(page, 'build-bars');
-  await tap(page, '[data-role="diff-1"]');   // Tổ 2: 20 = 8 + 12
+  // tab 2: one "more" chart and one "fewer" chart, right on the first try
+  await tap(page, '[data-mode="read"]');
+  await tap(page, '[data-case="c1"]');
+  await tap(page, '[data-role="choices"] [data-guess="2"]');   // 28 = 16 + 12
+  await tap(page, '[data-case="c4"]');
+  await tap(page, '[data-role="choices"] [data-guess="3"]');   // 30 = 70 − 40
   await waitAll(page, 'm6-data', ['build-bars', 'read-diff']);
 };
 
@@ -413,18 +421,30 @@ D['b6-lab-field'] = async function (page) {
 };
 
 D['b6-organisms'] = async function (page) {
-  // cards are shown as: Cơ quan, Tế bào, Cơ thể, Mô, Hệ cơ quan; tap them from the smallest level to the largest
-  const cards = page.locator(EX + '.b6or-wrap > .wk-seg').first().locator('button');
-  for (const i of [1, 3, 0, 4, 2]) await cards.nth(i).click();
+  // five cards of the first plant, smallest first, then Check
+  for (const id of ['cell', 'tissue', 'organ', 'system', 'organism']) await tap(page, `.b6or-wrap [data-role="lv-${id}"]`);
+  await tap(page, '.b6or-wrap [data-role="check"]');
   await waitAll(page, 'b6-organisms', ['start-order', 'full-order']);
 };
 
 D['m6-angles'] = async function (page) {
-  // 45° -> 90° (9 steps of 5°), then 95° (obtuse), then the end of the slider: 180°
-  await nudge(page, 'input[data-k="deg"]', 'ArrowRight', 9);
+  // two rounds of each kind; presses of 20° and 5° turn Oy from its start to the wanted size
+  const round = async function (kind, i, turns) {
+    await pick(page, 'kind', kind);
+    await pick(page, 'round', String(i));
+    for (const t of turns) await taps(page, '[data-step="' + t[0] + '"]', t[1]);
+    await tap(page, '[data-role="measure"]');
+  };
+  await round('right', 0, [['-20', 2], ['-5', 2]]);                                    // Ox 20°, Oy 340° -> 290°
+  await round('right', 1, [['-20', 3], ['-5', 2]]);                                    // Ox 325°, Oy 305° -> 235°
   await waitTask(page, 'make-right');
-  await nudge(page, 'input[data-k="deg"]', 'ArrowRight');
-  await nudge(page, 'input[data-k="deg"]', 'End');
+  await round('obtuse', 0, [['20', 2], ['5', 2]]);                                     // Ox 25°, Oy 85° -> 135°
+  await round('obtuse', 1, [['-20', 2]]);                                              // Ox 70°, Oy 340° -> 300°
+  await waitTask(page, 'make-obtuse');
+  await round('straight', 0, [['-20', 7], ['-5', 1]]);                                 // Ox 15°, Oy 340° -> 195°
+  await pick(page, 'round', '1');
+  await nudge(page, 'input[data-k="deg"]', 'ArrowRight', 29);                          // Ox 75°, Oy 110° -> 255°
+  await tap(page, '[data-role="measure"]');
   await waitAll(page, 'm6-angles', ['make-right', 'make-obtuse', 'make-straight']);
 };
 
@@ -576,6 +596,164 @@ D['m6-whole-ops'] = async function (page) {
   await nudge(page, '[data-role="div-slider"]', 'ArrowRight');
   await guess('1');                                         // 22 = 7 · 3 + 1
   await waitAll(page, 'm6-whole-ops', ['exact', 'remainder', 'change-divisor']);
+};
+
+D['b6-bacteria'] = async function (page) {
+  // for each food: what the bacteria do after a day, then the reason
+  const play = async (food, why) => {
+    await tap(page, `.b6ba-wrap [data-role="m-${food}"]`);
+    await tap(page, '.b6ba-wrap [data-role="pred-slow"]');
+    await tap(page, `.b6ba-wrap [data-role="why-${why}"]`);
+  };
+  await play('fridge', 'cold');
+  await waitTask(page, 'try-preserve');
+  await play('dry', 'thirst');
+  await play('salt', 'thirst');
+  await waitAll(page, 'b6-bacteria', ['try-preserve', 'try-all-three']);
+};
+
+D['b6-viruses'] = async function (page) {
+  const role = (r) => tap(page, '[data-role="' + r + '"]');
+  await role('trait-cell'); await role('pick-bacteria');
+  await role('trait-genetic'); await role('pick-virus');   // wrong: not counted
+  await role('trait-host'); await role('pick-virus');
+  await waitTask(page, 'inspect-one');
+  await role('trait-genetic'); await role('pick-both');    // open again after a new right answer
+  await waitAll(page, 'b6-viruses', ['inspect-one', 'compare-both']);
+};
+
+D['b6-protists-fungi'] = async function (page) {
+  const go = async (sample, feature, group) => {
+    await tap(page, '[data-role="pick-' + sample + '"]');
+    await tap(page, '[data-role="trait-' + feature + '"]');
+    await tap(page, '[data-role="guess-' + group + '"]');
+  };
+  await go('paramecium', 'move', 'protist');
+  await waitTask(page, 'classify-one');
+  await go('greenAlga', 'green', 'plant');   // wrong group: not counted
+  await go('shiitake', 'thread', 'fungus');
+  await go('yeast', 'bud', 'fungus');
+  await go('greenAlga', 'green', 'protist'); // open again after a new right answer
+  await waitAll(page, 'b6-protists-fungi', ['classify-one', 'classify-both']);
+};
+
+module.exports = D;
+
+D['c6-materials'] = async function (page) {
+  const role = (r) => tap(page, '[data-role="' + r + '"]');
+  await role('item-window');
+  await role('prop-elastic-grip');
+  for (const [item, prop, mat] of [['pot-body', 'strong-rigid', 'metal'], ['tire', 'elastic-grip', 'rubber'], ['window', 'clear-light', 'glass']]) {
+    await role('item-' + item);
+    await role('prop-' + prop);
+    await role('mat-' + mat);
+  }
+  await waitAll(page, 'c6-materials', ['pick-item', 'match-material']);
+};
+
+D['c6-fuels-food'] = async function (page) {
+  const role = (r) => tap(page, '[data-role="' + r + '"]');
+  await role('air-low');
+  await role('pred-steady');
+  for (const [air, pred, fix] of [['good', 'steady', 'keep'], ['low', 'smoke', 'open']]) {
+    await role('air-' + air);
+    await role('pred-' + pred);
+    await role('fix-' + fix);
+  }
+  await waitAll(page, 'c6-fuels-food', ['test-low', 'test-good']);
+};
+
+D['c6-mixtures'] = async function (page) {
+  await tap(page, '[data-role="sample-salt"]');
+  await tap(page, '[data-role="pred-solution"]');
+  await tap(page, '[data-role="sample-starch"]');
+  await tap(page, '[data-role="pred-emulsion"]');   // wrong: not counted
+  await tap(page, '[data-role="sample-oil"]');
+  await tap(page, '[data-role="pred-emulsion"]');
+  await waitTask(page, 'try-two');
+  await tap(page, '[data-role="sample-starch"]');   // open again after a new right guess
+  await tap(page, '[data-role="pred-suspension"]');
+  await waitAll(page, 'c6-mixtures', ['try-two', 'find-all-three']);
+};
+
+D['c6-separation'] = async function (page) {
+  const go = async (mix, prop, method) => {
+    await tap(page, '[data-role="mix-' + mix + '"]');
+    await tap(page, '[data-role="prop-' + prop + '"]');
+    await tap(page, '[data-role="method-' + method + '"]');
+  };
+  await go('salt-water', 'sol-solid', 'evaporate');
+  await go('oil-water', 'two-liquids', 'filter');   // wrong method: not counted
+  await go('sand-water', 'insol-solid', 'filter');
+  await waitTask(page, 'solve-two');
+  await go('oil-water', 'two-liquids', 'extract');  // open again after a new right answer
+  await waitAll(page, 'c6-separation', ['solve-two', 'solve-all-three']);
+};
+
+module.exports = D;
+
+D['m6-chance'] = async function (page) {
+  // tab 1: predict, toss, count the heads on screen, choose heads / 10; two right rounds in a row
+  for (let i = 0; i < 25 && !(await checked(page, 'toss-10')); i++) {
+    await tap(page, '[data-predict="4-6"]');
+    await tap(page, '[data-role="toss"]');
+    const heads = await page.locator(EX + '[data-role="picture"] .coin-S').count();
+    const texts = await page.locator(EX + '[data-role="choices"] button').allTextContents();
+    const at = texts.findIndex((t) => parseFloat(t.trim().replace(',', '.')) === heads / 10);
+    await tap(page, '[data-pick="' + at + '"]');
+    await tap(page, '[data-role="next"]');
+  }
+  await waitTask(page, 'toss-10');
+  // tab 2: one prediction, then find the row whose dots lie closest together; two right rounds in a row
+  await tap(page, '[data-mode="many"]');
+  await tap(page, '[data-predict="close"]');
+  for (let i = 0; i < 25 && !(await checked(page, 'toss-100')); i++) {
+    await tap(page, '[data-role="toss"]');
+    const at = await page.locator(EX + '[data-role="picture"] svg').evaluate((svg) => {
+      const lines = [...svg.querySelectorAll('.scale')].map((l) => +l.getAttribute('y1')), rows = lines.map(() => []);
+      svg.querySelectorAll('.dot').forEach((d) => rows[lines.findIndex((y) => +d.getAttribute('cy') < y)].push(+d.getAttribute('data-p')));
+      const wide = rows.map((r) => Math.max(...r) - Math.min(...r));
+      return wide.indexOf(Math.min(...wide));
+    });
+    await tap(page, '[data-pick="' + at + '"]');
+    await tap(page, '[data-role="next"]');
+  }
+  await waitAll(page, 'm6-chance', ['toss-10', 'toss-100']);
+};
+
+module.exports = D;
+
+D['m6-fraction-ops'] = async function (page) {
+  // two sums right on the first try in tabs 1 and 2; in tab 3 one "find a part" story and one "find the whole" story
+  const guess = async (id, value) => { await tap(page, '[data-case="' + id + '"]'); await tap(page, '[data-role="choices"] [data-guess="' + value + '"]'); };
+  await tap(page, '[data-mode="same-denom"]');
+  await guess('s1', '5/8');     // 3/8 + 2/8
+  await guess('s2', '7/10');    // 1/10 + 6/10
+  await waitTask(page, 'same-denom');
+  await tap(page, '[data-mode="diff-denom"]');
+  await guess('d1', '5/12');    // 1/4 + 1/6 = 3/12 + 2/12
+  await guess('d2', '7/8');     // 1/2 + 3/8 = 4/8 + 3/8
+  await waitTask(page, 'diff-denom');
+  await tap(page, '[data-mode="two-probs"]');
+  await guess('w1', 'A');       // 28 m is the whole roll
+  await guess('p1', 'B');       // 27 sweets are the coloured part
+  await waitAll(page, 'm6-fraction-ops', ['same-denom', 'diff-denom', 'two-probs']);
+};
+
+D['m6-decimals'] = async function (page) {
+  // two numbers whose digit stays, two whose digit goes up, two negative ones, each right on the first try
+  const guess = async (id, value) => { await tap(page, '[data-case="' + id + '"]'); await tap(page, '[data-role="choices"] [data-guess="' + value + '"]'); };
+  await tap(page, '[data-mode="pos"]');
+  await guess('c1', '6.2');     // 6.24 to the nearest tenth
+  await guess('c5', '70');      // 72.6 to the nearest ten
+  await waitTask(page, 'round-down');
+  await guess('c2', '8');       // 7.62 to the nearest whole number
+  await guess('c6', '20');      // 18.3 to the nearest ten
+  await waitTask(page, 'round-up');
+  await tap(page, '[data-mode="neg"]');
+  await guess('n1', '-5');      // -4.6 to the nearest whole number
+  await guess('n4', '-6.5');    // -6.53 to the nearest tenth
+  await waitAll(page, 'm6-decimals', ['round-down', 'round-up', 'round-neg']);
 };
 
 module.exports = D;
