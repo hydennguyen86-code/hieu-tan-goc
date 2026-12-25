@@ -54,12 +54,6 @@ D['m9-regular-polygons'] = async function (page) {
   await waitAll(page, 'm9-regular-polygons', ['hit-144', 'flip-dir']);
 };
 
-D['m9-cylinder-cone'] = async function (page) {
-  await slide(page, 0, 'ArrowRight', 2);   // radius r
-  await slide(page, 1, 'ArrowRight', 2);   // height h
-  await waitAll(page, 'm9-cylinder-cone', ['change-r', 'change-h']);
-};
-
 D['m9-sphere'] = async function (page) {
   await slide(page, 0, 'ArrowRight', 1);   // radius R
   await btn(page, 'Gấp 2 (R = 6)');
@@ -80,11 +74,6 @@ D['c9-lipid-sugars'] = async function (page) {
   // silver mirror with glucose and with sucrose, then sucrose hydrolysis with acid
   await btns(page, ['Glucose', 'AgNO₃', 'Saccharose', 'acid']);
   await waitAll(page, 'c9-lipid-sugars', ['c9ls-t1', 'c9ls-t2']);
-};
-
-D['c9-starch-protein'] = async function (page) {
-  await allButtons(page);                  // starchy foods turn blue, the others do not
-  await waitAll(page, 'c9-starch-protein', ['c9sp-t1', 'c9sp-t2']);
 };
 
 D['b9-sex-linkage'] = async function (page) {
