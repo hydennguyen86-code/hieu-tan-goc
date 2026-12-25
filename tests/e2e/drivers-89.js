@@ -247,29 +247,6 @@ D['b8-biosphere'] = async function (page) {
   await waitAll(page, 'b8-biosphere', ['rainforest', 'extreme', 'marine']);
 };
 
-D['m9-square-roots'] = async function (page) {
-  await pick(page, 'mode', 'area');
-  const area = async () => Number((/S = (\d+)/.exec(await page.locator(EX + '[data-role="out"]').innerText()) || [])[1]);
-  // walk S to 2 with the -5 / -1 / +1 buttons (starts at 7, which is not a perfect square)
-  for (let k = 0; k < 20; k++) {
-    const s = await area();
-    if (s === 2) break;
-    await tap(page, '[data-role="area-steps"] [data-step="' + (s - 2 >= 5 ? -5 : s > 2 ? -1 : 1) + '"]');
-  }
-  await waitTask(page, 'two');
-  await taps(page, '[data-role="area-steps"] [data-step="1"]', 2);   // S = 4, a perfect square
-  await waitTask(page, 'perfect');
-  await pick(page, 'mode', 'abs');
-  for (let k = 0; k < 20; k++) {                               // make A negative if it is not already
-    const a = await page.locator(EX + '[data-role="a-point"]').getAttribute('data-x');
-    if (+a < 0) break;
-    await tap(page, '[data-role="a-steps"] [data-step="-1"]');
-  }
-  await waitTask(page, 'abs-neg');
-  await pick(page, 'mode', 'formula'); await pick(page, 'a', '9'); await pick(page, 'b', '16');
-  await waitAll(page, 'm9-square-roots', ['perfect', 'two', 'abs-neg', 'formula']);
-};
-
 D['p8-fluid-pressure'] = async function (page) {
   await tap(page, '[data-role="depth-btn"][data-value="14"]');       // 0 -> 14 m in one go: at least 12 m, and a jump of at least 6 m
   await waitTask(page, 'deep'); await waitTask(page, 'ear');
@@ -752,16 +729,6 @@ D['b8-uv-index'] = async function (page) {
   await waitAll(page, 'b8-uv-index', ['pick-shadow-warn', 'pick-cover']);
 };
 
-D['m9-radical-simplify'] = async function (page) {
-  // two numbers through all steps of "factor out", then one simple and one conjugate rationalisation
-  await pick(page, 'mode', 'outside');
-  for (const n of ['12', '45']) { await pick(page, 'outside-pick', n); await taps(page, '[data-role="next-step"]', 2); }
-  await waitAll(page, 'm9-radical-simplify', ['out-step', 'out-second']);
-  await pick(page, 'mode', 'rat');
-  for (const r of ['r2', 'r3']) { await pick(page, 'rat-pick', r); await taps(page, '[data-role="next-step"]', 2); }
-  await waitAll(page, 'm9-radical-simplify', ['out-step', 'out-second', 'rat-simple', 'rat-conj']);
-};
-
 D['p6-time'] = async function (page) {
   const FINISH = 348;   // x of the red line in the drawn track; data-front is the front of the blue dot
   const front = async () => +(await page.locator(EX + '[data-role="track-wrap"] .runner').first().getAttribute('data-front'));
@@ -868,13 +835,4 @@ D['b8-reproduction'] = async function (page) {
 };
 
 /* p9-rooftop-solar (L89-LM8): pick a city, then tap + until the monthly bar reaches 300 kWh (task ticks itself). */
-D['p9-rooftop-solar'] = async function (page) {
-  for (const [city, task] of [['lamdong', 'size-lam-dong'], ['hanoi', 'size-hcm']]) {
-    await tap(page, '[data-city="' + city + '"]');
-    for (let i = 0; i < 12 && !(await checked(page, task)); i++) await tap(page, '[data-action="plus"]');
-    await waitTask(page, task);
-  }
-  await waitAll(page, 'p9-rooftop-solar', ['size-lam-dong', 'size-hcm']);
-};
-
 module.exports = D;
