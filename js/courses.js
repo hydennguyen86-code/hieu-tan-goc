@@ -97,7 +97,7 @@
       chapters: [
         { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure', 'p8-fluid-pressure', 'p8-air-pressure', 'p8-buoyancy'] },
         { title: { vi: 'Chương IV · Tác dụng làm quay của lực', en: 'Chapter IV · Turning effects of forces' }, ids: ['p8-lever', 'p8-lever-types'] },
-        { title: { vi: 'Chương V · Điện', en: 'Chapter V · Electricity' }, ids: ['p8-charges', 'p8-lightning', 'p8-circuits', 'p8-circuit-protection', 'p8-current-effects', 'p8-meters'] },
+        { title: { vi: 'Chương V · Điện', en: 'Chapter V · Electricity' }, ids: ['p8-charges', 'p8-conductors', 'p8-lightning', 'p8-circuits', 'p8-circuit-protection', 'p8-current-effects', 'p8-meters'] },
         { title: { vi: 'Chương VI · Nhiệt', en: 'Chapter VI · Heat' }, ids: ['p8-thermal-energy', 'p8-bath-mix', 'p8-heat-transfer', 'p8-thermal-expansion'] }
       ] },
     { id: 'hoahoc8', grade: 8, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry', exam: 'science8',
@@ -110,8 +110,8 @@
     { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology', exam: 'science8',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 8', en: 'Grade 8 biology' },
       chapters: [
-        { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-digestion', 'b8-food-safety', 'b8-circulation', 'b8-blood-pressure', 'b8-blood-groups', 'b8-immunity', 'b8-herd-immunity', 'b8-blood-donation', 'b8-breathing', 'b8-first-aid', 'b8-excretion', 'b8-homeostasis', 'b8-nerves-senses', 'b8-hearing', 'b8-addiction', 'b8-vision', 'b8-hormones', 'b8-skin-temperature', 'b8-uv-index', 'b8-reproduction'] },
-        { title: { vi: 'Chương VIII · Sinh vật và môi trường', en: 'Chapter VIII · Living things and the environment' }, ids: ['b8-ecological-factors', 'b8-populations-communities', 'b8-fish-count', 'b8-ecosystem', 'b8-biosphere', 'b8-environment', 'b8-air-quality'] }
+        { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-spine', 'b8-digestion', 'b8-teeth', 'b8-food-safety', 'b8-circulation', 'b8-blood-pressure', 'b8-blood-groups', 'b8-immunity', 'b8-herd-immunity', 'b8-blood-donation', 'b8-breathing', 'b8-first-aid', 'b8-excretion', 'b8-homeostasis', 'b8-nerves-senses', 'b8-hearing', 'b8-addiction', 'b8-vision', 'b8-hormones', 'b8-skin-temperature', 'b8-uv-index', 'b8-reproduction'] },
+        { title: { vi: 'Chương VIII · Sinh vật và môi trường', en: 'Chapter VIII · Living things and the environment' }, ids: ['b8-ecological-factors', 'b8-populations-communities', 'b8-fish-count', 'b8-ecosystem', 'b8-lake-bloom', 'b8-biosphere', 'b8-environment', 'b8-air-quality'] }
       ] },
     { id: 'toan5', grade: 5, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 5', en: 'Grade 5 maths' },
