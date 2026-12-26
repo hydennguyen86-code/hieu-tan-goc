@@ -4,7 +4,7 @@
  * then the grade-3 profile -> Toán 3 -> its 6 sets (toan-ky-nang-them, toan3-on-cuoi-nam, toan3-bang-so-lieu, toan3-hoc-ki-1), then TNXH 3 -> its 15 picture sets
  * (drills/tnxh3-on-tap.js: picture answers, and the classify / order picture games solved through the UI): one wrong answer, the rest right,
  * submit, score and per-question explanation shown, "Xem lại bài" opens the lesson; the subject tab stays on the course.
- * and a grade-8 learner made through the form -> Toán 8 -> its 13 sets (drills/toan8-dai-so-1.js, drills/toan8-hinh-1.js, drills/toan8-dai-so.js, drills/toan8-hinh-xac-suat.js, drills/toan8-bai-moi.js), Hoá học 8 -> 5 sets (drills/hoa8-on-tap.js), Vật lí 8 -> 6 sets (drills/vatly8-on-tap.js), Sinh học 8 -> 11 sets (drills/sinh8-co-the.js, drills/sinh8-moi-truong.js), and a grade-9 learner -> Toán 9 -> 12 sets (drills/toan9-hoc-ki-1.js, drills/toan9-hoc-ki-2.js), a grade-6 learner -> Toán 6 -> 10 sets (drills/toan6-hoc-ki-1.js, drills/toan6-hoc-ki-2.js), then Sinh, Vật lí, Hoá 6 (drills/sinh6-on-tap.js, vatly6-on-tap.js, hoa6-on-tap.js), then Sinh, Vật lí, Hoá 9 (drills/sinh9-on-tap.js, vatly9-on-tap.js, hoa9-on-tap.js), then a grade-4 and a grade-5 learner -> Toán, Khoa học (drills/toan4-on-tap.js, khoahoc4-on-tap.js, toan5-on-tap.js, khoahoc5-on-tap.js).
+ * and a grade-8 learner made through the form -> Toán 8 -> its 13 sets (drills/toan8-dai-so-1.js, drills/toan8-hinh-1.js, drills/toan8-dai-so.js, drills/toan8-hinh-xac-suat.js, drills/toan8-bai-moi.js), Hoá học 8 -> 5 sets (drills/hoa8-on-tap.js), Vật lí 8 -> 6 sets (drills/vatly8-on-tap.js), Sinh học 8 -> 11 sets (drills/sinh8-co-the.js, drills/sinh8-moi-truong.js), and a grade-9 learner -> Toán 9 -> 12 sets (drills/toan9-hoc-ki-1.js, drills/toan9-hoc-ki-2.js), a grade-6 learner -> Toán 6 -> 10 sets (drills/toan6-hoc-ki-1.js, drills/toan6-hoc-ki-2.js), then Sinh, Vật lí, Hoá 6 (drills/sinh6-on-tap.js, vatly6-on-tap.js, hoa6-on-tap.js), then Sinh, Vật lí, Hoá 9 (drills/sinh9-on-tap.js, vatly9-on-tap.js, hoa9-on-tap.js), then a grade-4 and a grade-5 learner -> Toán, Khoa học (drills/toan4-on-tap.js, khoahoc4-on-tap.js, toan5-on-tap.js, khoahoc5-on-tap.js), then a grade-1 and a grade-2 learner (toan1/tnxh1/toan2/tnxh2-on-tap.js) with a loudspeaker on every question and answer.
  * Run: node tests/e2e/drills.js
  */
 'use strict';
@@ -15,10 +15,10 @@ const L = require('./lib');
   const s = await L.open({ viewport: 'phone' });
   const page = s.page;
   let current = null;
-  for (const [profile, course, total] of [['p7', 'toan7', 17], ['p7', 'sinhhoc7', 9], ['p7', 'hoahoc7', 3], ['p7', 'vatly7', 4], ['p3', 'toan3', 6], ['p3', 'tnxh3', 15], ['g8', 'toan8', 13], ['g8', 'hoahoc8', 5], ['g8', 'vatly8', 6], ['g8', 'sinhhoc8', 11], ['g9', 'toan9', 12], ['g6', 'toan6', 10], ['g6', 'sinhhoc6', 6], ['g6', 'vatly6', 6], ['g6', 'hoahoc6', 3], ['g9', 'sinhhoc9', 5], ['g9', 'vatly9', 6], ['g9', 'hoahoc9', 5], ['g4', 'toan4', 6], ['g4', 'khoahoc4', 4], ['g5', 'toan5', 3], ['g5', 'khoahoc5', 2]]) {
+  for (const [profile, course, total] of [['p7', 'toan7', 17], ['p7', 'sinhhoc7', 9], ['p7', 'hoahoc7', 3], ['p7', 'vatly7', 4], ['p3', 'toan3', 6], ['p3', 'tnxh3', 15], ['g8', 'toan8', 13], ['g8', 'hoahoc8', 5], ['g8', 'vatly8', 6], ['g8', 'sinhhoc8', 11], ['g9', 'toan9', 12], ['g6', 'toan6', 10], ['g6', 'sinhhoc6', 6], ['g6', 'vatly6', 6], ['g6', 'hoahoc6', 3], ['g9', 'sinhhoc9', 5], ['g9', 'vatly9', 6], ['g9', 'hoahoc9', 5], ['g4', 'toan4', 6], ['g4', 'khoahoc4', 4], ['g5', 'toan5', 3], ['g5', 'khoahoc5', 2], ['g1', 'toan1', 2], ['g1', 'tnxh1', 1], ['g2', 'toan2', 2], ['g2', 'tnxh2', 1]]) {
   if (profile !== current) {
     if (current) await page.click('[data-act="switch-profile"]');
-    if (/^g\d$/.test(profile)) {   // grades 4, 5, 6, 8 and 9 have no default learner: add one through the real form
+    if (/^g\d$/.test(profile)) {   // grades 1, 2, 4, 5, 6, 8 and 9 have no default learner: add one through the real form
       await page.click('[data-act="new-learner"]');
       await page.waitForSelector('[data-view="profile-create"]');
       await page.fill('#learner-name', 'Be Lop ' + profile[1]);
@@ -48,7 +48,7 @@ const L = require('./lib');
     const rightAt = await page.evaluate((id) => {
       const items = KL.semesterExams[id].groups.flatMap((g) => g.items);
       return Array.from(document.querySelectorAll('[data-semester-question]')).map((f, i) => {
-        const shown = Array.from(f.querySelectorAll('label.semester-option')).map((l) => l.textContent.trim());
+        const shown = Array.from(f.querySelectorAll('label.semester-option')).map((l) => { const c = l.cloneNode(true); c.querySelectorAll('svg').forEach((x) => x.remove()); return c.textContent.trim(); });   // words only: a picture answer may hold a number of its own
         const ok = items[i].question.options.find((o) => o.correct).text;
         const hits = shown.map((t, j) => (t === ok.vi || t === ok.vi + ok.en || t === (ok.vi + ' ' + ok.en) ? j : -1)).filter((j) => j >= 0);
         return hits.length === 1 ? hits[0] : -1;
@@ -63,6 +63,22 @@ const L = require('./lib');
       await labels.nth(pick).locator('input').check();
     }
     await L.assertNoHScroll(page, set.id);
+    const early = profile === 'g1' || profile === 'g2';   // grades 1–2: every question and every answer can be read aloud; other grades have no loudspeaker
+    assert.equal(await page.locator('[data-semester-question] [data-act="speak-q"]').count(), early ? set.n : 0, set.id + ' question loudspeakers');
+    assert.equal(await page.locator('[data-semester-question] [data-act="speak-opt"]').count(), early ? await page.locator('[data-semester-question] label.semester-option').count() : 0, set.id + ' answer loudspeakers');
+    if (early) await L.shot(page, 'drills-04-early-' + set.id + '-phone');
+    if (early) {   // the loudspeakers read the question with its answers, or one answer, and never change the choice
+      const heard = await page.evaluate((id) => {
+        const field = document.querySelector('[data-semester-question]'), before = Array.from(field.querySelectorAll('input')).map((x) => x.checked), say = KL.speak.say, got = [];
+        KL.speak.say = (what) => { got.push([].concat(what).map((b) => b.vi)); };
+        field.querySelector('[data-act="speak-q"]').click(); field.querySelector('[data-act="speak-opt"]').click();
+        KL.speak.say = say;
+        const q = KL.semesterExams[id].groups[0].items[0].question;
+        return { got, same: Array.from(field.querySelectorAll('input')).every((x, i) => x.checked === before[i]), prompt: q.prompt.vi, options: q.options.map((o) => o.text.vi).sort() };
+      }, set.id);
+      assert.equal(heard.got.length, 2); assert.equal(heard.got[0][0], heard.prompt);
+      assert.deepEqual(heard.got[0].slice(1).sort(), heard.options); assert.ok(heard.options.includes(heard.got[1][0])); assert.ok(heard.same, 'a loudspeaker never answers');
+    }
     if (profile === 'g8') {   // figure text stays readable on the phone
       const small = await page.evaluate(() => Array.from(document.querySelectorAll('[data-semester-question] svg[viewBox] text')).filter((x) => x.getClientRects().length).map((x) => {
         const svg = x.ownerSVGElement; return { s: x.textContent.trim(), px: parseFloat(getComputedStyle(x).fontSize) * svg.getBoundingClientRect().width / svg.viewBox.baseVal.width };

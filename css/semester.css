@@ -18,3 +18,9 @@
 .semester-why { margin-top: .35rem; }
 [data-written] p { white-space: pre-line; }
 .semester-feedback p { white-space: pre-line; }
+/* grades 1–2: loudspeaker next to each answer */
+.semester-speak-row { display: flex; align-items: center; gap: .5rem; }
+.semester-speak-row > .semester-option { flex: 1; min-width: 0; }
+.semester-pic-options > .opt-cell > .semester-pic-option { width: 100%; }
+.semester-question > .speak-btn { margin-bottom: .6rem; }
+.semester-feedback > .speak-btn { display: flex; margin: .5rem 0; }

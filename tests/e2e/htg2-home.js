@@ -116,7 +116,7 @@ const hero = (page) => page.evaluate(() => {
   check(c.hero === 'explore', '4. another learner does not see it: ' + JSON.stringify(c));
 
   /* 5 */
-  const KIND = { 1: 'where', 2: 'next', 4: 'where', 5: 'where', 6: 'where', 8: 'where', 9: 'explore' };
+  const KIND = { 1: 'where', 2: 'where', 4: 'where', 5: 'where', 6: 'where', 8: 'where', 9: 'explore' };
   for (const grade of [1, 2, 4, 5, 6, 8, 9]) {
     await newLearner(page, 'Be Thu Lop ' + grade, grade);
     for (const half of [false, true]) {
@@ -138,12 +138,12 @@ const hero = (page) => page.evaluate(() => {
     }
     await page.click('.htg-go');
     await page.waitForSelector('[data-view="lesson"], .step-body');
-    if (grade === 2) {   // no skill list yet: "Đổi môn" still works, with the next lesson of the other subject
+    if (grade === 2) {   // "Đổi môn" shows the other subject's own starting check (skill lists of Toán 2 and TNXH 2)
       await page.goto(URL + '#/home'); await page.waitForSelector('.htg-hero[data-course="toan2"]');
       await page.click('[data-act="htg-subject"]'); await page.click('#htg-courses [data-course="tnxh2"]');
       await page.waitForSelector('.htg-hero[data-course="tnxh2"]');
-      const lesson = await page.getAttribute('.htg-hero', 'data-lesson');
-      check(await page.evaluate((x) => KL.nodes[x].grade === 2 && KL.nodes[x].subject === 'science', lesson), '5. grade 2 science lesson: ' + lesson);
+      c = await hero(page);
+      check(c.hero === 'where' && c.href === '#/today/where/tnxh2', '5. grade 2 science: ' + JSON.stringify(c));
     }
   }
   await newLearner(page, 'Be Thu Cu', 3);
