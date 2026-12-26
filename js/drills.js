@@ -10,7 +10,7 @@
   KL.semesterExams = KL.semesterExams || {};
   KL.drillSets = KL.drillSets || {};
 
-  var COURSE_GRADE = { toan3: 3, tnxh3: 3, toan7: 7, sinhhoc7: 7, hoahoc7: 7, vatly7: 7, toan8: 8, hoahoc8: 8, vatly8: 8, sinhhoc8: 8, toan9: 9, toan6: 6, sinhhoc6: 6, vatly6: 6, hoahoc6: 6, sinhhoc9: 9, vatly9: 9, hoahoc9: 9 };
+  var COURSE_GRADE = { toan3: 3, tnxh3: 3, toan7: 7, sinhhoc7: 7, hoahoc7: 7, vatly7: 7, toan8: 8, hoahoc8: 8, vatly8: 8, sinhhoc8: 8, toan9: 9, toan6: 6, sinhhoc6: 6, vatly6: 6, hoahoc6: 6, sinhhoc9: 9, vatly9: 9, hoahoc9: 9, toan4: 4, toan5: 5, khoahoc4: 4, khoahoc5: 5 };
 
   var COURSE_FILES = {};
   var REGISTERED_GLOBALS = {};
@@ -92,6 +92,10 @@
       ['vatly8Drills', 'vatly8'],
       ['sinh8CoTheDrills', 'sinhhoc8'],
       ['sinh8MoiTruongDrills', 'sinhhoc8'],
+      ['toan4OnTapDrills', 'toan4'],
+      ['toan5OnTapDrills', 'toan5'],
+      ['khoahoc4OnTapDrills', 'khoahoc4'],
+      ['khoahoc5OnTapDrills', 'khoahoc5'],
       ['sinh9OnTapDrills', 'sinhhoc9'],
       ['vatly9OnTapDrills', 'vatly9'],
       ['hoa9OnTapDrills', 'hoahoc9'],
