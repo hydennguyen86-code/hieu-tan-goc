@@ -312,6 +312,13 @@
     'luyen-vatly8-tac-dung-do-dien': T({ 'p8-ce-effects': 'p8-ce-effects-de1 p8-ce-effects-de2', 'p8-ce-use': 'p8-ce-use-de1 p8-ce-use-de2', 'p8-me-connect': 'p8-me-connect-de1 p8-me-connect-de2', 'p8-me-values': 'p8-me-values-de1 p8-me-values-de2' }),
     'luyen-vatly8-noi-nang-truyen-nhiet': T({ 'p8-te-internal': 'p8-te-internal-de1 p8-te-internal-de2', 'p8-te-measure': 'p8-te-measure-de1 p8-te-measure-de2', 'p8-ht-ways': 'p8-ht-ways-de1 p8-ht-ways-de2', 'p8-ht-use': 'p8-ht-use-de1 p8-ht-use-de2' }),
     'luyen-vatly8-no-vi-nhiet-pha-nuoc': T({ 'p8-tx-rule': 'p8-tx-rule-de1 p8-tx-rule-de2', 'p8-tx-use': 'p8-tx-use-de1 p8-tx-use-de2', 'p8-bm-balance': 'p8-bm-balance-de1 p8-bm-balance-de2', 'p8-bm-real': 'p8-bm-real-de1 p8-bm-real-de2' }),
+    /* Bộ luyện lớp 1, 2 (drills/toan1-on-tap.js, drills/toan2-on-tap.js, drills/tnxh1-on-tap.js, drills/tnxh2-on-tap.js): mỗi kỹ năng 2 câu. */
+    'luyen-toan1-ot-dem-so-sanh': T({ 'm1-n10-count': 'm1-n10-count-de1 m1-n10-count-de2', 'm1-n10-apply': 'm1-n10-apply-de1 m1-n10-apply-de2', 'm1-cm-pair': 'm1-cm-pair-de1 m1-cm-pair-de2', 'm1-cm-apply': 'm1-cm-apply-de1 m1-cm-apply-de2' }),
+    'luyen-toan1-ot-tach-gop-cong-tru': T({ 'm1-pw-split': 'm1-pw-split-de1 m1-pw-split-de2', 'm1-pw-apply': 'm1-pw-apply-de1 m1-pw-apply-de2', 'm1-as-ops': 'm1-as-ops-de1 m1-as-ops-de2', 'm1-as-apply': 'm1-as-apply-de1 m1-as-apply-de2' }),
+    'luyen-toan2-ot-qua-10-hon-kem': T({ 'm2-a20-add': 'm2-a20-add-de1 m2-a20-add-de2', 'm2-a20-sub': 'm2-a20-sub-de1 m2-a20-sub-de2', 'm2-ml-find': 'm2-ml-find-de1 m2-ml-find-de2', 'm2-ml-who': 'm2-ml-who-de1 m2-ml-who-de2' }),
+    'luyen-toan2-ot-co-nho-kg-lit': T({ 'm2-a100-add': 'm2-a100-add-de1 m2-a100-add-de2', 'm2-a100-sub': 'm2-a100-sub-de1 m2-a100-sub-de2', 'm2-kl-mass': 'm2-kl-mass-de1 m2-kl-mass-de2', 'm2-kl-litre': 'm2-kl-litre-de1 m2-kl-litre-de2' }),
+    'luyen-tnxh1-ot-giac-quan-bau-troi': T({ 's1-sn-organs': 's1-sn-organs-de1 s1-sn-organs-de2', 's1-sn-safe': 's1-sn-safe-de1 s1-sn-safe-de2', 's1-sk-sun': 's1-sk-sun-de1 s1-sk-sun-de2', 's1-sk-night': 's1-sk-night-de1 s1-sk-night-de2' }),
+    'luyen-tnxh2-ot-noi-song-cac-mua': T({ 's2-hb-home': 's2-hb-home-de1 s2-hb-home-de2', 's2-hb-keep': 's2-hb-keep-de1 s2-hb-keep-de2', 's2-se-know': 's2-se-know-de1 s2-se-know-de2', 's2-se-wear': 's2-se-wear-de1 s2-se-wear-de2' }),
     /* Bộ luyện lớp 4, 5 (drills/toan4-on-tap.js, drills/toan5-on-tap.js, drills/khoahoc4-on-tap.js, drills/khoahoc5-on-tap.js): mỗi kỹ năng 2 câu. */
     'luyen-toan4-ot-so-lon': T({ 'm4-bn-read': 'm4-bn-read-de1 m4-bn-read-de2', 'm4-bn-build': 'm4-bn-build-de1 m4-bn-build-de2', 'm4-bn-apply': 'm4-bn-apply-de1 m4-bn-apply-de2', 'm4-cr-cmp': 'm4-cr-cmp-de1 m4-cr-cmp-de2', 'm4-cr-round': 'm4-cr-round-de1 m4-cr-round-de2', 'm4-cr-apply': 'm4-cr-apply-de1 m4-cr-apply-de2' }),
     'luyen-toan4-ot-nhan-chia': T({ 'm4-x2-method': 'm4-x2-method-de1 m4-x2-method-de2', 'm4-x2-apply': 'm4-x2-apply-de1 m4-x2-apply-de2', 'm4-d2-trial': 'm4-d2-trial-de1 m4-d2-trial-de2', 'm4-d2-apply': 'm4-d2-apply-de1 m4-d2-apply-de2' }),
@@ -479,6 +486,13 @@
     ],
     tnxh1: [
       { id: 'senses1', name: { vi: 'Năm giác quan', en: 'Five senses' }, skills: ['s1-sn-organs', 's1-sn-safe'] }
+    ],
+    toan2: [
+      { id: 'ops2', name: { vi: 'Cộng, trừ trong phạm vi 100', en: 'Adding and subtracting within 100' }, skills: ['m2-a20-add', 'm2-a100-add'] },
+      { id: 'more2', name: { vi: 'Nhiều hơn, ít hơn và ki-lô-gam', en: 'More, fewer and kilograms' }, skills: ['m2-ml-find', 'm2-kl-mass'] }
+    ],
+    tnxh2: [
+      { id: 'nature2', name: { vi: 'Nơi sống và các mùa', en: 'Homes in nature and the seasons' }, skills: ['s2-hb-home', 's2-se-know'] }
     ],
     tnxh3: [
       { id: 'living3', name: { vi: 'Cây xanh, động vật và cơ thể người', en: 'Plants, animals and human body' }, skills: ['s3-pp-parts', 's3-ap-move', 's3-uw-use', 's3-dg-path', 's3-cr-flow', 's3-nv-parts', 's3-hm-know'] },
@@ -1292,9 +1306,27 @@
     S('m1-as-ops', 'm1-add-sub-10', 'ý nghĩa phép cộng, phép trừ trong phạm vi 10', 'meaning of adding and subtracting within 10', 'w-hop w-cakes p-swap-sub p-plus-zero'),
     S('m1-as-apply', 'm1-add-sub-10', 'họ phép tính và bài toán thêm, bớt trong đời sống', 'fact families and adding/subtracting word problems', 'p-equals p-family a-bus a-sweets')
   ];
+  var toan2 = [
+    S('m2-a20-add', 'm2-add-sub-20', 'cộng qua 10 bằng cách lấp đủ 10', 'adding across 10 by making 10', 'w-nine p-split p-nine p-teen a-eggs'),
+    S('m2-a20-sub', 'm2-add-sub-20', 'trừ qua 10 bằng cách bớt về 10', 'subtracting across 10 by going back to 10', 'w-twelve p-sub a-stickers'),
+    S('m2-ml-find', 'm2-more-less', 'tìm số nhiều hơn hoặc ít hơn', 'finding the amount that is more or fewer', 'p-shorter p-pomelo a-books a-ducks'),
+    S('m2-ml-who', 'm2-more-less', 'xem ai nhiều hơn và hơn mấy', 'telling who has more and how many more', 'w-trap w-diff p-oranges p-teams'),
+    S('m2-a100-add', 'm2-add-sub-100', 'cộng có nhớ trong phạm vi 100', 'adding with a carry within 100', 'w-carry p-forget p-no-carry p-align a-notebooks'),
+    S('m2-a100-sub', 'm2-add-sub-100', 'trừ có nhớ trong phạm vi 100', 'subtracting by swapping a ten within 100', 'w-borrow p-sub a-pages'),
+    S('m2-kl-mass', 'm2-kg-litre', 'cân đĩa và ki-lô-gam', 'the balance and kilograms', 'w-cotton p-pumpkin p-add-kg p-bags a-shopping'),
+    S('m2-kl-litre', 'm2-kg-litre', 'đo lượng nước bằng lít', 'measuring water in litres', 'w-tank p-vase a-water')
+  ];
+  var tnxh2 = [
+    S('s2-hb-home', 's2-habitats', 'con vật, cây hợp với nơi sống', 'how living things fit their homes', 'w-duck-feet p-water-plant p-crab p-both'),
+    S('s2-hb-keep', 's2-habitats', 'nơi sống cần gì và giữ nơi sống sạch', 'what a home needs and keeping it clean', 'p-fish-grass a-trash a-nest'),
+    S('s2-se-know', 's2-seasons', 'các mùa ở miền Bắc và miền Nam', 'the seasons in the North and the South', 'w-south w-winter p-four p-snow'),
+    S('s2-se-wear', 's2-seasons', 'mặc và sinh hoạt hợp thời tiết', 'dressing and living with the weather', 'p-thin p-summer a-rain a-winter')
+  ];
   var tnxh1 = [
     S('s1-sn-organs', 's1-senses', 'nhận biết năm giác quan và bộ phận tương ứng', 'identifying the five senses and their organs', 'w-bell w-still p-blocked-nose p-covered-ears'),
-    S('s1-sn-safe', 's1-senses', 'dùng giác quan và giữ an toàn mỗi ngày', 'using the senses and staying safe each day', 'p-ice p-bread a-candy a-sun')
+    S('s1-sn-safe', 's1-senses', 'dùng giác quan và giữ an toàn mỗi ngày', 'using the senses and staying safe each day', 'p-ice p-bread a-candy a-sun'),
+    S('s1-sk-sun', 's1-sky', 'Mặt Trời mọc, lặn và cái bóng', 'sunrise, sunset and shadows', 'w-shortest p-sunset p-noon-shadow a-school-shadow'),
+    S('s1-sk-night', 's1-sky', 'bầu trời ban ngày, ban đêm và giữ mắt an toàn', 'the day and night sky and keeping eyes safe', 'w-night p-day-stars p-day-moon a-bright-sun')
   ];
   var tnxh3 = [
     S('s3-pp-parts', 's3-plant-parts', 'chức năng của rễ, thân, lá, hoa, quả, hạt', 'jobs of roots, stem, leaves, flowers, fruit and seeds', 'c-roots c-minerals p-jobs p-water-path p-roots'),
@@ -1400,5 +1432,5 @@
     S('s3-st-keep', 's3-school-tradition', 'góp phần giữ gìn truyền thống trường', 'helping to keep school traditions alive', 's3st-p3 s3st-p5 s3st-a1 s3st-a2 s3st-a3')
   ];
 
-  KL.skillMap = { toan1: toan1, tnxh1: tnxh1, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
+  KL.skillMap = { toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

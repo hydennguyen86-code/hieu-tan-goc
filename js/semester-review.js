@@ -64,8 +64,11 @@
     var q = item.question;
     var feedback = h('div.semester-feedback', { hidden: true });
     var inputs = [];
+    var early = !!(KL.isEarly && KL.isEarly(opts.grade));   // grades 1–2: the same loudspeaker buttons as in a lesson (docs/LOP1-LOP2.md §9)
+    function script() { return [q.prompt].concat(opts.order.map(function (index) { return q.options[index].text; })); }
     var field = h('fieldset.card.semester-question', { 'data-semester-question': opts.number }, [
       h('legend', null, [h('span', { text: String(opts.number) + '. ' }), bi(q.prompt, 'span')]),
+      early ? ui.speakBtn(script, { act: 'speak-q' }) : null,
       q.figure ? ui.figure(q.figure, { lessonId: item.lesson, grade: opts.grade || 7 }) : null,
       (function () {   // picture answers (grade 3 drills, drills/tnxh3-on-tap.js): a grid of picture cards, the words under each picture
         var pics = q.options.some(function (o) { return o.svg; });
@@ -73,12 +76,13 @@
           var choice = q.options[index];
           var input = h('input', { type: 'radio', name: opts.name, value: String(i), checked: opts.picked === index ? true : null });
           inputs.push({ input: input, choice: choice, index: index });
-          return pics ? h('label.semester-option.semester-pic-option', null, [input, ui.optBody(choice)]) : h('label.semester-option', null, [input, bi(choice.text, 'span')]);
+          var label = pics ? h('label.semester-option.semester-pic-option', null, [input, ui.optBody(choice)]) : h('label.semester-option', null, [input, bi(choice.text, 'span')]);
+          return early ? h(pics ? 'div.opt-cell' : 'div.semester-speak-row', null, [label, ui.speakBtn(choice.text, { act: 'speak-opt' })]) : label;
         });
         return pics ? h('div.semester-pic-options', null, labels) : labels;
       })(), feedback
     ]);
-    return { field: field, inputs: inputs, feedback: feedback };
+    return { field: field, inputs: inputs, feedback: feedback, early: early };
   }
   /** Feedback after grading: right/wrong, why the chosen option is wrong, the explanation, a link to the lesson. selected may be null (unanswered). */
   function showFeedback(row, selected) {
@@ -92,6 +96,7 @@
       if (selected && selected.choice.feedback) row.feedback.appendChild(h('div.semester-why', null, [text('Lựa chọn của con', 'Your choice', 'strong'), bi(selected.choice.feedback, 'p')]));
     }
     row.feedback.appendChild(bi(row.item.question.explain, 'p'));
+    if (row.early) row.feedback.appendChild(ui.speakBtn((selected && selected.choice.feedback ? [selected.choice.feedback] : [right.text]).concat([row.item.question.explain]), { act: 'speak-feedback' }));
     var lessonId = row.item.lesson || row.item.review;   // review: own mock-exam question linked to its lesson (js/mock-exams.js)
     if (lessonId && KL.nodes[lessonId]) row.feedback.appendChild(h('a', { href: '#/lesson/' + lessonId, 'data-act': 'review-lesson', 'data-lesson': lessonId },
       row.item.lesson ? bi(KL.nodes[lessonId].title, 'span') : [text('Xem lại bài: ', 'Review the lesson: ', 'span'), bi(KL.nodes[lessonId].title, 'span')]));
@@ -133,7 +138,7 @@
     function question(item, index, groupIndex) {
       var order = KL.util.shuffle(item.question.options.map(function (o, i) { return i; }));
       var row = questionField(item, { name: 'semester-' + index, number: index, grade: exam.grade, order: order, picked: null });
-      rows.push({ field: row.field, inputs: row.inputs, feedback: row.feedback, item: item, group: groupIndex, optional: !!parts[groupIndex].optional });
+      rows.push({ field: row.field, inputs: row.inputs, feedback: row.feedback, early: row.early, item: item, group: groupIndex, optional: !!parts[groupIndex].optional });
       return row.field;
     }
 
