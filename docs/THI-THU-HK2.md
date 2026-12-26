@@ -42,7 +42,7 @@ Lịch Toán 8 (tập hai, Bài 21–39):
 | Tự nhiên và Xã hội 3 | 18 câu trắc nghiệm, 11 câu có hình; 3 câu mượn từ bài "Bộ phận của cây" | 30 phút | 10 điểm trắc nghiệm |
 | Toán 7 | 23 câu trắc nghiệm + 3 bài tự luận có lời giải từng bước | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm (5 câu mượn từ bài Nam châm, Nam châm điện) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
-| Toán 8 | 22 câu trắc nghiệm, 4 câu có hình (bảng giá trị, tấm bìa cắt góc, đường đi học, đường ra chợ) + 2 bài tự luận (rút gọn biểu thức; thời gian chở rau) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+| Toán 8 | 22 câu trắc nghiệm, 3 câu có hình (bảng giá trị, tấm bìa cắt góc, đường đi học) + 2 bài tự luận (rút gọn biểu thức; thời gian chở rau, có hình) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 
 ### Tháng 2
 
