@@ -38,7 +38,7 @@ const FLOWS = [
   ['synthesis-index', 'thư viện sơ đồ: tìm kiếm, mở sơ đồ, tải lại, đổi chủ đề'],
   ['synthesis-eager', 'sơ đồ B4: nạp theo lớp và chế độ dự phòng ?load=eager / kl-load=eager (308/308)'],
   ['labs-lazy', 'phòng thử B5: chỉ mục nhẹ, nạp theo nhu cầu, 12 làm thầy cô, ?load=eager và chống mở nhầm khi quay lại'],
-  ['exams-drills-lazy', 'đề thi & bộ luyện B6: nạp theo nhu cầu (70 đề + 176 bộ luyện), tải lại giữa đề, ?load=eager'],
+  ['exams-drills-lazy', 'đề thi & bộ luyện B6: nạp theo nhu cầu (70 đề + 185 bộ luyện), tải lại giữa đề, ?load=eager'],
   ['lessons-lazy', 'bài học B7b: mặc định tải theo nhu cầu (file:// + HTTP), đường quay về ?load=eager, mất mạng/thử lại, đổi hồ sơ giữa lúc tải'],
   ['lazy-parity', 'tải theo nhu cầu hiện đúng nội dung như khi nạp sẵn mọi bài: trang chủ, môn, sổ lỗi, đầu vào, hỏi lại, đề ôn, bố mẹ (kể cả khi mất mạng)'],
   ['resilience-b7b', '12 kịch bản bảo vệ dữ liệu & tiến độ dưới ?load=lazy (2 máy, đổi máy, mất mạng, tải lỗi, kl.v1 cũ, sao lưu)'],
