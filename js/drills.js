@@ -83,6 +83,8 @@
       ['hoahoc7ReviewDrills', 'hoahoc7'],
       ['vatly7ReviewDrills', 'vatly7'],
       ['tnxh3ReviewDrills', 'tnxh3'],
+      ['toan8Algebra1Drills', 'toan8'],
+      ['toan8Geometry1Drills', 'toan8'],
       ['toan8AlgebraDrills', 'toan8'],
       ['toan8HinhXacSuatDrills', 'toan8']
     ];
