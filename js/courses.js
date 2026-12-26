@@ -78,7 +78,7 @@
         { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s4-be-seen', 's4-hot-car'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s4-nutrition-diseases', 's4-food-label', 's4-drowning-safety'] }
       ] },
-    { id: 'toan8', grade: 8, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
+    { id: 'toan8', grade: 8, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math8',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 8', en: 'Grade 8 maths' },
       chapters: [
         { title: { vi: 'Chương I · Đa thức', en: 'Chapter I · Polynomials' }, ids: ['m8-polynomials', 'm8-poly-ops'] },
