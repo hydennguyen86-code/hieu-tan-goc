@@ -1,5 +1,16 @@
-/* b8-movement - Human musculoskeletal system (Science 8, Chapter VII, Lesson 31, SGK KHTN 8 KNTT pp. 125-127).
+/* b8-movement - Human musculoskeletal system (Science 8, Chapter VII, Lesson 31).
  * Original text, SVG diagrams and questions; reuses drawing helpers from lessons/b8-movement/widgets.js.
+ * Sources opened on 2026-12-26 (words and pictures are our own):
+ * - 206 bones; bones that tie a limb to the trunk (collar bone) are grouped with the limbs; joints that hardly move (skull) and that turn (elbow); minerals = hardness,
+ *   collagen = flexibility; how a break heals; tendons; finger muscles in the forearm; hip, shin and upper-arm muscles: OpenStax, Anatomy and Physiology 2e, sections
+ *   7.1, 8.1, 9.1, 6.3, 6.5, 11.1, 11.5, 11.6, https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system (and the pages of the other sections).
+ * - The buttock muscle straightens the hip and is attached to the back of the thigh bone: TeachMeAnatomy, https://teachmeanatomy.info/lower-limb/muscles/gluteal-region/ .
+ * - Muscles pull and cannot push; tendons, ligaments; three kinds of joints: Nemours KidsHealth, https://www.nemours.org/kidshealth/parents/articles/bones-muscles-joints.html .
+ * - "About 600 muscles" is the rounded number of the school book; other counts are "more than 600" or "more than 650".
+ * - Leg cramps, twitches, osteoarthritis, osteoporosis (no symptoms at first, getting shorter): NHS, https://www.nhs.uk/conditions/leg-cramps/ , https://www.nhs.uk/symptoms/twitching-eyes-and-muscles/ ,
+ *   https://www.nhs.uk/conditions/osteoarthritis/ , https://www.nhs.uk/conditions/osteoporosis/ .
+ * - A pulled finger joint pops when a gas cavity forms: Kawchuk G.N. et al., PLoS ONE 10 (2015) e0119470, https://doi.org/10.1371/journal.pone.0119470 (abstract, PubMed 25875374).
+ * Version 5: guess-first games, one idea per line in the "why" step.
  */
 (function (root) {
   'use strict';
@@ -16,22 +27,38 @@
   /* hook: bones, both muscles at rest and the book; the figure only asks */
   var picHook = card('<rect x="222" y="52" width="82" height="40" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="2.5"/>' + line([230, 82], [296, 82], '#fff', 5) + D.armParts('flex', 110, false) +
     path('M196,206 Q266,196 270,150', 'none', PURPLE, 4, 'stroke-dasharray="7 7"') + T(300, 178, '?', '?', { size: 40, weight: 800, fill: PURPLE }) +
-    t23(200, 232, 'Cái gì kéo cẳng tay lên?', 'What pulls the forearm up?', PURPLE) + t23(300, 24, 'Quyển sách', 'A book', '#92400e'), 272);
+    t23(200, 232, 'Nhờ đâu cẳng tay đi lên?', 'What lifts the forearm?', PURPLE) + t23(300, 24, 'Quyển sách', 'A book', '#92400e'), 272);
   var picParts = D.partsSvg('');
-  var picArmFlex = D.armSvg('flex');
-  var picArmExtend = D.armSvg('extend');
-  var picHealthGood = D.healthSvg('good', 'normal');
-  var picHealthRisk = D.healthSvg('curved', 'osteoporosis');
+  var picBack = D.backSvg(['good']), picSpine = D.backSvg(['good', 'curved']), picThin = D.boneSvg();
+  /* the muscle, its tendon and the joint it turns the bone around */
+  var picTendon = card(D.armParts('flex', 90, true) + t23(178, 44, 'Cơ trước co', 'Front contracts', '#b91c1c', 'start') + line([90, 172], [84, 232], '#0369a1', 2) + t23(84, 254, 'Khớp khuỷu', 'Elbow joint', '#0369a1') +
+    line([121, 147], [192, 196], '#475569', 2) + t23(202, 212, 'Gân', 'Tendon', '#475569', 'start'), 296);
+  /* two pictures of one arm: each time the pull is on the side the bone turns to */
+  var picPair = card(D.armParts('flex', 52, true) + D.armParts('extend', 268, true) + t23(104, 312, 'Gập', 'Bends') + t23(296, 312, 'Duỗi', 'Straightens'), 346);
+  /* minerals: a bone bar on two blocks carries a load and stays straight; organic matter: the bar gives a little and goes back */
+  function bar(d, extra) { return path(d, 'none', BONE_EDGE, 30, extra) + path(d, 'none', BONE, 24); }
+  var picMineral = card('<rect x="52" y="140" width="40" height="52" rx="6" fill="#cbd5e1"/><rect x="308" y="140" width="40" height="52" rx="6" fill="#cbd5e1"/>' + bar('M56,124 H344', 'class="bar"') +
+    '<rect x="158" y="38" width="84" height="70" rx="8" fill="#64748b" stroke="#334155" stroke-width="3"/>' + t23(200, 230, 'Chất khoáng: cứng', 'Minerals: hard', '#0369a1'), 264);
+  var picOrganic = card('<rect x="52" y="122" width="40" height="70" rx="6" fill="#cbd5e1"/><rect x="308" y="122" width="40" height="70" rx="6" fill="#cbd5e1"/>' + bar('M56,106 Q200,140 344,106', 'class="bar"') +
+    [-6, 0, 6].map(function (k) { return path('M70,' + (109 + k) + ' Q200,' + (140 + k) + ' 330,' + (109 + k), 'none', '#ea580c', 2.5); }).join('') +
+    path('M64,72 H336', 'none', '#94a3b8', 3, 'stroke-dasharray="8 8"') + KL.svg.arrow(200, 176, 200, 146, GREEN, 5) + t23(200, 230, 'Chất hữu cơ: đàn hồi', 'Organic matter: springy', ORANGE), 264);
+  /* a joint that turns and joints that hardly move (the wavy seams of a skull seen from the side) */
+  var picJoints = card(box(8, 10, 188, 236, '#0369a1', '#f0f9ff') + line([66, 34], [66, 112], BONE_EDGE, 22) + line([66, 34], [66, 112], BONE, 16) + line([66, 124], [140, 142], BONE_EDGE, 20) + line([66, 124], [140, 142], BONE, 14) +
+      D.dot(66, 120, 10, '#0369a1', '#fff', 2.5) + path('M152,126 Q158,92 134,64', 'none', PURPLE, 4, 'stroke-dasharray="7 7"') + KL.svg.arrow(134, 64, 122, 54, PURPLE, 4) +
+      t23(102, 186, 'Quay được', 'Can turn', '#0369a1') +
+    box(204, 10, 188, 236, BONE_EDGE, '#fffbeb') + path('M236,96 C232,40 354,24 362,88 C364,112 350,118 344,124 L338,148 H296 L290,132 C262,136 238,126 236,96 Z', BONE, BONE_EDGE, 3, 'class="skull"') + D.dot(338, 98, 11, '#92400e') +
+      [['M306,46', 11], ['M258,66', 9]].map(function (s) { return path(s[0] + Array(s[1] + 1).join('l3,2.500 l-4,2.500 '), 'none', '#92400e', 2, 'class="seam"'); }).join('') +
+      t23(298, 186, 'Gần như yên', 'Hardly move', '#92400e'), 256);
 
   /* bone = a hard mineral part + springy organic fibres */
   var picBoneComp = card(box(8, 10, 188, 204, '#0369a1', '#eff6ff') + '<ellipse cx="102" cy="62" rx="52" ry="32" fill="' + BONE + '" stroke="' + BONE_EDGE + '" stroke-width="12"/>' +
     t23(102, 128, 'Chất khoáng', 'Minerals', '#0369a1') + t23(102, 178, 'cứng', 'hard') +
-    box(204, 10, 188, 204, ORANGE, '#fffbeb') + [40, 62, 84].map(function (y) { return path('M244,' + y + ' Q270,' + (y - 18) + ' 298,' + y + ' T352,' + y, 'none', '#ea580c', 6); }).join('') +
+    box(204, 10, 188, 204, ORANGE, '#fffbeb') + [40, 62, 84].map(function (y) { return path('M244,' + y + ' Q271,' + (y - 18) + ' 298,' + y + ' Q325,' + (y + 18) + ' 352,' + y, 'none', '#ea580c', 6); }).join('') +
     t23(298, 128, 'Chất hữu cơ', 'Organic matter', ORANGE) + t23(298, 178, 'đàn hồi', 'springy'), 224);
 
   /* a2: one real arm; the nerve and the joint carry a question mark, no order of events is printed */
   var picNerve = card(D.armParts('flex', 100, false) + path('M76,34 C70,66 136,60 124,98', 'none', '#eab308', 5, 'class="nerve"') + line([115, 67], [206, 44], '#a16207', 2) + t23(212, 40, 'Thần kinh ?', 'Nerve ?', '#a16207', 'start') +
-    line([113, 164], [206, 194], '#0369a1', 2) + t23(212, 200, 'Khớp khuỷu ?', 'Elbow joint ?', '#0369a1', 'start') + t23(200, 256, 'Phần nào tạm ngừng?', 'Which part has stopped?', PURPLE), 292);
+    line([113, 164], [200, 190], '#0369a1', 2) + t23(212, 200, 'Khớp khuỷu ?', 'Elbow joint ?', '#0369a1', 'start') + t23(200, 256, 'Phần nào tạm ngừng?', 'Which part has stopped?', PURPLE), 292);
 
   /* p6: two pieces of the same outer size; only holes and walls differ */
   var picPorous = card([['A', 104, []], ['B', 296, [[-46, -44, 24], [8, -46, 26], [50, -14, 20], [-50, 8, 22], [-6, 10, 27], [46, 38, 25], [-38, 52, 21], [8, 58, 17]]]].map(function (p) {
@@ -57,10 +84,10 @@
 
   KL.registerLesson({
     id: 'b8-movement',
-    version: 4,
+    version: 5,
     minutes: 30,
-    summary: q('Xương cứng không tự nhúc nhích được, còn cơ chỉ có thể kéo chứ không đẩy. Nhờ đâu cánh tay vẫn co lên và duỗi ra dễ dàng?',
-      'Rigid bones cannot move on their own, and muscles can only pull, never push. How does your arm still bend and straighten smoothly?'),
+    summary: q('Xương cứng, không tự nhúc nhích được. Nhờ đâu cánh tay vẫn co lên rồi duỗi ra dễ dàng?',
+      'Bones are rigid and cannot move on their own. So how does your arm bend and straighten so easily?'),
 
     terms: [
       { vi: 'hệ vận động', en: 'musculoskeletal system', note: q('gồm bộ xương và hệ cơ giúp cơ thể nâng đỡ và di chuyển', 'skeleton and muscles that support and move the body') },
@@ -86,10 +113,10 @@
 
     steps: {
       hook: {
-        scenario: q('Con cầm một quyển sách dày rồi gập khuỷu tay nhấc sách lên. Cánh tay chuyển động quanh khớp khuỷu như một chiếc đòn bẩy.',
-          'You hold a thick book and bend your elbow to lift it. Your forearm turns around the elbow joint like a lever.'),
+        scenario: q('Con cầm một quyển sách dày rồi gập khuỷu nhấc lên. Đặt bàn tay kia lên cánh tay đang nhấc, con thấy có chỗ phồng và cứng lên.',
+          'You hold a thick book and bend your elbow to lift it. Put your other hand on the arm that is lifting: somewhere it bulges and goes hard.'),
         figure: { svg: picHook, alt: q('Cánh tay gập ở khuỷu, bàn tay cầm một quyển sách; bên trong có xương, khớp khuỷu và hai cơ ở hai bên.', 'An arm bent at the elbow, the hand holding a book; inside are the bones, the elbow joint and a muscle on each side.') },
-        prompt: q('Khi con co tay nhấc sách lên, điều gì trực tiếp làm xương cẳng tay quay lên?', 'When you bend your arm to lift the book, what directly makes the forearm bone swing up?'),
+        prompt: q('Theo con, nhờ đâu cẳng tay được nhấc lên?', 'What do you think lifts the forearm?'),
         options: [
           { text: q('Cơ trước cánh tay co lại, kéo xương cẳng tay', 'The front arm muscle contracts and pulls the forearm') },
           { text: q('Xương cẳng tay tự uốn cong lên phía trên', 'The forearm bone bends upwards all by itself') },
@@ -97,31 +124,31 @@
           { text: q('Khớp khuỷu tự xoay lên mà không cần cơ', 'The elbow joint turns upwards without any muscle') }
         ],
         answer: 0,
-        reveal: q('Xương không tự cử động, và cơ chỉ **co để kéo** chứ không đẩy. Khi co tay, cơ trước cánh tay (cơ nhị đầu) co lại kéo xương cẳng tay quay quanh **điểm tựa khớp khuỷu**, còn cơ sau dãn ra.',
-          'Bones cannot move alone, and muscles only **contract to pull**, never push. When flexing, the front muscle (biceps) contracts to pull the forearm around the **elbow fulcrum** while the back muscle relaxes.')
+        reveal: q('Chỗ phồng ấy là cơ trước cánh tay (cơ nhị đầu). Nó **co ngắn lại và kéo** xương cẳng tay quay lên quanh khớp khuỷu. Xương không tự cử động, còn cơ thì không đẩy được.',
+          'The bulge is the front arm muscle (the biceps). It **gets shorter and pulls** the forearm bone up around the elbow joint. Bones do not move on their own, and muscles cannot push.')
       },
 
       explore: {
-        intro: q('Con tìm ba phần của bộ xương, thử **Co tay** và **Duỗi tay** để xem hai cơ quanh khớp khuỷu, rồi so tư thế ngồi và hai mẩu xương.',
-          'Find the three parts of the skeleton, try **Bend** and **Straighten** to watch the two muscles around the elbow, then compare sitting postures and two pieces of bone.'),
+        intro: q('Có ba trò. Ở mỗi câu con đoán trước, rồi mới thấy kết quả. Câu nào sai thì để đó, đoán đúng một câu mới là được thử lại.',
+          'There are three games. Guess first, then see the result. If you miss a case, get a new one right and you can try it again.'),
         widget: 'b8-movement/lever-lab',
         tasks: [
-          { id: 'parts', auto: true, text: q('Ở thẻ **Bộ xương**, bấm đủ ba phần: xương đầu, xương thân, xương chi.', 'In **Skeleton**, press all three parts: skull, trunk and limbs.') },
-          { id: 'flex', auto: true, text: q('Ở thẻ **Đòn bẩy tay**, bấm **Co tay**. Mũi tên lực kéo bắt đầu từ đâu?', 'In **Arm lever**, press **Bend**. Where does the pull arrow start?') },
-          { id: 'extend', auto: true, text: q('Bấm **Duỗi tay**, rồi so hai cơ với lúc co tay.', 'Press **Straighten**, then compare the two muscles with the bent arm.') },
-          { id: 'health', auto: true, text: q('Ở thẻ **Lưng & xương**, bấm cả **Ngồi lệch** và **Loãng xương**.', 'In **Back & bone**, press both **Sitting crooked** and **Osteoporosis**.') }
+          { id: 'parts', auto: true, text: q('Ở trò **Thuộc phần nào?**, con đoán đúng ngay lần đầu 4 câu.', 'In **Which part?**, get 4 cases right on the first guess.') },
+          { id: 'flex', auto: true, text: q('Ở trò **Cơ nào kéo?**, con đoán đúng ngay lần đầu 4 câu.', 'In **Which muscle pulls?**, get 4 cases right on the first guess.') },
+          { id: 'extend', auto: true, text: q('Vẫn ở trò **Cơ nào kéo?**, con đúng ít nhất 2 câu có khớp gập lại và 2 câu có khớp duỗi ra.', 'Still in **Which muscle pulls?**, get at least 2 bending and 2 straightening cases right.') },
+          { id: 'health', auto: true, text: q('Ở trò **Xương, khớp hay cơ?**, con đoán đúng ngay lần đầu 4 câu.', 'In **Bone, joint or muscle?**, get 4 cases right on the first guess.') }
         ]
       },
 
       why: {
         blocks: [
-          { type: 'text', text: q('Hệ vận động gồm bộ xương và hệ cơ phối hợp nhịp nhàng. Ta xem cấu tạo bộ xương, cách cơ kéo xương kiểu đòn bẩy và cách bảo vệ xương khớp.',
-            'The musculoskeletal system combines skeleton and muscles. Let us inspect bone structure, lever movement, and how to care for bones and joints.') },
-          { type: 'chain', title: q('Bộ xương và thành phần của xương', 'The skeleton and what bones are made of'), items: [
+          { type: 'chain', title: q('Bộ xương vừa cứng vừa đàn hồi', 'A skeleton both hard and springy'), items: [
             { svg: picParts, alt: q('Bộ xương người nhìn từ phía trước, có hộp sọ, cột sống, xương sườn, khung chậu, xương tay và xương chân.', 'A human skeleton from the front with skull, spine, ribs, pelvis, arm bones and leg bones.'),
-              text: q('Bộ xương người trưởng thành có khoảng **206 xương**, chia ba phần: xương đầu, xương thân và xương chi.', 'An adult skeleton has about **206 bones** in three parts: skull, trunk and limbs.') },
-            { svg: picBoneComp, alt: q('Hai thành phần của xương: chất khoáng thì cứng, chất hữu cơ thì đàn hồi.', 'The two parts of bone: minerals are hard, organic matter is springy.'),
-              text: q('Xương gồm **chất khoáng** giúp xương cứng và **chất hữu cơ** giúp xương đàn hồi.', 'Bone is made of **minerals**, which make it hard, and **organic matter**, which makes it springy.') }
+              text: q('Người lớn có khoảng **206 xương**: xương đầu, xương thân, xương chi. Chúng dựng nên khung người, che chở não, tim và phổi.', 'Adults have about **206 bones**: skull, trunk and limbs. They form the frame of the body and shelter the brain, heart and lungs.') },
+            { svg: picMineral, alt: q('Một thanh xương gác trên hai khối, đỡ một vật nặng mà vẫn thẳng.', 'A bar of bone resting on two blocks holds up a heavy load and stays straight.'),
+              text: q('**Chất khoáng** làm xương cứng. Nhờ vậy xương chân đỡ được cả người con khi con đứng.', '**Minerals** make bone hard, so your leg bones can hold up your whole body when you stand.') },
+            { svg: picOrganic, alt: q('Một thanh xương có nhiều sợi bên trong, võng xuống một chút; mũi tên chỉ nó sẽ trở lên như cũ.', 'A bar of bone with fibres inside sags a little; an arrow shows it going back up.'),
+              text: q('**Chất hữu cơ** làm xương đàn hồi một chút. Con nhảy xuống đất, xương hơi võng rồi trở lại như cũ.', '**Organic matter** makes bone slightly springy. When you land from a jump, bone gives a tiny bit and goes back.') }
           ] },
           { type: 'check', question: { id: 'b8-mv-c1', type: 'mcq', kind: 'explain',
             prompt: q('Giả sử một đoạn xương còn đủ chất khoáng nhưng không còn chất hữu cơ. Khi bị va đập, đoạn xương đó thế nào?', 'Suppose a piece of bone keeps all its minerals but has no organic matter left. What happens when it is hit?'),
@@ -131,11 +158,13 @@
               { text: q('Vẫn bền như xương thường', 'It is just as tough as normal bone'), feedback: q('Cứng chưa phải là bền. Xương còn cần chất hữu cơ để chịu va đập.', 'Hard is not the same as tough. Bone also needs organic matter to survive a knock.') }
             ],
             explain: q('Xương thật vừa cứng vừa hơi đàn hồi nhờ có cả hai thành phần. Mất một thành phần thì xương kém bền.', 'Real bone is both hard and slightly springy because it has both parts. Losing either makes it weaker.') } },
-          { type: 'chain', title: q('Cơ bám xương hoạt động như đòn bẩy', 'Muscles and bones act like levers'), items: [
-            { svg: picArmFlex, alt: q('Tay gập: cơ trước co ngắn, mũi tên lực đi từ chỗ cơ bám vào xương cẳng tay lên phía vai.', 'Bent arm: the front muscle is short; the pull arrow runs from where it joins the forearm bone up towards the shoulder.'),
-              text: q('Người trưởng thành có khoảng **600 cơ** gắn chắc vào xương. Cơ trước co kéo cánh tay gập quanh khớp khuỷu.', 'Adults have about **600 muscles** anchored to bones. The front muscle pulls to bend the elbow.') },
-            { svg: picArmExtend, alt: q('Tay duỗi: cơ sau co ngắn, mũi tên lực đi từ mỏm xương phía sau khuỷu lên phía vai.', 'Straight arm: the back muscle is short; the pull arrow runs from the bony tip behind the elbow up towards the shoulder.'),
-              text: q('Cơ chỉ co kéo, không đẩy được. Muốn duỗi tay, cơ sau phải co lại trong khi cơ trước dãn ra.', 'Muscles only pull, never push. To straighten the arm, the back muscle contracts as the front relaxes.') }
+          { type: 'chain', title: q('Cơ kéo, khớp quay', 'Muscles pull, joints turn'), items: [
+            { svg: picJoints, alt: q('Bên trái, hai xương nối ở một khớp quay được. Bên phải, hộp sọ nhìn nghiêng với những đường nối ngoằn ngoèo.', 'Left, two bones meet at a joint that can turn. Right, a skull from the side with wavy seams.'),
+              text: q('Chỗ các xương gặp nhau là **khớp**. Khớp khuỷu quay được, khớp sọ gần như đứng yên. Dây chằng buộc các xương lại.', 'Bones meet at **joints**. The elbow joint turns; skull joints hardly move. Ligaments tie the bones together.') },
+            { svg: picTendon, alt: q('Tay gập: cơ trước co ngắn, sợi gân nối cơ với xương cẳng tay, mũi tên lực đi từ chỗ bám lên phía vai.', 'Bent arm: the front muscle is short, a tendon joins it to the forearm bone, and the pull arrow runs from there up towards the shoulder.'),
+              text: q('Khoảng **600 cơ**, phần lớn bám vào xương bằng **gân**. Cơ co lại thì kéo xương quay quanh khớp, như đòn bẩy.', 'There are about **600 muscles**, mostly joined to bones by **tendons**. A contracting muscle pulls a bone around its joint, like a lever.') },
+            { svg: picPair, alt: q('Hai cánh tay: lúc gập, cơ trước co và kéo; lúc duỗi, cơ sau co và kéo mỏm xương phía sau khuỷu.', 'Two arms: to bend, the front muscle contracts and pulls; to straighten, the back muscle contracts and pulls the bony tip behind the elbow.'),
+              text: q('Cơ chỉ kéo, không đẩy. Vì vậy hai bên khớp có hai cơ: cơ này kéo cho gập, cơ kia kéo cho duỗi.', 'Muscles only pull, never push. So a joint has muscles on both sides: one pulls to bend it, the other to straighten it.') }
           ] },
           { type: 'check', question: { id: 'b8-mv-c2', type: 'mcq', kind: 'explain',
             prompt: q('Khi đá bóng, đầu gối đang gập thì duỗi thẳng ra, cẳng chân bật về phía trước. Cơ nào làm việc đó, bằng cách nào?', 'As you kick a ball, a bent knee straightens and the lower leg swings forward. Which muscle does this, and how?'),
@@ -145,14 +174,16 @@
               { text: q('Cả hai cơ cùng co mạnh để đẩy cẳng chân', 'Both muscles contract hard to push the lower leg'), feedback: q('Hai cơ kéo về hai phía ngược nhau. Cùng co mạnh thì gối bị giữ chặt, không duỗi ra.', 'The two muscles pull opposite ways. If both contract hard, the knee is held stiff.') }
             ],
             explain: q('Đầu gối giống khuỷu tay: hai bên khớp đều có cơ, một bên kéo cho gập, một bên kéo cho duỗi.', 'The knee works like the elbow: there are muscles on both sides of the joint, one side pulls to bend it, the other to straighten it.') } },
-          { type: 'callout', kind: 'myth', text: q('**"Một cơ có thể vừa kéo tay lên vừa đẩy tay xuống."** Sai. Tế bào cơ chỉ co ngắn để kéo xương. Vì vậy các khớp động luôn cần cặp cơ đối kháng.',
-            '**"One muscle can both pull the arm up and push it down."** False. Muscles only contract to pull, so movable joints rely on opposing muscle pairs.') },
-          { type: 'chain', title: q('Giữ xương và lưng khoẻ', 'Keeping bones and back healthy'), items: [
-            { svg: picHealthGood, alt: q('Một tấm lưng thẳng nhìn từ phía sau, thấy từng đốt sống, và một mẩu xương khoẻ phóng to.', 'A straight back seen from behind, showing each vertebra, and a magnified piece of healthy bone.'),
-              text: q('Ngồi vừa tầm, mang nhẹ, ăn đủ **calcium** và vận động đều giúp xương và lưng khoẻ.', 'A desk that fits, light loads, enough **calcium** and regular movement keep bones and back healthy.') },
-            { svg: picHealthRisk, alt: q('Một cột sống cong sang bên nhìn từ phía sau và một mẩu xương loãng phóng to.', 'A spine that curves sideways, seen from behind, and a magnified piece of bone with osteoporosis.'),
-              text: q('**Loãng xương** là khi khối lượng xương giảm. **Vẹo cột sống** có nhiều nguyên nhân, thường chưa rõ.', '**Osteoporosis** means there is less bone. A **curved spine** has many causes, often unknown.') }
-          ] }
+          { type: 'callout', kind: 'myth', text: q('**“Một cơ vừa kéo tay lên, vừa đẩy tay xuống.”** Không được. Muốn đưa tay về phía ngược lại, phải nhờ **cơ đối kháng** ở bên kia khớp kéo.',
+            '**“One muscle pulls the arm up and also pushes it down.”** It cannot. To move the arm back, the **opposing muscle** on the other side of the joint has to pull.') },
+          { type: 'chain', title: q('Khi xương và lưng gặp chuyện', 'When bones and back have trouble'), items: [
+            { svg: picThin, alt: q('Hai mẩu xương phóng to cùng cỡ: xương khoẻ có lỗ nhỏ, xương loãng có lỗ to.', 'Two magnified pieces of bone of the same size: healthy bone has small holes, bone with osteoporosis has big ones.'),
+              text: q('**Loãng xương** là khi lượng xương giảm dần. Lúc đầu thường không đau, nên nhiều người không biết mình bị.', '**Osteoporosis** means bone is slowly lost. At first it often does not hurt, so many people do not know they have it.') },
+            { svg: picSpine, alt: q('Hai tấm lưng nhìn từ phía sau: một cột sống thẳng và một cột sống cong sang bên.', 'Two backs seen from behind: one straight spine and one that curves sideways.'),
+              text: q('**Vẹo cột sống** là cột sống cong sang một bên. Có nhiều nguyên nhân, thường chưa rõ. Vai lệch mãi thì nên khám.', 'In **scoliosis** the spine curves to one side. It has many causes, often unknown. If your shoulders stay uneven, see a doctor.') }
+          ] },
+          { type: 'callout', kind: 'tip', text: q('Ăn đủ calcium và vitamin D, vận động đều, mang nhẹ, ngồi vừa tầm. Đau xương, đau khớp mãi không hết thì nói với bố mẹ.',
+            'Get enough calcium and vitamin D, move often, carry light loads, sit at a desk that fits. If a bone or joint keeps hurting, tell your parents.') }
         ]
       },
 
@@ -164,9 +195,9 @@
             text: q('Người trưởng thành có khoảng 206 xương: đầu, thân, chi.', 'Adults have about 206 bones: skull, trunk, and limbs.') },
           { svg: picBoneComp, alt: q('Chất khoáng cứng, chất hữu cơ đàn hồi.', 'Minerals are hard, organic matter is springy.'),
             text: q('Chất khoáng giúp xương cứng, chất hữu cơ giúp xương đàn hồi.', 'Minerals make bones hard; organic matter makes them springy.') },
-          { svg: picArmFlex, alt: q('Cánh tay co quanh điểm tựa khớp khuỷu.', 'Arm flexing around the elbow fulcrum.'),
+          { svg: picPair, alt: q('Hai cánh tay, một gập một duỗi, mỗi bên do một cơ kéo.', 'Two arms, one bent and one straight, each pulled by a different muscle.'),
             text: q('Cơ kéo xương theo cặp đối kháng kiểu đòn bẩy quanh khớp.', 'Muscles pull bones in opposing pairs like levers around joints.') },
-          { svg: picHealthGood, alt: q('Lưng thẳng nhìn từ sau và một mẩu xương khoẻ.', 'A straight back from behind and a piece of healthy bone.'),
+          { svg: picBack, alt: q('Một tấm lưng thẳng nhìn từ phía sau.', 'A straight back seen from behind.'),
             text: q('Vận động đều, ăn đủ chất, mang nhẹ để giữ xương và lưng.', 'Move often, eat well and carry light loads for bones and back.') }
         ],
         links: [
@@ -207,7 +238,7 @@
             prompt: q('Trong thí nghiệm của thầy cô, một mẫu xương động vật được ngâm trong dung dịch acid loãng để hoà tan hết chất khoáng. Mẫu xương sẽ biến đổi thế nào?', 'In a teacher-led lab demo, an animal bone is soaked in dilute acid until all its minerals dissolve. How does the bone change?'),
             options: [
               { text: q('Trở nên mềm và có thể uốn cong được', 'Turns soft and can be bent gently'), correct: true, feedback: q('Mất chất khoáng, mẫu xương chỉ còn chất hữu cơ nên mất độ cứng và uốn dẻo được.', 'Without minerals, only flexible organic matter remains, so the bone bends.') },
-              { text: q('Cứng hơn và nặng thêm do hút acid vào', 'Gets harder and heavier from the acid'), feedback: q('Chất khoáng mới tạo độ cứng; hoà tan hết chất khoáng làm xương mềm đi.', 'Minerals give hardness; dissolving them makes bone softer, not harder.') },
+              { text: q('Cứng hơn và nặng thêm do hút acid vào', 'Gets harder and heavier from the acid'), feedback: q('Chất khoáng là phần làm xương cứng. Con xem sau khi ngâm, phần ấy còn hay mất.', 'Minerals are the part that makes bone hard. Is that part still there after soaking?') },
               { text: q('Khô giòn và gãy vụn ngay khi nhấc lên', 'Dries brittle and snaps when lifted'), feedback: q('Xương giòn gãy là khi mất chất hữu cơ, không phải khi mất chất khoáng.', 'Brittleness occurs when organic matter is lost, not when minerals dissolve.') }
             ],
             explain: q('Trong thí nghiệm của thầy cô: ngâm xương động vật trong acid làm mất chất khoáng nên xương mềm dẻo; xương sống cần đủ cả chất khoáng lẫn chất hữu cơ.', 'In the lab demo, acid dissolves bone minerals so the bone bends; living bone needs both minerals and organic matter.') },
@@ -217,7 +248,7 @@
             options: [
               { text: q('Lực là do cơ kéo, khớp chỉ là điểm tựa', 'Muscles supply the force; the joint is the pivot'), correct: true, feedback: q('Khớp giúp xương xoay trơn tru quanh điểm tựa, còn lực kéo đến từ cơ bám vào xương.', 'Joints act as fulcrums for smooth turning; muscles generate the pulling force.') },
               { text: q('Khớp khuỷu bất động nên không gập được', 'The elbow is a fixed joint, so it cannot bend'), feedback: q('Khớp khuỷu là khớp động giúp cẳng tay gập duỗi dễ dàng.', 'The elbow is a movable hinge joint that bends and straightens easily.') },
-              { text: q('Lực là do xương tự uốn cong mà có', 'The force comes from the bone bending itself'), feedback: q('Xương cứng, không tự uốn cong. Cơ bám vào xương mới tạo lực kéo.', 'Bone is rigid and does not bend itself. The muscles attached to it supply the pull.') }
+              { text: q('Lực là do xương tự uốn cong mà có', 'The force comes from the bone bending itself'), feedback: q('Xương cứng, không tự uốn cong. Con tìm trong cánh tay xem phần nào co ngắn lại được.', 'Bone is rigid and does not bend itself. Look for the part of the arm that can get shorter.') }
             ],
             explain: q('Trong đòn bẩy cơ thể: khớp là điểm tựa, xương là thanh đòn bẩy, cơ co tạo lực kéo.', 'In body levers: the joint is the fulcrum, bone is the lever arm, and muscle contraction supplies the force.') },
 
@@ -228,7 +259,7 @@
             options: [
               { text: q('Tạm thời không gập duỗi được', 'No, not for now'), correct: true, feedback: q('Cơ vẫn co được, nhưng bột giữ yên khớp khuỷu nên xương không quay được.', 'The muscles can still contract, but the cast holds the elbow still, so the bones cannot turn.') },
               { text: q('Vẫn gập duỗi được', 'Yes, just as well as usual'), feedback: q('Cơ khoẻ chưa đủ. Xương còn phải quay được quanh khớp khuỷu.', 'Healthy muscles are not enough. The bones must also be free to turn at the elbow.') },
-              { text: q('Gập duỗi được, nhưng chậm hơn', 'Yes, only more slowly'), feedback: q('Bột cứng không cho khớp quay chút nào, nhanh hay chậm cũng vậy.', 'A hard cast does not let the joint turn at all, fast or slowly.') }
+              { text: q('Gập duỗi được, nhưng chậm hơn', 'Yes, only more slowly'), feedback: q('Con hình dung lớp bột cứng bọc kín cả phía trên lẫn phía dưới khuỷu. Khuỷu còn chỗ để nhúc nhích không?', 'Picture the hard cast wrapped around the arm above and below the elbow. Is there any room left to move?') }
             ],
             explain: q('Muốn cử động cần cả cơ kéo lẫn khớp quay được. Đây chỉ là tạm thời: khi bác sĩ tháo bột thì tập lại được.', 'Movement needs both a pulling muscle and a joint that can turn. This is only for a while: once the doctor removes the cast, the movement can be trained again.') },
 
@@ -240,7 +271,7 @@
               { text: q('Gân truyền lực kéo tới xương cẳng tay', 'Tendon pulls on forearm bone') },
               { text: q('Xương cẳng tay quay quanh khớp khuỷu nhấc sách lên', 'Forearm pivots at elbow to lift book') }
             ],
-            wrongFeedback: q('Con lần từ lệnh thần kinh → cơ co → gân kéo xương → xương quay quanh khớp.', 'Trace from nerve signal → muscle contraction → tendon pull → bone pivoting at the joint.'),
+            wrongFeedback: q('Cơ không tự co khi chưa có lệnh. Con xem thêm: lực phải đi qua bộ phận nào mới tới được xương?', 'A muscle does not contract before it gets a signal. Also ask: what must the pull pass through to reach the bone?'),
             explain: q('Vận động là chuỗi phối hợp: thần kinh điều khiển → cơ co → gân kéo → xương xoay quanh khớp.', 'Movement flows in order: nerve command → muscle contraction → tendon pull → joint pivot.') },
 
           { id: 'b8-mv-p6', type: 'mcq', kind: 'explain',
@@ -248,7 +279,7 @@
             prompt: q('Hình vẽ phóng to bên trong hai mẩu xương cùng cỡ, A và B. Khi bị ngã như nhau, mẩu nào dễ gãy hơn?', 'The picture shows the inside of two bone pieces of the same size, A and B. In the same fall, which breaks more easily?'),
             options: [
               { text: q('B, vì ít vách xương để đỡ lực', 'B, as fewer bone walls take the force'), correct: true, feedback: q('Các lỗ của B to, vách mỏng và thưa nên mỗi vách phải chịu nhiều lực hơn.', 'B has big holes and thin, sparse walls, so each wall has to take more force.') },
-              { text: q('A, vì xương càng đặc thì càng giòn', 'A, as denser bone is more brittle'), feedback: q('Xương giòn là khi thiếu chất hữu cơ. A có nhiều vách xương hơn nên đỡ lực tốt hơn.', 'Bone turns brittle when it lacks organic matter. A has more bone walls, so it takes force better.') },
+              { text: q('A, vì xương càng đặc thì càng giòn', 'A, as denser bone is more brittle'), feedback: q('Xương giòn là khi thiếu chất hữu cơ, không phải khi đặc. Con so phần vách xương còn lại trong hai mẩu.', 'Bone turns brittle when it lacks organic matter, not when it is dense. Compare how much bone wall is left in the two pieces.') },
               { text: q('Như nhau, vì cùng cỡ', 'The same, as both are the same size'), feedback: q('Cùng cỡ bên ngoài nhưng lượng xương bên trong khác nhau.', 'They are the same size outside, but hold different amounts of bone inside.') }
             ],
             explain: q('B giống xương của người bị loãng xương: khối lượng xương giảm, vách mỏng dần. Người bị loãng xương dễ gãy xương dù chỉ ngã nhẹ.', 'B is like bone with osteoporosis: there is less bone and the walls get thinner. People with osteoporosis can break a bone even in a small fall.') }
@@ -275,7 +306,7 @@
             options: [
               { text: q('Lệnh từ thần kinh tới cơ', 'Nerve signals to the muscle'), correct: true, feedback: q('Y tá gập được nghĩa là khớp vẫn quay. Cơ không nhận được lệnh nên không co.', 'The nurse can bend it, so the joint still turns. The muscle gets no signal, so it does not contract.') },
               { text: q('Điểm tựa ở khớp khuỷu', 'The pivot at the elbow joint'), feedback: q('Nếu khớp bị giữ cứng thì y tá cũng không gập giúp được.', 'If the joint were locked, the nurse could not bend it either.') },
-              { text: q('Thanh xương cẳng tay', 'The forearm bone as a lever'), feedback: q('Thuốc tê tác dụng lên dây thần kinh, không làm xương đổi khác.', 'The medicine acts on the nerves. It does not change the bone.') }
+              { text: q('Thanh xương cẳng tay', 'The forearm bone as a lever'), feedback: q('Xương vẫn nguyên vẹn: y tá nâng lên thì cẳng tay vẫn quay được như thường.', 'The bone is unharmed: when the nurse lifts it, the forearm still turns as usual.') }
             ],
             explain: q('Tay là một đòn bẩy sống: xương là thanh, khớp là điểm tựa, cơ tạo lực kéo, và cơ chỉ co khi có lệnh thần kinh. Hết thuốc tê, tay lại cử động được.', 'The arm is a living lever: the bone is the bar, the joint is the pivot, the muscle supplies the pull, and it contracts only on a nerve signal. When the numbing wears off, the arm moves again.') },
 
@@ -292,13 +323,13 @@
             prompt: q('Vì sao tập thể dục thể thao đều đặn và vừa sức lại có lợi cho hệ vận động ở tuổi thiếu niên?', 'Why is regular, well-paced exercise helpful for the adolescent musculoskeletal system?'),
             options: [
               { text: q('Giúp cả xương và cơ khoẻ hơn', 'It helps both bones and muscles'), correct: true, feedback: q('Vận động vừa sức góp phần tăng độ chắc của xương, sức bền của cơ và sự linh hoạt của khớp.', 'Well-paced exercise helps support bone strength, muscle endurance, and joint flexibility.') },
-              { text: q('Chỉ giúp cơ, không ích gì cho xương', 'It helps muscles but not bones'), feedback: q('Xương là mô sống. Chạy, nhảy vừa sức góp phần giúp xương chắc hơn.', 'Bone is living tissue. Running and jumping at a comfortable level help bones get stronger.') },
+              { text: q('Chỉ giúp cơ, không ích gì cho xương', 'It helps muscles but not bones'), feedback: q('Xương là mô sống, đổi theo cách con dùng nó. Con nghĩ xem lúc chạy nhảy, xương phải làm gì.', 'Bone is living tissue and changes with the way you use it. Think about what bones have to do when you run and jump.') },
               { text: q('Thay được việc ăn uống đủ chất', 'It can replace eating well'), feedback: q('Cơ thể vẫn cần ăn đủ đạm, calcium và vitamin D kết hợp với vận động đều.', 'You still need protein, calcium, and vitamin D alongside regular exercise.') }
             ],
             explain: q('Tập thể dục vừa sức kết hợp dinh dưỡng hợp lí góp phần giúp hệ vận động phát triển khoẻ mạnh và dẻo dai.', 'Regular exercise paired with balanced nutrition helps support a strong, resilient musculoskeletal system.') }
         ],
-        mission: q('Con thử tự kiểm tra góc học tập ở nhà: khi ngồi viết, lưng có thẳng, hai chân có chạm sàn và khoảng cách từ mắt tới vở có khoảng 25–30 cm chưa? Nếu chưa, con chỉnh lại cùng bố mẹ nhé.',
-          'Check your study desk at home: when writing, is your back straight, are both feet flat, and are your eyes 25–30 cm from the notebook? Adjust with a parent if needed.')
+        mission: q('Con thử tự kiểm tra góc học tập ở nhà: khi ngồi viết, lưng có thẳng, hai chân có chạm sàn và khoảng cách từ mắt tới vở có khoảng 25–30 cm chưa? Nếu chưa, con chỉnh lại cùng bố mẹ nhé.',
+          'Check your study desk at home: when writing, is your back straight, are both feet flat, and are your eyes 25–30 cm from the notebook? Adjust with a parent if needed.')
       },
 
       review: {

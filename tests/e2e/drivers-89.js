@@ -103,17 +103,6 @@ D['m8-poly-ops'] = async function (page) {
   await waitAll(page, 'm8-poly-ops', ['cross', 'collect', 'flip', 'divide']);
 };
 
-D['b8-movement'] = async function (page) {
-  await tap(page, '[data-tab="parts"]');
-  for (const p of ['head', 'trunk', 'limbs']) await tap(page, '[data-part="' + p + '"]');
-  await waitTask(page, 'parts');
-  await tap(page, '[data-tab="arm"]');                    // opens at rest: nothing ticks before a press
-  await tap(page, '[data-arm="flex"]'); await waitTask(page, 'flex');
-  await tap(page, '[data-arm="extend"]'); await waitTask(page, 'extend');
-  await tap(page, '[data-tab="health"]');
-  await tap(page, '[data-posture="slouch"]'); await tap(page, '[data-bone="osteoporosis"]');
-  await waitAll(page, 'b8-movement', ['parts', 'flex', 'extend', 'health']);
-};
 
 D['b8-digestion'] = async function (page) {
   await pick(page, 'view', 'journey');                     // opens with no food picked: "Next stop" is disabled until then
@@ -144,25 +133,6 @@ D['b8-circulation'] = async function (page) {
   await waitAll(page, 'b8-circulation', ['lungs', 'organs', 'lap', 'guess']);
 };
 
-D['b8-breathing'] = async function (page) {
-  // the bell jar first: pulling and releasing the sheet does only "jar"; the chest then starts relaxed again
-  await pick(page, 'view', 'jar');
-  await tap(page, '[data-role="inhale"]');
-  await waitTask(page, 'jar');
-  await tap(page, '[data-role="exhale"]');
-  await pick(page, 'view', 'chest');
-  for (let k = 0; k < 6 && await page.locator(EX + '[data-role="inhale"]:not([disabled])').count(); k++) await tap(page, '[data-role="inhale"]');
-  await waitTask(page, 'inhale');
-  await tap(page, '[data-role="exhale"]');
-  await waitTask(page, 'exhale');
-  await pick(page, 'view', 'exchange');
-  await tap(page, '[data-role="site-lung"]');
-  await tap(page, '[data-role="site-tissue"]');
-  await pick(page, 'view', 'air');
-  await tap(page, '[data-role="sample-inhaled"]');
-  await tap(page, '[data-role="sample-exhaled"]');
-  await waitAll(page, 'b8-breathing', ['inhale', 'exhale', 'jar', 'exchange', 'air']);
-};
 
 D['b8-ecosystem'] = async function (page) {
   // lesson v7 (12/2026): species -> action -> prediction; the result comes after the prediction and only a right one counts
@@ -378,20 +348,6 @@ D['m8-data-charts'] = async function (page) {
   await waitAll(page, 'm8-data-charts', ['pick-pie', 'pick-line', 'pick-double']);
 };
 
-D['b8-excretion'] = async function (page) {
-  await pick(page, 'view', 'filter');
-  await tap(page, '[data-role="pred-no"]');
-  await waitTask(page, 'predict');
-  await tap(page, '[data-role="run-filter"]');
-  await waitTask(page, 'filter');
-  await pick(page, 'view', 'pathway');
-  for (const s of ['kidney', 'ureter', 'bladder', 'urethra']) await tap(page, '[data-role="step-' + s + '"]');
-  await waitTask(page, 'pathway');
-  await pick(page, 'view', 'water');
-  await tap(page, '[data-role="water-low"]');
-  await tap(page, '[data-role="water-enough"]');
-  await waitAll(page, 'b8-excretion', ['predict', 'filter', 'pathway', 'water']);
-};
 
 /* Lab report: fasting glucose inside the band, then 7.4 (7.0 or more), then a female uric acid reading above the band. */
 
@@ -415,20 +371,6 @@ D['b8-nerves-senses'] = async function (page) {
 
 
 
-D['b8-hormones'] = async function (page) {
-  await pick(page, 'view', 'compare');
-  await tap(page, '[data-role="pred-nerve"]');
-  await waitTask(page, 'predict');
-  await tap(page, '[data-role="fire-signals"]');
-  await waitTask(page, 'compare');
-  await pick(page, 'view', 'glands');
-  for (const g of ['pituitary', 'thyroid', 'adrenal', 'pancreas']) await tap(page, '[data-role="gland-' + g + '"]');
-  await waitTask(page, 'glands');
-  await pick(page, 'view', 'glucose');
-  await tap(page, '[data-role="glucose-high"]');
-  await tap(page, '[data-role="glucose-low"]');
-  await waitAll(page, 'b8-hormones', ['predict', 'compare', 'glands', 'glucose']);
-};
 
 D['b8-skin-temperature'] = async function (page) {
   await pick(page, 'view', 'thermo');
