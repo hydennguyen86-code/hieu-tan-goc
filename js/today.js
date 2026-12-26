@@ -393,8 +393,7 @@
       if (!s) return null;
       if (st.followups.some(function (f) { return f.skill === s.id && !f.result; })) return null;
       var own = function (x) { return x.src === 'lesson' || x.src === 'gen'; };   // a question the app can open on its own (not a drill-set one)
-      var pick = chooseQuestions(profile, s, 1, used).filter(own)[0]
-        || chooseQuestions(profile, s, SESSION + 1).filter(function (x) { return own(x) && used.indexOf(x.q) < 0; })[0];
+      var pick = chooseQuestions(profile, s, Infinity, used).filter(own)[0];   // look through every question left: unseen drill-set ones may stand in front
       if (!pick) return null;
       var t = at ? new Date(at) : now();
       var f = { skill: s.id, lesson: s.lesson, from: used[0] || pick.q, q: pick.q, fixedAt: t.toISOString(), dueAt: new Date(t.getTime() + days(FOLLOW_DAYS)).toISOString(), result: null, via: 'skill' };
