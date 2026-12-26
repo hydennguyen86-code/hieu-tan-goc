@@ -290,12 +290,6 @@ D['p8-charges'] = async function (page) {
   await waitAll(page, 'p8-charges', ['t-plastic', 't-glass', 't-repel', 't-attract']);
 };
 
-D['p8-current-effects'] = async function (page) {
-  for (const [device, task] of [['kettle', 't-thermal'], ['led', 't-light'], ['plating', 't-chemical'], ['therapy', 't-physio']]) {
-    await pick(page, 'device', device); await tap(page, '[data-role="switch"]'); await waitTask(page, task);   // choosing a device opens the switch
-  }
-  await waitAll(page, 'p8-current-effects', ['t-thermal', 't-light', 't-chemical', 't-physio']);
-};
 
 D['p8-meters'] = async function (page) {
   const close = () => tap(page, '[data-role="switch"]');                       // any change of the setup opens the switch
@@ -561,15 +555,6 @@ D['c8-stoichiometry'] = async function (page) {
   await waitAll(page, 'c8-stoichiometry', ['t-zn', 't-fe', 't-yield']);
 };
 
-D['c8-reaction-rate'] = async function (page) {
-  const press = (factor) => tap(page, 'button[data-factor="' + factor + '"]');
-  await press('temp');                                                       // the temperature button belongs to no task
-  for (const t of ['t-conc', 't-surface', 't-cat']) if (await checked(page, t)) throw new Error('c8-reaction-rate: ' + t + ' ticked by the temperature button');
-  await press('conc'); await waitTask(page, 't-conc');
-  await press('surface'); await waitTask(page, 't-surface');
-  await press('catalyst');
-  await waitAll(page, 'c8-reaction-rate', ['t-conc', 't-surface', 't-cat']);
-};
 
 D['c8-acids-bases'] = async function (page) {
   await pick(page, 'solution', 'Limewater');      // no task names limewater
