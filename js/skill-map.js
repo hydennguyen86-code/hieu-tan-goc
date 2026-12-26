@@ -541,6 +541,8 @@
     S('b8-dg-organs', 'b8-digestion', 'cấu tạo ống tiêu hoá và các tuyến tiêu hoá', 'digestive tract and glands', 'c-liver p-route p-sort p-count p-stomach-error'),
     S('b8-dg-process', 'b8-digestion', 'tiêu hoá cơ học, hoá học và hấp thụ ở ruột non', 'mechanical, chemical digestion and absorption', 'c-revise-starch c-oil p-bile p-smooth p-chem-where a-chew a-reaction a-to-circulation'),
     S('b8-dg-nutrition', 'b8-digestion', 'bữa ăn cân đối và vệ sinh an toàn thực phẩm', 'balanced diet and food safety', 'c-tray p-fibre a-minh a-boil'),
+    S('b8-lv-why', 'b8-liver', 'gan làm mật, cất và trả glucose, xử lí chất độc trong máu', 'the liver makes bile, stores and returns glucose and processes toxins in the blood', 'b8lv-c1 b8lv-p1 b8lv-p2 b8lv-p3 b8lv-a1'),
+    S('b8-lv-act', 'b8-liver', 'giữ gan khoẻ và phòng viêm gan', 'keeping the liver healthy and preventing hepatitis', 'b8lv-c2 b8lv-p4 b8lv-p5 b8lv-p6 b8lv-a2 b8lv-a3'),
     S('b8-cr-blood', 'b8-circulation', 'thành phần máu và chức năng tế bào máu', 'blood components and blood cell jobs', 'c-clot p-cell-jobs a-pus a-heart-habits'),
     S('b8-cr-vessels', 'b8-circulation', 'cấu tạo tim, van tim và ba loại mạch máu', 'heart structure, valves and blood vessels', 'c-pa p-artery-error p-leaky-valve p-narrow p-thick-wall a-artery-wall'),
     S('b8-cr-loops', 'b8-circulation', 'hai vòng tuần hoàn và phối hợp trao đổi khí', 'two circulations and gas transport link', 'c-revise-model c-one-loop p-systemic-order p-oxygen-sort p-heart-passes a-run-pulse a-breath-link'),
@@ -593,6 +595,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-nl-why', 'b8-night-light', 'ánh sáng đêm làm con vật đổi nhịp sống, lạc đường như thế nào', 'how light at night changes animals daily rhythm and sends them off course', 'b8nl-c1 b8nl-p1 b8nl-p2 b8nl-p3 b8nl-a1'),
+    S('b8-nl-act', 'b8-night-light', 'đọc số liệu và chọn cách thắp đèn ít hại mà vẫn an toàn', 'reading data and choosing lighting that is safe but does less harm', 'b8nl-c2 b8nl-p4 b8nl-p5 b8nl-p6 b8nl-a2 b8nl-a3'),
     S('b8-bi-concept', 'b8-biosphere', 'khái niệm sinh quyển và các nhóm khu sinh học', 'the biosphere and its biome groups', 'b8bi-a2 b8bi-a3 b8bi-p5 b8bi-a1'),
     S('b8-bi-land', 'b8-biosphere', 'các khu sinh học trên cạn', 'land biomes', 'b8bi-c1 b8bi-p3 b8bi-p6'),
     S('b8-bi-water', 'b8-biosphere', 'khu sinh học nước ngọt và biển', 'freshwater and marine biomes', 'b8bi-p1 b8bi-p2 b8bi-p4')
@@ -680,6 +684,8 @@
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
+    S('p8-si-why', 'p8-siphon', 'nước trong ống chảy từ mặt nước cao sang mặt nước thấp nhờ chênh lệch áp suất', 'how a pressure difference moves water in a tube from the higher surface to the lower one', 'p8si-c1 p8si-p1 p8si-p2 p8si-p3 p8si-a1'),
+    S('p8-si-act', 'p8-siphon', 'dùng ống siphon đúng cách và tìm lí do nó ngừng chảy', 'using a siphon properly and finding out why it stops', 'p8si-c2 p8si-p4 p8si-p5 p8si-p6 p8si-a2 p8si-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
   ];
