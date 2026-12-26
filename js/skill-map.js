@@ -381,6 +381,8 @@
     S('b8-hm-glands', 'b8-hormones', 'nhận biết tuyến nội tiết và vai trò hormone', 'identifying endocrine glands and hormone roles', 'b8-hm-c1 b8-hm-p1 b8-hm-p2 b8-hm-p3 b8-hm-whatif-calm-reading'),
     S('b8-hm-compare', 'b8-hormones', 'phân biệt đường truyền hormone và thần kinh', 'comparing hormonal and nervous signaling', 'b8-hm-c2 b8-hm-p4 b8-hm-p5 b8-hm-a2 b8-hm-apply-stage-adrenaline'),
     S('b8-hm-health', 'b8-hormones', 'phòng tránh bệnh đái tháo đường và bướu cổ', 'preventing diabetes and iodine-deficiency goitre', 'b8-hm-p6 b8-hm-a1 b8-hm-a3 b8-hm-a4'),
+    S('b8-db-why', 'b8-diabetes', 'đường huyết được giữ thế nào, và vì sao thiếu insulin hay kém đáp ứng thì đường huyết cao', 'how blood sugar is controlled, and why it rises when insulin is missing or works poorly', 'b8db-c1 b8db-p1 b8db-p2 b8db-p3 b8db-a1'),
+    S('b8-db-act', 'b8-diabetes', 'sống khoẻ với đái tháo đường, giúp bạn khi hạ đường huyết và giảm nguy cơ', 'living well with diabetes, helping a friend with low blood sugar and lowering the risk', 'b8db-c2 b8db-p4 b8db-p5 b8db-p6 b8db-a2 b8db-a3'),
     S('b8-st-skin', 'b8-skin-temperature', 'cấu tạo 3 lớp và vai trò của da', '3 skin layers and roles of skin', 'b8-st-c1 b8-st-p1 b8-st-p4 b8-st-p5'),
     S('b8-st-thermo', 'b8-skin-temperature', 'cơ chế điều hoà thân nhiệt khi nóng và lạnh', 'thermoregulation in hot and cold weather', 'b8-st-c2 b8-st-c3-model b8-st-p2 b8-st-p3 b8-st-p7-humid b8-st-a2 b8-st-a5-fan'),
     S('b8-st-care', 'b8-skin-temperature', 'bảo vệ da và phòng chống nóng, lạnh', 'skin care and hot/cold protection', 'b8-st-p6 b8-st-a1 b8-st-a3 b8-st-a4'),
@@ -405,6 +407,8 @@
     S('b8-fc-assume', 'b8-fish-count', 'các giả định của phương pháp: trộn đều, bắt ngang nhau, ao đóng, dấu bền', 'method assumptions: mixing, equal catchability, closed pond, lasting marks', 'b8fc-p1 b8fc-p3 b8fc-p6 b8fc-a3'),
     S('b8-fc-decide', 'b8-fish-count', 'dùng ước lượng và sai số để quyết định quản lí ao', 'using estimates and their error to manage a pond', 'b8fc-p5 b8fc-a1 b8fc-a2'),
     S('b8-en-protect', 'b8-environment', 'chọn biện pháp bảo vệ môi trường và động vật hoang dã', 'choosing environmental and wildlife protection actions', 'b8-en-p3 b8-en-p5 b8-en-a2 b8-en-a3'),
+    S('b8-mg-why', 'b8-mangrove', 'cây ngập mặn sống được ở bùn mặn, rễ làm yếu sóng và giữ bùn thế nào', 'how mangroves live in salty mud, and how roots weaken waves and hold mud', 'b8mg-c1 b8mg-p1 b8mg-p2 b8mg-p3 b8mg-a1'),
+    S('b8-mg-act', 'b8-mangrove', 'chọn chỗ trồng, giữ rừng và cân nhắc lợi ích của cả vùng ven biển', 'choosing where to plant, keeping the forest and weighing the needs of a whole coast', 'b8mg-c2 b8mg-p4 b8mg-p5 b8mg-p6 b8mg-a2 b8mg-a3'),
     S('b8-bo-parts', 'b8-body-overview', 'các phần, các lớp và khoang cơ thể', 'body parts, layers and cavities', 'b8bo-c1 b8bo-p4 b8bo-a3'),
     S('b8-bo-organs', 'b8-body-overview', 'cơ quan thuộc hệ cơ quan nào', 'which system each organ belongs to', 'b8bo-p1 b8bo-p2 b8bo-a2'),
     S('b8-bo-systems', 'b8-body-overview', 'sự phối hợp các hệ cơ quan', 'how organ systems work together', 'b8bo-p3 b8bo-p5 b8bo-p6 b8bo-a1'),
@@ -501,8 +505,12 @@
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
+    S('p8-pb-why', 'p8-boil-pressure', 'áp suất trên mặt nước làm nhiệt độ sôi tăng hay giảm thế nào', 'how the pressure on the water surface raises or lowers the boiling point', 'p8pb-c1 p8pb-p1 p8pb-p2 p8pb-p3 p8pb-a1'),
+    S('p8-pb-act', 'p8-boil-pressure', 'nấu trên núi, dùng nồi áp suất an toàn và chọn mức lửa', 'cooking in the mountains, using a pressure cooker safely and choosing the heat', 'p8pb-c2 p8pb-p4 p8pb-p5 p8pb-p6 p8pb-a2 p8pb-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
-    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
+    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3'),
+    S('p8-hy-why', 'p8-hydrometer', 'vật nổi chìm sâu hay nông tuỳ khối lượng riêng của chất lỏng', 'how deep a floating object sits depends on the density of the liquid', 'p8hy-c1 p8hy-p1 p8hy-p2 p8hy-p3 p8hy-a1'),
+    S('p8-hy-act', 'p8-hydrometer', 'đọc vạch phù kế, đoán độ mặn và nhận ra lúc số đo dễ sai', 'reading a hydrometer, judging saltiness and spotting misleading readings', 'p8hy-c2 p8hy-p4 p8hy-p5 p8hy-p6 p8hy-a2 p8hy-a3')
   ];
   var hoa8 = [
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
