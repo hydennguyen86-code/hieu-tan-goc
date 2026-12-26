@@ -179,7 +179,7 @@ test('w-balls shows five in the longer top row and seven in the shorter bottom r
   assert.deepEqual([top.length, bottom.length], [5, 7]);
   assert.ok(span(top) > span(bottom));
   assert.deepEqual(numerals(options.find(option => option.correct).feedback.vi), [bottom.length, top.length]);
-  assert.deepEqual(numerals(options.find(option => !option.correct).feedback.vi), [top.length, bottom.length - top.length]);
+  assert.deepEqual(numerals(options.find(option => !option.correct).feedback.vi), []);
 });
 
 test('the row pictures are two empty bars and point to the top or bottom row named by each choice', () => {
@@ -244,15 +244,15 @@ test('p-plus-one draws four candy pairs and one new candy in the top row', () =>
   assert.equal(withClass(svg, 'pair-line').length, 4);
 });
 
-test('a-chairs draws four widely spaced chairs for five children', () => {
+test('a-chairs draws five children and four chairs mixed together', () => {
   const { figure, options } = questionsById.get('a-chairs');
   const { svg } = figure;
   const kids = objects(svg, 'kid');
   const chairs = objects(svg, 'chair');
   assert.deepEqual([kids.length, chairs.length], [5, 4]);
-  const firstRectXs = group => group.map(object => Number(attr(firstChild(svg, object), 'x')));
-  assert.ok(span(firstRectXs(chairs)) > span(firstRectXs(kids)));
-  assert.deepEqual(numerals(options.find(option => !option.correct).feedback.vi), [chairs.length, kids.length, kids.length - chairs.length]);
+  const ys = group => new Set(group.map(object => Math.round(Number(attr(firstChild(svg, object), 'y')) / 50)));
+  assert.ok(ys(kids).size >= 2 && ys(chairs).size >= 2, 'kids and chairs are mixed across rows');
+  assert.deepEqual(numerals(options.find(option => !option.correct).feedback.vi), []);
 });
 
 test('a-bags places 8 on the smaller bag and 6 on the larger one', () => {
@@ -284,7 +284,7 @@ test('object icons in the answer pictures show the object named in their alt tex
     [hook, [{ cup: 1, spoon: 0 }, { cup: 0, spoon: 1 }]],
     [questionsById.get('p-animals'), [{ ant: 1, elephant: 0 }, { ant: 0, elephant: 1 }]],
     [questionsById.get('p-mixed'), [{ ball: 1 }, { ball: 1 }]],
-    [questionsById.get('a-chairs'), [{ kid: 1, chair: 0 }, { kid: 1, chair: 1 }]]
+    [questionsById.get('a-chairs'), [{ kid: 3, chair: 2 }, { kid: 3, chair: 3 }]]
   ];
   for (const [question, expected] of choices) {
     for (const [i, option] of question.options.entries()) {
@@ -342,4 +342,180 @@ test('the pending textbook reference and the link to the counting prerequisite a
   assert.deepEqual(Array.from(node.prerequisites), ['m1-numbers-10']);
   for (const prerequisite of node.prerequisites) assert.ok(summary.links.some(link => link.lesson === prerequisite));
   assert.ok([...practice.questions, ...apply.questions].some(question => question.kind === 'connect'));
+});
+
+test('version is bumped to 2 and sign figures include dots', () => {
+  assert.equal(lesson.version, 2);
+  assert.equal(objects(signs[1].svg, 'dot').length, 8, '5 > 3 has 5 + 3 dots');
+  assert.equal(objects(signs[2].svg, 'dot').length, 8, '3 < 5 has 3 + 5 dots');
+});
+
+function makeFakeDom() {
+  function makeNode(tag) {
+    const el = {
+      tagName: tag.toUpperCase(),
+      attrs: {},
+      children: [],
+      listeners: {},
+      className: '',
+      textContent: '',
+      hidden: false,
+      disabled: false,
+      _innerHTML: '',
+      setAttribute(k, v) {
+        this.attrs[k] = String(v);
+        if (k === 'class') this.className = String(v);
+      },
+      getAttribute(k) { return this.attrs[k] ?? null; },
+      appendChild(c) { if (c) this.children.push(c); return c; },
+      addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
+      click() {
+        if (this.disabled) return;
+        for (const fn of (this.listeners.click || [])) fn({ preventDefault() {}, target: this });
+      },
+      querySelectorAll(sel) {
+        const out = [];
+        const walk = n => {
+          if (!n || typeof n !== 'object') return;
+          if (sel.startsWith('.')) {
+            if ((n.className || '').split(/\s+/).includes(sel.slice(1))) out.push(n);
+          } else if (sel.startsWith('[data-')) {
+            const m = sel.match(/\[(data-[\w-]+)="?([^"\]]+)"?\]/);
+            if (m && n.attrs?.[m[1]] === m[2]) out.push(n);
+          }
+          for (const c of (n.children || [])) walk(c);
+        };
+        walk(this);
+        return out;
+      },
+      querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+    };
+    Object.defineProperty(el, 'innerHTML', {
+      get() { return this._innerHTML; },
+      set(html) {
+        this._innerHTML = String(html);
+        this.children = [];
+        for (const m of this._innerHTML.matchAll(/<g\b[^>]*class="([^"]*mc-thing[^"]*)"[^>]*>/g)) {
+          const g = makeNode('g');
+          g.setAttribute('class', m[1]);
+          this.children.push(g);
+        }
+      }
+    });
+    return el;
+  }
+  return {
+    document: {
+      head: makeNode('head'),
+      createElement(t) { return makeNode(t); },
+      createElementNS(_ns, t) { return makeNode(t); },
+      createTextNode(t) { return { nodeType: 3, textContent: String(t) }; },
+      getElementById() { return null; }
+    },
+    makeNode
+  };
+}
+
+test('match widget DOM tasks complete only on real actions', () => {
+  const dom = makeFakeDom();
+  const prevDoc = globalThis.document;
+  const prevUi = KL.ui;
+  const prevSvgCreate = KL.svg.create;
+  globalThis.document = dom.document;
+  function fakeH(tagSpec, attrs, children) {
+    const parts = tagSpec.split('.');
+    const el = dom.makeNode(parts[0] || 'div');
+    if (parts.length > 1) el.setAttribute('class', parts.slice(1).join(' '));
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === 'text') el.textContent = String(v);
+        else if (k === 'hidden') el.hidden = !!v;
+        else if (k.startsWith('on') && k === k.toLowerCase() && typeof v === 'function') el.addEventListener(k.slice(2), v);
+        else if (v != null && v !== false) el.setAttribute(k, String(v));
+      }
+    }
+    const list = Array.isArray(children) ? children : (children != null ? [children] : []);
+    for (const c of list) el.appendChild(typeof c === 'string' ? dom.document.createTextNode(c) : c);
+    return el;
+  }
+  KL.ui = {
+    h: fakeH,
+    bi: obj => fakeH('span', { text: obj?.vi || '' }),
+    clear: el => { el.children = []; el.textContent = ''; return el; },
+    addStyle: () => {}
+  };
+  KL.svg.create = (w, h) => { const s = dom.makeNode('svg'); s.setAttribute('viewBox', `0 0 ${w} ${h}`); return s; };
+  try {
+    const host = dom.makeNode('div');
+    const done = new Set();
+    KL.widgets[id + '/match'](host, { done: k => done.add(k) });
+    assert.equal(done.size, 0, 'no task done before clicking');
+
+    const pairBtn = host.querySelector('[data-role="pair"]');
+    const spreadBtn = host.querySelector('[data-role="spread"]');
+    const newBtn = host.querySelector('[data-role="new-set"]');
+
+    spreadBtn.click();
+    assert.equal(done.has('spread'), false);
+
+    pairBtn.click(); pairBtn.click();
+    assert.equal(done.has('pair'), false);
+    pairBtn.click();
+    assert.equal(done.has('pair'), true);
+
+    spreadBtn.click();
+    assert.equal(done.has('spread'), true);
+
+    host.querySelector('[data-sign="<"]').click();
+    assert.equal(done.has('sign'), false);
+    host.querySelector('[data-sign=">"]').click();
+    assert.equal(done.has('sign'), true);
+    assert.equal(done.has('equal'), false);
+
+    newBtn.click();
+    for (let i = 0; i < 6; i++) pairBtn.click();
+    host.querySelector('[data-sign="="]').click();
+    assert.equal(done.has('equal'), true);
+  } finally {
+    globalThis.document = prevDoc;
+    KL.ui = prevUi;
+    KL.svg.create = prevSvgCreate;
+  }
+});
+
+function checkSvgBounds(svg, label) {
+  const vb = svg.match(/viewBox="([^"]+)"/)?.[1]?.split(/\s+/).map(Number);
+  if (!vb || vb.length !== 4) return [];
+  const [vx, vy, vw, vh] = vb;
+  const issues = [];
+  for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const a = ' ' + m[1];
+    const txt = m[2].replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+    if (!txt) continue;
+    const x = Number(a.match(/\sx="([^"]+)"/)?.[1]);
+    const y = Number(a.match(/\sy="([^"]+)"/)?.[1]);
+    const size = Number(a.match(/\sfont-size="([^"]+)"/)?.[1] || 16);
+    const anchor = a.match(/\stext-anchor="([^"]+)"/)?.[1] || 'start';
+    const cls = a.match(/\sclass="([^"]+)"/)?.[1] || '';
+    if (size < 18) issues.push(`${label}: "${txt}" font-size ${size} < 18`);
+    if (cls.includes('vi') && size < 22) issues.push(`${label}: "${txt}" vi font-size ${size} < 22`);
+    const estW = txt.length * 0.55 * size;
+    const left = anchor === 'middle' ? x - estW / 2 : anchor === 'end' ? x - estW : x;
+    const right = left + estW;
+    const top = y - size * 0.85;
+    const bottom = y + size * 0.2;
+    if (left < vx + 2 || right > vx + vw - 2) issues.push(`${label}: "${txt}" horizontal overflow [${left.toFixed(1)}, ${right.toFixed(1)}] in [${vx}, ${vx + vw}]`);
+    if (top < vy + 2 || bottom > vy + vh - 2) issues.push(`${label}: "${txt}" vertical overflow [${top.toFixed(1)}, ${bottom.toFixed(1)}] in [${vy}, ${vy + vh}]`);
+  }
+  return issues;
+}
+
+test('rule 91: all SVG labels fit all four edges and respect minimum font sizes', () => {
+  const overflowSample = '<svg viewBox="0 0 400 100"><text x="390" y="50" text-anchor="middle" font-size="26" class="vi">chữ tràn mép phải</text></svg>';
+  assert.ok(checkSvgBounds(overflowSample, 'self-test').length > 0, 'self-test must catch overflow');
+  const issues = [];
+  for (const [path, entry] of lessonEntries(lesson)) {
+    if (typeof entry.svg === 'string') issues.push(...checkSvgBounds(entry.svg, path));
+  }
+  assert.deepEqual(issues, []);
 });

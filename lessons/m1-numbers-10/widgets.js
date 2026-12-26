@@ -66,7 +66,7 @@
       '@keyframes tc-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}' +
       '.tc-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}.tc-big{font-size:3rem;font-weight:900;text-align:center;line-height:1}' +
       '.tc-pane[hidden]{display:none}');
-    var st = { view: 'count', n: 7, seed: 3, marks: {}, layouts: 0, recounted: false, frame: 3 };
+    var st = { view: 'count', n: 3, seed: 3, marks: {}, layouts: 0, recounted: false, frame: 3 };
     var wrap = h('div.tc'), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'tc-msg' });
     function say(bi_) { KL.ui.clear(msg).appendChild(bi(bi_)); if (KL.speak) KL.speak.say(bi_); }
 

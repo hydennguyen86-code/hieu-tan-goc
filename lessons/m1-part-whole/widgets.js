@@ -1,6 +1,6 @@
 /* [Opus] m1-part-whole widgets (grade 1, docs/LOP1-LOP2.md §3.3).
  * "split": a string of n beads (n = 2…10). Tap a red bead (or "→") and one bead slides to the blue side; tap a blue
- * bead (or "←") and one slides back. The screen shows and reads "7 gồm 4 và 3"; every split found so far stays in a
+ * bead (or "←") and one slides back. The screen shows and reads "9 gồm 6 và 3"; every split found so far stays in a
  * list, so the child sees when all n + 1 ways (0 included) have been found.
  * The pure model is KL.widgets['m1-part-whole/split'].model (tests/m1-part-whole.test.js).
  */
@@ -36,7 +36,7 @@
       '.pw-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center}.pw .wk-btn{min-height:56px;font-size:1.05rem;font-weight:800;min-width:4.5rem}' +
       '.pw-bead{cursor:pointer}.pw-big{font-size:2.2rem;font-weight:900;text-align:center;line-height:1.15}.pw-n{font-size:1.3rem;font-weight:900;min-width:5rem;text-align:center}' +
       '.pw-found{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}.pw-chip{background:var(--soft);border-radius:12px;padding:.25rem .6rem;font-weight:800;font-size:1.05rem}');
-    var st = { n: 7, right: 0, found: [] };
+    var st = { n: 9, right: 0, found: [] };
     var wrap = h('div.pw'), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'pw-msg' });
     var svg = S.create(model.W, model.H, { alt: { vi: 'Dây hạt: hạt đỏ bên trái, hạt xanh bên phải', en: 'A bead string: red beads on the left, blue on the right' } });
     svg.setAttribute('data-role', 'pw-board');
@@ -57,7 +57,7 @@
         out += '<circle class="pw-bead pw-' + b.side + '" data-bead="' + i + '" cx="' + b.x + '" cy="70" r="' + model.R + '" fill="' + (red ? '#ef4444' : '#3b82f6') + '" stroke="' + (red ? '#7f1d1d' : '#1e3a8a') + '" stroke-width="2.5"/>';
       });
       var mids = model.layout(st.n, st.right), la = mids.filter(function (b) { return b.side === 'left'; }), rb = mids.filter(function (b) { return b.side === 'right'; });
-      var midL = la.length ? (la[0].x + la[la.length - 1].x) / 2 : 100, midR = rb.length ? (rb[0].x + rb[rb.length - 1].x) / 2 : 300;
+      var midL = la.length ? (la[0].x + la[la.length - 1].x) / 2 : 25, midR = rb.length ? (rb[0].x + rb[rb.length - 1].x) / 2 : 375;
       out += '<text x="' + midL + '" y="140" text-anchor="middle" font-size="40" font-weight="800" fill="#b91c1c">' + a() + '</text>';
       out += '<text x="' + midR + '" y="140" text-anchor="middle" font-size="40" font-weight="800" fill="#1d4ed8">' + st.right + '</text>';
       svg.innerHTML = out;
@@ -88,12 +88,12 @@
       if (st.n === 10 && a() > 0 && st.right > 0) ctx.done('ten');
       if (model.foundAll(st.n, st.found)) {
         ctx.done('all');
-        say({ vi: line.vi.replace('.', ',') + ' con đã tìm đủ ' + (st.n + 1) + ' cách tách số ' + st.n + '.', en: line.en.replace('.', ';') + ' you found all ' + (st.n + 1) + ' ways to split ' + st.n + '.' });
+        say({ vi: line.vi.replace('.', ',') + ' con tìm đủ ' + (st.n + 1) + ' cách rồi.', en: line.en.replace('.', ';') + ' you found all ' + (st.n + 1) + ' ways.' });
       } else say(line);
     }
     function setN(n) {
       st.n = n; st.right = 0; st.found = []; note(); draw();
-      say({ vi: 'Dây ' + n + ' hạt, con chạm vào hạt đỏ nhé.', en: 'A string of ' + n + ' beads: tap a red bead.' });
+      say({ vi: 'Dây ' + n + ' hạt, con chạm hạt đỏ nhé.', en: n + ' beads: tap a red bead.' });
     }
     function say(x) { KL.ui.clear(msg).appendChild(bi(x)); if (KL.speak) KL.speak.say(x); }
     left.addEventListener('click', function () { step(-1); });

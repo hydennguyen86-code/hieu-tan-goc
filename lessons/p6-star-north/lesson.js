@@ -1,142 +1,176 @@
-/* p6-star-north — Tìm hướng Bắc bằng sao
- * Liên môn: KHTN 6 (Bài 52: Chuyển động nhìn thấy của Mặt Trời, Thiên thể & chòm sao Gấu Lớn, KNTT tr. 181–182)
- *         × Toán 6 (Bài 37: Số đo góc, KNTT tr. 62–64).
- * Vĩ độ gần đúng (dữ liệu địa lí chuẩn, làm tròn): Việt Nam trải khoảng 8,5°B–23,4°B (khoảng 9°–23°B);
- * Hà Nội ≈ 21°B, Huế ≈ 16°B, TP.HCM ≈ 11°B, Cà Mau ≈ 9°B.
- * Ước lượng góc thực địa: 1 nắm tay duỗi thẳng cánh tay ≈ 10° (gần đúng).
+/* p6-star-north — Tìm hướng bắc bằng sao: KHTN 6 (chuyển động nhìn thấy trên bầu trời) × Toán 6 (số đo góc).
+ * All examples, pictures and exercises are self-written. Facts checked on 2026-12-25:
+ * - The two outer stars of the bowl point to Polaris; Polaris is not the brightest star and stays very close to the pole of the sky:
+ *   https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/ and https://en.wikipedia.org/wiki/Polaris
+ *   (its height is about the latitude of the place).
+ * - Five times the distance Merak-Dubhe; the ladle is a part of the constellation Ursa Major: https://en.wikipedia.org/wiki/Big_Dipper
+ * - A fist at arm's length covers about 10 degrees: https://www.timeanddate.com/astronomy/measuring-the-sky-by-hand.html
+ * - Places of the seven stars (the pictures are drawn from them): https://en.wikipedia.org/wiki/List_of_stars_in_Ursa_Major
+ * - Polaris can be seen at most from just south of the equator (about 1.2 degrees):
+ *   https://astronomy.com/science/is-polaris-visible-from-the-southern-hemisphere ; Australia lies farther south.
+ * - Facing north the stars turn anticlockwise, 15 degrees an hour (360 : 24): search summary only, checked with our own sums.
+ * - "April to June": our own sum from the star places. At 20:00-22:00 in the middle of these months the whole ladle is at least 18 degrees
+ *   high at 9 N and 28 degrees at 21 N; in March and July it is near the horizon in the south of Viet Nam for part of the evening.
+ * - Latitudes, rounded: Hà Nội 21, TP.HCM 11, Cà Mau 9, Shanghai 31, Seoul 38, London 52 (Wikipedia page of each city).
  */
 (function (root) {
   'use strict';
-  var KL = root.KL, T = KL.svg.t;
-  var INK = '#1e293b', PAPER = '#f8fafc', NIGHT = '#0f172a';
-  var BLUE = '#2563eb', GREEN = '#15803d', AMBER = '#b45309', GOLD = '#facc15', TEAL = '#0f766e', SLATE = '#475569';
+  var KL = root.KL;
+  var INK = '#1e293b', MUTED = '#475569', PAPER = '#f8fafc', LINE = '#334155';
+  var BLUE = '#1d4ed8', GREEN = '#15803d', RUST = '#b45309', RED = '#b91c1c';
 
   function q(vi, en) { return { vi: vi, en: en }; }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function r1(v) { return Math.round(v * 10) / 10; }
+
+  /* A label: Vietnamese 23, English 18 under it; the same text in both languages is written once. */
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var at = '" text-anchor="' + (o.anchor || 'middle') + '" font-size="';
+    if (!en || en === vi) return '<text x="' + r1(x) + '" y="' + r1(y) + at + '23" font-weight="700" fill="' + (o.fill || INK) + '">' + esc(vi) + '</text>';
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + r1(x) + '" y="' + r1(y) + at + '23" font-weight="700" fill="' + (o.fill || INK) + '">' + esc(vi) + '</text>' +
+      '<text class="en" x="' + r1(x) + '" y="' + r1(y + 25) + at + '18" font-weight="600" fill="' + MUTED + '">' + esc(en) + '</text></g>';
+  }
+  function svgWrap(h, body) {
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="14" fill="' + PAPER + '"/>' + body + '</svg>';
+  }
+  function dot(x, y, r, fill, stroke, w) { return '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(r) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (w || 1.5) + '"' : '') + '/>'; }
+  function oval(x, y, rx, ry, fill, stroke, w) { return '<ellipse cx="' + r1(x) + '" cy="' + r1(y) + '" rx="' + r1(rx) + '" ry="' + r1(ry) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (w || 2) + '"' : '') + '/>'; }
+  function box(x, y, w, h, fill, stroke, rx) { return '<rect x="' + r1(x) + '" y="' + r1(y) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + (rx || 0) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="2.5"' : '') + '/>'; }
+  function curve(d, stroke, w) { return '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function blob(d, fill, stroke, w) { return '<path d="' + d + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (w || 2.5) + '" stroke-linejoin="round"' : '') + '/>'; }
+  function arrow(x1, y1, x2, y2, col) {
+    var a = Math.atan2(y2 - y1, x2 - x1);
+    function p(t) { return r1(x2 - 12 * Math.cos(a + t)) + ' ' + r1(y2 - 12 * Math.sin(a + t)); }
+    return curve('M ' + x1 + ' ' + y1 + ' L ' + x2 + ' ' + y2 + ' M ' + p(0.6) + ' L ' + x2 + ' ' + y2 + ' L ' + p(-0.6), col || MUTED, 3.5);
+  }
+  function at(x, y, k) { return function (a, b) { return r1(x + a * k) + ' ' + r1(y + b * k); }; }
+  function seg(x1, y1, x2, y2, col, w) { return curve('M ' + r1(x1) + ' ' + r1(y1) + ' L ' + r1(x2) + ' ' + r1(y2), col || LINE, w || 3); }
+  function rays(x, y, a, b, n, col) { var d = ''; for (var i = 0; i < n; i++) { var t = i * 2 * Math.PI / n; d += 'M ' + r1(x + a * Math.cos(t)) + ' ' + r1(y + a * Math.sin(t)) + ' L ' + r1(x + b * Math.cos(t)) + ' ' + r1(y + b * Math.sin(t)) + ' '; } return curve(d, col || '#f59e0b', 3); }
+  function leafAt(x, y, k, turn, col) { return '<g transform="translate(' + r1(x) + ' ' + r1(y) + ') rotate(' + (turn || 0) + ') scale(' + k + ')">' + blob('M 0 0 Q 12 -14 32 0 Q 12 14 0 0 Z', col || '#4ade80', GREEN, 2) + curve('M 0 0 L 24 0', GREEN, 1.5) + '</g>'; }
+  function person(x, y, k, col) { return dot(x, y - 50 * k, 9 * k, '#fcd9b6', LINE, 1.5) + box(x - 9 * k, y - 41 * k, 18 * k, 22 * k, col || '#60a5fa', LINE, 4) + seg(x - 5 * k, y - 18 * k, x - 5 * k, y, LINE, 5 * k) + seg(x + 5 * k, y - 18 * k, x + 5 * k, y, LINE, 5 * k); }
+  function palm(x, y, k) { var p = at(x, y, k); return curve('M ' + p(0, 0) + ' Q ' + p(4, -30) + ' ' + p(0, -56), '#92400e', 5 * k) + leafAt(x, y - 56 * k, 0.9 * k, -20, '#16a34a') + leafAt(x, y - 56 * k, 0.9 * k, 25, '#16a34a') + leafAt(x, y - 56 * k, 0.9 * k, 200, '#16a34a') + leafAt(x, y - 56 * k, 0.9 * k, 155, '#16a34a') + leafAt(x, y - 56 * k, 0.8 * k, -90, '#16a34a'); }
+  /* The seven stars of the Big Dipper: [right ascension in hours, distance from the pole of the sky in degrees].
+   * Merak gets the right ascension of Dubhe (11.06 instead of 11.03 h), less than half a degree away. */
+  var LADLE = [[11.06, 28.25], [11.06, 33.62], [11.9, 36.31], [12.26, 32.97], [12.9, 34.04], [13.4, 35.07], [13.79, 40.69]];
+  function r2(v) { return Math.round(v * 100) / 100; }
+  /* The sky seen facing north: Polaris at cx, cy, k px for a degree, t = star time in hours. Stars turn anticlockwise, 15 degrees an hour. */
+  function starsAt(cx, cy, k, t) { return LADLE.map(function (s) { var a = (t - s[0]) * Math.PI / 12; return { x: r2(cx - s[1] * k * Math.sin(a)), y: r2(cy - s[1] * k * Math.cos(a)) }; }); }
+  /* Lines from Dubhe round the bowl and along the handle. */
+  function ladle(p, r, plain) {
+    var d = [0, 1, 2, 3, 0].map(function (i, n) { return (n ? 'L ' : 'M ') + p[i].x + ' ' + p[i].y; }).join(' ') + ' M ' + [3, 4, 5, 6].map(function (i) { return p[i].x + ' ' + p[i].y; }).join(' L ');
+    return curve(d, '#7dd3fc', 2.5) + p.map(function (s, i) { var c = i < 2 && !plain; return '<circle' + (i < 2 ? ' data-star="' + ['dubhe', 'merak'][i] + '"' : '') + ' cx="' + s.x + '" cy="' + s.y + '" r="' + (c ? r + 1.5 : r) + '" fill="' + (c ? '#fde047' : '#ffffff') + '"/>'; }).join('');
+  }
+  function polaris(x, y, r) { return '<circle data-star="polaris" cx="' + r2(x) + '" cy="' + r2(y) + '" r="' + (r || 6) + '" fill="#facc15" stroke="#ffffff" stroke-width="1.5"/>'; }
+  function night(x, y, w, h) { return box(x, y, w, h, '#1e3a5f', null, 10); }
+  function specks(list) { return list.map(function (p) { return dot(p[0], p[1], 1.6, '#cbd5e1'); }).join(''); }
+  function rayTo(x, y, a, len) { return [r1(x + len * Math.cos(a * Math.PI / 180)), r1(y - len * Math.sin(a * Math.PI / 180))]; }
+  function ray(x, y, a, len, col, w) { var p = rayTo(x, y, a, len); return seg(x, y, p[0], p[1], col, w || 2.5); }
+  function dash(x1, y1, x2, y2, col) { return '<path d="M ' + r1(x1) + ' ' + r1(y1) + ' L ' + r1(x2) + ' ' + r1(y2) + '" fill="none" stroke="' + col + '" stroke-width="2.5" stroke-dasharray="7 5"/>'; }
+  /* An arc of a circle from angle a to angle b (degrees, anticlockwise). */
+  function arc(x, y, r, a, b, col, w) { var p = rayTo(x, y, a, r), q2 = rayTo(x, y, b, r); return curve('M ' + p[0] + ' ' + p[1] + ' A ' + r + ' ' + r + ' 0 ' + (b - a > 180 ? 1 : 0) + ' 0 ' + q2[0] + ' ' + q2[1], col, w || 3); }
+  /* A child in profile looking right; the eye is at x, y. */
+  function watcher(x, y, k) { return dot(x - 7 * k, y + 1 * k, 13 * k, '#fcd9b6', LINE, 2) + blob('M ' + r1(x - 20 * k) + ' ' + r1(y + 1 * k) + ' Q ' + r1(x - 20 * k) + ' ' + r1(y - 16 * k) + ' ' + r1(x - 4 * k) + ' ' + r1(y - 14 * k) + ' Q ' + r1(x - 10 * k) + ' ' + r1(y - 4 * k) + ' ' + r1(x - 20 * k) + ' ' + r1(y + 1 * k) + ' Z', '#334155') + box(x - 19 * k, y + 14 * k, 24 * k, 34 * k, '#60a5fa', LINE, 5) + dot(x, y, 2 * k, INK); }
+  /* A fist that fills the view between the angles a and b, seen from x, y at distance d. */
+  function fist(x, y, a, b, d, col) {
+    var w = Math.min(30, d * 0.24), p = rayTo(x, y, a, d), q2 = rayTo(x, y, b, d), u = rayTo(x, y, b, d + w), v = rayTo(x, y, a, d + w), s, i;
+    s = blob('M ' + p.join(' ') + ' L ' + v.join(' ') + ' L ' + u.join(' ') + ' L ' + q2.join(' ') + ' Z', col || '#fed7aa', RUST, 2);
+    for (i = 1; i < 4; i++) { var m = a + (b - a) * i / 4, e = rayTo(x, y, m, d + w * 0.25), f = rayTo(x, y, m, d + w * 0.8); s += seg(e[0], e[1], f[0], f[1], RUST, 1.6); }
+    return s;
+  }
+  function goldStar(x, y, r) { var d = '', i, a, l; for (i = 0; i < 10; i++) { a = -Math.PI / 2 + i * Math.PI / 5; l = i % 2 ? r * 0.45 : r; d += (i ? ' L ' : 'M ') + r1(x + l * Math.cos(a)) + ' ' + r1(y + l * Math.sin(a)); } return blob(d + ' Z', '#facc15', '#a16207', 1.5); }
+  function headAt(x, y, a, col) { var t = a * Math.PI / 180, f = function (d) { return r1(x + 13 * Math.cos(t + d)) + ' ' + r1(y - 13 * Math.sin(t + d)); }; return blob('M ' + r1(x) + ' ' + r1(y) + ' L ' + f(2.6) + ' L ' + f(-2.6) + ' Z', col, col, 1); }
+  function tent(x, y, k) { var p = at(x, y, k); return blob('M ' + p(-26, 0) + ' L ' + p(0, -32) + ' L ' + p(26, 0) + ' Z', '#f59e0b', '#fde68a', 1.5) + blob('M ' + p(-8, 0) + ' L ' + p(0, -20) + ' L ' + p(8, 0) + ' Z', '#451a03'); }
+  /* A child seen from behind. */
+  function back(x, y, k) { return box(x - 9 * k, y - 41 * k, 18 * k, 24 * k, '#60a5fa', LINE, 4) + dot(x, y - 50 * k, 10 * k, '#334155', LINE, 1.5) + seg(x - 5 * k, y - 16 * k, x - 5 * k, y, LINE, 5 * k) + seg(x + 5 * k, y - 16 * k, x + 5 * k, y, LINE, 5 * k); }
+
+  function picHook() {
+    var p = starsAt(176, 142, 3, 10.6);
+    return svgWrap(226, night(8, 8, 384, 210) + specks([[40, 40], [70, 96], [110, 60], [330, 40], [366, 90], [318, 150], [52, 160], [118, 168], [232, 180]]) + ladle(p, 3.4, true) + polaris(176, 142, 4).replace('#facc15', '#ffffff') + box(8, 200, 384, 18, '#365314') + tent(300, 204, 1) + back(92, 208, 0.8) + back(116, 208, 0.62));
+  }
+  /* The ladle alone, the right way up. */
+  function big(marks) {
+    var p = starsAt(0, 0, 8.4, 24.4), mx = 200, my = 78, cx = 0, cy = 0; p.forEach(function (s) { cx += s.x / 7; cy += s.y / 7; });
+    p = p.map(function (s) { return { x: r2(s.x - cx + mx), y: r2(s.y - cy + my) }; });
+    return { p: p, s: night(8, 8, 384, 146) + ladle(p, 4.5, !marks) };
+  }
+  function picLadle() { var b = big(false); return svgWrap(216, b.s + T(102, 180, 'Cán gáo', 'Handle') + T(290, 180, 'Thân gáo', 'Bowl')); }
+  function picPointers() { var b = big(true); return svgWrap(162, b.s + num(b.p[1].x + 24, b.p[1].y + 8, 1) + num(b.p[0].x + 24, b.p[0].y + 8, 2)); }
+  function num(x, y, n) { return T(x, y, String(n), null, { fill: '#fef08a' }); }
+  function picFive() {
+    var cx = 336, cy = 150, k = 4.6, p = starsAt(cx, cy, k, 17.06), g = p[0].x - p[1].x, s = night(8, 8, 384, 194) + ladle(p, 3.6) + dash(p[1].x, cy, cx, cy, '#fde047'), i;
+    for (i = 1; i <= 5; i++) s += seg(p[0].x + i * g, cy - 6, p[0].x + i * g, cy + 6, '#ffffff', 2) + num(p[0].x + (i - 0.5) * g, cy + 31, i);
+    return svgWrap(264, s + polaris(cx, cy, 7) + T(300, 230, 'Sao Bắc Cực', 'Polaris'));
+  }
+  function picNorth() { return svgWrap(224, night(8, 8, 384, 148) + specks([[60, 50], [110, 90], [300, 44], [340, 96], [260, 80]]) + polaris(200, 60, 7) + dash(200, 70, 200, 126, '#fde047') + box(8, 126, 384, 34, '#4d7c0f') + back(200, 166, 0.95) + T(296, 188, 'Bắc', 'North') + arrow(244, 202, 244, 174)); }
+  function picTrails() {
+    var s = night(8, 8, 384, 184), R = [[34, 20], [34, 200], [58, 100], [58, 260], [80, 10], [80, 150]];
+    R.forEach(function (a) { s += arc(200, 100, a[0], a[1], a[1] + 60, '#7dd3fc', 3); var e = rayTo(200, 100, a[1] + 60, a[0]); s += headAt(e[0], e[1], a[1] + 60 + 90 + 6, '#ffffff'); });
+    return svgWrap(200, s + polaris(200, 100, 7));
+  }
+  function picAxis() { return svgWrap(236, night(8, 8, 384, 220) + specks([[40, 60], [330, 150], [90, 190], [360, 200]]) + dash(110, 112, 110, 38, '#fde047') + dash(110, 200, 110, 222, '#fde047') + dot(110, 156, 46, '#7dd3fc', '#e0f2fe', 2) + blob('M 78 130 Q 96 112 112 122 Q 120 138 102 142 Q 92 160 82 154 Q 70 142 78 130 Z M 116 156 Q 134 150 142 162 Q 138 182 122 188 Q 112 172 116 156 Z', '#4ade80', GREEN, 1.5) + arc(110, 156, 58, 200, 340, '#fca5a5', 4) + headAt(rayTo(110, 156, 340, 58)[0], rayTo(110, 156, 340, 58)[1], 72, '#fca5a5') + polaris(110, 30, 7) + dot(300, 110, 4, '#ffffff') + box(196, 18, 184, 58, '#f8fafc', null, 8) + T(288, 42, 'Sao Bắc Cực', 'Polaris') + box(196, 160, 184, 58, '#f8fafc', null, 8) + T(288, 184, 'Trục quay', 'Spin axis') + seg(190, 47, 126, 33, '#f8fafc', 2) + seg(190, 200, 116, 212, '#f8fafc', 2)); }
+  function picAltitude() { return svgWrap(212, seg(14, 150, 386, 150, '#4d7c0f', 4) + watcher(60, 120, 0.62) + ray(60, 120, 0, 300, '#94a3b8') + ray(60, 120, 26, 206, BLUE) + arc(60, 120, 110, 0, 26, RED, 4) + goldStar(rayTo(60, 120, 26, 222)[0], rayTo(60, 120, 26, 222)[1], 13) + T(240, 86, 'Độ cao', 'Altitude', { fill: RED }) + T(290, 176, 'Chân trời', 'Horizon')); }
+  function wedge(x, y, a, b, len) { return ray(x, y, a, len, '#94a3b8', 2) + ray(x, y, b, len, '#94a3b8', 2); }
+  function sleeve(x, y, k, hx, hy) { return seg(x - 8 * k, y + 24 * k, hx, hy, '#3b82f6', 10 * k); }
+  function picFist() { return svgWrap(140, wedge(74, 60, -5, 5, 300) + sleeve(74, 60, 1, 226, 66) + watcher(74, 60, 1) + fist(74, 60, -5, 5, 160) + T(330, 122, '10°', null, { fill: RED }) + arc(74, 60, 272, -5, 5, RED, 4)); }
+  function stack(n, lab) {
+    var s = seg(14, 190, 386, 190, '#4d7c0f', 4) + ray(60, 160, 0, 310, '#94a3b8', 2) + ray(60, 160, n * 10, 226, '#94a3b8', 2) + watcher(60, 160, 0.62), i, e = rayTo(60, 160, n * 10, 244);
+    for (i = 0; i < n; i++) s += fist(60, 160, i * 10, i * 10 + 10, 136, i % 2 ? '#fdba74' : '#fed7aa');
+    return svgWrap(200, s + goldStar(e[0], e[1], 13) + (lab ? T(330, 130, lab, null, { fill: RED }) : ''));
+  }
+  function globeLines(x, y, r) { return dot(x, y, r, '#bae6fd', '#0369a1', 2.5) + seg(x, y - r - 14, x, y + r + 14, LINE, 2.5) + seg(x - r, y, x + r, y, RED, 3.5); }
+  function picLatitude() {
+    var s = globeLines(120, 112, 80); [20, 40, 60].forEach(function (a) { var h = 80 * Math.sin(a * Math.PI / 180), w = 80 * Math.cos(a * Math.PI / 180); s += seg(120 - w, 112 - h, 120 + w, 112 - h, '#0369a1', 2); });
+    return svgWrap(224, s + arrow(219, 104, 219, 30) + T(314, 66, 'Vĩ độ bắc', 'North latitude') + T(290, 128, 'Xích đạo 0°', 'Equator 0°', { fill: RED }));
+  }
+  function picSame() {
+    var h = 62 * Math.sin(16 * Math.PI / 180), w = 62 * Math.cos(16 * Math.PI / 180), e = rayTo(232, 126, 16, 128);
+    return svgWrap(238, globeLines(96, 96, 62) + seg(96 - w, 96 - h, 96 + w, 96 - h, BLUE, 3) + dot(96 + w * 0.5, 96 - h, 5, INK) + seg(212, 150, 388, 150, '#4d7c0f', 4) + watcher(232, 126, 0.5) + ray(232, 126, 0, 146, '#94a3b8', 2) + ray(232, 126, 16, 116, BLUE) + arc(232, 126, 78, 0, 16, RED, 4) + goldStar(e[0], e[1], 12) + T(96, 200, 'Vĩ độ 16°', 'Latitude 16°') + T(300, 200, 'Cao 16°', '16° high'));
+  }
+  function picSum() { var p = starsAt(112, 112, 2.3, 11.4); return svgWrap(168, night(8, 8, 212, 152) + ladle(p, 3) + dash(p[1].x, p[1].y, 112, 112, '#fde047') + polaris(112, 112, 6) + wedge(262, 84, -5, 5, 118) + sleeve(262, 84, 0.6, 326, 88) + watcher(262, 84, 0.6) + fist(262, 84, -5, 5, 70)); }
+  /* Questions */
+  function picWest() { return svgWrap(214, night(8, 8, 384, 126) + specks([[170, 40], [240, 84], [120, 90], [330, 104], [290, 36]]) + rays(70, 62, 9, 17, 8, '#fef9c3') + dot(70, 62, 8, '#ffffff') + box(8, 118, 384, 22, '#4d7c0f') + back(200, 160, 0.95) + T(70, 178, 'Tây', 'West') + T(310, 178, 'Bắc', 'North')); }
+  function picTwo() {
+    var s = ''; [[8, 21, 'Hình 1', 'Picture 1'], [204, 11, 'Hình 2', 'Picture 2']].forEach(function (c) { var x = c[0] + 24, y = 98, e = rayTo(x, y, c[1], 148); s += box(c[0], 8, 188, 116, '#ffffff', '#94a3b8', 8) + seg(c[0] + 8, 118, c[0] + 180, 118, '#4d7c0f', 3) + watcher(x, y, 0.36) + seg(x, y, x + 156, y, '#94a3b8', 2) + '<path data-city-ray="' + (c[1] === 21 ? 'hanoi' : 'hcm') + '" d="M ' + x + ' ' + y + ' L ' + r2(x + 132 * Math.cos(c[1] * Math.PI / 180)) + ' ' + r2(y - 132 * Math.sin(c[1] * Math.PI / 180)) + '" stroke="' + BLUE + '" stroke-width="2.5"/>' + goldStar(e[0], e[1], 11) + T(c[0] + 94, 150, c[2], c[3]); });
+    return svgWrap(188, s);
+  }
+  function halfSky(x, cx, t, line) { var p = starsAt(cx, 152, 3.1, t); return night(x, 8, 188, 226) + ladle(p, 3.2) + (line ? dash(p[1].x, p[1].y, cx, 152, '#fde047') + polaris(cx, 152, 6) : '') + box(x, 218, 188, 20, '#4d7c0f'); }
+  function picTurn() { return svgWrap(276, halfSky(8, 40, 8, true) + halfSky(204, 306, 14, false) + T(102, 264, '20:00') + T(298, 264, '02:00')); }
+  /* The Earth from the side; Australia at 25 degrees south. */
+  function picAustralia() {
+    var X = 180, Y = 150, R = 72, a = 25 * Math.PI / 180, px = r1(X + R * Math.cos(a)), py = r1(Y + R * Math.sin(a)), u = [Math.sin(a), -Math.cos(a)];
+    return svgWrap(262, globeLines(X, Y, R) + '<path data-part="horizon" d="M ' + r1(px + 84 * u[0]) + ' ' + r1(py + 84 * u[1]) + ' L ' + r1(px - 72 * u[0]) + ' ' + r1(py - 72 * u[1]) + '" stroke="#ea580c" stroke-width="3.5"/>' + '<g transform="rotate(115 ' + px + ' ' + py + ')">' + person(px, py, 0.62) + '</g>' + arrow(X, 58, X, 24) + goldStar(X, 14, 11) + T(292, 26, 'Sao Bắc Cực', 'Polaris') + T(326, 212, 'Úc', 'Australia') + T(322, 76, 'Chân trời', 'Horizon', { fill: RUST }));
+  }
+  var SPOTS = (function () { var cx = 150, cy = 232, k = 3.7, p = starsAt(cx, cy, k, 11.5), g = [p[0].x - p[1].x, p[0].y - p[1].y], h = [p[6].x - p[5].x, p[6].y - p[5].y]; return { p: p, A: [cx, cy], B: [p[0].x + g[0], p[0].y + g[1]], C: [p[1].x - 2.6 * g[0], p[1].y - 2.6 * g[1]], D: [p[6].x + 1.9 * h[0], p[6].y + 1.9 * h[1]] }; })();
+  function picWay() {
+    var s = night(8, 8, 384, 244) + ladle(SPOTS.p, 3.6, true), p = SPOTS.p;
+    ['A', 'B', 'C', 'D'].forEach(function (c) { var q2 = SPOTS[c]; s += '<circle class="way-' + c + '" cx="' + r2(q2[0]) + '" cy="' + r2(q2[1]) + '" r="5" fill="#facc15" stroke="#ffffff" stroke-width="1.5"/>' + T(q2[0] + 24, q2[1] + 8, c, null, { fill: '#ffffff' }); });
+    return svgWrap(260, s + num(p[1].x - 24, p[1].y + 4, 1) + num(p[0].x - 24, p[0].y + 13, 2) + num(p[5].x, p[5].y - 14, 3) + num(p[6].x + 4, p[6].y - 14, 4));
+  }
+  function picPalms() { var e = rayTo(56, 140, 9, 310); return svgWrap(176, night(8, 8, 384, 160) + specks([[60, 40], [150, 30], [240, 50], [330, 30]]) + dash(56, 140, e[0], e[1], '#fde047') + polaris(e[0], e[1], 5) + box(8, 156, 384, 12, '#4d7c0f') + watcher(56, 140, 0.4) + palm(196, 158, 1) + palm(240, 158, 1.15) + palm(286, 158, 1.05) ) + ''; }
+  function picBent() {
+    var b = Math.atan(2 * Math.tan(5 * Math.PI / 180)) * 180 / Math.PI;
+    return svgWrap(256, wedge(64, 56, -5, 5, 316) + sleeve(64, 56, 0.9, 216, 62) + watcher(64, 56, 0.9) + '<g data-fist="far">' + fist(64, 56, -5, 5, 150) + '</g>' + seg(14, 120, 386, 120, '#cbd5e1', 2) + wedge(64, 186, -b, b, 316) + curve('M 56 208 L 84 238 L 130 196', '#3b82f6', 9) + watcher(64, 186, 0.9) + '<g data-fist="near">' + fist(64, 186, -b, b, 75) + '</g>');
+  }
+  function picTop() { return svgWrap(196, goldStar(200, 40, 14) + arrow(200, 112, 200, 64) + oval(200, 146, 34, 15, '#60a5fa', LINE, 2) + dot(200, 142, 15, '#334155', LINE, 2) + seg(232, 146, 266, 146, '#fcd9b6', 9) + arrow(276, 146, 316, 146, RED) + T(344, 154, '?') + T(276, 46, 'Bắc', 'North')); }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  function svgWrap(w, h, body, bg) {
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="' + w + '" height="' + h + '" rx="14" fill="' + (bg || PAPER) + '"/>' + body + '</svg>';
-  }
-
-  /* Hook: Bầu trời đêm cắm trại — chòm Gấu Lớn vẽ đúng tỉ lệ 5× từ Merak(280,216) qua Dubhe(284,196) tới Polaris(304,96) */
-  function figHook() {
-    var s = [
-      T(280, 28, 'Đêm cắm trại không la bàn: chòm Gấu Lớn', 'Camping without a compass: Big Dipper', { size: 19, weight: 800, fill: '#f8fafc' }),
-      '<polyline points="150,188 182,176 216,178 248,186 248,210 280,216 284,196" fill="none" stroke="#7dd3fc" stroke-width="2.6"/>',
-      '<circle cx="150" cy="188" r="4" fill="#e0f2fe"/><circle cx="182" cy="176" r="4" fill="#e0f2fe"/>',
-      '<circle cx="216" cy="178" r="4" fill="#e0f2fe"/><circle cx="248" cy="186" r="4" fill="#e0f2fe"/>',
-      '<circle cx="248" cy="210" r="4" fill="#e0f2fe"/>',
-      '<circle cx="280" cy="216" r="5.5" fill="#fde047" data-star="merak"/>',
-      '<circle cx="284" cy="196" r="5.5" fill="#fde047" data-star="dubhe"/>',
-      '<line x1="280" y1="216" x2="304" y2="96" stroke="#fbbf24" stroke-dasharray="6 4" stroke-width="2.6"/>',
-      '<circle cx="304" cy="96" r="8" fill="' + GOLD + '" stroke="#ffffff" stroke-width="2.2" data-star="polaris"/>',
-      T(424, 100, 'Ngôi sao ?', 'Which star?', { size: 19, weight: 800, fill: GOLD }),
-      T(172, 236, 'Chòm Gấu Lớn', 'Big Dipper', { size: 18, weight: 700, fill: '#7dd3fc' })
-    ];
-    return svgWrap(560, 268, s.join(''), NIGHT);
-  }
-
-  /* Why 1 (Luật 77): viewBox 400, chữ >= 21, đúng tỉ lệ 5× từ Merak(160,206) qua Dubhe(164,186) tới Polaris(184,86) */
-  function figFindPolaris() {
-    var s = [
-      T(200, 26, 'Từ hai sao gáo tới Bắc Cực', 'Pointers to Polaris', { size: 21, weight: 800, fill: '#f8fafc' }),
-      '<polyline points="30,178 62,166 96,168 128,176 128,200 160,206 164,186" fill="none" stroke="#7dd3fc" stroke-width="2.6"/>',
-      '<circle cx="30" cy="178" r="4" fill="#e0f2fe"/><circle cx="62" cy="166" r="4" fill="#e0f2fe"/>',
-      '<circle cx="96" cy="168" r="4" fill="#e0f2fe"/><circle cx="128" cy="176" r="4" fill="#e0f2fe"/>',
-      '<circle cx="128" cy="200" r="4" fill="#e0f2fe"/>',
-      '<circle cx="160" cy="206" r="5.5" fill="#fde047" data-star="merak"/>',
-      '<circle cx="164" cy="186" r="5.5" fill="#fde047" data-star="dubhe"/>',
-      '<line x1="160" y1="206" x2="184" y2="86" stroke="#fbbf24" stroke-dasharray="6 4" stroke-width="2.6"/>',
-      '<circle cx="184" cy="86" r="8" fill="' + GOLD + '" stroke="#ffffff" stroke-width="2.2" data-star="polaris"/>',
-      T(298, 92, 'Sao Bắc Cực', 'Polaris', { size: 21, weight: 800, fill: GOLD }),
-      T(298, 152, 'Hướng Bắc', 'North line', { size: 21, weight: 700, fill: '#fde68a' }),
-      T(298, 212, '2 sao gáo', '2 pointers', { size: 21, weight: 700, fill: '#93c5fd' })
-    ];
-    return svgWrap(400, 248, s.join(''), NIGHT);
-  }
-
-  /* Why 2 (Luật 61, 52, 77): viewBox 400, chữ >= 21, giữ đúng góc nắm tay 10° (atan2(7.7, 88)*2 = 10.00°) */
-  function figFistAngle() {
-    var s = [
-      T(200, 26, 'Ước lượng góc bằng nắm tay', 'Fist angle estimate', { size: 21, weight: 800, fill: INK }),
-      '<rect x="12" y="50" width="376" height="90" rx="12" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>',
-      '<line x1="26" y1="95" x2="114" y2="87.3" stroke="' + BLUE + '" stroke-width="3"/>',
-      '<line x1="26" y1="95" x2="114" y2="102.7" stroke="' + SLATE + '" stroke-width="2.5"/>',
-      '<rect x="108" y="84" width="22" height="22" rx="7" fill="#fed7aa" stroke="' + AMBER + '" stroke-width="2"/>',
-      T(258, 84, '1 nắm tay ≈ 10°', '1 fist ≈ 10°', { size: 21, weight: 800, fill: BLUE }),
-      T(258, 124, 'Duỗi thẳng tay', 'Straight arm', { size: 21, weight: 700, fill: SLATE }),
-
-      '<rect x="12" y="152" width="376" height="90" rx="12" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="2"/>',
-      '<line x1="26" y1="216" x2="126" y2="216" stroke="' + SLATE + '" stroke-width="2.6"/>',
-      '<line x1="26" y1="216" x2="116" y2="178" stroke="' + GREEN + '" stroke-width="2.6"/>',
-      '<circle cx="118" cy="177" r="6" fill="' + GOLD + '" stroke="' + AMBER + '" stroke-width="1.8"/>',
-      T(258, 186, 'Đo từ chân trời', 'From horizon', { size: 21, weight: 800, fill: GREEN }),
-      T(258, 226, 'Đổi theo vĩ độ', 'Varies by lat.', { size: 21, weight: 700, fill: SLATE })
-    ];
-    return svgWrap(400, 256, s.join(''));
-  }
-
-  /* Connect figure (Luật 75): Vẽ ĐÚNG góc 21° (Hà Nội) và 11° (TP.HCM) so với chân trời y = 210
-   * Hà Nội: (40,210) -> (217.4, 141.9)  [atan2(68.1, 177.4) = 21.00°]
-   * TP.HCM: (300,210) -> (496.3, 171.8) [atan2(38.2, 196.3) = 11.01°]
-   */
-  function figConnect() {
-    var s = [
-      T(280, 28, 'Góc độ cao sao Bắc Cực ở hai thành phố', 'Polaris altitude in two cities', { size: 19, weight: 800, fill: '#f8fafc' }),
-      '<line x1="24" y1="210" x2="536" y2="210" stroke="#64748b" stroke-width="3"/>',
-      '<line x1="40" y1="210" x2="217.4" y2="141.9" stroke="#4ade80" stroke-width="3" data-city-ray="hanoi"/>',
-      '<circle cx="217.4" cy="141.9" r="6.5" fill="' + GOLD + '"/>',
-      T(148, 102, 'Hà Nội (~21°B)', 'Ha Noi (~21°N)', { size: 18, weight: 800, fill: '#4ade80' }),
-      '<line x1="300" y1="210" x2="496.3" y2="171.8" stroke="#38bdf8" stroke-width="3" data-city-ray="hcm"/>',
-      '<circle cx="496.3" cy="171.8" r="6.5" fill="' + GOLD + '"/>',
-      T(418, 128, 'TP.HCM (~11°B)', 'HCMC (~11°N)', { size: 18, weight: 800, fill: '#38bdf8' }),
-      T(280, 240, 'Chân trời hướng Bắc', 'Northern horizon', { size: 18, weight: 700, fill: '#cbd5e1' })
-    ];
-    return svgWrap(560, 268, s.join(''), NIGHT);
-  }
-
-  /* Summary map: Khuôn riêng — vòng la bàn trung tâm + 2 hộp liên môn (Luật 61, 73, 76) */
-  function figSummaryMap() {
-    var s = [
-      T(290, 28, 'Bản đồ: Tìm hướng Bắc bằng sao & Góc', 'Map: Finding North by Stars & Angles', { size: 19, weight: 800, fill: INK }),
-      '<circle cx="290" cy="166" r="64" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2.6"/>',
-      '<polygon points="290,114 281,166 299,166" fill="#dc2626"/>',
-      '<polygon points="290,218 281,166 299,166" fill="#94a3b8"/>',
-      T(290, 82, 'Bắc (N)', 'North (N)', { size: 18, weight: 800, fill: '#dc2626' }),
-      '<rect x="16" y="64" width="184" height="196" rx="12" fill="#f0fdfa" stroke="' + TEAL + '" stroke-width="2.2"/>',
-      T(108, 102, 'KHTN 6', 'Science 6', { size: 18, weight: 800, fill: TEAL }),
-      T(108, 158, 'Chòm Gấu Lớn', 'Big Dipper', { size: 18, weight: 700, fill: INK }),
-      T(108, 214, 'Sao Bắc Cực', 'Polaris', { size: 18, weight: 700, fill: GREEN }),
-      '<rect x="380" y="64" width="184" height="196" rx="12" fill="#fef3c7" stroke="' + AMBER + '" stroke-width="2.2"/>',
-      T(472, 102, 'Toán 6', 'Maths 6', { size: 18, weight: 800, fill: AMBER }),
-      T(472, 158, 'Số đo góc (°)', 'Angle (°)', { size: 18, weight: 700, fill: INK }),
-      T(472, 214, 'Ước lượng góc', 'Estimate', { size: 18, weight: 700, fill: BLUE })
-    ];
-    return svgWrap(580, 280, s.join(''));
-  }
-
-  /* KeyPoint card: Khuôn riêng — thẻ dọc bo tròn có dấu sao ở đỉnh (Luật 61, 73, 76) */
-  function figKpCard(bg, st, vi, en) {
-    return '<svg viewBox="0 0 480 132" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect x="12" y="18" width="456" height="102" rx="16" fill="' + bg + '" stroke="' + st + '" stroke-width="2.4"/>' +
-      '<circle cx="240" cy="18" r="12" fill="' + GOLD + '" stroke="' + st + '" stroke-width="2.2"/>' +
-      T(240, 64, vi, en, { size: 21, weight: 700, fill: INK }) + '</svg>';
-  }
 
   KL.registerLesson({
     id: 'p6-star-north',
-    version: 3,
+    version: 4,
     minutes: 30,
-    summary: q(
-      'Không có la bàn trong đêm cắm trại, làm sao dùng chòm Gấu Lớn và phép ước lượng góc để tìm đúng hướng Bắc?',
-      'With no compass on a camping night, how can you use the Big Dipper and angle estimation to find true North?'
-    ),
+    summary: q('Đi trại ban đêm mà không có la bàn, con tìm hướng bắc bằng cách nào?', 'Camping at night with no compass, how can you find north?'),
+
     terms: [
-      { vi: 'sao Bắc Cực (Polaris)', en: 'Polaris (North Star)', note: q('ngôi sao ở phương Bắc hầu như đứng yên suốt đêm khi các sao khác xoay quanh nó', 'northern star that stays nearly stationary all night while other stars circle around it') },
-      { vi: 'chòm sao Gấu Lớn', en: 'Big Dipper (Ursa Major)', note: q('nhóm 7 sao sáng hình cái gáo; hai sao miệng gáo giúp dóng hướng tìm sao Bắc Cực', '7 bright stars shaped like a ladle; its two outer bowl stars point toward Polaris') },
-      { vi: 'độ cao góc trên chân trời', en: 'angular altitude', note: q('góc tính bằng độ (°) đo từ đường chân trời lên tới ngôi sao trên bầu trời đêm', 'angle in degrees (°) measured upward from the horizon to a star in the night sky') },
-      { vi: 'ước lượng góc bằng nắm tay', en: 'fist angle estimate', note: q('duỗi thẳng cánh tay, bề rộng 1 nắm tay chắn góc gần đúng 10° trên bầu trời', 'at arm’s length, one closed fist spans roughly 10° across the sky') }
+      { vi: 'sao Bắc Cực', en: 'Polaris (North Star)', note: q('ngôi sao ở phía bắc, gần như đứng yên suốt đêm', 'the star in the north that hardly moves all night') },
+      { vi: 'chòm sao Gấu Lớn', en: 'Ursa Major (Great Bear)', note: q('chòm sao lớn, trong đó bảy sao sáng xếp thành hình cái gáo', 'a large constellation; seven of its bright stars form the Big Dipper') },
+      { vi: 'độ cao của sao', en: 'altitude of a star', note: q('góc đo từ chân trời lên tới ngôi sao, tính bằng độ', 'the angle from the horizon up to the star, in degrees') },
+      { vi: 'vĩ độ bắc', en: 'north latitude', note: q('số độ cho biết một nơi cách xích đạo bao xa về phía bắc', 'the number of degrees a place lies north of the equator') }
     ],
+
     videos: [
       { kind: 'video', lang: 'vi', source: 'YouTube', verified: '2026-12-19', title: q('Cách tìm sao Bắc Cực bằng chòm Gấu Lớn và Gấu Nhỏ', 'Finding Polaris from the Big Dipper (Vietnamese)'), url: 'https://www.youtube.com/watch?v=Psn8fZA2hDo' },
       { kind: 'video', lang: 'vi', source: 'YouTube', verified: '2026-12-19', title: q('Xác định vị trí sao Bắc Cực từ chòm sao Gấu Lớn', 'Locating the North Star from Ursa Major (Vietnamese)'), url: 'https://www.youtube.com/watch?v=WT2e2l1fNIE' },
@@ -144,291 +178,252 @@
     ],
     steps: {
       hook: {
-        scenario: q(
-          'Trong chuyến cắm trại ban đêm ở vùng núi không có la bàn, con ngước nhìn bầu trời phương Bắc và thấy rõ 7 ngôi sao xếp thành hình cái gáo (chòm Gấu Lớn). Muốn xác định đúng hướng Bắc, con cần tìm ngôi sao nào?',
-          'On a night camping trip without a compass, you spot 7 stars forming a ladle (the Big Dipper) in the northern sky. Which star should you look for to find true North?'
-        ),
-        figure: {
-          svg: figHook(),
-          alt: q('Bầu trời đêm có chòm sao Gấu Lớn hình cái gáo và đường kéo dài từ hai sao miệng gáo tới một ngôi sao đánh dấu hỏi.', 'Night sky showing the Big Dipper ladle with a dashed pointer line leading to a mystery star.')
-        },
-        prompt: q('Ngôi sao nào giúp xác định hướng Bắc trên bầu trời đêm ở Bắc bán cầu?', 'Which star helps you identify North in the Northern Hemisphere night sky?'),
+        scenario: q('Nhà con cắm trại trên đồi. Trời đầy sao, cả nhà không mang la bàn.', 'Your family is camping on a hill. The sky is full of stars and nobody has a compass.'),
+        figure: { svg: picHook(), alt: q('Hai người đứng cạnh lều nhìn trời đêm; bảy ngôi sao xếp thành hình cái gáo.', 'Two people by a tent look at the night sky; seven stars form a ladle.') },
+        prompt: q('Con đoán xem: ngôi sao nào giúp tìm hướng bắc?', 'Make a guess: which star helps you find north?'),
         options: [
-          { text: q('Ngôi sao sáng rực nhất trên toàn bầu trời đêm hôm đó.', 'The brightest shining star across the entire night sky.') },
-          { text: q('Sao Bắc Cực nằm theo hướng kéo dài từ hai sao miệng gáo.', 'Polaris, lying along the line of the two outer bowl stars.') },
-          { text: q('Ngôi sao nằm thẳng ngay trên đỉnh đầu tại mọi tỉnh thành.', 'Whichever star sits directly overhead in every province.') }
+          { text: q('Ngôi sao sáng nhất trên bầu trời', 'The brightest star in the sky') },
+          { text: q('Ngôi sao mà hình cái gáo chỉ tới', 'The star that the ladle points to') },
+          { text: q('Ngôi sao nằm ngay trên đỉnh đầu', 'The star right above your head') }
         ],
         answer: 1,
-        reveal: q(
-          'Đúng rồi! Sao Bắc Cực (Polaris) không phải ngôi sao sáng nhất bầu trời, nhưng ta nhận ra nó nhờ đường dóng từ hai sao miệng gáo chòm Gấu Lớn.',
-          'Right! Polaris is not the brightest star in the sky, yet you can locate it by sighting along the Big Dipper’s two outer bowl stars.'
-        )
+        reveal: q('Đó là sao Bắc Cực. Nó không phải ngôi sao sáng nhất, nên người ta nhờ hình cái gáo dẫn đường.', 'It is Polaris. It is not the brightest star, so people let the ladle lead the way.')
       },
+
       explore: {
-        intro: q(
-          'Hãy dự đoán độ cao sao Bắc Cực tại Hà Nội (vĩ độ gần đúng 21°B) theo số nắm tay (1 nắm tay ≈ 10°), rồi mở khóa các thành phố khác và kéo thanh giờ đêm để quan sát bầu trời quay.',
-          'Predict Polaris’s height above the horizon in Ha Noi (~21°N) using fists (1 fist ≈ 10°), then unlock other cities and slide the night clock to watch the sky rotate.'
-        ),
+        intro: q('Phần 1: vĩ độ bắc của nơi con đứng bằng bao nhiêu thì sao Bắc Cực cao khoảng bấy nhiêu độ; một nắm tay là 10°. Phần 2: con xem cái gáo quay hai giờ, rồi đoán chỗ của nó lúc khuya.', 'Part 1: Polaris is about as many degrees high as your north latitude; one fist is 10°. Part 2: watch the ladle turn for two hours, then guess where it will be late at night.'),
         widget: 'p6-star-north/north-star-lab',
         tasks: [
-          { id: 'predict-fists', auto: true, text: q('Dự đoán sao Bắc Cực ở Hà Nội (~21°B) cao khoảng mấy nắm tay để mở khóa góc độ cao và đổi thành phố.', 'Predict how many fists high Polaris sits in Ha Noi (~21°N) to unlock the angle and city buttons.') },
-          { id: 'rotate-sky', auto: true, text: q('Kéo thanh thời gian qua ít nhất 4 giờ trong đêm (từ 20:00 về khuya) để xem chòm Gấu Lớn quay còn sao Bắc Cực đứng yên.', 'Slide the night clock at least 4 hours past 20:00 to watch the Big Dipper swing around nearly fixed Polaris.') }
+          { id: 'predict-fists', auto: true, text: q('Đoán đúng ngay lần đầu số nắm tay ở 2 thành phố.', 'Get the number of fists right the first time for 2 cities.') },
+          { id: 'rotate-sky', auto: true, text: q('Đoán đúng ngay lần đầu chỗ cái gáo ở 2 đêm, rồi kéo thanh giờ ít nhất 4 giờ để kiểm tra.', 'Get the place of the ladle right the first time on 2 nights, then slide at least 4 hours to check.') }
         ]
       },
+
       why: {
         blocks: [
           {
             type: 'chain',
-            title: q('Tìm sao Bắc Cực và đo độ cao góc trên chân trời', 'Locating Polaris and measuring angular altitude'),
+            title: q('Tìm sao Bắc Cực', 'Finding Polaris'),
             items: [
-              {
-                svg: figFindPolaris(),
-                alt: q('Chòm Gấu Lớn nối hai sao miệng gáo tạo đường dóng hướng Bắc chỉ tới sao Bắc Cực.', 'Big Dipper outer bowl stars form a northern pointer line toward Polaris.'),
-                text: q('Hai sao miệng gáo chòm Gấu Lớn tạo đường dóng thẳng về phía sao Bắc Cực ở phương Bắc.', 'The Big Dipper’s two outer bowl stars form a straight pointer line toward Polaris in the north.')
-              },
-              {
-                svg: figFistAngle(),
-                alt: q('Duỗi thẳng cánh tay thì một nắm tay chắn khoảng 10 độ; góc độ cao sao Bắc Cực đo từ chân trời Bắc và đổi theo nơi đứng.', 'At arm’s length one fist spans ~10 degrees; Polaris altitude is measured from the north horizon and varies by location.'),
-                text: q('Duỗi thẳng tay, 1 nắm tay ≈ 10°; độ cao sao Bắc Cực đo từ chân trời Bắc và đổi theo vĩ độ.', 'At arm’s length, 1 fist ≈ 10°; Polaris altitude is measured from the north horizon and shifts with latitude.')
-              }
+              { svg: picLadle(), alt: q('Bảy ngôi sao nối thành hình cái gáo có cán và thân.', 'Seven stars joined into a ladle with a handle and a bowl.'),
+                text: q('Bảy sao sáng của chòm Gấu Lớn xếp thành hình cái gáo.', 'Seven bright stars of Ursa Major form a ladle, the Big Dipper.') },
+              { svg: picPointers(), alt: q('Hai sao ở mép ngoài thân gáo được tô vàng: số 1 ở đáy, số 2 ở miệng.', 'The two stars at the outer edge of the bowl are yellow: 1 at the bottom, 2 at the rim.'),
+                text: q('Hai sao ở mép ngoài thân gáo là hai sao chỉ đường.', 'The two stars at the outer edge of the bowl are the pointers.') },
+              { svg: picFive(), alt: q('Đường nối hai sao chỉ đường kéo dài thêm năm đoạn bằng nhau thì tới sao Bắc Cực.', 'The line through the pointers goes on for five equal steps and reaches Polaris.'),
+                text: q('Từ đáy gáo qua miệng gáo, kéo dài thêm 5 lần thì gặp sao Bắc Cực.', 'From the bottom star through the rim star, go on 5 times as far to reach Polaris.') },
+              { svg: picNorth(), alt: q('Người đứng nhìn sao Bắc Cực ở phía trước mặt.', 'A person looks at Polaris straight ahead.'),
+                text: q('Khi nhìn về phía sao Bắc Cực, con đang quay mặt về hướng bắc.', 'When you look towards Polaris, you are facing north.') },
+              { svg: picTrails(), alt: q('Các vệt sao cong quanh một ngôi sao, mũi tên quay ngược chiều kim đồng hồ.', 'Curved star trails round one star; the arrows turn anticlockwise.'),
+                text: q('Suốt đêm, các sao khác quay ngược chiều kim đồng hồ quanh sao Bắc Cực.', 'All night the other stars turn anticlockwise round Polaris.') },
+              { svg: picAxis(), alt: q('Trái Đất quay quanh trục; đường kéo dài của trục đi tới gần sao Bắc Cực.', 'The Earth spins on its axis; the axis, made longer, passes close to Polaris.'),
+                text: q('Trục quay của Trái Đất kéo dài về phía bắc thì tới gần sao Bắc Cực.', 'The spin axis of the Earth, made longer to the north, passes close to Polaris.') }
             ]
-          },
-          {
-            type: 'callout',
-            kind: 'model',
-            text: q(
-              'Lưu ý: sao Bắc Cực lệch cực Bắc thiên cầu dưới 1° và cỡ tay khác nhau, nên đây là phép ước lượng thực địa.',
-              'Note: Polaris sits under 1° from true north and hand sizes vary, so this is a practical field estimate.'
-            )
           },
           {
             type: 'check',
             question: {
               id: 'p6sn-w1',
               type: 'mcq',
-              prompt: q('Trong suốt một đêm quang mây, vì sao các ngôi sao khác đổi vị trí còn sao Bắc Cực lại gần như đứng yên?', 'Throughout a clear night, why do other stars shift across the sky while Polaris barely moves?'),
+              figure: { svg: picTrails(), alt: q('Các vệt sao cong quanh một ngôi sao gần như đứng yên.', 'Curved star trails round one star that hardly moves.') },
+              prompt: q('Vì sao suốt đêm sao Bắc Cực gần như đứng yên?', 'Why does Polaris hardly move all night?'),
               options: [
-                { text: q('Sao Bắc Cực nằm gần đường kéo dài trục tự quay Trái Đất.', 'Polaris lies close to Earth’s northward spin axis line.'), correct: true, feedback: q('Chính xác! Khi Trái Đất tự quay, điểm nằm gần trục quay trông gần như đứng yên còn mọi sao khác vẽ vòng tròn quanh nó.', 'Correct! As Earth rotates, a star near the spin axis stays nearly fixed while other stars circle around it.') },
-                { text: q('Sao Bắc Cực đứng yên còn mọi sao khác bay quanh Trái Đất.', 'Polaris stays still while all other stars orbit Earth.'), feedback: q('Các sao không bay quanh Trái Đất; chuyển động nhìn thấy ban đêm là do Trái Đất tự quay quanh trục.', 'Stars do not orbit Earth; their nightly circles come from Earth spinning on its own axis.') },
-                { text: q('Sao Bắc Cực luôn nằm thẳng đứng ngay đỉnh đầu mọi nơi.', 'Polaris always hangs straight overhead at every place.'), feedback: q('Sao Bắc Cực chỉ gần đỉnh đầu ở Cực Bắc; ở Việt Nam nó nằm thấp trên chân trời Bắc nhưng vẫn gần như đứng yên.', 'Polaris is overhead only at the North Pole; in Vietnam it sits low to the north yet still stays nearly fixed.') },
-                { text: q('Sao Bắc Cực sáng nhất bầu trời nên đứng cố định một chỗ.', 'Polaris is the brightest star so it stays locked in place.'), feedback: q('Độ sáng không quyết định vị trí đứng yên, và sao Bắc Cực cũng không phải ngôi sao sáng nhất bầu trời.', 'Brightness never keeps a star fixed, and Polaris is not the brightest star in the sky.') }
+                { text: q('Nó nằm gần đường kéo dài của trục quay', 'It lies close to the line of the spin axis'), correct: true, feedback: q('Đúng rồi. Con đã nghĩ tới Trái Đất đang quay.', 'Right. You thought of the spinning Earth.') },
+                { text: q('Các sao khác bay quanh Trái Đất, nó thì không', 'Other stars fly round the Earth, but it does not'), feedback: q('Vật nào thật sự đang quay: bầu trời hay Trái Đất?', 'What is really turning: the sky or the Earth?') },
+                { text: q('Nó sáng hơn mọi ngôi sao khác trên trời', 'It is brighter than all the other stars'), feedback: q('Độ sáng có làm một ngôi sao đứng yên không?', 'Can brightness make a star stand still?') },
+                { text: q('Nó ở gần Trái Đất hơn các ngôi sao khác', 'It is nearer to the Earth than other stars'), feedback: q('Con xem lại hình Trái Đất: ngôi sao nằm theo hướng nào?', 'Look at the picture of the Earth again: in which direction is the star?') }
               ],
-              explain: q('Trái Đất tự quay quanh trục hướng gần về phía sao Bắc Cực nên sao Bắc Cực gần như đứng yên còn các sao khác quay quanh nó.', 'Earth’s rotation axis points nearly at Polaris, so Polaris stays almost stationary while other stars circle it.')
+              explain: q('Trái Đất tự quay nên ta thấy các sao quay. Điểm nằm trên đường trục thì gần như không đổi chỗ.', 'The Earth spins, so we see the stars turn. A point on the line of the axis hardly moves.')
             }
+          },
+          {
+            type: 'chain',
+            title: q('Đo độ cao bằng nắm tay', 'Measuring height with your fist'),
+            items: [
+              { svg: picAltitude(), alt: q('Góc màu đỏ giữa chân trời và ngôi sao.', 'A red angle between the horizon and the star.'),
+                text: q('Độ cao của một ngôi sao là góc từ chân trời lên tới sao đó.', 'The altitude of a star is the angle from the horizon up to it.') },
+              { svg: picFist(), alt: q('Bạn nhỏ duỗi thẳng tay, nắm tay che một góc 10°.', 'A child with a straight arm; the fist covers an angle of 10°.'),
+                text: q('Duỗi thẳng tay, một nắm tay che khoảng 10° bầu trời.', 'With a straight arm, one fist covers about 10° of the sky.') },
+              { svg: stack(2, '20°'), alt: q('Hai nắm tay xếp chồng từ chân trời lên tới sao: 20°.', 'Two fists stacked from the horizon up to the star: 20°.'),
+                text: q('Hai nắm tay xếp chồng từ chân trời là khoảng 20°.', 'Two fists stacked up from the horizon make about 20°.') },
+              { svg: picLatitude(), alt: q('Trái Đất với đường xích đạo 0° và các đường vĩ độ bắc.', 'The Earth with the equator at 0° and lines of north latitude.'),
+                text: q('Càng xa xích đạo về phía bắc, vĩ độ bắc càng lớn.', 'The farther north of the equator, the larger the north latitude.') },
+              { svg: picSame(), alt: q('Nơi ở vĩ độ 16° thấy sao Bắc Cực cao 16°.', 'A place at latitude 16° sees Polaris 16° high.'),
+                text: q('Sao Bắc Cực cao khoảng bằng vĩ độ bắc của nơi con đứng.', 'Polaris is about as high as the north latitude of your place.') }
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'model',
+            text: q('Tay mỗi người to nhỏ khác nhau, nên đo bằng nắm tay chỉ là ước lượng. Con ngắm sao cùng người lớn, ở chỗ thoáng, xa đường xe chạy và bờ nước.', 'Hands differ in size, so measuring with fists is only an estimate. Watch stars with a grown-up, in an open place away from roads and water.')
           }
         ]
       },
+
       summary: {
-        figure: {
-          svg: figSummaryMap(),
-          alt: q('Bản đồ kiến thức với vòng la bàn hướng Bắc ở giữa, bên trái là KHTN 6 chòm Gấu Lớn và sao Bắc Cực, bên phải là Toán 6 số đo góc và ước lượng góc.', 'Knowledge map with a North compass at center, Science 6 Big Dipper and Polaris on the left, and Maths 6 angle estimation on the right.')
-        },
+        figure: { svg: picSum(), alt: q('Hình cái gáo chỉ tới sao Bắc Cực, và nắm tay duỗi thẳng để đo góc.', 'The ladle points to Polaris, and a fist at arm’s length measures an angle.') },
         keyPoints: [
-          {
-            svg: figKpCard('#f0fdfa', TEAL, 'Gấu Lớn → Sao Bắc Cực', 'Big Dipper → Polaris'),
-            alt: q('Dùng hai sao miệng gáo chòm Gấu Lớn để định hướng về sao Bắc Cực.', 'Use the Big Dipper outer bowl stars to locate Polaris.'),
-            text: q('Dùng 2 sao miệng gáo để tìm sao Bắc Cực.', 'Use the 2 pointer stars to find Polaris.')
-          },
-          {
-            svg: figKpCard('#eff6ff', BLUE, '1 nắm tay duỗi ≈ 10°', '1 outstretched fist ≈ 10°'),
-            alt: q('Duỗi thẳng tay, một nắm tay chắn góc khoảng 10 độ.', 'One outstretched fist spans about 10 degrees.'),
-            text: q('1 nắm tay duỗi thẳng chắn khoảng 10°.', 'One outstretched fist spans ~10°.')
-          },
-          {
-            svg: figKpCard('#fef3c7', AMBER, 'Độ cao góc theo vĩ độ', 'Altitude varies by latitude'),
-            alt: q('Độ cao sao Bắc Cực trên chân trời Bắc thay đổi theo vĩ độ nơi quan sát.', 'Polaris altitude above the northern horizon varies with local latitude.'),
-            text: q('Độ cao sao Bắc Cực đổi theo vĩ độ Bắc.', 'Polaris altitude varies with northern latitude.')
-          }
+          { svg: picPointers(), alt: q('Hai sao chỉ đường ở mép ngoài thân gáo.', 'The two pointers at the outer edge of the bowl.'), text: q('Hai sao ở thân gáo chỉ tới sao Bắc Cực.', 'Two stars of the bowl point to Polaris.') },
+          { svg: picFist(), alt: q('Nắm tay duỗi thẳng che góc 10°.', 'A fist at arm’s length covers 10°.'), text: q('Duỗi thẳng tay, một nắm tay che khoảng 10°.', 'At arm’s length, one fist covers about 10°.') },
+          { svg: picNorth(), alt: q('Người đứng quay mặt về sao Bắc Cực.', 'A person faces Polaris.'), text: q('Quay mặt về sao Bắc Cực là quay về hướng bắc.', 'Facing Polaris means facing north.') }
         ],
         links: [
-          {
-            lesson: 'p6-sun-solar-system',
-            note: q('Ôn lại chuyển động tự quay của Trái Đất và khái niệm chòm sao trong KHTN 6 Bài 52.', 'Review Earth’s rotation and constellations in Science 6 Lesson 52.')
-          },
-          {
-            lesson: 'm6-angles',
-            note: q('Ôn lại số đo góc bằng độ (°) và cách so sánh hai góc trong Toán 6 Bài 37.', 'Review measuring angles in degrees (°) and comparing angles in Maths 6 Lesson 37.')
-          }
+          { lesson: 'p6-sun-solar-system', note: q('Vì sao Trái Đất quay làm ta thấy bầu trời chuyển động.', 'Why the spinning Earth makes the sky seem to move.') },
+          { lesson: 'm6-angles', note: q('Cách đo và so sánh các góc.', 'How to measure and compare angles.') }
         ]
       },
+
       practice: {
         questions: [
           {
             id: 'p6sn-p1',
             type: 'numeric',
             kind: 'compute',
-            prompt: q(
-              'Minh duỗi thẳng cánh tay và xếp chồng vừa khít 3 nắm tay từ đường chân trời lên tới một ngôi sao (biết mỗi nắm tay chắn góc gần đúng 10°). Ngôi sao đó có độ cao góc khoảng bao nhiêu độ?',
-              'Minh stretches his arm and stacks 3 fists neatly from the horizon up to a star (each fist spans roughly 10°). About how many degrees high is the star?'
-            ),
+            figure: { svg: stack(3), alt: q('Các nắm tay xếp chồng từ chân trời lên tới một ngôi sao.', 'Fists stacked from the horizon up to a star.') },
+            prompt: q('Con duỗi thẳng tay và đo một ngôi sao như trong hình. Ngôi sao đó cao khoảng bao nhiêu độ?', 'You stretch out your arm and measure a star as in the picture. About how many degrees high is it?'),
             answer: 30,
             unit: q('°', '°'),
-            wrongFeedback: q('Lấy số nắm tay nhân 10°: 3 × 10° = 30°.', 'Multiply the number of fists by 10°: 3 × 10° = 30°.'),
-            explain: q('Mỗi nắm tay duỗi thẳng chắn khoảng 10°, nên 3 nắm tay ứng với khoảng 3 × 10° = 30°.', 'One outstretched fist spans ~10°, so 3 fists correspond to ~3 × 10° = 30°.')
+            wrongFeedback: q('Con đếm số nắm tay trong hình. Mỗi nắm tay che khoảng mấy độ?', 'Count the fists in the picture. About how many degrees does each one cover?'),
+            explain: q('Có 3 nắm tay, mỗi nắm khoảng 10°, nên 3 × 10° = 30°.', 'There are 3 fists of about 10° each, so 3 × 10° = 30°.')
           },
           {
             id: 'p6sn-p3',
             type: 'mcq',
             kind: 'find-error',
-            prompt: q(
-              'Đi dã ngoại buổi tối, bạn An nhìn thấy một ngôi sao rất sáng ở phía Tây liền khẳng định: "Đó chắc chắn là sao Bắc Cực vì sao Bắc Cực sáng nhất bầu trời!" An nhầm ở điểm nào?',
-              'On an evening trip, An spots a dazzling star in the West and declares: "That must be Polaris because Polaris is the brightest star in the sky!" Where is An mistaken?'
-            ),
+            figure: { svg: picWest(), alt: q('Một ngôi sao rất sáng ở phía tây; phía bắc có các sao mờ hơn.', 'A very bright star in the west; fainter stars in the north.') },
+            prompt: q('An chỉ vào ngôi sao như trong hình và nói: "Sao Bắc Cực kia rồi, nó sáng nhất mà!" An sai ở đâu?', 'An points at the star in the picture and says, "There is Polaris, it is the brightest!" What did An do wrong?'),
             options: [
-              { text: q('Sao Bắc Cực chỉ sáng vừa phải; phải tìm qua hai sao miệng gáo Gấu Lớn.', 'Polaris is only moderately bright; locate it via the Big Dipper pointers.'), correct: true, feedback: q('Chuẩn xác! Sao Bắc Cực không phải sao sáng nhất, nên cần dựa vào chòm Gấu Lớn để nhận diện đúng hướng Bắc.', 'Spot on! Polaris is not the brightest star, so you must use the Big Dipper’s pointer stars to identify it.') },
-              { text: q('Sao Bắc Cực đúng là sáng nhất trời nhưng chỉ mọc lên sau nửa đêm thôi.', 'Polaris is indeed the brightest star, yet it rises only after midnight.'), feedback: q('Sao Bắc Cực nằm gần trục cực Bắc nên thấy được suốt đêm trời quang, và nó không phải sao sáng nhất.', 'Polaris stays visible all clear night near the north pole, and it is not the brightest star.') },
-              { text: q('Sao Bắc Cực luôn nằm thẳng ngay trên đỉnh đầu chứ không gần chân trời.', 'Polaris always hangs straight overhead rather than near the horizon.'), feedback: q('Ở Việt Nam (khoảng 9°–23°B), sao Bắc Cực nằm thấp phía chân trời Bắc chứ không nằm trên đỉnh đầu.', 'From Vietnam (about 9°–23°N), Polaris sits low above the northern horizon, not overhead.') },
-              { text: q('Sao Bắc Cực chỉ thấy ở Nam bán cầu nên ở Việt Nam không bao giờ thấy.', 'Polaris is visible only in the Southern Hemisphere and never in Vietnam.'), feedback: q('Việt Nam ở Bắc bán cầu (khoảng 9°–23°B) nên trời quang vẫn quan sát được sao Bắc Cực ở phía Bắc.', 'Vietnam lies in the Northern Hemisphere (about 9°–23°N), so Polaris is visible to the north on clear nights.') }
+              { text: q('Chọn sao theo độ sáng', 'Chose the star by brightness'), correct: true, feedback: q('Đúng rồi. An cần nhìn hướng và hình cái gáo.', 'Right. An should use the direction and the ladle.') },
+              { text: q('Chưa nhìn lên đỉnh đầu', 'Did not look right overhead'), feedback: q('Ở Việt Nam, sao Bắc Cực cao hay thấp?', 'In Viet Nam, is Polaris high or low?') },
+              { text: q('Chưa đợi tới nửa đêm', 'Did not wait until midnight'), feedback: q('Sao Bắc Cực có đổi chỗ trong đêm không?', 'Does Polaris change its place during the night?') },
+              { text: q('Chưa đo bằng nắm tay', 'Did not measure with a fist'), feedback: q('Đo độ cao có cho biết đó là sao nào chưa?', 'Does the height alone tell you which star it is?') }
             ],
-            explain: q('Sao Bắc Cực không phải ngôi sao sáng nhất bầu trời; ta cần dùng quy tắc nối 2 sao miệng gáo chòm Gấu Lớn.', 'Polaris is not the brightest star; use the Big Dipper’s two outer bowl stars to locate it.')
+            explain: q('Nhiều ngôi sao sáng hơn sao Bắc Cực. Ngôi sao An chỉ nằm ở phía tây, không phải phía bắc.', 'Many stars are brighter than Polaris. The star An points at is in the west, not in the north.')
           },
           {
             id: 'p6sn-p4',
             type: 'mcq',
             kind: 'connect',
-            figure: {
-              svg: figConnect(),
-              alt: q('So sánh tia nhìn lên sao Bắc Cực trên đường chân trời Bắc tại Hà Nội đúng 21 độ và TP.HCM đúng 11 độ.', 'Comparing sightlines to Polaris above the northern horizon in Ha Noi at 21° and HCMC at 11°.')
-            },
-            prompt: q(
-              'Ghép KHTN 6 và Toán 6: biết vĩ độ gần đúng của Hà Nội là 21°B và TP.HCM là 11°B. So sánh độ cao góc của sao Bắc Cực trên chân trời Bắc ở hai thành phố này.',
-              'Linking Science 6 and Maths 6: Ha Noi lies near 21°N and HCMC near 11°N. How does Polaris’s altitude above the northern horizon compare between the two cities?'
-            ),
+            figure: { svg: picTwo(), alt: q('Hai người nhìn sao Bắc Cực: hình 1 góc lớn hơn, hình 2 góc nhỏ hơn.', 'Two people look at Polaris: the angle is larger in picture 1 and smaller in picture 2.') },
+            prompt: q('Hai hình vẽ sao Bắc Cực ở Hà Nội (vĩ độ 21° bắc) và TP.HCM (11° bắc). Hình nào là Hà Nội, sao cao khoảng mấy độ?', 'The pictures show Polaris in Ha Noi (latitude 21° north) and Ho Chi Minh City (11° north). Which one is Ha Noi, and about how high is the star?'),
             options: [
-              { text: q('Ở Hà Nội sao Bắc Cực ở góc cao hơn (~21°), còn ở TP.HCM thấp hơn (~11°).', 'Polaris sits at a higher angle in Ha Noi (~21°) and lower in HCMC (~11°).'), correct: true, feedback: q('Đúng rồi! Độ cao góc sao Bắc Cực xấp xỉ vĩ độ địa phương, mà 21° > 11° nên ở Hà Nội nhìn cao hơn.', 'Right! Polaris’s altitude roughly matches local latitude, and 21° > 11°, so it sits higher in Ha Noi.') },
-              { text: q('Ở cả hai thành phố sao Bắc Cực đều nằm cao đúng 90° ngay trên đỉnh đầu.', 'In both cities Polaris sits at exactly 90° straight overhead at the zenith.'), feedback: q('Chỉ ở đúng Cực Bắc (vĩ độ 90°B) sao Bắc Cực mới nằm gần đỉnh đầu 90°.', 'Polaris is near the 90° zenith only at the North Pole (90°N).') },
-              { text: q('Ở TP.HCM sao Bắc Cực nằm cao hơn vì TP.HCM nằm gần xích đạo hơn Hà Nội.', 'Polaris sits higher in HCMC because HCMC lies closer to the Equator.'), feedback: q('Càng gần xích đạo (vĩ độ nhỏ hơn), sao Bắc Cực càng hạ thấp gần đường chân trời Bắc.', 'Closer to the Equator (smaller latitude), Polaris drops closer to the northern horizon.') },
-              { text: q('Độ cao sao Bắc Cực bằng nhau ở mọi nơi trên Trái Đất vì ngôi sao rất xa.', 'Polaris keeps the exact same altitude everywhere since it is very far away.'), feedback: q('Vì Trái Đất hình cầu, đường chân trời nghiêng khác nhau theo vĩ độ nên độ cao góc thay đổi theo vĩ độ.', 'Because Earth is spherical, your local horizon tilts with latitude, changing Polaris’s altitude.') }
+              { text: q('Hình 1, cao khoảng 21°', 'Picture 1, about 21° high'), correct: true, feedback: q('Đúng rồi. Con đã nối vĩ độ với góc nhìn.', 'Right. You linked latitude to the angle.') },
+              { text: q('Hình 1, cao khoảng 69°', 'Picture 1, about 69° high'), feedback: q('Góc 69° gần dựng đứng. Con ước lượng lại góc trong hình.', 'An angle of 69° is nearly upright. Estimate the angle in the picture again.') },
+              { text: q('Hình 2, cao khoảng 11°', 'Picture 2, about 11° high'), feedback: q('11° là vĩ độ của thành phố nào?', 'Which city has the latitude 11°?') },
+              { text: q('Hình 2, cao khoảng 21°', 'Picture 2, about 21° high'), feedback: q('Hai nắm tay có vừa trong góc của hình 2 không?', 'Would two fists fit into the angle of picture 2?') }
             ],
-            explain: q('Độ cao góc sao Bắc Cực xấp xỉ vĩ độ Bắc của nơi quan sát: Hà Nội ~21° > TP.HCM ~11°.', 'Polaris’s angular altitude approximates local northern latitude: Ha Noi ~21° > HCMC ~11°.')
+            explain: q('Hà Nội ở xa xích đạo hơn nên sao Bắc Cực cao hơn. Góc ở hình 1 lớn hơn, khoảng 21°.', 'Ha Noi is farther from the equator, so Polaris is higher there. The angle in picture 1 is larger, about 21°.')
           },
           {
             id: 'p6sn-p5',
             type: 'mcq',
             kind: 'what-if',
-            prompt: q(
-              'Lúc 20 giờ tối, cái gáo chòm Gấu Lớn nằm bên phải sao Bắc Cực; tới 2 giờ sáng, cái gáo đã xoay lên phía trên và úp ngược lại. Lúc 2 giờ sáng, quy tắc nối hai sao miệng gáo còn trỏ đúng về sao Bắc Cực không?',
-              'At 20:00 the Big Dipper sits to the right of Polaris; by 02:00 it has swung above Polaris and appears upside down. At 02:00, do the two outer bowl stars still point straight to Polaris?'
-            ),
+            figure: { svg: picTurn(), alt: q('Lúc 20:00 cái gáo ở bên phải, có đường nối tới sao Bắc Cực. Lúc 02:00 cái gáo ở phía trên bên trái.', 'At 20:00 the ladle is on the right, with a line to Polaris. At 02:00 it is at the upper left.') },
+            prompt: q('Đến 02:00, cái gáo đã đổi chỗ như trong hình. Lúc này con tìm sao Bắc Cực thế nào?', 'By 02:00 the ladle has moved as in the picture. How do you find Polaris now?'),
             options: [
-              { text: q('Vẫn trỏ đúng về sao Bắc Cực vì cả chòm Gấu Lớn cùng quay quanh tâm đó.', 'Yes, it still points to Polaris since the whole Dipper pivots around it.'), correct: true, feedback: q('Chính xác! Dù cái gáo xoay nghiêng hay úp ngược theo giờ đêm, đường nối từ sao đáy qua sao miệng gáo luôn hướng thẳng tới sao Bắc Cực.', 'Correct! No matter how the ladle rotates overnight, sighting from the bottom to the rim bowl star still points right at Polaris.') },
-              { text: q('Không còn đúng nữa, vì khi cái gáo úp ngược thì hai sao trỏ về hướng Nam.', 'No, because once the ladle flips upside down the pointers aim due South.'), feedback: q('Chòm Gấu Lớn xoay quanh sao Bắc Cực như kim đồng hồ quanh tâm; hai sao miệng gáo luôn quay mặt hướng vào tâm đó.', 'The Big Dipper pivots around Polaris like a clock hand around the center, so its pointers always face inward toward Polaris.') },
-              { text: q('Không còn đúng nữa, vì quy tắc Gấu Lớn chỉ dùng được lúc 20 giờ đầu tối.', 'No, because the Big Dipper pointer rule only works around 20:00 at dusk.'), feedback: q('Miễn là thấy rõ chòm Gấu Lớn trên bầu trời quang mây, ta dùng được quy tắc hai sao chỉ hướng ở mọi giờ trong đêm.', 'Whenever the Big Dipper is visible in a clear sky, its pointer stars guide you to Polaris at any hour.') },
-              { text: q('Lúc 2 giờ sáng phải nối hai sao ở đầu cán gáo thay cho hai sao miệng gáo.', 'At 02:00 you must sight along the two handle tip stars instead of the bowl.'), feedback: q('Hai sao chỉ hướng luôn cố định là hai sao ở mép ngoài miệng gáo, không đổi sang cán gáo.', 'The pointer stars are always the two outer stars of the bowl, never the handle.') }
+              { text: q('Vẫn đi theo hai sao chỉ đường', 'Still follow the two pointers'), correct: true, feedback: q('Đúng rồi. Cả cái gáo quay quanh sao Bắc Cực.', 'Right. The whole ladle turns round Polaris.') },
+              { text: q('Đi theo hai sao cuối cán gáo', 'Follow the two end stars of the handle'), feedback: q('Con thử kéo dài hai sao đó trong hình bên trái.', 'Try to extend those two stars in the left picture.') },
+              { text: q('Đi ngược từ miệng về đáy gáo', 'Go backwards, from rim to bottom'), feedback: q('Ở hình bên trái, đi từ sao nào sang sao nào?', 'In the left picture, from which star to which do you go?') },
+              { text: q('Đợi cái gáo về lại chỗ lúc 20:00', 'Wait for the ladle to go back to 20:00'), feedback: q('Hình cái gáo có bị méo đi khi quay không?', 'Does the ladle lose its shape when it turns?') }
             ],
-            explain: q('Cả chòm Gấu Lớn quay vòng quanh sao Bắc Cực nên bất kể giờ nào trong đêm, đường nối hai sao miệng gáo vẫn trỏ thẳng về sao Bắc Cực.', 'Because the Big Dipper circles Polaris, the line through its two outer bowl stars points to Polaris at every hour of the night.')
+            explain: q('Sau 6 giờ, cái gáo quay được một phần tư vòng nhưng vẫn giữ hình. Hai sao chỉ đường vẫn hướng về sao Bắc Cực.', 'After 6 hours the ladle has made a quarter turn but kept its shape. The pointers still point to Polaris.')
           },
           {
             id: 'p6sn-p2',
             type: 'numeric',
             kind: 'compute',
-            prompt: q(
-              'Dùng số làm tròn vĩ độ Hà Nội ≈ 21°B và Cà Mau ≈ 9°B. Độ cao góc của sao Bắc Cực ở Hà Nội lớn hơn ở Cà Mau khoảng bao nhiêu độ?',
-              'Using rounded latitudes of ~21°N for Ha Noi and ~9°N for Ca Mau, about how many degrees higher is Polaris in Ha Noi than in Ca Mau?'
-            ),
+            prompt: q('Hà Nội ở vĩ độ 21° bắc, Cà Mau ở 9° bắc. Sao Bắc Cực ở Hà Nội cao hơn ở Cà Mau khoảng bao nhiêu độ?', 'Ha Noi is at latitude 21° north, Ca Mau at 9° north. About how many degrees higher is Polaris in Ha Noi than in Ca Mau?'),
             answer: 12,
             unit: q('°', '°'),
-            wrongFeedback: q('Lấy 21° − 9° = 12° (hơn 1 nắm tay duỗi thẳng một chút).', 'Subtract 21° − 9° = 12° (slightly more than 1 outstretched fist).'),
-            explain: q('21° − 9° = 12°, tương đương hơn 1 nắm tay duỗi thẳng một chút.', '21° − 9° = 12°, slightly more than 1 outstretched fist.')
+            wrongFeedback: q('Con tìm độ cao của sao ở từng nơi trước, rồi so sánh.', 'First find how high the star is in each place, then compare.'),
+            explain: q('Ở Hà Nội khoảng 21°, ở Cà Mau khoảng 9°, nên hơn nhau 21° − 9° = 12°.', 'It is about 21° in Ha Noi and 9° in Ca Mau, so the difference is 21° − 9° = 12°.')
           },
           {
             id: 'p6sn-p6',
             type: 'mcq',
             kind: 'explain',
-            prompt: q(
-              'Vì sao người sống ở Úc (thuộc Nam bán cầu) không thể nhìn thấy sao Bắc Cực để xác định hướng Bắc trên bầu trời đêm?',
-              'Why can people living in Australia (Southern Hemisphere) not see Polaris to find North in the night sky?'
-            ),
+            figure: { svg: picAustralia(), alt: q('Trái Đất, người đứng ở phía nam xích đạo, đường chân trời màu cam; sao Bắc Cực ở phía trên cực Bắc.', 'The Earth, a person south of the equator, an orange horizon line; Polaris above the North Pole.') },
+            prompt: q('Hình vẽ một người đứng ở Úc và đường chân trời của người đó. Vì sao người đó không thấy sao Bắc Cực?', 'The picture shows a person in Australia and their horizon. Why can this person not see Polaris?'),
             options: [
-              { text: q('Vì Trái Đất hình cầu nên thân Trái Đất che khuất cực Bắc thiên cầu dưới chân trời.', 'Because spherical Earth blocks the north celestial pole below their horizon.'), correct: true, feedback: q('Chính xác! Khi đi qua xích đạo sang Nam bán cầu, sao Bắc Cực tụt xuống dưới đường chân trời nên bị chính Trái Đất che khuất.', 'Correct! Once you cross the Equator into the Southern Hemisphere, Polaris drops below the horizon behind Earth.') },
-              { text: q('Vì bầu trời ở Nam bán cầu luôn có mây dày hơn nên che mất sao Bắc Cực.', 'Because Southern Hemisphere skies always stay too cloudy to reveal Polaris.'), feedback: q('Dù đêm hoàn toàn quang mây ở Úc, sao Bắc Cực vẫn nằm dưới đường chân trời nên không thể nhìn thấy.', 'Even on a crystal-clear night in Australia, Polaris sits below the horizon and cannot be seen.') },
-              { text: q('Vì sao Bắc Cực nằm quá xa Nam bán cầu nên ánh sáng của nó tắt trước khi tới Úc.', 'Because Polaris is too far from Australia for its starlight to reach there.'), feedback: q('Khoảng cách từ Trái Đất tới sao Bắc Cực lớn gấp hàng triệu lần đường kính Trái Đất; nguyên nhân là bị thân Trái Đất che khuất.', 'Polaris is vastly farther away than Earth’s diameter; it is hidden simply because Earth blocks the line of sight.') },
-              { text: q('Vì ở Nam bán cầu Trái Đất quay ngược chiều nên sao Bắc Cực biến mất ban đêm.', 'Because Earth spins backward in the south, making Polaris vanish at night.'), feedback: q('Cả Trái Đất quay cùng một chiều; sao Bắc Cực không thấy ở Nam bán cầu vì nó nằm dưới chân trời hướng Bắc.', 'All of Earth rotates in one direction; Polaris is unseen in the south simply because it lies below the horizon.') }
+              { text: q('Trái Đất che mất ngôi sao', 'The Earth hides the star'), correct: true, feedback: q('Đúng rồi. Ngôi sao ở dưới đường chân trời.', 'Right. The star is below the horizon.') },
+              { text: q('Trời ở Úc nhiều mây hơn', 'Australia has more clouds'), feedback: q('Đêm không mây thì người đó có thấy không?', 'Would the person see it on a clear night?') },
+              { text: q('Ngôi sao ở quá xa nước Úc', 'The star is too far from Australia'), feedback: q('So với đường tới ngôi sao, Trái Đất rất nhỏ. Con nhìn lại đường chân trời.', 'The Earth is tiny next to the way to the star. Look at the horizon again.') },
+              { text: q('Ở Úc, Trái Đất quay ngược', 'The Earth spins backwards there'), feedback: q('Cả Trái Đất quay cùng một chiều. Con nhìn đường chân trời.', 'The whole Earth spins one way. Look at the horizon.') }
             ],
-            explain: q('Do Trái Đất hình cầu, ở Nam bán cầu sao Bắc Cực nằm dưới đường chân trời và bị chính Trái Đất che khuất.', 'Because Earth is spherical, Polaris lies below the horizon from the Southern Hemisphere and is blocked by Earth.')
+            explain: q('Úc nằm ở phía nam xích đạo. Từ đó, sao Bắc Cực luôn ở dưới đường chân trời.', 'Australia lies south of the equator. From there Polaris is always below the horizon.')
           }
         ]
       },
+
       apply: {
-        intro: q('Vận dụng quy tắc chòm Gấu Lớn và phép ước lượng góc bằng nắm tay vào tình huống quan sát bầu trời đêm thực tế.', 'Apply the Big Dipper pointer rule and fist angle estimation to real-world stargazing situations.'),
+        intro: q('Con dùng cái gáo và nắm tay khi ra ngoài trời đêm.', 'Use the ladle and your fist outdoors at night.'),
         questions: [
           {
             id: 'p6sn-a1',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Buổi tối trời quang, con nhận ra hai ngôi sao ở miệng cái gáo chòm Gấu Lớn cách nhau một đoạn góc khoảng 5°. Muốn tìm nhanh sao Bắc Cực, con cần dóng mắt dọc theo đường nối hai sao đó thế nào?',
-              'On a clear night you spot the two outer bowl stars of the Big Dipper spaced about 5° apart. How should you sight along them to locate Polaris quickly?'
-            ),
+            figure: { svg: picWay(), alt: q('Cái gáo có bốn sao đánh số 1, 2 ở mép thân gáo và 3, 4 ở cuối cán; quanh đó có bốn chấm A, B, C, D.', 'The ladle with stars 1 and 2 at the edge of the bowl, 3 and 4 at the end of the handle, and four dots A, B, C, D around it.') },
+            prompt: q('Bốn chấm vàng A, B, C, D là bốn chỗ con định tìm. Con đi từ sao nào qua sao nào để tới sao Bắc Cực?', 'The yellow dots A, B, C, D are four places you could search. From which star through which star do you go to reach Polaris?'),
             options: [
-              { text: q('Kéo thẳng từ sao đáy qua sao miệng gáo một đoạn gấp khoảng 5 lần (~25°).', 'Extend from the bottom bowl star through the rim star about 5× (~25°).'), correct: true, feedback: q('Chính xác! Nối hai sao chỉ đường từ đáy lên miệng gáo rồi kéo dài khoảng 5 lần khoảng cách giữa chúng sẽ gặp sao Bắc Cực.', 'Correct! Sight from the lower pointer through the upper pointer and extend ~5× their separation to reach Polaris.') },
-              { text: q('Kéo thẳng từ sao đáy qua sao miệng gáo một đoạn đúng bằng 1 lần (~5°).', 'Extend from the bottom bowl star through the rim star by just 1× (~5°).'), feedback: q('Chỉ kéo dài 1 lần thì quá ngắn, chưa tới vị trí sao Bắc Cực; cần kéo dài khoảng 5 lần (~25°).', 'Extending only 1× falls far short of Polaris; you need about 5× their gap (~25°).') },
-              { text: q('Kéo ngược từ sao miệng xuống đáy gáo một đoạn gấp khoảng 5 lần (~25°).', 'Extend backward from the rim star past the bottom star about 5× (~25°).'), feedback: q('Kéo ngược xuống đáy gáo sẽ đi về phía ngược lại khỏi cực Bắc; phải kéo theo hướng mở miệng gáo.', 'Extending backward through the bottom aims away from the pole; extend out of the open bowl rim.') },
-              { text: q('Nối hai sao cuối ở đầu cán gáo rồi kéo dài khoảng 5 lần (~25°) ra ngoài.', 'Connect the last two handle stars and extend about 5× (~25°) outward.'), feedback: q('Hai sao chỉ đường luôn là hai sao ở mép ngoài cái gáo, không phải hai sao ở đầu cán gáo.', 'The pointer stars are always the two outer stars of the bowl, not the end of the handle.') }
+              { text: q('Từ 1 qua 2, tới A', 'From 1 through 2, to A'), correct: true, feedback: q('Đúng rồi. Con đã đi đúng chiều và đủ xa.', 'Right. You went the right way and far enough.') },
+              { text: q('Từ 1 qua 2, tới B', 'From 1 through 2, to B'), feedback: q('Đúng chiều rồi. Con ước lượng lại quãng đường phải đi.', 'The direction is right. Estimate again how far to go.') },
+              { text: q('Từ 2 qua 1, tới C', 'From 2 through 1, to C'), feedback: q('Sao nào ở đáy gáo, sao nào ở miệng gáo?', 'Which star is at the bottom of the bowl and which at the rim?') },
+              { text: q('Từ 3 qua 4, tới D', 'From 3 through 4, to D'), feedback: q('Sao 3 và 4 nằm ở phần nào của cái gáo?', 'Which part of the ladle do stars 3 and 4 belong to?') }
             ],
-            explain: q('Quy tắc 5 lần: nối từ sao đáy qua sao miệng ở mép ngoài cái gáo chòm Gấu Lớn rồi kéo dài khoảng 5 lần khoảng cách giữa chúng.', 'The 5× rule: sight from the lower to the upper outer bowl star of the Big Dipper and extend about 5 times their spacing.')
+            explain: q('Sao 1 ở đáy gáo, sao 2 ở miệng gáo. Chấm A cách sao 2 khoảng 5 lần đoạn từ 1 đến 2.', 'Star 1 is at the bottom of the bowl, star 2 at the rim. Dot A is about 5 times the distance from 1 to 2 away.')
           },
           {
             id: 'p6sn-a2',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Tối trời quang tại Cà Mau (nơi sao Bắc Cực chỉ cao khoảng 1 nắm tay ≈ 9° trên chân trời Bắc), nhóm bạn đứng trong sân vườn có dãy nhà và hàng dừa cao ở phía Bắc nên tìm mãi không thấy sao Bắc Cực. Cách xử lí hợp lí nhất là gì?',
-              'On a clear night in Ca Mau (where Polaris sits only about 1 fist ≈ 9° above the northern horizon), friends stand in a yard with tall houses and palms to the north and cannot find Polaris. What is the best move?'
-            ),
+            figure: { svg: picPalms(), alt: q('Người đứng nhìn về phía bắc, hàng dừa chắn giữa người và ngôi sao thấp.', 'A person looks north; palm trees stand between the person and the low star.') },
+            prompt: q('Ở Cà Mau, bố và con tìm sao Bắc Cực, chỉ cao khoảng 9°. Đứng như trong hình thì không thấy. Hai bố con nên làm gì?', 'In Ca Mau you and your father look for Polaris, only about 9° high. From the place in the picture you cannot see it. What should you do?'),
             options: [
-              { text: q('Ra bãi đất trống thoáng hướng Bắc để nhà và cây không che góc thấp (~9°).', 'Move to an open northern view so houses and palms do not block ~9°.'), correct: true, feedback: q('Đúng rồi! Vì sao Bắc Cực ở Cà Mau nằm rất thấp (~9°) nên nhà cao tầng hoặc hàng cây phía Bắc dễ che khuất nó.', 'Right! Because Polaris sits very low (~9°) in Ca Mau, tall trees or houses to the north easily block it.') },
-              { text: q('Ngửa cổ nhìn lên góc cao (~45°–60°) vì sao Bắc Cực luôn nằm ở giữa bầu trời.', 'Look higher up (~45°–60°) because Polaris always sits high in mid-sky.'), feedback: q('Ở Cà Mau (vĩ độ ~9°B), sao Bắc Cực nằm rất thấp sát chân trời Bắc chứ không lên cao 45°–60°.', 'In Ca Mau (~9°N), Polaris sits very low near the northern horizon, not at 45°–60°.') },
-              { text: q('Đợi tới nửa đêm cho sao Bắc Cực bay lên cao hơn vượt qua hàng dừa phía Bắc.', 'Wait until midnight for Polaris to climb higher above the northern palms.'), feedback: q('Sao Bắc Cực gần như đứng yên suốt đêm ở cùng độ cao (~9°), không bay lên cao hơn vào nửa đêm.', 'Polaris stays nearly fixed at the same low altitude (~9°) all night and never climbs higher at midnight.') },
-              { text: q('Đi sang hướng Nam sân vườn tìm chòm Gấu Lớn vì ở miền Nam nó mọc phía Nam.', 'Walk to the south side because the Big Dipper shifts to the south there.'), feedback: q('Cà Mau vẫn ở Bắc bán cầu nên sao Bắc Cực luôn nằm ở phương Bắc, không bao giờ chuyển sang phương Nam.', 'Ca Mau is still in the Northern Hemisphere, so Polaris always remains due North, never South.') }
+              { text: q('Ra chỗ thoáng về phía bắc', 'Go where the north is open'), correct: true, feedback: q('Đúng rồi. Hàng cây che mất phần trời thấp.', 'Right. The trees hide the low part of the sky.') },
+              { text: q('Đợi khuya cho sao lên cao', 'Wait for the star to climb'), feedback: q('Sao Bắc Cực có lên cao dần trong đêm không?', 'Does Polaris climb during the night?') },
+              { text: q('Ngẩng nhìn ngay trên đỉnh đầu', 'Look right above your heads'), feedback: q('9° là gần chân trời hay gần đỉnh đầu?', 'Is 9° near the horizon or near the point overhead?') },
+              { text: q('Quay lại tìm ở phía nam', 'Turn and search in the south'), feedback: q('Tên ngôi sao cho con biết nó ở phía nào?', 'What does the name North Star tell you?') }
             ],
-            explain: q('Ở Cà Mau sao Bắc Cực nằm thấp (~9° trên chân trời Bắc) và không nâng cao theo giờ, nên cần chọn chỗ đứng thoáng hướng Bắc.', 'In Ca Mau Polaris sits low (~9° above the northern horizon) all night, so you need an unobstructed view to the North.')
+            explain: q('Sao chỉ cao gần một nắm tay nên cây cối dễ che mất. Chỗ thoáng cần xa đường xe chạy và bờ nước.', 'The star is less than one fist high, so trees easily hide it. The open place should be away from roads and water.')
           },
           {
             id: 'p6sn-a3',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Khi dùng nắm tay ước lượng độ cao góc của một ngôi sao (quy ước 1 nắm tay duỗi thẳng cánh tay ≈ 10°), nếu bạn Hà co khuỷu tay kéo nắm tay lại gần mắt hơn một nửa rồi mới đo, kết quả ước lượng sẽ bị sai lệch thế nào?',
-              'When using a closed fist to estimate a star’s altitude (rule: 1 fist at full arm’s length ≈ 10°), if Ha bends her elbow so her fist is halfway closer to her eye, how will her angle estimate go wrong?'
-            ),
+            figure: { svg: picBent(), alt: q('Trên: tay duỗi thẳng, nắm tay ở xa mắt. Dưới: tay co, nắm tay ở gần mắt.', 'Top: a straight arm, the fist far from the eye. Bottom: a bent arm, the fist near the eye.') },
+            prompt: q('Hình trên: bạn Nam đo đúng cách. Hình dưới: Hà co tay lại nhưng vẫn tính mỗi nắm là 10°. Số đo của Hà thế nào?', 'Top: Nam measures correctly. Bottom: Ha bends the arm but still counts 10° for each fist. What is wrong with Ha’s result?'),
             options: [
-              { text: q('Mỗi nắm tay chắn góc lớn hơn 10° nên số góc ước lượng nhỏ hơn thực tế.', 'Each fist spans over 10°, so her estimated angle is smaller than reality.'), correct: true, feedback: q('Chuẩn xác! Kéo nắm tay lại gần mắt làm nó che vùng trời rộng hơn (khoảng 20°), nên nếu vẫn nhân 10° thì góc tính ra bị nhỏ hơn góc thật.', 'Spot on! Bringing the fist closer makes it cover a wider sky patch (~20°), so multiplying by 10° underestimates the true angle.') },
-              { text: q('Mỗi nắm tay vẫn chắn đúng 10° vì bề rộng bàn tay không đổi khi co tay.', 'Each fist still spans 10° because hand width never changes when bent.'), feedback: q('Bề rộng nắm tay không đổi nhưng khoảng cách tới mắt giảm một nửa nên góc chắn ở mắt tăng gần gấp đôi.', 'Hand width stays fixed, yet halving its distance to your eye nearly doubles the angular span.') },
-              { text: q('Mỗi nắm tay chắn góc nhỏ hơn 10° nên số góc ước lượng lớn hơn thực tế.', 'Each fist spans under 10°, so her estimated angle is larger than reality.'), feedback: q('Nắm tay càng gần mắt thì che khoảng trời càng rộng (góc lớn hơn 10°), nên đếm ít nắm tay hơn thực tế.', 'A closer fist covers more sky (over 10°), so fewer fists fit between the horizon and the star.') },
-              { text: q('Kết quả chỉ lệch khoảng 1° vì khoảng cách từ mắt tới nắm tay ít ảnh hưởng.', 'The result shifts only ~1° because eye-to-fist distance barely matters.'), feedback: q('Giảm một nửa khoảng cách tới mắt làm góc chắn của nắm tay tăng gần gấp đôi (~20°), gây sai lệch rất lớn.', 'Halving the distance to your eye nearly doubles the fist’s angular span (~20°), causing a large error.') }
+              { text: q('Nhỏ hơn độ cao thật', 'Smaller than the real height'), correct: true, feedback: q('Đúng rồi. Nắm tay ở gần mắt che được nhiều trời hơn.', 'Right. A fist near the eye covers more sky.') },
+              { text: q('Lớn hơn độ cao thật', 'Larger than the real height'), feedback: q('Hà cần nhiều hay ít nắm tay hơn Nam để tới ngôi sao?', 'Does Ha need more or fewer fists than Nam to reach the star?') },
+              { text: q('Vẫn đúng như của Nam', 'The same as Nam’s result'), feedback: q('Con so góc ở mắt trong hai hình.', 'Compare the angles at the eye in the two pictures.') },
+              { text: q('Chỉ sai với sao ở thấp', 'Wrong only for low stars'), feedback: q('Góc mỗi nắm tay che có thay đổi theo độ cao của sao không?', 'Does the angle covered by a fist depend on how high the star is?') }
             ],
-            explain: q('Quy ước 1 nắm tay ≈ 10° đòi hỏi duỗi thẳng cánh tay; kéo tay gần mắt làm mỗi nắm tay chắn góc lớn hơn nhiều nên đếm ít nắm tay hơn thực tế.', 'The 1 fist ≈ 10° rule requires a straight arm; pulling the fist closer makes it span a larger angle, causing an underestimate.')
+            explain: q('Tay ở gần mắt nên mỗi nắm che hơn 10°. Hà đếm được ít nắm hơn, nên số đo bị nhỏ đi.', 'The hand is near the eye, so each fist covers more than 10°. Ha counts fewer fists and gets a smaller number.')
           },
           {
             id: 'p6sn-a4',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q(
-              'Buổi tối cắm trại trên đồi, con đã tìm ra sao Bắc Cực và quay mặt nhìn thẳng về phía nó. Khi đó, con đường dẫn về hướng Đông nằm ở phía nào so với thân người con?',
-              'At a hillside camp at night, you locate Polaris and face straight toward it. Which side of your body points toward the road heading East?'
-            ),
+            figure: { svg: picTop(), alt: q('Nhìn từ trên: một người quay mặt về ngôi sao ở hướng bắc, tay phải giơ ngang.', 'From above: a person faces the star in the north, the right arm out to the side.') },
+            prompt: q('Hình nhìn từ trên xuống: con quay mặt về sao Bắc Cực và giơ ngang tay phải. Tay con chỉ về hướng nào?', 'Seen from above: you face Polaris and hold your right arm out to the side. Which way does your arm point?'),
             options: [
-              { text: q('Phía bên tay phải, còn phía bên tay trái là hướng Tây và sau lưng là Nam.', 'To your right hand, with West to your left and South straight behind you.'), correct: true, feedback: q('Chuẩn xác! Khi quay mặt về hướng Bắc (sao Bắc Cực), tay phải chỉ hướng Đông, tay trái chỉ hướng Tây và sau lưng là hướng Nam.', 'Spot on! Facing North (Polaris) puts East on your right, West on your left, and South behind your back.') },
-              { text: q('Phía bên tay trái, còn phía bên tay phải là hướng Tây và sau lưng là Nam.', 'To your left hand, with West to your right and South straight behind you.'), feedback: q('Hãy nhớ chiều kim đồng hồ trên la bàn: Bắc – Đông – Nam – Tây; nhìn về Bắc thì Đông nằm bên phải.', 'Remember clockwise compass order: North – East – South – West; facing North puts East on your right.') },
-              { text: q('Phía sau lưng con, còn hai bên tay trái và tay phải lần lượt là Tây và Nam.', 'Straight behind you, while your left and right sides point West and South.'), feedback: q('Phía sau lưng người quay mặt về Bắc là hướng Nam; hướng Đông nằm vuông góc 90° bên tay phải.', 'Behind someone facing North is South; East lies 90° to the right.') },
-              { text: q('Phụ thuộc vào giờ trong đêm vì hướng Đông đổi chỗ khi chòm Gấu Lớn quay.', 'It depends on the hour of night because East shifts as the Big Dipper turns.'), feedback: q('Bốn hướng địa lí Bắc – Đông – Nam – Tây cố định trên mặt đất, không đổi theo giờ đêm.', 'The four compass directions stay fixed on Earth and never rotate with the hour of night.') }
+              { text: q('Hướng đông', 'East'), correct: true, feedback: q('Đúng rồi. Giờ con có thể chỉ cả bốn hướng.', 'Right. Now you can point in all four directions.') },
+              { text: q('Hướng tây', 'West'), feedback: q('Trên bản đồ có hướng bắc ở trên, bên phải là hướng nào?', 'On a map with north at the top, what is on the right?') },
+              { text: q('Hướng nam', 'South'), feedback: q('Hướng nam ngược với hướng con đang nhìn.', 'South is opposite to the way you are looking.') },
+              { text: q('Hướng bắc', 'North'), feedback: q('Trước mặt con là hướng nào, bên cạnh là hướng nào?', 'Which way is in front of you, and which is at your side?') }
             ],
-            explain: q('Khi quay mặt về sao Bắc Cực (hướng Bắc), theo chiều kim đồng hồ trên la bàn: tay phải là hướng Đông, sau lưng là hướng Nam, tay trái là hướng Tây.', 'Facing Polaris (North), clockwise compass order puts East to your right, South behind you, and West to your left.')
+            explain: q('Trước mặt là bắc, sau lưng là nam. Bên phải là đông, bên trái là tây.', 'North is in front of you and south behind you. East is on your right and west on your left.')
           }
         ],
-        mission: q(
-          'Vào một tối trời quang ít mây, ra sân hoặc ban công thoáng hướng Bắc cùng người lớn, thử tìm chòm Gấu Lớn và giơ nắm tay duỗi thẳng ước lượng góc độ cao của sao Bắc Cực tại nơi con sống.',
-          'On a clear evening with an adult, step to an open spot facing North, look for the Big Dipper, and use an outstretched fist to estimate Polaris’s altitude from your hometown.'
-        )
+        mission: q('Một tối trời quang khoảng tháng 4 đến tháng 6, con cùng người lớn tìm cái gáo và sao Bắc Cực. Con đo độ cao của sao bằng nắm tay nhé.', 'On a clear evening between April and June, look for the ladle and Polaris with a grown-up. Measure how high the star is with your fist.')
       },
+
       review: {
         cards: [
-          { id: 'p6sn-r1', front: q('Làm sao tìm sao Bắc Cực từ chòm sao Gấu Lớn?', 'How do you locate Polaris from the Big Dipper?'), back: q('Nối hai sao ở mép ngoài miệng cái gáo (từ đáy lên miệng) rồi kéo dài khoảng 5 lần khoảng cách giữa chúng.', 'Connect the two outer bowl stars (bottom to rim) and extend the line about 5 times their spacing.') },
-          { id: 'p6sn-r2', front: q('Vì sao sao Bắc Cực gần như đứng yên suốt đêm trong khi các sao khác quay?', 'Why does Polaris stay nearly fixed all night while other stars circle?'), back: q('Vì sao Bắc Cực nằm rất gần đường kéo dài trục tự quay của Trái Đất về phía Bắc.', 'Because Polaris lies very close to the northward extension of Earth’s rotation axis.') },
-          { id: 'p6sn-r3', front: q('Một nắm tay duỗi thẳng cánh tay chắn góc gần đúng bao nhiêu độ?', 'Roughly how many degrees does one outstretched fist span?'), back: q('Khoảng 10° (nếu co khuỷu tay gần mắt, mỗi nắm tay sẽ chắn góc lớn hơn 10°).', 'About 10° (if you bend your elbow closer to your eye, each fist spans more than 10°).') },
-          { id: 'p6sn-r4', front: q('Độ cao góc của sao Bắc Cực trên chân trời Bắc ở Việt Nam nằm trong khoảng nào?', 'Roughly what altitude range does Polaris sit at above the northern horizon in Vietnam?'), back: q('Khoảng 9°–23° (xấp xỉ vĩ độ Bắc nơi quan sát, ví dụ Hà Nội ~21°, TP.HCM ~11°, Cà Mau ~9°).', 'About 9°–23° (roughly matching northern latitude, e.g., Ha Noi ~21°, HCMC ~11°, Ca Mau ~9°).') },
-          { id: 'p6sn-r5', front: q('Khi quay mặt về sao Bắc Cực (hướng Bắc), hướng Đông ở phía nào?', 'When you face Polaris (North), which side is East?'), back: q('Tay phải là hướng Đông, tay trái là hướng Tây và sau lưng là hướng Nam.', 'East is to your right, West is to your left, and South is behind you.') }
+          { id: 'p6sn-r1', front: q('Làm sao tìm sao Bắc Cực từ hình cái gáo?', 'How do you find Polaris from the Big Dipper?'), back: q('Đi từ sao ở đáy gáo qua sao ở miệng gáo (mép ngoài), kéo dài thêm khoảng 5 lần.', 'Go from the bottom star through the rim star at the outer edge of the bowl, about 5 times as far again.'), figure: { svg: picFive(), alt: q('Đường từ hai sao chỉ đường tới sao Bắc Cực.', 'The line from the pointers to Polaris.') } },
+          { id: 'p6sn-r2', front: q('Vì sao sao Bắc Cực gần như đứng yên suốt đêm?', 'Why does Polaris hardly move all night?'), back: q('Vì trục quay của Trái Đất hướng tới gần ngôi sao này.', 'Because the spin axis of the Earth points close to this star.'), figure: { svg: picAxis(), alt: q('Trục quay của Trái Đất hướng tới gần sao Bắc Cực.', 'The spin axis of the Earth points close to Polaris.') } },
+          { id: 'p6sn-r3', front: q('Duỗi thẳng tay, một nắm tay che khoảng bao nhiêu độ?', 'At arm’s length, about how many degrees does one fist cover?'), back: q('Khoảng 10°. Co tay lại thì mỗi nắm che nhiều hơn 10°.', 'About 10°. With a bent arm each fist covers more than 10°.'), figure: { svg: picFist(), alt: q('Nắm tay duỗi thẳng che một góc.', 'A fist at arm’s length covers an angle.') } },
+          { id: 'p6sn-r4', front: q('Ở nơi con sống, sao Bắc Cực cao khoảng bao nhiêu độ?', 'About how high is Polaris where you live?'), back: q('Khoảng bằng vĩ độ bắc nơi đó: Hà Nội 21°, TP.HCM 11°, Cà Mau 9°.', 'About the north latitude of the place: Ha Noi 21°, Ho Chi Minh City 11°, Ca Mau 9°.'), figure: { svg: picSame(), alt: q('Vĩ độ 16° thì sao Bắc Cực cao 16°.', 'At latitude 16° Polaris is 16° high.') } },
+          { id: 'p6sn-r5', front: q('Con quay mặt về sao Bắc Cực. Hướng đông ở bên nào?', 'You face Polaris. On which side is east?'), back: q('Bên tay phải. Bên trái là tây, sau lưng là nam.', 'On your right. West is on your left and south is behind you.'), figure: { svg: picNorth(), alt: q('Người đứng quay mặt về sao Bắc Cực.', 'A person faces Polaris.') } }
         ]
       }
     }

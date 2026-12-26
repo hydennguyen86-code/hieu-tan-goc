@@ -320,3 +320,193 @@ test('Vietnamese read-aloud text has no raw maths signs', () => {
 test('the textbook reference is marked pending', () => {
   assert.match(KL.nodes[id].ref.vi, /chờ đối chiếu SGK/);
 });
+
+test('version is bumped to 3 and visual upgrades hold', () => {
+  assert.equal(lesson.version, 3);
+  const starsSvg = questionsById.get('p-stars').figure.svg;
+  assert.doesNotMatch(starsSvg, /3,\s*4/, 'p-stars should separate 3 and 4');
+  assert.doesNotMatch(starsSvg, /fill="#dc2626"/, 'p-stars numbers should share one colour');
+  const spoonsSvg = questionsById.get('a-spoons').figure.svg;
+  const angles = new Set([...spoonsSvg.matchAll(/class="obj-spoon"\s+transform="rotate\((-?\d+)/g)].map(m => m[1]));
+  assert.ok(angles.size >= 3, 'a-spoons should have varied spoon angles');
+  const plusOneSvg = questionsById.get('p-plus-one').figure.svg;
+  assert.match(plusOneSvg, /class="obj-apple-new"><circle cx="340" cy="150"/, '10th apple aligns in row 2');
+});
+
+function makeFakeDom() {
+  function makeNode(tag) {
+    const el = {
+      tagName: tag.toUpperCase(),
+      attrs: {},
+      children: [],
+      listeners: {},
+      className: '',
+      textContent: '',
+      hidden: false,
+      disabled: false,
+      _innerHTML: '',
+      setAttribute(k, v) {
+        this.attrs[k] = String(v);
+        if (k === 'class') this.className = String(v);
+      },
+      getAttribute(k) { return this.attrs[k] ?? null; },
+      appendChild(c) { if (c) this.children.push(c); return c; },
+      addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
+      click() {
+        if (this.disabled) return;
+        for (const fn of (this.listeners.click || [])) fn({ preventDefault() {}, target: this });
+      },
+      querySelectorAll(sel) {
+        const out = [];
+        const walk = n => {
+          if (!n || typeof n !== 'object') return;
+          if (sel.startsWith('.')) {
+            if ((n.className || '').split(/\s+/).includes(sel.slice(1))) out.push(n);
+          } else if (sel.startsWith('[data-role=')) {
+            const want = sel.match(/\[data-role="?([^"\]]+)"?\]/)?.[1];
+            if (n.attrs?.['data-role'] === want) out.push(n);
+          }
+          for (const c of (n.children || [])) walk(c);
+        };
+        walk(this);
+        return out;
+      },
+      querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+    };
+    Object.defineProperty(el, 'innerHTML', {
+      get() { return this._innerHTML; },
+      set(html) {
+        this._innerHTML = String(html);
+        this.children = [];
+        for (const m of this._innerHTML.matchAll(/<g\b[^>]*class="([^"]*tc-apple[^"]*)"[^>]*>/g)) {
+          const g = makeNode('g');
+          g.setAttribute('class', m[1]);
+          this.children.push(g);
+        }
+      }
+    });
+    return el;
+  }
+  return {
+    document: {
+      head: makeNode('head'),
+      createElement(t) { return makeNode(t); },
+      createElementNS(_ns, t) { return makeNode(t); },
+      createTextNode(t) { return { nodeType: 3, textContent: String(t) }; },
+      getElementById() { return null; }
+    },
+    makeNode
+  };
+}
+
+test('tap-count widget DOM tasks complete only on real actions', () => {
+  const dom = makeFakeDom();
+  const prevDoc = globalThis.document;
+  const prevUi = KL.ui;
+  const prevSvgCreate = KL.svg.create;
+  globalThis.document = dom.document;
+  function fakeH(tagSpec, attrs, children) {
+    const parts = tagSpec.split('.');
+    const el = dom.makeNode(parts[0] || 'div');
+    if (parts.length > 1) el.setAttribute('class', parts.slice(1).join(' '));
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === 'text') el.textContent = String(v);
+        else if (k === 'hidden') el.hidden = !!v;
+        else if (k.startsWith('on') && k === k.toLowerCase() && typeof v === 'function') el.addEventListener(k.slice(2), v);
+        else if (v != null && v !== false) el.setAttribute(k, String(v));
+      }
+    }
+    const list = Array.isArray(children) ? children : (children != null ? [children] : []);
+    for (const c of list) el.appendChild(typeof c === 'string' ? dom.document.createTextNode(c) : c);
+    return el;
+  }
+  KL.ui = {
+    h: fakeH,
+    bi: obj => fakeH('span', { text: obj?.vi || '' }),
+    clear: el => { el.children = []; el.textContent = ''; return el; },
+    addStyle: () => {}
+  };
+  KL.svg.create = (w, h) => {
+    const s = dom.makeNode('svg');
+    s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    return s;
+  };
+  try {
+    const host = dom.makeNode('div');
+    const done = new Set();
+    KL.widgets[id + '/tap-count'](host, { done: k => done.add(k) });
+    assert.equal(done.size, 0, 'no task done before clicking');
+
+    let apples = host.querySelectorAll('.tc-apple');
+    assert.equal(apples.length, 3, 'default starts with 3 apples');
+    apples[0].click();
+    host.querySelectorAll('.tc-apple')[0].click();
+    assert.equal(done.has('count'), false, 'repeat tap does not finish count');
+
+    host.querySelectorAll('.tc-apple')[1].click();
+    assert.equal(done.has('count'), false, 'partial count does not finish');
+    host.querySelectorAll('.tc-apple')[2].click();
+    assert.equal(done.has('count'), true, 'counting all apples finishes count');
+    assert.equal(done.has('shuffle'), false, 'shuffle not done yet');
+
+    host.querySelector('[data-role="shuffle"]').click();
+    assert.equal(done.has('shuffle'), false, 'clicking Mix up alone does not finish shuffle');
+    for (let i = 0; i < 3; i++) host.querySelectorAll('.tc-apple')[i].click();
+    assert.equal(done.has('shuffle'), true, 'recounting after Mix up finishes shuffle');
+
+    host.querySelector('[data-role="view-frame"]').click();
+    const plus = host.querySelector('[data-role="frame-plus"]');
+    const minus = host.querySelector('[data-role="frame-minus"]');
+    for (let i = 0; i < 6; i++) plus.click();
+    assert.equal(done.has('ten'), false, '9 dots does not finish ten');
+    plus.click();
+    assert.equal(done.has('ten'), true, '10 dots finishes ten');
+    for (let i = 0; i < 9; i++) minus.click();
+    assert.equal(done.has('zero'), false, '1 dot does not finish zero');
+    minus.click();
+    assert.equal(done.has('zero'), true, '0 dots finishes zero');
+  } finally {
+    globalThis.document = prevDoc;
+    KL.ui = prevUi;
+    KL.svg.create = prevSvgCreate;
+  }
+});
+
+function checkSvgBounds(svg, label) {
+  const vb = svg.match(/viewBox="([^"]+)"/)?.[1]?.split(/\s+/).map(Number);
+  if (!vb || vb.length !== 4) return [];
+  const [vx, vy, vw, vh] = vb;
+  const issues = [];
+  for (const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)) {
+    const a = ' ' + m[1];
+    const txt = m[2].replace(/<[^>]+>/g, '').trim();
+    if (!txt) continue;
+    const x = Number(a.match(/\sx="([^"]+)"/)?.[1]);
+    const y = Number(a.match(/\sy="([^"]+)"/)?.[1]);
+    const size = Number(a.match(/\sfont-size="([^"]+)"/)?.[1] || 16);
+    const anchor = a.match(/\stext-anchor="([^"]+)"/)?.[1] || 'start';
+    const cls = a.match(/\sclass="([^"]+)"/)?.[1] || '';
+    if (size < 18) issues.push(`${label}: "${txt}" font-size ${size} < 18`);
+    if (cls.includes('vi') && size < 22) issues.push(`${label}: "${txt}" vi font-size ${size} < 22`);
+    const estW = txt.length * 0.55 * size;
+    const left = anchor === 'middle' ? x - estW / 2 : anchor === 'end' ? x - estW : x;
+    const right = left + estW;
+    const top = y - size * 0.85;
+    const bottom = y + size * 0.2;
+    if (left < vx + 2 || right > vx + vw - 2) issues.push(`${label}: "${txt}" horizontal overflow [${left.toFixed(1)}, ${right.toFixed(1)}] in [${vx}, ${vx + vw}]`);
+    if (top < vy + 2 || bottom > vy + vh - 2) issues.push(`${label}: "${txt}" vertical overflow [${top.toFixed(1)}, ${bottom.toFixed(1)}] in [${vy}, ${vy + vh}]`);
+  }
+  return issues;
+}
+
+test('rule 91: all SVG labels fit all four edges and respect minimum font sizes', () => {
+  const overflowSample = '<svg viewBox="0 0 400 100"><text x="390" y="50" text-anchor="middle" font-size="26" class="vi">chữ tràn mép phải</text></svg>';
+  assert.ok(checkSvgBounds(overflowSample, 'self-test').length > 0, 'self-test must catch overflow');
+  const issues = [];
+  for (const [path, entry] of lessonEntries(lesson)) {
+    if (typeof entry.svg === 'string') issues.push(...checkSvgBounds(entry.svg, path));
+  }
+  assert.deepEqual(issues, []);
+});
+

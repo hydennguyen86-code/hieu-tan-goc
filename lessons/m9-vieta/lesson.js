@@ -1,122 +1,79 @@
+/* v2: đối chiếu Chương trình GDPT 2018 môn Toán lớp 9 (định lí Viète, nhẩm nghiệm, tìm hai số biết tổng và tích). Hình, câu hỏi và
+ * mọi số liệu là tự đặt. Định lí Viète chỉ được dùng khi phương trình có nghiệm (Δ ≥ 0). */
 (function (root) {
   'use strict';
-  var KL = root.KL;
+  var KL = root.KL, S = KL.svg, card = S.card;
   var q = function (vi, en) { return { vi: vi, en: en }; };
   var search = function (term) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(term); };
+  var INK = '#0f172a', RED = '#b91c1c', GREEN = '#166534', BLUE = '#1e3a8a', PURPLE = '#6d28d9', GREY = '#64748b', BROWN = '#92400e';
+  function lab(x, y, vi, en, fill, anchor) { return S.t(x, y, vi, en, { size: 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor) { return lab(x, y, s, s, fill, anchor); }
+  function path(d, color, w, more) { return '<path d="' + d + '" fill="none" stroke="' + (color || INK) + '" stroke-width="' + (w || 2.5) + '"' + (more || '') + '/>'; }
+  function rect(cls, x, y, w, h, fill, line, more) { return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + line + '" stroke-width="2.5"' + (more || '') + '/>'; }
+  function dot(x, y) { return '<circle class="root" cx="' + (+x.toFixed(2)) + '" cy="' + y + '" r="7" fill="#c2410c"/>'; }
+  function axis(y) { return path('M16,' + y + ' H384 M374,' + (y - 6) + ' L384,' + y + ' L374,' + (y + 6), INK); }
+  function tick(x, y) { return path('M' + x + ',' + (y - 8) + ' V' + (y + 8), INK); }
 
-  var PAPER = '#f8fafc';
-  var INK = '#1e293b';
-  var MUTED = '#64748b';
-  var BLUE = '#2563eb';
-  var GREEN = '#16a34a';
-  var ORANGE = '#ea580c';
-  var RED = '#dc2626';
-  var PURPLE = '#7c3aed';
+  /* Hook: a broken window pane (not to scale) and the old bill */
+  var picHook = card(rect('pane', 135, 16, 130, 100, '#e0f2fe', BROWN) + path('M200,62 L150,22 M200,62 L258,40 M200,62 L244,110 M200,62 L160,112 M200,62 L142,74', '#0369a1', 2) +
+    rect('bill', 48, 130, 304, 118, '#fffbeb', BROWN) + lab(200, 162, 'Chu vi 40 dm', 'Perimeter 40 dm') + lab(200, 212, 'Diện tích 96 dm²', 'Area 96 dm²'), 260);
 
-  var FIG_HOOK = '<svg viewBox="0 0 360 200" width="100%">' +
-    '<rect width="360" height="200" rx="10" fill="' + PAPER + '"/>' +
-    '<rect x="44" y="54" width="272" height="96" rx="8" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2.5"/>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="180" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="' + INK + '">Mảnh đất hình chữ nhật</text>' +
-    '<text class="en en-swap" x="180" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="' + INK + '">Rectangular plot</text>' +
-    '<text class="vi" x="180" y="96" text-anchor="middle" font-size="16" font-weight="700" fill="' + BLUE + '">Diện tích P = 24 m²</text>' +
-    '<text class="en en-swap" x="180" y="96" text-anchor="middle" font-size="16" font-weight="700" fill="' + BLUE + '">Area P = 24 m²</text>' +
-    '<text class="vi" x="180" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="' + GREEN + '">Nửa chu vi S = 10 m</text>' +
-    '<text class="en en-swap" x="180" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="' + GREEN + '">Half-perimeter S = 10 m</text>' +
-    '<text class="vi" x="180" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="' + ORANGE + '">Tìm dài và rộng: u² − 10u + 24 = 0</text>' +
-    '<text class="en en-swap" x="180" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="' + ORANGE + '">Find sides: u² − 10u + 24 = 0</text>' +
-    '</g></svg>';
+  /* Reasoning 1: 2x² − 9x + 4 = 0, roots 0.5 and 4. Number line: 80 units for 1, the middle 2.25 at x = 200 */
+  var picLine = card(same(200, 36, '2x² − 9x + 4 = 0', PURPLE) + axis(130) + tick(20, 130) + tick(200, 130) + S.arrow(192, 104, 60, 104, BLUE, 3) + S.arrow(208, 104, 340, 104, BLUE, 3) +
+    lab(126, 66, '1,75', '1.75', BLUE) + lab(274, 66, '1,75', '1.75', BLUE) + dot(60, 130) + dot(340, 130) + same(20, 170, '0') + lab(70, 170, '0,5', '0.5', RED) + lab(200, 170, '2,25', '2.25') + same(340, 170, '4', RED), 206);
+  /* Two bars of the same length, 70 units for 1: 0.5 + 4 and 2.25 + 2.25 */
+  var picSum = card(rect('root-bar', 42, 48, 35, 40, '#fed7aa', '#c2410c') + rect('root-bar', 77, 48, 280, 40, '#fed7aa', '#c2410c') + same(60, 36, 'x₁', RED) + same(217, 76, 'x₂', RED) +
+    rect('half-bar', 42, 104, 157.5, 40, '#dbeafe', BLUE) + rect('half-bar', 199.5, 104, 157.5, 40, '#dbeafe', BLUE) + same(121, 132, '−b/(2a)', BLUE) + same(278, 132, '−b/(2a)', BLUE) + same(200, 190, 'x₁ + x₂ = −b/a', PURPLE), 210);
+  var picProduct = card(same(200, 44, 'a(x − x₁)(x − x₂) = 0', PURPLE) + S.arrow(70, 60, 146, 112, GREY, 4) + S.arrow(188, 60, 196, 112, GREY, 4) + S.arrow(280, 60, 244, 112, GREY, 4) +
+    rect('last', 80, 122, 240, 46, '#dcfce7', GREEN) + same(200, 153, 'a · x₁ · x₂ = c', GREEN) + same(200, 206, 'x₁ · x₂ = c/a', PURPLE), 226);
+  /* 0.5 by 4 is the same area as 1 by 2: 60 units for 1 */
+  function strips(cls, list, w, h) { return list.map(function (p) { return rect(cls, p[0], p[1], w, h, '#fed7aa', '#c2410c'); }).join(''); }
+  var picCheck = card(strips('half', [[100, 44], [160, 44], [220, 44], [280, 44]], 60, 30) + same(220, 34, '4') + lab(86, 67, '0,5', '0.5', INK, 'end') + S.arrow(220, 82, 220, 104, GREY, 4) +
+    strips('moved', [[160, 112], [220, 112], [160, 142], [220, 142]], 60, 30) + lab(200, 206, '0,5 · 4 = 2 = 4/2', '0.5 · 4 = 2 = 4/2', GREEN) + lab(200, 256, '0,5 + 4 = 4,5 = 9/2', '0.5 + 4 = 4.5 = 9/2', PURPLE), 294);
 
-  var FIG_CHAIN_1 = '<svg viewBox="0 0 360 190" width="100%">' +
-    '<rect width="360" height="190" rx="10" fill="' + PAPER + '"/>' +
-    '<rect x="20" y="20" width="320" height="44" rx="8" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="1.8"/>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="180" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="' + ORANGE + '">Điều kiện bắt buộc: Δ = b² − 4ac ≥ 0</text>' +
-    '<text class="en en-swap" x="180" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="' + ORANGE + '">Required check: Δ = b² − 4ac ≥ 0</text>' +
-    '</g>' +
-    '<rect x="20" y="84" width="152" height="82" rx="8" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="1.8"/>' +
-    '<rect x="188" y="84" width="152" height="82" rx="8" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="1.8"/>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="96" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="' + BLUE + '">Tổng hai nghiệm</text>' +
-    '<text class="en en-swap" x="96" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="' + BLUE + '">Sum of roots</text>' +
-    '<text class="vi" x="264" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="' + GREEN + '">Tích hai nghiệm</text>' +
-    '<text class="en en-swap" x="264" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="' + GREEN + '">Product of roots</text>' +
-    '</g>' +
-    '<text x="96" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="' + BLUE + '">x₁ + x₂ = −b/a</text>' +
-    '<text x="264" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="' + GREEN + '">x₁ · x₂ = c/a</text>' +
-    '</svg>';
+  /* Reasoning 2: jumps 2, −5, 3 end where they began; 45 units for 1, zero at x = 200 */
+  var picOne = card(same(200, 34, '2x² − 5x + 3,  x = 1', PURPLE) + path('M200,60 V206', '#94a3b8', 2, ' stroke-dasharray="5 6"') + S.arrow(200, 88, 290, 88, GREEN, 4) + S.arrow(290, 136, 65, 136, RED, 4) + S.arrow(65, 184, 200, 184, GREEN, 4) +
+    same(245, 76, '+2', GREEN) + same(166, 124, '−5', RED) + same(132, 172, '+3', GREEN) + axis(206) + dot(200, 206) + same(200, 242, '0', RED), 254);
+  var picOther = card(same(200, 40, '1 · x₂ = c/a = 3/2', PURPLE) + axis(110) + tick(60, 110) + dot(240, 110) + dot(330, 110) + same(60, 150, '0') + same(240, 150, '1', RED) + same(330, 150, '3/2', RED), 170);
+  var picMinus = card(same(200, 40, '5x² + 7x + 2 = 0', PURPLE) + same(200, 78, '5 − 7 + 2 = 0', GREEN) + axis(134) + tick(300, 134) + dot(100, 134) + dot(220, 134) + same(100, 174, '−1', RED) + same(220, 174, '−2/5', RED) + same(300, 174, '0'), 194);
 
-  var FIG_CHAIN_2 = '<svg viewBox="0 0 360 190" width="100%">' +
-    '<rect width="360" height="190" rx="10" fill="' + PAPER + '"/>' +
-    '<rect x="18" y="20" width="324" height="68" rx="8" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="1.8"/>' +
-    '<rect x="18" y="104" width="324" height="68" rx="8" fill="#f5f3ff" stroke="' + PURPLE + '" stroke-width="1.8"/>' +
-    '<text x="180" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="' + BLUE + '">a + b + c = 0</text>' +
-    '<text x="180" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="' + INK + '">⇒ x₁ = 1 ;  x₂ = c/a</text>' +
-    '<text x="180" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="' + PURPLE + '">a − b + c = 0</text>' +
-    '<text x="180" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="' + INK + '">⇒ x₁ = −1 ;  x₂ = −c/a</text>' +
-    '</svg>';
+  /* Reasoning 3: from S and P back to the numbers */
+  var picRect = card(rect('plot', 100, 24, 230, 110, '#dcfce7', GREEN) + same(215, 87, 'P', GREEN) + same(80, 87, 'u', RED) + same(215, 166, 'S − u', BLUE) + same(200, 212, 'u² − Su + P = 0', PURPLE), 232);
+  var picGlass = card(rect('glass', 130, 20, 180, 120, '#e0f2fe', BROWN) + same(220, 88, '96', BLUE) + same(220, 172, '12', RED) + same(118, 88, '8', RED, 'end'), 192);
+  /* Three rectangles with half-perimeter 20, 7 units for 1 */
+  var picMax = card(same(200, 34, 'S = 20', PURPLE) + rect('try', 34, 60, 70, 70, '#bbf7d0', GREEN) + rect('try', 136, 74, 84, 56, '#dbeafe', BLUE) + rect('try', 252, 102, 112, 28, '#dbeafe', BLUE) +
+    same(69, 164, '10 · 10', GREEN) + same(178, 164, '12 · 8') + same(308, 164, '16 · 4') + same(69, 200, '100', GREEN) + same(178, 200, '96') + same(308, 200, '64'), 218);
 
-  var FIG_CHAIN_3 = '<svg viewBox="0 0 360 190" width="100%">' +
-    '<rect width="360" height="190" rx="10" fill="' + PAPER + '"/>' +
-    '<rect x="20" y="18" width="320" height="50" rx="8" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="1.8"/>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="180" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="' + GREEN + '">Hai số có tổng S, tích P</text>' +
-    '<text class="en en-swap" x="180" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="' + GREEN + '">Two numbers with sum S, prod P</text>' +
-    '</g>' +
-    '<text x="180" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="' + BLUE + '">u² − Su + P = 0</text>' +
-    '<rect x="44" y="128" width="272" height="44" rx="8" fill="#fef2f2" stroke="' + RED + '" stroke-width="1.8"/>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="180" y="156" text-anchor="middle" font-size="16" font-weight="700" fill="' + RED + '">Tồn tại khi S² − 4P ≥ 0</text>' +
-    '<text class="en en-swap" x="180" y="156" text-anchor="middle" font-size="16" font-weight="700" fill="' + RED + '">Exists iff S² − 4P ≥ 0</text>' +
-    '</g></svg>';
+  /* Summary */
+  function mini(cls, cx, low, color) { var d = ''; for (var i = -20; i <= 20; i++) d += (i > -20 ? ' L' : 'M') + (cx + i * 3) + ',' + (low - i * i * 0.2).toFixed(2); return '<path class="' + cls + '" d="' + d + '" fill="none" stroke="' + color + '" stroke-width="4"/>'; }
+  var picGate = card(path('M20,110 H180', GREY) + mini('miss', 100, 92, RED) + path('M220,110 H380', GREY) + mini('meet', 300, 126, GREEN) + dot(300 - 3 * Math.sqrt(80), 110) + dot(300 + 3 * Math.sqrt(80), 110) + same(100, 164, 'Δ < 0', RED) + same(300, 164, 'Δ ≥ 0', GREEN) +
+    path('M88,182 L112,206 M112,182 L88,206', RED, 5) + path('M286,194 L297,206 L316,182', GREEN, 5), 222);
+  var picFormula = card(rect('box', 60, 16, 280, 56, '#dcfce7', GREEN) + same(200, 52, 'Δ ≥ 0', GREEN) + rect('box', 60, 86, 280, 56, '#ffffff', PURPLE) + same(200, 122, 'x₁ + x₂ = −b/a', PURPLE) + rect('box', 60, 156, 280, 56, '#ffffff', BLUE) + same(200, 192, 'x₁ · x₂ = c/a', BLUE), 228);
+  var picQuick = card(same(200, 42, 'a + b + c = 0', GREEN) + same(200, 78, 'x₁ = 1,  x₂ = c/a', INK) + path('M60,102 H340', '#94a3b8', 2) + same(200, 142, 'a − b + c = 0', GREEN) + same(200, 178, 'x₁ = −1,  x₂ = −c/a', INK), 200);
 
-  var FIG_CONNECT = '<svg viewBox="0 0 360 190" width="100%">' +
-    '<rect width="360" height="190" rx="10" fill="' + PAPER + '"/>' +
-    '<rect x="18" y="26" width="142" height="134" rx="8" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="1.8"/>' +
-    '<rect x="200" y="26" width="142" height="134" rx="8" fill="#f0fdf4" stroke="' + GREEN + '" stroke-width="1.8"/>' +
-    '<line x1="164" y1="93" x2="196" y2="93" stroke="' + INK + '" stroke-width="2.5"/>' +
-    '<polygon points="198,93 190,88 190,98" fill="' + INK + '"/>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="89" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="' + BLUE + '">Kiểm tra Δ</text>' +
-    '<text class="en en-swap" x="89" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="' + BLUE + '">Check Δ</text>' +
-    '<text class="vi" x="271" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="' + GREEN + '">Dùng Viète</text>' +
-    '<text class="en en-swap" x="271" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="' + GREEN + '">Apply Vieta</text>' +
-    '</g>' +
-    '<text x="89" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">Δ = b² − 4ac</text>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="89" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="' + RED + '">Δ &lt; 0: Dừng!</text>' +
-    '<text class="en en-swap" x="89" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="' + RED + '">Δ &lt; 0: Stop!</text>' +
-    '</g>' +
-    '<text x="271" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">S = −b/a</text>' +
-    '<text x="271" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="' + INK + '">P = c/a</text>' +
-    '</svg>';
-
-  var FIG_APPLY = '<svg viewBox="0 0 360 195" width="100%">' +
-    '<rect width="360" height="195" rx="10" fill="' + PAPER + '"/>' +
-    '<rect x="46" y="42" width="268" height="104" rx="8" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
-    '<g class="bi-svg">' +
-    '<text class="vi" x="180" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="' + INK + '">Thiết kế sân vườn chữ nhật</text>' +
-    '<text class="en en-swap" x="180" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="' + INK + '">Rectangular garden design</text>' +
-    '<text class="vi" x="180" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="' + GREEN + '">Chu vi = 26 m ⇒ S = 13 m</text>' +
-    '<text class="en en-swap" x="180" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="' + GREEN + '">Perimeter = 26 m ⇒ S = 13 m</text>' +
-    '<text class="vi" x="180" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="' + BLUE + '">Diện tích P = 40 m²</text>' +
-    '<text class="en en-swap" x="180" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="' + BLUE + '">Area P = 40 m²</text>' +
-    '<text class="vi" x="180" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="' + ORANGE + '">Kiểm tra: S² − 4P = 169 − 160 = 9 ≥ 0</text>' +
-    '<text class="en en-swap" x="180" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="' + ORANGE + '">Check: S² − 4P = 169 − 160 = 9 ≥ 0</text>' +
-    '</g></svg>';
+  /* Question pictures */
+  var picSquare = card(rect('sq', 110, 48, 104, 104, '#bfdbfe', BLUE) + rect('part', 214, 48, 62, 104, '#bbf7d0', GREEN) + rect('part', 110, 152, 104, 62, '#bbf7d0', GREEN) + rect('sq', 214, 152, 62, 62, '#bfdbfe', BLUE) +
+    same(162, 36, 'x₁') + same(245, 36, 'x₂') + same(86, 108, 'x₁') + same(86, 191, 'x₂') + same(162, 108, 'x₁²', BLUE) + same(245, 191, 'x₂²', BLUE), 230);
+  /* y = 0.5(x + 2)(x − 3), 40 units for 1 on x, 24 on y */
+  function para() { var d = ''; for (var i = 0; i <= 60; i++) { var x = -3 + i * 7 / 60; d += (i ? ' L' : 'M') + (180 + 40 * x).toFixed(2) + ',' + (110 - 24 * 0.5 * (x + 2) * (x - 3)).toFixed(2); } return '<path class="graph" d="' + d + '" fill="none" stroke="' + PURPLE + '" stroke-width="4"/>'; }
+  var picSides = card(axis(110) + path('M180,206 V16 M174,26 L180,16 L186,26', INK) + para() + dot(100, 110) + dot(300, 110) + same(84, 142, 'x₁', RED, 'end') + same(318, 142, 'x₂', RED, 'start') + same(196, 100, 'O', INK, 'start'), 220);
+  var picFrame = card('<rect x="100" y="16" width="200" height="140" fill="#fde68a" stroke="' + BROWN + '" stroke-width="10"/>' + path('M112,144 L160,84 L190,118 L226,66 L288,144 Z', GREEN, 3) + '<circle cx="262" cy="50" r="14" fill="#fb923c"/>' +
+    lab(110, 196, 'Nẹp 34 dm', 'Trim 34 dm', BROWN) + lab(290, 196, 'Tranh 70 dm²', 'Picture 70 dm²', GREEN), 234);
+  var picTarp = card('<path d="M70,30 Q200,14 330,30 Q342,80 330,132 Q200,146 70,132 Q58,80 70,30 Z" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="3"/>' + rect('label', 150, 56, 100, 50, '#ffffff', INK) + path('M162,72 H238 M162,90 H214', '#94a3b8', 4, ' stroke-dasharray="7 9"') +
+    lab(106, 182, 'Viền 30 m', 'Edge 30 m', RED) + lab(284, 182, 'Vải 54 m²', 'Cloth 54 m²', BLUE), 220);
+  var net = ''; for (var i = 0; i < 9; i++) net += 'M' + (60 + i * 20) + ',44 L' + (100 + i * 20) + ',124 M' + (100 + i * 20) + ',44 L' + (60 + i * 20) + ',124 ';
+  var picNet = card(path(net, GREY, 2) + '<ellipse cx="290" cy="84" rx="22" ry="44" fill="#cbd5e1" stroke="' + INK + '" stroke-width="2.5"/><ellipse cx="290" cy="84" rx="8" ry="16" fill="#f8fafc" stroke="' + INK + '" stroke-width="2.5"/>' +
+    lab(106, 170, '26 m lưới', '26 m of net', INK) + lab(290, 170, 'Cần 45 m²', 'Needs 45 m²', GREEN), 208);
 
   KL.registerLesson({
     id: 'm9-vieta',
-    version: 1,
+    version: 2,
     minutes: 30,
-    summary: q(
-      'Làm sao tính tổng, tích nghiệm hay nhẩm nghiệm phương trình bậc hai mà không cần công thức nghiệm?',
-      'How can you find the sum, product, or mental roots of a quadratic without the quadratic formula?'
-    ),
+    summary: q('Con đọc tổng và tích hai nghiệm ngay từ hệ số, rồi đi ngược lại để tìm hai số khi biết tổng và tích.', 'Read the sum and product of the roots from the coefficients, then go backwards to find two numbers from their sum and product.'),
     terms: [
-      { vi: 'Định lí Viète', en: 'Vieta’s theorem', note: q('Khi Δ ≥ 0, hai nghiệm x₁, x₂ thỏa mãn x₁ + x₂ = −b/a và x₁x₂ = c/a.', 'When Δ ≥ 0, roots satisfy x₁ + x₂ = −b/a and x₁x₂ = c/a.') },
-      { vi: 'Nhẩm nghiệm đặc biệt', en: 'Mental root shortcut', note: q('a + b + c = 0 cho nghiệm 1 và c/a; a − b + c = 0 cho nghiệm −1 và −c/a.', 'a + b + c = 0 gives 1 and c/a; a − b + c = 0 gives −1 and −c/a.') },
-      { vi: 'Tìm hai số biết tổng và tích', en: 'Find two numbers from sum and product', note: q('Hai số có tổng S, tích P là nghiệm của u² − Su + P = 0 (điều kiện S² ≥ 4P).', 'Two numbers with sum S and product P solve u² − Su + P = 0 (requires S² ≥ 4P).') }
+      { vi: 'định lí Viète', en: 'Vieta’s theorem', note: q('Khi Δ ≥ 0, hai nghiệm x₁, x₂ của ax² + bx + c = 0 có x₁ + x₂ = −b/a và x₁x₂ = c/a.', 'When Δ ≥ 0, the roots x₁, x₂ of ax² + bx + c = 0 satisfy x₁ + x₂ = −b/a and x₁x₂ = c/a.') },
+      { vi: 'nhẩm nghiệm', en: 'finding roots mentally', note: q('a + b + c = 0 thì hai nghiệm là 1 và c/a. a − b + c = 0 thì hai nghiệm là −1 và −c/a.', 'If a + b + c = 0, the roots are 1 and c/a. If a − b + c = 0, they are −1 and −c/a.') },
+      { vi: 'tìm hai số biết tổng và tích', en: 'two numbers from their sum and product', note: q('Hai số có tổng S, tích P là hai nghiệm của u² − Su + P = 0, khi S² − 4P ≥ 0.', 'Two numbers with sum S and product P are the roots of u² − Su + P = 0, when S² − 4P ≥ 0.') }
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-17', title: { vi: 'Định lí Viète', en: 'Vieta theorem' }, url: 'https://www.youtube.com/watch?v=jEjGpah-D9M' },
@@ -127,232 +84,224 @@
     ],
     steps: {
       hook: {
-        scenario: q('Bác An muốn rào một mảnh đất hình chữ nhật có nửa chu vi 10 m và diện tích 24 m².', 'Mr. An wants to fence a rectangular plot with half-perimeter 10 m and area 24 m².'),
-        figure: { svg: FIG_HOOK, alt: q('Mảnh đất chữ nhật nửa chu vi 10 m, diện tích 24 m²', 'Rectangular plot with half-perimeter 10 m and area 24 m²') },
-        text: q('Chiều dài và chiều rộng là hai số có tổng bằng 10 và tích bằng 24.', 'The length and width are two numbers whose sum is 10 and product is 24.'),
-        prompt: q('Cặp kích thước nào thỏa mãn đồng thời tổng bằng 10 và tích bằng 24?', 'Which pair of dimensions has sum 10 and product 24?'),
+        scenario: q('Tấm kính cửa sổ hình chữ nhật nhà Nam bị vỡ. Tờ hoá đơn cũ chỉ ghi chu vi 40 dm và diện tích 96 dm², không ghi chiều dài hay chiều rộng.', 'A rectangular window pane at Nam’s house is broken. The old bill gives only a perimeter of 40 dm and an area of 96 dm², not the length or the width.'),
+        figure: { svg: picHook, alt: q('Tấm kính chữ nhật bị nứt và tờ hoá đơn ghi chu vi 40 dm, diện tích 96 dm². Hình không theo tỉ lệ.', 'A cracked rectangular pane and a bill: perimeter 40 dm, area 96 dm². Not to scale.') },
+        prompt: q('Chỉ với tờ hoá đơn này, thợ có cắt lại đúng tấm kính được không?', 'With only this bill, can the glazier cut the right pane again?'),
         options: [
-          { text: q('6 m và 4 m.', '6 m and 4 m.') },
-          { text: q('8 m và 3 m vì tích của chúng bằng 24 m².', '8 m and 3 m since their product is 24 m².') },
-          { text: q('7 m và 3 m vì tổng của chúng bằng 10 m.', '7 m and 3 m since their sum is 10 m.') }
+          { text: q('Được, chỉ có một cỡ kính như vậy', 'Yes, only one size fits the bill') },
+          { text: q('Không, còn nhiều cỡ khác cũng hợp', 'No, many other sizes fit it too') },
+          { text: q('Không, phải biết thêm một cạnh nữa', 'No, one side must be known as well') }
         ],
         answer: 0,
-        reveal: q('Đúng rồi! 6 + 4 = 10 và 6 · 4 = 24 — chính là hai nghiệm của phương trình u² − 10u + 24 = 0 theo định lí Viète.', 'Right! 6 + 4 = 10 and 6 · 4 = 24 — the exact roots of u² − 10u + 24 = 0 via Vieta’s theorem.')
+        reveal: q('Nửa chu vi là 20 dm. Hai số có tổng 20 và tích 96 chỉ có thể là 12 và 8. Vậy biết tổng và tích là tìm lại được hai số. Hai nghiệm của phương trình bậc hai cũng có tổng và tích, con đọc được ngay từ hệ số.', 'Half the perimeter is 20 dm. Two numbers with sum 20 and product 96 can only be 12 and 8. So a sum and a product give the numbers back. The two roots of a quadratic also have a sum and a product, and you can read them from the coefficients.')
       },
       explore: {
-        intro: q('Kéo thanh trượt S (tổng) và P (tích) để xem khi nào tồn tại hai số thỏa mãn điều kiện S² − 4P ≥ 0.', 'Adjust sum S and product P to see when two real numbers exist under S² − 4P ≥ 0.'),
+        intro: q('Mỗi câu nói về hai số có tổng S và tích P. Con đoán trước, hình hiện sau, và mỗi câu chỉ tính lần đoán đầu tiên. Đoán sai thì câu đó để lại, làm đúng một câu mới là nó mở ra.', 'Each question is about two numbers with sum S and product P. Guess first, then the picture appears, and only the first guess counts. A missed question waits until you get a new one right.'),
         widget: 'm9-vieta/two-numbers',
         tasks: [
-          { id: 'find-no-solution', auto: true, text: q('Chọn một cặp S, P sao cho S² − 4P < 0 để thấy trường hợp không tồn tại hai số.', 'Pick S and P with S² − 4P < 0 to observe when no real pair exists.') },
-          { id: 'find-double', auto: true, text: q('Chọn S = 6, P = 9 (hoặc cặp có S² = 4P) để nhận hai số bằng nhau.', 'Choose S = 6, P = 9 (or any S² = 4P) to get two equal numbers.') },
-          { id: 'find-pair', auto: true, text: q('Thử một cặp S, P khác có Δ > 0 để đọc hai nghiệm u₁, u₂.', 'Try another pair with Δ > 0 to read the two roots u₁, u₂.') }
+          { id: 'find-no-solution', auto: true, text: q('Mở Tìm hai số. Chọn đúng ngay lần đầu ở 3 câu khác nhau.', 'Open Find the pair. Choose right the first time in 3 different questions.') },
+          { id: 'find-double', auto: true, text: q('Mở Hai số bằng nhau. Chọn đúng ngay lần đầu ở 3 câu khác nhau.', 'Open Equal numbers. Choose right the first time in 3 different questions.') },
+          { id: 'find-pair', auto: true, text: q('Mở Có hay không. Đoán đúng ngay lần đầu ở 4 câu khác nhau.', 'Open Yes or no. Guess right the first time in 4 different questions.') }
         ]
       },
       why: {
         blocks: [
           {
             type: 'chain',
-            title: q('Ba ứng dụng cốt lõi của định lí Viète', 'Three core uses of Vieta’s theorem'),
+            title: q('Vì sao tổng và tích nằm sẵn trong hệ số?', 'Why do the coefficients hold the sum and product?'),
             items: [
-              { svg: FIG_CHAIN_1, alt: q('Công thức tổng và tích nghiệm kèm điều kiện Δ ≥ 0', 'Sum and product formulas with Δ ≥ 0 check'), text: q('Khi Δ ≥ 0, hai nghiệm thỏa mãn x₁+x₂ = −b/a và x₁x₂ = c/a.', 'When Δ ≥ 0, the roots satisfy x₁+x₂ = −b/a and x₁x₂ = c/a.') },
-              { svg: FIG_CHAIN_2, alt: q('Hai quy tắc nhẩm nghiệm nhanh theo tổng hệ số', 'Two mental root rules from coefficients'), text: q('Nếu a+b+c=0 thì nghiệm 1 và c/a; nếu a−b+c=0 thì nghiệm −1 và −c/a.', 'If a+b+c=0 roots are 1 and c/a; if a−b+c=0 roots are −1 and −c/a.') },
-              { svg: FIG_CHAIN_3, alt: q('Tìm hai số biết tổng S và tích P qua u² - Su + P = 0', 'Finding two numbers from S and P via u² - Su + P = 0'), text: q('Hai số có tổng S, tích P là nghiệm u² − Su + P = 0, chỉ tồn tại khi S² ≥ 4P.', 'Two numbers with sum S and product P solve u² − Su + P = 0 iff S² ≥ 4P.') }
+              { svg: picLine, alt: q('Trục số: từ 2,25 đi 1,75 sang hai bên thì tới hai nghiệm 0,5 và 4.', 'A number line: from 2.25, a step of 1.75 each way reaches the roots 0.5 and 4.'), text: q('Khi Δ ≥ 0, hai nghiệm nằm hai bên số −b/(2a) và cách nó một đoạn như nhau.', 'When Δ ≥ 0, the two roots lie on either side of −b/(2a), at the same distance from it.') },
+              { svg: picSum, alt: q('Thanh x₁ nối với thanh x₂ dài đúng bằng hai thanh −b/(2a) nối nhau.', 'Bars x₁ and x₂ end to end are as long as two bars of −b/(2a).'), text: q('Một nghiệm hụt bao nhiêu thì nghiệm kia dư bấy nhiêu. Cộng lại được hai lần −b/(2a), tức là −b/a.', 'One root falls short by what the other has extra. Together they make twice −b/(2a), which is −b/a.') },
+              { svg: picProduct, alt: q('Nhân a, x₁ và x₂ trong a(x − x₁)(x − x₂) thì được c.', 'Multiplying a, x₁ and x₂ in a(x − x₁)(x − x₂) gives c.'), text: q('Vế trái bằng a(x − x₁)(x − x₂). Nhân ra, phần không có x là a · x₁ · x₂, đúng bằng c.', 'The left side equals a(x − x₁)(x − x₂). Multiplied out, the part without x is a · x₁ · x₂, which is c.') },
+              { svg: picCheck, alt: q('Hình chữ nhật 0,5 nhân 4 cắt ghép thành hai ô vuông đơn vị.', 'A 0.5 by 4 rectangle rearranged into two unit squares.'), text: q('Thử với 2x² − 9x + 4 = 0, nghiệm là 0,5 và 4. Tổng 9/2, tích 4/2, khớp với hệ số.', 'Test 2x² − 9x + 4 = 0, roots 0.5 and 4. Sum 9/2, product 4/2, matching the coefficients.') }
             ]
           },
-          {
-            type: 'callout',
-            kind: 'warning',
-            text: q('Luôn kiểm tra Δ ≥ 0 trước khi viết x₁ + x₂ = −b/a! Ví dụ x² + x + 5 = 0 có Δ = 1 − 20 = −19 < 0 (vô nghiệm), nên không được dùng Viète.', 'Always check Δ ≥ 0 before writing x₁ + x₂ = −b/a! For x² + x + 5 = 0, Δ = −19 < 0 (no real roots), so Vieta does not apply.')
-          },
-          {
-            type: 'callout',
-            kind: 'myth',
-            text: q('Cẩn thận dấu trừ ở tổng nghiệm: x₁ + x₂ = −b/a (chứ không phải b/a). Ví dụ với 2x² − 7x + 3 = 0, b = −7 nên x₁ + x₂ = −(−7)/2 = 7/2.', 'Watch the minus sign in the sum: x₁ + x₂ = −b/a (not b/a). In 2x² − 7x + 3 = 0, b = −7 gives x₁ + x₂ = 7/2.')
-          },
+          { type: 'callout', kind: 'warning', text: q('Tính Δ trước đã. Với x² + x + 5 = 0 thì Δ = 1 − 20 = −19. Lúc này −b/a không phải là tổng của nghiệm nào hết.', 'Work out Δ first. For x² + x + 5 = 0, Δ = 1 − 20 = −19. Here −b/a is not the sum of any roots.') },
+          { type: 'callout', kind: 'myth', text: q('**Tổng hai nghiệm là b/a.** Sai dấu. x² − 7x + 10 = 0 có nghiệm 2 và 5, tổng là 7 trong khi b = −7.', '**The sum of the roots is b/a.** Wrong sign. x² − 7x + 10 = 0 has roots 2 and 5. Their sum is 7, while b = −7.') },
           {
             type: 'check',
             question: {
-              id: 'm9vt-chk-1',
-              type: 'mcq',
-              kind: 'predict',
-              prompt: q('Phương trình 2x² − 5x + 2 = 0 có Δ = 9 > 0. Tổng và tích hai nghiệm lần lượt là bao nhiêu?', 'Equation 2x² − 5x + 2 = 0 has Δ = 9 > 0. What are the sum and product of its roots?'),
+              id: 'm9vt-chk-1', type: 'mcq', kind: 'predict',
+              prompt: q('Phương trình 3x² − 8x − 3 = 0 có hai nghiệm phân biệt. Không giải, con đoán xem tổng và tích hai nghiệm bằng bao nhiêu?', 'The equation 3x² − 8x − 3 = 0 has two distinct roots. Without solving it, what are their sum and product?'),
               options: [
-                { text: q('Tổng bằng −5/2 và tích bằng 1 vì giữ nguyên dấu của b.', 'Sum −5/2 and product 1 by keeping the sign of b.'), feedback: q('Quên dấu trừ trong −b/a: ở đây b = −5 nên −b/a = 5/2.', 'Forgot the minus in −b/a: since b = −5, −b/a = 5/2.') },
-                { text: q('Tổng bằng 5/2 và tích bằng 1.', 'Sum 5/2 and product 1.'), correct: true, feedback: q('Chính xác! x₁ + x₂ = −(−5)/2 = 5/2 và x₁x₂ = 2/2 = 1.', 'Correct! x₁ + x₂ = 5/2 and x₁x₂ = 2/2 = 1.') },
-                { text: q('Tổng bằng 5 và tích bằng 2 vì quên chia cho hệ số a = 2.', 'Sum 5 and product 2 by forgetting to divide by a = 2.'), feedback: q('Cả tổng và tích đều phải chia cho a = 2.', 'Both sum and product must be divided by a = 2.') },
-                { text: q('Tổng bằng 1 và tích bằng 5/2 do đảo ngược hai công thức.', 'Sum 1 and product 5/2 by swapping the formulas.'), feedback: q('Tổng là −b/a = 5/2, còn tích mới là c/a = 1.', 'Sum is −b/a = 5/2 and product is c/a = 1.') }
+                { text: q('Tổng −8/3, tích −1', 'Sum −8/3, product −1'), feedback: q('Ở đây b đã là −8 rồi. Vậy −b là số nào?', 'Here b is already −8. So what is −b?') },
+                { text: q('Tổng 8/3, tích −1', 'Sum 8/3, product −1'), correct: true, feedback: q('Cả hai đều chia cho a = 3.', 'Both are divided by a = 3.') },
+                { text: q('Tổng 8, tích −3', 'Sum 8, product −3'), feedback: q('Cách đọc này chỉ đúng khi a = 1. Con nhìn lại số đứng trước x².', 'That reading works only when a = 1. Look at the number in front of x².') },
+                { text: q('Tổng 8/3, tích 1', 'Sum 8/3, product 1'), feedback: q('Con xem lại dấu đứng trước số hạng cuối.', 'Look again at the sign in front of the last term.') }
               ],
-              explain: q('Với a = 2, b = −5, c = 2 và Δ = 9 > 0: x₁ + x₂ = −(−5)/2 = 5/2; x₁x₂ = 2/2 = 1.', 'With a = 2, b = −5, c = 2 and Δ = 9 > 0: sum = 5/2, product = 1.')
+              explain: q('Tổng là −(−8)/3 = 8/3, tích là −3/3 = −1. Hai nghiệm là 3 và −1/3, cộng và nhân lại thấy khớp.', 'The sum is −(−8)/3 = 8/3 and the product is −3/3 = −1. The roots are 3 and −1/3, and they fit.')
             }
           },
           {
+            type: 'chain',
+            title: q('Nhẩm nghiệm bằng cách cộng hệ số', 'Find roots by adding coefficients'),
+            items: [
+              { svg: picOne, alt: q('Từ 0 bước +2, rồi −5, rồi +3 thì về lại 0.', 'From 0, jumps of +2, −5 and +3 lead back to 0.'), text: q('Thay x = 1 thì vế trái chỉ còn a + b + c. Tổng này bằng 0 thì 1 là một nghiệm.', 'Put x = 1 and the left side becomes a + b + c. If this is 0, then 1 is a root.') },
+              { svg: picOther, alt: q('Trục số có hai nghiệm 1 và 3/2.', 'A number line with the roots 1 and 3/2.'), text: q('Tích hai nghiệm là c/a mà một nghiệm đã là 1, nên nghiệm kia là c/a. Ở đây là 3/2.', 'The product of the roots is c/a and one root is 1, so the other is c/a. Here it is 3/2.') },
+              { svg: picMinus, alt: q('Phương trình 5x² + 7x + 2 = 0 có 5 − 7 + 2 = 0, hai nghiệm −1 và −2/5.', 'The equation 5x² + 7x + 2 = 0 has 5 − 7 + 2 = 0 and roots −1 and −2/5.'), text: q('Thay x = −1 thì còn a − b + c. Tổng này bằng 0 thì hai nghiệm là −1 và −c/a.', 'Put x = −1 and a − b + c is left. If this is 0, the roots are −1 and −c/a.') }
+            ]
+          },
+          {
+            type: 'chain',
+            title: q('Đi ngược từ tổng và tích về hai số', 'Back from sum and product to the numbers'),
+            items: [
+              { svg: picRect, alt: q('Hình chữ nhật có hai cạnh u và S − u, diện tích P.', 'A rectangle with sides u and S − u and area P.'), text: q('Hai số là u và S − u. Vì u(S − u) = P nên u² − Su + P = 0.', 'The numbers are u and S − u. Since u(S − u) = P, we get u² − Su + P = 0.') },
+              { svg: picGlass, alt: q('Tấm kính 12 dm × 8 dm, diện tích 96 dm².', 'A 12 dm by 8 dm pane with area 96 dm².'), text: q('Tấm kính có S = 20, P = 96. Phương trình u² − 20u + 96 = 0 cho hai nghiệm 12 và 8.', 'The pane has S = 20 and P = 96. The equation u² − 20u + 96 = 0 has roots 12 and 8.') },
+              { svg: picMax, alt: q('Ba hình chữ nhật có dài cộng rộng bằng 20, diện tích 100, 96 và 64. Hình vuông lớn nhất.', 'Three rectangles with length plus width 20 and areas 100, 96 and 64. The square is the largest.'), text: q('Tổng 20 thì tích lớn nhất là 100, lúc hai số bằng nhau. Vượt 100 thì S² − 4P âm, không có hai số.', 'With sum 20 the largest product is 100, from equal numbers. Above 100, S² − 4P is negative, so no numbers exist.') }
+            ]
+          },
+          { type: 'callout', kind: 'myth', text: q('**Không nhẩm ra số đẹp là không có hai số.** Sai. Tổng 2, tích −1 vẫn có 1 + √2 và 1 − √2. Con xét S² − 4P.', '**No neat numbers means no numbers.** Wrong. Sum 2 and product −1 give 1 + √2 and 1 − √2. Check S² − 4P.') },
+          {
             type: 'check',
             question: {
-              id: 'm9vt-chk-2',
-              type: 'mcq',
-              kind: 'predict',
-              prompt: q('Có tồn tại hai số thực có tổng S = 4 và tích P = 5 hay không?', 'Do two real numbers exist with sum S = 4 and product P = 5?'),
+              id: 'm9vt-chk-2', type: 'mcq', kind: 'predict',
+              prompt: q('Mỗi bạn nghĩ ra hai số thực rồi ghi tổng S và tích P của chúng lên bảng. Bạn nào chắc chắn đã ghi nhầm?', 'Each friend thinks of two real numbers and writes their sum S and product P on the board. Who must have made a mistake?'),
               options: [
-                { text: q('Có, đó là hai số 2 và 2 vì tổng của chúng bằng 4.', 'Yes, 2 and 2 since their sum is 4.'), feedback: q('2 · 2 = 4 ≠ 5; tích lớn nhất khi tổng bằng 4 chỉ là 4.', '2 · 2 = 4 ≠ 5; the maximum product for sum 4 is 4.') },
-                { text: q('Không, vì S² − 4P = 16 − 20 = −4 < 0.', 'No, because S² − 4P = 16 − 20 = −4 < 0.'), correct: true, feedback: q('Chuẩn xác! Điều kiện tồn tại là S² ≥ 4P; ở đây 16 < 20 nên không có hai số thực nào.', 'Exact! Existence requires S² ≥ 4P; here 16 < 20 so no real pair exists.') },
-                { text: q('Có, vì phương trình u² − 4u + 5 = 0 luôn có hai nghiệm trái dấu.', 'Yes, because u² − 4u + 5 = 0 always has two opposite-sign roots.'), feedback: q('P = 5 > 0 không tạo hai nghiệm trái dấu, mà Δ = −4 < 0 nên vô nghiệm.', 'P = 5 > 0 does not give opposite signs; Δ = −4 < 0 means no real roots.') },
-                { text: q('Có, đó là 5 và −1 vì tổng bằng 4.', 'Yes, 5 and −1 since their sum is 4.'), feedback: q('Tích của 5 và −1 là −5, không phải +5.', 'The product of 5 and −1 is −5, not +5.') }
+                { text: q('An: S = 2, P = −15', 'An: S = 2, P = −15'), feedback: q('Tích âm chỉ cho biết hai số trái dấu. Con thử 5 và −3 xem.', 'A negative product only means different signs. Try 5 and −3.') },
+                { text: q('Bình: S = 6, P = 10', 'Binh: S = 6, P = 10'), correct: true, feedback: q('6² nhỏ hơn 4 · 10 nên không có hai số nào.', '6² is less than 4 · 10, so no two numbers work.') },
+                { text: q('Chi: S = −9, P = 20', 'Chi: S = −9, P = 20'), feedback: q('Hai số cùng âm thì tổng âm mà tích vẫn dương. Con thử −4 và −5.', 'Two negative numbers have a negative sum and a positive product. Try −4 and −5.') },
+                { text: q('Dũng: S = 10, P = 25', 'Dung: S = 10, P = 25'), feedback: q('S² − 4P ở đây bằng 0. Đề có bắt hai số phải khác nhau không?', 'Here S² − 4P is 0. Must the two numbers be different?') }
               ],
-              explain: q('Kiểm tra S² − 4P = 4² − 4 · 5 = −4 < 0 nên không tồn tại hai số thực thỏa mãn.', 'Since S² − 4P = 16 − 20 = −4 < 0, no two real numbers satisfy this.')
+              explain: q('Với Bình, S² − 4P = 36 − 40 = −4 < 0. Tổng là 6 thì tích lớn nhất chỉ là 3 · 3 = 9, không thể là 10.', 'For Binh, S² − 4P = 36 − 40 = −4 < 0. With sum 6, the largest product is 3 · 3 = 9, so 10 is impossible.')
             }
           }
         ]
       },
       summary: {
-        figure: { svg: FIG_CHAIN_1, alt: q('Tóm tắt định lí Viète và điều kiện Δ ≥ 0', 'Summary of Vieta’s theorem and Δ ≥ 0') },
+        figure: { svg: picFormula, alt: q('Khi Δ không âm: tổng hai nghiệm là −b/a, tích hai nghiệm là c/a.', 'When Δ is not negative: the sum of the roots is −b/a and the product is c/a.') },
         keyPoints: [
-          { svg: FIG_CHAIN_1, alt: q('Tổng và tích nghiệm', 'Sum and product of roots'), text: q('Khi Δ ≥ 0: x₁ + x₂ = −b/a và x₁x₂ = c/a.', 'When Δ ≥ 0: x₁ + x₂ = −b/a and x₁x₂ = c/a.') },
-          { svg: FIG_CHAIN_2, alt: q('Nhẩm nghiệm đặc biệt', 'Mental roots'), text: q('a+b+c=0 ⇒ x₁=1, x₂=c/a; a−b+c=0 ⇒ x₁=−1, x₂=−c/a.', 'a+b+c=0 ⇒ 1, c/a; a−b+c=0 ⇒ −1, −c/a.') },
-          { svg: FIG_CHAIN_3, alt: q('Tìm hai số biết S và P', 'Find two numbers'), text: q('Tổng S, tích P ⇒ giải u²−Su+P=0 khi S² ≥ 4P.', 'Sum S, product P ⇒ solve u²−Su+P=0 if S² ≥ 4P.') },
-          { svg: FIG_CONNECT, alt: q('Kiểm tra Δ trước', 'Check Δ first'), text: q('Luôn kiểm tra Δ ≥ 0 trước khi áp dụng định lí Viète.', 'Always verify Δ ≥ 0 before applying Vieta’s theorem.') }
+          { svg: picGate, alt: q('Parabol không gặp trục có dấu nhân, parabol cắt trục có dấu kiểm.', 'A parabola missing the axis has a cross; one meeting it has a tick.'), text: q('Tính Δ trước. Δ ≥ 0 mới dùng định lí Viète.', 'Work out Δ first. Use Vieta’s theorem only when Δ ≥ 0.') },
+          { svg: picSum, alt: q('Tổng hai nghiệm bằng −b/a', 'The sum of the roots is −b/a'), text: q('Hai nghiệm có tổng −b/a và tích c/a.', 'The roots have sum −b/a and product c/a.') },
+          { svg: picQuick, alt: q('Hai quy tắc nhẩm nghiệm', 'The two rules for finding roots mentally'), text: q('Cộng thử hệ số để nhẩm nghiệm 1 hoặc −1.', 'Add the coefficients to spot a root 1 or −1.') },
+          { svg: picRect, alt: q('Hình chữ nhật cạnh u và S − u, diện tích P', 'A rectangle with sides u and S − u and area P'), text: q('Biết tổng S, tích P thì giải u² − Su + P = 0.', 'Given sum S, product P, solve u² − Su + P = 0.') }
         ],
         links: [
-          { lesson: 'm9-quadratic', note: q('Biệt thức Δ trong bài Phương trình bậc hai quyết định điều kiện áp dụng định lí Viète.', 'The discriminant Δ from Quadratic Equations determines when Vieta applies.') }
+          { lesson: 'm9-quadratic', note: q('Ở bài Phương trình bậc hai, con dùng Δ để đếm nghiệm. Ở đây Δ cho biết có được dùng định lí Viète hay không.', 'In Quadratic equations you used Δ to count roots. Here Δ tells you whether Vieta’s theorem may be used.') }
         ]
       },
       practice: {
         questions: [
           {
-            id: 'm9vt-p1',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: q('Nhẩm nghiệm của phương trình 3x² − 7x + 4 = 0 bằng quy tắc hệ số:', 'Find the roots of 3x² − 7x + 4 = 0 mentally using the coefficient rule:'),
+            id: 'm9vt-p1', type: 'mcq', kind: 'compute',
+            prompt: q('Con nhẩm xem hai nghiệm của phương trình 4x² + 5x − 9 = 0 là bao nhiêu?', 'Work out in your head: what are the two roots of 4x² + 5x − 9 = 0?'),
             options: [
-              { text: q('x₁ = −1 và x₂ = −4/3 vì a − b + c = 0.', 'x₁ = −1 and x₂ = −4/3 because a − b + c = 0.'), feedback: q('Kiểm tra lại: a + b + c = 3 + (−7) + 4 = 0, không phải a − b + c.', 'Recheck: a + b + c = 3 − 7 + 4 = 0, not a − b + c.') },
-              { text: q('x₁ = 1 và x₂ = 4/3.', 'x₁ = 1 and x₂ = 4/3.'), correct: true, feedback: q('Nhanh và chuẩn! Vì a + b + c = 3 − 7 + 4 = 0 nên x₁ = 1, x₂ = c/a = 4/3.', 'Fast and accurate! Since a + b + c = 0, x₁ = 1 and x₂ = c/a = 4/3.') },
-              { text: q('x₁ = 1 và x₂ = −4/3 vì đổi dấu hệ số c.', 'x₁ = 1 and x₂ = −4/3 by flipping sign of c.'), feedback: q('Khi a + b + c = 0 thì nghiệm thứ hai là c/a = 4/3 (dương).', 'When a + b + c = 0, the second root is +c/a = 4/3.') },
-              { text: q('x₁ = 1 và x₂ = 3/4 do lấy nhầm tỉ số a/c.', 'x₁ = 1 and x₂ = 3/4 by taking a/c.'), feedback: q('Nghiệm thứ hai là c/a = 4/3, không phải a/c.', 'The second root is c/a = 4/3, not a/c.') }
+              { text: q('−1 và 9/4', '−1 and 9/4'), feedback: q('Con tính cả 4 + 5 − 9 lẫn 4 − 5 − 9, xem tổng nào bằng 0.', 'Work out both 4 + 5 − 9 and 4 − 5 − 9. Which one is 0?') },
+              { text: q('1 và −9/4', '1 and −9/4'), correct: true, feedback: q('4 + 5 − 9 = 0, còn tích hai nghiệm là −9/4.', '4 + 5 − 9 = 0, and the product of the roots is −9/4.') },
+              { text: q('1 và 9/4', '1 and 9/4'), feedback: q('Con nhân hai số này rồi so với c/a, để ý cả dấu.', 'Multiply these two and compare with c/a, sign included.') },
+              { text: q('1 và −4/9', '1 and −4/9'), feedback: q('Tích hai nghiệm lấy số nào chia cho số nào?', 'For the product of the roots, which number is divided by which?') }
             ],
-            explain: q('Ta có a + b + c = 3 + (−7) + 4 = 0 nên phương trình có hai nghiệm x₁ = 1 và x₂ = c/a = 4/3.', 'Since a + b + c = 3 − 7 + 4 = 0, the roots are x₁ = 1 and x₂ = c/a = 4/3.')
+            explain: q('a + b + c = 4 + 5 − 9 = 0 nên một nghiệm là 1. Nghiệm kia là c/a = −9/4.', 'a + b + c = 4 + 5 − 9 = 0, so one root is 1. The other is c/a = −9/4.')
           },
           {
-            id: 'm9vt-p2',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: q('Bạn Hùng viết: "Phương trình x² + 2x + 5 = 0 có tổng hai nghiệm x₁ + x₂ = −2 và tích x₁x₂ = 5." Hùng sai ở đâu?', 'Hung wrote: "x² + 2x + 5 = 0 has root sum −2 and product 5." Where is Hung wrong?'),
+            id: 'm9vt-p2', type: 'mcq', kind: 'find-error',
+            prompt: q('Minh viết: “2x² − 4x + 5 = 0 có tổng hai nghiệm là 2, tích là 5/2, nên cả hai nghiệm đều dương.” Minh sai ở đâu?', 'Minh writes: “2x² − 4x + 5 = 0 has root sum 2 and product 5/2, so both roots are positive.” Where is the mistake?'),
             options: [
-              { text: q('Hùng tính sai dấu tổng nghiệm, phải là +2 mới đúng.', 'Hung got the sign of the sum wrong; it should be +2.'), feedback: q('Công thức −b/a cho −2 là đúng công thức, nhưng lỗi nằm ở điều kiện tồn tại nghiệm.', '−b/a = −2 matches the formula, but the error is forgetting the existence check.') },
-              { text: q('Phương trình vô nghiệm (Δ = −16 < 0) nên không áp dụng được Viète.', 'The equation has no real roots (Δ = −16 < 0), so Vieta cannot be applied.'), correct: true, feedback: q('Phát hiện xuất sắc! Δ = 2² − 4·1·5 = −16 < 0 nên không có x₁, x₂ thực để tính tổng tích.', 'Great catch! Δ = 4 − 20 = −16 < 0, so no real roots exist.') },
-              { text: q('Hùng quên chia cả hai vế cho hệ số a để rút gọn.', 'Hung forgot to divide both formulas by a.'), feedback: q('Ở đây a = 1 nên chia cho a không làm thay đổi kết quả.', 'Here a = 1, so dividing by a changes nothing.') },
-              { text: q('Hùng nhầm hệ số c = 5 với hệ số b = 2.', 'Hung swapped c = 5 with b = 2.'), feedback: q('Hùng xác định đúng a = 1, b = 2, c = 5 nhưng bỏ qua bước kiểm tra Δ.', 'Hung read a, b, c correctly but skipped checking Δ.') }
+              { text: q('Tổng hai nghiệm phải là −2, vì b = −4', 'The sum must be −2, because b = −4'), feedback: q('Con tính −b/a với b = −4 và a = 2 rồi so với số Minh viết.', 'Work out −b/a with b = −4 and a = 2, then compare with what Minh wrote.') },
+              { text: q('Phương trình này làm gì có hai nghiệm', 'This equation has no roots to talk about'), correct: true, feedback: q('Δ = 16 − 40 = −24 < 0.', 'Δ = 16 − 40 = −24 < 0.') },
+              { text: q('Tích hai nghiệm phải là 5, vì c = 5', 'The product must be 5, because c = 5'), feedback: q('Tích là c/a. Con nhìn lại số a.', 'The product is c/a. Look at a again.') },
+              { text: q('Tích dương thì hai nghiệm phải trái dấu', 'A positive product means opposite signs'), feedback: q('Con nhân thử hai số trái dấu xem tích dương hay âm.', 'Multiply two numbers with opposite signs. Is the product positive?') }
             ],
-            explain: q('Trước khi dùng Viète phải kiểm tra Δ = b² − 4ac ≥ 0. Với x² + 2x + 5 = 0, Δ = −16 < 0 nên phương trình vô nghiệm.', 'Always check Δ ≥ 0 first. Here Δ = −16 < 0 so there are no real roots.')
+            explain: q('Δ = (−4)² − 4 · 2 · 5 = −24 < 0 nên phương trình vô nghiệm. Các số 2 và 5/2 đúng công thức nhưng không phải tổng hay tích của nghiệm nào.', 'Δ = (−4)² − 4 · 2 · 5 = −24 < 0, so there are no real roots. The numbers 2 and 5/2 follow the formulas but belong to no roots.')
           },
           {
-            id: 'm9vt-p3',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: q('Biết x₁, x₂ là hai nghiệm của x² − 6x + 5 = 0. Giá trị của biểu thức x₁² + x₂² là bao nhiêu?', 'Let x₁, x₂ be the roots of x² − 6x + 5 = 0. What is x₁² + x₂²?'),
+            id: 'm9vt-p3', type: 'mcq', kind: 'compute',
+            figure: { svg: picSquare, alt: q('Hình vuông cạnh x₁ + x₂ chia thành x₁², x₂² và hai hình chữ nhật xanh lá. Hình minh hoạ, không theo tỉ lệ.', 'A square of side x₁ + x₂ split into x₁², x₂² and two green rectangles. A sketch, not to scale.') },
+            prompt: q('Phương trình x² − 6x + 4 = 0 có hai nghiệm x₁, x₂ đều dương. Không cần giải, con tính x₁² + x₂² được bao nhiêu?', 'The equation x² − 6x + 4 = 0 has two positive roots x₁, x₂. Without solving it, what is x₁² + x₂²?'),
             options: [
-              { text: q('36 vì lấy bình phương của tổng x₁ + x₂ = 6.', '36 by squaring the sum x₁ + x₂ = 6.'), feedback: q('(x₁ + x₂)² = x₁² + 2x₁x₂ + x₂², còn phải trừ đi 2x₁x₂.', '(x₁ + x₂)² includes +2x₁x₂, so subtract 2x₁x₂.') },
-              { text: q('26.', '26.'), correct: true, feedback: q('Chính xác! x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 6² − 2·5 = 36 − 10 = 26.', 'Right! x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 36 − 10 = 26.') },
-              { text: q('46 vì cộng thêm 2x₁x₂ thay vì trừ đi.', '46 by adding 2x₁x₂ instead of subtracting.'), feedback: q('Cần trừ 2x₁x₂: 36 − 10 = 26.', 'Subtract 2x₁x₂: 36 − 10 = 26.') },
-              { text: q('31 vì chỉ trừ một lần tích x₁x₂ = 5.', '31 by subtracting x₁x₂ only once.'), feedback: q('Hằng đẳng thức có hệ số 2 trước x₁x₂ nên phải trừ 2·5 = 10.', 'The identity has 2x₁x₂, so subtract 2·5 = 10.') }
+              { text: q('36', '36'), feedback: q('Đó là diện tích cả hình vuông lớn. Con chỉ cần hai ô màu xanh dương.', 'That is the whole big square. You only need the two blue squares.') },
+              { text: q('28', '28'), correct: true, feedback: q('Lấy cả hình vuông bớt đi hai hình chữ nhật.', 'Take the whole square and remove both rectangles.') },
+              { text: q('44', '44'), feedback: q('Hai hình chữ nhật nằm trong hình vuông lớn. Vậy phải cộng thêm hay bớt đi?', 'The rectangles are inside the big square. Should you add them or remove them?') },
+              { text: q('32', '32'), feedback: q('Con đếm lại xem có mấy hình chữ nhật diện tích x₁ · x₂.', 'Count again: how many rectangles have area x₁ · x₂?') }
             ],
-            explain: q('Ta có Δ = 16 > 0, x₁ + x₂ = 6, x₁x₂ = 5. Do đó x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 36 − 10 = 26.', 'Δ = 16 > 0, S = 6, P = 5, so x₁² + x₂² = S² − 2P = 36 − 10 = 26.')
+            explain: q('Δ = 36 − 16 = 20 > 0, tổng là 6, tích là 4. Do đó x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 36 − 8 = 28.', 'Δ = 36 − 16 = 20 > 0, the sum is 6 and the product is 4. So x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 36 − 8 = 28.')
           },
           {
-            id: 'm9vt-p4',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: q('Nếu giữ nguyên tổng S = 8 và tăng dần tích P lên, giá trị lớn nhất của P để vẫn tồn tại hai số thực là bao nhiêu?', 'Keeping sum S = 8 fixed and increasing product P, what is the largest P for which two real numbers still exist?'),
+            id: 'm9vt-p4', type: 'mcq', kind: 'what-if',
+            prompt: q('Hai số 3 và 7 có tổng 10, tích 21. Nếu tích vẫn là 21 nhưng tổng đổi thành −10 thì hai số mới là gì?', 'The numbers 3 and 7 have sum 10 and product 21. If the product stays 21 but the sum becomes −10, what are the new numbers?'),
             options: [
-              { text: q('P = 16.', 'P = 16.'), correct: true, feedback: q('Chuẩn xác! S² − 4P ≥ 0 ⇔ 64 − 4P ≥ 0 ⇔ P ≤ 16 (khi đó hai số là 4 và 4).', 'Exact! S² − 4P ≥ 0 ⇒ 64 ≥ 4P ⇒ P ≤ 16 (both numbers equal 4).') },
-              { text: q('P = 64 vì lấy bình phương của tổng S = 8.', 'P = 64 by squaring sum S = 8.'), feedback: q('Điều kiện là 4P ≤ S², tức P ≤ S²/4 = 16.', 'The bound is 4P ≤ S², so P ≤ 16.') },
-              { text: q('P = 32 vì chia đôi bình phương của S.', 'P = 32 by halving S².'), feedback: q('Phải chia S² cho 4, không phải chia cho 2.', 'Divide S² by 4, not by 2.') },
-              { text: q('Không có giới hạn trên vì P có thể lớn tùy ý.', 'No upper bound since P can be arbitrarily large.'), feedback: q('Khi P > 16 thì S² − 4P < 0 nên phương trình u² − 8u + P = 0 vô nghiệm.', 'For P > 16, S² − 4P < 0 so no real pair exists.') }
+              { text: q('−3 và −7', '−3 and −7'), correct: true, feedback: q('Tích dương, tổng âm nên cả hai cùng âm.', 'A positive product and a negative sum mean both are negative.') },
+              { text: q('−3 và 7', '−3 and 7'), feedback: q('Con nhân thử hai số này. Tích có còn là 21 không?', 'Multiply these two. Is the product still 21?') },
+              { text: q('3 và −7', '3 and −7'), feedback: q('Con tính cả tổng lẫn tích của hai số này rồi so với đề.', 'Work out both the sum and the product, then compare.') },
+              { text: q('Không có hai số nào', 'There are none'), feedback: q('Con tính S² − 4P với S = −10. Bình phương số âm ra số gì?', 'Work out S² − 4P with S = −10. What is the square of a negative number?') }
             ],
-            explain: q('Điều kiện S² − 4P ≥ 0 cho 8² − 4P ≥ 0 ⇒ P ≤ 16. Dấu bằng đạt tại hai số bằng nhau 4 và 4.', 'S² − 4P ≥ 0 gives 64 − 4P ≥ 0 ⇒ P ≤ 16, achieved when both numbers are 4.')
+            explain: q('Hai số là nghiệm của u² + 10u + 21 = 0. S² − 4P = 100 − 84 = 16 > 0, nghiệm là −3 và −7.', 'They are the roots of u² + 10u + 21 = 0. S² − 4P = 100 − 84 = 16 > 0, and the roots are −3 and −7.')
           },
           {
-            id: 'm9vt-p5',
-            type: 'mcq',
-            kind: 'connect',
-            figure: { svg: FIG_CONNECT, alt: q('Quy trình kiểm tra biệt thức Δ trước khi dùng Viète', 'Flowchart: check discriminant Δ before applying Vieta') },
-            prompt: q('Dựa vào sơ đồ nối với bài Phương trình bậc hai, điều kiện nào về hệ số a và c bảo đảm phương trình ax² + bx + c = 0 luôn có hai nghiệm trái dấu?', 'From the connection to Quadratic Equations, which condition on a and c guarantees two opposite-sign roots?'),
+            id: 'm9vt-p5', type: 'mcq', kind: 'connect',
+            figure: { svg: picSides, alt: q('Parabol cắt trục Ox tại x₁ bên trái gốc O và x₂ bên phải gốc O.', 'A parabola crosses the x-axis at x₁, left of the origin O, and at x₂, right of it.') },
+            prompt: q('Đồ thị cắt trục Ox ở hai bên gốc O, nghĩa là ax² + bx + c = 0 có hai nghiệm trái dấu. Điều kiện nào của hệ số bảo đảm chuyện này?', 'The graph crosses the x-axis on both sides of O, so ax² + bx + c = 0 has two roots with opposite signs. Which condition on the coefficients guarantees this?'),
             options: [
-              { text: q('a · c < 0 (a và c trái dấu).', 'a · c < 0 (a and c have opposite signs).'), correct: true, feedback: q('Rất sắc bén! Khi ac < 0 thì Δ = b² − 4ac > 0 và tích x₁x₂ = c/a < 0, nên chắc chắn có hai nghiệm trái dấu.', 'Sharp! When ac < 0, Δ = b² − 4ac > 0 and x₁x₂ = c/a < 0, guaranteeing opposite-sign roots.') },
-              { text: q('a · c > 0 vì hai hệ số cùng dấu luôn làm Δ dương.', 'a · c > 0 since same-sign coefficients always make Δ positive.'), feedback: q('Khi ac > 0 thì tích x₁x₂ = c/a > 0 (cùng dấu) và Δ thậm chí có thể âm.', 'When ac > 0, roots have the same sign and Δ can even be negative.') },
-              { text: q('b = 0 vì khi đó tổng hai nghiệm x₁ + x₂ luôn bằng 0.', 'b = 0 since the root sum is then zero.'), feedback: q('Nếu b = 0 và ac > 0 (như x² + 4 = 0) thì phương trình vô nghiệm.', 'If b = 0 and ac > 0 (like x² + 4 = 0), there are no real roots.') },
-              { text: q('a + b + c = 0 vì chắc chắn có một nghiệm bằng 1.', 'a + b + c = 0 since one root is definitely 1.'), feedback: q('Nghiệm còn lại là c/a có thể dương (cùng dấu với 1).', 'The other root c/a can also be positive.') }
+              { text: q('a và c trái dấu', 'a and c have opposite signs'), correct: true, feedback: q('Tích c/a âm, mà −4ac dương nên Δ cũng dương.', 'The product c/a is negative, and −4ac is positive, so Δ is positive too.') },
+              { text: q('a và b trái dấu', 'a and b have opposite signs'), feedback: q('Con thử x² − 3x + 2 = 0. Hai nghiệm 1 và 2 có trái dấu không?', 'Try x² − 3x + 2 = 0. Do its roots 1 and 2 have opposite signs?') },
+              { text: q('a và c cùng dấu', 'a and c have the same sign'), feedback: q('Lúc đó c/a dương. Hai số trái dấu có tích dương được không?', 'Then c/a is positive. Can numbers with opposite signs have a positive product?') },
+              { text: q('b bằng 0 là đủ', 'b equal to 0 is enough'), feedback: q('Con thử x² + 4 = 0 xem có nghiệm không.', 'Try x² + 4 = 0. Does it have any roots?') }
             ],
-            explain: q('Khi ac < 0 thì −4ac > 0 kéo theo Δ = b² − 4ac > 0 (luôn có 2 nghiệm phân biệt), đồng thời x₁x₂ = c/a < 0 nên hai nghiệm trái dấu.', 'ac < 0 forces Δ > 0 and x₁x₂ = c/a < 0, guaranteeing two opposite-sign roots.')
+            explain: q('a và c trái dấu thì ac < 0, nên Δ = b² − 4ac > 0 và có hai nghiệm phân biệt. Tích của chúng là c/a < 0 nên hai nghiệm trái dấu.', 'If a and c have opposite signs, ac < 0, so Δ = b² − 4ac > 0 and there are two distinct roots. Their product c/a is negative, so their signs differ.')
           },
           {
-            id: 'm9vt-p6',
-            type: 'mcq',
-            kind: 'predict',
-            prompt: q('Phương trình 5x² + 8x + 3 = 0 thỏa mãn điều kiện nhẩm nghiệm nào?', 'Which mental-root rule applies to 5x² + 8x + 3 = 0?'),
+            id: 'm9vt-p6', type: 'mcq', kind: 'predict',
+            prompt: q('Chỉ cộng trừ các hệ số, con đoán xem phương trình nào có một nghiệm là −1?', 'Just by adding and subtracting coefficients, which equation has −1 as a root?'),
             options: [
-              { text: q('a + b + c = 0 nên một nghiệm là 1 và nghiệm kia là 3/5.', 'a + b + c = 0 so roots are 1 and 3/5.'), feedback: q('5 + 8 + 3 = 16 ≠ 0.', '5 + 8 + 3 = 16 ≠ 0.') },
-              { text: q('a − b + c = 0 nên x₁ = −1 và x₂ = −3/5.', 'a − b + c = 0 so x₁ = −1 and x₂ = −3/5.'), correct: true, feedback: q('Đúng rồi! 5 − 8 + 3 = 0 suy ra x₁ = −1 và x₂ = −c/a = −3/5.', 'Right! 5 − 8 + 3 = 0 gives x₁ = −1 and x₂ = −c/a = −3/5.') },
-              { text: q('a − b + c = 0 nên x₁ = −1 và x₂ = 3/5.', 'a − b + c = 0 so x₁ = −1 and x₂ = 3/5.'), feedback: q('Quên dấu trừ ở nghiệm thứ hai: x₂ = −c/a = −3/5.', 'Forgot the minus sign: x₂ = −c/a = −3/5.') },
-              { text: q('Không thỏa mãn quy tắc nhẩm nào vì mọi hệ số đều dương.', 'Neither rule applies since all coefficients are positive.'), feedback: q('Vẫn kiểm tra a − b + c = 5 − 8 + 3 = 0 được!', 'Check a − b + c = 5 − 8 + 3 = 0 — it works!') }
+              { text: q('6x² − 11x + 5 = 0', '6x² − 11x + 5 = 0'), feedback: q('Con thay x = −1 vào. Số hạng −11x thành số nào?', 'Put x = −1 in. What does −11x become?') },
+              { text: q('4x² − 3x − 7 = 0', '4x² − 3x − 7 = 0'), correct: true, feedback: q('4 + 3 − 7 = 0.', '4 + 3 − 7 = 0.') },
+              { text: q('3x² + 5x + 4 = 0', '3x² + 5x + 4 = 0'), feedback: q('Con tính 3 − 5 + 4 xem có bằng 0 không.', 'Work out 3 − 5 + 4. Is it 0?') },
+              { text: q('2x² + 7x − 5 = 0', '2x² + 7x − 5 = 0'), feedback: q('Con để ý c ở đây là −5, không phải 5.', 'Notice that c is −5 here, not 5.') }
             ],
-            explain: q('Vì a − b + c = 5 − 8 + 3 = 0 nên phương trình có hai nghiệm x₁ = −1 và x₂ = −c/a = −3/5.', 'Since a − b + c = 5 − 8 + 3 = 0, the roots are x₁ = −1 and x₂ = −3/5.')
+            explain: q('Với 4x² − 3x − 7 = 0 thì a − b + c = 4 − (−3) − 7 = 0, nên −1 là nghiệm. Nghiệm kia là −c/a = 7/4.', 'For 4x² − 3x − 7 = 0, a − b + c = 4 − (−3) − 7 = 0, so −1 is a root. The other root is −c/a = 7/4.')
           }
         ]
       },
       apply: {
-        intro: q('Một khu vườn hình chữ nhật cần thiết kế với chu vi 26 m và diện tích 40 m².', 'A rectangular garden must be designed with perimeter 26 m and area 40 m².'),
-        figure: { svg: FIG_APPLY, alt: q('Sân vườn chữ nhật có nửa chu vi 13 m và diện tích 40 m²', 'Rectangular garden with half-perimeter 13 m and area 40 m²') },
-        mission: q('Dùng ứng dụng tìm hai số khi biết tổng và tích để xác định kích thước khu vườn.', 'Use the sum-and-product theorem to determine the garden dimensions.'),
+        intro: q('Ba chuyện cuối đều giấu một tổng và một tích. Con tìm S và P trước, rồi mới tính và quyết định.', 'Each of these three stories hides a sum and a product. Find S and P first, then work it out and decide.'),
+        mission: q('Con nhờ người nhà nghĩ ra hai số nguyên và chỉ nói tổng với tích. Con lập phương trình tìm lại hai số đó, rồi đổi vai.', 'Ask someone at home to think of two integers and tell you only their sum and product. Write the equation, find the numbers, then swap roles.'),
         questions: [
           {
-            id: 'm9vt-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Chiều dài và chiều rộng khu vườn là nghiệm của phương trình nào?', 'The garden’s length and width are roots of which equation?'),
+            id: 'm9vt-a1', type: 'mcq', kind: 'real-world',
+            figure: { svg: picFrame, alt: q('Bức tranh chữ nhật viền nẹp gỗ, nẹp dài 34 dm, mặt tranh 70 dm².', 'A rectangular picture with wooden trim: 34 dm of trim, 70 dm² of picture.') },
+            prompt: q('Mây viền kín bốn cạnh một bức tranh chữ nhật, hết đúng 34 dm nẹp. Mặt tranh có diện tích 70 dm². Hai cạnh bức tranh, tính bằng dm, là nghiệm của phương trình nào?', 'May puts trim along all four sides of a rectangular picture and uses exactly 34 dm. The picture has an area of 70 dm². Its sides, in dm, are the roots of which equation?'),
             options: [
-              { text: q('u² − 26u + 40 = 0 vì chu vi bằng 26 m và diện tích 40 m².', 'u² − 26u + 40 = 0 using perimeter 26 m and area 40 m².'), feedback: q('Tổng chiều dài và chiều rộng là nửa chu vi 26 : 2 = 13 m, không phải 26 m.', 'Length + width is half the perimeter (13 m), not 26 m.') },
-              { text: q('u² − 13u + 40 = 0.', 'u² − 13u + 40 = 0.'), correct: true, feedback: q('Chuẩn! Nửa chu vi S = 26 : 2 = 13 và diện tích P = 40 nên phương trình là u² − 13u + 40 = 0.', 'Correct! S = 13 and P = 40 give u² − 13u + 40 = 0.') },
-              { text: q('u² + 13u + 40 = 0 vì tổng và tích đều là số dương.', 'u² + 13u + 40 = 0 since both sum and product are positive.'), feedback: q('Công thức là u² − Su + P = 0 (có dấu trừ trước Su).', 'The formula is u² − Su + P = 0 with a minus before Su.') },
-              { text: q('u² − 40u + 13 = 0 vì diện tích lớn hơn nửa chu vi.', 'u² − 40u + 13 = 0 since area is larger than half-perimeter.'), feedback: q('Đừng đổi chỗ S và P: S = 13 đi với u, P = 40 là hằng số tự do.', 'Keep S = 13 on the u term and P = 40 as the constant.') }
+              { text: q('u² − 34u + 70 = 0', 'u² − 34u + 70 = 0'), feedback: q('34 dm là đi hết bốn cạnh. Một chiều dài cộng một chiều rộng là bao nhiêu?', '34 dm goes round all four sides. What is one length plus one width?') },
+              { text: q('u² − 17u + 70 = 0', 'u² − 17u + 70 = 0'), correct: true, feedback: q('Dài cộng rộng là nửa vòng nẹp.', 'Length plus width is half the trim.') },
+              { text: q('u² + 17u + 70 = 0', 'u² + 17u + 70 = 0'), feedback: q('Con thay một số dương vào u. Vế trái có bằng 0 được không?', 'Put a positive number in for u. Can the left side be 0?') },
+              { text: q('u² − 70u + 17 = 0', 'u² − 70u + 17 = 0'), feedback: q('Số nào là tổng, số nào là tích? Con xem tổng đứng ở đâu trong phương trình.', 'Which is the sum and which is the product? See where the sum goes in the equation.') }
             ],
-            explain: q('Nửa chu vi S = 13 m, diện tích P = 40 m² nên hai cạnh là nghiệm của u² − 13u + 40 = 0.', 'Half-perimeter S = 13 and area P = 40 yield u² − 13u + 40 = 0.')
+            explain: q('S = 34 : 2 = 17 và P = 70 nên phương trình là u² − 17u + 70 = 0. Nghiệm là 10 và 7, bức tranh 10 dm × 7 dm.', 'S = 34 : 2 = 17 and P = 70, so the equation is u² − 17u + 70 = 0. The roots are 10 and 7: a 10 dm by 7 dm picture.')
           },
           {
-            id: 'm9vt-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Giải phương trình trên, chiều dài và chiều rộng của khu vườn là bao nhiêu?', 'Solving that equation, what are the length and width of the garden?'),
+            id: 'm9vt-a2', type: 'mcq', kind: 'real-world',
+            figure: { svg: picTarp, alt: q('Tấm bạt chữ nhật có nhãn mờ, viền dài 30 m, vải 54 m².', 'A rectangular tarp with a faded label: 30 m of edge, 54 m² of cloth.') },
+            prompt: q('Nhãn một tấm bạt chữ nhật bị mờ, chỉ đọc được viền quanh dài 30 m và diện tích 54 m². Muốn trải phẳng cả tấm, không gấp, thì chọn sân nào?', 'The label on a rectangular tarp has faded. You can only read that its edge is 30 m long and its area is 54 m². Which yard can it lie flat in, without folding?'),
             options: [
-              { text: q('10 m và 4 m vì tích của chúng bằng 40 m².', '10 m and 4 m since their product is 40 m².'), feedback: q('10 + 4 = 14 ≠ 13.', '10 + 4 = 14 ≠ 13.') },
-              { text: q('8 m và 5 m.', '8 m and 5 m.'), correct: true, feedback: q('Chính xác! Δ = 13² − 4·40 = 9, cho hai nghiệm (13 + 3)/2 = 8 m và (13 − 3)/2 = 5 m.', 'Spot on! Δ = 9 gives (13 + 3)/2 = 8 m and (13 − 3)/2 = 5 m.') },
-              { text: q('9 m và 4 m vì tổng của chúng bằng 13 m.', '9 m and 4 m since their sum is 13 m.'), feedback: q('9 · 4 = 36 ≠ 40.', '9 · 4 = 36 ≠ 40.') },
-              { text: q('Không thiết kế được vì diện tích 40 m² quá lớn.', 'Impossible because 40 m² is too large.'), feedback: q('S² − 4P = 169 − 160 = 9 ≥ 0 nên vẫn thiết kế được.', 'S² − 4P = 9 ≥ 0, so a valid design exists.') }
+              { text: q('Sân 11 m × 5 m', 'An 11 m × 5 m yard'), feedback: q('Diện tích sân đủ, nhưng con so cả chiều rộng của tấm bạt với 5 m xem.', 'The area is enough, but compare the width of the tarp with 5 m.') },
+              { text: q('Sân 10 m × 7 m', 'A 10 m × 7 m yard'), correct: true, feedback: q('Tấm bạt dài 9 m, rộng 6 m.', 'The tarp is 9 m long and 6 m wide.') },
+              { text: q('Sân 8 m × 8 m', 'An 8 m × 8 m yard'), feedback: q('Con tìm chiều dài tấm bạt rồi so với 8 m.', 'Find the length of the tarp and compare it with 8 m.') },
+              { text: q('Sân 14 m × 5 m', 'A 14 m × 5 m yard'), feedback: q('Sân dài thừa ra, nhưng bề ngang thì sao?', 'The yard is long enough, but what about its width?') }
             ],
-            explain: q('Từ u² − 13u + 40 = 0 có Δ = 9 ⇒ u₁ = 8, u₂ = 5. Vậy khu vườn dài 8 m, rộng 5 m.', 'From u² − 13u + 40 = 0, Δ = 9 gives u₁ = 8 m and u₂ = 5 m.')
+            explain: q('S = 15, P = 54. Phương trình u² − 15u + 54 = 0 có Δ = 225 − 216 = 9, nghiệm là 9 và 6. Sân phải chứa được cả 9 m lẫn 6 m, chỉ nhìn diện tích thì chưa đủ.', 'S = 15, P = 54. The equation u² − 15u + 54 = 0 has Δ = 225 − 216 = 9 and roots 9 and 6. The yard must hold both 9 m and 6 m; area alone is not enough.')
           },
           {
-            id: 'm9vt-a3',
-            type: 'open',
-            kind: 'explain',
-            prompt: q('Nếu chủ nhà muốn giữ chu vi 26 m nhưng tăng diện tích lên 45 m², có làm được không? Giải thích bằng điều kiện S² ≥ 4P.', 'If the owner keeps perimeter 26 m but wants area 45 m², is it possible? Explain using S² ≥ 4P.'),
+            id: 'm9vt-a3', type: 'open', kind: 'explain',
+            figure: { svg: picNet, alt: q('Cuộn lưới 26 m, chuồng gà cần 45 m².', 'A 26 m roll of netting; the chicken run needs 45 m².') },
+            prompt: q('Chú Tư có 26 m lưới, muốn quây kín bốn cạnh một chuồng gà chữ nhật rộng 45 m². Lưới có đủ không? Nếu chưa đủ thì chú nên thay đổi gì?', 'Uncle Tu has 26 m of netting and wants to fence all four sides of a rectangular 45 m² chicken run. Is there enough? If not, what should he change?'),
             points: [
-              q('Nửa chu vi vẫn là S = 13 m, diện tích mới P = 45 m².', 'Half-perimeter stays S = 13 m, new area P = 45 m².'),
-              q('Tính S² − 4P = 13² − 4 · 45 = 169 − 180 = −11 < 0.', 'Compute S² − 4P = 169 − 180 = −11 < 0.'),
-              q('Kết luận không tồn tại hình chữ nhật thỏa mãn (diện tích tối đa chỉ là 42,25 m²).', 'Conclude no such rectangle exists (max area is 42.25 m²).')
+              q('Nửa chu vi S = 26 : 2 = 13 (m), diện tích P = 45 (m²).', 'Half the perimeter S = 26 : 2 = 13 (m), area P = 45 (m²).'),
+              q('S² − 4P = 169 − 180 = −11 < 0 nên không có hai cạnh như vậy.', 'S² − 4P = 169 − 180 = −11 < 0, so no such sides exist.'),
+              q('Nêu được một cách sửa, như mua thêm lưới hoặc làm chuồng nhỏ hơn.', 'Suggests a fix, such as buying more netting or making the run smaller.')
             ],
-            model: q('Không làm được. Với S = 13 và P = 45 ta có S² − 4P = 169 − 180 = −11 < 0 nên không tồn tại hai số thực thỏa mãn.', 'Not possible. With S = 13 and P = 45, S² − 4P = −11 < 0, so no real dimensions exist.'),
-            explain: q('Điều kiện S² ≥ 4P đặt giới hạn diện tích tối đa là S²/4 = 42,25 m² khi khu vườn là hình vuông cạnh 6,5 m.', 'S² ≥ 4P caps the maximum area at S²/4 = 42.25 m² for a 6.5 m square.')
+            model: q('Lưới không đủ, vì S = 13, P = 45 thì S² − 4P = −11 < 0. Chú mua thêm 1 m lưới là được. Lúc đó S = 13,5 và chuồng là 7,5 m × 6 m, đúng 45 m².', 'There is not enough: with S = 13 and P = 45, S² − 4P = −11 < 0. One more metre of netting is enough. Then S = 13.5 and the run is 7.5 m × 6 m, exactly 45 m².'),
+            explain: q('Với 26 m lưới, chuồng rộng nhất là hình vuông cạnh 6,5 m, được 42,25 m². Muốn có 45 m² thì S² phải từ 180 trở lên, nên cần gần 27 m lưới.', 'With 26 m of netting the largest run is a 6.5 m square, 42.25 m². For 45 m², S² must be at least 180, so nearly 27 m is needed.')
           }
         ]
       },
       review: {
         cards: [
-          { id: 'r-vt-1', front: q('Phát biểu định lí Viète cho ax² + bx + c = 0 (a ≠ 0)?', 'State Vieta’s theorem for ax² + bx + c = 0 (a ≠ 0).'), back: q('Nếu Δ ≥ 0 thì x₁ + x₂ = −b/a và x₁x₂ = c/a.', 'If Δ ≥ 0, then x₁ + x₂ = −b/a and x₁x₂ = c/a.'), figure: { svg: FIG_CHAIN_1, alt: q('Công thức Viète', 'Vieta formulas') } },
-          { id: 'r-vt-2', front: q('Vì sao phải kiểm tra Δ ≥ 0 trước khi dùng Viète?', 'Why check Δ ≥ 0 before applying Vieta?'), back: q('Nếu Δ < 0 thì phương trình vô nghiệm thực, không tồn tại x₁, x₂.', 'If Δ < 0, no real roots x₁, x₂ exist.'), figure: { svg: FIG_CONNECT, alt: q('Kiểm tra Δ trước', 'Check Δ first') } },
-          { id: 'r-vt-3', front: q('Nhẩm nghiệm nhanh khi a + b + c = 0?', 'Mental roots when a + b + c = 0?'), back: q('x₁ = 1 và x₂ = c/a.', 'x₁ = 1 and x₂ = c/a.'), figure: { svg: FIG_CHAIN_2, alt: q('Quy tắc nhẩm nghiệm', 'Mental root rules') } },
-          { id: 'r-vt-4', front: q('Nhẩm nghiệm nhanh khi a − b + c = 0?', 'Mental roots when a − b + c = 0?'), back: q('x₁ = −1 và x₂ = −c/a.', 'x₁ = −1 and x₂ = −c/a.'), figure: { svg: FIG_CHAIN_2, alt: q('Quy tắc nhẩm nghiệm', 'Mental root rules') } },
-          { id: 'r-vt-5', front: q('Tìm hai số biết tổng S và tích P bằng cách nào?', 'How to find two numbers with sum S and product P?'), back: q('Giải phương trình u² − Su + P = 0 với điều kiện tồn tại S² ≥ 4P.', 'Solve u² − Su + P = 0 provided S² ≥ 4P.'), figure: { svg: FIG_CHAIN_3, alt: q('Phương trình u² - Su + P = 0', 'Equation u² - Su + P = 0') } }
+          { id: 'r-vt-1', front: q('Phát biểu định lí Viète cho ax² + bx + c = 0 (a ≠ 0)?', 'State Vieta’s theorem for ax² + bx + c = 0 (a ≠ 0).'), back: q('Nếu Δ ≥ 0 thì x₁ + x₂ = −b/a và x₁x₂ = c/a.', 'If Δ ≥ 0, then x₁ + x₂ = −b/a and x₁x₂ = c/a.'), figure: { svg: picFormula, alt: q('Công thức Viète', 'Vieta formulas') } },
+          { id: 'r-vt-2', front: q('Vì sao phải kiểm tra Δ ≥ 0 trước khi dùng Viète?', 'Why check Δ ≥ 0 before applying Vieta?'), back: q('Nếu Δ < 0 thì phương trình vô nghiệm thực, không tồn tại x₁, x₂.', 'If Δ < 0, no real roots x₁, x₂ exist.'), figure: { svg: picGate, alt: q('Δ âm có dấu nhân, Δ không âm có dấu kiểm', 'Negative Δ has a cross, Δ not negative has a tick') } },
+          { id: 'r-vt-3', front: q('Nhẩm nghiệm nhanh khi a + b + c = 0?', 'Mental roots when a + b + c = 0?'), back: q('x₁ = 1 và x₂ = c/a.', 'x₁ = 1 and x₂ = c/a.'), figure: { svg: picQuick, alt: q('Quy tắc nhẩm nghiệm', 'Mental root rules') } },
+          { id: 'r-vt-4', front: q('Nhẩm nghiệm nhanh khi a − b + c = 0?', 'Mental roots when a − b + c = 0?'), back: q('x₁ = −1 và x₂ = −c/a.', 'x₁ = −1 and x₂ = −c/a.'), figure: { svg: picQuick, alt: q('Quy tắc nhẩm nghiệm', 'Mental root rules') } },
+          { id: 'r-vt-5', front: q('Tìm hai số biết tổng S và tích P bằng cách nào?', 'How to find two numbers with sum S and product P?'), back: q('Giải phương trình u² − Su + P = 0 với điều kiện tồn tại S² ≥ 4P.', 'Solve u² − Su + P = 0 provided S² ≥ 4P.'), figure: { svg: picRect, alt: q('Hình chữ nhật cạnh u và S − u, diện tích P', 'A rectangle with sides u and S − u and area P') } }
         ]
       }
     }
   });
-})(typeof window !== 'undefined' ? window : globalThis);
+})(typeof window === 'undefined' ? globalThis : window);
