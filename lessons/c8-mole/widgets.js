@@ -1,10 +1,8 @@
-/* [Opus] c8-mole widgets: "c8-mole/mole-scale" (cân mol).
+/* [Opus] c8-mole widgets: "c8-mole/mole-scale" (cân mol). Bản 8: bốn trò đoán trước rồi mới thấy kết quả.
  *
- * Mode "scale": pick a substance and an amount (1 / 1,5 / 3 / 4 mol). The electronic scale shows the mass, packets on the
- *   pan show the moles (one packet = 1 mol = 6,022 x 10^23 particles, a half packet = 0,5 mol). If the substance is a gas,
- *   boxes on the right show its volume at standard conditions (25 °C, 1 bar): 24,79 L per mol. Solids and liquids get a
- *   crossed-out box: the molar volume of gases does not apply to them.
- * Mode "balloon": pick a gas; a balloon of that gas rises, floats or sinks in air according to d = M / 29.
+ * Mode "count": which side has more particles? Mode "mass": which side is heavier? Mode "gas": which gas takes more room?
+ * Mode "balloon": does a balloon of this gas rise, float or sink in air (1 mol of gas against 29 g, 1 mol of air)?
+ * Only the first guess of a case counts; a missed case waits until a NEW case is right the first time. NEED right first guesses tick the task.
  *
  * Pure model (no DOM): KL.widgets['c8-mole/mole-scale'].model
  *   parse(formula) -> { H: 2, O: 1 }   (copied from c8-reactions, not called across lessons)
@@ -14,6 +12,7 @@
  *   (M, A, B may be a formula string such as 'CO2' or a number in g/mol)
  *   reading(id, n) -> everything the scale mode shows; num(x, lang) -> '24,79' (vi) / '24.79' (en)
  * model.draw holds SVG STRING helpers (atom balls, scales, packets, balloons...) that lesson.js reuses so pictures match.
+ * model.GAMES holds the cases of the four games (with .result, worked out from the numbers), model.marks the first-guess rule.
  * Every atom ball is <circle class="atom atom-X">, every scale display is <text class="reading">, every egg is
  * <ellipse class="egg">, every packet is <rect class="packet">, every balloon is <ellipse class="balloon">.
  */
@@ -159,7 +158,7 @@
     return '<rect x="' + (cx - w / 2) + '" y="' + top + '" width="' + w + '" height="8" rx="3" fill="#64748b"/>' +
       '<rect x="' + (cx - w / 2 + 8) + '" y="' + (top + 8) + '" width="' + (w - 16) + '" height="40" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>' +
       '<rect x="' + (cx - 46) + '" y="' + (top + 14) + '" width="92" height="28" rx="5" fill="#0f172a"/>' +
-      readText(cx, top + 35, reading);
+      readText(cx, top + 34.5, reading);
   }
   /** Display text: a string, or { vi, en } when the decimal mark differs (the widget hides .en in VI+EN mode). */
   function readText(x, y, r) {
@@ -255,170 +254,264 @@
   model.draw = { ball: ball, mol: mol, molAt: molAt, arrow: arrow, scale: scale, packet: packet, packets: packets, glass: glass, coal: coal,
     filings: filings, egg: egg, sack: sack, cube: cube, balloon: balloon, balance: balance, flask: flask, polar: polar, BALL: BALL, GAS_COLOR: GAS_COLOR };
 
+  /* ------------------------------------------------------------------ the four games */
+  var NEED = 4, NB = '\u00a0';
+  function q(vi, en) { return { vi: vi, en: en }; }
+  /** Text in both languages: decimal comma in Vietnamese, a no-break space between a number and its unit. */
+  function say(vi, en) {
+    return q(vi.replace(/(\d)\.(\d)/g, '$1,$2').replace(/(\d) (?=(?:g|mL|L|mol|°C|bar)(?![\wÀ-ỹ]))/g, '$1' + NB), en);
+  }
+  /** First tries of a group of cases. A miss locks the case until a NEW case is right the first time;
+   *  when every case left is locked, all of them open again. */
+  function marks(ids) {
+    var ok = {}, lock = {};
+    return {
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
+          }
+        }
+        return out;
+      }
+    };
+  }
+  function compare(a, b) { return Math.abs(a - b) < 1e-9 ? 'same' : a > b ? 'a' : 'b'; }
+
+  /* a, b: one side each. n = mol, M = g/mol, t = the title over the picture, tag = what is written on one packet */
+  function side(n, M, vi, en, tag) { return { n: n, M: M, t: q(vi.replace('.', ','), en), tag: tag }; }
+  var WATER = q('H₂O', 'H₂O'), IRON = q('Fe', 'Fe'), COAL = q('C', 'C');
+  var COUNT = [
+    { id: 'water-sugar', name: q('Nước, đường', 'Water, sugar'), a: side(1, 18, '1 mol nước', '1 mol water', WATER), b: side(1, 342, '1 mol đường', '1 mol sugar', q('đường', 'sugar')), order: ['same', 'a', 'b'],
+      say: say('A: 1 mol nước, nặng 18 g. B: 1 mol đường ăn, nặng 342 g.', 'A: 1 mol of water, 18 g. B: 1 mol of table sugar, 342 g.'),
+      why: say('Mol là một gói đếm hạt. Cùng 1 gói thì cùng số hạt, dù đường nặng gấp 19 lần.', 'A mole is a packet for counting. One packet each means the same count, although the sugar is 19 times heavier.') },
+    { id: 'coal-iron', name: q('Than, sắt', 'Charcoal, iron'), a: side(4, 12, '48 g than', '48 g charcoal', COAL), b: side(1, 56, '56 g sắt', '56 g iron', IRON), order: ['b', 'same', 'a'],
+      say: say('A: 48 g than. B: 56 g sắt. 1 mol than nặng 12 g, 1 mol sắt nặng 56 g.', 'A: 48 g of charcoal. B: 56 g of iron. 1 mol of charcoal is 12 g, 1 mol of iron is 56 g.'),
+      why: say('48 g than chia được 4 gói 12 g, còn 56 g sắt chỉ được 1 gói. Bên nhẹ hơn lại nhiều hạt hơn.', '48 g of charcoal makes 4 packets of 12 g, but 56 g of iron makes only 1. The lighter side has more particles.') },
+    { id: 'iron-water', name: q('Sắt, nước', 'Iron, water'), a: side(1, 56, '1 mol sắt', '1 mol iron', IRON), b: side(1.5, 18, '1.5 mol nước', '1.5 mol water', WATER), order: ['a', 'same', 'b'],
+      say: say('A: 1 mol sắt, nặng 56 g. B: 1.5 mol nước, nặng 27 g.', 'A: 1 mol of iron, 56 g. B: 1.5 mol of water, 27 g.'),
+      why: say('Đếm hạt thì nhìn số mol: một gói rưỡi nhiều hơn một gói.', 'To compare counts, look at the moles: one and a half packets is more than one.') },
+    { id: 'one-each', name: q('12 g và 18 g', '12 g and 18 g'), a: side(1, 12, '12 g than', '12 g charcoal', COAL), b: side(1, 18, '18 g nước', '18 g water', WATER), order: ['b', 'same', 'a'],
+      say: say('A: 12 g than. B: 18 g nước. 1 mol than nặng 12 g, 1 mol nước nặng 18 g.', 'A: 12 g of charcoal. B: 18 g of water. 1 mol of charcoal is 12 g, 1 mol of water is 18 g.'),
+      why: say('Bên nào cũng vừa đúng 1 mol.', 'Each side is exactly 1 mol.') },
+    { id: 'four-three', name: q('4 mol, 3 mol', '4 mol, 3 mol'), a: side(4, 18, '4 mol nước', '4 mol water', WATER), b: side(3, 56, '3 mol sắt', '3 mol iron', IRON), order: ['same', 'a', 'b'],
+      say: say('A: 4 mol nước, nặng 72 g. B: 3 mol sắt, nặng 168 g.', 'A: 4 mol of water, 72 g. B: 3 mol of iron, 168 g.'),
+      why: say('Sắt nặng hơn nhiều, nhưng 4 gói vẫn nhiều hạt hơn 3 gói.', 'The iron is much heavier, but 4 packets still hold more particles than 3.') },
+    { id: 'gold-water', name: q('Vàng, nước', 'Gold, water'), a: side(1, 197, '197 g vàng', '197 g gold', q('Au', 'Au')), b: side(3, 18, '54 g nước', '54 g water', WATER), order: ['b', 'a', 'same'],
+      say: say('A: 197 g vàng. B: 54 g nước. 1 mol vàng nặng 197 g, 1 mol nước nặng 18 g.', 'A: 197 g of gold. B: 54 g of water. 1 mol of gold is 197 g, 1 mol of water is 18 g.'),
+      why: say('Vàng chỉ có 1 gói. Nước có 3 gói, mỗi gói 18 g.', 'The gold is only 1 packet. The water is 3 packets of 18 g each.') }
+  ];
+  COUNT.forEach(function (c) { c.result = compare(c.a.n, c.b.n); });
+
+  var SCALE = [
+    { id: 'iron-water', name: q('Sắt, nước', 'Iron, water'), a: side(1, 56, '1 mol sắt', '1 mol iron', IRON), b: side(1, 18, '1 mol nước', '1 mol water', WATER), order: ['b', 'a', 'same'],
+      say: say('A: 1 mol sắt. B: 1 mol nước. Một nguyên tử Fe nặng 56 amu, một phân tử H₂O nặng 18 amu.', 'A: 1 mol of iron. B: 1 mol of water. One Fe atom is 56 amu, one H₂O molecule is 18 amu.'),
+      why: say('Hai bên cùng số hạt, mà mỗi hạt sắt nặng hơn.', 'Both sides have the same number of particles, and each iron particle is heavier.') },
+    { id: 'water-stone', name: q('Nước, đá vôi', 'Water, limestone'), a: side(4, 18, '4 mol nước', '4 mol water', WATER), b: side(1, 100, '1 mol đá vôi', '1 mol limestone', q('CaCO₃', 'CaCO₃')), order: ['b', 'same', 'a'],
+      say: say('A: 4 mol nước, mỗi mol 18 g. B: 1 mol đá vôi, mỗi mol 100 g.', 'A: 4 mol of water, 18 g each. B: 1 mol of limestone, 100 g each.'),
+      why: say('4 gói nước mới được 72 g, chưa bằng 1 gói đá vôi.', '4 packets of water make only 72 g, less than 1 packet of limestone.') },
+    { id: 'methane-coal', name: q('Methane, than', 'Methane, charcoal'), a: side(3, 16, '3 mol CH₄', '3 mol of CH₄', q('CH₄', 'CH₄')), b: side(4, 12, '4 mol than', '4 mol charcoal', COAL), order: ['same', 'b', 'a'],
+      say: say('A: 3 mol khí CH₄, mỗi mol 16 g (cân đã trừ vỏ bình). B: 4 mol than, mỗi mol 12 g.', 'A: 3 mol of CH₄ gas, 16 g each (the scale leaves out the flask). B: 4 mol of charcoal, 12 g each.'),
+      why: say('3 × 16 và 4 × 12 đều là 48 g. Nặng bằng nhau mà số hạt khác nhau.', '3 × 16 and 4 × 12 are both 48 g. The masses match but the counts differ.') },
+    { id: 'water-iron', name: q('3 gói, 1 gói', '3 packets, 1 packet'), a: side(3, 18, '3 mol nước', '3 mol water', WATER), b: side(1, 56, '1 mol sắt', '1 mol iron', IRON), order: ['a', 'same', 'b'],
+      say: say('A: 3 mol nước, mỗi mol 18 g. B: 1 mol sắt, mỗi mol 56 g.', 'A: 3 mol of water, 18 g each. B: 1 mol of iron, 56 g each.'),
+      why: say('3 gói nước nặng 54 g, vẫn nhẹ hơn 1 gói sắt một chút.', '3 packets of water weigh 54 g, still a little less than 1 packet of iron.') },
+    { id: 'sulfur-oxygen', name: q('Lưu huỳnh, oxygen', 'Sulfur, oxygen'), a: side(1, 32, '1 mol S', '1 mol of S', q('S', 'S')), b: side(1, 32, '1 mol O₂', '1 mol of O₂', q('O₂', 'O₂')), order: ['b', 'a', 'same'],
+      say: say('A: 1 mol lưu huỳnh S. B: 1 mol khí O₂ (cân đã trừ vỏ bình). Nguyên tử S nặng 32 amu, nguyên tử O nặng 16 amu.', 'A: 1 mol of sulfur, S. B: 1 mol of O₂ gas (the scale leaves out the flask). An S atom is 32 amu, an O atom is 16 amu.'),
+      why: say('Phân tử O₂ có hai nguyên tử O nên cũng nặng 32 amu.', 'An O₂ molecule has two O atoms, so it is 32 amu too.') },
+    { id: 'iron-iron', name: q('Sắt, sắt', 'Iron, iron'), a: side(1.5, 56, '1.5 mol sắt', '1.5 mol iron', IRON), b: side(1, 56, '1 mol sắt', '1 mol iron', IRON), order: ['same', 'a', 'b'],
+      say: say('A: 1.5 mol sắt. B: 1 mol sắt.', 'A: 1.5 mol of iron. B: 1 mol of iron.'),
+      why: say('Cùng một chất thì số mol tăng bao nhiêu lần, khối lượng tăng bấy nhiêu lần.', 'For one substance, the mass grows as many times as the moles do.') }
+  ];
+  SCALE.forEach(function (c) { c.result = compare(round(c.a.n * c.a.M), round(c.b.n * c.b.M)); });
+
+  /* V in litres; the hot gas: 24.79 L x (273 + 100) / (273 + 25) at the same pressure, about 31 L */
+  function room(V, vi, en, shown) { return { V: V, t: q(vi, en), shown: shown }; }
+  function litres(V) { return q(num(V, 'vi') + ' L', num(V, 'en') + ' L'); }
+  var STD = say('Cả hai ở 25 °C, 1 bar. ', 'Both at 25 °C, 1 bar. ');
+  var ROOM = [
+    { id: 'light-heavy', name: q('H₂ và CO₂', 'H₂ and CO₂'), a: room(VM, '1 mol H₂', '1 mol of H₂'), b: room(VM, '1 mol CO₂', '1 mol of CO₂'), order: ['b', 'a', 'same'],
+      say: say('A: 1 mol khí H₂, nặng 2 g. B: 1 mol khí CO₂, nặng 44 g.', 'A: 1 mol of H₂ gas, 2 g. B: 1 mol of CO₂ gas, 44 g.'), std: true,
+      why: say('Phân tử khí ở rất xa nhau. Chỗ chiếm tuỳ vào số phân tử, gần như không tuỳ phân tử nặng hay nhẹ.', 'Gas molecules are very far apart. The room depends on how many there are, hardly at all on how heavy they are.') },
+    { id: 'liquid-gas', name: q('Nước và N₂', 'Water and N₂'), a: room(0.018, 'nước lỏng', 'liquid water', q('18 mL', '18 mL')), b: room(VM, 'khí N₂', 'N₂ gas'), order: ['b', 'same', 'a'],
+      say: say('A: 1 mol nước lỏng. B: 1 mol khí N₂.', 'A: 1 mol of liquid water. B: 1 mol of N₂ gas.'), std: true,
+      why: say('Trong nước lỏng, các phân tử nằm sát nhau nên cả gói chỉ hơn một thìa canh.', 'In liquid water the molecules sit close together, so the whole packet is just over a tablespoon.') },
+    { id: 'three-one', name: q('3 mol, 1 mol', '3 mol, 1 mol'), a: room(3 * VM, '3 mol H₂', '3 mol of H₂'), b: room(VM, '1 mol CO₂', '1 mol of CO₂'), order: ['a', 'b', 'same'],
+      say: say('A: 3 mol khí H₂, nặng 6 g. B: 1 mol khí CO₂, nặng 44 g.', 'A: 3 mol of H₂ gas, 6 g. B: 1 mol of CO₂ gas, 44 g.'), std: true,
+      why: say('H₂ nhẹ hơn nhưng nhiều phân tử gấp 3 lần, nên cần chỗ gấp 3 lần.', 'The H₂ is lighter but has 3 times as many molecules, so it needs 3 times the room.') },
+    { id: 'grams', name: q('28 g và 32 g', '28 g and 32 g'), a: room(VM, '28 g N₂', '28 g of N₂'), b: room(VM, '32 g O₂', '32 g of O₂'), order: ['a', 'same', 'b'],
+      say: say('A: 28 g khí N₂. B: 32 g khí O₂. 1 mol N₂ nặng 28 g, 1 mol O₂ nặng 32 g.', 'A: 28 g of N₂ gas. B: 32 g of O₂ gas. 1 mol of N₂ is 28 g, 1 mol of O₂ is 32 g.'), std: true,
+      why: say('Bên nào cũng là 1 mol khí.', 'Each side is 1 mol of gas.') },
+    { id: 'packets', name: q('44 g và 48 g', '44 g and 48 g'), a: room(VM, '44 g CO₂', '44 g of CO₂'), b: room(3 * VM, '48 g CH₄', '48 g of CH₄'), order: ['a', 'b', 'same'],
+      say: say('A: 44 g khí CO₂. B: 48 g khí CH₄. 1 mol CO₂ nặng 44 g, 1 mol CH₄ nặng 16 g.', 'A: 44 g of CO₂ gas. B: 48 g of CH₄ gas. 1 mol of CO₂ is 44 g, 1 mol of CH₄ is 16 g.'), std: true,
+      why: say('CO₂ là 1 gói, còn CH₄ là 3 gói 16 g.', 'The CO₂ is 1 packet, but the CH₄ is 3 packets of 16 g.') },
+    { id: 'hot', name: q('Nóng và mát', 'Hot and cool'), a: room(round(VM * 373 / 298, 0), 'O₂ ở 100 °C', 'O₂ at 100 °C', q('≈ 31 L', '≈ 31 L')), b: room(VM, 'O₂ ở 25 °C', 'O₂ at 25 °C'), order: ['same', 'b', 'a'],
+      say: say('A: 1 mol khí O₂ ở 100 °C. B: 1 mol khí O₂ ở 25 °C. Áp suất đều là 1 bar.', 'A: 1 mol of O₂ gas at 100 °C. B: 1 mol of O₂ gas at 25 °C. The pressure is 1 bar for both.'),
+      why: say('Khí nóng nở ra. Vì vậy nói thể tích 1 mol khí thì phải kèm nhiệt độ và áp suất.', 'A gas expands when hot. So the volume of 1 mol of gas always goes with a temperature and a pressure.') }
+  ];
+  ROOM.forEach(function (c) { c.result = compare(c.a.V, c.b.V); if (c.std) c.say = q(STD.vi + c.say.vi, STD.en + c.say.en); });
+
+  function gasCase(id, M, vi, en, order, fire, why) {
+    var f = id === 'air' ? '' : pretty(id), who = id === 'air' ? q('không khí', 'air') : q('khí ' + f, f);
+    return { id: id, M: M, f: f, fire: fire, name: q(vi, en), order: order, result: Math.abs(M - AIR) <= 1 ? 'about' : M < AIR ? 'up' : 'down',
+      say: say('Bóng chứa ' + who.vi + ', 1 mol nặng ' + (id === 'air' ? 'khoảng ' : '') + M + ' g. 1 mol không khí bên ngoài nặng khoảng 29 g. Coi vỏ bóng không nặng gì, chênh 1 g thì coi như bằng.',
+        'The balloon holds ' + who.en + ': 1 mol is ' + (id === 'air' ? 'about ' : '') + M + ' g. 1 mol of the air outside is about 29 g. Take the skin as weightless, and count a gap of 1 g as equal.'),
+      why: why };
+  }
+  var FIRE = q(' Khí này dễ cháy nổ, tuyệt đối không làm bóng thật.', ' This gas can catch fire or explode: never make a real balloon with it.');
+  var AIRY = [
+    gasCase('H2', 2, 'H₂', 'H₂', ['up', 'about', 'down'], true, say('Cùng cỡ thì cùng số mol, mà mỗi mol H₂ nhẹ hơn không khí nhiều.', 'The same size means the same moles, and each mole of H₂ is far lighter than air.')),
+    gasCase('CO2', 44, 'CO₂', 'CO₂', ['about', 'down', 'up'], false, say('Mỗi mol CO₂ nặng hơn một mol không khí.', 'Each mole of CO₂ is heavier than a mole of air.')),
+    gasCase('air', 29, 'Không khí', 'Air', ['up', 'about', 'down'], false, say('Bên trong và bên ngoài nặng như nhau. Ngoài đời, vỏ bóng cũng nặng một chút nên bóng thổi bằng không khí rơi từ từ.', 'Inside and outside weigh the same. In real life the skin weighs a little, so a balloon filled with air sinks slowly.')),
+    gasCase('CH4', 16, 'CH₄', 'CH₄', ['down', 'about', 'up'], true, say('Phân tử CH₄ có tới 5 nguyên tử, nhưng một mol vẫn nhẹ hơn không khí.', 'A CH₄ molecule has 5 atoms, yet a mole of it is still lighter than air.')),
+    gasCase('O2', 32, 'O₂', 'O₂', ['about', 'up', 'down'], false, say('Mỗi mol O₂ nặng hơn một mol không khí vài gam, thế là đủ để chìm.', 'Each mole of O₂ is a few grams heavier than a mole of air, and that is enough to sink.')),
+    gasCase('N2', 28, 'N₂', 'N₂', ['about', 'down', 'up'], false, say('Phần lớn không khí là N₂, nên hai bên nặng gần như nhau.', 'Most of the air is N₂, so the two weigh nearly the same.'))
+  ];
+
+  /* ------------------------------------------------------------------ pictures of the games (400 x 262) */
+  var LEFT = 103, RIGHT = 297, BASE = 196;
+  function txt(x, y, t, size, color) { return KL.svg.t(x, y, t.vi, t.en, { size: size || 22.5, weight: 700, fill: color || INK }); }
+  function sheet(inner) { return '<rect width="400" height="262" rx="16" fill="#f8fafc"/>' + inner; }
+  function heads(c) {
+    return [['A', c.a, LEFT], ['B', c.b, RIGHT]].map(function (r) { return txt(r[2], 28, q(r[0], r[0]), 22, MUTED) + txt(r[2], 56, r[1].t); }).join('');
+  }
+  /** Packets of one side: one packet = 1 mol, a half packet = 0.5 mol, two in a row, standing on y = base. */
+  function stack(cx, base, s) {
+    var full = Math.floor(s.n), k = full + (s.n > full ? 1 : 0), out = '', i, row, inRow, hh, x, y;
+    for (i = 0; i < k; i++) {
+      row = Math.floor(i / 2); inRow = Math.min(2, k - row * 2); hh = i === full ? 28 : 50;
+      x = cx + (i % 2 - (inRow - 1) / 2) * 88; y = base - row * 52 - hh;
+      out += '<rect class="packet' + (i === full ? ' half' : '') + '" x="' + (x - 42) + '" y="' + y + '" width="84" height="' + hh + '" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>' +
+        txt(x, y + (s.tag.vi === s.tag.en ? hh / 2 + 6 : 19.9), s.tag, 22, '#78350f');
+    }
+    return out;
+  }
+  function ground(cx) { return '<path d="M' + (cx - 88) + ',' + (BASE + 2) + ' H' + (cx + 88) + '" stroke="' + MUTED + '" stroke-width="4" stroke-linecap="round"/>'; }
+  function unknown(x, y) { return txt(x, y, q('?', '?'), 34, '#7c3aed'); }
+  function drawCount(c, open) {
+    return sheet(heads(c) + [[c.a, LEFT], [c.b, RIGHT]].map(function (r) {
+      return ground(r[1]) + (open ? stack(r[1], BASE, r[0]) + txt(r[1], 226, q(model.sci(r[0].n, 'vi'), model.sci(r[0].n, 'en')), 22.5, '#6d28d9') : sack(r[1], BASE, 110, 96) + unknown(r[1], 164));
+    }).join(''));
+  }
+  function drawScale(c, open) {
+    return sheet(heads(c) + [[c.a, LEFT], [c.b, RIGHT]].map(function (r) {
+      var g = round(r[0].n * r[0].M);
+      return stack(r[1], BASE, r[0]) + scale(r[1], BASE, open ? { vi: num(g, 'vi') + ' g', en: num(g, 'en') + ' g' } : '? g', 176);
+    }).join(''));
+  }
+  /** Boxes drawn to scale: side = 54 px for 24.79 L, growing with the cube root of the volume. */
+  function drawRoom(c, open) {
+    return sheet(heads(c) + [[c.a, LEFT], [c.b, RIGHT]].map(function (r) {
+      var sz = round(54 * Math.cbrt(r[0].V / VM), 1);
+      return ground(r[1]) + (open ? cube(round(r[1] - sz * 0.675, 1), round(BASE - sz, 1), sz, sz < 10 ? BLUE : '', BLUE, 'room') + txt(r[1], 226, r[0].shown || litres(r[0].V), 22.5, '#1d4ed8') : unknown(r[1], 164));
+    }).join(''));
+  }
+  function drawAiry(c, open) {
+    var fl = open ? c.result : 'tied', cy = fl === 'up' ? 66 : fl === 'down' ? 186 : 118, col = GAS_COLOR[c.id] || ['#f1f5f9', '#475569'];
+    var g = '<rect x="16" y="20" width="368" height="212" fill="#fff" stroke="#94a3b8" stroke-width="2"/><rect x="16" y="232" width="368" height="10" fill="#d6d3d1"/>';
+    g += '<g data-role="gas-balloon" data-float="' + fl + '">' + balloon(90, cy, c.f, col[0], col[1], fl === 'down' ? -1 : fl === 'tied' ? 66 : 46) + '</g>';
+    if (fl === 'tied') g += '<rect x="76" y="222" width="28" height="10" rx="2" fill="' + INK + '"/>' + unknown(268, 66);
+    if (fl === 'up') g += arrow(140, 116, 140, 62, '#15803d', 5);
+    if (fl === 'down') g += arrow(140, 132, 140, 186, RED, 5);
+    if (fl === 'about') g += '<path d="M128,112 H152 M128,124 H152" stroke="' + MUTED + '" stroke-width="4" stroke-linecap="round"/>';
+    g += txt(268, 112, c.f ? q(c.f + ': ' + c.M + ' g', c.f + ': ' + c.M + ' g') : q('trong: 29 g', 'inside: 29 g'), 22.5) + txt(268, 162, q('ngoài: 29 g', 'outside: 29 g'), 22.5, MUTED);
+    return sheet(g);
+  }
+
+  var GAMES = {
+    count: { task: 'one-mol', list: COUNT, draw: drawCount, tab: q('Đếm hạt', 'Count'), pickCase: q('Con chọn hai bên', 'Pick a pair'),
+      ask: q('Bên nào nhiều hạt hơn?', 'Which side has more particles?'),
+      labels: { a: q('A nhiều hạt hơn', 'A has more'), b: q('B nhiều hạt hơn', 'B has more'), same: q('Số hạt bằng nhau', 'The same number') },
+      alt: q('Hai bên A và B; đoán xong mới hiện số gói, mỗi gói là 1 mol, và số hạt', 'Sides A and B; the packets, 1 mol each, and the number of particles show only after the guess') },
+    mass: { task: 'double', list: SCALE, draw: drawScale, tab: q('Nặng nhẹ', 'Weigh'), pickCase: q('Con chọn hai bên', 'Pick a pair'),
+      ask: q('Bên nào nặng hơn?', 'Which side is heavier?'),
+      labels: { a: q('A nặng hơn', 'A is heavier'), b: q('B nặng hơn', 'B is heavier'), same: q('Nặng bằng nhau', 'The same mass') },
+      alt: q('Hai cân A và B, mỗi gói trên cân là 1 mol; đoán xong mới hiện số gam', 'Scales A and B, each packet is 1 mol; the grams show only after the guess') },
+    gas: { task: 'gas', list: ROOM, draw: drawRoom, tab: q('Chiếm chỗ', 'Room'), pickCase: q('Con chọn hai bên', 'Pick a pair'),
+      ask: q('Bên nào chiếm thể tích lớn hơn?', 'Which side takes up more volume?'),
+      labels: { a: q('A lớn hơn', 'A is bigger'), b: q('B lớn hơn', 'B is bigger'), same: q('Thể tích bằng nhau', 'The same volume') },
+      alt: q('Hai bên A và B; đoán xong mới hiện hai khối thể tích vẽ theo tỉ lệ', 'Sides A and B; two boxes drawn to scale show the volumes only after the guess') },
+    balloon: { task: 'balloon', list: AIRY, draw: drawAiry, tab: q('Bóng bay', 'Balloons'), pickCase: q('Khí trong bóng (chỉ là hình vẽ)', 'Gas in the balloon (a drawing only)'),
+      ask: q('Thả dây thì bóng thế nào?', 'What happens when the string is let go?'),
+      labels: { up: q('Bay lên trần', 'Rises to the ceiling'), about: q('Gần như lơ lửng', 'Nearly floats'), down: q('Chìm xuống sàn', 'Sinks to the floor') },
+      alt: q('Một quả bóng buộc dây trong phòng; đoán xong mới thấy bóng bay lên, lơ lửng hay chìm', 'A tied balloon in a room; whether it rises, floats or sinks shows only after the guess') }
+  };
+  model.GAMES = GAMES; model.NEED = NEED; model.marks = marks;
+
   /* ------------------------------------------------------------------ widget */
   function moleScale(host, ctx) {
-    var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi, T = S.t;
-    var props = ctx.props || {};
-    var st = { mode: props.mode === 'balloon' ? 'balloon' : 'scale', id: 'CaCO3', n: 1, gas: 'N2', seen: {}, from1: true, tried: {}, reported: {} };
-    function markDone(id) {
-      if (st.reported[id]) return;
-      st.reported[id] = true;
-      ctx.done(id);
-    }
-    KL.ui.addStyle('c8-mole', '.c8m .wk-seg button{min-height:46px;min-width:46px}.c8m-pane[hidden]{display:none}' +
-      '.c8m .kl-svg{max-width:460px;display:block;margin:0 auto}.c8m .wk-controls{margin-top:.6rem}' +
+    var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear, mode = 'count', redraw = [];
+    KL.ui.addStyle('c8-mole', '.c8m .kl-svg{max-width:460px;display:block;margin:.6rem auto}.c8m .wk-seg{flex-wrap:wrap}.c8m .wk-seg button{min-height:46px;min-width:48px}.c8m .wk-group{margin-top:.6rem}' +
       'html[data-lang="both"] .c8m svg text.reading.en{display:none}');
     var wrap = h('div.c8m');
     host.appendChild(wrap);
 
-    function seg(label, options, get, set, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label.vi + ' / ' + label.en });
-      var buttons = options.map(function (o) {   // built once, so the button in use keeps the keyboard focus
-        var b = h('button', { type: 'button', 'data-value': String(o.value), onclick: function () { set(o.value); draw(); } }, bi(o.label));
-        box.appendChild(b);
-        return b;
-      });
-      function draw() { buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', get() === options[i].value ? 'true' : 'false'); }); }
-      draw();
-      return h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
-    }
-    function say(node, text) { KL.ui.clear(node).appendChild(bi(text)); }
-    function val(node, text, role) { node.appendChild(bi(text, 'span', 'wk-value')); if (role) node.lastChild.setAttribute('data-role', role); }
-
-    wrap.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn trò chơi', en: 'Choose a game' }, [
-      { value: 'scale', label: { vi: 'Cân mol', en: 'Mole scale' } },
-      { value: 'balloon', label: { vi: 'Bóng bay', en: 'Balloons' } }
-    ], function () { return st.mode; }, function (v) { st.mode = v; show(false); }, 'mode')]));
-
-    /* ---------- SCALE ---------- */
-    var W = 400, H = 250, PLAT = 176;
-    var scalePane = h('div.c8m-pane', { 'data-role': 'scale' });
-    var sSvg = S.create(W, H, { alt: { vi: 'Cân điện tử với các gói chất, mỗi gói là 1 mol; bên phải là thể tích nếu chất là khí', en: 'An electronic scale with packets of a substance, each packet 1 mol; on the right, the volume if it is a gas' } });
-    var sG = S.el('g');
-    sSvg.appendChild(sG);
-    var sRead = h('div.wk-readout', { 'data-role': 'readout' });
-    var sMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-    scalePane.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn chất', en: 'Choose a substance' }, SUBSTANCES.map(function (s) {
-      return { value: s.id, label: { vi: pretty(s.id) + ' · ' + s.name.vi.toLowerCase(), en: pretty(s.id) + ' · ' + s.name.en.toLowerCase() } };
-    }), function () { return st.id; }, function (v) { st.id = v; st.from1 = st.n === 1; renderScale(true); }, 'substance')]));
-    scalePane.appendChild(h('div.wk-controls', null, [seg({ vi: 'Số mol', en: 'Number of moles' }, AMOUNTS.map(function (n) {
-      return { value: n, label: { vi: num(n, 'vi') + ' mol', en: num(n, 'en') + ' mol' } };
-    }), function () { return st.n; }, setAmount, 'amount')]));
-    scalePane.appendChild(sSvg);
-    scalePane.appendChild(sRead);
-    scalePane.appendChild(sMsg);
-    wrap.appendChild(scalePane);
-
-    /** Task 'double': the same substance goes UP to 3 mol after it was shown at 1 mol; 3 down to 1, or a new substance, does not count. */
-    function setAmount(v) {
-      var up = v === 3 && st.n < 3 && st.from1;
-      st.n = v;
-      if (v === 1) st.from1 = true;
-      renderScale(true);
-      if (up) markDone('double');
-    }
-    function gasBoxes(n) {
-      var full = Math.floor(n), half = n - full > 0 ? 1 : 0, k = full + half, s = '', B = k > 3 ? 36 : 46;
-      for (var i = 0; i < k; i++) {
-        var x = 305 + (i - (k - 1) / 2) * (B + 8) - B / 2, hh = i === full ? B / 2 : B;
-        s += '<rect class="gas-box' + (i === full ? ' half' : '') + '" x="' + f1(x) + '" y="' + (PLAT - hh) + '" width="' + B + '" height="' + hh + '" rx="4" fill="#e0f2fe" stroke="' + BLUE + '" stroke-width="2.5"/>';
-        [[0.25, 0.3], [0.7, 0.25], [0.45, 0.7], [0.8, 0.75]].forEach(function (p) {
-          if (hh === B || p[1] > 0.5) s += '<circle cx="' + f1(x + p[0] * B) + '" cy="' + f1(PLAT - hh + (hh === B ? p[1] : (p[1] - 0.5) * 2) * hh) + '" r="3" fill="' + BLUE + '"/>';
+    /** Buttons are built once and only updated, so the one in use keeps the keyboard focus. */
+    function seg(role, label, values, look, press) {
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v);
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== o.label.vi) { clear(b.el).appendChild(bi(o.label)); b.was = o.label.vi; }
         });
-      }
-      return s;
-    }
-    function renderScale(fromUser) {
-      var r = model.reading(st.id, st.n), s = substance(st.id);
-      if (fromUser) st.seen[st.id + '@' + st.n] = true;
-      var g = '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="#f8fafc"/>' +
-        '<line x1="210" y1="20" x2="210" y2="236" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
-        T(105, 30, 'Khối lượng', 'Mass', { size: 23, weight: 800, fill: INK }) +
-        T(305, 30, 'Thể tích khí', 'Gas volume', { size: 23, weight: 800, fill: INK }) +
-        scale(105, PLAT, { vi: num(r.m, 'vi') + ' g', en: num(r.m, 'en') + ' g' }, 160) +
-        packets(105, PLAT, st.id, st.n);
-      if (r.V != null) g += gasBoxes(st.n);
-      else g += '<g data-role="no-gas-volume"><rect x="270" y="' + (PLAT - 60) + '" width="60" height="60" rx="4" fill="none" stroke="' + MUTED + '" stroke-width="2.5" stroke-dasharray="6 5"/>' +
-        '<path d="M276,' + (PLAT - 54) + ' L324,' + (PLAT - 6) + ' M324,' + (PLAT - 54) + ' L276,' + (PLAT - 6) + '" stroke="' + RED + '" stroke-width="4" stroke-linecap="round"/></g>';
-      sG.innerHTML = g;
-      var pw = r.particle === 'atom' ? { vi: 'nguyên tử', en: 'atoms' } : r.particle === 'unit' ? { vi: 'hạt', en: 'particles' } : { vi: 'phân tử', en: 'molecules' };
-      KL.ui.clear(sRead);
-      val(sRead, { vi: 'M = ' + num(r.M, 'vi') + ' g/mol', en: 'M = ' + num(r.M, 'en') + ' g/mol' }, 'M');
-      val(sRead, { vi: 'm = ' + num(st.n, 'vi') + ' × ' + num(r.M, 'vi') + ' = ' + num(r.m, 'vi') + ' g', en: 'm = ' + num(st.n, 'en') + ' × ' + num(r.M, 'en') + ' = ' + num(r.m, 'en') + ' g' }, 'm');
-      val(sRead, { vi: 'Số ' + pw.vi + ' = ' + num(st.n, 'vi') + ' × 6,022 × 10²³ = ' + model.sci(st.n, 'vi'), en: 'Number of ' + pw.en + ' = ' + num(st.n, 'en') + ' × 6.022 × 10²³ = ' + model.sci(st.n, 'en') }, 'particles');
-      if (r.V != null) val(sRead, { vi: 'V = ' + num(st.n, 'vi') + ' × 24,79 = ' + num(r.V, 'vi') + ' L', en: 'V = ' + num(st.n, 'en') + ' × 24.79 = ' + num(r.V, 'en') + ' L' }, 'V');
-      else val(sRead, { vi: 'V: không dùng 24,79 L', en: 'V: 24.79 L does not apply' }, 'V');
-      var m = { vi: num(st.n, 'vi') + ' mol ' + s.name.vi.toLowerCase() + ' nặng ' + num(r.m, 'vi') + ' g.', en: num(st.n, 'en') + ' mol of ' + s.name.en.toLowerCase() + ' weighs ' + num(r.m, 'en') + ' g.' };
-      if (r.V != null) {
-        m.vi += ' Ở điều kiện chuẩn (25 °C, 1 bar), lượng khí này chiếm ' + num(r.V, 'vi') + ' L. Chất khí nào cũng vậy nếu cùng số mol.';
-        m.en += ' At standard conditions (25 °C, 1 bar) this gas takes up ' + num(r.V, 'en') + ' L. Any gas does, for the same number of moles.';
-        if (s.flammable) { m.vi += ' Hình vẽ chỉ minh hoạ: khí này dễ cháy nổ, không tự làm thật.'; m.en += ' Drawing only: this gas catches fire easily; never try it for real.'; }
-      } else if (st.id === 'H2O') {
-        m.vi += ' Nước lỏng không dùng 24,79 L (chỉ cho chất khí ở 25 °C, 1 bar): 1 mol nước lỏng chỉ chiếm khoảng 18 mL.';
-        m.en += ' Liquid water does not use 24.79 L (gases at 25 °C, 1 bar only): 1 mol of liquid water is only about 18 mL.';
-      } else {
-        m.vi += ' Đây là chất rắn, nên không dùng thể tích mol 24,79 L của chất khí ở 25 °C, 1 bar.';
-        m.en += ' This is a solid, so the 24.79 L molar volume of gases at 25 °C, 1 bar does not apply.';
-      }
-      say(sMsg, m);
-      if (fromUser) {
-        if (st.seen['C@1'] && st.seen['H2O@1'] && st.seen['Fe@1']) markDone('one-mol');
-        if (AMOUNTS.some(function (n) { return GASES.filter(function (gid) { return st.seen[gid + '@' + n]; }).length >= 2; })) markDone('gas');
-      }
-    }
-
-    /* ---------- BALLOON ---------- */
-    var bPane = h('div.c8m-pane', { 'data-role': 'balloon' });
-    var bSvg = S.create(W, H, { alt: { vi: 'Một quả bóng bay trong phòng đầy không khí', en: 'A balloon in a room full of air' } });
-    var bG = S.el('g');
-    bSvg.appendChild(bG);
-    var bRead = h('div.wk-readout', { 'data-role': 'breadout' });
-    var bMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'bmsg' });
-    bPane.appendChild(h('div.wk-controls', null, [seg({ vi: 'Khí trong bóng (chỉ là hình vẽ)', en: 'Gas in the balloon (a drawing only)' }, GASES.map(function (gid) {
-      var s = substance(gid);
-      return { value: gid, label: { vi: pretty(gid) + ' · ' + s.name.vi.toLowerCase().replace('khí ', ''), en: pretty(gid) + ' · ' + s.name.en.toLowerCase() } };
-    }), function () { return st.gas; }, function (v) { st.gas = v; renderBalloon(true); }, 'gas')]));
-    bPane.appendChild(bSvg);
-    bPane.appendChild(bRead);
-    bPane.appendChild(bMsg);
-    wrap.appendChild(bPane);
-
-    var CEIL = 24, FLOOR = 232;
-    function renderBalloon(fromUser) {
-      var gid = st.gas, s = substance(gid), M = molarMass(gid), d = M / AIR, fl = model.floatOf(gid), c = GAS_COLOR[gid];
-      if (fromUser) st.tried[gid] = true;
-      var cy = fl === 'up' ? CEIL + 40 : fl === 'down' ? FLOOR - 46 : 118;
-      var g = '<rect x="0" y="0" width="' + W + '" height="' + H + '" rx="14" fill="#f8fafc"/>' +
-        '<rect x="16" y="' + CEIL + '" width="368" height="' + (FLOOR - CEIL) + '" fill="#fff" stroke="#94a3b8" stroke-width="2"/>' +
-        '<rect x="16" y="' + FLOOR + '" width="368" height="10" fill="#d6d3d1"/>';
-      [[50, 60], [90, 140], [60, 200], [130, 90], [120, 190], [300, 70], [340, 150], [320, 210], [270, 120], [360, 100], [80, 100], [300, 190]].forEach(function (p) {
-        g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="#cbd5e1"/>';
       });
-      g += '<g data-role="gas-balloon" data-float="' + fl + '">' + balloon(200, cy, gid, c[0], c[1], fl === 'down' ? -1 : fl === 'up' ? 60 : 50) + '</g>';
-      if (fl === 'up') g += arrow(262, cy + 30, 262, cy - 20, '#15803d', 5);
-      else if (fl === 'down') g += arrow(262, cy - 40, 262, cy + 10, RED, 5);
-      else g += '<path d="M248,' + (cy - 4) + ' L280,' + (cy - 4) + ' M248,' + (cy + 6) + ' L280,' + (cy + 6) + '" stroke="' + MUTED + '" stroke-width="4" stroke-linecap="round"/>';
-      bG.innerHTML = g;
-      var dv = { vi: num(d, 'vi', 2), en: num(d, 'en', 2) }, eq = round(d, 2) === round(d, 6) ? ' = ' : ' ≈ ';
-      KL.ui.clear(bRead);
-      val(bRead, { vi: 'M = ' + num(M, 'vi') + ' g/mol', en: 'M = ' + num(M, 'en') + ' g/mol' }, 'M');
-      val(bRead, { vi: 'Không khí: M ≈ 29 g/mol', en: 'Air: M ≈ 29 g/mol' }, 'air');
-      val(bRead, { vi: 'd = ' + num(M, 'vi') + ' / 29' + eq + dv.vi, en: 'd = ' + num(M, 'en') + ' / 29' + eq + dv.en }, 'd');
-      var m;
-      if (fl === 'up') m = { vi: s.name.vi + ' nhẹ hơn không khí (d < 1) nên bóng bay lên trần.', en: s.name.en + ' is lighter than air (d < 1), so the balloon rises to the ceiling.' };
-      else if (fl === 'down') m = { vi: s.name.vi + ' nặng hơn không khí (d > 1) nên bóng rơi xuống sàn.', en: s.name.en + ' is heavier than air (d > 1), so the balloon sinks to the floor.' };
-      else m = { vi: s.name.vi + ' nặng gần bằng không khí (d ≈ ' + dv.vi + '), bóng gần như lơ lửng. Thật ra vỏ bóng có khối lượng nên bóng sẽ rơi từ từ.', en: s.name.en + ' weighs almost the same as air (d ≈ ' + dv.en + '), so the balloon nearly floats. In real life the rubber has mass, so it sinks slowly.' };
-      if (s.flammable) { m.vi += ' Hình vẽ chỉ minh hoạ: khí này dễ cháy nổ, tuyệt đối không làm bóng thật.'; m.en += ' Drawing only: this gas can catch fire or explode; never make a real balloon with it.'; }
-      say(bMsg, m);
-      if (fromUser && st.tried.H2 && st.tried.CO2) markDone('balloon');
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(label)]), h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label.vi + ' / ' + label.en }, btns.map(function (b) { return b.el; }))]);
     }
 
-    function show(fromUser) {
-      scalePane.hidden = st.mode !== 'scale';
-      bPane.hidden = st.mode !== 'balloon';
-      if (st.mode === 'scale') renderScale(!!fromUser); else renderBalloon(!!fromUser);
-    }
-    show(false);
+    wrap.appendChild(seg('mode', q('Con chơi trò nào?', 'Which game?'), Object.keys(GAMES), function (v) { return { pressed: mode === v, label: GAMES[v].tab }; }, function (v) { mode = v; }));
+
+    Object.keys(GAMES).forEach(function (key) {
+      var g = GAMES[key], st = { at: 0, pick: null, seen: null, note: null }, b = marks(g.list.map(function (c) { return c.id; }));
+      function now() { return g.list[st.at]; }
+      function full(c) { var f = c.fire ? FIRE : q('', ''); return q(g.labels[c.result].vi + '. ' + c.why.vi + f.vi, g.labels[c.result].en + '. ' + c.why.en + f.en); }
+      var WAIT = q('Câu này đang để sau. Con đoán đúng một câu mới đã.', 'This one is waiting. Get a new one right first.');
+      var pic = KL.svg.create(400, 262, { alt: g.alt });
+      pic.setAttribute('data-role', 'picture');
+      var ask = h('div.wk-readout', { 'data-role': 'ask-' + key }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg-' + key });
+      var panel = h('div', { 'data-role': 'panel-' + key }, [
+        seg(key + '-case', g.pickCase, g.list.map(function (_, i) { return i; }), function (i) {
+          var c = g.list[i], m = b.ok[c.id] ? 'ok' : b.lock[c.id] ? 'lock' : '', t = m === 'ok' ? ' ✓' : m ? ' ✗' : '';
+          return { pressed: st.at === i, mark: m, label: q(c.name.vi + t, c.name.en + t) };
+        }, function (i) {
+          st.at = i; st.pick = null; st.note = null; st.seen = null;
+          if (b.ok[now().id]) { st.seen = now().id; st.note = full(now()); }
+          if (b.lock[now().id]) st.note = WAIT;
+        }),
+        ask, pic,
+        seg(key + '-pick', q('Con đoán', 'Your guess'), [0, 1, 2], function (i) { return { pressed: st.pick === i, label: g.labels[now().order[i]] }; }, function (i) {
+          var c = now(), right = c.order[i] === c.result, res, f = full(c), tail;
+          if (b.lock[c.id]) { st.note = WAIT; return; }
+          if (b.ok[c.id]) { st.note = q('Câu này con đã đoán đúng. Con chọn câu khác nhé.', 'You already have this one. Pick another.'); return; }
+          res = b.guess(c.id, right); st.pick = i; st.seen = c.id;
+          tail = right ? (res.freed ? q(' Câu sai lúc trước đã mở lại.', ' The one you missed is open again.') : q('', ''))
+            : res.reopened ? q(' Con được thử lại các câu còn lại.', ' You can try the remaining ones again.') : q(' Con đoán đúng một câu mới rồi quay lại câu này.', ' Get a new one right, then come back to this one.');
+          st.note = q((right ? 'Đúng. ' : 'Chưa đúng. ') + f.vi + tail.vi, (right ? 'Right. ' : 'Not yet. ') + f.en + tail.en);
+          if (b.count() >= NEED) ctx.done(g.task);
+        }),
+        msg]);
+      wrap.appendChild(panel);
+      var was = '';
+      redraw.push(function () {
+        var c = now();
+        panel.hidden = mode !== key;
+        pic.innerHTML = g.draw(c, st.seen === c.id);
+        if (was !== c.id) { clear(ask).appendChild(bi(q(c.say.vi + ' ' + g.ask.vi, c.say.en + ' ' + g.ask.en))); was = c.id; }
+        clear(msg).appendChild(bi(st.note || q('Đoán trước, rồi mới thấy kết quả. Đã đúng ' + b.count() + ' câu.', 'Guess first, then see the result. Right so far: ' + b.count() + '.')));
+      });
+    });
+    function render() { redraw.forEach(function (f) { f(); }); }
+    render();
     return { destroy: function () {} };
   }
   moleScale.model = model;

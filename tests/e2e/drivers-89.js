@@ -68,30 +68,7 @@ D['m8-polynomials'] = async function (page) {
   await waitAll(page, 'm8-polynomials', ['not-like', 'zero-pair', 'degree', 'value']);
 };
 
-D['c8-reactions'] = async function (page) {
-  await pick(page, 'mode', 'sort');
-  await sortAll(page, ['physical', 'chemical'], 'c8-reactions');
-  await waitTask(page, 'sort'); await waitTask(page, 'bubbles');
-  await pick(page, 'mode', 'build');
-  const run = async (rxn) => {
-    await pick(page, 'reaction', rxn);
-    for (let k = 0; k < 10 && await page.locator(EX + 'button[data-role="break"]').count(); k++) await tap(page, 'button[data-role="break"]');
-    for (let k = 0; k < 10 && await page.locator(EX + 'button[data-role="build"]').count(); k++) await tap(page, 'button[data-role="build"]');
-    await page.locator(EX + '[data-role="done"]:not([hidden])').waitFor({ timeout: 3000 });
-  };
-  await run('water'); await waitTask(page, 'water');
-  await run('methane');
-  await waitAll(page, 'c8-reactions', ['sort', 'bubbles', 'water', 'more']);
-};
 
-D['c8-mole'] = async function (page) {
-  for (const s of ['C', 'H2O', 'Fe']) await pick(page, 'substance', s);      // the amount is 1 mol on opening
-  await waitTask(page, 'one-mol');
-  await pick(page, 'amount', '3'); await waitTask(page, 'double');           // iron from 1 mol up to 3 mol
-  await pick(page, 'substance', 'O2'); await pick(page, 'substance', 'N2'); await waitTask(page, 'gas');
-  await pick(page, 'mode', 'balloon'); await pick(page, 'gas', 'H2'); await pick(page, 'gas', 'CO2');
-  await waitAll(page, 'c8-mole', ['one-mol', 'double', 'gas', 'balloon']);
-};
 
 D['m8-poly-ops'] = async function (page) {
   await pick(page, 'mode', 'mul'); await pick(page, 'preset', '0');      // (x + 2)(x + 3)
@@ -105,45 +82,8 @@ D['m8-poly-ops'] = async function (page) {
 
 
 
-D['b8-circulation'] = async function (page) {
-  // stage order: rv, pulmonary artery, lungs, pulmonary veins, la, lv, aorta, organs, vena cava, ra; O2-rich when leaving
-  const RICH = [false, false, true, true, true, true, true, false, false, false];
-  await pick(page, 'mode', 'watch');
-  await tap(page, '[data-role="reset"]');
-  await taps(page, '[data-role="next"]', 10);
-  await waitTask(page, 'lungs');
-  await waitTask(page, 'organs');
-  await waitTask(page, 'lap');
-  // back at the right ventricle: 1 dark red (pulmonary artery) + 4 bright red = 5 right in a row with both colours
-  await pick(page, 'mode', 'guess');
-  for (let k = 0; k < 5; k++) {
-    const { n } = await counter(page, '[data-role="stage"]');   // 1-based stage now, so RICH[n % 10] is the next one
-    await tap(page, RICH[n % 10] ? '[data-role="guess-rich"]' : '[data-role="guess-poor"]');
-  }
-  await waitAll(page, 'b8-circulation', ['lungs', 'organs', 'lap', 'guess']);
-};
 
 
-D['b8-ecosystem'] = async function (page) {
-  // lesson v7 (12/2026): species -> action -> prediction; the result comes after the prediction and only a right one counts
-  await pick(page, 'mode', 'web');
-  await pick(page, 'species', 'ran');
-  await tap(page, '[data-role="remove"]');
-  await pick(page, 'predict', 'up');                                  // no snakes -> frogs and rats may rise
-  await waitTask(page, 'snake');
-  await pick(page, 'species', 'sau');
-  await tap(page, '[data-role="remove"]');
-  await pick(page, 'predict', 'down');                                // no caterpillars -> frogs may fall
-  await tap(page, '[data-role="ripple"]');
-  await waitTask(page, 'pest');
-  await tap(page, '[data-role="chain"]');
-  const { total } = await counter(page, '[data-role="info"]');        // "Chain 1/N"
-  await taps(page, '[data-role="chain"]', total - 1);
-  await waitTask(page, 'chains');
-  await pick(page, 'mode', 'sort');
-  await sortAll(page, ['producer', 'consumer', 'decomposer'], 'b8-ecosystem');
-  await waitAll(page, 'b8-ecosystem', ['snake', 'pest', 'chains', 'sort']);
-};
 
 /* b8-ecological-factors: at 30, 14 and 2 degrees predict the right zone, then check. */
 

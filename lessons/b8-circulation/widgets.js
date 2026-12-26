@@ -1,9 +1,8 @@
 /* [Opus] b8-circulation widgets.
- * "b8-circulation/red-cell-trip": follow one red blood cell round the double circulation, one stage per tap:
- *   right ventricle -> pulmonary artery -> lung capillaries -> pulmonary veins -> left atrium -> left ventricle -> aorta
- *   -> capillaries in the organs -> vena cava -> right atrium -> (back to the right ventricle).
- * The cell is bright red when its blood is rich in oxygen and dark red when it is poor (real colours); the vessels use the
- * usual diagram code: red = rich in O2, blue-violet = poor in O2. Mode "guess": predict the colour at the next stage first.
+ * "b8-circulation/red-cell-trip": four guess-first games about one red blood cell, one for each task:
+ *   lungs = does its colour change here, organs = which kind of vessel, lap = which stop comes next, guess = does the valve open or shut.
+ * Vessel colours are the usual diagram code (red = rich in O2, blue-violet = poor in O2); real blood is always red. In the games the
+ * vessels stay grey: whether the pulmonary artery is rich or poor in O2 is a question of the Why step.
  * Heart seen FROM THE FRONT: the left of the picture is the person's RIGHT side (right atrium, right ventricle).
  * Pure model: KL.widgets['b8-circulation/red-cell-trip'].model (no DOM, unit-tested). model.draw = SVG string kit shared with lesson.js.
  */
@@ -176,11 +175,11 @@
   function halo(list) { return '<polyline points="' + pts(list) + '" fill="none" stroke="#facc15" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>'; }
   function haloRect(r, pad) { pad = pad || 5; return '<rect x="' + (r.x - pad) + '" y="' + (r.y - pad) + '" width="' + (r.w + 2 * pad) + '" height="' + (r.h + 2 * pad) + '" rx="16" fill="none" stroke="#facc15" stroke-width="8" opacity="0.85"/>'; }
 
-  /** Height of the drawing: 444, plus 52 for each row of vessel names and 50 for the colour key. */
+  /** Height of the drawing: 444, plus 104 for the two vessel names of each loop and 50 for the colour key. */
   function circuitH(o) {
     o = o || {};
     var rows = o.names ? (o.pul == null || o.pul === 1 ? 1 : 0) + (o.sys == null || o.sys === 1 ? 1 : 0) : 0;
-    return G.H + rows * 52 + (o.key ? 50 : 0) + (rows && !o.key ? 4 : 0);
+    return G.H + rows * 104 + (o.key ? 50 : 0) + (rows && !o.key ? 4 : 0);
   }
   /** The double circulation (viewBox 400 x circuitH(o)).
    *  o: { labels: true, names: false (vessel names below), key: false, pul: 1, sys: 1 (opacity of each loop), hi: stageId,
@@ -196,7 +195,7 @@
     function vess(list, id) { return vessel(list, col(id), id, BY[id].o2).replace(seen(id) ? /$^/ : / data-o2="\w+"/, ''); }
     function badges(loop) {
       return VESSELS.filter(function (v) { return v.loop === loop; }).map(function (v) {
-        return '<circle class="badge" data-stage="' + v.id + '" cx="' + v.x + '" cy="' + v.y + '" r="14" fill="#fff" stroke="' + col(v.id) + '" stroke-width="3"/>' + T(v.x, v.y + 8, String(v.n), String(v.n), { size: 22, weight: 800, fill: word(v.id) });
+        return '<rect class="badge" data-stage="' + v.id + '" x="' + (v.x - 14) + '" y="' + (v.y - 15) + '" width="28" height="30" rx="14" fill="#fff" stroke="' + col(v.id) + '" stroke-width="3"/>' + T(v.x, v.y + 7, String(v.n), String(v.n), { size: 22, weight: 800, fill: word(v.id) });
       }).join('');
     }
     /* highlight behind the current stage */
@@ -220,16 +219,16 @@
       bed(B.x + B.w, B.x, B.cy, 'organs') +
       vess(G.ao, 'aorta') + vess(G.vc, 'vena-cava') +
       chev(365, 300, 0, '#fff', 0.8) + chev(22, 336, -90, '#fff') + chev(22, 222, -90, '#fff') + chev(38, 368, 180, '#fff', 0.8) +
-      (lb ? lab(200, 400, 'Các cơ quan', 'Body organs', '#9a3412', 23) + badges('systemic') : '') +
+      (lb ? lab(o.gas ? 206 : 200, 398, 'Các cơ quan', 'Body organs', '#9a3412', 22) + badges('systemic') : '') +
       '</g>';
     /* gas exchange arrows */
     if (o.gas === 'lungs' || o.gas === 'both') {
-      s += arrow(266, 18, 266, 58, '#0f766e', 4) + arrow(134, 58, 134, 18, MUTED, 4) +
-        T(276, 44, 'O₂', 'O₂', { size: 22, weight: 800, fill: '#0f766e', anchor: 'start' }) + T(124, 44, 'CO₂', 'CO₂', { size: 22, weight: 800, fill: MUTED, anchor: 'end' });
+      s += arrow(266, 18, 266, 58, '#0f766e', 4) + arrow(140, 58, 140, 18, MUTED, 4) +
+        T(281, 44, 'O₂', 'O₂', { size: 22, weight: 800, fill: '#0f766e', anchor: 'start' }) + T(126, 44, 'CO₂', 'CO₂', { size: 22, weight: 800, fill: MUTED, anchor: 'end' });
     }
     if (o.gas === 'organs' || o.gas === 'both') {
-      s += arrow(284, 382, 284, 424, '#0f766e', 4) + arrow(116, 424, 116, 382, MUTED, 4) +
-        T(296, 412, 'O₂', 'O₂', { size: 22, weight: 800, fill: '#0f766e', anchor: 'start' }) + T(104, 412, 'CO₂', 'CO₂', { size: 22, weight: 800, fill: MUTED, anchor: 'end' });
+      s += arrow(296, 382, 296, 424, '#0f766e', 4) + arrow(115, 424, 115, 382, MUTED, 4) +
+        T(311, 412, 'O₂', 'O₂', { size: 22, weight: 800, fill: '#0f766e', anchor: 'start' }) + T(101, 412, 'CO₂', 'CO₂', { size: 22, weight: 800, fill: MUTED, anchor: 'end' });
     }
     /* heart: picture-left = person's right side (poor blood), picture-right = person's left side (rich blood) */
     var Hh = G.heart;
@@ -245,43 +244,43 @@
     /* one-way valves between atrium and ventricle */
     [116, 284].forEach(function (x) { s += '<path class="valve" d="M' + (x - 8) + ',214 L' + (x + 8) + ',214 L' + x + ',226 Z" fill="#fff" stroke="' + INK + '" stroke-width="1.5"/>'; });
     if (lb) {
-      s += lab(116, 154, 'nhĩ phải', 'right atrium', word('ra'), 22) + lab(284, 154, 'nhĩ trái', 'left atrium', word('la'), 22) +
-        lab(118, 250, 'thất phải', 'R. ventricle', word('rv'), 22) + lab(277, 250, 'thất trái', 'L. ventricle', word('lv'), 22);
+      s += lab(116, 159, 'nhĩ phải', 'R atrium', word('ra'), 22) + lab(284, 159, 'nhĩ trái', 'L atrium', word('la'), 22) +
+        lab(125, 255, 'thất phải', 'R ventricle', word('rv'), 22) + lab(275, 255, 'thất trái', 'L ventricle', word('lv'), 22);
     }
     var y = G.H + 20;
     if (o.names) ['pulmonary', 'systemic'].forEach(function (loop) {
       if ((loop === 'pulmonary' ? pul : sys) !== 1) return;
       VESSELS.filter(function (v) { return v.loop === loop; }).forEach(function (v, i) {
-        s += lab(i ? 204 : 4, y, v.n + ' ' + BY[v.id].name.vi, v.n + ' ' + BY[v.id].name.en, word(v.id), 22, 'start');
+        s += lab(10, y + i * 52, v.n + ' ' + BY[v.id].name.vi, v.n + ' ' + BY[v.id].name.en, word(v.id), 22, 'start');
       });
-      y += 52;
+      y += 104;
     });
     if (o.key) {
-      s += '<rect class="key" x="12" y="' + (y - 11) + '" width="20" height="12" rx="4" fill="' + RICH + '"/>' + lab(38, y, 'giàu O₂', 'rich in O₂', INK, 22, 'start') +
-        '<rect class="key" x="142" y="' + (y - 11) + '" width="20" height="12" rx="4" fill="' + POOR + '"/>' + lab(168, y, 'nghèo O₂ (quy ước)', 'poor in O₂ (code)', INK, 22, 'start');
+      s += '<rect class="key" x="12" y="' + (y - 11) + '" width="20" height="12" rx="4" fill="' + RICH + '"/>' + lab(42, y, 'giàu O₂', 'rich in O₂', INK, 22, 'start') +
+        '<rect class="key" x="192" y="' + (y - 11) + '" width="20" height="12" rx="4" fill="' + POOR + '"/>' + lab(222, y, 'nghèo O₂', 'poor in O₂', INK, 22, 'start');
     }
     return s;
   }
 
   /* ---------- the heart alone, seen from the front (viewBox 400 x 340) ----------
    * o: { colour: 'o2' | 'plain', labels: true, sides: true } */
-  var HB = { ra: { x: 22, y: 66, w: 168, h: 80 }, la: { x: 210, y: 66, w: 168, h: 80 }, rv: { x: 22, y: 154, w: 170, h: 126 }, lv: { x: 208, y: 154, w: 170, h: 126 } };
+  var HB = { ra: { x: 10, y: 66, w: 182, h: 80 }, la: { x: 208, y: 66, w: 182, h: 80 }, rv: { x: 10, y: 154, w: 182, h: 126 }, lv: { x: 208, y: 154, w: 182, h: 126 } };
   function heartBig(o) {
     o = o || {};
-    var s = '<path class="heart" d="M34,52 Q10,52 10,76 L10,240 Q14,292 130,312 Q210,326 262,330 Q340,310 376,274 Q390,256 390,232 L390,76 Q390,52 366,52 Z" fill="' + HEART + '" stroke="' + HEART_EDGE + '" stroke-width="3"/>';
+    var s = '<path class="heart" d="M28,52 Q4,52 4,76 L4,240 Q8,292 130,312 Q210,326 262,330 Q346,310 382,274 Q396,256 396,232 L396,76 Q396,52 372,52 Z" fill="' + HEART + '" stroke="' + HEART_EDGE + '" stroke-width="3"/>';
     ['ra', 'la', 'rv', 'lv'].forEach(function (id) {
       var r = HB[id], rich = BY[id].o2, plain = o.colour !== 'o2';
       var fill = plain ? '#fff1f2' : (rich ? RICH_SOFT : POOR_SOFT), stroke = plain ? HEART_EDGE : (rich ? RICH : POOR);
       s += '<rect class="chamber" data-stage="' + id + '" data-side="' + BY[id].side + '" x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" rx="16" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (id === 'lv' ? 7 : 3) + '"/>';
     });
     s += '<rect class="septum" x="194" y="62" width="12" height="218" rx="4" fill="' + HEART_EDGE + '"/>';
-    [106, 294].forEach(function (x) { s += '<path class="valve" d="M' + (x - 11) + ',145 L' + (x + 11) + ',145 L' + x + ',160 Z" fill="#fff" stroke="' + INK + '" stroke-width="2"/>'; });
+    [101, 299].forEach(function (x) { s += '<path class="valve" d="M' + (x - 11) + ',145 L' + (x + 11) + ',145 L' + x + ',160 Z" fill="#fff" stroke="' + INK + '" stroke-width="2"/>'; });
     if (o.labels !== false) {
       var cR = o.colour === 'o2' ? POOR : INK, cL = o.colour === 'o2' ? RICH : INK;
-      s += lab(106, 100, 'Tâm nhĩ phải', 'Right atrium', cR, 22) + lab(294, 100, 'Tâm nhĩ trái', 'Left atrium', cL, 22) +
-        lab(106, 188, 'Tâm thất phải', 'Right ventricle', cR, 22) + lab(293, 188, 'Tâm thất trái', 'Left ventricle', cL, 22);
+      s += lab(101, 100, 'Nhĩ phải', 'Right atrium', cR, 22) + lab(299, 100, 'Nhĩ trái', 'Left atrium', cL, 22) +
+        lab(101, 188, 'Thất phải', 'Right ventricle', cR, 22) + lab(299, 188, 'Thất trái', 'Left ventricle', cL, 22);
     }
-    if (o.sides !== false) s += lab(106, 22, 'phải của người', "person's right", MUTED, 22) + lab(294, 22, 'trái của người', "person's left", MUTED, 22);
+    if (o.sides !== false) s += lab(101, 22, 'phải cơ thể', "body's right", MUTED, 22) + lab(299, 22, 'trái cơ thể', "body's left", MUTED, 22);
     return s;
   }
 
@@ -322,145 +321,256 @@
     chev: chev, lab: lab, pts: pts, arrow: arrow, vessel: vessel, capillary: capillary,
     C: { RICH: RICH, POOR: POOR, MIX: MIX, RICH_SOFT: RICH_SOFT, POOR_SOFT: POOR_SOFT, CELL_RICH: CELL_RICH, CELL_POOR: CELL_POOR, INK: INK, MUTED: MUTED, HEART: HEART, HEART_EDGE: HEART_EDGE } };
 
-  /* ================= the widget ================= */
-  var CIRCUIT_NAME = { pulmonary: { vi: 'vòng tuần hoàn nhỏ (tim → phổi → tim)', en: 'pulmonary circulation (heart → lungs → heart)' },
-    systemic: { vi: 'vòng tuần hoàn lớn (tim → các cơ quan → tim)', en: 'systemic circulation (heart → organs → heart)' } };
+  /* ================= the four guess-first games ================= */
+  function q(vi, en) { return { vi: vi, en: en }; }
+  var TEAL = '#0f766e', PURPLE = '#7c3aed', TUBE = '#fecaca';
+  function card(inner, H) { return '<svg viewBox="0 0 400 ' + H + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + H + '" rx="16" fill="#f8fafc"/>' + inner + '</svg>'; }
+  function what(x, y) { return T(x, y, '?', '?', { size: 30, weight: 800, fill: PURPLE }); }
+  function stroke(d, color, w, more) { return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (more || '') + '/>'; }
+  function heartMark(cx, cy, k) {
+    var p = function (x, y) { return r2(cx + x * k) + ',' + r2(cy + y * k); };
+    return '<path class="heart-mark" d="M' + p(0, 40) + ' C' + p(-40, 10) + ' ' + p(-60, -20) + ' ' + p(-40, -40) + ' C' + p(-22, -58) + ' ' + p(-4, -48) + ' ' + p(0, -34) + ' C' + p(4, -48) + ' ' + p(22, -58) + ' ' + p(40, -40) + ' C' + p(60, -20) + ' ' + p(40, 10) + ' ' + p(0, 40) + ' Z" fill="' + HEART + '" stroke="' + HEART_EDGE + '" stroke-width="3"/>';
+  }
 
+  /* game 1: one red cell before and after a place; both colours stay hidden until the guess */
+  var PLACE = {
+    sac: '<circle cx="200" cy="104" r="30" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>',
+    kidney: '<path d="M186,74 C150,74 150,134 190,134 C222,134 206,118 216,108 C232,96 226,74 186,74 Z" fill="#fca5a5" stroke="#9f1239" stroke-width="3"/>',
+    bone: '<path d="M164,106 L236,106" stroke="#a8a29e" stroke-width="22" stroke-linecap="round"/><path d="M164,106 L236,106" stroke="#fafaf9" stroke-width="16" stroke-linecap="round"/>' + [[156, 96], [156, 116], [244, 96], [244, 116]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="12" fill="#fafaf9" stroke="#a8a29e" stroke-width="3"/>'; }).join(''),
+    heart: heartMark(200, 108, 0.6),
+    artery: chev(150, 106, 0, MUTED, 1.4) + chev(200, 106, 0, MUTED, 1.4) + chev(250, 106, 0, MUTED, 1.4),
+    vein: chev(150, 106, 0, MUTED, 1.4) + chev(200, 106, 0, MUTED, 1.4) + chev(250, 106, 0, MUTED, 1.4)
+  };
+  function changeSvg(c, open) {
+    var s = lab(200, 30, c.tag.vi, c.tag.en, INK, 22) + PLACE[c.id] + stroke('M24,168 L376,168', TUBE, 46) + chev(130, 168, 0, INK) + chev(270, 168, 0, INK);
+    [[60, c.from], [340, c.to]].forEach(function (z, i) {
+      var name = z[1] ? q('đỏ tươi', 'bright red') : q('đỏ sẫm', 'dark red');
+      s += '<circle class="traveller" cx="' + z[0] + '" cy="168" r="17" fill="' + (open ? (z[1] ? CELL_RICH : CELL_POOR) : '#e2e8f0') + '" stroke="#fff" stroke-width="3"' + (open ? ' data-o2="' + (z[1] ? 'rich' : 'poor') + '"' : '') + '/>';
+      s += open ? lab(z[0] + (i ? -6 : 6), 224, name.vi, name.en, INK, 22) : what(z[0], 230);
+    });
+    if (open && c.from !== c.to) s += (c.to ? arrow(200, 118, 200, 160, TEAL, 5) : arrow(200, 176, 200, 134, TEAL, 5)) + T(292, 128, 'O₂', 'O₂', { size: 22, weight: 800, fill: TEAL });
+    return card(s, 258);
+  }
+
+  /* game 2: where in the body the vessel is, and a close look at it */
+  function vesselSvg(c, open) {
+    var skin = '#fde2cf', s = '<circle cx="100" cy="36" r="24" fill="' + skin + '"/>' + stroke('M100,84 L100,160', skin, 58) + stroke('M80,76 L38,168', skin, 18) + stroke('M120,76 L162,168', skin, 18) + stroke('M88,170 L82,290', skin, 24) + stroke('M112,170 L118,290', skin, 24);
+    s += stroke(c.line, MUTED, 5, ' class="body-vessel"') + heartMark(106, 98, 0.32) + '<circle class="spot" cx="' + c.spot[0] + '" cy="' + c.spot[1] + '" r="14" fill="none" stroke="#f59e0b" stroke-width="5"/>';
+    s += '<rect x="206" y="24" width="180" height="156" rx="16" fill="#fff" stroke="#f59e0b" stroke-width="4"/>';
+    if (c.tiny) {
+      [222, 276, 330].forEach(function (x) { s += '<rect class="body-cell" x="' + x + '" y="38" width="42" height="40" rx="9" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/><rect class="body-cell" x="' + x + '" y="126" width="42" height="40" rx="9" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>'; });
+      s += stroke('M214,102 L378,102', TUBE, 18) + [232, 264, 296, 328, 360].map(function (x) { return rbc(x, 102, 7); }).join('');
+      if (open) s += arrow(270, 96, 270, 66, TEAL, 4) + arrow(324, 108, 324, 138, TEAL, 4);
+    } else {
+      s += heartMark(240, 102, 0.5) + stroke('M282,102 L368,102', TUBE, 32) + [296, 326, 356].map(function (x) { return rbc(x, 102, 7); }).join('');
+      if (open) s += c.result === 'artery' ? arrow(284, 150, 366, 150, TEAL, 6) : arrow(366, 150, 284, 150, TEAL, 6);
+    }
+    s += open ? lab(296, 216, LABELS.organs[c.result].vi, LABELS.organs[c.result].en, TEAL, 23) : what(296, 222);
+    return card(s, 310);
+  }
+
+  /* game 3: the red cell stands at one stop; after the guess its way to the next stop lights up */
+  function stopSvg(c, open) {
+    var at = open ? c.result : c.id, p = model.pos(at);
+    return card((open ? halo(model.path(c.id, c.result).map(function (z) { return [z.x, z.y]; })) : '') + circuit({ hi: at, known: {} }) +
+      '<circle class="traveller" data-at="' + at + '" cx="' + p.x + '" cy="' + p.y + '" r="10" fill="#b91c1c" stroke="#fff" stroke-width="3"/>', G.H);
+  }
+
+  /* game 4: one valve close up. The two flaps point the way blood may go: a push from behind opens them, a push from the front shuts them. */
+  function valveSvg(c, open) {
+    var up = c.dir === 'up', Y = function (y) { return up ? 260 - y : y; }, opens = c.result === 'open';
+    var tip = !open ? [[116, 164], [144, 164]] : opens ? [[92, 174], [168, 174]] : [[128, 160], [132, 160]];
+    var fromTop = c.push === 'top', a = fromTop ? 34 : 226, b = open && opens ? (fromTop ? 226 : 34) : fromTop ? 104 : 156;
+    if (!opens) b = fromTop ? 78 : 182;
+    var s = '<rect x="84" y="14" width="92" height="232" fill="#fee2e2"/>' + stroke('M84,14 L84,246 M176,14 L176,246', HEART_EDGE, 6) +
+      '<path class="flaps" d="M86,' + Y(124) + ' L' + tip[0][0] + ',' + Y(tip[0][1]) + ' M174,' + Y(124) + ' L' + tip[1][0] + ',' + Y(tip[1][1]) + '" fill="none" stroke="' + INK + '" stroke-width="7" stroke-linecap="round"/>' +
+      '<g class="push">' + arrow(130, a, 130, b, RICH, 7) + '</g>' +
+      lab(196, 56, c.top.vi, c.top.en, INK, 22, 'start') + lab(196, 216, c.bottom.vi, c.bottom.en, INK, 22, 'start');
+    s += open ? lab(196, 134, opens ? 'van mở' : 'van khép', opens ? 'valve open' : 'valve shut', TEAL, 23, 'start') : what(210, 142);
+    return card(s, 260);
+  }
+
+  var LABELS = {
+    lungs: { up: q('Sẫm thành tươi', 'Dark to bright'), down: q('Tươi thành sẫm', 'Bright to dark'), same: q('Giữ nguyên màu', 'Stays the same') },
+    organs: { artery: q('Động mạch', 'Artery'), vein: q('Tĩnh mạch', 'Vein'), capillary: q('Mao mạch', 'Capillary') },
+    lap: { ra: q('Tâm nhĩ phải', 'Right atrium'), rv: q('Tâm thất phải', 'Right ventricle'), lungs: q('Phổi', 'Lungs'), la: q('Tâm nhĩ trái', 'Left atrium'), lv: q('Tâm thất trái', 'Left ventricle'), organs: q('Các cơ quan', 'Body organs') },
+    guess: { open: q('Van mở, máu đi qua', 'It opens, blood goes through'), shut: q('Van khép, máu bị chặn', 'It shuts, blood is held'), both: q('Van hở, máu đi hai chiều', 'It gapes, blood goes both ways') }
+  };
+  /* Puts the right option at its place (no simple rhythm of places wins a game, see the test); the others follow, turned round every other case. */
+  function deal(list, places) {
+    list.forEach(function (c, i) {
+      var rest = c.options.filter(function (o) { return o !== c.result; });
+      if (i % 2) rest.reverse();
+      rest.splice(places[i], 0, c.result); c.order = rest;
+    });
+    return list;
+  }
+  var COLOURS = ['up', 'down', 'same'], KINDS = ['artery', 'vein', 'capillary'], FLOW = ['open', 'shut', 'both'];
+  function stop(id, options, name, say) { return { id: id, result: options[0], options: options, name: name, say: say, why: BY[options[0]].say }; }
+  var GAMES = {
+    lungs: { task: 'lungs', need: 4, height: 258, labels: LABELS.lungs, draw: changeSvg, tab: q('Hồng cầu đổi màu', 'Colour change'), pickCase: q('Hồng cầu đi qua', 'The red cell passes'),
+      rule: q('Hồng cầu **đỏ tươi** khi chở nhiều O₂, **đỏ sẫm** khi đã nhường O₂.', 'A red cell is **bright red** with plenty of O₂ and **dark red** once it has given O₂ away.'),
+      alt: q('Một hồng cầu trước và sau khi đi qua một nơi trong cơ thể', 'One red cell before and after it passes a place in the body'),
+      list: deal([
+        { id: 'sac', from: false, to: true, result: 'up', options: COLOURS, name: q('Túi phổi', 'Air sac'), tag: q('túi khí trong phổi', 'air sac in the lung'),
+          say: q('Hồng cầu đi qua mao mạch ôm quanh một túi khí nhỏ trong phổi. Màu của nó đổi thế nào?', 'The red cell passes a capillary wrapped round a tiny air sac in the lung. How does its colour change?'),
+          why: q('O₂ từ không khí trong túi phổi ngấm vào máu.', 'O₂ from the air in the sac soaks into the blood.') },
+        { id: 'artery', from: true, to: true, result: 'same', options: COLOURS, name: q('Động mạch chân', 'Leg artery'), tag: q('động mạch chân', 'leg artery'),
+          say: q('Hồng cầu chạy dọc động mạch từ tim xuống chân, chưa tới mao mạch nào.', 'The red cell runs down the artery from the heart to the leg and has not reached a capillary yet.'),
+          why: q('Máu chưa tới chỗ trao đổi khí nên vẫn đỏ tươi.', 'The blood has not reached a place where gases are swapped, so it is still bright red.') },
+        { id: 'kidney', from: true, to: false, result: 'down', options: COLOURS, name: q('Quả thận', 'Kidney'), tag: q('mao mạch ở thận', 'kidney capillary'),
+          say: q('Hồng cầu đi qua mao mạch nuôi tế bào thận.', 'The red cell passes capillaries that feed the kidney cells.'),
+          why: q('Tế bào thận lấy O₂ của máu để làm việc.', 'Kidney cells take O₂ from the blood to do their work.') },
+        { id: 'heart', from: true, to: true, result: 'same', options: COLOURS, name: q('Nửa tim trái', 'Left heart'), tag: q('hai ngăn bên trái', 'two left chambers'),
+          say: q('Hồng cầu đi qua tâm nhĩ trái rồi tâm thất trái của tim.', 'The red cell passes the left atrium, then the left ventricle.'),
+          why: q('Trong ngăn tim không có không khí, máu không nhận thêm O₂.', 'There is no air inside the chambers, so the blood gains no O₂ there.') },
+        { id: 'bone', from: true, to: false, result: 'down', options: COLOURS, name: q('Xương đùi', 'Thigh bone'), tag: q('mao mạch ở xương', 'bone capillary'),
+          say: q('Hồng cầu đi qua mao mạch bên trong xương đùi.', 'The red cell passes capillaries inside the thigh bone.'),
+          why: q('Xương cũng có tế bào sống, chúng lấy O₂ của máu.', 'Bone has living cells too, and they take O₂ from the blood.') },
+        { id: 'vein', from: false, to: false, result: 'same', options: COLOURS, name: q('Tĩnh mạch tay', 'Arm vein'), tag: q('tĩnh mạch tay', 'arm vein'),
+          say: q('Hồng cầu đã qua mao mạch ở tay, giờ theo tĩnh mạch về tim.', 'The red cell has left the arm capillaries and rides a vein back to the heart.'),
+          why: q('Dọc đường về, máu không gặp không khí nên vẫn đỏ sẫm.', 'On the way back the blood meets no air, so it stays dark red.') }
+      ], [0, 2, 2, 1, 1, 0]) },
+
+    organs: { task: 'organs', need: 4, height: 310, labels: LABELS.organs, draw: vesselSvg, tab: q('Loại mạch nào', 'Which vessel'), pickCase: q('Mạch máu', 'Vessel'),
+      rule: q('**Động mạch** đưa máu rời tim. **Tĩnh mạch** đưa máu về tim. **Mao mạch** rất nhỏ, len giữa các tế bào.', '**Arteries** take blood away from the heart. **Veins** bring it back. **Capillaries** are tiny and run between the cells.'),
+      alt: q('Hình người có khoanh một mạch máu, bên cạnh là hình phóng to mạch ấy', 'A body with one vessel circled, and a close-up of that vessel beside it'),
+      list: deal([
+        { id: 'toe', result: 'vein', options: KINDS, name: q('Từ ngón chân', 'From the toes'), line: 'M82,286 L88,170 L104,104', spot: [84, 256],
+          say: q('Mạch này đưa máu từ ngón chân ngược lên tim.', 'This vessel brings blood from the toes up to the heart.'), why: q('Máu đang trở về tim.', 'The blood is on its way back to the heart.') },
+        { id: 'head', result: 'artery', options: KINDS, name: q('Lên đầu', 'To the head'), line: 'M106,92 L102,36', spot: [103, 62],
+          say: q('Mạch này đưa máu từ tim lên đầu.', 'This vessel takes blood from the heart to the head.'), why: q('Máu đang rời tim, dù là đi lên hay đi xuống.', 'The blood is leaving the heart, whether it goes up or down.') },
+        { id: 'muscle', result: 'capillary', options: KINDS, tiny: true, name: q('Trong cơ đùi', 'In the thigh'), line: 'M106,100 L112,170 L116,214', spot: [116, 214],
+          say: q('Mạch nằm giữa các tế bào cơ, hẹp tới mức hồng cầu phải đi hàng một.', 'This vessel runs between muscle cells, so narrow that red cells pass in single file.'), why: q('Mạch hẹp như vậy nằm sát tế bào, nên O₂ và CO₂ dễ qua lại.', 'A vessel this narrow lies right beside the cells, so O₂ and CO₂ cross easily.') },
+        { id: 'skin', result: 'capillary', options: KINDS, tiny: true, name: q('Ở da tay', 'In arm skin'), line: 'M106,92 L80,78 L52,138', spot: [52, 138],
+          say: q('Ở đây O₂ rời máu, vào thẳng tế bào da.', 'Here O₂ leaves the blood and goes straight into skin cells.'), why: q('Trao đổi khí với tế bào diễn ra ở loại mạch nhỏ nhất.', 'Gas is swapped with cells in the smallest kind of vessel.') },
+        { id: 'back-hand', result: 'vein', options: KINDS, name: q('Gân tay', 'Hand “lines”'), line: 'M160,166 L120,78 L108,94', spot: [156, 158],
+          say: q('Đường gân xanh nổi dưới da bàn tay là loại mạch nào?', 'Which kind of vessel is the bluish line you see under the skin of a hand?'), why: q('Mạch này đưa máu từ bàn tay về tim. Máu trong đó vẫn đỏ, nhìn qua da mới thấy xanh.', 'It brings blood from the hand to the heart. That blood is red; it only looks blue through the skin.') },
+        { id: 'wrist', result: 'artery', options: KINDS, name: q('Chỗ bắt mạch', 'Pulse point'), line: 'M106,92 L80,78 L42,160', spot: [44, 154],
+          say: q('Đặt tay lên cổ tay, con thấy mạch này nảy theo từng nhịp tim.', 'Put your fingers on your wrist: this vessel jumps with every heartbeat.'), why: q('Mỗi nhịp, tim đẩy một đợt máu ra, thành mạch căng lên rồi co lại.', 'With each beat the heart pushes out a wave of blood; the wall stretches and springs back.') }
+      ], [1, 0, 0, 2, 2, 1]) },
+
+    lap: { task: 'lap', need: 4, height: G.H, labels: LABELS.lap, draw: stopSvg, tab: q('Chặng kế tiếp', 'Next stop'), pickCase: q('Hồng cầu đang ở', 'The red cell is at'),
+      rule: q('Hình nhìn từ phía trước, nên bên trái hình là bên phải của người.', 'The heart is seen from the front, so the left of the picture is the person’s right.'),
+      alt: q('Sơ đồ tim ở giữa, phổi ở trên, các cơ quan ở dưới, và một hồng cầu đang dừng', 'A diagram with the heart in the middle, lungs above, organs below, and one red cell waiting'),
+      list: deal([
+        stop('ra', ['rv', 'la', 'organs'], LABELS.lap.ra, q('Hồng cầu vừa về tới tâm nhĩ phải. Chặng kế tiếp là đâu?', 'The red cell has just reached the right atrium. Where next?')),
+        stop('lungs', ['la', 'organs', 'ra'], LABELS.lap.lungs, q('Hồng cầu vừa nhận O₂ ở phổi. Chặng kế tiếp là đâu?', 'The red cell has just picked up O₂ in the lungs. Where next?')),
+        stop('lv', ['organs', 'la', 'lungs'], LABELS.lap.lv, q('Tâm thất trái co mạnh. Hồng cầu tới đâu?', 'The left ventricle squeezes hard. Where does the red cell go?')),
+        stop('organs', ['ra', 'lungs', 'la'], LABELS.lap.organs, q('Hồng cầu vừa nhường O₂ cho tế bào chân. Chặng kế tiếp là đâu?', 'The red cell has just given O₂ to leg cells. Where next?')),
+        stop('la', ['lv', 'ra', 'organs'], LABELS.lap.la, q('Hồng cầu đang ở tâm nhĩ trái. Chặng kế tiếp là đâu?', 'The red cell is in the left atrium. Where next?')),
+        stop('rv', ['lungs', 'organs', 'lv'], LABELS.lap.rv, q('Tâm thất phải co lại. Hồng cầu tới đâu?', 'The right ventricle squeezes. Where does the red cell go?'))
+      ], [1, 1, 0, 0, 2, 2]) },
+
+    guess: { task: 'guess', need: 4, height: 260, labels: LABELS.guess, draw: valveSvg, tab: q('Van một chiều', 'One-way valve'), pickCase: q('Tình huống', 'Case'),
+      rule: q('Hai lá van chĩa về phía máu được đi. Mũi tên là phía máu đang ép tới.', 'The two flaps point the way blood may go. The arrow shows where the blood is pushing from.'),
+      alt: q('Một van trong lòng mạch, hai lá van và một mũi tên chỉ phía máu ép tới', 'A valve inside a tube, with two flaps and an arrow showing where blood pushes from'),
+      list: deal([
+        { id: 'stand', dir: 'up', push: 'top', result: 'shut', options: FLOW, name: q('Đứng yên', 'Standing still'), top: q('về tim', 'to the heart'), bottom: q('bàn chân', 'foot'),
+          say: q('Con đứng yên. Máu trong tĩnh mạch chân bị trọng lực kéo xuống.', 'You stand still. Gravity pulls the blood in a leg vein down.'), why: q('Máu ép từ phía đầu lá van, hai lá chụm lại nên máu không tụt xuống chân.', 'Blood presses on the tips, the flaps close and the blood does not drop to the foot.') },
+        { id: 'atrium', dir: 'down', push: 'top', result: 'open', options: FLOW, name: q('Tâm nhĩ co', 'Atrium squeezes'), top: q('tâm nhĩ phải', 'right atrium'), bottom: q('tâm thất phải', 'right ventricle'),
+          say: q('Tâm nhĩ phải co, ép máu xuống van.', 'The right atrium squeezes and presses blood down on the valve.'), why: q('Máu ép từ phía sau nên đẩy hai lá van mở ra, xuống tâm thất.', 'Blood presses from behind, pushes the flaps apart and enters the ventricle.') },
+        { id: 'walk', dir: 'up', push: 'bottom', result: 'open', options: FLOW, name: q('Đang bước đi', 'Walking'), top: q('về tim', 'to the heart'), bottom: q('bắp chân', 'calf muscle'),
+          say: q('Con bước đi. Cơ bắp chân co, ép tĩnh mạch từ phía dưới van này.', 'You walk. The calf muscle squeezes the vein below this valve.'), why: q('Cơ ép máu lên, lá van mở về phía tim. Vì vậy đi lại giúp máu ở chân về tim.', 'The muscle pushes blood up and the flaps open towards the heart. That is how walking helps blood return.') },
+        { id: 'ventricle', dir: 'down', push: 'bottom', result: 'shut', options: FLOW, name: q('Tâm thất co', 'Ventricle squeezes'), top: q('tâm nhĩ phải', 'right atrium'), bottom: q('tâm thất phải', 'right ventricle'),
+          say: q('Tâm thất phải co, ép máu ngược lên van.', 'The right ventricle squeezes and presses blood up on the valve.'), why: q('Hai lá van bị ép khép lại. Máu phải ra bằng lối động mạch.', 'The flaps are pressed shut. The blood has to leave through the artery.') },
+        { id: 'aorta', dir: 'up', push: 'bottom', result: 'open', options: FLOW, name: q('Lối ra', 'Way out'), top: q('động mạch chủ', 'aorta'), bottom: q('tâm thất trái', 'left ventricle'),
+          say: q('Tâm thất trái co, ép máu vào van ở lối ra động mạch chủ.', 'The left ventricle squeezes blood against the valve at the way out to the aorta.'), why: q('Máu ép từ phía sau, van mở và máu vào động mạch chủ.', 'Blood presses from behind, the valve opens and blood enters the aorta.') },
+        { id: 'rest', dir: 'up', push: 'top', result: 'shut', options: FLOW, name: q('Tâm thất giãn', 'Ventricle relaxes'), top: q('động mạch chủ', 'aorta'), bottom: q('tâm thất trái', 'left ventricle'),
+          say: q('Tâm thất trái giãn ra. Máu trong động mạch chủ dội lại phía tim.', 'The left ventricle relaxes. Blood in the aorta falls back towards the heart.'), why: q('Máu dội lại làm hai lá van khép, không về lại tâm thất được.', 'The returning blood shuts the flaps, so it cannot get back into the ventricle.') }
+      ], [2, 0, 0, 1, 1, 2]) }
+  };
+
+  /** Only the first guess of a case counts. A missed case waits for a new right one; when every open case is waiting, they all open again. */
+  function marks(ids) {
+    var ok = {}, lock = {};
+    return {
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
+          }
+        }
+        return out;
+      }
+    };
+  }
+  model.GAMES = GAMES; model.marks = marks;
+
+  /* ================= the widget ================= */
   function redCellTrip(host, ctx) {
-    var S = KL.svg, h = KL.ui.h, bi = KL.ui.bi;
-    var st = { at: 'rv', mode: 'watch', laps: 0, visits: 0, walk: 0, streak: 0, rich: false, poor: false, known: {}, anim: null };
-    var reported = {};
-    function markDone(id) { if (!reported[id]) { reported[id] = true; ctx.done(id); } }
-    KL.ui.addStyle('b8-circulation', '.bc8-lab .kl-svg{max-width:440px;display:block;margin:0 auto}' +
-      '.bc8-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}.bc8-row .wk-btn{min-height:52px;font-size:1rem;flex:1 1 9rem}' +
-      '.bc8-key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.85rem;font-weight:700;margin:.3rem 0 0;justify-content:center}' +
-      '.bc8-sw{display:inline-block;width:1.5rem;height:.75rem;border-radius:4px;margin-right:.35rem;vertical-align:middle}' +
-      '.bc8-names{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.3rem .8rem;margin:.5rem auto 0;padding:0;max-width:440px;list-style:none;font-weight:700}' +
-      '.bc8-names li{display:flex;align-items:center;gap:.4rem}.bc8-n{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid currentColor;display:inline-flex;align-items:center;justify-content:center}' +
-      '.bc8-lab .wk-seg button{min-height:46px}.bc8-rich{border-color:#dc2626!important}.bc8-poor{border-color:#7f1d1d!important}');
-    var wrap = h('div.bc8-lab');
+    var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear, S = KL.svg;
+    KL.ui.addStyle('b8-circulation', '.bc8-lab .kl-svg{max-width:440px;display:block;margin:.6rem auto}.bc8-lab .wk-seg{flex-wrap:wrap}.bc8-lab .wk-seg button{min-height:46px;min-width:48px}.bc8-lab .wk-group{margin-top:.6rem}');
+    var wrap = h('div.bc8-lab'), redraw = [], mode = 'lungs';
     host.appendChild(wrap);
 
-    var svg = S.create(G.W, G.H, { alt: { vi: 'Sơ đồ hai vòng tuần hoàn: tim ở giữa, phổi ở trên, các cơ quan ở dưới, và một hồng cầu đang đi theo dòng máu',
-      en: 'Diagram of the double circulation: the heart in the middle, the lungs above, the organs below, and one red blood cell moving with the blood' } });
-    var g = S.el('g');
-    var cell = S.el('circle', { r: 10, cx: 0, cy: 0, fill: CELL_POOR, stroke: '#fff', 'stroke-width': 3, 'data-role': 'cell' });
-    var dent = S.el('circle', { r: 4.5, cx: 0, cy: 0, fill: '#fca5a5', opacity: 0.7 });
-    svg.appendChild(g); svg.appendChild(cell); svg.appendChild(dent);
-
-    var names = h('ul.bc8-names', null, VESSELS.map(function (v) { return h('li', { 'data-vessel': v.id }, [h('span.bc8-n', null, String(v.n)), bi(BY[v.id].name)]); }));
-    var greyKey = h('span', null, [h('span.bc8-sw', { style: 'background:' + GREY }), bi({ vi: 'màu xám: con chưa đoán', en: 'grey: not guessed yet' }, 'span')]);
-    var key = h('div.bc8-key', null, [
-      h('span', null, [h('span.bc8-sw', { style: 'background:' + RICH }), bi({ vi: 'mạch đỏ: máu giàu O₂', en: 'red vessel: O₂-rich blood' }, 'span')]),
-      h('span', null, [h('span.bc8-sw', { style: 'background:' + POOR }), bi({ vi: 'mạch xanh tím (màu quy ước): máu nghèo O₂', en: 'blue-violet (diagram code): O₂-poor blood' }, 'span')]), greyKey]);
-    var modeSeg = h('div.wk-seg', { role: 'group', 'aria-label': KL.i18n.plain({ vi: 'Chọn chế độ', en: 'Choose a mode' }), 'data-role': 'mode' });
-    var row = h('div.bc8-row');
-    var where = h('div.wk-value', { 'data-role': 'stage' });
-    var loopV = h('div.wk-value', { 'data-role': 'circuit' });
-    var o2V = h('div.wk-value', { 'data-role': 'oxygen' });
-    var countV = h('div.wk-value', { 'data-role': 'count' });
-    var msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-    wrap.appendChild(svg);
-    wrap.appendChild(names);
-    wrap.appendChild(key);
-    wrap.appendChild(h('div.wk-controls', null, [h('div.wk-group', null, [bi({ vi: 'Chế độ', en: 'Mode' }, 'span', 'wk-label'), modeSeg])]));
-    wrap.appendChild(row);
-    wrap.appendChild(h('div.wk-readout', null, [where, loopV, o2V, countV]));
-    wrap.appendChild(msg);
-
-    function setCell(x, y, colour) {
-      cell.setAttribute('cx', x); cell.setAttribute('cy', y); dent.setAttribute('cx', x); dent.setAttribute('cy', y);
-      if (colour) cell.setAttribute('fill', colour);
-    }
-    function stopAnim() { if (st.anim) { st.anim.stop = true; st.anim = null; } }
-    function glide(from, to) {
-      stopAnim();
-      var p = model.path(from, to), end = model.pos(to), col = model.cellColour(to);
-      var start = model.pos(from); setCell(start.x, start.y, model.cellColour(from));   // quick presses: never keep an older colour
-      var raf = root.requestAnimationFrame, still = KL.svg.reducedMotion && KL.svg.reducedMotion();
-      if (!raf || still || p.length < 2) { setCell(end.x, end.y, col); return; }
-      var total = model.length(p), speed = 300, t0 = null, a = { stop: false };
-      st.anim = a;
-      /* safety net: if animation frames are paused (background tab), still land on the stop */
-      if (root.setTimeout) root.setTimeout(function () { if (st.anim === a) { a.stop = true; st.anim = null; setCell(end.x, end.y, col); } }, total / speed * 1000 + 250);
-      function frame(ts) {
-        if (a.stop || !svg.isConnected) return;
-        if (t0 == null) t0 = ts;
-        var d = (ts - t0) / 1000 * speed;
-        if (d >= total) { setCell(end.x, end.y, col); st.anim = null; return; }
-        var q = model.along(p, d);
-        setCell(q.x, q.y, null);
-        raf(frame);
-      }
-      raf(frame);
-    }
-
-    function step(guessRich) {
-      var from = st.at, to = model.next(from), fb = null;
-      if (guessRich != null) {
-        var right = guessRich === model.oxygenated(to);
-        st.streak = right ? st.streak + 1 : 0;
-        /* the run must hold both colours: pressing one button over and over is not guessing */
-        if (!right) { st.rich = false; st.poor = false; } else if (guessRich) st.rich = true; else st.poor = true;
-        if (from === 'rv') st.known = {};
-        st.known[to] = true;
-        fb = { right: right, to: to };
-        if (st.streak >= 5 && st.rich && st.poor) markDone('guess');
-      } else {
-        st.walk++;
-        if (to === 'lungs') markDone('lungs');
-        if (to === 'organs') markDone('organs');
-        if (to === 'rv' && st.walk >= STAGES.length) markDone('lap');   // a whole lap walked in watch mode
-      }
-      if (model.kind(to) === 'chamber' && model.kind(from) !== 'chamber') st.visits++;
-      if (to === 'rv') st.laps++;
-      st.at = to;
-      glide(from, to);
-      draw(fb);
-    }
-    function fresh() { st.walk = 0; st.streak = 0; st.rich = false; st.poor = false; st.known = {}; }
-    function reset() { stopAnim(); st.at = 'rv'; st.laps = 0; st.visits = 0; fresh(); var p = model.pos('rv'); setCell(p.x, p.y, model.cellColour('rv')); draw(null); }
-
-    function drawMode() {
-      KL.ui.clear(modeSeg);
-      [{ v: 'watch', t: { vi: 'Đi theo hồng cầu', en: 'Follow the red cell' } }, { v: 'guess', t: { vi: 'Đoán trước màu', en: 'Guess the colour first' } }].forEach(function (m) {
-        modeSeg.appendChild(h('button', { type: 'button', 'data-value': m.v, 'aria-pressed': st.mode === m.v ? 'true' : 'false',
-          onclick: function () { if (st.mode !== m.v) { st.mode = m.v; fresh(); } draw(null); } }, bi(m.t)));
+    function seg(role, label, values, look, press) {
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v);
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== o.label.vi) { clear(b.el).appendChild(bi(o.label)); b.was = o.label.vi; }
+        });
       });
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(label)]), h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label.vi + ' / ' + label.en }, btns.map(function (b) { return b.el; }))]);
     }
-    function drawRow() {
-      KL.ui.clear(row);
-      if (st.mode === 'watch') {
-        row.appendChild(h('button.wk-btn', { type: 'button', 'data-role': 'next', onclick: function () { step(null); } }, bi({ vi: 'Bước tiếp →', en: 'Next step →' })));
-      } else {
-        row.appendChild(h('button.wk-btn.bc8-rich', { type: 'button', 'data-role': 'guess-rich', onclick: function () { step(true); } }, bi({ vi: 'Đỏ tươi: giàu O₂', en: 'Bright red: rich in O₂' })));
-        row.appendChild(h('button.wk-btn.bc8-poor', { type: 'button', 'data-role': 'guess-poor', onclick: function () { step(false); } }, bi({ vi: 'Đỏ sẫm: nghèo O₂', en: 'Dark red: poor in O₂' })));
-      }
-      row.appendChild(h('button.wk-btn', { type: 'button', 'data-role': 'reset', onclick: reset }, bi({ vi: 'Về tâm thất phải', en: 'Back to the right ventricle' })));
-    }
-    function draw(fb) {
-      var s = model.stage(st.at), nx = model.stage(model.next(st.at));
-      g.innerHTML = circuit({ hi: st.at, labels: true, known: st.mode === 'guess' ? st.known : null });
-      greyKey.hidden = st.mode !== 'guess';
-      /* the buttons are drawn anew: keep the keyboard focus on the same one */
-      var act = root.document.activeElement, held = act && wrap.contains && wrap.contains(act) ? (act.getAttribute('data-role') || act.getAttribute('data-value')) : null;
-      drawMode(); drawRow();
-      if (held) { var back = wrap.querySelector('button[data-role="' + held + '"],button[data-value="' + held + '"]'); if (back) back.focus(); }
-      KL.ui.clear(where).appendChild(bi({ vi: 'Chặng ' + (s.index + 1) + '/10: ' + s.name.vi, en: 'Stage ' + (s.index + 1) + '/10: ' + s.name.en }));
-      KL.ui.clear(loopV).appendChild(bi({ vi: 'Thuộc ' + CIRCUIT_NAME[s.circuit].vi, en: 'Part of the ' + CIRCUIT_NAME[s.circuit].en }));
-      KL.ui.clear(o2V).appendChild(bi(s.o2 ? { vi: 'Hồng cầu đỏ tươi: máu giàu O₂', en: 'Red cell bright red: blood rich in O₂' } : { vi: 'Hồng cầu đỏ sẫm: máu nghèo O₂', en: 'Red cell dark red: blood poor in O₂' }));
-      KL.ui.clear(countV).appendChild(bi({ vi: 'Số vòng đã đi: ' + st.laps, en: 'Laps done: ' + st.laps }));
-      var m;
-      if (st.mode === 'guess' && !fb) m = { vi: 'Chặng sau là ' + nx.name.vi + '. Ở đó hồng cầu màu gì? Con bấm một nút để đoán.', en: 'The next stage is the ' + nx.name.en + '. What colour is the red cell there? Press a button to guess.' };
-      else if (fb && fb.right) m = { vi: 'Con đoán đúng (' + st.streak + ' lần liền). ' + s.say.vi + (st.mode === 'guess' ? ' Chặng sau: ' + nx.name.vi + '.' : ''), en: 'Right guess (' + st.streak + ' in a row). ' + s.say.en + (st.mode === 'guess' ? ' Next: the ' + nx.name.en + '.' : '') };
-      else if (fb) m = { vi: 'Chưa đúng, con xem lại nhé. ' + s.say.vi + ' Chặng sau: ' + nx.name.vi + '.', en: 'Not this time, look again. ' + s.say.en + ' Next: the ' + nx.name.en + '.' };
-      else if (st.at === 'rv' && st.laps > 0) m = { vi: 'Xong ' + st.laps + ' vòng, hồng cầu đã về lại tâm thất phải. Con tự đếm xem hồng cầu đã qua tim mấy lượt trong một vòng nhé. ' + s.say.vi, en: st.laps + ' lap(s) done, back at the right ventricle. Count how many times the red cell entered the heart in one lap. ' + s.say.en };
-      else m = s.say;
-      if (fb && fb.right && st.streak >= 5 && !(st.rich && st.poor)) m = { vi: m.vi + ' Chuỗi đúng cần có cả hai màu, con đoán tiếp nhé.', en: m.en + ' The run needs both colours, so keep guessing.' };
-      KL.ui.clear(msg).appendChild(bi(m));
-    }
-    reset();
-    return { destroy: stopAnim };
+
+    wrap.appendChild(seg('mode', q('Chọn trò', 'Choose a game'), Object.keys(GAMES), function (v) { return { pressed: mode === v, label: GAMES[v].tab }; }, function (v) { mode = v; }));
+
+    Object.keys(GAMES).forEach(function (key) {
+      var g = GAMES[key], st = { at: 0, pick: null, seen: null, note: null }, b = marks(g.list.map(function (c) { return c.id; }));
+      var WAIT = q('Câu này đang để sau. Con đoán đúng một câu mới đã.', 'This one is waiting. Get a new one right first.');
+      function now() { return g.list[st.at]; }
+      function full(c) { var l = g.labels[c.result]; return q(l.vi + '. ' + c.why.vi, l.en + '. ' + c.why.en); }
+      var pic = S.create(400, g.height, { alt: g.alt });
+      pic.setAttribute('data-role', 'picture');
+      var ask = h('div.wk-readout', { 'data-role': 'ask-' + key }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg-' + key });
+      var panel = h('div', { 'data-role': 'panel-' + key }, [
+        h('p.wk-readout', { 'data-role': 'rule-' + key }, [bi(g.rule)]),
+        seg(key + '-case', g.pickCase, g.list.map(function (_, i) { return i; }), function (i) {
+          var c = g.list[i], m = b.ok[c.id] ? 'ok' : b.lock[c.id] ? 'lock' : '', t = m === 'ok' ? ' ✓' : m ? ' ✗' : '';
+          return { pressed: st.at === i, mark: m, label: q(c.name.vi + t, c.name.en + t) };
+        }, function (i) {
+          st.at = i; st.pick = null; st.note = null; st.seen = null;
+          if (b.ok[now().id]) { st.seen = now().id; st.note = full(now()); }
+          if (b.lock[now().id]) st.note = WAIT;
+        }),
+        ask, pic,
+        seg(key + '-pick', q('Con đoán', 'Your guess'), [0, 1, 2], function (i) { return { pressed: st.pick === i, label: g.labels[now().order[i]] }; }, function (i) {
+          var c = now(), right = c.order[i] === c.result, res, f = full(c), tail;
+          if (b.lock[c.id]) { st.note = WAIT; return; }
+          if (b.ok[c.id]) { st.note = q('Câu này con đã đoán đúng. Con chọn câu khác nhé.', 'You already have this one. Pick another.'); return; }
+          res = b.guess(c.id, right); st.pick = i; st.seen = c.id;
+          tail = right ? (res.freed ? q(' Câu sai lúc trước đã mở lại.', ' The one you missed is open again.') : q('', ''))
+            : res.reopened ? q(' Con được thử lại các câu còn lại.', ' You can try the remaining ones again.') : q(' Con đoán đúng một câu mới rồi quay lại câu này.', ' Get a new one right, then come back to this one.');
+          st.note = q((right ? 'Đúng. ' : 'Chưa đúng. ') + f.vi + tail.vi, (right ? 'Right. ' : 'Not yet. ') + f.en + tail.en);
+          if (b.count() >= g.need) ctx.done(g.task);
+        }),
+        msg]);
+      wrap.appendChild(panel);
+      var was = '';
+      redraw.push(function () {
+        var c = now();
+        panel.hidden = mode !== key;
+        pic.innerHTML = g.draw(c, st.seen === c.id).replace(/^<svg[^>]*>|<\/svg>$/g, '');   // the frame is already on the page
+        if (was !== c.id) { clear(ask).appendChild(bi(c.say)); was = c.id; }
+        clear(msg).appendChild(bi(st.note || q('Đoán trước, rồi mới thấy kết quả. Đã đúng ' + b.count() + ' câu.', 'Guess first, then see the result. Right so far: ' + b.count() + '.')));
+      });
+    });
+    function render() { redraw.forEach(function (f) { f(); }); }
+    render();
+    return { destroy: function () {} };
   }
   redCellTrip.model = model;
 
