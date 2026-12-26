@@ -1,7 +1,7 @@
 /* Skill drills through the real UI (js/drills.js + the review page), phone 390x844:
- * grade-7 profile -> Toán 7 subject page (then Hoá học 7: 3 sets in drills/hoahoc7-on-tap.js) -> "Luyện kỹ năng" -> each of the 16 sets (6 in drills/toan7-skills.js, 4 in drills/toan-ky-nang-them.js, 6 in drills/toan7-on-tap.js),
+ * grade-7 profile -> Toán 7 subject page (then Hoá học 7: 3 sets in drills/hoahoc7-on-tap.js) -> "Luyện kỹ năng" -> each of the 17 sets (6 in drills/toan7-skills.js, 4 in drills/toan-ky-nang-them.js, 6 in drills/toan7-on-tap.js, 1 in drills/toan7-dinh-li-do-day.js), Sinh học 7 (9 sets),
  * then Vật lý 7 -> its 4 review sets (drills/vatly7-on-tap.js),
- * then the grade-3 profile -> Toán 3 -> its 3 sets (toan-ky-nang-them, toan3-on-cuoi-nam, toan3-bang-so-lieu), then TNXH 3 -> its 15 picture sets
+ * then the grade-3 profile -> Toán 3 -> its 6 sets (toan-ky-nang-them, toan3-on-cuoi-nam, toan3-bang-so-lieu, toan3-hoc-ki-1), then TNXH 3 -> its 15 picture sets
  * (drills/tnxh3-on-tap.js: picture answers, and the classify / order picture games solved through the UI): one wrong answer, the rest right,
  * submit, score and per-question explanation shown, "Xem lại bài" opens the lesson; the subject tab stays on the course.
  * Run: node tests/e2e/drills.js
@@ -14,7 +14,7 @@ const L = require('./lib');
   const s = await L.open({ viewport: 'phone' });
   const page = s.page;
   let current = null;
-  for (const [profile, course, total] of [['p7', 'toan7', 16], ['p7', 'hoahoc7', 3], ['p7', 'vatly7', 4], ['p3', 'toan3', 3], ['p3', 'tnxh3', 15]]) {
+  for (const [profile, course, total] of [['p7', 'toan7', 17], ['p7', 'sinhhoc7', 9], ['p7', 'hoahoc7', 3], ['p7', 'vatly7', 4], ['p3', 'toan3', 6], ['p3', 'tnxh3', 15]]) {
   if (profile !== current) {
     if (current) await page.click('[data-act="switch-profile"]');
     await L.pickProfile(page, profile);
