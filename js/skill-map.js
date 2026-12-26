@@ -205,6 +205,11 @@
     'luyen-d6-data': T({ 'data-pie': 'd6-pct d6-pie d6-pie-err', 'prob-kind': 'd6-dice-err' }),
     'luyen-bang-so-lieu': T({ 'dt-calc': 't3-dc-fewest t3-dc-savings', 'dc-conclude': 't3-dc-conclude' }),
     'luyen-them-toan3': T({ 'fr-of': 'fr-of-g1 fr-of-g2 fr-of-g3 fr-of-g4', 'ck-cal': 'ck-cal-g1 ck-cal-g2 ck-cal-g3 ck-cal-g4', 'm5-story': 'm5-story-g1 m5-story-g2 m5-story-g3 m5-story-g4', 'pa-which': 'pa-which-g1 pa-which-g2 pa-which-g3 pa-which-g4' }),
+    /* Học kì 1 Toán 3 (drills/toan3-hoc-ki-1.js): mỗi kỹ năng 3 câu; định lí và độ dày Toán 7 (drills/toan7-dinh-li-do-day.js): mỗi kỹ năng 2 câu. */
+    'luyen-hk1-tim-so-toan3': T({ 'fu-addsub': 'fu-addsub-de1 fu-addsub-de2 fu-addsub-de3', 'fu-muldiv': 'fu-muldiv-de1 fu-muldiv-de2 fu-muldiv-de3', 'tm-scale': 'tm-scale-de1 tm-scale-de2 tm-scale-de3' }),
+    'luyen-hk1-hai-buoc-toan3': T({ 'tm-ratio': 'tm-ratio-de1 tm-ratio-de2 tm-ratio-de3', 'ts-plan': 'ts-plan-de1 ts-plan-de2 ts-plan-de3', 'ts-solve': 'ts-solve-de1 ts-solve-de2 ts-solve-de3' }),
+    'luyen-hk1-hinh-toan3': T({ 'mp-between': 'mp-between-de1 mp-between-de2 mp-between-de3', 'mp-mid': 'mp-mid-de1 mp-mid-de2 mp-mid-de3', 'as-angle': 'as-angle-de1 as-angle-de2 as-angle-de3', 'as-shape': 'as-shape-de1 as-shape-de2 as-shape-de3' }),
+    'luyen-dinh-li-do-day-toan7': T({ 'thm-gtkl': 'thm-gtkl-de1 thm-gtkl-de2', 'thm-proof': 'thm-proof-de1 thm-proof-de2', 'm7-pk-direct': 'm7-pk-direct-de1 m7-pk-direct-de2', 'm7-pk-cover': 'm7-pk-cover-de1 m7-pk-cover-de2' }),
     /* Ôn cuối năm Toán 3 (drills/toan3-on-cuoi-nam.js): 12 kỹ năng, mỗi kỹ năng 3 câu. */
     'luyen-on-cuoi-nam-toan3': T({ 'md-meaning': 'md-meaning-de1 md-meaning-de2 md-meaning-de3', 'md-rem': 'md-rem-de1 md-rem-de2 md-rem-de3 m3-md-drill-whatif-marbles',
       'fr-equal': 'fr-equal-de1 fr-equal-de2 fr-equal-de3', 'fr-compare': 'fr-compare-de1 fr-compare-de2 fr-compare-de3', 'fr-of': 'fr-of-de1 fr-of-de2 fr-of-de3',
