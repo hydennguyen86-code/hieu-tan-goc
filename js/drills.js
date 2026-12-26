@@ -113,7 +113,10 @@
       ['sinh7DoiSongDrills', 'sinhhoc7'],
       ['toan3BoSungDrills', 'toan3'],
       ['toan7BoSungDrills', 'toan7'],
-      ['sinh7BoSungDrills', 'sinhhoc7']
+      ['sinh7BoSungDrills', 'sinhhoc7'],
+      ['tnxh3BoSung1Drills', 'tnxh3'],
+      ['tnxh3BoSung2Drills', 'tnxh3'],
+      ['tnxh3BoSung3Drills', 'tnxh3']
     ];
     pairs.forEach(function (pair) {
       var key = pair[0], course = pair[1], arr = KL[key];
