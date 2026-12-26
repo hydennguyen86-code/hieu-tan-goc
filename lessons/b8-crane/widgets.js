@@ -252,14 +252,14 @@
 
   var GAMES = [
     {
-      id: 'feed', task: 'b8tc-t1',
+      id: 'feed', task: 'b8sx-t1',
       name: q('Mùa khô này sếu có ăn được không?', 'Can cranes feed this dry season?'),
       rule: q('Cỏ năng cần mùa khô trước rút 30–40 cm dưới mặt đất mới tạo củ; sếu ăn ở vùng nước nông. Nhìn hình rồi đoán.',
         'Sedge needs past dry seasons 30–40 cm below soil to form tubers; cranes feed in shallow water. Look and guess.'),
       cases: FEED
     },
     {
-      id: 'effect', task: 'b8tc-t2',
+      id: 'effect', task: 'b8sx-t2',
       name: q('Kéo cái nào thì tới cái nào?', 'Change one thing—what follows?'),
       rule: q('Đọc thay đổi ở cánh đồng rồi chọn kết quả A, B hay C dễ xảy ra nhất.',
         'Read the wetland change, then pick Outcome A, B or C that most likely follows.'),
@@ -386,11 +386,11 @@
 
   function mount(container, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear;
-    KL.ui.addStyle('b8-crane-w', '.b8tc .kl-svg{max-width:460px;display:block;margin:.6rem auto}.b8tc .wk-seg{flex-wrap:wrap}.b8tc .wk-seg button{min-height:46px;min-width:48px}.b8tc .wk-group{margin-top:.6rem}');
+    KL.ui.addStyle('b8-crane-w', '.b8sx .kl-svg{max-width:460px;display:block;margin:.6rem auto}.b8sx .wk-seg{flex-wrap:wrap}.b8sx .wk-seg button{min-height:46px;min-width:48px}.b8sx .wk-group{margin-top:.6rem}');
     var st = { game: 0, at: [0, 0], shown: [null, null] };
     var book = GAMES.map(function (g) { return marks(g.cases.map(function (c) { return c.id; })); });
     function now() { return GAMES[st.game].cases[st.at[st.game]]; }
-    var wrap = h('div.b8tc'), redraw = [];
+    var wrap = h('div.b8sx'), redraw = [];
     container.appendChild(wrap);
 
     function seg(role, label, values, look, press) {

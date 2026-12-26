@@ -8,7 +8,7 @@ const ID = 'b8-crane';
 const H = require('./lesson-rules')(ID);
 
 const lesson = JSON.parse(JSON.stringify(H.readLesson()).replace(/\u00a0/g, ' ')), Q = H.questions(lesson), S = lesson.steps;
-const PLACES = { 'b8tc-c1': 2, 'b8tc-c2': 0, 'b8tc-p1': 1, 'b8tc-p2': 3, 'b8tc-p3': 0, 'b8tc-p6': 2, 'b8tc-a1': 3, 'b8tc-a2': 1 };
+const PLACES = { 'b8sx-c1': 2, 'b8sx-c2': 0, 'b8sx-p1': 1, 'b8sx-p2': 3, 'b8sx-p3': 0, 'b8sx-p6': 2, 'b8sx-a1': 3, 'b8sx-a2': 1 };
 const plainCopy = (x) => JSON.parse(JSON.stringify(x));
 const model = () => H.mount().model;
 const words = (o) => JSON.stringify(o, (k, v) => (k === 'svg' ? undefined : v));
@@ -19,13 +19,13 @@ test(ID + ': version 1, valid, question ids and kinds, right options spread, sho
   assert.equal(lesson.version, 1);
   const KL = load({ lessons: [ID] }).KL;
   assert.deepEqual(plainCopy(KL.validate.lesson(KL.lessons[ID])), []);
-  assert.deepEqual(Object.keys(Q), ['c1', 'c2', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'a1', 'a2', 'a3'].map((k) => 'b8tc-' + k));
-  assert.deepEqual(['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'a3'].map((k) => Q['b8tc-' + k].type + '/' + Q['b8tc-' + k].kind),
+  assert.deepEqual(Object.keys(Q), ['c1', 'c2', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'a1', 'a2', 'a3'].map((k) => 'b8sx-' + k));
+  assert.deepEqual(['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'a3'].map((k) => Q['b8sx-' + k].type + '/' + Q['b8sx-' + k].kind),
     ['mcq/connect', 'mcq/find-error', 'mcq/what-if', 'numeric/compute', 'order/explain', 'mcq/real-world', 'open/explain']);
   H.checkQuestions(lesson, PLACES);
   H.checkBalance(lesson);
   assert.deepEqual([0, 1, 2, 3].map((p) => Object.values(PLACES).filter((x) => x === p).length), [2, 2, 2, 2]);
-  ['b8tc-c1', 'b8tc-c2'].forEach((id) => ['vi', 'en'].forEach((l) => {
+  ['b8sx-c1', 'b8sx-c2'].forEach((id) => ['vi', 'en'].forEach((l) => {
     assert.ok(H.wordCount(Q[id].prompt[l]) <= 35, id + ' ' + l + ' ' + H.wordCount(Q[id].prompt[l]));
   }));
   S.why.blocks.filter((b) => b.type === 'callout').forEach((b) => assert.ok(b.text.vi.length <= 140 && H.wordCount(b.text.en) <= 45, b.text.vi));
@@ -35,13 +35,13 @@ test(ID + ': version 1, valid, question ids and kinds, right options spread, sho
     assert.ok(hLens[S.hook.answer] <= Math.max(...hLens.filter((_, i) => i !== S.hook.answer)), l + ' hook right option not longest');
     S.summary.keyPoints.forEach((k) => assert.ok(H.wordCount(k.text[l]) <= 14, k.text[l]));
   });
-  Q['b8tc-a3'].points.forEach((p) => assert.ok(p.vi.length <= 90, p.vi));
-  assert.ok(Q['b8tc-a3'].model.vi.length <= 280, 'a3 model length ' + Q['b8tc-a3'].model.vi.length);
-  assert.match(Q['b8tc-a3'].model.vi, /^Em ơi/);
+  Q['b8sx-a3'].points.forEach((p) => assert.ok(p.vi.length <= 90, p.vi));
+  assert.ok(Q['b8sx-a3'].model.vi.length <= 280, 'a3 model length ' + Q['b8sx-a3'].model.vi.length);
+  assert.match(Q['b8sx-a3'].model.vi, /^Em ơi/);
   assert.ok(S.why.blocks.filter((b) => b.kind === 'myth').length >= 2);
   assert.equal(S.why.blocks.filter((b) => b.kind === 'warning').length, 2);
   assert.equal(S.review.cards.length, 5);
-  assert.deepEqual(S.review.cards.map((c) => c.id), ['b8tc-r1', 'b8tc-r2', 'b8tc-r3', 'b8tc-r4', 'b8tc-r5']);
+  assert.deepEqual(S.review.cards.map((c) => c.id), ['b8sx-r1', 'b8sx-r2', 'b8sx-r3', 'b8sx-r4', 'b8sx-r5']);
   assert.deepEqual(S.summary.links.map((x) => x.lesson), ['b8-ecosystem', 'b8-ecological-factors', 'b8-populations-communities']);
   assert.equal(lesson.videos.length, 2);
   lesson.videos.forEach((v) => {
@@ -53,7 +53,7 @@ test(ID + ': version 1, valid, question ids and kinds, right options spread, sho
 
 test(ID + ': skills in the map name exactly these questions', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'js', 'skill-map.js'), 'utf8');
-  const ids = Array.from(src.matchAll(/'b8-crane'[^\n]*'(b8tc-[^']*)'/g), (m) => m[1].split(' ')).flat().sort();
+  const ids = Array.from(src.matchAll(/'b8-crane'[^\n]*'(b8sx-[^']*)'/g), (m) => m[1].split(' ')).flat().sort();
   assert.deepEqual(ids, Object.keys(Q).sort());
 });
 
@@ -70,7 +70,7 @@ test(ID + ': safety, extension, assumptions, clean style, verified sources named
   assert.equal(S.why.blocks.filter((b) => b.type === 'chain')[1].items.length, 3, 'chain 2 has 3 items without p2 leak');
   assert.match(S.explore.intro.vi, /giả sử/);
   assert.match(S.apply.intro.vi, /giả sử/);
-  assert.match(Q['b8tc-p4'].prompt.vi, /Giả sử/);
+  assert.match(Q['b8sx-p4'].prompt.vi, /Giả sử/);
   assert.doesNotMatch(words(lesson), /SGK|Kết nối tri thức|Chân trời sáng tạo|Cánh diều|khôn lường|tuyệt đối|vô cùng|100 ha|220 ha|1 000 ha|mực nước biển/i);
   const raw = fs.readFileSync(path.join(__dirname, '..', 'lessons', ID, 'lesson.js'), 'utf8'), head = raw.slice(0, raw.indexOf('(function (root)'));
   [
@@ -84,7 +84,7 @@ test(ID + ': safety, extension, assumptions, clean style, verified sources named
 
 /* ===== Answers recomputed ===== */
 test(ID + ': p4 numeric answer and common errors recomputed from prompt', () => {
-  const p4 = Q['b8tc-p4'];
+  const p4 = Q['b8sx-p4'];
   const [above, below, rate] = nums(p4.prompt.vi, /(\d+(?:,\d+)?) cm/g);
   assert.deepEqual([above, below, rate], [40, 35, 1.25]);
   assert.equal((above + below) / rate, p4.answer);
@@ -104,20 +104,20 @@ test(ID + ': p4 numeric answer and common errors recomputed from prompt', () => 
 });
 
 test(ID + ': c2, p2, p3, p5 order items, p6 water-level table, and a2 plan verified against prompts', () => {
-  const c2 = Q['b8tc-c2'];
+  const c2 = Q['b8sx-c2'];
   assert.match(c2.prompt.vi, /cỏ khô dày sát lối tham quan/);
   assert.match(H.right(c2, 'vi'), /dọn hoặc đốt có kiểm soát góc ấy/);
 
-  const p2 = Q['b8tc-p2'];
+  const p2 = Q['b8sx-p2'];
   assert.match(p2.prompt.vi, /Campuchia – Việt Nam.*2013/);
   assert.match(H.right(p2, 'vi'), /một nguyên nhân/);
   assert.match(p2.explain.vi, /một nguyên nhân chính, không phải duy nhất/);
 
-  const p3 = Q['b8tc-p3'];
+  const p3 = Q['b8sx-p3'];
   assert.match(p3.prompt.vi, /mọc từ hạt.*củ cũ đã chết/);
   assert.match(H.right(p3, 'vi'), /nhiều mùa khô/);
 
-  const p5 = Q['b8tc-p5'];
+  const p5 = Q['b8sx-p5'];
   assert.equal(p5.items.length, 4);
   p5.items.forEach((it) => { assert.ok(it.text && it.text.vi && it.text.en, 'order item has { text: Bi }'); });
   assert.match(p5.items[0].text.vi, /hạ nước từ từ/);
@@ -125,7 +125,7 @@ test(ID + ': c2, p2, p3, p5 order items, p6 water-level table, and a2 plan verif
   assert.match(p5.items[2].text.vi, /Trồng thêm cỏ năng/);
   assert.match(p5.items[3].text.vi, /thả đàn sếu/);
 
-  const p6 = Q['b8tc-p6'];
+  const p6 = Q['b8sx-p6'];
   const levels = nums(p6.prompt.vi, /([+−-]\d+) cm/g);
   assert.deepEqual(levels, [92, 25, -36, -5]);
   const fits = levels.map((v) => v <= -30 && v >= -40);
@@ -133,7 +133,7 @@ test(ID + ': c2, p2, p3, p5 order items, p6 water-level table, and a2 plan verif
   assert.match(H.right(p6, 'vi'), /^Khu C/);
   p6.options.filter((o) => !o.correct).forEach((o) => assert.match(o.feedback.vi, /\?$/));
 
-  const a2 = Q['b8tc-a2'];
+  const a2 = Q['b8sx-a2'];
   assert.deepEqual(nums(a2.prompt.vi, /(\d+) con/g), [100, 50]);
   assert.match(H.right(a2, 'vi'), /Phục hồi nhịp nước, đồng cỏ năng/);
 });
@@ -145,11 +145,11 @@ test(ID + ': pictures match data and hide answers', () => {
   const barSvg = S.why.blocks.filter((b) => b.type === 'chain')[0].items[4].svg;
   assert.equal((barSvg.match(/class="bar-c"/g) || []).length, 3);
   /* figP4: gauge ticks at +40, 0, -35 drawn to scale without printing 60 or 75 */
-  const p4Svg = Q['b8tc-p4'].figure.svg;
+  const p4Svg = Q['b8sx-p4'].figure.svg;
   const ticks = Array.from(p4Svg.matchAll(/d="M\d+,(\d+) H\d+"[^>]*class="tick" data-cm="(-?\d+)"/g), (m) => [+m[2], +m[1]]);
   assert.deepEqual(ticks, [[40, 58], [0, 122], [-35, 178]]);
   assert.equal((ticks[1][1] - ticks[0][1]) / (ticks[2][1] - ticks[1][1]), 40 / 35);
-  const say = (k) => H.svgWords(Q['b8tc-' + k].figure.svg, 'vi');
+  const say = (k) => H.svgWords(Q['b8sx-' + k].figure.svg, 'vi');
   assert.doesNotMatch(say('p4'), /\b60\b|\b75\b/);
   ['c1', 'c2', 'p1', 'p3', 'p4', 'p6', 'a1', 'a2'].forEach((k) => assert.ok(say(k).includes('?'), k));
   assert.equal(say('a3'), '');
@@ -174,7 +174,7 @@ test(ID + ': rule 91 on every figure', () => {
 });
 
 /* ===== Widget ===== */
-const TASKS = ['b8tc-t1', 'b8tc-t2'];
+const TASKS = ['b8sx-t1', 'b8sx-t2'];
 const find = (w, role, v) => w.role(role).all((x) => x.tag === 'button' && x.getAttribute('data-value') === String(v))[0];
 const press = (w, role, v) => { const b = find(w, role, v); assert.ok(b && w.shown(b), role + ' ' + v); b.dispatch('click'); };
 const guess = (w, c, p) => { press(w, 'case', c); press(w, 'pick', p); };
@@ -301,7 +301,7 @@ test(ID + ': buttons are made once; negative: a widget that never locks is caugh
 });
 
 test(ID + ': no answer is shown before its question', () => {
-  H.checkSeenBefore(lesson, states(), 'b8tc-p2');
+  H.checkSeenBefore(lesson, states(), 'b8sx-p2');
   const learn = (words([S.hook, S.explore, S.why.blocks.filter((b) => !b.question), S.summary]) + words(states())).toLowerCase().replace(/"alt":\{[^}]*\}/g, '');
   ['60 ngày', '1,25 cm', 'lối tham quan', '−36 cm', '+92 cm', '18 cm', '1,2 m', '100 con', 'campuchia'].forEach((x) => assert.ok(!learn.includes(x), x));
 });

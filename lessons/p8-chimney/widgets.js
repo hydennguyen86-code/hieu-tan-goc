@@ -241,14 +241,14 @@
 
   var GAMES = [
     {
-      id: 'move', task: 'p8ch-t1',
+      id: 'move', task: 'p8cy-t1',
       name: q('Khói đi thế nào?', 'How does smoke move?'),
       rule: q('Mỗi câu đổi đúng một thứ so với bếp ban đầu (bên trái). Con đoán xem sức hút ống khói thay đổi thế nào.',
         'Each case changes just one thing from the starting stove (left). Guess how the chimney draft changes.'),
       cases: MOVE
     },
     {
-      id: 'fix', task: 'p8ch-t2',
+      id: 'fix', task: 'p8cy-t2',
       name: q('Chọn cách sửa nào?', 'Which fix works?'),
       rule: q('Mỗi câu có một trục trặc làm khói lên yếu. Con chọn cách xử lí hợp lí nhất (việc trên mái hay tháo lắp ống luôn để thợ làm).',
         'Each case shows a fault weakening the draft. Pick the best fix (roof or pipe work is always for a worker).'),
@@ -418,11 +418,11 @@
 
   function mount(container, ctx) {
     var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear;
-    KL.ui.addStyle('p8-chimney-w', '.p8ch .kl-svg{max-width:460px;display:block;margin:.6rem auto}.p8ch .wk-seg{flex-wrap:wrap}.p8ch .wk-seg button{min-height:46px;min-width:48px}.p8ch .wk-group{margin-top:.6rem}');
+    KL.ui.addStyle('p8-chimney-w', '.p8cy .kl-svg{max-width:460px;display:block;margin:.6rem auto}.p8cy .wk-seg{flex-wrap:wrap}.p8cy .wk-seg button{min-height:46px;min-width:48px}.p8cy .wk-group{margin-top:.6rem}');
     var st = { game: 0, at: [0, 0], shown: [null, null] };
     var book = GAMES.map(function (g) { return marks(g.cases.map(function (c) { return c.id; })); });
     function now() { return GAMES[st.game].cases[st.at[st.game]]; }
-    var wrap = h('div.p8ch'), redraw = [];
+    var wrap = h('div.p8cy'), redraw = [];
     container.appendChild(wrap);
 
     function seg(role, label, values, look, press) {

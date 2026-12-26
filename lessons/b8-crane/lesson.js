@@ -479,9 +479,9 @@
           'All water levels and scenarios below are made up (measured relative to ground). Pick a case, guess first, then see the result. Only your first guess of each case counts.'),
         widget: 'b8-crane/lab',
         tasks: [
-          { id: 'b8tc-t1', auto: true, text: q('Mở Mùa khô này sếu có ăn được không? Đoán đúng ngay lần đầu ở 4 câu.', 'Open Can cranes feed this dry season? Get 4 cases right on the first guess.') },
-          { id: 'b8tc-t2', auto: true, text: q('Mở Kéo cái nào thì tới cái nào? Đoán đúng ngay lần đầu ở 4 câu.', 'Open Change one thing—what follows? Get 4 cases right on the first guess.') },
-          { id: 'b8tc-t3', auto: false, text: q('Tự trả lời rồi đánh dấu: vì sao một cánh đồng nước nông vừa tầm chân sếu mà sếu vẫn không tìm thấy củ năng?', 'Answer for yourself, then tick: why might cranes find no sedge tubers even when this year’s water is shallow?') }
+          { id: 'b8sx-t1', auto: true, text: q('Mở Mùa khô này sếu có ăn được không? Đoán đúng ngay lần đầu ở 4 câu.', 'Open Can cranes feed this dry season? Get 4 cases right on the first guess.') },
+          { id: 'b8sx-t2', auto: true, text: q('Mở Kéo cái nào thì tới cái nào? Đoán đúng ngay lần đầu ở 4 câu.', 'Open Change one thing—what follows? Get 4 cases right on the first guess.') },
+          { id: 'b8sx-t3', auto: false, text: q('Tự trả lời rồi đánh dấu: vì sao một cánh đồng nước nông vừa tầm chân sếu mà sếu vẫn không tìm thấy củ năng?', 'Answer for yourself, then tick: why might cranes find no sedge tubers even when this year’s water is shallow?') }
         ]
       },
       why: {
@@ -506,7 +506,7 @@
           { type: 'callout', kind: 'myth', text: q('Người giữ vườn cố tình làm hại sếu? Không. Họ giữ nước cao vì lo cháy rừng tràm, một ý tốt nhưng lại đổi cả hệ sinh thái.', 'Did park staff mean to harm cranes? No. They kept water high to stop forest fires—good intent that reshaped the whole marsh.') },
           {
             type: 'check',
-            question: mc('b8tc-c1', 'explain',
+            question: mc('b8sx-c1', 'explain',
               q('Giả sử một khu đồng không ai săn bắn, cây vẫn xanh nhờ giữ nước sâu 70 cm cả mùa khô. Vì sao đàn sếu vẫn có thể bỏ đi?',
                 'Suppose nobody hunts in a marsh and plants stay green under 70 cm of water all dry season. Why might the cranes still leave?'),
               [
@@ -537,7 +537,7 @@
           { type: 'callout', kind: 'myth', text: q('Chỉ cần không ai săn bắt là sếu tự về đông? Chưa đủ. Sếu còn cần đồng cỏ năng có củ và vùng nước nông yên tĩnh.', 'Will cranes automatically flock back if nobody hunts? Not enough. They also need tuber-rich sedge and quiet shallow water.') },
           {
             type: 'check',
-            question: mc('b8tc-c2', 'real-world',
+            question: mc('b8sx-c2', 'real-world',
               q('Giả sử mực nước đã hạ đúng mức để cỏ năng tạo củ, nhưng một góc vườn có lớp cỏ khô dày sát lối tham quan, rất dễ cháy. Vườn nên làm gì?',
                 'Suppose water is lowered right for sedge tubers, yet one park corner has thick dry grass beside a walkway with high fire risk. What should the park do?'),
               [
@@ -574,7 +574,7 @@
       },
       practice: {
         questions: [
-          mc('b8tc-p1', 'connect',
+          mc('b8sx-p1', 'connect',
             q('Nối với bài Môi trường và các nhân tố sinh thái. Cỏ năng vẫn mọc xanh khi đất ngập nước quanh năm, nhưng không tạo củ. Điều này nói lên gì về giới hạn sinh thái?',
               'Link to Ecological factors. Sedge stays green in year-round flooded soil, yet makes no tubers. What does this show about ecological limits?'),
             [
@@ -590,7 +590,7 @@
             q('Giống cây vải ở nơi ấm quanh năm vẫn xanh lá nhưng khó ra hoa. Với cỏ năng, điều kiện sống được rộng hơn điều kiện tạo củ.',
               'This mirrors lychee trees staying leafy without flowering in year-round warmth. For sedge, the survival range is wider than the tuber-forming range.'),
             { svg: figP1, alt: q('Bên trái cỏ năng ngập nước có lá xanh nhưng rễ dưới đất không có củ. Bên phải cỏ năng mùa khô có ô dấu hỏi dưới đất.', 'On the left, flooded green sedge has bare roots with no tubers. On the right, dry-season sedge has a question mark box underground.') }),
-          mc('b8tc-p2', 'find-error',
+          mc('b8sx-p2', 'find-error',
             q('Đàn sếu cả vùng Campuchia – Việt Nam cũng giảm từ sau 2013. Lan vẫn nói: “Giữ nước cao là nguyên nhân duy nhất; hạ nước trong vườn là sếu đông lại ngay.” Lan nhầm ở đâu?',
               'The Cambodia–Vietnam crane flock also shrank after 2013. Still, Lan says: “High water is the only cause; lowering park water brings cranes right back.” Where is Lan wrong?'),
             [
@@ -606,7 +606,7 @@
             q('Mực nước mùa khô chỉ là một nguyên nhân chính, không phải duy nhất. Bãi ăn ngoài vườn thu hẹp và cả đàn Campuchia – Việt Nam giảm sau 2013 nên cần nhiều cách làm cùng lúc.',
               'Dry-season water is one main cause, not the only one. Outer feeding grounds shrank and the Cambodia–Vietnam flock fell after 2013, so several actions are needed.'),
             { svg: figP2, alt: q('Bên trái cửa cống mở hạ nước trong vườn. Bên phải đàn sếu cả vùng Campuchia và Việt Nam có mũi tên đỏ đi xuống từ sau 2013.', 'On the left, an open gate lowers water inside the park. On the right, the Cambodia–Vietnam crane flock shows a red downward arrow after 2013.') }),
-          mc('b8tc-p3', 'what-if',
+          mc('b8sx-p3', 'what-if',
             q('Sau nhiều năm ngập, năm đầu vườn hạ nước thấy cỏ năng mọc xanh trở lại, nhưng đều mọc từ hạt vì củ cũ đã chết. Nếu năm sau lại giữ ngập suốt mùa khô, nguồn củ năng sẽ ra sao?',
               'After years of flooding, one dry season brings green sedge back, yet all of it grew from seed because old tubers died. If the park floods all next dry season, what happens to tubers?'),
             [
@@ -623,7 +623,7 @@
               'Old tubers died during flooded years, so year-one sedge has no stored tuber bank yet. Re-flooding the very next year cuts off lasting tuber growth.'),
             { svg: figP3, alt: q('Năm 1 đất rút nước có cỏ non mọc xanh, mũi tên sang năm 2 đồng lại ngập nước sâu kèm ô dấu hỏi dưới đất.', 'Year 1 shows dry soil with young green sedge; an arrow leads to year 2 with deep water again and a question mark underground.') }),
           {
-            id: 'b8tc-p4', type: 'numeric', kind: 'compute',
+            id: 'b8sx-p4', type: 'numeric', kind: 'compute',
             prompt: q('Giả sử đầu mùa khô nước cao hơn mặt đất 40 cm, vườn cần hạ xuống 35 cm dưới mặt đất để cỏ năng tạo củ. Nếu mỗi ngày hạ 1,25 cm thì cần bao nhiêu ngày?',
               'Suppose early dry-season water sits 40 cm above ground and must drop to 35 cm below ground for sedge tubers. If it drops 1.25 cm each day, how many days are needed?'),
             figure: { svg: figP4, alt: q('Thước đo mực nước có vạch 0 ở mặt đất, mực nước đầu mùa khô ở cộng 40 cm, mức cần hạ ở âm 35 cm, mũi tên đi xuống kèm dấu hỏi ngày.', 'A water-level gauge with 0 at ground level, early dry-season water at +40 cm, target level at −35 cm, a downward arrow and a question mark for days.') },
@@ -640,7 +640,7 @@
               'From 40 cm above ground to 35 cm below ground, water drops 40 + 35 = 75 cm in total. At 1.25 cm per day, that takes 75 / 1.25 = 60 days.')
           },
           {
-            id: 'b8tc-p5', type: 'order', kind: 'explain',
+            id: 'b8sx-p5', type: 'order', kind: 'explain',
             prompt: q('Con xếp bốn bước phục hồi đồng cỏ năng để đón sếu ở Tràm Chim theo đúng thứ tự thời gian.',
               'Put these four Tram Chim wetland restoration steps in the right time order to welcome cranes back.'),
             figure: { svg: figP5, alt: q('Bốn ô đánh số 1, 2, 3, 4 nối mũi tên, phía trên ô 1 có cửa cống mở và phía trên ô 4 có con sếu đầu đỏ.', 'Four boxes numbered 1, 2, 3, 4 linked by arrows, with an open sluice gate above box 1 and a sarus crane above box 4.') },
@@ -655,7 +655,7 @@
             explain: q('Hạ nước trước để lớp cỏ lộ ra thì cán bộ vườn mới đốt dọn được mặt đất. Sau đó trồng cỏ, giữ nhiều mùa khô cho đủ củ rồi mới thả sếu.',
               'Lower water first so exposed grass can be safely burned to clear the soil. Only after replanting sedge and growing lasting tubers should raised cranes be released.')
           },
-          mc('b8tc-p6', 'real-world',
+          mc('b8sx-p6', 'real-world',
             q('Bảng đo mực nước so với mặt đất ở bốn khu (giả sử) cuối mùa khô: khu A +92 cm, khu B +25 cm, khu C −36 cm, khu D −5 cm. Khu nào thuận lợi nhất để cỏ năng tạo củ?',
               'Dry-season water levels relative to ground in four plots (suppose): plot A +92 cm, plot B +25 cm, plot C −36 cm, plot D −5 cm. Which plot best fits sedge tuber growth?'),
             [
@@ -677,7 +677,7 @@
         intro: q('Ba tình huống vận dụng từ chuyện Tràm Chim. Các số đo đầm mới và tên người đều là giả sử.',
           'Three real-world situations based on Tram Chim. New marsh readings and names are made up.'),
         questions: [
-          mc('b8tc-a1', 'real-world',
+          mc('b8sx-a1', 'real-world',
             q('Giả sử một đầm nước rút nông 18 cm mùa khô cho chim tìm mồi. Nay nơi đó định đắp đập giữ nước sâu 1,2 m quanh năm cho thuyền du lịch chạy. Bài học Tràm Chim cảnh báo điều gì?',
               'Suppose a marsh drops to 18 cm in the dry season so wading birds can feed. Planners want a dam holding 1.2 m of water all year for tour boats. What does Tram Chim warn about?'),
             [
@@ -693,7 +693,7 @@
             q('Giống chuyện giữ nước chống cháy ở Tràm Chim, một việc làm có ý tốt vẫn có thể đổi cả hệ sinh thái. Muốn làm du lịch bền thì phải giữ nhịp nước theo mùa của đầm.',
               'Like fire-control flooding at Tram Chim, a well-meant project can still reshape a whole ecosystem. Sustainable tourism must respect the marsh’s seasonal water rhythm.'),
             { svg: figA1, alt: q('Bên trái mùa khô nước nông 18 cm có chim đứng kiếm ăn. Bên phải đắp đập giữ nước sâu 1,2 m có thuyền nổi và dấu hỏi.', 'On the left, dry-season 18 cm water with a feeding bird. On the right, a dam holds 1.2 m deep water with a boat and a question mark.') }),
-          mc('b8tc-a2', 'real-world',
+          mc('b8sx-a2', 'real-world',
             q('Kế hoạch 2022–2032 ở Đồng Tháp dự định nuôi thả 100 con sếu, mong ít nhất 50 con sống ổn định. Để kế hoạch đạt mục tiêu này, việc nào cần làm song song trước và trong khi thả?',
               'Dong Thap’s 2022–2032 plan aims to raise and release 100 cranes, hoping at least 50 survive. To reach that goal, what must happen before and alongside releases?'),
             [
@@ -710,7 +710,7 @@
               'Captive releases rebuild numbers but cannot replace natural food and roosts. For at least 50 of 100 cranes to settle long-term, the habitat must be ready first.'),
             { svg: figA2, alt: q('Bốn ô về kế hoạch: 2022 đến 2032, thả 100 con, mong ít nhất 50 con sống và ô dấu hỏi cần làm gì song song.', 'Four boxes for the plan: 2022–2032, release 100, aim for at least 50, and a question mark box asking what else is needed.') }),
           {
-            id: 'b8tc-a3', type: 'open', kind: 'explain',
+            id: 'b8sx-a3', type: 'open', kind: 'explain',
             prompt: q('Thăm Tràm Chim cùng gia đình, em họ rủ: “Lội xuống đồng lại gần cho sếu ăn đi, về quê tự đốt cỏ thử nhé?” Con dặn em thế nào và kể ngắn cách vườn đang đón sếu về?',
               'Visiting Tram Chim with family, your cousin says: “Let’s wade in to feed the cranes up close, and try burning grass at home!” What do you tell your cousin, and how is the park helping cranes return?'),
             figure: { svg: figA3, alt: q('Biển cảnh báo và hình cấm tự đốt lửa, vòng tròn đứng xem sếu từ xa, cùng hình cỏ năng có củ và dấu tích xanh.', 'A warning sign with a crossed-out flame, an icon for watching cranes from afar, and sedge with tubers plus a green tick.') },
@@ -730,15 +730,15 @@
       },
       review: {
         cards: [
-          { id: 'b8tc-r1', front: q('Sếu đầu đỏ thường về Tràm Chim mùa nào, ăn gì và ngủ ở đâu?', 'When do sarus cranes visit Tram Chim, what do they eat and where do they roost?'),
+          { id: 'b8sx-r1', front: q('Sếu đầu đỏ thường về Tràm Chim mùa nào, ăn gì và ngủ ở đâu?', 'When do sarus cranes visit Tram Chim, what do they eat and where do they roost?'),
             back: q('Trước đây sếu về từ tháng 12 đến tháng 5 (mùa khô), ăn củ cỏ năng cùng cua, ốc, ếch nhái, côn trùng, và ngủ đứng ở đồng cỏ ngập nông 20–30 cm, xa người.', 'They used to visit from December to May (dry season), eating sedge tubers plus crabs, snails, frogs and insects, and roosting standing in 20–30 cm shallow water away from people.') },
-          { id: 'b8tc-r2', front: q('Cỏ năng cần điều kiện mực nước thế nào mới tạo được củ lâu bền?', 'What water conditions does spikerush sedge need to form lasting tubers?'),
+          { id: 'b8sx-r2', front: q('Cỏ năng cần điều kiện mực nước thế nào mới tạo được củ lâu bền?', 'What water conditions does spikerush sedge need to form lasting tubers?'),
             back: q('Củ năng chỉ hình thành khi mực nước ngầm hạ xuống khoảng 30–40 cm dưới mặt đất, và cần duy trì nhịp mùa khô qua nhiều năm liền.', 'Tubers form only when groundwater drops about 30–40 cm below ground, and dry seasons must continue for several years to build lasting tubers.') },
-          { id: 'b8tc-r3', front: q('Vì sao giữ nước cao mùa khô để chống cháy rừng lại khiến sếu bỏ đi dù ý định ban đầu là tốt?', 'Why did holding high water in the dry season to stop fires drive cranes away despite good intentions?'),
+          { id: 'b8sx-r3', front: q('Vì sao giữ nước cao mùa khô để chống cháy rừng lại khiến sếu bỏ đi dù ý định ban đầu là tốt?', 'Why did holding high water in the dry season to stop fires drive cranes away despite good intentions?'),
             back: q('Đất ngập quanh năm làm cỏ năng không tạo được củ, còn nước quá sâu khiến sếu không thể đi kiếm ăn và đứng ngủ.', 'Year-round flooding stopped sedge from making tubers, and deep water stopped cranes from walking to feed and standing to roost.') },
-          { id: 'b8tc-r4', front: q('Vườn Tràm Chim đang làm gì để đưa sếu về, và vì sao mực nước không phải nguyên nhân duy nhất?', 'What is Tram Chim doing to welcome cranes back, and why is water depth not the only cause?'),
+          { id: 'b8sx-r4', front: q('Vườn Tràm Chim đang làm gì để đưa sếu về, và vì sao mực nước không phải nguyên nhân duy nhất?', 'What is Tram Chim doing to welcome cranes back, and why is water depth not the only cause?'),
             back: q('Vườn hạ nước từ từ bằng cửa cống, đốt cỏ có kiểm soát do cán bộ làm, phục hồi cỏ năng và nuôi thả sếu. Mực nước chỉ là một nguyên nhân chính vì cả đàn Campuchia – Việt Nam cũng giảm từ sau 2013 và bãi ăn ngoài vườn thu hẹp.', 'The park lowers water slowly via gates, runs staff-led controlled burns, restores sedge and releases cranes. Water is only one main cause because the regional flock fell after 2013 and outer feeding grounds shrank.') },
-          { id: 'b8tc-r5', front: q('Cần nhớ quy tắc an toàn nào khi đi xem chim ở đồng ngập và với việc đốt cỏ?', 'What safety rules apply when visiting crane wetlands and regarding grass fires?'),
+          { id: 'b8sx-r5', front: q('Cần nhớ quy tắc an toàn nào khi đi xem chim ở đồng ngập và với việc đốt cỏ?', 'What safety rules apply when visiting crane wetlands and regarding grass fires?'),
             back: q('Không tự đốt cỏ, không lội xuống đồng nước, không lại gần hay cho sếu ăn; chỉ xem chim từ xa cùng người lớn.', 'Never burn grass yourself, never wade into the marsh, and never approach or feed cranes; watch birds only from afar with an adult.') }
         ]
       }

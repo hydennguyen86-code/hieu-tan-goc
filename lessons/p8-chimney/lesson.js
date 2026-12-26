@@ -479,9 +479,9 @@
           'Two short games let you change one chimney factor at a time. The situations are made up. Guess first before the picture updates; only your first guess of each case counts.'),
         widget: 'p8-chimney/lab',
         tasks: [
-          { id: 'p8ch-t1', auto: true, text: q('Mở Khói đi thế nào? Đoán đúng ngay lần đầu ở 4 câu.', 'Open How does smoke move? Get 4 cases right on the first guess.') },
-          { id: 'p8ch-t2', auto: true, text: q('Mở Chọn cách sửa nào? Đoán đúng ngay lần đầu ở 4 câu.', 'Open Which fix works? Get 4 cases right on the first guess.') },
-          { id: 'p8ch-t3', auto: false, text: q('Tự trả lời rồi đánh dấu: vì sao một khe hở ở thân ống khói lại làm sức hút giảm đi?', 'Answer for yourself, then tick: why does a gap in the chimney wall weaken the draft?') }
+          { id: 'p8cy-t1', auto: true, text: q('Mở Khói đi thế nào? Đoán đúng ngay lần đầu ở 4 câu.', 'Open How does smoke move? Get 4 cases right on the first guess.') },
+          { id: 'p8cy-t2', auto: true, text: q('Mở Chọn cách sửa nào? Đoán đúng ngay lần đầu ở 4 câu.', 'Open Which fix works? Get 4 cases right on the first guess.') },
+          { id: 'p8cy-t3', auto: false, text: q('Tự trả lời rồi đánh dấu: vì sao một khe hở ở thân ống khói lại làm sức hút giảm đi?', 'Answer for yourself, then tick: why does a gap in the chimney wall weaken the draft?') }
         ]
       },
       why: {
@@ -530,7 +530,7 @@
           },
           {
             type: 'check',
-            question: mc('p8ch-c1', 'predict',
+            question: mc('p8cy-c1', 'predict',
               q('Sáng sớm vừa nhóm bếp củi, khói tràn ra ngoài cửa bếp. Vài phút sau, củi và trời lặng gió vẫn y như cũ, khói lại hút gọn lên ống. Vì sao?',
                 'Just after lighting a wood stove at dawn, smoke spills out the opening. Minutes later, with the same fire and calm air, smoke clears cleanly up the pipe. Why?'),
               [
@@ -570,7 +570,7 @@
           },
           {
             type: 'check',
-            question: mc('p8ch-c2', 'real-world',
+            question: mc('p8cy-c2', 'real-world',
               q('Gia đình định thuê thợ lắp ống khói bếp củi cho nhà mái dốc. Trong bốn cách đặt đầu ống A, B, C, D ở hình, cách nào giúp khói thoát đều nhất?',
                 'A family hires a worker to fit a wood-stove chimney on a sloped-roof house. Among outlets A, B, C and D shown, which one lets smoke clear most steadily?'),
               [
@@ -651,7 +651,7 @@
       },
       practice: {
         questions: [
-          mc('p8ch-p1', 'connect',
+          mc('p8cy-p1', 'connect',
             q('Nhớ lại bài Áp suất. Giả sử hai cột khí cùng cao 5 m: X có d = 12 N/m³, Y trong ống có d = 9 N/m³. So với X, áp suất ở đáy cột Y thế nào?',
               'Recall Pressure. Suppose two air columns are both 5 m tall: X has d = 12 N/m³, Y in the pipe has d = 9 N/m³. Compared with X, what is the pressure under Y?'),
             [
@@ -671,7 +671,7 @@
               alt: q('Hai cột khí cùng cao 5 m: cột X bên trái màu xanh có d = 12 N/m³, cột Y bên phải màu cam có d = 9 N/m³.',
                 'Two 5 m air columns: blue column X on the left with d = 12 N/m³, orange column Y on the right with d = 9 N/m³.')
             }),
-          mc('p8ch-p2', 'find-error',
+          mc('p8cy-p2', 'find-error',
             q('Tuấn nói: “Muốn ống khói hút mạnh hơn thì chỉ cần làm ống thật to, rộng miệng cho chứa nhiều khói, không cần xây cao.” Tuấn nhầm ở đâu?',
               'Tuan says: “To pull smoke harder, just make the chimney very wide so it holds more smoke, with no need for height.” Where is Tuan wrong?'),
             [
@@ -691,7 +691,7 @@
               alt: q('Bếp củi đang cháy có ống khói rất rộng miệng nhưng ngắn, bên phải có dấu hỏi.',
                 'A lit wood stove fitted with a very wide but short chimney, with a question mark on the right.')
             }),
-          mc('p8ch-p3', 'what-if',
+          mc('p8cy-p3', 'what-if',
             q('Cùng một bếp củi và ống khói, đốt cùng lượng lửa như nhau. So với hôm trời rét đậm, vào hôm ngoài trời rất nóng thì ống khói hút thế nào?',
               'The same wood stove and chimney burn with the same fire. Compared with a very cold day, how does the chimney draft on a very hot day?'),
             [
@@ -710,7 +710,7 @@
                 'On the left, a very cold day with snowflakes and a strong upward arrow. On the right, a very hot day with the sun and a question mark by the chimney.')
             }),
           {
-            id: 'p8ch-p4', type: 'numeric', kind: 'compute',
+            id: 'p8cy-p4', type: 'numeric', kind: 'compute',
             prompt: q('Giả sử không khí ngoài có d = 12 N/m³, khí nóng đều trong ống có d = 8 N/m³ (bỏ qua ma sát). Bếp cần độ chênh áp suất ít nhất 18 Pa. Ống phải cao ít nhất mấy mét?',
               'Suppose outside air has d = 12 N/m³ and uniform hot gas inside has d = 8 N/m³ (ignore drag). The stove needs at least 18 Pa of pressure difference. At least how many metres tall must the chimney be?'),
             figure: {
@@ -730,7 +730,7 @@
               'The specific-weight gap is 12 − 8 = 4 N/m³, giving 4 Pa per metre. To reach at least 18 Pa, the chimney must be at least 18 / 4 = 4.5 m tall.')
           },
           {
-            id: 'p8ch-p5', type: 'order', kind: 'explain',
+            id: 'p8cy-p5', type: 'order', kind: 'explain',
             prompt: q('Bếp củi mới được người lớn nhóm lửa, cửa lấy gió đang mở. Xếp bốn diễn biến sau theo đúng trình tự từ lúc lửa cháy tới khi khói thoát đều lên mái.',
               'An adult lights a wood stove with its air intake open. Put these four events in the right order from lighting the fire until smoke clears steadily.'),
             figure: {
@@ -749,7 +749,7 @@
             explain: q('Lửa làm khí trong ống nóng nở ra, nhẹ hơn nên áp suất ở chân ống nhỏ hơn bên ngoài. Không khí mát ngoài trời tràn vào cửa bếp và đẩy khói thoát đều lên mái.',
               'The fire heats and expands gas inside so base pressure drops below outside air. Cool outside air pushes in through the stove opening and drives smoke steadily up out the roof top.')
           },
-          mc('p8ch-p6', 'real-world',
+          mc('p8cy-p6', 'real-world',
             q('Bảng ghi chiều cao h và trọng lượng riêng khí nóng d trong của bốn ống khói (số giả sử, không khí ngoài d = 12 N/m³, bỏ qua ma sát). Ống nào tạo độ chênh áp suất lớn nhất?',
               'The table lists height h and hot-gas specific weight d in for four chimneys (made-up numbers, outside air d = 12 N/m³, ignore drag). Which chimney creates the largest pressure difference?'),
             [
@@ -775,7 +775,7 @@
         intro: q('Ba tình huống ngoài đời liên quan tới dòng khói và an toàn gian bếp. Các tình huống và tên người đều là giả sử.',
           'Three real-life situations on smoke flow and kitchen safety. The situations and names are made up.'),
         questions: [
-          mc('p8ch-a1', 'real-world',
+          mc('p8cy-a1', 'real-world',
             q('Ở bếp Hoàng Cầm, khói đi qua hầm và các rãnh dài phủ cành lá tươi, đất ẩm. Vì sao khói thoát ra cuối rãnh lại lan là là sát đất thay vì bốc thẳng thành cột cao?',
               'In a Hoang Cam stove, smoke travels through a chamber and long trenches covered with fresh leaves and damp soil. Why does smoke exiting the trenches drift low along the ground instead of rising in a tall column?'),
             [
@@ -795,7 +795,7 @@
               alt: q('Mặt cắt bếp Hoàng Cầm với rãnh dài phủ lá, đất ẩm và làn khói mỏng lan thấp sát đất kèm dấu hỏi.',
                 'Cross-section of a Hoang Cam stove with a long covered trench and thin smoke drifting low along the ground with a question mark.')
             }),
-          mc('p8ch-a2', 'real-world',
+          mc('p8cy-a2', 'real-world',
             q('Trong gian bếp đóng kín cửa, quạt hút mùi đang chạy hết cỡ kéo không khí ra ngoài, làm khói từ bếp củi bên cạnh quay ngược vào phòng. Việc cần làm ngay là gì?',
               'In a tightly shut kitchen, a strong range hood fan pulls air outdoors, causing smoke from a wood stove nearby to back into the room. What should be done right away?'),
             [
@@ -816,7 +816,7 @@
                 'A kitchen with a crossed-out shut door, a hood fan exhausting upward, and smoke backing down the stove chimney into the room with a question mark.')
             }),
           {
-            id: 'p8ch-a3', type: 'open', kind: 'explain',
+            id: 'p8cy-a3', type: 'open', kind: 'explain',
             prompt: q('Bác Tư thấy ống khói bếp củi nhô cao quá nóc mái hơi vướng mắt nên định cắt ngắn hẳn xuống thấp hơn nóc cho gọn. Con giải thích với bác thế nào?',
               'Uncle Tu thinks his wood-stove chimney looks awkward rising above the roof ridge and plans to cut it much shorter below the ridge. How do you explain this to him?'),
             figure: {
@@ -841,27 +841,27 @@
       review: {
         cards: [
           {
-            id: 'p8ch-r1',
+            id: 'p8cy-r1',
             front: q('Không có quạt, điều gì thật sự đẩy khói đi lên trong ống khói?', 'With no fan, what actually pushes smoke up a chimney?'),
             back: q('Khí nóng trong ống nở ra nên nhẹ hơn, đè xuống chân ống yếu hơn cột không khí mát ngoài trời. Không khí mát đẩy vào cửa bếp và đẩy khói lên.', 'Hot gas expands and presses less at the base than cool outside air. Cool air pushes in through the stove and drives smoke up.')
           },
           {
-            id: 'p8ch-r2',
+            id: 'p8cy-r2',
             front: q('Độ chênh áp suất ở chân ống khói tính thế nào (coi khí nóng đều, bỏ qua ma sát)?', 'How is chimney base pressure difference calculated (assuming uniform heat, no drag)?'),
             back: q('Bằng (d ngoài − d trong) · h, tăng khi ống cao hơn hoặc khi khí trong ống nóng hơn nhiều so với ngoài trời.', 'It equals (d out − d in) · h, growing with chimney height h and with a larger specific-weight difference.')
           },
           {
-            id: 'p8ch-r3',
+            id: 'p8cy-r3',
             front: q('Vì sao lúc mới nhóm lửa bếp dễ bị khói, và vì sao không phải ống cứ cao mãi là tốt?', 'Why can a stove smoke right after lighting, and why is an ever-taller pipe not always better?'),
             back: q('Mới nhóm, ống còn nguội nên chênh áp suất nhỏ. Ống quá dài lại làm tăng ma sát cản dòng khí và khiến khí nguội dần.', 'At lighting, the pipe is cool so pressure difference is tiny. An overly long pipe adds friction and lets gas cool down.')
           },
           {
-            id: 'p8ch-r4',
+            id: 'p8cy-r4',
             front: q('Đầu ống khói trên mái nên đặt ở đâu, và vì sao bếp Hoàng Cầm giấu được cột khói?', 'Where should a chimney exit on a roof, and why did the Hoang Cam stove hide its plume?'),
             back: q('Đầu ống đặt thẳng đứng cao hơn nóc mái để đủ chiều cao h và tránh gió xoáy. Bếp Hoàng Cầm dẫn khói qua rãnh dài phủ đất ẩm để khói nguội, bị cản và lan sát đất.', 'Place the outlet straight above the ridge for height h and clear of eddies. Hoang Cam trenches cool and slow smoke so it drifts low.')
           },
           {
-            id: 'p8ch-r5',
+            id: 'p8cy-r5',
             front: q('Cần nhớ nguyên tắc an toàn nào khi nhà có bếp than, củi hoặc thấy khói quay ngược vào phòng?', 'What safety rules matter with charcoal or wood stoves, or when smoke backs indoors?'),
             back: q('Không đốt than, củi trong phòng kín vì có khí độc carbon monoxide không màu, không mùi. Khói lùa vào thì mở cửa, ra ngoài, gọi người lớn; đừng trèo mái hay nghịch lửa.', 'Never burn charcoal or wood indoors due to invisible toxic carbon monoxide. If smoke backs in, open doors, step outside, tell an adult; stay off roofs and away from fire.')
           }
