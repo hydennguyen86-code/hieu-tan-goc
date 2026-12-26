@@ -57,7 +57,7 @@ test('all Grade 8 Biology lessons have 100% question-to-skill coverage and separ
   const lessons = Object.keys(KL.lessons).filter((id) => id.startsWith('b8-'));
   assert.ok(lessons.length >= 10, `expected at least 10 Grade 8 Biology lessons, got ${lessons.length}`);
   // 3 kỹ năng mỗi bài, trừ các bài liên môn có 2 kỹ năng: b8-blood-donation (L378-LM6), b8-herd-immunity (L89-LM8).
-  const twoSkill = ['b8-blood-donation', 'b8-herd-immunity'];
+  const twoSkill = ['b8-blood-donation', 'b8-herd-immunity', 'b8-rice-pests'];
   const expectedSkills = lessons.length * 3 - twoSkill.filter((id) => lessons.includes(id)).length;
   assert.equal(skills.length, expectedSkills, `expected ${expectedSkills} sinhhoc8 skills across ${lessons.length} lessons`);
 
