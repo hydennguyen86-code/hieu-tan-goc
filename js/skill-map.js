@@ -188,6 +188,13 @@
     'exam:toan8-t5': T({ 'm8-pm-area': 'q02 q03 q04 q05 q06', 'm8-pm-volume': 'q01 q07 q08 q09 q10 q11', 'm8-fa-equal': 'q12', 'm8-fo-addsub': 'q13', 'm8-le-solve': 'q14', 'm8-wp-solve': 'q15',
       'm8-lf-graph': 'q16', 'm8-pr-classic': 'q17', 'm8-pr-experiment': 'q18', 'm8-sm-cases': 'q19', 'm8-sm-ratio': 'q20', 'm8-py-apply': 'q21', 'm8-sr-figures': 'q22' }),
     /* Ôn giữa học kỳ 2 Toán 8 (exams/toan8-ghk2.js). */
+    /* KHTN 9: giữa học kỳ 2 (exams/khtn9-ghk2.js) và cuối năm (exams/khtn9-hk2.js). */
+    'exam:khtn9-ghk2': T({ 'p9-es-fossil': 'q01 q02', 'p9-es-renew': 'q03', 'c9-oa-organic': 'q04', 'c9-oa-alkanes': 'q05', 'c9-al-structure': 'q06', 'c9-al-reactions': 'q07', 'c9-fu-sources': 'q08', 'c9-fu-use': 'q09',
+      'c9-et-props': 'q10', 'c9-et-uses': 'q11', 'c9-aa-props': 'q12', 'c9-aa-uses': 'q13', 'c9-ls-lipid': 'q14', 'c9-ls-sugars': 'q15', 'c9-sp-starch': 'q16', 'c9-sp-protein': 'q17', 'c9-po-what': 'q18', 'c9-po-use': 'q19',
+      'b9-dg-structure': 'q20', 'b9-dg-copy': 'q21', 'b9-tm-translation': 'q22 q24', 'b9-tm-mutation': 'q23' }),
+    'exam:khtn9-hk2': T({ 'p9-es-renew': 'q01', 'c9-oa-alkanes': 'q02', 'c9-al-reactions': 'q03', 'c9-fu-use': 'q04', 'c9-et-uses': 'q05', 'c9-aa-props': 'q06', 'c9-ls-lipid': 'q07', 'c9-sp-starch': 'q08', 'c9-po-what': 'q09', 'b9-tm-mutation': 'q10',
+      'c9-er-crust': 'q11 q12', 'c9-er-carbon': 'q13', 'b9-cd-chromosomes': 'q14', 'b9-cd-division': 'q15', 'b9-sl-sex': 'q16', 'b9-sl-linkage': 'q17', 'b9-cm-types': 'q18', 'b9-cm-roles': 'q19',
+      'b9-hg-human': 'q20 q21', 'b9-hg-tech': 'q22', 'b9-ev-selection': 'q23 q24', 'b9-ev-history': 'q25' }),
     /* KHTN 6: giữa học kỳ 2 (exams/khtn6-ghk2.js) và cuối năm (exams/khtn6-hk2.js). */
     'exam:khtn6-ghk2': T({ 'b6-cf-ranks': 'q01', 'b6-cf-kingdoms': 'q02', 'b6-ba-structure': 'q03', 'b6-ba-roles': 'q04', 'b6-vi-structure': 'q05', 'b6-vi-roles': 'q06', 'b6-pf-protists': 'q07', 'b6-pf-fungi': 'q08',
       'b6-lm-yoghurt': 'q09', 'b6-lm-observe': 'q10', 'b6-pl-groups': 'q11', 'b6-pl-roles': 'q12', 'b6-an-groups': 'q13', 'b6-an-roles': 'q14', 'b6-bd-what': 'q15', 'b6-bd-protect': 'q16', 'b6-lf-groups': 'q17',

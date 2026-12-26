@@ -8,7 +8,7 @@
  *  5. Đề "Ôn cuối năm" (toan3-hk2, toan7-hk2): hàng riêng sau Tháng 5, khóa đến 1/5/2027; khi đã mở sớm thì bé làm hết đề và thấy điểm.
  *  6. Lớp 8: từng đề toan8-t1 … toan8-t5 mở đúng tháng, tháng sau vẫn khóa; bé làm hết năm đề và đề cuối năm.
  *  7. KHTN 8: trang Ôn thi KHTN có năm đề tháng khtn8-t1 … t5, đề giữa kỳ và cuối năm; bé làm hết bảy đề đúng tháng.
- *  8. Toán 9, Toán 6 và KHTN 6 (<môn>-ghk2, <môn>-hk2): trang môn chỉ có hai đề ôn, không có hàng tháng trống.
+ *  8. Toán 9, Toán 6, KHTN 6 và KHTN 9 (<môn>-ghk2, <môn>-hk2): trang môn chỉ có hai đề ôn, không có hàng tháng trống.
  *  Desktop 1280×800 và điện thoại 390×844: không lỗi console, không cuộn ngang.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/e2e/mock-exams.js
  * Ảnh chụp: $SHOTS (mặc định docs/screenshots, không đưa vào git).
@@ -170,7 +170,7 @@ async function takeExam(page, viewport, examId, opts) {
       check(!errors.length, 'khtn8 console errors: ' + errors.join(' | '));
       await browser.close();
     }
-    for (const [subject, grade] of [['toan', 9], ['toan', 6], ['khtn', 6]]) {   // Toán 9, Toán 6 and KHTN 6: no monthly tests, so only the two review rows show; each opens in its own month
+    for (const [subject, grade] of [['toan', 9], ['toan', 6], ['khtn', 6], ['khtn', 9]]) {   // Toán 9, Toán 6, KHTN 6 and KHTN 9: no monthly tests, so only the two review rows show; each opens in its own month
       const course = subject + grade;
       const { browser, page, errors } = await L.open({ viewport });
       await newLearner(page, 'Be Thu Lop ' + grade, grade);

@@ -1,10 +1,10 @@
 'use strict';
-// [AD · B6] E2E regression test for lazy-loaded mock exams (48) & drill sets (126 sets / 32 files):
-// - Cold boot loads 0 exams/*.js and 0 drills/*.js while exposing all 48 exams + 126 drill sets in index.
+// [AD · B6] E2E regression test for lazy-loaded mock exams (50) & drill sets (126 sets / 32 files):
+// - Cold boot loads 0 exams/*.js and 0 drills/*.js while exposing all 50 exams + 126 drill sets in index.
 // - Direct URL #/mock/toan3-t1 loads ONLY exams/toan3-t1.js, starts timed exam, picks an answer,
 //   reloads mid-exam (draft & timer survive!), submits, and jumps to skill practice (loads course drills).
 // - Two learners stay isolated; switching route mid-load cancels stale render.
-// - ?load=eager preloads all 48 exams and all 126 drill sets.
+// - ?load=eager preloads all 50 exams and all 126 drill sets.
 const assert = require('node:assert/strict');
 const L = require('./lib');
 
@@ -13,7 +13,7 @@ const L = require('./lib');
   try {
     page.setDefaultTimeout(10000);
 
-    // 1. Cold boot: 0 exams/*.js & 0 drills/*.js loaded, all 48 exams & 126 drill sets indexed
+    // 1. Cold boot: 0 exams/*.js & 0 drills/*.js loaded, all 50 exams & 126 drill sets indexed
     const boot = await page.evaluate(() => ({
       examAll: KL.mockExams.all().length,
       examLoaded: KL.mockExams.all().filter(e => KL.mockExams.isLoaded(e.id)).length,
@@ -22,7 +22,7 @@ const L = require('./lib');
       examScripts: [...document.scripts].map(s => s.getAttribute('src')).filter(s => s && s.startsWith('exams/')),
       drillScripts: [...document.scripts].map(s => s.getAttribute('src')).filter(s => s && s.startsWith('drills/'))
     }));
-    assert.equal(boot.examAll, 48);
+    assert.equal(boot.examAll, 50);
     assert.equal(boot.examLoaded, 0, 'cold boot must load 0 exams/*.js');
     assert.equal(boot.drillAll, 126);
     assert.equal(boot.drillLoaded, 0, 'cold boot must load 0 drills/*.js');
@@ -72,18 +72,18 @@ const L = require('./lib');
     await page.evaluate(() => { location.hash = '#/semester-review/luyen-bang-so-lieu'; });
     await page.waitForSelector('[data-view="semester-review"]');
 
-    // 5. Eager mode (?load=eager) preloads all 48 exams & 126 drill sets
+    // 5. Eager mode (?load=eager) preloads all 50 exams & 126 drill sets
     await page.goto('file://' + L.ROOT + '/index.html?load=eager');
     await page.waitForSelector('html[data-ready="1"]');
     const eager = await page.evaluate(() => ({
       examLoaded: KL.mockExams.all().filter(e => KL.mockExams.isLoaded(e.id)).length,
       drillLoaded: Object.values(KL.drillSets).flat().filter(id => KL.drills.isLoaded(id)).length
     }));
-    assert.equal(eager.examLoaded, 48, '?load=eager must preload all 48 exams');
+    assert.equal(eager.examLoaded, 50, '?load=eager must preload all 50 exams');
     assert.equal(eager.drillLoaded, 126, '?load=eager must preload all 126 drill sets');
 
     assert.deepEqual(errors, []);
-    console.log('exams-drills-lazy: 48 exams & 126 drill sets lazy-loaded, mid-exam reload, isolation, and ?load=eager OK');
+    console.log('exams-drills-lazy: 50 exams & 126 drill sets lazy-loaded, mid-exam reload, isolation, and ?load=eager OK');
   } finally {
     await browser.close();
   }
