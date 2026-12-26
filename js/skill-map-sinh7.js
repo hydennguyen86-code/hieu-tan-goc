@@ -185,6 +185,12 @@
    */
   function T(map) { var o = {}; Object.keys(map).forEach(function (skill) { map[skill].split(' ').forEach(function (q) { o[q] = skill; }); }); return o; }
   var examTags = {
+    /* Bộ luyện Sinh 7 đời sống (drills/sinh7-doi-song.js): mỗi kỹ năng 2 câu. */
+    'luyen-sinh7-co-the': T({ 'b7-sr-calc': 'b7-sr-calc-de1 b7-sr-calc-de2', 'b7-sr-refill': 'b7-sr-refill-de1 b7-sr-refill-de2', 'b7-me-expr': 'b7-me-expr-de1 b7-me-expr-de2', 'b7-me-compare': 'b7-me-compare-de1 b7-me-compare-de2', 'b7-hc-graph': 'b7-hc-graph-de1 b7-hc-graph-de2', 'b7-hc-puberty': 'b7-hc-puberty-de1 b7-hc-puberty-de2' }),
+    'luyen-sinh7-nuoc-trong-cay': T({ 'b7-lw-transpire': 'b7-lw-transpire-de1 b7-lw-transpire-de2', 'b7-lw-ratio': 'b7-lw-ratio-de1 b7-lw-ratio-de2', 'b7-wb-split': 'b7-wb-split-de1 b7-wb-split-de2', 'b7-wb-uptake': 'b7-wb-uptake-de1 b7-wb-uptake-de2', 'b7-cr-cutting': 'b7-cr-cutting-de1 b7-cr-cutting-de2', 'b7-cr-percent': 'b7-cr-percent-de1 b7-cr-percent-de2' }),
+    'luyen-sinh7-anh-sang-vong-go': T({ 'b7-lb-angle': 'b7-lb-angle-de1 b7-lb-angle-de2', 'b7-lb-tropism': 'b7-lb-tropism-de1 b7-lb-tropism-de2', 'b7-dl-photoperiod': 'b7-dl-photoperiod-de1 b7-dl-photoperiod-de2', 'b7-dl-schedule': 'b7-dl-schedule-de1 b7-dl-schedule-de2', 'b7-tr-read': 'b7-tr-read-de1 b7-tr-read-de2', 'b7-tr-climate': 'b7-tr-climate-de1 b7-tr-climate-de2' }),
+    'luyen-sinh7-hat-trung-be-ca': T({ 'b7-sg-conditions': 'b7-sg-conditions-de1 b7-sg-conditions-de2', 'b7-sg-chance': 'b7-sg-chance-de1 b7-sg-chance-de2', 'b7-ei-stages': 'b7-ei-stages-de1 b7-ei-stages-de2', 'b7-ei-conditions': 'b7-ei-conditions-de1 b7-ei-conditions-de2', 'b7-ft-volume': 'b7-ft-volume-de1 b7-ft-volume-de2', 'b7-ft-gas': 'b7-ft-gas-de1 b7-ft-gas-de2' }),
+    'luyen-sinh7-cho-ong-kien': T({ 'b7-db-read': 'b7-db-read-de1 b7-db-read-de2', 'b7-db-rabies': 'b7-db-rabies-de1 b7-db-rabies-de2', 'b7-si-beetle': 'b7-si-beetle-de1 b7-si-beetle-de2', 'b7-si-bee': 'b7-si-bee-de1 b7-si-bee-de2' }),
     'exam:khtn7-t1': T({ 'b7-mt-exchange': 'k7-metab', 'b7-ps-equation': 'k7-ps-in k7-ps-eq k7-ps-energy', 'b7-ps-leaf': 'k7-ps-stoma k7-ps-organelle',
       'b7-ps-factors': 'k7-ps-dark', 'b7-resp-process': 'k7-run-energy' }),
     'exam:khtn7-t2': T({ 'b7-ps-factors': 'k7-light k7-co2 k7-temp k7-water k7-shade', 'b7-ps-equation': 'k7-starch k7-alcohol k7-iodine k7-oxygen',
