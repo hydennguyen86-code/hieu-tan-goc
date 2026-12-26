@@ -401,6 +401,8 @@
     S('b8-dg-organs', 'b8-digestion', 'cấu tạo ống tiêu hoá và các tuyến tiêu hoá', 'digestive tract and glands', 'c-liver p-route p-sort p-count p-stomach-error'),
     S('b8-dg-process', 'b8-digestion', 'tiêu hoá cơ học, hoá học và hấp thụ ở ruột non', 'mechanical, chemical digestion and absorption', 'c-revise-starch c-oil p-bile p-smooth p-chem-where a-chew a-reaction a-to-circulation'),
     S('b8-dg-nutrition', 'b8-digestion', 'bữa ăn cân đối và vệ sinh an toàn thực phẩm', 'balanced diet and food safety', 'c-tray p-fibre a-minh a-boil'),
+    S('b8-fs-germs', 'b8-food-safety', 'vi khuẩn trong thức ăn: nhiệt độ, thời gian, lây chéo và độc tố', 'germs in food: temperature, time, cross-contamination and toxins', 'b8fs-c1 b8fs-p1 b8fs-p2 b8fs-p3 b8fs-a1'),
+    S('b8-fs-choose', 'b8-food-safety', 'đọc nhãn, chọn, bảo quản thực phẩm và xử trí khi nghi ngộ độc', 'reading labels, choosing and storing food, and acting on suspected poisoning', 'b8fs-c2 b8fs-p4 b8fs-p5 b8fs-p6 b8fs-a2 b8fs-a3'),
     S('b8-cr-blood', 'b8-circulation', 'thành phần máu và chức năng tế bào máu', 'blood components and blood cell jobs', 'c-clot p-cell-jobs a-pus a-heart-habits'),
     S('b8-cr-vessels', 'b8-circulation', 'cấu tạo tim, van tim và ba loại mạch máu', 'heart structure, valves and blood vessels', 'c-pa p-artery-error p-leaky-valve p-narrow p-thick-wall a-artery-wall'),
     S('b8-cr-loops', 'b8-circulation', 'hai vòng tuần hoàn và phối hợp trao đổi khí', 'two circulations and gas transport link', 'c-revise-model c-one-loop p-systemic-order p-oxygen-sort p-heart-passes a-run-pulse a-breath-link'),
@@ -423,6 +425,10 @@
     S('b8-ns-pathway', 'b8-nerves-senses', 'cấu tạo hệ thần kinh và đường truyền tín hiệu', 'nervous system parts and signal pathway', 'c-parts p-order-signal p-sort-ns p-whatif a-hot-pan b8-ns-whatif-blind-bag'),
     S('b8-ns-eye-ear', 'b8-nerves-senses', 'thu nhận ánh sáng ở mắt và âm thanh ở tai', 'receiving light in the eye and sound in the ear', 'c-eye-path p-myopia p-ear-order a-sound-link'),
     S('b8-ns-protect', 'b8-nerves-senses', 'bảo vệ hệ thần kinh, giác quan và tránh chất gây nghiện', 'protecting nerves, senses and avoiding addiction', 'p-error a-addict a-eye-care'),
+    S('b8-hr-path', 'b8-hearing', 'đường đi của âm thanh qua ba phần của tai tới não', 'the path of sound through the three parts of the ear to the brain', 'b8hr-c1 b8hr-p1 b8hr-p2 b8hr-p3 b8hr-a1'),
+    S('b8-hr-protect', 'b8-hearing', 'tìm chỗ hỏng khi nghe kém và bảo vệ tai khỏi tiếng ồn, bệnh', 'locating the cause of poor hearing and protecting ears from noise and illness', 'b8hr-c2 b8hr-p4 b8hr-p5 b8hr-p6 b8hr-a2 b8hr-a3'),
+    S('b8-ad-brain', 'b8-addiction', 'chất gây nghiện tác động lên hệ thần kinh, dung nạp và phụ thuộc', 'how addictive substances act on the nervous system, tolerance and dependence', 'b8ad-c1 b8ad-p1 b8ad-p2 b8ad-p3 b8ad-a1'),
+    S('b8-ad-decide', 'b8-addiction', 'nhận ra lời rủ, từ chối, tìm giúp đỡ và đọc bằng chứng', 'spotting pressure, refusing, getting help and reading evidence', 'b8ad-c2 b8ad-p4 b8ad-p5 b8ad-p6 b8ad-a2 b8ad-a3'),
     S('b8-vs-focus', 'b8-vision', 'ánh sáng đi qua mắt, thể thuỷ tinh điều tiết để ảnh rơi đúng màng lưới', 'light through the eye and the lens focusing the image on the retina', 'b8vs-c1 b8vs-p1 b8vs-p2 b8vs-p3 b8vs-a1'),
     S('b8-vs-correct', 'b8-vision', 'cận thị, viễn thị, loạn thị: chỗ ảnh rơi, kính phù hợp và chăm sóc mắt', 'short sight, long sight and astigmatism: where the image falls, suitable glasses and eye care', 'b8vs-c2 b8vs-p4 b8vs-p5 b8vs-p6 b8vs-a2 b8vs-a3'),
     S('b8-hm-glands', 'b8-hormones', 'nhận biết tuyến nội tiết và vai trò hormone', 'identifying endocrine glands and hormone roles', 'b8-hm-c1 b8-hm-p1 b8-hm-p2 b8-hm-p3 b8-hm-whatif-calm-reading'),
@@ -554,6 +560,8 @@
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
+    S('p8-ap-force', 'p8-air-pressure', 'áp suất khí quyển: do đâu, lớn cỡ nào, đổi theo độ cao', 'atmospheric pressure: its cause, size and change with height', 'p8ap-c1 p8ap-p1 p8ap-p2 p8ap-p3 p8ap-a1'),
+    S('p8-ap-diff', 'p8-air-pressure', 'dùng chênh lệch áp suất không khí để giải thích và dự đoán', 'using air pressure differences to explain and predict', 'p8ap-c2 p8ap-p4 p8ap-p5 p8ap-p6 p8ap-a2 p8ap-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
   ];
