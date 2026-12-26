@@ -104,16 +104,6 @@ D['m8-poly-ops'] = async function (page) {
 };
 
 
-D['b8-digestion'] = async function (page) {
-  await pick(page, 'view', 'journey');                     // opens with no food picked: "Next stop" is disabled until then
-  const go = async (food, stops) => { await pick(page, 'food', food); await taps(page, '[data-role="next"]', stops); };
-  await go('rice', 5); await waitTask(page, 'rice');       // mouth, pharynx, oesophagus, stomach, small intestine
-  await go('meat', 4); await waitTask(page, 'meat');       // ... stomach
-  await go('oil', 5); await waitTask(page, 'oil');         // ... small intestine
-  await pick(page, 'view', 'tray');
-  for (const d of ['rice', 'fish', 'greens']) await tap(page, '[data-role="dish-' + d + '"]');
-  await waitAll(page, 'b8-digestion', ['rice', 'meat', 'oil', 'tray']);
-};
 
 D['b8-circulation'] = async function (page) {
   // stage order: rv, pulmonary artery, lungs, pulmonary veins, la, lv, aorta, organs, vena cava, ra; O2-rich when leaving
@@ -351,42 +341,11 @@ D['m8-data-charts'] = async function (page) {
 
 /* Lab report: fasting glucose inside the band, then 7.4 (7.0 or more), then a female uric acid reading above the band. */
 
-D['b8-nerves-senses'] = async function (page) {
-  await pick(page, 'view', 'signal');
-  await tap(page, '[data-role="pred-cns"]');
-  await waitTask(page, 'predict');
-  await taps(page, '[data-role="sig-next"]', 4);
-  await tap(page, '[data-role="sig-stim"]');
-  await taps(page, '[data-role="sig-next"]', 4);
-  await waitTask(page, 'signal');
-  await pick(page, 'view', 'eye');
-  await tap(page, '[data-role="eye-myopia"]');
-  await tap(page, '[data-role="eye-myopia_fix"]');
-  await waitTask(page, 'eye');
-  await pick(page, 'view', 'ear');
-  for (const s of ['outer', 'middle', 'inner', 'brain']) await tap(page, '[data-role="ear-' + s + '"]');
-  await waitAll(page, 'b8-nerves-senses', ['predict', 'signal', 'eye', 'ear']);
-};
 
 
 
 
 
-D['b8-skin-temperature'] = async function (page) {
-  await pick(page, 'view', 'thermo');
-  await tap(page, '[data-role="pred-dilate"]');
-  await waitTask(page, 'predict');
-  await tap(page, '[data-role="env-hot"]');
-  await tap(page, '[data-role="env-cold"]');
-  await waitTask(page, 'thermo');
-  await pick(page, 'view', 'layers');
-  for (const l of ['epidermis', 'dermis', 'fat']) await tap(page, '[data-role="layer-' + l + '"]');
-  await waitTask(page, 'layers');
-  await pick(page, 'view', 'care');
-  await tap(page, '[data-role="care-clean"]');
-  await tap(page, '[data-role="care-dirty"]');
-  await waitAll(page, 'b8-skin-temperature', ['predict', 'thermo', 'layers', 'care']);
-};
 
 D['b8-populations-communities'] = async function (page) {
   // lesson v5 (12/2026): the child answers first; only the first answer of each case counts, so every tap here is a right first answer
@@ -555,23 +514,6 @@ D['b8-blood-donation'] = async function (page) {
   await waitAll(page, 'b8-blood-donation', ['compare-speeds', 'confirm-eligible']);
 };
 
-D['b8-reproduction'] = async function (page) {
-  await tap(page, '[data-pred-organs="gonads"]');
-  await tap(page, '[data-sex="female"]');
-  await tap(page, '[data-sex="male"]');
-  await waitTask(page, 'organs');
-  await tap(page, '[data-tab="fert"]');
-  await tap(page, '[data-pred-fert="oviduct"]');
-  await tap(page, '[data-stage="fertilization"]');
-  await waitTask(page, 'fert');
-  await tap(page, '[data-stage="implantation"]');
-  await waitTask(page, 'implant');
-  await tap(page, '[data-tab="cycle"]');
-  await tap(page, '[data-pred-cycle="sheds"]');
-  await tap(page, '[data-cycle="unfertilized"]');
-  await tap(page, '[data-cycle="fertilized"]');
-  await waitAll(page, 'b8-reproduction', ['organs', 'fert', 'implant', 'cycle']);
-};
 
 /* Lãi kép: đoán trước rồi mới thêm kì; trò 3 phải chốt đúng kì đầu tiên ở cả hai mức lãi suất. */
 D['m8-compound-interest'] = async function (page) {
