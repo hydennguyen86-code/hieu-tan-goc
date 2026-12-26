@@ -653,6 +653,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-sw-why', 'b8-swiftlet', 'vì sao chim yến chọn chỗ tối, ẩm, ấm và tự kiếm ăn', 'why swiftlets choose dark, humid, warm places and feed themselves', 'b8sw-c1 b8sw-p1 b8sw-p2 b8sw-p3 b8sw-a1'),
+    S('b8-sw-act', 'b8-swiftlet', 'đọc số đo trong nhà yến và chọn cách làm hợp với chim', 'reading swiftlet house measurements and choosing what suits the birds', 'b8sw-c2 b8sw-p4 b8sw-p5 b8sw-p6 b8sw-a2 b8sw-a3'),
     S('b8-bi-concept', 'b8-biosphere', 'khái niệm sinh quyển và các nhóm khu sinh học', 'the biosphere and its biome groups', 'b8bi-a2 b8bi-a3 b8bi-p5 b8bi-a1'),
     S('b8-bi-land', 'b8-biosphere', 'các khu sinh học trên cạn', 'land biomes', 'b8bi-c1 b8bi-p3 b8bi-p6'),
     S('b8-bi-water', 'b8-biosphere', 'khu sinh học nước ngọt và biển', 'freshwater and marine biomes', 'b8bi-p1 b8bi-p2 b8bi-p4')
@@ -741,7 +743,9 @@
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
-    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
+    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3'),
+    S('p8-ib-why', 'p8-iceberg', 'vì sao băng nổi tan gần như không đổi mực nước còn băng trên đất thì làm nước dâng', 'why melting floating ice barely changes the water level while land ice raises it', 'p8ib-c1 p8ib-p1 p8ib-p2 p8ib-p3 p8ib-a1'),
+    S('p8-ib-act', 'p8-iceberg', 'chọn thí nghiệm công bằng và xét một tin về băng tan', 'choosing a fair experiment and judging a claim about melting ice', 'p8ib-c2 p8ib-p4 p8ib-p5 p8ib-p6 p8ib-a2 p8ib-a3')
   ];
   var hoa8 = [
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
