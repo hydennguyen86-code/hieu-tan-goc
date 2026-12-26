@@ -108,7 +108,8 @@ async function takeExam(page, viewport, examId, opts) {
 }
 
 (async () => {
-  for (const viewport of process.env.VIEWPORT ? [process.env.VIEWPORT] : ['desktop', 'phone']) {   // VIEWPORT=desktop|phone runs one half, so the two can run side by side
+  // Desktop and phone run side by side, each in its own browser: 70 exams one after the other pass the 12-minute limit of critical.js on CI.
+  await Promise.all((process.env.VIEWPORT ? [process.env.VIEWPORT] : ['desktop', 'phone']).map(async (viewport) => {   // VIEWPORT=desktop|phone runs one half only
     const shots = true;
     for (const grade of [8, 9, 6]) {   // Toán 8, Toán 9, Toán 6: five monthly rows and the end-of-year row; each opens in its own month and can be taken
       const course = 'toan' + grade;
@@ -255,6 +256,6 @@ async function takeExam(page, viewport, examId, opts) {
       check(errors.length === 0, 'console errors: ' + errors.join(' | '));
       await browser.close();
     }
-  }
+  }));
   console.log('mock exams e2e: OK');
 })().catch((e) => { console.error(e); process.exit(1); });
