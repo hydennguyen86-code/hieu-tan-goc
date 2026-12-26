@@ -110,6 +110,8 @@ Năm đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên tr
 
 Toán 8 còn có đề **Ôn giữa học kỳ 2** (`toan8-ghk2`, mở 1/3/2027, 60 phút): 20 câu trắc nghiệm Chương VI–VII (Bài 21–29) và 3 bài tự luận (rút gọn biểu thức; quãng đường đến trường; đồ thị đun nước), 8 hình.
 
+Toán 9 có hai đề ôn, chưa có đề tháng: **Ôn giữa học kỳ 2** (`toan9-ghk2`, mở 1/3/2027, 60 phút, Chương VI–VIII, 20 câu trắc nghiệm, 3 bài tự luận, 12 hình) và **Ôn cuối năm** (`toan9-hk2`, mở 1/5/2027, 60 phút, Chương VI–X, 24 câu trắc nghiệm, mỗi kĩ năng một câu, 3 bài tự luận, 14 hình).
+
 KHTN 8 có hai đề ôn, nằm cùng năm đề tháng ở trang **Ôn thi KHTN** của lớp 8 (môn `khtn8`, `examOnly`):
 
 - **Ôn giữa học kỳ 2** (`khtn8-ghk2`, mở 1/3/2027, 60 phút): 24 câu trắc nghiệm Chương V, VI và nửa đầu Chương VII, 3 bài tự luận (mạch điện; pha nước ngâm chân; nhịp tim), 14 hình.

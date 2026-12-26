@@ -188,6 +188,13 @@
     'exam:toan8-t5': T({ 'm8-pm-area': 'q02 q03 q04 q05 q06', 'm8-pm-volume': 'q01 q07 q08 q09 q10 q11', 'm8-fa-equal': 'q12', 'm8-fo-addsub': 'q13', 'm8-le-solve': 'q14', 'm8-wp-solve': 'q15',
       'm8-lf-graph': 'q16', 'm8-pr-classic': 'q17', 'm8-pr-experiment': 'q18', 'm8-sm-cases': 'q19', 'm8-sm-ratio': 'q20', 'm8-py-apply': 'q21', 'm8-sr-figures': 'q22' }),
     /* Ôn giữa học kỳ 2 Toán 8 (exams/toan8-ghk2.js). */
+    /* Toán 9: giữa học kỳ 2 (exams/toan9-ghk2.js) và cuối năm (exams/toan9-hk2.js). */
+    'exam:toan9-ghk2': T({ 'm9-pb-values': 'q01 q03', 'm9-pb-graph': 'q02', 'm9-qd-disc': 'q04 q05', 'm9-qd-apply': 'q06', 'm9-vt-sumprod': 'q07 q08', 'm9-vt-twonums': 'q09',
+      'm9-qp-setup': 'q10', 'm9-qp-solve': 'q11', 'm9-fq-relative': 'q12 q13', 'm9-fq-grouped': 'q14 q15', 'm9-ss-space': 'q16 q17', 'm9-ss-prob': 'q18 q19 q20' }),
+    'exam:toan9-hk2': T({ 'm9-pb-values': 'q01', 'm9-pb-graph': 'q02', 'm9-qd-disc': 'q03', 'm9-qd-apply': 'q04', 'm9-vt-sumprod': 'q05', 'm9-vt-twonums': 'q06', 'm9-qp-setup': 'q07', 'm9-qp-solve': 'q08',
+      'm9-fq-relative': 'q09', 'm9-fq-grouped': 'q10', 'm9-ss-space': 'q11', 'm9-ss-prob': 'q12',
+      'm9-ia-def': 'q13', 'm9-ia-apply': 'q14', 'm9-cic-circum': 'q15', 'm9-cic-in': 'q16', 'm9-cq-angles': 'q17', 'm9-cq-shapes': 'q18', 'm9-rp-angles': 'q19', 'm9-rp-rotate': 'q20',
+      'm9-cc-cylinder': 'q21', 'm9-cc-cone': 'q22', 'm9-sp-formulas': 'q23', 'm9-sp-apply': 'q24' }),
     /* KHTN 8: năm đề theo tháng (exams/khtn8-t1.js … khtn8-t5.js). */
     'exam:khtn8-t1': T({ 'p8-ch-transfer': 'q01 q02 q03', 'p8-ch-force': 'q04 q05 q06', 'p8-cr-loop': 'q07 q08 q09', 'p8-cr-dir': 'q10 q11 q12', 'p8-ce-effects': 'q13 q14', 'p8-ce-use': 'q15 q16', 'p8-me-connect': 'q17 q18 q19', 'p8-me-values': 'q20 q21 q22' }),
     'exam:khtn8-t2': T({ 'p8-te-internal': 'q01 q02 q03', 'p8-te-measure': 'q04 q05 q06', 'p8-ht-ways': 'q07 q08 q09', 'p8-ht-use': 'q10 q11 q12', 'p8-tx-rule': 'q13 q14 q15', 'p8-tx-use': 'q16 q17', 'p8-bm-balance': 'q18 q19 q20', 'p8-bm-real': 'q21 q22' }),
