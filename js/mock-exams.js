@@ -29,7 +29,8 @@
   /* Đề đã soạn (exams/<tên>.js). app.js và tests/helpers.js nạp đúng danh sách này. */
   var FILES = ['toan3-t1', 'tnxh3-t1', 'toan7-t1', 'khtn7-t1', 'toan3-t2', 'tnxh3-t2', 'toan7-t2', 'khtn7-t2',
     'toan3-t3', 'tnxh3-t3', 'toan7-t3', 'khtn7-t3', 'toan3-t4', 'tnxh3-t4', 'toan7-t4', 'khtn7-t4',
-    'toan3-t5', 'tnxh3-t5', 'toan7-t5', 'khtn7-t5', 'toan3-hk2', 'toan7-hk2', 'khtn7-hk2', 'tnxh3-hk2', 'toan3-ghk2', 'tnxh3-ghk2', 'toan7-ghk2', 'khtn7-ghk2', 'toan8-hk2'];
+    'toan3-t5', 'tnxh3-t5', 'toan7-t5', 'khtn7-t5', 'toan3-hk2', 'toan7-hk2', 'khtn7-hk2', 'tnxh3-hk2', 'toan3-ghk2', 'tnxh3-ghk2', 'toan7-ghk2', 'khtn7-ghk2', 'toan8-hk2',
+    'toan8-t1', 'toan8-t2', 'toan8-t3', 'toan8-t4', 'toan8-t5'];
 
   /* Lịch chia chương theo tháng: theo thứ tự SGK Kết nối tri thức, gần đều số bài mỗi tháng (tháng 1 nhẹ hơn vì học kỳ 2
    * thường bắt đầu giữa tháng 1). Trường dạy nhanh hoặc chậm hơn thì sửa ở đây và ở docs/THI-THU-HK2.md. */
@@ -61,6 +62,13 @@
       B('Chương VII · Trao đổi khí, nước và chất dinh dưỡng (Bài 28–32)', 'Chapter VII · Gas exchange, water and nutrients (28–32)'),
       B('Chương VIII · Cảm ứng ở sinh vật (Bài 33–35); Chương IX · Sinh trưởng và phát triển (Bài 36–37)', 'Chapter VIII · Responses in living things (33–35); Chapter IX · Growth and development (36–37)'),
       B('Chương IX (Bài 38); Chương X · Sinh sản ở sinh vật (Bài 39–42)', 'Chapter IX (38); Chapter X · Reproduction (39–42)')
+    ],
+    toan8: [
+      B('Chương VI · Phân thức đại số (Bài 21–24)', 'Chapter VI · Algebraic fractions (Lessons 21–24)'),
+      B('Chương VII · Phương trình bậc nhất và hàm số bậc nhất (Bài 25–29)', 'Chapter VII · Linear equations and linear functions (25–29)'),
+      B('Chương VIII · Tính xác suất (Bài 30–32); Chương IX · Tam giác đồng dạng (Bài 33–34)', 'Chapter VIII · Probability (30–32); Chapter IX · Similar triangles (33–34)'),
+      B('Chương IX · Định lí Pythagore, tam giác vuông đồng dạng, hình đồng dạng (Bài 35–37)', 'Chapter IX · Pythagoras, similar right triangles, similar figures (35–37)'),
+      B('Chương X · Hình chóp đều (Bài 38–39) và ôn tập cuối năm', 'Chapter X · Regular pyramids (38–39) and end-of-year review')
     ]
   };
 
@@ -412,7 +420,7 @@
     ])]);
   }
   function mockList(p, course) {
-    var rows = M.forCourse(course.id).concat(M.finals(course.id)).filter(function (r) { return r.exam || r.scope; });   // Toán 8 has a year-end test only: no empty month rows
+    var rows = M.forCourse(course.id).concat(M.finals(course.id)).filter(function (r) { return r.exam || r.scope; });   // a course without monthly tests shows no empty month rows
     if (!rows.length) return null;
     var monthly = rows.some(function (r) { return !r.final; });
     return h('section.card.mock-list', { 'data-view': 'mock-list', 'data-course': course.id }, [
