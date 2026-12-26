@@ -24,7 +24,7 @@ function add(where, f) { if (f && typeof f.svg === 'string') figs.push({ where, 
 const drillId = id.indexOf('luyen-') === 0 ? id : null;            // drill set: node tools/render-figures.js luyen-on-cuoi-nam-toan3
 const examId = id.indexOf('exam:') === 0 ? id.slice(5) : drillId;   // monthly mock exam: node tools/render-figures.js exam:toan3-t1
 const env = examId ? load({ lessons: true, exams: drillId ? [] : [examId] }) : load({ lessons: [id] }), KL = env.KL;
-if (drillId) ['drills/toan7-skills.js', 'drills/sinhhoc7-skills.js', 'drills/toan-ky-nang-them.js', 'js/drills.js', 'drills/toan3-on-cuoi-nam.js'].forEach(env.run);
+if (drillId) ['drills/toan7-skills.js', 'drills/sinhhoc7-skills.js', 'drills/toan-ky-nang-them.js', 'drills/toan8-dai-so.js', 'drills/toan8-hinh-xac-suat.js', 'js/drills.js', 'drills/toan3-on-cuoi-nam.js'].forEach(env.run);
 const exam = drillId ? KL.semesterExams[drillId] : examId && KL.mockExams.get(examId);
 const lesson = examId ? null : KL.lessons[id];
 if (examId && !exam) { console.error('unknown exam ' + examId); process.exit(2); }

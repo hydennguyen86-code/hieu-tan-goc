@@ -1,10 +1,10 @@
 'use strict';
-// [AD · B6] E2E regression test for lazy-loaded mock exams (28) & drill sets (45 sets / 13 files):
-// - Cold boot loads 0 exams/*.js and 0 drills/*.js while exposing all 28 exams + 45 drill sets in index.
+// [AD · B6] E2E regression test for lazy-loaded mock exams (28) & drill sets (51 sets / 15 files):
+// - Cold boot loads 0 exams/*.js and 0 drills/*.js while exposing all 28 exams + 51 drill sets in index.
 // - Direct URL #/mock/toan3-t1 loads ONLY exams/toan3-t1.js, starts timed exam, picks an answer,
 //   reloads mid-exam (draft & timer survive!), submits, and jumps to skill practice (loads course drills).
 // - Two learners stay isolated; switching route mid-load cancels stale render.
-// - ?load=eager preloads all 28 exams and all 45 drill sets.
+// - ?load=eager preloads all 28 exams and all 51 drill sets.
 const assert = require('node:assert/strict');
 const L = require('./lib');
 
@@ -13,7 +13,7 @@ const L = require('./lib');
   try {
     page.setDefaultTimeout(10000);
 
-    // 1. Cold boot: 0 exams/*.js & 0 drills/*.js loaded, all 28 exams & 45 drill sets indexed
+    // 1. Cold boot: 0 exams/*.js & 0 drills/*.js loaded, all 28 exams & 51 drill sets indexed
     const boot = await page.evaluate(() => ({
       examAll: KL.mockExams.all().length,
       examLoaded: KL.mockExams.all().filter(e => KL.mockExams.isLoaded(e.id)).length,
@@ -24,7 +24,7 @@ const L = require('./lib');
     }));
     assert.equal(boot.examAll, 28);
     assert.equal(boot.examLoaded, 0, 'cold boot must load 0 exams/*.js');
-    assert.equal(boot.drillAll, 45);
+    assert.equal(boot.drillAll, 51);
     assert.equal(boot.drillLoaded, 0, 'cold boot must load 0 drills/*.js');
     assert.deepEqual(boot.examScripts, []);
     assert.deepEqual(boot.drillScripts, []);
@@ -72,7 +72,7 @@ const L = require('./lib');
     await page.evaluate(() => { location.hash = '#/semester-review/luyen-bang-so-lieu'; });
     await page.waitForSelector('[data-view="semester-review"]');
 
-    // 5. Eager mode (?load=eager) preloads all 28 exams & 45 drill sets
+    // 5. Eager mode (?load=eager) preloads all 28 exams & 51 drill sets
     await page.goto('file://' + L.ROOT + '/index.html?load=eager');
     await page.waitForSelector('html[data-ready="1"]');
     const eager = await page.evaluate(() => ({
@@ -80,10 +80,10 @@ const L = require('./lib');
       drillLoaded: Object.values(KL.drillSets).flat().filter(id => KL.drills.isLoaded(id)).length
     }));
     assert.equal(eager.examLoaded, 28, '?load=eager must preload all 28 exams');
-    assert.equal(eager.drillLoaded, 45, '?load=eager must preload all 45 drill sets');
+    assert.equal(eager.drillLoaded, 51, '?load=eager must preload all 51 drill sets');
 
     assert.deepEqual(errors, []);
-    console.log('exams-drills-lazy: 28 exams & 45 drill sets lazy-loaded, mid-exam reload, isolation, and ?load=eager OK');
+    console.log('exams-drills-lazy: 28 exams & 51 drill sets lazy-loaded, mid-exam reload, isolation, and ?load=eager OK');
   } finally {
     await browser.close();
   }
