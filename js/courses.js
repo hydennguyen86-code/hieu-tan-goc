@@ -95,23 +95,23 @@
     { id: 'vatly8', grade: 8, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics', exam: 'science8',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 8', en: 'Grade 8 physics' },
       chapters: [
-        { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure', 'p8-fluid-pressure', 'p8-buoyancy'] },
-        { title: { vi: 'Chương IV · Tác dụng làm quay của lực', en: 'Chapter IV · Turning effects of forces' }, ids: ['p8-lever'] },
-        { title: { vi: 'Chương V · Điện', en: 'Chapter V · Electricity' }, ids: ['p8-charges', 'p8-circuits', 'p8-current-effects', 'p8-meters'] },
-        { title: { vi: 'Chương VI · Nhiệt', en: 'Chapter VI · Heat' }, ids: ['p8-thermal-energy', 'p8-bath-mix', 'p8-heat-transfer', 'p8-thermal-expansion'] }
+        { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure', 'p8-fluid-pressure', 'p8-boil-pressure', 'p8-water-tower', 'p8-air-pressure', 'p8-buoyancy', 'p8-hydrometer'] },
+        { title: { vi: 'Chương IV · Tác dụng làm quay của lực', en: 'Chapter IV · Turning effects of forces' }, ids: ['p8-lever', 'p8-lever-types'] },
+        { title: { vi: 'Chương V · Điện', en: 'Chapter V · Electricity' }, ids: ['p8-charges', 'p8-conductors', 'p8-lightning', 'p8-circuits', 'p8-circuit-protection', 'p8-current-effects', 'p8-meters'] },
+        { title: { vi: 'Chương VI · Nhiệt', en: 'Chapter VI · Heat' }, ids: ['p8-thermal-energy', 'p8-bath-mix', 'p8-heat-transfer', 'p8-cool-house', 'p8-sea-breeze', 'p8-thermal-expansion'] }
       ] },
     { id: 'hoahoc8', grade: 8, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry', exam: 'science8',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 8', en: 'Grade 8 chemistry' },
       chapters: [
         { title: { vi: 'Mở đầu · Hoá chất, thiết bị và an toàn', en: 'Introduction · Lab chemicals, equipment and safety' }, ids: ['c8-lab-safety'] },
-        { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-mole', 'c8-solutions', 'c8-conservation', 'c8-stoichiometry', 'c8-reaction-rate'] },
-        { title: { vi: 'Chương II · Một số hợp chất thông dụng', en: 'Chapter II · Common compounds' }, ids: ['c8-acids-bases', 'c8-oxides', 'c8-salts', 'c8-fertilizers'] }
+        { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-fire', 'c8-heat-reactions', 'c8-mole', 'c8-solutions', 'c8-making-solutions', 'c8-conservation', 'c8-stoichiometry', 'c8-reaction-rate'] },
+        { title: { vi: 'Chương II · Một số hợp chất thông dụng', en: 'Chapter II · Common compounds' }, ids: ['c8-acids-bases', 'c8-soil-ph', 'c8-acid-properties', 'c8-base-properties', 'c8-oxides', 'c8-acid-rain', 'c8-salts', 'c8-wastewater', 'c8-limescale', 'c8-fertilizers'] }
       ] },
     { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology', exam: 'science8',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 8', en: 'Grade 8 biology' },
       chapters: [
-        { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-digestion', 'b8-circulation', 'b8-herd-immunity', 'b8-blood-donation', 'b8-breathing', 'b8-excretion', 'b8-homeostasis', 'b8-nerves-senses', 'b8-hormones', 'b8-skin-temperature', 'b8-uv-index', 'b8-reproduction'] },
-        { title: { vi: 'Chương VIII · Sinh vật và môi trường', en: 'Chapter VIII · Living things and the environment' }, ids: ['b8-ecological-factors', 'b8-populations-communities', 'b8-fish-count', 'b8-ecosystem', 'b8-biosphere', 'b8-environment', 'b8-air-quality'] }
+        { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-exercise', 'b8-spine', 'b8-digestion', 'b8-gut-care', 'b8-teeth', 'b8-food-safety', 'b8-circulation', 'b8-allergy', 'b8-anemia', 'b8-blood-pressure', 'b8-blood-groups', 'b8-immunity', 'b8-herd-immunity', 'b8-blood-donation', 'b8-breathing', 'b8-lung-disease', 'b8-first-aid', 'b8-excretion', 'b8-homeostasis', 'b8-fever', 'b8-nerves-senses', 'b8-sleep', 'b8-brain-care', 'b8-hearing', 'b8-addiction', 'b8-vision', 'b8-hormones', 'b8-diabetes', 'b8-skin-temperature', 'b8-skin-care', 'b8-uv-index', 'b8-reproduction', 'b8-puberty'] },
+        { title: { vi: 'Chương VIII · Sinh vật và môi trường', en: 'Chapter VIII · Living things and the environment' }, ids: ['b8-ecological-factors', 'b8-populations-communities', 'b8-fish-count', 'b8-ecosystem', 'b8-food-energy', 'b8-lake-bloom', 'b8-biosphere', 'b8-environment', 'b8-mangrove', 'b8-invasive', 'b8-climate-change', 'b8-wildlife', 'b8-air-quality'] }
       ] },
     { id: 'khtn8', grade: 8, subjects: ['physics', 'chemistry', 'biology'], examOnly: true, color: '#0d9488', soft: '#ccfbf1', icon: 'science', exam: 'science8',
       title: { vi: 'Ôn thi KHTN', en: 'Science exams' }, full: { vi: 'Ôn thi Khoa học tự nhiên 8', en: 'Grade 8 science exams' },
@@ -172,7 +172,7 @@
     { id: 'toan9', grade: 9, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math9',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 9', en: 'Grade 9 maths' },
       chapters: [
-        { title: { vi: 'Chương I · Phương trình và hệ hai phương trình bậc nhất hai ẩn', en: 'Chapter I · Linear equations and systems in two unknowns' }, ids: ['m9-linear-systems'] },
+        { title: { vi: 'Chương I · Phương trình và hệ hai phương trình bậc nhất hai ẩn', en: 'Chapter I · Linear equations and systems in two unknowns' }, ids: ['m9-linear-systems', 'm9-system-problems'] },
         { title: { vi: 'Chương II · Phương trình và bất phương trình bậc nhất một ẩn', en: 'Chapter II · Linear equations and inequalities in one unknown' }, ids: ['m9-reducible-eq', 'm9-inequalities'] },
         { title: { vi: 'Chương III · Căn bậc hai và căn bậc ba', en: 'Chapter III · Square roots and cube roots' }, ids: ['m9-square-roots'] },
         { title: { vi: 'Chương IV · Hệ thức lượng trong tam giác vuông', en: 'Chapter IV · Right-triangle trigonometry' }, ids: ['m9-trig-ratios', 'm9-right-triangle'] },
@@ -189,7 +189,7 @@
         { title: { vi: 'Mở đầu · Dụng cụ, hoá chất, thuyết trình khoa học', en: 'Introduction · Lab equipment, chemicals, presenting science' }, ids: ['p9-lab-report'] },
         { title: { vi: 'Chương I · Năng lượng cơ học', en: 'Chapter I · Mechanical energy' }, ids: ['p9-mechanical-energy', 'p9-pendulum-clock', 'p9-work-power'] },
         { title: { vi: 'Chương II · Ánh sáng', en: 'Chapter II · Light' }, ids: ['p9-refraction', 'p9-total-reflection-prism', 'p9-lenses', 'p9-lab-focal-length'] },
-        { title: { vi: 'Chương III · Điện', en: 'Chapter III · Electricity' }, ids: ['p9-ohm', 'p9-electric-power', 'p9-power-bank'] },
+        { title: { vi: 'Chương III · Điện', en: 'Chapter III · Electricity' }, ids: ['p9-ohm', 'p9-series-parallel', 'p9-electric-power', 'p9-power-bank'] },
         { title: { vi: 'Chương IV · Điện từ', en: 'Chapter IV · Electromagnetism' }, ids: ['p9-induction-ac'] },
         { title: { vi: 'Chương V · Năng lượng với cuộc sống', en: 'Chapter V · Energy and life' }, ids: ['p9-energy-sources', 'p9-rooftop-solar'] }
       ] },
@@ -207,8 +207,8 @@
       chapters: [
         { title: { vi: 'Chương XI · Di truyền học Mendel', en: 'Chapter XI · Mendelian genetics' }, ids: ['b9-genetics-intro', 'b9-mendel', 'b9-dihybrid', 'b9-dna-gene', 'b9-translation-mutation'] },
         { title: { vi: 'Chương XII · Di truyền nhiễm sắc thể', en: 'Chapter XII · Chromosomal inheritance' }, ids: ['b9-chromosomes-division', 'b9-sex-linkage', 'b9-chromosome-mutation'] },
-        { title: { vi: 'Chương XIII · Di truyền học với con người và đời sống', en: 'Chapter XIII · Genetics, people and life' }, ids: ['b9-human-genetics'] },
-        { title: { vi: 'Chương XIV · Tiến hoá', en: 'Chapter XIV · Evolution' }, ids: ['b9-evolution'] }
+        { title: { vi: 'Chương XIII · Di truyền học với con người và đời sống', en: 'Chapter XIII · Genetics, people and life' }, ids: ['b9-human-genetics', 'b9-gene-tech'] },
+        { title: { vi: 'Chương XIV · Tiến hoá', en: 'Chapter XIV · Evolution' }, ids: ['b9-evolution', 'b9-life-history'] }
       ] },
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', exam: 'tnxh3',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },

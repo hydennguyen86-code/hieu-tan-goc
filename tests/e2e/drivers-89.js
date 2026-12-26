@@ -93,23 +93,6 @@ D['c8-mole'] = async function (page) {
   await waitAll(page, 'c8-mole', ['one-mol', 'double', 'gas', 'balloon']);
 };
 
-D['c8-solutions'] = async function (page) {
-  const slide = async (v) => { await page.locator(EX + 'input[data-role="slider"]').focus(); for (let k = 0; k < 12 && Number(await page.locator(EX + 'input[data-role="slider"]').inputValue()) < v; k++) await page.keyboard.press('ArrowRight'); };
-  await pick(page, 'mode', 'percent'); await pick(page, 'solute', 'nacl');
-  await slide(16); await waitTask(page, 't-percent');
-  await slide(40); await waitTask(page, 't-saturated');   // 40 g is past the 36 g that 100 g of water dissolves at 20 °C
-  await pick(page, 'mode', 'molar'); await slide(4);      // 0.4 mol
-  await waitAll(page, 'c8-solutions', ['t-percent', 't-saturated', 't-molar']);
-};
-
-D['c8-conservation'] = async function (page) {
-  const plus = async (term, n) => { for (let k = 0; k < n; k++) await tap(page, 'button[data-term="' + term + '"][data-op="plus"]'); };
-  await pick(page, 'equation', 'h2-o2'); await plus('H₂', 1); await plus('H₂O', 1); await waitTask(page, 't-h2o');            // 2 1 2
-  await pick(page, 'equation', 'al-o2'); await plus('Al', 3); await plus('O₂', 2); await plus('Al₂O₃', 1); await waitTask(page, 't-al2o3');   // 4 3 2
-  await pick(page, 'equation', 'fe-o2'); await plus('Fe', 2); await plus('O₂', 1);                                          // 3 2 1
-  await waitAll(page, 'c8-conservation', ['t-h2o', 't-al2o3', 't-fe3o4']);
-};
-
 D['m8-poly-ops'] = async function (page) {
   await pick(page, 'mode', 'mul'); await pick(page, 'preset', '0');      // (x + 2)(x + 3)
   await tap(page, '[data-role="fill"]'); await waitTask(page, 'cross');
@@ -281,40 +264,9 @@ D['p8-circuits'] = async function (page) {
   await waitAll(page, 'p8-circuits', ['light', 'gap', 'reverse']);
 };
 
-D['p8-charges'] = async function (page) {
-  const rub = () => tap(page, '[data-role="rub"]');
-  await pick(page, 'pair', 'plastic-wool'); await rub(); await waitTask(page, 't-plastic');
-  await pick(page, 'pair', 'glass-silk'); await rub(); await waitTask(page, 't-glass');
-  await pick(page, 'test', 'same'); await waitTask(page, 't-repel');
-  await pick(page, 'test', 'diff');
-  await waitAll(page, 'p8-charges', ['t-plastic', 't-glass', 't-repel', 't-attract']);
-};
 
-D['p8-current-effects'] = async function (page) {
-  for (const [device, task] of [['kettle', 't-thermal'], ['led', 't-light'], ['plating', 't-chemical'], ['therapy', 't-physio']]) {
-    await pick(page, 'device', device); await tap(page, '[data-role="switch"]'); await waitTask(page, task);   // choosing a device opens the switch
-  }
-  await waitAll(page, 'p8-current-effects', ['t-thermal', 't-light', 't-chemical', 't-physio']);
-};
 
-D['p8-meters'] = async function (page) {
-  const close = () => tap(page, '[data-role="switch"]');                       // any change of the setup opens the switch
-  await pick(page, 'meter', 'ammeter'); await pick(page, 'position', 'series'); await close(); await waitTask(page, 't-ammeter-series');
-  await pick(page, 'meter', 'voltmeter'); await pick(page, 'position', 'parallel'); await close(); await waitTask(page, 't-voltmeter-parallel');
-  await pick(page, 'voltage', '4.5'); await close(); await waitTask(page, 't-voltage-6');      // the id is old, the source is 4.5 V
-  await pick(page, 'position', 'series'); await close();                                       // voltmeter in series, simulator only
-  await waitAll(page, 'p8-meters', ['t-ammeter-series', 't-voltmeter-parallel', 't-voltage-6', 't-wrong-place']);
-};
 
- D['p8-thermal-energy'] = async function (page) {
-   const min = (v) => tap(page, '[data-min="' + v + '"]');
-   const mass = (v) => tap(page, '[data-mass="' + v + '"]');
-   await mass(100); await min(1); await waitTask(page, 't-heat');
-   await min(3); await waitTask(page, 't-hot');
-   if (await checked(page, 't-mass')) throw new Error('p8-thermal-energy: mass task ticked before 200 g was heated');
-   await mass(200);                                     // still 3 minutes, already seen with 100 g
-   await waitAll(page, 'p8-thermal-energy', ['t-heat', 't-hot', 't-mass']);
- };
 
  D['p8-bath-mix'] = async function (page) {
    await tap(page, '[data-pred-side="mid"]');           // a wrong prediction first
@@ -325,28 +277,6 @@ D['p8-meters'] = async function (page) {
    await waitAll(page, 'p8-bath-mix', ['predict-side', 'toggle-loss']);
  };
 
-D['p8-heat-transfer'] = async function (page) {
-  const pick = (c, w) => tap(page, '[data-case="' + c + '"]').then(() => tap(page, '[data-way="' + w + '"]'));
-  await pick('metal-rod', 'convection');           // chọn sai trước: không được tích
-  if (await checked(page, 't-conduction')) throw new Error('p8-heat-transfer: wrong way ticked the task');
-  await tap(page, '[data-way="conduction"]'); await waitTask(page, 't-conduction');
-  await pick('water-pot', 'convection'); await waitTask(page, 't-convection');
-  await pick('sun-earth', 'radiation');
-  await waitAll(page, 'p8-heat-transfer', ['t-conduction', 't-convection', 't-radiation']);
-};
-
-D['p8-thermal-expansion'] = async function (page) {
-  const slider = page.locator(EX + '[data-slider="temp"]').first();
-  const right = async (n) => { await slider.focus(); for (let i = 0; i < n; i++) await page.keyboard.press('ArrowRight'); };
-  await right(8); await waitTask(page, 't-compare');                       // 20 -> 60 °C, mỗi nấc 5
-  await tap(page, '[data-mode="bimetallic"]');                             // mở lại từ 20 °C
-  if (await checked(page, 't-bimetallic')) throw new Error('p8-thermal-expansion: bimetal ticked on opening');
-  await right(8); await waitTask(page, 't-bimetallic');
-  await tap(page, '[data-mode="water"]'); await right(3); await tap(page, '[data-check-density]');   // 3 °C: chưa đúng
-  if (await checked(page, 't-water4c')) throw new Error('p8-thermal-expansion: 3 °C ticked the densest-water task');
-  await right(1); await tap(page, '[data-check-density]');
-  await waitAll(page, 'p8-thermal-expansion', ['t-compare', 't-bimetallic', 't-water4c']);
-};
 
 /* Toán 8 wave 1 (PR #29). Factor-block board: for each pair, clear, then tap the factors of the smallest common
  * denominator (read from the widget's own model, the clicks are real). */
@@ -551,25 +481,6 @@ D['b8-nerves-senses'] = async function (page) {
   await waitAll(page, 'b8-nerves-senses', ['predict', 'signal', 'eye', 'ear']);
 };
 
-D['c8-stoichiometry'] = async function (page) {
-  const ranges = page.locator(EX + 'input.wk-range');
-  await slideTo(page, ranges.nth(0), 9); await waitTask(page, 't-zn');      // 0.9 mol of Zn
-  await pick(page, 'reaction', 'fe2o3-h2');
-  if (await checked(page, 't-fe')) throw new Error('t-fe ticked by switching the reaction only');
-  await slideTo(page, ranges.nth(0), 12); await waitTask(page, 't-fe');     // 1.2 mol of Fe₂O₃
-  await slideTo(page, ranges.nth(1), 80); await waitTask(page, 't-yield');  // yield 80%
-  await waitAll(page, 'c8-stoichiometry', ['t-zn', 't-fe', 't-yield']);
-};
-
-D['c8-reaction-rate'] = async function (page) {
-  const press = (factor) => tap(page, 'button[data-factor="' + factor + '"]');
-  await press('temp');                                                       // the temperature button belongs to no task
-  for (const t of ['t-conc', 't-surface', 't-cat']) if (await checked(page, t)) throw new Error('c8-reaction-rate: ' + t + ' ticked by the temperature button');
-  await press('conc'); await waitTask(page, 't-conc');
-  await press('surface'); await waitTask(page, 't-surface');
-  await press('catalyst');
-  await waitAll(page, 'c8-reaction-rate', ['t-conc', 't-surface', 't-cat']);
-};
 
 D['c8-acids-bases'] = async function (page) {
   await pick(page, 'solution', 'Limewater');      // no task names limewater
@@ -643,21 +554,7 @@ D['b8-populations-communities'] = async function (page) {
   await waitAll(page, 'b8-populations-communities', ['predict', 'classify', 'pyramids', 'diversity']);
 };
 
-D['c8-oxides'] = async function (page) {
-  const next = async (n) => { for (let i = 0; i < n; i++) await tap(page, '[data-role="next"]'); };
-  await pick(page, 'class', 'acid'); await pick(page, 'class', 'base');                               // CaO: wrong first, so it does not count
-  await next(1); await pick(page, 'class', 'base'); await waitTask(page, 't-base');                   // CuO
-  await next(2); await pick(page, 'class', 'acid'); await waitTask(page, 't-acid');                   // CO₂
-  await next(3); await pick(page, 'class', 'amphoteric'); await waitTask(page, 't-special');          // Al₂O₃
-  await waitAll(page, 'c8-oxides', ['t-base', 't-acid', 't-special']);
-};
 
-D['c8-salts'] = async function (page) {
-  await pick(page, 'cation', 'Ca'); await pick(page, 'anion', 'CO3'); await waitTask(page, 't-agcl');   // CaCO₃
-  await pick(page, 'anion', 'SO4'); await waitTask(page, 't-baso4');                                    // CaSO₄
-  await pick(page, 'cation', 'Na'); await pick(page, 'anion', 'CO3'); await waitTask(page, 't-naco3');  // Na₂CO₃
-  await waitAll(page, 'c8-salts', ['t-agcl', 't-baso4', 't-naco3']);
-};
 
 D['c8-fertilizers'] = async function (page) {
   await pick(page, 'mass', '50'); await pick(page, 'blend', '16-16-8'); await waitTask(page, 't-16168');

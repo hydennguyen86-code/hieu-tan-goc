@@ -1,4 +1,11 @@
-/* [Gemini] Lô LO-3 — KHTN 8 KNTT, Chương VI Bài 28 (Sự truyền nhiệt). Tự soạn 100%. */
+/* [Gemini] Lô LO-3 — KHTN 8 KNTT, Chương VI Bài 28 (Sự truyền nhiệt). Tự soạn 100%.
+ * Version 3 (26/12/2026): guess-first game with six scenes, six short why lines, one picture each. Sources opened 2026-12-26:
+ *  - Air, wool and down conduct poorly, wool holds many small pockets of air; conduction by collisions: OpenStax, College Physics 2e, 14.5, https://openstax.org/books/college-physics-2e/pages/14-5-conduction
+ *  - Every object emits radiation, hotter ones more; dark absorbs, shiny reflects; no medium needed; the atmosphere absorbs and re-emits: OpenStax, 14.7, https://openstax.org/books/college-physics-2e/pages/14-7-radiation
+ *  - Greenhouse effect of the atmosphere: NASA, https://science.nasa.gov/climate-change/faq/what-is-the-greenhouse-effect/
+ *  - A spinning lantern (đèn kéo quân) turns in rising warm air: Wikipedia tiếng Việt, https://vi.wikipedia.org/wiki/Đèn_kéo_quân
+ *  - An infrared thermometer collects the thermal radiation of the skin: Wikipedia, https://en.wikipedia.org/wiki/Infrared_thermometer
+ * The burn advice is unchanged from version 2. */
 (function (root) {
   'use strict';
   var S = root.KL.svg, T = S.t, card = S.card;
@@ -57,14 +64,30 @@
   /* 2. Why chain 1: aluminum rod heated at one end; four bits of wax melt in order from the hot end */
   var picConduction = card(rod([2, 1, 0, 0], true) + label(200, 200, 'Sáp chảy: 1, 2, 3, 4', 'Wax melts: 1, 2, 3, 4', C.orange), 236);
 
-  /* 3. Why chain 2: closed convection current in water heated from below (left) + rays through vacuum (right) */
-  var picConvRad = card(
-    pot(100, true) + label(100, 28, 'Đối lưu', 'Convection', C.red) +
-    sun(236, 354, 112, true) + label(294, 28, 'Bức xạ nhiệt', 'Radiation', C.orange) + label(294, 176, 'Qua chân không', 'Through vacuum'),
-    226
-  );
+  /* 3. Why line 2: particles of a metal close together, molecules of the air between strands of wool far apart */
+  var picAir = (function () {
+    var out = '', r, c;
+    out += '<rect x="16" y="46" width="168" height="124" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/><rect x="216" y="46" width="168" height="124" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="3"/>';
+    for (r = 0; r < 5; r++) for (c = 0; c < 7; c++) out += '<circle class="atom" cx="' + (34 + c * 22) + '" cy="' + (64 + r * 22) + '" r="9" fill="#94a3b8" stroke="#475569" stroke-width="2"/>';
+    [74, 108, 142].forEach(function (y) { out += '<path class="wool" d="M220,' + y + ' Q240,' + (y - 16) + ' 260,' + y + ' Q280,' + (y + 16) + ' 300,' + y + ' Q320,' + (y - 16) + ' 340,' + y + ' Q360,' + (y + 16) + ' 380,' + y + '" fill="none" stroke="#dc2626" stroke-width="9"/>'; });
+    [[242, 91], [322, 88], [284, 128], [364, 126], [240, 158], [326, 156]].forEach(function (p) { out += '<circle class="air" cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>'; });
+    return card(out + label(100, 200, 'Kim loại', 'Metal') + label(300, 200, 'Trong áo len', 'Inside wool', C.red), 236);
+  })();
 
-  /* 4. Key point 3: a dark and a light plate under the same sunlight (4 rays in); the light one reflects more */
+  /* 4. Why line 3: closed convection current in water heated from below */
+  var picConvection = card(pot(95, true) + label(188, 92, 'Nóng: đi lên', 'Warm: rises', C.red, 'start') + label(188, 146, 'Lạnh: đi xuống', 'Cool: sinks', C.blue, 'start'), 226);
+
+  /* 5. Why line 4: rays through the vacuum */
+  var picRadiation = card(sun(70, 334, 84, true) + label(200, 150, 'Qua chân không', 'Through a vacuum', C.orange), 190);
+
+  /* 6. Why line 6: sunlight reaches the ground, the warm ground gives off rays too (what the gases then do is asked in p4) */
+  var picGround = card(
+    '<rect x="0" y="60" width="400" height="82" fill="#e0f2fe"/><rect x="0" y="176" width="400" height="16" fill="#a16207"/><circle class="sun" cx="40" cy="34" r="20" fill="#fbbf24" stroke="#d97706" stroke-width="3"/>' +
+    S.arrow(62, 54, 122, 170, '#ea580c', 5).replace('<path ', '<path class="sunray" ') +
+    [170, 270, 370].map(function (x) { return S.arrow(x, 170, x, 118, C.red, 5).replace('<path ', '<path class="groundray" '); }).join('') +
+    label(240, 84, 'Khí quyển', 'Atmosphere', C.blue) + label(200, 218, 'Mặt đất ấm phát tia nhiệt', 'Warm ground gives off rays', C.red), 252);
+
+  /* 7. Why line 5 and key point 4: a dark and a light plate under the same sunlight (4 rays in); the light one reflects more */
   var picSurface = (function () {
     function plate(x, fill, back) {
       var out = '';
@@ -77,12 +100,12 @@
     }
     return card(label(104, 28, 'Mặt sẫm', 'Dark') + label(293, 28, 'Mặt sáng, nhẵn', 'Light, smooth') + plate(36, '#1e293b', 1) + plate(226, '#ffffff', 3) +
       '<rect x="36" y="180" width="26" height="8" rx="3" fill="#ea580c"/>' + label(72, 192, 'Tia tới', 'Rays in', C.orange, 'start') +
-      '<rect x="206" y="180" width="26" height="8" rx="3" fill="#2563eb"/>' + label(242, 192, 'Tia phản xạ', 'Reflected', '#2563eb', 'start'), 232);
+      '<rect x="192" y="180" width="26" height="8" rx="3" fill="#2563eb"/>' + label(228, 192, 'Tia phản xạ', 'Reflected', '#2563eb', 'start'), 232);
   })();
 
-  /* 5. Summary map: three ways, one row each */
+  /* 8. Summary map: three ways, one row each */
   var picSummary = card(label(200, 32, 'Ba cách truyền nhiệt', 'Three ways heat travels') + [
-    ['Dẫn nhiệt', 'Conduction', 'Chủ yếu ở chất rắn', 'Mainly in solids', '#fef2f2', '#dc2626', C.red],
+    ['Dẫn nhiệt', 'Conduction', 'Nhất là chất rắn', 'Mainly in solids', '#fef2f2', '#dc2626', C.red],
     ['Đối lưu', 'Convection', 'Chất lỏng, chất khí', 'Liquids and gases', '#f0f9ff', '#0284c7', C.blue],
     ['Bức xạ', 'Radiation', 'Qua được chân không', 'Can cross a vacuum', '#fffbeb', '#d97706', C.orange]
   ].map(function (r, i) {
@@ -91,7 +114,7 @@
       T(20, y + 25, r[0], r[1], { size: 22, weight: 800, fill: r[6], anchor: 'start' }) + T(382, y + 25, r[2], r[3], { size: 22, weight: 700, fill: C.ink, anchor: 'end' });
   }).join(''), 272);
 
-  /* 6. Connect figure: metal spoon in hot water; the arrow runs along the spoon itself (no answer text) */
+  /* 9. Connect figure: metal spoon in hot water; the arrow runs along the spoon itself (no answer text) */
   var picConnect = card(
     '<rect x="60" y="112" width="130" height="76" fill="#fecaca"/><path d="M60,92 V188 H190 V92" fill="none" stroke="#334155" stroke-width="4" stroke-linejoin="round"/>' +
     '<path d="M190,114 Q228,114 228,140 Q228,166 190,166" fill="none" stroke="#334155" stroke-width="4"/>' +
@@ -102,7 +125,7 @@
 
   root.KL.registerLesson({
     id: 'p8-heat-transfer',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: {
       vi: 'Vì sao chạm vào thìa kim loại thấy lạnh hơn thìa gỗ, và nhiệt từ Mặt Trời đi qua chân không tới Trái Đất bằng cách nào?',
@@ -159,47 +182,50 @@
       },
       explore: {
         intro: {
-          vi: 'Con chọn từng tình huống, nhìn hình rồi chọn cách truyền nhiệt chính.',
-          en: 'Pick each situation, look at the picture, then choose the main way heat travels.'
+          vi: '**Dẫn nhiệt**: nhiệt truyền từ phần này sang phần kề bên. **Đối lưu**: dòng chất lỏng hoặc khí mang nhiệt đi. **Bức xạ nhiệt**: tia nhiệt đi thẳng. Con xem từng cảnh, đoán cách chính, rồi hình mới cho thấy kết quả. Đúng đủ 4 cảnh thì nhiệm vụ mới bắt đầu được tích.',
+          en: '**Conduction**: heat passes from one part to the part next to it. **Convection**: a current of liquid or gas carries heat. **Radiation**: heat travels as straight rays. Look at each scene, guess the main way, then the picture shows the result. Tasks start to tick once you have 4 scenes right.'
         },
         widget: 'p8-heat-transfer/heat-paths',
         tasks: [
-          { id: 't-conduction', text: { vi: 'Chọn đúng cách truyền nhiệt dọc thanh nhôm được hơ nóng một đầu.', en: 'Choose the main way heat travels along the rod heated at one end.' }, auto: true },
-          { id: 't-convection', text: { vi: 'Chọn đúng cách truyền nhiệt khi đun nước từ đáy nồi.', en: 'Choose the main way heat travels in water heated from below.' }, auto: true },
-          { id: 't-radiation', text: { vi: 'Chọn đúng cách truyền nhiệt từ Mặt Trời tới Trái Đất.', en: 'Choose the main way heat travels from the Sun to Earth.' }, auto: true }
+          { id: 't-conduction', text: { vi: 'Đoán đúng 2 cảnh mà nhiệt truyền chủ yếu bằng dẫn nhiệt.', en: 'Get 2 scenes right where heat travels mainly by conduction.' }, auto: true },
+          { id: 't-convection', text: { vi: 'Đoán đúng 2 cảnh mà nhiệt truyền chủ yếu bằng đối lưu.', en: 'Get 2 scenes right where heat travels mainly by convection.' }, auto: true },
+          { id: 't-radiation', text: { vi: 'Đoán đúng 2 cảnh mà nhiệt truyền chủ yếu bằng bức xạ nhiệt.', en: 'Get 2 scenes right where heat travels mainly by radiation.' }, auto: true }
         ]
       },
       why: {
         blocks: [
           {
             type: 'chain',
+            title: { vi: 'Ba cách nhiệt truyền đi', en: 'Three ways heat travels' },
             items: [
               {
-                text: { vi: 'Dẫn nhiệt: các hạt va chạm, truyền năng lượng cho hạt bên cạnh. Sáp trên thanh nhôm chảy lần lượt từ 1 đến 4.', en: 'Conduction: particles collide and pass energy to their neighbors. Wax on an aluminum rod melts in order from 1 to 4.' },
+                text: { vi: '**Dẫn nhiệt**: hạt ở chỗ nóng va vào hạt bên cạnh, truyền năng lượng cho nó. Sáp chảy lần lượt từ 1 đến 4.', en: '**Conduction**: particles in the hot part hit their neighbors and pass energy on. The wax melts in order from 1 to 4.' },
                 alt: { vi: 'Thanh nhôm hơ nóng đầu trái, bốn miếng sáp đánh số 1 đến 4; miếng 1 đã chảy, miếng 2 đang mềm, miếng 3 và 4 còn nguyên.', en: 'An aluminum rod heated at its left end with four numbered bits of wax; 1 has melted, 2 is softening, 3 and 4 are still solid.' },
                 svg: picConduction
               },
               {
-                text: { vi: 'Đối lưu truyền nhiệt nhờ dòng chất lỏng hoặc chất khí. Bức xạ nhiệt truyền bằng tia nhiệt, qua được cả chân không.', en: 'Convection carries heat by currents of liquid or gas. Radiation travels as thermal rays and can even cross a vacuum.' },
-                alt: { vi: 'Bên trái: nồi nước đun từ đáy, nước nóng đi lên ở giữa, nước lạnh hơn đi xuống hai bên thành vòng kín. Bên phải: tia nhiệt từ Mặt Trời tới Trái Đất.', en: 'Left: a pot heated from below, warm water rising in the middle and cooler water sinking at the sides in closed loops. Right: thermal rays from the Sun to Earth.' },
-                svg: picConvRad
+                text: { vi: 'Không khí dẫn nhiệt kém vì phân tử ở xa nhau, ít va chạm. Len, xốp giữ nhiều không khí nên cách nhiệt tốt.', en: 'Air conducts poorly because its molecules are far apart and collide less. Wool and foam hold lots of air, so they insulate well.' },
+                alt: { vi: 'Bên trái: các hạt của kim loại xếp sát nhau. Bên phải: giữa các sợi len chỉ có vài phân tử không khí ở xa nhau.', en: 'Left: the particles of a metal are packed close. Right: between strands of wool there are only a few air molecules, far apart.' },
+                svg: picAir
+              },
+              {
+                text: { vi: '**Đối lưu**: nước ở đáy nóng lên, nở ra, khối lượng riêng nhỏ đi nên dâng lên. Nước lạnh hơn chìm xuống thế chỗ.', en: '**Convection**: water at the bottom warms, expands and becomes less dense, so it rises. Cooler water sinks to take its place.' },
+                alt: { vi: 'Nồi nước đun từ đáy: nước nóng đi lên ở giữa, nước lạnh hơn đi xuống hai bên thành vòng kín.', en: 'A pot heated from below: warm water rises in the middle and cooler water sinks at the sides in closed loops.' },
+                svg: picConvection
+              },
+              {
+                text: { vi: '**Bức xạ nhiệt**: vật nào cũng phát tia nhiệt, càng nóng phát càng mạnh. Tia nhiệt truyền thẳng, qua được cả chân không.', en: '**Thermal radiation**: every object gives off thermal rays, and hotter ones give off more. The rays travel straight, even through a vacuum.' },
+                alt: { vi: 'Ba tia nhiệt đi thẳng từ Mặt Trời qua khoảng chân không tới Trái Đất.', en: 'Three thermal rays go straight from the Sun through the vacuum to Earth.' },
+                svg: picRadiation
               }
             ]
           },
           {
             type: 'callout',
-            kind: 'warning',
-            text: {
-              vi: '**An toàn nhiệt:** Không chạm vào nồi, ấm, thanh kim loại hay đèn đang nóng; nhờ người lớn nhấc đồ nóng. Thí nghiệm có lửa chỉ để thầy cô làm. Lỡ bị bỏng: xả nước mát khoảng 20 phút, báo ngay người lớn.',
-              en: '**Heat safety:** Never touch hot pots, kettles, metal rods or lamps; ask an adult to lift hot things. Only teachers do flame experiments. If you get burned: cool running water for about 20 minutes, and tell an adult at once.'
-            }
-          },
-          {
-            type: 'callout',
             kind: 'myth',
             text: {
-              vi: '**Để cùng một phòng, thìa kim loại lạnh hơn thìa gỗ.** Sai. Để đủ lâu, hai thìa có cùng nhiệt độ. Chạm vào thấy khác nhau vì kim loại dẫn nhiệt tốt hơn gỗ.',
-              en: '**In the same room, a metal spoon is colder than a wooden one.** Wrong. Given enough time, both have the same temperature. They feel different because metal conducts heat better than wood.'
+              vi: '**Cùng một phòng, thìa kim loại lạnh hơn thìa gỗ.** Sai. Để lâu, hai thìa cùng nhiệt độ. Kim loại dẫn nhiệt tốt hơn nên sờ thấy lạnh hơn.',
+              en: '**In the same room, a metal spoon is colder than a wooden one.** Wrong. Given enough time, both have the same temperature. Metal conducts heat better, so it feels colder to touch.'
             }
           },
           {
@@ -232,6 +258,38 @@
                           }
                         ]
                       }
+          },
+          {
+            type: 'chain',
+            title: { vi: 'Khi tia nhiệt gặp một mặt', en: 'When thermal rays meet a surface' },
+            items: [
+              {
+                text: { vi: 'Mặt sẫm, xù xì hấp thụ nhiều tia nhiệt nên mau nóng. Mặt sáng, nhẵn phản xạ nhiều, như tấm chắn nắng ô tô.', en: 'Dark, rough surfaces absorb more thermal rays, so they heat up fast. Light, smooth ones reflect more, like a car sunshade.' },
+                alt: { vi: 'Hai tấm cùng nhận bốn tia tới: tấm sẫm phản xạ một tia, tấm sáng, nhẵn phản xạ ba tia.', en: 'Two plates each receive four rays: the dark plate reflects one, the light, smooth plate reflects three.' },
+                svg: picSurface
+              },
+              {
+                text: { vi: 'Mặt đất ấm lên dưới nắng và cũng phát tia nhiệt. **Hiệu ứng nhà kính** của khí quyển giữ cho mặt đất ấm hơn.', en: 'Sunlight warms the ground, and the ground gives off thermal rays too. The **greenhouse effect** of the atmosphere keeps the ground warmer.' },
+                alt: { vi: 'Tia nắng đi qua khí quyển xuống mặt đất; mặt đất ấm phát tia nhiệt hướng lên trời.', en: 'Sunlight passes through the atmosphere to the ground; the warm ground gives off thermal rays upward.' },
+                svg: picGround
+              }
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: {
+              vi: '**An toàn nhiệt:** Không chạm vào nồi, ấm, thanh kim loại, đèn đang nóng; nhờ người lớn nhấc đồ nóng. Thí nghiệm có lửa chỉ để thầy cô làm.',
+              en: '**Heat safety:** Never touch hot pots, kettles, metal rods or lamps; ask an adult to lift hot things. Only teachers do flame experiments.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: {
+              vi: '**Lỡ bị bỏng:** xả nước mát khoảng 20\u00a0phút, báo ngay người lớn.',
+              en: '**If you get burned:** cool running water for about 20 minutes, and tell an adult at once.'
+            }
           }
         ]
       },
@@ -245,7 +303,8 @@
         },
         keyPoints: [
           { text: { vi: 'Kim loại dẫn nhiệt tốt; gỗ, len, không khí dẫn nhiệt kém.', en: 'Metals conduct heat well; wood, wool and air conduct poorly.' }, svg: picConduction, alt: { vi: 'Nhiệt truyền dọc thanh nhôm từ đầu nóng, làm sáp chảy lần lượt.', en: 'Heat passes along an aluminum rod from the hot end, melting the wax in order.' } },
-          { text: { vi: 'Đối lưu là dòng chất lỏng hoặc chất khí mang nhiệt đi.', en: 'Convection is a current of liquid or gas carrying heat.' }, svg: picConvRad, alt: { vi: 'Dòng nước đi thành vòng kín trong nồi và tia nhiệt từ Mặt Trời tới Trái Đất.', en: 'Water moving in closed loops in a pot, and thermal rays from the Sun to Earth.' } },
+          { text: { vi: 'Đối lưu là dòng chất lỏng hoặc chất khí mang nhiệt đi.', en: 'Convection is a current of liquid or gas carrying heat.' }, svg: picConvection, alt: { vi: 'Dòng nước đi thành vòng kín trong nồi.', en: 'Water moving in closed loops in a pot.' } },
+          { text: { vi: 'Bức xạ nhiệt truyền bằng tia nhiệt, qua được cả chân không.', en: 'Radiation travels as thermal rays, even through a vacuum.' }, svg: picRadiation, alt: { vi: 'Tia nhiệt đi thẳng từ Mặt Trời tới Trái Đất.', en: 'Thermal rays go straight from the Sun to Earth.' } },
           { text: { vi: 'Mặt sẫm hấp thụ nhiều tia nhiệt; mặt sáng, nhẵn phản xạ nhiều.', en: 'Dark surfaces absorb more thermal rays; light, smooth ones reflect more.' }, svg: picSurface, alt: { vi: 'Hai tấm cùng nhận bốn tia tới: tấm sẫm phản xạ một tia, tấm sáng, nhẵn phản xạ ba tia.', en: 'Two plates each receive four rays: the dark plate reflects one, the light, smooth plate reflects three.' } }
         ],
         links: [
@@ -291,7 +350,7 @@
               },
               {
                 text: { vi: 'Đứng yên, chỉ có nhiệt đi qua', en: 'Stay still while heat passes' },
-                feedback: { vi: 'Nhiệt truyền tới làm chính các nguyên tử ở cán dao động mạnh hơn, chúng không đứng yên.', en: 'The heat arriving makes the handle atoms themselves vibrate more; they do not stay still.' }
+                feedback: { vi: 'Hạt trong vật không bao giờ đứng yên. Cán thìa ấm lên thì chuyển động của chúng đổi thế nào?', en: 'Particles in an object never stay still. How does their motion change as the handle warms?' }
               }
             ]
           },
@@ -315,11 +374,11 @@
               },
               {
                 text: { vi: 'Viên đá lạnh phát tia bức xạ lạnh trực tiếp làm buốt ngón tay', en: 'The cold ice shoots freezing radiation straight into the fingers' },
-                feedback: { vi: 'Không có tia lạnh. Tay nóng hơn viên đá nên tính chung, nhiệt đi từ tay sang đá.', en: 'There are no cold rays. The hand is warmer than the ice, so overall heat goes from hand to ice.' }
+                feedback: { vi: 'Không có loại tia nào mang cái lạnh đi. Con so xem tay và viên đá, bên nào nóng hơn.', en: 'No kind of ray carries cold. Compare the hand and the ice: which one is warmer?' }
               },
               {
                 text: { vi: 'Nhiệt truyền qua lại như nhau giữa tay và viên đá', en: 'Heat flows equally both ways between hand and ice' },
-                feedback: { vi: 'Nếu qua lại như nhau thì tay không lạnh đi. Tay nóng hơn nên tính chung, nhiệt truyền từ tay sang đá.', en: 'If it were equal both ways, the hand would not cool. The hand is warmer, so overall heat flows from hand to ice.' }
+                feedback: { vi: 'Nếu qua lại như nhau thì tay đã không lạnh đi và viên đá đã không tan.', en: 'If it were equal both ways, the hand would not cool and the ice would not melt.' }
               }
             ]
           },
@@ -338,7 +397,7 @@
             options: [
               {
                 text: { vi: 'Hầu như chưa nóng chảy', en: 'It hardly melts at all' },
-                feedback: { vi: 'Đúng rồi: muốn cả ống nước nóng nhanh thì phải đun từ đáy để tạo dòng đối lưu.', en: 'Right: to heat the whole tube quickly, you must heat it from the bottom so that a convection current forms.' },
+                feedback: { vi: 'Muốn cả ống nước nóng nhanh thì phải đun từ đáy để tạo dòng đối lưu.', en: 'To heat the whole tube quickly, you must heat it from the bottom so that a convection current forms.' },
                 correct: true
               },
               {
@@ -439,7 +498,7 @@
               },
               {
                 text: { vi: 'Cả ba cách truyền nhiệt', en: 'All three ways together' },
-                feedback: { vi: 'Dẫn nhiệt và đối lưu đúng là mới thêm. Bức xạ nhiệt thì đã truyền qua khe từ khi còn chân không.', en: 'Conduction and convection really are new. Radiation already crossed the gap when it was a vacuum.' }
+                feedback: { vi: 'Trong ba cách, có một cách đã truyền qua khe từ khi còn chân không. Cách đó không phải mới thêm.', en: 'One of the three already crossed the gap when it was a vacuum, so that one is not new.' }
               }
             ]
           },
