@@ -632,6 +632,8 @@
     S('b8-ec-components', 'b8-ecosystem', 'quần thể, quần xã, hệ sinh thái và ba nhóm sinh vật', 'levels of organisation and ecosystem roles', 'p-roles p-ecosystem p-no-decomposers a-compost a-levels-link'),
     S('b8-ec-chains', 'b8-ecosystem', 'chuỗi thức ăn, chiều mũi tên và bậc tiêu thụ', 'food chains, arrow direction and consumer levels', 'c-arrow p-arrow-error p-pond-order p-level a-photosynthesis'),
     S('b8-ec-web-balance', 'b8-ecosystem', 'lưới thức ăn, cân bằng tự nhiên và đa dạng sinh học', 'food webs, natural balance and biodiversity', 'c-spray p-no-frogs a-natural-enemy a-diverse b8-eco-whatif-drought-rice'),
+    S('b8-rs-why', 'b8-rice-shrimp', 'vì sao tôm và lúa thay nhau trên một ruộng được', 'why shrimp and rice can take turns in one field', 'b8rs-c1 b8rs-p1 b8rs-p2 b8rs-p3 b8rs-a1'),
+    S('b8-rs-act', 'b8-rice-shrimp', 'chọn thời điểm và đọc số đo để quyết định cho ruộng tôm lúa', 'choosing the time and reading measurements for a shrimp and rice field', 'b8rs-c2 b8rs-p4 b8rs-p5 b8rs-p6 b8rs-a2 b8rs-a3'),
     S('b8-en-balance', 'b8-environment', 'cân bằng tự nhiên và khống chế sinh học', 'natural balance and biological control', 'b8-en-c1 b8-en-p1 b8-en-p2 b8-en-a1 b8-en-whatif-duck-snails'),
     S('b8-en-impact', 'b8-environment', 'tác động của con người, ô nhiễm và biến đổi khí hậu', 'human impact, pollution and climate change', 'b8-en-c2 b8-en-p4 b8-en-p6 b8-en-a4 b8-en-err-instant-recovery'),
     S('b8-aq-read', 'b8-air-quality', 'đọc biểu đồ VN_AQI theo giờ và xếp chỉ số vào đúng mức', 'reading hourly VN_AQI charts and placing readings in bands', 'b8aq-p1 b8aq-p2 b8aq-a1 b8aq-a3'),
@@ -740,6 +742,8 @@
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
+    S('p8-dk-why', 'p8-dike', 'nước sâu ép lên đê mạnh thế nào và vì sao nước thấm qua thân đê', 'how hard deep water presses on a dike and why water seeps through it', 'p8dk-c1 p8dk-p1 p8dk-p2 p8dk-p3 p8dk-a1'),
+    S('p8-dk-act', 'p8-dike', 'đọc dấu hiệu nguy hiểm và chọn cách làm an toàn khi nước lớn', 'reading danger signs and choosing the safe action in high water', 'p8dk-c2 p8dk-p4 p8dk-p5 p8dk-p6 p8dk-a2 p8dk-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
   ];
