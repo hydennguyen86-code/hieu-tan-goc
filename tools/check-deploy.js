@@ -52,10 +52,9 @@ function wanted(index, manifest, mockExams, synthesisIndex, labsIndex, drillsInd
   if (list.includes('js/drills-index.js') && typeof drillsIndex === 'string' && drillsIndex.length) {
     const cfMatch = /"courseFiles"\s*:\s*(\{[^}]+\})/.exec(drillsIndex);
     if (cfMatch) {
-      const dRe = /"([a-z0-9-]+)"/g;
+      const dRe = /"([a-z0-9-]+)"(?!\s*:)/g;   // file names only: a name followed by ":" is a course key
       let dm;
-      const keys = new Set(['toan3', 'tnxh3', 'toan7', 'sinhhoc7', 'hoahoc7', 'vatly7']);
-      while ((dm = dRe.exec(cfMatch[1]))) if (!keys.has(dm[1])) list.push('drills/' + dm[1] + '.js');
+      while ((dm = dRe.exec(cfMatch[1]))) list.push('drills/' + dm[1] + '.js');
     }
   }
   const ids = []; const idRe = /\bid:\s*'([a-z0-9]+(?:-[a-z0-9]+)*)'/g;
