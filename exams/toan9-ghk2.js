@@ -181,7 +181,7 @@
 
   var PB = 'm9-parabola', QD = 'm9-quadratic', VT = 'm9-vieta', QP = 'm9-quadratic-problems', FQ = 'm9-frequency', SS = 'm9-sample-space';
   var groups = [
-    { title: { vi: 'Phần 1 · Hoam số y = ax² và phương trình bậc hai (Bài 18, 19)', en: 'Part 1 · The function y = ax² and quadratic equations (Lessons 18, 19)' }, items: [
+    { title: { vi: 'Phần 1 · Hàm số y = ax² và phương trình bậc hai (Bài 18, 19)', en: 'Part 1 · The function y = ax² and quadratic equations (Lessons 18, 19)' }, items: [
       // q01 · thông hiểu · a = 12/(−6)² = 1/3.
       q('q01', 'compute', PB, 'Đồ thị của hàm số y = ax² đi qua điểm M(−6; 12). Hệ số a bằng bao nhiêu?', 'The graph of y = ax² passes through M(−6, 12). What is a?', [
         o('−2', '−2', 'Số này là 12 : (−6). Trong công thức, x còn được bình phương.', 'This is 12 ÷ (−6). In the formula, x is squared.'),   // lỗi: lấy y : x
