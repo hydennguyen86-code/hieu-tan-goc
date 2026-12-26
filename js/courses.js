@@ -92,7 +92,7 @@
         { title: { vi: 'Chương IX · Tam giác đồng dạng', en: 'Chapter IX · Similar triangles' }, ids: ['m8-similar', 'm8-pythagoras', 'm8-similar-right'] },
         { title: { vi: 'Chương X · Một số hình khối trong thực tiễn', en: 'Chapter X · Solids in real life' }, ids: ['m8-pyramids'] }
       ] },
-    { id: 'vatly8', grade: 8, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
+    { id: 'vatly8', grade: 8, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics', exam: 'science8',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 8', en: 'Grade 8 physics' },
       chapters: [
         { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure', 'p8-fluid-pressure', 'p8-buoyancy'] },
@@ -100,14 +100,14 @@
         { title: { vi: 'Chương V · Điện', en: 'Chapter V · Electricity' }, ids: ['p8-charges', 'p8-circuits', 'p8-current-effects', 'p8-meters'] },
         { title: { vi: 'Chương VI · Nhiệt', en: 'Chapter VI · Heat' }, ids: ['p8-thermal-energy', 'p8-bath-mix', 'p8-heat-transfer', 'p8-thermal-expansion'] }
       ] },
-    { id: 'hoahoc8', grade: 8, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
+    { id: 'hoahoc8', grade: 8, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry', exam: 'science8',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 8', en: 'Grade 8 chemistry' },
       chapters: [
         { title: { vi: 'Mở đầu · Hoá chất, thiết bị và an toàn', en: 'Introduction · Lab chemicals, equipment and safety' }, ids: ['c8-lab-safety'] },
         { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-mole', 'c8-solutions', 'c8-conservation', 'c8-stoichiometry', 'c8-reaction-rate'] },
         { title: { vi: 'Chương II · Một số hợp chất thông dụng', en: 'Chapter II · Common compounds' }, ids: ['c8-acids-bases', 'c8-oxides', 'c8-salts', 'c8-fertilizers'] }
       ] },
-    { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
+    { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology', exam: 'science8',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 8', en: 'Grade 8 biology' },
       chapters: [
         { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-digestion', 'b8-circulation', 'b8-herd-immunity', 'b8-blood-donation', 'b8-breathing', 'b8-excretion', 'b8-homeostasis', 'b8-nerves-senses', 'b8-hormones', 'b8-skin-temperature', 'b8-uv-index', 'b8-reproduction'] },
