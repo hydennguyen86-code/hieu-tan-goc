@@ -7,8 +7,7 @@
  *     câu có bài học liên quan hiện link "Xem lại bài", bấm vào thì mở đúng bài.
  *  5. Đề "Ôn cuối năm" (toan3-hk2, toan7-hk2): hàng riêng sau Tháng 5, khóa đến 1/5/2027; khi đã mở sớm thì bé làm hết đề và thấy điểm.
  *  6. Toán 8, Toán 9, Toán 6: từng đề tháng <môn>-t1 … <môn>-t5 mở đúng tháng, tháng sau vẫn khóa; bé làm hết năm đề và đề cuối năm.
- *  7. KHTN 8: trang Ôn thi KHTN có năm đề tháng khtn8-t1 … t5, đề giữa kỳ và cuối năm; bé làm hết bảy đề đúng tháng.
- *  8. KHTN 6 và KHTN 9 (<môn>-ghk2, <môn>-hk2): trang môn chỉ có hai đề ôn, không có hàng tháng trống.
+ *  7. KHTN 8, KHTN 6, KHTN 9: trang Ôn thi KHTN có năm đề tháng <môn>-t1 … t5, đề giữa kỳ và cuối năm; bé làm hết bảy đề đúng tháng.
  *  Desktop 1280×800 và điện thoại 390×844: không lỗi console, không cuộn ngang.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/e2e/mock-exams.js
  * Ảnh chụp: $SHOTS (mặc định docs/screenshots, không đưa vào git).
@@ -141,17 +140,18 @@ async function takeExam(page, viewport, examId, opts) {
       check(!errors.length, course + ' console errors: ' + errors.join(' | '));
       await browser.close();
     }
-    {   // KHTN 8: the exam page "Ôn thi KHTN" has the semester-1 review, five monthly rows and two review rows; each opens in its own month
+    for (const grade of [8, 6, 9]) {   // KHTN 8, KHTN 6, KHTN 9: the exam page "Ôn thi KHTN" has the semester-1 review, five monthly rows and two review rows; each opens in its own month
+      const course = 'khtn' + grade;
       const { browser, page, errors } = await L.open({ viewport });
-      await newLearner(page, 'Be Thu KHTN 8', 8);
-      const home = page.url().replace(/#.*$/, '') + '#/subject/khtn8';
+      await newLearner(page, 'Be Thu KHTN ' + grade, grade);
+      const home = page.url().replace(/#.*$/, '') + '#/subject/' + course;
       await page.goto(home);
-      await page.waitForSelector('[data-view="mock-list"][data-course="khtn8"]');
-      check(await page.locator('.mock-row').count() === 7 && await page.locator('.mock-row[data-mock-status="locked"]').count() === 7, 'khtn8: five monthly rows and two review rows, all locked');
-      check(await page.locator('.mock-row-planned').count() === 0, 'khtn8: every month has its test written');
-      check(await page.locator('[data-view="semester-entry"][data-exam="science8"]').count() === 1, 'khtn8: the semester-1 review hangs on the exam page');
-      await L.assertNoHScroll(page, 'khtn8 exam page ' + viewport);
-      await page.screenshot({ path: shotPath('mock-subject-khtn8-' + viewport) });
+      await page.waitForSelector('[data-view="mock-list"][data-course="' + course + '"]');
+      check(await page.locator('.mock-row').count() === 7 && await page.locator('.mock-row[data-mock-status="locked"]').count() === 7, course + ': five monthly rows and two review rows, all locked');
+      check(await page.locator('.mock-row-planned').count() === 0, course + ': every month has its test written');
+      check(await page.locator('[data-view="semester-entry"][data-exam="science' + grade + '"]').count() === 1, course + ': the semester-1 review hangs on the exam page');
+      await L.assertNoHScroll(page, course + ' exam page ' + viewport);
+      await page.screenshot({ path: shotPath('mock-subject-' + course + '-' + viewport) });
       const take = async (id, row) => {
         await page.waitForSelector(row + '[data-mock-status="new"]');
         console.log(viewport + ' ' + id + ': ' + await takeExam(page, viewport, id, { shots }) + ' questions answered, score shown');
@@ -162,31 +162,12 @@ async function takeExam(page, viewport, examId, opts) {
         await travel(page, new Date(2027, m - 1, 1, 8).getTime());
         if (m < 5) {
           await page.waitForSelector('[data-mock-month="' + (m + 1) + '"][data-mock-status="locked"]');
-          check(await page.locator('[data-mock-final="1"][data-mock-status="locked"]').count() === 1, 'khtn8: the end-of-year test is still locked in month ' + m);
+          check(await page.locator('[data-mock-final="1"][data-mock-status="locked"]').count() === 1, course + ': the end-of-year test is still locked in month ' + m);
         }
-        await take('khtn8-t' + m, '[data-mock-month="' + m + '"]');
-        if (m === 3) await take('khtn8-ghk2', '[data-mock-final="mid"]');
+        await take(course + '-t' + m, '[data-mock-month="' + m + '"]');
+        if (m === 3) await take(course + '-ghk2', '[data-mock-final="mid"]');
       }
-      await take('khtn8-hk2', '[data-mock-final="1"]');
-      check(!errors.length, 'khtn8 console errors: ' + errors.join(' | '));
-      await browser.close();
-    }
-    for (const [subject, grade] of [['khtn', 6], ['khtn', 9]]) {   // KHTN 6 and KHTN 9: no monthly tests, so only the two review rows show; each opens in its own month
-      const course = subject + grade;
-      const { browser, page, errors } = await L.open({ viewport });
-      await newLearner(page, 'Be Thu Lop ' + grade, grade);
-      const home = page.url().replace(/#.*$/, '') + '#/subject/' + course;
-      await page.goto(home);
-      await page.waitForSelector('[data-view="mock-list"][data-course="' + course + '"]');
-      check(await page.locator('.mock-row').count() === 2 && await page.locator('.mock-row[data-mock-status="locked"]').count() === 2, course + ': only the two locked review rows');
-      for (const [id, kind, month] of [[course + '-ghk2', 'mid', 3], [course + '-hk2', '1', 5]]) {
-        await travel(page, new Date(2027, month - 1, 1, 8).getTime());
-        await page.waitForSelector('[data-mock-final="' + kind + '"][data-mock-status="new"]');
-        if (kind === 'mid') check(await page.locator('[data-mock-final="1"][data-mock-status="locked"]').count() === 1, course + ': the end-of-year test is still locked in March');
-        console.log(viewport + ' ' + id + ': ' + await takeExam(page, viewport, id, { shots }) + ' questions answered, score shown');
-        await page.goto(home);
-        await page.waitForSelector('[data-mock-final="' + kind + '"][data-mock-status="done"] [data-mock-best]');
-      }
+      await take(course + '-hk2', '[data-mock-final="1"]');
       check(!errors.length, course + ' console errors: ' + errors.join(' | '));
       await browser.close();
     }

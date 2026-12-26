@@ -1,8 +1,8 @@
 # Thi thử học kỳ 2 (tháng 1 đến tháng 5/2027)
 
-Mỗi tháng một đề có tính giờ cho 8 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 6, Toán 7, Khoa học tự nhiên 7, Toán 8, Khoa học tự nhiên 8, Toán 9. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
+Mỗi tháng một đề có tính giờ cho 10 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 6, Khoa học tự nhiên 6, Toán 7, Khoa học tự nhiên 7, Toán 8, Khoa học tự nhiên 8, Toán 9, Khoa học tự nhiên 9. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
 
-Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 8 môn. Cả 8 môn có thêm đề **Ôn cuối năm** (xem mục dưới).
+Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 10 môn. Cả 10 môn có thêm đề **Ôn cuối năm** (xem mục dưới).
 
 ## Lịch chia chương theo tháng
 
@@ -55,6 +55,26 @@ Lịch Toán 9 (tập hai, Bài 18–32, đề `toan9-t1` … `toan9-t5`, mỗi 
 | 3 | Chương VIII · Xác suất của biến cố trong một số mô hình xác suất đơn giản (Bài 25–26); Chương IX · Góc nội tiếp (Bài 27) |
 | 4 | Chương IX · Đường tròn ngoại tiếp và đường tròn nội tiếp, tứ giác nội tiếp, đa giác đều (Bài 28–30) |
 | 5 | Chương X · Hình trụ, hình nón, hình cầu (Bài 31–32) và ôn học kỳ 2 (Chương VI–IX) |
+
+Lịch KHTN 6 (Bài 25–55, đề `khtn6-t1` … `khtn6-t5`, mỗi đề 45 phút, 22 câu trắc nghiệm + 2 bài tự luận):
+
+| Tháng | KHTN 6 |
+|---|---|
+| 1 | Chương VII · Phân loại sinh vật, khoá lưỡng phân, vi khuẩn, làm sữa chua, virus (Bài 25–29) |
+| 2 | Chương VII · Nguyên sinh vật, nấm, thực vật và thực hành quan sát (Bài 30–35) |
+| 3 | Chương VII · Động vật, đa dạng sinh học, tìm hiểu ngoài thiên nhiên (Bài 36–39); Chương VIII · Lực, biểu diễn lực, lò xo (Bài 40–42) |
+| 4 | Chương VIII · Trọng lượng, ma sát, lực cản (Bài 43–45); Chương IX · Năng lượng, truyền và chuyển hoá năng lượng (Bài 46–49) |
+| 5 | Chương IX · Năng lượng tái tạo, tiết kiệm năng lượng (Bài 50, 51); Chương X · Trái Đất và bầu trời (Bài 52–55); ôn Chương VII–IX |
+
+Lịch KHTN 9 (Bài 16–17, 22–35, 39–51, đề `khtn9-t1` … `khtn9-t5`, mỗi đề 45 phút, 22 câu trắc nghiệm + 2 bài tự luận):
+
+| Tháng | KHTN 9 |
+|---|---|
+| 1 | Chương V · Năng lượng với cuộc sống (Bài 16–17); Chương VII · Hydrocarbon và nguồn nhiên liệu (Bài 22–25) |
+| 2 | Chương VIII · Ethylic alcohol và acetic acid (Bài 26–27); Chương IX · Lipid, carbohydrate, protein, polymer (Bài 28–32) |
+| 3 | Chương X · Khai thác tài nguyên từ vỏ Trái Đất (Bài 33–35); Chương XI · DNA, gene, dịch mã, đột biến gene (Bài 38–41) |
+| 4 | Chương XII · Di truyền nhiễm sắc thể (Bài 42–46): NST, nguyên phân, giảm phân, NST giới tính, di truyền liên kết, đột biến NST |
+| 5 | Chương XIII–XIV · Di truyền học với con người, tiến hoá (Bài 47–51); ôn Chương V, VII–XII |
 
 **Bố mẹ chỉnh lịch theo trường thế nào?** Lịch nằm ở hai chỗ, sửa cả hai cho khớp:
 1. Bảng trên (để đọc).
@@ -134,12 +154,12 @@ Toán 6 có đủ năm đề tháng và hai đề ôn: **Ôn giữa học kỳ 2
 
 Toán 9 có đủ năm đề tháng và hai đề ôn: **Ôn giữa học kỳ 2** (`toan9-ghk2`, mở 1/3/2027, 60 phút, Chương VI–VIII, 20 câu trắc nghiệm, 3 bài tự luận, 12 hình) và **Ôn cuối năm** (`toan9-hk2`, mở 1/5/2027, 60 phút, Chương VI–X, 24 câu trắc nghiệm, mỗi kĩ năng một câu, 3 bài tự luận, 14 hình).
 
-KHTN 9 có hai đề ôn, chưa có đề tháng, nằm ở trang **Ôn thi KHTN** của lớp 9 (môn `khtn9`, `examOnly`). Đề ôn học kỳ 1 của app đã phủ Chương I–IV, VI và phần Mendel của Chương XI, nên hai đề này là phần còn lại:
+KHTN 9 có hai đề ôn, nằm cùng năm đề tháng ở trang **Ôn thi KHTN** của lớp 9 (môn `khtn9`, `examOnly`). Đề ôn học kỳ 1 của app đã phủ Chương I–IV, VI và phần Mendel của Chương XI, nên hai đề này là phần còn lại:
 
 - **Ôn giữa học kỳ 2** (`khtn9-ghk2`, mở 1/3/2027, 60 phút): 24 câu trắc nghiệm Chương V, VII–IX và phần phân tử của Chương XI, đủ 22 kĩ năng, 3 bài tự luận (từ ethylene tới ester; phiên mã, dịch mã, đột biến; máy nước nóng mặt trời), 13 hình.
 - **Ôn cuối năm** (`khtn9-hk2`, mở 1/5/2027, 60 phút): 25 câu trắc nghiệm Chương V, VII–XIV, 3 bài tự luận (lò vôi và CO₂; DNA và nguyên phân; đột biến số lượng nhiễm sắc thể), 15 hình.
 
-KHTN 6 có hai đề ôn, chưa có đề tháng, nằm ở trang **Ôn thi KHTN** của lớp 6 (môn `khtn6`, `examOnly`):
+KHTN 6 có hai đề ôn, nằm cùng năm đề tháng ở trang **Ôn thi KHTN** của lớp 6 (môn `khtn6`, `examOnly`):
 
 - **Ôn giữa học kỳ 2** (`khtn6-ghk2`, mở 1/3/2027, 60 phút): 24 câu trắc nghiệm Chương VII–VIII, mỗi kĩ năng một câu, 3 bài tự luận (khoá lưỡng phân; đi thực địa; lò xo), 13 hình.
 - **Ôn cuối năm** (`khtn6-hk2`, mở 1/5/2027, 60 phút): 24 câu trắc nghiệm Chương VII–X, 3 bài tự luận (sữa chua và mẫu vật; đèn tiết kiệm điện; pha Mặt Trăng), 12 hình. Câu q23, q24 theo bài mở rộng "Tỉ lệ Trái Đất – Mặt Trăng" của app.

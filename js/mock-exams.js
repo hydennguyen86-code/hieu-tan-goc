@@ -32,7 +32,8 @@
     'toan3-t5', 'tnxh3-t5', 'toan7-t5', 'khtn7-t5', 'toan3-hk2', 'toan7-hk2', 'khtn7-hk2', 'tnxh3-hk2', 'toan3-ghk2', 'tnxh3-ghk2', 'toan7-ghk2', 'khtn7-ghk2', 'toan8-hk2',
     'toan8-t1', 'toan8-t2', 'toan8-t3', 'toan8-t4', 'toan8-t5', 'toan8-ghk2', 'khtn8-ghk2', 'khtn8-hk2',
     'khtn8-t1', 'khtn8-t2', 'khtn8-t3', 'khtn8-t4', 'khtn8-t5', 'toan9-ghk2', 'toan9-hk2', 'toan6-ghk2', 'toan6-hk2', 'khtn6-ghk2', 'khtn6-hk2', 'khtn9-ghk2', 'khtn9-hk2',
-    'toan6-t1', 'toan6-t2', 'toan6-t3', 'toan6-t4', 'toan6-t5', 'toan9-t1', 'toan9-t2', 'toan9-t3', 'toan9-t4', 'toan9-t5'];
+    'toan6-t1', 'toan6-t2', 'toan6-t3', 'toan6-t4', 'toan6-t5', 'toan9-t1', 'toan9-t2', 'toan9-t3', 'toan9-t4', 'toan9-t5',
+    'khtn6-t1', 'khtn6-t2', 'khtn6-t3', 'khtn6-t4', 'khtn6-t5', 'khtn9-t1', 'khtn9-t2', 'khtn9-t3', 'khtn9-t4', 'khtn9-t5'];
 
   /* Lịch chia chương theo tháng: theo thứ tự SGK Kết nối tri thức, gần đều số bài mỗi tháng (tháng 1 nhẹ hơn vì học kỳ 2
    * thường bắt đầu giữa tháng 1). Trường dạy nhanh hoặc chậm hơn thì sửa ở đây và ở docs/THI-THU-HK2.md. */
@@ -92,6 +93,20 @@
       B('Chương VIII · Xác suất của biến cố trong một số mô hình xác suất đơn giản (Bài 25–26); Chương IX · Góc nội tiếp (Bài 27)', 'Chapter VIII · Probability in simple models (Lessons 25–26); Chapter IX · Inscribed angles (Lesson 27)'),
       B('Chương IX · Đường tròn ngoại tiếp và đường tròn nội tiếp, tứ giác nội tiếp, đa giác đều (Bài 28–30)', 'Chapter IX · Circumcircles and incircles, cyclic quadrilaterals, regular polygons (Lessons 28–30)'),
       B('Chương X · Hình trụ, hình nón, hình cầu (Bài 31–32) và ôn học kỳ 2 (Chương VI–IX)', 'Chapter X · Cylinders, cones and spheres (Lessons 31–32), and a review of semester 2 (Chapters VI–IX)')
+    ],
+    khtn6: [
+      B('Chương VII · Phân loại sinh vật, khoá lưỡng phân, vi khuẩn, làm sữa chua, virus (Bài 25–29)', 'Chapter VII · Classification, keys, bacteria, making yoghurt, viruses (Lessons 25–29)'),
+      B('Chương VII · Nguyên sinh vật, nấm, thực vật và thực hành quan sát (Bài 30–35)', 'Chapter VII · Protists, fungi, plants and practical observation (Lessons 30–35)'),
+      B('Chương VII · Động vật, đa dạng sinh học, tìm hiểu ngoài thiên nhiên (Bài 36–39); Chương VIII · Lực, biểu diễn lực, lò xo (Bài 40–42)', 'Chapter VII · Animals, biodiversity, exploring outdoors (Lessons 36–39); Chapter VIII · Forces, force arrows, springs (Lessons 40–42)'),
+      B('Chương VIII · Trọng lượng, ma sát, lực cản (Bài 43–45); Chương IX · Năng lượng, truyền và chuyển hoá năng lượng (Bài 46–49)', 'Chapter VIII · Weight, friction, drag (Lessons 43–45); Chapter IX · Energy, its transfer and changes (Lessons 46–49)'),
+      B('Chương IX · Năng lượng tái tạo, tiết kiệm năng lượng (Bài 50, 51); Chương X · Trái Đất và bầu trời (Bài 52–55); ôn Chương VII–IX', 'Chapter IX · Renewable energy, saving energy (Lessons 50, 51); Chapter X · The Earth and the sky (Lessons 52–55); review of Chapters VII–IX')
+    ],
+    khtn9: [
+      B('Chương V · Năng lượng với cuộc sống (Bài 16–17); Chương VII · Hydrocarbon và nguồn nhiên liệu (Bài 22–25)', 'Chapter V · Energy in our lives (Lessons 16–17); Chapter VII · Hydrocarbons and sources of fuel (Lessons 22–25)'),
+      B('Chương VIII · Ethylic alcohol và acetic acid (Bài 26–27); Chương IX · Lipid, carbohydrate, protein, polymer (Bài 28–32)', 'Chapter VIII · Ethylic alcohol and acetic acid (Lessons 26–27); Chapter IX · Lipids, carbohydrates, proteins, polymers (Lessons 28–32)'),
+      B('Chương X · Khai thác tài nguyên từ vỏ Trái Đất (Bài 33–35); Chương XI · DNA, gene, dịch mã, đột biến gene (Bài 38–41)', 'Chapter X · Using resources from the Earth’s crust (Lessons 33–35); Chapter XI · DNA, genes, translation, gene mutations (Lessons 38–41)'),
+      B('Chương XII · Di truyền nhiễm sắc thể (Bài 42–46): NST, nguyên phân, giảm phân, NST giới tính, di truyền liên kết, đột biến NST', 'Chapter XII · Chromosomes and heredity (Lessons 42–46): chromosomes, mitosis, meiosis, sex chromosomes, linkage, chromosome mutations'),
+      B('Chương XIII–XIV · Di truyền học với con người, tiến hoá (Bài 47–51); ôn Chương V, VII–XII', 'Chapters XIII–XIV · Genetics and people, evolution (Lessons 47–51); review of Chapters V, VII–XII')
     ]
   };
 
