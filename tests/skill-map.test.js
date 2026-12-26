@@ -9,7 +9,7 @@ const { load, ROOT, pathScripts } = require('./helpers');
 
 function setup() {
   const env = load({ lessons: true, exams: true, now: '2027-01-10T09:00:00' });
-  ['drills/toan7-skills.js', 'drills/toan-ky-nang-them.js', 'drills/vatly7-on-tap.js', 'drills/hoahoc7-on-tap.js', 'drills/toan3-bang-so-lieu.js', 'drills/toan7-on-tap.js', 'drills/tnxh3-hinh-1.js', 'drills/tnxh3-hinh-2.js', 'drills/tnxh3-hinh-3.js', 'drills/tnxh3-hinh-4.js', 'drills/tnxh3-on-tap.js', 'drills/sinh7-doi-song.js', 'drills/toan8-dai-so-1.js', 'drills/toan8-hinh-1.js', 'drills/toan8-dai-so.js', 'drills/toan8-hinh-xac-suat.js', 'drills/toan8-bai-moi.js', 'drills/hoa8-on-tap.js', 'drills/vatly8-on-tap.js', 'drills/sinh8-co-the.js', 'drills/sinh8-moi-truong.js', 'drills/toan1-on-tap.js', 'drills/toan2-on-tap.js', 'drills/tnxh1-on-tap.js', 'drills/tnxh2-on-tap.js', 'drills/toan4-on-tap.js', 'drills/toan5-on-tap.js', 'drills/khoahoc4-on-tap.js', 'drills/khoahoc5-on-tap.js', 'drills/sinh9-on-tap.js', 'drills/vatly9-on-tap.js', 'drills/hoa9-on-tap.js', 'drills/sinh6-on-tap.js', 'drills/vatly6-on-tap.js', 'drills/hoa6-on-tap.js', 'drills/toan6-hoc-ki-1.js', 'drills/toan6-hoc-ki-2.js', 'drills/toan9-hoc-ki-1.js', 'drills/toan9-hoc-ki-2.js', 'js/drills.js', 'drills/toan3-on-cuoi-nam.js', 'drills/toan3-hoc-ki-1.js', 'drills/toan7-dinh-li-do-day.js', ...pathScripts()].forEach(env.run);
+  ['drills/toan7-skills.js', 'drills/toan-ky-nang-them.js', 'drills/vatly7-on-tap.js', 'drills/hoahoc7-on-tap.js', 'drills/toan3-bang-so-lieu.js', 'drills/toan7-on-tap.js', 'drills/tnxh3-hinh-1.js', 'drills/tnxh3-hinh-2.js', 'drills/tnxh3-hinh-3.js', 'drills/tnxh3-hinh-4.js', 'drills/tnxh3-on-tap.js', 'drills/sinh7-doi-song.js', 'drills/toan8-dai-so-1.js', 'drills/toan8-hinh-1.js', 'drills/toan8-dai-so.js', 'drills/toan8-hinh-xac-suat.js', 'drills/toan8-bai-moi.js', 'drills/hoa8-on-tap.js', 'drills/vatly8-on-tap.js', 'drills/sinh8-co-the.js', 'drills/sinh8-moi-truong.js', 'drills/toan3-bo-sung.js', 'drills/toan7-bo-sung.js', 'drills/sinh7-bo-sung.js', 'drills/toan1-on-tap.js', 'drills/toan2-on-tap.js', 'drills/tnxh1-on-tap.js', 'drills/tnxh2-on-tap.js', 'drills/toan4-on-tap.js', 'drills/toan5-on-tap.js', 'drills/khoahoc4-on-tap.js', 'drills/khoahoc5-on-tap.js', 'drills/sinh9-on-tap.js', 'drills/vatly9-on-tap.js', 'drills/hoa9-on-tap.js', 'drills/sinh6-on-tap.js', 'drills/vatly6-on-tap.js', 'drills/hoa6-on-tap.js', 'drills/toan6-hoc-ki-1.js', 'drills/toan6-hoc-ki-2.js', 'drills/toan9-hoc-ki-1.js', 'drills/toan9-hoc-ki-2.js', 'js/drills.js', 'drills/toan3-on-cuoi-nam.js', 'drills/toan3-hoc-ki-1.js', 'drills/toan7-dinh-li-do-day.js', ...pathScripts()].forEach(env.run);
   return env;
 }
 
@@ -93,6 +93,23 @@ test('science placement, practice and review stay separated from each other and 
   assert.equal(T.placement(p, 'hoahoc7').course, 'hoahoc7');
   assert.equal(T.placement(p, 'sinhhoc7').course, 'sinhhoc7');
   assert.equal(T.placement(p, 'vatly7').course, 'vatly7');
+});
+
+test('a practice session always books a re-check while a lesson question is left, even when unseen drill questions come first', () => {
+  const { KL } = setup();
+  const T = KL.today, at = '2027-01-10T09:00:00';
+  let checked = 0;
+  T.SKILLS.forEach((s) => T.poolOf(s, {}).filter((x) => x.src === 'lesson').slice(0, 2).forEach((first) => {
+    const p = { grade: 7, lessons: {}, mistakes: [], cards: {} };
+    T.saveWhere(p, s.course, [{ skill: s.id, cluster: 'x', q: first.q, ok: false }], at);   // this question now goes to the back of the list
+    const used = T.chooseQuestions(p, s, T.practiceCount(s)).map((x) => x.q);
+    const left = T.poolOf(s, p).filter((x) => x.src !== 'drill' && !used.includes(x.q)).map((x) => x.q);
+    const f = T.afterSession(p, s.id, used, at);
+    if (!left.length) { assert.equal(f, null, s.id); return; }
+    assert.ok(f && left.includes(f.q), s.id + ' after ' + first.q);
+    checked++;
+  }));
+  assert.ok(checked > 500, String(checked));
 });
 
 test('the KHTN 7 skill coverage is generated from the current data', () => {
