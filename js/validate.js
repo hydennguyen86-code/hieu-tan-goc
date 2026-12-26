@@ -282,7 +282,7 @@
     if (!KL.manifest) return ['manifest not defined'];
     KL.nodeOrder.forEach(function (id) {
       var n = KL.nodes[id];
-      if (!/^[a-z]\d-[a-z0-9-]+$/.test(id)) errs.push(id + ': id must look like "c7-atom"');
+      if (!/^[a-z]\d{1,2}-[a-z0-9-]+$/.test(id)) errs.push(id + ': id must look like "c7-atom"');
       if (!KL.util.isBi(n.title)) errs.push(id + ': title must be bilingual');
       if (!KL.isGrade(n.grade)) errs.push(id + ': grade must be one of ' + KL.GRADES.join(', '));
       if (!KL.SUBJECTS[n.subject]) errs.push(id + ': unknown subject ' + n.subject);

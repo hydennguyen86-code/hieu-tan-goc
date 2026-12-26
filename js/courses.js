@@ -216,6 +216,17 @@
     { id: 'khtn9', grade: 9, subjects: ['physics', 'chemistry', 'biology'], examOnly: true, color: '#0d9488', soft: '#ccfbf1', icon: 'science', exam: 'science9',
       title: { vi: 'Ôn thi KHTN', en: 'Science exams' }, full: { vi: 'Ôn thi Khoa học tự nhiên 9', en: 'Grade 9 science exams' },
       chapters: [] },
+    { id: 'toan10', grade: 10, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
+      title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 10', en: 'Grade 10 maths' },
+      chapters: [
+        { title: { vi: 'Chương I · Mệnh đề và tập hợp', en: 'Chapter I · Propositions and sets' }, ids: ['m10-propositions', 'm10-sets'] },
+        { title: { vi: 'Chương II · Bất phương trình và hệ bất phương trình bậc nhất hai ẩn', en: 'Chapter II · Linear inequalities in two unknowns' }, ids: ['m10-linear-inequality', 'm10-inequality-system'] }
+      ] },
+    { id: 'vatly10', grade: 10, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
+      title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 10', en: 'Grade 10 physics' },
+      chapters: [
+        { title: { vi: 'Chương II · Động học', en: 'Chapter II · Kinematics' }, ids: ['p10-displacement-velocity'] }
+      ] },
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', exam: 'tnxh3',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
       chapters: [

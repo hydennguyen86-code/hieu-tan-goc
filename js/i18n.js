@@ -23,7 +23,7 @@
     learnerCancel:  { vi: 'Quay lại', en: 'Back' },
     learnerGrade:   { vi: 'Lớp đang học', en: 'Grade' },
     learnerChooseGrade: { vi: 'Chọn lớp', en: 'Choose a grade' },
-    learnerInvalid: { vi: 'Nhập tên từ 1 đến 24 ký tự và chọn lớp từ 1 đến 9.', en: 'Enter a name of 1–24 characters and select a grade from 1 to 9.' },
+    learnerInvalid: { vi: 'Nhập tên từ 1 đến 24 ký tự và chọn lớp từ 1 đến 10.', en: 'Enter a name of 1–24 characters and select a grade from 1 to 10.' },
     switchShort:    { vi: 'Đổi', en: 'Switch' },
     whoLearns:      { vi: 'Hôm nay ai học nào?', en: 'Who is learning today?' },
     grade:          { vi: 'Lớp {n}', en: 'Grade {n}' },

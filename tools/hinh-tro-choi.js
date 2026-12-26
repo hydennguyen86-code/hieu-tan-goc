@@ -49,7 +49,7 @@ function fields(line) {   // "vi: a | en: b | hình: c | nhóm: d | phản hồi
 function parseContent(text) {
   const out = {};
   text.split(/^## /m).slice(1).forEach((chunk) => {
-    const id = chunk.split('\n')[0].trim(); if (!/^[a-z]\d-/.test(id)) return;
+    const id = chunk.split('\n')[0].trim(); if (!/^[a-z]\d{1,2}-/.test(id)) return;
     const L = out[id] = { hook: false, figs: [], prompts: {}, optPics: {}, cards: [], games: [], open: null };
     const secs = chunk.split(/^### /m).slice(1);
     secs.forEach((sec) => {
@@ -123,7 +123,7 @@ KL.nodeOrder.forEach((id) => {
 const PROTECTED = new Set();
 ['js', 'exams', 'drills'].forEach((dir) => fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.js')).forEach((f) => {
   const src = fs.readFileSync(path.join(ROOT, dir, f), 'utf8');
-  for (const m of src.matchAll(/(?:borrow\(|\[)'([a-z]\d-[a-z0-9-]+)', *'([a-z0-9-]+)'/g)) PROTECTED.add(m[1] + '/' + m[2]);
+  for (const m of src.matchAll(/(?:borrow\(|\[)'([a-z]\d{1,2}-[a-z0-9-]+)', *'([a-z0-9-]+)'/g)) PROTECTED.add(m[1] + '/' + m[2]);
 }));
 /* Items held back after review (a lesson test found a real problem): tools/hinh-tro-choi-bo/*.txt, one per line
  * "<bài> <hook|fig:<câu>|prompt:<câu>|opt:<câu>|card:<thẻ>|game:<trò>|open|openfig>  # lý do". */

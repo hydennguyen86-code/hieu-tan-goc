@@ -162,7 +162,7 @@
 
   function synthesisGradeFor(idOrGrade) {
     if (idOrGrade == null || idOrGrade === '' || idOrGrade === 'all') return null;
-    if (/^[1-9]$/.test(String(idOrGrade))) return String(idOrGrade);
+    if (/^([1-9]|10)$/.test(String(idOrGrade))) return String(idOrGrade);
     var idx = KL.synthesisIndexData || [];
     for (var i = 0; i < idx.length; i++) {
       if (idx[i] && idx[i].id === idOrGrade) return String(idx[i].grade);
