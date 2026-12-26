@@ -2,7 +2,7 @@
 'use strict';
 // [AD · B6] Generates lightweight metadata indexes:
 //   js/mock-exams-index.js  (all 35 exams in KL.mockExams.FILES)
-//   js/drills-index.js      (all 13 drills/*.js files and their course dependencies)
+//   js/drills-index.js      (all 21 drills/*.js files and their course dependencies)
 // So boot loads ~18 KB of metadata instead of 41 scripts (~2.0 MB).
 const fs = require('node:fs');
 const path = require('node:path');

@@ -1,4 +1,4 @@
-/* Đề ôn học kỳ 1 lớp 3 (Toán 3, TNXH 3), Toán 6, Toán 8, Toán 9, KHTN 6, KHTN 9: mở từ trang môn, làm đúng hết, nộp, có điểm và link "Xem lại bài";
+/* Đề ôn học kỳ 1 lớp 3 (Toán 3, TNXH 3), Toán 6, Toán 8, Toán 9, KHTN 6, KHTN 8, KHTN 9: mở từ trang môn, làm đúng hết, nộp, có điểm và link "Xem lại bài";
  * chữ trong hình ≥ 14 px trên điện thoại 390 px. */
 'use strict';
 const assert = require('node:assert/strict');
@@ -8,8 +8,8 @@ const L = require('./lib');
   const { page, browser, errors } = await L.open({ viewport: 'phone' });
   try {
     await L.pickProfile(page, 'p3');
-    const N = { math3: 20, tnxh3: 20, math6: 24, math8: 24, math9: 24, science6: 24, science9: 16 };   // science9: Vật lí only, Hoá and Sinh are optional
-    for (const [course, exam, grade] of [['toan3', 'math3', 3], ['tnxh3', 'tnxh3', 3], ['toan6', 'math6', 6], ['vatly6', 'science6', 6], ['toan8', 'math8', 8], ['toan9', 'math9', 9], ['vatly9', 'science9', 9]]) {
+    const N = { math3: 20, tnxh3: 20, math6: 24, math8: 24, math9: 24, science6: 24, science8: 20, science9: 16 };   // science8: Điện and Cơ thể người are optional; science9: Vật lí only, Hoá and Sinh are optional
+    for (const [course, exam, grade] of [['toan3', 'math3', 3], ['tnxh3', 'tnxh3', 3], ['toan6', 'math6', 6], ['vatly6', 'science6', 6], ['toan8', 'math8', 8], ['hoahoc8', 'science8', 8], ['toan9', 'math9', 9], ['vatly9', 'science9', 9]]) {
       if (grade !== await page.evaluate(() => KL.store.active().grade)) {   // grades 6, 8, 9 have no default learner: add one through the real form
         await page.goto(page.url().replace(/#.*$/, '') + '#/');
         await page.click('[data-act="new-learner"]');
