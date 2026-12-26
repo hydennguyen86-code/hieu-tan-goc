@@ -1,5 +1,5 @@
-/* Ôn tập kĩ năng Sinh học 9 (KHTN 9): 20 kĩ năng b9-*, mỗi kĩ năng 2 câu (-de1 thông hiểu, -de2 vận dụng), 40 câu, 4 bộ.
- * Câu, số liệu và hình tự soạn, chỉ dùng điều đã dạy trong 10 bài lessons/b9-*. Số liệu và phép lai tự đặt đều ghi “giả sử”.
+/* Ôn tập kĩ năng Sinh học 9 (KHTN 9): 24 kĩ năng b9-*, mỗi kĩ năng 2 câu (-de1 thông hiểu, -de2 vận dụng), 48 câu, 5 bộ.
+ * Câu, số liệu và hình tự soạn, chỉ dùng điều đã dạy trong 12 bài lessons/b9-*. Số liệu và phép lai tự đặt đều ghi “giả sử”.
  * Tệp THUẦN DỮ LIỆU, cùng khuôn với drills/sinh6-on-tap.js: mỗi bộ là một trang luyện (js/drills.js), mỗi kĩ năng một nhóm.
  * Trong q(): đáp án đúng viết đầu tiên, ba lựa chọn sai theo sau; `at` là vị trí hiện của đáp án đúng (0 = A … 3 = D).
  * Chú thích "lỗi" cạnh lựa chọn sai là nhầm lẫn mà lựa chọn đó bắt được.
@@ -274,6 +274,43 @@
     return fig(334, s + t2(212, 302, 'Triệu năm trước', 'Million years ago'), 'Bốn thanh thời gian, đơn vị triệu năm trước. Người vượn phương nam: 4,2 đến 2. Homo habilis: 2,4 đến 1,4. Homo erectus: 1,9 đến 0,1. Homo sapiens: 0,3 đến nay.',
       'Four time bars in millions of years ago. Australopithecus: 4.2 to 2. Homo habilis: 2.4 to 1.4. Homo erectus: 1.9 to 0.1. Homo sapiens: 0.3 to now.');
   })();
+
+  /* ---------- hình của bộ công nghệ di truyền và lịch sử sự sống ---------- */
+  /** Hai mảnh DNA có đầu lẻ quay vào nhau; mỗi ô một chữ. */
+  FIG.ends = (function () {
+    var cell = function (x, y, c, fill, end) { return box(x, y, 30, 34, fill, INK, 0, end ? ' data-end="' + end + '" data-base="' + c + '"' : '') + tx(x + 15, y + 24, c); };
+    var s = t2(100, 34, 'Mảnh plasmid', 'Plasmid piece') + t2(300, 34, 'Đoạn gene', 'Gene piece');
+    s += cell(22, 76, 'G', '#dbeafe'); 'CTTAA'.split('').forEach(function (c, i) { s += cell(22 + 30 * i, 116, c, '#dbeafe', i ? 'left' : ''); });
+    'CCGGG'.split('').forEach(function (c, i) { s += cell(228 + 30 * i, 76, c, '#fed7aa', i < 4 ? 'right' : ''); }); s += cell(348, 116, 'C', '#fed7aa');
+    return fig(168, s, 'Hai mảnh DNA có đầu lẻ quay vào nhau. Mảnh plasmid thò ra bốn chữ T, T, A, A ở mạch dưới. Đoạn gene thò ra bốn chữ C, C, G, G ở mạch trên.',
+      'Two DNA pieces with their sticky ends facing each other. The plasmid piece has T, T, A, A sticking out on the lower strand. The gene piece has C, C, G, G sticking out on the upper strand.');
+  })();
+  FIG.plates = fig(154, table([10, 76, 196, 390], [['Ống', 'Tube'], ['Plasmid', 'Plasmid'], ['Đĩa kháng sinh', 'Antibiotic plate']],
+    [['1', ['không có', 'none'], ['mọc kín', 'fully covered']], ['2', ['có', 'added'], ['mọc kín', 'fully covered']]]),
+    'Bảng hai ống vi khuẩn. Ống 1 không có plasmid, trên đĩa kháng sinh mọc kín. Ống 2 có plasmid, trên đĩa kháng sinh cũng mọc kín.',
+    'Table of two tubes of bacteria. Tube 1 has no plasmid and fully covers the antibiotic plate. Tube 2 has the plasmid and also fully covers the antibiotic plate.');
+  FIG.seeds = fig(154, table([10, 102, 252, 390], [['Giống', 'Seed'], ['Tiền hạt giống', 'Seed cost'], ['Số lần phun', 'Sprays']],
+    [[['Thường', 'Usual'], ['2 triệu', '2 million'], '5'], [['Mới', 'New'], ['5 triệu', '5 million'], '1']]),
+    'Bảng cho mỗi hecta. Giống thường: tiền hạt giống 2 triệu đồng, phun 5 lần. Giống mới: tiền hạt giống 5 triệu đồng, phun 1 lần.',
+    'Table per hectare. Usual seed: 2 million dong, 5 sprays. New seed: 5 million dong, 1 spray.');
+  /** Vách đá: các lớp từ trên xuống, [loại, tuổi triệu năm]; lớp tro ghi tuổi, lớp thường có vỏ ốc nếu mang nhãn. */
+  function cliff(layers, vi, en) {
+    var y = 12, s = '';
+    layers.forEach(function (l) {
+      var h = l[0] === 'ash' ? 34 : 50;
+      s += box(16, y, 368, h, l[0] === 'ash' ? '#cbd5e1' : l[2], LINE, 0, ' data-layer="' + l[0] + '" data-age="' + (l[1] || '') + '"');
+      if (l[0] === 'ash') s += sw(200, y + 24, 'tro núi lửa, ' + l[1] + ' triệu năm', 'ash, ' + l[1] + ' million years');
+      if (l[0] === 'shell') s += path('M170 ' + (y + 38) + ' a24 24 0 1 1 48 0 Z', '#fff7ed', '#9a3412', 2.5, ' data-shell="1"') + path('M182 ' + (y + 38) + ' a12 12 0 1 1 24 0', 'none', '#9a3412', 2.5) + ln(194, y + 38, 194, y + 26, '#9a3412', 2.5);
+      y += h;
+    });
+    return fig(y + 12, s, vi, en);
+  }
+  FIG.below = cliff([['rock', 0, '#fef3c7'], ['ash', 90], ['rock', 0, '#fde68a'], ['ash', 150], ['shell', 0, '#e7c9a0']],
+    'Vách đá chưa bị xáo trộn. Từ trên xuống: lớp đá, lớp tro 90 triệu năm, lớp đá, lớp tro 150 triệu năm, lớp đá có vỏ ốc hoá thạch.',
+    'An undisturbed cliff. From the top: rock, ash 90 million years old, rock, ash 150 million years old, rock with a fossil shell.');
+  FIG.flipped = cliff([['ash', 200], ['shell', 0, '#e7c9a0'], ['ash', 140]],
+    'Vách đá ba lớp. Từ trên xuống: lớp tro 200 triệu năm, lớp đá có vỏ ốc hoá thạch, lớp tro 140 triệu năm.',
+    'A cliff with three layers. From the top: ash 200 million years old, rock with a fossil shell, ash 140 million years old.');
 
   KL.sinh9OnTapDrills = [
     {
@@ -642,6 +679,81 @@
             o('Homo erectus hoặc Homo sapiens', 'Homo erectus or Homo sapiens', 'Con xem thanh của Homo sapiens bắt đầu từ lúc nào rồi so với 1,7.', 'See when the Homo sapiens bar starts and compare it with 1.7.'), // lỗi: tưởng loài ta có từ rất sớm
             o('Chỉ Homo erectus', 'Only Homo erectus', 'Các loài không nối đuôi nhau từng loài một. Con dóng từ 1,7 lên rồi xem hết mọi thanh.', 'The species did not follow one after another in a line. Go up from 1.7 and check every bar.')], // lỗi: mỗi lúc chỉ có một loài người
           'Nhánh người giống một cái cây nhiều cành. Có lúc vài loài cùng sống, nên chỉ biết tuổi hoá thạch thì chưa đủ để gọi tên loài.', 'The human branch is like a tree with many twigs. At times several species lived together, so the age of a fossil alone is not enough to name it.', FIG.people)
+      ]
+    },
+    {
+      id: 'sinh9-ot-cong-nghe-lich-su', title: { vi: 'Sinh học 9 · Chuyển gene và lịch sử sự sống', en: 'Biology 9 · Moving genes and the history of life' }, goal: GOAL,
+      levels: [
+        lv('b9-gt-how', 'Các bước chuyển gene', 'Steps for moving a gene'),
+        lv('b9-gt-judge', 'Cân nhắc lợi ích và rủi ro', 'Weighing benefits and risks'),
+        lv('b9-lh-order', 'Các mốc lớn của sự sống', 'Big events in the history of life'),
+        lv('b9-lh-evidence', 'Đọc bằng chứng trong đá', 'Reading evidence in rocks')
+      ],
+      questions: [
+        q('b9-gt-how-de1', 'explain', 'b9-gene-tech', 1,
+          'Hình là hai mảnh DNA do hai enzyme khác nhau cắt ra. Trộn chúng với enzyme nối thì đầu lẻ của gene có gắn được vào đầu lẻ của plasmid không?', 'The picture shows two DNA pieces cut by two different enzymes. If they are mixed with the joining enzyme, can the sticky end of the gene join the sticky end of the plasmid?',
+          [
+            o('Không, vì các chữ ở hai đầu lẻ không bắt cặp với nhau', 'No: the letters on the two sticky ends do not pair', 'T cần gặp A, C cần gặp G. Ở đây không cặp nào khớp.', 'T must meet A and C must meet G. Here no pair matches.'),
+            o('Không, vì DNA của hai loài khác nhau không gắn được với nhau', 'No: DNA from two different species can never be joined', 'DNA loài nào cũng viết bằng bốn chữ A, T, G, C. Con dò từng chữ ở hai đầu xem.', 'DNA of every species uses the letters A, T, G, C. Check the letters at the two ends one by one.'), // lỗi: khác loài thì không nối được
+            o('Có, vì hai đầu lẻ đều thò ra bốn chữ', 'Yes: both sticky ends have four letters', 'Dài bằng nhau thì chưa đủ. Con thử ghép từng chữ ở trên với chữ ở dưới.', 'Equal length is not enough. Try matching each upper letter with the lower one.'), // lỗi: chỉ xét độ dài
+            o('Có, vì enzyme nối gắn được mọi đầu lẻ', 'Yes: the joining enzyme can join any sticky ends', 'Enzyme nối chỉ gắn liền mạch sau khi hai đầu lẻ đã khớp. Con xem các chữ có khớp không.', 'The joining enzyme only seals ends that already fit. Check whether the letters fit.')], // lỗi: enzyme nối làm được mọi việc
+          'Vì vậy người ta thường cắt plasmid và gene bằng cùng một enzyme, để đầu lẻ của chúng khớp nhau.', 'That is why the plasmid and the gene are usually cut with the same enzyme, so that their sticky ends fit.', FIG.ends),
+        q('b9-gt-how-de2', 'find-error', 'b9-gene-tech', 3,
+          'Plasmid trong thí nghiệm mang gene kháng kháng sinh. Bảng ghi kết quả khi trải hai ống vi khuẩn lên đĩa có kháng sinh (giả sử). Nhận xét nào hợp lí nhất?', 'The plasmid in this experiment carries an antibiotic resistance gene. The table shows what grew when two tubes of bacteria were spread on plates with the antibiotic (made-up data). Which comment makes the most sense?',
+          [
+            o('Kháng sinh trên đĩa không diệt được vi khuẩn này, phải xem lại', 'The antibiotic does not kill these bacteria, so check it', 'Ống 1 không có plasmid mà vẫn mọc kín, nên đĩa này không chọn lọc được gì.', 'Tube 1 has no plasmid but still covers the plate, so this plate selects nothing.'),
+            o('Mọi vi khuẩn ở ống 2 đều đã nhận được plasmid', 'Every bacterium in tube 2 has taken in the plasmid', 'Con so với ống 1. Không có plasmid thì chúng có mọc được không?', 'Compare with tube 1. Could they grow without the plasmid?'), // lỗi: bỏ qua ống đối chứng
+            o('Gene cần chuyển đã nằm đúng chỗ trong plasmid', 'The wanted gene is now in its place in the plasmid', 'Đĩa kháng sinh có cho biết plasmid đã nhận gene hay chưa? Con xem thêm ống 1.', 'Can an antibiotic plate tell whether the plasmid got the gene? Look at tube 1 too.'), // lỗi: mọc được là có gene
+            o('Ống 1 cũng có plasmid, vì vi khuẩn tự tạo ra nó khi gặp thuốc', 'Tube 1 has the plasmid too: bacteria make it when they meet the drug', 'Plasmid này do người ta đưa vào. Gặp thuốc thì vi khuẩn có tự viết ra gene mới theo ý mình không?', 'People added this plasmid. Can bacteria write a new gene on purpose when they meet a drug?')], // lỗi: môi trường tạo ra gene cần thiết
+          'Ống không có plasmid là ống đối chứng. Nó phải chết trên đĩa kháng sinh thì khuẩn lạc ở ống kia mới có ý nghĩa.', 'The tube without the plasmid is the control. It must die on the antibiotic plate before colonies from the other tube mean anything.', FIG.plates),
+        q('b9-gt-judge-de1', 'real-world', 'b9-gene-tech', 0,
+          'Giả sử một trại muốn nuôi cá biến đổi gene lớn nhanh trong lồng trên sông. Câu hỏi nào giúp xét nguy cơ gene mới lan ra ngoài?', 'Suppose a farm wants to raise fast-growing genetically modified fish in cages on a river. Which question helps judge the risk of the new gene spreading?',
+          [
+            o('Cá sổng ra có sinh sản được với cá ngoài sông không?', 'Could escaped fish breed with fish in the river?', 'Gene mới đi theo con cháu, nên phải biết cá sổng ra có lai được không.', 'The new gene travels through offspring, so we must know whether escaped fish can breed.'),
+            o('Cá trong lồng lớn nhanh gấp mấy lần cá thường?', 'How many times faster do the caged fish grow?', 'Câu này hỏi về lợi ích. Gene muốn ra ngoài thì phải đi theo con đường nào?', 'This asks about a benefit. By what route could the gene get out?'), // lỗi: lẫn lợi ích với rủi ro
+            o('Người đi chợ có thích ăn loại cá mới này không?', 'Do shoppers at the market like eating this new fish?', 'Biết điều này thì tính được chuyện bán cá. Còn ngoài sông thì sao?', 'This helps with selling the fish. What about the river?'), // lỗi: lấy sở thích làm bằng chứng an toàn
+            o('Người ăn cá này có bị đổi gene theo cá không?', 'Will people who eat this fish have their genes changed?', 'Ruột cắt nhỏ DNA của mọi món ăn. Con nghĩ tới các sinh vật sống ngoài sông.', 'The gut cuts up the DNA of all food. Think about the living things in the river.')], // lỗi: ăn vào thì gene mình đổi theo
+          'Nếu cá sổng ra lai được, người ta phải tính cách nuôi kín hơn hoặc nuôi cá không sinh sản được, rồi theo dõi.', 'If escaped fish can breed, the farm must plan closed tanks or fish that cannot reproduce, and keep watch.'),
+        q('b9-gt-judge-de2', 'real-world', 'b9-gene-tech', 2,
+          'Bảng so hai giống ngô trên mỗi hecta, giống mới là ngô biến đổi gene kháng sâu. Giả sử mỗi lần phun thuốc tốn 600 nghìn đồng và hai giống thu hoạch như nhau. Kết luận nào đúng với số liệu?', 'The table compares two kinds of maize per hectare; the new one is genetically modified to resist insects. Suppose each spray costs 600 thousand dong and both give the same harvest. Which conclusion fits the data?',
+          [
+            o('Giống mới tốn tiền hơn, nhưng bớt được bốn lần phun', 'The new seed costs more but saves four sprays', 'Tiền tính cả hạt giống lẫn thuốc: 5 triệu so với 5 triệu 600 nghìn.', 'Counting seed and spray: 5 million against 5 million 600 thousand.'),
+            o('Giống mới có lợi cả về tiền lẫn về số lần phun', 'The new seed is better on both money and sprays', 'Con cộng tiền hạt giống với tiền phun của từng giống rồi so lại nhé.', 'Add the seed cost and the spray cost for each kind, then compare.'), // lỗi: không cộng tiền hạt giống
+            o('Giống mới không có lợi gì, vì hạt giống đắt hơn', 'The new seed has no benefit because it costs more', 'Tiền chỉ là một mặt. Con xem cột số lần phun thay đổi thế nào.', 'Money is only one side. See how the number of sprays changes.'), // lỗi: chỉ xét một mặt
+            o('Ngô của giống mới ăn an toàn hơn, vì ít phải phun hơn', 'The new maize is safer to eat because it is sprayed less', 'Bảng có số đo nào về độ an toàn khi ăn không? Điều đó phải kiểm tra riêng.', 'Does the table measure food safety at all? That must be tested separately.')], // lỗi: kết luận quá số liệu
+          'Một công nghệ có thể lợi mặt này mà thiệt mặt kia. Bảng này cũng chưa nói gì về độ an toàn khi ăn hay chuyện gene lan sang ruộng bên.', 'A technology can help in one way and cost in another. This table also says nothing about food safety or the gene spreading to nearby fields.', FIG.seeds),
+        q('b9-lh-order-de1', 'explain', 'b9-life-history', 3,
+          'Cặp nào dưới đây xếp đúng, việc xảy ra trước viết trước?', 'Which pair is in the right order, with the earlier event first?',
+          [
+            o('Oxygen tích lại trong không khí → động vật lớn ở biển', 'Oxygen builds up in the air → large animals in the sea', 'Thân to mà hoạt bát thì cần nhiều oxygen, nên oxygen phải có trước.', 'A big active body needs a lot of oxygen, so the oxygen had to come first.'),
+            o('Cây nhỏ mọc trên cạn → động vật lớn đầu tiên ở biển', 'Small plants on land → the first large animals in the sea', 'Con so hai mốc: khoảng 470 triệu năm và khoảng 575 triệu năm trước. Mốc nào xa hơn?', 'Compare the times: about 470 million and about 575 million years ago. Which is further back?'), // lỗi: tưởng cạn có trước biển
+            o('Khủng long lớn biến mất → cây nhỏ mọc trên cạn', 'Large dinosaurs die out → small plants grow on land', 'Khủng long cổ dài ăn gì để sống? Con xếp lại hai việc này.', 'What did long-necked dinosaurs eat? Put these two in order again.'), // lỗi: coi cây cối là chuyện gần đây
+            o('Tế bào có nhân → vi khuẩn đầu tiên', 'Cells with a nucleus → the first bacteria', 'Tế bào nào đơn giản hơn? Con nhớ lại các gò đá do vi sinh vật tạo nên.', 'Which kind of cell is simpler? Think of the rock mounds built by microbes.')], // lỗi: tế bào phức tạp có trước
+          'Vi khuẩn quang hợp thải ra oxygen suốt một thời gian rất dài. Mãi về sau mới có động vật lớn.', 'Photosynthetic bacteria gave off oxygen for a very long time. Large animals came much later.'),
+        q('b9-lh-order-de2', 'compute', 'b9-life-history', 0,
+          'Một cuốn sách 450 trang kể 4,5 tỉ năm của Trái Đất, trang cuối là hôm nay, trang nào cũng dài bằng nhau về thời gian. Không tính nhánh chim, khủng long sống từ khoảng 230 đến 66 triệu năm trước. Phần có khủng long dài khoảng bao nhiêu trang?', 'A 450-page book tells the 4.5 billion years of the Earth. The last page is today and every page covers the same length of time. Not counting birds, dinosaurs lived from about 230 to 66 million years ago. About how many pages have dinosaurs?',
+          [
+            o('16 trang', '16 pages', 'Mỗi trang là 10 triệu năm, khủng long sống 164 triệu năm.', 'Each page is 10 million years, and dinosaurs lived for 164 million years.'),
+            o('23 trang', '23 pages', 'Số này tính từ lúc khủng long xuất hiện đến tận hôm nay. Con bớt phần sau khi chúng biến mất.', 'This runs from the first dinosaurs right up to today. Take off the part after they died out.'), // lỗi: tính tới hôm nay
+            o('7 trang', '7 pages', 'Đây là phần từ lúc khủng long biến mất đến hôm nay. Đề hỏi phần chúng còn sống.', 'This is the part from their end until today. The question asks about when they were alive.'), // lỗi: lấy phần sau khi mất
+            o('30 trang', '30 pages', 'Hai mốc đều tính lùi từ hôm nay. Muốn tìm khoảng ở giữa thì cộng hay trừ?', 'Both times count back from today. To find the gap between them, do you add or subtract?')], // lỗi: cộng hai mốc
+          '4 500 triệu năm chia cho 450 trang là 10 triệu năm mỗi trang. 230 − 66 = 164 triệu năm, tức khoảng 16 trang. Loài người chỉ nằm ở dòng cuối của trang cuối.', '4 500 million years over 450 pages is 10 million years a page. 230 − 66 = 164 million years, about 16 pages. Humans appear only in the last line of the last page.'),
+        q('b9-lh-evidence-de1', 'explain', 'b9-life-history', 2,
+          'Vách đá trong hình chưa bị xáo trộn. Biết tuổi hai lớp tro, con nói được gì về tuổi của vỏ ốc hoá thạch?', 'The cliff in the picture has not been disturbed. Knowing the ages of the two ash layers, what can you say about the age of the fossil shell?',
+          [
+            o('Cổ hơn 150 triệu năm, chưa rõ hơn bao nhiêu', 'Over 150 million years old, not known how much', 'Vỏ ốc nằm dưới lớp tro cổ nhất, mà bên dưới nó chưa có lớp nào đo được tuổi.', 'The shell lies under the oldest ash, and nothing below it has been dated.'),
+            o('Trong khoảng từ 90 đến 150 triệu năm', 'Somewhere between 90 and 150 million years old', 'Muốn vậy thì vỏ ốc phải nằm kẹp giữa hai lớp tro. Con tìm lại chỗ của nó.', 'For that the shell must lie between the two ash layers. Find its place again.'), // lỗi: luôn lấy giữa hai số đã cho
+            o('Đúng 150 triệu năm, bằng tuổi lớp tro ngay trên nó', 'Exactly 150 million years, the same as the ash just above', 'Lớp nằm ngay trên thì lắng xuống sau. Vậy hai lớp có cùng tuổi không?', 'The layer just above settled later. So are the two the same age?'), // lỗi: lấy tuổi lớp gần nhất
+            o('Trẻ hơn 90 triệu năm', 'Younger than 90 million years', 'Trong đá chưa bị xáo trộn, càng xuống sâu thì đá càng thế nào?', 'In undisturbed rock, what happens to the age as you go deeper?')], // lỗi: hiểu ngược thứ tự lớp
+          'Một lớp tro chỉ cho một phía giới hạn. Muốn biết vỏ ốc cổ nhất là bao nhiêu, phải tìm thêm một lớp đo được tuổi ở bên dưới.', 'One ash layer gives a limit on one side only. To know the greatest age the shell could have, a dated layer below it is needed.', FIG.below),
+        q('b9-lh-evidence-de2', 'what-if', 'b9-life-history', 1,
+          'Ở một vách đá khác, người ta đo kĩ nhiều lần và lần nào tuổi hai lớp tro cũng ra như hình. Cách giải thích nào hợp lí nhất?', 'At another cliff, the two ash layers were carefully dated many times, and the ages always came out as in the picture. Which explanation makes the most sense?',
+          [
+            o('Các lớp đã bị lật ngược, vỏ ốc có tuổi từ 140 đến 200 triệu năm', 'The layers were turned over; the shell is 140 to 200 million years old', 'Lớp cổ hơn lại nằm trên, nên đá đã bị xáo trộn. Vỏ ốc vẫn kẹp giữa hai lớp tro.', 'The older layer is on top, so the rock was disturbed. The shell is still between the two ash layers.'),
+            o('Phép đo sai, vì lớp nằm trên lúc nào cũng phải trẻ hơn', 'The dating is wrong, because the upper layer is always younger', 'Quy tắc ấy chỉ đúng khi đá chưa bị xáo trộn. Ở đây đã đo kĩ nhiều lần rồi.', 'That rule holds only for undisturbed rock. Here the dating was carefully repeated.'), // lỗi: áp quy tắc mà quên điều kiện
+            o('Vỏ ốc trẻ hơn 140 triệu năm, vì nằm trên lớp tro ấy', 'The shell is under 140 million years old, as it lies above that ash', 'Nếu cứ nằm trên là trẻ hơn thì lớp tro trên cùng phải trẻ nhất. Con đọc lại tuổi của nó.', 'If higher always meant younger, the top ash would be the youngest. Read its age again.'), // lỗi: áp quy tắc lớp trên trẻ hơn
+            o('Tuổi các lớp đá không cho biết gì về tuổi của vỏ ốc', 'The ages of the layers tell us nothing about the age of the shell', 'Vỏ ốc được vùi vào giữa hai lần tro rơi xuống. Điều đó có giới hạn tuổi của nó không?', 'The shell was buried between two falls of ash. Does that limit its age?')], // lỗi: bỏ hết bằng chứng khi gặp điều lạ
+          'Đá có thể bị uốn và lật khi vỏ Trái Đất chuyển động. Vì vậy các nhà khoa học xem cả hình dạng các lớp, không chỉ xem lớp nào ở trên.', 'Rock can be bent and turned over when the crust moves. So scientists study the shape of the layers, not only which one is on top.', FIG.flipped)
       ]
     }
   ];

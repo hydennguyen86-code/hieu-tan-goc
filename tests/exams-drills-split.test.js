@@ -18,9 +18,9 @@ test('B6: js/mock-exams-index.js matches all 70 exams/*.js without drift', () =>
   assert.deepEqual(JSON.parse(JSON.stringify(captured)), JSON.parse(JSON.stringify(expected)), 'mock-exams-index.js drifted');
 });
 
-test('B6: js/drills-index.js matches all 39 drills/*.js (156 sets) without drift', () => {
+test('B6: js/drills-index.js matches all 39 drills/*.js (157 sets) without drift', () => {
   const expected = buildDrillMeta();
-  assert.equal(expected.sets.length, 156);
+  assert.equal(expected.sets.length, 157);
   let capturedSets = null, capturedFiles = null;
   const box = { window: { KL: { drills: { registerMeta(s, cf) { capturedSets = s; capturedFiles = cf; } } } } };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/drills-index.js'), 'utf8'), box);
