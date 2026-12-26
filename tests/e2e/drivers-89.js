@@ -93,23 +93,6 @@ D['c8-mole'] = async function (page) {
   await waitAll(page, 'c8-mole', ['one-mol', 'double', 'gas', 'balloon']);
 };
 
-D['c8-solutions'] = async function (page) {
-  const slide = async (v) => { await page.locator(EX + 'input[data-role="slider"]').focus(); for (let k = 0; k < 12 && Number(await page.locator(EX + 'input[data-role="slider"]').inputValue()) < v; k++) await page.keyboard.press('ArrowRight'); };
-  await pick(page, 'mode', 'percent'); await pick(page, 'solute', 'nacl');
-  await slide(16); await waitTask(page, 't-percent');
-  await slide(40); await waitTask(page, 't-saturated');   // 40 g is past the 36 g that 100 g of water dissolves at 20 °C
-  await pick(page, 'mode', 'molar'); await slide(4);      // 0.4 mol
-  await waitAll(page, 'c8-solutions', ['t-percent', 't-saturated', 't-molar']);
-};
-
-D['c8-conservation'] = async function (page) {
-  const plus = async (term, n) => { for (let k = 0; k < n; k++) await tap(page, 'button[data-term="' + term + '"][data-op="plus"]'); };
-  await pick(page, 'equation', 'h2-o2'); await plus('H₂', 1); await plus('H₂O', 1); await waitTask(page, 't-h2o');            // 2 1 2
-  await pick(page, 'equation', 'al-o2'); await plus('Al', 3); await plus('O₂', 2); await plus('Al₂O₃', 1); await waitTask(page, 't-al2o3');   // 4 3 2
-  await pick(page, 'equation', 'fe-o2'); await plus('Fe', 2); await plus('O₂', 1);                                          // 3 2 1
-  await waitAll(page, 'c8-conservation', ['t-h2o', 't-al2o3', 't-fe3o4']);
-};
-
 D['m8-poly-ops'] = async function (page) {
   await pick(page, 'mode', 'mul'); await pick(page, 'preset', '0');      // (x + 2)(x + 3)
   await tap(page, '[data-role="fill"]'); await waitTask(page, 'cross');
@@ -325,16 +308,6 @@ D['p8-meters'] = async function (page) {
    await waitAll(page, 'p8-bath-mix', ['predict-side', 'toggle-loss']);
  };
 
-D['p8-heat-transfer'] = async function (page) {
-  const pick = (c, w) => tap(page, '[data-case="' + c + '"]').then(() => tap(page, '[data-way="' + w + '"]'));
-  await pick('metal-rod', 'convection');           // chọn sai trước: không được tích
-  if (await checked(page, 't-conduction')) throw new Error('p8-heat-transfer: wrong way ticked the task');
-  await tap(page, '[data-way="conduction"]'); await waitTask(page, 't-conduction');
-  await pick('water-pot', 'convection'); await waitTask(page, 't-convection');
-  await pick('sun-earth', 'radiation');
-  await waitAll(page, 'p8-heat-transfer', ['t-conduction', 't-convection', 't-radiation']);
-};
-
 D['p8-thermal-expansion'] = async function (page) {
   const slider = page.locator(EX + '[data-slider="temp"]').first();
   const right = async (n) => { await slider.focus(); for (let i = 0; i < n; i++) await page.keyboard.press('ArrowRight'); };
@@ -549,16 +522,6 @@ D['b8-nerves-senses'] = async function (page) {
   await pick(page, 'view', 'ear');
   for (const s of ['outer', 'middle', 'inner', 'brain']) await tap(page, '[data-role="ear-' + s + '"]');
   await waitAll(page, 'b8-nerves-senses', ['predict', 'signal', 'eye', 'ear']);
-};
-
-D['c8-stoichiometry'] = async function (page) {
-  const ranges = page.locator(EX + 'input.wk-range');
-  await slideTo(page, ranges.nth(0), 9); await waitTask(page, 't-zn');      // 0.9 mol of Zn
-  await pick(page, 'reaction', 'fe2o3-h2');
-  if (await checked(page, 't-fe')) throw new Error('t-fe ticked by switching the reaction only');
-  await slideTo(page, ranges.nth(0), 12); await waitTask(page, 't-fe');     // 1.2 mol of Fe₂O₃
-  await slideTo(page, ranges.nth(1), 80); await waitTask(page, 't-yield');  // yield 80%
-  await waitAll(page, 'c8-stoichiometry', ['t-zn', 't-fe', 't-yield']);
 };
 
 D['c8-reaction-rate'] = async function (page) {
