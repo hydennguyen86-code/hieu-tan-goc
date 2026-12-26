@@ -1,7 +1,13 @@
 /* Lesson: b8-body-overview — Khái quát về cơ thể người (KHTN 8 KNTT · Bài 30). */
 /* Nguồn y khoa (đọc 24/12/2026; chỉ lấy ý, lời tự viết):
  *   tiêu chảy làm mất nước, mất nước nặng thì tim đập nhanh: https://medlineplus.gov/ency/article/000982.htm
- *   gắng sức mạnh làm giảm máu tới ruột (tóm tắt trên PubMed, PMID 24791919): https://doi.org/10.1007/s40279-014-0153-2 */
+ *   gắng sức mạnh làm giảm máu tới ruột (tóm tắt trên PubMed, PMID 24791919): https://doi.org/10.1007/s40279-014-0153-2
+ * Bản 3 (đọc 26/12/2026; chỉ lấy ý, lời và hình tự làm):
+ *   tiếng động to bất ngờ: mắt chớp, cơ co, rồi nhịp tim tăng (Holand và cs. 1999, PubMed PMID 10703886): https://doi.org/10.1097/00004872-199917121-00018
+ *   phản xạ giật mình do thân não điều khiển: https://en.wikipedia.org/wiki/Startle_response
+ *   OpenStax, Anatomy and Physiology 2e (openstax.org/books/anatomy-and-physiology-2e/pages/…): hai khoang, cơ hoành, não trong hộp sọ 1-6;
+ *     tuỷ đỏ 6-1; hormone tăng trưởng và calcium 6-6; cơ hít vào 22-3; răng, tiêu hoá 23-1; nước bọt khi ngửi thức ăn 23-3; xương sườn che phần trên thận 25-3
+ *   MedlinePlus: tiếng ruột /ency/article/003137.htm, ngạt mũi /ency/article/003049.htm, vết bầm /bruises.html, trẹo khớp /ency/article/000041.htm, tuyến giáp /thyroiddiseases.html */
 (function (root) {
   'use strict';
   var T = root.KL.svg.t, card = root.KL.svg.card, arrow = root.KL.svg.arrow;
@@ -23,43 +29,67 @@
   function stomach() { return pa('M14,-18C22,-14 26,-12 38,-12C56,-8 52,24 30,28C16,30 4,24 0,16C10,16 20,12 18,2Z', '#fecaca', RED, 2.5, 'class="stomach"'); }
   function muscle() { return pa('M-16,-34C-26,-10 -14,8 -12,34H8C12,10 22,-8 14,-34Z', '#ef4444', '#991b1b', 2.5, 'class="muscle"') + pa('M-8,-26Q-12,0 -6,28M4,-28Q6,0 2,28', 'none', '#fecaca', 2.5); }
 
-  /* Hook: a runner and three things that change; why they change together is only asked */
-  function runner() { return ci(16, -78, 15, '#fcd9b6', '#9a3412', 2.5) + pa('M1,-84C0,-100 26,-104 31,-86C22,-90 10,-90 1,-84Z', '#1f2937') + pa('M12,-60L0,-14', 'none', '#2563eb', 24) + pa('M12,-54L34,-36L50,-50M8,-54L-18,-42L-28,-20', 'none', '#fcd9b6', 9) + pa('M2,-8L26,14L16,44M-2,-8L-20,20L-48,18', 'none', '#1e3a8a', 12) + pa('M16,46H30M-50,18L-56,6', 'none', '#dc2626', 8); }
-  var picHook = card(ln([20, 172], [180, 172], '#94a3b8', 4) + at(98, 124, 1, runner()) +
-    at(252, 48, 0.95, heart()) + lab(288, 52, 'Tim đập', 'Heart', RED, 'start') + at(250, 124, 0.5, lungs()) + lab(288, 120, 'Phổi thở', 'Lungs', ROSE, 'start') +
-    pa('M242,176C232,192 232,204 242,204C252,204 252,192 242,176Z', '#7dd3fc', BLUE, 2) + pa('M264,184C256,196 256,206 264,206C272,206 272,196 264,184Z', '#7dd3fc', BLUE, 2) + lab(288, 190, 'Mồ hôi', 'Sweat', BLUE, 'start'), 232);
+  function drop(x, y, k) { return at(x, y, k, pa('M0,-20C-12,-2 -14,14 0,14C14,14 12,-2 0,-20Z', '#7dd3fc', BLUE, 2.5)); }
+  function gland() { return pa('M-4,-12C-22,-26 -34,0 -20,16C-12,22 -8,8 0,6C8,8 12,22 20,16C34,0 22,-26 4,-12Z', '#ddd6fe', PURPLE, 2.5, 'class="gland"'); }
+  function kidneys() { return pa('M-50,38C-64,34 -66,76 -50,72C-43,69 -49,61 -49,55C-49,49 -43,41 -50,38Z', '#b45309', '#7c2d12', 2.5, 'class="kidney"') + pa('M50,32C64,28 66,70 50,66C43,63 49,55 49,49C49,43 43,35 50,32Z', '#b45309', '#7c2d12', 2.5, 'class="kidney"'); }
+
+  /* Hook: a quiet reader and a sudden bang behind; who tells the shoulders, eyes and heart is only asked */
+  var SKIN = '#fcd9b6', EDGE = '#9a3412';
+  var picHook = card(ln([24, 212], [376, 212], '#94a3b8', 4) +
+    pa('M92,30L104,56L132,44L122,72L150,84L122,96L130,124L104,112L90,138L78,112L50,122L60,96L32,84L60,72L52,44L78,56Z', '#fde047', '#ca8a04', 3) + lab(92, 160, 'Rầm!', 'Bang!', RED) +
+    /* chair, then the child facing right with a book */
+    pa('M222,96V210M222,164H286V210', 'none', '#92400e', 7) + ci(262, 62, 19, SKIN, EDGE, 2.5) + pa('M243,60C240,34 280,30 281,54C268,50 254,50 243,60Z', '#1f2937') + ci(273, 62, 2.5, DARK) +
+    pa('M256,94L252,146', 'none', '#2563eb', 28) + pa('M254,152L300,156L302,204', 'none', '#1e3a8a', 16) + pa('M302,206H318', 'none', '#dc2626', 9) + pa('M258,98L284,124L312,112', 'none', SKIN, 9) +
+    pa('M304,100L324,92L330,120L310,128Z', '#fff', INK, 2.5) + pa('M324,92L342,96L348,122L330,120Z', '#fff', INK, 2.5), 236);
+
+  /* The five outer parts */
+  var picParts = card(at(200, 14, 0.58, [['M-84,132L-100,214L-96,280', 18], ['M84,132L100,214L96,280', 18], ['M-34,338V440L-42,452', 44], ['M34,338V440L42,452', 44]].map(function (l) { return pa(l[0], 'none', EDGE, l[1] + 4) + pa(l[0], 'none', '#ffedd5', l[1]); }).join('') +
+      '<ellipse cx="0" cy="42" rx="40" ry="38" fill="#ffedd5" stroke="#9a3412" stroke-width="2.5"/>' + pa('M-22,76V88C-60,92 -78,102 -80,128L-74,250C-72,300 -60,340 -58,352H58C60,340 72,300 74,250L80,128C78,102 60,92 22,88V76', '#ffedd5', EDGE, 2.5) + pa('M-66,296H66L60,352V392H10V362H-10V392H-60V352Z', '#93c5fd', '#1e3a8a', 2.5) + ci(-14, 38, 4, INK) + ci(14, 38, 4, INK) + pa('M-12,56Q0,66 12,56', 'none', INK, 3)) +
+    ln([220, 38], [280, 38], INK, 2) + lab(290, 44, 'Đầu', 'Head', INK, 'start') + ln([190, 62], [120, 70], INK, 2) + lab(110, 74, 'Cổ', 'Neck', INK, 'end') +
+    ln([230, 130], [290, 122], INK, 2) + lab(300, 128, 'Thân', 'Trunk', INK, 'start') + ln([142, 150], [112, 158], INK, 2) + lab(102, 164, 'Tay', 'Arm', INK, 'end') + ln([224, 252], [280, 236], INK, 2) + lab(290, 240, 'Chân', 'Leg', INK, 'start'), 296);
 
   /* A slice through an arm: only the outermost and innermost parts are named (b8bo-p4 asks for the order) */
   var picArm = card(ci(120, 124, 96, '#fcd9b6', '#9a3412', 5) + ci(120, 124, 84, '#fde68a', '#eab308', 2) + ci(120, 124, 66, '#ef4444', '#991b1b', 2) +
     pa('M76,92Q98,112 74,140M100,70Q118,86 140,70M166,94Q146,116 168,146M98,178Q120,162 146,178', 'none', '#fecaca', 3) + ci(120, 124, 24, '#f8fafc', '#94a3b8', 4) + ci(120, 124, 9, '#fcd34d') +
-    ln([206, 84], [238, 70], INK, 2) + lab(244, 72, 'Da', 'Skin', '#9a3412', 'start') + ln([146, 130], [238, 150], INK, 2) + lab(244, 152, 'Xương', 'Bone', INK, 'start') + lab(200, 250, 'Mặt cắt ngang cánh tay', 'Slice through an arm'), 286);
+    ln([206, 84], [238, 70], INK, 2) + lab(248, 72, 'Da', 'Skin', '#9a3412', 'start') + ln([146, 130], [238, 148], INK, 2) + lab(248, 154, 'Xương', 'Bone', INK, 'start') + lab(200, 250, 'Mặt cắt ngang cánh tay', 'Slice through an arm'), 286);
 
   /* The two cavities and the domed diaphragm */
   var picTorso = card(at(105, 116, 1, pa('M-22,-104V-90C-60,-86 -78,-76 -80,-50V140H80V-50C78,-76 60,-86 22,-90V-104Z', '#ffedd5', '#9a3412', 2.5) +
-      lungs() + at(8, 4, 0.8, heart()) + pa('M-66,52C-40,26 40,26 66,52', 'none', '#dc2626', 7, 'class="diaphragm"') + at(0, 72, 1, stomach() + liver()) + at(0, 96, 0.8, gut())) +
-    ln([170, 92], [204, 92], INK, 2) + lab(210, 92, 'Khoang ngực', 'Chest cavity', ROSE, 'start') + ln([172, 166], [204, 160], RED, 2) + lab(210, 160, 'Cơ hoành', 'Diaphragm', RED, 'start') +
-    ln([152, 226], [204, 226], INK, 2) + lab(210, 228, 'Khoang bụng', 'Abdomen', ORANGE, 'start'), 274);
+      at(0, 72, 1, kidneys()) + lungs() + at(8, 4, 0.8, heart()) + pa('M-66,52C-40,26 40,26 66,52', 'none', '#dc2626', 7, 'class="diaphragm"') + at(0, 72, 1, stomach() + liver()) + at(0, 98, 0.7, gut())) +
+    ln([170, 92], [204, 92], INK, 2) + lab(216, 92, 'Khoang ngực', 'Chest cavity', ROSE, 'start') + ln([172, 166], [204, 160], RED, 2) + lab(216, 160, 'Cơ hoành', 'Diaphragm', RED, 'start') +
+    ln([174, 226], [204, 226], INK, 2) + lab(216, 228, 'Khoang bụng', 'Abdomen', ORANGE, 'start'), 274);
 
-  /* One control centre, signals to three different organs */
-  var picControl = card(at(200, 60, 1.3, brain()) + arrow(172, 92, 104, 136, PURPLE, 4) + arrow(200, 96, 200, 136, PURPLE, 4) + arrow(228, 92, 296, 136, PURPLE, 4) +
-    at(84, 182, 0.62, lungs()) + at(200, 176, 1, heart()) + at(310, 172, 1, muscle()) + lab(84, 232, 'Phổi', 'Lungs', ROSE) + lab(200, 232, 'Tim', 'Heart', RED) + lab(310, 232, 'Cơ', 'Muscle', RED) + lab(318, 50, 'Tín hiệu', 'Signals', PURPLE), 268);
+  /* Take in, carry, pass out: which organ passes water out is left for b8bo-p1 */
+  var picSupply = card(at(44, 90, 0.52, lungs()) + at(98, 70, 0.52, gut()) + arrow(130, 84, 162, 84, INK, 5) + at(202, 86, 1.15, heart()) + arrow(242, 84, 274, 84, INK, 5) +
+    drop(306, 74, 1) + drop(334, 92, 1.1) + drop(360, 72, 0.9) + lab(74, 156, 'Lấy vào', 'Take in', ORANGE) + lab(202, 156, 'Chở đi', 'Carry', RED) + lab(332, 156, 'Thải ra', 'Pass out', BLUE), 196);
+
+  /* Foot shuttlecock: eyes, brain and muscles, one after the other */
+  var picCatch = card(ln([20, 252], [196, 252], '#94a3b8', 4) + ci(86, 60, 24, SKIN, EDGE, 2.5) + pa('M62,58C58,26 110,22 111,50C96,44 78,46 62,58Z', '#1f2937') + ci(99, 60, 3, DARK) +
+    pa('M82,98L78,150', 'none', '#2563eb', 32) + pa('M80,100L52,126L34,112M88,100L120,118L140,104', 'none', SKIN, 11) + pa('M74,160L70,206L62,244', 'none', '#1e3a8a', 17) + pa('M84,160L128,176L140,212', 'none', '#1e3a8a', 17) + pa('M60,248H78M140,214L160,210', 'none', '#dc2626', 10) +
+    [-28, 0, 28].map(function (g) { return '<g transform="translate(163 146) rotate(' + g + ')">' + pa('M0,0C-10,-14 -9,-34 0,-46C9,-34 10,-14 0,0Z', '#fbcfe8', ROSE, 2) + ln([0, -2], [0, -36], ROSE, 1.5) + '</g>'; }).join('') + rc(151, 146, 24, 8, '#dc2626', '#7f1d1d', 3, 2) + pa('M163,162V184', 'none', INK, 3, 'stroke-dasharray="2 8"') +
+    lab(300, 50, 'Mắt nhìn', 'Eyes see', BLUE) + arrow(300, 82, 300, 106, INK, 4) + lab(300, 134, 'Não ra lệnh', 'Brain orders', PURPLE) + arrow(300, 166, 300, 190, INK, 4) + lab(300, 218, 'Cơ kéo chân', 'Muscles pull', RED), 272);
+
+  /* Two systems in control, one body */
+  var picControl = card(at(100, 36, 1.1, brain()) + lab(100, 86, 'Thần kinh', 'Nervous', '#9d174d') + at(300, 36, 1, gland()) + lab(300, 86, 'Nội tiết', 'Hormones', PURPLE) +
+    arrow(100, 120, 100, 148, '#9d174d', 5) + arrow(300, 120, 300, 148, PURPLE, 5) + rc(16, 154, 368, 126, '#fff', '#94a3b8', 14, 2.5) +
+    at(82, 208, 0.5, lungs()) + at(200, 196, 1, heart()) + at(318, 196, 0.9, muscle()) + lab(82, 248, 'Phổi', 'Lungs', ROSE) + lab(200, 248, 'Tim', 'Heart', RED) + lab(318, 248, 'Cơ', 'Muscle', RED), 294);
 
   /* b8bo-p5: more blood to the leg muscle; what that means for the stomach and gut is only asked */
   var picBall = card(at(200, 62, 1.15, heart()) + arrow(234, 72, 302, 106, '#dc2626', 11) + ln([166, 72], [112, 98], '#dc2626', 4, 'stroke-dasharray="3 10"') + T(118, 62, '?', '?', { size: 34, weight: 800, fill: PURPLE }) +
     at(44, 124, 0.95, stomach()) + at(80, 158, 0.8, gut()) + at(332, 146, 1.35, muscle()) +
-    lab(200, 128, 'Tim', 'Heart', RED) + lab(82, 226, 'Dạ dày, ruột', 'Stomach, gut', ORANGE) + lab(330, 226, 'Cơ chân', 'Leg muscle', RED) + lab(322, 46, 'Nhiều máu', 'More blood', RED), 262);
+    lab(200, 128, 'Tim', 'Heart', RED) + lab(98, 226, 'Dạ dày, ruột', 'Stomach, gut', ORANGE) + lab(330, 226, 'Cơ chân', 'Leg muscle', RED) + lab(322, 46, 'Nhiều máu', 'More blood', RED), 262);
 
   /* Summary: eight tiles, one picture for each system */
-  function sys(x, y, vi, en, c, ic) { return rc(x, y, 186, 62, '#fff', c, 12, 2) + ic + lab(x + 60, y + 27, vi, en, c, 'start'); }
+  function sys(x, y, vi, en, c, ic) { return rc(x, y, 190, 62, '#fff', c, 12, 2) + ic + lab(x + 48, y + 27, vi, en, c, 'start'); }
   var picMap = card(lab(200, 28, 'Tám hệ, một cơ thể', 'Eight systems, one body') +
-    sys(10, 64, 'Vận động', 'Movement', RED, at(38, 96, 0.62, muscle())) + sys(204, 64, 'Tuần hoàn', 'Circulation', RED, at(233, 95, 0.7, heart())) +
-    sys(10, 134, 'Hô hấp', 'Breathing', ROSE, at(38, 170, 0.38, lungs())) + sys(204, 134, 'Tiêu hoá', 'Digestion', ORANGE, at(233, 154, 0.5, gut())) +
-    sys(10, 204, 'Bài tiết', 'Excretion', RED, pa('M42,216C22,210 20,256 42,252C50,248 42,240 42,234C42,228 50,220 42,216Z', '#fca5a5', RED, 2.5)) + sys(204, 204, 'Thần kinh', 'Nervous', '#9d174d', at(234, 238, 0.68, brain())) +
-    sys(10, 274, 'Nội tiết', 'Hormones', PURPLE, pa('M38,288C28,302 28,318 38,318C48,318 48,302 38,288Z', '#ddd6fe', PURPLE, 2.5)) + sys(204, 274, 'Sinh dục', 'Reproduction', '#be123c', ci(233, 304, 13, '#fecdd3', '#be123c', 2.5) + ci(233, 304, 4, '#be123c')), 346);
+    sys(6, 64, 'Vận động', 'Movement', RED, at(29, 96, 0.62, muscle())) + sys(204, 64, 'Tuần hoàn', 'Circulation', RED, at(228, 95, 0.62, heart())) +
+    sys(6, 134, 'Hô hấp', 'Breathing', ROSE, at(28, 170, 0.26, lungs())) + sys(204, 134, 'Tiêu hoá', 'Digestion', ORANGE, at(229, 156, 0.38, gut())) +
+    sys(6, 204, 'Bài tiết', 'Excretion', BLUE, drop(22, 238, 0.65) + drop(40, 234, 0.55)) + sys(204, 204, 'Thần kinh', 'Nervous', '#9d174d', at(228, 238, 0.5, brain())) +
+    sys(6, 274, 'Nội tiết', 'Hormones', PURPLE, at(29, 304, 0.55, gland())) + sys(204, 274, 'Sinh dục', 'Reproduction', '#be123c', ci(228, 304, 12, '#fecdd3', '#be123c', 2.5) + ci(228, 304, 4, '#be123c')), 346);
 
   root.KL.registerLesson({
     id: 'b8-body-overview',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: {
       vi: 'Tim, phổi, dạ dày, não bộ ở đâu trong cơ thể và 8 hệ cơ quan phối hợp ra sao để giữ cơ thể sống khoẻ?',
@@ -93,52 +123,52 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Khi con chạy nước rút qua sân trường, chân guồng nhanh, tim đập mạnh, phổi thở dốc và da đổ mồ hôi cùng một lúc.',
-          en: 'When you sprint across the schoolyard, your legs pump, heart races, lungs heave, and skin sweats all at once.'
+          vi: 'Con đang ngồi yên đọc truyện thì phía sau có tiếng “rầm” thật to. Vai con giật nảy, mắt chớp, tim đập nhanh hơn. Không có gì chạm vào người con.',
+          en: 'You are sitting quietly with a book when there is a loud bang behind you. Your shoulders jump, your eyes blink and your heart beats faster. Nothing has touched you.'
         },
         prompt: {
-          vi: 'Vì sao nhiều bộ phận khác nhau trên cơ thể lại thay đổi nhịp nhàng cùng lúc khi chạy?',
-          en: 'Why do so many different body parts adjust smoothly together during a sprint?'
+          vi: 'Làm sao vai, mắt và tim “biết” để thay đổi gần như cùng lúc?',
+          en: 'How do your shoulders, eyes and heart "know" to change at almost the same time?'
         },
         figure: {
           svg: picHook,
           alt: {
-            vi: 'Một bạn đang chạy; bên cạnh là tim, hai lá phổi và giọt mồ hôi.',
-            en: 'A child running, with a heart, two lungs and drops of sweat beside them.'
+            vi: 'Một bạn ngồi trên ghế đọc truyện; phía sau lưng bạn có tiếng rầm rất to.',
+            en: 'A child reading on a chair; there is a loud bang behind them.'
           }
         },
         options: [
-          { text: { vi: 'Các hệ cơ quan phối hợp, có bộ phận điều khiển chung', en: 'Organ systems work together under shared control' } },
-          { text: { vi: 'Mỗi hệ tự làm việc riêng, tình cờ tăng cùng lúc', en: 'Each system works alone and speeds up by chance' } },
-          { text: { vi: 'Chân nóng lên nên truyền hơi nóng làm tim đập nhanh', en: 'Warm legs pass heat on, which makes the heart race' } },
-          { text: { vi: 'Phổi thở nhanh trước rồi kéo các bộ phận khác theo', en: 'The lungs speed up first and pull the rest along' } }
+          { text: { vi: 'Tai báo lên não, rồi não báo cho cả ba nơi', en: 'The ears tell the brain, and it tells all three' } },
+          { text: { vi: 'Mỗi nơi tự nghe thấy tiếng rồi tự thay đổi', en: 'Each part hears the bang and reacts by itself' } },
+          { text: { vi: 'Tiếng to làm rung người, rung tới đâu đổi tới đó', en: 'The loud sound shakes each part until it changes' } },
+          { text: { vi: 'Tim đập nhanh trước rồi kéo vai và mắt theo', en: 'The heart speeds up first and pulls the rest along' } }
         ],
         answer: 0,
         reveal: {
-          vi: 'Cơ thể người là một khối thống nhất gồm 8 hệ cơ quan luôn phối hợp nhịp nhàng nhờ có bộ phận điều hoà chung.',
-          en: 'The human body works as one unified whole of 8 organ systems coordinated by shared regulatory control.'
+          vi: 'Vai và tim không nghe được. Tai nhận tiếng động và báo về não, rồi não gửi tín hiệu tới nhiều nơi. Nhờ có nơi điều khiển chung, các bộ phận của cơ thể thay đổi ăn khớp với nhau.',
+          en: 'Shoulders and hearts cannot hear. The ears pick up the bang and report to the brain, which then signals many places. With shared control, the parts of the body change in step.'
         }
       },
       explore: {
         intro: {
-          vi: 'Con bấm tên từng cơ quan, xem nó nằm ở đâu rồi ghép vào đúng hệ. Chọn nhầm thì ghép một cơ quan khác trước rồi mới thử lại.',
-          en: 'Press the name of an organ, see where it lies, then match it to its system. After a wrong pick, place another organ first, then try again.'
+          vi: 'Có ba trò. Con chọn một chuyện, đọc câu hỏi rồi đoán, sau đó mới thấy kết quả. Chỉ lần đoán đầu được tính. Đoán sai thì con làm đúng một câu mới rồi quay lại.',
+          en: 'There are three games. Pick a story, read the question and guess; the result comes after that. Only the first guess counts. After a miss, get a new one right, then come back.'
         },
         widget: 'b8-body-overview/organ-match',
         tasks: [
           {
             id: 'thoracic',
-            text: { vi: 'Ghép đúng ngay lần chọn đầu ít nhất 1 cơ quan ở khoang ngực.', en: 'Match at least 1 organ of the thoracic cavity on the first pick.' },
+            text: { vi: 'Trong trò “Nằm ở đâu?”, con đoán đúng ngay lần đầu 4 câu.', en: 'In the game “Where is it?”, get 4 cases right on the first guess.' },
             auto: true
           },
           {
             id: 'abdominal',
-            text: { vi: 'Ghép đúng ngay lần chọn đầu ít nhất 1 cơ quan ở khoang bụng.', en: 'Match at least 1 organ of the abdominal cavity on the first pick.' },
+            text: { vi: 'Trong trò “Thuộc hệ nào?”, con đoán đúng ngay lần đầu 4 câu.', en: 'In the game “Which system?”, get 4 cases right on the first guess.' },
             auto: true
           },
           {
             id: 'four',
-            text: { vi: 'Ghép đúng ngay lần chọn đầu tổng cộng ít nhất 4 cơ quan.', en: 'Match at least 4 organs in all on the first pick.' },
+            text: { vi: 'Trong trò “Hệ này giúp hệ kia”, con đoán đúng ngay lần đầu 4 câu.', en: 'In the game “Systems help each other”, get 4 cases right on the first guess.' },
             auto: true
           }
         ]
@@ -149,38 +179,24 @@
             type: 'chain',
             items: [
               {
-                text: {
-                  vi: 'Cơ thể gồm đầu, cổ, thân, tay và chân. Lớp mỡ nằm ngay dưới da, còn cơ bám vào xương.',
-                  en: 'The body has a head, neck, trunk, arms and legs. Fat lies just under the skin, and muscles attach to bones.'
-                },
+                text: { vi: 'Cơ thể gồm đầu, cổ, thân, tay và chân. Con nói rõ đau ở phần nào thì bác sĩ biết chỗ để khám trước.',
+                  en: 'The body has a head, neck, trunk, arms and legs. Say which part hurts, and a doctor knows where to look first.' },
+                svg: picParts,
+                alt: { vi: 'Một người nhìn từ trước, ghi tên đầu, cổ, thân, tay và chân.', en: 'A person from the front, with the head, neck, trunk, arm and leg labelled.' }
+              },
+              {
+                text: { vi: 'Lớp mỡ nằm ngay dưới da. Cơ bám vào xương, nên cơ co lại thì kéo xương cử động.',
+                  en: 'Fat lies just under the skin. Muscles attach to bones, so a muscle that contracts pulls the bone along.' },
                 svg: picArm,
                 alt: { vi: 'Mặt cắt ngang cánh tay, ghi tên lớp ngoài cùng là da và phần trong cùng là xương.', en: 'A slice through an arm, labelling the skin outside and the bone at the centre.' }
               },
               {
-                text: {
-                  vi: 'Trong thân, cơ hoành là tấm cơ hình vòm ngăn khoang ngực với khoang bụng.',
-                  en: 'Inside the trunk, the diaphragm is a domed muscle that divides the chest cavity from the abdominal cavity.'
-                },
+                text: { vi: 'Trong thân, **cơ hoành** ngăn đôi hai khoang. Tim và phổi ở **khoang ngực**. Dạ dày, ruột và thận ở **khoang bụng**.',
+                  en: 'Inside the trunk, the **diaphragm** divides two cavities. Heart and lungs are in the **chest cavity**; stomach, gut and kidneys in the **abdominal cavity**.' },
                 svg: picTorso,
                 alt: { vi: 'Thân người nhìn từ trước: cơ hoành hình vòm nằm giữa khoang ngực và khoang bụng.', en: 'The trunk from the front: a domed diaphragm lies between the chest and abdominal cavities.' }
-              },
-              {
-                text: {
-                  vi: 'Tám hệ cơ quan đảm nhiệm việc riêng nhưng luôn phối hợp thống nhất nhờ có bộ phận điều hoà chung.',
-                  en: 'Eight organ systems handle distinct roles yet act as one unified body under shared regulatory control.'
-                },
-                svg: picControl,
-                alt: { vi: 'Não gửi tín hiệu tới phổi, tim và cơ.', en: 'The brain sends signals to the lungs, heart and muscle.' }
               }
             ]
-          },
-          {
-            type: 'callout',
-            kind: 'tip',
-            text: {
-              vi: 'Cơ thể người có 8 hệ cơ quan: vận động, tuần hoàn, hô hấp, tiêu hoá, bài tiết, thần kinh (cùng giác quan), nội tiết và sinh dục.',
-              en: 'Humans have 8 organ systems: musculoskeletal, circulatory, respiratory, digestive, excretory, nervous (with the senses), endocrine and reproductive.'
-            }
           },
           {
             type: 'check',
@@ -193,9 +209,40 @@
                 { text: { vi: 'Dạ dày căng đẩy lên nên cơ hoành khó hạ xuống', en: 'A full stomach pushes up, so the diaphragm lowers less' }, correct: true,
                   feedback: { vi: 'Khi hít vào, cơ hoành hạ xuống về phía bụng. Bụng đang căng thì nó khó hạ thêm. Ngồi nghỉ một lúc là dễ chịu hơn.', en: 'When you breathe in, the diaphragm lowers toward the belly. A full belly leaves it less room. Resting a while helps.' } },
                 { text: { vi: 'Phổi phải ngừng nhận khí để nhường máu cho bụng', en: 'The lungs must stop taking in air to give the gut blood' },
-                  feedback: { vi: 'Lúc nào phổi cũng nhận khí. Người ta chỉ khó thở sâu hơn một chút khi bụng căng.', en: 'The lungs take in air all the time. A tight belly only makes a deep breath a little harder.' } }
+                  feedback: { vi: 'Ăn no xong người ta vẫn thở đều, tức là phổi vẫn nhận khí. Con xem lại thứ gì nằm ngay dưới phổi.', en: 'People still breathe after a big meal, so the lungs do take in air. Look again at what lies just below the lungs.' } }
               ],
               explain: { vi: 'Khoang ngực và khoang bụng nằm sát nhau, chỉ cách một tấm cơ hoành. Vì vậy chuyện ở bụng có thể ảnh hưởng tới việc thở.', en: 'The chest and abdominal cavities lie next to each other with only the diaphragm between them, so what happens in the belly can affect breathing.' }
+            }
+          },
+          {
+            type: 'chain',
+            items: [
+              {
+                text: { vi: 'Hệ tiêu hoá, hệ hô hấp lấy thứ cơ thể cần. Hệ tuần hoàn chở đi. Hệ bài tiết thải chất thừa.',
+                  en: 'The digestive and respiratory systems take in what the body needs. The circulatory system carries it. The excretory system removes waste.' },
+                svg: picSupply,
+                alt: { vi: 'Phổi và ruột ở bên trái, tim ở giữa, những giọt nước ở bên phải, nối nhau bằng mũi tên.', en: 'Lungs and gut on the left, a heart in the middle, drops on the right, joined by arrows.' }
+              },
+              {
+                text: { vi: 'Một việc cần nhiều hệ. Con đá cầu, mắt nhìn, não ra lệnh, cơ kéo chân tới. Thiếu một hệ là trượt.',
+                  en: 'One job needs several systems. To kick a shuttlecock, eyes see, the brain orders, muscles move the leg. Miss one and you miss.' },
+                svg: picCatch,
+                alt: { vi: 'Một bạn giơ chân đỡ quả cầu đang rơi; bên cạnh ghi ba việc của mắt, não và cơ.', en: 'A child lifts a foot to meet a falling shuttlecock; beside it, the jobs of eyes, brain and muscles.' }
+              },
+              {
+                text: { vi: '**Hệ thần kinh** gửi tín hiệu, **hệ nội tiết** tiết hormone. Nhờ hai hệ này điều khiển, các hệ khác làm việc ăn khớp.',
+                  en: 'The **nervous system** sends signals and the **endocrine system** makes hormones. With these two in control, the other systems work in step.' },
+                svg: picControl,
+                alt: { vi: 'Hệ thần kinh và hệ nội tiết ở trên, hai mũi tên đi xuống ô có phổi, tim và cơ.', en: 'The nervous and endocrine systems above, with two arrows down to a box holding lungs, heart and muscle.' }
+              }
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'tip',
+            text: {
+              vi: 'Cơ thể người có 8 hệ cơ quan: vận động, tuần hoàn, hô hấp, tiêu hoá, bài tiết, thần kinh (cùng giác quan), nội tiết và sinh dục.',
+              en: 'Humans have 8 organ systems: musculoskeletal, circulatory, respiratory, digestive, excretory, nervous (with the senses), endocrine and reproductive.'
             }
           }
         ]
@@ -219,7 +266,7 @@
           {
             text: { vi: 'Tám hệ cơ quan luôn phối hợp thành một khối thống nhất.', en: 'Eight organ systems constantly coordinate as one unified whole.' },
             svg: picControl,
-            alt: { vi: 'Não gửi tín hiệu tới phổi, tim và cơ.', en: 'The brain sends signals to the lungs, heart and muscle.' }
+            alt: { vi: 'Hệ thần kinh và hệ nội tiết cùng điều khiển phổi, tim và cơ.', en: 'The nervous and endocrine systems both control the lungs, heart and muscle.' }
           }
         ],
         links: [
@@ -246,7 +293,7 @@
             prompt: { vi: 'Trời lạnh, Hà ít ra mồ hôi và đi tiểu nhiều hơn. Cơ quan nào đã lấy phần nước dư ra khỏi máu?', en: 'In cold weather Ha sweats less and passes urine more often. Which organ took the extra water out of the blood?' },
             options: [
               { text: { vi: 'Bóng đái', en: 'Bladder' },
-                feedback: { vi: 'Bóng đái chỉ chứa nước tiểu. Nước đã được lấy khỏi máu từ trước đó, ở thận.', en: 'The bladder only stores urine. The water had already left the blood, in the kidneys.' } },
+                feedback: { vi: 'Bóng đái chỉ chứa nước tiểu. Nước đã rời khỏi máu từ trước đó, ở một cơ quan khác.', en: 'The bladder only stores urine. The water had already left the blood, in another organ.' } },
               { text: { vi: 'Thận', en: 'Kidneys' }, correct: true,
                 feedback: { vi: 'Thận lọc máu và đưa phần nước dư vào nước tiểu, rồi nước tiểu mới xuống bóng đái.', en: 'Kidneys filter blood and pass extra water into urine, which then runs down to the bladder.' } },
               { text: { vi: 'Dạ dày', en: 'Stomach' },
@@ -276,7 +323,7 @@
             prompt: { vi: 'Một người bị tiêu chảy nặng, mất nhiều nước. Vì sao tim của người đó đập nhanh hơn?', en: 'A person with bad diarrhoea loses a lot of water. Why does their heart beat faster?' },
             options: [
               { text: { vi: 'Ruột co bóp mạnh nên kéo theo tim đập cùng nhịp', en: 'The gut squeezes hard and drags the heart along with it' },
-                feedback: { vi: 'Tim có nhịp riêng, không bị ruột kéo theo. Điều thay đổi là lượng dịch trong máu.', en: 'The heart has its own rhythm and is not pulled along by the gut. What changes is the amount of fluid in the blood.' } },
+                feedback: { vi: 'Tim có nhịp riêng, không bị ruột kéo theo. Con thử nghĩ xem mất nhiều nước thì hệ nào thiếu nước theo.', en: 'The heart has its own rhythm and is not pulled along by the gut. Think about which system also runs short when much water is lost.' } },
               { text: { vi: 'Máu ít nước đi nên tim đập nhanh hơn để bù lại', en: 'Blood has less water, so the heart beats faster to make up' }, correct: true,
                 feedback: { vi: 'Nước của máu lấy một phần từ ruột. Mất nhiều nước thì máu ít đi, tim phải đập nhanh hơn để máu vẫn tới đủ nơi.', en: 'Some of the water in blood comes from the gut. When much is lost there is less blood, so the heart beats faster to keep every part supplied.' } },
               { text: { vi: 'Thận gửi hết nước tiểu ngược về tim để bù vào máu', en: 'The kidneys send all the urine back to the heart instead' },
@@ -291,7 +338,7 @@
             prompt: { vi: 'Khi tiêm bắp, thuốc phải tới được lớp cơ. Kim của nhân viên y tế lần lượt đi qua những lớp nào?', en: 'In a shot into muscle, the medicine must reach the muscle layer. Which layers does the health worker’s needle pass, in order?' },
             options: [
               { text: { vi: 'Da → cơ → lớp mỡ', en: 'Skin → muscle → fat' },
-                feedback: { vi: 'Lớp mỡ nằm ngay dưới da nên kim gặp mỡ trước khi tới cơ.', en: 'Fat lies just under the skin, so the needle meets fat before muscle.' } },
+                feedback: { vi: 'Con nhớ lại xem lớp nào nằm ngay dưới da. Kim không thể nhảy qua lớp ấy.', en: 'Recall which layer lies just under the skin. The needle cannot jump over it.' } },
               { text: { vi: 'Lớp mỡ → da → cơ', en: 'Fat → skin → muscle' },
                 feedback: { vi: 'Da bọc ngoài cùng nên kim phải qua da trước tiên.', en: 'Skin is the outer cover, so the needle passes skin first.' } },
               { text: { vi: 'Da → lớp mỡ → cơ', en: 'Skin → fat → muscle' }, correct: true,
@@ -311,9 +358,9 @@
               { text: { vi: 'Chậm lại, vì máu tới dạ dày và ruột ít đi', en: 'It slows, as less blood reaches the stomach and gut' }, correct: true,
                 feedback: { vi: 'Dạ dày và ruột cần máu để tiết dịch và hấp thụ. Máu dồn tới cơ chân thì phần của chúng ít đi một lúc.', en: 'The stomach and gut need blood to make juices and to absorb food. While the legs take more, they get less for a time.' } },
               { text: { vi: 'Vẫn y như cũ, vì mỗi hệ có một dòng máu riêng', en: 'It stays the same, as each system has its own blood' },
-                feedback: { vi: 'Cả cơ thể dùng chung một dòng máu, nên chỗ này nhận nhiều thì chỗ khác nhận ít hơn.', en: 'The whole body shares one bloodstream, so when one part gets more, another gets less.' } },
+                feedback: { vi: 'Không hệ nào có dòng máu riêng, vì chỉ có một quả tim bơm máu đi khắp nơi. Con xem lại hai mũi tên trong hình.', en: 'No system has its own blood, as one heart pumps it everywhere. Look again at the two paths in the picture.' } },
               { text: { vi: 'Dừng hẳn, vì chân lấy hết máu của ruột', en: 'It stops for good, as legs take all the blood' },
-                feedback: { vi: 'Máu tới dạ dày và ruột ít đi, nhưng không hết. Khi nghỉ, máu lại tới đó nhiều hơn.', en: 'Less blood reaches the stomach and gut, but never none. At rest more flows there again.' } }
+                feedback: { vi: 'Cơ quan nào cũng cần máu để sống nên không chỗ nào bị lấy hết. Con chọn mức thay đổi nhẹ hơn.', en: 'Every organ needs blood to live, so none is left with nothing. Look for a milder change.' } }
             ],
             explain: { vi: 'Vận động, tuần hoàn và tiêu hoá ảnh hưởng tới nhau qua dòng máu chung. Ăn no xong, con nghỉ một lúc rồi hãy chạy nhảy.', en: 'Movement, circulation and digestion affect one another through the shared blood. After a big meal, rest a while before you run about.' }
           },
@@ -324,7 +371,7 @@
               { text: { vi: 'Insulin thấm vào máu rồi theo máu đi khắp nơi', en: 'Insulin enters the blood and travels everywhere with it' }, correct: true,
                 feedback: { vi: 'Hormone đi theo máu, nên tiêm ở một chỗ mà tác dụng tới gan, cơ và nhiều nơi khác.', en: 'Hormones travel in blood, so a shot in one place reaches the liver, muscles and many other parts.' } },
               { text: { vi: 'Insulin chạy theo dây thần kinh tới từng cơ quan', en: 'Insulin runs along the nerves to every single organ' },
-                feedback: { vi: 'Dây thần kinh truyền xung thần kinh. Hormone như insulin đi theo máu.', en: 'Nerves carry nerve signals. Hormones such as insulin travel in blood.' } },
+                feedback: { vi: 'Dây thần kinh truyền xung thần kinh, không chở thuốc hay hormone được tiêm vào.', en: 'Nerves carry nerve signals. They do not carry an injected medicine or hormone.' } },
               { text: { vi: 'Insulin rơi vào dạ dày và phá hết đường ở đó', en: 'Insulin drops into the stomach and destroys the sugar' },
                 feedback: { vi: 'Insulin được tiêm vào lớp mỡ dưới da, không vào dạ dày. Nó giúp tế bào nhận glucose từ máu.', en: 'Insulin goes into the fat under the skin, not the stomach. It helps cells take in glucose from blood.' } }
             ],
@@ -354,11 +401,11 @@
             prompt: { vi: 'Chạm phải cốc nước nóng, con rụt tay trong chớp mắt. Mấy năm dậy thì, giọng nói trầm dần. Lần lượt hệ nào điều khiển chính hai việc đó?', en: 'You touch a hot cup and pull your hand away in a flash. Over the years of puberty your voice slowly gets deeper. Which system mainly controls each, in order?' },
             options: [
               { text: { vi: 'Hệ nội tiết, rồi hệ thần kinh', en: 'Endocrine, then nervous system' },
-                feedback: { vi: 'Ngược thứ tự. Rụt tay cần tín hiệu rất nhanh, còn giọng nói đổi dần trong nhiều năm là nhờ hormone.', en: 'The order is reversed. Pulling away needs a very fast signal, while a voice that changes over years depends on hormones.' } },
+                feedback: { vi: 'Con so thời gian của hai việc. Một việc xong trong chớp mắt, một việc kéo dài mấy năm. Cách điều khiển nào nhanh đến thế?', en: 'Compare the times. One is over in a flash, the other takes years. Which kind of control can be that fast?' } },
               { text: { vi: 'Hệ thần kinh, rồi hệ nội tiết', en: 'Nervous, then endocrine system' }, correct: true,
                 feedback: { vi: 'Tín hiệu thần kinh truyền rất nhanh. Hormone tác dụng chậm hơn và kéo dài, như hormone sinh dục ở tuổi dậy thì.', en: 'Nerve signals are very fast. Hormones act more slowly and for longer, as sex hormones do in puberty.' } },
               { text: { vi: 'Hệ vận động, rồi hệ tiêu hoá', en: 'Muscular, then digestive system' },
-                feedback: { vi: 'Cơ làm động tác rụt tay và thức ăn giúp con lớn, nhưng điều khiển hai việc đó là hệ thần kinh và hệ nội tiết.', en: 'Muscles pull the hand and food helps you grow, but the nervous and endocrine systems are in control.' } }
+                feedback: { vi: 'Cơ kéo tay về và thức ăn giúp con lớn, nhưng cả hai chỉ làm theo lệnh. Câu này hỏi hệ nào ra lệnh.', en: 'Muscles pull the hand and food helps you grow, but both only follow orders. The question asks who gives them.' } }
             ],
             explain: { vi: 'Hai hệ điều khiển cả cơ thể: thần kinh nhanh và ngắn, nội tiết chậm và lâu dài. Mỗi bạn dậy thì vào lúc khác nhau, đều bình thường.', en: 'Two systems control the body: nerves act fast and briefly, hormones slowly and for long. Everyone reaches puberty at a different time, and that is normal.' }
           },
@@ -369,9 +416,9 @@
               { text: { vi: 'Khoang bụng, bên phải của người đó', en: 'Abdominal cavity, on their right' }, correct: true,
                 feedback: { vi: 'Người trong hình quay mặt về phía con, nên bên trái trang giấy là bên phải của họ.', en: 'The person faces you, so the left side of the page is their right side.' } },
               { text: { vi: 'Khoang bụng, bên trái của người đó', en: 'Abdominal cavity, on their left' },
-                feedback: { vi: 'Con đang tính theo tay trái của mình. Hãy tưởng tượng người đó đứng đối diện: tay phải của họ ở phía tay trái con.', en: 'You used your own left. Imagine the person facing you: their right hand is on your left-hand side.' } },
+                feedback: { vi: 'Con đang tính theo tay trái của mình. Con thử tưởng tượng người đó đứng đối diện rồi giơ tay lên.', en: 'You used your own left. Imagine the person facing you and raising a hand.' } },
               { text: { vi: 'Khoang ngực, bên phải của người đó', en: 'Thoracic cavity, on their right' },
-                feedback: { vi: 'Bên phải thì đúng, nhưng dưới cơ hoành là khoang bụng, không phải khoang ngực.', en: 'Their right is correct, but below the diaphragm is the abdominal cavity, not the thoracic one.' } }
+                feedback: { vi: 'Con tính bên rất kĩ rồi. Giờ con xem lại cơ hoành ngăn hai khoang nào và gan ở phía nào của nó.', en: 'You worked out the side with care. Now check which two cavities the diaphragm divides and on which side of it the liver lies.' } }
             ],
             explain: { vi: 'Khi đọc hình cơ thể người, trái và phải luôn tính theo người trong hình.', en: 'When you read a body diagram, left and right always belong to the person in the picture.' }
           }
