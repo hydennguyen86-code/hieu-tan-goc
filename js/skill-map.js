@@ -188,6 +188,19 @@
     'exam:toan8-t5': T({ 'm8-pm-area': 'q02 q03 q04 q05 q06', 'm8-pm-volume': 'q01 q07 q08 q09 q10 q11', 'm8-fa-equal': 'q12', 'm8-fo-addsub': 'q13', 'm8-le-solve': 'q14', 'm8-wp-solve': 'q15',
       'm8-lf-graph': 'q16', 'm8-pr-classic': 'q17', 'm8-pr-experiment': 'q18', 'm8-sm-cases': 'q19', 'm8-sm-ratio': 'q20', 'm8-py-apply': 'q21', 'm8-sr-figures': 'q22' }),
     /* Ôn giữa học kỳ 2 Toán 8 (exams/toan8-ghk2.js). */
+    /* KHTN 8: năm đề theo tháng (exams/khtn8-t1.js … khtn8-t5.js). */
+    'exam:khtn8-t1': T({ 'p8-ch-transfer': 'q01 q02 q03', 'p8-ch-force': 'q04 q05 q06', 'p8-cr-loop': 'q07 q08 q09', 'p8-cr-dir': 'q10 q11 q12', 'p8-ce-effects': 'q13 q14', 'p8-ce-use': 'q15 q16', 'p8-me-connect': 'q17 q18 q19', 'p8-me-values': 'q20 q21 q22' }),
+    'exam:khtn8-t2': T({ 'p8-te-internal': 'q01 q02 q03', 'p8-te-measure': 'q04 q05 q06', 'p8-ht-ways': 'q07 q08 q09', 'p8-ht-use': 'q10 q11 q12', 'p8-tx-rule': 'q13 q14 q15', 'p8-tx-use': 'q16 q17', 'p8-bm-balance': 'q18 q19 q20', 'p8-bm-real': 'q21 q22' }),
+    'exam:khtn8-t3': T({ 'b8-bo-parts': 'q01', 'b8-bo-organs': 'q02', 'b8-bo-systems': 'q03', 'b8-mv-structure': 'q04', 'b8-mv-lever': 'q05', 'b8-mv-health': 'q06',
+      'b8-dg-organs': 'q07', 'b8-dg-process': 'q08 q09', 'b8-dg-nutrition': 'q10 q11', 'b8-cr-blood': 'q12', 'b8-cr-vessels': 'q13 q14', 'b8-cr-loops': 'q15 q16',
+      'b8-br-airway': 'q17 q18', 'b8-br-ventilate': 'q19 q20', 'b8-br-exchange': 'q21 q22' }),
+    'exam:khtn8-t4': T({ 'b8-ex-role': 'q01', 'b8-ex-pathway': 'q02', 'b8-ex-health': 'q03', 'b8-ho-internal': 'q04', 'b8-ho-balance': 'q05 q07', 'b8-ho-tests': 'q06',
+      'b8-ns-pathway': 'q08', 'b8-ns-eye-ear': 'q09 q10', 'b8-ns-protect': 'q11', 'b8-hm-glands': 'q12', 'b8-hm-compare': 'q13', 'b8-hm-health': 'q14',
+      'b8-st-skin': 'q15', 'b8-st-thermo': 'q16 q17', 'b8-st-care': 'q18', 'b8-rp-organs': 'q19', 'b8-rp-process': 'q20 q21', 'b8-rp-health': 'q22' }),
+    'exam:khtn8-t5': T({ 'b8-ef-habitat': 'q01', 'b8-ef-factors': 'q02', 'b8-ef-limits': 'q03', 'b8-pc-distinguish': 'q04', 'b8-pc-pop-traits': 'q05', 'b8-pc-comm-traits': 'q06',
+      'b8-ec-components': 'q07', 'b8-ec-chains': 'q08', 'b8-ec-web-balance': 'q09', 'b8-bi-concept': 'q10', 'b8-bi-land': 'q11', 'b8-bi-water': 'q12',
+      'b8-en-balance': 'q13', 'b8-en-impact': 'q14', 'b8-en-protect': 'q15', 'p8-ce-effects': 'q16', 'p8-cr-loop': 'q17', 'p8-ht-use': 'q18', 'p8-tx-rule': 'q19', 'p8-bm-balance': 'q20',
+      'b8-dg-process': 'q21', 'b8-br-exchange': 'q22' }),
     /* KHTN 8: giữa học kỳ 2 (exams/khtn8-ghk2.js) và cuối năm (exams/khtn8-hk2.js). */
     'exam:khtn8-ghk2': T({ 'p8-ch-force': 'q01', 'p8-ch-transfer': 'q02', 'p8-cr-loop': 'q03', 'p8-cr-dir': 'q04', 'p8-ce-use': 'q05', 'p8-me-connect': 'q06', 'p8-me-values': 'q07',
       'p8-te-internal': 'q08', 'p8-te-measure': 'q09', 'p8-ht-use': 'q10', 'p8-ht-ways': 'q11', 'p8-tx-rule': 'q12', 'p8-tx-use': 'q13', 'p8-bm-balance': 'q14',

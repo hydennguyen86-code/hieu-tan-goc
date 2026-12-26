@@ -1,8 +1,8 @@
 # Thi thử học kỳ 2 (tháng 1 đến tháng 5/2027)
 
-Mỗi tháng một đề có tính giờ cho 5 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 7, Khoa học tự nhiên 7, Toán 8. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
+Mỗi tháng một đề có tính giờ cho 6 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 7, Khoa học tự nhiên 7, Toán 8, Khoa học tự nhiên 8. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
 
-Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 5 môn. Cả 5 môn có thêm đề **Ôn cuối năm** (xem mục dưới).
+Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 6 môn. Cả 6 môn có thêm đề **Ôn cuối năm** (xem mục dưới).
 
 ## Lịch chia chương theo tháng
 
@@ -25,6 +25,16 @@ Lịch Toán 8 (tập hai, Bài 21–39):
 | 3 | Chương VIII · Tính xác suất (Bài 30–32); Chương IX · Tam giác đồng dạng (Bài 33–34) |
 | 4 | Chương IX · Định lí Pythagore, tam giác vuông đồng dạng, hình đồng dạng (Bài 35–37) |
 | 5 | Chương X · Hình chóp đều (Bài 38–39) và ôn tập cuối năm |
+
+Lịch KHTN 8 (Bài 20–47, đề `khtn8-t1` … `khtn8-t5`, mỗi đề 45 phút, 22 câu trắc nghiệm + 2 bài tự luận):
+
+| Tháng | KHTN 8 | Hình |
+|---|---|---|
+| 1 | Chương V · Điện (Bài 20–25) | 14 |
+| 2 | Chương VI · Nhiệt (Bài 26–29) | 10 |
+| 3 | Chương VII · Khái quát cơ thể, vận động, tiêu hoá, tuần hoàn, hô hấp (Bài 30–34) | 10 |
+| 4 | Chương VII · Bài tiết, môi trường trong, thần kinh, hormone, da, sinh sản (Bài 35–40) | 11 |
+| 5 | Chương VIII · Sinh vật và môi trường (Bài 41–47), 15 câu; ôn điện, nhiệt, cơ thể người, 7 câu | 9 |
 
 **Bố mẹ chỉnh lịch theo trường thế nào?** Lịch nằm ở hai chỗ, sửa cả hai cho khớp:
 1. Bảng trên (để đọc).
@@ -100,7 +110,7 @@ Năm đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên tr
 
 Toán 8 còn có đề **Ôn giữa học kỳ 2** (`toan8-ghk2`, mở 1/3/2027, 60 phút): 20 câu trắc nghiệm Chương VI–VII (Bài 21–29) và 3 bài tự luận (rút gọn biểu thức; quãng đường đến trường; đồ thị đun nước), 8 hình.
 
-KHTN 8 có hai đề, nằm ở trang **Ôn thi KHTN** của lớp 8 (môn `khtn8`, `examOnly`, không có đề tháng nên không hiện hàng tháng trống):
+KHTN 8 có hai đề ôn, nằm cùng năm đề tháng ở trang **Ôn thi KHTN** của lớp 8 (môn `khtn8`, `examOnly`):
 
 - **Ôn giữa học kỳ 2** (`khtn8-ghk2`, mở 1/3/2027, 60 phút): 24 câu trắc nghiệm Chương V, VI và nửa đầu Chương VII, 3 bài tự luận (mạch điện; pha nước ngâm chân; nhịp tim), 14 hình.
 - **Ôn cuối năm** (`khtn8-hk2`, mở 1/5/2027, 60 phút): 24 câu trắc nghiệm Chương V–VIII, mỗi bài học một câu, 3 bài tự luận (mạch điện; thận; chuỗi thức ăn trong vườn cam), 13 hình.
