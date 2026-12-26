@@ -741,7 +741,9 @@
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
-    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
+    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3'),
+    S('p8-fh-why', 'p8-floating-house', 'vì sao nhà nổi lên theo nước và chìm thêm khi chất đồ', 'why a floating house rises with the water and sinks deeper when loaded', 'p8fh-c1 p8fh-p1 p8fh-p2 p8fh-p3 p8fh-a1'),
+    S('p8-fh-act', 'p8-floating-house', 'tính số thùng, xếp đồ và giữ nhà nổi an toàn', 'working out the drums, placing loads and keeping a floating house safe', 'p8fh-c2 p8fh-p4 p8fh-p5 p8fh-p6 p8fh-a2 p8fh-a3')
   ];
   var hoa8 = [
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
