@@ -865,6 +865,8 @@
     S('p8-ap-diff', 'p8-air-pressure', 'dùng chênh lệch áp suất không khí để giải thích và dự đoán', 'using air pressure differences to explain and predict', 'p8ap-c2 p8ap-p4 p8ap-p5 p8ap-p6 p8ap-a2 p8ap-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3'),
+    S('p8-fh-why', 'p8-floating-house', 'vì sao nhà nổi lên theo nước và chìm thêm khi chất đồ', 'why a floating house rises with the water and sinks deeper when loaded', 'p8fh-c1 p8fh-p1 p8fh-p2 p8fh-p3 p8fh-a1'),
+    S('p8-fh-act', 'p8-floating-house', 'tính số thùng, xếp đồ và giữ nhà nổi an toàn', 'working out the drums, placing loads and keeping a floating house safe', 'p8fh-c2 p8fh-p4 p8fh-p5 p8fh-p6 p8fh-a2 p8fh-a3'),
     S('p8-hy-why', 'p8-hydrometer', 'vật nổi chìm sâu hay nông tuỳ khối lượng riêng của chất lỏng', 'how deep a floating object sits depends on the density of the liquid', 'p8hy-c1 p8hy-p1 p8hy-p2 p8hy-p3 p8hy-a1'),
     S('p8-hy-act', 'p8-hydrometer', 'đọc vạch phù kế, đoán độ mặn và nhận ra lúc số đo dễ sai', 'reading a hydrometer, judging saltiness and spotting misleading readings', 'p8hy-c2 p8hy-p4 p8hy-p5 p8hy-p6 p8hy-a2 p8hy-a3')
   ];
