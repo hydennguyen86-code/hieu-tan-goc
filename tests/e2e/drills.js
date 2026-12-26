@@ -4,7 +4,7 @@
  * then the grade-3 profile -> Toán 3 -> its 6 sets (toan-ky-nang-them, toan3-on-cuoi-nam, toan3-bang-so-lieu, toan3-hoc-ki-1), then TNXH 3 -> its 15 picture sets
  * (drills/tnxh3-on-tap.js: picture answers, and the classify / order picture games solved through the UI): one wrong answer, the rest right,
  * submit, score and per-question explanation shown, "Xem lại bài" opens the lesson; the subject tab stays on the course.
- * and a grade-8 learner made through the form -> Toán 8 -> its 13 sets (drills/toan8-dai-so-1.js, drills/toan8-hinh-1.js, drills/toan8-dai-so.js, drills/toan8-hinh-xac-suat.js, drills/toan8-bai-moi.js), Hoá học 8 -> 5 sets (drills/hoa8-on-tap.js), Vật lí 8 -> 6 sets (drills/vatly8-on-tap.js), Sinh học 8 -> 11 sets (drills/sinh8-co-the.js, drills/sinh8-moi-truong.js), and a grade-9 learner -> Toán 9 -> 12 sets (drills/toan9-hoc-ki-1.js, drills/toan9-hoc-ki-2.js).
+ * and a grade-8 learner made through the form -> Toán 8 -> its 13 sets (drills/toan8-dai-so-1.js, drills/toan8-hinh-1.js, drills/toan8-dai-so.js, drills/toan8-hinh-xac-suat.js, drills/toan8-bai-moi.js), Hoá học 8 -> 5 sets (drills/hoa8-on-tap.js), Vật lí 8 -> 6 sets (drills/vatly8-on-tap.js), Sinh học 8 -> 11 sets (drills/sinh8-co-the.js, drills/sinh8-moi-truong.js), and a grade-9 learner -> Toán 9 -> 12 sets (drills/toan9-hoc-ki-1.js, drills/toan9-hoc-ki-2.js), a grade-6 learner -> Toán 6 -> 10 sets (drills/toan6-hoc-ki-1.js, drills/toan6-hoc-ki-2.js).
  * Run: node tests/e2e/drills.js
  */
 'use strict';
@@ -15,10 +15,10 @@ const L = require('./lib');
   const s = await L.open({ viewport: 'phone' });
   const page = s.page;
   let current = null;
-  for (const [profile, course, total] of [['p7', 'toan7', 17], ['p7', 'sinhhoc7', 9], ['p7', 'hoahoc7', 3], ['p7', 'vatly7', 4], ['p3', 'toan3', 6], ['p3', 'tnxh3', 15], ['g8', 'toan8', 13], ['g8', 'hoahoc8', 5], ['g8', 'vatly8', 6], ['g8', 'sinhhoc8', 11], ['g9', 'toan9', 12]]) {
+  for (const [profile, course, total] of [['p7', 'toan7', 17], ['p7', 'sinhhoc7', 9], ['p7', 'hoahoc7', 3], ['p7', 'vatly7', 4], ['p3', 'toan3', 6], ['p3', 'tnxh3', 15], ['g8', 'toan8', 13], ['g8', 'hoahoc8', 5], ['g8', 'vatly8', 6], ['g8', 'sinhhoc8', 11], ['g9', 'toan9', 12], ['g6', 'toan6', 10]]) {
   if (profile !== current) {
     if (current) await page.click('[data-act="switch-profile"]');
-    if (/^g\d$/.test(profile)) {   // grades 8 and 9 have no default learner: add one through the real form
+    if (/^g\d$/.test(profile)) {   // grades 6, 8 and 9 have no default learner: add one through the real form
       await page.click('[data-act="new-learner"]');
       await page.waitForSelector('[data-view="profile-create"]');
       await page.fill('#learner-name', 'Be Lop ' + profile[1]);
