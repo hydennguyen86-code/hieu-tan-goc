@@ -2,7 +2,7 @@
 'use strict';
 // [AD · B6] Generates lightweight metadata indexes:
 //   js/mock-exams-index.js  (all 28 exams in KL.mockExams.FILES)
-//   js/drills-index.js      (all 13 drills/*.js files and their course dependencies)
+//   js/drills-index.js      (all 15 drills/*.js files and their course dependencies)
 // So boot loads ~18 KB of metadata instead of 41 scripts (~2.0 MB).
 const fs = require('node:fs');
 const path = require('node:path');
@@ -18,7 +18,9 @@ const COURSE_DRILL_FILES = {
   toan7: ['toan7-skills', 'toan-ky-nang-them', 'toan7-on-tap'],
   sinhhoc7: ['sinhhoc7-skills'],
   hoahoc7: ['hoahoc7-on-tap'],
-  vatly7: ['vatly7-on-tap']
+  vatly7: ['vatly7-on-tap'],
+  hoahoc8: ['hoa8-on-tap'],
+  vatly8: ['vatly8-on-tap']
 };
 
 function buildMockExamMeta() {
@@ -57,7 +59,7 @@ function buildDrillMeta() {
   const allFiles = [
     'toan7-skills', 'sinhhoc7-skills', 'toan-ky-nang-them', 'vatly7-on-tap', 'hoahoc7-on-tap',
     'toan7-on-tap', 'toan3-bang-so-lieu', 'tnxh3-hinh-1', 'tnxh3-hinh-2', 'tnxh3-hinh-3',
-    'tnxh3-hinh-4', 'tnxh3-on-tap'
+    'tnxh3-hinh-4', 'tnxh3-on-tap', 'hoa8-on-tap', 'vatly8-on-tap'
   ];
   for (const f of allFiles) run('drills/' + f + '.js');
   run('js/drills.js');

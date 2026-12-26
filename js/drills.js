@@ -10,7 +10,7 @@
   KL.semesterExams = KL.semesterExams || {};
   KL.drillSets = KL.drillSets || {};
 
-  var COURSE_GRADE = { toan3: 3, tnxh3: 3, toan7: 7, sinhhoc7: 7, hoahoc7: 7, vatly7: 7 };
+  var COURSE_GRADE = { toan3: 3, tnxh3: 3, toan7: 7, sinhhoc7: 7, hoahoc7: 7, vatly7: 7, hoahoc8: 8, vatly8: 8 };
 
   var COURSE_FILES = {};
   var REGISTERED_GLOBALS = {};
@@ -82,7 +82,9 @@
       ['toan7ReviewDrills', 'toan7'],
       ['hoahoc7ReviewDrills', 'hoahoc7'],
       ['vatly7ReviewDrills', 'vatly7'],
-      ['tnxh3ReviewDrills', 'tnxh3']
+      ['tnxh3ReviewDrills', 'tnxh3'],
+      ['hoa8Drills', 'hoahoc8'],
+      ['vatly8Drills', 'vatly8']
     ];
     pairs.forEach(function (pair) {
       var key = pair[0], course = pair[1], arr = KL[key];

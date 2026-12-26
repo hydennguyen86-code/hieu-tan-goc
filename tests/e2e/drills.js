@@ -4,6 +4,7 @@
  * then the grade-3 profile -> Toán 3 -> its 3 sets (toan-ky-nang-them, toan3-on-cuoi-nam, toan3-bang-so-lieu), then TNXH 3 -> its 15 picture sets
  * (drills/tnxh3-on-tap.js: picture answers, and the classify / order picture games solved through the UI): one wrong answer, the rest right,
  * submit, score and per-question explanation shown, "Xem lại bài" opens the lesson; the subject tab stays on the course.
+ * and a grade-8 learner made through the form -> Hoá học 8 -> its 5 sets (drills/hoa8-on-tap.js), Vật lí 8 -> its 6 sets (drills/vatly8-on-tap.js).
  * Run: node tests/e2e/drills.js
  */
 'use strict';
@@ -14,10 +15,17 @@ const L = require('./lib');
   const s = await L.open({ viewport: 'phone' });
   const page = s.page;
   let current = null;
-  for (const [profile, course, total] of [['p7', 'toan7', 16], ['p7', 'hoahoc7', 3], ['p7', 'vatly7', 4], ['p3', 'toan3', 3], ['p3', 'tnxh3', 15]]) {
+  for (const [profile, course, total] of [['p7', 'toan7', 16], ['p7', 'hoahoc7', 3], ['p7', 'vatly7', 4], ['p3', 'toan3', 3], ['p3', 'tnxh3', 15], ['g8', 'hoahoc8', 5], ['g8', 'vatly8', 6]]) {
   if (profile !== current) {
     if (current) await page.click('[data-act="switch-profile"]');
-    await L.pickProfile(page, profile);
+    if (profile === 'g8') {   // grade 8 has no default learner: add one through the real form
+      await page.click('[data-act="new-learner"]');
+      await page.waitForSelector('[data-view="profile-create"]');
+      await page.fill('#learner-name', 'Be Lop 8');
+      await page.selectOption('#learner-grade', '8');
+      await page.click('[data-view="profile-create"] button[type="submit"]');
+      await page.waitForSelector('.home');
+    } else await L.pickProfile(page, profile);
     current = profile;
   }
   const sets = await page.evaluate((c) => KL.drillSets[c].map((id) => ({ id, n: 0 })), course);  // n is read after the set opens: sets load lazily (B6), groups are empty before
@@ -55,6 +63,12 @@ const L = require('./lib');
       await labels.nth(pick).locator('input').check();
     }
     await L.assertNoHScroll(page, set.id);
+    if (profile === 'g8') {   // figure text stays readable on the phone
+      const small = await page.evaluate(() => Array.from(document.querySelectorAll('[data-semester-question] svg[viewBox] text')).filter((x) => x.getClientRects().length).map((x) => {
+        const svg = x.ownerSVGElement; return { s: x.textContent.trim(), px: parseFloat(getComputedStyle(x).fontSize) * svg.getBoundingClientRect().width / svg.viewBox.baseVal.width };
+      }).filter((x) => x.px < 14));
+      assert.deepEqual(small, [], set.id + ' figure text under 14 px');
+    }
     const games = await page.evaluate((id) => KL.semesterExams[id].games.map((g) => ({ id: g.id, type: g.type, buckets: g.items.map((it) => it.bucket || null) })), set.id);
     for (const g of games) {   // picture games: solve each through the UI, then it marks itself done
       const box = page.locator('[data-game="' + g.id + '"]');
