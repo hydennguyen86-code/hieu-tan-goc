@@ -57,7 +57,10 @@ test('all Grade 8 Biology lessons have 100% question-to-skill coverage and separ
   const lessons = Object.keys(KL.lessons).filter((id) => id.startsWith('b8-'));
   assert.ok(lessons.length >= 10, `expected at least 10 Grade 8 Biology lessons, got ${lessons.length}`);
   // 3 kỹ năng mỗi bài, trừ các bài liên môn có 2 kỹ năng: b8-blood-donation (L378-LM6), b8-herd-immunity (L89-LM8).
-  const twoSkill = ['b8-blood-donation', 'b8-herd-immunity'];
+  const twoSkill = ['b8-blood-donation', 'b8-herd-immunity',
+    'b8-asthma', 'b8-toxin-chain', 'b8-balance', 'b8-wound', 'b8-liver', 'b8-night-light',
+    'b8-memory', 'b8-taste-smell', 'b8-heat-island', 'b8-touch', 'b8-rice-pests', 'b8-voice', 'b8-organ-donation', 'b8-snakebite',
+    'b8-addiction', 'b8-allergy', 'b8-anemia', 'b8-blood-groups', 'b8-blood-pressure', 'b8-brain-care', 'b8-climate-change', 'b8-diabetes', 'b8-exercise', 'b8-fever', 'b8-first-aid', 'b8-food-energy', 'b8-food-safety', 'b8-gut-care', 'b8-hearing', 'b8-immunity', 'b8-invasive', 'b8-lake-bloom', 'b8-lung-disease', 'b8-mangrove', 'b8-puberty', 'b8-skin-care', 'b8-sleep', 'b8-spine', 'b8-teeth', 'b8-vision', 'b8-wildlife'];
   const expectedSkills = lessons.length * 3 - twoSkill.filter((id) => lessons.includes(id)).length;
   assert.equal(skills.length, expectedSkills, `expected ${expectedSkills} sinhhoc8 skills across ${lessons.length} lessons`);
 

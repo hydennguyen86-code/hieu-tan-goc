@@ -3,7 +3,7 @@
  *     on a phone (390×844) and a desktop the home page and every step of p8-pressure have no horizontal scroll,
  *     and the lesson can still be finished.
  *  2. Keyboard only: from the profile list, Tab/Enter open a learner, reach a lesson card, start the lesson, answer the
- *     hook and step on, and drive the p8-pressure widget (guess, faces, reason) with Tab + Enter/Space.
+ *     hook and step on, and drive the p8-pressure widget (two guess-first games) with Tab + Enter/Space.
  *  3. Screen-reader view: the accessibility tree of each lesson step gives every button a name, every lesson picture
  *     an image role with a text alternative, and the widget's live message region is announced (aria-live).
  * A real screen reader (VoiceOver) cannot be driven from here; the tree check is the stand-in.
@@ -74,11 +74,12 @@ async function tabTo(page, pred, max) {
       check(ok, 'focusable: ' + sel);
       await page.keyboard.press(key || 'Enter');
     };
-    await focusPress('[data-role="guess"] [data-value="small"]');
-    for (const f of ['mid', 'small', 'big']) await focusPress('[data-role="face"] [data-value="' + f + '"]', 'Space');
-    await focusPress('[data-role="reason"] [data-value="area"]');
+    for (const [g, ok] of [['face', [0, 1, 1]], ['force', [1, 1, 2]]]) {
+      await focusPress('[data-role="mode"] [data-value="' + g + '"]', 'Space');
+      for (let i = 0; i < 3; i++) { await focusPress('[data-role="' + g + '-case"] [data-value="' + i + '"]', 'Space'); await focusPress('[data-role="' + g + '-pick"] [data-value="' + ok[i] + '"]'); }
+    }
     check(await page.locator('[data-task="explain"]').isChecked() && await page.locator('[data-task="faces"]').isChecked(), 'keyboard ticks the pressure tasks');
-    done.push('keyboard: p8-pressure guess, three faces (Space), reason (Enter) tick "faces" and "explain"');
+    done.push('keyboard: p8-pressure two games (Space, Enter) tick "faces" and "explain"');
 
     /* 3. accessibility tree */
     for (const step of ['explore', 'why']) {

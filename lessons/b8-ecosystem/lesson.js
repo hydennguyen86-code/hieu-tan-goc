@@ -4,6 +4,7 @@
  * Organism icons and the food web come from the widget's drawing kit (KL.widgets['b8-ecosystem/food-web'].model.draw):
  * every organism is a <g class="org org-<id>">, so tests can count them. Every food-chain arrow points from the organism
  * that is EATEN to the one that EATS it.
+ * Version 8 (26/12/2026): games became guess-first (sources of their cases are in widgets.js), step 3 has fewer callouts.
  * Flower strips on rice bunds feed parasitic wasps and shelter spiders; early sprays kill these enemies and pests rebound:
  * IRRI, https://ricetoday.irri.org/managing-pests-with-nature/ (read 24/12/2026).
  */
@@ -110,9 +111,9 @@
       if (i) out += arrow(x - step + 28, y, x - 28, y, ORANGE, 4);
       out += icon(id, x, y, s);
       out += lab(x, y + 52, M.name(id, 'vi'), M.name(id, 'en'), INK, 23);
-      if (roles && !i) out += lab(x, y + 104, 'Sản xuất', 'Producer', GREEN, 23);
+      if (roles && !i) out += lab(x + 19, y + 104, 'Sản xuất', 'Producer', GREEN, 23);
     });
-    if (roles) out += lab(x0 + (ids.length) / 2 * step, y + 104, 'Sinh vật tiêu thụ', 'Consumers', ORANGE, 23);
+    if (roles) out += lab(x0 + (ids.length) / 2 * step + 12, y + 104, 'Sinh vật tiêu thụ', 'Consumers', ORANGE, 23);
     return out;
   }
 
@@ -152,6 +153,13 @@
     icon('lua', 58, 116, 0.62) + icon('lua', 104, 116, 0.62) + icon('sau', 168, 118, 0.5) + icon('ech', 232, 118, 0.52) + icon('chuot', 296, 120, 0.5) + icon('ran', 352, 118, 0.5) +
     lab(200, 254, 'Tất cả: một hệ sinh thái', 'All together: an ecosystem', TEAL, 23), 296);
 
+  function tree(x, y, s) { return '<g class="tree" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path d="M0,0 V-34" stroke="#78350f" stroke-width="9" stroke-linecap="round"/><circle cx="-15" cy="-46" r="18" fill="#15803d"/><circle cx="15" cy="-46" r="18" fill="#15803d"/><circle cx="0" cy="-64" r="20" fill="#16a34a"/></g>'; }
+  var picKinds = pic(
+    rect(8, 8, 188, 230, GREEN, '#f0fdf4') + rect(204, 8, 188, 230, ORANGE, '#fff7ed') +
+    tree(38, 126, 0.85) + tree(80, 116, 1) + tree(126, 116, 1) + tree(166, 126, 0.85) + '<ellipse cx="102" cy="154" rx="78" ry="17" fill="#7dd3fc" stroke="#0369a1" stroke-width="2"/>' +
+    '<rect x="216" y="126" width="164" height="44" rx="4" fill="#bfdbfe" stroke="#92400e" stroke-width="5"/>' + icon('lua', 238, 118, 0.6) + icon('lua', 276, 118, 0.6) + icon('lua', 314, 118, 0.6) + person(354, 96, 0.9) +
+    lab(102, 202, 'tự nhiên', 'natural', GREEN, 23) + lab(298, 202, 'nhân tạo', 'artificial', ORANGE, 23), 246);
+
   /* ---------------- why: chain 2, who eats whom ---------------- */
   var picProducer = pic(
     sun(62, 62, 24) +
@@ -159,7 +167,7 @@
     icon('lua', 196, 104, 1.2) +
     arrow(240, 84, 372, 84, GREEN, 5) +
     lab(312, 118, 'chất hữu cơ', 'organic matter', GREEN, 23) +
-    lab(62, 134, 'ánh sáng', 'light', '#b45309', 23) +
+    lab(66, 134, 'ánh sáng', 'light', '#b45309', 23) +
     lab(200, 196, 'Lúa: sinh vật sản xuất', 'Rice: a producer', GREEN, 23), 238);
 
   var picArrow = pic(
@@ -168,7 +176,7 @@
     lab(200, 34, 'thức ăn, năng lượng', 'food, energy', ORANGE, 23) +
     lab(82, 188, 'bị ăn', 'eaten', MUTED, 23) + lab(318, 188, 'ăn', 'eats', MUTED, 23), 232);
 
-  var picChain = pic(chainRow(WHY_CHAIN, 68, 0.56, true, 54, 96) +
+  var picChain = pic(chainRow(WHY_CHAIN, 68, 0.56, true, 46, 96.5) +
     lab(200, 224, 'Chuỗi thức ăn chăn thả', 'Grazing food chain', ORANGE, 23), 266);
 
   var picDecomposer = pic(
@@ -180,15 +188,11 @@
     '<circle cx="242" cy="104" r="4" fill="#2563eb"/><circle cx="260" cy="114" r="4" fill="#16a34a"/><circle cx="276" cy="102" r="4" fill="#7c3aed"/>' +
     arrow(298, 108, 322, 108, MUTED, 4) +
     icon('lua', 360, 96, 0.8) +
-    lab(56, 176, 'lá rụng', 'leaves', INK, 23) + lab(148, 226, 'nấm, vi khuẩn', 'fungi, bacteria', BROWN, 23) +
+    lab(59, 176, 'lá rụng', 'leaves', INK, 23) + lab(148, 226, 'nấm, vi khuẩn', 'fungi, bacteria', BROWN, 23) +
     lab(260, 176, 'vô cơ', 'minerals', BLUE, 23) + lab(360, 176, 'lúa', 'rice', GREEN, 23), 266);
 
   /* ---------------- why: chain 3, the web ---------------- */
   var picWeb = pic(D.web({}), D.H);
-  var noSnake = M.removeEffect('ran'), noSnakeMarks = {};
-  Object.keys(noSnake).forEach(function (k) { if (noSnake[k] !== 'same') noSnakeMarks[k] = noSnake[k]; });
-  var picNoSnake = pic(D.web({ removed: 'ran', effects: noSnakeMarks }), D.H);
-
   var picRats = pic(
     rect(8, 8, 188, 214, GREEN, '#f0fdf4') + rect(204, 8, 188, 214, RED, '#fef2f2') +
     lab(102, 34, 'còn rắn', 'with snakes', GREEN, 23) + lab(298, 34, 'hết rắn', 'no snakes', RED, 23) +
@@ -200,17 +204,24 @@
   var picBalance = (function () {
     var d = 'M50,120', x;
     for (x = 52; x <= 232; x += 2) d += ' L' + x + ',' + (120 - 18 * Math.sin((x - 50) / 30 * Math.PI)).toFixed(1);
-    d += ' C270,120 300,80 360,46';
+    var rise = 'M232,120 C250,118 268,104 284,86';
     return pic(
       '<path d="M50,26 L50,190 L376,190" stroke="' + INK + '" stroke-width="2.5" fill="none"/>' +
       arrow(50, 40, 50, 24, INK, 2.5) + arrow(360, 190, 378, 190, INK, 2.5) +
       '<line x1="50" y1="120" x2="232" y2="120" stroke="' + GREEN + '" stroke-width="2.5" stroke-dasharray="7 6"/>' +
       '<line x1="232" y1="40" x2="232" y2="190" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="5 5"/>' +
       '<path d="' + d + '" stroke="#475569" stroke-width="4" fill="none" stroke-linecap="round"/>' +
-      lab(60, 30, 'số chuột', 'rats', INK, 23, 'start') + lab(136, 160, 'cân bằng', 'balance', GREEN, 23) +
-      lab(210, 214, 'hết rắn', 'no snakes', RED, 23) + lab(334, 214, 'thời gian', 'time', MUTED, 23) +
+      lab(68, 30, 'số chuột', 'rats', INK, 23, 'start') + lab(136, 160, 'cân bằng', 'balance', GREEN, 23) +
+      '<path class="rise" d="' + rise + '" stroke="#475569" stroke-width="4" fill="none" stroke-linecap="round"/>' + T(316, 74, '?', '?', { size: 34, weight: 800, fill: PURPLE }) +
+      lab(203, 214, 'hết rắn', 'no snakes', RED, 23) + lab(327, 214, 'thời gian', 'time', MUTED, 23) +
       lab(334, 122, 'minh hoạ', 'demo', MUTED, 23), 258);
   })();
+
+  var picDiverse = pic(
+    '<rect x="14" y="14" width="372" height="188" rx="16" fill="#dcfce7" stroke="#86efac" stroke-width="2"/>' +
+    [48, 98, 148, 198].map(function (x, i) { return tree(x, 90 + (i % 2) * 6, 0.72); }).join('') + birdIcon(262, 52, 0.95) +
+    icon('lua', 48, 150, 0.8) + icon('ran', 122, 154, 0.8) + icon('ech', 198, 156, 0.75) + icon('chau-chau', 270, 142, 0.7) +
+    '<path d="M330,178 L344,128" stroke="#78350f" stroke-width="6" stroke-linecap="round"/><path d="M326,96 Q318,140 346,146 Q372,138 366,94 Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/><ellipse cx="346" cy="95" rx="21" ry="8" fill="#f8fafc" stroke="#0369a1" stroke-width="3"/>' + cross(344, 126, 30), 216);
 
   /* ---------------- summary ---------------- */
   var mapPic = (function () {
@@ -219,10 +230,10 @@
     /* the chain (eaten -> eater), producer and the bracket over the consumers */
     s += icon('lua', 58, 132, 0.52) + arrow(84, 132, 112, 132, ORANGE, 4) + icon('chuot', 148, 132, 0.52) + arrow(178, 132, 206, 132, ORANGE, 4) +
       icon('ran', 242, 132, 0.52) + arrow(274, 132, 302, 132, ORANGE, 4) + icon('dai-bang', 346, 132, 0.52);
-    s += lab(68, 190, 'Sản xuất', 'Producer', GREEN) + '<path d="M124,172 L124,180 L380,180 L380,172" stroke="' + ORANGE + '" stroke-width="2.5" fill="none"/>' +
+    s += lab(73, 190, 'Sản xuất', 'Producer', GREEN) + '<path d="M142,172 L142,180 L380,180 L380,172" stroke="' + ORANGE + '" stroke-width="2.5" fill="none"/>' +
       lab(252, 206, 'Tiêu thụ', 'Consumers', ORANGE);
     /* remains of plants AND animals go down to the decomposers ... */
-    s += arrow(84, 226, 138, 300, BROWN, 4) + arrow(250, 242, 250, 296, BROWN, 4) + lab(264, 262, 'xác, thải', 'remains', BROWN, 23, 'start');
+    s += arrow(84, 226, 138, 300, BROWN, 4) + arrow(236, 242, 236, 296, BROWN, 4) + lab(252, 262, 'xác, thải', 'remains', BROWN, 23, 'start');
     s += icon('nam', 178, 326, 0.55) + icon('vi-khuan', 238, 328, 0.55) + lab(216, 372, 'Phân giải', 'Decomposers', BROWN);
     /* ... and minerals go back up to the producer */
     s += '<path d="M146,334 H34 V244" stroke="' + BLUE + '" stroke-width="3.5" fill="none" stroke-dasharray="7 5"/>' + arrow(34, 252, 34, 230, BLUE, 3.5) + lab(76, 366, 'khoáng', 'minerals', BLUE);
@@ -239,7 +250,7 @@
 
   var picGroups = pic(
     icon('lua', 70, 78, 0.85) + icon('ech', 200, 82, 0.85) + icon('nam', 330, 80, 0.85) +
-    lab(70, 150, 'sản xuất', 'producer', GREEN, 23) + lab(200, 150, 'tiêu thụ', 'consumer', ORANGE, 23) + lab(330, 150, 'phân giải', 'decomposer', BROWN, 23), 198);
+    lab(70, 150, 'sản xuất', 'producer', GREEN, 23) + lab(196, 150, 'tiêu thụ', 'consumer', ORANGE, 23) + lab(327, 150, 'phân giải', 'decomposer', BROWN, 23), 198);
 
   var webAlt = { vi: 'Lưới thức ăn ruộng lúa có 7 loài và 9 mũi tên: lúa sang sâu, châu chấu, chuột; sâu và châu chấu sang ếch; ếch và chuột sang rắn; rắn và chuột sang đại bàng.',
     en: 'Rice-field food web with 7 species and 9 arrows: rice to caterpillar, grasshopper and rat; caterpillar and grasshopper to frog; frog and rat to snake; snake and rat to eagle.' };
@@ -261,7 +272,7 @@
       lab(90, 132, 'cáo', 'fox', INK, 23, 'end') +
       lab(324, 68, 'chim sâu', 'songbird', INK, 23) +
       lab(56, 304, 'thỏ', 'rabbit', INK, 23) +
-      lab(243, 236, 'sóc', 'squirrel', INK, 23, 'start') +
+      lab(236, 204, 'sóc', 'squirrel', INK, 23, 'start') +
       lab(354, 320, 'sâu', 'insect', INK, 23) +
       lab(246, 368, 'cỏ', 'grass', GREEN, 23, 'start');
     return pic(s, 412);
@@ -289,12 +300,12 @@
     return s;
   }
   var picDrought = pic(
-    rect(12, 62, 110, 158, '#b45309', '#fffbeb') + rect(140, 62, 120, 158, ORANGE, '#fff') + rect(278, 62, 110, 158, ORANGE, '#fff') +
-    sun(42, 32, 11) + lab(218, 30, 'Hạn kéo dài (minh hoạ)', 'Long drought (demo)', '#b45309', 23) +
+    rect(12, 62, 110, 158, '#b45309', '#fffbeb') + rect(138, 62, 124, 158, ORANGE, '#fff') + rect(278, 62, 110, 158, ORANGE, '#fff') +
+    sun(42, 32, 11) + lab(235, 30, 'Hạn kéo dài (minh hoạ)', 'Long drought (demo)', '#b45309', 23) +
     maizeIcon(67, 102, 0.72) + cracked(22, 130, 90) +
-    arrow(122, 108, 140, 108, ORANGE, 4) + icon('chuot', 200, 108, 0.58) +
-    arrow(260, 108, 278, 108, ORANGE, 4) + owlIcon(333, 106, 0.78) +
-    lab(67, 186, 'ngô còi', 'stunted', GREEN, 23) + lab(200, 186, 'chuột: ?', 'mice: ?', PURPLE, 23) + lab(333, 186, 'cú: ?', 'owls: ?', PURPLE, 23), 240);
+    arrow(122, 108, 138, 108, ORANGE, 4) + icon('chuot', 200, 108, 0.58) +
+    arrow(262, 108, 278, 108, ORANGE, 4) + owlIcon(333, 106, 0.78) +
+    lab(67, 186, 'ngô còi', 'stunted', GREEN, 22) + lab(200, 186, 'chuột: ?', 'mice: ?', PURPLE, 22) + lab(333, 186, 'cú: ?', 'owls: ?', PURPLE, 23), 240);
 
   function mcFull(id, kind, prompt, figure, options, explain) {
     return { id: id, type: 'mcq', kind: kind, prompt: prompt, figure: figure, explain: explain,
@@ -304,7 +315,7 @@
 
   KL.registerLesson({
     id: 'b8-ecosystem',
-    version: 7,
+    version: 8,
     minutes: 35,
     summary: { vi: 'Cáo không ăn cỏ, rắn không ăn lúa. Vì sao mất một loài săn mồi lại có thể làm cây cối bị ăn hại nhiều hơn?', en: 'Foxes do not eat grass and snakes do not eat rice. Why can losing a predator lead to more plants being eaten?' },
 
@@ -355,20 +366,19 @@
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: { vi: 'Máy thí nghiệm có hai trò. Ở trò **Lưới thức ăn**, con chọn một loài, chọn bắt hết hay thả thêm, rồi **dự đoán trước** khi thấy kết quả. Ở trò **Phân loại sinh vật**, con xếp mỗi sinh vật vào nhóm sản xuất, tiêu thụ hoặc phân giải.', en: 'The lab has two games. In **Food web**, pick a species, choose to remove it or add more, then **predict first** before you see the result. In **Sort the organisms**, sort each into producer, consumer or decomposer.' },
+        intro: { vi: 'Có bốn trò. Con chọn một câu, đoán, rồi mới thấy kết quả. Mỗi câu chỉ tính lần đoán đầu. Sai thì con đoán đúng một câu mới rồi quay lại.', en: 'There are four games. Pick a case, guess, and only then see the result. Only the first guess counts. After a miss, get a new one right and come back.' },
         widget: 'b8-ecosystem/food-web',
         tasks: [
-          { id: 'snake', auto: true, text: { vi: 'Con chọn **Rắn**, bấm **Bắt hết loài này** và dự đoán đúng: thức ăn của rắn lúc đầu có thể thay đổi thế nào?', en: 'Pick **Snake**, press **Remove this species** and predict correctly: how may the food of snakes change at first?' } },
-          { id: 'pest', auto: true, text: { vi: 'Con bắt hết **Sâu**, dự đoán đúng loài ăn sâu sẽ ra sao, rồi bấm **Xem vòng sau**. Lúa có chắc chắn tốt hơn không?', en: 'Remove the **Caterpillar**, predict correctly what happens to its eater, then press **See the next ring**. Is the rice sure to do better?' } },
-          { id: 'chains', auto: true, text: { vi: 'Con bấm **Xem chuỗi tiếp theo** cho tới khi thấy hết các chuỗi thức ăn trong lưới. Có mấy chuỗi?', en: 'Press **Show the next chain** until you have seen every food chain in the web. How many are there?' } },
-          { id: 'sort', auto: true, text: { vi: 'Trong trò **Phân loại sinh vật**, con xếp đúng cả 10 thẻ nhé.', en: 'In **Sort the organisms**, sort all 10 cards correctly.' } }
+          { id: 'snake', auto: true, text: { vi: 'Mở “Thêm, bớt một loài”. Đoán đúng ngay lần đầu 4 câu.', en: 'Open “One species changes”. Get 4 cases right on the first guess.' } },
+          { id: 'pest', auto: true, text: { vi: 'Mở “Gọi là gì?”. Đoán đúng ngay lần đầu 4 câu.', en: 'Open “What is it called?”. Get 4 cases right on the first guess.' } },
+          { id: 'chains', auto: true, text: { vi: 'Mở “Mũi tên đi đâu?”. Đoán đúng ngay lần đầu 4 câu.', en: 'Open “Which way?”. Get 4 cases right on the first guess.' } },
+          { id: 'sort', auto: true, text: { vi: 'Mở “Sống bằng gì?”. Đoán đúng ngay lần đầu 4 câu.', en: 'Open “How does it live?”. Get 4 cases right on the first guess.' } }
         ]
       },
 
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Ở máy thí nghiệm, rắn không ăn lúa mà bắt hết rắn vẫn có thể làm lúa giảm. Muốn hiểu vì sao, ta bắt đầu từ nơi các sinh vật sống.', en: 'In the lab, snakes never eat rice, yet removing them can still harm the rice. To see why, start from where living things live.' } },
           { type: 'chain', title: { vi: 'Từ môi trường tới hệ sinh thái', en: 'From surroundings to ecosystem' }, items: [
             { svg: picFactors, alt: { vi: 'Hai ô. Nhân tố vô sinh: mặt trời, giọt nước, đất. Nhân tố hữu sinh: con ếch, con sâu và một người nông dân đội nón.', en: 'Two boxes. Abiotic factors: the sun, a water drop, soil. Biotic factors: a frog, a caterpillar and a farmer in a conical hat.' },
               text: { vi: 'Nắng, nước, đất là **nhân tố vô sinh**. Các sinh vật khác và con người là **nhân tố hữu sinh**.', en: 'Sunlight, water and soil are **abiotic factors**. Other living things and people are **biotic factors**.' } },
@@ -377,24 +387,24 @@
             { svg: picCommunity, alt: { vi: 'Trên cánh đồng có lúa, sâu, châu chấu, ếch, chuột và rắn sống chung.', en: 'Rice, caterpillars, grasshoppers, frogs, rats and a snake living together in a field.' },
               text: { vi: 'Nhiều quần thể khác loài như lúa, sâu, ếch, chuột, rắn cùng sống ở ruộng, gắn bó với nhau tạo thành một **quần xã**.', en: 'Populations of many species, such as rice, caterpillars, frogs, rats and snakes, living together in the field form a **community**.' } },
             { svg: picEcosystem, alt: { vi: 'Khung nét đứt bao quanh các sinh vật trong ruộng cùng mặt trời, nước và đất, cho thấy quần xã cộng sinh cảnh bằng hệ sinh thái.', en: 'A dashed frame round the organisms of the field together with the sun, the water and the soil: community plus habitat equals ecosystem.' },
-              text: { vi: 'Quần xã cùng **sinh cảnh** của nó (nắng, nước, đất) tạo thành **hệ sinh thái** ruộng lúa.', en: 'The community together with its **habitat** (sun, water, soil) forms the rice-field **ecosystem**.' } }
+              text: { vi: 'Quần xã cùng **sinh cảnh** của nó (nắng, nước, đất) tạo thành **hệ sinh thái** ruộng lúa.', en: 'The community together with its **habitat** (sun, water, soil) forms the rice-field **ecosystem**.' } },
+            { svg: picKinds, alt: { vi: 'Bên trái là rừng cây bên hồ nước. Bên phải là ruộng lúa có bờ và một người nông dân.', en: 'Left: a forest beside a lake. Right: a rice field with banks and a farmer.' },
+              text: { vi: 'Rừng, biển, hồ là hệ sinh thái **tự nhiên**. Ruộng, ao cá, vườn cây do người làm ra là hệ sinh thái **nhân tạo**.', en: 'Forests, seas and lakes are **natural** ecosystems. Fields, fish ponds and orchards, made by people, are **artificial** ones.' } }
           ] },
-          { type: 'callout', kind: 'real', text: { vi: 'Rừng, biển, hồ là hệ sinh thái tự nhiên. Ruộng lúa, ao cá, vườn cây do con người tạo ra và chăm sóc là hệ sinh thái nhân tạo.', en: 'Forests, seas and lakes are natural ecosystems. Rice fields, fish ponds and orchards, made and tended by people, are artificial ecosystems.' } },
           { type: 'chain', title: { vi: 'Ai ăn ai trong chuỗi thức ăn?', en: 'Who eats whom: the food chain' }, items: [
             { svg: picProducer, alt: { vi: 'Ánh sáng mặt trời chiếu vào cây lúa. Mũi tên từ cây lúa chỉ ra chất hữu cơ.', en: 'Sunlight shines on a rice plant. An arrow leads from the plant to organic matter.' },
               text: { vi: 'Lúa có diệp lục, dùng ánh sáng để tự tạo chất hữu cơ. Lúa là **sinh vật sản xuất**.', en: 'Rice has chlorophyll and uses light to make its own organic matter. Rice is a **producer**.' } },
             { svg: picArrow, alt: { vi: 'Mũi tên lớn đi từ cây lúa (bị ăn) sang con sâu (ăn). Trên mũi tên ghi thức ăn, năng lượng.', en: 'A big arrow goes from the rice plant (eaten) to the caterpillar (eater), labelled food, energy.' },
-              text: { vi: 'Sâu ăn lá lúa. Mũi tên vẽ từ lúa sang sâu, tức là từ sinh vật bị ăn tới sinh vật ăn.', en: 'Caterpillars eat rice leaves. The arrow goes from rice to caterpillar: from the eaten to the eater.' } },
+              text: { vi: 'Sâu ăn lá lúa. Thức ăn đi từ lúa sang sâu nên mũi tên cũng vẽ như vậy. Đầu mũi tên chỉ con ăn.', en: 'Caterpillars eat rice leaves. Food goes from rice to caterpillar, so the arrow does too. Its head points at the eater.' } },
             { svg: picChain, alt: { vi: 'Chuỗi thức ăn chăn thả gồm cỏ, châu chấu, ếch, đại bàng với mũi tên từ trái sang phải. Cỏ là sinh vật sản xuất, ba loài sau là sinh vật tiêu thụ.', en: 'Grazing food chain: grass, grasshopper, frog, eagle with arrows from left to right. Grass is the producer; the other three are consumers.' },
               text: { vi: 'Mỗi loài là một mắt xích của **chuỗi thức ăn**; loài ăn cây xanh là tiêu thụ bậc 1, rồi bậc 2, bậc 3…', en: 'Each species is a link in the **food chain**: plant-eaters are first-order consumers, then second-, third-order…' } },
             { svg: picDecomposer, alt: { vi: 'Lá rụng đi tới nấm, vi khuẩn; nấm, vi khuẩn tạo ra chất vô cơ trong đất; chất vô cơ đi tới cây lúa.', en: 'Dead leaves go to fungi and bacteria; these make minerals in the soil; the minerals go to the rice plant.' },
               text: { vi: 'Nấm, vi khuẩn phân giải xác và chất thải thành chất vô cơ trả lại đất cho cây. Đó là **sinh vật phân giải**.', en: 'Fungi and bacteria break down remains and waste into minerals that go back to the soil for plants. They are **decomposers**.' } }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Mũi tên chỉ từ con ăn sang con bị ăn."** Ngược rồi. Mũi tên chỉ đường đi của thức ăn, từ lúa sang sâu, từ sâu sang ếch. Đầu mũi tên luôn chỉ vào con ăn.', en: '**"The arrow points from the eater to the eaten."** The other way round. The arrow shows where the food goes: rice to caterpillar, caterpillar to frog. The head always points at the eater.' } },
           { type: 'check', question: { id: 'c-arrow', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Bạn Hoa vẽ: cỏ → châu chấu → ếch. Bạn muốn thêm con rắn ăn ếch. Hoa phải vẽ thêm thế nào?', en: 'Hoa draws: grass → grasshopper → frog. She wants to add a snake that eats the frog. What should she draw?' },
             options: [
-              { text: { vi: 'Mũi tên từ ếch sang rắn, vì ếch là thức ăn của rắn', en: 'An arrow from frog to snake, since the frog is its food' }, correct: true, feedback: { vi: 'Đúng. Thức ăn và năng lượng đi từ ếch sang rắn.', en: 'Right. Food and energy go from the frog to the snake.' } },
+              { text: { vi: 'Mũi tên từ ếch sang rắn, vì ếch là thức ăn của rắn', en: 'An arrow from frog to snake, since the frog is its food' }, correct: true, feedback: { vi: 'Thức ăn và năng lượng đi từ ếch sang rắn.', en: 'Food and energy go from the frog to the snake.' } },
               { text: { vi: 'Mũi tên từ rắn sang ếch, vì rắn là con đi săn ếch', en: 'An arrow from snake to frog, since the snake hunts it' }, feedback: { vi: 'Mũi tên không chỉ con đi săn. Nó chỉ nơi thức ăn đi tới.', en: 'The arrow does not show who hunts. It shows where the food goes.' } },
               { text: { vi: 'Mũi tên từ rắn sang cỏ, để chuỗi nối thành một vòng', en: 'An arrow from snake to grass, so the chain is a loop' }, feedback: { vi: 'Cỏ không ăn rắn, nên không có mũi tên này trong chuỗi.', en: 'Grass does not eat snakes, so this arrow is not in the chain.' } }
             ],
@@ -403,25 +413,23 @@
           { type: 'chain', title: { vi: 'Lưới thức ăn và cân bằng tự nhiên', en: 'Food webs and the balance of nature' }, items: [
             { svg: picWeb, alt: webAlt,
               text: { vi: 'Các chuỗi thức ăn có mắt xích chung như ếch, chuột, rắn đan vào nhau thành **lưới thức ăn**.', en: 'Food chains that share links, such as frogs, rats and snakes, weave into a **food web**.' } },
-            { svg: picNoSnake, alt: { vi: 'Lưới thức ăn khi gạch bỏ rắn cho thấy chuột và ếch có dấu tăng, đại bàng có dấu giảm, còn các loài khác giữ nguyên.', en: 'The web with the snake crossed out: rat and frog marked up, eagle marked down, the rest unchanged.' },
-              text: { vi: 'Khi bắt hết rắn, lúc đầu chuột và ếch bớt kẻ săn mồi nên dễ tăng, còn đại bàng thiếu mồi dễ giảm.', en: 'Without snakes, rats and frogs have fewer predators and may rise at first, while eagles lose prey and may fall.' } },
             { svg: picRats, alt: { vi: 'Khi còn rắn có 4 khóm lúa và 2 con chuột. Khi hết rắn có 5 con chuột và chỉ còn 2 khóm lúa.', en: 'With snakes: 4 rice plants and 2 rats. No snakes: 5 rats and only 2 rice plants left.' },
-              text: { vi: 'Chuột tăng thì lúa có thể bị ăn nhiều hơn. Rắn không ăn lúa, nhưng mất rắn vẫn có thể làm hại lúa.', en: 'More rats can mean more rice eaten. Snakes never eat rice, yet losing them can still harm the rice.' } },
-            { svg: picBalance, alt: { vi: 'Đồ thị minh hoạ cho thấy số chuột lên xuống quanh mức cân bằng, rồi tăng vọt sau khi bắt hết rắn.', en: 'Illustrative graph: the number of rats swings around the balance line, then shoots up after the snakes are caught.' },
-              text: { vi: 'Số lượng mỗi loài dao động quanh một mức gọi là **cân bằng tự nhiên**. Mất rắn, cân bằng ấy dễ vỡ.', en: 'Each species swings around one level: the **balance of nature**. Lose the snakes and that balance can break.' } }
+              text: { vi: 'Rắn không ăn lúa. Nhưng hết rắn, lúc đầu chuột bớt kẻ săn, có thể đông lên và ăn nhiều lúa hơn.', en: 'Snakes never eat rice. Yet without them, rats at first have fewer hunters, may grow in number and eat more rice.' } },
+            { svg: picBalance, alt: { vi: 'Đồ thị minh hoạ: số chuột lên xuống quanh mức cân bằng. Hết rắn, lúc đầu số chuột tăng, về sau là dấu hỏi.', en: 'Illustrative graph: the number of rats swings around the balance line. Without snakes it rises at first, then comes a question mark.' },
+              text: { vi: 'Các loài kìm nhau nên số lượng mỗi loài thường lên xuống quanh một mức. Đó là **cân bằng tự nhiên**.', en: 'Species hold each other back, so the number of each usually swings around one level. That is the **balance of nature**.' } },
+            { svg: picDiverse, alt: { vi: 'Trên đồng có lúa, rắn, ếch, châu chấu và chim, phía sau là hàng cây rừng. Cái vợt bị gạch chéo.', en: 'In a field: rice, a snake, a frog, a grasshopper and a bird, with forest trees behind. A net is crossed out.' },
+              text: { vi: 'Nhiều loài cùng sống là **đa dạng sinh học**. Muốn giữ nó, ta không săn rắn, ếch, chim ngoài đồng và giữ rừng.', en: 'Many species living together is **biodiversity**. To keep it, do not hunt snakes, frogs or birds in fields, and protect forests.' } }
           ] },
-          { type: 'callout', kind: 'model', text: { vi: 'Lưới ở đây chỉ có 7 loài cho dễ nhìn. Ruộng thật có hàng trăm loài như chim, cá, nhện, ốc nên ta chỉ dự đoán chiều thay đổi **lúc đầu** và nói **có thể**, không đoán chắc số con.', en: 'This web has only 7 species so it is easy to read. Real fields have hundreds of species, so we only predict the **initial** direction as what **may** happen, never exact counts.' } },
           { type: 'callout', kind: 'myth', text: { vi: '**"Diệt hết sâu thì lúa luôn tốt hơn."** Chưa chắc. Trong lưới này, hết sâu thì ếch bớt mồi, rắn cũng bớt mồi, chuột có thể tăng.', en: '**"Killing every pest always helps the rice."** Not always. In this web, without caterpillars frogs lose food, then snakes do, and rats may rise.' } },
           { type: 'check', question: { id: 'c-spray', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Nhện ăn rầy nâu, rầy nâu hút nhựa lúa. Sau khi người lớn phun thuốc, nhện chết gần hết, rầy còn sót một ít. Vài tuần sau, rầy có thể ra sao?', en: 'Spiders eat planthoppers, which suck rice sap. After adults spray, almost all spiders die and a few planthoppers survive. What may happen to the planthoppers weeks later?' },
             options: [
-              { text: { vi: 'Rầy có thể tăng mạnh, vì còn rất ít nhện ăn chúng', en: 'They may surge, because few spiders are left to eat them' }, correct: true, feedback: { vi: 'Đúng. Rầy sinh sản nhanh mà nhện còn ít, nên rầy có thể bùng lên.', en: 'Right. Planthoppers breed fast and few spiders are left, so they may surge.' } },
+              { text: { vi: 'Rầy có thể tăng mạnh, vì còn rất ít nhện ăn chúng', en: 'They may surge, because few spiders are left to eat them' }, correct: true, feedback: { vi: 'Rầy sinh sản nhanh mà nhện còn ít, nên rầy có thể bùng lên.', en: 'Planthoppers breed fast and few spiders are left, so they may surge.' } },
               { text: { vi: 'Rầy sẽ giảm dần, vì không còn nhện để làm thức ăn', en: 'They will fall, because there are no spiders to feed on' }, feedback: { vi: 'Rầy hút nhựa lúa. Nhện ăn rầy, không phải ngược lại.', en: 'Planthoppers suck rice sap. Spiders eat them, not the other way round.' } },
-              { text: { vi: 'Rầy sẽ giữ nguyên, vì nhện và rầy đều bị phun thuốc', en: 'They stay the same, because both kinds were sprayed' }, feedback: { vi: 'Nhện mất gần hết nên rầy bớt kẻ ăn. Hai loài không thay đổi như nhau.', en: 'Spiders are nearly gone, so planthoppers have fewer enemies. The two do not change alike.' } }
+              { text: { vi: 'Rầy sẽ giữ nguyên, vì nhện và rầy đều bị phun thuốc', en: 'They stay the same, because both kinds were sprayed' }, feedback: { vi: 'Con đọc lại đề: sau khi phun, loài nào còn sót, loài nào gần hết?', en: 'Read again: after spraying, which kind has survivors and which is almost gone?' } }
             ],
             explain: { vi: 'Mất con ăn rầy thì số rầy còn sót có thể tăng nhanh. Thuốc trừ sâu chỉ do người lớn dùng, đúng hướng dẫn.', en: 'When their predators are gone, the surviving planthoppers may multiply fast. Only adults use pesticides, following the instructions.' } } },
-          { type: 'callout', kind: 'real', text: { vi: 'Nhiều loài cùng sống tạo nên **đa dạng sinh học**. Để giữ cân bằng tự nhiên, ta không săn bắt rắn, ếch, chim ngoài đồng và cùng bảo vệ rừng.', en: 'Many species living together make up **biodiversity**. To keep the balance of nature, do not hunt snakes, frogs or birds in fields, and protect forests.' } },
-          { type: 'callout', kind: 'warning', text: { vi: 'Ra đồng quan sát cùng bố mẹ: chỉ nhìn, không chạm rắn, ong, sâu róm, nấm lạ hay chai thuốc trừ sâu (chỉ người lớn dùng). Về nhà rửa tay xà phòng.', en: 'Observe fields with a parent: only look, never touch snakes, bees, caterpillars, wild mushrooms, or pesticide bottles (adults only). Wash hands with soap afterwards.' } }
+          { type: 'callout', kind: 'warning', text: { vi: 'Ra đồng cùng bố mẹ, chỉ nhìn. Không chạm rắn, ong, sâu róm, nấm lạ, chai thuốc trừ sâu (chỉ người lớn dùng). Về nhà rửa tay xà phòng.', en: 'Observe fields with a parent: only look, never touch snakes, bees, caterpillars, wild mushrooms, or pesticide bottles (adults only). Wash hands with soap afterwards.' } }
         ]
       },
 
@@ -441,13 +449,13 @@
             text: { vi: 'Mũi tên chỉ từ sinh vật bị ăn tới sinh vật ăn nó.', en: 'Arrows point from the eaten to the eater.' } },
           { svg: picWeb, alt: webAlt,
             text: { vi: 'Các chuỗi thức ăn có mắt xích chung tạo thành lưới thức ăn.', en: 'Food chains that share links make a food web.' } },
-          { svg: picBalance, alt: { vi: 'Số chuột dao động quanh mức cân bằng rồi tăng vọt khi mất rắn.', en: 'Rat numbers swing around a balance level, then shoot up when the snakes are gone.' },
+          { svg: picBalance, alt: { vi: 'Số chuột lên xuống quanh mức cân bằng. Mất rắn thì lúc đầu tăng, về sau là dấu hỏi.', en: 'Rat numbers swing around a balance level. Without snakes they rise at first, then comes a question mark.' },
             text: { vi: 'Mất một loài, cả lưới dễ đổi; cần giữ cân bằng tự nhiên.', en: 'Lose one species and the web shifts: keep nature balanced.' } }
         ],
         links: [
           { lesson: 'b7-photosynthesis', note: { vi: 'Ôn lại bài quang hợp lớp 7 để hiểu cây xanh lấy thức ăn từ đâu.', en: 'Review grade 7 photosynthesis to see where green plants get their food.' } },
           { lesson: 'b8-populations-communities', note: { vi: 'Muốn phân tích sâu hơn về quần thể, mật độ và độ đa dạng loài của quần xã, con xem lại bài Quần thể và quần xã sinh vật.', en: 'For deeper traits of populations and species diversity in communities, review Populations and communities.' } },
-          { lesson: 'b8-environment', note: { vi: 'Khi con người làm đổi sinh cảnh hoặc săn bắt quá mức, cân bằng tự nhiên bị phá vỡ. Xem tiếp bài Cân bằng tự nhiên và bảo vệ môi trường.', en: 'When people alter habitats or overhunt, natural balance breaks. Continue with Natural balance and protecting the environment.' } }
+          { lesson: 'b8-environment', note: { vi: 'Khi con người làm đổi sinh cảnh hoặc săn bắt quá mức, cân bằng tự nhiên dễ bị phá vỡ. Xem tiếp bài Cân bằng tự nhiên và bảo vệ môi trường.', en: 'When people alter habitats or overhunt, natural balance can break. Continue with Natural balance and protecting the environment.' } }
         ]
       },
 
@@ -459,9 +467,9 @@
             buckets: [ { id: 'prod', label: { vi: 'Sinh vật sản xuất', en: 'Producer' } }, { id: 'cons', label: { vi: 'Sinh vật tiêu thụ', en: 'Consumer' } }, { id: 'deco', label: { vi: 'Sinh vật phân giải', en: 'Decomposer' } } ],
             items: [
               { text: { vi: 'Cây ngô', en: 'A maize plant' }, bucket: 'prod', feedback: { vi: 'Cây ngô có diệp lục, tự quang hợp tạo chất hữu cơ.', en: 'Maize has chlorophyll and makes its own organic matter by photosynthesis.' } },
-              { text: { vi: 'Tảo trong ao', en: 'Algae in a pond' }, bucket: 'prod', feedback: { vi: 'Tảo có diệp lục và quang hợp, nên đứng đầu chuỗi thức ăn dưới nước.', en: 'Algae have chlorophyll and photosynthesise, so they start the food chains in water.' } },
+              { text: { vi: 'Tảo trong ao', en: 'Algae in a pond' }, bucket: 'prod', feedback: { vi: 'Tảo có diệp lục, tự quang hợp như cây xanh dù không có rễ, lá.', en: 'Algae have chlorophyll and photosynthesise like green plants, though they have no roots or leaves.' } },
               { text: { vi: 'Con bò ăn cỏ', en: 'A cow eating grass' }, bucket: 'cons', feedback: { vi: 'Bò không tự tạo được chất hữu cơ mà phải ăn cỏ, nên là sinh vật tiêu thụ bậc 1.', en: 'A cow cannot make organic matter; it eats grass: a first-order consumer.' } },
-              { text: { vi: 'Con cá rô', en: 'A climbing perch' }, bucket: 'cons', feedback: { vi: 'Cá rô ăn tép, ấu trùng, nên là sinh vật tiêu thụ.', en: 'The perch eats shrimps and larvae, so it is a consumer.' } },
+              { text: { vi: 'Con cá rô', en: 'A climbing perch' }, bucket: 'cons', feedback: { vi: 'Cá rô phải ăn sinh vật khác mới sống được, nên là sinh vật tiêu thụ.', en: 'The perch must eat other living things to survive, so it is a consumer.' } },
               { text: { vi: 'Con đại bàng', en: 'An eagle' }, bucket: 'cons', feedback: { vi: 'Đại bàng đứng cuối chuỗi nhưng vẫn ăn sinh vật khác, nên là sinh vật tiêu thụ.', en: 'The eagle is at the end of the chain but still eats other animals, so it is a consumer.' } },
               { text: { vi: 'Nấm mọc trên gỗ mục', en: 'Fungi on rotting wood' }, bucket: 'deco', feedback: { vi: 'Nấm không có diệp lục, sống nhờ phân giải gỗ mục thành chất vô cơ.', en: 'Fungi have no chlorophyll; they live by breaking rotting wood down into minerals.' } },
               { text: { vi: 'Vi khuẩn làm lá rụng mục ra', en: 'Bacteria rotting fallen leaves' }, bucket: 'deco', feedback: { vi: 'Những vi khuẩn này phân giải xác lá thành chất vô cơ trả lại đất.', en: 'These bacteria break dead leaves into minerals that go back to the soil.' } }
@@ -471,7 +479,7 @@
           { id: 'p-arrow-error', type: 'mcq', kind: 'find-error',
             prompt: { vi: 'Nam vẽ một chuỗi thức ăn đầy đủ ở vườn rau: sâu → chim sâu → diều hâu. Chuỗi này sai ở đâu?', en: 'Nam draws what he calls a complete garden food chain: caterpillar → songbird → hawk. What is wrong with it?' },
             options: [
-              { text: { vi: 'Thiếu sinh vật sản xuất, chẳng hạn cây cải, ở đầu chuỗi', en: 'It lacks a producer, such as a cabbage, at the start' }, correct: true, feedback: { vi: 'Đúng. Sâu không tự tạo chất hữu cơ. Trước nó phải có cây mà nó ăn.', en: 'Right. Caterpillars cannot make organic matter. The plant they eat must come first.' } },
+              { text: { vi: 'Thiếu sinh vật sản xuất, chẳng hạn cây cải, ở đầu chuỗi', en: 'It lacks a producer, such as a cabbage, at the start' }, correct: true, feedback: { vi: 'Sâu không tự tạo chất hữu cơ. Trước nó phải có cây mà nó ăn.', en: 'Caterpillars cannot make organic matter. The plant they eat must come first.' } },
               { text: { vi: 'Mũi tên phải đổi chiều, đi từ diều hâu về phía con sâu', en: 'The arrows must be reversed, from hawk to caterpillar' }, feedback: { vi: 'Chiều mũi tên của Nam đúng: từ con bị ăn tới con ăn.', en: 'Nam’s arrows are right: from the eaten to the eater.' } },
               { text: { vi: 'Diều hâu phải đứng đầu chuỗi vì nó săn được chim sâu', en: 'The hawk must come first because it hunts songbirds' }, feedback: { vi: 'Con ăn sau cùng đứng ở cuối chuỗi, không phải ở đầu.', en: 'The last eater stands at the end of the chain, not at the start.' } },
               { text: { vi: 'Phải thêm nấm vào giữa con sâu và chim sâu thì mới đủ', en: 'Fungi must be added between caterpillar and songbird' }, feedback: { vi: 'Nấm phân giải xác và chất thải, không đứng giữa sâu và chim sâu.', en: 'Fungi break down remains and waste; they do not stand between caterpillar and bird.' } }
@@ -483,9 +491,9 @@
             prompt: { vi: 'Ao nhà bác Ba có cá rô, tép, tảo, bèo, cùng bùn, nước và ánh sáng. Tập hợp nào là một hệ sinh thái?', en: 'Uncle Ba\'s pond has perch, shrimps, algae, duckweed, plus mud, water and light. Which set is an ecosystem?' },
             options: [
               { text: { vi: 'Tất cả các sinh vật cùng với bùn, nước và ánh sáng', en: 'All living things together with mud, water and light' }, correct: true, feedback: { vi: 'Hệ sinh thái gồm quần xã sinh vật cùng sinh cảnh, ở đây là bùn, nước và ánh sáng.', en: 'An ecosystem is the community plus its habitat, here the mud, water and light.' } },
-              { text: { vi: 'Chỉ tập hợp cá rô, tép, tảo và bèo trong ao', en: 'Only the perch, shrimps, algae and duckweed' }, feedback: { vi: 'Đó mới là quần xã. Còn thiếu sinh cảnh là bùn, nước, ánh sáng.', en: 'That is only the community. The habitat, mud, water and light, is missing.' } },
+              { text: { vi: 'Chỉ tập hợp cá rô, tép, tảo và bèo trong ao', en: 'Only the perch, shrimps, algae and duckweed' }, feedback: { vi: 'Đây mới là các loài sống chung, tức là quần xã. Vẫn còn thiếu.', en: 'These are only the species living together: a community. Something is still missing.' } },
               { text: { vi: 'Chỉ riêng đàn cá rô cùng loài trong cái ao', en: 'Only the single group of perch in the pond' }, feedback: { vi: 'Đàn cá rô cùng loài là một quần thể, chưa phải hệ sinh thái.', en: 'Perch of one species form a population, not an ecosystem.' } },
-              { text: { vi: 'Chỉ lớp bùn đáy, nước ao và ánh sáng trời', en: 'Only the bottom mud, pond water and sunlight' }, feedback: { vi: 'Đó là sinh cảnh, phần vô sinh. Thiếu sinh vật thì chưa thành hệ sinh thái.', en: 'That is the habitat, the non-living part. Without living things it is not an ecosystem.' } }
+              { text: { vi: 'Chỉ lớp bùn đáy, nước ao và ánh sáng trời', en: 'Only the bottom mud, pond water and sunlight' }, feedback: { vi: 'Đây mới là sinh cảnh, phần không sống của cái ao.', en: 'This is only the habitat, the non-living part of the pond.' } }
             ],
             explain: { vi: 'Quần thể là một loài, quần xã là nhiều loài, còn hệ sinh thái là quần xã cộng sinh cảnh.', en: 'Population: one species. Community: many species. Ecosystem: community plus habitat.' } },
 
@@ -512,9 +520,9 @@
 
           mcFull('b8-eco-whatif-drought-rice', 'what-if', q('Xét chuỗi ngô → chuột đồng → cú mèo. Nếu hạn hán kéo dài làm ruộng ngô còi cọc (minh hoạ), số chuột đồng và cú mèo lúc đầu có thể đổi thế nào?', 'In the chain maize → field mouse → owl, if a long drought stunts the maize (illustrative), how may field mouse and owl numbers change at first?'),
             { svg: picDrought, alt: q('Ba khung chuỗi thức ăn: ruộng ngô còi cọc do hạn (minh hoạ) nối mũi tên sang chuột đồng có dấu hỏi và cú mèo có dấu hỏi.', 'Three-box chain: drought-stunted maize (illustrative) pointing to field mouse marked ? and owl marked ?.') }, [
-              [q('Chuột đồng có thể giảm vì thiếu ngô, kéo theo cú mèo giảm', 'Field mice may fall from less maize, and owls may fall too'), q('Đúng. Ngô là sinh vật sản xuất mở đầu chuỗi; khi ngô còi cọc do hạn, lúc đầu chuột đồng thiếu thức ăn có thể giảm, rồi cú mèo cũng có thể giảm theo.', 'Right. Maize is the producer starting the chain; when drought stunts maize, field mice may fall at first from food shortage, and owls may then fall too.')],
-              [q('Chuột đồng tăng mạnh vì trời khô nóng, còn cú mèo vẫn giữ nguyên', 'Field mice surge in hot dry weather while owl numbers never shift'), q('Khi nguồn thức ăn chính là ngô còi cọc và ít đi, chuột đồng khó tăng mạnh mà thường giảm trước, kéo theo cú mèo thiếu mồi.', 'When their main food (maize) becomes scarce, field mice cannot surge; both mice and owls may decline.')],
-              [q('Chỉ có cây ngô giảm, còn chuột đồng và cú mèo giữ nguyên', 'Only maize decreases while field mice and owls stay same'), q('Các mắt xích phụ thuộc nguồn thức ăn của mắt xích đứng trước; sinh vật sản xuất giảm có thể kéo các bậc tiêu thụ giảm theo.', 'Each link relies on the one before it for food; fewer producers can reduce the consumers above them.')]
+              [q('Chuột đồng có thể giảm vì thiếu ngô, kéo theo cú mèo giảm', 'Field mice may fall from less maize, and owls may fall too'), q('Ngô là sinh vật sản xuất mở đầu chuỗi; khi ngô còi cọc do hạn, lúc đầu chuột đồng thiếu thức ăn có thể giảm, rồi cú mèo cũng có thể giảm theo.', 'Maize is the producer starting the chain; when drought stunts maize, field mice may fall at first from food shortage, and owls may then fall too.')],
+              [q('Chuột đồng tăng mạnh vì trời khô nóng, còn cú mèo vẫn giữ nguyên', 'Field mice surge in hot dry weather while owl numbers never shift'), q('Muốn đông lên thì chuột phải có đủ thức ăn. Trong chuỗi này chuột ăn gì?', 'To grow in number, mice need enough food. What do mice eat in this chain?')],
+              [q('Chỉ có cây ngô giảm, còn chuột đồng và cú mèo giữ nguyên', 'Only maize decreases while field mice and owls stay same'), q('Con đi theo từng mũi tên: ít ngô thì ai thiếu ăn trước, rồi tới ai?', 'Follow each arrow: with less maize, who goes short of food first, and who next?')]
             ], q('Nhân tố vô sinh (hạn kéo dài) làm giảm sinh vật sản xuất (ngô), nên lúc đầu các mắt xích tiêu thụ đứng sau (chuột đồng, rồi cú mèo) có thể giảm vì thiếu thức ăn.', 'Prolonged drought reduces the producer (maize), so consumers above it (field mice, then owls) may decline at first from food shortage.')),
 
           { id: 'p-no-frogs', type: 'multi', kind: 'what-if',
@@ -532,7 +540,7 @@
           { id: 'p-no-decomposers', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Giả sử đất rừng không còn nấm và vi khuẩn phân giải. Lá rụng rất dày, vậy vì sao cây vẫn dần thiếu chất khoáng?', en: 'Suppose forest soil has no decomposing fungi or bacteria left. Fallen leaves lie thick, so why do trees slowly run short of minerals?' },
             options: [
-              { text: { vi: 'Vì chất khoáng còn nằm trong lá chưa bị phân giải', en: 'Because the minerals stay locked in leaves that do not rot' }, correct: true, feedback: { vi: 'Đúng. Rễ không hút được chất khoáng khi nó còn nằm trong xác lá.', en: 'Right. Roots cannot take up minerals that are still locked in dead leaves.' } },
+              { text: { vi: 'Vì chất khoáng còn nằm trong lá chưa bị phân giải', en: 'Because the minerals stay locked in leaves that do not rot' }, correct: true, feedback: { vi: 'Rễ không hút được chất khoáng khi nó còn nằm trong xác lá.', en: 'Roots cannot take up minerals that are still locked in dead leaves.' } },
               { text: { vi: 'Vì lớp lá rụng dày hút hết chất khoáng trong đất', en: 'Because thick leaf litter soaks up all the soil minerals' }, feedback: { vi: 'Lá đã rụng không hút chất khoáng từ đất nữa.', en: 'Fallen leaves no longer take minerals from the soil.' } },
               { text: { vi: 'Vì rễ cây phải ăn nấm thì mới có được chất khoáng', en: 'Because roots must eat fungi in order to get minerals' }, feedback: { vi: 'Rễ hút chất khoáng tan trong nước, không ăn nấm.', en: 'Roots take in minerals dissolved in water; they do not eat fungi.' } }
             ],
@@ -548,15 +556,15 @@
             prompt: { vi: 'Vì sao các chuỗi thức ăn chăn thả trên cạn thường bắt đầu từ cây xanh, chứ không phải từ động vật?', en: 'Why do grazing food chains on land usually start with green plants rather than animals?' },
             options: [
               { text: { vi: 'Cây xanh quang hợp tự tạo chất hữu cơ cho chuỗi', en: 'Plants make organic matter through photosynthesis' }, correct: true, feedback: { vi: 'Như bài quang hợp lớp 7, cây dùng ánh sáng, nước và carbon dioxide để tạo chất hữu cơ, mở đầu chuỗi thức ăn chăn thả.', en: 'As in grade 7 photosynthesis, plants use light, water and carbon dioxide to make organic matter for the chain.' } },
-              { text: { vi: 'Cây xanh đứng yên nên bị động vật ăn trước tiên', en: 'Green plants stay still, so animals eat them first' }, feedback: { vi: 'Đứng yên không quyết định thứ tự. Cây xanh đứng đầu vì tự tạo chất hữu cơ.', en: 'Staying still does not decide it. Plants come first because they make organic matter.' } },
-              { text: { vi: 'Cây xanh hút sẵn toàn bộ chất hữu cơ từ đất', en: 'Green plants absorb ready-made food from soil' }, feedback: { vi: 'Đất chỉ cho cây nước và chất khoáng. Chất hữu cơ do lá tự tạo nhờ quang hợp.', en: 'Soil only gives water and minerals. Organic matter is made in leaves by photosynthesis.' } }
+              { text: { vi: 'Cây xanh đứng yên nên bị động vật ăn trước tiên', en: 'Green plants stay still, so animals eat them first' }, feedback: { vi: 'San hô cũng đứng yên mà không đứng đầu chuỗi. Con nghĩ xem cây lấy thức ăn từ đâu.', en: 'Corals stay still too, yet they do not start a chain. Think about where a plant gets its food.' } },
+              { text: { vi: 'Cây xanh hút sẵn toàn bộ chất hữu cơ từ đất', en: 'Green plants absorb ready-made food from soil' }, feedback: { vi: 'Đất chỉ cho cây nước và chất khoáng, không cho sẵn chất hữu cơ.', en: 'Soil gives a plant only water and minerals, not ready-made organic matter.' } }
             ],
             explain: { vi: 'Cây xanh dùng năng lượng ánh sáng để tạo chất hữu cơ từ nước và carbon dioxide. Vì vậy chuỗi thức ăn chăn thả trên cạn thường bắt đầu từ cây xanh.', en: 'Green plants use light energy to make organic matter from water and carbon dioxide. That is why grazing food chains on land usually start with green plants.' } },
 
           { id: 'a-natural-enemy', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Người trồng lúa muốn nhện và ong kí sinh ở lại ruộng để ăn bớt sâu, rầy. Việc nào có ích nhất?', en: 'Rice growers want spiders and parasitic wasps to stay and keep pests down. Which action helps most?' },
             options: [
-              { text: { vi: 'Trồng hoa ven bờ ruộng để chúng có chỗ ở và mật hoa', en: 'Grow flowers along the banks as shelter and nectar' }, correct: true, feedback: { vi: 'Đúng. Có chỗ trú và mật hoa thì thiên địch dễ ở lại gần ruộng.', en: 'Right. With shelter and nectar, natural enemies are more likely to stay near the field.' } },
+              { text: { vi: 'Trồng hoa ven bờ ruộng để chúng có chỗ ở và mật hoa', en: 'Grow flowers along the banks as shelter and nectar' }, correct: true, feedback: { vi: 'Có chỗ trú và mật hoa thì thiên địch dễ ở lại gần ruộng.', en: 'With shelter and nectar, natural enemies are more likely to stay near the field.' } },
               { text: { vi: 'Dọn sạch mọi cây cỏ ven bờ để chúng dễ tìm thấy sâu', en: 'Clear all plants from the banks so they find pests easily' }, feedback: { vi: 'Mất cây cỏ ven bờ thì thiên địch mất chỗ trú.', en: 'Without plants on the banks, natural enemies lose their shelter.' } },
               { text: { vi: 'Diệt sạch sâu từ đầu vụ để chúng khỏi mất công săn', en: 'Wipe out all pests early so they need not hunt at all' }, feedback: { vi: 'Không còn mồi thì thiên địch cũng bỏ đi.', en: 'With no prey left, natural enemies leave as well.' } }
             ],
@@ -572,11 +580,11 @@
             explain: { vi: 'Ủ phân là nhờ sinh vật phân giải trả chất vô cơ về đất, giúp khép kín vòng chất trong hệ sinh thái.', en: 'Composting uses decomposers to return minerals to the soil, closing the loop of matter in the ecosystem.' } },
 
           { id: 'a-diverse', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Một khu rừng có hàng trăm loài, còn một ruộng chỉ có vài loài. Mất một loài thì nơi nào ít bị xáo trộn hơn?', en: 'A forest has hundreds of species; a field has only a few. If one species is lost, which is less upset?' },
+            prompt: { vi: 'Một khu rừng có hàng trăm loài, còn một ruộng có ít loài hơn nhiều. Mất một loài thì nơi nào thường ít bị xáo trộn hơn?', en: 'A forest has hundreds of species; a field has far fewer. If one species is lost, which is usually less upset?' },
             options: [
               { text: { vi: 'Khu rừng, vì loài ăn nó còn mồi khác', en: 'The forest: its predators have other prey' }, correct: true, feedback: { vi: 'Lưới thức ăn nhiều loài có nhiều đường đi. Mất một mồi, con ăn nó vẫn còn mồi khác để sống.', en: 'A web with many species has many paths. Lose one prey and its predators still have others.' } },
-              { text: { vi: 'Ruộng, vì có ít loài nên ít bị ảnh hưởng', en: 'The field: fewer species, so fewer are affected' }, feedback: { vi: 'Ít loài nghĩa là mỗi loài chỉ có ít mồi. Mất một mồi là con ăn nó dễ đói ngay.', en: 'Few species means each one has little choice of food. Lose one prey and its predators go hungry fast.' } },
-              { text: { vi: 'Như nhau, vì mất một loài thì nơi nào cũng vậy', en: 'The same: losing a species is the same anywhere' }, feedback: { vi: 'Không như nhau. Lưới càng nhiều mắt xích chung thì thay đổi càng nhẹ bớt đi.', en: 'Not the same. The more shared links a web has, the more the shock is spread out.' } }
+              { text: { vi: 'Ruộng, vì có ít loài nên ít bị ảnh hưởng', en: 'The field: fewer species, so fewer are affected' }, feedback: { vi: 'Con đang đếm số loài. Hãy hỏi tiếp: loài vừa mất là thức ăn của ai, và kẻ ấy còn gì để ăn?', en: 'You are counting species. Ask next: who ate the lost species, and what else can it eat?' } },
+              { text: { vi: 'Như nhau, vì mất một loài thì nơi nào cũng vậy', en: 'The same: losing a species is the same anywhere' }, feedback: { vi: 'Con thử đếm xem ở mỗi nơi, con ăn thịt còn mấy món khác để thay.', en: 'For each place, count how many other foods a predator could switch to.' } }
             ],
             explain: { vi: 'Đa dạng sinh học thường giúp hệ sinh thái ổn định hơn. Vì thế ta cần bảo vệ nhiều loài, không chỉ những loài có ích trước mắt.', en: 'Biodiversity usually makes ecosystems more stable. That is why we protect many species, not only the obviously useful ones.' } },
 
@@ -585,8 +593,8 @@
             prompt: { vi: 'Nhìn sơ đồ ba cấp tổ chức. Nếu nước ruộng bị ô nhiễm nặng, vì sao cả hệ sinh thái đều bị ảnh hưởng?', en: 'Look at the three-level diagram. If the field water is heavily polluted, why is the whole ecosystem affected?' },
             options: [
               { text: { vi: 'Sinh cảnh thay đổi làm nhiều quần thể suy giảm', en: 'A changed habitat affects many populations' }, correct: true, feedback: { vi: 'Nước là phần của sinh cảnh. Nước ô nhiễm làm ếch, lúa và nhiều loài trong quần xã cùng suy giảm, kéo lệch cả hệ sinh thái.', en: 'Water is part of the habitat. Polluted water harms frogs, rice and other species in the community, upsetting the ecosystem.' } },
-              { text: { vi: 'Chỉ quần thể ếch bị ảnh hưởng, các loài khác vẫn giữ nguyên', en: 'Only the frog population is affected while others stay fine' }, feedback: { vi: 'Lúa, sâu và chuột đều sống chung trong một sinh cảnh và gắn với nhau qua lưới thức ăn nên không thể tách rời.', en: 'Rice, caterpillars and rats share the same habitat and food web, so they cannot stay unaffected.' } },
-              { text: { vi: 'Nước là yếu tố vô sinh nên không hại quần xã', en: 'Water is abiotic so it cannot harm life' }, feedback: { vi: 'Nhân tố vô sinh như nước, đất, ánh sáng tác động trực tiếp tới sự sống của mọi quần thể trong quần xã.', en: 'Abiotic factors like water, soil and light directly affect every population in the community.' } }
+              { text: { vi: 'Chỉ quần thể ếch bị ảnh hưởng, các loài khác vẫn giữ nguyên', en: 'Only the frog population is affected while others stay fine' }, feedback: { vi: 'Con nhìn khung quần xã trong hình: ngoài ếch, còn loài nào cần nước ruộng?', en: 'Look at the community frame: besides frogs, which species need the field water?' } },
+              { text: { vi: 'Nước là yếu tố vô sinh nên không hại quần xã', en: 'Water is abiotic so it cannot harm life' }, feedback: { vi: 'Vô sinh chỉ có nghĩa là không sống. Con thử tìm một loài trong ruộng không cần nước.', en: 'Abiotic only means not living. Try to find a species in the field that needs no water.' } }
             ],
             explain: { vi: 'Quần thể nằm trong quần xã, quần xã gắn chặt với sinh cảnh. Giữ sạch sinh cảnh chính là bảo vệ cả hệ sinh thái.', en: 'Populations live inside a community, tied closely to its habitat. Protecting the habitat protects the whole ecosystem.' } }
         ],

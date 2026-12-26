@@ -1,6 +1,16 @@
 /* b8-excretion - Human excretory system (Science 8, Chapter VII, Lesson 35, SGK KHTN 8 KNTT pp. 146-149).
  * Sources (reviewer read them 24/12/2026): blood in urine https://www.nhs.uk/conditions/blood-in-urine/ ;
  * kidney stones https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/eating-diet-nutrition
+ * Version 6, read 26/12/2026: filter and what stays in the blood, 180 L and about 19% of the plasma filtered, 1-2 L of urine, water, sodium (540 g in,
+ * 537 g back) and creatinine: OpenStax Anatomy and Physiology 2e, 25.5 and 25.6; ureters about 30 cm with waves of peristalsis, sphincter: 25.2,
+ * https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption ;
+ * more antidiuretic hormone at night (hook): https://theconversation.com/why-do-i-wake-up-thirsty-183731 ;
+ * more urine in the cold: https://theconversation.com/why-do-i-need-to-pee-more-in-the-cold-184236 (both by university authors);
+ * dark and scant urine with fever, diarrhoea: https://www.nhs.uk/conditions/dehydration/ ; beetroot or blood: https://www.nhs.uk/symptoms/blood-in-urine/ ;
+ * vitamin C not stored: https://medlineplus.gov/ency/article/002404.htm ; vitamin B2 and bright yellow urine: https://lpi.oregonstate.edu/mic/vitamins/riboflavin ;
+ * glomerulonephritis follows a strep infection (immune response, kidney failure is rare):
+ * https://www.cdc.gov/group-a-strep/about/post-streptococcal-glomerulonephritis.html ;
+ * diabetes and high blood pressure, dialysis or transplant: https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/what-is-kidney-failure
  * Reuses drawing helpers from lessons/b8-excretion/widgets.js so pictures and lab stay consistent.
  */
 (function (root) {
@@ -20,21 +30,45 @@
   function ln(d, color, w) { return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
 
   /* ---------------- figures (real anatomical & physical drawings, >=23px VI/shared) ---------------- */
+  /* The same person, two cups: the evening before and this morning. Amounts are drawn equal: only the colour is asked about. */
   var picHook = pic(
-    /* blood vessel tube entering from left */
-    '<path d="M20,62 Q64,52 108,62 L108,92 Q64,82 20,92 Z" fill="#fee2e2" stroke="' + BLOOD + '" stroke-width="3"/>' +
-    '<circle cx="44" cy="74" r="6" fill="' + BLOOD + '"/><circle cx="68" cy="78" r="4" fill="' + UREA + '"/><circle cx="86" cy="70" r="4" fill="' + URINE_DARK + '"/>' +
-    arrow(114, 76, 148, 76, BLOOD, 5) +
-    /* two kidneys, each with one artery (red, from the aorta) and one vein (blue, to the vena cava) */
-    ln('M246,18 L246,132', BLOOD, 7) + ln('M243,70 L206,70', BLOOD, 4) +
-    ln('M230,18 L230,132', C.vein, 7) + ln('M227,82 L206,82', C.vein, 4) +
-    ln('M249,70 L270,70', BLOOD, 4) + ln('M233,82 L270,82', C.vein, 4) +
-    D.kidney(194, 76, 1, 1) + D.kidney(282, 76, -1, 1) +
-    /* dialysis machine: filter column on far right */
-    '<rect x="342" y="34" width="38" height="84" rx="14" fill="#e0f2fe" stroke="' + WATER + '" stroke-width="3"/>' +
-    ln('M354,44 L354,108 M361,44 L361,108 M368,44 L368,108', '#38bdf8', 2) +
-    lab(200, 162, 'Máu qua thận & máy lọc', 'Blood, kidneys & dialyzer', KIDNEY, 23) +
-    lab(200, 214, 'Máy chạy thận thay việc nào?', 'Which job does dialysis replace?', INK, 23), 256);
+    '<circle cx="106" cy="40" r="17" fill="#fbbf24" stroke="#d97706" stroke-width="2.5"/>' + ln('M106,12 L106,17 M106,63 L106,68 M78,40 L83,40 M129,40 L134,40 M86,20 L90,24 M122,56 L126,60 M86,60 L90,56 M122,24 L126,20', '#d97706', 3) +
+    /* the night between the two cups, then a rising sun */
+    '<path d="M202,96 A20,20 0 1 0 214,128 A17,17 0 1 1 202,96 Z" fill="#c7d2fe" stroke="#4338ca" stroke-width="2.5"/>' +
+    '<path d="M277,56 A17,17 0 0 1 311,56 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2.5"/>' + ln('M262,56 H326 M294,28 L294,33 M270,38 L274,42 M318,38 L314,42', '#d97706', 3) +
+    '<g transform="translate(0 62)">' + D.cup(106, 76, '#fef08a', 'evening') + D.cup(294, 76, '#e0a100', 'morning') + '</g>' + arrow(178, 176, 222, 176, MUTED, 5) +
+    lab(106, 280, 'Chiều qua', 'Last afternoon', INK, 23) + lab(294, 280, 'Sáng nay', 'This morning', INK, 23), 316);
+
+  /* Where wastes come from: any cell gives off CO2, the liver makes urea; both go into the blood. */
+  var picWaste = pic(
+    '<circle cx="90" cy="76" r="42" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><circle cx="90" cy="76" r="14" fill="#b45309"/>' +
+    '<path d="M232,90 C250,58 330,58 366,72 C368,108 332,110 310,122 C288,142 240,140 232,90 Z" fill="#92400e" stroke="#451a03" stroke-width="3"/>' +
+    '<path d="M20,204 H380" fill="none" stroke="' + BLOOD + '" stroke-width="36" stroke-linecap="round"/><path d="M20,204 H380" fill="none" stroke="#fee2e2" stroke-width="29" stroke-linecap="round"/>' +
+    arrow(90, 124, 90, 180, MUTED, 5) + arrow(290, 144, 290, 180, UREA, 5) +
+    [40, 150, 206, 350].map(function (x) { return '<circle cx="' + x + '" cy="204" r="9" fill="' + BLOOD + '"/>'; }).join('') +
+    '<circle cx="84" cy="204" r="6" fill="' + MUTED + '"/><circle cx="112" cy="204" r="6" fill="' + MUTED + '"/><circle cx="276" cy="204" r="6" fill="' + UREA + '"/><circle cx="306" cy="204" r="6" fill="' + UREA + '"/>' +
+    lab(40, 152, 'CO₂', 'CO₂', MUTED, 23) + lab(236, 168, 'urea', 'urea', UREA, 23) + lab(190, 50, 'Tế bào', 'Cell', '#b45309', 23) + lab(300, 24, 'Gan', 'Liver', '#92400e', 23) +
+    lab(200, 252, 'Máu', 'Blood', KIDNEY, 23), 288);
+
+  /* Causes of kidney failure: chain-forming bacteria (streptococci), sugar in the blood, high blood pressure -> a pale, shrunken kidney. */
+  var picFail = pic(
+    [0, 1, 2, 3, 4].map(function (i) { return '<circle class="strep" cx="' + (22 + i * 15) + '" cy="' + (58 + (i % 2) * 9) + '" r="8.5" fill="#a78bfa" stroke="#5b21b6" stroke-width="2"/>'; }).join('') +
+    '<path d="M30,120 L52,108 L74,120 L74,144 L52,156 L30,144 Z" fill="#fff" stroke="#0f766e" stroke-width="3"/><path d="M30,120 L52,132 L74,120 M52,132 L52,156" fill="none" stroke="#0f766e" stroke-width="2.5"/>' +
+    '<circle cx="52" cy="212" r="26" fill="#fff" stroke="' + BLOOD + '" stroke-width="4"/>' + ln('M52,212 L66,198', BLOOD, 4) + '<circle cx="52" cy="212" r="4" fill="' + BLOOD + '"/>' +
+    lab(101, 60, 'Liên cầu khuẩn', 'Strep bacteria', '#5b21b6', 23, 'start') + lab(101, 134, 'Đái tháo đường', 'Diabetes', '#0f766e', 23, 'start') + lab(101, 210, 'Huyết áp cao', 'High blood pressure', BLOOD, 23, 'start') +
+arrow(318, 62, 342, 90, MUTED, 4) + arrow(312, 130, 330, 130, MUTED, 4) + arrow(334, 200, 346, 176, MUTED, 4) +
+    D.kidney(362, 130, 1, 0.8, 'fill="#e2e8f0" stroke="#64748b" stroke-width="3"'), 262);
+
+  /* Dialysis: blood leaves the arm, runs through the filter column, comes back. What crosses the membrane is a question (a-dialysis), so it is not drawn. */
+  var picDialysis = pic(
+    '<path d="M14,150 H150 C172,150 176,190 150,190 H14 Z" fill="#ffedd5" stroke="#9a3412" stroke-width="3"/>' +
+    '<path class="to-machine" d="M96,162 V52 H262" fill="none" stroke="' + BLOOD + '" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>' + arrow(150, 52, 196, 52, '#7f1d1d', 4) +
+    '<path class="from-machine" d="M262,206 H226 V176 H128" fill="none" stroke="' + BLOOD + '" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>' + arrow(214, 176, 172, 176, '#7f1d1d', 4) +
+    '<rect x="256" y="34" width="64" height="190" rx="18" fill="#e0f2fe" stroke="' + WATER + '" stroke-width="3"/>' + ln('M272,52 L272,206 M288,52 L288,206 M304,52 L304,206', '#38bdf8', 3) +
+    lab(62, 222, 'Tay', 'Arm', '#9a3412', 23) + lab(288, 254, 'Máy lọc máu', 'Dialysis machine', WATER, 23), 290);
+
+  /* The plain filtering unit of the lab: arrows go back to the blood; no substance is named. */
+  var picTubule = pic(D.tubule({ where: 'back' }), 290);
 
   var picOrgans = pic(
     /* 1. Lungs (trachea + two pink lobes) */
@@ -52,7 +86,7 @@
     '<path d="M312,68 C286,68 282,134 312,134 C324,134 324,118 318,108 C314,102 318,92 322,84 C326,76 320,68 312,68 Z" fill="' + C.kidneySoft + '" stroke="' + KIDNEY + '" stroke-width="3"/>' +
     '<path d="M348,68 C374,68 378,134 348,134 C336,134 336,118 342,108 C346,102 342,92 338,84 C334,76 340,68 348,68 Z" fill="' + C.kidneySoft + '" stroke="' + KIDNEY + '" stroke-width="3"/>' +
     ln('M318,112 L324,152 M342,112 L336,152', URINE_DARK, 4) +
-    lab(330, 184, 'Thận', 'Kidneys', KIDNEY, 23) + lab(330, 232, 'Nước tiểu', 'Urine', MUTED, 23), 272);
+    lab(330, 184, 'Thận', 'Kidneys', KIDNEY, 23) + lab(325, 232, 'Nước tiểu', 'Urine', MUTED, 23), 272);
 
   var picSystem = pic(D.system({ labels: true }), 318);
   var picFilter = pic(D.filterSvg({ filtered: true }), 356);
@@ -62,7 +96,7 @@
     '<path class="blood-in" d="M20,96 L238,96" fill="none" stroke="' + BLOOD + '" stroke-width="13" stroke-linecap="round"/>' + arrow(96, 96, 150, 96, '#fff', 3) +
     '<path class="blood-out" d="M238,132 L20,132" fill="none" stroke="' + C.vein + '" stroke-width="13" stroke-linecap="round"/>' + arrow(150, 132, 96, 132, '#fff', 3) +
     ln('M246,146 C230,172 228,200 228,238', C.bladderEdge, 8) + D.kidney(258, 114, -1, 1.4) +
-    lab(100, 52, 'Máu đi vào', 'Blood going in', KIDNEY, 23) + lab(100, 176, 'Máu đi ra: ?', 'Blood going out: ?', '#1d4ed8', 23) +
+    lab(100, 52, 'Máu đi vào', 'Blood in', KIDNEY, 23) + lab(100, 176, 'Máu đi ra: ?', 'Blood out: ?', '#1d4ed8', 23) +
     lab(350, 112, 'Thận', 'Kidney', KIDNEY, 23) + lab(310, 222, 'Nước tiểu', 'Urine', C.tubeText, 23), 262);
 
   /* p-stones: the same 10 g of salts in 2 L and in 0.8 L; both drawn in one colour so that the picture does not tell who is at risk */
@@ -72,8 +106,8 @@
       '<rect class="urine" data-litres="' + litres + '" x="' + (x - 43) + '" y="' + (153 - h).toFixed(1) + '" width="86" height="' + h.toFixed(1) + '" rx="6" fill="#fde047"/>';
   }
   var picJars = pic(jar(110, 2) + jar(290, 0.8) +
-    lab(110, 188, 'An: 2 lít', 'An: 2 L', INK, 23) + lab(290, 188, 'Bình: 0,8 lít', 'Binh: 0.8 L', INK, 23) +
-    lab(200, 242, 'Mỗi bạn thải 10 g muối', 'Each passes 10 g of salts', INK, 23), 282);
+    lab(110, 188, 'An: 2 lít', 'An: 2 L', INK, 23) + lab(290, 188, 'Bình: 0,8 lít', 'Binh: 0.8 L', INK, 23) +
+    lab(200, 242, 'Mỗi bạn thải 10 g muối', 'Each passes 10 g of salts', INK, 23), 282);
 
   var picCompare = pic(
     /* left: real kidney with vessels */
@@ -114,12 +148,12 @@
     '<path d="M86,92 L128,92 L128,130 L86,130 Z" fill="#fde7d4" stroke="#d97706" stroke-width="2.5"/>' +
     '<path d="M107,72 Q113,82 107,88 Q101,82 107,72 Z" fill="#38bdf8" stroke="' + WATER + '" stroke-width="1.5"/>' +
     D.kidney(162, 106, 1, 0.68) +
-    lab(390, 100, 'Phổi, da, thận', 'Lungs, skin, kidneys', '#0369a1', 23, 'end') +
-    /* Row 2: urine pathway */
+    lab(390, 100, 'Phổi, da, thận', 'Lung, skin, kidney', '#0369a1', 23, 'end') +
+    /* Row 2: kidney and bladder. The order of the four parts is p-path's question, so it is not written here */
     D.kidney(42, 172, 1, 0.62) + arrow(66, 172, 98, 172, URINE_DARK, 4) +
     '<ellipse cx="130" cy="172" rx="26" ry="20" fill="' + C.bladder + '" stroke="' + BLADDER_EDGE + '" stroke-width="2.5"/>' + arrow(160, 172, 192, 172, URINE_DARK, 4) +
-    lab(390, 164, 'Thận → ống dẫn', 'Kidneys → ureters', BLADDER_EDGE, 23, 'end') +
-    lab(390, 214, '→ bóng đái → ống đái', '→ bladder → urethra', BLADDER_EDGE, 23, 'end') +
+    lab(390, 164, 'Thận lọc máu', 'Kidneys filter', BLADDER_EDGE, 23, 'end') +
+    lab(390, 214, 'Bóng đái chứa tạm', 'The bladder stores', BLADDER_EDGE, 23, 'end') +
     /* Row 3: protection */
     '<path d="M22,262 L30,322 L66,322 L74,262 Z" fill="#bae6fd" stroke="' + WATER + '" stroke-width="2.5"/>' +
     '<circle cx="122" cy="292" r="26" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' + ln('M110,292 L119,301 L136,282', GREEN, 4) +
@@ -136,7 +170,7 @@
   var picFiltrate = pic(
     /* 1. Glomerulus capillary tuft */
     '<circle cx="54" cy="108" r="38" fill="#fee2e2" stroke="' + KIDNEY + '" stroke-width="3"/>' +
-    ln('M32,104 Q44,82 56,104 T76,104 M36,118 Q54,96 72,118', BLOOD, 3) +
+    ln('M32,104 Q44,82 56,104 Q68,126 76,104 M36,118 Q54,96 72,118', BLOOD, 3) +
     arrow(96, 108, 126, 108, INK, 4) +
     /* 2. Filtrate capsule holding the 8 particles */
     '<ellipse cx="190" cy="108" rx="60" ry="48" fill="#e0f2fe" stroke="' + WATER + '" stroke-width="3"/>' +
@@ -145,9 +179,9 @@
     arrow(254, 108, 286, 108, INK, 4) + lab(270, 86, '?', '?', PURPLE, 28) +
     /* 3. Urine beaker */
     '<path d="M294,68 L302,148 Q304,154 312,154 L364,154 Q372,154 374,148 L382,68 Z" fill="#fef3c7" stroke="' + BLADDER_EDGE + '" stroke-width="3"/>' +
-    lab(54, 184, 'Cầu thận', 'Glomerulus', KIDNEY, 23) +
-    lab(190, 184, 'Dịch lọc', 'Filtrate', WATER, 23) +
-    lab(338, 184, 'Nước tiểu', 'Urine', BLADDER_EDGE, 23) +
+    lab(66, 184, 'Cầu thận', 'Glomerulus', KIDNEY, 23) +
+    lab(194, 184, 'Dịch lọc', 'Filtrate', WATER, 23) +
+    lab(326, 184, 'Nước tiểu', 'Urine', BLADDER_EDGE, 23) +
     lab(200, 236, 'nước, glucose, muối, urea', 'water, glucose, salts, urea', INK, 23), 274);
 
   /* both kidneys (same outline as the lab); the right one greyed out: it does not work. No ureters, no arrows: the child decides the path. */
@@ -168,7 +202,7 @@
 
   KL.registerLesson({
     id: 'b8-excretion',
-    version: 5,
+    version: 6,
     minutes: 30,
     summary: q('Mỗi ngày tế bào tạo ra nhiều chất thải. Cơ thể lọc máu, tạo nước tiểu và bảo vệ hệ bài tiết bằng cách nào?',
       'Every day cells produce wastes. How does the body filter blood, form urine, and keep the excretory system healthy?'),
@@ -200,76 +234,76 @@
     steps: {
       /* 1 ---------------------------------------------------------------- */
       hook: {
-        scenario: q('Khi hai quả thận bị suy nặng, người bệnh thường phải lọc máu định kì bằng máy chạy thận nhân tạo — bên cạnh phương án ghép thận.',
-          'When both kidneys fail severely, patients often need regular blood filtering on a dialysis machine — alongside kidney transplantation.'),
-        figure: { svg: picHook, alt: q('Hình minh hoạ mạch máu dẫn tới hai quả thận và cột lọc của máy chạy thận nhân tạo.', 'Illustration showing a blood vessel leading to two kidneys alongside a dialysis filter column.') },
-        prompt: q('Vì sao khi hai quả thận suy nặng, cơ thể sẽ gặp nguy hiểm nếu không được lọc máu kịp thời?', 'Why does the body face serious danger if both kidneys fail and blood is not filtered in time?'),
+        scenario: q('Nam ngủ một mạch tới sáng. Lần đi tiểu đầu tiên, Nam thấy nước tiểu vàng sẫm hơn hẳn chiều qua, dù bữa tối ăn như mọi ngày.',
+          'Nam slept right through the night. The first time he went to the toilet, his urine was much darker yellow than the afternoon before, though dinner was the usual.'),
+        figure: { svg: picHook, alt: q('Hai cốc nước tiểu: chiều qua vàng nhạt, sáng nay vàng sẫm.', 'Two cups of urine: pale yellow last afternoon, dark yellow this morning.') },
+        prompt: q('Con đoán vì sao buổi sáng nước tiểu lại sẫm màu hơn?', 'Why do you think urine is darker in the morning?'),
         options: [
-          { text: q('Chất cặn bã từ trao đổi chất bị ứ đọng lại trong máu', 'Metabolic wastes build up inside the bloodstream') },
-          { text: q('Tế bào ngừng nhận chất dinh dưỡng từ ruột non', 'Cells stop getting nutrients from the small intestine') },
-          { text: q('Khí CO₂ không còn đường nào ra khỏi cơ thể', 'Carbon dioxide has no way left to leave the body') },
-          { text: q('Bóng đái phải lọc máu thay nên bị quá tải', 'The bladder must filter blood instead and is overloaded') }
+          { text: q('Cả đêm không uống, cơ thể phải giữ nước lại', 'With no drink all night, the body has to save water') },
+          { text: q('Thức ăn bữa tối ngấm dần vào nước tiểu', 'Food from dinner slowly soaks into the urine') },
+          { text: q('Cơ thể tạo ra chất bẩn nhiều nhất vào ban đêm', 'The body makes most of its waste during the night') },
+          { text: q('Cơ thể ngừng làm sạch máu trong lúc con ngủ', 'The body stops cleaning the blood while you sleep') }
         ],
         answer: 0,
-        reveal: q('Mỗi ngày tế bào tạo ra nhiều chất cặn bã; nếu hai quả thận không còn làm việc, các chất này ứ đọng trong máu gây ngộ độc cho cơ thể.',
-          'Cells produce metabolic wastes every day; if both kidneys stop working, those wastes build up in the blood and can poison the body.')
+        reveal: q('Đêm con không uống gì nên cơ thể giữ nước lại. Chất thải vẫn phải ra ngoài, nhưng tan trong ít nước hơn, vì vậy màu sẫm hơn. Chất thải ấy từ đâu tới, và cơ thể tách nó khỏi máu bằng cách nào?',
+          'You drink nothing at night, so the body saves water. Wastes still have to leave, but they are dissolved in less water, so the colour is darker. Where do these wastes come from, and how does the body take them out of the blood?')
       },
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: q('Con thực hiện lần lượt ba phần của mô hình: dự đoán rồi lọc máu ở cầu thận, bấm xem đủ 4 cơ quan bài tiết nước tiểu, và so sánh hai mức uống nước.',
-          'Work through all three parts of the lab: predict and run blood filtration, inspect all 4 urinary organs, and compare two water intake levels.'),
+        intro: q('Theo chân dòng máu vào thận qua bốn phần. Phần nào cũng vậy: con chọn một câu, đoán trước, rồi mới thấy kết quả. Chỉ tính lần đoán đầu.',
+          'Follow the blood into the kidney in four parts. Each works the same way: pick a case, guess, and only then see the result. Only your first guess counts.'),
         widget: 'b8-excretion/kidney-lab',
         tasks: [
-          { id: 'predict', auto: true, text: q('Ở phần **1. Lọc máu ở thận**, chọn dự đoán trước về tế bào máu đỏ.', 'In **1. Kidney filter**, pick your prediction about red blood cells first.') },
-          { id: 'filter', auto: true, text: q('Sau khi dự đoán, bấm **Bắt đầu lọc máu** để quan sát các hạt lớn nhỏ di chuyển.', 'After predicting, press **Run blood filtration** to watch how large and small particles move.') },
-          { id: 'pathway', auto: true, text: q('Ở phần **2. Các cơ quan bài tiết**, bấm xem đủ cả 4 cơ quan (các nút đang xếp ngẫu nhiên).', 'In **2. Urinary organs**, tap all 4 organs (buttons are in shuffled order).') },
-          { id: 'water', auto: true, text: q('Ở phần **3. Lượng nước uống**, bấm cả hai mức để so sánh màu nước tiểu và hạt tinh thể.', 'In **3. Water intake**, press both levels to compare urine colour and crystal specks.') }
+          { id: 'predict', auto: true, text: q('Mở **1. Qua màng lọc** và đoán đúng ngay lần đầu 4 câu.', 'Open **1. At the filter** and get 4 cases right on the first guess.') },
+          { id: 'filter', auto: true, text: q('Mở **2. Trong ống thận** và đoán đúng ngay lần đầu 4 câu.', 'Open **2. In the tubule** and get 4 cases right on the first guess.') },
+          { id: 'pathway', auto: true, text: q('Mở **3. Bộ phận nào?** và đoán đúng ngay lần đầu 4 câu.', 'Open **3. Which part?** and get 4 cases right on the first guess.') },
+          { id: 'water', auto: true, text: q('Mở **4. Nước tiểu đổi ra sao?** và đoán đúng ngay lần đầu 4 câu.', 'Open **4. How does urine change?** and get 4 cases right on the first guess.') }
         ]
       },
 
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: q('Mỗi ngày tế bào trao đổi chất và sinh ra chất cặn bã, chất độc như carbon dioxide hay urea. Nếu các chất này ứ đọng, cơ thể sẽ bị ngộ độc.',
-            'Every day cells carry out metabolism and produce wastes and toxins such as carbon dioxide and urea. If these build up, they poison the body.') },
-          { type: 'chain', title: q('Vai trò của hệ bài tiết và các cơ quan tham gia', 'Role of excretion and the organs involved'), items: [
+          { type: 'chain', title: q('Chất thải từ đâu tới, ra bằng đường nào', 'Where wastes come from and how they leave'), items: [
+            { svg: picWaste, alt: q('Tế bào thải CO₂ vào máu, gan tạo ra urea rồi đưa vào máu.', 'A cell releases CO₂ into the blood; the liver makes urea and passes it into the blood.'),
+              text: q('Tế bào nào cũng thải CO₂. Gan biến phần thừa của protein thành urea. Ứ lại nhiều trong máu, các chất này gây độc.', 'Every cell gives off CO₂. The liver turns surplus protein into urea. If much of these builds up in the blood, it is harmful.') },
             { svg: picOrgans, alt: q('Ba cơ quan bài tiết chính: phổi thải CO₂, da thải mồ hôi, thận tạo nước tiểu.', 'Three main excretory organs: lungs remove CO₂, skin releases sweat, kidneys form urine.'),
-              text: q('**Phổi** thải khí CO₂, **da** tiết mồ hôi, **thận** lọc máu. Mỗi cơ quan thải những chất khác nhau.', '**Lungs** give off CO₂, **skin** releases sweat and **kidneys** filter blood. Each removes different substances.') },
-            { svg: picFilter, alt: q('Sau khi lọc: tế bào máu và protein ở lại trong máu; một phần nước, glucose, muối và urea đã xuống dịch lọc.', 'After filtering: blood cells and protein stay in the blood; some of the water, glucose, salts and urea has moved into the filtrate.'),
-              text: q('Cầu thận tạo **dịch lọc cầu thận**; **ống thận** giữ lại chất có ích trả về máu, phần dư thành nước tiểu.', 'Glomeruli form **glomerular filtrate**; **tubules** reclaim useful substances to blood, leaving urine.') }
+              text: q('**Phổi** thải khí CO₂, **da** tiết mồ hôi, **thận** lọc máu. Mỗi cơ quan thải những chất khác nhau.', '**Lungs** give off CO₂, **skin** releases sweat and **kidneys** filter blood. Each removes different substances.') }
           ] },
           { type: 'check', question: { id: 'c-organs', type: 'mcq', kind: 'explain',
             prompt: q('Trời nóng, Tú ra nhiều mồ hôi và thở nhanh hơn. Vậy mà lượng urea trong máu gần như không giảm vì hai việc ấy. Vì sao?', 'On a hot day Tu sweats a lot and breathes faster, yet those two things hardly lower the urea in his blood. Why?'),
             options: [
               { text: q('Vì urea chủ yếu ra khỏi máu ở thận', 'Because urea mostly leaves the blood at the kidneys'), correct: true, feedback: q('Mồ hôi chỉ mang theo rất ít urea, còn hơi thở mang CO₂. Phần lớn urea đi theo nước tiểu.', 'Sweat carries only a little urea, and breath carries CO₂. Most urea leaves in urine.') },
-              { text: q('Vì urea chỉ thoát ra khi mồ hôi đã khô', 'Because urea only gets out once the sweat has dried'), feedback: q('Mồ hôi khô để lại một ít muối và rất ít urea trên da. Lượng đó nhỏ so với phần ra theo nước tiểu.', 'Dried sweat leaves some salt and very little urea on the skin. That is small compared with what leaves in urine.') },
+              { text: q('Vì urea chỉ thoát ra khi mồ hôi đã khô', 'Because urea only gets out once the sweat has dried'), feedback: q('Lúc còn ướt, mồ hôi đã mang theo chút urea đó rồi. Khô hay ướt thì lượng ấy vẫn rất ít.', 'Wet sweat already carried that bit of urea. Wet or dry, the amount is just as small.') },
               { text: q('Vì phổi giữ urea lại để dùng lần sau', 'Because the lungs keep the urea to use again later'), feedback: q('Phổi thải khí CO₂. Phổi không giữ urea và cũng không thải urea.', 'The lungs give off CO₂ gas. They neither keep urea nor remove it.') }
             ],
             explain: q('Mỗi cơ quan thải một loại chất chính: phổi thải CO₂, da thải mồ hôi, thận thải phần lớn các chất thải hoà tan như urea.', 'Each organ has its main waste: lungs give off CO₂, skin gives off sweat, and kidneys remove most dissolved wastes such as urea.')} },
-          { type: 'chain', title: q('Bốn bộ phận của hệ bài tiết nước tiểu', 'Four parts of the urinary system'), items: [
-            { svg: picSystem, alt: q('Hệ bài tiết nước tiểu gồm hai quả thận, hai ống dẫn nước tiểu, bóng đái và ống đái.', 'The urinary system: two kidneys, two ureters, bladder and urethra.'),
-              text: q('Hệ bài tiết nước tiểu có hai **thận**, **bóng đái** (bàng quang), hai **ống dẫn nước tiểu** và **ống đái**.', 'The urinary system has two **kidneys**, the **bladder**, two **ureters** and the **urethra**.') },
-            { svg: picCompare, alt: q('Hình so sánh thận (hình hạt đậu, lọc máu) với bóng đái (túi cơ chứa tạm nước tiểu).', 'Comparison drawing of a kidney (bean-shaped, filters blood) and the bladder (muscular storage sac).'),
-              text: q('**Thận** có hàng triệu đơn vị lọc máu; **bóng đái** là túi cơ co giãn tích trữ nước tiểu tạm thời.', '**Kidneys** hold millions of filtering units; the **bladder** is an elastic sac holding urine temporarily.') }
+          { type: 'chain', title: q('Thận làm ra nước tiểu như thế nào', 'How the kidneys make urine'), items: [
+            { svg: picFilter, alt: q('Sau khi lọc: tế bào máu và protein ở lại trong máu; một phần nước, glucose, muối và urea đã xuống dịch lọc.', 'After filtering: blood cells and protein stay in the blood; some of the water, glucose, salts and urea has moved into the filtrate.'),
+              text: q('Màng lọc ở **cầu thận** phân theo cỡ hạt. Tế bào máu và protein ở lại, hạt nhỏ xuống **dịch lọc cầu thận**.', 'The filter in the **glomerulus** sorts by size. Blood cells and proteins stay; small particles pass with water into the **glomerular filtrate**.') },
+            { svg: picTubule, alt: q('Một bộ lọc của thận vẽ đơn giản: các mũi tên đi từ ống thận trở về máu, phần còn lại chảy vào cốc nước tiểu.', 'One filtering unit, simplified: arrows go from the tubule back to the blood, and the rest runs into the urine beaker.'),
+              text: q('Dịch lọc còn nhiều chất có ích. **Ống thận** trả chúng về máu cùng phần lớn nước, chỗ còn lại thành nước tiểu.', 'The filtrate still holds useful substances. The **tubule** returns them to the blood with most of the water; what remains is urine.') },
+            { svg: picSystem, alt: q('Hệ bài tiết nước tiểu: bóng đái ở bụng dưới, hai ống dẫn nối nó với hai quả thận; ống đái mở ra ngoài.', 'The urinary system: the bladder in the lower belly, two ureters joining it to the two kidneys; the urethra opens to the outside.'),
+              text: q('**Bóng đái** là túi cơ co giãn được. Hai **ống dẫn nước tiểu** nối nó với hai **thận**, còn **ống đái** mở ra ngoài.', 'The **bladder** is a stretchy sac of muscle. Two **ureters** join it to the two **kidneys**, and the **urethra** opens to the outside.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**"Bóng đái (bàng quang) lọc máu để tạo nước tiểu."** Không đúng. Quá trình lọc máu diễn ra ở hai quả thận; bóng đái chỉ chứa tạm nước tiểu rồi co bóp đẩy ra ngoài.',
-            '**"The bladder filters blood to make urine."** Not true. Blood is filtered inside the two kidneys; the bladder only holds urine and squeezes it out.') },
           { type: 'check', question: { id: 'c-kidney-bladder', type: 'mcq', kind: 'explain',
             prompt: q('Thận tạo nước tiểu cả ngày lẫn đêm. Vì sao con chỉ cần đi tiểu vài lần một ngày?', 'Kidneys make urine day and night. Why do you only need to go to the toilet a few times a day?'),
             options: [
               { text: q('Vì bóng đái giữ nước tiểu lại cho tới khi khá đầy', 'Because the bladder holds urine until it is fairly full'), correct: true, feedback: q('Nước tiểu chảy xuống từng chút một. Bóng đái dãn ra để chứa, khi khá đầy thì con thấy buồn tiểu.', 'Urine trickles down little by little. The bladder stretches to hold it, and you feel the need to go when it is fairly full.') },
               { text: q('Vì thận chỉ lọc máu vào những lúc con đi tiểu', 'Because kidneys only filter blood while you are going'), feedback: q('Thận lọc máu liên tục, cả khi con ngủ.', 'Kidneys filter blood all the time, even while you sleep.') },
-              { text: q('Vì bóng đái lọc máu thay thận trong lúc con ngủ', 'Because the bladder filters blood for them as you sleep'), feedback: q('Bóng đái không có bộ phận lọc máu. Nó chỉ chứa nước tiểu.', 'The bladder has no blood filters. It only holds urine.') }
+              { text: q('Vì bóng đái lọc máu thay thận trong lúc con ngủ', 'Because the bladder filters blood for them as you sleep'), feedback: q('Bóng đái không có bộ phận lọc máu, ban ngày hay ban đêm cũng vậy.', 'The bladder has no blood filters, by day or by night.') }
             ],
             explain: q('Thận làm việc liên tục, còn bóng đái là chỗ chứa tạm. Nhờ vậy nước tiểu không chảy ra ngoài suốt ngày.', 'The kidneys work non-stop and the bladder is a temporary store, so urine does not flow out all day long.')} },
-          { type: 'chain', title: q('Một số bệnh về hệ bài tiết và cách phòng tránh', 'Kidney diseases and how to prevent them'), items: [
+          { type: 'callout', kind: 'myth', text: q('**"Bóng đái lọc máu để tạo nước tiểu."** Không phải. Hai quả thận lọc máu, còn bóng đái chỉ chứa tạm nước tiểu rồi co bóp đẩy ra ngoài.',
+            '**"The bladder filters blood to make urine."** Not true. Blood is filtered inside the two kidneys; the bladder only holds urine and squeezes it out.') },
+          { type: 'chain', title: q('Khi thận gặp trục trặc', 'When kidneys run into trouble'), items: [
             { svg: picWaterLow, alt: q('Cốc nước tiểu đặc khi uống ít nước có nhiều tinh thể muối lắng xuống đáy.', 'Beaker of concentrated urine from low water intake with many salt crystals settled at the bottom.'),
-              text: q('Uống ít nước khiến muối khoáng (như calcium oxalate) dễ kết tinh gây **sỏi thận**. Vi khuẩn còn có thể gây **viêm cầu thận**.', 'Drinking too little lets mineral salts like calcium oxalate crystallise into **kidney stones**. Bacteria can also cause **glomerulonephritis**.') },
-            { svg: picSystem, alt: q('Hai quả thận nối với mạch máu và ống dẫn nước tiểu.', 'Two kidneys joined to blood vessels and ureters.'),
-              text: q('Bệnh thận kéo dài, đái tháo đường hay tăng huyết áp có thể gây **suy thận** — giảm khả năng lọc máu.', 'Long-term kidney disease, diabetes or high blood pressure can cause **kidney failure**, lowering blood filtering.') },
-            { svg: picProtect, alt: q('Ba thói quen bảo vệ thận: uống đủ nước lọc, ăn vừa mặn và đi tiểu kịp lúc.', 'Three habits to protect kidneys: drink enough plain water, eat less salt, and urinate on time.'),
-              text: q('Để bảo vệ thận: **uống đủ nước**, **ăn vừa mặn** và đi khám sớm khi nhiễm khuẩn.', 'To protect your kidneys: **drink enough**, **eat less salt** and see a doctor early about infections.') }
+              text: q('Uống ít nước, muối khoáng như calcium oxalate dễ kết tinh thành **sỏi thận**. Vì vậy con cần uống đủ nước.', 'With little water, mineral salts such as calcium oxalate crystallise more easily into **kidney stones**. So drink enough water.') },
+            { svg: picFail, alt: q('Liên cầu khuẩn, đái tháo đường và huyết áp cao cùng dẫn tới một quả thận màu xám.', 'Strep bacteria, diabetes and high blood pressure all lead to a greyed kidney.'),
+              text: q('**Viêm cầu thận** sau nhiễm liên cầu khuẩn, đái tháo đường, huyết áp cao đều có thể gây **suy thận**. Nên chữa sớm.', '**Glomerulonephritis** after a strep infection, diabetes or high blood pressure can cause **kidney failure**. Treat them early.') },
+            { svg: picDialysis, alt: q('Máu từ cánh tay chạy qua máy lọc rồi trở về cánh tay.', 'Blood from the arm runs through the dialysis machine and back to the arm.'),
+              text: q('Khi thận suy nặng, người bệnh cần **chạy thận nhân tạo**, tức là lọc máu bằng máy, hoặc **ghép thận** từ người hiến.', 'When kidneys fail badly, patients need **dialysis**, which filters blood with a machine, or a **transplant** of a donated kidney.') }
           ] },
           { type: 'callout', kind: 'tip', text: q('Đi tiểu buốt, nước tiểu hồng, đỏ hoặc nâu, hay đau lưng dữ dội: báo ngay người lớn để đi khám.',
             'Pain when passing urine, pink, red or brown urine, or severe back pain: tell an adult at once and see a doctor.') }
@@ -279,13 +313,13 @@
       /* 4 ---------------------------------------------------------------- */
       summary: {
         figure: { svg: mapPic,
-          alt: q('Bản đồ tóm tắt hệ bài tiết ở người: các cơ quan tham gia, đường đi nước tiểu và thói quen bảo vệ thận.', 'Summary map of the human excretory system: organs, urine pathway and healthy habits.'),
+          alt: q('Bản đồ tóm tắt hệ bài tiết ở người: các cơ quan tham gia, việc của thận và bóng đái, thói quen bảo vệ thận.', 'Summary map of the human excretory system: organs, what the kidneys and bladder do, and healthy habits.'),
           caption: q('Cả bài trong một hình.', 'The whole lesson in one picture.') },
         keyPoints: [
           { svg: picOrgans, alt: q('Phổi, da và thận cùng tham gia bài tiết.', 'Lungs, skin and kidneys all excrete wastes.'),
             text: q('Thận thải khoảng 90% chất thải hoà tan (không tính CO₂).', 'Kidneys clear about 90% of dissolved wastes (excluding CO₂).') },
           { svg: picSystem, alt: q('Hệ bài tiết nước tiểu gồm bốn bộ phận.', 'The urinary system has four main parts.'),
-            text: q('Thận → ống dẫn nước tiểu → bóng đái → ống đái.', 'Kidneys → ureters → bladder → urethra.') },
+            text: q('Ống dẫn nối thận với bóng đái, ống đái mở ra ngoài.', 'Ureters link kidneys and bladder; the urethra opens to the outside.') },
           { svg: picCompare, alt: q('Phân biệt thận và bóng đái.', 'Kidneys compared with bladder.'),
             text: q('Thận lọc máu tạo nước tiểu; bóng đái chỉ tích trữ tạm.', 'Kidneys filter blood; the bladder only holds urine.') },
           { svg: picProtect, alt: q('Các thói quen bảo vệ hệ bài tiết.', 'Habits that protect the excretory system.'),
@@ -307,7 +341,7 @@
               { text: q('Bóng đái (bàng quang)', 'Bladder') },
               { text: q('Ống đái', 'Urethra') }
             ],
-            wrongFeedback: q('Nước tiểu được tạo ra ở thận trước, rồi theo ống dẫn xuống túi chứa là bóng đái, cuối cùng mới qua ống đái ra ngoài.', 'Urine is made in the kidneys first, flows down the ureters to the bladder, and leaves through the urethra last.'),
+            wrongFeedback: q('Con tìm nơi làm ra nước tiểu trước. Rồi nhớ lại: bộ phận nào nối hai cơ quan, bộ phận nào mở ra ngoài?', 'First find where urine is made. Then recall: which part joins two organs, and which one opens to the outside?'),
             explain: q('Đường đi một chiều của nước tiểu: thận → ống dẫn nước tiểu → bóng đái → ống đái.', 'Urine follows one path: kidneys → ureters → bladder → urethra.') },
 
           { id: 'p-sort-organs', type: 'classify', kind: 'explain',
@@ -339,7 +373,7 @@
             { svg: picFiltrate, alt: q('Sơ đồ lời của Phong: cầu thận lọc ra dịch lọc gồm nước, glucose, muối, urea; mũi tên có dấu hỏi dẫn tới cốc nước tiểu.', 'Phong\'s idea as a diagram: the glomerulus makes filtrate with water, glucose, salts and urea; an arrow marked ? leads to a urine beaker.') }, [
               [q('Glucose đã được trả lại máu ở ống thận', 'The kidney tubules returned the glucose to the blood'), q('Glucose có trong dịch lọc mà mất đi trước khi thành nước tiểu, nghĩa là ống thận đã đưa nó về máu.', 'Glucose is in the filtrate but gone before it becomes urine, so the tubules must have sent it back to the blood.')],
               [q('Glucose quá to nên không lọt qua màng lọc', 'Glucose is too large to pass through the filter'), q('Đề cho biết glucose có trong dịch lọc, tức là nó đã lọt qua.', 'The question says glucose is in the filtrate, so it did get through.')],
-              [q('Glucose bị bóng đái dùng hết để co bóp', 'The bladder uses up the glucose when it squeezes'), q('Bóng đái chỉ chứa nước tiểu. Glucose đã được lấy lại từ trước, ở ống thận.', 'The bladder only stores urine. The glucose was taken back earlier, in the tubules.')]
+              [q('Glucose bị bóng đái dùng hết để co bóp', 'The bladder uses up the glucose when it squeezes'), q('Nếu vậy, nước tiểu vừa tới bóng đái phải còn nhiều glucose. Bóng đái lấy năng lượng từ máu như các cơ khác.', 'Then urine arriving at the bladder would still be full of glucose. The bladder gets its energy from blood, like other muscles.')]
             ], q('Lọc ở cầu thận rồi tái hấp thụ ở ống thận: nước, glucose và muối còn cần được trả về máu, phần dư và chất thải thành nước tiểu.', 'Filtering in the glomerulus is followed by reabsorption in the tubules: needed water, glucose and salts return to the blood, while the surplus and wastes become urine.')),
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
@@ -354,27 +388,27 @@
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
             prompt: q('Điều gì xảy ra nếu một viên sỏi thận rơi xuống làm tắc một bên ống dẫn nước tiểu?', 'What happens if a kidney stone drops down and blocks one ureter?'),
             options: [
-              { text: q('Nước tiểu từ quả thận đó bị ứ lại, khó xuống bóng đái', 'Urine from that kidney backs up and cannot reach the bladder'), correct: true, feedback: q('Đúng rồi. Ống dẫn nối thận với bóng đái, nên bị tắc sẽ làm nước tiểu ứ ở thận và gây đau dữ dội; lúc đó cần báo ngay người lớn đưa đi khám bác sĩ.', 'Right. The ureter links the kidney to the bladder, so a blockage backs up urine and causes severe pain; tell an adult right away to see a doctor.') },
-              { text: q('Nước tiểu đi vòng qua quả thận bên kia rồi xuống bóng đái', 'Urine goes round through the other kidney down to the bladder'), feedback: q('Hai quả thận không nối với nhau bằng ống dẫn nước tiểu. Mỗi bên có đường riêng.', 'The two kidneys are not joined by a ureter. Each side has its own path.') },
-              { text: q('Cả hai quả thận cùng ngừng tạo nước tiểu ngay lập tức', 'Both of the kidneys stop making urine straight away'), feedback: q('Bên không tắc vẫn làm việc bình thường.', 'The side that is not blocked keeps working normally.') }
+              { text: q('Nước tiểu từ quả thận đó bị ứ lại, khó xuống bóng đái', 'Urine from that kidney backs up and cannot reach the bladder'), correct: true, feedback: q('Thận vẫn làm ra nước tiểu mà lối xuống đã bị chặn, nên nước tiểu dồn lại ở thận và gây đau.', 'The kidney keeps making urine while the way down is blocked, so urine builds up in the kidney and hurts.') },
+              { text: q('Nước tiểu đi vòng qua quả thận bên kia rồi xuống bóng đái', 'Urine goes round through the other kidney down to the bladder'), feedback: q('Không có ống nào chở nước tiểu từ quả thận này sang quả thận kia.', 'No tube carries urine from one kidney over to the other.') },
+              { text: q('Cả hai quả thận cùng ngừng tạo nước tiểu ngay lập tức', 'Both of the kidneys stop making urine straight away'), feedback: q('Viên sỏi chỉ chặn một ống. Nó không chạm tới quả thận phía bên kia.', 'The stone blocks only one tube. It does not touch the kidney on the other side.') }
             ],
-            explain: q('Ống dẫn nước tiểu là đường nối từ mỗi quả thận xuống bóng đái; khi sỏi làm tắc sẽ gây ứ nước tiểu và đau dữ dội, cần báo người lớn đưa đi khám bác sĩ.', 'Each ureter carries urine from its kidney to the bladder; a stone blocking it backs up urine and causes severe pain, so tell an adult to see a doctor.') },
+            explain: q('Sỏi làm tắc đường nước tiểu có thể gây đau lưng hoặc đau hông dữ dội. Lúc đó con báo ngay người lớn để đi khám.', 'A stone that blocks the flow of urine can cause severe pain in the back or side. Tell an adult at once and see a doctor.') },
 
           /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 7.3, CC BY-NC 4.0; words and pictures our own) */
           mcFull('b8-exc-whatif-one-kidney-path', 'what-if', q('Nếu một quả thận không làm việc (minh hoạ), nước tiểu từ quả thận còn lại có xuống bóng đái rồi ra ngoài như bình thường không?', 'If one kidney stops working (illustrative), does urine from the remaining kidney still travel to the bladder and out normally?'),
             { svg: picOneKidney, alt: q('Sơ đồ minh hoạ gồm hai quả thận (một quả tô mờ), bóng đái và ống đái kèm dấu hỏi, không vẽ mũi tên đường đi.', 'Illustrative diagram showing two kidneys (one dimmed), the bladder, and the urethra with a question mark and no path arrows.') }, [
-              [q('Có: vẫn qua ống dẫn nước tiểu riêng xuống bóng đái rồi ra ống đái', 'Yes: it still goes through its own ureter to the bladder and urethra'), q('Đúng. Mỗi quả thận có một ống dẫn nước tiểu riêng cùng đổ về bóng đái chung, nên nước tiểu từ quả thận còn lại vẫn xuống bóng đái rồi ra ngoài bình thường.', 'Right. Each kidney has its own ureter draining into the shared bladder, so urine from the remaining kidney still reaches the bladder and exits normally.')],
-              [q('Không: nước tiểu từ quả thận đó chảy thẳng ra ngoài, bỏ qua bóng đái chung', 'No: urine from that kidney exits straight out, skipping the shared bladder'), q('Quả thận còn lại vẫn nối với bóng đái qua ống dẫn nước tiểu riêng, nên nước tiểu vẫn xuống bóng đái chứa tạm trước khi ra ngoài qua ống đái.', 'The remaining kidney still connects to the bladder via its own ureter, so urine still collects in the bladder before leaving through the urethra.')],
-              [q('Không: phải có đủ cả hai quả thận thì nước tiểu mới đi xuống', 'No: both kidneys must work for urine to move down'), q('Hai quả thận và hai ống dẫn hoạt động độc lập, cùng đổ vào một bóng đái; chỉ cần một bên còn hoạt động là nước tiểu vẫn xuống bóng đái được.', 'Both kidneys and ureters drain independently into the shared bladder; as long as one side works, urine still reaches the bladder.')]
+              [q('Có: vẫn qua ống dẫn nước tiểu riêng xuống bóng đái rồi ra ống đái', 'Yes: it still goes through its own ureter to the bladder and urethra'), q('Hai ống dẫn không phụ thuộc nhau, nên đường của quả thận còn lại vẫn nguyên vẹn.', 'The two ureters do not depend on each other, so the path of the remaining kidney is untouched.')],
+              [q('Không: nước tiểu từ quả thận đó chảy thẳng ra ngoài, bỏ qua bóng đái chung', 'No: urine from that kidney exits straight out, skipping the shared bladder'), q('Quả thận kia hỏng không làm mọc thêm lối ra mới. Con dò lại xem ống từ quả thận này nối tới đâu.', 'Losing the other kidney does not create a new way out. Trace where the tube from this kidney leads.')],
+              [q('Không: phải có đủ cả hai quả thận thì nước tiểu mới đi xuống', 'No: both kidneys must work for urine to move down'), q('Có người hiến tặng một quả thận. Con thử nghĩ xem sau đó họ có còn đi tiểu được không.', 'Some people donate a kidney. Think about it: can they still pass urine afterwards?')]
             ], q('Mỗi quả thận có ống dẫn riêng cùng đổ về một bóng đái, nên nước tiểu từ quả thận còn lại vẫn xuống bóng đái rồi ra ngoài.', 'Because each kidney has its own ureter leading to one shared bladder, urine from the remaining kidney still travels to the bladder and out normally.')),
 
           { id: 'p-stones', type: 'mcq', kind: 'explain',
-            prompt: q('Giả sử mỗi ngày An và Bình cùng thải 10 g muối khoáng. An có 2 lít nước tiểu, Bình có 0,8 lít. Nước tiểu của ai dễ kết tinh thành sỏi?', 'Suppose An and Binh each pass 10 g of mineral salts in a day. An makes 2 litres of urine, Binh only 0.8 litres. Whose urine forms crystals more easily?'),
-            figure: { svg: picJars, alt: q('Hai bình nước tiểu: An 2 lít, Bình 0,8 lít; mỗi bạn thải 10 g muối.', 'Two jars of urine: An 2 litres, Binh 0.8 litres; each passes 10 g of salts.') },
+            prompt: q('Giả sử mỗi ngày An và Bình cùng thải 10 g muối khoáng. An có 2 lít nước tiểu, Bình có 0,8 lít. Nước tiểu của ai dễ kết tinh thành sỏi?', 'Suppose An and Binh each pass 10 g of mineral salts in a day. An makes 2 litres of urine, Binh only 0.8 litres. Whose urine forms crystals more easily?'),
+            figure: { svg: picJars, alt: q('Hai bình nước tiểu: An 2 lít, Bình 0,8 lít; mỗi bạn thải 10 g muối.', 'Two jars of urine: An 2 litres, Binh 0.8 litres; each passes 10 g of salts.') },
             options: [
-              { text: q('Bình, vì mỗi lít có 12,5 g muối', 'Binh, with 12.5 g of salts per litre'), correct: true, feedback: q('10 : 0,8 = 12,5 g/L, đặc hơn 10 : 2 = 5 g/L của An. Nước tiểu càng đặc, muối càng dễ kết tinh.', '10 ÷ 0.8 = 12.5 g/L, stronger than An\'s 10 ÷ 2 = 5 g/L. The stronger the urine, the more easily salts form crystals.') },
-              { text: q('An, vì thải ra nhiều nước tiểu hơn', 'An, for passing more urine in the day'), feedback: q('Nhiều nước tiểu hơn thì muối loãng hơn: chỉ 5 g mỗi lít.', 'More urine means weaker salts: only 5 g per litre.') },
-              { text: q('Như nhau, vì cùng thải 10 g muối', 'Both, since each passes 10 g of salts'), feedback: q('Cùng 10 g muối nhưng lượng nước khác nhau, nên độ đặc khác nhau.', 'The salt is the same 10 g, but the amounts of water differ, so the strengths differ.') }
+              { text: q('Bình, vì mỗi lít có 12,5 g muối', 'Binh, with 12.5 g of salts per litre'), correct: true, feedback: q('10 : 0,8 = 12,5 g/L, đặc hơn 10 : 2 = 5 g/L của An. Nước tiểu càng đặc, muối càng dễ kết tinh.', '10 ÷ 0.8 = 12.5 g/L, stronger than An\'s 10 ÷ 2 = 5 g/L. The stronger the urine, the more easily salts form crystals.') },
+              { text: q('An, vì thải ra nhiều nước tiểu hơn', 'An, for passing more urine in the day'), feedback: q('Cùng một lượng muối mà nhiều nước hơn thì đặc lên hay loãng đi? Con tính số gam muối trong mỗi lít.', 'The same salt in more water: does it get stronger or weaker? Work out the grams of salt in each litre.') },
+              { text: q('Như nhau, vì cùng thải 10 g muối', 'Both, since each passes 10 g of salts'), feedback: q('Cùng 10 g muối nhưng lượng nước khác nhau, nên độ đặc khác nhau.', 'The salt is the same 10 g, but the amounts of water differ, so the strengths differ.') }
             ],
             explain: q('Uống đủ nước làm nước tiểu loãng hơn nên muối khó kết tinh. Đau lưng dữ dội hoặc đi tiểu ra máu thì báo ngay người lớn.', 'Drinking enough water makes urine weaker, so salts crystallise less easily. Severe back pain or blood in urine means telling an adult right away.')}
         ]
@@ -391,8 +425,8 @@
             prompt: q('Bác sĩ lấy máu ở mạch đi vào thận và mạch đi ra khỏi thận để so sánh. Máu đi ra khác máu đi vào ở điểm nào?', 'A doctor compares blood from the vessel entering a kidney with blood from the vessel leaving it. How does the blood leaving differ?'),
             options: [
               { text: q('Ít urea hơn, vẫn còn đủ tế bào máu đỏ', 'It has less urea but still has its red blood cells'), correct: true, feedback: q('Thận lấy bớt urea ra nước tiểu, còn tế bào máu đỏ quá lớn nên ở lại trong mạch.', 'The kidney moves some urea into urine, while red blood cells are too large and stay in the vessel.') },
-              { text: q('Không còn tế bào máu đỏ, chỉ có huyết tương', 'It has no red blood cells left, only plasma'), feedback: q('Màng lọc giữ tế bào máu đỏ lại, nên máu ra khỏi thận vẫn có màu đỏ.', 'The filter holds red blood cells back, so blood leaving the kidney is still red.') },
-              { text: q('Nhiều urea hơn, vì thận tạo ra urea', 'It has more urea, because kidneys produce urea'), feedback: q('Urea tạo ra chủ yếu ở gan. Thận chỉ lọc urea khỏi máu.', 'Urea is made mainly in the liver. The kidneys only filter it out of the blood.') }
+              { text: q('Không còn tế bào máu đỏ, chỉ có huyết tương', 'It has no red blood cells left, only plasma'), feedback: q('Nếu vậy máu rời thận đã hết màu đỏ. Con nhớ lại xem những hạt to có chui qua màng lọc được không.', 'Then blood leaving the kidney would no longer be red. Think back: can large particles get through the filter?') },
+              { text: q('Nhiều urea hơn, vì thận tạo ra urea', 'It has more urea, because kidneys produce urea'), feedback: q('Urea được tạo ra chủ yếu ở gan, rồi máu mới chở nó tới thận.', 'Urea is made mainly in the liver, and then the blood carries it to the kidneys.') }
             ],
             explain: q('Tuần hoàn đưa máu tới thận liên tục. Mỗi lần đi qua, máu bớt một phần urea rồi trở về tim.', 'Circulation keeps bringing blood to the kidneys. On each pass the blood loses some urea, then returns to the heart.')},
 
@@ -401,7 +435,7 @@
             options: [
               { text: q('Cho urea, nước dư qua; giữ tế bào máu lại', 'Let urea and extra water through; hold back blood cells'), correct: true, feedback: q('Giống màng lọc cầu thận: chất nhỏ đi qua, tế bào máu và protein lớn ở lại.', 'It works like the glomerular filter: small substances pass, blood cells and large proteins stay.') },
               { text: q('Cho tế bào máu qua; giữ urea, nước dư lại', 'Let blood cells through; hold back urea and extra water'), feedback: q('Như vậy người bệnh mất máu mà chất thải vẫn còn trong người.', 'Then the patient would lose blood cells while the wastes stayed in the body.') },
-              { text: q('Cho mọi thứ trong máu qua, không giữ gì lại', 'Let everything in the blood through; hold nothing back'), feedback: q('Cơ thể còn cần tế bào máu và protein, nên màng phải giữ chúng lại.', 'The body needs its blood cells and proteins, so the membrane must keep them.') }
+              { text: q('Cho mọi thứ trong máu qua, không giữ gì lại', 'Let everything in the blood through; hold nothing back'), feedback: q('Không giữ gì lại thì khác nào để máu chảy hết ra ngoài. Trong máu còn nhiều thứ người bệnh cần.', 'Holding nothing back would be like letting the blood drain away. It carries many things the patient needs.') }
             ],
             explain: q('Máy bắt chước việc lọc của thận. Chạy thận hay ghép thận là do bác sĩ quyết định cùng người bệnh và gia đình.', 'The machine copies the kidney\'s filtering. Doctors decide on dialysis or a transplant together with the patient and family.')},
 
@@ -410,7 +444,7 @@
             options: [
               { text: q('Uống nước lọc từng ngụm, chia làm nhiều lần', 'Sip plain water, spread over several drinks'), correct: true, feedback: q('Uống từng ngụm, chia nhiều lần thì dễ chịu và bù dần phần nước đã mất qua mồ hôi.', 'Sipping over several drinks is comfortable and steadily replaces the water lost in sweat.') },
               { text: q('Uống một hơi thật nhiều nước cho nước tiểu trong', 'Gulp a lot of water at once to clear the urine'), feedback: q('Uống quá nhiều trong thời gian ngắn làm bụng khó chịu và có thể làm máu loãng quá mức.', 'Too much in a short time upsets the stomach and can make the blood too dilute.') },
-              { text: q('Uống nước ngọt có ga để thay cho nước lọc', 'Drink fizzy soda in place of plain water'), feedback: q('Nước ngọt thêm nhiều đường mà cơ thể không cần. Nước lọc là đủ.', 'Soda adds a lot of sugar the body does not need. Plain water is enough.') }
+              { text: q('Uống nước ngọt có ga để thay cho nước lọc', 'Drink fizzy soda in place of plain water'), feedback: q('Lúc này cơ thể thiếu nước, không thiếu đường. Một lon nước ngọt có rất nhiều đường.', 'Right now the body is short of water, not sugar. A can of soda holds a lot of sugar.') }
             ],
             explain: q('Nước tiểu vàng sẫm thường là dấu hiệu cần uống thêm nước. Đi tiểu buốt, hoặc nước tiểu hồng, đỏ thì báo ngay người lớn. Người có bệnh thận uống theo lời bác sĩ.', 'Dark yellow urine is often a sign to drink more. If it hurts to pass urine, or urine looks pink or red, tell an adult at once. People with kidney disease drink as their doctor advises.')},
 
