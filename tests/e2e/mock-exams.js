@@ -109,7 +109,7 @@ async function takeExam(page, viewport, examId, opts) {
 }
 
 (async () => {
-  for (const viewport of ['desktop', 'phone']) {
+  for (const viewport of process.env.VIEWPORT ? [process.env.VIEWPORT] : ['desktop', 'phone']) {   // VIEWPORT=desktop|phone runs one half, so the two can run side by side
     const shots = true;
     {   // Toán 8: five monthly rows and the end-of-year row; each opens in its own month and can be taken
       const { browser, page, errors } = await L.open({ viewport });
