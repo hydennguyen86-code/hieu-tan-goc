@@ -298,7 +298,26 @@ D['p8-current-effects'] = async function (page) {
 };
 
 
- 
+
+ D['p8-bath-mix'] = async function (page) {
+   await tap(page, '[data-pred-side="mid"]');           // a wrong prediction first
+   if (await checked(page, 'predict-side')) throw new Error('p8-bath-mix: wrong prediction ticked the task');
+   await tap(page, '[data-pred-side="cold"]'); await waitTask(page, 'predict-side');
+   if (await checked(page, 'toggle-loss')) throw new Error('p8-bath-mix: loss ticked before it was switched on');
+   await tap(page, '[data-toggle-loss]');               // 1 L of hot water is already in the tub
+   await waitAll(page, 'p8-bath-mix', ['predict-side', 'toggle-loss']);
+ };
+
+D['p8-heat-transfer'] = async function (page) {
+  const pick = (c, w) => tap(page, '[data-case="' + c + '"]').then(() => tap(page, '[data-way="' + w + '"]'));
+  await pick('metal-rod', 'convection');           // chọn sai trước: không được tích
+  if (await checked(page, 't-conduction')) throw new Error('p8-heat-transfer: wrong way ticked the task');
+  await tap(page, '[data-way="conduction"]'); await waitTask(page, 't-conduction');
+  await pick('water-pot', 'convection'); await waitTask(page, 't-convection');
+  await pick('sun-earth', 'radiation');
+  await waitAll(page, 'p8-heat-transfer', ['t-conduction', 't-convection', 't-radiation']);
+};
+
 
 /* Toán 8 wave 1 (PR #29). Factor-block board: for each pair, clear, then tap the factors of the smallest common
  * denominator (read from the widget's own model, the clicks are real). */
