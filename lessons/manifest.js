@@ -1722,22 +1722,6 @@ KL.defineManifest({
     { id: 'm8-hypotenuse-median', grade: 8, subject: 'math', owner: 'Claude',
       title: { vi: 'Đường trung tuyến ứng với cạnh huyền', en: 'The median to the hypotenuse' },
       ref: { vi: 'Toán 8 · Chương III Bài 13 (nhận xét)', en: 'Maths 8 · Chapter III Lesson 13 (remarks)' },
-      prerequisites: ['m8-rect-rhombus-square'], related: ['m7-isosceles', 'm7-triangle-medians-bisectors'] },
-    { id: 'm8-compound-interest', grade: 8, subject: 'math', owner: 'Claude',
-      title: { vi: 'Lãi kép: tiền lãi lại sinh ra lãi', en: 'Compound interest: interest that earns interest' },
-      ref: { vi: 'Toán 8 tập 1 · Hoạt động trải nghiệm (Công thức lãi kép)', en: 'Maths 8 Book 1 · Hands-on activity (Compound interest)' },
-      prerequisites: ['m8-linear-eq'], related: ['m6-percent', 'm7-powers'] },
-    { id: 'm8-climate-charts', grade: 8, subject: 'math', owner: 'Claude',
-      title: { vi: 'Đọc biểu đồ khí hậu: Hà Nội và Thành phố Hồ Chí Minh', en: 'Reading climate charts: Hanoi and Ho Chi Minh City' },
-      ref: { vi: 'Toán 8 tập 1 · Hoạt động trải nghiệm (Phân tích đặc điểm khí hậu Việt Nam)', en: 'Maths 8 Book 1 · Hands-on activity (Vietnam climate data)' },
-      prerequisites: ['m8-data-charts'], related: ['m7-data'] },
-    { id: 'm8-triangular-pyramid', grade: 8, subject: 'math', owner: 'Claude',
-      title: { vi: 'Hình chóp tam giác đều: cắt, gấp và tính bìa', en: 'Regular triangular pyramids: cut, fold and measure' },
-      ref: { vi: 'Toán 8 · Chương X Bài 38', en: 'Maths 8 · Chapter X Lesson 38' },
-      prerequisites: ['m8-pythagoras'], related: ['m8-pyramids', 'm7-prisms'] },
-    { id: 'm8-hypotenuse-median', grade: 8, subject: 'math', owner: 'Claude',
-      title: { vi: 'Đường trung tuyến ứng với cạnh huyền', en: 'The median to the hypotenuse' },
-      ref: { vi: 'Toán 8 · Chương III Bài 13 (nhận xét)', en: 'Maths 8 · Chapter III Lesson 13 (remarks)' },
       prerequisites: ['m8-rect-rhombus-square'], related: ['m7-isosceles', 'm7-triangle-medians-bisectors'] }
   ]
 });
