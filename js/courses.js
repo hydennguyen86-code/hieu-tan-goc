@@ -169,7 +169,7 @@
     { id: 'toan9', grade: 9, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math9',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 9', en: 'Grade 9 maths' },
       chapters: [
-        { title: { vi: 'Chương I · Phương trình và hệ hai phương trình bậc nhất hai ẩn', en: 'Chapter I · Linear equations and systems in two unknowns' }, ids: ['m9-linear-systems'] },
+        { title: { vi: 'Chương I · Phương trình và hệ hai phương trình bậc nhất hai ẩn', en: 'Chapter I · Linear equations and systems in two unknowns' }, ids: ['m9-linear-systems', 'm9-system-problems'] },
         { title: { vi: 'Chương II · Phương trình và bất phương trình bậc nhất một ẩn', en: 'Chapter II · Linear equations and inequalities in one unknown' }, ids: ['m9-reducible-eq', 'm9-inequalities'] },
         { title: { vi: 'Chương III · Căn bậc hai và căn bậc ba', en: 'Chapter III · Square roots and cube roots' }, ids: ['m9-square-roots'] },
         { title: { vi: 'Chương IV · Hệ thức lượng trong tam giác vuông', en: 'Chapter IV · Right-triangle trigonometry' }, ids: ['m9-trig-ratios', 'm9-right-triangle'] },
@@ -186,7 +186,7 @@
         { title: { vi: 'Mở đầu · Dụng cụ, hoá chất, thuyết trình khoa học', en: 'Introduction · Lab equipment, chemicals, presenting science' }, ids: ['p9-lab-report'] },
         { title: { vi: 'Chương I · Năng lượng cơ học', en: 'Chapter I · Mechanical energy' }, ids: ['p9-mechanical-energy', 'p9-pendulum-clock', 'p9-work-power'] },
         { title: { vi: 'Chương II · Ánh sáng', en: 'Chapter II · Light' }, ids: ['p9-refraction', 'p9-total-reflection-prism', 'p9-lenses', 'p9-lab-focal-length'] },
-        { title: { vi: 'Chương III · Điện', en: 'Chapter III · Electricity' }, ids: ['p9-ohm', 'p9-electric-power', 'p9-power-bank'] },
+        { title: { vi: 'Chương III · Điện', en: 'Chapter III · Electricity' }, ids: ['p9-ohm', 'p9-series-parallel', 'p9-electric-power', 'p9-power-bank'] },
         { title: { vi: 'Chương IV · Điện từ', en: 'Chapter IV · Electromagnetism' }, ids: ['p9-induction-ac'] },
         { title: { vi: 'Chương V · Năng lượng với cuộc sống', en: 'Chapter V · Energy and life' }, ids: ['p9-energy-sources', 'p9-rooftop-solar'] }
       ] },
@@ -204,8 +204,8 @@
       chapters: [
         { title: { vi: 'Chương XI · Di truyền học Mendel', en: 'Chapter XI · Mendelian genetics' }, ids: ['b9-genetics-intro', 'b9-mendel', 'b9-dihybrid', 'b9-dna-gene', 'b9-translation-mutation'] },
         { title: { vi: 'Chương XII · Di truyền nhiễm sắc thể', en: 'Chapter XII · Chromosomal inheritance' }, ids: ['b9-chromosomes-division', 'b9-sex-linkage', 'b9-chromosome-mutation'] },
-        { title: { vi: 'Chương XIII · Di truyền học với con người và đời sống', en: 'Chapter XIII · Genetics, people and life' }, ids: ['b9-human-genetics'] },
-        { title: { vi: 'Chương XIV · Tiến hoá', en: 'Chapter XIV · Evolution' }, ids: ['b9-evolution'] }
+        { title: { vi: 'Chương XIII · Di truyền học với con người và đời sống', en: 'Chapter XIII · Genetics, people and life' }, ids: ['b9-human-genetics', 'b9-gene-tech'] },
+        { title: { vi: 'Chương XIV · Tiến hoá', en: 'Chapter XIV · Evolution' }, ids: ['b9-evolution', 'b9-life-history'] }
       ] },
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', exam: 'tnxh3',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
