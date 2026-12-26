@@ -115,6 +115,7 @@ async function takeExam(page, viewport, examId, opts) {
       await page.goto(page.url().replace(/#.*$/, '') + '#/subject/toan8');
       await page.waitForSelector('[data-view="mock-list"]');
       check(await page.locator('[data-mock-month][data-mock-status="locked"]').count() === 5 && await page.locator('[data-mock-final="1"][data-mock-status="locked"]').count() === 1, 'toan8: five locked months and the locked end-of-year row');
+      check(/Mở từ ngày 1\/3\/2027/.test(await page.locator('[data-mock-final="mid"][data-mock-status="locked"]').innerText()), 'toan8: the mid-semester row opens on 1/3/2027');
       check(await page.locator('.mock-row-planned').count() === 0, 'toan8: every month has its test written');
       await page.locator('[data-view="mock-list"]').screenshot({ path: shotPath('mock-subject-locked-8-' + viewport) });
       for (const m of [1, 2, 3, 4, 5]) {
@@ -125,6 +126,11 @@ async function takeExam(page, viewport, examId, opts) {
         console.log(viewport + ' toan8-t' + m + ': ' + n + ' questions answered, score shown');
         await page.goto(page.url().replace(/#.*$/, '') + '#/subject/toan8');
         await page.waitForSelector('[data-mock-month="' + m + '"][data-mock-status="done"] [data-mock-best]');
+        if (m === 3) {
+          await page.waitForSelector('[data-mock-final="mid"][data-mock-status="new"]');
+          console.log(viewport + ' toan8-ghk2: ' + await takeExam(page, viewport, 'toan8-ghk2', { shots }) + ' questions answered, score shown');
+          await page.goto(page.url().replace(/#.*$/, '') + '#/subject/toan8');
+        }
       }
       await page.waitForSelector('[data-mock-final="1"][data-mock-status="new"]');
       const n = await takeExam(page, viewport, 'toan8-hk2', { shots });
