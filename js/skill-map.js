@@ -188,6 +188,11 @@
     'exam:toan8-t5': T({ 'm8-pm-area': 'q02 q03 q04 q05 q06', 'm8-pm-volume': 'q01 q07 q08 q09 q10 q11', 'm8-fa-equal': 'q12', 'm8-fo-addsub': 'q13', 'm8-le-solve': 'q14', 'm8-wp-solve': 'q15',
       'm8-lf-graph': 'q16', 'm8-pr-classic': 'q17', 'm8-pr-experiment': 'q18', 'm8-sm-cases': 'q19', 'm8-sm-ratio': 'q20', 'm8-py-apply': 'q21', 'm8-sr-figures': 'q22' }),
     /* Ôn giữa học kỳ 2 Toán 8 (exams/toan8-ghk2.js). */
+    /* Toán 6: giữa học kỳ 2 (exams/toan6-ghk2.js) và cuối năm (exams/toan6-hk2.js). */
+    'exam:toan6-ghk2': T({ 'm6-fr-cmp': 'q01 q02 q03', 'm6-fr-mixed': 'q04 q05', 'm6-fr-apply': 'q06', 'm6-fo-calc': 'q07 q08 q09', 'm6-fo-problems': 'q10 q11 q12',
+      'm6-de-calc': 'q13 q14 q15 q16', 'm6-de-round': 'q17 q18', 'm6-pc-def': 'q19 q20', 'm6-pc-calc': 'q21 q22', 'm6-pc-apply': 'q23 q24' }),
+    'exam:toan6-hk2': T({ 'm6-fr-cmp': 'q01', 'm6-fr-apply': 'q02', 'm6-fo-calc': 'q03', 'm6-fo-problems': 'q04', 'm6-de-calc': 'q05', 'm6-de-round': 'q06', 'm6-pc-calc': 'q07', 'm6-pc-apply': 'q08',
+      'm6-li-objects': 'q09 q10', 'm6-li-segments': 'q11 q12', 'm6-an-kinds': 'q13 q14', 'm6-an-measure': 'q15 q16', 'm6-da-collect': 'q17 q18', 'm6-da-charts': 'q19 q20', 'm6-ch-outcomes': 'q21 q22', 'm6-ch-experimental': 'q23 q24' }),
     /* Toán 9: giữa học kỳ 2 (exams/toan9-ghk2.js) và cuối năm (exams/toan9-hk2.js). */
     'exam:toan9-ghk2': T({ 'm9-pb-values': 'q01 q03', 'm9-pb-graph': 'q02', 'm9-qd-disc': 'q04 q05', 'm9-qd-apply': 'q06', 'm9-vt-sumprod': 'q07 q08', 'm9-vt-twonums': 'q09',
       'm9-qp-setup': 'q10', 'm9-qp-solve': 'q11', 'm9-fq-relative': 'q12 q13', 'm9-fq-grouped': 'q14 q15', 'm9-ss-space': 'q16 q17', 'm9-ss-prob': 'q18 q19 q20' }),

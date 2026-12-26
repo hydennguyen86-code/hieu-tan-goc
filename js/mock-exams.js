@@ -31,7 +31,7 @@
     'toan3-t3', 'tnxh3-t3', 'toan7-t3', 'khtn7-t3', 'toan3-t4', 'tnxh3-t4', 'toan7-t4', 'khtn7-t4',
     'toan3-t5', 'tnxh3-t5', 'toan7-t5', 'khtn7-t5', 'toan3-hk2', 'toan7-hk2', 'khtn7-hk2', 'tnxh3-hk2', 'toan3-ghk2', 'tnxh3-ghk2', 'toan7-ghk2', 'khtn7-ghk2', 'toan8-hk2',
     'toan8-t1', 'toan8-t2', 'toan8-t3', 'toan8-t4', 'toan8-t5', 'toan8-ghk2', 'khtn8-ghk2', 'khtn8-hk2',
-    'khtn8-t1', 'khtn8-t2', 'khtn8-t3', 'khtn8-t4', 'khtn8-t5', 'toan9-ghk2', 'toan9-hk2'];
+    'khtn8-t1', 'khtn8-t2', 'khtn8-t3', 'khtn8-t4', 'khtn8-t5', 'toan9-ghk2', 'toan9-hk2', 'toan6-ghk2', 'toan6-hk2'];
 
   /* Lịch chia chương theo tháng: theo thứ tự SGK Kết nối tri thức, gần đều số bài mỗi tháng (tháng 1 nhẹ hơn vì học kỳ 2
    * thường bắt đầu giữa tháng 1). Trường dạy nhanh hoặc chậm hơn thì sửa ở đây và ở docs/THI-THU-HK2.md. */
