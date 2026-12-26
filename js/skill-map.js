@@ -188,6 +188,13 @@
     'exam:toan8-t5': T({ 'm8-pm-area': 'q02 q03 q04 q05 q06', 'm8-pm-volume': 'q01 q07 q08 q09 q10 q11', 'm8-fa-equal': 'q12', 'm8-fo-addsub': 'q13', 'm8-le-solve': 'q14', 'm8-wp-solve': 'q15',
       'm8-lf-graph': 'q16', 'm8-pr-classic': 'q17', 'm8-pr-experiment': 'q18', 'm8-sm-cases': 'q19', 'm8-sm-ratio': 'q20', 'm8-py-apply': 'q21', 'm8-sr-figures': 'q22' }),
     /* Ôn giữa học kỳ 2 Toán 8 (exams/toan8-ghk2.js). */
+    /* KHTN 6: giữa học kỳ 2 (exams/khtn6-ghk2.js) và cuối năm (exams/khtn6-hk2.js). */
+    'exam:khtn6-ghk2': T({ 'b6-cf-ranks': 'q01', 'b6-cf-kingdoms': 'q02', 'b6-ba-structure': 'q03', 'b6-ba-roles': 'q04', 'b6-vi-structure': 'q05', 'b6-vi-roles': 'q06', 'b6-pf-protists': 'q07', 'b6-pf-fungi': 'q08',
+      'b6-lm-yoghurt': 'q09', 'b6-lm-observe': 'q10', 'b6-pl-groups': 'q11', 'b6-pl-roles': 'q12', 'b6-an-groups': 'q13', 'b6-an-roles': 'q14', 'b6-bd-what': 'q15', 'b6-bd-protect': 'q16', 'b6-lf-groups': 'q17',
+      'p6-sp-force': 'q18', 'p6-sp-scale': 'q19', 'p6-sp-apply': 'q20', 'p6-wg-concepts': 'q21', 'p6-wg-compute': 'q22', 'p6-fd-friction': 'q23', 'p6-fd-drag': 'q24' }),
+    'exam:khtn6-hk2': T({ 'b6-cf-key': 'q01', 'b6-ba-roles': 'q02', 'b6-vi-structure': 'q03', 'b6-pf-protists': 'q04', 'b6-pl-groups': 'q05', 'b6-an-groups': 'q06', 'b6-bd-protect': 'q07',
+      'p6-sp-scale': 'q08', 'p6-wg-compute': 'q09', 'p6-fd-friction': 'q10', 'p6-ef-transfer': 'q11 q13', 'p6-ef-forms': 'q12', 'p6-es-convert': 'q14 q15', 'p6-es-renew': 'q16',
+      'p6-ss-sun': 'q17', 'p6-ss-system': 'q18 q19', 'p6-mn-light': 'q20', 'p6-mn-phases': 'q21', 'p6-mn-apply': 'q22', 'p6-em-ratio': 'q23', 'p6-em-model': 'q24' }),
     /* Toán 6: giữa học kỳ 2 (exams/toan6-ghk2.js) và cuối năm (exams/toan6-hk2.js). */
     'exam:toan6-ghk2': T({ 'm6-fr-cmp': 'q01 q02 q03', 'm6-fr-mixed': 'q04 q05', 'm6-fr-apply': 'q06', 'm6-fo-calc': 'q07 q08 q09', 'm6-fo-problems': 'q10 q11 q12',
       'm6-de-calc': 'q13 q14 q15 q16', 'm6-de-round': 'q17 q18', 'm6-pc-def': 'q19 q20', 'm6-pc-calc': 'q21 q22', 'm6-pc-apply': 'q23 q24' }),

@@ -169,6 +169,9 @@
         { title: { vi: 'Chương VI · Từ tế bào đến cơ thể', en: 'Chapter VI · From cells to organisms' }, ids: ['b6-organisms'] },
         { title: { vi: 'Chương VII · Đa dạng thế giới sống', en: 'Chapter VII · Diversity of life' }, ids: ['b6-classification', 'b6-bacteria', 'b6-viruses', 'b6-protists-fungi', 'b6-lab-microbes', 'b6-plants', 'b6-animals', 'b6-biodiversity', 'b6-lab-field'] }
       ] },
+    { id: 'khtn6', grade: 6, subjects: ['physics', 'chemistry', 'biology'], examOnly: true, color: '#0d9488', soft: '#ccfbf1', icon: 'science', exam: 'science6',
+      title: { vi: 'Ôn thi KHTN', en: 'Science exams' }, full: { vi: 'Ôn thi Khoa học tự nhiên 6', en: 'Grade 6 science exams' },
+      chapters: [] },
     { id: 'toan9', grade: 9, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math9',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 9', en: 'Grade 9 maths' },
       chapters: [

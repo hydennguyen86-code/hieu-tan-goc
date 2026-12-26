@@ -16,7 +16,7 @@ test('each grade has its subjects and every lesson lands in exactly one', () => 
   assert.deepEqual(plain(C.forGrade(8).map((c) => c.id)), ['toan8', 'vatly8', 'hoahoc8', 'sinhhoc8', 'khtn8']);
   assert.deepEqual(plain(C.forGrade(5).map((c) => c.id)), ['toan5', 'khoahoc5']);
   assert.deepEqual(plain(C.forGrade(9).map((c) => c.id)), ['toan9', 'vatly9', 'hoahoc9', 'sinhhoc9']);
-  assert.deepEqual(plain(C.forGrade(6).map((c) => c.id)), ['toan6', 'vatly6', 'hoahoc6', 'sinhhoc6']);
+  assert.deepEqual(plain(C.forGrade(6).map((c) => c.id)), ['toan6', 'vatly6', 'hoahoc6', 'sinhhoc6', 'khtn6']);
   assert.ok(plain(C.lessons(C.get('toan4'))).includes('m4-fractions'));
   for (const id of KL.nodeOrder) {
     const owners = C.list.filter((c) => C.lessons(c).includes(id));
@@ -43,7 +43,7 @@ test('maths and science pages never mix', () => {
   assert.ok(C.lessons(C.get('tnxh3')).every((id) => KL.nodes[id].subject === 'science'));
 });
 
-test('KHTN is split into Vật lý, Hoá học, Sinh học; grades 7 and 8 keep one "Ôn thi KHTN" page for the combined school exams', () => {
+test('KHTN is split into Vật lý, Hoá học, Sinh học; grades 6, 7 and 8 keep one "Ôn thi KHTN" page for the combined school exams', () => {
   for (const g of [6, 7, 8, 9]) {
     const ids = plain(C.forGrade(g).map((c) => c.id));
     assert.ok(!ids.includes('khtn' + g) || C.get('khtn' + g).examOnly, 'grade ' + g + ' has no mixed KHTN lesson page');
@@ -53,6 +53,10 @@ test('KHTN is split into Vật lý, Hoá học, Sinh học; grades 7 and 8 keep 
   assert.equal(exam.examOnly, true);
   assert.equal(exam.exam, '', 'the semester review of KHTN 7 hangs on the exam page');
   assert.deepEqual(plain(C.lessons(exam)), [], 'the exam page lists no lessons');
+  assert.equal(C.get('khtn6').examOnly, true);
+  assert.equal(C.get('khtn6').exam, 'science6');
+  assert.deepEqual(plain(C.lessons(C.get('khtn6'))), []);
+  assert.equal(C.ofLesson('p6-moon').id, 'vatly6');
   assert.equal(C.get('khtn8').examOnly, true);
   assert.equal(C.get('khtn8').exam, 'science8');
   assert.deepEqual(plain(C.lessons(C.get('khtn8'))), []);

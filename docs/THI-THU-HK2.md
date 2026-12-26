@@ -114,6 +114,11 @@ Toán 6 có hai đề ôn, chưa có đề tháng: **Ôn giữa học kỳ 2** (
 
 Toán 9 có hai đề ôn, chưa có đề tháng: **Ôn giữa học kỳ 2** (`toan9-ghk2`, mở 1/3/2027, 60 phút, Chương VI–VIII, 20 câu trắc nghiệm, 3 bài tự luận, 12 hình) và **Ôn cuối năm** (`toan9-hk2`, mở 1/5/2027, 60 phút, Chương VI–X, 24 câu trắc nghiệm, mỗi kĩ năng một câu, 3 bài tự luận, 14 hình).
 
+KHTN 6 có hai đề ôn, chưa có đề tháng, nằm ở trang **Ôn thi KHTN** của lớp 6 (môn `khtn6`, `examOnly`):
+
+- **Ôn giữa học kỳ 2** (`khtn6-ghk2`, mở 1/3/2027, 60 phút): 24 câu trắc nghiệm Chương VII–VIII, mỗi kĩ năng một câu, 3 bài tự luận (khoá lưỡng phân; đi thực địa; lò xo), 13 hình.
+- **Ôn cuối năm** (`khtn6-hk2`, mở 1/5/2027, 60 phút): 24 câu trắc nghiệm Chương VII–X, 3 bài tự luận (sữa chua và mẫu vật; đèn tiết kiệm điện; pha Mặt Trăng), 12 hình. Câu q23, q24 theo bài mở rộng "Tỉ lệ Trái Đất – Mặt Trăng" của app.
+
 KHTN 8 có hai đề ôn, nằm cùng năm đề tháng ở trang **Ôn thi KHTN** của lớp 8 (môn `khtn8`, `examOnly`):
 
 - **Ôn giữa học kỳ 2** (`khtn8-ghk2`, mở 1/3/2027, 60 phút): 24 câu trắc nghiệm Chương V, VI và nửa đầu Chương VII, 3 bài tự luận (mạch điện; pha nước ngâm chân; nhịp tim), 14 hình.
