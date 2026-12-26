@@ -141,8 +141,12 @@
   var chainMouth = card(dotsCol(90, 40, 5) + num(90, 200, 5, 40) + dotsCol(310, 54, 3) + num(310, 200, 3, 40) +
     '<path d="M170,62 L236,104 L170,146" fill="none" stroke="' + RED + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>' +
     arrow(178, 104, 128, 104, GREY, 4), 220);
-  var chainGt = card(sign(200, 128, '5 > 3', 76), 200);
-  var chainLt = card(sign(200, 128, '3 < 5', 76), 200);
+  function dotsGroup(cx, y, n) {
+    var list = centred(n, cx, 24);
+    return list.map(function (x) { return '<circle class="obj-dot" cx="' + x + '" cy="' + y + '" r="9" fill="' + BLUE + '"/>'; }).join('');
+  }
+  var chainGt = card(sign(200, 108, '5 > 3', 70) + dotsGroup(112, 164, 5) + dotsGroup(292, 164, 3), 205);
+  var chainLt = card(sign(200, 108, '3 < 5', 70) + dotsGroup(112, 164, 3) + dotsGroup(292, 164, 5), 205);
   var four = centred(4, 200, 56);
   var chainEq = card(each(four, function (x) { return ball(x, 50, 15, BLUE); }) + each(four, function (x) { return ball(x, 120, 15, BLUE); }) +
     pairs(four, 65, four, 105, 4) + sign(200, 198, '4 = 4', 52), 220);
@@ -159,9 +163,9 @@
     var a = centred(3, 95, 44);
     s += each(a, function (x) { return cup(x, 40); }) + each(a.slice(0, 2), function (x) { return spoon(x, 112); }) + pairs(a, 60, a, 84, 2) + T(95, 170, 'nối cặp', 'pair up', { size: 26, weight: 800 });
     s += sign(305, 100, '5 > 3', 48) + T(305, 170, 'lớn hơn', 'greater', { size: 26, weight: 800 });
-    s += sign(95, 296, '4 = 4', 48) + T(95, 342, 'bằng nhau', 'the same', { size: 26, weight: 800 });
-    s += line(250, 22, 270, 5, [], 22) + T(305, 342, 'tia số', 'number line', { size: 26, weight: 800 });
-    return card(s, 375);
+    s += sign(95, 296, '4 = 4', 48) + T(95, 346, 'bằng nhau', 'the same', { size: 26, weight: 800 });
+    s += line(244, 26, 266, 4, [], 26) + T(305, 346, 'tia số', 'number line', { size: 26, weight: 800 });
+    return card(s, 392);
   })();
 
   /* key point cards */
@@ -169,7 +173,7 @@
   var kpExtra = card(each(r4, function (x) { return cup(x, 50); }) + each(r4.slice(0, 3), function (x) { return spoon(x, 140); }) + pairs(r4, 72, r4, 112, 3) + ring(r4[3], 50, 30), 180);
   var w4 = xs(4, 50, 100), t4 = centred(4, 200, 44);
   var kpLong = card(each(w4, function (x) { return candy(x, 50); }) + each(t4, function (x) { return candy(x, 130); }) + pairs(w4, 62, t4, 118, 4), 180);
-  var kpMouth = card(sign(200, 116, '7 > 2', 76), 180);
+  var kpMouth = card(sign(200, 88, '7 > 2', 64) + dotsGroup(106, 128, 4) + dotsGroup(106, 154, 3) + dotsGroup(292, 142, 2), 180);
   var three = centred(3, 200, 60);
   var kpSame = card(each(three, function (x) { return ball(x, 46, 16, BLUE); }) + each(three, function (x) { return ball(x, 134, 16, BLUE); }) + pairs(three, 62, three, 118, 3), 180);
   var kpLine = card(line(30, 34, 90, 10, []) + arrow(140, 40, 280, 40, BLUE, 5), 180);
@@ -186,13 +190,15 @@
   // 7 red and 5 blue balls, mixed up (fixed places, none touching)
   var MIX = [[50, 50, 'r'], [120, 70, 'b'], [190, 44, 'r'], [262, 66, 'r'], [336, 46, 'b'], [70, 128, 'b'], [146, 140, 'r'], [222, 120, 'b'], [300, 136, 'r'], [360, 112, 'r'], [104, 192, 'r'], [250, 190, 'b']];
   var figMixed = card(MIX.map(function (b) { return b[2] === 'r' ? ball(b[0], b[1], 18, '#ef4444', 'red') : ball(b[0], b[1], 18, '#3b82f6', 'blue'); }).join(''), 220);
-  var figChairs = card(each(xs(5, 80, 60), function (x, i) { return kid(x, 64, ['#fbbf24', '#a78bfa', '#34d399', '#f472b6', '#60a5fa'][i]); }) +
-    each(xs(4, 50, 100), function (x) { return chair(x, 160); }), 220);
+  var KID_POS = [[68, 66, '#fbbf24'], [220, 62, '#a78bfa'], [344, 72, '#34d399'], [130, 174, '#f472b6'], [288, 178, '#60a5fa']];
+  var CHAIR_POS = [[146, 68], [284, 70], [60, 172], [214, 176]];
+  var figChairs = card(KID_POS.map(function (p) { return kid(p[0], p[1], p[2]); }).join('') +
+    CHAIR_POS.map(function (p) { return chair(p[0], p[1]); }).join(''), 230);
   var figBags = card(bag(110, 120, 90, 90, 8) + bag(290, 116, 160, 150, 6), 220);
 
   var lesson = {
     id: 'm1-compare',
-    version: 1,
+    version: 2,
     minutes: 15,
     summary: q('Hàng dài hơn có chắc là nhiều hơn không?', 'Is a longer row always more?'),
     terms: [
@@ -249,15 +255,15 @@
             id: 'w-balls', type: 'mcq', prompt: q('Hàng nào có nhiều bóng hơn?', 'Which row has more balls?'),
             figure: { svg: figBalls, alt: q('Hàng trên: bóng nằm cách xa nhau. Hàng dưới: bóng nằm sát nhau.', 'Top row: balls far apart. Bottom row: balls close together.') },
             options: [
-              { text: q('Hàng dưới', 'The bottom row'), svg: rowPick(1), alt: q('Mũi tên chỉ vào hàng dưới.', 'An arrow points at the bottom row.'), correct: true, feedback: q('Đúng. Hàng dưới có 7 quả, hàng trên chỉ có 5 quả.', 'Yes. The bottom row has 7 balls, the top row only 5.') },
-              { text: q('Hàng trên', 'The top row'), svg: rowPick(-1), alt: q('Mũi tên chỉ vào hàng trên.', 'An arrow points at the top row.'), feedback: q('Hàng trên dài nhưng chỉ có 5 quả. Nối từng cặp, hàng dưới còn thừa 2 quả.', 'The top row is long but has only 5. Pair them up: the bottom row has 2 left over.') }
+              { text: q('Hàng dưới', 'The bottom row'), svg: rowPick(1), alt: q('Mũi tên chỉ vào hàng dưới.', 'An arrow points at the bottom row.'), correct: true, feedback: q('Đúng rồi. Hàng dưới có 7 quả, hàng trên có 5 quả.', 'Yes. The bottom row has 7 balls, the top row has 5.') },
+              { text: q('Hàng trên', 'The top row'), svg: rowPick(-1), alt: q('Mũi tên chỉ vào hàng trên.', 'An arrow points at the top row.'), feedback: q('Con chạm từng quả bóng ở hàng trên rồi hàng dưới, đếm lại nhé.', 'Touch each ball in the top row, then the bottom row, and count again.') }
             ],
             explain: q('Đừng nhìn hàng dài hay ngắn. Nối cặp hoặc đếm mới biết.', 'Do not judge by how long a row is. Pair them up or count.')
           } },
           { type: 'chain', title: q('Dấu lớn hơn, dấu bé hơn', 'Greater-than and less-than signs'), items: [
             { text: q('Dấu mở miệng về phía số lớn.', 'The sign opens its mouth to the bigger number.'), svg: chainMouth, alt: q('Năm chấm và số 5, ba chấm và số 3. Dấu lớn hơn ở giữa, miệng mở về phía số 5.', 'Five dots and 5, three dots and 3. The greater-than sign in the middle opens towards the 5.') },
-            { text: q('Năm lớn hơn ba.', 'Five is greater than three.'), svg: chainGt, alt: q('5 > 3', '5 > 3') },
-            { text: q('Ba bé hơn năm.', 'Three is less than five.'), svg: chainLt, alt: q('3 < 5', '3 < 5') },
+            { text: q('Năm lớn hơn ba.', 'Five is greater than three.'), svg: chainGt, alt: q('5 > 3 kèm năm chấm bên trái và ba chấm bên phải.', '5 > 3 with five dots on the left and three dots on the right.') },
+            { text: q('Ba bé hơn năm.', 'Three is less than five.'), svg: chainLt, alt: q('3 < 5 kèm ba chấm bên trái và năm chấm bên phải.', '3 < 5 with three dots on the left and five dots on the right.') },
             { text: q('Hai bên bằng nhau thì dùng dấu =.', 'When both sides are the same, use =.'), svg: chainEq, alt: q('Bốn quả bóng trên, bốn quả bóng dưới, nối vừa đủ: 4 = 4.', 'Four balls on top, four below, all paired: 4 = 4.') }
           ] },
           { type: 'callout', kind: 'myth', text: q('3 > 5 là viết ngược dấu. Ba bé hơn năm nên viết 3 < 5.', '3 > 5 has the sign the wrong way. Three is less than five, so write 3 < 5.') },
@@ -265,10 +271,10 @@
             id: 'w-sign', type: 'mcq', prompt: q('Ô trống điền dấu nào?', 'Which sign goes in the box?'),
             figure: { svg: figSign, alt: q('Bốn quả cam và số 4, một ô trống, bảy quả cam và số 7.', 'Four oranges and 4, an empty box, seven oranges and 7.') },
             options: [
-              { text: q('4 < 7', '4 < 7'), svg: pic(sign(80, 78, '4 < 7', 44)), alt: q('4 < 7', '4 < 7'), correct: true, feedback: q('Đúng. 4 bé hơn 7, miệng dấu mở về phía 7.', 'Yes. 4 is less than 7; the mouth opens towards the 7.') },
-              { text: q('4 > 7', '4 > 7'), svg: pic(sign(80, 78, '4 > 7', 44)), alt: q('4 > 7', '4 > 7'), feedback: q('4 quả ít hơn 7 quả. Miệng dấu phải mở về phía số 7.', '4 oranges are fewer than 7. The mouth must open towards the 7.') }
+              { text: q('4 < 7', '4 < 7'), svg: pic(sign(80, 78, '4 < 7', 44)), alt: q('4 < 7', '4 < 7'), correct: true, feedback: q('Đúng rồi. 4 quả cam ít hơn 7 quả cam.', 'Yes. 4 oranges are fewer than 7 oranges.') },
+              { text: q('4 > 7', '4 > 7'), svg: pic(sign(80, 78, '4 > 7', 44)), alt: q('4 > 7', '4 > 7'), feedback: q('Con đếm cam bên trái rồi bên phải, xem bên nào nhiều hơn nhé.', 'Count the oranges on each side to see which has more.') }
             ],
-            explain: q('Miệng dấu luôn mở về phía số lớn hơn.', 'The mouth of the sign always opens to the bigger number.')
+            explain: q('Đếm hai bên rồi chọn dấu lớn hơn hay bé hơn cho khớp.', 'Count both sides, then pick the matching greater or less sign.')
           } },
           { type: 'chain', title: q('Trên tia số', 'On the number line'), items: [
             { text: q('Trên tia số, số bên phải lớn hơn.', 'On the number line, numbers to the right are bigger.'), svg: chainLine, alt: q('Tia số từ 0 đến 10, mũi tên chỉ sang phải: lớn dần.', 'A number line from 0 to 10, an arrow to the right: getting bigger.') },
@@ -281,7 +287,7 @@
         keyPoints: [
           { text: q('Bên còn thừa nhiều hơn.', 'The side with some left over has more.'), svg: kpExtra, alt: q('Bốn cốc, ba thìa, nối cặp, thừa một cốc được khoanh.', 'Four cups, three spoons, paired; the extra cup is circled.') },
           { text: q('Hàng dài chưa chắc nhiều.', 'A longer row is not always more.'), svg: kpLong, alt: q('Bốn kẹo dàn rộng và bốn kẹo đứng sát, nối vừa đủ.', 'Four sweets spread out and four close together, all paired.') },
-          { text: q('Dấu mở về số lớn.', 'The sign opens to the bigger number.'), svg: kpMouth, alt: q('7 > 2', '7 > 2') },
+          { text: q('Dấu mở về số lớn.', 'The sign opens to the bigger number.'), svg: kpMouth, alt: q('7 > 2 kèm bảy chấm và hai chấm.', '7 > 2 with seven dots and two dots.') },
           { text: q('Đủ cặp là bằng nhau.', 'All paired means the same.'), svg: kpSame, alt: q('Ba quả bóng trên, ba quả dưới, nối vừa đủ.', 'Three balls on top, three below, all paired.') },
           { text: q('Số bên phải lớn hơn.', 'Numbers to the right are bigger.'), svg: kpLine, alt: q('Tia số từ 0 đến 10, mũi tên chỉ sang phải.', 'A number line from 0 to 10 with an arrow to the right.') }
         ],
@@ -293,32 +299,32 @@
             prompt: q('Voi hay kiến có nhiều con hơn?', 'Are there more elephants or more ants?'),
             figure: { svg: figAnimals, alt: q('Hàng trên: ba con voi to. Hàng dưới: năm con kiến bé.', 'Top: three big elephants. Bottom: five little ants.') },
             options: [
-              { text: q('Kiến nhiều hơn', 'More ants'), svg: pic(zoom(ant(80, 64), 80, 60, 3.2)), alt: q('Một con kiến.', 'An ant.'), correct: true, feedback: q('Đúng. Kiến bé nhưng có 5 con. Voi chỉ có 3 con.', 'Yes. Ants are small but there are 5. There are only 3 elephants.') },
-              { text: q('Voi nhiều hơn', 'More elephants'), svg: pic(zoom(elephant(66, 60), 80, 62, 1.4)), alt: q('Một con voi.', 'An elephant.'), feedback: q('Voi to nhưng chỉ có 3 con. Kiến có 5 con, nhiều hơn.', 'Elephants are big but there are only 3. There are 5 ants: more.') }
+              { text: q('Kiến nhiều hơn', 'More ants'), svg: pic(zoom(ant(80, 64), 80, 60, 3.2)), alt: q('Một con kiến.', 'An ant.'), correct: true, feedback: q('Đúng rồi. Có 5 con kiến, nhiều hơn 3 con voi.', 'Yes. There are 5 ants, more than 3 elephants.') },
+              { text: q('Voi nhiều hơn', 'More elephants'), svg: pic(zoom(elephant(66, 60), 80, 62, 1.4)), alt: q('Một con voi.', 'An elephant.'), feedback: q('Con đếm số con voi rồi đếm số con kiến, đừng nhìn con nào to nhé.', 'Count the elephants and count the ants; do not go by size.') }
             ],
             explain: q('Nhiều hay ít là đếm số con, không phải xem con nào to.', 'More or fewer is about how many, not about which is bigger.') },
           { id: 'p-reverse', type: 'mcq', kind: 'find-error',
             prompt: q('Bin viết 6 > 8. Bin viết đúng không?', 'Bin wrote 6 > 8. Is Bin right?'),
             figure: { svg: figSlate, alt: q('Bảng con ghi 6 > 8. Dưới bảng: sáu chấm và tám chấm.', 'A slate says 6 > 8. Below: six dots and eight dots.') },
             options: [
-              { text: q('Sai rồi', 'No, it is wrong'), svg: markPic('6 > 8', false), alt: q('6 > 8 và dấu gạch chéo bên cạnh.', '6 > 8 with a cross beside it.'), correct: true, feedback: q('Đúng, Bin viết sai. 6 bé hơn 8, phải viết 6 < 8.', 'Yes, Bin is wrong. 6 is less than 8, so write 6 < 8.') },
-              { text: q('Đúng rồi', 'Yes, it is right'), svg: markPic('6 > 8', true), alt: q('6 > 8 và dấu tích bên cạnh.', '6 > 8 with a tick beside it.'), feedback: q('6 chấm ít hơn 8 chấm. Miệng dấu phải mở về phía 8, viết 6 < 8.', '6 dots are fewer than 8. The mouth must open towards the 8: 6 < 8.') }
+              { text: q('Sai rồi', 'That is wrong'), svg: markPic('6 > 8', false), alt: q('6 > 8 và dấu gạch chéo bên cạnh.', '6 > 8 with a cross beside it.'), correct: true, feedback: q('Đúng rồi. 6 bé hơn 8 nên phải viết 6 < 8.', 'Yes. 6 is less than 8, so write 6 < 8.') },
+              { text: q('Đúng rồi', 'That is right'), svg: markPic('6 > 8', true), alt: q('6 > 8 và dấu tích bên cạnh.', '6 > 8 with a tick beside it.'), feedback: q('Con đếm chấm bên trái rồi bên phải, xem lại chiều dấu nhé.', 'Count the dots on the left and right, then check the sign.') }
             ],
-            explain: q('Đổi chỗ hai số thì phải đổi dấu.', 'Swap the two numbers and you must turn the sign round.') },
+            explain: q('6 bé hơn 8 nên dấu mở về phía số 8: 6 < 8.', '6 is less than 8, so the sign opens towards the 8: 6 < 8.') },
           { id: 'p-plus-one', type: 'mcq', kind: 'what-if',
             prompt: q('Thêm 1 kẹo vào hàng trên thì sao?', 'What if we add 1 sweet to the top row?'),
             figure: { svg: figPlusOne, alt: q('Bốn kẹo trên, bốn kẹo dưới, nối vừa đủ. Một cái kẹo nữa sắp thêm vào hàng trên.', 'Four sweets on top, four below, all paired. One more sweet is about to join the top row.') },
             options: [
-              { text: q('Hàng trên nhiều hơn', 'The top row has more'), svg: rowPick(-1), alt: q('Mũi tên chỉ vào hàng trên.', 'An arrow points at the top row.'), correct: true, feedback: q('Đúng. Thêm 1 cái, hàng trên thừa ra 1 kẹo nên nhiều hơn.', 'Yes. Add 1 and the top row has 1 left over, so it has more.') },
-              { text: q('Vẫn bằng nhau', 'Still the same'), svg: pic(sign(80, 82, '=', 72, INK)), alt: q('Dấu bằng.', 'An equals sign.'), feedback: q('Thêm 1 cái thì hàng trên thừa 1 kẹo, không còn bằng nhau nữa.', 'Add 1 and the top row has 1 left over: no longer the same.') }
+              { text: q('Hàng trên nhiều hơn', 'The top row has more'), svg: rowPick(-1), alt: q('Mũi tên chỉ vào hàng trên.', 'An arrow points at the top row.'), correct: true, feedback: q('Đúng rồi. Thêm 1 cái, hàng trên thừa ra 1 kẹo.', 'Yes. Add 1 and the top row has 1 left over.') },
+              { text: q('Vẫn bằng nhau', 'Still the same'), svg: pic(sign(80, 82, '=', 72, INK)), alt: q('Dấu bằng.', 'An equals sign.'), feedback: q('Con nhìn dây nối cặp rồi xem cái kẹo mới có cặp không nhé.', 'Look at the pair lines and see if the new sweet has a partner.') }
             ],
             explain: q('Đang bằng nhau mà thêm 1 bên thì bên đó nhiều hơn.', 'Two equal rows: add one to a side and that side has more.') },
           { id: 'p-mixed', type: 'mcq', kind: 'connect',
             prompt: q('Đếm xem, bóng đỏ hay bóng xanh nhiều hơn?', 'Count: are there more red balls or blue balls?'),
             figure: { svg: figMixed, alt: q('Bóng đỏ và bóng xanh nằm lộn xộn.', 'Red and blue balls all mixed up.') },
             options: [
-              { text: q('Bóng đỏ', 'Red balls'), svg: pic(ball(80, 60, 32, '#ef4444')), alt: q('Một quả bóng đỏ.', 'A red ball.'), correct: true, feedback: q('Đúng. Đếm mỗi quả một lần, có 7 quả đỏ và 5 quả xanh. 7 > 5.', 'Yes. Counting each ball once: 7 red and 5 blue. 7 > 5.') },
-              { text: q('Bóng xanh', 'Blue balls'), svg: pic(ball(80, 60, 32, '#3b82f6')), alt: q('Một quả bóng xanh.', 'A blue ball.'), feedback: q('Con đếm lại từng quả, mỗi quả một lần. Bóng đỏ có 7, bóng xanh có 5.', 'Count each ball again, once each. There are 7 red and 5 blue.') }
+              { text: q('Bóng đỏ', 'Red balls'), svg: pic(ball(80, 60, 32, '#ef4444')), alt: q('Một quả bóng đỏ.', 'A red ball.'), correct: true, feedback: q('Đúng rồi. Có 7 quả đỏ và 5 quả xanh, 7 > 5.', 'Yes. There are 7 red and 5 blue balls, 7 > 5.') },
+              { text: q('Bóng xanh', 'Blue balls'), svg: pic(ball(80, 60, 32, '#3b82f6')), alt: q('Một quả bóng xanh.', 'A blue ball.'), feedback: q('Con chạm từng quả bóng đỏ đếm trước, rồi đếm từng quả bóng xanh nhé.', 'Touch and count each red ball first, then count each blue ball.') }
             ],
             explain: q('Vật để lộn xộn thì đếm từng màu, rồi so sánh hai số.', 'When things are mixed up, count each colour, then compare the numbers.') }
         ]
@@ -328,18 +334,18 @@
         questions: [
           { id: 'a-chairs', type: 'mcq', kind: 'real-world',
             prompt: q('Mỗi bạn một ghế. Có đủ ghế không?', 'One chair for each child. Are there enough chairs?'),
-            figure: { svg: figChairs, alt: q('Hàng trên: các bạn đứng sát nhau. Hàng dưới: ghế đặt cách xa nhau.', 'Top: children standing close together. Bottom: chairs far apart.') },
+            figure: { svg: figChairs, alt: q('Các bạn nhỏ và những cái ghế đứng xen kẽ trong phòng.', 'Children and chairs scattered around the room.') },
             options: [
-              { text: q('Thiếu ghế', 'Not enough'), svg: pic(zoom(kid(80, 66, '#a78bfa'), 80, 62, 1.5)), alt: q('Một bạn đứng, không có ghế.', 'A child standing with no chair.'), correct: true, feedback: q('Đúng. Nối mỗi bạn với một ghế, còn 1 bạn chưa có ghế.', 'Yes. Pair each child with a chair: 1 child has no chair.') },
-              { text: q('Đủ ghế', 'Enough chairs'), svg: pic(zoom(chair(84, 64) + seated(82, 64, '#a78bfa'), 80, 57, 1.25)), alt: q('Một bạn ngồi trên ghế.', 'A child sitting on a chair.'), feedback: q('Hàng ghế trông dài nhưng chỉ có 4 ghế. Có 5 bạn nên thiếu 1 ghế.', 'The chairs look like a long row, but there are only 4. 5 children: 1 chair short.') }
+              { text: q('Thiếu ghế', 'Not enough chairs'), svg: pic(zoom(chair(42, 74) + seated(40, 74, '#fbbf24'), 42, 74, 0.72) + zoom(chair(88, 74) + seated(86, 74, '#34d399'), 88, 74, 0.72) + zoom(kid(134, 72, '#a78bfa'), 134, 72, 0.72)), alt: q('Hai bạn ngồi trên ghế và một bạn đứng không có ghế.', 'Two children sitting on chairs and one child standing with no chair.'), correct: true, feedback: q('Đúng rồi. Nối mỗi bạn với một ghế, còn 1 bạn chưa có ghế.', 'Yes. Pair each child with a chair: 1 child has no chair.') },
+              { text: q('Đủ ghế', 'Enough chairs'), svg: pic(zoom(chair(36, 74) + seated(34, 74, '#fbbf24'), 36, 74, 0.72) + zoom(chair(82, 74) + seated(80, 74, '#34d399'), 82, 74, 0.72) + zoom(chair(128, 74) + seated(126, 74, '#a78bfa'), 128, 74, 0.72)), alt: q('Cả ba bạn đều ngồi trên ghế.', 'All three children are sitting on chairs.'), feedback: q('Con nối từng bạn với một cái ghế xem còn bạn nào chưa có ghế không nhé.', 'Match each child to a chair and see if any child has none.') }
             ],
             explain: q('Nối mỗi bạn với một ghế. Bạn nào thừa ra là chưa có ghế.', 'Pair each child with a chair. A child left over has no chair.') },
           { id: 'a-bags', type: 'mcq', kind: 'real-world',
             prompt: q('Bin muốn nhiều kẹo. Bin nên chọn túi nào?', 'Bin wants more sweets. Which bag should Bin pick?'),
             figure: { svg: figBags, alt: q('Túi bé ghi số 8, túi to ghi số 6.', 'A small bag marked 8, a big bag marked 6.') },
             options: [
-              { text: q('Túi số 8', 'The bag with 8'), svg: pic(bag(80, 60, 70, 70, 8)), alt: q('Túi ghi số 8.', 'A bag marked 8.'), correct: true, feedback: q('Đúng. Túi bé nhưng có 8 cái, 8 > 6.', 'Yes. The bag is small but holds 8, and 8 > 6.') },
-              { text: q('Túi số 6', 'The bag with 6'), svg: pic(bag(80, 60, 70, 70, 6)), alt: q('Túi ghi số 6.', 'A bag marked 6.'), feedback: q('Túi to chỉ có 6 cái kẹo. 6 bé hơn 8, nên chọn túi số 8.', 'The big bag has only 6. 6 is less than 8, so pick the bag with 8.') }
+              { text: q('Túi số 8', 'The bag with 8'), svg: pic(bag(80, 60, 70, 70, 8)), alt: q('Túi ghi số 8.', 'A bag marked 8.'), correct: true, feedback: q('Đúng rồi. Túi bé nhưng có 8 cái kẹo, 8 > 6.', 'Yes. The small bag holds 8 sweets, and 8 > 6.') },
+              { text: q('Túi số 6', 'The bag with 6'), svg: pic(bag(80, 60, 70, 70, 6)), alt: q('Túi ghi số 6.', 'A bag marked 6.'), feedback: q('Con đọc số ghi trên từng túi rồi so hai số đó nhé.', 'Read the number on each bag and compare the two numbers.') }
             ],
             explain: q('Xem số kẹo ghi trên túi, đừng nhìn túi to hay bé.', 'Look at the number on the bag, not at how big the bag is.') }
         ],
@@ -350,7 +356,7 @@
           { id: 'c-pair', front: q('Làm sao biết bên nào nhiều hơn?', 'How can you tell which side has more?'), back: q('Nối từng cặp. Bên còn thừa là nhiều hơn.', 'Pair them up. The side with some left over has more.'), figure: { svg: kpExtra, alt: q('Bốn cốc, ba thìa, thừa một cốc.', 'Four cups, three spoons, one cup left over.') } },
           { id: 'c-long', front: q('Hàng dài hơn có chắc nhiều hơn không?', 'Is a longer row always more?'), back: q('Chưa chắc. Phải nối cặp hoặc đếm.', 'Not always. Pair them up or count.') },
           { id: 'c-read', front: q('5 > 3 đọc thế nào?', 'How do you read 5 > 3?'), back: q('Năm lớn hơn ba.', 'Five is greater than three.') },
-          { id: 'c-mouth', front: q('Miệng dấu > và < mở về phía nào?', 'Which way do > and < open?'), back: q('Về phía số lớn hơn.', 'Towards the bigger number.'), figure: { svg: kpMouth, alt: q('7 > 2', '7 > 2') } },
+          { id: 'c-mouth', front: q('Nhìn dấu lớn hơn, bên nào là số lớn?', 'Looking at a greater-than sign, which side is bigger?'), back: q('Số nằm phía đầu rộng của dấu lớn hơn.', 'The number at the wide end of the sign is bigger.'), figure: { svg: kpMouth, alt: q('7 > 2 kèm bảy chấm và hai chấm.', '7 > 2 with seven dots and two dots.') } },
           { id: 'c-line', front: q('Trên tia số, số nào lớn hơn?', 'On the number line, which number is bigger?'), back: q('Số ở bên phải.', 'The one further to the right.') }
         ]
       }

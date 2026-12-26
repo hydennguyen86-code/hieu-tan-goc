@@ -74,6 +74,140 @@ function scaleDirection(svg) {
   return Math.sign(angle);
 }
 
+function makeFakeDom() {
+  function makeEl(tag) {
+    const el = {
+      tagName: String(tag).toUpperCase(),
+      attrs: {},
+      children: [],
+      listeners: {},
+      textContent: '',
+      innerHTML: '',
+      hidden: false,
+      disabled: false,
+      classList: {
+        set: new Set(),
+        add(c) { this.set.add(c); el.attrs.class = [...this.set].join(' '); },
+        remove(c) { this.set.delete(c); el.attrs.class = [...this.set].join(' '); },
+        toggle(c, f) { const on = f === undefined ? !this.set.has(c) : !!f; on ? this.add(c) : this.remove(c); return on; },
+        contains(c) { return this.set.has(c); }
+      },
+      setAttribute(k, v) {
+        el.attrs[k] = String(v);
+        if (k === 'class') el.classList.set = new Set(String(v).split(/\s+/).filter(Boolean));
+      },
+      getAttribute(k) { return k in el.attrs ? el.attrs[k] : null; },
+      removeAttribute(k) { delete el.attrs[k]; },
+      appendChild(child) { if (child) el.children.push(child); return child; },
+      removeChild(child) { const i = el.children.indexOf(child); if (i >= 0) el.children.splice(i, 1); return child; },
+      addEventListener(type, fn) { (el.listeners[type] = el.listeners[type] || []).push(fn); },
+      click() { if (el.disabled) return; for (const fn of el.listeners.click || []) fn({ target: el, currentTarget: el }); }
+    };
+    Object.defineProperty(el, 'firstChild', { get() { return el.children[0] || null; } });
+    return el;
+  }
+  function findAll(root, pred, out = []) {
+    if (pred(root)) out.push(root);
+    for (const c of root.children || []) findAll(c, pred, out);
+    return out;
+  }
+  const fakeDoc = {
+    createElement(tag) { return makeEl(tag); },
+    createElementNS(ns, tag) { return makeEl(tag); },
+    createTextNode(t) { return { nodeType: 3, textContent: String(t), children: [] }; },
+    head: makeEl('head'),
+    getElementById() { return null; }
+  };
+  function attach(kl, vmCtx) {
+    vmCtx.document = fakeDoc;
+    kl.ui = {
+      h(sel, attrs, children) {
+        const parts = String(sel).split('.');
+        const el = makeEl(parts[0] || 'div');
+        if (parts.length > 1) el.setAttribute('class', parts.slice(1).join(' '));
+        if (attrs && typeof attrs === 'object') {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (k === 'text') el.textContent = String(v);
+            else if (v !== undefined && v !== null) el.setAttribute(k, v);
+          }
+        }
+        const list = Array.isArray(children) ? children : (children ? [children] : []);
+        for (const ch of list) if (ch) el.appendChild(typeof ch === 'string' ? fakeDoc.createTextNode(ch) : ch);
+        return el;
+      },
+      bi(x) {
+        const sp = makeEl('span');
+        sp.textContent = typeof x === 'string' ? x : (x && (x.vi || x.en) || '');
+        return sp;
+      },
+      clear(el) { el.children = []; el.textContent = ''; return el; },
+      addStyle() {}
+    };
+    kl.svg.create = function (w, h) {
+      const s = makeEl('svg');
+      s.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      return s;
+    };
+  }
+  return { makeEl, findAll, attach };
+}
+
+function checkTextBounds(svg, label) {
+  const vb = svg.match(/viewBox="([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)"/);
+  assert.ok(vb, label + ' missing viewBox');
+  const [, vx, vy, vw, vh] = vb.map(Number);
+  const errors = [];
+  const stack = [{ dx: 0, dy: 0 }];
+  const tokens = svg.matchAll(/<(\/?)([a-zA-Z][\w:-]*)\b([^>]*)>|([^<]+)/g);
+  let inText = null;
+  for (const m of tokens) {
+    if (m[4] !== undefined) {
+      if (inText) inText.text += m[4];
+      continue;
+    }
+    const closing = m[1] === '/';
+    const tag = m[2].toLowerCase();
+    const attrs = m[3] || '';
+    const selfClose = attrs.trim().endsWith('/');
+    if (tag === 'g') {
+      if (closing) { if (stack.length > 1) stack.pop(); }
+      else if (!selfClose) {
+        const prev = stack[stack.length - 1];
+        const tr = attrs.match(/\btransform="translate\(([\d.-]+)[,\s]+([\d.-]+)\)"/);
+        stack.push({ dx: prev.dx + (tr ? Number(tr[1]) : 0), dy: prev.dy + (tr ? Number(tr[2]) : 0) });
+      }
+    } else if (tag === 'text') {
+      if (!closing) {
+        const cur = stack[stack.length - 1];
+        const x = Number(attr(' ' + attrs, 'x') || 0) + cur.dx;
+        const y = Number(attr(' ' + attrs, 'y') || 0) + cur.dy;
+        const size = Number(attr(' ' + attrs, 'font-size') || 16);
+        const anchor = attr(' ' + attrs, 'text-anchor') || 'start';
+        inText = { x, y, size, anchor, text: '' };
+      } else if (inText) {
+        const t = inText.text.trim();
+        if (t) {
+          if (vw === 400 && inText.size < 18) errors.push(`${label}: font-size ${inText.size} < 18 for "${t}"`);
+          const w = t.length * 0.55 * inText.size;
+          let left = inText.x, right = inText.x + w;
+          if (inText.anchor === 'middle') { left = inText.x - w / 2; right = inText.x + w / 2; }
+          else if (inText.anchor === 'end') { left = inText.x - w; right = inText.x; }
+          const top = inText.y - inText.size * 0.85;
+          const bottom = inText.y + inText.size * 0.25;
+          if (left < vx + 2 || right > vx + vw - 2) errors.push(`${label}: "${t}" x [${left.toFixed(1)}, ${right.toFixed(1)}] outside [${vx + 2}, ${vx + vw - 2}]`);
+          if (top < vy + 2 || bottom > vy + vh - 2) errors.push(`${label}: "${t}" y [${top.toFixed(1)}, ${bottom.toFixed(1)}] outside [${vy + 2}, ${vy + vh - 2}]`);
+        }
+        inText = null;
+      }
+    }
+  }
+  return errors;
+}
+
+test('version is bumped to 2', () => {
+  assert.equal(lesson.version, 2);
+});
+
 test('tilt is symmetric, level for equal masses and capped for all pairs from 0 to 12 kg', () => {
   assert.ok(model.MAX_DEG > 0 && model.DEG_PER_KG > 0 && 12 * model.DEG_PER_KG > model.MAX_DEG);
   for (let left = 0; left <= 12; left++) {
@@ -140,6 +274,51 @@ test('container areas are proportional to capacity and the taller vessel holds l
   }
 });
 
+test('widget DOM interaction completes tasks only after balancing and filling', () => {
+  const dom = makeFakeDom();
+  const { KL: kl2, ctx: vmCtx } = load({ lessons: [id] });
+  dom.attach(kl2, vmCtx);
+  const host = dom.makeEl('div');
+  const done = [];
+  kl2.widgets[id + '/balance'](host, { done: t => { if (!done.includes(t)) done.push(t); } });
+  assert.deepEqual(done, [], 'no task done before clicking');
+
+  const byRole = r => dom.findAll(host, e => e.getAttribute && e.getAttribute('data-role') === r)[0];
+  const byAttr = (k, v) => dom.findAll(host, e => e.getAttribute && e.getAttribute(k) === v)[0];
+
+  // Wrong weight (5 kg vs 3 kg melon) does not complete 'balance'
+  byRole('add-5').click();
+  assert.deepEqual(done, []);
+  byRole('clear-weights').click();
+  byRole('add-2').click();
+  assert.deepEqual(done, []);
+  byRole('add-1').click();
+  assert.deepEqual(done, ['balance']);
+
+  // Cotton + iron both balanced -> 'cotton-iron'
+  byAttr('data-thing', 'cotton').click();
+  byRole('add-1').click();
+  assert.deepEqual(done, ['balance']);
+  byAttr('data-thing', 'iron').click();
+  byRole('add-1').click();
+  assert.deepEqual(done, ['balance', 'cotton-iron']);
+
+  // Litres: 2 jugs into 3 l tall vase does not finish 'fill'
+  byRole('view-litre').click();
+  byRole('pour').click();
+  byRole('pour').click();
+  assert.deepEqual(done, ['balance', 'cotton-iron']);
+  byRole('pour').click();
+  assert.deepEqual(done, ['balance', 'cotton-iron', 'fill']);
+
+  // Fill wide basin (5 l) -> 'compare'
+  byAttr('data-cont', 'wide').click();
+  for (let i = 0; i < 4; i++) byRole('pour').click();
+  assert.deepEqual(done, ['balance', 'cotton-iron', 'fill']);
+  byRole('pour').click();
+  assert.deepEqual(done, ['balance', 'cotton-iron', 'fill', 'compare']);
+});
+
 test('the hook and the first two balance pictures show the stated objects and directions', () => {
   assert.deepEqual(['ball', 'orange'].map(kind => count(hook.figure.svg, kind)), [1, 1]);
   for (const [i, kind] of ['ball', 'orange'].entries()) assert.equal(count(hook.options[i].svg, kind), 1);
@@ -183,7 +362,7 @@ test('the pumpkin balance tilts down on the rice side and the option pictures sh
   for (const [questionId, expectedDirections] of [['w-cotton', [0, 1, -1]], ['p-add-kg', [1, -1, 0]]]) {
     const question = questionsById.get(questionId);
     const [a, b] = numerals(question.prompt.vi);
-    const expected = questionId === 'w-cotton' ? Math.sign(b - a) : Math.sign(a);
+    const expected = questionId === 'w-cotton' ? Math.sign(b - a) : Math.sign(b - a);
     assert.deepEqual(Array.from(question.options, option => scaleDirection(option.svg)), expectedDirections);
     for (const option of question.options) {
       assert.equal(Boolean(option.correct), scaleDirection(option.svg) === expected, questionId);
@@ -191,11 +370,11 @@ test('the pumpkin balance tilts down on the rice side and the option pictures sh
   }
 
   const extraWeight = questionsById.get('p-add-kg');
-  const extra = numerals(extraWeight.prompt.vi)[0];
-  const expectedWeights = [...numerals(chains[1][1].text.vi), extra];
-  assert.deepEqual(weights(extraWeight.figure.svg), expectedWeights);
+  const [oldKg, newKg] = numerals(extraWeight.prompt.vi);
+  assert.deepEqual(weights(extraWeight.figure.svg), [...numerals(chains[1][1].text.vi), newKg]);
   assert.equal(scaleDirection(extraWeight.figure.svg), 0);
-  for (const option of extraWeight.options) assert.deepEqual(weights(option.svg), expectedWeights);
+  const replacedWeights = numerals(chains[1][1].text.vi).map(w => (w === oldKg ? newKg : w));
+  for (const option of extraWeight.options) assert.deepEqual(weights(option.svg), replacedWeights);
 });
 
 test('the one-litre jug, full bucket, tank and poured-out water show the stated jug counts', () => {
@@ -210,6 +389,8 @@ test('the one-litre jug, full bucket, tank and poured-out water show the stated 
     const { figure, prompt } = questionsById.get(questionId);
     assert.equal(count(figure.svg, 'jug'), numerals(prompt.vi)[index], questionId);
   }
+  const vase = questionsById.get('p-vase');
+  assert.equal(count(vase.figure.svg, 'jug'), 8, 'p-vase draws 3 + 5 jugs for counting');
 });
 
 test('the illustrated vessels match their labelled capacities and areas', () => {
@@ -347,4 +528,17 @@ test('the manifest marks the textbook reference pending and explains every prere
     assert.match(note.en, /Adding and subtracting kilograms or litres/);
     assert.ok(questions.some(question => question.kind === 'connect'));
   }
+});
+
+test('rule 91: all SVG labels stay inside all 4 edges and font size >= 18 (self-test catches overflow)', () => {
+  const bad = '<svg viewBox="0 0 400 200"><text x="390" y="100" text-anchor="middle" font-size="26">Chữ tràn mép phải</text></svg>';
+  assert.ok(checkTextBounds(bad, 'self-test').length > 0, 'overflow self-test must fail');
+
+  const allErrors = [];
+  for (const [trail, entry] of lessonEntries(lesson)) {
+    if (typeof entry.svg === 'string' && entry.svg.includes('<svg')) {
+      allErrors.push(...checkTextBounds(entry.svg, trail));
+    }
+  }
+  assert.deepEqual(allErrors, []);
 });

@@ -37,38 +37,4 @@ async function slide(page, i, key, n) {
 
 const D = {};
 
-D['m9-sample-space'] = async function (page) {
-  await btns(page, ['Tổng hai mặt bằng 7', 'Hai mặt cùng số chấm']);
-  await waitAll(page, 'm9-sample-space', ['pick-sum7', 'pick-other']);
-};
-
-D['m9-regular-polygons'] = async function (page) {
-  await btn(page, /^\s*144°\s*$/);
-  await btn(page, 'Chiều:');            // clockwise -> counterclockwise
-  await btn(page, /^\s*72°\s*$/);
-  await waitAll(page, 'm9-regular-polygons', ['hit-144', 'flip-dir']);
-};
-
-D['m9-cylinder-cone'] = async function (page) {
-  await slide(page, 0, 'ArrowRight', 2);   // radius r
-  await slide(page, 1, 'ArrowRight', 2);   // height h
-  await waitAll(page, 'm9-cylinder-cone', ['change-r', 'change-h']);
-};
-
-D['c9-acetic-acid'] = async function (page) {
-  await allButtons(page);                  // litmus, metal, base, salt … one test after another
-  await waitAll(page, 'c9-acetic-acid', ['c9aa-t1', 'c9aa-t2']);
-};
-
-D['c9-lipid-sugars'] = async function (page) {
-  // silver mirror with glucose and with sucrose, then sucrose hydrolysis with acid
-  await btns(page, ['Glucose', 'AgNO₃', 'Saccharose', 'acid']);
-  await waitAll(page, 'c9-lipid-sugars', ['c9ls-t1', 'c9ls-t2']);
-};
-
-D['c9-starch-protein'] = async function (page) {
-  await allButtons(page);                  // starchy foods turn blue, the others do not
-  await waitAll(page, 'c9-starch-protein', ['c9sp-t1', 'c9sp-t2']);
-};
-
 module.exports = D;

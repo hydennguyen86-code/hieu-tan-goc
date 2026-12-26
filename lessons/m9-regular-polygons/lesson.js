@@ -1,167 +1,123 @@
 /* m9-regular-polygons — Đa giác đều và phép quay
  * (Toán 9 tập hai, Chương IX Bài 30, Kết nối tri thức; trang 84–92).
- * All examples, diagrams and exercises are self-written (not copied from SGK).
+ * All examples, diagrams and exercises are self-written (not copied from SGK). Sizes of paper, tables and frames are made up.
+ * Angles in the pictures are degrees clockwise from 12 o'clock; every polygon is drawn from computed coordinates.
  */
 (function (root) {
   'use strict';
-  var KL = root.KL;
-  var INK = '#1e293b', MUTED = '#64748b', PAPER = '#f8fafc';
-  var BLUE = '#2563eb', GREEN = '#16a34a', ORANGE = '#ea580c';
+  var KL = root.KL, S = KL.svg, card = S.card, on = S.onCircle;
+  var INK = '#0f172a', GREY = '#475569', BLUE = '#1d4ed8', ORANGE = '#c2410c', GREEN = '#166534', RED = '#b91c1c';
 
-  function q(vi, en) { return { vi: vi, en: en }; }
+  /** Text in both languages; short formulas stay on one line. */
+  function tie(s) { return s.replace(/ ([·−:=]) (?=[\dn(])/g, '\u00a0$1\u00a0').replace(/(\d) (cm)(?![A-Za-zÀ-ỹ])/g, '$1\u00a0$2'); }
+  function q(vi, en) { return { vi: tie(vi), en: tie(en) }; }
+  function raw(vi, en) { return { vi: vi, en: en }; }   // review cards: unchanged since version 1
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
-  function esc(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  function r2(v) { return Math.round(v * 100) / 100; }
+  function lab(x, y, vi, en, fill, anchor) { return S.t(r2(x), r2(y), vi, en, { size: 23, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor) { return lab(x, y, s, s, fill, anchor); }
+  function line(d, color, w, dash) { return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + (w || 2.5) + '"' + (dash ? ' stroke-dasharray="6 5"' : '') + '/>'; }
+  function dot(x, y, fill, r) { return '<circle class="dot" cx="' + x + '" cy="' + y + '" r="' + (r || 4.5) + '" fill="' + (fill || INK) + '"/>'; }
+  function ring(x, y, r, color, dash) { return '<circle class="ring" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + (color || '#94a3b8') + '" stroke-width="2"' + (dash ? ' stroke-dasharray="6 5"' : '') + '/>'; }
+  function shape(cls, p, fill, color, w) { return '<polygon class="' + cls + '" points="' + p.map(function (a) { return r2(a.x) + ',' + r2(a.y); }).join(' ') + '" fill="' + fill + '" stroke="' + color + '" stroke-width="' + (w || 3) + '" stroke-linejoin="round"/>'; }
+  /** Corners of a regular n-gon, clockwise; the first one at start degrees. */
+  function corners(cx, cy, r, n, start) { var p = []; for (var i = 0; i < n; i++) p.push(on(cx, cy, r, (start || 0) + i * 360 / n)); return p; }
+  function letters(cx, cy, r, s, start, fill) { return s.split('').map(function (c, i) { var p = on(cx, cy, r, (start || 0) + i * 360 / s.length); return same(p.x, p.y + 8, c, fill); }).join(''); }
+  function arcD(cx, cy, r, a, b) { var p = on(cx, cy, r, a), e = on(cx, cy, r, b); return 'M' + p.x + ',' + p.y + ' A' + r + ',' + r + ' 0 ' + (Math.abs(b - a) > 180 ? 1 : 0) + ' ' + (b > a ? 1 : 0) + ' ' + e.x + ',' + e.y; }
+  /** Curved arrow from a to b degrees: clockwise when b > a. The head follows the curve. */
+  function turn(cls, cx, cy, r, a, b, color, w) {
+    var e = on(cx, cy, r, b), s = b > a ? 1 : -1, t = (b - s * 6 + s * 90 - 90) * Math.PI / 180, h = function (k) { return r2(e.x - 13 * Math.cos(t + k)) + ',' + r2(e.y - 13 * Math.sin(t + k)); };
+    return '<path class="' + cls + '" d="' + arcD(cx, cy, r, a, b) + '" fill="none" stroke="' + color + '" stroke-width="' + (w || 4) + '"/>' + line('M' + h(0.5) + ' L' + e.x + ',' + e.y + ' L' + h(-0.5), color, w || 4);
   }
-  function r1(v) { return Math.round(v * 10) / 10; }
-
-  function T(x, y, vi, en, o) {
-    o = o || {};
-    var sz = o.size || 16;
-    var enSz = Math.max(15, Math.round(sz * 0.92));
-    var anc = o.anchor || 'middle';
-    var fill = o.fill || INK;
-    var w = o.weight || 700;
-    if (!en || en === vi) {
-      return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anc + '" font-size="' + sz + '" font-weight="' + w + '" fill="' + fill + '">' + esc(vi) + '</text>';
-    }
-    return '<g class="bi-svg">' +
-      '<text class="vi" x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anc + '" font-size="' + sz + '" font-weight="' + w + '" fill="' + fill + '">' + esc(vi) + '</text>' +
-      '<text class="en" x="' + r1(x) + '" y="' + r1(y + Math.round(sz * 1.08)) + '" text-anchor="' + anc + '" font-size="' + enSz + '" font-weight="600" fill="' + MUTED + '">' + esc(en) + '</text>' +
-      '</g>';
-  }
-
-  function svgWrap(w, h, body) {
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="' + w + '" height="' + h + '" rx="14" fill="' + PAPER + '"/>' + body + '</svg>';
-  }
-
-  function regularPolyStr(cx, cy, R, n, startDeg) {
-    var pts = [];
-    for (var i = 0; i < n; i++) {
-      var a = (startDeg + i * 360 / n) * Math.PI / 180;
-      pts.push(r1(cx + R * Math.cos(a)) + ',' + r1(cy + R * Math.sin(a)));
-    }
-    return pts.join(' ');
-  }
-
-  /* 1. Hook figure: Regular hexagon vs 60° rhombus */
-  function picHook() {
-    var hex = regularPolyStr(92, 122, 50, 6, -90);
-    var s = '<line x1="180" y1="14" x2="180" y2="196" stroke="#cbd5e1" stroke-dasharray="4 4"/>';
-    s += T(92, 22, 'Lục giác đều', 'Regular hexagon', { size: 15, fill: '#15803d' });
-    s += '<polygon points="' + hex + '" fill="#dcfce7" fill-opacity="0.55" stroke="' + GREEN + '" stroke-width="2.2"/>';
-    s += '<circle cx="92" cy="122" r="3.5" fill="#15803d"/>';
-    s += T(268, 22, 'Hình thoi (60°)', 'Rhombus (60°)', { size: 15, fill: '#c2410c' });
-    s += '<polygon points="268,74 324,122 268,170 212,122" fill="#ffedd5" fill-opacity="0.55" stroke="' + ORANGE + '" stroke-width="2.2"/>';
-    s += '<text x="268" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#c2410c">60° ≠ 120°</text>';
-    return svgWrap(360, 206, s);
-  }
-
-  /* Why step 1: Rotation of equilateral triangle by 120° */
-  function picRotation() {
-    var cx = 108, cy = 124, R = 54;
-    var tri = regularPolyStr(cx, cy, R, 3, -90);
-    var A = { x: cx, y: cy - R };
-    var B = { x: r1(cx + R * Math.cos(30 * Math.PI / 180)), y: r1(cy + R * Math.sin(30 * Math.PI / 180)) };
-    var C = { x: r1(cx - R * Math.cos(30 * Math.PI / 180)), y: r1(cy + R * Math.sin(30 * Math.PI / 180)) };
-    var s = T(180, 22, 'Phép quay giữ nguyên đa giác đều', 'Rotations preserving regular polygons', { size: 15, weight: 800 });
-    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="' + BLUE + '" stroke-width="1.8" stroke-dasharray="4 3"/>';
-    s += '<polygon points="' + tri + '" fill="#dbeafe" fill-opacity="0.35" stroke="' + INK + '" stroke-width="2"/>';
-    s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + A.x + '" y2="' + A.y + '" stroke="' + ORANGE + '" stroke-width="2"/>';
-    s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + B.x + '" y2="' + B.y + '" stroke="' + GREEN + '" stroke-width="2"/>';
-    s += '<circle cx="' + cx + '" cy="' + cy + '" r="3.5" fill="' + INK + '"/>';
-    s += '<text x="' + (A.x - 5) + '" y="' + (A.y - 8) + '" font-size="15" font-weight="800" fill="' + ORANGE + '">A</text>';
-    s += '<text x="' + (B.x + 8) + '" y="' + (B.y + 8) + '" font-size="15" font-weight="800" fill="#15803d">B</text>';
-    s += '<text x="' + (C.x - 18) + '" y="' + (C.y + 8) + '" font-size="15" font-weight="800" fill="' + INK + '">C</text>';
-    s += '<text x="192" y="92" font-size="16" font-weight="800" fill="' + ORANGE + '">360° / 3 = 120°</text>';
-    s += '<text x="192" y="122" font-size="16" font-weight="800" fill="#1d4ed8">A → B → C → A</text>';
-    s += T(266, 152, '120°, 240°, 360°', '120°, 240°, 360°', { size: 15, fill: INK });
-    return svgWrap(360, 204, s);
-  }
-
-  /* Why step 2: Rectangle vs Square counterexample */
-  function picRectVsSquare() {
-    var s = '<line x1="180" y1="14" x2="180" y2="196" stroke="#cbd5e1" stroke-dasharray="4 4"/>';
-    s += T(92, 22, 'Chỉ bằng góc (90°)', 'Equal angles only', { size: 15, fill: '#c2410c' });
-    s += '<rect x="34" y="84" width="114" height="58" fill="#ffedd5" fill-opacity="0.55" stroke="' + ORANGE + '" stroke-width="2"/>';
-    s += T(92, 168, 'Quay 90° không trùng', '90° turn fails', { size: 15, fill: '#c2410c' });
-    s += T(268, 22, 'Bằng cạnh & góc', 'Equal sides & angles', { size: 15, fill: '#15803d' });
-    s += '<rect x="234" y="78" width="68" height="68" fill="#dcfce7" fill-opacity="0.55" stroke="' + GREEN + '" stroke-width="2"/>';
-    s += T(268, 168, 'Quay 90° trùng khít', '90° turn matches', { size: 15, fill: '#15803d' });
-    return svgWrap(360, 208, s);
-  }
-
-  /* Connect figure: 8-cabin Ferris wheel (SGK 9.30) */
-  function picConnectFerris() {
-    var cx = 110, cy = 120, R = 56;
-    var oct = regularPolyStr(cx, cy, R, 8, -90);
-    var spokes = '', cabins = '';
-    for (var i = 0; i < 8; i++) {
-      var a = (-90 + i * 45) * Math.PI / 180;
-      var x = r1(cx + R * Math.cos(a)), y = r1(cy + R * Math.sin(a));
-      spokes += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="#94a3b8" stroke-width="1.4"/>';
-      cabins += '<circle cx="' + x + '" cy="' + y + '" r="5" fill="' + (i === 5 ? ORANGE : (i === 0 ? GREEN : BLUE)) + '"/>';
-    }
-    var s = T(180, 22, 'Vòng quay mặt trời 8 cabin đều', '8-cabin regular Ferris wheel', { size: 15, weight: 800 });
-    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="' + BLUE + '" stroke-width="1.8"/>';
-    s += '<polygon points="' + oct + '" fill="none" stroke="#cbd5e1" stroke-width="1.4"/>';
-    s += spokes + cabins + '<circle cx="' + cx + '" cy="' + cy + '" r="4" fill="' + INK + '"/>';
-    s += '<text x="' + (cx - 52) + '" y="' + (cy + 54) + '" font-size="16" font-weight="800" fill="#c2410c">A</text>';
-    s += '<text x="192" y="92" font-size="16" font-weight="800" fill="#1d4ed8">360° / 8 = 45°</text>';
-    s += T(266, 126, 'Thuận chiều 3 nhịp', '3 steps clockwise', { size: 15, fill: '#c2410c' });
-    s += T(266, 168, 'từ A lên đỉnh cao nhất', 'from A to top cabin', { size: 15, fill: MUTED });
-    return svgWrap(360, 206, s);
-  }
-
-  /* Apply figure: Honeycomb tiling of 3 regular hexagons at a vertex */
-  function picApplyHoneycomb() {
-    var r = 34;
-    var centers = [
-      { x: 180, y: 92 },
-      { x: r1(180 - r * Math.sqrt(3) / 2), y: 143 },
-      { x: r1(180 + r * Math.sqrt(3) / 2), y: 143 }
-    ];
-    var s = T(180, 22, 'Ba ô tổ ong lục giác đều ghép khít', 'Three regular honeycomb hexagons', { size: 15, weight: 800 });
-    centers.forEach(function (c) {
-      s += '<polygon points="' + regularPolyStr(c.x, c.y, r, 6, -90) + '" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>';
+  /** k short marks across the middle of each side: equal marks mean equal sides. */
+  function ticks(p, k, color, only) {
+    var d = '';
+    p.forEach(function (a, i) {
+      if (only && only.indexOf(i) < 0) return;
+      var b = p[(i + 1) % p.length], L = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x) / L, uy = (b.y - a.y) / L;
+      for (var j = 0; j < k; j++) { var o = (j - (k - 1) / 2) * 7, x = (a.x + b.x) / 2 + o * ux, y = (a.y + b.y) / 2 + o * uy; d += 'M' + r2(x - 7 * uy) + ',' + r2(y + 7 * ux) + ' L' + r2(x + 7 * uy) + ',' + r2(y - 7 * ux) + ' '; }
     });
-    s += '<circle cx="180" cy="126" r="5" fill="' + BLUE + '"/>';
-    s += '<text x="180" y="198" text-anchor="middle" font-size="16" font-weight="800" fill="#1d4ed8">120° + 120° + 120° = 360°</text>';
-    return svgWrap(360, 212, s);
+    return line(d.trim(), color);
   }
+  /** Small angle mark at a, between the directions to b and c (radius r). */
+  function mark(cls, a, b, c, r, color) {
+    var f = function (p) { var L = Math.hypot(p.x - a.x, p.y - a.y); return { x: r2(a.x + r * (p.x - a.x) / L), y: r2(a.y + r * (p.y - a.y) / L) }; }, s = f(b), e = f(c);
+    var sweep = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x) > 0 ? 1 : 0;
+    return '<path class="' + cls + '" d="M' + s.x + ',' + s.y + ' A' + r + ',' + r + ' 0 0 ' + sweep + ' ' + e.x + ',' + e.y + '" fill="none" stroke="' + color + '" stroke-width="2.5"/>';
+  }
+  function marksAll(p, r, color) { return p.map(function (a, i) { return mark('angle', a, p[(i + 1) % p.length], p[(i + p.length - 1) % p.length], r, color); }).join(''); }
+  function spokes(cx, cy, p, color) { return p.map(function (a) { return line('M' + cx + ',' + cy + ' L' + a.x + ',' + a.y, color, 2); }).join(''); }
 
-  /* Summary overview map */
-  function picMap() {
-    var rows = [
-      { t: q('Đa giác đều', 'Regular'), n: q('lồi, mọi cạnh và góc bằng nhau', 'convex, equal sides & angles'), c: BLUE },
-      { t: q('Góc trong', 'Interior'), n: q('(n − 2) · 180° / n', '(n − 2) · 180° / n'), c: GREEN },
-      { t: q('Phép quay', 'Rotation'), n: q('n bội của 360° / n quanh tâm O', 'n multiples of 360° / n about O'), c: ORANGE }
-    ];
-    var s = T(180, 24, 'Sơ đồ đa giác đều và phép quay', 'Regular polygons & rotations map', { size: 17, weight: 800 });
-    rows.forEach(function (r, i) {
-      var y = 62 + i * 60;
-      s += '<rect x="14" y="' + y + '" width="332" height="50" rx="10" fill="#ffffff" stroke="' + r.c + '" stroke-width="2.5"/>';
-      s += T(82, y + 21, r.t.vi, r.t.en, { size: 15, fill: r.c });
-      s += T(242, y + 21, r.n.vi, r.n.en, { size: 15, fill: INK });
-    });
-    return svgWrap(360, 252, s);
-  }
+  /* 1. Hook: a hexagonal nut in an open spanner, a wall on the right. The nut has a corner at the top, so its flats touch the jaws. */
+  var picHook = card('<rect class="wall" x="296" y="14" width="16" height="208" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>' +
+    '<path d="M94,196 H111 V144 L150,120 L189,144 V196 H206 V134 L168,102 V22 H132 V102 L94,134 Z" fill="#e2e8f0" stroke="' + GREY + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+    shape('nut', corners(150, 172, 44, 6, 0), '#fde68a', '#92400e') + '<circle cx="150" cy="172" r="20" fill="#f8fafc" stroke="#92400e" stroke-width="2.5"/>' +
+    turn('way', 150, 172, 132, 14, 44, BLUE) + same(206, 100, '?', BLUE) + lab(320, 120, 'tường', 'wall', GREY, 'start'), 236);
+
+  /* 2. Why, part one: what regular means, the center, the angles, the honeycomb. */
+  var P1 = corners(98, 112, 80, 5, 0);
+  var picRegular = card(shape('main', P1, '#dbeafe', BLUE) + ticks(P1, 1, RED) + marksAll(P1, 18, GREEN) + lab(192, 92, 'cạnh bằng nhau', 'equal sides', RED, 'start') + lab(192, 146, 'góc bằng nhau', 'equal angles', GREEN, 'start'), 208);
+  var RH = [{ x: 100, y: 34 }, { x: 186.6, y: 84 }, { x: 100, y: 134 }, { x: 13.4, y: 84 }], RC = [{ x: 236, y: 44 }, { x: 366, y: 44 }, { x: 366, y: 124 }, { x: 236, y: 124 }];
+  var picCounter = card(shape('rhombus', RH, '#ffedd5', ORANGE) + ticks(RH, 1, RED) + same(74, 92, '60°') + same(100, 164, '120°') +
+    shape('rect', RC, '#ffedd5', ORANGE) + ticks(RC, 1, RED, [0, 2]) + ticks(RC, 2, RED, [1, 3]) + line('M236,58 H250 V44 M352,44 V58 H366 M366,110 H352 V124 M250,124 V110 H236', GREEN) + same(301, 92, '90°') +
+    lab(100, 200, 'không đều', 'not regular', RED) + lab(301, 200, 'không đều', 'not regular', RED), 232);
+  var P3 = corners(110, 112, 84, 5, 0);
+  var picCenter = card(ring(110, 112, 84) + shape('main', P3, '#dbeafe', BLUE) + spokes(110, 112, P3, GREY) + '<path class="central" d="' + arcD(110, 112, 26, 0, 72) + '" fill="none" stroke="' + RED + '" stroke-width="3"/>' + dot(110, 112) + same(110, 156, 'O') +
+    lab(304, 62, 'góc ở tâm', 'central angle', RED) + same(304, 118, '360° : 5', RED) + same(304, 156, '= 72°', RED), 224);
+  var P4 = corners(108, 120, 78, 5, 0), O4 = { x: 108, y: 120 };
+  var picHalf = card(shape('main', P4, '#f1f5f9', '#64748b') + shape('left', [P4[4], P4[0], O4], '#bbf7d0', GREEN) + shape('right', [P4[0], P4[1], O4], '#fed7aa', ORANGE) +
+    mark('half', P4[0], P4[4], O4, 24, RED) + mark('half', P4[0], O4, P4[1], 24, RED) + mark('half', P4[1], P4[0], O4, 24, RED) + dot(108, 120) + same(108, 152, 'O') + letters(108, 120, 98, 'ABCDE') +
+    lab(300, 82, 'góc A', 'angle A', RED) + same(300, 152, '180° − 360°/n', RED), 236);
+  var P5 = corners(110, 120, 84, 5, 0);
+  var picFan = card(shape('tri', [P5[0], P5[1], P5[2]], '#fed7aa', INK) + shape('tri', [P5[0], P5[2], P5[3]], '#bfdbfe', INK) + shape('tri', [P5[0], P5[3], P5[4]], '#bbf7d0', INK) + same(110, 146, '2') + same(156, 124, '1') + same(64, 124, '3') +
+    same(304, 98, '3 · 180° : 5', RED) + same(304, 142, '= 108°', RED), 218);
+  /* Three cells round one point P: centers r from P, 120° apart. */
+  function comb(px, py, r) { return [0, 120, 240].map(function (a) { var c = on(px, py, r, a); return shape('cell', corners(c.x, c.y, r, 6, 0), '#fef3c7', '#b45309'); }).join('') + dot(px, py, BLUE, 6); }
+  var picComb = card(comb(116, 126, 54) + [0, 120, 240].map(function (a) { var c = on(116, 126, 54, a); return same(c.x, c.y + 8, '120°'); }).join('') + same(306, 98, '3 · 120°', RED) + same(306, 142, '= 360°', RED), 226);
+
+  /* 3. Why, part two: what a rotation is, and which ones keep the polygon. */
+  var M7 = on(108, 122, 80, 15), N7 = on(108, 122, 80, 85);
+  var picTurn = card(ring(108, 122, 80, null, true) + line('M' + M7.x + ',' + M7.y + ' L108,122 L' + N7.x + ',' + N7.y, INK) + turn('way', 108, 122, 80, 15, 82, ORANGE, 5) + dot(M7.x, M7.y, BLUE, 6) + dot(N7.x, N7.y, BLUE, 6) + dot(108, 122) +
+    same(94, 146, 'O') + same(136, 32, 'M', BLUE) + same(208, 122, 'M′', BLUE, 'start') + same(318, 56, 'O', INK) + same(318, 100, '70°', ORANGE) + turn('way2', 318, 182, 40, -60, 60, ORANGE, 5), 224);
+  var picKeep = card(ring(108, 122, 78, null, true) + shape('main', corners(108, 122, 78, 3, 0), '#dbeafe', BLUE) + turn('way', 108, 122, 78, 10, 108, ORANGE, 5) + turn('way', 108, 122, 78, 130, 228, ORANGE, 5) + turn('way', 108, 122, 78, 250, 348, ORANGE, 5) + dot(108, 122) + same(108, 150, 'O') + letters(108, 122, 98, 'ABC') +
+    same(234, 80, '120°: A → B', ORANGE, 'start') + same(234, 128, '240°: A → C', ORANGE, 'start') + same(234, 176, '360°: A → A', ORANGE, 'start'), 220);
+
+  /* 4. Summary. */
+  var Q1 = corners(48, 46, 32, 5, 0), Q2 = corners(48, 126, 32, 5, 0), Q3 = corners(48, 206, 32, 5, 0);
+  var picMap = card(shape('main', Q1, '#dbeafe', BLUE) + ticks(Q1, 1, RED) + marksAll(Q1, 9, GREEN) + lab(100, 50, 'cạnh, góc bằng nhau', 'equal sides, angles', INK, 'start') +
+    shape('main', Q2, '#dbeafe', BLUE) + mark('angle', Q2[0], Q2[1], Q2[4], 16, RED) + same(100, 134, '(n − 2) · 180°/n', RED, 'start') +
+    shape('main', Q3, '#dbeafe', BLUE) + spokes(48, 206, Q3.slice(0, 2), GREY) + '<path class="central" d="' + arcD(48, 206, 15, 0, 72) + '" fill="none" stroke="' + ORANGE + '" stroke-width="4"/>' + same(100, 214, 'k · 360°/n', ORANGE, 'start'), 252);
+
+  /* 5. Question pictures. */
+  var picLogo = card(shape('hex', corners(200, 112, 92, 6, 0), '#bfdbfe', BLUE) + shape('square', corners(200, 112, 62, 4, 45), '#fde68a', '#92400e') + dot(200, 112) + same(200, 144, 'O'), 224);
+  var picOct = card(shape('main', corners(200, 124, 84, 8, 0), '#dbeafe', BLUE) + dot(200, 124) + same(200, 156, 'O') + letters(200, 124, 104, 'ABCDEFGH'), 248);
+  /* p5: 20 units for 1 cm: square 9 cm, legs 3 cm. */
+  var X = 40, Y = 22, C5 = [[60, 0], [120, 0], [180, 60], [180, 120], [120, 180], [60, 180], [0, 120], [0, 60]].map(function (p) { return { x: X + p[0], y: Y + p[1] }; });
+  var picCut = card(shape('square', corners(X + 90, Y + 90, 90 * Math.SQRT2, 4, 45), '#fee2e2', '#94a3b8', 2) + shape('oct', C5, '#dbeafe', BLUE) + lab(312, 66, 'cạnh 9 cm', '9 cm side') + lab(312, 134, 'cắt 3 cm', 'cut 3 cm', RED), 224);
+  /* p6: the card is pinned at corner A. */
+  var picPin = card(shape('main', [{ x: 80, y: 60 }, { x: 200, y: 60 }, { x: 200, y: 180 }, { x: 80, y: 180 }], '#dbeafe', BLUE) + dot(140, 120, GREY) + same(140, 152, 'O', GREY) + dot(80, 60, RED, 9) +
+    same(56, 54, 'A', RED) + same(222, 54, 'B') + same(222, 204, 'C') + same(56, 204, 'D') + turn('way', 80, 60, 40, 100, 165, ORANGE) + lab(316, 104, 'ghim ở A', 'pin at A', RED) + same(316, 164, '90°', ORANGE), 226);
+  var picTiles = card(shape('tile', corners(80, 82, 58, 8, 22.5), '#e2e8f0', GREY) + shape('tile', corners(206, 82, 58, 8, 22.5), '#e2e8f0', GREY) + '<circle cx="326" cy="82" r="46" fill="none" stroke="' + RED + '" stroke-width="2.5" stroke-dasharray="7 5"/>' + same(326, 90, '?', RED), 164);
+  /* a2: nine dishes, clockwise, dish 2 next to the child. */
+  var dishes = ''; for (var i = 0; i < 9; i++) { var d = on(200, 138, 88, i * 40 + 140); dishes += '<circle class="dish" cx="' + d.x + '" cy="' + d.y + '" r="22" fill="#ffffff" stroke="' + BLUE + '" stroke-width="2.5"/>' + same(d.x, d.y + 8, String(i + 1)); }
+  var picTable = card('<circle cx="200" cy="138" r="122" fill="#fde68a" stroke="#92400e" stroke-width="3"/>' + dishes + dot(200, 138) + '<circle class="child" cx="200" cy="290" r="18" fill="#fecaca" stroke="' + RED + '" stroke-width="2.5"/>' + lab(232, 290, 'An', 'An', RED, 'start'), 324);
+  var picFrame = card(shape('outer', corners(120, 112, 96, 20, 9), '#fde68a', '#92400e') + shape('inner', corners(120, 112, 76, 20, 9), '#e0f2fe', '#92400e', 2) + same(306, 92, '10 cm') + line('M210,84 H252', GREY, 2), 224);
+  /* Apply: a nut, a honeycomb cell, a stop sign. */
+  var picThings = card(shape('nut', corners(72, 78, 48, 6, 30), '#e2e8f0', GREY) + '<circle cx="72" cy="78" r="24" fill="#f8fafc" stroke="' + GREY + '" stroke-width="2.5"/>' + shape('cell', corners(200, 78, 48, 6, 0), '#fef3c7', '#b45309') + shape('sign', corners(328, 78, 52, 8, 22.5), '#dc2626', '#7f1d1d') + same(328, 86, 'STOP', '#ffffff') +
+    lab(72, 160, 'đai ốc', 'nut') + lab(200, 160, 'ô tổ ong', 'honeycomb') + lab(328, 160, 'biển báo', 'road sign'), 194);
 
   KL.registerLesson({
     id: 'm9-regular-polygons',
-    version: 1,
+    version: 2,
     minutes: 30,
-    summary: q(
-      'Nhận diện đa giác đều, tính góc trong và liệt kê các phép quay giữ nguyên đa giác đều quanh tâm O.',
-      'Identify regular polygons, compute interior angles, and list symmetry rotations about center O.'
-    ),
+    summary: q('Con kiểm tra một hình có phải đa giác đều không, tính góc của nó và tìm mọi phép quay đưa hình về khít chỗ cũ.',
+      'You check whether a shape is a regular polygon, work out its angles, and find every rotation that puts it back exactly in place.'),
 
     terms: [
-      { vi: 'đa giác đều', en: 'regular polygon', note: q('đa giác lồi có tất cả các cạnh bằng nhau và tất cả các góc bằng nhau', 'a convex polygon with all sides equal and all interior angles equal') },
-      { vi: 'tâm đa giác đều', en: 'center of a regular polygon', note: q('tâm O của đường tròn ngoại tiếp (cũng là tâm đường tròn nội tiếp) đa giác đều', 'center O of the polygon’s circumcircle and incircle') },
-      { vi: 'phép quay tâm O', en: 'rotation about O', note: q('biến điểm A thành B trên (O; OA) theo chiều thuận hoặc ngược kim đồng hồ một góc α°', 'maps A to B on circle (O; OA) by angle α° clockwise or counterclockwise') },
-      { vi: 'phép quay giữ nguyên hình', en: 'symmetry rotation', note: q('phép quay k · 360° / n quanh tâm O đưa mỗi đỉnh đa giác đều tới một đỉnh của nó', 'rotation by k · 360° / n about O mapping every vertex onto a vertex') }
+      { vi: 'đa giác đều', en: 'regular polygon', note: q('đa giác lồi có các cạnh bằng nhau và các góc bằng nhau', 'a convex polygon with equal sides and equal angles') },
+      { vi: 'tâm của đa giác đều', en: 'center of a regular polygon', note: q('tâm O của đường tròn đi qua mọi đỉnh của đa giác', 'the center O of the circle through all its vertices') },
+      { vi: 'phép quay', en: 'rotation', note: q('muốn nói rõ một phép quay, con cần tâm quay, chiều quay (thuận hay ngược chiều kim đồng hồ) và góc quay', 'to describe a rotation you need its center, its direction (clockwise or counterclockwise) and its angle') },
+      { vi: 'phép quay giữ nguyên hình', en: 'rotation that keeps a shape', note: q('quay xong, hình nằm khít đúng chỗ cũ', 'after the turn, the shape lies exactly where it was') }
     ],
 
     videos: [
@@ -174,28 +130,23 @@
 
     steps: {
       hook: {
-        scenario: q('Hình thoi có cả bốn cạnh bằng nhau. Có bạn kết luận hình thoi là một đa giác đều 4 cạnh.',
-          'A rhombus has all four sides equal. A student concludes that every rhombus is a regular 4-sided polygon.'),
-        figure: { svg: picHook(), alt: q('Lục giác đều (trái) và hình thoi góc 60° (phải).', 'Regular hexagon (left) vs 60° rhombus (right).') },
-        text: q('Hình thoi góc 60° có phải là đa giác đều không?', 'Is a 60° rhombus a regular polygon?'),
-        prompt: q('Kết luận của bạn ấy đúng hay sai?', 'Is the student’s claim right or wrong?'),
-        options: [
-          { text: q('Đúng, chỉ cần các cạnh bằng nhau là đủ', 'Right, equal sides alone are enough') },
-          { text: q('Sai, đa giác đều phải bằng cả cạnh lẫn góc', 'Wrong, a regular polygon needs equal sides AND equal angles') },
-          { text: q('Đúng, vì hình thoi có 2 trục đối xứng', 'Right, because a rhombus has 2 axes of symmetry') }
-        ],
+        scenario: q('Con siết một đai ốc sáu cạnh đều bằng cờ lê. Cán sắp vướng tường, con phải nhấc cờ lê ra rồi lắp lại đúng hướng lúc đầu.',
+          'You tighten a regular six-sided nut with a spanner. The handle is about to hit the wall, so you must lift it off and put it back in its first direction.'),
+        figure: { svg: picHook, alt: q('Cờ lê kẹp đai ốc sáu cạnh, cán hướng lên trên, bên phải là bức tường.', 'A spanner grips a six-sided nut, its handle pointing up, with a wall on the right.') },
+        prompt: q('Trước khi nhấc ra, con phải siết ít nhất bao nhiêu độ thì cờ lê mới lắp lại vừa?', 'At least how many degrees must you turn before the spanner fits again that way?'),
+        options: [{ text: q('30°', '30°') }, { text: q('60°', '60°') }, { text: q('120°', '120°') }],
         answer: 1,
-        reveal: q('Sai! Đa giác đều bắt buộc là đa giác lồi có CẢ các cạnh bằng nhau VÀ các góc bằng nhau. Hình thoi chỉ trở thành đa giác đều khi các góc bằng 90° (hình vuông).',
-          'Wrong! A regular polygon must be convex with BOTH equal sides AND equal angles. A rhombus is regular only when it is a square.')
+        reveal: q('60°. Sáu đỉnh của đai ốc cách đều nhau quanh tâm, nên cứ quay 360° : 6 = 60° là đai ốc lại nằm khít như cũ. Quay 120° cũng khít, nhưng chưa phải góc nhỏ nhất.',
+          '60°. The six corners are evenly spaced around the center, so every 360° : 6 = 60° the nut looks the same again. 120° works too, but it is not the smallest turn.')
       },
 
       explore: {
-        intro: q('Kéo thanh góc quay từ 0° đến 360°, bấm các góc bội 72° hoặc đổi chiều quay để xem khi nào ngũ giác đều ABCDE trùng khít chính nó.',
-          'Drag the rotation slider from 0° to 360°, tap multiples of 72°, or flip direction to see when regular pentagon ABCDE maps onto itself.'),
+        intro: q('Hình nào cũng ghi tên các đỉnh theo chiều kim đồng hồ, và quay quanh tâm O. Trò “A tới đâu?”: con đoán chỗ A dừng. Trò “Quay mấy độ?”: con đoán góc quay. Mỗi hình chỉ tính lần đoán đầu tiên.',
+          'Every picture names its vertices clockwise and turns about the center O. In “Where does A go?” you guess where A stops. In “How many degrees?” you guess the angle. Only the first guess of each picture counts.'),
         widget: 'm9-regular-polygons/rotate-pentagon',
         tasks: [
-          { id: 'hit-144', auto: true, text: q('Quay ngũ giác đều đúng 144° để thấy 5 đỉnh trùng khít hoàn toàn.', 'Rotate the regular pentagon by 144° to align all 5 vertices.') },
-          { id: 'flip-dir', auto: true, text: q('Đổi chiều quay sang ngược chiều kim đồng hồ và kiểm tra lại góc 72°.', 'Switch to counterclockwise and test 72° again.') }
+          { id: 'hit-144', auto: true, text: q('Mở trò “A tới đâu?”. Đoán đúng ngay lần đầu ở 4 hình khác nhau.', 'Open “Where does A go?”. Guess right the first time on 4 different pictures.') },
+          { id: 'flip-dir', auto: true, text: q('Mở trò “Quay mấy độ?”. Đoán đúng ngay lần đầu ở 4 hình khác nhau.', 'Open “How many degrees?”. Guess right the first time on 4 different pictures.') }
         ]
       },
 
@@ -203,223 +154,203 @@
         blocks: [
           {
             type: 'chain',
-            title: q('Tính chất góc và phép quay của đa giác đều n cạnh', 'Angles and rotations of a regular n-gon'),
+            title: q('Đa giác đều và góc của nó', 'Regular polygons and their angles'),
             items: [
-              {
-                svg: picRotation(),
-                alt: q('Phép quay thuận chiều 120° quanh tâm O giữ nguyên tam giác đều ABC.', '120° clockwise rotation about O preserving equilateral triangle ABC.'),
-                text: q('Đa giác đều n cạnh nội tiếp đường tròn tâm O; bước góc ở tâm là 360°/n và mỗi góc trong là (n−2)·180°/n.', 'A regular n-gon sits on circle (O); its central step is 360°/n and each interior angle is (n−2)·180°/n.')
-              },
-              {
-                svg: picRectVsSquare(),
-                alt: q('Hình chữ nhật chỉ bằng góc nên quay 90° không trùng, khác hình vuông.', 'Rectangle has equal angles only so a 90° turn fails, unlike a square.'),
-                text: q('Đa giác đều n cạnh được giữ nguyên bởi n phép quay thuận (hoặc ngược) chiều k·360°/n (k = 1, ..., n).', 'A regular n-gon is preserved by n clockwise (or counterclockwise) rotations k·360°/n.')
-              }
+              { svg: picRegular, alt: q('Ngũ giác đều, mỗi cạnh một vạch đỏ, mỗi góc một cung xanh.', 'A regular pentagon with one red mark on each side and a green arc in each angle.'),
+                text: q('Đa giác đều là đa giác lồi có các cạnh bằng nhau và các góc bằng nhau. Phải đủ cả hai điều.', 'A regular polygon is convex, with equal sides and equal angles. It needs both.') },
+              { svg: picCounter, alt: q('Hình thoi có góc 60° và 120°. Hình chữ nhật có hai cạnh dài, hai cạnh ngắn.', 'A rhombus with angles of 60° and 120°. A rectangle with two long and two short sides.'),
+                text: q('Hình thoi này chỉ có cạnh bằng nhau. Hình chữ nhật này chỉ có góc bằng nhau. Cả hai đều thiếu một điều.', 'This rhombus has only equal sides. This rectangle has only equal angles. Each one lacks something.') },
+              { svg: picCenter, alt: q('Ngũ giác đều nằm trong đường tròn tâm O, nối O với năm đỉnh.', 'A regular pentagon in a circle with center O, and O joined to the five vertices.'),
+                text: q('Các đỉnh của đa giác đều cùng nằm trên một đường tròn tâm O. Có n đỉnh thì mỗi góc ở tâm là 360°/n.', 'All vertices of a regular polygon lie on one circle with center O. With n vertices, each central angle is 360°/n.') },
+              { svg: picHalf, alt: q('Hai tam giác cân OEA và OAB có hai góc đáy ghép lại thành góc A của ngũ giác.', 'Isosceles triangles OEA and OAB: two base angles together make angle A of the pentagon.'),
+                text: q('Tam giác OAB cân. Hai góc đáy của nó cộng lại bằng một góc của đa giác, nên góc ấy là 180° − 360°/n.', 'Triangle OAB is isosceles. Its two base angles add up to one angle of the polygon, so that angle is 180° − 360°/n.') },
+              { svg: picFan, alt: q('Từ một đỉnh kẻ hai đường chéo, ngũ giác chia thành ba tam giác.', 'Two diagonals from one vertex cut the pentagon into three triangles.'),
+                text: q('Cách khác là chia thành n − 2 tam giác. Tổng các góc là (n − 2) · 180°, chia đều cho n góc.', 'Another way: cut it into n − 2 triangles. The angles add up to (n − 2) · 180°, shared equally by n angles.') },
+              { svg: picComb, alt: q('Ba ô tổ ong lục giác đều chụm vào một điểm.', 'Three regular hexagon cells of a honeycomb meet at one point.'),
+                text: q('Lục giác đều có góc 120°. Ba ô tổ ong chụm lại vừa đủ 360°, nên không còn khe hở.', 'A regular hexagon has angles of 120°. Three honeycomb cells make exactly 360°, so no gap is left.') }
             ]
           },
-          {
-            type: 'callout',
-            kind: 'myth',
-            text: q('Đừng chỉ kiểm tra cạnh bằng nhau (như hình thoi) hoặc góc bằng nhau (như hình chữ nhật): phải đủ cả hai điều kiện, và bước góc quay luôn là 360°/n.',
-              'Neither equal sides alone (rhombus) nor equal angles alone (rectangle) suffice: both are required, and the rotation step is always 360°/n.')
-          },
+          { type: 'callout', kind: 'myth', text: q('“Càng nhiều cạnh thì mỗi góc càng nhỏ.” Ngược lại mới đúng. Góc ở tâm nhỏ đi, còn góc của đa giác đều lớn lên: 60°, 90°, 108°, 120°…', '“More sides, smaller angles.” It is the other way round. The central angle shrinks, while the angle of the regular polygon grows: 60°, 90°, 108°, 120°…') },
           {
             type: 'check',
             question: {
-              id: 'm9rp-w1',
-              type: 'mcq',
-              kind: 'compute',
-              prompt: q('Một bát giác đều (8 cạnh) nội tiếp đường tròn (O). Số đo mỗi góc trong của bát giác đều bằng bao nhiêu?',
-                'A regular octagon (8 sides) is inscribed in (O). What is each interior angle?'),
+              id: 'm9rp-w1', type: 'mcq', kind: 'compute',
+              prompt: q('Một mặt bàn hình đa giác đều 12 cạnh. Mỗi góc của mặt bàn bằng bao nhiêu độ?', 'A table top is a regular polygon with 12 sides. How many degrees is each of its angles?'),
               options: [
-                { text: q('135°', '135°'), correct: true, feedback: q('Chính xác! (8 − 2) · 180° / 8 = 1080° / 8 = 135° (hoặc 180° − 360°/8 = 135°).', 'Correct! (8 − 2)·180°/8 = 135°.') },
-                { text: q('120°', '120°'), feedback: q('120° là góc trong của lục giác đều (6 cạnh).', '120° is for a regular hexagon.') },
-                { text: q('140°', '140°'), feedback: q('140° là góc trong của cửu giác đều (9 cạnh).', '140° is for a regular nonagon.') },
-                { text: q('45°', '45°'), feedback: q('45° = 360°/8 là góc ở tâm hoặc góc ngoài, không phải góc trong.', '45° is the central/exterior angle, not interior.') }
+                { text: q('150°', '150°'), correct: true, feedback: q('Góc ở tâm là 30°, phần còn lại của 180° là góc của đa giác.', 'The central angle is 30°, and the rest of 180° is the angle of the polygon.') },
+                { text: q('30°', '30°'), feedback: q('Con tìm được góc ở tâm. Góc của mặt bàn là góc tù, con nhìn lại tam giác OAB.', 'You found the central angle. The table angle is obtuse; look at triangle OAB again.') },
+                { text: q('165°', '165°'), feedback: q('Con đã nhân 180° với 11. Từ một đỉnh chia ra được bao nhiêu tam giác?', 'You multiplied 180° by 11. How many triangles can you cut from one vertex?') },
+                { text: q('180°', '180°'), feedback: q('Góc 180° thì hai cạnh nằm trên một đường thẳng, không còn là góc của đa giác.', 'With 180° the two sides form one straight line, so there is no corner.') }
               ],
-              explain: q('Mỗi góc trong bát giác đều bằng (8 − 2)·180°/8 = 135°.', 'Interior angle = (8 − 2)·180°/8 = 135°.')
+              explain: q('Góc ở tâm là 360° : 12 = 30°, nên mỗi góc là 180° − 30° = 150°. Cách kia cũng ra vậy: 10 · 180° : 12 = 150°.', 'The central angle is 360° : 12 = 30°, so each angle is 180° − 30° = 150°. The other way agrees: 10 · 180° : 12 = 150°.')
             }
           },
           {
+            type: 'chain',
+            title: q('Những phép quay giữ nguyên đa giác đều', 'Rotations that keep a regular polygon'),
+            items: [
+              { svg: picTurn, alt: q('Điểm M đi theo đường tròn tâm O, thuận chiều kim đồng hồ 70°, tới M′.', 'Point M moves along the circle with center O, 70° clockwise, to M′.'),
+                text: q('Một phép quay cần ba điều: tâm O, chiều quay và góc quay. M chạy trên đường tròn tâm O nên OM′ = OM.', 'A rotation needs three things: a center O, a direction and an angle. M stays on the circle about O, so OM′ = OM.') },
+              { svg: picKeep, alt: q('Tam giác đều ABC, các đỉnh theo chiều kim đồng hồ, có mũi tên cong thuận chiều từ đỉnh này sang đỉnh kia.', 'Equilateral triangle ABC with vertices named clockwise and curved clockwise arrows from vertex to vertex.'),
+                text: q('Quay 360°/n quanh O, mỗi đỉnh sang đúng đỉnh kế bên. Vậy quay k · 360°/n thì đa giác đều vẫn khít chỗ cũ.', 'Turn 360°/n about O and each vertex lands on the next one. So a turn of k · 360°/n keeps the regular polygon in place.') }
+            ]
+          },
+          { type: 'callout', kind: 'myth', text: q('“Đổi chiều quay thì hình hết khít.” Vẫn khít. Quay ngược chiều 120° đưa tam giác đều tới đúng chỗ như quay thuận chiều 240°.', '“Change the direction and it no longer fits.” It still fits. A 120° counterclockwise turn puts the triangle where a 240° clockwise turn does.') },
+          {
             type: 'check',
             question: {
-              id: 'm9rp-w2',
-              type: 'mcq',
-              kind: 'find-error',
-              prompt: q('Huy bảo: “Phép quay thuận chiều 60° tâm O giữ nguyên ngũ giác đều ABCDE vì 60 chia hết cho 5”. Huy sai ở đâu?',
-                'Huy claims: “A 60° clockwise turn about O preserves regular pentagon ABCDE because 60 is divisible by 5.” What is Huy’s error?'),
+              id: 'm9rp-w2', type: 'mcq', kind: 'find-error',
+              prompt: q('Huy nói: “Phép quay thuận chiều 90° quanh tâm giữ nguyên đa giác đều 10 cạnh, vì 90 chia hết cho 10.” Huy sai ở đâu?', 'Huy says: “A 90° clockwise turn about the center keeps a regular polygon with 10 sides, because 90 is divisible by 10.” What is wrong?'),
               options: [
-                { text: q('Bước góc ngũ giác đều là 360° / 5 = 72°, không phải 60°', 'The pentagon step angle is 360° / 5 = 72°, not 60°'), correct: true, feedback: q('Chuẩn xác! 60° là bước góc lục giác đều; ngũ giác đều cần bội của 72°.', 'Spot on! 60° is for a hexagon; pentagons require multiples of 72°.') },
-                { text: q('Phải quay ngược chiều kim đồng hồ thì 60° mới đúng', '60° works counterclockwise'), feedback: q('Thuận hay ngược chiều thì 60° vẫn không phải bội của 72°.', 'Either direction, 60° is not a multiple of 72°.') },
-                { text: q('Ngũ giác đều chỉ giữ nguyên khi quay 360°', 'Only 360° preserves a pentagon'), feedback: q('Ngũ giác đều có tới 5 góc quay thuận chiều giữ nguyên hình: 72°, 144°, 216°, 288°, 360°.', 'It has 5 preserving angles: 72°, 144°, 216°, 288°, 360°.') }
+                { text: q('Phải xem 90° có là bội của góc ở tâm không', 'He should ask if 90° is a multiple of the central angle'), correct: true, feedback: q('Góc ở tâm là 36°, mà 90 không chia hết cho 36.', 'The central angle is 36°, and 90 is not divisible by 36.') },
+                { text: q('Phải quay ngược chiều kim đồng hồ thì hình mới khít', 'He should turn counterclockwise to make the shape fit'), feedback: q('Con thử quay 90° ngược chiều xem: các đỉnh vẫn rơi vào giữa hai đỉnh cũ.', 'Try 90° the other way: the vertices still land between the old ones.') },
+                { text: q('Đa giác đều 10 cạnh chỉ khít lại khi quay đủ 360°', 'A regular polygon with 10 sides fits only after a full 360°'), feedback: q('Khi một đỉnh tới đỉnh kế bên thì hình đã khít rồi. Lúc đó đã quay đủ một vòng chưa?', 'The shape already fits when a vertex reaches the next one. Is that a full turn?') }
               ],
-              explain: q('Góc quay phải là bội của 360°/n = 72°, không phải bội của 5.', 'Rotation angles must be multiples of 360°/5 = 72°.')
+              explain: q('Góc ở tâm là 360° : 10 = 36°. Chỉ các bội 36°, 72°, 108°… mới giữ nguyên hình, còn 90° : 36° = 2,5 nên không được.', 'The central angle is 360° : 10 = 36°. Only its multiples 36°, 72°, 108°… keep the shape; 90° : 36° = 2.5, so 90° does not.')
             }
           }
         ]
       },
 
       summary: {
-        figure: { svg: picMap(), alt: q('Sơ đồ tóm tắt đa giác đều và phép quay.', 'Regular polygons & rotations map.') },
+        figure: { svg: picMap, alt: q('Ba ý chính: các cạnh, các góc bằng nhau; số đo mỗi góc; các góc quay giữ nguyên hình.', 'Three main ideas: equal sides and angles; the size of each angle; the turns that keep the shape.') },
         keyPoints: [
-          { svg: picHook(), alt: q('Đa giác đều vs hình thoi.', 'Regular vs rhombus.'), text: q('Đa giác đều lồi có mọi cạnh và góc bằng nhau.', 'Regular polygons are convex with equal sides and angles.') },
-          { svg: picRotation(), alt: q('Phép quay giữ nguyên.', 'Preserving rotations.'), text: q('Góc quay giữ nguyên n-giác đều là bội 360°/n.', 'Preserving rotations of an n-gon are multiples of 360°/n.') },
-          { svg: picRectVsSquare(), alt: q('Hình chữ nhật không đều.', 'Non-regular rectangle.'), text: q('Hình thoi, hình chữ nhật nói chung không phải đa giác đều.', 'General rhombuses and rectangles are not regular.') }
+          { svg: picCounter, alt: q('Hình thoi và hình chữ nhật, mỗi hình thiếu một điều kiện.', 'A rhombus and a rectangle, each lacking one condition.'), text: q('Đa giác đều cần cả cạnh bằng nhau lẫn góc bằng nhau.', 'A regular polygon needs equal sides and equal angles.') },
+          { svg: picHalf, alt: q('Hai góc đáy của hai tam giác cân ghép thành góc A.', 'Base angles of two isosceles triangles make angle A.'), text: q('Mỗi góc của đa giác đều là 180° − 360°/n.', 'Each angle of a regular polygon is 180° − 360°/n.') },
+          { svg: picKeep, alt: q('Tam giác đều quay quanh O, đỉnh này tới đỉnh kia.', 'An equilateral triangle turning about O, vertex to vertex.'), text: q('Quay quanh tâm O một bội của 360°/n thì hình khít chỗ cũ.', 'About O, multiples of 360°/n keep the shape in place.') }
         ],
         links: [
-          { lesson: 'm9-circum-incircle', note: q('Mọi đa giác đều đều có đường tròn ngoại tiếp và nội tiếp đồng tâm O.', 'Every regular polygon has concentric circumcircle and incircle centered at O.') }
+          { lesson: 'm9-circum-incircle', note: q('Tam giác đều có đường tròn ngoại tiếp và nội tiếp chung tâm. Đa giác đều nào cũng vậy.', 'In an equilateral triangle the circumcircle and the incircle share one center. The same is true for every regular polygon.') }
         ]
       },
 
       practice: {
         questions: [
           {
-            id: 'm9rp-p1',
-            type: 'mcq',
-            kind: 'compute',
-            prompt: q('Các góc quay thuận chiều (từ 1° đến 360°) quanh tâm O giữ nguyên một lục giác đều là dãy nào?',
-              'Which list gives all clockwise rotation angles (1° to 360°) about O preserving a regular hexagon?'),
+            id: 'm9rp-p1', type: 'mcq', kind: 'compute',
+            prompt: q('Phép quay thuận chiều 100° quanh tâm giữ nguyên đa giác đều nào sau đây?', 'Which of these regular polygons is kept in place by a 100° clockwise turn about its center?'),
             options: [
-              { text: q('60°, 120°, 180°, 240°, 300°, 360°', '60°, 120°, 180°, 240°, 300°, 360°'), correct: true, feedback: q('Chính xác! Bước góc là 360°/6 = 60° nên có 6 bội từ 60° đến 360°.', 'Correct! Step angle is 60°, giving 6 multiples.') },
-              { text: q('72°, 144°, 216°, 288°, 360°', '72°, 144°, 216°, 288°, 360°'), feedback: q('Dãy bội 72° là của ngũ giác đều (5 cạnh).', 'Multiples of 72° are for a pentagon.') },
-              { text: q('90°, 180°, 270°, 360°', '90°, 180°, 270°, 360°'), feedback: q('Dãy bội 90° là của hình vuông (4 cạnh).', 'Multiples of 90° are for a square.') },
-              { text: q('45°, 90°, 135°, 180°, 225°, 270°, 315°, 360°', '45°, 90°, 135°, 180°, 225°, 270°, 315°, 360°'), feedback: q('Dãy bội 45° là của bát giác đều (8 cạnh).', 'Multiples of 45° are for an octagon.') }
+              { text: q('Đa giác đều 18 cạnh', 'The one with 18 sides'), correct: true, feedback: q('Góc ở tâm là 20°, và 100° là 5 lần góc ấy.', 'The central angle is 20°, and 100° is 5 times that.') },
+              { text: q('Đa giác đều 10 cạnh', 'The one with 10 sides'), feedback: q('100 chia hết cho số cạnh thì chưa nói lên điều gì. Con tìm góc ở tâm trước.', 'That 100 is divisible by the number of sides tells you nothing. Find the central angle first.') },
+              { text: q('Đa giác đều 9 cạnh', 'The one with 9 sides'), feedback: q('Góc ở tâm là 40°. Quay 100° là được 2 bước rưỡi.', 'The central angle is 40°. A 100° turn is two and a half steps.') },
+              { text: q('Đa giác đều 12 cạnh', 'The one with 12 sides'), feedback: q('Góc ở tâm là 30°. Các bội gần nhất là 90° và 120°.', 'The central angle is 30°. The nearest multiples are 90° and 120°.') }
             ],
-            explain: q('Lục giác đều (n = 6) có bước góc 360°/6 = 60°.', 'Regular hexagon (n = 6) has step 60°.')
+            explain: q('Góc ở tâm của bốn hình lần lượt là 20°, 36°, 40° và 30°. Chỉ có 20° mà 100° là bội.', 'The central angles are 20°, 36°, 40° and 30°. Of these, 100° is a multiple of 20° only.')
           },
           {
-            id: 'm9rp-p2',
-            type: 'mcq',
-            kind: 'connect',
-            figure: { svg: picConnectFerris(), alt: q('Vòng quay mặt trời 8 cabin, cabin A cách đỉnh cao nhất 3 nhịp thuận chiều kim đồng hồ.', '8-cabin Ferris wheel with cabin A 3 clockwise steps from the top.') },
-            prompt: q('Vòng quay mặt trời gồm 8 cabin đều nhau (xem hình). Để cabin A đi thuận chiều kim đồng hồ 3 nhịp lên đỉnh cao nhất, vòng quay phải quay bao nhiêu độ?',
-              'An 8-cabin Ferris wheel moves cabin A clockwise by 3 steps to the top (see figure). How many degrees must it rotate?'),
+            id: 'm9rp-p2', type: 'mcq', kind: 'connect',
+            figure: { svg: picLogo, alt: q('Phù hiệu gồm một hình vuông nằm trong một lục giác đều, chung tâm O.', 'A badge: a square inside a regular hexagon, with the same center O.') },
+            prompt: q('Phù hiệu của lớp gồm một lục giác đều và một hình vuông chung tâm O. Có bao nhiêu phép quay thuận chiều tâm O giữ nguyên cả phù hiệu, tính cả phép quay 360°?', 'A class badge has a regular hexagon and a square with the same center O. How many clockwise rotations about O keep the whole badge, counting the 360° one?'),
             options: [
-              { text: q('135°', '135°'), correct: true, feedback: q('Tuyệt vời! Mỗi nhịp là 360°/8 = 45°, nên 3 nhịp thuận chiều bằng 3 × 45° = 135°.', 'Great! Each step is 45°, so 3 clockwise steps equal 135°.') },
-              { text: q('90°', '90°'), feedback: q('90° chỉ đi được 2 nhịp (2 × 45°).', '90° moves only 2 steps.') },
-              { text: q('120°', '120°'), feedback: q('120° không phải bội của 45°.', '120° is not a multiple of 45°.') },
-              { text: q('225°', '225°'), feedback: q('225° = 5 × 45° là góc quay ngược chiều kim đồng hồ từ A lên đỉnh.', '225° is the counterclockwise turn.') }
+              { text: q('2 phép quay', '2 rotations'), correct: true, feedback: q('Góc quay phải vừa là bội của 60°, vừa là bội của 90°.', 'The angle must be a multiple of both 60° and 90°.') },
+              { text: q('4 phép quay', '4 rotations'), feedback: q('Con đã đếm cho hình vuông. Quay 90° thì lục giác có khít không?', 'You counted for the square. Does the hexagon fit after 90°?') },
+              { text: q('6 phép quay', '6 rotations'), feedback: q('Con đã đếm cho lục giác. Quay 60° thì hình vuông có khít không?', 'You counted for the hexagon. Does the square fit after 60°?') },
+              { text: q('10 phép quay', '10 rotations'), feedback: q('Con đã cộng số phép quay của hai hình. Một phép quay phải giữ được cả hai hình cùng lúc.', 'You added the two counts. One rotation must keep both shapes at the same time.') }
             ],
-            explain: q('Mỗi nhịp 360°/8 = 45° ⇒ 3 nhịp thuận chiều là 135°.', '3 × (360°/8) = 135°.')
+            explain: q('Lục giác đều cần bội của 60°, hình vuông cần bội của 90°. Bội chung nhỏ nhất là 180°, nên chỉ có góc 180° và 360°.', 'The hexagon needs multiples of 60°, the square multiples of 90°. The least common multiple is 180°, so only 180° and 360° work.')
           },
           {
-            id: 'm9rp-p3',
-            type: 'mcq',
-            kind: 'predict',
-            prompt: q('Cho lục giác đều ABCDEF tâm O (đỉnh xếp thuận chiều kim đồng hồ). Phép quay ngược chiều 120° tâm O biến đỉnh A thành đỉnh nào?',
-              'In regular hexagon ABCDEF (vertices clockwise about O), a 120° counterclockwise rotation maps A to which vertex?'),
+            id: 'm9rp-p3', type: 'mcq', kind: 'predict',
+            figure: { svg: picOct, alt: q('Bát giác đều ABCDEFGH tâm O, các đỉnh ghi theo chiều kim đồng hồ.', 'Regular octagon ABCDEFGH with center O, vertices named clockwise.') },
+            prompt: q('Bát giác đều ABCDEFGH tâm O có các đỉnh xếp theo chiều kim đồng hồ. Một phép quay tâm O đưa A tới D. Phép quay ấy đưa G tới đỉnh nào?', 'Regular octagon ABCDEFGH with center O has its vertices in clockwise order. A rotation about O takes A to D. Where does it take G?'),
             options: [
-              { text: q('Đỉnh E', 'Vertex E'), correct: true, feedback: q('Đúng rồi! Mỗi bước 60°, quay ngược chiều 120° là lùi 2 bước: A → F → E.', 'Right! 120° counterclockwise is 2 steps back: A → F → E.') },
-              { text: q('Đỉnh C', 'Vertex C'), feedback: q('C là ảnh qua phép quay THUẬN chiều 120° (A → B → C).', 'C is the CLOCKWISE 120° image.') },
-              { text: q('Đỉnh D', 'Vertex D'), feedback: q('D cách A 3 bước (180°).', 'D is 3 steps (180°) away.') },
-              { text: q('Đỉnh F', 'Vertex F'), feedback: q('F chỉ cách A 1 bước ngược chiều (60°).', 'F is only 60° counterclockwise.') }
+              { text: q('Tới đỉnh B', 'To vertex B'), correct: true, feedback: q('Mọi đỉnh cùng tiến 3 bước: G → H → A → B.', 'Every vertex moves 3 steps: G → H → A → B.') },
+              { text: q('Tới đỉnh A', 'To vertex A'), feedback: q('Con đếm lại số bước từ A tới D, đừng đếm cả đỉnh xuất phát.', 'Count the steps from A to D again, and leave out the starting vertex.') },
+              { text: q('Tới đỉnh D', 'To vertex D'), feedback: q('D là chỗ của A rồi. Hai đỉnh khác nhau không thể tới cùng một chỗ.', 'D is taken by A. Two different vertices cannot land on the same place.') },
+              { text: q('Chưa biết, vì thiếu chiều quay', 'Unknown: no direction given'), feedback: q('Con thử cả hai chiều: quay thuận 135° và quay ngược 225°. Kết quả có khác nhau không?', 'Try both ways: 135° clockwise and 225° counterclockwise. Are the results different?') }
             ],
-            explain: q('120° / 60° = 2 bước ngược chiều: A → F → E.', 'Two counterclockwise steps: A → F → E.')
+            explain: q('A tới D là tiến 3 bước theo chiều kim đồng hồ, tức 135°. Quay ngược chiều 225° cũng cho kết quả ấy. G tiến 3 bước thì tới B.', 'From A to D is 3 steps clockwise, or 135°. Turning 225° counterclockwise gives the same result. G moves 3 steps to B.')
           },
           {
-            id: 'm9rp-p4',
-            type: 'mcq',
-            kind: 'find-error',
-            prompt: q('Một đa giác đều có bước góc quay nhỏ nhất giữ nguyên hình là 40°. Lan chia 180° cho 40° và kết luận không tồn tại đa giác đều như vậy. Lan sai ở đâu?',
-              'A regular polygon has smallest symmetry turn 40°. Lan divides 180° by 40° and concludes no such polygon exists. What is Lan’s error?'),
+            id: 'm9rp-p4', type: 'mcq', kind: 'find-error',
+            prompt: q('Một đa giác đều có mỗi góc bằng 156°. Lan lấy 360° : 156°, không ra số nguyên, nên nói không có đa giác đều nào như vậy. Lan sai ở đâu?', 'Each angle of a regular polygon is 156°. Lan works out 360° : 156°, gets no whole number, and says no such polygon exists. What is wrong?'),
             options: [
-              { text: q('Phải chia 360° cho bước góc; đa giác đều này có chín cạnh', 'Must divide 360° by the step angle; this regular polygon has nine sides'), correct: true, feedback: q('Chính xác! Một vòng tròn quanh tâm O là 360°, nên n = 360°/40° = 9 cạnh (cửu giác đều).', 'Correct! A full turn about O is 360°, so n = 360°/40° = 9 sides.') },
-              { text: q('Phải nhân bước góc lên gấp đôi rồi mới chia cho tổng các góc', 'Must double the step angle before dividing into the angle sum'), feedback: q('Không cần nhân đôi; chỉ lấy 360° chia cho bước góc 40°.', 'No doubling needed; divide 360° by 40°.') },
-              { text: q('Bước góc quay nhỏ nhất của mọi đa giác đều luôn là 60°', 'The smallest symmetry rotation of every regular polygon is 60°'), feedback: q('60° chỉ là bước góc của lục giác đều (n = 6).', '60° is only for a regular hexagon.') },
-              { text: q('Lan nói đúng vì góc bẹt không chia hết cho số đo góc đã cho', 'Lan is right because a straight angle is not divisible by the given turn'), feedback: q('Phải chia cả vòng 360°, không phải nửa vòng 180°.', 'Divide a full 360° turn, not 180°.') }
+              { text: q('Phải chia 360° cho góc ở tâm, không phải cho 156°', 'She should divide 360° by the central angle, not by 156°'), correct: true, feedback: q('Góc ở tâm là 180° − 156° = 24°, và 360 chia hết cho 24.', 'The central angle is 180° − 156° = 24°, and 360 is divisible by 24.') },
+              { text: q('Phải chia 180° cho 156°, vì mỗi góc nhỏ hơn 180°', 'She should divide 180° by 156°, as each angle is under 180°'), feedback: q('180 : 156 chưa tới 2, mà đa giác nào cũng có ít nhất 3 cạnh.', '180 : 156 is less than 2, but every polygon has at least 3 sides.') },
+              { text: q('Phải lấy 156° nhân đôi rồi mới đem 360° chia cho nó', 'She should double 156° first and then divide 360° by it'), feedback: q('Con thử cách này với hình vuông: 360° : (2 · 90°) = 2, sai số cạnh rồi.', 'Try this on a square: 360° : (2 · 90°) = 2, which is not its number of sides.') },
+              { text: q('Lan không sai, vì 156 không phải là ước của 360', 'Nothing is wrong, because 156 is not a factor of 360'), feedback: q('Con thử với ngũ giác đều: 108 cũng không phải ước của 360, mà hình ấy vẫn có.', 'Try the regular pentagon: 108 is not a factor of 360 either, yet that shape exists.') }
             ],
-            explain: q('n = 360° / 40° = 9 cạnh.', 'n = 360° / 40° = 9 sides.')
+            explain: q('Góc ở tâm là 180° − 156° = 24°. Số cạnh là 360° : 24° = 15, nên có đa giác đều 15 cạnh như vậy.', 'The central angle is 180° − 156° = 24°. The number of sides is 360° : 24° = 15, so a regular polygon with 15 sides fits.')
           },
           {
-            id: 'm9rp-p5',
-            type: 'mcq',
-            kind: 'what-if',
-            prompt: q('Nối lần lượt trung điểm năm cạnh của ngũ giác đều ABCDE thì đa giác mới MNPQK là hình gì?',
-              'Connecting the midpoints of consecutive sides of regular pentagon ABCDE forms what shape MNPQK?'),
+            id: 'm9rp-p5', type: 'mcq', kind: 'what-if',
+            figure: { svg: picCut, alt: q('Tờ giấy vuông cạnh 9 cm bị cắt bốn góc, mỗi góc một tam giác vuông cân cạnh 3 cm, còn lại hình tám cạnh.', 'A square sheet with side 9 cm; a right isosceles triangle with legs of 3 cm is cut from each corner, leaving eight sides.') },
+            prompt: q('Tờ giấy hình vuông cạnh 9 cm. Nếu cắt ở mỗi góc một tam giác vuông cân có cạnh góc vuông 3 cm thì phần còn lại có phải bát giác đều không?', 'A square sheet has side 9 cm. If you cut a right isosceles triangle with legs of 3 cm from each corner, is what remains a regular octagon?'),
             options: [
-              { text: q('Ngũ giác đều nhỏ hơn cùng tâm O', 'A smaller regular pentagon with the same center O'), correct: true, feedback: q('Chuẩn xác! 5 tam giác cân ở 5 góc bằng nhau (c-g-c) tạo 5 cạnh mới bằng nhau và 5 góc đều bằng 108°.', 'Exact! Five congruent corner triangles yield 5 equal sides and 5 equal 108° angles.') },
-              { text: q('Ngũ giác không đều vì các góc bị co lại', 'An irregular pentagon'), feedback: q('Mọi góc của MNPQK vẫn bằng 108°.', 'Every angle stays 108°.') },
-              { text: q('Lục giác đều', 'A regular hexagon'), feedback: q('5 trung điểm chỉ tạo ra 5 đỉnh (ngũ giác).', '5 midpoints form a pentagon, not a hexagon.') }
+              { text: q('Không, vì tám cạnh không dài bằng nhau', 'No, because the eight sides are not equal'), correct: true, feedback: q('Có cạnh dài 3 cm, có cạnh là cạnh huyền nên dài hơn.', 'Some sides are 3 cm; the others are hypotenuses, so they are longer.') },
+              { text: q('Có, vì bốn góc đã được cắt đi như nhau', 'Yes, because all four corners are cut alike'), feedback: q('Cắt như nhau thì bốn vết cắt bằng nhau. Con so vết cắt với phần cạnh giấy còn lại.', 'Cutting alike makes the four cuts equal. Compare a cut with what is left of the paper’s side.') },
+              { text: q('Không, vì tám góc không lớn bằng nhau', 'No, because the eight angles are not equal'), feedback: q('Góc nào cũng bằng 180° − 45°. Con kiểm tra điều kiện còn lại.', 'Each angle is 180° − 45°. Check the other condition.') }
             ],
-            explain: q('Năm tam giác cân ở góc bằng nhau suy ra MNPQK có 5 cạnh và 5 góc bằng nhau.', 'Congruent corner triangles make MNPQK regular.')
+            explain: q('Trên mỗi cạnh giấy còn lại 9 − 3 − 3 = 3 cm. Vết cắt là cạnh huyền, dài 3√2 ≈ 4,2 cm. Các góc bằng nhau nhưng các cạnh khác nhau nên hình không đều.', 'Each side of the paper keeps 9 − 3 − 3 = 3 cm. A cut is a hypotenuse, 3√2 ≈ 4.2 cm long. The angles are equal but the sides differ, so it is not regular.')
           },
           {
-            id: 'm9rp-p6',
-            type: 'mcq',
-            kind: 'explain',
-            prompt: q('Vì sao phép quay thuận chiều 360°/n quanh tâm O luôn biến đa giác đều n cạnh thành chính nó?',
-              'Why does a 360°/n clockwise rotation about O map a regular n-gon onto itself?'),
+            id: 'm9rp-p6', type: 'mcq', kind: 'explain',
+            figure: { svg: picPin, alt: q('Tấm bìa hình vuông ABCD tâm O, ghim ở đỉnh A, mũi tên quay thuận chiều 90°.', 'A square card ABCD with center O, pinned at corner A, with a 90° clockwise arrow.') },
+            prompt: q('Bình ghim tấm bìa hình vuông ABCD ở đỉnh A rồi quay thuận chiều 90° quanh A. Tấm bìa không nằm khít chỗ cũ. Vì sao?', 'Binh pins a square card ABCD at corner A and turns it 90° clockwise about A. The card does not land where it was. Why?'),
             options: [
-              { text: q('Vì n đỉnh chia đường tròn ngoại tiếp (O) thành n cung bằng nhau cùng số đo 360°/n', 'Because the n vertices divide circumcircle (O) into n equal arcs of 360°/n'), correct: true, feedback: q('Rất rõ ràng! Quay 360°/n đưa từng đỉnh tới đúng vị trí đỉnh kế tiếp trên (O).', 'Crystal clear! Turning by 360°/n shifts each vertex to the next vertex on (O).') },
-              { text: q('Vì tổng các góc trong của mọi đa giác đều luôn là 360°', 'Because interior angles always sum to 360°'), feedback: q('Tổng góc trong là (n−2)·180°, chỉ bằng 360° khi n = 4.', 'Interior sum is (n−2)·180°.') },
-              { text: q('Vì mọi góc quay bất kì đều giữ nguyên đa giác đều', 'Because any angle preserves it'), feedback: q('Chỉ các bội của 360°/n mới giữ nguyên đa giác đều.', 'Only multiples of 360°/n work.') }
+              { text: q('Các đỉnh không cách đều A nên có đỉnh ra chỗ trống', 'Not all vertices are equally far from A; some land outside'), correct: true, feedback: q('Chỉ có tâm O mới cách đều cả bốn đỉnh.', 'Only the center O is equally far from all four vertices.') },
+              { text: q('Góc 90° không phải là góc quay giữ nguyên hình vuông', 'A 90° turn is never one that keeps a square in its place'), feedback: q('Con thử ghim ở O rồi quay 90°. Lần này tấm bìa thế nào?', 'Try pinning it at O and turning 90°. What happens this time?') },
+              { text: q('Quay quanh một đỉnh làm cho tấm bìa bị đổi kích thước', 'Turning about a corner changes the size of the card'), feedback: q('Tấm bìa vẫn là tấm bìa ấy, bốn cạnh dài như cũ. Chỉ có chỗ nằm thay đổi.', 'It is still the same card with the same sides. Only its place changes.') }
             ],
-            explain: q('n đỉnh cách đều tâm O và cách đều nhau từng cung 360°/n nên phép quay 360°/n hoán vị vòng quanh các đỉnh.', 'Rotating by 360°/n cyclically shifts every vertex onto the next.')
+            explain: q('Quay quanh A thì A đứng yên, B tới chỗ cũ của D, còn C và D ra ngoài hình cũ. Muốn mọi đỉnh đổi chỗ cho nhau thì phải quay quanh tâm O.', 'About A, corner A stays, B lands on the old place of D, and C and D land outside the old square. For all vertices to swap places, the turn must be about the center O.')
           }
         ]
       },
 
       apply: {
-        intro: q('Quan sát tính đều trong tự nhiên (tổ ong lục giác đều) và đời sống (bàn ăn xoay 6 đĩa).',
-          'See regular polygons in nature (hexagonal honeycombs) and everyday objects (6-dish rotating table).'),
-        figure: { svg: picApplyHoneycomb(), alt: q('Ba ô tổ ong hình lục giác đều ghép khít tại một đỉnh chung tạo tổng 360°.', 'Three regular honeycomb hexagons meeting at a vertex summing to 360°.') },
-        mission: q('Tìm 2 vật thể hình đa giác đều trong nhà (bu-lông, gạch lát, biển báo...) rồi đo hoặc đếm số cạnh để tính bước góc quay 360°/n.',
-          'Spot 2 regular-polygon objects around you (hex nut, tile, sign) and compute their rotation step 360°/n.'),
+        intro: q('Đai ốc, ô tổ ong, biển báo dừng đều có dạng đa giác đều. Con dùng góc để chọn gạch, và dùng góc quay để xoay bàn cho đúng.',
+          'Nuts, honeycomb cells and stop signs are shaped like regular polygons. Use angles to choose tiles, and rotations to turn a table the right way.'),
+        figure: { svg: picThings, alt: q('Đai ốc sáu cạnh, ô tổ ong sáu cạnh và biển báo dừng tám cạnh.', 'A six-sided nut, a six-sided honeycomb cell and an eight-sided stop sign.') },
+        mission: q('Tìm một vật có mặt hình đa giác đều, như đai ốc, viên gạch, hộp bánh. Con đo các cạnh và các góc để kiểm tra. Rồi viền mặt đó lên giấy, xoay vật tới khi khít lại và đo góc đã xoay.',
+          'Find an object with a regular polygon face, such as a nut, a tile or a cake box. Measure its sides and angles to check. Then trace it on paper, turn it until it fits again, and measure the turn.'),
         questions: [
           {
-            id: 'm9rp-a1',
-            type: 'mcq',
-            kind: 'real-world',
-            figure: { svg: picApplyHoneycomb(), alt: q('Ba ô tổ ong lục giác đều ghép khít.', 'Three regular honeycomb hexagons.') },
-            prompt: q('Các ô tổ ong mật hình lục giác đều xếp khít nhau không chừa kẽ hở. Tại một đỉnh chung của 3 ô lục giác đều, tổng ba góc bằng bao nhiêu độ?',
-              'Honeycomb cells are regular hexagons tiling without gaps. At a vertex shared by 3 regular hexagons, what is the sum of the three angles?'),
+            id: 'm9rp-a1', type: 'mcq', kind: 'real-world',
+            figure: { svg: picTiles, alt: q('Hai viên gạch bát giác đều để rời nhau và một viên chưa biết hình.', 'Two separate regular octagon tiles and one tile of unknown shape.') },
+            prompt: q('Bác thợ ghép hai viên gạch bát giác đều và một viên gạch đa giác đều khác chụm vào một điểm, vừa khít, không hở. Bác phải chọn viên thứ ba là loại nào?', 'A tiler fits two regular octagon tiles and one other regular polygon tile around a point, with no gap. Which must the third tile be?'),
             options: [
-              { text: q('360°', '360°'), correct: true, feedback: q('Hoàn toàn đúng! Mỗi góc lục giác đều bằng 120°, ba ô ghép lại vừa tròn 3 × 120° = 360°.', 'Exact! 3 × 120° = 360° leaves zero gap.') },
-              { text: q('324°', '324°'), feedback: q('324° = 3 × 108° là ba ngũ giác đều, còn hở góc 36°.', '324° is three pentagons, leaving a 36° gap.') },
-              { text: q('300°', '300°'), feedback: q('3 × 120° = 360°, không phải 300°.', '3 × 120° = 360°, not 300°.') },
-              { text: q('270°', '270°'), feedback: q('270° là ba hình vuông (3 × 90°).', '270° is three squares.') }
+              { text: q('Gạch vuông', 'A square tile'), correct: true, feedback: q('Hai góc 135° chiếm 270°, còn lại đúng một góc vuông.', 'Two angles of 135° take 270°, which leaves one right angle.') },
+              { text: q('Gạch tam giác đều', 'A triangular tile'), feedback: q('Góc 60° thì còn hở. Con tính góc của bát giác đều trước.', 'An angle of 60° leaves a gap. Find the angle of the octagon first.') },
+              { text: q('Gạch lục giác đều', 'A hexagonal tile'), feedback: q('Ba lục giác thì khít với nhau, còn ở đây có hai bát giác, góc lớn hơn.', 'Three hexagons fit together, but here two tiles are octagons, with larger angles.') },
+              { text: q('Gạch bát giác đều', 'An octagonal tile'), feedback: q('Ba góc của bát giác đều cộng lại đã vượt quá một vòng.', 'Three octagon angles add up to more than a full turn.') }
             ],
-            explain: q('Mỗi góc lục giác đều là 120° ⇒ 3 × 120° = 360°.', '3 × 120° = 360°.')
+            explain: q('Góc của bát giác đều là 180° − 360° : 8 = 135°. Còn lại 360° − 2 · 135° = 90°, là góc của hình vuông.', 'Each octagon angle is 180° − 360° : 8 = 135°. What is left is 360° − 2 · 135° = 90°, the angle of a square.')
           },
           {
-            id: 'm9rp-a2',
-            type: 'mcq',
-            kind: 'real-world',
-            prompt: q('Bàn ăn xoay hình tròn đặt 6 đĩa cách đều quanh viền (đỉnh lục giác đều). Muốn đưa đĩa số 1 đến vị trí đĩa số 3 thuận chiều kim đồng hồ cần xoay bao nhiêu độ?',
-              'A circular rotating table holds 6 evenly spaced dishes (regular hexagon). How many degrees clockwise moves dish 1 to dish 3?'),
+            id: 'm9rp-a2', type: 'mcq', kind: 'real-world',
+            figure: { svg: picTable, alt: q('Bàn xoay có 9 đĩa đánh số thuận chiều kim đồng hồ, An ngồi sát đĩa số 2.', 'A turntable with 9 dishes numbered clockwise; An sits next to dish 2.') },
+            prompt: q('Bàn xoay có 9 đĩa cách đều, đánh số thuận chiều kim đồng hồ. An ngồi trước đĩa số 2 và muốn ăn món ở đĩa số 7. Phải xoay bàn thế nào để góc xoay nhỏ nhất?', 'A turntable has 9 evenly spaced dishes, numbered clockwise. An sits in front of dish 2 and wants dish 7. Which is the smallest turn that brings it?'),
             options: [
-              { text: q('120°', '120°'), correct: true, feedback: q('Chính xác! Từ vị trí 1 sang 3 là 2 bước × 60° = 120°.', 'Correct! Two steps of 60° equal 120°.') },
-              { text: q('60°', '60°'), feedback: q('60° mới đưa đĩa 1 sang vị trí đĩa 2 (1 bước).', '60° moves only 1 step to dish 2.') },
-              { text: q('180°', '180°'), feedback: q('180° là 3 bước, đưa đĩa 1 sang vị trí đĩa 4.', '180° is 3 steps to dish 4.') },
-              { text: q('90°', '90°'), feedback: q('90° không phải bội của 60°.', '90° is not a multiple of 60°.') }
+              { text: q('Thuận chiều 160°', '160° clockwise'), correct: true, feedback: q('Đĩa 7 đi 4 bước, mỗi bước 40°, qua chỗ của 8, 9, 1 rồi tới 2.', 'Dish 7 moves 4 steps of 40°, through the places of 8, 9 and 1, to 2.') },
+              { text: q('Ngược chiều 160°', '160° counterclockwise'), feedback: q('Đi ngược chiều 4 bước, đĩa 7 mới tới chỗ của đĩa 3.', 'Four steps this way only bring dish 7 to the place of dish 3.') },
+              { text: q('Thuận chiều 200°', '200° clockwise'), feedback: q('Con đếm lại số bước. Quay thế này thì đĩa 7 đi quá, tới chỗ của đĩa 3.', 'Count the steps again. This turn takes dish 7 too far, to the place of dish 3.') },
+              { text: q('Ngược chiều 200°', '200° counterclockwise'), feedback: q('Cách này đưa được đĩa 7 tới trước mặt An. Con thử chiều kia xem có gần hơn không.', 'This does bring dish 7 to An. Check whether the other way is shorter.') }
             ],
-            explain: q('2 bước × (360°/6) = 120°.', '2 × 60° = 120°.')
+            explain: q('Hai đĩa cạnh nhau cách 360° : 9 = 40°. Thuận chiều, đĩa 7 cần 4 bước là 160°. Ngược chiều cần 5 bước là 200°.', 'Neighboring dishes are 360° : 9 = 40° apart. Clockwise, dish 7 needs 4 steps, or 160°. Counterclockwise it needs 5 steps, or 200°.')
           },
           {
-            id: 'm9rp-a3',
-            type: 'open',
-            kind: 'real-world',
-            prompt: q('Nêu hai vật thể có dạng đa giác đều trong đời sống, cho biết số cạnh n và liệt kê các góc quay thuận chiều giữ nguyên hình của một trong hai vật thể đó.',
-              'Name two real-world objects shaped like regular polygons, state their side count n, and list the clockwise preserving rotations for one of them.'),
+            id: 'm9rp-a3', type: 'open', kind: 'real-world',
+            figure: { svg: picFrame, alt: q('Khung gương hai mươi cạnh, một cạnh ghi 10 cm.', 'A twenty-sided mirror frame with one side marked 10 cm.') },
+            prompt: q('Bác Tư đóng khung gương 20 cạnh, cạnh nào cũng dài 10 cm, rồi nói chắc chắn đó là đa giác đều. Con cần kiểm tra thêm gì? Nếu khung đều, xoay quanh tâm những góc nào thì khung khít chỗ cũ?', 'Mr. Tu makes a mirror frame with 20 sides, all 10 cm long, and says it must be regular. What else should you check? If it is regular, which turns about its center keep it in place?'),
             points: [
-              q('Nêu ≥ 2 ví dụ thực tế đúng số cạnh (VD: tổ ong lục giác n = 6; biển STOP n = 8)', 'Give ≥ 2 valid examples with correct n (e.g., honeycomb n = 6; STOP sign n = 8)'),
-              q('Tính đúng bước góc quay 360°/n', 'Compute the step angle 360°/n'),
-              q('Liệt kê đủ n bội của 360°/n (VD: n = 6 → 60°, 120°, 180°, 240°, 300°, 360°)', 'List all n multiples of 360°/n')
+              q('Nói được cạnh bằng nhau chưa đủ, phải đo cả góc, và nêu phản ví dụ như hình thoi.', 'Say that equal sides are not enough, that the angles must be measured too, and give a counter-example such as a rhombus.'),
+              q('Tính được mỗi góc phải bằng 162°.', 'Work out that each angle must be 162°.'),
+              q('Nêu đủ các góc quay là bội của 18°, từ 18° đến 360°, theo cả hai chiều.', 'Give all the turns, the multiples of 18° from 18° to 360°, in either direction.')
             ],
-            model: q('Hai ví dụ: (1) Ô tổ ong hoặc đầu bu-lông hình lục giác đều (n = 6); (2) Biển báo STOP hình bát giác đều (n = 8). Với lục giác đều, bước góc là 360°/6 = 60°, nên 6 phép quay thuận chiều giữ nguyên hình quanh tâm là: 60°, 120°, 180°, 240°, 300°, 360°.',
-              'Two examples: (1) honeycomb cell / hex nut (regular hexagon, n = 6); (2) STOP sign (regular octagon, n = 8). For n = 6, step = 60°, so the 6 preserving clockwise rotations are 60°, 120°, 180°, 240°, 300°, 360°.'),
-            explain: q('Đa giác đều n cạnh có đúng n phép quay thuận chiều giữ nguyên hình: k · 360°/n.', 'A regular n-gon has n clockwise preserving rotations: k · 360°/n.')
+            model: q('Các cạnh bằng nhau chưa đủ, giống như hình thoi. Con đo hai mươi góc, mỗi góc phải bằng 180° − 360° : 20 = 162°. Nếu khung đều thì góc quay nhỏ nhất là 360° : 20 = 18°. Khung khít lại khi quay 18°, 36°, 54°… tới 360°, tất cả 20 góc, thuận hay ngược chiều đều được.',
+              'Equal sides are not enough; think of a rhombus. Measure the twenty angles: each must be 180° − 360° : 20 = 162°. If the frame is regular, the smallest turn is 360° : 20 = 18°. It fits again after 18°, 36°, 54°… up to 360°, 20 angles in all, clockwise or counterclockwise.'),
+            explain: q('Đa giác đều cần đủ hai điều: cạnh bằng nhau và góc bằng nhau. Có đủ rồi thì mọi bội của góc ở tâm đều giữ nguyên hình.', 'A regular polygon needs both equal sides and equal angles. Once it has both, every multiple of the central angle keeps it in place.')
           }
         ]
       },
 
       review: {
         cards: [
-          { id: 'r-rp-def', front: q('Đa giác đều phải thỏa mãn mấy điều kiện?', 'What conditions define a regular polygon?'), back: q('Là đa giác lồi có tất cả các cạnh bằng nhau VÀ tất cả các góc bằng nhau.', 'Convex with all sides equal AND all angles equal.'), figure: { svg: picHook(), alt: q('Lục giác đều vs hình thoi.', 'Hexagon vs rhombus.') } },
-          { id: 'r-rp-angle', front: q('Công thức tính mỗi góc trong của đa giác đều n cạnh?', 'Formula for each interior angle of a regular n-gon?'), back: q('(n − 2) · 180° / n (hoặc 180° − 360°/n).', '(n − 2) · 180° / n (or 180° − 360°/n).'), figure: { svg: picMap(), alt: q('Sơ đồ đa giác đều.', 'Regular polygon map.') } },
-          { id: 'r-rp-rot', front: q('Những phép quay nào quanh tâm O giữ nguyên đa giác đều n cạnh?', 'Which rotations about O preserve a regular n-gon?'), back: q('Các phép quay thuận (hoặc ngược) chiều k · 360° / n với k = 1, 2, ..., n.', 'Clockwise (or counterclockwise) rotations k · 360° / n for k = 1, ..., n.'), figure: { svg: picRotation(), alt: q('Phép quay 120°.', '120° rotation.') } },
-          { id: 'r-rp-counter', front: q('Vì sao hình thoi và hình chữ nhật nói chung không phải đa giác đều?', 'Why are general rhombuses and rectangles not regular?'), back: q('Hình thoi không bằng góc; hình chữ nhật không bằng cạnh. Chỉ hình vuông mới đủ cả hai.', 'Rhombuses lack equal angles; rectangles lack equal sides. Only squares have both.'), figure: { svg: picRectVsSquare(), alt: q('Chữ nhật và vuông.', 'Rectangle vs square.') } },
-          { id: 'r-rp-tiling', front: q('Vì sao ba ô tổ ong hình lục giác đều ghép khít nhau tại một đỉnh?', 'Why do three regular honeycomb hexagons meet cleanly at a vertex?'), back: q('Vì mỗi góc trong lục giác đều là 120°, ba góc ghép lại vừa tròn 3 × 120° = 360°.', 'Each interior angle is 120°, so three together make 3 × 120° = 360°.'), figure: { svg: picApplyHoneycomb(), alt: q('Ba ô tổ ong lục giác đều.', 'Three regular honeycomb hexagons.') } }
+          { id: 'r-rp-def', front: raw('Đa giác đều phải thỏa mãn mấy điều kiện?', 'What conditions define a regular polygon?'), back: raw('Là đa giác lồi có tất cả các cạnh bằng nhau VÀ tất cả các góc bằng nhau.', 'Convex with all sides equal AND all angles equal.'), figure: { svg: picRegular, alt: raw('Ngũ giác đều.', 'A regular pentagon.') } },
+          { id: 'r-rp-angle', front: raw('Công thức tính mỗi góc trong của đa giác đều n cạnh?', 'Formula for each interior angle of a regular n-gon?'), back: raw('(n − 2) · 180° / n (hoặc 180° − 360°/n).', '(n − 2) · 180° / n (or 180° − 360°/n).'), figure: { svg: picHalf, alt: raw('Góc A của ngũ giác đều ghép từ hai góc đáy.', 'Angle A of a regular pentagon made of two base angles.') } },
+          { id: 'r-rp-rot', front: raw('Những phép quay nào quanh tâm O giữ nguyên đa giác đều n cạnh?', 'Which rotations about O preserve a regular n-gon?'), back: raw('Các phép quay thuận (hoặc ngược) chiều k · 360° / n với k = 1, 2, ..., n.', 'Clockwise (or counterclockwise) rotations k · 360° / n for k = 1, ..., n.'), figure: { svg: picKeep, alt: raw('Tam giác đều quay quanh O.', 'An equilateral triangle turning about O.') } },
+          { id: 'r-rp-counter', front: raw('Vì sao hình thoi và hình chữ nhật nói chung không phải đa giác đều?', 'Why are general rhombuses and rectangles not regular?'), back: raw('Hình thoi không bằng góc; hình chữ nhật không bằng cạnh. Chỉ hình vuông mới đủ cả hai.', 'Rhombuses lack equal angles; rectangles lack equal sides. Only squares have both.'), figure: { svg: picCounter, alt: raw('Hình thoi và hình chữ nhật.', 'A rhombus and a rectangle.') } },
+          { id: 'r-rp-tiling', front: raw('Vì sao ba ô tổ ong hình lục giác đều ghép khít nhau tại một đỉnh?', 'Why do three regular honeycomb hexagons meet cleanly at a vertex?'), back: raw('Vì mỗi góc trong lục giác đều là 120°, ba góc ghép lại vừa tròn 3 × 120° = 360°.', 'Each interior angle is 120°, so three together make 3 × 120° = 360°.'), figure: { svg: picComb, alt: raw('Ba ô tổ ong lục giác đều.', 'Three regular honeycomb hexagons.') } }
         ]
       }
     }

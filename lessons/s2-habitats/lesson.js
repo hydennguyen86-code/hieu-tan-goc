@@ -68,8 +68,8 @@
     '<rect x="200" y="20" width="180" height="180" rx="14" fill="' + WATER + '"/><rect x="200" y="20" width="20" height="180" fill="' + WATER + '"/>' +
     th('tree', 78, 106, 0.95) + th('hen', 152, 128, 0.62) + th('lotus', 258, 84, 0.85) + th('fish', 322, 158, 0.7), 220);
   var chainFish = card(D.zoom.fish(), 220);
-  var chainFeet = card(D.bigWebFoot(110, 90, 1.3) + D.bigHenFoot(290, 90, 1.3) + '<path d="M200,30 L200,160" stroke="#cbd5e1" stroke-width="3"/>' +
-    lab(110, 186, 'vịt', 'duck') + lab(290, 186, 'gà', 'hen'), 220);
+  var chainFeet = card(D.bigWebFoot(110, 86, 1.3) + D.bigHenFoot(290, 86, 1.3) + '<path d="M200,30 L200,154" stroke="#cbd5e1" stroke-width="3"/>' +
+    lab(110, 180, 'vịt', 'duck') + lab(290, 180, 'gà', 'hen'), 220);
   var chainFrog = card(bank(220, 200) + D.lotusPad(320, 160, 46, 12) + th('frog', 196, 120, 1.4) + '<path d="M250,190 q20,-8 40,0 M60,60 q10,-6 20,0" stroke="#0284c7" stroke-width="3" fill="none"/>', 220);
   var figPond = card('<rect x="0" y="0" width="400" height="220" rx="16" fill="' + SKY + '"/><path d="M0,100 L400,100 L400,204 Q400,220 384,220 L16,220 Q0,220 0,204 Z" fill="' + WATER + '"/>' +
     '<path d="M110,100 Q106,150 112,210 M150,92 Q156,150 148,210" stroke="#15803d" stroke-width="4" fill="none"/>' + D.lotusPad(110, 100, 50, 13) + D.lotusFlower(150, 90, 1.2) +
@@ -101,7 +101,7 @@
   var figWaterAsk = card('<rect x="0" y="0" width="400" height="220" rx="16" fill="' + SKY + '"/><path d="M0,100 L400,100 L400,204 Q400,220 384,220 L16,220 Q0,220 0,204 Z" fill="' + WATER + '"/>' +
     '<path d="M60,140 q14,-8 28,0 M280,170 q14,-8 28,0 M300,124 q14,-8 28,0" stroke="#0284c7" stroke-width="3" fill="none"/>' + ask(200, 180), 220);
   var figNamCrab = card(bank(220, 170) + kid(100, 120, 1.6, '#2563eb', 'point') + th('crab', 290, 150, 1.1) + '<path d="M196,90 q14,-8 28,0 M330,70 q14,-8 28,0" stroke="#0284c7" stroke-width="3" fill="none"/>', 220);
-  var figFishGrass = card(bank(220, 270) + plate(110, 168, 1.3) + th('fish', 332, 130, 0.7) + arrow(280, 120, 196, 112, GREY, 5) + ask(150, 90), 220);
+  var figFishGrass = card(bank(220, 270) + plate(110, 168, 1.3) + th('fish', 332, 130, 0.7, CARP) + arrow(280, 120, 196, 112, GREY, 5) + ask(150, 90), 220);
   var figBankAsk = card(bank(220, 200) + ask(200, 132), 220);
   var figTrash = card('<rect x="0" y="0" width="400" height="220" rx="16" fill="' + GRASS + '"/><ellipse cx="200" cy="120" rx="170" ry="80" fill="' + WATER + '" stroke="#0284c7" stroke-width="3"/>' +
     bottle(130, 90, -15) + bottle(250, 150, 20) + bottle(290, 92, 5) + wrapper(180, 140) + th('fish', 200, 108, 0.6), 220);
@@ -114,7 +114,7 @@
 
   var lesson = {
     id: 's2-habitats',
-    version: 2,
+    version: 3,
     minutes: 15,
     summary: q('Tôm, cua sống dưới nước. Vậy tôm có phải là cá không? Con thử đoán nhé.', 'Shrimp and crabs live in water. So is a shrimp a fish? Have a guess.'),
     terms: [
@@ -164,20 +164,20 @@
             { text: q('Nơi sống có thức ăn, nước và chỗ ở.', 'A home gives food, water and shelter.'), svg: chainHome, alt: q('Bên trái là đất có cây bàng và con gà. Bên phải là nước có cây sen và con cá.', 'On the left, land with a tree and a hen. On the right, water with a lotus and a fish.') },
             { text: q('Cá có vây và mang để sống dưới nước.', 'Fish have fins and gills for life in water.'), svg: chainFish, alt: q('Con cá to, mũi tên chỉ vây và mang.', 'A big fish, arrows pointing to its fin and gills.') },
             { text: q('Chân vịt có màng để bơi. Chân gà thì không.', 'A duck has webbed feet to swim. A hen does not.'), svg: chainFeet, alt: q('Chân vịt có màng nối các ngón, bên cạnh chân gà có ngón rời.', 'A duck foot with skin between the toes, next to a hen foot with separate toes.') },
-            { text: q('Ếch sống cả trên cạn lẫn dưới nước.', 'A frog lives both on land and in water.'), svg: chainFrog, alt: q('Con ếch ngồi ở bờ ao, nửa bên đất, nửa bên nước.', 'A frog sitting on the pond bank, half on land, half by the water.') }
+            { text: q('Ếch có da ẩm và chân sau có màng.', 'A frog has damp skin and webbed back legs.'), svg: chainFrog, alt: q('Con ếch ngồi ở bờ ao, nửa bên đất, nửa bên nước.', 'A frog sitting on the pond bank, half on land, half by the water.') }
           ] },
           { type: 'check', question: {
             id: 'w-duck-feet', type: 'mcq', prompt: q('Bộ phận nào giúp vịt bơi giỏi hơn gà?', 'Which body part helps a duck swim better than a hen?'),
             figure: { svg: figDuckHen, alt: q('Con gà trên sân, con vịt đang bơi dưới ao.', 'A hen in the yard and a duck swimming in the pond.') },
             options: [
-              { text: q('Chân có màng', 'Webbed feet'), svg: pic(D.bigWebFoot(80, 62, 1)), alt: q('Bàn chân có màng nối các ngón.', 'A foot with skin between the toes.'), correct: true, feedback: q('Đúng. Màng chân đẩy nước nên vịt bơi giỏi.', 'Yes. Webbed feet push the water, so a duck swims well.') },
-              { text: q('Cái mỏ nhọn', 'The pointed beak'), svg: pic('<circle cx="104" cy="60" r="34" fill="#c2410c" stroke="#7c2d12" stroke-width="3"/><path d="M74,48 L24,62 L74,76 Z" fill="#f59e0b" stroke="#a16207" stroke-width="3" stroke-linejoin="round"/><circle cx="96" cy="50" r="5" fill="' + INK + '"/>'), alt: q('Cái mỏ nhọn của con gà.', 'The pointed beak of a hen.'), feedback: q('Mỏ dùng để ăn, không giúp bơi. Chân có màng mới đẩy nước khi vịt bơi.', 'A beak is for eating, not swimming. Webbed feet push the water when a duck swims.') },
-              { text: q('Bộ lông mượt', 'Smooth feathers'), svg: pic('<path d="M40,96 Q60,30 124,22 Q112,80 40,96 Z" fill="#fde047" stroke="#a16207" stroke-width="3"/><path d="M40,96 L118,28" stroke="#a16207" stroke-width="3"/>'), alt: q('Một chiếc lông chim.', 'A feather.'), feedback: q('Lông giúp vịt không bị ướt. Còn chân có màng mới đẩy nước để bơi.', 'Feathers keep a duck dry. But webbed feet push the water to swim.') }
+              { text: q('Chân có màng', 'Webbed feet'), svg: pic(D.bigWebFoot(80, 62, 1)), alt: q('Bàn chân có màng nối các ngón.', 'A foot with skin between the toes.'), correct: true, feedback: q('Đúng rồi. Màng chân đẩy nước giúp vịt bơi giỏi.', 'Right. Webbed feet push water so a duck swims well.') },
+              { text: q('Cái mỏ dẹt', 'The flat beak'), svg: pic('<circle cx="104" cy="60" r="34" fill="#fde047" stroke="#a16207" stroke-width="3"/><path d="M74,52 Q50,58 26,56 Q14,64 26,72 Q50,76 74,74 Z" fill="#f59e0b" stroke="#a16207" stroke-width="3" stroke-linejoin="round"/><circle cx="96" cy="50" r="5" fill="' + INK + '"/>'), alt: q('Cái mỏ dẹt của con vịt.', 'The flat beak of a duck.'), feedback: q('Con nhìn lại hình, vịt dùng mỏ để ăn hay dùng bộ phận nào để đẩy nước?', 'Look at the picture: does a duck push water with its beak or another part?') },
+              { text: q('Bộ lông mượt', 'Smooth feathers'), svg: pic('<path d="M40,96 Q60,30 124,22 Q112,80 40,96 Z" fill="#fde047" stroke="#a16207" stroke-width="3"/><path d="M40,96 L118,28" stroke="#a16207" stroke-width="3"/>'), alt: q('Một chiếc lông chim.', 'A feather.'), feedback: q('Lông giúp vịt khỏi ướt, còn bộ phận nào ở dưới nước đẩy vịt đi?', 'Feathers keep a duck dry, but which part underwater pushes it forward?') }
             ],
             explain: q('Chân vịt có màng da nối các ngón, nên đẩy nước rất giỏi.', 'A duck has skin between its toes, so it pushes water well.')
           } },
-          { type: 'figure', svg: figPond, alt: q('Mặt ao có lá sen, hoa sen và cây bèo tây nổi trên nước.', 'A pond with lotus leaves, a lotus flower and a floating water hyacinth.'), caption: q('Sen và bèo tây sống dưới nước.', 'Lotus and water hyacinth live in water.') },
-          { type: 'callout', kind: 'myth', text: q('Có bạn nghĩ cây nào cũng chỉ sống trên cạn. Nhưng sen và bèo tây sống ngay dưới nước.', 'Some think all plants live only on land. But lotus and water hyacinth live right in the water.') }
+          { type: 'figure', svg: figPond, alt: q('Mặt ao có lá sen, hoa sen và cây bèo tây nổi trên nước.', 'A pond with lotus leaves, a lotus flower and a floating water hyacinth.'), caption: q('Có những loài cây mọc ngay trên mặt ao.', 'Some plants grow right on the pond surface.') },
+          { type: 'callout', kind: 'myth', text: q('Có bạn nghĩ cây nào cũng chỉ sống trên cạn. Nhưng bèo tây sống dưới nước, lá nổi trên mặt nước.', 'Some think all plants live only on land. Yet water hyacinth lives in water, with its leaves floating on top.') }
         ]
       },
       summary: {
@@ -186,7 +186,7 @@
           { text: q('Có nơi trên cạn, dưới nước.', 'Homes are on land or in water.'), svg: kpHomes, alt: q('Con gà trên đất, con cá dưới nước.', 'A hen on land, a fish in water.') },
           { text: q('Có thức ăn, nước, chỗ ở.', 'Homes give food, water, shelter.'), svg: kpFood, alt: q('Cây xoài có quả, tổ chim trên cây, ao nước có cá.', 'A mango tree with fruit, a bird nest in it, a pond with a fish.') },
           { text: q('Cơ thể hợp với nơi sống.', 'Bodies fit where they live.'), svg: kpBody, alt: q('Con cá có vây và bàn chân vịt có màng.', 'A fish with fins and a webbed duck foot.') },
-          { text: q('Ếch sống được cả hai nơi.', 'Frogs live in both places.'), svg: kpFrog, alt: q('Con ếch ở bờ ao, giữa đất và nước.', 'A frog on the bank, between land and water.') },
+          { text: q('Vài loài sống cả hai nơi.', 'Some live in both places.'), svg: kpFrog, alt: q('Con ếch ở bờ ao, giữa đất và nước.', 'A frog on the bank, between land and water.') },
           { text: q('Giữ nơi sống sạch sẽ.', 'Keep homes clean.'), svg: kpClean, alt: q('Ao nước trong có cá và sen, bên cạnh là thùng rác.', 'A clean pond with a fish and a lotus, a bin beside it.') }
         ]
       },
@@ -196,37 +196,37 @@
             prompt: q('Cây nào dưới đây sống ở dưới nước?', 'Which plant below lives in water?'),
             figure: { svg: figWaterAsk, alt: q('Mặt ao yên lặng, ở giữa có dấu hỏi.', 'A calm pond with a question mark in the middle.') },
             options: [
-              { text: q('Cây sen', 'Lotus'), svg: pic(th('lotus', 80, 62, 1)), alt: q('Bông sen hồng và lá sen tròn.', 'A pink lotus flower and a round leaf.'), correct: true, feedback: q('Đúng. Sen sống dưới ao, lá nổi trên mặt nước.', 'Yes. A lotus lives in the pond, its leaves float on the water.') },
-              { text: q('Cây bàng', 'Tropical almond tree'), svg: pic(th('tree', 80, 62, 1)), alt: q('Cây bàng có tán xoè từng tầng.', 'A tree with layered, spreading branches.'), feedback: q('Cây bàng cắm rễ trong đất, sống trên cạn. Sen mới sống dưới ao.', 'This tree roots in the soil and lives on land. A lotus lives in the pond.') },
-              { text: q('Cây xoài', 'Mango tree'), svg: pic(th('mango', 80, 64, 1)), alt: q('Cây xoài có quả vàng.', 'A mango tree with yellow fruit.'), feedback: q('Cây xoài sống trên đất cạn. Cây sen mới sống dưới nước.', 'A mango tree lives on land. A lotus lives in water.') }
+              { text: q('Cây sen', 'Lotus'), svg: pic(th('lotus', 80, 62, 1)), alt: q('Bông sen hồng và lá sen tròn.', 'A pink lotus flower and a round leaf.'), correct: true, feedback: q('Đúng rồi. Lá sen tròn nổi trên mặt ao, rễ bám dưới bùn.', 'Right. Lotus leaves float on the pond, and roots hold the mud.') },
+              { text: q('Cây bàng', 'Tropical almond tree'), svg: pic(th('tree', 80, 62, 1)), alt: q('Cây bàng có tán xoè từng tầng.', 'A tree with layered, spreading branches.'), feedback: q('Con nhìn hình cây bàng xem nó mọc trên đất hay trên nước?', 'Look at the almond tree: is it growing on land or in water?') },
+              { text: q('Cây xoài', 'Mango tree'), svg: pic(th('mango', 80, 64, 1)), alt: q('Cây xoài có quả vàng.', 'A mango tree with yellow fruit.'), feedback: q('Con nhìn hình cây xoài xem nó đứng trên cỏ hay nổi trên ao?', 'Look at the mango tree: is it on grass or floating on a pond?') }
             ],
             explain: q('Có cây sống trên cạn, có cây sống dưới nước như sen và bèo tây.', 'Some plants live on land, some live in water, like lotus and water hyacinth.') },
           { id: 'p-crab', type: 'mcq', kind: 'find-error',
-            prompt: q('Nam nói con cua sống dưới nước nên là cá. Nam nói đúng không?', 'Nam says a crab lives in water, so it is a fish. Is Nam right?'),
+            prompt: q('Nhìn con cua trong hình, Nam bảo nó là cá. Nam nói đúng không?', 'Looking at the crab in the picture, Nam calls it a fish. Is he right?'),
             figure: { svg: figNamCrab, alt: q('Bạn Nam đứng trên bờ, chỉ tay vào con cua dưới nước.', 'Nam stands on the bank, pointing at a crab in the water.') },
             options: [
-              { text: q('Nam nói sai', 'Nam is wrong'), svg: pic(kid(56, 62, 1, '#2563eb') + cross(118, 60)), alt: q('Bạn Nam và dấu gạch chéo màu xám.', 'Nam and a grey cross.'), correct: true, feedback: q('Đúng. Cua sống dưới nước nhưng không phải cá. Cua có mai cứng, hai càng, không có vây.', 'Yes. A crab lives in water but is not a fish. It has a hard shell, two claws and no fins.') },
-              { text: q('Nam nói đúng', 'Nam is right'), svg: pic(kid(56, 62, 1, '#2563eb') + tick(118, 60)), alt: q('Bạn Nam và dấu tích màu xám.', 'Nam and a grey tick.'), feedback: q('Cua sống dưới nước nhưng không phải cá. Cua có mai cứng và hai càng, không có vây.', 'A crab lives in water but is not a fish. It has a hard shell and two claws, no fins.') }
+              { text: q('Nam nói sai', 'Nam is wrong'), svg: pic(kid(56, 62, 1, '#2563eb') + cross(118, 60)), alt: q('Bạn Nam và dấu gạch chéo màu xám.', 'Nam and a grey cross.'), correct: true, feedback: q('Đúng rồi. Cua có mai cứng và hai càng, không có vây như cá.', 'Right. A crab has a hard shell and two claws, not fish fins.') },
+              { text: q('Nam nói đúng', 'Nam is right'), svg: pic(kid(56, 62, 1, '#2563eb') + tick(118, 60)), alt: q('Bạn Nam và dấu tích màu xám.', 'Nam and a grey tick.'), feedback: q('Con nhìn kỹ hình con cua xem nó có vây, hay có mai và càng?', 'Look closely at the crab: does it have fins, or a shell and claws?') }
             ],
             explain: q('Dưới nước có cá, tôm, cua. Không phải con nào cũng là cá.', 'Fish, shrimp and crabs live in water. Not all of them are fish.') },
           { id: 'p-fish-grass', type: 'mcq', kind: 'what-if',
-            prompt: q('Nếu thả con cá lên bãi cỏ có thức ăn, điều gì xảy ra?', 'If you put a fish on grass with food, what happens?'),
+            prompt: q('Nếu thả con cá chép lên bãi cỏ có thức ăn, điều gì xảy ra?', 'If you put a carp on grass with food, what happens?'),
             figure: { svg: figFishGrass, alt: q('Bãi cỏ có đĩa thức ăn, mũi tên từ ao lên bãi cỏ, có dấu hỏi.', 'Grass with a plate of food, an arrow from the pond to the grass, a question mark.') },
             options: [
-              { text: q('Cá không sống được', 'The fish cannot live'), svg: grassPic(th('fish', 80, 70, 0.8, { mood: 'tired' })), alt: q('Con cá nằm trên cỏ, mắt nhắm lại.', 'A fish lying on the grass with its eyes shut.'), correct: true, feedback: q('Đúng. Cá thở bằng mang dưới nước. Lên cạn, cá không thở được.', 'Yes. A fish breathes with gills in water. On land it cannot breathe.') },
-              { text: q('Cá vẫn sống khoẻ mạnh', 'The fish lives on, healthy'), svg: grassPic(th('fish', 80, 70, 0.8, { mood: 'happy' })), alt: q('Con cá đang cười trên bãi cỏ.', 'A smiling fish on the grass.'), feedback: q('Có thức ăn vẫn chưa đủ. Cá thở bằng mang dưới nước, lên cạn cá sẽ chết.', 'Food is not enough. A fish breathes with gills in water; on land it dies.') },
-              { text: q('Cá mọc chân đi', 'The fish grows legs'), svg: grassPic('<path d="M66,70 L60,100 M92,70 L98,100" stroke="' + GREY + '" stroke-width="5" stroke-linecap="round"/>' + th('fish', 80, 60, 0.8)), alt: q('Con cá có thêm hai cái chân.', 'A fish with two legs added.'), feedback: q('Cá không tự mọc chân được. Cơ thể cá chỉ hợp để sống dưới nước.', 'A fish cannot grow legs. Its body only fits life in water.') }
+              { text: q('Cá không sống được', 'The fish cannot live'), svg: grassPic(th('fish', 80, 74, 0.8, { c: CARP.c, d: CARP.d, mood: 'tired' })), alt: q('Con cá chép nằm nghiêng trên bãi cỏ.', 'A carp lying on its side on the grass.'), correct: true, feedback: q('Đúng rồi. Cá chép thở bằng mang trong nước, lên cạn lâu không thở được.', 'Right. A carp breathes with gills in water and cannot breathe on land.') },
+              { text: q('Cá vẫn sống khoẻ mạnh', 'The fish lives on, healthy'), svg: grassPic(th('fish', 80, 70, 0.8, { c: CARP.c, d: CARP.d, mood: 'happy' })), alt: q('Con cá chép đang cười trên bãi cỏ.', 'A smiling carp on the grass.'), feedback: q('Có thức ăn là chưa đủ, con nghĩ xem cá chép thở bằng gì nhé.', 'Food is not enough; think about how a carp breathes.') },
+              { text: q('Cá mọc chân đi', 'The fish grows legs'), svg: grassPic('<path d="M66,70 L60,100 M92,70 L98,100" stroke="' + GREY + '" stroke-width="5" stroke-linecap="round"/>' + th('fish', 80, 60, 0.8, CARP)), alt: q('Con cá chép có thêm hai cái chân.', 'A carp with two legs added.'), feedback: q('Con nhìn lại thân cá chép xem nó có chân để đi trên cỏ không nhé.', 'Look at the carp body again: does it have legs to walk on grass?') }
             ],
-            explain: q('Mỗi loài chỉ sống tốt ở nơi hợp với cơ thể của nó.', 'Each living thing only lives well in a home that fits its body.') },
+            explain: q('Cá chép thở bằng mang dưới nước, nên cần sống ở ao hồ.', 'A carp breathes with gills in water, so it needs a pond or lake.') },
           { id: 'p-both', type: 'mcq', kind: 'explain',
-            prompt: q('Con vật nào sống được cả trên cạn lẫn dưới nước?', 'Which animal can live both on land and in water?'),
+            prompt: q('Con vật nào vừa bơi dưới ao, vừa nhảy trên bờ cỏ ẩm?', 'Which animal swims in the pond and hops on damp grass?'),
             figure: { svg: figBankAsk, alt: q('Bờ ao: bên trái là cỏ, bên phải là nước, ở giữa có dấu hỏi.', 'A pond bank: grass on the left, water on the right, a question mark between.') },
             options: [
-              { text: q('Con ếch', 'A frog'), svg: pic(th('frog', 80, 58, 1)), alt: q('Con ếch màu xanh.', 'A green frog.'), correct: true, feedback: q('Đúng. Ếch bơi dưới ao và nhảy trên bờ.', 'Yes. A frog swims in the pond and hops on the bank.') },
-              { text: q('Con cá chép', 'A carp'), svg: pic(th('fish', 76, 60, 1, CARP)), alt: q('Con cá chép màu cam.', 'An orange carp.'), feedback: q('Cá chép chỉ sống dưới nước. Con ếch mới sống được cả trên bờ lẫn dưới ao.', 'A carp only lives in water. A frog can live on land and in water.') },
-              { text: q('Con mèo', 'A cat'), svg: pic(th('cat', 80, 62, 1)), alt: q('Con mèo màu cam đang ngồi.', 'An orange cat sitting.'), feedback: q('Mèo chỉ sống trên cạn. Con ếch mới sống được cả hai nơi.', 'A cat only lives on land. A frog can live in both places.') }
+              { text: q('Con ếch', 'A frog'), svg: pic(th('frog', 80, 58, 1)), alt: q('Con ếch màu xanh.', 'A green frog.'), correct: true, feedback: q('Đúng rồi. Ếch có chân sau có màng để bơi và da ẩm ở bờ ao.', 'Right. A frog has webbed legs to swim and damp skin on the bank.') },
+              { text: q('Con cá chép', 'A carp'), svg: pic(th('fish', 76, 60, 1, CARP)), alt: q('Con cá chép màu cam.', 'An orange carp.'), feedback: q('Con nhìn con cá chép xem nó có chân để nhảy trên bờ cỏ không nhé.', 'Look at the carp: does it have legs to hop on the grass?') },
+              { text: q('Con mèo', 'A cat'), svg: pic(th('cat', 80, 62, 1)), alt: q('Con mèo màu cam đang ngồi.', 'An orange cat sitting.'), feedback: q('Con nhớ lại xem mèo có thích xuống nước bơi không nhé.', 'Think back: does a cat like to swim in water?') }
             ],
-            explain: q('Ếch vừa bơi dưới nước, vừa nhảy bắt mồi trên bờ ao.', 'A frog swims in the pond and hops on the bank to catch food.') }
+            explain: q('Ếch có da ẩm và chân sau có màng, nên vừa bơi vừa nhảy trên bờ.', 'A frog has damp skin and webbed back legs to swim and hop on land.') }
         ]
       },
       apply: {
@@ -236,18 +236,18 @@
             prompt: q('Thấy rác nhựa trôi dưới ao cá, con nên làm gì?', 'You see plastic rubbish in a fish pond. What should you do?'),
             figure: { svg: figTrash, alt: q('Ao cá có mấy chai nhựa và vỏ bánh nổi trên mặt nước.', 'A fish pond with plastic bottles and a wrapper floating on it.') },
             options: [
-              { text: q('Nhờ người lớn vớt rác', 'Ask a grown-up to clean it'), svg: pond(kid(36, 44, 0.65, '#f59e0b') + kid(92, 40, 0.8, '#15803d', 'point') + '<path d="M118,24 L140,94" stroke="#78350f" stroke-width="4"/><ellipse cx="140" cy="98" rx="11" ry="6" fill="none" stroke="' + GREY + '" stroke-width="3"/>' + bottle(110, 100, 10)), alt: q('Bạn nhỏ và người lớn cầm vợt vớt chai nhựa.', 'A child with a grown-up holding a net to scoop out a bottle.'), correct: true, feedback: q('Đúng. Nhờ người lớn vớt rác là an toàn, lại giữ nước ao sạch.', 'Yes. Asking a grown-up is safe, and it keeps the pond clean.') },
-              { text: q('Kệ rác trôi đó', 'Leave the rubbish there'), svg: pond(bottle(40, 96, -10) + bottle(84, 104, 15) + kid(124, 38, 0.8, '#f59e0b', 'down', true)), alt: q('Bạn nhỏ quay lưng bỏ đi, rác vẫn trôi dưới ao.', 'A child walking away while rubbish floats in the pond.'), feedback: q('Rác làm bẩn nước, hại cá và cây dưới ao. Nhờ người lớn vớt rác nhé.', 'Rubbish makes the water dirty and harms fish and pond plants. Ask a grown-up to clean it.') },
-              { text: q('Ném thêm vỏ bánh xuống ao', 'Throw more wrappers in'), svg: pond(hand(70, 34, 1.1, 180) + wrapper(80, 70) + '<path d="M80,80 L80,94" stroke="' + GREY + '" stroke-width="3" stroke-dasharray="4 4"/>'), alt: q('Bàn tay thả vỏ bánh xuống ao.', 'A hand dropping a wrapper into the pond.'), feedback: q('Vứt thêm rác làm nước ao bẩn hơn. Cá sẽ không còn nơi sống sạch.', 'More rubbish makes the pond dirtier. The fish lose their clean home.') }
+              { text: q('Nhờ người lớn vớt rác', 'Ask a grown-up to clean it'), svg: pond(kid(36, 44, 0.65, '#f59e0b') + kid(92, 40, 0.8, '#15803d', 'point') + '<path d="M118,24 L140,94" stroke="#78350f" stroke-width="4"/><ellipse cx="140" cy="98" rx="11" ry="6" fill="none" stroke="' + GREY + '" stroke-width="3"/>' + bottle(110, 100, 10)), alt: q('Bạn nhỏ và người lớn cầm vợt vớt chai nhựa.', 'A child with a grown-up holding a net to scoop out a bottle.'), correct: true, feedback: q('Đúng rồi. Nhờ người lớn vớt rác vừa an toàn vừa giúp nước ao sạch.', 'Right. Asking a grown-up is safe and keeps the pond clean.') },
+              { text: q('Kệ rác trôi đó', 'Leave the rubbish there'), svg: pond(bottle(40, 96, -10) + bottle(84, 104, 15) + kid(124, 38, 0.8, '#f59e0b', 'down', true)), alt: q('Bạn nhỏ quay lưng bỏ đi, rác vẫn trôi dưới ao.', 'A child walking away while rubbish floats in the pond.'), feedback: q('Nếu rác cứ nổi mãi ở đó thì nước ao và đàn cá sẽ ra sao?', 'If rubbish stays there, what happens to the pond water and fish?') },
+              { text: q('Ném thêm vỏ bánh xuống ao', 'Throw more wrappers in'), svg: pond(hand(70, 34, 1.1, 180) + wrapper(80, 70) + '<path d="M80,80 L80,94" stroke="' + GREY + '" stroke-width="3" stroke-dasharray="4 4"/>'), alt: q('Bàn tay thả vỏ bánh xuống ao.', 'A hand dropping a wrapper into the pond.'), feedback: q('Con nhìn hình ao đầy chai nhựa, thêm rác nữa thì cá sống thế nào?', 'Look at the bottles in the pond: how will fish live with more rubbish?') }
             ],
             explain: q('Giữ nước sạch là giúp cá và cây dưới ao sống khoẻ.', 'Keeping water clean helps fish and pond plants stay healthy.') },
           { id: 'a-nest', type: 'mcq', kind: 'real-world',
             prompt: q('Thấy tổ chim trên cây ở công viên, con nên làm gì?', 'You see a bird nest in a park tree. What should you do?'),
             figure: { svg: figNest, alt: q('Tổ chim có hai chú chim non trên cành cây.', 'A nest with two baby birds on a branch.') },
             options: [
-              { text: q('Đứng xa nhìn nhẹ nhàng', 'Watch quietly from afar'), svg: pic('<path d="M30,112 L34,40 L44,40 L48,112 Z" fill="#92400e"/><ellipse cx="40" cy="36" rx="30" ry="18" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>' + nest(52, 40, 0.5) + kid(122, 70, 0.9, '#f59e0b')), alt: q('Bạn nhỏ đứng xa, nhìn lên tổ chim trên cây.', 'A child standing far away, looking up at the nest.'), correct: true, feedback: q('Đúng. Đứng xa, nói khẽ để chim mẹ yên tâm về tổ.', 'Yes. Stay back and be quiet so the mother bird feels safe.') },
-              { text: q('Rung cành cho chim bay', 'Shake the branch'), svg: pic(branch(10, 60, 140, 50) + nest(98, 44, 0.6) + hand(44, 70, 1, 0) + '<path d="M20,30 q-6,10 0,20 M150,24 q6,10 0,20" stroke="' + GREY + '" stroke-width="3" fill="none"/>'), alt: q('Bàn tay nắm cành cây có tổ chim, rung mạnh.', 'A hand shaking a branch with a nest on it.'), feedback: q('Rung cành dễ làm rơi tổ chim. Con hãy để yên chỗ ở của chim.', 'Shaking can make the nest fall. Leave the birds’ home alone.') },
-              { text: q('Leo lên bắt chim non', 'Climb up to take the chicks'), svg: pic('<path d="M60,112 L66,8 L88,8 L94,112 Z" fill="#92400e" stroke="#78350f" stroke-width="2.5"/>' + kid(70, 66, 0.85, '#f59e0b', 'climb', true) + nest(120, 22, 0.55) + '<path d="M88,26 L140,22" stroke="#78350f" stroke-width="5"/>'), alt: q('Bạn nhỏ bám thân cây trèo lên chỗ tổ chim.', 'A child climbing the tree trunk towards the nest.'), feedback: q('Chim non cần ở trong tổ với chim mẹ. Leo cây còn rất nguy hiểm.', 'Baby birds need their nest and mother. Climbing trees is also unsafe.') }
+              { text: q('Đứng xa nhìn nhẹ nhàng', 'Watch quietly from afar'), svg: pic('<path d="M30,112 L34,40 L44,40 L48,112 Z" fill="#92400e"/><ellipse cx="40" cy="36" rx="30" ry="18" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/>' + nest(52, 40, 0.5) + kid(122, 70, 0.9, '#f59e0b')), alt: q('Bạn nhỏ đứng xa, nhìn lên tổ chim trên cây.', 'A child standing far away, looking up at the nest.'), correct: true, feedback: q('Đúng rồi. Đứng xa và giữ im lặng để chim mẹ yên tâm về tổ.', 'Right. Stay back and stay quiet so the mother bird feels safe.') },
+              { text: q('Rung cành cho chim bay', 'Shake the branch'), svg: pic(branch(10, 60, 140, 50) + nest(98, 44, 0.6) + hand(44, 70, 1, 0) + '<path d="M20,30 q-6,10 0,20 M150,24 q6,10 0,20" stroke="' + GREY + '" stroke-width="3" fill="none"/>'), alt: q('Bàn tay nắm cành cây có tổ chim, rung mạnh.', 'A hand shaking a branch with a nest on it.'), feedback: q('Con nhìn hai chú chim non trong tổ, rung cành mạnh thì tổ sẽ ra sao?', 'Look at the two baby birds: what happens to the nest if you shake the branch?') },
+              { text: q('Leo lên bắt chim non', 'Climb up to take the chicks'), svg: pic('<path d="M60,112 L66,8 L88,8 L94,112 Z" fill="#92400e" stroke="#78350f" stroke-width="2.5"/>' + kid(70, 66, 0.85, '#f59e0b', 'climb', true) + nest(120, 22, 0.55) + '<path d="M88,26 L140,22" stroke="#78350f" stroke-width="5"/>'), alt: q('Bạn nhỏ bám thân cây trèo lên chỗ tổ chim.', 'A child climbing the tree trunk towards the nest.'), feedback: q('Leo lên cành cao có an toàn không, và chim non cần ở với ai?', 'Is climbing high safe, and who do the baby birds need to stay with?') }
             ],
             explain: q('Không phá tổ chim là giữ gìn nơi sống của con vật.', 'Leaving nests alone protects animal homes.') }
         ],

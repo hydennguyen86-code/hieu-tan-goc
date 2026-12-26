@@ -1,9 +1,9 @@
 /* [Opus] m2-add-sub-20 widgets (grade 2, docs/LOP1-LOP2.md §3.4).
  * "ten-frames": two ten frames side by side.
  *   Cộng (add): red dots in the left frame, blue dots in the right one. Each tap on "Chuyển 1 chấm" moves one blue dot
- *   into the left frame until it is full (10). Then the split appears and is read out: 8 + 5 = 8 + 2 + 3 = 13.
+ *   into the left frame until it is full (10). Then the split appears and is read out: 7 + 5 = 7 + 3 + 2 = 12.
  *   Trừ (take away): 1 full frame (one ten) and the loose dots of a teen number. Each tap on "Bớt 1 chấm" crosses out
- *   one dot, the loose ones first, then dots of the ten: 13 − 5 = 13 − 3 − 2 = 8, with "Thử lại:" read after it.
+ *   one dot, the loose ones first, then dots of the ten: 12 − 7 = 12 − 2 − 5 = 5, with "Thử lại:" read after it.
  * The pure model is KL.widgets['m2-add-sub-20/ten-frames'].model (tests/m2-add-sub-20.test.js).
  */
 (function (root) {
@@ -38,7 +38,7 @@
       '.tf-row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center}.tf .wk-btn{min-height:56px;font-size:1.1rem;font-weight:800;min-width:3.5rem}' +
       '.tf-modes .wk-btn[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}' +
       '.tf-n{font-size:2.2rem;font-weight:900;min-width:2.8rem;text-align:center}.tf-sum{font-size:1.9rem;font-weight:900;text-align:center;line-height:1.2}.tf-go{min-width:10rem!important}');
-    var st = { mode: 'add', a: 8, b: 5, moved: 0, taken: 0 }, sums = {};
+    var st = { mode: 'add', a: 7, b: 5, moved: 0, taken: 0 }, sums = {};
     var wrap = h('div.tf'), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'tf-msg' });
     function say(x) { KL.ui.clear(msg).appendChild(bi(x)); if (KL.speak) KL.speak.say(x); }
     var svg = S.create(model.W, model.H, { alt: { vi: 'Hai khung mười ô có chấm đỏ và chấm xanh', en: 'Two ten frames with red and blue dots' } });
@@ -49,8 +49,8 @@
       b.addEventListener('click', onClick);
       return b;
     }
-    var mAdd = btn({ vi: 'Cộng', en: 'Add' }, 'mode-add', null, function () { st.mode = 'add'; st.a = 8; st.b = 5; reset(); });
-    var mSub = btn({ vi: 'Trừ', en: 'Take away' }, 'mode-sub', null, function () { st.mode = 'sub'; st.a = 13; st.b = 5; reset(); });
+    var mAdd = btn({ vi: 'Cộng', en: 'Add' }, 'mode-add', null, function () { st.mode = 'add'; st.a = 7; st.b = 5; reset(); });
+    var mSub = btn({ vi: 'Trừ', en: 'Take away' }, 'mode-sub', null, function () { st.mode = 'sub'; st.a = 12; st.b = 7; reset(); });
     var aMinus = btn('− 1', 'a-minus', { vi: 'Số đầu bớt 1', en: 'First number down' }, function () { setN('a', st.a - 1); });
     var aPlus = btn('+ 1', 'a-plus', { vi: 'Số đầu thêm 1', en: 'First number up' }, function () { setN('a', st.a + 1); });
     var bMinus = btn('− 1', 'b-minus', { vi: 'Số sau bớt 1', en: 'Second number down' }, function () { setN('b', st.b - 1); });

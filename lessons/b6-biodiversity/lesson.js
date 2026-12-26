@@ -1,140 +1,220 @@
 /* b6-biodiversity — Đa dạng sinh học
  * (KHTN 6, Chương VII Bài 38, Kết nối tri thức; trang 135–138).
+ * Đối chiếu CT GDPT 2018 môn KHTN 6.
  * All examples, diagrams and exercises are self-written (not copied from SGK).
+ * Facts checked on 2026-12-25 (the numbers of the explore step are at the top of widgets.js):
+ * - Direct causes of loss, largest first: changed use of land and sea, taking plants and animals, climate change, pollution, invading species
+ *   (https://www.ipbes.net/news/Media-Release-Global-Assessment).
+ * - Planted forests, most of all intensively managed ones, usually hold fewer species than natural forest
+ *   (https://pmc.ncbi.nlm.nih.gov/articles/PMC6979682).
+ * - Mangroves weaken waves and surge, hold soil and shelter young fish and shrimp; they do not stop a storm
+ *   (https://www.floridamuseum.ufl.edu/southflorida/habitats/mangroves/importance-mangroves/).
+ * - Human food harms wild animals (https://www.nps.gov/articles/feeding-wildlife.htm); pet turtles must not be set free in nature, they can
+ *   spread diseases (https://www.nps.gov/articles/000/turtles-in-trouble.htm).
+ * - The numbers of p2, p3 and a2 are made up and the prompts say so ("giả sử").
  */
 (function (root) {
   'use strict';
   var KL = root.KL;
-  var INK = '#1e293b', MUTED = '#64748b', PAPER = '#f8fafc';
-  var BLUE = '#2563eb', GREEN = '#16a34a', ORANGE = '#ea580c', RED = '#dc2626';
+  var INK = '#1e293b', MUTED = '#475569', PAPER = '#f8fafc', LINE = '#334155';
+  var BLUE = '#1d4ed8', GREEN = '#15803d', RUST = '#b45309', RED = '#b91c1c';
 
   function q(vi, en) { return { vi: vi, en: en }; }
-  function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function r1(v) { return Math.round(v * 10) / 10; }
 
+  /* A label: Vietnamese 23, English 18 under it; the same text in both languages is written once. */
   function T(x, y, vi, en, o) {
     o = o || {};
-    var sz = o.size || 16;
-    var enSz = Math.max(15, Math.round(sz * 0.92));
-    var anc = o.anchor || 'middle';
-    var fill = o.fill || INK;
-    var w = o.weight || 700;
-    if (!en || en === vi) {
-      return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anc + '" font-size="' + sz + '" font-weight="' + w + '" fill="' + fill + '">' + esc(vi) + '</text>';
-    }
+    var at = '" text-anchor="' + (o.anchor || 'middle') + '" font-size="';
+    if (!en || en === vi) return '<text x="' + r1(x) + '" y="' + r1(y) + at + '23" font-weight="700" fill="' + (o.fill || INK) + '">' + esc(vi) + '</text>';
     return '<g class="bi-svg">' +
-      '<text class="vi" x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anc + '" font-size="' + sz + '" font-weight="' + w + '" fill="' + fill + '">' + esc(vi) + '</text>' +
-      '<text class="en" x="' + r1(x) + '" y="' + r1(y + Math.round(sz * 1.08)) + '" text-anchor="' + anc + '" font-size="' + enSz + '" font-weight="600" fill="' + MUTED + '">' + esc(en) + '</text>' +
-      '</g>';
+      '<text class="vi" x="' + r1(x) + '" y="' + r1(y) + at + '23" font-weight="700" fill="' + (o.fill || INK) + '">' + esc(vi) + '</text>' +
+      '<text class="en" x="' + r1(x) + '" y="' + r1(y + 25) + at + '18" font-weight="600" fill="' + MUTED + '">' + esc(en) + '</text></g>';
   }
-
-  function svgWrap(w, h, body) {
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="' + w + '" height="' + h + '" rx="14" fill="' + PAPER + '"/>' + body + '</svg>';
+  function svgWrap(h, body) {
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="14" fill="' + PAPER + '"/>' + body + '</svg>';
   }
-
-  /* 1. Hook figure: Desert vs Rainforest — both warm, why so different? */
-  function picHook() {
-    var s = T(180, 22, 'Cùng khí hậu nóng: sao số loài khác hẳn?', 'Both are warm: why does diversity differ?', { size: 15, weight: 800 });
-    s += '<rect x="14" y="60" width="154" height="112" rx="10" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="2.2"/>';
-    s += T(91, 90, 'Hoang mạc', 'Desert', { size: 15, fill: '#c2410c' });
-    s += T(91, 134, 'Khô hạn · ít loài', 'Dry · fewer species', { size: 15, fill: INK });
-    s += '<rect x="192" y="60" width="154" height="112" rx="10" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.2"/>';
-    s += T(269, 90, 'Rừng mưa nhiệt đới', 'Rainforest', { size: 15, fill: '#15803d' });
-    s += T(269, 134, 'Mưa nhiều · rất đa dạng', 'Wet · rich diversity', { size: 15, fill: INK });
-    return svgWrap(360, 190, s);
+  function dot(x, y, r, fill, stroke, w) { return '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(r) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (w || 1.5) + '"' : '') + '/>'; }
+  function oval(x, y, rx, ry, fill, stroke, w) { return '<ellipse cx="' + r1(x) + '" cy="' + r1(y) + '" rx="' + r1(rx) + '" ry="' + r1(ry) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (w || 2) + '"' : '') + '/>'; }
+  function box(x, y, w, h, fill, stroke, rx) { return '<rect x="' + r1(x) + '" y="' + r1(y) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + (rx || 0) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="2.5"' : '') + '/>'; }
+  function curve(d, stroke, w) { return '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function blob(d, fill, stroke, w) { return '<path d="' + d + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (w || 2.5) + '" stroke-linejoin="round"' : '') + '/>'; }
+  function arrow(x1, y1, x2, y2, col) {
+    var a = Math.atan2(y2 - y1, x2 - x1);
+    function p(t) { return r1(x2 - 12 * Math.cos(a + t)) + ' ' + r1(y2 - 12 * Math.sin(a + t)); }
+    return curve('M ' + x1 + ' ' + y1 + ' L ' + x2 + ' ' + y2 + ' M ' + p(0.6) + ' L ' + x2 + ' ' + y2 + ' L ' + p(-0.6), col || MUTED, 3.5);
   }
-
-  /* Why step 1: What is biodiversity & food web links */
-  function picFoodWeb() {
-    var s = T(180, 22, 'Các loài gắn bó chặt chẽ trong tự nhiên', 'Species depend closely on one another', { size: 15, weight: 800 });
-    var cols = [
-      { x: 14,  t: q('Thực vật', 'Plants'),    d: q('Tạo thức ăn', 'Make food'),       c: GREEN },
-      { x: 128, t: q('Động vật', 'Animals'),   d: q('Ăn cỏ · ăn thịt', 'Eat & balance'), c: ORANGE },
-      { x: 242, t: q('Nấm · VK', 'Decomposers'), d: q('Phân huỷ rác', 'Recycle matter'), c: BLUE }
-    ];
-    cols.forEach(function (c) {
-      s += '<rect x="' + c.x + '" y="62" width="104" height="106" rx="10" fill="#ffffff" stroke="' + c.c + '" stroke-width="2.2"/>';
-      s += T(c.x + 52, 92, c.t.vi, c.t.en, { size: 15, fill: c.c });
-      s += T(c.x + 52, 134, c.d.vi, c.d.en, { size: 15, fill: INK });
-    });
-    return svgWrap(360, 186, s);
+  function at(x, y, k) { return function (a, b) { return r1(x + a * k) + ' ' + r1(y + b * k); }; }
+  function seg(x1, y1, x2, y2, col, w) { return curve('M ' + r1(x1) + ' ' + r1(y1) + ' L ' + r1(x2) + ' ' + r1(y2), col || LINE, w || 3); }
+  function floor(y) { return seg(14, y, 386, y, '#94a3b8', 3); }
+  /* Bottom middle at x, y. */
+  function flame(x, y, k) {
+    var p = at(x, y, k);
+    return blob('M ' + p(-14, 0) + ' Q ' + p(-22, -18) + ' ' + p(-4, -42) + ' Q ' + p(0, -26) + ' ' + p(8, -32) + ' Q ' + p(22, -14) + ' ' + p(14, 0) + ' Z', '#fb923c', '#c2410c', 2) + blob('M ' + p(-7, 0) + ' Q ' + p(-9, -10) + ' ' + p(0, -20) + ' Q ' + p(10, -10) + ' ' + p(7, 0) + ' Z', '#fde047');
   }
-
-  /* Why step 2: Causes & Consequences of biodiversity loss */
-  function picLoss() {
-    var s = T(180, 22, 'Nguyên nhân và hậu quả suy giảm', 'Causes and effects of biodiversity loss', { size: 15, weight: 800 });
-    s += '<rect x="14" y="60" width="154" height="112" rx="10" fill="#fee2e2" stroke="' + RED + '" stroke-width="2.2"/>';
-    s += T(91, 90, 'Nguyên nhân', 'Causes', { size: 15, fill: RED });
-    s += T(91, 134, 'Phá rừng · săn bắt', 'Logging · poaching', { size: 15, fill: INK });
-    s += '<rect x="192" y="60" width="154" height="112" rx="10" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.2"/>';
-    s += T(269, 90, 'Hậu quả', 'Effects', { size: 15, fill: '#c2410c' });
-    s += T(269, 134, 'Thiếu ăn · thiên tai', 'Scarcity · disasters', { size: 15, fill: INK });
-    return svgWrap(360, 190, s);
+  function windLines(x, y, w, n) { var s = ''; for (var i = 0; i < n; i++) s += curve('M ' + r1(x + (i % 2) * 6) + ' ' + r1(y + i * 14) + ' q ' + r1(w * 0.25) + ' -8 ' + r1(w * 0.5) + ' 0 q ' + r1(w * 0.25) + ' 8 ' + r1(w * 0.5) + ' 0', '#38bdf8', 3); return s; }
+  /* Foot of the trunk at x, y. */
+  function tree(x, y, k, fruit) {
+    return box(x - 6 * k, y - 44 * k, 12 * k, 44 * k, '#92400e', LINE, 2) + dot(x - 20 * k, y - 58 * k, 22 * k, '#4ade80', GREEN, 2) + dot(x + 20 * k, y - 58 * k, 22 * k, '#4ade80', GREEN, 2) + dot(x, y - 74 * k, 25 * k, '#4ade80', GREEN, 2) + (fruit ? dot(x - 22 * k, y - 56 * k, 5 * k, RED) + dot(x + 6 * k, y - 80 * k, 5 * k, RED) + dot(x + 24 * k, y - 54 * k, 5 * k, RED) : '');
   }
-
-  /* Why step 3: 3 Conservation measures (SGK Fig 38.9) */
-  function picProtect() {
-    var s = T(180, 22, 'Ba biện pháp bảo vệ đa dạng sinh học', 'Three biodiversity protection measures', { size: 15, weight: 800 });
-    var cols = [
-      { x: 14,  t: q('Trồng rừng', 'Plant trees'), d: q('Phủ xanh đất', 'Restore cover'),  c: GREEN },
-      { x: 128, t: q('Khu bảo tồn', 'Parks'),      d: q('Vườn quốc gia', 'National parks'), c: BLUE },
-      { x: 242, t: q('Cấm săn bắt', 'Ban trade'),  d: q('Bảo vệ loài quý', 'Protect rare'), c: RED }
-    ];
-    cols.forEach(function (c) {
-      s += '<rect x="' + c.x + '" y="62" width="104" height="106" rx="10" fill="#ffffff" stroke="' + c.c + '" stroke-width="2.2"/>';
-      s += T(c.x + 52, 92, c.t.vi, c.t.en, { size: 15, fill: c.c });
-      s += T(c.x + 52, 134, c.d.vi, c.d.en, { size: 15, fill: INK });
-    });
-    return svgWrap(360, 186, s);
+  function rays(x, y, a, b, n, col) { var d = ''; for (var i = 0; i < n; i++) { var t = i * 2 * Math.PI / n; d += 'M ' + r1(x + a * Math.cos(t)) + ' ' + r1(y + a * Math.sin(t)) + ' L ' + r1(x + b * Math.cos(t)) + ' ' + r1(y + b * Math.sin(t)) + ' '; } return curve(d, col || '#f59e0b', 3); }
+  function sun(x, y, r) { return rays(x, y, r * 1.3, r * 1.75, 8) + dot(x, y, r, '#fde047', '#d97706', 2); }
+  function card(x, y, w, h, cls) { return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>'; }
+  function leafAt(x, y, k, turn, col) { return '<g transform="translate(' + r1(x) + ' ' + r1(y) + ') rotate(' + (turn || 0) + ') scale(' + k + ')">' + blob('M 0 0 Q 12 -14 32 0 Q 12 14 0 0 Z', col || '#4ade80', GREEN, 2) + curve('M 0 0 L 24 0', GREEN, 1.5) + '</g>'; }
+  function pine(x, y, k) { var p = at(x, y, k); return box(x - 3 * k, y - 12 * k, 6 * k, 12 * k, '#92400e') + blob('M ' + p(0, -58) + ' L ' + p(17, -30) + ' L ' + p(9, -30) + ' L ' + p(21, -10) + ' L ' + p(-21, -10) + ' L ' + p(-9, -30) + ' L ' + p(-17, -30) + ' Z', '#15803d', '#14532d', 1.5); }
+  function daisy(x, y, k, col) { var s = seg(x, y, x, y - 26 * k, GREEN, 3 * k) + leafAt(x, y - 8 * k, 0.4 * k, -25), i; for (i = 0; i < 6; i++) s += dot(x + 8 * k * Math.cos(i * Math.PI / 3), y - 32 * k + 8 * k * Math.sin(i * Math.PI / 3), 5 * k, col || '#ffffff', '#64748b', 1); return s + dot(x, y - 32 * k, 5 * k, '#facc15', '#a16207', 1); }
+  function mushroom(x, y, k) { var p = at(x, y, k); return blob('M ' + p(-5, 0) + ' L ' + p(-4, -16) + ' L ' + p(4, -16) + ' L ' + p(5, 0) + ' Z', '#fef3c7', LINE, 1.5) + blob('M ' + p(-17, -14) + ' Q ' + p(0, -42) + ' ' + p(17, -14) + ' Z', '#b45309', '#78350f', 1.5); }
+  function fern(x, y, k) { var d = 'M ' + r1(x) + ' ' + r1(y) + ' L ' + r1(x) + ' ' + r1(y - 40 * k), i, w; for (i = 1; i < 6; i++) { w = (18 - i * 2.4) * k; d += ' M ' + r1(x - w) + ' ' + r1(y - (i * 7 + 5) * k) + ' L ' + r1(x) + ' ' + r1(y - i * 7 * k) + ' L ' + r1(x + w) + ' ' + r1(y - (i * 7 + 5) * k); } return curve(d, '#0f766e', 3 * k); }
+  function butterfly(x, y, k) { return oval(x - 9 * k, y - 6 * k, 9 * k, 8 * k, '#f472b6', '#9d174d', 1.5) + oval(x + 9 * k, y - 6 * k, 9 * k, 8 * k, '#f472b6', '#9d174d', 1.5) + oval(x - 7 * k, y + 7 * k, 6 * k, 6 * k, '#fbcfe8', '#9d174d', 1.5) + oval(x + 7 * k, y + 7 * k, 6 * k, 6 * k, '#fbcfe8', '#9d174d', 1.5) + seg(x, y - 12 * k, x, y + 12 * k, INK, 3 * k); }
+  /* A bird facing right, body middle at x, y. */
+  function bird(x, y, k, col) { var p = at(x, y, k); return seg(x - 2 * k, y + 10 * k, x - 2 * k, y + 19 * k, '#b45309', 2) + seg(x + 5 * k, y + 10 * k, x + 5 * k, y + 19 * k, '#b45309', 2) + blob('M ' + p(-16, 0) + ' L ' + p(-34, 5) + ' L ' + p(-31, -5) + ' Z', col || '#60a5fa', LINE, 1.5) + oval(x, y, 18 * k, 11 * k, col || '#60a5fa', LINE, 1.5) + dot(x + 16 * k, y - 10 * k, 8 * k, col || '#60a5fa', LINE, 1.5) + blob('M ' + p(23, -13) + ' L ' + p(32, -9) + ' L ' + p(23, -6) + ' Z', '#f59e0b', LINE, 1) + dot(x + 18 * k, y - 12 * k, 1.7 * k, INK) + curve('M ' + p(-10, -3) + ' Q ' + p(0, 9) + ' ' + p(9, 0), LINE, 1.5); }
+  function snail(x, y, k) { var p = at(x, y, k); return blob('M ' + p(-22, 0) + ' Q ' + p(0, -9) + ' ' + p(14, -6) + ' Q ' + p(16, -20) + ' ' + p(23, -18) + ' Q ' + p(28, -6) + ' ' + p(20, 0) + ' Z', '#fcd9a0', LINE, 1.5) + dot(x - 3 * k, y - 13 * k, 12 * k, '#b45309', '#78350f', 1.5) + curve('M ' + p(-3, -13) + ' q ' + r1(5 * k) + ' -6 ' + r1(6 * k) + ' 1 q 0 ' + r1(8 * k) + ' ' + r1(-9 * k) + ' ' + r1(6 * k), '#fde68a', 1.8) + curve('M ' + p(20, -18) + ' L ' + p(18, -26) + ' M ' + p(24, -17) + ' L ' + p(28, -25), LINE, 1.5); }
+  function fish(x, y, k, col) { return blob('M ' + r1(x - 16 * k) + ' ' + r1(y) + ' L ' + r1(x - 32 * k) + ' ' + r1(y - 11 * k) + ' V ' + r1(y + 11 * k) + ' Z', col || '#fb923c', LINE, 1.5) + oval(x, y, 21 * k, 11 * k, col || '#fb923c', LINE, 1.5) + dot(x + 12 * k, y - 3 * k, 2 * k, INK); }
+  function lotus(x, y, k) { var p = at(x, y, k); return seg(x, y, x, y + (k > 0.9 ? 116 : 40) * k, GREEN, 3) + oval(x - 18 * k, y + 8 * k, 18 * k, 5 * k, '#4ade80', GREEN, 1.5) + blob('M ' + p(-16, -12) + ' Q ' + p(-14, 4) + ' ' + p(0, 4) + ' Q ' + p(14, 4) + ' ' + p(16, -12) + ' Q ' + p(8, -10) + ' ' + p(6, -4) + ' Q ' + p(6, -16) + ' ' + p(0, -22) + ' Q ' + p(-6, -16) + ' ' + p(-6, -4) + ' Q ' + p(-8, -10) + ' ' + p(-16, -12) + ' Z', '#f9a8d4', '#9d174d', 1.5); }
+  function bee(x, y, k) { return oval(x - 5 * k, y - 13 * k, 7 * k, 11 * k, '#e0f2fe', '#64748b', 1.5) + oval(x + 6 * k, y - 13 * k, 7 * k, 11 * k, '#e0f2fe', '#64748b', 1.5) + oval(x, y, 17 * k, 10 * k, '#facc15', INK, 1.5) + seg(x - 5 * k, y - 8 * k, x - 5 * k, y + 8 * k, INK, 4 * k) + seg(x + 4 * k, y - 8 * k, x + 4 * k, y + 8 * k, INK, 4 * k) + dot(x + 16 * k, y, 6 * k, INK) + curve('M ' + r1(x + 19 * k) + ' ' + r1(y - 5 * k) + ' L ' + r1(x + 25 * k) + ' ' + r1(y - 13 * k), INK, 1.5); }
+  function grub(x, y, k) { var s = '', i; for (i = 0; i < 5; i++) s += seg(x + (i * 13 - 30) * k, y + 6 * k, x + (i * 13 - 30) * k, y + 14 * k, '#3f6212', 2.5) + dot(x + (i * 13 - 30) * k, y - (i % 2) * 4 * k, 10 * k, '#a3e635', '#3f6212', 1.5); return s + dot(x + 34 * k, y - 4 * k, 10 * k, '#facc15', '#3f6212', 1.5) + dot(x + 37 * k, y - 6 * k, 2 * k, INK); }
+  function cactus(x, y, k) { var p = at(x, y, k); return curve('M ' + p(0, 0) + ' L ' + p(0, -56) + ' M ' + p(0, -20) + ' Q ' + p(-18, -20) + ' ' + p(-18, -40) + ' M ' + p(0, -14) + ' Q ' + p(18, -14) + ' ' + p(18, -34), '#15803d', 10 * k); }
+  function lizard(x, y, k) { var p = at(x, y, k); return curve('M ' + p(-16, 0) + ' Q ' + p(-34, 10) + ' ' + p(-46, 0), '#a16207', 4 * k) + curve('M ' + p(-10, 2) + ' L ' + p(-16, 12) + ' M ' + p(10, 2) + ' L ' + p(16, 12), '#a16207', 3.5 * k) + oval(x, y, 18 * k, 6 * k, '#d6a54a', '#78350f', 1.5) + oval(x + 23 * k, y - 3 * k, 9 * k, 6 * k, '#d6a54a', '#78350f', 1.5) + dot(x + 26 * k, y - 5 * k, 1.6 * k, INK); }
+  function stump(x, y, k) { return blob('M ' + r1(x - 14 * k) + ' ' + r1(y - 20 * k) + ' L ' + r1(x - 19 * k) + ' ' + r1(y) + ' H ' + r1(x + 19 * k) + ' L ' + r1(x + 14 * k) + ' ' + r1(y - 20 * k) + ' Z', '#92400e', '#78350f', 1.5) + oval(x, y - 20 * k, 14 * k, 5 * k, '#fcd9a0', '#78350f', 1.5) + oval(x, y - 20 * k, 7 * k, 2.4 * k, 'none', '#b45309', 1.2); }
+  function rain(x, y, n, k) { var d = '', i; for (i = 0; i < n; i++) d += 'M ' + r1(x + i * 20 * k) + ' ' + r1(y + (i % 2) * 10 * k) + ' l ' + r1(-4 * k) + ' ' + r1(12 * k) + ' '; return curve(d, '#0284c7', 2.5); }
+  function cloud(x, y, k) { return dot(x - 18 * k, y, 12 * k, '#cbd5e1') + dot(x, y - 7 * k, 16 * k, '#cbd5e1') + dot(x + 19 * k, y, 12 * k, '#cbd5e1') + box(x - 20 * k, y - 2 * k, 40 * k, 14 * k, '#cbd5e1', null, 6); }
+  /* A sitting leaf monkey: dark body, pale trousers, long tail; the seat is at x, y. */
+  function langur(x, y, k) { var p = at(x, y, k); return curve('M ' + p(10, -4) + ' Q ' + p(28, 14) + ' ' + p(18, 42), '#1f2937', 5 * k) + oval(x, y - 20 * k, 14 * k, 20 * k, '#1f2937', INK, 1.5) + oval(x - 4 * k, y - 4 * k, 13 * k, 7 * k, '#f8fafc', INK, 1.5) + curve('M ' + p(-8, -28) + ' Q ' + p(-24, -24) + ' ' + p(-24, -36), '#1f2937', 5 * k) + dot(x - 2 * k, y - 46 * k, 11 * k, '#1f2937', INK, 1.5) + oval(x - 4 * k, y - 44 * k, 7 * k, 6 * k, '#cbd5e1') + dot(x - 7 * k, y - 46 * k, 1.6 * k, INK) + dot(x - 1 * k, y - 46 * k, 1.6 * k, INK) + blob('M ' + p(-6, -56) + ' L ' + p(-1, -66) + ' L ' + p(4, -56) + ' Z', '#1f2937'); }
+  function turtle(x, y, k) { var p = at(x, y, k); return oval(x + 24 * k, y - 4 * k, 8 * k, 6 * k, '#84cc16', '#3f6212', 1.5) + dot(x + 27 * k, y - 6 * k, 1.6 * k, INK) + oval(x - 11 * k, y + 5 * k, 6 * k, 5 * k, '#84cc16', '#3f6212', 1.5) + oval(x + 12 * k, y + 5 * k, 6 * k, 5 * k, '#84cc16', '#3f6212', 1.5) + blob('M ' + p(-21, 3) + ' Q ' + p(-18, -22) + ' ' + p(0, -22) + ' Q ' + p(18, -22) + ' ' + p(21, 3) + ' Z', '#4d7c0f', '#365314', 2) + curve('M ' + p(-7, -20) + ' L ' + p(-9, 2) + ' M ' + p(7, -20) + ' L ' + p(9, 2) + ' M ' + p(-17, -9) + ' H ' + r1(x + 17 * k), '#bef264', 1.6); }
+  function mangrove(x, y, k) { var p = at(x, y, k); return curve('M ' + p(0, -30) + ' Q ' + p(-14, -22) + ' ' + p(-18, 0) + ' M ' + p(0, -26) + ' Q ' + p(-7, -16) + ' ' + p(-8, 0) + ' M ' + p(0, -30) + ' Q ' + p(14, -22) + ' ' + p(18, 0) + ' M ' + p(0, -26) + ' Q ' + p(7, -16) + ' ' + p(8, 0) + ' M ' + p(0, 0) + ' L ' + p(0, -46), '#78350f', 3.5 * k) + oval(x, y - 58 * k, 22 * k, 16 * k, '#22c55e', GREEN, 2); }
+  function wave(x, y, w, h, n) { var d = 'M ' + r1(x) + ' ' + r1(y), i, s = w / n; for (i = 0; i < n; i++) d += ' q ' + r1(s / 4) + ' ' + r1(-h) + ' ' + r1(s / 2) + ' 0 q ' + r1(s / 4) + ' ' + r1(h) + ' ' + r1(s / 2) + ' 0'; return d; }
+  function person(x, y, k, col) { return dot(x, y - 50 * k, 9 * k, '#fcd9b6', LINE, 1.5) + box(x - 9 * k, y - 41 * k, 18 * k, 22 * k, col || '#60a5fa', LINE, 4) + seg(x - 5 * k, y - 18 * k, x - 5 * k, y, LINE, 5 * k) + seg(x + 5 * k, y - 18 * k, x + 5 * k, y, LINE, 5 * k); }
+  function palm(x, y, k) { var p = at(x, y, k); return curve('M ' + p(0, 0) + ' Q ' + p(4, -30) + ' ' + p(0, -56), '#92400e', 5 * k) + leafAt(x, y - 56 * k, 0.9 * k, -20, '#16a34a') + leafAt(x, y - 56 * k, 0.9 * k, 25, '#16a34a') + leafAt(x, y - 56 * k, 0.9 * k, 200, '#16a34a') + leafAt(x, y - 56 * k, 0.9 * k, 155, '#16a34a') + leafAt(x, y - 56 * k, 0.8 * k, -90, '#16a34a'); }
+  function panel(x, y, w, h, fill) { return box(x, y, w, h, fill, '#94a3b8', 10); }
+  function sahara(x, y) { return panel(x, y, 188, 124, '#fef9c3') + blob('M ' + (x + 2) + ' ' + (y + 96) + ' Q ' + (x + 50) + ' ' + (y + 58) + ' ' + (x + 104) + ' ' + (y + 90) + ' Q ' + (x + 146) + ' ' + (y + 70) + ' ' + (x + 186) + ' ' + (y + 92) + ' V ' + (y + 114) + ' Q ' + (x + 186) + ' ' + (y + 122) + ' ' + (x + 178) + ' ' + (y + 122) + ' H ' + (x + 10) + ' Q ' + (x + 2) + ' ' + (y + 122) + ' ' + (x + 2) + ' ' + (y + 114) + ' Z', '#fbbf24', '#d97706', 2) + sun(x + 150, y + 30, 13); }
+  function jungle(x, y) {
+    return panel(x, y, 188, 124, '#dcfce7') + cloud(x + 60, y + 22, 0.9) + cloud(x + 136, y + 20, 0.8) + rain(x + 34, y + 36, 7, 1) + tree(x + 44, y + 116, 0.74) + tree(x + 146, y + 116, 0.8, true) + palm(x + 96, y + 116, 1) + fern(x + 72, y + 116, 0.7) + fern(x + 118, y + 116, 0.7) + daisy(x + 18, y + 117, 0.6, '#f9a8d4') + daisy(x + 174, y + 117, 0.6, '#fde047');
   }
+  function picHook() { return svgWrap(204, sahara(8, 8) + jungle(204, 8) + T(102, 160, 'Hoang mạc', 'Desert') + T(298, 160, 'Rừng mưa', 'Rainforest')); }
 
-  /* Connect figure: Plants (b6-plants) + Animals (b6-animals) in one ecosystem */
-  function picConnectEco() {
-    var s = T(180, 22, 'Thực vật và Động vật (Bài 34, 36) tạo hệ sinh thái', 'Plants & Animals build ecosystems together', { size: 15, weight: 800 });
-    s += '<rect x="14" y="60" width="154" height="112" rx="10" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2"/>';
-    s += T(91, 90, 'Thực vật (Bài 34)', 'Plants', { size: 15, fill: '#15803d' });
-    s += T(91, 134, 'Tạo thức ăn · giữ đất', 'Food & soil cover', { size: 15, fill: INK });
-    s += '<rect x="192" y="60" width="154" height="112" rx="10" fill="#eff6ff" stroke="' + BLUE + '" stroke-width="2"/>';
-    s += T(269, 90, 'Động vật (Bài 36)', 'Animals', { size: 15, fill: '#1d4ed8' });
-    s += T(269, 134, 'Thụ phấn · cân bằng', 'Pollinate & balance', { size: 15, fill: INK });
-    return svgWrap(360, 190, s);
+  /* One living thing; the figure is counted by its tests through data-sp. */
+  function one(sp, x, y) {
+    var d = { pine: function () { return pine(x, y + 16, 0.58); }, daisy: function () { return daisy(x, y + 17, 0.86); }, butterfly: function () { return butterfly(x, y, 0.85); }, mushroom: function () { return mushroom(x, y + 14, 0.9); }, fern: function () { return fern(x, y + 17, 0.86); }, bird: function () { return bird(x - 1, y, 0.62); }, snail: function () { return snail(x, y + 12, 0.8); }, fish: function () { return fish(x, y, 0.85); }, lotus: function () { return lotus(x, y, 0.95); } }[sp];
+    return '<g class="ind" data-sp="' + sp + '">' + d() + '</g>';
   }
-
-  /* Summary overview map */
+  function zone(cls, x, y, cols, rows, list) {
+    var s = '<g class="' + cls + '">' + panel(x, y, 188, rows * 42 + 12, '#f7fee7');
+    list.forEach(function (sp, i) { s += one(sp, x + 94 + (i % cols - (cols - 1) / 2) * 176 / cols, y + 27 + Math.floor(i / cols) * 42); });
+    return s + '</g>';
+  }
+  function mix(a, n) { var o = []; for (var i = 0; i < n; i++) o.push(a[i % a.length]); return o; }
+  function picPond() {
+    var s = box(8, 40, 384, 128, '#bae6fd', '#0284c7', 14);
+    [[70, 44], [206, 44], [340, 44]].forEach(function (p) { s += one('lotus', p[0], p[1]); });
+    [[120, 88], [262, 82], [160, 124], [310, 122]].forEach(function (p) { s += one('fish', p[0], p[1]); });
+    [[60, 146], [236, 146]].forEach(function (p) { s += one('snail', p[0], p[1]); });
+    return svgWrap(178, s);
+  }
+  function picTwoZones() { return svgWrap(204, zone('z1', 8, 8, 4, 3, mix(['pine', 'daisy'], 12)) + zone('z2', 204, 8, 4, 3, ['pine', 'bird', 'mushroom', 'daisy', 'butterfly', 'fern', 'daisy', 'pine', 'mushroom', 'fern', 'bird', 'butterfly']) + T(102, 170, '2 loài', '2 species') + T(298, 170, '6 loài', '6 species')); }
+  function picCount() { return svgWrap(246, zone('zA', 8, 8, 4, 4, mix(['daisy', 'pine', 'pine', 'daisy'], 16)) + zone('zB', 204, 8, 4, 4, ['fern', 'snail', 'daisy', 'mushroom', 'butterfly', 'daisy', 'fern', 'snail', 'mushroom', 'butterfly']) + T(102, 212, 'Khu A', 'Area A') + T(298, 212, 'Khu B', 'Area B')); }
+  function picPlaces() {
+    var s = panel(8, 8, 124, 112, '#dcfce7') + tree(46, 112, 0.9) + pine(98, 112, 1.1);
+    s += panel(138, 8, 124, 112, '#bae6fd') + fish(186, 42, 1) + fish(222, 76, 0.8, '#facc15') + curve('M 160 116 V 86 M 160 100 L 150 88 M 160 98 L 170 88 M 240 116 V 96 M 240 106 L 232 98 M 240 104 L 249 94', '#e11d48', 5);
+    s += panel(268, 8, 124, 112, '#fef9c3') + box(270, 100, 120, 18, '#fbbf24', null, 6) + cactus(300, 104, 1) + lizard(354, 98, 0.8) + sun(362, 36, 9);
+    return svgWrap(182, s + T(68, 146, 'Rừng', 'Forest') + T(200, 146, 'Biển', 'Sea') + T(326, 146, 'Hoang mạc', 'Desert'));
+  }
+  function picBee() { return svgWrap(166, floor(154) + daisy(78, 153, 2.2, '#f9a8d4') + bee(118, 52, 1.1) + arrow(176, 84, 228, 84) + curve('M 310 20 Q 306 36 310 52', '#78350f', 5) + leafAt(312, 32, 1.2, -20) + dot(310, 88, 36, '#ef4444', '#991b1b', 2.5) + oval(298, 72, 6, 9, '#fecaca')); }
+  function litter(x, y, n, k) { var s = '', i; for (i = 0; i < n; i++) s += leafAt(x + (i * 37 % 90) * k, y - (i * 23 % 17), 0.7 * k, i * 50 % 180 - 90, ['#d97706', '#b45309', '#eab308'][i % 3]); return s; }
+  function picRot() { return svgWrap(150, box(8, 108, 384, 34, '#a16207', '#78350f', 6) + litter(24, 104, 7, 0.9) + arrow(128, 78, 164, 78) + mushroom(196, 108, 1.4) + mushroom(230, 108, 1) + arrow(262, 78, 298, 78) + seg(344, 108, 344, 56, GREEN, 5) + leafAt(344, 74, 1, -30) + leafAt(344, 86, 1, 210) + leafAt(344, 60, 1, -60)); }
+  function picNeed() {
+    var s = blob('M 24 72 Q 26 112 68 112 Q 110 112 112 72 Z', '#dbeafe', '#1d4ed8') + blob('M 28 72 Q 68 28 108 72 Z', '#ffffff', LINE, 2) + curve('M 50 62 l 5 -3 M 64 56 l 5 2 M 80 60 l 5 -2 M 60 66 l 5 1 M 74 66 l 5 -2 M 92 66 l 4 1', '#94a3b8', 2);
+    s += box(150, 62, 100, 12, '#d97706', '#78350f', 3) + box(158, 74, 10, 38, '#b45309') + box(232, 74, 10, 38, '#b45309');
+    s += box(302, 52, 54, 60, '#bbf7d0', GREEN, 8) + box(310, 38, 38, 14, '#f8fafc', LINE, 3) + leafAt(314, 84, 0.95, -20);
+    return svgWrap(174, s + T(68, 138, 'Cơm', 'Rice') + T(200, 138, 'Đồ gỗ', 'Wood') + T(329, 138, 'Thuốc', 'Medicine'));
+  }
+  function picSlope() { return svgWrap(166, blob('M 8 158 L 8 60 Q 130 70 268 146 L 392 146 L 392 158 Z', '#a16207', '#78350f', 2) + tree(48, 64, 0.62) + tree(116, 80, 0.62) + tree(184, 106, 0.6) + pine(82, 72, 0.8) + pine(152, 94, 0.8) + pine(222, 124, 0.7) + cloud(300, 26, 1.1) + rain(270, 48, 5, 1.1) + box(276, 132, 114, 14, '#38bdf8', '#0284c7', 4)); }
+  function picHarm() {
+    var s = stump(48, 112, 1.2) + stump(100, 112, 0.9) + blob('M 34 44 L 104 58 L 102 68 L 32 54 Z', '#cbd5e1', LINE, 2) + dot(110, 64, 9, '#ef4444', LINE, 2);
+    s += curve('M 158 108 Q 200 60 242 108', '#64748b', 5) + curve('M 158 108 l 8 -16 l 8 6 l 8 -16 l 9 6 l 9 -14 l 9 14 l 9 -6 l 8 16 l 8 -6 l 8 16', '#64748b', 3) + seg(150, 112, 250, 112, LINE, 5);
+    s += box(284, 40, 60, 26, '#94a3b8', LINE, 4) + blob('M 344 44 Q 366 48 366 84 L 354 84 Q 354 62 344 62 Z', '#78350f') + box(282, 88, 108, 26, '#92400e', '#78350f', 6);
+    return svgWrap(176, s + T(68, 140, 'Chặt phá', 'Logging') + T(200, 140, 'Săn bắt', 'Hunting') + T(332, 140, 'Ô nhiễm', 'Pollution'));
+  }
+  function picDry() { return svgWrap(158, floor(142) + curve('M 62 142 V 64 M 62 96 L 38 72 M 62 84 L 88 60', '#57534e', 8) + flame(62, 142, 1.3) + flame(104, 142, 1) + pine(142, 142, 1.2) + flame(142, 142, 0.8) + sun(326, 38, 18) + box(212, 104, 176, 46, '#d6a54a', '#78350f', 4) + curve('M 236 106 l 8 16 l -10 12 l 6 14 M 244 122 l 24 6 l 12 -20 M 268 128 l 4 20 M 268 128 l 30 8 l 10 -30 M 298 136 l 4 12 M 298 136 l 34 -6 l 8 -24 M 332 130 l 8 18 M 332 130 l 28 6 l 26 -8 M 360 136 l -6 12', '#78350f', 2.5) + curve('M 256 104 q 4 -22 -10 -36 M 254 84 l 14 -10', '#a8a29e', 4)); }
+  function noSign(x, y, r, inner) { return dot(x, y, r, '#ffffff') + inner + dot(x, y, r, 'none', RED, 6) + seg(x - r * 0.7, y - r * 0.7, x + r * 0.7, y + r * 0.7, RED, 6); }
+  function axe(x, y, k) { var p = at(x, y, k); return curve('M ' + p(-14, 18) + ' L ' + p(8, -14), '#b45309', 5 * k) + blob('M ' + p(2, -18) + ' L ' + p(20, -12) + ' L ' + p(22, 4) + ' L ' + p(8, -4) + ' Z', '#94a3b8', LINE, 1.5); }
+  function sling(x, y, k) { var p = at(x, y, k); return curve('M ' + p(0, 20) + ' V ' + r1(y) + ' M ' + p(0, 0) + ' L ' + p(-12, -16) + ' M ' + p(0, 0) + ' L ' + p(12, -16), '#92400e', 5 * k) + curve('M ' + p(-12, -16) + ' Q ' + p(0, 4) + ' ' + p(12, -16), '#475569', 2); }
+  function picPark() { return svgWrap(166, floor(154) + '<g data-protect="park">' + tree(46, 154, 1) + tree(112, 154, 1.2, true) + pine(158, 154, 1.4) + '</g>' + seg(252, 100, 252, 154, '#92400e', 7) + seg(340, 100, 340, 154, '#92400e', 7) + noSign(252, 62, 38, axe(252, 62, 1)) + noSign(340, 62, 38, sling(340, 62, 1.1))); }
+  function picReplant() {
+    var s = floor(130) + '<g data-protect="forest">' + person(40, 130, 0.9) + seg(62, 130, 62, 104, '#92400e', 4) + pine(98, 130, 0.7) + daisy(128, 130, 0.8) + tree(160, 130, 0.6) + '</g>';
+    s += '<g data-protect="ban">' + noSign(310, 72, 48, turtle(306, 78, 1.1)) + '</g>';
+    return svgWrap(192, s + T(108, 158, 'Trồng rừng', 'Replant') + T(300, 158, 'Không mua bán', 'No trade'));
+  }
   function picMap() {
-    var rows = [
-      { t: q('Khái niệm', 'Meaning'),  n: q('rõ nhất ở số loài & nơi sống', 'seen in species & habitats'),        c: BLUE },
-      { t: q('Vai trò', 'Roles'),      n: q('ổn định sự sống · tài nguyên · giảm thiên tai', 'stability · food · safety'), c: GREEN },
-      { t: q('Bảo vệ', 'Protect'),     n: q('trồng rừng · khu bảo tồn · cấm săn bắt', 'reforest · parks · ban poaching'), c: ORANGE }
-    ];
-    var s = T(180, 24, 'Sơ đồ Đa dạng sinh học', 'Biodiversity overview map', { size: 16, weight: 800 });
-    rows.forEach(function (r, i) {
-      var y = 62 + i * 60;
-      s += '<rect x="14" y="' + y + '" width="332" height="50" rx="10" fill="#ffffff" stroke="' + r.c + '" stroke-width="2.5"/>';
-      s += T(74, y + 21, r.t.vi, r.t.en, { size: 15, fill: r.c });
-      s += T(238, y + 21, r.n.vi, r.n.en, { size: 15, fill: INK });
-    });
-    return svgWrap(360, 252, s);
+    var s = one('pine', 36, 40) + one('bird', 74, 42) + one('snail', 114, 42) + bee(44, 114, 0.9) + dot(100, 112, 16, '#ef4444', '#991b1b', 2) + arrow(66, 114, 80, 114) + '<g transform="translate(20 152) scale(0.7)">' + tree(26, 78, 0.9) + pine(80, 78, 1.2) + '</g>';
+    return svgWrap(232, s + T(156, 42, 'Nhiều loài', 'Many species', { anchor: 'start' }) + T(156, 112, 'Loài cần nhau', 'They need others', { anchor: 'start' }) + T(156, 184, 'Giữ nơi sống', 'Keep habitats', { anchor: 'start' }));
   }
+  /* Question figures */
+  function picNoRot() {
+    var s = panel(8, 8, 188, 128, '#f7fee7') + panel(204, 8, 188, 128, '#f7fee7') + box(10, 108, 184, 26, '#a16207', null, 6) + box(206, 108, 184, 26, '#a16207', null, 6);
+    s += tree(54, 108, 0.95) + litter(84, 104, 4, 0.8) + mushroom(156, 108, 1) + mushroom(180, 108, 0.7) + tree(250, 108, 0.95) + litter(280, 104, 4, 0.8);
+    return svgWrap(200, s + T(346, 74, '?') + T(102, 164, 'Có nấm', 'With fungi') + T(298, 164, 'Không có nấm', 'No fungi'));
+  }
+  function picBush() { return svgWrap(150, leafAt(24, 92, 1.7, -50) + leafAt(38, 98, 1.9, -20) + leafAt(26, 98, 1.6, -85) + seg(28, 132, 28, 92, '#92400e', 6) + arrow(112, 84, 144, 84) + grub(196, 90, 0.95) + arrow(246, 84, 278, 84) + bird(330, 82, 1.35)); }
+  var REGIONS = [[2100, 26, 50, 900], [60, 27, 80, 40], [1800, 29, 45, 850]];
+  function picTable() {
+    var s = '', rows = [['Mưa (mm)', 'Rain (mm)'], ['Nhiệt độ (°C)', 'Mean temp. (°C)'], ['Rộng (km²)', 'Area (km²)'], ['Số loài cây', 'Plant species']];
+    ['A', 'B', 'C'].forEach(function (n, i) { s += T(228 + i * 66, 30, n); });
+    rows.forEach(function (r, j) {
+      s += seg(10, 42 + j * 60, 390, 42 + j * 60, '#94a3b8', 2) + T(12, 68 + j * 60, r[0], r[1], { anchor: 'start' });
+      REGIONS.forEach(function (v, i) { s += T(228 + i * 66, 80 + j * 60, String(v[j])); });
+    });
+    return svgWrap(286, s);
+  }
+  function picLost() {
+    var s = '', i;
+    for (i = 0; i < 10; i++) { var x = 46 + (i % 5) * 77, y = 8 + Math.floor(i / 5) * 76, storm = i === 2 || i === 5 || i === 9; s += panel(x - 36, y, 72, 68, '#f7fee7') + '<g class="' + (storm ? 'storm' : 'cut') + '">' + (storm ? seg(x - 22, y + 58, x + 4, y + 44, '#92400e', 7) + oval(x + 14, y + 40, 16, 13, '#4ade80', GREEN) + windLines(x - 26, y + 14, 34, 2) : stump(x - 12, y + 58, 0.8) + stump(x + 17, y + 58, 0.6) + axe(x + 6, y + 24, 0.7)) + '</g>'; }
+    s += seg(40, 196, 56, 186, '#92400e', 6) + oval(64, 181, 13, 10, '#4ade80', GREEN) + T(88, 184, 'Do bão', 'Storm', { anchor: 'start' }) + stump(238, 194, 0.9) + T(262, 184, 'Do người', 'People', { anchor: 'start' });
+    return svgWrap(220, s);
+  }
+  function picPollen() { return svgWrap(170, floor(158) + daisy(56, 158, 2, '#fbcfe8') + bee(100, 66, 1) + arrow(130, 98, 164, 98) + tree(216, 158, 1.2, true) + arrow(268, 98, 302, 98) + bird(342, 128, 1.1, '#4ade80') + dot(378, 100, 6, RED)); }
+  function picForests() {
+    var s = panel(8, 8, 188, 146, '#f0fdf4') + panel(204, 8, 188, 146, '#f0fdf4'), i;
+    s += tree(58, 146, 1.1, true) + pine(100, 146, 1.6) + tree(140, 146, 0.75) + pine(172, 146, 0.8) + dot(58, 126, 4, INK) + fern(120, 148, 0.7) + mushroom(80, 148, 0.7) + daisy(24, 148, 0.8, '#f9a8d4') + bird(150, 30, 0.6) + butterfly(112, 34, 0.6);
+    for (i = 0; i < 4; i++) s += pine(231 + i * 45, 146, 1.05);
+    return svgWrap(216, s + T(102, 182, 'Rừng cũ', 'Old forest') + T(298, 182, 'Rừng mới', 'New forest'));
+  }
+  function picLangur() { return svgWrap(176, blob('M 8 168 L 8 34 L 60 22 L 92 58 L 118 168 Z', '#cbd5e1', LINE, 2) + curve('M 30 60 L 48 88 M 66 60 L 58 104', '#64748b', 2) + tree(210, 168, 1.6) + curve('M 214 104 Q 262 96 330 102', '#92400e', 8) + langur(290, 98, 1.05) + leafAt(262, 60, 0.8, 160) + leafAt(330, 100, 1, -30) + leafAt(334, 104, 1, 20) + pine(362, 168, 1.1)); }
+  function four(fs) { var s = ''; fs.forEach(function (f, i) { var x = i % 2 ? 204 : 8, y = i > 1 ? 122 : 8; s += card(x, y, 188, 106, 'way') + T(x + 20, y + 28, 'ABCD'.charAt(i)) + f(x + 94, y + 98); }); return svgWrap(236, s); }
+  function orchid(x, y, k) { var p = at(x, y, k); return curve('M ' + p(0, 0) + ' Q ' + p(2, -40) + ' ' + p(26, -56), GREEN, 3) + leafAt(x, y, 0.9 * k, -30) + leafAt(x, y, 0.9 * k, 210) + dot(x + 26 * k, y - 56 * k, 8 * k, '#c084fc', '#6b21a8', 1.5) + dot(x + 12 * k, y - 48 * k, 8 * k, '#c084fc', '#6b21a8', 1.5) + dot(x + 3 * k, y - 32 * k, 7 * k, '#c084fc', '#6b21a8', 1.5); }
+  function picVisit() {
+    return four([
+      function (x, y) { return person(x - 28, y, 1.1) + box(x - 24, y - 60, 16, 9, INK, null, 2) + blob('M ' + (x - 14) + ' ' + (y - 34) + ' l 18 0 l 4 26 q -13 6 -26 0 Z', '#475569', INK, 1.5) + bird(x + 56, y - 52, 0.7); },
+      function (x, y) { return langur(x + 30, y - 38, 0.78) + seg(x - 70, y - 44, x - 40, y - 48, '#60a5fa', 14) + seg(x - 38, y - 49, x - 22, y - 51, '#fcd9b6', 9) + dot(x - 12, y - 56, 9, '#d97706', '#78350f', 1.5) + dot(x - 15, y - 58, 1.6, '#78350f') + dot(x - 9, y - 54, 1.6, '#78350f'); },
+      function (x, y) { return blob('M ' + (x - 20) + ' ' + (y - 26) + ' h 40 l -6 26 h -28 Z', '#ea580c', '#7c2d12', 2) + orchid(x, y - 26, 0.95); },
+      function (x, y) { return box(x - 60, y - 22, 140, 20, '#7dd3fc', '#0284c7', 6) + turtle(x + 8, y - 42, 1.1) + arrow(x + 58, y - 52, x + 58, y - 28); }
+    ]);
+  }
+  /* Shore lost: 9 px = 1 m */
+  function coast(x, lost, trees) {
+    var edge = x + 104, now = edge + lost * 9, s = panel(x, 8, 188, 122, '#f0f9ff');
+    s += '<rect class="land" x="' + now + '" y="72" width="' + (x + 184 - now) + '" height="54" fill="#d6a54a" stroke="#78350f" stroke-width="2"/>';
+    s += blob(wave(x + 4, trees ? 90 : 84, now - x - 4, trees ? 8 : 22, trees ? 5 : 3) + ' V 126 H ' + (x + 4) + ' Z', '#7dd3fc', '#0284c7', 2);
+    if (trees) s += mangrove(x + 26, 118, 0.7) + mangrove(x + 60, 118, 0.7);
+    return s + '<path class="old" d="M ' + edge + ' 70 V 126" fill="none" stroke="' + RED + '" stroke-width="3" stroke-dasharray="6 5"/>' + T(x + 131, 35, 'mất ' + lost + ' m', 'lost ' + lost + ' m');
+  }
+  function picCoast() { return svgWrap(192, coast(8, 1, true) + coast(204, 6, false) + T(102, 158, 'Có rừng đước', 'Mangroves') + T(298, 158, 'Không có rừng', 'No trees')); }
+  function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
 
   KL.registerLesson({
     id: 'b6-biodiversity',
-    version: 1,
+    version: 2,
     minutes: 30,
-    summary: q(
-      'Hoang mạc và rừng mưa nhiệt đới đều nóng, sao rừng mưa lại có vô số loài sinh vật — và mất một loài có ảnh hưởng gì?',
-      'Deserts and tropical rainforests are both warm—why do rainforests teem with life, and what happens if one species vanishes?'
-    ),
+    summary: q('Hoang mạc và rừng mưa đều nóng, sao số loài lại khác nhau? Vì sao con người cần giữ gìn nhiều loài?',
+      'Deserts and rainforests are both hot, so why do their numbers of species differ? And why do people need many species?'),
 
     terms: [
-      { vi: 'đa dạng sinh học', en: 'biodiversity', note: q('sự phong phú của sinh vật, biểu thị rõ nét nhất ở số lượng loài sinh vật và môi trường sống', 'richness of living things, most clearly seen in the number of species and habitats') },
-      { vi: 'suy giảm đa dạng sinh học', en: 'biodiversity loss', note: q('giảm sút số lượng loài và môi trường sống do yếu tố tự nhiên và hoạt động của con người', 'decline in species and habitats caused by natural events and human activities') },
-      { vi: 'khu bảo tồn thiên nhiên', en: 'nature reserve', note: q('khu vực được bảo vệ (cùng vườn quốc gia) nhằm giữ gìn môi trường sống và các loài sinh vật', 'protected area (alongside national parks) safeguarding habitats and wildlife') },
-      { vi: 'rừng phòng hộ', en: 'protective forest', note: q('rừng giúp điều hoà khí hậu, giữ đất, hạn chế tác hại của thiên tai như lũ quét, sạt lở', 'forest that moderates climate, anchors soil, and reduces flood and landslide damage') }
+      { vi: 'đa dạng sinh học', en: 'biodiversity', note: q('sự phong phú của sinh vật, thấy rõ nhất ở số lượng loài', 'the richness of living things, seen most clearly in the number of species') },
+      { vi: 'suy giảm đa dạng sinh học', en: 'biodiversity loss', note: q('số loài ít đi, do thiên tai và do con người', 'there are fewer species, because of natural disasters and of people') },
+      { vi: 'khu bảo tồn thiên nhiên', en: 'nature reserve', note: q('nơi được bảo vệ, giống như vườn quốc gia, để các loài sống yên ổn', 'a protected place, like a national park, where species can live in peace') },
+      { vi: 'rừng phòng hộ', en: 'protective forest', note: q('rừng được giữ lại để giữ đất, giữ nước và làm giảm thiên tai', 'a forest kept to hold soil and water and to weaken natural disasters') }
     ],
 
     videos: [
@@ -147,28 +227,25 @@
 
     steps: {
       hook: {
-        scenario: q('Bạn Khoa xem phim về hoang mạc và nói: "Nơi nào trời nóng thì chắc chắn rất ít loài sinh vật sống được, còn nếu mất đi một vài loài nhỏ bé thì thiên nhiên cũng chẳng bị ảnh hưởng gì!"',
-          'Watching a desert documentary, Khoa says: "Any hot place must have very few species, and losing one small species won’t affect nature at all!"'),
-        figure: { svg: picHook(), alt: q('Hoang mạc khô hạn ít loài; rừng mưa nhiệt đới nóng ẩm mưa nhiều lại cực kì đa dạng loài.', 'Dry deserts have fewer species; warm wet rainforests have rich biodiversity.') },
-        text: q('Cả hoang mạc và rừng mưa nhiệt đới đều nóng — vì sao đa dạng loài ở hai nơi lại khác xa nhau?', 'Both deserts and tropical rainforests are warm—why is biodiversity so different between them?'),
-        prompt: q('Nhận xét nào đúng về đa dạng sinh học?', 'Which statement is true about biodiversity?'),
+        scenario: q('Khoa xem phim về hoang mạc rồi nói: “Nơi nào nóng thì cũng ít loài như nhau thôi.”', 'After a film about deserts Khoa says: “All hot places have equally few species.”'),
+        figure: { svg: picHook(), alt: q('Bên trái là hoang mạc cát dưới nắng. Bên phải là rừng mưa có mây, mưa và cây cối.', 'Left: a sandy desert in the sun. Right: a rainforest with clouds, rain and trees.') },
+        text: q('Hoang mạc và rừng mưa trong hình đều là nơi nóng.', 'The desert and the rainforest in the picture are both hot places.'),
+        prompt: q('Con đoán xem: nơi nào có nhiều loài cây hơn?', 'Make a guess: which place has more kinds of plants?'),
         options: [
-          { text: q('Mọi nơi nóng đều ít loài và mất một loài không làm thay đổi hệ sinh thái', 'All warm places have few species and losing one species changes nothing') },
-          { text: q('Rừng mưa nóng ẩm giàu nước rất đa dạng loài; các loài gắn bó nên mất một loài ảnh hưởng nhiều loài khác', 'Warm wet rainforests are richly diverse, and species depend on one another so losing one affects others') },
-          { text: q('Chỉ có động vật to lớn mới tạo nên đa dạng sinh học', 'Only large animals contribute to biodiversity') }
+          { text: q('Hai nơi có số loài gần bằng nhau', 'Both have about as many species') },
+          { text: q('Rừng mưa có nhiều loài hơn hẳn', 'The rainforest has far more species') },
+          { text: q('Hoang mạc có nhiều loài hơn hẳn', 'The desert has far more species') }
         ],
         answer: 1,
-        reveal: q('Nhiệt độ nóng không làm ít loài — chính sự thiếu nước ở hoang mạc mới giới hạn sinh vật, còn rừng mưa nóng ẩm lại cực kì phong phú! Mọi loài đều là mắt xích gắn bó nên mất một loài sẽ làm xáo trộn nhiều loài khác.',
-          'Heat alone does not limit life—scarcity of water in deserts does, whereas warm wet rainforests teem with species! Because species are linked, losing even one ripples through the ecosystem.')
+        reveal: q('Cùng nóng, nhưng số loài ở rừng mưa gấp nhiều lần hoang mạc. Vì sao? Con tự tìm trong phần khám phá.', 'Both are hot, yet the rainforest has many times more species. Why? Find out for yourself in the explore step.')
       },
 
       explore: {
-        intro: q('Chọn giữa Hoang mạc và Rừng mưa nhiệt đới để so sánh đặc điểm khí hậu, nguồn nước và mức độ đa dạng loài.',
-          'Switch between Desert and Tropical Rainforest to compare climate, water availability, and species diversity.'),
+        intro: q('Con so lượng mưa và nhiệt độ của hai nơi, rồi đoán nơi nào nhiều loài cây hơn và vì sao. Chỉ lần đoán đầu tiên được tính.', 'Compare the rain and the temperature of two places. Then guess which has more kinds of plants, and why. Only your first guess counts.'),
         widget: 'b6-biodiversity/compare-habitats',
         tasks: [
-          { id: 'compare-both', auto: true, text: q('Xem và so sánh cả hai môi trường: Hoang mạc và Rừng mưa nhiệt đới.', 'Inspect and compare both habitats: Desert and Tropical Rainforest.') },
-          { id: 'spot-water-role', auto: true, text: q('Nhận ra sự khác biệt về độ ẩm, lượng mưa làm thay đổi mức độ đa dạng loài.', 'Notice how rainfall and moisture shape species diversity.') }
+          { id: 'compare-both', auto: true, text: q('Đoán đúng ngay lần đầu cả hai câu hỏi của 2 cặp.', 'Get both questions right the first time for 2 pairs.') },
+          { id: 'spot-water-role', auto: true, text: q('Đoán đúng ngay lần đầu cả hai câu hỏi của đủ 4 cặp.', 'Get both questions right the first time for all 4 pairs.') }
         ]
       },
 
@@ -176,30 +253,19 @@
         blocks: [
           {
             type: 'chain',
-            title: q('Đa dạng sinh học, vai trò và bảo vệ thiên nhiên', 'Biodiversity, its roles, and nature protection'),
+            title: q('Đa dạng sinh học là gì?', 'What is biodiversity?'),
             items: [
-              {
-                svg: picFoodWeb(),
-                alt: q('Thực vật, động vật, nấm và vi khuẩn gắn bó qua mối quan hệ dinh dưỡng giúp ổn định sự sống.', 'Plants, animals, fungi, and bacteria depend on each other to keep life stable.'),
-                text: q('Đa dạng sinh học thể hiện rõ nhất ở số loài; các loài gắn bó giúp duy trì ổn định sự sống.', 'Biodiversity shows most clearly in species richness; interconnected species keep ecosystems stable.')
-              },
-              {
-                svg: picLoss(),
-                alt: q('Phá rừng, săn bắt và yếu tố tự nhiên làm suy giảm đa dạng sinh học, gây thiếu tài nguyên và thiên tai.', 'Deforestation, poaching, and natural events reduce biodiversity, causing scarcity and disasters.'),
-                text: q('Tự nhiên và con người (phá rừng, săn bắt) gây suy giảm đa dạng, dẫn đến thiếu lương thực, thiên tai.', 'Natural events and human actions (logging, poaching) reduce biodiversity, worsening scarcity and disasters.')
-              },
-              {
-                svg: picProtect(),
-                alt: q('Ba biện pháp chính: trồng rừng, lập vườn quốc gia/khu bảo tồn, nghiêm cấm săn bắt mua bán loài quý hiếm.', 'Three key steps: planting forests, creating national parks/reserves, banning illegal wildlife trade.'),
-                text: q('Bảo vệ đa dạng sinh học bằng trồng rừng, lập vườn quốc gia và cấm săn bắt, buôn bán loài quý hiếm.', 'Protect biodiversity by planting forests, creating reserves, and banning illegal wildlife trade.')
-              }
+              { svg: picPond(), alt: q('Một cái ao có 3 cây sen, 4 con cá và 2 con ốc.', 'A pond with 3 lotus plants, 4 fish and 2 snails.'),
+                text: q('Ao này có 9 sinh vật, nhưng chỉ có 3 loài: sen, cá và ốc.', 'This pond has 9 living things but only 3 species: lotus, fish and snail.') },
+              { svg: picTwoZones(), alt: q('Hai khu, mỗi khu có 12 sinh vật. Khu bên trái có 2 loài, khu bên phải có 6 loài.', 'Two areas with 12 living things each. The left one has 2 species, the right one 6.'),
+                text: q('Đa dạng sinh học thấy rõ nhất ở số loài, không phải ở tổng số sinh vật.', 'Biodiversity shows most clearly in the number of species, not in the total number of living things.') },
+              { svg: picPlaces(), alt: q('Rừng có cây, biển có cá và san hô, hoang mạc có xương rồng và thằn lằn.', 'A forest with trees, a sea with fish and coral, a desert with a cactus and a lizard.'),
+                text: q('Mỗi môi trường sống có những loài riêng của nó.', 'Each habitat has species of its own.') },
+              { svg: picBee(), alt: q('Con ong bay tới bông hoa, mũi tên chỉ sang một quả chín.', 'A bee visits a flower; an arrow points to a ripe fruit.'),
+                text: q('Các loài cần đến nhau: ong lấy mật và giúp hoa kết quả.', 'Species need each other: a bee takes nectar and helps the flower become a fruit.') },
+              { svg: picRot(), alt: q('Lá khô, rồi nấm mọc trên đất, rồi một cây non.', 'Dry leaves, then mushrooms on the soil, then a young plant.'),
+                text: q('Nấm và vi khuẩn phân huỷ lá rụng thành chất nuôi cây.', 'Fungi and bacteria break down fallen leaves into food for plants.') }
             ]
-          },
-          {
-            type: 'callout',
-            kind: 'myth',
-            text: q('Đừng nghĩ "mất một loài nhỏ thì chẳng sao"! Trong lưới thức ăn (Hình 38.3 SGK), các loài hỗ trợ và khống chế lẫn nhau; một loài suy giảm sẽ kéo theo nhiều loài khác bị thiếu ăn hoặc bùng phát mất cân bằng.',
-              'Never assume losing one species does not matter! In a food web, species support and regulate each other; losing one upsets many others.')
           },
           {
             type: 'check',
@@ -207,15 +273,38 @@
               id: 'b6bd-w1',
               type: 'mcq',
               kind: 'explain',
-              prompt: q('Theo SGK Bài 38, đa dạng sinh học biểu thị rõ nét nhất ở yếu tố nào?',
-                'According to Textbook Lesson 38, biodiversity is most clearly expressed in which feature?'),
+              figure: { svg: picCount(), alt: q('Hai khu có hoa, cây thông, dương xỉ, ốc, nấm và bướm. Con đếm trong hình nhé.', 'Two areas with flowers, pines, ferns, snails, mushrooms and butterflies. Count them in the picture.') },
+              prompt: q('Con đếm sinh vật và đếm loài ở mỗi khu. Khu nào đa dạng sinh học hơn?', 'Count the living things and the species in each area. Which area has more biodiversity?'),
               options: [
-                { text: q('Số lượng loài sinh vật', 'The number of living species'), correct: true, feedback: q('Chính xác! Đa dạng sinh học biểu thị rõ nét nhất ở số lượng loài sinh vật trong các môi trường sống.', 'Correct! Biodiversity is most clearly shown by the number of species.') },
-                { text: q('Chiều cao trung bình của các tòa nhà trong thành phố', 'The average height of city buildings'), feedback: q('Đa dạng sinh học nói về sự phong phú của thế giới sinh vật, rõ nhất ở số lượng loài.', 'Biodiversity is about living organisms, most clearly seen in species richness.') },
-                { text: q('Chỉ tính riêng số lượng các loài cây trồng trong vườn nhà', 'Only the count of garden crops grown by humans'), feedback: q('Đa dạng sinh học bao gồm mọi loài thực vật, động vật, nấm, vi sinh vật trong tự nhiên.', 'Biodiversity spans all plants, animals, fungi, and microbes in nature.') }
+                { text: q('Khu B đa dạng hơn', 'Area B has more'), correct: true, feedback: q('Đúng rồi. Con đã đếm loài chứ không đếm con.', 'Right. You counted species, not single plants and animals.') },
+                { text: q('Hai khu như nhau', 'Both are the same'), feedback: q('Con đếm lại: mỗi khu có mấy loài khác nhau?', 'Count again: how many different species are in each area?') },
+                { text: q('Khu A đa dạng hơn', 'Area A has more'), feedback: q('Khu A đông sinh vật thật. Nhưng ở đó có mấy loài?', 'Area A is crowded. But how many species live there?') }
               ],
-              explain: q('Đa dạng sinh học biểu thị rõ nét nhất ở số lượng loài sinh vật.', 'Biodiversity is most clearly reflected in the number of species.')
+              explain: q('Khu A có 16 sinh vật thuộc 2 loài. Khu B chỉ có 10 sinh vật nhưng thuộc 5 loài.', 'Area A has 16 living things of 2 species. Area B has only 10, but of 5 species.')
             }
+          },
+          {
+            type: 'chain',
+            title: q('Vì sao phải giữ gìn các loài?', 'Why should we look after species?'),
+            items: [
+              { svg: picNeed(), alt: q('Bát cơm, chiếc bàn gỗ và lọ thuốc làm từ lá cây.', 'A bowl of rice, a wooden table and a jar of medicine made from leaves.'),
+                text: q('Con người lấy thức ăn, gỗ và thuốc từ nhiều loài khác nhau.', 'People get food, wood and medicine from many different species.') },
+              { svg: picSlope(), alt: q('Mưa rơi trên sườn dốc có nhiều cây, dòng suối dưới chân dốc vẫn trong.', 'Rain falls on a slope with many trees; the stream below stays clear.'),
+                text: q('Rừng giữ đất, giữ nước và làm giảm lũ quét, sạt lở.', 'Forests hold soil and water and weaken flash floods and landslides.') },
+              { svg: picDry(), alt: q('Cây cháy trong rừng và mặt đất nứt nẻ vì hạn hán.', 'Trees on fire and ground cracked by drought.'),
+                text: q('Cháy rừng, hạn hán có thể làm số loài ở một nơi giảm đi.', 'Forest fires and droughts can lower the number of species in a place.') },
+              { svg: picHarm(), alt: q('Gốc cây bị cưa, chiếc bẫy thú và ống xả nước bẩn.', 'Sawn tree stumps, an animal trap and a pipe with dirty water.'),
+                text: q('Con người cũng gây hại khi phá rừng, săn bắt và làm ô nhiễm.', 'People do harm too, by clearing forests, hunting and polluting.') },
+              { svg: picPark(), alt: q('Khu rừng có hai tấm biển: cấm chặt cây và cấm săn bắn.', 'A forest with two signs: no felling and no hunting.'),
+                text: q('Trong vườn quốc gia và khu bảo tồn, không ai được chặt cây, săn thú.', 'In national parks and nature reserves nobody may fell trees or hunt.') },
+              { svg: picReplant(), alt: q('Một người trồng nhiều loại cây non; biển cấm mua bán rùa.', 'A person plants different young trees; a sign forbids trading turtles.'),
+                text: q('Người ta còn trồng lại rừng và cấm mua bán động vật quý hiếm.', 'People also replant forests and ban the trade in rare animals.') }
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'myth',
+            text: q('Nhiều người tưởng hoang mạc không có sự sống. Thật ra ở đó vẫn có xương rồng, thằn lằn và nhiều loài chịu khô giỏi.', 'Many people think nothing lives in a desert. In fact cacti, lizards and many other species that cope with dry places live there.')
           },
           {
             type: 'check',
@@ -223,29 +312,29 @@
               id: 'b6bd-w2',
               type: 'mcq',
               kind: 'predict',
-              prompt: q('Trong rừng tự nhiên, nhiều loài nấm và vi khuẩn đóng vai trò quan trọng nào (SGK tr. 136)?',
-                'In a natural forest, what vital role do many fungi and bacteria play (Textbook p. 136)?'),
+              figure: { svg: picNoRot(), alt: q('Hai khu rừng có lá rụng. Khu bên trái có nấm, khu bên phải không có, cạnh đó là dấu hỏi.', 'Two forests with fallen leaves. The left one has mushrooms, the right one has none and a question mark.') },
+              prompt: q('Giả sử nấm và vi khuẩn ở khu rừng bên phải biến mất hết. Nhiều năm sau, nơi đó có thể ra sao?', 'Suppose all fungi and bacteria vanish from the forest on the right. What may it be like after many years?'),
               options: [
-                { text: q('Phân huỷ xác hữu cơ giúp đất màu mỡ, sạch môi trường', 'Decomposing organic waste to enrich soil and clean nature'), correct: true, feedback: q('Chuẩn xác! Nấm và vi khuẩn phân huỷ biến xác sinh vật thành chất đơn giản, trả dinh dưỡng lại cho đất.', 'Spot on! Decomposer fungi and bacteria recycle organic waste into fertile soil.') },
-                { text: q('Săn bắt các loài thú lớn để làm thức ăn cho cây rừng', 'Hunting large mammals to feed forest trees'), feedback: q('Nấm và vi khuẩn phân huỷ xác hữu cơ chứ không săn bắt thú lớn.', 'Fungi and bacteria decompose dead organic matter rather than hunting mammals.') },
-                { text: q('Không có vai trò gì vì chúng quá nhỏ bé để tác động tới khu rừng', 'Playing no role because they are too small to affect the forest'), feedback: q('Dù nhỏ bé nhưng không có sinh vật phân huỷ thì xác lá, xác động vật sẽ chất đống và đất cạn dinh dưỡng.', 'Though tiny, decomposers are essential for recycling nutrients and cleaning forests.') }
+                { text: q('Lá rụng chất đống, đất nghèo dần', 'Leaves pile up and the soil gets poorer'), correct: true, feedback: q('Đúng rồi. Không còn ai biến lá rụng thành chất nuôi cây.', 'Right. Nothing is left to turn the leaves into plant food.') },
+                { text: q('Lá rụng chất đống, đất tốt dần', 'Leaves pile up and the soil gets richer'), feedback: q('Lá còn nguyên thì rễ cây có dùng được không?', 'Can roots use a leaf that is still whole?') },
+                { text: q('Lá rụng vẫn mục, đất như trước', 'Leaves still rot and the soil stays as it was'), feedback: q('Con nhớ lại: sinh vật nào làm lá mục?', 'Think back: which living things make leaves rot?') }
               ],
-              explain: q('Nấm và vi khuẩn phân huỷ xác động, thực vật và chất thải hữu cơ giúp đất màu mỡ và làm sạch môi trường.', 'Fungi and bacteria decompose organic matter, enriching soil and cleaning ecosystems.')
+              explain: q('Lá không mục thì chất nuôi cây nằm lại trong lá. Cây lấy dần chất trong đất mà đất không được bù thêm.', 'If leaves do not rot, the plant food stays locked in them. Trees keep taking from the soil and nothing is put back.')
             }
           }
         ]
       },
 
       summary: {
-        figure: { svg: picMap(), alt: q('Sơ đồ khái niệm, vai trò, nguyên nhân suy giảm và bảo vệ đa dạng sinh học.', 'Overview map of biodiversity meaning, roles, loss, and protection.') },
+        figure: { svg: picMap(), alt: q('Ba hình: cây thông, chim và ốc; ong và quả; một khoảng rừng.', 'Three pictures: a pine, a bird and a snail; a bee and a fruit; a piece of forest.') },
         keyPoints: [
-          { svg: picFoodWeb(), alt: q('Quan hệ các loài.', 'Species links.'), text: q('Rõ nhất ở số loài; các loài gắn bó ổn định sự sống.', 'Shown in species richness; linked species keep nature stable.') },
-          { svg: picLoss(), alt: q('Suy giảm đa dạng.', 'Biodiversity loss.'), text: q('Phá rừng, săn bắt làm giảm loài, gây thiếu thức ăn và thiên tai.', 'Logging and poaching cut species, causing scarcity and disasters.') },
-          { svg: picProtect(), alt: q('Bảo vệ đa dạng.', 'Protection.'), text: q('Trồng rừng, lập khu bảo tồn, cấm săn bắt loài quý.', 'Plant forests, build reserves, and ban rare wildlife trade.') }
+          { svg: picTwoZones(), alt: q('Hai khu cùng 12 sinh vật, một khu 2 loài, một khu 6 loài.', 'Two areas with 12 living things: 2 species and 6 species.'), text: q('Càng nhiều loài, đa dạng sinh học càng cao.', 'The more species, the higher the biodiversity.') },
+          { svg: picSlope(), alt: q('Rừng cây trên sườn dốc trong mưa.', 'Trees on a slope in the rain.'), text: q('Nhiều loài giúp con người có thức ăn và bớt thiên tai.', 'Many species give us food and weaken disasters.') },
+          { svg: picPark(), alt: q('Rừng có biển cấm chặt cây và cấm săn bắn.', 'A forest with signs against felling and hunting.'), text: q('Giữ nơi sống của các loài là cách bảo vệ tốt.', 'Keeping their habitats is a good way to protect species.') }
         ],
         links: [
-          { lesson: 'b6-plants', note: q('Ôn lại Bài 34 (Thực vật): rừng thực vật giữ đất, điều hoà khí hậu và tạo nguồn thức ăn nền tảng.', 'Review Lesson 34 (Plants): forest plants anchor soil, regulate climate, and form the food base.') },
-          { lesson: 'b6-animals', note: q('Ôn lại Bài 36 (Động vật): động vật tạo nên các mắt xích chuỗi thức ăn giúp cân bằng hệ sinh thái.', 'Review Lesson 36 (Animals): animals form vital food-chain links keeping ecosystems balanced.') }
+          { lesson: 'b6-plants', note: q('Các nhóm thực vật và ích lợi của cây xanh.', 'The groups of plants and what plants do for us.') },
+          { lesson: 'b6-animals', note: q('Các nhóm động vật, con có ích và con gây hại.', 'The groups of animals, helpful and harmful ones.') }
         ]
       },
 
@@ -255,151 +344,145 @@
             id: 'b6bd-p1',
             type: 'mcq',
             kind: 'connect',
-            figure: { svg: picConnectEco(), alt: q('Thực vật (Bài 34) và Động vật (Bài 36) cùng xây dựng đa dạng sinh học của hệ sinh thái.', 'Plants and Animals together build ecosystem biodiversity.') },
-            prompt: q('Liên hệ Bài 34 (Thực vật) và Bài 36 (Động vật): trong sơ đồ dinh dưỡng Hình 38.3 SGK, nếu toàn bộ THỰC VẬT trong hệ sinh thái biến mất thì chuyện gì xảy ra với các loài động vật?',
-              'Connecting Plants and Animals: in Textbook Fig. 38.3, if all PLANTS vanished from the ecosystem, what would happen to the animals?'),
+            figure: { svg: picBush(), alt: q('Lá cây, mũi tên tới con sâu, mũi tên tới con chim.', 'Leaves, an arrow to a caterpillar, an arrow to a bird.') },
+            prompt: q('Mũi tên chỉ từ thức ăn đến con vật ăn nó. Bụi cây chết khô hết lá. Con vật nào có thể thiếu ăn?', 'Each arrow goes from the food to the animal that eats it. The bush dries up and loses all its leaves. Which animal may go hungry?'),
             options: [
-              { text: q('Động vật ăn cỏ và cả động vật ăn thịt đều cạn thức ăn', 'Both herbivores and carnivores lose their food supply'), correct: true, feedback: q('Đúng rồi! Thực vật là nền tảng tạo chất hữu cơ và oxygen; mất thực vật sẽ làm sụp đổ cả hệ sinh thái.', 'Right! Plants form the food and oxygen base; losing them collapses the entire ecosystem.') },
-              { text: q('Chỉ riêng thỏ và dê bị ảnh hưởng, còn sư tử và đại bàng vẫn sống bình thường mãi mãi', 'Only rabbits and goats are affected while lions and eagles live fine forever'), feedback: q('Sư tử và đại bàng ăn động vật ăn cỏ; khi động vật ăn cỏ mất đi thì thú ăn thịt cũng cạn mồi.', 'Predators depend on herbivores; when herbivores disappear, predators starve too.') },
-              { text: q('Động vật ăn thịt tự chuyển sang quang hợp bằng ánh nắng Mặt Trời thay cho cây', 'Carnivores switch to photosynthesis using sunlight instead of plants'), feedback: q('Động vật là sinh vật dị dưỡng, không thể tự quang hợp như thực vật.', 'Animals are heterotrophs and cannot photosynthesize.') },
-              { text: q('Đa dạng sinh học của khu rừng tăng vọt vì có thêm đất trống cho động vật chạy', 'Forest biodiversity surges because animals gain empty ground to run'), feedback: q('Mất thực vật làm mất nguồn thức ăn, nơi ở và gây sụp đổ đa dạng sinh học.', 'Losing plants destroys food, shelter, and biodiversity.') }
+              { text: q('Cả sâu lẫn chim', 'Both of them'), correct: true, feedback: q('Đúng rồi. Con đã đi hết hai mũi tên.', 'Right. You followed both arrows.') },
+              { text: q('Chỉ có con sâu', 'Only the caterpillar'), feedback: q('Con đi tiếp mũi tên thứ hai: nếu ít sâu thì sao?', 'Follow the second arrow: what if there are fewer caterpillars?') },
+              { text: q('Chỉ có con chim', 'Only the bird'), feedback: q('Con xem mũi tên đầu tiên: ai ăn lá?', 'Look at the first arrow: who eats the leaves?') },
+              { text: q('Không con vật nào', 'Neither of them'), feedback: q('Con vật nào trong hình sống nhờ lá cây?', 'Which animal in the picture lives on leaves?') }
             ],
-            explain: q('Thực vật là nguồn thức ăn nền tảng; mất thực vật làm động vật ăn cỏ và cả động vật ăn thịt đều suy giảm.', 'Plants are the primary food base; losing them causes both herbivores and predators to decline.')
+            explain: q('Hết lá thì sâu đói và ít dần. Ít sâu thì chim cũng khó kiếm ăn.', 'Without leaves the caterpillars starve and dwindle. With fewer caterpillars the bird finds less to eat.')
           },
           {
             id: 'b6bd-p2',
             type: 'mcq',
             kind: 'explain',
-            prompt: q('Vì sao đa dạng sinh học ở rừng mưa nhiệt đới cao hơn rất nhiều so với hoang mạc?',
-              'Why is biodiversity in a tropical rainforest much higher than in a desert?'),
+            figure: { svg: picTable(), alt: q('Bảng ba vùng A, B, C với lượng mưa, nhiệt độ, diện tích và số loài cây.', 'A table of areas A, B and C: rain, temperature, size and number of plant species.') },
+            prompt: q('Bảng ghi số đo giả sử của ba vùng trong một năm. Vì sao vùng B có ít loài cây nhất?', 'The table gives made-up yearly figures for three areas. Why does area B have the fewest plant species?'),
             options: [
-              { text: q('Vì rừng mưa có khí hậu ấm áp, mưa nhiều, độ ẩm cao và nguồn thức ăn dồi dào', 'Because rainforests have warm temperatures, abundant rain, high moisture, and rich food'), correct: true, feedback: q('Tuyệt vời! Điều kiện nhiệt độ, nước và thức ăn thuận lợi giúp rất nhiều loài sinh vật cùng phát triển.', 'Great! Favourable warmth, water, and food allow far more species to thrive.') },
-              { text: q('Vì rừng mưa nhiệt đới lúc nào cũng đóng băng lạnh giá quanh năm', 'Because tropical rainforests stay frozen in ice all year round'), feedback: q('Rừng mưa nhiệt đới có khí hậu nóng ẩm, mưa nhiều chứ không đóng băng.', 'Tropical rainforests are warm and rainy, not frozen.') },
-              { text: q('Vì ở hoang mạc có quá nhiều sông suối và tán cây rậm rạp che khuất nắng', 'Because deserts have too many rivers and dense tree canopies blocking sun'), feedback: q('Hoang mạc khô hạn, rất thiếu nước và ít cây cối che phủ.', 'Deserts are dry with scarce water and sparse vegetation.') },
-              { text: q('Vì con người mang tất cả các loài cá biển thả vào sống trên ngọn cây rừng mưa', 'Because humans moved all ocean fish to live in rainforest treetops'), feedback: q('Sự đa dạng cao của rừng mưa do điều kiện khí hậu nóng ẩm, giàu nước và thức ăn tự nhiên.', 'High rainforest diversity results from natural warm, wet, resource-rich conditions.') }
+              { text: q('Vì vùng B ít mưa nhất', 'Because B gets the least rain'), correct: true, feedback: q('Đúng rồi. Con đã so cả ba vùng ở từng hàng.', 'Right. You compared all three areas row by row.') },
+              { text: q('Vì vùng B nóng nhất', 'Because B is the hottest'), feedback: q('Con so nhiệt độ của ba vùng. Vùng nóng nhất có ít loài không?', 'Compare the three temperatures. Does the hottest area have few species?') },
+              { text: q('Vì vùng B hẹp nhất', 'Because B is the smallest'), feedback: q('Con so diện tích của ba vùng xem nhé.', 'Compare the sizes of the three areas.') },
+              { text: q('Vì vùng B rộng nhất', 'Because B is the largest'), feedback: q('Rộng hơn thì các loài có thêm chỗ hay bớt chỗ sống?', 'Does more space give species more room to live or less?') }
             ],
-            explain: q('Rừng mưa nhiệt đới ấm áp, mưa nhiều, giàu nước và thức ăn nên nuôi dưỡng rất nhiều loài sinh vật.', 'Rainforests are warm, wet, and resource-rich, supporting far more species than dry deserts.')
+            explain: q('Vùng C nóng nhất mà vẫn có 850 loài cây, nên cái nóng không phải lí do. Vùng B khác hẳn hai vùng kia ở lượng mưa.', 'Area C is the hottest and still has 850 plant species, so heat is not the reason. What sets B apart is its rain.')
           },
           {
             id: 'b6bd-p3',
             type: 'mcq',
             kind: 'find-error',
-            prompt: q('Bạn Long nói: "Suy giảm đa dạng sinh học hoàn toàn chỉ do thiên tai tự nhiên gây ra, còn việc chặt phá rừng hay săn bắt thú rừng không ảnh hưởng đến con người." Long sai ở đâu?',
-              'Long says: "Biodiversity loss comes only from natural disasters; logging and wildlife hunting never harm humans." What is Long’s mistake?'),
+            figure: { svg: picLost(), alt: q('Mười ô, mỗi ô là một mảnh rừng đã mất: do bão quật đổ hoặc do người chặt. Con đếm trong hình.', 'Ten boxes, each a piece of lost forest: knocked down by a storm or felled by people. Count them in the picture.') },
+            prompt: q('Hình ghi 10 mảnh rừng đã mất ở một vùng (giả sử). Long nói: “Rừng ở đây mất là do bão.” Long sai ở đâu?', 'The picture shows 10 pieces of forest lost in one area (made up). Long says: “Storms destroyed the forest here.” What is wrong?'),
             options: [
-              { text: q('Do cả tự nhiên lẫn con người, gây thiếu ăn và tăng thiên tai', 'Caused by nature and humans, worsening scarcity and disasters'), correct: true, feedback: q('Rất tốt! Hoạt động phá rừng, săn bắt làm suy giảm đa dạng sinh học, kéo theo biến đổi khí hậu, thiên tai và khan hiếm tài nguyên.', 'Well done! Human logging and poaching drive biodiversity loss, hurting human food security and safety.') },
-              { text: q('Long chỉ sai ở chỗ thiên tai tự nhiên không bao giờ ảnh hưởng đến sinh vật rừng', 'Long is only wrong because natural disasters never affect forest life'), feedback: q('Cả yếu tố tự nhiên và hoạt động của con người đều góp phần làm suy giảm đa dạng sinh học.', 'Both natural factors and human activities contribute to biodiversity loss.') },
-              { text: q('Long nói đúng vì con người chỉ sống trong nhà nên không cần tài nguyên sinh vật', 'Long is right because humans live indoors and need no biological resources'), feedback: q('Lương thực, thực phẩm, nước sạch, thuốc men và khí hậu ổn định của con người đều nhờ đa dạng sinh học.', 'Humans rely directly on biodiversity for food, clean water, medicine, and climate stability.') },
-              { text: q('Săn bắt thật nhiều thú quý hiếm giúp số loài trong rừng tăng lên nhanh hơn', 'Hunting rare wildlife makes forest species multiply faster'), feedback: q('Săn bắt quá mức đẩy nhiều loài tới nguy cơ tuyệt chủng.', 'Overhunting pushes rare species toward extinction.') }
+              { text: q('Long bỏ sót phần do con người', 'He left out what people did'), correct: true, feedback: q('Đúng rồi. Con đã đếm riêng từng nguyên nhân.', 'Right. You counted each cause on its own.') },
+              { text: q('Bão không làm mất mảnh rừng nào', 'No piece was lost to a storm'), feedback: q('Con tìm trong hình những ô có cây bị gió quật.', 'Look for the boxes with a tree bent by the wind.') },
+              { text: q('Rừng ở đó chưa mất mảnh nào cả', 'No forest has been lost there'), feedback: q('Mỗi ô trong hình cho biết điều gì?', 'What does each box in the picture stand for?') },
+              { text: q('Bão gây hại nhiều hơn con người', 'Storms did more harm than people'), feedback: q('Con đếm số ô của từng nguyên nhân rồi so lại.', 'Count the boxes for each cause and compare.') }
             ],
-            explain: q('Suy giảm đa dạng sinh học do cả tự nhiên và con người, gây thiếu tài nguyên, biến đổi khí hậu và thiên tai.', 'Both nature and humans cause biodiversity loss, worsening scarcity, climate change, and disasters.')
+            explain: q('Có 3 mảnh mất vì bão, còn 7 mảnh mất vì bị chặt. Số loài giảm là do cả thiên nhiên và con người.', 'Storms took 3 pieces and felling took 7. Both nature and people make species disappear.')
           },
           {
             id: 'b6bd-p4',
             type: 'mcq',
             kind: 'what-if',
-            prompt: q('Trong lưới thức ăn Hình 38.3 SGK (cú mèo ăn chuột; chuột ăn thực vật), nếu số lượng CÚ MÈO giảm mạnh đột ngột, điều gì dễ xảy ra?',
-              'In Textbook Fig. 38.3 (owls eat mice; mice eat plants), if the OWL population drops sharply, what is likely to happen?'),
+            figure: { svg: picPollen(), alt: q('Ong đậu ở hoa, mũi tên tới cây có quả đỏ, mũi tên tới con chim đang mổ quả.', 'A bee at a flower, an arrow to a tree with red fruit, an arrow to a bird pecking fruit.') },
+            prompt: q('Loài cây này cần ong thụ phấn. Năm nay ong ít hẳn đi. Điều gì có thể xảy ra?', 'This tree needs bees to pollinate it. This year there are far fewer bees. What may happen?'),
             options: [
-              { text: q('Số lượng chuột có thể tăng lên nhiều hơn, làm tăng áp lực ăn hại thực vật', 'Mice can increase in number, putting heavier grazing pressure on plants'), correct: true, feedback: q('Hoàn toàn đúng! Ít thiên địch cú mèo hơn khiến chuột sinh sôi nhanh và ăn nhiều thực vật hơn.', 'Exactly! Fewer owls allow mice to multiply and consume more plants.') },
-              { text: q('Tất cả loài chuột sẽ tự biến mất ngay lập tức trong cùng một ngày', 'All mice vanish automatically on the very same day'), feedback: q('Mất thiên địch săn mồi thường làm con mồi (chuột) tăng lên chứ không biến mất.', 'Losing a predator usually lets the prey (mice) increase.') },
-              { text: q('Thực vật sẽ ngừng quang hợp vì không còn nghe tiếng cú mèo kêu ban đêm', 'Plants stop photosynthesizing without hearing owls hoot at night'), feedback: q('Thực vật chịu tác động qua lưới thức ăn khi số lượng chuột ăn thực vật tăng lên.', 'Plants are affected through the food web when more mice eat them.') },
-              { text: q('Không có loài nào trong lưới thức ăn bị thay đổi số lượng dù chỉ một chút', 'No species in the food web changes in number at all'), feedback: q('Các loài có mối quan hệ dinh dưỡng khăng khít nên biến động một loài sẽ lan sang loài khác.', 'Linked species in a food web affect one another whenever one population shifts.') }
+              { text: q('Cây ít quả hơn, chim thiếu quả ăn', 'Less fruit, and birds run short'), correct: true, feedback: q('Đúng rồi. Con đã nghĩ tiếp đến loài ăn quả.', 'Right. You thought on to the fruit eaters.') },
+              { text: q('Cây ít quả hơn, chim vẫn no đủ', 'Less fruit, and birds still eat well'), feedback: q('Con xem mũi tên thứ hai: chim này sống nhờ gì?', 'Look at the second arrow: what does this bird live on?') },
+              { text: q('Cây nhiều quả hơn, chim ăn no đủ', 'More fruit, and birds eat well'), feedback: q('Hoa của cây này cần ai giúp để kết quả?', 'Who helps the flowers of this tree to become fruit?') },
+              { text: q('Cây vẫn sai quả, chim vẫn no đủ', 'As much fruit, and birds eat well'), feedback: q('Ít ong thì có còn đủ hoa được thụ phấn không?', 'With few bees, are as many flowers pollinated?') }
             ],
-            explain: q('Giảm cú mèo làm chuột ít bị khống chế nên dễ tăng số lượng và ăn hại thực vật nhiều hơn.', 'Fewer owls mean less predation on mice, allowing mice to increase and eat more plants.')
+            explain: q('Ít ong thì ít hoa được thụ phấn, nên ít quả. Mất đi một loài nhỏ, loài khác cũng có thể gặp khó.', 'Few bees pollinate few flowers, so there is less fruit. Losing one small species can make life hard for others.')
           },
           {
             id: 'b6bd-p5',
             type: 'mcq',
             kind: 'explain',
-            prompt: q('Ngoài việc cung cấp lương thực và thực phẩm, đa dạng sinh học còn mang lại giá trị nào sau đây cho đời sống con người (SGK tr. 136)?',
-              'Besides food, what other benefits does biodiversity give humans (Textbook p. 136)?'),
+            figure: { svg: picForests(), alt: q('Rừng cũ có cây cao thấp nhiều loại, nấm, hoa, chim và bướm. Rừng mới có bốn cây cùng loại, cao bằng nhau.', 'The old forest has many kinds of trees, tall and short, with mushrooms, flowers, birds and butterflies. The new one has four trees of one kind, all the same height.') },
+            prompt: q('Rừng cũ bị chặt hết rồi được trồng lại bằng một loài cây. Rừng mới có thay được rừng cũ không?', 'The old forest was felled and replanted with one kind of tree. Can the new forest take its place?'),
             options: [
-              { text: q('Ổn định nguồn nước, cảnh quan du lịch và giảm thiên tai', 'Stable water, scenic tourism, and climate resilience'), correct: true, feedback: q('Quá chuẩn! Đa dạng sinh học còn tạo cảnh quan thiên nhiên đẹp và giúp giảm nhẹ tác hại thiên tai, khí hậu khắc nghiệt.', 'Spot on! Biodiversity supports water, scenic tourism, and climate resilience.') },
-              { text: q('Tạo ra nhựa tổng hợp và xăng dầu nhân tạo trực tiếp trên cành cây', 'Producing synthetic plastic and petrol directly on tree branches'), feedback: q('Cây cối không tạo ra nhựa tổng hợp; đa dạng sinh học cung cấp nước, thực phẩm, cảnh quan và điều hoà khí hậu.', 'Trees do not grow synthetic plastic; biodiversity supplies water, food, scenery, and climate buffering.') },
-              { text: q('Làm tăng thêm số cơn bão và lũ quét để đất trồng khô cằn nhanh hơn', 'Increasing storms and flash floods so farmland dries out faster'), feedback: q('Ngược lại, rừng phòng hộ giúp hạn chế tác hại thiên tai và giữ ẩm cho đất.', 'On the contrary, protective forests curb disasters and hold moisture.') },
-              { text: q('Giúp con người không cần đến không khí hay nước uống hằng ngày nữa', 'Eliminating the human need for air and drinking water'), feedback: q('Con người luôn cần không khí và nước sạch mà đa dạng sinh học góp phần duy trì.', 'Humans depend on the clean air and water sustained by biodiversity.') }
+              { text: q('Không, vì ít loại thức ăn và chỗ ở', 'No, it has few kinds of food and shelter'), correct: true, feedback: q('Đúng rồi. Con đã nghĩ đến các con vật sống trong rừng.', 'Right. You thought about the animals of the forest.') },
+              { text: q('Không, vì cây trồng thì không sống lâu', 'No, planted trees never live for long'), feedback: q('Cây trồng vẫn có thể sống rất lâu. Con so thứ khác trong hai hình nhé.', 'Planted trees can live long too. Compare something else in the two pictures.') },
+              { text: q('Có, vì số cây trồng bằng số cây cũ', 'Yes, it has as many trees as before'), feedback: q('Đếm số cây thôi có cho con biết số loài không?', 'Does the number of trees tell you the number of species?') },
+              { text: q('Có, vì cây trồng xanh và mọc đều', 'Yes, its trees are green and even'), feedback: q('Chim ăn quả đỏ có tìm được thức ăn ở rừng mới không?', 'Would a bird that eats red fruit find food in the new forest?') }
             ],
-            explain: q('Đa dạng sinh học giúp ổn định nguồn nước, tạo cảnh quan nghỉ dưỡng và giảm tác hại thiên tai.', 'Biodiversity stabilises water, provides scenic landscapes, and reduces disaster impacts.')
+            explain: q('Trồng rừng vẫn rất có ích. Muốn nhiều con vật quay về, nên trồng nhiều loài cây và giữ phần rừng còn lại.', 'Replanting is still very useful. To bring animals back, plant many kinds of trees and keep the forest that is left.')
           },
           {
             id: 'b6bd-p6',
             type: 'mcq',
             kind: 'explain',
-            prompt: q('Tác dụng chính của việc xây dựng hệ thống vườn quốc gia và khu bảo tồn thiên nhiên (Hình 38.9 SGK) là gì?',
-              'What is the main purpose of building national parks and nature reserves (Textbook Fig. 38.9)?'),
+            figure: { svg: picLangur(), alt: q('Một con voọc ngồi trên cành cây cạnh vách đá.', 'A langur sits on a branch next to a cliff.') },
+            prompt: q('Giả sử một loài voọc chỉ ăn lá cây ở khu rừng này và ngủ trên vách đá. Cách nào giúp loài voọc này sống lâu dài?', 'Suppose a kind of langur eats only leaves from this forest and sleeps on its cliffs. What helps it survive for a long time?'),
             options: [
-              { text: q('Bảo vệ môi trường sống và giữ gìn loài khỏi tuyệt chủng', 'Protecting natural habitats and keeping species from extinction'), correct: true, feedback: q('Chính xác! Vườn quốc gia và khu bảo tồn giữ an toàn nơi ở tự nhiên cho các loài hoang dã, đặc biệt loài quý hiếm.', 'Correct! National parks and reserves protect wild habitats and endangered species.') },
-              { text: q('Biến toàn bộ rừng tự nhiên thành khu vực khai thác gỗ và săn bắn tự do', 'Turning natural forests into free logging and hunting zones'), feedback: q('Khu bảo tồn nghiêm cấm chặt phá rừng và săn bắt trái phép.', 'Nature reserves strictly forbid illegal logging and hunting.') },
-              { text: q('Chỉ để nuôi nhốt duy nhất một loài vật nuôi trong chuồng sắt', 'Keeping only one single farm animal species inside iron cages'), feedback: q('Khu bảo tồn bảo vệ toàn bộ hệ sinh thái và sự đa dạng nhiều loài ngoài tự nhiên.', 'Reserves protect entire natural ecosystems and species diversity.') },
-              { text: q('Chặt hết cây rừng tự nhiên để xây dựng nhà máy hóa chất bên trong', 'Clearing natural forest trees to build chemical factories inside'), feedback: q('Vườn quốc gia được lập ra để giữ nguyên vẹn thiên nhiên, không phá rừng xây nhà máy.', 'National parks preserve nature rather than clearing forests for factories.') }
+              { text: q('Giữ lại cả khu rừng nơi voọc sống', 'Keep the whole forest where it lives'), correct: true, feedback: q('Đúng rồi. Voọc cần cả lá để ăn và vách đá để ngủ.', 'Right. The langur needs both the leaves and the cliffs.') },
+              { text: q('Cấm săn voọc nhưng vẫn cho chặt cây', 'Ban hunting but still allow felling'), feedback: q('Không ai săn nữa. Nhưng voọc sẽ ăn gì?', 'Nobody hunts them now. But what will they eat?') },
+              { text: q('Bắt hết voọc về nuôi trong chuồng', 'Catch them all and keep them in cages'), feedback: q('Trong chuồng, voọc có sống như ở rừng được không?', 'Can they live in a cage as they do in the forest?') },
+              { text: q('Chuyển voọc sang một khu rừng khác', 'Move them to some other forest'), feedback: q('Rừng khác có loại lá mà voọc ăn không?', 'Would another forest have the leaves they eat?') }
             ],
-            explain: q('Vườn quốc gia và khu bảo tồn bảo vệ hệ sinh thái tự nhiên và các loài sinh vật quý hiếm.', 'National parks and reserves protect natural ecosystems and endangered species.')
+            explain: q('Người ta lập vườn quốc gia và khu bảo tồn cũng vì thế: giữ nơi sống thì giữ được nhiều loài cùng lúc.', 'This is why there are national parks and reserves: keeping a habitat saves many species at once.')
           }
         ]
       },
 
       apply: {
-        intro: q('Vận dụng kiến thức về bảo vệ đa dạng sinh học vào các hành động thiết thực ở gia đình, nhà trường và khi đi tham quan thiên nhiên.',
-          'Apply biodiversity conservation to practical actions at home, school, and when visiting nature.'),
-        figure: { svg: picProtect(), alt: q('Trồng rừng, bảo vệ khu bảo tồn và không tiêu thụ sản phẩm từ loài quý hiếm.', 'Plant trees, protect reserves, and refuse products from rare wildlife.') },
-        mission: q('Cùng lớp thiết kế một áp phích nhỏ tuyên truyền 3 việc học sinh có thể làm để bảo vệ đa dạng sinh học (trồng cây, không xả rác, nói không với mua bán động vật hoang dã).',
-          'Create a small class poster with 3 student actions to protect biodiversity (plant trees, avoid littering, refuse illegal wildlife products).'),
+        intro: q('Con dùng điều vừa học khi đi chơi ở rừng và ở biển.', 'Use what you have learned on a trip to a forest or to the sea.'),
+        figure: { svg: picReplant(), alt: q('Một người trồng nhiều loại cây non; biển cấm mua bán rùa.', 'A person plants different young trees; a sign forbids trading turtles.') },
+        mission: q('Cùng người lớn, con chọn một mét vuông vườn hay công viên. Con đếm số loài cây và con vật nhỏ ở đó, chỉ nhìn, không bắt.', 'With a grown-up, choose one square metre of a garden or park. Count the kinds of plants and small animals there. Look, but do not catch.'),
         questions: [
           {
             id: 'b6bd-a1',
             type: 'mcq',
             kind: 'real-world',
-            figure: { svg: picProtect(), alt: q('Các hành động bảo vệ đa dạng sinh học phù hợp với học sinh.', 'Student-friendly biodiversity protection actions.') },
-            prompt: q('Khi đi tham quan vườn quốc gia cùng trường (kết hợp Bài 38–39 SGK), nhóm việc làm nào thể hiện đúng ý thức bảo vệ đa dạng sinh học?',
-              'On a school trip to a national park, which set of actions best protects biodiversity?'),
+            figure: { svg: picVisit(), alt: q('Bốn việc: A người đứng xa chim, tay xách túi rác; B đưa bánh cho khỉ; C cây lan trong chậu; D thả rùa xuống suối.', 'Four actions: A a person far from a bird with a rubbish bag; B giving a biscuit to a monkey; C an orchid in a pot; D letting a turtle into a stream.') },
+            prompt: q('Con đi chơi ở vườn quốc gia. Việc nào thật sự tốt cho sinh vật ở đó?', 'You are visiting a national park. Which action is really good for the living things there?'),
             options: [
-              { text: q('Không xả rác, không bẻ cây, chỉ chụp ảnh thay vì bắt thú', 'Avoid littering or picking plants; photograph wildlife instead'), correct: true, feedback: q('Rất tinh ý! Giữ nguyên vẹn môi trường sống, không xả rác và không bắt giữ sinh vật hoang dã là cách bảo vệ thiết thực nhất.', 'Smart! Leaving habitats undisturbed, avoiding litter, and photographing wildlife protects nature.') },
-              { text: q('Bắt thật nhiều bướm lạ và nhổ cây hoa rừng đem về nhà trồng thử cho đẹp', 'Catch rare butterflies and uproot wild forest flowers to bring home'), feedback: q('Nhổ cây rừng và bắt động vật hoang dã làm tổn hại trực tiếp đến hệ sinh thái khu bảo tồn.', 'Uprooting wild plants and catching wildlife harms protected ecosystems.') },
-              { text: q('Đốt lửa trại sát gốc cây khô trong rừng và vứt chai nhựa lại ven suối', 'Build campfires near dry trees and leave plastic bottles by the stream'), feedback: q('Đốt lửa dễ gây cháy rừng và rác nhựa làm ô nhiễm môi trường sống của sinh vật.', 'Fires risk wildfires and plastic trash pollutes wildlife habitats.') },
-              { text: q('Mua các món đồ làm từ mai rùa biển hoặc sừng thú quý hiếm làm quà lưu niệm', 'Buy souvenirs made from sea-turtle shells or rare animal horns'), feedback: q('Không mua bán, tiêu thụ sản phẩm từ động vật quý hiếm để chấm dứt nạn săn bắt trái phép.', 'Refuse products made from endangered species to help stop illegal poaching.') }
+              { text: q('A. Đứng xa ngắm chim, mang rác về', 'A. Watch from afar, take rubbish home'), correct: true, feedback: q('Đúng rồi. Con vật được yên, rừng được sạch.', 'Right. The animals are left in peace and the forest stays clean.') },
+              { text: q('B. Cho khỉ ăn bánh để khỉ khỏi đói', 'B. Give a monkey biscuits to feed it'), feedback: q('Bánh của người có hợp với bụng khỉ không? Khỉ quen xin ăn thì sẽ ra sao?', 'Is our food good for a monkey? What if it gets used to begging?') },
+              { text: q('C. Đem một khóm lan rừng về chăm', 'C. Take a wild orchid home to tend'), feedback: q('Nếu ai đến chơi cũng đem về một khóm thì sao?', 'What if every visitor took one home?') },
+              { text: q('D. Mua rùa ở chợ, thả xuống suối', 'D. Buy a turtle and let it go in a stream'), feedback: q('Rùa lạ có thể mang gì đến cho các con vật ở suối?', 'What could a strange turtle bring to the animals in the stream?') }
             ],
-            explain: q('Khi tham quan thiên nhiên cần giữ vệ sinh, không bẻ cây, không bắt hay mua sản phẩm từ loài quý hiếm.', 'In nature, avoid littering, picking plants, catching wildlife, or buying endangered-species products.')
+            explain: q('Ba việc kia có ý tốt mà lại gây hại: thú hoang có thể ốm, cây rừng ít đi, con vật lạ có thể truyền bệnh.', 'The other three mean well but do harm: wild animals may fall ill, the forest loses plants, and a strange animal may spread disease.')
           },
           {
             id: 'b6bd-a2',
             type: 'mcq',
             kind: 'real-world',
-            prompt: q('Ở vùng ven biển nước ta, việc trồng và bảo vệ rừng phòng hộ ven biển (như rừng đước, rừng ngập mặn) mang lại lợi ích trực tiếp nào cho người dân?',
-              'Along Vietnam’s coast, what direct benefit does planting and protecting coastal forests (like mangroves) give local people?'),
+            figure: { svg: picCoast(), alt: q('Hai đoạn bờ biển. Đoạn có rừng đước mất 1 m bờ, đoạn không có rừng mất 6 m. Vạch đỏ là mép bờ cũ.', 'Two stretches of coast. The one with mangroves lost 1 m of land, the one without lost 6 m. The red line is the old edge.') },
+            prompt: q('Hình vẽ hai đoạn bờ biển sau một mùa sóng lớn (giả sử). Rừng đước đã giúp được gì?', 'The picture shows two stretches of coast after a season of big waves (made up). What did the mangroves do?'),
             options: [
-              { text: q('Chắn sóng gió giảm tác hại thiên tai, giữ đất và tạo nơi sinh sống cho nhiều loài thủy sản', 'Buffers storms and waves, anchors soil, and shelters diverse aquatic life'), correct: true, feedback: q('Chuẩn luôn! Rừng phòng hộ vừa hạn chế thiên tai, xói lở bờ biển vừa nuôi dưỡng đa dạng sinh học thủy sản.', 'Right on! Coastal protective forests buffer storms, hold soil, and nurture aquatic biodiversity.') },
-              { text: q('Làm cạn kiệt hoàn toàn nước biển để mở đường cao tốc ra đảo', 'Dries up the sea completely to build a highway to islands'), feedback: q('Rừng phòng hộ bảo vệ bờ biển trước sóng gió và xói lở, không làm cạn biển.', 'Coastal forests shield shorelines from waves and erosion.') },
-              { text: q('Xua đuổi hết mọi loài cá, tôm và chim biển ra khỏi vùng ven bờ', 'Drives all fish, shrimp, and seabirds away from the coast'), feedback: q('Ngược lại, rừng ngập mặn là nơi trú ẩn và sinh sản giàu dinh dưỡng cho cá, tôm, chim.', 'On the contrary, mangroves shelter and nurture fish, shrimp, and birds.') },
-              { text: q('Không có tác dụng gì ngoài việc che khuất tầm nhìn ra ngoài khơi', 'Serves no purpose except blocking the ocean view'), feedback: q('Rừng phòng hộ đóng vai trò sống còn trong giảm nhẹ thiên tai và bảo vệ đa dạng sinh học.', 'Protective forests play a vital role in reducing disasters and preserving biodiversity.') }
+              { text: q('Làm sóng yếu đi, bờ ít bị lở hơn', 'Weakened waves, so less land was lost'), correct: true, feedback: q('Đúng rồi. Con đã so phần bờ bị mất ở hai đoạn.', 'Right. You compared the land lost on both stretches.') },
+              { text: q('Chặn hết sóng, bờ không lở chút nào', 'Stopped all waves, so no land was lost'), feedback: q('Con xem số mét ở đoạn có rừng đước.', 'Look at the metres on the stretch with mangroves.') },
+              { text: q('Làm sóng mạnh lên, bờ lở nhiều hơn', 'Made waves stronger, so more was lost'), feedback: q('Đoạn nào mất nhiều đất hơn? Đoạn ấy có rừng không?', 'Which stretch lost more land? Did it have trees?') },
+              { text: q('Không giúp gì, hai đoạn lở như nhau', 'Nothing, both lost the same'), feedback: q('Con đọc lại hai con số trên hình nhé.', 'Read the two numbers in the picture again.') }
             ],
-            explain: q('Rừng phòng hộ giúp chắn sóng gió, giảm thiên tai, giữ đất và bảo vệ nơi sống cho nhiều loài sinh vật.', 'Protective forests buffer storms, reduce disasters, anchor soil, and shelter wildlife.')
+            explain: q('Rễ đước đan dày làm sóng yếu đi và giữ bùn đất. Cá con, tôm con cũng trú ở đó. Gặp bão lớn, bờ vẫn có thể lở.', 'The tangled roots weaken waves and hold the mud. Young fish and shrimp shelter there too. A big storm can still wash land away.')
           },
           {
             id: 'b6bd-a3',
             type: 'open',
             kind: 'real-world',
-            prompt: q('Giải thích vì sao bảo vệ đa dạng sinh học chính là bảo vệ cuộc sống của con người, và nêu 3 biện pháp bảo vệ đa dạng sinh học theo SGK.',
-              'Explain why protecting biodiversity protects human life, and state 3 biodiversity conservation measures from the textbook.'),
+            prompt: q('Vì sao giữ gìn nhiều loài sinh vật cũng là giữ gìn cuộc sống của con người? Con nêu thêm 3 cách bảo vệ các loài.', 'Why does looking after many species also look after our own lives? Then name 3 ways to protect species.'),
             points: [
-              q('Cung cấp nước, lương thực, tài nguyên, điều hoà khí hậu và giảm nhẹ thiên tai', 'Provides water, food, resources, climate moderation, and disaster reduction'),
-              q('Suy giảm đa dạng gây thiếu thức ăn, biến đổi khí hậu và gia tăng thiên tai', 'Loss causes scarcity, climate change, and worse natural disasters'),
-              q('3 biện pháp: trồng/bảo vệ rừng, lập vườn quốc gia/khu bảo tồn, cấm săn bắt loài quý', '3 measures: plant/protect forests, build parks/reserves, ban poaching/trade')
+              q('Một lí do: con người cần thức ăn, gỗ, thuốc, nước sạch', 'One reason: people need food, wood, medicine and clean water'),
+              q('Một lí do khác: rừng làm giảm lũ, sạt lở', 'Another reason: forests weaken floods and landslides'),
+              q('3 cách, ví dụ: trồng rừng, lập khu bảo tồn, không mua bán động vật quý hiếm', '3 ways, such as replanting forests, making reserves, not trading rare animals')
             ],
-            model: q('Đa dạng sinh học cung cấp nước, lương thực, điều hoà khí hậu và giảm thiên tai; suy giảm sẽ gây thiếu tài nguyên. Ba biện pháp bảo vệ: trồng và bảo vệ rừng, xây dựng vườn quốc gia và khu bảo tồn, nghiêm cấm săn bắt, buôn bán loài quý hiếm.',
-              'Biodiversity provides water, food, climate moderation, and disaster protection; losing it causes scarcity and harsher disasters. Three measures: plant and protect forests, establish national parks and reserves, and ban poaching and trading rare species.'),
-            explain: q('Liên kết được vai trò sống còn của đa dạng sinh học với con người và nêu đủ 3 biện pháp bảo vệ.', 'Connect biodiversity’s vital role for humans and list 3 conservation measures.')
+            model: q('Con người ăn, ở và chữa bệnh nhờ nhiều loài; rừng còn làm giảm lũ. Muốn giữ các loài, mọi người trồng rừng nhiều loại cây, lập khu bảo tồn và không mua bán động vật quý hiếm.', 'We eat, build and heal with the help of many species, and forests weaken floods. To protect them, people can plant mixed forests, make reserves and stop buying rare animals.'),
+            explain: q('Con kiểm tra xem bài của con đã có đủ lí do và đủ ba cách chưa.', 'Check that you gave a reason and all three ways.')
           }
         ]
       },
 
       review: {
         cards: [
-          { id: 'r-bd-def', front: q('Đa dạng sinh học biểu thị rõ nét nhất ở điều gì?', 'What most clearly shows biodiversity?'), back: q('Biểu thị rõ nét nhất ở số lượng loài sinh vật (cùng sự phong phú của các môi trường sống trên cạn, dưới nước).', 'Most clearly shown by the number of living species across land and water habitats.'), figure: { svg: picFoodWeb(), alt: q('Đa dạng loài sinh vật.', 'Species diversity.') } },
-          { id: 'r-bd-hab', front: q('So sánh đa dạng loài ở hoang mạc và rừng mưa nhiệt đới.', 'Compare species diversity in deserts vs tropical rainforests.'), back: q('Hoang mạc khô hạn thiếu nước nên ít loài hơn; rừng mưa nhiệt đới nóng ẩm, mưa nhiều, giàu thức ăn nên cực kì đa dạng loài.', 'Dry deserts have fewer species; warm wet rainforests have abundant water and food, supporting rich diversity.'), figure: { svg: picHook(), alt: q('Hoang mạc và rừng mưa.', 'Desert vs rainforest.') } },
-          { id: 'r-bd-role', front: q('Nêu vai trò của đa dạng sinh học với tự nhiên và con người.', 'State biodiversity’s roles for nature and humans.'), back: q('Ổn định sự sống, điều hoà khí hậu, giữ đất nước, phân huỷ hữu cơ; cung cấp lương thực, cảnh quan và giảm tác hại thiên tai.', 'Stabilises life, moderates climate, protects soil/water, recycles waste; supplies food, scenery, and disaster protection.'), figure: { svg: picConnectEco(), alt: q('Thực vật và động vật.', 'Plants and animals.') } },
-          { id: 'r-bd-loss', front: q('Nguyên nhân và hậu quả của suy giảm đa dạng sinh học là gì?', 'What causes biodiversity loss and what are its effects?'), back: q('Do yếu tố tự nhiên và con người (phá rừng, săn bắt, ô nhiễm). Hậu quả: khan hiếm lương thực, biến đổi khí hậu, gia tăng thiên tai, tuyệt chủng.', 'Caused by natural events and human actions (logging, poaching, pollution). Effects: food scarcity, climate change, disasters, extinction.'), figure: { svg: picLoss(), alt: q('Suy giảm đa dạng sinh học.', 'Biodiversity loss.') } },
-          { id: 'r-bd-pro', front: q('Nêu các biện pháp bảo vệ đa dạng sinh học theo SGK.', 'State biodiversity conservation measures per the textbook.'), back: q('Trồng và bảo vệ rừng, xây dựng vườn quốc gia và khu bảo tồn, nghiêm cấm khai thác/mua bán loài quý hiếm, tuyên truyền luật bảo vệ môi trường.', 'Plant and protect forests, build national parks/reserves, ban illegal wildlife trade, promote environmental laws.'), figure: { svg: picProtect(), alt: q('Bảo vệ đa dạng sinh học.', 'Protecting biodiversity.') } }
+          { id: 'r-bd-def', front: q('Muốn biết nơi nào đa dạng sinh học hơn, con đếm gì?', 'To find which place has more biodiversity, what do you count?'), back: q('Đếm số loài. Đông sinh vật mà chỉ có một, hai loài thì vẫn kém đa dạng.', 'Count the species. A crowd of only one or two species still has low biodiversity.'), figure: { svg: picTwoZones(), alt: q('Hai khu cùng 12 sinh vật, số loài khác nhau.', 'Two areas with 12 living things and different numbers of species.') } },
+          { id: 'r-bd-hab', front: q('Vì sao rừng mưa có nhiều loài hơn hoang mạc và vùng lạnh gần cực?', 'Why does a rainforest have more species than a desert or the cold land near the poles?'), back: q('Rừng mưa vừa ấm vừa đủ nước. Hoang mạc thiếu nước, còn vùng gần cực thì quá lạnh.', 'A rainforest is both warm and wet. A desert lacks water, and the land near the poles is too cold.'), figure: { svg: picHook(), alt: q('Hoang mạc và rừng mưa.', 'A desert and a rainforest.') } },
+          { id: 'r-bd-role', front: q('Đa dạng sinh học giúp gì cho thiên nhiên và con người?', 'What does biodiversity do for nature and for people?'), back: q('Các loài giúp nhau sống. Con người có thức ăn, gỗ, thuốc; rừng làm giảm lũ và sạt lở.', 'Species help each other live. People get food, wood and medicine; forests weaken floods and landslides.'), figure: { svg: picNeed(), alt: q('Cơm, đồ gỗ và thuốc.', 'Rice, wood and medicine.') } },
+          { id: 'r-bd-loss', front: q('Điều gì làm đa dạng sinh học suy giảm?', 'What makes biodiversity go down?'), back: q('Thiên tai như cháy rừng, hạn hán. Con người phá rừng, săn bắt, làm ô nhiễm. Hậu quả có thể là thiếu thức ăn và thêm thiên tai.', 'Disasters such as fires and droughts. People clearing forests, hunting and polluting. It can lead to less food and more disasters.'), figure: { svg: picHarm(), alt: q('Chặt phá, săn bắt và ô nhiễm.', 'Logging, hunting and pollution.') } },
+          { id: 'r-bd-pro', front: q('Con kể 3 cách bảo vệ đa dạng sinh học.', 'Name 3 ways to protect biodiversity.'), back: q('Trồng và giữ rừng nhiều loài cây. Lập vườn quốc gia, khu bảo tồn. Không săn bắt, mua bán loài quý hiếm.', 'Plant and keep mixed forests. Make national parks and reserves. Do not hunt or trade rare species.'), figure: { svg: picPark(), alt: q('Rừng có biển cấm chặt cây và cấm săn bắn.', 'A forest with signs against felling and hunting.') } }
         ]
       }
     }

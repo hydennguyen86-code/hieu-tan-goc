@@ -189,37 +189,37 @@ async function explore(page, id) {
   } else if (id === 'm1-compare') {
     await listen(page);   // a child who listens to the task list before touching the widget
     for (let i = 0; i < 12 && await page.isEnabled('[data-role="pair"]'); i++) await tap(page, '[data-role="pair"]');
-    assert.equal(await page.getAttribute('[data-role="mc-board"]', 'data-paired'), '4', '5 cups and 4 spoons make 4 pairs');
+    assert.equal(await page.getAttribute('[data-role="mc-board"]', 'data-paired'), '3', '4 cups and 3 spoons make 3 pairs');
     await tap(page, '[data-role="spread"]');   // "Dàn ra": the cups spread out, the pairs stay
     await tap(page, '[data-role="mc-signs"] [data-sign="<"]');   // a wrong sign is not accepted
     assert.match(await page.textContent('[data-role="mc-sum"]'), /\?/);
     await tap(page, '[data-role="mc-signs"] [data-sign=">"]');
-    assert.match(await page.textContent('[data-role="mc-sum"]'), /5\s*>\s*4/);
+    assert.match(await page.textContent('[data-role="mc-sum"]'), /4\s*>\s*3/);
     await tap(page, '[data-role="new-set"]');   // 6 and 6
     for (let i = 0; i < 12 && await page.isEnabled('[data-role="pair"]'); i++) await tap(page, '[data-role="pair"]');
     await tap(page, '[data-role="mc-signs"] [data-sign="="]');
   } else if (id === 'm1-part-whole') {
     await listen(page);   // a child who listens to the task list before touching the widget
-    assert.equal(await page.getAttribute('[data-role="pw-board"]', 'data-split'), '7-0');
+    assert.equal(await page.getAttribute('[data-role="pw-board"]', 'data-split'), '9-0');
     await tap(page, '[data-role="pw-board"] .pw-left');   // tapping a red bead moves one across
-    assert.equal(await page.getAttribute('[data-role="pw-board"]', 'data-split'), '6-1');
-    for (let i = 0; i < 8 && await page.isEnabled('[data-role="to-right"]'); i++) await tap(page, '[data-role="to-right"]');
-    assert.equal(await page.locator('[data-role="pw-found"] [data-found]').count(), 8, 'all 8 ways to split 7 are listed');
-    for (let i = 0; i < 3; i++) await tap(page, '[data-role="n-plus"]');
+    assert.equal(await page.getAttribute('[data-role="pw-board"]', 'data-split'), '8-1');
+    for (let i = 0; i < 10 && await page.isEnabled('[data-role="to-right"]'); i++) await tap(page, '[data-role="to-right"]');
+    assert.equal(await page.locator('[data-role="pw-found"] [data-found]').count(), 10, 'all 10 ways to split 9 are listed');
+    await tap(page, '[data-role="n-plus"]');
     await tap(page, '[data-role="to-right"]');
     assert.equal(await page.getAttribute('[data-role="pw-board"]', 'data-split'), '9-1');
   } else if (id === 'm1-add-sub-10') {
     await listen(page);   // a child who listens to the task list before touching the widget
     await tap(page, '[data-role="go"]');
-    assert.equal(await page.getAttribute('[data-role="nl-board"]', 'data-expr'), '4 + 3 = 7');
+    assert.equal(await page.getAttribute('[data-role="nl-board"]', 'data-expr'), '6 + 3 = 9');
     assert.equal(await page.locator('[data-role="nl-board"] .nl-hop').count(), 3, 'three hops');
     await tap(page, '[data-role="op-sub"]');
     await tap(page, '[data-role="go"]');
-    assert.equal(await page.getAttribute('[data-role="nl-board"]', 'data-expr'), '4 − 3 = 1');
-    for (let i = 0; i < 3; i++) await tap(page, '[data-role="b-plus"]');
-    await tap(page, '[data-role="go"]');   // 4 − 6: not enough to take away
+    assert.equal(await page.getAttribute('[data-role="nl-board"]', 'data-expr'), '6 − 3 = 3');
+    for (let i = 0; i < 5; i++) await tap(page, '[data-role="b-plus"]');
+    await tap(page, '[data-role="go"]');   // 6 − 8: not enough to take away
     assert.equal(await page.locator('[data-role="nl-board"] .nl-missing').count(), 2, '2 missing dots are shown');
-    for (let i = 0; i < 6; i++) await tap(page, '[data-role="b-minus"]');
+    for (let i = 0; i < 8; i++) await tap(page, '[data-role="b-minus"]');
     await tap(page, '[data-role="go"]');
     await tap(page, '[data-role="view-frame"]');
     await tap(page, '[data-role="op-add"]');
@@ -227,22 +227,22 @@ async function explore(page, id) {
     await tap(page, '[data-role="go"]');
     assert.equal(await page.locator('[data-role="nl-board"] .nl-new').count(), 2, 'ten frame: 2 red dots added');
     await tap(page, '[data-role="op-sub"]');
-    for (let i = 0; i < 5; i++) await tap(page, '[data-role="b-plus"]');
-    await tap(page, '[data-role="go"]');   // 4 − 7 in the ten frame: 3 missing dots are shown there too
+    for (let i = 0; i < 7; i++) await tap(page, '[data-role="b-plus"]');
+    await tap(page, '[data-role="go"]');   // 6 − 9 in the ten frame: 3 missing dots are shown there too
     assert.equal(await page.locator('[data-role="nl-board"] .nl-missing').count(), 3, 'ten frame: 3 missing dots are shown');
   } else if (id === 'm2-add-sub-20') {
     await listen(page);
-    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '8 + 5 = ?');
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '7 + 5 = ?');
+    for (let i = 0; i < 3; i++) await tap(page, '[data-role="move"]');
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '7 + 5 = 7 + 3 + 2 = 12');
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-left'), '10', 'the left frame is full');
+    await tap(page, '[data-role="a-plus"]');   // 8 + 5: two dots make ten
     for (let i = 0; i < 2; i++) await tap(page, '[data-role="move"]');
     assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '8 + 5 = 8 + 2 + 3 = 13');
-    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-left'), '10', 'the left frame is full');
-    await tap(page, '[data-role="a-plus"]');   // 9 + 5: one dot makes ten
-    await tap(page, '[data-role="move"]');
-    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '9 + 5 = 9 + 1 + 4 = 14');
     await tap(page, '[data-role="mode-sub"]');
-    for (let i = 0; i < 5; i++) await tap(page, '[data-role="take"]');
-    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '13 − 5 = 13 − 3 − 2 = 8');
-    assert.equal(await page.locator('[data-role="tf-board"] .tf-gone').count(), 5, '5 dots crossed out');
+    for (let i = 0; i < 7; i++) await tap(page, '[data-role="take"]');
+    assert.equal(await page.getAttribute('[data-role="tf-board"]', 'data-expr'), '12 − 7 = 12 − 2 − 5 = 5');
+    assert.equal(await page.locator('[data-role="tf-board"] .tf-gone').count(), 7, '7 dots crossed out');
   } else if (id === 'm2-more-less') {
     await listen(page);
     const board = '[data-role="mlb-board"]';
@@ -251,13 +251,13 @@ async function explore(page, id) {
     assert.equal(await page.textContent('[data-role="mlb-sum"]'), '');
     await tap(page, '[data-role="op-add"]');
     assert.equal(await page.textContent('[data-role="mlb-sum"]'), '9 + 3 = 12');
-    await tap(page, '[data-role="next-problem"]');   // problem 2, the trap: An has 3 more -> Bin 6
+    await tap(page, '[data-role="next-problem"]');   // problem 2, the trap: An has 3 more -> Bin 7
     assert.equal(await page.getAttribute(board, 'data-problem'), 'trap');
     await tap(page, '[data-role="op-add"]');   // before building the bar: the widget asks for the bar first
     for (let i = 0; i < 3; i++) await tap(page, '[data-role="b-minus"]');
     await tap(page, '[data-role="op-sub"]');
-    assert.equal(await page.textContent('[data-role="mlb-sum"]'), '9 − 3 = 6');
-    await tap(page, '[data-role="next-problem"]');   // problem 3: 2 fewer -> 6
+    assert.equal(await page.textContent('[data-role="mlb-sum"]'), '10 − 3 = 7');
+    await tap(page, '[data-role="next-problem"]');   // problem 3: 2 fewer -> 7
     for (let i = 0; i < 2; i++) await tap(page, '[data-role="b-minus"]');
     await tap(page, '[data-role="op-sub"]');
     await tap(page, '[data-role="next-problem"]');   // problem 4: how many more, 11 and 7
@@ -287,21 +287,21 @@ async function explore(page, id) {
   } else if (id === 'm2-add-sub-100') {
     await listen(page);
     const board = '[data-role="ab-board"]';
-    assert.equal(await page.getAttribute(board, 'data-cubes'), '13');
+    assert.equal(await page.getAttribute(board, 'data-cubes'), '12');
     await tap(page, '[data-role="swap"]');   // 10 cubes -> 1 rod
-    assert.equal(await page.getAttribute(board, 'data-expr'), '38 + 25 = 63');
+    assert.equal(await page.getAttribute(board, 'data-expr'), '38 + 24 = 62');
     assert.equal(await page.getAttribute(board, 'data-rods'), '6');
     await tap(page, '[data-role="mode-sub"]');
-    await tap(page, '[data-role="take"]');   // 2 cubes are not enough to take 7
-    assert.equal(await page.locator(board + ' .ab-missing').count(), 5, '5 missing cubes are shown');
+    await tap(page, '[data-role="take"]');   // 1 cube is not enough to take 3
+    assert.equal(await page.locator(board + ' .ab-missing').count(), 2, '2 missing cubes are shown');
+    await tap(page, '[data-role="break"]');
+    await tap(page, '[data-role="take"]');
+    assert.equal(await page.getAttribute(board, 'data-expr'), '61 − 23 = 38');
+    assert.equal(await page.getAttribute(board, 'data-rods'), '3'); assert.equal(await page.getAttribute(board, 'data-cubes'), '8');
+    await tap(page, '[data-role="next-sum"]');   // 52 − 17: the next sum
     await tap(page, '[data-role="break"]');
     await tap(page, '[data-role="take"]');
     assert.equal(await page.getAttribute(board, 'data-expr'), '52 − 17 = 35');
-    assert.equal(await page.getAttribute(board, 'data-rods'), '3'); assert.equal(await page.getAttribute(board, 'data-cubes'), '5');
-    await tap(page, '[data-role="next-sum"]');   // 63 − 28: a third sum
-    await tap(page, '[data-role="break"]');
-    await tap(page, '[data-role="take"]');
-    assert.equal(await page.getAttribute(board, 'data-expr'), '63 − 28 = 35');
   } else if (id === 's1-sky') {
     await listen(page);
     const board = '[data-role="sky-board"]';

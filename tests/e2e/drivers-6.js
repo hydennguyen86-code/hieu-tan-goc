@@ -371,18 +371,23 @@ D['m6-data'] = async function (page) {
 };
 
 D['p6-sun-solar-system'] = async function (page) {
-  // start: Kim, Thuỷ, Trái Đất, Hoả, Thổ, Mộc, … -> move Kim tinh down once and Thổ tinh down once
-  const down = (row) => page.locator(EX + '.p6ss-row').nth(row).locator('button').filter({ hasText: /Xuống/ }).click();
-  await down(0);
+  // start: Venus, Earth, Mercury, Saturn, Mars, Jupiter, Neptune, Uranus; up-3 moves the planet in place 3 up
+  await tap(page, '[data-role="up-3"]');
   await waitTask(page, 'try-move');
-  await down(4);
-  await byText(page, /Kiểm tra thứ tự/).click();
+  for (const n of [2, 5, 6, 8]) await tap(page, '[data-role="up-' + n + '"]');
+  await tap(page, '[data-role="check"]');
   await waitAll(page, 'p6-sun-solar-system', ['try-move', 'solve-order']);
 };
 
 D['p6-magnifier-microscope'] = async function (page) {
-  for (const re of [/Chọn vật kính/, /Bật công tắc đèn/, /Đặt tiêu bản/, /Nhìn thị kính/, /Vặn ốc nhỏ/]) await byText(page, re).click();
-  await byText(page, /Kiểm tra thứ tự/).click();
+  const round = async (ids) => {
+    for (const id of ids) await tap(page, '[data-role="act-' + id + '"]');
+    await tap(page, '[data-role="check"]');
+  };
+  await round(['turn-light', 'place-lower', 'select-lens', 'raise-coarse', 'fine-focus']);   // cracks the slide
+  await waitTask(page, 'p6mm-t1');
+  await tap(page, '[data-role="reset"]');
+  await round(['select-lens', 'turn-light', 'place-lower', 'raise-coarse', 'fine-focus']);
   await waitAll(page, 'p6-magnifier-microscope', ['p6mm-t1', 'p6mm-t2']);
 };
 
@@ -406,18 +411,16 @@ D['b6-cell-division'] = async function (page) {
 };
 
 D['b6-lab-field'] = async function (page) {
-  // the yes/no key: moss (no vessels), fern (vessels, no seeds), gymnosperm (seeds, no fruit), angiosperm (fruit)
-  const answer = async (q, yes) => {
-    const row = page.locator(EX + 'span').filter({ hasText: q }).first().locator('xpath=ancestor::div[1]');
-    await row.locator('button').filter({ hasText: yes ? /Có/ : /Không/ }).first().click();
-  };
-  const Q1 = /^1\. Thân cây/, Q2 = /^2\. Cây có tạo hạt/, Q3 = /^3\. Cây có hoa/;
-  await answer(Q1, false);
+  const go = async (sample, group) => { await tap(page, '[data-role="case-' + sample + '"]'); await tap(page, '[data-role="out-' + group + '"]'); };
+  await go('s2', 'angiosperm');                    // wrong: closed until a new one is right
+  await go('s1', 'fern');
   await waitTask(page, 'b6lf-t1');
-  await answer(Q1, true); await answer(Q2, false);
-  await answer(Q2, true); await answer(Q3, false);
-  await answer(Q3, true);
-  await waitAll(page, 'b6-lab-field', ['b6lf-t1', 'b6lf-t2']);
+  await go('s2', 'pending');
+  await waitTask(page, 'b6lf-t3');
+  await go('s3', 'moss');
+  await go('s4', 'angiosperm');
+  await go('s6', 'gymnosperm');
+  await waitAll(page, 'b6-lab-field', ['b6lf-t1', 'b6lf-t2', 'b6lf-t3']);
 };
 
 D['b6-organisms'] = async function (page) {
@@ -637,8 +640,6 @@ D['b6-protists-fungi'] = async function (page) {
   await waitAll(page, 'b6-protists-fungi', ['classify-one', 'classify-both']);
 };
 
-module.exports = D;
-
 D['c6-materials'] = async function (page) {
   const role = (r) => tap(page, '[data-role="' + r + '"]');
   await role('item-window');
@@ -690,8 +691,6 @@ D['c6-separation'] = async function (page) {
   await waitAll(page, 'c6-separation', ['solve-two', 'solve-all-three']);
 };
 
-module.exports = D;
-
 D['m6-chance'] = async function (page) {
   // tab 1: predict, toss, count the heads on screen, choose heads / 10; two right rounds in a row
   for (let i = 0; i < 25 && !(await checked(page, 'toss-10')); i++) {
@@ -720,8 +719,6 @@ D['m6-chance'] = async function (page) {
   }
   await waitAll(page, 'm6-chance', ['toss-10', 'toss-100']);
 };
-
-module.exports = D;
 
 D['m6-fraction-ops'] = async function (page) {
   // two sums right on the first try in tabs 1 and 2; in tab 3 one "find a part" story and one "find the whole" story
@@ -754,6 +751,156 @@ D['m6-decimals'] = async function (page) {
   await guess('n1', '-5');      // -4.6 to the nearest whole number
   await guess('n4', '-6.5');    // -6.53 to the nearest tenth
   await waitAll(page, 'm6-decimals', ['round-down', 'round-up', 'round-neg']);
+};
+
+D['b6-lab-microbes'] = async function (page) {
+  const go = async (batch, out) => { await tap(page, '[data-role="case-' + batch + '"]'); await tap(page, '[data-role="out-' + out + '"]'); };
+  await go('b3', 'short');                         // wrong reason: closed until a new one is right
+  await go('b2', 'good');
+  await go('b3', 'killed');
+  await waitTask(page, 'b6lm-t1');
+  await go('b5', 'good');
+  await waitTask(page, 'b6lm-t2');
+  await go('b4', 'nostarter');
+  await waitAll(page, 'b6-lab-microbes', ['b6lm-t1', 'b6lm-t2', 'b6lm-t3']);
+};
+
+D['p6-star-north'] = async function (page) {
+  // part 1: two cities right at the first guess (21 degrees = 2 fists, 38 degrees = 4 fists)
+  await tap(page, '[data-pred-fists="2"]');
+  await tap(page, '[data-city="seoul"]');
+  await tap(page, '[data-pred-fists="4"]');
+  await waitTask(page, 'predict-fists');
+  // part 2: two nights right at the first guess, then 4 hours with the slider (moved by keys)
+  await tap(page, '[data-pred-spot="3"]');
+  await tap(page, '[data-night="april"]');
+  await tap(page, '[data-pred-spot="1"]');
+  await page.locator('[data-role="night-hours"]').focus();
+  for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
+  await waitAll(page, 'p6-star-north', ['predict-fists', 'rotate-sky']);
+};
+
+D['p6-intro-safety'] = async function (page) {
+  // sign and safe action right at the first try, situation by situation
+  for (const id of ['electric', 'hot', 'corrosive']) {
+    await tap(page, '[data-scene="' + id + '"]');
+    await tap(page, '[data-sign="' + id + '"]');
+    await tap(page, '[data-action="good"]');
+  }
+  await waitAll(page, 'p6-intro-safety', ['p6is-t1', 'p6is-t2']);
+};
+
+D['b6-lab-cells'] = async function (page) {
+  await tap(page, '[data-role="try"]');            // cover first: the work gets stuck
+  await tap(page, '[data-role="up-peel"]');        // peel, cover, blot, mount, focus
+  await waitTask(page, 'b6lc-t1');
+  await tap(page, '[data-role="up-mount"]');
+  await tap(page, '[data-role="up-mount"]');       // peel, mount, cover, blot, focus
+  await tap(page, '[data-role="try"]');
+  await waitTask(page, 'b6lc-t2');
+  await tap(page, '[data-role="mode-fault"]');
+  const go = async (slide, why) => { await tap(page, '[data-role="case-' + slide + '"]'); await tap(page, '[data-role="why-' + why + '"]'); };
+  await go('fold', 'pale');                        // wrong: closed until a new one is right
+  await go('thick', 'thick');
+  await go('off', 'off');
+  await go('pale', 'pale');
+  await waitAll(page, 'b6-lab-cells', ['b6lc-t1', 'b6lc-t2', 'b6lc-t3']);
+};
+
+D['b6-plants'] = async function (page) {
+  const go = async (sample, clue, group) => {
+    await tap(page, '[data-role="pick-' + sample + '"]');
+    await tap(page, '[data-role="trait-' + clue + '"]');
+    await tap(page, '[data-role="guess-' + group + '"]');
+  };
+  await go('bean', 'seedClosed', 'angiosperm');
+  await go('moss', 'sporePlain', 'fern');       // wrong group: not counted
+  await go('cycad', 'seedOpen', 'gymnosperm');
+  await waitTask(page, 'try-two');
+  await go('clover', 'sporeTubes', 'fern');
+  await go('moss', 'sporePlain', 'moss');       // open again after a new right answer
+  await waitAll(page, 'b6-plants', ['try-two', 'try-all']);
+};
+
+D['b6-animals'] = async function (page) {
+  const go = async (animal, clue, group) => {
+    await tap(page, '[data-role="pick-' + animal + '"]');
+    await tap(page, '[data-role="trait-' + clue + '"]');
+    await tap(page, '[data-role="guess-' + group + '"]');
+  };
+  await go('penguin', 'feathers', 'bird');
+  await go('seahorse', 'gills', 'reptile');   // wrong group: not counted
+  await go('crab', 'joints', 'arthropod');
+  await waitTask(page, 'try-two');
+  await go('seahorse', 'gills', 'fish');      // open again after a new right answer
+  await go('platypus', 'fur', 'mammal');
+  await waitAll(page, 'b6-animals', ['try-two', 'try-four']);
+};
+
+D['b6-biodiversity'] = async function (page) {
+  // each pair: which place has more kinds of plants (left, right, same), then why; only the first guess counts
+  const pairs = [['desert-rainforest', 'right', 'water'], ['desert-tundra', 'same', 'each'], ['iceland-srilanka', 'right', 'cold'], ['borneo-arabia', 'left', 'water']];
+  for (const [id, more, why] of pairs) for (const role of ['case-' + id, 'more-' + more, 'why-' + why]) await tap(page, '[data-role="' + role + '"]');
+  await waitAll(page, 'b6-biodiversity', ['compare-both', 'spot-water-role']);
+};
+
+D['p6-weight-gravity'] = async function (page) {
+  const guess = async (item, i) => {
+    await tap(page, `.p6wg-wrap [data-role="item-${item}"]`);
+    await tap(page, `.p6wg-wrap [data-role="guess-${i}"]`);
+  };
+  await guess('book', 0);   // wrong: closed until another object is guessed right
+  await guess('apple', 1);
+  await guess('book', 3);
+  await waitTask(page, 'try-two');
+  await guess('bag', 0);
+  await guess('mystery', 2);
+  await waitAll(page, 'p6-weight-gravity', ['try-two', 'try-all']);
+};
+
+D['p6-friction-drag'] = async function (page) {
+  const role = (r) => tap(page, `.p6fd-wrap [data-role="${r}"]`);
+  const play = async (id, picks) => {
+    await role(`case-${id}`);
+    for (const p of picks) await role(`opt-${p}`);
+    await role('check');
+  };
+  await play('load', ['same']);   // wrong: closed until another challenge is right
+  await play('rank', ['ice', 'wood', 'carpet']);
+  await play('load', ['more']);
+  await waitTask(page, 'try-two');
+  await play('grip', ['two-carpet']);
+  await waitAll(page, 'p6-friction-drag', ['try-two', 'try-all']);
+};
+
+D['p6-energy-forms'] = async function (page) {
+  const go = async (item, form) => {
+    await tap(page, '[data-role="case-' + item + '"]');
+    await tap(page, '[data-role="form-' + form + '"]');
+  };
+  await go('windFan', 'kinetic');
+  await go('foodFuel', 'chemical');
+  await waitTask(page, 'try-two');
+  await go('campfire', 'light');      // only one of the two forms: not counted
+  await go('damWater', 'potential');  // a new right answer opens the campfire again
+  await go('battery', 'electrical');
+  await go('campfire', 'both');
+  await waitAll(page, 'p6-energy-forms', ['try-two', 'try-five']);
+};
+
+D['p6-energy-saving'] = async function (page) {
+  const go = async (device, useful, waste) => {
+    await tap(page, '[data-role="dev-' + device + '"]');
+    await tap(page, '[data-role="useful-' + useful + '"]');
+    await tap(page, '[data-role="waste-' + waste + '"]');
+  };
+  await go('ledLamp', 'light', 'heat');
+  await go('fan', 'kinetic', 'heat');
+  await waitTask(page, 'try-two');
+  await go('electricStove', 'thermal', 'none');  // wrong waste: not counted
+  await go('incandescent', 'light', 'heat');     // a new right answer opens the stove again
+  await go('electricStove', 'thermal', 'heat');
+  await waitAll(page, 'p6-energy-saving', ['try-two', 'try-all']);
 };
 
 module.exports = D;

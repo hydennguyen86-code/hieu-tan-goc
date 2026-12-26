@@ -1,198 +1,187 @@
+/* Widget for m9-parabola: find the graph, compare widths, find the mirror point. The result comes after the guess; only the first guess
+ * of each case counts. Task ids are old: "flip-sign" = Find the graph, "compare-width" = Compare widths, "check-symmetry" = Find a point. */
 (function (root) {
   'use strict';
-  var KL = root.KL;
-  var ui = KL.ui;
+  var KL = root.KL, NEED = 3;
+  function q(vi, en) { return { vi: vi, en: en }; }
+  function round2(n) { return Math.round(n * 100) / 100; }
+  function y(a, x) { return round2(a * x * x); }
+  function tableValues(a, xs) { return (xs || [-2, -1, 0, 1, 2]).map(function (x) { return { x: x, y: y(a, x) }; }); }
 
-  var PAPER = '#f8fafc';
-  var INK = '#1e293b';
-  var MUTED = '#64748b';
-  var BLUE = '#2563eb';
-  var ORANGE = '#ea580c';
-  var GREEN = '#16a34a';
-  var GRID = '#e2e8f0';
-
-  function round2(n) {
-    return Math.round(n * 100) / 100;
+  /** First tries of a group of cases. A miss locks the case until a NEW case is right the first time;
+   *  when every case left is locked, all of them open again. */
+  function marks(ids) {
+    var ok = {}, lock = {};
+    return {
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
+          }
+        }
+        return out;
+      }
+    };
   }
 
-  function y(a, x) {
-    return round2(a * x * x);
+  /* Find the graph: a = coefficient; shapes A to D: up, down, rise (left below, right above), fall (left above, right below) */
+  var SIGN = [
+    { say: q('Hình nào là đồ thị của y = −0,4x²?', 'Which picture is the graph of y = −0.4x²?'), a: -0.4, shapes: ['up', 'rise', 'down', 'fall'], answer: 2, why: q('x² không âm, nhân với −0,4 thì y không bao giờ dương. Cả hai nhánh nằm dưới Ox.', 'x² is never negative, so times −0.4 it is never positive. Both branches lie below the x-axis.') },
+    { say: q('Đồ thị y = ax² đi qua điểm (−3; 4,5). Đó là hình nào?', 'The graph of y = ax² passes through (−3, 4.5). Which picture is it?'), a: 0.5, shapes: ['up', 'fall', 'rise', 'down'], answer: 0, why: q('Tại x = −3 có y = 4,5 dương nên a dương. Khi đó y không âm ở cả hai bên.', 'At x = −3, y = 4.5 is positive, so a is positive. Then y is not negative on either side.') },
+    { say: q('Đồ thị y = ax² đi qua điểm (4; −4). Đó là hình nào?', 'The graph of y = ax² passes through (4, −4). Which picture is it?'), a: -0.25, shapes: ['fall', 'up', 'rise', 'down'], answer: 3, why: q('Tại x = 4 có y âm nên a âm. Bên trái, x² vẫn dương nên y cũng âm.', 'At x = 4, y is negative, so a is negative. On the left x² is still positive, so y is negative there too.') },
+    { say: q('Hình nào là đồ thị của y = (√5 − 2)x²?', 'Which picture is the graph of y = (√5 − 2)x²?'), a: Math.sqrt(5) - 2, shapes: ['down', 'up', 'fall', 'rise'], answer: 1, why: q('√5 lớn hơn √4 = 2 nên √5 − 2 là số dương. Đồ thị nằm trên Ox.', '√5 is more than √4 = 2, so √5 − 2 is positive. The graph lies above the x-axis.') }
+  ];
+  var N = q('Hẹp hơn', 'Narrower'), W = q('Rộng hơn', 'Wider'), E = q('Rộng bằng', 'Same width'), X = q('Không so được', 'Cannot compare');
+  /* Compare widths with y = x² */
+  var WIDTH = [
+    { eq: q('y = 4x²', 'y = 4x²'), a: 4, picks: [W, N, E, X], answer: 1, why: q('Muốn lên tới y = 4, đồ thị này đi ngang có 1, còn y = x² phải đi ngang 2.', 'To reach y = 4 this graph goes only 1 across, while y = x² has to go 2 across.') },
+    { eq: q('y = −x²', 'y = −x²'), a: -1, picks: [N, W, X, E], answer: 3, why: q('Dấu trừ chỉ lật hình xuống. |−1| = |1| nên hai hình khít nhau khi lật.', 'The minus sign only flips the graph. |−1| = |1|, so the two match when flipped.') },
+    { eq: q('y = −0,25x²', 'y = −0.25x²'), a: -0.25, picks: [W, E, X, N], answer: 0, why: q('Phải đi ngang 4 thì y mới tới −4, còn y = x² đi ngang 2 đã tới 4. Độ rộng chỉ theo |a|.', 'It goes 4 across to reach −4, while y = x² goes 2 across to reach 4. The width follows |a| only.') },
+    { eq: q('y = −3x²', 'y = −3x²'), a: -3, picks: [E, X, N, W], answer: 2, why: q('Tại x = 1, đồ thị này đã xuống tới −3, còn y = x² mới lên tới 1. |−3| lớn hơn 1.', 'At x = 1 this graph is already down at −3, while y = x² is only up at 1. |−3| is larger than 1.') }
+  ];
+  /* Find a point: p is on the graph; at, to = label places [x, y, anchor] of p and of its mirror point */
+  var POINT = [
+    { p: [-3, 4], picks: [[-3, -4], [4, -3], [3, -4], [3, 4]], answer: 3, at: [108, 82, 'end'], to: [292, 82, 'start'] },
+    { p: [2, -5], picks: [[-2, 5], [-2, -5], [2, 5], [-5, 2]], answer: 1, at: [272, 276, 'start'], to: [128, 276, 'end'] },
+    { p: [-5, -2], picks: [[5, 2], [-2, -5], [5, -2], [-5, 2]], answer: 2, at: [66, 256, 'middle'], to: [334, 256, 'middle'] },
+    { p: [4, 1], picks: [[-4, 1], [4, -1], [1, 4], [-4, -1]], answer: 0, at: [312, 50, 'middle'], to: [88, 50, 'middle'] }
+  ];
+  var MODES = ['sign', 'width', 'point'], CASES = { sign: SIGN, width: WIDTH, point: POINT }, TASK = { sign: 'flip-sign', width: 'compare-width', point: 'check-symmetry' };
+  var NAME = { sign: q('Tìm đồ thị', 'Find the graph'), width: q('So độ rộng', 'Compare widths'), point: q('Tìm điểm', 'Find a point') };
+
+  function n(v) { return String(v).replace('-', '−'); }
+  function pt(p) { return q('(' + n(p[0]) + '; ' + n(p[1]) + ')', '(' + n(p[0]) + ', ' + n(p[1]) + ')'); }
+  function join(a, b) { return b ? q(a.vi + ' ' + b.vi, a.en + ' ' + b.en) : a; }
+  function whyOf(m, c) {
+    if (m !== 'point') return c.why;
+    var p = pt(c.p), r = pt(c.picks[c.answer]), v = c.p[0] * c.p[0];
+    return q('Vì (−' + Math.abs(c.p[0]) + ')² = ' + Math.abs(c.p[0]) + '² = ' + v + ' nên hai bên có cùng một y. ' + p.vi + ' và ' + r.vi + ' đối xứng nhau qua Oy.', '(−' + Math.abs(c.p[0]) + ')² = ' + Math.abs(c.p[0]) + '² = ' + v + ', so both sides have the same y. ' + p.en + ' and ' + r.en + ' are mirror images in the y-axis.');
   }
-
-  function tableValues(a, xs) {
-    var list = xs || [-2, -1, 0, 1, 2];
-    return list.map(function (xv) {
-      return { x: xv, y: y(a, xv) };
-    });
+  function storyOf(m, c) {
+    if (m === 'sign') return c.say;
+    if (m === 'width') return q('So với parabol y = x² nét đứt, parabol ' + c.eq.vi + ' thế nào?', 'Compared with the dashed parabola y = x², what is the parabola ' + c.eq.en + ' like?');
+    var p = pt(c.p); return q('Đồ thị y = ax² đi qua ' + p.vi + '. Điểm nào chắc chắn cũng nằm trên đồ thị?', 'The graph of y = ax² passes through ' + p.en + '. Which point must also be on it?');
   }
+  var AGAIN = q('Con làm đúng một câu mới rồi quay lại câu này.', 'Get a new question right, then come back to this one.');
+  var REOPEN = q('Các câu còn lại đã mở lại, con thử lần nữa.', 'The remaining ones are open again, so have another go.');
+  var FREED = q('Câu làm sai lúc trước đã mở lại.', 'The one you missed is open again.');
+  var DONE = q('Câu này đoán rồi. Con chọn câu khác nhé.', 'You have guessed this one. Pick another question.');
 
-  var model = {
-    y: y,
-    tableValues: tableValues
-  };
-
-  function fmtNum(n) {
-    if (Object.is(n, -0) || n === 0) return '0';
-    return String(round2(n)).replace('.', ',');
-  }
-
-  function buildParabolaSvg(a) {
-    var w = 360;
-    var h = 230;
-    var cx = 180;
-    var cy = 118;
-    var sx = 46;
-    var sy = 16;
-
-    var gridLines = '';
-    for (var gx = -3; gx <= 3; gx++) {
-      var px = cx + gx * sx;
-      gridLines += '<line x1="' + px + '" y1="18" x2="' + px + '" y2="216" stroke="' + GRID + '" stroke-width="1"/>';
+  function lab(host, ctx) {
+    var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear, S = KL.svg;
+    KL.ui.addStyle('m9-parabola-w', '.m9pb .kl-svg{max-width:460px;display:block;margin:.6rem auto}.m9pb .wk-seg button{min-height:46px;min-width:48px}.m9pb .wk-group{margin-top:.6rem}');
+    var ids = [0, 1, 2, 3], book = {}, st = { mode: 'sign', at: {}, seen: {}, note: {} }, redraw = [], told = '';
+    MODES.forEach(function (m) { book[m] = marks(ids); st.at[m] = 0; st.seen[m] = null; st.note[m] = null; });
+    function now() { return CASES[st.mode][st.at[st.mode]]; }
+    /** A labelled group of buttons, made once; look(value) is read again after each press. */
+    function seg(role, label, values, look, press) {
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v);
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== o.label.vi) { clear(b.el).appendChild(bi(o.label)); b.was = o.label.vi; }
+        });
+      });
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(label)]), h('div.wk-seg', { role: 'group', 'data-role': role }, btns.map(function (b) { return b.el; }))]);
     }
-    for (var gy = -6; gy <= 6; gy += 2) {
-      var py = cy - gy * sy;
-      gridLines += '<line x1="28" y1="' + py + '" x2="332" y2="' + py + '" stroke="' + GRID + '" stroke-width="1"/>';
+    var wrap = h('div.m9pb'), story = h('div.wk-readout', { 'data-role': 'story' }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
+    var pic = S.create(400, 336, { alt: q('Hình của câu đang chọn, kết quả hiện ra sau khi con đoán', 'Picture of the chosen question; the result appears after your guess') });
+    pic.setAttribute('data-role', 'picture');
+    host.appendChild(wrap);
+    wrap.appendChild(seg('mode', q('Con làm phần nào?', 'Which part?'), MODES, function (m) { return { pressed: st.mode === m, label: NAME[m] }; }, function (m) { st.mode = m; }));
+    wrap.appendChild(seg('case', q('Chọn một câu', 'Pick a question'), ids, function (i) {
+      var b = book[st.mode], m = b.ok[i] ? 'ok' : b.lock[i] ? 'lock' : '', s = (i + 1) + (m === 'ok' ? ' ✓' : m ? ' ✗' : '');
+      return { pressed: st.at[st.mode] === i, mark: m, label: q(s, s) };
+    }, function (i) {
+      var m = st.mode;
+      if (book[m].lock[i]) { st.note[m] = join(q('Câu ' + (i + 1) + ' đang để sau.', 'Number ' + (i + 1) + ' is waiting.'), AGAIN); return; }
+      st.at[m] = i; st.seen[m] = null; st.note[m] = null;
+    }));
+    wrap.appendChild(story);
+    wrap.appendChild(pic);
+    wrap.appendChild(seg('pick', q('Con đoán', 'Your guess'), ids, function (i) {
+      var m = st.mode;
+      return { pressed: st.seen[m] === i, label: m === 'sign' ? q('ABCD'[i], 'ABCD'[i]) : m === 'width' ? now().picks[i] : pt(now().picks[i]) };
+    }, guess));
+    wrap.appendChild(msg);
+
+    function guess(i) {
+      var m = st.mode, c = now(), k = st.at[m], b = book[m];
+      if (b.ok[k] || b.lock[k]) { st.note[m] = DONE; return; }   // an opened-again question may be guessed afresh
+      var right = i === c.answer, res = b.guess(k, right);
+      st.seen[m] = i;
+      st.note[m] = join(join(right ? q('Đúng.', 'Right.') : q('Chưa đúng.', 'Not yet.'), whyOf(m, c)), right ? (res.freed ? FREED : null) : res.reopened ? REOPEN : AGAIN);
+      if (b.count() >= NEED) ctx.done(TASK[m]);
     }
 
-    var pts = [];
-    for (var i = -30; i <= 30; i++) {
-      var xv = i * 0.1;
-      var yv = a * xv * xv;
-      if (yv > 6.4 || yv < -6.4) continue;
-      var sxp = (cx + xv * sx).toFixed(1);
-      var syp = (cy - yv * sy).toFixed(1);
-      pts.push(sxp + ',' + syp);
+    /* ---------- pictures ---------- */
+    var INK = '#0f172a', RED = '#b91c1c', PURPLE = '#6d28d9', GREY = '#94a3b8', DARK = '#475569', GREEN = '#166534';
+    function text(x, y0, b, fill, anchor) { return S.t(x, y0, b.vi, b.en, { size: 22, weight: 700, fill: fill || INK, anchor: anchor }); }
+    function same(x, y0, s, fill, anchor) { return text(x, y0, q(s, s), fill, anchor); }
+    function stroke(cls, d, color, w, more) { return '<path class="' + cls + '" d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + w + '"' + (more || '') + '/>'; }
+    /** y = f(x) on the origin (ox, oy) with u units for 1, kept inside |y| <= top and |x| <= side */
+    function curve(cls, f, ox, oy, u, side, top, color, w, more) {
+      var d = '';
+      for (var i = -200; i <= 200; i++) { var x = side * i / 200, v = f(x); if (Math.abs(v) <= top) d += (d ? ' L' : 'M') + (ox + u * x).toFixed(2) + ',' + (oy - u * v).toFixed(2); }
+      return stroke(cls, d, color, w, more);
     }
-
-    var strokeColor = a > 0 ? BLUE : ORANGE;
-    var dots = '';
-    var sampleXs = [-2, -1, 0, 1, 2];
-    sampleXs.forEach(function (xv) {
-      var yv = a * xv * xv;
-      if (yv <= 6.2 && yv >= -6.2) {
-        var dx = (cx + xv * sx).toFixed(1);
-        var dy = (cy - yv * sy).toFixed(1);
-        dots += '<circle cx="' + dx + '" cy="' + dy + '" r="4.5" fill="' + strokeColor + '" stroke="' + PAPER + '" stroke-width="1.5"/>';
-      }
-    });
-
-    var dirVi = a > 0 ? 'a > 0: nằm trên Ox' : 'a < 0: nằm dưới Ox';
-    var dirEn = a > 0 ? 'a > 0: above Ox' : 'a < 0: below Ox';
-
-    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" role="img" aria-label="Đồ thị hàm số y = ax²">' +
-      '<rect x="0" y="0" width="' + w + '" height="' + h + '" rx="10" fill="' + PAPER + '"/>' +
-      gridLines +
-      '<line x1="28" y1="' + cy + '" x2="336" y2="' + cy + '" stroke="' + INK + '" stroke-width="1.6"/>' +
-      '<line x1="' + cx + '" y1="216" x2="' + cx + '" y2="16" stroke="' + INK + '" stroke-width="1.6"/>' +
-      '<polygon points="338,' + cy + ' 330,' + (cy - 4) + ' 330,' + (cy + 4) + '" fill="' + INK + '"/>' +
-      '<polygon points="' + cx + ',12 ' + (cx - 4) + ',20 ' + (cx + 4) + ',20" fill="' + INK + '"/>' +
-      '<text x="342" y="' + (cy + 5) + '" font-size="15" font-weight="700" fill="' + INK + '">x</text>' +
-      '<text x="' + (cx + 10) + '" y="24" font-size="15" font-weight="700" fill="' + INK + '">y</text>' +
-      '<text x="' + (cx - 16) + '" y="' + (cy + 17) + '" font-size="15" fill="' + MUTED + '">O</text>' +
-      '<text x="' + (cx + sx - 4) + '" y="' + (cy + 17) + '" font-size="15" fill="' + MUTED + '">1</text>' +
-      '<text x="' + (cx + 2 * sx - 4) + '" y="' + (cy + 17) + '" font-size="15" fill="' + MUTED + '">2</text>' +
-      '<text x="' + (cx - sx - 10) + '" y="' + (cy + 17) + '" font-size="15" fill="' + MUTED + '">-1</text>' +
-      '<text x="' + (cx - 2 * sx - 10) + '" y="' + (cy + 17) + '" font-size="15" fill="' + MUTED + '">-2</text>' +
-      (pts.length > 1 ? '<polyline fill="none" stroke="' + strokeColor + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="' + pts.join(' ') + '"/>' : '') +
-      dots +
-      '<g class="bi-svg">' +
-      '<text class="vi" x="14" y="24" font-size="15" font-weight="700" fill="' + strokeColor + '">y = ' + fmtNum(a) + 'x² (' + dirVi + ')</text>' +
-      '<text class="en en-swap" x="14" y="24" font-size="15" font-weight="700" fill="' + strokeColor + '">y = ' + round2(a) + 'x² (' + dirEn + ')</text>' +
-      '</g>' +
-      '</svg>';
-  }
-
-  function mount(el, ctx) {
-    ui.addStyle('m9-pb-style', [
-      '.m9pb-wrap{display:flex;flex-direction:column;gap:10px}',
-      '.m9pb-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px}',
-      '.m9pb-ctrl input[type=range]{flex:1;min-width:140px;accent-color:#2563eb}',
-      '.m9pb-btns{display:flex;flex-wrap:wrap;gap:6px}',
-      '.m9pb-btn{border:1px solid #cbd5e1;background:#fff;color:#1e293b;border-radius:8px;padding:5px 10px;font-size:14px;font-weight:600;cursor:pointer}',
-      '.m9pb-btn.active{background:#2563eb;color:#fff;border-color:#2563eb}',
-      '.m9pb-tbl{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:8px;overflow:hidden}',
-      '.m9pb-tbl th,.m9pb-tbl td{border:1px solid #cbd5e1;padding:6px 8px;text-align:center}',
-      '.m9pb-tbl th{background:#f1f5f9;color:#1e293b}',
-      '.m9pb-note{font-size:14px;color:#334155;background:#eff6ff;border-left:4px solid #2563eb;padding:8px 10px;border-radius:6px}'
-    ].join(''));
-
-    var aValues = [-2, -1, -0.5, 0.5, 1, 2];
-    var state = { a: 1, sawNeg: false, sawNarrow: false, sawWide: false };
-
-    var wrap = ui.h('div.m9pb-wrap');
-    var ctrl = ui.h('div.m9pb-ctrl');
-    var label = ui.h('span', { style: 'font-weight:700;color:#1e293b;font-size:15px' });
-    var btns = ui.h('div.m9pb-btns');
-    var svgHost = ui.h('div.m9pb-svg');
-    var tblHost = ui.h('div');
-    var note = ui.h('div.m9pb-note');
-
-    function setA(val) {
-      state.a = val;
-      if (val < 0) {
-        state.sawNeg = true;
-        if (ctx && ctx.done) ctx.done('flip-sign');
-      }
-      if (Math.abs(val) >= 2) {
-        state.sawNarrow = true;
-      }
-      if (Math.abs(val) <= 0.5) {
-        state.sawWide = true;
-      }
-      if (state.sawNarrow && state.sawWide && ctx && ctx.done) {
-        ctx.done('compare-width');
-      }
-      if (ctx && ctx.done && val !== 1) {
-        ctx.done('check-symmetry');
-      }
-      render();
+    function shape(kind, a) {
+      var k = Math.abs(a);
+      return function (x) { return kind === 'up' ? k * x * x : kind === 'down' ? -k * x * x : (kind === 'rise' ? 1 : -1) * k * x * Math.abs(x); };
     }
+    function drawSign(c, pick) {
+      return c.shapes.map(function (kind, i) {
+        var x = 10 + 194 * (i % 2), y0 = 8 + 152 * Math.floor(i / 2), ox = x + 104, oy = y0 + 74, open = pick !== null, good = open && i === c.answer, bad = open && !good && i === pick;
+        return '<rect class="panel" x="' + x + '" y="' + y0 + '" width="186" height="148" rx="12" fill="#ffffff" stroke="' + (good ? GREEN : bad ? RED : '#cbd5e1') + '" stroke-width="' + (good || bad ? 5 : 2) + '"/>' +
+          stroke('axis', 'M' + (x + 44) + ',' + oy + ' H' + (x + 172) + ' M' + ox + ',' + (y0 + 138) + ' V' + (y0 + 10), GREY, 2) + curve('shape-' + kind, shape(kind, c.a), ox, oy, 13, 4.6, 4.6, PURPLE, 4) + same(x + 22, y0 + 30, 'ABCD'[i] , INK) +
+          (good ? same(x + 24, y0 + 134, '✓', GREEN) : bad ? same(x + 24, y0 + 134, '✗', RED) : '');
+      }).join('');
+    }
+    var U = 26, OY = 144;
+    function plane(xs, ys) {
+      var d = 'M16,' + OY + ' H384 M374,' + (OY - 6) + ' L384,' + OY + ' L374,' + (OY + 6) + ' M200,284 V8 M194,18 L200,8 L206,18', s = '', i;
+      for (i = -6; i <= 6; i++) if (i) d += ' M' + (200 + U * i) + ',' + (OY - 5) + ' V' + (OY + 5);
+      for (i = -5; i <= 5; i++) if (i) d += ' M195,' + (OY - U * i) + ' H205';
+      xs.forEach(function (x) { s += same(200 + U * x, OY + (x === 0 ? 0 : 26), n(x), DARK); });
+      ys.forEach(function (v) { s += same(186, OY - U * v + 7, n(v), DARK, 'end'); });
+      return stroke('axis', d, GREY, 2) + s;
+    }
+    function drawWidth(c, pick) {
+      return plane([-4, 4], []) + curve('base', function (x) { return x * x; }, 200, OY, U, 5, 4.9, '#64748b', 4, ' stroke-dasharray="8 6"') + (pick === null ? '' : curve('graph', function (x) { return c.a * x * x; }, 200, OY, U, 5.4, 4.9, PURPLE, 4)) +
+        stroke('key', 'M20,297 H56', '#64748b', 4, ' stroke-dasharray="8 6"') + same(66, 304, 'y = x²', DARK, 'start') + (pick === null ? '' : stroke('key', 'M180,297 H216', PURPLE, 4) + text(226, 304, c.eq, PURPLE, 'start'));
+    }
+    function drawPoint(c, pick) {
+      var a = c.p[1] / (c.p[0] * c.p[0]), r = c.picks[c.answer];
+      function dot(cls, p) { return '<circle class="' + cls + '" cx="' + (200 + U * p[0]) + '" cy="' + (OY - U * p[1]) + '" r="7" fill="#c2410c"/>'; }
+      var s = plane(c.p[1] > 0 ? [-2, 2] : [], []) + (pick === null ? '' : curve('graph', function (x) { return a * x * x; }, 200, OY, U, 6, 5.3, PURPLE, 4) + stroke('level', 'M' + (200 + U * c.p[0]) + ',' + (OY - U * c.p[1]) + ' H' + (200 + U * r[0]), '#1e3a8a', 2.5, ' stroke-dasharray="6 5"'));
+      s += dot('given', c.p) + text(c.at[0], c.at[1], pt(c.p), '#9a3412', c.at[2]);
+      if (pick === null) return s;
+      var t = c.picks[pick];
+      return s + dot('mirror', r) + text(c.to[0], c.to[1], pt(r), '#9a3412', c.to[2]) + (pick === c.answer ? '' : stroke('tried', 'M' + (193 + U * t[0]) + ',' + (OY - U * t[1] - 7) + ' l14,14 m0,-14 l-14,14', RED, 4));
+    }
+    var DRAW = { sign: drawSign, width: drawWidth, point: drawPoint };
 
     function render() {
-      ui.clear(label);
-      label.appendChild(ui.bi({ vi: 'Hệ số a = ' + fmtNum(state.a), en: 'Coefficient a = ' + state.a }, 'span'));
-
-      ui.clear(btns);
-      aValues.forEach(function (v) {
-        var b = ui.h('button', {
-          type: 'button',
-          class: 'm9pb-btn' + (state.a === v ? ' active' : ''),
-          onclick: function () { setA(v); }
-        }, 'a = ' + fmtNum(v));
-        btns.appendChild(b);
-      });
-
-      svgHost.innerHTML = buildParabolaSvg(state.a);
-
-      ui.clear(tblHost);
-      var rows = tableValues(state.a, [-2, -1, 0, 1, 2]);
-      var tbl = ui.h('table.m9pb-tbl');
-      var trX = ui.h('tr', null, [ui.h('th', null, 'x')]);
-      var trY = ui.h('tr', null, [ui.h('th', null, 'y = ax²')]);
-      rows.forEach(function (r) {
-        trX.appendChild(ui.h('td', null, fmtNum(r.x)));
-        trY.appendChild(ui.h('td', { style: 'font-weight:700;color:' + (state.a > 0 ? BLUE : ORANGE) }, fmtNum(r.y)));
-      });
-      tbl.appendChild(trX);
-      tbl.appendChild(trY);
-      tblHost.appendChild(tbl);
-
-      ui.clear(note);
-      var widthVi = Math.abs(state.a) >= 2 ? 'Nhánh hẹp hơn (dốc hơn) vì |a| lớn.' : (Math.abs(state.a) <= 0.5 ? 'Nhánh mở rộng hơn vì |a| nhỏ.' : 'Độ mở chuẩn (|a| = 1). Hai điểm (-x; y) và (x; y) luôn đối xứng qua Oy.');
-      var widthEn = Math.abs(state.a) >= 2 ? 'Narrower (steeper) branches since |a| is large.' : (Math.abs(state.a) <= 0.5 ? 'Wider branches since |a| is small.' : 'Standard width (|a| = 1). Points (-x, y) and (x, y) are symmetric across Oy.');
-      note.appendChild(ui.bi({ vi: widthVi, en: widthEn }, 'span'));
+      var m = st.mode, c = now(), done = book[m].count();
+      redraw.forEach(function (f) { f(); });
+      if (told !== m + st.at[m]) { clear(story).appendChild(bi(storyOf(m, c))); told = m + st.at[m]; }
+      pic.innerHTML = '<rect width="400" height="336" rx="16" fill="#f8fafc"/>' + DRAW[m](c, st.seen[m]);
+      if (S.pairLabels) S.pairLabels(pic);
+      clear(msg).appendChild(bi(st.note[m] || q('Con đoán đi rồi kết quả mới hiện. Đã đúng ' + done + ' câu.', 'Guess first, then the result appears. Right so far: ' + done + '.')));
     }
-
-    ctrl.appendChild(label);
-    ctrl.appendChild(btns);
-    wrap.appendChild(ctrl);
-    wrap.appendChild(svgHost);
-    wrap.appendChild(tblHost);
-    wrap.appendChild(note);
-    el.appendChild(wrap);
     render();
   }
-
-  mount.model = model;
-  KL.registerWidget('m9-parabola/drag-a', mount);
+  lab.model = { y: y, tableValues: tableValues, marks: marks, SIGN: SIGN, WIDTH: WIDTH, POINT: POINT, NEED: NEED };
+  KL.registerWidget('m9-parabola/drag-a', lab);
 })(typeof window !== 'undefined' ? window : globalThis);

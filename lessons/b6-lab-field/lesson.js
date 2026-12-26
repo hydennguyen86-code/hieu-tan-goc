@@ -1,114 +1,195 @@
+/* b6-lab-field — Thực hành: phân biệt các nhóm thực vật; tìm hiểu sinh vật ngoài thiên nhiên (v2)
+ * Nguồn tham khảo (truy cập 2026-12-25):
+ * - Chương trình GDPT 2018 môn KHTN 6; SGK KHTN 6 (Kết nối tri thức), các bài thực hành phân biệt các nhóm thực vật và tìm hiểu sinh vật ngoài thiên nhiên:
+ *   nhãn mẫu 5 cm x 8 cm để trong túi nylon, ghi tên loài, nơi thu, môi trường sống, ngày lấy, người lấy; kính lúp cho loài nhỏ, ống nhòm cho loài ở xa; khoá miệng vợt; thả mẫu về chỗ cũ.
+ *   Sách cho dùng panh với loài có nọc; bài này cố ý không theo: trẻ chỉ đứng xa.
+ * All drawings and questions are self-made. Facts checked on 2026-12-25:
+ * - Stings: tell an adult; swollen lips, mouth or throat or trouble breathing need an ambulance (https://www.nhs.uk/conditions/insect-bites-and-stings/;
+ *   https://www.nhs.uk/conditions/anaphylaxis/). Do not disturb hives, do not swat, move away slowly (https://www.nemours.org/kidshealth/parents/articles/bee-stings.html).
+ * - Stick insects look like sticks and keep still; a few species can change their shade (https://en.wikipedia.org/wiki/Phasmatodea).
+ * - Mosses have no vessels and take up water through their surface, spores in a capsule (https://en.wikipedia.org/wiki/Moss); ferns have vessels and spores under the leaf
+ *   (https://en.wikipedia.org/wiki/Fern); bare seeds on cones (https://en.wikipedia.org/wiki/Gymnosperm); jointed legs and a hard outer cover (https://en.wikipedia.org/wiki/Arthropod).
+ */
 (function (root) {
   'use strict';
-
   var KL = root.KL;
-  var S = {
-    wrap: function (inner, h) {
-      return '<svg viewBox="0 0 400 ' + (h || 220) + '" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>';
-    },
-    rect: function (x, y, w, h, rx, fill, stroke, sw) {
-      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 8) + '" fill="' + fill + '" stroke="' + (stroke || 'none') + '" stroke-width="' + (sw || 1.5) + '"/>';
-    },
-    line: function (x1, y1, x2, y2, stroke, sw) {
-      return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + stroke + '" stroke-width="' + (sw || 2) + '"/>';
-    },
-    t: function (x, y, vi, en, o) {
-      o = o || {};
-      return KL.svg.t(x, y, vi, en, {
-        size: o.size || 19,
-        weight: o.bold ? 700 : (o.weight || 500),
-        fill: o.fill || '#0f172a',
-        anchor: o.anchor || 'middle'
+  var INK = '#1e293b', MUTED = '#475569', PAPER = '#f8fafc', LINE = '#334155';
+  var BLUE = '#1d4ed8', GREEN = '#15803d', RUST = '#b45309', RED = '#b91c1c';
+
+  function q(vi, en) { return { vi: vi, en: en }; }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function r1(v) { return Math.round(v * 10) / 10; }
+
+  /* A label: Vietnamese 23, English 18 under it; the same text in both languages is written once. */
+  function T(x, y, vi, en, o) {
+    o = o || {};
+    var at = '" text-anchor="' + (o.anchor || 'middle') + '" font-size="';
+    if (!en || en === vi) return '<text x="' + r1(x) + '" y="' + r1(y) + at + '23" font-weight="700" fill="' + (o.fill || INK) + '">' + esc(vi) + '</text>';
+    return '<g class="bi-svg">' +
+      '<text class="vi" x="' + r1(x) + '" y="' + r1(y) + at + '23" font-weight="700" fill="' + (o.fill || INK) + '">' + esc(vi) + '</text>' +
+      '<text class="en" x="' + r1(x) + '" y="' + r1(y + 25) + at + '18" font-weight="600" fill="' + MUTED + '">' + esc(en) + '</text></g>';
+  }
+  function svgWrap(h, body) {
+    return '<svg viewBox="0 0 400 ' + h + '" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="' + h + '" rx="14" fill="' + PAPER + '"/>' + body + '</svg>';
+  }
+  function dot(x, y, r, fill, stroke, w) { return '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(r) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (w || 1.5) + '"' : '') + '/>'; }
+  function oval(x, y, rx, ry, fill, stroke, w) { return '<ellipse cx="' + r1(x) + '" cy="' + r1(y) + '" rx="' + r1(rx) + '" ry="' + r1(ry) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (w || 2) + '"' : '') + '/>'; }
+  function box(x, y, w, h, fill, stroke, rx) { return '<rect x="' + r1(x) + '" y="' + r1(y) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + (rx || 0) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="2.5"' : '') + '/>'; }
+  function curve(d, stroke, w) { return '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function blob(d, fill, stroke, w) { return '<path d="' + d + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + (w || 2.5) + '" stroke-linejoin="round"' : '') + '/>'; }
+  function arrow(x1, y1, x2, y2, col) {
+    var a = Math.atan2(y2 - y1, x2 - x1);
+    function p(t) { return r1(x2 - 12 * Math.cos(a + t)) + ' ' + r1(y2 - 12 * Math.sin(a + t)); }
+    return curve('M ' + x1 + ' ' + y1 + ' L ' + x2 + ' ' + y2 + ' M ' + p(0.6) + ' L ' + x2 + ' ' + y2 + ' L ' + p(-0.6), col || MUTED, 3.5);
+  }
+  /* A path written around (0, 0), moved to (x, y), k times as large; f = -1 mirrors it. */
+  function sh(d, x, y, k, f) { return d.replace(/(-?[\d.]+) (-?[\d.]+)/g, function (_, a, b) { return r1(x + a * k * (f || 1)) + ' ' + r1(y + b * k); }); }
+  /* A leaf from (x, y), a = angle in degrees (0 = right, 90 = up). */
+  function leaf(x, y, len, w, a, fill, stroke) {
+    var c = Math.cos(a * Math.PI / 180), s = -Math.sin(a * Math.PI / 180);
+    function p(u, v) { return r1(x + u * c - v * s) + ' ' + r1(y + u * s + v * c); }
+    return blob('M ' + p(0, 0) + ' Q ' + p(len * 0.45, -w) + ' ' + p(len, 0) + ' Q ' + p(len * 0.45, w) + ' ' + p(0, 0) + ' Z', fill || '#4ade80', stroke || GREEN, 1.5);
+  }
+  function at(x, y, k) { return function (a, b) { return r1(x + a * k) + ' ' + r1(y + b * k); }; }
+  function seg(x1, y1, x2, y2, col, w) { return curve('M ' + r1(x1) + ' ' + r1(y1) + ' L ' + r1(x2) + ' ' + r1(y2), col || LINE, w || 3); }
+  /* A number or letter in a white square. */
+  function badge(x, y, n) { return box(x - 17, y - 17, 34, 34, '#ffffff', INK, 8) + T(x, y + 8, n); }
+  function lens(x, y, r, a) { var c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return seg(x + r * c, y + r * s, x + r * 2.1 * c, y + r * 2.1 * s, '#475569', 9) + dot(x, y, r, 'rgba(224,242,254,0.12)', '#0284c7', 5); }
+  function person(x, y, k, col) { return dot(x, y - 50 * k, 9 * k, '#fcd9b6', LINE, 1.5) + box(x - 9 * k, y - 41 * k, 18 * k, 22 * k, col || '#60a5fa', LINE, 4) + seg(x - 5 * k, y - 18 * k, x - 5 * k, y, LINE, 5 * k) + seg(x + 5 * k, y - 18 * k, x + 5 * k, y, LINE, 5 * k); }
+  var WOOD = '#92400e';
+  var SPORE = '#a16207';
+  var VES = '#0284c7';
+  /* One moss plant; y = ground. */
+  function mossOne(x, y, k) {
+    var s = curve(sh('M 0 0 L -9 13 M 0 0 L 1 16 M 0 0 L 9 12', x, y, k), WOOD, 1.5);
+    [[-1, 0], [1, -4], [-1, -9], [1, -13], [-1, -18], [1, -22], [-1, -26], [1, -30]].forEach(function (c) { s += leaf(x, y + c[1] * k, 14 * k, 5 * k, c[0] > 0 ? 35 : 145, '#4ade80'); });
+    return s + curve(sh('M 0 0 L 0 -34', x, y, k), GREEN, 2.5) + curve(sh('M 0 -34 L 1 -56', x, y, k), SPORE, 2) + oval(x + 1 * k, y - 61 * k, 4.5 * k, 7 * k, '#eab308', SPORE, 1.5);
+  }
+  /* A leaf cut into many leaflets, from (x, y); bend moves its middle. */
+  function frond(x, y, len, a, bend, fill, dots) {
+    var c = Math.cos(a * Math.PI / 180), n = -Math.sin(a * Math.PI / 180), out = '', back = '', spots = '', N = Math.max(6, Math.round(len / 9));
+    function q2(t) { var u = t * len, v = bend * 4 * t * (1 - t); return [x + u * c + v * n, y + u * n - v * c]; }
+    for (var i = 1; i <= N; i++) {
+      var t = 0.12 + 0.86 * i / N, p = q2(t), e = q2(t - 0.02), dir = Math.atan2(-(p[1] - e[1]), p[0] - e[0]) * 180 / Math.PI, L = len * 0.24 * (1.12 - t);
+      [58, -58].forEach(function (d) {
+        out += leaf(p[0], p[1], L, L * 0.28, dir + d, fill || '#22c55e');
+        if (dots) [0.35, 0.68].forEach(function (f) { spots += dot(p[0] + L * f * Math.cos((dir + d) * Math.PI / 180), p[1] - L * f * Math.sin((dir + d) * Math.PI / 180), 2.6, SPORE); });
       });
     }
-  };
+    var a0 = q2(0), a1 = q2(1), m = q2(0.5);
+    back = curve('M ' + r1(a0[0]) + ' ' + r1(a0[1]) + ' Q ' + r1(2 * m[0] - (a0[0] + a1[0]) / 2) + ' ' + r1(2 * m[1] - (a0[1] + a1[1]) / 2) + ' ' + r1(a1[0]) + ' ' + r1(a1[1]), '#166534', 2.5);
+    return out + back + spots;
+  }
+  function roots(x, y, k) { return curve(sh('M 0 0 Q -4 12 -22 20 M -10 13 L -14 26 M 0 0 L 2 28 M 0 0 Q 6 12 24 18 M 11 12 L 16 25', x, y, k), WOOD, 2.5); }
+  function fernPlant(x, y, k) {
+    return roots(x, y, k) + frond(x, y, 78 * k, 140, -9 * k) + frond(x, y, 78 * k, 40, 9 * k) + frond(x, y, 84 * k, 108, -5 * k) + frond(x, y, 84 * k, 72, 5 * k) +
+      curve(sh('M 0 0 Q 3 -20 0 -34 Q -3 -46 7 -47 Q 15 -45 12 -37 Q 8 -33 5 -39', x, y, k), '#65a30d', 3.5);
+  }
+  /* A pine cone, scales a little open; x, y = middle. */
+  function cone(x, y, k) {
+    var s = oval(x, y, 20 * k, 30 * k, '#78350f', '#451a03', 2);
+    [[0, -22, 1], [-9, -13, 1], [9, -13, 1], [-15, -2, 1], [0, -2, 1], [15, -2, 1], [-11, 10, 1], [11, 10, 1], [0, 21, 1]].forEach(function (c) { s += blob(sh('M -9 0 Q -8 -10 0 -11 Q 8 -10 9 0 Q 0 7 -9 0 Z', x + c[0] * k, y + c[1] * k, k), '#b45309', '#451a03', 1.5); });
+    return s;
+  }
+  function needles(x, y, k, a) { var d = ''; for (var i = -3; i <= 3; i++) { var r = (a + i * 15) * Math.PI / 180; d += 'M ' + r1(x) + ' ' + r1(y) + ' L ' + r1(x + 26 * k * Math.cos(r)) + ' ' + r1(y - 26 * k * Math.sin(r)) + ' '; } return curve(d, '#15803d', 2.2); }
+  function pineTwig(x, y, k) { return curve(sh('M 0 0 Q 40 -6 92 -30', x, y, k), WOOD, 5 * k) + needles(x + 30 * k, y - 5 * k, k, 110) + needles(x + 55 * k, y - 12 * k, k, 90) + needles(x + 74 * k, y - 21 * k, k, 75) + needles(x + 92 * k, y - 30 * k, k, 30) + needles(x + 40 * k, y - 6 * k, k * 0.8, 260); }
+  function flower(x, y, r, col, mid) { var s = ''; for (var i = 0; i < 5; i++) { var a = (i * 72 - 90) * Math.PI / 180; s += oval(x + r * 0.62 * Math.cos(a), y + r * 0.62 * Math.sin(a), r * 0.44, r * 0.44, col, '#94a3b8', 1.2); } return s + dot(x, y, r * 0.3, mid || '#facc15', RUST, 1.2); }
+  /* A cut stem: with tubes (blue rings) or without. */
+  function cutStem(x, y, r, tubes) {
+    var s = dot(x, y, r, '#d9f99d', '#4d7c0f', 3);
+    if (tubes) for (var i = 0; i < 8; i++) s += '<circle class="vessel" cx="' + r1(x + r * 0.64 * Math.cos(i * Math.PI / 4)) + '" cy="' + r1(y + r * 0.64 * Math.sin(i * Math.PI / 4)) + '" r="' + r1(r * 0.13) + '" fill="#e0f2fe" stroke="' + VES + '" stroke-width="3"/>';
+    return s;
+  }
+  function seed(x, y, k, col) { return '<ellipse class="seed" cx="' + r1(x) + '" cy="' + r1(y) + '" rx="' + r1(5 * k) + '" ry="' + r1(8 * k) + '" fill="' + (col || '#f59e0b') + '" stroke="#78350f" stroke-width="1.8"/>'; }
+  function legs(list, x, y, k, col, w) { return list.map(function (d) { return curve(sh(d, x, y, k), col, w).replace('<path', '<path class="leg"'); }).join(''); }
+  /* Shrimp seen from above: ten walking legs. */
+  function shrimp(x, y, k) {
+    var L = [-22, -15, -8, -1, 6].map(function (t, i) { return 'M -8 ' + t + ' L -26 ' + (t - 8 + i * 4) + ' L -36 ' + (t - 2 + i * 6); }), R = L.map(function (d) { return d.replace(/(-?\d+) (-?\d+)/g, function (_, a, b) { return -a + ' ' + b; }); });
+    return legs(L.concat(R), x, y, k, '#c2410c', 2.6) + curve(sh('M -4 -36 Q -20 -52 -36 -50 M 4 -36 Q 20 -52 36 -50', x, y, k), '#c2410c', 2) + [-1, 0, 1].map(function (f) { return leaf(x, y + 44 * k, 22 * k, 6 * k, 270 + f * 32, '#fdba74', '#c2410c'); }).join('') +
+      blob(sh('M 0 -50 L 11 -28 L 12 8 Q 8 30 5 48 L -5 48 Q -8 30 -12 8 L -11 -28 Z', x, y, k), '#fed7aa', '#c2410c', 2.5) + curve(sh('M -12 10 Q 0 15 12 10 M -10 21 Q 0 26 10 21 M -8 32 Q 0 37 8 32 M -6 41 Q 0 45 6 41', x, y, k), '#c2410c', 2) + dot(x - 9 * k, y - 32 * k, 3 * k, INK) + dot(x + 9 * k, y - 32 * k, 3 * k, INK);
+  }
+  function leafAt(x, y, k, turn, col) { return '<g transform="translate(' + r1(x) + ' ' + r1(y) + ') rotate(' + (turn || 0) + ') scale(' + k + ')">' + blob('M 0 0 Q 12 -14 32 0 Q 12 14 0 0 Z', col || '#4ade80', GREEN, 2) + curve('M 0 0 L 24 0', GREEN, 1.5) + '</g>'; }
+  function pine(x, y, k) { var p = at(x, y, k); return box(x - 3 * k, y - 12 * k, 6 * k, 12 * k, '#92400e') + blob('M ' + p(0, -58) + ' L ' + p(17, -30) + ' L ' + p(9, -30) + ' L ' + p(21, -10) + ' L ' + p(-21, -10) + ' L ' + p(-9, -30) + ' L ' + p(-17, -30) + ' Z', '#15803d', '#14532d', 1.5); }
+  function daisy(x, y, k, col) { var s = seg(x, y, x, y - 26 * k, GREEN, 3 * k) + leafAt(x, y - 8 * k, 0.4 * k, -25), i; for (i = 0; i < 6; i++) s += dot(x + 8 * k * Math.cos(i * Math.PI / 3), y - 32 * k + 8 * k * Math.sin(i * Math.PI / 3), 5 * k, col || '#ffffff', '#64748b', 1); return s + dot(x, y - 32 * k, 5 * k, '#facc15', '#a16207', 1); }
+  function butterfly(x, y, k) { return oval(x - 9 * k, y - 6 * k, 9 * k, 8 * k, '#f472b6', '#9d174d', 1.5) + oval(x + 9 * k, y - 6 * k, 9 * k, 8 * k, '#f472b6', '#9d174d', 1.5) + oval(x - 7 * k, y + 7 * k, 6 * k, 6 * k, '#fbcfe8', '#9d174d', 1.5) + oval(x + 7 * k, y + 7 * k, 6 * k, 6 * k, '#fbcfe8', '#9d174d', 1.5) + seg(x, y - 12 * k, x, y + 12 * k, INK, 3 * k); }
+  function bird(x, y, k, col) { var p = at(x, y, k); return seg(x - 2 * k, y + 10 * k, x - 2 * k, y + 19 * k, '#b45309', 2) + seg(x + 5 * k, y + 10 * k, x + 5 * k, y + 19 * k, '#b45309', 2) + blob('M ' + p(-16, 0) + ' L ' + p(-34, 5) + ' L ' + p(-31, -5) + ' Z', col || '#60a5fa', LINE, 1.5) + oval(x, y, 18 * k, 11 * k, col || '#60a5fa', LINE, 1.5) + dot(x + 16 * k, y - 10 * k, 8 * k, col || '#60a5fa', LINE, 1.5) + blob('M ' + p(23, -13) + ' L ' + p(32, -9) + ' L ' + p(23, -6) + ' Z', '#f59e0b', LINE, 1) + dot(x + 18 * k, y - 12 * k, 1.7 * k, INK) + curve('M ' + p(-10, -3) + ' Q ' + p(0, 9) + ' ' + p(9, 0), LINE, 1.5); }
+  function bee(x, y, k) { return oval(x - 5 * k, y - 13 * k, 7 * k, 11 * k, '#e0f2fe', '#64748b', 1.5) + oval(x + 6 * k, y - 13 * k, 7 * k, 11 * k, '#e0f2fe', '#64748b', 1.5) + oval(x, y, 17 * k, 10 * k, '#facc15', INK, 1.5) + seg(x - 5 * k, y - 8 * k, x - 5 * k, y + 8 * k, INK, 4 * k) + seg(x + 4 * k, y - 8 * k, x + 4 * k, y + 8 * k, INK, 4 * k) + dot(x + 16 * k, y, 6 * k, INK) + curve('M ' + r1(x + 19 * k) + ' ' + r1(y - 5 * k) + ' L ' + r1(x + 25 * k) + ' ' + r1(y - 13 * k), INK, 1.5); }
+  function hand(x, y, k) { var p = at(x, y, k); return blob('M ' + p(-46, -10) + ' L ' + p(-10, -14) + ' Q ' + p(0, -26) + ' ' + p(10, -22) + ' Q ' + p(12, -14) + ' ' + p(6, -11) + ' L ' + p(38, -10) + ' Q ' + p(45, -6) + ' ' + p(38, -1) + ' L ' + p(40, 0) + ' Q ' + p(45, 5) + ' ' + p(36, 9) + ' Q ' + p(38, 16) + ' ' + p(28, 17) + ' L ' + p(-46, 14) + ' Z', '#fcd9b6', LINE, 2); }
+  /* A pine cone with two bare winged seeds beside its scales. */
+  function coneSeeds(x, y, k) {
+    var s = cone(x, y, k);
+    [[-30, 8, 1], [30, -4, -1]].forEach(function (c) { s += blob(sh('M 0 6 Q 14 -4 6 -26 Q -8 -18 0 6 Z', x + c[0] * k, y + c[1] * k, k, c[2]), '#fde68a', '#92400e', 1.5) + seed(x + c[0] * k, y + (c[1] + 8) * k, 0.9 * k, '#78350f'); });
+    return s;
+  }
+  function mossPatch(x, y, w) { var s = '', i; for (i = 0; i < w; i++) s += mossOne(x + i * 13, y - (i % 3) * 3, 0.42); return s; }
+  function leafBit(x, y, k) { return blob(sh('M -46 -20 L -30 -30 L -14 -24 L 4 -34 L 24 -26 L 44 -30 L 38 -10 L 48 6 L 34 22 L 14 18 L -4 30 L -26 20 L -44 26 L -38 4 Z', x, y, k), '#4ade80', GREEN, 2.5); }
+  function binoc(x, y, k) { return box(x - 40 * k, y - 34 * k, 32 * k, 60 * k, '#334155', INK, 9) + box(x + 8 * k, y - 34 * k, 32 * k, 60 * k, '#334155', INK, 9) + box(x - 10 * k, y - 16 * k, 20 * k, 14 * k, '#64748b', INK, 3) + box(x - 35 * k, y - 46 * k, 22 * k, 14 * k, '#64748b', INK, 4) + box(x + 13 * k, y - 46 * k, 22 * k, 14 * k, '#64748b', INK, 4) + oval(x - 24 * k, y + 26 * k, 15 * k, 5 * k, '#93c5fd', INK, 2) + oval(x + 24 * k, y + 26 * k, 15 * k, 5 * k, '#93c5fd', INK, 2); }
+  /* A butterfly net: hoop middle at x, y, bag hanging to the right. */
+  function net(x, y, k) {
+    var mesh = '', i; for (i = 1; i < 5; i++) mesh += 'M ' + sh((8 + i * 20) + ' ' + (-34 + i * 7), x, y, k) + ' L ' + sh((8 + i * 20) + ' ' + (36 - i * 5), x, y, k) + ' ';
+    for (i = -1; i <= 1; i++) mesh += 'M ' + sh('10 ' + (i * 18), x, y, k) + ' L ' + sh('104 ' + (i * 8 + 6), x, y, k) + ' ';
+    return seg(x, y + 42 * k, x - 22 * k, y + 116 * k, '#92400e', 7 * k) + blob('M ' + sh('0 -44', x, y, k) + ' Q ' + sh('80 -36 118 4', x, y, k) + ' Q ' + sh('84 40 0 44', x, y, k) + ' Z', 'rgba(224,242,254,0.7)', '#0284c7', 2) + curve(mesh, '#93c5fd', 1.5) + oval(x, y, 14 * k, 44 * k, '#f8fafc', '#475569', 5 * k);
+  }
+  function stickInsect(x, y, k) { return legs(['M -20 -1 L -30 -16 L -44 -18', 'M 0 -1 L 6 -18 L -4 -28', 'M 22 0 L 34 -15 L 48 -14', 'M -14 2 L -24 14', 'M 8 2 L 0 15', 'M 26 2 L 36 14'], x, y, k, '#92400e', 2.5) + curve(sh('M -46 0 L 48 0', x, y, k), '#92400e', 7 * k) + curve(sh('M 48 0 L 72 -10 M 48 0 L 74 2', x, y, k), '#92400e', 2) + dot(x + 45 * k, y - 1 * k, 2 * k, INK); }
+  function beetle(x, y, k, col) { return legs(['M -10 6 L -16 16', 'M 0 8 L 0 18', 'M 10 6 L 16 16'], x, y, k, INK, 2.5) + oval(x, y, 20 * k, 13 * k, col, '#713f12', 2.5) + dot(x + 20 * k, y, 7 * k, INK) + seg(x - 18 * k, y - 1 * k, x + 13 * k, y - 1 * k, '#713f12', 2) + dot(x - 6 * k, y - 6 * k, 2.6 * k, INK) + dot(x + 5 * k, y + 6 * k, 2.6 * k, INK); }
+  function ant(x, y, k) { return legs(['M -8 2 L -20 16', 'M 0 3 L 0 18', 'M 8 2 L 20 16'], x, y, k, '#7f1d1d', 2.5) + oval(x - 20 * k, y - 2 * k, 13 * k, 9 * k, '#b91c1c', '#7f1d1d', 2) + oval(x, y, 9 * k, 6 * k, '#b91c1c', '#7f1d1d', 2) + dot(x + 16 * k, y - 3 * k, 8 * k, '#b91c1c', '#7f1d1d', 2) + curve(sh('M 20 -9 L 28 -18 M 22 -6 L 33 -12', x, y, k), '#7f1d1d', 2); }
+  function scaly(x, y, k) { return blob(sh('M 30 0 L 54 -18 L 50 0 L 54 18 Z', x, y, k), '#38bdf8', LINE, 2) + oval(x, y, 38 * k, 20 * k, '#7dd3fc', LINE, 2.5) + curve(sh('M -14 -9 Q -8 0 -14 9 M 0 -9 Q 6 0 0 9 M 14 -8 Q 20 0 14 8', x, y, k), LINE, 2) + dot(x - 26 * k, y - 5 * k, 3 * k, INK); }
+  /* The stem of a moss cut across: cells only. */
+  function mossSlice(x, y, r) {
+    var s = dot(x, y, r, '#d9f99d', '#4d7c0f', 4), i, j;
+    for (j = 1; j <= 3; j++) for (i = 0; i < j * 7; i++) { var a = i * 2 * Math.PI / (j * 7) + j; s += dot(x + r * 0.29 * j * Math.cos(a), y + r * 0.29 * j * Math.sin(a), r * 0.12, '#ecfccb', '#65a30d', 2); }
+    return s + dot(x, y, r * 0.13, '#ecfccb', '#65a30d', 2);
+  }
 
-  var svgHook = S.wrap(
-    S.rect(8, 8, 384, 204, 14, '#f8fafc', '#cbd5e1', 1.5) +
-    S.rect(20, 28, 166, 164, 10, '#fef2f2', '#dc2626', 2) +
-    S.t(103, 68, 'Cây không có hoa', 'No flowers', { bold: true, fill: '#991b1b', size: 19 }) +
-    S.t(103, 122, 'Đều là rêu?', 'All are moss?', { fill: '#7f1d1d', size: 19 }) +
-    S.rect(214, 28, 166, 164, 10, '#f0fdf4', '#16a34a', 2) +
-    S.t(297, 68, 'Kiểm mạch & nón', 'Check vessels', { bold: true, fill: '#166534', size: 19 }) +
-    S.t(297, 122, 'Rêu, dương xỉ, thông', 'Moss, fern, pine', { fill: '#14532d', size: 19 })
-  );
-
-  var svgPlantGroups = S.wrap(
-    S.rect(8, 8, 384, 204, 14, '#f8fafc', '#cbd5e1', 1.5) +
-    S.rect(18, 24, 174, 80, 10, '#dcfce7', '#16a34a', 2) +
-    S.t(105, 52, 'Rêu: không mạch', 'Moss: no vessels', { bold: true, fill: '#15803d', size: 19 }) +
-    S.rect(208, 24, 174, 80, 10, '#e0f2fe', '#0284c7', 2) +
-    S.t(295, 52, 'Dương xỉ: bào tử', 'Fern: spores', { bold: true, fill: '#0369a1', size: 19 }) +
-    S.rect(18, 118, 174, 80, 10, '#fef3c7', '#ca8a04', 2) +
-    S.t(105, 146, 'Hạt trần: nón', 'Pine: cones', { bold: true, fill: '#854d0e', size: 19 }) +
-    S.rect(208, 118, 174, 80, 10, '#fce7f3', '#db2777', 2) +
-    S.t(295, 146, 'Hạt kín: hoa, quả', 'Flowering: fruit', { bold: true, fill: '#9d174d', size: 19 })
-  );
-
-  var svgFieldTools = S.wrap(
-    S.rect(8, 8, 384, 204, 14, '#f8fafc', '#cbd5e1', 1.5) +
-    S.rect(18, 28, 170, 164, 10, '#eff6ff', '#2563eb', 2) +
-    S.t(103, 62, 'Dụng cụ nhìn', 'Viewing tools', { bold: true, fill: '#1d4ed8', size: 19 }) +
-    S.t(103, 108, 'Kính lúp: loài nhỏ', 'Magnifier: small', { size: 19 }) +
-    S.t(103, 152, 'Ống nhòm: ở xa', 'Binoculars: far', { size: 19 }) +
-    S.rect(212, 28, 170, 164, 10, '#ecfdf5', '#059669', 2) +
-    S.t(297, 62, 'Ghi chép & mẫu', 'Notes & label', { bold: true, fill: '#047857', size: 19 }) +
-    S.t(297, 108, 'Ảnh + sổ ghi chép', 'Photos & notes', { size: 19 }) +
-    S.t(297, 152, 'Nhãn 5 cm × 8 cm', '5 × 8 cm label', { size: 19 })
-  );
-
-  var svgCatchSafe = S.wrap(
-    S.rect(8, 8, 384, 204, 14, '#f8fafc', '#cbd5e1', 1.5) +
-    S.rect(18, 28, 170, 164, 10, '#fefce8', '#ca8a04', 2) +
-    S.t(103, 62, 'Thu mẫu đúng cách', 'Proper tools', { bold: true, fill: '#854d0e', size: 19 }) +
-    S.t(103, 108, 'Vợt bướm: khoá vợt', 'Net: fold rim', { size: 19 }) +
-    S.t(103, 152, 'Vợt thuỷ sinh', 'Water net', { size: 19 }) +
-    S.rect(212, 28, 170, 164, 10, '#fff7ed', '#ea580c', 2) +
-    S.t(297, 62, 'Loài đốt, có độc', 'Stinging species', { bold: true, fill: '#c2410c', size: 19 }) +
-    S.t(297, 108, 'Dùng panh kẹp', 'Use forceps', { size: 19 }) +
-    S.t(297, 152, 'Không bắt tay trần', 'No bare hands', { size: 19 })
-  );
-
-  var svgConnect = S.wrap(
-    S.rect(8, 8, 384, 204, 14, '#f8fafc', '#cbd5e1', 1.5) +
-    S.rect(18, 28, 162, 164, 10, '#dbeafe', '#2563eb', 2) +
-    S.t(99, 64, 'Bài 34, 36', 'Lessons 34, 36', { bold: true, fill: '#1d4ed8', size: 19 }) +
-    S.t(99, 114, 'Nhóm cây & vật', 'Plants & animals', { size: 19 }) +
-    S.t(99, 154, 'Đặc điểm cấu tạo', 'Body traits', { size: 19 }) +
-    S.line(182, 110, 214, 110, '#0f172a', 3) +
-    '<polygon points="218,110 206,103 206,117" fill="#0f172a"/>' +
-    S.rect(220, 28, 162, 164, 10, '#dcfce7', '#16a34a', 2) +
-    S.t(301, 64, 'Thực địa', 'Field study', { bold: true, fill: '#15803d', size: 19 }) +
-    S.t(301, 114, 'Khoá phân loại', 'Classifying key', { size: 19 }) +
-    S.t(301, 154, 'Tập san ảnh', 'Photo album', { size: 19 })
-  );
-
-  var svgSummary = S.wrap(
-    S.rect(8, 8, 384, 204, 14, '#f8fafc', '#cbd5e1', 1.5) +
-    S.rect(18, 28, 114, 164, 10, '#dcfce7', '#16a34a', 2) +
-    S.t(75, 72, 'Thực vật', 'Plants', { bold: true, fill: '#15803d', size: 19 }) +
-    S.t(75, 128, '4 ngành rõ', '4 groups', { size: 19 }) +
-    S.rect(143, 28, 114, 164, 10, '#dbeafe', '#2563eb', 2) +
-    S.t(200, 72, 'Động vật', 'Animals', { bold: true, fill: '#1d4ed8', size: 19 }) +
-    S.t(200, 128, 'Kính, ống nhòm', 'Lens, scope', { size: 19 }) +
-    S.rect(268, 28, 114, 164, 10, '#ffedd5', '#ea580c', 2) +
-    S.t(325, 72, 'An toàn', 'Safety', { bold: true, fill: '#c2410c', size: 19 }) +
-    S.t(325, 128, 'Chụp ảnh, bảo vệ', 'Photo, protect', { size: 19 })
-  );
+  function picHook() { return svgWrap(212, frond(104, 138, 118, 90, 6, '#22c55e') + frond(104, 138, 92, 140, -8) + frond(104, 138, 92, 40, 8) + pineTwig(222, 84, 1.25) + cone(286, 104, 0.95) + seg(200, 16, 200, 196, '#cbd5e1', 2) + T(100, 172, 'Dương xỉ', 'Fern') + T(300, 172, 'Cây thông', 'Pine tree')); }
+  function picClue() { return svgWrap(196, frond(60, 160, 210, 35, 14, '#4ade80', true) + dot(206, 78, 46, '#86efac') + [[186, 56], [214, 48], [236, 70], [178, 84], [206, 80], [228, 98], [196, 108]].map(function (c) { return dot(c[0], c[1], 8, SPORE, '#78350f'); }).join('') + curve('M 164 98 Q 206 88 246 54', GREEN, 3) + lens(206, 78, 46, 45)); }
+  function picUnsure() { return svgWrap(186, leafBit(112, 92, 1.4) + seg(180, 92, 222, 92, MUTED, 2.5) + box(216, 48, 168, 88, '#ffffff', LINE, 8) + dot(228, 60, 5, PAPER, LINE) + T(302, 90, 'Chưa chắc', 'Not sure')); }
+  function picTools() { return svgWrap(204, lens(88, 70, 38, 50) + binoc(292, 84, 1.15) + T(100, 164, 'Kính lúp', 'Magnifier') + T(292, 164, 'Ống nhòm', 'Binoculars')); }
+  function picTag() { return svgWrap(210, mossPatch(34, 140, 6) + box(24, 142, 92, 16, '#b45309', null, 6) + curve('M 100 124 Q 128 74 158 94', '#92400e', 2.5) + box(150, 50, 160, 100, '#ffffff', LINE, 6) + dot(164, 94, 5, PAPER, LINE) + seg(184, 78, 292, 78, '#94a3b8', 3) + seg(184, 100, 292, 100, '#94a3b8', 3) + seg(184, 122, 264, 122, '#94a3b8', 3) + seg(150, 166, 310, 166, BLUE, 2.5) + T(230, 194, '8 cm') + seg(322, 50, 322, 150, BLUE, 2.5) + T(362, 108, '5 cm')); }
+  function picRelease() { return svgWrap(196, net(56, 68, 0.72) + box(196, 164, 196, 20, '#86efac', null, 6) + daisy(330, 168, 2, '#f9a8d4') + daisy(280, 168, 1.3) + '<path d="M 156 76 Q 200 26 244 56" fill="none" stroke="' + RUST + '" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>' + butterfly(276, 66, 1.3)); }
+  function picPair() { return svgWrap(204, badge(30, 32, '1') + badge(230, 32, '2') + seg(200, 14, 200, 190, '#cbd5e1', 2) + frond(46, 176, 176, 48, 12, '#4ade80', true) + pineTwig(238, 98, 1.25) + coneSeeds(300, 138, 1.2)); }
+  function picHide() { return svgWrap(200, curve('M 14 122 Q 200 84 386 104', '#92400e', 13) + stickInsect(110, 101, 1.1) + beetle(292, 76, 1.2, '#facc15') + badge(110, 32, 'A') + badge(292, 30, 'B') + leafAt(196, 100, 1.3, -50) + leafAt(230, 100, 1.2, 60) + leafAt(364, 104, 1.1, 60)); }
+  /* A green leaf insect among green leaves. */
+  function picCamo() { return svgWrap(190, curve('M 20 150 Q 200 120 380 146', '#92400e', 7) + [[70, 142, 110], [126, 134, 62], [250, 132, 118], [306, 136, 60], [350, 142, 90]].map(function (c) { return leaf(c[0], c[1], 84, 26, c[2], '#4ade80') + seg(c[0], c[1], c[0] + 66 * Math.cos(c[2] * Math.PI / 180), c[1] - 66 * Math.sin(c[2] * Math.PI / 180), GREEN, 2); }).join('') + curve('M 176 124 L 160 132 M 190 104 L 208 116 M 180 84 L 164 80 M 196 74 L 212 70', GREEN, 3) + leaf(186, 130, 86, 26, 82, '#4ade80') + seg(186, 130, 196, 56, GREEN, 2) + dot(198, 42, 8, '#4ade80', GREEN, 2) + dot(196, 41, 2, INK) + dot(201, 41, 2, INK) + curve('M 196 34 L 188 20 M 201 34 L 212 22', GREEN, 2)); }
+  function picBorn() { return svgWrap(176, [[34, 88], [54, 98], [40, 108]].map(function (c) { return oval(c[0], c[1], 8, 10, '#d6a26a', '#78350f', 2); }).join('') + arrow(78, 96, 106, 96) + stickInsect(154, 98, 0.62) + arrow(210, 96, 238, 96) + stickInsect(312, 96, 1.02)); }
+  function picSting() { return svgWrap(190, bee(84, 66, 1.9) + ant(92, 142, 1.7) + arrow(158, 100, 206, 100) + hand(300, 104, 1.6) + dot(316, 92, 13, '#f87171') + dot(316, 92, 4, '#b91c1c')); }
+  function picTubes() { return svgWrap(196, fernPlant(96, 146, 1.25) + seg(110, 124, 226, 40, MUTED, 2) + seg(100, 140, 226, 156, MUTED, 2) + cutStem(286, 98, 74, true)); }
+  function picLook() { return svgWrap(176, scaly(96, 90, 1.5) + bird(292, 88, 2) + lens(104, 88, 34, 60) + lens(284, 92, 34, 60)); }
+  function picGreedy() { return svgWrap(204, net(70, 76, 1) + butterfly(104, 66, 0.8) + butterfly(130, 86, 0.8) + butterfly(110, 96, 0.7) + butterfly(152, 74, 0.7) + [[-30, 0], [-10, 1], [12, 2], [34, 3]].map(function (c) { return seg(300 + c[0] * 0.3, 184, 300 + c[0] * 1.5, 76, GREEN, 4) + flower(300 + c[0] * 1.5, 66 + (c[1] % 2) * 22, 20, ['#f9a8d4', '#fca5a5', '#ddd6fe', '#fde68a'][c[1]]); }).join('') + box(280, 128, 40, 14, '#b45309', LINE, 4)); }
+  /* Three labels: A complete in a bag, B without a place, C complete but wet. */
+  function picTags() {
+    function one(x, n, place, bag) {
+      return badge(x, 28, n) + (bag ? box(x - 63, 54, 126, 150, '#bae6fd', '#0284c7', 8) + seg(x - 52, 65, x + 52, 65, '#0369a1', 4) : '') + box(x - 57, 76, 114, 120, '#ffffff', LINE, 5) + T(x, 102, 'Rêu', 'Moss') + (place ? T(x, 154, 'Bờ ao', 'Pond') : curve('M ' + (x - 38) + ' 156 h 12 M ' + (x - 14) + ' 156 h 12 M ' + (x + 10) + ' 156 h 12', RED, 3));
+    }
+    var drops = [[290, 60], [322, 54], [358, 62], [384, 92], [280, 120], [386, 150], [278, 170], [346, 212], [306, 210]].map(function (c) { return blob('M ' + c[0] + ' ' + (c[1] - 9) + ' Q ' + (c[0] + 8) + ' ' + (c[1] + 4) + ' ' + c[0] + ' ' + (c[1] + 6) + ' Q ' + (c[0] - 8) + ' ' + (c[1] + 4) + ' ' + c[0] + ' ' + (c[1] - 9) + ' Z', '#38bdf8', '#0369a1', 1.5); }).join('');
+    return svgWrap(224, one(67, 'A', true, true) + one(200, 'B', false, true) + one(333, 'C', true, false) + drops);
+  }
+  function picFar() { return svgWrap(224, seg(222, 14, 222, 210, '#cbd5e1', 2) + person(34, 158, 1.1) + pine(180, 160, 1.9) + bird(180, 42, 0.62, '#f97316') + seg(48, 174, 176, 174, BLUE, 3) + T(112, 202, '15 m') + leaf(238, 142, 142, 46, 18, '#4ade80') + beetle(306, 106, 0.55, '#ef4444') + seg(295, 84, 319, 84, BLUE, 3) + T(306, 70, '6 mm') + T(311, 184, 'Trước mặt', 'Close to you')); }
+  function picNet() { return svgWrap(204, net(150, 74, 1) + butterfly(188, 74, 1.1) + '<path d="M 168 70 Q 130 56 92 44" fill="none" stroke="' + RUST + '" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>' + arrow(96, 46, 84, 41, RUST)); }
+  function picSlice() { return svgWrap(204, mossOne(82, 160, 1.9) + seg(88, 120, 206, 40, MUTED, 2) + seg(88, 130, 206, 168, MUTED, 2) + mossSlice(270, 102, 84)); }
+  function picShrimp() { return svgWrap(250, box(8, 8, 384, 234, '#e0f2fe', null, 12) + curve('M 24 34 q 14 -10 28 0 q 14 10 28 0 M 310 34 q 14 -10 28 0 q 14 10 28 0', '#38bdf8', 3) + shrimp(200, 122, 1.68)); }
+  function picBee() { return svgWrap(200, box(8, 150, 384, 42, '#86efac', null, 6) + blob('M 176 192 L 206 150 L 392 150 L 392 192 Z', '#e7d3b1', '#a16207', 2) + daisy(110, 172, 3, '#f9a8d4') + bee(112, 54, 1.4) + person(330, 174, 1.9)); }
+  function picWall() {
+    var s = box(12, 90, 176, 88, '#fca5a5', '#9a3412'), i; s += seg(12, 119, 188, 119, '#9a3412', 2) + seg(12, 148, 188, 148, '#9a3412', 2);
+    for (i = 0; i < 3; i++) s += seg(50 + i * 52, 90, 50 + i * 52, 119, '#9a3412', 2) + seg(76 + i * 46, 119, 76 + i * 46, 148, '#9a3412', 2);
+    return svgWrap(210, s + mossPatch(30, 176, 11) + seg(150, 162, 236, 50, MUTED, 2) + seg(150, 176, 236, 160, MUTED, 2) + dot(300, 104, 88, '#ffffff', LINE, 4) + mossOne(300, 150, 1.75));
+  }
+  function picAlbum() { return svgWrap(212, box(16, 14, 368, 184, '#fef9c3', '#a16207', 8) + [40, 160, 280].map(function (x) { return box(x, 30, 84, 84, '#ffffff', LINE, 3); }).join('') + frond(82, 108, 74, 90, 5) + butterfly(202, 72, 1.6) + dot(322, 64, 16, '#fcd9b6', LINE, 2) + blob('M 304 62 Q 306 42 322 44 Q 340 42 340 62 Q 322 50 304 62 Z', '#334155') + dot(316, 65, 2, INK) + dot(328, 65, 2, INK) + curve('M 315 72 Q 322 77 329 72', LINE, 2) + blob('M 296 112 Q 300 84 322 84 Q 344 84 348 112 Z', '#60a5fa', LINE, 2) + [40, 160, 280].map(function (x) { return '<path d="M ' + x + ' 136 h 84 M ' + x + ' 156 h 84 M ' + x + ' 176 h 56" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 6"/>'; }).join('')); }
+  function picFour() { return svgWrap(214, mossPatch(24, 128, 5) + frond(150, 134, 96, 90, 6, '#22c55e') + pineTwig(206, 84, 0.7) + cone(246, 106, 0.8) + flower(344, 92, 32, '#fde047', '#f59e0b') + seg(344, 120, 344, 136, GREEN, 4) + T(54, 170, 'Rêu', 'Moss') + T(146, 170, 'Dương xỉ', 'Fern') + T(246, 170, 'Thông', 'Pine') + T(344, 170, 'Bí', 'Pumpkin')); }
 
   KL.registerLesson({
     id: 'b6-lab-field',
-    version: 1,
+    version: 2,
     minutes: 25,
-    summary: {
-      vi: 'Làm sao phân biệt cây không hoa và quan sát sinh vật ngoài thiên nhiên vừa rõ vừa an toàn?',
-      en: 'How can you classify non-flowering plants and study wildlife outdoors clearly and safely?'
-    },
+    summary: q('Cây không có hoa thì thuộc nhóm nào? Ra ngoài thiên nhiên, con quan sát sao cho rõ mà vẫn an toàn?',
+      'Which group does a plant without flowers belong to? How can you watch nature closely and stay safe?'),
     terms: [
-      { vi: 'mạch dẫn', en: 'vascular tissue' },
-      { vi: 'ổ bào tử', en: 'spore cluster' },
-      { vi: 'khoá lưỡng phân', en: 'dichotomous key' },
-      { vi: 'nguỵ trang', en: 'camouflage' }
+      { vi: 'mạch dẫn', en: 'vascular tissue', note: q('các ống nhỏ đưa nước đi trong cây', 'tiny tubes that carry water inside a plant') },
+      { vi: 'ổ bào tử', en: 'spore cluster', note: q('đốm nâu ở mặt dưới lá dương xỉ', 'a brown spot on the underside of a fern leaf') },
+      { vi: 'rễ giả', en: 'rhizoids', note: q('sợi nhỏ giúp rêu bám vào chỗ ở', 'fine threads that hold a moss in place') },
+      { vi: 'nguỵ trang', en: 'camouflage', note: q('màu và dáng giống nơi đang sống', 'a colour and shape like the surroundings') }
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-17', title: { vi: 'Phân biệt nhóm thực vật', en: 'Plant groups' }, url: 'https://www.youtube.com/watch?v=VjU_nngAO4o' },
@@ -130,93 +211,44 @@
     ],
     steps: {
       hook: {
-        scenario: {
-          vi: 'Đi thực địa ở công viên, bạn thấy cây thông và cây dương xỉ đều không có hoa nên kết luận cả hai đều thuộc nhóm Rêu.',
-          en: 'On a park field trip, a classmate sees pine and fern have no flowers and concludes both belong to Mosses.'
-        },
-        prompt: {
-          vi: 'Vì sao không thể xếp mọi loài cây không có hoa vào nhóm Rêu?',
-          en: 'Why can you not place every non-flowering plant into the Moss group?'
-        },
-        figure: {
-          svg: svgHook,
-          alt: {
-            vi: 'So sánh ngộ nhận cây không hoa đều là rêu với cách kiểm tra mạch dẫn và nón để phân biệt rêu, dương xỉ và thông.',
-            en: 'Comparing the misconception that flowerless plants are all moss against checking vessels and cones.'
-          }
-        },
+        scenario: q('Đi công viên, Bình thấy cây dương xỉ và cây thông đều không có hoa. Bình ghi cả hai vào nhóm Rêu.', 'In the park, Binh sees that the fern and the pine have no flowers. Binh lists both of them as mosses.'),
+        figure: { svg: picHook(), alt: q('Bên trái là cây dương xỉ lá xẻ nhỏ. Bên phải là cành thông có nón.', 'On the left, a fern with finely cut leaves. On the right, a pine twig with a cone.') },
+        prompt: q('Theo con, vì sao Bình ghi như vậy chưa đúng?', 'Why do you think Binh is wrong?'),
         options: [
-          { text: { vi: 'Dương xỉ có mạch dẫn và bào tử; thông có hạt trần nằm trên nón', en: 'Ferns have vascular vessels and spores; pines have naked seeds on cones' } },
-          { text: { vi: 'Cây rêu thực ra có hoa rất to màu vàng rực rỡ', en: 'Moss actually has huge bright yellow flowers' } },
-          { text: { vi: 'Cây thông là động vật sống cố định trên mặt đất', en: 'Pine trees are actually stationary animals' } }
+          { text: q('Hai cây có dấu hiệu khác rêu', 'They have signs that mosses lack') },
+          { text: q('Cây không hoa đều là hạt trần', 'All flowerless plants are gymnosperms') },
+          { text: q('Nón thông chính là một loại hoa', 'A pine cone is a kind of flower') }
         ],
         answer: 0,
-        reveal: {
-          vi: 'Thực vật không có hoa gồm tới 3 ngành khác nhau: Rêu (không mạch), Dương xỉ (có mạch, bào tử) và Hạt trần (có hạt, nón).',
-          en: 'Non-flowering plants span three distinct groups: Mosses (no vessels), Ferns (vessels, spores), and Gymnosperms (cones, naked seeds).'
-        }
+        reveal: q('Chỉ thiếu hoa thì chưa đủ để gọi là rêu. Muốn xếp nhóm, con còn phải tìm những dấu hiệu khác trên cây.',
+          'Having no flowers is not enough to call a plant a moss. To name its group, you have to look for other signs too.')
       },
-
       explore: {
-        intro: {
-          vi: 'Dùng khoá phân loại Có / Không để xác định một mẫu thực vật thuộc ngành Rêu, Dương xỉ, Hạt trần hay Hạt kín.',
-          en: 'Use the Yes / No classification key to sort a plant specimen into Moss, Fern, Gymnosperm, or Angiosperm.'
-        },
+        intro: q('Đây là sáu mẫu mang về sau buổi đi thực địa. Con nhìn kĩ từng hình rồi xếp nhóm cho mẫu.', 'Here are six samples from a field trip. Look closely at each picture and choose its group.'),
         widget: 'b6-lab-field/plant-key',
         tasks: [
-          {
-            id: 'b6lf-t1',
-            auto: true,
-            text: { vi: 'Chọn đặc điểm Có / Không để phân loại thành công ít nhất một mẫu thực vật.', en: 'Choose Yes / No traits to classify at least one plant specimen.' }
-          },
-          {
-            id: 'b6lf-t2',
-            auto: true,
-            text: { vi: 'Phân loại được đúng cả 4 ngành thực vật (Rêu, Dương xỉ, Hạt trần, Hạt kín).', en: 'Identify all 4 plant groups (Moss, Fern, Gymnosperm, Angiosperm).' }
-          },
-          {
-            id: 'b6lf-t3',
-            text: { vi: 'Nêu một dấu hiệu mắt thường dễ nhận ra nhất của cây dương xỉ và cây thông.', en: 'State one easy naked-eye clue for ferns and for pine trees.' }
-          }
+          { id: 'b6lf-t1', auto: true, text: q('Nhìn hình và xếp đúng ngay lần đầu ít nhất một mẫu.', 'Look at the picture and place at least one sample right on the first try.') },
+          { id: 'b6lf-t2', auto: true, text: q('Xếp đúng ngay lần đầu đủ bốn nhóm: Rêu, Dương xỉ, Hạt trần, Hạt kín.', 'Get all four groups right on the first try: mosses, ferns, gymnosperms, flowering plants.') },
+          { id: 'b6lf-t3', auto: true, text: q('Nhận ra ngay lần đầu một mẫu thiếu dấu hiệu và chọn “Chưa chắc”.', 'Spot a sample that does not show enough on the first try, and choose “Not sure”.') }
         ]
       },
-
       why: {
         blocks: [
           {
             type: 'chain',
+            title: q('Quan sát ngoài trời', 'Looking at nature outdoors'),
             items: [
-              {
-                text: {
-                  vi: 'Bài 35: Rêu không mạch; Dương xỉ có bào tử; Thông có nón; Bí ngô có hoa, quả.',
-                  en: 'L35: Moss lacks vessels; Ferns have spores; Pine has cones; Pumpkin has flowers and fruit.'
-                },
-                alt: {
-                  vi: 'Dấu hiệu nhận biết 4 nhóm thực vật: Rêu, Dương xỉ, Hạt trần và Hạt kín.',
-                  en: 'Identifying traits of 4 plant groups: Moss, Fern, Gymnosperm, and Angiosperm.'
-                },
-                svg: svgPlantGroups
-              },
-              {
-                text: {
-                  vi: 'Bài 37 & 39: dùng kính lúp, ống nhòm, máy ảnh và nhãn 5 × 8 cm bọc túi nylon.',
-                  en: 'L37 & 39: use magnifier, binoculars, camera, and 5 × 8 cm labels in plastic sleeves.'
-                },
-                alt: {
-                  vi: 'Dụng cụ quan sát và ghi chép sinh vật ngoài thiên nhiên.',
-                  en: 'Tools for observing and recording organisms outdoors.'
-                },
-                svg: svgFieldTools
-              }
+              { svg: picClue(), alt: q('Kính lúp soi mặt dưới lá dương xỉ, thấy các đốm nâu.', 'A magnifier over the underside of a fern leaf shows brown spots.'),
+                text: q('Con xếp nhóm cây theo dấu hiệu nhìn thấy ngay trên mẫu.', 'Name a plant group from the signs you can see on the sample itself.') },
+              { svg: picUnsure(), alt: q('Một mẩu lá rách có nhãn ghi “Chưa chắc”.', 'A torn bit of leaf with a label that says “Not sure”.'),
+                text: q('Mẫu không đủ dấu hiệu thì con ghi “chưa chắc” để tìm hiểu thêm.', 'If the sample does not show enough, write “not sure” and find out more later.') },
+              { svg: picTools(), alt: q('Một kính lúp và một ống nhòm.', 'A magnifier and a pair of binoculars.'),
+                text: q('Kính lúp và ống nhòm đều giúp mắt nhìn rõ hơn, nhưng mỗi thứ hợp với một việc.', 'A magnifier and binoculars both help you see better, but each suits a different job.') },
+              { svg: picTag(), alt: q('Mẫu rêu buộc một nhãn giấy dài 8 cm, rộng 5 cm.', 'A moss sample tied to a paper label 8 cm long and 5 cm wide.'),
+                text: q('Mỗi mẫu có một nhãn giấy riêng, dài 8 cm và rộng 5 cm.', 'Each sample has its own paper label, 8 cm long and 5 cm wide.') },
+              { svg: picRelease(), alt: q('Con bướm bay từ vợt về lại bụi hoa.', 'A butterfly flies from the net back to the flowers.'),
+                text: q('Xem xong, con thả con vật về đúng chỗ đã bắt.', 'When you have finished looking, let the animal go where you caught it.') }
             ]
-          },
-          {
-            type: 'callout',
-            kind: 'warning',
-            text: {
-              vi: 'An toàn thực địa: chấp hành kỉ luật và hướng dẫn giáo viên, trang phục gọn gàng; ưu tiên quan sát, chụp ảnh, không bắt mẫu bừa bãi; với loài đốt, cắn hay có độc (như ong) không chạm tay trần mà dùng panh kẹp.',
-              en: 'Field safety: follow teacher instructions and wear neat clothing; prefer photos over collecting; never touch stinging or venomous animals like bees bare-handed—use forceps.'
-            }
           },
           {
             type: 'check',
@@ -224,48 +256,22 @@
               id: 'b6lf-c1',
               type: 'mcq',
               kind: 'explain',
-              prompt: {
-                vi: 'Theo Bài 35, đặc điểm nào trên mẫu cây dương xỉ và cây thông giúp phân biệt rõ hai ngành này?',
-                en: 'Per Lesson 35, which features clearly separate a fern from a pine tree?'
-              },
-              explain: {
-                vi: 'Dương xỉ sinh sản bằng bào tử (lá non cuộn tròn, có ổ bào tử); thông là Hạt trần có nón đực, nón cái và hạt lộ ra ngoài.',
-                en: 'Ferns reproduce by spores (coiled young leaves); pines are gymnosperms with cones and exposed seeds.'
-              },
+              figure: { svg: picPair(), alt: q('Mẫu 1: lá xẻ nhỏ, mặt dưới có nhiều đốm nâu. Mẫu 2: cành lá kim, có nón và hai hạt nằm lộ ra.', 'Sample 1: a finely cut leaf with many brown spots underneath. Sample 2: a twig with needles, a cone and two bare seeds.') },
+              prompt: q('Cả hai mẫu đều không có hoa. Dấu hiệu nào giúp con xếp chúng vào hai nhóm khác nhau?', 'Neither sample has flowers. Which signs help you put them in two different groups?'),
               options: [
-                { text: { vi: 'Dương xỉ có bào tử; thông có nón và hạt lộ', en: 'Ferns have spores; pines have cones and seeds' }, correct: true, feedback: { vi: 'Chính xác! Cả hai đều có mạch dẫn và không hoa, nhưng khác nhau ở bào tử và hạt trần.', en: 'Correct! Both have vessels and no flowers, yet differ in spores versus naked seeds.' } },
-                { text: { vi: 'Dương xỉ có quả mọng chứa hạt; thông không có mạch dẫn', en: 'Ferns have fleshy fruit with seeds; pines lack vascular tissue' }, feedback: { vi: 'Quả chứa hạt là đặc trưng của Hạt kín; còn cây thông có mạch dẫn và thân gỗ.', en: 'Fruits belong to angiosperms, and pine trees have vascular tissue.' } },
-                { text: { vi: 'Dương xỉ và thông đều chỉ mọc thành thảm nhỏ không có rễ thật', en: 'Both ferns and pines grow as tiny mats without true roots' }, feedback: { vi: 'Chưa có rễ thật và không mạch dẫn là đặc điểm của Rêu, không phải dương xỉ hay thông.', en: 'Lacking true roots and vessels describes moss, not ferns or pines.' } },
-                { text: { vi: 'Cây thông sinh sản bằng hoa đực và hoa cái giống cây bí ngô', en: 'Pines reproduce with male and female flowers like pumpkin plants' }, feedback: { vi: 'Thông có nón đực và nón cái chứ chưa có hoa; bí ngô mới thuộc ngành Hạt kín có hoa.', en: 'Pines have cones, not flowers; pumpkin is a flowering angiosperm.' } }
-              ]
+                { text: q('Đốm dưới lá và nón có hạt', 'Leaf spots and a cone with seeds'), correct: true, feedback: q('Đúng rồi. Một cây sinh sản bằng bào tử, một cây bằng hạt.', 'Right. One plant reproduces with spores, the other with seeds.') },
+                { text: q('Cả hai mẫu đều có lá xanh', 'The green leaves on both samples'), feedback: q('Điểm giống nhau có giúp con tách hai mẫu ra không?', 'Can something they share help you tell them apart?') },
+                { text: q('Một cây cao, một cây thấp hơn', 'One is tall, the other shorter'), feedback: q('Cây thông non cũng thấp. Khi đó nó có đổi nhóm không?', 'A young pine is short too. Does it change group?') },
+                { text: q('Nơi mọc của hai cây khác nhau', 'They grow in different places'), feedback: q('Hình có cho con biết nơi mọc không?', 'Does the picture tell you where they grow?') }
+              ],
+              explain: q('Bộ phận sinh sản là dấu hiệu đáng tin hơn màu lá hay chiều cao.', 'The parts a plant reproduces with tell you more than leaf colour or height.')
             }
           },
           {
-            type: 'chain',
-            items: [
-              {
-                text: {
-                  vi: 'Bài 37: ghi môi trường sống, cách di chuyển và nguỵ trang của sâu, bọ que.',
-                  en: 'L37: record habitat, movement, and camouflage of caterpillars and stick insects.'
-                },
-                alt: {
-                  vi: 'Cách dùng vợt bắt bướm, vợt thuỷ sinh và panh kẹp an toàn khi thu mẫu.',
-                  en: 'Using butterfly nets, water nets, and forceps safely during field work.'
-                },
-                svg: svgCatchSafe
-              },
-              {
-                text: {
-                  vi: 'Bài 39: dùng vợt thuỷ sinh, khoá vợt bướm và dùng panh kẹp với loài có độc.',
-                  en: 'L39: use water nets, fold butterfly nets, and use forceps for stinging species.'
-                },
-                alt: {
-                  vi: 'Tóm tắt ba trụ cột thực địa: thực vật, động vật và an toàn bảo vệ thiên nhiên.',
-                  en: 'Three field study pillars: plants, animals, and conservation safety.'
-                },
-                svg: svgSummary
-              }
-            ]
+            type: 'callout',
+            kind: 'warning',
+            text: q('Con đi cùng người lớn, không tách nhóm, tránh mép nước. Đừng chạm tổ ong, con vật, cây hay nấm lạ. Bị đốt thì báo người lớn ngay; khó thở hay sưng môi, mặt thì họ gọi cấp cứu.',
+              'Go with an adult, stay with the group, keep away from the water. Do not touch hives or strange animals, plants or mushrooms. If stung, tell an adult at once; trouble breathing or a swollen face means an ambulance.')
           },
           {
             type: 'check',
@@ -273,301 +279,193 @@
               id: 'b6lf-c2',
               type: 'mcq',
               kind: 'explain',
-              prompt: {
-                vi: 'Trong buổi thực địa Bài 37, con bọ que có hình dạng giống cành cây khô và con sâu có màu xanh giống lá cây. Đặc điểm này có lợi gì?',
-                en: 'In Lesson 37, stick insects look like dry twigs and caterpillars match green leaves. How does this help them?'
-              },
-              explain: {
-                vi: 'Màu sắc và hình dạng nguỵ trang giúp động vật dễ ẩn mình, tránh kẻ thù và thuận lợi khi kiếm ăn.',
-                en: 'Camouflage hides animals from predators and helps them survive in their habitat.'
-              },
+              figure: { svg: picHide(), alt: q('Trên cành khô màu nâu có hai con: A thân mảnh, màu nâu; B tròn, màu vàng.', 'Two insects on a dry brown twig: A is thin and brown, B is round and yellow.') },
+              prompt: q('Một con chim đang tìm mồi trên cành khô này. Nó dễ bỏ sót con nào hơn?', 'A bird is hunting along this dry twig. Which insect is it more likely to miss?'),
               options: [
-                { text: { vi: 'Giúp nguỵ trang ẩn mình khỏi kẻ thù trong môi trường sống', en: 'Provides camouflage to hide from predators in their habitat' }, correct: true, feedback: { vi: 'Đúng rồi! Nguỵ trang là đặc điểm thích nghi kì diệu giúp động vật tự vệ.', en: 'Right! Camouflage is an adaptation that helps animals stay safe.' } },
-                { text: { vi: 'Giúp con bọ que tự quang hợp tạo ra quả như thực vật Hạt kín', en: 'Lets stick insects photosynthesize and grow fruit like plants' }, feedback: { vi: 'Bọ que là động vật dị dưỡng, chỉ giống cành cây về hình dạng để nguỵ trang.', en: 'Stick insects are animals that merely resemble twigs for camouflage.' } },
-                { text: { vi: 'Giúp động vật phát sáng rực rỡ để thu hút thật nhiều chim săn mồi', en: 'Makes them glow brightly to attract more hungry birds' }, feedback: { vi: 'Nguỵ trang giúp trùng với môi trường để tránh bị phát hiện, không phải để nổi bật.', en: 'Camouflage blends in to avoid detection rather than standing out.' } },
-                { text: { vi: 'Giúp động vật không bao giờ cần di chuyển hay ăn uống nữa', en: 'Means the animal never needs to move or eat again' }, feedback: { vi: 'Động vật vẫn phải tìm thức ăn và di chuyển để duy trì sự sống.', en: 'Animals still need food and movement to stay alive.' } }
-              ]
+                { text: q('Con A', 'Insect A'), correct: true, feedback: q('Đúng rồi.', 'Right.') },
+                { text: q('Con B', 'Insect B'), feedback: q('Con đứng ra xa màn hình rồi nhìn lại: con nào mất dạng trước?', 'Move back from the screen and look again: which one fades from view first?') },
+                { text: q('Hai con như nhau', 'Both the same'), feedback: q('Con so màu của từng con với màu cành cây.', 'Compare the colour of each one with the twig.') },
+                { text: q('Không sót con nào', 'Neither of them'), feedback: q('Chính con có phải tìm một lúc mới thấy con nào không?', 'Did you need a moment to find one of them yourself?') }
+              ],
+              explain: q('Con A có màu nâu và thân mảnh như một nhánh khô, nên lẫn vào cành.', 'Insect A is brown and thin like a dry shoot, so it blends into the twig.')
             }
+          },
+          {
+            type: 'chain',
+            title: q('Sinh vật quanh con', 'Living things around you'),
+            items: [
+              { svg: picCamo(), alt: q('Một con côn trùng xanh hình chiếc lá đứng lẫn giữa các lá cây.', 'A green, leaf-shaped insect stands among the leaves.'),
+                text: q('Màu sắc và hình dạng giống nơi sống giúp con vật ẩn mình, gọi là nguỵ trang.', 'A colour and shape like the surroundings hide an animal; this is camouflage.') },
+              { svg: picBorn(), alt: q('Trứng nở ra bọ que con, bọ que con lớn lên vẫn có dáng như cành khô.', 'Eggs hatch into small stick insects, which grow up still looking like dry twigs.'),
+                text: q('Dáng giống cành khô có sẵn từ lúc mới nở, bọ que không tự chọn.', 'A stick insect looks like a twig from the day it hatches; it does not choose to.') },
+              { svg: picSting(), alt: q('Ong và kiến lửa, bên cạnh là bàn tay có nốt sưng đỏ.', 'A bee and a fire ant, next to a hand with a red swelling.'),
+                text: q('Ong và kiến lửa có thể đốt, làm con đau, sưng hoặc bị dị ứng.', 'Bees and fire ants can sting, which hurts, swells and may cause an allergy.') },
+              { svg: picTubes(), alt: q('Cây dương xỉ và lát cắt thân phóng to có một vòng ống nhỏ.', 'A fern and an enlarged slice of its stem with a ring of small tubes.'),
+                text: q('Thân dương xỉ có mạch dẫn đưa nước từ rễ lên lá.', 'A fern stem has vascular tissue that carries water from the roots to the leaves.') },
+              { svg: picLook(), alt: q('Kính lúp soi vảy của con cá và lông của con chim.', 'Magnifiers over the scales of a fish and the feathers of a bird.'),
+                text: q('Muốn xếp nhóm con vật, con cũng tìm dấu hiệu trên cơ thể nó.', 'To name an animal group, look for signs on its body as well.') }
+            ]
           }
         ]
       },
-
       summary: {
-        figure: {
-          svg: svgSummary,
-          alt: {
-            vi: 'Ba trọng tâm thực hành Bài 35, 37, 39: phân biệt 4 ngành thực vật, quan sát động vật bằng dụng cụ phù hợp, an toàn và bảo vệ thiên nhiên.',
-            en: 'Three lab pillars: 4 plant groups, matching animal observation tools, and outdoor safety.'
-          }
-        },
+        figure: { svg: picFour(), alt: q('Bốn cây: rêu, dương xỉ, thông và bí ngô.', 'Four plants: moss, fern, pine and pumpkin.') },
         keyPoints: [
-          {
-            text: { vi: 'Rêu không mạch; Dương xỉ bào tử; Hạt trần nón; Hạt kín hoa quả.', en: 'Moss no vessels; Fern spores; Pine cones; Angiosperm flowers.' },
-            alt: { vi: 'Bốn ngành thực vật chính.', en: 'Four main plant groups.' },
-            svg: svgPlantGroups
-          },
-          {
-            text: { vi: 'Dùng mắt thường, kính lúp (nhỏ), ống nhòm (xa) và máy ảnh.', en: 'Use eyes, magnifier (small), binoculars (far), and camera.' },
-            alt: { vi: 'Dụng cụ quan sát thực địa.', en: 'Field observation tools.' },
-            svg: svgFieldTools
-          },
-          {
-            text: { vi: 'Nhãn mẫu 5 × 8 cm bọc túi nylon chống ướt.', en: '5 × 8 cm labels in plastic sleeves stay dry.' },
-            alt: { vi: 'Ghi chép và gắn nhãn mẫu.', en: 'Notes and specimen labels.' },
-            svg: svgConnect
-          },
-          {
-            text: { vi: 'Ưu tiên chụp ảnh, không bắt bừa bãi; dùng panh với loài có độc.', en: 'Prefer photos over collecting; use forceps for stinging species.' },
-            alt: { vi: 'An toàn khi thu và thả mẫu.', en: 'Safe catching and releasing.' },
-            svg: svgCatchSafe
-          }
+          { svg: picClue(), alt: q('Kính lúp soi lá dương xỉ.', 'A magnifier over a fern leaf.'), text: q('Xếp nhóm theo dấu hiệu thấy được trên mẫu.', 'Name a group from signs you can see on the sample.') },
+          { svg: picUnsure(), alt: q('Mẩu lá có nhãn “Chưa chắc”.', 'A bit of leaf labelled “Not sure”.'), text: q('Thiếu dấu hiệu thì ghi “chưa chắc”.', 'If signs are missing, write “not sure”.') },
+          { svg: picCamo(), alt: q('Côn trùng xanh giữa các lá.', 'A green insect among leaves.'), text: q('Nguỵ trang giúp con vật ẩn mình.', 'Camouflage helps animals hide.') },
+          { svg: picRelease(), alt: q('Con bướm bay về bụi hoa.', 'A butterfly flies back to the flowers.'), text: q('Xem xong, thả con vật về chỗ cũ.', 'After looking, let the animal go where you found it.') }
         ],
         links: [
-          {
-            lesson: 'b6-plants',
-            note: {
-              vi: 'Ôn lại đặc điểm 4 nhóm thực vật và vai trò của chúng (KHTN 6 Bài 34).',
-              en: 'Review the 4 major plant groups and their roles (Science 6 Lesson 34).'
-            }
-          },
-          {
-            lesson: 'b6-animals',
-            note: {
-              vi: 'Ôn lại phân biệt động vật không xương sống và có xương sống (KHTN 6 Bài 36).',
-              en: 'Review invertebrates and vertebrates (Science 6 Lesson 36).'
-            }
-          }
+          { lesson: 'b6-plants', note: q('Ôn lại bốn nhóm thực vật.', 'Review the four groups of plants.') },
+          { lesson: 'b6-animals', note: q('Ôn lại động vật có xương sống và không xương sống.', 'Review animals with and without a backbone.') }
         ]
       },
-
       practice: {
         questions: [
           {
             id: 'b6lf-p1',
             type: 'mcq',
             kind: 'find-error',
-            prompt: {
-              vi: 'Trước buổi thực địa ở công viên, bạn Nam bảo: "Nhóm mình bắt càng nhiều bướm, bẻ càng nhiều cành hoa đem về càng tốt." Nam sai ở đâu?',
-              en: 'Before a park field trip, Nam says: "Let’s catch as many butterflies and break as many flowering branches as possible." What is wrong?'
-            },
-            explain: {
-              vi: 'Thực địa nhằm tìm hiểu và bảo vệ đa dạng sinh học; cần ưu tiên chụp ảnh, ghi chép và tuân thủ nguyên tắc thu mẫu.',
-              en: 'Field studies aim to protect biodiversity; prioritize photos and notes rather than over-collecting.'
-            },
+            figure: { svg: picGreedy(), alt: q('Chiếc vợt chật bốn con bướm, bên cạnh là bó hoa vừa bẻ.', 'A net crowded with four butterflies, next to a bunch of freshly picked flowers.') },
+            prompt: q('Nam rủ: “Mình bắt thật nhiều bướm, bẻ thật nhiều hoa mang về lớp nhé!” Con khuyên Nam đổi lại thế nào?', 'Nam says, “Let\'s catch lots of butterflies and pick lots of flowers for our class!” What do you suggest instead?'),
             options: [
-              { text: { vi: 'Gây hại đa dạng sinh học; nên ưu tiên quan sát, chụp ảnh và bảo vệ sinh vật', en: 'Harms biodiversity; prefer observing, photographing, and protecting wildlife' }, correct: true, feedback: { vi: 'Chuẩn xác! Làm tập san ảnh giúp học rất rõ mà không làm tổn hại thiên nhiên.', en: 'Spot on! Photo albums let you learn deeply without harming nature.' } },
-              { text: { vi: 'Chỉ cần bẻ cành cây lớn, còn bướm thì cứ bắt hết sạch cả công viên', en: 'Only spare big branches, but catch every butterfly in the park' }, feedback: { vi: 'Cả thực vật và động vật đều cần được bảo vệ, không thu bắt bừa bãi.', en: 'Both plants and animals must be protected from indiscriminate collecting.' } },
-              { text: { vi: 'Không cần mang sổ bút hay máy ảnh khi đi tìm hiểu sinh vật ngoài thiên nhiên', en: 'No need to bring notebooks or cameras on nature field trips' }, feedback: { vi: 'Sổ ghi chép, bút và máy ảnh là những dụng cụ quan trọng nhất ở Bài 37 và 39.', en: 'Notebooks, pens, and cameras are essential tools in Lessons 37 and 39.' } },
-              { text: { vi: 'Nam nói đúng vì thu càng nhiều mẫu càng chứng tỏ yêu thiên nhiên', en: 'Nam is right because collecting more proves love for nature' }, feedback: { vi: 'Yêu thiên nhiên là tôn trọng môi trường sống và chỉ lấy mẫu khi thật cần, đúng hướng dẫn.', en: 'Caring for nature means respecting habitats and following teacher rules.' } }
-            ]
+              { text: q('Chụp ảnh và ghi chép là chính', 'Mostly take photos and notes'), correct: true, feedback: q('Đúng rồi.', 'Right.') },
+              { text: q('Bắt nhiều bướm, không bẻ hoa', 'Take butterflies, no flowers'), feedback: q('Bướm bị nhốt chật trong vợt thì ra sao?', 'What happens to butterflies crowded in a net?') },
+              { text: q('Bẻ nhiều hoa, không bắt bướm', 'Take flowers, no butterflies'), feedback: q('Hoa bị bẻ hết thì con vật nào mất thức ăn?', 'If the flowers are gone, which animals lose their food?') },
+              { text: q('Mỗi bạn chỉ lấy đủ hai túi mẫu', 'Take just two bags each'), feedback: q('Cả lớp cùng lấy như thế thì nơi này còn lại bao nhiêu?', 'If the whole class did that, how much would be left here?') }
+            ],
+            explain: q('Ảnh và ghi chép giữ lại được thông tin mà sinh vật vẫn sống yên ở đó.', 'Photos and notes keep the information while living things stay where they are.')
           },
           {
             id: 'b6lf-p2',
             type: 'mcq',
             kind: 'what-if',
-            prompt: {
-              vi: 'Khi đi thực địa, nếu con thu mẫu lá cây mà quên ghi nhãn dán 5 cm × 8 cm và không bọc túi nylon, điều gì dễ xảy ra?',
-              en: 'During a field trip, what is likely to happen if you skip the 5 × 8 cm label and plastic sleeve on a plant sample?'
-            },
-            explain: {
-              vi: 'Nhãn mẫu ghi tên loài, địa điểm, môi trường sống, ngày và người lấy; bọc túi nylon giúp nhãn không bị ướt nhòe.',
-              en: 'Labels record species, place, habitat, date, and collector; plastic sleeves keep ink from getting wet.'
-            },
+            figure: { svg: picTags(), alt: q('Ba nhãn. A ghi tên và nơi lấy, nằm trong túi nylon. B nằm trong túi nhưng để trống nơi lấy. C ghi đủ nhưng không có túi, bị nước mưa rơi vào.', 'Three labels. A has the name and place and is in a plastic bag. B is in a bag but the place is blank. C is filled in but has no bag, and rain is falling on it.') },
+            prompt: q('Trời sắp mưa mà cả nhóm còn đi tiếp. Con chọn nhãn nào cho mẫu rêu vừa lấy?', 'It is about to rain and the group still has some way to go. Which label do you choose for the moss sample?'),
             options: [
-              { text: { vi: 'Dễ nhầm mẫu, quên địa điểm hoặc ướt nhòe chữ', en: 'Samples get mixed up or ink smudges in damp air' }, correct: true, feedback: { vi: 'Đúng rồi! Ghi nhãn ngay tại chỗ giúp báo cáo khoa học chính xác và không lẫn mẫu.', en: 'Right! Labeling on site keeps your field report accurate and organized.' } },
-              { text: { vi: 'Mẫu lá cây sẽ tự động mọc lại thành cây cổ thụ trong túi xách', en: 'The cut leaf immediately grows into a giant tree in your bag' }, feedback: { vi: 'Lá rời không mọc thành cây cổ thụ; mất nhãn chỉ làm thất lạc dữ liệu thực địa.', en: 'Missing labels causes lost scientific data, not instant tree growth.' } },
-              { text: { vi: 'Cây đó sẽ đổi từ ngành Hạt kín sang ngành Rêu ngay lập tức', en: 'The plant switches from Angiosperm to Moss immediately' }, feedback: { vi: 'Nhóm phân loại của cây không đổi, nhưng thiếu nhãn khiến nhóm khó lập phiếu học tập.', en: 'Its group never changes, yet missing notes hinder your report.' } },
-              { text: { vi: 'Kính lúp và ống nhòm sẽ không còn phóng to được hình ảnh nữa', en: 'Magnifiers and binoculars will stop magnifying images' }, feedback: { vi: 'Dụng cụ quang học không bị ảnh hưởng; vấn đề là thất lạc thông tin mẫu vật.', en: 'Optical tools still work; the risk is losing sample records.' } }
-            ]
+              { text: q('Nhãn A', 'Label A'), correct: true, feedback: q('Đúng rồi.', 'Right.') },
+              { text: q('Nhãn B', 'Label B'), feedback: q('Tuần sau đọc lại, con có biết mẫu này lấy ở đâu không?', 'Next week, will you know where this sample came from?') },
+              { text: q('Nhãn C', 'Label C'), feedback: q('Giấy và mực gặp nước mưa thì thế nào?', 'What does rain do to paper and ink?') },
+              { text: q('Nhãn nào cũng được', 'Any of them'), feedback: q('Con so từng dòng chữ, rồi so lớp bọc bên ngoài.', 'Compare each line of writing, then what is around the label.') }
+            ],
+            explain: q('Nhãn tốt ghi tên, nơi lấy, môi trường sống, ngày lấy, người lấy và được giữ khô.', 'A good label gives the name, place, habitat, date and collector, and it stays dry.')
           },
           {
             id: 'b6lf-p3',
             type: 'mcq',
             kind: 'explain',
-            prompt: {
-              vi: 'Để quan sát một con chim đậu trên tán cây cao ở xa và một con kiến nhỏ trên thân cây gần đó (Bài 37), con chọn cặp dụng cụ nào?',
-              en: 'To observe a bird high in a distant tree and a tiny ant on a nearby trunk (Lesson 37), which tools fit?'
-            },
-            explain: {
-              vi: 'Ống nhòm dùng quan sát động vật ở xa, bay lượn; kính lúp dùng quan sát loài kích thước nhỏ ở gần.',
-              en: 'Binoculars view distant or flying animals; magnifiers inspect small nearby creatures.'
-            },
+            figure: { svg: picFar(), alt: q('Con chim đậu trên ngọn cây cách 15 m. Con bọ dài 6 mm nằm trên chiếc lá ngay trước mặt.', 'A bird sits in a treetop 15 m away. A beetle 6 mm long is on a leaf right in front of you.') },
+            prompt: q('Con muốn nhìn rõ cả hai con vật trong hình. Con dùng dụng cụ nào cho từng con?', 'You want a clear view of both animals in the picture. Which tool do you use for each one?'),
             options: [
-              { text: { vi: 'Ống nhòm cho con chim ở xa; kính lúp cho con kiến nhỏ', en: 'Binoculars for the distant bird; magnifier for the tiny ant' }, correct: true, feedback: { vi: 'Tuyệt vời! Chọn đúng dụng cụ giúp nhìn rõ mà không làm động vật hoảng sợ.', en: 'Great! Matching the tool lets you observe clearly without scaring animals.' } },
-              { text: { vi: 'Kính lúp cho con chim trên tán cao; ống nhòm dí sát con kiến', en: 'Magnifier for the high bird; binoculars pressed on the ant' }, feedback: { vi: 'Ngược rồi: kính lúp chỉ soi gần vật nhỏ, còn ống nhòm dùng nhìn xa.', en: 'Reversed: magnifiers are for close tiny objects, binoculars for distance.' } },
-              { text: { vi: 'Vợt thuỷ sinh cho cả con chim lẫn con kiến trên cây', en: 'Water net for both the bird and the ant on the tree' }, feedback: { vi: 'Vợt thuỷ sinh chỉ dùng vớt động vật sống dưới nước.', en: 'Water nets are only for aquatic animals.' } },
-              { text: { vi: 'Kính hiển vi 40x mang lên tán cây để soi con chim', en: '40x microscope carried up the tree for the bird' }, feedback: { vi: 'Kính hiển vi dùng trong phòng thí nghiệm cho mẫu cực nhỏ, không dùng soi chim.', en: 'Microscopes are lab tools for tiny specimens, not wild birds.' } }
-            ]
+              { text: q('Ống nhòm xem chim, kính lúp xem bọ', 'Binoculars for the bird, magnifier for the beetle'), correct: true, feedback: q('Đúng rồi.', 'Right.') },
+              { text: q('Kính lúp xem chim, ống nhòm xem bọ', 'Magnifier for the bird, binoculars for the beetle'), feedback: q('Kính lúp phải đặt gần vật. Con có tới gần con chim được không?', 'A magnifier must be close to the object. Can you get close to the bird?') },
+              { text: q('Ống nhòm xem cả chim lẫn con bọ', 'Binoculars for both the bird and the beetle'), feedback: q('Vật ngay trước mặt, nhìn qua ống nhòm thường nhoè. Con bọ ở đâu?', 'Things right in front look blurred through binoculars. Where is the beetle?') },
+              { text: q('Kính lúp xem cả chim lẫn con bọ', 'Magnifier for both the bird and the beetle'), feedback: q('Con đọc lại khoảng cách tới con chim.', 'Read the distance to the bird again.') }
+            ],
+            explain: q('Ống nhòm dành cho vật ở xa, kính lúp dành cho vật nhỏ ở gần.', 'Binoculars are for things far away, a magnifier is for small things close by.')
           },
           {
             id: 'b6lf-p4',
             type: 'mcq',
             kind: 'explain',
-            prompt: {
-              vi: 'Trong Bài 39, sau khi dùng vợt bắt bướm vợt được một con côn trùng bay, vì sao cần thực hiện ngay động tác khoá vợt?',
-              en: 'In Lesson 39, after catching a flying insect in a butterfly net, why immediately fold (lock) the net rim?'
-            },
-            explain: {
-              vi: 'Động tác khoá vợt (gập miệng vợt) ngăn không cho côn trùng bay thoát ra khỏi vợt trước khi quan sát.',
-              en: 'Folding the net rim prevents the insect from flying right back out before observation.'
-            },
+            figure: { svg: picNet(), alt: q('Con bướm ở trong vợt gần miệng, miệng vợt đang mở. Mũi tên chỉ lối bay ra.', 'A butterfly is in the net near the opening, which is still open. An arrow shows the way out.') },
+            prompt: q('Con bướm vừa lọt vào vợt, miệng vợt vẫn còn mở như hình. Con làm gì ngay lúc này?', 'A butterfly has just gone into the net, and the net is still open as shown. What do you do right now?'),
             options: [
-              { text: { vi: 'Ngăn không cho côn trùng bay thoát khỏi vợt', en: 'Keep the insect from flying out of the net' }, correct: true, feedback: { vi: 'Chính xác! Đó là kĩ thuật chuẩn trong Hình 39.4 SGK khi dùng vợt bắt bướm.', en: 'Correct! That is the standard technique in textbook Figure 39.4.' } },
-              { text: { vi: 'Để bẻ gãy cánh côn trùng cho dễ dán vào tập san', en: 'To break the insect’s wings for gluing into a scrapbook' }, feedback: { vi: 'Phải giữ nguyên vẹn và nhẹ nhàng với sinh vật, sau khi quan sát nên thả lại tự nhiên.', en: 'Handle insects gently without harming them and release them after viewing.' } },
-              { text: { vi: 'Để vớt thêm cá và tôm ở dưới lòng hồ cùng lúc', en: 'To scoop fish and shrimp from the pond at the same time' }, feedback: { vi: 'Vợt bắt bướm dùng cho côn trùng bay nhảy; loài dưới nước dùng vợt thuỷ sinh.', en: 'Butterfly nets are for flying insects; aquatic species need a water net.' } },
-              { text: { vi: 'Để đo chiều dài của cành cây trong công viên', en: 'To measure tree branch lengths in the park' }, feedback: { vi: 'Khoá vợt là thao tác giữ côn trùng trong túi lưới, không phải để đo cây.', en: 'Folding the net secures the insect inside; it is not a measuring tool.' } }
-            ]
+              { text: q('Gập miệng vợt lại', 'Fold the net shut'), correct: true, feedback: q('Đúng rồi.', 'Right.') },
+              { text: q('Thò tay vào bắt', 'Reach in to grab it'), feedback: q('Cánh bướm rất mỏng. Tay con chạm vào thì sao?', 'Its wings are very thin. What would your fingers do to them?') },
+              { text: q('Lắc vợt thật mạnh', 'Shake the net hard'), feedback: q('Con bướm va vào lưới nhiều lần thì có bị thương không?', 'Could it get hurt by hitting the mesh again and again?') },
+              { text: q('Chờ nó đậu yên', 'Wait until it settles'), feedback: q('Con nhìn mũi tên: trong lúc chờ, con bướm có thể đi đâu?', 'Look at the arrow: where could it go while you wait?') }
+            ],
+            explain: q('Xoay cán vợt để túi lưới gập qua vành. Con bướm ở yên bên trong cho con xem, rồi con thả nó ra.', 'Turn the handle so that the bag folds over the rim. The butterfly stays inside while you look, then you let it go.')
           },
           {
             id: 'b6lf-p5',
             type: 'mcq',
             kind: 'explain',
-            prompt: {
-              vi: 'Khi cắt lát mỏng ngang thân cây rêu tường rồi soi kính hiển vi ở Bài 35, học sinh sẽ quan sát thấy điều gì?',
-              en: 'When viewing a thin cross-section of a moss stem under a microscope in Lesson 35, what do you find?'
-            },
-            explain: {
-              vi: 'Rêu là đại diện thực vật không có mạch, nên lát cắt thân rêu không có hệ mạch dẫn.',
-              en: 'Moss represents non-vascular plants, so its stem cross-section has no vascular bundles.'
-            },
+            figure: { svg: picSlice(), alt: q('Một cây rêu và lát cắt ngang thân phóng to: chỉ có các tế bào tròn nằm sát nhau.', 'A moss plant and an enlarged slice across its stem: only round cells packed side by side.') },
+            prompt: q('Đây là lát cắt ngang thân cây rêu tường. So với thân dương xỉ, thân rêu thiếu thứ gì?', 'This is a slice across the stem of a wall moss. Compared with a fern stem, what is missing?'),
             options: [
-              { text: { vi: 'Thân cây rêu không có mạch dẫn', en: 'The moss stem has no vascular tissue' }, correct: true, feedback: { vi: 'Đúng rồi! Chính vì chưa có mạch dẫn nên cây rêu thường nhỏ và sống nơi ẩm ướt.', en: 'Right! Lacking vessels is why moss stays small and lives in damp places.' } },
-              { text: { vi: 'Thân cây rêu có gỗ cứng và vòng năm rất dày như cây thông', en: 'The moss stem has hard wood and thick rings like pine' }, feedback: { vi: 'Cây thông (Hạt trần) mới có thân gỗ lớn và mạch dẫn phát triển.', en: 'Pine trees (gymnosperms) have large woody stems with vascular tissue.' } },
-              { text: { vi: 'Bên trong thân rêu chứa đầy hạt bí ngô đã chín', en: 'Inside the moss stem are ripe pumpkin seeds' }, feedback: { vi: 'Rêu không có hạt hay quả; rêu sinh sản bằng bào tử.', en: 'Moss has neither seeds nor fruit; it reproduces by spores.' } },
-              { text: { vi: 'Thân cây rêu có xương sống và chân phân đốt', en: 'The moss stem has a backbone and jointed legs' }, feedback: { vi: 'Xương sống và chân phân đốt là đặc điểm của động vật, không phải thực vật.', en: 'Backbones and jointed legs belong to animals, not plants.' } }
-            ]
+              { text: q('Các ống dẫn nước', 'Tubes for water'), correct: true, feedback: q('Đúng rồi. Rêu là thực vật không có mạch dẫn.', 'Right. Mosses are plants without vascular tissue.') },
+              { text: q('Các tế bào nhỏ', 'Small cells'), feedback: q('Những hình tròn nằm sát nhau trong lát cắt là gì?', 'What are the round shapes packed inside the slice?') },
+              { text: q('Lớp vỏ bên ngoài', 'An outer layer'), feedback: q('Con nhìn đường viền quanh lát cắt.', 'Look at the edge around the slice.') },
+              { text: q('Phần màu xanh', 'The green colour'), feedback: q('Con nhìn lại màu của lát cắt.', 'Look at the colour of the slice again.') }
+            ],
+            explain: q('Nước chỉ thấm dần từ tế bào này sang tế bào khác, nên rêu thường rất thấp.', 'Water only seeps from cell to cell, so mosses usually stay very low.')
           },
           {
             id: 'b6lf-p6',
             type: 'mcq',
             kind: 'connect',
-            figure: {
-              svg: svgConnect,
-              alt: {
-                vi: 'Sơ đồ nối kiến thức Bài 34 Thực vật và Bài 36 Động vật với thực hành phân loại ngoài thiên nhiên (Bài 35, 37, 39).',
-                en: 'Diagram connecting Lessons 34 (Plants) and 36 (Animals) to field classification labs (Lessons 35, 37, 39).'
-              }
-            },
-            prompt: {
-              vi: 'Liên hệ Bài 36 (Động vật): trong phiếu thu hoạch thực địa (Bài 37), bạn ghi "Tôm sống dưới nước, có chân phân đốt". Tôm thuộc nhóm nào?',
-              en: 'Linking Lesson 36 (Animals): a field note reads "Shrimp lives in water, jointed legs." Which group does shrimp belong to?'
-            },
-            explain: {
-              vi: 'Tôm có bộ xương ngoài, chân phân đốt nên thuộc ngành Chân khớp (nhóm động vật không xương sống).',
-              en: 'Shrimp have jointed legs and an exoskeleton, placing them in Arthropods (invertebrates).'
-            },
+            figure: { svg: picShrimp(), alt: q('Con tôm màu cam trong ao, nhìn từ trên xuống: hai mắt, hai râu, thân có vỏ, mười chân gồm nhiều đốt.', 'An orange shrimp in a pond, seen from above: two eyes, two feelers, a body with a shell and ten legs made of segments.') },
+            prompt: q('Tôm cùng ngành Chân khớp với cua và châu chấu. Dấu hiệu nào trong hình cho con biết điều đó?', 'Shrimps are arthropods, like crabs and grasshoppers. Which sign in the picture tells you so?'),
             options: [
-              { text: { vi: 'Động vật không xương sống (ngành Chân khớp)', en: 'Invertebrates (Arthropods)' }, correct: true, feedback: { vi: 'Chính xác! Tôm, cua, côn trùng có chân phân đốt đều thuộc ngành Chân khớp.', en: 'Correct! Shrimp, crabs, and insects with jointed legs are arthropods.' } },
-              { text: { vi: 'Động vật có xương sống (lớp Cá)', en: 'Vertebrates (Fish)' }, feedback: { vi: 'Cá có xương sống và bơi bằng vây; tôm không có xương sống mà có chân phân đốt.', en: 'Fish are vertebrates with fins; shrimp are invertebrates with jointed legs.' } },
-              { text: { vi: 'Thực vật ngành Hạt kín sống dưới nước', en: 'Aquatic flowering plants (Angiosperms)' }, feedback: { vi: 'Tôm là động vật dị dưỡng di chuyển được, không phải thực vật.', en: 'Shrimp are moving animals, not plants.' } },
-              { text: { vi: 'Cơ thể đơn bào giống trùng giày', en: 'Unicellular organisms like paramecium' }, feedback: { vi: 'Tôm là động vật đa bào nhìn rõ bằng mắt thường.', en: 'Shrimp are multicellular animals easily seen by eye.' } }
-            ]
+              { text: q('Chân gồm nhiều đốt nối nhau', 'Legs made of joined segments'), correct: true, feedback: q('Đúng rồi. Tên “Chân khớp” cũng từ đó mà ra.', 'Right. The name “arthropod” means jointed foot.') },
+              { text: q('Cơ thể sống ở dưới nước', 'A body that lives in water'), feedback: q('Châu chấu có sống dưới nước không?', 'Do grasshoppers live in water?') },
+              { text: q('Đầu có hai con mắt đen', 'A head with two black eyes'), feedback: q('Cá và chim cũng có hai mắt. Chúng có cùng ngành với tôm không?', 'Fish and birds have two eyes too. Are they in the same group as shrimps?') },
+              { text: q('Toàn thân có màu cam', 'An orange body all over'), feedback: q('Tôm sống thường có màu khác. Khi đó nó có đổi ngành không?', 'Live shrimps are often another colour. Do they change group then?') }
+            ],
+            explain: q('Tôm còn có lớp vỏ cứng bọc ngoài và không có xương sống.', 'Shrimps also have a hard outer shell and no backbone.')
           }
         ]
       },
-
       apply: {
-        intro: {
-          vi: 'Vận dụng kĩ năng phân loại và an toàn thực địa vào các tình huống ngoài thiên nhiên ở trường và địa phương.',
-          en: 'Apply classification keys and outdoor safety to real school and local nature trips.'
-        },
+        intro: q('Con dùng những điều vừa học ở vườn trường, sân nhà hay công viên.', 'Use what you have learned in the school garden, your yard or a park.'),
         questions: [
           {
             id: 'b6lf-a1',
             type: 'mcq',
             kind: 'real-world',
-            prompt: {
-              vi: 'Khi đi ngoại khoá ở vườn quốc gia, nhóm con bắt gặp một con ong đậu trên bông hoa. Cách xử lí an toàn và đúng Bài 39 là gì?',
-              en: 'On a national park field trip, your group spots a bee on a flower. What is safest per Lesson 39?'
-            },
-            explain: {
-              vi: 'Ong có khả năng đốt; ưu tiên quan sát, chụp ảnh từ khoảng cách an toàn; nếu bắt buộc thu mẫu phải dùng vợt và panh kẹp, không dùng tay trần.',
-              en: 'Bees can sting; prefer photographing from a safe distance, or use a net and forceps—never bare hands.'
-            },
+            figure: { svg: picBee(), alt: q('Một con ong đậu trên bông hoa ngay cạnh lối đi, một bạn đang đứng trên lối.', 'A bee on a flower right beside the path, with a child standing on the path.') },
+            prompt: q('Con đang làm bộ ảnh côn trùng thì gặp con ong này cạnh lối đi. Con làm thế nào?', 'You are making a photo set of insects and meet this bee beside the path. What do you do?'),
             options: [
-              { text: { vi: 'Đứng xa chụp ảnh, không bắt ong bằng tay trần', en: 'Take photos safely; never grab bees bare-handed' }, correct: true, feedback: { vi: 'Rất đúng! Chụp ảnh vừa an toàn khỏi bị đốt vừa giữ nguyên vai trò thụ phấn của ong.', en: 'Very wise! Photos keep you safe from stings and let the bee pollinate.' } },
-              { text: { vi: 'Dùng tay trần chụp nhanh con ong bỏ vào túi áo', en: 'Grab the bee quickly with bare hands into your pocket' }, feedback: { vi: 'Ong có ngòi đốt gây đau hoặc dị ứng; SGK cảnh báo không chạm tay trần vào loài biết đốt.', en: 'Bees sting; the textbook warns never to handle stinging insects bare-handed.' } },
-              { text: { vi: 'Lấy gậy chọc mạnh vào tổ ong gần đó để xem ong bay', en: 'Poke a nearby beehive with a stick to watch them fly' }, feedback: { vi: 'Chọc tổ ong cực kì nguy hiểm vì cả đàn ong có thể tấn công.', en: 'Disturbing a hive is very dangerous as the swarm may attack.' } },
-              { text: { vi: 'Ngắt sạch cả khóm hoa để ong không còn chỗ đậu', en: 'Pick the whole flower bush so the bee leaves' }, feedback: { vi: 'Không ngắt hoa bẻ cành bừa bãi khi đi tham quan vườn quốc gia.', en: 'Never destroy plants in a park or nature reserve.' } }
-            ]
+              { text: q('Đứng xa rồi phóng to ảnh', 'Stay back and zoom in'), correct: true, feedback: q('Đúng rồi.', 'Right.') },
+              { text: q('Dùng panh gắp ong vào lọ', 'Tweezer it into a jar'), feedback: q('Ong bị kẹp thì nó tự vệ bằng cách nào?', 'How does a bee defend itself when it is squeezed?') },
+              { text: q('Ghé sát để soi kính lúp', 'Lean in with a magnifier'), feedback: q('Lúc đó mặt con cách con ong bao xa?', 'How far would your face be from the bee?') },
+              { text: q('Vung vợt cho ong bay đi', 'Swing a net to scare it'), feedback: q('Con ong thấy bị đe doạ thì dễ làm gì?', 'What may a bee do when it feels threatened?') }
+            ],
+            explain: q('Nếu ong bay lại gần, con giữ bình tĩnh và đi chậm ra xa.', 'If the bee comes near, stay calm and walk away slowly.')
           },
           {
             id: 'b6lf-a2',
             type: 'mcq',
             kind: 'real-world',
-            prompt: {
-              vi: 'Ở sân trường sau mùa mưa, con thấy một loài cây mọc ở chân tường ẩm, thân nhỏ không phân nhánh, đầu ngọn có túi bào tử. Con xếp vào ngành nào?',
-              en: 'After rain at school, you find tiny unbranched plants on a damp wall with spore capsules at the tips. Which group?'
-            },
-            explain: {
-              vi: 'Cây nhỏ mọc nơi ẩm, thân không phân nhánh, có túi bào tử ở ngọn là đặc trưng của rêu tường (ngành Rêu).',
-              en: 'Small unbranched damp-wall plants with apical spore capsules are wall moss (Bryophytes).'
-            },
+            figure: { svg: picWall(), alt: q('Chân tường gạch phủ lớp cây xanh thấp. Hình phóng to một cây: lá nhỏ, cái túi ở ngọn, vài sợi mảnh ở gốc.', 'The foot of a brick wall with a low green cover. One plant enlarged: tiny leaves, a small case at the tip, a few fine threads at the base.') },
+            prompt: q('Con thấy lớp cây này ở chân tường ẩm sau nhà. Con ghi nó vào nhóm nào trong sổ?', 'You find these plants at the foot of a damp wall behind the house. Which group do you write in your notebook?'),
             options: [
-              { text: { vi: 'Ngành Rêu', en: 'Mosses (Bryophytes)' }, correct: true, feedback: { vi: 'Chính xác! Rêu tường là đại diện quen thuộc ngay trong Bài 35 SGK.', en: 'Correct! Wall moss is the exact textbook example in Lesson 35.' } },
-              { text: { vi: 'Ngành Hạt trần', en: 'Gymnosperms' }, feedback: { vi: 'Hạt trần như cây thông là thân gỗ lớn, có nón và hạt lộ.', en: 'Gymnosperms like pines are woody trees with cones and seeds.' } },
-              { text: { vi: 'Ngành Hạt kín', en: 'Angiosperms' }, feedback: { vi: 'Hạt kín có hoa và quả chứa hạt, không sinh sản bằng túi bào tử ở ngọn như rêu.', en: 'Angiosperms have flowers and fruits, not apical spore capsules.' } },
-              { text: { vi: 'Ngành Chân khớp', en: 'Arthropods' }, feedback: { vi: 'Chân khớp là một ngành động vật, không phải thực vật.', en: 'Arthropods are an animal group, not plants.' } }
-            ]
+              { text: q('Nhóm Rêu', 'Mosses'), correct: true, feedback: q('Đúng rồi.', 'Right.') },
+              { text: q('Nhóm Dương xỉ', 'Ferns'), feedback: q('Con nhớ lại hình lá ở mẫu 1. Lá ở đây có giống không?', 'Think back to the leaf of sample 1. Are these leaves like that?') },
+              { text: q('Nhóm Hạt trần', 'Gymnosperms'), feedback: q('Con có tìm thấy nón nào trong hình không?', 'Can you find a cone in the picture?') },
+              { text: q('Nhóm Hạt kín', 'Flowering plants'), feedback: q('Con có tìm thấy hoa hay quả không?', 'Can you find a flower or a fruit?') }
+            ],
+            explain: q('Cái túi ở ngọn chứa bào tử, còn các sợi ở gốc là rễ giả.', 'The case at the tip holds spores, and the threads at the base are rhizoids.')
           },
           {
             id: 'b6lf-a3',
             type: 'open',
             kind: 'real-world',
-            prompt: {
-              vi: 'Khi làm tập san ảnh sinh vật ngoài thiên nhiên sau buổi thực địa (Bài 39), con cần ghi những thông tin cơ bản nào cạnh mỗi bức ảnh?',
-              en: 'When creating a nature photo album after a field trip (Lesson 39), what key details should you write beside each photo?'
-            },
-            explain: {
-              vi: 'Báo cáo thực địa giúp kết nối hình ảnh với tên loài, môi trường sống, vị trí phân loại và vai trò trong tự nhiên.',
-              en: 'Field albums connect photos to species name, habitat, classification group, and natural role.'
-            },
+            figure: { svg: picAlbum(), alt: q('Trang tập san có ba ảnh: cây dương xỉ, con bướm, một bạn cùng lớp. Các dòng dưới ảnh còn trống.', 'An album page with three photos: a fern, a butterfly and a classmate. The lines under them are empty.') },
+            prompt: q('Con làm trang tập san này để chia sẻ với lớp. Con ghi gì dưới mỗi ảnh sinh vật, và làm gì trước khi chia sẻ ảnh thứ ba?', 'You are making this album page to share with your class. What do you write under each nature photo, and what do you do before sharing the third photo?'),
             points: [
-              { vi: 'Ghi tên loài, địa điểm, ngày chụp và môi trường sống (cạn, nước...).', en: 'Record species name, place, date, and habitat (land, water, etc.).' },
-              { vi: 'Ghi đặc điểm nổi bật, nhóm phân loại và vai trò của loài trong tự nhiên.', en: 'Note key traits, classification group, and ecological role.' }
+              q('Tên (hoặc “chưa chắc”), nơi chụp, ngày chụp, nhóm', 'Name (or “not sure”), place, date, group'),
+              q('Hỏi bạn trong ảnh có đồng ý không', 'Ask whether the classmate in the photo agrees')
             ],
-            model: {
-              vi: 'Cạnh mỗi bức ảnh cần ghi: tên loài sinh vật, địa điểm và ngày quan sát, môi trường sống (trên cạn, dưới nước...), đặc điểm hình thái nổi bật để xếp nhóm phân loại (Rêu, Hạt kín, Chân khớp...) và vai trò của loài trong tự nhiên.',
-              en: 'Beside each photo, list the species name, location and date, habitat (land, water, etc.), key physical traits used to classify it (Moss, Angiosperm, Arthropod...), and its role in nature.'
-            }
+            model: q('Dưới ảnh cây dương xỉ, con ghi tên, nơi chụp, ngày chụp, chỗ cây sống và nhóm Dương xỉ. Chưa biết tên con bướm thì con ghi “chưa chắc”. Con hỏi bạn trong ảnh trước, bạn đồng ý thì con mới chia sẻ.',
+              'Under the fern I write its name, the place, the date, where it grows and the group: ferns. If I do not know the butterfly\'s name, I write “not sure”. I ask the classmate first and share that photo only if they agree.'),
+            explain: q('Ghi đủ thì người khác tìm lại được. Ảnh có mặt ai thì người đó được quyền quyết định.', 'With full notes, others can find it again. A person shown in a photo has a say in sharing it.')
           }
         ]
       },
-
       review: {
         cards: [
-          {
-            id: 'b6lf-r1',
-            front: { vi: 'Ngành Rêu (Bài 35)', en: 'Mosses (L35)' },
-            back: { vi: 'Chưa có mạch dẫn, chưa có rễ thật, thân nhỏ không phân nhánh, sinh sản bằng bào tử.', en: 'No vascular tissue or true roots; small stems reproducing by spores.' }
-          },
-          {
-            id: 'b6lf-r2',
-            front: { vi: 'Ngành Dương xỉ (Bài 35)', en: 'Ferns (L35)' },
-            back: { vi: 'Có mạch dẫn, rễ thật, lá non cuộn tròn, có ổ túi bào tử ở mặt dưới lá già.', en: 'Vascular, true roots, coiled young leaves, spore clusters under mature leaves.' }
-          },
-          {
-            id: 'b6lf-r3',
-            front: { vi: 'Ngành Hạt trần & Hạt kín', en: 'Gymnosperms & Angiosperms' },
-            back: { vi: 'Hạt trần (thông) có nón, hạt lộ; Hạt kín (bí ngô) có hoa, quả chứa hạt bên trong.', en: 'Gymnosperms (pine) have cones and naked seeds; Angiosperms have flowers and fruits.' }
-          },
-          {
-            id: 'b6lf-r4',
-            front: { vi: 'Chọn dụng cụ quan sát thực địa', en: 'Choosing field viewing tools' },
-            back: { vi: 'Mắt thường (gần, lớn), kính lúp (nhỏ), ống nhòm (ở xa, chim bay), máy ảnh.', en: 'Eyes (near, large), magnifier (small), binoculars (far), camera.' }
-          },
-          {
-            id: 'b6lf-r5',
-            front: { vi: 'Nhãn dán mẫu (Bài 39)', en: 'Specimen label (L39)' },
-            back: { vi: 'Giấy trắng 5 cm × 8 cm bọc túi nylon: tên loài, địa điểm, môi trường, ngày, người lấy.', en: '5 × 8 cm white paper in plastic: species, place, habitat, date, collector.' }
-          },
-          {
-            id: 'b6lf-r6',
-            front: { vi: 'An toàn & bảo vệ sinh vật', en: 'Field safety & conservation' },
-            back: { vi: 'Khoá vợt khi bắt bướm; dùng panh với loài đốt/độc; ưu tiên chụp ảnh, không bắt bừa bãi.', en: 'Fold net rim for insects; use forceps for stinging ones; prefer photos.' }
-          }
+          { id: 'b6lf-r1', front: q('Trên chân tường ẩm, dấu hiệu nào cho con biết đó là rêu?', 'On a damp wall, which signs tell you that it is moss?'), back: q('Cây rất nhỏ, có rễ giả, túi bào tử ở ngọn, thân không có mạch dẫn.', 'Very small plants with rhizoids, a spore case at the tip and no vascular tissue.') },
+          { id: 'b6lf-r2', front: q('Con lật lá dương xỉ lên để tìm gì?', 'What do you look for when you turn over a fern leaf?'), back: q('Các đốm nâu, đó là ổ bào tử.', 'Brown spots: the spore clusters.') },
+          { id: 'b6lf-r3', front: q('Hạt thông và hạt bí ngô nằm ở đâu?', 'Where are the seeds of a pine and of a pumpkin?'), back: q('Hạt thông nằm lộ trên nón, hạt bí nằm trong quả.', 'Pine seeds lie bare on the cone; pumpkin seeds are inside the fruit.') },
+          { id: 'b6lf-r4', front: q('Xem chim trên ngọn cây, con dùng gì? Xem con bọ trên lá thì sao?', 'What do you use for a bird in a treetop? For a beetle on a leaf?'), back: q('Ống nhòm cho chim, kính lúp cho bọ.', 'Binoculars for the bird, a magnifier for the beetle.') },
+          { id: 'b6lf-r5', front: q('Nhãn mẫu cần ghi những gì?', 'What goes on a sample label?'), back: q('Tên, nơi lấy, môi trường sống, ngày lấy, người lấy.', 'Name, place, habitat, date and collector.') },
+          { id: 'b6lf-r6', front: q('Bị ong đốt, con làm gì trước tiên?', 'What do you do first if a bee stings you?'), back: q('Báo người lớn ngay. Khó thở hay sưng mặt thì người lớn gọi cấp cứu.', 'Tell an adult at once. With trouble breathing or a swollen face, they call an ambulance.') }
         ]
       }
     }
   });
-})(typeof window === 'undefined' ? globalThis : window);
+})(typeof window !== 'undefined' ? window : globalThis);
