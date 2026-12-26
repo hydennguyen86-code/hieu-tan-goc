@@ -177,6 +177,10 @@
     'exam:toan7-hk2': T({ 'gr-measure': 'm7-gr-canal', 'prop-cross': 'q01', 'pq-direct': 'q02', 'prop-share': 'q03', 'pq-inverse': 'q04 q05', 'poly-value': 'q06', 'poly-collect': 'q07',
       'poly-root': 'q08', 'pop-addsub': 'q09', 'pdiv-mono': 'q10', 'pop-mul': 'q11', 'prob-kind': 'q12', 'prob-value': 'q13 q14', 'tri-angle': 'q15',
       'tri-ineq': 'q16', 'tm-centroid': 'q17', 'tri-perp': 'q18', 'alt-circum': 'q19', 'tm-bisector': 'q20', 'box-cube': 'q21 q24', 'prism-lateral': 'q22 q23' }),
+    /* Ôn cuối năm Toán 8 (exams/toan8-hk2.js). */
+    'exam:toan8-hk2': T({ 'm8-fa-cond': 'q01', 'm8-fa-apply': 'q02', 'm8-fo-addsub': 'q03', 'm8-fo-muldiv': 'q04', 'm8-le-solve': 'q05', 'm8-le-form': 'q06', 'm8-wp-solve': 'q07',
+      'm8-fg-coords': 'q08', 'm8-fg-apply': 'q09', 'm8-lf-graph': 'q10', 'm8-sl-lines': 'q11', 'm8-sl-apply': 'q12', 'm8-pr-classic': 'q13 q15', 'm8-pr-experiment': 'q14',
+      'm8-sm-cases': 'q16', 'm8-sm-ratio': 'q17', 'm8-py-theorem': 'q18', 'm8-py-apply': 'q19', 'm8-sr-right': 'q20', 'm8-sr-figures': 'q21', 'm8-pm-area': 'q22 q24', 'm8-pm-volume': 'q23' }),
     'exam:khtn7-hk2': T({ 'p7-magnet-poles': 'hk7-01', 'p7-magnet-field': 'hk7-02', 'p7-em-design': 'hk7-03 hk7-04' }),
     'exam:tnxh3-hk2': T({ 's3-pp-parts': 'hk3-01 hk3-03', 's3-pp-care': 'hk3-02', 's3-ap-cover': 'hk3-04 hk3-05', 's3-uw-apply': 'hk3-06', 's3-dg-path': 'hk3-07 hk3-08',
       's3-cr-flow': 'hk3-09 hk3-10', 's3-nv-parts': 'hk3-11', 's3-nv-protect': 'hk3-12', 's3-hm-say-no': 'hk3-13', 's3-dr-map': 'hk3-14', 's3-dr-four': 'hk3-15',

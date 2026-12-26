@@ -29,7 +29,7 @@
   /* Đề đã soạn (exams/<tên>.js). app.js và tests/helpers.js nạp đúng danh sách này. */
   var FILES = ['toan3-t1', 'tnxh3-t1', 'toan7-t1', 'khtn7-t1', 'toan3-t2', 'tnxh3-t2', 'toan7-t2', 'khtn7-t2',
     'toan3-t3', 'tnxh3-t3', 'toan7-t3', 'khtn7-t3', 'toan3-t4', 'tnxh3-t4', 'toan7-t4', 'khtn7-t4',
-    'toan3-t5', 'tnxh3-t5', 'toan7-t5', 'khtn7-t5', 'toan3-hk2', 'toan7-hk2', 'khtn7-hk2', 'tnxh3-hk2', 'toan3-ghk2', 'tnxh3-ghk2', 'toan7-ghk2', 'khtn7-ghk2'];
+    'toan3-t5', 'tnxh3-t5', 'toan7-t5', 'khtn7-t5', 'toan3-hk2', 'toan7-hk2', 'khtn7-hk2', 'tnxh3-hk2', 'toan3-ghk2', 'tnxh3-ghk2', 'toan7-ghk2', 'khtn7-ghk2', 'toan8-hk2'];
 
   /* Lịch chia chương theo tháng: theo thứ tự SGK Kết nối tri thức, gần đều số bài mỗi tháng (tháng 1 nhẹ hơn vì học kỳ 2
    * thường bắt đầu giữa tháng 1). Trường dạy nhanh hoặc chậm hơn thì sửa ở đây và ở docs/THI-THU-HK2.md. */
@@ -412,11 +412,13 @@
     ])]);
   }
   function mockList(p, course) {
-    var rows = M.forCourse(course.id).concat(M.finals(course.id));
-    if (!rows.some(function (r) { return r.exam || r.scope; })) return null;
+    var rows = M.forCourse(course.id).concat(M.finals(course.id)).filter(function (r) { return r.exam || r.scope; });   // Toán 8 has a year-end test only: no empty month rows
+    if (!rows.length) return null;
+    var monthly = rows.some(function (r) { return !r.final; });
     return h('section.card.mock-list', { 'data-view': 'mock-list', 'data-course': course.id }, [
       h('div.card-head', null, [ui.icon('clock', 24), text('Thi thử học kỳ 2', 'Semester 2 practice tests', 'h2')]),
-      text('Mỗi tháng một đề, có tính giờ. Đề tháng sau sẽ mở khi tới tháng.', 'One timed test a month. Next month’s test opens when the month comes.', 'p', 'muted small'),
+      monthly ? text('Mỗi tháng một đề, có tính giờ. Đề tháng sau sẽ mở khi tới tháng.', 'One timed test a month. Next month’s test opens when the month comes.', 'p', 'muted small')
+        : text('Đề ôn cả học kỳ 2, có tính giờ.', 'A timed test on the whole of semester 2.', 'p', 'muted small'),
       h('ol.mock-rows', null, rows.map(function (r) { return examRow(p, course, r); }))
     ]);
   }

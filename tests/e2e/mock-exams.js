@@ -6,6 +6,7 @@
  *  4. Tháng 2–5 vẫn khóa vào 15/1; bố mẹ bật "Mở sớm" thì các đề mở, bé làm hết đề tháng 2, 3, 4, 5 của cả hai môn và thấy điểm;
  *     câu có bài học liên quan hiện link "Xem lại bài", bấm vào thì mở đúng bài.
  *  5. Đề "Ôn cuối năm" (toan3-hk2, toan7-hk2): hàng riêng sau Tháng 5, khóa đến 1/5/2027; khi đã mở sớm thì bé làm hết đề và thấy điểm.
+ *  6. Lớp 8 (toan8-hk2): môn chỉ có đề cuối năm, không hiện hàng tháng trống; ngày 1/5/2027 bé làm được đề.
  *  Desktop 1280×800 và điện thoại 390×844: không lỗi console, không cuộn ngang.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/e2e/mock-exams.js
  * Ảnh chụp: $SHOTS (mặc định docs/screenshots, không đưa vào git).
@@ -108,6 +109,21 @@ async function takeExam(page, viewport, examId, opts) {
 (async () => {
   for (const viewport of ['desktop', 'phone']) {
     const shots = true;
+    {   // Toán 8 has the end-of-year test only: one locked row, no empty month rows; it opens on 1/5/2027 and can be taken
+      const { browser, page, errors } = await L.open({ viewport });
+      await newLearner(page, 'Be Thu Lop 8', 8);
+      await page.goto(page.url().replace(/#.*$/, '') + '#/subject/toan8');
+      await page.waitForSelector('[data-view="mock-list"]');
+      check(await page.locator('.mock-row').count() === 1 && await page.locator('[data-mock-final="1"][data-mock-status="locked"]').count() === 1, 'toan8: only the locked end-of-year row');
+      check(!/Mỗi tháng một đề|đang được soạn/.test(await page.locator('[data-view="mock-list"]').innerText()), 'toan8: no monthly wording');
+      await page.locator('[data-view="mock-list"]').screenshot({ path: shotPath('mock-subject-locked-8-' + viewport) });
+      await travel(page, new Date('2027-05-01T08:00:00').getTime());
+      await page.waitForSelector('[data-mock-final="1"][data-mock-status="new"]');
+      const n = await takeExam(page, viewport, 'toan8-hk2', { shots });
+      console.log(viewport + ' toan8-hk2: ' + n + ' questions answered, score shown');
+      check(!errors.length, 'toan8 console errors: ' + errors.join(' | '));
+      await browser.close();
+    }
     for (const kid of [{ name: 'Be Thu Lop 3', grade: 3, courses: ['toan3', 'tnxh3'] }, { name: 'Be Thu Lop 7', grade: 7, courses: ['toan7', 'khtn7'] }]) {
       kid.exams = kid.courses.map((c) => [c, c + '-t1']);
       kid.later = [2, 3, 4, 5].flatMap((m) => kid.courses.map((c) => [c, c + '-t' + m, m]));   // opened early by the parent
