@@ -7,6 +7,7 @@
  *     câu có bài học liên quan hiện link "Xem lại bài", bấm vào thì mở đúng bài.
  *  5. Đề "Ôn cuối năm" (toan3-hk2, toan7-hk2): hàng riêng sau Tháng 5, khóa đến 1/5/2027; khi đã mở sớm thì bé làm hết đề và thấy điểm.
  *  6. Lớp 8: từng đề toan8-t1 … toan8-t5 mở đúng tháng, tháng sau vẫn khóa; bé làm hết năm đề và đề cuối năm.
+ *  7. KHTN 8 (khtn8-ghk2, khtn8-hk2): trang Ôn thi KHTN chỉ có hai đề ôn, không có hàng tháng trống; bé làm được cả hai đúng tháng.
  *  Desktop 1280×800 và điện thoại 390×844: không lỗi console, không cuộn ngang.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/e2e/mock-exams.js
  * Ảnh chụp: $SHOTS (mặc định docs/screenshots, không đưa vào git).
@@ -136,6 +137,27 @@ async function takeExam(page, viewport, examId, opts) {
       const n = await takeExam(page, viewport, 'toan8-hk2', { shots });
       console.log(viewport + ' toan8-hk2: ' + n + ' questions answered, score shown');
       check(!errors.length, 'toan8 console errors: ' + errors.join(' | '));
+      await browser.close();
+    }
+    {   // KHTN 8: the exam page "Ôn thi KHTN" has the semester-1 review and two locked rows, no empty month rows; both tests can be taken in their month
+      const { browser, page, errors } = await L.open({ viewport });
+      await newLearner(page, 'Be Thu KHTN 8', 8);
+      const home = page.url().replace(/#.*$/, '') + '#/subject/khtn8';
+      await page.goto(home);
+      await page.waitForSelector('[data-view="mock-list"][data-course="khtn8"]');
+      check(await page.locator('.mock-row').count() === 2 && await page.locator('.mock-row[data-mock-status="locked"]').count() === 2, 'khtn8: only the two locked review rows');
+      check(await page.locator('[data-view="semester-entry"][data-exam="science8"]').count() === 1, 'khtn8: the semester-1 review hangs on the exam page');
+      await L.assertNoHScroll(page, 'khtn8 exam page ' + viewport);
+      await page.screenshot({ path: shotPath('mock-subject-khtn8-' + viewport) });
+      for (const [id, kind, month] of [['khtn8-ghk2', 'mid', 3], ['khtn8-hk2', '1', 5]]) {
+        await travel(page, new Date(2027, month - 1, 1, 8).getTime());
+        await page.waitForSelector('[data-mock-final="' + kind + '"][data-mock-status="new"]');
+        if (kind === 'mid') check(await page.locator('[data-mock-final="1"][data-mock-status="locked"]').count() === 1, 'khtn8: the end-of-year test is still locked in March');
+        console.log(viewport + ' ' + id + ': ' + await takeExam(page, viewport, id, { shots }) + ' questions answered, score shown');
+        await page.goto(home);
+        await page.waitForSelector('[data-mock-final="' + kind + '"][data-mock-status="done"] [data-mock-best]');
+      }
+      check(!errors.length, 'khtn8 console errors: ' + errors.join(' | '));
       await browser.close();
     }
     for (const kid of [{ name: 'Be Thu Lop 3', grade: 3, courses: ['toan3', 'tnxh3'] }, { name: 'Be Thu Lop 7', grade: 7, courses: ['toan7', 'khtn7'] }]) {

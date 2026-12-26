@@ -132,7 +132,7 @@
   function inCourse(lessonId, course) {
     if (!course) return Object.keys(LABEL).some(function (c) { return inCourse(lessonId, c); });
     if (typeof lessonId !== 'string') return false;
-    if (lessonId.indexOf('exam:' + course + '-') === 0 || (SCIENCE[course] && SCIENCE_GRADE[course] === 7 && /^exam:khtn7-/.test(lessonId))) return true;
+    if (lessonId.indexOf('exam:' + course + '-') === 0 || (SCIENCE[course] && lessonId.indexOf('exam:khtn' + SCIENCE_GRADE[course] + '-') === 0)) return true;
     var n = KL.nodes && KL.nodes[lessonId];
     return !!(n && n.grade === gradeOf(course) && n.subject === (SCIENCE[course] || 'math'));
   }

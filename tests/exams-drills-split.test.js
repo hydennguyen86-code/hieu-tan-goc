@@ -9,9 +9,9 @@ const ROOT = path.resolve(__dirname, '..');
 const { COURSE_DRILL_FILES, buildMockExamMeta, buildDrillMeta } = require('../tools/split-exams');
 const checkDeploy = require('../tools/check-deploy');
 
-test('B6: js/mock-exams-index.js matches all 35 exams/*.js without drift', () => {
+test('B6: js/mock-exams-index.js matches all 37 exams/*.js without drift', () => {
   const expected = buildMockExamMeta();
-  assert.equal(expected.length, 35);
+  assert.equal(expected.length, 37);
   let captured = null;
   const box = { window: { KL: { mockExams: { registerMeta(items) { captured = items; } } } } };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/mock-exams-index.js'), 'utf8'), box);
@@ -28,7 +28,7 @@ test('B6: js/drills-index.js matches all 25 drills/*.js (89 sets) without drift'
   assert.deepEqual(JSON.parse(JSON.stringify(capturedFiles)), COURSE_DRILL_FILES);
 });
 
-test('B6: check-deploy wanted() lists all 35 exams/*.js and 25 drills/*.js via indexes', () => {
+test('B6: check-deploy wanted() lists all 37 exams/*.js and 25 drills/*.js via indexes', () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const manifest = fs.readFileSync(path.join(ROOT, 'lessons/manifest.js'), 'utf8');
   const mockExams = fs.readFileSync(path.join(ROOT, 'js/mock-exams.js'), 'utf8');
@@ -37,7 +37,7 @@ test('B6: check-deploy wanted() lists all 35 exams/*.js and 25 drills/*.js via i
   const drillsIndex = fs.readFileSync(path.join(ROOT, 'js/drills-index.js'), 'utf8');
 
   const w = checkDeploy.wanted(indexHtml, manifest, mockExams, synIndex, labsIndex, drillsIndex);
-  assert.equal(w.exams, 35);
+  assert.equal(w.exams, 37);
   assert.ok(w.files.includes('js/mock-exams-index.js'));
   assert.ok(w.files.includes('js/drills-index.js'));
   const allDrills = Array.from(new Set(Object.values(COURSE_DRILL_FILES).flat()));

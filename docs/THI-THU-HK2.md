@@ -100,6 +100,13 @@ Năm đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên tr
 
 Toán 8 còn có đề **Ôn giữa học kỳ 2** (`toan8-ghk2`, mở 1/3/2027, 60 phút): 20 câu trắc nghiệm Chương VI–VII (Bài 21–29) và 3 bài tự luận (rút gọn biểu thức; quãng đường đến trường; đồ thị đun nước), 8 hình.
 
+KHTN 8 có hai đề, nằm ở trang **Ôn thi KHTN** của lớp 8 (môn `khtn8`, `examOnly`, không có đề tháng nên không hiện hàng tháng trống):
+
+- **Ôn giữa học kỳ 2** (`khtn8-ghk2`, mở 1/3/2027, 60 phút): 24 câu trắc nghiệm Chương V, VI và nửa đầu Chương VII, 3 bài tự luận (mạch điện; pha nước ngâm chân; nhịp tim), 14 hình.
+- **Ôn cuối năm** (`khtn8-hk2`, mở 1/5/2027, 60 phút): 24 câu trắc nghiệm Chương V–VIII, mỗi bài học một câu, 3 bài tự luận (mạch điện; thận; chuỗi thức ăn trong vườn cam), 13 hình.
+
+Trường dạy Hoá, Lí, Sinh song song thì học kỳ 2 có thể còn phần Hoá; hai đề này theo thứ tự chương của sách.
+
 - Chữ chép y nguyên từ bản Gemini đã kiểm (mọi đáp án đúng, mỗi lựa chọn sai bắt một lỗi). Chỉ bỏ "Đúng rồi!", "Chính xác!", "Correct!" ở đầu phản hồi của lựa chọn đúng vì app đã có tiêu đề "Đúng rồi!". Dòng "lỗi" của từng lựa chọn sai, lời giải từng bước của câu trắc nghiệm (chỉ có tiếng Việt) và đáp số bài tự luận để ở chú thích trong tệp đề, không hiện trong app.
 - Mỗi câu có link **Xem lại bài** (theo dòng "xem lại" của nguồn) và được gắn kỹ năng trong `js/skill-map.js`, nên kết quả có nút "Luyện phần này".
 - Hình q14 (hộp sữa) và q20 (hộp bi) của Toán 3 không có trong nguồn: thêm để đề lớp 3 đủ 1/3 số câu có hình. Vòng quay Toán 7 ghi "Trúng thưởng / Chúc may mắn" ở chú thích dưới hình (ô vàng có ngôi sao), vì chữ trong ô quạt nhỏ quá trên điện thoại.

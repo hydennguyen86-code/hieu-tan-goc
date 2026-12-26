@@ -188,6 +188,14 @@
     'exam:toan8-t5': T({ 'm8-pm-area': 'q02 q03 q04 q05 q06', 'm8-pm-volume': 'q01 q07 q08 q09 q10 q11', 'm8-fa-equal': 'q12', 'm8-fo-addsub': 'q13', 'm8-le-solve': 'q14', 'm8-wp-solve': 'q15',
       'm8-lf-graph': 'q16', 'm8-pr-classic': 'q17', 'm8-pr-experiment': 'q18', 'm8-sm-cases': 'q19', 'm8-sm-ratio': 'q20', 'm8-py-apply': 'q21', 'm8-sr-figures': 'q22' }),
     /* Ôn giữa học kỳ 2 Toán 8 (exams/toan8-ghk2.js). */
+    /* KHTN 8: giữa học kỳ 2 (exams/khtn8-ghk2.js) và cuối năm (exams/khtn8-hk2.js). */
+    'exam:khtn8-ghk2': T({ 'p8-ch-force': 'q01', 'p8-ch-transfer': 'q02', 'p8-cr-loop': 'q03', 'p8-cr-dir': 'q04', 'p8-ce-use': 'q05', 'p8-me-connect': 'q06', 'p8-me-values': 'q07',
+      'p8-te-internal': 'q08', 'p8-te-measure': 'q09', 'p8-ht-use': 'q10', 'p8-ht-ways': 'q11', 'p8-tx-rule': 'q12', 'p8-tx-use': 'q13', 'p8-bm-balance': 'q14',
+      'b8-bo-parts': 'q15', 'b8-bo-systems': 'q16', 'b8-mv-lever': 'q17', 'b8-mv-health': 'q18', 'b8-dg-process': 'q19', 'b8-dg-nutrition': 'q20',
+      'b8-cr-loops': 'q21', 'b8-cr-blood': 'q22', 'b8-br-ventilate': 'q23', 'b8-br-exchange': 'q24' }),
+    'exam:khtn8-hk2': T({ 'p8-ch-transfer': 'q01', 'p8-cr-loop': 'q02', 'p8-ce-use': 'q03', 'p8-me-values': 'q04', 'p8-te-internal': 'q05', 'p8-ht-ways': 'q06', 'p8-tx-rule': 'q07', 'p8-bm-balance': 'q08',
+      'b8-bo-systems': 'q09', 'b8-mv-structure': 'q10', 'b8-dg-process': 'q11', 'b8-cr-loops': 'q12', 'b8-br-airway': 'q13', 'b8-ex-role': 'q14', 'b8-ho-tests': 'q15', 'b8-ns-eye-ear': 'q16', 'b8-st-thermo': 'q17', 'b8-hm-glands': 'q18', 'b8-rp-process': 'q19',
+      'b8-ef-limits': 'q20', 'b8-pc-pop-traits': 'q21', 'b8-ec-web-balance': 'q22', 'b8-bi-concept': 'q23', 'b8-en-protect': 'q24' }),
     'exam:toan8-ghk2': T({ 'm8-fa-cond': 'q01', 'm8-fa-equal': 'q02', 'm8-fa-apply': 'q03', 'm8-fo-addsub': 'q04', 'm8-fo-muldiv': 'q05', 'm8-le-form': 'q06', 'm8-le-solve': 'q07',
       'm8-le-apply': 'q08', 'm8-wp-setup': 'q09', 'm8-wp-solve': 'q10', 'm8-wp-check': 'q11', 'm8-fg-func': 'q12', 'm8-fg-coords': 'q13', 'm8-fg-apply': 'q14', 'm8-lf-form': 'q15',
       'm8-lf-graph': 'q16', 'm8-lf-apply': 'q17', 'm8-sl-calc': 'q18', 'm8-sl-lines': 'q19', 'm8-sl-apply': 'q20' }),
