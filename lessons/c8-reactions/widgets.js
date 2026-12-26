@@ -1,17 +1,15 @@
-/* [Opus] c8-reactions widgets: "c8-reactions/change-lab".
+/* c8-reactions widgets: "c8-reactions/change-lab".
  *
- * Mode "sort": one situation card at a time (a picture + a short line); the child taps
- *   "Biến đổi vật lí" or "Biến đổi hoá học". The question to ask is always: is there a NEW substance afterwards?
- * Mode "build": take reactant molecules apart (tap "Tách") and join the free atoms into product molecules (tap "Ghép").
- *   Three zones: reactants, free atoms, products. The atom counter over all three zones never changes:
- *   in a reaction only the bonds change, the atoms of each element stay.
+ * Four games, guess first, then see (only the first guess of each case counts; NEED right first guesses finish a task):
+ *   sort     physical, chemical, or both?            bubbles  where does the gas in the bubbles come from?
+ *   water    2H2 + O2 -> 2H2O: bonds and atoms       more     HCl, burning methane, burning charcoal
+ * When all four are done the old "take apart and rebuild" bench opens; no task depends on it. No timers, no random order.
  *
  * Pure model (no DOM): KL.widgets['c8-reactions/change-lab'].model, unit-tested in tests/c8-reactions.test.js.
  *   countAtoms(side)      side = '2H2 + O2' | ['H2', 'H2', 'O2'] | [[2, 'H2'], [1, 'O2']] | [{ formula: 'H2', n: 2 }]
  *                         -> { H: 4, O: 2 }  (unicode subscripts such as 'H₂O' are accepted too)
- *   isChemical(changeId)  -> true (chemical change) | false (physical change) | null (unknown id)
- *   classify(id, answer)  answer 'physical' | 'chemical' -> { ok, text }
- *   create / breakOne / canBuild / build / total / isDone for the build mode (states are never mutated).
+ *   isChemical(caseId)    -> true (only chemical) | false (only physical) | null (both, or unknown id)
+ *   create / breakOne / canBuild / build / total / isDone for the bench (states are never mutated).
  * model.draw holds the SVG STRING helpers (balls, molecules, situation icons) that lesson.js reuses, so the
  * pictures in the lesson and in the widget are the same. Every atom ball is a <circle class="atom atom-X">,
  * so a test can count the atoms of each element in any figure.
@@ -59,42 +57,134 @@
     return keys.every(function (k) { return (a[k] || 0) === (b[k] || 0); });
   }
 
-  /* ------------------------------------------------------------------ sort mode: situation cards */
-  var CHANGES = [
-    { id: 'ice-melt', chem: false, label: { vi: 'Nước đá tan thành nước lỏng', en: 'Ice melts into liquid water' },
-      why: { vi: 'Đúng rồi. Vẫn là nước (H₂O), chỉ đổi từ thể rắn sang thể lỏng. Cho vào ngăn đá, nước lại đông thành đá.', en: 'Right. It is still water (H₂O), only solid turned liquid. Put it in the freezer and it turns back into ice.' },
-      trap: { vi: 'Chưa đúng. Hình dạng thay đổi nhưng chất vẫn là nước. Cho vào ngăn đá, nước lại đông thành đá như cũ.', en: 'Not quite. The shape changes but the substance is still water. Put it in the freezer and it becomes ice again.' } },
-    { id: 'cut-paper', chem: false, label: { vi: 'Cắt tờ giấy thành nhiều mảnh', en: 'Cutting a sheet of paper into pieces' },
-      why: { vi: 'Chuẩn rồi. Mảnh nhỏ vẫn là giấy, viết lên được và đốt vẫn cháy như giấy, chỉ có kích thước thay đổi thôi.', en: 'Right. Each piece is still paper: you can write on it and it burns like paper. Only the size changed.' },
-      trap: { vi: 'Chưa đúng đâu. Mảnh giấy nhỏ vẫn là giấy, đổi hình dạng hay kích thước thì chưa có chất mới.', en: 'Not quite. A small piece of paper is still paper. A new shape or size is not a new substance.' } },
-    { id: 'salt-dissolve', chem: false, label: { vi: 'Hoà tan muối ăn vào nước', en: 'Dissolving table salt in water' },
-      why: { vi: 'Chính xác. Nước vẫn mặn, tức là muối vẫn còn trong nước. Phơi khô nước muối, con lại thu được muối.', en: 'Right. The water tastes salty, so the salt is still there. Let the salt water dry and you get the salt back.' },
-      trap: { vi: 'Chưa đúng. Muối không mất đi đâu, nước vẫn mặn và phơi khô thì con thu lại được muối như cũ.', en: 'Not quite. The salt has not gone: the water is salty, and drying it gives the same salt back.' } },
-    { id: 'water-evaporate', chem: false, label: { vi: 'Vũng nước mưa trên sân cạn dần khi trời nắng', en: 'A rain puddle on the yard dries up in the sun' },
-      why: { vi: 'Đúng rồi. Nước chỉ bay hơi thành hơi nước, mà hơi nước vẫn là nước ở thể khí.', en: 'Right. The water evaporates into water vapour, which is still water, as a gas.' },
-      trap: { vi: 'Chưa đúng lắm. Nước không biến thành chất khác mà chỉ chuyển thành hơi nước, vẫn là nước ở thể khí.', en: 'Not quite. The water does not become another substance; it becomes water vapour, still water as a gas.' } },
-    { id: 'boil-water', chem: false, bubbles: true, label: { vi: 'Nước sôi sủi bọt trong nồi', en: 'Water bubbling as it boils in a pot' },
-      why: { vi: 'Chính xác. Bọt trong nồi là hơi nước, vẫn là nước. Có sủi bọt chưa chắc đã có phản ứng.', en: 'Right. The bubbles are water vapour, still water. Bubbles do not always mean a reaction.' },
-      trap: { vi: 'Chưa đúng đâu. Bọt ở đây chỉ là hơi nước, vẫn là nước. Sủi bọt chỉ là gợi ý, con phải xem có chất mới không.', en: 'Not quite. These bubbles are just water vapour, still water. Bubbles are only a hint: ask whether there is a new substance.' } },
-    { id: 'burn-paper', chem: true, label: { vi: 'Đốt cháy tờ giấy', en: 'Burning a sheet of paper' },
-      why: { vi: 'Đúng vậy. Giấy đã biến thành tro, khí carbon dioxide và hơi nước, không thể ghép tro lại thành giấy được.', en: 'Right. The paper becomes ash, carbon dioxide and water vapour. You cannot put the ash back into paper.' },
-      trap: { vi: 'Chưa đúng. Tro đen không phải giấy, khói bay đi cũng không phải giấy, tức là đã có chất mới.', en: 'Not quite. Black ash is not paper, and the smoke is not paper either. New substances have formed.' } },
-    { id: 'iron-rust', chem: true, label: { vi: 'Đinh sắt để chỗ ẩm bị gỉ', en: 'An iron nail rusts in a damp place' },
-      why: { vi: 'Chuẩn rồi. Gỉ sắt màu nâu, xốp và dễ bong, là chất mới do sắt phản ứng với oxygen và nước.', en: 'Right. Rust is brown, crumbly and flakes off: a new substance made from iron, oxygen and water.' },
-      trap: { vi: 'Chưa đúng lắm. Gỉ không phải lớp bẩn bám bên ngoài mà là chất mới, vì sắt đã biến thành gỉ.', en: 'Not quite. Rust is not dirt stuck on the nail: it is a new substance, the iron itself has turned into rust.' } },
-    { id: 'egg-cook', chem: true, label: { vi: 'Luộc chín quả trứng', en: 'Boiling an egg until it is cooked' },
-      why: { vi: 'Đúng rồi. Lòng trắng đổi từ trong suốt sang trắng đục, để nguội cũng không trở lại như cũ vì đã có chất mới.', en: 'Right. The egg white turns from clear to solid white and stays so when cool: a new substance.' },
-      trap: { vi: 'Chưa đúng. Trứng chín để nguội không trở lại thành trứng sống. Lòng trắng đã biến đổi thành chất khác.', en: 'Not quite. A cooked egg does not turn raw again when it cools. The egg white has changed into other substances.' } },
-    { id: 'vinegar-soda', chem: true, bubbles: true, label: { vi: 'Đổ giấm vào muối nở (baking soda)', en: 'Pouring vinegar onto baking soda' },
-      why: { vi: 'Đúng vậy. Bọt ở đây là khí carbon dioxide, một chất mới sinh ra từ giấm và muối nở.', en: 'Right. These bubbles are carbon dioxide gas, a new substance made from the vinegar and the baking soda.' },
-      trap: { vi: 'Chưa đúng đâu. Không hề đun sôi mà vẫn có bọt, đó là khí carbon dioxide mới sinh ra.', en: 'Not quite. Nothing is boiling, yet there are bubbles: they are carbon dioxide, a newly made gas.' } },
-    { id: 'sugar-caramel', chem: true, label: { vi: 'Đun đường trên chảo đến khi hoá nâu', en: 'Heating sugar in a pan until it turns brown' },
-      why: { vi: 'Chính xác. Đường hoá nâu, có vị đắng và mùi thơm khét nên đã thành chất mới (caramel).', en: 'Right. The sugar turns brown, bitter and smells toasty: it has become new substances (caramel).' },
-      trap: { vi: 'Chưa đúng. Đường nâu không còn ngọt như đường trắng mà hơi đắng, tức là đã có chất mới chứ không chỉ nóng chảy.', en: 'Not quite. Brown caramel is no longer sweet like sugar but a bit bitter: new substances, not just melting.' } }
-  ];
-  function change(id) { return CHANGES.filter(function (c) { return c.id === id; })[0] || null; }
+  /* ------------------------------------------------------------------ the games: order = the options left to right, result = the right one */
+  var NEED = 4;
+  function q(vi, en) { return { vi: vi, en: en }; }
+  function same(s) { return q(s, s); }
 
-  /* ------------------------------------------------------------------ build mode: reactions */
+  var KIND = { phys: q('Chỉ biến đổi vật lí', 'Only a physical change'), chem: q('Chỉ biến đổi hoá học', 'Only a chemical change'), both: q('Có cả hai', 'Both kinds') };
+  var SORT = [
+    { id: 'ice-melt', result: 'phys', order: ['phys', 'both', 'chem'], name: q('Nước đá', 'Ice'),
+      say: q('Viên nước đá tan thành nước lỏng.', 'An ice cube melts into liquid water.'), tag: q('Vẫn là nước', 'Still water'),
+      why: q('Cho vào ngăn đá, nước lại đông thành đá. Chất không đổi, chỉ đổi thể.', 'Put it in the freezer and it is ice again. The substance is the same; only its state changed.') },
+    { id: 'candle', result: 'both', order: ['phys', 'chem', 'both'], name: q('Cây nến', 'Candle'),
+      say: q('Cây nến đang cháy. Sáp gần ngọn lửa chảy ra, còn cây nến ngắn dần.', 'A candle is burning. Wax near the flame melts, and the candle gets shorter.'), tag: q('Sáp chảy và sáp cháy', 'Wax melts and wax burns'),
+      why: q('Sáp chảy lỏng vẫn là sáp. Phần sáp cháy thì thành khí carbon dioxide và hơi nước, là chất mới.', 'Melted wax is still wax. The wax that burns turns into carbon dioxide and water vapour, which are new.') },
+    { id: 'burn-paper', result: 'chem', order: ['phys', 'both', 'chem'], name: q('Tờ giấy', 'Paper'),
+      say: q('Một tờ giấy khô cháy thành tro và khói.', 'A dry sheet of paper burns to ash and smoke.'), tag: q('Chất mới: tro, khói', 'New: ash and smoke'),
+      why: q('Tro không còn là giấy, và không ghép lại thành giấy được nữa.', 'Ash is no longer paper, and it cannot be put back together into paper.') },
+    { id: 'salt-dissolve', result: 'phys', order: ['both', 'phys', 'chem'], name: q('Muối ăn', 'Table salt'),
+      say: q('Khuấy muối ăn vào nước tới khi không thấy hạt nào.', 'Table salt is stirred into water until no grain can be seen.'), tag: q('Vẫn là muối', 'Still salt'),
+      why: q('Để nước bay hơi hết, ta lấy lại được muối. Muối không thành chất khác.', 'Let the water evaporate and the salt is back. It has not become anything else.') },
+    { id: 'toast', result: 'both', order: ['chem', 'both', 'phys'], name: q('Bánh mì', 'Bread'),
+      say: q('Nướng lát bánh mì. Hơi nước bay ra, rồi mặt bánh hoá nâu và thơm.', 'A slice of bread is toasted. Water vapour leaves, then the surface turns brown and smells good.'), tag: q('Nước bay hơi, bánh hoá nâu', 'Water leaves, bread browns'),
+      why: q('Nước bay hơi vẫn là nước. Màu nâu và mùi thơm là của các chất mới sinh ra khi bánh nóng.', 'The water that leaves is still water. The brown colour and the smell come from new substances made in the heat.') },
+    { id: 'iron-rust', result: 'chem', order: ['chem', 'both', 'phys'], name: q('Đinh sắt', 'Iron nail'),
+      say: q('Đinh sắt xám để chỗ ẩm, lâu ngày phủ một lớp gỉ nâu.', 'A grey iron nail left in a damp place is covered in brown rust after many days.'), tag: q('Chất mới: gỉ sắt', 'New: rust'),
+      why: q('Gỉ không phải bụi bám vào. Chính sắt đã biến thành gỉ, xốp và dễ bong.', 'Rust is not dirt on the nail. The iron itself has turned into rust, which is crumbly and flakes off.') }
+  ];
+
+  var GAS = { steam: q('Nước hoá hơi', 'Water turned to vapour'), old: q('Khí có sẵn từ trước', 'Gas that was already there'), fresh: q('Khí mới sinh ra', 'A newly made gas') };
+  var BUBBLES = [
+    { id: 'boil-water', result: 'steam', order: ['old', 'steam', 'fresh'], name: q('Nồi nước sôi', 'Boiling pot'),
+      say: q('Nước lọc sôi sùng sục trong nồi.', 'Plain water is boiling hard in a pot.'), tag: q('Trong bọt: hơi nước', 'Inside: water vapour'),
+      why: q('Nước lỏng hoá hơi ngay trong nồi. Hơi nước vẫn là nước.', 'Liquid water turns to vapour inside the pot. Water vapour is still water.') },
+    { id: 'vinegar-soda', result: 'fresh', order: ['fresh', 'old', 'steam'], name: q('Giấm', 'Vinegar'),
+      say: q('Rót giấm nguội vào muối nở, bọt trào lên.', 'Cold vinegar is poured on baking soda and foam rises.'), tag: q('Trong bọt: carbon dioxide', 'Inside: carbon dioxide'),
+      why: q('Giấm phản ứng với muối nở và tạo ra khí carbon dioxide, một chất mới.', 'Vinegar reacts with baking soda and makes carbon dioxide gas, a new substance.') },
+    { id: 'glass-air', result: 'old', order: ['old', 'fresh', 'steam'], name: q('Cốc để lâu', 'Glass left out'),
+      say: q('Rót cốc nước lạnh rồi để trong phòng. Lâu sau, thành cốc bám đầy bọt nhỏ.', 'A glass of cold water is left in a room. Later, small bubbles cover the inside of the glass.'), tag: q('Trong bọt: không khí', 'Inside: air'),
+      why: q('Không khí vốn tan sẵn trong nước. Nước ấm lên giữ được ít khí hơn nên khí tách ra.', 'Air was already dissolved in the water. Warmer water holds less gas, so some comes out.') },
+    { id: 'fry', result: 'steam', order: ['old', 'fresh', 'steam'], name: q('Khoai chiên', 'Frying potato'),
+      say: q('Người lớn thả khoai tây tươi vào dầu nóng. Quanh miếng khoai sủi bọt rất mạnh.', 'An adult puts raw potato into hot oil. Bubbles rush out around each piece.'), tag: q('Trong bọt: hơi nước', 'Inside: water vapour'),
+      why: q('Dầu chưa sôi. Nước trong khoai gặp dầu nóng thì hoá hơi rồi thoát ra.', 'The oil is not boiling. Water in the potato turns to vapour in the hot oil and escapes.') },
+    { id: 'dough', result: 'fresh', order: ['old', 'steam', 'fresh'], name: q('Bột ủ men', 'Yeast dough'),
+      say: q('Bột mì trộn men, ủ ở chỗ ấm. Khối bột phồng lên, bên trong đầy bọt.', 'Flour is mixed with yeast and left in a warm place. The dough swells and fills with bubbles.'), tag: q('Trong bọt: carbon dioxide', 'Inside: carbon dioxide'),
+      why: q('Men dùng đường trong bột và nhả ra khí carbon dioxide. Khí ấy lúc đầu chưa có.', 'Yeast uses sugar in the flour and gives off carbon dioxide. That gas was not there at first.') },
+    { id: 'pump', result: 'old', order: ['fresh', 'old', 'steam'], name: q('Bể cá', 'Fish tank'),
+      say: q('Máy bơm thổi vào bể cá, bọt nổi lên từng chuỗi.', 'A pump blows into a fish tank and strings of bubbles rise.'), tag: q('Trong bọt: không khí', 'Inside: air'),
+      why: q('Máy chỉ đẩy không khí trong phòng xuống nước. Không có chất nào mới.', 'The pump only pushes air from the room into the water. Nothing new is made.') }
+  ];
+
+  /* l = what is there before, r = after; the picture draws exactly these molecules */
+  var WATER = [
+    { id: 'w-count', l: [[4, 'H2'], [2, 'O2']], r: [[4, 'H2O']], result: 'c4', order: ['c6', 'c2', 'c4'],
+      say: q('4 phân tử H₂ và 2 phân tử O₂ biến hết thành nước. Có mấy phân tử nước?', '4 H₂ and 2 O₂ molecules all turn into water. How many water molecules?'),
+      opt: { c6: same('6'), c2: same('2'), c4: same('4') }, why: q('Hai phân tử O₂ có 4 nguyên tử O. Mỗi phân tử nước cần một.', 'Two O₂ molecules have 4 O atoms. Each water molecule needs one.') },
+    { id: 'w-bond', l: [[2, 'H2'], [1, 'O2']], r: [[2, 'H2O']], result: 'both', order: ['o', 'both', 'none'],
+      say: q('Muốn thành nước, liên kết nào phải bị phá trước?', 'To make water, which bonds must break first?'),
+      opt: { o: q('Chỉ trong O₂', 'Only in O₂'), both: q('Trong cả H₂ và O₂', 'In both H₂ and O₂'), none: q('Không liên kết nào', 'No bonds at all') },
+      why: q('Trong nước không còn cặp H–H hay O–O nào, nên cả hai loại liên kết cũ đều bị phá.', 'Water has no H–H or O–O pair left, so both kinds of old bond were broken.') },
+    { id: 'w-atoms', l: [[4, 'H2'], [2, 'O2']], r: [[4, 'H2O']], result: 'n8', order: ['n4', 'n8', 'n16'],
+      say: q('Lúc đầu có 4 phân tử H₂. Phản ứng xong, trong nước có mấy nguyên tử H?', 'There were 4 H₂ molecules. After the reaction, how many H atoms are in the water?'),
+      opt: { n4: same('4'), n8: same('8'), n16: same('16') }, why: q('4 phân tử H₂ có 4 × 2 nguyên tử H. Chúng vào hết trong nước.', '4 H₂ molecules have 4 × 2 H atoms. All of them are in the water.') },
+    { id: 'w-where', l: [[2, 'H2'], [1, 'O2']], r: [[2, 'H2O']], result: 'two', order: ['two', 'one', 'lost'],
+      say: q('Hai nguyên tử O của một phân tử O₂ đi đâu?', 'Where do the two O atoms of one O₂ molecule go?'),
+      opt: { two: q('Vào hai phân tử nước', 'Into two water molecules'), one: q('Vào chung một phân tử nước', 'Into the same water molecule'), lost: q('Mất đi khi cháy', 'They are lost in the fire') },
+      why: q('Mỗi phân tử nước chỉ có một O, nên hai nguyên tử O phải chia tay.', 'A water molecule has only one O, so the two O atoms must part.') },
+    { id: 'w-gone', l: [[2, 'H2'], [1, 'O2']], r: [[2, 'H2O']], result: 'mol', order: ['mol', 'h', 'o'],
+      say: q('Khí hydrogen và khí oxygen vừa hết. Thứ gì không còn nữa?', 'The hydrogen and oxygen gases are just used up. What is no longer there?'),
+      opt: { mol: q('Phân tử H₂', 'H₂ molecules'), h: q('Nguyên tử H', 'H atoms'), o: q('Nguyên tử O', 'O atoms') },
+      why: q('Phân tử cũ bị tháo ra. Các nguyên tử H và O vẫn còn, nay nằm trong nước.', 'The old molecules were taken apart. The H and O atoms are still there, now in water.') },
+    { id: 'w-join', l: [[2, 'H2'], [1, 'O2']], r: [[2, 'H2O']], result: 'o', order: ['h', 'mix', 'o'],
+      say: q('Trong phân tử nước mới, mỗi nguyên tử H nối với gì?', 'In a new water molecule, what is each H atom joined to?'),
+      opt: { h: q('Với H còn lại', 'The other H'), mix: q('Với cả H và O', 'Both H and O'), o: q('Chỉ với O', 'Only O') },
+      why: q('O nằm giữa, hai H nối vào O. Liên kết H–H cũ không còn.', 'O sits in the middle with two H joined to it. The old H–H bond is gone.') }
+  ];
+  var MORE = [
+    { id: 'm-hcl', name: same('H₂ + Cl₂'), l: [[1, 'H2'], [1, 'Cl2']], r: [[2, 'HCl']], result: 'two', order: ['one', 'two', 'odd'],
+      say: q('Trên mô hình, 1 phân tử H₂ gặp 1 phân tử Cl₂, tạo ra hydrogen chloride HCl. Được gì?', 'In the model, 1 H₂ molecule meets 1 Cl₂ molecule and makes hydrogen chloride, HCl. What do we get?'),
+      opt: { one: q('1 phân tử HCl', '1 HCl molecule'), two: q('2 phân tử HCl', '2 HCl molecules'), odd: q('1 phân tử H₂Cl₂', '1 H₂Cl₂ molecule') },
+      why: q('Có 2 H và 2 Cl. Mỗi phân tử HCl chỉ lấy một H và một Cl.', 'There are 2 H and 2 Cl. Each HCl molecule takes one H and one Cl.') },
+    { id: 'm-left', name: same('H₂ + 2Cl₂'), l: [[1, 'H2'], [2, 'Cl2']], r: [[2, 'HCl'], [1, 'Cl2']], result: 'rest', order: ['four', 'gone', 'rest'],
+      say: q('Vẫn 1 phân tử H₂, nhưng có tới 2 phân tử Cl₂. Cuối cùng có gì?', 'Still 1 H₂ molecule, but now 2 Cl₂ molecules. What is there at the end?'),
+      opt: { four: q('4 HCl', '4 HCl'), gone: q('Chỉ có 2 HCl', 'Only 2 HCl'), rest: q('2 HCl và 1 Cl₂', '2 HCl and 1 Cl₂') },
+      why: q('H hết trước. Phân tử Cl₂ không gặp được H thì vẫn nằm đó.', 'H runs out first. The Cl₂ molecule that finds no H is still there.') },
+    { id: 'm-h', name: q('H của CH₄', 'H of CH₄'), l: [[1, 'CH4'], [2, 'O2']], r: [[1, 'CO2'], [2, 'H2O']], result: 'water', order: ['water', 'co2', 'heat'],
+      say: q('Khí methane CH₄ cháy hết. Các nguyên tử H của nó đi đâu?', 'Methane gas, CH₄, burns completely. Where do its H atoms go?'),
+      opt: { water: q('Vào nước', 'Into water'), co2: q('Vào carbon dioxide', 'Into carbon dioxide'), heat: q('Biến thành nhiệt', 'They turn into heat') },
+      why: q('Carbon dioxide CO₂ không có H. Cả 4 nguyên tử H nằm trong 2 phân tử nước.', 'Carbon dioxide, CO₂, has no H. All 4 H atoms are in 2 water molecules.') },
+    { id: 'm-o', name: q('O của nước', 'O of water'), l: [[1, 'CH4'], [2, 'O2']], r: [[1, 'CO2'], [2, 'H2O']], result: 'air', order: ['air', 'fuel', 'fire'],
+      say: q('Methane cháy sinh ra hơi nước. Nguyên tử O trong hơi nước đó từ đâu tới?', 'Burning methane makes water vapour. Where do the O atoms in that vapour come from?'),
+      opt: { air: q('Từ khí oxygen', 'From oxygen gas'), fuel: q('Từ khí methane', 'From methane gas'), fire: q('Từ ngọn lửa', 'From the flame') },
+      why: q('Methane CH₄ chỉ có C và H. Ngọn lửa không làm ra nguyên tử.', 'Methane, CH₄, has only C and H. A flame does not make atoms.') },
+    { id: 'm-word', name: q('Than cháy', 'Burning carbon'), l: [[1, 'C'], [1, 'O2']], r: [[1, 'CO2']], result: 'ok', order: ['ok', 'back', 'mix'],
+      say: q('Than (carbon) cháy trong khí oxygen dư, sinh ra khí carbon dioxide. Viết bằng chữ thế nào?', 'Charcoal (carbon) burns in plenty of oxygen and makes carbon dioxide. How is that written in words?'),
+      opt: { ok: q('carbon + oxygen → carbon dioxide', 'carbon + oxygen → carbon dioxide'), back: q('carbon dioxide → carbon + oxygen', 'carbon dioxide → carbon + oxygen'), mix: q('carbon + carbon dioxide → oxygen', 'carbon + carbon dioxide → oxygen') },
+      why: q('Chất có lúc đầu đứng trước mũi tên. Chất sinh ra đứng sau mũi tên.', 'What you start with goes before the arrow. What is made goes after it.') },
+    { id: 'm-count', name: q('Đếm O', 'Count O'), l: [[1, 'CH4'], [2, 'O2']], r: [[1, 'CO2'], [2, 'H2O']], result: 'n4', order: ['n3', 'n4', 'n2'],
+      say: q('CH₄ + 2O₂ → CO₂ + 2H₂O. Vế phải có mấy nguyên tử O?', 'CH₄ + 2O₂ → CO₂ + 2H₂O. How many O atoms are on the right side?'),
+      opt: { n3: same('3'), n4: same('4'), n2: same('2') }, why: q('CO₂ góp 2 O. Số 2 đứng trước H₂O nghĩa là hai phân tử nước, góp thêm 2 O.', 'CO₂ gives 2 O. The 2 in front of H₂O means two water molecules, which give 2 more O.') }
+  ];
+  WATER.forEach(function (c, i) { c.name = q('Câu ' + (i + 1), 'Case ' + (i + 1)); });
+  function find(id) { return SORT.concat(BUBBLES).filter(function (c) { return c.id === id; })[0] || null; }
+
+  /** First tries of a group of cases. A miss locks the case until a NEW case is right the first time;
+   *  when every case left is locked, all of them open again. */
+  function marks(ids) {
+    var ok = {}, lock = {};
+    return {
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
+          }
+        }
+        return out;
+      }
+    };
+  }
+
+  /* ------------------------------------------------------------------ the bench: reactions */
   var REACTIONS = [
     { id: 'water', reactants: [[2, 'H2'], [1, 'O2']], products: [[2, 'H2O']],
       words: { vi: 'khí hydrogen + khí oxygen → nước', en: 'hydrogen + oxygen → water' } },
@@ -117,19 +207,13 @@
 
   var ORDER = ['C', 'H', 'O', 'Cl'];
   var model = {
-    CHANGES: CHANGES, REACTIONS: REACTIONS, parse: parse, pretty: pretty, countAtoms: countAtoms, sameAtoms: sameAtoms,
-    change: change, reaction: reaction, equation: equation,
-    /** true = chemical change (a new substance forms), false = physical change, null = unknown id. */
-    isChemical: function (id) { var c = change(id); return c ? c.chem : null; },
-    classify: function (id, answer) {
-      var c = change(id);
-      if (!c) return { ok: false, text: { vi: '?', en: '?' } };
-      var ok = (answer === 'chemical') === c.chem;
-      return { ok: ok, text: ok ? c.why : c.trap };
-    },
+    NEED: NEED, SORT: SORT, BUBBLES: BUBBLES, WATER: WATER, MORE: MORE, marks: marks,
+    REACTIONS: REACTIONS, parse: parse, pretty: pretty, countAtoms: countAtoms, sameAtoms: sameAtoms, reaction: reaction, equation: equation,
+    /** true = only a chemical change (or a newly made gas), false = only a physical one, null = both kinds or unknown id. */
+    isChemical: function (id) { var c = find(id); return !c || c.result === 'both' ? null : c.result === 'chem' || c.result === 'fresh'; },
     /** Every reaction in the lab keeps the atoms of each element (left side = right side). */
     balanced: function (id) { var r = reaction(id); return sameAtoms(countAtoms(r.reactants), countAtoms(r.products)); },
-    /** Build-mode state. slots[i] = reactant formula still whole, or null once taken apart. made = product molecules joined. */
+    /** Bench state. slots[i] = reactant formula still whole, or null once taken apart. made = product molecules joined. */
     create: function (id) { var r = reaction(id); return { rxn: r.id, slots: expand(r.reactants), free: {}, made: [] }; },
     breakOne: function (st, i) {
       if (!st.slots[i]) return st;
@@ -166,7 +250,7 @@
     start: function (st) { return countAtoms(reaction(st.rxn).reactants); },
     freeCount: function (st) { return Object.keys(st.free).reduce(function (s, k) { return s + st.free[k]; }, 0); },
     isDone: function (st) { return st.slots.every(function (f) { return !f; }) && model.freeCount(st) === 0 && model.todo(st).length === 0; },
-    /** A list of actions that finishes the reaction (used by tests and the "show me" button). */
+    /** A list of actions that finishes the reaction (used by tests). */
     solve: function (id) {
       var st = model.create(id), steps = [];
       st.slots.forEach(function (f, i) { st = model.breakOne(st, i); steps.push({ act: 'break', i: i }); });
@@ -228,6 +312,11 @@
       '<path d="M' + cx + ',' + f1(base - hgt * 0.5) + ' C' + f1(cx + w * 0.45) + ',' + f1(base - hgt * 0.28) + ' ' + f1(cx + w * 0.5) + ',' + base + ' ' + cx + ',' + base +
       ' C' + f1(cx - w * 0.5) + ',' + base + ' ' + f1(cx - w * 0.45) + ',' + f1(base - hgt * 0.28) + ' ' + cx + ',' + f1(base - hgt * 0.5) + ' Z" fill="' + (gas ? '#bfdbfe' : '#fde047') + '"/>';
   }
+  function candle(cx, base, tall) {
+    var t = tall || 70;
+    return '<rect x="' + (cx - 16) + '" y="' + (base - t) + '" width="32" height="' + t + '" rx="4" fill="#fef3c7" stroke="' + INK + '" stroke-width="2.5"/>' +
+      '<path d="M' + cx + ',' + (base - t) + ' L' + cx + ',' + (base - t - 8) + '" stroke="' + INK + '" stroke-width="2.5"/>' + flame(cx, base - t - 4, 44);
+  }
   function bubbles(list, stroke) {
     return list.map(function (b) { return '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="#fff" fill-opacity="0.7" stroke="' + (stroke || BLUE) + '" stroke-width="2"/>'; }).join('');
   }
@@ -283,13 +372,6 @@
     'sugar-dissolve': function () {
       return ICON['salt-dissolve'](); // Both soluble solids use the same unlabelled particle sketch.
     },
-    'water-evaporate': function () {
-      var sun = '<circle cx="76" cy="58" r="24" fill="#fde047" stroke="#ca8a04" stroke-width="3"/>';
-      for (var k = 0; k < 8; k++) { var p = polar(76, 58, 33, k * 45), q = polar(76, 58, 44, k * 45); sun += '<path d="M' + f1(p.x) + ',' + f1(p.y) + ' L' + f1(q.x) + ',' + f1(q.y) + '" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/>'; }
-      return sun + '<path d="M30,166 L370,166" stroke="' + MUTED + '" stroke-width="3"/>' +
-        '<ellipse cx="240" cy="160" rx="96" ry="18" fill="#93c5fd" stroke="' + BLUE + '" stroke-width="3"/>' +
-        '<path d="M198,136 c-6,-10 6,-16 0,-26 c-6,-10 6,-16 0,-26 M240,132 c-6,-10 6,-16 0,-26 c-6,-10 6,-16 0,-26 M282,136 c-6,-10 6,-16 0,-26 c-6,-10 6,-16 0,-26" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>';
-    },
     'boil-water': function () {
       return '<rect x="120" y="76" width="160" height="88" rx="10" fill="#cbd5e1" stroke="' + INK + '" stroke-width="3"/>' +
         '<rect x="128" y="92" width="144" height="64" rx="6" fill="#bfdbfe"/>' +
@@ -310,13 +392,40 @@
       return nail(110, 34, 130, false) + arrow(165, 100, 235, 100) + nail(300, 34, 130, true) +
         '<path d="M344,70 q-6,10 0,14 q6,-4 0,-14 Z M256,120 q-6,10 0,14 q6,-4 0,-14 Z M340,140 q-5,8 0,11 q5,-3 0,-11 Z" fill="#60a5fa"/>';
     },
-    'egg-cook': function () {
-      return '<path d="M40,110 Q100,190 160,110 Z" fill="#e2e8f0" stroke="' + INK + '" stroke-width="3"/>' +
-        '<ellipse cx="100" cy="112" rx="50" ry="16" fill="#e0f2fe" fill-opacity="0.6" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>' +
-        '<circle cx="104" cy="110" r="13" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>' +
-        arrow(175, 110, 235, 110) +
-        '<ellipse cx="308" cy="106" rx="50" ry="62" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
-        '<circle cx="308" cy="112" r="25" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>';
+    candle: function () {
+      return '<rect x="26" y="176" width="348" height="6" rx="3" fill="#94a3b8"/>' + candle(100, 176, 112) + arrow(165, 110, 235, 110) +
+        '<path d="M258,176 Q262,160 284,160 L284,118 Q300,126 316,118 L316,158 Q340,160 344,176 Z" fill="#fef3c7" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<path d="M300,121 L300,110" stroke="' + INK + '" stroke-width="2.5"/>' + flame(300, 114, 44);
+    },
+    toast: function () {
+      function slice(cx, crust, crumb) {
+        return '<path d="M' + (cx - 46) + ',170 L' + (cx - 46) + ',104 C' + (cx - 74) + ',84 ' + (cx - 50) + ',58 ' + cx + ',58 C' + (cx + 50) + ',58 ' + (cx + 74) + ',84 ' + (cx + 46) + ',104 L' + (cx + 46) + ',170 Z" fill="' + crumb + '" stroke="' + crust + '" stroke-width="7" stroke-linejoin="round"/>';
+      }
+      return slice(100, '#d97706', '#fef3c7') + arrow(172, 118, 230, 118) + slice(306, '#78350f', '#b45309') +
+        '<path d="M284,92 L328,92 M280,116 L332,116 M280,140 L332,140" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>' + steam(286, 52) + steam(326, 52);
+    },
+    'glass-air': function () {
+      return '<path d="M142,42 L262,42 L250,180 L154,180 Z" fill="#dbeafe"/>' +
+        bubbles([[156, 70, 4], [160, 92, 5], [158, 112, 4], [164, 134, 5], [162, 156, 4], [244, 60, 5], [246, 84, 4], [240, 104, 5], [242, 128, 4], [237, 150, 5], [176, 170, 4], [198, 172, 5], [222, 170, 4]]) +
+        '<path d="M138,20 L154,182 L250,182 L266,20" fill="none" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>';
+    },
+    fry: function () {
+      var chip = function (x, y, r) { return '<rect x="' + x + '" y="' + y + '" width="50" height="15" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="2.5" transform="rotate(' + r + ' ' + (x + 25) + ' ' + (y + 7) + ')"/>'; };
+      return '<rect x="100" y="60" width="200" height="104" rx="10" fill="#94a3b8" stroke="' + INK + '" stroke-width="3"/><rect x="109" y="78" width="182" height="78" rx="6" fill="#fbbf24"/>' +
+        '<path d="M300,76 L366,68" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/>' + chip(122, 124, -10) + chip(178, 130, 8) + chip(230, 122, -6) +
+        bubbles([[126, 112, 5], [146, 104, 7], [168, 110, 5], [188, 116, 6], [206, 104, 7], [226, 110, 5], [246, 102, 7], [268, 108, 5], [150, 86, 6], [196, 86, 6], [240, 84, 6], [274, 88, 5]], '#92400e') +
+        flame(160, 194, 24, '#60a5fa') + flame(200, 194, 28, '#60a5fa') + flame(240, 194, 24, '#60a5fa');
+    },
+    dough: function () {
+      return '<path d="M96,112 C100,22 300,22 304,112 Z" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>' +
+        bubbles([[140, 92, 8], [166, 70, 9], [196, 88, 11], [204, 58, 7], [232, 74, 9], [258, 94, 8], [170, 98, 6], [230, 100, 6]], '#b45309') +
+        '<path d="M80,112 L320,112 Q312,184 236,184 L164,184 Q88,184 80,112 Z" fill="#cbd5e1" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
+    },
+    pump: function () {
+      return '<rect x="110" y="48" width="264" height="132" fill="#dbeafe"/><path d="M110,24 L110,182 L374,182 L374,24" fill="none" stroke="' + INK + '" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<rect x="20" y="128" width="58" height="44" rx="8" fill="#475569" stroke="' + INK + '" stroke-width="2.5"/><path d="M49,128 L49,14 L160,14 L160,160" fill="none" stroke="#0f766e" stroke-width="5" stroke-linejoin="round"/>' +
+        '<rect x="142" y="160" width="36" height="14" rx="5" fill="#64748b"/>' + bubbles([[184, 148, 5], [178, 128, 6], [188, 108, 6], [180, 88, 7], [190, 66, 7], [204, 138, 4], [202, 116, 5], [206, 82, 6]]) +
+        '<ellipse cx="292" cy="112" rx="32" ry="17" fill="#fb923c" stroke="#9a3412" stroke-width="2.5"/><path d="M322,112 L346,96 L346,128 Z" fill="#fb923c" stroke="#9a3412" stroke-width="2.5" stroke-linejoin="round"/><circle cx="274" cy="108" r="3.5" fill="' + INK + '"/>';
     },
     'vinegar-soda': function () {
       return glass(200, 54, 170, 112, '#fef9c3') +
@@ -339,230 +448,167 @@
   }
 
   model.draw = { ball: ball, mol: mol, arrow: arrow, glass: glass, flame: flame, bubbles: bubbles, steam: steam, nail: nail, pan: pan,
-    grains: grains, spoon: spoon, icon: icon, polar: polar, BALL: BALL };
+    grains: grains, spoon: spoon, candle: candle, icon: icon, polar: polar, BALL: BALL };
+
+  /* ------------------------------------------------------------------ pictures of the games */
+  function text(x, y, v, size, color) { return KL.svg.t(x, y, v.vi, v.en, { size: size || 23, weight: 800, fill: color || INK }); }
+  function back(hh) { return '<rect width="400" height="' + hh + '" rx="16" fill="#f8fafc"/>'; }
+  var ASK = same('?');
+  function drawIcon(c, open) { return back(252) + icon(c.id, 10, 6, 0.95) + (open ? text(200, 214, c.tag, 23, '#0f766e') : text(200, 232, ASK, 32, ORANGE)); }
+  function commas(map) { return ORDER.filter(function (e) { return map[e]; }).map(function (e) { return map[e] + ' ' + e; }).join(', '); }
+  /** Molecules of one side, at most two in a row, centred on (cx, 102). */
+  function pack(side, cx) {
+    var rows = [];
+    side.forEach(function (t) { for (var n = t[0]; n > 0; n -= 2) rows.push(n > 1 ? [t[1], t[1]] : [t[1]]); });
+    var gap = rows.length > 2 ? 54 : 78, top = 102 - gap * (rows.length - 1) / 2;
+    return rows.map(function (r, i) { return r.map(function (f, k) { return mol(f, cx + (r.length > 1 ? 80 * k - 40 : 0), top + gap * i); }).join(''); }).join('');
+  }
+  function drawSides(c, open) {
+    var frame = function (x, color) { return '<rect x="' + x + '" y="12" width="176" height="180" rx="14" fill="#fff" stroke="' + color + '" stroke-width="2.5"/>'; };
+    var s = back(236) + frame(8, '#cbd5e1') + frame(216, '#86efac') + pack(c.l, 96) + arrow(187, 102, 212, 102);
+    if (!open) return s + text(304, 114, ASK, 34, ORANGE);
+    return s + pack(c.r, 304) + text(96, 220, same(commas(countAtoms(c.l))), 21, '#0f766e') + text(304, 220, same(commas(countAtoms(c.r))), 21, '#0f766e');
+  }
+
+  var GAMES = {
+    sort: { task: 'sort', list: SORT, draw: drawIcon, height: 252, tab: q('Chất cũ hay chất mới?', 'Old or new substance?'), end: q('Đó là loại biến đổi nào?', 'Which kind of change is it?'), label: function (c, k) { return KIND[k]; },
+      alt: q('Hình một biến đổi; đoán xong mới hiện lời kết luận', 'A picture of a change; the conclusion shows only after the guess') },
+    bubbles: { task: 'bubbles', list: BUBBLES, draw: drawIcon, height: 252, tab: q('Bọt từ đâu ra?', 'Where do bubbles come from?'), end: q('Khí trong bọt từ đâu ra?', 'Where does the gas in the bubbles come from?'), label: function (c, k) { return GAS[k]; },
+      alt: q('Hình một chỗ đang sủi bọt; đoán xong mới hiện chất ở trong bọt', 'A picture of something bubbling; what is inside the bubbles shows only after the guess') },
+    water: { task: 'water', list: WATER, draw: drawSides, height: 236, tab: q('Tạo ra nước', 'Making water'), label: function (c, k) { return c.opt[k]; },
+      alt: q('Bên trái là các phân tử H₂ và O₂; đoán xong bên phải mới hiện sau phản ứng có gì', 'H₂ and O₂ molecules on the left; what is there after the reaction shows on the right only after the guess') },
+    more: { task: 'more', list: MORE, draw: drawSides, height: 236, tab: q('Phản ứng khác', 'Other reactions'), label: function (c, k) { return c.opt[k]; },
+      alt: q('Bên trái là các phân tử lúc đầu; đoán xong bên phải mới hiện sau phản ứng có gì', 'The starting molecules on the left; what is there after the reaction shows on the right only after the guess') }
+  };
 
   /* ------------------------------------------------------------------ widget */
   function lab(host, ctx) {
-    var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
-    var props = ctx.props || {};
-    var st = { mode: props.mode === 'build' ? 'build' : 'sort', idx: 0, solved: {}, answered: false, rxn: 'water', reported: {} };
-    function markDone(id) { if (!st.reported[id]) { st.reported[id] = true; if (ctx && ctx.done) ctx.done(id); } }
-    var bs = model.create(st.rxn);
-    KL.ui.addStyle('c8-reactions', '.c8r .wk-btn{min-height:48px}.c8r-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}' +
-      '.c8r-pane[hidden]{display:none}.c8r-big{flex:1 1 9rem;font-weight:800}.c8r-done{margin-top:.5rem;padding:.5rem .8rem;border-radius:12px;background:#dcfce7;border:2px solid #16a34a;font-weight:700}' +
-      '.c8r-done[hidden]{display:none}.c8r-count{margin-top:.5rem;font-weight:700}.c8r-count .ok{color:#15803d}.c8r svg g[data-role^="react-"]{cursor:pointer}');
-    var wrap = h('div.c8r');
+    var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear, S = KL.svg, KEYS = Object.keys(GAMES);
+    KL.ui.addStyle('c8-reactions', '.c8r .kl-svg{max-width:460px;display:block;margin:.6rem auto}.c8r .wk-seg{flex-wrap:wrap}.c8r .wk-seg button,.c8r .wk-btn{min-height:48px;min-width:48px}.c8r .wk-group{margin-top:.6rem}.c8r-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}');
+    var wrap = h('div.c8r'), redraw = [], mode = 'sort', won = {};
     host.appendChild(wrap);
+    function free() { return KEYS.every(function (k) { return won[k]; }); }
 
-    function seg(label, options, get, set, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label.vi + ' / ' + label.en });
-      var buttons = options.map(function (o) {   // built once, so the button in use keeps the keyboard focus
-        var b = h('button', { type: 'button', 'data-value': String(o.value), onclick: function () { set(o.value); draw(); } }, bi(o.label));
-        box.appendChild(b);
-        return b;
+    function seg(role, label, values, look, press) {   // buttons are made once, so the one in use keeps the keyboard focus
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v);
+          b.el.hidden = !!o.hidden;
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== o.label.vi) { clear(b.el).appendChild(bi(o.label)); b.was = o.label.vi; }
+        });
       });
-      function draw() { buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', get() === options[i].value ? 'true' : 'false'); }); }
-      draw();
-      return h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
-    }
-    function say(node, text) { KL.ui.clear(node).appendChild(bi(text)); }
-
-    wrap.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn trò chơi', en: 'Choose a game' }, [
-      { value: 'sort', label: { vi: 'Phân loại biến đổi', en: 'Sort the changes' } },
-      { value: 'build', label: { vi: 'Tháo và lắp phân tử', en: 'Take apart and rebuild' } }
-    ], function () { return st.mode; }, function (v) { st.mode = v; show(); }, 'mode')]));
-
-    /* ---------- SORT ---------- */
-    var sortPane = h('div.c8r-pane', { 'data-role': 'sort' });
-    var sortSvg = S.create(400, 200, { alt: { vi: 'Hình một tình huống biến đổi của chất', en: 'A picture of a change happening to a substance' } });
-    var sortG = el('g');
-    sortSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 200, rx: 14, fill: '#f8fafc' }));
-    sortSvg.appendChild(sortG);
-    var cardLabel = h('div.wk-value', { 'data-role': 'card' });
-    var sortMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-    var sortScore = h('div.wk-readout', { 'data-role': 'score' });
-    var btnPhys = h('button.wk-btn.c8r-big', { type: 'button', 'data-role': 'physical', onclick: function () { answer('physical'); } }, bi({ vi: 'Biến đổi vật lí', en: 'Physical change' }));
-    var btnChem = h('button.wk-btn.c8r-big', { type: 'button', 'data-role': 'chemical', onclick: function () { answer('chemical'); } }, bi({ vi: 'Biến đổi hoá học', en: 'Chemical change' }));
-    var btnNext = h('button.wk-btn', { type: 'button', 'data-role': 'next', onclick: function () { next(); } }, bi({ vi: 'Thẻ tiếp theo', en: 'Next card' }));
-    sortPane.appendChild(sortSvg);
-    sortPane.appendChild(cardLabel);
-    sortPane.appendChild(h('div.c8r-acts', null, [btnPhys, btnChem]));
-    sortPane.appendChild(sortMsg);
-    sortPane.appendChild(h('div.c8r-acts', null, [btnNext]));
-    sortPane.appendChild(sortScore);
-    wrap.appendChild(sortPane);
-
-    function solvedCount() { return Object.keys(st.solved).length; }
-    function drawSort() {
-      var c = CHANGES[st.idx];
-      sortG.innerHTML = ICON[c.id]();
-      sortSvg.setAttribute('aria-label', c.label.vi + ' / ' + c.label.en);
-      KL.ui.clear(cardLabel).appendChild(bi(c.label));
-      say(sortScore, { vi: 'Đã xếp đúng: ' + solvedCount() + '/' + CHANGES.length + ' thẻ', en: 'Sorted correctly: ' + solvedCount() + '/' + CHANGES.length + ' cards' });
-    }
-    function answer(kind) {
-      var c = CHANGES[st.idx], r = model.classify(c.id, kind);
-      say(sortMsg, r.text);
-      if (r.ok) {
-        st.solved[c.id] = true;
-        if (st.solved['boil-water'] && st.solved['vinegar-soda']) markDone('bubbles');
-        if (solvedCount() === CHANGES.length) { markDone('sort'); say(sortMsg, { vi: r.text.vi + ' Con đã xếp đúng cả ' + CHANGES.length + ' thẻ.', en: r.text.en + ' You have sorted all ' + CHANGES.length + ' cards.' }); }
-      }
-      drawSort();
-    }
-    function next() {
-      for (var k = 1; k <= CHANGES.length; k++) {
-        var j = (st.idx + k) % CHANGES.length;
-        if (!st.solved[CHANGES[j].id] || solvedCount() === CHANGES.length) { st.idx = j; break; }
-      }
-      say(sortMsg, solvedCount() === CHANGES.length
-        ? { vi: 'Con đã xếp đúng cả ' + CHANGES.length + ' thẻ. Xem lại từng thẻ, hoặc chuyển sang trò Tháo và lắp phân tử.', en: 'You have sorted all ' + CHANGES.length + ' cards. Look through them again, or try Take apart and rebuild.' }
-        : { vi: 'Sau biến đổi này, có chất mới nào tạo ra không?', en: 'After this change, has any new substance formed?' });
-      drawSort();
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(label)]), h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': KL.i18n.plain(label) }, btns.map(function (b) { return b.el; }))]);
     }
 
-    /* ---------- BUILD ---------- */
-    var W = 400, H = 298, XR = 84, XF = 226, XP = 342;   // centres of the three zones
-    var buildPane = h('div.c8r-pane', { 'data-role': 'build' });
-    var bSvg = S.create(W, H, { alt: { vi: 'Ba vùng: phân tử chất phản ứng, nguyên tử rời và phân tử sản phẩm', en: 'Three zones: reactant molecules, free atoms and product molecules' } });
-    var bG = el('g');
-    bSvg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, rx: 14, fill: '#f8fafc' }));
-    bSvg.appendChild(el('path', { d: 'M168,62 L168,286 M284,62 L284,286', stroke: '#cbd5e1', 'stroke-width': 2.5, 'stroke-dasharray': '6 6' }));
-    bSvg.appendChild(S.biText(XR + 1, 26, { vi: 'Chất phản ứng', en: 'Reactants' }, { size: 22.5, weight: 800, fill: INK }));
-    bSvg.appendChild(S.biText(XF, 26, { vi: 'Nguyên tử', en: 'Free atoms' }, { size: 22.5, weight: 800, fill: MUTED }));
-    bSvg.appendChild(S.biText(XP, 26, { vi: 'Sản phẩm', en: 'Products' }, { size: 22.5, weight: 800, fill: '#15803d' }));
-    bSvg.appendChild(bG);
-    var eq = h('div.wk-value', { 'data-role': 'equation' });
-    var bActs = h('div.c8r-acts', { 'data-role': 'acts' });
-    var bMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'bmsg' });
-    var counter = h('div.c8r-count', { 'data-role': 'counter' });
-    var bDone = h('div.c8r-done', { 'data-role': 'done', hidden: true });
-    buildPane.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn phản ứng', en: 'Choose a reaction' }, REACTIONS.map(function (r) {
-      var e = equation(r.id).split(' → ')[0];
-      return { value: r.id, label: { vi: e, en: e } };
-    }), function () { return st.rxn; }, function (v) { st.rxn = v; bs = model.create(v); say(bMsg, introBuild()); renderBuild(); }, 'reaction')]));
-    buildPane.appendChild(bSvg);
-    buildPane.appendChild(eq);
-    buildPane.appendChild(bActs);
-    buildPane.appendChild(bMsg);
-    buildPane.appendChild(counter);
-    buildPane.appendChild(bDone);
-    wrap.appendChild(buildPane);
+    wrap.appendChild(seg('mode', q('Con chơi trò nào?', 'Which game?'), KEYS.concat('bench'), function (v) {
+      return { pressed: mode === v, hidden: v === 'bench' && !free(), label: v === 'bench' ? q('Tự tháo và lắp', 'Take apart and rebuild') : GAMES[v].tab };
+    }, function (v) { mode = v; }));
 
-    function introBuild() {
-      return { vi: 'Con bấm **Tách** (hoặc chạm vào một phân tử bên trái) để phá liên kết, rồi bấm **Ghép** để nối các nguyên tử rời thành phân tử sản phẩm.',
-        en: 'Press **Take apart** (or tap a molecule on the left) to break its bonds. Then press **Join** to link free atoms into product molecules.' };
-    }
-    function slotYs(n) { return n === 1 ? [174] : n === 2 ? [128, 222] : [102, 176, 250]; }
-    /** What had the keyboard focus before a redraw: { role, formula }, or null. */
-    function focused() {
-      var a = document.activeElement, r = a && a.getAttribute ? a.getAttribute('data-role') : null;
-      return r && buildPane.contains(a) && /^(break|build|reset|react-\d)$/.test(r) ? { role: r, formula: a.getAttribute('data-formula') } : null;
-    }
-    /** Give the focus back to the same control; if it is gone, to the next useful one. */
-    function refocus(f) {
-      if (!f) return;
-      var find = function (sel) { return buildPane.querySelector(sel); };
-      var t = f.formula ? find('[data-role="' + f.role + '"][data-formula="' + f.formula + '"]') : f.role === 'reset' ? find('[data-role="reset"]') : find('[data-role^="react-"]');
-      t = t || find('[data-role="break"]') || find('[data-role="build"]') || find('[data-role="reset"]');
-      if (t) t.focus({ preventScroll: true });
-    }
-    function renderBuild() {
-      var had = focused();
-      var r = reaction(bs.rxn), ys = slotYs(bs.slots.length), s = '';
-      bG.innerHTML = '';
-      bs.slots.forEach(function (f, i) {
-        if (f) {
-          var g = el('g', { 'data-role': 'react-' + i, role: 'button', tabindex: '0', 'aria-label': 'Tách phân tử ' + pretty(f) + ' / Take apart ' + pretty(f) });
-          g.innerHTML = '<rect x="' + (XR - 57) + '" y="' + (ys[i] - 36) + '" width="114" height="72" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' + mol(f, XR, ys[i]);
-          g.addEventListener('click', function () { doBreak(i); });
-          g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doBreak(i); } });
-          bG.appendChild(g);
-        } else {
-          s += '<rect x="' + (XR - 45) + '" y="' + (ys[i] - 24) + '" width="90" height="48" rx="12" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>';
-        }
+    KEYS.forEach(function (key) {
+      var g = GAMES[key], st = { at: 0, pick: null, seen: null, note: null }, b = marks(g.list.map(function (c) { return c.id; }));
+      function now() { return g.list[st.at]; }
+      var WAIT = q('Câu này đang để sau. Con đoán đúng một câu mới đã.', 'This one is waiting. Get a new one right first.');
+      var pic = S.create(400, g.height, { alt: g.alt });
+      pic.setAttribute('data-role', 'picture');
+      var ask = h('div.wk-readout', { 'data-role': 'ask-' + key }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg-' + key });
+      var panel = h('div', { 'data-role': 'panel-' + key }, [
+        seg(key + '-case', q('Con chọn câu', 'Pick a case'), g.list.map(function (_, i) { return i; }), function (i) {
+          var c = g.list[i], m = b.ok[c.id] ? 'ok' : b.lock[c.id] ? 'lock' : '', t = m === 'ok' ? ' ✓' : m ? ' ✗' : '';
+          return { pressed: st.at === i, mark: m, label: q(c.name.vi + t, c.name.en + t) };
+        }, function (i) {
+          st.at = i; st.pick = null; st.note = null; st.seen = null;
+          if (b.ok[now().id]) { st.seen = now().id; st.note = now().why; }
+          if (b.lock[now().id]) st.note = WAIT;
+        }),
+        ask, pic,
+        seg(key + '-pick', q('Con đoán', 'Your guess'), [0, 1, 2], function (i) { return { pressed: st.pick === i, label: g.label(now(), now().order[i]) }; }, function (i) {
+          var c = now(), right = c.order[i] === c.result, res, tail;
+          if (b.lock[c.id]) { st.note = WAIT; return; }
+          if (b.ok[c.id]) { st.note = q('Câu này con đã đoán đúng. Con chọn câu khác nhé.', 'You already have this one. Pick another.'); return; }
+          res = b.guess(c.id, right); st.pick = i; st.seen = c.id;
+          tail = right ? (res.freed ? q(' Câu sai lúc trước đã mở lại.', ' The one you missed is open again.') : q('', ''))
+            : res.reopened ? q(' Con được thử lại các câu còn lại.', ' You can try the remaining ones again.') : q(' Con đoán đúng một câu mới rồi quay lại câu này.', ' Get a new one right, then come back to this one.');
+          if (b.count() >= NEED && !won[key]) {
+            won[key] = true; ctx.done(g.task);
+            if (free()) tail = q(tail.vi + ' Bàn tự tháo và lắp đã mở ở phía trên.', tail.en + ' The bench to take apart and rebuild is now open above.');
+          }
+          st.note = q((right ? 'Đúng. ' : 'Chưa đúng. ') + c.why.vi + tail.vi, (right ? 'Right. ' : 'Not yet. ') + c.why.en + tail.en);
+        }),
+        msg]);
+      wrap.appendChild(panel);
+      var was = '';
+      redraw.push(function () {
+        var c = now(), end = g.end || q('', '');
+        panel.hidden = mode !== key;
+        pic.innerHTML = g.draw(c, st.seen === c.id);
+        if (was !== c.id) { clear(ask).appendChild(bi(q((c.say.vi + ' ' + end.vi).trim(), (c.say.en + ' ' + end.en).trim()))); was = c.id; }
+        clear(msg).appendChild(bi(st.note || q('Đoán trước, rồi mới thấy kết quả. Đã đúng ' + b.count() + ' câu.', 'Guess first, then see the result. Right so far: ' + b.count() + '.')));
       });
-      var atoms = [];
-      ORDER.forEach(function (e) { for (var k = 0; k < (bs.free[e] || 0); k++) atoms.push(e); });
-      atoms.forEach(function (e, k) {
-        var row = Math.floor(k / 3), col = k % 3, inRow = Math.min(3, atoms.length - row * 3);
-        s += ball(XF + (col - (inRow - 1) / 2) * 38, 92 + row * 44, e);
-      });
-      var want = expand(r.products), pys = slotYs(want.length), made = bs.made.slice();
-      want.forEach(function (f, i) {
-        var k = made.indexOf(f);
-        if (k >= 0) { made.splice(k, 1); s += mol(f, XP, pys[i]); }
-        else s += '<rect x="' + (XP - 45) + '" y="' + (pys[i] - 24) + '" width="90" height="48" rx="12" fill="none" stroke="#86efac" stroke-width="2" stroke-dasharray="5 5"/>';
-      });
-      var extra = el('g'); extra.innerHTML = s; bG.appendChild(extra);
-      KL.ui.clear(eq).appendChild(bi({ vi: equation(bs.rxn) + '   (' + r.words.vi + ')', en: equation(bs.rxn) + '   (' + r.words.en + ')' }));
-      renderActs();
-      renderCount();
-      if (model.isDone(bs)) {
-        bDone.hidden = false;
-        var n0 = model.atomsText(model.start(bs));
-        say(bDone, { vi: 'Xong! Liên kết cũ đã bị phá, liên kết mới đã hình thành, tạo ra chất mới. Số nguyên tử vẫn là ' + n0 + ', không mất, không thêm.',
-          en: 'Done! The old bonds broke and new bonds formed, making new substances. The atoms are still ' + n0 + ': none lost, none added.' });
-      } else bDone.hidden = true;
-      refocus(had);
-    }
-    function renderActs() {
-      KL.ui.clear(bActs);
-      var seen = {};
-      bs.slots.forEach(function (f, i) {
-        if (!f || seen[f]) return; seen[f] = true;
-        bActs.appendChild(h('button.wk-btn', { type: 'button', 'data-role': 'break', 'data-formula': f, onclick: function () { doBreak(bs.slots.indexOf(f)); } },
-          bi({ vi: 'Tách 1 phân tử ' + pretty(f), en: 'Take apart 1 ' + pretty(f) })));
-      });
-      var seenP = {};
-      model.todo(bs).forEach(function (f) {
-        if (seenP[f]) return; seenP[f] = true;
-        bActs.appendChild(h('button.wk-btn', { type: 'button', 'data-role': 'build', 'data-formula': f, onclick: function () { doBuild(f); } },
-          bi({ vi: 'Ghép 1 phân tử ' + pretty(f), en: 'Join 1 ' + pretty(f) })));
-      });
-      bActs.appendChild(h('button.wk-btn', { type: 'button', 'data-role': 'reset', onclick: function () { bs = model.create(bs.rxn); say(bMsg, introBuild()); renderBuild(); } },
-        bi({ vi: 'Làm lại', en: 'Start again' })));
-    }
-    function renderCount() {
-      var a = model.start(bs), now = model.total(bs), same = model.sameAtoms(a, now);
-      KL.ui.clear(counter).appendChild(bi({
-        vi: 'Đếm nguyên tử cả ba vùng: ' + model.atomsText(now) + '. Lúc đầu: ' + model.atomsText(a) + (same ? '. Bằng nhau.' : '.'),
-        en: 'Atoms in all three zones: ' + model.atomsText(now) + '. At the start: ' + model.atomsText(a) + (same ? '. Equal.' : '.')
-      }, 'div', same ? 'ok' : ''));
-    }
-    function doBreak(i) {
-      if (i < 0 || !bs.slots[i]) return;
-      var f = bs.slots[i];
-      bs = model.breakOne(bs, i);
-      say(bMsg, f === 'C'
-        ? { vi: 'Nguyên tử C đã rời khỏi khối than, sẵn sàng ghép.', en: 'The C atom has left the lump of charcoal, ready to join.' }
-        : { vi: 'Liên kết trong phân tử ' + pretty(f) + ' bị phá. Các nguyên tử rời ra nhưng không mất đi.', en: 'The bonds in ' + pretty(f) + ' are broken. The atoms come apart but are not lost.' });
-      renderBuild();
-    }
-    function doBuild(f) {
-      var chk = model.canBuild(bs, f);
-      if (!chk.ok) {
-        var miss = model.atomsText(chk.missing || {});
-        say(bMsg, { vi: 'Chưa đủ nguyên tử rời để ghép ' + pretty(f) + ' (còn thiếu ' + miss + '). Hãy tách thêm một phân tử chất phản ứng.',
-          en: 'Not enough free atoms to make ' + pretty(f) + ' (missing ' + miss + '). Take apart another reactant molecule.' });
-        return;
-      }
-      bs = model.build(bs, f);
-      say(bMsg, { vi: 'Đã hình thành liên kết mới: thêm 1 phân tử ' + pretty(f) + '.', en: 'New bonds formed: one more ' + pretty(f) + ' molecule.' });
-      renderBuild();
-      if (model.isDone(bs)) { if (bs.rxn === 'water') markDone('water'); else markDone('more'); }
-    }
-
-    function show() {
-      sortPane.hidden = st.mode !== 'sort';
-      buildPane.hidden = st.mode !== 'build';
-    }
-    say(sortMsg, { vi: 'Sau biến đổi này, có chất mới nào tạo ra không?', en: 'After this change, has any new substance formed?' });
-    drawSort();
-    say(bMsg, introBuild());
-    renderBuild();
-    show();
+    });
+    bench(wrap);
+    function render() { redraw.forEach(function (f) { f(); }); }
+    render();
     return { destroy: function () {} };
+
+    /* ---------- the free bench: take molecules apart, join the atoms again; no task depends on it ---------- */
+    function bench(box) {
+      var bs = model.create('water'), XR = 84, XF = 226, XP = 342;   // centres of the three zones
+      var INTRO = q('Con bấm **Tách** để phá liên kết, rồi bấm **Ghép** để nối các nguyên tử rời thành phân tử mới.', 'Press **Take apart** to break bonds, then **Join** to link free atoms into new molecules.');
+      var note = INTRO, breaks = [], joins = [];
+      REACTIONS.forEach(function (r) {
+        r.reactants.forEach(function (t) { if (breaks.indexOf(t[1]) < 0) breaks.push(t[1]); });
+        r.products.forEach(function (t) { if (joins.indexOf(t[1]) < 0) joins.push(t[1]); });
+      });
+      function has(list, f) { return list.some(function (t) { return t[1] === f; }); }
+      var pic = S.create(400, 298, { alt: q('Ba vùng: phân tử lúc đầu, nguyên tử tách rời và phân tử mới', 'Three zones: the starting molecules, the free atoms and the new molecules') });
+      pic.setAttribute('data-role', 'picture');
+      var eq = h('div.wk-value', { 'data-role': 'equation' }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg-bench' }), counter = h('div.wk-readout', { 'data-role': 'counter' });
+      function act(role, f, vi, en, press) {
+        return h('button.wk-btn', { type: 'button', 'data-role': role, 'data-formula': f || '', onclick: function () { press(); render(); } }, [bi(q(vi, en))]);
+      }
+      var bBtns = breaks.map(function (f) { return act('break', f, 'Tách ' + pretty(f), 'Take apart ' + pretty(f), function () {
+        var i = bs.slots.indexOf(f);
+        if (i < 0) { note = q('Không còn ' + pretty(f) + ' nào để tách.', 'There is no ' + pretty(f) + ' left to take apart.'); return; }
+        bs = model.breakOne(bs, i);
+        note = f === 'C' ? q('Một nguyên tử C đã rời khỏi khối than.', 'One C atom has left the charcoal.')
+          : q('Liên kết trong ' + pretty(f) + ' bị phá. Các nguyên tử rời ra nhưng không mất đi.', 'The bonds in ' + pretty(f) + ' are broken. The atoms come apart but are not lost.');
+      }); });
+      var jBtns = joins.map(function (f) { return act('build', f, 'Ghép ' + pretty(f), 'Join ' + pretty(f), function () {
+        var chk = model.canBuild(bs, f);
+        if (chk.ok) { bs = model.build(bs, f); note = q('Liên kết mới đã hình thành, thêm một phân tử ' + pretty(f) + '.', 'New bonds have formed: one more ' + pretty(f) + ' molecule.'); }
+        else if (chk.reason === 'missing') note = q('Chưa đủ nguyên tử rời để ghép ' + pretty(f) + ', còn thiếu ' + commas(chk.missing) + '. Con tách thêm nhé.', 'Not enough free atoms to make ' + pretty(f) + '. Missing: ' + commas(chk.missing) + '. Take apart some more.');
+        else note = q('Đã ghép đủ ' + pretty(f) + ' rồi.', 'All the ' + pretty(f) + ' is already made.');
+      }); });
+      var reset = act('reset', '', 'Làm lại', 'Start again', function () { bs = model.create(bs.rxn); note = INTRO; });
+      var panel = h('div', { 'data-role': 'panel-bench' }, [
+        seg('reaction', q('Chọn phản ứng', 'Choose a reaction'), REACTIONS.map(function (r) { return r.id; }), function (id) { return { pressed: bs.rxn === id, label: same(equation(id).split(' → ')[0]) }; }, function (id) { bs = model.create(id); note = INTRO; }),
+        pic, eq, h('div.c8r-acts', null, bBtns.concat(jBtns, reset)), msg, counter]);
+      box.appendChild(panel);
+      function ys(n) { return n === 1 ? [174] : n === 2 ? [128, 222] : [102, 176, 250]; }
+      function gap(x, y, color) { return '<rect x="' + (x - 45) + '" y="' + (y - 24) + '" width="90" height="48" rx="12" fill="none" stroke="' + color + '" stroke-width="2" stroke-dasharray="5 5"/>'; }
+      function draw() {
+        var want = expand(reaction(bs.rxn).products), made = bs.made.slice(), atoms = [], yr = ys(bs.slots.length), yp = ys(want.length);
+        ORDER.forEach(function (e) { for (var k = 0; k < (bs.free[e] || 0); k++) atoms.push(e); });
+        return back(298) + '<path d="M168,62 L168,286 M284,62 L284,286" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>' +
+          text(XR, 28, q('Trước', 'Before'), 23) + text(XF, 28, q('Tách rời', 'Apart'), 23, MUTED) + text(XP, 28, q('Sau', 'After'), 23, '#15803d') +
+          bs.slots.map(function (f, i) { return f ? mol(f, XR, yr[i]) : gap(XR, yr[i], '#cbd5e1'); }).join('') +
+          atoms.map(function (e, k) { var row = Math.floor(k / 3), n = Math.min(3, atoms.length - row * 3); return ball(XF + (k % 3 - (n - 1) / 2) * 38, 92 + row * 44, e); }).join('') +
+          want.map(function (f, i) { var k = made.indexOf(f); if (k < 0) return gap(XP, yp[i], '#86efac'); made.splice(k, 1); return mol(f, XP, yp[i]); }).join('');
+      }
+      redraw.push(function () {
+        var r = reaction(bs.rxn), a = commas(model.start(bs)), n = commas(model.total(bs)), done = model.isDone(bs);
+        panel.hidden = mode !== 'bench';
+        pic.innerHTML = draw();
+        bBtns.forEach(function (b, i) { b.hidden = !has(r.reactants, breaks[i]); });
+        jBtns.forEach(function (b, i) { b.hidden = !has(r.products, joins[i]); });
+        clear(eq).appendChild(bi(q(equation(r.id) + ' (' + r.words.vi + ')', equation(r.id) + ' (' + r.words.en + ')')));
+        clear(msg).appendChild(bi(done ? q('Xong. Liên kết cũ đã bị phá, liên kết mới đã hình thành.', 'Done. The old bonds are broken and new ones have formed.') : note));
+        clear(counter).appendChild(bi(q('Lúc đầu có ' + a + '. Bây giờ cả ba vùng có ' + n + '.', 'At the start: ' + a + '. Now, in all three zones: ' + n + '.')));
+      });
+    }
   }
   lab.model = model;
 
