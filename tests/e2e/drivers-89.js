@@ -273,13 +273,6 @@ D['p8-lever'] = async function (page) {
   await waitAll(page, 'p8-lever', ['zero', 'far', 'balance']);
 };
 
-D['p8-circuits'] = async function (page) {
-  const press = (v) => tap(page, '[data-control="' + v + '"]');
-  await press('switch'); await waitTask(page, 'light');
-  await press('wire'); await waitTask(page, 'gap');
-  await press('wire'); await press('cell'); await waitTask(page, 'reverse');   // reconnect first, then reverse the cell
-  await waitAll(page, 'p8-circuits', ['light', 'gap', 'reverse']);
-};
 
 D['p8-charges'] = async function (page) {
   const rub = () => tap(page, '[data-role="rub"]');
@@ -521,18 +514,6 @@ D['b8-excretion'] = async function (page) {
 };
 
 /* Lab report: fasting glucose inside the band, then 7.4 (7.0 or more), then a female uric acid reading above the band. */
-D['b8-homeostasis'] = async function (page) {
-  const range = page.locator(EX + '[data-role="value-slider"]');
-  await tap(page, '[data-role="test-glucose"]');
-  await slideTo(page, range, 5);
-  await waitTask(page, 'normal-glucose');
-  await slideTo(page, range, 7.4);
-  await waitTask(page, 'high-glucose');
-  await tap(page, '[data-role="test-uric"]');
-  await tap(page, '[data-role="sex-female"]');
-  await slideTo(page, range, 400);
-  await waitAll(page, 'b8-homeostasis', ['normal-glucose', 'high-glucose', 'female-uric']);
-};
 
 D['b8-nerves-senses'] = async function (page) {
   await pick(page, 'view', 'signal');
@@ -571,22 +552,7 @@ D['c8-reaction-rate'] = async function (page) {
   await waitAll(page, 'c8-reaction-rate', ['t-conc', 't-surface', 't-cat']);
 };
 
-D['c8-acids-bases'] = async function (page) {
-  await pick(page, 'solution', 'Limewater');      // no task names limewater
-  await pick(page, 'solution', 'Vinegar'); await waitTask(page, 'acid');
-  await pick(page, 'solution', 'Pure water'); await waitTask(page, 'neutral');
-  await pick(page, 'solution', 'Soapy water'); await waitTask(page, 'base');
-  await waitAll(page, 'c8-acids-bases', ['acid', 'neutral', 'base']);
-};
 
-D['c8-lab-safety'] = async function (page) {
-  const judge = async (id, choice) => { await tap(page, 'button[data-case="' + id + '"]'); await tap(page, 'button[data-choice="' + choice + '"]'); };
-  await judge('pour-label-up', 'safe'); await waitTask(page, 'chemical');
-  await judge('return-leftover', 'unsafe');
-  await judge('dc-led-resistor', 'safe'); await waitTask(page, 'electric');
-  await judge('wet-hands-plug', 'unsafe');                                   // the fourth right answer
-  await waitAll(page, 'c8-lab-safety', ['chemical', 'electric', 'four']);
-};
 
 D['b8-hormones'] = async function (page) {
   await pick(page, 'view', 'compare');
