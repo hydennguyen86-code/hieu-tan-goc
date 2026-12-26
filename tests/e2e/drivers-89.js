@@ -797,5 +797,69 @@ D['b8-reproduction'] = async function (page) {
   await waitAll(page, 'b8-reproduction', ['organs', 'fert', 'implant', 'cycle']);
 };
 
+/* Lãi kép: đoán trước rồi mới thêm kì; trò 3 phải chốt đúng kì đầu tiên ở cả hai mức lãi suất. */
+D['m8-compound-interest'] = async function (page) {
+  const press = (role) => tap(page, '[data-role="' + role + '"]');
+  await pick(page, 'split', 2);
+  await press('add'); await press('add');
+  await waitTask(page, 'split');
+  await pick(page, 'game', 'next');
+  await pick(page, 'next', 3);                          // 10%: 12,1 triệu
+  await press('add'); await press('add'); await press('add');
+  await waitTask(page, 'next');
+  await pick(page, 'game', 'gap');
+  for (const [rate, n] of [[10, 5], [20, 3]]) {
+    await pick(page, 'rate', rate);
+    for (let i = 0; i < n; i++) await press('add');
+    await press('commit');
+  }
+  await waitAll(page, 'm8-compound-interest', ['split', 'next', 'gap']);
+};
+
+/* Biểu đồ khí hậu: đọc hai cột mưa, hai điểm nhiệt độ của Hà Nội, rồi đoán nơi mưa nhiều hơn ở ba tháng. */
+D['m8-climate-charts'] = async function (page) {
+  for (const [kind, axis, month, value] of [['rain', 'left', 5, '190'], ['rain', 'left', 7, '300'], ['temp', 'right', 5, '32'], ['temp', 'right', 7, '33']]) {
+    await pick(page, 'month', month);
+    await pick(page, 'kind', kind);
+    await pick(page, 'axis', axis);
+    await page.locator(EX + '[data-role="number"]').fill(value);
+    await tap(page, '[data-role="check"]');
+  }
+  await waitTask(page, 'read-temp');
+  await pick(page, 'game', 'scale');
+  for (const [month, city] of [[5, 'hcm'], [7, 'hn'], [9, 'hcm']]) {
+    await pick(page, 'smonth', month);
+    await pick(page, 'guess', city);
+  }
+  await waitAll(page, 'm8-climate-charts', ['read-rain', 'read-temp', 'same-scale']);
+};
+
+/* Hình chóp tam giác đều: đoán rồi gấp từng tấm bìa; tấm 2 và 4 không kín, phải chọn đúng lí do. */
+D['m8-triangular-pyramid'] = async function (page) {
+  for (const [net, guess, why] of [[0, 'yes'], [2, 'yes'], [1, 'no', 'overlap'], [3, 'no', 'short']]) {
+    await pick(page, 'net', net);
+    await pick(page, 'guess', guess);
+    await taps(page, '[data-role="fold"]', 3);
+    if (why) await pick(page, 'why', why);
+  }
+  await waitAll(page, 'm8-triangular-pyramid', ['yes', 'no', 'why']);
+};
+
+/* Trung tuyến ứng với cạnh huyền: kéo thang hết hai đầu, đo OM ở ba chỗ xa nhau, rồi đo với tường nghiêng. */
+D['m8-hypotenuse-median'] = async function (page) {
+  const press = (role, n) => taps(page, '[data-role="' + role + '"]', n || 1);
+  await pick(page, 'shape', 'out');
+  await press('farther', 11); await press('nearer', 13);   // 1 -> 3,75 -> 0,5
+  await press('check');
+  await waitTask(page, 'trace');
+  await pick(page, 'game', 'dist');
+  await press('measure'); await press('farther', 4); await press('measure'); await press('farther', 4); await press('measure');
+  await pick(page, 'part', 'half');
+  await waitTask(page, 'dist');
+  await pick(page, 'game', 'tilt');
+  await press('nearer', 2); await press('measure'); await press('farther', 8); await press('measure');
+  await waitAll(page, 'm8-hypotenuse-median', ['trace', 'dist', 'tilt']);
+};
+
 /* p9-rooftop-solar (L89-LM8): pick a city, then tap + until the monthly bar reaches 300 kWh (task ticks itself). */
 module.exports = D;

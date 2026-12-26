@@ -47,7 +47,7 @@ function allRight(M, exam) {
 
 test('the exams for all five months are registered, valid, and listed by month for their course', () => {
   const { M } = setup();
-  ['toan3', 'tnxh3', 'toan7', 'khtn7'].forEach((course) => {
+  ['toan3', 'tnxh3', 'toan7', 'khtn7', 'toan8'].forEach((course) => {
     const rows = M.forCourse(course);
     same(rows.map((r) => r.month), [1, 2, 3, 4, 5]);
     assert.ok(rows.every((r) => r.scope && r.scope.vi && r.scope.en), 'every month has a planned scope');
@@ -59,7 +59,7 @@ test('the exams for all five months are registered, valid, and listed by month f
       assert.equal(rows[month - 1].exam, exam);
     });
   });
-  same(Object.keys(M.PLAN).sort(), ['khtn7', 'tnxh3', 'toan3', 'toan7']);
+  same(Object.keys(M.PLAN).sort(), ['khtn7', 'tnxh3', 'toan3', 'toan7', 'toan8']);
 });
 
 test('grading: score out of 10, parts, unanswered questions count as wrong', () => {

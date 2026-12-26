@@ -151,46 +151,46 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-store` dùng hô hấp để giải thích cách bảo quản nông sản | 5 | — | HK1×2, t2×4 | 4 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-water` vai trò của nước với cơ thể | 7 | — | hk2×2, t3×3 | 6 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-diet` các nhóm chất dinh dưỡng và bữa ăn đủ chất | 7 | — | t3×1 | 6 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-sweat-refill | `b7-sr-calc` tính lượng mồ hôi mất từ hai lần cân và nước đã uống | 6 | — | — | 5 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-sweat-refill | `b7-sr-refill` bù nước và muối khoáng sau khi ra mồ hôi một cách an toàn | 5 | — | — | 4 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-meal-energy | `b7-me-expr` lập và tính biểu thức năng lượng E = 4p + 4c + 9f | 6 | — | — | 5 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-meal-energy | `b7-me-compare` so sánh năng lượng các bữa; chất béo cho nhiều năng lượng nhất mỗi gam | 4 | — | — | 3 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-sweat-refill | `b7-sr-calc` tính lượng mồ hôi mất từ hai lần cân và nước đã uống | 6 | 2 | — | 7 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-sweat-refill | `b7-sr-refill` bù nước và muối khoáng sau khi ra mồ hôi một cách an toàn | 5 | 2 | — | 6 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-meal-energy | `b7-me-expr` lập và tính biểu thức năng lượng E = 4p + 4c + 9f | 6 | 2 | — | 7 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-meal-energy | `b7-me-compare` so sánh năng lượng các bữa; chất béo cho nhiều năng lượng nhất mỗi gam | 4 | 2 | — | 5 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-plant-transport | `b7-pt-vessels` đường đi của nước, chất khoáng và chất hữu cơ trong cây | 7 | — | hk2×1, t3×5 | 6 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-plant-transport | `b7-pt-stomata` khí khổng và vai trò của thoát hơi nước | 8 | — | hk2×1, t3×6 | 7 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-leaf-water | `b7-lw-transpire` lá thoát hơi nước qua khí khổng, nắng gió làm thay đổi | 4 | — | — | 3 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-leaf-water | `b7-lw-ratio` lập tỉ lệ thức để ước tính lượng nước | 6 | — | — | 5 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-budget | `b7-wb-split` cân cả chậu và chậu đối chứng để tách thoát hơi lá với bay hơi đất | 6 | — | — | 5 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-budget | `b7-wb-uptake` nước rễ hút khác nước thoát hơi; giới hạn khi suy luận | 3 | — | — | 2 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-leaf-water | `b7-lw-transpire` lá thoát hơi nước qua khí khổng, nắng gió làm thay đổi | 4 | 2 | — | 5 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-leaf-water | `b7-lw-ratio` lập tỉ lệ thức để ước tính lượng nước | 6 | 2 | — | 7 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-budget | `b7-wb-split` cân cả chậu và chậu đối chứng để tách thoát hơi lá với bay hơi đất | 6 | 2 | — | 7 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-budget | `b7-wb-uptake` nước rễ hút khác nước thoát hơi; giới hạn khi suy luận | 3 | 2 | — | 4 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-animal-exchange | `b7-ae-gas` đường đi của khí oxygen và carbon dioxide trong cơ thể | 8 | — | hk2×1, t3×3 | 7 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-animal-exchange | `b7-ae-matter` đường đi của chất dinh dưỡng và chất thải ở động vật | 8 | — | t3×4 | 7 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-fish-tank | `b7-ft-volume` thể tích nước và diện tích mặt thoáng của bể | 6 | — | — | 5 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-fish-tank | `b7-ft-gas` cá lấy oxygen hoà tan qua mang | 4 | — | — | 3 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-fish-tank | `b7-ft-volume` thể tích nước và diện tích mặt thoáng của bể | 6 | 2 | — | 7 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-fish-tank | `b7-ft-gas` cá lấy oxygen hoà tan qua mang | 4 | 2 | — | 5 |
 | Chương VIII · Cảm ứng ở sinh vật | b7-responses | `b7-cu-plant` cảm ứng ở thực vật: hướng sáng, hướng nước, hướng tiếp xúc | 9 | — | hk2×1, t4×6 | 8 |
 | Chương VIII · Cảm ứng ở sinh vật | b7-responses | `b7-cu-behaviour` tập tính bẩm sinh với tập tính học được | 5 | — | hk2×1, t4×3 | 4 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-light-bend | `b7-lb-angle` đo góc nghiêng thân cây, góc bù với mặt đất | 7 | — | — | 6 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-light-bend | `b7-lb-tropism` cây hướng sáng: đọc chiều nghiêng và mức tăng theo ngày | 3 | — | — | 2 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-dog-bite | `b7-db-read` đọc tập tính và tín hiệu cơ thể của chó (bảo vệ thức ăn, con, lãnh thổ) để tránh bị cắn | 7 | — | — | 6 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-dog-bite | `b7-db-rabies` sau khi bị chó cắn, cào: người lớn rửa vết thương ít nhất 15 phút, đi khám ngay; tiêm phòng dại cho chó hằng năm | 3 | — | — | 2 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-sting-insects | `b7-si-beetle` kiến ba khoang: không miết, đập; gạt hoặc thổi đi, rửa xà phòng, phòng tránh mùa rộ bằng cửa lưới, rèm, tắt đèn gần cửa | 5 | — | — | 4 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-sting-insects | `b7-si-bee` ong: đứng yên, không đập hay phá tổ, lấy ngòi nhanh, nhận dấu hiệu nặng và gọi 115 hoặc 112 | 5 | — | — | 4 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-light-bend | `b7-lb-angle` đo góc nghiêng thân cây, góc bù với mặt đất | 7 | 2 | — | 8 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-light-bend | `b7-lb-tropism` cây hướng sáng: đọc chiều nghiêng và mức tăng theo ngày | 3 | 2 | — | 4 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-dog-bite | `b7-db-read` đọc tập tính và tín hiệu cơ thể của chó (bảo vệ thức ăn, con, lãnh thổ) để tránh bị cắn | 7 | 2 | — | 8 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-dog-bite | `b7-db-rabies` sau khi bị chó cắn, cào: người lớn rửa vết thương ít nhất 15 phút, đi khám ngay; tiêm phòng dại cho chó hằng năm | 3 | 2 | — | 4 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-sting-insects | `b7-si-beetle` kiến ba khoang: không miết, đập; gạt hoặc thổi đi, rửa xà phòng, phòng tránh mùa rộ bằng cửa lưới, rèm, tắt đèn gần cửa | 5 | 2 | — | 6 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-sting-insects | `b7-si-bee` ong: đứng yên, không đập hay phá tổ, lấy ngòi nhanh, nhận dấu hiệu nặng và gọi 115 hoặc 112 | 5 | 2 | — | 6 |
 | Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-define` sinh trưởng với phát triển và các giai đoạn của vòng đời | 6 | — | hk2×1, t4×5, t5×1 | 5 |
 | Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-meristem` mô phân sinh làm cây dài ra, to ra ở đâu | 4 | — | t4×4 | 3 |
 | Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-factors` yếu tố môi trường và cách điều khiển sinh trưởng | 6 | — | hk2×1, t4×4, t5×1 | 5 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-tree-rings | `b7-tr-read` đọc vòng gỗ để ước tuổi cây | 5 | — | — | 4 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-tree-rings | `b7-tr-climate` vòng gỗ rộng hẹp và khí hậu, ước tuổi qua chu vi | 5 | — | — | 4 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-height-chart | `b7-hc-graph` vẽ, đọc biểu đồ đoạn thẳng chiều cao, độ dốc, số lạ | 7 | — | — | 6 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-height-chart | `b7-hc-puberty` nhịp lớn dậy thì khác nhau và thói quen giúp lớn | 3 | — | — | 2 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-seed-germination | `b7-sg-conditions` điều kiện nảy mầm: nước, không khí, nhiệt độ | 4 | — | — | 3 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-seed-germination | `b7-sg-chance` tỉ lệ thực nghiệm và loại biến cố khi gieo hạt | 6 | — | — | 5 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-tree-rings | `b7-tr-read` đọc vòng gỗ để ước tuổi cây | 5 | 2 | — | 6 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-tree-rings | `b7-tr-climate` vòng gỗ rộng hẹp và khí hậu, ước tuổi qua chu vi | 5 | 2 | — | 6 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-height-chart | `b7-hc-graph` vẽ, đọc biểu đồ đoạn thẳng chiều cao, độ dốc, số lạ | 7 | 2 | — | 8 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-height-chart | `b7-hc-puberty` nhịp lớn dậy thì khác nhau và thói quen giúp lớn | 3 | 2 | — | 4 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-seed-germination | `b7-sg-conditions` điều kiện nảy mầm: nước, không khí, nhiệt độ | 4 | 2 | — | 5 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-seed-germination | `b7-sg-chance` tỉ lệ thực nghiệm và loại biến cố khi gieo hạt | 6 | 2 | — | 7 |
 | Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-asexual` vì sao sinh sản vô tính cho con giống hệt mẹ | 6 | — | hk2×1, t5×7 | 5 |
 | Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-flower` thụ phấn, thụ tinh và tạo quả, hạt ở cây có hoa | 5 | — | t5×7 | 4 |
 | Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-control` phân biệt vô tính với hữu tính và điều khiển sinh sản | 5 | — | hk2×2, t5×4 | 4 |
-| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-stages` các mốc ấp trứng gà 21 ngày: soi trứng, ngừng đảo, ngày nở | 6 | — | — | 5 |
-| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-conditions` nhiệt độ, độ ẩm và không khí ảnh hưởng tới phôi gà | 5 | — | — | 4 |
-| Chương X · Sinh sản ở sinh vật | b7-dragonfruit-lights | `b7-dl-photoperiod` cảm ứng với ánh sáng: ngắt đoạn tối để thanh long ra hoa | 5 | — | — | 4 |
-| Chương X · Sinh sản ở sinh vật | b7-dragonfruit-lights | `b7-dl-schedule` tính số đêm, số giờ chong đèn và điều khiển cây ra hoa trái vụ | 6 | — | — | 5 |
-| Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-cutting` giâm cành: giữ lá vừa đủ, cây con giống cây mẹ | 3 | — | — | 2 |
-| Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-percent` so tỉ lệ phần trăm ra rễ, chọn biểu đồ, cảnh giác mẫu nhỏ | 7 | — | — | 6 |
+| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-stages` các mốc ấp trứng gà 21 ngày: soi trứng, ngừng đảo, ngày nở | 6 | 2 | — | 7 |
+| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-conditions` nhiệt độ, độ ẩm và không khí ảnh hưởng tới phôi gà | 5 | 2 | — | 6 |
+| Chương X · Sinh sản ở sinh vật | b7-dragonfruit-lights | `b7-dl-photoperiod` cảm ứng với ánh sáng: ngắt đoạn tối để thanh long ra hoa | 5 | 2 | — | 6 |
+| Chương X · Sinh sản ở sinh vật | b7-dragonfruit-lights | `b7-dl-schedule` tính số đêm, số giờ chong đèn và điều khiển cây ra hoa trái vụ | 6 | 2 | — | 7 |
+| Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-cutting` giâm cành: giữ lá vừa đủ, cây con giống cây mẹ | 3 | 2 | — | 4 |
+| Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-percent` so tỉ lệ phần trăm ra rễ, chọn biểu đồ, cảnh giác mẫu nhỏ | 7 | 2 | — | 8 |
 | Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-organs` các cơ quan phối hợp khi cơ thể hoạt động | 6 | — | hk2×1, t5×1 | 5 |
 | Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-whole` vì sao cơ thể là một thể thống nhất | 5 | — | hk2×1, t5×1 | 4 |
 
