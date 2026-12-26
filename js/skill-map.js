@@ -187,6 +187,10 @@
     'exam:toan8-t4': T({ 'm8-py-theorem': 'q01 q02 q03 q04 q05 q06', 'm8-py-apply': 'q07 q08 q09 q10 q11', 'm8-sr-right': 'q12 q13 q14 q15 q16 q17', 'm8-sr-figures': 'q18 q19 q20 q21 q22' }),
     'exam:toan8-t5': T({ 'm8-pm-area': 'q02 q03 q04 q05 q06', 'm8-pm-volume': 'q01 q07 q08 q09 q10 q11', 'm8-fa-equal': 'q12', 'm8-fo-addsub': 'q13', 'm8-le-solve': 'q14', 'm8-wp-solve': 'q15',
       'm8-lf-graph': 'q16', 'm8-pr-classic': 'q17', 'm8-pr-experiment': 'q18', 'm8-sm-cases': 'q19', 'm8-sm-ratio': 'q20', 'm8-py-apply': 'q21', 'm8-sr-figures': 'q22' }),
+    /* Ôn giữa học kỳ 2 Toán 8 (exams/toan8-ghk2.js). */
+    'exam:toan8-ghk2': T({ 'm8-fa-cond': 'q01', 'm8-fa-equal': 'q02', 'm8-fa-apply': 'q03', 'm8-fo-addsub': 'q04', 'm8-fo-muldiv': 'q05', 'm8-le-form': 'q06', 'm8-le-solve': 'q07',
+      'm8-le-apply': 'q08', 'm8-wp-setup': 'q09', 'm8-wp-solve': 'q10', 'm8-wp-check': 'q11', 'm8-fg-func': 'q12', 'm8-fg-coords': 'q13', 'm8-fg-apply': 'q14', 'm8-lf-form': 'q15',
+      'm8-lf-graph': 'q16', 'm8-lf-apply': 'q17', 'm8-sl-calc': 'q18', 'm8-sl-lines': 'q19', 'm8-sl-apply': 'q20' }),
     /* Ôn cuối năm Toán 8 (exams/toan8-hk2.js). */
     'exam:toan8-hk2': T({ 'm8-fa-cond': 'q01', 'm8-fa-apply': 'q02', 'm8-fo-addsub': 'q03', 'm8-fo-muldiv': 'q04', 'm8-le-solve': 'q05', 'm8-le-form': 'q06', 'm8-wp-solve': 'q07',
       'm8-fg-coords': 'q08', 'm8-fg-apply': 'q09', 'm8-lf-graph': 'q10', 'm8-sl-lines': 'q11', 'm8-sl-apply': 'q12', 'm8-pr-classic': 'q13 q15', 'm8-pr-experiment': 'q14',

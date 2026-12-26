@@ -57,7 +57,7 @@ test('toan8-hk2: 24 questions in 5 parts, 3 written problems, 60 minutes, 7 + 3 
 });
 
 test('toan8-hk2 is the end-of-year row of Toán 8 and opens on 1/5/2027', () => {
-  assert.deepEqual([...M.finals('toan8').map((r) => r.exam.id)], ['toan8-hk2']);
+  assert.deepEqual([...M.finals('toan8').map((r) => r.exam.id)], ['toan8-ghk2', 'toan8-hk2']);
   assert.equal(M.status({ mock: {} }, E, new Date('2027-04-30T23:59:00')), 'locked');
   assert.equal(M.status({ mock: {} }, E, new Date('2027-05-01T00:00:00')), 'new');
 });
