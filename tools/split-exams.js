@@ -18,7 +18,8 @@ const COURSE_DRILL_FILES = {
   toan7: ['toan7-skills', 'toan-ky-nang-them', 'toan7-on-tap'],
   sinhhoc7: ['sinhhoc7-skills'],
   hoahoc7: ['hoahoc7-on-tap'],
-  vatly7: ['vatly7-on-tap']
+  vatly7: ['vatly7-on-tap'],
+  toan8: ['toan8-dai-so', 'toan8-hinh-xac-suat']
 };
 
 function buildMockExamMeta() {
@@ -57,7 +58,7 @@ function buildDrillMeta() {
   const allFiles = [
     'toan7-skills', 'sinhhoc7-skills', 'toan-ky-nang-them', 'vatly7-on-tap', 'hoahoc7-on-tap',
     'toan7-on-tap', 'toan3-bang-so-lieu', 'tnxh3-hinh-1', 'tnxh3-hinh-2', 'tnxh3-hinh-3',
-    'tnxh3-hinh-4', 'tnxh3-on-tap'
+    'tnxh3-hinh-4', 'tnxh3-on-tap', 'toan8-dai-so', 'toan8-hinh-xac-suat'
   ];
   for (const f of allFiles) run('drills/' + f + '.js');
   run('js/drills.js');
