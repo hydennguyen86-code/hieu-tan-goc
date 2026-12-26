@@ -30,7 +30,8 @@
   var FILES = ['toan3-t1', 'tnxh3-t1', 'toan7-t1', 'khtn7-t1', 'toan3-t2', 'tnxh3-t2', 'toan7-t2', 'khtn7-t2',
     'toan3-t3', 'tnxh3-t3', 'toan7-t3', 'khtn7-t3', 'toan3-t4', 'tnxh3-t4', 'toan7-t4', 'khtn7-t4',
     'toan3-t5', 'tnxh3-t5', 'toan7-t5', 'khtn7-t5', 'toan3-hk2', 'toan7-hk2', 'khtn7-hk2', 'tnxh3-hk2', 'toan3-ghk2', 'tnxh3-ghk2', 'toan7-ghk2', 'khtn7-ghk2', 'toan8-hk2',
-    'toan8-t1', 'toan8-t2', 'toan8-t3', 'toan8-t4', 'toan8-t5', 'toan8-ghk2'];
+    'toan8-t1', 'toan8-t2', 'toan8-t3', 'toan8-t4', 'toan8-t5', 'toan8-ghk2', 'khtn8-ghk2', 'khtn8-hk2',
+    'khtn8-t1', 'khtn8-t2', 'khtn8-t3', 'khtn8-t4', 'khtn8-t5', 'toan9-ghk2', 'toan9-hk2', 'toan6-ghk2', 'toan6-hk2'];
 
   /* Lịch chia chương theo tháng: theo thứ tự SGK Kết nối tri thức, gần đều số bài mỗi tháng (tháng 1 nhẹ hơn vì học kỳ 2
    * thường bắt đầu giữa tháng 1). Trường dạy nhanh hoặc chậm hơn thì sửa ở đây và ở docs/THI-THU-HK2.md. */
@@ -69,6 +70,13 @@
       B('Chương VIII · Tính xác suất (Bài 30–32); Chương IX · Tam giác đồng dạng (Bài 33–34)', 'Chapter VIII · Probability (30–32); Chapter IX · Similar triangles (33–34)'),
       B('Chương IX · Định lí Pythagore, tam giác vuông đồng dạng, hình đồng dạng (Bài 35–37)', 'Chapter IX · Pythagoras, similar right triangles, similar figures (35–37)'),
       B('Chương X · Hình chóp đều (Bài 38–39) và ôn tập cuối năm', 'Chapter X · Regular pyramids (38–39) and end-of-year review')
+    ],
+    khtn8: [
+      B('Chương V · Điện (Bài 20–25)', 'Chapter V · Electricity (Lessons 20–25)'),
+      B('Chương VI · Nhiệt (Bài 26–29)', 'Chapter VI · Heat (Lessons 26–29)'),
+      B('Chương VII · Khái quát cơ thể, vận động, tiêu hoá, tuần hoàn, hô hấp (Bài 30–34)', 'Chapter VII · Body overview, movement, digestion, circulation, breathing (30–34)'),
+      B('Chương VII · Bài tiết, môi trường trong, thần kinh, hormone, da, sinh sản (Bài 35–40)', 'Chapter VII · Excretion, internal environment, nerves, hormones, skin, reproduction (35–40)'),
+      B('Chương VIII · Sinh vật và môi trường (Bài 41–47) và ôn cả học kỳ', 'Chapter VIII · Living things and the environment (41–47), and term review')
     ]
   };
 
@@ -426,7 +434,7 @@
     return h('section.card.mock-list', { 'data-view': 'mock-list', 'data-course': course.id }, [
       h('div.card-head', null, [ui.icon('clock', 24), text('Thi thử học kỳ 2', 'Semester 2 practice tests', 'h2')]),
       monthly ? text('Mỗi tháng một đề, có tính giờ. Đề tháng sau sẽ mở khi tới tháng.', 'One timed test a month. Next month’s test opens when the month comes.', 'p', 'muted small')
-        : text('Đề ôn cả học kỳ 2, có tính giờ.', 'A timed test on the whole of semester 2.', 'p', 'muted small'),
+        : text('Đề ôn học kỳ 2, có tính giờ.', 'Timed tests on semester 2.', 'p', 'muted small'),
       h('ol.mock-rows', null, rows.map(function (r) { return examRow(p, course, r); }))
     ]);
   }

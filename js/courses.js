@@ -113,6 +113,9 @@
         { title: { vi: 'Chương VII · Sinh học cơ thể người', en: 'Chapter VII · The human body' }, ids: ['b8-body-overview', 'b8-movement', 'b8-exercise', 'b8-spine', 'b8-digestion', 'b8-gut-care', 'b8-teeth', 'b8-food-safety', 'b8-circulation', 'b8-allergy', 'b8-anemia', 'b8-blood-pressure', 'b8-blood-groups', 'b8-immunity', 'b8-herd-immunity', 'b8-blood-donation', 'b8-breathing', 'b8-lung-disease', 'b8-first-aid', 'b8-excretion', 'b8-homeostasis', 'b8-fever', 'b8-nerves-senses', 'b8-sleep', 'b8-brain-care', 'b8-hearing', 'b8-addiction', 'b8-vision', 'b8-hormones', 'b8-diabetes', 'b8-skin-temperature', 'b8-skin-care', 'b8-uv-index', 'b8-reproduction', 'b8-puberty'] },
         { title: { vi: 'Chương VIII · Sinh vật và môi trường', en: 'Chapter VIII · Living things and the environment' }, ids: ['b8-ecological-factors', 'b8-populations-communities', 'b8-fish-count', 'b8-ecosystem', 'b8-food-energy', 'b8-lake-bloom', 'b8-biosphere', 'b8-environment', 'b8-mangrove', 'b8-invasive', 'b8-climate-change', 'b8-wildlife', 'b8-air-quality'] }
       ] },
+    { id: 'khtn8', grade: 8, subjects: ['physics', 'chemistry', 'biology'], examOnly: true, color: '#0d9488', soft: '#ccfbf1', icon: 'science', exam: 'science8',
+      title: { vi: 'Ôn thi KHTN', en: 'Science exams' }, full: { vi: 'Ôn thi Khoa học tự nhiên 8', en: 'Grade 8 science exams' },
+      chapters: [] },
     { id: 'toan5', grade: 5, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 5', en: 'Grade 5 maths' },
       chapters: [
@@ -295,7 +298,7 @@
     var r = (root.location.hash || '').replace(/^#\/?/, '').split('/');
     var current = r[0] === 'subject' || r[0] === 'review' || r[0] === 'mistakes' ? r[1] : r[0] === 'lesson' && r[1] && C.ofLesson(r[1]) ? C.ofLesson(r[1]).id
       : r[0] === 'semester-review' ? (KL.semesterExams && KL.semesterExams[r[1]] && KL.semesterExams[r[1]].drill ? KL.semesterExams[r[1]].course
-        : (C.forGrade(p.grade).filter(function (c) { return c.exam != null && c.exam === (r[1] || ''); })[0] || {}).id)
+        : (C.forGrade(p.grade).filter(function (c) { return c.exam != null && c.exam === (r[1] || ''); }).sort(function (a, b) { return (b.examOnly ? 1 : 0) - (a.examOnly ? 1 : 0); })[0] || {}).id)
       : r[0] === 'mock' && KL.mockExams && KL.mockExams.get(r[1]) ? KL.mockExams.get(r[1]).course : null;
     C.forGrade(p.grade).forEach(function (c) {
       var on = c.id === current;

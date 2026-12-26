@@ -10,7 +10,7 @@
   KL.semesterExams = KL.semesterExams || {};
   KL.drillSets = KL.drillSets || {};
 
-  var COURSE_GRADE = { toan3: 3, tnxh3: 3, toan7: 7, sinhhoc7: 7, hoahoc7: 7, vatly7: 7, toan8: 8 };
+  var COURSE_GRADE = { toan3: 3, tnxh3: 3, toan7: 7, sinhhoc7: 7, hoahoc7: 7, vatly7: 7, toan8: 8, hoahoc8: 8, vatly8: 8, sinhhoc8: 8, toan9: 9, toan6: 6 };
 
   var COURSE_FILES = {};
   var REGISTERED_GLOBALS = {};
@@ -88,6 +88,14 @@
       ['toan8AlgebraDrills', 'toan8'],
       ['toan8HinhXacSuatDrills', 'toan8'],
       ['toan8BaiMoiDrills', 'toan8'],
+      ['hoa8Drills', 'hoahoc8'],
+      ['vatly8Drills', 'vatly8'],
+      ['sinh8CoTheDrills', 'sinhhoc8'],
+      ['sinh8MoiTruongDrills', 'sinhhoc8'],
+      ['toan6HocKi1Drills', 'toan6'],
+      ['toan6HocKi2Drills', 'toan6'],
+      ['toan9HocKi1Drills', 'toan9'],
+      ['toan9HocKi2Drills', 'toan9'],
       ['sinh7DoiSongDrills', 'sinhhoc7']
     ];
     pairs.forEach(function (pair) {

@@ -1,8 +1,8 @@
 # Thi thử học kỳ 2 (tháng 1 đến tháng 5/2027)
 
-Mỗi tháng một đề có tính giờ cho 5 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 7, Khoa học tự nhiên 7, Toán 8. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
+Mỗi tháng một đề có tính giờ cho 6 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 7, Khoa học tự nhiên 7, Toán 8, Khoa học tự nhiên 8. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
 
-Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 5 môn. Cả 5 môn có thêm đề **Ôn cuối năm** (xem mục dưới).
+Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 6 môn. Cả 6 môn có thêm đề **Ôn cuối năm** (xem mục dưới).
 
 ## Lịch chia chương theo tháng
 
@@ -25,6 +25,16 @@ Lịch Toán 8 (tập hai, Bài 21–39):
 | 3 | Chương VIII · Tính xác suất (Bài 30–32); Chương IX · Tam giác đồng dạng (Bài 33–34) |
 | 4 | Chương IX · Định lí Pythagore, tam giác vuông đồng dạng, hình đồng dạng (Bài 35–37) |
 | 5 | Chương X · Hình chóp đều (Bài 38–39) và ôn tập cuối năm |
+
+Lịch KHTN 8 (Bài 20–47, đề `khtn8-t1` … `khtn8-t5`, mỗi đề 45 phút, 22 câu trắc nghiệm + 2 bài tự luận):
+
+| Tháng | KHTN 8 | Hình |
+|---|---|---|
+| 1 | Chương V · Điện (Bài 20–25) | 14 |
+| 2 | Chương VI · Nhiệt (Bài 26–29) | 10 |
+| 3 | Chương VII · Khái quát cơ thể, vận động, tiêu hoá, tuần hoàn, hô hấp (Bài 30–34) | 10 |
+| 4 | Chương VII · Bài tiết, môi trường trong, thần kinh, hormone, da, sinh sản (Bài 35–40) | 11 |
+| 5 | Chương VIII · Sinh vật và môi trường (Bài 41–47), 15 câu; ôn điện, nhiệt, cơ thể người, 7 câu | 9 |
 
 **Bố mẹ chỉnh lịch theo trường thế nào?** Lịch nằm ở hai chỗ, sửa cả hai cho khớp:
 1. Bảng trên (để đọc).
@@ -99,6 +109,17 @@ Năm đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên tr
 | Toán 8 (`toan8-hk2`) | 24 câu trắc nghiệm, chia 5 phần theo Chương VI–X (4 + 8 + 3 + 6 + 3 câu), phủ đủ 12 bài `m8-*` học kỳ 2 + 3 bài tự luận (rút gọn biểu thức; bài toán trồng cây; tam giác đồng dạng). 8 hình: đồ thị độ cao máy bay không người lái, đường thẳng trên lưới, bảng số bạn chơi thể thao, hai tam giác đồng dạng, công viên hình chữ nhật, mái dốc hai cột, hình chóp tứ giác đều, tam giác vuông của bài tự luận 3. Nguồn tham khảo: SGK Toán 8 tập hai (Kết nối tri thức), chỉ đối chiếu phạm vi và thuật ngữ; câu, số liệu và hình tự soạn | 60 phút | 7 điểm trắc nghiệm + 3 điểm tự luận tự chấm |
 
 Toán 8 còn có đề **Ôn giữa học kỳ 2** (`toan8-ghk2`, mở 1/3/2027, 60 phút): 20 câu trắc nghiệm Chương VI–VII (Bài 21–29) và 3 bài tự luận (rút gọn biểu thức; quãng đường đến trường; đồ thị đun nước), 8 hình.
+
+Toán 6 có hai đề ôn, chưa có đề tháng: **Ôn giữa học kỳ 2** (`toan6-ghk2`, mở 1/3/2027, 60 phút, Chương VI–VII, 24 câu trắc nghiệm, 3 bài tự luận, 9 hình) và **Ôn cuối năm** (`toan6-hk2`, mở 1/5/2027, 60 phút, Chương VI–IX, 24 câu trắc nghiệm, 3 bài tự luận, 16 hình).
+
+Toán 9 có hai đề ôn, chưa có đề tháng: **Ôn giữa học kỳ 2** (`toan9-ghk2`, mở 1/3/2027, 60 phút, Chương VI–VIII, 20 câu trắc nghiệm, 3 bài tự luận, 12 hình) và **Ôn cuối năm** (`toan9-hk2`, mở 1/5/2027, 60 phút, Chương VI–X, 24 câu trắc nghiệm, mỗi kĩ năng một câu, 3 bài tự luận, 14 hình).
+
+KHTN 8 có hai đề ôn, nằm cùng năm đề tháng ở trang **Ôn thi KHTN** của lớp 8 (môn `khtn8`, `examOnly`):
+
+- **Ôn giữa học kỳ 2** (`khtn8-ghk2`, mở 1/3/2027, 60 phút): 24 câu trắc nghiệm Chương V, VI và nửa đầu Chương VII, 3 bài tự luận (mạch điện; pha nước ngâm chân; nhịp tim), 14 hình.
+- **Ôn cuối năm** (`khtn8-hk2`, mở 1/5/2027, 60 phút): 24 câu trắc nghiệm Chương V–VIII, mỗi bài học một câu, 3 bài tự luận (mạch điện; thận; chuỗi thức ăn trong vườn cam), 13 hình.
+
+Trường dạy Hoá, Lí, Sinh song song thì học kỳ 2 có thể còn phần Hoá; hai đề này theo thứ tự chương của sách.
 
 - Chữ chép y nguyên từ bản Gemini đã kiểm (mọi đáp án đúng, mỗi lựa chọn sai bắt một lỗi). Chỉ bỏ "Đúng rồi!", "Chính xác!", "Correct!" ở đầu phản hồi của lựa chọn đúng vì app đã có tiêu đề "Đúng rồi!". Dòng "lỗi" của từng lựa chọn sai, lời giải từng bước của câu trắc nghiệm (chỉ có tiếng Việt) và đáp số bài tự luận để ở chú thích trong tệp đề, không hiện trong app.
 - Mỗi câu có link **Xem lại bài** (theo dòng "xem lại" của nguồn) và được gắn kỹ năng trong `js/skill-map.js`, nên kết quả có nút "Luyện phần này".

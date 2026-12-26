@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 // [AD · B6] Generates lightweight metadata indexes:
-//   js/mock-exams-index.js  (all 35 exams in KL.mockExams.FILES)
-//   js/drills-index.js      (all 21 drills/*.js files and their course dependencies)
+//   js/mock-exams-index.js  (all 46 exams in KL.mockExams.FILES)
+//   js/drills-index.js      (all 29 drills/*.js files and their course dependencies)
 // So boot loads ~18 KB of metadata instead of 41 scripts (~2.0 MB).
 const fs = require('node:fs');
 const path = require('node:path');
@@ -19,7 +19,12 @@ const COURSE_DRILL_FILES = {
   sinhhoc7: ['sinhhoc7-skills', 'sinh7-doi-song'],
   hoahoc7: ['hoahoc7-on-tap'],
   vatly7: ['vatly7-on-tap'],
-  toan8: ['toan8-dai-so-1', 'toan8-hinh-1', 'toan8-dai-so', 'toan8-hinh-xac-suat', 'toan8-bai-moi']
+  toan8: ['toan8-dai-so-1', 'toan8-hinh-1', 'toan8-dai-so', 'toan8-hinh-xac-suat', 'toan8-bai-moi'],
+  hoahoc8: ['hoa8-on-tap'],
+  vatly8: ['vatly8-on-tap'],
+  sinhhoc8: ['sinh8-co-the', 'sinh8-moi-truong'],
+  toan6: ['toan6-hoc-ki-1', 'toan6-hoc-ki-2'],
+  toan9: ['toan9-hoc-ki-1', 'toan9-hoc-ki-2']
 };
 
 function buildMockExamMeta() {
@@ -58,7 +63,7 @@ function buildDrillMeta() {
   const allFiles = [
     'toan7-skills', 'sinhhoc7-skills', 'toan-ky-nang-them', 'vatly7-on-tap', 'hoahoc7-on-tap',
     'toan7-on-tap', 'toan3-bang-so-lieu', 'tnxh3-hinh-1', 'tnxh3-hinh-2', 'tnxh3-hinh-3',
-    'tnxh3-hinh-4', 'tnxh3-on-tap', 'toan8-dai-so-1', 'toan8-hinh-1', 'toan8-dai-so', 'toan8-hinh-xac-suat', 'toan8-bai-moi', 'sinh7-doi-song'
+    'tnxh3-hinh-4', 'tnxh3-on-tap', 'toan8-dai-so-1', 'toan8-hinh-1', 'toan8-dai-so', 'toan8-hinh-xac-suat', 'toan8-bai-moi', 'sinh7-doi-song', 'hoa8-on-tap', 'vatly8-on-tap', 'sinh8-co-the', 'sinh8-moi-truong', 'toan6-hoc-ki-1', 'toan6-hoc-ki-2', 'toan9-hoc-ki-1', 'toan9-hoc-ki-2'
   ];
   for (const f of allFiles) run('drills/' + f + '.js');
   run('js/drills.js');
