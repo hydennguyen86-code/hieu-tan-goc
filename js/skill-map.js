@@ -470,8 +470,12 @@
     S('b9-cm-roles', 'b9-chromosome-mutation', 'nguyên nhân, tác hại và vai trò của đột biến NST', 'causes, harm and uses of chromosome mutation', 'b9cm-p2 b9cm-p6 b9cm-a1 b9cm-a2 b9cm-a3'),
     S('b9-hg-human', 'b9-human-genetics', 'bệnh, tật di truyền ở người và phòng tránh', 'inherited diseases and prevention', 'b9hg-c1 b9hg-p1 b9hg-p3 b9hg-p4 b9hg-p6 b9hg-a3'),
     S('b9-hg-tech', 'b9-human-genetics', 'công nghệ di truyền và ứng dụng', 'genetic technology and its uses', 'b9hg-c2 b9hg-p2 b9hg-p5 b9hg-a1 b9hg-a2'),
+    S('b9-gt-how', 'b9-gene-tech', 'các bước đưa gene sang tế bào khác và vì sao làm được', 'the steps for moving a gene into another cell and why it works', 'b9gt-c1 b9gt-p1 b9gt-p2 b9gt-p3 b9gt-a1'),
+    S('b9-gt-judge', 'b9-gene-tech', 'cân nhắc lợi ích, rủi ro và đạo đức của một ứng dụng công nghệ di truyền', 'weighing benefits, risks and ethics of a use of genetic technology', 'b9gt-c2 b9gt-p4 b9gt-p5 b9gt-p6 b9gt-a2 b9gt-a3'),
     S('b9-ev-selection', 'b9-evolution', 'chọn lọc tự nhiên, nhân tạo và cơ chế tiến hoá', 'natural and artificial selection, evolution', 'b9ev-c1 b9ev-p1 b9ev-p2 b9ev-p3 b9ev-p5 b9ev-a1 b9ev-a2 b9ev-a3'),
-    S('b9-ev-history', 'b9-evolution', 'phát sinh sự sống và loài người', 'origin of life and of humans', 'b9ev-c2 b9ev-p4 b9ev-p6')
+    S('b9-ev-history', 'b9-evolution', 'phát sinh sự sống và loài người', 'origin of life and of humans', 'b9ev-c2 b9ev-p4 b9ev-p6'),
+    S('b9-lh-order', 'b9-life-history', 'thứ tự các mốc lớn của sự sống trên Trái Đất', 'the order of the big events in the history of life', 'b9lh-c1 b9lh-p1 b9lh-p2 b9lh-p3 b9lh-a1'),
+    S('b9-lh-evidence', 'b9-life-history', 'đọc bằng chứng hoá thạch và suy luận về lịch sử sự sống', 'reading fossil evidence and reasoning about the history of life', 'b9lh-c2 b9lh-p4 b9lh-p5 b9lh-p6 b9lh-a2 b9lh-a3')
   ];
 
   var ly8 = [
@@ -849,6 +853,8 @@
     S('m9-ls-concept', 'm9-linear-systems', 'khái niệm hệ hai phương trình bậc nhất và nghiệm cặp (x; y)', 'linear systems and solution pairs', 'c-count p-bracket p-pair p-change-c p-sort'),
     S('m9-ls-solve', 'm9-linear-systems', 'giải hệ bằng phương pháp thế và cộng đại số', 'solving systems by substitution and elimination', 'c-add p-read p-cancel p-find-y p-order'),
     S('m9-ls-apply', 'm9-linear-systems', 'lập hệ phương trình giải bài toán thực tế', 'modelling real problems with linear systems', 'a-tickets a-rabbits a-shop m9-ls-apply-two-clubs'),
+    S('m9-sy-model', 'm9-system-problems', 'chọn hai ẩn và viết hai phương trình từ tình huống thật', 'choosing two unknowns and writing two equations from a real situation', 'm9sy-c1 m9sy-p1 m9sy-p2 m9sy-p3 m9sy-a1'),
+    S('m9-sy-solve', 'm9-system-problems', 'giải hệ, đối chiếu điều kiện và trả lời đúng câu hỏi', 'solving the system, checking conditions and answering the question', 'm9sy-c2 m9sy-p4 m9sy-p5 m9sy-p6 m9sy-a2 m9sy-a3'),
     S('m9-sr-def', 'm9-square-roots', 'khái niệm căn bậc hai số học và điều kiện xác định', 'arithmetic square roots and domain', 'c-roots c-domain p-plusminus p-classify p-domain'),
     S('m9-sr-ops', 'm9-square-roots', 'hằng đẳng thức √(A²) = |A|, ước lượng và so sánh căn', 'square-root identity, bounds and ordering', 'c-bound p-sum p-abs p-bound p-order p-abs-num'),
     S('m9-sr-apply', 'm9-square-roots', 'vận dụng căn bậc hai vào diện tích và bài toán thực tế', 'applying square roots to real problems', 'a-floor a-fall a-double m9-sr-apply-tile-perimeter'),
@@ -920,6 +926,8 @@
     S('p9-lf-compute', 'p9-lab-focal-length', 'tính tiêu cự từ số đo d và d phẩy', 'computing focal length from d and d prime', 'p9lf-p3 p9lf-p4 p9lf-p6 p9lf-a1'),
     S('p9-oh-law', 'p9-ohm', 'điện trở và định luật Ohm', 'resistance and Ohm’s law', 'p9oh-c1 p9oh-p4 p9oh-p6 p9oh-a1 p9oh-a2'),
     S('p9-oh-circuits', 'p9-ohm', 'đoạn mạch nối tiếp và song song', 'series and parallel circuits', 'p9oh-p1 p9oh-p2 p9oh-p3 p9oh-p5 p9oh-a3 p9oh-a4'),
+    S('p9-sp-rule', 'p9-series-parallel', 'quan hệ I, U, R trong đoạn mạch nối tiếp và song song', 'how I, U and R relate in series and parallel circuits', 'p9sp-c1 p9sp-p1 p9sp-p2 p9sp-p3 p9sp-a1'),
+    S('p9-sp-solve', 'p9-series-parallel', 'tính mạch có cả nối tiếp và song song, chọn cách mắc cho đúng việc', 'solving mixed circuits and choosing a wiring for a job', 'p9sp-c2 p9sp-p4 p9sp-p5 p9sp-p6 p9sp-a2 p9sp-a3'),
     S('p9-ep-power', 'p9-electric-power', 'công suất điện', 'electric power', 'p9ep-c1 p9ep-p2 p9ep-p4 p9ep-p5 p9ep-p6'),
     S('p9-ep-energy', 'p9-electric-power', 'năng lượng điện, kWh và tiết kiệm điện', 'electrical energy, kWh and saving', 'p9ep-p1 p9ep-p3 p9ep-a1 p9ep-a2 p9ep-a3 p9ep-a4'),
     S('p9-pb-wh', 'p9-power-bank', 'đổi mAh sang Wh theo hiệu điện thế lõi pin', 'converting mAh to Wh using the cell voltage', 'p9pb-p1 p9pb-p3 p9pb-a3'),
