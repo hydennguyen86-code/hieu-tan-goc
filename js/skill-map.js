@@ -372,6 +372,8 @@
     S('b8-br-airway', 'b8-breathing', 'đường dẫn khí và bảo vệ hệ hô hấp', 'airways and protecting the respiratory system', 'c-nose p-path p-volume a-smoke'),
     S('b8-br-ventilate', 'b8-breathing', 'cơ hoành, lồng ngực và cơ chế hít vào, thở ra', 'diaphragm, chest and breathing mechanics', 'c-diaphragm p-sort p-lung-error p-hole'),
     S('b8-br-exchange', 'b8-breathing', 'trao đổi khí ở phổi, tế bào và nối với tuần hoàn', 'gas exchange in lungs, cells and circulation link', 'c-revise-model c-tissue p-exhaled p-hold p-stuffy a-circulation a-glucose a-run a-altitude'),
+    S('b8-ld-what', 'b8-lung-disease', 'hen, viêm phổi và lao làm hỏng việc trao đổi khí ở chỗ nào, lây hay không lây', 'where asthma, pneumonia and TB upset gas exchange, and which of them spread', 'b8ld-c1 b8ld-p1 b8ld-p2 b8ld-p3 b8ld-a1'),
+    S('b8-ld-act', 'b8-lung-disease', 'nhận ra dấu hiệu cần đi khám hay cấp cứu, phòng bệnh và không xa lánh người bệnh', 'spotting signs that need a doctor or an ambulance, prevention, and not shunning the ill', 'b8ld-c2 b8ld-p4 b8ld-p5 b8ld-p6 b8ld-a2 b8ld-a3'),
     S('b8-ex-role', 'b8-excretion', 'vai trò hệ bài tiết và các cơ quan tham gia', 'role of excretion and organs involved', 'c-organs p-sort-organs p-error a-dialysis'),
     S('b8-ex-pathway', 'b8-excretion', 'đường đi nước tiểu và phân biệt thận với bóng đái', 'urine pathway and kidneys vs bladder', 'c-kidney-bladder p-path p-whatif p-filter a-circulation b8-exc-err-no-reabsorb b8-exc-whatif-one-kidney-path'),
     S('b8-ex-health', 'b8-excretion', 'phòng bệnh sỏi thận và bảo vệ hệ bài tiết', 'preventing kidney stones and protecting kidneys', 'p-stones a-water a-hold-urine'),
@@ -405,6 +407,8 @@
     S('b8-fc-assume', 'b8-fish-count', 'các giả định của phương pháp: trộn đều, bắt ngang nhau, ao đóng, dấu bền', 'method assumptions: mixing, equal catchability, closed pond, lasting marks', 'b8fc-p1 b8fc-p3 b8fc-p6 b8fc-a3'),
     S('b8-fc-decide', 'b8-fish-count', 'dùng ước lượng và sai số để quyết định quản lí ao', 'using estimates and their error to manage a pond', 'b8fc-p5 b8fc-a1 b8fc-a2'),
     S('b8-en-protect', 'b8-environment', 'chọn biện pháp bảo vệ môi trường và động vật hoang dã', 'choosing environmental and wildlife protection actions', 'b8-en-p3 b8-en-p5 b8-en-a2 b8-en-a3'),
+    S('b8-cc-evidence', 'b8-climate-change', 'phân biệt thời tiết với khí hậu và đọc bằng chứng Trái Đất nóng lên', 'telling weather from climate and reading the evidence of a warming Earth', 'b8cc-c1 b8cc-p1 b8cc-p2 b8cc-p3 b8cc-a1'),
+    S('b8-cc-act', 'b8-climate-change', 'tác động tới sinh vật và đời sống, chọn cách giảm phát thải và cách thích ứng', 'effects on living things and daily life, and choosing ways to cut emissions and adapt', 'b8cc-c2 b8cc-p4 b8cc-p5 b8cc-p6 b8cc-a2 b8cc-a3'),
     S('b8-bo-parts', 'b8-body-overview', 'các phần, các lớp và khoang cơ thể', 'body parts, layers and cavities', 'b8bo-c1 b8bo-p4 b8bo-a3'),
     S('b8-bo-organs', 'b8-body-overview', 'cơ quan thuộc hệ cơ quan nào', 'which system each organ belongs to', 'b8bo-p1 b8bo-p2 b8bo-a2'),
     S('b8-bo-systems', 'b8-body-overview', 'sự phối hợp các hệ cơ quan', 'how organ systems work together', 'b8bo-p3 b8bo-p5 b8bo-p6 b8bo-a1'),
@@ -501,6 +505,8 @@
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
+    S('p8-wt-level', 'p8-water-tower', 'bình thông nhau: mặt nước ngang nhau, áp suất phụ thuộc độ sâu chứ không phụ thuộc lượng nước', 'connected vessels: levels match, and pressure depends on depth, not on the amount of water', 'p8wt-c1 p8wt-p1 p8wt-p2 p8wt-p3 p8wt-a1'),
+    S('p8-wt-supply', 'p8-water-tower', 'bể nước, đài nước, đường ống trong nhà: tính áp suất và tìm chỗ nước yếu', 'tanks, towers and house pipes: working out pressure and finding why the flow is weak', 'p8wt-c2 p8wt-p4 p8wt-p5 p8wt-p6 p8wt-a2 p8wt-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
   ];
