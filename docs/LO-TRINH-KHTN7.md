@@ -87,11 +87,11 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương V · Ánh sáng | p7-periscope | `p7-ps-tilt` gương lệch x° thì tia lệch 2x° | 5 | 2 | — | 6 |
 | Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-cone` dựng vùng nhìn thấy qua gương từ ảnh của mắt | 4 | 2 | — | 5 |
 | Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-safe` nhận ra vùng mù và chọn chỗ chờ an toàn cạnh xe lớn | 6 | 2 | — | 7 |
-| Chương VI · Từ | p7-magnet | `p7-magnet-poles` cực và vật liệu bị nam châm hút | 8 | 2 | HK1×1, hk2×1, t1×3 | 9 |
-| Chương VI · Từ | p7-magnet | `p7-magnet-field` đọc từ trường và dùng la bàn | 7 | 2 | HK1×2, hk2×1, t1×6 | 8 |
+| Chương VI · Từ | p7-magnet | `p7-magnet-poles` cực và vật liệu bị nam châm hút | 8 | 2 | HK1×1, ghk2×1, hk2×1, t1×3 | 9 |
+| Chương VI · Từ | p7-magnet | `p7-magnet-field` đọc từ trường và dùng la bàn | 7 | 2 | HK1×2, ghk2×2, hk2×1, t1×6 | 8 |
 | Chương VI · Từ | p7-compass-walk | `p7-cw-compass` đọc la bàn đúng, tránh sắt và nam châm | 3 | 2 | — | 4 |
 | Chương VI · Từ | p7-compass-walk | `p7-cw-triangle` quan hệ ba cạnh tam giác trên đường đi | 7 | 2 | — | 8 |
-| Chương VI · Từ | p7-electromagnet | `p7-em-design` cấu tạo và độ mạnh của nam châm điện | 12 | 2 | hk2×2, t1×5 | 13 |
+| Chương VI · Từ | p7-electromagnet | `p7-em-design` cấu tạo và độ mạnh của nam châm điện | 12 | 2 | ghk2×3, hk2×2, t1×5 | 13 |
 | Chương VI · Từ | p7-electromagnet | `p7-em-poles` xác định và đổi cực nam châm điện | 4 | 2 | — | 5 |
 | Chương VI · Từ | p7-electromagnet-turns | `p7-et-ratio` số ghim tỉ lệ thuận gần đúng với số vòng dây | 6 | 2 | — | 7 |
 | Chương VI · Từ | p7-electromagnet-turns | `p7-et-limits` giới hạn của tỉ lệ thuận và an toàn khi làm thí nghiệm | 4 | 2 | — | 5 |
@@ -129,26 +129,19 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `p7-er-angle`, `p7-er
 
 Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng 1–5 tập trung vào Từ và Sinh học; báo cáo không tính câu Sinh học vào hai môn này.
 
-- Câu thi thử chưa gắn kỹ năng (chủ đề chưa có bài trong app; sau khi nộp đề, câu sai loại này chỉ mở được mục "Lỗi hay sai" của đề):
-  - khtn7-ghk2/k7g2-1: Vật liệu nào dưới đây là vật liệu có tính chất từ (bị nam châm hút mạ…
-  - khtn7-ghk2/k7g2-2: Ở bên ngoài thanh nam châm thẳng, đường sức từ có chiều như thế nào?
-  - khtn7-ghk2/k7g2-3: Khi dùng la bàn xác định phương hướng lúc đi dã ngoại ở rừng Cúc Phươ…
-  - khtn7-ghk2/k7g2-4: Cấu tạo của một nam châm điện đơn giản gồm các bộ phận chính nào?
-  - khtn7-ghk2/k7g2-5: Quan sát hai nam châm điện A và B có cùng lõi sắt non và số vòng dây.…
-  - khtn7-ghk2/k7g2-6: Bạn Minh nói: "Trong chuông điện, khi đã ngắt mạch hoàn toàn, nam châ…
 
 ## Sinh học 7
 
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
 |---|---|---|---|---|---|---|
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-metabolism | `b7-mt-exchange` trao đổi chất: sinh vật lấy gì vào, thải gì ra và vì sao cần nó | 4 | — | t1×1 | 3 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-metabolism | `b7-mt-energy` chuyển hoá năng lượng: năng lượng đổi từ dạng này sang dạng khác | 7 | — | hk2×1 | 6 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-equation` nguyên liệu và sản phẩm của quang hợp | 4 | — | hk2×1, t1×3, t2×4 | 3 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-leaf` vì sao lá là nơi quang hợp chính | 3 | — | t1×2 | 2 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-factors` các yếu tố ảnh hưởng đến quang hợp | 10 | — | HK1×3, hk2×1, t1×1, t2×5 | 9 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-process` chất vào, chất ra và nơi diễn ra hô hấp tế bào | 6 | — | hk2×2, t1×1, t2×8 | 5 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-link` quan hệ giữa quang hợp và hô hấp | 5 | — | HK1×1, hk2×1, t2×1 | 4 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-store` dùng hô hấp để giải thích cách bảo quản nông sản | 5 | — | HK1×2, t2×4 | 4 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-metabolism | `b7-mt-energy` chuyển hoá năng lượng: năng lượng đổi từ dạng này sang dạng khác | 7 | — | ghk2×2, hk2×1 | 6 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-equation` nguyên liệu và sản phẩm của quang hợp | 4 | — | ghk2×2, hk2×1, t1×3, t2×4 | 3 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-leaf` vì sao lá là nơi quang hợp chính | 3 | — | ghk2×2, t1×2 | 2 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-factors` các yếu tố ảnh hưởng đến quang hợp | 10 | — | HK1×3, ghk2×1, hk2×1, t1×1, t2×5 | 9 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-process` chất vào, chất ra và nơi diễn ra hô hấp tế bào | 6 | — | ghk2×3, hk2×2, t1×1, t2×8 | 5 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-link` quan hệ giữa quang hợp và hô hấp | 5 | — | HK1×1, ghk2×1, hk2×1, t2×1 | 4 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-store` dùng hô hấp để giải thích cách bảo quản nông sản | 5 | — | HK1×2, ghk2×3, t2×4 | 4 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-water` vai trò của nước với cơ thể | 7 | — | hk2×2, t3×3 | 6 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-diet` các nhóm chất dinh dưỡng và bữa ăn đủ chất | 7 | — | t3×1 | 6 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-sweat-refill | `b7-sr-calc` tính lượng mồ hôi mất từ hai lần cân và nước đã uống | 6 | 2 | — | 7 |
@@ -225,19 +218,3 @@ Mỗi mã là một ô "nội dung" của bảng yêu cầu cần đạt KHTN 7,
 ### Vùng thiếu
 
 Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng 1–5 tập trung vào Từ và Sinh học; báo cáo không tính câu Sinh học vào hai môn này.
-
-- Câu thi thử chưa gắn kỹ năng (chủ đề chưa có bài trong app; sau khi nộp đề, câu sai loại này chỉ mở được mục "Lỗi hay sai" của đề):
-  - khtn7-ghk2/k7g2-7: Khi chạy bộ buổi sáng, cơ thể con nóng lên, đổ mồ hôi và thở nhanh hơ…
-  - khtn7-ghk2/k7g2-8: Trong quá trình quang hợp ở thực vật, quang năng từ ánh sáng được chu…
-  - khtn7-ghk2/k7g2-9: Trên lá cây, bộ phận nào đảm nhiệm việc cho khí carbon dioxide đi vào…
-  - khtn7-ghk2/k7g2-10: Vì sao nói trao đổi chất và chuyển hoá năng lượng luôn gắn liền với n…
-  - khtn7-ghk2/k7g2-11: Trong thí nghiệm chứng minh lá tạo tinh bột, sau khi đun lá trong cồn…
-  - khtn7-ghk2/k7g2-12: Cây xương rồng trồng ở vùng nắng gió Ninh Thuận có lá biến thành gai …
-  - khtn7-ghk2/k7g2-13: Vào trưa hè nắng gắt ở miền Trung, người trồng rau thường căng lưới đ…
-  - khtn7-ghk2/k7g2-14: Quá trình hô hấp tế bào ở sinh vật nhân thực diễn ra chủ yếu tại bào …
-  - khtn7-ghk2/k7g2-15: Sản phẩm tạo thành của quá trình hô hấp tế bào gồm những gì?
-  - khtn7-ghk2/k7g2-16: Trong tế bào, quá trình tổng hợp và quá trình phân giải chất hữu cơ c…
-  - khtn7-ghk2/k7g2-17: Đặt cốc nước vôi trong vào chuông thuỷ tinh kín chứa hạt đậu xanh đan…
-  - khtn7-ghk2/k7g2-18: Sau vụ gặt ở Đồng bằng sông Cửu Long, bà con thường phơi lúa thật khô…
-  - khtn7-ghk2/k7g2-19: Bạn Hà bảo: "Muốn giữ rau cải bắp tươi lâu nhất, cứ bỏ vào ngăn đá −1…
-  - khtn7-ghk2/k7g2-20: Kho lạnh bảo quản trái cây xuất khẩu thường vừa hạ nhiệt độ vừa tăng …
