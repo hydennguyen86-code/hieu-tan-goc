@@ -177,6 +177,16 @@
     'exam:toan7-hk2': T({ 'gr-measure': 'm7-gr-canal', 'prop-cross': 'q01', 'pq-direct': 'q02', 'prop-share': 'q03', 'pq-inverse': 'q04 q05', 'poly-value': 'q06', 'poly-collect': 'q07',
       'poly-root': 'q08', 'pop-addsub': 'q09', 'pdiv-mono': 'q10', 'pop-mul': 'q11', 'prob-kind': 'q12', 'prob-value': 'q13 q14', 'tri-angle': 'q15',
       'tri-ineq': 'q16', 'tm-centroid': 'q17', 'tri-perp': 'q18', 'alt-circum': 'q19', 'tm-bisector': 'q20', 'box-cube': 'q21 q24', 'prism-lateral': 'q22 q23' }),
+    /* Thi thử tháng Toán 8 (exams/toan8-t1.js … toan8-t5.js). */
+    'exam:toan8-t1': T({ 'm8-fa-cond': 'q01 q02 q03', 'm8-fa-equal': 'q06 q07 q08 q09', 'm8-fa-apply': 'q04 q05 q10 q11 q12',
+      'm8-fo-addsub': 'q13 q14 q15 q16', 'm8-fo-muldiv': 'q18 q19 q20', 'm8-fo-apply': 'q17 q21 q22' }),
+    'exam:toan8-t2': T({ 'm8-le-form': 'q01 q02', 'm8-le-solve': 'q03 q04', 'm8-le-apply': 'q05', 'm8-wp-setup': 'q06 q07', 'm8-wp-solve': 'q08 q09', 'm8-wp-check': 'q10',
+      'm8-fg-func': 'q11 q12', 'm8-fg-coords': 'q13', 'm8-fg-apply': 'q14', 'm8-lf-form': 'q15', 'm8-lf-graph': 'q16 q18', 'm8-lf-apply': 'q17',
+      'm8-sl-calc': 'q19', 'm8-sl-lines': 'q20 q21', 'm8-sl-apply': 'q22' }),
+    'exam:toan8-t3': T({ 'm8-pr-classic': 'q01 q02 q03 q04 q05', 'm8-pr-experiment': 'q06 q07 q08 q09 q10', 'm8-sm-cases': 'q11 q12 q13 q14 q15 q16', 'm8-sm-ratio': 'q17 q18 q19 q20 q21 q22' }),
+    'exam:toan8-t4': T({ 'm8-py-theorem': 'q01 q02 q03 q04 q05 q06', 'm8-py-apply': 'q07 q08 q09 q10 q11', 'm8-sr-right': 'q12 q13 q14 q15 q16 q17', 'm8-sr-figures': 'q18 q19 q20 q21 q22' }),
+    'exam:toan8-t5': T({ 'm8-pm-area': 'q02 q03 q04 q05 q06', 'm8-pm-volume': 'q01 q07 q08 q09 q10 q11', 'm8-fa-equal': 'q12', 'm8-fo-addsub': 'q13', 'm8-le-solve': 'q14', 'm8-wp-solve': 'q15',
+      'm8-lf-graph': 'q16', 'm8-pr-classic': 'q17', 'm8-pr-experiment': 'q18', 'm8-sm-cases': 'q19', 'm8-sm-ratio': 'q20', 'm8-py-apply': 'q21', 'm8-sr-figures': 'q22' }),
     /* Ôn cuối năm Toán 8 (exams/toan8-hk2.js). */
     'exam:toan8-hk2': T({ 'm8-fa-cond': 'q01', 'm8-fa-apply': 'q02', 'm8-fo-addsub': 'q03', 'm8-fo-muldiv': 'q04', 'm8-le-solve': 'q05', 'm8-le-form': 'q06', 'm8-wp-solve': 'q07',
       'm8-fg-coords': 'q08', 'm8-fg-apply': 'q09', 'm8-lf-graph': 'q10', 'm8-sl-lines': 'q11', 'm8-sl-apply': 'q12', 'm8-pr-classic': 'q13 q15', 'm8-pr-experiment': 'q14',

@@ -1,8 +1,8 @@
 # Thi thử học kỳ 2 (tháng 1 đến tháng 5/2027)
 
-Mỗi tháng một đề có tính giờ cho 4 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 7, Khoa học tự nhiên 7. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
+Mỗi tháng một đề có tính giờ cho 5 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 7, Khoa học tự nhiên 7, Toán 8. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
 
-Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 4 môn. Cả 4 môn có thêm đề **Ôn cuối năm** (xem mục dưới). Toán 8 mới có riêng đề Ôn cuối năm (`toan8-hk2`), chưa có đề tháng.
+Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 5 môn. Cả 5 môn có thêm đề **Ôn cuối năm** (xem mục dưới).
 
 ## Lịch chia chương theo tháng
 
@@ -15,6 +15,16 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 | 3 | Chủ đề 11 · Các số đến 100 000 (Bài 59–62); Chủ đề 12 · Cộng, trừ trong phạm vi 100 000 (Bài 63–65) | Chủ đề 5 · Cơ quan tuần hoàn, cơ quan thần kinh (Bài 20–23) | Chương VIII · Biến cố và xác suất (Bài 29–30); Chương IX · Bài 31–32 (góc và cạnh đối diện; đường vuông góc và đường xiên) | Chương VII · Trao đổi khí, nước và chất dinh dưỡng (Bài 28–32) |
 | 4 | Chủ đề 13 · Xem đồng hồ. Tháng – năm. Tiền Việt Nam (Bài 66–69); Chủ đề 14 · Nhân, chia trong phạm vi 100 000 (Bài 70–72) | Chất và hoạt động có hại, ôn tập Chủ đề 5; Chủ đề 6 · Các phương, Trái Đất và các đới khí hậu (Bài 24–27) | Chương IX · Bài 33 (bất đẳng thức tam giác), Bài 34–35 | Chương VIII · Cảm ứng (Bài 33–35); Chương IX · Sinh trưởng và phát triển (Bài 36–37) |
 | 5 | Chủ đề 15 · Thống kê, xác suất (Bài 73–75); Chủ đề 16 · Ôn tập cuối năm (Bài 76–81) | Bề mặt Trái Đất; Mặt Trời, Trái Đất, Mặt Trăng; ôn tập (Bài 28–30) | Chương X · Một số hình khối trong thực tiễn (Bài 36–37) và ôn tập cuối năm | Chương IX (Bài 38); Chương X · Sinh sản ở sinh vật (Bài 39–42) |
+
+Lịch Toán 8 (tập hai, Bài 21–39):
+
+| Tháng | Toán 8 |
+|---|---|
+| 1 | Chương VI · Phân thức đại số (Bài 21–24) |
+| 2 | Chương VII · Phương trình bậc nhất và hàm số bậc nhất (Bài 25–29) |
+| 3 | Chương VIII · Tính xác suất (Bài 30–32); Chương IX · Tam giác đồng dạng (Bài 33–34) |
+| 4 | Chương IX · Định lí Pythagore, tam giác vuông đồng dạng, hình đồng dạng (Bài 35–37) |
+| 5 | Chương X · Hình chóp đều (Bài 38–39) và ôn tập cuối năm |
 
 **Bố mẹ chỉnh lịch theo trường thế nào?** Lịch nằm ở hai chỗ, sửa cả hai cho khớp:
 1. Bảng trên (để đọc).
@@ -32,6 +42,7 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 | Tự nhiên và Xã hội 3 | 18 câu trắc nghiệm, 11 câu có hình; 3 câu mượn từ bài "Bộ phận của cây" | 30 phút | 10 điểm trắc nghiệm |
 | Toán 7 | 23 câu trắc nghiệm + 3 bài tự luận có lời giải từng bước | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm (5 câu mượn từ bài Nam châm, Nam châm điện) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+| Toán 8 | 22 câu trắc nghiệm, 3 câu có hình (bảng giá trị, tấm bìa cắt góc, đường đi học) + 2 bài tự luận (rút gọn biểu thức; thời gian chở rau, có hình) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 
 ### Tháng 2
 
@@ -41,6 +52,7 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 | Tự nhiên và Xã hội 3 | 18 câu trắc nghiệm, 9 câu có hình (sơ đồ cơ quan tiêu hoá đánh số 1–6, cây và bàn gỗ, áo len, rắn, bạn nghỉ sau bữa ăn, rửa tay) | 30 phút | 10 điểm trắc nghiệm |
 | Toán 7 | 22 câu trắc nghiệm + 3 bài tự luận (cộng và tính giá trị đa thức, nhân đa thức, chia đa thức tìm chiều dài hình chữ nhật) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm, 6 câu có hình (đồ thị nhiệt độ, thí nghiệm tinh bột, khí oxygen, nước vôi trong, nhiệt kế) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+| Toán 8 | 22 câu trắc nghiệm, 4 câu có hình (bảng số khách, điểm trên sân trường, lượng pin, đường thẳng qua hai điểm) + 2 bài tự luận (mảnh vườn; đường thẳng song song) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 
 Đề tháng 2 không mượn câu từ bài học (app chưa có bài cho các chương này). Tên bài SGK tháng 2 đã đối chiếu: TNXH 3 Bài 16 Sử dụng hợp lí thực vật và động vật, Bài 17 Ôn tập chủ đề Thực vật và động vật, Bài 18 Cơ quan tiêu hoá, Bài 19 Chăm sóc và bảo vệ cơ quan tiêu hoá; KHTN 7 Bài 23 Một số yếu tố ảnh hưởng đến quang hợp, Bài 24 Thực hành chứng minh quang hợp ở cây xanh, Bài 25 Hô hấp tế bào, Bài 26 Một số yếu tố ảnh hưởng đến hô hấp tế bào, Bài 27 Thực hành hô hấp tế bào ở thực vật.
 
@@ -52,6 +64,7 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 | Tự nhiên và Xã hội 3 | 17 câu trắc nghiệm, 9 câu có hình (sơ đồ cơ quan tuần hoàn đánh số 1–2, sơ đồ cơ quan thần kinh đánh số 1–3, đếm mạch, chạy, cốc nước nóng, đi ngủ, mũ bảo hiểm) | 30 phút | 10 điểm trắc nghiệm |
 | Toán 7 | 23 câu trắc nghiệm (thêm `m7-gr-perp` của bài Hình học trong thực tiễn) + 3 bài tự luận (xác suất của biến cố, so sánh cạnh khi biết hai góc, đường vuông góc và đường xiên) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm, 4 câu có hình (khí khổng, lông hút, cành cần tây trong nước màu, hai chậu cây trùm túi) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+| Toán 8 | 22 câu trắc nghiệm, 8 câu có hình (vòng quay, biểu đồ, bảng số liệu, tam giác đồng dạng, bàn gấp) + 2 bài tự luận (hộp bóng; chứng minh đồng dạng, có hình) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 
 ### Tháng 4
 
@@ -61,6 +74,7 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 | Tự nhiên và Xã hội 3 | 18 câu trắc nghiệm, 10 câu có hình (khói thuốc, ba bộ phận A/B/C, Mặt Trời mọc, giang tay, la bàn, sơ đồ có phương Bắc, quả địa cầu: xích đạo, 5 đới, Việt Nam, gấu trắng) | 30 phút | 10 điểm trắc nghiệm |
 | Toán 7 | 23 câu trắc nghiệm (thêm `m7-gr-kite` của bài Hình học trong thực tiễn) + 3 bài tự luận (bất đẳng thức tam giác tìm cạnh nguyên, trọng tâm, trực tâm và góc) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm, 4 câu có hình (cây hướng sáng, tua cuốn, vòng đời bướm, đồ thị cá rô phi) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+| Toán 8 | 22 câu trắc nghiệm, 10 câu có hình (hình vuông trên ba cạnh, góc nền nhà, thang, bóng đèn, hình đồng dạng, khung ảnh) + 2 bài tự luận có hình (mảnh vườn tứ giác; đường cao trong hình chữ nhật) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 
 ### Tháng 5
 
@@ -70,6 +84,7 @@ Theo thứ tự SGK Kết nối tri thức với cuộc sống, gần đều s�
 | Tự nhiên và Xã hội 3 | 16 câu trắc nghiệm (3 câu mượn từ bài "Ngày và đêm"), 6 câu có hình (Trái Đất từ vũ trụ, núi – đồi – đồng bằng, ruộng lúa, sông và hồ, tám hành tinh, Trái Đất quay) | 30 phút | 10 điểm trắc nghiệm |
 | Toán 7 | 22 câu trắc nghiệm (13 câu hình khối, 9 câu ôn tập cuối năm) + 3 bài tự luận (hộp sữa, khối gỗ lăng trụ, chia theo tỉ lệ 3 : 4 : 5) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 | KHTN 7 | 22 câu trắc nghiệm, 4 câu có hình (bảng chiều cao cây đậu, lá bỏng, thuỷ tức nảy chồi, hoa cắt dọc đánh số) + 2 bài tự luận | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
+| Toán 8 | 22 câu trắc nghiệm, 8 câu có hình (hình chóp, miếng bìa, đường thẳng, hai cột, bản vẽ sân); 11 câu hình chóp, 11 câu ôn + 2 bài tự luận (nhà kính, có hình; góp sách) | 45 phút | 7 điểm trắc nghiệm + 3 điểm tự luận (tự chấm) |
 
 ### Ôn cuối năm (cuối học kỳ 2)
 
@@ -87,7 +102,7 @@ Năm đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên tr
 - Mỗi câu có link **Xem lại bài** (theo dòng "xem lại" của nguồn) và được gắn kỹ năng trong `js/skill-map.js`, nên kết quả có nút "Luyện phần này".
 - Hình q14 (hộp sữa) và q20 (hộp bi) của Toán 3 không có trong nguồn: thêm để đề lớp 3 đủ 1/3 số câu có hình. Vòng quay Toán 7 ghi "Trúng thưởng / Chúc may mắn" ở chú thích dưới hình (ô vàng có ngôi sao), vì chữ trong ô quạt nhỏ quá trên điện thoại.
 - Bài tự luận có thể có hình (`written[].figure`, `validate` kiểm như hình của câu hỏi).
-- Test: `tests/exams-hk2.test.js` và `tests/exams-toan8-hk2.test.js` (đo lại hình, tính lại đáp án); e2e: `tests/e2e/mock-exams.js` làm cả đề ôn cuối năm.
+- Test: `tests/exams-hk2.test.js` và `tests/exams-toan8-*.test.js` (đo lại hình, tính lại đáp án); e2e: `tests/e2e/mock-exams.js` làm cả đề ôn cuối năm.
 
 Đề tháng 3–5 dùng đúng thuật ngữ, ví dụ và kiểu hình của các bài học mới cùng chương (Biến cố và xác suất; Quan hệ giữa góc và cạnh, ba cạnh của một tam giác; Trái Đất và các đới khí hậu; Trao đổi nước và chất dinh dưỡng ở thực vật; Cảm ứng; Sinh trưởng và phát triển; Sinh sản ở sinh vật), và có link **Xem lại bài** tới đúng bài đó (hiện trong lời giải sau khi chấm). Mọi câu đều tự đứng được khi tách riêng ra mục **Lỗi hay sai**.
 
