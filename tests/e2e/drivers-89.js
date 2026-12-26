@@ -265,12 +265,6 @@ D['p8-circuits'] = async function (page) {
 };
 
 
-D['p8-current-effects'] = async function (page) {
-  for (const [device, task] of [['kettle', 't-thermal'], ['led', 't-light'], ['plating', 't-chemical'], ['therapy', 't-physio']]) {
-    await pick(page, 'device', device); await tap(page, '[data-role="switch"]'); await waitTask(page, task);   // choosing a device opens the switch
-  }
-  await waitAll(page, 'p8-current-effects', ['t-thermal', 't-light', 't-chemical', 't-physio']);
-};
 
 D['p8-meters'] = async function (page) {
   const close = () => tap(page, '[data-role="switch"]');                       // any change of the setup opens the switch
@@ -516,6 +510,7 @@ D['b8-nerves-senses'] = async function (page) {
   await waitAll(page, 'b8-nerves-senses', ['predict', 'signal', 'eye', 'ear']);
 };
 
+<<<<<<< HEAD
 D['c8-reaction-rate'] = async function (page) {
   const press = (factor) => tap(page, 'button[data-factor="' + factor + '"]');
   await press('temp');                                                       // the temperature button belongs to no task
@@ -525,6 +520,18 @@ D['c8-reaction-rate'] = async function (page) {
   await press('catalyst');
   await waitAll(page, 'c8-reaction-rate', ['t-conc', 't-surface', 't-cat']);
 };
+=======
+D['c8-stoichiometry'] = async function (page) {
+  const ranges = page.locator(EX + 'input.wk-range');
+  await slideTo(page, ranges.nth(0), 9); await waitTask(page, 't-zn');      // 0.9 mol of Zn
+  await pick(page, 'reaction', 'fe2o3-h2');
+  if (await checked(page, 't-fe')) throw new Error('t-fe ticked by switching the reaction only');
+  await slideTo(page, ranges.nth(0), 12); await waitTask(page, 't-fe');     // 1.2 mol of Fe₂O₃
+  await slideTo(page, ranges.nth(1), 80); await waitTask(page, 't-yield');  // yield 80%
+  await waitAll(page, 'c8-stoichiometry', ['t-zn', 't-fe', 't-yield']);
+};
+
+>>>>>>> claude/nang-cap-lop8-32
 
 D['c8-acids-bases'] = async function (page) {
   await pick(page, 'solution', 'Limewater');      // no task names limewater
