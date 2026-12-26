@@ -1,11 +1,8 @@
 /* [Opus] b8-breathing widgets: "b8-breathing/chest-lab" (Science 8, the human respiratory system).
- * Four views, all driven by buttons (no dragging):
- *   chest    - front view of the chest: the diaphragm moves down (contracts) or up (relaxes) one step at a time;
- *              the ribs lift, the chest widens, the lungs follow and air goes in or out through the windpipe.
- *   jar      - the bell-jar model: pull the rubber sheet down and the balloons inflate (same levels as the chest).
- *   exchange - gas exchange in the lungs (alveolus <-> blood) and in the tissues (blood <-> body cell):
- *              dots show how much O2 / CO2 is on each side and every gas moves from the side with more to the side with less.
- *   air      - inhaled and exhaled air compared with bars (lengths from typical rounded values, no number is shown).
+ * Version 7: five guessing games of four questions each (breathing in, breathing out, the bell jar, gas exchange, two kinds of air).
+ * The child guesses first; the picture changes only after the guess. Three right first guesses in a game tick its task.
+ * Not shown on purpose, because later questions ask it: the belly moving out (c-diaphragm), gas exchange at a body cell (c-tissue),
+ * a hole in the jar (p-hole), a pause in breathing (p-hold), a blocked vessel (a-circulation).
  * Volumes and dot counts are RELATIVE units for the picture, not measurements.
  * The drawing functions are pure (they return SVG markup strings) and are reused by lesson.js, so pictures and lab match.
  * Classes for tests: <path class="diaphragm" data-apex>, <path class="lung" data-level>, <path class="rib">,
@@ -124,7 +121,7 @@
     o = o || {};
     var g = model.geom(level), L = g.L, R = g.R, s = '', x;
     var dy = function (xx) { return model.diaY(g, xx); };
-    s += '<path d="M' + (L - 24) + ',346 L' + (L - 24) + ',92 Q' + (L - 24) + ',40 ' + (L + 30) + ',36 L178,36 L178,-4 L222,-4 L222,36 L' + (R - 30) + ',36 Q' + (R + 24) + ',40 ' + (R + 24) + ',92 L' + (R + 24) + ',346 Z" fill="' + SKIN + '" stroke="' + SKIN_EDGE + '" stroke-width="3"/>';
+    s += '<path d="M' + (L - 24) + ',346 L' + (L - 24) + ',92 Q' + (L - 6) + ',42 ' + (L + 30) + ',36 L178,36 L178,-4 L222,-4 L222,36 L' + (R - 30) + ',36 Q' + (R + 6) + ',42 ' + (R + 24) + ',92 L' + (R + 24) + ',346 Z" fill="' + SKIN + '" stroke="' + SKIN_EDGE + '" stroke-width="3"/>';
     /* lungs: apex fixed, outer side follows the chest wall, bottom sits on the diaphragm */
     [-1, 1].forEach(function (side) {
       var apexX = 200 + side * 52, medial = 200 + side * 14, outer = side < 0 ? L + 10 : R - 10, pts = [], step = 10;
@@ -155,7 +152,7 @@
     if (o.air === 'in') s += carrow('air air-in', 200, 2, 200, 78, AIR, 6) + carrow('air air-in', 184, 108, 160, 132, AIR, 4) + carrow('air air-in', 216, 108, 240, 132, AIR, 4);
     if (o.air === 'out') s += carrow('air air-out', 200, 78, 200, 6, AIR, 6) + carrow('air air-out', 160, 132, 184, 108, AIR, 4) + carrow('air air-out', 240, 132, 216, 108, AIR, 4);
     if (o.labels) {
-      s += T(8, 24, 'phổi', 'lung', 22, LUNG_EDGE, 'start') + '<path d="M60,20 L' + (138 - 2 * g.level) + ',86" stroke="' + LUNG_EDGE + '" stroke-width="2"/>' +
+      s += T(8, 24, 'phổi', 'lung', 22, LUNG_EDGE, 'start') + '<path d="M76,20 L' + (138 - 2 * g.level) + ',86" stroke="' + LUNG_EDGE + '" stroke-width="2"/>' +
         TH(L - 12, 306, 'cơ hoành', 'diaphragm', 22, DIA, 'start') +
         '<path d="M' + (R - 40) + ',288 L' + (R - 22) + ',' + (192 + g.ribDrop) + '" stroke="' + MUTED + '" stroke-width="2"/>' +
         TH(R + 12, 306, 'xương sườn', 'ribs', 22, MUTED, 'end');
@@ -206,23 +203,30 @@
   }
 
   /** Gas exchange at 'lung' (alveolus above, capillary below) or 'tissue' (capillary above, body cell below). Frame 400 x 270.
-   *  o: { labels: bool, gasLabels: bool (default true; false for small copies) } */
+   *  o: { labels: bool, gasLabels: bool (default true; false for small copies) }. Lung only, for the game: amounts (dots on each side),
+   *  flux: false (no arrows), names (just the two places), blood: [colour in, colour out]. */
   function site(which, o) {
     o = o || {};
     var S = SITES[which], ex = model.exchange(which), s = '';
     if (!S) return '';
+    var A = o.amounts || S.amounts, tint = o.blood || [POOR, RICH];
+    if (o.amounts) ['O2', 'CO2'].forEach(function (g2) { var d = model.diffuse(A.alveolus[g2], A.blood[g2]); ex[g2] = d ? { from: d > 0 ? 'alveolus' : 'blood', to: d > 0 ? 'blood' : 'alveolus' } : null; });
     if (which === 'lung') {
       s += '<rect x="189" y="-4" width="22" height="34" fill="' + TUBE + '" stroke="' + TUBE_EDGE + '" stroke-width="3"/>' +
         '<circle cx="200" cy="96" r="72" fill="' + TUBE + '" stroke="' + TUBE_EDGE + '" stroke-width="3"/><rect x="192" y="20" width="16" height="12" fill="' + TUBE + '"/>';
-      s += vessel(24, 376, 172, 46, POOR, RICH);
+      s += vessel(24, 376, 172, 46, tint[0], tint[1]);
       s += KL.svg.arrow(4, 195, 30, 195, '#7f1d1d', 4) + KL.svg.arrow(370, 195, 396, 195, '#7f1d1d', 4);
-      s += dots('alveolus', 'alveolus', S.amounts.alveolus) + dots('blood', 'bloodLung', S.amounts.blood);
-      s += flux('O2', ex.O2.from, ex.O2.to, 182, 118, 182, 204) + flux('CO2', ex.CO2.from, ex.CO2.to, 222, 204, 222, 118);
-      if (o.gasLabels !== false) s += TH(143, 163, 'O₂', 'O₂', 22, O2C, 'end') + TH(257, 163, 'CO₂', 'CO₂', 22, CO2C, 'start');
+      s += dots('alveolus', 'alveolus', A.alveolus) + dots('blood', 'bloodLung', A.blood);
+      [['O2', 182], ['CO2', 222]].forEach(function (f) {
+        var e = ex[f[0]]; if (!e || o.flux === false) return;
+        s += e.from === 'alveolus' ? flux(f[0], e.from, e.to, f[1], 118, f[1], 204) : flux(f[0], e.from, e.to, f[1], 204, f[1], 118);
+      });
+      if (o.names) s += T(10, 56, 'phế nang', 'alveolus', 22, TUBE_EDGE, 'start') + T(10, 241, 'mao mạch', 'capillary', 22, '#7f1d1d', 'start');
+      if (o.gasLabels !== false) s += TH(138, 164, 'O₂', 'O₂', 22, O2C, 'end') + TH(262, 164, 'CO₂', 'CO₂', 22, CO2C, 'start');
       if (o.labels) {
-        s += T(10, 56, 'phế nang', 'alveolus', 22, TUBE_EDGE, 'start') + T(390, 56, 'không khí', 'air', 22, TUBE_EDGE, 'end') +
+        s += T(10, 56, 'phế nang', 'alveolus', 22, TUBE_EDGE, 'start') + T(390, 56, 'khí', 'air', 22, TUBE_EDGE, 'end') +
           T(10, 240, 'máu nghèo O₂', 'blood low in O₂', 22, POOR, 'start') + T(390, 240, 'máu giàu O₂', 'blood rich in O₂', 22, RICH, 'end') +
-          T(390, 134, 'mao mạch', 'capillary', 22, '#7f1d1d', 'end');
+          T(392, 120, 'mao mạch', 'capillary', 22, '#7f1d1d', 'end');
       }
     } else {
       s += vessel(24, 376, 14, 52, RICH, POOR);
@@ -231,13 +235,13 @@
         '<circle cx="208" cy="196" r="17" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2.5"/>';
       [[170, 140], [272, 178]].forEach(function (m) {
         s += '<ellipse cx="' + m[0] + '" cy="' + m[1] + '" rx="22" ry="11" fill="#fdba74" stroke="#c2410c" stroke-width="2.5"/>' +
-          '<path d="M' + (m[0] - 14) + ',' + m[1] + ' q5,-7 9,0 t9,0 t9,0" fill="none" stroke="#c2410c" stroke-width="2"/>';
+          '<path d="M' + (m[0] - 14) + ',' + m[1] + ' q5,-7 9,0 q4,7 9,0 q5,-7 9,0" fill="none" stroke="#c2410c" stroke-width="2"/>';
       });
       s += dots('blood', 'bloodTissue', S.amounts.blood) + dots('cell', 'cell', S.amounts.cell);
       s += flux('O2', ex.O2.from, ex.O2.to, 186, 40, 186, 132) + flux('CO2', ex.CO2.from, ex.CO2.to, 226, 132, 226, 40);
-      if (o.gasLabels !== false) s += TH(172, 100, 'O₂', 'O₂', 22, O2C, 'end') + TH(240, 100, 'CO₂', 'CO₂', 22, CO2C, 'start');
+      if (o.gasLabels !== false) s += TH(172, 100, 'O₂', 'O₂', 22, O2C, 'end') + TH(236, 100, 'CO₂', 'CO₂', 22, CO2C, 'start');
       if (o.labels) {
-        s += T(390, 88, 'mao mạch', 'capillary', 22, '#7f1d1d', 'end') +
+        s += T(8, 88, 'mao mạch', 'capillary', 22, '#7f1d1d', 'start') +
           T(200, 241, 'tế bào (ti thể dùng O₂)', 'body cell (mitochondria use O₂)', 22, '#a16207');
       }
     }
@@ -263,164 +267,244 @@
     s += T(10, 214, 'hơi nước', 'water vapour', 22, AIR, 'start');
     function drop(x, y, fill, sample) { return '<path class="drop" data-sample="' + sample + '" d="M' + x + ',' + (y - 10) + ' q8,10 0,16 q-8,-6 0,-16 z" fill="' + fill + '" stroke="' + TUBE_EDGE + '" stroke-width="1.5"' + op(sample) + '/>'; }
     var i;
-    for (i = 0; i < 2; i++) s += drop(X0 + 16 + i * 22, 212, '#bae6fd', 'inhaled');
-    for (i = 0; i < 5; i++) s += drop(X0 + 16 + i * 22, 238, AIR, 'exhaled');
+    for (i = 0; i < 2; i++) s += drop(X0 + 38 + i * 22, 212, '#bae6fd', 'inhaled');
+    for (i = 0; i < 5; i++) s += drop(X0 + 38 + i * 22, 238, AIR, 'exhaled');
     return s;
   }
 
   model.draw = { chest: chest, jar: jar, site: site, air: air, vessel: vessel, gas: gas, mix: mix };
 
-  /* ------------------------------------------------------------------ the lab (DOM) ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------ five guessing games (DOM) ------------------------------------------------------------------ */
+  var NEED = 3, NB = '\u00a0';
+  function q(v, e) { return { vi: v, en: e }; }
+
+  /** First tries of a group of cases. A miss locks the case until a NEW case is right the first time;
+   *  when every case left is locked, all of them open again. */
+  function marks(ids) {
+    var ok = {}, lock = {};
+    return {
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
+          }
+        }
+        return out;
+      }
+    };
+  }
+
+  /* `from` -> `to`: diaphragm level drawn before and after the guess; `ok`: place of the right option */
+  var INHALE = [
+    { id: 'flower', name: q('Ngửi hoa bưởi', 'Smelling a flower'), from: 0, to: 3, ok: 2,
+      say: q('Con hít một hơi thật sâu để ngửi hoa bưởi. Cơ hoành nằm ngay dưới phổi làm gì?', 'You take a deep breath to smell a pomelo flower. What does the diaphragm, just below the lungs, do?'),
+      options: [q('Nằm yên', 'It stays still'), q('Co lại, nâng lên', 'It contracts and rises'), q('Co lại, hạ xuống', 'It contracts and moves down'), q('Dãn ra, nâng lên', 'It relaxes and rises')],
+      why: q('Cơ hoành cong như cái vòm. Nó co lại thì vòm dẹt xuống, lồng ngực có thêm chỗ ở phía dưới.', 'The diaphragm is curved like a dome. When it contracts, the dome flattens and the chest gains room at the bottom.') },
+    { id: 'first', name: q('Việc nào trước?', 'Which comes first?'), from: 0, to: 2, ok: 0,
+      say: q('Con bắt đầu hít vào. Việc nào xảy ra trước?', 'You start to breathe in. Which of these happens first?'),
+      options: [q('Lồng ngực rộng ra', 'The chest gets bigger'), q('Không khí tràn vào', 'Air rushes in'), q('Phổi tự phồng lên', 'The lungs puff up'), q('Bụng hút khí xuống', 'The belly sucks air down')],
+      why: q('Lồng ngực rộng ra thì phổi mới nở theo, rồi không khí mới tràn vào. Không phải khí vào làm ngực phồng lên.', 'The chest gets bigger, the lungs follow, and only then does air rush in. The air does not push the chest out.') },
+    { id: 'shirt', name: q('Chiếc áo ôm', 'A snug shirt'), from: 0, to: 3, ok: 3,
+      say: q('Mặc áo ôm, con hít sâu thì thấy ngực áo căng ra. Các xương sườn vừa làm gì?', 'In a snug shirt you breathe in deeply and feel it tighten across your chest. What did your ribs just do?'),
+      options: [q('Hạ xuống, khép lại', 'They dropped and closed in'), q('Dài thêm một chút', 'They grew a little longer'), q('Không động đậy', 'They did not move'), q('Nâng lên, mở ra', 'They lifted and opened out')],
+      why: q('Các cơ liên sườn co, kéo xương sườn lên và ra ngoài. Lồng ngực rộng thêm về phía trước và hai bên.', 'The intercostal muscles contract and pull the ribs up and outwards. The chest widens to the front and sides.') },
+    { id: 'yawn', name: q('Ngáp dài', 'A long yawn'), from: 1, to: 3, ok: 1,
+      say: q('Hình vẽ lúc con hít nhẹ. Giờ con ngáp một cái thật dài. Cơ hoành sẽ ở đâu?', 'The picture shows a light breath in. Now you take a long yawn. Where will the diaphragm be?'),
+      options: [q('Vẫn chỗ cũ', 'In the same place'), q('Thấp hơn nữa', 'Even lower'), q('Cao hơn trước', 'Higher than before'), q('Không còn nhìn thấy', 'Nowhere to be seen')],
+      why: q('Hít càng sâu, cơ hoành càng hạ thấp và phổi càng nở to. Lúc ngáp, con hít vào nhiều khí hơn hẳn.', 'The deeper the breath, the lower the diaphragm and the bigger the lungs. A yawn takes in much more air.') }
+  ];
+  var EXHALE = [
+    { id: 'sleep', name: q('Em bé ngủ', 'A sleeping baby'), from: 2, to: 0, ok: 1,
+      say: q('Em bé ngủ say, vừa hít vào xong và đang thở ra nhẹ. Các cơ đã giúp hít vào giờ làm gì?', 'A baby is fast asleep. It has breathed in and now breathes out gently. What do the breathing-in muscles do now?'),
+      options: [q('Co mạnh hơn nữa', 'Contract even harder'), q('Chỉ cần dãn ra', 'Simply relax'), q('Vẫn co như lúc hít', 'Stay contracted'), q('Phồng lên đẩy khí', 'Swell to push the air')],
+      why: q('Cơ dãn ra thì lồng ngực tự nhỏ lại và khí đi ra. Thở ra nhẹ gần như không tốn sức.', 'When the muscles relax, the chest shrinks back and air leaves. A gentle breath out takes almost no effort.') },
+    { id: 'pinwheel', name: q('Thổi chong chóng', 'Blowing a pinwheel'), from: 3, to: 0, ok: 3,
+      say: q('Con hít đầy hơi rồi thổi thật dài cho chong chóng quay. Trong lúc thổi, lồng ngực thế nào?', 'You fill your lungs, then blow a long breath to spin a pinwheel. What happens to your chest as you blow?'),
+      options: [q('Rộng dần ra', 'It keeps widening'), q('Giữ nguyên cỡ cũ', 'It stays the same'), q('Phồng thêm rồi nổ', 'It swells and pops'), q('Nhỏ dần lại', 'It keeps shrinking')],
+      why: q('Lồng ngực nhỏ lại, ép phổi nhỏ theo. Khí trong phổi bị đẩy ra, thành làn gió làm quay chong chóng.', 'The chest shrinks and squeezes the lungs. The air is pushed out and becomes the wind that spins the pinwheel.') },
+    { id: 'dome', name: q('Cái vòm', 'The dome'), from: 3, to: 0, ok: 0,
+      say: q('Hình vẽ lúc con hít đầy hơi, cơ hoành dẹt và thấp. Khi con thở ra, nó sẽ ra sao?', 'The picture shows a full breath, with the diaphragm flat and low. What will it do as you breathe out?'),
+      options: [q('Nhô cao như cũ', 'Rise back into a dome'), q('Hạ thấp hơn nữa', 'Move even lower'), q('Dẹt và đứng yên', 'Stay flat and still'), q('Gập đôi ở giữa', 'Fold in the middle')],
+      why: q('Cơ hoành dãn ra thì trở về hình vòm và nâng lên. Khoang ngực bớt chỗ ở phía dưới.', 'As it relaxes, the diaphragm goes back to its dome shape and rises. The chest loses room at the bottom.') },
+    { id: 'empty', name: q('Thở ra hết sức', 'As far as you can'), from: 2, to: 0, ok: 2,
+      say: q('Con thở ra hết sức, tới lúc không thở ra thêm được nữa. Trong phổi còn khí không?', 'You breathe out as far as you can, until no more air will come. Is there any air left in your lungs?'),
+      options: [q('Hết sạch, phổi dẹt', 'None, the lungs are flat'), q('Hết, chờ hơi sau', 'None until the next breath'), q('Vẫn còn một phần', 'Yes, some still stays'), q('Nhiều hơn lúc đầu', 'More than at the start')],
+      why: q('Luôn có một phần khí ở lại. Nhờ vậy các phế nang không xẹp hẳn và hơi thở sau dễ hơn.', 'Some air always stays. It keeps the alveoli from collapsing and makes the next breath easier.') }
+  ];
+  var JAR = [
+    { id: 'pull', name: q('Kéo màng', 'Pull the sheet'), from: 0, to: 3, ok: 3,
+      say: q('Con kéo màng cao su ở đáy bình xuống. Hai quả bóng trong bình thế nào?', 'You pull down the rubber sheet at the bottom of the jar. What happens to the two balloons inside?'),
+      options: [q('Xẹp dẹt lại', 'They go flat'), q('Vẫn như cũ', 'They stay the same'), q('Bị kéo dài xuống', 'They stretch downwards'), q('Phồng to lên', 'They swell')],
+      why: q('Trong bình rộng thêm chỗ, khí bên ngoài theo ống tràn vào bóng. Chẳng ai phải thổi.', 'There is more room in the jar, so outside air rushes down the tube into the balloons. Nobody has to blow.') },
+    { id: 'let-go', name: q('Thả màng', 'Let it go'), from: 3, to: 0, ok: 0,
+      say: q('Màng đang bị kéo xuống. Con thả tay cho màng trở về. Khí trong hai quả bóng đi đâu?', 'The sheet is pulled down. You let go and it moves back up. Where does the air in the balloons go?'),
+      options: [q('Theo ống ra ngoài', 'Out through the tube'), q('Ở lại trong bóng', 'It stays in the balloons'), q('Tràn vào trong bình', 'It spills into the jar'), q('Chui qua màng cao su', 'Through the rubber sheet')],
+      why: q('Trong bình hẹp lại, bóng bị ép nhỏ và đẩy khí theo ống ra ngoài, giống lúc con thở ra.', 'The jar has less room, so the balloons are squeezed and push air out of the tube, as when you breathe out.') },
+    { id: 'half', name: q('Kéo một chút', 'Pull a little'), from: 0, to: 1, ok: 2,
+      say: q('Lần này con chỉ kéo màng xuống một chút. So với lần kéo hết cỡ, hai quả bóng thế nào?', 'This time you pull the sheet down only a little. How do the balloons compare with a full pull?'),
+      options: [q('Phồng to hơn', 'They swell more'), q('Phồng to bằng', 'They swell as much'), q('Phồng ít hơn', 'They swell less'), q('Xẹp hẳn đi', 'They collapse')],
+      why: q('Bình rộng thêm ít thì khí vào ít. Con thở nhẹ hay hít sâu cũng khác nhau như vậy.', 'A little more room means a little more air. A light breath and a deep breath differ in the same way.') },
+    { id: 'missing', name: q('Mô hình thiếu gì?', 'What is missing?'), from: 0, to: 3, body: true, ok: 1,
+      say: q('Thành bình cứng, không động đậy. Việc nào của cơ thể thật mà mô hình này không làm được?', 'The wall of the jar is hard and cannot move. Which part of real breathing can this model not show?'),
+      options: [q('Cơ hoành hạ xuống', 'The diaphragm going down'), q('Xương sườn nâng lên', 'The ribs lifting'), q('Khí đi vào ống', 'Air entering the tube'), q('Phổi nở to ra', 'The lungs swelling')],
+      why: q('Màng cao su thay cho cơ hoành, bóng thay cho phổi, còn thành bình thì đứng yên. Hình này là lồng ngực thật.', 'The sheet stands for the diaphragm and the balloons for the lungs, but the wall stays still. This picture is a real chest.') }
+  ];
+  /* dots of ONE gas on each side of the wall of an alveolus; the way it goes is worked out from the numbers */
+  var WAY = { 1: q('Phế nang → máu', 'Alveolus → blood'), '-1': q('Máu → phế nang', 'Blood → alveolus'), 0: q('Không bên nào thêm', 'Neither side gains'), x: q('Đổi thành khí khác', 'Turns into another gas') };
+  var SWAP = [
+    { id: 'o2', name: q('Oxygen', 'Oxygen'), gas: 'O2', air: 8, blood: 3, order: ['1', '0', '-1', 'x'],
+      say: q('Con vừa hít vào. Đếm chấm O₂ ở hai bên thành phế nang. O₂ đi về phía nào nhiều hơn?', 'You have just breathed in. Count the O₂ dots on both sides of the alveolus wall. Which way does more O₂ move?'),
+      why: q('Phế nang có 8 chấm, máu vừa tới chỉ có 3. Khí đi từ nơi nhiều sang nơi ít.', 'The alveolus has 8 dots and the arriving blood only 3. A gas moves from more to less.') },
+    { id: 'co2', name: q('Carbon dioxide', 'Carbon dioxide'), gas: 'CO2', air: 2, blood: 6, order: ['1', 'x', '-1', '0'],
+      say: q('Cũng chỗ ấy, giờ con đếm chấm CO₂. CO₂ đi về phía nào nhiều hơn?', 'Same place, but now count the CO₂ dots. Which way does more CO₂ move?'),
+      why: q('Máu có 6 chấm, phế nang có 2. Vẫn một quy tắc ấy, nên CO₂ đi ngược chiều với O₂.', 'The blood has 6 dots and the alveolus 2. The rule is the same, so CO₂ goes the opposite way to O₂.') },
+    { id: 'equal', name: q('Hai bên bằng nhau', 'Both sides equal'), gas: 'O2', air: 5, blood: 5, order: ['-1', '1', 'x', '0'],
+      say: q('Giả sử hai bên có số chấm O₂ bằng nhau. Lúc ấy thế nào?', 'Suppose both sides hold the same number of O₂ dots. What happens then?'),
+      why: q('Các hạt vẫn qua lại, nhưng số đi và số về ngang nhau. Muốn máu nhận thêm O₂ thì phải có chênh lệch.', 'Particles still cross, but as many come as go. For the blood to gain O₂, there has to be a difference.') },
+    { id: 'thin', name: q('Khí quá ít oxygen', 'Air with too little oxygen'), gas: 'O2', air: 2, blood: 4, order: ['x', '-1', '0', '1'],
+      say: q('Giả sử ai đó hít phải khí gần như không có oxygen. Con đếm chấm O₂. O₂ đi về phía nào nhiều hơn?', 'Suppose someone breathes in gas with almost no oxygen. Count the O₂ dots. Which way does more O₂ move?'),
+      why: q('Lúc này máu mất bớt O₂. Vì thế không ai được chui vào hầm kín, giếng sâu khi chưa đo khí.', 'Now the blood loses O₂. That is why nobody may enter a closed pit or a deep well before the air has been tested.') }
+  ];
+  SWAP.forEach(function (c) { c.way = String(model.diffuse(c.air, c.blood)); c.ok = c.order.indexOf(c.way); c.options = c.order.map(function (k) { return WAY[k]; }); });
+  var BREATH = [
+    { id: 'o2', name: q('Cột oxygen', 'The oxygen bar'), gas: 'O2', ok: 3,
+      say: q('Cột trên là oxygen trong khí hít vào. Cột oxygen của khí thở ra dài cỡ nào?', 'The top bar is the oxygen in inhaled air. How long is the oxygen bar for exhaled air?'),
+      options: [q('Gần như không còn', 'Almost nothing left'), q('Dài hơn cột trên', 'Longer than the top bar'), q('Dài đúng bằng', 'Exactly as long'), q('Ngắn hơn một phần', 'Shorter by a part')],
+      why: q('Mỗi hơi thở, máu chỉ kịp lấy một phần oxygen. Phần còn lại theo hơi thở ra ngoài.', 'In each breath the blood takes only part of the oxygen. The rest goes back out.') },
+    { id: 'co2', name: q('Cột carbon dioxide', 'The carbon dioxide bar'), gas: 'CO2', ok: 1,
+      say: q('Khí hít vào có rất ít carbon dioxide. Cột ấy ở khí thở ra thế nào?', 'Inhaled air has very little carbon dioxide. What about that bar for exhaled air?'),
+      options: [q('Biến mất hẳn', 'Gone completely'), q('Dài hơn nhiều lần', 'Many times longer'), q('Vẫn ngắn như thế', 'Just as short'), q('Dài hơn cả oxygen', 'Longer than oxygen')],
+      why: q('Tế bào thải carbon dioxide vào máu, máu mang tới phổi. Cột này dài ra nhiều nhưng vẫn ngắn hơn cột oxygen.', 'Cells release carbon dioxide into the blood, which brings it to the lungs. The bar grows a lot but is still shorter than the oxygen bar.') },
+    { id: 'n2', name: q('Cột nitrogen', 'The nitrogen bar'), gas: 'N2', ok: 0,
+      say: q('Nitrogen chiếm phần lớn không khí. Khi con thở ra, cột này thế nào?', 'Nitrogen makes up most of the air. What happens to its bar when you breathe out?'),
+      options: [q('Gần như không đổi', 'It hardly changes'), q('Ngắn đi một nửa', 'It is half as long'), q('Không còn nữa', 'It is gone'), q('Dài gấp đôi', 'It is twice as long')],
+      why: q('Cơ thể không dùng nitrogen trong không khí, nên vào bao nhiêu lại ra gần bấy nhiêu.', 'The body does not use the nitrogen in air, so about as much goes out as came in.') },
+    { id: 'glasses', name: q('Kính bị mờ', 'Foggy glasses'), gas: 'H2O', ok: 2,
+      say: q('Sáng lạnh, con đeo khẩu trang và hai mắt kính cứ mờ đi. Hơi thở ra mang theo thứ gì nhiều hơn khí hít vào?', 'On a cold morning you wear a mask and your glasses keep fogging up. What does your breath carry more of than the air you took in?'),
+      options: [q('Bụi mịn', 'Fine dust'), q('Nitrogen', 'Nitrogen'), q('Hơi nước', 'Water vapour'), q('Oxygen', 'Oxygen')],
+      why: q('Khí đi qua đường thở ẩm nên mang theo hơi nước. Gặp mắt kính lạnh, hơi nước đọng thành giọt li ti.', 'Air picks up water in the moist airways. On cold glasses, the vapour turns into tiny drops.') }
+  ];
+
+  /* ---------- pictures of the games ---------- */
+  function back(h) { return '<rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>'; }
+  function what(x, y) { return T(x, y, '?', '?', 40, MUTED); }
+  function moves(a, b) { return b > a ? { air: 'in', muscle: 'contract', labels: true } : { air: 'out', muscle: 'relax', labels: true }; }
+  function drawChest(c, open) { return back(340) + (open ? chest(c.to, moves(c.from, c.to)) : chest(c.from, { labels: true }) + what(372, 50)); }
+  function drawJar(c, open) {
+    if (open && c.body) return drawChest(c, true);
+    return back(340) + (open ? jar(c.to, moves(c.from, c.to)) : jar(c.from, { labels: true }) + what(360, 50));
+  }
+  function drawSwap(c, open) {
+    var a = { alveolus: { O2: 0, CO2: 0 }, blood: { O2: 0, CO2: 0 } };
+    a.alveolus[c.gas] = c.air; a.blood[c.gas] = c.blood;
+    return back(278) + site('lung', { amounts: a, flux: open, gasLabels: false, names: true, blood: [POOR, open && c.gas === 'O2' && c.way === '1' ? RICH : POOR] }) + (open ? '' : what(336, 100));
+  }
+  function drawBreath(c, open) {
+    var K = 3.4, sym = { O2: 'O₂', CO2: 'CO₂', N2: 'N₂' }[c.gas], fill = { O2: O2C, CO2: CO2C, N2: '#64748b' }[c.gas], s = back(210);
+    s += T(16, 40, 'khí hít vào', 'inhaled air', 22, INK, 'start') + T(16, 134, 'khí thở ra', 'exhaled air', 22, INK, 'start') + (sym ? T(376, 40, sym, sym, 24, fill, 'end') : T(384, 40, 'hơi nước', 'water vapour', 22, AIR, 'end'));
+    [['inhaled', 68], ['exhaled', 162]].forEach(function (r) {
+      if (r[0] === 'exhaled' && !open) { s += what(40, 194); return; }
+      if (c.gas === 'H2O') { for (var i = 0; i < (r[0] === 'inhaled' ? 2 : 5); i++) s += '<path class="drop" data-sample="' + r[0] + '" d="M' + (32 + i * 26) + ',' + r[1] + ' q10,13 0,20 q-10,-7 0,-20 z" fill="' + AIR + '"/>'; return; }
+      var v = (c.gas === 'N2' ? { inhaled: 78, exhaled: 78 } : { inhaled: AIR_MIX.inhaled[c.gas], exhaled: AIR_MIX.exhaled[c.gas] })[r[0]];
+      s += '<rect class="bar" data-sample="' + r[0] + '" data-value="' + v + '" x="16" y="' + r[1] + '" width="' + Math.max(2, r1(v * K)) + '" height="26" fill="' + fill + '"/>';
+    });
+    return s;
+  }
+
+  var GAMES = {
+    inhale: { list: INHALE, draw: drawChest, height: 340, tab: q('Hít vào', 'Breathe in'),
+      note: q('Lồng ngực nhìn từ phía trước. Hình lúc đầu là trước khi con hít.', 'The chest from the front. The first picture is before the breath.'),
+      alt: q('Lồng ngực nhìn từ phía trước: phổi, xương sườn, cơ hoành; đoán xong mới thấy chúng thay đổi', 'The chest from the front: lungs, ribs, diaphragm; the change shows only after the guess') },
+    exhale: { list: EXHALE, draw: drawChest, height: 340, tab: q('Thở ra', 'Breathe out'),
+      note: q('Hình lúc đầu là khi con đã hít vào, chưa thở ra.', 'The first picture shows air already breathed in, not yet out.'),
+      alt: q('Lồng ngực đã hít vào; đoán xong mới thấy lúc thở ra', 'A chest after breathing in; the breath out shows only after the guess') },
+    jar: { list: JAR, draw: drawJar, height: 340, tab: q('Bình chuông', 'Bell jar'),
+      note: q('Bình kín, chỉ có một cái ống thông ra ngoài. Hai quả bóng gắn ở đầu ống.', 'The jar is sealed. One tube leads outside, with the two balloons at its ends.'),
+      alt: q('Mô hình bình chuông: hai quả bóng trong bình, đáy là màng cao su; đoán xong mới thấy kết quả', 'Bell-jar model: two balloons in a jar closed by a rubber sheet; the result shows only after the guess') },
+    exchange: { list: SWAP, draw: drawSwap, height: 278, tab: q('Trao đổi khí', 'Gas exchange'),
+      note: q('Chấm xanh là O₂, chấm cam là CO₂; số chấm chỉ để so sánh. Màu tím là màu quy ước cho máu nghèo O₂.', 'Green dots are O₂, orange dots are CO₂; the numbers are only for comparing. Purple is a diagram code for O₂-poor blood.'),
+      alt: q('Phế nang ở trên, mao mạch ở dưới, có các chấm khí ở hai bên; đoán xong mới hiện mũi tên', 'An alveolus above a capillary, with gas dots on both sides; the arrow shows only after the guess') },
+    air: { list: BREATH, draw: drawBreath, height: 210, tab: q('Hai loại khí', 'Two kinds of air'),
+      note: q('Các cột vẽ cùng một thước, từ số liệu đã làm tròn.', 'All bars use the same scale and rounded figures.'),
+      alt: q('Cột của khí hít vào ở trên; đoán xong mới hiện cột của khí thở ra', 'The bar for inhaled air is on top; the bar for exhaled air shows only after the guess') }
+  };
+
   function chestLab(host, ctx) {
-    var S = KL.svg, el = S.el, h = KL.ui.h, bi = KL.ui.bi;
-    var st = { view: 'chest', level: 0, prev: null, last: null, site: 'lung', sample: 'inhaled', seenSite: {}, seenSample: {} };
-    var reported = {};
-    function markDone(id) { if (!reported[id]) { reported[id] = true; ctx.done(id); } }
-    KL.ui.addStyle('b8-breathing', '.br8-lab .wk-seg button{min-height:46px}.br8-pane[hidden]{display:none}.br8-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}' +
-      '.br8-row .wk-btn{min-height:48px;font-size:1rem}.br8-key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.85rem;font-weight:700;margin:.35rem 0 0;justify-content:center}' +
-      '.br8-sw{display:inline-block;width:1.4rem;height:.75rem;border-radius:4px;margin-right:.35rem;vertical-align:middle}' +
-      '.br8-lab .kl-svg{max-width:440px;display:block;margin:0 auto}');
-    var wrap = h('div.br8-lab');
+    var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear, S = KL.svg;
+    KL.ui.addStyle('b8-breathing', '.br8-lab .kl-svg{max-width:440px;display:block;margin:.6rem auto}.br8-lab .wk-seg{flex-wrap:wrap}.br8-lab .wk-seg button{min-height:46px;min-width:48px}.br8-lab .wk-group{margin-top:.6rem}');
+    var wrap = h('div.br8-lab'), redraw = [], mode = 'inhale';
     host.appendChild(wrap);
 
-    function seg(label, role, options, get, set) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': KL.i18n.plain(label) });
-      /* the buttons stay in place (only aria-pressed changes), so the keyboard focus is kept */
-      var bs = options.map(function (o) {
-        return box.appendChild(h('button', { type: 'button', 'aria-pressed': get() === o.value ? 'true' : 'false', 'data-value': o.value,
-          onclick: function () { set(o.value); bs.forEach(function (b, i) { b.setAttribute('aria-pressed', get() === options[i].value ? 'true' : 'false'); }); } }, bi(o.label)));
+    /* Buttons are built once; redraw only changes their state and words, so a keyboard user keeps the focus. */
+    function seg(role, label, values, look, press) {
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v);
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== o.label.vi) { clear(b.el).appendChild(bi(o.label)); b.was = o.label.vi; }
+        });
       });
-      return h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
-    }
-    function btn(role, label, fn) { return h('button.wk-btn', { type: 'button', 'data-role': role, onclick: fn }, bi(label)); }
-    function g(markup) { var n = el('g'); n.innerHTML = markup; return n; }
-
-    wrap.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn phần', en: 'Choose a part' }, 'view', [
-      { value: 'chest', label: { vi: 'Lồng ngực', en: 'Chest' } },
-      { value: 'jar', label: { vi: 'Bình chuông', en: 'Bell jar' } },
-      { value: 'exchange', label: { vi: 'Trao đổi khí', en: 'Gas exchange' } },
-      { value: 'air', label: { vi: 'Khí hít vào, thở ra', en: 'Air in, air out' } }
-    ], function () { return st.view; }, function (v) { if (v !== st.view) { st.level = 0; st.prev = null; } st.view = v; st.last = null; show(); })]));
-
-    /* ---------- chest and bell jar (same diaphragm level) ---------- */
-    var movePane = h('div.br8-pane');
-    var moveSvg = S.create(400, 340, { alt: { vi: 'Lồng ngực nhìn từ phía trước: phổi, xương sườn và cơ hoành', en: 'The chest seen from the front: lungs, ribs and diaphragm' } });
-    var bIn = btn('inhale', { vi: 'Hít vào', en: 'Breathe in' }, function () { step(1); });
-    var bOut = btn('exhale', { vi: 'Thở ra', en: 'Breathe out' }, function () { step(-1); });
-    var moveOut = h('div.wk-readout', { 'data-role': 'readout' });
-    var moveMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-    movePane.appendChild(moveSvg);
-    movePane.appendChild(h('div.br8-row', null, [bIn, bOut]));
-    movePane.appendChild(moveOut); movePane.appendChild(moveMsg);
-
-    function step(d) {
-      var n = st.level + d;
-      if (n < 0 || n >= LEVELS) return;
-      st.prev = st.level; st.level = n;
-      st.last = model.breathe(st.level, st.prev);
-      drawMove();
-      /* a task is done only by the button of its own view: the chest for breathing, the jar for the rubber sheet */
-      if (st.view === 'chest' && d > 0 && st.level === LEVELS - 1) markDone('inhale');
-      if (st.view === 'chest' && d < 0) markDone('exhale');
-      if (st.view === 'jar' && d > 0) markDone('jar');
-    }
-    function drawMove() {
-      var b = st.last || model.breathe(st.level), isJar = st.view === 'jar';
-      var opts = { air: b.air === 'none' ? null : b.air, muscle: b.muscle === 'hold' ? null : b.muscle, labels: true };
-      S.clear(moveSvg); moveSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 340, rx: 16, fill: '#f8fafc' }));
-      moveSvg.appendChild(g(isJar ? jar(st.level, opts) : chest(st.level, opts)));
-      moveSvg.setAttribute('aria-label', KL.i18n.plain(isJar ? { vi: 'Mô hình bình chuông: hai quả bóng trong bình, đáy là màng cao su', en: 'Bell-jar model: two balloons in a jar closed by a rubber sheet' }
-        : { vi: 'Lồng ngực nhìn từ phía trước: phổi, xương sườn và cơ hoành', en: 'The chest seen from the front: lungs, ribs and diaphragm' }));
-      KL.ui.clear(bIn).appendChild(bi(isJar ? { vi: 'Kéo màng cao su xuống', en: 'Pull the rubber sheet down' } : { vi: 'Hít vào', en: 'Breathe in' }));
-      KL.ui.clear(bOut).appendChild(bi(isJar ? { vi: 'Thả màng cao su lên', en: 'Let the rubber sheet go back up' } : { vi: 'Thở ra', en: 'Breathe out' }));
-      bIn.disabled = st.level >= LEVELS - 1; bOut.disabled = st.level <= 0;
-      KL.ui.clear(moveOut);
-      moveOut.appendChild(bi({ vi: (isJar ? 'Thể tích bóng: ' : 'Thể tích phổi: ') + b.volume + ' (đơn vị tương đối)', en: (isJar ? 'Balloon volume: ' : 'Lung volume: ') + b.volume + ' (relative units)' }, 'span', 'wk-value'));
-      moveOut.appendChild(bi(b.air === 'in' ? { vi: 'Không khí: đi vào', en: 'Air: flows in' } : b.air === 'out' ? { vi: 'Không khí: đi ra', en: 'Air: flows out' } : { vi: 'Không khí: đứng yên', en: 'Air: not moving' }, 'span', 'wk-value'));
-      var m;
-      if (isJar) {
-        if (b.air === 'in') m = { vi: 'Khi kéo màng cao su xuống, khoảng trống trong bình rộng ra. Không khí bên ngoài theo ống tràn vào làm hai quả bóng phồng lên. Màng cao su đóng vai cơ hoành, quả bóng đóng vai phổi.', en: 'Pulling the sheet down makes the space in the jar bigger. Outside air rushes down the tube and the balloons swell. The sheet plays the diaphragm; the balloons play the lungs.' };
-        else if (b.air === 'out') m = { vi: 'Khi màng cao su nâng lên, khoảng trống trong bình nhỏ lại. Quả bóng bị ép xẹp bớt, đẩy không khí theo ống đi ra ngoài.', en: 'The sheet goes back up and the space in the jar shrinks. The balloons are squeezed smaller and air leaves through the tube.' };
-        else m = { vi: 'Quả bóng không tự phồng được. Con kéo màng cao su ở đáy bình xuống xem sao.', en: 'The balloons cannot swell by themselves. Pull the rubber sheet at the bottom down and watch.' };
-      } else {
-        if (b.air === 'in') m = { vi: 'Cơ hoành co và hạ xuống, các xương sườn được nâng lên. Lồng ngực rộng ra, phổi nở theo, không khí tràn vào qua khí quản.' + (st.level === LEVELS - 1 ? ' Đây là lúc con hít vào thật sâu.' : ''), en: 'The diaphragm contracts and moves down, and the ribs lift. The chest gets bigger, the lungs follow and air rushes in through the windpipe.' + (st.level === LEVELS - 1 ? ' This is a really deep breath in.' : '') };
-        else if (b.air === 'out') m = { vi: 'Cơ hoành dãn ra và nâng lên, xương sườn hạ xuống. Lồng ngực nhỏ lại, phổi bị ép, không khí đi ra ngoài.', en: 'The diaphragm relaxes and rises, and the ribs drop. The chest gets smaller, the lungs are squeezed and air goes out.' };
-        else m = { vi: 'Con nhìn cơ hoành, xương sườn và mũi tên không khí.', en: 'Watch the diaphragm, the ribs and the air arrows.' };
-      }
-      KL.ui.clear(moveMsg).appendChild(bi(m));
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(label)]), h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label.vi + ' / ' + label.en }, btns.map(function (b) { return b.el; }))]);
     }
 
-    /* ---------- gas exchange ---------- */
-    var exPane = h('div.br8-pane');
-    var exSvg = S.create(400, 270, { alt: { vi: 'Trao đổi khí (màu tím là màu quy ước cho máu nghèo O₂, máu thật màu đỏ sẫm)', en: 'Gas exchange (purple is a diagram code for O₂-poor blood; real blood is dark red)' } });
-    var exKey = h('div.br8-key', null, [
-      h('span', null, [h('span.br8-sw', { style: 'background:' + RICH }), bi({ vi: 'đỏ: máu giàu O₂', en: 'red: O₂-rich blood' }, 'span')]),
-      h('span', null, [h('span.br8-sw', { style: 'background:' + POOR }), bi({ vi: 'tím (màu quy ước): máu nghèo O₂', en: 'purple (diagram code): O₂-poor blood' }, 'span')])]);
-    var exSeg = h('div.wk-seg', { role: 'group', 'data-role': 'site', 'aria-label': KL.i18n.plain({ vi: 'Nơi trao đổi khí', en: 'Place of gas exchange' }) });
-    var exBtns = [
-      h('button', { type: 'button', 'data-role': 'site-lung', 'aria-pressed': 'true', onclick: function () { st.site = 'lung'; drawEx(); } }, bi({ vi: 'Ở phổi (phế nang)', en: 'In the lungs (alveolus)' })),
-      h('button', { type: 'button', 'data-role': 'site-tissue', 'aria-pressed': 'false', onclick: function () { st.site = 'tissue'; drawEx(); } }, bi({ vi: 'Ở tế bào', en: 'In the body cells' }))
-    ];
-    exBtns.forEach(function (b) { exSeg.appendChild(b); });
-    var exOut = h('div.wk-readout', { 'data-role': 'ex-out' });
-    var exMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'ex-msg' });
-    exPane.appendChild(exSvg); exPane.appendChild(exKey); exPane.appendChild(h('div.wk-controls', null, [exSeg])); exPane.appendChild(exOut); exPane.appendChild(exMsg);
-    var NAMES = { alveolus: { vi: 'phế nang', en: 'alveolus' }, blood: { vi: 'máu', en: 'blood' }, cell: { vi: 'tế bào', en: 'cell' } };
-    function drawEx() {
-      var ex = model.exchange(st.site), A = SITES[st.site].amounts;
-      st.seenSite[st.site] = true;
-      S.clear(exSvg); exSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 270, rx: 16, fill: '#f8fafc' }));
-      exSvg.appendChild(g(site(st.site, { labels: true })));
-      exBtns[0].setAttribute('aria-pressed', st.site === 'lung' ? 'true' : 'false');
-      exBtns[1].setAttribute('aria-pressed', st.site === 'tissue' ? 'true' : 'false');
-      KL.ui.clear(exOut);
-      ['O2', 'CO2'].forEach(function (g2) {
-        var f = ex[g2], sym = g2 === 'O2' ? 'O₂' : 'CO₂';
-        exOut.appendChild(bi({ vi: sym + ': ' + NAMES[f.from].vi + ' (' + A[f.from][g2] + ') → ' + NAMES[f.to].vi + ' (' + A[f.to][g2] + ')',
-          en: sym + ': ' + NAMES[f.from].en + ' (' + A[f.from][g2] + ') → ' + NAMES[f.to].en + ' (' + A[f.to][g2] + ')' }, 'span', 'wk-value'));
+    wrap.appendChild(seg('mode', q('Con chơi trò nào?', 'Which game?'), Object.keys(GAMES), function (v) { return { pressed: mode === v, label: GAMES[v].tab }; }, function (v) { mode = v; }));
+
+    Object.keys(GAMES).forEach(function (key) {
+      var g = GAMES[key], st = { at: 0, pick: null, seen: null, note: null }, b = marks(g.list.map(function (c) { return c.id; }));
+      function now() { return g.list[st.at]; }
+      function full(c) { var l = c.options[c.ok]; return q(l.vi + '. ' + c.why.vi, l.en + '. ' + c.why.en); }
+      var WAIT = q('Câu này đang để sau. Con đoán đúng một câu mới đã.', 'This one is waiting. Get a new one right first.');
+      var pic = S.create(400, g.height, { alt: g.alt });
+      pic.setAttribute('data-role', 'picture');
+      var ask = h('div.wk-readout', { 'data-role': 'ask-' + key }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg-' + key });
+      var panel = h('div', { 'data-role': 'panel-' + key }, [
+        seg(key + '-case', q('Chọn một câu', 'Pick a question'), g.list.map(function (_, i) { return i; }), function (i) {
+          var c = g.list[i], m = b.ok[c.id] ? 'ok' : b.lock[c.id] ? 'lock' : '', t = m === 'ok' ? ' ✓' : m ? ' ✗' : '';
+          return { pressed: st.at === i, mark: m, label: q(c.name.vi + t, c.name.en + t) };
+        }, function (i) {
+          st.at = i; st.pick = null; st.note = null; st.seen = null;
+          if (b.ok[now().id]) { st.seen = now().id; st.note = full(now()); }
+          if (b.lock[now().id]) st.note = WAIT;
+        }),
+        ask, pic,
+        seg(key + '-pick', q('Con đoán', 'Your guess'), [0, 1, 2, 3], function (i) { return { pressed: st.pick === i, label: now().options[i] }; }, function (i) {
+          var c = now(), right = i === c.ok, res, f = full(c), tail;
+          if (b.lock[c.id]) { st.note = WAIT; return; }
+          if (b.ok[c.id]) { st.note = q('Câu này con đã đoán đúng. Con chọn câu khác nhé.', 'You already have this one. Pick another.'); return; }
+          res = b.guess(c.id, right); st.pick = i; st.seen = c.id;
+          tail = right ? (res.freed ? q(' Câu sai lúc trước đã mở lại.', ' The one you missed is open again.') : q('', ''))
+            : res.reopened ? q(' Con được thử lại các câu còn lại.', ' You can try the remaining ones again.') : q(' Con đoán đúng một câu mới rồi quay lại câu này.', ' Get a new one right, then come back to this one.');
+          st.note = q((right ? 'Đúng. ' : 'Chưa đúng. ') + f.vi + tail.vi, (right ? 'Right. ' : 'Not yet. ') + f.en + tail.en);
+          if (b.count() >= NEED) ctx.done(key);
+        }),
+        msg, h('p.muted', { 'data-role': 'note-' + key }, [bi(g.note)])]);
+      wrap.appendChild(panel);
+      var was = '';
+      redraw.push(function () {
+        var c = now();
+        panel.hidden = mode !== key;
+        pic.innerHTML = g.draw(c, st.seen === c.id);
+        if (was !== c.id) { clear(ask).appendChild(bi(c.say)); was = c.id; }
+        clear(msg).appendChild(bi(st.note || q('Đoán trước, rồi mới thấy kết quả. Đã đúng ' + b.count() + ' câu.', 'Guess first, then see the result. Right so far: ' + b.count() + '.')));
       });
-      KL.ui.clear(exMsg).appendChild(bi(st.site === 'lung'
-        ? { vi: 'Trong phế nang có nhiều O₂, máu tới phổi có ít O₂, nên O₂ đi từ phế nang vào máu. CO₂ thì ngược lại, đi từ máu ra phế nang. Mỗi khí đi từ nơi nhiều sang nơi ít.', en: 'The alveolus has plenty of O₂ and the blood arriving has little, so O₂ moves from the alveolus into the blood. CO₂ goes the other way, from the blood into the alveolus. Each gas moves from where there is more to where there is less.' }
-        : { vi: 'Máu tới tế bào giàu O₂, còn tế bào đã dùng gần hết O₂, nên O₂ đi từ máu vào tế bào. Tế bào tạo ra nhiều CO₂, nên CO₂ đi từ tế bào vào máu. Số trong ngoặc là số chấm trên hình.', en: 'The blood reaching the cell is rich in O₂ and the cell has used most of its O₂, so O₂ moves from the blood into the cell. The cell makes lots of CO₂, so CO₂ moves from the cell into the blood. The numbers in brackets count the dots.' }));
-      if (st.seenSite.lung && st.seenSite.tissue) markDone('exchange');
-    }
-
-    /* ---------- inhaled and exhaled air ---------- */
-    var airPane = h('div.br8-pane');
-    var airSvg = S.create(400, 250, { alt: { vi: 'So sánh khí hít vào và khí thở ra: cột oxygen, cột carbon dioxide và giọt hơi nước', en: 'Inhaled and exhaled air compared: oxygen bars, carbon dioxide bars and water droplets' } });
-    var airSeg = h('div.wk-seg', { role: 'group', 'data-role': 'sample', 'aria-label': KL.i18n.plain({ vi: 'Mẫu khí', en: 'Air sample' }) });
-    var airBtns = [
-      h('button', { type: 'button', 'data-role': 'sample-inhaled', 'aria-pressed': 'true', onclick: function () { st.sample = 'inhaled'; drawAir(); } }, bi({ vi: 'Khí hít vào', en: 'Inhaled air' })),
-      h('button', { type: 'button', 'data-role': 'sample-exhaled', 'aria-pressed': 'false', onclick: function () { st.sample = 'exhaled'; drawAir(); } }, bi({ vi: 'Khí thở ra', en: 'Exhaled air' }))
-    ];
-    airBtns.forEach(function (b) { airSeg.appendChild(b); });
-    var airOut = h('div.wk-readout', { 'data-role': 'air-out' });
-    var airMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'air-msg' });
-    airPane.appendChild(airSvg); airPane.appendChild(h('div.wk-controls', null, [airSeg])); airPane.appendChild(airOut); airPane.appendChild(airMsg);
-    function drawAir() {
-      st.seenSample[st.sample] = true;
-      S.clear(airSvg); airSvg.appendChild(el('rect', { x: 0, y: 0, width: 400, height: 250, rx: 16, fill: '#f8fafc' }));
-      airSvg.appendChild(g(air({ focus: st.sample })));
-      airBtns[0].setAttribute('aria-pressed', st.sample === 'inhaled' ? 'true' : 'false');
-      airBtns[1].setAttribute('aria-pressed', st.sample === 'exhaled' ? 'true' : 'false');
-      KL.ui.clear(airOut);
-      airOut.appendChild(bi({ vi: 'Cột dài hơn là nhiều hơn (chỉ để so sánh, không phải số đo)', en: 'A longer bar means more (for comparing only, not a measurement)' }, 'span', 'wk-value'));
-      KL.ui.clear(airMsg).appendChild(bi(st.sample === 'inhaled'
-        ? { vi: 'Khí hít vào có nhiều O₂, rất ít CO₂. Khí nitrogen chiếm phần lớn không khí và gần như không thay đổi khi thở, nên hình không vẽ.', en: 'Inhaled air has plenty of O₂ and very little CO₂. Nitrogen makes up most of the air and hardly changes when we breathe, so it is not drawn.' }
-        : { vi: 'Khí thở ra có ít O₂ hơn nhưng vẫn còn khá nhiều, vì phổi chỉ lấy một phần. CO₂ và hơi nước thì nhiều hơn hẳn khí hít vào.', en: 'Exhaled air has less O₂, but still quite a lot, because the lungs take only part of it. It has much more CO₂ and water vapour than inhaled air.' }));
-      if (st.seenSample.inhaled && st.seenSample.exhaled) markDone('air');
-    }
-
-    wrap.appendChild(movePane); wrap.appendChild(exPane); wrap.appendChild(airPane);
-    function show() {
-      movePane.hidden = st.view !== 'chest' && st.view !== 'jar';
-      exPane.hidden = st.view !== 'exchange';
-      airPane.hidden = st.view !== 'air';
-      if (st.view === 'exchange') drawEx(); else if (st.view === 'air') drawAir(); else drawMove();
-    }
-    show();
+    });
+    function render() { redraw.forEach(function (f) { f(); }); }
+    render();
     return { destroy: function () {} };
   }
+  model.marks = marks; model.NEED = NEED;
+  model.GAMES = { inhale: INHALE, exhale: EXHALE, jar: JAR, exchange: SWAP, air: BREATH };
   chestLab.model = model;
 
   KL.registerWidget('b8-breathing/chest-lab', chestLab);
