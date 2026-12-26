@@ -129,9 +129,9 @@ async function takeExam(page, viewport, examId, opts) {
         if (m === 3) {
           await page.waitForSelector('[data-mock-final="mid"][data-mock-status="new"]');
           console.log(viewport + ' toan8-ghk2: ' + await takeExam(page, viewport, 'toan8-ghk2', { shots }) + ' questions answered, score shown');
+          await page.goto(page.url().replace(/#.*$/, '') + '#/subject/toan8');
         }
       }
-      await page.goto(page.url().replace(/#.*$/, '') + '#/subject/toan8');
       await page.waitForSelector('[data-mock-final="1"][data-mock-status="new"]');
       const n = await takeExam(page, viewport, 'toan8-hk2', { shots });
       console.log(viewport + ' toan8-hk2: ' + n + ' questions answered, score shown');
