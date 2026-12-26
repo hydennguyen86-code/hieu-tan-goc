@@ -6,9 +6,9 @@
  *  4. Tháng 2–5 vẫn khóa vào 15/1; bố mẹ bật "Mở sớm" thì các đề mở, bé làm hết đề tháng 2, 3, 4, 5 của cả hai môn và thấy điểm;
  *     câu có bài học liên quan hiện link "Xem lại bài", bấm vào thì mở đúng bài.
  *  5. Đề "Ôn cuối năm" (toan3-hk2, toan7-hk2): hàng riêng sau Tháng 5, khóa đến 1/5/2027; khi đã mở sớm thì bé làm hết đề và thấy điểm.
- *  6. Lớp 8: từng đề toan8-t1 … toan8-t5 mở đúng tháng, tháng sau vẫn khóa; bé làm hết năm đề và đề cuối năm.
+ *  6. Toán 8, Toán 9, Toán 6: từng đề tháng <môn>-t1 … <môn>-t5 mở đúng tháng, tháng sau vẫn khóa; bé làm hết năm đề và đề cuối năm.
  *  7. KHTN 8: trang Ôn thi KHTN có năm đề tháng khtn8-t1 … t5, đề giữa kỳ và cuối năm; bé làm hết bảy đề đúng tháng.
- *  8. Toán 9, Toán 6, KHTN 6 và KHTN 9 (<môn>-ghk2, <môn>-hk2): trang môn chỉ có hai đề ôn, không có hàng tháng trống.
+ *  8. KHTN 6 và KHTN 9 (<môn>-ghk2, <môn>-hk2): trang môn chỉ có hai đề ôn, không có hàng tháng trống.
  *  Desktop 1280×800 và điện thoại 390×844: không lỗi console, không cuộn ngang.
  *   PLAYWRIGHT_PATH=<dir>/node_modules/playwright-core CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/e2e/mock-exams.js
  * Ảnh chụp: $SHOTS (mặc định docs/screenshots, không đưa vào git).
@@ -111,33 +111,34 @@ async function takeExam(page, viewport, examId, opts) {
 (async () => {
   for (const viewport of process.env.VIEWPORT ? [process.env.VIEWPORT] : ['desktop', 'phone']) {   // VIEWPORT=desktop|phone runs one half, so the two can run side by side
     const shots = true;
-    {   // Toán 8: five monthly rows and the end-of-year row; each opens in its own month and can be taken
+    for (const grade of [8, 9, 6]) {   // Toán 8, Toán 9, Toán 6: five monthly rows and the end-of-year row; each opens in its own month and can be taken
+      const course = 'toan' + grade;
       const { browser, page, errors } = await L.open({ viewport });
-      await newLearner(page, 'Be Thu Lop 8', 8);
-      await page.goto(page.url().replace(/#.*$/, '') + '#/subject/toan8');
+      await newLearner(page, 'Be Thu Lop ' + grade, grade);
+      await page.goto(page.url().replace(/#.*$/, '') + '#/subject/' + course);
       await page.waitForSelector('[data-view="mock-list"]');
-      check(await page.locator('[data-mock-month][data-mock-status="locked"]').count() === 5 && await page.locator('[data-mock-final="1"][data-mock-status="locked"]').count() === 1, 'toan8: five locked months and the locked end-of-year row');
-      check(/Mở từ ngày 1\/3\/2027/.test(await page.locator('[data-mock-final="mid"][data-mock-status="locked"]').innerText()), 'toan8: the mid-semester row opens on 1/3/2027');
-      check(await page.locator('.mock-row-planned').count() === 0, 'toan8: every month has its test written');
-      await page.locator('[data-view="mock-list"]').screenshot({ path: shotPath('mock-subject-locked-8-' + viewport) });
+      check(await page.locator('[data-mock-month][data-mock-status="locked"]').count() === 5 && await page.locator('[data-mock-final="1"][data-mock-status="locked"]').count() === 1, course + ': five locked months and the locked end-of-year row');
+      check(/Mở từ ngày 1\/3\/2027/.test(await page.locator('[data-mock-final="mid"][data-mock-status="locked"]').innerText()), course + ': the mid-semester row opens on 1/3/2027');
+      check(await page.locator('.mock-row-planned').count() === 0, course + ': every month has its test written');
+      await page.locator('[data-view="mock-list"]').screenshot({ path: shotPath('mock-subject-locked-' + course + '-' + viewport) });
       for (const m of [1, 2, 3, 4, 5]) {
         await travel(page, new Date(2027, m - 1, 1, 8).getTime());
         await page.waitForSelector('[data-mock-month="' + m + '"][data-mock-status="new"]');
-        if (m < 5) check(await page.locator('[data-mock-month="' + (m + 1) + '"][data-mock-status="locked"]').count() === 1, 'toan8: month ' + (m + 1) + ' is still locked');
-        const n = await takeExam(page, viewport, 'toan8-t' + m, { shots: m === 3 || m === 5 });
-        console.log(viewport + ' toan8-t' + m + ': ' + n + ' questions answered, score shown');
-        await page.goto(page.url().replace(/#.*$/, '') + '#/subject/toan8');
+        if (m < 5) check(await page.locator('[data-mock-month="' + (m + 1) + '"][data-mock-status="locked"]').count() === 1, course + ': month ' + (m + 1) + ' is still locked');
+        const n = await takeExam(page, viewport, course + '-t' + m, { shots: m === 3 || m === 5 });
+        console.log(viewport + ' ' + course + '-t' + m + ': ' + n + ' questions answered, score shown');
+        await page.goto(page.url().replace(/#.*$/, '') + '#/subject/' + course);
         await page.waitForSelector('[data-mock-month="' + m + '"][data-mock-status="done"] [data-mock-best]');
         if (m === 3) {
           await page.waitForSelector('[data-mock-final="mid"][data-mock-status="new"]');
-          console.log(viewport + ' toan8-ghk2: ' + await takeExam(page, viewport, 'toan8-ghk2', { shots }) + ' questions answered, score shown');
-          await page.goto(page.url().replace(/#.*$/, '') + '#/subject/toan8');
+          console.log(viewport + ' ' + course + '-ghk2: ' + await takeExam(page, viewport, course + '-ghk2', { shots }) + ' questions answered, score shown');
+          await page.goto(page.url().replace(/#.*$/, '') + '#/subject/' + course);
         }
       }
       await page.waitForSelector('[data-mock-final="1"][data-mock-status="new"]');
-      const n = await takeExam(page, viewport, 'toan8-hk2', { shots });
-      console.log(viewport + ' toan8-hk2: ' + n + ' questions answered, score shown');
-      check(!errors.length, 'toan8 console errors: ' + errors.join(' | '));
+      const n = await takeExam(page, viewport, course + '-hk2', { shots });
+      console.log(viewport + ' ' + course + '-hk2: ' + n + ' questions answered, score shown');
+      check(!errors.length, course + ' console errors: ' + errors.join(' | '));
       await browser.close();
     }
     {   // KHTN 8: the exam page "Ôn thi KHTN" has the semester-1 review, five monthly rows and two review rows; each opens in its own month
@@ -170,7 +171,7 @@ async function takeExam(page, viewport, examId, opts) {
       check(!errors.length, 'khtn8 console errors: ' + errors.join(' | '));
       await browser.close();
     }
-    for (const [subject, grade] of [['toan', 9], ['toan', 6], ['khtn', 6], ['khtn', 9]]) {   // Toán 9, Toán 6, KHTN 6 and KHTN 9: no monthly tests, so only the two review rows show; each opens in its own month
+    for (const [subject, grade] of [['khtn', 6], ['khtn', 9]]) {   // KHTN 6 and KHTN 9: no monthly tests, so only the two review rows show; each opens in its own month
       const course = subject + grade;
       const { browser, page, errors } = await L.open({ viewport });
       await newLearner(page, 'Be Thu Lop ' + grade, grade);

@@ -188,6 +188,19 @@
     'exam:toan8-t5': T({ 'm8-pm-area': 'q02 q03 q04 q05 q06', 'm8-pm-volume': 'q01 q07 q08 q09 q10 q11', 'm8-fa-equal': 'q12', 'm8-fo-addsub': 'q13', 'm8-le-solve': 'q14', 'm8-wp-solve': 'q15',
       'm8-lf-graph': 'q16', 'm8-pr-classic': 'q17', 'm8-pr-experiment': 'q18', 'm8-sm-cases': 'q19', 'm8-sm-ratio': 'q20', 'm8-py-apply': 'q21', 'm8-sr-figures': 'q22' }),
     /* Ôn giữa học kỳ 2 Toán 8 (exams/toan8-ghk2.js). */
+    /* Đề tháng Toán 6 và Toán 9 (exams/toan6-t1.js … toan9-t5.js). */
+    'exam:toan6-t1': T({ 'm6-fr-cmp': 'q01 q02 q04 q07 q08', 'm6-fr-mixed': 'q03 q05 q06 q09', 'm6-fr-apply': 'q10 q11 q12', 'm6-fo-calc': 'q13 q14 q15 q16 q17 q18', 'm6-fo-problems': 'q19 q20 q21 q22' }),
+    'exam:toan6-t2': T({ 'm6-de-calc': 'q01 q02 q03 q04 q05', 'm6-de-round': 'q06 q07 q08 q09', 'm6-pc-def': 'q10 q11 q12 q13', 'm6-pc-calc': 'q14 q15 q16 q17', 'm6-pc-apply': 'q18 q19 q20 q21 q22' }),
+    'exam:toan6-t3': T({ 'm6-li-objects': 'q01 q02 q03 q04 q05 q06 q07 q08 q09 q10 q11', 'm6-li-segments': 'q12 q13 q14 q15 q16 q17 q18 q19 q20 q21 q22' }),
+    'exam:toan6-t4': T({ 'm6-an-kinds': 'q01 q02 q03 q04 q05 q06', 'm6-an-measure': 'q07 q08 q09 q10 q11', 'm6-da-collect': 'q12 q13 q14 q15 q16', 'm6-da-charts': 'q17 q18 q19 q20 q21 q22' }),
+    'exam:toan6-t5': T({ 'm6-ch-outcomes': 'q01 q02 q03 q04 q05 q06 q07', 'm6-ch-experimental': 'q08 q09 q10 q11 q12 q13 q14 q15', 'm6-fr-cmp': 'q16', 'm6-fo-problems': 'q17', 'm6-de-calc': 'q18', 'm6-pc-calc': 'q19',
+      'm6-li-segments': 'q20', 'm6-an-measure': 'q21', 'm6-da-charts': 'q22' }),
+    'exam:toan9-t1': T({ 'm9-pb-values': 'q01 q02 q03 q04 q05', 'm9-pb-graph': 'q06 q07 q08 q09 q10 q11', 'm9-qd-disc': 'q12 q13 q14 q15 q16 q17', 'm9-qd-apply': 'q18 q19 q20 q21 q22' }),
+    'exam:toan9-t2': T({ 'm9-vt-sumprod': 'q01 q02 q03 q04', 'm9-vt-twonums': 'q05 q06 q07', 'm9-qp-setup': 'q08 q09 q10 q11', 'm9-qp-solve': 'q12 q13 q14', 'm9-fq-relative': 'q15 q16 q17 q18', 'm9-fq-grouped': 'q19 q20 q21 q22' }),
+    'exam:toan9-t3': T({ 'm9-ss-space': 'q01 q02 q03 q04 q05', 'm9-ss-prob': 'q06 q07 q08 q09 q10 q11', 'm9-ia-def': 'q12 q13 q14 q15 q16', 'm9-ia-apply': 'q17 q18 q19 q20 q21 q22' }),
+    'exam:toan9-t4': T({ 'm9-cic-circum': 'q01 q02 q03 q04', 'm9-cic-in': 'q05 q06 q07 q08', 'm9-cq-angles': 'q10 q11 q12 q14', 'm9-cq-shapes': 'q09 q13 q15', 'm9-rp-angles': 'q16 q17 q18 q19', 'm9-rp-rotate': 'q20 q21 q22' }),
+    'exam:toan9-t5': T({ 'm9-cc-cylinder': 'q01 q02 q03 q04', 'm9-cc-cone': 'q05 q06 q07 q08', 'm9-sp-formulas': 'q09 q10 q11 q12', 'm9-sp-apply': 'q13 q14 q15', 'm9-pb-graph': 'q16', 'm9-vt-sumprod': 'q17',
+      'm9-qp-solve': 'q18', 'm9-fq-relative': 'q19', 'm9-ss-prob': 'q20', 'm9-cq-angles': 'q21', 'm9-rp-angles': 'q22' }),
     /* KHTN 9: giữa học kỳ 2 (exams/khtn9-ghk2.js) và cuối năm (exams/khtn9-hk2.js). */
     'exam:khtn9-ghk2': T({ 'p9-es-fossil': 'q01 q02', 'p9-es-renew': 'q03', 'c9-oa-organic': 'q04', 'c9-oa-alkanes': 'q05', 'c9-al-structure': 'q06', 'c9-al-reactions': 'q07', 'c9-fu-sources': 'q08', 'c9-fu-use': 'q09',
       'c9-et-props': 'q10', 'c9-et-uses': 'q11', 'c9-aa-props': 'q12', 'c9-aa-uses': 'q13', 'c9-ls-lipid': 'q14', 'c9-ls-sugars': 'q15', 'c9-sp-starch': 'q16', 'c9-sp-protein': 'q17', 'c9-po-what': 'q18', 'c9-po-use': 'q19',

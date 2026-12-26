@@ -31,7 +31,8 @@
     'toan3-t3', 'tnxh3-t3', 'toan7-t3', 'khtn7-t3', 'toan3-t4', 'tnxh3-t4', 'toan7-t4', 'khtn7-t4',
     'toan3-t5', 'tnxh3-t5', 'toan7-t5', 'khtn7-t5', 'toan3-hk2', 'toan7-hk2', 'khtn7-hk2', 'tnxh3-hk2', 'toan3-ghk2', 'tnxh3-ghk2', 'toan7-ghk2', 'khtn7-ghk2', 'toan8-hk2',
     'toan8-t1', 'toan8-t2', 'toan8-t3', 'toan8-t4', 'toan8-t5', 'toan8-ghk2', 'khtn8-ghk2', 'khtn8-hk2',
-    'khtn8-t1', 'khtn8-t2', 'khtn8-t3', 'khtn8-t4', 'khtn8-t5', 'toan9-ghk2', 'toan9-hk2', 'toan6-ghk2', 'toan6-hk2', 'khtn6-ghk2', 'khtn6-hk2', 'khtn9-ghk2', 'khtn9-hk2'];
+    'khtn8-t1', 'khtn8-t2', 'khtn8-t3', 'khtn8-t4', 'khtn8-t5', 'toan9-ghk2', 'toan9-hk2', 'toan6-ghk2', 'toan6-hk2', 'khtn6-ghk2', 'khtn6-hk2', 'khtn9-ghk2', 'khtn9-hk2',
+    'toan6-t1', 'toan6-t2', 'toan6-t3', 'toan6-t4', 'toan6-t5', 'toan9-t1', 'toan9-t2', 'toan9-t3', 'toan9-t4', 'toan9-t5'];
 
   /* Lịch chia chương theo tháng: theo thứ tự SGK Kết nối tri thức, gần đều số bài mỗi tháng (tháng 1 nhẹ hơn vì học kỳ 2
    * thường bắt đầu giữa tháng 1). Trường dạy nhanh hoặc chậm hơn thì sửa ở đây và ở docs/THI-THU-HK2.md. */
@@ -77,6 +78,20 @@
       B('Chương VII · Khái quát cơ thể, vận động, tiêu hoá, tuần hoàn, hô hấp (Bài 30–34)', 'Chapter VII · Body overview, movement, digestion, circulation, breathing (30–34)'),
       B('Chương VII · Bài tiết, môi trường trong, thần kinh, hormone, da, sinh sản (Bài 35–40)', 'Chapter VII · Excretion, internal environment, nerves, hormones, skin, reproduction (35–40)'),
       B('Chương VIII · Sinh vật và môi trường (Bài 41–47) và ôn cả học kỳ', 'Chapter VIII · Living things and the environment (41–47), and term review')
+    ],
+    toan6: [
+      B('Chương VI · Phân số (Bài 23–27)', 'Chapter VI · Fractions (Lessons 23–27)'),
+      B('Chương VII · Số thập phân (Bài 28–31)', 'Chapter VII · Decimals (Lessons 28–31)'),
+      B('Chương VIII · Điểm, đường thẳng, tia, đoạn thẳng, trung điểm (Bài 32–35)', 'Chapter VIII · Points, lines, rays, segments, midpoints (Lessons 32–35)'),
+      B('Chương VIII · Góc, số đo góc (Bài 36–37); Chương IX · Dữ liệu và biểu đồ (Bài 38–41)', 'Chapter VIII · Angles and their measure (Lessons 36–37); Chapter IX · Data and charts (Lessons 38–41)'),
+      B('Chương IX · Kết quả có thể, sự kiện, xác suất thực nghiệm (Bài 42–43) và ôn học kỳ 2 (Chương VI–IX)', 'Chapter IX · Outcomes, events, experimental probability (Lessons 42–43), and a review of semester 2 (Chapters VI–IX)')
+    ],
+    toan9: [
+      B('Chương VI · Hàm số y = ax² và phương trình bậc hai một ẩn (Bài 18–19)', 'Chapter VI · The function y = ax² and quadratic equations (Lessons 18–19)'),
+      B('Chương VI · Định lí Viète, giải bài toán bằng cách lập phương trình (Bài 20–21); Chương VII · Tần số và tần số tương đối (Bài 22–24)', 'Chapter VI · Vieta’s formulas, word problems with quadratic equations (Lessons 20–21); Chapter VII · Frequency and relative frequency (22–24)'),
+      B('Chương VIII · Xác suất của biến cố trong một số mô hình xác suất đơn giản (Bài 25–26); Chương IX · Góc nội tiếp (Bài 27)', 'Chapter VIII · Probability in simple models (Lessons 25–26); Chapter IX · Inscribed angles (Lesson 27)'),
+      B('Chương IX · Đường tròn ngoại tiếp và đường tròn nội tiếp, tứ giác nội tiếp, đa giác đều (Bài 28–30)', 'Chapter IX · Circumcircles and incircles, cyclic quadrilaterals, regular polygons (Lessons 28–30)'),
+      B('Chương X · Hình trụ, hình nón, hình cầu (Bài 31–32) và ôn học kỳ 2 (Chương VI–IX)', 'Chapter X · Cylinders, cones and spheres (Lessons 31–32), and a review of semester 2 (Chapters VI–IX)')
     ]
   };
 

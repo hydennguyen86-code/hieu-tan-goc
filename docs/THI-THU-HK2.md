@@ -1,8 +1,8 @@
 # Thi thử học kỳ 2 (tháng 1 đến tháng 5/2027)
 
-Mỗi tháng một đề có tính giờ cho 6 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 7, Khoa học tự nhiên 7, Toán 8, Khoa học tự nhiên 8. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
+Mỗi tháng một đề có tính giờ cho 8 môn: Toán 3, Tự nhiên và Xã hội 3, Toán 6, Toán 7, Khoa học tự nhiên 7, Toán 8, Khoa học tự nhiên 8, Toán 9. Đề nằm trên trang môn học, mục **Thi thử học kỳ 2**. Đề của tháng chưa tới thì bị khóa và hiện ngày mở.
 
-Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 6 môn. Cả 6 môn có thêm đề **Ôn cuối năm** (xem mục dưới).
+Đã có **đề của cả 5 tháng** (tháng 1 đến tháng 5) cho cả 8 môn. Cả 8 môn có thêm đề **Ôn cuối năm** (xem mục dưới).
 
 ## Lịch chia chương theo tháng
 
@@ -35,6 +35,26 @@ Lịch KHTN 8 (Bài 20–47, đề `khtn8-t1` … `khtn8-t5`, mỗi đề 45 ph�
 | 3 | Chương VII · Khái quát cơ thể, vận động, tiêu hoá, tuần hoàn, hô hấp (Bài 30–34) | 10 |
 | 4 | Chương VII · Bài tiết, môi trường trong, thần kinh, hormone, da, sinh sản (Bài 35–40) | 11 |
 | 5 | Chương VIII · Sinh vật và môi trường (Bài 41–47), 15 câu; ôn điện, nhiệt, cơ thể người, 7 câu | 9 |
+
+Lịch Toán 6 (tập hai, Bài 23–43, đề `toan6-t1` … `toan6-t5`, mỗi đề 45 phút, 22 câu trắc nghiệm + 2 bài tự luận):
+
+| Tháng | Toán 6 |
+|---|---|
+| 1 | Chương VI · Phân số (Bài 23–27) |
+| 2 | Chương VII · Số thập phân (Bài 28–31) |
+| 3 | Chương VIII · Điểm, đường thẳng, tia, đoạn thẳng, trung điểm (Bài 32–35) |
+| 4 | Chương VIII · Góc, số đo góc (Bài 36–37); Chương IX · Dữ liệu và biểu đồ (Bài 38–41) |
+| 5 | Chương IX · Kết quả có thể, sự kiện, xác suất thực nghiệm (Bài 42–43) và ôn học kỳ 2 (Chương VI–IX) |
+
+Lịch Toán 9 (tập hai, Bài 18–32, đề `toan9-t1` … `toan9-t5`, mỗi đề 45 phút, 22 câu trắc nghiệm + 2 bài tự luận):
+
+| Tháng | Toán 9 |
+|---|---|
+| 1 | Chương VI · Hàm số y = ax² và phương trình bậc hai một ẩn (Bài 18–19) |
+| 2 | Chương VI · Định lí Viète, giải bài toán bằng cách lập phương trình (Bài 20–21); Chương VII · Tần số và tần số tương đối (Bài 22–24) |
+| 3 | Chương VIII · Xác suất của biến cố trong một số mô hình xác suất đơn giản (Bài 25–26); Chương IX · Góc nội tiếp (Bài 27) |
+| 4 | Chương IX · Đường tròn ngoại tiếp và đường tròn nội tiếp, tứ giác nội tiếp, đa giác đều (Bài 28–30) |
+| 5 | Chương X · Hình trụ, hình nón, hình cầu (Bài 31–32) và ôn học kỳ 2 (Chương VI–IX) |
 
 **Bố mẹ chỉnh lịch theo trường thế nào?** Lịch nằm ở hai chỗ, sửa cả hai cho khớp:
 1. Bảng trên (để đọc).
@@ -110,9 +130,9 @@ Năm đề ôn cả học kỳ 2, giống đề kiểm tra cuối năm. Trên tr
 
 Toán 8 còn có đề **Ôn giữa học kỳ 2** (`toan8-ghk2`, mở 1/3/2027, 60 phút): 20 câu trắc nghiệm Chương VI–VII (Bài 21–29) và 3 bài tự luận (rút gọn biểu thức; quãng đường đến trường; đồ thị đun nước), 8 hình.
 
-Toán 6 có hai đề ôn, chưa có đề tháng: **Ôn giữa học kỳ 2** (`toan6-ghk2`, mở 1/3/2027, 60 phút, Chương VI–VII, 24 câu trắc nghiệm, 3 bài tự luận, 9 hình) và **Ôn cuối năm** (`toan6-hk2`, mở 1/5/2027, 60 phút, Chương VI–IX, 24 câu trắc nghiệm, 3 bài tự luận, 16 hình).
+Toán 6 có đủ năm đề tháng và hai đề ôn: **Ôn giữa học kỳ 2** (`toan6-ghk2`, mở 1/3/2027, 60 phút, Chương VI–VII, 24 câu trắc nghiệm, 3 bài tự luận, 9 hình) và **Ôn cuối năm** (`toan6-hk2`, mở 1/5/2027, 60 phút, Chương VI–IX, 24 câu trắc nghiệm, 3 bài tự luận, 16 hình).
 
-Toán 9 có hai đề ôn, chưa có đề tháng: **Ôn giữa học kỳ 2** (`toan9-ghk2`, mở 1/3/2027, 60 phút, Chương VI–VIII, 20 câu trắc nghiệm, 3 bài tự luận, 12 hình) và **Ôn cuối năm** (`toan9-hk2`, mở 1/5/2027, 60 phút, Chương VI–X, 24 câu trắc nghiệm, mỗi kĩ năng một câu, 3 bài tự luận, 14 hình).
+Toán 9 có đủ năm đề tháng và hai đề ôn: **Ôn giữa học kỳ 2** (`toan9-ghk2`, mở 1/3/2027, 60 phút, Chương VI–VIII, 20 câu trắc nghiệm, 3 bài tự luận, 12 hình) và **Ôn cuối năm** (`toan9-hk2`, mở 1/5/2027, 60 phút, Chương VI–X, 24 câu trắc nghiệm, mỗi kĩ năng một câu, 3 bài tự luận, 14 hình).
 
 KHTN 9 có hai đề ôn, chưa có đề tháng, nằm ở trang **Ôn thi KHTN** của lớp 9 (môn `khtn9`, `examOnly`). Đề ôn học kỳ 1 của app đã phủ Chương I–IV, VI và phần Mendel của Chương XI, nên hai đề này là phần còn lại:
 
