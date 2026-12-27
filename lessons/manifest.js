@@ -2170,6 +2170,10 @@ KL.defineManifest({
     { id: 'b12-biosphere', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Ai bón phân cho rừng Amazon?', en: 'Who feeds the Amazon?' },
       ref: { vi: 'Sinh học 12 · Bài 31', en: 'Biology 12 · Lesson 31' },
-      prerequisites: ['b12-ecosystem', 'b12-ecofactors'], related: ['b8-biosphere'] }
+      prerequisites: ['b12-ecosystem', 'b12-ecofactors'], related: ['b8-biosphere'] },
+    { id: 'b12-conservation', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Khu rừng sống lại từ bùn', en: 'The forest that came back from mud' },
+      ref: { vi: 'Sinh học 12 · Bài 33', en: 'Biology 12 · Lesson 33' },
+      prerequisites: ['b12-succession', 'b12-popecology'], related: ['b8-ecosystem'] }
   ]
 });
