@@ -1545,7 +1545,9 @@
     S('p10-ef-why', 'p10-neptune', 'nhận ra lí thuyết, thực nghiệm và mô hình', 'telling theory, experiment and model apart', 'p10ef-c1 p10ef-p1 p10ef-p2 p10ef-p3 p10ef-a1'),
     S('p10-ef-act', 'p10-neptune', 'đoán một lời đoán đứng vững hay phải xem lại', 'judging whether a prediction holds', 'p10ef-c2 p10ef-p4 p10ef-p5 p10ef-p6 p10ef-a2 p10ef-a3'),
     S('p10-lf-why', 'p10-lift', 'đoán lực nâng tăng hay giảm', 'predicting whether lift grows or shrinks', 'p10lf-c1 p10lf-p1 p10lf-p2 p10lf-p3 p10lf-a1'),
-    S('p10-lf-act', 'p10-lift', 'biết không khí đẩy vật theo hướng nào', 'knowing which way air pushes a thing', 'p10lf-c2 p10lf-p4 p10lf-p5 p10lf-p6 p10lf-a2 p10lf-a3')
+    S('p10-lf-act', 'p10-lift', 'biết không khí đẩy vật theo hướng nào', 'knowing which way air pushes a thing', 'p10lf-c2 p10lf-p4 p10lf-p5 p10lf-p6 p10lf-a2 p10lf-a3'),
+    S('p10-cr-why', 'p10-coriolis', 'đoán bão xoáy chiều nào', 'predicting which way a storm spins', 'p10cr-c1 p10cr-p1 p10cr-p2 p10cr-p3 p10cr-a1'),
+    S('p10-cr-act', 'p10-coriolis', 'đoán vật đi xa lệch về đâu', 'predicting which way a far traveller drifts', 'p10cr-c2 p10cr-p4 p10cr-p5 p10cr-p6 p10cr-a2 p10cr-a3')
   ];
 
   var hh10 = [
@@ -1588,7 +1590,9 @@
     S('c10-he-why', 'c10-argon', 'đoán nguyên tử cho, nhận hay đứng yên', 'telling if an atom gives, takes or stays put', 'c10he-c1 c10he-p1 c10he-p2 c10he-p3 c10he-a1'),
     S('c10-he-act', 'c10-argon', 'chọn khí hiếm hợp với việc', 'picking a noble gas for a job', 'c10he-c2 c10he-p4 c10he-p5 c10he-p6 c10he-a2 c10he-a3'),
     S('c10-gl-why', 'c10-glow', 'biết ánh sáng do phản ứng, do nóng hay do được rọi', 'telling reaction light, hot light and borrowed light apart', 'c10gl-c1 c10gl-p1 c10gl-p2 c10gl-p3 c10gl-a1'),
-    S('c10-gl-act', 'c10-glow', 'đoán hỗn hợp nào phát sáng', 'predicting which mixture glows', 'c10gl-c2 c10gl-p4 c10gl-p5 c10gl-p6 c10gl-a2 c10gl-a3')
+    S('c10-gl-act', 'c10-glow', 'đoán hỗn hợp nào phát sáng', 'predicting which mixture glows', 'c10gl-c2 c10gl-p4 c10gl-p5 c10gl-p6 c10gl-a2 c10gl-a3'),
+    S('c10-fw-why', 'c10-fireworks', 'phân biệt các nguồn sáng', 'telling light sources apart', 'c10fw-c1 c10fw-p1 c10fw-p2 c10fw-p3 c10fw-a1'),
+    S('c10-fw-act', 'c10-fireworks', 'đoán màu từ khoảng rơi của electron', 'predicting colour from an electron’s fall', 'c10fw-c2 c10fw-p4 c10fw-p5 c10fw-p6 c10fw-a2 c10fw-a3')
   ];
 
   var sinh10 = [
@@ -1809,7 +1813,9 @@
     S('b11-hb-why', 'b11-aed', 'nhìn đường điện tim, biết tim có bơm không', 'telling from a trace whether a heart pumps', 'b11hb-c1 b11hb-p1 b11hb-p2 b11hb-p3 b11hb-a1'),
     S('b11-hb-act', 'b11-aed', 'biết lúc nào ép tim, lúc nào lùi ra', 'knowing when to press and when to stand clear', 'b11hb-c2 b11hb-p4 b11hb-p5 b11hb-p6 b11hb-a2 b11hb-a3'),
     S('b11-tz-why', 'b11-carsick', 'biết bộ phận nào cảm nhận quay, nghiêng', 'knowing which part senses turning or tilting', 'b11tz-c1 b11tz-p1 b11tz-p2 b11tz-p3 b11tz-a1'),
-    S('b11-tz-act', 'b11-carsick', 'đoán mắt và tai khớp hay trái nhau', 'judging whether eyes and ears agree', 'b11tz-c2 b11tz-p4 b11tz-p5 b11tz-p6 b11tz-a2 b11tz-a3')
+    S('b11-tz-act', 'b11-carsick', 'đoán mắt và tai khớp hay trái nhau', 'judging whether eyes and ears agree', 'b11tz-c2 b11tz-p4 b11tz-p5 b11tz-p6 b11tz-a2 b11tz-a3'),
+    S('b11-nt-why', 'b11-pitcher', 'biết cây lấy nitrogen từ đâu', 'knowing where a plant gets nitrogen', 'b11nt-c1 b11nt-p1 b11nt-p2 b11nt-p3 b11nt-a1'),
+    S('b11-nt-act', 'b11-pitcher', 'nhận ra kiểu bẫy của cây', 'recognising a plant’s kind of trap', 'b11nt-c2 b11nt-p4 b11nt-p5 b11nt-p6 b11nt-a2 b11nt-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [

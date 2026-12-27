@@ -232,7 +232,7 @@
         { title: { vi: 'Chương III · Động lực học', en: 'Chapter III · Dynamics' }, ids: ['p10-force-sum', 'p10-newton-laws', 'p10-action-reaction', 'p10-weight-tension', 'p10-friction', 'p10-drag', 'p10-lift', 'p10-dynamics', 'p10-moment', 'p10-stability'] },
         { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-power', 'p10-energy', 'p10-vault'] },
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
-        { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular', 'p10-loop'] },
+        { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular', 'p10-loop', 'p10-coriolis'] },
         { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure', 'p10-surface'] },
         { title: { vi: 'Chuyên đề · Trái Đất và bầu trời', en: 'Special topic · Earth and sky' }, ids: ['p10-tides', 'p10-planets'] },
         { title: { vi: 'Chuyên đề · Vật lí và môi trường', en: 'Special topic · Physics and the environment' }, ids: ['p10-climate'] }
@@ -240,7 +240,7 @@
     { id: 'hoahoc10', grade: 10, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 10', en: 'Grade 10 chemistry' },
       chapters: [
-        { title: { vi: 'Chương 1 · Cấu tạo nguyên tử', en: 'Chapter 1 · Inside the atom' }, ids: ['c10-isotopes', 'c10-orbitals'] },
+        { title: { vi: 'Chương 1 · Cấu tạo nguyên tử', en: 'Chapter 1 · Inside the atom' }, ids: ['c10-isotopes', 'c10-orbitals', 'c10-fireworks'] },
         { title: { vi: 'Chương 2 · Bảng tuần hoàn', en: 'Chapter 2 · The periodic table' }, ids: ['c10-periodic-table', 'c10-trends', 'c10-argon'] },
         { title: { vi: 'Chương 3 · Liên kết hoá học', en: 'Chapter 3 · Chemical bonds' }, ids: ['c10-bonding', 'c10-intermolecular'] },
         { title: { vi: 'Chương 4 · Phản ứng oxi hoá – khử', en: 'Chapter 4 · Redox reactions' }, ids: ['c10-redox', 'c10-electron-balance'] },
@@ -290,7 +290,7 @@
     { id: 'sinhhoc11', grade: 11, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 11', en: 'Grade 11 biology' },
       chapters: [
-        { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-plant-water', 'b11-minerals', 'b11-photosynthesis', 'b11-respiration', 'b11-digestion', 'b11-ulcer', 'b11-breathing', 'b11-asthma', 'b11-altitude', 'b11-circulation', 'b11-aed', 'b11-clotting', 'b11-blood-pressure', 'b11-immunity', 'b11-blood-match', 'b11-allergy', 'b11-excretion', 'b11-bone', 'b11-dialysis'] },
+        { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-plant-water', 'b11-minerals', 'b11-photosynthesis', 'b11-pitcher', 'b11-respiration', 'b11-digestion', 'b11-ulcer', 'b11-breathing', 'b11-asthma', 'b11-altitude', 'b11-circulation', 'b11-aed', 'b11-clotting', 'b11-blood-pressure', 'b11-immunity', 'b11-blood-match', 'b11-allergy', 'b11-excretion', 'b11-bone', 'b11-dialysis'] },
         { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-synapse', 'b11-pain', 'b11-taste', 'b11-carsick', 'b11-stress', 'b11-behavior'] },
         { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-animal-growth'] },
         { title: { vi: 'Chương 4 · Sinh sản', en: 'Chapter 4 · Reproduction' }, ids: ['b11-plant-repro', 'b11-animal-repro'] },
