@@ -1522,5 +1522,26 @@
     S('p10-pr-act', 'p10-pressure', 'tính áp suất, độ chênh áp suất và lực lên một mặt', 'finding pressure, pressure differences and the force on a surface', 'p10pr-c2 p10pr-p4 p10pr-p5 p10pr-p6 p10pr-a2 p10pr-a3')
   ];
 
-  KL.skillMap = { toan10: toan10, vatly10: ly10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
+  var hh10 = [
+    S('c10-is-why', 'c10-isotopes', 'số khối, đồng vị và ý nghĩa của nguyên tử khối trung bình', 'mass number, isotopes and what an average atomic mass means', 'c10is-c1 c10is-p1 c10is-p2 c10is-p3 c10is-a1'),
+    S('c10-is-act', 'c10-isotopes', 'đếm hạt trong nguyên tử, tính nguyên tử khối trung bình và tỉ lệ đồng vị', 'counting particles and working out average masses and isotope shares', 'c10is-c2 c10is-p4 c10is-p5 c10is-p6 c10is-a2 c10is-a3'),
+    S('c10-or-why', 'c10-orbitals', 'orbital, phân lớp và ba luật xếp electron', 'orbitals, sublevels and the rules for filling them', 'c10or-c1 c10or-p1 c10or-p2 c10or-p3 c10or-a1'),
+    S('c10-or-act', 'c10-orbitals', 'viết cấu hình electron và đếm electron độc thân', 'writing configurations and counting unpaired electrons', 'c10or-c2 c10or-p4 c10or-p5 c10or-p6 c10or-a2 c10or-a3'),
+    S('c10-tr-why', 'c10-trends', 'vì sao bán kính, độ âm điện, tính kim loại thay đổi trong bảng', 'why size, electronegativity and metallic character change across the table', 'c10tr-c1 c10tr-p1 c10tr-p2 c10tr-p3 c10tr-a1'),
+    S('c10-tr-act', 'c10-trends', 'dùng vị trí trong bảng để đoán tính chất và oxide', 'using positions in the table to predict properties and oxides', 'c10tr-c2 c10tr-p4 c10tr-p5 c10tr-p6 c10tr-a2 c10tr-a3'),
+    S('c10-bo-why', 'c10-bonding', 'loại liên kết quyết định tính chất của chất', 'the type of bond decides how a substance behaves', 'c10bo-c1 c10bo-p1 c10bo-p2 c10bo-p3 c10bo-a1'),
+    S('c10-bo-act', 'c10-bonding', 'viết công thức Lewis, đếm cặp electron, lập công thức ion', 'drawing Lewis structures, counting pairs and finding ionic formulas', 'c10bo-c2 c10bo-p4 c10bo-p5 c10bo-p6 c10bo-a2 c10bo-a3'),
+    S('c10-im-why', 'c10-intermolecular', 'lực giữa các phân tử quyết định chất sôi sớm hay muộn', 'pulls between molecules decide how early a substance boils', 'c10im-c1 c10im-p1 c10im-p2 c10im-p3 c10im-a1'),
+    S('c10-im-act', 'c10-intermolecular', 'nhận ra và đếm liên kết hydrogen, so nhiệt độ sôi', 'spotting and counting hydrogen bonds and comparing boiling points', 'c10im-c2 c10im-p4 c10im-p5 c10im-p6 c10im-a2 c10im-a3'),
+    S('c10-rx-why', 'c10-redox', 'tính số oxi hoá và tìm bên cho, bên nhận electron', 'finding oxidation numbers and who gives or takes electrons', 'c10rx-c1 c10rx-p1 c10rx-p2 c10rx-p3 c10rx-a1'),
+    S('c10-rx-act', 'c10-redox', 'dùng số electron để cân bằng và giải thích phản ứng', 'using electron counts to balance and explain reactions', 'c10rx-c2 c10rx-p4 c10rx-p5 c10rx-p6 c10rx-a2 c10rx-a3'),
+    S('c10-eh-why', 'c10-enthalpy', 'phân biệt toả nhiệt, thu nhiệt và dấu của ΔH', 'telling heat out from heat in and the sign of ΔH', 'c10eh-c1 c10eh-p1 c10eh-p2 c10eh-p3 c10eh-a1'),
+    S('c10-eh-act', 'c10-enthalpy', 'tính nhiệt phản ứng từ liên kết và số mol', 'working out reaction heat from bonds and moles', 'c10eh-c2 c10eh-p4 c10eh-p5 c10eh-p6 c10eh-a2 c10eh-a3'),
+    S('c10-rt-why', 'c10-rate', 'giải thích tốc độ bằng va chạm và năng lượng hoạt hoá', 'explaining rate by collisions and activation energy', 'c10rt-c1 c10rt-p1 c10rt-p2 c10rt-p3 c10rt-a1'),
+    S('c10-rt-act', 'c10-rate', 'tính tốc độ theo nồng độ và theo bậc 10 °C', 'working out rates from concentration and 10 °C steps', 'c10rt-c2 c10rt-p4 c10rt-p5 c10rt-p6 c10rt-a2 c10rt-a3'),
+    S('c10-ha-why', 'c10-halogens', 'giải thích xu hướng mạnh yếu trong nhóm halogen', 'explaining the trend in strength among the halogens', 'c10ha-c1 c10ha-p1 c10ha-p2 c10ha-p3 c10ha-a1'),
+    S('c10-ha-act', 'c10-halogens', 'đoán phản ứng của halogen và nhận ra ion halide', 'predicting halogen reactions and spotting halide ions', 'c10ha-c2 c10ha-p4 c10ha-p5 c10ha-p6 c10ha-a2 c10ha-a3')
+  ];
+
+  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
