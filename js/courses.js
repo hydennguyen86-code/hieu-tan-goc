@@ -266,7 +266,8 @@
       chapters: [
         { title: { vi: 'Chương I · Hàm số và phương trình lượng giác', en: 'Chapter I · Trigonometric functions and equations' }, ids: ['m11-angles', 'm11-identities', 'm11-trig-functions', 'm11-trig-equations'] },
         { title: { vi: 'Chương II · Dãy số, cấp số cộng và cấp số nhân', en: 'Chapter II · Sequences and progressions' }, ids: ['m11-sequences', 'm11-arithmetic', 'm11-geometric'] },
-        { title: { vi: 'Chương III · Xu thế trung tâm của dữ liệu ghép nhóm', en: 'Chapter III · Centre of grouped data' }, ids: ['m11-grouped', 'm11-group-centre'] }
+        { title: { vi: 'Chương III · Xu thế trung tâm của dữ liệu ghép nhóm', en: 'Chapter III · Centre of grouped data' }, ids: ['m11-grouped', 'm11-group-centre'] },
+        { title: { vi: 'Chương IV · Quan hệ song song trong không gian', en: 'Chapter IV · Parallelism in space' }, ids: ['m11-incidence'] }
       ] },
     { id: 'vatly11', grade: 11, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 11', en: 'Grade 11 physics' },

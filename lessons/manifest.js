@@ -1866,6 +1866,10 @@ KL.defineManifest({
     { id: 'm11-group-centre', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Các số đo trung tâm của mẫu ghép nhóm', en: 'Grouped measures of centre' },
       ref: { vi: 'Toán 11 tập một · Chương III Bài 9', en: 'Math 11 Volume 1 · Chapter III Lesson 9' },
-      prerequisites: ['m11-grouped'], related: [] }
+      prerequisites: ['m11-grouped'], related: [] },
+    { id: 'm11-incidence', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Đường thẳng và mặt phẳng trong không gian', en: 'Lines and planes in space' },
+      ref: { vi: 'Toán 11 tập một · Chương IV Bài 10', en: 'Math 11 Volume 1 · Chapter IV Lesson 10' },
+      prerequisites: [], related: ['m10-line-equation'] }
   ]
 });
