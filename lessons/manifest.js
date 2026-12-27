@@ -2074,6 +2074,10 @@ KL.defineManifest({
     { id: 'b12-gene', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Vi khuẩn làm insulin cho người', en: 'Bacteria that make human insulin' },
       ref: { vi: 'Sinh học 12 · Chương 1 Bài 2', en: 'Biology 12 · Chapter 1 Lesson 2' },
-      prerequisites: ['b12-dna', 'c12-protein'], related: ['b10-biomolecules'] }
+      prerequisites: ['b12-dna', 'c12-protein'], related: ['b10-biomolecules'] },
+    { id: 'b12-regulation', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cùng bộ gene, khác công việc', en: 'Same genes, different jobs' },
+      ref: { vi: 'Sinh học 12 · Chương 1 Bài 3', en: 'Biology 12 · Chapter 1 Lesson 3' },
+      prerequisites: ['b12-gene', 'b12-dna'], related: ['b10-enzyme'] }
   ]
 });
