@@ -268,7 +268,9 @@
         { title: { vi: 'Chương II · Sóng', en: 'Chapter II · Waves' }, ids: ['p11-waves', 'p11-interference', 'p11-standing'] },
         { title: { vi: 'Chương III · Điện trường', en: 'Chapter III · Electric fields' }, ids: ['p11-coulomb', 'p11-efield', 'p11-potential', 'p11-capacitor'] },
         { title: { vi: 'Chương IV · Dòng điện, mạch điện', en: 'Chapter IV · Currents and circuits' }, ids: ['p11-current', 'p11-resistance', 'p11-emf', 'p11-electric-power'] },
-        { title: { vi: 'Chuyên đề · Trường hấp dẫn', en: 'Special topic · Gravitational fields' }, ids: ['p11-gravity-field'] }
+        { title: { vi: 'Chuyên đề · Trường hấp dẫn', en: 'Special topic · Gravitational fields' }, ids: ['p11-gravity-field'] },
+        { title: { vi: 'Chuyên đề · Truyền thông bằng sóng vô tuyến', en: 'Special topic · Radio communication' }, ids: ['p11-radio'] },
+        { title: { vi: 'Chuyên đề · Mở đầu về điện tử học', en: 'Special topic · Introducing electronics' }, ids: ['p11-sensors'] }
       ] },
     { id: 'hoahoc11', grade: 11, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 11', en: 'Grade 11 chemistry' },
