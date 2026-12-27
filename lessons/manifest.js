@@ -1634,6 +1634,10 @@ KL.defineManifest({
     { id: 'p10-circular', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Chuyển động tròn và lực hướng tâm', en: 'Circular motion and centripetal force' },
       ref: { vi: 'Vật lí 10 · Chương VI Bài 31–32', en: 'Physics 10 · Chapter VI Lessons 31–32' },
-      prerequisites: ['p10-newton-laws', 'p10-friction'], related: ['p10-weight-tension'] }
+      prerequisites: ['p10-newton-laws', 'p10-friction'], related: ['p10-weight-tension'] },
+    { id: 'p10-deform', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Biến dạng của vật rắn', en: 'Deformation of solids' },
+      ref: { vi: 'Vật lí 10 · Chương VII Bài 33', en: 'Physics 10 · Chapter VII Lesson 33' },
+      prerequisites: ['p10-weight-tension', 'p10-force-sum'], related: ['p10-circular'] }
   ]
 });
