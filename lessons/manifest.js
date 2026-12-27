@@ -1900,7 +1900,7 @@ KL.defineManifest({
       ref: { vi: 'Sinh học 11 · Chương 2 Bài 18', en: 'Biology 11 · Chapter 2 Lesson 18' },
       prerequisites: ['b11-nerve'], related: ['b11-plant-response', 'b11-exchange'] },
     { id: 'b11-plant-growth', grade: 11, subject: 'biology', owner: 'Claude',
-      title: { vi: 'Dấu khắc trên cây không lên cao', en: 'The mark that never climbs' },
+      title: { vi: 'Cây lớn lên ở chỗ nào?', en: 'Where does a tree grow?' },
       ref: { vi: 'Sinh học 11 · Chương 3 Bài 19–20', en: 'Biology 11 · Chapter 3 Lessons 19–20' },
       prerequisites: ['b11-plant-response'], related: ['b11-plant-water', 'b11-behavior'] }
   ]
