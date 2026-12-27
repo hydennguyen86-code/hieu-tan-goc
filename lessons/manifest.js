@@ -2226,6 +2226,10 @@ KL.defineManifest({
     { id: 'p12-quantum', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Lò sưởi đỏ rực không làm cháy nắng', en: 'A red-hot heater gives no sunburn' },
       ref: { vi: 'Chuyên đề Vật lí 12 · Vật lí lượng tử', en: 'Physics 12 special topic · Quantum physics' },
-      prerequisites: ['p12-em-waves'], related: ['b8-uv-index'] }
+      prerequisites: ['p12-em-waves'], related: ['b8-uv-index'] },
+    { id: 'c12-water', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Nước giếng trong bỗng ngả vàng', en: 'Clear well water turns yellow' },
+      ref: { vi: 'Chuyên đề Hoá học 12 · Xử lí nước sinh hoạt', en: 'Chemistry 12 special topic · Household water' },
+      prerequisites: ['c12-hardwater', 'c12-complex'], related: ['s5-mixtures'] }
   ]
 });

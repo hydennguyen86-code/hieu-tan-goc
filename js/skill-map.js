@@ -1779,7 +1779,9 @@
     S('c12-tm-why', 'c12-transition', 'nhận ra tính chất của kim loại chuyển tiếp qua màu và công dụng', 'recognising transition metals by colour and use', 'c12tm-c1 c12tm-p1 c12tm-p2 c12tm-p3 c12tm-a1'),
     S('c12-tm-act', 'c12-transition', 'tính lượng iron từ phép chuẩn độ KMnO₄', 'working out iron from a KMnO₄ titration', 'c12tm-c2 c12tm-p4 c12tm-p5 c12tm-p6 c12tm-a2 c12tm-a3'),
     S('c12-cx-why', 'c12-complex', 'nhận ra phức chất, hình dạng và ion trung tâm', 'recognising complexes, their shapes and central ions', 'c12cx-c1 c12cx-p1 c12cx-p2 c12cx-p3 c12cx-a1'),
-    S('c12-cx-act', 'c12-complex', 'tính lượng kim loại trong thuốc và lượng O₂ hồng cầu chở', 'working out metal in a drug and O₂ carried by a red cell', 'c12cx-c2 c12cx-p4 c12cx-p5 c12cx-p6 c12cx-a2 c12cx-a3')
+    S('c12-cx-act', 'c12-complex', 'tính lượng kim loại trong thuốc và lượng O₂ hồng cầu chở', 'working out metal in a drug and O₂ carried by a red cell', 'c12cx-c2 c12cx-p4 c12cx-p5 c12cx-p6 c12cx-a2 c12cx-a3'),
+    S('c12-wt-why', 'c12-water', 'chọn cách xử lí cho từng loại chất bẩn trong nước', 'choosing a treatment for each kind of dirt in water', 'c12wt-c1 c12wt-p1 c12wt-p2 c12wt-p3 c12wt-a1'),
+    S('c12-wt-act', 'c12-water', 'tính lượng phèn và chlorine cần dùng', 'finding the alum and chlorine needed', 'c12wt-c2 c12wt-p4 c12wt-p5 c12wt-p6 c12wt-a2 c12wt-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
