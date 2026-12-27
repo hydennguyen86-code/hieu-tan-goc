@@ -1794,6 +1794,10 @@ KL.defineManifest({
     { id: 'c11-nitrogen', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Nitrogen và ammonia: mở khoá không khí', en: 'Nitrogen and ammonia: unlocking the air' },
       ref: { vi: 'Hoá học 11 · Chương 2 Bài 4, 5', en: 'Chemistry 11 · Chapter 2 Lessons 4, 5' },
-      prerequisites: ['c11-equilibrium'], related: ['c8-fertilizers', 'c10-redox'] }
+      prerequisites: ['c11-equilibrium'], related: ['c8-fertilizers', 'c10-redox'] },
+    { id: 'c11-nox', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Khói xe, mưa chua và cái ao chết cá', en: 'Exhaust, sour rain and a pond of dead fish' },
+      ref: { vi: 'Hoá học 11 · Chương 2 Bài 6', en: 'Chemistry 11 · Chapter 2 Lesson 6' },
+      prerequisites: ['c11-nitrogen'], related: ['c11-ph', 'c10-redox'] }
   ]
 });
