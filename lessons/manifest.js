@@ -1750,6 +1750,10 @@ KL.defineManifest({
     { id: 'p11-standing', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Sóng dừng: vì sao đàn và sáo có nốt', en: 'Standing waves: how strings and flutes get notes' },
       ref: { vi: 'Vật lí 11 · Chương II Bài 13, 15', en: 'Physics 11 · Chapter II Lessons 13, 15' },
-      prerequisites: ['p11-interference', 'p11-waves'], related: ['p11-resonance'] }
+      prerequisites: ['p11-interference', 'p11-waves'], related: ['p11-resonance'] },
+    { id: 'p11-coulomb', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Lực giữa hai điện tích', en: 'The force between two charges' },
+      ref: { vi: 'Vật lí 11 · Chương III Bài 16', en: 'Physics 11 · Chapter III Lesson 16' },
+      prerequisites: ['p11-oscillation'], related: ['p8-charges'] }
   ]
 });
