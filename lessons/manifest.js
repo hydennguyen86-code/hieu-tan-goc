@@ -1906,6 +1906,10 @@ KL.defineManifest({
     { id: 'b11-animal-growth', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Con nòng nọc không thành ếch', en: 'The tadpole that never became a frog' },
       ref: { vi: 'Sinh học 11 · Chương 3 Bài 22', en: 'Biology 11 · Chapter 3 Lesson 22' },
-      prerequisites: ['b11-plant-growth'], related: ['b11-nerve', 'b11-behavior'] }
+      prerequisites: ['b11-plant-growth'], related: ['b11-nerve', 'b11-behavior'] },
+    { id: 'b11-plant-repro', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Chuối không hạt sinh con thế nào?', en: 'How do seedless bananas have young?' },
+      ref: { vi: 'Sinh học 11 · Chương 4 Bài 24–25', en: 'Biology 11 · Chapter 4 Lessons 24–25' },
+      prerequisites: ['b11-plant-growth'], related: ['b11-behavior', 'b11-animal-growth'] }
   ]
 });
