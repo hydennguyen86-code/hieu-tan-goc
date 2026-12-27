@@ -1750,6 +1750,26 @@ KL.defineManifest({
     { id: 'p11-standing', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Sóng dừng: vì sao đàn và sáo có nốt', en: 'Standing waves: how strings and flutes get notes' },
       ref: { vi: 'Vật lí 11 · Chương II Bài 13, 15', en: 'Physics 11 · Chapter II Lessons 13, 15' },
-      prerequisites: ['p11-interference', 'p11-waves'], related: ['p11-resonance'] }
+      prerequisites: ['p11-interference', 'p11-waves'], related: ['p11-resonance'] },
+    { id: 'p11-coulomb', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Lực giữa hai điện tích', en: 'The force between two charges' },
+      ref: { vi: 'Vật lí 11 · Chương III Bài 16', en: 'Physics 11 · Chapter III Lesson 16' },
+      prerequisites: ['p11-oscillation'], related: ['p8-charges'] },
+    { id: 'p11-efield', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Điện trường: vùng quanh điện tích', en: 'Electric fields: the space around a charge' },
+      ref: { vi: 'Vật lí 11 · Chương III Bài 17, 18', en: 'Physics 11 · Chapter III Lessons 17, 18' },
+      prerequisites: ['p11-coulomb'], related: ['p10-projectile'] },
+    { id: 'p11-potential', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Điện thế: độ cao của điện', en: 'Electric potential: electrical height' },
+      ref: { vi: 'Vật lí 11 · Chương III Bài 19, 20', en: 'Physics 11 · Chapter III Lessons 19, 20' },
+      prerequisites: ['p11-efield'], related: ['p10-energy'] },
+    { id: 'p11-capacitor', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tụ điện: chứa ít, xả nhanh', en: 'Capacitors: little stored, fast release' },
+      ref: { vi: 'Vật lí 11 · Chương III Bài 21', en: 'Physics 11 · Chapter III Lesson 21' },
+      prerequisites: ['p11-potential'], related: ['p11-efield'] },
+    { id: 'p11-current', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cường độ dòng điện', en: 'Electric current' },
+      ref: { vi: 'Vật lí 11 · Chương IV Bài 22', en: 'Physics 11 · Chapter IV Lesson 22' },
+      prerequisites: ['p11-potential'], related: ['p9-ohm'] }
   ]
 });
