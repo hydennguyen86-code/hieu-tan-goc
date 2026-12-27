@@ -2018,6 +2018,10 @@ KL.defineManifest({
     { id: 'c12-peptide', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Những hạt cườm biết móc vào nhau', en: 'Beads that hook together' },
       ref: { vi: 'Hoá học 12 · Chương 3 Bài 9', en: 'Chemistry 12 · Chapter 3 Lesson 9' },
-      prerequisites: ['c12-amine'], related: ['c9-starch-protein', 'b10-biomolecules'] }
+      prerequisites: ['c12-amine'], related: ['c9-starch-protein', 'b10-biomolecules'] },
+    { id: 'c12-protein', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Con cá đi đâu trong thùng nước mắm?', en: 'Where does the fish go in fish sauce?' },
+      ref: { vi: 'Hoá học 12 · Chương 3 Bài 10', en: 'Chemistry 12 · Chapter 3 Lesson 10' },
+      prerequisites: ['c12-peptide'], related: ['c9-starch-protein', 'b10-biomolecules'] }
   ]
 });
