@@ -1934,6 +1934,10 @@ KL.defineManifest({
     { id: 'p12-heat-capacity', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Vỏ bánh bao ấm, nhân bỏng lưỡi', en: 'A warm bun with a scalding filling' },
       ref: { vi: 'Vật lí 12 · Chương I Bài 4', en: 'Physics 12 · Chapter I Lesson 4' },
-      prerequisites: ['p12-temperature'], related: ['p8-thermal-energy'] }
+      prerequisites: ['p12-temperature'], related: ['p8-thermal-energy'] },
+    { id: 'p12-latent', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Hơi nồi cơm bỏng hơn nước sôi', en: 'Steam burns worse than boiling water' },
+      ref: { vi: 'Vật lí 12 · Chương I Bài 5–6', en: 'Physics 12 · Chapter I Lessons 5–6' },
+      prerequisites: ['p12-heat-capacity'], related: ['p12-states'] }
   ]
 });
