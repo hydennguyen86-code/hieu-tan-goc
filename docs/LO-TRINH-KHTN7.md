@@ -60,8 +60,8 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
 |---|---|---|---|---|---|---|
-| Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-plan` lập và kiểm tra kế hoạch thí nghiệm | 13 | 6 | — | 18 |
-| Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-data` đọc và xử lý số đo | 3 | 6 | — | 8 |
+| Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-plan` lập và kiểm tra kế hoạch thí nghiệm | 13 | 8 | — | 20 |
+| Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-data` đọc và xử lý số đo | 3 | 8 | — | 10 |
 | Chương III · Tốc độ | p7-speed | `p7-speed-calc` tính tốc độ và đổi đơn vị | 9 | 8 | HK1×2 | 16 |
 | Chương III · Tốc độ | p7-speed | `p7-speed-graph` đọc đồ thị quãng đường–thời gian | 6 | 8 | HK1×1 | 13 |
 | Chương III · Tốc độ | p7-trip-expression | `p7-te-expr` viết và thu gọn biểu thức quãng đường nhiều chặng | 7 | 8 | — | 14 |
@@ -77,16 +77,16 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương IV · Âm thanh | p7-noise-map | `p7-nm-graph` đọc biểu đồ đoạn thẳng tiếng ồn: tăng, giảm, hiệu | 5 | 8 | — | 12 |
 | Chương V · Ánh sáng | p7-light-shadow | `p7-light-beam` nhận biết nguồn sáng và đường truyền ánh sáng | 6 | 8 | HK1×1 | 13 |
 | Chương V · Ánh sáng | p7-light-shadow | `p7-shadow` giải thích vùng tối và bóng | 9 | 8 | HK1×1 | 16 |
-| Chương V · Ánh sáng | p7-eratosthenes | `p7-er-angle` góc bóng bằng góc ở tâm nhờ tia nắng song song | 5 | 6 | — | 10 |
-| Chương V · Ánh sáng | p7-eratosthenes | `p7-er-compute` tính chu vi Trái Đất bằng tỉ lệ góc : 360° | 5 | 6 | — | 10 |
+| Chương V · Ánh sáng | p7-eratosthenes | `p7-er-angle` góc bóng bằng góc ở tâm nhờ tia nắng song song | 5 | 8 | — | 12 |
+| Chương V · Ánh sáng | p7-eratosthenes | `p7-er-compute` tính chu vi Trái Đất bằng tỉ lệ góc : 360° | 5 | 8 | — | 12 |
 | Chương V · Ánh sáng | p7-reflection | `p7-reflect-law` dùng định luật phản xạ ánh sáng | 9 | 8 | HK1×2 | 16 |
 | Chương V · Ánh sáng | p7-reflection | `p7-mirror` xác định ảnh qua gương phẳng | 6 | 8 | — | 13 |
 | Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-count` đếm số ảnh qua hai gương ghép góc | 6 | 8 | — | 13 |
 | Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-flip` ảnh đảo hay không qua phản xạ chẵn lẻ lần, gương song song | 5 | 8 | — | 12 |
 | Chương V · Ánh sáng | p7-periscope | `p7-ps-path` vẽ đường tia qua kính tiềm vọng hai gương song song | 5 | 8 | — | 12 |
 | Chương V · Ánh sáng | p7-periscope | `p7-ps-tilt` gương lệch x° thì tia lệch 2x° | 5 | 8 | — | 12 |
-| Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-cone` dựng vùng nhìn thấy qua gương từ ảnh của mắt | 4 | 6 | — | 9 |
-| Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-safe` nhận ra vùng mù và chọn chỗ chờ an toàn cạnh xe lớn | 6 | 6 | — | 11 |
+| Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-cone` dựng vùng nhìn thấy qua gương từ ảnh của mắt | 4 | 8 | — | 11 |
+| Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-safe` nhận ra vùng mù và chọn chỗ chờ an toàn cạnh xe lớn | 6 | 8 | — | 13 |
 | Chương VI · Từ | p7-magnet | `p7-magnet-poles` cực và vật liệu bị nam châm hút | 8 | 8 | HK1×1, ghk2×1, hk2×1, t1×3 | 15 |
 | Chương VI · Từ | p7-magnet | `p7-magnet-field` đọc từ trường và dùng la bàn | 7 | 8 | HK1×2, ghk2×2, hk2×1, t1×6 | 14 |
 | Chương VI · Từ | p7-compass-walk | `p7-cw-compass` đọc la bàn đúng, tránh sắt và nam châm | 3 | 8 | — | 10 |
