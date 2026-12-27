@@ -1930,6 +1930,10 @@ KL.defineManifest({
     { id: 'p12-temperature', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Sàn gỗ ấm chân, sàn gạch buốt chân', en: 'Wood feels warm, tiles feel freezing' },
       ref: { vi: 'Vật lí 12 · Chương I Bài 3', en: 'Physics 12 · Chapter I Lesson 3' },
-      prerequisites: ['p12-internal'], related: ['p8-heat-transfer'] }
+      prerequisites: ['p12-internal'], related: ['p8-heat-transfer'] },
+    { id: 'p12-heat-capacity', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Vỏ bánh bao ấm, nhân bỏng lưỡi', en: 'A warm bun with a scalding filling' },
+      ref: { vi: 'Vật lí 12 · Chương I Bài 4', en: 'Physics 12 · Chapter I Lesson 4' },
+      prerequisites: ['p12-temperature'], related: ['p8-thermal-energy'] }
   ]
 });
