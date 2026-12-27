@@ -1650,6 +1650,10 @@ KL.defineManifest({
     { id: 'c10-orbitals', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Orbital và cấu hình electron', en: 'Orbitals and electron configurations' },
       ref: { vi: 'Hoá học 10 · Chương 1 Bài 3', en: 'Chemistry 10 · Chapter 1 Lesson 3' },
-      prerequisites: ['c10-isotopes'], related: ['c7-atom', 'c7-elements'] }
+      prerequisites: ['c10-isotopes'], related: ['c7-atom', 'c7-elements'] },
+    { id: 'c10-trends', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Xu hướng trong bảng tuần hoàn', en: 'Trends in the periodic table' },
+      ref: { vi: 'Hoá học 10 · Chương 2 Bài 6–8', en: 'Chemistry 10 · Chapter 2 Lessons 6–8' },
+      prerequisites: ['c10-orbitals'], related: ['c7-periodic-table', 'c7-elements'] }
   ]
 });
