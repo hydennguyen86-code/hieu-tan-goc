@@ -261,6 +261,15 @@
         { title: { vi: 'Chương 6 · Sinh học vi sinh vật', en: 'Chapter 6 · Microbes' }, ids: ['b10-microbes', 'b10-ferment'] },
         { title: { vi: 'Chương 7 · Virus', en: 'Chapter 7 · Viruses' }, ids: ['b10-virus'] }
       ] },
+    { id: 'toan11', grade: 11, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
+      title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 11', en: 'Grade 11 maths' },
+      chapters: [
+        { title: { vi: 'Chương I · Hàm số và phương trình lượng giác', en: 'Chapter I · Trigonometric functions and equations' }, ids: ['m11-angles', 'm11-identities', 'm11-trig-functions', 'm11-trig-equations'] },
+        { title: { vi: 'Chương II · Dãy số, cấp số cộng và cấp số nhân', en: 'Chapter II · Sequences and progressions' }, ids: ['m11-sequences', 'm11-arithmetic', 'm11-geometric'] },
+        { title: { vi: 'Chương III · Xu thế trung tâm của dữ liệu ghép nhóm', en: 'Chapter III · Centre of grouped data' }, ids: ['m11-grouped', 'm11-group-centre'] },
+        { title: { vi: 'Chương IV · Quan hệ song song trong không gian', en: 'Chapter IV · Parallelism in space' }, ids: ['m11-incidence', 'm11-space-lines', 'm11-line-plane', 'm11-parallel-planes', 'm11-projection'] },
+        { title: { vi: 'Chương V · Giới hạn và tính liên tục', en: 'Chapter V · Limits and continuity' }, ids: ['m11-seq-limits', 'm11-limits', 'm11-continuity'] }
+      ] },
     { id: 'vatly11', grade: 11, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 11', en: 'Grade 11 physics' },
       chapters: [

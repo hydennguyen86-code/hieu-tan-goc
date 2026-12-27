@@ -1605,6 +1605,42 @@
   ];
 
   /* ---------- Vật lí 11 ---------- */
+  var toan11 = [
+    S('m11-b01-why', 'm11-angles', 'chiều quay và điểm cuối trên đường tròn', 'rotation direction and terminal points', 'm11b01-c1 m11b01-p1 m11b01-p2 m11b01-p3 m11b01-a1'),
+    S('m11-b01-act', 'm11-angles', 'đổi độ sang radian và tìm giá trị lượng giác', 'converting angles and finding trigonometric values', 'm11b01-c2 m11b01-p4 m11b01-p5 m11b01-p6 m11b01-a2 m11b01-a3'),
+    S('m11-b02-why', 'm11-identities', 'mối liên hệ giữa góc tổng và góc hiệu', 'angle sums and differences', 'm11b02-c1 m11b02-p1 m11b02-p2 m11b02-p3 m11b02-a1'),
+    S('m11-b02-act', 'm11-identities', 'dùng công thức cộng, nhân đôi và biến đổi tổng tích', 'applying addition, double-angle and product identities', 'm11b02-c2 m11b02-p4 m11b02-p5 m11b02-p6 m11b02-a2 m11b02-a3'),
+    S('m11-b03-why', 'm11-trig-functions', 'tính tuần hoàn và đối xứng', 'periodicity and symmetry', 'm11b03-c1 m11b03-p1 m11b03-p2 m11b03-p3 m11b03-a1'),
+    S('m11-b03-act', 'm11-trig-functions', 'đọc đồ thị và xác định miền giá trị', 'reading graphs and ranges', 'm11b03-c2 m11b03-p4 m11b03-p5 m11b03-p6 m11b03-a2 m11b03-a3'),
+    S('m11-b04-why', 'm11-trig-equations', 'vì sao nghiệm lặp theo chu kì', 'why solutions repeat', 'm11b04-c1 m11b04-p1 m11b04-p2 m11b04-p3 m11b04-a1'),
+    S('m11-b04-act', 'm11-trig-equations', 'tìm nghiệm và lọc theo khoảng', 'solving and restricting solutions', 'm11b04-c2 m11b04-p4 m11b04-p5 m11b04-p6 m11b04-a2 m11b04-a3'),
+    S('m11-b05-why', 'm11-sequences', 'chỉ số và giá trị số hạng', 'indices and terms', 'm11b05-c1 m11b05-p1 m11b05-p2 m11b05-p3 m11b05-a1'),
+    S('m11-b05-act', 'm11-sequences', 'tìm số hạng và xét tính tăng giảm', 'finding terms and monotonicity', 'm11b05-c2 m11b05-p4 m11b05-p5 m11b05-p6 m11b05-a2 m11b05-a3'),
+    S('m11-b06-why', 'm11-arithmetic', 'hiệu không đổi giữa hai số hạng liên tiếp', 'constant first differences', 'm11b06-c1 m11b06-p1 m11b06-p2 m11b06-p3 m11b06-a1'),
+    S('m11-b06-act', 'm11-arithmetic', 'tìm công sai, số hạng và tổng', 'finding differences, terms and sums', 'm11b06-c2 m11b06-p4 m11b06-p5 m11b06-p6 m11b06-a2 m11b06-a3'),
+    S('m11-b07-why', 'm11-geometric', 'quy luật nhân cùng một hệ số', 'constant multipliers', 'm11b07-c1 m11b07-p1 m11b07-p2 m11b07-p3 m11b07-a1'),
+    S('m11-b07-act', 'm11-geometric', 'tìm công bội, số hạng và tổng', 'finding ratios, terms and sums', 'm11b07-c2 m11b07-p4 m11b07-p5 m11b07-p6 m11b07-a2 m11b07-a3'),
+    S('m11-b08-why', 'm11-grouped', 'ranh giới và giá trị đại diện của nhóm', 'class boundaries and midpoints', 'm11b08-c1 m11b08-p1 m11b08-p2 m11b08-p3 m11b08-a1'),
+    S('m11-b08-act', 'm11-grouped', 'lập bảng tần số ghép nhóm', 'building grouped frequency tables', 'm11b08-c2 m11b08-p4 m11b08-p5 m11b08-p6 m11b08-a2 m11b08-a3'),
+    S('m11-b09-why', 'm11-group-centre', 'vì sao phải ước lượng từ nhóm', 'why grouping requires estimates', 'm11b09-c1 m11b09-p1 m11b09-p2 m11b09-p3 m11b09-a1'),
+    S('m11-b09-act', 'm11-group-centre', 'ước lượng trung bình, tứ phân vị và mốt', 'estimating means, quartiles and modes', 'm11b09-c2 m11b09-p4 m11b09-p5 m11b09-p6 m11b09-a2 m11b09-a3'),
+    S('m11-b10-why', 'm11-incidence', 'điều kiện xác định một mặt phẳng', 'conditions defining a plane', 'm11b10-c1 m11b10-p1 m11b10-p2 m11b10-p3 m11b10-a1'),
+    S('m11-b10-act', 'm11-incidence', 'tìm giao điểm và giao tuyến', 'finding intersections', 'm11b10-c2 m11b10-p4 m11b10-p5 m11b10-p6 m11b10-a2 m11b10-a3'),
+    S('m11-b11-why', 'm11-space-lines', 'phân biệt song song và chéo nhau', 'parallel versus skew lines', 'm11b11-c1 m11b11-p1 m11b11-p2 m11b11-p3 m11b11-a1'),
+    S('m11-b11-act', 'm11-space-lines', 'chứng minh hai đường thẳng song song', 'proving parallelism of lines', 'm11b11-c2 m11b11-p4 m11b11-p5 m11b11-p6 m11b11-a2 m11b11-a3'),
+    S('m11-b12-why', 'm11-line-plane', 'điều kiện đường song song mặt', 'line-plane parallelism criteria', 'm11b12-c1 m11b12-p1 m11b12-p2 m11b12-p3 m11b12-a1'),
+    S('m11-b12-act', 'm11-line-plane', 'tìm đường song song và giao tuyến', 'finding parallels and intersections', 'm11b12-c2 m11b12-p4 m11b12-p5 m11b12-p6 m11b12-a2 m11b12-a3'),
+    S('m11-b13-why', 'm11-parallel-planes', 'vai trò của hai đường cắt nhau', 'the role of intersecting lines', 'm11b13-c1 m11b13-p1 m11b13-p2 m11b13-p3 m11b13-a1'),
+    S('m11-b13-act', 'm11-parallel-planes', 'chứng minh hai mặt phẳng song song', 'proving planes parallel', 'm11b13-c2 m11b13-p4 m11b13-p5 m11b13-p6 m11b13-a2 m11b13-a3'),
+    S('m11-b14-why', 'm11-projection', 'tính chất giữ nguyên qua phép chiếu', 'invariants of parallel projection', 'm11b14-c1 m11b14-p1 m11b14-p2 m11b14-p3 m11b14-a1'),
+    S('m11-b14-act', 'm11-projection', 'vẽ hình biểu diễn vật thể', 'drawing projections of solids', 'm11b14-c2 m11b14-p4 m11b14-p5 m11b14-p6 m11b14-a2 m11b14-a3'),
+    S('m11-b15-why', 'm11-seq-limits', 'ý nghĩa tiến tới một giá trị', 'approaching a value', 'm11b15-c1 m11b15-p1 m11b15-p2 m11b15-p3 m11b15-a1'),
+    S('m11-b15-act', 'm11-seq-limits', 'tính giới hạn dãy và tổng vô hạn', 'finding sequence limits and infinite sums', 'm11b15-c2 m11b15-p4 m11b15-p5 m11b15-p6 m11b15-a2 m11b15-a3'),
+    S('m11-b16-why', 'm11-limits', 'giới hạn một phía và hai phía', 'one-sided and two-sided limits', 'm11b16-c1 m11b16-p1 m11b16-p2 m11b16-p3 m11b16-a1'),
+    S('m11-b16-act', 'm11-limits', 'tính giới hạn tại điểm và vô cực', 'evaluating finite and infinite limits', 'm11b16-c2 m11b16-p4 m11b16-p5 m11b16-p6 m11b16-a2 m11b16-a3'),
+    S('m11-b17-why', 'm11-continuity', 'so sánh giới hạn với giá trị hàm', 'limits versus function values', 'm11b17-c1 m11b17-p1 m11b17-p2 m11b17-p3 m11b17-a1'),
+    S('m11-b17-act', 'm11-continuity', 'xét liên tục và tìm khoảng chứa nghiệm', 'testing continuity and locating roots', 'm11b17-c2 m11b17-p4 m11b17-p5 m11b17-p6 m11b17-a2 m11b17-a3')
+  ];
   var ly11 = [
     S('p11-os-why', 'p11-oscillation', 'đọc biên độ, chu kì, tần số và hiểu lực kéo về', 'reading amplitude, period and frequency and understanding the pull back', 'p11os-c1 p11os-p1 p11os-p2 p11os-p3 p11os-a1'),
     S('p11-os-act', 'p11-oscillation', 'tính quãng đường, tốc độ lớn nhất và chỉnh chu kì con lắc', 'finding distances and top speed, and adjusting a pendulum’s period', 'p11os-c2 p11os-p4 p11os-p5 p11os-p6 p11os-a2 p11os-a3'),
@@ -1625,5 +1661,5 @@
     S('p11-ca-why', 'p11-capacitor', 'hiểu tụ điện chứa điện tích thế nào và ghép tụ ra sao', 'understanding how capacitors hold charge and combine', 'p11ca-c1 p11ca-p1 p11ca-p2 p11ca-p3 p11ca-a1'),
     S('p11-ca-act', 'p11-capacitor', 'tính điện tích, năng lượng của tụ', 'finding the charge and energy of a capacitor', 'p11ca-c2 p11ca-p4 p11ca-p5 p11ca-p6 p11ca-a2 p11ca-a3')
   ];
-  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
+  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, toan11: toan11, vatly11: ly11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
