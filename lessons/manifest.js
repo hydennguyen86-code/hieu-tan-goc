@@ -1782,6 +1782,18 @@ KL.defineManifest({
     { id: 'p11-electric-power', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Vì sao đường dây đi xa dùng 500 kV?', en: 'Why do long power lines use 500 kV?' },
       ref: { vi: 'Vật lí 11 · Chương IV Bài 25', en: 'Physics 11 · Chapter IV Lesson 25' },
-      prerequisites: ['p11-emf'], related: ['p9-electric-power', 'p11-resistance'] }
+      prerequisites: ['p11-emf'], related: ['p9-electric-power', 'p11-resistance'] },
+    { id: 'c11-equilibrium', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Phản ứng đi rồi lại về: cân bằng hoá học', en: 'There and back: chemical equilibrium' },
+      ref: { vi: 'Hoá học 11 · Chương 1 Bài 1', en: 'Chemistry 11 · Chapter 1 Lesson 1' },
+      prerequisites: [], related: ['c10-rate', 'c10-enthalpy'] },
+    { id: 'c11-ph', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'pH kém 1 là chênh bao nhiêu?', en: 'What does one step of pH mean?' },
+      ref: { vi: 'Hoá học 11 · Chương 1 Bài 2', en: 'Chemistry 11 · Chapter 1 Lesson 2' },
+      prerequisites: ['c11-equilibrium'], related: ['c8-acids-bases'] },
+    { id: 'c11-nitrogen', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Nitrogen và ammonia: mở khoá không khí', en: 'Nitrogen and ammonia: unlocking the air' },
+      ref: { vi: 'Hoá học 11 · Chương 2 Bài 4, 5', en: 'Chemistry 11 · Chapter 2 Lessons 4, 5' },
+      prerequisites: ['c11-equilibrium'], related: ['c8-fertilizers', 'c10-redox'] }
   ]
 });
