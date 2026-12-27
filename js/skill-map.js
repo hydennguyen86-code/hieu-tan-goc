@@ -1531,7 +1531,9 @@
     S('p10-cl2-why', 'p10-climate', 'giải thích hiệu ứng nhà kính bằng cân bằng năng lượng', 'explaining the greenhouse effect by energy balance', 'p10cl2-c1 p10cl2-p1 p10cl2-p2 p10cl2-p3 p10cl2-a1'),
     S('p10-cl2-act', 'p10-climate', 'tính công suất pin mặt trời và tua-bin gió', 'finding the power of panels and wind turbines', 'p10cl2-c2 p10cl2-p4 p10cl2-p5 p10cl2-p6 p10cl2-a2 p10cl2-a3'),
     S('p10-pl-why', 'p10-planets', 'phân biệt sao, hành tinh và vệ tinh', 'telling stars, planets and satellites apart', 'p10pl-c1 p10pl-p1 p10pl-p2 p10pl-p3 p10pl-a1'),
-    S('p10-pl-act', 'p10-planets', 'đoán lúc nào sao Hoả đi lùi', 'predicting when Mars seems to go backward', 'p10pl-c2 p10pl-p4 p10pl-p5 p10pl-p6 p10pl-a2 p10pl-a3')
+    S('p10-pl-act', 'p10-planets', 'đoán lúc nào sao Hoả đi lùi', 'predicting when Mars seems to go backward', 'p10pl-c2 p10pl-p4 p10pl-p5 p10pl-p6 p10pl-a2 p10pl-a3'),
+    S('p10-vt-why', 'p10-surface', 'đoán chất lỏng leo lên hay tụt xuống trong ống hẹp', 'telling whether a liquid climbs or sinks in a narrow tube', 'p10vt-c1 p10vt-p1 p10vt-p2 p10vt-p3 p10vt-a1'),
+    S('p10-vt-act', 'p10-surface', 'biết việc gì làm mặt nước căng thêm hay yếu đi', 'knowing what tightens or weakens a water surface', 'p10vt-c2 p10vt-p4 p10vt-p5 p10vt-p6 p10vt-a2 p10vt-a3')
   ];
 
   var hh10 = [

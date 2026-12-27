@@ -2298,6 +2298,10 @@ KL.defineManifest({
     { id: 'p12-bands', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Ba mươi năm đi tìm đèn xanh', en: 'Thirty years in search of blue' },
       ref: { vi: 'Chuyên đề Vật lí 12 · Vùng năng lượng của tinh thể chất rắn', en: 'Physics 12 special topic · Energy bands in solids' },
-      prerequisites: ['p12-quantum', 'p12-rectifier'], related: ['p12-em-waves'] }
+      prerequisites: ['p12-quantum', 'p12-rectifier'], related: ['p12-em-waves'] },
+    { id: 'p10-surface', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Ly đầy mà chưa tràn', en: 'Full, yet not spilling' },
+      ref: { vi: 'Vật lí 10 · Chất lỏng, phần mở rộng: sức căng bề mặt', en: 'Physics 10 · Liquids, going further: surface tension' },
+      prerequisites: ['p10-pressure', 'p10-force-sum'], related: ['c10-intermolecular'] }
   ]
 });
