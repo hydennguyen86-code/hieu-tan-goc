@@ -2526,6 +2526,18 @@ KL.defineManifest({
     { id: 'c12-bioplastic', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Chiếc túi ba năm dưới biển', en: 'Three years under the sea' },
       ref: { vi: 'Hoá học 12 · Polymer: nhựa sinh học và phân huỷ (mở rộng)', en: 'Chemistry 12 · Polymers: bioplastics and breakdown (extension)' },
-      prerequisites: ['c12-polymer', 'c12-materials'], related: ['c12-ester', 'b10-cleanup'] }
+      prerequisites: ['c12-polymer', 'c12-materials'], related: ['c12-ester', 'b10-cleanup'] },
+    { id: 'b11-muscle', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Bắp chân cứng như đá', en: 'A calf as hard as rock' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: co cơ (mở rộng)', en: 'Biology 11 · Responses in animals: muscle contraction (extension)' },
+      prerequisites: ['b11-nerve', 'b11-synapse'], related: ['b10-respiration', 'b11-sleep'] },
+    { id: 'p12-freezedry', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Trái dâu nhẹ bẫng', en: 'The weightless strawberry' },
+      ref: { vi: 'Vật lí 12 · Vật lí nhiệt: thăng hoa (mở rộng)', en: 'Physics 12 · Thermal physics: sublimation (extension)' },
+      prerequisites: ['p12-states', 'p12-latent'], related: ['c10-intermolecular', 'b11-food-safety'] },
+    { id: 'c12-photochromic', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cặp kính biết trời nắng', en: 'Glasses that know it is sunny' },
+      ref: { vi: 'Hoá học 12 · Kim loại chuyển tiếp: kính đổi màu (mở rộng)', en: 'Chemistry 12 · Transition metals: photochromic lenses (extension)' },
+      prerequisites: ['c12-transition', 'c12-complex'], related: ['c10-redox', 'p12-em-waves'] }
   ]
 });
