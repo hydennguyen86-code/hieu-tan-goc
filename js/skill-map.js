@@ -1471,7 +1471,9 @@
     S('p10-dv-why', 'p10-displacement-velocity', 'phân biệt quãng đường với độ dịch chuyển, tốc độ với vận tốc', 'telling distance from displacement and speed from velocity', 'p10dv-c1 p10dv-p1 p10dv-p2 p10dv-p3 p10dv-a1'),
     S('p10-dv-act', 'p10-displacement-velocity', 'tổng hợp độ dịch chuyển, vận tốc cùng phương và vuông góc', 'combining displacements and velocities along a line and at right angles', 'p10dv-c2 p10dv-p4 p10dv-p5 p10dv-p6 p10dv-a2 p10dv-a3'),
     S('p10-ac-why', 'p10-acceleration', 'hiểu gia tốc là độ đổi vận tốc mỗi giây và dấu của gia tốc', 'understanding acceleration as velocity change per second, and its sign', 'p10ac-c1 p10ac-p1 p10ac-p2 p10ac-p3 p10ac-a1'),
-    S('p10-ac-act', 'p10-acceleration', 'đọc đồ thị vận tốc – thời gian, tính quãng đường và quãng đường phanh', 'reading velocity–time graphs, finding distances and braking distances', 'p10ac-c2 p10ac-p4 p10ac-p5 p10ac-p6 p10ac-a2 p10ac-a3')
+    S('p10-ac-act', 'p10-acceleration', 'đọc đồ thị vận tốc – thời gian, tính quãng đường và quãng đường phanh', 'reading velocity–time graphs, finding distances and braking distances', 'p10ac-c2 p10ac-p4 p10ac-p5 p10ac-p6 p10ac-a2 p10ac-a3'),
+    S('p10-ff-why', 'p10-free-fall', 'giải thích vì sao vật nặng, vật nhẹ rơi như nhau khi không bị cản', 'explaining why heavy and light things fall alike without resistance', 'p10ff-c1 p10ff-p1 p10ff-p2 p10ff-p3 p10ff-a1'),
+    S('p10-ff-act', 'p10-free-fall', 'tính thời gian, quãng rơi, vận tốc chạm đất và đo gia tốc rơi', 'finding falling time, distance and landing velocity, and measuring g', 'p10ff-c2 p10ff-p4 p10ff-p5 p10ff-p6 p10ff-a2 p10ff-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };

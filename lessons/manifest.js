@@ -1546,6 +1546,10 @@ KL.defineManifest({
     { id: 'p10-acceleration', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Gia tốc và chuyển động thẳng biến đổi đều', en: 'Acceleration and uniformly accelerated motion' },
       ref: { vi: 'Vật lí 10 · Chương II Bài 8–9', en: 'Physics 10 · Chapter II Lessons 8–9' },
-      prerequisites: ['p10-displacement-velocity'], related: [] }
+      prerequisites: ['p10-displacement-velocity'], related: [] },
+    { id: 'p10-free-fall', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Sự rơi tự do', en: 'Free fall' },
+      ref: { vi: 'Vật lí 10 · Chương II Bài 10–11', en: 'Physics 10 · Chapter II Lessons 10–11' },
+      prerequisites: ['p10-acceleration'], related: ['p6-weight-gravity'] }
   ]
 });
