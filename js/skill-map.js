@@ -1608,7 +1608,13 @@
     S('c11-ph-why', 'c11-ph', 'hiểu acid mạnh, acid yếu và thang pH', 'understanding strong and weak acids and the pH scale', 'c11ph-c1 c11ph-p1 c11ph-p2 c11ph-p3 c11ph-a1'),
     S('c11-ph-act', 'c11-ph', 'tính pH và thể tích khi chuẩn độ', 'working out pH and titration volumes', 'c11ph-c2 c11ph-p4 c11ph-p5 c11ph-p6 c11ph-a2 c11ph-a3'),
     S('c11-ni-why', 'c11-nitrogen', 'giải thích vì sao N₂ trơ và NH₃ là base', 'explaining why N₂ is inert and NH₃ a base', 'c11ni-c1 c11ni-p1 c11ni-p2 c11ni-p3 c11ni-a1'),
-    S('c11-ni-act', 'c11-nitrogen', 'tính lượng ammonia và số oxi hoá của N', 'working out ammonia amounts and oxidation numbers of N', 'c11ni-c2 c11ni-p4 c11ni-p5 c11ni-p6 c11ni-a2 c11ni-a3')
+    S('c11-ni-act', 'c11-nitrogen', 'tính lượng ammonia và số oxi hoá của N', 'working out ammonia amounts and oxidation numbers of N', 'c11ni-c2 c11ni-p4 c11ni-p5 c11ni-p6 c11ni-a2 c11ni-a3'),
+    S('c11-no-why', 'c11-nox', 'giải thích mưa acid, phú dưỡng và tính oxi hoá của HNO₃', 'explaining acid rain, eutrophication and how HNO₃ oxidises', 'c11no-c1 c11no-p1 c11no-p2 c11no-p3 c11no-a1'),
+    S('c11-no-act', 'c11-nox', 'tính lượng HNO₃ và NO theo phương trình', 'working out HNO₃ and NO from equations', 'c11no-c2 c11no-p4 c11no-p5 c11no-p6 c11no-a2 c11no-a3'),
+    S('c11-su-why', 'c11-sulfur', 'phân biệt H₂SO₄ loãng và đặc, nhận ra ion sulfate', 'telling dilute from concentrated H₂SO₄ and testing for sulfate', 'c11su-c1 c11su-p1 c11su-p2 c11su-p3 c11su-a1'),
+    S('c11-su-act', 'c11-sulfur', 'tính lượng acid và sulfate', 'working out amounts of acid and sulfate', 'c11su-c2 c11su-p4 c11su-p5 c11su-p6 c11su-a2 c11su-a3'),
+    S('c11-se-why', 'c11-separation', 'chọn đúng cách tách và hiểu sắc kí', 'choosing a separation method and understanding chromatography', 'c11se-c1 c11se-p1 c11se-p2 c11se-p3 c11se-a1'),
+    S('c11-se-act', 'c11-separation', 'tính lượng chiết được và số Rf', 'working out amounts extracted and Rf', 'c11se-c2 c11se-p4 c11se-p5 c11se-p6 c11se-a2 c11se-a3')
   ];
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

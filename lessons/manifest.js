@@ -1794,6 +1794,18 @@ KL.defineManifest({
     { id: 'c11-nitrogen', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Nitrogen và ammonia: mở khoá không khí', en: 'Nitrogen and ammonia: unlocking the air' },
       ref: { vi: 'Hoá học 11 · Chương 2 Bài 4, 5', en: 'Chemistry 11 · Chapter 2 Lessons 4, 5' },
-      prerequisites: ['c11-equilibrium'], related: ['c8-fertilizers', 'c10-redox'] }
+      prerequisites: ['c11-equilibrium'], related: ['c8-fertilizers', 'c10-redox'] },
+    { id: 'c11-nox', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Khói xe, mưa chua và cái ao chết cá', en: 'Exhaust, sour rain and a pond of dead fish' },
+      ref: { vi: 'Hoá học 11 · Chương 2 Bài 6', en: 'Chemistry 11 · Chapter 2 Lesson 6' },
+      prerequisites: ['c11-nitrogen'], related: ['c11-ph', 'c10-redox'] },
+    { id: 'c11-sulfur', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Sulfuric acid: loãng hiền, đặc dữ', en: 'Sulfuric acid: mild when dilute, fierce when not' },
+      ref: { vi: 'Hoá học 11 · Chương 2 Bài 7, 8', en: 'Chemistry 11 · Chapter 2 Lessons 7, 8' },
+      prerequisites: ['c11-equilibrium'], related: ['c11-nox', 'c10-redox'] },
+    { id: 'c11-separation', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Tách chất: tìm đúng chỗ khác nhau', en: 'Separating: find where they differ' },
+      ref: { vi: 'Hoá học 11 · Chương 3 Bài 11', en: 'Chemistry 11 · Chapter 3 Lesson 11' },
+      prerequisites: [], related: ['c6-separation', 'c9-ethanol'] }
   ]
 });
