@@ -1818,6 +1818,10 @@ KL.defineManifest({
     { id: 'c11-functional-groups', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Nhóm chức: phần quyết định của phân tử', en: 'Functional groups: the part that decides' },
       ref: { vi: 'Hoá học 11 · Chương 3 Bài 10', en: 'Chemistry 11 · Chapter 3 Lesson 10' },
-      prerequisites: ['c11-ph'], related: ['c9-organic-alkanes', 'c10-intermolecular'] }
+      prerequisites: ['c11-ph'], related: ['c9-organic-alkanes', 'c10-intermolecular'] },
+    { id: 'c11-alkane', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Alkane: bẻ mạch, xếp lại, thế chỗ', en: 'Alkanes: break, rearrange, swap' },
+      ref: { vi: 'Hoá học 11 · Chương 4 Bài 15', en: 'Chemistry 11 · Chapter 4 Lesson 15' },
+      prerequisites: ['c11-isomers'], related: ['c9-organic-alkanes', 'c9-fuels'] }
   ]
 });

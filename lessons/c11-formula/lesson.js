@@ -47,7 +47,7 @@
   var figP2 = card(tile(40, 30, 120, 64, '#fde68a') + [60, 92, 124].map(function (x) { return '<path d="M' + x + ',10 q-10,15 0,20 q10,-5 0,-20 Z" fill="#38bdf8" stroke="' + INK + '" stroke-width="2"/>'; }).join('') + go(180, 62, 236, 62, INK) + big(306, 72, '% H ?', RED, 31), 112);
   var figP3 = card(sticks([[110, 30], [190, 80], [300, 44, RED]], 100) + big(190, 130, '31', INK, 25) + big(300, 130, '46', RED, 25), 142);
   var figP4 = card(tile(20, 22, 150, 60, '#fde68a') + big(95, 62, 'CH₂O: 30', INK, 26) + go(186, 52, 236, 52, INK) + tile(252, 22, 130, 60, '#fecaca') + big(317, 62, '180', RED, 32), 104);
-  var figP5 = card(tile(20, 20, 80, 60, '#e2e8f0') + '<path d="M36,34 H84 L64,58 V72 H56 V58 Z" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' + flame(150, 82) + tile(204, 20, 80, 60, '#dcfce7') + big(244, 60, '1:2', INK, 26) + path('M310,82 H380 M326,82 V60 M346,82 V46 M368,82 V24', RED, 6), 100);
+  var figP5 = card(tile(20, 20, 80, 60, '#dcfce7') + big(60, 60, '1:2', INK, 26) + path('M126,82 H196 M142,82 V60 M162,82 V46 M184,82 V24', RED, 6) + tile(222, 20, 80, 60, '#e2e8f0') + '<path d="M238,34 H286 L266,58 V72 H258 V58 Z" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' + flame(350, 82), 100);
   var figP6 = card(tile(14, 30, 80, 56, '#fde68a') + big(54, 68, 'X', INK, 32) + go(106, 58, 150, 58, '#f97316') + tile(164, 30, 100, 56, '#cbd5e1') + big(214, 68, 'CO₂', INK, 27) + tile(282, 30, 100, 56, '#bae6fd') + big(332, 68, 'H₂O', INK, 27), 114);
   var figA1 = card(sticks([[110, 40], [180, 62], [230, 24], [320, 78, RED]], 102) + big(320, 132, '194', RED, 26), 144);
   var figA2 = card('<ellipse cx="80" cy="60" rx="24" ry="30" fill="#fef3c7" stroke="' + INK + '" stroke-width="3"/>' + big(126, 72, ':', INK, 34) + [160, 200].map(function (x) { return tile(x, 40, 32, 42, '#fff'); }).join('') + go(250, 60, 296, 60, INK) + big(346, 76, '?', RED, 46), 114);
@@ -202,7 +202,7 @@
           {
             id: 'c11fo-p5', type: 'order', kind: 'predict',
             prompt: q('Có một chất mới chiết từ cây. Xếp các bước để tìm công thức phân tử.', 'You have a new substance from a plant. Order the steps to find its molecular formula.'),
-            figure: { svg: figP5, alt: q('Phễu lọc, ngọn lửa, tỉ lệ 1:2, phổ khối.', 'A filter, a flame, the ratio 1:2, a mass spectrum.') },
+            figure: { svg: figP5, alt: q('Tỉ lệ 1:2, phổ khối, phễu lọc, ngọn lửa.', 'The ratio 1:2, a mass spectrum, a filter, a flame.') },
             items: [
               { text: q('Tách cho thật sạch', 'Purify it thoroughly') },
               { text: q('Đốt rồi cân sản phẩm', 'Burn it and weigh the products') },

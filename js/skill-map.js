@@ -1620,7 +1620,9 @@
     S('c11-is-why', 'c11-isomers', 'phân biệt đồng phân, đồng đẳng và cùng một chất', 'telling isomers, homologues and one substance apart', 'c11is-c1 c11is-p1 c11is-p2 c11is-p3 c11is-a1'),
     S('c11-is-act', 'c11-isomers', 'tìm công thức trong dãy đồng đẳng', 'finding formulas in a homologous series', 'c11is-c2 c11is-p4 c11is-p5 c11is-p6 c11is-a2 c11is-a3'),
     S('c11-fg-why', 'c11-functional-groups', 'nhận ra nhóm chức trong công thức và trên phổ hồng ngoại', 'spotting functional groups in formulas and infrared spectra', 'c11fg-c1 c11fg-p1 c11fg-p2 c11fg-p3 c11fg-a1'),
-    S('c11-fg-act', 'c11-functional-groups', 'tính lượng chất theo số nhóm chức', 'working out amounts from the number of functional groups', 'c11fg-c2 c11fg-p4 c11fg-p5 c11fg-p6 c11fg-a2 c11fg-a3')
+    S('c11-fg-act', 'c11-functional-groups', 'tính lượng chất theo số nhóm chức', 'working out amounts from the number of functional groups', 'c11fg-c2 c11fg-p4 c11fg-p5 c11fg-p6 c11fg-a2 c11fg-a3'),
+    S('c11-ak-why', 'c11-alkane', 'phân biệt phản ứng thế, cracking và reforming', 'telling substitution, cracking and reforming apart', 'c11ak-c1 c11ak-p1 c11ak-p2 c11ak-p3 c11ak-a1'),
+    S('c11-ak-act', 'c11-alkane', 'đếm nguyên tử để tìm sản phẩm chưa biết', 'counting atoms to find an unknown product', 'c11ak-c2 c11ak-p4 c11ak-p5 c11ak-p6 c11ak-a2 c11ak-a3')
   ];
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
