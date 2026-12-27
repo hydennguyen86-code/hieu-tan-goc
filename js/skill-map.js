@@ -1572,5 +1572,18 @@
     S('b10-fe-act', 'b10-ferment', 'tính lượng biogas và chất bẩn còn lại', 'working out biogas and the dirt left over', 'b10fe-c2 b10fe-p4 b10fe-p5 b10fe-p6 b10fe-a2 b10fe-a3')
   ];
 
-  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
+  /* ---------- Vật lí 11 ---------- */
+  var ly11 = [
+    S('p11-os-why', 'p11-oscillation', 'đọc biên độ, chu kì, tần số và hiểu lực kéo về', 'reading amplitude, period and frequency and understanding the pull back', 'p11os-c1 p11os-p1 p11os-p2 p11os-p3 p11os-a1'),
+    S('p11-os-act', 'p11-oscillation', 'tính quãng đường, tốc độ lớn nhất và chỉnh chu kì con lắc', 'finding distances and top speed, and adjusting a pendulum’s period', 'p11os-c2 p11os-p4 p11os-p5 p11os-p6 p11os-a2 p11os-a3'),
+    S('p11-re-why', 'p11-resonance', 'phân biệt dao động tắt dần, cưỡng bức và cộng hưởng', 'telling damped, forced and resonant oscillations apart', 'p11re-c1 p11re-p1 p11re-p2 p11re-p3 p11re-a1'),
+    S('p11-re-act', 'p11-resonance', 'tính tốc độ gây cộng hưởng và biên độ còn lại', 'finding the speed that causes resonance and the amplitude left', 'p11re-c2 p11re-p4 p11re-p5 p11re-p6 p11re-a2 p11re-a3'),
+    S('p11-wa-why', 'p11-waves', 'phân biệt sóng ngang, sóng dọc, sóng điện từ và thứ sóng mang đi', 'telling transverse, longitudinal and electromagnetic waves apart and what waves carry', 'p11wa-c1 p11wa-p1 p11wa-p2 p11wa-p3 p11wa-a1'),
+    S('p11-wa-act', 'p11-waves', 'dùng v = λf để tính tốc độ, bước sóng, khoảng cách', 'using v = λf to find speed, wavelength and distance', 'p11wa-c2 p11wa-p4 p11wa-p5 p11wa-p6 p11wa-a2 p11wa-a3'),
+    S('p11-in-why', 'p11-interference', 'hiểu hai sóng gặp nhau thì cộng hoặc triệt, và cần nguồn kết hợp', 'understanding how waves add or cancel and why sources must be coherent', 'p11in-c1 p11in-p1 p11in-p2 p11in-p3 p11in-a1'),
+    S('p11-in-act', 'p11-interference', 'dùng hiệu đường đi và công thức khoảng vân', 'using path difference and the fringe formula', 'p11in-c2 p11in-p4 p11in-p5 p11in-p6 p11in-a2 p11in-a3'),
+    S('p11-st-why', 'p11-standing', 'hiểu sóng dừng là sóng tới gặp sóng phản xạ, có nút và bụng', 'understanding standing waves as a wave meeting its reflection, with nodes and antinodes', 'p11st-c1 p11st-p1 p11st-p2 p11st-p3 p11st-a1'),
+    S('p11-st-act', 'p11-standing', 'tìm bước sóng và tốc độ từ sóng dừng', 'finding wavelength and speed from standing waves', 'p11st-c2 p11st-p4 p11st-p5 p11st-p6 p11st-a2 p11st-a3')
+  ];
+  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

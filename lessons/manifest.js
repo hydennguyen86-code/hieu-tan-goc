@@ -1730,6 +1730,26 @@ KL.defineManifest({
     { id: 'b10-ferment', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Vi sinh vật: thợ tí hon làm thuê', en: 'Microbes: tiny workers for hire' },
       ref: { vi: 'Sinh học 10 · Chương 6 Bài 22', en: 'Biology 10 · Chapter 6 Lesson 22' },
-      prerequisites: ['b10-microbes', 'b10-respiration'], related: ['b10-cell-tech', 'b6-bacteria'] }
+      prerequisites: ['b10-microbes', 'b10-respiration'], related: ['b10-cell-tech', 'b6-bacteria'] },
+    { id: 'p11-oscillation', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Dao động điều hoà: nhịp đi rồi về', en: 'Simple harmonic motion: there and back again' },
+      ref: { vi: 'Vật lí 11 · Chương I Bài 1–3, 5', en: 'Physics 11 · Chapter I Lessons 1–3, 5' },
+      prerequisites: [], related: ['p10-circular', 'p10-energy', 'p10-free-fall'] },
+    { id: 'p11-resonance', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cộng hưởng: đẩy đúng nhịp', en: 'Resonance: pushing in time' },
+      ref: { vi: 'Vật lí 11 · Chương I Bài 6', en: 'Physics 11 · Chapter I Lesson 6' },
+      prerequisites: ['p11-oscillation'], related: ['p10-energy', 'p10-drag'] },
+    { id: 'p11-waves', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Sóng: chạy đi mà ở lại', en: 'Waves: moving on, staying put' },
+      ref: { vi: 'Vật lí 11 · Chương II Bài 8, 9, 11', en: 'Physics 11 · Chapter II Lessons 8, 9, 11' },
+      prerequisites: ['p11-oscillation'], related: ['p11-resonance'] },
+    { id: 'p11-interference', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Giao thoa: sóng cộng sóng', en: 'Interference: wave plus wave' },
+      ref: { vi: 'Vật lí 11 · Chương II Bài 12', en: 'Physics 11 · Chapter II Lesson 12' },
+      prerequisites: ['p11-waves'], related: ['p11-oscillation'] },
+    { id: 'p11-standing', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Sóng dừng: vì sao đàn và sáo có nốt', en: 'Standing waves: how strings and flutes get notes' },
+      ref: { vi: 'Vật lí 11 · Chương II Bài 13, 15', en: 'Physics 11 · Chapter II Lessons 13, 15' },
+      prerequisites: ['p11-interference', 'p11-waves'], related: ['p11-resonance'] }
   ]
 });
