@@ -2058,6 +2058,10 @@ KL.defineManifest({
     { id: 'c12-hardwater', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Lớp vảy trắng trong ấm nước', en: 'The white crust in the kettle' },
       ref: { vi: 'Hoá học 12 · Chương 7 Bài 25', en: 'Chemistry 12 · Chapter 7 Lesson 25' },
-      prerequisites: ['c12-alkali', 'c12-soap'], related: ['c9-metals'] }
+      prerequisites: ['c12-alkali', 'c12-soap'], related: ['c9-metals'] },
+    { id: 'c12-transition', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Vỏ chai xanh, tấm kính trong', en: 'A green bottle, a clear pane' },
+      ref: { vi: 'Hoá học 12 · Chương 8 Bài 27', en: 'Chemistry 12 · Chapter 8 Lesson 27' },
+      prerequisites: ['c12-metals', 'c12-corrosion'], related: ['c10-redox'] }
   ]
 });
