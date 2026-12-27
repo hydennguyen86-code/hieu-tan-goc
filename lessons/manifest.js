@@ -2478,6 +2478,18 @@ KL.defineManifest({
     { id: 'c10-glow', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Con đom đóm trên tay', en: 'A firefly on your hand' },
       ref: { vi: 'Hoá học 10 · Năng lượng hoá học: phát quang hoá học (mở rộng)', en: 'Chemistry 10 · Chemical energy: chemiluminescence (extension)' },
-      prerequisites: ['c10-enthalpy', 'c10-orbitals'], related: ['c10-arrhenius', 'c10-hess'] }
+      prerequisites: ['c10-enthalpy', 'c10-orbitals'], related: ['c10-arrhenius', 'c10-hess'] },
+    { id: 'b11-aed', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cú sốc điện trong phim', en: 'The shock in the film' },
+      ref: { vi: 'Sinh học 11 · Tuần hoàn: điện tim, ép tim và máy sốc tim (mở rộng)', en: 'Biology 11 · Circulation: heart rhythm, compressions and the AED (extension)' },
+      prerequisites: ['b11-circulation'], related: ['b11-blood-pressure', 'b11-nerve'] },
+    { id: 'p10-lift', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Thổi trên tờ giấy', en: 'Blowing over a sheet of paper' },
+      ref: { vi: 'Vật lí 10 · Lực cản và lực nâng: cánh máy bay (mở rộng)', en: 'Physics 10 · Drag and lift: aeroplane wings (extension)' },
+      prerequisites: ['p10-action-reaction', 'p10-drag'], related: ['p10-pressure', 'p10-dynamics'] },
+    { id: 'c12-maillard', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Miếng luộc, miếng áp chảo', en: 'One slice boiled, one slice fried' },
+      ref: { vi: 'Hoá học 12 · Protein và glucose: phản ứng Maillard (mở rộng)', en: 'Chemistry 12 · Protein and glucose: the Maillard reaction (extension)' },
+      prerequisites: ['c12-protein', 'c12-glucose'], related: ['c12-gluten', 'c12-sucrose'] }
   ]
 });
