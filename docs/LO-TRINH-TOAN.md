@@ -19,19 +19,19 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Số và phép tính | m3-fractions | `fr-equal` một phần mấy: các phần phải bằng nhau | 5 | 7 | — | 11 | — |
 | Số và phép tính | m3-fractions | `fr-compare` so sánh một phần hai, một phần ba, một phần tư | 6 | 7 | — | 12 | — |
 | Số và phép tính | m3-fractions | `fr-of` tìm một phần mấy của một số | 5 | 11 | — | 15 | — |
-| Các số đến 10 000 | m3-numbers-10000 | `n4-read` đọc, viết và phân tích số có bốn chữ số | 7 | 4 | ghk2×3, t1×5 | 10 | — |
-| Các số đến 10 000 | m3-numbers-10000 | `n4-compare` so sánh, sắp xếp số có bốn chữ số | 5 | 4 | t1×4 | 8 | — |
-| Các số đến 10 000 | m3-numbers-10000 | `n4-round` làm tròn số đến hàng chục, hàng trăm | 4 | 4 | ghk2×1, hk2×1, t1×3 | 7 | — |
+| Các số đến 10 000 | m3-numbers-10000 | `n4-read` đọc, viết và phân tích số có bốn chữ số | 7 | 6 | ghk2×3, t1×5 | 12 | — |
+| Các số đến 10 000 | m3-numbers-10000 | `n4-compare` so sánh, sắp xếp số có bốn chữ số | 5 | 6 | t1×4 | 10 | — |
+| Các số đến 10 000 | m3-numbers-10000 | `n4-round` làm tròn số đến hàng chục, hàng trăm | 4 | 6 | ghk2×1, hk2×1, t1×3 | 9 | — |
 | Các số đến 10 000 | m3-ops-10000 | `o4-addsub` đặt tính cộng, trừ trong phạm vi 10 000 | 8 | 6 | ghk2×2, hk2×1, t2×4 | 13 | — |
 | Các số đến 10 000 | m3-ops-10000 | `o4-muldiv` nhân, chia số có bốn chữ số cho số có một chữ số | 8 | 6 | ghk2×2, hk2×1, t2×4 | 13 | — |
 | Các số đến 10 000 | m3-roman | `ro-read` đọc, viết số La Mã | 10 | 4 | ghk2×1, hk2×1, t1×2 | 13 | — |
 | Các số đến 10 000 | m3-roman | `ro-clock` số La Mã trên mặt đồng hồ | 5 | 4 | ghk2×1, t1×2 | 8 | — |
-| Các số đến 100 000 | m3-numbers-100000 | `n5-read` đọc, viết số có năm chữ số và giá trị của từng chữ số | 9 | 4 | hk2×1, t3×6, t5×2 | 12 | — |
-| Các số đến 100 000 | m3-numbers-100000 | `n5-compare` so sánh, sắp xếp số có năm chữ số | 4 | 4 | hk2×1, t3×3, t5×1 | 7 | — |
-| Các số đến 100 000 | m3-numbers-100000 | `n5-round` làm tròn số đến hàng nghìn, hàng chục nghìn | 5 | 4 | t3×2 | 8 | — |
-| Các số đến 100 000 | m3-ops-100000 | `o5-add` phép cộng có nhớ trong phạm vi 100 000 | 6 | 4 | t3×2 | 9 | — |
-| Các số đến 100 000 | m3-ops-100000 | `o5-sub` phép trừ có nhớ, trừ từ số tròn nghìn | 6 | 4 | hk2×1, t3×2 | 9 | — |
-| Các số đến 100 000 | m3-ops-100000 | `o5-story` chọn phép cộng hay phép trừ cho bài toán có lời văn | 6 | 4 | hk2×1, t3×3 | 9 | — |
+| Các số đến 100 000 | m3-numbers-100000 | `n5-read` đọc, viết số có năm chữ số và giá trị của từng chữ số | 9 | 6 | hk2×1, t3×6, t5×2 | 14 | — |
+| Các số đến 100 000 | m3-numbers-100000 | `n5-compare` so sánh, sắp xếp số có năm chữ số | 4 | 6 | hk2×1, t3×3, t5×1 | 9 | — |
+| Các số đến 100 000 | m3-numbers-100000 | `n5-round` làm tròn số đến hàng nghìn, hàng chục nghìn | 5 | 6 | t3×2 | 10 | — |
+| Các số đến 100 000 | m3-ops-100000 | `o5-add` phép cộng có nhớ trong phạm vi 100 000 | 6 | 6 | t3×2 | 11 | — |
+| Các số đến 100 000 | m3-ops-100000 | `o5-sub` phép trừ có nhớ, trừ từ số tròn nghìn | 6 | 6 | hk2×1, t3×2 | 11 | — |
+| Các số đến 100 000 | m3-ops-100000 | `o5-story` chọn phép cộng hay phép trừ cho bài toán có lời văn | 6 | 6 | hk2×1, t3×3 | 11 | — |
 | Các số đến 100 000 | m3-mental-math | `mm-add-sub` cộng, trừ nhẩm số tròn chục, tròn trăm, tròn nghìn | 5 | 6 | t3×1 | 10 | — |
 | Các số đến 100 000 | m3-mental-math | `mm-mul-div` nhân, chia nhẩm số tròn chục, tròn trăm, tròn nghìn | 5 | 6 | t4×1 | 10 | — |
 | Các số đến 100 000 | m3-mental-math | `mm-zeros` giữ đúng số chữ số 0 khi tính nhẩm | 4 | 6 | t4×1 | 9 | — |
@@ -44,9 +44,9 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 | Đo lường, thời gian và tiền | m3-clock | `ck-cal` ngày, tháng, năm trên tờ lịch | 3 | 8 | hk2×1, t4×4 | 10 | — |
 | Đo lường, thời gian và tiền | m3-money | `mo-count` đếm và so sánh tiền | 9 | 6 | t1×1, t4×2 | 14 | — |
 | Đo lường, thời gian và tiền | m3-money | `mo-change` tính tiền trả lại | 6 | 6 | hk2×1, t4×1 | 11 | — |
-| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-mul` nhân số có năm chữ số với số có một chữ số | 6 | 4 | hk2×1, t4×2 | 9 | — |
-| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-div` chia số có năm chữ số cho số có một chữ số | 9 | 4 | hk2×1, t4×4, t5×1 | 12 | — |
-| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-story` bài toán nhân, chia có hai bước | 3 | 6 | hk2×1 | 8 | — |
+| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-mul` nhân số có năm chữ số với số có một chữ số | 6 | 6 | hk2×1, t4×2 | 11 | — |
+| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-div` chia số có năm chữ số cho số có một chữ số | 9 | 6 | hk2×1, t4×4, t5×1 | 14 | — |
+| Nhân, chia trong phạm vi 100 000 | m3-muldiv-100000 | `m5-story` bài toán nhân, chia có hai bước | 3 | 8 | hk2×1 | 10 | — |
 | Nhân, chia trong phạm vi 100 000 | m3-expressions | `ex-order` thứ tự tính trong biểu thức: nhân, chia trước; cộng, trừ sau | 9 | 6 | t5×1 | 14 | 4 |
 | Nhân, chia trong phạm vi 100 000 | m3-expressions | `ex-left` biểu thức có ngoặc, biểu thức chỉ có cộng trừ hoặc chỉ có nhân chia | 8 | 7 | — | 14 | 4 |
 | Hình học | m3-midpoint | `mp-between` ba điểm thẳng hàng, điểm ở giữa hai điểm | 2 | 5 | — | 6 | — |
