@@ -2298,6 +2298,18 @@ KL.defineManifest({
     { id: 'p12-bands', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Ba mươi năm đi tìm đèn xanh', en: 'Thirty years in search of blue' },
       ref: { vi: 'Chuyên đề Vật lí 12 · Vùng năng lượng của tinh thể chất rắn', en: 'Physics 12 special topic · Energy bands in solids' },
-      prerequisites: ['p12-quantum', 'p12-rectifier'], related: ['p12-em-waves'] }
+      prerequisites: ['p12-quantum', 'p12-rectifier'], related: ['p12-em-waves'] },
+    { id: 'p10-surface', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Ly đầy mà chưa tràn', en: 'Full, yet not spilling' },
+      ref: { vi: 'Vật lí 10 · Chất lỏng, phần mở rộng: sức căng bề mặt', en: 'Physics 10 · Liquids, going further: surface tension' },
+      prerequisites: ['p10-pressure', 'p10-force-sum'], related: ['c10-intermolecular'] },
+    { id: 'c12-fuelcell', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Ly nước trên đường tới Mặt Trăng', en: 'A glass of water on the way to the Moon' },
+      ref: { vi: 'Hoá học 12 · Pin điện và điện phân: pin nhiên liệu', en: 'Chemistry 12 · Cells and electrolysis: fuel cells' },
+      prerequisites: ['c12-battery', 'c12-electrolysis'], related: ['c12-metals'] },
+    { id: 'c10-arrhenius', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Que sáng trong ngăn đá', en: 'The glow stick in the freezer' },
+      ref: { vi: 'Chuyên đề Hoá học 10 · Năng lượng hoạt hoá và phương trình Arrhenius', en: 'Chemistry 10 special topic · Activation energy and the Arrhenius equation' },
+      prerequisites: ['c10-rate', 'c10-enthalpy'], related: ['c10-entropy'] }
   ]
 });

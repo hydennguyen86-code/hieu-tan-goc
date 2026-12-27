@@ -233,7 +233,7 @@
         { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-power', 'p10-energy'] },
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
         { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular'] },
-        { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure'] },
+        { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure', 'p10-surface'] },
         { title: { vi: 'Chuyên đề · Trái Đất và bầu trời', en: 'Special topic · Earth and sky' }, ids: ['p10-tides', 'p10-planets'] },
         { title: { vi: 'Chuyên đề · Vật lí và môi trường', en: 'Special topic · Physics and the environment' }, ids: ['p10-climate'] }
       ] },
@@ -247,7 +247,7 @@
         { title: { vi: 'Chương 5 · Năng lượng hoá học', en: 'Chapter 5 · Chemical energy' }, ids: ['c10-enthalpy'] },
         { title: { vi: 'Chương 6 · Tốc độ phản ứng', en: 'Chapter 6 · Reaction rate' }, ids: ['c10-rate'] },
         { title: { vi: 'Chương 7 · Nhóm halogen', en: 'Chapter 7 · The halogens' }, ids: ['c10-halogens'] },
-        { title: { vi: 'Chuyên đề · Cơ sở hoá học', en: 'Special topic · Chemical foundations' }, ids: ['c10-shapes', 'c10-entropy'] },
+        { title: { vi: 'Chuyên đề · Cơ sở hoá học', en: 'Special topic · Chemical foundations' }, ids: ['c10-shapes', 'c10-entropy', 'c10-arrhenius'] },
         { title: { vi: 'Chuyên đề · Phòng chống cháy nổ', en: 'Special topic · Fire safety' }, ids: ['c10-fire'] }
       ] },
     { id: 'sinhhoc10', grade: 10, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
@@ -315,7 +315,7 @@
         { title: { vi: 'Chương 2 · Carbohydrate', en: 'Chapter 2 · Carbohydrates' }, ids: ['c12-glucose', 'c12-sucrose', 'c12-starch'] },
         { title: { vi: 'Chương 3 · Hợp chất chứa nitrogen', en: 'Chapter 3 · Nitrogen compounds' }, ids: ['c12-amine', 'c12-peptide', 'c12-protein'] },
         { title: { vi: 'Chương 4 · Polymer', en: 'Chapter 4 · Polymers' }, ids: ['c12-polymer', 'c12-materials'] },
-        { title: { vi: 'Chương 5 · Pin điện và điện phân', en: 'Chapter 5 · Cells and electrolysis' }, ids: ['c12-battery', 'c12-electrolysis'] },
+        { title: { vi: 'Chương 5 · Pin điện và điện phân', en: 'Chapter 5 · Cells and electrolysis' }, ids: ['c12-battery', 'c12-electrolysis', 'c12-fuelcell'] },
         { title: { vi: 'Chương 6 · Đại cương về kim loại', en: 'Chapter 6 · Metals' }, ids: ['c12-metals', 'c12-extraction', 'c12-corrosion'] },
         { title: { vi: 'Chương 7 · Nguyên tố nhóm IA và IIA', en: 'Chapter 7 · Groups IA and IIA' }, ids: ['c12-alkali', 'c12-hardwater'] },
         { title: { vi: 'Chương 8 · Kim loại chuyển tiếp và phức chất', en: 'Chapter 8 · Transition metals and complexes' }, ids: ['c12-transition', 'c12-complex'] },

@@ -1531,7 +1531,9 @@
     S('p10-cl2-why', 'p10-climate', 'giải thích hiệu ứng nhà kính bằng cân bằng năng lượng', 'explaining the greenhouse effect by energy balance', 'p10cl2-c1 p10cl2-p1 p10cl2-p2 p10cl2-p3 p10cl2-a1'),
     S('p10-cl2-act', 'p10-climate', 'tính công suất pin mặt trời và tua-bin gió', 'finding the power of panels and wind turbines', 'p10cl2-c2 p10cl2-p4 p10cl2-p5 p10cl2-p6 p10cl2-a2 p10cl2-a3'),
     S('p10-pl-why', 'p10-planets', 'phân biệt sao, hành tinh và vệ tinh', 'telling stars, planets and satellites apart', 'p10pl-c1 p10pl-p1 p10pl-p2 p10pl-p3 p10pl-a1'),
-    S('p10-pl-act', 'p10-planets', 'đoán lúc nào sao Hoả đi lùi', 'predicting when Mars seems to go backward', 'p10pl-c2 p10pl-p4 p10pl-p5 p10pl-p6 p10pl-a2 p10pl-a3')
+    S('p10-pl-act', 'p10-planets', 'đoán lúc nào sao Hoả đi lùi', 'predicting when Mars seems to go backward', 'p10pl-c2 p10pl-p4 p10pl-p5 p10pl-p6 p10pl-a2 p10pl-a3'),
+    S('p10-vt-why', 'p10-surface', 'đoán chất lỏng leo lên hay tụt xuống trong ống hẹp', 'telling whether a liquid climbs or sinks in a narrow tube', 'p10vt-c1 p10vt-p1 p10vt-p2 p10vt-p3 p10vt-a1'),
+    S('p10-vt-act', 'p10-surface', 'biết việc gì làm mặt nước căng thêm hay yếu đi', 'knowing what tightens or weakens a water surface', 'p10vt-c2 p10vt-p4 p10vt-p5 p10vt-p6 p10vt-a2 p10vt-a3')
   ];
 
   var hh10 = [
@@ -1560,7 +1562,9 @@
     S('c10-en-why', 'c10-entropy', 'dùng dấu ΔG để biết phản ứng có tự chạy', 'using the sign of ΔG to tell if a reaction runs', 'c10en-c1 c10en-p1 c10en-p2 c10en-p3 c10en-a1'),
     S('c10-en-act', 'c10-entropy', 'đếm số cách và tìm nhiệt độ phản ứng tự chạy', 'counting arrangements and finding the turning temperature', 'c10en-c2 c10en-p4 c10en-p5 c10en-p6 c10en-a2 c10en-a3'),
     S('c10-sh-why', 'c10-shapes', 'đoán các nhóm electron xoè ra hình gì', 'predicting how electron groups spread out', 'c10sh-c1 c10sh-p1 c10sh-p2 c10sh-p3 c10sh-a1'),
-    S('c10-sh-act', 'c10-shapes', 'gọi tên hình khi có cặp electron riêng', 'naming the shape when lone pairs are present', 'c10sh-c2 c10sh-p4 c10sh-p5 c10sh-p6 c10sh-a2 c10sh-a3')
+    S('c10-sh-act', 'c10-shapes', 'gọi tên hình khi có cặp electron riêng', 'naming the shape when lone pairs are present', 'c10sh-c2 c10sh-p4 c10sh-p5 c10sh-p6 c10sh-a2 c10sh-a3'),
+    S('c10-ar-why', 'c10-arrhenius', 'đoán hằng số tốc độ lớn lên hay nhỏ đi', 'telling whether the rate constant grows or shrinks', 'c10ar-c1 c10ar-p1 c10ar-p2 c10ar-p3 c10ar-a1'),
+    S('c10-ar-act', 'c10-arrhenius', 'biết phản ứng nào nhạy với nhiệt độ hơn', 'knowing which reaction responds more to heat', 'c10ar-c2 c10ar-p4 c10ar-p5 c10ar-p6 c10ar-a2 c10ar-a3')
   ];
 
   var sinh10 = [
@@ -1811,7 +1815,9 @@
     S('c12-wt-why', 'c12-water', 'chọn cách xử lí cho từng loại chất bẩn trong nước', 'choosing a treatment for each kind of dirt in water', 'c12wt-c1 c12wt-p1 c12wt-p2 c12wt-p3 c12wt-a1'),
     S('c12-wt-act', 'c12-water', 'tính lượng phèn và chlorine cần dùng', 'finding the alum and chlorine needed', 'c12wt-c2 c12wt-p4 c12wt-p5 c12wt-p6 c12wt-a2 c12wt-a3'),
     S('c12-me-why', 'c12-mechanism', 'nhận ra kiểu đứt liên kết: gốc tự do hay ion', 'telling whether a bond splits into radicals or ions', 'c12me-c1 c12me-p1 c12me-p2 c12me-p3 c12me-a1'),
-    S('c12-me-act', 'c12-mechanism', 'đoán hạt nào đi tìm chỗ dương, chỗ âm', 'predicting which particles seek plus or minus', 'c12me-c2 c12me-p4 c12me-p5 c12me-p6 c12me-a2 c12me-a3')
+    S('c12-me-act', 'c12-mechanism', 'đoán hạt nào đi tìm chỗ dương, chỗ âm', 'predicting which particles seek plus or minus', 'c12me-c2 c12me-p4 c12me-p5 c12me-p6 c12me-a2 c12me-a3'),
+    S('c12-fc-why', 'c12-fuelcell', 'chỉ ra electron và H⁺ đi đường nào trong pin nhiên liệu', 'tracing electrons and H⁺ through a fuel cell', 'c12fc-c1 c12fc-p1 c12fc-p2 c12fc-p3 c12fc-a1'),
+    S('c12-fc-act', 'c12-fuelcell', 'đoán điện áp của dãy pin tăng hay giảm', 'telling how the voltage of a row of cells changes', 'c12fc-c2 c12fc-p4 c12fc-p5 c12fc-p6 c12fc-a2 c12fc-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
