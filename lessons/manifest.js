@@ -1674,6 +1674,10 @@ KL.defineManifest({
     { id: 'c10-rate', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Phản ứng nhanh gấp mấy lần?', en: 'How many times faster?' },
       ref: { vi: 'Hoá học 10 · Chương 6 Bài 19', en: 'Chemistry 10 · Chapter 6 Lesson 19' },
-      prerequisites: ['c10-enthalpy'], related: ['c8-reaction-rate'] }
+      prerequisites: ['c10-enthalpy'], related: ['c8-reaction-rate'] },
+    { id: 'c10-halogens', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Bốn anh em halogen', en: 'The halogen family' },
+      ref: { vi: 'Hoá học 10 · Chương 7 Bài 21–22', en: 'Chemistry 10 · Chapter 7 Lessons 21–22' },
+      prerequisites: ['c10-redox', 'c10-trends', 'c10-intermolecular'], related: ['c9-nonmetals'] }
   ]
 });

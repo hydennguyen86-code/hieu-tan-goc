@@ -1538,7 +1538,9 @@
     S('c10-eh-why', 'c10-enthalpy', 'phân biệt toả nhiệt, thu nhiệt và dấu của ΔH', 'telling heat out from heat in and the sign of ΔH', 'c10eh-c1 c10eh-p1 c10eh-p2 c10eh-p3 c10eh-a1'),
     S('c10-eh-act', 'c10-enthalpy', 'tính nhiệt phản ứng từ liên kết và số mol', 'working out reaction heat from bonds and moles', 'c10eh-c2 c10eh-p4 c10eh-p5 c10eh-p6 c10eh-a2 c10eh-a3'),
     S('c10-rt-why', 'c10-rate', 'giải thích tốc độ bằng va chạm và năng lượng hoạt hoá', 'explaining rate by collisions and activation energy', 'c10rt-c1 c10rt-p1 c10rt-p2 c10rt-p3 c10rt-a1'),
-    S('c10-rt-act', 'c10-rate', 'tính tốc độ theo nồng độ và theo bậc 10 °C', 'working out rates from concentration and 10 °C steps', 'c10rt-c2 c10rt-p4 c10rt-p5 c10rt-p6 c10rt-a2 c10rt-a3')
+    S('c10-rt-act', 'c10-rate', 'tính tốc độ theo nồng độ và theo bậc 10 °C', 'working out rates from concentration and 10 °C steps', 'c10rt-c2 c10rt-p4 c10rt-p5 c10rt-p6 c10rt-a2 c10rt-a3'),
+    S('c10-ha-why', 'c10-halogens', 'giải thích xu hướng mạnh yếu trong nhóm halogen', 'explaining the trend in strength among the halogens', 'c10ha-c1 c10ha-p1 c10ha-p2 c10ha-p3 c10ha-a1'),
+    S('c10-ha-act', 'c10-halogens', 'đoán phản ứng của halogen và nhận ra ion halide', 'predicting halogen reactions and spotting halide ions', 'c10ha-c2 c10ha-p4 c10ha-p5 c10ha-p6 c10ha-a2 c10ha-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
