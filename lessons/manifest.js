@@ -1786,6 +1786,10 @@ KL.defineManifest({
     { id: 'c11-equilibrium', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Phản ứng đi rồi lại về: cân bằng hoá học', en: 'There and back: chemical equilibrium' },
       ref: { vi: 'Hoá học 11 · Chương 1 Bài 1', en: 'Chemistry 11 · Chapter 1 Lesson 1' },
-      prerequisites: [], related: ['c10-rate', 'c10-enthalpy'] }
+      prerequisites: [], related: ['c10-rate', 'c10-enthalpy'] },
+    { id: 'c11-ph', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'pH kém 1 là chênh bao nhiêu?', en: 'What does one step of pH mean?' },
+      ref: { vi: 'Hoá học 11 · Chương 1 Bài 2', en: 'Chemistry 11 · Chapter 1 Lesson 2' },
+      prerequisites: ['c11-equilibrium'], related: ['c8-acids-bases'] }
   ]
 });
