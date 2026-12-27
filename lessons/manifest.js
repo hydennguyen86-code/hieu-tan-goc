@@ -2094,6 +2094,10 @@ KL.defineManifest({
     { id: 'b12-mendel', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Hai hoa tím sinh ra hoa trắng', en: 'Two purple flowers, one white young' },
       ref: { vi: 'Sinh học 12 · Bài 8', en: 'Biology 12 · Lesson 8' },
-      prerequisites: ['b12-chromosome', 'b12-gene', 'b12-mutation'], related: ['b10-meiosis'] }
+      prerequisites: ['b12-chromosome', 'b12-gene', 'b12-mutation'], related: ['b10-meiosis'] },
+    { id: 'b12-beyond-mendel', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Bố máu A, mẹ máu B, bé máu O', en: 'Dad type A, Mum type B, baby type O' },
+      ref: { vi: 'Sinh học 12 · Bài 9', en: 'Biology 12 · Lesson 9' },
+      prerequisites: ['b12-mendel', 'b12-gene', 'b12-mutation'], related: ['b11-circulation'] }
   ]
 });
