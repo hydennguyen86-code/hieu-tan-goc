@@ -1731,7 +1731,9 @@
     S('c12-aa-why', 'c12-peptide', 'giải thích ion lưỡng cực và nhận ra peptide bằng màu tím', 'explaining zwitterions and spotting peptides by the violet colour', 'c12aa-c1 c12aa-p1 c12aa-p2 c12aa-p3 c12aa-a1'),
     S('c12-aa-act', 'c12-peptide', 'tính số liên kết peptide và khối lượng của mạch', 'working out peptide bonds and the mass of a chain', 'c12aa-c2 c12aa-p4 c12aa-p5 c12aa-p6 c12aa-a2 c12aa-a3'),
     S('c12-pr-why', 'c12-protein', 'giải thích biến tính protein và tính chọn lọc của enzyme', 'explaining protein denaturation and how selective enzymes are', 'c12pr-c1 c12pr-p1 c12pr-p2 c12pr-p3 c12pr-a1'),
-    S('c12-pr-act', 'c12-protein', 'tính lượng đạm từ độ đạm và tốc độ của enzyme', 'working out protein from nitrogen and the speed of an enzyme', 'c12pr-c2 c12pr-p4 c12pr-p5 c12pr-p6 c12pr-a2 c12pr-a3')
+    S('c12-pr-act', 'c12-protein', 'tính lượng đạm từ độ đạm và tốc độ của enzyme', 'working out protein from nitrogen and the speed of an enzyme', 'c12pr-c2 c12pr-p4 c12pr-p5 c12pr-p6 c12pr-a2 c12pr-a3'),
+    S('c12-po-why', 'c12-polymer', 'phân biệt trùng hợp, trùng ngưng và nhựa nhiệt dẻo, nhiệt rắn', 'telling addition from condensation and thermoplastics from thermosets', 'c12po-c1 c12po-p1 c12po-p2 c12po-p3 c12po-a1'),
+    S('c12-po-act', 'c12-polymer', 'tính số mắt xích và lượng monomer cần dùng', 'working out the number of units and the monomer needed', 'c12po-c2 c12po-p4 c12po-p5 c12po-p6 c12po-a2 c12po-a3')
   ];
   KL.skillMap = { hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

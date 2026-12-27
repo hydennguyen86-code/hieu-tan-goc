@@ -2022,6 +2022,10 @@ KL.defineManifest({
     { id: 'c12-protein', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Con cá đi đâu trong thùng nước mắm?', en: 'Where does the fish go in fish sauce?' },
       ref: { vi: 'Hoá học 12 · Chương 3 Bài 10', en: 'Chemistry 12 · Chapter 3 Lesson 10' },
-      prerequisites: ['c12-peptide'], related: ['c9-starch-protein', 'b10-biomolecules'] }
+      prerequisites: ['c12-peptide'], related: ['c9-starch-protein', 'b10-biomolecules'] },
+    { id: 'c12-polymer', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Giọt keo 502 cứng lại nhờ gì?', en: 'What makes superglue set?' },
+      ref: { vi: 'Hoá học 12 · Chương 4 Bài 12', en: 'Chemistry 12 · Chapter 4 Lesson 12' },
+      prerequisites: ['c12-protein'], related: ['c11-unsaturated', 'c12-starch'] }
   ]
 });
