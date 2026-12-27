@@ -1621,7 +1621,9 @@
     S('b10-gm-why', 'b10-gut', 'đoán món ăn được enzyme hay vi khuẩn cắt', 'predicting whether enzymes or bacteria cut a food', 'b10gm-c1 b10gm-p1 b10gm-p2 b10gm-p3 b10gm-a1'),
     S('b10-gm-act', 'b10-gut', 'đoán khu phố vi khuẩn đổi ra sao', 'predicting how the town of gut bacteria changes', 'b10gm-c2 b10gm-p4 b10gm-p5 b10gm-p6 b10gm-a2 b10gm-a3'),
     S('b10-ca-why', 'b10-cancer', 'đoán thói quen làm tăng hay giảm nguy cơ ung thư', 'predicting how habits change the risk of cancer', 'b10ca-c1 b10ca-p1 b10ca-p2 b10ca-p3 b10ca-a1'),
-    S('b10-ca-act', 'b10-cancer', 'đoán tế bào hỏng sẽ dừng hay chia mãi', 'predicting whether a broken cell stops or keeps dividing', 'b10ca-c2 b10ca-p4 b10ca-p5 b10ca-p6 b10ca-a2 b10ca-a3')
+    S('b10-ca-act', 'b10-cancer', 'đoán tế bào hỏng sẽ dừng hay chia mãi', 'predicting whether a broken cell stops or keeps dividing', 'b10ca-c2 b10ca-p4 b10ca-p5 b10ca-p6 b10ca-a2 b10ca-a3'),
+    S('b10-li-why', 'b10-lipids', 'đoán một chất thuộc nhóm lipid nào', 'predicting which group of lipids a substance belongs to', 'b10li-c1 b10li-p1 b10li-p2 b10li-p3 b10li-a1'),
+    S('b10-li-act', 'b10-lipids', 'so năng lượng mỗi gam với đường', 'comparing energy per gram with sugar', 'b10li-c2 b10li-p4 b10li-p5 b10li-p6 b10li-a2 b10li-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */

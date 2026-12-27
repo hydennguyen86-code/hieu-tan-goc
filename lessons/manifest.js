@@ -2354,6 +2354,10 @@ KL.defineManifest({
     { id: 'p10-vault', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Vì sao chưa ai nhảy sào qua 7 mét?', en: 'Why has nobody vaulted 7 metres?' },
       ref: { vi: 'Vật lí 10 · Chuyển hoá và bảo toàn năng lượng', en: 'Physics 10 · Energy transfer and conservation' },
-      prerequisites: ['p10-energy'], related: ['p10-power', 'p10-deform'] }
+      prerequisites: ['p10-energy'], related: ['p10-power', 'p10-deform'] },
+    { id: 'b10-lipids', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Trong bướu lạc đà có gì?', en: 'What is in a camel’s hump?' },
+      ref: { vi: 'Sinh học 10 · Các phân tử sinh học: lipid', en: 'Biology 10 · Biological molecules: lipids' },
+      prerequisites: ['b10-biomolecules'], related: ['c12-ester', 'b11-digestion'] }
   ]
 });
