@@ -1465,7 +1465,21 @@
     S('m10-li-why', 'm10-linear-inequality', 'nghiệm và miền nghiệm là nửa mặt phẳng, điểm thử', 'solutions, half-plane regions and test points', 'm10li-c1 m10li-p1 m10li-p2 m10li-p3 m10li-a1'),
     S('m10-li-act', 'm10-linear-inequality', 'lập bất phương trình từ tình huống thật và đọc hình', 'writing an inequality for a real situation and reading its picture', 'm10li-c2 m10li-p4 m10li-p5 m10li-p6 m10li-a2 m10li-a3'),
     S('m10-ls-why', 'm10-inequality-system', 'miền nghiệm của hệ là phần chung của các nửa mặt phẳng', 'the region of a system is the common part of half-planes', 'm10ls-c1 m10ls-p1 m10ls-p2 m10ls-p3 m10ls-a1'),
-    S('m10-ls-act', 'm10-inequality-system', 'tìm giá trị lớn nhất, nhỏ nhất ở đỉnh miền đa giác trong bài toán thật', 'finding the largest or smallest value at a corner in real problems', 'm10ls-c2 m10ls-p4 m10ls-p5 m10ls-p6 m10ls-a2 m10ls-a3')
+    S('m10-ls-act', 'm10-inequality-system', 'tìm giá trị lớn nhất, nhỏ nhất ở đỉnh miền đa giác trong bài toán thật', 'finding the largest or smallest value at a corner in real problems', 'm10ls-c2 m10ls-p4 m10ls-p5 m10ls-p6 m10ls-a2 m10ls-a3'),
+    S('m10-tv-why', 'm10-trig-values', 'đọc sin, cos, tan của góc trên nửa đường tròn đơn vị', 'reading sin, cos and tan of an angle on the unit semicircle', 'm10tv-c1 m10tv-p1 m10tv-p2 m10tv-p3 m10tv-a1'),
+    S('m10-tv-act', 'm10-trig-values', 'dùng quan hệ góc bù nhau và tính giá trị lượng giác', 'using supplementary angles and finding trigonometric values', 'm10tv-c2 m10tv-p4 m10tv-p5 m10tv-p6 m10tv-a2 m10tv-a3'),
+    S('m10-tr-why', 'm10-triangle-relations', 'vì sao có định lí côsin, định lí sin và chọn đúng định lí', 'why the cosine and sine rules hold and choosing the right one', 'm10tr-c1 m10tr-p1 m10tr-p2 m10tr-p3 m10tr-a1'),
+    S('m10-tr-act', 'm10-triangle-relations', 'giải tam giác, tính diện tích và đo khoảng cách thật', 'solving triangles, finding areas and measuring real distances', 'm10tr-c2 m10tr-p4 m10tr-p5 m10tr-p6 m10tr-a2 m10tr-a3'),
+    S('m10-ve-why', 'm10-vectors', 'phân biệt vectơ với đoạn thẳng; cùng phương, cùng hướng, bằng nhau', 'telling vectors from segments; parallel, same direction, equal', 'm10ve-c1 m10ve-p1 m10ve-p2 m10ve-p3 m10ve-a1'),
+    S('m10-ve-act', 'm10-vectors', 'tìm vectơ bằng nhau và độ dài vectơ trong hình', 'finding equal vectors and vector lengths in figures', 'm10ve-c2 m10ve-p4 m10ve-p5 m10ve-p6 m10ve-a2 m10ve-a3'),
+    S('m10-vs-why', 'm10-vector-sum', 'quy tắc ba điểm, quy tắc hình bình hành và vectơ đối', 'the three-point rule, parallelogram rule and opposite vectors', 'm10vs-c1 m10vs-p1 m10vs-p2 m10vs-p3 m10vs-a1'),
+    S('m10-vs-act', 'm10-vector-sum', 'cộng, trừ vectơ trong hình và bài toán lực, dòng nước', 'adding and subtracting vectors in figures, forces and currents', 'm10vs-c2 m10vs-p4 m10vs-p5 m10vs-p6 m10vs-a2 m10vs-a3'),
+    S('m10-vk-why', 'm10-vector-scalar', 'nhân vectơ với số dương, số âm và điều kiện cùng phương', 'multiplying by positive and negative numbers; the parallel condition', 'm10vk-c1 m10vk-p1 m10vk-p2 m10vk-p3 m10vk-a1'),
+    S('m10-vk-act', 'm10-vector-scalar', 'biểu diễn một vectơ qua hai vectơ, trung điểm và trọng tâm', 'writing a vector through two others, midpoints and centroids', 'm10vk-c2 m10vk-p4 m10vk-p5 m10vk-p6 m10vk-a2 m10vk-a3'),
+    S('m10-vc-why', 'm10-vector-coordinates', 'toạ độ của điểm và của vectơ, cộng trừ theo toạ độ', 'coordinates of points and vectors, adding by coordinates', 'm10vc-c1 m10vc-p1 m10vc-p2 m10vc-p3 m10vc-a1'),
+    S('m10-vc-act', 'm10-vector-coordinates', 'tính độ dài, trung điểm, trọng tâm, xét ba điểm thẳng hàng', 'finding lengths, midpoints, centroids and checking collinear points', 'm10vc-c2 m10vc-p4 m10vc-p5 m10vc-p6 m10vc-a2 m10vc-a3'),
+    S('m10-dp-why', 'm10-dot-product', 'góc giữa hai vectơ, dấu của tích vô hướng và vuông góc', 'the angle between vectors, the sign of the dot product and right angles', 'm10dp-c1 m10dp-p1 m10dp-p2 m10dp-p3 m10dp-a1'),
+    S('m10-dp-act', 'm10-dot-product', 'tính tích vô hướng theo toạ độ, tìm góc và công của lực', 'computing dot products by coordinates, finding angles and work', 'm10dp-c2 m10dp-p4 m10dp-p5 m10dp-p6 m10dp-a2 m10dp-a3')
   ];
   var ly10 = [
     S('p10-dv-why', 'p10-displacement-velocity', 'phân biệt quãng đường với độ dịch chuyển, tốc độ với vận tốc', 'telling distance from displacement and speed from velocity', 'p10dv-c1 p10dv-p1 p10dv-p2 p10dv-p3 p10dv-a1'),
