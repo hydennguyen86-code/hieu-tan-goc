@@ -95,7 +95,7 @@
     { id: 'vatly8', grade: 8, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics', exam: 'science8',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 8', en: 'Grade 8 physics' },
       chapters: [
-        { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure', 'p8-fluid-pressure', 'p8-dike', 'p8-siphon', 'p8-boil-pressure', 'p8-water-tower', 'p8-air-pressure', 'p8-buoyancy', 'p8-iceberg', 'p8-floating-house', 'p8-hydrometer'] },
+        { title: { vi: 'Chương III · Khối lượng riêng và áp suất', en: 'Chapter III · Density and pressure' }, ids: ['p8-density', 'p8-pressure', 'p8-fluid-pressure', 'p8-water-clock', 'p8-dike', 'p8-siphon', 'p8-boil-pressure', 'p8-water-tower', 'p8-air-pressure', 'p8-buoyancy', 'p8-iceberg', 'p8-floating-house', 'p8-hydrometer'] },
         { title: { vi: 'Chương IV · Tác dụng làm quay của lực', en: 'Chapter IV · Turning effects of forces' }, ids: ['p8-lever', 'p8-water-pestle', 'p8-water-wheel', 'p8-bike-gears', 'p8-pulley', 'p8-tipping', 'p8-lever-types'] },
         { title: { vi: 'Chương V · Điện', en: 'Chapter V · Electricity' }, ids: ['p8-charges', 'p8-static-uses', 'p8-conductors', 'p8-lightning', 'p8-circuits', 'p8-circuit-protection', 'p8-current-effects', 'p8-meters'] },
         { title: { vi: 'Chương VI · Nhiệt', en: 'Chapter VI · Heat' }, ids: ['p8-thermal-energy', 'p8-ice-salt', 'p8-bath-mix', 'p8-heat-transfer', 'p8-chimney', 'p8-frost', 'p8-cold-box', 'p8-cool-house', 'p8-sea-breeze', 'p8-thermal-expansion'] }
@@ -105,7 +105,7 @@
       chapters: [
         { title: { vi: 'Mở đầu · Hoá chất, thiết bị và an toàn', en: 'Introduction · Lab chemicals, equipment and safety' }, ids: ['c8-lab-safety'] },
         { title: { vi: 'Chương I · Phản ứng hoá học', en: 'Chapter I · Chemical reactions' }, ids: ['c8-reactions', 'c8-firefly', 'c8-pottery', 'c8-indigo', 'c8-rust', 'c8-fire', 'c8-heat-reactions', 'c8-mole', 'c8-balloon-lift', 'c8-solutions', 'c8-salt-field', 'c8-salt-water', 'c8-making-solutions', 'c8-conservation', 'c8-stoichiometry', 'c8-reaction-rate', 'c8-lacquer', 'c8-malt-candy'] },
-        { title: { vi: 'Chương II · Một số hợp chất thông dụng', en: 'Chapter II · Common compounds' }, ids: ['c8-acids-bases', 'c8-do-paper', 'c8-soil-ph', 'c8-acid-properties', 'c8-base-properties', 'c8-oxides', 'c8-acid-rain', 'c8-salts', 'c8-iron-water', 'c8-wastewater', 'c8-limescale', 'c8-fertilizers'] }
+        { title: { vi: 'Chương II · Một số hợp chất thông dụng', en: 'Chapter II · Common compounds' }, ids: ['c8-acids-bases', 'c8-ash-cake', 'c8-do-paper', 'c8-soil-ph', 'c8-acid-properties', 'c8-base-properties', 'c8-oxides', 'c8-acid-rain', 'c8-salts', 'c8-iron-water', 'c8-wastewater', 'c8-limescale', 'c8-fertilizers'] }
       ] },
     { id: 'sinhhoc8', grade: 8, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology', exam: 'science8',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 8', en: 'Grade 8 biology' },
