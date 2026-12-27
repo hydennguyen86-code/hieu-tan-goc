@@ -2550,6 +2550,18 @@ KL.defineManifest({
     { id: 'p12-mri', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Cái ống kêu ầm ầm', en: 'The tube that bangs' },
       ref: { vi: 'Vật lí 12 · Chuyên đề Vật lí trong chẩn đoán y học: cộng hưởng từ', en: 'Physics 12 · Topic: physics in medical diagnosis: magnetic resonance' },
-      prerequisites: ['p12-magnetic-field', 'p12-imaging'], related: ['p11-resonance', 'p12-em-waves'] }
+      prerequisites: ['p12-magnetic-field', 'p12-imaging'], related: ['p11-resonance', 'p12-em-waves'] },
+    { id: 'b11-vision', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Bước vào rạp phim tối', en: 'Into a dark cinema' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: thị giác', en: 'Biology 11 · Responses in animals: vision' },
+      prerequisites: ['b11-nerve', 'b11-synapse'], related: ['b8-nerves-senses', 'b12-sex-linked'] },
+    { id: 'p12-spectra', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Vạch vàng lạ trên Mặt Trời', en: 'A strange yellow line on the Sun' },
+      ref: { vi: 'Vật lí 12 · Chuyên đề Vật lí lượng tử: quang phổ vạch của nguyên tử', en: 'Physics 12 · Topic: quantum physics: atomic line spectra' },
+      prerequisites: ['p12-quantum', 'p12-em-waves'], related: ['c10-fireworks', 'p11-doppler'] },
+    { id: 'c12-diaper', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Miếng tã uống cả ly nước', en: 'The nappy that drinks a glass of water' },
+      ref: { vi: 'Hoá học 12 · Polymer: polymer siêu thấm (mở rộng)', en: 'Chemistry 12 · Polymers: superabsorbents (extension)' },
+      prerequisites: ['c12-polymer', 'c12-bioplastic'], related: ['b10-membrane', 'c11-carboxylic'] }
   ]
 });

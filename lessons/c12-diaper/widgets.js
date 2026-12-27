@@ -1,0 +1,164 @@
+/* Widget for c12-diaper: (1) how far superabsorbent beads swell; (2) which way water moves.
+ * Every guess comes before its result; only the first guess of a case counts. Answers follow from found().
+ * Frame copied from p10-pressure. Drawing functions are pure. */
+(function (root) {
+  'use strict';
+  var KL = root.KL;
+  if (!KL || !KL.registerWidget) return;
+  function nb(s) { return s.replace(/(\d) (g|kg\/m³|g\/cm³|kPa|Pa|cm³|cm|g|N\/m|rad\/s|kg·m\/s|N·m|Hz|J|W|m\/s²|m\/s|kN|N|kg|m|s)(?![a-zà-ỹ\/])/g, '$1\u00a0$2'); }
+  function q(vi, en) { return { vi: nb(vi), en: nb(en) }; }
+
+  /** First tries of a group of cases. A miss locks the case until a NEW case is right the first time;
+   *  when every case left is locked, all of them open again. */
+  function marks(ids) {
+    var ok = {}, lock = {};
+    return {
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
+          }
+        }
+        return out;
+      }
+    };
+  }
+
+  /* ---------- drawings ---------- */
+  var INK = '#0f172a', BLUE = '#1d4ed8', RED = '#dc2626', ORANGE = '#b45309', GREEN = '#15803d';
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function path(d, stroke, w, more) { return '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + w + '"' + (more || '') + '/>'; }
+  function dot(x, y, r, fill, stroke) { return '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r + '" fill="' + fill + '" stroke="' + (stroke || INK) + '" stroke-width="2"/>'; }
+  function same(x, y, s, fill) { return KL.svg.t(x, y, s, s, { size: 21, weight: 700, fill: fill || INK }); }
+  function minus(n) { return String(n).replace('-', '−'); }
+
+  /* ---------- cases ---------- */
+  function dec(n) { return { vi: String(n).replace('.', ',').replace('-', '−'), en: String(n).replace('-', '−') }; }
+  function num(x, y, n, unit, fill, size) { var d = dec(n); return KL.svg.t(x, y, d.vi + '\u00a0' + unit, d.en + '\u00a0' + unit, { size: size || 22, weight: 800, fill: fill || INK }); }
+  function lab(x, y, vi, en, fill) { return KL.svg.t(x, y, vi, en, { size: 22, weight: 700, fill: fill || INK }); }
+  function opts(keys, unit) { return keys.map(function (n) { if (typeof n !== 'number') return n; var d = dec(n); return q(d.vi + ' ' + unit, d.en + ' ' + unit); }); }
+  /** soak game: water = is it watery at all, salt 0 none, 1 some, 2 plenty. way game: pull inwards against pull outwards. */
+  function found(c) { return c.game === 'soak' ? (!c.water || c.salt === 2 ? 2 : c.salt) : (c.inn > c.out ? 0 : c.inn === c.out ? 1 : 2); }
+  var SOAK = [q('Nở rất to', 'Swells hugely'), q('Nở vừa vừa', 'Swells a fair bit'), q('Không nở, hoặc xẹp lại', 'No swelling, or it shrinks')];
+  function g1(id, water, salt, answer, vi, e, why) { return { id: id, game: 'soak', water: water, salt: salt, opts: SOAK, answer: answer, ask: q(vi, e), why: why }; }
+  var SOAKS = [
+    g1('a1', 1, 0, 0, 'Thả hạt khô vào nước cất', 'Dry beads dropped into distilled water', q('Bên ngoài gần như không có ion nào.', 'There are almost no ions outside.')),
+    g1('a2', 1, 2, 2, 'Rắc nhiều muối lên hạt đã no nước', 'Plenty of salt shaken over full beads', q('Nước bị kéo ra, gel chảy thành vũng.', 'Water is drawn out and the gel turns to a puddle.')),
+    g1('a3', 0, 0, 2, 'Thả hạt khô vào dầu ăn', 'Dry beads dropped into cooking oil', q('Dầu không ưa ion, hạt nằm trơ ra.', 'Oil does not care for ions; the beads just sit there.')),
+    g1('a4', 1, 1, 1, 'Thả hạt khô vào nước muối nhỏ mắt', 'Dry beads dropped into saline eye drops', q('Có chút muối nên hút kém đi nhiều.', 'A little salt cuts the drinking a lot.')),
+    g1('a5', 1, 1, 1, 'Tã của bé lúc nửa đêm', 'A baby’s nappy at midnight', q('Nước tiểu cũng mặn gần bằng nước muối nhỏ mắt.', 'Urine is about as salty as saline drops.')),
+    g1('a6', 1, 0, 0, 'Thả hạt khô vào nước mưa', 'Dry beads dropped into rainwater', q('Nước mưa rất ít ion.', 'Rainwater has very few ions.'))
+  ];
+  var WAY = [q('Đi vào hạt', 'Into the bead'), q('Vào ra bằng nhau', 'In and out equally'), q('Đi ra khỏi hạt', 'Out of the bead')];
+  function g2(id, inn, out, answer, vi, e, why) { return { id: id, game: 'way', inn: inn, out: out, opts: WAY, answer: answer, ask: q(vi, e), why: why }; }
+  var WAYS = [
+    g2('b1', 1, 3, 2, 'Hạt no nước, chuyển sang ngâm nước muối đậm', 'A full bead moved into strong brine', q('Ngoài hạt giờ đông ion hơn trong hạt.', 'There are now more ions outside than in.')),
+    g2('b2', 3, 0, 0, 'Hạt khô vừa chạm nước máy', 'A dry bead just touching tap water', q('Trong hạt chen chúc ion natri.', 'The bead is crowded with sodium ions.')),
+    g2('b3', 2, 0, 0, 'Hạt đã xẹp vì muối, rửa sạch rồi ngâm nước cất', 'A bead shrunk by salt, rinsed, then put in distilled water', q('Muối đi rồi, hạt lại nở.', 'With the salt gone it swells again.')),
+    g2('b4', 1, 1, 1, 'Hạt ngâm nước cất qua đêm, sáng ra không lớn thêm nữa', 'A bead left overnight in distilled water, no longer growing', q('Lưới đã căng, kéo lại vừa bằng sức hút.', 'The net is taut and pulls back just as hard.')),
+    g2('b5', 1, 1, 1, 'Hạt nằm trong nước muối loãng đã lâu, cỡ không đổi', 'A bead long in weak salt water, its size steady', q('Vẫn có nước vào, có nước ra, nhưng bằng nhau.', 'Water still moves both ways, but equally.')),
+    g2('b6', 0, 1, 2, 'Hạt no nước để trên đĩa ngoài nắng', 'A full bead on a plate in the sun', q('Nước bay hơi dần, vài ngày sau hạt khô lại.', 'Water evaporates and in some days the bead is dry.'))
+  ];
+  var GAMES = [
+    { id: 'soak', task: 'c12dy-t1', name: q('Thả hạt vào', 'Drop the beads in'), rule: q('Hạt siêu thấm sẽ thế nào?', 'What will the beads do?'), cases: SOAKS },
+    { id: 'way', task: 'c12dy-t2', name: q('Nước đi hướng nào', 'Which way does water go'), rule: q('Tính chung lại, nước đang đi đâu?', 'On balance, where is the water going?'), cases: WAYS }
+  ];
+  var NEED = 4;
+
+  function big(x, y, s, fill, size) { return KL.svg.t(x, y, s, s, { size: size || 26, weight: 800, fill: fill || INK }); }
+  function bead(r) { return '<circle cx="200" cy="138" r="' + r + '" fill="#bae6fd" stroke="' + INK + '" stroke-width="7"/>'; }
+  function arrow(x1, x2) { var d = x2 > x1 ? -14 : 14; return path('M' + x1 + ',138 H' + x2 + ' M' + (x2 + d) + ',124 L' + x2 + ',138 L' + (x2 + d) + ',152', BLUE, 9); }
+  function draw(c, done) {
+    var s = '<rect width="400" height="274" rx="16" fill="#f0f9ff"/>', n = found(c);
+    if (!done) return s + big(200, 172, '?', RED, 96);
+    s += '<g class="found" data-n="' + n + '">';
+    if (c.game === 'soak') return s + bead([98, 56, 18][n]) + '</g>';
+    s += bead(50);
+    return s + (n === 0 ? arrow(60, 132) + arrow(340, 268) : n === 2 ? arrow(132, 60) + arrow(268, 340) : arrow(60, 132) + arrow(268, 340)) + '</g>';
+  }
+
+  var AGAIN = q(' Con đoán đúng một câu mới rồi hãy quay lại câu này.', ' Get a new one right, then come back to this one.');
+  var REOPEN = q(' Các câu còn lại đã mở lại, con bấm vào một câu để thử tiếp.', ' The remaining ones are open again. Press one to go on.');
+  var FREED = q(' Câu đoán sai lúc trước đã mở lại.', ' The ones you missed are open again.');
+  function join(a, b) { return b ? q(a.vi + b.vi, a.en + b.en) : a; }
+
+  function mount(container, ctx) {
+    var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear;
+    KL.ui.addStyle('c12-diaper-w', '.c12dy .kl-svg{max-width:460px;display:block;margin:.6rem auto}.c12dy .wk-seg{flex-wrap:wrap}.c12dy .wk-seg button{min-height:46px;min-width:48px}.c12dy .wk-group{margin-top:.6rem}');
+    var st = { game: 0, at: [0, 0], shown: [null, null] };   // shown: { id, pick, right, res } while a result is on screen
+    var book = GAMES.map(function (g) { return marks(g.cases.map(function (c) { return c.id; })); });
+    function now() { return GAMES[st.game].cases[st.at[st.game]]; }
+    var wrap = h('div.c12dy'), redraw = [];
+    container.appendChild(wrap);
+
+    /** A labelled group of buttons, made once; look(value) is read again after each press. */
+    function seg(role, label, values, look, press) {
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v), key = o.label.vi + '|' + o.label.en;
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== key) { clear(b.el).appendChild(bi(o.label)); b.was = key; }
+        });
+      });
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(label)]), h('div.wk-seg', { role: 'group', 'data-role': role }, btns.map(function (b) { return b.el; }))]);
+    }
+    var pic = KL.svg.create(400, 274, { alt: q('Hình của câu đang chọn. Kết quả chỉ hiện sau khi con đoán.', 'Picture for the chosen case. The result shows only after the guess.') });
+    pic.setAttribute('data-role', 'picture');
+    var rule = h('div.wk-readout', { 'data-role': 'rule' });
+    var say = h('div.wk-readout', { 'data-role': 'ask' }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
+
+    wrap.appendChild(seg('mode', q('Con chọn trò nào?', 'Which game?'), [0, 1], function (i) { return { pressed: st.game === i, label: GAMES[i].name }; }, function (i) { st.game = i; }));
+    wrap.appendChild(seg('case', q('Câu số', 'Case'), [0, 1, 2, 3, 4, 5], function (i) {
+      var b = book[st.game], id = GAMES[st.game].cases[i].id, m = b.ok[id] ? 'ok' : b.lock[id] ? 'lock' : '', t = String(i + 1) + (m === 'ok' ? ' ✓' : m ? ' ✗' : '');
+      return { pressed: st.at[st.game] === i, mark: m, label: q(t, t) };
+    }, function (i) {
+      var g = st.game, id = GAMES[g].cases[i].id;
+      st.at[g] = i;
+      st.shown[g] = book[g].ok[id] || book[g].lock[id] ? { id: id, old: true } : null;
+    }));
+    wrap.appendChild(rule);
+    wrap.appendChild(say);
+    wrap.appendChild(pic);
+    wrap.appendChild(seg('pick', q('Con đoán', 'Your guess'), [0, 1, 2], function (i) {
+      var s = st.shown[st.game];
+      return { pressed: !!s && s.pick === i, label: now().opts[i] };
+    }, function (i) {
+      var g = st.game, c = now();
+      if (st.shown[g]) { st.shown[g].late = true; return; }   // a result is on screen: choose a case first
+      var right = i === c.answer;
+      st.shown[g] = { id: c.id, pick: i, right: right, res: book[g].guess(c.id, right) };
+      if (book[g].count() >= NEED) ctx.done(GAMES[g].task);
+    }));
+    wrap.appendChild(msg);
+
+    function note() {
+      var g = st.game, s = st.shown[g], n = book[g].count(), c = now();
+      if (!s) return q('Đã đúng ' + n + ' trên ' + NEED + ' câu cần có.', 'Right so far: ' + n + ' of the ' + NEED + ' you need.');
+      if (s.late) return q('Câu này đã hiện kết quả. Con chọn một câu khác nhé.', 'This one already shows its result. Pick another one.');
+      if (s.old) return book[g].ok[s.id] ? join(q('Câu này con đã đoán đúng. ', 'You got this one right. '), c.why) : join(c.why, AGAIN);
+      return join(join(s.right ? q('Đúng. ', 'Right. ') : q('Chưa đúng. ', 'Not yet. '), c.why), s.right ? (s.res.freed ? FREED : null) : s.res.reopened ? REOPEN : AGAIN);
+    }
+    function render() {
+      redraw.forEach(function (f) { f(); });
+      clear(rule).appendChild(bi(GAMES[st.game].rule));
+      clear(say).appendChild(bi(now().ask));
+      pic.innerHTML = draw(now(), !!st.shown[st.game]);
+      clear(msg).appendChild(bi(note()));
+    }
+    render();
+  }
+
+  mount.model = { marks: marks, GAMES: GAMES, NEED: NEED, found: found, num: num, SOAKS: SOAKS, WAYS: WAYS, draw: { path: path, dot: dot, r1: r1 } };
+  KL.registerWidget('c12-diaper/bead-lab', mount);
+})(typeof window !== 'undefined' ? window : globalThis);
