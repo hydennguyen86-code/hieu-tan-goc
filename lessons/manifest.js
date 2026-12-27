@@ -2002,6 +2002,10 @@ KL.defineManifest({
     { id: 'c12-glucose', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Mật ong đóng hạt: có phải đồ giả?', en: 'Honey with grains: is it fake?' },
       ref: { vi: 'Hoá học 12 · Chương 2 Bài 4', en: 'Chemistry 12 · Chapter 2 Lesson 4' },
-      prerequisites: [], related: ['c11-carbonyl', 'c9-lipid-sugars', 'b10-biomolecules'] }
+      prerequisites: [], related: ['c11-carbonyl', 'c9-lipid-sugars', 'b10-biomolecules'] },
+    { id: 'c12-sucrose', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Vắt chanh vào nước đường để làm gì?', en: 'Why squeeze lemon into sugar syrup?' },
+      ref: { vi: 'Hoá học 12 · Chương 2 Bài 5', en: 'Chemistry 12 · Chapter 2 Lesson 5' },
+      prerequisites: ['c12-glucose'], related: ['c9-lipid-sugars'] }
   ]
 });

@@ -291,7 +291,7 @@
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 12', en: 'Grade 12 chemistry' },
       chapters: [
         { title: { vi: 'Chương 1 · Ester, lipid', en: 'Chapter 1 · Esters and lipids' }, ids: ['c12-ester', 'c12-soap'] },
-        { title: { vi: 'Chương 2 · Carbohydrate', en: 'Chapter 2 · Carbohydrates' }, ids: ['c12-glucose'] }
+        { title: { vi: 'Chương 2 · Carbohydrate', en: 'Chapter 2 · Carbohydrates' }, ids: ['c12-glucose', 'c12-sucrose'] }
       ] },
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', exam: 'tnxh3',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
