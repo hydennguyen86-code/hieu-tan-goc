@@ -2210,6 +2210,10 @@ KL.defineManifest({
     { id: 'p12-imaging', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Lớp gel lạnh trên bụng', en: 'Cold gel on the belly' },
       ref: { vi: 'Chuyên đề Vật lí 12 · Chẩn đoán y học', en: 'Physics 12 special topic · Medical imaging' },
-      prerequisites: ['p12-em-waves', 'p12-magnetic-field'], related: ['p7-sound-reflection'] }
+      prerequisites: ['p12-em-waves', 'p12-magnetic-field'], related: ['p7-sound-reflection'] },
+    { id: 'b11-food-safety', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Nồi thịt kho để quên từ trưa', en: 'The stew forgotten since noon' },
+      ref: { vi: 'Chuyên đề Sinh học 11 · An toàn thực phẩm', en: 'Biology 11 special topic · Food safety' },
+      prerequisites: ['b11-digestion'], related: ['b10-microbes'] }
   ]
 });

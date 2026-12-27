@@ -1689,7 +1689,9 @@
     S('b11-ar-why', 'b11-animal-repro', 'phân biệt các kiểu thụ tinh, ra đời và cách em bé bắt đầu', 'telling kinds of fertilisation and birth apart, and how a baby begins', 'b11ar-c1 b11ar-p1 b11ar-p2 b11ar-p3 b11ar-a1'),
     S('b11-ar-act', 'b11-animal-repro', 'tính số cá sống sót và số thuỷ tức nảy chồi', 'working out surviving fish and budding hydras', 'b11ar-c2 b11ar-p4 b11ar-p5 b11ar-p6 b11ar-a2 b11ar-a3'),
     S('b11-wb-why', 'b11-whole-body', 'nối các hệ cơ quan ở người và các quá trình ở cây', 'linking body systems and plant processes', 'b11wb-c1 b11wb-p1 b11wb-p2 b11wb-p3 b11wb-a1'),
-    S('b11-wb-act', 'b11-whole-body', 'tính lượng máu tim bơm lúc nghỉ và lúc chạy', 'working out blood pumped at rest and when running', 'b11wb-c2 b11wb-p4 b11wb-p5 b11wb-p6 b11wb-a2 b11wb-a3')
+    S('b11-wb-act', 'b11-whole-body', 'tính lượng máu tim bơm lúc nghỉ và lúc chạy', 'working out blood pumped at rest and when running', 'b11wb-c2 b11wb-p4 b11wb-p5 b11wb-p6 b11wb-a2 b11wb-a3'),
+    S('b11-fs-why', 'b11-food-safety', 'tìm nguyên nhân ngộ độc và cách phòng tránh', 'finding causes of food poisoning and preventing it', 'b11fs-c1 b11fs-p1 b11fs-p2 b11fs-p3 b11fs-a1'),
+    S('b11-fs-act', 'b11-food-safety', 'tính số vi khuẩn sau nhiều lần gấp đôi', 'counting germs after repeated doubling', 'b11fs-c2 b11fs-p4 b11fs-p5 b11fs-p6 b11fs-a2 b11fs-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
