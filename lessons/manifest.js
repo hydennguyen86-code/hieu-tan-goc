@@ -2050,6 +2050,22 @@ KL.defineManifest({
     { id: 'c12-extraction', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Đãi cát tìm vàng', en: 'Panning for gold' },
       ref: { vi: 'Hoá học 12 · Chương 6 Bài 20', en: 'Chemistry 12 · Chapter 6 Lesson 20' },
-      prerequisites: ['c12-metals', 'c12-electrolysis'], related: ['c9-extraction-alloys'] }
+      prerequisites: ['c12-metals', 'c12-electrolysis'], related: ['c9-extraction-alloys'] },
+    { id: 'c12-alkali', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Ngọn lửa bếp bỗng hoá vàng', en: 'The gas flame turned yellow' },
+      ref: { vi: 'Hoá học 12 · Chương 7 Bài 24', en: 'Chemistry 12 · Chapter 7 Lesson 24' },
+      prerequisites: ['c12-metals', 'c12-electrolysis'], related: ['c9-metals'] },
+    { id: 'c12-hardwater', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Lớp vảy trắng trong ấm nước', en: 'The white crust in the kettle' },
+      ref: { vi: 'Hoá học 12 · Chương 7 Bài 25', en: 'Chemistry 12 · Chapter 7 Lesson 25' },
+      prerequisites: ['c12-alkali', 'c12-soap'], related: ['c9-metals'] },
+    { id: 'c12-transition', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Vỏ chai xanh, tấm kính trong', en: 'A green bottle, a clear pane' },
+      ref: { vi: 'Hoá học 12 · Chương 8 Bài 27', en: 'Chemistry 12 · Chapter 8 Lesson 27' },
+      prerequisites: ['c12-metals', 'c12-corrosion'], related: ['c10-redox'] },
+    { id: 'c12-complex', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Hạt hút ẩm đổi màu', en: 'The beads that change colour' },
+      ref: { vi: 'Hoá học 12 · Chương 8 Bài 28–29', en: 'Chemistry 12 · Chapter 8 Lessons 28–29' },
+      prerequisites: ['c12-transition', 'c12-protein'], related: ['c12-metals'] }
   ]
 });
