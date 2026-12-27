@@ -2150,6 +2150,10 @@ KL.defineManifest({
     { id: 'b12-popecology', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Đàn tuần lộc trên đảo hoang', en: 'Reindeer on an empty island' },
       ref: { vi: 'Sinh học 12 · Bài 24', en: 'Biology 12 · Lesson 24' },
-      prerequisites: ['b12-ecofactors', 'b12-population'], related: ['b8-populations-communities'] }
+      prerequisites: ['b12-ecofactors', 'b12-population'], related: ['b8-populations-communities'] },
+    { id: 'b12-community', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Bãi đá vắng sao biển', en: 'The shore without starfish' },
+      ref: { vi: 'Sinh học 12 · Bài 26', en: 'Biology 12 · Lesson 26' },
+      prerequisites: ['b12-popecology', 'b12-ecofactors'], related: ['b8-populations-communities'] }
   ]
 });
