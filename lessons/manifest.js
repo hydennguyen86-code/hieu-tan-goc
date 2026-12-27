@@ -1958,6 +1958,10 @@ KL.defineManifest({
     { id: 'p12-magnetic-force', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Sợi dây đồng tự quay trên cục pin', en: 'A copper wire spins by itself on a cell' },
       ref: { vi: 'Vật lí 12 · Chương III Bài 15', en: 'Physics 12 · Chapter III Lesson 15' },
-      prerequisites: ['p12-magnetic-field'], related: ['p7-electromagnet'] }
+      prerequisites: ['p12-magnetic-field'], related: ['p7-electromagnet'] },
+    { id: 'p12-induction', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Viên nam châm trôi chậm trong ống đồng', en: 'A magnet drifts down a copper pipe' },
+      ref: { vi: 'Vật lí 12 · Chương III Bài 16', en: 'Physics 12 · Chapter III Lesson 16' },
+      prerequisites: ['p12-magnetic-field'], related: ['p12-magnetic-force', 'p9-induction-ac'] }
   ]
 });
