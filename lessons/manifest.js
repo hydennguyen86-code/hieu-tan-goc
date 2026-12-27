@@ -2070,6 +2070,10 @@ KL.defineManifest({
     { id: 'b12-dna', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Chép sáu tỉ chữ trong tám giờ', en: 'Copying six billion letters in eight hours' },
       ref: { vi: 'Sinh học 12 · Chương 1 Bài 1', en: 'Biology 12 · Chapter 1 Lesson 1' },
-      prerequisites: [], related: ['b10-biomolecules', 'b10-cell-cycle'] }
+      prerequisites: [], related: ['b10-biomolecules', 'b10-cell-cycle'] },
+    { id: 'b12-gene', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vi khuẩn làm insulin cho người', en: 'Bacteria that make human insulin' },
+      ref: { vi: 'Sinh học 12 · Chương 1 Bài 2', en: 'Biology 12 · Chapter 1 Lesson 2' },
+      prerequisites: ['b12-dna', 'c12-protein'], related: ['b10-biomolecules'] }
   ]
 });
