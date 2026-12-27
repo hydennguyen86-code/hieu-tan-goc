@@ -1738,6 +1738,10 @@ KL.defineManifest({
     { id: 'p11-resonance', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Cộng hưởng: đẩy đúng nhịp', en: 'Resonance: pushing in time' },
       ref: { vi: 'Vật lí 11 · Chương I Bài 6', en: 'Physics 11 · Chapter I Lesson 6' },
-      prerequisites: ['p11-oscillation'], related: ['p10-energy', 'p10-drag'] }
+      prerequisites: ['p11-oscillation'], related: ['p10-energy', 'p10-drag'] },
+    { id: 'p11-waves', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Sóng: chạy đi mà ở lại', en: 'Waves: moving on, staying put' },
+      ref: { vi: 'Vật lí 11 · Chương II Bài 8, 9, 11', en: 'Physics 11 · Chapter II Lessons 8, 9, 11' },
+      prerequisites: ['p11-oscillation'], related: ['p11-resonance'] }
   ]
 });
