@@ -2254,6 +2254,10 @@ KL.defineManifest({
     { id: 'c10-entropy', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Dây thun co lại bỗng mát môi', en: 'The band that cools your lip' },
       ref: { vi: 'Chuyên đề Hoá học 10 · Entropy và năng lượng tự do Gibbs', en: 'Chemistry 10 special topic · Entropy and Gibbs energy' },
-      prerequisites: ['c10-enthalpy', 'c10-rate'], related: ['c10-fire', 'p12-latent'] }
+      prerequisites: ['c10-enthalpy', 'c10-rate'], related: ['c10-fire', 'p12-latent'] },
+    { id: 'b12-human-ecology', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Nửa đêm phố vẫn hầm hập', en: 'A stuffy town at midnight' },
+      ref: { vi: 'Chuyên đề Sinh học 12 · Sinh thái nhân văn', en: 'Biology 12 special topic · Human ecology' },
+      prerequisites: ['b12-ecosystem', 'b12-conservation'], related: ['p10-climate'] }
   ]
 });

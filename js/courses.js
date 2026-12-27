@@ -329,7 +329,8 @@
         { title: { vi: 'Chương 6 · Quần xã', en: 'Chapter 6 · Communities' }, ids: ['b12-community'] },
         { title: { vi: 'Chương 7 · Hệ sinh thái', en: 'Chapter 7 · Ecosystems' }, ids: ['b12-ecosystem', 'b12-foodweb', 'b12-succession', 'b12-biosphere'] },
         { title: { vi: 'Chương 8 · Bảo tồn và phục hồi', en: 'Chapter 8 · Conservation and restoration' }, ids: ['b12-conservation'] },
-        { title: { vi: 'Chuyên đề · Kiểm soát sinh học', en: 'Special topic · Biological control' }, ids: ['b12-biocontrol'] }
+        { title: { vi: 'Chuyên đề · Kiểm soát sinh học', en: 'Special topic · Biological control' }, ids: ['b12-biocontrol'] },
+        { title: { vi: 'Chuyên đề · Sinh thái nhân văn', en: 'Special topic · Human ecology' }, ids: ['b12-human-ecology'] }
       ] },
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', exam: 'tnxh3',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },

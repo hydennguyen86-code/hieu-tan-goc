@@ -1850,7 +1850,9 @@
     S('b12-bt-why', 'b12-conservation', 'giữ loài ở đâu và dùng thiên nhiên sao cho lâu bền', 'where to keep species and how to use nature so it lasts', 'b12bt-c1 b12bt-p1 b12bt-p2 b12bt-p3 b12bt-a1'),
     S('b12-bt-act', 'b12-conservation', 'tính số năm đàn hồi lại và số túi ni lông bớt được', 'working out years to recover and plastic bags saved', 'b12bt-c2 b12bt-p4 b12bt-p5 b12bt-p6 b12bt-a2 b12bt-a3'),
     S('b12-bc-why', 'b12-biocontrol', 'phân biệt các cách thiên địch trị loài hại', 'telling how natural enemies beat pests apart', 'b12bc-c1 b12bc-p1 b12bc-p2 b12bc-p3 b12bc-a1'),
-    S('b12-bc-act', 'b12-biocontrol', 'quyết định khi nào cần ra tay', 'deciding when to act', 'b12bc-c2 b12bc-p4 b12bc-p5 b12bc-p6 b12bc-a2 b12bc-a3')
+    S('b12-bc-act', 'b12-biocontrol', 'quyết định khi nào cần ra tay', 'deciding when to act', 'b12bc-c2 b12bc-p4 b12bc-p5 b12bc-p6 b12bc-a2 b12bc-a3'),
+    S('b12-ne-why', 'b12-human-ecology', 'đoán một thay đổi làm phố nóng hay mát', 'predicting whether a change heats or cools a street', 'b12ne-c1 b12ne-p1 b12ne-p2 b12ne-p3 b12ne-a1'),
+    S('b12-ne-act', 'b12-human-ecology', 'so sánh dấu chân của các cách đi lại', 'comparing the footprint of ways to travel', 'b12ne-c2 b12ne-p4 b12ne-p5 b12ne-p6 b12ne-a2 b12ne-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
