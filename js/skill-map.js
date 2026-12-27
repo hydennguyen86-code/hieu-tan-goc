@@ -1503,7 +1503,9 @@
     S('m10-cn-why', 'm10-conics', 'vì sao elip, hypebol, parabol được định nghĩa bằng khoảng cách tới tiêu điểm', 'why ellipses, hyperbolas and parabolas are defined by distances to foci', 'm10cn-c1 m10cn-p1 m10cn-p2 m10cn-p3 m10cn-a1'),
     S('m10-cn-act', 'm10-conics', 'đọc phương trình chính tắc, tìm tiêu điểm và dùng vào tình huống thật', 'reading standard equations, finding foci and using them', 'm10cn-c2 m10cn-p4 m10cn-p5 m10cn-p6 m10cn-a2 m10cn-a3'),
     S('m10-cr-why', 'm10-counting-rules', 'khi nào cộng, khi nào nhân số cách', 'when to add and when to multiply choices', 'm10cr-c1 m10cr-p1 m10cr-p2 m10cr-p3 m10cr-a1'),
-    S('m10-cr-act', 'm10-counting-rules', 'đếm bằng quy tắc cộng, quy tắc nhân và sơ đồ cây', 'counting with the sum rule, product rule and tree diagrams', 'm10cr-c2 m10cr-p4 m10cr-p5 m10cr-p6 m10cr-a2 m10cr-a3')
+    S('m10-cr-act', 'm10-counting-rules', 'đếm bằng quy tắc cộng, quy tắc nhân và sơ đồ cây', 'counting with the sum rule, product rule and tree diagrams', 'm10cr-c2 m10cr-p4 m10cr-p5 m10cr-p6 m10cr-a2 m10cr-a3'),
+    S('m10-pm-why', 'm10-permutations', 'vì sao thứ tự có hay không quyết định công thức đếm', 'why order decides which counting formula applies', 'm10pm-c1 m10pm-p1 m10pm-p2 m10pm-p3 m10pm-a1'),
+    S('m10-pm-act', 'm10-permutations', 'tính hoán vị, chỉnh hợp, tổ hợp trong tình huống thật', 'computing permutations, arrangements and combinations in context', 'm10pm-c2 m10pm-p4 m10pm-p5 m10pm-p6 m10pm-a2 m10pm-a3')
   ];
   var ly10 = [
     S('p10-dv-why', 'p10-displacement-velocity', 'phân biệt quãng đường với độ dịch chuyển, tốc độ với vận tốc', 'telling distance from displacement and speed from velocity', 'p10dv-c1 p10dv-p1 p10dv-p2 p10dv-p3 p10dv-a1'),

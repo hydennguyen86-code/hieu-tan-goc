@@ -1814,6 +1814,10 @@ KL.defineManifest({
     { id: 'm10-counting-rules', grade: 10, subject: 'math', owner: 'Codex',
       title: { vi: 'Quy tắc đếm', en: 'Counting rules' },
       ref: { vi: 'Toán 10 tập hai · Chương VIII Bài 23', en: 'Math 10 Volume 2 · Chapter VIII Lesson 23' },
-      prerequisites: ['m10-sets'], related: [] }
+      prerequisites: ['m10-sets'], related: [] },
+    { id: 'm10-permutations', grade: 10, subject: 'math', owner: 'Codex',
+      title: { vi: 'Hoán vị, chỉnh hợp và tổ hợp', en: 'Permutations and combinations' },
+      ref: { vi: 'Toán 10 tập hai · Chương VIII Bài 24', en: 'Math 10 Volume 2 · Chapter VIII Lesson 24' },
+      prerequisites: ['m10-counting-rules'], related: [] }
   ]
 });
