@@ -1499,7 +1499,9 @@
     S('m10-lp-why', 'm10-line-positions', 'vì sao vectơ pháp tuyến cho biết vị trí tương đối và góc của hai đường thẳng', 'why normal vectors reveal the position and angle of two lines', 'm10lp-c1 m10lp-p1 m10lp-p2 m10lp-p3 m10lp-a1'),
     S('m10-lp-act', 'm10-line-positions', 'tính góc giữa hai đường thẳng và khoảng cách từ điểm tới đường thẳng', 'finding the angle between lines and the distance from a point to a line', 'm10lp-c2 m10lp-p4 m10lp-p5 m10lp-p6 m10lp-a2 m10lp-a3'),
     S('m10-ce-why', 'm10-circle-equation', 'vì sao phương trình đường tròn chính là công thức khoảng cách tới tâm', 'why a circle equation is the distance formula from the centre', 'm10ce-c1 m10ce-p1 m10ce-p2 m10ce-p3 m10ce-a1'),
-    S('m10-ce-act', 'm10-circle-equation', 'viết phương trình đường tròn, tiếp tuyến và xét điểm trong ngoài', 'writing circle and tangent equations and testing inside or outside', 'm10ce-c2 m10ce-p4 m10ce-p5 m10ce-p6 m10ce-a2 m10ce-a3')
+    S('m10-ce-act', 'm10-circle-equation', 'viết phương trình đường tròn, tiếp tuyến và xét điểm trong ngoài', 'writing circle and tangent equations and testing inside or outside', 'm10ce-c2 m10ce-p4 m10ce-p5 m10ce-p6 m10ce-a2 m10ce-a3'),
+    S('m10-cn-why', 'm10-conics', 'vì sao elip, hypebol, parabol được định nghĩa bằng khoảng cách tới tiêu điểm', 'why ellipses, hyperbolas and parabolas are defined by distances to foci', 'm10cn-c1 m10cn-p1 m10cn-p2 m10cn-p3 m10cn-a1'),
+    S('m10-cn-act', 'm10-conics', 'đọc phương trình chính tắc, tìm tiêu điểm và dùng vào tình huống thật', 'reading standard equations, finding foci and using them', 'm10cn-c2 m10cn-p4 m10cn-p5 m10cn-p6 m10cn-a2 m10cn-a3')
   ];
   var ly10 = [
     S('p10-dv-why', 'p10-displacement-velocity', 'phân biệt quãng đường với độ dịch chuyển, tốc độ với vận tốc', 'telling distance from displacement and speed from velocity', 'p10dv-c1 p10dv-p1 p10dv-p2 p10dv-p3 p10dv-a1'),

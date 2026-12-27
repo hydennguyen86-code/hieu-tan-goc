@@ -1806,6 +1806,10 @@ KL.defineManifest({
     { id: 'm10-circle-equation', grade: 10, subject: 'math', owner: 'Codex',
       title: { vi: 'Đường tròn trong mặt phẳng toạ độ', en: 'Circles on the coordinate plane' },
       ref: { vi: 'Toán 10 tập hai · Chương VII Bài 21', en: 'Math 10 Volume 2 · Chapter VII Lesson 21' },
-      prerequisites: ['m10-line-positions'], related: ['m9-circle-intro'] }
+      prerequisites: ['m10-line-positions'], related: ['m9-circle-intro'] },
+    { id: 'm10-conics', grade: 10, subject: 'math', owner: 'Codex',
+      title: { vi: 'Ba đường conic', en: 'The three conics' },
+      ref: { vi: 'Toán 10 tập hai · Chương VII Bài 22', en: 'Math 10 Volume 2 · Chapter VII Lesson 22' },
+      prerequisites: ['m10-circle-equation'], related: [] }
   ]
 });
