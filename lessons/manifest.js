@@ -1802,6 +1802,10 @@ KL.defineManifest({
     { id: 'c11-sulfur', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Sulfuric acid: loãng hiền, đặc dữ', en: 'Sulfuric acid: mild when dilute, fierce when not' },
       ref: { vi: 'Hoá học 11 · Chương 2 Bài 7, 8', en: 'Chemistry 11 · Chapter 2 Lessons 7, 8' },
-      prerequisites: ['c11-equilibrium'], related: ['c11-nox', 'c10-redox'] }
+      prerequisites: ['c11-equilibrium'], related: ['c11-nox', 'c10-redox'] },
+    { id: 'c11-separation', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Tách chất: tìm đúng chỗ khác nhau', en: 'Separating: find where they differ' },
+      ref: { vi: 'Hoá học 11 · Chương 3 Bài 11', en: 'Chemistry 11 · Chapter 3 Lesson 11' },
+      prerequisites: [], related: ['c6-separation', 'c9-ethanol'] }
   ]
 });
