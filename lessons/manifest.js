@@ -2194,6 +2194,10 @@ KL.defineManifest({
     { id: 'p10-position-graph', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Nét vẽ kể chuyện buổi sáng', en: 'A line that tells a morning' },
       ref: { vi: 'Vật lí 10 · Chương II Bài 7', en: 'Physics 10 · Chapter II Lesson 7' },
-      prerequisites: ['p10-displacement-velocity'], related: ['p10-acceleration'] }
+      prerequisites: ['p10-displacement-velocity'], related: ['p10-acceleration'] },
+    { id: 'p10-tides', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Lần nước dâng thứ hai', en: 'The second high water' },
+      ref: { vi: 'Chuyên đề Vật lí 10 · Trái Đất và bầu trời', en: 'Physics 10 special topic · Earth and sky' },
+      prerequisites: ['p10-weight-tension'], related: ['p6-moon'] }
   ]
 });

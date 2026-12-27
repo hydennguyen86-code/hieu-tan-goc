@@ -1525,7 +1525,9 @@
     S('p10-dy-why', 'p10-dynamics', 'chọn vật, vẽ lực và tách trọng lực trên dốc', 'choosing the object, drawing forces and splitting gravity', 'p10dy-c1 p10dy-p1 p10dy-p2 p10dy-p3 p10dy-a1'),
     S('p10-dy-act', 'p10-dynamics', 'tính gia tốc và vận tốc của vật và hệ vật', 'finding acceleration and speed of one or more objects', 'p10dy-c2 p10dy-p4 p10dy-p5 p10dy-p6 p10dy-a2 p10dy-a3'),
     S('p10-xt-why', 'p10-position-graph', 'đọc đồ thị độ dịch chuyển – thời gian', 'reading displacement–time graphs', 'p10xt-c1 p10xt-p1 p10xt-p2 p10xt-p3 p10xt-a1'),
-    S('p10-xt-act', 'p10-position-graph', 'tính vận tốc từ hai điểm trên đồ thị', 'finding velocity from two points on a graph', 'p10xt-c2 p10xt-p4 p10xt-p5 p10xt-p6 p10xt-a2 p10xt-a3')
+    S('p10-xt-act', 'p10-position-graph', 'tính vận tốc từ hai điểm trên đồ thị', 'finding velocity from two points on a graph', 'p10xt-c2 p10xt-p4 p10xt-p5 p10xt-p6 p10xt-a2 p10xt-a3'),
+    S('p10-td-why', 'p10-tides', 'giải thích thuỷ triều, nhật thực và nguyệt thực', 'explaining tides and eclipses', 'p10td-c1 p10td-p1 p10td-p2 p10td-p3 p10td-a1'),
+    S('p10-td-act', 'p10-tides', 'tính giờ và mực nước theo con nước', 'working out tide times and depths', 'p10td-c2 p10td-p4 p10td-p5 p10td-p6 p10td-a2 p10td-a3')
   ];
 
   var hh10 = [
