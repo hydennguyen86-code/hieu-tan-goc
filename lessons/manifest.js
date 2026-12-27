@@ -2310,6 +2310,10 @@ KL.defineManifest({
     { id: 'c10-arrhenius', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Que sáng trong ngăn đá', en: 'The glow stick in the freezer' },
       ref: { vi: 'Chuyên đề Hoá học 10 · Năng lượng hoạt hoá và phương trình Arrhenius', en: 'Chemistry 10 special topic · Activation energy and the Arrhenius equation' },
-      prerequisites: ['c10-rate', 'c10-enthalpy'], related: ['c10-entropy'] }
+      prerequisites: ['c10-rate', 'c10-enthalpy'], related: ['c10-entropy'] },
+    { id: 'b10-prokaryote', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vi khuẩn tím, vi khuẩn hồng', en: 'Purple bacteria, pink bacteria' },
+      ref: { vi: 'Sinh học 10 · Tế bào nhân sơ', en: 'Biology 10 · Prokaryotic cells' },
+      prerequisites: ['b10-cell', 'b10-biomolecules'], related: ['b10-microbes'] }
   ]
 });
