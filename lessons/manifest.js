@@ -1710,6 +1710,10 @@ KL.defineManifest({
     { id: 'b10-microbes', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Vi sinh vật: một con thành triệu con', en: 'Microbes: one becomes a million' },
       ref: { vi: 'Sinh học 10 · Chương 6 Bài 20–21', en: 'Biology 10 · Chapter 6 Lessons 20–21' },
-      prerequisites: ['b10-respiration', 'b10-enzyme'], related: ['b6-bacteria'] }
+      prerequisites: ['b10-respiration', 'b10-enzyme'], related: ['b6-bacteria'] },
+    { id: 'b10-virus', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Virus: bản lệnh đi mượn xưởng', en: 'Viruses: orders in a borrowed shop' },
+      ref: { vi: 'Sinh học 10 · Chương 7 Bài 24–25', en: 'Biology 10 · Chapter 7 Lessons 24–25' },
+      prerequisites: ['b10-cell', 'b10-microbes'], related: ['b6-viruses'] }
   ]
 });

@@ -1559,7 +1559,9 @@
     S('b10-ms-why', 'b10-meiosis', 'giải thích hai lần chia, trao đổi chéo và lỗi không phân li', 'explaining the two divisions, crossing over and nondisjunction', 'b10ms-c1 b10ms-p1 b10ms-p2 b10ms-p3 b10ms-a1'),
     S('b10-ms-act', 'b10-meiosis', 'tính số kiểu giao tử và số tổ hợp', 'working out kinds of gamete and combinations', 'b10ms-c2 b10ms-p4 b10ms-p5 b10ms-p6 b10ms-a2 b10ms-a3'),
     S('b10-mi-why', 'b10-microbes', 'giải thích đường cong sinh trưởng và cách giữ thức ăn an toàn', 'explaining the growth curve and how to keep food safe', 'b10mi-c1 b10mi-p1 b10mi-p2 b10mi-p3 b10mi-a1'),
-    S('b10-mi-act', 'b10-microbes', 'tính số vi khuẩn và thời gian thế hệ', 'working out numbers of bacteria and generation time', 'b10mi-c2 b10mi-p4 b10mi-p5 b10mi-p6 b10mi-a2 b10mi-a3')
+    S('b10-mi-act', 'b10-microbes', 'tính số vi khuẩn và thời gian thế hệ', 'working out numbers of bacteria and generation time', 'b10mi-c2 b10mi-p4 b10mi-p5 b10mi-p6 b10mi-a2 b10mi-a3'),
+    S('b10-vi-why', 'b10-virus', 'giải thích năm bước nhân lên, vaccine và HIV', 'explaining the five steps, vaccines and HIV', 'b10vi-c1 b10vi-p1 b10vi-p2 b10vi-p3 b10vi-a1'),
+    S('b10-vi-act', 'b10-virus', 'tính số virus và số người bị lây', 'working out numbers of viruses and of people infected', 'b10vi-c2 b10vi-p4 b10vi-p5 b10vi-p6 b10vi-a2 b10vi-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
