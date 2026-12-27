@@ -1679,7 +1679,9 @@
     S('p11-am-why', 'p11-timbre', 'biết một việc đổi độ cao, độ to hay âm sắc', 'telling pitch, loudness and timbre apart', 'p11am-c1 p11am-p1 p11am-p2 p11am-p3 p11am-a1'),
     S('p11-am-act', 'p11-timbre', 'biết tần số nào có trong tiếng dây', 'knowing which frequencies a string holds', 'p11am-c2 p11am-p4 p11am-p5 p11am-p6 p11am-a2 p11am-a3'),
     S('p11-fc-why', 'p11-polarised', 'biết tấm lọc cho qua bao nhiêu ánh sáng', 'knowing how much light a filter passes', 'p11fc-c1 p11fc-p1 p11fc-p2 p11fc-p3 p11fc-a1'),
-    S('p11-fc-act', 'p11-polarised', 'nhận ra ánh sáng nào đã phân cực', 'spotting which light is polarised', 'p11fc-c2 p11fc-p4 p11fc-p5 p11fc-p6 p11fc-a2 p11fc-a3')
+    S('p11-fc-act', 'p11-polarised', 'nhận ra ánh sáng nào đã phân cực', 'spotting which light is polarised', 'p11fc-c2 p11fc-p4 p11fc-p5 p11fc-p6 p11fc-a2 p11fc-a3'),
+    S('p11-ld-why', 'p11-black-hole', 'biết cái gì thoát được khỏi Trái Đất', 'knowing what can leave Earth', 'p11ld-c1 p11ld-p1 p11ld-p2 p11ld-p3 p11ld-a1'),
+    S('p11-ld-act', 'p11-black-hole', 'biết sao nào để lại lỗ đen', 'knowing which stars leave black holes', 'p11ld-c2 p11ld-p4 p11ld-p5 p11ld-p6 p11ld-a2 p11ld-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1789,7 +1791,9 @@
     S('b11-pn-why', 'b11-pain', 'biết điều gì làm đau to lên hay nhỏ đi', 'knowing what turns pain up or down', 'b11pn-c1 b11pn-p1 b11pn-p2 b11pn-p3 b11pn-a1'),
     S('b11-pn-act', 'b11-pain', 'biết chỗ đau chưa chắc là chỗ hỏng', 'knowing the sore spot may not be the damaged one', 'b11pn-c2 b11pn-p4 b11pn-p5 b11pn-p6 b11pn-a2 b11pn-a3'),
     S('b11-xg-why', 'b11-bone', 'biết điều gì làm xương dày hay mỏng', 'knowing what thickens or thins bone', 'b11xg-c1 b11xg-p1 b11xg-p2 b11xg-p3 b11xg-a1'),
-    S('b11-xg-act', 'b11-bone', 'chọn được món nhiều calcium', 'picking foods rich in calcium', 'b11xg-c2 b11xg-p4 b11xg-p5 b11xg-p6 b11xg-a2 b11xg-a3')
+    S('b11-xg-act', 'b11-bone', 'chọn được món nhiều calcium', 'picking foods rich in calcium', 'b11xg-c2 b11xg-p4 b11xg-p5 b11xg-p6 b11xg-a2 b11xg-a3'),
+    S('b11-dm-why', 'b11-clotting', 'biết điều gì làm máu dễ đông hay khó đông', 'knowing what makes blood clot more or less', 'b11dm-c1 b11dm-p1 b11dm-p2 b11dm-p3 b11dm-a1'),
+    S('b11-dm-act', 'b11-clotting', 'biết xử trí từng loại vết thương', 'knowing what each wound needs', 'b11dm-c2 b11dm-p4 b11dm-p5 b11dm-p6 b11dm-a2 b11dm-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1883,7 +1887,9 @@
     S('c12-me-why', 'c12-mechanism', 'nhận ra kiểu đứt liên kết: gốc tự do hay ion', 'telling whether a bond splits into radicals or ions', 'c12me-c1 c12me-p1 c12me-p2 c12me-p3 c12me-a1'),
     S('c12-me-act', 'c12-mechanism', 'đoán hạt nào đi tìm chỗ dương, chỗ âm', 'predicting which particles seek plus or minus', 'c12me-c2 c12me-p4 c12me-p5 c12me-p6 c12me-a2 c12me-a3'),
     S('c12-fc-why', 'c12-fuelcell', 'chỉ ra electron và H⁺ đi đường nào trong pin nhiên liệu', 'tracing electrons and H⁺ through a fuel cell', 'c12fc-c1 c12fc-p1 c12fc-p2 c12fc-p3 c12fc-a1'),
-    S('c12-fc-act', 'c12-fuelcell', 'đoán điện áp của dãy pin tăng hay giảm', 'telling how the voltage of a row of cells changes', 'c12fc-c2 c12fc-p4 c12fc-p5 c12fc-p6 c12fc-a2 c12fc-a3')
+    S('c12-fc-act', 'c12-fuelcell', 'đoán điện áp của dãy pin tăng hay giảm', 'telling how the voltage of a row of cells changes', 'c12fc-c2 c12fc-p4 c12fc-p5 c12fc-p6 c12fc-a2 c12fc-a3'),
+    S('c12-cc-why', 'c12-chocolate', 'đoán thứ nào cứng, mềm hay chảy', 'predicting what stays hard, softens or melts', 'c12cc-c1 c12cc-p1 c12cc-p2 c12cc-p3 c12cc-a1'),
+    S('c12-cc-act', 'c12-chocolate', 'nhận ra lớp trắng là gì', 'telling what a white film is', 'c12cc-c2 c12cc-p4 c12cc-p5 c12cc-p6 c12cc-a2 c12cc-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
