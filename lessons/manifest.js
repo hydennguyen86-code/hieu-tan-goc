@@ -2042,6 +2042,10 @@ KL.defineManifest({
     { id: 'c12-metals', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Đập hoài mà vàng không vỡ', en: 'Gold that will not shatter' },
       ref: { vi: 'Hoá học 12 · Chương 6 Bài 18–19', en: 'Chemistry 12 · Chapter 6 Lessons 18–19' },
-      prerequisites: ['c12-battery'], related: ['c9-metals'] }
+      prerequisites: ['c12-battery'], related: ['c9-metals'] },
+    { id: 'c12-corrosion', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Những miếng kẽm dưới vỏ tàu', en: 'Zinc plates under the ship' },
+      ref: { vi: 'Hoá học 12 · Chương 6 Bài 21–22', en: 'Chemistry 12 · Chapter 6 Lessons 21–22' },
+      prerequisites: ['c12-metals', 'c12-battery'], related: ['c9-extraction-alloys'] }
   ]
 });
