@@ -1821,7 +1821,9 @@
     S('b11-sl-why', 'b11-sleep', 'biết điều gì làm mình buồn ngủ', 'knowing what makes you sleepy', 'b11sl-c1 b11sl-p1 b11sl-p2 b11sl-p3 b11sl-a1'),
     S('b11-sl-act', 'b11-sleep', 'nhận ra các giai đoạn của giấc ngủ', 'recognising the stages of sleep', 'b11sl-c2 b11sl-p4 b11sl-p5 b11sl-p6 b11sl-a2 b11sl-a3'),
     S('b11-mu-why', 'b11-muscle', 'biết cơ lấy năng lượng từ đâu', 'knowing where muscle gets its energy', 'b11mu-c1 b11mu-p1 b11mu-p2 b11mu-p3 b11mu-a1'),
-    S('b11-mu-act', 'b11-muscle', 'nhận ra cơ nào đang kéo', 'recognising which muscle pulls', 'b11mu-c2 b11mu-p4 b11mu-p5 b11mu-p6 b11mu-a2 b11mu-a3')
+    S('b11-mu-act', 'b11-muscle', 'nhận ra cơ nào đang kéo', 'recognising which muscle pulls', 'b11mu-c2 b11mu-p4 b11mu-p5 b11mu-p6 b11mu-a2 b11mu-a3'),
+    S('b11-vs-why', 'b11-vision', 'biết lúc nào que, lúc nào nón làm việc', 'knowing when rods and when cones are at work', 'b11vs-c1 b11vs-p1 b11vs-p2 b11vs-p3 b11vs-a1'),
+    S('b11-vs-act', 'b11-vision', 'đoán màu khi trộn ánh sáng', 'predicting the colour of mixed light', 'b11vs-c2 b11vs-p4 b11vs-p5 b11vs-p6 b11vs-a2 b11vs-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1874,7 +1876,9 @@
     S('p12-fd-why', 'p12-freezedry', 'nhận ra chất đổi thể kiểu nào', 'telling which change of state is happening', 'p12fd-c1 p12fd-p1 p12fd-p2 p12fd-p3 p12fd-a1'),
     S('p12-fd-act', 'p12-freezedry', 'đoán thể của nước theo nhiệt độ, áp suất', 'predicting the state of water from temperature and pressure', 'p12fd-c2 p12fd-p4 p12fd-p5 p12fd-p6 p12fd-a2 p12fd-a3'),
     S('p12-mr-why', 'p12-mri', 'biết thứ gì được mang vào phòng máy', 'knowing what may enter the scanner room', 'p12mr-c1 p12mr-p1 p12mr-p2 p12mr-p3 p12mr-a1'),
-    S('p12-mr-act', 'p12-mri', 'chỉnh sóng khớp với nhịp proton', 'matching radio to the protons’ beat', 'p12mr-c2 p12mr-p4 p12mr-p5 p12mr-p6 p12mr-a2 p12mr-a3')
+    S('p12-mr-act', 'p12-mri', 'chỉnh sóng khớp với nhịp proton', 'matching radio to the protons’ beat', 'p12mr-c2 p12mr-p4 p12mr-p5 p12mr-p6 p12mr-a2 p12mr-a3'),
+    S('p12-sp-why', 'p12-spectra', 'đoán dải liền, vạch sáng hay vạch tối', 'predicting band, bright lines or dark lines', 'p12sp-c1 p12sp-p1 p12sp-p2 p12sp-p3 p12sp-a1'),
+    S('p12-sp-act', 'p12-spectra', 'biết khi nào nguyên tử nhả hay nuốt photon', 'knowing when an atom gives out or takes in a photon', 'p12sp-c2 p12sp-p4 p12sp-p5 p12sp-p6 p12sp-a2 p12sp-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -1933,7 +1937,9 @@
     S('c12-bp-why', 'c12-bioplastic', 'đoán món nhựa nào mục khi ủ nóng', 'predicting which plastics rot in hot compost', 'c12bp-c1 c12bp-p1 c12bp-p2 c12bp-p3 c12bp-a1'),
     S('c12-bp-act', 'c12-bioplastic', 'biết nơi vứt làm đổi số phận nhựa', 'knowing how the place changes a plastic’s fate', 'c12bp-c2 c12bp-p4 c12bp-p5 c12bp-p6 c12bp-a2 c12bp-a3'),
     S('c12-ph-why', 'c12-photochromic', 'đoán kính sẫm lại hay trong lại', 'predicting whether the lens darkens or clears', 'c12ph-c1 c12ph-p1 c12ph-p2 c12ph-p3 c12ph-a1'),
-    S('c12-ph-act', 'c12-photochromic', 'nhận ra hạt nào cho, hạt nào nhận electron', 'telling which particle gives and which takes electrons', 'c12ph-c2 c12ph-p4 c12ph-p5 c12ph-p6 c12ph-a2 c12ph-a3')
+    S('c12-ph-act', 'c12-photochromic', 'nhận ra hạt nào cho, hạt nào nhận electron', 'telling which particle gives and which takes electrons', 'c12ph-c2 c12ph-p4 c12ph-p5 c12ph-p6 c12ph-a2 c12ph-a3'),
+    S('c12-dy-why', 'c12-diaper', 'đoán hạt siêu thấm nở nhiều hay ít', 'predicting how far superabsorbent beads swell', 'c12dy-c1 c12dy-p1 c12dy-p2 c12dy-p3 c12dy-a1'),
+    S('c12-dy-act', 'c12-diaper', 'biết nước đi vào hay đi ra khỏi hạt', 'telling whether water enters or leaves the bead', 'c12dy-c2 c12dy-p4 c12dy-p5 c12dy-p6 c12dy-a2 c12dy-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
