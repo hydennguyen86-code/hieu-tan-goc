@@ -1842,6 +1842,10 @@ KL.defineManifest({
     { id: 'm11-trig-functions', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Hàm số lượng giác', en: 'Trigonometric functions' },
       ref: { vi: 'Toán 11 tập một · Chương I Bài 3', en: 'Math 11 Volume 1 · Chapter I Lesson 3' },
-      prerequisites: ['m11-angles'], related: [] }
+      prerequisites: ['m11-angles'], related: [] },
+    { id: 'm11-trig-equations', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Phương trình lượng giác cơ bản', en: 'Basic trigonometric equations' },
+      ref: { vi: 'Toán 11 tập một · Chương I Bài 4', en: 'Math 11 Volume 1 · Chapter I Lesson 4' },
+      prerequisites: ['m11-trig-functions'], related: [] }
   ]
 });
