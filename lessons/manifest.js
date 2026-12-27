@@ -2090,6 +2090,10 @@ KL.defineManifest({
     { id: 'b12-chromosome', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Hai mét DNA trong một tế bào', en: 'Two metres of DNA in one cell' },
       ref: { vi: 'Sinh học 12 · Bài 7', en: 'Biology 12 · Lesson 7' },
-      prerequisites: ['b12-dna', 'b12-gene', 'b12-regulation'], related: ['b10-cell-cycle', 'b10-meiosis'] }
+      prerequisites: ['b12-dna', 'b12-gene', 'b12-regulation'], related: ['b10-cell-cycle', 'b10-meiosis'] },
+    { id: 'b12-mendel', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hai hoa tím sinh ra hoa trắng', en: 'Two purple flowers, one white young' },
+      ref: { vi: 'Sinh học 12 · Bài 8', en: 'Biology 12 · Lesson 8' },
+      prerequisites: ['b12-chromosome', 'b12-gene', 'b12-mutation'], related: ['b10-meiosis'] }
   ]
 });
