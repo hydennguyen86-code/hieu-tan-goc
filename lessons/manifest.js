@@ -2134,6 +2134,14 @@ KL.defineManifest({
     { id: 'b12-darwin', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Đuôi công vướng víu', en: 'The peacock’s awkward tail' },
       ref: { vi: 'Sinh học 12 · Bài 20', en: 'Biology 12 · Lesson 20' },
-      prerequisites: ['b12-evidence', 'b12-population'], related: ['b9-evolution'] }
+      prerequisites: ['b12-evidence', 'b12-population'], related: ['b9-evolution'] },
+    { id: 'b12-synthesis', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Miếng da của báo săn', en: 'The cheetah skin graft' },
+      ref: { vi: 'Sinh học 12 · Bài 21', en: 'Biology 12 · Lesson 21' },
+      prerequisites: ['b12-darwin', 'b12-population', 'b12-chromosome-mutation'], related: ['b9-evolution'] },
+    { id: 'b12-tree', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con nào họ gần cá sấu nhất?', en: 'Who is the crocodile’s nearest kin?' },
+      ref: { vi: 'Sinh học 12 · Bài 22', en: 'Biology 12 · Lesson 22' },
+      prerequisites: ['b12-synthesis', 'b12-evidence'], related: ['b9-evolution'] }
   ]
 });
