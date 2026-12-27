@@ -1678,6 +1678,10 @@ KL.defineManifest({
     { id: 'c10-halogens', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Bốn anh em halogen', en: 'The halogen family' },
       ref: { vi: 'Hoá học 10 · Chương 7 Bài 21–22', en: 'Chemistry 10 · Chapter 7 Lessons 21–22' },
-      prerequisites: ['c10-redox', 'c10-trends', 'c10-intermolecular'], related: ['c9-nonmetals'] }
+      prerequisites: ['c10-redox', 'c10-trends', 'c10-intermolecular'], related: ['c9-nonmetals'] },
+    { id: 'b10-biomolecules', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vài viên gạch, vô số toà nhà', en: 'A few bricks, endless buildings' },
+      ref: { vi: 'Sinh học 10 · Chương 1 Bài 4–5', en: 'Biology 10 · Chapter 1 Lessons 4–5' },
+      prerequisites: ['c10-intermolecular'], related: ['c9-starch-protein', 'b9-dna-gene'] }
   ]
 });

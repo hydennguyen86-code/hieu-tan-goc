@@ -2,6 +2,7 @@
 (function (root) {
   var KL = root.KL = root.KL || {};
   KL.offlineVersions = {
+    "b10-biomolecules": {"w":"sha256:592b9fba0f28002d9f835c18e3cc7ee6c11833c8ab135bc0aafc933d44ed593d","l":"sha256:77007c5707f6e0c749c8b7f1affb808216f64804f3423be874ac1696d752a1d4"},
     "b6-animals": {"w":"sha256:91514a6476268b28abf330f6b325ea552dd7661f441899bcf6dee5a879edb892","l":"sha256:6819d94935e0f561f4cf6142dc7214ef36175ccd8e2e59c3ff26aa6c1adfd818"},
     "b6-bacteria": {"w":"sha256:19d28bd88c8ccbbf50badf9c0255708d071980b6f0202a081c7ea82a1676d8c4","l":"sha256:c79b3cfc2c4c53b23fd61b7c18b45b87eb8bc206c203b94acdf2dfa9ffa9bb98"},
     "b6-biodiversity": {"w":"sha256:123325d99cf80d3cfe04fc6b404521604e5998c1494c1803f7189ff434948ee7","l":"sha256:2759d60155c9802f26f66e35e9801766663a3ad88cc5bb122a7abfa59ac020c6"},
