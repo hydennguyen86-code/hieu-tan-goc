@@ -174,7 +174,7 @@
           {"vi":"Cô giáo muốn treo tranh cân giữa bức tường ngang dài 8 m. Minh đo từ mép trái sang 3 m rồi đánh dấu làm trung điểm. Minh cần dịch dấu sang phải mấy mét?","en":"A teacher wants to hang a picture at the midpoint of an 8 m wall. Minh measures 3 m from the left edge and marks it. How many metres to the right should the mark move?"},
           {"vi":"Dịch sang phải 1 m","en":"Move 1 m to the right"},
           [{"vi":"Dịch sang phải 2 m","en":"Move 2 m to the right","loi":{"vi":"Nếu dịch sang phải 2 m thì dấu sẽ cách mép trái 5 m, mép phải 3 m. Thử tìm trung điểm của 8 m trước.","en":"Moving 2 m puts the mark 5 m from the left and 3 m from the right. Find half of 8 m first."}},
-            {"vi":"Giữ nguyên không cần dịch","en":"Keep it without moving","loi":{"vi":"Ở mức 3 m thì bên trái 3 m, bên phải 5 m nên chưa cách đều hai mép tường.","en":"At 3 m, the left side is 3 m and the right is 5 m, so it is not centreed."}},
+            {"vi":"Giữ nguyên không cần dịch","en":"Keep it without moving","loi":{"vi":"Ở mức 3 m thì bên trái 3 m, bên phải 5 m nên chưa cách đều hai mép tường.","en":"At 3 m, the left side is 3 m and the right is 5 m, so it is not centred."}},
             {"vi":"Dịch sang trái 1 m","en":"Move 1 m to the left","loi":{"vi":"Nếu dịch sang trái 1 m thì bên trái chỉ còn 2 m, càng lệch hơn. Hãy kiểm tra nửa của 8 m.","en":"Moving 1 m left makes the left side only 2 m, even further off centre. Find half of 8 m."}}],
           {"vi":"Trung điểm của bức tường 8 m cách mép trái 8 : 2 = 4 m. Minh mới đo 3 m nên cần dịch sang phải 4 − 3 = 1 m.","en":"The midpoint of an 8 m wall is 8 : 2 = 4 m from the left. Since Minh marked 3 m, he must move 4 − 3 = 1 m right."})
       ]
