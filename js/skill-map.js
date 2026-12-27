@@ -653,6 +653,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-fr-why', 'b8-floating-rice', 'vì sao cây ngập nước thiếu khí và lúa nổi thoát ra bằng cách vươn thân rỗng', 'why flooded plants lack air and floating rice escapes by growing hollow stems', 'b8fr-c1 b8fr-p1 b8fr-p2 b8fr-p3 b8fr-a1'),
+    S('b8-fr-act', 'b8-floating-rice', 'so tốc độ nước dâng với tốc độ vươn, đọc bảng ruộng và chọn giống lúa', 'comparing water rise with stem growth, reading field tables and choosing rice types', 'b8fr-c2 b8fr-p4 b8fr-p5 b8fr-p6 b8fr-a2 b8fr-a3'),
     S('b8-bi-concept', 'b8-biosphere', 'khái niệm sinh quyển và các nhóm khu sinh học', 'the biosphere and its biome groups', 'b8bi-a2 b8bi-a3 b8bi-p5 b8bi-a1'),
     S('b8-bi-land', 'b8-biosphere', 'các khu sinh học trên cạn', 'land biomes', 'b8bi-c1 b8bi-p3 b8bi-p6'),
     S('b8-bi-water', 'b8-biosphere', 'khu sinh học nước ngọt và biển', 'freshwater and marine biomes', 'b8bi-p1 b8bi-p2 b8bi-p4')
@@ -759,6 +761,8 @@
     S('c8-st-yield', 'c8-stoichiometry', 'hiệu suất phản ứng', 'reaction yield', 'c8st-chk1 c8st-p3 c8st-a1 c8st-a2 c8st-a3'),
     S('c8-rr-factors', 'c8-reaction-rate', 'các yếu tố ảnh hưởng tốc độ phản ứng', 'factors affecting reaction rate', 'c8rr-p1 c8rr-p2 c8rr-p3 c8rr-a1 c8rr-a3'),
     S('c8-rr-catalyst', 'c8-reaction-rate', 'chất xúc tác', 'catalysts', 'c8rr-chk1 c8rr-p4 c8rr-a2'),
+    S('c8-mc-why', 'c8-malt-candy', 'vì sao mầm thóc biến tinh bột thành đường mạch nha và nóng quá thì hỏng', 'why sprouted grain turns starch into malt sugar and too much heat ruins it', 'c8mc-c1 c8mc-p1 c8mc-p2 c8mc-p3 c8mc-a1'),
+    S('c8-mc-act', 'c8-malt-candy', 'đọc phép thử tinh bột, tính giờ ủ và chọn cách ủ, cách cô đặc', 'reading starch tests, working out warming hours and choosing how to warm and thicken', 'c8mc-c2 c8mc-p4 c8mc-p5 c8mc-p6 c8mc-a2 c8mc-a3'),
     S('c8-ox-kind', 'c8-oxides', 'nhận biết, gọi tên và phân loại oxide', 'identifying, naming and classifying oxides', 'c8ox-chk1 c8ox-p1 c8ox-p2 c8ox-p4'),
     S('c8-ox-react', 'c8-oxides', 'tính chất hoá học và ứng dụng của oxide', 'reactions and uses of oxides', 'c8ox-p3 c8ox-a1 c8ox-a2 c8ox-a3'),
     S('c8-sa-name', 'c8-salts', 'công thức, tên gọi và tính tan của muối', 'formulas, names and solubility of salts', 'c8sa-chk1 c8sa-p1 c8sa-p3 c8sa-p4'),
