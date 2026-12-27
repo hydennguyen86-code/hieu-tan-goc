@@ -1994,6 +1994,10 @@ KL.defineManifest({
     { id: 'c12-ester', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Dầu ăn chảy, mỡ heo đông', en: 'Runny oil, hard lard' },
       ref: { vi: 'Hoá học 12 · Chương 1 Bài 1', en: 'Chemistry 12 · Chapter 1 Lesson 1' },
-      prerequisites: [], related: ['c11-carboxylic', 'c9-lipid-sugars'] }
+      prerequisites: [], related: ['c11-carboxylic', 'c9-lipid-sugars'] },
+    { id: 'c12-soap', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Tay dính mỡ, nước xối mãi không sạch', en: 'Greasy hands that water will not clean' },
+      ref: { vi: 'Hoá học 12 · Chương 1 Bài 2', en: 'Chemistry 12 · Chapter 1 Lesson 2' },
+      prerequisites: ['c12-ester'], related: ['c9-lipid-sugars', 'c11-functional-groups'] }
   ]
 });
