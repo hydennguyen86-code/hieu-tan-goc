@@ -2162,6 +2162,10 @@ KL.defineManifest({
     { id: 'b12-foodweb', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Cá voi ăn tôm tí hon', en: 'The whale that eats tiny shrimp' },
       ref: { vi: 'Sinh học 12 · Bài 29', en: 'Biology 12 · Lesson 29' },
+      prerequisites: ['b12-ecosystem', 'b12-community'], related: ['b8-ecosystem'] },
+    { id: 'b12-succession', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đảo tro thành rừng', en: 'From ash island to forest' },
+      ref: { vi: 'Sinh học 12 · Bài 30', en: 'Biology 12 · Lesson 30' },
       prerequisites: ['b12-ecosystem', 'b12-community'], related: ['b8-ecosystem'] }
   ]
 });

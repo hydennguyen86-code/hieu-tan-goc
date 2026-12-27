@@ -1804,7 +1804,9 @@
     S('b12-he-why', 'b12-ecosystem', 'thứ gì đi vòng và thứ gì đi một chiều trong hệ', 'what goes round and what goes one way in a system', 'b12he-c1 b12he-p1 b12he-p2 b12he-p3 b12he-a1'),
     S('b12-he-act', 'b12-ecosystem', 'tính phần đạm đất bị hụt và số ngày hồ thay nước', 'working out missing nitrogen and lake renewal days', 'b12he-c2 b12he-p4 b12he-p5 b12he-p6 b12he-a2 b12he-a3'),
     S('b12-fw-why', 'b12-foodweb', 'mỗi bậc giữ được bao nhiêu năng lượng', 'how much energy each level keeps', 'b12fw-c1 b12fw-p1 b12fw-p2 b12fw-p3 b12fw-a1'),
-    S('b12-fw-act', 'b12-foodweb', 'tính hiệu suất và năng lượng tới bậc sau', 'working out efficiency and energy reaching the next level', 'b12fw-c2 b12fw-p4 b12fw-p5 b12fw-p6 b12fw-a2 b12fw-a3')
+    S('b12-fw-act', 'b12-foodweb', 'tính hiệu suất và năng lượng tới bậc sau', 'working out efficiency and energy reaching the next level', 'b12fw-c2 b12fw-p4 b12fw-p5 b12fw-p6 b12fw-a2 b12fw-a3'),
+    S('b12-dt-why', 'b12-succession', 'quần xã nào tới trước, quần xã nào tới sau', 'which community comes first and which comes later', 'b12dt-c1 b12dt-p1 b12dt-p2 b12dt-p3 b12dt-a1'),
+    S('b12-dt-act', 'b12-succession', 'tính số năm ao cạn và số loài khi rừng mọc lại', 'working out pond filling years and species in regrowth', 'b12dt-c2 b12dt-p4 b12dt-p5 b12dt-p6 b12dt-a2 b12dt-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
