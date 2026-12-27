@@ -25,7 +25,7 @@
   function pump(x, y, c) { return '<rect x="' + (x - 19) + '" y="' + (y - 8) + '" width="38" height="42" rx="10" fill="' + (c || '#93c5fd') + '" stroke="' + INK + '" stroke-width="2.5"/>'; }
   function mill(x, y) { return '<rect x="' + (x - 12) + '" y="' + (y - 6) + '" width="24" height="42" fill="#86efac" stroke="' + INK + '" stroke-width="2.5"/>' + dot(x, y + 50, 21, '#86efac'); }
 
-  var figHook = card(dough(90, 40) + go(160, 90, 216, 90, INK) + dough(302, 96, [[276, 90], [302, 62], [328, 92], [300, 98], [480, 54]].map(function (p) { return dot(p[0], p[1], 7, '#fff'); }).join('')) + big(188, 70, '1 h', RED, 24) + lab(90, 154, 'mới nhào', 'just kneaded') + lab(302, 154, 'đã ủ', 'rested'), 190);
+  var figHook = card(dough(90, 40) + go(160, 90, 216, 90, INK) + dough(302, 96, [[276, 90], [302, 62], [328, 92], [300, 98], [320, 54]].map(function (p) { return dot(p[0], p[1], 7, '#fff'); }).join('')) + big(188, 70, '1 h', RED, 24) + lab(90, 154, 'mới nhào', 'just kneaded') + lab(302, 154, 'đã ủ', 'rested'), 190);
 
   /* learning part 1 */
   var figAll = card(sugar(46, 50) + big(84, 59, '+', INK, 28) + big(124, 59, 'O₂', RED, 26) + go(156, 50, 196, 50, INK) + big(232, 59, 'CO₂', INK, 26) + big(276, 59, '+', INK, 28) + big(322, 59, 'H₂O', BLUE, 26) + path('M60,96 h50 v16 h50 v16 h50 v16 h50', ORANGE, 6) + lab(330, 112, 'từng bậc', 'in steps', ORANGE), 160);

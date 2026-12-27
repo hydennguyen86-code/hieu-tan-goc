@@ -1553,7 +1553,9 @@
     S('b10-en-why', 'b10-enzyme', 'giải thích enzyme khớp khe, chậm lại, biến tính và bị ức chế', 'explaining how enzymes fit, slow down, lose shape and are inhibited', 'b10en-c1 b10en-p1 b10en-p2 b10en-p3 b10en-a1'),
     S('b10-en-act', 'b10-enzyme', 'đoán và tính tốc độ enzyme theo điều kiện', 'predicting and working out enzyme rates', 'b10en-c2 b10en-p4 b10en-p5 b10en-p6 b10en-a2 b10en-a3'),
     S('b10-re-why', 'b10-respiration', 'giải thích đường đi của glucose và vai trò của oxygen', 'explaining the path of glucose and the part oxygen plays', 'b10re-c1 b10re-p1 b10re-p2 b10re-p3 b10re-a1'),
-    S('b10-re-act', 'b10-respiration', 'tính và so sánh lượng ATP khi có và không có oxygen', 'working out and comparing ATP with and without oxygen', 'b10re-c2 b10re-p4 b10re-p5 b10re-p6 b10re-a2 b10re-a3')
+    S('b10-re-act', 'b10-respiration', 'tính và so sánh lượng ATP khi có và không có oxygen', 'working out and comparing ATP with and without oxygen', 'b10re-c2 b10re-p4 b10re-p5 b10re-p6 b10re-a2 b10re-a3'),
+    S('b10-cy-why', 'b10-cell-cycle', 'giải thích các pha, các chốt kiểm soát và vì sao sinh ung thư', 'explaining the phases, the checkpoints and how cancer starts', 'b10cy-c1 b10cy-p1 b10cy-p2 b10cy-p3 b10cy-a1'),
+    S('b10-cy-act', 'b10-cell-cycle', 'đếm DNA qua các pha, tính số tế bào đang chia', 'counting DNA through the phases and working out how many cells divide', 'b10cy-c2 b10cy-p4 b10cy-p5 b10cy-p6 b10cy-a2 b10cy-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };

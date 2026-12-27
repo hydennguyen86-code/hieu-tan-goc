@@ -1698,6 +1698,10 @@ KL.defineManifest({
     { id: 'b10-respiration', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Hô hấp tế bào: tháo đường lấy ATP', en: 'Respiration: sugar into ATP' },
       ref: { vi: 'Sinh học 10 · Chương 4 Bài 14', en: 'Biology 10 · Chapter 4 Lesson 14' },
-      prerequisites: ['b10-enzyme', 'b10-membrane'], related: ['b7-respiration'] }
+      prerequisites: ['b10-enzyme', 'b10-membrane'], related: ['b7-respiration'] },
+    { id: 'b10-cell-cycle', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Chu kì tế bào và ung thư', en: 'The cell cycle and cancer' },
+      ref: { vi: 'Sinh học 10 · Chương 5 Bài 16', en: 'Biology 10 · Chapter 5 Lesson 16' },
+      prerequisites: ['b10-cell', 'b10-enzyme'], related: ['b9-chromosomes-division'] }
   ]
 });
