@@ -224,7 +224,10 @@
         { title: { vi: 'Chương III · Hệ thức lượng trong tam giác', en: 'Chapter III · Relations in a triangle' }, ids: ['m10-trig-values', 'm10-triangle-relations'] },
         { title: { vi: 'Chương IV · Vectơ', en: 'Chapter IV · Vectors' }, ids: ['m10-vectors', 'm10-vector-sum', 'm10-vector-scalar', 'm10-vector-coordinates', 'm10-dot-product'] },
         { title: { vi: 'Chương V · Các số đặc trưng của mẫu số liệu không ghép nhóm', en: 'Chapter V · Summarising ungrouped data' }, ids: ['m10-approximate-numbers', 'm10-data-centre', 'm10-data-spread'] },
-        { title: { vi: 'Chương VI · Hàm số, đồ thị và ứng dụng', en: 'Chapter VI · Functions, graphs and uses' }, ids: ['m10-functions', 'm10-quadratic-function', 'm10-quadratic-sign', 'm10-radical-equations'] }
+        { title: { vi: 'Chương VI · Hàm số, đồ thị và ứng dụng', en: 'Chapter VI · Functions, graphs and uses' }, ids: ['m10-functions', 'm10-quadratic-function', 'm10-quadratic-sign', 'm10-radical-equations'] },
+        { title: { vi: 'Chương VII · Phương pháp toạ độ trong mặt phẳng', en: 'Chapter VII · Coordinates in the plane' }, ids: ['m10-line-equation', 'm10-line-positions', 'm10-circle-equation', 'm10-conics'] },
+        { title: { vi: 'Chương VIII · Đại số tổ hợp', en: 'Chapter VIII · Combinatorics' }, ids: ['m10-counting-rules', 'm10-permutations', 'm10-binomial'] },
+        { title: { vi: 'Chương IX · Tính xác suất theo định nghĩa cổ điển', en: 'Chapter IX · Classical probability' }, ids: ['m10-classical-probability', 'm10-probability-practice'] }
       ] },
     { id: 'vatly10', grade: 10, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 10', en: 'Grade 10 physics' },
