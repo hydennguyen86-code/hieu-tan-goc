@@ -1755,5 +1755,10 @@
     S('c12-cx-why', 'c12-complex', 'nhận ra phức chất, hình dạng và ion trung tâm', 'recognising complexes, their shapes and central ions', 'c12cx-c1 c12cx-p1 c12cx-p2 c12cx-p3 c12cx-a1'),
     S('c12-cx-act', 'c12-complex', 'tính lượng kim loại trong thuốc và lượng O₂ hồng cầu chở', 'working out metal in a drug and O₂ carried by a red cell', 'c12cx-c2 c12cx-p4 c12cx-p5 c12cx-p6 c12cx-a2 c12cx-a3')
   ];
-  KL.skillMap = { hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
+  /* ---------- Sinh học 12 ---------- */
+  var sinh12 = [
+    S('b12-dn-why', 'b12-dna', 'ghép cặp base và nêu việc của từng enzyme khi DNA tái bản', 'pairing bases and naming each enzyme’s job in DNA replication', 'b12dn-c1 b12dn-p1 b12dn-p2 b12dn-p3 b12dn-a1'),
+    S('b12-dn-act', 'b12-dna', 'tính số liên kết hydrogen và số DNA sau nhiều vòng PCR', 'working out hydrogen bonds and DNA copies after PCR cycles', 'b12dn-c2 b12dn-p4 b12dn-p5 b12dn-p6 b12dn-a2 b12dn-a3')
+  ];
+  KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

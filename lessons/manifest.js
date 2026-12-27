@@ -2066,6 +2066,10 @@ KL.defineManifest({
     { id: 'c12-complex', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Hạt hút ẩm đổi màu', en: 'The beads that change colour' },
       ref: { vi: 'Hoá học 12 · Chương 8 Bài 28–29', en: 'Chemistry 12 · Chapter 8 Lessons 28–29' },
-      prerequisites: ['c12-transition', 'c12-protein'], related: ['c12-metals'] }
+      prerequisites: ['c12-transition', 'c12-protein'], related: ['c12-metals'] },
+    { id: 'b12-dna', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Chép sáu tỉ chữ trong tám giờ', en: 'Copying six billion letters in eight hours' },
+      ref: { vi: 'Sinh học 12 · Chương 1 Bài 1', en: 'Biology 12 · Chapter 1 Lesson 1' },
+      prerequisites: [], related: ['b10-biomolecules', 'b10-cell-cycle'] }
   ]
 });
