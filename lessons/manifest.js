@@ -1970,6 +1970,10 @@ KL.defineManifest({
     { id: 'p12-transformer', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Bếp từ đun sôi nước, tờ giấy lót không cháy', en: 'The hob boils water, yet the paper does not burn' },
       ref: { vi: 'Vật lí 12 · Chương III Bài 18', en: 'Physics 12 · Chapter III Lesson 18' },
-      prerequisites: ['p12-ac'], related: ['p11-electric-power'] }
+      prerequisites: ['p12-ac'], related: ['p11-electric-power'] },
+    { id: 'p12-em-waves', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bọc giấy bạc, điện thoại không đổ chuông', en: 'Wrapped in foil, the phone will not ring' },
+      ref: { vi: 'Vật lí 12 · Chương III Bài 19', en: 'Physics 12 · Chapter III Lesson 19' },
+      prerequisites: ['p12-induction'], related: ['p11-waves'] }
   ]
 });
