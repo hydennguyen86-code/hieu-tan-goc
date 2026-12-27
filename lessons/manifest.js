@@ -2214,6 +2214,10 @@ KL.defineManifest({
     { id: 'b11-food-safety', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Nồi thịt kho để quên từ trưa', en: 'The stew forgotten since noon' },
       ref: { vi: 'Chuyên đề Sinh học 11 · An toàn thực phẩm', en: 'Biology 11 special topic · Food safety' },
-      prerequisites: ['b11-digestion'], related: ['b10-microbes'] }
+      prerequisites: ['b11-digestion'], related: ['b10-microbes'] },
+    { id: 'b11-epidemic', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Phố có dịch và 70 người thợ', en: 'The cholera street and 70 workers' },
+      ref: { vi: 'Chuyên đề Sinh học 11 · Dịch bệnh ở người', en: 'Biology 11 special topic · Human epidemics' },
+      prerequisites: ['b11-immunity'], related: ['b8-herd-immunity'] }
   ]
 });

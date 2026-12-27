@@ -1691,7 +1691,9 @@
     S('b11-wb-why', 'b11-whole-body', 'nối các hệ cơ quan ở người và các quá trình ở cây', 'linking body systems and plant processes', 'b11wb-c1 b11wb-p1 b11wb-p2 b11wb-p3 b11wb-a1'),
     S('b11-wb-act', 'b11-whole-body', 'tính lượng máu tim bơm lúc nghỉ và lúc chạy', 'working out blood pumped at rest and when running', 'b11wb-c2 b11wb-p4 b11wb-p5 b11wb-p6 b11wb-a2 b11wb-a3'),
     S('b11-fs-why', 'b11-food-safety', 'tìm nguyên nhân ngộ độc và cách phòng tránh', 'finding causes of food poisoning and preventing it', 'b11fs-c1 b11fs-p1 b11fs-p2 b11fs-p3 b11fs-a1'),
-    S('b11-fs-act', 'b11-food-safety', 'tính số vi khuẩn sau nhiều lần gấp đôi', 'counting germs after repeated doubling', 'b11fs-c2 b11fs-p4 b11fs-p5 b11fs-p6 b11fs-a2 b11fs-a3')
+    S('b11-fs-act', 'b11-food-safety', 'tính số vi khuẩn sau nhiều lần gấp đôi', 'counting germs after repeated doubling', 'b11fs-c2 b11fs-p4 b11fs-p5 b11fs-p6 b11fs-a2 b11fs-a3'),
+    S('b11-ep-why', 'b11-epidemic', 'phân biệt đường lây và cách chặn dịch', 'telling routes apart and stopping outbreaks', 'b11ep-c1 b11ep-p1 b11ep-p2 b11ep-p3 b11ep-a1'),
+    S('b11-ep-act', 'b11-epidemic', 'tính số ca mới theo hệ số R', 'counting new cases from R', 'b11ep-c2 b11ep-p4 b11ep-p5 b11ep-p6 b11ep-a2 b11ep-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
