@@ -225,7 +225,7 @@
         { title: { vi: 'Chương IV · Vectơ', en: 'Chapter IV · Vectors' }, ids: ['m10-vectors', 'm10-vector-sum', 'm10-vector-scalar', 'm10-vector-coordinates', 'm10-dot-product'] },
         { title: { vi: 'Chương V · Các số đặc trưng của mẫu số liệu không ghép nhóm', en: 'Chapter V · Summarising ungrouped data' }, ids: ['m10-approximate-numbers', 'm10-data-centre', 'm10-data-spread'] },
         { title: { vi: 'Chương VI · Hàm số, đồ thị và ứng dụng', en: 'Chapter VI · Functions, graphs and uses' }, ids: ['m10-functions', 'm10-quadratic-function', 'm10-quadratic-sign', 'm10-radical-equations'] },
-        { title: { vi: 'Chương VII · Phương pháp toạ độ trong mặt phẳng', en: 'Chapter VII · Coordinates in the plane' }, ids: ['m10-line-equation', 'm10-line-positions'] }
+        { title: { vi: 'Chương VII · Phương pháp toạ độ trong mặt phẳng', en: 'Chapter VII · Coordinates in the plane' }, ids: ['m10-line-equation', 'm10-line-positions', 'm10-circle-equation'] }
       ] },
     { id: 'vatly10', grade: 10, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 10', en: 'Grade 10 physics' },

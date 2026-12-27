@@ -1802,6 +1802,10 @@ KL.defineManifest({
     { id: 'p11-capacitor', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Tụ điện: chứa ít, xả nhanh', en: 'Capacitors: little stored, fast release' },
       ref: { vi: 'Vật lí 11 · Chương III Bài 21', en: 'Physics 11 · Chapter III Lesson 21' },
-      prerequisites: ['p11-potential'], related: ['p11-efield'] }
+      prerequisites: ['p11-potential'], related: ['p11-efield'] },
+    { id: 'm10-circle-equation', grade: 10, subject: 'math', owner: 'Codex',
+      title: { vi: 'Đường tròn trong mặt phẳng toạ độ', en: 'Circles on the coordinate plane' },
+      ref: { vi: 'Toán 10 tập hai · Chương VII Bài 21', en: 'Math 10 Volume 2 · Chapter VII Lesson 21' },
+      prerequisites: ['m10-line-positions'], related: ['m9-circle-intro'] }
   ]
 });

@@ -1497,7 +1497,9 @@
     S('m10-le-why', 'm10-line-equation', 'vì sao một điểm và một vectơ pháp tuyến hay chỉ phương xác định đúng một đường thẳng', 'why a point with a normal or direction vector fixes exactly one line', 'm10le-c1 m10le-p1 m10le-p2 m10le-p3 m10le-a1'),
     S('m10-le-act', 'm10-line-equation', 'viết phương trình tổng quát, tham số của đường thẳng và dùng vào tình huống thật', 'writing general and parametric equations of a line and using them', 'm10le-c2 m10le-p4 m10le-p5 m10le-p6 m10le-a2 m10le-a3'),
     S('m10-lp-why', 'm10-line-positions', 'vì sao vectơ pháp tuyến cho biết vị trí tương đối và góc của hai đường thẳng', 'why normal vectors reveal the position and angle of two lines', 'm10lp-c1 m10lp-p1 m10lp-p2 m10lp-p3 m10lp-a1'),
-    S('m10-lp-act', 'm10-line-positions', 'tính góc giữa hai đường thẳng và khoảng cách từ điểm tới đường thẳng', 'finding the angle between lines and the distance from a point to a line', 'm10lp-c2 m10lp-p4 m10lp-p5 m10lp-p6 m10lp-a2 m10lp-a3')
+    S('m10-lp-act', 'm10-line-positions', 'tính góc giữa hai đường thẳng và khoảng cách từ điểm tới đường thẳng', 'finding the angle between lines and the distance from a point to a line', 'm10lp-c2 m10lp-p4 m10lp-p5 m10lp-p6 m10lp-a2 m10lp-a3'),
+    S('m10-ce-why', 'm10-circle-equation', 'vì sao phương trình đường tròn chính là công thức khoảng cách tới tâm', 'why a circle equation is the distance formula from the centre', 'm10ce-c1 m10ce-p1 m10ce-p2 m10ce-p3 m10ce-a1'),
+    S('m10-ce-act', 'm10-circle-equation', 'viết phương trình đường tròn, tiếp tuyến và xét điểm trong ngoài', 'writing circle and tangent equations and testing inside or outside', 'm10ce-c2 m10ce-p4 m10ce-p5 m10ce-p6 m10ce-a2 m10ce-a3')
   ];
   var ly10 = [
     S('p10-dv-why', 'p10-displacement-velocity', 'phân biệt quãng đường với độ dịch chuyển, tốc độ với vận tốc', 'telling distance from displacement and speed from velocity', 'p10dv-c1 p10dv-p1 p10dv-p2 p10dv-p3 p10dv-a1'),
