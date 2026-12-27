@@ -2190,6 +2190,10 @@ KL.defineManifest({
     { id: 'p10-dynamics', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Móc nối nào căng nhất?', en: 'Which coupling is tightest?' },
       ref: { vi: 'Vật lí 10 · Chương III Bài 20', en: 'Physics 10 · Chapter III Lesson 20' },
-      prerequisites: ['p10-newton-laws', 'p10-friction', 'p10-weight-tension'], related: ['p10-force-sum'] }
+      prerequisites: ['p10-newton-laws', 'p10-friction', 'p10-weight-tension'], related: ['p10-force-sum'] },
+    { id: 'p10-position-graph', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Nét vẽ kể chuyện buổi sáng', en: 'A line that tells a morning' },
+      ref: { vi: 'Vật lí 10 · Chương II Bài 7', en: 'Physics 10 · Chapter II Lesson 7' },
+      prerequisites: ['p10-displacement-velocity'], related: ['p10-acceleration'] }
   ]
 });

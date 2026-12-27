@@ -1523,7 +1523,9 @@
     S('p10-un-why', 'p10-uncertainty', 'phân biệt sai số ngẫu nhiên và sai số hệ thống', 'telling random from systematic error', 'p10un-c1 p10un-p1 p10un-p2 p10un-p3 p10un-a1'),
     S('p10-un-act', 'p10-uncertainty', 'tính sai số tỉ đối và sai số của tổng', 'finding relative error and the error of a sum', 'p10un-c2 p10un-p4 p10un-p5 p10un-p6 p10un-a2 p10un-a3'),
     S('p10-dy-why', 'p10-dynamics', 'chọn vật, vẽ lực và tách trọng lực trên dốc', 'choosing the object, drawing forces and splitting gravity', 'p10dy-c1 p10dy-p1 p10dy-p2 p10dy-p3 p10dy-a1'),
-    S('p10-dy-act', 'p10-dynamics', 'tính gia tốc và vận tốc của vật và hệ vật', 'finding acceleration and speed of one or more objects', 'p10dy-c2 p10dy-p4 p10dy-p5 p10dy-p6 p10dy-a2 p10dy-a3')
+    S('p10-dy-act', 'p10-dynamics', 'tính gia tốc và vận tốc của vật và hệ vật', 'finding acceleration and speed of one or more objects', 'p10dy-c2 p10dy-p4 p10dy-p5 p10dy-p6 p10dy-a2 p10dy-a3'),
+    S('p10-xt-why', 'p10-position-graph', 'đọc đồ thị độ dịch chuyển – thời gian', 'reading displacement–time graphs', 'p10xt-c1 p10xt-p1 p10xt-p2 p10xt-p3 p10xt-a1'),
+    S('p10-xt-act', 'p10-position-graph', 'tính vận tốc từ hai điểm trên đồ thị', 'finding velocity from two points on a graph', 'p10xt-c2 p10xt-p4 p10xt-p5 p10xt-p6 p10xt-a2 p10xt-a3')
   ];
 
   var hh10 = [
