@@ -2158,6 +2158,10 @@ KL.defineManifest({
     { id: 'b12-ecosystem', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Khu vườn trong chai', en: 'A garden in a bottle' },
       ref: { vi: 'Sinh học 12 · Bài 28', en: 'Biology 12 · Lesson 28' },
-      prerequisites: ['b12-community', 'b12-ecofactors'], related: ['b8-ecosystem'] }
+      prerequisites: ['b12-community', 'b12-ecofactors'], related: ['b8-ecosystem'] },
+    { id: 'b12-foodweb', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cá voi ăn tôm tí hon', en: 'The whale that eats tiny shrimp' },
+      ref: { vi: 'Sinh học 12 · Bài 29', en: 'Biology 12 · Lesson 29' },
+      prerequisites: ['b12-ecosystem', 'b12-community'], related: ['b8-ecosystem'] }
   ]
 });
