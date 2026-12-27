@@ -2114,6 +2114,10 @@ KL.defineManifest({
     { id: 'b12-human-genetics', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Chích gót chân em bé khoẻ mạnh', en: 'Pricking a healthy baby’s heel' },
       ref: { vi: 'Sinh học 12 · Bài 13', en: 'Biology 12 · Lesson 13' },
-      prerequisites: ['b12-chromosome-mutation', 'b12-mendel', 'b12-genetech'], related: ['b9-human-genetics'] }
+      prerequisites: ['b12-chromosome-mutation', 'b12-mendel', 'b12-genetech'], related: ['b9-human-genetics'] },
+    { id: 'b12-cytoplasmic', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Tìm tên một liệt sĩ', en: 'Finding a fallen soldier’s name' },
+      ref: { vi: 'Sinh học 12 · Bài 15', en: 'Biology 12 · Lesson 15' },
+      prerequisites: ['b12-sex-linked', 'b12-mendel', 'b12-human-genetics'], related: ['b10-cell'] }
   ]
 });
