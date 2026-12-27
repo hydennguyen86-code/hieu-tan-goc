@@ -1543,5 +1543,26 @@
     S('c10-ha-act', 'c10-halogens', 'đoán phản ứng của halogen và nhận ra ion halide', 'predicting halogen reactions and spotting halide ions', 'c10ha-c2 c10ha-p4 c10ha-p5 c10ha-p6 c10ha-a2 c10ha-a3')
   ];
 
-  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
+  var sinh10 = [
+    S('b10-bi-why', 'b10-biomolecules', 'giải thích tính chất của phân tử sinh học từ cấu tạo', 'explaining how biological molecules behave from their structure', 'b10bi-c1 b10bi-p1 b10bi-p2 b10bi-p3 b10bi-a1'),
+    S('b10-bi-act', 'b10-biomolecules', 'tính số cách ghép, khối lượng mạch và nối cấu trúc với việc làm của protein', 'counting chains, finding chain masses and linking protein shape to its job', 'b10bi-c2 b10bi-p4 b10bi-p5 b10bi-p6 b10bi-a2 b10bi-a3'),
+    S('b10-ce-why', 'b10-cell', 'giải thích vì sao tế bào có cỡ và bào quan như vậy', 'explaining why cells have their size and organelles', 'b10ce-c1 b10ce-p1 b10ce-p2 b10ce-p3 b10ce-a1'),
+    S('b10-ce-act', 'b10-cell', 'lần theo đường đi của protein, tính cỡ và thể tích tế bào', 'tracing the route of a protein and working out cell sizes and volumes', 'b10ce-c2 b10ce-p4 b10ce-p5 b10ce-p6 b10ce-a2 b10ce-a3'),
+    S('b10-me-why', 'b10-membrane', 'giải thích vận chuyển thụ động, chủ động và thẩm thấu', 'explaining passive and active transport and osmosis', 'b10me-c1 b10me-p1 b10me-p2 b10me-p3 b10me-a1'),
+    S('b10-me-act', 'b10-membrane', 'đoán nước đi về đâu, tính lượng chất qua màng', 'predicting where water goes and working out amounts that cross', 'b10me-c2 b10me-p4 b10me-p5 b10me-p6 b10me-a2 b10me-a3'),
+    S('b10-en-why', 'b10-enzyme', 'giải thích enzyme khớp khe, chậm lại, biến tính và bị ức chế', 'explaining how enzymes fit, slow down, lose shape and are inhibited', 'b10en-c1 b10en-p1 b10en-p2 b10en-p3 b10en-a1'),
+    S('b10-en-act', 'b10-enzyme', 'đoán và tính tốc độ enzyme theo điều kiện', 'predicting and working out enzyme rates', 'b10en-c2 b10en-p4 b10en-p5 b10en-p6 b10en-a2 b10en-a3'),
+    S('b10-re-why', 'b10-respiration', 'giải thích đường đi của glucose và vai trò của oxygen', 'explaining the path of glucose and the part oxygen plays', 'b10re-c1 b10re-p1 b10re-p2 b10re-p3 b10re-a1'),
+    S('b10-re-act', 'b10-respiration', 'tính và so sánh lượng ATP khi có và không có oxygen', 'working out and comparing ATP with and without oxygen', 'b10re-c2 b10re-p4 b10re-p5 b10re-p6 b10re-a2 b10re-a3'),
+    S('b10-cy-why', 'b10-cell-cycle', 'giải thích các pha, các chốt kiểm soát và vì sao sinh ung thư', 'explaining the phases, the checkpoints and how cancer starts', 'b10cy-c1 b10cy-p1 b10cy-p2 b10cy-p3 b10cy-a1'),
+    S('b10-cy-act', 'b10-cell-cycle', 'đếm DNA qua các pha, tính số tế bào đang chia', 'counting DNA through the phases and working out how many cells divide', 'b10cy-c2 b10cy-p4 b10cy-p5 b10cy-p6 b10cy-a2 b10cy-a3'),
+    S('b10-ms-why', 'b10-meiosis', 'giải thích hai lần chia, trao đổi chéo và lỗi không phân li', 'explaining the two divisions, crossing over and nondisjunction', 'b10ms-c1 b10ms-p1 b10ms-p2 b10ms-p3 b10ms-a1'),
+    S('b10-ms-act', 'b10-meiosis', 'tính số kiểu giao tử và số tổ hợp', 'working out kinds of gamete and combinations', 'b10ms-c2 b10ms-p4 b10ms-p5 b10ms-p6 b10ms-a2 b10ms-a3'),
+    S('b10-mi-why', 'b10-microbes', 'giải thích đường cong sinh trưởng và cách giữ thức ăn an toàn', 'explaining the growth curve and how to keep food safe', 'b10mi-c1 b10mi-p1 b10mi-p2 b10mi-p3 b10mi-a1'),
+    S('b10-mi-act', 'b10-microbes', 'tính số vi khuẩn và thời gian thế hệ', 'working out numbers of bacteria and generation time', 'b10mi-c2 b10mi-p4 b10mi-p5 b10mi-p6 b10mi-a2 b10mi-a3'),
+    S('b10-vi-why', 'b10-virus', 'giải thích năm bước nhân lên, vaccine và HIV', 'explaining the five steps, vaccines and HIV', 'b10vi-c1 b10vi-p1 b10vi-p2 b10vi-p3 b10vi-a1'),
+    S('b10-vi-act', 'b10-virus', 'tính số virus và số người bị lây', 'working out numbers of viruses and of people infected', 'b10vi-c2 b10vi-p4 b10vi-p5 b10vi-p6 b10vi-a2 b10vi-a3')
+  ];
+
+  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
