@@ -1830,6 +1830,10 @@ KL.defineManifest({
     { id: 'c11-arene', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Vòng thơm: bền vì chia đều', en: 'Aromatic rings: stable by sharing' },
       ref: { vi: 'Hoá học 11 · Chương 4 Bài 17', en: 'Chemistry 11 · Chapter 4 Lesson 17' },
-      prerequisites: ['c11-unsaturated'], related: ['c11-alkane', 'c10-bonding'] }
+      prerequisites: ['c11-unsaturated'], related: ['c11-alkane', 'c10-bonding'] },
+    { id: 'c11-haloalkane', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Dẫn xuất halogen: chỗ yếu có ích', en: 'Halogen derivatives: a useful weak spot' },
+      ref: { vi: 'Hoá học 11 · Chương 5 Bài 19', en: 'Chemistry 11 · Chapter 5 Lesson 19' },
+      prerequisites: ['c11-unsaturated'], related: ['c11-alkane', 'c10-halogens'] }
   ]
 });
