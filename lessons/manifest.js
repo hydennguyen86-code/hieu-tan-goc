@@ -2102,6 +2102,10 @@ KL.defineManifest({
     { id: 'b12-sex-linked', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Mèo tam thể gần như toàn mèo cái', en: 'Calico cats are nearly all female' },
       ref: { vi: 'Sinh học 12 · Bài 10', en: 'Biology 12 · Lesson 10' },
-      prerequisites: ['b12-mendel', 'b12-chromosome', 'b12-gene'], related: ['b10-meiosis'] }
+      prerequisites: ['b12-mendel', 'b12-chromosome', 'b12-gene'], related: ['b10-meiosis'] },
+    { id: 'b12-linkage', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Kháng bệnh thì trái lại nhỏ', en: 'Resists disease, but tiny fruit' },
+      ref: { vi: 'Sinh học 12 · Bài 11', en: 'Biology 12 · Lesson 11' },
+      prerequisites: ['b12-mendel', 'b12-chromosome', 'b12-sex-linked'], related: ['b10-meiosis'] }
   ]
 });
