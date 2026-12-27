@@ -1769,7 +1769,11 @@
     S('b11-al-why', 'b11-allergy', 'phân biệt dị ứng với chuyện khác', 'telling an allergy from other troubles', 'b11al-c1 b11al-p1 b11al-p2 b11al-p3 b11al-a1'),
     S('b11-al-act', 'b11-allergy', 'đoán lần gặp này có phản ứng không', 'predicting whether a meeting brings a reaction', 'b11al-c2 b11al-p4 b11al-p5 b11al-p6 b11al-a2 b11al-a3'),
     S('b11-sy-why', 'b11-synapse', 'đoán một chất làm tin mạnh lên hay tắt', 'telling whether a substance boosts or stops a message', 'b11sy-c1 b11sy-p1 b11sy-p2 b11sy-p3 b11sy-a1'),
-    S('b11-sy-act', 'b11-synapse', 'biết điều gì đổi sau khi dùng lâu', 'knowing what changes after long use', 'b11sy-c2 b11sy-p4 b11sy-p5 b11sy-p6 b11sy-a2 b11sy-a3')
+    S('b11-sy-act', 'b11-synapse', 'biết điều gì đổi sau khi dùng lâu', 'knowing what changes after long use', 'b11sy-c2 b11sy-p4 b11sy-p5 b11sy-p6 b11sy-a2 b11sy-a3'),
+    S('b11-bp-why', 'b11-blood-pressure', 'biết cách đo nào làm số bị lệch', 'knowing which slips spoil a reading', 'b11bp-c1 b11bp-p1 b11bp-p2 b11bp-p3 b11bp-a1'),
+    S('b11-bp-act', 'b11-blood-pressure', 'đoán điều gì làm huyết áp lên xuống', 'predicting what moves blood pressure', 'b11bp-c2 b11bp-p4 b11bp-p5 b11bp-p6 b11bp-a2 b11bp-a3'),
+    S('b11-dl-why', 'b11-dialysis', 'biết một chất đi về bên nào của màng', 'telling which way a substance crosses', 'b11dl-c1 b11dl-p1 b11dl-p2 b11dl-p3 b11dl-a1'),
+    S('b11-dl-act', 'b11-dialysis', 'đoán thay đổi nào làm lọc kém đi', 'judging what makes the cleaning worse', 'b11dl-c2 b11dl-p4 b11dl-p5 b11dl-p6 b11dl-a2 b11dl-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [

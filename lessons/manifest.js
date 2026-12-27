@@ -2402,6 +2402,14 @@ KL.defineManifest({
     { id: 'b11-synapse', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Nhổ răng mà không thấy đau', en: 'A tooth pulled without pain' },
       ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: thuốc giảm đau và chất gây nghiện', en: 'Biology 11 · Responding to stimuli: painkillers and addictive drugs' },
-      prerequisites: ['b11-nerve'], related: ['b10-signals', 'b8-nerves-senses'] }
+      prerequisites: ['b11-nerve'], related: ['b10-signals', 'b8-nerves-senses'] },
+    { id: 'b11-blood-pressure', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Băng siết tê cả cánh tay', en: 'The cuff that makes your arm tingle' },
+      ref: { vi: 'Sinh học 11 · Tuần hoàn: huyết áp và bệnh tim mạch', en: 'Biology 11 · Circulation: blood pressure and heart disease' },
+      prerequisites: ['b11-circulation'], related: ['b8-circulation', 'b10-lipids'] },
+    { id: 'b11-dialysis', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Dòng máu đi vòng ra ngoài người', en: 'Blood that takes a trip outside' },
+      ref: { vi: 'Sinh học 11 · Bài tiết và cân bằng nội môi: bệnh thận, chạy thận', en: 'Biology 11 · Excretion and balance: kidney disease and dialysis' },
+      prerequisites: ['b11-excretion'], related: ['b11-blood-match', 'b10-membrane'] }
   ]
 });
