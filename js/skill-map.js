@@ -1543,7 +1543,9 @@
     S('p10-la-why', 'p10-lab', 'chọn cách nối máy đo điện', 'choosing how to connect a meter', 'p10la-c1 p10la-p1 p10la-p2 p10la-p3 p10la-a1'),
     S('p10-la-act', 'p10-lab', 'chọn thang đo vừa với số vôn', 'choosing a range that fits the voltage', 'p10la-c2 p10la-p4 p10la-p5 p10la-p6 p10la-a2 p10la-a3'),
     S('p10-ef-why', 'p10-neptune', 'nhận ra lí thuyết, thực nghiệm và mô hình', 'telling theory, experiment and model apart', 'p10ef-c1 p10ef-p1 p10ef-p2 p10ef-p3 p10ef-a1'),
-    S('p10-ef-act', 'p10-neptune', 'đoán một lời đoán đứng vững hay phải xem lại', 'judging whether a prediction holds', 'p10ef-c2 p10ef-p4 p10ef-p5 p10ef-p6 p10ef-a2 p10ef-a3')
+    S('p10-ef-act', 'p10-neptune', 'đoán một lời đoán đứng vững hay phải xem lại', 'judging whether a prediction holds', 'p10ef-c2 p10ef-p4 p10ef-p5 p10ef-p6 p10ef-a2 p10ef-a3'),
+    S('p10-lf-why', 'p10-lift', 'đoán lực nâng tăng hay giảm', 'predicting whether lift grows or shrinks', 'p10lf-c1 p10lf-p1 p10lf-p2 p10lf-p3 p10lf-a1'),
+    S('p10-lf-act', 'p10-lift', 'biết không khí đẩy vật theo hướng nào', 'knowing which way air pushes a thing', 'p10lf-c2 p10lf-p4 p10lf-p5 p10lf-p6 p10lf-a2 p10lf-a3')
   ];
 
   var hh10 = [
@@ -1801,7 +1803,9 @@
     S('b11-as-why', 'b11-altitude', 'đoán người mới tới từng độ cao ra sao', 'predicting how a newcomer does at each height', 'b11as-c1 b11as-p1 b11as-p2 b11as-p3 b11as-a1'),
     S('b11-as-act', 'b11-altitude', 'biết lúc nào lên, nghỉ hay xuống', 'knowing when to go up, rest or go down', 'b11as-c2 b11as-p4 b11as-p5 b11as-p6 b11as-a2 b11as-a3'),
     S('b11-vg-why', 'b11-taste', 'biết cảm giác do lưỡi, mũi hay dây báo nóng', 'telling tongue, nose and heat nerves apart', 'b11vg-c1 b11vg-p1 b11vg-p2 b11vg-p3 b11vg-a1'),
-    S('b11-vg-act', 'b11-taste', 'đoán mỗi vị báo điều gì cho cơ thể', 'predicting what each taste tells the body', 'b11vg-c2 b11vg-p4 b11vg-p5 b11vg-p6 b11vg-a2 b11vg-a3')
+    S('b11-vg-act', 'b11-taste', 'đoán mỗi vị báo điều gì cho cơ thể', 'predicting what each taste tells the body', 'b11vg-c2 b11vg-p4 b11vg-p5 b11vg-p6 b11vg-a2 b11vg-a3'),
+    S('b11-hb-why', 'b11-aed', 'nhìn đường điện tim, biết tim có bơm không', 'telling from a trace whether a heart pumps', 'b11hb-c1 b11hb-p1 b11hb-p2 b11hb-p3 b11hb-a1'),
+    S('b11-hb-act', 'b11-aed', 'biết lúc nào ép tim, lúc nào lùi ra', 'knowing when to press and when to stand clear', 'b11hb-c2 b11hb-p4 b11hb-p5 b11hb-p6 b11hb-a2 b11hb-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1901,7 +1905,9 @@
     S('c12-cc-why', 'c12-chocolate', 'đoán thứ nào cứng, mềm hay chảy', 'predicting what stays hard, softens or melts', 'c12cc-c1 c12cc-p1 c12cc-p2 c12cc-p3 c12cc-a1'),
     S('c12-cc-act', 'c12-chocolate', 'nhận ra lớp trắng là gì', 'telling what a white film is', 'c12cc-c2 c12cc-p4 c12cc-p5 c12cc-p6 c12cc-a2 c12cc-a3'),
     S('c12-gn-why', 'c12-gluten', 'biết bột nào có lưới gluten', 'knowing which dough has a gluten net', 'c12gn-c1 c12gn-p1 c12gn-p2 c12gn-p3 c12gn-a1'),
-    S('c12-gn-act', 'c12-gluten', 'biết người bệnh celiac ăn được gì', 'knowing what someone with coeliac disease can eat', 'c12gn-c2 c12gn-p4 c12gn-p5 c12gn-p6 c12gn-a2 c12gn-a3')
+    S('c12-gn-act', 'c12-gluten', 'biết người bệnh celiac ăn được gì', 'knowing what someone with coeliac disease can eat', 'c12gn-c2 c12gn-p4 c12gn-p5 c12gn-p6 c12gn-a2 c12gn-a3'),
+    S('c12-nu-why', 'c12-maillard', 'biết màu nâu do đạm với đường hay do chuyện khác', 'telling protein-sugar browning from other causes', 'c12nu-c1 c12nu-p1 c12nu-p2 c12nu-p3 c12nu-a1'),
+    S('c12-nu-act', 'c12-maillard', 'đoán món vàng, nhạt hay cháy', 'predicting golden, pale or burnt', 'c12nu-c2 c12nu-p4 c12nu-p5 c12nu-p6 c12nu-a2 c12nu-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
