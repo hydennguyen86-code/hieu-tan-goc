@@ -1890,6 +1890,10 @@ KL.defineManifest({
     { id: 'b11-plant-response', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Cây không có mắt mà tìm ra nắng', en: 'No eyes, yet plants find the sun' },
       ref: { vi: 'Sinh học 11 · Chương 2 Bài 14–15', en: 'Biology 11 · Chapter 2 Lessons 14–15' },
-      prerequisites: ['b11-plant-water'], related: ['b11-photosynthesis', 'b11-exchange'] }
+      prerequisites: ['b11-plant-water'], related: ['b11-photosynthesis', 'b11-exchange'] },
+    { id: 'b11-nerve', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Tay rụt lại trước khi thấy đau', en: 'The hand moves before the pain' },
+      ref: { vi: 'Sinh học 11 · Chương 2 Bài 17', en: 'Biology 11 · Chapter 2 Lesson 17' },
+      prerequisites: ['b11-plant-response'], related: ['b11-circulation', 'b11-excretion'] }
   ]
 });
