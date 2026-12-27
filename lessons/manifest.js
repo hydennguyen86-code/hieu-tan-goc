@@ -2390,6 +2390,18 @@ KL.defineManifest({
     { id: 'b11-allergy', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Lần trước ăn có sao đâu', en: 'Last time it was fine' },
       ref: { vi: 'Sinh học 11 · Miễn dịch: dị ứng và phản vệ', en: 'Biology 11 · Immunity: allergy and anaphylaxis' },
-      prerequisites: ['b11-immunity'], related: ['b10-signals', 'b11-food-safety'] }
+      prerequisites: ['b11-immunity'], related: ['b10-signals', 'b11-food-safety'] },
+    { id: 'p11-tsunami', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Ngoài khơi chẳng ai hay', en: 'Nobody noticed out at sea' },
+      ref: { vi: 'Vật lí 11 · Sóng, mở rộng: tốc độ truyền sóng và sóng thần', en: 'Physics 11 · Waves, further: wave speed and tsunamis' },
+      prerequisites: ['p11-waves'], related: ['p11-resonance', 'p11-interference'] },
+    { id: 'c11-titration', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chai giấm ghi 5%, có thật không?', en: 'The vinegar says 5%. Is it true?' },
+      ref: { vi: 'Hoá học 11 · Cân bằng trong dung dịch nước: chuẩn độ acid – base', en: 'Chemistry 11 · Equilibrium in water: acid–base titration' },
+      prerequisites: ['c11-ph', 'c11-salts'], related: ['c11-carboxylic', 'p10-uncertainty'] },
+    { id: 'b11-synapse', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Nhổ răng mà không thấy đau', en: 'A tooth pulled without pain' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: thuốc giảm đau và chất gây nghiện', en: 'Biology 11 · Responding to stimuli: painkillers and addictive drugs' },
+      prerequisites: ['b11-nerve'], related: ['b10-signals', 'b8-nerves-senses'] }
   ]
 });

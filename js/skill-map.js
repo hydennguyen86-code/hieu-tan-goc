@@ -1673,7 +1673,9 @@
     S('p11-sn-why', 'p11-sensors', 'giải thích mạch tự bật tắt bằng cảm biến', 'explaining sensor-switched circuits', 'p11sn-c1 p11sn-p1 p11sn-p2 p11sn-p3 p11sn-a1'),
     S('p11-sn-act', 'p11-sensors', 'tính số vôn trên cảm biến', 'finding the volts across a sensor', 'p11sn-c2 p11sn-p4 p11sn-p5 p11sn-p6 p11sn-a2 p11sn-a3'),
     S('p11-dp-why', 'p11-doppler', 'đoán giọng còi cao lên hay trầm xuống', 'telling whether a siren sounds higher or lower', 'p11dp-c1 p11dp-p1 p11dp-p2 p11dp-p3 p11dp-a1'),
-    S('p11-dp-act', 'p11-doppler', 'so tốc độ của nguồn với tốc độ âm', 'comparing a source with the speed of sound', 'p11dp-c2 p11dp-p4 p11dp-p5 p11dp-p6 p11dp-a2 p11dp-a3')
+    S('p11-dp-act', 'p11-doppler', 'so tốc độ của nguồn với tốc độ âm', 'comparing a source with the speed of sound', 'p11dp-c2 p11dp-p4 p11dp-p5 p11dp-p6 p11dp-a2 p11dp-a3'),
+    S('p11-qk-why', 'p11-tsunami', 'so tốc độ sóng thần ở hai nơi', 'comparing tsunami speed in two places', 'p11qk-c1 p11qk-p1 p11qk-p2 p11qk-p3 p11qk-a1'),
+    S('p11-qk-act', 'p11-tsunami', 'đoán điều gì đổi khi sóng vào bờ', 'predicting what changes near the shore', 'p11qk-c2 p11qk-p4 p11qk-p5 p11qk-p6 p11qk-a2 p11qk-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1716,7 +1718,9 @@
     S('c11-sa-why', 'c11-salts', 'đoán muối làm nước chua, kiềm hay trung tính', 'predicting whether a salt makes water acidic, alkaline or neutral', 'c11sa-c1 c11sa-p1 c11sa-p2 c11sa-p3 c11sa-a1'),
     S('c11-sa-act', 'c11-salts', 'nhận ra chất nào cho, chất nào nhận H⁺', 'telling which substance gives H⁺ and which takes it', 'c11sa-c2 c11sa-p4 c11sa-p5 c11sa-p6 c11sa-a2 c11sa-a3'),
     S('c11-fu-why', 'c11-biofuel', 'lần ra carbon trong nhiên liệu từ đâu tới', 'tracing where the carbon in a fuel came from', 'c11fu-c1 c11fu-p1 c11fu-p2 c11fu-p3 c11fu-a1'),
-    S('c11-fu-act', 'c11-biofuel', 'nhận ra cách dùng ổn, tắc máy hay nguy hiểm', 'spotting fine, clogging and dangerous uses', 'c11fu-c2 c11fu-p4 c11fu-p5 c11fu-p6 c11fu-a2 c11fu-a3')
+    S('c11-fu-act', 'c11-biofuel', 'nhận ra cách dùng ổn, tắc máy hay nguy hiểm', 'spotting fine, clogging and dangerous uses', 'c11fu-c2 c11fu-p4 c11fu-p5 c11fu-p6 c11fu-a2 c11fu-a3'),
+    S('c11-tt-why', 'c11-titration', 'đoán lỗi làm kết quả lệch về đâu', 'telling which way a slip pushes the result', 'c11tt-c1 c11tt-p1 c11tt-p2 c11tt-p3 c11tt-a1'),
+    S('c11-tt-act', 'c11-titration', 'biết trong bình còn dư chất nào', 'knowing what is left in the flask', 'c11tt-c2 c11tt-p4 c11tt-p5 c11tt-p6 c11tt-a2 c11tt-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1763,7 +1767,9 @@
     S('b11-bt-why', 'b11-blood-match', 'đoán túi máu nào hợp với ai', 'telling which blood suits whom', 'b11bt-c1 b11bt-p1 b11bt-p2 b11bt-p3 b11bt-a1'),
     S('b11-bt-act', 'b11-blood-match', 'đoán cơ thể đối xử với tạng ghép ra sao', 'judging how the body treats a graft', 'b11bt-c2 b11bt-p4 b11bt-p5 b11bt-p6 b11bt-a2 b11bt-a3'),
     S('b11-al-why', 'b11-allergy', 'phân biệt dị ứng với chuyện khác', 'telling an allergy from other troubles', 'b11al-c1 b11al-p1 b11al-p2 b11al-p3 b11al-a1'),
-    S('b11-al-act', 'b11-allergy', 'đoán lần gặp này có phản ứng không', 'predicting whether a meeting brings a reaction', 'b11al-c2 b11al-p4 b11al-p5 b11al-p6 b11al-a2 b11al-a3')
+    S('b11-al-act', 'b11-allergy', 'đoán lần gặp này có phản ứng không', 'predicting whether a meeting brings a reaction', 'b11al-c2 b11al-p4 b11al-p5 b11al-p6 b11al-a2 b11al-a3'),
+    S('b11-sy-why', 'b11-synapse', 'đoán một chất làm tin mạnh lên hay tắt', 'telling whether a substance boosts or stops a message', 'b11sy-c1 b11sy-p1 b11sy-p2 b11sy-p3 b11sy-a1'),
+    S('b11-sy-act', 'b11-synapse', 'biết điều gì đổi sau khi dùng lâu', 'knowing what changes after long use', 'b11sy-c2 b11sy-p4 b11sy-p5 b11sy-p6 b11sy-a2 b11sy-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
