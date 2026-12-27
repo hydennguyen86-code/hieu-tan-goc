@@ -1598,6 +1598,10 @@ KL.defineManifest({
     { id: 'p10-weight-tension', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Trọng lực và lực căng', en: 'Weight and tension' },
       ref: { vi: 'Vật lí 10 · Chương III Bài 17', en: 'Physics 10 · Chapter III Lesson 17' },
-      prerequisites: ['p10-newton-laws', 'p10-action-reaction', 'p10-force-sum'], related: ['p6-weight-gravity'] }
+      prerequisites: ['p10-newton-laws', 'p10-action-reaction', 'p10-force-sum'], related: ['p6-weight-gravity'] },
+    { id: 'p10-friction', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Lực ma sát', en: 'Friction' },
+      ref: { vi: 'Vật lí 10 · Chương III Bài 18', en: 'Physics 10 · Chapter III Lesson 18' },
+      prerequisites: ['p10-newton-laws', 'p10-weight-tension'], related: ['p6-friction-drag'] }
   ]
 });
