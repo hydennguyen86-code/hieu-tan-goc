@@ -2146,6 +2146,10 @@ KL.defineManifest({
     { id: 'b12-ecofactors', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Gà gáy trong phòng kín', en: 'The cock in a sealed room' },
       ref: { vi: 'Sinh học 12 · Bài 23', en: 'Biology 12 · Lesson 23' },
-      prerequisites: ['b12-darwin', 'b12-environment'], related: ['b8-ecological-factors'] }
+      prerequisites: ['b12-darwin', 'b12-environment'], related: ['b8-ecological-factors'] },
+    { id: 'b12-popecology', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đàn tuần lộc trên đảo hoang', en: 'Reindeer on an empty island' },
+      ref: { vi: 'Sinh học 12 · Bài 24', en: 'Biology 12 · Lesson 24' },
+      prerequisites: ['b12-ecofactors', 'b12-population'], related: ['b8-populations-communities'] }
   ]
 });

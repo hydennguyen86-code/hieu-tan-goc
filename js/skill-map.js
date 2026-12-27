@@ -1796,7 +1796,9 @@
     S('b12-tr-why', 'b12-tree', 'các mốc của sự sống và cách đọc cây họ hàng', 'milestones of life and reading a family tree', 'b12tr-c1 b12tr-p1 b12tr-p2 b12tr-p3 b12tr-a1'),
     S('b12-tr-act', 'b12-tree', 'đổi thời gian ra độ dài và đếm số đời', 'turning time into length and counting generations', 'b12tr-c2 b12tr-p4 b12tr-p5 b12tr-p6 b12tr-a2 b12tr-a3'),
     S('b12-ec-why', 'b12-ecofactors', 'nhân tố nào tác động và loài chịu được tới đâu', 'which factor acts and how far a species can bear it', 'b12ec-c1 b12ec-p1 b12ec-p2 b12ec-p3 b12ec-a1'),
-    S('b12-ec-act', 'b12-ecofactors', 'tính ngày trứng nở và ánh sáng dưới nước', 'working out hatching days and light under water', 'b12ec-c2 b12ec-p4 b12ec-p5 b12ec-p6 b12ec-a2 b12ec-a3')
+    S('b12-ec-act', 'b12-ecofactors', 'tính ngày trứng nở và ánh sáng dưới nước', 'working out hatching days and light under water', 'b12ec-c2 b12ec-p4 b12ec-p5 b12ec-p6 b12ec-a2 b12ec-a3'),
+    S('b12-pe-why', 'b12-popecology', 'đàn đông lên, dừng lại hay sụp xuống', 'whether a group grows, levels off or crashes', 'b12pe-c1 b12pe-p1 b12pe-p2 b12pe-p3 b12pe-a1'),
+    S('b12-pe-act', 'b12-popecology', 'tính số con cuối năm và ngày bèo kín ao', 'working out year-end numbers and when a pond fills', 'b12pe-c2 b12pe-p4 b12pe-p5 b12pe-p6 b12pe-a2 b12pe-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
