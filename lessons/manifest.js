@@ -2306,6 +2306,10 @@ KL.defineManifest({
     { id: 'c12-fuelcell', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Ly nước trên đường tới Mặt Trăng', en: 'A glass of water on the way to the Moon' },
       ref: { vi: 'Hoá học 12 · Pin điện và điện phân: pin nhiên liệu', en: 'Chemistry 12 · Cells and electrolysis: fuel cells' },
-      prerequisites: ['c12-battery', 'c12-electrolysis'], related: ['c12-metals'] }
+      prerequisites: ['c12-battery', 'c12-electrolysis'], related: ['c12-metals'] },
+    { id: 'c10-arrhenius', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Que sáng trong ngăn đá', en: 'The glow stick in the freezer' },
+      ref: { vi: 'Chuyên đề Hoá học 10 · Năng lượng hoạt hoá và phương trình Arrhenius', en: 'Chemistry 10 special topic · Activation energy and the Arrhenius equation' },
+      prerequisites: ['c10-rate', 'c10-enthalpy'], related: ['c10-entropy'] }
   ]
 });
