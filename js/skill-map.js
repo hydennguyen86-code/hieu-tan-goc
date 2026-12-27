@@ -1454,7 +1454,21 @@
     S('m10-vc-why', 'm10-vector-coordinates', 'toạ độ của điểm và của vectơ, cộng trừ theo toạ độ', 'coordinates of points and vectors, adding by coordinates', 'm10vc-c1 m10vc-p1 m10vc-p2 m10vc-p3 m10vc-a1'),
     S('m10-vc-act', 'm10-vector-coordinates', 'tính độ dài, trung điểm, trọng tâm, xét ba điểm thẳng hàng', 'finding lengths, midpoints, centroids and checking collinear points', 'm10vc-c2 m10vc-p4 m10vc-p5 m10vc-p6 m10vc-a2 m10vc-a3'),
     S('m10-dp-why', 'm10-dot-product', 'góc giữa hai vectơ, dấu của tích vô hướng và vuông góc', 'the angle between vectors, the sign of the dot product and right angles', 'm10dp-c1 m10dp-p1 m10dp-p2 m10dp-p3 m10dp-a1'),
-    S('m10-dp-act', 'm10-dot-product', 'tính tích vô hướng theo toạ độ, tìm góc và công của lực', 'computing dot products by coordinates, finding angles and work', 'm10dp-c2 m10dp-p4 m10dp-p5 m10dp-p6 m10dp-a2 m10dp-a3')
+    S('m10-dp-act', 'm10-dot-product', 'tính tích vô hướng theo toạ độ, tìm góc và công của lực', 'computing dot products by coordinates, finding angles and work', 'm10dp-c2 m10dp-p4 m10dp-p5 m10dp-p6 m10dp-a2 m10dp-a3'),
+    S('m10-an-why', 'm10-approximate-numbers', 'phân biệt số đúng với số gần đúng, sai số tuyệt đối với sai số tương đối', 'telling exact from approximate numbers and absolute from relative error', 'm10an-c1 m10an-p1 m10an-p2 m10an-p3 m10an-a1'),
+    S('m10-an-act', 'm10-approximate-numbers', 'đọc độ chính xác, quy tròn và so sánh hai phép đo', 'reading accuracy, rounding and comparing two measurements', 'm10an-c2 m10an-p4 m10an-p5 m10an-p6 m10an-a2 m10an-a3'),
+    S('m10-dc-why', 'm10-data-centre', 'số trung bình, trung vị, tứ phân vị, mốt nói gì về mẫu số liệu', 'what the mean, median, quartiles and mode say about data', 'm10dc-c1 m10dc-p1 m10dc-p2 m10dc-p3 m10dc-a1'),
+    S('m10-dc-act', 'm10-data-centre', 'tính và chọn số đại diện hợp với mẫu số liệu', 'finding and choosing a fitting typical value', 'm10dc-c2 m10dc-p4 m10dc-p5 m10dc-p6 m10dc-a2 m10dc-a3'),
+    S('m10-ds-why', 'm10-data-spread', 'khoảng biến thiên, khoảng tứ phân vị, phương sai, độ lệch chuẩn đo cái gì', 'what range, interquartile range, variance and standard deviation measure', 'm10ds-c1 m10ds-p1 m10ds-p2 m10ds-p3 m10ds-a1'),
+    S('m10-ds-act', 'm10-data-spread', 'tính độ phân tán, tìm giá trị bất thường và so sánh hai mẫu', 'computing spread, finding outliers and comparing two samples', 'm10ds-c2 m10ds-p4 m10ds-p5 m10ds-p6 m10ds-a2 m10ds-a3'),
+    S('m10-fn-why', 'm10-functions', 'hàm số, tập xác định, tập giá trị, đồng biến và nghịch biến', 'functions, domain, range, increasing and decreasing', 'm10fn-c1 m10fn-p1 m10fn-p2 m10fn-p3 m10fn-a1'),
+    S('m10-fn-act', 'm10-functions', 'đọc đồ thị, tìm tập xác định và lập hàm số từ tình huống thật', 'reading graphs, finding domains and building functions from real cases', 'm10fn-c2 m10fn-p4 m10fn-p5 m10fn-p6 m10fn-a2 m10fn-a3'),
+    S('m10-qf-why', 'm10-quadratic-function', 'đỉnh, trục đối xứng và bề lõm của parabol từ các hệ số', 'vertex, axis and opening of a parabola from its coefficients', 'm10qf-c1 m10qf-p1 m10qf-p2 m10qf-p3 m10qf-a1'),
+    S('m10-qf-act', 'm10-quadratic-function', 'vẽ parabol và tìm giá trị lớn nhất, nhỏ nhất trong bài toán thật', 'sketching parabolas and finding greatest or least values in real problems', 'm10qf-c2 m10qf-p4 m10qf-p5 m10qf-p6 m10qf-a2 m10qf-a3'),
+    S('m10-qs-why', 'm10-quadratic-sign', 'đọc dấu của tam thức từ vị trí parabol so với trục hoành', 'reading the sign of a quadratic from its parabola and the x-axis', 'm10qs-c1 m10qs-p1 m10qs-p2 m10qs-p3 m10qs-a1'),
+    S('m10-qs-act', 'm10-quadratic-sign', 'giải bất phương trình bậc hai trong tình huống thật', 'solving quadratic inequalities in real situations', 'm10qs-c2 m10qs-p4 m10qs-p5 m10qs-p6 m10qs-a2 m10qs-a3'),
+    S('m10-re-why', 'm10-radical-equations', 'vì sao bình phương hai vế có thể sinh nghiệm lạ và phải thử lại', 'why squaring can create false solutions that must be checked', 'm10re-c1 m10re-p1 m10re-p2 m10re-p3 m10re-a1'),
+    S('m10-re-act', 'm10-radical-equations', 'giải phương trình chứa căn và dùng vào bài toán khoảng cách', 'solving equations with roots and using them for distances', 'm10re-c2 m10re-p4 m10re-p5 m10re-p6 m10re-a2 m10re-a3')
   ];
   var ly10 = [
     S('p10-dv-why', 'p10-displacement-velocity', 'phân biệt quãng đường với độ dịch chuyển, tốc độ với vận tốc', 'telling distance from displacement and speed from velocity', 'p10dv-c1 p10dv-p1 p10dv-p2 p10dv-p3 p10dv-a1'),
