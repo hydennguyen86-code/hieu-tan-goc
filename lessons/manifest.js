@@ -1818,6 +1818,18 @@ KL.defineManifest({
     { id: 'c11-functional-groups', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Nhóm chức: phần quyết định của phân tử', en: 'Functional groups: the part that decides' },
       ref: { vi: 'Hoá học 11 · Chương 3 Bài 10', en: 'Chemistry 11 · Chapter 3 Lesson 10' },
-      prerequisites: ['c11-ph'], related: ['c9-organic-alkanes', 'c10-intermolecular'] }
+      prerequisites: ['c11-ph'], related: ['c9-organic-alkanes', 'c10-intermolecular'] },
+    { id: 'c11-alkane', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Alkane: bẻ mạch, xếp lại, thế chỗ', en: 'Alkanes: break, rearrange, swap' },
+      ref: { vi: 'Hoá học 11 · Chương 4 Bài 15', en: 'Chemistry 11 · Chapter 4 Lesson 15' },
+      prerequisites: ['c11-isomers'], related: ['c9-organic-alkanes', 'c9-fuels'] },
+    { id: 'c11-unsaturated', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Nối đôi, nối ba: chỗ dễ mở của phân tử', en: 'Double and triple bonds: where molecules open' },
+      ref: { vi: 'Hoá học 11 · Chương 4 Bài 16', en: 'Chemistry 11 · Chapter 4 Lesson 16' },
+      prerequisites: ['c11-alkane'], related: ['c9-alkenes', 'c9-polymers'] },
+    { id: 'c11-arene', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Vòng thơm: bền vì chia đều', en: 'Aromatic rings: stable by sharing' },
+      ref: { vi: 'Hoá học 11 · Chương 4 Bài 17', en: 'Chemistry 11 · Chapter 4 Lesson 17' },
+      prerequisites: ['c11-unsaturated'], related: ['c11-alkane', 'c10-bonding'] }
   ]
 });

@@ -47,7 +47,7 @@
   var figP2 = card(tile(30, 24, 130, 84, '#dbeafe') + [[60, 44], [104, 40], [134, 60], [70, 78], [110, 76]].map(function (p) { return '<rect x="' + p[0] + '" y="' + p[1] + '" width="20" height="16" rx="3" fill="#fff" stroke="#0284c7" stroke-width="2.5"/>'; }).join('') + go(180, 66, 236, 66, INK) + big(306, 82, '?', RED, 46), 120);
   var figP3 = card(tile(20, 30, 140, 66, '#bfdbfe') + big(90, 74, '100 °C', INK, 30) + tile(230, 30, 140, 66, '#fecaca') + big(300, 74, '200 °C', RED, 30), 112);
   var figP4 = card(tile(16, 26, 100, 62, '#fed7aa') + big(66, 67, '64', INK, 32) + go(130, 57, 176, 57, INK) + big(204, 67, '¾', BLUE, 34) + go(230, 57, 276, 57, INK) + big(306, 67, '¾', BLUE, 34) + big(362, 70, '?', RED, 40), 108);
-  var figP5 = card(tile(24, 16, 100, 76, '#fecaca') + flame(74, 136) + go(142, 54, 194, 54, INK) + '<path d="M212,20 H288 L256,64 V98 H244 V64 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + crystal(330, 36, 1.2) + crystal(362, 36, 1.2), 146);
+  var figP5 = card(crystal(40, 46, 1.2) + crystal(72, 46, 1.2) + tile(150, 16, 100, 76, '#fecaca') + flame(200, 136) + '<path d="M296,20 H372 L340,64 V98 H328 V64 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>', 146);
   var figP6 = card(paper(30, 8, 90, 144, [[0.5, 0.6, '#7c3aed']]) + path('M140,130 V70 M133,130 h14 M133,70 h14', '#7c3aed', 4) + path('M280,130 V30 M273,130 h14 M273,30 h14', '#0284c7', 4) + two(204, 96, '4,5 cm', '4.5 cm', '#7c3aed', 24) + two(340, 80, '7,5 cm', '7.5 cm', '#0284c7', 24), 162);
   var figA1 = card('<path d="M50,24 H120 V112 H50 Z" fill="#fbbf24" stroke="' + INK + '" stroke-width="3"/><path d="M50,24 Q85,4 120,24 V36 H50 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + path('M122,46 h20 v40 h-20', INK, 5) + big(240, 60, '35 °C', RED, 34) + big(240, 104, '0%', BLUE, 34), 122);
   var figA2 = card(path('M14,96 H386', '#94a3b8', 6) + [90, 180, 270].map(function (x) { return '<path d="M' + (x - 24) + ',40 H' + (x + 24) + ' L' + (x + 30) + ',56 H' + (x - 30) + ' Z" fill="#f87171" stroke="' + INK + '" stroke-width="2.5"/>' + path('M' + (x - 20) + ',58 V92 M' + (x + 20) + ',58 V92', INK, 4); }).join('') + dot(110, 116, 9, RED) + dot(350, 116, 9, BLUE), 134);
@@ -202,7 +202,7 @@
           {
             id: 'c11se-p5', type: 'order', kind: 'predict',
             prompt: q('Một chất rắn lẫn cát và chút phẩm màu. Xếp các bước làm sạch bằng kết tinh lại.', 'A solid has sand and a little dye in it. Order the steps of cleaning it by recrystallising.'),
-            figure: { svg: figP5, alt: q('Cốc đun nóng, phễu lọc, tinh thể.', 'A heated beaker, a filter funnel and crystals.') },
+            figure: { svg: figP5, alt: q('Tinh thể, cốc đun nóng, phễu lọc.', 'Crystals, a heated beaker, a filter funnel.') },
             items: [
               { text: q('Hoà vào nước nóng vừa đủ', 'Dissolve in just enough hot water') },
               { text: q('Lọc nóng để bỏ cát', 'Filter while hot to remove sand') },

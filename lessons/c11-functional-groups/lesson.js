@@ -48,7 +48,7 @@
   var figP2 = card('<path d="M30,24 H92 Q92,72 61,76 Q30,72 30,24 Z" fill="#be123c" stroke="' + INK + '" stroke-width="3"/>' + path('M61,76 V108 M40,108 H82', INK, 4) + go(110, 60, 160, 60, INK) + frame(184, 16, 190, 88) + big(280, 76, '?', RED, 40), 122);
   var figP3 = card('<rect x="50" y="24" width="90" height="84" rx="6" fill="#bae6fd" stroke="' + INK + '" stroke-width="3"/>' + [70, 94, 118].map(function (x) { return dot(x, 34, 7, '#facc15'); }).join('') + path('M200,14 V112', '#94a3b8', 3) + '<rect x="260" y="24" width="90" height="84" rx="6" fill="#bae6fd" stroke="' + INK + '" stroke-width="3"/>' + [[278, 42], [306, 60], [332, 44], [284, 86], [326, 90]].map(function (p) { return dot(p[0], p[1], 7, '#facc15'); }).join(''), 122);
   var figP4 = card(big(88, 66, 'C₃H₅(OH)₃', INK, 25) + big(196, 66, '+ Na', INK, 25) + go(244, 56, 286, 56, INK) + big(336, 66, 'H₂ ?', RED, 30), 100);
-  var figP5 = card(tile(20, 28, 56, 60, '#ddd6fe') + wave(100, 58, 3) + spec(OH, 186, 20, 90, 76) + tile(304, 20, 78, 76, '#fff') + path('M314,40 H372 M314,58 H372 M314,76 H372', '#64748b', 5), 114);
+  var figP5 = card(tile(20, 20, 78, 76, '#fff') + path('M30,40 H88 M30,58 H88 M30,76 H88', '#64748b', 5) + wave(122, 58, 3) + tile(208, 28, 56, 60, '#ddd6fe') + spec(OH, 290, 20, 90, 76), 114);
   var figP6 = card(tile(20, 28, 86, 58, '#fecaca') + big(63, 67, 'HO', RED, 30) + path('M106,57 H136', INK, 6) + tile(136, 28, 110, 58, '#fef9c3') + big(191, 67, 'C₂H₄', INK, 28) + path('M246,57 H272', INK, 6) + tile(272, 28, 112, 58, '#fecaca') + big(328, 67, 'COOH', RED, 28), 110);
   var figA1 = card(['#fef3c7', '#fef3c7'].map(function (c, i) { var x = 90 + i * 150; return '<path d="M' + (x - 10) + ',12 H' + (x + 10) + ' V40 L' + (x + 26) + ',56 V108 H' + (x - 26) + ' V56 L' + (x - 10) + ',40 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>'; }).join('') + big(340, 80, '?', RED, 50), 122);
   var figA2 = card(tile(24, 40, 110, 36, '#f59e0b') + path('M134,58 H200', '#64748b', 9) + go(226, 58, 268, 58, INK) + tile(292, 14, 30, 30, '#94a3b8') + '<circle cx="307" cy="92" r="15" fill="#94a3b8" stroke="' + INK + '" stroke-width="2.5"/>' + '<path d="M350,40 L376,40 L363,64 Z" fill="#94a3b8" stroke="' + INK + '" stroke-width="2.5"/>', 118);
@@ -203,7 +203,7 @@
           {
             id: 'c11fg-p5', type: 'order', kind: 'predict',
             prompt: q('Có một chất lỏng lạ. Xếp các bước để biết nó mang nhóm chức nào.', 'You have an unknown liquid. Order the steps to find its functional group.'),
-            figure: { svg: figP5, alt: q('Mẫu, tia, phổ và bảng số.', 'A sample, rays, a spectrum and a table.') },
+            figure: { svg: figP5, alt: q('Bảng số, tia, mẫu và phổ.', 'A table, rays, a sample and a spectrum.') },
             items: [
               { text: q('Làm khô mẫu', 'Dry the sample') },
               { text: q('Chiếu dải tia hồng ngoại qua nó', 'Shine a range of infrared through it') },
