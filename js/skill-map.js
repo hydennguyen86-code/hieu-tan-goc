@@ -1657,7 +1657,9 @@
     S('b11-im-why', 'b11-immunity', 'hiểu hàng rào chung, kháng thể, tế bào T và trí nhớ miễn dịch', 'understanding barriers, antibodies, T cells and immune memory', 'b11im-c1 b11im-p1 b11im-p2 b11im-p3 b11im-a1'),
     S('b11-im-act', 'b11-immunity', 'tính số tế bào sau nhiều lần chia và số người bị lây', 'working out cells after repeated splitting and people infected', 'b11im-c2 b11im-p4 b11im-p5 b11im-p6 b11im-a2 b11im-a3'),
     S('b11-xc-why', 'b11-excretion', 'hiểu thận lọc và lấy lại, cơ thể kéo mọi thứ về mức chuẩn', 'understanding how kidneys filter and take back, and how the body returns to set points', 'b11xc-c1 b11xc-p1 b11xc-p2 b11xc-p3 b11xc-a1'),
-    S('b11-xc-act', 'b11-excretion', 'tính lượng nước tiểu và số lần máu được lọc', 'working out urine volume and how often blood is filtered', 'b11xc-c2 b11xc-p4 b11xc-p5 b11xc-p6 b11xc-a2 b11xc-a3')
+    S('b11-xc-act', 'b11-excretion', 'tính lượng nước tiểu và số lần máu được lọc', 'working out urine volume and how often blood is filtered', 'b11xc-c2 b11xc-p4 b11xc-p5 b11xc-p6 b11xc-a2 b11xc-a3'),
+    S('b11-pr-why', 'b11-plant-response', 'hiểu hướng động, ứng động và vai trò của auxin', 'understanding tropisms, nastic movements and the role of auxin', 'b11pr-c1 b11pr-p1 b11pr-p2 b11pr-p3 b11pr-a1'),
+    S('b11-pr-act', 'b11-plant-response', 'tính độ chênh giữa hai phía thân và thời gian truyền tín hiệu', 'working out uneven growth and signal time', 'b11pr-c2 b11pr-p4 b11pr-p5 b11pr-p6 b11pr-a2 b11pr-a3')
   ];
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
