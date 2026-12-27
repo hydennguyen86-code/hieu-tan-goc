@@ -369,6 +369,7 @@
     "p12-latent": {"w":"sha256:dd8efeb150e203117c3a3ca0c87fc166666493a6ea04bef30d3a740ef6be4a98","l":"sha256:ec719df115b5b82e9c0aa4bdae46a015d58e8cd41d76698aa5921f86aa23144c"},
     "p12-magnetic-field": {"w":"sha256:6a5cafc01ce7d97810611b98441f980f234e8fc87e622a6c28017f9e0f78afca","l":"sha256:bede9e1741ca2afccb125977c65dfd3fc4f7936bf2b6ca1cf22742daaea3bd75"},
     "p12-magnetic-force": {"w":"sha256:543b925951b643c6bef22d0cf75061b967f9cd3128d417e8456d96167fc1e482","l":"sha256:e529115c678eb69dec9cbb8bd756ca9a3466cbf28e9fef2908921577f727f39e"},
+    "p12-nucleus": {"w":"sha256:858643c43e2c65b0f8942f6d357c96cebdc13e90131bef8cd2c75c22ab875ec0","l":"sha256:4195adfe2f2a77ea6a835bfbb1ffc97eb73d9bac4414d3c411a8972d6fbfdccc"},
     "p12-states": {"w":"sha256:40cb9de244bfa13531ed1ffde477cb01be91885f1581a33744a49509e6338a69","l":"sha256:279cb8b2a605cfa1c81a32d9fce5ee5746cf01a125674fc28df319e3bfed0345"},
     "p12-temperature": {"w":"sha256:b78e5cd3b482e342e39b02b5eddb0f5a90a7ae18255682dc61fdf17ca6adbcd5","l":"sha256:7b7cb037056aee45a1d7aaf7aab8e5e1a8ddf43428401947cc6a74e75e5fbcc7"},
     "p12-transformer": {"w":"sha256:65fb8dea910b24f59bb973bdfca44f8d0b82c50619f80f85e09eb7bbd052d513","l":"sha256:91fec036bd9c83d2a0e10b2e23a05cd231aa1833c78bd0abca589e6fdf5ef6df"},

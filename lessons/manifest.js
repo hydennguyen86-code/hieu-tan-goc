@@ -1974,6 +1974,10 @@ KL.defineManifest({
     { id: 'p12-em-waves', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Bọc giấy bạc, điện thoại không đổ chuông', en: 'Wrapped in foil, the phone will not ring' },
       ref: { vi: 'Vật lí 12 · Chương III Bài 19', en: 'Physics 12 · Chapter III Lesson 19' },
-      prerequisites: ['p12-induction'], related: ['p11-waves'] }
+      prerequisites: ['p12-induction'], related: ['p11-waves'] },
+    { id: 'p12-nucleus', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bắn vào lá vàng, có hạt bật ngược lại', en: 'Fired at gold foil, a few bounce back' },
+      ref: { vi: 'Vật lí 12 · Chương IV Bài 21', en: 'Physics 12 · Chapter IV Lesson 21' },
+      prerequisites: [], related: ['c10-isotopes'] }
   ]
 });
