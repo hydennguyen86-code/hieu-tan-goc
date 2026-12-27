@@ -1631,7 +1631,9 @@
     S('p11-rd-why', 'p11-radio', 'phân biệt sóng AM, FM và tín hiệu số', 'telling AM, FM and digital signals apart', 'p11rd-c1 p11rd-p1 p11rd-p2 p11rd-p3 p11rd-a1'),
     S('p11-rd-act', 'p11-radio', 'tính chiều dài ăng ten và lượng bit', 'finding aerial length and bit counts', 'p11rd-c2 p11rd-p4 p11rd-p5 p11rd-p6 p11rd-a2 p11rd-a3'),
     S('p11-sn-why', 'p11-sensors', 'giải thích mạch tự bật tắt bằng cảm biến', 'explaining sensor-switched circuits', 'p11sn-c1 p11sn-p1 p11sn-p2 p11sn-p3 p11sn-a1'),
-    S('p11-sn-act', 'p11-sensors', 'tính số vôn trên cảm biến', 'finding the volts across a sensor', 'p11sn-c2 p11sn-p4 p11sn-p5 p11sn-p6 p11sn-a2 p11sn-a3')
+    S('p11-sn-act', 'p11-sensors', 'tính số vôn trên cảm biến', 'finding the volts across a sensor', 'p11sn-c2 p11sn-p4 p11sn-p5 p11sn-p6 p11sn-a2 p11sn-a3'),
+    S('p11-dp-why', 'p11-doppler', 'đoán giọng còi cao lên hay trầm xuống', 'telling whether a siren sounds higher or lower', 'p11dp-c1 p11dp-p1 p11dp-p2 p11dp-p3 p11dp-a1'),
+    S('p11-dp-act', 'p11-doppler', 'so tốc độ của nguồn với tốc độ âm', 'comparing a source with the speed of sound', 'p11dp-c2 p11dp-p4 p11dp-p5 p11dp-p6 p11dp-a2 p11dp-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [

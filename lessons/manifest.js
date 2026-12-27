@@ -2286,6 +2286,10 @@ KL.defineManifest({
     { id: 'p10-planets', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Sao Hoả đi lùi', en: 'Mars goes backward' },
       ref: { vi: 'Chuyên đề Vật lí 10 · Trái Đất và bầu trời', en: 'Physics 10 special topic · Earth and sky' },
-      prerequisites: ['p10-tides', 'p10-circular'], related: ['p10-displacement-velocity'] }
+      prerequisites: ['p10-tides', 'p10-circular'], related: ['p10-displacement-velocity'] },
+    { id: 'p11-doppler', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Còi xe đổi giọng', en: 'The siren that changes its voice' },
+      ref: { vi: 'Vật lí 11 · Sóng, phần mở rộng: hiệu ứng Doppler', en: 'Physics 11 · Waves, going further: the Doppler effect' },
+      prerequisites: ['p11-waves', 'p11-interference'], related: ['p11-standing'] }
   ]
 });
