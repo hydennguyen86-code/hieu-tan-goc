@@ -2422,6 +2422,18 @@ KL.defineManifest({
     { id: 'p11-timbre', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Sau tấm màn, ai đang chơi?', en: 'Who is playing behind the curtain?' },
       ref: { vi: 'Vật lí 11 · Sóng dừng, hoạ âm và âm sắc (mở rộng)', en: 'Physics 11 · Standing waves, overtones and timbre (extension)' },
-      prerequisites: ['p11-standing'], related: ['p11-resonance', 'p11-sensors'] }
+      prerequisites: ['p11-standing'], related: ['p11-resonance', 'p11-sensors'] },
+    { id: 'b11-ulcer', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cốc nước của vị bác sĩ Úc', en: 'The Australian doctor’s drink' },
+      ref: { vi: 'Sinh học 11 · Tiêu hoá: loét dạ dày', en: 'Biology 11 · Digestion: stomach ulcers' },
+      prerequisites: ['b11-digestion'], related: ['b10-gut', 'b10-microbes'] },
+    { id: 'b11-stress', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Ngồi yên mà tim chạy', en: 'Sitting still with a running heart' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: phản ứng căng thẳng', en: 'Biology 11 · Response in animals: the stress reaction' },
+      prerequisites: ['b11-nerve'], related: ['b11-blood-pressure', 'b8-hormones'] },
+    { id: 'b11-pain', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đau ở bàn tay không còn', en: 'Pain in a hand that is gone' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: cảm giác đau', en: 'Biology 11 · Response in animals: pain' },
+      prerequisites: ['b11-nerve'], related: ['b11-synapse', 'b11-stress'] }
   ]
 });
