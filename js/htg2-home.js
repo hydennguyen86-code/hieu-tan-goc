@@ -17,7 +17,7 @@
   if (!KL || !KL.views || !KL.ui || !KL.today) return;
   var V = KL.views, ui = KL.ui, h = ui.h, bi = ui.bi, T = KL.today, doc = root.document;
   function B(vi, en) { return { vi: vi, en: en }; }
-  var V2_GRADES = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1 };
+  var V2_GRADES = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1 };
   /** Explorations offered to a new learner, best first. The first one that exists in the grade wins. A grade without one starts
    *  with the app's own suggestion (the start check). An id is a lesson or a lab (js/labs/<id>.js). */
   var FEATURED = { 3: ['m3-perimeter-area'], 7: ['m7-proportional', 'm7-proportion'], 9: ['m9-cone-half'] };
