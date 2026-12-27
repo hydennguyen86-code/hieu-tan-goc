@@ -1528,7 +1528,9 @@
     S('c10-or-why', 'c10-orbitals', 'orbital, phân lớp và ba luật xếp electron', 'orbitals, sublevels and the rules for filling them', 'c10or-c1 c10or-p1 c10or-p2 c10or-p3 c10or-a1'),
     S('c10-or-act', 'c10-orbitals', 'viết cấu hình electron và đếm electron độc thân', 'writing configurations and counting unpaired electrons', 'c10or-c2 c10or-p4 c10or-p5 c10or-p6 c10or-a2 c10or-a3'),
     S('c10-tr-why', 'c10-trends', 'vì sao bán kính, độ âm điện, tính kim loại thay đổi trong bảng', 'why size, electronegativity and metallic character change across the table', 'c10tr-c1 c10tr-p1 c10tr-p2 c10tr-p3 c10tr-a1'),
-    S('c10-tr-act', 'c10-trends', 'dùng vị trí trong bảng để đoán tính chất và oxide', 'using positions in the table to predict properties and oxides', 'c10tr-c2 c10tr-p4 c10tr-p5 c10tr-p6 c10tr-a2 c10tr-a3')
+    S('c10-tr-act', 'c10-trends', 'dùng vị trí trong bảng để đoán tính chất và oxide', 'using positions in the table to predict properties and oxides', 'c10tr-c2 c10tr-p4 c10tr-p5 c10tr-p6 c10tr-a2 c10tr-a3'),
+    S('c10-bo-why', 'c10-bonding', 'loại liên kết quyết định tính chất của chất', 'the type of bond decides how a substance behaves', 'c10bo-c1 c10bo-p1 c10bo-p2 c10bo-p3 c10bo-a1'),
+    S('c10-bo-act', 'c10-bonding', 'viết công thức Lewis, đếm cặp electron, lập công thức ion', 'drawing Lewis structures, counting pairs and finding ionic formulas', 'c10bo-c2 c10bo-p4 c10bo-p5 c10bo-p6 c10bo-a2 c10bo-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };

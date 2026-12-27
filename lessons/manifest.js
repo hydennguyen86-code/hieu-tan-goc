@@ -1654,6 +1654,10 @@ KL.defineManifest({
     { id: 'c10-trends', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Xu hướng trong bảng tuần hoàn', en: 'Trends in the periodic table' },
       ref: { vi: 'Hoá học 10 · Chương 2 Bài 6–8', en: 'Chemistry 10 · Chapter 2 Lessons 6–8' },
-      prerequisites: ['c10-orbitals'], related: ['c7-periodic-table', 'c7-elements'] }
+      prerequisites: ['c10-orbitals'], related: ['c7-periodic-table', 'c7-elements'] },
+    { id: 'c10-bonding', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Liên kết ion và cộng hoá trị', en: 'Ionic and covalent bonds' },
+      ref: { vi: 'Hoá học 10 · Chương 3 Bài 10–12', en: 'Chemistry 10 · Chapter 3 Lessons 10–12' },
+      prerequisites: ['c10-trends'], related: ['c10-orbitals', 'c7-bonds'] }
   ]
 });
