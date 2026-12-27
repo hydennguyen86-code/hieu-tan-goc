@@ -2350,6 +2350,10 @@ KL.defineManifest({
     { id: 'c10-electron-balance', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Sợi dây bạc sáng lại', en: 'The silver chain that shone again' },
       ref: { vi: 'Hoá học 10 · Cân bằng phản ứng oxi hoá – khử', en: 'Chemistry 10 · Balancing redox reactions' },
-      prerequisites: ['c10-redox'], related: ['c12-fuelcell', 'c9-ethanol'] }
+      prerequisites: ['c10-redox'], related: ['c12-fuelcell', 'c9-ethanol'] },
+    { id: 'p10-vault', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Vì sao chưa ai nhảy sào qua 7 mét?', en: 'Why has nobody vaulted 7 metres?' },
+      ref: { vi: 'Vật lí 10 · Chuyển hoá và bảo toàn năng lượng', en: 'Physics 10 · Energy transfer and conservation' },
+      prerequisites: ['p10-energy'], related: ['p10-power', 'p10-deform'] }
   ]
 });

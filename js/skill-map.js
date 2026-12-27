@@ -1537,7 +1537,9 @@
     S('p10-lp-why', 'p10-loop', 'đoán ghế đẩy mạnh hay yếu trên đường cong', 'predicting how hard a seat pushes on a curve', 'p10lp-c1 p10lp-p1 p10lp-p2 p10lp-p3 p10lp-a1'),
     S('p10-lp-act', 'p10-loop', 'đoán điều gì làm khúc cua nguy hiểm hơn', 'telling what makes a bend riskier', 'p10lp-c2 p10lp-p4 p10lp-p5 p10lp-p6 p10lp-a2 p10lp-a3'),
     S('p10-sb-why', 'p10-stability', 'đoán vật tự về hay đi luôn khi bị đẩy lệch', 'predicting whether a nudged thing returns or keeps going', 'p10sb-c1 p10sb-p1 p10sb-p2 p10sb-p3 p10sb-a1'),
-    S('p10-sb-act', 'p10-stability', 'đoán điều gì làm vật khó đổ hơn', 'telling what makes a thing harder to topple', 'p10sb-c2 p10sb-p4 p10sb-p5 p10sb-p6 p10sb-a2 p10sb-a3')
+    S('p10-sb-act', 'p10-stability', 'đoán điều gì làm vật khó đổ hơn', 'telling what makes a thing harder to topple', 'p10sb-c2 p10sb-p4 p10sb-p5 p10sb-p6 p10sb-a2 p10sb-a3'),
+    S('p10-ec-why', 'p10-vault', 'đoán cơ năng giữ nguyên, tăng hay hao', 'predicting whether mechanical energy stays, grows or shrinks', 'p10ec-c1 p10ec-p1 p10ec-p2 p10ec-p3 p10ec-a1'),
+    S('p10-ec-act', 'p10-vault', 'đoán vật bắn lên cao gấp mấy', 'predicting how many times higher a shot goes', 'p10ec-c2 p10ec-p4 p10ec-p5 p10ec-p6 p10ec-a2 p10ec-a3')
   ];
 
   var hh10 = [

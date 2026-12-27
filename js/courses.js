@@ -230,7 +230,7 @@
         { title: { vi: 'Chương I · Mở đầu', en: 'Chapter I · Introduction' }, ids: ['p10-uncertainty'] },
         { title: { vi: 'Chương II · Động học', en: 'Chapter II · Kinematics' }, ids: ['p10-displacement-velocity', 'p10-position-graph', 'p10-acceleration', 'p10-free-fall', 'p10-projectile'] },
         { title: { vi: 'Chương III · Động lực học', en: 'Chapter III · Dynamics' }, ids: ['p10-force-sum', 'p10-newton-laws', 'p10-action-reaction', 'p10-weight-tension', 'p10-friction', 'p10-drag', 'p10-dynamics', 'p10-moment', 'p10-stability'] },
-        { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-power', 'p10-energy'] },
+        { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-power', 'p10-energy', 'p10-vault'] },
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
         { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular', 'p10-loop'] },
         { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure', 'p10-surface'] },
