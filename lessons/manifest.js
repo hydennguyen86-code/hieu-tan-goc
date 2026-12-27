@@ -1878,6 +1878,10 @@ KL.defineManifest({
     { id: 'm11-line-plane', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Đường thẳng song song với mặt phẳng', en: 'A line parallel to a plane' },
       ref: { vi: 'Toán 11 tập một · Chương IV Bài 12', en: 'Math 11 Volume 1 · Chapter IV Lesson 12' },
-      prerequisites: ['m11-space-lines'], related: [] }
+      prerequisites: ['m11-space-lines'], related: [] },
+    { id: 'm11-parallel-planes', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Hai mặt phẳng song song', en: 'Parallel planes' },
+      ref: { vi: 'Toán 11 tập một · Chương IV Bài 13', en: 'Math 11 Volume 1 · Chapter IV Lesson 13' },
+      prerequisites: ['m11-line-plane'], related: [] }
   ]
 });
