@@ -2242,6 +2242,10 @@ KL.defineManifest({
     { id: 'b12-biocontrol', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Trăm con cóc sang nước Úc', en: 'A hundred toads go to Australia' },
       ref: { vi: 'Chuyên đề Sinh học 12 · Kiểm soát sinh học', en: 'Biology 12 special topic · Biological control' },
-      prerequisites: ['b12-community'], related: ['b8-ecosystem'] }
+      prerequisites: ['b12-community'], related: ['b8-ecosystem'] },
+    { id: 'b10-cleanup', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vệt dầu dưới biển sâu đi đâu', en: 'Where the deep-sea oil went' },
+      ref: { vi: 'Chuyên đề Sinh học 10 · Vi sinh vật xử lí ô nhiễm', en: 'Biology 10 special topic · Microbes against pollution' },
+      prerequisites: ['b10-microbes', 'b10-ferment'], related: ['b8-environment'] }
   ]
 });

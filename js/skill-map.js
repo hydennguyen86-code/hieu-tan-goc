@@ -1585,7 +1585,9 @@
     S('b10-fe-why', 'b10-ferment', 'giải thích vi sinh vật làm thức ăn, thuốc và dọn chất thải', 'explaining how microbes make food and drugs and clean up waste', 'b10fe-c1 b10fe-p1 b10fe-p2 b10fe-p3 b10fe-a1'),
     S('b10-fe-act', 'b10-ferment', 'tính lượng biogas và chất bẩn còn lại', 'working out biogas and the dirt left over', 'b10fe-c2 b10fe-p4 b10fe-p5 b10fe-p6 b10fe-a2 b10fe-a3'),
     S('b10-lv-why', 'b10-levels', 'các cấp độ sống và đặc tính nổi trội', 'levels of life and emergent properties', 'b10lv-c1 b10lv-p1 b10lv-p2 b10lv-p3 b10lv-a1'),
-    S('b10-lv-act', 'b10-levels', 'cơ thể là hệ mở, tự điều chỉnh', 'bodies as open, self-regulating systems', 'b10lv-c2 b10lv-p4 b10lv-p5 b10lv-p6 b10lv-a2 b10lv-a3')
+    S('b10-lv-act', 'b10-levels', 'cơ thể là hệ mở, tự điều chỉnh', 'bodies as open, self-regulating systems', 'b10lv-c2 b10lv-p4 b10lv-p5 b10lv-p6 b10lv-a2 b10lv-a3'),
+    S('b10-cu-why', 'b10-cleanup', 'chọn cách xử lí cho từng loại chất thải', 'choosing a treatment for each kind of waste', 'b10cu-c1 b10cu-p1 b10cu-p2 b10cu-p3 b10cu-a1'),
+    S('b10-cu-act', 'b10-cleanup', 'tính chất bẩn còn lại sau nhiều lần giảm nửa', 'finding what remains after repeated halving', 'b10cu-c2 b10cu-p4 b10cu-p5 b10cu-p6 b10cu-a2 b10cu-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
