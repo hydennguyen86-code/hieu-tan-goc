@@ -42,7 +42,7 @@ AI_ENGINES = ("auto", "local", "claude")
 KEY_PATTERN = re.compile(r"sk-ant-[A-Za-z0-9_\-]{20,}")
 
 PIN_TEMPLATE = """# Hiểu Tận Gốc · danh sách người học và mã PIN
-# Mỗi dòng: Tên | lớp (1 đến 9) | mã PIN (4 đến 6 chữ số)
+# Mỗi dòng: Tên | lớp (1 đến 10) | mã PIN (4 đến 6 chữ số)
 # Muốn thêm bạn học: thêm một dòng mới rồi lưu (Cmd+S). Không cần khởi động lại gì.
 # Đổi PIN của ai thì các máy của người đó phải nhập lại PIN mới.
 # Dòng "Bố mẹ" mở trang Bố mẹ và xem kết quả của tất cả các bé.

@@ -205,7 +205,7 @@ test('local learner profiles retain class and progress through reload, backup an
   const { KL } = load({ storage });
   assert.equal(KL.store.createProfile('  ', 3), null);
   assert.equal(KL.store.createProfile('Minh', 0), null);
-  assert.equal(KL.store.createProfile('Minh', 10), null);
+  assert.equal(KL.store.createProfile('Minh', 13), null);
   assert.equal(KL.store.createProfile('Minh', '4'), null);
   const p = KL.store.createProfile('  Minh  ', 3);
   const older = KL.store.createProfile('Minh', 7);

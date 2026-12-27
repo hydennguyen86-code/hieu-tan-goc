@@ -100,7 +100,7 @@ class FamilyMode(unittest.TestCase):
         import os, pathlib
         ids = {d.name.split("-")[0] for d in pathlib.Path(__file__).resolve().parent.parent.joinpath("lessons").iterdir() if d.is_dir()}
         for lesson_prefix in ids:
-            grade = int(lesson_prefix[-1])
+            grade = int(lesson_prefix[1:])
             self.assertIn(lesson_prefix + "-", family.GRADE_PREFIXES[grade], f"every lesson folder prefix is accepted for its grade: {lesson_prefix}")
         self.assertEqual(self.fam.learners(), [{"id": "p7", "name": "Kali", "grade": 7}, {"id": "p3", "name": "Soda", "grade": 3}])
         self.pin_file.write_text(PINS + "Minh Anh | 7 | 3333\n", encoding="utf-8")

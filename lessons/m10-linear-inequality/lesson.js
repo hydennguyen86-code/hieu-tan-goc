@@ -115,7 +115,8 @@
       summary:{figure:fig(map,'S là miền nghiệm. Thử O rồi giữ phía chứa O, kể bờ khi có dấu bằng.','S is the solution region. Test O and keep its side. Include the boundary when equality is allowed.'),
         keyPoints:[item(boundary,'Thay dấu bất đẳng thức bằng dấu bằng để vẽ bờ.','Use equality to draw the boundary.'),
           item(inside,'Điểm ngoài bờ thỏa thì giữ phía chứa điểm đó.','If a point off the line works, keep its side.'),
-          item(strict,'Dấu < hoặc > loại mọi điểm trên bờ.','With < or > exclude every boundary point.')],links:[]},
+          item(strict,'Dấu < hoặc > loại mọi điểm trên bờ.','With < or > exclude every boundary point.')],
+        links:[{lesson:'m9-inequalities',note:q('Ở lớp 9 con đổi chiều dấu khi nhân với số âm. Khi cô lập y, con làm y như vậy.','In grade 9 you reversed the sign when multiplying by a negative. Isolating y works the same way.')}]},
       practice:{questions:[
         mc('p1','explain',q('Cặp nào là nghiệm của 3x + 2y < 17?','Which pair solves 3x + 2y < 17?'),1,[
           option('(3; 4)','Con có tính cả trường hợp bằng nhau không?','Did you include equality?'),

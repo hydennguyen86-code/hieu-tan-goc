@@ -113,7 +113,7 @@
         item(neg,'Phủ định đổi lượng từ và phủ định tính chất.', 'Negate the property and switch the quantifier.'),
         item(table,'P đúng, Q sai mới bác bỏ được P ⇒ Q.', 'Only true P with false Q disproves P ⇒ Q.'),
         item(iff,'Tương đương đòi hỏi cả hai chiều.', 'Equivalence requires both directions.')
-      ],links:[]},
+      ],links:[{lesson:'m6-divisibility',note:q('Các dấu hiệu chia hết con đã biết đều là mệnh đề “nếu… thì…”. Nhiều dấu hiệu còn đúng cả hai chiều.','The divisibility rules you know are if–then statements. Many of them hold both ways.')}]},
       practice:{questions:[
         mc('p1','find-error',q('Nam phủ định “Mọi vé đều có mã” thành “Không vé nào có mã”. Bộ vé nào cho thấy hai câu có thể cùng sai?', 'Nam negates “Every ticket has a code” as “No ticket has a code”. Which batch makes both statements false?'),
           strip('Vé có mã?', 'Coded tickets?', ['A','B','C']),[
