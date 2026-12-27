@@ -1834,6 +1834,10 @@ KL.defineManifest({
     { id: 'm11-angles', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Góc lượng giác và giá trị lượng giác', en: 'Directed angles and trigonometric values' },
       ref: { vi: 'Toán 11 tập một · Chương I Bài 1', en: 'Math 11 Volume 1 · Chapter I Lesson 1' },
-      prerequisites: [], related: ['m10-trig-values'] }
+      prerequisites: [], related: ['m10-trig-values'] },
+    { id: 'm11-identities', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Công thức lượng giác', en: 'Trigonometric identities' },
+      ref: { vi: 'Toán 11 tập một · Chương I Bài 2', en: 'Math 11 Volume 1 · Chapter I Lesson 2' },
+      prerequisites: ['m11-angles'], related: [] }
   ]
 });
