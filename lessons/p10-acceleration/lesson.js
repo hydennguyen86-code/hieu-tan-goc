@@ -186,7 +186,7 @@
             { svg: figP1, alt: q('Thang 1 ở dưới và thang 2 ở trên, mũi tên lên. Thang 3 ở trên và thang 4 ở dưới, mũi tên xuống.', 'Lift 1 low and lift 2 high, arrows up. Lift 3 high and lift 4 low, arrows down.') }),
           mc('p10ac-p2', 'find-error',
             q('Xe máy đang chạy 36 km/h thì phanh, 5 s sau dừng hẳn. Chiều dương là chiều xe chạy. Tú tính gia tốc bằng bốn dòng. Dòng nào sai đầu tiên?', 'A motorbike at 36 km/h brakes and stops after 5 s. The way it runs is positive. Tu finds the acceleration in four lines. Which line is the first wrong one?'), [
-              [q('Vận tốc đầu: 36 km/h = 10 m/s', 'Starting velocity: 36 km/h = 10 m/s'), q('36 000 m chia cho 3 600 s được bao nhiêu?', 'What is 36,000 m divided by 3,600 s?')],
+              [q('Vận tốc đầu: 36 km/h = 10 m/s', 'Starting velocity: 36 km/h = 10 m/s'), q('36 000 m chia cho 3 600 s được bao nhiêu?', 'What is 36,000 m divided by 3,600 s?')],
               [q('Vận tốc lúc sau: 0 m/s', 'Velocity afterwards: 0 m/s'), q('Đề nói 5 s sau xe thế nào?', 'What does the text say about the bike after 5 s?')],
               [q('Độ đổi vận tốc: 10 − 0 = 10 m/s', 'Velocity change: 10 − 0 = 10 m/s'), q('Tú lấy trước trừ sau nên mất dấu.', 'Tu took before minus after, so the sign was lost.'), true],
               [q('Gia tốc: 10 : 5 = 2 m/s²', 'Acceleration: 10 : 5 = 2 m/s²'), q('Phép chia này không sai. Số 10 ở đây lấy từ dòng nào xuống?', 'The division itself is fine. Which line does this 10 come from?')]
@@ -228,11 +228,11 @@
           },
           mc('p10ac-p6', 'real-world',
             q('Giả sử máy bay phải đạt 80 m/s mới cất cánh được, và trên đường băng nó tăng tốc đều 2,5 m/s² từ lúc đứng yên. Chọn đường băng ngắn nhất mà vẫn đủ dài.', 'Suppose a plane must reach 80 m/s to take off, and gains speed steadily at 2.5 m/s² from rest. Choose the shortest runway that is still long enough.'), [
-              [q('1 500 m', '1,500 m'), q('Máy bay cần 1 280 m, còn dư một đoạn.', 'The plane needs 1,280 m, so some is left over.'), true],
-              [q('3 000 m', '3,000 m'), q('Đủ dài, nhưng con xem có đường băng nào ngắn hơn cũng đủ không.', 'Long enough, but check whether a shorter one also works.')],
-              [q('1 000 m', '1,000 m'), q('Con tính lại xem máy bay chạy bao xa mới đạt 80 m/s.', 'Work out again how far the plane runs before it reaches 80 m/s.')],
-              [q('2 600 m', '2,600 m'), q('Con có quên số 2 trong 2ad không?', 'Did you forget the 2 in 2ad?')]
-            ], q('80² − 0² = 2 × 2,5 × d nên d = 6 400 : 5 = 1 280 m. Đường băng thật còn dài hơn nhiều, để máy bay kịp dừng nếu phải huỷ cất cánh.', '80² − 0² = 2 × 2.5 × d, so d = 6,400 : 5 = 1,280 m. Real runways are much longer, so a plane can still stop if take-off is called off.'),
+              [q('1 500 m', '1,500 m'), q('Máy bay cần 1 280 m, còn dư một đoạn.', 'The plane needs 1,280 m, so some is left over.'), true],
+              [q('3 000 m', '3,000 m'), q('Đủ dài, nhưng con xem có đường băng nào ngắn hơn cũng đủ không.', 'Long enough, but check whether a shorter one also works.')],
+              [q('1 000 m', '1,000 m'), q('Con tính lại xem máy bay chạy bao xa mới đạt 80 m/s.', 'Work out again how far the plane runs before it reaches 80 m/s.')],
+              [q('2 600 m', '2,600 m'), q('Con có quên số 2 trong 2ad không?', 'Did you forget the 2 in 2ad?')]
+            ], q('80² − 0² = 2 × 2,5 × d nên d = 6 400 : 5 = 1 280 m. Đường băng thật còn dài hơn nhiều, để máy bay kịp dừng nếu phải huỷ cất cánh.', '80² − 0² = 2 × 2.5 × d, so d = 6,400 : 5 = 1,280 m. Real runways are much longer, so a plane can still stop if take-off is called off.'),
             { svg: figP6, alt: q('Máy bay trên đường băng, mũi tên ghi 80 m/s, bên dưới là dấu hỏi.', 'A plane on a runway, an arrow marked 80 m/s and a question mark below.') })
         ]
       },

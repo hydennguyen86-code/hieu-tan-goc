@@ -23,7 +23,7 @@
   var figHook = card('<rect x="36" y="30" width="112" height="180" rx="16" fill="#0f172a"/><rect x="44" y="42" width="96" height="156" rx="8" fill="#fff"/>' + same(92, 112, '2 km', BLUE, 28) + lab(92, 146, 'đã đi', 'done') + start(236, 164) + person(236, 150, '#7c3aed') + same(330, 128, '?', RED, 60), 240);
 
   /* learning part 1: way and displacement */
-  var WAY = 'M50,180 C70,60 150,40 190,110 C230,180 300,220 350,70';
+  var WAY = 'M50,180 C70,60 150,40 190,110 C230,180 300,220 350,70';
   var figWay = card(road(WAY) + start(50, 180) + end(350, 70) + lab(236, 40, 'quãng đường s', 'distance s', BLUE), 224);
   var figArrow = card(path(WAY, '#cbd5e1', 20, ' stroke-linecap="round"') + go(50, 180, 350, 70, RED) + start(50, 180) + lab(200, 216, 'độ dịch chuyển d', 'displacement d', RED), 256);
   var figStraight = card(road('M50,56 H350') + go(50, 56, 350, 56, RED) + start(50, 56) + lab(200, 98, 's bằng độ lớn của d', 's equals the size of d') + road('M50,190 L200,146 L350,190') + go(50, 190, 350, 190, RED) + start(50, 190) + lab(200, 222, 's lớn hơn', 's is longer'), 256);
@@ -49,7 +49,7 @@
   /* questions */
   var figC1 = card(road('M40,150 L360,150') + road('M40,150 L110,50 L300,50 L360,150') + start(40, 150) + end(360, 150) + same(200, 192, 'An') + lab(204, 92, 'Bình', 'Binh'), 224);
   var figC2 = card(water(56, 176) + dot(200, 188, 8, '#86efac') + end(200, 44) + go(60, 116, 130, 116, ORANGE) + go(280, 116, 350, 116, ORANGE) + boat(200, 160, 90, 0.7) + same(232, 128, '?', RED, 34) + lab(98, 212, 'nước chảy →', 'water flows →', ORANGE), 246);
-  var figP1 = card(path('M40,190 H200 A120,120 0 0 0 320,70 V20', '#94a3b8', 40) + path('M40,190 H200 A120,120 0 0 0 320,70 V20', '#fff', 3, ' stroke-dasharray="12 10"') + [[100, 190], [284.9, 154.9], [320, 56]].map(function (p) { return dot(p[0], p[1], 11, '#fbbf24'); }).join('') + same(100, 146, '40 km/h') + same(190, 112, '40 km/h') + same(210, 48, '40 km/h'), 232);
+  var figP1 = card(path('M40,190 H200 A120,120 0 0 0 320,70 V20', '#94a3b8', 40) + path('M40,190 H200 A120,120 0 0 0 320,70 V20', '#fff', 3, ' stroke-dasharray="12 10"') + [[100, 190], [284.9, 154.9], [320, 56]].map(function (p) { return dot(p[0], p[1], 11, '#fbbf24'); }).join('') + same(100, 146, '40 km/h') + same(190, 112, '40 km/h') + same(210, 48, '40 km/h'), 232);
   var figP3 = card(path('M60,120 H340', '#cbd5e1', 20, ' stroke-linecap="round"') + '<path d="M36,92 L60,66 L84,92 V112 H36 Z" fill="#fed7aa" stroke="' + INK + '" stroke-width="2.5"/><path d="M312,74 H368 V112 H312 Z" fill="#ddd6fe" stroke="' + INK + '" stroke-width="2.5"/>' + lab(60, 160, 'nhà', 'home') + lab(338, 160, 'trường', 'school') + same(200, 84, '900 m'), 204);
   var figP4 = card(road('M60,60 H300 V160') + start(60, 60) + end(300, 160) + same(180, 40, '120 m') + same(348, 118, '50 m') + same(150, 150, '?', RED, 34), 212);
   var figP6 = card(['A', 'B', 'C', 'D'].map(function (n, i) {
@@ -206,7 +206,7 @@
             ],
             wrongFeedback: q('Con vẽ mũi tên từ cổng tới chỗ Vy đứng. Hình ấy là tam giác gì?', 'Draw an arrow from the gate to where Vy stands. What kind of triangle is it?'),
             hint: q('Hai đoạn đường vuông góc với nhau. Con đã học định lí nào cho tam giác ấy?', 'The two stretches are at right angles. Which theorem do you know for such a triangle?'),
-            explain: q('120² + 50² = 14 400 + 2 500 = 16 900, mà 130² = 16 900. Độ dịch chuyển lớn 130 m, còn quãng đường là 170 m.', '120² + 50² = 14,400 + 2,500 = 16,900 and 130² = 16,900. The displacement is 130 m, while the distance is 170 m.')
+            explain: q('120² + 50² = 14 400 + 2 500 = 16 900, mà 130² = 16 900. Độ dịch chuyển lớn 130 m, còn quãng đường là 170 m.', '120² + 50² = 14,400 + 2,500 = 16,900 and 130² = 16,900. The displacement is 130 m, while the distance is 170 m.')
           },
           {
             id: 'p10dv-p5', type: 'order', kind: 'explain',

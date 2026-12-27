@@ -1489,7 +1489,27 @@
     S('p10-ff-why', 'p10-free-fall', 'giải thích vì sao vật nặng, vật nhẹ rơi như nhau khi không bị cản', 'explaining why heavy and light things fall alike without resistance', 'p10ff-c1 p10ff-p1 p10ff-p2 p10ff-p3 p10ff-a1'),
     S('p10-ff-act', 'p10-free-fall', 'tính thời gian, quãng rơi, vận tốc chạm đất và đo gia tốc rơi', 'finding falling time, distance and landing velocity, and measuring g', 'p10ff-c2 p10ff-p4 p10ff-p5 p10ff-p6 p10ff-a2 p10ff-a3'),
     S('p10-pj-why', 'p10-projectile', 'tách chuyển động ném thành chuyển động ngang đều và rơi tự do', 'splitting a throw into steady sideways motion and free fall', 'p10pj-c1 p10pj-p1 p10pj-p2 p10pj-p3 p10pj-a1'),
-    S('p10-pj-act', 'p10-projectile', 'tính thời gian bay, tầm xa và vận tốc chạm đất', 'finding flight time, range and landing velocity', 'p10pj-c2 p10pj-p4 p10pj-p5 p10pj-p6 p10pj-a2 p10pj-a3')
+    S('p10-pj-act', 'p10-projectile', 'tính thời gian bay, tầm xa và vận tốc chạm đất', 'finding flight time, range and landing velocity', 'p10pj-c2 p10pj-p4 p10pj-p5 p10pj-p6 p10pj-a2 p10pj-a3'),
+    S('p10-fs-why', 'p10-force-sum', 'cộng lực theo hình bình hành và điều kiện đứng yên', 'adding forces by a parallelogram and the condition for rest', 'p10fs-c1 p10fs-p1 p10fs-p2 p10fs-p3 p10fs-a1'),
+    S('p10-fs-act', 'p10-force-sum', 'tính hợp lực, lực căng dây và phần trọng lực trên dốc', 'finding resultants, tensions and the part of a weight along a slope', 'p10fs-c2 p10fs-p4 p10fs-p5 p10fs-p6 p10fs-a2 p10fs-a3'),
+    S('p10-nl-why', 'p10-newton-laws', 'quán tính và vì sao chuyển động đều không cần hợp lực', 'inertia and why steady motion needs no resultant', 'p10nl-c1 p10nl-p1 p10nl-p2 p10nl-p3 p10nl-a1'),
+    S('p10-nl-act', 'p10-newton-laws', 'tính hợp lực, gia tốc và quãng đường từ a = F : m', 'finding resultants, accelerations and distances from a = F : m', 'p10nl-c2 p10nl-p4 p10nl-p5 p10nl-p6 p10nl-a2 p10nl-a3'),
+    S('p10-ar-why', 'p10-action-reaction', 'lực luôn có cặp, đặt lên hai vật khác nhau', 'forces come in pairs on two different objects', 'p10ar-c1 p10ar-p1 p10ar-p2 p10ar-p3 p10ar-a1'),
+    S('p10-ar-act', 'p10-action-reaction', 'dùng cặp lực để tính lực và gia tốc của từng vật', 'using a force pair to find each object’s force and acceleration', 'p10ar-c2 p10ar-p4 p10ar-p5 p10ar-p6 p10ar-a2 p10ar-a3'),
+    S('p10-wt-why', 'p10-weight-tension', 'trọng lượng khác khối lượng, lực căng nằm dọc theo dây', 'weight is not mass, and tension lies along the rope', 'p10wt-c1 p10wt-p1 p10wt-p2 p10wt-p3 p10wt-a1'),
+    S('p10-wt-act', 'p10-weight-tension', 'tính lực căng khi vật đứng yên hoặc tăng tốc', 'finding tension for loads at rest or speeding up', 'p10wt-c2 p10wt-p4 p10wt-p5 p10wt-p6 p10wt-a2 p10wt-a3'),
+    S('p10-fr-why', 'p10-friction', 'ma sát nghỉ tự điều chỉnh, ma sát trượt nhỏ hơn mức nghỉ lớn nhất', 'static friction adjusts itself; sliding friction is below its limit', 'p10fr-c1 p10fr-p1 p10fr-p2 p10fr-p3 p10fr-a1'),
+    S('p10-fr-act', 'p10-friction', 'dùng F = μ·N cùng a = F : m', 'using F = μ·N together with a = F : m', 'p10fr-c2 p10fr-p4 p10fr-p5 p10fr-p6 p10fr-a2 p10fr-a3'),
+    S('p10-dg-why', 'p10-drag', 'lực cản tăng theo vận tốc nên vật rơi có vận tốc cuối', 'drag grows with speed, so falls reach a terminal velocity', 'p10dg-c1 p10dg-p1 p10dg-p2 p10dg-p3 p10dg-a1'),
+    S('p10-dg-act', 'p10-drag', 'tính hợp lực khi có lực cản và lực nâng', 'finding resultants with drag and lift', 'p10dg-c2 p10dg-p4 p10dg-p5 p10dg-p6 p10dg-a2 p10dg-a3'),
+    S('p10-mo-why', 'p10-moment', 'moment bằng lực nhân khoảng cách vuông góc tới trục', 'a moment is force times perpendicular distance to the axis', 'p10mo-c1 p10mo-p1 p10mo-p2 p10mo-p3 p10mo-a1'),
+    S('p10-mo-act', 'p10-moment', 'dùng quy tắc moment để tìm lực hoặc khoảng cách', 'using the principle of moments to find a force or a distance', 'p10mo-c2 p10mo-p4 p10mo-p5 p10mo-p6 p10mo-a2 p10mo-a3'),
+    S('p10-wk-why', 'p10-work', 'công bằng phần lực dọc đường đi nhân quãng đường', 'work is the force along the path times the distance', 'p10wk-c1 p10wk-p1 p10wk-p2 p10wk-p3 p10wk-a1'),
+    S('p10-wk-act', 'p10-work', 'tính công của lực xiên, lực cản và tổng công', 'finding the work of slanted and resisting forces and the total', 'p10wk-c2 p10wk-p4 p10wk-p5 p10wk-p6 p10wk-a2 p10wk-a3'),
+    S('p10-pw-why', 'p10-power', 'công suất là công mỗi giây, bằng lực nhân vận tốc', 'power is work per second, or force times speed', 'p10pw-c1 p10pw-p1 p10pw-p2 p10pw-p3 p10pw-a1'),
+    S('p10-pw-act', 'p10-power', 'tính công suất và hiệu suất của máy', 'finding the power and the efficiency of machines', 'p10pw-c2 p10pw-p4 p10pw-p5 p10pw-p6 p10pw-a2 p10pw-a3'),
+    S('p10-en-why', 'p10-energy', 'tổng công bằng độ thay đổi động năng, cơ năng bảo toàn khi không ma sát', 'total work is the change in kinetic energy; without friction mechanical energy is conserved', 'p10en-c1 p10en-p1 p10en-p2 p10en-p3 p10en-a1'),
+    S('p10-en-act', 'p10-energy', 'dùng năng lượng để tìm vận tốc, quãng đường, nhiệt', 'using energy to find speeds, distances and heat', 'p10en-c2 p10en-p4 p10en-p5 p10en-p6 p10en-a2 p10en-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
