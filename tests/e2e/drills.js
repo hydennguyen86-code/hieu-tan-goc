@@ -15,7 +15,7 @@ const L = require('./lib');
   const s = await L.open({ viewport: 'phone' });
   const page = s.page;
   let current = null;
-  for (const [profile, course, total] of [['p7', 'toan7', 58], ['p7', 'sinhhoc7', 44], ['p7', 'hoahoc7', 14], ['p7', 'vatly7', 23], ['p3', 'toan3', 54], ['p3', 'tnxh3', 82], ['g8', 'toan8', 37], ['g8', 'hoahoc8', 5], ['g8', 'vatly8', 6], ['g8', 'sinhhoc8', 11], ['g9', 'toan9', 12], ['g6', 'toan6', 40], ['g6', 'sinhhoc6', 18], ['g6', 'vatly6', 18], ['g6', 'hoahoc6', 13], ['g9', 'sinhhoc9', 4], ['g9', 'vatly9', 6], ['g9', 'hoahoc9', 5], ['g4', 'toan4', 23], ['g4', 'khoahoc4', 18], ['g5', 'toan5', 14], ['g5', 'khoahoc5', 10], ['g1', 'toan1', 6], ['g1', 'tnxh1', 3], ['g2', 'toan2', 8], ['g2', 'tnxh2', 4]]) {
+  for (const [profile, course, total] of [['p7', 'toan7', 58], ['p7', 'sinhhoc7', 44], ['p7', 'hoahoc7', 14], ['p7', 'vatly7', 23], ['p3', 'toan3', 54], ['p3', 'tnxh3', 82], ['g8', 'toan8', 37], ['g8', 'hoahoc8', 5], ['g8', 'vatly8', 6], ['g8', 'sinhhoc8', 11], ['g9', 'toan9', 12], ['g6', 'toan6', 40], ['g6', 'sinhhoc6', 24], ['g6', 'vatly6', 24], ['g6', 'hoahoc6', 13], ['g9', 'sinhhoc9', 4], ['g9', 'vatly9', 6], ['g9', 'hoahoc9', 5], ['g4', 'toan4', 23], ['g4', 'khoahoc4', 18], ['g5', 'toan5', 14], ['g5', 'khoahoc5', 10], ['g1', 'toan1', 6], ['g1', 'tnxh1', 3], ['g2', 'toan2', 8], ['g2', 'tnxh2', 4]]) {
   if (profile !== current) {
     if (current) await page.click('[data-act="switch-profile"]');
     if (/^g\d$/.test(profile)) {   // grades 1, 2, 4, 5, 6, 8 and 9 have no default learner: add one through the real form
