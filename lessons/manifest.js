@@ -2410,6 +2410,18 @@ KL.defineManifest({
     { id: 'b11-dialysis', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Dòng máu đi vòng ra ngoài người', en: 'Blood that takes a trip outside' },
       ref: { vi: 'Sinh học 11 · Bài tiết và cân bằng nội môi: bệnh thận, chạy thận', en: 'Biology 11 · Excretion and balance: kidney disease and dialysis' },
-      prerequisites: ['b11-excretion'], related: ['b11-blood-match', 'b10-membrane'] }
+      prerequisites: ['b11-excretion'], related: ['b11-blood-match', 'b10-membrane'] },
+    { id: 'b11-asthma', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Trong ngực có tiếng huýt sáo', en: 'A whistle inside the chest' },
+      ref: { vi: 'Sinh học 11 · Hô hấp ở người: bệnh hen', en: 'Biology 11 · Human breathing: asthma' },
+      prerequisites: ['b11-breathing'], related: ['b11-allergy', 'b8-breathing'] },
+    { id: 'c11-mirror', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Hai lọ dầu giống hệt, hai mùi', en: 'Two identical oils, two smells' },
+      ref: { vi: 'Hoá học 11 · Đồng phân lập thể (mở rộng)', en: 'Chemistry 11 · Stereoisomers (extension)' },
+      prerequisites: ['c11-isomers'], related: ['c11-essential-oil', 'b11-synapse'] },
+    { id: 'p11-timbre', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Sau tấm màn, ai đang chơi?', en: 'Who is playing behind the curtain?' },
+      ref: { vi: 'Vật lí 11 · Sóng dừng, hoạ âm và âm sắc (mở rộng)', en: 'Physics 11 · Standing waves, overtones and timbre (extension)' },
+      prerequisites: ['p11-standing'], related: ['p11-resonance', 'p11-sensors'] }
   ]
 });

@@ -1675,7 +1675,9 @@
     S('p11-dp-why', 'p11-doppler', 'đoán giọng còi cao lên hay trầm xuống', 'telling whether a siren sounds higher or lower', 'p11dp-c1 p11dp-p1 p11dp-p2 p11dp-p3 p11dp-a1'),
     S('p11-dp-act', 'p11-doppler', 'so tốc độ của nguồn với tốc độ âm', 'comparing a source with the speed of sound', 'p11dp-c2 p11dp-p4 p11dp-p5 p11dp-p6 p11dp-a2 p11dp-a3'),
     S('p11-qk-why', 'p11-tsunami', 'so tốc độ sóng thần ở hai nơi', 'comparing tsunami speed in two places', 'p11qk-c1 p11qk-p1 p11qk-p2 p11qk-p3 p11qk-a1'),
-    S('p11-qk-act', 'p11-tsunami', 'đoán điều gì đổi khi sóng vào bờ', 'predicting what changes near the shore', 'p11qk-c2 p11qk-p4 p11qk-p5 p11qk-p6 p11qk-a2 p11qk-a3')
+    S('p11-qk-act', 'p11-tsunami', 'đoán điều gì đổi khi sóng vào bờ', 'predicting what changes near the shore', 'p11qk-c2 p11qk-p4 p11qk-p5 p11qk-p6 p11qk-a2 p11qk-a3'),
+    S('p11-am-why', 'p11-timbre', 'biết một việc đổi độ cao, độ to hay âm sắc', 'telling pitch, loudness and timbre apart', 'p11am-c1 p11am-p1 p11am-p2 p11am-p3 p11am-a1'),
+    S('p11-am-act', 'p11-timbre', 'biết tần số nào có trong tiếng dây', 'knowing which frequencies a string holds', 'p11am-c2 p11am-p4 p11am-p5 p11am-p6 p11am-a2 p11am-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1720,7 +1722,9 @@
     S('c11-fu-why', 'c11-biofuel', 'lần ra carbon trong nhiên liệu từ đâu tới', 'tracing where the carbon in a fuel came from', 'c11fu-c1 c11fu-p1 c11fu-p2 c11fu-p3 c11fu-a1'),
     S('c11-fu-act', 'c11-biofuel', 'nhận ra cách dùng ổn, tắc máy hay nguy hiểm', 'spotting fine, clogging and dangerous uses', 'c11fu-c2 c11fu-p4 c11fu-p5 c11fu-p6 c11fu-a2 c11fu-a3'),
     S('c11-tt-why', 'c11-titration', 'đoán lỗi làm kết quả lệch về đâu', 'telling which way a slip pushes the result', 'c11tt-c1 c11tt-p1 c11tt-p2 c11tt-p3 c11tt-a1'),
-    S('c11-tt-act', 'c11-titration', 'biết trong bình còn dư chất nào', 'knowing what is left in the flask', 'c11tt-c2 c11tt-p4 c11tt-p5 c11tt-p6 c11tt-a2 c11tt-a3')
+    S('c11-tt-act', 'c11-titration', 'biết trong bình còn dư chất nào', 'knowing what is left in the flask', 'c11tt-c2 c11tt-p4 c11tt-p5 c11tt-p6 c11tt-a2 c11tt-a3'),
+    S('c11-gu-why', 'c11-mirror', 'biết hai thứ là một hay là cặp trái phải', 'telling one thing from a left–right pair', 'c11gu-c1 c11gu-p1 c11gu-p2 c11gu-p3 c11gu-a1'),
+    S('c11-gu-act', 'c11-mirror', 'đoán phản ứng ra một dạng hay cả hai', 'judging if a reaction gives one form or both', 'c11gu-c2 c11gu-p4 c11gu-p5 c11gu-p6 c11gu-a2 c11gu-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1773,7 +1777,9 @@
     S('b11-bp-why', 'b11-blood-pressure', 'biết cách đo nào làm số bị lệch', 'knowing which slips spoil a reading', 'b11bp-c1 b11bp-p1 b11bp-p2 b11bp-p3 b11bp-a1'),
     S('b11-bp-act', 'b11-blood-pressure', 'đoán điều gì làm huyết áp lên xuống', 'predicting what moves blood pressure', 'b11bp-c2 b11bp-p4 b11bp-p5 b11bp-p6 b11bp-a2 b11bp-a3'),
     S('b11-dl-why', 'b11-dialysis', 'biết một chất đi về bên nào của màng', 'telling which way a substance crosses', 'b11dl-c1 b11dl-p1 b11dl-p2 b11dl-p3 b11dl-a1'),
-    S('b11-dl-act', 'b11-dialysis', 'đoán thay đổi nào làm lọc kém đi', 'judging what makes the cleaning worse', 'b11dl-c2 b11dl-p4 b11dl-p5 b11dl-p6 b11dl-a2 b11dl-a3')
+    S('b11-dl-act', 'b11-dialysis', 'đoán thay đổi nào làm lọc kém đi', 'judging what makes the cleaning worse', 'b11dl-c2 b11dl-p4 b11dl-p5 b11dl-p6 b11dl-a2 b11dl-a3'),
+    S('b11-hs-why', 'b11-asthma', 'biết thứ gì làm ống thở siết lại', 'knowing what tightens the airways', 'b11hs-c1 b11hs-p1 b11hs-p2 b11hs-p3 b11hs-a1'),
+    S('b11-hs-act', 'b11-asthma', 'biết lúc nào phải gọi 115', 'knowing when to call 115', 'b11hs-c2 b11hs-p4 b11hs-p5 b11hs-p6 b11hs-a2 b11hs-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
