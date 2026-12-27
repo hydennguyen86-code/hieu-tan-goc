@@ -1762,6 +1762,10 @@ KL.defineManifest({
     { id: 'p11-potential', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Điện thế: độ cao của điện', en: 'Electric potential: electrical height' },
       ref: { vi: 'Vật lí 11 · Chương III Bài 19, 20', en: 'Physics 11 · Chapter III Lessons 19, 20' },
-      prerequisites: ['p11-efield'], related: ['p10-energy'] }
+      prerequisites: ['p11-efield'], related: ['p10-energy'] },
+    { id: 'p11-capacitor', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tụ điện: chứa ít, xả nhanh', en: 'Capacitors: little stored, fast release' },
+      ref: { vi: 'Vật lí 11 · Chương III Bài 21', en: 'Physics 11 · Chapter III Lesson 21' },
+      prerequisites: ['p11-potential'], related: ['p11-efield'] }
   ]
 });
