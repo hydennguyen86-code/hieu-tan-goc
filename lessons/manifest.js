@@ -2010,6 +2010,26 @@ KL.defineManifest({
     { id: 'c12-starch', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Người ăn gạo, bò ăn rơm', en: 'We eat the rice, cows eat the straw' },
       ref: { vi: 'Hoá học 12 · Chương 2 Bài 6', en: 'Chemistry 12 · Chapter 2 Lesson 6' },
-      prerequisites: ['c12-sucrose'], related: ['c9-starch-protein', 'b10-biomolecules'] }
+      prerequisites: ['c12-sucrose'], related: ['c9-starch-protein', 'b10-biomolecules'] },
+    { id: 'c12-amine', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Vì sao tay tanh mùi cá gặp chanh là hết?', en: 'Why does lemon take fish smell off your hands?' },
+      ref: { vi: 'Hoá học 12 · Chương 3 Bài 8', en: 'Chemistry 12 · Chapter 3 Lesson 8' },
+      prerequisites: ['c12-starch'], related: ['c11-phenol', 'c11-nitrogen'] },
+    { id: 'c12-peptide', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Những hạt cườm biết móc vào nhau', en: 'Beads that hook together' },
+      ref: { vi: 'Hoá học 12 · Chương 3 Bài 9', en: 'Chemistry 12 · Chapter 3 Lesson 9' },
+      prerequisites: ['c12-amine'], related: ['c9-starch-protein', 'b10-biomolecules'] },
+    { id: 'c12-protein', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Con cá đi đâu trong thùng nước mắm?', en: 'Where does the fish go in fish sauce?' },
+      ref: { vi: 'Hoá học 12 · Chương 3 Bài 10', en: 'Chemistry 12 · Chapter 3 Lesson 10' },
+      prerequisites: ['c12-peptide'], related: ['c9-starch-protein', 'b10-biomolecules'] },
+    { id: 'c12-polymer', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Giọt keo 502 cứng lại nhờ gì?', en: 'What makes superglue set?' },
+      ref: { vi: 'Hoá học 12 · Chương 4 Bài 12', en: 'Chemistry 12 · Chapter 4 Lesson 12' },
+      prerequisites: ['c12-protein'], related: ['c11-unsaturated', 'c12-starch'] },
+    { id: 'c12-materials', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chiếc áo làm từ chai nước', en: 'A shirt made from water bottles' },
+      ref: { vi: 'Hoá học 12 · Chương 4 Bài 13', en: 'Chemistry 12 · Chapter 4 Lesson 13' },
+      prerequisites: ['c12-polymer'], related: ['c12-starch', 'c11-unsaturated'] }
   ]
 });
