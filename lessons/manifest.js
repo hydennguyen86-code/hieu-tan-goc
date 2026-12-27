@@ -1746,6 +1746,10 @@ KL.defineManifest({
     { id: 'p11-interference', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Giao thoa: sóng cộng sóng', en: 'Interference: wave plus wave' },
       ref: { vi: 'Vật lí 11 · Chương II Bài 12', en: 'Physics 11 · Chapter II Lesson 12' },
-      prerequisites: ['p11-waves'], related: ['p11-oscillation'] }
+      prerequisites: ['p11-waves'], related: ['p11-oscillation'] },
+    { id: 'p11-standing', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Sóng dừng: vì sao đàn và sáo có nốt', en: 'Standing waves: how strings and flutes get notes' },
+      ref: { vi: 'Vật lí 11 · Chương II Bài 13, 15', en: 'Physics 11 · Chapter II Lessons 13, 15' },
+      prerequisites: ['p11-interference', 'p11-waves'], related: ['p11-resonance'] }
   ]
 });
