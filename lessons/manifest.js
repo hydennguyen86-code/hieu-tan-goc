@@ -1882,6 +1882,10 @@ KL.defineManifest({
     { id: 'b11-immunity', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Cơ thể nhớ mặt kẻ cũ', en: 'The body remembers old foes' },
       ref: { vi: 'Sinh học 11 · Chương 1 Bài 12', en: 'Biology 11 · Chapter 1 Lesson 12' },
-      prerequisites: ['b11-circulation'], related: ['b11-breathing', 'b11-digestion'] }
+      prerequisites: ['b11-circulation'], related: ['b11-breathing', 'b11-digestion'] },
+    { id: 'b11-excretion', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Khát mà không được uống nước biển', en: 'Thirsty beside the sea' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 13', en: 'Biology 11 · Chapter 1 Lesson 13' },
+      prerequisites: ['b11-circulation'], related: ['b11-digestion', 'b11-breathing'] }
   ]
 });
