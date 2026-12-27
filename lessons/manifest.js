@@ -1686,6 +1686,10 @@ KL.defineManifest({
     { id: 'b10-cell', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Nhà máy trong một giọt nước', en: 'A factory in a droplet' },
       ref: { vi: 'Sinh học 10 · Chương 2 Bài 7–8', en: 'Biology 10 · Chapter 2 Lessons 7–8' },
-      prerequisites: ['b10-biomolecules'], related: ['b6-cells', 'b6-bacteria'] }
+      prerequisites: ['b10-biomolecules'], related: ['b6-cells', 'b6-bacteria'] },
+    { id: 'b10-membrane', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Màng tế bào: ai được qua?', en: 'The cell’s border: who gets through?' },
+      ref: { vi: 'Sinh học 10 · Chương 3 Bài 10–11', en: 'Biology 10 · Chapter 3 Lessons 10–11' },
+      prerequisites: ['b10-cell', 'b10-biomolecules'], related: ['b7-water-nutrients'] }
   ]
 });
