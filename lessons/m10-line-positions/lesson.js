@@ -20,7 +20,6 @@
   }
   function review(i,front,back){return {id:prefix+'r'+i,front:front,back:back};}
   function task(i,vi,en){return {id:prefix+'t'+i,auto:true,text:q(vi+' — Con đoán đúng ngay lần đầu ở 4 câu khác nhau.',en+' — Get 4 different cases right on your first try.')};}
-  function search(s){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(s);}
   var art=KL.widgets['m10-line-positions/lab'].model.art;
   function fig(inner,vi,en,height){return {svg:S.card(inner,height||244),alt:q(vi,en)};}
   function chain(vi,en,items){return {type:'chain',title:q(vi,en),items:items};}
@@ -42,9 +41,6 @@
   function open(prompt,points,model,explain){
     return {id:prefix+'a3',type:'open',kind:'real-world',prompt:prompt,points:points,model:model,explain:explain};
   }
-  function video(lang,vi,en){
-    return {kind: 'search',lang:lang,source:'YouTube',title:q(vi,en),url:search(lang==='vi'?vi:en)};
-  }
 
   function picture(args,alt){return fig(art(...args),alt.vi,alt.en);}
   KL.registerLesson({
@@ -53,8 +49,8 @@
     terms:[q("góc giữa hai đường thẳng", "angle between lines"),
         q("khoảng cách", "distance"),
         q("chân đường vuông góc", "foot of a perpendicular")],
-    videos:[video('vi','Toán 10 – Vị trí tương đối, góc và khoảng cách','Angles between lines and point-to-line distance in Vietnamese'),
-      video('en','Vị trí tương đối, góc và khoảng cách bằng tiếng Anh','Angles between lines and point-to-line distance')],
+    videos:[{kind:'video',lang:'vi',source:'VietJack THPT Official',verified:'2026-12-27',title:q('Toán 10 Bài 20: Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách','Relative positions of lines, angles and distance (Vietnamese)'),url:'https://www.youtube.com/watch?v=OyjU2b4MVk8'},
+      {kind:'video',lang:'en',source:'Khan Academy India - English',verified:'2026-12-27',title:q('Góc giữa hai đường thẳng (tiếng Anh)','Angle between two lines'),url:'https://www.youtube.com/watch?v=Avi64_tyr0o'}],
     steps:{
       hook:{scenario:q("Giả sử nhà H ở gần một con đường thẳng tại Huế. Con có thể đi bộ qua bãi cỏ trống đến bất cứ điểm nào trên đường.", "Suppose house H is near a straight road in Hue. You can cross an open lawn to any point on the road."),figure:picture([-2,3,'home'], q("Nhà H nằm phía trên đường ngang.", "House H lies above a horizontal road.")),
         prompt:q("Đi chéo qua bãi cỏ có ngắn hơn đi vuông góc với đường không?", "Is a diagonal walk shorter than walking perpendicular to the road?"),options:[q("Ngắn hơn", "Shorter"),
