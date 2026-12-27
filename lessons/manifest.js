@@ -1586,6 +1586,10 @@ KL.defineManifest({
     { id: 'p10-force-sum', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Tổng hợp và phân tích lực', en: 'Adding and splitting forces' },
       ref: { vi: 'Vật lí 10 · Chương III Bài 13', en: 'Physics 10 · Chapter III Lesson 13' },
-      prerequisites: ['p10-displacement-velocity'], related: ['m10-vector-sum', 'p6-weight-gravity'] }
+      prerequisites: ['p10-displacement-velocity'], related: ['m10-vector-sum', 'p6-weight-gravity'] },
+    { id: 'p10-newton-laws', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Định luật 1 và 2 Newton', en: 'Newton’s first and second laws' },
+      ref: { vi: 'Vật lí 10 · Chương III Bài 14–15', en: 'Physics 10 · Chapter III Lessons 14–15' },
+      prerequisites: ['p10-force-sum'], related: ['p10-acceleration', 'p10-free-fall'] }
   ]
 });
