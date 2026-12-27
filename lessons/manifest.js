@@ -1894,6 +1894,10 @@ KL.defineManifest({
     { id: 'm11-limits', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Giới hạn hàm số', en: 'Function limits' },
       ref: { vi: 'Toán 11 tập một · Chương V Bài 16', en: 'Math 11 Volume 1 · Chapter V Lesson 16' },
-      prerequisites: ['m11-seq-limits'], related: [] }
+      prerequisites: ['m11-seq-limits'], related: [] },
+    { id: 'm11-continuity', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Hàm số liên tục', en: 'Continuous functions' },
+      ref: { vi: 'Toán 11 tập một · Chương V Bài 17', en: 'Math 11 Volume 1 · Chapter V Lesson 17' },
+      prerequisites: ['m11-limits'], related: [] }
   ]
 });

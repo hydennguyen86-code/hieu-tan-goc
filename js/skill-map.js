@@ -1637,7 +1637,9 @@
     S('m11-b15-why', 'm11-seq-limits', 'ý nghĩa tiến tới một giá trị', 'approaching a value', 'm11b15-c1 m11b15-p1 m11b15-p2 m11b15-p3 m11b15-a1'),
     S('m11-b15-act', 'm11-seq-limits', 'tính giới hạn dãy và tổng vô hạn', 'finding sequence limits and infinite sums', 'm11b15-c2 m11b15-p4 m11b15-p5 m11b15-p6 m11b15-a2 m11b15-a3'),
     S('m11-b16-why', 'm11-limits', 'giới hạn một phía và hai phía', 'one-sided and two-sided limits', 'm11b16-c1 m11b16-p1 m11b16-p2 m11b16-p3 m11b16-a1'),
-    S('m11-b16-act', 'm11-limits', 'tính giới hạn tại điểm và vô cực', 'evaluating finite and infinite limits', 'm11b16-c2 m11b16-p4 m11b16-p5 m11b16-p6 m11b16-a2 m11b16-a3')
+    S('m11-b16-act', 'm11-limits', 'tính giới hạn tại điểm và vô cực', 'evaluating finite and infinite limits', 'm11b16-c2 m11b16-p4 m11b16-p5 m11b16-p6 m11b16-a2 m11b16-a3'),
+    S('m11-b17-why', 'm11-continuity', 'so sánh giới hạn với giá trị hàm', 'limits versus function values', 'm11b17-c1 m11b17-p1 m11b17-p2 m11b17-p3 m11b17-a1'),
+    S('m11-b17-act', 'm11-continuity', 'xét liên tục và tìm khoảng chứa nghiệm', 'testing continuity and locating roots', 'm11b17-c2 m11b17-p4 m11b17-p5 m11b17-p6 m11b17-a2 m11b17-a3')
   ];
   var ly11 = [
     S('p11-os-why', 'p11-oscillation', 'đọc biên độ, chu kì, tần số và hiểu lực kéo về', 'reading amplitude, period and frequency and understanding the pull back', 'p11os-c1 p11os-p1 p11os-p2 p11os-p3 p11os-a1'),
