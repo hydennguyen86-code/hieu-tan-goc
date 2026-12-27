@@ -420,6 +420,11 @@
     'luyen-toan2-ud-qua-10': T({ 'm2-a20-add': 'm2-a20-add-tt1 m2-a20-add-tt2', 'm2-a20-sub': 'm2-a20-sub-tt1 m2-a20-sub-tt2', 'm2-ml-find': 'm2-ml-find-tt1 m2-ml-find-tt2', 'm2-ml-who': 'm2-ml-who-tt1 m2-ml-who-tt2' }),
     'luyen-toan2-ud-co-nho': T({ 'm2-a100-add': 'm2-a100-add-tt1 m2-a100-add-tt2', 'm2-a100-sub': 'm2-a100-sub-tt1 m2-a100-sub-tt2', 'm2-kl-mass': 'm2-kl-mass-tt1 m2-kl-mass-tt2', 'm2-kl-litre': 'm2-kl-litre-tt1 m2-kl-litre-tt2' }),
     'luyen-tnxh2-ud-noi-song-mua': T({ 's2-hb-home': 's2-hb-home-tt1 s2-hb-home-tt2', 's2-hb-keep': 's2-hb-keep-tt1 s2-hb-keep-tt2', 's2-se-know': 's2-se-know-tt1 s2-se-know-tt2', 's2-se-wear': 's2-se-wear-tt1 s2-se-wear-tt2' }),
+    /* Bộ luyện Toán 3 hai bước (drills/toan3-hai-buoc-1.js): mỗi kỹ năng 2 câu. */
+    'luyen-toan3-hb-tien-tinh': T({ 'mo-count': 'mo-count-tt3 mo-count-tt4', 'mo-change': 'mo-change-tt3 mo-change-tt4', 'o4-addsub': 'o4-addsub-tt3 o4-addsub-tt4', 'o4-muldiv': 'o4-muldiv-tt3 o4-muldiv-tt4' }),
+    'luyen-toan3-hb-gio-do': T({ 'ck-read': 'ck-read-tt3 ck-read-tt4', 'ck-dur': 'ck-dur-tt3 ck-dur-tt4', 'ck-cal': 'ck-cal-tt3 ck-cal-tt4', 'ms-convert': 'ms-convert-tt3 ms-convert-tt4', 'ms-unit': 'ms-unit-tt3 ms-unit-tt4' }),
+    'luyen-toan3-hb-hinh-bang': T({ 'pa-peri': 'pa-peri-tt3 pa-peri-tt4', 'pa-area': 'pa-area-tt3 pa-area-tt4', 'pa-which': 'pa-which-tt3 pa-which-tt4', 'dt-read': 'dt-read-tt3 dt-read-tt4', 'dt-calc': 'dt-calc-tt3 dt-calc-tt4' }),
+    'luyen-toan3-hb-so-lon': T({ 'o5-add': 'o5-add-tt3 o5-add-tt4', 'o5-sub': 'o5-sub-tt3 o5-sub-tt4', 'o5-story': 'o5-story-tt3 o5-story-tt4', 'm5-mul': 'm5-mul-tt3 m5-mul-tt4', 'm5-div': 'm5-div-tt3 m5-div-tt4', 'm5-story': 'm5-story-tt3 m5-story-tt4' }),
     /* Bộ luyện lớp 1, 2 (drills/toan1-on-tap.js, drills/toan2-on-tap.js, drills/tnxh1-on-tap.js, drills/tnxh2-on-tap.js): mỗi kỹ năng 2 câu. */
     'luyen-toan1-ot-dem-so-sanh': T({ 'm1-n10-count': 'm1-n10-count-de1 m1-n10-count-de2', 'm1-n10-apply': 'm1-n10-apply-de1 m1-n10-apply-de2', 'm1-cm-pair': 'm1-cm-pair-de1 m1-cm-pair-de2', 'm1-cm-apply': 'm1-cm-apply-de1 m1-cm-apply-de2' }),
     'luyen-toan1-ot-tach-gop-cong-tru': T({ 'm1-pw-split': 'm1-pw-split-de1 m1-pw-split-de2', 'm1-pw-apply': 'm1-pw-apply-de1 m1-pw-apply-de2', 'm1-as-ops': 'm1-as-ops-de1 m1-as-ops-de2', 'm1-as-apply': 'm1-as-apply-de1 m1-as-apply-de2' }),
