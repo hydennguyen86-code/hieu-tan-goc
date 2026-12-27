@@ -2514,6 +2514,18 @@ KL.defineManifest({
     { id: 'c10-fireworks', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Đêm giao thừa bên sông', en: 'New Year’s Eve by the river' },
       ref: { vi: 'Hoá học 10 · Cấu tạo nguyên tử: màu pháo hoa và quang phổ (mở rộng)', en: 'Chemistry 10 · Atomic structure: firework colours and spectra (extension)' },
-      prerequisites: ['c10-isotopes', 'c10-orbitals'], related: ['c10-fire', 'c12-alkali'] }
+      prerequisites: ['c10-isotopes', 'c10-orbitals'], related: ['c10-fire', 'c12-alkali'] },
+    { id: 'p11-diffraction', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Lá cờ không ai chụp được', en: 'The flag no one can photograph' },
+      ref: { vi: 'Vật lí 11 · Sóng: nhiễu xạ', en: 'Physics 11 · Waves: diffraction' },
+      prerequisites: ['p11-waves', 'p11-interference'], related: ['p11-black-hole', 'b6-viruses'] },
+    { id: 'b11-sleep', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hai mươi từ mới và một đêm', en: 'Twenty new words and one night' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: giấc ngủ (mở rộng)', en: 'Biology 11 · Responses in animals: sleep (extension)' },
+      prerequisites: ['b11-nerve', 'b11-synapse'], related: ['b10-signals', 'b11-stress'] },
+    { id: 'c12-bioplastic', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chiếc túi ba năm dưới biển', en: 'Three years under the sea' },
+      ref: { vi: 'Hoá học 12 · Polymer: nhựa sinh học và phân huỷ (mở rộng)', en: 'Chemistry 12 · Polymers: bioplastics and breakdown (extension)' },
+      prerequisites: ['c12-polymer', 'c12-materials'], related: ['c12-ester', 'b10-cleanup'] }
   ]
 });
