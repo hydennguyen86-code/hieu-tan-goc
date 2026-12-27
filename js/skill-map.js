@@ -765,6 +765,8 @@
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
+    S('p8-wc-why', 'p8-water-clock', 'vì sao nước chảy ra chậm dần khi mực nước hạ, và vì sao giữ mực nước không đổi thì chảy đều', 'why outflow slows as the level drops and why a constant level keeps it steady', 'p8wc-c1 p8wc-p1 p8wc-p2 p8wc-p3 p8wc-a1'),
+    S('p8-wc-act', 'p8-water-clock', 'tính vạch giờ, đọc số liệu của các bình thử và chọn cách làm đồng hồ nước chạy đều', 'working out hour marks, reading test data and choosing how to keep a water clock steady', 'p8wc-c2 p8wc-p4 p8wc-p5 p8wc-p6 p8wc-a2 p8wc-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
   ];
@@ -777,6 +779,8 @@
     S('c8-ml-density', 'c8-mole', 'tỉ khối chất khí và an toàn khí trong đời sống', 'relative gas density and gas safety', 'c-ch4-air a-gas-leak a-well'),
     S('c8-ab-ph', 'c8-acids-bases', 'thang pH và nhận biết môi trường acid, base, trung tính', 'pH scale and identifying acidic, basic and neutral solutions', 'check-ph p-ph-order a-garden a-paper c8-ab-whatif-pure-water c8-ab-apply-unlabeled'),
     S('c8-ab-react', 'c8-acids-bases', 'ion đặc trưng của acid, base và phản ứng trung hoà', 'characteristic ions of acids, bases and neutralisation', 'p-base p-ions p-neutralise'),
+    S('c8-ah-why', 'c8-ash-cake', 'vì sao nước tro có tính kiềm và làm hạt gạo nếp mềm, trong, ngả vàng', 'why ash water is alkaline and makes sticky rice soft, clear and golden', 'c8ah-c1 c8ah-p1 c8ah-p2 c8ah-p3 c8ah-a1'),
+    S('c8-ah-act', 'c8-ash-cake', 'tính lượng tro cần dùng, so các mẻ thử và chọn cách làm, cách cất nước tro an toàn', 'working out how much ash to use, comparing test batches and handling ash water safely', 'c8ah-c2 c8ah-p4 c8ah-p5 c8ah-p6 c8ah-a2 c8ah-a3'),
     S('c8-so-conc', 'c8-solutions', 'độ tan, nồng độ phần trăm, nồng độ mol và pha dung dịch', 'solubility, percent and molar concentration, making solutions', 'c8so-chk1 c8so-p1 c8so-p2 c8so-p3 c8so-p4 c8so-a1 c8so-a2 c8so-a3'),
     S('c8-cv-law', 'c8-conservation', 'định luật bảo toàn khối lượng', 'law of conservation of mass', 'c8cv-chk1 c8cv-p3 c8cv-p4 c8cv-a2 c8cv-a3'),
     S('c8-cv-equation', 'c8-conservation', 'lập và đọc ý nghĩa phương trình hoá học', 'writing and reading chemical equations', 'c8cv-p1 c8cv-p2 c8cv-a1'),
