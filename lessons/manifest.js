@@ -2278,6 +2278,10 @@ KL.defineManifest({
     { id: 'p12-rectifier', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Vệt sáng đứt từng khúc', en: 'The broken streak of light' },
       ref: { vi: 'Chuyên đề Vật lí 12 · Dòng điện xoay chiều', en: 'Physics 12 special topic · Alternating current' },
-      prerequisites: ['p12-ac', 'p12-transformer'], related: ['p12-quantum'] }
+      prerequisites: ['p12-ac', 'p12-transformer'], related: ['p12-quantum'] },
+    { id: 'b11-minerals', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hai chậu rau cùng vàng lá', en: 'Two pots, both turning yellow' },
+      ref: { vi: 'Sinh học 11 · Dinh dưỡng khoáng ở thực vật', en: 'Biology 11 · Mineral nutrition in plants' },
+      prerequisites: ['b11-plant-water', 'b11-photosynthesis'], related: ['c11-nitrogen'] }
   ]
 });
