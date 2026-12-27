@@ -2250,6 +2250,10 @@ KL.defineManifest({
     { id: 'c12-mechanism', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Chút vitamin giữ cả chai dầu', en: 'A pinch that guards a bottle of oil' },
       ref: { vi: 'Chuyên đề Hoá học 12 · Cơ chế phản ứng hữu cơ', en: 'Chemistry 12 special topic · Organic mechanisms' },
-      prerequisites: ['c12-ester', 'c12-polymer'], related: ['c11-alkane', 'c11-haloalkane'] }
+      prerequisites: ['c12-ester', 'c12-polymer'], related: ['c11-alkane', 'c11-haloalkane'] },
+    { id: 'c10-entropy', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Dây thun co lại bỗng mát môi', en: 'The band that cools your lip' },
+      ref: { vi: 'Chuyên đề Hoá học 10 · Entropy và năng lượng tự do Gibbs', en: 'Chemistry 10 special topic · Entropy and Gibbs energy' },
+      prerequisites: ['c10-enthalpy', 'c10-rate'], related: ['c10-fire', 'p12-latent'] }
   ]
 });

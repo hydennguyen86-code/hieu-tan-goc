@@ -1554,7 +1554,9 @@
     S('c10-pt-why', 'c10-periodic-table', 'vì sao nguyên tố đứng ở ô ấy và giống ai', 'why an element sits where it does and whom it resembles', 'c10pt-c1 c10pt-p1 c10pt-p2 c10pt-p3 c10pt-a1'),
     S('c10-pt-act', 'c10-periodic-table', 'từ các lớp electron tìm ra ô, hàng và cột', 'finding box, row and column from the shells', 'c10pt-c2 c10pt-p4 c10pt-p5 c10pt-p6 c10pt-a2 c10pt-a3'),
     S('c10-fr-why', 'c10-fire', 'giải thích cháy, nổ và cách dập lửa', 'explaining fire, explosions and how to stop them', 'c10fr-c1 c10fr-p1 c10fr-p2 c10fr-p3 c10fr-a1'),
-    S('c10-fr-act', 'c10-fire', 'tính nhiệt toả ra và diện tích bề mặt', 'finding heat released and surface area', 'c10fr-c2 c10fr-p4 c10fr-p5 c10fr-p6 c10fr-a2 c10fr-a3')
+    S('c10-fr-act', 'c10-fire', 'tính nhiệt toả ra và diện tích bề mặt', 'finding heat released and surface area', 'c10fr-c2 c10fr-p4 c10fr-p5 c10fr-p6 c10fr-a2 c10fr-a3'),
+    S('c10-en-why', 'c10-entropy', 'dùng dấu ΔG để biết phản ứng có tự chạy', 'using the sign of ΔG to tell if a reaction runs', 'c10en-c1 c10en-p1 c10en-p2 c10en-p3 c10en-a1'),
+    S('c10-en-act', 'c10-entropy', 'đếm số cách và tìm nhiệt độ phản ứng tự chạy', 'counting arrangements and finding the turning temperature', 'c10en-c2 c10en-p4 c10en-p5 c10en-p6 c10en-a2 c10en-a3')
   ];
 
   var sinh10 = [
