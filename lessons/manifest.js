@@ -1838,6 +1838,10 @@ KL.defineManifest({
     { id: 'm11-identities', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Công thức lượng giác', en: 'Trigonometric identities' },
       ref: { vi: 'Toán 11 tập một · Chương I Bài 2', en: 'Math 11 Volume 1 · Chapter I Lesson 2' },
+      prerequisites: ['m11-angles'], related: [] },
+    { id: 'm11-trig-functions', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Hàm số lượng giác', en: 'Trigonometric functions' },
+      ref: { vi: 'Toán 11 tập một · Chương I Bài 3', en: 'Math 11 Volume 1 · Chapter I Lesson 3' },
       prerequisites: ['m11-angles'], related: [] }
   ]
 });

@@ -1609,7 +1609,9 @@
     S('m11-b01-why', 'm11-angles', 'chiều quay và điểm cuối trên đường tròn', 'rotation direction and terminal points', 'm11b01-c1 m11b01-p1 m11b01-p2 m11b01-p3 m11b01-a1'),
     S('m11-b01-act', 'm11-angles', 'đổi độ sang radian và tìm giá trị lượng giác', 'converting angles and finding trigonometric values', 'm11b01-c2 m11b01-p4 m11b01-p5 m11b01-p6 m11b01-a2 m11b01-a3'),
     S('m11-b02-why', 'm11-identities', 'mối liên hệ giữa góc tổng và góc hiệu', 'angle sums and differences', 'm11b02-c1 m11b02-p1 m11b02-p2 m11b02-p3 m11b02-a1'),
-    S('m11-b02-act', 'm11-identities', 'dùng công thức cộng, nhân đôi và biến đổi tổng tích', 'applying addition, double-angle and product identities', 'm11b02-c2 m11b02-p4 m11b02-p5 m11b02-p6 m11b02-a2 m11b02-a3')
+    S('m11-b02-act', 'm11-identities', 'dùng công thức cộng, nhân đôi và biến đổi tổng tích', 'applying addition, double-angle and product identities', 'm11b02-c2 m11b02-p4 m11b02-p5 m11b02-p6 m11b02-a2 m11b02-a3'),
+    S('m11-b03-why', 'm11-trig-functions', 'tính tuần hoàn và đối xứng', 'periodicity and symmetry', 'm11b03-c1 m11b03-p1 m11b03-p2 m11b03-p3 m11b03-a1'),
+    S('m11-b03-act', 'm11-trig-functions', 'đọc đồ thị và xác định miền giá trị', 'reading graphs and ranges', 'm11b03-c2 m11b03-p4 m11b03-p5 m11b03-p6 m11b03-a2 m11b03-a3')
   ];
   var ly11 = [
     S('p11-os-why', 'p11-oscillation', 'đọc biên độ, chu kì, tần số và hiểu lực kéo về', 'reading amplitude, period and frequency and understanding the pull back', 'p11os-c1 p11os-p1 p11os-p2 p11os-p3 p11os-a1'),
