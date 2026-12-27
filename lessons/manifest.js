@@ -2434,6 +2434,14 @@ KL.defineManifest({
     { id: 'b11-pain', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Đau ở bàn tay không còn', en: 'Pain in a hand that is gone' },
       ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: cảm giác đau', en: 'Biology 11 · Response in animals: pain' },
-      prerequisites: ['b11-nerve'], related: ['b11-synapse', 'b11-stress'] }
+      prerequisites: ['b11-nerve'], related: ['b11-synapse', 'b11-stress'] },
+    { id: 'p11-polarised', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Đeo kính vào, màn hình đen thui', en: 'Glasses on, and the screen goes black' },
+      ref: { vi: 'Vật lí 11 · Sóng: phân cực ánh sáng (mở rộng)', en: 'Physics 11 · Waves: polarised light (extension)' },
+      prerequisites: ['p11-waves'], related: ['b8-uv-index', 'p11-interference'] },
+    { id: 'b11-bone', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Phi hành gia về nhà, xương nhẹ đi', en: 'The astronaut came home with lighter bones' },
+      ref: { vi: 'Sinh học 11 · Cân bằng nội môi: calcium và xương', en: 'Biology 11 · Homeostasis: calcium and bone' },
+      prerequisites: ['b11-excretion'], related: ['b8-movement', 'b11-animal-growth'] }
   ]
 });
