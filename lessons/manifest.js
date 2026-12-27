@@ -2454,6 +2454,18 @@ KL.defineManifest({
     { id: 'c12-chocolate', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Thanh sô-cô-la không chịu gãy giòn', en: 'The chocolate that would not snap' },
       ref: { vi: 'Hoá học 12 · Lipid: chất béo và tinh thể (mở rộng)', en: 'Chemistry 12 · Lipids: fats and crystals (extension)' },
-      prerequisites: ['c12-ester'], related: ['c12-soap', 'b10-lipids'] }
+      prerequisites: ['c12-ester'], related: ['c12-soap', 'b10-lipids'] },
+    { id: 'p11-bubble', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bong bóng lấy màu ở đâu', en: 'Where a bubble gets its colours' },
+      ref: { vi: 'Vật lí 11 · Giao thoa ánh sáng: màng mỏng (mở rộng)', en: 'Physics 11 · Interference of light: thin films (extension)' },
+      prerequisites: ['p11-interference'], related: ['p11-polarised', 'p10-surface'] },
+    { id: 'b11-altitude', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Mười lăm phút lên nóc nhà', en: 'Fifteen minutes to the roof' },
+      ref: { vi: 'Sinh học 11 · Hô hấp: sống trên núi cao', en: 'Biology 11 · Breathing: life at altitude' },
+      prerequisites: ['b11-breathing'], related: ['b11-circulation', 'b11-asthma'] },
+    { id: 'c12-gluten', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cục bột kéo mãi không đứt', en: 'The dough that would not break' },
+      ref: { vi: 'Hoá học 12 · Protein: gluten trong bột mì (mở rộng)', en: 'Chemistry 12 · Proteins: gluten in wheat flour (extension)' },
+      prerequisites: ['c12-protein'], related: ['c12-starch', 'c12-peptide'] }
   ]
 });
