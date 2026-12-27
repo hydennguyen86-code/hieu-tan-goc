@@ -2006,6 +2006,10 @@ KL.defineManifest({
     { id: 'c12-sucrose', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Vắt chanh vào nước đường để làm gì?', en: 'Why squeeze lemon into sugar syrup?' },
       ref: { vi: 'Hoá học 12 · Chương 2 Bài 5', en: 'Chemistry 12 · Chapter 2 Lesson 5' },
-      prerequisites: ['c12-glucose'], related: ['c9-lipid-sugars'] }
+      prerequisites: ['c12-glucose'], related: ['c9-lipid-sugars'] },
+    { id: 'c12-starch', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Người ăn gạo, bò ăn rơm', en: 'We eat the rice, cows eat the straw' },
+      ref: { vi: 'Hoá học 12 · Chương 2 Bài 6', en: 'Chemistry 12 · Chapter 2 Lesson 6' },
+      prerequisites: ['c12-sucrose'], related: ['c9-starch-protein', 'b10-biomolecules'] }
   ]
 });
