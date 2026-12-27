@@ -283,7 +283,7 @@
         { title: { vi: 'Chương 3 · Đại cương về hoá học hữu cơ', en: 'Chapter 3 · Introducing organic chemistry' }, ids: ['c11-functional-groups', 'c11-separation', 'c11-formula', 'c11-isomers', 'c11-mirror'] },
         { title: { vi: 'Chương 4 · Hydrocarbon', en: 'Chapter 4 · Hydrocarbons' }, ids: ['c11-alkane', 'c11-unsaturated', 'c11-arene'] },
         { title: { vi: 'Chương 5 · Dẫn xuất halogen, alcohol, phenol', en: 'Chapter 5 · Halogen derivatives, alcohols, phenols' }, ids: ['c11-haloalkane', 'c11-alcohol', 'c11-phenol'] },
-        { title: { vi: 'Chương 6 · Hợp chất carbonyl, carboxylic acid', en: 'Chapter 6 · Carbonyl compounds, carboxylic acids' }, ids: ['c11-carbonyl', 'c11-carboxylic'] },
+        { title: { vi: 'Chương 6 · Hợp chất carbonyl, carboxylic acid', en: 'Chapter 6 · Carbonyl compounds, carboxylic acids' }, ids: ['c11-carbonyl', 'c11-carboxylic', 'c11-preservative'] },
         { title: { vi: 'Chuyên đề · Thực hành hoá học hữu cơ', en: 'Special topic · Practical organic chemistry' }, ids: ['c11-essential-oil'] },
         { title: { vi: 'Chuyên đề · Dầu mỏ và nguồn nhiên liệu', en: 'Special topic · Crude oil and fuel sources' }, ids: ['c11-biofuel'] }
       ] },
@@ -306,7 +306,7 @@
         { title: { vi: 'Chương IV · Vật lí hạt nhân', en: 'Chapter IV · Nuclear physics' }, ids: ['p12-nucleus', 'p12-binding', 'p12-radioactivity', 'p12-nuclear-power'] },
         { title: { vi: 'Chuyên đề · Dòng điện xoay chiều', en: 'Special topic · Alternating current' }, ids: ['p12-rectifier'] },
         { title: { vi: 'Chuyên đề · Vật lí trong chẩn đoán y học', en: 'Special topic · Medical imaging' }, ids: ['p12-imaging', 'p12-mri'] },
-        { title: { vi: 'Chuyên đề · Vật lí lượng tử', en: 'Special topic · Quantum physics' }, ids: ['p12-quantum', 'p12-spectra', 'p12-bands'] }
+        { title: { vi: 'Chuyên đề · Vật lí lượng tử', en: 'Special topic · Quantum physics' }, ids: ['p12-quantum', 'p12-spectra', 'p12-laser', 'p12-bands'] }
       ] },
     { id: 'hoahoc12', grade: 12, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 12', en: 'Grade 12 chemistry' },
@@ -325,7 +325,7 @@
     { id: 'sinhhoc12', grade: 12, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 12', en: 'Grade 12 biology' },
       chapters: [
-        { title: { vi: 'Chương 1 · Di truyền phân tử', en: 'Chapter 1 · Molecular genetics' }, ids: ['b12-dna', 'b12-gene', 'b12-regulation', 'b12-epigenetics', 'b12-mutation', 'b12-genetech'] },
+        { title: { vi: 'Chương 1 · Di truyền phân tử', en: 'Chapter 1 · Molecular genetics' }, ids: ['b12-dna', 'b12-gene', 'b12-regulation', 'b12-epigenetics', 'b12-mutation', 'b12-genetech', 'b12-crispr'] },
         { title: { vi: 'Chương 2 · Di truyền nhiễm sắc thể', en: 'Chapter 2 · Chromosomes and inheritance' }, ids: ['b12-chromosome', 'b12-mendel', 'b12-beyond-mendel', 'b12-sex-linked', 'b12-linkage', 'b12-chromosome-mutation', 'b12-cytoplasmic', 'b12-environment'] },
         { title: { vi: 'Chương 3 · Di truyền người và quần thể', en: 'Chapter 3 · Human and population genetics' }, ids: ['b12-human-genetics', 'b12-fingerprint', 'b12-population'] },
         { title: { vi: 'Chương 4 · Bằng chứng và cơ chế tiến hoá', en: 'Chapter 4 · Evolution: evidence and mechanisms' }, ids: ['b12-evidence', 'b12-darwin', 'b12-synthesis', 'b12-tree'] },
