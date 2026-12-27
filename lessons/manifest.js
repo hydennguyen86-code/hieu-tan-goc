@@ -2166,6 +2166,10 @@ KL.defineManifest({
     { id: 'b12-succession', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Đảo tro thành rừng', en: 'From ash island to forest' },
       ref: { vi: 'Sinh học 12 · Bài 30', en: 'Biology 12 · Lesson 30' },
-      prerequisites: ['b12-ecosystem', 'b12-community'], related: ['b8-ecosystem'] }
+      prerequisites: ['b12-ecosystem', 'b12-community'], related: ['b8-ecosystem'] },
+    { id: 'b12-biosphere', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Ai bón phân cho rừng Amazon?', en: 'Who feeds the Amazon?' },
+      ref: { vi: 'Sinh học 12 · Bài 31', en: 'Biology 12 · Lesson 31' },
+      prerequisites: ['b12-ecosystem', 'b12-ecofactors'], related: ['b8-biosphere'] }
   ]
 });
