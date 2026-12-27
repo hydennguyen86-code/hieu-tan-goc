@@ -1946,6 +1946,10 @@ KL.defineManifest({
     { id: 'p12-charles', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Quả bóng bay ngủ trong ngăn đá', en: 'A balloon spends a night in the freezer' },
       ref: { vi: 'Vật lí 12 · Chương II Bài 10', en: 'Physics 12 · Chapter II Lesson 10' },
-      prerequisites: ['p12-boyle', 'p12-temperature'], related: [] }
+      prerequisites: ['p12-boyle', 'p12-temperature'], related: [] },
+    { id: 'p12-ideal-gas', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bình xịt hết rồi vẫn sợ lửa', en: 'An empty spray can still fears fire' },
+      ref: { vi: 'Vật lí 12 · Chương II Bài 11–12', en: 'Physics 12 · Chapter II Lessons 11–12' },
+      prerequisites: ['p12-boyle', 'p12-charles'], related: ['p12-temperature'] }
   ]
 });
