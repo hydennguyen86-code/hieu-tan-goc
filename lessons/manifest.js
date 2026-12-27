@@ -2010,6 +2010,10 @@ KL.defineManifest({
     { id: 'c12-starch', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Người ăn gạo, bò ăn rơm', en: 'We eat the rice, cows eat the straw' },
       ref: { vi: 'Hoá học 12 · Chương 2 Bài 6', en: 'Chemistry 12 · Chapter 2 Lesson 6' },
-      prerequisites: ['c12-sucrose'], related: ['c9-starch-protein', 'b10-biomolecules'] }
+      prerequisites: ['c12-sucrose'], related: ['c9-starch-protein', 'b10-biomolecules'] },
+    { id: 'c12-amine', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Vì sao tay tanh mùi cá gặp chanh là hết?', en: 'Why does lemon take fish smell off your hands?' },
+      ref: { vi: 'Hoá học 12 · Chương 3 Bài 8', en: 'Chemistry 12 · Chapter 3 Lesson 8' },
+      prerequisites: ['c12-starch'], related: ['c11-phenol', 'c11-nitrogen'] }
   ]
 });
