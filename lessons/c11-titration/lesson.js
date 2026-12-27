@@ -115,7 +115,7 @@
     summary: q('Muốn biết giấm chua cỡ nào, ta nhỏ base biết nồng độ tới khi vừa hết acid, rồi đếm ngược ra.', 'To learn how strong vinegar is, drip in a base of known strength until the acid just runs out, then count back.'),
     terms: [q('chuẩn độ', 'titration'), q('chất chỉ thị', 'indicator'), q('burette', 'burette'), q('điểm kết thúc', 'end point')],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'KHÁM PHÁ KHOA HỌC', verified: '2026-12-27', title: q('Thí nghiệm chuẩn độ NaOH – HCl', 'Titrating NaOH and HCl (Vietnamese)'), url: 'https://www.youtube.com/watch?v=CdXrlJxfYNo' },
+      { kind: 'video', lang: 'vi', source: 'HÓA HỌC KỲ THÚ', verified: '2026-12-27', title: q('Thí nghiệm chuẩn độ NaOH – HCl', 'Titrating NaOH and HCl (Vietnamese)'), url: 'https://www.youtube.com/watch?v=CdXrlJxfYNo' },
       { kind: 'video', lang: 'en', source: 'FuseSchool - Global Education', verified: '2026-12-27', title: q('Cách làm chuẩn độ (tiếng Anh)', 'How to do titrations'), url: 'https://www.youtube.com/watch?v=tIbD8MG1qMM' }
     ],
     steps: {
