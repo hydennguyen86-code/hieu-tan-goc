@@ -299,6 +299,11 @@
         { title: { vi: 'Chương 7 · Nguyên tố nhóm IA và IIA', en: 'Chapter 7 · Groups IA and IIA' }, ids: ['c12-alkali', 'c12-hardwater'] },
         { title: { vi: 'Chương 8 · Kim loại chuyển tiếp và phức chất', en: 'Chapter 8 · Transition metals and complexes' }, ids: ['c12-transition', 'c12-complex'] }
       ] },
+    { id: 'sinhhoc12', grade: 12, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
+      title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 12', en: 'Grade 12 biology' },
+      chapters: [
+        { title: { vi: 'Chương 1 · Di truyền phân tử', en: 'Chapter 1 · Molecular genetics' }, ids: ['b12-dna', 'b12-gene', 'b12-regulation', 'b12-mutation', 'b12-genetech'] }
+      ] },
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', exam: 'tnxh3',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
       chapters: [

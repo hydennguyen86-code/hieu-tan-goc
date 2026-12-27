@@ -2066,6 +2066,26 @@ KL.defineManifest({
     { id: 'c12-complex', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Hạt hút ẩm đổi màu', en: 'The beads that change colour' },
       ref: { vi: 'Hoá học 12 · Chương 8 Bài 28–29', en: 'Chemistry 12 · Chapter 8 Lessons 28–29' },
-      prerequisites: ['c12-transition', 'c12-protein'], related: ['c12-metals'] }
+      prerequisites: ['c12-transition', 'c12-protein'], related: ['c12-metals'] },
+    { id: 'b12-dna', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Chép sáu tỉ chữ trong tám giờ', en: 'Copying six billion letters in eight hours' },
+      ref: { vi: 'Sinh học 12 · Chương 1 Bài 1', en: 'Biology 12 · Chapter 1 Lesson 1' },
+      prerequisites: [], related: ['b10-biomolecules', 'b10-cell-cycle'] },
+    { id: 'b12-gene', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vi khuẩn làm insulin cho người', en: 'Bacteria that make human insulin' },
+      ref: { vi: 'Sinh học 12 · Chương 1 Bài 2', en: 'Biology 12 · Chapter 1 Lesson 2' },
+      prerequisites: ['b12-dna', 'c12-protein'], related: ['b10-biomolecules'] },
+    { id: 'b12-regulation', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cùng bộ gene, khác công việc', en: 'Same genes, different jobs' },
+      ref: { vi: 'Sinh học 12 · Chương 1 Bài 3', en: 'Biology 12 · Chapter 1 Lesson 3' },
+      prerequisites: ['b12-gene', 'b12-dna'], related: ['b10-enzyme'] },
+    { id: 'b12-mutation', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Sai một chữ, hồng cầu cong', en: 'One wrong letter, a bent red cell' },
+      ref: { vi: 'Sinh học 12 · Chương 1 Bài 4', en: 'Biology 12 · Chapter 1 Lesson 4' },
+      prerequisites: ['b12-gene', 'b12-dna'], related: ['b10-cell-cycle'] },
+    { id: 'b12-genetech', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Lọ thuốc từ bồn vi khuẩn', en: 'Medicine from a tank of bacteria' },
+      ref: { vi: 'Sinh học 12 · Chương 1 Bài 5', en: 'Biology 12 · Chapter 1 Lesson 5' },
+      prerequisites: ['b12-gene', 'b12-dna', 'b12-regulation'], related: ['b10-virus'] }
   ]
 });
