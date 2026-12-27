@@ -1554,7 +1554,9 @@
     S('c10-pt-why', 'c10-periodic-table', 'vì sao nguyên tố đứng ở ô ấy và giống ai', 'why an element sits where it does and whom it resembles', 'c10pt-c1 c10pt-p1 c10pt-p2 c10pt-p3 c10pt-a1'),
     S('c10-pt-act', 'c10-periodic-table', 'từ các lớp electron tìm ra ô, hàng và cột', 'finding box, row and column from the shells', 'c10pt-c2 c10pt-p4 c10pt-p5 c10pt-p6 c10pt-a2 c10pt-a3'),
     S('c10-fr-why', 'c10-fire', 'giải thích cháy, nổ và cách dập lửa', 'explaining fire, explosions and how to stop them', 'c10fr-c1 c10fr-p1 c10fr-p2 c10fr-p3 c10fr-a1'),
-    S('c10-fr-act', 'c10-fire', 'tính nhiệt toả ra và diện tích bề mặt', 'finding heat released and surface area', 'c10fr-c2 c10fr-p4 c10fr-p5 c10fr-p6 c10fr-a2 c10fr-a3')
+    S('c10-fr-act', 'c10-fire', 'tính nhiệt toả ra và diện tích bề mặt', 'finding heat released and surface area', 'c10fr-c2 c10fr-p4 c10fr-p5 c10fr-p6 c10fr-a2 c10fr-a3'),
+    S('c10-en-why', 'c10-entropy', 'dùng dấu ΔG để biết phản ứng có tự chạy', 'using the sign of ΔG to tell if a reaction runs', 'c10en-c1 c10en-p1 c10en-p2 c10en-p3 c10en-a1'),
+    S('c10-en-act', 'c10-entropy', 'đếm số cách và tìm nhiệt độ phản ứng tự chạy', 'counting arrangements and finding the turning temperature', 'c10en-c2 c10en-p4 c10en-p5 c10en-p6 c10en-a2 c10en-a3')
   ];
 
   var sinh10 = [
@@ -1585,7 +1587,9 @@
     S('b10-fe-why', 'b10-ferment', 'giải thích vi sinh vật làm thức ăn, thuốc và dọn chất thải', 'explaining how microbes make food and drugs and clean up waste', 'b10fe-c1 b10fe-p1 b10fe-p2 b10fe-p3 b10fe-a1'),
     S('b10-fe-act', 'b10-ferment', 'tính lượng biogas và chất bẩn còn lại', 'working out biogas and the dirt left over', 'b10fe-c2 b10fe-p4 b10fe-p5 b10fe-p6 b10fe-a2 b10fe-a3'),
     S('b10-lv-why', 'b10-levels', 'các cấp độ sống và đặc tính nổi trội', 'levels of life and emergent properties', 'b10lv-c1 b10lv-p1 b10lv-p2 b10lv-p3 b10lv-a1'),
-    S('b10-lv-act', 'b10-levels', 'cơ thể là hệ mở, tự điều chỉnh', 'bodies as open, self-regulating systems', 'b10lv-c2 b10lv-p4 b10lv-p5 b10lv-p6 b10lv-a2 b10lv-a3')
+    S('b10-lv-act', 'b10-levels', 'cơ thể là hệ mở, tự điều chỉnh', 'bodies as open, self-regulating systems', 'b10lv-c2 b10lv-p4 b10lv-p5 b10lv-p6 b10lv-a2 b10lv-a3'),
+    S('b10-cu-why', 'b10-cleanup', 'chọn cách xử lí cho từng loại chất thải', 'choosing a treatment for each kind of waste', 'b10cu-c1 b10cu-p1 b10cu-p2 b10cu-p3 b10cu-a1'),
+    S('b10-cu-act', 'b10-cleanup', 'tính chất bẩn còn lại sau nhiều lần giảm nửa', 'finding what remains after repeated halving', 'b10cu-c2 b10cu-p4 b10cu-p5 b10cu-p6 b10cu-a2 b10cu-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
@@ -1785,7 +1789,9 @@
     S('c12-cx-why', 'c12-complex', 'nhận ra phức chất, hình dạng và ion trung tâm', 'recognising complexes, their shapes and central ions', 'c12cx-c1 c12cx-p1 c12cx-p2 c12cx-p3 c12cx-a1'),
     S('c12-cx-act', 'c12-complex', 'tính lượng kim loại trong thuốc và lượng O₂ hồng cầu chở', 'working out metal in a drug and O₂ carried by a red cell', 'c12cx-c2 c12cx-p4 c12cx-p5 c12cx-p6 c12cx-a2 c12cx-a3'),
     S('c12-wt-why', 'c12-water', 'chọn cách xử lí cho từng loại chất bẩn trong nước', 'choosing a treatment for each kind of dirt in water', 'c12wt-c1 c12wt-p1 c12wt-p2 c12wt-p3 c12wt-a1'),
-    S('c12-wt-act', 'c12-water', 'tính lượng phèn và chlorine cần dùng', 'finding the alum and chlorine needed', 'c12wt-c2 c12wt-p4 c12wt-p5 c12wt-p6 c12wt-a2 c12wt-a3')
+    S('c12-wt-act', 'c12-water', 'tính lượng phèn và chlorine cần dùng', 'finding the alum and chlorine needed', 'c12wt-c2 c12wt-p4 c12wt-p5 c12wt-p6 c12wt-a2 c12wt-a3'),
+    S('c12-me-why', 'c12-mechanism', 'nhận ra kiểu đứt liên kết: gốc tự do hay ion', 'telling whether a bond splits into radicals or ions', 'c12me-c1 c12me-p1 c12me-p2 c12me-p3 c12me-a1'),
+    S('c12-me-act', 'c12-mechanism', 'đoán hạt nào đi tìm chỗ dương, chỗ âm', 'predicting which particles seek plus or minus', 'c12me-c2 c12me-p4 c12me-p5 c12me-p6 c12me-a2 c12me-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
@@ -1842,7 +1848,11 @@
     S('b12-sq-why', 'b12-biosphere', 'carbon, nitrogen, nước đi vòng quanh Trái Đất', 'how carbon, nitrogen and water circle the Earth', 'b12sq-c1 b12sq-p1 b12sq-p2 b12sq-p3 b12sq-a1'),
     S('b12-sq-act', 'b12-biosphere', 'tính số cây hút khí thải và lượng nước mưa hứng được', 'working out trees for exhaust gas and rainwater caught', 'b12sq-c2 b12sq-p4 b12sq-p5 b12sq-p6 b12sq-a2 b12sq-a3'),
     S('b12-bt-why', 'b12-conservation', 'giữ loài ở đâu và dùng thiên nhiên sao cho lâu bền', 'where to keep species and how to use nature so it lasts', 'b12bt-c1 b12bt-p1 b12bt-p2 b12bt-p3 b12bt-a1'),
-    S('b12-bt-act', 'b12-conservation', 'tính số năm đàn hồi lại và số túi ni lông bớt được', 'working out years to recover and plastic bags saved', 'b12bt-c2 b12bt-p4 b12bt-p5 b12bt-p6 b12bt-a2 b12bt-a3')
+    S('b12-bt-act', 'b12-conservation', 'tính số năm đàn hồi lại và số túi ni lông bớt được', 'working out years to recover and plastic bags saved', 'b12bt-c2 b12bt-p4 b12bt-p5 b12bt-p6 b12bt-a2 b12bt-a3'),
+    S('b12-bc-why', 'b12-biocontrol', 'phân biệt các cách thiên địch trị loài hại', 'telling how natural enemies beat pests apart', 'b12bc-c1 b12bc-p1 b12bc-p2 b12bc-p3 b12bc-a1'),
+    S('b12-bc-act', 'b12-biocontrol', 'quyết định khi nào cần ra tay', 'deciding when to act', 'b12bc-c2 b12bc-p4 b12bc-p5 b12bc-p6 b12bc-a2 b12bc-a3'),
+    S('b12-ne-why', 'b12-human-ecology', 'đoán một thay đổi làm phố nóng hay mát', 'predicting whether a change heats or cools a street', 'b12ne-c1 b12ne-p1 b12ne-p2 b12ne-p3 b12ne-a1'),
+    S('b12-ne-act', 'b12-human-ecology', 'so sánh dấu chân của các cách đi lại', 'comparing the footprint of ways to travel', 'b12ne-c2 b12ne-p4 b12ne-p5 b12ne-p6 b12ne-a2 b12ne-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -2238,6 +2238,26 @@ KL.defineManifest({
     { id: 'p11-sensors', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Đèn đường sáng giữa trưa', en: 'The street lamp lit at noon' },
       ref: { vi: 'Chuyên đề Vật lí 11 · Mở đầu về điện tử học', en: 'Physics 11 special topic · Introducing electronics' },
-      prerequisites: ['p11-resistance', 'p11-emf'], related: [] }
+      prerequisites: ['p11-resistance', 'p11-emf'], related: [] },
+    { id: 'b12-biocontrol', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Trăm con cóc sang nước Úc', en: 'A hundred toads go to Australia' },
+      ref: { vi: 'Chuyên đề Sinh học 12 · Kiểm soát sinh học', en: 'Biology 12 special topic · Biological control' },
+      prerequisites: ['b12-community'], related: ['b8-ecosystem'] },
+    { id: 'b10-cleanup', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vệt dầu dưới biển sâu đi đâu', en: 'Where the deep-sea oil went' },
+      ref: { vi: 'Chuyên đề Sinh học 10 · Vi sinh vật xử lí ô nhiễm', en: 'Biology 10 special topic · Microbes against pollution' },
+      prerequisites: ['b10-microbes', 'b10-ferment'], related: ['b8-environment'] },
+    { id: 'c12-mechanism', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chút vitamin giữ cả chai dầu', en: 'A pinch that guards a bottle of oil' },
+      ref: { vi: 'Chuyên đề Hoá học 12 · Cơ chế phản ứng hữu cơ', en: 'Chemistry 12 special topic · Organic mechanisms' },
+      prerequisites: ['c12-ester', 'c12-polymer'], related: ['c11-alkane', 'c11-haloalkane'] },
+    { id: 'c10-entropy', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Dây thun co lại bỗng mát môi', en: 'The band that cools your lip' },
+      ref: { vi: 'Chuyên đề Hoá học 10 · Entropy và năng lượng tự do Gibbs', en: 'Chemistry 10 special topic · Entropy and Gibbs energy' },
+      prerequisites: ['c10-enthalpy', 'c10-rate'], related: ['c10-fire', 'p12-latent'] },
+    { id: 'b12-human-ecology', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Nửa đêm phố vẫn hầm hập', en: 'A stuffy town at midnight' },
+      ref: { vi: 'Chuyên đề Sinh học 12 · Sinh thái nhân văn', en: 'Biology 12 special topic · Human ecology' },
+      prerequisites: ['b12-ecosystem', 'b12-conservation'], related: ['p10-climate'] }
   ]
 });
