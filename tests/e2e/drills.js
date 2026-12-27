@@ -1,6 +1,6 @@
 /* Skill drills through the real UI (js/drills.js + the review page), phone 390x844:
  * grade-7 profile -> Toán 7 subject page (then Hoá học 7: 5 sets in drills/hoahoc7-on-tap.js and hoahoc7-ung-dung-1.js) -> "Luyện kỹ năng" -> each of the 36 sets (5 in drills/toan7-hai-buoc-2.js, 5 in drills/toan7-hai-buoc-1.js, 6 in drills/toan7-ung-dung-1.js … -3.js, 3 in drills/toan7-bo-sung.js, 6 in drills/toan7-skills.js, 4 in drills/toan-ky-nang-them.js, 6 in drills/toan7-on-tap.js, 1 in drills/toan7-dinh-li-do-day.js), Sinh học 7 (14 sets),
- * then Vật lý 7 -> its 8 sets (drills/vatly7-on-tap.js, vatly7-ung-dung-1.js, -2.js),
+ * then Vật lý 7 -> its 12 sets (4 in drills/vatly7-hai-buoc-1.js, vatly7-on-tap.js, vatly7-ung-dung-1.js, -2.js),
  * then the grade-3 profile -> Toán 3 -> its 29 sets (toan3-hai-buoc-2, toan3-hai-buoc-1, toan3-ung-dung-1 … -3, toan3-bo-sung, toan-ky-nang-them, toan3-on-cuoi-nam, toan3-bang-so-lieu, toan3-hoc-ki-1), then TNXH 3 -> its 34 sets (15 picture sets, 9 in drills/tnxh3-bo-sung-1.js … -3.js, 10 in drills/tnxh3-ung-dung-1.js … -5.js)
  * (drills/tnxh3-on-tap.js: picture answers, and the classify / order picture games solved through the UI): one wrong answer, the rest right,
  * submit, score and per-question explanation shown, "Xem lại bài" opens the lesson; the subject tab stays on the course.
@@ -15,7 +15,7 @@ const L = require('./lib');
   const s = await L.open({ viewport: 'phone' });
   const page = s.page;
   let current = null;
-  for (const [profile, course, total] of [['p7', 'toan7', 36], ['p7', 'sinhhoc7', 20], ['p7', 'hoahoc7', 5], ['p7', 'vatly7', 8], ['p3', 'toan3', 29], ['p3', 'tnxh3', 34], ['g8', 'toan8', 21], ['g8', 'hoahoc8', 5], ['g8', 'vatly8', 6], ['g8', 'sinhhoc8', 11], ['g9', 'toan9', 12], ['g6', 'toan6', 16], ['g6', 'sinhhoc6', 10], ['g6', 'vatly6', 10], ['g6', 'hoahoc6', 5], ['g9', 'sinhhoc9', 4], ['g9', 'vatly9', 6], ['g9', 'hoahoc9', 5], ['g4', 'toan4', 9], ['g4', 'khoahoc4', 6], ['g5', 'toan5', 5], ['g5', 'khoahoc5', 4], ['g1', 'toan1', 2], ['g1', 'tnxh1', 1], ['g2', 'toan2', 4], ['g2', 'tnxh2', 2]]) {
+  for (const [profile, course, total] of [['p7', 'toan7', 36], ['p7', 'sinhhoc7', 20], ['p7', 'hoahoc7', 5], ['p7', 'vatly7', 12], ['p3', 'toan3', 29], ['p3', 'tnxh3', 34], ['g8', 'toan8', 21], ['g8', 'hoahoc8', 5], ['g8', 'vatly8', 6], ['g8', 'sinhhoc8', 11], ['g9', 'toan9', 12], ['g6', 'toan6', 16], ['g6', 'sinhhoc6', 10], ['g6', 'vatly6', 10], ['g6', 'hoahoc6', 5], ['g9', 'sinhhoc9', 4], ['g9', 'vatly9', 6], ['g9', 'hoahoc9', 5], ['g4', 'toan4', 9], ['g4', 'khoahoc4', 6], ['g5', 'toan5', 5], ['g5', 'khoahoc5', 4], ['g1', 'toan1', 2], ['g1', 'tnxh1', 1], ['g2', 'toan2', 4], ['g2', 'tnxh2', 2]]) {
   if (profile !== current) {
     if (current) await page.click('[data-act="switch-profile"]');
     if (/^g\d$/.test(profile)) {   // grades 1, 2, 4, 5, 6, 8 and 9 have no default learner: add one through the real form
