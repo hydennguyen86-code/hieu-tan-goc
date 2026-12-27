@@ -285,7 +285,11 @@
     { id: 'sinhhoc11', grade: 11, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 11', en: 'Grade 11 biology' },
       chapters: [
-        { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-plant-water', 'b11-photosynthesis', 'b11-respiration', 'b11-digestion', 'b11-breathing', 'b11-circulation', 'b11-immunity', 'b11-excretion', 'b11-plant-response', 'b11-nerve', 'b11-behavior', 'b11-plant-growth', 'b11-animal-growth', 'b11-plant-repro', 'b11-animal-repro', 'b11-whole-body'] },
+        { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-plant-water', 'b11-photosynthesis', 'b11-respiration', 'b11-digestion', 'b11-breathing', 'b11-circulation', 'b11-immunity', 'b11-excretion'] },
+        { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-behavior'] },
+        { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-animal-growth'] },
+        { title: { vi: 'Chương 4 · Sinh sản', en: 'Chapter 4 · Reproduction' }, ids: ['b11-plant-repro', 'b11-animal-repro'] },
+        { title: { vi: 'Chương 5 · Cơ thể là một thể thống nhất', en: 'Chapter 5 · The body as one whole' }, ids: ['b11-whole-body'] },
         { title: { vi: 'Chuyên đề · Dịch bệnh và an toàn thực phẩm', en: 'Special topic · Epidemics and food safety' }, ids: ['b11-epidemic', 'b11-food-safety'] }
       ] },
     { id: 'vatly12', grade: 12, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
@@ -314,7 +318,15 @@
     { id: 'sinhhoc12', grade: 12, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 12', en: 'Grade 12 biology' },
       chapters: [
-        { title: { vi: 'Chương 1 · Di truyền phân tử', en: 'Chapter 1 · Molecular genetics' }, ids: ['b12-dna', 'b12-gene', 'b12-regulation', 'b12-mutation', 'b12-genetech', 'b12-chromosome', 'b12-mendel', 'b12-beyond-mendel', 'b12-sex-linked', 'b12-linkage', 'b12-chromosome-mutation', 'b12-human-genetics', 'b12-cytoplasmic', 'b12-environment', 'b12-population', 'b12-evidence', 'b12-darwin', 'b12-synthesis', 'b12-tree', 'b12-ecofactors', 'b12-popecology', 'b12-community', 'b12-ecosystem', 'b12-foodweb', 'b12-succession', 'b12-biosphere', 'b12-conservation'] }
+        { title: { vi: 'Chương 1 · Di truyền phân tử', en: 'Chapter 1 · Molecular genetics' }, ids: ['b12-dna', 'b12-gene', 'b12-regulation', 'b12-mutation', 'b12-genetech'] },
+        { title: { vi: 'Chương 2 · Di truyền nhiễm sắc thể', en: 'Chapter 2 · Chromosomes and inheritance' }, ids: ['b12-chromosome', 'b12-mendel', 'b12-beyond-mendel', 'b12-sex-linked', 'b12-linkage', 'b12-chromosome-mutation', 'b12-cytoplasmic', 'b12-environment'] },
+        { title: { vi: 'Chương 3 · Di truyền người và quần thể', en: 'Chapter 3 · Human and population genetics' }, ids: ['b12-human-genetics', 'b12-population'] },
+        { title: { vi: 'Chương 4 · Bằng chứng và cơ chế tiến hoá', en: 'Chapter 4 · Evolution: evidence and mechanisms' }, ids: ['b12-evidence', 'b12-darwin', 'b12-synthesis', 'b12-tree'] },
+        { title: { vi: 'Chương 5 · Môi trường và quần thể', en: 'Chapter 5 · Environment and populations' }, ids: ['b12-ecofactors', 'b12-popecology'] },
+        { title: { vi: 'Chương 6 · Quần xã', en: 'Chapter 6 · Communities' }, ids: ['b12-community'] },
+        { title: { vi: 'Chương 7 · Hệ sinh thái', en: 'Chapter 7 · Ecosystems' }, ids: ['b12-ecosystem', 'b12-foodweb', 'b12-succession', 'b12-biosphere'] },
+        { title: { vi: 'Chương 8 · Bảo tồn và phục hồi', en: 'Chapter 8 · Conservation and restoration' }, ids: ['b12-conservation'] },
+        { title: { vi: 'Chuyên đề · Kiểm soát sinh học', en: 'Special topic · Biological control' }, ids: ['b12-biocontrol'] }
       ] },
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', exam: 'tnxh3',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },

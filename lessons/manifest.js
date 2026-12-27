@@ -2238,6 +2238,10 @@ KL.defineManifest({
     { id: 'p11-sensors', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Đèn đường sáng giữa trưa', en: 'The street lamp lit at noon' },
       ref: { vi: 'Chuyên đề Vật lí 11 · Mở đầu về điện tử học', en: 'Physics 11 special topic · Introducing electronics' },
-      prerequisites: ['p11-resistance', 'p11-emf'], related: [] }
+      prerequisites: ['p11-resistance', 'p11-emf'], related: [] },
+    { id: 'b12-biocontrol', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Trăm con cóc sang nước Úc', en: 'A hundred toads go to Australia' },
+      ref: { vi: 'Chuyên đề Sinh học 12 · Kiểm soát sinh học', en: 'Biology 12 special topic · Biological control' },
+      prerequisites: ['b12-community'], related: ['b8-ecosystem'] }
   ]
 });
