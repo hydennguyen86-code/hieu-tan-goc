@@ -1550,6 +1550,10 @@ KL.defineManifest({
     { id: 'p10-free-fall', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Sự rơi tự do', en: 'Free fall' },
       ref: { vi: 'Vật lí 10 · Chương II Bài 10–11', en: 'Physics 10 · Chapter II Lessons 10–11' },
-      prerequisites: ['p10-acceleration'], related: ['p6-weight-gravity'] }
+      prerequisites: ['p10-acceleration'], related: ['p6-weight-gravity'] },
+    { id: 'p10-projectile', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Chuyển động ném', en: 'Projectile motion' },
+      ref: { vi: 'Vật lí 10 · Chương II Bài 12', en: 'Physics 10 · Chapter II Lesson 12' },
+      prerequisites: ['p10-free-fall'], related: ['m9-parabola'] }
   ]
 });
