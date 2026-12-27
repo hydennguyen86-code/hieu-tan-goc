@@ -2054,6 +2054,10 @@ KL.defineManifest({
     { id: 'c12-alkali', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Ngọn lửa bếp bỗng hoá vàng', en: 'The gas flame turned yellow' },
       ref: { vi: 'Hoá học 12 · Chương 7 Bài 24', en: 'Chemistry 12 · Chapter 7 Lesson 24' },
-      prerequisites: ['c12-metals', 'c12-electrolysis'], related: ['c9-metals'] }
+      prerequisites: ['c12-metals', 'c12-electrolysis'], related: ['c9-metals'] },
+    { id: 'c12-hardwater', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Lớp vảy trắng trong ấm nước', en: 'The white crust in the kettle' },
+      ref: { vi: 'Hoá học 12 · Chương 7 Bài 25', en: 'Chemistry 12 · Chapter 7 Lesson 25' },
+      prerequisites: ['c12-alkali', 'c12-soap'], related: ['c9-metals'] }
   ]
 });

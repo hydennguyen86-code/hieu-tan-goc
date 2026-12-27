@@ -1747,7 +1747,9 @@
     S('c12-ex-why', 'c12-extraction', 'chọn cách tách kim loại theo thế điện cực', 'choosing how to extract a metal by its potential', 'c12ex-c1 c12ex-p1 c12ex-p2 c12ex-p3 c12ex-a1'),
     S('c12-ex-act', 'c12-extraction', 'tính lượng kim loại lấy được từ quặng', 'working out the metal obtained from an ore', 'c12ex-c2 c12ex-p4 c12ex-p5 c12ex-p6 c12ex-a2 c12ex-a3'),
     S('c12-na-why', 'c12-alkali', 'nhận ra kim loại kiềm và muối của sodium qua dấu hiệu', 'recognising alkali metals and sodium salts by their signs', 'c12na-c1 c12na-p1 c12na-p2 c12na-p3 c12na-a1'),
-    S('c12-na-act', 'c12-alkali', 'tính khối lượng khí khi nung NaHCO₃ và lượng muối ăn vào', 'working out gas from heating NaHCO₃ and salt eaten', 'c12na-c2 c12na-p4 c12na-p5 c12na-p6 c12na-a2 c12na-a3')
+    S('c12-na-act', 'c12-alkali', 'tính khối lượng khí khi nung NaHCO₃ và lượng muối ăn vào', 'working out gas from heating NaHCO₃ and salt eaten', 'c12na-c2 c12na-p4 c12na-p5 c12na-p6 c12na-a2 c12na-a3'),
+    S('c12-ca-why', 'c12-hardwater', 'nhận ra nước cứng và chọn cách làm mềm', 'recognising hard water and choosing how to soften it', 'c12ca-c1 c12ca-p1 c12ca-p2 c12ca-p3 c12ca-a1'),
+    S('c12-ca-act', 'c12-hardwater', 'tính vôi sống thu được từ đá vôi lẫn tạp chất', 'working out quicklime from impure limestone', 'c12ca-c2 c12ca-p4 c12ca-p5 c12ca-p6 c12ca-a2 c12ca-a3')
   ];
   KL.skillMap = { hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
