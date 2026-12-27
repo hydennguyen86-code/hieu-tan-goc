@@ -305,7 +305,7 @@
         { title: { vi: 'Chương III · Từ trường', en: 'Chapter III · Magnetic fields' }, ids: ['p12-magnetic-field', 'p12-magnetic-force', 'p12-induction', 'p12-ac', 'p12-transformer', 'p12-em-waves'] },
         { title: { vi: 'Chương IV · Vật lí hạt nhân', en: 'Chapter IV · Nuclear physics' }, ids: ['p12-nucleus', 'p12-binding', 'p12-radioactivity', 'p12-nuclear-power'] },
         { title: { vi: 'Chuyên đề · Dòng điện xoay chiều', en: 'Special topic · Alternating current' }, ids: ['p12-rectifier'] },
-        { title: { vi: 'Chuyên đề · Vật lí trong chẩn đoán y học', en: 'Special topic · Medical imaging' }, ids: ['p12-imaging'] },
+        { title: { vi: 'Chuyên đề · Vật lí trong chẩn đoán y học', en: 'Special topic · Medical imaging' }, ids: ['p12-imaging', 'p12-mri'] },
         { title: { vi: 'Chuyên đề · Vật lí lượng tử', en: 'Special topic · Quantum physics' }, ids: ['p12-quantum', 'p12-bands'] }
       ] },
     { id: 'hoahoc12', grade: 12, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
@@ -325,9 +325,9 @@
     { id: 'sinhhoc12', grade: 12, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 12', en: 'Grade 12 biology' },
       chapters: [
-        { title: { vi: 'Chương 1 · Di truyền phân tử', en: 'Chapter 1 · Molecular genetics' }, ids: ['b12-dna', 'b12-gene', 'b12-regulation', 'b12-mutation', 'b12-genetech'] },
+        { title: { vi: 'Chương 1 · Di truyền phân tử', en: 'Chapter 1 · Molecular genetics' }, ids: ['b12-dna', 'b12-gene', 'b12-regulation', 'b12-epigenetics', 'b12-mutation', 'b12-genetech'] },
         { title: { vi: 'Chương 2 · Di truyền nhiễm sắc thể', en: 'Chapter 2 · Chromosomes and inheritance' }, ids: ['b12-chromosome', 'b12-mendel', 'b12-beyond-mendel', 'b12-sex-linked', 'b12-linkage', 'b12-chromosome-mutation', 'b12-cytoplasmic', 'b12-environment'] },
-        { title: { vi: 'Chương 3 · Di truyền người và quần thể', en: 'Chapter 3 · Human and population genetics' }, ids: ['b12-human-genetics', 'b12-population'] },
+        { title: { vi: 'Chương 3 · Di truyền người và quần thể', en: 'Chapter 3 · Human and population genetics' }, ids: ['b12-human-genetics', 'b12-fingerprint', 'b12-population'] },
         { title: { vi: 'Chương 4 · Bằng chứng và cơ chế tiến hoá', en: 'Chapter 4 · Evolution: evidence and mechanisms' }, ids: ['b12-evidence', 'b12-darwin', 'b12-synthesis', 'b12-tree'] },
         { title: { vi: 'Chương 5 · Môi trường và quần thể', en: 'Chapter 5 · Environment and populations' }, ids: ['b12-ecofactors', 'b12-popecology'] },
         { title: { vi: 'Chương 6 · Quần xã', en: 'Chapter 6 · Communities' }, ids: ['b12-community'] },
