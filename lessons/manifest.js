@@ -1874,6 +1874,10 @@ KL.defineManifest({
     { id: 'b11-breathing', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Vì sao cá ngạt giữa đầy oxygen', en: 'Why fish suffocate amid oxygen' },
       ref: { vi: 'Sinh học 11 · Chương 1 Bài 9', en: 'Biology 11 · Chapter 1 Lesson 9' },
-      prerequisites: ['b11-digestion'], related: ['b10-respiration', 'b11-exchange'] }
+      prerequisites: ['b11-digestion'], related: ['b10-respiration', 'b11-exchange'] },
+    { id: 'b11-circulation', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Ai ra lệnh cho tim đập', en: 'Who tells the heart to beat' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 10–11', en: 'Biology 11 · Chapter 1 Lessons 10–11' },
+      prerequisites: ['b11-breathing'], related: ['b11-digestion', 'b11-exchange'] }
   ]
 });
