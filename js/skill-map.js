@@ -1535,7 +1535,9 @@
     S('p10-vt-why', 'p10-surface', 'đoán chất lỏng leo lên hay tụt xuống trong ống hẹp', 'telling whether a liquid climbs or sinks in a narrow tube', 'p10vt-c1 p10vt-p1 p10vt-p2 p10vt-p3 p10vt-a1'),
     S('p10-vt-act', 'p10-surface', 'biết việc gì làm mặt nước căng thêm hay yếu đi', 'knowing what tightens or weakens a water surface', 'p10vt-c2 p10vt-p4 p10vt-p5 p10vt-p6 p10vt-a2 p10vt-a3'),
     S('p10-lp-why', 'p10-loop', 'đoán ghế đẩy mạnh hay yếu trên đường cong', 'predicting how hard a seat pushes on a curve', 'p10lp-c1 p10lp-p1 p10lp-p2 p10lp-p3 p10lp-a1'),
-    S('p10-lp-act', 'p10-loop', 'đoán điều gì làm khúc cua nguy hiểm hơn', 'telling what makes a bend riskier', 'p10lp-c2 p10lp-p4 p10lp-p5 p10lp-p6 p10lp-a2 p10lp-a3')
+    S('p10-lp-act', 'p10-loop', 'đoán điều gì làm khúc cua nguy hiểm hơn', 'telling what makes a bend riskier', 'p10lp-c2 p10lp-p4 p10lp-p5 p10lp-p6 p10lp-a2 p10lp-a3'),
+    S('p10-sb-why', 'p10-stability', 'đoán vật tự về hay đi luôn khi bị đẩy lệch', 'predicting whether a nudged thing returns or keeps going', 'p10sb-c1 p10sb-p1 p10sb-p2 p10sb-p3 p10sb-a1'),
+    S('p10-sb-act', 'p10-stability', 'đoán điều gì làm vật khó đổ hơn', 'telling what makes a thing harder to topple', 'p10sb-c2 p10sb-p4 p10sb-p5 p10sb-p6 p10sb-a2 p10sb-a3')
   ];
 
   var hh10 = [

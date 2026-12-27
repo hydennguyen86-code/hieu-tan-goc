@@ -2338,6 +2338,10 @@ KL.defineManifest({
     { id: 'p10-loop', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Vòng lộn không tròn', en: 'The loop that is not round' },
       ref: { vi: 'Vật lí 10 · Chuyển động tròn trong thực tế và an toàn', en: 'Physics 10 · Circular motion in real life, and safety' },
-      prerequisites: ['p10-circular', 'p10-weight-tension'], related: ['p10-energy', 'p10-friction'] }
+      prerequisites: ['p10-circular', 'p10-weight-tension'], related: ['p10-energy', 'p10-friction'] },
+    { id: 'p10-stability', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Con lật đật không chịu nằm', en: 'The toy that will not lie down' },
+      ref: { vi: 'Vật lí 10 · Trọng tâm, mặt chân đế, các dạng cân bằng', en: 'Physics 10 · Centre of gravity, base of support, kinds of balance' },
+      prerequisites: ['p10-moment', 'p10-weight-tension'], related: ['p10-loop', 'p10-force-sum'] }
   ]
 });
