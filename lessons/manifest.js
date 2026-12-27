@@ -1614,6 +1614,10 @@ KL.defineManifest({
     { id: 'p10-work', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Công của một lực', en: 'Work done by a force' },
       ref: { vi: 'Vật lí 10 · Chương IV Bài 23', en: 'Physics 10 · Chapter IV Lesson 23' },
-      prerequisites: ['p10-force-sum', 'p10-newton-laws'], related: ['p9-work-power'] }
+      prerequisites: ['p10-force-sum', 'p10-newton-laws'], related: ['p9-work-power'] },
+    { id: 'p10-power', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Công suất và hiệu suất', en: 'Power and efficiency' },
+      ref: { vi: 'Vật lí 10 · Chương IV Bài 24, 27', en: 'Physics 10 · Chapter IV Lessons 24, 27' },
+      prerequisites: ['p10-work', 'p10-drag'], related: ['p9-work-power'] }
   ]
 });

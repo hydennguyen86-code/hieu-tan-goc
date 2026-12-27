@@ -1505,7 +1505,9 @@
     S('p10-mo-why', 'p10-moment', 'moment bằng lực nhân khoảng cách vuông góc tới trục', 'a moment is force times perpendicular distance to the axis', 'p10mo-c1 p10mo-p1 p10mo-p2 p10mo-p3 p10mo-a1'),
     S('p10-mo-act', 'p10-moment', 'dùng quy tắc moment để tìm lực hoặc khoảng cách', 'using the principle of moments to find a force or a distance', 'p10mo-c2 p10mo-p4 p10mo-p5 p10mo-p6 p10mo-a2 p10mo-a3'),
     S('p10-wk-why', 'p10-work', 'công bằng phần lực dọc đường đi nhân quãng đường', 'work is the force along the path times the distance', 'p10wk-c1 p10wk-p1 p10wk-p2 p10wk-p3 p10wk-a1'),
-    S('p10-wk-act', 'p10-work', 'tính công của lực xiên, lực cản và tổng công', 'finding the work of slanted and resisting forces and the total', 'p10wk-c2 p10wk-p4 p10wk-p5 p10wk-p6 p10wk-a2 p10wk-a3')
+    S('p10-wk-act', 'p10-work', 'tính công của lực xiên, lực cản và tổng công', 'finding the work of slanted and resisting forces and the total', 'p10wk-c2 p10wk-p4 p10wk-p5 p10wk-p6 p10wk-a2 p10wk-a3'),
+    S('p10-pw-why', 'p10-power', 'công suất là công mỗi giây, bằng lực nhân vận tốc', 'power is work per second, or force times speed', 'p10pw-c1 p10pw-p1 p10pw-p2 p10pw-p3 p10pw-a1'),
+    S('p10-pw-act', 'p10-power', 'tính công suất và hiệu suất của máy', 'finding the power and the efficiency of machines', 'p10pw-c2 p10pw-p4 p10pw-p5 p10pw-p6 p10pw-a2 p10pw-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
