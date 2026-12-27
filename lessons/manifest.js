@@ -1722,6 +1722,10 @@ KL.defineManifest({
     { id: 'b10-signals', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Truyền tin: tế bào nghe lệnh', en: 'Signals: how cells take orders' },
       ref: { vi: 'Sinh học 10 · Chương 3 Bài 12', en: 'Biology 10 · Chapter 3 Lesson 12' },
-      prerequisites: ['b10-membrane', 'b10-enzyme'], related: ['b8-hormones'] }
+      prerequisites: ['b10-membrane', 'b10-enzyme'], related: ['b8-hormones'] },
+    { id: 'b10-cell-tech', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Công nghệ tế bào: mẩu nhỏ thành cây', en: 'Cell technology: scrap to plant' },
+      ref: { vi: 'Sinh học 10 · Chương 5 Bài 19', en: 'Biology 10 · Chapter 5 Lesson 19' },
+      prerequisites: ['b10-cell-cycle', 'b10-signals'], related: ['b7-reproduction'] }
   ]
 });
