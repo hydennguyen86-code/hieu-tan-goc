@@ -2358,6 +2358,18 @@ KL.defineManifest({
     { id: 'b10-lipids', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Trong bướu lạc đà có gì?', en: 'What is in a camel’s hump?' },
       ref: { vi: 'Sinh học 10 · Các phân tử sinh học: lipid', en: 'Biology 10 · Biological molecules: lipids' },
-      prerequisites: ['b10-biomolecules'], related: ['c12-ester', 'b11-digestion'] }
+      prerequisites: ['b10-biomolecules'], related: ['c12-ester', 'b11-digestion'] },
+    { id: 'p10-lab', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: '“Tách” một cái, máy tắt ngóm', en: 'Snap, and the screen went dark' },
+      ref: { vi: 'Vật lí 10 · Các quy tắc an toàn trong phòng thực hành', en: 'Physics 10 · Safety rules in the lab' },
+      prerequisites: ['p10-uncertainty'], related: ['p9-ohm', 'p11-emf'] },
+    { id: 'b10-chemosynthesis', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con giun không miệng, không ruột', en: 'The worm with no mouth and no gut' },
+      ref: { vi: 'Sinh học 10 · Hoá tổng hợp và quang khử ở vi khuẩn', en: 'Biology 10 · Chemosynthesis and anoxygenic photosynthesis' },
+      prerequisites: ['b10-photosynthesis'], related: ['b10-microbes', 'b12-community'] },
+    { id: 'c10-catalyst', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cục gốm dưới gầm xe', en: 'The ceramic under the car' },
+      ref: { vi: 'Hoá học 10 · Tốc độ phản ứng: chất xúc tác', en: 'Chemistry 10 · Reaction rate: catalysts' },
+      prerequisites: ['c10-rate'], related: ['c11-nox', 'b10-enzyme'] }
   ]
 });
