@@ -1493,7 +1493,9 @@
     S('p10-fs-why', 'p10-force-sum', 'cộng lực theo hình bình hành và điều kiện đứng yên', 'adding forces by a parallelogram and the condition for rest', 'p10fs-c1 p10fs-p1 p10fs-p2 p10fs-p3 p10fs-a1'),
     S('p10-fs-act', 'p10-force-sum', 'tính hợp lực, lực căng dây và phần trọng lực trên dốc', 'finding resultants, tensions and the part of a weight along a slope', 'p10fs-c2 p10fs-p4 p10fs-p5 p10fs-p6 p10fs-a2 p10fs-a3'),
     S('p10-nl-why', 'p10-newton-laws', 'quán tính và vì sao chuyển động đều không cần hợp lực', 'inertia and why steady motion needs no resultant', 'p10nl-c1 p10nl-p1 p10nl-p2 p10nl-p3 p10nl-a1'),
-    S('p10-nl-act', 'p10-newton-laws', 'tính hợp lực, gia tốc và quãng đường từ a = F : m', 'finding resultants, accelerations and distances from a = F : m', 'p10nl-c2 p10nl-p4 p10nl-p5 p10nl-p6 p10nl-a2 p10nl-a3')
+    S('p10-nl-act', 'p10-newton-laws', 'tính hợp lực, gia tốc và quãng đường từ a = F : m', 'finding resultants, accelerations and distances from a = F : m', 'p10nl-c2 p10nl-p4 p10nl-p5 p10nl-p6 p10nl-a2 p10nl-a3'),
+    S('p10-ar-why', 'p10-action-reaction', 'lực luôn có cặp, đặt lên hai vật khác nhau', 'forces come in pairs on two different objects', 'p10ar-c1 p10ar-p1 p10ar-p2 p10ar-p3 p10ar-a1'),
+    S('p10-ar-act', 'p10-action-reaction', 'dùng cặp lực để tính lực và gia tốc của từng vật', 'using a force pair to find each object’s force and acceleration', 'p10ar-c2 p10ar-p4 p10ar-p5 p10ar-p6 p10ar-a2 p10ar-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };

@@ -1590,6 +1590,10 @@ KL.defineManifest({
     { id: 'p10-newton-laws', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Định luật 1 và 2 Newton', en: 'Newton’s first and second laws' },
       ref: { vi: 'Vật lí 10 · Chương III Bài 14–15', en: 'Physics 10 · Chapter III Lessons 14–15' },
-      prerequisites: ['p10-force-sum'], related: ['p10-acceleration', 'p10-free-fall'] }
+      prerequisites: ['p10-force-sum'], related: ['p10-acceleration', 'p10-free-fall'] },
+    { id: 'p10-action-reaction', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Định luật 3 Newton', en: 'Newton’s third law' },
+      ref: { vi: 'Vật lí 10 · Chương III Bài 16', en: 'Physics 10 · Chapter III Lesson 16' },
+      prerequisites: ['p10-newton-laws', 'p10-force-sum'], related: [] }
   ]
 });
