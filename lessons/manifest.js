@@ -1962,6 +1962,10 @@ KL.defineManifest({
     { id: 'p12-induction', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Viên nam châm trôi chậm trong ống đồng', en: 'A magnet drifts down a copper pipe' },
       ref: { vi: 'Vật lí 12 · Chương III Bài 16', en: 'Physics 12 · Chapter III Lesson 16' },
-      prerequisites: ['p12-magnetic-field'], related: ['p12-magnetic-force', 'p9-induction-ac'] }
+      prerequisites: ['p12-magnetic-field'], related: ['p12-magnetic-force', 'p9-induction-ac'] },
+    { id: 'p12-ac', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Ổ điện 220 V có lúc vọt lên 311 V', en: 'A 220 V socket sometimes hits 311 V' },
+      ref: { vi: 'Vật lí 12 · Chương III Bài 17', en: 'Physics 12 · Chapter III Lesson 17' },
+      prerequisites: ['p12-induction'], related: ['p9-induction-ac'] }
   ]
 });
