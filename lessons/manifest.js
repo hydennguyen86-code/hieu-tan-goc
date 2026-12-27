@@ -2538,6 +2538,18 @@ KL.defineManifest({
     { id: 'c12-photochromic', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Cặp kính biết trời nắng', en: 'Glasses that know it is sunny' },
       ref: { vi: 'Hoá học 12 · Kim loại chuyển tiếp: kính đổi màu (mở rộng)', en: 'Chemistry 12 · Transition metals: photochromic lenses (extension)' },
-      prerequisites: ['c12-transition', 'c12-complex'], related: ['c10-redox', 'p12-em-waves'] }
+      prerequisites: ['c12-transition', 'c12-complex'], related: ['c10-redox', 'p12-em-waves'] },
+    { id: 'b12-epigenetics', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Ong chúa và ong thợ', en: 'The queen and the worker' },
+      ref: { vi: 'Sinh học 12 · Điều hoà gene: di truyền biểu sinh (mở rộng)', en: 'Biology 12 · Gene regulation: epigenetics (extension)' },
+      prerequisites: ['b12-gene', 'b12-regulation'], related: ['b12-environment', 'b10-cancer'] },
+    { id: 'b12-fingerprint', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hai em bé một đêm mưa', en: 'Two babies on a rainy night' },
+      ref: { vi: 'Sinh học 12 · Di truyền người: giám định DNA (mở rộng)', en: 'Biology 12 · Human genetics: DNA profiling (extension)' },
+      prerequisites: ['b12-genetech', 'b12-cytoplasmic'], related: ['b12-human-genetics', 'b10-virus-uses'] },
+    { id: 'p12-mri', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cái ống kêu ầm ầm', en: 'The tube that bangs' },
+      ref: { vi: 'Vật lí 12 · Chuyên đề Vật lí trong chẩn đoán y học: cộng hưởng từ', en: 'Physics 12 · Topic: physics in medical diagnosis: magnetic resonance' },
+      prerequisites: ['p12-magnetic-field', 'p12-imaging'], related: ['p11-resonance', 'p12-em-waves'] }
   ]
 });

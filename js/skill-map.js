@@ -1872,7 +1872,9 @@
     S('p12-bn-why', 'p12-heatpump', 'biết chỗ nào hút nhiệt, chỗ nào nhả nhiệt', 'knowing which part takes in or gives out heat', 'p12bn-c1 p12bn-p1 p12bn-p2 p12bn-p3 p12bn-a1'),
     S('p12-bn-act', 'p12-heatpump', 'đoán cả phòng mát đi hay nóng lên', 'predicting whether the room cools or warms', 'p12bn-c2 p12bn-p4 p12bn-p5 p12bn-p6 p12bn-a2 p12bn-a3'),
     S('p12-fd-why', 'p12-freezedry', 'nhận ra chất đổi thể kiểu nào', 'telling which change of state is happening', 'p12fd-c1 p12fd-p1 p12fd-p2 p12fd-p3 p12fd-a1'),
-    S('p12-fd-act', 'p12-freezedry', 'đoán thể của nước theo nhiệt độ, áp suất', 'predicting the state of water from temperature and pressure', 'p12fd-c2 p12fd-p4 p12fd-p5 p12fd-p6 p12fd-a2 p12fd-a3')
+    S('p12-fd-act', 'p12-freezedry', 'đoán thể của nước theo nhiệt độ, áp suất', 'predicting the state of water from temperature and pressure', 'p12fd-c2 p12fd-p4 p12fd-p5 p12fd-p6 p12fd-a2 p12fd-a3'),
+    S('p12-mr-why', 'p12-mri', 'biết thứ gì được mang vào phòng máy', 'knowing what may enter the scanner room', 'p12mr-c1 p12mr-p1 p12mr-p2 p12mr-p3 p12mr-a1'),
+    S('p12-mr-act', 'p12-mri', 'chỉnh sóng khớp với nhịp proton', 'matching radio to the protons’ beat', 'p12mr-c2 p12mr-p4 p12mr-p5 p12mr-p6 p12mr-a2 p12mr-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -1992,7 +1994,11 @@
     S('b12-bc-why', 'b12-biocontrol', 'phân biệt các cách thiên địch trị loài hại', 'telling how natural enemies beat pests apart', 'b12bc-c1 b12bc-p1 b12bc-p2 b12bc-p3 b12bc-a1'),
     S('b12-bc-act', 'b12-biocontrol', 'quyết định khi nào cần ra tay', 'deciding when to act', 'b12bc-c2 b12bc-p4 b12bc-p5 b12bc-p6 b12bc-a2 b12bc-a3'),
     S('b12-ne-why', 'b12-human-ecology', 'đoán một thay đổi làm phố nóng hay mát', 'predicting whether a change heats or cools a street', 'b12ne-c1 b12ne-p1 b12ne-p2 b12ne-p3 b12ne-a1'),
-    S('b12-ne-act', 'b12-human-ecology', 'so sánh dấu chân của các cách đi lại', 'comparing the footprint of ways to travel', 'b12ne-c2 b12ne-p4 b12ne-p5 b12ne-p6 b12ne-a2 b12ne-a3')
+    S('b12-ne-act', 'b12-human-ecology', 'so sánh dấu chân của các cách đi lại', 'comparing the footprint of ways to travel', 'b12ne-c2 b12ne-p4 b12ne-p5 b12ne-p6 b12ne-a2 b12ne-a3'),
+    S('b12-eg-why', 'b12-epigenetics', 'phân biệt đổi chữ và đổi dấu trên DNA', 'telling changed letters from changed tags', 'b12eg-c1 b12eg-p1 b12eg-p2 b12eg-p3 b12eg-a1'),
+    S('b12-eg-act', 'b12-epigenetics', 'biết gene đang được đọc hay im lặng', 'knowing whether a gene is read or silent', 'b12eg-c2 b12eg-p4 b12eg-p5 b12eg-p6 b12eg-a2 b12eg-a3'),
+    S('b12-fp-why', 'b12-fingerprint', 'so số lần lặp để tìm cha', 'comparing repeats to find a father', 'b12fp-c1 b12fp-p1 b12fp-p2 b12fp-p3 b12fp-a1'),
+    S('b12-fp-act', 'b12-fingerprint', 'chọn đúng loại DNA cho câu hỏi', 'choosing the right DNA for the question', 'b12fp-c2 b12fp-p4 b12fp-p5 b12fp-p6 b12fp-a2 b12fp-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
