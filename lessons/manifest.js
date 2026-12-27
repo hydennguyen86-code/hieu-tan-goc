@@ -1694,6 +1694,10 @@ KL.defineManifest({
     { id: 'b10-enzyme', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Enzyme: người thợ có khe riêng', en: 'Enzymes: workers with a slot' },
       ref: { vi: 'Sinh học 10 · Chương 4 Bài 13', en: 'Biology 10 · Chapter 4 Lesson 13' },
-      prerequisites: ['b10-biomolecules', 'c10-rate'], related: ['b8-digestion'] }
+      prerequisites: ['b10-biomolecules', 'c10-rate'], related: ['b8-digestion'] },
+    { id: 'b10-respiration', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hô hấp tế bào: tháo đường lấy ATP', en: 'Respiration: sugar into ATP' },
+      ref: { vi: 'Sinh học 10 · Chương 4 Bài 14', en: 'Biology 10 · Chapter 4 Lesson 14' },
+      prerequisites: ['b10-enzyme', 'b10-membrane'], related: ['b7-respiration'] }
   ]
 });
