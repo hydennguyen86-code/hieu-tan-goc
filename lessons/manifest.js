@@ -2130,6 +2130,10 @@ KL.defineManifest({
     { id: 'b12-evidence', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Mẩu xương nhỏ trong bụng cá voi', en: 'The small bones in a whale' },
       ref: { vi: 'Sinh học 12 · Bài 19', en: 'Biology 12 · Lesson 19' },
-      prerequisites: ['b12-dna', 'b12-mutation'], related: ['b9-evolution'] }
+      prerequisites: ['b12-dna', 'b12-mutation'], related: ['b9-evolution'] },
+    { id: 'b12-darwin', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đuôi công vướng víu', en: 'The peacock’s awkward tail' },
+      ref: { vi: 'Sinh học 12 · Bài 20', en: 'Biology 12 · Lesson 20' },
+      prerequisites: ['b12-evidence', 'b12-population'], related: ['b9-evolution'] }
   ]
 });
