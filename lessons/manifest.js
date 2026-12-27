@@ -1662,6 +1662,10 @@ KL.defineManifest({
     { id: 'c10-intermolecular', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Liên kết hydrogen và lực van der Waals', en: 'Hydrogen bonds and van der Waals forces' },
       ref: { vi: 'Hoá học 10 · Chương 3 Bài 13', en: 'Chemistry 10 · Chapter 3 Lesson 13' },
-      prerequisites: ['c10-bonding'], related: ['c10-trends', 'b9-dna-gene'] }
+      prerequisites: ['c10-bonding'], related: ['c10-trends', 'b9-dna-gene'] },
+    { id: 'c10-redox', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Phản ứng oxi hoá – khử', en: 'Redox reactions' },
+      ref: { vi: 'Hoá học 10 · Chương 4 Bài 15', en: 'Chemistry 10 · Chapter 4 Lesson 15' },
+      prerequisites: ['c10-bonding'], related: ['c10-trends', 'c9-fuels'] }
   ]
 });
