@@ -1778,6 +1778,10 @@ KL.defineManifest({
     { id: 'p11-emf', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Vì sao pin 1,5 V không đưa ra đủ 1,5 V?', en: 'Why does a 1.5 V cell give less than 1.5 V?' },
       ref: { vi: 'Vật lí 11 · Chương IV Bài 24, 26', en: 'Physics 11 · Chapter IV Lessons 24, 26' },
-      prerequisites: ['p11-resistance'], related: ['p11-potential'] }
+      prerequisites: ['p11-resistance'], related: ['p11-potential'] },
+    { id: 'p11-electric-power', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Vì sao đường dây đi xa dùng 500 kV?', en: 'Why do long power lines use 500 kV?' },
+      ref: { vi: 'Vật lí 11 · Chương IV Bài 25', en: 'Physics 11 · Chapter IV Lesson 25' },
+      prerequisites: ['p11-emf'], related: ['p9-electric-power', 'p11-resistance'] }
   ]
 });
