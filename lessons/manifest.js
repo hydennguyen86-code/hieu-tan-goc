@@ -1770,6 +1770,10 @@ KL.defineManifest({
     { id: 'p11-current', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Cường độ dòng điện', en: 'Electric current' },
       ref: { vi: 'Vật lí 11 · Chương IV Bài 22', en: 'Physics 11 · Chapter IV Lesson 22' },
-      prerequisites: ['p11-potential'], related: ['p9-ohm'] }
+      prerequisites: ['p11-potential'], related: ['p9-ohm'] },
+    { id: 'p11-resistance', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Điện trở đổi theo những gì?', en: 'What changes resistance?' },
+      ref: { vi: 'Vật lí 11 · Chương IV Bài 23', en: 'Physics 11 · Chapter IV Lesson 23' },
+      prerequisites: ['p11-current'], related: ['p9-ohm'] }
   ]
 });
