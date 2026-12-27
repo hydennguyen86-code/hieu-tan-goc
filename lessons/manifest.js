@@ -2370,6 +2370,18 @@ KL.defineManifest({
     { id: 'c10-catalyst', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Cục gốm dưới gầm xe', en: 'The ceramic under the car' },
       ref: { vi: 'Hoá học 10 · Tốc độ phản ứng: chất xúc tác', en: 'Chemistry 10 · Reaction rate: catalysts' },
-      prerequisites: ['c10-rate'], related: ['c11-nox', 'b10-enzyme'] }
+      prerequisites: ['c10-rate'], related: ['c11-nox', 'b10-enzyme'] },
+    { id: 'b10-methods', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Viên thuốc không có thuốc', en: 'The pill with nothing in it' },
+      ref: { vi: 'Sinh học 10 · Phương pháp nghiên cứu môn Sinh học', en: 'Biology 10 · Methods of biology' },
+      prerequisites: ['b10-levels'], related: ['b11-epidemic', 'p10-uncertainty'] },
+    { id: 'p10-neptune', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bức thư chỉ lên trời', en: 'The letter that pointed at the sky' },
+      ref: { vi: 'Vật lí 10 · Đối tượng và phương pháp nghiên cứu của vật lí', en: 'Physics 10 · What physics studies, and how' },
+      prerequisites: ['p10-uncertainty'], related: ['p10-planets', 'p10-free-fall'] },
+    { id: 'c10-argon', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Nửa phần trăm không chịu khớp', en: 'Half a percent that would not fit' },
+      ref: { vi: 'Hoá học 10 · Bảng tuần hoàn, mở rộng: nhóm khí hiếm', en: 'Chemistry 10 · Periodic table, further: the noble gases' },
+      prerequisites: ['c10-periodic-table'], related: ['c10-orbitals', 'c10-bonding', 'p10-uncertainty'] }
   ]
 });
