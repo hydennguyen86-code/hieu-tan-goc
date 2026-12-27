@@ -1814,6 +1814,10 @@ KL.defineManifest({
     { id: 'c11-isomers', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Đồng phân: cùng nguyên tử, khác cách nối', en: 'Isomers: same atoms, joined differently' },
       ref: { vi: 'Hoá học 11 · Chương 3 Bài 13', en: 'Chemistry 11 · Chapter 3 Lesson 13' },
-      prerequisites: ['c11-formula'], related: ['c9-organic-alkanes', 'c10-intermolecular'] }
+      prerequisites: ['c11-formula'], related: ['c9-organic-alkanes', 'c10-intermolecular'] },
+    { id: 'c11-functional-groups', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Nhóm chức: phần quyết định của phân tử', en: 'Functional groups: the part that decides' },
+      ref: { vi: 'Hoá học 11 · Chương 3 Bài 10', en: 'Chemistry 11 · Chapter 3 Lesson 10' },
+      prerequisites: ['c11-ph'], related: ['c9-organic-alkanes', 'c10-intermolecular'] }
   ]
 });
