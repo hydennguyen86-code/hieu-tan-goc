@@ -1501,7 +1501,9 @@
     S('m10-ce-why', 'm10-circle-equation', 'vì sao phương trình đường tròn chính là công thức khoảng cách tới tâm', 'why a circle equation is the distance formula from the centre', 'm10ce-c1 m10ce-p1 m10ce-p2 m10ce-p3 m10ce-a1'),
     S('m10-ce-act', 'm10-circle-equation', 'viết phương trình đường tròn, tiếp tuyến và xét điểm trong ngoài', 'writing circle and tangent equations and testing inside or outside', 'm10ce-c2 m10ce-p4 m10ce-p5 m10ce-p6 m10ce-a2 m10ce-a3'),
     S('m10-cn-why', 'm10-conics', 'vì sao elip, hypebol, parabol được định nghĩa bằng khoảng cách tới tiêu điểm', 'why ellipses, hyperbolas and parabolas are defined by distances to foci', 'm10cn-c1 m10cn-p1 m10cn-p2 m10cn-p3 m10cn-a1'),
-    S('m10-cn-act', 'm10-conics', 'đọc phương trình chính tắc, tìm tiêu điểm và dùng vào tình huống thật', 'reading standard equations, finding foci and using them', 'm10cn-c2 m10cn-p4 m10cn-p5 m10cn-p6 m10cn-a2 m10cn-a3')
+    S('m10-cn-act', 'm10-conics', 'đọc phương trình chính tắc, tìm tiêu điểm và dùng vào tình huống thật', 'reading standard equations, finding foci and using them', 'm10cn-c2 m10cn-p4 m10cn-p5 m10cn-p6 m10cn-a2 m10cn-a3'),
+    S('m10-cr-why', 'm10-counting-rules', 'khi nào cộng, khi nào nhân số cách', 'when to add and when to multiply choices', 'm10cr-c1 m10cr-p1 m10cr-p2 m10cr-p3 m10cr-a1'),
+    S('m10-cr-act', 'm10-counting-rules', 'đếm bằng quy tắc cộng, quy tắc nhân và sơ đồ cây', 'counting with the sum rule, product rule and tree diagrams', 'm10cr-c2 m10cr-p4 m10cr-p5 m10cr-p6 m10cr-a2 m10cr-a3')
   ];
   var ly10 = [
     S('p10-dv-why', 'p10-displacement-velocity', 'phân biệt quãng đường với độ dịch chuyển, tốc độ với vận tốc', 'telling distance from displacement and speed from velocity', 'p10dv-c1 p10dv-p1 p10dv-p2 p10dv-p3 p10dv-a1'),

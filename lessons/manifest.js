@@ -1810,6 +1810,10 @@ KL.defineManifest({
     { id: 'm10-conics', grade: 10, subject: 'math', owner: 'Codex',
       title: { vi: 'Ba đường conic', en: 'The three conics' },
       ref: { vi: 'Toán 10 tập hai · Chương VII Bài 22', en: 'Math 10 Volume 2 · Chapter VII Lesson 22' },
-      prerequisites: ['m10-circle-equation'], related: [] }
+      prerequisites: ['m10-circle-equation'], related: [] },
+    { id: 'm10-counting-rules', grade: 10, subject: 'math', owner: 'Codex',
+      title: { vi: 'Quy tắc đếm', en: 'Counting rules' },
+      ref: { vi: 'Toán 10 tập hai · Chương VIII Bài 23', en: 'Math 10 Volume 2 · Chapter VIII Lesson 23' },
+      prerequisites: ['m10-sets'], related: [] }
   ]
 });
