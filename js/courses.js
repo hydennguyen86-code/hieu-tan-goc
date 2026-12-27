@@ -220,7 +220,9 @@
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 10', en: 'Grade 10 maths' },
       chapters: [
         { title: { vi: 'Chương I · Mệnh đề và tập hợp', en: 'Chapter I · Propositions and sets' }, ids: ['m10-propositions', 'm10-sets'] },
-        { title: { vi: 'Chương II · Bất phương trình và hệ bất phương trình bậc nhất hai ẩn', en: 'Chapter II · Linear inequalities in two unknowns' }, ids: ['m10-linear-inequality', 'm10-inequality-system'] }
+        { title: { vi: 'Chương II · Bất phương trình và hệ bất phương trình bậc nhất hai ẩn', en: 'Chapter II · Linear inequalities in two unknowns' }, ids: ['m10-linear-inequality', 'm10-inequality-system'] },
+        { title: { vi: 'Chương III · Hệ thức lượng trong tam giác', en: 'Chapter III · Relations in a triangle' }, ids: ['m10-trig-values', 'm10-triangle-relations'] },
+        { title: { vi: 'Chương IV · Vectơ', en: 'Chapter IV · Vectors' }, ids: ['m10-vectors', 'm10-vector-sum', 'm10-vector-scalar', 'm10-vector-coordinates', 'm10-dot-product'] }
       ] },
     { id: 'vatly10', grade: 10, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 10', en: 'Grade 10 physics' },
