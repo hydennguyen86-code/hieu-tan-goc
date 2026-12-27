@@ -2290,6 +2290,10 @@ KL.defineManifest({
     { id: 'p11-doppler', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Còi xe đổi giọng', en: 'The siren that changes its voice' },
       ref: { vi: 'Vật lí 11 · Sóng, phần mở rộng: hiệu ứng Doppler', en: 'Physics 11 · Waves, going further: the Doppler effect' },
-      prerequisites: ['p11-waves', 'p11-interference'], related: ['p11-standing'] }
+      prerequisites: ['p11-waves', 'p11-interference'], related: ['p11-standing'] },
+    { id: 'c11-biofuel', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Xe buýt uống dầu chiên khoai', en: 'The bus that drinks frying oil' },
+      ref: { vi: 'Chuyên đề Hoá học 11 · Nguồn nhiên liệu thay thế dầu mỏ', en: 'Chemistry 11 special topic · Alternatives to crude oil' },
+      prerequisites: ['c11-equilibrium', 'c11-alcohol'], related: ['c11-alkane', 'c11-carboxylic'] }
   ]
 });

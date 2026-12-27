@@ -1674,7 +1674,9 @@
     S('c11-eo-why', 'c11-essential-oil', 'chọn cách lấy tinh dầu từ từng phần của cây', 'choosing how to get oil from each part of a plant', 'c11eo-c1 c11eo-p1 c11eo-p2 c11eo-p3 c11eo-a1'),
     S('c11-eo-act', 'c11-essential-oil', 'đoán lớp dầu nằm trên, nằm dưới hay tan ra', 'predicting whether oil floats, sinks or mixes', 'c11eo-c2 c11eo-p4 c11eo-p5 c11eo-p6 c11eo-a2 c11eo-a3'),
     S('c11-sa-why', 'c11-salts', 'đoán muối làm nước chua, kiềm hay trung tính', 'predicting whether a salt makes water acidic, alkaline or neutral', 'c11sa-c1 c11sa-p1 c11sa-p2 c11sa-p3 c11sa-a1'),
-    S('c11-sa-act', 'c11-salts', 'nhận ra chất nào cho, chất nào nhận H⁺', 'telling which substance gives H⁺ and which takes it', 'c11sa-c2 c11sa-p4 c11sa-p5 c11sa-p6 c11sa-a2 c11sa-a3')
+    S('c11-sa-act', 'c11-salts', 'nhận ra chất nào cho, chất nào nhận H⁺', 'telling which substance gives H⁺ and which takes it', 'c11sa-c2 c11sa-p4 c11sa-p5 c11sa-p6 c11sa-a2 c11sa-a3'),
+    S('c11-fu-why', 'c11-biofuel', 'lần ra carbon trong nhiên liệu từ đâu tới', 'tracing where the carbon in a fuel came from', 'c11fu-c1 c11fu-p1 c11fu-p2 c11fu-p3 c11fu-a1'),
+    S('c11-fu-act', 'c11-biofuel', 'nhận ra cách dùng ổn, tắc máy hay nguy hiểm', 'spotting fine, clogging and dangerous uses', 'c11fu-c2 c11fu-p4 c11fu-p5 c11fu-p6 c11fu-a2 c11fu-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
