@@ -1850,6 +1850,10 @@ KL.defineManifest({
     { id: 'm11-sequences', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Dãy số', en: 'Sequences' },
       ref: { vi: 'Toán 11 tập một · Chương II Bài 5', en: 'Math 11 Volume 1 · Chapter II Lesson 5' },
-      prerequisites: [], related: ['m10-functions'] }
+      prerequisites: [], related: ['m10-functions'] },
+    { id: 'm11-arithmetic', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Cấp số cộng', en: 'Arithmetic progressions' },
+      ref: { vi: 'Toán 11 tập một · Chương II Bài 6', en: 'Math 11 Volume 1 · Chapter II Lesson 6' },
+      prerequisites: ['m11-sequences'], related: [] }
   ]
 });
