@@ -2294,6 +2294,10 @@ KL.defineManifest({
     { id: 'c11-biofuel', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Xe buýt uống dầu chiên khoai', en: 'The bus that drinks frying oil' },
       ref: { vi: 'Chuyên đề Hoá học 11 · Nguồn nhiên liệu thay thế dầu mỏ', en: 'Chemistry 11 special topic · Alternatives to crude oil' },
-      prerequisites: ['c11-equilibrium', 'c11-alcohol'], related: ['c11-alkane', 'c11-carboxylic'] }
+      prerequisites: ['c11-equilibrium', 'c11-alcohol'], related: ['c11-alkane', 'c11-carboxylic'] },
+    { id: 'p12-bands', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Ba mươi năm đi tìm đèn xanh', en: 'Thirty years in search of blue' },
+      ref: { vi: 'Chuyên đề Vật lí 12 · Vùng năng lượng của tinh thể chất rắn', en: 'Physics 12 special topic · Energy bands in solids' },
+      prerequisites: ['p12-quantum', 'p12-rectifier'], related: ['p12-em-waves'] }
   ]
 });

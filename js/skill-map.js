@@ -1764,7 +1764,9 @@
     S('p12-qu-why', 'p12-quantum', 'giải thích hiệu ứng quang điện bằng photon', 'explaining the photoelectric effect with photons', 'p12qu-c1 p12qu-p1 p12qu-p2 p12qu-p3 p12qu-a1'),
     S('p12-qu-act', 'p12-quantum', 'tính năng lượng photon và động năng electron', 'finding photon energy and electron kinetic energy', 'p12qu-c2 p12qu-p4 p12qu-p5 p12qu-p6 p12qu-a2 p12qu-a3'),
     S('p12-rc-why', 'p12-rectifier', 'đoán đèn sáng, chớp hay tắt khi có diode', 'predicting if a lamp glows, flickers or stays off with diodes', 'p12rc-c1 p12rc-p1 p12rc-p2 p12rc-p3 p12rc-a1'),
-    S('p12-rc-act', 'p12-rectifier', 'nhận ra dạng điện sau diode và tụ', 'telling what shape of current leaves diodes and a capacitor', 'p12rc-c2 p12rc-p4 p12rc-p5 p12rc-p6 p12rc-a2 p12rc-a3')
+    S('p12-rc-act', 'p12-rectifier', 'nhận ra dạng điện sau diode và tụ', 'telling what shape of current leaves diodes and a capacitor', 'p12rc-c2 p12rc-p4 p12rc-p5 p12rc-p6 p12rc-a2 p12rc-a3'),
+    S('p12-bd-why', 'p12-bands', 'nhận ra chất dẫn điện, bán dẫn, cách điện từ bề rộng khe', 'telling conductors, semiconductors and insulators by the gap', 'p12bd-c1 p12bd-p1 p12bd-p2 p12bd-p3 p12bd-a1'),
+    S('p12-bd-act', 'p12-bands', 'đoán màu đèn LED từ bề rộng khe', 'predicting an LED’s colour from its gap', 'p12bd-c2 p12bd-p4 p12bd-p5 p12bd-p6 p12bd-a2 p12bd-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
