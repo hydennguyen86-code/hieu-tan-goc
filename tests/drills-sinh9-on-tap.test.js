@@ -34,10 +34,10 @@ const cells = (id, cols) => {
 };
 const only = (list, msg) => { assert.equal(list.length, 1, msg); return list[0]; };
 
-test('khung: 4 bộ, mỗi bộ 8–15 câu, phủ mọi kĩ năng b9-*, mỗi kĩ năng 2 câu, xem lại đúng bài', () => {
+test('khung: 5 bộ, mỗi bộ 8–15 câu, phủ mọi kĩ năng b9-*, mỗi kĩ năng 2 câu, xem lại đúng bài', () => {
   const skills = plain(KL.skillMap.sinhhoc9).filter((s) => /^b9-/.test(s.id));
   assert.deepEqual(SETS.flatMap((s) => s.levels.map((l) => l.key)).sort(), skills.map((s) => s.id).sort());
-  assert.equal(SETS.length, 4);
+  assert.equal(SETS.length, 5);
   assert.equal(new Set(SETS.map((s) => s.id)).size, SETS.length);
   SETS.forEach((s) => {
     assert.match(s.id, /^sinh9-ot-[a-z0-9-]+$/);
@@ -148,7 +148,9 @@ test('câu có đáp số: tính lại đáp án và từng phương án sai', (
   const pots = tags('b9-gi-terms-de2', 'data-plant=').map((t) => t['data-plant']);
   assert.equal(pots.length, 6);
   assert.equal(right('b9-gi-terms-de2'), new Set(pots).size + ' kiểu gene, ' + new Set(pots.map((g) => /M/.test(g))).size + ' kiểu hình');
-  assert.deepEqual(QS.filter((q) => q.kind === 'compute').map((q) => q.id).sort(), ['b9-cd-division-de2', 'b9-dg-copy-de2', 'b9-dh-assort-de2', 'b9-dh-cross-de2', 'b9-gi-terms-de2', 'b9-mn-cross-de2', 'b9-sl-sex-de2']);
+  assert.deepEqual(QS.filter((q) => q.kind === 'compute').map((q) => q.id).sort(), ['b9-cd-division-de2', 'b9-dg-copy-de2', 'b9-dh-assort-de2', 'b9-dh-cross-de2', 'b9-gi-terms-de2', 'b9-lh-order-de2', 'b9-mn-cross-de2', 'b9-sl-sex-de2']);
+  const page = 4500 / 450, era = (a, b) => Math.round((a - b) / page);
+  numeric('b9-lh-order-de2', era(230, 66), [era(230, 0), era(66, 0), era(230, -66)]);
 });
 
 test('điều dùng trong câu có trong bài gốc', () => {
@@ -190,7 +192,7 @@ test('chữ trong ô bảng và ô sơ đồ nằm giữa ô, thẳng hàng, ở
       assert.equal(new Set(inside.map((t) => t.x)).size, inside.length, q.id + ' ' + mode + ': hai dòng chồng trong một ô');
     }));
   });
-  assert.equal(tables, 10);
+  assert.equal(tables, 12);
 });
 
 test('bảng: đọc lại từ hình rồi suy ra đáp án', () => {
@@ -299,4 +301,24 @@ test('hình và mô tả không ghi đáp án', () => {
   none('b9-hg-human-de2', ['aa', '1/4']);
   none('b9-ev-history-de1', ['tiền sinh học', 'sơ khai', 'prebiotic', 'protocell']);
   none('b9-ev-history-de2', ['1,7', '1.7']);
+});
+
+test('chuyển gene và lịch sử sự sống: đọc lại hình rồi suy ra đáp án', () => {
+  const end = (k) => tags('b9-gt-how-de1', 'data-end="' + k + '"').map((t) => t['data-base']), l = end('left'), r = end('right');
+  assert.equal(l.length, 4); assert.equal(r.length, 4);
+  assert.equal(l.filter((c, i) => PAIR[c] === r[i]).length, 0, 'không cặp nào khớp'); assert.match(right('b9-gt-how-de1'), /^Không, .*không bắt cặp/);
+  const plate = cells('b9-gt-how-de2', 3);
+  assert.deepEqual(plate, [['1', 'không có', 'mọc kín'], ['2', 'có', 'mọc kín']]);
+  const seed = Object.fromEntries(cells('b9-gt-judge-de2', 3).map((x) => [x[0], { hat: val(x[1]), phun: +x[2], tien: val(x[1]) + +x[2] * 0.6 }]));
+  near(seed['Thường'].tien, 5, '', 1e-9); near(seed['Mới'].tien, 5.6, '', 1e-9);
+  assert.equal(seed['Thường'].phun - seed['Mới'].phun, 4); assert.match(right('b9-gt-judge-de2'), /tốn tiền hơn, nhưng bớt được bốn lần/);
+  const layers = (id) => tags(id, 'data-layer=').sort((a, b) => a.y - b.y).map((t) => [t['data-layer'], +t['data-age']]);
+  const below = layers('b9-lh-evidence-de1'), i = below.findIndex((x) => x[0] === 'shell');
+  assert.equal(i, below.length - 1); assert.ok(below[1][1] < below[3][1]);
+  assert.match(right('b9-lh-evidence-de1'), new RegExp('^Cổ hơn ' + below[i - 1][1] + ' triệu năm'));
+  const flip = layers('b9-lh-evidence-de2'); assert.deepEqual(flip.map((x) => x[0]), ['ash', 'shell', 'ash']); assert.ok(flip[0][1] > flip[2][1]);
+  assert.match(right('b9-lh-evidence-de2'), new RegExp('lật ngược.*từ ' + flip[2][1] + ' đến ' + flip[0][1] + ' triệu năm'));
+  const has = (lesson, x) => assert.ok(lessonText(lesson).includes(x), lesson + ': ' + x);
+  has('b9-gene-tech', 'enzyme nối gắn liền mạch'); has('b9-gene-tech', 'ruột cắt nhỏ DNA'); has('b9-life-history', 'Đá bị uốn hay lật thì phải xem xét lại');
+  has('b9-life-history', '575'); has('b9-life-history', '470'); has('b9-life-history', '0,066');
 });

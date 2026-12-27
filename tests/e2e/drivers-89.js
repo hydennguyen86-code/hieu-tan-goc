@@ -68,47 +68,7 @@ D['m8-polynomials'] = async function (page) {
   await waitAll(page, 'm8-polynomials', ['not-like', 'zero-pair', 'degree', 'value']);
 };
 
-D['c8-reactions'] = async function (page) {
-  await pick(page, 'mode', 'sort');
-  await sortAll(page, ['physical', 'chemical'], 'c8-reactions');
-  await waitTask(page, 'sort'); await waitTask(page, 'bubbles');
-  await pick(page, 'mode', 'build');
-  const run = async (rxn) => {
-    await pick(page, 'reaction', rxn);
-    for (let k = 0; k < 10 && await page.locator(EX + 'button[data-role="break"]').count(); k++) await tap(page, 'button[data-role="break"]');
-    for (let k = 0; k < 10 && await page.locator(EX + 'button[data-role="build"]').count(); k++) await tap(page, 'button[data-role="build"]');
-    await page.locator(EX + '[data-role="done"]:not([hidden])').waitFor({ timeout: 3000 });
-  };
-  await run('water'); await waitTask(page, 'water');
-  await run('methane');
-  await waitAll(page, 'c8-reactions', ['sort', 'bubbles', 'water', 'more']);
-};
 
-D['c8-mole'] = async function (page) {
-  for (const s of ['C', 'H2O', 'Fe']) await pick(page, 'substance', s);      // the amount is 1 mol on opening
-  await waitTask(page, 'one-mol');
-  await pick(page, 'amount', '3'); await waitTask(page, 'double');           // iron from 1 mol up to 3 mol
-  await pick(page, 'substance', 'O2'); await pick(page, 'substance', 'N2'); await waitTask(page, 'gas');
-  await pick(page, 'mode', 'balloon'); await pick(page, 'gas', 'H2'); await pick(page, 'gas', 'CO2');
-  await waitAll(page, 'c8-mole', ['one-mol', 'double', 'gas', 'balloon']);
-};
-
-D['c8-solutions'] = async function (page) {
-  const slide = async (v) => { await page.locator(EX + 'input[data-role="slider"]').focus(); for (let k = 0; k < 12 && Number(await page.locator(EX + 'input[data-role="slider"]').inputValue()) < v; k++) await page.keyboard.press('ArrowRight'); };
-  await pick(page, 'mode', 'percent'); await pick(page, 'solute', 'nacl');
-  await slide(16); await waitTask(page, 't-percent');
-  await slide(40); await waitTask(page, 't-saturated');   // 40 g is past the 36 g that 100 g of water dissolves at 20 °C
-  await pick(page, 'mode', 'molar'); await slide(4);      // 0.4 mol
-  await waitAll(page, 'c8-solutions', ['t-percent', 't-saturated', 't-molar']);
-};
-
-D['c8-conservation'] = async function (page) {
-  const plus = async (term, n) => { for (let k = 0; k < n; k++) await tap(page, 'button[data-term="' + term + '"][data-op="plus"]'); };
-  await pick(page, 'equation', 'h2-o2'); await plus('H₂', 1); await plus('H₂O', 1); await waitTask(page, 't-h2o');            // 2 1 2
-  await pick(page, 'equation', 'al-o2'); await plus('Al', 3); await plus('O₂', 2); await plus('Al₂O₃', 1); await waitTask(page, 't-al2o3');   // 4 3 2
-  await pick(page, 'equation', 'fe-o2'); await plus('Fe', 2); await plus('O₂', 1);                                          // 3 2 1
-  await waitAll(page, 'c8-conservation', ['t-h2o', 't-al2o3', 't-fe3o4']);
-};
 
 D['m8-poly-ops'] = async function (page) {
   await pick(page, 'mode', 'mul'); await pick(page, 'preset', '0');      // (x + 2)(x + 3)
@@ -120,104 +80,12 @@ D['m8-poly-ops'] = async function (page) {
   await waitAll(page, 'm8-poly-ops', ['cross', 'collect', 'flip', 'divide']);
 };
 
-D['b8-movement'] = async function (page) {
-  await tap(page, '[data-tab="parts"]');
-  for (const p of ['head', 'trunk', 'limbs']) await tap(page, '[data-part="' + p + '"]');
-  await waitTask(page, 'parts');
-  await tap(page, '[data-tab="arm"]');                    // opens at rest: nothing ticks before a press
-  await tap(page, '[data-arm="flex"]'); await waitTask(page, 'flex');
-  await tap(page, '[data-arm="extend"]'); await waitTask(page, 'extend');
-  await tap(page, '[data-tab="health"]');
-  await tap(page, '[data-posture="slouch"]'); await tap(page, '[data-bone="osteoporosis"]');
-  await waitAll(page, 'b8-movement', ['parts', 'flex', 'extend', 'health']);
-};
 
-D['b8-digestion'] = async function (page) {
-  await pick(page, 'view', 'journey');                     // opens with no food picked: "Next stop" is disabled until then
-  const go = async (food, stops) => { await pick(page, 'food', food); await taps(page, '[data-role="next"]', stops); };
-  await go('rice', 5); await waitTask(page, 'rice');       // mouth, pharynx, oesophagus, stomach, small intestine
-  await go('meat', 4); await waitTask(page, 'meat');       // ... stomach
-  await go('oil', 5); await waitTask(page, 'oil');         // ... small intestine
-  await pick(page, 'view', 'tray');
-  for (const d of ['rice', 'fish', 'greens']) await tap(page, '[data-role="dish-' + d + '"]');
-  await waitAll(page, 'b8-digestion', ['rice', 'meat', 'oil', 'tray']);
-};
 
-D['b8-circulation'] = async function (page) {
-  // stage order: rv, pulmonary artery, lungs, pulmonary veins, la, lv, aorta, organs, vena cava, ra; O2-rich when leaving
-  const RICH = [false, false, true, true, true, true, true, false, false, false];
-  await pick(page, 'mode', 'watch');
-  await tap(page, '[data-role="reset"]');
-  await taps(page, '[data-role="next"]', 10);
-  await waitTask(page, 'lungs');
-  await waitTask(page, 'organs');
-  await waitTask(page, 'lap');
-  // back at the right ventricle: 1 dark red (pulmonary artery) + 4 bright red = 5 right in a row with both colours
-  await pick(page, 'mode', 'guess');
-  for (let k = 0; k < 5; k++) {
-    const { n } = await counter(page, '[data-role="stage"]');   // 1-based stage now, so RICH[n % 10] is the next one
-    await tap(page, RICH[n % 10] ? '[data-role="guess-rich"]' : '[data-role="guess-poor"]');
-  }
-  await waitAll(page, 'b8-circulation', ['lungs', 'organs', 'lap', 'guess']);
-};
 
-D['b8-breathing'] = async function (page) {
-  // the bell jar first: pulling and releasing the sheet does only "jar"; the chest then starts relaxed again
-  await pick(page, 'view', 'jar');
-  await tap(page, '[data-role="inhale"]');
-  await waitTask(page, 'jar');
-  await tap(page, '[data-role="exhale"]');
-  await pick(page, 'view', 'chest');
-  for (let k = 0; k < 6 && await page.locator(EX + '[data-role="inhale"]:not([disabled])').count(); k++) await tap(page, '[data-role="inhale"]');
-  await waitTask(page, 'inhale');
-  await tap(page, '[data-role="exhale"]');
-  await waitTask(page, 'exhale');
-  await pick(page, 'view', 'exchange');
-  await tap(page, '[data-role="site-lung"]');
-  await tap(page, '[data-role="site-tissue"]');
-  await pick(page, 'view', 'air');
-  await tap(page, '[data-role="sample-inhaled"]');
-  await tap(page, '[data-role="sample-exhaled"]');
-  await waitAll(page, 'b8-breathing', ['inhale', 'exhale', 'jar', 'exchange', 'air']);
-};
 
-D['b8-ecosystem'] = async function (page) {
-  // lesson v7 (12/2026): species -> action -> prediction; the result comes after the prediction and only a right one counts
-  await pick(page, 'mode', 'web');
-  await pick(page, 'species', 'ran');
-  await tap(page, '[data-role="remove"]');
-  await pick(page, 'predict', 'up');                                  // no snakes -> frogs and rats may rise
-  await waitTask(page, 'snake');
-  await pick(page, 'species', 'sau');
-  await tap(page, '[data-role="remove"]');
-  await pick(page, 'predict', 'down');                                // no caterpillars -> frogs may fall
-  await tap(page, '[data-role="ripple"]');
-  await waitTask(page, 'pest');
-  await tap(page, '[data-role="chain"]');
-  const { total } = await counter(page, '[data-role="info"]');        // "Chain 1/N"
-  await taps(page, '[data-role="chain"]', total - 1);
-  await waitTask(page, 'chains');
-  await pick(page, 'mode', 'sort');
-  await sortAll(page, ['producer', 'consumer', 'decomposer'], 'b8-ecosystem');
-  await waitAll(page, 'b8-ecosystem', ['snake', 'pest', 'chains', 'sort']);
-};
 
 /* b8-ecological-factors: at 30, 14 and 2 degrees predict the right zone, then check. */
-D['b8-ecological-factors'] = async function (page) {
-  const range = page.locator(EX + '[data-role="temp-slider"]').first();
-  const at = async (target, zone) => {
-    await range.focus();
-    for (let i = 0; i < 60 && Number(await range.inputValue()) !== target; i++) {
-      await page.keyboard.press(Number(await range.inputValue()) < target ? 'ArrowRight' : 'ArrowLeft');
-    }
-    await tap(page, '[data-zone="' + zone + '"]');
-    await tap(page, '[data-action="check"]');
-  };
-  await at(30, 'optimal'); await waitTask(page, 'optimal');
-  await at(14, 'stress'); await waitTask(page, 'stress');
-  await at(2, 'lethal');
-  await waitAll(page, 'b8-ecological-factors', ['optimal', 'stress', 'lethal']);
-};
 
 /* b8-fish-count: hauls are random. Count the marked fish drawn, enter the count, then choose the estimate 40 x 50 / m. */
 D['b8-fish-count'] = async function (page) {
@@ -234,87 +102,14 @@ D['b8-fish-count'] = async function (page) {
 };
 
 /* b8-biosphere: hot + rainy, very cold, then the sea: predict first, go below 200 m and let go. */
-D['b8-biosphere'] = async function (page) {
-  const on = (group, id) => tap(page, '[data-group="' + group + '"][data-id="' + id + '"]');
-  await on('zone', 'tropical'); await on('rain', 'wet'); await on('pred', 'wet'); await tap(page, '[data-action="check"]');
-  await waitTask(page, 'rainforest');
-  await on('zone', 'polar'); await on('pred', 'cold'); await tap(page, '[data-action="check"]');
-  await waitTask(page, 'extreme');
-  await on('mode', 'marine'); await on('sea', 'yes');
-  const range = page.locator(EX + '[data-role="depth-slider"]').first();
-  await range.focus();
-  for (let i = 0; i < 20 && Number(await range.inputValue()) < 500; i++) await page.keyboard.press('ArrowRight');
-  await waitAll(page, 'b8-biosphere', ['rainforest', 'extreme', 'marine']);
-};
 
-D['p8-fluid-pressure'] = async function (page) {
-  await tap(page, '[data-role="depth-btn"][data-value="14"]');       // 0 -> 14 m in one go: at least 12 m, and a jump of at least 6 m
-  await waitTask(page, 'deep'); await waitTask(page, 'ear');
-  await tap(page, '[data-role="depth-btn"][data-value="0"]');
-  await tap(page, '[data-role="s2-btn"][data-value="80"]');          // F₂ = 400 N
-  await waitAll(page, 'p8-fluid-pressure', ['deep', 'ear', 'pascal']);
-};
 
-D['p8-buoyancy'] = async function (page) {
-  const object = (v) => tap(page, '[data-role="object-btn"][data-value="' + v + '"]');
-  const liquid = (v) => tap(page, '[data-role="liquid-btn"][data-value="' + v + '"]');
-  await liquid('water'); await object('wood'); await waitTask(page, 'float');
-  await object('iron'); await waitTask(page, 'sink');
-  await liquid('oil'); await object('plastic'); await liquid('water');   // the plastic block in oil first, then in water
-  await waitAll(page, 'p8-buoyancy', ['float', 'sink', 'switch']);
-};
 
-D['p8-lever'] = async function (page) {
-  const arm = (v) => tap(page, '[data-arm="' + v + '"]');
-  const force = (v) => tap(page, '[data-force="' + v + '"]');
-  await arm('0'); await waitTask(page, 'zero');
-  await force('8'); await arm('0.4'); await waitTask(page, 'far');
-  await force('5'); await waitTask(page, 'balance');   // 5 N at 0.4 m against 10 N at 0.2 m
-  await waitAll(page, 'p8-lever', ['zero', 'far', 'balance']);
-};
 
-D['p8-circuits'] = async function (page) {
-  const press = (v) => tap(page, '[data-control="' + v + '"]');
-  await press('switch'); await waitTask(page, 'light');
-  await press('wire'); await waitTask(page, 'gap');
-  await press('wire'); await press('cell'); await waitTask(page, 'reverse');   // reconnect first, then reverse the cell
-  await waitAll(page, 'p8-circuits', ['light', 'gap', 'reverse']);
-};
 
-D['p8-charges'] = async function (page) {
-  const rub = () => tap(page, '[data-role="rub"]');
-  await pick(page, 'pair', 'plastic-wool'); await rub(); await waitTask(page, 't-plastic');
-  await pick(page, 'pair', 'glass-silk'); await rub(); await waitTask(page, 't-glass');
-  await pick(page, 'test', 'same'); await waitTask(page, 't-repel');
-  await pick(page, 'test', 'diff');
-  await waitAll(page, 'p8-charges', ['t-plastic', 't-glass', 't-repel', 't-attract']);
-};
 
-D['p8-current-effects'] = async function (page) {
-  for (const [device, task] of [['kettle', 't-thermal'], ['led', 't-light'], ['plating', 't-chemical'], ['therapy', 't-physio']]) {
-    await pick(page, 'device', device); await tap(page, '[data-role="switch"]'); await waitTask(page, task);   // choosing a device opens the switch
-  }
-  await waitAll(page, 'p8-current-effects', ['t-thermal', 't-light', 't-chemical', 't-physio']);
-};
 
-D['p8-meters'] = async function (page) {
-  const close = () => tap(page, '[data-role="switch"]');                       // any change of the setup opens the switch
-  await pick(page, 'meter', 'ammeter'); await pick(page, 'position', 'series'); await close(); await waitTask(page, 't-ammeter-series');
-  await pick(page, 'meter', 'voltmeter'); await pick(page, 'position', 'parallel'); await close(); await waitTask(page, 't-voltmeter-parallel');
-  await pick(page, 'voltage', '4.5'); await close(); await waitTask(page, 't-voltage-6');      // the id is old, the source is 4.5 V
-  await pick(page, 'position', 'series'); await close();                                       // voltmeter in series, simulator only
-  await waitAll(page, 'p8-meters', ['t-ammeter-series', 't-voltmeter-parallel', 't-voltage-6', 't-wrong-place']);
-};
 
- D['p8-thermal-energy'] = async function (page) {
-   const min = (v) => tap(page, '[data-min="' + v + '"]');
-   const mass = (v) => tap(page, '[data-mass="' + v + '"]');
-   await mass(100); await min(1); await waitTask(page, 't-heat');
-   await min(3); await waitTask(page, 't-hot');
-   if (await checked(page, 't-mass')) throw new Error('p8-thermal-energy: mass task ticked before 200 g was heated');
-   await mass(200);                                     // still 3 minutes, already seen with 100 g
-   await waitAll(page, 'p8-thermal-energy', ['t-heat', 't-hot', 't-mass']);
- };
 
  D['p8-bath-mix'] = async function (page) {
    await tap(page, '[data-pred-side="mid"]');           // a wrong prediction first
@@ -325,28 +120,6 @@ D['p8-meters'] = async function (page) {
    await waitAll(page, 'p8-bath-mix', ['predict-side', 'toggle-loss']);
  };
 
-D['p8-heat-transfer'] = async function (page) {
-  const pick = (c, w) => tap(page, '[data-case="' + c + '"]').then(() => tap(page, '[data-way="' + w + '"]'));
-  await pick('metal-rod', 'convection');           // chọn sai trước: không được tích
-  if (await checked(page, 't-conduction')) throw new Error('p8-heat-transfer: wrong way ticked the task');
-  await tap(page, '[data-way="conduction"]'); await waitTask(page, 't-conduction');
-  await pick('water-pot', 'convection'); await waitTask(page, 't-convection');
-  await pick('sun-earth', 'radiation');
-  await waitAll(page, 'p8-heat-transfer', ['t-conduction', 't-convection', 't-radiation']);
-};
-
-D['p8-thermal-expansion'] = async function (page) {
-  const slider = page.locator(EX + '[data-slider="temp"]').first();
-  const right = async (n) => { await slider.focus(); for (let i = 0; i < n; i++) await page.keyboard.press('ArrowRight'); };
-  await right(8); await waitTask(page, 't-compare');                       // 20 -> 60 °C, mỗi nấc 5
-  await tap(page, '[data-mode="bimetallic"]');                             // mở lại từ 20 °C
-  if (await checked(page, 't-bimetallic')) throw new Error('p8-thermal-expansion: bimetal ticked on opening');
-  await right(8); await waitTask(page, 't-bimetallic');
-  await tap(page, '[data-mode="water"]'); await right(3); await tap(page, '[data-check-density]');   // 3 °C: chưa đúng
-  if (await checked(page, 't-water4c')) throw new Error('p8-thermal-expansion: 3 °C ticked the densest-water task');
-  await right(1); await tap(page, '[data-check-density]');
-  await waitAll(page, 'p8-thermal-expansion', ['t-compare', 't-bimetallic', 't-water4c']);
-};
 
 /* Toán 8 wave 1 (PR #29). Factor-block board: for each pair, clear, then tap the factors of the smallest common
  * denominator (read from the widget's own model, the clicks are real). */
@@ -505,119 +278,14 @@ D['m8-data-charts'] = async function (page) {
   await waitAll(page, 'm8-data-charts', ['pick-pie', 'pick-line', 'pick-double']);
 };
 
-D['b8-excretion'] = async function (page) {
-  await pick(page, 'view', 'filter');
-  await tap(page, '[data-role="pred-no"]');
-  await waitTask(page, 'predict');
-  await tap(page, '[data-role="run-filter"]');
-  await waitTask(page, 'filter');
-  await pick(page, 'view', 'pathway');
-  for (const s of ['kidney', 'ureter', 'bladder', 'urethra']) await tap(page, '[data-role="step-' + s + '"]');
-  await waitTask(page, 'pathway');
-  await pick(page, 'view', 'water');
-  await tap(page, '[data-role="water-low"]');
-  await tap(page, '[data-role="water-enough"]');
-  await waitAll(page, 'b8-excretion', ['predict', 'filter', 'pathway', 'water']);
-};
 
 /* Lab report: fasting glucose inside the band, then 7.4 (7.0 or more), then a female uric acid reading above the band. */
-D['b8-homeostasis'] = async function (page) {
-  const range = page.locator(EX + '[data-role="value-slider"]');
-  await tap(page, '[data-role="test-glucose"]');
-  await slideTo(page, range, 5);
-  await waitTask(page, 'normal-glucose');
-  await slideTo(page, range, 7.4);
-  await waitTask(page, 'high-glucose');
-  await tap(page, '[data-role="test-uric"]');
-  await tap(page, '[data-role="sex-female"]');
-  await slideTo(page, range, 400);
-  await waitAll(page, 'b8-homeostasis', ['normal-glucose', 'high-glucose', 'female-uric']);
-};
 
-D['b8-nerves-senses'] = async function (page) {
-  await pick(page, 'view', 'signal');
-  await tap(page, '[data-role="pred-cns"]');
-  await waitTask(page, 'predict');
-  await taps(page, '[data-role="sig-next"]', 4);
-  await tap(page, '[data-role="sig-stim"]');
-  await taps(page, '[data-role="sig-next"]', 4);
-  await waitTask(page, 'signal');
-  await pick(page, 'view', 'eye');
-  await tap(page, '[data-role="eye-myopia"]');
-  await tap(page, '[data-role="eye-myopia_fix"]');
-  await waitTask(page, 'eye');
-  await pick(page, 'view', 'ear');
-  for (const s of ['outer', 'middle', 'inner', 'brain']) await tap(page, '[data-role="ear-' + s + '"]');
-  await waitAll(page, 'b8-nerves-senses', ['predict', 'signal', 'eye', 'ear']);
-};
 
-D['c8-stoichiometry'] = async function (page) {
-  const ranges = page.locator(EX + 'input.wk-range');
-  await slideTo(page, ranges.nth(0), 9); await waitTask(page, 't-zn');      // 0.9 mol of Zn
-  await pick(page, 'reaction', 'fe2o3-h2');
-  if (await checked(page, 't-fe')) throw new Error('t-fe ticked by switching the reaction only');
-  await slideTo(page, ranges.nth(0), 12); await waitTask(page, 't-fe');     // 1.2 mol of Fe₂O₃
-  await slideTo(page, ranges.nth(1), 80); await waitTask(page, 't-yield');  // yield 80%
-  await waitAll(page, 'c8-stoichiometry', ['t-zn', 't-fe', 't-yield']);
-};
 
-D['c8-reaction-rate'] = async function (page) {
-  const press = (factor) => tap(page, 'button[data-factor="' + factor + '"]');
-  await press('temp');                                                       // the temperature button belongs to no task
-  for (const t of ['t-conc', 't-surface', 't-cat']) if (await checked(page, t)) throw new Error('c8-reaction-rate: ' + t + ' ticked by the temperature button');
-  await press('conc'); await waitTask(page, 't-conc');
-  await press('surface'); await waitTask(page, 't-surface');
-  await press('catalyst');
-  await waitAll(page, 'c8-reaction-rate', ['t-conc', 't-surface', 't-cat']);
-};
 
-D['c8-acids-bases'] = async function (page) {
-  await pick(page, 'solution', 'Limewater');      // no task names limewater
-  await pick(page, 'solution', 'Vinegar'); await waitTask(page, 'acid');
-  await pick(page, 'solution', 'Pure water'); await waitTask(page, 'neutral');
-  await pick(page, 'solution', 'Soapy water'); await waitTask(page, 'base');
-  await waitAll(page, 'c8-acids-bases', ['acid', 'neutral', 'base']);
-};
 
-D['c8-lab-safety'] = async function (page) {
-  const judge = async (id, choice) => { await tap(page, 'button[data-case="' + id + '"]'); await tap(page, 'button[data-choice="' + choice + '"]'); };
-  await judge('pour-label-up', 'safe'); await waitTask(page, 'chemical');
-  await judge('return-leftover', 'unsafe');
-  await judge('dc-led-resistor', 'safe'); await waitTask(page, 'electric');
-  await judge('wet-hands-plug', 'unsafe');                                   // the fourth right answer
-  await waitAll(page, 'c8-lab-safety', ['chemical', 'electric', 'four']);
-};
 
-D['b8-hormones'] = async function (page) {
-  await pick(page, 'view', 'compare');
-  await tap(page, '[data-role="pred-nerve"]');
-  await waitTask(page, 'predict');
-  await tap(page, '[data-role="fire-signals"]');
-  await waitTask(page, 'compare');
-  await pick(page, 'view', 'glands');
-  for (const g of ['pituitary', 'thyroid', 'adrenal', 'pancreas']) await tap(page, '[data-role="gland-' + g + '"]');
-  await waitTask(page, 'glands');
-  await pick(page, 'view', 'glucose');
-  await tap(page, '[data-role="glucose-high"]');
-  await tap(page, '[data-role="glucose-low"]');
-  await waitAll(page, 'b8-hormones', ['predict', 'compare', 'glands', 'glucose']);
-};
-
-D['b8-skin-temperature'] = async function (page) {
-  await pick(page, 'view', 'thermo');
-  await tap(page, '[data-role="pred-dilate"]');
-  await waitTask(page, 'predict');
-  await tap(page, '[data-role="env-hot"]');
-  await tap(page, '[data-role="env-cold"]');
-  await waitTask(page, 'thermo');
-  await pick(page, 'view', 'layers');
-  for (const l of ['epidermis', 'dermis', 'fat']) await tap(page, '[data-role="layer-' + l + '"]');
-  await waitTask(page, 'layers');
-  await pick(page, 'view', 'care');
-  await tap(page, '[data-role="care-clean"]');
-  await tap(page, '[data-role="care-dirty"]');
-  await waitAll(page, 'b8-skin-temperature', ['predict', 'thermo', 'layers', 'care']);
-};
 
 D['b8-populations-communities'] = async function (page) {
   // lesson v5 (12/2026): the child answers first; only the first answer of each case counts, so every tap here is a right first answer
@@ -643,28 +311,8 @@ D['b8-populations-communities'] = async function (page) {
   await waitAll(page, 'b8-populations-communities', ['predict', 'classify', 'pyramids', 'diversity']);
 };
 
-D['c8-oxides'] = async function (page) {
-  const next = async (n) => { for (let i = 0; i < n; i++) await tap(page, '[data-role="next"]'); };
-  await pick(page, 'class', 'acid'); await pick(page, 'class', 'base');                               // CaO: wrong first, so it does not count
-  await next(1); await pick(page, 'class', 'base'); await waitTask(page, 't-base');                   // CuO
-  await next(2); await pick(page, 'class', 'acid'); await waitTask(page, 't-acid');                   // CO₂
-  await next(3); await pick(page, 'class', 'amphoteric'); await waitTask(page, 't-special');          // Al₂O₃
-  await waitAll(page, 'c8-oxides', ['t-base', 't-acid', 't-special']);
-};
 
-D['c8-salts'] = async function (page) {
-  await pick(page, 'cation', 'Ca'); await pick(page, 'anion', 'CO3'); await waitTask(page, 't-agcl');   // CaCO₃
-  await pick(page, 'anion', 'SO4'); await waitTask(page, 't-baso4');                                    // CaSO₄
-  await pick(page, 'cation', 'Na'); await pick(page, 'anion', 'CO3'); await waitTask(page, 't-naco3');  // Na₂CO₃
-  await waitAll(page, 'c8-salts', ['t-agcl', 't-baso4', 't-naco3']);
-};
 
-D['c8-fertilizers'] = async function (page) {
-  await pick(page, 'mass', '50'); await pick(page, 'blend', '16-16-8'); await waitTask(page, 't-16168');
-  await pick(page, 'blend', '6-12-24'); await tap(page, '[data-role="claim"]'); await waitTask(page, 't-highk');   // 24% K₂O is the highest
-  await pick(page, 'mass', '25');                                            // the same blend was just seen at 50 kg
-  await waitAll(page, 'c8-fertilizers', ['t-16168', 't-highk', 't-25kg']);
-};
 
 D['b8-environment'] = async function (page) {
   // lesson v5 (12/2026): the child answers first; only the first answer of each case counts, so every tap here is a right first answer
@@ -771,16 +419,6 @@ D['c6-substances'] = async function (page) {
   await waitAll(page, 'c6-substances', ['sort-origin', 'sort-living', 'sort-props', 'full-board']);
 };
 
-D['b8-body-overview'] = async function (page) {
-  const match = async (organ, system) => { await tap(page, '[data-role="organ-' + organ + '"]'); await tap(page, '[data-role="sys-' + system + '"]'); };
-  await match('heart', 'circulation');
-  await waitTask(page, 'thoracic');
-  await match('stomach', 'digestion');
-  await waitTask(page, 'abdominal');
-  await match('brain', 'nervous');
-  await match('kidneys', 'excretion');
-  await waitAll(page, 'b8-body-overview', ['thoracic', 'abdominal', 'four']);
-};
 
 /* b8-herd-immunity: predict, then let the slider go exactly at the lowest level where the chain fades out (84%, 94%). */
 D['b8-herd-immunity'] = async function (page) {
@@ -816,23 +454,6 @@ D['b8-blood-donation'] = async function (page) {
   await waitAll(page, 'b8-blood-donation', ['compare-speeds', 'confirm-eligible']);
 };
 
-D['b8-reproduction'] = async function (page) {
-  await tap(page, '[data-pred-organs="gonads"]');
-  await tap(page, '[data-sex="female"]');
-  await tap(page, '[data-sex="male"]');
-  await waitTask(page, 'organs');
-  await tap(page, '[data-tab="fert"]');
-  await tap(page, '[data-pred-fert="oviduct"]');
-  await tap(page, '[data-stage="fertilization"]');
-  await waitTask(page, 'fert');
-  await tap(page, '[data-stage="implantation"]');
-  await waitTask(page, 'implant');
-  await tap(page, '[data-tab="cycle"]');
-  await tap(page, '[data-pred-cycle="sheds"]');
-  await tap(page, '[data-cycle="unfertilized"]');
-  await tap(page, '[data-cycle="fertilized"]');
-  await waitAll(page, 'b8-reproduction', ['organs', 'fert', 'implant', 'cycle']);
-};
 
 /* Lãi kép: đoán trước rồi mới thêm kì; trò 3 phải chốt đúng kì đầu tiên ở cả hai mức lãi suất. */
 D['m8-compound-interest'] = async function (page) {

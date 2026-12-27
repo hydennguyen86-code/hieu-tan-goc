@@ -1,4 +1,16 @@
 /* [GPT] KHTN 8 Bài 21–22. Sơ đồ do app vẽ. */
+/* v9 (26/12/2026). Nguồn đã mở đọc ngày 26/12/2026, chỉ lấy ý, viết lại:
+ * - NSTA, Batteries, Bulbs, and Wires, https://www.nsta.org/lesson-plan/batteries-bulbs-and-wires
+ *   (một pin, một bóng, một sợi dây là đủ: núm đáy chạm cực dương, dây nối cực âm với vỏ kim loại ở đuôi bóng; học sinh hay nghĩ phải có hai dây).
+ * - SERC Carleton, MnSTEP activity 20156, https://serc.carleton.edu/sp/mnstep/activities/20156.html
+ *   (trong bóng: một dây nối vỏ kim loại với dây tóc, một dây nối dây tóc với đáy bóng).
+ * - OpenStax, College Physics 2e, §20.1 Current, https://openstax.org/books/college-physics-2e/pages/20-1-current
+ *   (chiều quy ước là chiều hạt dương đi; có từ thời Franklin, thế kỉ 18, trước khi biết electron tải điện trong kim loại).
+ * - OpenStax, College Physics 2e, §21.2, https://openstax.org/books/college-physics-2e/pages/21-2-electromotive-force-terminal-voltage
+ *   (suất điện động các pin nối tiếp cộng đại số; hai pin giống nhau đấu ngược thì tổng bằng 0).
+ * - Adafruit, Arduino Lesson 15: DC Motor Reversing, https://learn.adafruit.com/adafruit-arduino-lesson-15-dc-motor-reversing
+ *   (đổi chỗ hai dây của động cơ nhỏ thì động cơ quay ngược lại).
+ * - SGK KHTN 8, Bài 21, 22: định nghĩa dòng điện, nguồn điện, kí hiệu, chiều quy ước. */
 (function (root) {
   'use strict';
   var KL = root.KL, S = KL.svg, M = KL.widgets['p8-circuits/circuit-lab'].model;
@@ -16,7 +28,6 @@
     return { id: id, type: 'mcq', kind: kind, prompt: q(vi, en), options: options,
       explain: explainVi ? q(explainVi, explainEn) : options.filter(function (o) { return o.correct; })[0].feedback };
   }
-  var open = M.schematic(false, true, false, false);
   var closed = M.schematic(true, true, false, true);
   var cut = M.schematic(true, false, false, false);
   var reverse = M.schematic(true, true, true, true);
@@ -30,14 +41,14 @@
 
   var map = S.card(
     S.t(200, 36, 'Mạch điện', 'Circuit', { size: 24, weight: 800 }) +
-    '<path d="M200 68 V80 H72 V102 M200 80 V102 M200 80 H328 V102" fill="none" stroke="#94a3b8" stroke-width="2"/>' +
-    '<rect x="12" y="102" width="120" height="104" rx="12" fill="#fff" stroke="#cbd5e1"/>' +
-    '<rect x="140" y="102" width="120" height="104" rx="12" fill="#fff" stroke="#cbd5e1"/>' +
-    '<rect x="268" y="102" width="120" height="104" rx="12" fill="#fff" stroke="#cbd5e1"/>' +
-    M.symbolCell(72, 134, false) + M.symbolSwitch(200, 134, true) + S.arrow(300, 132, 353, 132, '#0369a1', 4) +
-    S.t(72, 174, 'Nguồn', 'Source', { size: 23, weight: 700 }) +
+    '<path d="M200 68 V80 H67 V102 M200 80 V102 M200 80 H333 V102" fill="none" stroke="#94a3b8" stroke-width="2"/>' +
+    '<rect x="12" y="102" width="110" height="104" rx="12" fill="#fff" stroke="#cbd5e1"/>' +
+    '<rect x="130" y="102" width="140" height="104" rx="12" fill="#fff" stroke="#cbd5e1"/>' +
+    '<rect x="278" y="102" width="110" height="104" rx="12" fill="#fff" stroke="#cbd5e1"/>' +
+    M.symbolCell(67, 134, false) + M.symbolSwitch(200, 134, true) + S.arrow(306, 132, 359, 132, '#0369a1', 4) +
+    S.t(67, 174, 'Nguồn', 'Source', { size: 23, weight: 700 }) +
     S.t(200, 174, 'Mạch kín', 'Closed loop', { size: 23, weight: 700 }) +
-    S.t(328, 174, '+ → −', '+ → −', { size: 23, weight: 700 }));
+    S.t(333, 174, '+ → −', '+ → −', { size: 23, weight: 700 }));
 
   var closeTile = tile(closed, 'Đường nối kín qua pin, công tắc và đèn. Các mũi tên chạy theo vòng từ cực dương sang cực âm.',
     'A complete loop joins the cell, switch and lamp. Arrows follow the loop from positive to negative.',
@@ -51,6 +62,67 @@
   var symbolTile = tile(symbols, 'Ba kí hiệu lần lượt là pin, công tắc và bóng đèn.',
     'Three symbols, for a cell, a switch and a lamp.',
     'Sơ đồ dùng kí hiệu cho từng bộ phận.', 'Circuit diagrams use symbols for their parts.');
+
+  /* ---------- v9: hook and "why" pictures ---------- */
+  var INK = '#334155', RED = '#b91c1c', BLUE = '#0369a1';
+  function say(x, y, vi, en, fill) { return S.t(x, y, vi, en, { size: 23, weight: 800, fill: fill || INK }); }
+  /* a bare bulb seen from the side: glass, filament, metal side (screw), tip at the bottom */
+  function bareBulb(x, y, k) {
+    function p(dx, dy) { return (x + dx * k).toFixed(1) + ',' + (y + dy * k).toFixed(1); }
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + 40 * k + '" fill="#f8fafc" stroke="' + INK + '" stroke-width="3"/>' +
+      '<rect class="screw" x="' + (x - 18 * k) + '" y="' + (y + 36 * k) + '" width="' + 36 * k + '" height="' + 34 * k + '" rx="3" fill="#cbd5e1" stroke="' + INK + '" stroke-width="3"/>' +
+      '<path class="tip" d="M' + p(-9, 70) + 'L' + p(9, 70) + 'L' + p(5, 80) + 'L' + p(-5, 80) + 'Z" fill="#64748b" stroke="' + INK + '" stroke-width="2"/>' +
+      '<path class="inside" d="M' + p(18, 52) + 'L' + p(10, 36) + 'L' + p(14, -8) + 'L' + p(7, -18) + 'L' + p(0, -8) + 'L' + p(-7, -18) + 'L' + p(-14, -8) + 'L' + p(-10, 36) + 'L' + p(0, 70) + '" fill="none" stroke="' + '#c2410c' + '" stroke-width="3.5" stroke-linejoin="round"/>';
+  }
+  var figHook = S.card(
+    M.battery(40, 90, 110, 'right') + bareBulb(226, 74, 0.9) +
+    '<path class="loose" d="M50,190Q110,140 170,180Q230,220 280,176" fill="none" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>' +
+    '<path d="M50,190L40,198M280,176L290,167" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>' +
+    say(95, 40, 'Pin', 'Cell') + say(332, 76, 'Bóng đèn', 'Bulb') + say(330, 214, 'Dây nối', 'Wire'), 250);
+
+  var figBulb = S.card(
+    bareBulb(130, 78, 1.35) +
+    '<path d="M154,150H222M137,184H222" fill="none" stroke="#64748b" stroke-width="2.5"/>' +
+    say(298, 60, 'Dây tóc', 'Filament', '#c2410c') + '<path d="M142,56H240" fill="none" stroke="#64748b" stroke-width="2.5"/>' +
+    say(302, 130, 'Vỏ kim loại', 'Metal side') + say(302, 194, 'Núm đáy', 'Bottom tip'), 228);
+
+  /* charges all round the loop, all moving the same way; the kind of charge is not named here */
+  function charges() {
+    var out = '', y;
+    [[90, 1], [130, 1], [270, 1], [310, 1]].forEach(function (p) { out += dotTo(p[0], 90, 1, 0); });
+    [120, 160].forEach(function (v) { y = v; out += dotTo(350, y, 0, 1) + dotTo(50, 290 - y, 0, -1); });
+    [[320, -1], [280, -1], [124, -1], [84, -1]].forEach(function (p) { out += dotTo(p[0], 200, -1, 0); });
+    return out;
+  }
+  function dotTo(x, y, dx, dy) {
+    var hx = x + 15 * dx, hy = y + 15 * dy;
+    return '<circle class="charge" cx="' + x + '" cy="' + y + '" r="7" fill="' + BLUE + '"/>' +
+      '<path d="M' + (hx - 5 * dx - 6 * dy) + ',' + (hy - 5 * dy - 6 * dx) + 'L' + hx + ',' + hy + 'L' + (hx - 5 * dx + 6 * dy) + ',' + (hy - 5 * dy + 6 * dx) + '" fill="none" stroke="' + BLUE + '" stroke-width="3" stroke-linecap="round"/>';
+  }
+  function tube(d) { return '<path d="' + d + '" fill="none" stroke="#bae6fd" stroke-width="20" stroke-linejoin="round"/>'; }
+  var figPush = S.card(
+    tube('M160,90H50V200H150') + tube('M240,90H350V200H250') + charges() + M.bulb(200, 90, true) +
+    '<rect x="150" y="180" width="100" height="40" rx="5" fill="#fdba74" stroke="' + INK + '" stroke-width="3"/>' +
+    say(200, 138, 'Cùng một hướng', 'All one way', BLUE) + say(200, 244, 'Pin', 'Cell'), 276);
+  var figStop = M.bench({ cells: ['left'], left: 'wire', right: 'off' }, true);
+
+  function realSwitch(x, y) {
+    return '<rect x="' + (x - 42) + '" y="' + (y + 6) + '" width="84" height="14" rx="4" fill="#e7e5e4" stroke="#a8a29e" stroke-width="2"/><path d="M' + (x - 26) + ',' + y + 'L' + (x + 22) + ',' + (y - 28) + '" fill="none" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>' +
+      '<circle cx="' + (x - 26) + '" cy="' + y + '" r="6" fill="' + INK + '"/><circle cx="' + (x + 26) + '" cy="' + y + '" r="6" fill="' + INK + '"/>';
+  }
+  function down(x) { return S.arrow(x, 112, x, 142, '#64748b', 3); }
+  var figSymbols = S.card(
+    M.battery(28, 78, 84, 'left') + realSwitch(200, 80) + M.bulb(326, 90, false) + down(70) + down(200) + down(326) +
+    '<rect x="12" y="150" width="376" height="106" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>' +
+    M.symbolCell(70, 180, false) + M.symbolSwitch(200, 184, false) + M.symbolLamp(326, 180, false) +
+    say(70, 222, 'Pin', 'Cell') + say(200, 222, 'Công tắc', 'Switch') + say(326, 222, 'Đèn', 'Lamp'), 268);
+  var figWay = M.flow({ plus: 'right', left: null, right: 'lamp', closed: true }, true, say(200, 128, 'Theo quy ước', 'By agreement', BLUE));
+
+  function mover(x) { return '<circle class="electron" cx="' + x + '" cy="128" r="25" fill="#1d4ed8"/>' + S.t(x, 136, 'e⁻', 'e⁻', { size: 22, weight: 800, fill: '#fff' }) + S.arrow(x - 29, 128, x - 57, 128, '#1d4ed8', 4); }
+  var figOpposite = S.card(
+    say(200, 34, 'Dòng điện quy ước', 'Conventional current', '#c2410c') + S.arrow(120, 76, 280, 76, '#c2410c', 5) +
+    '<rect x="24" y="96" width="352" height="68" rx="12" fill="#e0f2fe" stroke="' + BLUE + '" stroke-width="2"/>' + mover(110) + mover(220) + mover(330) +
+    say(200, 194, 'Electron dịch chuyển', 'Electrons drift', '#1d4ed8'), 230);
 
   var ORANGE = '#c2410c', DARK = '#1e293b';
   function wireP(d) { return '<path d="' + d + '" fill="none" stroke="#334155" stroke-width="3" stroke-linecap="round"/>'; }
@@ -107,16 +179,16 @@
     S.t(192, 222, 'Hai pin mới', 'Two fresh cells', { size: 23, weight: 800 }), 256);
 
   /* electrons: a piece of metal wire, + end left, − end right, three electrons; no direction is drawn */
-  function electronDot(x) { return '<circle cx="' + x + '" cy="118" r="20" fill="#1d4ed8"/>' + mark(x, 126, 'e⁻', '#fff', 22); }
+  function electronDot(x) { return '<circle cx="' + x + '" cy="118" r="25" fill="#1d4ed8"/>' + mark(x, 126, 'e⁻', '#fff', 22); }
   var figElectronsQ = S.card(
     S.t(200, 34, 'Electron trong dây kim loại', 'Electrons in a metal wire', { size: 23, weight: 800, fill: '#0369a1' }) +
     '<rect x="24" y="84" width="352" height="68" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>' +
     sign(52, 127, true) + sign(348, 127, false) + electronDot(130) + electronDot(200) + electronDot(270), 176);
 
   KL.registerLesson({
-    id: 'p8-circuits', version: 8, minutes: 28,
-    summary: q('Vì sao đèn pin tắt khi chỉ hở một chỗ? Con thử đóng, ngắt và đổi cực pin trong mô phỏng.',
-      'Why does one break turn a torch off? Try closing, breaking and reversing a simple circuit.'),
+    id: 'p8-circuits', version: 9, minutes: 28,
+    summary: q('Vì sao đèn pin tắt khi chỉ hở một chỗ? Con đoán đèn nào sáng, rồi tìm xem dòng điện đi lối nào.',
+      'Why does one break turn a torch off? Guess which lamps light, then find which way the current goes.'),
     terms: [q('dòng điện', 'electric current'), q('nguồn điện', 'power source'), q('mạch kín', 'closed circuit'),
       q('công tắc', 'switch'), q('chiều dòng điện quy ước', 'conventional current direction')],
     videos: [
@@ -134,43 +206,51 @@
     ],
     steps: {
       hook: {
-        scenario: q('Con bấm đèn pin mà đèn không sáng. Pin còn tốt, nhưng một đầu lò xo chưa chạm pin.',
-          'You press the switch on a torch. The cell is good, but one spring does not touch it.'),
-        figure: figure(cut, 'Sơ đồ có một chỗ hở phía dưới cạnh pin.', 'The diagram has a gap beside the cell.'),
-        prompt: q('Nếu lò xo chạm lại vào pin, đèn sẽ thế nào?', 'What happens if the spring touches the cell again?'),
-        options: [{ text: q('Đèn có thể sáng.', 'It can light.') }, { text: q('Đèn vẫn tắt.', 'It stays off.') }],
+        scenario: q('Con có một viên pin, một bóng đèn pin loại sợi đốt và đúng một sợi dây. Không có đế đèn, không có công tắc.',
+          'You have one cell, one small filament bulb and just one piece of wire. There is no lamp holder and no switch.'),
+        figure: figure(figHook, 'Trên bàn có một viên pin, một bóng đèn chưa sáng và một sợi dây nối. Ba thứ để rời nhau.', 'A cell, an unlit bulb and one piece of wire lie apart on a table.'),
+        prompt: q('Chỉ với ba thứ ấy, con có làm đèn sáng được không?', 'With only these three things, can you make the bulb light?'),
+        options: [{ text: q('Được, nếu đặt khéo', 'Yes, if you place them well') }, { text: q('Không, phải có hai dây', 'No, you need two wires') }],
         answer: 0,
-        reveal: q('Khi lò xo chạm lại, mạch trở nên kín. Nếu pin và bóng còn tốt, dòng điện chạy qua đèn.', 'Contact completes the loop. With a working cell and bulb, current passes through the lamp.')
+        reveal: q('Được. Con đặt núm ở đáy bóng chạm vào một đầu pin, rồi lấy dây nối vỏ kim loại ở đuôi bóng với đầu kia. Bóng đèn làm luôn phần việc của sợi dây thứ hai. Đừng nối dây thẳng từ đầu pin này sang đầu pin kia.',
+          'Yes. Rest the tip of the bulb on one end of the cell, then use the wire to join the metal side of the bulb to the other end. The bulb itself does the job of the second wire. Never run the wire straight from one end of the cell to the other.')
       },
       explore: {
         widget: 'p8-circuits/circuit-lab',
-        intro: q('Con đóng công tắc, ngắt dây rồi nối lại. Sau đó đổi cực pin và so hướng mũi tên ở mạch ngoài.',
-          'Close the switch, disconnect the wire, then reconnect it. Reverse the cell and compare the external arrows.'),
+        intro: q('Có hai trò, mỗi trò 6 câu. Mỗi câu chỉ tính lần đoán đầu tiên. Đoán sai thì con đoán đúng một câu mới rồi quay lại. Đúng đủ 4 câu trong một trò thì nhiệm vụ của trò đó mới được tính.',
+          'There are two games with 6 questions each. Only your first guess counts. If you miss, get a new question right, then come back. The tasks of a game count once you have 4 right in that game.'),
         tasks: [
-          { id: 'light', auto: true, text: q('Đóng công tắc để đèn sáng.', 'Close the switch to light the lamp.') },
-          { id: 'gap', auto: true, text: q('Ngắt dây khi công tắc đang đóng.', 'Disconnect a wire while the switch is closed.') },
-          { id: 'reverse', auto: true, text: q('Để mạch kín (nối lại dây nếu đã ngắt), rồi đổi cực pin.', 'With the circuit closed (reconnect the wire if you broke it), reverse the cell.') }
+          { id: 'light', auto: true, text: q('Trò 1: đoán đúng 2 câu về đèn (Đèn 1, 2, 3).', 'Game 1: guess 2 lamp questions right (Lamp 1, 2, 3).') },
+          { id: 'gap', auto: true, text: q('Trò 1: đoán đúng 2 câu về dây (Dây 1, 2, 3).', 'Game 1: guess 2 wire questions right (Wire 1, 2, 3).') },
+          { id: 'reverse', auto: true, text: q('Trò 2: đoán đúng 4 câu về chiều dòng điện.', 'Game 2: guess 4 questions about the direction of current right.') }
         ]
       },
       why: { blocks: [
         { type: 'chain', items: [
-          symbolTile,
-          tile(open, 'Công tắc mở, hai tiếp điểm tách nhau.', 'The open switch has separated contacts.',
-            'Mở công tắc làm hở đường dẫn.', 'An open switch breaks the path.'),
-          closeTile
+          tile(figBulb, 'Bóng đèn nhìn từ ngoài vào: dây tóc ở giữa, một đầu nối với vỏ kim loại, đầu kia nối với núm đáy.', 'A see-through bulb: one end of the filament joins the metal side, the other end joins the bottom tip.',
+            'Bóng đèn có hai chỗ nối. Dòng điện vào ở chỗ này, qua dây tóc, rồi phải có lối ra ở chỗ kia.', 'A bulb has two contacts. Current enters at one, passes through the filament, and needs a way out at the other.'),
+          tile(figPush, 'Vòng dây có pin và đèn sáng. Các hạt mang điện ở khắp vòng dây đều đi cùng một hướng.', 'A loop with a cell and a lit lamp. Charged particles all round the loop move the same way.',
+            'Pin cấp năng lượng, đẩy các hạt mang điện trong mạch đi cùng một hướng. Dòng hạt có hướng ấy là **dòng điện**.', 'The cell gives energy and pushes the charged particles in the circuit one way. This directed flow is **electric current**.'),
+          tile(figStop, 'Mạch có pin và đèn, công tắc ở cạnh phải đang mở. Đèn tắt, có nhãn Chỗ hở cạnh công tắc.', 'A circuit with a cell and a lamp; the switch on the right is open. The lamp is off and the gap is marked.',
+            'Không khí gần như không dẫn điện. Hở một chỗ thì dòng điện cả vòng ngừng. Công tắc làm đúng việc đó.', 'Air hardly conducts. One gap stops the current all round the loop. That is just what a switch does.'),
+          tile(figSymbols, 'Hàng trên là viên pin, công tắc mở và bóng đèn thật. Hàng dưới là kí hiệu của từng thứ.', 'The top row shows a real cell, an open switch and a lamp. The bottom row shows the symbol for each.',
+            'Vẽ từng món đồ thật thì lâu. Thợ điện dùng **kí hiệu**, nên ai nhìn sơ đồ cũng lắp được mạch.', 'Drawing real objects is slow. Electricians use **symbols**, so anyone can build the circuit from the diagram.')
         ] },
-        { type: 'chain', items: [cutTile, directionTile] },
-        { type: 'text', text: q('Dòng điện là dòng chuyển dời có hướng của các hạt mang điện. Trong dây kim loại, các electron dịch chuyển ngược chiều dòng điện quy ước.',
-          'Electric current is the directed motion of charge. In a metal wire, electrons drift opposite to conventional current.') },
+        { type: 'check', question: check },
+        { type: 'chain', items: [
+          tile(figWay, 'Sơ đồ mạch kín, cực dương ở bên phải. Mũi tên đi từ cực dương, lên qua đèn, vòng sang trái rồi về cực âm.', 'A closed circuit with the positive pole on the right. Arrows go from + up through the lamp, round to the left and back to −.',
+            'Người ta quy ước dòng điện đi từ cực dương, qua các bộ phận, về cực âm. Ta lắp đèn LED theo chiều này.', 'By agreement, current goes from the positive pole, through the parts, to the negative pole. We fit LEDs to match it.'),
+          tile(figOpposite, 'Đoạn dây kim loại có ba electron, mũi tên của chúng chỉ sang trái. Mũi tên dòng điện quy ước phía trên chỉ sang phải.', 'A metal wire with three electrons whose arrows point left. The arrow for conventional current above points right.',
+            'Quy ước này có trước khi người ta biết electron. Trong dây kim loại, electron mang điện âm nên đi ngược chiều quy ước.', 'This rule came before electrons were known. In a metal wire, electrons are negative, so they drift against the agreed direction.')
+        ] },
         { type: 'callout', kind: 'myth', text: q('Nối một đầu bóng đèn vào pin thì mạch vẫn hở. Dòng điện cần đường dẫn kín.',
           'Connecting only one lamp contact leaves the loop open. Current needs a complete path.') },
         { type: 'callout', kind: 'myth', text: q('Đóng công tắc chỉ nối một chỗ. Nếu dây đứt ở nơi khác, đèn vẫn không sáng.',
           'Closing the switch completes just one part. A break elsewhere still keeps the lamp off.') },
-        { type: 'callout', kind: 'model', text: q('Mô hình dùng pin và bóng đèn sợi đốt lí tưởng. Khi đảo pin, bóng vẫn sáng. Đèn LED chỉ sáng theo một chiều và cần nguồn phù hợp cùng điện trở bảo vệ.',
-          'The model uses an ideal cell and filament lamp. Reversing the cell leaves the lamp lit. An LED lights in only one direction and needs a suitable source with a resistor.') },
-        { type: 'callout', kind: 'warning', text: q('Chỉ dùng pin khi lắp mạch cùng bố mẹ hoặc thầy cô. Không bao giờ chạm, tháo ổ cắm hay thiết bị đang cắm điện lưới; không nối tắt hai cực pin.',
-          'Use only batteries with an adult or teacher. Never touch or open wall outlets or plugged-in devices, and never short-circuit battery terminals.') },
-        { type: 'check', question: check }
+        { type: 'callout', kind: 'model', text: q('Bóng sợi đốt sáng cả khi đảo pin. Đèn LED chỉ sáng theo một chiều, lại cần nguồn phù hợp và điện trở bảo vệ.',
+          'A filament lamp still lights when the cell is reversed. An LED lights in only one direction, and needs a suitable source and a protective resistor.') },
+        { type: 'callout', kind: 'warning', text: q('Chỉ dùng pin khi lắp mạch cùng bố mẹ hoặc thầy cô. Không bao giờ chạm, tháo ổ cắm hay đồ đang cắm điện. Không nối tắt hai cực pin.',
+          'Use only batteries with an adult or teacher. Never touch or open wall outlets or plugged-in devices, and never short-circuit battery terminals.') }
       ] },
       summary: {
         figure: figure(map, 'Sơ đồ nối mạch điện với nguồn điện, đường kín và chiều từ cực dương đến cực âm ở mạch ngoài.',
@@ -198,12 +278,12 @@
         }),
         mcq('symbol', 'explain', 'Trong kí hiệu pin theo sơ đồ mạch điện chuẩn, vạch dài mảnh chỉ cực nào?', 'In a standard circuit cell symbol, which terminal is the longer thin line?', [
           option('Cực dương của pin', 'The positive pole', 'Vạch dài chỉ cực dương (+), vạch ngắn chỉ cực âm (−).', 'The long line marks the positive (+) pole and the short line the negative (−) pole.', true),
-          option('Cực âm của pin', 'The negative pole', 'Cực âm là vạch ngắn. Con xem dấu − trong mạch ở phần khám phá.', 'The negative pole is the short line. Look at the − sign in the explore circuit.'),
+          option('Cực âm của pin', 'The negative pole', 'Con xem lại một mạch ở Trò 2, phần Khám phá. Dấu − nằm cạnh vạch nào?', 'Look again at a circuit in Game 2 of the explore step. Which line is the − sign next to?'),
           option('Cực nào cũng được', 'Either of the poles', 'Hai vạch vẽ dài ngắn khác nhau chính là để phân biệt hai cực.', 'The two lines have different lengths precisely to tell the poles apart.')
         ], 'Vạch dài chỉ cực dương (+), vạch ngắn dày hơn chỉ cực âm (−).', 'The long line marks positive (+); the shorter thicker line marks negative (−).'),
         Object.assign(mcq('electrons', 'connect', 'Nối với Hoá 7: electron mang điện tích âm. Trong đoạn dây kim loại ở hình, các electron dịch chuyển về phía nào khi có dòng điện?', 'Connecting to Grade 7 chemistry: electrons carry negative charge. In the metal wire shown, which way do the electrons drift when there is a current?', [
           option('Về phía đầu nối cực dương', 'Toward the positive end', 'Electron mang điện âm nên bị hút về phía cực dương. Dòng điện quy ước thì đi theo chiều ngược lại.', 'Electrons are negative, so they are pulled toward the positive pole. Conventional current points the other way.', true),
-          option('Về phía đầu nối cực âm', 'Toward the negative end', 'Đó là chiều của dòng điện quy ước. Electron mang điện âm nên bị cực âm đẩy.', 'That is the direction of conventional current. Electrons are negative, so the negative pole repels them.'),
+          option('Về phía đầu nối cực âm', 'Toward the negative end', 'Đó là chiều của dòng điện quy ước. Con nhớ lại xem hai điện tích cùng dấu hút hay đẩy nhau.', 'That is the direction of conventional current. Do two charges of the same sign attract or repel?'),
           option('Về cả hai phía đều như nhau', 'Equally toward both ends', 'Khi có dòng điện, các electron dịch chuyển có hướng, không chia đều hai phía.', 'When there is a current, the electrons drift in one overall direction, not equally both ways.')
         ], 'Electron mang điện âm nên chạy từ cực âm sang cực dương, ngược chiều dòng điện quy ước (+ → −).', 'Electrons are negative and drift from − to +, opposite to conventional current (+ → −).'), {
           figure: figure(figElectronsQ, 'Đoạn dây kim loại, đầu trái ghi dấu +, đầu phải ghi dấu −, bên trong có ba electron e⁻. Hình chưa vẽ chiều chuyển động.', 'Metal wire with a + sign at its left end and a − sign at its right end, and three electrons e⁻ inside. No direction of motion is drawn.')
@@ -211,8 +291,8 @@
         /* Added 12/12/2026 (idea only from PhET "Circuit Construction Kit: DC" (latest) and OpenSciEd Middle School Science v2.0, CC BY-NC 4.0; words and pictures our own) */
         Object.assign(mcq('p8-cir-whatif-remove-bulb', 'what-if', 'Mạch có pin, công tắc đóng và hai bóng đèn pin trên cùng một vòng dây, cả hai đang sáng. Nếu con tháo một bóng ra khỏi đui, bóng còn lại thế nào?', 'A circuit has a cell, a closed switch, and two torch bulbs on one single wire loop, both lit. If you remove one bulb from its holder, what happens to the other?', [
           option('Bóng còn lại cũng tắt theo', 'The other bulb goes out too', 'Hai bóng nằm trên cùng một vòng dây. Đui trống là chỗ hở nên không còn dòng điện qua bóng kia.', 'Both bulbs share one wire loop. The empty holder is a gap, so no current passes through the other bulb.', true),
-          option('Bóng còn lại sáng mạnh hơn', 'The other bulb gets brighter', 'Bóng kia không được "nhường" thêm dòng điện. Đui trống làm hở mạch nên không có dòng điện nào chạy.', 'The other bulb does not receive any "spare" current. The empty holder opens the circuit, so no current flows.'),
-          option('Bóng còn lại sáng như cũ', 'The other bulb stays the same', 'Chỉ có một vòng dây. Hở ở bất kì chỗ nào thì dòng điện trong cả vòng cũng ngừng.', 'There is only one wire loop. A gap anywhere stops the current in the whole loop.')
+          option('Bóng còn lại sáng mạnh hơn', 'The other bulb gets brighter', 'Dòng điện không được "nhường" từ bóng này sang bóng kia. Con lần theo vòng dây, tới đui trống thì sao?', 'One bulb does not hand its "spare" current to the other. Trace the loop: what happens at the empty holder?'),
+          option('Bóng còn lại sáng như cũ', 'The other bulb stays the same', 'Con đang nghĩ mỗi bóng có đường dây riêng. Con đếm lại xem trong hình có mấy vòng dây.', 'This would need a separate path for each bulb. Count the wire loops in the figure again.')
         ]), {
           explain: q('Cả hai bóng nằm trên một vòng dây duy nhất. Tháo một bóng làm mạch bị hở nên bóng còn lại tắt ngay.', 'Both bulbs share one single wire loop. Removing one bulb opens the loop, so the other bulb goes out.'),
           figure: figure(figRemoveBulbQ, 'Mạch pin có công tắc đóng và hai bóng đèn pin trên cùng một vòng dây, bóng Đ1 đang được tháo rời, bóng Đ2 có dấu hỏi.', 'Closed battery circuit with two bulbs on one wire loop: bulb L1 is being removed, and bulb L2 has a question mark.')
@@ -236,7 +316,7 @@
           Object.assign(mcq('p8-cir-apply-led-polarity', 'real-world', 'Cùng người lớn, con lắp mạch kín gồm hai pin mới phù hợp, công tắc đóng và một đèn LED còn tốt (đã có điện trở bảo vệ đi kèm), nhưng đèn LED không sáng. Con thử cách nào trước?',
             'With an adult, you build a closed circuit with two suitable fresh cells, a closed switch, and a good LED (with its protective resistor), but it stays off. What should you try first?', [
             option('Đảo chiều lắp của đèn LED', 'Turn the LED the other way round', 'Đèn LED chỉ cho dòng điện đi theo một chiều. Mọi bộ phận khác đều tốt nên thử đảo chiều đèn trước.', 'An LED passes current in only one direction. Every other part is fine, so try turning the LED first.', true),
-            option('Thay một đèn LED mới khác', 'Replace it with a brand-new LED', 'Đề đã cho biết đèn LED còn tốt. Đèn mới lắp ngược chiều thì cũng không sáng.', 'The LED is known to be good. A new one fitted the wrong way round would stay off too.'),
+            option('Thay một đèn LED mới khác', 'Replace it with a brand-new LED', 'Đề đã cho biết đèn LED còn tốt, nên đèn không sáng vì lí do khác.', 'The LED is known to be good, so something else keeps it off.'),
             option('Thay cả hai viên pin khác', 'Replace both cells with other ones', 'Hai pin đang dùng còn mới và phù hợp, nên chưa phải chỗ cần thử trước.', 'The two cells are fresh and suitable, so they are not the first thing to try.')
           ]), {
             explain: q('Với nguồn phù hợp và điện trở bảo vệ đi kèm, đèn LED chỉ phát sáng khi mạch kín và dòng điện đi đúng chiều hai chân đèn.', 'With a suitable source and protective resistor, an LED lights only in a closed loop when current enters in the allowed direction.'),

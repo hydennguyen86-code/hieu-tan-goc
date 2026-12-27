@@ -2,12 +2,26 @@
  * All words, questions and pictures are original (no textbook text or figures).
  * Ball models reuse the drawing kit of the widget (KL.widgets['c8-reactions/change-lab'].model.draw):
  * every atom is a <circle class="atom atom-X">, so tests can count the atoms of each element in each figure.
+ *
+ * Sources opened 2026-12-26 for the cases of the games:
+ *   Bubbles in a glass of cold water left in a room = dissolved nitrogen and oxygen coming out as the water warms: Scientific American,
+ *     "Why do bubbles form if a glass of water is left alone for a while?", https://www.scientificamerican.com/article/why-do-bubbles-form-if-a/
+ *   Bubbles around frying potato = water vapour: European Space Agency, "Flying frying in microgravity",
+ *     https://esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Flying_frying_in_microgravity
+ *   Yeast feeds on the sugars in flour and releases carbon dioxide: Exploratorium, "The Science of Bread",
+ *     https://annex.exploratorium.edu/cooking/bread/bread_science.html
+ *   Candle: melted wax is a change of state, wax vapour burns to carbon dioxide and water: SERC, Carleton College, "Observation of a Candle",
+ *     https://serc.carleton.edu/sp/mnstep/activities/35562.html
+ *   Toast: water leaves, then new brown, fragrant substances form (Maillard reaction): Science ABC,
+ *     https://www.scienceabc.com/pure-sciences/why-does-bread-turn-so-crispy-and-tasty-when-toasted-maillard-reaction
+ *   Salt can be got back from salt water by driving off the water (physical change): LibreTexts, Introductory Chemistry 3.6,
+ *     https://chem.libretexts.org/Courses/College_of_Marin/CHEM_114%3A_Introductory_Chemistry/03%3A_Matter_and_Energy/3.06%3A_Changes_in_Matter-_Physical_and_Chemical_Changes
  */
 (function (root) {
   'use strict';
   var KL = root.KL, T = KL.svg.t;
   var D = KL.widgets['c8-reactions/change-lab'].model.draw;
-  var mol = D.mol, ball = D.ball, arrow = D.arrow, icon = D.icon, glass = D.glass, flame = D.flame;
+  var mol = D.mol, ball = D.ball, arrow = D.arrow, icon = D.icon, candle = D.candle, glass = D.glass, flame = D.flame;
   var INK = '#1e293b', MUTED = '#64748b', TEAL = '#0f766e', GREEN = '#15803d', RED = '#dc2626', ORANGE = '#c2410c', BLUE = '#2563eb', PURPLE = '#7c3aed';
 
   function pic(inner, h) {
@@ -31,10 +45,6 @@
       s += '<circle cx="' + (cx + p[0]) + '" cy="' + p[1] + '" r="3.5" fill="#fff"/>';
     });
     return s + '<path d="M' + (cx - 26) + ',164 Q' + cx + ',156 ' + (cx + 26) + ',164 Z" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>';
-  }
-  function candle(cx, base) {
-    return '<rect x="' + (cx - 16) + '" y="' + (base - 70) + '" width="32" height="70" rx="4" fill="#fef3c7" stroke="' + INK + '" stroke-width="2.5"/>' +
-      '<path d="M' + cx + ',' + (base - 70) + ' L' + cx + ',' + (base - 78) + '" stroke="' + INK + '" stroke-width="2.5"/>' + flame(cx, base - 74, 44);
   }
   function campfire(cx, base) {
     return '<path d="M' + (cx - 46) + ',' + base + ' L' + (cx + 40) + ',' + (base - 22) + ' M' + (cx + 46) + ',' + base + ' L' + (cx - 40) + ',' + (base - 22) + '" stroke="#92400e" stroke-width="14" stroke-linecap="round"/>' +
@@ -73,7 +83,7 @@
   var picHook = pic(
     icon('sugar-dissolve', 4, 14, 0.48) + icon('sugar-caramel', 200, 14, 0.48) +
     '<line x1="200" y1="16" x2="200" y2="216" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 6"/>' +
-    lab(100, 148, 'Đường + nước', 'Sugar + water') + lab(300, 148, 'Đường đun nóng', 'Heated sugar') +
+    lab(100, 148, 'Đường + nước', 'Sugar + water') + lab(300, 148, 'Đun đường', 'Heated sugar') +
     one(100, 212, '?', PURPLE, 32) + one(300, 212, '?', PURPLE, 32), 228);
 
   /* ---------------- why: chain 1 (physical or chemical?) ---------------- */
@@ -89,7 +99,7 @@
     '<ellipse cx="324" cy="96" rx="50" ry="14" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' +
     D.grains([[306, 92, 0], [318, 96, 20], [332, 90, 40], [342, 97, 10], [314, 100, 30], [328, 101, 0]]) +
     D.steam(310, 70) + D.steam(338, 70) +
-    lab(124, 144, 'nước mặn', 'salty water') + lab(312, 144, 'khô: còn muối', 'dry: salt is left') +
+    lab(124, 144, 'nước mặn', 'salty water') + lab(308, 144, 'còn lại muối', 'salt is left', INK, 22) +
     lab(200, 204, 'Muối vẫn là muối', 'Salt is still salt', TEAL), 240);
 
   var picPaper = pic(
@@ -98,30 +108,19 @@
     lab(300, 32, 'vẫn là giấy', 'still paper') + lab(300, 86, 'vật lí', 'physical', TEAL) +
     lab(300, 158, 'tro và khói', 'ash and smoke') + lab(300, 212, 'hoá học', 'chemical', ORANGE), 248);
 
-  var picNail = pic(
-    icon('iron-rust', 50, 0, 0.75) +
-    lab(104, 158, 'sắt: xám, cứng', 'iron: grey, hard') + lab(294, 158, 'gỉ: nâu, xốp', 'rust: brown, crumbly', ORANGE) +
-    lab(200, 218, 'Gỉ sắt là chất mới', 'Rust is a new substance', ORANGE), 254);
-
   var picTwoCols = pic(
     box(8, 8, 188, 372, TEAL) + box(204, 8, 188, 372, ORANGE) +
     lab(102, 38, 'Vật lí', 'Physical change', TEAL) + lab(298, 38, 'Hoá học', 'Chemical change', ORANGE) +
     icon('ice-melt', 22, 74, 0.4) + icon('cut-paper', 22, 156, 0.4) + icon('salt-dissolve', 22, 238, 0.4) +
-    icon('burn-paper', 218, 74, 0.4) + icon('iron-rust', 218, 156, 0.4) + icon('egg-cook', 218, 238, 0.4) +
+    icon('burn-paper', 218, 74, 0.4) + icon('iron-rust', 218, 156, 0.4) + icon('vinegar-soda', 218, 238, 0.4) +
     lab(102, 344, 'chất cũ', 'same substance', TEAL) + lab(298, 344, 'chất mới', 'new substance', ORANGE), 388);
 
   /* ---------------- why: chain 2 (inside a reaction): 2 H2 + O2 -> 2 H2O, 4 H and 2 O on each side ---------------- */
-  var picReact = pic(
-    box(14, 24, 196, 106, '#cbd5e1') + box(252, 24, 134, 106, '#cbd5e1') +
-    mol('H2', 70, 77) + mol('H2', 154, 77) + one(231, 87, '+', MUTED, 30) + mol('O2', 319, 77) +
-    lab(112, 162, '2 phân tử H₂', '2 H₂ molecules') + lab(314, 162, '1 phân tử O₂', '1 O₂ molecule') +
-    lab(200, 220, 'Chất phản ứng', 'Reactants', TEAL), 256);
-
   var picBreak = pic(
     ball(58, 40, 'H') + ball(122, 40, 'H') + crack(90, 40) +
     ball(58, 100, 'H') + ball(122, 100, 'H') + crack(90, 100) +
     ball(250, 70, 'O') + ball(330, 70, 'O') + crack(290, 70) +
-    lab(90, 150, '4 nguyên tử H', '4 H atoms') + lab(290, 150, '2 nguyên tử O', '2 O atoms') +
+    lab(97, 150, '4 nguyên tử H', '4 H atoms', INK, 22) + lab(290, 150, '2 nguyên tử O', '2 O atoms', INK, 22) +
     lab(200, 208, 'Liên kết cũ bị phá vỡ', 'The old bonds break', RED), 244);
 
   var picJoin = pic(
@@ -141,12 +140,12 @@
 
   var picWordEq = pic(
     box(8, 16, 178, 126, TEAL, '#f0fdfa') + box(226, 16, 166, 126, GREEN, '#f0fdf4') +
-    lab(97, 46, 'khí hydrogen', 'hydrogen') + lab(97, 102, '+ khí oxygen', '+ oxygen') +
+    lab(97, 46, 'khí hydrogen', 'hydrogen', INK, 22) + lab(97, 102, '+ khí oxygen', '+ oxygen', INK, 22) +
     arrow(190, 79, 220, 79) + lab(309, 78, 'nước', 'water', INK, 26) +
-    lab(97, 174, 'chất phản ứng', 'reactants', TEAL) + lab(309, 174, 'sản phẩm', 'product', GREEN), 210);
+    lab(97, 174, 'chất phản ứng', 'reactants', TEAL, 22) + lab(309, 174, 'sản phẩm', 'product', GREEN), 210);
 
   /* ---------------- why: chain 3 (signs) ---------------- */
-  var picEgg = pic(icon('egg-cook', 40, 0, 0.8) + lab(200, 180, 'Đổi màu: trong → trắng đục', 'Colour change: clear → white', ORANGE), 216);
+  var picRust = pic(icon('iron-rust', 40, 0, 0.8) + lab(200, 180, 'Đổi màu: xám → nâu', 'Colour change: grey → brown', ORANGE), 216);
   var picGas = pic(icon('vinegar-soda', 40, 0, 0.8) + lab(200, 180, 'Sinh ra chất khí', 'A gas forms', ORANGE), 216);
   var picPrecip = pic(
     glass(100, 50, 170, 80, '#e0f2fe') + gasTube(100) +
@@ -156,8 +155,6 @@
   var picFire = pic(
     candle(110, 176) + rays(110, 80, 34, 48) + campfire(290, 172) + rays(290, 104, 50, 64) +
     lab(200, 210, 'Toả nhiệt và phát sáng', 'Gives out heat and light', ORANGE), 246);
-  var picBoil = pic(icon('boil-water', 40, 0, 0.8) +
-    lab(200, 184, 'Bọt là hơi nước: vẫn là nước', 'Bubbles of steam: still water', BLUE), 220);
 
   /* ---------------- why: chain 4 (energy) ---------------- */
   var picExo = pic(
@@ -172,19 +169,10 @@
     kiln(200, 144) + heatIn(200, 144) +
     lab(60, 38, 'nhiệt', 'heat', RED) + lab(340, 38, 'nhiệt', 'heat', RED) +
     lab(200, 212, 'Thu nhiệt: nhiệt đi vào', 'Endothermic: heat goes in', BLUE), 248);
-  function coal(cx, cy) {
-    return '<path d="M' + (cx - 34) + ',' + (cy + 14) + ' L' + (cx - 26) + ',' + (cy - 6) + ' L' + (cx - 8) + ',' + (cy - 12) + ' L' + (cx + 6) + ',' + (cy - 2) + ' L' + (cx + 22) + ',' + (cy - 10) + ' L' + (cx + 34) + ',' + (cy + 14) + ' Z" fill="#1f2937" stroke="#000" stroke-width="2"/>';
-  }
-  var picFuels = pic(
-    coal(70, 88) + flame(70, 76, 40) +
-    '<rect x="172" y="40" width="56" height="64" rx="8" fill="' + RED + '" stroke="' + INK + '" stroke-width="2.5"/><rect x="186" y="28" width="18" height="12" fill="' + INK + '"/><path d="M178,56 L222,56" stroke="#fff" stroke-width="3"/>' +
-    '<rect x="296" y="36" width="68" height="72" rx="20" fill="#93c5fd" stroke="' + INK + '" stroke-width="2.5"/><rect x="318" y="24" width="24" height="14" rx="3" fill="' + INK + '"/>' +
-    lab(70, 140, 'than', 'coal') + lab(200, 140, 'xăng, dầu', 'petrol, oil') + lab(330, 140, 'gas', 'cooking gas') +
-    lab(200, 200, 'Nấu ăn, chạy xe, phát điện', 'Cooking, engines, power', RED), 236);
 
   /* ---------------- summary ---------------- */
   var picSigns = pic(
-    icon('egg-cook', 6, 6, 0.46) + icon('vinegar-soda', 206, 6, 0.46) +
+    icon('iron-rust', 6, 6, 0.46) + icon('vinegar-soda', 206, 6, 0.46) +
     '<g transform="translate(6 142) scale(0.46)">' + glass(100, 50, 170, 80, '#e0f2fe') + arrow(165, 110, 235, 110) + cloudyGlass(300) + '</g>' +
     '<g transform="translate(240 140) scale(0.6)">' + candle(100, 160) + rays(100, 64, 34, 48) + '</g>' +
     lab(100, 116, 'đổi màu', 'colour change', ORANGE) + lab(300, 116, 'sinh khí', 'gas forms', ORANGE) +
@@ -255,11 +243,11 @@
     arrow(168, 115, 232, 115, MUTED, 4) +
     glass(304, 60, 170, 92, '#e0f2fe') + D.spoon(316, 46, -8) + D.grains([[310, 44, 0], [320, 42, 20], [326, 48, 40], [314, 50, 10]]) +
     one(304, 142, '?', ORANGE, 30) + '</g>' +
-    lab(96, 218, 'Giấm + muối nở', 'Vinegar + soda') + lab(304, 218, 'Nước + muối nở', 'Water + soda', ORANGE), 254);
+    lab(96, 218, 'Có giấm', 'With vinegar') + lab(304, 218, 'Có nước', 'With water', ORANGE), 254);
 
   KL.registerLesson({
     id: 'c8-reactions',
-    version: 7,
+    version: 8,
     minutes: 35,
     summary: { vi: 'Đường khuấy vào nước thì biến mất, đường đun trên chảo thì hoá nâu. Lần nào đường thật sự biến thành chất khác?', en: 'Sugar stirred into water vanishes; sugar heated in a pan turns brown. Which time does it really become something else?' },
 
@@ -304,18 +292,18 @@
           { text: { vi: 'Không trường hợp nào', en: 'In neither' } }
         ],
         answer: 2,
-        reveal: { vi: 'Nước trong cốc vẫn ngọt, nghĩa là đường vẫn còn. Các phân tử đường chỉ tách rời nhau, xen vào giữa các phân tử nước. Để nước bay hơi hết, con thu lại được đường. Đó là **biến đổi vật lí**. Trên chảo, đường hoá nâu, có vị đắng và mùi khét. Không cách nào lấy lại đường trắng, vì đã có chất mới. Đó là **biến đổi hoá học**.', en: 'The water still tastes sweet, so the sugar is still there: its molecules have just spread out between the water molecules. Let the water evaporate and you get the sugar back. That is a **physical change**. In the pan the sugar turns brown, bitter and toasty, and there is no way to get the white sugar back, because new substances have formed. That is a **chemical change**.' }
+        reveal: { vi: 'Nước trong cốc vẫn ngọt, nên đường vẫn còn. Phân tử đường chỉ tách nhau ra, xen giữa các phân tử nước. Đó là **biến đổi vật lí**. Trên chảo, đường hoá nâu, bốc mùi khét. Để nguội, đường trắng không trở lại, vì đã có chất mới. Đó là **biến đổi hoá học**.', en: 'The water still tastes sweet, so the sugar is still there. Its molecules have only moved apart, in between the water molecules. That is a **physical change**. In the pan the sugar turns brown and smells toasty. Let it cool and the white sugar does not come back: new substances have formed. That is a **chemical change**.' }
       },
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: { vi: 'Máy thí nghiệm có hai trò. Ở trò **Phân loại biến đổi**, con xem hình rồi chọn vật lí hay hoá học, nhớ tự hỏi "có chất mới không?". Ở trò **Tháo và lắp phân tử**, con tách các phân tử chất phản ứng rồi ghép lại thành sản phẩm, vừa làm vừa để ý bộ đếm nguyên tử.', en: 'The lab has two games. **Sort the changes**: look at the picture and choose physical or chemical; always ask "is there a new substance?". **Take apart and rebuild**: split the reactant molecules and join the atoms into products, watching the atom counter.' },
+        intro: { vi: 'Có bốn trò. Ở mỗi câu, con đoán trước rồi mới thấy kết quả, và chỉ lần đoán đầu được tính. Lỡ sai, con đoán đúng một câu mới rồi quay lại. Xong cả bốn trò thì mở được bàn tự tháo và lắp phân tử.', en: 'There are four games. In each case you guess first, then see the result, and only your first guess counts. If you miss, get a new one right and come back. Finish all four to open the bench where you take molecules apart yourself.' },
         widget: 'c8-reactions/change-lab',
         tasks: [
-          { id: 'sort', auto: true, text: { vi: 'Trong trò **Phân loại biến đổi**, con xếp đúng cả 10 thẻ nhé.', en: 'In **Sort the changes**, sort all 10 cards correctly.' } },
-          { id: 'bubbles', auto: true, text: { vi: 'Có hai thẻ sủi bọt là nước sôi và giấm đổ vào muối nở. Hai biến đổi đó có cùng loại không?', en: 'Two cards show bubbles: boiling water, and vinegar on baking soda. Are they the same kind of change?' } },
-          { id: 'water', auto: true, text: { vi: 'Trong trò **Tháo và lắp phân tử**, con thử tạo nước từ 2H₂ + O₂. Bộ đếm nguyên tử có lúc nào thay đổi không?', en: 'In **Take apart and rebuild**, make water from 2H₂ + O₂. Does the atom counter ever change?' } },
-          { id: 'more', auto: true, text: { vi: 'Con làm thêm một phản ứng khác, ví dụ khí methane cháy (CH₄ + 2O₂). Mỗi nguyên tử đi về đâu?', en: 'Do another reaction, for example methane burning (CH₄ + 2O₂). Where does each atom go?' } }
+          { id: 'sort', auto: true, text: { vi: 'Ở trò **Chất cũ hay chất mới?**, con đoán đúng ngay lần đầu 4 câu.', en: 'In **Old or new substance?**, get 4 right on the first guess.' } },
+          { id: 'bubbles', auto: true, text: { vi: 'Ở trò **Bọt từ đâu ra?**, con đoán đúng ngay lần đầu 4 câu. Bọt nào là chất mới?', en: 'In **Where do bubbles come from?**, get 4 right on the first guess. Which bubbles are a new substance?' } },
+          { id: 'water', auto: true, text: { vi: 'Ở trò **Tạo ra nước**, con đoán đúng ngay lần đầu 4 câu về H₂ và O₂.', en: 'In **Making water**, get 4 right on the first guess about H₂ and O₂.' } },
+          { id: 'more', auto: true, text: { vi: 'Ở trò **Phản ứng khác**, con đoán đúng ngay lần đầu 4 câu. Mỗi nguyên tử đi về đâu?', en: 'In **Other reactions**, get 4 right on the first guess. Where does each atom go?' } }
         ],
         phet: {
           sim: 'balancing-chemical-equations', locale: 'vi',
@@ -327,20 +315,16 @@
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Trong máy thí nghiệm, con luôn phải hỏi xem sau biến đổi có **chất mới** không. Ta cùng xem lại từng trường hợp, rồi nhìn vào bên trong các phân tử.', en: 'In the lab the question was always: after the change, is there a **new substance**? Let us look at each case again, then look inside the molecules.' } },
           { type: 'chain', title: { vi: 'Chất cũ hay chất mới?', en: 'Same substance or a new one?' }, items: [
             { svg: picIce, alt: { vi: 'Viên nước đá tan thành nước trong cốc. Bên dưới: nước đá có 4 phân tử H₂O xếp ngay hàng, nước lỏng có 4 phân tử H₂O nằm lộn xộn.', en: 'An ice cube melts into water in a glass. Below: ice has 4 H₂O molecules in neat rows, liquid water has 4 H₂O molecules scattered.' },
-              text: { vi: 'Nước đá tan thành nước lỏng. Các phân tử vẫn là H₂O, chỉ xếp lộn xộn hơn. Không có chất mới.', en: 'Ice melts into liquid water. The molecules are still H₂O, only less ordered. No new substance.' } },
+              text: { vi: 'Nước đá tan thành nước lỏng. Phân tử vẫn là H₂O, chỉ không còn xếp ngay ngắn như trước.', en: 'Ice melts into liquid water. The molecules are still H₂O, only no longer in neat rows.' } },
             { svg: picSalt, alt: { vi: 'Cho muối vào cốc nước và muối tan hết. Phơi khô nước muối trên đĩa thì còn lại các hạt muối.', en: 'Salt is put into a glass of water and dissolves. Drying the salt water on a plate leaves grains of salt.' },
-              text: { vi: 'Muối tan trong nước nhưng nước vẫn mặn. Phơi khô, ta lại thu được muối. Muối vẫn là muối.', en: 'Salt dissolves, but the water tastes salty. Dry it and you get the salt back. Salt is still salt.' } },
+              text: { vi: 'Muối tan trong nước. Phơi khô nước muối, ta lấy lại được muối, nên muối vẫn là muối.', en: 'Salt dissolves in water. Dry the salt water and you get the salt back, so salt is still salt.' } },
             { svg: picPaper, alt: { vi: 'Trên: tờ giấy bị cắt thành mảnh nhỏ, vẫn là giấy. Dưới: tờ giấy bị đốt, còn lại tro đen và khói.', en: 'Top: a sheet of paper cut into small pieces, still paper. Bottom: a sheet of paper burnt, leaving black ash and smoke.' },
-              text: { vi: 'Cắt giấy chỉ đổi kích thước, mảnh nhỏ vẫn là giấy. Đốt giấy thì còn tro và khói, đó là chất mới.', en: 'Cutting paper only changes its size: the pieces are still paper. Burning it leaves ash and smoke: new substances.' } },
-            { svg: picNail, alt: { vi: 'Đinh sắt màu xám, sau nhiều ngày ở chỗ ẩm thành đinh phủ gỉ màu nâu cam.', en: 'A grey iron nail, after many days in a damp place, is covered in orange-brown rust.' },
-              text: { vi: 'Đinh sắt để chỗ ẩm bị gỉ. Gỉ màu nâu, xốp, dễ bong, khác hẳn sắt. Đó là một chất mới.', en: 'An iron nail rusts in a damp place. Rust is brown, crumbly and flaky, quite unlike iron: a new substance.' } },
-            { svg: picTwoCols, alt: { vi: 'Hai cột. Biến đổi vật lí (chất giữ nguyên): nước đá tan, cắt giấy, hoà tan muối. Biến đổi hoá học (có chất mới): đốt giấy, sắt gỉ, trứng chín.', en: 'Two columns. Physical change (same substance): ice melting, cutting paper, dissolving salt. Chemical change (new substance): burning paper, iron rusting, an egg cooking.' },
+              text: { vi: 'Giấy cắt nhỏ vẫn là giấy. Giấy cháy thành tro và khói thì không ghép lại thành giấy được nữa.', en: 'Paper cut small is still paper. Paper burnt to ash and smoke cannot be put back together.' } },
+            { svg: picTwoCols, alt: { vi: 'Hai cột. Biến đổi vật lí (chất giữ nguyên): nước đá tan, cắt giấy, hoà tan muối. Biến đổi hoá học (có chất mới): đốt giấy, sắt gỉ, giấm gặp muối nở.', en: 'Two columns. Physical change (same substance): ice melting, cutting paper, dissolving salt. Chemical change (new substance): burning paper, iron rusting, vinegar meeting baking soda.' },
               text: { vi: 'Chất vẫn giữ nguyên là **biến đổi vật lí**. Có chất mới tạo thành là **biến đổi hoá học**.', en: 'The substance stays the same: a **physical change**. A new substance forms: a **chemical change**.' } }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Đường tan trong nước là phản ứng, vì đường biến mất."** Đường không mất đâu, vì nước vẫn ngọt và cô cạn lại thu được đường. Các phân tử đường chỉ xen vào giữa các phân tử nước thôi.', en: '**"Sugar dissolving in water is a reaction, because the sugar disappears."** It does not disappear: the water tastes sweet, and boiling it dry gives the sugar back. The sugar molecules just spread out among the water molecules.' } },
           { type: 'check', question: { id: 'c-dry', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Áo ướt phơi nắng thì khô. An nói: "Nước trên áo đã thành chất khác." Điều nào cho thấy An sai?', en: 'Wet shirts dry in the sun. An says: "The water on them has become another substance." What shows An is wrong?' },
             options: [
@@ -353,50 +337,44 @@
             ],
             explain: { vi: 'Nóng chảy, đông đặc, bay hơi, ngưng tụ, hoà tan chỉ đổi thể hoặc đổi chỗ của chất, không tạo chất mới. Đó đều là biến đổi vật lí.', en: 'Melting, freezing, evaporating, condensing and dissolving only change the state or the place of a substance, not the substance itself: all physical changes.' } } },
           { type: 'chain', title: { vi: 'Bên trong một phản ứng hoá học', en: 'Inside a chemical reaction' }, items: [
-            { svg: picReact, alt: { vi: 'Hai phân tử hydrogen, mỗi phân tử gồm 2 nguyên tử H, cộng một phân tử oxygen gồm 2 nguyên tử O.', en: 'Two hydrogen molecules, each made of 2 H atoms, plus one oxygen molecule made of 2 O atoms.' },
-              text: { vi: 'Khí hydrogen gặp khí oxygen. Ta vẽ 2 phân tử H₂ và 1 phân tử O₂, đó là các **chất phản ứng**.', en: 'Hydrogen meets oxygen. We draw 2 H₂ molecules and 1 O₂ molecule: these are the **reactants**.' } },
-            { svg: picBreak, alt: { vi: 'Các liên kết bị phá vỡ: 4 nguyên tử H và 2 nguyên tử O đứng rời nhau, vết nứt đỏ ở chỗ liên kết cũ.', en: 'The bonds break: 4 H atoms and 2 O atoms stand apart, with red cracks where the old bonds were.' },
-              text: { vi: 'Liên kết giữa các nguyên tử trong H₂ và O₂ bị phá vỡ. Các nguyên tử H và O rời nhau ra.', en: 'The bonds between the atoms in H₂ and O₂ break. The H and O atoms come apart.' } },
-            { svg: picJoin, alt: { vi: 'Hai phân tử nước, mỗi phân tử có 1 nguyên tử O nối với 2 nguyên tử H.', en: 'Two water molecules, each with 1 O atom joined to 2 H atoms.' },
-              text: { vi: 'Các nguyên tử liên kết lại theo cách mới, mỗi O nối với 2 H. Ta được 2 phân tử nước, là **sản phẩm**.', en: 'The atoms bond again in a new way: each O joins 2 H. We get 2 water molecules: the **product**.' } },
-            { svg: picCount, alt: { vi: 'Phương trình 2H₂ + O₂ → 2H₂O bằng mô hình quả cầu. Vế trái có 4 H và 2 O, vế phải cũng có 4 H và 2 O.', en: 'The equation 2H₂ + O₂ → 2H₂O as a ball model. The left side has 4 H and 2 O; the right side also has 4 H and 2 O.' },
-              text: { vi: 'Trước có 4 H, 2 O, sau vẫn 4 H, 2 O. Chỉ liên kết thay đổi, còn nguyên tử vẫn giữ nguyên.', en: 'Count again: before, 4 H and 2 O; after, still 4 H and 2 O. Only the bonds change; the atoms stay.' } },
             { svg: picWordEq, alt: { vi: 'Phương trình dạng chữ: khí hydrogen + khí oxygen → nước. Bên trái là chất phản ứng, bên phải là sản phẩm.', en: 'Word equation: hydrogen + oxygen → water. Reactants on the left, product on the right.' },
-              text: { vi: 'Phương trình dạng chữ: khí hydrogen + khí oxygen → nước. Trước mũi tên là chất phản ứng, sau mũi tên là sản phẩm.', en: 'Word equation: hydrogen + oxygen → water. Before the arrow: reactants; after the arrow: products.' } }
+              text: { vi: 'Khí hydrogen + khí oxygen → nước. Trước mũi tên là **chất phản ứng**, sau mũi tên là **sản phẩm**.', en: 'Hydrogen + oxygen → water. Before the arrow: the **reactants**. After the arrow: the **product**.' } },
+            { svg: picBreak, alt: { vi: 'Các liên kết bị phá vỡ: 4 nguyên tử H và 2 nguyên tử O đứng rời nhau, vết nứt đỏ ở chỗ liên kết cũ.', en: 'The bonds break: 4 H atoms and 2 O atoms stand apart, with red cracks where the old bonds were.' },
+              text: { vi: 'Liên kết trong các phân tử H₂ và O₂ bị phá vỡ. Các nguyên tử H và O rời nhau ra.', en: 'The bonds in the H₂ and O₂ molecules break. The H and O atoms come apart.' } },
+            { svg: picJoin, alt: { vi: 'Hai phân tử nước, mỗi phân tử có 1 nguyên tử O nối với 2 nguyên tử H.', en: 'Two water molecules, each with 1 O atom joined to 2 H atoms.' },
+              text: { vi: 'Các nguyên tử nối lại theo cách mới, mỗi O nối với 2 H. Vì thế có phân tử nước, một chất mới.', en: 'The atoms join in a new way: each O joins 2 H. That gives water molecules, a new substance.' } },
+            { svg: picCount, alt: { vi: 'Phương trình 2H₂ + O₂ → 2H₂O bằng mô hình quả cầu. Vế trái có 4 H và 2 O, vế phải cũng có 4 H và 2 O.', en: 'The equation 2H₂ + O₂ → 2H₂O as a ball model. The left side has 4 H and 2 O; the right side also has 4 H and 2 O.' },
+              text: { vi: 'Trước có 4 H và 2 O, sau vẫn 4 H và 2 O. Chỉ liên kết thay đổi, nguyên tử giữ nguyên.', en: 'Before, 4 H and 2 O; after, still 4 H and 2 O. Only the bonds change; the atoms stay.' } }
           ] },
-          { type: 'callout', kind: 'model', text: { vi: 'Quả cầu chỉ là **mô hình**, nguyên tử thật nhỏ hơn rất nhiều và không có màu. Một giọt nước có hơn một nghìn tỉ tỉ phân tử. Hỗn hợp hydrogen và oxygen gặp lửa sẽ nổ mạnh, nên chỉ xem trên hình.', en: 'The balls are only a **model**: real atoms are far smaller and have no colour. One drop of water holds more than a thousand billion billion molecules. A hydrogen and oxygen mixture explodes when lit, so only look at it in pictures.' } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Trong phản ứng, nguyên tử bị mất đi."** Đốt giấy, tro nhẹ hơn tờ giấy, nhưng nguyên tử không mất. Rất nhiều nguyên tử C, H, O đã bay đi trong khí carbon dioxide và hơi nước.', en: '**"Atoms are lost in a reaction."** Burnt paper leaves ash lighter than the sheet, but no atoms are lost: many C, H and O atoms have flown off in carbon dioxide gas and water vapour.' } },
+          { type: 'callout', kind: 'model', text: { vi: 'Quả cầu chỉ là **mô hình**, nguyên tử thật nhỏ hơn rất nhiều. Hydrogen trộn oxygen gặp lửa sẽ nổ mạnh, con chỉ xem trên hình.', en: 'The balls are only a **model**; real atoms are far smaller. Hydrogen mixed with oxygen explodes when lit, so only look at it in pictures.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Trong phản ứng, nguyên tử bị mất đi."** Nến cháy ngắn dần, nhưng nguyên tử C và H vẫn còn, ở trong khí carbon dioxide và hơi nước.', en: '**"Atoms are lost in a reaction."** A burning candle gets shorter, but its C and H atoms are still there, in carbon dioxide gas and water vapour.' } },
           { type: 'check', question: { id: 'c-methane', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Khí propane (trong gas nấu ăn) cháy theo phương trình C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Vế phải có tất cả bao nhiêu nguyên tử O?', en: 'Propane (in cooking gas) burns as C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. How many O atoms are on the right side altogether?' },
             options: [
               { text: { vi: '10, gồm sáu trong 3CO₂ và bốn trong 4H₂O', en: '10: six in 3CO₂ and four in 4H₂O' }, correct: true,
                 feedback: { vi: 'Hệ số nhân cho cả phân tử: 3CO₂ có 3 × 2 nguyên tử O, 4H₂O có 4 × 1. Cộng lại là 10, đúng bằng vế trái (5O₂ có 10).', en: 'The number in front multiplies the whole molecule: 3CO₂ has 3 × 2 O atoms and 4H₂O has 4 × 1. That makes 10, the same as the left side (5O₂ has 10).' } },
               { text: { vi: '7, gồm sáu trong 3CO₂ và một trong 4H₂O', en: '7: six in 3CO₂ and one in 4H₂O' },
-                feedback: { vi: 'Con quên mất hệ số 4 rồi. Mỗi phân tử H₂O có 1 O, có 4 phân tử thì thành 4 O.', en: 'You forgot the 4 in front. Each H₂O has 1 O, and there are 4 molecules, so 4 O.' } },
+                feedback: { vi: 'Con xem lại 4H₂O. Số 4 đứng trước đếm số phân tử, và phân tử nước nào cũng có O.', en: 'Look at 4H₂O again. The 4 in front counts molecules, and every water molecule has an O.' } },
               { text: { vi: '5, bằng số phân tử O₂ ở vế trái', en: '5: the number of O₂ molecules on the left' },
                 feedback: { vi: '5 là số phân tử O₂, nhưng mỗi phân tử lại có 2 nguyên tử O. Con nhớ đếm nguyên tử, đừng đếm phân tử.', en: '5 is the number of O₂ molecules, but each has 2 O atoms. Count atoms, not molecules.' } }
             ],
             explain: { vi: 'Số đứng trước công thức (hệ số) nhân cả phân tử, chỉ số nhỏ chỉ đi với kí hiệu ngay trước nó. Đếm đúng thì hai vế luôn có số nguyên tử mỗi loại bằng nhau.', en: 'The number in front (the coefficient) multiplies the whole molecule; a subscript belongs only to the symbol before it. Counted correctly, both sides always have the same atoms of each kind.' } } },
-          { type: 'chain', title: { vi: 'Nhận ra có chất mới bằng dấu hiệu nào?', en: 'Which signs show a new substance?' }, items: [
-            { svg: picEgg, alt: { vi: 'Trứng sống có lòng trắng trong suốt; trứng luộc chín có lòng trắng màu trắng đục.', en: 'A raw egg has a clear white; a boiled egg has a solid white.' },
-              text: { vi: '**Đổi màu**: lòng trắng trứng từ trong suốt hoá trắng đục khi chín.', en: '**Colour change**: egg white turns from clear to solid white when cooked.' } },
+          { type: 'chain', title: { vi: 'Dấu hiệu nào gợi ý có chất mới?', en: 'Which signs hint at a new substance?' }, items: [
+            { svg: picRust, alt: { vi: 'Đinh sắt màu xám, sau nhiều ngày ở chỗ ẩm thành đinh phủ gỉ màu nâu cam.', en: 'A grey iron nail, after many days in a damp place, is covered in orange-brown rust.' },
+              text: { vi: '**Đổi màu**: đinh sắt xám để chỗ ẩm lâu ngày phủ đầy gỉ nâu, xốp, dễ bong.', en: '**Colour change**: a grey iron nail left in a damp place gets covered in brown, crumbly rust.' } },
             { svg: picGas, alt: { vi: 'Cốc giấm có muối nở, bọt khí sủi trào lên miệng cốc. Bên cạnh là chai giấm và thìa bột trắng.', en: 'A glass of vinegar with baking soda, bubbles foaming up to the rim. Beside it, a vinegar bottle and a spoon of white powder.' },
               text: { vi: '**Sinh ra chất khí**: giấm gặp muối nở sủi bọt khí carbon dioxide, dù không hề đun nóng.', en: '**A gas forms**: vinegar on baking soda fizzes with carbon dioxide, without any heating.' } },
             { svg: picPrecip, alt: { vi: 'Ống thuỷ tinh dẫn khí vào cốc nước vôi trong; sau đó nước trong cốc vẩn đục, có chất rắn trắng lắng xuống đáy.', en: 'A glass tube leads gas into clear limewater; afterwards the water is cloudy, with a white solid settling at the bottom.' },
               text: { vi: '**Có kết tủa**: thầy cô dẫn khí carbon dioxide vào nước vôi trong, nước vẩn đục vì sinh ra chất rắn không tan.', en: '**A precipitate forms**: a teacher passes carbon dioxide into limewater and it turns cloudy, as a solid that does not dissolve appears.' } },
             { svg: picFire, alt: { vi: 'Ngọn nến đang cháy toả ánh sáng, và một đống lửa củi đang cháy.', en: 'A burning candle giving out light, and a burning wood fire.' },
-              text: { vi: '**Toả nhiệt, phát sáng**: nến, củi, than, gas cháy đều nóng và sáng.', en: '**Heat and light**: burning candles, wood, charcoal and gas all give out heat and light.' } },
-            { svg: picBoil, alt: { vi: 'Nồi nước sôi trên bếp, nước sủi bọt và bốc hơi.', en: 'A pot of boiling water on a stove, bubbling and steaming.' },
-              text: { vi: 'Dấu hiệu chỉ là gợi ý. Nước sôi cũng sủi bọt, nhưng bọt là hơi nước, không có chất mới.', en: 'Signs are only hints. Boiling water bubbles too, but the bubbles are steam: no new substance.' } }
+              text: { vi: '**Toả nhiệt, phát sáng**: nến, củi, than, gas cháy đều nóng và sáng.', en: '**Heat and light**: burning candles, wood, charcoal and gas all give out heat and light.' } }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Có sủi bọt là chắc chắn có phản ứng."** Chưa chắc đâu. Nước sôi hay chai nước ngọt vừa mở nắp đều sủi bọt mà không có chất mới. Con cần hỏi xem chất khí ấy là chất cũ hay chất mới.', en: '**"Bubbles always mean a reaction."** Not always. Boiling water and a freshly opened bottle of fizzy drink both bubble with no new substance. Always ask: is that gas an old substance or a new one?' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**"Có sủi bọt là chắc chắn có phản ứng."** Dấu hiệu chỉ là gợi ý. Mở chai nước ngọt cũng sủi bọt, mà khí ấy đã có sẵn trong chai.', en: '**"Bubbles always mean a reaction."** Signs are only hints. An opened fizzy drink bubbles too, but that gas was already in the bottle.' } },
           { type: 'chain', title: { vi: 'Năng lượng của phản ứng', en: 'Energy in reactions' }, items: [
             { svg: picExo, alt: { vi: 'Bếp gas cháy dưới nồi nước, các mũi tên đỏ chỉ nhiệt toả ra xung quanh.', en: 'A gas flame under a pot of water, with red arrows showing heat spreading out.' },
-              text: { vi: '**Phản ứng toả nhiệt** giải phóng nhiệt ra xung quanh. Đốt gas, than, xăng, dầu là ví dụ.', en: 'An **exothermic reaction** gives out heat to its surroundings. Burning gas, coal, petrol or oil are examples.' } },
+              text: { vi: '**Phản ứng toả nhiệt** đưa nhiệt ra xung quanh. Ta đốt gas, than, xăng, dầu để nấu ăn, chạy xe, phát điện.', en: 'An **exothermic reaction** gives out heat. We burn gas, coal, petrol and oil to cook, run engines and make electricity.' } },
             { svg: picEndo, alt: { vi: 'Lò nung vôi: đá vôi trong lò, lửa đốt bên dưới, mũi tên đỏ chỉ nhiệt đi vào lò.', en: 'A lime kiln: limestone inside, a fire below, red arrows showing heat going into the kiln.' },
-              text: { vi: '**Phản ứng thu nhiệt** phải nhận nhiệt suốt quá trình. Khi nung đá vôi thành vôi sống, tắt lửa là phản ứng dừng.', en: 'An **endothermic reaction** must take in heat the whole time. Heating limestone into quicklime: put out the fire and it stops.' } },
-            { svg: picFuels, alt: { vi: 'Than đang cháy, can xăng và bình gas: các nhiên liệu dùng để nấu ăn, chạy xe, phát điện.', en: 'Burning coal, a petrol can and a gas cylinder: fuels for cooking, engines and power.' },
-              text: { vi: 'Người ta dùng phản ứng toả nhiệt của nhiên liệu để nấu ăn, chạy xe và sản xuất điện.', en: 'People use the heat from burning fuels to cook, run engines and make electricity.' } }
+              text: { vi: '**Phản ứng thu nhiệt** lấy nhiệt vào suốt quá trình. Khi nung đá vôi thành vôi sống, lò nguội thì phản ứng dừng.', en: 'An **endothermic reaction** takes in heat all the way through. Turning limestone into quicklime stops when the kiln cools.' } }
           ] },
           { type: 'check', question: { id: 'c-baking', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Khi nướng bánh, muối nở bị nóng sẽ phân huỷ, sinh khí carbon dioxide làm bánh nở. Lấy bánh khỏi lò thì phản ứng ngừng. Đó là phản ứng gì?', en: 'When baking, heated baking soda breaks down and gives off carbon dioxide that makes the cake rise. Take the cake out and the reaction stops. What kind of reaction is it?' },
@@ -404,7 +382,7 @@
               { text: { vi: 'Phản ứng này thu nhiệt', en: 'This reaction is endothermic' }, correct: true,
                 feedback: { vi: 'Phản ứng chỉ xảy ra khi còn nhận nhiệt từ lò, hết nhiệt là dừng. Đó chính là dấu hiệu của phản ứng thu nhiệt.', en: 'It only runs while the oven keeps giving it heat, and stops without it: the mark of an endothermic reaction.' } },
               { text: { vi: 'Phản ứng này toả nhiệt', en: 'This reaction is exothermic' },
-                feedback: { vi: 'Lò nóng là do nguồn nhiệt của lò, không phải do phản ứng toả ra. Phản ứng này lấy nhiệt từ lò.', en: 'The oven is hot because of its heater, not because the reaction gives out heat. This reaction takes heat from the oven.' } },
+                feedback: { vi: 'Lò nóng là nhờ nguồn nhiệt của lò. Nếu phản ứng tự toả nhiệt, sao lấy bánh ra nó lại ngừng?', en: 'The oven is hot because of its heater. If the reaction gave out its own heat, why would it stop outside the oven?' } },
               { text: { vi: 'Đây không phải phản ứng hoá học', en: 'This is not a chemical reaction' },
                 feedback: { vi: 'Khí carbon dioxide là chất mới, trước đó không có trong bột. Có chất mới thì là phản ứng hoá học.', en: 'Carbon dioxide is a new substance that was not in the dough. A new substance means a chemical reaction.' } }
             ],
@@ -454,7 +432,7 @@
             explain: { vi: 'Con chỉ cần hỏi xem sau đó có chất mới không. Đổi thể, đổi hình dạng, hoà tan là biến đổi vật lí; còn cháy, gỉ, thiu, lên men là biến đổi hoá học.', en: 'Ask one question: is there a new substance afterwards? Changes of state, shape and dissolving are physical. Burning, rusting, spoiling and fermenting are chemical.' } },
 
           { id: 'p-ash-error', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Hoa đốt một tờ giấy 5 g, chỉ còn chút tro rất nhẹ, rồi nói: "Lửa đã đốt mất nguyên tử của giấy." Thầy cô làm phép thử nào thì thấy Hoa sai?', en: 'Hoa burns a 5 g sheet of paper and only a little light ash is left. She says: "The fire destroyed the paper\'s atoms." Which test, done by a teacher, shows she is wrong?' },
+            prompt: { vi: 'Hoa đốt một tờ giấy 5\u00a0g, chỉ còn chút tro rất nhẹ, rồi nói: "Lửa đã đốt mất nguyên tử của giấy." Thầy cô làm phép thử nào thì thấy Hoa sai?', en: 'Hoa burns a 5 g sheet of paper and only a little light ash is left. She says: "The fire destroyed the paper\'s atoms." Which test, done by a teacher, shows she is wrong?' },
             options: [
               { text: { vi: 'Đốt giấy trong bình kín, cân cả bình trước và sau', en: 'Burn it in a sealed jar and weigh the jar before and after' }, correct: true,
                 feedback: { vi: 'Bình kín giữ lại cả khói và khí. Số cân của cả bình không đổi, nên nguyên tử vẫn còn đủ.', en: 'The sealed jar keeps the smoke and gases in. The whole jar weighs the same, so all the atoms are still there.' } },
@@ -475,7 +453,7 @@
               { text: { vi: 'Mỗi nguyên tử N liên kết với một nguyên tử O', en: 'Each N atom bonds with one O atom' } },
               { text: { vi: 'Có các phân tử NO trong không khí', en: 'There are NO molecules in the air' } }
             ],
-            wrongFeedback: { vi: 'Nguyên tử phải tách khỏi phân tử cũ rồi mới ghép thành phân tử mới được. Con nhớ lại thứ tự tách rồi ghép ở máy thí nghiệm nhé.', en: 'Atoms must leave the old molecules before they can join into new ones. Remember the order in the lab: take apart, then join.' },
+            wrongFeedback: { vi: 'Con hỏi ở từng bước: nguyên tử N lúc này còn bị giữ trong phân tử cũ không? Nếu còn thì đã nối với O được chưa?', en: 'Ask at each step: is the N atom still held in its old molecule? If so, can it join an O yet?' },
             explain: { vi: 'Liên kết cũ bị phá vỡ, liên kết mới hình thành, nhờ đó phân tử chất phản ứng biến thành phân tử sản phẩm.', en: 'Old bonds break and new bonds form: reactant molecules turn into product molecules.' } },
 
           { id: 'p-excess', type: 'mcq', kind: 'what-if',
@@ -483,8 +461,8 @@
             options: [
               { text: { vi: '2 phân tử H₂O và 1 phân tử H₂ còn dư', en: '2 H₂O molecules and 1 H₂ molecule left over' }, correct: true, feedback: { vi: '1 phân tử O₂ chỉ có 2 nguyên tử O, đủ cho 2 phân tử nước. Phân tử H₂ thứ ba không có O để ghép nên còn nguyên.', en: '1 O₂ molecule has only 2 O atoms, enough for 2 water molecules. The third H₂ has no O to join, so it stays as it is.' } },
               { text: { vi: '3 phân tử H₂O, vì có 3 phân tử H₂', en: '3 H₂O molecules, because there are 3 H₂' }, feedback: { vi: '3 phân tử H₂O cần 3 nguyên tử O, nhưng chỉ có 2. Phản ứng không tạo thêm được nguyên tử O.', en: '3 H₂O would need 3 O atoms, but there are only 2. A reaction cannot make extra O atoms.' } },
-              { text: { vi: '2 phân tử H₂O, phân tử H₂ thừa biến mất', en: '2 H₂O molecules; the extra H₂ disappears' }, feedback: { vi: 'Nguyên tử không biến mất. Phân tử H₂ không phản ứng vẫn còn đó, chỉ là thừa ra.', en: 'Atoms do not vanish. The H₂ molecule that did not react is still there, just left over.' } },
-              { text: { vi: 'Không phản ứng, vì số phân tử không khớp', en: 'No reaction, because the numbers do not match' }, feedback: { vi: 'Các chất vẫn phản ứng với nhau cho tới khi một chất hết. Ở đây O₂ hết trước.', en: 'The substances still react until one of them runs out. Here O₂ runs out first.' } }
+              { text: { vi: '2 phân tử H₂O, phân tử H₂ thừa biến mất', en: '2 H₂O molecules; the extra H₂ disappears' }, feedback: { vi: 'Vậy hai nguyên tử H của phân tử thừa đi đâu? Phản ứng không làm mất nguyên tử.', en: 'Then where did the two H atoms of the extra molecule go? A reaction does not destroy atoms.' } },
+              { text: { vi: 'Không phản ứng, vì số phân tử không khớp', en: 'No reaction, because the numbers do not match' }, feedback: { vi: 'Số phân tử không cần vừa khít. Các chất vẫn phản ứng cho tới khi một chất hết.', en: 'The numbers need not match exactly. The substances react until one of them runs out.' } }
             ],
             explain: { vi: 'Phản ứng dừng khi một chất phản ứng đã hết. Chất còn thừa vẫn nằm đó, không biến mất.', en: 'A reaction stops when one reactant is used up. The leftover substance is still there; it does not vanish.' } },
 
@@ -537,7 +515,7 @@
               { text: { vi: 'Muối nở tan dần vào nước, không sủi bọt khí', en: 'Baking soda dissolves in water without fizzing' }, correct: true,
                 feedback: { vi: 'Nước lọc không có acid như giấm nên không sinh ra khí carbon dioxide. Muối nở chỉ tan vào nước.', en: 'Plain water has no acid, unlike vinegar, so no carbon dioxide forms. The baking soda just dissolves.' } },
               { text: { vi: 'Vẫn sủi bọt khí mạnh giống hệt khi đổ giấm ăn', en: 'It fizzes just as strongly as it does with vinegar' },
-                feedback: { vi: 'Bọt khí carbon dioxide chỉ sinh ra khi muối nở phản ứng với acid trong giấm, không xảy ra với nước lọc nguội.', en: 'Carbon dioxide bubbles form when baking soda reacts with vinegar\'s acid, not with plain cool water.' } },
+                feedback: { vi: 'Ở cốc giấm, carbon dioxide sinh ra nhờ acid trong giấm. Nước lọc có acid ấy không?', en: 'With vinegar, the acid is what makes carbon dioxide form. Does plain water have that acid?' } },
               { text: { vi: 'Muối nở biến mất hẳn nên đã thành chất mới', en: 'Baking soda vanishes into a brand-new substance' },
                 feedback: { vi: 'Muối nở vẫn còn trong nước. Để nước bay hơi ở nhiệt độ thường, con lại thấy bột trắng muối nở.', en: 'The baking soda is still in the water. Let the water evaporate at room temperature and the white powder is back.' } }
             ],
@@ -571,7 +549,7 @@
               { text: { vi: 'Sơn ngăn sắt tiếp xúc với nước và oxygen', en: 'Paint keeps water and oxygen away from the iron' }, correct: true,
                 feedback: { vi: 'Sắt chỉ gỉ khi gặp cả nước và oxygen. Lớp sơn ngăn sắt tiếp xúc với nước và oxygen nên phản ứng không xảy ra.', en: 'Iron rusts only when it meets both water and oxygen. The paint blocks them, so the reaction cannot happen.' } },
               { text: { vi: 'Sơn làm sắt cứng hơn nên không gỉ được', en: 'Paint makes the iron harder so it cannot rust' },
-                feedback: { vi: 'Độ cứng không quyết định sắt có gỉ hay không. Gỉ là phản ứng của sắt với nước và oxygen.', en: 'Hardness does not decide rusting. Rust is a reaction of iron with water and oxygen.' } },
+                feedback: { vi: 'Con dao, cái búa rất cứng mà để ngoài mưa vẫn có thể gỉ. Cứng hay mềm không quyết định chuyện này.', en: 'A knife or a hammer is very hard and can still rust in the rain. Hardness does not decide this.' } },
               { text: { vi: 'Sơn biến sắt thành một chất khác không bao giờ gỉ', en: 'Paint turns the iron into a substance that never rusts' },
                 feedback: { vi: 'Sơn chỉ phủ bên ngoài, sắt bên dưới vẫn là sắt. Cạo sơn đi, chỗ đó lại gỉ.', en: 'Paint only coats the outside; the iron under it is still iron. Scrape the paint off and that spot rusts again.' } },
               { text: { vi: 'Sơn phản ứng với gỉ cũ và làm gỉ biến mất', en: 'Paint reacts with old rust and makes it vanish' },
@@ -587,7 +565,7 @@
               { text: { vi: 'Để than góp chất tạo thành vôi sống', en: 'So the coal becomes part of the lime' },
                 feedback: { vi: 'Vôi sống CaO sinh ra từ đá vôi CaCO₃. Than chỉ là nguồn nhiệt.', en: 'Quicklime, CaO, comes from the limestone, CaCO₃. The coal is only the heat source.' } },
               { text: { vi: 'Để đá vôi toả nhiệt giữ than cháy', en: 'So the stone\'s heat keeps coal lit' },
-                feedback: { vi: 'Ngược lại: than cháy toả nhiệt, còn đá vôi nhận nhiệt.', en: 'The other way round: burning coal gives out heat and limestone takes it in.' } }
+                feedback: { vi: 'Nếu đá vôi tự toả nhiệt thì người ta đâu cần đốt than để nung nó.', en: 'If limestone gave out heat by itself, nobody would need to burn coal to heat it.' } }
             ],
             explain: { vi: 'Phản ứng toả nhiệt (than cháy) cấp nhiệt cho phản ứng thu nhiệt (nung đá vôi). Lò nung vôi rất nóng, có khí CO độc, và vôi sống ăn da: chỉ người lớn làm việc ở đó.', en: 'An exothermic reaction (burning coal) feeds an endothermic one (heating limestone). A lime kiln is very hot, gives off toxic CO gas, and quicklime burns skin: only adults work there.' } },
 
@@ -595,13 +573,13 @@
             prompt: { vi: 'Trứng luộc để nguội vẫn chín, không sống lại. Mỡ lợn để nguội thì đông trắng, đun lên lại chảy. Biến đổi nào là hoá học?', en: 'A boiled egg stays cooked when it cools; it never turns raw again. Pork fat sets white when cool and melts again when heated. Which is a chemical change?' },
             options: [
               { text: { vi: 'Trứng chín là hoá học; mỡ đông là vật lí', en: 'Egg cooking is chemical; fat setting is physical' }, correct: true, feedback: { vi: 'Trứng chín tạo chất mới nên không trở lại như cũ được. Mỡ chỉ đổi qua lại giữa thể lỏng và thể rắn, vẫn là mỡ.', en: 'Cooking the egg makes new substances and cannot be undone. The fat only goes between liquid and solid; it is still fat.' } },
-              { text: { vi: 'Cả hai đều là hoá học, vì đều đổi sang màu trắng', en: 'Both are chemical changes because both turn solid white' }, feedback: { vi: 'Mỡ đông trắng chỉ là đổi thể, đun lại thì chảy trong như cũ. Đổi màu chỉ là gợi ý, không tự chứng minh có chất mới.', en: 'The fat turning white is only a change of state: heat it and it is clear again. Colour is only a hint, not proof.' } },
-              { text: { vi: 'Cả hai đều là vật lí, vì đều do nhiệt', en: 'Both are physical because both depend on heat' }, feedback: { vi: 'Nhiệt gây ra cả hai loại biến đổi. Trứng chín không trở lại thành trứng sống được vì đã có chất mới.', en: 'Heat causes both kinds of change. A cooked egg cannot become raw again: new substances formed.' } },
-              { text: { vi: 'Mỡ đông là hoá học; trứng chín là vật lí', en: 'Fat setting is chemical; egg cooking is physical' }, feedback: { vi: 'Con nhầm ngược rồi. Mỡ đông rồi đun lên lại chảy như cũ, còn trứng chín thì không quay lại được.', en: 'The other way round. The fat sets and melts back again; the cooked egg cannot go back.' } }
+              { text: { vi: 'Cả hai đều là hoá học, vì đều đổi sang màu trắng', en: 'Both are chemical changes because both turn solid white' }, feedback: { vi: 'Màu chỉ là gợi ý, chưa chứng minh có chất mới. Con thử hỏi xem thứ nào trở lại như cũ được.', en: 'Colour is only a hint, not proof of a new substance. Ask which of the two can go back.' } },
+              { text: { vi: 'Cả hai đều là vật lí, vì đều do nhiệt', en: 'Both are physical because both depend on heat' }, feedback: { vi: 'Nhiệt gây ra được cả hai loại biến đổi, nên chưa đủ để kết luận. Con xem thứ nào trở lại như cũ được.', en: 'Heat can cause both kinds of change, so it settles nothing. Check which of the two can go back.' } },
+              { text: { vi: 'Mỡ đông là hoá học; trứng chín là vật lí', en: 'Fat setting is chemical; egg cooking is physical' }, feedback: { vi: 'Con đọc lại đề. Mỡ đông đun lên thì sao? Trứng chín để nguội thì sao?', en: 'Read the question again. What happens when set fat is heated? And when a cooked egg cools?' } }
             ],
             explain: { vi: 'Có một mẹo nhỏ là biến đổi vật lí thường dễ trở lại như cũ (đông rồi chảy, tan rồi cô cạn), còn biến đổi hoá học thì thường không.', en: 'A tip: physical changes are usually easy to reverse (set then melt, dissolve then dry). Chemical changes usually are not.' } }
         ],
-        mission: { vi: 'Con làm cùng bố mẹ nhé: cho một thìa muối nở (baking soda) vào cốc, rồi rót từ từ vài thìa giấm ăn. Quan sát bọt khí và sờ nhẹ vào thành cốc. Con thấy dấu hiệu nào? Bọt ấy là chất cũ hay chất mới? Nhớ đừng nếm hỗn hợp.', en: 'With a parent: put a spoon of baking soda in a glass, then slowly pour in a few spoons of vinegar. Watch the bubbles and gently touch the side of the glass. Which signs do you notice? Are the bubbles an old substance or a new one? Do not taste the mixture.' }
+        mission: { vi: 'Con đi quanh nhà, tìm ba biến đổi vật lí và ba biến đổi hoá học đang có sẵn. Cạnh mỗi thứ, con ghi bằng chứng: chất cũ còn đó, hay đã có chất mới? Thứ nào chưa chắc thì đánh dấu hỏi rồi bàn với bố mẹ. Con chỉ quan sát thôi, không châm lửa, không trộn hay nếm thứ gì để thử.', en: 'Walk around your home and find three physical changes and three chemical changes that are already there. Next to each, write your evidence: is the old substance still there, or is there a new one? Put a question mark on any you are unsure of and talk it over with a parent. Only look: do not light, mix or taste anything to test it.' }
       },
 
       /* 7 ---------------------------------------------------------------- */

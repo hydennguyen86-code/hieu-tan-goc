@@ -1,14 +1,9 @@
 /* [Opus] b8-digestion widgets (KHTN 8, Chương VII): "b8-digestion/food-journey".
  *
- * Two views, all buttons (no dragging):
- *   1. "journey": nothing is picked at first; pick one food (rice = starch, lean meat = protein, cooking oil = lipid, greens = fibre), then press
- *      "Đi tiếp" to move it one organ along the digestive tract: plate -> mouth -> pharynx -> oesophagus -> stomach ->
- *      small intestine -> large intestine -> anus. The organ glows on the body picture; a second picture shows the
- *      nutrient: a long chain (whole), partly cut (partial), cut into the simplest units (small), or gone into the
- *      blood / lymph (absorbed). Starch starts in the mouth, protein in the stomach, lipid in the small intestine;
- *      all three finish in the small intestine. Fibre is never digested and leaves as part of the faeces.
- *   2. "tray": put up to 5 dishes on a lunch tray. balanced(tray) checks the groups: starchy food, protein food and
- *      vegetables / fruit must all be there; at most 1 fatty fried dish; no sweet drink; no group 3 times or more.
+ * Version 9: four games, guess first and only then see the result (where cutting starts; where a substance goes from the small
+ * intestine; what happens when a part is missing; is this tray balanced). Only the first guess of a case counts.
+ * Kept out of the lab because later questions ask for it: that saliva does the cutting (c-revise-starch), bile (c-liver, c-oil, p-bile),
+ * a gut without villi (p-smooth), constipation (p-fibre), a tray without vegetables or with a sweet drink (a-minh), glucose on its way (a-to-circulation).
  *
  * Pure model (no DOM, unit-tested): KL.widgets['b8-digestion/food-journey'].model
  *   ROUTE (7 organs of the tract, in order), ORGAN names, GLANDS ({ id, pours, outside, enzyme }), NUTRIENTS, FOODS, DISHES
@@ -311,7 +306,7 @@
     return gly(x, y) + tail(x + 18, y - 14) + tail(x + 22, y) + tail(x + 18, y + 14);
   }
   function drop(x, y, rx, ry) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + (ry || rx) + '" fill="#fef08a" fill-opacity="0.8" stroke="#ca8a04" stroke-width="2"/>'; }
-  function fibre(x, y) { return '<path class="fib" d="M' + x + ',' + y + ' q10,-10 20,0 t20,0 t20,0" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>'; }
+  function fibre(x, y) { return '<path class="fib" d="M' + x + ',' + y + ' q10,-10 20,0 q10,10 20,0 q10,-10 20,0" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>'; }
   /** one villus: a finger standing on y = base, centred x, height h, width w; blood capillary inside (red up, blue down), lymph vessel in the middle */
   function villus(x, base, h, w, inside) {
     var r = w / 2, s = '<path class="villus" d="M' + n1(x - r) + ',' + base + ' L' + n1(x - r) + ',' + n1(base - h + r) + ' A' + r + ',' + r + ' 0 0 1 ' + n1(x + r) + ',' + n1(base - h + r) + ' L' + n1(x + r) + ',' + base +
@@ -325,241 +320,269 @@
     return s;
   }
 
-  /** the nutrient picture of the journey, 400 x 130: gut on the left (x 16..290), a vessel on the right (x 306..388) */
-  function stateSvg(n, state, place) {
-    var s = '<svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="130" rx="14" fill="#f8fafc"/>' +
-      '<rect x="12" y="10" width="282" height="110" rx="12" fill="#fff1f2" stroke="#fda4af" stroke-width="2"/>';
-    var lym = n === 'lipid', vessel = '<rect class="vessel" x="306" y="10" width="82" height="110" rx="12" fill="' + (lym ? '#fef9c3' : '#fee2e2') + '" stroke="' + (lym ? C.lymph : C.blood) + '" stroke-width="3"/>';
-    s += vessel;
-    var i;
-    if (n === 'starch') {
-      if (state === 'whole') s += starch(52, 65, 6, 40, 12);
-      else if (state === 'partial') s += starch(40, 65, 4, 34, 12) + starch(206, 65, 2, 34, 12);
-      else if (state === 'small') for (i = 0; i < 6; i++) s += glu(40 + i * 42, 65, 12);
-      else for (i = 0; i < 6; i++) s += glu(330 + (i % 2) * 34, 32 + Math.floor(i / 2) * 33, 11);
-    } else if (n === 'protein') {
-      if (state === 'whole') s += protein(52, 65, 6, 40, 0, 11);
-      else if (state === 'partial') s += protein(40, 65, 3, 32, 0, 11) + protein(176, 65, 3, 32, 3, 11);
-      else if (state === 'small') for (i = 0; i < 6; i++) s += aa(40 + i * 42, 65, i, 11);
-      else for (i = 0; i < 6; i++) s += aa(330 + (i % 2) * 34, 32 + Math.floor(i / 2) * 33, i, 11);
-    } else if (n === 'lipid') {
-      if (state === 'whole') s += drop(150, 65, 110, 46) + lipid(100, 65) + lipid(170, 65);
-      else if (state === 'small') s += drop(46, 65, 30, 24) + drop(108, 92, 20, 16) + lipid(134, 50, true) + lipid(210, 72, true);
-      else s += g(312, 30, 0.7, lipid(10, 20, true)) + g(312, 72, 0.7, lipid(10, 20, true));
-    } else if (n === 'fibre') {
-      if (place === 'anus') s += fibre(150, 50) + fibre(170, 80) + arrow(240, 65, 280, 65, '#92400e', 4);
-      else s += fibre(40, 40) + fibre(110, 70) + fibre(60, 98) + fibre(190, 52) + fibre(200, 92);
-    }
-    return s + '</svg>';
-  }
-
   model.draw = {
     T: T, arrow: arrow, g: g, body: body, icon: icon, ICON: ICON, C: C, P: P, SPOT: SPOT, PIN: PIN, tube: tube,
     glu: glu, starch: starch, aa: aa, protein: protein, lipid: lipid, gly: gly, tail: tail, drop: drop, fibre: fibre, villus: villus,
-    stateSvg: stateSvg, esc: esc, n1: n1
+    esc: esc, n1: n1
+  };
+
+  /* ---------------------------------------------------------------- the four games */
+  function q(v, e) { return { vi: v, en: e }; }
+
+  /** First tries of a group of cases. A miss locks the case until a NEW case is right the first time;
+   *  when every case left is locked, all of them open again. */
+  function marks(ids) {
+    var ok = {}, lock = {};
+    return {
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
+          }
+        }
+        return out;
+      }
+    };
+  }
+
+  /* game 1: the organ where enzymes start cutting this nutrient */
+  var START_L = { mouth: ORGAN.mouth, stomach: ORGAN.stomach, small: ORGAN.small };
+  var START = [
+    { id: 'potato', nutrient: 'starch', result: 'mouth', order: ['mouth', 'small', 'stomach'], name: q('Khoai lang luộc', 'Boiled sweet potato'),
+      say: q('Khoai lang luộc có nhiều tinh bột. Chuỗi tinh bột bắt đầu bị cắt ở đâu?', 'Boiled sweet potato is rich in starch. Where does the starch chain start to be cut?'),
+      why: q('Mới ở đây mà một phần chuỗi đã ngắn đi. Phần còn lại tới ruột non mới thành glucose.', 'Already here part of the chain is shorter. The rest becomes glucose only in the small intestine.') },
+    { id: 'butter', nutrient: 'lipid', result: 'small', order: ['stomach', 'mouth', 'small'], name: q('Miếng bơ', 'A piece of butter'),
+      say: q('Bơ gần như toàn lipid. Phần lớn lipid bắt đầu bị cắt ở đâu?', 'Butter is almost all lipid. Where does most of the lipid start to be cut?'),
+      why: q('Trước đó giọt mỡ gần như giữ nguyên. Tới đây lipid mới tách thành glycerol và acid béo.', 'Before this the fat drop hardly changes. Here the lipid comes apart into glycerol and fatty acids.') },
+    { id: 'egg', nutrient: 'protein', result: 'stomach', order: ['small', 'mouth', 'stomach'], name: q('Trứng luộc', 'A boiled egg'),
+      say: q('Lòng trắng trứng có nhiều protein. Chuỗi protein bắt đầu bị cắt ở đâu?', 'Egg white is rich in protein. Where does the protein chain start to be cut?'),
+      why: q('Răng chỉ nghiền trứng nhỏ ra. Tới đây chuỗi dài mới thành những chuỗi ngắn hơn.', 'Teeth only grind the egg into bits. Here the long chain becomes shorter chains.') },
+    { id: 'pork', nutrient: 'lipid', result: 'small', order: ['mouth', 'small', 'stomach'], name: q('Mỡ thịt ba chỉ', 'Fat of pork belly'),
+      say: q('Phần trắng của thịt ba chỉ là mỡ. Phần lớn lipid ở đó bắt đầu bị cắt ở đâu?', 'The white part of pork belly is fat. Where does most of that lipid start to be cut?'),
+      why: q('Mỡ lợn hay bơ đều là lipid nên bị cắt ở cùng một chỗ. Đổi món không đổi chỗ cắt.', 'Pork fat and butter are both lipid, so they are cut in the same place. A new dish does not change that.') },
+    { id: 'bread', nutrient: 'starch', result: 'mouth', order: ['stomach', 'mouth', 'small'], name: q('Bánh mì không', 'Plain bread'),
+      say: q('Bánh mì làm từ bột mì, nhiều tinh bột. Chuỗi tinh bột bắt đầu bị cắt ở đâu?', 'Bread is made from wheat flour, rich in starch. Where does the starch chain start to be cut?'),
+      why: q('Bánh mì nhạt nhai lâu cũng hơi ngọt, vì một phần tinh bột đã thành đường.', 'Plain bread chewed for long also tastes slightly sweet, because part of the starch is now sugar.') },
+    { id: 'tofu', nutrient: 'protein', result: 'stomach', order: ['stomach', 'small', 'mouth'], name: q('Đậu phụ', 'Tofu'),
+      say: q('Đậu phụ là món từ thực vật, nhiều protein. Chuỗi protein bắt đầu bị cắt ở đâu?', 'Tofu comes from a plant and is rich in protein. Where does the protein chain start to be cut?'),
+      why: q('Protein của cây hay của con vật đều là chuỗi amino acid nên bắt đầu bị cắt ở cùng một chỗ.', 'Protein from plants or animals is a chain of amino acids, so cutting starts in the same place.') }
+  ];
+
+  /* game 2: where a substance goes from the small intestine */
+  var DEST_L = { blood: q('Vào máu', 'Into the blood'), lymph: q('Vào bạch huyết', 'Into the lymph'), out: q('Tới ruột già', 'To the large intestine') };
+  var DEST = [
+    { id: 'corn', look: 'fibre', result: 'out', order: ['blood', 'out', 'lymph'], name: q('Vỏ hạt ngô', 'Corn skins'),
+      say: q('Vỏ hạt ngô có nhiều cellulose, một loại chất xơ. Từ ruột non, phần lớn nó đi đâu?', 'Corn skins hold a lot of cellulose, a kind of fibre. Where does most of it go from the small intestine?'),
+      why: q('Người không có enzyme cắt cellulose. Chuỗi còn nguyên thì quá to để qua thành ruột.', 'Humans have no enzyme that cuts cellulose. An uncut chain is too big to cross the gut wall.') },
+    { id: 'shrimp', look: 'aa', result: 'blood', order: ['blood', 'lymph', 'out'], name: q('Protein của tôm', 'Shrimp protein'),
+      say: q('Protein của tôm đã bị cắt thành từng amino acid. Phần lớn amino acid đi đâu?', 'Shrimp protein has been cut into single amino acids. Where do most amino acids go?'),
+      why: q('Amino acid nhỏ và tan trong nước. Cơ thể dùng chúng để xây tế bào mới.', 'Amino acids are small and dissolve in water. The body uses them to build new cells.') },
+    { id: 'peanut', look: 'fa', result: 'lymph', order: ['lymph', 'out', 'blood'], name: q('Chất béo của lạc', 'Peanut fat'),
+      say: q('Chất béo của lạc đã bị cắt thành glycerol và acid béo. Phần lớn chúng đi đâu?', 'Peanut fat has been cut into glycerol and fatty acids. Where do most of them go?'),
+      why: q('Chất béo không hoà với nước nên đi đường riêng, mãi sau mới nhập vào dòng máu.', 'Fats do not mix with water, so they take a road of their own and join the bloodstream later.') },
+    { id: 'guava', look: 'vitc', result: 'blood', order: ['out', 'lymph', 'blood'], name: q('Vitamin C của ổi', 'Vitamin C in guava'),
+      say: q('Vitamin C của ổi là phân tử nhỏ, tan trong nước. Phần lớn nó đi đâu?', 'Vitamin C in guava is a small molecule that dissolves in water. Where does most of it go?'),
+      why: q('Nó đã nhỏ sẵn nên không cần enzyme cắt. Chất nào tan trong nước thì đi đường này.', 'It is small already, so no enzyme has to cut it. Substances that dissolve in water take this road.') },
+    { id: 'spinach', look: 'fibre', result: 'out', order: ['lymph', 'blood', 'out'], name: q('Sợi xơ rau muống', 'Water spinach fibre'),
+      say: q('Rau muống già hay dắt răng vì có nhiều sợi xơ. Từ ruột non, các sợi xơ ấy đi đâu?', 'Old water spinach gets stuck in teeth because of its fibres. Where do those fibres go from the small intestine?'),
+      why: q('Nhai kĩ thì sợi xơ ngắn hơn, nhưng enzyme của người vẫn không cắt được nó.', 'Good chewing makes the fibres shorter, but human enzymes still cannot cut them.') },
+    { id: 'salmon', look: 'vitd', result: 'lymph', order: ['out', 'lymph', 'blood'], name: q('Vitamin D của cá hồi', 'Vitamin D in salmon'),
+      say: q('Vitamin D của cá hồi không tan trong nước mà tan trong dầu mỡ. Phần lớn nó đi đâu?', 'Vitamin D in salmon does not dissolve in water; it dissolves in fat. Where does most of it go?'),
+      why: q('Tan trong dầu mỡ nên nó đi cùng đường với chất béo.', 'It dissolves in fat, so it takes the same road as fats.') }
+  ];
+
+  /* game 3: one part is missing or weak; top = chain that arrives, cut = what is left of it */
+  var LACK_L = { swap: q('Chỗ khác cắt thay được', 'Another part can cut it'), uncut: q('Có chất không được cắt hết', 'Something stays uncut'), water: q('Mất nhiều nước hơn', 'More water is lost') };
+  var LACK = [
+    { id: 'dry', at: 'salivary', result: 'swap', order: ['uncut', 'swap', 'water'], top: [6], cut: [1, 1, 1, 1, 1, 1], name: q('Khô miệng', 'A dry mouth'),
+      say: q('Bà Tư uống một loại thuốc làm khô miệng, nước bọt rất ít. Tinh bột trong bát cháo của bà sẽ ra sao?', 'A medicine gives Grandma Tu a dry mouth with very little saliva. What happens to the starch in her porridge?'),
+      why: q('Ruột non mới là nơi cắt phần lớn tinh bột. Nhưng khô miệng thì khó nhai nuốt, dễ sâu răng.', 'Most starch is cut in the small intestine anyway. Still, a dry mouth makes eating hard and teeth decay easily.') },
+    { id: 'colon', at: 'large', result: 'water', order: ['uncut', 'water', 'swap'], name: q('Đã cắt ruột già', 'No large intestine'),
+      say: q('Chú Sáu đã mổ cắt ruột già. Chất bã đi thẳng từ ruột non ra một chiếc túi. Điều gì dễ xảy ra?', 'Uncle Sau has had his large intestine removed. Waste goes straight from the small intestine into a bag. What easily happens?'),
+      why: q('Thiếu nơi lấy lại nước cuối cùng, chất bã còn lỏng. Chú phải uống nước theo lời bác sĩ.', 'The last place that takes back water is gone, so the waste stays runny. He must drink as his doctor advises.') },
+    { id: 'pancreas', at: 'pancreas', result: 'uncut', order: ['uncut', 'water', 'swap'], top: [6], cut: [4, 2], name: q('Tuỵ thiếu enzyme', 'Too few pancreas enzymes'),
+      say: q('Tuỵ của cô Năm bị bệnh, tiết quá ít enzyme. Bữa ăn của cô qua ruột non sẽ ra sao?', 'Aunt Nam has a sick pancreas that makes too few enzymes. What happens to her meal in the small intestine?'),
+      why: q('Tuỵ góp phần lớn enzyme cho ruột non. Thiếu chúng, cô ăn đủ mà vẫn hấp thụ được ít. Bệnh này cần bác sĩ chữa.', 'The pancreas supplies most enzymes there. Without them she eats enough but absorbs little. This needs a doctor.') },
+    { id: 'sucrase', at: 'small', result: 'uncut', order: ['uncut', 'swap', 'water'], top: [2], cut: [2], name: q('Thiếu một enzyme', 'One enzyme missing'),
+      say: q('Em Mây sinh ra đã thiếu enzyme cắt đường mía ở ruột non. Các enzyme khác vẫn đủ. Đường mía em ăn sẽ ra sao?', 'Little May was born without the small-intestine enzyme that cuts cane sugar. Her other enzymes are fine. What happens to the cane sugar she eats?'),
+      why: q('Mỗi enzyme chỉ hợp với vài chất, nên enzyme khác không làm thay. Đường còn nguyên trôi xuống ruột già và gây đau bụng.', 'Each enzyme fits only a few substances, so others cannot step in. The uncut sugar moves on and causes a stomach ache.') },
+    { id: 'stomach', at: 'stomach', result: 'swap', order: ['water', 'uncut', 'swap'], top: [6], cut: [1, 1, 1, 1, 1, 1], protein: true, name: q('Đã cắt dạ dày', 'No stomach'),
+      say: q('Ông Ba phải mổ cắt toàn bộ dạ dày. Ông vẫn ăn cá. Protein của cá sẽ ra sao?', 'Mr Ba had his whole stomach removed. He still eats fish. What happens to the fish protein?'),
+      why: q('Ở ruột non cũng có enzyme cắt protein. Nhưng ông mất chỗ chứa nên phải ăn từng bữa nhỏ và theo dõi với bác sĩ.', 'The small intestine has protein-cutting enzymes too. But with no store, he must eat small meals and see his doctor.') },
+    { id: 'rush', at: 'large', fast: true, result: 'water', order: ['swap', 'uncut', 'water'], name: q('Đi ngoài phân lỏng', 'Runny stools'),
+      say: q('Bị tiêu chảy, chất bã chạy qua ruột già quá nhanh. Điều gì dễ xảy ra?', 'With diarrhoea, waste rushes through the large intestine. What easily happens?'),
+      why: q('Ruột già không kịp lấy lại nước. Đi ngoài phân lỏng nhiều lần thì con báo ngay người lớn.', 'The large intestine has no time to take water back. If you pass runny stools many times, tell an adult at once.') }
+  ];
+
+  /* game 4: judge a tray by the rules of balanced() */
+  var TRAY_L = { ok: q('Đã cân đối', 'Balanced'), miss: q('Thiếu một nhóm chính', 'A main group is missing'), much: q('Có nhóm quá nhiều', 'Too much of one group') };
+  var TRAY = [
+    { id: 'sweetpotato', tray: ['potato', 'meat', 'greens'], result: 'ok', order: ['much', 'miss', 'ok'], name: q('Khay khoai lang', 'Sweet potato tray'),
+      say: q('Khoai lang, thịt, rau xanh. Khay này không có cơm. Con chấm thế nào?', 'Sweet potato, meat, greens. There is no rice. How do you judge it?'),
+      why: q('Khoai lang đã lo phần tinh bột nên thiếu cơm cũng không sao.', 'Sweet potato fills the starchy group, so going without rice is fine.') },
+    { id: 'fishfruit', tray: ['fish', 'greens', 'banana'], result: 'miss', order: ['miss', 'ok', 'much'], name: q('Khay cá', 'Fish tray'),
+      say: q('Cá, rau xanh, chuối. Con chấm khay này thế nào?', 'Fish, greens, a banana. How do you judge it?'),
+      why: q('Không có món tinh bột nào, là nguồn năng lượng chính của bữa ăn.', 'There is no starchy food, the main source of energy in a meal.') },
+    { id: 'friestwice', tray: ['rice', 'fish', 'greens', 'fries', 'fries'], result: 'much', order: ['much', 'miss', 'ok'], name: q('Khay hai món chiên', 'Tray with two fried dishes'),
+      say: q('Cơm, cá, rau xanh và hai phần đồ chiên. Con chấm khay này thế nào?', 'Rice, fish, greens and two helpings of fried food. How do you judge it?'),
+      why: q('Ba nhóm chính đã đủ, nhưng hai phần đồ chiên thì quá nhiều dầu mỡ.', 'The three main groups are there, but two fried helpings bring too much fat.') },
+    { id: 'breadfries', tray: ['bread', 'meat', 'greens', 'fries'], result: 'ok', order: ['miss', 'ok', 'much'], name: q('Khay bánh mì', 'Bread tray'),
+      say: q('Bánh mì, thịt, rau xanh và một phần đồ chiên. Con chấm khay này thế nào?', 'Bread, meat, greens and one helping of fried food. How do you judge it?'),
+      why: q('Dầu mỡ không phải thứ cấm, chỉ nên ăn ít. Một món chiên vẫn nằm trong luật.', 'Fat is not forbidden, just eat a little. One fried dish is within the rules.') },
+    { id: 'threecarbs', tray: ['rice', 'bread', 'potato', 'meat', 'greens'], result: 'much', order: ['ok', 'much', 'miss'], name: q('Khay năm món', 'Tray of five dishes'),
+      say: q('Cơm, bánh mì, khoai lang, thịt, rau xanh. Con chấm khay này thế nào?', 'Rice, bread, sweet potato, meat, greens. How do you judge it?'),
+      why: q('Ba món đều là tinh bột. Chỉ cần giữ lại một món là vừa.', 'Three of them are starchy food. Keeping just one would do.') },
+    { id: 'twocarbs', tray: ['bread', 'potato', 'greens', 'banana'], result: 'miss', order: ['ok', 'much', 'miss'], name: q('Khay bốn món', 'Tray of four dishes'),
+      say: q('Bánh mì, khoai lang, rau xanh, chuối. Con chấm khay này thế nào?', 'Bread, sweet potato, greens, a banana. How do you judge it?'),
+      why: q('Bốn món mà chưa có món chất đạm nào để cơ thể lớn lên.', 'Four dishes, yet none is a protein food to help the body grow.') }
+  ];
+
+  /* ---------- pictures of the games ---------- */
+  function back(h) { return '<rect width="400" height="' + h + '" rx="16" fill="#f8fafc"/>'; }
+  var SMALL_K = 0.52;
+  function person(o, more) { return g(80 - 200 * SMALL_K, 12, SMALL_K, body(o) + (more || '')); }
+  var AT = { mouth: q('Ở miệng', 'Mouth'), stomach: q('Ở dạ dày', 'Stomach'), small: q('Ở ruột non', 'Small intestine') };
+  function drawStart(c, open) {
+    var n = c.nutrient, s = back(262) + person({ glands: false, hl: open ? c.result : null, bolus: open ? c.result : null });
+    s += T(272, 32, 'Trên đĩa', 'On the plate', 23, '#475569') + arrow(272, 112, 272, 140, '#64748b', 4);
+    s += '<g class="before">' + (n === 'starch' ? starch(182, 84, 6, 36, 11) : n === 'protein' ? protein(182, 84, 6, 36, 0, 11) : drop(272, 84, 56, 24) + lipid(252, 84)) + '</g>';
+    if (!open) return s + T(272, 214, '?', '?', 46, '#475569');
+    s += T(272, 170, AT[c.result].vi, AT[c.result].en, 23, '#0f766e') + '<g class="after">';
+    if (n === 'starch') s += starch(176, 224, 4, 32, 11) + starch(328, 224, 2, 32, 11);
+    else if (n === 'protein') s += protein(182, 224, 3, 32, 0, 11) + protein(298, 224, 3, 32, 3, 11);
+    else s += drop(178, 224, 14, 12) + lipid(212, 224, true) + lipid(304, 224, true);
+    return s + '</g>';
+  }
+  function speck(look, x, y) {
+    if (look === 'aa') return aa(x, y, 1, 11);
+    if (look === 'fa') return '<circle cx="' + x + '" cy="' + y + '" r="23" fill="#fff" stroke="#a16207" stroke-width="2"/>' + tail(x - 17, y + 2);
+    if (look === 'fibre') return fibre(x - 30, y);
+    return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="' + (look === 'vitc' ? '#fb923c' : '#facc15') + '" stroke="#7c2d12" stroke-width="2"/>';
+  }
+  function drawDest(c, open) {
+    var s = back(292) + '<rect x="14" y="262" width="372" height="18" rx="6" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/>' + villus(200, 264, 198, 88, true);
+    s += '<path d="M112,186 H174" stroke="' + C.blood + '" stroke-width="2"/>' + T(104, 192, 'Máu', 'Blood', 23, C.blood, 'end') +
+      '<path d="M244,186 H203" stroke="#a16207" stroke-width="2"/>' + T(253, 192, 'Bạch huyết', 'Lymph', 22, '#a16207', 'start');
+    var to = { blood: [176, 142], lymph: [200, 142], out: [346, 34] }[c.result];
+    if (!open) return s + '<g class="speck" data-at="lumen">' + speck(c.look, 60, 34) + '</g>' + T(112, 96, '?', '?', 46, '#475569');
+    return s + (c.result === 'out' ? arrow(104, 34, 298, 34, '#92400e', 5) : c.result === 'blood' ? arrow(84, 48, 150, 116, '#64748b', 5) : arrow(84, 40, 178, 112, '#64748b', 5)) +
+      '<g class="speck" data-at="' + c.result + '">' + speck(c.look, to[0], to[1]) + '</g>';
+  }
+  function row(sizes, y, isProtein) {   // chains of the given sizes side by side, centred on x = 272
+    var step = sizes.length === 6 ? 38 : 32, wide = (sizes.reduce(function (a, b) { return a + b; }, 0) - 1) * step + (sizes.length > 1 && sizes[0] > 1 ? 14 : 0), x = 272 - wide / 2, s = '', c0 = 0;
+    sizes.forEach(function (n) { s += isProtein ? protein(x, y, n, step, c0, 11) : starch(x, y, n, step, 11); x += n * step + (n > 1 ? 14 : 0); c0 += n; });
+    return s;
+  }
+  function drawLack(c, open) {
+    var p = c.at === 'pancreas' ? [216, 273] : c.at === 'large' ? [270, 350] : c.at === 'small' ? [202, 347] : c.at === 'stomach' ? [250, 226] : PIN.salivary;
+    var mark = c.fast ? '<path class="fast" d="M254,318 l16,16 l16,-16 M254,340 l16,16 l16,-16 M254,362 l16,16 l16,-16" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' : '<g class="missing">' + icon('cross', p[0], p[1], 1.5) + '</g>';
+    var s = back(256) + person({ hl: open && c.result === 'swap' ? 'small' : null }, mark), i;
+    if (!open) return s + T(272, 146, '?', '?', 60, '#475569');
+    s += '<g class="end end-' + c.result + '">';
+    if (c.result === 'water') { for (i = 0; i < 3; i++) s += icon('water', 200 + i * 72, 84, 1) + arrow(200 + i * 72, 124, 200 + i * 72, 176, '#0369a1', 5); return s + '</g>'; }
+    return s + row(c.top, 76, c.protein) + arrow(272, 104, 272, 146, '#64748b', 5) + row(c.cut, 176, c.protein) + '</g>';
+  }
+  function drawTrayCase(c, open) {
+    var s = back(268) + '<rect x="10" y="12" width="380" height="126" rx="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>', n = c.tray.length, r = model.balanced(c.tray).groups;
+    c.tray.forEach(function (d, i) { s += '<g class="dish dish-' + d + '">' + icon(d, 200 + (i - (n - 1) / 2) * 72, 76, 0.95) + '</g>'; });
+    if (!open) return s + T(200, 218, '?', '?', 46, '#475569');
+    return s + [['carb', 72], ['protein', 200], ['veg', 328]].map(function (k) {
+      return T(k[1], 170, GROUP[k[0]].vi, k[0] === 'veg' ? 'veg, fruit' : k[0] === 'carb' ? 'starchy' : 'protein', 23, INK) + T(k[1], 238, String(r[k[0]]), String(r[k[0]]), 32, '#0369a1');
+    }).join('');
+  }
+
+  var NEED = 4;
+  var GAMES = {
+    start: { task: 'rice', list: START, draw: drawStart, height: 262, labels: START_L, tab: q('1. Bắt đầu cắt ở đâu?', '1. Where does cutting start?'),
+      note: q('Chuỗi hạt là mô hình của phân tử. Enzyme cắt chuỗi dài thành chuỗi ngắn, rồi thành hạt rời.', 'The bead chains are models of molecules. Enzymes cut long chains into short ones, then into single beads.'),
+      alt: q('Cơ thể nhìn từ phía trước và phân tử của món ăn lúc còn trên đĩa; đoán xong mới thấy chỗ cắt', 'A body from the front and the molecule on the plate; where it is cut shows only after the guess') },
+    dest: { task: 'meat', list: DEST, draw: drawDest, height: 292, labels: DEST_L, tab: q('2. Rồi đi đâu?', '2. Where does it go next?'),
+      note: q('Hình phóng to một lông ruột, “ngón tay” tí hon ở mặt trong ruột non. Bên trong có mạch máu và mạch bạch huyết.', 'The picture enlarges one villus, a tiny “finger” inside the small intestine. It holds blood vessels and a lymph vessel.'),
+      alt: q('Một lông ruột phóng to có mạch máu và mạch bạch huyết; đoán xong mới thấy chất ấy đi đâu', 'One enlarged villus with blood and lymph vessels; where the substance goes shows only after the guess') },
+    lack: { task: 'oil', list: LACK, draw: drawLack, height: 256, labels: LACK_L, tab: q('3. Thiếu một phần thì sao?', '3. What if a part is missing?'),
+      note: q('Dấu × đỏ là phần bị cắt bỏ hoặc làm việc kém. Mũi tên đỏ là chất bã chạy quá nhanh.', 'The red × marks a part that is gone or works badly. Red arrows mean waste rushing through.'),
+      alt: q('Cơ thể nhìn từ phía trước, phần bị thiếu có dấu đỏ; đoán xong mới thấy điều xảy ra', 'A body from the front with the missing part marked in red; what happens shows only after the guess') },
+    tray: { task: 'tray', list: TRAY, draw: drawTrayCase, height: 268, labels: TRAY_L, tab: q('4. Chấm khay ăn', '4. Judge the tray'),
+      note: q('Luật chấm của trò này: đủ tinh bột, chất đạm, rau quả; không nhóm nào tới 3 món; nhiều nhất 1 món chiên.', 'Rules of this game: starchy food, protein food and vegetables or fruit are all there; no group has 3 dishes; at most 1 fried dish.'),
+      alt: q('Một khay ăn; đoán xong mới thấy số món của mỗi nhóm', 'A lunch tray; the count for each group shows only after the guess') }
   };
 
   /* ---------------------------------------------------------------- widget */
-  /* What happens at each stop. What the enzymes do is left to the picture and the food line; no stop says "no enzyme here". */
-  var DO = {
-    mouth: { vi: 'Răng cắn, nghiền thức ăn; lưỡi đảo trộn với nước bọt.', en: 'Teeth bite and grind the food; the tongue mixes it with saliva.' },
-    pharynx: { vi: 'Con nuốt, viên thức ăn đi qua hầu vào thực quản. Hình chất dinh dưỡng có đổi không?', en: 'You swallow, and the ball of food passes through the pharynx into the oesophagus. Has the nutrient picture changed?' },
-    esophagus: { vi: 'Cơ co bóp từng đợt, đẩy thức ăn đi. Hình chất dinh dưỡng có đổi không?', en: 'Muscles squeeze in waves and push the food along. Has the nutrient picture changed?' },
-    stomach: { vi: 'Dạ dày co bóp, nhào trộn thức ăn với dịch vị. Acid trong dịch vị diệt bớt vi khuẩn.', en: 'The stomach churns the food with gastric juice. The acid in the juice kills many germs.' },
-    small: { vi: 'Ba loại dịch cùng đổ vào ruột non. Con so hình chất dinh dưỡng với chặng trước.', en: 'Three juices pour into the small intestine. Compare the nutrient picture with the stop before.' },
-    large: { vi: 'Ruột già hấp thụ thêm nước. Phần không tiêu hoá được tạo thành phân.', en: 'The large intestine takes back more water. What could not be digested becomes faeces.' },
-    anus: { vi: 'Phân thải ra ngoài qua hậu môn.', en: 'The faeces leave the body through the anus.' }
-  };
-  function foodMsg(food, place) {
-    var n = food.nutrient, st = model.stateAt(n, place);
-    var M = {
-      rice: {
-        whole: { vi: 'Cơm có nhiều tinh bột, là chuỗi dài gồm nhiều đơn vị glucose nối nhau.', en: 'Rice is rich in starch: a long chain of many glucose units joined together.' },
-        partial: place === 'mouth'
-          ? { vi: 'Một phần chuỗi đã ngắn đi: có cả đoạn chỉ còn 2 đơn vị, gọi là đường đôi.', en: 'Part of the chain is shorter now: one piece has only 2 units and is called a double sugar.' }
-          : { vi: 'Tinh bột vẫn như lúc rời khỏi miệng.', en: 'The starch is still as it was when it left the mouth.' },
-        small: { vi: 'Ở ruột non, tinh bột bị cắt hết thành glucose, chất đơn giản nhất. Glucose thấm vào máu.', en: 'In the small intestine all the starch is cut into glucose, the simplest unit. Glucose passes into the blood.' },
-        absorbed: { vi: 'Glucose đã vào máu. Trong ruột không còn tinh bột.', en: 'The glucose is in the blood. No starch is left in the gut.' }
-      },
-      meat: {
-        whole: place === 'plate'
-          ? { vi: 'Thịt nạc có nhiều protein, là chuỗi dài gồm nhiều amino acid.', en: 'Lean meat is rich in protein: a long chain of many amino acids.' }
-          : { vi: 'Thịt mới bị nghiền nhỏ (cơ học). Protein chưa bị cắt (hoá học).', en: 'The meat is only ground into small bits (mechanical). The protein is not cut yet (chemical).' },
-        partial: { vi: 'Chuỗi protein dài đã thành hai chuỗi ngắn hơn.', en: 'The long protein chain has become two shorter chains.' },
-        small: { vi: 'Ở ruột non, protein bị cắt hết thành từng amino acid. Amino acid thấm vào máu.', en: 'In the small intestine all the protein is cut into single amino acids, which pass into the blood.' },
-        absorbed: { vi: 'Amino acid đã vào máu để cơ thể xây tế bào mới.', en: 'The amino acids are in the blood. The body uses them to build new cells.' }
-      },
-      oil: {
-        whole: place === 'plate'
-          ? { vi: 'Dầu ăn là lipid. Mỗi phân tử lipid gồm glycerol nối với 3 acid béo.', en: 'Cooking oil is a lipid. Each lipid molecule is glycerol joined to 3 fatty acids.' }
-          : { vi: 'Lipid gần như chưa đổi so với lúc ở trên đĩa.', en: 'The lipid is almost the same as it was on the plate.' },
-        small: { vi: 'Giọt dầu to đã chia thành giọt nhỏ. Lipid tách thành glycerol và acid béo.', en: 'The big oil drop has split into small droplets. The lipid has come apart into glycerol and fatty acids.' },
-        absorbed: { vi: 'Glycerol và acid béo đã được hấp thụ, phần lớn đi vào mạch bạch huyết.', en: 'The glycerol and fatty acids have been absorbed, mostly into the lymph vessels.' }
-      },
-      veg: {
-        whole: place === 'large'
-          ? { vi: 'Chất xơ tới ruột già vẫn nguyên vẹn, giúp tạo phân mềm để đi ngoài dễ hơn.', en: 'The fibre reaches the large intestine whole. It helps make soft faeces that pass easily.' }
-          : place === 'small'
-            ? { vi: 'Enzyme của người không cắt được chất xơ. Vitamin và chất khoáng trong rau thì được hấp thụ luôn, không cần cắt.', en: 'Human enzymes cannot cut fibre. The vitamins and minerals in the greens are absorbed as they are, without cutting.' }
-            : place === 'anus'
-              ? { vi: 'Chất xơ ra ngoài cùng với phân.', en: 'The fibre leaves the body with the faeces.' }
-              : (place === 'plate' ? { vi: 'Rau xanh có nhiều chất xơ.', en: 'Greens are rich in fibre.' } : { vi: 'Rau đã bị nghiền nhỏ, nhưng chất xơ vẫn là chất xơ.', en: 'The greens have been ground up, but the fibre is still fibre.' })
-      }
-    };
-    return (M[food.id] || {})[st] || null;
-  }
-
   function journey(host, ctx) {
-    var h = KL.ui.h, bi = KL.ui.bi;
-    var st = { view: 'journey', food: null, place: 'plate', seen: {}, tray: [], reported: {} };
-    function markDone(id) { if (!st.reported[id]) { st.reported[id] = true; ctx.done(id); } }
-    KL.ui.addStyle('b8-digestion', '.dg8-lab .wk-btn,.dg8-lab .wk-seg button{min-height:46px;font-size:.95rem}' +
-      '.dg8-pane[hidden]{display:none}.dg8-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}.dg8-lab .wk-btn:disabled{opacity:.35;cursor:not-allowed}' +
-      '.dg8-fig{max-width:440px;margin:.4rem auto 0}.dg8-fig svg{display:block;width:100%;height:auto}' +
-      '.dg8-route{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.5rem}.dg8-chip{border:2px solid var(--line);border-radius:999px;padding:.15rem .55rem;font-size:.8rem;font-weight:800;background:#fff}' +
-      '.dg8-chip[aria-current="true"]{background:#fef08a;border-color:#ca8a04}.dg8-chip.done{opacity:.55}');
-    var wrap = h('div.dg8-lab');
+    var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear, S = KL.svg;
+    KL.ui.addStyle('b8-digestion', '.dg8-lab .kl-svg{max-width:440px;display:block;margin:.6rem auto}.dg8-lab .wk-seg{flex-wrap:wrap}.dg8-lab .wk-seg button{min-height:46px;min-width:48px}.dg8-lab .wk-group{margin-top:.6rem}');
+    var wrap = h('div.dg8-lab'), redraw = [], mode = 'start';
     host.appendChild(wrap);
 
-    /* the buttons stay the same elements, so the keyboard focus is kept; only aria-pressed changes */
-    function seg(label, options, get, set, role) {
-      var box = h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label.vi + ' / ' + label.en });
-      var buttons = options.map(function (o) {
-        return h('button', { type: 'button', 'aria-pressed': 'false', 'data-value': String(o.value), onclick: function () { set(o.value); draw(); } }, bi(o.label));
-      });
-      function draw() { buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', get() === options[i].value ? 'true' : 'false'); }); }
-      buttons.forEach(function (b) { box.appendChild(b); });
-      draw();
-      return h('div.wk-group', null, [bi(label, 'span', 'wk-label'), box]);
-    }
-    function svgBox(markup, alt) {
-      var div = h('div.dg8-fig', { role: 'img', 'aria-label': KL.i18n.plain(alt) });
-      div.innerHTML = markup;
-      var svg = div.firstChild;
-      if (svg && svg.setAttribute) { svg.setAttribute('class', 'kl-svg'); svg.setAttribute('aria-hidden', 'true'); }
-      return div;
-    }
-    function btn(role, label, onclick) { return h('button.wk-btn', { type: 'button', 'data-role': role, onclick: onclick }, bi(label)); }
-
-    wrap.appendChild(h('div.wk-controls', null, [seg({ vi: 'Chọn trò', en: 'Choose a game' }, [
-      { value: 'journey', label: { vi: '1. Hành trình miếng ăn', en: '1. Journey of a bite' } },
-      { value: 'tray', label: { vi: '2. Khay ăn cân đối', en: '2. A balanced tray' } }
-    ], function () { return st.view; }, function (v) { st.view = v; show(); }, 'view')]));
-
-    /* ---------- view 1: the journey ---------- */
-    var jPane = h('div.dg8-pane'), bodyFig = h('div'), molFig = h('div'), routeRow = h('div.dg8-route', { 'data-role': 'route' });
-    var jOut = h('div.wk-readout', { 'data-role': 'journey-out' }), jMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
-    var foodSeg = seg({ vi: 'Chọn món', en: 'Pick a food' }, FOODS.map(function (f) { return { value: f.id, label: f.name }; }),
-      function () { return st.food; }, function (v) { st.food = v; st.place = 'plate'; drawJourney(); }, 'food');
-    var nextBtn = btn('next', { vi: 'Đi tiếp', en: 'Next stop' }, function () {
-      var f = food(), nx = model.next(st.place);
-      if (!f || !nx) return;
-      st.place = nx;
-      st.seen[f.id + ':' + nx] = true;
-      if (f.id === 'rice' && nx === 'small') markDone('rice');
-      if (f.id === 'meat' && nx === 'stomach') markDone('meat');
-      if (f.id === 'oil' && nx === 'small') markDone('oil');
-      drawJourney();
-    });
-    var againBtn = btn('reset', { vi: 'Làm lại', en: 'Start again' }, function () { st.place = 'plate'; drawJourney(); });
-    jPane.appendChild(h('div.wk-controls', null, [foodSeg]));
-    jPane.appendChild(bodyFig);
-    jPane.appendChild(routeRow);
-    jPane.appendChild(h('div.dg8-row', null, [nextBtn, againBtn]));
-    jPane.appendChild(molFig);
-    jPane.appendChild(jOut); jPane.appendChild(jMsg);
-    function food() { return FOODS.filter(function (f) { return f.id === st.food; })[0] || null; }
-    function drawJourney() {
-      var f = food(), n = f && f.nutrient, place = st.place, state = f && model.stateAt(n, place), organ = place === 'plate' ? null : place;
-      var markup = '<svg viewBox="40 0 320 450" xmlns="http://www.w3.org/2000/svg"><rect x="40" width="320" height="450" rx="16" fill="#f8fafc"/>' +
-        body({ hl: organ, bolus: organ }) + '</svg>';
-      KL.ui.clear(bodyFig).appendChild(svgBox(markup, { vi: 'Hệ tiêu hoá nhìn từ phía trước. Đang ở: ' + ORGAN[place].vi, en: 'The digestive system seen from the front. Now at: ' + ORGAN[place].en }));
-      KL.ui.clear(routeRow);
-      ['plate'].concat(ROUTE).forEach(function (p) {
-        var i = ROUTE.indexOf(p), cur = ROUTE.indexOf(place);
-        var shown = p === 'plate' || (i >= 0 && i <= cur);
-        var chip = h('span.dg8-chip' + (i >= 0 && i < cur ? '.done' : ''), { 'aria-current': p === place ? 'true' : 'false', 'data-place': p }, bi(shown ? ORGAN[p] : { vi: '?', en: '?' }));
-        routeRow.appendChild(chip);
-      });
-      nextBtn.disabled = place === 'anus' || !f;
-      KL.ui.clear(molFig); KL.ui.clear(jOut); KL.ui.clear(jMsg);
-      if (!f) { jMsg.appendChild(bi({ vi: 'Con chọn một món ở trên trước nhé.', en: 'Pick a food above first.' })); return; }
-      var nutName = NUTRIENTS[n].name;
-      KL.ui.clear(molFig).appendChild(svgBox(stateSvg(n, state, place), { vi: 'Hình phân tử ' + nutName.vi + ' lúc này', en: 'The ' + nutName.en + ' molecules right now' }));
-      jOut.appendChild(bi({ vi: 'Đang ở: ' + ORGAN[place].vi, en: 'Now at: ' + ORGAN[place].en }, 'span', 'wk-value'));
-      var juices = organ ? model.juiceAt(organ).map(function (id) { return model.gland(id).juice; }) : [];
-      if (juices.length) jOut.appendChild(bi({ vi: 'Dịch đổ vào: ' + juices.map(function (j) { return j.vi; }).join(', '), en: 'Juices: ' + juices.map(function (j) { return j.en; }).join(', ') }, 'span', 'wk-value'));
-      var SN = { whole: { vi: 'chưa bị cắt', en: 'not cut yet' }, partial: { vi: 'đã cắt một phần', en: 'partly cut' }, small: { vi: 'thành chất đơn giản', en: 'simple units' }, absorbed: { vi: 'đã vào máu', en: 'in the blood' } };
-      if (n === 'lipid') SN.absorbed = { vi: 'phần lớn đã vào bạch huyết', en: 'mostly in the lymph' };
-      if (n === 'fibre') SN.whole = { vi: 'còn nguyên', en: 'still whole' };
-      jOut.appendChild(bi({ vi: nutName.vi.charAt(0).toUpperCase() + nutName.vi.slice(1) + ': ' + SN[state].vi, en: nutName.en.charAt(0).toUpperCase() + nutName.en.slice(1) + ': ' + SN[state].en }, 'span', 'wk-value'));
-      if (organ) jMsg.appendChild(bi(DO[organ]));
-      var fm = foodMsg(f, place);
-      if (fm) jMsg.appendChild(bi(fm));
-      if (!organ) jMsg.appendChild(bi({ vi: 'Con bấm “Đi tiếp” để đưa miếng ăn vào miệng. Ô bên phải trong hình chất dinh dưỡng là mạch máu (với lipid: mạch bạch huyết).', en: 'Press “Next stop” to put the bite in the mouth. The box on the right of the nutrient picture is a blood vessel (for lipid: a lymph vessel).' }));
-      if (place === 'anus') jMsg.appendChild(bi({ vi: 'Hết đường rồi. Con chọn món khác để so sánh nhé.', en: 'End of the road. Pick another food to compare.' }));
-    }
-
-    /* ---------- view 2: the tray ---------- */
-    var tPane = h('div.dg8-pane'), trayFig = h('div'), tOut = h('div.wk-readout', { 'data-role': 'tray-out' }), tMsg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'tray-msg' });
-    var dishBtns = {};
-    DISHES.forEach(function (d) {
-      dishBtns[d.id] = btn('dish-' + d.id, d.name, function () {
-        if (st.tray.length >= TRAY_MAX) { st.trayFull = true; drawTray(); return; }
-        st.tray.push(d.id); st.trayFull = false; drawTray();
-      });
-    });
-    tPane.appendChild(trayFig);
-    tPane.appendChild(h('div.dg8-row', { role: 'group', 'data-role': 'dishes', 'aria-label': 'Thêm món vào khay / Add a dish to the tray' }, DISHES.map(function (d) { return dishBtns[d.id]; })));
-    tPane.appendChild(h('div.dg8-row', null, [
-      btn('undo', { vi: 'Bỏ món vừa thêm', en: 'Remove the last dish' }, function () { st.tray.pop(); st.trayFull = false; drawTray(); }),
-      btn('clear', { vi: 'Dọn khay', en: 'Clear the tray' }, function () { st.tray = []; st.trayFull = false; drawTray(); })
-    ]));
-    tPane.appendChild(tOut); tPane.appendChild(tMsg);
-    function traySvg(tray) {
-      var s = '<svg viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="170" rx="14" fill="#f8fafc"/>' +
-        '<rect x="10" y="12" width="380" height="146" rx="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>';
-      for (var i = 0; i < TRAY_MAX; i++) {
-        var cx = 48 + i * 76;
-        s += '<rect x="' + (cx - 32) + '" y="40" width="64" height="90" rx="12" fill="#fff" stroke="#7dd3fc" stroke-width="2.5"/>';
-        if (tray[i]) s += '<g class="dish dish-' + tray[i] + '">' + icon(tray[i] === 'greens' ? 'greens' : tray[i], cx, 85, 0.95) + '</g>';
-      }
-      return s + '</svg>';
-    }
-    function drawTray() {
-      var r = model.balanced(st.tray), m;
-      KL.ui.clear(trayFig).appendChild(svgBox(traySvg(st.tray), { vi: 'Khay ăn có ' + st.tray.length + ' món', en: 'A lunch tray with ' + st.tray.length + ' dishes' }));
-      KL.ui.clear(tOut);
-      tOut.appendChild(bi({ vi: 'Số món: ' + st.tray.length + '/' + TRAY_MAX, en: 'Dishes: ' + st.tray.length + '/' + TRAY_MAX }, 'span', 'wk-value'));
-      ['carb', 'protein', 'veg', 'fat', 'sweet'].forEach(function (k) {
-        if (r.groups[k]) tOut.appendChild(bi({ vi: GROUP[k].vi + ': ' + r.groups[k], en: GROUP[k].en + ': ' + r.groups[k] }, 'span', 'wk-value'));
-      });
-      if (!st.tray.length) m = { vi: 'Con bấm tên món để xếp vào khay, tối đa 5 món. Ba nhóm chính là tinh bột, chất đạm và rau, quả.', en: 'Tap dishes to put them on the tray, up to 5. The three main groups are starchy food, protein food, and vegetables or fruit.' };
-      else if (r.ok) m = { vi: 'Khay cân đối: đủ ba nhóm chính, không nhóm nào quá nhiều, không có món nhiều đường.', en: 'A balanced tray: all three main groups, not too much of any, and nothing high in sugar.' };
-      else {
-        var parts = [];
-        /* never names the missing group nor a better drink: a-minh asks for exactly that */
-        if (r.missing.length) parts.push({ vi: 'Khay còn thiếu ít nhất một nhóm chính. Con xem bảng đếm rồi đổi món nhé.', en: 'The tray still misses at least one main group. Look at the counts and swap a dish.' });
-        if (r.limit.indexOf('sweet') >= 0) parts.push({ vi: 'Khay có món nhiều đường nên chưa được tính là cân đối.', en: 'The tray has something high in sugar, so it does not count as balanced yet.' });
-        if (r.limit.indexOf('fat') >= 0) parts.push({ vi: 'Quá nhiều đồ chiên, dầu mỡ chỉ nên ăn ít.', en: 'Too much fried food: eat only a little fat.' });
-        ['carb', 'protein', 'veg'].forEach(function (k) {
-          if (r.limit.indexOf('too-much-' + k) >= 0) parts.push({ vi: 'Quá nhiều món ' + GROUP[k].vi + '. Ăn nhiều một nhóm không thay được nhóm khác.', en: 'Too much ' + GROUP[k].en + '. Lots of one group cannot replace the others.' });
+    /* Buttons are built once; redraw only changes their state and words, so a keyboard user keeps the focus. */
+    function seg(role, label, values, look, press) {
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v);
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== o.label.vi) { clear(b.el).appendChild(bi(o.label)); b.was = o.label.vi; }
         });
-        m = { vi: parts.map(function (p) { return p.vi; }).join(' '), en: parts.map(function (p) { return p.en; }).join(' ') };
-      }
-      if (st.trayFull) m = { vi: 'Khay đã đủ 5 món. Con bỏ bớt một món trước đã.', en: 'The tray already has 5 dishes. Remove one first.' };
-      KL.ui.clear(tMsg).appendChild(bi(m));
-      if (r.ok) markDone('tray');
+      });
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(label)]), h('div.wk-seg', { role: 'group', 'data-role': role, 'aria-label': label.vi + ' / ' + label.en }, btns.map(function (b) { return b.el; }))]);
     }
 
-    wrap.appendChild(jPane); wrap.appendChild(tPane);
-    function show() {
-      jPane.hidden = st.view !== 'journey'; tPane.hidden = st.view !== 'tray';
-      if (st.view === 'journey') drawJourney(); else drawTray();
-    }
-    show();
+    wrap.appendChild(seg('mode', q('Chọn trò', 'Choose a game'), Object.keys(GAMES), function (v) { return { pressed: mode === v, label: GAMES[v].tab }; }, function (v) { mode = v; }));
+
+    Object.keys(GAMES).forEach(function (key) {
+      var game = GAMES[key], st = { at: 0, pick: null, seen: null, note: null }, b = marks(game.list.map(function (c) { return c.id; }));
+      function now() { return game.list[st.at]; }
+      function full(c) { var l = game.labels[c.result]; return q(l.vi + '. ' + c.why.vi, l.en + '. ' + c.why.en); }
+      var WAIT = q('Câu này đang để sau. Con đoán đúng một câu mới đã.', 'This one is waiting. Get a new one right first.');
+      var pic = S.create(400, game.height, { alt: game.alt });
+      pic.setAttribute('data-role', 'picture');
+      var ask = h('div.wk-readout', { 'data-role': 'ask-' + key }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg-' + key });
+      var panel = h('div', { 'data-role': 'panel-' + key }, [
+        seg(key + '-case', q('Chọn một câu', 'Pick a case'), game.list.map(function (_, i) { return i; }), function (i) {
+          var c = game.list[i], m = b.ok[c.id] ? 'ok' : b.lock[c.id] ? 'lock' : '', t = m === 'ok' ? ' ✓' : m ? ' ✗' : '';
+          return { pressed: st.at === i, mark: m, label: q(c.name.vi + t, c.name.en + t) };
+        }, function (i) {
+          st.at = i; st.pick = null; st.note = null; st.seen = null;
+          if (b.ok[now().id]) { st.seen = now().id; st.note = full(now()); }
+          if (b.lock[now().id]) st.note = WAIT;
+        }),
+        ask, pic,
+        seg(key + '-pick', q('Con đoán', 'Your guess'), [0, 1, 2], function (i) { return { pressed: st.pick === i, label: game.labels[now().order[i]] }; }, function (i) {
+          var c = now(), right = c.order[i] === c.result, res, f = full(c), tail;
+          if (b.lock[c.id]) { st.note = WAIT; return; }
+          if (b.ok[c.id]) { st.note = q('Câu này con đã đoán đúng. Con chọn câu khác nhé.', 'You already have this one. Pick another.'); return; }
+          res = b.guess(c.id, right); st.pick = i; st.seen = c.id;
+          tail = right ? (res.freed ? q(' Câu sai lúc trước đã mở lại.', ' The one you missed is open again.') : q('', ''))
+            : res.reopened ? q(' Con được thử lại các câu còn lại.', ' You can try the remaining ones again.') : q(' Con đoán đúng một câu mới rồi quay lại câu này.', ' Get a new one right, then come back to this one.');
+          st.note = q((right ? 'Đúng. ' : 'Chưa đúng. ') + f.vi + tail.vi, (right ? 'Right. ' : 'Not yet. ') + f.en + tail.en);
+          if (b.count() >= NEED) ctx.done(game.task);
+        }),
+        msg, h('p.muted', { 'data-role': 'note-' + key }, [bi(game.note)])]);
+      wrap.appendChild(panel);
+      var was = '';
+      redraw.push(function () {
+        var c = now();
+        panel.hidden = mode !== key;
+        pic.innerHTML = game.draw(c, st.seen === c.id);
+        if (was !== c.id) { clear(ask).appendChild(bi(c.say)); was = c.id; }
+        clear(msg).appendChild(bi(st.note || q('Đoán trước, rồi mới thấy kết quả. Đã đúng ' + b.count() + ' câu.', 'Guess first, then see the result. Right so far: ' + b.count() + '.')));
+      });
+    });
+    function render() { redraw.forEach(function (f) { f(); }); }
+    render();
     return { destroy: function () {} };
   }
+  model.marks = marks; model.NEED = NEED; model.START = START; model.DEST = DEST; model.LACK = LACK; model.TRAY = TRAY;
   journey.model = model;
 
   KL.registerWidget('b8-digestion/food-journey', journey);

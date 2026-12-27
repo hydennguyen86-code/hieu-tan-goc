@@ -5,6 +5,25 @@
  * - Khí hậu Việt Nam (phần lớn nơi mưa 1 400–2 400 mm mỗi năm; núi cao lạnh hơn, Phan Rang khô hơn nhiều): https://en.wikipedia.org/wiki/Climate_of_Vietnam
  * - Ven bờ giàu sinh vật hơn vùng khơi: https://askabiologist.asu.edu/explore/marine
  * - Sao la sống trong rừng Trường Sơn: https://www.esabii.biodic.go.jp/database/mammal/cetartiodactyla/pseudoryx_nghetinhensis.html
+ * Version 3, read 26/12/2026:
+ * - Hook: closed tropical evergreen rainforest below 1,000 m, wettest place in Viet Nam: https://en.nbca.gov.vn/vuon-quoc-gia-bach-ma/ ,
+ *   https://vnexpress.net/noi-mua-nhieu-nhat-ca-nuoc-4410280.html (the two give different yearly totals, so the lesson prints none);
+ *   Núi Chúa beside the sea, scrub of thorny trees on the lower slopes, driest province: https://en.wikipedia.org/wiki/N%C3%BAi_Ch%C3%BAa_National_Park ;
+ *   dry forest, world biosphere reserve: https://special.nhandan.vn/sinhquyen_vietnam
+ * - Climate and plants of the land biomes: OpenStax Biology 2e, 44.3, https://openstax.org/books/biology-2e/pages/44-3-terrestrial-biomes ;
+ *   tundra 150-250 mm a year, wet ground because cold slows evaporation: https://science.nasa.gov/kids/earth/mission-biomes/biotundra ;
+ *   savanna 500-1,270 mm a year: https://en.wikipedia.org/wiki/Savanna (OpenStax prints 100-400 mm; the card uses 800 mm and a long dry season)
+ * - Gobi, a cold desert, average winter minimum -21 °C: https://en.wikipedia.org/wiki/Gobi_Desert
+ * - Fennec fox https://nationalzoo.si.edu/animals/fennec-fox ; Arctic fox https://aquariumofpacific.org/onlinelearningcenter/species/arctic_fox ,
+ *   https://animaldiversity.org/accounts/Vulpes_lagopus/ ; cushion plants https://en.wikipedia.org/wiki/Cushion_plant ; orchids on branches
+ *   https://en.wikipedia.org/wiki/Epiphyte ; kangaroo rats https://www.nps.gov/whsa/learn/nature/kangaroo-rats.htm
+ * - Most fish stand only a narrow range of salt: https://en.wikipedia.org/wiki/Euryhaline
+ * - Light: little below 200 m, none below 1,000 m: https://oceanservice.noaa.gov/facts/light_travel.html
+ * - Sperm whale https://www.fisheries.noaa.gov/species/sperm-whale ; fish eggs drift in the top 200 m
+ *   https://www.fisheries.noaa.gov/west-coast/science-data/frequently-asked-questions-about-ichthyoplankton ; flying fish
+ *   https://utmsi.utexas.edu/science-and-the-sea/radio-program/flying-fish/ ; lanternfish 300-1,500 m by day https://en.wikipedia.org/wiki/Lanternfish ;
+ *   giant tubeworm 1,900-3,600 m https://www.mbari.org/animal/giant-tubeworm/ , fixed for life https://en.wikipedia.org/wiki/Giant_tube_worm ;
+ *   deep-sea sea cucumbers eat sediment https://en.wikipedia.org/wiki/Sea_cucumber
  */
 (function (root) {
   'use strict';
@@ -26,27 +45,77 @@
   function fish(c, mark) { c = c || '#0284c7'; return path('M18,0L32,-10V10Z', c, K, 1.5) + oval(0, 0, 21, 11, c, K) + circle(-12, -3, 2.4, '#fff') + (mark ? circle(4, -1, 6, '#f97316', '#fff', 2) : ''); }
   function worm() { return path('M-34,4Q-22,-10 -10,2Q2,14 14,2Q26,-10 36,-4', 'none', '#be5b50', 8) + circle(34, -5, 1.6, INK); }
   function sun() { var s = ''; for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; s += line((Math.cos(a) * 19).toFixed(1), (Math.sin(a) * 19).toFixed(1), (Math.cos(a) * 26).toFixed(1), (Math.sin(a) * 26).toFixed(1), '#f59e0b', 3); } return s + circle(0, 0, 15, '#facc15', '#d97706', 2); }
+  var cactus = path('M0,0V-44M0,-20H-14V-32M0,-14H14V-28', 'none', '#15803d', 9);
   function flying() { return path('M-18,-6Q-8,-16 0,0Q8,-16 18,-6', 'none', K, 4); }
 
+  function low(x, y) { return oval(x, y - 4, 16, 6, '#84cc16', '#4d7c0f'); }
+  function bush() { return path('M0,0L-16,-26M0,0L-5,-32M0,0L9,-30M0,0L20,-22M-9,-15L-20,-14M5,-16L16,-34', 'none', '#7c6f28', 4); }
+  function grass(x, y) { return path('M' + x + ',' + y + 'L' + (x - 5) + ',' + (y - 15) + 'M' + (x + 4) + ',' + y + 'V' + (y - 18) + 'M' + (x + 8) + ',' + y + 'L' + (x + 14) + ',' + (y - 14), 'none', '#65a30d', 3); }
+  function flat() { return rect(-3, -44, 6, 44, BROWN, null, 1) + oval(0, -46, 28, 9, '#4d7c0f', '#365314'); }
+  function snow(list) { return list.map(function (p) { return circle(p[0], p[1], 3, '#94a3b8'); }).join(''); }
+  function rain(list) { return list.map(function (p) { return line(p[0], p[1], p[0] - 4, p[1] + 11, '#0284c7', 3); }).join(''); }
+  function crab() { return path('M-12,6L-24,14M-14,0L-28,2M12,6L24,14M14,0L28,2', 'none', '#f97316', 4) + oval(0, 0, 16, 9, '#f97316', '#7c2d12', 2); }
+
+  /* Hook: two feet of mountains by the same sea; no rain is drawn, for rain is the answer */
+  function coast(x, green) {
+    return rect(x, 12, 184, 176, '#e0f2fe', null, 10) + path('M' + x + ',96Q' + (x + 60) + ',30 ' + (x + 110) + ',52Q' + (x + 150) + ',66 ' + (x + 184) + ',92V158H' + x + 'Z', green ? '#4d7c0f' : '#c8a97e', green ? '#365314' : '#92400e', 2) + rect(x, 158, 184, 30, '#38bdf8', null, 0) +
+      (green ? [36, 64, 92, 120, 148].map(function (d, i) { return at(x + d, 156 - i % 2 * 5, i % 2 ? 0.95 : 0.8, tree(i % 2 ? '#16a34a' : '#166534')); }).join('')
+        : [26, 72, 114, 158].map(function (d, i) { return at(x + d, 152 - i % 2 * 16, 0.95, bush()); }).join('') + oval(x + 50, 148, 13, 8, '#a8a29e', '#57534e') + oval(x + 138, 150, 10, 6, '#a8a29e', '#57534e'));
+  }
+  var picHook = card(coast(10, true) + coast(206, false) + label(102, 216, 'Bạch Mã', 'Bach Ma', GREEN) + label(298, 216, 'Núi Chúa', 'Nui Chua', BROWN), 250);
+
   /* 1. Air, ground and water with a living thing in each */
-  var picHook = card(rect(8, 10, 384, 190, '#e0f2fe', null, 10) + path('M8,110H200Q222,112 236,150L260,176H392V200H8Z', '#b08968', '#78350f', 2) + path('M222,118H392V176H262L238,150Z', '#38bdf8', BLUE, 2) +
-    rect(8, 104, 196, 8, '#4ade80', null, 2) + at(60, 106, 1, tree()) + at(150, 106, 0.9, tree('#65a30d')) + at(214, 46, 1, flying()) + at(250, 84, 0.9, flying()) + at(100, 160, 1.2, worm()) + at(320, 146, 1, fish('#f97316')) +
-    label(314, 34, 'Khí quyển', 'Atmosphere', '#1e40af') + label(310, 222, 'Thuỷ quyển', 'Hydrosphere', BLUE) + label(100, 222, 'Thạch quyển', 'Lithosphere', BROWN), 256);
+  var picSphere = card(rect(8, 62, 384, 158, '#e0f2fe', null, 0) + path('M8,130H200Q222,132 236,170L260,196H392V220H8Z', '#b08968', '#78350f', 2) + path('M222,138H392V196H262L238,170Z', '#38bdf8', BLUE, 2) +
+    rect(8, 124, 196, 8, '#4ade80', null, 2) + at(60, 126, 1, tree()) + at(150, 126, 0.9, tree('#65a30d')) + at(230, 90, 1, flying()) + at(300, 110, 0.9, flying()) + at(100, 180, 1.2, worm()) + at(320, 166, 1, fish('#f97316')) +
+    label(200, 28, 'Khí quyển', 'Atmosphere', '#1e40af') + label(306, 246, 'Thuỷ quyển', 'Hydrosphere', BLUE) + label(100, 246, 'Thạch quyển', 'Lithosphere', BROWN), 280);
 
-  /* 2. Four climates on land. Not in the order from cold to warm (that is the answer of b8bi-p6). */
-  function land(x, y, fill, color, inner, vi, en) { return rect(x, y, 180, 84, fill, color, 10) + inner + label(x + 90, y + 106, vi, en, color); }
-  var cactus = path('M0,0V-44M0,-20H-14V-32M0,-14H14V-28', 'none', '#15803d', 9);
+  /* 2. Warmth upwards, rain to the right: only where both are plenty do tall trees stand close together */
+  var picReason = card(rect(40, 64, 350, 166, '#f8fafc', '#cbd5e1', 6) + S.arrow(24, 230, 24, 66, RED, 5) + S.arrow(40, 246, 388, 246, '#0284c7', 5) +
+    label(14, 28, 'Nóng dần', 'Warmer', RED, 'start') + label(214, 278, 'Mưa nhiều dần', 'More rain', '#0284c7') +
+    line(50, 146, 380, 146, '#94a3b8', 3) + line(50, 222, 380, 222, '#94a3b8', 3) + at(84, 146, 0.95, bush()) + at(190, 146, 1, flat()) + grass(150, 146) + grass(222, 146) + [286, 318, 352].map(function (x, i) { return at(x, 146, i === 1 ? 0.95 : 0.75, tree(i === 1 ? '#166534' : '#16a34a')); }).join('') +
+    low(84, 222) + low(130, 222) + [236, 290, 344].map(function (x) { return at(x, 222, 0.8, pine()); }).join(''), 312);
+
+  function panel(x, w, fill, stroke, inner) { return rect(x, 12, w, 130, fill, stroke, 10) + inner; }
+  /* 3. Hot lands: the same heat, less and less rain */
+  var picHot = card(panel(8, 122, '#dcfce7', GREEN, rain([[28, 22], [54, 26], [82, 22], [110, 26], [40, 42], [98, 42]]) + [[34, 0.85], [102, 0.85], [68, 1]].map(function (p) { return at(p[0], 136, p[1], tree(p[1] === 1 ? '#166534' : '#16a34a')); }).join('')) +
+    panel(139, 122, '#fef9c3', '#a16207', rain([[176, 24], [224, 24]]) + at(186, 136, 1, flat()) + grass(154, 136) + grass(218, 136) + grass(238, 136)) +
+    panel(270, 122, '#fed7aa', ORANGE, at(362, 42, 0.75, sun()) + path('M272,128Q304,108 336,124Q364,134 390,118V140H272Z', '#fdba74') + at(318, 126, 0.9, cactus)) +
+    label(69, 170, 'Rừng mưa', 'Rainforest', GREEN, null, 22) + label(200, 170, 'Savan', 'Savanna', '#854d0e', null, 22) + label(331, 170, 'Sa mạc', 'Desert', ORANGE, null, 22), 204);
+
+  /* 4. Cold lands: roots go down in one, are stopped by the ice in the other */
+  var picCold = card(panel(8, 188, '#dbeafe', '#166534', rect(10, 112, 184, 28, '#a8896c', null, 4) + [44, 102, 160].map(function (x) { return at(x, 114, 1.05, pine()) + path('M' + x + ',114V130M' + x + ',118L' + (x - 10) + ',130M' + x + ',118L' + (x + 10) + ',130', 'none', '#5b3a1e', 3); }).join('') + snow([[30, 26], [74, 34], [132, 28], [178, 40]])) +
+    panel(204, 188, '#f1f5f9', K, rect(206, 92, 184, 14, '#a8896c', null, 0) + rect(206, 106, 184, 34, '#7dd3fc', null, 4) + path('M226,114L238,132M262,114L274,132M298,114L310,132M334,114L346,132M366,114L378,132', 'none', '#e0f2fe', 4) + [232, 276, 322, 364].map(function (x) { return low(x, 94); }).join('') + snow([[230, 30], [270, 52], [318, 32], [366, 48]])) +
+    label(102, 170, 'Rừng lá kim', 'Conifer forest', '#166534') + label(298, 170, 'Đồng rêu', 'Tundra', K), 204);
+
+  /* 5. Temperate lands */
+  var picMild = card(panel(8, 188, '#ecfccb', GREEN, rain([[34, 20], [70, 26], [110, 20], [150, 26], [180, 20]]) + [[36, '#f59e0b'], [80, '#ea580c'], [124, '#eab308'], [168, '#f59e0b']].map(function (p) { return at(p[0], 136, 0.9, tree(p[1])); }).join('')) +
+    panel(204, 188, '#fef9c3', '#a16207', rain([[250, 22], [340, 26]]) + [216, 238, 262, 330, 352, 372].map(function (x) { return grass(x, 136); }).join('') + path('M286,112V134M310,112V134', 'none', '#451a03', 6) + oval(298, 104, 24, 15, '#92400e', '#451a03', 2) + oval(272, 104, 10, 10, '#78350f', '#451a03')) +
+    label(102, 170, 'Rừng ôn đới', 'Temperate forest', GREEN) + label(298, 170, 'Đồng cỏ', 'Grassland', '#854d0e'), 204);
+
+  /* Four climates on land. Not in the order from cold to warm (that is the answer of b8bi-p6). */
+  function land(x, y, fill, color, inner, vi, en) { return rect(x, y, 180, 84, fill, color, 10) + inner + label(x + 90, y + 108, vi, en, color, null, 22); }
   var picTerrestrial = card(
-    land(12, 10, '#dcfce7', GREEN, [42, 72, 102, 132, 160].map(function (x, i) { return at(x, i % 2 ? 92 : 86, i % 2 ? 0.95 : 0.75, tree(i % 2 ? '#16a34a' : '#166534')); }).join('') + path('M56,16L52,26M118,16L114,26M172,18L168,28', 'none', '#0284c7', 3), 'Nóng, mưa nhiều', 'Hot and rainy') +
-    land(208, 10, '#f1f5f9', K, path('M211,92V76Q250,66 300,76Q350,80 385,72V92Z', '#cbd5e1') + [240, 280, 330, 364].map(function (x) { return oval(x, 80, 13, 5, '#84cc16', '#4d7c0f'); }).join('') + circle(250, 30, 3, '#94a3b8') + circle(300, 40, 3, '#94a3b8') + circle(350, 28, 3, '#94a3b8'), 'Rất lạnh', 'Very cold') +
-    land(12, 152, '#fed7aa', ORANGE, path('M14,226Q60,196 110,220Q150,226 190,214V232H14Z', '#fdba74') + at(150, 222, 0.8, cactus) + at(50, 182, 0.8, sun()), 'Nóng, rất khô', 'Hot and very dry') +
-    land(208, 152, '#dbeafe', '#166534', [238, 276, 318, 358].map(function (x) { return at(x, 232, 0.95, pine()); }).join(''), 'Mùa đông dài', 'Long winter'), 300);
+    land(12, 10, '#dcfce7', GREEN, [42, 72, 102, 132, 160].map(function (x, i) { return at(x, i % 2 ? 92 : 86, i % 2 ? 0.95 : 0.75, tree(i % 2 ? '#16a34a' : '#166534')); }).join('') + rain([[56, 16], [118, 16], [172, 18]]), 'Nóng, ẩm', 'Hot and wet') +
+    land(208, 10, '#f1f5f9', K, path('M211,92V76Q250,66 300,76Q350,80 385,72V92Z', '#cbd5e1') + [240, 280, 330, 364].map(function (x) { return oval(x, 80, 13, 5, '#84cc16', '#4d7c0f'); }).join('') + snow([[250, 30], [300, 40], [350, 28]]), 'Rất lạnh', 'Very cold') +
+    land(12, 156, '#fed7aa', ORANGE, path('M14,230Q60,200 110,224Q150,230 190,218V236H14Z', '#fdba74') + at(150, 226, 0.8, cactus) + at(50, 186, 0.8, sun()), 'Nóng, khô', 'Hot and dry') +
+    land(208, 156, '#dbeafe', '#166534', [238, 276, 318, 358].map(function (x) { return at(x, 236, 0.95, pine()); }).join(''), 'Đông dài', 'Long winter'), 300);
 
-  /* 3. The three ocean layers of the lesson with their limits; equal bands, as in the widget */
-  var picMarine = card(rect(102, 12, 288, 66, '#bae6fd', null, 0) + rect(102, 78, 288, 66, '#0284c7', null, 0) + rect(102, 144, 288, 72, '#082f49', null, 0) + path('M102,206Q166,192 230,206Q310,216 390,202V216H102Z', '#57534e') +
-    path('M362,14L348,70M334,14L324,58', 'none', '#fde047', 4, 'stroke-dasharray="8 6"') + [[132, 34], [158, 54], [190, 30], [270, 54]].map(function (p) { return circle(p[0], p[1], 5, '#e879f9', '#86198f'); }).join('') + at(236, 36, 0.7, fish('#f59e0b')) +
-    at(180, 112, 1.1, fish('#e2e8f0')) + at(290, 108, 0.9, fish('#fca5a5')) + at(250, 184, 1, oval(0, 0, 16, 9, '#f97316', '#7c2d12', 2) + path('M-12,6L-24,14M-14,0L-28,2M12,6L24,14M14,0L28,2', 'none', '#f97316', 4)) +
-    same(96, 30, '0 m', K, 21, 'end') + same(96, 85, '200 m', K, 21, 'end') + label(96, 142, '1 500 m', '1,500 m', K, 'end') + label(246, 244, 'Ba tầng nước biển', 'Three ocean layers', BLUE), 278);
+  /* 6. Fresh water (a lake and a river) and the sea */
+  var picWaters = card(panel(8, 188, '#ecfccb', '#0e7490', oval(62, 106, 44, 22, '#7dd3fc', '#0e7490', 2) + at(62, 106, 0.6, fish('#a3a3a3')) + path('M140,140Q112,104 146,82Q176,62 158,14H184Q194,66 170,92Q144,112 172,140Z', '#7dd3fc', '#0e7490', 2) + at(34, 78, 0.7, tree())) +
+    panel(204, 188, '#e0f2fe', '#1e3a8a', path('M206,58Q222,48 238,58Q254,68 270,58Q286,48 302,58Q318,68 334,58Q350,48 366,58Q378,66 390,58V140H206Z', '#1d4ed8') + at(260, 92, 0.9, fish('#fca5a5')) + at(336, 114, 0.9, fish('#fde047'))) +
+    label(102, 170, 'Nước ngọt', 'Fresh water', '#0e7490') + label(298, 170, 'Biển', 'Sea', '#1e3a8a'), 204);
+
+  /* 7. Sunlight fades with depth: fewer and thinner rays, darker water. Bands are not to scale. */
+  var picLight = card(rect(112, 40, 278, 60, '#bae6fd', null, 0) + rect(112, 100, 278, 76, '#1d6fa5', null, 0) + rect(112, 176, 278, 64, '#0b1f33', null, 0) + at(150, 24, 0.6, sun()) +
+    [[152, 48], [184, 40], [350, 40], [378, 40]].map(function (p) { return line(p[0], p[1], p[0] - 14, p[1] + 52, '#facc15', 5); }).join('') + line(172, 108, 164, 138, '#fde68a', 2.5) + line(348, 108, 340, 134, '#fde68a', 2.5) +
+    same(104, 48, '0 m', K, 22, 'end') + same(104, 108, '200 m', K, 22, 'end') + label(104, 176, '1 000 m', '1,000 m', K, 'end', 22) +
+    [[42, 'Còn nắng', 'Sunlit'], [110, 'Mờ dần', 'Dim'], [180, 'Tối đen', 'Dark']].map(function (b) { return rect(196, b[0], 130, 56, '#ffffff', null, 8) + label(261, b[0] + 23, b[1], b[2], INK); }).join(''), 256);
+
+  /* 8. The sea from the side: layers by depth, coast and open ocean by distance. Bands equal, as in the widget. */
+  var picMarine = card(rect(112, 62, 278, 60, '#bae6fd', null, 0) + rect(112, 122, 278, 60, '#0284c7', null, 0) + rect(112, 182, 278, 66, '#082f49', null, 0) + path('M112,62V248H390V236Q300,240 262,226Q222,204 212,140Q206,96 178,88Q138,82 124,62Z', '#a8896c', '#78350f', 2) +
+    [[250, 78], [276, 98], [306, 80], [372, 92], [190, 80]].map(function (p) { return circle(p[0], p[1], 5, '#e879f9', '#86198f'); }).join('') + at(340, 102, 0.6, fish('#f59e0b')) + at(270, 156, 0.95, fish('#e2e8f0')) + at(346, 146, 0.8, fish('#fca5a5')) + at(330, 226, 0.9, crab()) +
+    label(164, 28, 'Ven bờ', 'Coast', BROWN) + label(312, 28, 'Vùng khơi', 'Open ocean', BLUE) +
+    same(104, 82, '0 m', K, 22, 'end') + same(104, 130, '200 m', K, 22, 'end') + label(104, 188, '1 500 m', '1,500 m', K, 'end', 22), 260);
 
   /* b8bi-p5: a mountain top and the valley at its foot */
   var picConnect = card(path('M150,196L236,58L252,46L268,60L290,80L312,64L390,196Z', '#a8a29e', '#57534e', 2.5) + rect(10, 194, 380, 10, '#65a30d', null, 3) + [30, 62, 94, 126].map(function (x) { return at(x, 196, 0.85, tree()); }).join('') +
@@ -58,7 +127,7 @@
 
   root.KL.registerLesson({
     id: 'b8-biosphere',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: {
       vi: 'Vì sao Trái Đất có từ đồng rêu băng giá đến rừng nhiệt đới nhiều tầng và đại dương chia thành nhiều tầng sâu?',
@@ -92,52 +161,49 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Từ đỉnh núi cao đến đáy biển sâu khoảng 11 000 m, mọi sinh vật cùng môi trường sống của chúng hợp thành một hệ sinh thái khổng lồ gọi là sinh quyển.',
-          en: 'From high mountain tops to the sea floor about 11,000 m down, all living things and their surroundings form one giant ecosystem called the biosphere.'
+          vi: 'Bạch Mã và Núi Chúa đều ở miền Trung, đều sát biển. Chân núi Bạch Mã là rừng rậm xanh um. Sườn thấp của Núi Chúa phần lớn là bụi cây lùn, đầy gai.', en: 'Bach Ma and Nui Chua are both in central Viet Nam, both close to the sea. The foot of Bach Ma is dense green forest. The lower slopes of Nui Chua are mostly short, thorny bushes.'
         },
         prompt: {
-          vi: 'Điều gì khiến mặt đất chia thành nhiều kiểu thảm thực vật khác hẳn nhau, từ vùng băng giá ít cây đến sa mạc khô hay rừng rậm ẩm ướt?',
-          en: 'What divides Earth’s land into landscapes as different as frozen moss plains, dry deserts, and dense humid forests?'
+          vi: 'Theo con, vì sao cây cối hai nơi khác nhau đến vậy?', en: 'Why do you think the plants of the two places are so different?'
         },
         figure: {
           svg: picHook,
           alt: {
-            vi: 'Mặt cắt có chim trên không, cây và giun ở đất, cá dưới nước.',
-            en: 'A cross-section with birds in the air, trees and a worm on land, and a fish in water.'
+            vi: 'Hai chân núi sát biển. Bên trái cây to mọc kín, bên phải chỉ có bụi gai thấp và đá.',
+            en: 'Two mountain feet by the sea. On the left tall trees grow close together; on the right only low thorny bushes and rocks.'
           }
         },
         options: [
-          { text: { vi: 'Khí hậu mỗi nơi mỗi khác, chủ yếu ở nhiệt độ và lượng mưa', en: 'The climate differs from place to place, mainly in temperature and rain' } },
-          { text: { vi: 'Từ xa xưa, con người đã trồng cây khác nhau ở từng châu lục', en: 'Long ago, people planted different trees on each continent' } },
-          { text: { vi: 'Đất ở mỗi châu lục có màu khác nhau nên mọc cây khác nhau', en: 'Soil has a different colour on each continent, so different plants grow' } },
-          { text: { vi: 'Nơi nào càng gần biển thì càng nhiều cây, càng xa thì càng ít', en: 'Places near the sea always have more plants than places far away' } }
+          { text: { vi: 'Một nơi mưa rất nhiều, còn nơi kia quanh năm rất ít mưa', en: 'One place gets a lot of rain, the other gets very little all year' } },
+          { text: { vi: 'Một nơi được người ta trồng rừng, còn nơi kia không ai trồng', en: 'People planted a forest in one place, and nobody did in the other' } },
+          { text: { vi: 'Một nơi có đất sẫm màu, còn nơi kia có đất nhạt màu', en: 'One place has dark-coloured soil, the other has light-coloured soil' } },
+          { text: { vi: 'Một nơi gần xích đạo hơn, nên cây ở đó lớn nhanh hơn hẳn', en: 'One place is nearer the equator, so its plants grow much faster' } }
         ],
         answer: 0,
         reveal: {
-          vi: 'Nhiệt độ và lượng mưa là hai yếu tố chính tạo nên các khu sinh học khác nhau trên cạn.',
-          en: 'Temperature and rainfall are the two main factors that shape the different biomes on land.'
+          vi: 'Bạch Mã là một trong những nơi mưa nhiều nhất nước ta, còn Núi Chúa thuộc vùng khô nhất. Thiếu nước, cây thấp đi, lá nhỏ, nhiều gai để đỡ mất nước. Núi Chúa gần xích đạo hơn mà cây vẫn thấp.', en: 'Bach Ma is one of the wettest places in Viet Nam, and Nui Chua is in the driest region. Short of water, plants stay low, with small leaves and many thorns, and lose less water. Nui Chua is nearer the equator, yet its plants are low.'
         }
       },
       explore: {
         intro: {
-          vi: 'Ở mục **Trên cạn**, con chọn nhiệt độ và lượng mưa, **đoán trước** cây cối ở bước 2 rồi bấm **Kiểm tra dự đoán**. Ở mục **Biển theo độ sâu**, con đoán trước rồi kéo thanh trượt và thả tay ở chỗ muốn xem.',
-          en: 'In **Terrestrial**, choose temperature and rain, **predict** the plants in step 2, then press **Check prediction**. In **Marine depth**, predict first, then drag the slider and let go where you want to look.'
+          vi: 'Có ba trò. Mỗi trò con chọn một câu, đọc kỹ rồi **đoán trước**. Đoán xong mới thấy kết quả, và chỉ lần đoán đầu tiên được tính.',
+          en: 'There are three games. In each one, pick a case, read it and **guess first**. The result shows only after your guess, and only your first guess counts.'
         },
         widget: 'b8-biosphere/biome-trek',
         tasks: [
           {
             id: 'rainforest',
-            text: { vi: 'Ở mục **Trên cạn**, chọn khí hậu nóng và mưa nhiều, đoán kiểu cây cối ở đó rồi kiểm tra.', en: 'In **Terrestrial**, choose a hot and rainy climate, predict its plants, then check.' },
+            text: { vi: 'Trò “Đọc thẻ khí hậu”: xem nhiệt độ và lượng mưa rồi đoán khu sinh học. Đoán đúng ngay lần đầu 4 câu là xong.', en: 'Game “Read a climate card”: look at the temperature and the rain, then guess the biome. Get 4 cases right on the first guess to finish.' },
             auto: true
           },
           {
             id: 'extreme',
-            text: { vi: 'Chọn một vùng khắc nghiệt (rất lạnh hoặc khô hạn), đoán kiểu cây cối ở đó rồi kiểm tra.', en: 'Choose a harsh region (very cold or arid), predict its plants, then check.' },
+            text: { vi: 'Trò “Ai sống ở đâu?”: nơi rất lạnh, rất khô hay rất ẩm hợp với sinh vật nào? Đoán đúng ngay lần đầu 4 câu là xong.', en: 'Game “Who lives where?”: which living thing suits a very cold, a very dry or a very wet place? Get 4 cases right on the first guess to finish.' },
             auto: true
           },
           {
             id: 'marine',
-            text: { vi: 'Sang **Biển theo độ sâu**, trả lời câu đoán, rồi kéo xuống sâu hơn 200 m và thả tay để kiểm tra.', en: 'In **Marine depth**, answer the prediction, then drag deeper than 200 m and let go to check.' },
+            text: { vi: 'Trò “Tầng biển nào?”: đọc cách sống của con vật rồi đoán nó ở tầng nào. Đoán đúng ngay lần đầu 4 câu là xong.', en: 'Game “Which sea layer?”: read how the animal lives, then guess its layer. Get 4 cases right on the first guess to finish.' },
             auto: true
           }
         ]
@@ -148,38 +214,36 @@
             type: 'chain',
             items: [
               {
-                text: {
-                  vi: 'Sinh quyển gồm mọi sinh vật cùng nhân tố vô sinh ở thạch quyển (đất), khí quyển (không khí) và thuỷ quyển (nước).',
-                  en: 'The biosphere is all life plus abiotic factors in the lithosphere (soil), atmosphere (air) and hydrosphere (water).'
-                },
-                svg: picHook,
+                text: { vi: '**Sinh quyển** gồm mọi sinh vật cùng môi trường vô sinh ở **thạch quyển** (đất), **khí quyển** (không khí) và **thuỷ quyển** (nước).', en: 'The **biosphere** is all life plus its non-living surroundings in the **lithosphere** (soil), **atmosphere** (air) and **hydrosphere** (water).' },
+                svg: picSphere,
                 alt: { vi: 'Mặt cắt có chim trên không, cây và giun ở đất, cá dưới nước.', en: 'A cross-section with birds in the air, trees and a worm on land, and a fish in water.' }
               },
               {
-                text: {
-                  vi: 'Trên cạn, nhiệt độ và độ ẩm khác nhau tạo nên những khu sinh học khác nhau.',
-                  en: 'On land, differences in temperature and moisture create different biomes.'
-                },
-                svg: picTerrestrial,
-                alt: { vi: 'Bốn nơi: nóng mưa nhiều, rất lạnh, nóng rất khô, mùa đông dài.', en: 'Four places: hot and rainy, very cold, hot and very dry, long winter.' }
+                text: { vi: 'Cây cần đủ ấm và đủ nước. Vì vậy **nhiệt độ** và **độ ẩm** quyết định mỗi vùng thành **khu sinh học** nào.', en: 'Plants need enough warmth and enough water. So **temperature** and **moisture** decide which **biome** each region becomes.' },
+                svg: picReason,
+                alt: { vi: 'Càng lên trên càng nóng, càng sang phải càng nhiều mưa. Cây to mọc dày nhất ở góc vừa nóng vừa nhiều mưa.', en: 'Warmer towards the top, more rain towards the right. Trees are densest in the corner that is both hot and rainy.' }
               },
               {
-                text: {
-                  vi: 'Dưới nước có khu nước ngọt (ao, hồ, sông) và khu biển. Biển chia theo độ sâu, và chia thành ven bờ, vùng khơi.',
-                  en: 'Water biomes are fresh water (ponds, lakes, rivers) and the sea, which is divided by depth and into coast and open ocean.'
-                },
-                svg: picMarine,
-                alt: { vi: 'Ba tầng nước biển, có vạch 0 m, 200 m và 1 500 m; tầng nào cũng có động vật.', en: 'Three ocean layers with marks at 0 m, 200 m and 1,500 m; there are animals in every layer.' }
+                text: { vi: 'Vùng nóng mưa quanh năm có **rừng mưa nhiệt đới**. Mùa khô dài thì thành **savan** nhiều cỏ. Hiếm mưa thì thành **sa mạc**.', en: 'Hot lands with rain all year have **tropical rainforest**. A long dry season gives grassy **savanna**. Rare rain gives **desert**.' },
+                svg: picHot,
+                alt: { vi: 'Ba vùng nóng: rừng nhiều tầng dưới mưa, đồng cỏ có một cây thưa, cồn cát có xương rồng.', en: 'Three hot lands: layered forest in the rain, grassland with a lone tree, sand dunes with a cactus.' }
+              },
+              {
+                text: { vi: 'Vùng lạnh có **rừng lá kim**. Nơi đất đóng băng, rễ khó xuống sâu, chỉ còn cây thấp của **đồng rêu hàn đới**.', en: 'Cold lands have **coniferous forest**. Where the ground is frozen, roots cannot go deep, so only mosses and low plants of the **tundra** grow.' },
+                svg: picCold,
+                alt: { vi: 'Bên trái cây lá kim cắm rễ vào đất. Bên phải cây thấp trên lớp đất mỏng, dưới là băng.', en: 'On the left conifers root in the soil. On the right low plants sit on thin soil above ice.' }
+              },
+              {
+                text: { vi: 'Vùng ôn đới đủ mưa có **rừng ôn đới**, nhiều cây rụng lá tránh rét. Mưa ít hơn thì thành **đồng cỏ ôn đới**.', en: 'Temperate lands with enough rain have **temperate forest**, where many trees drop their leaves before winter. Less rain gives **temperate grassland**.' },
+                svg: picMild,
+                alt: { vi: 'Bên trái rừng cây lá vàng, lá cam. Bên phải đồng cỏ có một con bò rừng.', en: 'On the left a forest with yellow and orange leaves. On the right grassland with a bison.' }
               }
             ]
           },
           {
             type: 'callout',
             kind: 'tip',
-            text: {
-              vi: 'Mẹo nhớ nhanh: khi nhìn một vùng đất liền, con hỏi hai câu: nóng hay lạnh, mưa nhiều hay ít. Từ đó đoán được kiểu cây cối ở đó.',
-              en: 'Quick tip: for any land region, ask two questions: warm or cold, much rain or little? Then you can predict its plants.'
-            }
+            text: { vi: 'Nhìn một vùng đất liền, con hỏi hai câu: nóng hay lạnh, mưa nhiều hay ít? Trước khi chọn cây để trồng, người ta cũng cần hỏi vậy.', en: 'For any land region, ask two questions: warm or cold, much rain or little? People need to ask the same before choosing what to plant.' }
           },
           {
             type: 'check',
@@ -187,24 +251,49 @@
               id: 'b8bi-c1',
               type: 'mcq',
               kind: 'explain',
-              prompt: { vi: 'Phần lớn nước ta có nhiệt độ trung bình năm trên 20 °C, mưa khoảng 1 400–2 400 mm mỗi năm. Theo cách chia ở lớp 8, nơi như vậy thuộc khu sinh học nào?', en: 'Most of Vietnam averages above 20 °C, with about 1,400–2,400 mm of rain a year. In the grade 8 classification, which biome is such a place in?' },
+              prompt: { vi: 'Phần lớn nước ta có nhiệt độ trung bình năm trên 20 °C, mưa khoảng 1 400–2 400 mm mỗi năm. Theo cách chia ở lớp 8, nơi như vậy thuộc khu sinh học nào?', en: 'Most of Vietnam averages above 20 °C, with about 1,400–2,400 mm of rain a year. In the grade 8 classification, which biome is such a place in?' },
               explain: { vi: 'Cả nước nằm trong vùng nhiệt đới, phần lớn nóng và mưa nhiều. Vùng núi cao và nơi khô hơn có cây cối khác đi.', en: 'The whole country lies in the tropics, and most of it is warm and rainy. High mountains and drier places have different plants.' },
               options: [
                 {
                   text: { vi: 'Savan, vì nóng quanh năm và chỉ mưa vừa phải', en: 'Savanna: hot all year with only moderate rain' },
-                  feedback: { vi: 'Nóng thì đúng, nhưng 1 400–2 400 mm mỗi năm là mưa nhiều.', en: 'It is hot, but 1,400–2,400 mm a year is a lot of rain.' }
+                  feedback: { vi: 'Nóng thì đúng, nhưng 1 400–2 400 mm mỗi năm là mưa nhiều.', en: 'It is hot, but 1,400–2,400 mm a year is a lot of rain.' }
                 },
                 {
                   text: { vi: 'Rừng mưa nhiệt đới, vì vừa nóng vừa mưa nhiều', en: 'Tropical rainforest: both warm and very rainy' },
                   correct: true,
-                  feedback: { vi: 'Đúng. Nóng và mưa nhiều hợp với rừng mưa nhiệt đới.', en: 'Right. Warmth and plenty of rain suit tropical rainforest.' }
+                  feedback: { vi: 'Nóng và mưa nhiều hợp với rừng mưa nhiệt đới.', en: 'Warmth and plenty of rain suit tropical rainforest.' }
                 },
                 {
                   text: { vi: 'Rừng ôn đới, vì có mùa đông dài và rất lạnh', en: 'Temperate forest: the winter is long and very cold' },
-                  feedback: { vi: 'Trung bình trên 20 °C cả năm thì không có mùa đông dài và rất lạnh.', en: 'An average above 20 °C does not fit a long, very cold winter.' }
+                  feedback: { vi: 'Trung bình trên 20 °C cả năm thì không có mùa đông dài và rất lạnh.', en: 'An average above 20 °C does not fit a long, very cold winter.' }
                 }
               ]
             }
+          },
+          {
+            type: 'chain',
+            items: [
+              {
+                text: { vi: 'Dưới nước có khu **nước ngọt** (ao, hồ, sông, suối) và khu **biển**. Phần lớn loài cá chỉ hợp với một trong hai.', en: 'In water there are **freshwater** biomes (ponds, lakes, rivers, streams) and the **marine** biome. Most kinds of fish suit only one of the two.' },
+                svg: picWaters,
+                alt: { vi: 'Bên trái một hồ nhỏ và một dòng sông. Bên phải là biển có cá.', en: 'On the left a small lake and a river. On the right the sea with fish.' }
+              },
+              {
+                text: { vi: 'Nước hút dần ánh nắng. Dưới 200 m chỉ còn ánh sáng rất yếu, dưới 1 000 m thì tối đen.', en: 'Water soaks up sunlight bit by bit. Below 200 m only very weak light is left, and below 1,000 m it is dark.' },
+                svg: picLight,
+                alt: { vi: 'Tia nắng nhiều ở lớp nước trên, thưa và mảnh ở lớp giữa, không còn ở lớp dưới.', en: 'Many sun rays in the top water, a few thin ones in the middle, none at the bottom.' }
+              },
+              {
+                text: { vi: 'Theo chiều sâu, biển có **tầng mặt**, **tầng giữa**, **tầng đáy**. Theo chiều ngang, biển có **vùng ven bờ** và **vùng khơi**.', en: 'By depth, the sea has a **surface**, a **middle** and a **bottom** layer. By distance, it has **coastal waters** and the **open ocean**.' },
+                svg: picMarine,
+                alt: { vi: 'Mặt cắt biển: gần bờ nông, ra xa sâu dần; có vạch 0 m, 200 m và 1 500 m; tầng nào cũng có sinh vật.', en: 'The sea from the side: shallow near the coast, deeper far out; marks at 0 m, 200 m and 1,500 m; there is life in every layer.' }
+              }
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'myth',
+            text: { vi: '“Sa mạc nào cũng nóng” là chưa đúng. Sa mạc là nơi rất ít mưa. Ở sa mạc Gobi, đêm mùa đông thường lạnh tới −21 °C.', en: '“Every desert is hot” is not true. A desert is a place with very little rain. In the Gobi Desert, winter nights often reach −21 °C.' }
           }
         ]
       },
@@ -216,7 +305,7 @@
         keyPoints: [
           {
             text: { vi: 'Sinh quyển gồm sinh vật cùng đất, khí và nước của Trái Đất.', en: 'The biosphere spans life plus Earth’s soil, air, and water.' },
-            svg: picHook,
+            svg: picSphere,
             alt: { vi: 'Chim trên không, cây và giun ở đất, cá dưới nước.', en: 'Birds in the air, trees and a worm on land, a fish in water.' }
           },
           {
@@ -263,7 +352,7 @@
               {
                 text: { vi: 'Dòng chảy: nước hồ đứng, còn nước sông chảy', en: 'Flow: lake water is still, while river water moves along' },
                 correct: true,
-                feedback: { vi: 'Đúng. Nước đứng gồm ao, hồ, đầm. Nước chảy gồm sông, suối.', en: 'Right. Still waters are ponds, lakes and marshes. Flowing waters are rivers and streams.' }
+                feedback: { vi: 'Nước đứng gồm ao, hồ, đầm. Nước chảy gồm sông, suối.', en: 'Still waters are ponds, lakes and marshes. Flowing waters are rivers and streams.' }
               },
               {
                 text: { vi: 'Độ sâu: nơi sâu gọi là hồ, nơi nông là sông', en: 'Depth: deep places are lakes, shallow ones are rivers' },
@@ -281,7 +370,7 @@
               {
                 text: { vi: 'Ven bờ nông, nhiều nắng và chất dinh dưỡng nên thường giàu loài hơn', en: 'Coasts are shallow, sunny and rich in nutrients, so often richer in species' },
                 correct: true,
-                feedback: { vi: 'Đúng. Điều kiện sống tốt quan trọng hơn diện tích.', en: 'Right. Good living conditions matter more than area.' }
+                feedback: { vi: 'Điều kiện sống tốt quan trọng hơn diện tích.', en: 'Good living conditions matter more than area.' }
               },
               {
                 text: { vi: 'Vùng khơi thật ra nhỏ hơn vùng ven bờ nên mới có ít loài hơn', en: 'The open ocean is really smaller than the coasts, so it has fewer species' },
@@ -307,7 +396,7 @@
               {
                 text: { vi: 'Thành savan, rồi thành sa mạc nếu mưa còn rất ít', en: 'To savanna, and later to desert if hardly any rain is left' },
                 correct: true,
-                feedback: { vi: 'Đúng. Vẫn nóng nhưng khô dần thì cây to thưa đi, cỏ nhiều lên.', en: 'Right. Hot but ever drier: tall trees thin out and grass spreads.' }
+                feedback: { vi: 'Vẫn nóng nhưng khô dần thì cây to thưa đi, cỏ nhiều lên.', en: 'Hot but ever drier: tall trees thin out and grass spreads.' }
               },
               {
                 text: { vi: 'Vẫn là rừng mưa, vì nhiệt độ ở đó không thay đổi', en: 'Still rainforest, because the temperature has not changed' },
@@ -320,20 +409,20 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: { vi: 'Tàu nghiên cứu ở ngoài khơi cần lấy mẫu tảo quang hợp. Nên lấy nước ở độ sâu nào?', en: 'A research ship in the open ocean needs samples of photosynthetic algae. At what depth should it collect water?' },
-            explain: { vi: 'Tảo quang hợp cần ánh sáng Mặt Trời nên tập trung chủ yếu ở tầng nước mặt (0 – 200 m), nơi ánh sáng chiếu tới mạnh nhất.', en: 'Photosynthetic algae require sunlight, so they concentrate mainly in the sunlit surface zone (0 – 200 m).' },
+            explain: { vi: 'Tảo quang hợp cần ánh sáng Mặt Trời nên tập trung chủ yếu ở tầng nước mặt (0 – 200 m), nơi ánh sáng chiếu tới mạnh nhất.', en: 'Photosynthetic algae require sunlight, so they concentrate mainly in the sunlit surface zone (0 – 200 m).' },
             options: [
               {
-                text: { vi: 'Khoảng 4 000 m', en: 'About 4,000 m' },
-                feedback: { vi: 'Ở 4 000 m không còn ánh sáng mặt trời nên tảo không quang hợp được.', en: 'No sunlight reaches 4,000 m, so algae cannot photosynthesise there.' }
+                text: { vi: 'Khoảng 4 000 m', en: 'About 4,000 m' },
+                feedback: { vi: 'Ở 4 000 m không còn ánh sáng mặt trời nên tảo không quang hợp được.', en: 'No sunlight reaches 4,000 m, so algae cannot photosynthesise there.' }
               },
               {
-                text: { vi: 'Khoảng 100 m', en: 'About 100 m' },
+                text: { vi: 'Khoảng 100 m', en: 'About 100 m' },
                 correct: true,
-                feedback: { vi: 'Đúng. Tầng nước mặt, tới khoảng 200 m, còn ánh sáng cho tảo quang hợp.', en: 'Right. The surface layer, down to about 200 m, still has light for algae to photosynthesise.' }
+                feedback: { vi: 'Tầng nước mặt, tới khoảng 200 m, còn ánh sáng cho tảo quang hợp.', en: 'The surface layer, down to about 200 m, still has light for algae to photosynthesise.' }
               },
               {
-                text: { vi: 'Khoảng 900 m', en: 'About 900 m' },
-                feedback: { vi: 'Ở 900 m ánh sáng rất yếu, không đủ cho tảo quang hợp.', en: 'At 900 m light is very weak, too little for algae to photosynthesise.' }
+                text: { vi: 'Khoảng 900 m', en: 'About 900 m' },
+                feedback: { vi: 'Ở 900 m ánh sáng rất yếu, không đủ cho tảo quang hợp.', en: 'At 900 m light is very weak, too little for algae to photosynthesise.' }
               }
             ]
           },
@@ -351,15 +440,15 @@
               {
                 text: { vi: 'Lên cao thì lạnh hơn, nên loài cây sống được cũng khác', en: 'It is colder higher up, so the plants that can survive there differ' },
                 correct: true,
-                feedback: { vi: 'Đúng. Khí hậu đổi theo cả độ cao, nên hệ sinh thái cũng đổi.', en: 'Right. Climate changes with height too, so the ecosystem changes.' }
+                feedback: { vi: 'Khí hậu đổi theo cả độ cao, nên hệ sinh thái cũng đổi.', en: 'Climate changes with height too, so the ecosystem changes.' }
               },
               {
                 text: { vi: 'Đỉnh núi gần Mặt Trời hơn nên nóng và khô hơn hẳn', en: 'The top is nearer the Sun, so it is far hotter and drier' },
-                feedback: { vi: 'Vài nghìn mét là quá nhỏ so với khoảng cách tới Mặt Trời. Trên cao lạnh hơn.', en: 'A few thousand metres is tiny next to the distance to the Sun. It is colder up there.' }
+                feedback: { vi: 'Vài nghìn mét là quá nhỏ so với khoảng cách tới Mặt Trời. Con thử nghĩ xem người leo núi cao mang theo quần áo gì.', en: 'A few thousand metres is tiny next to the distance to the Sun. Think about what clothes mountain climbers take with them.' }
               },
               {
                 text: { vi: 'Cùng vĩ độ thì khí hậu như nhau, chỉ khác do người trồng', en: 'Same latitude, same climate; people planted them differently' },
-                feedback: { vi: 'Vĩ độ chỉ là một yếu tố. Độ cao cũng làm nhiệt độ thay đổi.', en: 'Latitude is only one factor. Height also changes the temperature.' }
+                feedback: { vi: 'Đi từ thung lũng lên đỉnh, vĩ độ gần như giữ nguyên. Con tìm xem còn điều gì thay đổi trên đường đi.', en: 'From the valley to the top, latitude hardly changes. Look for what else changes along the way.' }
               }
             ]
           },
@@ -372,16 +461,16 @@
             options: [
               {
                 text: { vi: 'Rừng lá kim → Đồng rêu hàn đới → Rừng ôn đới → Rừng mưa nhiệt đới', en: 'Coniferous forest → Tundra → Temperate forest → Tropical rainforest' },
-                feedback: { vi: 'Đồng rêu hàn đới ở vùng lạnh nhất nên phải gặp trước rừng lá kim.', en: 'Tundra is in the coldest zone, so you meet it before coniferous forest.' }
+                feedback: { vi: 'Con so lại hai khu đầu tiên. Ở khu nào lạnh tới mức cây to không mọc nổi?', en: 'Compare the first two again. Which one is so cold that tall trees cannot grow?' }
               },
               {
                 text: { vi: 'Đồng rêu hàn đới → Rừng lá kim → Rừng ôn đới → Rừng mưa nhiệt đới', en: 'Tundra → Coniferous forest → Temperate forest → Tropical rainforest' },
                 correct: true,
-                feedback: { vi: 'Đúng. Nhiệt độ tăng dần từ cực về xích đạo.', en: 'Right. It gets warmer from the pole to the equator.' }
+                feedback: { vi: 'Nhiệt độ tăng dần từ cực về xích đạo.', en: 'It gets warmer from the pole to the equator.' }
               },
               {
                 text: { vi: 'Đồng rêu hàn đới → Rừng ôn đới → Rừng lá kim → Rừng mưa nhiệt đới', en: 'Tundra → Temperate forest → Coniferous forest → Tropical rainforest' },
-                feedback: { vi: 'Rừng lá kim chịu lạnh giỏi hơn nên nằm gần cực hơn rừng ôn đới.', en: 'Coniferous forest stands the cold better, so it lies nearer the pole than temperate forest.' }
+                feedback: { vi: 'Con so lại hai khu rừng ở giữa. Loại cây nào chịu được mùa đông dài hơn?', en: 'Compare the two forests in the middle again. Which kind of tree can stand a longer winter?' }
               }
             ]
           }
@@ -389,8 +478,7 @@
       },
       apply: {
         intro: {
-          vi: 'Vận dụng hiểu biết về sinh quyển để tham gia bảo vệ thiên nhiên an toàn, phù hợp lứa tuổi học sinh.',
-          en: 'Apply your knowledge of the biosphere to help protect nature safely as a student.'
+          vi: 'Con chọn việc vừa sức để bảo vệ sinh quyển, rồi tìm nơi sống của vài loài quen thuộc.', en: 'Choose things you can do to protect the biosphere, then find where some familiar species live.'
         },
         questions: [
           {
@@ -406,7 +494,7 @@
               en: 'Students can protect the biosphere safely by planting trees at school, sorting waste, cutting single-use plastics, and saving energy/water; never pick up trash alone along riverbanks or coastlines.'
             },
             model: {
-              vi: 'Ở trường và ở nhà, em có thể trồng cây xanh, phân loại rác tái chế, giảm đồ nhựa dùng một lần và tiết kiệm điện, nước. Khi dọn vệ sinh môi trường, em luôn đi cùng bố mẹ hoặc thầy cô, không tự ý nhặt rác một mình dọc bờ sông hay bờ biển.',
+              vi: 'Ở trường và ở nhà, con có thể trồng cây xanh, phân loại rác tái chế, giảm đồ nhựa dùng một lần và tiết kiệm điện, nước. Khi dọn vệ sinh môi trường, con luôn đi cùng bố mẹ hoặc thầy cô, không tự ý nhặt rác một mình dọc bờ sông hay bờ biển.',
               en: 'At school and home, I can plant trees, sort recyclables, cut single-use plastics, and save electricity and water. For cleanups, I always go with parents or teachers and never pick up trash alone along riverbanks or coastlines.'
             },
             points: [
@@ -424,16 +512,16 @@
             options: [
               {
                 text: { vi: 'Thạch quyển và khí quyển', en: 'Lithosphere and atmosphere' },
-                feedback: { vi: 'Ấu trùng sống trong nước, tức là ở thuỷ quyển.', en: 'The larvae live in water, that is, in the hydrosphere.' }
+                feedback: { vi: 'Con đọc lại chỗ ấu trùng lớn lên. Nơi đó là đất hay là nước?', en: 'Read again where the larvae grow up. Is it soil or water?' }
               },
               {
                 text: { vi: 'Thuỷ quyển và khí quyển', en: 'Hydrosphere and atmosphere' },
                 correct: true,
-                feedback: { vi: 'Đúng. Ấu trùng ở trong nước, con trưởng thành bay trong không khí.', en: 'Right. Larvae live in water and adults fly in the air.' }
+                feedback: { vi: 'Ấu trùng ở trong nước, con trưởng thành bay trong không khí.', en: 'Larvae live in water and adults fly in the air.' }
               },
               {
                 text: { vi: 'Thạch quyển và thuỷ quyển', en: 'Lithosphere and hydrosphere' },
-                feedback: { vi: 'Con trưởng thành bay đi săn mồi trong không khí, tức là ở khí quyển.', en: 'Adults hunt flying in the air, that is, in the atmosphere.' }
+                feedback: { vi: 'Con đọc lại chỗ con trưởng thành săn mồi. Nơi đó là đất hay là không khí?', en: 'Read again where the adults hunt. Is it in the soil or in the air?' }
               }
             ]
           },
@@ -447,15 +535,15 @@
               {
                 text: { vi: 'Nước ngọt, biển, trên cạn', en: 'Freshwater, marine, land' },
                 correct: true,
-                feedback: { vi: 'Đúng. Sông là nước ngọt, vùng khơi là biển, rừng là trên cạn.', en: 'Right. A river is fresh water, the open ocean is marine, a forest is on land.' }
+                feedback: { vi: 'Sông là nước ngọt, vùng khơi là biển, rừng là trên cạn.', en: 'A river is fresh water, the open ocean is marine, a forest is on land.' }
               },
               {
                 text: { vi: 'Biển, nước ngọt, trên cạn', en: 'Marine, freshwater, land' },
-                feedback: { vi: 'Sông Hậu là nước ngọt. Vùng khơi mới là biển.', en: 'The Hau River is fresh water. The open ocean is the marine one.' }
+                feedback: { vi: 'Con xem lại hai loài cá. Loài nào sống ở nơi nước mặn?', en: 'Look at the two fish again. Which one lives in salt water?' }
               },
               {
                 text: { vi: 'Nước ngọt, trên cạn, biển', en: 'Freshwater, land, marine' },
-                feedback: { vi: 'Cá ngừ sống ở biển, còn sao la sống trong rừng.', en: 'Tuna live in the sea, while saola live in the forest.' }
+                feedback: { vi: 'Con xem lại hai loài sau. Loài nào có chân và đi trên mặt đất?', en: 'Look at the last two again. Which one has legs and walks on the ground?' }
               }
             ]
           }
@@ -486,7 +574,7 @@
           {
             id: 'b8bi-r5',
             front: { vi: 'Ba tầng độ sâu của khu sinh học biển?', en: 'Three depth zones of the marine biome?' },
-            back: { vi: 'Tầng mặt (0–200 m: sinh vật nổi), tầng giữa (200–1 500 m: tự bơi), tầng đáy (từ 1 500 m tới đáy: động vật đáy).', en: 'Surface (0–200 m: plankton), middle (200–1,500 m: swimmers), bottom (from 1,500 m to the sea floor: bottom-dwelling animals).' }
+            back: { vi: 'Tầng mặt (0–200 m: sinh vật nổi), tầng giữa (200–1 500 m: tự bơi), tầng đáy (từ 1 500 m tới đáy: động vật đáy).', en: 'Surface (0–200 m: plankton), middle (200–1,500 m: swimmers), bottom (from 1,500 m to the sea floor: bottom-dwelling animals).' }
           },
           {
             id: 'b8bi-r6',
