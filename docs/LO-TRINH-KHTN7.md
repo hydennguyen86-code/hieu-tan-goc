@@ -158,34 +158,34 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-animal-exchange | `b7-ae-matter` đường đi của chất dinh dưỡng và chất thải ở động vật | 8 | 10 | t3×4 | 17 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-fish-tank | `b7-ft-volume` thể tích nước và diện tích mặt thoáng của bể | 6 | 10 | — | 15 |
 | Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-fish-tank | `b7-ft-gas` cá lấy oxygen hoà tan qua mang | 4 | 10 | — | 13 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-responses | `b7-cu-plant` cảm ứng ở thực vật: hướng sáng, hướng nước, hướng tiếp xúc | 9 | 8 | hk2×1, t4×6 | 16 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-responses | `b7-cu-behaviour` tập tính bẩm sinh với tập tính học được | 5 | 8 | hk2×1, t4×3 | 12 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-responses | `b7-cu-plant` cảm ứng ở thực vật: hướng sáng, hướng nước, hướng tiếp xúc | 9 | 10 | hk2×1, t4×6 | 18 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-responses | `b7-cu-behaviour` tập tính bẩm sinh với tập tính học được | 5 | 10 | hk2×1, t4×3 | 14 |
 | Chương VIII · Cảm ứng ở sinh vật | b7-light-bend | `b7-lb-angle` đo góc nghiêng thân cây, góc bù với mặt đất | 7 | 10 | — | 16 |
 | Chương VIII · Cảm ứng ở sinh vật | b7-light-bend | `b7-lb-tropism` cây hướng sáng: đọc chiều nghiêng và mức tăng theo ngày | 3 | 10 | — | 12 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-dog-bite | `b7-db-read` đọc tập tính và tín hiệu cơ thể của chó (bảo vệ thức ăn, con, lãnh thổ) để tránh bị cắn | 7 | 8 | — | 14 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-dog-bite | `b7-db-rabies` sau khi bị chó cắn, cào: người lớn rửa vết thương ít nhất 15 phút, đi khám ngay; tiêm phòng dại cho chó hằng năm | 3 | 8 | — | 10 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-sting-insects | `b7-si-beetle` kiến ba khoang: không miết, đập; gạt hoặc thổi đi, rửa xà phòng, phòng tránh mùa rộ bằng cửa lưới, rèm, tắt đèn gần cửa | 5 | 8 | — | 12 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-sting-insects | `b7-si-bee` ong: đứng yên, không đập hay phá tổ, lấy ngòi nhanh, nhận dấu hiệu nặng và gọi 115 hoặc 112 | 5 | 8 | — | 12 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-define` sinh trưởng với phát triển và các giai đoạn của vòng đời | 6 | 8 | hk2×1, t4×5, t5×1 | 13 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-meristem` mô phân sinh làm cây dài ra, to ra ở đâu | 4 | 8 | t4×4 | 11 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-factors` yếu tố môi trường và cách điều khiển sinh trưởng | 6 | 8 | hk2×1, t4×4, t5×1 | 13 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-tree-rings | `b7-tr-read` đọc vòng gỗ để ước tuổi cây | 5 | 8 | — | 12 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-tree-rings | `b7-tr-climate` vòng gỗ rộng hẹp và khí hậu, ước tuổi qua chu vi | 5 | 8 | — | 12 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-height-chart | `b7-hc-graph` vẽ, đọc biểu đồ đoạn thẳng chiều cao, độ dốc, số lạ | 7 | 8 | — | 14 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-height-chart | `b7-hc-puberty` nhịp lớn dậy thì khác nhau và thói quen giúp lớn | 3 | 8 | — | 10 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-seed-germination | `b7-sg-conditions` điều kiện nảy mầm: nước, không khí, nhiệt độ | 4 | 8 | — | 11 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-seed-germination | `b7-sg-chance` tỉ lệ thực nghiệm và loại biến cố khi gieo hạt | 6 | 8 | — | 13 |
-| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-asexual` vì sao sinh sản vô tính cho con giống hệt mẹ | 6 | 8 | hk2×1, t5×7 | 13 |
-| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-flower` thụ phấn, thụ tinh và tạo quả, hạt ở cây có hoa | 5 | 8 | t5×7 | 12 |
-| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-control` phân biệt vô tính với hữu tính và điều khiển sinh sản | 5 | 8 | hk2×2, t5×4 | 12 |
-| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-stages` các mốc ấp trứng gà 21 ngày: soi trứng, ngừng đảo, ngày nở | 6 | 8 | — | 13 |
-| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-conditions` nhiệt độ, độ ẩm và không khí ảnh hưởng tới phôi gà | 5 | 8 | — | 12 |
-| Chương X · Sinh sản ở sinh vật | b7-dragonfruit-lights | `b7-dl-photoperiod` cảm ứng với ánh sáng: ngắt đoạn tối để thanh long ra hoa | 5 | 8 | — | 12 |
-| Chương X · Sinh sản ở sinh vật | b7-dragonfruit-lights | `b7-dl-schedule` tính số đêm, số giờ chong đèn và điều khiển cây ra hoa trái vụ | 6 | 8 | — | 13 |
-| Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-cutting` giâm cành: giữ lá vừa đủ, cây con giống cây mẹ | 3 | 8 | — | 10 |
-| Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-percent` so tỉ lệ phần trăm ra rễ, chọn biểu đồ, cảnh giác mẫu nhỏ | 7 | 8 | — | 14 |
-| Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-organs` các cơ quan phối hợp khi cơ thể hoạt động | 6 | 8 | hk2×1, t5×1 | 13 |
-| Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-whole` vì sao cơ thể là một thể thống nhất | 5 | 8 | hk2×1, t5×1 | 12 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-dog-bite | `b7-db-read` đọc tập tính và tín hiệu cơ thể của chó (bảo vệ thức ăn, con, lãnh thổ) để tránh bị cắn | 7 | 10 | — | 16 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-dog-bite | `b7-db-rabies` sau khi bị chó cắn, cào: người lớn rửa vết thương ít nhất 15 phút, đi khám ngay; tiêm phòng dại cho chó hằng năm | 3 | 10 | — | 12 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-sting-insects | `b7-si-beetle` kiến ba khoang: không miết, đập; gạt hoặc thổi đi, rửa xà phòng, phòng tránh mùa rộ bằng cửa lưới, rèm, tắt đèn gần cửa | 5 | 10 | — | 14 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-sting-insects | `b7-si-bee` ong: đứng yên, không đập hay phá tổ, lấy ngòi nhanh, nhận dấu hiệu nặng và gọi 115 hoặc 112 | 5 | 10 | — | 14 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-define` sinh trưởng với phát triển và các giai đoạn của vòng đời | 6 | 10 | hk2×1, t4×5, t5×1 | 15 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-meristem` mô phân sinh làm cây dài ra, to ra ở đâu | 4 | 10 | t4×4 | 13 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-factors` yếu tố môi trường và cách điều khiển sinh trưởng | 6 | 10 | hk2×1, t4×4, t5×1 | 15 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-tree-rings | `b7-tr-read` đọc vòng gỗ để ước tuổi cây | 5 | 10 | — | 14 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-tree-rings | `b7-tr-climate` vòng gỗ rộng hẹp và khí hậu, ước tuổi qua chu vi | 5 | 10 | — | 14 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-height-chart | `b7-hc-graph` vẽ, đọc biểu đồ đoạn thẳng chiều cao, độ dốc, số lạ | 7 | 10 | — | 16 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-height-chart | `b7-hc-puberty` nhịp lớn dậy thì khác nhau và thói quen giúp lớn | 3 | 10 | — | 12 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-seed-germination | `b7-sg-conditions` điều kiện nảy mầm: nước, không khí, nhiệt độ | 4 | 10 | — | 13 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-seed-germination | `b7-sg-chance` tỉ lệ thực nghiệm và loại biến cố khi gieo hạt | 6 | 10 | — | 15 |
+| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-asexual` vì sao sinh sản vô tính cho con giống hệt mẹ | 6 | 10 | hk2×1, t5×7 | 15 |
+| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-flower` thụ phấn, thụ tinh và tạo quả, hạt ở cây có hoa | 5 | 10 | t5×7 | 14 |
+| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-control` phân biệt vô tính với hữu tính và điều khiển sinh sản | 5 | 10 | hk2×2, t5×4 | 14 |
+| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-stages` các mốc ấp trứng gà 21 ngày: soi trứng, ngừng đảo, ngày nở | 6 | 10 | — | 15 |
+| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-conditions` nhiệt độ, độ ẩm và không khí ảnh hưởng tới phôi gà | 5 | 10 | — | 14 |
+| Chương X · Sinh sản ở sinh vật | b7-dragonfruit-lights | `b7-dl-photoperiod` cảm ứng với ánh sáng: ngắt đoạn tối để thanh long ra hoa | 5 | 10 | — | 14 |
+| Chương X · Sinh sản ở sinh vật | b7-dragonfruit-lights | `b7-dl-schedule` tính số đêm, số giờ chong đèn và điều khiển cây ra hoa trái vụ | 6 | 10 | — | 15 |
+| Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-cutting` giâm cành: giữ lá vừa đủ, cây con giống cây mẹ | 3 | 10 | — | 12 |
+| Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-percent` so tỉ lệ phần trăm ra rễ, chọn biểu đồ, cảnh giác mẫu nhỏ | 7 | 10 | — | 16 |
+| Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-organs` các cơ quan phối hợp khi cơ thể hoạt động | 6 | 10 | hk2×1, t5×1 | 15 |
+| Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-whole` vì sao cơ thể là một thể thống nhất | 5 | 10 | hk2×1, t5×1 | 14 |
 
 52 kỹ năng, 288 câu bài đã gắn kỹ năng.
 
