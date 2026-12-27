@@ -1542,6 +1542,6 @@ KL.defineManifest({
     { id: 'p10-displacement-velocity', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Độ dịch chuyển và vận tốc', en: 'Displacement and velocity' },
       ref: { vi: 'Vật lí 10 · Chương II Bài 4–5', en: 'Physics 10 · Chapter II Lessons 4–5' },
-      prerequisites: [], related: ['p7-speed'] }
+      prerequisites: ['p7-speed'], related: ['m8-pythagoras'] }
   ]
 });
