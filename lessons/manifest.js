@@ -1666,6 +1666,10 @@ KL.defineManifest({
     { id: 'c10-redox', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Phản ứng oxi hoá – khử', en: 'Redox reactions' },
       ref: { vi: 'Hoá học 10 · Chương 4 Bài 15', en: 'Chemistry 10 · Chapter 4 Lesson 15' },
-      prerequisites: ['c10-bonding'], related: ['c10-trends', 'c9-fuels'] }
+      prerequisites: ['c10-bonding'], related: ['c10-trends', 'c9-fuels'] },
+    { id: 'c10-enthalpy', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Phản ứng nóng, phản ứng lạnh', en: 'Hot reactions, cold reactions' },
+      ref: { vi: 'Hoá học 10 · Chương 5 Bài 17', en: 'Chemistry 10 · Chapter 5 Lesson 17' },
+      prerequisites: ['c10-bonding'], related: ['c10-redox', 'c9-fuels'] }
   ]
 });
