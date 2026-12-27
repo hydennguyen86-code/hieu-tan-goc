@@ -1942,6 +1942,10 @@ KL.defineManifest({
     { id: 'p12-boyle', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Gói snack lên Đà Lạt tự phồng', en: 'A crisp packet puffs up on the way to Da Lat' },
       ref: { vi: 'Vật lí 12 · Chương II Bài 8–9', en: 'Physics 12 · Chapter II Lessons 8–9' },
-      prerequisites: ['p12-states'], related: ['p10-pressure'] }
+      prerequisites: ['p12-states'], related: ['p10-pressure'] },
+    { id: 'p12-charles', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Quả bóng bay ngủ trong ngăn đá', en: 'A balloon spends a night in the freezer' },
+      ref: { vi: 'Vật lí 12 · Chương II Bài 10', en: 'Physics 12 · Chapter II Lesson 10' },
+      prerequisites: ['p12-boyle', 'p12-temperature'], related: [] }
   ]
 });
