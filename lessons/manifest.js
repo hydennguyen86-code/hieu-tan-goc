@@ -2326,6 +2326,10 @@ KL.defineManifest({
     { id: 'c10-hess', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Đo thứ không ai chờ nổi', en: 'Measuring what nobody can wait for' },
       ref: { vi: 'Hoá học 10 · Năng lượng hoá học, mở rộng: định luật Hess', en: 'Chemistry 10 · Chemical energy, extension: Hess’s law' },
-      prerequisites: ['c10-enthalpy', 'c10-rate'], related: ['c10-arrhenius', 'c10-entropy'] }
+      prerequisites: ['c10-enthalpy', 'c10-rate'], related: ['c10-arrhenius', 'c10-entropy'] },
+    { id: 'c10-hydrohalic', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Lọ trong veo bốc khói', en: 'The clear jar that smokes' },
+      ref: { vi: 'Hoá học 10 · Hydrogen halide, muối halide', en: 'Chemistry 10 · Hydrogen halides and halide salts' },
+      prerequisites: ['c10-halogens', 'c10-intermolecular'], related: ['c10-redox', 'b11-digestion'] }
   ]
 });

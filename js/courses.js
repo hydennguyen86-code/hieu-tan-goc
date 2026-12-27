@@ -246,7 +246,7 @@
         { title: { vi: 'Chương 4 · Phản ứng oxi hoá – khử', en: 'Chapter 4 · Redox reactions' }, ids: ['c10-redox'] },
         { title: { vi: 'Chương 5 · Năng lượng hoá học', en: 'Chapter 5 · Chemical energy' }, ids: ['c10-enthalpy', 'c10-hess'] },
         { title: { vi: 'Chương 6 · Tốc độ phản ứng', en: 'Chapter 6 · Reaction rate' }, ids: ['c10-rate'] },
-        { title: { vi: 'Chương 7 · Nhóm halogen', en: 'Chapter 7 · The halogens' }, ids: ['c10-halogens'] },
+        { title: { vi: 'Chương 7 · Nhóm halogen', en: 'Chapter 7 · The halogens' }, ids: ['c10-halogens', 'c10-hydrohalic'] },
         { title: { vi: 'Chuyên đề · Cơ sở hoá học', en: 'Special topic · Chemical foundations' }, ids: ['c10-shapes', 'c10-entropy', 'c10-arrhenius'] },
         { title: { vi: 'Chuyên đề · Phòng chống cháy nổ', en: 'Special topic · Fire safety' }, ids: ['c10-fire'] }
       ] },
