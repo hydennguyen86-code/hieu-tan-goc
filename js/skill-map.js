@@ -1499,7 +1499,9 @@
     S('p10-wt-why', 'p10-weight-tension', 'trọng lượng khác khối lượng, lực căng nằm dọc theo dây', 'weight is not mass, and tension lies along the rope', 'p10wt-c1 p10wt-p1 p10wt-p2 p10wt-p3 p10wt-a1'),
     S('p10-wt-act', 'p10-weight-tension', 'tính lực căng khi vật đứng yên hoặc tăng tốc', 'finding tension for loads at rest or speeding up', 'p10wt-c2 p10wt-p4 p10wt-p5 p10wt-p6 p10wt-a2 p10wt-a3'),
     S('p10-fr-why', 'p10-friction', 'ma sát nghỉ tự điều chỉnh, ma sát trượt nhỏ hơn mức nghỉ lớn nhất', 'static friction adjusts itself; sliding friction is below its limit', 'p10fr-c1 p10fr-p1 p10fr-p2 p10fr-p3 p10fr-a1'),
-    S('p10-fr-act', 'p10-friction', 'dùng F = μ·N cùng a = F : m', 'using F = μ·N together with a = F : m', 'p10fr-c2 p10fr-p4 p10fr-p5 p10fr-p6 p10fr-a2 p10fr-a3')
+    S('p10-fr-act', 'p10-friction', 'dùng F = μ·N cùng a = F : m', 'using F = μ·N together with a = F : m', 'p10fr-c2 p10fr-p4 p10fr-p5 p10fr-p6 p10fr-a2 p10fr-a3'),
+    S('p10-dg-why', 'p10-drag', 'lực cản tăng theo vận tốc nên vật rơi có vận tốc cuối', 'drag grows with speed, so falls reach a terminal velocity', 'p10dg-c1 p10dg-p1 p10dg-p2 p10dg-p3 p10dg-a1'),
+    S('p10-dg-act', 'p10-drag', 'tính hợp lực khi có lực cản và lực nâng', 'finding resultants with drag and lift', 'p10dg-c2 p10dg-p4 p10dg-p5 p10dg-p6 p10dg-a2 p10dg-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };

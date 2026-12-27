@@ -1602,6 +1602,10 @@ KL.defineManifest({
     { id: 'p10-friction', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Lực ma sát', en: 'Friction' },
       ref: { vi: 'Vật lí 10 · Chương III Bài 18', en: 'Physics 10 · Chapter III Lesson 18' },
-      prerequisites: ['p10-newton-laws', 'p10-weight-tension'], related: ['p6-friction-drag'] }
+      prerequisites: ['p10-newton-laws', 'p10-weight-tension'], related: ['p6-friction-drag'] },
+    { id: 'p10-drag', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Lực cản và lực nâng', en: 'Drag and lift' },
+      ref: { vi: 'Vật lí 10 · Chương III Bài 19', en: 'Physics 10 · Chapter III Lesson 19' },
+      prerequisites: ['p10-newton-laws', 'p10-weight-tension'], related: ['p10-free-fall', 'p6-friction-drag'] }
   ]
 });
