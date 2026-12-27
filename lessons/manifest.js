@@ -2262,6 +2262,10 @@ KL.defineManifest({
     { id: 'b10-enzyme-tech', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Quần jean mới mà như đã cũ', en: 'New jeans that look old' },
       ref: { vi: 'Chuyên đề Sinh học 10 · Công nghệ enzyme', en: 'Biology 10 special topic · Enzyme technology' },
-      prerequisites: ['b10-enzyme', 'b10-microbes'], related: ['b10-ferment', 'c12-soap'] }
+      prerequisites: ['b10-enzyme', 'b10-microbes'], related: ['b10-ferment', 'c12-soap'] },
+    { id: 'c10-shapes', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Bốn quả bóng buộc chung một nút', en: 'Four balloons on one knot' },
+      ref: { vi: 'Chuyên đề Hoá học 10 · Hình dạng phân tử', en: 'Chemistry 10 special topic · Molecular shapes' },
+      prerequisites: ['c10-bonding', 'c10-intermolecular'], related: ['c10-orbitals'] }
   ]
 });

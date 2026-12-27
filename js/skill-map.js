@@ -1556,7 +1556,9 @@
     S('c10-fr-why', 'c10-fire', 'giải thích cháy, nổ và cách dập lửa', 'explaining fire, explosions and how to stop them', 'c10fr-c1 c10fr-p1 c10fr-p2 c10fr-p3 c10fr-a1'),
     S('c10-fr-act', 'c10-fire', 'tính nhiệt toả ra và diện tích bề mặt', 'finding heat released and surface area', 'c10fr-c2 c10fr-p4 c10fr-p5 c10fr-p6 c10fr-a2 c10fr-a3'),
     S('c10-en-why', 'c10-entropy', 'dùng dấu ΔG để biết phản ứng có tự chạy', 'using the sign of ΔG to tell if a reaction runs', 'c10en-c1 c10en-p1 c10en-p2 c10en-p3 c10en-a1'),
-    S('c10-en-act', 'c10-entropy', 'đếm số cách và tìm nhiệt độ phản ứng tự chạy', 'counting arrangements and finding the turning temperature', 'c10en-c2 c10en-p4 c10en-p5 c10en-p6 c10en-a2 c10en-a3')
+    S('c10-en-act', 'c10-entropy', 'đếm số cách và tìm nhiệt độ phản ứng tự chạy', 'counting arrangements and finding the turning temperature', 'c10en-c2 c10en-p4 c10en-p5 c10en-p6 c10en-a2 c10en-a3'),
+    S('c10-sh-why', 'c10-shapes', 'đoán các nhóm electron xoè ra hình gì', 'predicting how electron groups spread out', 'c10sh-c1 c10sh-p1 c10sh-p2 c10sh-p3 c10sh-a1'),
+    S('c10-sh-act', 'c10-shapes', 'gọi tên hình khi có cặp electron riêng', 'naming the shape when lone pairs are present', 'c10sh-c2 c10sh-p4 c10sh-p5 c10sh-p6 c10sh-a2 c10sh-a3')
   ];
 
   var sinh10 = [
