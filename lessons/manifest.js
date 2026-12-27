@@ -1982,6 +1982,10 @@ KL.defineManifest({
     { id: 'p12-binding', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Viên bằng đầu ngón tay thay một tấn than', en: 'A fingertip pellet for a tonne of coal' },
       ref: { vi: 'Vật lí 12 · Chương IV Bài 22', en: 'Physics 12 · Chapter IV Lesson 22' },
+      prerequisites: ['p12-nucleus'], related: ['c10-isotopes'] },
+    { id: 'p12-radioactivity', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Quả chuối nào cũng có chút phóng xạ', en: 'Every banana is slightly radioactive' },
+      ref: { vi: 'Vật lí 12 · Chương IV Bài 23', en: 'Physics 12 · Chapter IV Lesson 23' },
       prerequisites: ['p12-nucleus'], related: ['c10-isotopes'] }
   ]
 });
