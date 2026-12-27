@@ -1509,7 +1509,9 @@
     S('p10-pw-why', 'p10-power', 'công suất là công mỗi giây, bằng lực nhân vận tốc', 'power is work per second, or force times speed', 'p10pw-c1 p10pw-p1 p10pw-p2 p10pw-p3 p10pw-a1'),
     S('p10-pw-act', 'p10-power', 'tính công suất và hiệu suất của máy', 'finding the power and the efficiency of machines', 'p10pw-c2 p10pw-p4 p10pw-p5 p10pw-p6 p10pw-a2 p10pw-a3'),
     S('p10-en-why', 'p10-energy', 'tổng công bằng độ thay đổi động năng, cơ năng bảo toàn khi không ma sát', 'total work is the change in kinetic energy; without friction mechanical energy is conserved', 'p10en-c1 p10en-p1 p10en-p2 p10en-p3 p10en-a1'),
-    S('p10-en-act', 'p10-energy', 'dùng năng lượng để tìm vận tốc, quãng đường, nhiệt', 'using energy to find speeds, distances and heat', 'p10en-c2 p10en-p4 p10en-p5 p10en-p6 p10en-a2 p10en-a3')
+    S('p10-en-act', 'p10-energy', 'dùng năng lượng để tìm vận tốc, quãng đường, nhiệt', 'using energy to find speeds, distances and heat', 'p10en-c2 p10en-p4 p10en-p5 p10en-p6 p10en-a2 p10en-a3'),
+    S('p10-mm-why', 'p10-momentum', 'động lượng có hướng; lực nhân thời gian bằng độ thay đổi động lượng', 'momentum has a direction; force times time is its change', 'p10mm-c1 p10mm-p1 p10mm-p2 p10mm-p3 p10mm-a1'),
+    S('p10-mm-act', 'p10-momentum', 'tính độ thay đổi động lượng và lực va chạm', 'finding changes in momentum and impact forces', 'p10mm-c2 p10mm-p4 p10mm-p5 p10mm-p6 p10mm-a2 p10mm-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };

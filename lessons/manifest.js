@@ -1622,6 +1622,10 @@ KL.defineManifest({
     { id: 'p10-energy', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Động năng, thế năng, cơ năng', en: 'Kinetic, potential and mechanical energy' },
       ref: { vi: 'Vật lí 10 · Chương IV Bài 25–26', en: 'Physics 10 · Chapter IV Lessons 25–26' },
-      prerequisites: ['p10-work', 'p10-free-fall'], related: ['p9-mechanical-energy'] }
+      prerequisites: ['p10-work', 'p10-free-fall'], related: ['p9-mechanical-energy'] },
+    { id: 'p10-momentum', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Động lượng', en: 'Momentum' },
+      ref: { vi: 'Vật lí 10 · Chương V Bài 28', en: 'Physics 10 · Chapter V Lesson 28' },
+      prerequisites: ['p10-newton-laws', 'p10-action-reaction'], related: ['p10-energy'] }
   ]
 });
