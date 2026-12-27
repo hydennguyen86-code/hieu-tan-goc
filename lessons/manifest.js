@@ -1806,6 +1806,10 @@ KL.defineManifest({
     { id: 'c11-separation', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Tách chất: tìm đúng chỗ khác nhau', en: 'Separating: find where they differ' },
       ref: { vi: 'Hoá học 11 · Chương 3 Bài 11', en: 'Chemistry 11 · Chapter 3 Lesson 11' },
-      prerequisites: [], related: ['c6-separation', 'c9-ethanol'] }
+      prerequisites: [], related: ['c6-separation', 'c9-ethanol'] },
+    { id: 'c11-formula', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Tìm công thức của một chất lạ', en: 'Finding the formula of an unknown' },
+      ref: { vi: 'Hoá học 11 · Chương 3 Bài 12', en: 'Chemistry 11 · Chapter 3 Lesson 12' },
+      prerequisites: ['c11-separation'], related: ['c8-mole', 'c9-organic-alkanes'] }
   ]
 });
