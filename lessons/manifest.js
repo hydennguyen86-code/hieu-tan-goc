@@ -2274,6 +2274,10 @@ KL.defineManifest({
     { id: 'c11-salts', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Con kênh trong vắt không có cá', en: 'The clear canal with no fish' },
       ref: { vi: 'Hoá học 11 · Cân bằng trong dung dịch nước', en: 'Chemistry 11 · Equilibrium in water' },
-      prerequisites: ['c11-equilibrium', 'c11-ph'], related: ['c11-nitrogen'] }
+      prerequisites: ['c11-equilibrium', 'c11-ph'], related: ['c11-nitrogen'] },
+    { id: 'p12-rectifier', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Vệt sáng đứt từng khúc', en: 'The broken streak of light' },
+      ref: { vi: 'Chuyên đề Vật lí 12 · Dòng điện xoay chiều', en: 'Physics 12 special topic · Alternating current' },
+      prerequisites: ['p12-ac', 'p12-transformer'], related: ['p12-quantum'] }
   ]
 });

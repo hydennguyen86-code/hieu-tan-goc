@@ -1754,7 +1754,9 @@
     S('p12-im-why', 'p12-imaging', 'giải thích siêu âm, X-quang, CT và cộng hưởng từ', 'explaining ultrasound, X-ray, CT and MRI', 'p12im-c1 p12im-p1 p12im-p2 p12im-p3 p12im-a1'),
     S('p12-im-act', 'p12-imaging', 'tính độ sâu từ tiếng vang và so liều chiếu', 'finding depth from echoes and comparing doses', 'p12im-c2 p12im-p4 p12im-p5 p12im-p6 p12im-a2 p12im-a3'),
     S('p12-qu-why', 'p12-quantum', 'giải thích hiệu ứng quang điện bằng photon', 'explaining the photoelectric effect with photons', 'p12qu-c1 p12qu-p1 p12qu-p2 p12qu-p3 p12qu-a1'),
-    S('p12-qu-act', 'p12-quantum', 'tính năng lượng photon và động năng electron', 'finding photon energy and electron kinetic energy', 'p12qu-c2 p12qu-p4 p12qu-p5 p12qu-p6 p12qu-a2 p12qu-a3')
+    S('p12-qu-act', 'p12-quantum', 'tính năng lượng photon và động năng electron', 'finding photon energy and electron kinetic energy', 'p12qu-c2 p12qu-p4 p12qu-p5 p12qu-p6 p12qu-a2 p12qu-a3'),
+    S('p12-rc-why', 'p12-rectifier', 'đoán đèn sáng, chớp hay tắt khi có diode', 'predicting if a lamp glows, flickers or stays off with diodes', 'p12rc-c1 p12rc-p1 p12rc-p2 p12rc-p3 p12rc-a1'),
+    S('p12-rc-act', 'p12-rectifier', 'nhận ra dạng điện sau diode và tụ', 'telling what shape of current leaves diodes and a capacitor', 'p12rc-c2 p12rc-p4 p12rc-p5 p12rc-p6 p12rc-a2 p12rc-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
