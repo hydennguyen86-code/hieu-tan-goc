@@ -144,6 +144,10 @@ async function retryAfterWrong(page, box) {
   await box.locator('[data-retry]').waitFor();
 }
 
+/** A wrong tap was marked. The analysis is replaced by the gate after the (scaled-down) reading time: on a busy machine
+ *  the gate may already be there when the test looks. */
+const MARKED = '[data-analysis], [data-gate], [data-retry]';
+
 /** One mcq with big picture buttons (grade 1: two; grade 2: two or three); wrongFirst: a wrong tap, the read-aloud
  *  analysis, "Try again" (grade 1) or the gate (grade 2), then the right one. */
 async function answerEarly(page, box, q, wrongFirst) {
@@ -154,12 +158,12 @@ async function answerEarly(page, box, q, wrongFirst) {
   assert.equal(await box.locator('.opt.opt-big').count(), q.options.length, q.id + ' shows big buttons');
   assert.equal(await box.locator('input, textarea').count(), 0, q.id + ' asks for no typing');
   if (wrongFirst) {
-    for (let i = 0; i < 6 && !(await box.locator('[data-analysis]').count()); i++) {   // a too-quick tap is not marked: tap again, like a child
+    for (let i = 0; i < 6 && !(await box.locator(MARKED).count()); i++) {   // a too-quick tap is not marked: tap again, like a child
       await listen(page);
       await page.waitForTimeout(60);
       await box.locator('.opt[data-opt="' + wrong + '"]').click();
     }
-    await box.locator('[data-analysis]').waitFor();
+    await box.locator(MARKED).first().waitFor();
     await retryAfterWrong(page, box);
   }
   for (let i = 0; i < 6; i++) {
