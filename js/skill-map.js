@@ -1687,7 +1687,9 @@
     S('p11-ld-why', 'p11-black-hole', 'biết cái gì thoát được khỏi Trái Đất', 'knowing what can leave Earth', 'p11ld-c1 p11ld-p1 p11ld-p2 p11ld-p3 p11ld-a1'),
     S('p11-ld-act', 'p11-black-hole', 'biết sao nào để lại lỗ đen', 'knowing which stars leave black holes', 'p11ld-c2 p11ld-p4 p11ld-p5 p11ld-p6 p11ld-a2 p11ld-a3'),
     S('p11-bb-why', 'p11-bubble', 'đoán hai tia gặp nhau sáng hay tối', 'predicting whether two rays give light or dark', 'p11bb-c1 p11bb-p1 p11bb-p2 p11bb-p3 p11bb-a1'),
-    S('p11-bb-act', 'p11-bubble', 'biết màu từ màng mỏng, khúc xạ hay chất màu', 'telling thin-film, bending and dye colours apart', 'p11bb-c2 p11bb-p4 p11bb-p5 p11bb-p6 p11bb-a2 p11bb-a3')
+    S('p11-bb-act', 'p11-bubble', 'biết màu từ màng mỏng, khúc xạ hay chất màu', 'telling thin-film, bending and dye colours apart', 'p11bb-c2 p11bb-p4 p11bb-p5 p11bb-p6 p11bb-a2 p11bb-a3'),
+    S('p11-gp-why', 'p11-gps', 'đoán lúc nào máy định vị đúng, lệch hay mất', 'predicting when a fix is good, off or lost', 'p11gp-c1 p11gp-p1 p11gp-p2 p11gp-p3 p11gp-a1'),
+    S('p11-gp-act', 'p11-gps', 'biết việc nào cần vệ tinh, việc nào cần mạng', 'telling satellite tasks from network tasks', 'p11gp-c2 p11gp-p4 p11gp-p5 p11gp-p6 p11gp-a2 p11gp-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1805,7 +1807,9 @@
     S('b11-vg-why', 'b11-taste', 'biết cảm giác do lưỡi, mũi hay dây báo nóng', 'telling tongue, nose and heat nerves apart', 'b11vg-c1 b11vg-p1 b11vg-p2 b11vg-p3 b11vg-a1'),
     S('b11-vg-act', 'b11-taste', 'đoán mỗi vị báo điều gì cho cơ thể', 'predicting what each taste tells the body', 'b11vg-c2 b11vg-p4 b11vg-p5 b11vg-p6 b11vg-a2 b11vg-a3'),
     S('b11-hb-why', 'b11-aed', 'nhìn đường điện tim, biết tim có bơm không', 'telling from a trace whether a heart pumps', 'b11hb-c1 b11hb-p1 b11hb-p2 b11hb-p3 b11hb-a1'),
-    S('b11-hb-act', 'b11-aed', 'biết lúc nào ép tim, lúc nào lùi ra', 'knowing when to press and when to stand clear', 'b11hb-c2 b11hb-p4 b11hb-p5 b11hb-p6 b11hb-a2 b11hb-a3')
+    S('b11-hb-act', 'b11-aed', 'biết lúc nào ép tim, lúc nào lùi ra', 'knowing when to press and when to stand clear', 'b11hb-c2 b11hb-p4 b11hb-p5 b11hb-p6 b11hb-a2 b11hb-a3'),
+    S('b11-tz-why', 'b11-carsick', 'biết bộ phận nào cảm nhận quay, nghiêng', 'knowing which part senses turning or tilting', 'b11tz-c1 b11tz-p1 b11tz-p2 b11tz-p3 b11tz-a1'),
+    S('b11-tz-act', 'b11-carsick', 'đoán mắt và tai khớp hay trái nhau', 'judging whether eyes and ears agree', 'b11tz-c2 b11tz-p4 b11tz-p5 b11tz-p6 b11tz-a2 b11tz-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1907,7 +1911,9 @@
     S('c12-gn-why', 'c12-gluten', 'biết bột nào có lưới gluten', 'knowing which dough has a gluten net', 'c12gn-c1 c12gn-p1 c12gn-p2 c12gn-p3 c12gn-a1'),
     S('c12-gn-act', 'c12-gluten', 'biết người bệnh celiac ăn được gì', 'knowing what someone with coeliac disease can eat', 'c12gn-c2 c12gn-p4 c12gn-p5 c12gn-p6 c12gn-a2 c12gn-a3'),
     S('c12-nu-why', 'c12-maillard', 'biết màu nâu do đạm với đường hay do chuyện khác', 'telling protein-sugar browning from other causes', 'c12nu-c1 c12nu-p1 c12nu-p2 c12nu-p3 c12nu-a1'),
-    S('c12-nu-act', 'c12-maillard', 'đoán món vàng, nhạt hay cháy', 'predicting golden, pale or burnt', 'c12nu-c2 c12nu-p4 c12nu-p5 c12nu-p6 c12nu-a2 c12nu-a3')
+    S('c12-nu-act', 'c12-maillard', 'đoán món vàng, nhạt hay cháy', 'predicting golden, pale or burnt', 'c12nu-c2 c12nu-p4 c12nu-p5 c12nu-p6 c12nu-a2 c12nu-a3'),
+    S('c12-ix-why', 'c12-indigo', 'biết chàm đang tan hay đang là hạt', 'telling dissolved indigo from solid specks', 'c12ix-c1 c12ix-p1 c12ix-p2 c12ix-p3 c12ix-a1'),
+    S('c12-ix-act', 'c12-indigo', 'biết màu đổi do oxygen, chất khử hay cọ xát', 'telling oxygen, reducing agents and rubbing apart', 'c12ix-c2 c12ix-p4 c12ix-p5 c12ix-p6 c12ix-a2 c12ix-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
