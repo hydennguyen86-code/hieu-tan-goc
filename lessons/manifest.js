@@ -1850,6 +1850,22 @@ KL.defineManifest({
     { id: 'c11-carboxylic', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Carboxylic acid: vị chua quanh ta', en: 'Carboxylic acids: the sour around us' },
       ref: { vi: 'Hoá học 11 · Chương 6 Bài 24', en: 'Chemistry 11 · Chapter 6 Lesson 24' },
-      prerequisites: ['c11-carbonyl'], related: ['c11-phenol', 'c11-ph'] }
+      prerequisites: ['c11-carbonyl'], related: ['c11-phenol', 'c11-ph'] },
+    { id: 'b11-exchange', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cơ thể sống như một dòng chảy', en: 'A living body is a flow' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 1', en: 'Biology 11 · Chapter 1 Lesson 1' },
+      prerequisites: [], related: ['b10-respiration', 'b10-photosynthesis'] },
+    { id: 'b11-plant-water', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Nước leo lên ngọn cây bằng cách nào', en: 'How water climbs a tree' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 2–3', en: 'Biology 11 · Chapter 1 Lessons 2–3' },
+      prerequisites: ['b11-exchange'], related: ['b10-membrane', 'b7-plant-transport'] },
+    { id: 'b11-photosynthesis', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vì sao mía không nghỉ trưa', en: 'Why sugar cane skips the noon nap' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 4–5', en: 'Biology 11 · Chapter 1 Lessons 4–5' },
+      prerequisites: ['b11-plant-water'], related: ['b10-photosynthesis', 'b11-exchange'] },
+    { id: 'b11-respiration', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hạt thóc trong bao vẫn đang thở', en: 'Grain in the sack is still breathing' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 6–7', en: 'Biology 11 · Chapter 1 Lessons 6–7' },
+      prerequisites: ['b11-photosynthesis'], related: ['b10-respiration', 'b11-exchange'] }
   ]
 });

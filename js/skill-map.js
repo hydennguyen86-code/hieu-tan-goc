@@ -1638,5 +1638,16 @@
     S('c11-ca-why', 'c11-carboxylic', 'đoán phản ứng của carboxylic acid, giải thích vì sao acid yếu vẫn trung hoà hết kiềm', 'predicting carboxylic acid reactions and explaining why a weak acid still neutralises fully', 'c11ca-c1 c11ca-p1 c11ca-p2 c11ca-p3 c11ca-a1'),
     S('c11-ca-act', 'c11-carboxylic', 'tính lượng ester theo hiệu suất và chuẩn độ giấm', 'working out ester yield and titrating vinegar', 'c11ca-c2 c11ca-p4 c11ca-p5 c11ca-p6 c11ca-a2 c11ca-a3')
   ];
-  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
+  /* ---------- Sinh học 11 ---------- */
+  var sinh11 = [
+    S('b11-ex-why', 'b11-exchange', 'phân biệt đồng hoá với dị hoá, tự dưỡng với dị dưỡng', 'telling anabolism from catabolism and autotrophs from heterotrophs', 'b11ex-c1 b11ex-p1 b11ex-p2 b11ex-p3 b11ex-a1'),
+    S('b11-ex-act', 'b11-exchange', 'tính năng lượng cơ thể dùng và giữ lại', 'working out energy used and kept by a body', 'b11ex-c2 b11ex-p4 b11ex-p5 b11ex-p6 b11ex-a2 b11ex-a3'),
+    S('b11-pw-why', 'b11-plant-water', 'hiểu nước, khoáng và đường đi trong cây bằng đường nào, nhờ sức nào', 'understanding the roads and forces that move water, minerals and sugar in plants', 'b11pw-c1 b11pw-p1 b11pw-p2 b11pw-p3 b11pw-a1'),
+    S('b11-pw-act', 'b11-plant-water', 'tính lượng nước cây giữ lại và lượng phân cần bón', 'working out water kept by a plant and fertiliser needed', 'b11pw-c2 b11pw-p4 b11pw-p5 b11pw-p6 b11pw-a2 b11pw-a3'),
+    S('b11-ps-why', 'b11-photosynthesis', 'phân biệt cây C₃, C₄, CAM và tìm thứ đang kìm quang hợp', 'telling C₃, C₄ and CAM plants apart and finding what limits photosynthesis', 'b11ps-c1 b11ps-p1 b11ps-p2 b11ps-p3 b11ps-a1'),
+    S('b11-ps-act', 'b11-photosynthesis', 'tính lượng đường còn dư và năng suất hạt', 'working out surplus sugar and grain yield', 'b11ps-c2 b11ps-p4 b11ps-p5 b11ps-p6 b11ps-a2 b11ps-a3'),
+    S('b11-rs-why', 'b11-respiration', 'hiểu hô hấp ở cây và cách làm chậm nó để cất nông sản', 'understanding plant respiration and how to slow it to store harvests', 'b11rs-c1 b11rs-p1 b11rs-p2 b11rs-p3 b11rs-a1'),
+    S('b11-rs-act', 'b11-respiration', 'tính tốc độ hô hấp theo nhiệt độ và lượng nước còn trong hạt', 'working out respiration rate by temperature and water left in grain', 'b11rs-c2 b11rs-p4 b11rs-p5 b11rs-p6 b11rs-a2 b11rs-a3')
+  ];
+  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
