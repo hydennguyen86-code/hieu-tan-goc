@@ -1774,6 +1774,10 @@ KL.defineManifest({
     { id: 'p11-resistance', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Điện trở đổi theo những gì?', en: 'What changes resistance?' },
       ref: { vi: 'Vật lí 11 · Chương IV Bài 23', en: 'Physics 11 · Chapter IV Lesson 23' },
-      prerequisites: ['p11-current'], related: ['p9-ohm'] }
+      prerequisites: ['p11-current'], related: ['p9-ohm'] },
+    { id: 'p11-emf', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Vì sao pin 1,5 V không đưa ra đủ 1,5 V?', en: 'Why does a 1.5 V cell give less than 1.5 V?' },
+      ref: { vi: 'Vật lí 11 · Chương IV Bài 24, 26', en: 'Physics 11 · Chapter IV Lessons 24, 26' },
+      prerequisites: ['p11-resistance'], related: ['p11-potential'] }
   ]
 });
