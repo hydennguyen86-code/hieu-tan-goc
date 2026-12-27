@@ -1882,6 +1882,10 @@ KL.defineManifest({
     { id: 'm11-parallel-planes', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Hai mặt phẳng song song', en: 'Parallel planes' },
       ref: { vi: 'Toán 11 tập một · Chương IV Bài 13', en: 'Math 11 Volume 1 · Chapter IV Lesson 13' },
-      prerequisites: ['m11-line-plane'], related: [] }
+      prerequisites: ['m11-line-plane'], related: [] },
+    { id: 'm11-projection', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Phép chiếu song song', en: 'Parallel projection' },
+      ref: { vi: 'Toán 11 tập một · Chương IV Bài 14', en: 'Math 11 Volume 1 · Chapter IV Lesson 14' },
+      prerequisites: ['m11-parallel-planes'], related: [] }
   ]
 });

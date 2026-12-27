@@ -1631,7 +1631,9 @@
     S('m11-b12-why', 'm11-line-plane', 'điều kiện đường song song mặt', 'line-plane parallelism criteria', 'm11b12-c1 m11b12-p1 m11b12-p2 m11b12-p3 m11b12-a1'),
     S('m11-b12-act', 'm11-line-plane', 'tìm đường song song và giao tuyến', 'finding parallels and intersections', 'm11b12-c2 m11b12-p4 m11b12-p5 m11b12-p6 m11b12-a2 m11b12-a3'),
     S('m11-b13-why', 'm11-parallel-planes', 'vai trò của hai đường cắt nhau', 'the role of intersecting lines', 'm11b13-c1 m11b13-p1 m11b13-p2 m11b13-p3 m11b13-a1'),
-    S('m11-b13-act', 'm11-parallel-planes', 'chứng minh hai mặt phẳng song song', 'proving planes parallel', 'm11b13-c2 m11b13-p4 m11b13-p5 m11b13-p6 m11b13-a2 m11b13-a3')
+    S('m11-b13-act', 'm11-parallel-planes', 'chứng minh hai mặt phẳng song song', 'proving planes parallel', 'm11b13-c2 m11b13-p4 m11b13-p5 m11b13-p6 m11b13-a2 m11b13-a3'),
+    S('m11-b14-why', 'm11-projection', 'tính chất giữ nguyên qua phép chiếu', 'invariants of parallel projection', 'm11b14-c1 m11b14-p1 m11b14-p2 m11b14-p3 m11b14-a1'),
+    S('m11-b14-act', 'm11-projection', 'vẽ hình biểu diễn vật thể', 'drawing projections of solids', 'm11b14-c2 m11b14-p4 m11b14-p5 m11b14-p6 m11b14-a2 m11b14-a3')
   ];
   var ly11 = [
     S('p11-os-why', 'p11-oscillation', 'đọc biên độ, chu kì, tần số và hiểu lực kéo về', 'reading amplitude, period and frequency and understanding the pull back', 'p11os-c1 p11os-p1 p11os-p2 p11os-p3 p11os-a1'),
