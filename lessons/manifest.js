@@ -1950,6 +1950,10 @@ KL.defineManifest({
     { id: 'p12-ideal-gas', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Bình xịt hết rồi vẫn sợ lửa', en: 'An empty spray can still fears fire' },
       ref: { vi: 'Vật lí 12 · Chương II Bài 11–12', en: 'Physics 12 · Chapter II Lessons 11–12' },
-      prerequisites: ['p12-boyle', 'p12-charles'], related: ['p12-temperature'] }
+      prerequisites: ['p12-boyle', 'p12-charles'], related: ['p12-temperature'] },
+    { id: 'p12-magnetic-field', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'La bàn điện thoại bỗng chỉ sai', en: 'The phone compass suddenly points wrong' },
+      ref: { vi: 'Vật lí 12 · Chương III Bài 14', en: 'Physics 12 · Chapter III Lesson 14' },
+      prerequisites: [], related: ['p7-magnet', 'p7-electromagnet'] }
   ]
 });

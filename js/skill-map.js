@@ -1692,7 +1692,9 @@
     S('p12-ch-why', 'p12-charles', 'giải thích khí nở khi nóng bằng phân tử', 'explaining by molecules why heated gas expands', 'p12ch-c1 p12ch-p1 p12ch-p2 p12ch-p3 p12ch-a1'),
     S('p12-ch-act', 'p12-charles', 'dùng V₁/T₁ = V₂/T₂ với nhiệt độ kelvin', 'using V₁/T₁ = V₂/T₂ with kelvin', 'p12ch-c2 p12ch-p4 p12ch-p5 p12ch-p6 p12ch-a2 p12ch-a3'),
     S('p12-ig-why', 'p12-ideal-gas', 'chọn đúng công thức theo đại lượng giữ nguyên', 'choosing the formula by what is held fixed', 'p12ig-c1 p12ig-p1 p12ig-p2 p12ig-p3 p12ig-a1'),
-    S('p12-ig-act', 'p12-ideal-gas', 'hiểu nhiệt độ là động năng trung bình của phân tử', 'reading temperature as average kinetic energy', 'p12ig-c2 p12ig-p4 p12ig-p5 p12ig-p6 p12ig-a2 p12ig-a3')
+    S('p12-ig-act', 'p12-ideal-gas', 'hiểu nhiệt độ là động năng trung bình của phân tử', 'reading temperature as average kinetic energy', 'p12ig-c2 p12ig-p4 p12ig-p5 p12ig-p6 p12ig-a2 p12ig-a3'),
+    S('p12-mf-why', 'p12-magnetic-field', 'vẽ và đọc đường sức từ', 'drawing and reading magnetic field lines', 'p12mf-c1 p12mf-p1 p12mf-p2 p12mf-p3 p12mf-a1'),
+    S('p12-mf-act', 'p12-magnetic-field', 'tìm chiều từ trường của dòng điện bằng tay phải', 'finding the field direction of a current with the right hand', 'p12mf-c2 p12mf-p4 p12mf-p5 p12mf-p6 p12mf-a2 p12mf-a3')
   ];
   KL.skillMap = { vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
