@@ -2278,6 +2278,26 @@ KL.defineManifest({
     { id: 'p12-rectifier', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Vệt sáng đứt từng khúc', en: 'The broken streak of light' },
       ref: { vi: 'Chuyên đề Vật lí 12 · Dòng điện xoay chiều', en: 'Physics 12 special topic · Alternating current' },
-      prerequisites: ['p12-ac', 'p12-transformer'], related: ['p12-quantum'] }
+      prerequisites: ['p12-ac', 'p12-transformer'], related: ['p12-quantum'] },
+    { id: 'b11-minerals', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hai chậu rau cùng vàng lá', en: 'Two pots, both turning yellow' },
+      ref: { vi: 'Sinh học 11 · Dinh dưỡng khoáng ở thực vật', en: 'Biology 11 · Mineral nutrition in plants' },
+      prerequisites: ['b11-plant-water', 'b11-photosynthesis'], related: ['c11-nitrogen'] },
+    { id: 'p10-planets', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Sao Hoả đi lùi', en: 'Mars goes backward' },
+      ref: { vi: 'Chuyên đề Vật lí 10 · Trái Đất và bầu trời', en: 'Physics 10 special topic · Earth and sky' },
+      prerequisites: ['p10-tides', 'p10-circular'], related: ['p10-displacement-velocity'] },
+    { id: 'p11-doppler', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Còi xe đổi giọng', en: 'The siren that changes its voice' },
+      ref: { vi: 'Vật lí 11 · Sóng, phần mở rộng: hiệu ứng Doppler', en: 'Physics 11 · Waves, going further: the Doppler effect' },
+      prerequisites: ['p11-waves', 'p11-interference'], related: ['p11-standing'] },
+    { id: 'c11-biofuel', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Xe buýt uống dầu chiên khoai', en: 'The bus that drinks frying oil' },
+      ref: { vi: 'Chuyên đề Hoá học 11 · Nguồn nhiên liệu thay thế dầu mỏ', en: 'Chemistry 11 special topic · Alternatives to crude oil' },
+      prerequisites: ['c11-equilibrium', 'c11-alcohol'], related: ['c11-alkane', 'c11-carboxylic'] },
+    { id: 'p12-bands', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Ba mươi năm đi tìm đèn xanh', en: 'Thirty years in search of blue' },
+      ref: { vi: 'Chuyên đề Vật lí 12 · Vùng năng lượng của tinh thể chất rắn', en: 'Physics 12 special topic · Energy bands in solids' },
+      prerequisites: ['p12-quantum', 'p12-rectifier'], related: ['p12-em-waves'] }
   ]
 });

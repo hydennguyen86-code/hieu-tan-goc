@@ -1529,7 +1529,9 @@
     S('p10-td-why', 'p10-tides', 'giải thích thuỷ triều, nhật thực và nguyệt thực', 'explaining tides and eclipses', 'p10td-c1 p10td-p1 p10td-p2 p10td-p3 p10td-a1'),
     S('p10-td-act', 'p10-tides', 'tính giờ và mực nước theo con nước', 'working out tide times and depths', 'p10td-c2 p10td-p4 p10td-p5 p10td-p6 p10td-a2 p10td-a3'),
     S('p10-cl2-why', 'p10-climate', 'giải thích hiệu ứng nhà kính bằng cân bằng năng lượng', 'explaining the greenhouse effect by energy balance', 'p10cl2-c1 p10cl2-p1 p10cl2-p2 p10cl2-p3 p10cl2-a1'),
-    S('p10-cl2-act', 'p10-climate', 'tính công suất pin mặt trời và tua-bin gió', 'finding the power of panels and wind turbines', 'p10cl2-c2 p10cl2-p4 p10cl2-p5 p10cl2-p6 p10cl2-a2 p10cl2-a3')
+    S('p10-cl2-act', 'p10-climate', 'tính công suất pin mặt trời và tua-bin gió', 'finding the power of panels and wind turbines', 'p10cl2-c2 p10cl2-p4 p10cl2-p5 p10cl2-p6 p10cl2-a2 p10cl2-a3'),
+    S('p10-pl-why', 'p10-planets', 'phân biệt sao, hành tinh và vệ tinh', 'telling stars, planets and satellites apart', 'p10pl-c1 p10pl-p1 p10pl-p2 p10pl-p3 p10pl-a1'),
+    S('p10-pl-act', 'p10-planets', 'đoán lúc nào sao Hoả đi lùi', 'predicting when Mars seems to go backward', 'p10pl-c2 p10pl-p4 p10pl-p5 p10pl-p6 p10pl-a2 p10pl-a3')
   ];
 
   var hh10 = [
@@ -1629,7 +1631,9 @@
     S('p11-rd-why', 'p11-radio', 'phân biệt sóng AM, FM và tín hiệu số', 'telling AM, FM and digital signals apart', 'p11rd-c1 p11rd-p1 p11rd-p2 p11rd-p3 p11rd-a1'),
     S('p11-rd-act', 'p11-radio', 'tính chiều dài ăng ten và lượng bit', 'finding aerial length and bit counts', 'p11rd-c2 p11rd-p4 p11rd-p5 p11rd-p6 p11rd-a2 p11rd-a3'),
     S('p11-sn-why', 'p11-sensors', 'giải thích mạch tự bật tắt bằng cảm biến', 'explaining sensor-switched circuits', 'p11sn-c1 p11sn-p1 p11sn-p2 p11sn-p3 p11sn-a1'),
-    S('p11-sn-act', 'p11-sensors', 'tính số vôn trên cảm biến', 'finding the volts across a sensor', 'p11sn-c2 p11sn-p4 p11sn-p5 p11sn-p6 p11sn-a2 p11sn-a3')
+    S('p11-sn-act', 'p11-sensors', 'tính số vôn trên cảm biến', 'finding the volts across a sensor', 'p11sn-c2 p11sn-p4 p11sn-p5 p11sn-p6 p11sn-a2 p11sn-a3'),
+    S('p11-dp-why', 'p11-doppler', 'đoán giọng còi cao lên hay trầm xuống', 'telling whether a siren sounds higher or lower', 'p11dp-c1 p11dp-p1 p11dp-p2 p11dp-p3 p11dp-a1'),
+    S('p11-dp-act', 'p11-doppler', 'so tốc độ của nguồn với tốc độ âm', 'comparing a source with the speed of sound', 'p11dp-c2 p11dp-p4 p11dp-p5 p11dp-p6 p11dp-a2 p11dp-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1670,7 +1674,9 @@
     S('c11-eo-why', 'c11-essential-oil', 'chọn cách lấy tinh dầu từ từng phần của cây', 'choosing how to get oil from each part of a plant', 'c11eo-c1 c11eo-p1 c11eo-p2 c11eo-p3 c11eo-a1'),
     S('c11-eo-act', 'c11-essential-oil', 'đoán lớp dầu nằm trên, nằm dưới hay tan ra', 'predicting whether oil floats, sinks or mixes', 'c11eo-c2 c11eo-p4 c11eo-p5 c11eo-p6 c11eo-a2 c11eo-a3'),
     S('c11-sa-why', 'c11-salts', 'đoán muối làm nước chua, kiềm hay trung tính', 'predicting whether a salt makes water acidic, alkaline or neutral', 'c11sa-c1 c11sa-p1 c11sa-p2 c11sa-p3 c11sa-a1'),
-    S('c11-sa-act', 'c11-salts', 'nhận ra chất nào cho, chất nào nhận H⁺', 'telling which substance gives H⁺ and which takes it', 'c11sa-c2 c11sa-p4 c11sa-p5 c11sa-p6 c11sa-a2 c11sa-a3')
+    S('c11-sa-act', 'c11-salts', 'nhận ra chất nào cho, chất nào nhận H⁺', 'telling which substance gives H⁺ and which takes it', 'c11sa-c2 c11sa-p4 c11sa-p5 c11sa-p6 c11sa-a2 c11sa-a3'),
+    S('c11-fu-why', 'c11-biofuel', 'lần ra carbon trong nhiên liệu từ đâu tới', 'tracing where the carbon in a fuel came from', 'c11fu-c1 c11fu-p1 c11fu-p2 c11fu-p3 c11fu-a1'),
+    S('c11-fu-act', 'c11-biofuel', 'nhận ra cách dùng ổn, tắc máy hay nguy hiểm', 'spotting fine, clogging and dangerous uses', 'c11fu-c2 c11fu-p4 c11fu-p5 c11fu-p6 c11fu-a2 c11fu-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1711,7 +1717,9 @@
     S('b11-fs-why', 'b11-food-safety', 'tìm nguyên nhân ngộ độc và cách phòng tránh', 'finding causes of food poisoning and preventing it', 'b11fs-c1 b11fs-p1 b11fs-p2 b11fs-p3 b11fs-a1'),
     S('b11-fs-act', 'b11-food-safety', 'tính số vi khuẩn sau nhiều lần gấp đôi', 'counting germs after repeated doubling', 'b11fs-c2 b11fs-p4 b11fs-p5 b11fs-p6 b11fs-a2 b11fs-a3'),
     S('b11-ep-why', 'b11-epidemic', 'phân biệt đường lây và cách chặn dịch', 'telling routes apart and stopping outbreaks', 'b11ep-c1 b11ep-p1 b11ep-p2 b11ep-p3 b11ep-a1'),
-    S('b11-ep-act', 'b11-epidemic', 'tính số ca mới theo hệ số R', 'counting new cases from R', 'b11ep-c2 b11ep-p4 b11ep-p5 b11ep-p6 b11ep-a2 b11ep-a3')
+    S('b11-ep-act', 'b11-epidemic', 'tính số ca mới theo hệ số R', 'counting new cases from R', 'b11ep-c2 b11ep-p4 b11ep-p5 b11ep-p6 b11ep-a2 b11ep-a3'),
+    S('b11-mn-why', 'b11-minerals', 'đoán cây thiếu chất gì từ chỗ lá vàng', 'telling what a plant lacks from where it yellows', 'b11mn-c1 b11mn-p1 b11mn-p2 b11mn-p3 b11mn-a1'),
+    S('b11-mn-act', 'b11-minerals', 'nhận ra bón đúng, bón dư hay chất bị khoá', 'spotting good feeding, overfeeding and locked nutrients', 'b11mn-c2 b11mn-p4 b11mn-p5 b11mn-p6 b11mn-a2 b11mn-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1756,7 +1764,9 @@
     S('p12-qu-why', 'p12-quantum', 'giải thích hiệu ứng quang điện bằng photon', 'explaining the photoelectric effect with photons', 'p12qu-c1 p12qu-p1 p12qu-p2 p12qu-p3 p12qu-a1'),
     S('p12-qu-act', 'p12-quantum', 'tính năng lượng photon và động năng electron', 'finding photon energy and electron kinetic energy', 'p12qu-c2 p12qu-p4 p12qu-p5 p12qu-p6 p12qu-a2 p12qu-a3'),
     S('p12-rc-why', 'p12-rectifier', 'đoán đèn sáng, chớp hay tắt khi có diode', 'predicting if a lamp glows, flickers or stays off with diodes', 'p12rc-c1 p12rc-p1 p12rc-p2 p12rc-p3 p12rc-a1'),
-    S('p12-rc-act', 'p12-rectifier', 'nhận ra dạng điện sau diode và tụ', 'telling what shape of current leaves diodes and a capacitor', 'p12rc-c2 p12rc-p4 p12rc-p5 p12rc-p6 p12rc-a2 p12rc-a3')
+    S('p12-rc-act', 'p12-rectifier', 'nhận ra dạng điện sau diode và tụ', 'telling what shape of current leaves diodes and a capacitor', 'p12rc-c2 p12rc-p4 p12rc-p5 p12rc-p6 p12rc-a2 p12rc-a3'),
+    S('p12-bd-why', 'p12-bands', 'nhận ra chất dẫn điện, bán dẫn, cách điện từ bề rộng khe', 'telling conductors, semiconductors and insulators by the gap', 'p12bd-c1 p12bd-p1 p12bd-p2 p12bd-p3 p12bd-a1'),
+    S('p12-bd-act', 'p12-bands', 'đoán màu đèn LED từ bề rộng khe', 'predicting an LED’s colour from its gap', 'p12bd-c2 p12bd-p4 p12bd-p5 p12bd-p6 p12bd-a2 p12bd-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [

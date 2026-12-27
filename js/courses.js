@@ -234,7 +234,7 @@
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
         { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular'] },
         { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure'] },
-        { title: { vi: 'Chuyên đề · Trái Đất và bầu trời', en: 'Special topic · Earth and sky' }, ids: ['p10-tides'] },
+        { title: { vi: 'Chuyên đề · Trái Đất và bầu trời', en: 'Special topic · Earth and sky' }, ids: ['p10-tides', 'p10-planets'] },
         { title: { vi: 'Chuyên đề · Vật lí và môi trường', en: 'Special topic · Physics and the environment' }, ids: ['p10-climate'] }
       ] },
     { id: 'hoahoc10', grade: 10, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
@@ -268,7 +268,7 @@
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 11', en: 'Grade 11 physics' },
       chapters: [
         { title: { vi: 'Chương I · Dao động', en: 'Chapter I · Oscillations' }, ids: ['p11-oscillation', 'p11-resonance'] },
-        { title: { vi: 'Chương II · Sóng', en: 'Chapter II · Waves' }, ids: ['p11-waves', 'p11-interference', 'p11-standing'] },
+        { title: { vi: 'Chương II · Sóng', en: 'Chapter II · Waves' }, ids: ['p11-waves', 'p11-interference', 'p11-standing', 'p11-doppler'] },
         { title: { vi: 'Chương III · Điện trường', en: 'Chapter III · Electric fields' }, ids: ['p11-coulomb', 'p11-efield', 'p11-potential', 'p11-capacitor'] },
         { title: { vi: 'Chương IV · Dòng điện, mạch điện', en: 'Chapter IV · Currents and circuits' }, ids: ['p11-current', 'p11-resistance', 'p11-emf', 'p11-electric-power'] },
         { title: { vi: 'Chuyên đề · Trường hấp dẫn', en: 'Special topic · Gravitational fields' }, ids: ['p11-gravity-field'] },
@@ -284,12 +284,13 @@
         { title: { vi: 'Chương 4 · Hydrocarbon', en: 'Chapter 4 · Hydrocarbons' }, ids: ['c11-alkane', 'c11-unsaturated', 'c11-arene'] },
         { title: { vi: 'Chương 5 · Dẫn xuất halogen, alcohol, phenol', en: 'Chapter 5 · Halogen derivatives, alcohols, phenols' }, ids: ['c11-haloalkane', 'c11-alcohol', 'c11-phenol'] },
         { title: { vi: 'Chương 6 · Hợp chất carbonyl, carboxylic acid', en: 'Chapter 6 · Carbonyl compounds, carboxylic acids' }, ids: ['c11-carbonyl', 'c11-carboxylic'] },
-        { title: { vi: 'Chuyên đề · Thực hành hoá học hữu cơ', en: 'Special topic · Practical organic chemistry' }, ids: ['c11-essential-oil'] }
+        { title: { vi: 'Chuyên đề · Thực hành hoá học hữu cơ', en: 'Special topic · Practical organic chemistry' }, ids: ['c11-essential-oil'] },
+        { title: { vi: 'Chuyên đề · Dầu mỏ và nguồn nhiên liệu', en: 'Special topic · Crude oil and fuel sources' }, ids: ['c11-biofuel'] }
       ] },
     { id: 'sinhhoc11', grade: 11, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 11', en: 'Grade 11 biology' },
       chapters: [
-        { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-plant-water', 'b11-photosynthesis', 'b11-respiration', 'b11-digestion', 'b11-breathing', 'b11-circulation', 'b11-immunity', 'b11-excretion'] },
+        { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-plant-water', 'b11-minerals', 'b11-photosynthesis', 'b11-respiration', 'b11-digestion', 'b11-breathing', 'b11-circulation', 'b11-immunity', 'b11-excretion'] },
         { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-behavior'] },
         { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-animal-growth'] },
         { title: { vi: 'Chương 4 · Sinh sản', en: 'Chapter 4 · Reproduction' }, ids: ['b11-plant-repro', 'b11-animal-repro'] },
@@ -305,7 +306,7 @@
         { title: { vi: 'Chương IV · Vật lí hạt nhân', en: 'Chapter IV · Nuclear physics' }, ids: ['p12-nucleus', 'p12-binding', 'p12-radioactivity', 'p12-nuclear-power'] },
         { title: { vi: 'Chuyên đề · Dòng điện xoay chiều', en: 'Special topic · Alternating current' }, ids: ['p12-rectifier'] },
         { title: { vi: 'Chuyên đề · Vật lí trong chẩn đoán y học', en: 'Special topic · Medical imaging' }, ids: ['p12-imaging'] },
-        { title: { vi: 'Chuyên đề · Vật lí lượng tử', en: 'Special topic · Quantum physics' }, ids: ['p12-quantum'] }
+        { title: { vi: 'Chuyên đề · Vật lí lượng tử', en: 'Special topic · Quantum physics' }, ids: ['p12-quantum', 'p12-bands'] }
       ] },
     { id: 'hoahoc12', grade: 12, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 12', en: 'Grade 12 chemistry' },
