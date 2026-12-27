@@ -2342,6 +2342,10 @@ KL.defineManifest({
     { id: 'p10-stability', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Con lật đật không chịu nằm', en: 'The toy that will not lie down' },
       ref: { vi: 'Vật lí 10 · Trọng tâm, mặt chân đế, các dạng cân bằng', en: 'Physics 10 · Centre of gravity, base of support, kinds of balance' },
-      prerequisites: ['p10-moment', 'p10-weight-tension'], related: ['p10-loop', 'p10-force-sum'] }
+      prerequisites: ['p10-moment', 'p10-weight-tension'], related: ['p10-loop', 'p10-force-sum'] },
+    { id: 'b10-cancer', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Câu đố của con voi', en: 'The elephant puzzle' },
+      ref: { vi: 'Sinh học 10 · Ung thư và cách phòng tránh', en: 'Biology 10 · Cancer and how to prevent it' },
+      prerequisites: ['b10-cell-cycle'], related: ['b11-immunity', 'b10-virus'] }
   ]
 });
