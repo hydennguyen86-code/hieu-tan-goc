@@ -1890,6 +1890,10 @@ KL.defineManifest({
     { id: 'm11-seq-limits', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Giới hạn dãy số', en: 'Sequence limits' },
       ref: { vi: 'Toán 11 tập một · Chương V Bài 15', en: 'Math 11 Volume 1 · Chapter V Lesson 15' },
-      prerequisites: ['m11-geometric'], related: [] }
+      prerequisites: ['m11-geometric'], related: [] },
+    { id: 'm11-limits', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Giới hạn hàm số', en: 'Function limits' },
+      ref: { vi: 'Toán 11 tập một · Chương V Bài 16', en: 'Math 11 Volume 1 · Chapter V Lesson 16' },
+      prerequisites: ['m11-seq-limits'], related: [] }
   ]
 });
