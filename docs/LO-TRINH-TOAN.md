@@ -135,18 +135,18 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể | Sinh câu |
 |---|---|---|---|---|---|---|---|
-| Chương I · Số hữu tỉ | m7-rational | `r-sign` dấu khi cộng, nhân số hữu tỉ | 7 | 5 | — | 11 | 4 |
-| Chương I · Số hữu tỉ | m7-rational | `r-frac` cách cộng, nhân, chia phân số | 5 | 8 | — | 12 | 4 |
-| Chương I · Số hữu tỉ | m7-rational | `r-order` so sánh số hữu tỉ trên trục số | 6 | 4 | — | 9 | — |
-| Chương I · Số hữu tỉ | m7-powers | `pow-sign` dấu của luỹ thừa có cơ số âm | 8 | 5 | — | 12 | 3 |
-| Chương I · Số hữu tỉ | m7-powers | `pow-rules` nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa | 5 | 8 | — | 12 | 4 |
-| Chương I · Số hữu tỉ | m7-powers | `pow-value` cách tính giá trị của một luỹ thừa | 4 | 8 | — | 11 | 3 |
+| Chương I · Số hữu tỉ | m7-rational | `r-sign` dấu khi cộng, nhân số hữu tỉ | 7 | 7 | — | 13 | 4 |
+| Chương I · Số hữu tỉ | m7-rational | `r-frac` cách cộng, nhân, chia phân số | 5 | 10 | — | 14 | 4 |
+| Chương I · Số hữu tỉ | m7-rational | `r-order` so sánh số hữu tỉ trên trục số | 6 | 6 | — | 11 | — |
+| Chương I · Số hữu tỉ | m7-powers | `pow-sign` dấu của luỹ thừa có cơ số âm | 8 | 7 | — | 14 | 3 |
+| Chương I · Số hữu tỉ | m7-powers | `pow-rules` nhân, chia hai luỹ thừa cùng cơ số và luỹ thừa của luỹ thừa | 5 | 10 | — | 14 | 4 |
+| Chương I · Số hữu tỉ | m7-powers | `pow-value` cách tính giá trị của một luỹ thừa | 4 | 10 | — | 13 | 3 |
 | Chương I · Số hữu tỉ | m7-order-transpose | `ot-order` thứ tự thực hiện các phép tính | 8 | 4 | — | 11 | 3 |
 | Chương I · Số hữu tỉ | m7-order-transpose | `ot-move` quy tắc chuyển vế khi tìm x | 8 | 4 | — | 11 | 3 |
-| Chương II · Số thực | m7-real | `real-sqrt` căn bậc hai số học | 8 | 11 | — | 18 | 3 |
-| Chương II · Số thực | m7-real | `real-sets` số vô tỉ, số thực và giá trị tuyệt đối | 4 | 5 | — | 8 | 3 |
-| Chương II · Số thực | m7-real | `real-line` vị trí số thực trên trục số | 2 | 8 | — | 9 | — |
-| Chương II · Số thực | m7-real | `real-round` cách làm tròn số | 3 | 6 | — | 8 | 3 |
+| Chương II · Số thực | m7-real | `real-sqrt` căn bậc hai số học | 8 | 13 | — | 20 | 3 |
+| Chương II · Số thực | m7-real | `real-sets` số vô tỉ, số thực và giá trị tuyệt đối | 4 | 7 | — | 10 | 3 |
+| Chương II · Số thực | m7-real | `real-line` vị trí số thực trên trục số | 2 | 10 | — | 11 | — |
+| Chương II · Số thực | m7-real | `real-round` cách làm tròn số | 3 | 8 | — | 10 | 3 |
 | Chương III · Góc và đường thẳng song song | m7-angles | `ang-pair` góc đối đỉnh với góc kề bù | 10 | 4 | — | 13 | 3 |
 | Chương III · Góc và đường thẳng song song | m7-angles | `ang-proof` lập luận thay cho đo góc | 3 | 8 | — | 10 | — |
 | Chương III · Góc và đường thẳng song song | m7-angles | `ang-bisect` tia phân giác của góc | 2 | 8 | — | 9 | 3 |
@@ -163,13 +163,13 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-kind` loại dữ liệu và cách thu thập cho đại diện | 5 | 4 | — | 8 | — |
 | Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-pie` cách đọc và vẽ biểu đồ hình quạt tròn | 9 | 7 | — | 15 | 3 |
 | Chương V · Thu thập và biểu diễn dữ liệu | m7-data | `data-line` cách đọc biểu đồ đoạn thẳng | 3 | 8 | — | 10 | — |
-| Chương V · Thu thập và biểu diễn dữ liệu | m7-data-problems | `dp-check` số liệu vô lí và biểu đồ gây hiểu lầm | 10 | 4 | — | 13 | — |
-| Chương V · Thu thập và biểu diễn dữ liệu | m7-data-problems | `dp-decide` cách đặt câu hỏi và quyết định từ dữ liệu | 4 | 3 | — | 6 | — |
-| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportion | `prop-cross` nhân chéo trong tỉ lệ thức | 11 | 4 | ghk2×3, hk2×1, t1×6, t5×1 | 14 | 3 |
-| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportion | `prop-share` chia theo tỉ lệ bằng dãy tỉ số bằng nhau | 4 | 4 | ghk2×3, hk2×1, t1×5, t5×1 | 7 | 3 |
-| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-kind` tỉ lệ thuận với tỉ lệ nghịch | 7 | 4 | t1×2 | 10 | — |
-| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-direct` cách tính với đại lượng tỉ lệ thuận | 5 | 11 | ghk2×3, hk2×1, t1×5, t5×1 | 15 | 3 |
-| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-inverse` cách tính với đại lượng tỉ lệ nghịch | 4 | 4 | ghk2×3, hk2×2, t1×5, t5×1 | 7 | 3 |
+| Chương V · Thu thập và biểu diễn dữ liệu | m7-data-problems | `dp-check` số liệu vô lí và biểu đồ gây hiểu lầm | 10 | 6 | — | 15 | — |
+| Chương V · Thu thập và biểu diễn dữ liệu | m7-data-problems | `dp-decide` cách đặt câu hỏi và quyết định từ dữ liệu | 4 | 5 | — | 8 | — |
+| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportion | `prop-cross` nhân chéo trong tỉ lệ thức | 11 | 6 | ghk2×3, hk2×1, t1×6, t5×1 | 16 | 3 |
+| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportion | `prop-share` chia theo tỉ lệ bằng dãy tỉ số bằng nhau | 4 | 6 | ghk2×3, hk2×1, t1×5, t5×1 | 9 | 3 |
+| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-kind` tỉ lệ thuận với tỉ lệ nghịch | 7 | 6 | t1×2 | 12 | — |
+| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-direct` cách tính với đại lượng tỉ lệ thuận | 5 | 13 | ghk2×3, hk2×1, t1×5, t5×1 | 17 | 3 |
+| Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-proportional | `pq-inverse` cách tính với đại lượng tỉ lệ nghịch | 4 | 6 | ghk2×3, hk2×2, t1×5, t5×1 | 9 | 3 |
 | Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-paper-stack | `m7-pk-direct` độ dày chồng giấy tỉ lệ thuận với số tờ, đo nhiều tờ cho ít sai số | 5 | 4 | — | 8 | — |
 | Chương VI · Tỉ lệ thức và đại lượng tỉ lệ | m7-paper-stack | `m7-pk-cover` bìa cố định: trừ bìa hoặc so hai quyển để tìm độ dày một tờ | 4 | 4 | — | 7 | — |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-algebraic-expressions | `aexpr-words` lập biểu thức đại số từ lời văn, tình huống | 16 | 4 | ghk2×1, t2×3 | 19 | — |
@@ -181,8 +181,8 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-operations | `pop-check` cách thử lại kết quả bằng một số cụ thể | 2 | 8 | — | 9 | 3 |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-division | `pdiv-mono` chia đơn thức cho đơn thức, đa thức cho đơn thức | 6 | 4 | ghk2×1, hk2×1, t2×2 | 9 | — |
 | Chương VII · Biểu thức đại số và đa thức một biến | m7-polynomial-division | `pdiv-long` chia đa thức một biến: thương, dư và thử lại | 12 | 4 | t2×2 | 15 | — |
-| Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-kind` biến cố chắc chắn, không thể, ngẫu nhiên | 5 | 3 | hk2×1, t3×6 | 7 | — |
-| Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-value` cách tính xác suất bằng các phần bằng nhau | 11 | 4 | hk2×2, t3×7, t5×1 | 14 | 3 |
+| Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-kind` biến cố chắc chắn, không thể, ngẫu nhiên | 5 | 5 | hk2×1, t3×6 | 9 | — |
+| Chương VIII · Làm quen với biến cố và xác suất của biến cố | m7-probability | `prob-value` cách tính xác suất bằng các phần bằng nhau | 11 | 6 | hk2×2, t3×7, t5×1 | 16 | 3 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-ineq` bất đẳng thức tam giác | 8 | 4 | hk2×1, t4×7 | 11 | 3 |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-angle` góc đối diện với cạnh lớn hơn | 4 | 4 | hk2×1, t3×5, t5×1 | 7 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-sides | `tri-perp` đường vuông góc và đường xiên | 5 | 4 | hk2×1, t3×4 | 8 | — |
@@ -191,12 +191,12 @@ Kỹ năng ngoài yêu cầu lớp 3 (phần mở rộng): `sy-axis`.
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-medians-bisectors | `tm-tell` trọng tâm với giao điểm ba đường phân giác | 5 | 4 | t4×2 | 8 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-perpendicular-altitudes | `alt-foot` đường cao và trực tâm, nhất là trong tam giác tù | 11 | 4 | t4×4 | 14 | — |
 | Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-triangle-perpendicular-altitudes | `alt-circum` điểm cách đều ba đỉnh (giao ba đường trung trực) | 6 | 6 | hk2×1, t4×2 | 11 | — |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-geo-real | `gr-measure` đo gián tiếp bằng tam giác bằng nhau và tam giác cân | 9 | 4 | hk2×1 | 12 | — |
-| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-geo-real | `gr-shortest` đường ngắn nhất và điều kiện ghép khung tam giác | 6 | 4 | t3×1, t4×1 | 9 | — |
-| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `box-cube` hình hộp chữ nhật, hình lập phương: yếu tố và thể tích | 3 | 6 | hk2×2, t5×5 | 8 | 4 |
-| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-faces` mặt, cạnh và hình khai triển của lăng trụ | 4 | 6 | t5×2 | 9 | 4 |
-| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích lăng trụ đứng | 2 | 6 | t5×3 | 7 | 2 |
-| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 6 | 4 | hk2×2, t5×3 | 9 | — |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-geo-real | `gr-measure` đo gián tiếp bằng tam giác bằng nhau và tam giác cân | 9 | 6 | hk2×1 | 14 | — |
+| Chương IX · Quan hệ giữa các yếu tố trong một tam giác | m7-geo-real | `gr-shortest` đường ngắn nhất và điều kiện ghép khung tam giác | 6 | 6 | t3×1, t4×1 | 11 | — |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `box-cube` hình hộp chữ nhật, hình lập phương: yếu tố và thể tích | 3 | 8 | hk2×2, t5×5 | 10 | 4 |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-faces` mặt, cạnh và hình khai triển của lăng trụ | 4 | 8 | t5×2 | 11 | 4 |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-volume` thể tích lăng trụ đứng | 2 | 8 | t5×3 | 9 | 2 |
+| Chương X · Một số hình khối trong thực tiễn | m7-prisms | `prism-lateral` diện tích xung quanh hình hộp, hình lập phương, lăng trụ đứng | 6 | 6 | hk2×2, t5×3 | 11 | — |
 
 62 kỹ năng, 385 câu bài đã gắn kỹ năng.
 
