@@ -1862,6 +1862,10 @@ KL.defineManifest({
     { id: 'm11-grouped', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Mẫu số liệu ghép nhóm', en: 'Grouped samples' },
       ref: { vi: 'Toán 11 tập một · Chương III Bài 8', en: 'Math 11 Volume 1 · Chapter III Lesson 8' },
-      prerequisites: [], related: ['m10-data-centre'] }
+      prerequisites: [], related: ['m10-data-centre'] },
+    { id: 'm11-group-centre', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Các số đo trung tâm của mẫu ghép nhóm', en: 'Grouped measures of centre' },
+      ref: { vi: 'Toán 11 tập một · Chương III Bài 9', en: 'Math 11 Volume 1 · Chapter III Lesson 9' },
+      prerequisites: ['m11-grouped'], related: [] }
   ]
 });
