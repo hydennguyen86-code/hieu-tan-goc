@@ -1862,6 +1862,10 @@ KL.defineManifest({
     { id: 'b11-photosynthesis', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Vì sao mía không nghỉ trưa', en: 'Why sugar cane skips the noon nap' },
       ref: { vi: 'Sinh học 11 · Chương 1 Bài 4–5', en: 'Biology 11 · Chapter 1 Lessons 4–5' },
-      prerequisites: ['b11-plant-water'], related: ['b10-photosynthesis', 'b11-exchange'] }
+      prerequisites: ['b11-plant-water'], related: ['b10-photosynthesis', 'b11-exchange'] },
+    { id: 'b11-respiration', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hạt thóc trong bao vẫn đang thở', en: 'Grain in the sack is still breathing' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 6–7', en: 'Biology 11 · Chapter 1 Lessons 6–7' },
+      prerequisites: ['b11-photosynthesis'], related: ['b10-respiration', 'b11-exchange'] }
   ]
 });
