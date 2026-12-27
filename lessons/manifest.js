@@ -2182,6 +2182,10 @@ KL.defineManifest({
     { id: 'c10-periodic-table', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Mấy ô trống của Mendeleev', en: 'Mendeleev’s empty boxes' },
       ref: { vi: 'Hoá học 10 · Chương 2 Bài 5', en: 'Chemistry 10 · Chapter 2 Lesson 5' },
-      prerequisites: ['c10-orbitals'], related: ['c7-periodic-table', 'c10-trends'] }
+      prerequisites: ['c10-orbitals'], related: ['c7-periodic-table', 'c10-trends'] },
+    { id: 'b10-levels', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Bè kiến qua mùa lũ', en: 'Ants that ride the flood' },
+      ref: { vi: 'Sinh học 10 · Mở đầu Bài 3', en: 'Biology 10 · Introduction Lesson 3' },
+      prerequisites: [], related: ['b6-organisms', 'b10-cell'] }
   ]
 });

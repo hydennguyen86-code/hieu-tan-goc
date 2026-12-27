@@ -1573,7 +1573,9 @@
     S('b10-ct-why', 'b10-cell-tech', 'giải thích nuôi cấy mô, nhân bản và tế bào gốc', 'explaining tissue culture, cloning and stem cells', 'b10ct-c1 b10ct-p1 b10ct-p2 b10ct-p3 b10ct-a1'),
     S('b10-ct-act', 'b10-cell-tech', 'tính số cây nhân giống và số nhiễm sắc thể', 'working out numbers of plants and chromosomes', 'b10ct-c2 b10ct-p4 b10ct-p5 b10ct-p6 b10ct-a2 b10ct-a3'),
     S('b10-fe-why', 'b10-ferment', 'giải thích vi sinh vật làm thức ăn, thuốc và dọn chất thải', 'explaining how microbes make food and drugs and clean up waste', 'b10fe-c1 b10fe-p1 b10fe-p2 b10fe-p3 b10fe-a1'),
-    S('b10-fe-act', 'b10-ferment', 'tính lượng biogas và chất bẩn còn lại', 'working out biogas and the dirt left over', 'b10fe-c2 b10fe-p4 b10fe-p5 b10fe-p6 b10fe-a2 b10fe-a3')
+    S('b10-fe-act', 'b10-ferment', 'tính lượng biogas và chất bẩn còn lại', 'working out biogas and the dirt left over', 'b10fe-c2 b10fe-p4 b10fe-p5 b10fe-p6 b10fe-a2 b10fe-a3'),
+    S('b10-lv-why', 'b10-levels', 'các cấp độ sống và đặc tính nổi trội', 'levels of life and emergent properties', 'b10lv-c1 b10lv-p1 b10lv-p2 b10lv-p3 b10lv-a1'),
+    S('b10-lv-act', 'b10-levels', 'cơ thể là hệ mở, tự điều chỉnh', 'bodies as open, self-regulating systems', 'b10lv-c2 b10lv-p4 b10lv-p5 b10lv-p6 b10lv-a2 b10lv-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
