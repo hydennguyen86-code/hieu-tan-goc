@@ -1646,6 +1646,10 @@ KL.defineManifest({
     { id: 'c10-isotopes', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Đồng vị và nguyên tử khối trung bình', en: 'Isotopes and average atomic mass' },
       ref: { vi: 'Hoá học 10 · Chương 1 Bài 1–2', en: 'Chemistry 10 · Chapter 1 Lessons 1–2' },
-      prerequisites: [], related: ['c7-atom', 'c7-elements'] }
+      prerequisites: [], related: ['c7-atom', 'c7-elements'] },
+    { id: 'c10-orbitals', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Orbital và cấu hình electron', en: 'Orbitals and electron configurations' },
+      ref: { vi: 'Hoá học 10 · Chương 1 Bài 3', en: 'Chemistry 10 · Chapter 1 Lesson 3' },
+      prerequisites: ['c10-isotopes'], related: ['c7-atom', 'c7-elements'] }
   ]
 });
