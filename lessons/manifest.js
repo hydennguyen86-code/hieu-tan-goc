@@ -2106,6 +2106,10 @@ KL.defineManifest({
     { id: 'b12-linkage', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Kháng bệnh thì trái lại nhỏ', en: 'Resists disease, but tiny fruit' },
       ref: { vi: 'Sinh học 12 · Bài 11', en: 'Biology 12 · Lesson 11' },
-      prerequisites: ['b12-mendel', 'b12-chromosome', 'b12-sex-linked'], related: ['b10-meiosis'] }
+      prerequisites: ['b12-mendel', 'b12-chromosome', 'b12-sex-linked'], related: ['b10-meiosis'] },
+    { id: 'b12-chromosome-mutation', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Lúa mì có gấp ba nhiễm sắc thể', en: 'Wheat has three times as many' },
+      ref: { vi: 'Sinh học 12 · Bài 12', en: 'Biology 12 · Lesson 12' },
+      prerequisites: ['b12-chromosome', 'b12-mutation', 'b12-linkage'], related: ['b9-chromosome-mutation', 'b10-meiosis'] }
   ]
 });
