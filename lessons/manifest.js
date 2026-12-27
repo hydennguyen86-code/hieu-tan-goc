@@ -1718,6 +1718,10 @@ KL.defineManifest({
     { id: 'b10-photosynthesis', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Quang hợp: cất nắng vào đường', en: 'Photosynthesis: sun stored in sugar' },
       ref: { vi: 'Sinh học 10 · Chương 4 Bài 15', en: 'Biology 10 · Chapter 4 Lesson 15' },
-      prerequisites: ['b10-respiration', 'b10-enzyme'], related: ['b7-photosynthesis'] }
+      prerequisites: ['b10-respiration', 'b10-enzyme'], related: ['b7-photosynthesis'] },
+    { id: 'b10-signals', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Truyền tin: tế bào nghe lệnh', en: 'Signals: how cells take orders' },
+      ref: { vi: 'Sinh học 10 · Chương 3 Bài 12', en: 'Biology 10 · Chapter 3 Lesson 12' },
+      prerequisites: ['b10-membrane', 'b10-enzyme'], related: ['b8-hormones'] }
   ]
 });
