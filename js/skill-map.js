@@ -1572,7 +1572,9 @@
     S('c10-hs-why', 'c10-hess', 'đoán nhiệt đổi thế nào khi lật hoặc nhân phản ứng', 'predicting how heat changes when a reaction is flipped or multiplied', 'c10hs-c1 c10hs-p1 c10hs-p2 c10hs-p3 c10hs-a1'),
     S('c10-hs-act', 'c10-hess', 'cộng hai bước để biết năng lượng cuối cùng ở đâu', 'adding two steps to find where the energy ends', 'c10hs-c2 c10hs-p4 c10hs-p5 c10hs-p6 c10hs-a2 c10hs-a3'),
     S('c10-hx-why', 'c10-hydrohalic', 'đoán hydrogen halide nào sôi muộn hơn', 'predicting which hydrogen halide boils later', 'c10hx-c1 c10hx-p1 c10hx-p2 c10hx-p3 c10hx-a1'),
-    S('c10-hx-act', 'c10-hydrohalic', 'biết HCl ăn gì và bỏ qua gì', 'knowing what HCl attacks and what it leaves alone', 'c10hx-c2 c10hx-p4 c10hx-p5 c10hx-p6 c10hx-a2 c10hx-a3')
+    S('c10-hx-act', 'c10-hydrohalic', 'biết HCl ăn gì và bỏ qua gì', 'knowing what HCl attacks and what it leaves alone', 'c10hx-c2 c10hx-p4 c10hx-p5 c10hx-p6 c10hx-a2 c10hx-a3'),
+    S('c10-ox-why', 'c10-electron-balance', 'đoán nguyên tố cho hay nhận electron', 'predicting which element gives or takes electrons', 'c10ox-c1 c10ox-p1 c10ox-p2 c10ox-p3 c10ox-a1'),
+    S('c10-ox-act', 'c10-electron-balance', 'ghép số hạt cho và nhận cho vừa electron', 'matching givers and takers so that electrons fit', 'c10ox-c2 c10ox-p4 c10ox-p5 c10ox-p6 c10ox-a2 c10ox-a3')
   ];
 
   var sinh10 = [
