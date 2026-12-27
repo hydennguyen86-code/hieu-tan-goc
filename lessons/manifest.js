@@ -2246,6 +2246,10 @@ KL.defineManifest({
     { id: 'b10-cleanup', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Vệt dầu dưới biển sâu đi đâu', en: 'Where the deep-sea oil went' },
       ref: { vi: 'Chuyên đề Sinh học 10 · Vi sinh vật xử lí ô nhiễm', en: 'Biology 10 special topic · Microbes against pollution' },
-      prerequisites: ['b10-microbes', 'b10-ferment'], related: ['b8-environment'] }
+      prerequisites: ['b10-microbes', 'b10-ferment'], related: ['b8-environment'] },
+    { id: 'c12-mechanism', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chút vitamin giữ cả chai dầu', en: 'A pinch that guards a bottle of oil' },
+      ref: { vi: 'Chuyên đề Hoá học 12 · Cơ chế phản ứng hữu cơ', en: 'Chemistry 12 special topic · Organic mechanisms' },
+      prerequisites: ['c12-ester', 'c12-polymer'], related: ['c11-alkane', 'c11-haloalkane'] }
   ]
 });

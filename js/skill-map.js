@@ -1787,7 +1787,9 @@
     S('c12-cx-why', 'c12-complex', 'nhận ra phức chất, hình dạng và ion trung tâm', 'recognising complexes, their shapes and central ions', 'c12cx-c1 c12cx-p1 c12cx-p2 c12cx-p3 c12cx-a1'),
     S('c12-cx-act', 'c12-complex', 'tính lượng kim loại trong thuốc và lượng O₂ hồng cầu chở', 'working out metal in a drug and O₂ carried by a red cell', 'c12cx-c2 c12cx-p4 c12cx-p5 c12cx-p6 c12cx-a2 c12cx-a3'),
     S('c12-wt-why', 'c12-water', 'chọn cách xử lí cho từng loại chất bẩn trong nước', 'choosing a treatment for each kind of dirt in water', 'c12wt-c1 c12wt-p1 c12wt-p2 c12wt-p3 c12wt-a1'),
-    S('c12-wt-act', 'c12-water', 'tính lượng phèn và chlorine cần dùng', 'finding the alum and chlorine needed', 'c12wt-c2 c12wt-p4 c12wt-p5 c12wt-p6 c12wt-a2 c12wt-a3')
+    S('c12-wt-act', 'c12-water', 'tính lượng phèn và chlorine cần dùng', 'finding the alum and chlorine needed', 'c12wt-c2 c12wt-p4 c12wt-p5 c12wt-p6 c12wt-a2 c12wt-a3'),
+    S('c12-me-why', 'c12-mechanism', 'nhận ra kiểu đứt liên kết: gốc tự do hay ion', 'telling whether a bond splits into radicals or ions', 'c12me-c1 c12me-p1 c12me-p2 c12me-p3 c12me-a1'),
+    S('c12-me-act', 'c12-mechanism', 'đoán hạt nào đi tìm chỗ dương, chỗ âm', 'predicting which particles seek plus or minus', 'c12me-c2 c12me-p4 c12me-p5 c12me-p6 c12me-a2 c12me-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
