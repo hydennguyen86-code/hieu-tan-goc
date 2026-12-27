@@ -1822,6 +1822,10 @@ KL.defineManifest({
     { id: 'm10-binomial', grade: 10, subject: 'math', owner: 'Codex',
       title: { vi: 'Nhị thức Newton', en: 'The binomial theorem' },
       ref: { vi: 'Toán 10 tập hai · Chương VIII Bài 25', en: 'Math 10 Volume 2 · Chapter VIII Lesson 25' },
-      prerequisites: ['m10-permutations'], related: [] }
+      prerequisites: ['m10-permutations'], related: [] },
+    { id: 'm10-classical-probability', grade: 10, subject: 'math', owner: 'Codex',
+      title: { vi: 'Biến cố và định nghĩa cổ điển của xác suất', en: 'Events and classical probability' },
+      ref: { vi: 'Toán 10 tập hai · Chương IX Bài 26', en: 'Math 10 Volume 2 · Chapter IX Lesson 26' },
+      prerequisites: ['m10-sets', 'm10-counting-rules'], related: ['m9-sample-space'] }
   ]
 });
