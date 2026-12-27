@@ -1866,6 +1866,10 @@ KL.defineManifest({
     { id: 'b11-respiration', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Hạt thóc trong bao vẫn đang thở', en: 'Grain in the sack is still breathing' },
       ref: { vi: 'Sinh học 11 · Chương 1 Bài 6–7', en: 'Biology 11 · Chapter 1 Lessons 6–7' },
-      prerequisites: ['b11-photosynthesis'], related: ['b10-respiration', 'b11-exchange'] }
+      prerequisites: ['b11-photosynthesis'], related: ['b10-respiration', 'b11-exchange'] },
+    { id: 'b11-digestion', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con trâu ăn cỏ lấy đạm ở đâu', en: 'How a buffalo gets protein from grass' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 8', en: 'Biology 11 · Chapter 1 Lesson 8' },
+      prerequisites: ['b11-exchange'], related: ['b8-digestion', 'b10-enzyme'] }
   ]
 });
