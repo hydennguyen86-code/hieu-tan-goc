@@ -1489,7 +1489,9 @@
     S('p10-ff-why', 'p10-free-fall', 'giải thích vì sao vật nặng, vật nhẹ rơi như nhau khi không bị cản', 'explaining why heavy and light things fall alike without resistance', 'p10ff-c1 p10ff-p1 p10ff-p2 p10ff-p3 p10ff-a1'),
     S('p10-ff-act', 'p10-free-fall', 'tính thời gian, quãng rơi, vận tốc chạm đất và đo gia tốc rơi', 'finding falling time, distance and landing velocity, and measuring g', 'p10ff-c2 p10ff-p4 p10ff-p5 p10ff-p6 p10ff-a2 p10ff-a3'),
     S('p10-pj-why', 'p10-projectile', 'tách chuyển động ném thành chuyển động ngang đều và rơi tự do', 'splitting a throw into steady sideways motion and free fall', 'p10pj-c1 p10pj-p1 p10pj-p2 p10pj-p3 p10pj-a1'),
-    S('p10-pj-act', 'p10-projectile', 'tính thời gian bay, tầm xa và vận tốc chạm đất', 'finding flight time, range and landing velocity', 'p10pj-c2 p10pj-p4 p10pj-p5 p10pj-p6 p10pj-a2 p10pj-a3')
+    S('p10-pj-act', 'p10-projectile', 'tính thời gian bay, tầm xa và vận tốc chạm đất', 'finding flight time, range and landing velocity', 'p10pj-c2 p10pj-p4 p10pj-p5 p10pj-p6 p10pj-a2 p10pj-a3'),
+    S('p10-fs-why', 'p10-force-sum', 'cộng lực theo hình bình hành và điều kiện đứng yên', 'adding forces by a parallelogram and the condition for rest', 'p10fs-c1 p10fs-p1 p10fs-p2 p10fs-p3 p10fs-a1'),
+    S('p10-fs-act', 'p10-force-sum', 'tính hợp lực, lực căng dây và phần trọng lực trên dốc', 'finding resultants, tensions and the part of a weight along a slope', 'p10fs-c2 p10fs-p4 p10fs-p5 p10fs-p6 p10fs-a2 p10fs-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };

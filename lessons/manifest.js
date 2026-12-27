@@ -1582,6 +1582,10 @@ KL.defineManifest({
     { id: 'p10-projectile', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Chuyển động ném', en: 'Projectile motion' },
       ref: { vi: 'Vật lí 10 · Chương II Bài 12', en: 'Physics 10 · Chapter II Lesson 12' },
-      prerequisites: ['p10-free-fall'], related: ['m9-parabola'] }
+      prerequisites: ['p10-free-fall'], related: ['m9-parabola'] },
+    { id: 'p10-force-sum', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tổng hợp và phân tích lực', en: 'Adding and splitting forces' },
+      ref: { vi: 'Vật lí 10 · Chương III Bài 13', en: 'Physics 10 · Chapter III Lesson 13' },
+      prerequisites: ['p10-displacement-velocity'], related: ['m10-vector-sum', 'p6-weight-gravity'] }
   ]
 });
