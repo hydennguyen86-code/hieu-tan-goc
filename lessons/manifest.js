@@ -2086,6 +2086,10 @@ KL.defineManifest({
     { id: 'b12-genetech', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Lọ thuốc từ bồn vi khuẩn', en: 'Medicine from a tank of bacteria' },
       ref: { vi: 'Sinh học 12 · Chương 1 Bài 5', en: 'Biology 12 · Chapter 1 Lesson 5' },
-      prerequisites: ['b12-gene', 'b12-dna', 'b12-regulation'], related: ['b10-virus'] }
+      prerequisites: ['b12-gene', 'b12-dna', 'b12-regulation'], related: ['b10-virus'] },
+    { id: 'b12-chromosome', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hai mét DNA trong một tế bào', en: 'Two metres of DNA in one cell' },
+      ref: { vi: 'Sinh học 12 · Bài 7', en: 'Biology 12 · Lesson 7' },
+      prerequisites: ['b12-dna', 'b12-gene', 'b12-regulation'], related: ['b10-cell-cycle', 'b10-meiosis'] }
   ]
 });
