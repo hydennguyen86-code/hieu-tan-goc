@@ -1519,7 +1519,9 @@
     S('p10-de-why', 'p10-deform', 'biến dạng đàn hồi và định luật Hooke F = k·Δl trong giới hạn đàn hồi', 'elastic deformation and Hooke’s law F = k·Δl within the elastic limit', 'p10de-c1 p10de-p1 p10de-p2 p10de-p3 p10de-a1'),
     S('p10-de-act', 'p10-deform', 'tính lực, độ dãn và độ cứng của lò xo', 'finding force, stretch and stiffness', 'p10de-c2 p10de-p4 p10de-p5 p10de-p6 p10de-a2 p10de-a3'),
     S('p10-pr-why', 'p10-pressure', 'khối lượng riêng và công thức áp suất chất lỏng p = ρ·g·h', 'density and the liquid pressure formula p = ρ·g·h', 'p10pr-c1 p10pr-p1 p10pr-p2 p10pr-p3 p10pr-a1'),
-    S('p10-pr-act', 'p10-pressure', 'tính áp suất, độ chênh áp suất và lực lên một mặt', 'finding pressure, pressure differences and the force on a surface', 'p10pr-c2 p10pr-p4 p10pr-p5 p10pr-p6 p10pr-a2 p10pr-a3')
+    S('p10-pr-act', 'p10-pressure', 'tính áp suất, độ chênh áp suất và lực lên một mặt', 'finding pressure, pressure differences and the force on a surface', 'p10pr-c2 p10pr-p4 p10pr-p5 p10pr-p6 p10pr-a2 p10pr-a3'),
+    S('p10-un-why', 'p10-uncertainty', 'phân biệt sai số ngẫu nhiên và sai số hệ thống', 'telling random from systematic error', 'p10un-c1 p10un-p1 p10un-p2 p10un-p3 p10un-a1'),
+    S('p10-un-act', 'p10-uncertainty', 'tính sai số tỉ đối và sai số của tổng', 'finding relative error and the error of a sum', 'p10un-c2 p10un-p4 p10un-p5 p10un-p6 p10un-a2 p10un-a3')
   ];
 
   var hh10 = [
@@ -1540,7 +1542,9 @@
     S('c10-rt-why', 'c10-rate', 'giải thích tốc độ bằng va chạm và năng lượng hoạt hoá', 'explaining rate by collisions and activation energy', 'c10rt-c1 c10rt-p1 c10rt-p2 c10rt-p3 c10rt-a1'),
     S('c10-rt-act', 'c10-rate', 'tính tốc độ theo nồng độ và theo bậc 10 °C', 'working out rates from concentration and 10 °C steps', 'c10rt-c2 c10rt-p4 c10rt-p5 c10rt-p6 c10rt-a2 c10rt-a3'),
     S('c10-ha-why', 'c10-halogens', 'giải thích xu hướng mạnh yếu trong nhóm halogen', 'explaining the trend in strength among the halogens', 'c10ha-c1 c10ha-p1 c10ha-p2 c10ha-p3 c10ha-a1'),
-    S('c10-ha-act', 'c10-halogens', 'đoán phản ứng của halogen và nhận ra ion halide', 'predicting halogen reactions and spotting halide ions', 'c10ha-c2 c10ha-p4 c10ha-p5 c10ha-p6 c10ha-a2 c10ha-a3')
+    S('c10-ha-act', 'c10-halogens', 'đoán phản ứng của halogen và nhận ra ion halide', 'predicting halogen reactions and spotting halide ions', 'c10ha-c2 c10ha-p4 c10ha-p5 c10ha-p6 c10ha-a2 c10ha-a3'),
+    S('c10-pt-why', 'c10-periodic-table', 'vì sao nguyên tố đứng ở ô ấy và giống ai', 'why an element sits where it does and whom it resembles', 'c10pt-c1 c10pt-p1 c10pt-p2 c10pt-p3 c10pt-a1'),
+    S('c10-pt-act', 'c10-periodic-table', 'từ các lớp electron tìm ra ô, hàng và cột', 'finding box, row and column from the shells', 'c10pt-c2 c10pt-p4 c10pt-p5 c10pt-p6 c10pt-a2 c10pt-a3')
   ];
 
   var sinh10 = [

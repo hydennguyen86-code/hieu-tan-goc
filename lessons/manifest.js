@@ -2174,6 +2174,14 @@ KL.defineManifest({
     { id: 'b12-conservation', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Khu rừng sống lại từ bùn', en: 'The forest that came back from mud' },
       ref: { vi: 'Sinh học 12 · Bài 33', en: 'Biology 12 · Lesson 33' },
-      prerequisites: ['b12-succession', 'b12-popecology'], related: ['b8-ecosystem'] }
+      prerequisites: ['b12-succession', 'b12-popecology'], related: ['b8-ecosystem'] },
+    { id: 'p10-uncertainty', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Hai phần nghìn giây', en: 'Two thousandths of a second' },
+      ref: { vi: 'Vật lí 10 · Chương I Bài 3', en: 'Physics 10 · Chapter I Lesson 3' },
+      prerequisites: [], related: ['p7-methods', 'p10-displacement-velocity'] },
+    { id: 'c10-periodic-table', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Mấy ô trống của Mendeleev', en: 'Mendeleev’s empty boxes' },
+      ref: { vi: 'Hoá học 10 · Chương 2 Bài 5', en: 'Chemistry 10 · Chapter 2 Lesson 5' },
+      prerequisites: ['c10-orbitals'], related: ['c7-periodic-table', 'c10-trends'] }
   ]
 });
