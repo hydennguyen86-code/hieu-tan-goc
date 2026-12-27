@@ -130,7 +130,7 @@
     return x;
   }
   function lv(key, vi, en) { return { key: key, title: { vi: vi, en: en }, count: 2 }; }
-  var GOAL = { vi: 'Con chưa cần tính hết. Hãy nghĩ xem kết quả có hợp lí không, hoặc cách làm nào đúng.', en: 'You need not work everything out. Decide if a result is reasonable, or which method is right.' };
+  var GOAL = { vi: 'Con nghĩ xem điều vừa nói có hợp lí không, hoặc cách làm nào đúng.', en: 'Decide if the claim is reasonable, or which method is right.' };
 
   KL.tnxh3UocLuong3Drills = [
     {
