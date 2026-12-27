@@ -40,12 +40,12 @@
 
   /* questions */
   function bulb(x, y, c) { return '<circle cx="' + x + '" cy="' + y + '" r="24" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>' + path('M' + (x - 9) + ',' + (y + 24) + ' v12 h18 v-12', INK, 4); }
-  var figC1 = card(beaker(20, 50, 120, 70, '#fecaca') + bulb(80, 34, '#fde047') + big(80, 106, 'HCl', INK, 25) + beaker(220, 50, 160, 70, '#fef3c7') + bulb(300, 34, '#fff') + big(300, 106, 'CH₃COOH', INK, 23), 134);
+  var figC1 = card(beaker(20, 50, 120, 70, '#fecaca') + bulb(80, 34, '#fde047') + big(80, 106, 'HCl', INK, 25) + beaker(220, 50, 160, 70, '#fef3c7') + bulb(300, 34, '#e5e7eb') + big(300, 43, '?', RED, 26) + big(300, 106, 'CH₃COOH', INK, 23), 134);
   var figC2 = card(beaker(20, 24, 90, 72, '#fecaca') + big(65, 78, 'pH 6', INK, 24) + go(126, 62, 196, 62, BLUE) + big(161, 40, '× 1000', INK, 21) + beaker(216, 14, 160, 90, '#e0f2fe') + big(296, 78, 'pH ?', RED, 29), 118);
   var figP1 = card(beaker(40, 20, 110, 76, '#fca5a5') + big(95, 78, 'pH 4', INK, 27) + beaker(250, 20, 110, 76, '#99f6e4') + big(305, 78, 'pH 8', INK, 27), 112);
   var figP2 = card(beaker(20, 20, 110, 76, '#fca5a5') + big(75, 78, 'pH 1', INK, 26) + big(156, 74, '+', INK, 34) + beaker(182, 20, 110, 76, '#c4b5fd') + big(237, 78, 'pH 13', INK, 25) + big(346, 76, '= ?', RED, 33), 112);
   var figP3 = card(beaker(20, 20, 130, 76, '#fca5a5') + big(85, 74, 'HCl', INK, 27) + beaker(226, 20, 150, 76, '#fef3c7') + big(301, 74, 'CH₃COOH', INK, 23) + big(188, 72, '=', RED, 36), 112);
-  var figP4 = card(tile(14, 14, 176, 84, '#fecaca') + big(102, 42, 'HCl', INK, 24) + two(102, 72, '30 mL', '30 mL acid', INK, 22) + tile(210, 14, 176, 84, '#dbeafe') + big(298, 46, 'NaOH', INK, 25) + big(298, 86, '?', RED, 32), 112);
+  var figP4 = card(tile(14, 12, 176, 96, '#fecaca') + big(102, 42, 'HCl', INK, 24) + two(102, 72, '30 mL', '30 mL acid', INK, 22) + tile(210, 12, 176, 96, '#dbeafe') + big(298, 46, 'NaOH', INK, 25) + big(298, 86, '?', RED, 32), 120);
   var figP5 = card([['H', '[H⁺] = 10⁻³'], ['K', '[H⁺] = 10⁻⁹'], ['M', '[H⁺] = 10⁻¹'], ['N', '[OH⁻] = 10⁻³']].map(function (r, i) { var y = 10 + i * 46; return tile(70, y, 260, 38, '#fff') + big(38, y + 28, r[0], RED, 26) + big(200, y + 28, r[1], INK, 24); }).join(''), 200);
   var figP6 = card(beaker(24, 16, 140, 88, '#ddd6fe') + two(290, 38, '[OH⁻] = 0,0001', '[OH⁻] = 0.0001', INK, 22) + big(290, 104, 'pH = ?', RED, 29), 120);
   var figA1 = card('<rect x="10" y="50" width="380" height="66" fill="#86efac"/><circle cx="336" cy="26" r="16" fill="#facc15" stroke="' + INK + '" stroke-width="2.5"/>' + [40, 90, 140, 190].map(function (x, i) { return '<circle cx="' + x + '" cy="' + (72 + (i % 2) * 22) + '" r="8" fill="#15803d"/>'; }).join('') + path('M250,96 Q262,72 286,78 Q304,84 300,100', '#ea580c', 7) + big(120, 36, 'pH ↑', RED, 27), 126);
