@@ -1730,6 +1730,10 @@ KL.defineManifest({
     { id: 'b10-ferment', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Vi sinh vật: thợ tí hon làm thuê', en: 'Microbes: tiny workers for hire' },
       ref: { vi: 'Sinh học 10 · Chương 6 Bài 22', en: 'Biology 10 · Chapter 6 Lesson 22' },
-      prerequisites: ['b10-microbes', 'b10-respiration'], related: ['b10-cell-tech', 'b6-bacteria'] }
+      prerequisites: ['b10-microbes', 'b10-respiration'], related: ['b10-cell-tech', 'b6-bacteria'] },
+    { id: 'p11-oscillation', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Dao động điều hoà: nhịp đi rồi về', en: 'Simple harmonic motion: there and back again' },
+      ref: { vi: 'Vật lí 11 · Chương I Bài 1–3, 5', en: 'Physics 11 · Chapter I Lessons 1–3, 5' },
+      prerequisites: [], related: ['p10-circular', 'p10-energy', 'p10-free-fall'] }
   ]
 });
