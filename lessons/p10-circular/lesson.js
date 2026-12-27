@@ -151,7 +151,7 @@
         figure: { svg: figSummary, alt: q('v = ω·r và F = m·v² : r.', 'v = ω·r and F = m·v² : r.') },
         keyPoints: [
           { svg: figRim, alt: q('v = ω·r.', 'v = ω·r.'), text: q('v = ω·r: cùng một đĩa, xa tâm thì nhanh hơn.', 'v = ω·r: on one disc, farther out is faster.') },
-          { svg: figIn, alt: q('a = v² : r, chỉ vào tâm.', 'a = v² : r, towards the centre.'), text: q('Chạy tròn đều vẫn có gia tốc a = v² : r, chỉ vào tâm.', 'Steady circling has acceleration a = v² : r, inwards.') },
+          { svg: figIn, alt: q('a = v² : r, chỉ vào tâm.', 'a = v² : r, towards the centre.'), text: q('Đi tròn đều vẫn có gia tốc a = v² : r vào tâm.', 'Steady circling has acceleration a = v² : r, inwards.') },
           { svg: figF, alt: q('F = m·v² : r.', 'F = m·v² : r.'), text: q('Cần lực F = m·v² : r kéo vào tâm.', 'It needs a force F = m·v² : r towards the centre.') }
         ],
         links: [
