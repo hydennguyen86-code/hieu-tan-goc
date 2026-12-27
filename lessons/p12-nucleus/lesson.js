@@ -185,7 +185,7 @@
           { svg: figIso, alt: q('Đồng vị.', 'Isotopes.'), text: q('Đồng vị giống nhau về hoá học, khác nhau về khối lượng.', 'Isotopes match in chemistry and differ in mass.') }
         ],
         links: [
-
+          { lesson: 'c10-isotopes', note: q('Đồng vị: cùng số proton, khác số neutron.', 'Isotopes: the same protons, different neutrons.') }
         ]
       },
       practice: {
