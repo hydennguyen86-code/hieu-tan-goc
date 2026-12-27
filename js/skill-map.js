@@ -1794,7 +1794,9 @@
     S('b12-sy-why', 'b12-synthesis', 'điều gì làm vốn gene đổi và loài bị chặn ở đâu', 'what shifts a gene pool and where species are blocked', 'b12sy-c1 b12sy-p1 b12sy-p2 b12sy-p3 b12sy-a1'),
     S('b12-sy-act', 'b12-synthesis', 'tính tỉ lệ sau trận lũ và số nhiễm sắc thể', 'working out a share after a flood and a chromosome number', 'b12sy-c2 b12sy-p4 b12sy-p5 b12sy-p6 b12sy-a2 b12sy-a3'),
     S('b12-tr-why', 'b12-tree', 'các mốc của sự sống và cách đọc cây họ hàng', 'milestones of life and reading a family tree', 'b12tr-c1 b12tr-p1 b12tr-p2 b12tr-p3 b12tr-a1'),
-    S('b12-tr-act', 'b12-tree', 'đổi thời gian ra độ dài và đếm số đời', 'turning time into length and counting generations', 'b12tr-c2 b12tr-p4 b12tr-p5 b12tr-p6 b12tr-a2 b12tr-a3')
+    S('b12-tr-act', 'b12-tree', 'đổi thời gian ra độ dài và đếm số đời', 'turning time into length and counting generations', 'b12tr-c2 b12tr-p4 b12tr-p5 b12tr-p6 b12tr-a2 b12tr-a3'),
+    S('b12-ec-why', 'b12-ecofactors', 'nhân tố nào tác động và loài chịu được tới đâu', 'which factor acts and how far a species can bear it', 'b12ec-c1 b12ec-p1 b12ec-p2 b12ec-p3 b12ec-a1'),
+    S('b12-ec-act', 'b12-ecofactors', 'tính ngày trứng nở và ánh sáng dưới nước', 'working out hatching days and light under water', 'b12ec-c2 b12ec-p4 b12ec-p5 b12ec-p6 b12ec-a2 b12ec-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

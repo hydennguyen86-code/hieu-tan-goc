@@ -2142,6 +2142,10 @@ KL.defineManifest({
     { id: 'b12-tree', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Con nào họ gần cá sấu nhất?', en: 'Who is the crocodile’s nearest kin?' },
       ref: { vi: 'Sinh học 12 · Bài 22', en: 'Biology 12 · Lesson 22' },
-      prerequisites: ['b12-synthesis', 'b12-evidence'], related: ['b9-evolution'] }
+      prerequisites: ['b12-synthesis', 'b12-evidence'], related: ['b9-evolution'] },
+    { id: 'b12-ecofactors', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Gà gáy trong phòng kín', en: 'The cock in a sealed room' },
+      ref: { vi: 'Sinh học 12 · Bài 23', en: 'Biology 12 · Lesson 23' },
+      prerequisites: ['b12-darwin', 'b12-environment'], related: ['b8-ecological-factors'] }
   ]
 });
