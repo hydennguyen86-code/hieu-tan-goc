@@ -1759,7 +1759,11 @@
     S('b11-ep-why', 'b11-epidemic', 'phân biệt đường lây và cách chặn dịch', 'telling routes apart and stopping outbreaks', 'b11ep-c1 b11ep-p1 b11ep-p2 b11ep-p3 b11ep-a1'),
     S('b11-ep-act', 'b11-epidemic', 'tính số ca mới theo hệ số R', 'counting new cases from R', 'b11ep-c2 b11ep-p4 b11ep-p5 b11ep-p6 b11ep-a2 b11ep-a3'),
     S('b11-mn-why', 'b11-minerals', 'đoán cây thiếu chất gì từ chỗ lá vàng', 'telling what a plant lacks from where it yellows', 'b11mn-c1 b11mn-p1 b11mn-p2 b11mn-p3 b11mn-a1'),
-    S('b11-mn-act', 'b11-minerals', 'nhận ra bón đúng, bón dư hay chất bị khoá', 'spotting good feeding, overfeeding and locked nutrients', 'b11mn-c2 b11mn-p4 b11mn-p5 b11mn-p6 b11mn-a2 b11mn-a3')
+    S('b11-mn-act', 'b11-minerals', 'nhận ra bón đúng, bón dư hay chất bị khoá', 'spotting good feeding, overfeeding and locked nutrients', 'b11mn-c2 b11mn-p4 b11mn-p5 b11mn-p6 b11mn-a2 b11mn-a3'),
+    S('b11-bt-why', 'b11-blood-match', 'đoán túi máu nào hợp với ai', 'telling which blood suits whom', 'b11bt-c1 b11bt-p1 b11bt-p2 b11bt-p3 b11bt-a1'),
+    S('b11-bt-act', 'b11-blood-match', 'đoán cơ thể đối xử với tạng ghép ra sao', 'judging how the body treats a graft', 'b11bt-c2 b11bt-p4 b11bt-p5 b11bt-p6 b11bt-a2 b11bt-a3'),
+    S('b11-al-why', 'b11-allergy', 'phân biệt dị ứng với chuyện khác', 'telling an allergy from other troubles', 'b11al-c1 b11al-p1 b11al-p2 b11al-p3 b11al-a1'),
+    S('b11-al-act', 'b11-allergy', 'đoán lần gặp này có phản ứng không', 'predicting whether a meeting brings a reaction', 'b11al-c2 b11al-p4 b11al-p5 b11al-p6 b11al-a2 b11al-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
