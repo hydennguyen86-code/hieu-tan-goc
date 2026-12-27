@@ -1,6 +1,6 @@
 /* Bộ luyện Tự nhiên và Xã hội 3 trong đời thực, phần 4: 18 kĩ năng, mỗi kĩ năng 2 câu ứng dụng.
  * Gemini soạn dữ liệu, Claude giải lại từng câu và dựng hình. Câu hỏi và số liệu tự đặt; kiến thức theo các bài s3-* của app.
- * Hình vẽ từ dữ liệu bằng DRAW ở đầu tệp. Gắn kĩ năng: js/skill-map.js, tags 'luyen-<id bộ>'. Kiểm: tests/drills-khtn7-ung-dung.test.js.
+ * Hình vẽ từ dữ liệu bằng DRAW ở đầu tệp. Gắn kĩ năng: js/skill-map.js, tags 'luyen-<id bộ>'. Kiểm: tests/drills-tnxh3-ung-dung.test.js.
  */
 (function (root) {
   'use strict';
