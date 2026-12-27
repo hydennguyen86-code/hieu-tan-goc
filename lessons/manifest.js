@@ -2126,6 +2126,10 @@ KL.defineManifest({
     { id: 'b12-population', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Gene bệnh sao không biến mất?', en: 'Why do illness genes not vanish?' },
       ref: { vi: 'Sinh học 12 · Bài 18', en: 'Biology 12 · Lesson 18' },
-      prerequisites: ['b12-mendel', 'b12-mutation', 'b12-human-genetics'], related: ['b9-evolution'] }
+      prerequisites: ['b12-mendel', 'b12-mutation', 'b12-human-genetics'], related: ['b9-evolution'] },
+    { id: 'b12-evidence', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Mẩu xương nhỏ trong bụng cá voi', en: 'The small bones in a whale' },
+      ref: { vi: 'Sinh học 12 · Bài 19', en: 'Biology 12 · Lesson 19' },
+      prerequisites: ['b12-dna', 'b12-mutation'], related: ['b9-evolution'] }
   ]
 });
