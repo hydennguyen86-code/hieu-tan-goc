@@ -2078,6 +2078,10 @@ KL.defineManifest({
     { id: 'b12-regulation', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Cùng bộ gene, khác công việc', en: 'Same genes, different jobs' },
       ref: { vi: 'Sinh học 12 · Chương 1 Bài 3', en: 'Biology 12 · Chapter 1 Lesson 3' },
-      prerequisites: ['b12-gene', 'b12-dna'], related: ['b10-enzyme'] }
+      prerequisites: ['b12-gene', 'b12-dna'], related: ['b10-enzyme'] },
+    { id: 'b12-mutation', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Sai một chữ, hồng cầu cong', en: 'One wrong letter, a bent red cell' },
+      ref: { vi: 'Sinh học 12 · Chương 1 Bài 4', en: 'Biology 12 · Chapter 1 Lesson 4' },
+      prerequisites: ['b12-gene', 'b12-dna'], related: ['b10-cell-cycle'] }
   ]
 });
