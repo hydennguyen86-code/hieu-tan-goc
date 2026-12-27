@@ -251,7 +251,7 @@
         { title: { vi: 'Chương 1 · Thành phần hoá học của tế bào', en: 'Chapter 1 · What cells are made of' }, ids: ['b10-biomolecules'] },
         { title: { vi: 'Chương 2 · Cấu trúc của tế bào', en: 'Chapter 2 · The structure of cells' }, ids: ['b10-cell'] },
         { title: { vi: 'Chương 3 · Trao đổi chất qua màng', en: 'Chapter 3 · Transport across membranes' }, ids: ['b10-membrane'] },
-        { title: { vi: 'Chương 4 · Chuyển hoá năng lượng trong tế bào', en: 'Chapter 4 · Energy in the cell' }, ids: ['b10-enzyme', 'b10-respiration'] },
+        { title: { vi: 'Chương 4 · Chuyển hoá năng lượng trong tế bào', en: 'Chapter 4 · Energy in the cell' }, ids: ['b10-enzyme', 'b10-respiration', 'b10-photosynthesis'] },
         { title: { vi: 'Chương 5 · Chu kì tế bào và phân bào', en: 'Chapter 5 · The cell cycle and division' }, ids: ['b10-cell-cycle', 'b10-meiosis'] },
         { title: { vi: 'Chương 6 · Sinh học vi sinh vật', en: 'Chapter 6 · Microbes' }, ids: ['b10-microbes'] },
         { title: { vi: 'Chương 7 · Virus', en: 'Chapter 7 · Viruses' }, ids: ['b10-virus'] }

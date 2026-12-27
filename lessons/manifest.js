@@ -1714,6 +1714,10 @@ KL.defineManifest({
     { id: 'b10-virus', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Virus: bản lệnh đi mượn xưởng', en: 'Viruses: orders in a borrowed shop' },
       ref: { vi: 'Sinh học 10 · Chương 7 Bài 24–25', en: 'Biology 10 · Chapter 7 Lessons 24–25' },
-      prerequisites: ['b10-cell', 'b10-microbes'], related: ['b6-viruses'] }
+      prerequisites: ['b10-cell', 'b10-microbes'], related: ['b6-viruses'] },
+    { id: 'b10-photosynthesis', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Quang hợp: cất nắng vào đường', en: 'Photosynthesis: sun stored in sugar' },
+      ref: { vi: 'Sinh học 10 · Chương 4 Bài 15', en: 'Biology 10 · Chapter 4 Lesson 15' },
+      prerequisites: ['b10-respiration', 'b10-enzyme'], related: ['b7-photosynthesis'] }
   ]
 });
