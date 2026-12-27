@@ -2122,6 +2122,10 @@ KL.defineManifest({
     { id: 'b12-environment', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Mèo Xiêm sinh ra trắng muốt', en: 'Siamese kittens are born white' },
       ref: { vi: 'Sinh học 12 · Bài 16', en: 'Biology 12 · Lesson 16' },
-      prerequisites: ['b12-gene', 'b12-mutation', 'b12-genetech'], related: ['b9-translation-mutation'] }
+      prerequisites: ['b12-gene', 'b12-mutation', 'b12-genetech'], related: ['b9-translation-mutation'] },
+    { id: 'b12-population', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Gene bệnh sao không biến mất?', en: 'Why do illness genes not vanish?' },
+      ref: { vi: 'Sinh học 12 · Bài 18', en: 'Biology 12 · Lesson 18' },
+      prerequisites: ['b12-mendel', 'b12-mutation', 'b12-human-genetics'], related: ['b9-evolution'] }
   ]
 });
