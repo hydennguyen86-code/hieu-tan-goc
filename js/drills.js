@@ -171,7 +171,9 @@
       ['khoahoc5HaiBuoc1Drills', 'khoahoc5'],
       ['toan6HaiBuoc1Drills', 'toan6'],
       ['toan6HaiBuoc2Drills', 'toan6'],
-      ['sinhhoc6HaiBuoc1Drills', 'sinhhoc6']
+      ['sinhhoc6HaiBuoc1Drills', 'sinhhoc6'],
+      ['hoahoc6HaiBuoc1Drills', 'hoahoc6'],
+      ['vatly6HaiBuoc1Drills', 'vatly6']
     ];
     pairs.forEach(function (pair) {
       var key = pair[0], course = pair[1], arr = KL[key];
