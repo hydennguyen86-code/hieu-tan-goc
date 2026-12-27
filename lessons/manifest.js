@@ -1954,6 +1954,10 @@ KL.defineManifest({
     { id: 'p12-magnetic-field', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'La bàn điện thoại bỗng chỉ sai', en: 'The phone compass suddenly points wrong' },
       ref: { vi: 'Vật lí 12 · Chương III Bài 14', en: 'Physics 12 · Chapter III Lesson 14' },
-      prerequisites: [], related: ['p7-magnet', 'p7-electromagnet'] }
+      prerequisites: [], related: ['p7-magnet', 'p7-electromagnet'] },
+    { id: 'p12-magnetic-force', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Sợi dây đồng tự quay trên cục pin', en: 'A copper wire spins by itself on a cell' },
+      ref: { vi: 'Vật lí 12 · Chương III Bài 15', en: 'Physics 12 · Chapter III Lesson 15' },
+      prerequisites: ['p12-magnetic-field'], related: ['p7-electromagnet'] }
   ]
 });
