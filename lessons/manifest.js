@@ -2502,6 +2502,18 @@ KL.defineManifest({
     { id: 'c12-indigo', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Tấm vải đổi màu trước mắt', en: 'The cloth that changes as you watch' },
       ref: { vi: 'Hoá học 12 · Hợp chất chứa nitrogen: chàm và thuốc nhuộm (mở rộng)', en: 'Chemistry 12 · Nitrogen compounds: indigo and dyes (extension)' },
-      prerequisites: ['c12-amine'], related: ['c12-complex', 'c12-starch'] }
+      prerequisites: ['c12-amine'], related: ['c12-complex', 'c12-starch'] },
+    { id: 'p10-coriolis', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bão bên ta, bão bên Úc', en: 'Our typhoon, Australia’s cyclone' },
+      ref: { vi: 'Vật lí 10 · Chuyển động tròn: Trái Đất quay và bão xoáy (mở rộng)', en: 'Physics 10 · Circular motion: the turning Earth and spinning storms (extension)' },
+      prerequisites: ['p10-circular', 'p10-newton-laws'], related: ['p10-pressure', 'p10-climate'] },
+    { id: 'b11-pitcher', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cái bình có nắp trong rừng', en: 'The lidded jug in the forest' },
+      ref: { vi: 'Sinh học 11 · Dinh dưỡng khoáng: cây ăn côn trùng (mở rộng)', en: 'Biology 11 · Mineral nutrition: insect-eating plants (extension)' },
+      prerequisites: ['b11-minerals', 'b11-photosynthesis'], related: ['b11-digestion', 'b11-plant-response'] },
+    { id: 'c10-fireworks', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Đêm giao thừa bên sông', en: 'New Year’s Eve by the river' },
+      ref: { vi: 'Hoá học 10 · Cấu tạo nguyên tử: màu pháo hoa và quang phổ (mở rộng)', en: 'Chemistry 10 · Atomic structure: firework colours and spectra (extension)' },
+      prerequisites: ['c10-isotopes', 'c10-orbitals'], related: ['c10-fire', 'c12-alkali'] }
   ]
 });
