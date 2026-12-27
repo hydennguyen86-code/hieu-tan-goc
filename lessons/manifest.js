@@ -1626,6 +1626,10 @@ KL.defineManifest({
     { id: 'p10-momentum', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Động lượng', en: 'Momentum' },
       ref: { vi: 'Vật lí 10 · Chương V Bài 28', en: 'Physics 10 · Chapter V Lesson 28' },
-      prerequisites: ['p10-newton-laws', 'p10-action-reaction'], related: ['p10-energy'] }
+      prerequisites: ['p10-newton-laws', 'p10-action-reaction'], related: ['p10-energy'] },
+    { id: 'p10-collision', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bảo toàn động lượng', en: 'Conservation of momentum' },
+      ref: { vi: 'Vật lí 10 · Chương V Bài 29–30', en: 'Physics 10 · Chapter V Lessons 29–30' },
+      prerequisites: ['p10-momentum', 'p10-action-reaction'], related: ['p10-energy'] }
   ]
 });
