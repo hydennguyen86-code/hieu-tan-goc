@@ -2154,6 +2154,10 @@ KL.defineManifest({
     { id: 'b12-community', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Bãi đá vắng sao biển', en: 'The shore without starfish' },
       ref: { vi: 'Sinh học 12 · Bài 26', en: 'Biology 12 · Lesson 26' },
-      prerequisites: ['b12-popecology', 'b12-ecofactors'], related: ['b8-populations-communities'] }
+      prerequisites: ['b12-popecology', 'b12-ecofactors'], related: ['b8-populations-communities'] },
+    { id: 'b12-ecosystem', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Khu vườn trong chai', en: 'A garden in a bottle' },
+      ref: { vi: 'Sinh học 12 · Bài 28', en: 'Biology 12 · Lesson 28' },
+      prerequisites: ['b12-community', 'b12-ecofactors'], related: ['b8-ecosystem'] }
   ]
 });
