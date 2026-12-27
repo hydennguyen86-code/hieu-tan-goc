@@ -1742,6 +1742,10 @@ KL.defineManifest({
     { id: 'p11-waves', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Sóng: chạy đi mà ở lại', en: 'Waves: moving on, staying put' },
       ref: { vi: 'Vật lí 11 · Chương II Bài 8, 9, 11', en: 'Physics 11 · Chapter II Lessons 8, 9, 11' },
-      prerequisites: ['p11-oscillation'], related: ['p11-resonance'] }
+      prerequisites: ['p11-oscillation'], related: ['p11-resonance'] },
+    { id: 'p11-interference', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Giao thoa: sóng cộng sóng', en: 'Interference: wave plus wave' },
+      ref: { vi: 'Vật lí 11 · Chương II Bài 12', en: 'Physics 11 · Chapter II Lesson 12' },
+      prerequisites: ['p11-waves'], related: ['p11-oscillation'] }
   ]
 });
