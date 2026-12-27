@@ -1926,6 +1926,10 @@ KL.defineManifest({
     { id: 'p12-internal', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Bẻ sợi kẽm, chỗ gập nóng hổi', en: 'Bend a wire and the bend gets hot' },
       ref: { vi: 'Vật lí 12 · Chương I Bài 2', en: 'Physics 12 · Chapter I Lesson 2' },
-      prerequisites: ['p12-states'], related: ['p8-heat-transfer'] }
+      prerequisites: ['p12-states'], related: ['p8-heat-transfer'] },
+    { id: 'p12-temperature', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Sàn gỗ ấm chân, sàn gạch buốt chân', en: 'Wood feels warm, tiles feel freezing' },
+      ref: { vi: 'Vật lí 12 · Chương I Bài 3', en: 'Physics 12 · Chapter I Lesson 3' },
+      prerequisites: ['p12-internal'], related: ['p8-heat-transfer'] }
   ]
 });
