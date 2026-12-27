@@ -1878,6 +1878,10 @@ KL.defineManifest({
     { id: 'b11-circulation', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Ai ra lệnh cho tim đập', en: 'Who tells the heart to beat' },
       ref: { vi: 'Sinh học 11 · Chương 1 Bài 10–11', en: 'Biology 11 · Chapter 1 Lessons 10–11' },
-      prerequisites: ['b11-breathing'], related: ['b11-digestion', 'b11-exchange'] }
+      prerequisites: ['b11-breathing'], related: ['b11-digestion', 'b11-exchange'] },
+    { id: 'b11-immunity', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cơ thể nhớ mặt kẻ cũ', en: 'The body remembers old foes' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 12', en: 'Biology 11 · Chapter 1 Lesson 12' },
+      prerequisites: ['b11-circulation'], related: ['b11-breathing', 'b11-digestion'] }
   ]
 });

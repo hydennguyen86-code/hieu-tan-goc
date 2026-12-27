@@ -1653,7 +1653,9 @@
     S('b11-br-why', 'b11-breathing', 'hiểu luật chung của mặt trao đổi khí ở các loài', 'understanding the one rule behind gas exchange surfaces', 'b11br-c1 b11br-p1 b11br-p2 b11br-p3 b11br-a1'),
     S('b11-br-act', 'b11-breathing', 'tính lượng khí tới phế nang và oxygen giữ lại', 'working out air reaching the alveoli and oxygen kept', 'b11br-c2 b11br-p4 b11br-p5 b11br-p6 b11br-a2 b11br-a3'),
     S('b11-ci-why', 'b11-circulation', 'hiểu các kiểu tuần hoàn, tim tự đập, huyết áp và tốc độ máu', 'understanding kinds of circulation, the self-beating heart, blood pressure and speed', 'b11ci-c1 b11ci-p1 b11ci-p2 b11ci-p3 b11ci-a1'),
-    S('b11-ci-act', 'b11-circulation', 'tính lượng máu tim bơm và nhịp tim', 'working out blood pumped and heart rate', 'b11ci-c2 b11ci-p4 b11ci-p5 b11ci-p6 b11ci-a2 b11ci-a3')
+    S('b11-ci-act', 'b11-circulation', 'tính lượng máu tim bơm và nhịp tim', 'working out blood pumped and heart rate', 'b11ci-c2 b11ci-p4 b11ci-p5 b11ci-p6 b11ci-a2 b11ci-a3'),
+    S('b11-im-why', 'b11-immunity', 'hiểu hàng rào chung, kháng thể, tế bào T và trí nhớ miễn dịch', 'understanding barriers, antibodies, T cells and immune memory', 'b11im-c1 b11im-p1 b11im-p2 b11im-p3 b11im-a1'),
+    S('b11-im-act', 'b11-immunity', 'tính số tế bào sau nhiều lần chia và số người bị lây', 'working out cells after repeated splitting and people infected', 'b11im-c2 b11im-p4 b11im-p5 b11im-p6 b11im-a2 b11im-a3')
   ];
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
