@@ -1525,7 +1525,9 @@
     S('p10-dy-why', 'p10-dynamics', 'chọn vật, vẽ lực và tách trọng lực trên dốc', 'choosing the object, drawing forces and splitting gravity', 'p10dy-c1 p10dy-p1 p10dy-p2 p10dy-p3 p10dy-a1'),
     S('p10-dy-act', 'p10-dynamics', 'tính gia tốc và vận tốc của vật và hệ vật', 'finding acceleration and speed of one or more objects', 'p10dy-c2 p10dy-p4 p10dy-p5 p10dy-p6 p10dy-a2 p10dy-a3'),
     S('p10-xt-why', 'p10-position-graph', 'đọc đồ thị độ dịch chuyển – thời gian', 'reading displacement–time graphs', 'p10xt-c1 p10xt-p1 p10xt-p2 p10xt-p3 p10xt-a1'),
-    S('p10-xt-act', 'p10-position-graph', 'tính vận tốc từ hai điểm trên đồ thị', 'finding velocity from two points on a graph', 'p10xt-c2 p10xt-p4 p10xt-p5 p10xt-p6 p10xt-a2 p10xt-a3')
+    S('p10-xt-act', 'p10-position-graph', 'tính vận tốc từ hai điểm trên đồ thị', 'finding velocity from two points on a graph', 'p10xt-c2 p10xt-p4 p10xt-p5 p10xt-p6 p10xt-a2 p10xt-a3'),
+    S('p10-td-why', 'p10-tides', 'giải thích thuỷ triều, nhật thực và nguyệt thực', 'explaining tides and eclipses', 'p10td-c1 p10td-p1 p10td-p2 p10td-p3 p10td-a1'),
+    S('p10-td-act', 'p10-tides', 'tính giờ và mực nước theo con nước', 'working out tide times and depths', 'p10td-c2 p10td-p4 p10td-p5 p10td-p6 p10td-a2 p10td-a3')
   ];
 
   var hh10 = [
@@ -1548,7 +1550,9 @@
     S('c10-ha-why', 'c10-halogens', 'giải thích xu hướng mạnh yếu trong nhóm halogen', 'explaining the trend in strength among the halogens', 'c10ha-c1 c10ha-p1 c10ha-p2 c10ha-p3 c10ha-a1'),
     S('c10-ha-act', 'c10-halogens', 'đoán phản ứng của halogen và nhận ra ion halide', 'predicting halogen reactions and spotting halide ions', 'c10ha-c2 c10ha-p4 c10ha-p5 c10ha-p6 c10ha-a2 c10ha-a3'),
     S('c10-pt-why', 'c10-periodic-table', 'vì sao nguyên tố đứng ở ô ấy và giống ai', 'why an element sits where it does and whom it resembles', 'c10pt-c1 c10pt-p1 c10pt-p2 c10pt-p3 c10pt-a1'),
-    S('c10-pt-act', 'c10-periodic-table', 'từ các lớp electron tìm ra ô, hàng và cột', 'finding box, row and column from the shells', 'c10pt-c2 c10pt-p4 c10pt-p5 c10pt-p6 c10pt-a2 c10pt-a3')
+    S('c10-pt-act', 'c10-periodic-table', 'từ các lớp electron tìm ra ô, hàng và cột', 'finding box, row and column from the shells', 'c10pt-c2 c10pt-p4 c10pt-p5 c10pt-p6 c10pt-a2 c10pt-a3'),
+    S('c10-fr-why', 'c10-fire', 'giải thích cháy, nổ và cách dập lửa', 'explaining fire, explosions and how to stop them', 'c10fr-c1 c10fr-p1 c10fr-p2 c10fr-p3 c10fr-a1'),
+    S('c10-fr-act', 'c10-fire', 'tính nhiệt toả ra và diện tích bề mặt', 'finding heat released and surface area', 'c10fr-c2 c10fr-p4 c10fr-p5 c10fr-p6 c10fr-a2 c10fr-a3')
   ];
 
   var sinh10 = [
@@ -1609,7 +1613,9 @@
     S('p11-em-why', 'p11-emf', 'hiểu suất điện động và điện trở trong của nguồn', 'understanding the emf and internal resistance of a source', 'p11em-c1 p11em-p1 p11em-p2 p11em-p3 p11em-a1'),
     S('p11-em-act', 'p11-emf', 'tính dòng và hiệu điện thế trong mạch kín', 'finding current and voltage in a closed loop', 'p11em-c2 p11em-p4 p11em-p5 p11em-p6 p11em-a2 p11em-a3'),
     S('p11-ep-why', 'p11-electric-power', 'hiểu dòng điện toả nhiệt ở đâu và vì sao tải điện ở số vôn cao', 'understanding where current makes heat and why power travels at high voltage', 'p11ep-c1 p11ep-p1 p11ep-p2 p11ep-p3 p11ep-a1'),
-    S('p11-ep-act', 'p11-electric-power', 'tính công suất, hao phí và hiệu suất của nguồn', 'finding power, losses and the efficiency of a source', 'p11ep-c2 p11ep-p4 p11ep-p5 p11ep-p6 p11ep-a2 p11ep-a3')
+    S('p11-ep-act', 'p11-electric-power', 'tính công suất, hao phí và hiệu suất của nguồn', 'finding power, losses and the efficiency of a source', 'p11ep-c2 p11ep-p4 p11ep-p5 p11ep-p6 p11ep-a2 p11ep-a3'),
+    S('p11-gf-why', 'p11-gravity-field', 'giải thích quỹ đạo và trạng thái trôi lơ lửng', 'explaining orbits and floating', 'p11gf-c1 p11gf-p1 p11gf-p2 p11gf-p3 p11gf-a1'),
+    S('p11-gf-act', 'p11-gravity-field', 'tính lực hấp dẫn khi khoảng cách thay đổi', 'finding gravity as distance changes', 'p11gf-c2 p11gf-p4 p11gf-p5 p11gf-p6 p11gf-a2 p11gf-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1683,7 +1689,11 @@
     S('b11-ar-why', 'b11-animal-repro', 'phân biệt các kiểu thụ tinh, ra đời và cách em bé bắt đầu', 'telling kinds of fertilisation and birth apart, and how a baby begins', 'b11ar-c1 b11ar-p1 b11ar-p2 b11ar-p3 b11ar-a1'),
     S('b11-ar-act', 'b11-animal-repro', 'tính số cá sống sót và số thuỷ tức nảy chồi', 'working out surviving fish and budding hydras', 'b11ar-c2 b11ar-p4 b11ar-p5 b11ar-p6 b11ar-a2 b11ar-a3'),
     S('b11-wb-why', 'b11-whole-body', 'nối các hệ cơ quan ở người và các quá trình ở cây', 'linking body systems and plant processes', 'b11wb-c1 b11wb-p1 b11wb-p2 b11wb-p3 b11wb-a1'),
-    S('b11-wb-act', 'b11-whole-body', 'tính lượng máu tim bơm lúc nghỉ và lúc chạy', 'working out blood pumped at rest and when running', 'b11wb-c2 b11wb-p4 b11wb-p5 b11wb-p6 b11wb-a2 b11wb-a3')
+    S('b11-wb-act', 'b11-whole-body', 'tính lượng máu tim bơm lúc nghỉ và lúc chạy', 'working out blood pumped at rest and when running', 'b11wb-c2 b11wb-p4 b11wb-p5 b11wb-p6 b11wb-a2 b11wb-a3'),
+    S('b11-fs-why', 'b11-food-safety', 'tìm nguyên nhân ngộ độc và cách phòng tránh', 'finding causes of food poisoning and preventing it', 'b11fs-c1 b11fs-p1 b11fs-p2 b11fs-p3 b11fs-a1'),
+    S('b11-fs-act', 'b11-food-safety', 'tính số vi khuẩn sau nhiều lần gấp đôi', 'counting germs after repeated doubling', 'b11fs-c2 b11fs-p4 b11fs-p5 b11fs-p6 b11fs-a2 b11fs-a3'),
+    S('b11-ep-why', 'b11-epidemic', 'phân biệt đường lây và cách chặn dịch', 'telling routes apart and stopping outbreaks', 'b11ep-c1 b11ep-p1 b11ep-p2 b11ep-p3 b11ep-a1'),
+    S('b11-ep-act', 'b11-epidemic', 'tính số ca mới theo hệ số R', 'counting new cases from R', 'b11ep-c2 b11ep-p4 b11ep-p5 b11ep-p6 b11ep-a2 b11ep-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1722,7 +1732,9 @@
     S('p12-ra-why', 'p12-radioactivity', 'tính lượng còn lại sau nhiều chu kì bán rã', 'finding what is left after several half-lives', 'p12ra-c1 p12ra-p1 p12ra-p2 p12ra-p3 p12ra-a1'),
     S('p12-ra-act', 'p12-radioactivity', 'phân biệt ba loại tia phóng xạ', 'telling the three radioactive rays apart', 'p12ra-c2 p12ra-p4 p12ra-p5 p12ra-p6 p12ra-a2 p12ra-a3'),
     S('p12-np-why', 'p12-nuclear-power', 'giải thích nhà máy điện hạt nhân', 'explaining a nuclear power station', 'p12np-c1 p12np-p1 p12np-p2 p12np-p3 p12np-a1'),
-    S('p12-np-act', 'p12-nuclear-power', 'cân nhắc được và mất của điện hạt nhân', 'weighing the gains and costs of nuclear power', 'p12np-c2 p12np-p4 p12np-p5 p12np-p6 p12np-a2 p12np-a3')
+    S('p12-np-act', 'p12-nuclear-power', 'cân nhắc được và mất của điện hạt nhân', 'weighing the gains and costs of nuclear power', 'p12np-c2 p12np-p4 p12np-p5 p12np-p6 p12np-a2 p12np-a3'),
+    S('p12-im-why', 'p12-imaging', 'giải thích siêu âm, X-quang, CT và cộng hưởng từ', 'explaining ultrasound, X-ray, CT and MRI', 'p12im-c1 p12im-p1 p12im-p2 p12im-p3 p12im-a1'),
+    S('p12-im-act', 'p12-imaging', 'tính độ sâu từ tiếng vang và so liều chiếu', 'finding depth from echoes and comparing doses', 'p12im-c2 p12im-p4 p12im-p5 p12im-p6 p12im-a2 p12im-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
