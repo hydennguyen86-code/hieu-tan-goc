@@ -2218,6 +2218,10 @@ KL.defineManifest({
     { id: 'b11-epidemic', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Phố có dịch và 70 người thợ', en: 'The cholera street and 70 workers' },
       ref: { vi: 'Chuyên đề Sinh học 11 · Dịch bệnh ở người', en: 'Biology 11 special topic · Human epidemics' },
-      prerequisites: ['b11-immunity'], related: ['b8-herd-immunity'] }
+      prerequisites: ['b11-immunity'], related: ['b8-herd-immunity'] },
+    { id: 'p10-climate', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Hành tinh nóng nhất ở xa hơn', en: 'The hottest planet is farther out' },
+      ref: { vi: 'Chuyên đề Vật lí 10 · Bảo vệ môi trường', en: 'Physics 10 special topic · The environment' },
+      prerequisites: ['p10-power', 'p10-energy'], related: ['p8-heat-transfer'] }
   ]
 });

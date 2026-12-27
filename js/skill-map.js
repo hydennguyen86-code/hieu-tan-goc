@@ -1527,7 +1527,9 @@
     S('p10-xt-why', 'p10-position-graph', 'đọc đồ thị độ dịch chuyển – thời gian', 'reading displacement–time graphs', 'p10xt-c1 p10xt-p1 p10xt-p2 p10xt-p3 p10xt-a1'),
     S('p10-xt-act', 'p10-position-graph', 'tính vận tốc từ hai điểm trên đồ thị', 'finding velocity from two points on a graph', 'p10xt-c2 p10xt-p4 p10xt-p5 p10xt-p6 p10xt-a2 p10xt-a3'),
     S('p10-td-why', 'p10-tides', 'giải thích thuỷ triều, nhật thực và nguyệt thực', 'explaining tides and eclipses', 'p10td-c1 p10td-p1 p10td-p2 p10td-p3 p10td-a1'),
-    S('p10-td-act', 'p10-tides', 'tính giờ và mực nước theo con nước', 'working out tide times and depths', 'p10td-c2 p10td-p4 p10td-p5 p10td-p6 p10td-a2 p10td-a3')
+    S('p10-td-act', 'p10-tides', 'tính giờ và mực nước theo con nước', 'working out tide times and depths', 'p10td-c2 p10td-p4 p10td-p5 p10td-p6 p10td-a2 p10td-a3'),
+    S('p10-cl2-why', 'p10-climate', 'giải thích hiệu ứng nhà kính bằng cân bằng năng lượng', 'explaining the greenhouse effect by energy balance', 'p10cl2-c1 p10cl2-p1 p10cl2-p2 p10cl2-p3 p10cl2-a1'),
+    S('p10-cl2-act', 'p10-climate', 'tính công suất pin mặt trời và tua-bin gió', 'finding the power of panels and wind turbines', 'p10cl2-c2 p10cl2-p4 p10cl2-p5 p10cl2-p6 p10cl2-a2 p10cl2-a3')
   ];
 
   var hh10 = [

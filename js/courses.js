@@ -234,7 +234,8 @@
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
         { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular'] },
         { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure'] },
-        { title: { vi: 'Chuyên đề · Trái Đất và bầu trời', en: 'Special topic · Earth and sky' }, ids: ['p10-tides'] }
+        { title: { vi: 'Chuyên đề · Trái Đất và bầu trời', en: 'Special topic · Earth and sky' }, ids: ['p10-tides'] },
+        { title: { vi: 'Chuyên đề · Vật lí và môi trường', en: 'Special topic · Physics and the environment' }, ids: ['p10-climate'] }
       ] },
     { id: 'hoahoc10', grade: 10, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 10', en: 'Grade 10 chemistry' },
