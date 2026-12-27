@@ -1556,7 +1556,9 @@
     S('c10-fr-why', 'c10-fire', 'giải thích cháy, nổ và cách dập lửa', 'explaining fire, explosions and how to stop them', 'c10fr-c1 c10fr-p1 c10fr-p2 c10fr-p3 c10fr-a1'),
     S('c10-fr-act', 'c10-fire', 'tính nhiệt toả ra và diện tích bề mặt', 'finding heat released and surface area', 'c10fr-c2 c10fr-p4 c10fr-p5 c10fr-p6 c10fr-a2 c10fr-a3'),
     S('c10-en-why', 'c10-entropy', 'dùng dấu ΔG để biết phản ứng có tự chạy', 'using the sign of ΔG to tell if a reaction runs', 'c10en-c1 c10en-p1 c10en-p2 c10en-p3 c10en-a1'),
-    S('c10-en-act', 'c10-entropy', 'đếm số cách và tìm nhiệt độ phản ứng tự chạy', 'counting arrangements and finding the turning temperature', 'c10en-c2 c10en-p4 c10en-p5 c10en-p6 c10en-a2 c10en-a3')
+    S('c10-en-act', 'c10-entropy', 'đếm số cách và tìm nhiệt độ phản ứng tự chạy', 'counting arrangements and finding the turning temperature', 'c10en-c2 c10en-p4 c10en-p5 c10en-p6 c10en-a2 c10en-a3'),
+    S('c10-sh-why', 'c10-shapes', 'đoán các nhóm electron xoè ra hình gì', 'predicting how electron groups spread out', 'c10sh-c1 c10sh-p1 c10sh-p2 c10sh-p3 c10sh-a1'),
+    S('c10-sh-act', 'c10-shapes', 'gọi tên hình khi có cặp electron riêng', 'naming the shape when lone pairs are present', 'c10sh-c2 c10sh-p4 c10sh-p5 c10sh-p6 c10sh-a2 c10sh-a3')
   ];
 
   var sinh10 = [
@@ -1589,7 +1591,9 @@
     S('b10-lv-why', 'b10-levels', 'các cấp độ sống và đặc tính nổi trội', 'levels of life and emergent properties', 'b10lv-c1 b10lv-p1 b10lv-p2 b10lv-p3 b10lv-a1'),
     S('b10-lv-act', 'b10-levels', 'cơ thể là hệ mở, tự điều chỉnh', 'bodies as open, self-regulating systems', 'b10lv-c2 b10lv-p4 b10lv-p5 b10lv-p6 b10lv-a2 b10lv-a3'),
     S('b10-cu-why', 'b10-cleanup', 'chọn cách xử lí cho từng loại chất thải', 'choosing a treatment for each kind of waste', 'b10cu-c1 b10cu-p1 b10cu-p2 b10cu-p3 b10cu-a1'),
-    S('b10-cu-act', 'b10-cleanup', 'tính chất bẩn còn lại sau nhiều lần giảm nửa', 'finding what remains after repeated halving', 'b10cu-c2 b10cu-p4 b10cu-p5 b10cu-p6 b10cu-a2 b10cu-a3')
+    S('b10-cu-act', 'b10-cleanup', 'tính chất bẩn còn lại sau nhiều lần giảm nửa', 'finding what remains after repeated halving', 'b10cu-c2 b10cu-p4 b10cu-p5 b10cu-p6 b10cu-a2 b10cu-a3'),
+    S('b10-et-why', 'b10-enzyme-tech', 'chọn đúng enzyme cho từng chất', 'matching an enzyme to each material', 'b10et-c1 b10et-p1 b10et-p2 b10et-p3 b10et-a1'),
+    S('b10-et-act', 'b10-enzyme-tech', 'biết khi nào enzyme còn dùng lại được', 'telling when an enzyme can be reused', 'b10et-c2 b10et-p4 b10et-p5 b10et-p6 b10et-a2 b10et-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
@@ -1662,7 +1666,11 @@
     S('c11-cb-why', 'c11-carbonyl', 'phân biệt aldehyde với ketone, giải thích vì sao formol không được có trong thực phẩm', 'telling aldehydes from ketones and explaining why formalin is banned in food', 'c11cb-c1 c11cb-p1 c11cb-p2 c11cb-p3 c11cb-a1'),
     S('c11-cb-act', 'c11-carbonyl', 'tính lượng bạc sinh ra khi tráng gương', 'working out the silver made in a mirror reaction', 'c11cb-c2 c11cb-p4 c11cb-p5 c11cb-p6 c11cb-a2 c11cb-a3'),
     S('c11-ca-why', 'c11-carboxylic', 'đoán phản ứng của carboxylic acid, giải thích vì sao acid yếu vẫn trung hoà hết kiềm', 'predicting carboxylic acid reactions and explaining why a weak acid still neutralises fully', 'c11ca-c1 c11ca-p1 c11ca-p2 c11ca-p3 c11ca-a1'),
-    S('c11-ca-act', 'c11-carboxylic', 'tính lượng ester theo hiệu suất và chuẩn độ giấm', 'working out ester yield and titrating vinegar', 'c11ca-c2 c11ca-p4 c11ca-p5 c11ca-p6 c11ca-a2 c11ca-a3')
+    S('c11-ca-act', 'c11-carboxylic', 'tính lượng ester theo hiệu suất và chuẩn độ giấm', 'working out ester yield and titrating vinegar', 'c11ca-c2 c11ca-p4 c11ca-p5 c11ca-p6 c11ca-a2 c11ca-a3'),
+    S('c11-eo-why', 'c11-essential-oil', 'chọn cách lấy tinh dầu từ từng phần của cây', 'choosing how to get oil from each part of a plant', 'c11eo-c1 c11eo-p1 c11eo-p2 c11eo-p3 c11eo-a1'),
+    S('c11-eo-act', 'c11-essential-oil', 'đoán lớp dầu nằm trên, nằm dưới hay tan ra', 'predicting whether oil floats, sinks or mixes', 'c11eo-c2 c11eo-p4 c11eo-p5 c11eo-p6 c11eo-a2 c11eo-a3'),
+    S('c11-sa-why', 'c11-salts', 'đoán muối làm nước chua, kiềm hay trung tính', 'predicting whether a salt makes water acidic, alkaline or neutral', 'c11sa-c1 c11sa-p1 c11sa-p2 c11sa-p3 c11sa-a1'),
+    S('c11-sa-act', 'c11-salts', 'nhận ra chất nào cho, chất nào nhận H⁺', 'telling which substance gives H⁺ and which takes it', 'c11sa-c2 c11sa-p4 c11sa-p5 c11sa-p6 c11sa-a2 c11sa-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1746,7 +1754,9 @@
     S('p12-im-why', 'p12-imaging', 'giải thích siêu âm, X-quang, CT và cộng hưởng từ', 'explaining ultrasound, X-ray, CT and MRI', 'p12im-c1 p12im-p1 p12im-p2 p12im-p3 p12im-a1'),
     S('p12-im-act', 'p12-imaging', 'tính độ sâu từ tiếng vang và so liều chiếu', 'finding depth from echoes and comparing doses', 'p12im-c2 p12im-p4 p12im-p5 p12im-p6 p12im-a2 p12im-a3'),
     S('p12-qu-why', 'p12-quantum', 'giải thích hiệu ứng quang điện bằng photon', 'explaining the photoelectric effect with photons', 'p12qu-c1 p12qu-p1 p12qu-p2 p12qu-p3 p12qu-a1'),
-    S('p12-qu-act', 'p12-quantum', 'tính năng lượng photon và động năng electron', 'finding photon energy and electron kinetic energy', 'p12qu-c2 p12qu-p4 p12qu-p5 p12qu-p6 p12qu-a2 p12qu-a3')
+    S('p12-qu-act', 'p12-quantum', 'tính năng lượng photon và động năng electron', 'finding photon energy and electron kinetic energy', 'p12qu-c2 p12qu-p4 p12qu-p5 p12qu-p6 p12qu-a2 p12qu-a3'),
+    S('p12-rc-why', 'p12-rectifier', 'đoán đèn sáng, chớp hay tắt khi có diode', 'predicting if a lamp glows, flickers or stays off with diodes', 'p12rc-c1 p12rc-p1 p12rc-p2 p12rc-p3 p12rc-a1'),
+    S('p12-rc-act', 'p12-rectifier', 'nhận ra dạng điện sau diode và tụ', 'telling what shape of current leaves diodes and a capacitor', 'p12rc-c2 p12rc-p4 p12rc-p5 p12rc-p6 p12rc-a2 p12rc-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [

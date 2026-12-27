@@ -2258,6 +2258,26 @@ KL.defineManifest({
     { id: 'b12-human-ecology', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Nửa đêm phố vẫn hầm hập', en: 'A stuffy town at midnight' },
       ref: { vi: 'Chuyên đề Sinh học 12 · Sinh thái nhân văn', en: 'Biology 12 special topic · Human ecology' },
-      prerequisites: ['b12-ecosystem', 'b12-conservation'], related: ['p10-climate'] }
+      prerequisites: ['b12-ecosystem', 'b12-conservation'], related: ['p10-climate'] },
+    { id: 'b10-enzyme-tech', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Quần jean mới mà như đã cũ', en: 'New jeans that look old' },
+      ref: { vi: 'Chuyên đề Sinh học 10 · Công nghệ enzyme', en: 'Biology 10 special topic · Enzyme technology' },
+      prerequisites: ['b10-enzyme', 'b10-microbes'], related: ['b10-ferment', 'c12-soap'] },
+    { id: 'c10-shapes', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Bốn quả bóng buộc chung một nút', en: 'Four balloons on one knot' },
+      ref: { vi: 'Chuyên đề Hoá học 10 · Hình dạng phân tử', en: 'Chemistry 10 special topic · Molecular shapes' },
+      prerequisites: ['c10-bonding', 'c10-intermolecular'], related: ['c10-orbitals'] },
+    { id: 'c11-essential-oil', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Vỏ cam làm nổ bong bóng', en: 'Orange peel bursts a balloon' },
+      ref: { vi: 'Chuyên đề Hoá học 11 · Tách tinh dầu từ thảo mộc', en: 'Chemistry 11 special topic · Essential oils from plants' },
+      prerequisites: ['c11-separation', 'c11-unsaturated'], related: ['c11-alcohol', 'c11-carbonyl'] },
+    { id: 'c11-salts', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Con kênh trong vắt không có cá', en: 'The clear canal with no fish' },
+      ref: { vi: 'Hoá học 11 · Cân bằng trong dung dịch nước', en: 'Chemistry 11 · Equilibrium in water' },
+      prerequisites: ['c11-equilibrium', 'c11-ph'], related: ['c11-nitrogen'] },
+    { id: 'p12-rectifier', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Vệt sáng đứt từng khúc', en: 'The broken streak of light' },
+      ref: { vi: 'Chuyên đề Vật lí 12 · Dòng điện xoay chiều', en: 'Physics 12 special topic · Alternating current' },
+      prerequisites: ['p12-ac', 'p12-transformer'], related: ['p12-quantum'] }
   ]
 });
