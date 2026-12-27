@@ -1618,6 +1618,10 @@ KL.defineManifest({
     { id: 'p10-power', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Công suất và hiệu suất', en: 'Power and efficiency' },
       ref: { vi: 'Vật lí 10 · Chương IV Bài 24, 27', en: 'Physics 10 · Chapter IV Lessons 24, 27' },
-      prerequisites: ['p10-work', 'p10-drag'], related: ['p9-work-power'] }
+      prerequisites: ['p10-work', 'p10-drag'], related: ['p9-work-power'] },
+    { id: 'p10-energy', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Động năng, thế năng, cơ năng', en: 'Kinetic, potential and mechanical energy' },
+      ref: { vi: 'Vật lí 10 · Chương IV Bài 25–26', en: 'Physics 10 · Chapter IV Lessons 25–26' },
+      prerequisites: ['p10-work', 'p10-free-fall'], related: ['p9-mechanical-energy'] }
   ]
 });
