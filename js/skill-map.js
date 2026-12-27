@@ -1710,7 +1710,9 @@
     S('p12-be-why', 'p12-binding', 'cân bằng phản ứng hạt nhân', 'balancing nuclear reactions', 'p12be-c1 p12be-p1 p12be-p2 p12be-p3 p12be-a1'),
     S('p12-be-act', 'p12-binding', 'giải thích phân hạch và nhiệt hạch', 'explaining fission and fusion', 'p12be-c2 p12be-p4 p12be-p5 p12be-p6 p12be-a2 p12be-a3'),
     S('p12-ra-why', 'p12-radioactivity', 'tính lượng còn lại sau nhiều chu kì bán rã', 'finding what is left after several half-lives', 'p12ra-c1 p12ra-p1 p12ra-p2 p12ra-p3 p12ra-a1'),
-    S('p12-ra-act', 'p12-radioactivity', 'phân biệt ba loại tia phóng xạ', 'telling the three radioactive rays apart', 'p12ra-c2 p12ra-p4 p12ra-p5 p12ra-p6 p12ra-a2 p12ra-a3')
+    S('p12-ra-act', 'p12-radioactivity', 'phân biệt ba loại tia phóng xạ', 'telling the three radioactive rays apart', 'p12ra-c2 p12ra-p4 p12ra-p5 p12ra-p6 p12ra-a2 p12ra-a3'),
+    S('p12-np-why', 'p12-nuclear-power', 'giải thích nhà máy điện hạt nhân', 'explaining a nuclear power station', 'p12np-c1 p12np-p1 p12np-p2 p12np-p3 p12np-a1'),
+    S('p12-np-act', 'p12-nuclear-power', 'cân nhắc được và mất của điện hạt nhân', 'weighing the gains and costs of nuclear power', 'p12np-c2 p12np-p4 p12np-p5 p12np-p6 p12np-a2 p12np-a3')
   ];
   KL.skillMap = { vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

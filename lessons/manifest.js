@@ -1986,6 +1986,10 @@ KL.defineManifest({
     { id: 'p12-radioactivity', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Quả chuối nào cũng có chút phóng xạ', en: 'Every banana is slightly radioactive' },
       ref: { vi: 'Vật lí 12 · Chương IV Bài 23', en: 'Physics 12 · Chapter IV Lesson 23' },
-      prerequisites: ['p12-nucleus'], related: ['c10-isotopes'] }
+      prerequisites: ['p12-nucleus'], related: ['c10-isotopes'] },
+    { id: 'p12-nuclear-power', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cột trắng trên nhà máy hạt nhân là gì?', en: 'What is the white column over a nuclear plant?' },
+      ref: { vi: 'Vật lí 12 · Chương IV Bài 24', en: 'Physics 12 · Chapter IV Lesson 24' },
+      prerequisites: ['p12-binding', 'p12-radioactivity'], related: ['p9-energy-sources'] }
   ]
 });
