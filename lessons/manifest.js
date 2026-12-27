@@ -1990,6 +1990,10 @@ KL.defineManifest({
     { id: 'p12-nuclear-power', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Cột trắng trên nhà máy hạt nhân là gì?', en: 'What is the white column over a nuclear plant?' },
       ref: { vi: 'Vật lí 12 · Chương IV Bài 24', en: 'Physics 12 · Chapter IV Lesson 24' },
-      prerequisites: ['p12-binding', 'p12-radioactivity'], related: ['p9-energy-sources'] }
+      prerequisites: ['p12-binding', 'p12-radioactivity'], related: ['p9-energy-sources'] },
+    { id: 'c12-ester', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Dầu ăn chảy, mỡ heo đông', en: 'Runny oil, hard lard' },
+      ref: { vi: 'Hoá học 12 · Chương 1 Bài 1', en: 'Chemistry 12 · Chapter 1 Lesson 1' },
+      prerequisites: [], related: ['c11-carboxylic', 'c9-lipid-sugars'] }
   ]
 });
