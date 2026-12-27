@@ -227,8 +227,9 @@
     { id: 'vatly10', grade: 10, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 10', en: 'Grade 10 physics' },
       chapters: [
-        { title: { vi: 'Chương II · Động học', en: 'Chapter II · Kinematics' }, ids: ['p10-displacement-velocity', 'p10-acceleration', 'p10-free-fall', 'p10-projectile'] },
-        { title: { vi: 'Chương III · Động lực học', en: 'Chapter III · Dynamics' }, ids: ['p10-force-sum', 'p10-newton-laws', 'p10-action-reaction', 'p10-weight-tension', 'p10-friction', 'p10-drag', 'p10-moment'] },
+        { title: { vi: 'Chương I · Mở đầu', en: 'Chapter I · Introduction' }, ids: ['p10-uncertainty'] },
+        { title: { vi: 'Chương II · Động học', en: 'Chapter II · Kinematics' }, ids: ['p10-displacement-velocity', 'p10-position-graph', 'p10-acceleration', 'p10-free-fall', 'p10-projectile'] },
+        { title: { vi: 'Chương III · Động lực học', en: 'Chapter III · Dynamics' }, ids: ['p10-force-sum', 'p10-newton-laws', 'p10-action-reaction', 'p10-weight-tension', 'p10-friction', 'p10-drag', 'p10-dynamics', 'p10-moment'] },
         { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-power', 'p10-energy'] },
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
         { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular'] },
@@ -238,7 +239,7 @@
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 10', en: 'Grade 10 chemistry' },
       chapters: [
         { title: { vi: 'Chương 1 · Cấu tạo nguyên tử', en: 'Chapter 1 · Inside the atom' }, ids: ['c10-isotopes', 'c10-orbitals'] },
-        { title: { vi: 'Chương 2 · Bảng tuần hoàn', en: 'Chapter 2 · The periodic table' }, ids: ['c10-trends'] },
+        { title: { vi: 'Chương 2 · Bảng tuần hoàn', en: 'Chapter 2 · The periodic table' }, ids: ['c10-periodic-table', 'c10-trends'] },
         { title: { vi: 'Chương 3 · Liên kết hoá học', en: 'Chapter 3 · Chemical bonds' }, ids: ['c10-bonding', 'c10-intermolecular'] },
         { title: { vi: 'Chương 4 · Phản ứng oxi hoá – khử', en: 'Chapter 4 · Redox reactions' }, ids: ['c10-redox'] },
         { title: { vi: 'Chương 5 · Năng lượng hoá học', en: 'Chapter 5 · Chemical energy' }, ids: ['c10-enthalpy'] },
@@ -248,6 +249,7 @@
     { id: 'sinhhoc10', grade: 10, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 10', en: 'Grade 10 biology' },
       chapters: [
+        { title: { vi: 'Phần mở đầu', en: 'Introduction' }, ids: ['b10-levels'] },
         { title: { vi: 'Chương 1 · Thành phần hoá học của tế bào', en: 'Chapter 1 · What cells are made of' }, ids: ['b10-biomolecules'] },
         { title: { vi: 'Chương 2 · Cấu trúc của tế bào', en: 'Chapter 2 · The structure of cells' }, ids: ['b10-cell'] },
         { title: { vi: 'Chương 3 · Trao đổi chất qua màng', en: 'Chapter 3 · Transport across membranes' }, ids: ['b10-membrane', 'b10-signals'] },

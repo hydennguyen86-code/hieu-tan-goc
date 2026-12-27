@@ -2174,6 +2174,26 @@ KL.defineManifest({
     { id: 'b12-conservation', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Khu rừng sống lại từ bùn', en: 'The forest that came back from mud' },
       ref: { vi: 'Sinh học 12 · Bài 33', en: 'Biology 12 · Lesson 33' },
-      prerequisites: ['b12-succession', 'b12-popecology'], related: ['b8-ecosystem'] }
+      prerequisites: ['b12-succession', 'b12-popecology'], related: ['b8-ecosystem'] },
+    { id: 'p10-uncertainty', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Hai phần nghìn giây', en: 'Two thousandths of a second' },
+      ref: { vi: 'Vật lí 10 · Chương I Bài 3', en: 'Physics 10 · Chapter I Lesson 3' },
+      prerequisites: [], related: ['p7-methods', 'p10-displacement-velocity'] },
+    { id: 'c10-periodic-table', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Mấy ô trống của Mendeleev', en: 'Mendeleev’s empty boxes' },
+      ref: { vi: 'Hoá học 10 · Chương 2 Bài 5', en: 'Chemistry 10 · Chapter 2 Lesson 5' },
+      prerequisites: ['c10-orbitals'], related: ['c7-periodic-table', 'c10-trends'] },
+    { id: 'b10-levels', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Bè kiến qua mùa lũ', en: 'Ants that ride the flood' },
+      ref: { vi: 'Sinh học 10 · Mở đầu Bài 3', en: 'Biology 10 · Introduction Lesson 3' },
+      prerequisites: [], related: ['b6-organisms', 'b10-cell'] },
+    { id: 'p10-dynamics', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Móc nối nào căng nhất?', en: 'Which coupling is tightest?' },
+      ref: { vi: 'Vật lí 10 · Chương III Bài 20', en: 'Physics 10 · Chapter III Lesson 20' },
+      prerequisites: ['p10-newton-laws', 'p10-friction', 'p10-weight-tension'], related: ['p10-force-sum'] },
+    { id: 'p10-position-graph', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Nét vẽ kể chuyện buổi sáng', en: 'A line that tells a morning' },
+      ref: { vi: 'Vật lí 10 · Chương II Bài 7', en: 'Physics 10 · Chapter II Lesson 7' },
+      prerequisites: ['p10-displacement-velocity'], related: ['p10-acceleration'] }
   ]
 });
