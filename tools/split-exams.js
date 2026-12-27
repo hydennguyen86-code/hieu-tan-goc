@@ -2,7 +2,7 @@
 'use strict';
 // [AD · B6] Generates lightweight metadata indexes:
 //   js/mock-exams-index.js  (all 70 exams in KL.mockExams.FILES)
-//   js/drills-index.js      (all 70 drills/*.js files and their course dependencies)
+//   js/drills-index.js      (all 72 drills/*.js files and their course dependencies)
 // So boot loads ~18 KB of metadata instead of 41 scripts (~2.0 MB).
 const fs = require('node:fs');
 const path = require('node:path');
@@ -37,7 +37,7 @@ const COURSE_DRILL_FILES = {
   sinhhoc6: ['sinh6-on-tap'],
   vatly6: ['vatly6-on-tap'],
   hoahoc6: ['hoa6-on-tap'],
-  toan6: ['toan6-hoc-ki-1', 'toan6-hoc-ki-2'],
+  toan6: ['toan6-hoc-ki-1', 'toan6-hoc-ki-2', 'toan6-ung-dung-1', 'toan6-ung-dung-2'],
   toan9: ['toan9-hoc-ki-1', 'toan9-hoc-ki-2']
 };
 
@@ -77,7 +77,7 @@ function buildDrillMeta() {
   const allFiles = [
     'toan7-skills', 'sinhhoc7-skills', 'toan-ky-nang-them', 'vatly7-on-tap', 'hoahoc7-on-tap',
     'toan7-on-tap', 'toan3-bang-so-lieu', 'tnxh3-hinh-1', 'tnxh3-hinh-2', 'tnxh3-hinh-3',
-    'tnxh3-hinh-4', 'tnxh3-on-tap', 'toan8-dai-so-1', 'toan8-hinh-1', 'toan8-dai-so', 'toan8-hinh-xac-suat', 'toan8-bai-moi', 'sinh7-doi-song', 'hoa8-on-tap', 'vatly8-on-tap', 'sinh8-co-the', 'sinh8-moi-truong', 'toan3-bo-sung', 'toan7-bo-sung', 'sinh7-bo-sung', 'tnxh3-bo-sung-1', 'tnxh3-bo-sung-2', 'tnxh3-bo-sung-3', 'toan3-ung-dung-1', 'toan3-ung-dung-2', 'toan3-ung-dung-3', 'toan7-ung-dung-1', 'toan7-ung-dung-2', 'toan7-ung-dung-3', 'vatly7-ung-dung-1', 'vatly7-ung-dung-2', 'hoahoc7-ung-dung-1', 'sinhhoc7-ung-dung-1', 'sinhhoc7-ung-dung-2', 'sinhhoc7-ung-dung-3', 'tnxh3-ung-dung-1', 'tnxh3-ung-dung-2', 'tnxh3-ung-dung-3', 'tnxh3-ung-dung-4', 'tnxh3-ung-dung-5', 'toan4-ung-dung-1', 'khoahoc4-ung-dung-1', 'toan5-ung-dung-1', 'khoahoc5-ung-dung-1', 'toan1-on-tap', 'toan2-on-tap', 'tnxh1-on-tap', 'tnxh2-on-tap', 'toan4-on-tap', 'toan5-on-tap', 'khoahoc4-on-tap', 'khoahoc5-on-tap', 'sinh9-on-tap', 'vatly9-on-tap', 'hoa9-on-tap', 'sinh6-on-tap', 'vatly6-on-tap', 'hoa6-on-tap', 'toan6-hoc-ki-1', 'toan6-hoc-ki-2', 'toan9-hoc-ki-1', 'toan9-hoc-ki-2'
+    'tnxh3-hinh-4', 'tnxh3-on-tap', 'toan8-dai-so-1', 'toan8-hinh-1', 'toan8-dai-so', 'toan8-hinh-xac-suat', 'toan8-bai-moi', 'sinh7-doi-song', 'hoa8-on-tap', 'vatly8-on-tap', 'sinh8-co-the', 'sinh8-moi-truong', 'toan3-bo-sung', 'toan7-bo-sung', 'sinh7-bo-sung', 'tnxh3-bo-sung-1', 'tnxh3-bo-sung-2', 'tnxh3-bo-sung-3', 'toan3-ung-dung-1', 'toan3-ung-dung-2', 'toan3-ung-dung-3', 'toan7-ung-dung-1', 'toan7-ung-dung-2', 'toan7-ung-dung-3', 'vatly7-ung-dung-1', 'vatly7-ung-dung-2', 'hoahoc7-ung-dung-1', 'sinhhoc7-ung-dung-1', 'sinhhoc7-ung-dung-2', 'sinhhoc7-ung-dung-3', 'tnxh3-ung-dung-1', 'tnxh3-ung-dung-2', 'tnxh3-ung-dung-3', 'tnxh3-ung-dung-4', 'tnxh3-ung-dung-5', 'toan4-ung-dung-1', 'khoahoc4-ung-dung-1', 'toan5-ung-dung-1', 'khoahoc5-ung-dung-1', 'toan6-ung-dung-1', 'toan6-ung-dung-2', 'toan1-on-tap', 'toan2-on-tap', 'tnxh1-on-tap', 'tnxh2-on-tap', 'toan4-on-tap', 'toan5-on-tap', 'khoahoc4-on-tap', 'khoahoc5-on-tap', 'sinh9-on-tap', 'vatly9-on-tap', 'hoa9-on-tap', 'sinh6-on-tap', 'vatly6-on-tap', 'hoa6-on-tap', 'toan6-hoc-ki-1', 'toan6-hoc-ki-2', 'toan9-hoc-ki-1', 'toan9-hoc-ki-2'
   ];
   for (const f of allFiles) run('drills/' + f + '.js');
   run('js/drills.js');
