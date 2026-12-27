@@ -1754,6 +1754,10 @@ KL.defineManifest({
     { id: 'p11-coulomb', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Lực giữa hai điện tích', en: 'The force between two charges' },
       ref: { vi: 'Vật lí 11 · Chương III Bài 16', en: 'Physics 11 · Chapter III Lesson 16' },
-      prerequisites: ['p11-oscillation'], related: ['p8-charges'] }
+      prerequisites: ['p11-oscillation'], related: ['p8-charges'] },
+    { id: 'p11-efield', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Điện trường: vùng quanh điện tích', en: 'Electric fields: the space around a charge' },
+      ref: { vi: 'Vật lí 11 · Chương III Bài 17, 18', en: 'Physics 11 · Chapter III Lessons 17, 18' },
+      prerequisites: ['p11-coulomb'], related: ['p10-projectile'] }
   ]
 });

@@ -1585,7 +1585,9 @@
     S('p11-st-why', 'p11-standing', 'hiểu sóng dừng là sóng tới gặp sóng phản xạ, có nút và bụng', 'understanding standing waves as a wave meeting its reflection, with nodes and antinodes', 'p11st-c1 p11st-p1 p11st-p2 p11st-p3 p11st-a1'),
     S('p11-st-act', 'p11-standing', 'tìm bước sóng và tốc độ từ sóng dừng', 'finding wavelength and speed from standing waves', 'p11st-c2 p11st-p4 p11st-p5 p11st-p6 p11st-a2 p11st-a3'),
     S('p11-co-why', 'p11-coulomb', 'hiểu lực điện phụ thuộc điện tích, khoảng cách và môi trường', 'understanding how electric force depends on charge, distance and medium', 'p11co-c1 p11co-p1 p11co-p2 p11co-p3 p11co-a1'),
-    S('p11-co-act', 'p11-coulomb', 'dùng định luật Coulomb', 'using Coulomb’s law', 'p11co-c2 p11co-p4 p11co-p5 p11co-p6 p11co-a2 p11co-a3')
+    S('p11-co-act', 'p11-coulomb', 'dùng định luật Coulomb', 'using Coulomb’s law', 'p11co-c2 p11co-p4 p11co-p5 p11co-p6 p11co-a2 p11co-a3'),
+    S('p11-ef-why', 'p11-efield', 'hiểu điện trường là vùng gây lực lên điện tích và đọc đường sức', 'understanding the field as a region that pushes charges, and reading field lines', 'p11ef-c1 p11ef-p1 p11ef-p2 p11ef-p3 p11ef-a1'),
+    S('p11-ef-act', 'p11-efield', 'tính E của điện tích điểm và điện trường đều', 'finding E for a point charge and a uniform field', 'p11ef-c2 p11ef-p4 p11ef-p5 p11ef-p6 p11ef-a2 p11ef-a3')
   ];
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
