@@ -1702,6 +1702,10 @@ KL.defineManifest({
     { id: 'b10-cell-cycle', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Chu kì tế bào và ung thư', en: 'The cell cycle and cancer' },
       ref: { vi: 'Sinh học 10 · Chương 5 Bài 16', en: 'Biology 10 · Chapter 5 Lesson 16' },
-      prerequisites: ['b10-cell', 'b10-enzyme'], related: ['b9-chromosomes-division'] }
+      prerequisites: ['b10-cell', 'b10-enzyme'], related: ['b9-chromosomes-division'] },
+    { id: 'b10-meiosis', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Giảm phân: xáo bài và chia đôi', en: 'Meiosis: shuffle and halve' },
+      ref: { vi: 'Sinh học 10 · Chương 5 Bài 17', en: 'Biology 10 · Chapter 5 Lesson 17' },
+      prerequisites: ['b10-cell-cycle'], related: ['b9-chromosomes-division'] }
   ]
 });
