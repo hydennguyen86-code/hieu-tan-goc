@@ -1537,7 +1537,9 @@
     S('p10-lp-why', 'p10-loop', 'đoán ghế đẩy mạnh hay yếu trên đường cong', 'predicting how hard a seat pushes on a curve', 'p10lp-c1 p10lp-p1 p10lp-p2 p10lp-p3 p10lp-a1'),
     S('p10-lp-act', 'p10-loop', 'đoán điều gì làm khúc cua nguy hiểm hơn', 'telling what makes a bend riskier', 'p10lp-c2 p10lp-p4 p10lp-p5 p10lp-p6 p10lp-a2 p10lp-a3'),
     S('p10-sb-why', 'p10-stability', 'đoán vật tự về hay đi luôn khi bị đẩy lệch', 'predicting whether a nudged thing returns or keeps going', 'p10sb-c1 p10sb-p1 p10sb-p2 p10sb-p3 p10sb-a1'),
-    S('p10-sb-act', 'p10-stability', 'đoán điều gì làm vật khó đổ hơn', 'telling what makes a thing harder to topple', 'p10sb-c2 p10sb-p4 p10sb-p5 p10sb-p6 p10sb-a2 p10sb-a3')
+    S('p10-sb-act', 'p10-stability', 'đoán điều gì làm vật khó đổ hơn', 'telling what makes a thing harder to topple', 'p10sb-c2 p10sb-p4 p10sb-p5 p10sb-p6 p10sb-a2 p10sb-a3'),
+    S('p10-ec-why', 'p10-vault', 'đoán cơ năng giữ nguyên, tăng hay hao', 'predicting whether mechanical energy stays, grows or shrinks', 'p10ec-c1 p10ec-p1 p10ec-p2 p10ec-p3 p10ec-a1'),
+    S('p10-ec-act', 'p10-vault', 'đoán vật bắn lên cao gấp mấy', 'predicting how many times higher a shot goes', 'p10ec-c2 p10ec-p4 p10ec-p5 p10ec-p6 p10ec-a2 p10ec-a3')
   ];
 
   var hh10 = [
@@ -1572,7 +1574,9 @@
     S('c10-hs-why', 'c10-hess', 'đoán nhiệt đổi thế nào khi lật hoặc nhân phản ứng', 'predicting how heat changes when a reaction is flipped or multiplied', 'c10hs-c1 c10hs-p1 c10hs-p2 c10hs-p3 c10hs-a1'),
     S('c10-hs-act', 'c10-hess', 'cộng hai bước để biết năng lượng cuối cùng ở đâu', 'adding two steps to find where the energy ends', 'c10hs-c2 c10hs-p4 c10hs-p5 c10hs-p6 c10hs-a2 c10hs-a3'),
     S('c10-hx-why', 'c10-hydrohalic', 'đoán hydrogen halide nào sôi muộn hơn', 'predicting which hydrogen halide boils later', 'c10hx-c1 c10hx-p1 c10hx-p2 c10hx-p3 c10hx-a1'),
-    S('c10-hx-act', 'c10-hydrohalic', 'biết HCl ăn gì và bỏ qua gì', 'knowing what HCl attacks and what it leaves alone', 'c10hx-c2 c10hx-p4 c10hx-p5 c10hx-p6 c10hx-a2 c10hx-a3')
+    S('c10-hx-act', 'c10-hydrohalic', 'biết HCl ăn gì và bỏ qua gì', 'knowing what HCl attacks and what it leaves alone', 'c10hx-c2 c10hx-p4 c10hx-p5 c10hx-p6 c10hx-a2 c10hx-a3'),
+    S('c10-ox-why', 'c10-electron-balance', 'đoán nguyên tố cho hay nhận electron', 'predicting which element gives or takes electrons', 'c10ox-c1 c10ox-p1 c10ox-p2 c10ox-p3 c10ox-a1'),
+    S('c10-ox-act', 'c10-electron-balance', 'ghép số hạt cho và nhận cho vừa electron', 'matching givers and takers so that electrons fit', 'c10ox-c2 c10ox-p4 c10ox-p5 c10ox-p6 c10ox-a2 c10ox-a3')
   ];
 
   var sinh10 = [
@@ -1617,7 +1621,9 @@
     S('b10-gm-why', 'b10-gut', 'đoán món ăn được enzyme hay vi khuẩn cắt', 'predicting whether enzymes or bacteria cut a food', 'b10gm-c1 b10gm-p1 b10gm-p2 b10gm-p3 b10gm-a1'),
     S('b10-gm-act', 'b10-gut', 'đoán khu phố vi khuẩn đổi ra sao', 'predicting how the town of gut bacteria changes', 'b10gm-c2 b10gm-p4 b10gm-p5 b10gm-p6 b10gm-a2 b10gm-a3'),
     S('b10-ca-why', 'b10-cancer', 'đoán thói quen làm tăng hay giảm nguy cơ ung thư', 'predicting how habits change the risk of cancer', 'b10ca-c1 b10ca-p1 b10ca-p2 b10ca-p3 b10ca-a1'),
-    S('b10-ca-act', 'b10-cancer', 'đoán tế bào hỏng sẽ dừng hay chia mãi', 'predicting whether a broken cell stops or keeps dividing', 'b10ca-c2 b10ca-p4 b10ca-p5 b10ca-p6 b10ca-a2 b10ca-a3')
+    S('b10-ca-act', 'b10-cancer', 'đoán tế bào hỏng sẽ dừng hay chia mãi', 'predicting whether a broken cell stops or keeps dividing', 'b10ca-c2 b10ca-p4 b10ca-p5 b10ca-p6 b10ca-a2 b10ca-a3'),
+    S('b10-li-why', 'b10-lipids', 'đoán một chất thuộc nhóm lipid nào', 'predicting which group of lipids a substance belongs to', 'b10li-c1 b10li-p1 b10li-p2 b10li-p3 b10li-a1'),
+    S('b10-li-act', 'b10-lipids', 'so năng lượng mỗi gam với đường', 'comparing energy per gram with sugar', 'b10li-c2 b10li-p4 b10li-p5 b10li-p6 b10li-a2 b10li-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */

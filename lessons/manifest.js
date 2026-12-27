@@ -2346,6 +2346,18 @@ KL.defineManifest({
     { id: 'b10-cancer', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Câu đố của con voi', en: 'The elephant puzzle' },
       ref: { vi: 'Sinh học 10 · Ung thư và cách phòng tránh', en: 'Biology 10 · Cancer and how to prevent it' },
-      prerequisites: ['b10-cell-cycle'], related: ['b11-immunity', 'b10-virus'] }
+      prerequisites: ['b10-cell-cycle'], related: ['b11-immunity', 'b10-virus'] },
+    { id: 'c10-electron-balance', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Sợi dây bạc sáng lại', en: 'The silver chain that shone again' },
+      ref: { vi: 'Hoá học 10 · Cân bằng phản ứng oxi hoá – khử', en: 'Chemistry 10 · Balancing redox reactions' },
+      prerequisites: ['c10-redox'], related: ['c12-fuelcell', 'c9-ethanol'] },
+    { id: 'p10-vault', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Vì sao chưa ai nhảy sào qua 7 mét?', en: 'Why has nobody vaulted 7 metres?' },
+      ref: { vi: 'Vật lí 10 · Chuyển hoá và bảo toàn năng lượng', en: 'Physics 10 · Energy transfer and conservation' },
+      prerequisites: ['p10-energy'], related: ['p10-power', 'p10-deform'] },
+    { id: 'b10-lipids', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Trong bướu lạc đà có gì?', en: 'What is in a camel’s hump?' },
+      ref: { vi: 'Sinh học 10 · Các phân tử sinh học: lipid', en: 'Biology 10 · Biological molecules: lipids' },
+      prerequisites: ['b10-biomolecules'], related: ['c12-ester', 'b11-digestion'] }
   ]
 });
