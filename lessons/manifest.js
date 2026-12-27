@@ -1670,6 +1670,10 @@ KL.defineManifest({
     { id: 'c10-enthalpy', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Phản ứng nóng, phản ứng lạnh', en: 'Hot reactions, cold reactions' },
       ref: { vi: 'Hoá học 10 · Chương 5 Bài 17', en: 'Chemistry 10 · Chapter 5 Lesson 17' },
-      prerequisites: ['c10-bonding'], related: ['c10-redox', 'c9-fuels'] }
+      prerequisites: ['c10-bonding'], related: ['c10-redox', 'c9-fuels'] },
+    { id: 'c10-rate', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Phản ứng nhanh gấp mấy lần?', en: 'How many times faster?' },
+      ref: { vi: 'Hoá học 10 · Chương 6 Bài 19', en: 'Chemistry 10 · Chapter 6 Lesson 19' },
+      prerequisites: ['c10-enthalpy'], related: ['c8-reaction-rate'] }
   ]
 });
