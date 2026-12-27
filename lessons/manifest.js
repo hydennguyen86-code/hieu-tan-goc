@@ -1822,6 +1822,10 @@ KL.defineManifest({
     { id: 'c11-alkane', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Alkane: bẻ mạch, xếp lại, thế chỗ', en: 'Alkanes: break, rearrange, swap' },
       ref: { vi: 'Hoá học 11 · Chương 4 Bài 15', en: 'Chemistry 11 · Chapter 4 Lesson 15' },
-      prerequisites: ['c11-isomers'], related: ['c9-organic-alkanes', 'c9-fuels'] }
+      prerequisites: ['c11-isomers'], related: ['c9-organic-alkanes', 'c9-fuels'] },
+    { id: 'c11-unsaturated', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Nối đôi, nối ba: chỗ dễ mở của phân tử', en: 'Double and triple bonds: where molecules open' },
+      ref: { vi: 'Hoá học 11 · Chương 4 Bài 16', en: 'Chemistry 11 · Chapter 4 Lesson 16' },
+      prerequisites: ['c11-alkane'], related: ['c9-alkenes', 'c9-polymers'] }
   ]
 });
