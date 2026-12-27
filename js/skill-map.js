@@ -1529,7 +1529,9 @@
     S('p10-td-why', 'p10-tides', 'giải thích thuỷ triều, nhật thực và nguyệt thực', 'explaining tides and eclipses', 'p10td-c1 p10td-p1 p10td-p2 p10td-p3 p10td-a1'),
     S('p10-td-act', 'p10-tides', 'tính giờ và mực nước theo con nước', 'working out tide times and depths', 'p10td-c2 p10td-p4 p10td-p5 p10td-p6 p10td-a2 p10td-a3'),
     S('p10-cl2-why', 'p10-climate', 'giải thích hiệu ứng nhà kính bằng cân bằng năng lượng', 'explaining the greenhouse effect by energy balance', 'p10cl2-c1 p10cl2-p1 p10cl2-p2 p10cl2-p3 p10cl2-a1'),
-    S('p10-cl2-act', 'p10-climate', 'tính công suất pin mặt trời và tua-bin gió', 'finding the power of panels and wind turbines', 'p10cl2-c2 p10cl2-p4 p10cl2-p5 p10cl2-p6 p10cl2-a2 p10cl2-a3')
+    S('p10-cl2-act', 'p10-climate', 'tính công suất pin mặt trời và tua-bin gió', 'finding the power of panels and wind turbines', 'p10cl2-c2 p10cl2-p4 p10cl2-p5 p10cl2-p6 p10cl2-a2 p10cl2-a3'),
+    S('p10-pl-why', 'p10-planets', 'phân biệt sao, hành tinh và vệ tinh', 'telling stars, planets and satellites apart', 'p10pl-c1 p10pl-p1 p10pl-p2 p10pl-p3 p10pl-a1'),
+    S('p10-pl-act', 'p10-planets', 'đoán lúc nào sao Hoả đi lùi', 'predicting when Mars seems to go backward', 'p10pl-c2 p10pl-p4 p10pl-p5 p10pl-p6 p10pl-a2 p10pl-a3')
   ];
 
   var hh10 = [

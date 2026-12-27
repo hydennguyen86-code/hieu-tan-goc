@@ -2282,6 +2282,10 @@ KL.defineManifest({
     { id: 'b11-minerals', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Hai chậu rau cùng vàng lá', en: 'Two pots, both turning yellow' },
       ref: { vi: 'Sinh học 11 · Dinh dưỡng khoáng ở thực vật', en: 'Biology 11 · Mineral nutrition in plants' },
-      prerequisites: ['b11-plant-water', 'b11-photosynthesis'], related: ['c11-nitrogen'] }
+      prerequisites: ['b11-plant-water', 'b11-photosynthesis'], related: ['c11-nitrogen'] },
+    { id: 'p10-planets', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Sao Hoả đi lùi', en: 'Mars goes backward' },
+      ref: { vi: 'Chuyên đề Vật lí 10 · Trái Đất và bầu trời', en: 'Physics 10 special topic · Earth and sky' },
+      prerequisites: ['p10-tides', 'p10-circular'], related: ['p10-displacement-velocity'] }
   ]
 });
