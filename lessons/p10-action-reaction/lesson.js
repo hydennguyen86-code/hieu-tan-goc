@@ -162,7 +162,7 @@
           mc('p10ar-p1', 'find-error',
             q('Tú nói: “Kéo co, đội thắng kéo đội kia mạnh hơn đội kia kéo lại.” Coi dây rất nhẹ. Tú sai ở đâu?', 'Tu says: “In tug of war the winners pull the losers harder than the losers pull back.” Take the rope as very light. Where is the mistake?'),
             [
-              [q('Đội thua mới là đội kéo mạnh hơn', 'It is the losers who pull harder'), q('Hai lực qua sợi dây có thể khác nhau không?', 'Can the two forces through the rope differ?')],
+              [q('Đội thua mới là đội kéo mạnh hơn, họ chỉ đứng không vững thôi', 'It is the losers who pull harder; they just lose their footing'), q('Hai lực qua sợi dây có thể khác nhau không?', 'Can the two forces through the rope differ?')],
               [q('Lúc thắng thua thì dây không còn lực', 'The rope is slack once a side wins'), q('Nếu dây chùng thì đội thua bị kéo đi bằng gì?', 'If it were slack, what drags the losers along?')],
               [q('Đội thắng chỉ thắng nhờ kéo trước', 'The winners won by pulling first'), q('Kéo trước hay sau thì hai lực vẫn xuất hiện cùng lúc.', 'Whoever starts, the two forces appear together.')],
               [q('Hai đội kéo nhau như nhau, đội thắng đạp đất mạnh hơn', 'They pull equally; the winners push the ground harder'), q('Thắng thua do hợp lực trên từng đội: lực dây và lực của đất.', 'What decides it is the resultant on each team: rope and ground.'), true]
@@ -182,7 +182,7 @@
           mc('p10ar-p3', 'explain',
             q('Con bước từ thuyền nhỏ lên bờ thì thuyền trôi ngược ra xa. Vì sao?', 'You step from a small boat onto the bank and the boat drifts away. Why?'),
             [
-              [q('Thuyền nhẹ đi nên nước đẩy nó ra', 'The boat gets lighter and the water pushes it off'), q('Nhẹ đi thì thuyền nổi cao hơn. Cái gì đẩy nó sang ngang?', 'A lighter boat floats higher. What pushes it sideways?')],
+              [q('Thuyền nhẹ đi nên nổi cao hơn, nước đẩy nó ra xa', 'The boat gets lighter, floats higher and the water pushes it off'), q('Nhẹ đi thì thuyền nổi cao hơn. Cái gì đẩy nó sang ngang?', 'A lighter boat floats higher. What pushes it sideways?')],
               [q('Chân con đẩy thuyền ra để được đẩy vào bờ', 'Your foot pushes it out as it pushes you in'), q('Muốn thuyền đẩy con tới, con phải đẩy thuyền lui.', 'For the boat to push you on, you must push it back.'), true],
               [q('Bờ đẩy thuyền ra lúc con chạm vào bờ', 'The bank pushes the boat when you land on it'), q('Bờ có chạm vào thuyền không?', 'Does the bank touch the boat?')],
               [q('Thuyền chạy theo quán tính có sẵn', 'The boat moves by inertia it already had'), q('Trước khi con bước, thuyền đang đứng yên mà.', 'Before you stepped, the boat was at rest.')]
