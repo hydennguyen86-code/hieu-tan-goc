@@ -8,24 +8,24 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
 |---|---|---|---|---|---|---|
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-parts` đếm hạt và giải thích nguyên tử trung hòa | 11 | 4 | HK1×2 | 14 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-mass` khối lượng và mô hình nguyên tử | 3 | 4 | — | 6 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-id` xác định nguyên tố từ số proton và kí hiệu | 11 | 4 | HK1×1 | 14 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-table` đọc thông tin nguyên tố trong bảng tuần hoàn | 4 | 4 | — | 7 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-element` đọc % N, P₂O₅, K₂O quy đổi trên nhãn phân bón và vai trò với cây | 6 | 4 | — | 9 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-mass` tính số kg chất từ phần trăm trên nhãn | 4 | 4 | — | 7 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-periodic-table | `c7-table-layout` đọc ô, nhóm và chu kì | 13 | 4 | — | 16 |
-| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance` phân loại chất và đọc công thức phân tử | 5 | 4 | — | 8 |
-| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-bond-model` phân biệt cho nhận và dùng chung electron | 6 | 4 | HK1×3 | 9 |
-| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance-properties` liên hệ liên kết với tính dẫn điện | 4 | 4 | — | 7 |
-| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-ion` giải thích sự tạo ion và liên kết ion | 6 | 4 | — | 9 |
-| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-share` đọc mô hình liên kết cộng hóa trị | 5 | 4 | — | 8 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-valence-read` xác định hóa trị từ công thức | 4 | 4 | HK1×1 | 7 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-formula-build` lập và kiểm tra công thức theo hóa trị | 7 | 4 | — | 10 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-mass-percent` đọc thành phần và tính phần trăm khối lượng | 5 | 4 | HK1×1 | 8 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence-read | `c7-valence-from-formula` tìm hoá trị từ công thức | 13 | 4 | — | 16 |
-| Chương II · Phân tử. Liên kết hoá học | c7-formula-write | `c7-formula-write-ratio` chọn tỉ lệ chỉ số và lập công thức | 12 | 4 | — | 15 |
-| Chương II · Phân tử. Liên kết hoá học | c7-formula-check | `c7-formula-check-error` kiểm tra và sửa lỗi công thức | 11 | 4 | — | 14 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-parts` đếm hạt và giải thích nguyên tử trung hòa | 11 | 6 | HK1×2 | 16 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-mass` khối lượng và mô hình nguyên tử | 3 | 6 | — | 8 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-id` xác định nguyên tố từ số proton và kí hiệu | 11 | 6 | HK1×1 | 16 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-table` đọc thông tin nguyên tố trong bảng tuần hoàn | 4 | 6 | — | 9 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-element` đọc % N, P₂O₅, K₂O quy đổi trên nhãn phân bón và vai trò với cây | 6 | 6 | — | 11 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-mass` tính số kg chất từ phần trăm trên nhãn | 4 | 6 | — | 9 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-periodic-table | `c7-table-layout` đọc ô, nhóm và chu kì | 13 | 6 | — | 18 |
+| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance` phân loại chất và đọc công thức phân tử | 5 | 6 | — | 10 |
+| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-bond-model` phân biệt cho nhận và dùng chung electron | 6 | 6 | HK1×3 | 11 |
+| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance-properties` liên hệ liên kết với tính dẫn điện | 4 | 6 | — | 9 |
+| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-ion` giải thích sự tạo ion và liên kết ion | 6 | 6 | — | 11 |
+| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-share` đọc mô hình liên kết cộng hóa trị | 5 | 6 | — | 10 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-valence-read` xác định hóa trị từ công thức | 4 | 6 | HK1×1 | 9 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-formula-build` lập và kiểm tra công thức theo hóa trị | 7 | 6 | — | 12 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-mass-percent` đọc thành phần và tính phần trăm khối lượng | 5 | 6 | HK1×1 | 10 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence-read | `c7-valence-from-formula` tìm hoá trị từ công thức | 13 | 6 | — | 18 |
+| Chương II · Phân tử. Liên kết hoá học | c7-formula-write | `c7-formula-write-ratio` chọn tỉ lệ chỉ số và lập công thức | 12 | 6 | — | 17 |
+| Chương II · Phân tử. Liên kết hoá học | c7-formula-check | `c7-formula-check-error` kiểm tra và sửa lỗi công thức | 11 | 6 | — | 16 |
 
 18 kỹ năng, 130 câu bài đã gắn kỹ năng.
 
@@ -81,14 +81,14 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương V · Ánh sáng | p7-eratosthenes | `p7-er-compute` tính chu vi Trái Đất bằng tỉ lệ góc : 360° | 5 | 6 | — | 10 |
 | Chương V · Ánh sáng | p7-reflection | `p7-reflect-law` dùng định luật phản xạ ánh sáng | 9 | 6 | HK1×2 | 14 |
 | Chương V · Ánh sáng | p7-reflection | `p7-mirror` xác định ảnh qua gương phẳng | 6 | 6 | — | 11 |
-| Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-count` đếm số ảnh qua hai gương ghép góc | 6 | 4 | — | 9 |
-| Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-flip` ảnh đảo hay không qua phản xạ chẵn lẻ lần, gương song song | 5 | 4 | — | 8 |
+| Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-count` đếm số ảnh qua hai gương ghép góc | 6 | 6 | — | 11 |
+| Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-flip` ảnh đảo hay không qua phản xạ chẵn lẻ lần, gương song song | 5 | 6 | — | 10 |
 | Chương V · Ánh sáng | p7-periscope | `p7-ps-path` vẽ đường tia qua kính tiềm vọng hai gương song song | 5 | 6 | — | 10 |
 | Chương V · Ánh sáng | p7-periscope | `p7-ps-tilt` gương lệch x° thì tia lệch 2x° | 5 | 6 | — | 10 |
-| Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-cone` dựng vùng nhìn thấy qua gương từ ảnh của mắt | 4 | 4 | — | 7 |
-| Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-safe` nhận ra vùng mù và chọn chỗ chờ an toàn cạnh xe lớn | 6 | 4 | — | 9 |
-| Chương VI · Từ | p7-magnet | `p7-magnet-poles` cực và vật liệu bị nam châm hút | 8 | 4 | HK1×1, ghk2×1, hk2×1, t1×3 | 11 |
-| Chương VI · Từ | p7-magnet | `p7-magnet-field` đọc từ trường và dùng la bàn | 7 | 4 | HK1×2, ghk2×2, hk2×1, t1×6 | 10 |
+| Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-cone` dựng vùng nhìn thấy qua gương từ ảnh của mắt | 4 | 6 | — | 9 |
+| Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-safe` nhận ra vùng mù và chọn chỗ chờ an toàn cạnh xe lớn | 6 | 6 | — | 11 |
+| Chương VI · Từ | p7-magnet | `p7-magnet-poles` cực và vật liệu bị nam châm hút | 8 | 6 | HK1×1, ghk2×1, hk2×1, t1×3 | 13 |
+| Chương VI · Từ | p7-magnet | `p7-magnet-field` đọc từ trường và dùng la bàn | 7 | 6 | HK1×2, ghk2×2, hk2×1, t1×6 | 12 |
 | Chương VI · Từ | p7-compass-walk | `p7-cw-compass` đọc la bàn đúng, tránh sắt và nam châm | 3 | 6 | — | 8 |
 | Chương VI · Từ | p7-compass-walk | `p7-cw-triangle` quan hệ ba cạnh tam giác trên đường đi | 7 | 6 | — | 12 |
 | Chương VI · Từ | p7-electromagnet | `p7-em-design` cấu tạo và độ mạnh của nam châm điện | 12 | 6 | ghk2×3, hk2×2, t1×5 | 17 |
