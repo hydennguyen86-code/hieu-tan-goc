@@ -88,7 +88,7 @@
       return s + pair(200, 232, c.a, c.b, done ? n : 0) + (done ? '<g class="found" data-n="' + n + '">' + num(200, 172, n, 'm/s', RED) + '</g>' : same(200, 172, '?', RED));
     }
     s += pair(200, 110, c.a, c.b, 0) + lab(332, 50, 'đứng yên', 'at rest', GREEN) + num(150, 138, c.a, 'kg') + num(250, 138, c.b, 'kg');
-    s += cart(140, 232, c.a, -c.u) + num(140, 172, c.u, 'm/s', GREEN) + cart(256, 232, c.b, done ? n : 0, '#93c5fd');
+    s += cart(136, 232, c.a, -c.u) + num(136, 172, c.u, 'm/s', GREEN) + cart(250, 232, c.b, done ? n : 0, '#93c5fd');
     return s + (done ? '<g class="found" data-n="' + n + '">' + num(342, 172, n, 'm/s', RED) + '</g>' : same(342, 172, '?', RED));
   }
 

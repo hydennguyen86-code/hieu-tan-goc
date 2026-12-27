@@ -49,9 +49,9 @@
   var figP1 = card(road(120) + cart(90, 120, 3, 7) + cart(310, 120, 3, -7, B2) + same(90, 64, '7 m/s', GREEN) + same(310, 64, '7 m/s', GREEN) + same(90, 148, '3 kg') + same(310, 148, '3 kg'), 164);
   var figP2 = card(water(140) + boat(180, 136) + man(280, 100) + shore(112) + go(300, 50, 360, 50, GREEN) + go(110, 90, 60, 90, RED) + same(40, 70, '?', RED, 30) + same(180, 98, '2m'), 164);
   var figP3 = card(box(16, 16, 368, 108, '#15803d') + dot(90, 70, 16, '#f8fafc') + dot(240, 70, 16, '#dc2626') + KL.svg.arrow(114, 70, 200, 70, '#f8fafc', 6), 140);
-  var figP4 = card(road(120) + box(40, 54, 96, 50) + dot(62, 110, 9, INK) + dot(114, 110, 9, INK) + go(146, 80, 206, 80, GREEN) + box(250, 66, 76, 38, B2) + dot(268, 110, 9, INK) + dot(308, 110, 9, INK) + lab(88, 144, '12 tấn', '12 tonnes') + lab(288, 144, '8 tấn', '8 tonnes') + same(180, 58, '5 m/s', GREEN), 180);
+  var figP4 = card(road(120) + box(40, 54, 96, 50) + dot(62, 110, 9, INK) + dot(114, 110, 9, INK) + go(146, 80, 206, 80, GREEN) + box(240, 40, 120, 64, B2) + dot(264, 110, 9, INK) + dot(336, 110, 9, INK) + lab(88, 144, '12 tấn', '12 tonnes') + lab(300, 144, '18 tấn', '18 tonnes') + same(180, 58, '6 m/s', GREEN), 180);
   var figP5 = card(road(120) + ball(50, 70, '#92400e', 11) + go(68, 70, 140, 70, GREEN) + cart(260, 120, 5, 0, B2) + same(100, 50, '12 m/s', GREEN) + same(50, 104, '1 kg') + same(340, 80, '?', RED, 32), 140);
-  var figP6 = card(road(110) + cart(90, 110, 3, 8) + cart(280, 110, 1, 0, B2) + same(90, 58, '3 kg') + same(280, 66, '1 kg') + same(180, 66, '8 m/s', GREEN), 130);
+  var figP6 = card(road(110) + cart(90, 110, 6, 8) + cart(280, 110, 9, 0, B2) + same(90, 52, '6 kg') + same(280, 42, '9 kg') + same(180, 62, '10 m/s', GREEN), 130);
   var figA1 = card(rocket(200, 80) + [[40, 30], [120, 24], [330, 36], [360, 130], [90, 136], [250, 134]].map(function (p) { return dot(p[0], p[1], 3, '#fde047'); }).join('') + same(320, 88, '?', RED, 32), 156);
   var figA2 = card(road(130) + man(70, 128) + go(92, 90, 150, 90, GREEN) + cart(260, 130, 5, 0, B2) + same(134, 70, '4 m/s', GREEN) + same(70, 156, '30 kg') + same(260, 156, '10 kg') + same(340, 90, 's = ?', RED), 172);
   var figA3 = card(box(16, 112, 280, 26, '#e0f2fe') + shore(100) + man(150, 112) + box(166, 66, 22, 30, '#dc2626') + lab(344, 60, 'bờ', 'shore') + same(80, 70, '?', RED, 32), 156);
@@ -192,16 +192,16 @@
             { svg: figP3, alt: q('Bi trắng lao tới bi đỏ trên bàn bi-a.', 'A white ball heads for a red ball on a snooker table.') }),
           {
             id: 'p10cl-p4', type: 'numeric', kind: 'compute',
-            prompt: q('Toa tàu 12 tấn chạy 5 m/s, móc vào toa 8 tấn đang đứng yên. Bỏ qua ma sát. Sau khi móc, hai toa chạy với vận tốc bao nhiêu?', 'A 12-tonne wagon at 5 m/s couples to an 8-tonne wagon at rest. Ignore friction. How fast do they move once coupled?'),
-            figure: { svg: figP4, alt: q('Toa 12 tấn chạy 5 m/s tới toa 8 tấn đứng yên.', 'A 12-tonne wagon at 5 m/s approaches an 8-tonne wagon at rest.') },
-            answer: 3, tolerance: 0.05, unit: q('m/s', 'm/s'),
+            prompt: q('Toa tàu 12 tấn chạy 6 m/s, móc vào toa 18 tấn đang đứng yên. Bỏ qua ma sát. Sau khi móc, hai toa chạy với vận tốc bao nhiêu?', 'A 12-tonne wagon at 6 m/s couples to an 18-tonne wagon at rest. Ignore friction. How fast do they move once coupled?'),
+            figure: { svg: figP4, alt: q('Toa 12 tấn chạy 6 m/s tới toa 18 tấn đứng yên.', 'A 12-tonne wagon at 6 m/s approaches an 18-tonne wagon at rest.') },
+            answer: 2.4, tolerance: 0.05, unit: q('m/s', 'm/s'),
             commonErrors: [
-              { value: 7.5, feedback: q('Con chỉ chia cho toa sau. Sau khi móc, cả hai toa cùng chạy.', 'You divided by the second wagon alone. Once coupled, both of them move.') },
-              { value: 5, feedback: q('Vận tốc không giữ nguyên. Cái giữ nguyên là động lượng.', 'Speed is not what stays. Momentum is.') }
+              { value: 4, feedback: q('Con chỉ chia cho toa sau. Sau khi móc, cả hai toa cùng chạy.', 'You divided by the second wagon alone. Once coupled, both of them move.') },
+              { value: 6, feedback: q('Vận tốc không giữ nguyên. Cái giữ nguyên là động lượng.', 'Speed is not what stays. Momentum is.') }
             ],
             wrongFeedback: q('Tính động lượng trước khi móc, rồi chia cho tổng khối lượng.', 'Find the momentum before coupling, then divide by the total mass.'),
             hint: q('Để nguyên đơn vị tấn cũng được, vì nó có ở cả hai vế.', 'You may keep tonnes, as they appear on both sides.'),
-            explain: q('12 × 5 = 60. Chia cho 12 + 8 = 20 tấn thì được 3 m/s.', '12 × 5 = 60. Divided by 12 + 8 = 20 tonnes it gives 3 m/s.')
+            explain: q('12 × 6 = 72. Chia cho 12 + 18 = 30 tấn thì được 2,4 m/s.', '12 × 6 = 72. Divided by 12 + 18 = 30 tonnes it gives 2.4 m/s.')
           },
           {
             id: 'p10cl-p5', type: 'order', kind: 'predict',
@@ -218,15 +218,15 @@
             explain: q('Chia 12 cho 12; 6; 4 và 3 kg, được 1; 2; 3 và 4 m/s.', 'Divide 12 by 12, 6, 4 and 3 kg to get 1, 2, 3 and 4 m/s.')
           },
           mc('p10cl-p6', 'compute',
-            q('Xe 3 kg chạy 8 m/s, đâm và dính vào xe 1 kg đứng yên. Bao nhiêu động năng đã đổi thành nhiệt và làm méo xe?', 'A 3 kg cart at 8 m/s hits a 1 kg cart at rest and sticks. How much kinetic energy turned into heat and dents?'),
+            q('Xe 6 kg chạy 10 m/s, đâm và dính vào xe 9 kg đứng yên. Bao nhiêu động năng đã đổi thành nhiệt và làm méo xe?', 'A 6 kg cart at 10 m/s hits a 9 kg cart at rest and sticks. How much kinetic energy turned into heat and dents?'),
             [
-              [q('24 J', '24 J'), q('Vận tốc chung 6 m/s. Động năng từ 96 J còn 72 J.', 'The shared speed is 6 m/s. Kinetic energy falls from 96 J to 72 J.'), true],
-              [q('96 J', '96 J'), q('Đó là động năng lúc đầu. Sau va chạm hai xe còn chạy mà.', 'That is the starting energy. The carts are still moving afterwards.')],
-              [q('72 J', '72 J'), q('Đó là phần còn lại. Câu hỏi là phần đã mất.', 'That is what is left. The question asks what was lost.')],
+              [q('180 J', '180 J'), q('Vận tốc chung 4 m/s. Động năng từ 300 J còn 120 J.', 'The shared speed is 4 m/s. Kinetic energy falls from 300 J to 120 J.'), true],
+              [q('300 J', '300 J'), q('Đó là động năng lúc đầu. Sau va chạm hai xe còn chạy mà.', 'That is the starting energy. The carts are still moving afterwards.')],
+              [q('120 J', '120 J'), q('Đó là phần còn lại. Câu hỏi là phần đã mất.', 'That is what is left. The question asks what was lost.')],
               [q('0 J', '0 J'), q('Động lượng không mất. Còn động năng, khi hai xe dính nhau?', 'No momentum is lost. What about kinetic energy when they stick?')]
             ],
-            q('v = 3 × 8 : 4 = 6 m/s. ½ × 3 × 8² − ½ × 4 × 6² = 96 − 72.', 'v = 3 × 8 : 4 = 6 m/s. ½ × 3 × 8² − ½ × 4 × 6² = 96 − 72.'),
-            { svg: figP6, alt: q('Xe 3 kg chạy 8 m/s tới xe 1 kg.', 'A 3 kg cart at 8 m/s approaches a 1 kg cart.') })
+            q('v = 6 × 10 : 15 = 4 m/s. ½ × 6 × 10² − ½ × 15 × 4² = 300 − 120.', 'v = 6 × 10 : 15 = 4 m/s. ½ × 6 × 10² − ½ × 15 × 4² = 300 − 120.'),
+            { svg: figP6, alt: q('Xe 6 kg chạy 10 m/s tới xe 9 kg.', 'A 6 kg cart at 10 m/s approaches a 9 kg cart.') })
         ]
       },
       apply: {
