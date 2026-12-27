@@ -1549,7 +1549,9 @@
     S('b10-ce-why', 'b10-cell', 'giải thích vì sao tế bào có cỡ và bào quan như vậy', 'explaining why cells have their size and organelles', 'b10ce-c1 b10ce-p1 b10ce-p2 b10ce-p3 b10ce-a1'),
     S('b10-ce-act', 'b10-cell', 'lần theo đường đi của protein, tính cỡ và thể tích tế bào', 'tracing the route of a protein and working out cell sizes and volumes', 'b10ce-c2 b10ce-p4 b10ce-p5 b10ce-p6 b10ce-a2 b10ce-a3'),
     S('b10-me-why', 'b10-membrane', 'giải thích vận chuyển thụ động, chủ động và thẩm thấu', 'explaining passive and active transport and osmosis', 'b10me-c1 b10me-p1 b10me-p2 b10me-p3 b10me-a1'),
-    S('b10-me-act', 'b10-membrane', 'đoán nước đi về đâu, tính lượng chất qua màng', 'predicting where water goes and working out amounts that cross', 'b10me-c2 b10me-p4 b10me-p5 b10me-p6 b10me-a2 b10me-a3')
+    S('b10-me-act', 'b10-membrane', 'đoán nước đi về đâu, tính lượng chất qua màng', 'predicting where water goes and working out amounts that cross', 'b10me-c2 b10me-p4 b10me-p5 b10me-p6 b10me-a2 b10me-a3'),
+    S('b10-en-why', 'b10-enzyme', 'giải thích enzyme khớp khe, chậm lại, biến tính và bị ức chế', 'explaining how enzymes fit, slow down, lose shape and are inhibited', 'b10en-c1 b10en-p1 b10en-p2 b10en-p3 b10en-a1'),
+    S('b10-en-act', 'b10-enzyme', 'đoán và tính tốc độ enzyme theo điều kiện', 'predicting and working out enzyme rates', 'b10en-c2 b10en-p4 b10en-p5 b10en-p6 b10en-a2 b10en-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };

@@ -1690,6 +1690,10 @@ KL.defineManifest({
     { id: 'b10-membrane', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Màng tế bào: ai được qua?', en: 'The cell’s border: who gets through?' },
       ref: { vi: 'Sinh học 10 · Chương 3 Bài 10–11', en: 'Biology 10 · Chapter 3 Lessons 10–11' },
-      prerequisites: ['b10-cell', 'b10-biomolecules'], related: ['b7-water-nutrients'] }
+      prerequisites: ['b10-cell', 'b10-biomolecules'], related: ['b7-water-nutrients'] },
+    { id: 'b10-enzyme', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Enzyme: người thợ có khe riêng', en: 'Enzymes: workers with a slot' },
+      ref: { vi: 'Sinh học 10 · Chương 4 Bài 13', en: 'Biology 10 · Chapter 4 Lesson 13' },
+      prerequisites: ['b10-biomolecules', 'c10-rate'], related: ['b8-digestion'] }
   ]
 });
