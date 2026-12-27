@@ -2098,6 +2098,10 @@ KL.defineManifest({
     { id: 'b12-beyond-mendel', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Bố máu A, mẹ máu B, bé máu O', en: 'Dad type A, Mum type B, baby type O' },
       ref: { vi: 'Sinh học 12 · Bài 9', en: 'Biology 12 · Lesson 9' },
-      prerequisites: ['b12-mendel', 'b12-gene', 'b12-mutation'], related: ['b11-circulation'] }
+      prerequisites: ['b12-mendel', 'b12-gene', 'b12-mutation'], related: ['b11-circulation'] },
+    { id: 'b12-sex-linked', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Mèo tam thể gần như toàn mèo cái', en: 'Calico cats are nearly all female' },
+      ref: { vi: 'Sinh học 12 · Bài 10', en: 'Biology 12 · Lesson 10' },
+      prerequisites: ['b12-mendel', 'b12-chromosome', 'b12-gene'], related: ['b10-meiosis'] }
   ]
 });
