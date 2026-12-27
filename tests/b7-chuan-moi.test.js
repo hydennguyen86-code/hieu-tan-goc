@@ -60,10 +60,9 @@ test('all 68 Biology lessons (Grades 6-9) have 100% skill coverage and separate 
 
 test('all 68 Biology lessons (Grades 6-9) have visual connect SVG bridges and summary links', () => {
   const { KL } = setup();
-  const bioLessons = KL.manifest.lessons
-    .filter((m) => m.subject === 'biology')
-    .map((m) => m.id);
-  assert.equal(bioLessons.length, 68, 'expected 68 total Biology lessons');
+  const bio = KL.manifest.lessons.filter((m) => m.subject === 'biology');
+  assert.equal(bio.filter((m) => m.grade >= 6 && m.grade <= 9).length, 68, 'expected 68 Biology lessons in Grades 6-9');
+  const bioLessons = bio.map((m) => m.id); // the checks below also cover higher grades
 
   for (const id of bioLessons) {
     const st = KL.lessons[id].steps;
