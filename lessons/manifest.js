@@ -1758,6 +1758,10 @@ KL.defineManifest({
     { id: 'p11-efield', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Điện trường: vùng quanh điện tích', en: 'Electric fields: the space around a charge' },
       ref: { vi: 'Vật lí 11 · Chương III Bài 17, 18', en: 'Physics 11 · Chapter III Lessons 17, 18' },
-      prerequisites: ['p11-coulomb'], related: ['p10-projectile'] }
+      prerequisites: ['p11-coulomb'], related: ['p10-projectile'] },
+    { id: 'p11-potential', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Điện thế: độ cao của điện', en: 'Electric potential: electrical height' },
+      ref: { vi: 'Vật lí 11 · Chương III Bài 19, 20', en: 'Physics 11 · Chapter III Lessons 19, 20' },
+      prerequisites: ['p11-efield'], related: ['p10-energy'] }
   ]
 });
