@@ -2014,6 +2014,10 @@ KL.defineManifest({
     { id: 'c12-amine', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Vì sao tay tanh mùi cá gặp chanh là hết?', en: 'Why does lemon take fish smell off your hands?' },
       ref: { vi: 'Hoá học 12 · Chương 3 Bài 8', en: 'Chemistry 12 · Chapter 3 Lesson 8' },
-      prerequisites: ['c12-starch'], related: ['c11-phenol', 'c11-nitrogen'] }
+      prerequisites: ['c12-starch'], related: ['c11-phenol', 'c11-nitrogen'] },
+    { id: 'c12-peptide', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Những hạt cườm biết móc vào nhau', en: 'Beads that hook together' },
+      ref: { vi: 'Hoá học 12 · Chương 3 Bài 9', en: 'Chemistry 12 · Chapter 3 Lesson 9' },
+      prerequisites: ['c12-amine'], related: ['c9-starch-protein', 'b10-biomolecules'] }
   ]
 });

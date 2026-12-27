@@ -1727,7 +1727,9 @@
     S('c12-sc-why', 'c12-starch', 'giải thích vì sao cùng glucose mà tinh bột khác cellulose', 'explaining why starch and cellulose differ though both are glucose', 'c12sc-c1 c12sc-p1 c12sc-p2 c12sc-p3 c12sc-a1'),
     S('c12-sc-act', 'c12-starch', 'tính lượng glucose thu được và số mắt xích của mạch', 'working out glucose made and the units in a chain', 'c12sc-c2 c12sc-p4 c12sc-p5 c12sc-p6 c12sc-a2 c12sc-a3'),
     S('c12-am-why', 'c12-amine', 'giải thích tính base và mùi của amine, xếp bậc amine', 'explaining the basicity and smell of amines and their class', 'c12am-c1 c12am-p1 c12am-p2 c12am-p3 c12am-a1'),
-    S('c12-am-act', 'c12-amine', 'tính lượng chất trong phản ứng của amine với acid và bromine', 'working out amounts when amines react with acid and bromine', 'c12am-c2 c12am-p4 c12am-p5 c12am-p6 c12am-a2 c12am-a3')
+    S('c12-am-act', 'c12-amine', 'tính lượng chất trong phản ứng của amine với acid và bromine', 'working out amounts when amines react with acid and bromine', 'c12am-c2 c12am-p4 c12am-p5 c12am-p6 c12am-a2 c12am-a3'),
+    S('c12-aa-why', 'c12-peptide', 'giải thích ion lưỡng cực và nhận ra peptide bằng màu tím', 'explaining zwitterions and spotting peptides by the violet colour', 'c12aa-c1 c12aa-p1 c12aa-p2 c12aa-p3 c12aa-a1'),
+    S('c12-aa-act', 'c12-peptide', 'tính số liên kết peptide và khối lượng của mạch', 'working out peptide bonds and the mass of a chain', 'c12aa-c2 c12aa-p4 c12aa-p5 c12aa-p6 c12aa-a2 c12aa-a3')
   ];
   KL.skillMap = { hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
