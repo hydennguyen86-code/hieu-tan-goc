@@ -2266,6 +2266,10 @@ KL.defineManifest({
     { id: 'c10-shapes', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Bốn quả bóng buộc chung một nút', en: 'Four balloons on one knot' },
       ref: { vi: 'Chuyên đề Hoá học 10 · Hình dạng phân tử', en: 'Chemistry 10 special topic · Molecular shapes' },
-      prerequisites: ['c10-bonding', 'c10-intermolecular'], related: ['c10-orbitals'] }
+      prerequisites: ['c10-bonding', 'c10-intermolecular'], related: ['c10-orbitals'] },
+    { id: 'c11-essential-oil', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Vỏ cam làm nổ bong bóng', en: 'Orange peel bursts a balloon' },
+      ref: { vi: 'Chuyên đề Hoá học 11 · Tách tinh dầu từ thảo mộc', en: 'Chemistry 11 special topic · Essential oils from plants' },
+      prerequisites: ['c11-separation', 'c11-unsaturated'], related: ['c11-alcohol', 'c11-carbonyl'] }
   ]
 });

@@ -1666,7 +1666,9 @@
     S('c11-cb-why', 'c11-carbonyl', 'phân biệt aldehyde với ketone, giải thích vì sao formol không được có trong thực phẩm', 'telling aldehydes from ketones and explaining why formalin is banned in food', 'c11cb-c1 c11cb-p1 c11cb-p2 c11cb-p3 c11cb-a1'),
     S('c11-cb-act', 'c11-carbonyl', 'tính lượng bạc sinh ra khi tráng gương', 'working out the silver made in a mirror reaction', 'c11cb-c2 c11cb-p4 c11cb-p5 c11cb-p6 c11cb-a2 c11cb-a3'),
     S('c11-ca-why', 'c11-carboxylic', 'đoán phản ứng của carboxylic acid, giải thích vì sao acid yếu vẫn trung hoà hết kiềm', 'predicting carboxylic acid reactions and explaining why a weak acid still neutralises fully', 'c11ca-c1 c11ca-p1 c11ca-p2 c11ca-p3 c11ca-a1'),
-    S('c11-ca-act', 'c11-carboxylic', 'tính lượng ester theo hiệu suất và chuẩn độ giấm', 'working out ester yield and titrating vinegar', 'c11ca-c2 c11ca-p4 c11ca-p5 c11ca-p6 c11ca-a2 c11ca-a3')
+    S('c11-ca-act', 'c11-carboxylic', 'tính lượng ester theo hiệu suất và chuẩn độ giấm', 'working out ester yield and titrating vinegar', 'c11ca-c2 c11ca-p4 c11ca-p5 c11ca-p6 c11ca-a2 c11ca-a3'),
+    S('c11-eo-why', 'c11-essential-oil', 'chọn cách lấy tinh dầu từ từng phần của cây', 'choosing how to get oil from each part of a plant', 'c11eo-c1 c11eo-p1 c11eo-p2 c11eo-p3 c11eo-a1'),
+    S('c11-eo-act', 'c11-essential-oil', 'đoán lớp dầu nằm trên, nằm dưới hay tan ra', 'predicting whether oil floats, sinks or mixes', 'c11eo-c2 c11eo-p4 c11eo-p5 c11eo-p6 c11eo-a2 c11eo-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
