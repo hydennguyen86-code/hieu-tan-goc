@@ -1593,7 +1593,13 @@
     S('p11-ca-why', 'p11-capacitor', 'hiểu tụ điện chứa điện tích thế nào và ghép tụ ra sao', 'understanding how capacitors hold charge and combine', 'p11ca-c1 p11ca-p1 p11ca-p2 p11ca-p3 p11ca-a1'),
     S('p11-ca-act', 'p11-capacitor', 'tính điện tích, năng lượng của tụ', 'finding the charge and energy of a capacitor', 'p11ca-c2 p11ca-p4 p11ca-p5 p11ca-p6 p11ca-a2 p11ca-a3'),
     S('p11-cu-why', 'p11-current', 'hiểu dòng điện là điện tích trôi, có chiều quy ước', 'understanding current as drifting charge with an agreed direction', 'p11cu-c1 p11cu-p1 p11cu-p2 p11cu-p3 p11cu-a1'),
-    S('p11-cu-act', 'p11-current', 'tính cường độ dòng điện và số electron', 'finding currents and numbers of electrons', 'p11cu-c2 p11cu-p4 p11cu-p5 p11cu-p6 p11cu-a2 p11cu-a3')
+    S('p11-cu-act', 'p11-current', 'tính cường độ dòng điện và số electron', 'finding currents and numbers of electrons', 'p11cu-c2 p11cu-p4 p11cu-p5 p11cu-p6 p11cu-a2 p11cu-a3'),
+    S('p11-om-why', 'p11-resistance', 'hiểu vì sao dây cản điện và nhiệt độ làm đổi điện trở', 'understanding why wires resist and how heat changes it', 'p11om-c1 p11om-p1 p11om-p2 p11om-p3 p11om-a1'),
+    S('p11-om-act', 'p11-resistance', 'tính điện trở theo hình dạng, nhiệt độ', 'finding resistance from shape and temperature', 'p11om-c2 p11om-p4 p11om-p5 p11om-p6 p11om-a2 p11om-a3'),
+    S('p11-em-why', 'p11-emf', 'hiểu suất điện động và điện trở trong của nguồn', 'understanding the emf and internal resistance of a source', 'p11em-c1 p11em-p1 p11em-p2 p11em-p3 p11em-a1'),
+    S('p11-em-act', 'p11-emf', 'tính dòng và hiệu điện thế trong mạch kín', 'finding current and voltage in a closed loop', 'p11em-c2 p11em-p4 p11em-p5 p11em-p6 p11em-a2 p11em-a3'),
+    S('p11-ep-why', 'p11-electric-power', 'hiểu dòng điện toả nhiệt ở đâu và vì sao tải điện ở số vôn cao', 'understanding where current makes heat and why power travels at high voltage', 'p11ep-c1 p11ep-p1 p11ep-p2 p11ep-p3 p11ep-a1'),
+    S('p11-ep-act', 'p11-electric-power', 'tính công suất, hao phí và hiệu suất của nguồn', 'finding power, losses and the efficiency of a source', 'p11ep-c2 p11ep-p4 p11ep-p5 p11ep-p6 p11ep-a2 p11ep-a3')
   ];
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
