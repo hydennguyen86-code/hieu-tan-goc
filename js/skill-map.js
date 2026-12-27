@@ -1779,7 +1779,13 @@
     S('b11-dl-why', 'b11-dialysis', 'biết một chất đi về bên nào của màng', 'telling which way a substance crosses', 'b11dl-c1 b11dl-p1 b11dl-p2 b11dl-p3 b11dl-a1'),
     S('b11-dl-act', 'b11-dialysis', 'đoán thay đổi nào làm lọc kém đi', 'judging what makes the cleaning worse', 'b11dl-c2 b11dl-p4 b11dl-p5 b11dl-p6 b11dl-a2 b11dl-a3'),
     S('b11-hs-why', 'b11-asthma', 'biết thứ gì làm ống thở siết lại', 'knowing what tightens the airways', 'b11hs-c1 b11hs-p1 b11hs-p2 b11hs-p3 b11hs-a1'),
-    S('b11-hs-act', 'b11-asthma', 'biết lúc nào phải gọi 115', 'knowing when to call 115', 'b11hs-c2 b11hs-p4 b11hs-p5 b11hs-p6 b11hs-a2 b11hs-a3')
+    S('b11-hs-act', 'b11-asthma', 'biết lúc nào phải gọi 115', 'knowing when to call 115', 'b11hs-c2 b11hs-p4 b11hs-p5 b11hs-p6 b11hs-a2 b11hs-a3'),
+    S('b11-hp-why', 'b11-ulcer', 'biết điều gì làm dễ loét dạ dày', 'knowing what raises the risk of an ulcer', 'b11hp-c1 b11hp-p1 b11hp-p2 b11hp-p3 b11hp-a1'),
+    S('b11-hp-act', 'b11-ulcer', 'biết lúc nào phải đi cấp cứu', 'knowing when it is an emergency', 'b11hp-c2 b11hp-p4 b11hp-p5 b11hp-p6 b11hp-a2 b11hp-a3'),
+    S('b11-cg-why', 'b11-stress', 'biết điều gì bật và tắt báo động', 'knowing what turns the alarm on and off', 'b11cg-c1 b11cg-p1 b11cg-p2 b11cg-p3 b11cg-a1'),
+    S('b11-cg-act', 'b11-stress', 'biết lúc nào cần người lớn giúp', 'knowing when to get adult help', 'b11cg-c2 b11cg-p4 b11cg-p5 b11cg-p6 b11cg-a2 b11cg-a3'),
+    S('b11-pn-why', 'b11-pain', 'biết điều gì làm đau to lên hay nhỏ đi', 'knowing what turns pain up or down', 'b11pn-c1 b11pn-p1 b11pn-p2 b11pn-p3 b11pn-a1'),
+    S('b11-pn-act', 'b11-pain', 'biết chỗ đau chưa chắc là chỗ hỏng', 'knowing the sore spot may not be the damaged one', 'b11pn-c2 b11pn-p4 b11pn-p5 b11pn-p6 b11pn-a2 b11pn-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
