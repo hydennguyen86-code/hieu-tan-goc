@@ -208,7 +208,11 @@
       ['vatly6KetHop1Drills', 'vatly6'],
       ['sinhhoc6KetHop1Drills', 'sinhhoc6'],
       ['toan8KetHop1Drills', 'toan8'],
-      ['toan8KetHop2Drills', 'toan8']
+      ['toan8KetHop2Drills', 'toan8'],
+      ['toan2KetHop1Drills', 'toan2'],
+      ['tnxh2KetHop1Drills', 'tnxh2'],
+      ['toan1UngDung2Drills', 'toan1'],
+      ['tnxh1UngDung2Drills', 'tnxh1']
     ];
     pairs.forEach(function (pair) {
       var key = pair[0], course = pair[1], arr = KL[key];
