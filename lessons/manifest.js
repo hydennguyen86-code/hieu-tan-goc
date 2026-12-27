@@ -2382,6 +2382,14 @@ KL.defineManifest({
     { id: 'c10-argon', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Nửa phần trăm không chịu khớp', en: 'Half a percent that would not fit' },
       ref: { vi: 'Hoá học 10 · Bảng tuần hoàn, mở rộng: nhóm khí hiếm', en: 'Chemistry 10 · Periodic table, further: the noble gases' },
-      prerequisites: ['c10-periodic-table'], related: ['c10-orbitals', 'c10-bonding', 'p10-uncertainty'] }
+      prerequisites: ['c10-periodic-table'], related: ['c10-orbitals', 'c10-bonding', 'p10-uncertainty'] },
+    { id: 'b11-blood-match', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Quả thận không bị đuổi', en: 'The kidney that was allowed to stay' },
+      ref: { vi: 'Sinh học 11 · Miễn dịch, mở rộng: truyền máu và ghép tạng', en: 'Biology 11 · Immunity, further: transfusion and grafts' },
+      prerequisites: ['b11-immunity'], related: ['b8-blood-donation', 'b12-beyond-mendel'] },
+    { id: 'b11-allergy', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Lần trước ăn có sao đâu', en: 'Last time it was fine' },
+      ref: { vi: 'Sinh học 11 · Miễn dịch: dị ứng và phản vệ', en: 'Biology 11 · Immunity: allergy and anaphylaxis' },
+      prerequisites: ['b11-immunity'], related: ['b10-signals', 'b11-food-safety'] }
   ]
 });
