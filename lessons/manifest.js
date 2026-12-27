@@ -1870,6 +1870,10 @@ KL.defineManifest({
     { id: 'm11-incidence', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Đường thẳng và mặt phẳng trong không gian', en: 'Lines and planes in space' },
       ref: { vi: 'Toán 11 tập một · Chương IV Bài 10', en: 'Math 11 Volume 1 · Chapter IV Lesson 10' },
-      prerequisites: [], related: ['m10-line-equation'] }
+      prerequisites: [], related: ['m10-line-equation'] },
+    { id: 'm11-space-lines', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Hai đường thẳng song song', en: 'Parallel lines' },
+      ref: { vi: 'Toán 11 tập một · Chương IV Bài 11', en: 'Math 11 Volume 1 · Chapter IV Lesson 11' },
+      prerequisites: ['m11-incidence'], related: [] }
   ]
 });

@@ -1625,7 +1625,9 @@
     S('m11-b09-why', 'm11-group-centre', 'vì sao phải ước lượng từ nhóm', 'why grouping requires estimates', 'm11b09-c1 m11b09-p1 m11b09-p2 m11b09-p3 m11b09-a1'),
     S('m11-b09-act', 'm11-group-centre', 'ước lượng trung bình, tứ phân vị và mốt', 'estimating means, quartiles and modes', 'm11b09-c2 m11b09-p4 m11b09-p5 m11b09-p6 m11b09-a2 m11b09-a3'),
     S('m11-b10-why', 'm11-incidence', 'điều kiện xác định một mặt phẳng', 'conditions defining a plane', 'm11b10-c1 m11b10-p1 m11b10-p2 m11b10-p3 m11b10-a1'),
-    S('m11-b10-act', 'm11-incidence', 'tìm giao điểm và giao tuyến', 'finding intersections', 'm11b10-c2 m11b10-p4 m11b10-p5 m11b10-p6 m11b10-a2 m11b10-a3')
+    S('m11-b10-act', 'm11-incidence', 'tìm giao điểm và giao tuyến', 'finding intersections', 'm11b10-c2 m11b10-p4 m11b10-p5 m11b10-p6 m11b10-a2 m11b10-a3'),
+    S('m11-b11-why', 'm11-space-lines', 'phân biệt song song và chéo nhau', 'parallel versus skew lines', 'm11b11-c1 m11b11-p1 m11b11-p2 m11b11-p3 m11b11-a1'),
+    S('m11-b11-act', 'm11-space-lines', 'chứng minh hai đường thẳng song song', 'proving parallelism of lines', 'm11b11-c2 m11b11-p4 m11b11-p5 m11b11-p6 m11b11-a2 m11b11-a3')
   ];
   var ly11 = [
     S('p11-os-why', 'p11-oscillation', 'đọc biên độ, chu kì, tần số và hiểu lực kéo về', 'reading amplitude, period and frequency and understanding the pull back', 'p11os-c1 p11os-p1 p11os-p2 p11os-p3 p11os-a1'),
