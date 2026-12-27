@@ -1735,7 +1735,9 @@
     S('c12-po-why', 'c12-polymer', 'phân biệt trùng hợp, trùng ngưng và nhựa nhiệt dẻo, nhiệt rắn', 'telling addition from condensation and thermoplastics from thermosets', 'c12po-c1 c12po-p1 c12po-p2 c12po-p3 c12po-a1'),
     S('c12-po-act', 'c12-polymer', 'tính số mắt xích và lượng monomer cần dùng', 'working out the number of units and the monomer needed', 'c12po-c2 c12po-p4 c12po-p5 c12po-p6 c12po-a2 c12po-a3'),
     S('c12-ma-why', 'c12-materials', 'phân biệt chất dẻo, tơ, cao su, composite và nguồn gốc của sợi', 'telling plastics, fibres, rubber and composites apart, and where fibres come from', 'c12ma-c1 c12ma-p1 c12ma-p2 c12ma-p3 c12ma-a1'),
-    S('c12-ma-act', 'c12-materials', 'tính lượng nhựa tái chế và số lần dùng để có lợi', 'working out recycled plastic and how long until reuse pays off', 'c12ma-c2 c12ma-p4 c12ma-p5 c12ma-p6 c12ma-a2 c12ma-a3')
+    S('c12-ma-act', 'c12-materials', 'tính lượng nhựa tái chế và số lần dùng để có lợi', 'working out recycled plastic and how long until reuse pays off', 'c12ma-c2 c12ma-p4 c12ma-p5 c12ma-p6 c12ma-a2 c12ma-a3'),
+    S('c12-vo-why', 'c12-battery', 'dùng thế điện cực để đoán phản ứng và cực của pin', 'using electrode potentials to predict reactions and poles', 'c12vo-c1 c12vo-p1 c12vo-p2 c12vo-p3 c12vo-a1'),
+    S('c12-vo-act', 'c12-battery', 'tính sức điện động chuẩn và thời gian dùng pin', 'working out standard cell voltage and battery life', 'c12vo-c2 c12vo-p4 c12vo-p5 c12vo-p6 c12vo-a2 c12vo-a3')
   ];
   KL.skillMap = { hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
