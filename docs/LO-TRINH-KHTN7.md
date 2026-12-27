@@ -62,29 +62,29 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 |---|---|---|---|---|---|---|
 | Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-plan` lập và kiểm tra kế hoạch thí nghiệm | 13 | 6 | — | 18 |
 | Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-data` đọc và xử lý số đo | 3 | 6 | — | 8 |
-| Chương III · Tốc độ | p7-speed | `p7-speed-calc` tính tốc độ và đổi đơn vị | 9 | 6 | HK1×2 | 14 |
-| Chương III · Tốc độ | p7-speed | `p7-speed-graph` đọc đồ thị quãng đường–thời gian | 6 | 6 | HK1×1 | 11 |
-| Chương III · Tốc độ | p7-trip-expression | `p7-te-expr` viết và thu gọn biểu thức quãng đường nhiều chặng | 7 | 6 | — | 12 |
-| Chương III · Tốc độ | p7-trip-expression | `p7-te-value` tính giá trị biểu thức quãng đường, đổi phút ra giờ | 3 | 6 | — | 8 |
-| Chương III · Tốc độ | p7-braking | `p7-road-safety` tốc độ và khoảng cách an toàn | 16 | 6 | HK1×1 | 21 |
-| Chương IV · Âm thanh | p7-sound | `p7-sound-travel` nguồn âm và sự truyền âm | 10 | 6 | HK1×2 | 15 |
-| Chương IV · Âm thanh | p7-sound | `p7-sound-pitch` phân biệt độ cao và độ to của âm | 6 | 6 | — | 11 |
-| Chương IV · Âm thanh | p7-tempo-pitch | `p7-tp-scale` đổi BPM ra phách mỗi giây, đọc thang giây và thang mili-giây | 4 | 6 | — | 9 |
-| Chương IV · Âm thanh | p7-tempo-pitch | `p7-tp-independent` nhịp BPM và tần số Hz độc lập: đổi từng biến so với mẫu gốc | 5 | 6 | — | 10 |
-| Chương IV · Âm thanh | p7-sound-reflection | `p7-echo` nhận biết tiếng vang và tính khoảng cách | 7 | 6 | — | 12 |
-| Chương IV · Âm thanh | p7-sound-reflection | `p7-noise` chọn cách giảm tiếng ồn | 9 | 6 | HK1×2 | 14 |
-| Chương IV · Âm thanh | p7-noise-map | `p7-nm-threshold` so mức ồn với mốc so sánh 70 dB, chọn chỗ yên hơn ở các mốc đã đo | 5 | 6 | — | 10 |
-| Chương IV · Âm thanh | p7-noise-map | `p7-nm-graph` đọc biểu đồ đoạn thẳng tiếng ồn: tăng, giảm, hiệu | 5 | 6 | — | 10 |
-| Chương V · Ánh sáng | p7-light-shadow | `p7-light-beam` nhận biết nguồn sáng và đường truyền ánh sáng | 6 | 6 | HK1×1 | 11 |
-| Chương V · Ánh sáng | p7-light-shadow | `p7-shadow` giải thích vùng tối và bóng | 9 | 6 | HK1×1 | 14 |
+| Chương III · Tốc độ | p7-speed | `p7-speed-calc` tính tốc độ và đổi đơn vị | 9 | 8 | HK1×2 | 16 |
+| Chương III · Tốc độ | p7-speed | `p7-speed-graph` đọc đồ thị quãng đường–thời gian | 6 | 8 | HK1×1 | 13 |
+| Chương III · Tốc độ | p7-trip-expression | `p7-te-expr` viết và thu gọn biểu thức quãng đường nhiều chặng | 7 | 8 | — | 14 |
+| Chương III · Tốc độ | p7-trip-expression | `p7-te-value` tính giá trị biểu thức quãng đường, đổi phút ra giờ | 3 | 8 | — | 10 |
+| Chương III · Tốc độ | p7-braking | `p7-road-safety` tốc độ và khoảng cách an toàn | 16 | 8 | HK1×1 | 23 |
+| Chương IV · Âm thanh | p7-sound | `p7-sound-travel` nguồn âm và sự truyền âm | 10 | 8 | HK1×2 | 17 |
+| Chương IV · Âm thanh | p7-sound | `p7-sound-pitch` phân biệt độ cao và độ to của âm | 6 | 8 | — | 13 |
+| Chương IV · Âm thanh | p7-tempo-pitch | `p7-tp-scale` đổi BPM ra phách mỗi giây, đọc thang giây và thang mili-giây | 4 | 8 | — | 11 |
+| Chương IV · Âm thanh | p7-tempo-pitch | `p7-tp-independent` nhịp BPM và tần số Hz độc lập: đổi từng biến so với mẫu gốc | 5 | 8 | — | 12 |
+| Chương IV · Âm thanh | p7-sound-reflection | `p7-echo` nhận biết tiếng vang và tính khoảng cách | 7 | 8 | — | 14 |
+| Chương IV · Âm thanh | p7-sound-reflection | `p7-noise` chọn cách giảm tiếng ồn | 9 | 8 | HK1×2 | 16 |
+| Chương IV · Âm thanh | p7-noise-map | `p7-nm-threshold` so mức ồn với mốc so sánh 70 dB, chọn chỗ yên hơn ở các mốc đã đo | 5 | 8 | — | 12 |
+| Chương IV · Âm thanh | p7-noise-map | `p7-nm-graph` đọc biểu đồ đoạn thẳng tiếng ồn: tăng, giảm, hiệu | 5 | 8 | — | 12 |
+| Chương V · Ánh sáng | p7-light-shadow | `p7-light-beam` nhận biết nguồn sáng và đường truyền ánh sáng | 6 | 8 | HK1×1 | 13 |
+| Chương V · Ánh sáng | p7-light-shadow | `p7-shadow` giải thích vùng tối và bóng | 9 | 8 | HK1×1 | 16 |
 | Chương V · Ánh sáng | p7-eratosthenes | `p7-er-angle` góc bóng bằng góc ở tâm nhờ tia nắng song song | 5 | 6 | — | 10 |
 | Chương V · Ánh sáng | p7-eratosthenes | `p7-er-compute` tính chu vi Trái Đất bằng tỉ lệ góc : 360° | 5 | 6 | — | 10 |
-| Chương V · Ánh sáng | p7-reflection | `p7-reflect-law` dùng định luật phản xạ ánh sáng | 9 | 6 | HK1×2 | 14 |
-| Chương V · Ánh sáng | p7-reflection | `p7-mirror` xác định ảnh qua gương phẳng | 6 | 6 | — | 11 |
-| Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-count` đếm số ảnh qua hai gương ghép góc | 6 | 6 | — | 11 |
-| Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-flip` ảnh đảo hay không qua phản xạ chẵn lẻ lần, gương song song | 5 | 6 | — | 10 |
-| Chương V · Ánh sáng | p7-periscope | `p7-ps-path` vẽ đường tia qua kính tiềm vọng hai gương song song | 5 | 6 | — | 10 |
-| Chương V · Ánh sáng | p7-periscope | `p7-ps-tilt` gương lệch x° thì tia lệch 2x° | 5 | 6 | — | 10 |
+| Chương V · Ánh sáng | p7-reflection | `p7-reflect-law` dùng định luật phản xạ ánh sáng | 9 | 8 | HK1×2 | 16 |
+| Chương V · Ánh sáng | p7-reflection | `p7-mirror` xác định ảnh qua gương phẳng | 6 | 8 | — | 13 |
+| Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-count` đếm số ảnh qua hai gương ghép góc | 6 | 8 | — | 13 |
+| Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-flip` ảnh đảo hay không qua phản xạ chẵn lẻ lần, gương song song | 5 | 8 | — | 12 |
+| Chương V · Ánh sáng | p7-periscope | `p7-ps-path` vẽ đường tia qua kính tiềm vọng hai gương song song | 5 | 8 | — | 12 |
+| Chương V · Ánh sáng | p7-periscope | `p7-ps-tilt` gương lệch x° thì tia lệch 2x° | 5 | 8 | — | 12 |
 | Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-cone` dựng vùng nhìn thấy qua gương từ ảnh của mắt | 4 | 6 | — | 9 |
 | Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-safe` nhận ra vùng mù và chọn chỗ chờ an toàn cạnh xe lớn | 6 | 6 | — | 11 |
 | Chương VI · Từ | p7-magnet | `p7-magnet-poles` cực và vật liệu bị nam châm hút | 8 | 6 | HK1×1, ghk2×1, hk2×1, t1×3 | 13 |
@@ -95,7 +95,7 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 | Chương VI · Từ | p7-electromagnet | `p7-em-poles` xác định và đổi cực nam châm điện | 4 | 6 | — | 9 |
 | Chương VI · Từ | p7-electromagnet-turns | `p7-et-ratio` số ghim tỉ lệ thuận gần đúng với số vòng dây | 6 | 6 | — | 11 |
 | Chương VI · Từ | p7-electromagnet-turns | `p7-et-limits` giới hạn của tỉ lệ thuận và an toàn khi làm thí nghiệm | 4 | 6 | — | 9 |
-| Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 16 | 6 | — | 21 |
+| Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 16 | 8 | — | 23 |
 
 36 kỹ năng, 246 câu bài đã gắn kỹ năng.
 
