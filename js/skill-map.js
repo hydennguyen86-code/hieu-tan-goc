@@ -1663,7 +1663,9 @@
     S('b11-nv-why', 'b11-nerve', 'hiểu xung thần kinh, synapse và cung phản xạ', 'understanding nerve pulses, synapses and reflex arcs', 'b11nv-c1 b11nv-p1 b11nv-p2 b11nv-p3 b11nv-a1'),
     S('b11-nv-act', 'b11-nerve', 'tính thời gian xung chạy và độ đổi điện thế', 'working out pulse time and voltage change', 'b11nv-c2 b11nv-p4 b11nv-p5 b11nv-p6 b11nv-a2 b11nv-a3'),
     S('b11-bh-why', 'b11-behavior', 'phân biệt tập tính bẩm sinh, học được và các kiểu học', 'telling inborn from learned behaviour, and kinds of learning', 'b11bh-c1 b11bh-p1 b11bh-p2 b11bh-p3 b11bh-a1'),
-    S('b11-bh-act', 'b11-behavior', 'tính đường bay từ điệu múa của ong và đà quen nhờn', 'working out flight from a bee dance, and habituation', 'b11bh-c2 b11bh-p4 b11bh-p5 b11bh-p6 b11bh-a2 b11bh-a3')
+    S('b11-bh-act', 'b11-behavior', 'tính đường bay từ điệu múa của ong và đà quen nhờn', 'working out flight from a bee dance, and habituation', 'b11bh-c2 b11bh-p4 b11bh-p5 b11bh-p6 b11bh-a2 b11bh-a3'),
+    S('b11-pg-why', 'b11-plant-growth', 'chỉ ra nơi cây lớn lên, vai trò hormone và lúc ra hoa', 'finding where plants grow, what hormones do and when they flower', 'b11pg-c1 b11pg-p1 b11pg-p2 b11pg-p3 b11pg-a1'),
+    S('b11-pg-act', 'b11-plant-growth', 'tính tuổi cây từ vòng gỗ và chiều cao măng', 'working out tree age from rings and bamboo height', 'b11pg-c2 b11pg-p4 b11pg-p5 b11pg-p6 b11pg-a2 b11pg-a3')
   ];
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
