@@ -2314,6 +2314,10 @@ KL.defineManifest({
     { id: 'b10-prokaryote', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Vi khuẩn tím, vi khuẩn hồng', en: 'Purple bacteria, pink bacteria' },
       ref: { vi: 'Sinh học 10 · Tế bào nhân sơ', en: 'Biology 10 · Prokaryotic cells' },
-      prerequisites: ['b10-cell', 'b10-biomolecules'], related: ['b10-microbes'] }
+      prerequisites: ['b10-cell', 'b10-biomolecules'], related: ['b10-microbes'] },
+    { id: 'b10-organelles', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Chuyến hàng dài một mét', en: 'A delivery one metre long' },
+      ref: { vi: 'Sinh học 10 · Tế bào nhân thực: khung xương, lysosome, không bào', en: 'Biology 10 · Eukaryotic cells: cytoskeleton, lysosomes, vacuoles' },
+      prerequisites: ['b10-cell', 'b10-biomolecules'], related: ['b11-nerve', 'b10-cell-cycle'] }
   ]
 });
