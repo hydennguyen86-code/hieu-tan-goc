@@ -1819,7 +1819,9 @@
     S('b11-nt-why', 'b11-pitcher', 'biết cây lấy nitrogen từ đâu', 'knowing where a plant gets nitrogen', 'b11nt-c1 b11nt-p1 b11nt-p2 b11nt-p3 b11nt-a1'),
     S('b11-nt-act', 'b11-pitcher', 'nhận ra kiểu bẫy của cây', 'recognising a plant’s kind of trap', 'b11nt-c2 b11nt-p4 b11nt-p5 b11nt-p6 b11nt-a2 b11nt-a3'),
     S('b11-sl-why', 'b11-sleep', 'biết điều gì làm mình buồn ngủ', 'knowing what makes you sleepy', 'b11sl-c1 b11sl-p1 b11sl-p2 b11sl-p3 b11sl-a1'),
-    S('b11-sl-act', 'b11-sleep', 'nhận ra các giai đoạn của giấc ngủ', 'recognising the stages of sleep', 'b11sl-c2 b11sl-p4 b11sl-p5 b11sl-p6 b11sl-a2 b11sl-a3')
+    S('b11-sl-act', 'b11-sleep', 'nhận ra các giai đoạn của giấc ngủ', 'recognising the stages of sleep', 'b11sl-c2 b11sl-p4 b11sl-p5 b11sl-p6 b11sl-a2 b11sl-a3'),
+    S('b11-mu-why', 'b11-muscle', 'biết cơ lấy năng lượng từ đâu', 'knowing where muscle gets its energy', 'b11mu-c1 b11mu-p1 b11mu-p2 b11mu-p3 b11mu-a1'),
+    S('b11-mu-act', 'b11-muscle', 'nhận ra cơ nào đang kéo', 'recognising which muscle pulls', 'b11mu-c2 b11mu-p4 b11mu-p5 b11mu-p6 b11mu-a2 b11mu-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1868,7 +1870,9 @@
     S('p12-bd-why', 'p12-bands', 'nhận ra chất dẫn điện, bán dẫn, cách điện từ bề rộng khe', 'telling conductors, semiconductors and insulators by the gap', 'p12bd-c1 p12bd-p1 p12bd-p2 p12bd-p3 p12bd-a1'),
     S('p12-bd-act', 'p12-bands', 'đoán màu đèn LED từ bề rộng khe', 'predicting an LED’s colour from its gap', 'p12bd-c2 p12bd-p4 p12bd-p5 p12bd-p6 p12bd-a2 p12bd-a3'),
     S('p12-bn-why', 'p12-heatpump', 'biết chỗ nào hút nhiệt, chỗ nào nhả nhiệt', 'knowing which part takes in or gives out heat', 'p12bn-c1 p12bn-p1 p12bn-p2 p12bn-p3 p12bn-a1'),
-    S('p12-bn-act', 'p12-heatpump', 'đoán cả phòng mát đi hay nóng lên', 'predicting whether the room cools or warms', 'p12bn-c2 p12bn-p4 p12bn-p5 p12bn-p6 p12bn-a2 p12bn-a3')
+    S('p12-bn-act', 'p12-heatpump', 'đoán cả phòng mát đi hay nóng lên', 'predicting whether the room cools or warms', 'p12bn-c2 p12bn-p4 p12bn-p5 p12bn-p6 p12bn-a2 p12bn-a3'),
+    S('p12-fd-why', 'p12-freezedry', 'nhận ra chất đổi thể kiểu nào', 'telling which change of state is happening', 'p12fd-c1 p12fd-p1 p12fd-p2 p12fd-p3 p12fd-a1'),
+    S('p12-fd-act', 'p12-freezedry', 'đoán thể của nước theo nhiệt độ, áp suất', 'predicting the state of water from temperature and pressure', 'p12fd-c2 p12fd-p4 p12fd-p5 p12fd-p6 p12fd-a2 p12fd-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -1925,7 +1929,9 @@
     S('c12-ix-why', 'c12-indigo', 'biết chàm đang tan hay đang là hạt', 'telling dissolved indigo from solid specks', 'c12ix-c1 c12ix-p1 c12ix-p2 c12ix-p3 c12ix-a1'),
     S('c12-ix-act', 'c12-indigo', 'biết màu đổi do oxygen, chất khử hay cọ xát', 'telling oxygen, reducing agents and rubbing apart', 'c12ix-c2 c12ix-p4 c12ix-p5 c12ix-p6 c12ix-a2 c12ix-a3'),
     S('c12-bp-why', 'c12-bioplastic', 'đoán món nhựa nào mục khi ủ nóng', 'predicting which plastics rot in hot compost', 'c12bp-c1 c12bp-p1 c12bp-p2 c12bp-p3 c12bp-a1'),
-    S('c12-bp-act', 'c12-bioplastic', 'biết nơi vứt làm đổi số phận nhựa', 'knowing how the place changes a plastic’s fate', 'c12bp-c2 c12bp-p4 c12bp-p5 c12bp-p6 c12bp-a2 c12bp-a3')
+    S('c12-bp-act', 'c12-bioplastic', 'biết nơi vứt làm đổi số phận nhựa', 'knowing how the place changes a plastic’s fate', 'c12bp-c2 c12bp-p4 c12bp-p5 c12bp-p6 c12bp-a2 c12bp-a3'),
+    S('c12-ph-why', 'c12-photochromic', 'đoán kính sẫm lại hay trong lại', 'predicting whether the lens darkens or clears', 'c12ph-c1 c12ph-p1 c12ph-p2 c12ph-p3 c12ph-a1'),
+    S('c12-ph-act', 'c12-photochromic', 'nhận ra hạt nào cho, hạt nào nhận electron', 'telling which particle gives and which takes electrons', 'c12ph-c2 c12ph-p4 c12ph-p5 c12ph-p6 c12ph-a2 c12ph-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
