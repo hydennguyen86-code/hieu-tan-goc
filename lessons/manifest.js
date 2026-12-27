@@ -1790,6 +1790,10 @@ KL.defineManifest({
     { id: 'c11-ph', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'pH kém 1 là chênh bao nhiêu?', en: 'What does one step of pH mean?' },
       ref: { vi: 'Hoá học 11 · Chương 1 Bài 2', en: 'Chemistry 11 · Chapter 1 Lesson 2' },
-      prerequisites: ['c11-equilibrium'], related: ['c8-acids-bases'] }
+      prerequisites: ['c11-equilibrium'], related: ['c8-acids-bases'] },
+    { id: 'c11-nitrogen', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Nitrogen và ammonia: mở khoá không khí', en: 'Nitrogen and ammonia: unlocking the air' },
+      ref: { vi: 'Hoá học 11 · Chương 2 Bài 4, 5', en: 'Chemistry 11 · Chapter 2 Lessons 4, 5' },
+      prerequisites: ['c11-equilibrium'], related: ['c8-fertilizers', 'c10-redox'] }
   ]
 });
