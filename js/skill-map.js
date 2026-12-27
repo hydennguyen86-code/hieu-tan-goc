@@ -1735,7 +1735,17 @@
     S('c12-po-why', 'c12-polymer', 'phân biệt trùng hợp, trùng ngưng và nhựa nhiệt dẻo, nhiệt rắn', 'telling addition from condensation and thermoplastics from thermosets', 'c12po-c1 c12po-p1 c12po-p2 c12po-p3 c12po-a1'),
     S('c12-po-act', 'c12-polymer', 'tính số mắt xích và lượng monomer cần dùng', 'working out the number of units and the monomer needed', 'c12po-c2 c12po-p4 c12po-p5 c12po-p6 c12po-a2 c12po-a3'),
     S('c12-ma-why', 'c12-materials', 'phân biệt chất dẻo, tơ, cao su, composite và nguồn gốc của sợi', 'telling plastics, fibres, rubber and composites apart, and where fibres come from', 'c12ma-c1 c12ma-p1 c12ma-p2 c12ma-p3 c12ma-a1'),
-    S('c12-ma-act', 'c12-materials', 'tính lượng nhựa tái chế và số lần dùng để có lợi', 'working out recycled plastic and how long until reuse pays off', 'c12ma-c2 c12ma-p4 c12ma-p5 c12ma-p6 c12ma-a2 c12ma-a3')
+    S('c12-ma-act', 'c12-materials', 'tính lượng nhựa tái chế và số lần dùng để có lợi', 'working out recycled plastic and how long until reuse pays off', 'c12ma-c2 c12ma-p4 c12ma-p5 c12ma-p6 c12ma-a2 c12ma-a3'),
+    S('c12-vo-why', 'c12-battery', 'dùng thế điện cực để đoán phản ứng và cực của pin', 'using electrode potentials to predict reactions and poles', 'c12vo-c1 c12vo-p1 c12vo-p2 c12vo-p3 c12vo-a1'),
+    S('c12-vo-act', 'c12-battery', 'tính sức điện động chuẩn và thời gian dùng pin', 'working out standard cell voltage and battery life', 'c12vo-c2 c12vo-p4 c12vo-p5 c12vo-p6 c12vo-a2 c12vo-a3'),
+    S('c12-el-why', 'c12-electrolysis', 'đoán chất sinh ra ở hai cực và cách nối khi mạ điện', 'predicting what forms at each pole and how to wire electroplating', 'c12el-c1 c12el-p1 c12el-p2 c12el-p3 c12el-a1'),
+    S('c12-el-act', 'c12-electrolysis', 'tính khối lượng kim loại bám ra theo dòng điện và thời gian', 'working out the metal formed from current and time', 'c12el-c2 c12el-p4 c12el-p5 c12el-p6 c12el-a2 c12el-a3'),
+    S('c12-ml-why', 'c12-metals', 'giải thích tính chất kim loại bằng electron tự do', 'explaining metal properties with free electrons', 'c12ml-c1 c12ml-p1 c12ml-p2 c12ml-p3 c12ml-a1'),
+    S('c12-ml-act', 'c12-metals', 'tính khối lượng thanh kim loại sau phản ứng và khối lượng riêng', 'working out a bar’s change in mass and density', 'c12ml-c2 c12ml-p4 c12ml-p5 c12ml-p6 c12ml-a2 c12ml-a3'),
+    S('c12-co-why', 'c12-corrosion', 'giải thích ăn mòn điện hoá và chọn cách bảo vệ', 'explaining electrochemical corrosion and choosing protection', 'c12co-c1 c12co-p1 c12co-p2 c12co-p3 c12co-a1'),
+    S('c12-co-act', 'c12-corrosion', 'tính lượng vàng trong hợp kim và thời hạn thay kẽm', 'working out gold in an alloy and zinc replacement time', 'c12co-c2 c12co-p4 c12co-p5 c12co-p6 c12co-a2 c12co-a3'),
+    S('c12-ex-why', 'c12-extraction', 'chọn cách tách kim loại theo thế điện cực', 'choosing how to extract a metal by its potential', 'c12ex-c1 c12ex-p1 c12ex-p2 c12ex-p3 c12ex-a1'),
+    S('c12-ex-act', 'c12-extraction', 'tính lượng kim loại lấy được từ quặng', 'working out the metal obtained from an ore', 'c12ex-c2 c12ex-p4 c12ex-p5 c12ex-p6 c12ex-a2 c12ex-a3')
   ];
   KL.skillMap = { hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

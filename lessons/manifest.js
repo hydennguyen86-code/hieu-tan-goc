@@ -2030,6 +2030,26 @@ KL.defineManifest({
     { id: 'c12-materials', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Chiếc áo làm từ chai nước', en: 'A shirt made from water bottles' },
       ref: { vi: 'Hoá học 12 · Chương 4 Bài 13', en: 'Chemistry 12 · Chapter 4 Lesson 13' },
-      prerequisites: ['c12-polymer'], related: ['c12-starch', 'c11-unsaturated'] }
+      prerequisites: ['c12-polymer'], related: ['c12-starch', 'c11-unsaturated'] },
+    { id: 'c12-battery', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Quả chanh thắp sáng đèn', en: 'Lemons that light a lamp' },
+      ref: { vi: 'Hoá học 12 · Chương 5 Bài 15', en: 'Chemistry 12 · Chapter 5 Lesson 15' },
+      prerequisites: ['c12-materials'], related: ['c10-redox'] },
+    { id: 'c12-electrolysis', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Khi nhôm quý hơn vàng', en: 'When aluminium beat gold' },
+      ref: { vi: 'Hoá học 12 · Chương 5 Bài 16', en: 'Chemistry 12 · Chapter 5 Lesson 16' },
+      prerequisites: ['c12-battery'], related: ['c10-redox'] },
+    { id: 'c12-metals', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Đập hoài mà vàng không vỡ', en: 'Gold that will not shatter' },
+      ref: { vi: 'Hoá học 12 · Chương 6 Bài 18–19', en: 'Chemistry 12 · Chapter 6 Lessons 18–19' },
+      prerequisites: ['c12-battery'], related: ['c9-metals'] },
+    { id: 'c12-corrosion', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Những miếng kẽm dưới vỏ tàu', en: 'Zinc plates under the ship' },
+      ref: { vi: 'Hoá học 12 · Chương 6 Bài 21–22', en: 'Chemistry 12 · Chapter 6 Lessons 21–22' },
+      prerequisites: ['c12-metals', 'c12-battery'], related: ['c9-extraction-alloys'] },
+    { id: 'c12-extraction', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Đãi cát tìm vàng', en: 'Panning for gold' },
+      ref: { vi: 'Hoá học 12 · Chương 6 Bài 20', en: 'Chemistry 12 · Chapter 6 Lesson 20' },
+      prerequisites: ['c12-metals', 'c12-electrolysis'], related: ['c9-extraction-alloys'] }
   ]
 });
