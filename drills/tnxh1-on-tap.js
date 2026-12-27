@@ -21,7 +21,7 @@
     var right = options[0], list = options.slice(1);
     right.correct = true;
     list.splice(at, 0, right);
-    var x = { id: id, type: 'mcq', kind: kind, level: id.replace(/-de\d$/, ''), review: review, prompt: { vi: pVi, en: pEn }, options: list, explain: { vi: eVi, en: eEn } };
+    var x = { id: id, type: 'mcq', kind: kind, level: id.replace(/-(de|tt)\d$/, ''), review: review, prompt: { vi: pVi, en: pEn }, options: list, explain: { vi: eVi, en: eEn } };
     if (figure) x.figure = figure;
     return x;
   }
@@ -145,6 +145,9 @@
       o('Khi trời nắng', 'When it is sunny', 'Nắng chói thì không thấy sao. Con đừng nhìn thẳng Mặt Trời, hại mắt lắm.', 'Bright sunlight hides the stars. Never look straight at the Sun, it harms your eyes.', pic(box(20, 16, 120, 88, DAY, INK, 10) + sun(80, 60, 20), 'Ô trời xanh có Mặt Trời.', 'A blue sky with the Sun.')) // lỗi: tưởng trời sáng thì nhìn rõ sao hơn
     ], 'Ban ngày sao vẫn ở trên trời, nhưng nắng chói quá nên không thấy.', 'By day the stars are still there, but the sunlight is too bright.', FIG.wish)
   ];
+
+  /** Bộ vẽ dùng chung cho drills/tnxh1-ung-dung-1.js (nạp sau tệp này). */
+  KL.tnxh1Ve = { o: o, q: q, lv: lv, g: g, fig: fig, pic: pic, arr: arr, tx: tx, sw: sw, ln: ln, box: box, dot: dot, path: path, kid: kid, eye: eye, ear: ear, sun: sun, star: star, moon: moon, house: house, palm: palm, DAY: DAY, DARK: DARK, INK: INK, SOFT: SOFT };
 
   KL.tnxh1OnTapDrills = [
     { id: 'tnxh1-ot-giac-quan-bau-troi', title: { vi: 'Tự nhiên và Xã hội 1 · Giác quan và bầu trời', en: 'Nature and Society 1 · Our senses and the sky' }, goal: GOAL,

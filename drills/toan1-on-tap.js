@@ -19,7 +19,7 @@
     var right = options[0], list = options.slice(1);
     right.correct = true;
     list.splice(at, 0, right);
-    var x = { id: id, type: 'mcq', kind: kind, level: id.replace(/-de\d$/, ''), review: review, prompt: { vi: pVi, en: pEn }, options: list, explain: { vi: eVi, en: eEn } };
+    var x = { id: id, type: 'mcq', kind: kind, level: id.replace(/-(de|tt)\d$/, ''), review: review, prompt: { vi: pVi, en: pEn }, options: list, explain: { vi: eVi, en: eEn } };
     if (figure) x.figure = figure;
     return x;
   }
@@ -242,6 +242,9 @@
       o('7 xe', '7 cars', 'Số này chưa bớt đủ xe. Con đếm lại các xe còn trong bãi nhé.', 'This does not take away enough. Count the cars still parked.', pn(7)) // lỗi: đếm lùi cả số 10
     ], 'Bớt đi thì làm phép trừ. Thử lại: 6 + 4 = 10.', 'Taking away means subtract. Check: 6 + 4 = 10.', FIG.cars)
   ];
+
+  /** Bộ vẽ dùng chung cho drills/toan1-ung-dung-1.js (nạp sau tệp này). */
+  KL.toan1Ve = { o: o, q: q, lv: lv, g: g, fig: fig, pic: pic, arr: arr, tx: tx, sw: sw, ln: ln, box: box, dot: dot, path: path, row: row, chick: chick, kid: kid, rabbit: rabbit, berry: berry, egg: egg, hat: hat, bead: bead, sweet: sweet, frog: frog, pn: pn, pt: pt, baskets: baskets, TICK: TICK, CROSS: CROSS, INK: INK, SOFT: SOFT };
 
   KL.toan1OnTapDrills = [
     { id: 'toan1-ot-dem-so-sanh', title: { vi: 'Toán 1 · Đếm và so sánh đến 10', en: 'Maths 1 · Counting and comparing to 10' }, goal: GOAL,
