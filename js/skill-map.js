@@ -1509,7 +1509,9 @@
     S('m10-bn-why', 'm10-binomial', 'vì sao hệ số khai triển là số tổ hợp', 'why expansion coefficients are combinations', 'm10bn-c1 m10bn-p1 m10bn-p2 m10bn-p3 m10bn-a1'),
     S('m10-bn-act', 'm10-binomial', 'khai triển luỹ thừa bậc bốn, bậc năm và tính gần đúng', 'expanding fourth and fifth powers and estimating', 'm10bn-c2 m10bn-p4 m10bn-p5 m10bn-p6 m10bn-a2 m10bn-a3'),
     S('m10-cp-why', 'm10-classical-probability', 'vì sao công thức cổ điển cần các kết quả đồng khả năng', 'why the classical formula needs equally likely outcomes', 'm10cp-c1 m10cp-p1 m10cp-p2 m10cp-p3 m10cp-a1'),
-    S('m10-cp-act', 'm10-classical-probability', 'mô tả không gian mẫu, biến cố đối và tính xác suất đơn giản', 'describing sample spaces and complements and finding simple probabilities', 'm10cp-c2 m10cp-p4 m10cp-p5 m10cp-p6 m10cp-a2 m10cp-a3')
+    S('m10-cp-act', 'm10-classical-probability', 'mô tả không gian mẫu, biến cố đối và tính xác suất đơn giản', 'describing sample spaces and complements and finding simple probabilities', 'm10cp-c2 m10cp-p4 m10cp-p5 m10cp-p6 m10cp-a2 m10cp-a3'),
+    S('m10-pp-why', 'm10-probability-practice', 'vì sao nên chọn cách đếm hay dùng biến cố đối', 'why to choose a counting method or the complement', 'm10pp-c1 m10pp-p1 m10pp-p2 m10pp-p3 m10pp-a1'),
+    S('m10-pp-act', 'm10-probability-practice', 'tính xác suất bằng tổ hợp, sơ đồ cây và biến cố đối', 'finding probabilities with combinations, trees and complements', 'm10pp-c2 m10pp-p4 m10pp-p5 m10pp-p6 m10pp-a2 m10pp-a3')
   ];
   var ly10 = [
     S('p10-dv-why', 'p10-displacement-velocity', 'phân biệt quãng đường với độ dịch chuyển, tốc độ với vận tốc', 'telling distance from displacement and speed from velocity', 'p10dv-c1 p10dv-p1 p10dv-p2 p10dv-p3 p10dv-a1'),

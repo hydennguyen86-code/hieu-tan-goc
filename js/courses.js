@@ -227,7 +227,7 @@
         { title: { vi: 'Chương VI · Hàm số, đồ thị và ứng dụng', en: 'Chapter VI · Functions, graphs and uses' }, ids: ['m10-functions', 'm10-quadratic-function', 'm10-quadratic-sign', 'm10-radical-equations'] },
         { title: { vi: 'Chương VII · Phương pháp toạ độ trong mặt phẳng', en: 'Chapter VII · Coordinates in the plane' }, ids: ['m10-line-equation', 'm10-line-positions', 'm10-circle-equation', 'm10-conics'] },
         { title: { vi: 'Chương VIII · Đại số tổ hợp', en: 'Chapter VIII · Combinatorics' }, ids: ['m10-counting-rules', 'm10-permutations', 'm10-binomial'] },
-        { title: { vi: 'Chương IX · Tính xác suất theo định nghĩa cổ điển', en: 'Chapter IX · Classical probability' }, ids: ['m10-classical-probability'] }
+        { title: { vi: 'Chương IX · Tính xác suất theo định nghĩa cổ điển', en: 'Chapter IX · Classical probability' }, ids: ['m10-classical-probability', 'm10-probability-practice'] }
       ] },
     { id: 'vatly10', grade: 10, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 10', en: 'Grade 10 physics' },

@@ -1826,6 +1826,10 @@ KL.defineManifest({
     { id: 'm10-classical-probability', grade: 10, subject: 'math', owner: 'Codex',
       title: { vi: 'Biến cố và định nghĩa cổ điển của xác suất', en: 'Events and classical probability' },
       ref: { vi: 'Toán 10 tập hai · Chương IX Bài 26', en: 'Math 10 Volume 2 · Chapter IX Lesson 26' },
-      prerequisites: ['m10-sets', 'm10-counting-rules'], related: ['m9-sample-space'] }
+      prerequisites: ['m10-sets', 'm10-counting-rules'], related: ['m9-sample-space'] },
+    { id: 'm10-probability-practice', grade: 10, subject: 'math', owner: 'Codex',
+      title: { vi: 'Thực hành tính xác suất', en: 'Probability in practice' },
+      ref: { vi: 'Toán 10 tập hai · Chương IX Bài 27', en: 'Math 10 Volume 2 · Chapter IX Lesson 27' },
+      prerequisites: ['m10-classical-probability', 'm10-permutations'], related: [] }
   ]
 });
