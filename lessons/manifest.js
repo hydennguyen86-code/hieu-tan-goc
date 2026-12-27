@@ -2118,6 +2118,10 @@ KL.defineManifest({
     { id: 'b12-cytoplasmic', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Tìm tên một liệt sĩ', en: 'Finding a fallen soldier’s name' },
       ref: { vi: 'Sinh học 12 · Bài 15', en: 'Biology 12 · Lesson 15' },
-      prerequisites: ['b12-sex-linked', 'b12-mendel', 'b12-human-genetics'], related: ['b10-cell'] }
+      prerequisites: ['b12-sex-linked', 'b12-mendel', 'b12-human-genetics'], related: ['b10-cell'] },
+    { id: 'b12-environment', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Mèo Xiêm sinh ra trắng muốt', en: 'Siamese kittens are born white' },
+      ref: { vi: 'Sinh học 12 · Bài 16', en: 'Biology 12 · Lesson 16' },
+      prerequisites: ['b12-gene', 'b12-mutation', 'b12-genetech'], related: ['b9-translation-mutation'] }
   ]
 });

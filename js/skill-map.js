@@ -1782,7 +1782,9 @@
     S('b12-hg-why', 'b12-human-genetics', 'đọc phả hệ nhỏ và tính khả năng con bệnh', 'reading small family trees and the chance of an ill child', 'b12hg-c1 b12hg-p1 b12hg-p2 b12hg-p3 b12hg-a1'),
     S('b12-hg-act', 'b12-human-genetics', 'tính số bé tìm ra nhờ sàng lọc và tỉ lệ cặp sinh đôi giống nhau', 'working out babies found by screening and matching twins', 'b12hg-c2 b12hg-p4 b12hg-p5 b12hg-p6 b12hg-a2 b12hg-a3'),
     S('b12-cy-why', 'b12-cytoplasmic', 'đoán màu cây con của cây lá loang và tìm chỗ của gene', 'predicting seedlings of patchy plants and placing the gene', 'b12cy-c1 b12cy-p1 b12cy-p2 b12cy-p3 b12cy-a1'),
-    S('b12-cy-act', 'b12-cytoplasmic', 'tính số tổ tiên không truyền ti thể và số bản DNA', 'working out ancestors and copies of DNA', 'b12cy-c2 b12cy-p4 b12cy-p5 b12cy-p6 b12cy-a2 b12cy-a3')
+    S('b12-cy-act', 'b12-cytoplasmic', 'tính số tổ tiên không truyền ti thể và số bản DNA', 'working out ancestors and copies of DNA', 'b12cy-c2 b12cy-p4 b12cy-p5 b12cy-p6 b12cy-a2 b12cy-a3'),
+    S('b12-en-why', 'b12-environment', 'phân biệt gene với môi trường và nhận ra cách tạo giống', 'telling genes from surroundings and spotting how varieties are made', 'b12en-c1 b12en-p1 b12en-p2 b12en-p3 b12en-a1'),
+    S('b12-en-act', 'b12-environment', 'tính con lai vượt trung bình bố mẹ và phần trăm sức của giống', 'working out hybrid gain and per cent of potential', 'b12en-c2 b12en-p4 b12en-p5 b12en-p6 b12en-a2 b12en-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
