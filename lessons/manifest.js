@@ -2026,6 +2026,10 @@ KL.defineManifest({
     { id: 'c12-polymer', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Giọt keo 502 cứng lại nhờ gì?', en: 'What makes superglue set?' },
       ref: { vi: 'Hoá học 12 · Chương 4 Bài 12', en: 'Chemistry 12 · Chapter 4 Lesson 12' },
-      prerequisites: ['c12-protein'], related: ['c11-unsaturated', 'c12-starch'] }
+      prerequisites: ['c12-protein'], related: ['c11-unsaturated', 'c12-starch'] },
+    { id: 'c12-materials', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chiếc áo làm từ chai nước', en: 'A shirt made from water bottles' },
+      ref: { vi: 'Hoá học 12 · Chương 4 Bài 13', en: 'Chemistry 12 · Chapter 4 Lesson 13' },
+      prerequisites: ['c12-polymer'], related: ['c12-starch', 'c11-unsaturated'] }
   ]
 });
