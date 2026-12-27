@@ -1675,5 +1675,18 @@
     S('b11-wb-why', 'b11-whole-body', 'nối các hệ cơ quan ở người và các quá trình ở cây', 'linking body systems and plant processes', 'b11wb-c1 b11wb-p1 b11wb-p2 b11wb-p3 b11wb-a1'),
     S('b11-wb-act', 'b11-whole-body', 'tính lượng máu tim bơm lúc nghỉ và lúc chạy', 'working out blood pumped at rest and when running', 'b11wb-c2 b11wb-p4 b11wb-p5 b11wb-p6 b11wb-a2 b11wb-a3')
   ];
-  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
+  /* ---------- Vật lí 12 ---------- */
+  var ly12 = [
+    S('p12-st-why', 'p12-states', 'giải thích ba thể và sự chuyển thể bằng mô hình hạt', 'explaining states and their changes with particles', 'p12st-c1 p12st-p1 p12st-p2 p12st-p3 p12st-a1'),
+    S('p12-st-act', 'p12-states', 'đọc đồ thị đun nóng và tính nhiệt làm nóng chảy', 'reading a heating graph and finding the heat of melting', 'p12st-c2 p12st-p4 p12st-p5 p12st-p6 p12st-a2 p12st-a3'),
+    S('p12-ie-why', 'p12-internal', 'phân biệt nội năng, nhiệt và công', 'telling internal energy, heat and work apart', 'p12ie-c1 p12ie-p1 p12ie-p2 p12ie-p3 p12ie-a1'),
+    S('p12-ie-act', 'p12-internal', 'dùng ΔU = A + Q và tính hiệu suất động cơ', 'using ΔU = A + Q and finding engine efficiency', 'p12ie-c2 p12ie-p4 p12ie-p5 p12ie-p6 p12ie-a2 p12ie-a3'),
+    S('p12-tp-why', 'p12-temperature', 'đoán chiều truyền nhiệt và hiểu cân bằng nhiệt', 'predicting heat flow and understanding thermal equilibrium', 'p12tp-c1 p12tp-p1 p12tp-p2 p12tp-p3 p12tp-a1'),
+    S('p12-tp-act', 'p12-temperature', 'đổi thang nhiệt độ và đo cho đúng', 'converting scales and measuring well', 'p12tp-c2 p12tp-p4 p12tp-p5 p12tp-p6 p12tp-a2 p12tp-a3'),
+    S('p12-hc-why', 'p12-heat-capacity', 'hiểu nhiệt dung riêng qua so sánh hai vật', 'understanding specific heat by comparing bodies', 'p12hc-c1 p12hc-p1 p12hc-p2 p12hc-p3 p12hc-a1'),
+    S('p12-hc-act', 'p12-heat-capacity', 'tính nhiệt lượng và thời gian đun nóng', 'working out heat and heating time', 'p12hc-c2 p12hc-p4 p12hc-p5 p12hc-p6 p12hc-a2 p12hc-a3'),
+    S('p12-lh-why', 'p12-latent', 'hiểu nhiệt thu vào, toả ra khi đổi thể', 'understanding heat taken in and given out in changes of state', 'p12lh-c1 p12lh-p1 p12lh-p2 p12lh-p3 p12lh-a1'),
+    S('p12-lh-act', 'p12-latent', 'tính nhiệt nóng chảy và nhiệt hoá hơi', 'working out heat of melting and vaporising', 'p12lh-c2 p12lh-p4 p12lh-p5 p12lh-p6 p12lh-a2 p12lh-a3')
+  ];
+  KL.skillMap = { vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

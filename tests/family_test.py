@@ -84,7 +84,7 @@ class FamilyMode(unittest.TestCase):
 
     def test_pin_file_parsing_and_stable_ids(self):
         people, problems = family.parse_pins(PINS + "Bad line\nAn | 13 | 1234\nBé | 3 | 12\nCi | 0 | 1234\n")
-        self.assertEqual(len(problems), 4, "grades outside 1-11 are refused")
+        self.assertEqual(len(problems), 4, "grades outside 1-12 are refused")
         self.assertEqual({p["name"]: p["grade"] for p in people.values()}, {"Kali": 7, "Soda": 3, "Bố mẹ": None})
         people, problems = family.parse_pins(PINS + "Tư | lớp 4 | 4444\nNăm | 5 | 5555\nChín | 9 | 6666\n")
         self.assertEqual((problems, {p["name"]: p["grade"] for p in people.values() if p["grade"] not in (3, 7, None)}),

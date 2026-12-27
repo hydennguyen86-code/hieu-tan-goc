@@ -1918,6 +1918,26 @@ KL.defineManifest({
     { id: 'b11-whole-body', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Leo cầu thang, cả người cùng mệt', en: 'Climb the stairs and all of you tires' },
       ref: { vi: 'Sinh học 11 · Chương 5 Bài 28–29', en: 'Biology 11 · Chapter 5 Lessons 28–29' },
-      prerequisites: ['b11-excretion'], related: ['b11-circulation', 'b11-photosynthesis'] }
+      prerequisites: ['b11-excretion'], related: ['b11-circulation', 'b11-photosynthesis'] },
+    { id: 'p12-states', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Vặn lửa to, canh có mau chín?', en: 'Turn up the flame: is soup done sooner?' },
+      ref: { vi: 'Vật lí 12 · Chương I Bài 1', en: 'Physics 12 · Chapter I Lesson 1' },
+      prerequisites: [], related: ['p8-thermal-energy', 'c6-states'] },
+    { id: 'p12-internal', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bẻ sợi kẽm, chỗ gập nóng hổi', en: 'Bend a wire and the bend gets hot' },
+      ref: { vi: 'Vật lí 12 · Chương I Bài 2', en: 'Physics 12 · Chapter I Lesson 2' },
+      prerequisites: ['p12-states'], related: ['p8-heat-transfer'] },
+    { id: 'p12-temperature', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Sàn gỗ ấm chân, sàn gạch buốt chân', en: 'Wood feels warm, tiles feel freezing' },
+      ref: { vi: 'Vật lí 12 · Chương I Bài 3', en: 'Physics 12 · Chapter I Lesson 3' },
+      prerequisites: ['p12-internal'], related: ['p8-heat-transfer'] },
+    { id: 'p12-heat-capacity', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Vỏ bánh bao ấm, nhân bỏng lưỡi', en: 'A warm bun with a scalding filling' },
+      ref: { vi: 'Vật lí 12 · Chương I Bài 4', en: 'Physics 12 · Chapter I Lesson 4' },
+      prerequisites: ['p12-temperature'], related: ['p8-thermal-energy'] },
+    { id: 'p12-latent', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Hơi nồi cơm bỏng hơn nước sôi', en: 'Steam burns worse than boiling water' },
+      ref: { vi: 'Vật lí 12 · Chương I Bài 5–6', en: 'Physics 12 · Chapter I Lessons 5–6' },
+      prerequisites: ['p12-heat-capacity'], related: ['p12-states'] }
   ]
 });
