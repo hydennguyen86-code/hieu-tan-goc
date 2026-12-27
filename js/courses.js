@@ -287,6 +287,12 @@
         { title: { vi: 'Chương III · Từ trường', en: 'Chapter III · Magnetic fields' }, ids: ['p12-magnetic-field', 'p12-magnetic-force', 'p12-induction', 'p12-ac', 'p12-transformer', 'p12-em-waves'] },
         { title: { vi: 'Chương IV · Vật lí hạt nhân', en: 'Chapter IV · Nuclear physics' }, ids: ['p12-nucleus', 'p12-binding', 'p12-radioactivity', 'p12-nuclear-power'] }
       ] },
+    { id: 'hoahoc12', grade: 12, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
+      title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 12', en: 'Grade 12 chemistry' },
+      chapters: [
+        { title: { vi: 'Chương 1 · Ester, lipid', en: 'Chapter 1 · Esters and lipids' }, ids: ['c12-ester', 'c12-soap'] },
+        { title: { vi: 'Chương 2 · Carbohydrate', en: 'Chapter 2 · Carbohydrates' }, ids: ['c12-glucose', 'c12-sucrose', 'c12-starch'] }
+      ] },
     { id: 'tnxh3', grade: 3, subjects: ['science'], color: '#3f8f29', soft: '#dcfce7', icon: 'science', exam: 'tnxh3',
       title: { vi: 'Tự nhiên và Xã hội', en: 'Nature & Society' }, full: { vi: 'Tự nhiên và Xã hội 3', en: 'Grade 3 nature & society' },
       chapters: [

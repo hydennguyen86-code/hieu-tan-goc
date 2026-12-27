@@ -1714,5 +1714,18 @@
     S('p12-np-why', 'p12-nuclear-power', 'giải thích nhà máy điện hạt nhân', 'explaining a nuclear power station', 'p12np-c1 p12np-p1 p12np-p2 p12np-p3 p12np-a1'),
     S('p12-np-act', 'p12-nuclear-power', 'cân nhắc được và mất của điện hạt nhân', 'weighing the gains and costs of nuclear power', 'p12np-c2 p12np-p4 p12np-p5 p12np-p6 p12np-a2 p12np-a3')
   ];
-  KL.skillMap = { vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
+  /* ---------- Hoá học 12 ---------- */
+  var hh12 = [
+    S('c12-es-why', 'c12-ester', 'đoán chất béo đông hay chảy, giải thích thuỷ phân ester bằng acid và kiềm', 'telling whether a fat sets and explaining acid and alkaline hydrolysis', 'c12es-c1 c12es-p1 c12es-p2 c12es-p3 c12es-a1'),
+    S('c12-es-act', 'c12-ester', 'tính lượng chất trong thuỷ phân ester và cộng hydrogen vào chất béo', 'working out amounts in ester hydrolysis and in adding hydrogen to fats', 'c12es-c2 c12es-p4 c12es-p5 c12es-p6 c12es-a2 c12es-a3'),
+    S('c12-so-why', 'c12-soap', 'giải thích xà phòng kéo dầu ra khỏi vải, đoán khi nào xà phòng mất tác dụng', 'explaining how soap lifts oil and when it stops working', 'c12so-c1 c12so-p1 c12so-p2 c12so-p3 c12so-a1'),
+    S('c12-so-act', 'c12-soap', 'tính lượng xà phòng và kiềm trong phản ứng xà phòng hoá', 'working out soap and alkali in saponification', 'c12so-c2 c12so-p4 c12so-p5 c12so-p6 c12so-a2 c12so-a3'),
+    S('c12-gl-why', 'c12-glucose', 'phân biệt glucose với fructose, giải thích phản ứng tráng bạc', 'telling glucose from fructose and explaining the silver mirror test', 'c12gl-c1 c12gl-p1 c12gl-p2 c12gl-p3 c12gl-a1'),
+    S('c12-gl-act', 'c12-glucose', 'tính lượng bạc và ethanol từ glucose theo hiệu suất', 'working out silver and ethanol from glucose with a yield', 'c12gl-c2 c12gl-p4 c12gl-p5 c12gl-p6 c12gl-a2 c12gl-a3'),
+    S('c12-su-why', 'c12-sucrose', 'giải thích vì sao maltose tráng bạc còn saccharose thì không', 'explaining why maltose gives a silver mirror and sucrose does not', 'c12su-c1 c12su-p1 c12su-p2 c12su-p3 c12su-a1'),
+    S('c12-su-act', 'c12-sucrose', 'tính sản phẩm thuỷ phân và lượng đường thu được từ mía', 'working out hydrolysis products and sugar recovered from cane', 'c12su-c2 c12su-p4 c12su-p5 c12su-p6 c12su-a2 c12su-a3'),
+    S('c12-sc-why', 'c12-starch', 'giải thích vì sao cùng glucose mà tinh bột khác cellulose', 'explaining why starch and cellulose differ though both are glucose', 'c12sc-c1 c12sc-p1 c12sc-p2 c12sc-p3 c12sc-a1'),
+    S('c12-sc-act', 'c12-starch', 'tính lượng glucose thu được và số mắt xích của mạch', 'working out glucose made and the units in a chain', 'c12sc-c2 c12sc-p4 c12sc-p5 c12sc-p6 c12sc-a2 c12sc-a3')
+  ];
+  KL.skillMap = { hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

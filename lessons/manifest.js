@@ -1990,6 +1990,26 @@ KL.defineManifest({
     { id: 'p12-nuclear-power', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Cột trắng trên nhà máy hạt nhân là gì?', en: 'What is the white column over a nuclear plant?' },
       ref: { vi: 'Vật lí 12 · Chương IV Bài 24', en: 'Physics 12 · Chapter IV Lesson 24' },
-      prerequisites: ['p12-binding', 'p12-radioactivity'], related: ['p9-energy-sources'] }
+      prerequisites: ['p12-binding', 'p12-radioactivity'], related: ['p9-energy-sources'] },
+    { id: 'c12-ester', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Dầu ăn chảy, mỡ heo đông', en: 'Runny oil, hard lard' },
+      ref: { vi: 'Hoá học 12 · Chương 1 Bài 1', en: 'Chemistry 12 · Chapter 1 Lesson 1' },
+      prerequisites: [], related: ['c11-carboxylic', 'c9-lipid-sugars'] },
+    { id: 'c12-soap', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Tay dính mỡ, nước xối mãi không sạch', en: 'Greasy hands that water will not clean' },
+      ref: { vi: 'Hoá học 12 · Chương 1 Bài 2', en: 'Chemistry 12 · Chapter 1 Lesson 2' },
+      prerequisites: ['c12-ester'], related: ['c9-lipid-sugars', 'c11-functional-groups'] },
+    { id: 'c12-glucose', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Mật ong đóng hạt: có phải đồ giả?', en: 'Honey with grains: is it fake?' },
+      ref: { vi: 'Hoá học 12 · Chương 2 Bài 4', en: 'Chemistry 12 · Chapter 2 Lesson 4' },
+      prerequisites: [], related: ['c11-carbonyl', 'c9-lipid-sugars', 'b10-biomolecules'] },
+    { id: 'c12-sucrose', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Vắt chanh vào nước đường để làm gì?', en: 'Why squeeze lemon into sugar syrup?' },
+      ref: { vi: 'Hoá học 12 · Chương 2 Bài 5', en: 'Chemistry 12 · Chapter 2 Lesson 5' },
+      prerequisites: ['c12-glucose'], related: ['c9-lipid-sugars'] },
+    { id: 'c12-starch', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Người ăn gạo, bò ăn rơm', en: 'We eat the rice, cows eat the straw' },
+      ref: { vi: 'Hoá học 12 · Chương 2 Bài 6', en: 'Chemistry 12 · Chapter 2 Lesson 6' },
+      prerequisites: ['c12-sucrose'], related: ['c9-starch-protein', 'b10-biomolecules'] }
   ]
 });
