@@ -2110,6 +2110,10 @@ KL.defineManifest({
     { id: 'b12-chromosome-mutation', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Lúa mì có gấp ba nhiễm sắc thể', en: 'Wheat has three times as many' },
       ref: { vi: 'Sinh học 12 · Bài 12', en: 'Biology 12 · Lesson 12' },
-      prerequisites: ['b12-chromosome', 'b12-mutation', 'b12-linkage'], related: ['b9-chromosome-mutation', 'b10-meiosis'] }
+      prerequisites: ['b12-chromosome', 'b12-mutation', 'b12-linkage'], related: ['b9-chromosome-mutation', 'b10-meiosis'] },
+    { id: 'b12-human-genetics', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Chích gót chân em bé khoẻ mạnh', en: 'Pricking a healthy baby’s heel' },
+      ref: { vi: 'Sinh học 12 · Bài 13', en: 'Biology 12 · Lesson 13' },
+      prerequisites: ['b12-chromosome-mutation', 'b12-mendel', 'b12-genetech'], related: ['b9-human-genetics'] }
   ]
 });
