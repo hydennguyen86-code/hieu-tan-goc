@@ -1682,6 +1682,10 @@ KL.defineManifest({
     { id: 'b10-biomolecules', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Vài viên gạch, vô số toà nhà', en: 'A few bricks, endless buildings' },
       ref: { vi: 'Sinh học 10 · Chương 1 Bài 4–5', en: 'Biology 10 · Chapter 1 Lessons 4–5' },
-      prerequisites: ['c10-intermolecular'], related: ['c9-starch-protein', 'b9-dna-gene'] }
+      prerequisites: ['c10-intermolecular'], related: ['c9-starch-protein', 'b9-dna-gene'] },
+    { id: 'b10-cell', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Nhà máy trong một giọt nước', en: 'A factory in a droplet' },
+      ref: { vi: 'Sinh học 10 · Chương 2 Bài 7–8', en: 'Biology 10 · Chapter 2 Lessons 7–8' },
+      prerequisites: ['b10-biomolecules'], related: ['b6-cells', 'b6-bacteria'] }
   ]
 });
