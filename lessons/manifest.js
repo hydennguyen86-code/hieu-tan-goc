@@ -1906,6 +1906,18 @@ KL.defineManifest({
     { id: 'b11-animal-growth', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Con nòng nọc không thành ếch', en: 'The tadpole that never became a frog' },
       ref: { vi: 'Sinh học 11 · Chương 3 Bài 22', en: 'Biology 11 · Chapter 3 Lesson 22' },
-      prerequisites: ['b11-plant-growth'], related: ['b11-nerve', 'b11-behavior'] }
+      prerequisites: ['b11-plant-growth'], related: ['b11-nerve', 'b11-behavior'] },
+    { id: 'b11-plant-repro', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Chuối không hạt sinh con thế nào?', en: 'How do seedless bananas have young?' },
+      ref: { vi: 'Sinh học 11 · Chương 4 Bài 24–25', en: 'Biology 11 · Chapter 4 Lessons 24–25' },
+      prerequisites: ['b11-plant-growth'], related: ['b11-behavior', 'b11-animal-growth'] },
+    { id: 'b11-animal-repro', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con cá mập con từ đâu ra?', en: 'Where did the baby shark come from?' },
+      ref: { vi: 'Sinh học 11 · Chương 4 Bài 27', en: 'Biology 11 · Chapter 4 Lesson 27' },
+      prerequisites: ['b11-animal-growth'], related: ['b11-plant-repro', 'b11-behavior'] },
+    { id: 'b11-whole-body', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Leo cầu thang, cả người cùng mệt', en: 'Climb the stairs and all of you tires' },
+      ref: { vi: 'Sinh học 11 · Chương 5 Bài 28–29', en: 'Biology 11 · Chapter 5 Lessons 28–29' },
+      prerequisites: ['b11-excretion'], related: ['b11-circulation', 'b11-photosynthesis'] }
   ]
 });
