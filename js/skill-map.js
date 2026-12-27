@@ -1533,7 +1533,11 @@
     S('p10-pl-why', 'p10-planets', 'phân biệt sao, hành tinh và vệ tinh', 'telling stars, planets and satellites apart', 'p10pl-c1 p10pl-p1 p10pl-p2 p10pl-p3 p10pl-a1'),
     S('p10-pl-act', 'p10-planets', 'đoán lúc nào sao Hoả đi lùi', 'predicting when Mars seems to go backward', 'p10pl-c2 p10pl-p4 p10pl-p5 p10pl-p6 p10pl-a2 p10pl-a3'),
     S('p10-vt-why', 'p10-surface', 'đoán chất lỏng leo lên hay tụt xuống trong ống hẹp', 'telling whether a liquid climbs or sinks in a narrow tube', 'p10vt-c1 p10vt-p1 p10vt-p2 p10vt-p3 p10vt-a1'),
-    S('p10-vt-act', 'p10-surface', 'biết việc gì làm mặt nước căng thêm hay yếu đi', 'knowing what tightens or weakens a water surface', 'p10vt-c2 p10vt-p4 p10vt-p5 p10vt-p6 p10vt-a2 p10vt-a3')
+    S('p10-vt-act', 'p10-surface', 'biết việc gì làm mặt nước căng thêm hay yếu đi', 'knowing what tightens or weakens a water surface', 'p10vt-c2 p10vt-p4 p10vt-p5 p10vt-p6 p10vt-a2 p10vt-a3'),
+    S('p10-lp-why', 'p10-loop', 'đoán ghế đẩy mạnh hay yếu trên đường cong', 'predicting how hard a seat pushes on a curve', 'p10lp-c1 p10lp-p1 p10lp-p2 p10lp-p3 p10lp-a1'),
+    S('p10-lp-act', 'p10-loop', 'đoán điều gì làm khúc cua nguy hiểm hơn', 'telling what makes a bend riskier', 'p10lp-c2 p10lp-p4 p10lp-p5 p10lp-p6 p10lp-a2 p10lp-a3'),
+    S('p10-sb-why', 'p10-stability', 'đoán vật tự về hay đi luôn khi bị đẩy lệch', 'predicting whether a nudged thing returns or keeps going', 'p10sb-c1 p10sb-p1 p10sb-p2 p10sb-p3 p10sb-a1'),
+    S('p10-sb-act', 'p10-stability', 'đoán điều gì làm vật khó đổ hơn', 'telling what makes a thing harder to topple', 'p10sb-c2 p10sb-p4 p10sb-p5 p10sb-p6 p10sb-a2 p10sb-a3')
   ];
 
   var hh10 = [
@@ -1611,7 +1615,9 @@
     S('b10-vc-why', 'b10-virus-uses', 'đoán phage gặp tế bào thì chuyện gì xảy ra', 'predicting what happens when a phage meets a cell', 'b10vc-c1 b10vc-p1 b10vc-p2 b10vc-p3 b10vc-a1'),
     S('b10-vc-act', 'b10-virus-uses', 'chọn đúng loại virus cho từng việc', 'choosing the right virus for each job', 'b10vc-c2 b10vc-p4 b10vc-p5 b10vc-p6 b10vc-a2 b10vc-a3'),
     S('b10-gm-why', 'b10-gut', 'đoán món ăn được enzyme hay vi khuẩn cắt', 'predicting whether enzymes or bacteria cut a food', 'b10gm-c1 b10gm-p1 b10gm-p2 b10gm-p3 b10gm-a1'),
-    S('b10-gm-act', 'b10-gut', 'đoán khu phố vi khuẩn đổi ra sao', 'predicting how the town of gut bacteria changes', 'b10gm-c2 b10gm-p4 b10gm-p5 b10gm-p6 b10gm-a2 b10gm-a3')
+    S('b10-gm-act', 'b10-gut', 'đoán khu phố vi khuẩn đổi ra sao', 'predicting how the town of gut bacteria changes', 'b10gm-c2 b10gm-p4 b10gm-p5 b10gm-p6 b10gm-a2 b10gm-a3'),
+    S('b10-ca-why', 'b10-cancer', 'đoán thói quen làm tăng hay giảm nguy cơ ung thư', 'predicting how habits change the risk of cancer', 'b10ca-c1 b10ca-p1 b10ca-p2 b10ca-p3 b10ca-a1'),
+    S('b10-ca-act', 'b10-cancer', 'đoán tế bào hỏng sẽ dừng hay chia mãi', 'predicting whether a broken cell stops or keeps dividing', 'b10ca-c2 b10ca-p4 b10ca-p5 b10ca-p6 b10ca-a2 b10ca-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
