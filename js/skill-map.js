@@ -1603,7 +1603,9 @@
     S('b10-gr-why', 'b10-prokaryote', 'đoán màu vi khuẩn sau khi nhuộm Gram', 'predicting the colour after a Gram stain', 'b10gr-c1 b10gr-p1 b10gr-p2 b10gr-p3 b10gr-a1'),
     S('b10-gr-act', 'b10-prokaryote', 'biết roi, vỏ nhầy, plasmid làm việc gì', 'knowing what flagella, capsules and plasmids do', 'b10gr-c2 b10gr-p4 b10gr-p5 b10gr-p6 b10gr-a2 b10gr-a3'),
     S('b10-ck-why', 'b10-organelles', 'biết bộ phận nào chống đỡ, cắt rác, khử độc', 'knowing which part supports, cuts waste or detoxifies', 'b10ck-c1 b10ck-p1 b10ck-p2 b10ck-p3 b10ck-a1'),
-    S('b10-ck-act', 'b10-organelles', 'đoán hàng đi đâu trên ray vi ống', 'predicting where loads go on microtubule rails', 'b10ck-c2 b10ck-p4 b10ck-p5 b10ck-p6 b10ck-a2 b10ck-a3')
+    S('b10-ck-act', 'b10-organelles', 'đoán hàng đi đâu trên ray vi ống', 'predicting where loads go on microtubule rails', 'b10ck-c2 b10ck-p4 b10ck-p5 b10ck-p6 b10ck-a2 b10ck-a3'),
+    S('b10-vc-why', 'b10-virus-uses', 'đoán phage gặp tế bào thì chuyện gì xảy ra', 'predicting what happens when a phage meets a cell', 'b10vc-c1 b10vc-p1 b10vc-p2 b10vc-p3 b10vc-a1'),
+    S('b10-vc-act', 'b10-virus-uses', 'chọn đúng loại virus cho từng việc', 'choosing the right virus for each job', 'b10vc-c2 b10vc-p4 b10vc-p5 b10vc-p6 b10vc-a2 b10vc-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
