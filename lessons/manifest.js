@@ -1714,6 +1714,22 @@ KL.defineManifest({
     { id: 'b10-virus', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Virus: bản lệnh đi mượn xưởng', en: 'Viruses: orders in a borrowed shop' },
       ref: { vi: 'Sinh học 10 · Chương 7 Bài 24–25', en: 'Biology 10 · Chapter 7 Lessons 24–25' },
-      prerequisites: ['b10-cell', 'b10-microbes'], related: ['b6-viruses'] }
+      prerequisites: ['b10-cell', 'b10-microbes'], related: ['b6-viruses'] },
+    { id: 'b10-photosynthesis', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Quang hợp: cất nắng vào đường', en: 'Photosynthesis: sun stored in sugar' },
+      ref: { vi: 'Sinh học 10 · Chương 4 Bài 15', en: 'Biology 10 · Chapter 4 Lesson 15' },
+      prerequisites: ['b10-respiration', 'b10-enzyme'], related: ['b7-photosynthesis'] },
+    { id: 'b10-signals', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Truyền tin: tế bào nghe lệnh', en: 'Signals: how cells take orders' },
+      ref: { vi: 'Sinh học 10 · Chương 3 Bài 12', en: 'Biology 10 · Chapter 3 Lesson 12' },
+      prerequisites: ['b10-membrane', 'b10-enzyme'], related: ['b8-hormones'] },
+    { id: 'b10-cell-tech', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Công nghệ tế bào: mẩu nhỏ thành cây', en: 'Cell technology: scrap to plant' },
+      ref: { vi: 'Sinh học 10 · Chương 5 Bài 19', en: 'Biology 10 · Chapter 5 Lesson 19' },
+      prerequisites: ['b10-cell-cycle', 'b10-signals'], related: ['b7-reproduction'] },
+    { id: 'b10-ferment', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vi sinh vật: thợ tí hon làm thuê', en: 'Microbes: tiny workers for hire' },
+      ref: { vi: 'Sinh học 10 · Chương 6 Bài 22', en: 'Biology 10 · Chapter 6 Lesson 22' },
+      prerequisites: ['b10-microbes', 'b10-respiration'], related: ['b10-cell-tech', 'b6-bacteria'] }
   ]
 });
