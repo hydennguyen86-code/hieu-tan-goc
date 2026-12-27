@@ -1886,6 +1886,10 @@ KL.defineManifest({
     { id: 'm11-projection', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Phép chiếu song song', en: 'Parallel projection' },
       ref: { vi: 'Toán 11 tập một · Chương IV Bài 14', en: 'Math 11 Volume 1 · Chapter IV Lesson 14' },
-      prerequisites: ['m11-parallel-planes'], related: [] }
+      prerequisites: ['m11-parallel-planes'], related: [] },
+    { id: 'm11-seq-limits', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Giới hạn dãy số', en: 'Sequence limits' },
+      ref: { vi: 'Toán 11 tập một · Chương V Bài 15', en: 'Math 11 Volume 1 · Chapter V Lesson 15' },
+      prerequisites: ['m11-geometric'], related: [] }
   ]
 });
