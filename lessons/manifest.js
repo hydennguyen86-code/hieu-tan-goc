@@ -1850,6 +1850,10 @@ KL.defineManifest({
     { id: 'c11-carboxylic', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Carboxylic acid: vị chua quanh ta', en: 'Carboxylic acids: the sour around us' },
       ref: { vi: 'Hoá học 11 · Chương 6 Bài 24', en: 'Chemistry 11 · Chapter 6 Lesson 24' },
-      prerequisites: ['c11-carbonyl'], related: ['c11-phenol', 'c11-ph'] }
+      prerequisites: ['c11-carbonyl'], related: ['c11-phenol', 'c11-ph'] },
+    { id: 'b11-exchange', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cơ thể sống như một dòng chảy', en: 'A living body is a flow' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 1', en: 'Biology 11 · Chapter 1 Lesson 1' },
+      prerequisites: [], related: ['b10-respiration', 'b10-photosynthesis'] }
   ]
 });
