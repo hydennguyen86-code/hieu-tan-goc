@@ -1686,7 +1686,9 @@
     S('p12-hc-why', 'p12-heat-capacity', 'hiểu nhiệt dung riêng qua so sánh hai vật', 'understanding specific heat by comparing bodies', 'p12hc-c1 p12hc-p1 p12hc-p2 p12hc-p3 p12hc-a1'),
     S('p12-hc-act', 'p12-heat-capacity', 'tính nhiệt lượng và thời gian đun nóng', 'working out heat and heating time', 'p12hc-c2 p12hc-p4 p12hc-p5 p12hc-p6 p12hc-a2 p12hc-a3'),
     S('p12-lh-why', 'p12-latent', 'hiểu nhiệt thu vào, toả ra khi đổi thể', 'understanding heat taken in and given out in changes of state', 'p12lh-c1 p12lh-p1 p12lh-p2 p12lh-p3 p12lh-a1'),
-    S('p12-lh-act', 'p12-latent', 'tính nhiệt nóng chảy và nhiệt hoá hơi', 'working out heat of melting and vaporising', 'p12lh-c2 p12lh-p4 p12lh-p5 p12lh-p6 p12lh-a2 p12lh-a3')
+    S('p12-lh-act', 'p12-latent', 'tính nhiệt nóng chảy và nhiệt hoá hơi', 'working out heat of melting and vaporising', 'p12lh-c2 p12lh-p4 p12lh-p5 p12lh-p6 p12lh-a2 p12lh-a3'),
+    S('p12-bo-why', 'p12-boyle', 'giải thích áp suất khí bằng phân tử đập vào thành', 'explaining gas pressure by molecules hitting walls', 'p12bo-c1 p12bo-p1 p12bo-p2 p12bo-p3 p12bo-a1'),
+    S('p12-bo-act', 'p12-boyle', 'dùng p₁V₁ = p₂V₂ trong đời sống', 'using p₁V₁ = p₂V₂ in daily life', 'p12bo-c2 p12bo-p4 p12bo-p5 p12bo-p6 p12bo-a2 p12bo-a3')
   ];
   KL.skillMap = { vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

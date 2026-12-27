@@ -1938,6 +1938,10 @@ KL.defineManifest({
     { id: 'p12-latent', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Hơi nồi cơm bỏng hơn nước sôi', en: 'Steam burns worse than boiling water' },
       ref: { vi: 'Vật lí 12 · Chương I Bài 5–6', en: 'Physics 12 · Chapter I Lessons 5–6' },
-      prerequisites: ['p12-heat-capacity'], related: ['p12-states'] }
+      prerequisites: ['p12-heat-capacity'], related: ['p12-states'] },
+    { id: 'p12-boyle', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Gói snack lên Đà Lạt tự phồng', en: 'A crisp packet puffs up on the way to Da Lat' },
+      ref: { vi: 'Vật lí 12 · Chương II Bài 8–9', en: 'Physics 12 · Chapter II Lessons 8–9' },
+      prerequisites: ['p12-states'], related: ['p10-pressure'] }
   ]
 });
