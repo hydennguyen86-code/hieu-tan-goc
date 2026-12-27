@@ -1541,7 +1541,9 @@
     S('p10-ec-why', 'p10-vault', 'đoán cơ năng giữ nguyên, tăng hay hao', 'predicting whether mechanical energy stays, grows or shrinks', 'p10ec-c1 p10ec-p1 p10ec-p2 p10ec-p3 p10ec-a1'),
     S('p10-ec-act', 'p10-vault', 'đoán vật bắn lên cao gấp mấy', 'predicting how many times higher a shot goes', 'p10ec-c2 p10ec-p4 p10ec-p5 p10ec-p6 p10ec-a2 p10ec-a3'),
     S('p10-la-why', 'p10-lab', 'chọn cách nối máy đo điện', 'choosing how to connect a meter', 'p10la-c1 p10la-p1 p10la-p2 p10la-p3 p10la-a1'),
-    S('p10-la-act', 'p10-lab', 'chọn thang đo vừa với số vôn', 'choosing a range that fits the voltage', 'p10la-c2 p10la-p4 p10la-p5 p10la-p6 p10la-a2 p10la-a3')
+    S('p10-la-act', 'p10-lab', 'chọn thang đo vừa với số vôn', 'choosing a range that fits the voltage', 'p10la-c2 p10la-p4 p10la-p5 p10la-p6 p10la-a2 p10la-a3'),
+    S('p10-ef-why', 'p10-neptune', 'nhận ra lí thuyết, thực nghiệm và mô hình', 'telling theory, experiment and model apart', 'p10ef-c1 p10ef-p1 p10ef-p2 p10ef-p3 p10ef-a1'),
+    S('p10-ef-act', 'p10-neptune', 'đoán một lời đoán đứng vững hay phải xem lại', 'judging whether a prediction holds', 'p10ef-c2 p10ef-p4 p10ef-p5 p10ef-p6 p10ef-a2 p10ef-a3')
   ];
 
   var hh10 = [
@@ -1580,7 +1582,9 @@
     S('c10-ox-why', 'c10-electron-balance', 'đoán nguyên tố cho hay nhận electron', 'predicting which element gives or takes electrons', 'c10ox-c1 c10ox-p1 c10ox-p2 c10ox-p3 c10ox-a1'),
     S('c10-ox-act', 'c10-electron-balance', 'ghép số hạt cho và nhận cho vừa electron', 'matching givers and takers so that electrons fit', 'c10ox-c2 c10ox-p4 c10ox-p5 c10ox-p6 c10ox-a2 c10ox-a3'),
     S('c10-ct-why', 'c10-catalyst', 'đoán một chất là xúc tác, bị dùng hết hay phá xúc tác', 'telling a catalyst from a reactant or a poison', 'c10ct-c1 c10ct-p1 c10ct-p2 c10ct-p3 c10ct-a1'),
-    S('c10-ct-act', 'c10-catalyst', 'đoán phản ứng nhanh lên hay chậm đi', 'predicting whether a change speeds the fizz', 'c10ct-c2 c10ct-p4 c10ct-p5 c10ct-p6 c10ct-a2 c10ct-a3')
+    S('c10-ct-act', 'c10-catalyst', 'đoán phản ứng nhanh lên hay chậm đi', 'predicting whether a change speeds the fizz', 'c10ct-c2 c10ct-p4 c10ct-p5 c10ct-p6 c10ct-a2 c10ct-a3'),
+    S('c10-he-why', 'c10-argon', 'đoán nguyên tử cho, nhận hay đứng yên', 'telling if an atom gives, takes or stays put', 'c10he-c1 c10he-p1 c10he-p2 c10he-p3 c10he-a1'),
+    S('c10-he-act', 'c10-argon', 'chọn khí hiếm hợp với việc', 'picking a noble gas for a job', 'c10he-c2 c10he-p4 c10he-p5 c10he-p6 c10he-a2 c10he-a3')
   ];
 
   var sinh10 = [
@@ -1629,7 +1633,9 @@
     S('b10-li-why', 'b10-lipids', 'đoán một chất thuộc nhóm lipid nào', 'predicting which group of lipids a substance belongs to', 'b10li-c1 b10li-p1 b10li-p2 b10li-p3 b10li-a1'),
     S('b10-li-act', 'b10-lipids', 'so năng lượng mỗi gam với đường', 'comparing energy per gram with sugar', 'b10li-c2 b10li-p4 b10li-p5 b10li-p6 b10li-a2 b10li-a3'),
     S('b10-hv-why', 'b10-chemosynthesis', 'đoán sinh vật lấy năng lượng từ đâu', 'predicting where a living thing gets its energy', 'b10hv-c1 b10hv-p1 b10hv-p2 b10hv-p3 b10hv-a1'),
-    S('b10-hv-act', 'b10-chemosynthesis', 'đoán chất được thả ra', 'predicting what is let out', 'b10hv-c2 b10hv-p4 b10hv-p5 b10hv-p6 b10hv-a2 b10hv-a3')
+    S('b10-hv-act', 'b10-chemosynthesis', 'đoán chất được thả ra', 'predicting what is let out', 'b10hv-c2 b10hv-p4 b10hv-p5 b10hv-p6 b10hv-a2 b10hv-a3'),
+    S('b10-mt-why', 'b10-methods', 'đoán một cách thử đã so được chưa', 'judging whether a test is fair', 'b10mt-c1 b10mt-p1 b10mt-p2 b10mt-p3 b10mt-a1'),
+    S('b10-mt-act', 'b10-methods', 'đoán hai chuyện dính nhau kiểu nào', 'judging how two events are linked', 'b10mt-c2 b10mt-p4 b10mt-p5 b10mt-p6 b10mt-a2 b10mt-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
