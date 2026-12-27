@@ -1678,7 +1678,9 @@
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
     S('p12-st-why', 'p12-states', 'giải thích ba thể và sự chuyển thể bằng mô hình hạt', 'explaining states and their changes with particles', 'p12st-c1 p12st-p1 p12st-p2 p12st-p3 p12st-a1'),
-    S('p12-st-act', 'p12-states', 'đọc đồ thị đun nóng và tính nhiệt làm nóng chảy', 'reading a heating graph and finding the heat of melting', 'p12st-c2 p12st-p4 p12st-p5 p12st-p6 p12st-a2 p12st-a3')
+    S('p12-st-act', 'p12-states', 'đọc đồ thị đun nóng và tính nhiệt làm nóng chảy', 'reading a heating graph and finding the heat of melting', 'p12st-c2 p12st-p4 p12st-p5 p12st-p6 p12st-a2 p12st-a3'),
+    S('p12-ie-why', 'p12-internal', 'phân biệt nội năng, nhiệt và công', 'telling internal energy, heat and work apart', 'p12ie-c1 p12ie-p1 p12ie-p2 p12ie-p3 p12ie-a1'),
+    S('p12-ie-act', 'p12-internal', 'dùng ΔU = A + Q và tính hiệu suất động cơ', 'using ΔU = A + Q and finding engine efficiency', 'p12ie-c2 p12ie-p4 p12ie-p5 p12ie-p6 p12ie-a2 p12ie-a3')
   ];
   KL.skillMap = { vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

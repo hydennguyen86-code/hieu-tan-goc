@@ -1922,6 +1922,10 @@ KL.defineManifest({
     { id: 'p12-states', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Vặn lửa to, canh có mau chín?', en: 'Turn up the flame: is soup done sooner?' },
       ref: { vi: 'Vật lí 12 · Chương I Bài 1', en: 'Physics 12 · Chapter I Lesson 1' },
-      prerequisites: [], related: ['p8-thermal-energy', 'c6-states'] }
+      prerequisites: [], related: ['p8-thermal-energy', 'c6-states'] },
+    { id: 'p12-internal', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bẻ sợi kẽm, chỗ gập nóng hổi', en: 'Bend a wire and the bend gets hot' },
+      ref: { vi: 'Vật lí 12 · Chương I Bài 2', en: 'Physics 12 · Chapter I Lesson 2' },
+      prerequisites: ['p12-states'], related: ['p8-heat-transfer'] }
   ]
 });
