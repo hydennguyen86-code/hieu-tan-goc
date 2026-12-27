@@ -2222,6 +2222,10 @@ KL.defineManifest({
     { id: 'p10-climate', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Hành tinh nóng nhất ở xa hơn', en: 'The hottest planet is farther out' },
       ref: { vi: 'Chuyên đề Vật lí 10 · Bảo vệ môi trường', en: 'Physics 10 special topic · The environment' },
-      prerequisites: ['p10-power', 'p10-energy'], related: ['p8-heat-transfer'] }
+      prerequisites: ['p10-power', 'p10-energy'], related: ['p8-heat-transfer'] },
+    { id: 'p12-quantum', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Lò sưởi đỏ rực không làm cháy nắng', en: 'A red-hot heater gives no sunburn' },
+      ref: { vi: 'Chuyên đề Vật lí 12 · Vật lí lượng tử', en: 'Physics 12 special topic · Quantum physics' },
+      prerequisites: ['p12-em-waves'], related: ['b8-uv-index'] }
   ]
 });
