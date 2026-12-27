@@ -1870,6 +1870,10 @@ KL.defineManifest({
     { id: 'b11-digestion', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Con trâu ăn cỏ lấy đạm ở đâu', en: 'How a buffalo gets protein from grass' },
       ref: { vi: 'Sinh học 11 · Chương 1 Bài 8', en: 'Biology 11 · Chapter 1 Lesson 8' },
-      prerequisites: ['b11-exchange'], related: ['b8-digestion', 'b10-enzyme'] }
+      prerequisites: ['b11-exchange'], related: ['b8-digestion', 'b10-enzyme'] },
+    { id: 'b11-breathing', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vì sao cá ngạt giữa đầy oxygen', en: 'Why fish suffocate amid oxygen' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 9', en: 'Biology 11 · Chapter 1 Lesson 9' },
+      prerequisites: ['b11-digestion'], related: ['b10-respiration', 'b11-exchange'] }
   ]
 });
