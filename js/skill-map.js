@@ -1609,7 +1609,9 @@
     S('b10-ck-why', 'b10-organelles', 'biết bộ phận nào chống đỡ, cắt rác, khử độc', 'knowing which part supports, cuts waste or detoxifies', 'b10ck-c1 b10ck-p1 b10ck-p2 b10ck-p3 b10ck-a1'),
     S('b10-ck-act', 'b10-organelles', 'đoán hàng đi đâu trên ray vi ống', 'predicting where loads go on microtubule rails', 'b10ck-c2 b10ck-p4 b10ck-p5 b10ck-p6 b10ck-a2 b10ck-a3'),
     S('b10-vc-why', 'b10-virus-uses', 'đoán phage gặp tế bào thì chuyện gì xảy ra', 'predicting what happens when a phage meets a cell', 'b10vc-c1 b10vc-p1 b10vc-p2 b10vc-p3 b10vc-a1'),
-    S('b10-vc-act', 'b10-virus-uses', 'chọn đúng loại virus cho từng việc', 'choosing the right virus for each job', 'b10vc-c2 b10vc-p4 b10vc-p5 b10vc-p6 b10vc-a2 b10vc-a3')
+    S('b10-vc-act', 'b10-virus-uses', 'chọn đúng loại virus cho từng việc', 'choosing the right virus for each job', 'b10vc-c2 b10vc-p4 b10vc-p5 b10vc-p6 b10vc-a2 b10vc-a3'),
+    S('b10-gm-why', 'b10-gut', 'đoán món ăn được enzyme hay vi khuẩn cắt', 'predicting whether enzymes or bacteria cut a food', 'b10gm-c1 b10gm-p1 b10gm-p2 b10gm-p3 b10gm-a1'),
+    S('b10-gm-act', 'b10-gut', 'đoán khu phố vi khuẩn đổi ra sao', 'predicting how the town of gut bacteria changes', 'b10gm-c2 b10gm-p4 b10gm-p5 b10gm-p6 b10gm-a2 b10gm-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */

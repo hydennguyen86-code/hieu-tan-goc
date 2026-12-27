@@ -2330,6 +2330,10 @@ KL.defineManifest({
     { id: 'c10-hydrohalic', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Lọ trong veo bốc khói', en: 'The clear jar that smokes' },
       ref: { vi: 'Hoá học 10 · Hydrogen halide, muối halide', en: 'Chemistry 10 · Hydrogen halides and halide salts' },
-      prerequisites: ['c10-halogens', 'c10-intermolecular'], related: ['c10-redox', 'b11-digestion'] }
+      prerequisites: ['c10-halogens', 'c10-intermolecular'], related: ['c10-redox', 'b11-digestion'] },
+    { id: 'b10-gut', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Khoai lang và tiếng bủm', en: 'The sweet potato and the toot' },
+      ref: { vi: 'Sinh học 10 · Vai trò của vi sinh vật, mở rộng: vi khuẩn đường ruột', en: 'Biology 10 · The role of microbes, extension: gut bacteria' },
+      prerequisites: ['b10-microbes', 'b10-ferment'], related: ['b11-digestion', 'b10-prokaryote'] }
   ]
 });
