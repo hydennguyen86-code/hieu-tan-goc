@@ -1564,7 +1564,11 @@
     S('c10-sh-why', 'c10-shapes', 'đoán các nhóm electron xoè ra hình gì', 'predicting how electron groups spread out', 'c10sh-c1 c10sh-p1 c10sh-p2 c10sh-p3 c10sh-a1'),
     S('c10-sh-act', 'c10-shapes', 'gọi tên hình khi có cặp electron riêng', 'naming the shape when lone pairs are present', 'c10sh-c2 c10sh-p4 c10sh-p5 c10sh-p6 c10sh-a2 c10sh-a3'),
     S('c10-ar-why', 'c10-arrhenius', 'đoán hằng số tốc độ lớn lên hay nhỏ đi', 'telling whether the rate constant grows or shrinks', 'c10ar-c1 c10ar-p1 c10ar-p2 c10ar-p3 c10ar-a1'),
-    S('c10-ar-act', 'c10-arrhenius', 'biết phản ứng nào nhạy với nhiệt độ hơn', 'knowing which reaction responds more to heat', 'c10ar-c2 c10ar-p4 c10ar-p5 c10ar-p6 c10ar-a2 c10ar-a3')
+    S('c10-ar-act', 'c10-arrhenius', 'biết phản ứng nào nhạy với nhiệt độ hơn', 'knowing which reaction responds more to heat', 'c10ar-c2 c10ar-p4 c10ar-p5 c10ar-p6 c10ar-a2 c10ar-a3'),
+    S('c10-hs-why', 'c10-hess', 'đoán nhiệt đổi thế nào khi lật hoặc nhân phản ứng', 'predicting how heat changes when a reaction is flipped or multiplied', 'c10hs-c1 c10hs-p1 c10hs-p2 c10hs-p3 c10hs-a1'),
+    S('c10-hs-act', 'c10-hess', 'cộng hai bước để biết năng lượng cuối cùng ở đâu', 'adding two steps to find where the energy ends', 'c10hs-c2 c10hs-p4 c10hs-p5 c10hs-p6 c10hs-a2 c10hs-a3'),
+    S('c10-hx-why', 'c10-hydrohalic', 'đoán hydrogen halide nào sôi muộn hơn', 'predicting which hydrogen halide boils later', 'c10hx-c1 c10hx-p1 c10hx-p2 c10hx-p3 c10hx-a1'),
+    S('c10-hx-act', 'c10-hydrohalic', 'biết HCl ăn gì và bỏ qua gì', 'knowing what HCl attacks and what it leaves alone', 'c10hx-c2 c10hx-p4 c10hx-p5 c10hx-p6 c10hx-a2 c10hx-a3')
   ];
 
   var sinh10 = [
@@ -1605,7 +1609,9 @@
     S('b10-ck-why', 'b10-organelles', 'biết bộ phận nào chống đỡ, cắt rác, khử độc', 'knowing which part supports, cuts waste or detoxifies', 'b10ck-c1 b10ck-p1 b10ck-p2 b10ck-p3 b10ck-a1'),
     S('b10-ck-act', 'b10-organelles', 'đoán hàng đi đâu trên ray vi ống', 'predicting where loads go on microtubule rails', 'b10ck-c2 b10ck-p4 b10ck-p5 b10ck-p6 b10ck-a2 b10ck-a3'),
     S('b10-vc-why', 'b10-virus-uses', 'đoán phage gặp tế bào thì chuyện gì xảy ra', 'predicting what happens when a phage meets a cell', 'b10vc-c1 b10vc-p1 b10vc-p2 b10vc-p3 b10vc-a1'),
-    S('b10-vc-act', 'b10-virus-uses', 'chọn đúng loại virus cho từng việc', 'choosing the right virus for each job', 'b10vc-c2 b10vc-p4 b10vc-p5 b10vc-p6 b10vc-a2 b10vc-a3')
+    S('b10-vc-act', 'b10-virus-uses', 'chọn đúng loại virus cho từng việc', 'choosing the right virus for each job', 'b10vc-c2 b10vc-p4 b10vc-p5 b10vc-p6 b10vc-a2 b10vc-a3'),
+    S('b10-gm-why', 'b10-gut', 'đoán món ăn được enzyme hay vi khuẩn cắt', 'predicting whether enzymes or bacteria cut a food', 'b10gm-c1 b10gm-p1 b10gm-p2 b10gm-p3 b10gm-a1'),
+    S('b10-gm-act', 'b10-gut', 'đoán khu phố vi khuẩn đổi ra sao', 'predicting how the town of gut bacteria changes', 'b10gm-c2 b10gm-p4 b10gm-p5 b10gm-p6 b10gm-a2 b10gm-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */

@@ -2322,6 +2322,18 @@ KL.defineManifest({
     { id: 'b10-virus-uses', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Khi kháng sinh bó tay', en: 'When antibiotics give up' },
       ref: { vi: 'Sinh học 10 · Ứng dụng của virus trong y học và thực tiễn', en: 'Biology 10 · Uses of viruses in medicine and farming' },
-      prerequisites: ['b10-virus', 'b10-microbes'], related: ['b10-prokaryote', 'b12-biocontrol'] }
+      prerequisites: ['b10-virus', 'b10-microbes'], related: ['b10-prokaryote', 'b12-biocontrol'] },
+    { id: 'c10-hess', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Đo thứ không ai chờ nổi', en: 'Measuring what nobody can wait for' },
+      ref: { vi: 'Hoá học 10 · Năng lượng hoá học, mở rộng: định luật Hess', en: 'Chemistry 10 · Chemical energy, extension: Hess’s law' },
+      prerequisites: ['c10-enthalpy', 'c10-rate'], related: ['c10-arrhenius', 'c10-entropy'] },
+    { id: 'c10-hydrohalic', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Lọ trong veo bốc khói', en: 'The clear jar that smokes' },
+      ref: { vi: 'Hoá học 10 · Hydrogen halide, muối halide', en: 'Chemistry 10 · Hydrogen halides and halide salts' },
+      prerequisites: ['c10-halogens', 'c10-intermolecular'], related: ['c10-redox', 'b11-digestion'] },
+    { id: 'b10-gut', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Khoai lang và tiếng bủm', en: 'The sweet potato and the toot' },
+      ref: { vi: 'Sinh học 10 · Vai trò của vi sinh vật, mở rộng: vi khuẩn đường ruột', en: 'Biology 10 · The role of microbes, extension: gut bacteria' },
+      prerequisites: ['b10-microbes', 'b10-ferment'], related: ['b11-digestion', 'b10-prokaryote'] }
   ]
 });
