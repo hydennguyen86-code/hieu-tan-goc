@@ -1457,5 +1457,22 @@
     S('s3-st-keep', 's3-school-tradition', 'góp phần giữ gìn truyền thống trường', 'helping to keep school traditions alive', 's3st-p3 s3st-p5 s3st-a1 s3st-a2 s3st-a3')
   ];
 
-  KL.skillMap = { toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
+  var toan10 = [
+    S('m10-pr-why', 'm10-propositions', 'nhận ra mệnh đề và phủ định đúng một mệnh đề', 'recognising propositions and negating them correctly', 'm10pr-c1 m10pr-p1 m10pr-p2 m10pr-p3 m10pr-a1'),
+    S('m10-pr-act', 'm10-propositions', 'dùng "nếu… thì…", điều kiện cần, điều kiện đủ và kí hiệu ∀, ∃', 'using "if… then…", necessary and sufficient conditions, and the symbols ∀, ∃', 'm10pr-c2 m10pr-p4 m10pr-p5 m10pr-p6 m10pr-a2 m10pr-a3'),
+    S('m10-st-why', 'm10-sets', 'tập con, giao, hợp, hiệu của hai tập hợp', 'subsets, intersections, unions and differences', 'm10st-c1 m10st-p1 m10st-p2 m10st-p3 m10st-a1'),
+    S('m10-st-act', 'm10-sets', 'đếm bằng biểu đồ Ven và tính với khoảng, đoạn trên trục số', 'counting with Venn diagrams and working with intervals', 'm10st-c2 m10st-p4 m10st-p5 m10st-p6 m10st-a2 m10st-a3'),
+    S('m10-li-why', 'm10-linear-inequality', 'nghiệm và miền nghiệm là nửa mặt phẳng, điểm thử', 'solutions, half-plane regions and test points', 'm10li-c1 m10li-p1 m10li-p2 m10li-p3 m10li-a1'),
+    S('m10-li-act', 'm10-linear-inequality', 'lập bất phương trình từ tình huống thật và đọc hình', 'writing an inequality for a real situation and reading its picture', 'm10li-c2 m10li-p4 m10li-p5 m10li-p6 m10li-a2 m10li-a3'),
+    S('m10-ls-why', 'm10-inequality-system', 'miền nghiệm của hệ là phần chung của các nửa mặt phẳng', 'the region of a system is the common part of half-planes', 'm10ls-c1 m10ls-p1 m10ls-p2 m10ls-p3 m10ls-a1'),
+    S('m10-ls-act', 'm10-inequality-system', 'tìm giá trị lớn nhất, nhỏ nhất ở đỉnh miền đa giác trong bài toán thật', 'finding the largest or smallest value at a corner in real problems', 'm10ls-c2 m10ls-p4 m10ls-p5 m10ls-p6 m10ls-a2 m10ls-a3')
+  ];
+  var ly10 = [
+    S('p10-dv-why', 'p10-displacement-velocity', 'phân biệt quãng đường với độ dịch chuyển, tốc độ với vận tốc', 'telling distance from displacement and speed from velocity', 'p10dv-c1 p10dv-p1 p10dv-p2 p10dv-p3 p10dv-a1'),
+    S('p10-dv-act', 'p10-displacement-velocity', 'tổng hợp độ dịch chuyển, vận tốc cùng phương và vuông góc', 'combining displacements and velocities along a line and at right angles', 'p10dv-c2 p10dv-p4 p10dv-p5 p10dv-p6 p10dv-a2 p10dv-a3'),
+    S('p10-ac-why', 'p10-acceleration', 'hiểu gia tốc là độ đổi vận tốc mỗi giây và dấu của gia tốc', 'understanding acceleration as velocity change per second, and its sign', 'p10ac-c1 p10ac-p1 p10ac-p2 p10ac-p3 p10ac-a1'),
+    S('p10-ac-act', 'p10-acceleration', 'đọc đồ thị vận tốc – thời gian, tính quãng đường và quãng đường phanh', 'reading velocity–time graphs, finding distances and braking distances', 'p10ac-c2 p10ac-p4 p10ac-p5 p10ac-p6 p10ac-a2 p10ac-a3')
+  ];
+
+  KL.skillMap = { toan10: toan10, vatly10: ly10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -18,6 +18,9 @@ const os = require('node:os');
 const path = require('node:path');
 const L = require('./lib');
 
+// Independent of the page: one lesson.js folder per lesson.
+const LESSONS = fs.readdirSync(path.join(__dirname, '../../lessons'), { withFileTypes: true }).filter((d) => d.isDirectory() && fs.existsSync(path.join(__dirname, '../../lessons', d.name, 'lesson.js'))).length;
+
 function freePort() {
   return new Promise((resolve, reject) => {
     const s = net.createServer();
@@ -45,7 +48,7 @@ function freePort() {
       meta: Object.keys(KL.lessonMeta).length
     }));
     assert.equal(bootLazy.loaded, 0, '?load=lazy boot must load 0 lessons');
-    assert.equal(bootLazy.meta, 378);
+    assert.equal(bootLazy.meta, LESSONS);
 
     // Home, Subject, Map, Parent must NOT load all 331 lessons
     await L.pickProfile(page, 'p3');
@@ -140,7 +143,7 @@ function freePort() {
     await page.goto('file://' + L.ROOT + '/index.html?load=eager');
     await page.waitForSelector('html[data-ready="1"]');
     const eagerRollback = await page.evaluate(() => Object.keys(KL.lessons).length);
-    assert.equal(eagerRollback, 378, '?load=eager must override kl-load=lazy and preload all 378 lessons');
+    assert.equal(eagerRollback, LESSONS, '?load=eager must override kl-load=lazy and preload every lesson');
     await page.evaluate(() => { localStorage.removeItem('kl-load'); });
 
     assert.deepEqual(errors, []);

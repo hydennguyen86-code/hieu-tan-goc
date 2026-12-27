@@ -10,11 +10,11 @@ const PENDING = [];   // every lesson is picture-first since 2026-12-03
 const { KL } = load({ lessons: true });
 const words = (s) => s.replace(/\*\*/g, '').split(/\s+/).filter(Boolean).length;
 const YOUNG = { chain: 14, text: 20, callout: 32, check: 22, keyPoint: 8 };    // grade 3 limits, also grades 4–5
-const OLDER = { chain: 24, text: 40, callout: 45, check: 35, keyPoint: 14 };   // grade 7 limits, also grades 6, 8, 9
+const OLDER = { chain: 24, text: 40, callout: 45, check: 35, keyPoint: 14 };   // grade 7 limits, also grades 6, 8, 9, 10
 // grades 1–2 (docs/LOP1-LOP2.md §2.1): the child listens more than reads, so the screen carries very few words
 const G1 = { chain: 8, text: 12, callout: 20, check: 12, keyPoint: 5, prompt: 12, option: 4, feedback: 20, blocks: 10 };
 const G2 = { chain: 10, text: 15, callout: 24, check: 15, keyPoint: 6, prompt: 15, option: 6, feedback: 25, blocks: 12 };
-const LIMITS = { 1: G1, 2: G2, 3: YOUNG, 4: YOUNG, 5: YOUNG, 6: OLDER, 7: OLDER, 8: OLDER, 9: OLDER };
+const LIMITS = { 1: G1, 2: G2, 3: YOUNG, 4: YOUNG, 5: YOUNG, 6: OLDER, 7: OLDER, 8: OLDER, 9: OLDER, 10: OLDER };
 const chains = (id) => KL.lessons[id].steps.why.blocks.filter((b) => b.type === 'chain');
 const converted = (id) => chains(id).some((b) => b.items.some((it) => it && it.svg));
 

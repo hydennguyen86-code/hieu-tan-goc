@@ -38,7 +38,7 @@ function wanted(index, manifest, mockExams, synthesisIndex, labsIndex, drillsInd
   if (list.includes('js/synthesis/index.js')) {
     const grades = new Set();
     if (typeof synthesisIndex === 'string' && synthesisIndex.length) {
-      const gRe = /"grade"\s*:\s*([1-9])/g;
+      const gRe = /"grade"\s*:\s*(10|[1-9])/g;
       while ((m = gRe.exec(synthesisIndex))) grades.add(m[1]);
     }
     const gradeList = grades.size ? Array.from(grades).sort() : ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
