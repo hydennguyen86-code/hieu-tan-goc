@@ -161,7 +161,7 @@
               [q('Bó gạch không bị kéo mạnh gấp đôi', 'The bundle is not pulled twice as hard'), q('Con cân thử bó gạch xem kim chỉ bao nhiêu.', 'Put the bundle on a scale. What would it read?')],
               [q('Sợi dây giữ bó gạch lại', 'The string holds the bundle back'), q('Dây chỉ nối viên này với viên kia. Nó có buộc vào đâu ở trên không?', 'The string only joins brick to brick. Is it tied to anything above?')],
               [q('Hai viên thì không khí cản hết', 'With two bricks the air cancels everything'), q('Gạch đặc và nặng. Lực cản có đáng kể so với trọng lượng không?', 'Bricks are dense and heavy. Is the air’s push worth counting next to the weight?')],
-              [q('An quên bó gạch cũng khó tăng tốc hơn', 'An forgets the bundle is also harder to speed up'), q('Khối lượng gấp đôi thì cần lực gấp đôi mới có cùng gia tốc.', 'Twice the mass needs twice the force for the same acceleration.'), true]
+              [q('Bó gạch cũng khó tăng tốc hơn', 'The bundle also resists more'), q('Khối lượng gấp đôi thì cần lực gấp đôi mới có cùng gia tốc.', 'Twice the mass needs twice the force for the same acceleration.'), true]
             ],
             q('Lực gấp đôi chia cho khối lượng gấp đôi vẫn ra gia tốc cũ. Con thử nghĩ: hai viên thả cạnh nhau rơi ngang nhau, buộc thêm sợi dây thì có gì đổi đâu.', 'Twice the force over twice the mass gives the same acceleration. Picture two bricks falling side by side: adding a string changes nothing.'),
             { svg: figP1, alt: q('Một viên gạch và một bó hai viên ở cùng độ cao.', 'One brick and a bundle of two at the same height.') }),
@@ -230,7 +230,7 @@
           mc('p10ff-a1', 'real-world',
             q('Một con ốc 50 g rơi từ bàn xuống chân thì chỉ hơi đau. Vì sao cũng con ốc ấy, rơi từ tầng 15 công trường thì rất nguy hiểm?', 'A 50 g bolt falling from a table onto your foot hurts a little. Why is the same bolt very dangerous when it falls from the 15th floor of a building site?'),
             [
-              [q('Nó được tăng tốc lâu hơn nên tới đất rất nhanh', 'It speeds up for longer, so it arrives very fast'), q('Gia tốc như cũ, nhưng thời gian rơi dài hơn nhiều nên vận tốc cuối lớn hơn nhiều.', 'The acceleration is unchanged, but the fall lasts far longer, so the final velocity is far larger.'), true],
+              [q('Nó được tăng tốc lâu hơn nhiều', 'It speeds up for much longer'), q('Gia tốc như cũ, nhưng thời gian rơi dài hơn nhiều nên vận tốc cuối lớn hơn nhiều.', 'The acceleration is unchanged, but the fall lasts far longer, so the final velocity is far larger.'), true],
               [q('Càng rơi con ốc càng nặng thêm', 'The bolt gets heavier as it falls'), q('Bắt con ốc lại giữa đường rồi cân, con nghĩ kim có chỉ khác không?', 'Catch it halfway and weigh it. Would the reading be different?')],
               [q('Ở trên cao trọng lực kéo mạnh hơn hẳn', 'Gravity pulls far harder up there'), q('So với kích thước Trái Đất, tầng 15 cao hơn mặt đất được bao nhiêu?', 'Compared with the size of the Earth, how much higher is the 15th floor?')],
               [q('Không khí đẩy con ốc xuống nhanh hơn', 'The air pushes it down faster'), q('Con thò tay ra ngoài khi xe chạy: gió đẩy tay theo chiều nào so với chiều xe?', 'Hold a hand out of a moving car: which way does the air push it?')]
