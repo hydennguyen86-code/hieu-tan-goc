@@ -90,10 +90,10 @@
   /* questions */
   var figC1 = card('<path d="M56,58 H126 Q124,92 91,92 Q58,92 56,58 Z" fill="#e2e8f0" stroke="' + INK + '" stroke-width="3"/>' + '<path d="M60,55 Q74,42 91,46 Q110,42 122,55 Z" fill="' + DO + '"/>' + sep(144) + big(272, 84, '?', RED, 54), 126);
   var figC2 = card('<path d="M58,86 V60 Q90,40 122,60 V86 Z" fill="#fde68a" stroke="' + INK + '" stroke-width="3"/>' + sep(140) + big(270, 84, '?', RED, 54), 126);
-  var figP1 = card(rect(64, 40, 44, 54, '#fff', 5) + path('M72,40 Q86,30 100,40', INK, 3) + big(86, 78, 'BM', INK, 21) + sep(128) + big(264, 84, '?', RED, 54), 126);
+  var figP1 = card(rect(64, 40, 44, 54, '#fff', 5) + path('M72,40 Q86,30 100,40', INK, 3) + path('M86,86 V50 M86,58 L78,51 M86,58 L94,51 M86,68 L77,61 M86,68 L95,61 M86,78 L77,71 M86,78 L95,71', '#ca8a04', 4) + sep(128) + big(264, 84, '?', RED, 54), 126);
   var figP2 = card(path('M60,38 H86 V50', '#64748b', 7) + path('M86,56 V66', '#38bdf8', 5) + ball(86, 82, 11, DO) + sep(118) + big(259, 84, '?', RED, 54), 126);
   var figP3 = card(dough(56) + sep(142) + big(271, 84, '?', RED, 54), 126);
-  var figP4 = card(rect(60, 60, 60, 32, '#e2e8f0', 4) + path('M56,54 H124', INK, 5) + '<path d="M68,51 Q90,30 112,51 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + sep(142) + big(271, 84, '?', RED, 54), 126);
+  var figP4 = card('<path d="M74,45 Q90,28 106,45 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/><path d="M56,47 H124 L114,57 H66 Z" fill="#94a3b8" stroke="' + INK + '" stroke-width="3"/><path d="M76,58 H104 L114,94 H66 Z" fill="#e2e8f0" stroke="' + INK + '" stroke-width="3"/><circle cx="90" cy="77" r="10" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + path('M90,77 L95,71', '#dc2626', 3) + sep(142) + big(271, 84, '?', RED, 54), 126);
   var figP5 = card(big(66, 80, 'A', INK, 46) + sep(130) + big(196, 80, 'B', INK, 46) + sep(262) + big(328, 80, 'C', INK, 46), 126);
   var figP6 = card('<path d="M60,40 H112 L106,92 H66 Z" fill="#e0f2fe" stroke="' + INK + '" stroke-width="3"/><path d="M64,62 H108 L105,89 H67 Z" fill="#38bdf8"/>' + sep(130) + big(265, 84, '?', RED, 54), 126);
   var figA1 = card(rect(58, 60, 64, 30, '#f9a8d4', 5) + path('M76,57 V44 M90,57 V44 M104,57 V44', OR, 4) + sep(140) + big(270, 84, '?', RED, 54), 126);

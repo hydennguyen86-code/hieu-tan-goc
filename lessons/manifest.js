@@ -2466,6 +2466,18 @@ KL.defineManifest({
     { id: 'c12-gluten', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Cục bột kéo mãi không đứt', en: 'The dough that would not break' },
       ref: { vi: 'Hoá học 12 · Protein: gluten trong bột mì (mở rộng)', en: 'Chemistry 12 · Proteins: gluten in wheat flour (extension)' },
-      prerequisites: ['c12-protein'], related: ['c12-starch', 'c12-peptide'] }
+      prerequisites: ['c12-protein'], related: ['c12-starch', 'c12-peptide'] },
+    { id: 'p12-heatpump', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Mở tủ lạnh cho mát nhà', en: 'Opening the fridge to cool the house' },
+      ref: { vi: 'Vật lí 12 · Nhiệt hoá hơi: máy lạnh, bơm nhiệt (mở rộng)', en: 'Physics 12 · Heat of vaporisation: air conditioners, heat pumps (extension)' },
+      prerequisites: ['p12-latent'], related: ['p12-internal', 'p12-heat-capacity'] },
+    { id: 'b11-taste', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Bịt mũi ăn kẹo dẻo', en: 'A gummy sweet with your nose pinched' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: vị giác và khứu giác (mở rộng)', en: 'Biology 11 · Responding to stimuli: taste and smell (extension)' },
+      prerequisites: ['b11-nerve'], related: ['b11-pain', 'b11-synapse'] },
+    { id: 'c10-glow', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Con đom đóm trên tay', en: 'A firefly on your hand' },
+      ref: { vi: 'Hoá học 10 · Năng lượng hoá học: phát quang hoá học (mở rộng)', en: 'Chemistry 10 · Chemical energy: chemiluminescence (extension)' },
+      prerequisites: ['c10-enthalpy', 'c10-orbitals'], related: ['c10-arrhenius', 'c10-hess'] }
   ]
 });

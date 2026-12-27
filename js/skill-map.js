@@ -1584,7 +1584,9 @@
     S('c10-ct-why', 'c10-catalyst', 'đoán một chất là xúc tác, bị dùng hết hay phá xúc tác', 'telling a catalyst from a reactant or a poison', 'c10ct-c1 c10ct-p1 c10ct-p2 c10ct-p3 c10ct-a1'),
     S('c10-ct-act', 'c10-catalyst', 'đoán phản ứng nhanh lên hay chậm đi', 'predicting whether a change speeds the fizz', 'c10ct-c2 c10ct-p4 c10ct-p5 c10ct-p6 c10ct-a2 c10ct-a3'),
     S('c10-he-why', 'c10-argon', 'đoán nguyên tử cho, nhận hay đứng yên', 'telling if an atom gives, takes or stays put', 'c10he-c1 c10he-p1 c10he-p2 c10he-p3 c10he-a1'),
-    S('c10-he-act', 'c10-argon', 'chọn khí hiếm hợp với việc', 'picking a noble gas for a job', 'c10he-c2 c10he-p4 c10he-p5 c10he-p6 c10he-a2 c10he-a3')
+    S('c10-he-act', 'c10-argon', 'chọn khí hiếm hợp với việc', 'picking a noble gas for a job', 'c10he-c2 c10he-p4 c10he-p5 c10he-p6 c10he-a2 c10he-a3'),
+    S('c10-gl-why', 'c10-glow', 'biết ánh sáng do phản ứng, do nóng hay do được rọi', 'telling reaction light, hot light and borrowed light apart', 'c10gl-c1 c10gl-p1 c10gl-p2 c10gl-p3 c10gl-a1'),
+    S('c10-gl-act', 'c10-glow', 'đoán hỗn hợp nào phát sáng', 'predicting which mixture glows', 'c10gl-c2 c10gl-p4 c10gl-p5 c10gl-p6 c10gl-a2 c10gl-a3')
   ];
 
   var sinh10 = [
@@ -1797,7 +1799,9 @@
     S('b11-dm-why', 'b11-clotting', 'biết điều gì làm máu dễ đông hay khó đông', 'knowing what makes blood clot more or less', 'b11dm-c1 b11dm-p1 b11dm-p2 b11dm-p3 b11dm-a1'),
     S('b11-dm-act', 'b11-clotting', 'biết xử trí từng loại vết thương', 'knowing what each wound needs', 'b11dm-c2 b11dm-p4 b11dm-p5 b11dm-p6 b11dm-a2 b11dm-a3'),
     S('b11-as-why', 'b11-altitude', 'đoán người mới tới từng độ cao ra sao', 'predicting how a newcomer does at each height', 'b11as-c1 b11as-p1 b11as-p2 b11as-p3 b11as-a1'),
-    S('b11-as-act', 'b11-altitude', 'biết lúc nào lên, nghỉ hay xuống', 'knowing when to go up, rest or go down', 'b11as-c2 b11as-p4 b11as-p5 b11as-p6 b11as-a2 b11as-a3')
+    S('b11-as-act', 'b11-altitude', 'biết lúc nào lên, nghỉ hay xuống', 'knowing when to go up, rest or go down', 'b11as-c2 b11as-p4 b11as-p5 b11as-p6 b11as-a2 b11as-a3'),
+    S('b11-vg-why', 'b11-taste', 'biết cảm giác do lưỡi, mũi hay dây báo nóng', 'telling tongue, nose and heat nerves apart', 'b11vg-c1 b11vg-p1 b11vg-p2 b11vg-p3 b11vg-a1'),
+    S('b11-vg-act', 'b11-taste', 'đoán mỗi vị báo điều gì cho cơ thể', 'predicting what each taste tells the body', 'b11vg-c2 b11vg-p4 b11vg-p5 b11vg-p6 b11vg-a2 b11vg-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1844,7 +1848,9 @@
     S('p12-rc-why', 'p12-rectifier', 'đoán đèn sáng, chớp hay tắt khi có diode', 'predicting if a lamp glows, flickers or stays off with diodes', 'p12rc-c1 p12rc-p1 p12rc-p2 p12rc-p3 p12rc-a1'),
     S('p12-rc-act', 'p12-rectifier', 'nhận ra dạng điện sau diode và tụ', 'telling what shape of current leaves diodes and a capacitor', 'p12rc-c2 p12rc-p4 p12rc-p5 p12rc-p6 p12rc-a2 p12rc-a3'),
     S('p12-bd-why', 'p12-bands', 'nhận ra chất dẫn điện, bán dẫn, cách điện từ bề rộng khe', 'telling conductors, semiconductors and insulators by the gap', 'p12bd-c1 p12bd-p1 p12bd-p2 p12bd-p3 p12bd-a1'),
-    S('p12-bd-act', 'p12-bands', 'đoán màu đèn LED từ bề rộng khe', 'predicting an LED’s colour from its gap', 'p12bd-c2 p12bd-p4 p12bd-p5 p12bd-p6 p12bd-a2 p12bd-a3')
+    S('p12-bd-act', 'p12-bands', 'đoán màu đèn LED từ bề rộng khe', 'predicting an LED’s colour from its gap', 'p12bd-c2 p12bd-p4 p12bd-p5 p12bd-p6 p12bd-a2 p12bd-a3'),
+    S('p12-bn-why', 'p12-heatpump', 'biết chỗ nào hút nhiệt, chỗ nào nhả nhiệt', 'knowing which part takes in or gives out heat', 'p12bn-c1 p12bn-p1 p12bn-p2 p12bn-p3 p12bn-a1'),
+    S('p12-bn-act', 'p12-heatpump', 'đoán cả phòng mát đi hay nóng lên', 'predicting whether the room cools or warms', 'p12bn-c2 p12bn-p4 p12bn-p5 p12bn-p6 p12bn-a2 p12bn-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
