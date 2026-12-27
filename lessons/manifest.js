@@ -2334,6 +2334,10 @@ KL.defineManifest({
     { id: 'b10-gut', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Khoai lang và tiếng bủm', en: 'The sweet potato and the toot' },
       ref: { vi: 'Sinh học 10 · Vai trò của vi sinh vật, mở rộng: vi khuẩn đường ruột', en: 'Biology 10 · The role of microbes, extension: gut bacteria' },
-      prerequisites: ['b10-microbes', 'b10-ferment'], related: ['b11-digestion', 'b10-prokaryote'] }
+      prerequisites: ['b10-microbes', 'b10-ferment'], related: ['b11-digestion', 'b10-prokaryote'] },
+    { id: 'p10-loop', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Vòng lộn không tròn', en: 'The loop that is not round' },
+      ref: { vi: 'Vật lí 10 · Chuyển động tròn trong thực tế và an toàn', en: 'Physics 10 · Circular motion in real life, and safety' },
+      prerequisites: ['p10-circular', 'p10-weight-tension'], related: ['p10-energy', 'p10-friction'] }
   ]
 });

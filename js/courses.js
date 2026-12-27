@@ -232,7 +232,7 @@
         { title: { vi: 'Chương III · Động lực học', en: 'Chapter III · Dynamics' }, ids: ['p10-force-sum', 'p10-newton-laws', 'p10-action-reaction', 'p10-weight-tension', 'p10-friction', 'p10-drag', 'p10-dynamics', 'p10-moment'] },
         { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-power', 'p10-energy'] },
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
-        { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular'] },
+        { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular', 'p10-loop'] },
         { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure', 'p10-surface'] },
         { title: { vi: 'Chuyên đề · Trái Đất và bầu trời', en: 'Special topic · Earth and sky' }, ids: ['p10-tides', 'p10-planets'] },
         { title: { vi: 'Chuyên đề · Vật lí và môi trường', en: 'Special topic · Physics and the environment' }, ids: ['p10-climate'] }
