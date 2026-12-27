@@ -1658,6 +1658,10 @@ KL.defineManifest({
     { id: 'c10-bonding', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Liên kết ion và cộng hoá trị', en: 'Ionic and covalent bonds' },
       ref: { vi: 'Hoá học 10 · Chương 3 Bài 10–12', en: 'Chemistry 10 · Chapter 3 Lessons 10–12' },
-      prerequisites: ['c10-trends'], related: ['c10-orbitals', 'c7-bonds'] }
+      prerequisites: ['c10-trends'], related: ['c10-orbitals', 'c7-bonds'] },
+    { id: 'c10-intermolecular', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Liên kết hydrogen và lực van der Waals', en: 'Hydrogen bonds and van der Waals forces' },
+      ref: { vi: 'Hoá học 10 · Chương 3 Bài 13', en: 'Chemistry 10 · Chapter 3 Lesson 13' },
+      prerequisites: ['c10-bonding'], related: ['c10-trends', 'b9-dna-gene'] }
   ]
 });
