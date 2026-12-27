@@ -1810,6 +1810,10 @@ KL.defineManifest({
     { id: 'c11-formula', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Tìm công thức của một chất lạ', en: 'Finding the formula of an unknown' },
       ref: { vi: 'Hoá học 11 · Chương 3 Bài 12', en: 'Chemistry 11 · Chapter 3 Lesson 12' },
-      prerequisites: ['c11-separation'], related: ['c8-mole', 'c9-organic-alkanes'] }
+      prerequisites: ['c11-separation'], related: ['c8-mole', 'c9-organic-alkanes'] },
+    { id: 'c11-isomers', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Đồng phân: cùng nguyên tử, khác cách nối', en: 'Isomers: same atoms, joined differently' },
+      ref: { vi: 'Hoá học 11 · Chương 3 Bài 13', en: 'Chemistry 11 · Chapter 3 Lesson 13' },
+      prerequisites: ['c11-formula'], related: ['c9-organic-alkanes', 'c10-intermolecular'] }
   ]
 });
