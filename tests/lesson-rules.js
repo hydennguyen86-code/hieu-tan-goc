@@ -133,7 +133,7 @@ function checkRule91Svg(svg, where) {
     var name = where + ' "' + t.txt + '"';
     assert.ok(t.fs >= (t.en ? 18 : 21) - 1e-6, name + ': font-size ' + t.fs);
     if (t.vi || t.en) assert.ok(t.bi, name + ': vi/en class outside bi-svg');
-    else { var same = t.txt.replace(/(?<![a-zà-ỹ])[ck]?m(?![a-zà-ỹ])/g, '');   // cm, m, km are the same in both languages
+    else { var same = t.txt.replace(/(?<![a-zà-ỹ])(?:[ck]?m|kg|sin|cos|tan|rad)(?![a-zà-ỹ])/g, '');   // cm, m, km, kg, rad and sin, cos, tan are the same in both languages
       assert.ok(!(VN.test(same) || /\d[,.]\d/.test(same) || /[a-z]{2}/.test(same)), name + ': no vi/en class'); }
     if (t.en) assert.ok(!VN.test(t.txt) && !/\d,\d(?!\d\d(?!\d))/.test(t.txt), name + ': Vietnamese in EN');
     assert.ok(t.l >= 2 && t.r <= W - 2, name + ': canvas overflow [' + t.l.toFixed(1) + ', ' + t.r.toFixed(1) + ']');

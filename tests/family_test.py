@@ -84,7 +84,7 @@ class FamilyMode(unittest.TestCase):
 
     def test_pin_file_parsing_and_stable_ids(self):
         people, problems = family.parse_pins(PINS + "Bad line\nAn | 13 | 1234\nBé | 3 | 12\nCi | 0 | 1234\n")
-        self.assertEqual(len(problems), 4, "grades outside 1-10 are refused")
+        self.assertEqual(len(problems), 4, "grades outside 1-11 are refused")
         self.assertEqual({p["name"]: p["grade"] for p in people.values()}, {"Kali": 7, "Soda": 3, "Bố mẹ": None})
         people, problems = family.parse_pins(PINS + "Tư | lớp 4 | 4444\nNăm | 5 | 5555\nChín | 9 | 6666\n")
         self.assertEqual((problems, {p["name"]: p["grade"] for p in people.values() if p["grade"] not in (3, 7, None)}),
@@ -100,7 +100,7 @@ class FamilyMode(unittest.TestCase):
         import os, pathlib
         ids = {d.name.split("-")[0] for d in pathlib.Path(__file__).resolve().parent.parent.joinpath("lessons").iterdir() if d.is_dir()}
         for lesson_prefix in ids:
-            grade = int(lesson_prefix[-1])
+            grade = int(lesson_prefix[1:])
             self.assertIn(lesson_prefix + "-", family.GRADE_PREFIXES[grade], f"every lesson folder prefix is accepted for its grade: {lesson_prefix}")
         self.assertEqual(self.fam.learners(), [{"id": "p7", "name": "Kali", "grade": 7}, {"id": "p3", "name": "Soda", "grade": 3}])
         self.pin_file.write_text(PINS + "Minh Anh | 7 | 3333\n", encoding="utf-8")

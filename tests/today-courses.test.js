@@ -8,7 +8,7 @@ test('every course with skills gives a new learner of its grade a suggestion wit
   const env = load({ lessons: true, now: '2027-01-10T09:00:00' });
   pathScripts().forEach(env.run);
   const KL = env.KL, T = KL.today, seen = new Set();
-  for (let grade = 1; grade <= 9; grade++) {
+  for (let grade = 1; grade <= 11; grade++) {
     for (const course of T.coursesOf({ grade })) {
       seen.add(course);
       const tip = T.pick({ id: 'x' + grade, grade, lessons: {}, cards: {}, mistakes: [] }, null, course);
