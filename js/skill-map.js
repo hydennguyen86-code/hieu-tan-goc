@@ -1550,7 +1550,9 @@
     S('c10-ha-why', 'c10-halogens', 'giải thích xu hướng mạnh yếu trong nhóm halogen', 'explaining the trend in strength among the halogens', 'c10ha-c1 c10ha-p1 c10ha-p2 c10ha-p3 c10ha-a1'),
     S('c10-ha-act', 'c10-halogens', 'đoán phản ứng của halogen và nhận ra ion halide', 'predicting halogen reactions and spotting halide ions', 'c10ha-c2 c10ha-p4 c10ha-p5 c10ha-p6 c10ha-a2 c10ha-a3'),
     S('c10-pt-why', 'c10-periodic-table', 'vì sao nguyên tố đứng ở ô ấy và giống ai', 'why an element sits where it does and whom it resembles', 'c10pt-c1 c10pt-p1 c10pt-p2 c10pt-p3 c10pt-a1'),
-    S('c10-pt-act', 'c10-periodic-table', 'từ các lớp electron tìm ra ô, hàng và cột', 'finding box, row and column from the shells', 'c10pt-c2 c10pt-p4 c10pt-p5 c10pt-p6 c10pt-a2 c10pt-a3')
+    S('c10-pt-act', 'c10-periodic-table', 'từ các lớp electron tìm ra ô, hàng và cột', 'finding box, row and column from the shells', 'c10pt-c2 c10pt-p4 c10pt-p5 c10pt-p6 c10pt-a2 c10pt-a3'),
+    S('c10-fr-why', 'c10-fire', 'giải thích cháy, nổ và cách dập lửa', 'explaining fire, explosions and how to stop them', 'c10fr-c1 c10fr-p1 c10fr-p2 c10fr-p3 c10fr-a1'),
+    S('c10-fr-act', 'c10-fire', 'tính nhiệt toả ra và diện tích bề mặt', 'finding heat released and surface area', 'c10fr-c2 c10fr-p4 c10fr-p5 c10fr-p6 c10fr-a2 c10fr-a3')
   ];
 
   var sinh10 = [

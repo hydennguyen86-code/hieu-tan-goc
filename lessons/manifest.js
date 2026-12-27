@@ -2198,6 +2198,10 @@ KL.defineManifest({
     { id: 'p10-tides', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Lần nước dâng thứ hai', en: 'The second high water' },
       ref: { vi: 'Chuyên đề Vật lí 10 · Trái Đất và bầu trời', en: 'Physics 10 special topic · Earth and sky' },
-      prerequisites: ['p10-weight-tension'], related: ['p6-moon'] }
+      prerequisites: ['p10-weight-tension'], related: ['p6-moon'] },
+    { id: 'c10-fire', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Khi bột mì làm sập nhà máy', en: 'When flour brought down a mill' },
+      ref: { vi: 'Chuyên đề Hoá học 10 · Phòng chống cháy nổ', en: 'Chemistry 10 special topic · Fire safety' },
+      prerequisites: ['c10-enthalpy', 'c10-rate'], related: ['c10-redox'] }
   ]
 });
