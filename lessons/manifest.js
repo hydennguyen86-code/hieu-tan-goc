@@ -1886,6 +1886,26 @@ KL.defineManifest({
     { id: 'b11-excretion', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Khát mà không được uống nước biển', en: 'Thirsty beside the sea' },
       ref: { vi: 'Sinh học 11 · Chương 1 Bài 13', en: 'Biology 11 · Chapter 1 Lesson 13' },
-      prerequisites: ['b11-circulation'], related: ['b11-digestion', 'b11-breathing'] }
+      prerequisites: ['b11-circulation'], related: ['b11-digestion', 'b11-breathing'] },
+    { id: 'b11-plant-response', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cây không có mắt mà tìm ra nắng', en: 'No eyes, yet plants find the sun' },
+      ref: { vi: 'Sinh học 11 · Chương 2 Bài 14–15', en: 'Biology 11 · Chapter 2 Lessons 14–15' },
+      prerequisites: ['b11-plant-water'], related: ['b11-photosynthesis', 'b11-exchange'] },
+    { id: 'b11-nerve', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Tay rụt lại trước khi thấy đau', en: 'The hand moves before the pain' },
+      ref: { vi: 'Sinh học 11 · Chương 2 Bài 17', en: 'Biology 11 · Chapter 2 Lesson 17' },
+      prerequisites: ['b11-plant-response'], related: ['b11-circulation', 'b11-excretion'] },
+    { id: 'b11-behavior', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đàn ngỗng nhận nhầm mẹ', en: 'The goslings with the wrong mother' },
+      ref: { vi: 'Sinh học 11 · Chương 2 Bài 18', en: 'Biology 11 · Chapter 2 Lesson 18' },
+      prerequisites: ['b11-nerve'], related: ['b11-plant-response', 'b11-exchange'] },
+    { id: 'b11-plant-growth', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cây lớn lên ở chỗ nào?', en: 'Where does a tree grow?' },
+      ref: { vi: 'Sinh học 11 · Chương 3 Bài 19–20', en: 'Biology 11 · Chapter 3 Lessons 19–20' },
+      prerequisites: ['b11-plant-response'], related: ['b11-plant-water', 'b11-behavior'] },
+    { id: 'b11-animal-growth', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con nòng nọc không thành ếch', en: 'The tadpole that never became a frog' },
+      ref: { vi: 'Sinh học 11 · Chương 3 Bài 22', en: 'Biology 11 · Chapter 3 Lesson 22' },
+      prerequisites: ['b11-plant-growth'], related: ['b11-nerve', 'b11-behavior'] }
   ]
 });
