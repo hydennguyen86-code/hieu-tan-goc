@@ -1564,7 +1564,9 @@
     S('c10-sh-why', 'c10-shapes', 'đoán các nhóm electron xoè ra hình gì', 'predicting how electron groups spread out', 'c10sh-c1 c10sh-p1 c10sh-p2 c10sh-p3 c10sh-a1'),
     S('c10-sh-act', 'c10-shapes', 'gọi tên hình khi có cặp electron riêng', 'naming the shape when lone pairs are present', 'c10sh-c2 c10sh-p4 c10sh-p5 c10sh-p6 c10sh-a2 c10sh-a3'),
     S('c10-ar-why', 'c10-arrhenius', 'đoán hằng số tốc độ lớn lên hay nhỏ đi', 'telling whether the rate constant grows or shrinks', 'c10ar-c1 c10ar-p1 c10ar-p2 c10ar-p3 c10ar-a1'),
-    S('c10-ar-act', 'c10-arrhenius', 'biết phản ứng nào nhạy với nhiệt độ hơn', 'knowing which reaction responds more to heat', 'c10ar-c2 c10ar-p4 c10ar-p5 c10ar-p6 c10ar-a2 c10ar-a3')
+    S('c10-ar-act', 'c10-arrhenius', 'biết phản ứng nào nhạy với nhiệt độ hơn', 'knowing which reaction responds more to heat', 'c10ar-c2 c10ar-p4 c10ar-p5 c10ar-p6 c10ar-a2 c10ar-a3'),
+    S('c10-hs-why', 'c10-hess', 'đoán nhiệt đổi thế nào khi lật hoặc nhân phản ứng', 'predicting how heat changes when a reaction is flipped or multiplied', 'c10hs-c1 c10hs-p1 c10hs-p2 c10hs-p3 c10hs-a1'),
+    S('c10-hs-act', 'c10-hess', 'cộng hai bước để biết năng lượng cuối cùng ở đâu', 'adding two steps to find where the energy ends', 'c10hs-c2 c10hs-p4 c10hs-p5 c10hs-p6 c10hs-a2 c10hs-a3')
   ];
 
   var sinh10 = [
