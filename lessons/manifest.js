@@ -2490,6 +2490,18 @@ KL.defineManifest({
     { id: 'c12-maillard', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Miếng luộc, miếng áp chảo', en: 'One slice boiled, one slice fried' },
       ref: { vi: 'Hoá học 12 · Protein và glucose: phản ứng Maillard (mở rộng)', en: 'Chemistry 12 · Protein and glucose: the Maillard reaction (extension)' },
-      prerequisites: ['c12-protein', 'c12-glucose'], related: ['c12-gluten', 'c12-sucrose'] }
+      prerequisites: ['c12-protein', 'c12-glucose'], related: ['c12-gluten', 'c12-sucrose'] },
+    { id: 'p11-gps', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Mất sóng mà không lạc', en: 'No signal, yet not lost' },
+      ref: { vi: 'Vật lí 11 · Sóng và vệ tinh: định vị GPS (mở rộng)', en: 'Physics 11 · Waves and satellites: how GPS finds you (extension)' },
+      prerequisites: ['p11-waves', 'p11-gravity-field'], related: ['p11-radio', 'p11-black-hole'] },
+    { id: 'b11-carsick', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đọc truyện trên đường đèo', en: 'A comic on the mountain road' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng: tai trong, thăng bằng và say xe (mở rộng)', en: 'Biology 11 · Responding: inner ear, balance and car sickness (extension)' },
+      prerequisites: ['b11-nerve'], related: ['b11-synapse', 'b11-taste'] },
+    { id: 'c12-indigo', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Tấm vải đổi màu trước mắt', en: 'The cloth that changes as you watch' },
+      ref: { vi: 'Hoá học 12 · Hợp chất chứa nitrogen: chàm và thuốc nhuộm (mở rộng)', en: 'Chemistry 12 · Nitrogen compounds: indigo and dyes (extension)' },
+      prerequisites: ['c12-amine'], related: ['c12-complex', 'c12-starch'] }
   ]
 });
