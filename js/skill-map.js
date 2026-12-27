@@ -1527,7 +1527,9 @@
     S('p10-xt-why', 'p10-position-graph', 'đọc đồ thị độ dịch chuyển – thời gian', 'reading displacement–time graphs', 'p10xt-c1 p10xt-p1 p10xt-p2 p10xt-p3 p10xt-a1'),
     S('p10-xt-act', 'p10-position-graph', 'tính vận tốc từ hai điểm trên đồ thị', 'finding velocity from two points on a graph', 'p10xt-c2 p10xt-p4 p10xt-p5 p10xt-p6 p10xt-a2 p10xt-a3'),
     S('p10-td-why', 'p10-tides', 'giải thích thuỷ triều, nhật thực và nguyệt thực', 'explaining tides and eclipses', 'p10td-c1 p10td-p1 p10td-p2 p10td-p3 p10td-a1'),
-    S('p10-td-act', 'p10-tides', 'tính giờ và mực nước theo con nước', 'working out tide times and depths', 'p10td-c2 p10td-p4 p10td-p5 p10td-p6 p10td-a2 p10td-a3')
+    S('p10-td-act', 'p10-tides', 'tính giờ và mực nước theo con nước', 'working out tide times and depths', 'p10td-c2 p10td-p4 p10td-p5 p10td-p6 p10td-a2 p10td-a3'),
+    S('p10-cl2-why', 'p10-climate', 'giải thích hiệu ứng nhà kính bằng cân bằng năng lượng', 'explaining the greenhouse effect by energy balance', 'p10cl2-c1 p10cl2-p1 p10cl2-p2 p10cl2-p3 p10cl2-a1'),
+    S('p10-cl2-act', 'p10-climate', 'tính công suất pin mặt trời và tua-bin gió', 'finding the power of panels and wind turbines', 'p10cl2-c2 p10cl2-p4 p10cl2-p5 p10cl2-p6 p10cl2-a2 p10cl2-a3')
   ];
 
   var hh10 = [
@@ -1615,7 +1617,11 @@
     S('p11-ep-why', 'p11-electric-power', 'hiểu dòng điện toả nhiệt ở đâu và vì sao tải điện ở số vôn cao', 'understanding where current makes heat and why power travels at high voltage', 'p11ep-c1 p11ep-p1 p11ep-p2 p11ep-p3 p11ep-a1'),
     S('p11-ep-act', 'p11-electric-power', 'tính công suất, hao phí và hiệu suất của nguồn', 'finding power, losses and the efficiency of a source', 'p11ep-c2 p11ep-p4 p11ep-p5 p11ep-p6 p11ep-a2 p11ep-a3'),
     S('p11-gf-why', 'p11-gravity-field', 'giải thích quỹ đạo và trạng thái trôi lơ lửng', 'explaining orbits and floating', 'p11gf-c1 p11gf-p1 p11gf-p2 p11gf-p3 p11gf-a1'),
-    S('p11-gf-act', 'p11-gravity-field', 'tính lực hấp dẫn khi khoảng cách thay đổi', 'finding gravity as distance changes', 'p11gf-c2 p11gf-p4 p11gf-p5 p11gf-p6 p11gf-a2 p11gf-a3')
+    S('p11-gf-act', 'p11-gravity-field', 'tính lực hấp dẫn khi khoảng cách thay đổi', 'finding gravity as distance changes', 'p11gf-c2 p11gf-p4 p11gf-p5 p11gf-p6 p11gf-a2 p11gf-a3'),
+    S('p11-rd-why', 'p11-radio', 'phân biệt sóng AM, FM và tín hiệu số', 'telling AM, FM and digital signals apart', 'p11rd-c1 p11rd-p1 p11rd-p2 p11rd-p3 p11rd-a1'),
+    S('p11-rd-act', 'p11-radio', 'tính chiều dài ăng ten và lượng bit', 'finding aerial length and bit counts', 'p11rd-c2 p11rd-p4 p11rd-p5 p11rd-p6 p11rd-a2 p11rd-a3'),
+    S('p11-sn-why', 'p11-sensors', 'giải thích mạch tự bật tắt bằng cảm biến', 'explaining sensor-switched circuits', 'p11sn-c1 p11sn-p1 p11sn-p2 p11sn-p3 p11sn-a1'),
+    S('p11-sn-act', 'p11-sensors', 'tính số vôn trên cảm biến', 'finding the volts across a sensor', 'p11sn-c2 p11sn-p4 p11sn-p5 p11sn-p6 p11sn-a2 p11sn-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1734,7 +1740,9 @@
     S('p12-np-why', 'p12-nuclear-power', 'giải thích nhà máy điện hạt nhân', 'explaining a nuclear power station', 'p12np-c1 p12np-p1 p12np-p2 p12np-p3 p12np-a1'),
     S('p12-np-act', 'p12-nuclear-power', 'cân nhắc được và mất của điện hạt nhân', 'weighing the gains and costs of nuclear power', 'p12np-c2 p12np-p4 p12np-p5 p12np-p6 p12np-a2 p12np-a3'),
     S('p12-im-why', 'p12-imaging', 'giải thích siêu âm, X-quang, CT và cộng hưởng từ', 'explaining ultrasound, X-ray, CT and MRI', 'p12im-c1 p12im-p1 p12im-p2 p12im-p3 p12im-a1'),
-    S('p12-im-act', 'p12-imaging', 'tính độ sâu từ tiếng vang và so liều chiếu', 'finding depth from echoes and comparing doses', 'p12im-c2 p12im-p4 p12im-p5 p12im-p6 p12im-a2 p12im-a3')
+    S('p12-im-act', 'p12-imaging', 'tính độ sâu từ tiếng vang và so liều chiếu', 'finding depth from echoes and comparing doses', 'p12im-c2 p12im-p4 p12im-p5 p12im-p6 p12im-a2 p12im-a3'),
+    S('p12-qu-why', 'p12-quantum', 'giải thích hiệu ứng quang điện bằng photon', 'explaining the photoelectric effect with photons', 'p12qu-c1 p12qu-p1 p12qu-p2 p12qu-p3 p12qu-a1'),
+    S('p12-qu-act', 'p12-quantum', 'tính năng lượng photon và động năng electron', 'finding photon energy and electron kinetic energy', 'p12qu-c2 p12qu-p4 p12qu-p5 p12qu-p6 p12qu-a2 p12qu-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -1775,7 +1783,9 @@
     S('c12-tm-why', 'c12-transition', 'nhận ra tính chất của kim loại chuyển tiếp qua màu và công dụng', 'recognising transition metals by colour and use', 'c12tm-c1 c12tm-p1 c12tm-p2 c12tm-p3 c12tm-a1'),
     S('c12-tm-act', 'c12-transition', 'tính lượng iron từ phép chuẩn độ KMnO₄', 'working out iron from a KMnO₄ titration', 'c12tm-c2 c12tm-p4 c12tm-p5 c12tm-p6 c12tm-a2 c12tm-a3'),
     S('c12-cx-why', 'c12-complex', 'nhận ra phức chất, hình dạng và ion trung tâm', 'recognising complexes, their shapes and central ions', 'c12cx-c1 c12cx-p1 c12cx-p2 c12cx-p3 c12cx-a1'),
-    S('c12-cx-act', 'c12-complex', 'tính lượng kim loại trong thuốc và lượng O₂ hồng cầu chở', 'working out metal in a drug and O₂ carried by a red cell', 'c12cx-c2 c12cx-p4 c12cx-p5 c12cx-p6 c12cx-a2 c12cx-a3')
+    S('c12-cx-act', 'c12-complex', 'tính lượng kim loại trong thuốc và lượng O₂ hồng cầu chở', 'working out metal in a drug and O₂ carried by a red cell', 'c12cx-c2 c12cx-p4 c12cx-p5 c12cx-p6 c12cx-a2 c12cx-a3'),
+    S('c12-wt-why', 'c12-water', 'chọn cách xử lí cho từng loại chất bẩn trong nước', 'choosing a treatment for each kind of dirt in water', 'c12wt-c1 c12wt-p1 c12wt-p2 c12wt-p3 c12wt-a1'),
+    S('c12-wt-act', 'c12-water', 'tính lượng phèn và chlorine cần dùng', 'finding the alum and chlorine needed', 'c12wt-c2 c12wt-p4 c12wt-p5 c12wt-p6 c12wt-a2 c12wt-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [

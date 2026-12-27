@@ -2218,6 +2218,26 @@ KL.defineManifest({
     { id: 'b11-epidemic', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Phố có dịch và 70 người thợ', en: 'The cholera street and 70 workers' },
       ref: { vi: 'Chuyên đề Sinh học 11 · Dịch bệnh ở người', en: 'Biology 11 special topic · Human epidemics' },
-      prerequisites: ['b11-immunity'], related: ['b8-herd-immunity'] }
+      prerequisites: ['b11-immunity'], related: ['b8-herd-immunity'] },
+    { id: 'p10-climate', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Hành tinh nóng nhất ở xa hơn', en: 'The hottest planet is farther out' },
+      ref: { vi: 'Chuyên đề Vật lí 10 · Bảo vệ môi trường', en: 'Physics 10 special topic · The environment' },
+      prerequisites: ['p10-power', 'p10-energy'], related: ['p8-heat-transfer'] },
+    { id: 'p12-quantum', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Lò sưởi đỏ rực không làm cháy nắng', en: 'A red-hot heater gives no sunburn' },
+      ref: { vi: 'Chuyên đề Vật lí 12 · Vật lí lượng tử', en: 'Physics 12 special topic · Quantum physics' },
+      prerequisites: ['p12-em-waves'], related: ['b8-uv-index'] },
+    { id: 'c12-water', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Nước giếng trong bỗng ngả vàng', en: 'Clear well water turns yellow' },
+      ref: { vi: 'Chuyên đề Hoá học 12 · Xử lí nước sinh hoạt', en: 'Chemistry 12 special topic · Household water' },
+      prerequisites: ['c12-hardwater', 'c12-complex'], related: ['s5-mixtures'] },
+    { id: 'p11-radio', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Đài lạ chỉ nghe được lúc khuya', en: 'The far station heard only at night' },
+      ref: { vi: 'Chuyên đề Vật lí 11 · Truyền thông bằng sóng vô tuyến', en: 'Physics 11 special topic · Radio communication' },
+      prerequisites: ['p11-waves'], related: ['p12-em-waves'] },
+    { id: 'p11-sensors', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Đèn đường sáng giữa trưa', en: 'The street lamp lit at noon' },
+      ref: { vi: 'Chuyên đề Vật lí 11 · Mở đầu về điện tử học', en: 'Physics 11 special topic · Introducing electronics' },
+      prerequisites: ['p11-resistance', 'p11-emf'], related: [] }
   ]
 });
