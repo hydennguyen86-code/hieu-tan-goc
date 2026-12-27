@@ -1613,7 +1613,9 @@
     S('m11-b03-why', 'm11-trig-functions', 'tính tuần hoàn và đối xứng', 'periodicity and symmetry', 'm11b03-c1 m11b03-p1 m11b03-p2 m11b03-p3 m11b03-a1'),
     S('m11-b03-act', 'm11-trig-functions', 'đọc đồ thị và xác định miền giá trị', 'reading graphs and ranges', 'm11b03-c2 m11b03-p4 m11b03-p5 m11b03-p6 m11b03-a2 m11b03-a3'),
     S('m11-b04-why', 'm11-trig-equations', 'vì sao nghiệm lặp theo chu kì', 'why solutions repeat', 'm11b04-c1 m11b04-p1 m11b04-p2 m11b04-p3 m11b04-a1'),
-    S('m11-b04-act', 'm11-trig-equations', 'tìm nghiệm và lọc theo khoảng', 'solving and restricting solutions', 'm11b04-c2 m11b04-p4 m11b04-p5 m11b04-p6 m11b04-a2 m11b04-a3')
+    S('m11-b04-act', 'm11-trig-equations', 'tìm nghiệm và lọc theo khoảng', 'solving and restricting solutions', 'm11b04-c2 m11b04-p4 m11b04-p5 m11b04-p6 m11b04-a2 m11b04-a3'),
+    S('m11-b05-why', 'm11-sequences', 'chỉ số và giá trị số hạng', 'indices and terms', 'm11b05-c1 m11b05-p1 m11b05-p2 m11b05-p3 m11b05-a1'),
+    S('m11-b05-act', 'm11-sequences', 'tìm số hạng và xét tính tăng giảm', 'finding terms and monotonicity', 'm11b05-c2 m11b05-p4 m11b05-p5 m11b05-p6 m11b05-a2 m11b05-a3')
   ];
   var ly11 = [
     S('p11-os-why', 'p11-oscillation', 'đọc biên độ, chu kì, tần số và hiểu lực kéo về', 'reading amplitude, period and frequency and understanding the pull back', 'p11os-c1 p11os-p1 p11os-p2 p11os-p3 p11os-a1'),

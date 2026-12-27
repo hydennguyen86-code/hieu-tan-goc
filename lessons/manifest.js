@@ -1846,6 +1846,10 @@ KL.defineManifest({
     { id: 'm11-trig-equations', grade: 11, subject: 'math', owner: 'Codex',
       title: { vi: 'Phương trình lượng giác cơ bản', en: 'Basic trigonometric equations' },
       ref: { vi: 'Toán 11 tập một · Chương I Bài 4', en: 'Math 11 Volume 1 · Chapter I Lesson 4' },
-      prerequisites: ['m11-trig-functions'], related: [] }
+      prerequisites: ['m11-trig-functions'], related: [] },
+    { id: 'm11-sequences', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Dãy số', en: 'Sequences' },
+      ref: { vi: 'Toán 11 tập một · Chương II Bài 5', en: 'Math 11 Volume 1 · Chapter II Lesson 5' },
+      prerequisites: [], related: ['m10-functions'] }
   ]
 });
