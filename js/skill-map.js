@@ -1778,7 +1778,19 @@
     S('b12-lk-why', 'b12-linkage', 'đọc số đếm để biết gene dính hay rời và gene nào ở giữa', 'reading counts for linkage and finding the middle gene', 'b12lk-c1 b12lk-p1 b12lk-p2 b12lk-p3 b12lk-a1'),
     S('b12-lk-act', 'b12-linkage', 'tính tần số hoán vị và số con kiểu mới', 'working out recombination frequency and new types', 'b12lk-c2 b12lk-p4 b12lk-p5 b12lk-p6 b12lk-a2 b12lk-a3'),
     S('b12-cm-why', 'b12-chromosome-mutation', 'nhận ra khúc mất, lặp, đảo và đếm số nhiễm sắc thể', 'spotting lost, repeated or turned pieces and counting chromosomes', 'b12cm-c1 b12cm-p1 b12cm-p2 b12cm-p3 b12cm-a1'),
-    S('b12-cm-act', 'b12-chromosome-mutation', 'tính số nhiễm sắc thể của hạt lai và cây gấp đôi bộ', 'working out chromosome numbers in hybrids and doubled plants', 'b12cm-c2 b12cm-p4 b12cm-p5 b12cm-p6 b12cm-a2 b12cm-a3')
+    S('b12-cm-act', 'b12-chromosome-mutation', 'tính số nhiễm sắc thể của hạt lai và cây gấp đôi bộ', 'working out chromosome numbers in hybrids and doubled plants', 'b12cm-c2 b12cm-p4 b12cm-p5 b12cm-p6 b12cm-a2 b12cm-a3'),
+    S('b12-hg-why', 'b12-human-genetics', 'đọc phả hệ nhỏ và tính khả năng con bệnh', 'reading small family trees and the chance of an ill child', 'b12hg-c1 b12hg-p1 b12hg-p2 b12hg-p3 b12hg-a1'),
+    S('b12-hg-act', 'b12-human-genetics', 'tính số bé tìm ra nhờ sàng lọc và tỉ lệ cặp sinh đôi giống nhau', 'working out babies found by screening and matching twins', 'b12hg-c2 b12hg-p4 b12hg-p5 b12hg-p6 b12hg-a2 b12hg-a3'),
+    S('b12-cy-why', 'b12-cytoplasmic', 'đoán màu cây con của cây lá loang và tìm chỗ của gene', 'predicting seedlings of patchy plants and placing the gene', 'b12cy-c1 b12cy-p1 b12cy-p2 b12cy-p3 b12cy-a1'),
+    S('b12-cy-act', 'b12-cytoplasmic', 'tính số tổ tiên không truyền ti thể và số bản DNA', 'working out ancestors and copies of DNA', 'b12cy-c2 b12cy-p4 b12cy-p5 b12cy-p6 b12cy-a2 b12cy-a3'),
+    S('b12-en-why', 'b12-environment', 'phân biệt gene với môi trường và nhận ra cách tạo giống', 'telling genes from surroundings and spotting how varieties are made', 'b12en-c1 b12en-p1 b12en-p2 b12en-p3 b12en-a1'),
+    S('b12-en-act', 'b12-environment', 'tính con lai vượt trung bình bố mẹ và phần trăm sức của giống', 'working out hybrid gain and per cent of potential', 'b12en-c2 b12en-p4 b12en-p5 b12en-p6 b12en-a2 b12en-a3'),
+    S('b12-po-why', 'b12-population', 'đếm tỉ lệ allele và đoán vốn gene có đổi không', 'counting allele shares and predicting change in a gene pool', 'b12po-c1 b12po-p1 b12po-p2 b12po-p3 b12po-a1'),
+    S('b12-po-act', 'b12-population', 'tính tần số allele và số con aa', 'working out allele frequency and the number of aa', 'b12po-c2 b12po-p4 b12po-p5 b12po-p6 b12po-a2 b12po-a3'),
+    S('b12-ev-why', 'b12-evidence', 'so xương, so gene để tìm họ hàng', 'comparing bones and genes to find relatives', 'b12ev-c1 b12ev-p1 b12ev-p2 b12ev-p3 b12ev-a1'),
+    S('b12-ev-act', 'b12-evidence', 'tính thời gian tách nhau và phần trăm giống nhau', 'working out split times and per cent alike', 'b12ev-c2 b12ev-p4 b12ev-p5 b12ev-p6 b12ev-a2 b12ev-a3'),
+    S('b12-da-why', 'b12-darwin', 'ai đang chọn và mỏ chim đổi theo thức ăn', 'who is selecting and how beaks follow the food', 'b12da-c1 b12da-p1 b12da-p2 b12da-p3 b12da-a1'),
+    S('b12-da-act', 'b12-darwin', 'tính phần trăm con sống sót', 'working out the per cent of survivors', 'b12da-c2 b12da-p4 b12da-p5 b12da-p6 b12da-a2 b12da-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
