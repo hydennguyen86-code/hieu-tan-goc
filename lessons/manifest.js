@@ -1798,6 +1798,10 @@ KL.defineManifest({
     { id: 'c11-nox', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Khói xe, mưa chua và cái ao chết cá', en: 'Exhaust, sour rain and a pond of dead fish' },
       ref: { vi: 'Hoá học 11 · Chương 2 Bài 6', en: 'Chemistry 11 · Chapter 2 Lesson 6' },
-      prerequisites: ['c11-nitrogen'], related: ['c11-ph', 'c10-redox'] }
+      prerequisites: ['c11-nitrogen'], related: ['c11-ph', 'c10-redox'] },
+    { id: 'c11-sulfur', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Sulfuric acid: loãng hiền, đặc dữ', en: 'Sulfuric acid: mild when dilute, fierce when not' },
+      ref: { vi: 'Hoá học 11 · Chương 2 Bài 7, 8', en: 'Chemistry 11 · Chapter 2 Lessons 7, 8' },
+      prerequisites: ['c11-equilibrium'], related: ['c11-nox', 'c10-redox'] }
   ]
 });
