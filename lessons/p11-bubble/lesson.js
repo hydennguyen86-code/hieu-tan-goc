@@ -218,7 +218,7 @@
               [q('Vì kính bị trầy', 'Because the glass is scratched'), q('Kính mới có ánh ấy không?', 'Do new glasses show it?')],
               [q('Vì mắt mình mỏi', 'Because your eyes are tired'), q('Người khác nhìn có thấy không?', 'Do others see it too?')]
             ],
-            q('Lớp phủ giúp ánh sáng đi qua nhiều hơn, dội lại ít hơn. Ống kính máy ảnh phủ nhiều lớp nên ánh màu càng rõ.', 'The coating lets more light through and sends less back. Camera lenses have many layers, so the sheen is stronger.'),
+            q('Lớp phủ giúp ánh sáng đi qua nhiều hơn, dội lại ít hơn. Ống kính máy ảnh phủ nhiều lớp để bớt dội được nhiều màu cùng lúc.', 'The coating lets more light through and sends less back. Camera lenses have many layers, to cut the bounce of many colours at once.'),
             { svg: figP3, alt: q('Cặp kính.', 'A pair of glasses.') }),
           {
             id: 'p11bb-p4', type: 'numeric', kind: 'compute',
