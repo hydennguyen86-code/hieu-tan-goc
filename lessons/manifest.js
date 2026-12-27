@@ -1902,6 +1902,10 @@ KL.defineManifest({
     { id: 'b11-plant-growth', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Cây lớn lên ở chỗ nào?', en: 'Where does a tree grow?' },
       ref: { vi: 'Sinh học 11 · Chương 3 Bài 19–20', en: 'Biology 11 · Chapter 3 Lessons 19–20' },
-      prerequisites: ['b11-plant-response'], related: ['b11-plant-water', 'b11-behavior'] }
+      prerequisites: ['b11-plant-response'], related: ['b11-plant-water', 'b11-behavior'] },
+    { id: 'b11-animal-growth', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con nòng nọc không thành ếch', en: 'The tadpole that never became a frog' },
+      ref: { vi: 'Sinh học 11 · Chương 3 Bài 22', en: 'Biology 11 · Chapter 3 Lesson 22' },
+      prerequisites: ['b11-plant-growth'], related: ['b11-nerve', 'b11-behavior'] }
   ]
 });
