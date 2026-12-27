@@ -2442,6 +2442,18 @@ KL.defineManifest({
     { id: 'b11-bone', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Phi hành gia về nhà, xương nhẹ đi', en: 'The astronaut came home with lighter bones' },
       ref: { vi: 'Sinh học 11 · Cân bằng nội môi: calcium và xương', en: 'Biology 11 · Homeostasis: calcium and bone' },
-      prerequisites: ['b11-excretion'], related: ['b8-movement', 'b11-animal-growth'] }
+      prerequisites: ['b11-excretion'], related: ['b8-movement', 'b11-animal-growth'] },
+    { id: 'b11-clotting', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vết đứt tay tự vá', en: 'The cut that mends itself' },
+      ref: { vi: 'Sinh học 11 · Tuần hoàn: đông máu', en: 'Biology 11 · Circulation: blood clotting' },
+      prerequisites: ['b11-circulation'], related: ['b11-blood-pressure', 'b8-blood-donation'] },
+    { id: 'p11-black-hole', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Nếu Mặt Trời hoá lỗ đen', en: 'If the Sun became a black hole' },
+      ref: { vi: 'Vật lí 11 · Trường hấp dẫn: tốc độ thoát, lỗ đen (mở rộng)', en: 'Physics 11 · Gravitational fields: escape speed, black holes (extension)' },
+      prerequisites: ['p11-gravity-field'], related: ['p10-planets', 'p10-tides'] },
+    { id: 'c12-chocolate', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Thanh sô-cô-la không chịu gãy giòn', en: 'The chocolate that would not snap' },
+      ref: { vi: 'Hoá học 12 · Lipid: chất béo và tinh thể (mở rộng)', en: 'Chemistry 12 · Lipids: fats and crystals (extension)' },
+      prerequisites: ['c12-ester'], related: ['c12-soap', 'b10-lipids'] }
   ]
 });
