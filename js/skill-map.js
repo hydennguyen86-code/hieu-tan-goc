@@ -1700,7 +1700,9 @@
     S('p12-id-why', 'p12-induction', 'tính từ thông qua một vòng dây', 'working out the flux through a loop', 'p12id-c1 p12id-p1 p12id-p2 p12id-p3 p12id-a1'),
     S('p12-id-act', 'p12-induction', 'biết khi nào có dòng điện cảm ứng và nó chống lại điều gì', 'knowing when a current is induced and what it opposes', 'p12id-c2 p12id-p4 p12id-p5 p12id-p6 p12id-a2 p12id-a3'),
     S('p12-ac-why', 'p12-ac', 'giải thích máy phát điện xoay chiều', 'explaining an AC generator', 'p12ac-c1 p12ac-p1 p12ac-p2 p12ac-p3 p12ac-a1'),
-    S('p12-ac-act', 'p12-ac', 'dùng giá trị hiệu dụng để tính công suất', 'using effective values to work out power', 'p12ac-c2 p12ac-p4 p12ac-p5 p12ac-p6 p12ac-a2 p12ac-a3')
+    S('p12-ac-act', 'p12-ac', 'dùng giá trị hiệu dụng để tính công suất', 'using effective values to work out power', 'p12ac-c2 p12ac-p4 p12ac-p5 p12ac-p6 p12ac-a2 p12ac-a3'),
+    S('p12-tf-why', 'p12-transformer', 'giải thích máy biến áp', 'explaining a transformer', 'p12tf-c1 p12tf-p1 p12tf-p2 p12tf-p3 p12tf-a1'),
+    S('p12-tf-act', 'p12-transformer', 'biết vì sao truyền điện ở điện áp cao', 'knowing why power travels at high voltage', 'p12tf-c2 p12tf-p4 p12tf-p5 p12tf-p6 p12tf-a2 p12tf-a3')
   ];
   KL.skillMap = { vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1966,6 +1966,10 @@ KL.defineManifest({
     { id: 'p12-ac', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Ổ điện 220 V có lúc vọt lên 311 V', en: 'A 220 V socket sometimes hits 311 V' },
       ref: { vi: 'Vật lí 12 · Chương III Bài 17', en: 'Physics 12 · Chapter III Lesson 17' },
-      prerequisites: ['p12-induction'], related: ['p9-induction-ac'] }
+      prerequisites: ['p12-induction'], related: ['p9-induction-ac'] },
+    { id: 'p12-transformer', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bếp từ đun sôi nước, tờ giấy lót không cháy', en: 'The hob boils water, yet the paper does not burn' },
+      ref: { vi: 'Vật lí 12 · Chương III Bài 18', en: 'Physics 12 · Chapter III Lesson 18' },
+      prerequisites: ['p12-ac'], related: ['p11-electric-power'] }
   ]
 });
