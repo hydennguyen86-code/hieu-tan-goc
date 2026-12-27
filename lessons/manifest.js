@@ -1866,6 +1866,26 @@ KL.defineManifest({
     { id: 'b11-respiration', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Hạt thóc trong bao vẫn đang thở', en: 'Grain in the sack is still breathing' },
       ref: { vi: 'Sinh học 11 · Chương 1 Bài 6–7', en: 'Biology 11 · Chapter 1 Lessons 6–7' },
-      prerequisites: ['b11-photosynthesis'], related: ['b10-respiration', 'b11-exchange'] }
+      prerequisites: ['b11-photosynthesis'], related: ['b10-respiration', 'b11-exchange'] },
+    { id: 'b11-digestion', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con trâu ăn cỏ lấy đạm ở đâu', en: 'How a buffalo gets protein from grass' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 8', en: 'Biology 11 · Chapter 1 Lesson 8' },
+      prerequisites: ['b11-exchange'], related: ['b8-digestion', 'b10-enzyme'] },
+    { id: 'b11-breathing', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vì sao cá ngạt giữa đầy oxygen', en: 'Why fish suffocate amid oxygen' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 9', en: 'Biology 11 · Chapter 1 Lesson 9' },
+      prerequisites: ['b11-digestion'], related: ['b10-respiration', 'b11-exchange'] },
+    { id: 'b11-circulation', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Ai ra lệnh cho tim đập', en: 'Who tells the heart to beat' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 10–11', en: 'Biology 11 · Chapter 1 Lessons 10–11' },
+      prerequisites: ['b11-breathing'], related: ['b11-digestion', 'b11-exchange'] },
+    { id: 'b11-immunity', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cơ thể nhớ mặt kẻ cũ', en: 'The body remembers old foes' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 12', en: 'Biology 11 · Chapter 1 Lesson 12' },
+      prerequisites: ['b11-circulation'], related: ['b11-breathing', 'b11-digestion'] },
+    { id: 'b11-excretion', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Khát mà không được uống nước biển', en: 'Thirsty beside the sea' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 13', en: 'Biology 11 · Chapter 1 Lesson 13' },
+      prerequisites: ['b11-circulation'], related: ['b11-digestion', 'b11-breathing'] }
   ]
 });
