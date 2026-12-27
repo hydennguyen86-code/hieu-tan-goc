@@ -63,14 +63,14 @@
   var figSlope = card(SL.svg + M.pull(SL.x, SL.y, [0, -W], 1, RED) + M.pull(SL.x, SL.y, PT.along, 1, BLUE) + M.pull(SL.x, SL.y, PT.into, 1, ORANGE) + same(SL.x - 14, 212 + 22, 'P', RED, 26) + lab(80, 60, 'P·sin α', 'P sin α', BLUE) + lab(288, 164, 'P·cos α', 'P cos α', ORANGE), 250);
 
   /* questions */
-  var figC1 = card(M.pull(150, 160, P(11, 0), 13, BLUE) + M.pull(150, 160, P(7, 60), 13, ORANGE) + ring(150, 160) + same(328, 168, '11 N', BLUE) + same(196, 58, '7 N', ORANGE) + path('M190,160 A40,40 0 0 0 170,125.4', INK, 3) + same(216, 136, '?', RED, 30), 186);
+  var figC1 = card(M.pull(150, 160, P(11, 0), 13, BLUE) + M.pull(150, 160, P(7, 60), 13, ORANGE) + ring(150, 160) + same(328, 168, '11 N', BLUE) + same(196, 58, '7 N', ORANGE) + path('M190,160 A40,40 0 0 0 170,125.4', INK, 3) + same(216, 136, '?', RED, 30), 186);
   var figC2 = card(M.pull(200, 100, [-10, 0], 12, RED) + M.pull(200, 100, [6, 6], 12, BLUE) + M.pull(200, 100, [4, -6], 12, GREEN) + ring(200, 100) + same(120, 148, '25 N', RED) + path('M120,76 L144,124 M144,76 L120,124', INK, 5), 186);
   var figP1 = card(M.pull(110, 60, [12, 0], 12, BLUE) + ring(110, 60) + M.pull(110, 110, [5, 0], 12, ORANGE) + ring(110, 110) + same(300, 68, '12 N', BLUE) + same(212, 118, '5 N', ORANGE) + same(60, 94, '?', RED, 34), 150);
   function kids(x, dy) { return box(x, 76, 46, 34, '#fdba74') + path('M' + (x + 46) + ',93 L' + (x + 124) + ',' + (93 - dy) + ' M' + (x + 46) + ',93 L' + (x + 124) + ',' + (93 + dy), INK, 3) + dot(x + 134, 93 - dy, 10, '#f2c79b') + dot(x + 134, 93 + dy, 10, '#f2c79b'); }
   var figP2 = card(kids(20, 20) + kids(220, 64) + go(172, 93, 206, 93, GREY, 5), 186);
   var S3 = slope(25, 340);
   var figP3 = card(S3.svg + same(S3.x, S3.y - 40, '?', RED, 32), 216);
-  var figP4 = card('<path d="M52,150 H140 L128,178 H64 Z" fill="#94a3b8" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>' + M.pull(140, 150, [12, 0], 12, BLUE) + M.pull(140, 150, [0, 9], 12, ORANGE) + same(326, 158, '12 kN', BLUE) + same(140, 30, '9 kN', ORANGE) + path('M140,136 H154 V150', INK, 2) + same(280, 70, 'F = ?', RED, 26) + path('M20,186 Q50,178 80,186 Q110,194 140,186 Q170,178 200,186 Q230,194 260,186 Q290,178 320,186 Q350,194 380,186', '#38bdf8', 4), 202);
+  var figP4 = card('<path d="M52,150 H140 L128,178 H64 Z" fill="#94a3b8" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>' + M.pull(140, 150, [12, 0], 12, BLUE) + M.pull(140, 150, [0, 9], 12, ORANGE) + same(326, 158, '12 kN', BLUE) + same(140, 30, '9 kN', ORANGE) + path('M140,136 H154 V150', INK, 2) + same(280, 70, 'F = ?', RED, 26) + path('M20,186 Q50,178 80,186 Q110,194 140,186 Q170,178 200,186 Q230,194 260,186 Q290,178 320,186 Q350,194 380,186', '#38bdf8', 4), 202);
   var ANG = [['A', 90], ['B', 0], ['C', 180], ['D', 120]];
   var figP5 = card(ANG.map(function (o, i) { var x = 50 + 96 * i, a = P(20, 90 - o[1] / 2), b = P(20, 90 + o[1] / 2), d = o[1] ? 0 : 5; return M.pull(x + d, 90, a, 1.9, BLUE, 5) + M.pull(x - d, 90, b, 1.9, ORANGE, 5) + ring(x, 90) + same(x, 130, o[1] + '°') + same(x, 170, o[0], BLUE, 26); }).join(''), 186);
   var S6 = slope(30, 330);

@@ -20,12 +20,12 @@
   /** A row: a box pushed once, sliding d px before it stops; fade shows where it was. */
   function slide(y, d, c) { return ground(y, c) + '<rect x="30" y="' + (y - 28) + '" width="34" height="26" rx="4" fill="#fed7aa" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>' + path('M70,' + (y - 14) + ' H' + (30 + d - 8), GREY, 3, DASH) + box(30 + d, y - 28, 34, 26); }
 
-  var figHook = card(box(30, 30, 330, 136, '#fef3c7') + dot(90, 178, 17, '#475569') + dot(300, 178, 17, '#475569') + '<rect x="50" y="46" width="60" height="42" rx="5" fill="#bae6fd"/><rect x="280" y="46" width="60" height="42" rx="5" fill="#bae6fd"/><g transform="rotate(20 190 160)">' + person(190, 160, '#7c3aed') + '</g>' + go(210, 100, 262, 100, GREEN) + ground(197), 212);
+  var figHook = card(box(30, 30, 330, 136, '#fef3c7') + dot(90, 178, 17, '#475569') + dot(300, 178, 17, '#475569') + '<rect x="50" y="46" width="60" height="42" rx="5" fill="#bae6fd"/><rect x="280" y="46" width="60" height="42" rx="5" fill="#bae6fd"/><g transform="rotate(20 190 160)">' + person(190, 160, '#7c3aed') + '</g>' + go(210, 100, 262, 100, GREEN) + ground(197), 212);
 
   /* learning part 1: no resultant */
   var figRough = card(slide(56, 90, '#92400e') + lab(290, 24, 'sàn nhám', 'rough floor') + slide(136, 240, '#38bdf8') + lab(160, 92, 'mặt băng', 'ice'), 152);
   var figIdeal = card(ground(110, '#38bdf8') + [0, 1, 2, 3].map(function (i) { return box(30 + 90 * i, 82, 34, 26, i ? '#fed7aa' : '#fdba74') + go(47 + 90 * i, 64, 87 + 90 * i, 64, GREEN, 5); }).join('') + same(200, 150, 'F = 0', RED, 26) + same(60, 40, 'v', GREEN, 24), 170);
-  var figBus = card(ground(120) + box(40, 40, 120, 62, '#fef3c7') + dot(66, 108, 11, '#475569') + dot(134, 108, 11, '#475569') + person(100, 100, '#7c3aed') + go(166, 70, 204, 70, GREEN) + box(230, 40, 120, 62, '#fef3c7') + dot(256, 108, 11, '#475569') + dot(324, 108, 11, '#475569') + '<g transform="rotate(28 290 100)">' + person(290, 100, '#7c3aed') + '</g>' + go(226, 88, 190, 88, ORANGE) + lab(100, 150, 'đang chạy', 'moving') + lab(290, 150, 'phanh gấp', 'braking'), 182);
+  var figBus = card(ground(120) + box(40, 40, 120, 62, '#fef3c7') + dot(66, 108, 11, '#475569') + dot(134, 108, 11, '#475569') + person(100, 100, '#7c3aed') + go(166, 70, 204, 70, GREEN) + box(230, 40, 120, 62, '#fef3c7') + dot(256, 108, 11, '#475569') + dot(324, 108, 11, '#475569') + '<g transform="rotate(28 290 100)">' + person(290, 100, '#7c3aed') + '</g>' + go(226, 88, 190, 88, ORANGE) + lab(100, 150, 'đang chạy', 'moving') + lab(290, 150, 'phanh gấp', 'braking'), 182);
 
   /* learning part 2: a = F / m */
   function row(y, m, f) { return ground(y) + cart(70, y, m, m > 2 ? '#fb923c' : '#fdba74') + go(108, y - 38, 108 + f * 13, y - 38, BLUE) + num(108 + f * 6.5, y - 50, f, 'N', BLUE) + '<g class="acc" data-a="' + f / m + '">' + go(260, y - 14, 260 + f / m * 13, y - 14, RED) + '</g>' + num(310, y - 30, f / m, 'm/s²', RED); }
@@ -45,7 +45,7 @@
   function truck(x, load) { return box(x, 66, 96, 50, load ? '#fb923c' : '#e2e8f0') + box(x + 98, 80, 34, 36, '#93c5fd') + dot(x + 22, 122, 10, '#475569') + dot(x + 112, 122, 10, '#475569'); }
   var figP2 = card(ground(134) + truck(24, false) + truck(232, true) + lab(90, 32, '4 tấn', '4 tonnes') + lab(298, 32, '12 tấn', '12 tonnes'), 150);
   var figP3 = card(ground(150) + box(150, 104, 90, 14, '#94a3b8') + box(142, 50, 14, 66, '#94a3b8') + dot(192, 44, 13, '#f2c79b') + path('M190,60 V100 H232 V146', '#7c3aed', 16, ' stroke-linecap="round" stroke-linejoin="round"') + path('M160,56 L200,100', INK, 5) + go(300, 70, 340, 70, GREEN) + same(320, 50, 'v', GREEN), 166);
-  var figP4 = card(ground(150) + '<path d="M120,130 V104 H156 L180,78 H240 L264,104 H296 V130 Z" fill="#fca5a5" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>' + dot(160, 134, 13, '#475569') + dot(256, 134, 13, '#475569') + lab(200, 176, '1 200 kg', '1,200 kg') + go(300, 116, 360, 116, BLUE) + same(340, 98, 'F = ?', RED) + same(200, 40, '0 → 20 m/s · 8 s', GREEN), 206);
+  var figP4 = card(ground(150) + '<path d="M120,130 V104 H156 L180,78 H240 L264,104 H296 V130 Z" fill="#fca5a5" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>' + dot(160, 134, 13, '#475569') + dot(256, 134, 13, '#475569') + lab(200, 176, '1 200 kg', '1,200 kg') + go(300, 116, 360, 116, BLUE) + same(340, 98, 'F = ?', RED) + same(200, 40, '0 → 20 m/s · 8 s', GREEN), 206);
   var ROWS = [['A', 2, 8], ['B', 5, 10], ['C', 1, 7], ['D', 6, 6]];
   var figP5 = card(lab(170, 32, 'khối lượng', 'mass') + lab(300, 32, 'hợp lực', 'resultant') + ROWS.map(function (r, i) { var y = 92 + 42 * i; return path('M20,' + (y - 28) + ' H380', '#cbd5e1', 2) + same(56, y, r[0], BLUE, 26) + num(170, y, r[1], 'kg') + num(300, y, r[2], 'N'); }).join(''), 236);
   var figP6 = card(ground(150) + box(150, 92, 100, 56) + same(200, 128, '20 kg') + go(252, 120, 352, 120, BLUE) + same(310, 102, '210 N', BLUE) + go(148, 136, 112, 136, ORANGE) + same(104, 118, '30 N', ORANGE), 166);
@@ -191,8 +191,8 @@
             { svg: figP3, alt: q('Người ngồi trên ghế xe có dây an toàn chéo qua ngực.', 'A person in a car seat with a belt across the chest.') }),
           {
             id: 'p10nl-p4', type: 'numeric', kind: 'compute',
-            prompt: q('Ô tô 1 200 kg tăng tốc đều từ lúc đứng yên tới 20 m/s trong 8 s. Hợp lực tác dụng lên xe bằng bao nhiêu niutơn?', 'A 1,200 kg car speeds up evenly from rest to 20 m/s in 8 s. What resultant acts on it, in newtons?'),
-            figure: { svg: figP4, alt: q('Ô tô 1 200 kg, từ 0 tới 20 m/s trong 8 s, hợp lực chưa biết.', 'A 1,200 kg car, from 0 to 20 m/s in 8 s, resultant unknown.') },
+            prompt: q('Ô tô 1 200 kg tăng tốc đều từ lúc đứng yên tới 20 m/s trong 8 s. Hợp lực tác dụng lên xe bằng bao nhiêu niutơn?', 'A 1,200 kg car speeds up evenly from rest to 20 m/s in 8 s. What resultant acts on it, in newtons?'),
+            figure: { svg: figP4, alt: q('Ô tô 1 200 kg, từ 0 tới 20 m/s trong 8 s, hợp lực chưa biết.', 'A 1,200 kg car, from 0 to 20 m/s in 8 s, resultant unknown.') },
             answer: 3000, tolerance: 0.5, unit: q('N', 'N'),
             commonErrors: [
               { value: 24000, feedback: q('Con nhân khối lượng với vận tốc. Phải nhân với gia tốc.', 'You multiplied mass by velocity. It should be acceleration.') },
@@ -242,14 +242,14 @@
             q('Giũ áo cho sạch bụi cũng thế: áo dừng đột ngột, bụi đi tiếp và văng ra.', 'Shaking dust from a jacket works the same way: the jacket stops, the dust flies on.'),
             { svg: figA1, alt: q('Búa dựng đứng, đuôi cán gõ xuống nền, đầu búa có mũi tên hướng xuống.', 'An upright hammer, handle end hitting the floor, a downward arrow by the head.') }),
           mc('p10nl-a2', 'connect',
-            q('Ô tô 1 000 kg đang chạy 20 m/s thì phanh. Tổng lực cản là 5 000 N. Xe còn đi bao xa mới dừng?', 'A 1,000 kg car at 20 m/s brakes. The total braking force is 5,000 N. How far does it go before it stops?'),
+            q('Ô tô 1 000 kg đang chạy 20 m/s thì phanh. Tổng lực cản là 5 000 N. Xe còn đi bao xa mới dừng?', 'A 1,000 kg car at 20 m/s brakes. The total braking force is 5,000 N. How far does it go before it stops?'),
             [
               [q('4 m', '4 m'), q('Đó là số giây để dừng, không phải số mét.', 'That is the number of seconds to stop, not metres.')],
               [q('80 m', '80 m'), q('Con coi xe chạy đều 20 m/s suốt lúc phanh.', 'You treated the car as moving at 20 m/s all through the braking.')],
               [q('20 m', '20 m'), q('Con thử tìm gia tốc rồi thời gian phanh trước.', 'Try the acceleration first, then the braking time.')],
               [q('40 m', '40 m'), q('Phanh 4 s, vận tốc trung bình 10 m/s.', 'It brakes for 4 s at an average of 10 m/s.'), true]
             ],
-            q('a = 5 000 : 1 000 = 5 m/s², nên xe dừng sau 20 : 5 = 4 s. Vận tốc trung bình 10 m/s, quãng đường 40 m.', 'a = 5,000 : 1,000 = 5 m/s², so it stops after 20 : 5 = 4 s. At an average of 10 m/s that is 40 m.'),
+            q('a = 5 000 : 1 000 = 5 m/s², nên xe dừng sau 20 : 5 = 4 s. Vận tốc trung bình 10 m/s, quãng đường 40 m.', 'a = 5,000 : 1,000 = 5 m/s², so it stops after 20 : 5 = 4 s. At an average of 10 m/s that is 40 m.'),
             { svg: figA2, alt: q('Ô tô chạy 20 m/s bắt đầu phanh, quãng đường tới lúc dừng có dấu hỏi.', 'A car at 20 m/s starts braking; the distance to its stop has a question mark.') }),
           {
             id: 'p10nl-a3', type: 'open', kind: 'explain',

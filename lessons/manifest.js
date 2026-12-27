@@ -1594,6 +1594,10 @@ KL.defineManifest({
     { id: 'p10-action-reaction', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Định luật 3 Newton', en: 'Newton’s third law' },
       ref: { vi: 'Vật lí 10 · Chương III Bài 16', en: 'Physics 10 · Chapter III Lesson 16' },
-      prerequisites: ['p10-newton-laws', 'p10-force-sum'], related: [] }
+      prerequisites: ['p10-newton-laws', 'p10-force-sum'], related: [] },
+    { id: 'p10-weight-tension', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Trọng lực và lực căng', en: 'Weight and tension' },
+      ref: { vi: 'Vật lí 10 · Chương III Bài 17', en: 'Physics 10 · Chapter III Lesson 17' },
+      prerequisites: ['p10-newton-laws', 'p10-action-reaction', 'p10-force-sum'], related: ['p6-weight-gravity'] }
   ]
 });
