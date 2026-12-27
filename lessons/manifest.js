@@ -1830,6 +1830,10 @@ KL.defineManifest({
     { id: 'm10-probability-practice', grade: 10, subject: 'math', owner: 'Codex',
       title: { vi: 'Thực hành tính xác suất', en: 'Probability in practice' },
       ref: { vi: 'Toán 10 tập hai · Chương IX Bài 27', en: 'Math 10 Volume 2 · Chapter IX Lesson 27' },
-      prerequisites: ['m10-classical-probability', 'm10-permutations'], related: [] }
+      prerequisites: ['m10-classical-probability', 'm10-permutations'], related: [] },
+    { id: 'm11-angles', grade: 11, subject: 'math', owner: 'Codex',
+      title: { vi: 'Góc lượng giác và giá trị lượng giác', en: 'Directed angles and trigonometric values' },
+      ref: { vi: 'Toán 11 tập một · Chương I Bài 1', en: 'Math 11 Volume 1 · Chapter I Lesson 1' },
+      prerequisites: [], related: ['m10-trig-values'] }
   ]
 });

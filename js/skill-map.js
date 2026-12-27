@@ -1605,6 +1605,10 @@
   ];
 
   /* ---------- Vật lí 11 ---------- */
+  var toan11 = [
+    S('m11-b01-why', 'm11-angles', 'chiều quay và điểm cuối trên đường tròn', 'rotation direction and terminal points', 'm11b01-c1 m11b01-p1 m11b01-p2 m11b01-p3 m11b01-a1'),
+    S('m11-b01-act', 'm11-angles', 'đổi độ sang radian và tìm giá trị lượng giác', 'converting angles and finding trigonometric values', 'm11b01-c2 m11b01-p4 m11b01-p5 m11b01-p6 m11b01-a2 m11b01-a3')
+  ];
   var ly11 = [
     S('p11-os-why', 'p11-oscillation', 'đọc biên độ, chu kì, tần số và hiểu lực kéo về', 'reading amplitude, period and frequency and understanding the pull back', 'p11os-c1 p11os-p1 p11os-p2 p11os-p3 p11os-a1'),
     S('p11-os-act', 'p11-oscillation', 'tính quãng đường, tốc độ lớn nhất và chỉnh chu kì con lắc', 'finding distances and top speed, and adjusting a pendulum’s period', 'p11os-c2 p11os-p4 p11os-p5 p11os-p6 p11os-a2 p11os-a3'),
@@ -1625,5 +1629,5 @@
     S('p11-ca-why', 'p11-capacitor', 'hiểu tụ điện chứa điện tích thế nào và ghép tụ ra sao', 'understanding how capacitors hold charge and combine', 'p11ca-c1 p11ca-p1 p11ca-p2 p11ca-p3 p11ca-a1'),
     S('p11-ca-act', 'p11-capacitor', 'tính điện tích, năng lượng của tụ', 'finding the charge and energy of a capacitor', 'p11ca-c2 p11ca-p4 p11ca-p5 p11ca-p6 p11ca-a2 p11ca-a3')
   ];
-  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
+  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, toan11: toan11, vatly11: ly11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
