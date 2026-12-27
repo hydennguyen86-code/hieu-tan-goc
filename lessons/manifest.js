@@ -1842,6 +1842,14 @@ KL.defineManifest({
     { id: 'c11-phenol', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Phenol: OH và vòng đổi tính nhau', en: 'Phenol: OH and ring change each other' },
       ref: { vi: 'Hoá học 11 · Chương 5 Bài 21', en: 'Chemistry 11 · Chapter 5 Lesson 21' },
-      prerequisites: ['c11-alcohol'], related: ['c11-arene'] }
+      prerequisites: ['c11-alcohol'], related: ['c11-arene'] },
+    { id: 'c11-carbonyl', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Aldehyde và ketone: khác nhau một chữ H', en: 'Aldehydes and ketones: one H apart' },
+      ref: { vi: 'Hoá học 11 · Chương 6 Bài 23', en: 'Chemistry 11 · Chapter 6 Lesson 23' },
+      prerequisites: ['c11-alcohol'], related: ['c11-isomers', 'c11-functional-groups'] },
+    { id: 'c11-carboxylic', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Carboxylic acid: vị chua quanh ta', en: 'Carboxylic acids: the sour around us' },
+      ref: { vi: 'Hoá học 11 · Chương 6 Bài 24', en: 'Chemistry 11 · Chapter 6 Lesson 24' },
+      prerequisites: ['c11-carbonyl'], related: ['c11-phenol', 'c11-ph'] }
   ]
 });
