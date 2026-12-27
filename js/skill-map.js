@@ -1704,7 +1704,15 @@
     S('p12-tf-why', 'p12-transformer', 'giải thích máy biến áp', 'explaining a transformer', 'p12tf-c1 p12tf-p1 p12tf-p2 p12tf-p3 p12tf-a1'),
     S('p12-tf-act', 'p12-transformer', 'biết vì sao truyền điện ở điện áp cao', 'knowing why power travels at high voltage', 'p12tf-c2 p12tf-p4 p12tf-p5 p12tf-p6 p12tf-a2 p12tf-a3'),
     S('p12-ew-why', 'p12-em-waves', 'giải thích sóng điện từ', 'explaining electromagnetic waves', 'p12ew-c1 p12ew-p1 p12ew-p2 p12ew-p3 p12ew-a1'),
-    S('p12-ew-act', 'p12-em-waves', 'đọc được thang sóng điện từ', 'reading the electromagnetic spectrum', 'p12ew-c2 p12ew-p4 p12ew-p5 p12ew-p6 p12ew-a2 p12ew-a3')
+    S('p12-ew-act', 'p12-em-waves', 'đọc được thang sóng điện từ', 'reading the electromagnetic spectrum', 'p12ew-c2 p12ew-p4 p12ew-p5 p12ew-p6 p12ew-a2 p12ew-a3'),
+    S('p12-nu-why', 'p12-nucleus', 'đọc kí hiệu hạt nhân và đồng vị', 'reading nuclear symbols and isotopes', 'p12nu-c1 p12nu-p1 p12nu-p2 p12nu-p3 p12nu-a1'),
+    S('p12-nu-act', 'p12-nucleus', 'giải thích thí nghiệm lá vàng', 'explaining the gold foil experiment', 'p12nu-c2 p12nu-p4 p12nu-p5 p12nu-p6 p12nu-a2 p12nu-a3'),
+    S('p12-be-why', 'p12-binding', 'cân bằng phản ứng hạt nhân', 'balancing nuclear reactions', 'p12be-c1 p12be-p1 p12be-p2 p12be-p3 p12be-a1'),
+    S('p12-be-act', 'p12-binding', 'giải thích phân hạch và nhiệt hạch', 'explaining fission and fusion', 'p12be-c2 p12be-p4 p12be-p5 p12be-p6 p12be-a2 p12be-a3'),
+    S('p12-ra-why', 'p12-radioactivity', 'tính lượng còn lại sau nhiều chu kì bán rã', 'finding what is left after several half-lives', 'p12ra-c1 p12ra-p1 p12ra-p2 p12ra-p3 p12ra-a1'),
+    S('p12-ra-act', 'p12-radioactivity', 'phân biệt ba loại tia phóng xạ', 'telling the three radioactive rays apart', 'p12ra-c2 p12ra-p4 p12ra-p5 p12ra-p6 p12ra-a2 p12ra-a3'),
+    S('p12-np-why', 'p12-nuclear-power', 'giải thích nhà máy điện hạt nhân', 'explaining a nuclear power station', 'p12np-c1 p12np-p1 p12np-p2 p12np-p3 p12np-a1'),
+    S('p12-np-act', 'p12-nuclear-power', 'cân nhắc được và mất của điện hạt nhân', 'weighing the gains and costs of nuclear power', 'p12np-c2 p12np-p4 p12np-p5 p12np-p6 p12np-a2 p12np-a3')
   ];
   KL.skillMap = { vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

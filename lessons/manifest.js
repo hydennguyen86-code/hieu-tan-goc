@@ -1974,6 +1974,22 @@ KL.defineManifest({
     { id: 'p12-em-waves', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Bọc giấy bạc, điện thoại không đổ chuông', en: 'Wrapped in foil, the phone will not ring' },
       ref: { vi: 'Vật lí 12 · Chương III Bài 19', en: 'Physics 12 · Chapter III Lesson 19' },
-      prerequisites: ['p12-induction'], related: ['p11-waves'] }
+      prerequisites: ['p12-induction'], related: ['p11-waves'] },
+    { id: 'p12-nucleus', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bắn vào lá vàng, có hạt bật ngược lại', en: 'Fired at gold foil, a few bounce back' },
+      ref: { vi: 'Vật lí 12 · Chương IV Bài 21', en: 'Physics 12 · Chapter IV Lesson 21' },
+      prerequisites: [], related: ['c10-isotopes'] },
+    { id: 'p12-binding', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Viên bằng đầu ngón tay thay một tấn than', en: 'A fingertip pellet for a tonne of coal' },
+      ref: { vi: 'Vật lí 12 · Chương IV Bài 22', en: 'Physics 12 · Chapter IV Lesson 22' },
+      prerequisites: ['p12-nucleus'], related: ['c10-isotopes'] },
+    { id: 'p12-radioactivity', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Quả chuối nào cũng có chút phóng xạ', en: 'Every banana is slightly radioactive' },
+      ref: { vi: 'Vật lí 12 · Chương IV Bài 23', en: 'Physics 12 · Chapter IV Lesson 23' },
+      prerequisites: ['p12-nucleus'], related: ['c10-isotopes'] },
+    { id: 'p12-nuclear-power', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cột trắng trên nhà máy hạt nhân là gì?', en: 'What is the white column over a nuclear plant?' },
+      ref: { vi: 'Vật lí 12 · Chương IV Bài 24', en: 'Physics 12 · Chapter IV Lesson 24' },
+      prerequisites: ['p12-binding', 'p12-radioactivity'], related: ['p9-energy-sources'] }
   ]
 });
