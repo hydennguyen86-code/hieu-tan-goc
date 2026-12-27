@@ -1858,6 +1858,10 @@ KL.defineManifest({
     { id: 'b11-plant-water', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Nước leo lên ngọn cây bằng cách nào', en: 'How water climbs a tree' },
       ref: { vi: 'Sinh học 11 · Chương 1 Bài 2–3', en: 'Biology 11 · Chapter 1 Lessons 2–3' },
-      prerequisites: ['b11-exchange'], related: ['b10-membrane', 'b7-plant-transport'] }
+      prerequisites: ['b11-exchange'], related: ['b10-membrane', 'b7-plant-transport'] },
+    { id: 'b11-photosynthesis', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vì sao mía không nghỉ trưa', en: 'Why sugar cane skips the noon nap' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 4–5', en: 'Biology 11 · Chapter 1 Lessons 4–5' },
+      prerequisites: ['b11-plant-water'], related: ['b10-photosynthesis', 'b11-exchange'] }
   ]
 });
