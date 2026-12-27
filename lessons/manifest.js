@@ -2270,6 +2270,10 @@ KL.defineManifest({
     { id: 'c11-essential-oil', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Vỏ cam làm nổ bong bóng', en: 'Orange peel bursts a balloon' },
       ref: { vi: 'Chuyên đề Hoá học 11 · Tách tinh dầu từ thảo mộc', en: 'Chemistry 11 special topic · Essential oils from plants' },
-      prerequisites: ['c11-separation', 'c11-unsaturated'], related: ['c11-alcohol', 'c11-carbonyl'] }
+      prerequisites: ['c11-separation', 'c11-unsaturated'], related: ['c11-alcohol', 'c11-carbonyl'] },
+    { id: 'c11-salts', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Con kênh trong vắt không có cá', en: 'The clear canal with no fish' },
+      ref: { vi: 'Hoá học 11 · Cân bằng trong dung dịch nước', en: 'Chemistry 11 · Equilibrium in water' },
+      prerequisites: ['c11-equilibrium', 'c11-ph'], related: ['c11-nitrogen'] }
   ]
 });

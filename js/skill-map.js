@@ -1668,7 +1668,9 @@
     S('c11-ca-why', 'c11-carboxylic', 'đoán phản ứng của carboxylic acid, giải thích vì sao acid yếu vẫn trung hoà hết kiềm', 'predicting carboxylic acid reactions and explaining why a weak acid still neutralises fully', 'c11ca-c1 c11ca-p1 c11ca-p2 c11ca-p3 c11ca-a1'),
     S('c11-ca-act', 'c11-carboxylic', 'tính lượng ester theo hiệu suất và chuẩn độ giấm', 'working out ester yield and titrating vinegar', 'c11ca-c2 c11ca-p4 c11ca-p5 c11ca-p6 c11ca-a2 c11ca-a3'),
     S('c11-eo-why', 'c11-essential-oil', 'chọn cách lấy tinh dầu từ từng phần của cây', 'choosing how to get oil from each part of a plant', 'c11eo-c1 c11eo-p1 c11eo-p2 c11eo-p3 c11eo-a1'),
-    S('c11-eo-act', 'c11-essential-oil', 'đoán lớp dầu nằm trên, nằm dưới hay tan ra', 'predicting whether oil floats, sinks or mixes', 'c11eo-c2 c11eo-p4 c11eo-p5 c11eo-p6 c11eo-a2 c11eo-a3')
+    S('c11-eo-act', 'c11-essential-oil', 'đoán lớp dầu nằm trên, nằm dưới hay tan ra', 'predicting whether oil floats, sinks or mixes', 'c11eo-c2 c11eo-p4 c11eo-p5 c11eo-p6 c11eo-a2 c11eo-a3'),
+    S('c11-sa-why', 'c11-salts', 'đoán muối làm nước chua, kiềm hay trung tính', 'predicting whether a salt makes water acidic, alkaline or neutral', 'c11sa-c1 c11sa-p1 c11sa-p2 c11sa-p3 c11sa-a1'),
+    S('c11-sa-act', 'c11-salts', 'nhận ra chất nào cho, chất nào nhận H⁺', 'telling which substance gives H⁺ and which takes it', 'c11sa-c2 c11sa-p4 c11sa-p5 c11sa-p6 c11sa-a2 c11sa-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
