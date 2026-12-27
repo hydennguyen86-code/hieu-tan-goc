@@ -20,7 +20,6 @@
   }
   function review(i,front,back){return {id:prefix+'r'+i,front:front,back:back};}
   function task(i,vi,en){return {id:prefix+'t'+i,auto:true,text:q(vi+' — Con đoán đúng ngay lần đầu ở 4 câu khác nhau.',en+' — Get 4 different cases right on your first try.')};}
-  function search(s){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(s);}
   var art=KL.widgets['m10-line-equation/lab'].model.art;
   function fig(inner,vi,en,height){return {svg:S.card(inner,height||244),alt:q(vi,en)};}
   function chain(vi,en,items){return {type:'chain',title:q(vi,en),items:items};}
@@ -42,9 +41,6 @@
   function open(prompt,points,model,explain){
     return {id:prefix+'a3',type:'open',kind:'real-world',prompt:prompt,points:points,model:model,explain:explain};
   }
-  function video(lang,vi,en){
-    return {kind: 'search',lang:lang,source:'YouTube',title:q(vi,en),url:search(lang==='vi'?vi:en)};
-  }
 
   function picture(args,alt){return fig(art(...args),alt.vi,alt.en);}
   KL.registerLesson({
@@ -54,8 +50,8 @@
         q("vectơ pháp tuyến", "normal vector"),
         q("phương trình tham số", "parametric equations"),
         q("phương trình tổng quát", "general equation")],
-    videos:[video('vi','Toán 10 – Phương trình đường thẳng','Equations of a line in Vietnamese'),
-      video('en','Phương trình đường thẳng bằng tiếng Anh','Equations of a line')],
+    videos:[{kind:'video',lang:'vi',source:'VietJack THPT Official',verified:'2026-12-27',title:q('Toán 10 Bài 19: Phương trình đường thẳng','Equations of a line (Vietnamese)'),url:'https://www.youtube.com/watch?v=eDKRGo5soY8'},
+      {kind:'video',lang:'en',source:'The Organic Chemistry Tutor',verified:'2026-12-27',title:q('Phương trình vectơ, chính tắc và tham số của đường thẳng','How To Find The Vector Equation of a Line and Symmetric & Parametric Equations'),url:'https://www.youtube.com/watch?v=MkjazYnvNP8'}],
     steps:{
       hook:{scenario:q("Giả sử trên bản đồ Đà Nẵng, một tuyến xe buýt chạy thẳng qua trạm A theo hướng mũi tên.", "Suppose a bus route in Da Nang runs straight through stop A along the arrow."),figure:picture([1,1,'start'], q("Từ trạm A, mũi tên sang phải hai ô, lên một ô.", "From A the arrow goes two squares right and one up.")),
         prompt:q("Đổi chiều chạy qua trạm A thì đường thẳng chứa tuyến xe có đổi không?", "If the bus reverses at A, does the line of its route change?"),options:[q("Có đổi", "It changes"),
