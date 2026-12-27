@@ -1854,6 +1854,10 @@ KL.defineManifest({
     { id: 'b11-exchange', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Cơ thể sống như một dòng chảy', en: 'A living body is a flow' },
       ref: { vi: 'Sinh học 11 · Chương 1 Bài 1', en: 'Biology 11 · Chapter 1 Lesson 1' },
-      prerequisites: [], related: ['b10-respiration', 'b10-photosynthesis'] }
+      prerequisites: [], related: ['b10-respiration', 'b10-photosynthesis'] },
+    { id: 'b11-plant-water', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Nước leo lên ngọn cây bằng cách nào', en: 'How water climbs a tree' },
+      ref: { vi: 'Sinh học 11 · Chương 1 Bài 2–3', en: 'Biology 11 · Chapter 1 Lessons 2–3' },
+      prerequisites: ['b11-exchange'], related: ['b10-membrane', 'b7-plant-transport'] }
   ]
 });
