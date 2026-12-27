@@ -1521,7 +1521,9 @@
     S('p10-pr-why', 'p10-pressure', 'khối lượng riêng và công thức áp suất chất lỏng p = ρ·g·h', 'density and the liquid pressure formula p = ρ·g·h', 'p10pr-c1 p10pr-p1 p10pr-p2 p10pr-p3 p10pr-a1'),
     S('p10-pr-act', 'p10-pressure', 'tính áp suất, độ chênh áp suất và lực lên một mặt', 'finding pressure, pressure differences and the force on a surface', 'p10pr-c2 p10pr-p4 p10pr-p5 p10pr-p6 p10pr-a2 p10pr-a3'),
     S('p10-un-why', 'p10-uncertainty', 'phân biệt sai số ngẫu nhiên và sai số hệ thống', 'telling random from systematic error', 'p10un-c1 p10un-p1 p10un-p2 p10un-p3 p10un-a1'),
-    S('p10-un-act', 'p10-uncertainty', 'tính sai số tỉ đối và sai số của tổng', 'finding relative error and the error of a sum', 'p10un-c2 p10un-p4 p10un-p5 p10un-p6 p10un-a2 p10un-a3')
+    S('p10-un-act', 'p10-uncertainty', 'tính sai số tỉ đối và sai số của tổng', 'finding relative error and the error of a sum', 'p10un-c2 p10un-p4 p10un-p5 p10un-p6 p10un-a2 p10un-a3'),
+    S('p10-dy-why', 'p10-dynamics', 'chọn vật, vẽ lực và tách trọng lực trên dốc', 'choosing the object, drawing forces and splitting gravity', 'p10dy-c1 p10dy-p1 p10dy-p2 p10dy-p3 p10dy-a1'),
+    S('p10-dy-act', 'p10-dynamics', 'tính gia tốc và vận tốc của vật và hệ vật', 'finding acceleration and speed of one or more objects', 'p10dy-c2 p10dy-p4 p10dy-p5 p10dy-p6 p10dy-a2 p10dy-a3')
   ];
 
   var hh10 = [

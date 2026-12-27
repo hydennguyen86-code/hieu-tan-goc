@@ -2186,6 +2186,10 @@ KL.defineManifest({
     { id: 'b10-levels', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Bè kiến qua mùa lũ', en: 'Ants that ride the flood' },
       ref: { vi: 'Sinh học 10 · Mở đầu Bài 3', en: 'Biology 10 · Introduction Lesson 3' },
-      prerequisites: [], related: ['b6-organisms', 'b10-cell'] }
+      prerequisites: [], related: ['b6-organisms', 'b10-cell'] },
+    { id: 'p10-dynamics', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Móc nối nào căng nhất?', en: 'Which coupling is tightest?' },
+      ref: { vi: 'Vật lí 10 · Chương III Bài 20', en: 'Physics 10 · Chapter III Lesson 20' },
+      prerequisites: ['p10-newton-laws', 'p10-friction', 'p10-weight-tension'], related: ['p10-force-sum'] }
   ]
 });
