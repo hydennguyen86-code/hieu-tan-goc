@@ -1726,6 +1726,10 @@ KL.defineManifest({
     { id: 'b10-cell-tech', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Công nghệ tế bào: mẩu nhỏ thành cây', en: 'Cell technology: scrap to plant' },
       ref: { vi: 'Sinh học 10 · Chương 5 Bài 19', en: 'Biology 10 · Chapter 5 Lesson 19' },
-      prerequisites: ['b10-cell-cycle', 'b10-signals'], related: ['b7-reproduction'] }
+      prerequisites: ['b10-cell-cycle', 'b10-signals'], related: ['b7-reproduction'] },
+    { id: 'b10-ferment', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vi sinh vật: thợ tí hon làm thuê', en: 'Microbes: tiny workers for hire' },
+      ref: { vi: 'Sinh học 10 · Chương 6 Bài 22', en: 'Biology 10 · Chapter 6 Lesson 22' },
+      prerequisites: ['b10-microbes', 'b10-respiration'], related: ['b10-cell-tech', 'b6-bacteria'] }
   ]
 });

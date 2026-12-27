@@ -1567,7 +1567,9 @@
     S('b10-sg-why', 'b10-signals', 'giải thích ba giai đoạn truyền tin và cách thuốc can thiệp', 'explaining the three stages of signalling and how drugs step in', 'b10sg-c1 b10sg-p1 b10sg-p2 b10sg-p3 b10sg-a1'),
     S('b10-sg-act', 'b10-signals', 'tính mức khuếch đại và lượng tín hiệu còn lại', 'working out amplification and the signal left', 'b10sg-c2 b10sg-p4 b10sg-p5 b10sg-p6 b10sg-a2 b10sg-a3'),
     S('b10-ct-why', 'b10-cell-tech', 'giải thích nuôi cấy mô, nhân bản và tế bào gốc', 'explaining tissue culture, cloning and stem cells', 'b10ct-c1 b10ct-p1 b10ct-p2 b10ct-p3 b10ct-a1'),
-    S('b10-ct-act', 'b10-cell-tech', 'tính số cây nhân giống và số nhiễm sắc thể', 'working out numbers of plants and chromosomes', 'b10ct-c2 b10ct-p4 b10ct-p5 b10ct-p6 b10ct-a2 b10ct-a3')
+    S('b10-ct-act', 'b10-cell-tech', 'tính số cây nhân giống và số nhiễm sắc thể', 'working out numbers of plants and chromosomes', 'b10ct-c2 b10ct-p4 b10ct-p5 b10ct-p6 b10ct-a2 b10ct-a3'),
+    S('b10-fe-why', 'b10-ferment', 'giải thích vi sinh vật làm thức ăn, thuốc và dọn chất thải', 'explaining how microbes make food and drugs and clean up waste', 'b10fe-c1 b10fe-p1 b10fe-p2 b10fe-p3 b10fe-a1'),
+    S('b10-fe-act', 'b10-ferment', 'tính lượng biogas và chất bẩn còn lại', 'working out biogas and the dirt left over', 'b10fe-c2 b10fe-p4 b10fe-p5 b10fe-p6 b10fe-a2 b10fe-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
