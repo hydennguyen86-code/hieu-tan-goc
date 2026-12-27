@@ -2038,6 +2038,10 @@ KL.defineManifest({
     { id: 'c12-electrolysis', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Khi nhôm quý hơn vàng', en: 'When aluminium beat gold' },
       ref: { vi: 'Hoá học 12 · Chương 5 Bài 16', en: 'Chemistry 12 · Chapter 5 Lesson 16' },
-      prerequisites: ['c12-battery'], related: ['c10-redox'] }
+      prerequisites: ['c12-battery'], related: ['c10-redox'] },
+    { id: 'c12-metals', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Đập hoài mà vàng không vỡ', en: 'Gold that will not shatter' },
+      ref: { vi: 'Hoá học 12 · Chương 6 Bài 18–19', en: 'Chemistry 12 · Chapter 6 Lessons 18–19' },
+      prerequisites: ['c12-battery'], related: ['c9-metals'] }
   ]
 });
