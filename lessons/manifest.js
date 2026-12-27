@@ -2046,6 +2046,10 @@ KL.defineManifest({
     { id: 'c12-corrosion', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Những miếng kẽm dưới vỏ tàu', en: 'Zinc plates under the ship' },
       ref: { vi: 'Hoá học 12 · Chương 6 Bài 21–22', en: 'Chemistry 12 · Chapter 6 Lessons 21–22' },
-      prerequisites: ['c12-metals', 'c12-battery'], related: ['c9-extraction-alloys'] }
+      prerequisites: ['c12-metals', 'c12-battery'], related: ['c9-extraction-alloys'] },
+    { id: 'c12-extraction', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Đãi cát tìm vàng', en: 'Panning for gold' },
+      ref: { vi: 'Hoá học 12 · Chương 6 Bài 20', en: 'Chemistry 12 · Chapter 6 Lesson 20' },
+      prerequisites: ['c12-metals', 'c12-electrolysis'], related: ['c9-extraction-alloys'] }
   ]
 });
