@@ -170,7 +170,7 @@
             [
               [q('Không có, vì cô không ăn vào thì lấy đâu ra', 'None, since she never eats any'), q('Cô có ăn hormone không? Vậy hormone của cô từ đâu?', 'Does she eat hormones? So where do hers come from?')],
               [q('Có, vì cây nào cũng đầy cholesterol', 'Yes, since plants are packed with cholesterol'), q('Đề nói đồ ăn của cô có bao nhiêu?', 'How much did the question say is in her food?')],
-              [q('Có, vì gan của cô tự làm ra đủ dùng', 'Yes, as her liver makes what she needs'), q('Tế bào nào cũng cần nên cơ thể không trông chờ vào bữa ăn.', 'Every cell needs it, so the body does not wait for a meal.'), true],
+              [q('Có, vì cơ thể cô tự làm ra đủ dùng', 'Yes, as her body makes what she needs'), q('Tế bào nào cũng cần nên cơ thể không trông chờ vào bữa ăn.', 'Every cell needs it, so the body does not wait for a meal.'), true],
               [q('Không, chỉ người béo mới có thôi', 'None, just overweight people have it'), q('Màng tế bào của người gầy làm bằng gì?', 'What are a thin person’s cell membranes made of?')]
             ],
             q('Vì vậy người gầy hay người ăn chay vẫn có thể có mỡ máu cao do gene. Muốn biết thì phải thử máu, nhìn bề ngoài không đoán được.', 'So thin people or vegetarians can still have high blood fats through their genes. A blood test tells; looks do not.'),
@@ -296,7 +296,7 @@
               q('Người khoẻ ăn vừa phải thường không sao.', 'In moderation eggs are usually fine for healthy people.'),
               q('Mỡ no và trans đáng lo hơn.', 'Saturated and trans fats matter more.')
             ],
-            model: q('Ông ơi, phần lớn cholesterol trong máu do gan mình tự làm, ăn trứng chỉ góp một ít. Người khoẻ ăn vừa phải, chừng mỗi ngày một quả, thường không sao. Đáng bớt hơn là mỡ, da, đồ chiên đi chiên lại. Còn ông có bệnh tim hay tiểu đường thì mình hỏi bác sĩ nhé.', 'Grandpa, most of the cholesterol in our blood is made by our own liver, and eggs add just a little. For healthy people about an egg a day is usually fine. Better to cut down on lard, skin and reused frying oil. If you have heart disease or diabetes, let us ask your doctor.'),
+            model: q('Ông ơi, phần lớn cholesterol là do cơ thể mình tự làm, ăn trứng chỉ góp một ít. Người khoẻ ăn vừa phải, chừng mỗi ngày một quả, thường không sao. Đáng bớt hơn là mỡ, da, đồ chiên đi chiên lại. Còn ông có bệnh tim hay tiểu đường thì mình hỏi bác sĩ nhé.', 'Grandpa, most of our cholesterol is made by our own body, and eggs add just a little. For healthy people about an egg a day is usually fine. Better to cut down on lard, skin and reused frying oil. If you have heart disease or diabetes, let us ask your doctor.'),
             explain: q('Trứng còn cho đạm, vitamin và chất làm màng tế bào. Nhớ nấu chín, nhất là cho trẻ nhỏ, bà bầu và người già.', 'Eggs also give protein, vitamins and material for cell membranes. Cook them through, above all for small children, pregnant women and older people.')
           }
         ],
