@@ -1628,7 +1628,9 @@
     S('c11-ar-why', 'c11-arene', 'nhận ra vòng thơm và đoán nó thế hay cộng', 'spotting aromatic rings and predicting substitution or addition', 'c11ar-c1 c11ar-p1 c11ar-p2 c11ar-p3 c11ar-a1'),
     S('c11-ar-act', 'c11-arene', 'tính khối lượng sản phẩm thế và cộng ở vòng benzene', 'working out product masses for substitution and addition on benzene', 'c11ar-c2 c11ar-p4 c11ar-p5 c11ar-p6 c11ar-a2 c11ar-a3'),
     S('c11-ha-why', 'c11-haloalkane', 'đoán phản ứng thế hay tách của dẫn xuất halogen, giải thích vì sao CFC hại ozone', 'predicting substitution or elimination and explaining how CFCs harm ozone', 'c11ha-c1 c11ha-p1 c11ha-p2 c11ha-p3 c11ha-a1'),
-    S('c11-ha-act', 'c11-haloalkane', 'tính lượng halogen qua kết tủa bạc', 'measuring halogen through a silver solid', 'c11ha-c2 c11ha-p4 c11ha-p5 c11ha-p6 c11ha-a2 c11ha-a3')
+    S('c11-ha-act', 'c11-haloalkane', 'tính lượng halogen qua kết tủa bạc', 'measuring halogen through a silver solid', 'c11ha-c2 c11ha-p4 c11ha-p5 c11ha-p6 c11ha-a2 c11ha-a3'),
+    S('c11-al-why', 'c11-alcohol', 'đoán sản phẩm oxi hoá của alcohol theo bậc, giải thích vì sao methanol nguy hiểm', 'predicting oxidation products by class and explaining why methanol is dangerous', 'c11al-c1 c11al-p1 c11al-p2 c11al-p3 c11al-a1'),
+    S('c11-al-act', 'c11-alcohol', 'tính lượng ethanol khi lên men và khi pha loãng', 'working out ethanol in fermentation and dilution', 'c11al-c2 c11al-p4 c11al-p5 c11al-p6 c11al-a2 c11al-a3')
   ];
   KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

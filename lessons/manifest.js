@@ -1834,6 +1834,10 @@ KL.defineManifest({
     { id: 'c11-haloalkane', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Dẫn xuất halogen: chỗ yếu có ích', en: 'Halogen derivatives: a useful weak spot' },
       ref: { vi: 'Hoá học 11 · Chương 5 Bài 19', en: 'Chemistry 11 · Chapter 5 Lesson 19' },
-      prerequisites: ['c11-unsaturated'], related: ['c11-alkane', 'c10-halogens'] }
+      prerequisites: ['c11-unsaturated'], related: ['c11-alkane', 'c10-halogens'] },
+    { id: 'c11-alcohol', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Alcohol: một nhóm OH đổi cả phân tử', en: 'Alcohols: one OH changes everything' },
+      ref: { vi: 'Hoá học 11 · Chương 5 Bài 20', en: 'Chemistry 11 · Chapter 5 Lesson 20' },
+      prerequisites: ['c11-haloalkane'], related: ['c11-unsaturated', 'c11-functional-groups'] }
   ]
 });
