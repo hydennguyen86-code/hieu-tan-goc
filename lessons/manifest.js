@@ -1978,6 +1978,10 @@ KL.defineManifest({
     { id: 'p12-nucleus', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Bắn vào lá vàng, có hạt bật ngược lại', en: 'Fired at gold foil, a few bounce back' },
       ref: { vi: 'Vật lí 12 · Chương IV Bài 21', en: 'Physics 12 · Chapter IV Lesson 21' },
-      prerequisites: [], related: ['c10-isotopes'] }
+      prerequisites: [], related: ['c10-isotopes'] },
+    { id: 'p12-binding', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Viên bằng đầu ngón tay thay một tấn than', en: 'A fingertip pellet for a tonne of coal' },
+      ref: { vi: 'Vật lí 12 · Chương IV Bài 22', en: 'Physics 12 · Chapter IV Lesson 22' },
+      prerequisites: ['p12-nucleus'], related: ['c10-isotopes'] }
   ]
 });
