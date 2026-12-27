@@ -1642,6 +1642,10 @@ KL.defineManifest({
     { id: 'p10-pressure', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Khối lượng riêng và áp suất chất lỏng', en: 'Density and liquid pressure' },
       ref: { vi: 'Vật lí 10 · Chương VII Bài 34', en: 'Physics 10 · Chapter VII Lesson 34' },
-      prerequisites: ['p10-weight-tension', 'p10-force-sum'], related: ['p10-deform', 'p8-fluid-pressure', 'p8-density'] }
+      prerequisites: ['p10-weight-tension', 'p10-force-sum'], related: ['p10-deform', 'p8-fluid-pressure', 'p8-density'] },
+    { id: 'c10-isotopes', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Đồng vị và nguyên tử khối trung bình', en: 'Isotopes and average atomic mass' },
+      ref: { vi: 'Hoá học 10 · Chương 1 Bài 1–2', en: 'Chemistry 10 · Chapter 1 Lessons 1–2' },
+      prerequisites: [], related: ['c7-atom', 'c7-elements'] }
   ]
 });
