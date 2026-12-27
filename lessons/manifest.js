@@ -2082,6 +2082,10 @@ KL.defineManifest({
     { id: 'b12-mutation', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Sai một chữ, hồng cầu cong', en: 'One wrong letter, a bent red cell' },
       ref: { vi: 'Sinh học 12 · Chương 1 Bài 4', en: 'Biology 12 · Chapter 1 Lesson 4' },
-      prerequisites: ['b12-gene', 'b12-dna'], related: ['b10-cell-cycle'] }
+      prerequisites: ['b12-gene', 'b12-dna'], related: ['b10-cell-cycle'] },
+    { id: 'b12-genetech', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Lọ thuốc từ bồn vi khuẩn', en: 'Medicine from a tank of bacteria' },
+      ref: { vi: 'Sinh học 12 · Chương 1 Bài 5', en: 'Biology 12 · Chapter 1 Lesson 5' },
+      prerequisites: ['b12-gene', 'b12-dna', 'b12-regulation'], related: ['b10-virus'] }
   ]
 });
