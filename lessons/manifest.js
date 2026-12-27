@@ -1914,6 +1914,10 @@ KL.defineManifest({
     { id: 'b11-animal-repro', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Con cá mập con từ đâu ra?', en: 'Where did the baby shark come from?' },
       ref: { vi: 'Sinh học 11 · Chương 4 Bài 27', en: 'Biology 11 · Chapter 4 Lesson 27' },
-      prerequisites: ['b11-animal-growth'], related: ['b11-plant-repro', 'b11-behavior'] }
+      prerequisites: ['b11-animal-growth'], related: ['b11-plant-repro', 'b11-behavior'] },
+    { id: 'b11-whole-body', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Leo cầu thang, cả người cùng mệt', en: 'Climb the stairs and all of you tires' },
+      ref: { vi: 'Sinh học 11 · Chương 5 Bài 28–29', en: 'Biology 11 · Chapter 5 Lessons 28–29' },
+      prerequisites: ['b11-excretion'], related: ['b11-circulation', 'b11-photosynthesis'] }
   ]
 });
