@@ -1630,6 +1630,10 @@ KL.defineManifest({
     { id: 'p10-collision', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Bảo toàn động lượng', en: 'Conservation of momentum' },
       ref: { vi: 'Vật lí 10 · Chương V Bài 29–30', en: 'Physics 10 · Chapter V Lessons 29–30' },
-      prerequisites: ['p10-momentum', 'p10-action-reaction'], related: ['p10-energy'] }
+      prerequisites: ['p10-momentum', 'p10-action-reaction'], related: ['p10-energy'] },
+    { id: 'p10-circular', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Chuyển động tròn và lực hướng tâm', en: 'Circular motion and centripetal force' },
+      ref: { vi: 'Vật lí 10 · Chương VI Bài 31–32', en: 'Physics 10 · Chapter VI Lessons 31–32' },
+      prerequisites: ['p10-newton-laws', 'p10-friction'], related: ['p10-weight-tension'] }
   ]
 });

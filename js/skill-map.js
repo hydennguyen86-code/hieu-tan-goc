@@ -1513,7 +1513,9 @@
     S('p10-mm-why', 'p10-momentum', 'động lượng có hướng; lực nhân thời gian bằng độ thay đổi động lượng', 'momentum has a direction; force times time is its change', 'p10mm-c1 p10mm-p1 p10mm-p2 p10mm-p3 p10mm-a1'),
     S('p10-mm-act', 'p10-momentum', 'tính độ thay đổi động lượng và lực va chạm', 'finding changes in momentum and impact forces', 'p10mm-c2 p10mm-p4 p10mm-p5 p10mm-p6 p10mm-a2 p10mm-a3'),
     S('p10-cl-why', 'p10-collision', 'tổng động lượng của hệ kín không đổi; va chạm mềm mất động năng', 'total momentum of a closed system is constant; sticking loses kinetic energy', 'p10cl-c1 p10cl-p1 p10cl-p2 p10cl-p3 p10cl-a1'),
-    S('p10-cl-act', 'p10-collision', 'tính vận tốc sau va chạm và khi đẩy nhau ra', 'finding speeds after collisions and recoils', 'p10cl-c2 p10cl-p4 p10cl-p5 p10cl-p6 p10cl-a2 p10cl-a3')
+    S('p10-cl-act', 'p10-collision', 'tính vận tốc sau va chạm và khi đẩy nhau ra', 'finding speeds after collisions and recoils', 'p10cl-c2 p10cl-p4 p10cl-p5 p10cl-p6 p10cl-a2 p10cl-a3'),
+    S('p10-ci-why', 'p10-circular', 'đi tròn đều vẫn có gia tốc hướng tâm nên cần lực kéo vào tâm', 'steady circular motion has an inward acceleration and needs an inward force', 'p10ci-c1 p10ci-p1 p10ci-p2 p10ci-p3 p10ci-a1'),
+    S('p10-ci-act', 'p10-circular', 'tính tốc độ, tốc độ góc và lực hướng tâm', 'finding speed, angular speed and centripetal force', 'p10ci-c2 p10ci-p4 p10ci-p5 p10ci-p6 p10ci-a2 p10ci-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
