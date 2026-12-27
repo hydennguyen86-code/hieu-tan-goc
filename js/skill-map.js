@@ -1613,7 +1613,9 @@
     S('p11-em-why', 'p11-emf', 'hiểu suất điện động và điện trở trong của nguồn', 'understanding the emf and internal resistance of a source', 'p11em-c1 p11em-p1 p11em-p2 p11em-p3 p11em-a1'),
     S('p11-em-act', 'p11-emf', 'tính dòng và hiệu điện thế trong mạch kín', 'finding current and voltage in a closed loop', 'p11em-c2 p11em-p4 p11em-p5 p11em-p6 p11em-a2 p11em-a3'),
     S('p11-ep-why', 'p11-electric-power', 'hiểu dòng điện toả nhiệt ở đâu và vì sao tải điện ở số vôn cao', 'understanding where current makes heat and why power travels at high voltage', 'p11ep-c1 p11ep-p1 p11ep-p2 p11ep-p3 p11ep-a1'),
-    S('p11-ep-act', 'p11-electric-power', 'tính công suất, hao phí và hiệu suất của nguồn', 'finding power, losses and the efficiency of a source', 'p11ep-c2 p11ep-p4 p11ep-p5 p11ep-p6 p11ep-a2 p11ep-a3')
+    S('p11-ep-act', 'p11-electric-power', 'tính công suất, hao phí và hiệu suất của nguồn', 'finding power, losses and the efficiency of a source', 'p11ep-c2 p11ep-p4 p11ep-p5 p11ep-p6 p11ep-a2 p11ep-a3'),
+    S('p11-gf-why', 'p11-gravity-field', 'giải thích quỹ đạo và trạng thái trôi lơ lửng', 'explaining orbits and floating', 'p11gf-c1 p11gf-p1 p11gf-p2 p11gf-p3 p11gf-a1'),
+    S('p11-gf-act', 'p11-gravity-field', 'tính lực hấp dẫn khi khoảng cách thay đổi', 'finding gravity as distance changes', 'p11gf-c2 p11gf-p4 p11gf-p5 p11gf-p6 p11gf-a2 p11gf-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1726,7 +1728,9 @@
     S('p12-ra-why', 'p12-radioactivity', 'tính lượng còn lại sau nhiều chu kì bán rã', 'finding what is left after several half-lives', 'p12ra-c1 p12ra-p1 p12ra-p2 p12ra-p3 p12ra-a1'),
     S('p12-ra-act', 'p12-radioactivity', 'phân biệt ba loại tia phóng xạ', 'telling the three radioactive rays apart', 'p12ra-c2 p12ra-p4 p12ra-p5 p12ra-p6 p12ra-a2 p12ra-a3'),
     S('p12-np-why', 'p12-nuclear-power', 'giải thích nhà máy điện hạt nhân', 'explaining a nuclear power station', 'p12np-c1 p12np-p1 p12np-p2 p12np-p3 p12np-a1'),
-    S('p12-np-act', 'p12-nuclear-power', 'cân nhắc được và mất của điện hạt nhân', 'weighing the gains and costs of nuclear power', 'p12np-c2 p12np-p4 p12np-p5 p12np-p6 p12np-a2 p12np-a3')
+    S('p12-np-act', 'p12-nuclear-power', 'cân nhắc được và mất của điện hạt nhân', 'weighing the gains and costs of nuclear power', 'p12np-c2 p12np-p4 p12np-p5 p12np-p6 p12np-a2 p12np-a3'),
+    S('p12-im-why', 'p12-imaging', 'giải thích siêu âm, X-quang, CT và cộng hưởng từ', 'explaining ultrasound, X-ray, CT and MRI', 'p12im-c1 p12im-p1 p12im-p2 p12im-p3 p12im-a1'),
+    S('p12-im-act', 'p12-imaging', 'tính độ sâu từ tiếng vang và so liều chiếu', 'finding depth from echoes and comparing doses', 'p12im-c2 p12im-p4 p12im-p5 p12im-p6 p12im-a2 p12im-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [

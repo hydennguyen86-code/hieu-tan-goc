@@ -266,7 +266,8 @@
         { title: { vi: 'Chương I · Dao động', en: 'Chapter I · Oscillations' }, ids: ['p11-oscillation', 'p11-resonance'] },
         { title: { vi: 'Chương II · Sóng', en: 'Chapter II · Waves' }, ids: ['p11-waves', 'p11-interference', 'p11-standing'] },
         { title: { vi: 'Chương III · Điện trường', en: 'Chapter III · Electric fields' }, ids: ['p11-coulomb', 'p11-efield', 'p11-potential', 'p11-capacitor'] },
-        { title: { vi: 'Chương IV · Dòng điện, mạch điện', en: 'Chapter IV · Currents and circuits' }, ids: ['p11-current', 'p11-resistance', 'p11-emf', 'p11-electric-power'] }
+        { title: { vi: 'Chương IV · Dòng điện, mạch điện', en: 'Chapter IV · Currents and circuits' }, ids: ['p11-current', 'p11-resistance', 'p11-emf', 'p11-electric-power'] },
+        { title: { vi: 'Chuyên đề · Trường hấp dẫn', en: 'Special topic · Gravitational fields' }, ids: ['p11-gravity-field'] }
       ] },
     { id: 'hoahoc11', grade: 11, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 11', en: 'Grade 11 chemistry' },
@@ -289,7 +290,8 @@
         { title: { vi: 'Chương I · Vật lí nhiệt', en: 'Chapter I · Thermal physics' }, ids: ['p12-states', 'p12-internal', 'p12-temperature', 'p12-heat-capacity', 'p12-latent'] },
         { title: { vi: 'Chương II · Khí lí tưởng', en: 'Chapter II · Ideal gases' }, ids: ['p12-boyle', 'p12-charles', 'p12-ideal-gas'] },
         { title: { vi: 'Chương III · Từ trường', en: 'Chapter III · Magnetic fields' }, ids: ['p12-magnetic-field', 'p12-magnetic-force', 'p12-induction', 'p12-ac', 'p12-transformer', 'p12-em-waves'] },
-        { title: { vi: 'Chương IV · Vật lí hạt nhân', en: 'Chapter IV · Nuclear physics' }, ids: ['p12-nucleus', 'p12-binding', 'p12-radioactivity', 'p12-nuclear-power'] }
+        { title: { vi: 'Chương IV · Vật lí hạt nhân', en: 'Chapter IV · Nuclear physics' }, ids: ['p12-nucleus', 'p12-binding', 'p12-radioactivity', 'p12-nuclear-power'] },
+        { title: { vi: 'Chuyên đề · Vật lí trong chẩn đoán y học', en: 'Special topic · Medical imaging' }, ids: ['p12-imaging'] }
       ] },
     { id: 'hoahoc12', grade: 12, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 12', en: 'Grade 12 chemistry' },

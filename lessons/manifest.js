@@ -2202,6 +2202,14 @@ KL.defineManifest({
     { id: 'c10-fire', grade: 10, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Khi bột mì làm sập nhà máy', en: 'When flour brought down a mill' },
       ref: { vi: 'Chuyên đề Hoá học 10 · Phòng chống cháy nổ', en: 'Chemistry 10 special topic · Fire safety' },
-      prerequisites: ['c10-enthalpy', 'c10-rate'], related: ['c10-redox'] }
+      prerequisites: ['c10-enthalpy', 'c10-rate'], related: ['c10-redox'] },
+    { id: 'p11-gravity-field', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Trôi lơ lửng ở độ cao 400 km', en: 'Floating 400 km up' },
+      ref: { vi: 'Chuyên đề Vật lí 11 · Trường hấp dẫn', en: 'Physics 11 special topic · Gravitational fields' },
+      prerequisites: ['p11-efield'], related: ['p10-circular'] },
+    { id: 'p12-imaging', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Lớp gel lạnh trên bụng', en: 'Cold gel on the belly' },
+      ref: { vi: 'Chuyên đề Vật lí 12 · Chẩn đoán y học', en: 'Physics 12 special topic · Medical imaging' },
+      prerequisites: ['p12-em-waves', 'p12-magnetic-field'], related: ['p7-sound-reflection'] }
   ]
 });
