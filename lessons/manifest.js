@@ -1894,6 +1894,10 @@ KL.defineManifest({
     { id: 'b11-nerve', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Tay rụt lại trước khi thấy đau', en: 'The hand moves before the pain' },
       ref: { vi: 'Sinh học 11 · Chương 2 Bài 17', en: 'Biology 11 · Chapter 2 Lesson 17' },
-      prerequisites: ['b11-plant-response'], related: ['b11-circulation', 'b11-excretion'] }
+      prerequisites: ['b11-plant-response'], related: ['b11-circulation', 'b11-excretion'] },
+    { id: 'b11-behavior', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đàn ngỗng nhận nhầm mẹ', en: 'The goslings with the wrong mother' },
+      ref: { vi: 'Sinh học 11 · Chương 2 Bài 18', en: 'Biology 11 · Chapter 2 Lesson 18' },
+      prerequisites: ['b11-nerve'], related: ['b11-plant-response', 'b11-exchange'] }
   ]
 });
