@@ -1503,7 +1503,9 @@
     S('p10-dg-why', 'p10-drag', 'lực cản tăng theo vận tốc nên vật rơi có vận tốc cuối', 'drag grows with speed, so falls reach a terminal velocity', 'p10dg-c1 p10dg-p1 p10dg-p2 p10dg-p3 p10dg-a1'),
     S('p10-dg-act', 'p10-drag', 'tính hợp lực khi có lực cản và lực nâng', 'finding resultants with drag and lift', 'p10dg-c2 p10dg-p4 p10dg-p5 p10dg-p6 p10dg-a2 p10dg-a3'),
     S('p10-mo-why', 'p10-moment', 'moment bằng lực nhân khoảng cách vuông góc tới trục', 'a moment is force times perpendicular distance to the axis', 'p10mo-c1 p10mo-p1 p10mo-p2 p10mo-p3 p10mo-a1'),
-    S('p10-mo-act', 'p10-moment', 'dùng quy tắc moment để tìm lực hoặc khoảng cách', 'using the principle of moments to find a force or a distance', 'p10mo-c2 p10mo-p4 p10mo-p5 p10mo-p6 p10mo-a2 p10mo-a3')
+    S('p10-mo-act', 'p10-moment', 'dùng quy tắc moment để tìm lực hoặc khoảng cách', 'using the principle of moments to find a force or a distance', 'p10mo-c2 p10mo-p4 p10mo-p5 p10mo-p6 p10mo-a2 p10mo-a3'),
+    S('p10-wk-why', 'p10-work', 'công bằng phần lực dọc đường đi nhân quãng đường', 'work is the force along the path times the distance', 'p10wk-c1 p10wk-p1 p10wk-p2 p10wk-p3 p10wk-a1'),
+    S('p10-wk-act', 'p10-work', 'tính công của lực xiên, lực cản và tổng công', 'finding the work of slanted and resisting forces and the total', 'p10wk-c2 p10wk-p4 p10wk-p5 p10wk-p6 p10wk-a2 p10wk-a3')
   ];
 
   KL.skillMap = { toan10: toan10, vatly10: ly10, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };

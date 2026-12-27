@@ -1610,6 +1610,10 @@ KL.defineManifest({
     { id: 'p10-moment', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Moment lực và cân bằng vật rắn', en: 'Moments and balance' },
       ref: { vi: 'Vật lí 10 · Chương III Bài 21', en: 'Physics 10 · Chapter III Lesson 21' },
-      prerequisites: ['p10-force-sum', 'p10-weight-tension'], related: ['p8-lever'] }
+      prerequisites: ['p10-force-sum', 'p10-weight-tension'], related: ['p8-lever'] },
+    { id: 'p10-work', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Công của một lực', en: 'Work done by a force' },
+      ref: { vi: 'Vật lí 10 · Chương IV Bài 23', en: 'Physics 10 · Chapter IV Lesson 23' },
+      prerequisites: ['p10-force-sum', 'p10-newton-laws'], related: ['p9-work-power'] }
   ]
 });
