@@ -1,7 +1,5 @@
 /* p8-pressure on a phone (390x844), the whole lesson through the real UI, FAKE data only:
- *  - Explore, predict -> try -> explain: the face buttons wait for a guess; a wrong guess is allowed; after the three
- *    faces the result is compared with the guess; a wrong reason gets feedback and does not tick "explain";
- *    the right one does. Then stack / same pressure / deepest are found by clicking.
+ *  - Explore, five guess-first games: a wrong first guess locks its case and ticks nothing; three right first guesses tick a task.
  *  - Leaving in the middle of Explore and reloading keeps the ticked tasks.
  *  - Why: every force figure marks its point of action with a dot ON the pressed surface, and the red arrow starts
  *    there (SGK convention); nothing scrolls sideways.
@@ -26,30 +24,25 @@ const url = (h) => 'file://' + path.join(L.ROOT, 'index.html') + h;
   /* part 1: explore, leave half way, reload */
   await page.goto(url('#/lesson/' + ID + '/hook')); await L.waitStep(page, 'hook');
   await page.click('.step-body[data-step="hook"] .opt[data-opt="0"]'); await L.next(page); await L.waitStep(page, 'explore');
-  check(await page.locator('[data-role="face"] button[disabled]').count() === 3, 'faces wait for a guess');
-  check(await page.getAttribute('[data-role="pilot"]', 'data-phase') === 'predict', 'starts with the prediction');
-  await click('guess', 'big');   // a wrong guess on purpose
-  check(await page.getAttribute('[data-role="pilot"]', 'data-phase') === 'test', 'the guess opens the test');
-  for (const f of ['small', 'mid', 'big']) await click('face', f);
-  check(await ticked('faces'), 'three faces tried -> "faces"');
-  check(/khác với điều con đoán/.test(await page.innerText('[data-role="pilot"]')), 'the result is compared with the wrong guess');
-  await click('reason', 'tall');
-  check(await page.locator('[data-role="reason-fb"].fb-no').count() === 1 && !(await ticked('explain')), 'a wrong reason: feedback, no tick');
-  await click('reason', 'area');
-  check(await page.locator('[data-role="reason-fb"].fb-ok').count() === 1 && await ticked('explain'), 'the right reason ticks "explain"');
+  const OK = { face: [0, 1, 1, 2], force: [1, 1, 2, 2], stack: [0, 0, 2, 2], same: [1, 1, 0, 0], life: [2, 1, 1, 0] };
+  const play = async (g, i, p) => { await click(g + '-case', i); await click(g + '-pick', p); };
+  await play('face', 0, 2);   // a wrong guess on purpose
+  check(await page.getAttribute('[data-role="face-case"] [data-value="0"]', 'data-mark') === 'lock' && !(await ticked('faces')), 'a wrong guess: the case waits, no tick');
+  for (const i of [1, 2, 3, 0]) await play('face', i, OK.face[i]);
+  check(await ticked('faces'), 'right first guesses tick "faces"');
+  await click('mode', 'force');
+  for (const i of [0, 1, 2]) await play('force', i, OK.force[i]);
+  check(await ticked('explain'), 'three right arrows tick "explain"');
   await L.assertNoHScroll(page, ID + ' explore (390)');
   await L.shot(page, 'p8-pressure-pilot-phone');
   await page.reload(); await page.waitForSelector('html[data-ready="1"]');
   await page.goto(url('#/lesson/' + ID)); await L.waitStep(page, 'explore');
-  check(await ticked('faces') && await ticked('explain'), 'after a reload the lesson opens at Explore with the pilot tasks kept');
+  check(await ticked('faces') && await ticked('explain'), 'after a reload the lesson opens at Explore with the ticked tasks kept');
 
   /* part 2: the rest of the lesson */
   await L.runLesson(page, ID, {
     explore: async (p) => {
-      if (await p.getAttribute('[data-role="pilot"]', 'data-phase') === 'predict') await click('guess', 'small');
-      await click('face', 'big'); await click('count', '2');       // 2 bricks on the big face: 3000 Pa
-      await click('face', 'mid'); await click('count', '1');       // 1 brick on the middle face: 3000 Pa as well
-      await click('face', 'small'); await click('count', '3');     // the deepest
+      for (const g of ['stack', 'same', 'life']) { await click('mode', g); for (const k of [0, 1, 2]) await play(g, k, OK[g][k]); }
       for (const t of ['faces', 'explain', 'stack', 'same-p', 'deepest']) check(await ticked(t), 'auto task "' + t + '" ticked by clicking');
     },
     onStep: async (s) => {
@@ -82,5 +75,5 @@ const url = (h) => 'file://' + path.join(L.ROOT, 'index.html') + h;
   check(st === 'passed' || st === 'mastered', 'after a reload the lesson is ' + st);
   check(!errors.length, 'errors: ' + errors.join(' | '));
   await browser.close();
-  console.log('p8-pressure phone: pilot (wrong guess, wrong then right reason), reload mid-explore keeps tasks, point-of-action dots, lesson passed and saved: OK');
+  console.log('p8-pressure phone: five games (a wrong guess first), reload mid-explore keeps tasks, point-of-action dots, lesson passed and saved: OK');
 })().catch((e) => { console.error(e); process.exit(1); });

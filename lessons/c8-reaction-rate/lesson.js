@@ -1,4 +1,17 @@
 /* [Gemini] Lô LO-4 — KHTN 8 KNTT, Chương I Bài 7 (Tốc độ phản ứng và chất xúc tác). Tự soạn 100%. */
+/* Bản 3 (26/12/2026): trò đoán trước, phần Vì sao tách từng ý có lí do, mở bài mới. Nguồn, đọc ngày 26/12/2026:
+ * - Que phát sáng trong nước ấm sáng nhất nhưng hết sớm nhất, trong nước đá mờ nhất và lâu hết nhất; không dùng nước sôi vì vỏ nhựa chảy:
+ *   University of Akron, Light Stick Chemistry, https://uakron.edu/polymer/agpa-k12outreach/professional-development-modules/light-stick-chemistry
+ * - Tốc độ tỉ lệ với số lần va chạm; đặc hơn thì nhiều hạt hơn trong một đơn vị thể tích; nóng hơn thì hạt có động năng lớn hơn:
+ *   OpenStax Chemistry 2e, 12.5 Collision Theory, https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory
+ * - Bột sắt phản ứng với acid nhanh hơn đinh sắt vì diện tích chạm acid lớn hơn; nhiệt độ, nồng độ, chất xúc tác:
+ *   OpenStax Chemistry 2e, 12.2, https://openstax.org/books/chemistry-2e/pages/12-2-factors-affecting-reaction-rates
+ * - Sợi thép (loại không mạ, giữ ướt) gỉ rất nhanh, cục sắt chỉ gỉ ở mặt ngoài: University of Illinois, Physics Van, https://van.physics.illinois.edu/ask/listing/879
+ * - Bê tông đông cứng nhanh hơn khi nhiệt độ cao: NRMCA, CIP 12 Hot Weather Concreting, https://www.nrmca.org/wp-content/uploads/2021/01/12pr.pdf
+ * - Chất xúc tác không bị tiêu hao; bộ xúc tác platinum-rhodium ở ống xả biến CO thành CO₂; enzyme là chất xúc tác:
+ *   OpenStax Chemistry 2e, 12.7 Catalysis, https://openstax.org/books/chemistry-2e/pages/12-7-catalysis
+ * - Khoai tây có enzyme catalase phân huỷ H₂O₂; mẫu khoai đun sôi dùng làm đối chứng vì enzyme hỏng khi đun:
+ *   Cornell Institute for Biology Teachers, Catalase, https://prod.cibt.cornell.edu/labs_and_activities/images/Catalase.pdf */
 (function (root) {
   'use strict';
   var T = root.KL.svg.t, card = root.KL.svg.card;
@@ -16,8 +29,21 @@
     return '<g data-nail="1"><rect x="' + (cx - 3) + '" y="132" width="6" height="52" fill="#64748b"/><rect x="' + (cx - 9) + '" y="127" width="18" height="6" rx="2" fill="#475569"/><polygon points="' + (cx - 3) + ',184 ' + (cx + 3) + ',184 ' + cx + ',193" fill="#64748b"/></g>';
   }
 
-  /* 1. Hook figure: the same iron nail in 0.2 M HCl (3 bubbles) and 2 M HCl (9 bubbles) — no slow/fast spoiler labels */
+  /* 1. Hook figure: two identical glow sticks, one in warm water, one in ice water; drawn equally bright, before the result */
+  function glowCup(cx, fill) {
+    return '<rect x="' + (cx - 58) + '" y="72" width="116" height="96" fill="' + fill + '"/><path d="M' + (cx - 60) + ' 44 V170 H' + (cx + 60) + ' V44" fill="none" stroke="#475569" stroke-width="3"/>' +
+      '<g transform="translate(' + cx + ' 96) rotate(20)"><rect x="-13" y="-68" width="26" height="136" rx="13" fill="#bbf7d0"/><rect class="stick" x="-8" y="-62" width="16" height="124" rx="8" fill="#4ade80" stroke="#15803d" stroke-width="2"/></g>';
+  }
+  function ice(x, y) { return '<rect x="' + x + '" y="' + y + '" width="24" height="24" rx="5" fill="#ffffff" stroke="#38bdf8" stroke-width="2.5"/>'; }
   var picHook = card(
+    glowCup(105, '#ffedd5') + '<path d="M50,34 q-8,-8 0,-16 M66,34 q-8,-8 0,-16" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>' +
+    glowCup(295, '#dbeafe') + ice(240, 76) + ice(324, 82) + ice(240, 112) +
+    T(105, 202, 'Nước ấm', 'Warm water', { size: 23, weight: 700, fill: '#c2410c' }) + T(295, 202, 'Nước đá', 'Ice water', { size: 23, weight: 700, fill: '#0369a1' }),
+    240
+  );
+
+  /* 1b. Why chain 2: the same iron nail in 0.2 M HCl (3 bubbles) and 2 M HCl (9 bubbles) */
+  var picNails = card(
     tube(106, 22, 180, 106, '#dbeafe') + nail(106) + dots([[92, 168], [120, 148], [94, 122]], 'bubble-low') +
     tube(294, 22, 180, 106, '#dbeafe') + nail(294) + dots([[280, 178], [308, 170], [279, 158], [308, 150], [281, 138], [307, 130], [280, 118], [308, 111], [294, 107]], 'bubble-high') +
     T(106, 230, 'HCl 0,2 M', '0.2 M HCl', { size: 23, weight: 700, fill: '#0369a1' }) +
@@ -33,16 +59,16 @@
     '<rect x="96" y="114" width="14" height="10" fill="#94a3b8"/>' +
     '<path d="M103 42 C118 64, 126 84, 114 106 C108 115, 98 115, 92 106 C80 84, 88 64, 103 42 Z" fill="#f97316"/>' +
     '<path d="M103 66 C110 78, 114 90, 108 100 C105 105, 101 105, 98 100 C92 90, 96 78, 103 66 Z" fill="#fde047"/>' +
-    T(103, 172, 'Cháy: nhanh', 'Burning: fast', { size: 23, weight: 700, fill: '#c2410c' }) +
+    T(103, 172, 'Cháy: nhanh', 'Burning: fast', { size: 22, weight: 700, fill: '#c2410c' }) +
     '<rect x="208" y="14" width="178" height="196" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>' +
     '<rect x="256" y="84" width="82" height="20" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="2"/>' +
     '<circle cx="278" cy="94" r="7" fill="#b45309" opacity="0.85"/>' +
     '<circle cx="310" cy="94" r="8" fill="#b45309" opacity="0.85"/>' +
-    T(297, 172, 'Sắt gỉ: chậm', 'Rust: slow', { size: 23, weight: 700, fill: '#475569' }),
+    T(297, 172, 'Sắt gỉ: chậm', 'Rust: slow', { size: 22, weight: 700, fill: '#475569' }),
     224
   );
 
-  /* 3. Why chain 2: Concentration & Temperature */
+  /* 3. Key point 2: Concentration & Temperature */
   var picConcTemp = card(
     '<rect x="14" y="14" width="178" height="196" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
     '<path d="M62,48 V126 H144 V48" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>' +
@@ -59,21 +85,21 @@
     224
   );
 
-  /* 4. Why chain 3: Surface area — 1 whole lump vs 4 crushed pieces of 1 g CaCO3; 56 x 56 = 4 x (28 x 28) */
+  /* 4. Key point 3: Surface area — 1 whole lump vs 4 crushed pieces of 1 g CaCO3; 56 x 56 = 4 x (28 x 28) */
   var picSurface = card(
     '<rect x="14" y="14" width="178" height="196" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>' +
     '<rect class="piece-whole" x="75" y="52" width="56" height="56" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="2.5"/>' +
-    T(103, 162, '1 g dạng viên', '1 g lump', { size: 23, weight: 700, fill: '#334155' }) +
+    T(103, 162, 'Viên 1 g', '1 g lump', { size: 23, weight: 700, fill: '#334155' }) +
     '<rect x="208" y="14" width="178" height="196" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
     '<rect class="piece-crushed" x="260" y="46" width="28" height="28" rx="4" fill="#94a3b8" stroke="#15803d" stroke-width="2"/>' +
     '<rect class="piece-crushed" x="302" y="46" width="28" height="28" rx="4" fill="#94a3b8" stroke="#15803d" stroke-width="2"/>' +
     '<rect class="piece-crushed" x="260" y="84" width="28" height="28" rx="4" fill="#94a3b8" stroke="#15803d" stroke-width="2"/>' +
     '<rect class="piece-crushed" x="302" y="84" width="28" height="28" rx="4" fill="#94a3b8" stroke="#15803d" stroke-width="2"/>' +
-    T(297, 162, '1 g đã nghiền', '1 g crushed', { size: 23, weight: 700, fill: '#15803d' }),
+    T(297, 162, 'Nghiền 1 g', '1 g crushed', { size: 23, weight: 700, fill: '#15803d' }),
     224
   );
 
-  /* 5. Why chain 4: Lab balance, 2.0 g of black MnO2 before and after the H2O2 reaction (no verbatim answer leak) */
+  /* 5. Why chain 5: Lab balance, 2.0 g of black MnO2 before and after the H2O2 reaction (no verbatim answer leak) */
   function scale(cx, vi, en) {
     return '<path data-mno2="1" d="M' + (cx - 26) + ' 62 Q' + cx + ' 34 ' + (cx + 26) + ' 62 Z" fill="#1f2937"/><rect x="' + (cx - 44) + '" y="62" width="88" height="8" rx="3" fill="#94a3b8"/>' +
       '<rect x="' + (cx - 60) + '" y="74" width="120" height="62" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
@@ -88,6 +114,50 @@
     254
   );
 
+  /* 3b. Why chain 3: slow and fast particles (arrow length = speed) above concrete that sets slowly or fast */
+  function mover(x, y, len, color) { return '<circle cx="' + x + '" cy="' + y + '" r="8" fill="' + color + '"/><path class="speed" data-len="' + len + '" d="M' + (x + 11) + ',' + y + ' h' + len + ' m-7,-6 l7,6 l-7,6" fill="none" stroke="' + color + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function weather(x, fill, edge, color, len, top, vi, en) {
+    return '<rect x="' + x + '" y="14" width="178" height="214" rx="10" fill="' + fill + '" stroke="' + edge + '" stroke-width="2"/>' +
+      '<rect x="' + (x + 15) + '" y="28" width="12" height="78" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/><rect x="' + (x + 19) + '" y="' + top + '" width="4" height="' + (112 - top) + '" fill="#dc2626"/><circle cx="' + (x + 21) + '" cy="114" r="10" fill="#dc2626"/>' +
+      mover(x + 56, 42, len, color) + mover(x + 82, 72, len, color) + mover(x + 52, 102, len, color) +
+      '<path d="M' + (x + 14) + ',136 H' + (x + 164) + ' V164 H' + (x + 14) + ' Z" fill="#94a3b8" stroke="#475569" stroke-width="2"/><g fill="#64748b"><circle cx="' + (x + 38) + '" cy="150" r="4"/><circle cx="' + (x + 72) + '" cy="145" r="3"/><circle cx="' + (x + 104) + '" cy="154" r="4"/><circle cx="' + (x + 140) + '" cy="147" r="3"/></g>' +
+      T(x + 89, 192, vi, en, { size: 23, weight: 700, fill: color });
+  }
+  var picHeat = card(weather(14, '#eff6ff', '#2563eb', '#1d4ed8', 16, 84, 'Lâu cứng', 'Sets slowly') + weather(208, '#fef2f2', '#dc2626', '#b91c1c', 56, 44, 'Mau cứng', 'Sets fast'), 242);
+
+  /* 4b. Why chain 4: a 2 cm cube (6 × 4 = 24 cm²) cut into eight 1 cm cubes (8 × 6 = 48 cm²); 30 px = 1 cm */
+  function cube(x, y, a, cls) {
+    var k = a * 0.4;
+    return '<g class="' + cls + '"><rect x="' + x + '" y="' + y + '" width="' + a + '" height="' + a + '" fill="#94a3b8" stroke="#334155" stroke-width="2"/>' +
+      '<path d="M' + x + ',' + y + ' L' + (x + k) + ',' + (y - k) + ' H' + (x + a + k) + ' L' + (x + a) + ',' + y + ' Z" fill="#cbd5e1" stroke="#334155" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M' + (x + a) + ',' + y + ' L' + (x + a + k) + ',' + (y - k) + ' V' + (y + a - k) + ' L' + (x + a) + ',' + (y + a) + ' Z" fill="#64748b" stroke="#334155" stroke-width="2" stroke-linejoin="round"/></g>';
+  }
+  var small = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return cube(196 + (i % 4) * 48, i < 4 ? 50 : 104, 30, 'cube-small'); }).join('');
+  var picCubes = card(
+    cube(46, 68, 60, 'cube-big') + '<path d="M146,92 H176 m-10,-8 l10,8 l-10,8" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' + small +
+    T(88, 170, '1 khối 2 cm', '1 cube, 2 cm', { size: 23, weight: 700, fill: '#334155' }) + T(288, 170, '8 khối 1 cm', '8 cubes, 1 cm', { size: 23, weight: 700, fill: '#334155' }) +
+    T(88, 228, '24 cm²', '24 cm²', { size: 25, weight: 800, fill: '#b45309' }) + T(288, 228, '48 cm²', '48 cm²', { size: 25, weight: 800, fill: '#15803d' }),
+    246
+  );
+
+  /* 5b. Why chain 6: exhaust pipe with a catalyst box: CO goes in, CO₂ comes out */
+  function cell(x, y) { return '<path d="M' + x + ',' + y + ' h20 v20 h-20 Z"/>'; }
+  var picExhaust = card(
+    '<rect x="10" y="84" width="118" height="28" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><rect x="272" y="84" width="118" height="28" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>' +
+    '<rect x="128" y="48" width="144" height="100" rx="18" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>' +
+    '<g fill="#ffffff" stroke="#b45309" stroke-width="2">' + [150, 170, 190, 210, 230].map(function (x) { return cell(x, 68) + cell(x, 88) + cell(x, 108); }).join('') + '</g>' +
+    '<path d="M36,98 H96 m-10,-8 l10,8 l-10,8" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M300,98 H360 m-10,-8 l10,8 l-10,8" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    T(68, 64, 'CO', 'CO', { size: 25, weight: 800, fill: '#b91c1c' }) + T(332, 64, 'CO₂', 'CO₂', { size: 25, weight: 800, fill: '#15803d' }) +
+    T(200, 182, 'Hộp chất xúc tác', 'Catalyst box', { size: 23, weight: 700, fill: '#92400e' }),
+    222
+  );
+
+  /* 5c. Why chain 6: the same small heap of catalyst serves one tube after another */
+  function mini(cx) { return tube(cx, 20, 120, 76, '#e0f2fe') + '<path data-mno2="1" d="M' + (cx - 15) + ' 134 Q' + cx + ' 122 ' + (cx + 15) + ' 134 Q' + cx + ' 142 ' + (cx - 15) + ' 134 Z" fill="#1f2937"/>' + dots([[cx - 10, 112], [cx + 8, 104], [cx - 6, 90], [cx + 11, 82]], 'bubble-o2'); }
+  function next(x) { return '<path d="M' + x + ',92 h40 m-10,-8 l10,8 l-10,8" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  var picReuse = card(mini(70) + next(114) + mini(200) + next(244) + mini(330) +
+    T(200, 176, 'Vẫn chút bột đen ấy', 'The same black powder', { size: 23, weight: 700, fill: '#334155' }), 218);
+
   /* 6. Summary map */
   var picSummary = card(
     '<rect x="12" y="12" width="376" height="62" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
@@ -98,8 +168,8 @@
     T(103, 230, '↑ Diện tích', '↑ Surface area', { size: 23, weight: 700, fill: '#334155' }) +
     '<rect x="206" y="86" width="182" height="184" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
     '<path data-mno2="1" d="M264 142 Q297 104 330 142 Z" fill="#1f2937"/>' +
-    T(297, 172, 'Chất xúc tác', 'Catalyst', { size: 23, weight: 700, fill: '#92400e' }) +
-    T(297, 230, 'Không hao hụt', 'Not used up', { size: 23, weight: 700, fill: '#334155' }),
+    T(297, 172, 'Chất xúc tác', 'Catalyst', { size: 22, weight: 700, fill: '#92400e' }) +
+    T(297, 230, 'Không hao', 'Not used up', { size: 23, weight: 700, fill: '#334155' }),
     284
   );
 
@@ -117,7 +187,7 @@
 
   root.KL.registerLesson({
     id: 'c8-reaction-rate',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: {
       vi: 'Vì sao viên C sủi tan nhanh hơn trong nước nóng, còn củi chẻ nhỏ lại dễ bén lửa hơn khúc gỗ to?',
@@ -147,41 +217,41 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Trong phòng thí nghiệm nhà trường, thầy cô thả hai đinh sắt giống nhau vào hai ống nghiệm cùng một lúc: ống trái chứa 10 mL HCl 0,2 M, ống phải chứa 10 mL HCl 2 M.',
-          en: 'In the school lab, a teacher drops two identical iron nails into two test tubes at the same moment: the left holds 10 mL of 0.2 M HCl and the right holds 10 mL of 2 M HCl.'
+          vi: 'Hai que phát sáng giống hệt nhau được bẻ cho sáng cùng lúc. Một que thả vào cốc nước ấm, một que thả vào cốc nước đá.',
+          en: 'Two identical glow sticks are snapped at the same moment. One goes into a cup of warm water, the other into a cup of ice water.'
         },
         prompt: {
-          vi: 'Quan sát bọt khí thoát ra ở hai ống nghiệm, ống nào có phản ứng xảy ra nhanh hơn?',
-          en: 'Comparing the gas bubbles rising in both tubes, which tube reacts faster?'
+          vi: 'Que nào hết sáng trước?',
+          en: 'Which stick stops glowing first?'
         },
         figure: {
           svg: picHook,
           alt: {
-            vi: 'Hai ống nghiệm hở miệng, mỗi ống có một đinh sắt như nhau: ống HCl 0,2 M có 3 bọt khí, ống HCl 2 M có 9 bọt khí.',
-            en: 'Two open test tubes, each with the same kind of iron nail: the 0.2 M HCl tube has 3 bubbles, the 2 M HCl tube has 9 bubbles.'
+            vi: 'Hai que phát sáng giống nhau vừa được thả vào hai cốc: một cốc nước ấm, một cốc nước đá.',
+            en: 'Two identical glow sticks just placed in two cups: one of warm water, one of ice water.'
           }
         },
         options: [
-          { text: { vi: 'Ống HCl 2 M (bên phải)', en: 'The 2 M HCl tube (right)' } },
-          { text: { vi: 'Ống HCl 0,2 M (bên trái)', en: 'The 0.2 M HCl tube (left)' } },
-          { text: { vi: 'Cả hai ống nhanh như nhau', en: 'Both tubes react equally' } }
+          { text: { vi: 'Que trong nước ấm', en: 'The one in warm water' } },
+          { text: { vi: 'Que trong nước đá', en: 'The one in ice water' } },
+          { text: { vi: 'Hai que tắt cùng lúc', en: 'Both at the same time' } }
         ],
         answer: 0,
         reveal: {
-          vi: 'Ống chứa HCl 2 M có nồng độ cao hơn nên sủi bọt nhanh và dày hơn. Tăng nồng độ làm tăng tốc độ phản ứng.',
-          en: 'The 2 M HCl tube has a higher concentration, so it fizzes faster. Increasing concentration speeds up a reaction.'
+          vi: 'Que trong nước ấm sáng hơn nhưng tắt trước. Ánh sáng đến từ một phản ứng hoá học trong que. Ở chỗ ấm, phản ứng chạy nhanh hơn nên các chất trong que hết sớm hơn.',
+          en: 'The stick in warm water is brighter but goes out first. The light comes from a chemical reaction inside. In the warm, the reaction runs faster, so the chemicals run out sooner.'
         }
       },
       explore: {
         intro: {
-          vi: 'Hai ống có cùng lượng chất rắn và dung dịch. Con đoán trước, rồi bấm nút đổi nồng độ, nhiệt độ, dạng chất rắn, chất xúc tác ở ống thử và so bọt khí với ống chuẩn.',
-          en: 'Both tubes hold the same amounts of solid and solution. Predict first, then change the concentration, temperature, solid form, or catalyst in the test tube and compare its bubbles with the baseline tube.'
+          vi: 'Mỗi câu có hai cốc A và B, giống nhau mọi thứ trừ điều ghi trong câu. Con đoán cốc nào sủi bọt nhanh hơn, rồi bọt khí mới hiện ra.',
+          en: 'Each case has two cups, A and B, alike in everything except what the case says. Guess which one fizzes faster; only then do the bubbles appear.'
         },
         widget: 'c8-reaction-rate/rate-lab',
         tasks: [
-          { id: 't-conc', text: { vi: 'Bật nồng độ 2 M. Ống nào sủi bọt nhanh hơn?', en: 'Turn on the 2 M concentration. Which tube fizzes faster?' }, auto: true },
-          { id: 't-surface', text: { vi: 'Đổi chất rắn sang dạng bột mịn, cùng khối lượng. Ống nào sủi bọt nhanh hơn?', en: 'Switch the solid to fine powder of the same mass. Which tube fizzes faster?' }, auto: true },
-          { id: 't-cat', text: { vi: 'Thêm chất xúc tác rồi so tốc độ sủi bọt với ống chuẩn.', en: 'Add the catalyst and compare the fizzing with the baseline tube.' }, auto: true }
+          { id: 't-conc', text: { vi: 'Trò Đặc, loãng, nóng, lạnh: con đoán đúng ngay lần đầu 4 câu.', en: 'Strong, weak, hot, cold: get 4 cases right on the first guess.' }, auto: true },
+          { id: 't-surface', text: { vi: 'Trò Chia nhỏ: con đoán đúng ngay lần đầu 4 câu.', en: 'Cut it up: get 4 cases right on the first guess.' }, auto: true },
+          { id: 't-cat', text: { vi: 'Trò Chất xúc tác: con đoán đúng ngay lần đầu 4 câu.', en: 'Catalyst: get 4 cases right on the first guess.' }, auto: true }
         ]
       },
       why: {
@@ -190,23 +260,28 @@
             type: 'chain',
             items: [
               {
-                text: { vi: 'Tốc độ phản ứng cho biết phản ứng nhanh hay chậm, nhận biết qua bọt khí hoặc kết tủa.', en: 'Reaction rate describes how fast or slow a reaction occurs, tracked by bubbles or precipitate.' },
+                text: { vi: 'Tốc độ phản ứng cho biết phản ứng nhanh hay chậm. Con so lượng khí hay kết tủa hiện ra trong cùng một phút.', en: 'Reaction rate tells how fast or slow a reaction is. Compare how much gas or precipitate appears in the same minute.' },
                 alt: { vi: 'Ô trái: đèn cồn đang cháy, ghi nhanh. Ô phải: thanh sắt có vết gỉ, ghi chậm.', en: 'Left panel: a burning alcohol lamp, labelled fast. Right panel: an iron bar with rust spots, labelled slow.' },
                 svg: picFastSlow
               },
               {
-                text: { vi: 'Tăng nồng độ chất phản ứng hoặc tăng nhiệt độ đều làm tăng tốc độ phản ứng hoá học.', en: 'Increasing reactant concentration or temperature both speed up a chemical reaction.' },
-                alt: { vi: 'Ô trái: cốc dung dịch có năm hạt, ghi tăng nồng độ. Ô phải: hai hạt có mũi tên chuyển động, ghi tăng nhiệt độ.', en: 'Left panel: a beaker with five particles, labelled higher concentration. Right panel: two particles with motion arrows, labelled higher temperature.' },
-                svg: picConcTemp
+                text: { vi: 'Acid đặc hơn có nhiều hạt hơn trong cùng thể tích, nên chạm vào đinh sắt nhiều lần hơn và phản ứng nhanh hơn.', en: 'A more concentrated acid has more particles in the same volume, so they hit the iron nail more often and react faster.' },
+                alt: { vi: 'Hai ống nghiệm hở miệng, mỗi ống có một đinh sắt như nhau: ống HCl 0,2 M có 3 bọt khí, ống HCl 2 M có 9 bọt khí.', en: 'Two open test tubes, each with the same kind of iron nail: the 0.2 M HCl tube has 3 bubbles, the 2 M HCl tube has 9 bubbles.' },
+                svg: picNails
               },
               {
-                text: { vi: 'Nghiền nhỏ chất rắn làm tăng diện tích bề mặt tiếp xúc, giúp phản ứng nhanh hơn hẳn dạng viên.', en: 'Crushing a solid increases contact surface area, making the reaction much faster than a lump.' },
-                alt: { vi: '1 g đá vôi dạng viên lớn và 1 g đá vôi nghiền thành 4 mảnh nhỏ.', en: '1 g limestone lump versus 1 g crushed into 4 smaller pieces.' },
-                svg: picSurface
+                text: { vi: 'Nóng lên thì các hạt chuyển động nhanh hơn, nên phản ứng nhanh hơn. Vì thế trời nóng, bê tông mau đông cứng hơn.', en: 'When it is hotter, particles move faster, so reactions run faster. That is why concrete sets sooner on a hot day.' },
+                alt: { vi: 'Bên mát: các hạt có mũi tên ngắn, bê tông lâu cứng. Bên nóng: các hạt có mũi tên dài, bê tông mau cứng.', en: 'Cool side: particles with short arrows, concrete sets slowly. Hot side: particles with long arrows, concrete sets fast.' },
+                svg: picHeat
               },
               {
-                text: { vi: 'Thầy cô thêm 2,0 g MnO₂ vào H₂O₂, bọt khí thoát ra nhanh. Lọc, sấy rồi cân lại vẫn được 2,0 g.', en: 'A teacher adds 2.0 g of MnO₂ to H₂O₂ and it fizzes fast. Filtered, dried and weighed again, it is still 2.0 g.' },
-                alt: { vi: 'Hai cân đều chỉ 2,0 g bột MnO₂ màu đen, trước và sau thí nghiệm với H₂O₂.', en: 'Two scales both show 2.0 g of black MnO₂ powder, before and after the experiment with H₂O₂.' },
+                text: { vi: 'Chia nhỏ chất rắn làm tăng diện tích bề mặt tiếp xúc nên phản ứng nhanh hơn. Sợi thép ướt gỉ nhanh hơn đinh.', en: 'Cutting a solid up increases its contact surface area, so it reacts faster. Wet steel wool rusts faster than a nail.' },
+                alt: { vi: 'Một khối cạnh 2 cm có 24 cm² bề mặt; cắt thành 8 khối cạnh 1 cm thì có 48 cm².', en: 'A 2 cm cube has 24 cm² of surface; cut into 8 cubes of 1 cm it has 48 cm².' },
+                svg: picCubes
+              },
+              {
+                text: { vi: 'Chất xúc tác làm phản ứng nhanh hơn. Thầy cô cho 2,0 g MnO₂ vào H₂O₂, khí thoát nhanh, cân lại vẫn 2,0 g.', en: 'A catalyst makes a reaction faster. A teacher adds 2.0 g of MnO₂ to H₂O₂: gas comes fast, and it still weighs 2.0 g.' },
+                alt: { vi: 'Hai cân đều chỉ 2,0 g bột MnO₂ màu đen, trước và sau thí nghiệm với H₂O₂.', en: 'Two scales both show 2.0 g of black MnO₂ powder, before and after the experiment with H₂O₂.' },
                 svg: picCatalyst
               }
             ]
@@ -215,16 +290,16 @@
             type: 'callout',
             kind: 'myth',
             text: {
-              vi: '**"Chất xúc tác tự tạo ra sản phẩm."** Sai. MnO₂ để một mình không sinh ra khí oxygen. Khí thoát ra từ H₂O₂; MnO₂ chỉ giúp phản ứng vốn có xảy ra nhanh hơn.',
-              en: '**"A catalyst makes the product itself."** Wrong. MnO₂ on its own gives no oxygen. The gas comes from H₂O₂; MnO₂ only makes an existing reaction faster.'
+              vi: '**"Chất xúc tác tự tạo ra sản phẩm."** Sai. MnO₂ để một mình không sinh ra khí oxygen. Nó chỉ giúp H₂O₂ phân huỷ nhanh hơn.',
+              en: '**"A catalyst makes the product itself."** Wrong. MnO₂ on its own gives no oxygen. It only helps H₂O₂ break down faster.'
             }
           },
           {
             type: 'callout',
             kind: 'warning',
             text: {
-              vi: '**An toàn phòng thí nghiệm:** Dùng đèn cồn, đốt than trong khí oxygen, trộn H₂O₂ với MnO₂ hay dùng acid HCl chỉ do thầy cô thực hiện. Con không bao giờ tự đun hay tự trộn hoá chất.',
-              en: '**Lab safety:** Using an alcohol lamp, burning charcoal in oxygen, mixing H₂O₂ with MnO₂, and using HCl are done only by the teacher. Never heat or mix chemicals on your own.'
+              vi: '**An toàn:** Đèn cồn, đốt than trong oxygen, H₂O₂ với MnO₂, acid HCl chỉ thầy cô làm. Con không bao giờ tự đun hay tự trộn hoá chất.',
+              en: '**Safety:** Alcohol lamps, burning charcoal in oxygen, H₂O₂ with MnO₂, and HCl are for the teacher only. Never heat or mix chemicals on your own.'
             }
           },
           {
@@ -244,19 +319,34 @@
               options: [
                 {
                   text: { vi: 'Không biến đổi thành chất khác sau phản ứng', en: 'Does not turn into another substance afterward' },
-                  feedback: { vi: 'Chính xác: chất xúc tác giữ nguyên tính chất hoá học nên vẫn xúc tác tiếp được.', en: 'Exact: a catalyst keeps its chemical properties and can catalyze again.' },
+                  feedback: { vi: 'Chất xúc tác giữ nguyên tính chất hoá học nên vẫn xúc tác tiếp được.', en: 'A catalyst keeps its chemical properties, so it can catalyse again.' },
                   correct: true
                 },
                 {
                   text: { vi: 'Chuyển hoá hết thành khí O₂ và nước', en: 'Turns completely into oxygen gas and water' },
-                  feedback: { vi: 'H₂O₂ mới bị phân huỷ thành H₂O và O₂; còn MnO₂ vẫn còn nguyên.', en: 'H₂O₂ decomposes into H₂O and O₂; MnO₂ itself remains unchanged.' }
+                  feedback: { vi: 'Nếu MnO₂ thành khí và nước hết thì thầy cô còn lọc được bột nào để dùng tiếp?', en: 'If MnO₂ had all become gas and water, what powder could the teacher filter out and use again?' }
                 },
                 {
                   text: { vi: 'Chỉ có tác dụng đúng một lần rồi mất hẳn tính chất', en: 'Works only a single time and loses all activity' },
-                  feedback: { vi: 'Bột MnO₂ sau khi lọc sấy vẫn xúc tác mạnh cho mẻ H₂O₂ mới.', en: 'Recovered dry MnO₂ still catalyzes a fresh batch of H₂O₂ effectively.' }
+                  feedback: { vi: 'Con đọc lại đề: ở lần dùng thứ hai, khí thoát ra nhanh hay chậm?', en: 'Read the question again: the second time it was used, did the gas come fast or slowly?' }
                 }
               ]
             }
+          },
+          {
+            type: 'chain',
+            items: [
+              {
+                text: { vi: 'Vì không bị dùng hết, một ít chất xúc tác có thể dùng đi dùng lại cho rất nhiều chất phản ứng.', en: 'Because it is not used up, a little catalyst can be used again and again for a lot of reactant.' },
+                alt: { vi: 'Ba ống nghiệm nối tiếp nhau, ống nào cũng sủi bọt nhờ cùng một chút bột đen.', en: 'Three test tubes one after another, each fizzing with the same small heap of black powder.' },
+                svg: picReuse
+              },
+              {
+                text: { vi: 'Ống xả ô tô có hộp chứa platinum làm chất xúc tác, giúp khí CO độc biến thành CO₂ nhanh hơn.', en: 'A car exhaust has a box with platinum as a catalyst, which helps poisonous CO turn into CO₂ faster.' },
+                alt: { vi: 'Ống xả có hộp chất xúc tác ở giữa: khí CO đi vào, khí CO₂ đi ra.', en: 'An exhaust pipe with a catalyst box in the middle: CO goes in, CO₂ comes out.' },
+                svg: picExhaust
+              }
+            ]
           }
         ]
       },
@@ -271,15 +361,15 @@
         keyPoints: [
           { text: { vi: 'Tốc độ phản ứng đặc trưng cho sự nhanh hay chậm của phản ứng.', en: 'Reaction rate describes how fast or slow a reaction occurs.' }, svg: picFastSlow, alt: { vi: 'Đốt cồn nhanh và sắt gỉ chậm.', en: 'Fast alcohol burning vs slow iron rusting.' } },
           { text: { vi: 'Tăng nồng độ hoặc tăng nhiệt độ làm phản ứng nhanh hơn.', en: 'Higher concentration or temperature makes reactions faster.' }, svg: picConcTemp, alt: { vi: 'Tăng nồng độ và tăng nhiệt độ.', en: 'Higher concentration and higher temperature.' } },
-          { text: { vi: 'Nghiền nhỏ chất rắn làm tăng diện tích bề mặt tiếp xúc.', en: 'Crushing a solid increases its contact surface area.' }, svg: picSurface, alt: { vi: '1 g viên lớn và 1 g nghiền thành 4 mảnh nhỏ.', en: '1 g lump vs 1 g crushed into 4 pieces.' } },
-          { text: { vi: 'Chất xúc tác tăng tốc độ và giữ nguyên khối lượng, tính chất.', en: 'A catalyst speeds reactions while keeping its mass and properties.' }, svg: picCatalyst, alt: { vi: 'Hai cân đều chỉ 2,0 g bột MnO₂ màu đen, trước và sau thí nghiệm với H₂O₂.', en: 'Two scales both show 2.0 g of black MnO₂ powder, before and after the experiment with H₂O₂.' } }
+          { text: { vi: 'Nghiền nhỏ chất rắn làm tăng diện tích bề mặt tiếp xúc.', en: 'Crushing a solid increases its contact surface area.' }, svg: picSurface, alt: { vi: '1 g viên lớn và 1 g nghiền thành 4 mảnh nhỏ.', en: '1 g lump vs 1 g crushed into 4 pieces.' } },
+          { text: { vi: 'Chất xúc tác tăng tốc độ và giữ nguyên khối lượng, tính chất.', en: 'A catalyst speeds reactions while keeping its mass and properties.' }, svg: picCatalyst, alt: { vi: 'Hai cân đều chỉ 2,0 g bột MnO₂ màu đen, trước và sau thí nghiệm với H₂O₂.', en: 'Two scales both show 2.0 g of black MnO₂ powder, before and after the experiment with H₂O₂.' } }
         ],
         links: [
           {
             lesson: 'c8-reactions',
             note: {
-              vi: 'Bài 2 giúp phân biệt phản ứng hoá học với biến đổi vật lí; Bài 7 đo xem phản ứng hoá học đó xảy ra nhanh hay chậm.',
-              en: 'Lesson 2 identifies chemical reactions; Lesson 7 explores how fast or slow those reactions proceed.'
+              vi: 'Bài Phản ứng hoá học giúp con nhận ra khi nào có chất mới. Bài này xem phản ứng đó xảy ra nhanh hay chậm.',
+              en: 'Chemical Reactions helps you spot when a new substance forms. This lesson looks at how fast that happens.'
             }
           },
           {
@@ -316,7 +406,7 @@
               {
                 text: { vi: 'Các hạt va chạm mạnh và nhiều lần hơn', en: 'Particles collide harder and more often' },
                 correct: true,
-                feedback: { vi: 'Đúng: nước nóng có các hạt chuyển động nhanh hơn, nên chất trong viên gặp nhau phản ứng nhanh hơn.', en: 'Right: particles move faster in hot water, so the substances in the tablet meet and react sooner.' }
+                feedback: { vi: 'Nước nóng có các hạt chuyển động nhanh hơn, nên chất trong viên gặp nhau phản ứng nhanh hơn.', en: 'Particles move faster in hot water, so the substances in the tablet meet and react sooner.' }
               },
               {
                 text: { vi: 'Nước nóng trở thành một chất xúc tác', en: 'Hot water has turned into a catalyst' },
@@ -333,18 +423,18 @@
             type: 'mcq',
             kind: 'find-error',
             prompt: {
-              vi: 'Thầy cô cho 2 g bột và 2 g viên CaCO₃ vào hai cốc HCl dư. Sau 1 phút, cốc bột thu 200 mL khí, cốc viên thu 100 mL. Lan nói bột cho tổng lượng khí gấp đôi. Lan sai ở đâu?',
+              vi: 'Thầy cô cho 2 g bột và 2 g viên CaCO₃ vào hai cốc HCl dư. Sau 1 phút, cốc bột thu 200 mL khí, cốc viên thu 100 mL. Lan nói bột cho tổng lượng khí gấp đôi. Lan sai ở đâu?',
               en: 'A teacher puts 2 g of powdered and 2 g of lump CaCO₃ into excess HCl. After 1 minute the powder has given 200 mL of gas, the lumps 100 mL. Lan says powder makes twice the total gas. What is her mistake?'
             },
             explain: {
-              vi: 'Bột có diện tích tiếp xúc lớn hơn nên lúc 1 phút nhiều khí hơn. Nhưng cả hai đều có 2 g CaCO₃ và HCl dư, nên khi phản ứng xong tổng lượng khí bằng nhau.',
+              vi: 'Bột có diện tích tiếp xúc lớn hơn nên lúc 1 phút nhiều khí hơn. Nhưng cả hai đều có 2 g CaCO₃ và HCl dư, nên khi phản ứng xong tổng lượng khí bằng nhau.',
               en: 'Powder has more contact area, so it is ahead at 1 minute. But both start with 2 g of CaCO₃ and excess HCl, so the total gas is the same in the end.'
             },
             options: [
               {
                 text: { vi: 'Lấy lượng khí lúc 1 phút làm tổng lượng khí', en: 'Taking the gas at 1 minute as the total' },
                 correct: true,
-                feedback: { vi: 'Đúng: lúc 1 phút cốc viên vẫn đang sủi. Khi cả hai phản ứng hết, lượng khí bằng nhau.', en: 'Right: at 1 minute the lumps are still fizzing. Once both have finished, the gas is equal.' }
+                feedback: { vi: 'Lúc 1 phút, cốc viên vẫn đang sủi. Khi cả hai phản ứng hết, lượng khí bằng nhau.', en: 'At 1 minute the lumps are still fizzing. Once both have finished, the gas is equal.' }
               },
               {
                 text: { vi: 'Quên rằng dạng viên mới sủi bọt nhanh hơn', en: 'Forgetting that lumps fizz faster than powder' },
@@ -352,7 +442,7 @@
               },
               {
                 text: { vi: 'Đo sai, vì hai cốc lúc nào cũng nhiều khí như nhau', en: 'Misreading, as both always hold equal gas' },
-                feedback: { vi: 'Hai cốc chỉ bằng nhau khi đã phản ứng hết. Giữa chừng, cốc nhanh hơn có nhiều khí hơn.', en: 'They are equal only once both have finished. Part-way through, the faster one has more gas.' }
+                feedback: { vi: 'Con nhìn lại hai số đo: 200 mL và 100 mL. Lúc đó hai cốc có nhiều khí như nhau không?', en: 'Look at the two readings again: 200 mL and 100 mL. Did both cups hold equal gas then?' }
               }
             ]
           },
@@ -372,7 +462,7 @@
               {
                 text: { vi: 'Nồng độ khí oxygen trong bình cao hơn nhiều', en: 'Oxygen concentration in the jar is much higher' },
                 correct: true,
-                feedback: { vi: 'Chính xác: tăng nồng độ chất phản ứng làm tăng tốc độ phản ứng.', en: 'Exact: higher reactant concentration increases reaction rate.' }
+                feedback: { vi: 'Oxygen là chất phản ứng. Tăng nồng độ chất phản ứng làm tăng tốc độ phản ứng.', en: 'Oxygen is a reactant. A higher reactant concentration increases the reaction rate.' }
               },
               {
                 text: { vi: 'Khí oxygen đóng vai trò là chất xúc tác', en: 'Oxygen gas is acting as a catalyst here' },
@@ -380,7 +470,7 @@
               },
               {
                 text: { vi: 'Nhiệt độ trong bình kín cao sẵn hơn ngoài không khí', en: 'The closed jar starts much warmer than outside air' },
-                feedback: { vi: 'Bình oxygen ban đầu ở cùng nhiệt độ phòng; chính nồng độ oxygen cao làm than cháy bùng.', en: 'The oxygen jar starts at room temperature; higher oxygen concentration speeds burning.' }
+                feedback: { vi: 'Bình để trong phòng nên lúc đầu không nóng hơn không khí xung quanh.', en: 'The jar stands in the room, so at first it is no warmer than the air around it.' }
               }
             ]
           },
@@ -389,14 +479,14 @@
             type: 'numeric',
             kind: 'compute',
             prompt: {
-              vi: 'Hai phần H₂O₂ như nhau. Phần 1 để rất lâu mới phân huỷ hết, sinh 0,5 g oxygen. Thầy cô thêm 0,2 g MnO₂ vào phần 2, vài phút là phân huỷ hết. Phần 2 sinh bao nhiêu gam oxygen?',
+              vi: 'Hai phần H₂O₂ như nhau. Phần 1 để rất lâu mới phân huỷ hết, sinh 0,5 g oxygen. Thầy cô thêm 0,2 g MnO₂ vào phần 2, vài phút là phân huỷ hết. Phần 2 sinh bao nhiêu gam oxygen?',
               en: 'Two portions of H₂O₂ are identical. Portion 1 takes ages to break down fully, giving 0.5 g of oxygen. A teacher adds 0.2 g of MnO₂ to portion 2, which finishes in minutes. How many grams of oxygen does portion 2 give?'
             },
             answer: 0.5,
             unit: { vi: 'g', en: 'g' },
             commonErrors: [
-              { value: 0.7, feedback: { vi: 'Con cộng thêm 0,2 g MnO₂. MnO₂ không biến thành khí oxygen.', en: 'You added the 0.2 g of MnO₂. MnO₂ does not turn into oxygen gas.' } },
-              { value: 0.3, feedback: { vi: 'Con trừ đi 0,2 g MnO₂. MnO₂ không lấy bớt oxygen.', en: 'You took away the 0.2 g of MnO₂. MnO₂ does not use up any oxygen.' } },
+              { value: 0.7, feedback: { vi: 'Con cộng thêm 0,2 g MnO₂. MnO₂ không biến thành khí oxygen.', en: 'You added the 0.2 g of MnO₂. MnO₂ does not turn into oxygen gas.' } },
+              { value: 0.3, feedback: { vi: 'Con trừ đi 0,2 g MnO₂. MnO₂ không lấy bớt oxygen.', en: 'You took away the 0.2 g of MnO₂. MnO₂ does not use up any oxygen.' } },
               { value: 1, feedback: { vi: 'Nhanh hơn không có nghĩa là nhiều hơn. Lượng H₂O₂ ban đầu có thay đổi không?', en: 'Faster does not mean more. Did the starting amount of H₂O₂ change?' } }
             ],
             wrongFeedback: {
@@ -404,7 +494,7 @@
               en: 'Which substance does the oxygen come from? Compare its amount in the two portions.'
             },
             explain: {
-              vi: 'Oxygen sinh ra từ H₂O₂. Hai phần có cùng lượng H₂O₂ và đều phân huỷ hết nên cùng cho 0,5 g. MnO₂ chỉ làm phản ứng xong sớm hơn.',
+              vi: 'Oxygen sinh ra từ H₂O₂. Hai phần có cùng lượng H₂O₂ và đều phân huỷ hết nên cùng cho 0,5 g. MnO₂ chỉ làm phản ứng xong sớm hơn.',
               en: 'The oxygen comes from H₂O₂. Both portions hold the same amount and break down fully, so both give 0.5 g. MnO₂ only makes it finish sooner.'
             }
           }
@@ -431,7 +521,7 @@
             options: [
               {
                 text: { vi: 'Đập nhỏ đá vôi trước khi nung và chẻ nhỏ củi', en: 'Crushing limestone and splitting firewood' },
-                feedback: { vi: 'Chuẩn xác: chia nhỏ chất rắn làm tăng mạnh diện tích bề mặt tiếp xúc.', en: 'Spot on: breaking solids into smaller pieces greatly increases surface area.' },
+                feedback: { vi: 'Đá vôi và củi được chia nhỏ nên có thêm nhiều mặt tiếp xúc.', en: 'Limestone and wood in smaller pieces have more surface in contact.' },
                 correct: true
               },
               {
@@ -459,16 +549,16 @@
             options: [
               {
                 text: { vi: 'Chất xúc tác sinh học đẩy nhanh phản ứng', en: 'Biological catalyst speeding the reaction' },
-                feedback: { vi: 'Chính xác: enzyme là chất xúc tác sinh học quan trọng trong cơ thể.', en: 'Exact: enzymes are vital biological catalysts in living organisms.' },
+                feedback: { vi: 'Enzyme trong cơ thể giúp các phản ứng xảy ra nhanh hơn.', en: 'Enzymes in the body help reactions happen faster.' },
                 correct: true
               },
               {
                 text: { vi: 'Chất tự biến đổi thành đường ngọt', en: 'Reactant turning completely into sugar' },
-                feedback: { vi: 'Tinh bột mới chuyển hoá thành đường; enzyme chỉ xúc tác và không bị tiêu hao.', en: 'Starch turns into sugar; the enzyme catalyzes without being consumed.' }
+                feedback: { vi: 'Chất biến thành đường là tinh bột trong cơm, không phải amylase.', en: 'What turns into sugar is the starch in the rice, not the amylase.' }
               },
               {
                 text: { vi: 'Chất làm tăng nồng độ tinh bột trong khoang miệng', en: 'Agent raising starch concentration in mouth' },
-                feedback: { vi: 'Amylase không tạo thêm tinh bột; nó xúc tác để tinh bột chuyển thành đường nhanh hơn.', en: 'Amylase does not add starch; it catalyzes the breakdown of starch into sugar.' }
+                feedback: { vi: 'Tinh bột đến từ miếng cơm. Nước bọt không cho thêm tinh bột.', en: 'The starch comes from the rice. Saliva adds no more of it.' }
               }
             ]
           },
@@ -509,7 +599,7 @@
           },
           {
             id: 'c8rr-r3',
-            front: { vi: 'Nghiền nhỏ 1 g đá vôi có làm tăng tổng lượng khí CO₂ sinh ra không?', en: 'Does crushing 1 g of limestone increase the total amount of CO₂ gas produced?' },
+            front: { vi: 'Nghiền nhỏ 1 g đá vôi có làm tăng tổng lượng khí CO₂ sinh ra không?', en: 'Does crushing 1 g of limestone increase the total amount of CO₂ gas produced?' },
             back: { vi: 'Không. Chỉ làm tăng diện tích tiếp xúc nên phản ứng nhanh hơn, còn tổng lượng khí vẫn như nhau.', en: 'No. It only increases surface area for a faster rate; total gas produced stays the same.' }
           },
           {
