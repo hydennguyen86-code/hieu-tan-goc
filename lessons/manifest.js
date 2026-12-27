@@ -1734,6 +1734,10 @@ KL.defineManifest({
     { id: 'p11-oscillation', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Dao động điều hoà: nhịp đi rồi về', en: 'Simple harmonic motion: there and back again' },
       ref: { vi: 'Vật lí 11 · Chương I Bài 1–3, 5', en: 'Physics 11 · Chapter I Lessons 1–3, 5' },
-      prerequisites: [], related: ['p10-circular', 'p10-energy', 'p10-free-fall'] }
+      prerequisites: [], related: ['p10-circular', 'p10-energy', 'p10-free-fall'] },
+    { id: 'p11-resonance', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cộng hưởng: đẩy đúng nhịp', en: 'Resonance: pushing in time' },
+      ref: { vi: 'Vật lí 11 · Chương I Bài 6', en: 'Physics 11 · Chapter I Lesson 6' },
+      prerequisites: ['p11-oscillation'], related: ['p10-energy', 'p10-drag'] }
   ]
 });
