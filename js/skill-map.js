@@ -1601,5 +1601,10 @@
     S('p11-ep-why', 'p11-electric-power', 'hiểu dòng điện toả nhiệt ở đâu và vì sao tải điện ở số vôn cao', 'understanding where current makes heat and why power travels at high voltage', 'p11ep-c1 p11ep-p1 p11ep-p2 p11ep-p3 p11ep-a1'),
     S('p11-ep-act', 'p11-electric-power', 'tính công suất, hao phí và hiệu suất của nguồn', 'finding power, losses and the efficiency of a source', 'p11ep-c2 p11ep-p4 p11ep-p5 p11ep-p6 p11ep-a2 p11ep-a3')
   ];
-  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
+  /* ---------- Hoá học 11 ---------- */
+  var hh11 = [
+    S('c11-eq-why', 'c11-equilibrium', 'hiểu cân bằng là hai chiều cùng tốc độ và dịch theo Le Chatelier', 'understanding equilibrium as equal rates that shift by Le Chatelier', 'c11eq-c1 c11eq-p1 c11eq-p2 c11eq-p3 c11eq-a1'),
+    S('c11-eq-act', 'c11-equilibrium', 'tính hằng số cân bằng và lượng chất lúc cân bằng', 'finding equilibrium constants and amounts', 'c11eq-c2 c11eq-p4 c11eq-p5 c11eq-p6 c11eq-a2 c11eq-a3')
+  ];
+  KL.skillMap = { toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

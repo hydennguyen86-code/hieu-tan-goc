@@ -1782,6 +1782,10 @@ KL.defineManifest({
     { id: 'p11-electric-power', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Vì sao đường dây đi xa dùng 500 kV?', en: 'Why do long power lines use 500 kV?' },
       ref: { vi: 'Vật lí 11 · Chương IV Bài 25', en: 'Physics 11 · Chapter IV Lesson 25' },
-      prerequisites: ['p11-emf'], related: ['p9-electric-power', 'p11-resistance'] }
+      prerequisites: ['p11-emf'], related: ['p9-electric-power', 'p11-resistance'] },
+    { id: 'c11-equilibrium', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Phản ứng đi rồi lại về: cân bằng hoá học', en: 'There and back: chemical equilibrium' },
+      ref: { vi: 'Hoá học 11 · Chương 1 Bài 1', en: 'Chemistry 11 · Chapter 1 Lesson 1' },
+      prerequisites: [], related: ['c10-rate', 'c10-enthalpy'] }
   ]
 });
