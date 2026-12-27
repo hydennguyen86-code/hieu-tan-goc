@@ -1505,7 +1505,9 @@
     S('m10-cr-why', 'm10-counting-rules', 'khi nào cộng, khi nào nhân số cách', 'when to add and when to multiply choices', 'm10cr-c1 m10cr-p1 m10cr-p2 m10cr-p3 m10cr-a1'),
     S('m10-cr-act', 'm10-counting-rules', 'đếm bằng quy tắc cộng, quy tắc nhân và sơ đồ cây', 'counting with the sum rule, product rule and tree diagrams', 'm10cr-c2 m10cr-p4 m10cr-p5 m10cr-p6 m10cr-a2 m10cr-a3'),
     S('m10-pm-why', 'm10-permutations', 'vì sao thứ tự có hay không quyết định công thức đếm', 'why order decides which counting formula applies', 'm10pm-c1 m10pm-p1 m10pm-p2 m10pm-p3 m10pm-a1'),
-    S('m10-pm-act', 'm10-permutations', 'tính hoán vị, chỉnh hợp, tổ hợp trong tình huống thật', 'computing permutations, arrangements and combinations in context', 'm10pm-c2 m10pm-p4 m10pm-p5 m10pm-p6 m10pm-a2 m10pm-a3')
+    S('m10-pm-act', 'm10-permutations', 'tính hoán vị, chỉnh hợp, tổ hợp trong tình huống thật', 'computing permutations, arrangements and combinations in context', 'm10pm-c2 m10pm-p4 m10pm-p5 m10pm-p6 m10pm-a2 m10pm-a3'),
+    S('m10-bn-why', 'm10-binomial', 'vì sao hệ số khai triển là số tổ hợp', 'why expansion coefficients are combinations', 'm10bn-c1 m10bn-p1 m10bn-p2 m10bn-p3 m10bn-a1'),
+    S('m10-bn-act', 'm10-binomial', 'khai triển luỹ thừa bậc bốn, bậc năm và tính gần đúng', 'expanding fourth and fifth powers and estimating', 'm10bn-c2 m10bn-p4 m10bn-p5 m10bn-p6 m10bn-a2 m10bn-a3')
   ];
   var ly10 = [
     S('p10-dv-why', 'p10-displacement-velocity', 'phân biệt quãng đường với độ dịch chuyển, tốc độ với vận tốc', 'telling distance from displacement and speed from velocity', 'p10dv-c1 p10dv-p1 p10dv-p2 p10dv-p3 p10dv-a1'),
