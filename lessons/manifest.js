@@ -1706,6 +1706,10 @@ KL.defineManifest({
     { id: 'b10-meiosis', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Giảm phân: xáo bài và chia đôi', en: 'Meiosis: shuffle and halve' },
       ref: { vi: 'Sinh học 10 · Chương 5 Bài 17', en: 'Biology 10 · Chapter 5 Lesson 17' },
-      prerequisites: ['b10-cell-cycle'], related: ['b9-chromosomes-division'] }
+      prerequisites: ['b10-cell-cycle'], related: ['b9-chromosomes-division'] },
+    { id: 'b10-microbes', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vi sinh vật: một con thành triệu con', en: 'Microbes: one becomes a million' },
+      ref: { vi: 'Sinh học 10 · Chương 6 Bài 20–21', en: 'Biology 10 · Chapter 6 Lessons 20–21' },
+      prerequisites: ['b10-respiration', 'b10-enzyme'], related: ['b6-bacteria'] }
   ]
 });
