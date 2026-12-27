@@ -2258,6 +2258,10 @@ KL.defineManifest({
     { id: 'b12-human-ecology', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Nửa đêm phố vẫn hầm hập', en: 'A stuffy town at midnight' },
       ref: { vi: 'Chuyên đề Sinh học 12 · Sinh thái nhân văn', en: 'Biology 12 special topic · Human ecology' },
-      prerequisites: ['b12-ecosystem', 'b12-conservation'], related: ['p10-climate'] }
+      prerequisites: ['b12-ecosystem', 'b12-conservation'], related: ['p10-climate'] },
+    { id: 'b10-enzyme-tech', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Quần jean mới mà như đã cũ', en: 'New jeans that look old' },
+      ref: { vi: 'Chuyên đề Sinh học 10 · Công nghệ enzyme', en: 'Biology 10 special topic · Enzyme technology' },
+      prerequisites: ['b10-enzyme', 'b10-microbes'], related: ['b10-ferment', 'c12-soap'] }
   ]
 });

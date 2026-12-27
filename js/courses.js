@@ -261,6 +261,7 @@
         { title: { vi: 'Chương 5 · Chu kì tế bào và phân bào', en: 'Chapter 5 · The cell cycle and division' }, ids: ['b10-cell-cycle', 'b10-meiosis', 'b10-cell-tech'] },
         { title: { vi: 'Chương 6 · Sinh học vi sinh vật', en: 'Chapter 6 · Microbes' }, ids: ['b10-microbes', 'b10-ferment'] },
         { title: { vi: 'Chương 7 · Virus', en: 'Chapter 7 · Viruses' }, ids: ['b10-virus'] },
+        { title: { vi: 'Chuyên đề · Công nghệ enzyme', en: 'Special topic · Enzyme technology' }, ids: ['b10-enzyme-tech'] },
         { title: { vi: 'Chuyên đề · Vi sinh vật và môi trường', en: 'Special topic · Microbes and the environment' }, ids: ['b10-cleanup'] }
       ] },
     { id: 'vatly11', grade: 11, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
