@@ -75,8 +75,8 @@ test('sinhhoc8 now has 62 lessons and 143 skills; new skills support placement, 
   const T = KL.today;
   const lessons = Object.keys(KL.lessons).filter((id) => id.startsWith('b8-'));
   const skills = T.SKILLS.filter((s) => s.course === 'sinhhoc8');
-  assert.equal(lessons.length, 70, 'expected 70 Grade 8 Biology lessons');
-  assert.equal(skills.length, 159, 'expected 159 sinhhoc8 skills');
+  assert.equal(lessons.length, 72, 'expected 72 Grade 8 Biology lessons');
+  assert.equal(skills.length, 163, 'expected 163 sinhhoc8 skills');
 
   const plan = T.placementPlan('sinhhoc8');
   for (const prefix of ['b8-mv-', 'b8-rp-']) {
