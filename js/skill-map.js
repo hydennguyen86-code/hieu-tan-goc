@@ -1963,7 +1963,11 @@
     S('s1-pa-parts', 's1-plants-animals', 'bộ phận của cây, con vật và cây cần gì', 'parts of plants and animals, and what plants need', 'w-roots w-move p-eat-soil p-animal-legs'),
     S('s1-pa-care', 's1-plants-animals', 'chăm cây, vật nuôi và giữ an toàn', 'caring for plants and pets, and staying safe', 'p-overwater p-stray-dog a-thorns a-wash-hands'),
     S('s1-rs-walk', 's1-road-safety', 'đi bộ đúng chỗ và đội mũ bảo hiểm', 'walking in the right place and wearing a helmet', 'w-sidewalk p-no-pavement p-ball p-helmet'),
-    S('s1-rs-cross', 's1-road-safety', 'qua đường cùng người lớn, nhìn đèn và nhìn xe', 'crossing with a grown-up, watching lights and cars', 'w-ped-light p-empty-road a-crossing-place a-car-stop')
+    S('s1-rs-cross', 's1-road-safety', 'qua đường cùng người lớn, nhìn đèn và nhìn xe', 'crossing with a grown-up, watching lights and cars', 'w-ped-light p-empty-road a-crossing-place a-car-stop'),
+    S('s1-fh-care', 's1-family-home', 'giúp việc nhà vừa sức và giữ nhà gọn', 'helping with small jobs and keeping home tidy', 'w-help p-room p-whatif a-home-size'),
+    S('s1-fh-safety', 's1-family-home', 'an toàn với đồ nóng, đồ sắc và ổ điện', 'staying safe with hot things, sharp things and sockets', 'w-socket p-error p-chore a-glass'),
+    S('s1-sc-places-people', 's1-school', 'các nơi, mọi người và đồ dùng chung ở trường', 'places, people and shared things at school', 'w-places w-people p-cleaner a-desk'),
+    S('s1-sc-safe-play', 's1-school', 'đi lại, chơi an toàn và tìm người giúp ở trường', 'moving and playing safely and asking for help at school', 'p-error p-whatif p-stairs a-lost')
   ];
   var tnxh3 = [
     S('s3-pp-parts', 's3-plant-parts', 'chức năng của rễ, thân, lá, hoa, quả, hạt', 'jobs of roots, stem, leaves, flowers, fruit and seeds', 'c-roots c-minerals p-jobs p-water-path p-roots'),

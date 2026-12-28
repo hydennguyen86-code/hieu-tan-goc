@@ -24,6 +24,7 @@ const L = require('./lib');
 // Grade 2 (Toán 2, đợt 1): m2-more-less, m2-kg-litre, m2-add-sub-100, m2-times-2-5 and m2-numbers-1000 need m2-add-sub-20; m2-lengths and m2-lines-solids need m2-add-sub-100. Each grade runs with its own learner.
 const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-senses', course: 'tnxh1', grade: 1 }, { id: 's1-sky', course: 'tnxh1', grade: 1 },
   { id: 's1-plants-animals', course: 'tnxh1', grade: 1 }, { id: 's1-road-safety', course: 'tnxh1', grade: 1 },
+  { id: 's1-family-home', course: 'tnxh1', grade: 1 }, { id: 's1-school', course: 'tnxh1', grade: 1 },
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
   { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
   { id: 'm1-add-sub-100', course: 'toan1', grade: 1 }, { id: 'm1-clock-week', course: 'toan1', grade: 1 },
@@ -463,6 +464,28 @@ async function explore(page, id) {
     assert.ok(await page.isDisabled('[data-role="check-predict"]'), 'guess before checking');
     await tap(page, '[data-role="guess-pale"]');
     await tap(page, '[data-role="check-predict"]');
+  } else if (id === 's1-family-home') {
+    await listen(page);
+    await tap(page, '[data-item="bowl"]');
+    await tap(page, '[data-place="bedroom"]');   // wrong place: a hint, nothing put away
+    assert.match(await page.textContent('.kl-w-home .msg'), /Chưa hợp chỗ/);
+    await tap(page, '[data-place="kitchen"]');
+    await tap(page, '[data-item="pillow"]');
+    await tap(page, '[data-place="bedroom"]');
+    await tap(page, '[data-item="knife"]');
+    await tap(page, '[data-place="adult"]');
+    await tap(page, '[data-tab="predict"]');
+    await tap(page, '[data-guess="slow"]');
+    await tap(page, '[data-action="show"]');
+  } else if (id === 's1-school') {
+    await listen(page);
+    await tap(page, '[data-place="yard"]');      // borrowing a book: not the playground
+    assert.match(await page.textContent('.kl-w-school .msg'), /Chưa đúng chỗ/);
+    await tap(page, '[data-place="library"]');
+    await tap(page, '[data-place="nurse"]');
+    await tap(page, '[data-tab="predict"]');
+    await tap(page, '[data-guess="stairs"]');
+    await tap(page, '[data-action="show"]');
   } else if (id === 's1-road-safety') {
     await listen(page);
     await tap(page, '[data-role="act-cross"]');   // red light: nobody steps onto the road
