@@ -1547,7 +1547,9 @@
     S('p10-lf-why', 'p10-lift', 'đoán lực nâng tăng hay giảm', 'predicting whether lift grows or shrinks', 'p10lf-c1 p10lf-p1 p10lf-p2 p10lf-p3 p10lf-a1'),
     S('p10-lf-act', 'p10-lift', 'biết không khí đẩy vật theo hướng nào', 'knowing which way air pushes a thing', 'p10lf-c2 p10lf-p4 p10lf-p5 p10lf-p6 p10lf-a2 p10lf-a3'),
     S('p10-cr-why', 'p10-coriolis', 'đoán bão xoáy chiều nào', 'predicting which way a storm spins', 'p10cr-c1 p10cr-p1 p10cr-p2 p10cr-p3 p10cr-a1'),
-    S('p10-cr-act', 'p10-coriolis', 'đoán vật đi xa lệch về đâu', 'predicting which way a far traveller drifts', 'p10cr-c2 p10cr-p4 p10cr-p5 p10cr-p6 p10cr-a2 p10cr-a3')
+    S('p10-cr-act', 'p10-coriolis', 'đoán vật đi xa lệch về đâu', 'predicting which way a far traveller drifts', 'p10cr-c2 p10cr-p4 p10cr-p5 p10cr-p6 p10cr-a2 p10cr-a3'),
+    S('p10-bw-why', 'p10-bow', 'nhận ra năng lượng đang nằm ở dạng nào', 'spotting which form energy is in', 'p10bw-c1 p10bw-p1 p10bw-p2 p10bw-p3 p10bw-a1'),
+    S('p10-bw-act', 'p10-bow', 'đoán đổi một điều thì tên nhanh hay chậm', 'predicting how one change alters an arrow’s speed', 'p10bw-c2 p10bw-p4 p10bw-p5 p10bw-p6 p10bw-a2 p10bw-a3')
   ];
 
   var hh10 = [
@@ -1831,7 +1833,9 @@
     S('b11-ac-why', 'b11-acne', 'biết thói quen nào giúp, thói quen nào hại da mụn', 'knowing which habits help or harm skin with acne', 'b11ac-c1 b11ac-p1 b11ac-p2 b11ac-p3 b11ac-a1'),
     S('b11-ac-act', 'b11-acne', 'nhận ra lỗ chân lông đang nghẽn hay đã viêm', 'telling a blocked pore from an inflamed one', 'b11ac-c2 b11ac-p4 b11ac-p5 b11ac-p6 b11ac-a2 b11ac-a3'),
     S('b11-dc-why', 'b11-migration', 'biết chim nhìn được gì để tìm hướng', 'knowing what a bird can see to steer by', 'b11dc-c1 b11dc-p1 b11dc-p2 b11dc-p3 b11dc-a1'),
-    S('b11-dc-act', 'b11-migration', 'phân biệt đường bay bẩm sinh và học được', 'telling inborn routes from learnt ones', 'b11dc-c2 b11dc-p4 b11dc-p5 b11dc-p6 b11dc-a2 b11dc-a3')
+    S('b11-dc-act', 'b11-migration', 'phân biệt đường bay bẩm sinh và học được', 'telling inborn routes from learnt ones', 'b11dc-c2 b11dc-p4 b11dc-p5 b11dc-p6 b11dc-a2 b11dc-a3'),
+    S('b11-hc-why', 'b11-hiccup', 'phân biệt phản xạ với việc mình ra lệnh', 'telling a reflex from an action you order', 'b11hc-c1 b11hc-p1 b11hc-p2 b11hc-p3 b11hc-a1'),
+    S('b11-hc-act', 'b11-hiccup', 'biết cơn nấc nào chờ được, cơn nào cần khám', 'knowing which hiccups can wait and which need care', 'b11hc-c2 b11hc-p4 b11hc-p5 b11hc-p6 b11hc-a2 b11hc-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1955,7 +1959,9 @@
     S('c12-as-why', 'c12-aspirin', 'biết cất aspirin ở đâu thì lâu hư', 'knowing where aspirin keeps longest', 'c12as-c1 c12as-p1 c12as-p2 c12as-p3 c12as-a1'),
     S('c12-as-act', 'c12-aspirin', 'nhận ra nhóm ester và nhóm OH của phenol', 'recognising an ester group and a phenol OH', 'c12as-c2 c12as-p4 c12as-p5 c12as-p6 c12as-a2 c12as-a3'),
     S('c12-sw-why', 'c12-sweetener', 'nhận ra họ chất ngọt trên nhãn', 'recognising sweetener families on a label', 'c12sw-c1 c12sw-p1 c12sw-p2 c12sw-p3 c12sw-a1'),
-    S('c12-sw-act', 'c12-sweetener', 'ước lượng cần bao nhiêu chất ngọt thay đường', 'judging how much sweetener replaces sugar', 'c12sw-c2 c12sw-p4 c12sw-p5 c12sw-p6 c12sw-a2 c12sw-a3')
+    S('c12-sw-act', 'c12-sweetener', 'ước lượng cần bao nhiêu chất ngọt thay đường', 'judging how much sweetener replaces sugar', 'c12sw-c2 c12sw-p4 c12sw-p5 c12sw-p6 c12sw-a2 c12sw-a3'),
+    S('c12-bt-why', 'c12-boba', 'nhận ra tinh bột đang sống, dẻo hay đã cứng lại', 'telling raw, chewy and hardened starch apart', 'c12bt-c1 c12bt-p1 c12bt-p2 c12bt-p3 c12bt-a1'),
+    S('c12-bt-act', 'c12-boba', 'biết cách nào làm món tinh bột lâu cứng', 'knowing what keeps starchy food soft', 'c12bt-c2 c12bt-p4 c12bt-p5 c12bt-p6 c12bt-a2 c12bt-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
