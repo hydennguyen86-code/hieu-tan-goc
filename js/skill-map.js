@@ -1862,6 +1862,8 @@
     S('m4-fr-def', 'm4-fractions', 'ý nghĩa phân số và phần bằng nhau', 'meaning of fractions and equal parts', 'c-five p-read p-error p-one'),
     S('m4-fr-rel', 'm4-fractions', 'liên hệ phân số với phép chia và một phần mấy', 'fractions as division and unit fractions', 'c-share p-whatif p-order p-divide p-connect m4-fr-whatif-den'),
     S('m4-fr-apply', 'm4-fractions', 'vận dụng phân số vào chia bánh, dây ruy băng', 'applying fractions to sharing food and ribbons', 'a-choco a-bread a-ribbon'),
+    S('m4-af-same', 'm4-add-fractions', 'cộng, trừ phân số cùng mẫu số và so tổng với 1', 'adding and subtracting fractions with the same denominator and comparing a sum with 1', 'c-same-add c-same-sub p-whatif-one'),
+    S('m4-af-diff', 'm4-add-fractions', 'chia lại cho cùng cỡ phần để cộng, trừ phân số khác mẫu số', 'splitting into equal-sized parts to add and subtract fractions with different denominators', 'p-first-step p-diff-sub p-find-error a-book a-ribbon'),
     S('m4-bn-read', 'm4-big-numbers', 'đọc, viết số đến lớp triệu và giá trị chữ số', 'reading, writing numbers to millions and place value', 'c-value c-read p-read p-error p-value m4-bn-whatif-swap'),
     S('m4-bn-build', 'm4-big-numbers', 'phân lớp hàng và tạo số lớn đến lớp triệu', 'grouping periods and building large numbers', 'p-carry p-classify p-order p-build'),
     S('m4-bn-apply', 'm4-big-numbers', 'vận dụng số lớn vào tiền, khoảng cách và giá hàng', 'applying large numbers to money and prices', 'a-money a-sun a-price'),
@@ -1911,7 +1913,9 @@
     S('s4-sn-light', 's4-be-seen', 'phân biệt vật phát sáng với vật được chiếu sáng; phản quang chỉ sáng khi có đèn chiếu tới', 'telling light sources from lit objects; reflectors only shine when a light hits them', 's4sn-c1 s4sn-c2 s4sn-p1 s4sn-p2 s4sn-p5'),
     S('s4-sn-safe', 's4-be-seen', 'chọn cách để tài xế thấy mình khi đi bộ lúc trời tối: chỗ đứng, phản quang hai phía, đèn xe đạp', 'choosing how to be seen when walking after dark: where to stand, reflectors on all sides, bike lights', 's4sn-p3 s4sn-p4 s4sn-a1 s4sn-a2 s4sn-a3'),
     S('s4-hc-heat', 's4-hot-car', 'nhiệt truyền từ vật nóng hơn sang vật lạnh hơn: vì sao ô tô đỗ nắng nóng lên và làm cơ thể nóng theo', 'heat flows from hotter to colder: why a car parked in the sun heats up and heats the body', 's4hc-c1 s4hc-p1 s4hc-p3 s4hc-p5 s4hc-a1'),
-    S('s4-hc-act', 's4-hot-car', 'giữ an toàn quanh ô tô: không ngồi chờ trong xe kín, cách cầu cứu khi bị kẹt, báo người lớn và gọi 112', 'staying safe around cars: not waiting in a closed car, signalling for help if trapped, telling adults and calling 112', 's4hc-p2 s4hc-p4 s4hc-a2 s4hc-a3 s4hc-a4')
+    S('s4-hc-act', 's4-hot-car', 'giữ an toàn quanh ô tô: không ngồi chờ trong xe kín, cách cầu cứu khi bị kẹt, báo người lớn và gọi 112', 'staying safe around cars: not waiting in a closed car, signalling for help if trapped, telling adults and calling 112', 's4hc-p2 s4hc-p4 s4hc-a2 s4hc-a3 s4hc-a4'),
+    S('s4-so-vibrate', 's4-sound', 'nhận ra vật rung tạo ra âm thanh và rung mạnh hơn thì tiếng to hơn', 'knowing that vibrating objects make sound and stronger vibration is louder', 'p-find-error p-whatif-film a-box-guitar'),
+    S('s4-so-travel', 's4-sound', 'giải thích âm thanh truyền qua không khí, nước, vật rắn, nhỏ dần khi ra xa và cách giữ tai', 'explaining how sound travels through air, water and solids, fades with distance, and how to protect ears', 'c-media-solid c-near-far p-media-water p-ear-care a-cup-phone')
   ];
   var toan5 = [
     S('m5-dc-place', 'm5-decimals', 'đọc, viết số thập phân và giá trị từng hàng', 'reading, writing decimals and place value', 'c-hundredth c-read p-error p-place p-read'),

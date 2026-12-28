@@ -185,6 +185,10 @@ KL.defineManifest({
       title: { vi: 'Phân số: tử số và mẫu số', en: 'Fractions: numerator and denominator' },
       ref: { vi: 'Toán 4 · Chủ đề Phân số', en: 'Math 4 · Fractions' },
       prerequisites: [], related: ['m3-fractions', 'm3-mul-div'] },
+    { id: 'm4-add-fractions', grade: 4, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Cộng, trừ phân số', en: 'Adding and subtracting fractions' },
+      ref: { vi: 'Toán 4 · Phân số (chờ đối chiếu SGK)', en: 'Maths 4 · Fractions (textbook check pending)' },
+      prerequisites: ['m4-fractions'], related: [] },
     /* ---------- Grade 4 · đợt 1 (docs/DOT1-LOP4-LOP8.md) ---------- */
     { id: 'm4-big-numbers', grade: 4, subject: 'math', owner: 'Opus',
       title: { vi: 'Số có nhiều chữ số: hàng và lớp', en: 'Large numbers: places and periods' },
@@ -288,6 +292,10 @@ KL.defineManifest({
       title: { vi: 'Vì sao không ngồi chờ trong ô tô đóng kín?', en: 'Why not wait inside a closed, parked car?' },
       ref: { vi: 'Khoa học 4 · CT GDPT 2018 · Năng lượng: Nhiệt', en: 'Science 4 · 2018 curriculum · Energy: Heat' },
       prerequisites: [], related: ['s3-heat', 'b8-skin-temperature'] },
+    { id: 's4-sound', grade: 4, subject: 'natsci', owner: 'Gemini-SGK',
+      title: { vi: 'Âm thanh từ đâu ra và đi xa thế nào?', en: 'Where does sound come from, and how does it travel?' },
+      ref: { vi: 'Khoa học 4 · Năng lượng (chờ đối chiếu SGK)', en: 'Science 4 · Energy (textbook check pending)' },
+      prerequisites: [], related: ['s4-air', 'p7-sound'] },
     /* ---------- Grade 8 · đợt 2 ---------- */
     { id: 'm8-poly-ops', grade: 8, subject: 'math', owner: 'Opus',
       title: { vi: 'Cộng, trừ, nhân, chia đa thức', en: 'Adding, subtracting, multiplying and dividing polynomials' },
