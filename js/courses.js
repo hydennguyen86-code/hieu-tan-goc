@@ -229,7 +229,7 @@
       chapters: [
         { title: { vi: 'Chương I · Mở đầu', en: 'Chapter I · Introduction' }, ids: ['p10-uncertainty', 'p10-lab', 'p10-neptune'] },
         { title: { vi: 'Chương II · Động học', en: 'Chapter II · Kinematics' }, ids: ['p10-displacement-velocity', 'p10-position-graph', 'p10-acceleration', 'p10-free-fall', 'p10-projectile'] },
-        { title: { vi: 'Chương III · Động lực học', en: 'Chapter III · Dynamics' }, ids: ['p10-force-sum', 'p10-newton-laws', 'p10-action-reaction', 'p10-weight-tension', 'p10-friction', 'p10-drag', 'p10-lift', 'p10-dynamics', 'p10-moment', 'p10-stability', 'p10-bridge'] },
+        { title: { vi: 'Chương III · Động lực học', en: 'Chapter III · Dynamics' }, ids: ['p10-force-sum', 'p10-newton-laws', 'p10-action-reaction', 'p10-weight-tension', 'p10-friction', 'p10-skate', 'p10-drag', 'p10-lift', 'p10-dynamics', 'p10-moment', 'p10-stability', 'p10-bridge'] },
         { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-power', 'p10-energy', 'p10-yoyo', 'p10-vault', 'p10-bow'] },
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
         { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular', 'p10-loop', 'p10-coriolis', 'p10-gyro'] },
@@ -282,7 +282,7 @@
         { title: { vi: 'Chương 2 · Nitrogen và sulfur', en: 'Chapter 2 · Nitrogen and sulfur' }, ids: ['c11-nitrogen', 'c11-nox', 'c11-sulfur', 'c11-onion'] },
         { title: { vi: 'Chương 3 · Đại cương về hoá học hữu cơ', en: 'Chapter 3 · Introducing organic chemistry' }, ids: ['c11-functional-groups', 'c11-separation', 'c11-formula', 'c11-isomers', 'c11-mirror'] },
         { title: { vi: 'Chương 4 · Hydrocarbon', en: 'Chapter 4 · Hydrocarbons' }, ids: ['c11-alkane', 'c11-unsaturated', 'c11-arene'] },
-        { title: { vi: 'Chương 5 · Dẫn xuất halogen, alcohol, phenol', en: 'Chapter 5 · Halogen derivatives, alcohols, phenols' }, ids: ['c11-haloalkane', 'c11-alcohol', 'c11-phenol', 'c11-ink'] },
+        { title: { vi: 'Chương 5 · Dẫn xuất halogen, alcohol, phenol', en: 'Chapter 5 · Halogen derivatives, alcohols, phenols' }, ids: ['c11-haloalkane', 'c11-alcohol', 'c11-phenol', 'c11-tea', 'c11-ink'] },
         { title: { vi: 'Chương 6 · Hợp chất carbonyl, carboxylic acid', en: 'Chapter 6 · Carbonyl compounds, carboxylic acids' }, ids: ['c11-carbonyl', 'c11-flush', 'c11-carboxylic', 'c11-preservative'] },
         { title: { vi: 'Chuyên đề · Thực hành hoá học hữu cơ', en: 'Special topic · Practical organic chemistry' }, ids: ['c11-essential-oil'] },
         { title: { vi: 'Chuyên đề · Dầu mỏ và nguồn nhiên liệu', en: 'Special topic · Crude oil and fuel sources' }, ids: ['c11-biofuel'] }
@@ -291,7 +291,7 @@
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 11', en: 'Grade 11 biology' },
       chapters: [
         { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-plant-water', 'b11-minerals', 'b11-photosynthesis', 'b11-pitcher', 'b11-respiration', 'b11-digestion', 'b11-ulcer', 'b11-breathing', 'b11-asthma', 'b11-altitude', 'b11-circulation', 'b11-whale', 'b11-aed', 'b11-clotting', 'b11-blood-pressure', 'b11-immunity', 'b11-blood-match', 'b11-allergy', 'b11-tattoo', 'b11-excretion', 'b11-bone', 'b11-dialysis', 'b11-heatstroke', 'b11-camel'] },
-        { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-wrinkle', 'b11-hiccup', 'b11-synapse', 'b11-eel', 'b11-vision', 'b11-muscle', 'b11-octopus', 'b11-sleep', 'b11-pain', 'b11-taste', 'b11-carsick', 'b11-stress', 'b11-behavior', 'b11-migration'] },
+        { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-wrinkle', 'b11-hiccup', 'b11-synapse', 'b11-eel', 'b11-vision', 'b11-muscle', 'b11-octopus', 'b11-chameleon', 'b11-sleep', 'b11-pain', 'b11-taste', 'b11-carsick', 'b11-stress', 'b11-behavior', 'b11-migration'] },
         { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-animal-growth', 'b11-acne'] },
         { title: { vi: 'Chương 4 · Sinh sản', en: 'Chapter 4 · Reproduction' }, ids: ['b11-plant-repro', 'b11-animal-repro'] },
         { title: { vi: 'Chương 5 · Cơ thể là một thể thống nhất', en: 'Chapter 5 · The body as one whole' }, ids: ['b11-whole-body'] },
