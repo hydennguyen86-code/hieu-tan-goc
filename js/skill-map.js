@@ -1928,7 +1928,11 @@
     S('m2-nk-read', 'm2-numbers-1000', 'đọc, viết số đến 1 000 theo trăm, chục, đơn vị', 'reading and writing numbers to 1,000 by place value', 'w-place-zero p-after-399 p-connect-tens p-read-num a-seats'),
     S('m2-nk-cmp', 'm2-numbers-1000', 'thêm một trăm và so sánh số có ba chữ số', 'adding a hundred and comparing 3-digit numbers', 'w-compare-place p-add-hundred a-pages'),
     S('m2-ck-time', 'm2-clock', 'xem đồng hồ đến 15 phút, 30 phút và đổi giờ chiều', 'reading clocks to 15 and 30 minutes, and afternoon hours', 'w-quarter w-afternoon p-half p-error p-whatif a-football'),
-    S('m2-ck-calendar', 'm2-clock', 'tìm thứ, ngày trên tờ lịch', 'finding days and dates on a calendar', 'p-calendar a-trip')
+    S('m2-ck-calendar', 'm2-clock', 'tìm thứ, ngày trên tờ lịch', 'finding days and dates on a calendar', 'p-calendar a-trip'),
+    S('m2-le-units', 'm2-lengths', 'đổi và chọn đơn vị dm, m, km', 'converting and choosing dm, m and km', 'w-unit-pick w-dm-cm p-compare-err a-desk-unit a-town-km'),
+    S('m2-le-measure', 'm2-lengths', 'đọc số đo trên thước và tính độ dài', 'reading a ruler and working out lengths', 'p-shift-whatif p-rope-add p-road-sub'),
+    S('m2-ls-lines', 'm2-lines-solids', 'đường gấp khúc và hình tứ giác', 'bent lines and quadrilaterals', 'w-quad-pick p-points-err p-add-seg-whatif p-path-sum p-square-quad a-walk-path'),
+    S('m2-ls-solids', 'm2-lines-solids', 'nhận biết khối trụ và khối cầu', 'telling cylinders and spheres', 'w-solid-ball a-can-roll')
   ];
   var tnxh2 = [
     S('s2-hb-home', 's2-habitats', 'con vật, cây hợp với nơi sống', 'how living things fit their homes', 'w-duck-feet p-water-plant p-crab p-both'),

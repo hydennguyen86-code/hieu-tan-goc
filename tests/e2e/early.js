@@ -21,7 +21,7 @@ const path = require('path');
 const L = require('./lib');
 
 // In unlock order: m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole (Toán 1, đợt 2).
-// Grade 2 (Toán 2, đợt 1): m2-more-less, m2-kg-litre, m2-add-sub-100, m2-times-2-5 and m2-numbers-1000 need m2-add-sub-20. Each grade runs with its own learner.
+// Grade 2 (Toán 2, đợt 1): m2-more-less, m2-kg-litre, m2-add-sub-100, m2-times-2-5 and m2-numbers-1000 need m2-add-sub-20; m2-lengths and m2-lines-solids need m2-add-sub-100. Each grade runs with its own learner.
 const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-senses', course: 'tnxh1', grade: 1 }, { id: 's1-sky', course: 'tnxh1', grade: 1 },
   { id: 's1-plants-animals', course: 'tnxh1', grade: 1 }, { id: 's1-road-safety', course: 'tnxh1', grade: 1 },
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
@@ -29,7 +29,7 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 'm2-add-sub-20', course: 'toan2', grade: 2 }, { id: 'm2-more-less', course: 'toan2', grade: 2 },
   { id: 'm2-kg-litre', course: 'toan2', grade: 2 }, { id: 'm2-add-sub-100', course: 'toan2', grade: 2 },
   { id: 'm2-times-2-5', course: 'toan2', grade: 2 }, { id: 'm2-numbers-1000', course: 'toan2', grade: 2 },
-  { id: 'm2-clock', course: 'toan2', grade: 2 },
+  { id: 'm2-clock', course: 'toan2', grade: 2 }, { id: 'm2-lengths', course: 'toan2', grade: 2 }, { id: 'm2-lines-solids', course: 'toan2', grade: 2 },
   { id: 's2-habitats', course: 'tnxh2', grade: 2 }, { id: 's2-seasons', course: 'tnxh2', grade: 2 },
   { id: 's2-floods-landslides', course: 'tnxh2', grade: 2 }];
 const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
@@ -330,6 +330,31 @@ async function explore(page, id) {
     await tap(page, '[data-role="break"]');
     await tap(page, '[data-role="take"]');
     assert.equal(await page.getAttribute(board, 'data-expr'), '52 − 17 = 35');
+  } else if (id === 'm2-lengths') {
+    await listen(page);
+    await tap(page, '[data-role="read-len"]');   // not at 0 yet: no reading
+    assert.match(await page.textContent('[data-role="rl-msg"]'), /chưa chạm vạch 0/);
+    for (let i = 0; i < 3; i++) await tap(page, '[data-role="shift-left"]');
+    await tap(page, '[data-role="read-len"]');
+    assert.match(await page.textContent('[data-role="rl-msg"]'), /7 cm/);
+    await tap(page, '[data-role="tab-meter"]');
+    await tap(page, '[data-role="check-meter"]');   // no guess yet: the strips stay hidden
+    assert.equal(await page.getAttribute('[data-role="rl-board"]', 'data-revealed'), '0');
+    await tap(page, '[data-role="guess-5"]');
+    await tap(page, '[data-role="check-meter"]');
+    assert.equal(await page.getAttribute('[data-role="rl-board"]', 'data-revealed'), '1');
+  } else if (id === 'm2-lines-solids') {
+    await listen(page);
+    for (const p of ['A', 'B', 'C', 'D']) await tap(page, '[data-role="pt-' + p + '"]');
+    await tap(page, '[data-role="pt-B"]');   // finished line: a further tap must not break the game
+    assert.match(await page.textContent('[data-role="ps-msg"]'), /Làm lại/);
+    await tap(page, '[data-role="tab-quad"]');
+    await tap(page, '[data-role="close-quad"]');
+    await tap(page, '[data-role="tab-roll"]');
+    await tap(page, '[data-role="roll-test"]');   // no guess yet
+    assert.equal(await page.getAttribute('[data-role="ps-board"]', 'data-tested'), '0');
+    await tap(page, '[data-role="guess-sphere"]');
+    await tap(page, '[data-role="roll-test"]');
   } else if (id === 'm2-clock') {
     await listen(page);
     const face = '[data-role="ck-svg"]';
