@@ -2766,6 +2766,18 @@ KL.defineManifest({
     { id: 'b11-chameleon', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Khi hai chàng xanh gặp nhau', en: 'When two green rivals meet' },
       ref: { vi: 'Sinh học 11 · Cảm ứng: tắc kè hoa (mở rộng)', en: 'Biology 11 · Responses: chameleons (extension)' },
-      prerequisites: ['b11-octopus', 'b11-behavior'], related: ['p11-interference', 'p11-diffraction'] }
+      prerequisites: ['b11-octopus', 'b11-behavior'], related: ['p11-interference', 'p11-diffraction'] },
+    { id: 'p12-geyser', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cột nước đến hẹn lại lên', en: 'The fountain that keeps its hour' },
+      ref: { vi: 'Vật lí 12 · Vật lí nhiệt: mạch nước phun (mở rộng)', en: 'Physics 12 · Thermal physics: geysers (extension)' },
+      prerequisites: ['p12-states', 'p12-latent'], related: ['p12-heat-capacity', 'p12-popcorn'] },
+    { id: 'c12-amber', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Con kiến trong viên đá vàng', en: 'The ant in the golden stone' },
+      ref: { vi: 'Hoá học 12 · Polymer: hổ phách (mở rộng)', en: 'Chemistry 12 · Polymers: amber (extension)' },
+      prerequisites: ['c12-polymer', 'c12-epoxy'], related: ['c11-unsaturated', 'c11-essential-oil'] },
+    { id: 'b12-greyhair', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Sợi bạc trên tóc mẹ', en: 'A silver thread in Mum’s hair' },
+      ref: { vi: 'Sinh học 12 · Di truyền người: tóc bạc (mở rộng)', en: 'Biology 12 · Human genetics: grey hair (extension)' },
+      prerequisites: ['b12-regulation', 'b12-environment'], related: ['b10-cell-tech', 'c12-hairdye'] }
   ]
 });

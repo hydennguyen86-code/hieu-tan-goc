@@ -300,7 +300,7 @@
     { id: 'vatly12', grade: 12, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 12', en: 'Grade 12 physics' },
       chapters: [
-        { title: { vi: 'Chương I · Vật lí nhiệt', en: 'Chapter I · Thermal physics' }, ids: ['p12-states', 'p12-internal', 'p12-temperature', 'p12-heat-capacity', 'p12-latent', 'p12-leidenfrost', 'p12-freezedry', 'p12-heatpump'] },
+        { title: { vi: 'Chương I · Vật lí nhiệt', en: 'Chapter I · Thermal physics' }, ids: ['p12-states', 'p12-internal', 'p12-temperature', 'p12-heat-capacity', 'p12-latent', 'p12-geyser', 'p12-leidenfrost', 'p12-freezedry', 'p12-heatpump'] },
         { title: { vi: 'Chương II · Khí lí tưởng', en: 'Chapter II · Ideal gases' }, ids: ['p12-boyle', 'p12-charles', 'p12-ideal-gas', 'p12-popcorn'] },
         { title: { vi: 'Chương III · Từ trường', en: 'Chapter III · Magnetic fields' }, ids: ['p12-magnetic-field', 'p12-magnetic-force', 'p12-induction', 'p12-ac', 'p12-transformer', 'p12-wireless', 'p12-metal-detector', 'p12-em-waves'] },
         { title: { vi: 'Chương IV · Vật lí hạt nhân', en: 'Chapter IV · Nuclear physics' }, ids: ['p12-nucleus', 'p12-binding', 'p12-radioactivity', 'p12-nuclear-power'] },
@@ -314,7 +314,7 @@
         { title: { vi: 'Chương 1 · Ester, lipid', en: 'Chapter 1 · Esters and lipids' }, ids: ['c12-ester', 'c12-chocolate', 'c12-soap', 'c12-aspirin'] },
         { title: { vi: 'Chương 2 · Carbohydrate', en: 'Chapter 2 · Carbohydrates' }, ids: ['c12-glucose', 'c12-sucrose', 'c12-sweetener', 'c12-starch', 'c12-boba'] },
         { title: { vi: 'Chương 3 · Hợp chất chứa nitrogen', en: 'Chapter 3 · Nitrogen compounds' }, ids: ['c12-amine', 'c12-hairdye', 'c12-indigo', 'c12-peptide', 'c12-protein', 'c12-silk', 'c12-gluten', 'c12-maillard'] },
-        { title: { vi: 'Chương 4 · Polymer', en: 'Chapter 4 · Polymers' }, ids: ['c12-polymer', 'c12-materials', 'c12-epoxy', 'c12-bioplastic', 'c12-diaper'] },
+        { title: { vi: 'Chương 4 · Polymer', en: 'Chapter 4 · Polymers' }, ids: ['c12-polymer', 'c12-materials', 'c12-epoxy', 'c12-amber', 'c12-bioplastic', 'c12-diaper'] },
         { title: { vi: 'Chương 5 · Pin điện và điện phân', en: 'Chapter 5 · Cells and electrolysis' }, ids: ['c12-battery', 'c12-electrolysis', 'c12-fuelcell'] },
         { title: { vi: 'Chương 6 · Đại cương về kim loại', en: 'Chapter 6 · Metals' }, ids: ['c12-metals', 'c12-nitinol', 'c12-extraction', 'c12-corrosion'] },
         { title: { vi: 'Chương 7 · Nguyên tố nhóm IA và IIA', en: 'Chapter 7 · Groups IA and IIA' }, ids: ['c12-alkali', 'c12-hardwater', 'c12-cement'] },
@@ -327,7 +327,7 @@
       chapters: [
         { title: { vi: 'Chương 1 · Di truyền phân tử', en: 'Chapter 1 · Molecular genetics' }, ids: ['b12-dna', 'b12-gene', 'b12-regulation', 'b12-epigenetics', 'b12-mutation', 'b12-genetech', 'b12-crispr'] },
         { title: { vi: 'Chương 2 · Di truyền nhiễm sắc thể', en: 'Chapter 2 · Chromosomes and inheritance' }, ids: ['b12-chromosome', 'b12-telomere', 'b12-mendel', 'b12-beyond-mendel', 'b12-sex-linked', 'b12-linkage', 'b12-chromosome-mutation', 'b12-cytoplasmic', 'b12-environment'] },
-        { title: { vi: 'Chương 3 · Di truyền người và quần thể', en: 'Chapter 3 · Human and population genetics' }, ids: ['b12-human-genetics', 'b12-fingerprint', 'b12-population'] },
+        { title: { vi: 'Chương 3 · Di truyền người và quần thể', en: 'Chapter 3 · Human and population genetics' }, ids: ['b12-human-genetics', 'b12-greyhair', 'b12-fingerprint', 'b12-population'] },
         { title: { vi: 'Chương 4 · Bằng chứng và cơ chế tiến hoá', en: 'Chapter 4 · Evolution: evidence and mechanisms' }, ids: ['b12-evidence', 'b12-darwin', 'b12-zebra', 'b12-synthesis', 'b12-tree'] },
         { title: { vi: 'Chương 5 · Môi trường và quần thể', en: 'Chapter 5 · Environment and populations' }, ids: ['b12-ecofactors', 'b12-popecology', 'b12-cicada'] },
         { title: { vi: 'Chương 6 · Quần xã', en: 'Chapter 6 · Communities' }, ids: ['b12-community'] },
