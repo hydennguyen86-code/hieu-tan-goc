@@ -634,6 +634,11 @@
     'luyen-sinhhoc6-kh-phan-loai': T({ 'b6-cf-ranks': 'b6-cf-ranks-tt5 b6-cf-ranks-tt6', 'b6-cf-kingdoms': 'b6-cf-kingdoms-tt5 b6-cf-kingdoms-tt6', 'b6-cf-key': 'b6-cf-key-tt5 b6-cf-key-tt6', 'b6-or-cells': 'b6-or-cells-tt5 b6-or-cells-tt6', 'b6-or-levels': 'b6-or-levels-tt5 b6-or-levels-tt6' }),
     'luyen-sinhhoc6-kh-vi-sinh-vat': T({ 'b6-ba-structure': 'b6-ba-structure-tt5 b6-ba-structure-tt6', 'b6-ba-roles': 'b6-ba-roles-tt5 b6-ba-roles-tt6', 'b6-vi-structure': 'b6-vi-structure-tt5 b6-vi-structure-tt6', 'b6-vi-roles': 'b6-vi-roles-tt5 b6-vi-roles-tt6', 'b6-pf-protists': 'b6-pf-protists-tt5 b6-pf-protists-tt6', 'b6-pf-fungi': 'b6-pf-fungi-tt5 b6-pf-fungi-tt6', 'b6-lm-yoghurt': 'b6-lm-yoghurt-tt5 b6-lm-yoghurt-tt6', 'b6-lm-observe': 'b6-lm-observe-tt5 b6-lm-observe-tt6' }),
     'luyen-sinhhoc6-kh-cay-con-vat': T({ 'b6-pl-groups': 'b6-pl-groups-tt5 b6-pl-groups-tt6', 'b6-pl-roles': 'b6-pl-roles-tt5 b6-pl-roles-tt6', 'b6-an-groups': 'b6-an-groups-tt5 b6-an-groups-tt6', 'b6-an-roles': 'b6-an-roles-tt5 b6-an-roles-tt6', 'b6-bd-what': 'b6-bd-what-tt5 b6-bd-what-tt6', 'b6-bd-protect': 'b6-bd-protect-tt5 b6-bd-protect-tt6', 'b6-lf-groups': 'b6-lf-groups-tt5 b6-lf-groups-tt6', 'b6-lf-fieldwork': 'b6-lf-fieldwork-tt5 b6-lf-fieldwork-tt6' }),
+    /* Bộ luyện cho bốn bài lớp 1 mới (toan1-, tnxh1-bai-moi-1.js): mỗi kỹ năng 2 câu. */
+    'luyen-toan1-bm-hinh-phang': T({ 'm1-sh-name': 'm1-sh-name-tt1 m1-sh-name-tt2', 'm1-sh-change': 'm1-sh-change-tt1 m1-sh-change-tt2' }),
+    'luyen-toan1-bm-so-100': T({ 'm1-nh-tens': 'm1-nh-tens-tt1 m1-nh-tens-tt2', 'm1-nh-compare': 'm1-nh-compare-tt1 m1-nh-compare-tt2' }),
+    'luyen-tnxh1-bm-cay-con-vat': T({ 's1-pa-parts': 's1-pa-parts-tt1 s1-pa-parts-tt2', 's1-pa-care': 's1-pa-care-tt1 s1-pa-care-tt2' }),
+    'luyen-tnxh1-bm-di-bo-an-toan': T({ 's1-rs-walk': 's1-rs-walk-tt1 s1-rs-walk-tt2', 's1-rs-cross': 's1-rs-cross-tt1 s1-rs-cross-tt2' }),
     /* Bộ luyện cho bốn bài lớp 2 mới (toan2-, tnxh2-bai-moi-1.js): mỗi kỹ năng 4 câu. */
     'luyen-toan2-bm-nhan-chia': T({ 'm2-tm-mul': 'm2-tm-mul-de1 m2-tm-mul-de2 m2-tm-mul-tt1 m2-tm-mul-tt2', 'm2-tm-div': 'm2-tm-div-de1 m2-tm-div-de2 m2-tm-div-tt1 m2-tm-div-tt2' }),
     'luyen-toan2-bm-so-1000': T({ 'm2-nk-read': 'm2-nk-read-de1 m2-nk-read-de2 m2-nk-read-tt1 m2-nk-read-tt2', 'm2-nk-cmp': 'm2-nk-cmp-de1 m2-nk-cmp-de2 m2-nk-cmp-tt1 m2-nk-cmp-tt2' }),
