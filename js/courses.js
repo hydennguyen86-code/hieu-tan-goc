@@ -233,7 +233,7 @@
         { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-screw', 'p10-power', 'p10-energy', 'p10-yoyo', 'p10-vault', 'p10-bow'] },
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
         { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular', 'p10-loop', 'p10-coriolis', 'p10-tornado', 'p10-gyro', 'p10-boomerang', 'p10-catfall'] },
-        { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure', 'p10-siphon', 'p10-glass', 'p10-surface'] },
+        { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure', 'p10-diving-bell', 'p10-siphon', 'p10-glass', 'p10-surface'] },
         { title: { vi: 'Chuyên đề · Trái Đất và bầu trời', en: 'Special topic · Earth and sky' }, ids: ['p10-tides', 'p10-planets'] },
         { title: { vi: 'Chuyên đề · Vật lí và môi trường', en: 'Special topic · Physics and the environment' }, ids: ['p10-climate'] }
       ] },
@@ -292,7 +292,7 @@
       chapters: [
         { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-plant-water', 'b11-minerals', 'b11-photosynthesis', 'b11-pitcher', 'b11-respiration', 'b11-digestion', 'b11-ulcer', 'b11-breathing', 'b11-asthma', 'b11-altitude', 'b11-circulation', 'b11-whale', 'b11-aed', 'b11-clotting', 'b11-nosebleed', 'b11-blood-pressure', 'b11-immunity', 'b11-earwax', 'b11-blister', 'b11-bruise', 'b11-blood-match', 'b11-allergy', 'b11-tattoo', 'b11-excretion', 'b11-bone', 'b11-dialysis', 'b11-heatstroke', 'b11-camel'] },
         { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-tears', 'b11-wrinkle', 'b11-hiccup', 'b11-synapse', 'b11-numb', 'b11-tickle', 'b11-eel', 'b11-vision', 'b11-cateye', 'b11-muscle', 'b11-goosebumps', 'b11-octopus', 'b11-chameleon', 'b11-sleep', 'b11-sleepwalk', 'b11-yawn', 'b11-pain', 'b11-taste', 'b11-carsick', 'b11-stress', 'b11-behavior', 'b11-migration'] },
-        { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-animal-growth', 'b11-scoliosis', 'b11-acne'] },
+        { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-animal-growth', 'b11-snakeskin', 'b11-scoliosis', 'b11-acne'] },
         { title: { vi: 'Chương 4 · Sinh sản', en: 'Chapter 4 · Reproduction' }, ids: ['b11-plant-repro', 'b11-animal-repro'] },
         { title: { vi: 'Chương 5 · Cơ thể là một thể thống nhất', en: 'Chapter 5 · The body as one whole' }, ids: ['b11-whole-body'] },
         { title: { vi: 'Chuyên đề · Dịch bệnh và an toàn thực phẩm', en: 'Special topic · Epidemics and food safety' }, ids: ['b11-epidemic', 'b11-food-safety'] }
@@ -319,7 +319,7 @@
         { title: { vi: 'Chương 6 · Đại cương về kim loại', en: 'Chapter 6 · Metals' }, ids: ['c12-metals', 'c12-nitinol', 'c12-extraction', 'c12-corrosion', 'c12-patina'] },
         { title: { vi: 'Chương 7 · Nguyên tố nhóm IA và IIA', en: 'Chapter 7 · Groups IA and IIA' }, ids: ['c12-alkali', 'c12-hardwater', 'c12-cement'] },
         { title: { vi: 'Chương 8 · Kim loại chuyển tiếp và phức chất', en: 'Chapter 8 · Transition metals and complexes' }, ids: ['c12-transition', 'c12-complex', 'c12-hydrangea', 'c12-ruby', 'c12-glaze', 'c12-photochromic'] },
-        { title: { vi: 'Chuyên đề · Xử lí nước', en: 'Special topic · Water treatment' }, ids: ['c12-water'] },
+        { title: { vi: 'Chuyên đề · Xử lí nước', en: 'Special topic · Water treatment' }, ids: ['c12-water', 'c12-desalination'] },
         { title: { vi: 'Chuyên đề · Cơ chế phản ứng hữu cơ', en: 'Special topic · Organic mechanisms' }, ids: ['c12-mechanism'] }
       ] },
     { id: 'sinhhoc12', grade: 12, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',

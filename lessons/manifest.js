@@ -2958,6 +2958,18 @@ KL.defineManifest({
     { id: 'b11-cateye', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Hai đốm sáng dưới gầm giường', en: 'Two lights under the bed' },
       ref: { vi: 'Sinh học 11 · Cảm ứng: mắt mèo trong đêm (mở rộng)', en: 'Biology 11 · Response to stimuli: cat eyes at night (extension)' },
-      prerequisites: ['b11-vision'], related: ['b11-octopus', 'b11-chameleon'] }
+      prerequisites: ['b11-vision'], related: ['b11-octopus', 'b11-chameleon'] },
+    { id: 'p10-diving-bell', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Con nhện mang nhà xuống đáy ao', en: 'The spider that takes home to the pond floor' },
+      ref: { vi: 'Vật lí 10 · Áp suất chất lỏng: chuông khí của nhện nước (mở rộng)', en: 'Physics 10 · Liquid pressure: the water spider’s air bell (extension)' },
+      prerequisites: ['p10-pressure'], related: ['p10-surface', 'p10-siphon', 'c12-lotus'] },
+    { id: 'c12-desalination', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Ca nước trong mà vẫn mặn', en: 'Clear water that is still salty' },
+      ref: { vi: 'Hoá học 12 · Xử lí nước: khử mặn (mở rộng)', en: 'Chemistry 12 · Water treatment: desalination (extension)' },
+      prerequisites: ['c12-water'], related: ['c12-hardwater', 'b10-membrane', 'b11-whale'] },
+    { id: 'b11-snakeskin', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con rắn trong veo sau hè', en: 'The see-through snake behind the house' },
+      ref: { vi: 'Sinh học 11 · Sinh trưởng và phát triển: rắn lột da (mở rộng)', en: 'Biology 11 · Growth and development: how snakes shed (extension)' },
+      prerequisites: ['b11-animal-growth'], related: ['b11-wrinkle', 'b11-blister', 'c12-protein'] }
   ]
 });
