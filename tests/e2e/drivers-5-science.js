@@ -99,4 +99,14 @@ D['s5-circuit'] = async function (page) {
   await waitAll(page, 's5-circuit', ['light-bulb', 'sort-items', 'predict-switch']);
 };
 
+// Two hours with warm and fridge boxes, one wrong order, the right order, then a wrong guess in Predict
+D['s5-bacteria'] = async function (page) {
+  for (const r of ['add-hour', 'add-hour']) await tap(page, '[data-role="' + r + '"]');
+  await waitTask(page, 'compare-places');
+  for (const r of ['tab-order', 'order-A', 'order-B', 'order-C', 'check-order', 'clear-order', 'order-C', 'order-A', 'order-B', 'check-order']) await tap(page, '[data-role="' + r + '"]');
+  await waitTask(page, 'order-boxes');
+  for (const r of ['tab-predict', 'pred-stop', 'pred-run']) await tap(page, '[data-role="' + r + '"]');
+  await waitAll(page, 's5-bacteria', ['compare-places', 'order-boxes', 'predict-warmup']);
+};
+
 module.exports = D;

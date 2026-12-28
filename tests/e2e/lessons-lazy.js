@@ -45,7 +45,7 @@ function freePort() {
       meta: Object.keys(KL.lessonMeta).length
     }));
     assert.equal(bootLazy.loaded, 0, '?load=lazy boot must load 0 lessons');
-    assert.equal(bootLazy.meta, 432);
+    assert.equal(bootLazy.meta, 434);
 
     // Home, Subject, Map, Parent must NOT load all 331 lessons
     await L.pickProfile(page, 'p3');
@@ -140,7 +140,7 @@ function freePort() {
     await page.goto('file://' + L.ROOT + '/index.html?load=eager');
     await page.waitForSelector('html[data-ready="1"]');
     const eagerRollback = await page.evaluate(() => Object.keys(KL.lessons).length);
-    assert.equal(eagerRollback, 432, '?load=eager must override kl-load=lazy and preload all 432 lessons');
+    assert.equal(eagerRollback, 434, '?load=eager must override kl-load=lazy and preload all 434 lessons');
     await page.evaluate(() => { localStorage.removeItem('kl-load'); });
 
     assert.deepEqual(errors, []);

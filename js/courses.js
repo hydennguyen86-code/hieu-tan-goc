@@ -129,6 +129,7 @@
         { title: { vi: 'Tỉ số và các bài toán liên quan', en: 'Ratios and related problems' }, ids: ['m5-difference-ratio', 'm5-map-scale'] },
         { title: { vi: 'Sử dụng máy tính cầm tay', en: 'Using a calculator' }, ids: ['m5-calculator'] },
         { title: { vi: 'Số đo thời gian', en: 'Measures of time' }, ids: ['m5-time-calc'] },
+        { title: { vi: 'Biểu đồ hình quạt tròn', en: 'Pie charts' }, ids: ['m5-pie-charts'] },
         { title: { vi: 'Chuyển động đều', en: 'Steady motion' }, ids: ['m5-speed'] }
       ] },
     { id: 'khoahoc5', grade: 5, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
@@ -137,6 +138,7 @@
         { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures'] },
         { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s5-circuit'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers'] },
+        { title: { vi: 'Vi khuẩn', en: 'Bacteria' }, ids: ['s5-bacteria'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] }
       ] },
     { id: 'toan6', grade: 6, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math6',

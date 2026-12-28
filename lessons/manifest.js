@@ -453,6 +453,10 @@ KL.defineManifest({
       title: { vi: 'Phần trăm: mấy phần của 100?', en: 'Per cent: how many parts of 100?' },
       ref: { vi: 'Toán 5 · Số và phép tính (chờ đối chiếu SGK)', en: 'Maths 5 · Numbers and operations (textbook check pending)' },
       prerequisites: [], related: ['m5-decimals', 'm6-percent'] },
+    { id: 'm5-pie-charts', grade: 5, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Biểu đồ hình quạt tròn', en: 'Pie charts' },
+      ref: { vi: 'Toán 5 · Thống kê (chờ đối chiếu SGK)', en: 'Maths 5 · Statistics (textbook check pending)' },
+      prerequisites: ['m5-percent'], related: ['m3-data-tables'] },
     { id: 'm5-triangle-area', grade: 5, subject: 'math', owner: 'Gemini-SGK',
       title: { vi: 'Diện tích hình tam giác và hình thang', en: 'Area of triangles and trapeziums' },
       ref: { vi: 'Toán 5 · Hình học và đo lường (chờ đối chiếu SGK)', en: 'Maths 5 · Geometry and measurement (textbook check pending)' },
@@ -485,6 +489,10 @@ KL.defineManifest({
       title: { vi: 'Vì sao bóng đèn sáng? Mạch điện, vật dẫn điện', en: 'Why does the bulb light up? Circuits and conductors' },
       ref: { vi: 'Khoa học 5 · Năng lượng (chờ đối chiếu SGK)', en: 'Science 5 · Energy (textbook check pending)' },
       prerequisites: [], related: ['p8-circuits'] },
+    { id: 's5-bacteria', grade: 5, subject: 'natsci', owner: 'Gemini-SGK',
+      title: { vi: 'Vi khuẩn quanh ta: có hại và có ích', en: 'Bacteria around us: harmful and helpful' },
+      ref: { vi: 'Khoa học 5 · Vi khuẩn (chờ đối chiếu SGK)', en: 'Science 5 · Bacteria (textbook check pending)' },
+      prerequisites: [], related: ['b6-bacteria', 's3-baby-teeth'] },
 
     /* ---------- Grade 9 (đợt 4) ---------- */
     { id: 'm9-linear-systems', grade: 9, subject: 'math', owner: 'Opus',

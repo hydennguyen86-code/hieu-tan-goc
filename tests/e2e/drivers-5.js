@@ -152,4 +152,16 @@ D['m5-decimal-ops'] = async function (page) {
   await waitAll(page, 'm5-decimal-ops', ['align-one', 'solve-five', 'predict-times']);
 };
 
+// One wrong check, then four surveys split into slices, then a wrong guess in Predict
+D['m5-pie-charts'] = async function (page) {
+  await tap(page, '[data-role="check-btn"]');
+  for (const steps of [['dec-0', 2, 'inc-1', 2], ['inc-0', 3, 'dec-1', 2, 'dec-2', 1], ['inc-0', 3, 'dec-1', 3], ['dec-0', 2, 'inc-1', 2]]) {
+    for (let i = 0; i < steps.length; i += 2) for (let k = 0; k < steps[i + 1]; k++) await tap(page, '[data-role="' + steps[i] + '"]');
+    await tap(page, '[data-role="check-btn"]'); await tap(page, '[data-role="next-puzzle"]');
+  }
+  await waitTask(page, 'build-all');
+  for (const r of ['tab-predict', 'pred-equal', 'pred-run']) await tap(page, '[data-role="' + r + '"]');
+  await waitAll(page, 'm5-pie-charts', ['build-one', 'build-all', 'predict-schools']);
+};
+
 module.exports = D;
