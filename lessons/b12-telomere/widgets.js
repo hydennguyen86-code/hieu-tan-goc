@@ -1,0 +1,168 @@
+/* Widget for b12-telomere: (1) what the ends of a DNA molecule do; (2) whether a cell will divide again.
+ * Every guess comes before its result; only the first guess of a case counts. Answers follow from found().
+ * Frame copied from p10-pressure. Drawing functions are pure. */
+(function (root) {
+  'use strict';
+  var KL = root.KL;
+  if (!KL || !KL.registerWidget) return;
+  function nb(s) { return s.replace(/(\d) (cm|kg\/m³|g\/cm³|kPa|Pa|cm³|cm|g|N\/m|rad\/s|kg·m\/s|N·m|Hz|J|W|m\/s²|m\/s|kN|N|kg|m|s)(?![a-zà-ỹ\/])/g, '$1\u00a0$2'); }
+  function q(vi, en) { return { vi: nb(vi), en: nb(en) }; }
+
+  /** First tries of a group of cases. A miss locks the case until a NEW case is right the first time;
+   *  when every case left is locked, all of them open again. */
+  function marks(ids) {
+    var ok = {}, lock = {};
+    return {
+      ok: ok, lock: lock,
+      count: function () { return Object.keys(ok).length; },
+      guess: function (id, right) {
+        var out = { reopened: false, freed: false };
+        if (ok[id] || lock[id]) return out;
+        if (right) {
+          ok[id] = true; out.freed = Object.keys(lock).length > 0;
+          Object.keys(lock).forEach(function (k) { delete lock[k]; });
+        } else {
+          lock[id] = true;
+          if (ids.every(function (k) { return ok[k] || lock[k]; })) {
+            out.reopened = true;
+            Object.keys(lock).forEach(function (k) { delete lock[k]; });
+          }
+        }
+        return out;
+      }
+    };
+  }
+
+  /* ---------- drawings ---------- */
+  var INK = '#0f172a', BLUE = '#1d4ed8', RED = '#dc2626', ORANGE = '#b45309', GREEN = '#15803d';
+  function r1(n) { return Math.round(n * 10) / 10; }
+  function path(d, stroke, w, more) { return '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + w + '"' + (more || '') + '/>'; }
+  function dot(x, y, r, fill, stroke) { return '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r + '" fill="' + fill + '" stroke="' + (stroke || INK) + '" stroke-width="2"/>'; }
+  function same(x, y, s, fill) { return KL.svg.t(x, y, s, s, { size: 21, weight: 700, fill: fill || INK }); }
+  function minus(n) { return String(n).replace('-', '−'); }
+
+  /* ---------- cases ---------- */
+  function dec(n) { return { vi: String(n).replace('.', ',').replace('-', '−'), en: String(n).replace('-', '−') }; }
+  function num(x, y, n, unit, fill, size) { var d = dec(n); return KL.svg.t(x, y, d.vi + '\u00a0' + unit, d.en + '\u00a0' + unit, { size: size || 22, weight: 800, fill: fill || INK }); }
+  function lab(x, y, vi, en, fill) { return KL.svg.t(x, y, vi, en, { size: 22, weight: 700, fill: fill || INK }); }
+  function opts(keys, unit) { return keys.map(function (n) { if (typeof n !== 'number') return n; var d = dec(n); return q(d.vi + ' ' + unit, d.en + ' ' + unit); }); }
+  /** ends game: e = 0 a ring with no ends, 1 ends are rebuilt, 2 ends keep shrinking. next game: d = 0 divides again, 1 stops for good, 2 had already given up dividing. */
+  function found(c) { return c.game === 'ends' ? c.e : c.d; }
+  var ENDS = [q('Vòng kín, không có đầu', 'A ring with no ends'), q('Có đầu, được nối thêm', 'Ends that are topped up'), q('Có đầu, cứ ngắn dần', 'Ends that keep shrinking')];
+  function g1(id, e1, answer, vi, e, why) { return { id: id, game: 'ends', e: e1, opts: ENDS, answer: answer, ask: q(vi, e), why: why }; }
+  var DNAS = [
+    g1('a1', 0, 0, 'Nhiễm sắc thể của vi khuẩn đường ruột', 'The chromosome of a gut bacterium', q('Đi hết một vòng là gặp lại chỗ xuất phát.', 'Go all the way round and you are back at the start.')),
+    g1('a2', 2, 2, 'Nguyên bào sợi dưới da, loại lành vết đứt tay', 'Fibroblasts under the skin, which mend cuts', q('Chúng chia nhiều lần trong đời.', 'They divide many times in a lifetime.')),
+    g1('a3', 2, 2, 'Tế bào lót trong thành mạch máu', 'Cells lining a blood vessel', q('Người lớn tuổi thường có đầu mút ngắn hơn ở đây.', 'Older people tend to have shorter ends here.')),
+    g1('a4', 1, 1, 'Tế bào mầm sinh ra tinh trùng', 'Germ cells that give rise to sperm', q('Nhờ vậy con không thừa hưởng một sợi cụt.', 'So a child does not inherit a stub.')),
+    g1('a5', 1, 1, 'Trùng lông trong ao, nơi tìm ra telomerase', 'A pond ciliate, where telomerase was found', q('Nó có hàng ngàn đoạn DNA ngắn, tức là rất nhiều đầu.', 'It has thousands of short DNA pieces, so a great many ends.')),
+    g1('a6', 0, 0, 'DNA trong ti thể của người', 'The DNA inside human mitochondria', q('Nó nhỏ, tròn, giống của vi khuẩn.', 'It is small and round, like a bacterium’s.'))
+  ];
+  var NEXT = [q('Chia tiếp được', 'Can divide again'), q('Ngừng chia hẳn', 'Stops for good'), q('Vốn đã thôi chia', 'Had already given up dividing')];
+  function g2(id, d, answer, vi, e, why) { return { id: id, game: 'next', d: d, opts: NEXT, answer: answer, ask: q(vi, e), why: why }; }
+  var CELLS = [
+    g2('b1', 2, 2, 'Tế bào thần kinh trong vỏ não người lớn', 'A nerve cell in an adult’s cortex', q('Phần lớn chúng sống cùng ta cả đời.', 'Most of them stay with us for life.')),
+    g2('b2', 0, 0, 'Nguyên bào sợi mới lấy từ em bé sơ sinh', 'A fibroblast fresh from a newborn', q('Đoạn đệm ở hai đầu còn dài.', 'The buffer at both ends is still long.')),
+    g2('b3', 0, 0, 'Nguyên bào sợi trong đĩa, mới chia 10 lần', 'A fibroblast in a dish after 10 divisions', q('Còn vài chục lần nữa.', 'It has a few dozen to go.')),
+    g2('b4', 1, 1, 'Đầu mút cụt tới mức lớp mũ protein rời ra', 'Ends so short that their protein cap falls off', q('Đầu trần trông y như DNA bị gãy.', 'A bare end looks just like broken DNA.')),
+    g2('b5', 1, 1, 'Nguyên bào sợi trong đĩa, đã chia 55 lần', 'A fibroblast in a dish after 55 divisions', q('Nó vẫn sống, vẫn ăn, nhưng không chia.', 'It lives and feeds, yet will not divide.')),
+    g2('b6', 2, 2, 'Hồng cầu đang trôi trong máu', 'A red cell drifting in the blood', q('Nhân đã bị đẩy ra ngoài từ trong tuỷ xương.', 'Its nucleus was pushed out back in the marrow.'))
+  ];
+  var GAMES = [
+    { id: 'ends', task: 'b12tl-t1', name: q('Hai đầu ra sao', 'What about the ends'), rule: q('DNA ở đây thuộc kiểu nào?', 'Which kind of DNA is this?'), cases: DNAS },
+    { id: 'next', task: 'b12tl-t2', name: q('Chia nữa không', 'Will it divide'), rule: q('Tế bào này sẽ làm gì?', 'What will this cell do?'), cases: CELLS }
+  ];
+  var NEED = 4;
+
+  function big(x, y, s, fill, size) { return KL.svg.t(x, y, s, s, { size: size || 26, weight: 800, fill: fill || INK }); }
+  function draw(c, done) {
+    var s = '<rect width="400" height="274" rx="16" fill="#fefce8"/>', n = found(c);
+    if (!done) return s + big(200, 172, '?', RED, 96);
+    s += '<g class="found" data-n="' + n + '">';
+    if (c.game === 'ends') {
+      if (n === 0) return s + '<circle cx="200" cy="138" r="84" fill="none" stroke="' + BLUE + '" stroke-width="22"/></g>';
+      s += '<rect x="110" y="118" width="180" height="40" fill="' + BLUE + '"/>';
+      if (n === 1) return s + '<rect x="50" y="118" width="60" height="40" fill="' + ORANGE + '"/><rect x="290" y="118" width="60" height="40" fill="' + ORANGE + '"/>' + path('M80,60 V96 M62,78 H98 M320,60 V96 M302,78 H338', GREEN, 11) + '</g>';
+      return s + '<rect x="90" y="118" width="20" height="40" fill="' + ORANGE + '"/><rect x="290" y="118" width="20" height="40" fill="' + ORANGE + '"/>' + path('M62,78 H98 M302,78 H338', RED, 11) + '</g>';
+    }
+    if (n === 0) return s + '<circle cx="136" cy="138" r="62" fill="#bbf7d0" stroke="' + INK + '" stroke-width="8"/><circle cx="272" cy="138" r="62" fill="#bbf7d0" stroke="' + INK + '" stroke-width="8"/><circle cx="136" cy="138" r="20" fill="' + BLUE + '"/><circle cx="272" cy="138" r="20" fill="' + BLUE + '"/></g>';
+    if (n === 1) return s + '<circle cx="200" cy="138" r="92" fill="#fecaca" stroke="' + INK + '" stroke-width="9"/><rect x="156" y="104" width="26" height="68" fill="' + RED + '"/><rect x="218" y="104" width="26" height="68" fill="' + RED + '"/></g>';
+    return s + '<circle cx="200" cy="138" r="92" fill="#e2e8f0" stroke="' + INK + '" stroke-width="9"/>' + path('M158,138 H242', INK, 13) + '</g>';
+  }
+
+  var AGAIN = q(' Con đoán đúng một câu mới rồi hãy quay lại câu này.', ' Get a new one right, then come back to this one.');
+  var REOPEN = q(' Các câu còn lại đã mở lại, con bấm vào một câu để thử tiếp.', ' The remaining ones are open again. Press one to go on.');
+  var FREED = q(' Câu đoán sai lúc trước đã mở lại.', ' The ones you missed are open again.');
+  function join(a, b) { return b ? q(a.vi + b.vi, a.en + b.en) : a; }
+
+  function mount(container, ctx) {
+    var h = KL.ui.h, bi = KL.ui.bi, clear = KL.ui.clear;
+    KL.ui.addStyle('b12-telomere-w', '.b12tl .kl-svg{max-width:460px;display:block;margin:.6rem auto}.b12tl .wk-seg{flex-wrap:wrap}.b12tl .wk-seg button{min-height:46px;min-width:48px}.b12tl .wk-group{margin-top:.6rem}');
+    var st = { game: 0, at: [0, 0], shown: [null, null] };   // shown: { id, pick, right, res } while a result is on screen
+    var book = GAMES.map(function (g) { return marks(g.cases.map(function (c) { return c.id; })); });
+    function now() { return GAMES[st.game].cases[st.at[st.game]]; }
+    var wrap = h('div.b12tl'), redraw = [];
+    container.appendChild(wrap);
+
+    /** A labelled group of buttons, made once; look(value) is read again after each press. */
+    function seg(role, label, values, look, press) {
+      var btns = values.map(function (v) { return { v: v, was: '', el: h('button', { type: 'button', 'data-value': String(v), onclick: function () { press(v); render(); } }) }; });
+      redraw.push(function () {
+        btns.forEach(function (b) {
+          var o = look(b.v), key = o.label.vi + '|' + o.label.en;
+          b.el.setAttribute('aria-pressed', o.pressed ? 'true' : 'false');
+          b.el.setAttribute('data-mark', o.mark || '');
+          if (b.was !== key) { clear(b.el).appendChild(bi(o.label)); b.was = key; }
+        });
+      });
+      return h('div.wk-group', null, [h('span.wk-label', null, [bi(label)]), h('div.wk-seg', { role: 'group', 'data-role': role }, btns.map(function (b) { return b.el; }))]);
+    }
+    var pic = KL.svg.create(400, 274, { alt: q('Hình của câu đang chọn. Kết quả chỉ hiện sau khi con đoán.', 'Picture for the chosen case. The result shows only after the guess.') });
+    pic.setAttribute('data-role', 'picture');
+    var rule = h('div.wk-readout', { 'data-role': 'rule' });
+    var say = h('div.wk-readout', { 'data-role': 'ask' }), msg = h('div.wk-msg', { 'aria-live': 'polite', 'data-role': 'msg' });
+
+    wrap.appendChild(seg('mode', q('Con chọn trò nào?', 'Which game?'), [0, 1], function (i) { return { pressed: st.game === i, label: GAMES[i].name }; }, function (i) { st.game = i; }));
+    wrap.appendChild(seg('case', q('Câu số', 'Case'), [0, 1, 2, 3, 4, 5], function (i) {
+      var b = book[st.game], id = GAMES[st.game].cases[i].id, m = b.ok[id] ? 'ok' : b.lock[id] ? 'lock' : '', t = String(i + 1) + (m === 'ok' ? ' ✓' : m ? ' ✗' : '');
+      return { pressed: st.at[st.game] === i, mark: m, label: q(t, t) };
+    }, function (i) {
+      var g = st.game, id = GAMES[g].cases[i].id;
+      st.at[g] = i;
+      st.shown[g] = book[g].ok[id] || book[g].lock[id] ? { id: id, old: true } : null;
+    }));
+    wrap.appendChild(rule);
+    wrap.appendChild(say);
+    wrap.appendChild(pic);
+    wrap.appendChild(seg('pick', q('Con đoán', 'Your guess'), [0, 1, 2], function (i) {
+      var s = st.shown[st.game];
+      return { pressed: !!s && s.pick === i, label: now().opts[i] };
+    }, function (i) {
+      var g = st.game, c = now();
+      if (st.shown[g]) { st.shown[g].late = true; return; }   // a result is on screen: choose a case first
+      var right = i === c.answer;
+      st.shown[g] = { id: c.id, pick: i, right: right, res: book[g].guess(c.id, right) };
+      if (book[g].count() >= NEED) ctx.done(GAMES[g].task);
+    }));
+    wrap.appendChild(msg);
+
+    function note() {
+      var g = st.game, s = st.shown[g], n = book[g].count(), c = now();
+      if (!s) return q('Đã đúng ' + n + ' trên ' + NEED + ' câu cần có.', 'Right so far: ' + n + ' of the ' + NEED + ' you need.');
+      if (s.late) return q('Câu này đã hiện kết quả. Con chọn một câu khác nhé.', 'This one already shows its result. Pick another one.');
+      if (s.old) return book[g].ok[s.id] ? join(q('Câu này con đã đoán đúng. ', 'You got this one right. '), c.why) : join(c.why, AGAIN);
+      return join(join(s.right ? q('Đúng. ', 'Right. ') : q('Chưa đúng. ', 'Not yet. '), c.why), s.right ? (s.res.freed ? FREED : null) : s.res.reopened ? REOPEN : AGAIN);
+    }
+    function render() {
+      redraw.forEach(function (f) { f(); });
+      clear(rule).appendChild(bi(GAMES[st.game].rule));
+      clear(say).appendChild(bi(now().ask));
+      pic.innerHTML = draw(now(), !!st.shown[st.game]);
+      clear(msg).appendChild(bi(note()));
+    }
+    render();
+  }
+
+  mount.model = { marks: marks, GAMES: GAMES, NEED: NEED, found: found, num: num, DNAS: DNAS, CELLS: CELLS, draw: { path: path, dot: dot, r1: r1 } };
+  KL.registerWidget('b12-telomere/ends-lab', mount);
+})(typeof window !== 'undefined' ? window : globalThis);

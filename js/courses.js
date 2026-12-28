@@ -232,7 +232,7 @@
         { title: { vi: 'Chương III · Động lực học', en: 'Chapter III · Dynamics' }, ids: ['p10-force-sum', 'p10-newton-laws', 'p10-action-reaction', 'p10-weight-tension', 'p10-friction', 'p10-drag', 'p10-lift', 'p10-dynamics', 'p10-moment', 'p10-stability'] },
         { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-power', 'p10-energy', 'p10-vault', 'p10-bow'] },
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
-        { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular', 'p10-loop', 'p10-coriolis'] },
+        { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular', 'p10-loop', 'p10-coriolis', 'p10-gyro'] },
         { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure', 'p10-glass', 'p10-surface'] },
         { title: { vi: 'Chuyên đề · Trái Đất và bầu trời', en: 'Special topic · Earth and sky' }, ids: ['p10-tides', 'p10-planets'] },
         { title: { vi: 'Chuyên đề · Vật lí và môi trường', en: 'Special topic · Physics and the environment' }, ids: ['p10-climate'] }
@@ -246,7 +246,7 @@
         { title: { vi: 'Chương 4 · Phản ứng oxi hoá – khử', en: 'Chapter 4 · Redox reactions' }, ids: ['c10-redox', 'c10-electron-balance'] },
         { title: { vi: 'Chương 5 · Năng lượng hoá học', en: 'Chapter 5 · Chemical energy' }, ids: ['c10-enthalpy', 'c10-hess', 'c10-glow'] },
         { title: { vi: 'Chương 6 · Tốc độ phản ứng', en: 'Chapter 6 · Reaction rate' }, ids: ['c10-rate', 'c10-catalyst'] },
-        { title: { vi: 'Chương 7 · Nhóm halogen', en: 'Chapter 7 · The halogens' }, ids: ['c10-halogens', 'c10-hydrohalic'] },
+        { title: { vi: 'Chương 7 · Nhóm halogen', en: 'Chapter 7 · The halogens' }, ids: ['c10-halogens', 'c10-hydrohalic', 'c10-cloudseed'] },
         { title: { vi: 'Chuyên đề · Cơ sở hoá học', en: 'Special topic · Chemical foundations' }, ids: ['c10-shapes', 'c10-entropy', 'c10-arrhenius'] },
         { title: { vi: 'Chuyên đề · Phòng chống cháy nổ', en: 'Special topic · Fire safety' }, ids: ['c10-fire'] }
       ] },
@@ -326,7 +326,7 @@
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 12', en: 'Grade 12 biology' },
       chapters: [
         { title: { vi: 'Chương 1 · Di truyền phân tử', en: 'Chapter 1 · Molecular genetics' }, ids: ['b12-dna', 'b12-gene', 'b12-regulation', 'b12-epigenetics', 'b12-mutation', 'b12-genetech', 'b12-crispr'] },
-        { title: { vi: 'Chương 2 · Di truyền nhiễm sắc thể', en: 'Chapter 2 · Chromosomes and inheritance' }, ids: ['b12-chromosome', 'b12-mendel', 'b12-beyond-mendel', 'b12-sex-linked', 'b12-linkage', 'b12-chromosome-mutation', 'b12-cytoplasmic', 'b12-environment'] },
+        { title: { vi: 'Chương 2 · Di truyền nhiễm sắc thể', en: 'Chapter 2 · Chromosomes and inheritance' }, ids: ['b12-chromosome', 'b12-telomere', 'b12-mendel', 'b12-beyond-mendel', 'b12-sex-linked', 'b12-linkage', 'b12-chromosome-mutation', 'b12-cytoplasmic', 'b12-environment'] },
         { title: { vi: 'Chương 3 · Di truyền người và quần thể', en: 'Chapter 3 · Human and population genetics' }, ids: ['b12-human-genetics', 'b12-fingerprint', 'b12-population'] },
         { title: { vi: 'Chương 4 · Bằng chứng và cơ chế tiến hoá', en: 'Chapter 4 · Evolution: evidence and mechanisms' }, ids: ['b12-evidence', 'b12-darwin', 'b12-synthesis', 'b12-tree'] },
         { title: { vi: 'Chương 5 · Môi trường và quần thể', en: 'Chapter 5 · Environment and populations' }, ids: ['b12-ecofactors', 'b12-popecology'] },

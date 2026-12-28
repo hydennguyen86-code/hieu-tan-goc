@@ -1551,7 +1551,9 @@
     S('p10-bw-why', 'p10-bow', 'nhận ra năng lượng đang nằm ở dạng nào', 'spotting which form energy is in', 'p10bw-c1 p10bw-p1 p10bw-p2 p10bw-p3 p10bw-a1'),
     S('p10-bw-act', 'p10-bow', 'đoán đổi một điều thì tên nhanh hay chậm', 'predicting how one change alters an arrow’s speed', 'p10bw-c2 p10bw-p4 p10bw-p5 p10bw-p6 p10bw-a2 p10bw-a3'),
     S('p10-tg-why', 'p10-glass', 'nhận ra kính cường lực, kính dán, kính thường', 'telling tempered, laminated and ordinary glass apart', 'p10tg-c1 p10tg-p1 p10tg-p2 p10tg-p3 p10tg-a1'),
-    S('p10-tg-act', 'p10-glass', 'đoán vết xước mở ra hay khép lại', 'predicting whether a scratch opens or closes', 'p10tg-c2 p10tg-p4 p10tg-p5 p10tg-p6 p10tg-a2 p10tg-a3')
+    S('p10-tg-act', 'p10-glass', 'đoán vết xước mở ra hay khép lại', 'predicting whether a scratch opens or closes', 'p10tg-c2 p10tg-p4 p10tg-p5 p10tg-p6 p10tg-a2 p10tg-a3'),
+    S('p10-gy-why', 'p10-gyro', 'biết vật không đổ là nhờ quay, nhờ lái hay nhờ chân đế', 'telling spinning, steering and base support apart', 'p10gy-c1 p10gy-p1 p10gy-p2 p10gy-p3 p10gy-a1'),
+    S('p10-gy-act', 'p10-gyro', 'đoán trục quay giữ nguyên, quét vòng hay đổ', 'predicting whether an axis holds, sweeps or falls', 'p10gy-c2 p10gy-p4 p10gy-p5 p10gy-p6 p10gy-a2 p10gy-a3')
   ];
 
   var hh10 = [
@@ -1596,7 +1598,9 @@
     S('c10-gl-why', 'c10-glow', 'biết ánh sáng do phản ứng, do nóng hay do được rọi', 'telling reaction light, hot light and borrowed light apart', 'c10gl-c1 c10gl-p1 c10gl-p2 c10gl-p3 c10gl-a1'),
     S('c10-gl-act', 'c10-glow', 'đoán hỗn hợp nào phát sáng', 'predicting which mixture glows', 'c10gl-c2 c10gl-p4 c10gl-p5 c10gl-p6 c10gl-a2 c10gl-a3'),
     S('c10-fw-why', 'c10-fireworks', 'phân biệt các nguồn sáng', 'telling light sources apart', 'c10fw-c1 c10fw-p1 c10fw-p2 c10fw-p3 c10fw-a1'),
-    S('c10-fw-act', 'c10-fireworks', 'đoán màu từ khoảng rơi của electron', 'predicting colour from an electron’s fall', 'c10fw-c2 c10fw-p4 c10fw-p5 c10fw-p6 c10fw-a2 c10fw-a3')
+    S('c10-fw-act', 'c10-fireworks', 'đoán màu từ khoảng rơi của electron', 'predicting colour from an electron’s fall', 'c10fw-c2 c10fw-p4 c10fw-p5 c10fw-p6 c10fw-a2 c10fw-a3'),
+    S('c10-cs-why', 'c10-cloudseed', 'biết nước lạnh đông nhờ khuôn hay nhờ quá lạnh', 'telling whether water froze on a pattern or from cold', 'c10cs-c1 c10cs-p1 c10cs-p2 c10cs-p3 c10cs-a1'),
+    S('c10-cs-act', 'c10-cloudseed', 'biết đám mây nào hợp để gieo', 'knowing which cloud is right for seeding', 'c10cs-c2 c10cs-p4 c10cs-p5 c10cs-p6 c10cs-a2 c10cs-a3')
   ];
 
   var sinh10 = [
@@ -2046,7 +2050,9 @@
     S('b12-fp-why', 'b12-fingerprint', 'so số lần lặp để tìm cha', 'comparing repeats to find a father', 'b12fp-c1 b12fp-p1 b12fp-p2 b12fp-p3 b12fp-a1'),
     S('b12-fp-act', 'b12-fingerprint', 'chọn đúng loại DNA cho câu hỏi', 'choosing the right DNA for the question', 'b12fp-c2 b12fp-p4 b12fp-p5 b12fp-p6 b12fp-a2 b12fp-a3'),
     S('b12-cp-why', 'b12-crispr', 'biết Cas9 cắt hay không và cắt ở đâu', 'knowing whether and where Cas9 cuts', 'b12cp-c1 b12cp-p1 b12cp-p2 b12cp-p3 b12cp-a1'),
-    S('b12-cp-act', 'b12-crispr', 'đoán gene ra sao sau khi tế bào vá', 'predicting the gene after the cell mends it', 'b12cp-c2 b12cp-p4 b12cp-p5 b12cp-p6 b12cp-a2 b12cp-a3')
+    S('b12-cp-act', 'b12-crispr', 'đoán gene ra sao sau khi tế bào vá', 'predicting the gene after the cell mends it', 'b12cp-c2 b12cp-p4 b12cp-p5 b12cp-p6 b12cp-a2 b12cp-a3'),
+    S('b12-tl-why', 'b12-telomere', 'biết DNA nào có đầu và đầu có ngắn dần không', 'telling which DNA has ends and whether they shrink', 'b12tl-c1 b12tl-p1 b12tl-p2 b12tl-p3 b12tl-a1'),
+    S('b12-tl-act', 'b12-telomere', 'đoán tế bào còn chia được nữa không', 'predicting whether a cell can still divide', 'b12tl-c2 b12tl-p4 b12tl-p5 b12tl-p6 b12tl-a2 b12tl-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
