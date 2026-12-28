@@ -26,6 +26,7 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 's1-plants-animals', course: 'tnxh1', grade: 1 }, { id: 's1-road-safety', course: 'tnxh1', grade: 1 },
   { id: 's1-family-home', course: 'tnxh1', grade: 1 }, { id: 's1-school', course: 'tnxh1', grade: 1 },
   { id: 's1-healthy-body', course: 'tnxh1', grade: 1 }, { id: 's1-community', course: 'tnxh1', grade: 1 },
+  { id: 's1-weather', course: 'tnxh1', grade: 1 }, { id: 's1-body-parts', course: 'tnxh1', grade: 1 },
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
   { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
   { id: 'm1-add-sub-100', course: 'toan1', grade: 1 }, { id: 'm1-clock-week', course: 'toan1', grade: 1 },
@@ -736,6 +737,24 @@ async function explore(page, id) {
     await tap(page, '[data-role="tab-predict"]');
     await tap(page, '[data-role="guess-messy"]');
     await tap(page, '[data-role="pred-check"]');
+  } else if (id === 's1-weather') {
+    await listen(page);
+    const board = '[data-role="weather-svg"]';
+    await tap(page, '[data-role="card-rainy"]');     // a sunny morning: no match
+    assert.equal(await page.getAttribute(board, 'data-matched'), '0');
+    for (const k of ['card-sunny', 'part-noon', 'card-windy', 'part-afternoon', 'card-rainy']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-matched'), '3');
+    for (const k of ['day-day2', 'card-rainy', 'tab-predict', 'guess-sunny', 'pred-check']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute('[data-role="pred-svg"]', 'data-revealed'), '1');
+  } else if (id === 's1-body-parts') {
+    await listen(page);
+    const board = '[data-role="robot-svg"]';
+    for (const k of ['part-head', 'slot-legL']) await tap(page, '[data-role="' + k + '"]');   // a head does not fit a leg space
+    assert.equal(await page.getAttribute(board, 'data-fitted'), '0');
+    for (const p of ['head', 'trunk', 'armL', 'armR', 'legL', 'legR']) for (const k of ['part-', 'slot-']) await tap(page, '[data-role="' + k + p + '"]');
+    assert.equal(await page.getAttribute(board, 'data-fitted'), '6');
+    for (const k of ['act-hop', 'tab-predict', 'guess-arm', 'pred-check']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute('[data-role="pred-svg"]', 'data-revealed'), '1');
   } else if (id === 's1-school') {
     await listen(page);
     await tap(page, '[data-place="yard"]');      // borrowing a book: not the playground

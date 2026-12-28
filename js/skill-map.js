@@ -2041,7 +2041,11 @@
     S('s1-hb-hygiene', 's1-healthy-body', 'rửa tay bằng xà phòng và đánh răng đúng lúc', 'washing hands with soap and brushing teeth at the right times', 'w-when w-teeth p-error p-brush-time a-eat'),
     S('s1-hb-habits', 's1-healthy-body', 'ăn nhiều loại thức ăn, ngủ đủ, hỏi trước khi ăn món lạ', 'eating varied food, sleeping enough, asking before new food', 'p-food p-whatif a-allergy'),
     S('s1-cm-places-jobs', 's1-community', 'nơi chung quanh nhà và việc của mọi người ở đó', 'shared places near home and the jobs people do there', 'w-place p-jobs p-rural'),
-    S('s1-cm-care-customs', 's1-community', 'giữ sạch nơi chung, đón Tết và cách làm khi bị lạc', 'keeping shared places clean, celebrating Tet and what to do when lost', 'w-clean p-error p-whatif a-lost a-tet')
+    S('s1-cm-care-customs', 's1-community', 'giữ sạch nơi chung, đón Tết và cách làm khi bị lạc', 'keeping shared places clean, celebrating Tet and what to do when lost', 'w-clean p-error p-whatif a-lost a-tet'),
+    S('s1-we-observe', 's1-weather', 'nhận ra thời tiết và lúc thời tiết đổi', 'spotting the weather and when it changes', 'w-wind w-clouds p-change p-forecast'),
+    S('s1-we-prepare', 's1-weather', 'chọn đồ và giữ an toàn theo thời tiết', 'choosing gear and staying safe in the weather', 'p-cloudy-water p-plan a-shade a-thunder'),
+    S('s1-bp-parts', 's1-body-parts', 'gọi đúng tên và việc của từng bộ phận', 'naming body parts and what they do', 'c1 c2 p1 p2'),
+    S('s1-bp-team', 's1-body-parts', 'nhiều bộ phận phối hợp, mỗi người mỗi khác', 'body parts working together, and everyone being different', 'p3 p4 a1 a2')
   ];
   var tnxh3 = [
     S('s3-pp-parts', 's3-plant-parts', 'chức năng của rễ, thân, lá, hoa, quả, hạt', 'jobs of roots, stem, leaves, flowers, fruit and seeds', 'c-roots c-minerals p-jobs p-water-path p-roots'),
