@@ -3102,6 +3102,18 @@ KL.defineManifest({
     { id: 'b11-hibernate', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Sáu tháng không ăn', en: 'Six months without a meal' },
       ref: { vi: 'Sinh học 11 · Trao đổi chất: gấu ngủ đông (mở rộng)', en: 'Biology 11 · Metabolism: the hibernating bear (extension)' },
-      prerequisites: ['b11-exchange'], related: ['b10-lipids', 'b11-excretion', 'b11-sleep', 'b11-penguin'] }
+      prerequisites: ['b11-exchange'], related: ['b10-lipids', 'b11-excretion', 'b11-sleep', 'b11-penguin'] },
+    { id: 'p10-waterwheel', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bánh xe tre cót két suốt đêm', en: 'The bamboo wheel that creaked all night' },
+      ref: { vi: 'Vật lí 10 · Công suất và hiệu suất: cọn nước (mở rộng)', en: 'Physics 10 · Power and efficiency: the noria (extension)' },
+      prerequisites: ['p10-power'], related: ['p10-energy', 'p10-work', 'p10-moment', 'p10-bikegears'] },
+    { id: 'c12-lipstick', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cây son trong veo', en: 'The clear lipstick' },
+      ref: { vi: 'Hoá học 12 · Ester, sáp và thuốc nhuộm: son môi (mở rộng)', en: 'Chemistry 12 · Esters, waxes and dyes: lipstick (extension)' },
+      prerequisites: ['c12-ester'], related: ['c12-lotus', 'c12-hydrangea', 'c12-chocolate', 'c11-ink'] },
+    { id: 'b11-seahorse', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con đó là cha', en: 'That one is the father' },
+      ref: { vi: 'Sinh học 11 · Sinh sản ở động vật: cá ngựa (mở rộng)', en: 'Biology 11 · Animal reproduction: seahorses (extension)' },
+      prerequisites: ['b11-animal-repro'], related: ['b11-penguin', 'b11-exchange', 'b11-milk', 'b12-evidence'] }
   ]
 });
