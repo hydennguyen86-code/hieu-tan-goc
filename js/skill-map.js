@@ -1571,7 +1571,9 @@
     S('p10-tk-why', 'p10-caliper', 'chọn thước hợp với vật cần đo', 'choosing the right tool to measure with', 'p10tk-c1 p10tk-p1 p10tk-p2 p10tk-p3 p10tk-a1'),
     S('p10-tk-act', 'p10-caliper', 'biết từng bước đọc thước kẹp', 'knowing the steps for reading a caliper', 'p10tk-c2 p10tk-p4 p10tk-p5 p10tk-p6 p10tk-a2 p10tk-a3'),
     S('p10-vr-why', 'p10-tornado', 'đoán vật xoay nhanh lên hay chậm lại', 'predicting whether a spin speeds up or slows', 'p10vr-c1 p10vr-p1 p10vr-p2 p10vr-p3 p10vr-a1'),
-    S('p10-vr-act', 'p10-tornado', 'biết trú ở đâu khi có lốc', 'knowing where to shelter from a tornado', 'p10vr-c2 p10vr-p4 p10vr-p5 p10vr-p6 p10vr-a2 p10vr-a3')
+    S('p10-vr-act', 'p10-tornado', 'biết trú ở đâu khi có lốc', 'knowing where to shelter from a tornado', 'p10vr-c2 p10vr-p4 p10vr-p5 p10vr-p6 p10vr-a2 p10vr-a3'),
+    S('p10-sp-why', 'p10-diving-bell', 'biết điều gì làm chuông khí to hay nhỏ', 'knowing what makes an air bell grow or shrink', 'p10sp-c1 p10sp-p1 p10sp-p2 p10sp-p3 p10sp-a1'),
+    S('p10-sp-act', 'p10-diving-bell', 'biết điều gì giúp giữ lớp khí dưới nước', 'knowing what helps hold air under water', 'p10sp-c2 p10sp-p4 p10sp-p5 p10sp-p6 p10sp-a2 p10sp-a3')
   ];
 
   var hh10 = [
@@ -1945,7 +1947,9 @@
     S('b11-bl-why', 'b11-blister', 'đoán điều gì làm chân dễ phồng', 'predicting what makes feet blister', 'b11bl-c1 b11bl-p1 b11bl-p2 b11bl-p3 b11bl-a1'),
     S('b11-bl-act', 'b11-blister', 'biết chăm chỗ phồng cho an toàn', 'knowing how to care for a blister safely', 'b11bl-c2 b11bl-p4 b11bl-p5 b11bl-p6 b11bl-a2 b11bl-a3'),
     S('b11-mm-why', 'b11-cateye', 'biết điều gì giúp mèo nhìn đêm', 'knowing what helps cats see at night', 'b11mm-c1 b11mm-p1 b11mm-p2 b11mm-p3 b11mm-a1'),
-    S('b11-mm-act', 'b11-cateye', 'biết dùng đèn và gần mèo cho an toàn', 'using lights and approaching cats safely', 'b11mm-c2 b11mm-p4 b11mm-p5 b11mm-p6 b11mm-a2 b11mm-a3')
+    S('b11-mm-act', 'b11-cateye', 'biết dùng đèn và gần mèo cho an toàn', 'using lights and approaching cats safely', 'b11mm-c2 b11mm-p4 b11mm-p5 b11mm-p6 b11mm-a2 b11mm-a3'),
+    S('b11-mo-why', 'b11-snakeskin', 'biết điều gì giúp rắn lột da dễ', 'knowing what helps a snake shed', 'b11mo-c1 b11mo-p1 b11mo-p2 b11mo-p3 b11mo-a1'),
+    S('b11-mo-act', 'b11-snakeskin', 'giữ an toàn khi ở gần rắn', 'staying safe near snakes', 'b11mo-c2 b11mo-p4 b11mo-p5 b11mo-p6 b11mo-a2 b11mo-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2127,7 +2131,9 @@
     S('c12-pp-why', 'c12-popcandy', 'phân biệt khí có sẵn và khí mới sinh ra', 'telling stored gas from newly made gas', 'c12pp-c1 c12pp-p1 c12pp-p2 c12pp-p3 c12pp-a1'),
     S('c12-pp-act', 'c12-popcandy', 'đoán kẹo nổ kêu to hay im', 'predicting whether popping candy will crackle', 'c12pp-c2 c12pp-p4 c12pp-p5 c12pp-p6 c12pp-a2 c12pp-a3'),
     S('c12-sn-why', 'c12-lotus', 'đoán giọt nước vo tròn, loang hay thấm', 'predicting whether a drop beads, spreads or soaks in', 'c12sn-c1 c12sn-p1 c12sn-p2 c12sn-p3 c12sn-a1'),
-    S('c12-sn-act', 'c12-lotus', 'biết điều gì làm lá mất tài chống nước', 'knowing what makes a leaf stop shedding water', 'c12sn-c2 c12sn-p4 c12sn-p5 c12sn-p6 c12sn-a2 c12sn-a3')
+    S('c12-sn-act', 'c12-lotus', 'biết điều gì làm lá mất tài chống nước', 'knowing what makes a leaf stop shedding water', 'c12sn-c2 c12sn-p4 c12sn-p5 c12sn-p6 c12sn-a2 c12sn-a3'),
+    S('c12-ds-why', 'c12-desalination', 'biết cách nào làm nước bớt mặn', 'knowing what makes water less salty', 'c12ds-c1 c12ds-p1 c12ds-p2 c12ds-p3 c12ds-a1'),
+    S('c12-ds-act', 'c12-desalination', 'dùng nước an toàn trong mùa hạn mặn', 'using water safely in the salty season', 'c12ds-c2 c12ds-p4 c12ds-p5 c12ds-p6 c12ds-a2 c12ds-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
