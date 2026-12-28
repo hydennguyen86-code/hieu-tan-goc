@@ -121,6 +121,8 @@
       chapters: [
         { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals'] },
         { title: { vi: 'Đơn vị đo diện tích', en: 'Units of area' }, ids: ['m5-area-units'] },
+        { title: { vi: 'Hình tròn', en: 'Circles' }, ids: ['m5-circle'] },
+        { title: { vi: 'Thể tích', en: 'Volume' }, ids: ['m5-volume'] },
         { title: { vi: 'Tỉ số và các bài toán liên quan', en: 'Ratios and related problems' }, ids: ['m5-difference-ratio', 'm5-map-scale'] },
         { title: { vi: 'Sử dụng máy tính cầm tay', en: 'Using a calculator' }, ids: ['m5-calculator'] },
         { title: { vi: 'Số đo thời gian', en: 'Measures of time' }, ids: ['m5-time-calc'] },

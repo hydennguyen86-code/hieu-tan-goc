@@ -87,4 +87,31 @@ D['m5-map-scale'] = async function (page) {
   await waitAll(page, 'm5-map-scale', ['t-fit-stadium', 't-fit-museum', 't-detail-park']);
 };
 
+// Three round objects rolled and measured, then a wrong guess in Predict: the task still ticks after watching both tracks
+D['m5-circle'] = async function (page) {
+  for (const [id, c] of [['lid', '12.56'], ['plate', '15.7'], ['wheel', '25.12']]) {
+    await tap(page, '[data-role="obj-' + id + '"]');
+    await tap(page, '[data-role="roll-btn"]');
+    await tap(page, '[data-role="choice-btn"][data-value="' + c + '"]');
+  }
+  await waitTask(page, 'roll-three');
+  for (const r of ['mode-predict', 'predict-3', 'predict-roll']) await tap(page, '[data-role="' + r + '"]');
+  await waitAll(page, 'm5-circle', ['roll-one', 'roll-three', 'predict-double']);
+};
+
+// Three boxes filled to an exact fit (steppers start at 2 x 1 x 1), then a wrong guess in Predict
+D['m5-volume'] = async function (page) {
+  for (const [id, a, b, c] of [['chalk', 3, 2, 2], ['tea', 4, 2, 3], ['wood', 3, 3, 3]]) {
+    await tap(page, '[data-role="box-' + id + '"]');
+    await taps(page, '[data-role="a-inc"]', a - 2);
+    await taps(page, '[data-role="b-inc"]', b - 1);
+    await taps(page, '[data-role="c-inc"]', c - 1);
+    await tap(page, '[data-role="pack-btn"]');
+    await tap(page, '[data-role="vol-choice"][data-value="' + a * b * c + '"]');
+  }
+  await waitTask(page, 'pack-three');
+  for (const r of ['mode-predict', 'predict-4', 'predict-pack']) await tap(page, '[data-role="' + r + '"]');
+  await waitAll(page, 'm5-volume', ['pack-one', 'pack-three', 'predict-cube']);
+};
+
 module.exports = D;
