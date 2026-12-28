@@ -634,6 +634,11 @@
     'luyen-sinhhoc6-kh-phan-loai': T({ 'b6-cf-ranks': 'b6-cf-ranks-tt5 b6-cf-ranks-tt6', 'b6-cf-kingdoms': 'b6-cf-kingdoms-tt5 b6-cf-kingdoms-tt6', 'b6-cf-key': 'b6-cf-key-tt5 b6-cf-key-tt6', 'b6-or-cells': 'b6-or-cells-tt5 b6-or-cells-tt6', 'b6-or-levels': 'b6-or-levels-tt5 b6-or-levels-tt6' }),
     'luyen-sinhhoc6-kh-vi-sinh-vat': T({ 'b6-ba-structure': 'b6-ba-structure-tt5 b6-ba-structure-tt6', 'b6-ba-roles': 'b6-ba-roles-tt5 b6-ba-roles-tt6', 'b6-vi-structure': 'b6-vi-structure-tt5 b6-vi-structure-tt6', 'b6-vi-roles': 'b6-vi-roles-tt5 b6-vi-roles-tt6', 'b6-pf-protists': 'b6-pf-protists-tt5 b6-pf-protists-tt6', 'b6-pf-fungi': 'b6-pf-fungi-tt5 b6-pf-fungi-tt6', 'b6-lm-yoghurt': 'b6-lm-yoghurt-tt5 b6-lm-yoghurt-tt6', 'b6-lm-observe': 'b6-lm-observe-tt5 b6-lm-observe-tt6' }),
     'luyen-sinhhoc6-kh-cay-con-vat': T({ 'b6-pl-groups': 'b6-pl-groups-tt5 b6-pl-groups-tt6', 'b6-pl-roles': 'b6-pl-roles-tt5 b6-pl-roles-tt6', 'b6-an-groups': 'b6-an-groups-tt5 b6-an-groups-tt6', 'b6-an-roles': 'b6-an-roles-tt5 b6-an-roles-tt6', 'b6-bd-what': 'b6-bd-what-tt5 b6-bd-what-tt6', 'b6-bd-protect': 'b6-bd-protect-tt5 b6-bd-protect-tt6', 'b6-lf-groups': 'b6-lf-groups-tt5 b6-lf-groups-tt6', 'b6-lf-fieldwork': 'b6-lf-fieldwork-tt5 b6-lf-fieldwork-tt6' }),
+    /* Bộ luyện cho bốn bài lớp 1 mới, phần 3 (toan1-, tnxh1-bai-moi-3.js): mỗi kỹ năng 2 câu. */
+    'luyen-toan1-bm-do-dai': T({ 'm1-lc-compare': 'm1-lc-compare-tt1 m1-lc-compare-tt2', 'm1-lc-ruler': 'm1-lc-ruler-tt1 m1-lc-ruler-tt2' }),
+    'luyen-toan1-bm-vi-tri': T({ 'm1-ps-grid': 'm1-ps-grid-tt1 m1-ps-grid-tt2', 'm1-ps-order': 'm1-ps-order-tt1 m1-ps-order-tt2' }),
+    'luyen-tnxh1-bm-co-the': T({ 's1-hb-hygiene': 's1-hb-hygiene-tt1 s1-hb-hygiene-tt2', 's1-hb-habits': 's1-hb-habits-tt1 s1-hb-habits-tt2' }),
+    'luyen-tnxh1-bm-noi-em-song': T({ 's1-cm-places-jobs': 's1-cm-places-jobs-tt1 s1-cm-places-jobs-tt2', 's1-cm-care-customs': 's1-cm-care-customs-tt1 s1-cm-care-customs-tt2' }),
     /* Bộ luyện cho bốn bài lớp 1 mới, phần 2 (toan1-, tnxh1-bai-moi-2.js): mỗi kỹ năng 2 câu. */
     'luyen-toan1-bm-cong-tru-100': T({ 'm1-ah-add': 'm1-ah-add-tt1 m1-ah-add-tt2', 'm1-ah-sub': 'm1-ah-sub-tt1 m1-ah-sub-tt2' }),
     'luyen-toan1-bm-gio-tuan': T({ 'm1-cw-clock': 'm1-cw-clock-tt1 m1-cw-clock-tt2', 'm1-cw-week': 'm1-cw-week-tt1 m1-cw-week-tt2' }),
