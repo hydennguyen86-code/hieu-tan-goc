@@ -3126,6 +3126,18 @@ KL.defineManifest({
     { id: 'b10-nata', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Tấm trắng tự mọc trên nước dừa', en: 'The white sheet that grew by itself' },
       ref: { vi: 'Sinh học 10 · Vi sinh vật: thạch dừa (mở rộng)', en: 'Biology 10 · Microbes: nata de coco (extension)' },
-      prerequisites: ['b10-ferment'], related: ['b10-microbes', 'b10-gut', 'c12-starch', 'c12-jelly'] }
+      prerequisites: ['b10-ferment'], related: ['b10-microbes', 'b10-gut', 'c12-starch', 'c12-jelly'] },
+    { id: 'p12-eddybrake', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cái phanh không chạm vào xe', en: 'The brake that never touches the train' },
+      ref: { vi: 'Vật lí 12 · Cảm ứng điện từ: phanh từ (mở rộng)', en: 'Physics 12 · Induction: eddy current brakes (extension)' },
+      prerequisites: ['p12-induction'], related: ['p12-metal-detector', 'p12-transformer', 'p10-loop', 'p10-vault'] },
+    { id: 'c12-ferrofluid', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Con nhím trong đĩa nước đen', en: 'The hedgehog in the black dish' },
+      ref: { vi: 'Hoá học 12 · Hợp chất của sắt: chất lỏng từ tính (mở rộng)', en: 'Chemistry 12 · Iron compounds: ferrofluid (extension)' },
+      prerequisites: ['c12-soap'], related: ['c12-transition', 'c12-paint', 'c12-lotus', 'p12-metal-detector'] },
+    { id: 'b12-twins', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Sinh đôi mà chẳng giống nhau', en: 'Twins who look nothing alike' },
+      ref: { vi: 'Sinh học 12 · Di truyền người: sinh đôi (mở rộng)', en: 'Biology 12 · Human genetics: twins (extension)' },
+      prerequisites: ['b12-human-genetics'], related: ['b12-fingerprint', 'b12-epigenetics', 'b12-mutation', 'b11-animal-repro'] }
   ]
 });
