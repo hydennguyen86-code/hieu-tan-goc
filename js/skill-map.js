@@ -1555,7 +1555,9 @@
     S('p10-gy-why', 'p10-gyro', 'biết vật không đổ là nhờ quay, nhờ lái hay nhờ chân đế', 'telling spinning, steering and base support apart', 'p10gy-c1 p10gy-p1 p10gy-p2 p10gy-p3 p10gy-a1'),
     S('p10-gy-act', 'p10-gyro', 'đoán trục quay giữ nguyên, quét vòng hay đổ', 'predicting whether an axis holds, sweeps or falls', 'p10gy-c2 p10gy-p4 p10gy-p5 p10gy-p6 p10gy-a2 p10gy-a3'),
     S('p10-yy-why', 'p10-yoyo', 'biết năng lượng đang ở độ cao, ở vòng quay hay đã mất', 'telling height, spin and lost energy apart', 'p10yy-c1 p10yy-p1 p10yy-p2 p10yy-p3 p10yy-a1'),
-    S('p10-yy-act', 'p10-yoyo', 'đoán một thay đổi làm yo-yo ngủ lâu hay ngắn', 'predicting what a change does to a yo-yo’s sleep', 'p10yy-c2 p10yy-p4 p10yy-p5 p10yy-p6 p10yy-a2 p10yy-a3')
+    S('p10-yy-act', 'p10-yoyo', 'đoán một thay đổi làm yo-yo ngủ lâu hay ngắn', 'predicting what a change does to a yo-yo’s sleep', 'p10yy-c2 p10yy-p4 p10yy-p5 p10yy-p6 p10yy-a2 p10yy-a3'),
+    S('p10-cb-why', 'p10-bridge', 'biết bộ phận nào của cầu bị kéo, bộ phận nào bị nén', 'telling pulled parts of a bridge from squeezed ones', 'p10cb-c1 p10cb-p1 p10cb-p2 p10cb-p3 p10cb-a1'),
+    S('p10-cb-act', 'p10-bridge', 'nhận ra cầu dây văng, cầu treo và cầu dầm', 'telling cable-stayed, suspension and beam bridges apart', 'p10cb-c2 p10cb-p4 p10cb-p5 p10cb-p6 p10cb-a2 p10cb-a3')
   ];
 
   var hh10 = [
@@ -1873,7 +1875,9 @@
     S('b11-wh-why', 'b11-whale', 'biết đặc điểm nào giúp thú lặn lâu', 'telling which feature makes a long dive possible', 'b11wh-c1 b11wh-p1 b11wh-p2 b11wh-p3 b11wh-a1'),
     S('b11-wh-act', 'b11-whale', 'biết con vật lấy oxygen dưới nước bằng cách nào', 'knowing how each swimmer gets its oxygen', 'b11wh-c2 b11wh-p4 b11wh-p5 b11wh-p6 b11wh-a2 b11wh-a3'),
     S('b11-oc-why', 'b11-octopus', 'biết da đổi vì túi màu hay vì thứ khác', 'telling colour sacs from other causes of change', 'b11oc-c1 b11oc-p1 b11oc-p2 b11oc-p3 b11oc-a1'),
-    S('b11-oc-act', 'b11-octopus', 'biết con vật mang màu để trốn, báo hay tìm bạn', 'knowing if a colour hides, warns or woos', 'b11oc-c2 b11oc-p4 b11oc-p5 b11oc-p6 b11oc-a2 b11oc-a3')
+    S('b11-oc-act', 'b11-octopus', 'biết con vật mang màu để trốn, báo hay tìm bạn', 'knowing if a colour hides, warns or woos', 'b11oc-c2 b11oc-p4 b11oc-p5 b11oc-p6 b11oc-a2 b11oc-a3'),
+    S('b11-cm-why', 'b11-camel', 'biết điều gì giữ nước và điều gì làm mất nước', 'telling what saves water from what loses it', 'b11cm-c1 b11cm-p1 b11cm-p2 b11cm-p3 b11cm-a1'),
+    S('b11-cm-act', 'b11-camel', 'đoán cách một con vật chịu nóng', 'predicting how an animal copes with heat', 'b11cm-c2 b11cm-p4 b11cm-p5 b11cm-p6 b11cm-a2 b11cm-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2017,7 +2021,9 @@
     S('c12-rb-why', 'c12-ruby', 'biết ion nào tạo ra màu của một chất', 'naming the ion behind a colour', 'c12rb-c1 c12rb-p1 c12rb-p2 c12rb-p3 c12rb-a1'),
     S('c12-rb-act', 'c12-ruby', 'phân biệt đá mỏ, đá lò và đồ nhái', 'telling mined, furnace-made and imitation stones apart', 'c12rb-c2 c12rb-p4 c12rb-p5 c12rb-p6 c12rb-a2 c12rb-a3'),
     S('c12-nt-why', 'c12-nitinol', 'đoán vật bị bẻ có về dáng cũ không', 'predicting whether a bent thing returns', 'c12nt-c1 c12nt-p1 c12nt-p2 c12nt-p3 c12nt-a1'),
-    S('c12-nt-act', 'c12-nitinol', 'biết hàng nguyên tử nghiêng, vuông hay đã trượt', 'telling leaning, square and slipped rows of atoms apart', 'c12nt-c2 c12nt-p4 c12nt-p5 c12nt-p6 c12nt-a2 c12nt-a3')
+    S('c12-nt-act', 'c12-nitinol', 'biết hàng nguyên tử nghiêng, vuông hay đã trượt', 'telling leaning, square and slipped rows of atoms apart', 'c12nt-c2 c12nt-p4 c12nt-p5 c12nt-p6 c12nt-a2 c12nt-a3'),
+    S('c12-ep-why', 'c12-epoxy', 'biết một thứ cứng lại nhờ khô, nhờ nguội hay nhờ phản ứng', 'telling drying, cooling and reacting apart when things harden', 'c12ep-c1 c12ep-p1 c12ep-p2 c12ep-p3 c12ep-a1'),
+    S('c12-ep-act', 'c12-epoxy', 'phân biệt polymer mạch lưới và mạch rời', 'telling networks from loose chains', 'c12ep-c2 c12ep-p4 c12ep-p5 c12ep-p6 c12ep-a2 c12ep-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [

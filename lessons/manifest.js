@@ -2730,6 +2730,18 @@ KL.defineManifest({
     { id: 'b12-zebra', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Bộ áo không giống cỏ', en: 'A coat unlike the grass' },
       ref: { vi: 'Sinh học 12 · Tiến hoá: sọc ngựa vằn (mở rộng)', en: 'Biology 12 · Evolution: zebra stripes (extension)' },
-      prerequisites: ['b12-darwin'], related: ['b10-methods', 'b12-synthesis'] }
+      prerequisites: ['b12-darwin'], related: ['b10-methods', 'b12-synthesis'] },
+    { id: 'p10-bridge', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cây đàn khổng lồ trên sông', en: 'The giant harp over the river' },
+      ref: { vi: 'Vật lí 10 · Động lực học: cầu dây văng (mở rộng)', en: 'Physics 10 · Dynamics: cable-stayed bridges (extension)' },
+      prerequisites: ['p10-force-sum', 'p10-weight-tension'], related: ['p10-stability', 'p10-deform'] },
+    { id: 'b11-camel', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Chuyến đi không có giếng', en: 'A journey with no wells' },
+      ref: { vi: 'Sinh học 11 · Cân bằng nội môi: lạc đà (mở rộng)', en: 'Biology 11 · Homeostasis: camels (extension)' },
+      prerequisites: ['b11-excretion', 'b11-heatstroke'], related: ['b10-lipids', 'b10-membrane'] },
+    { id: 'c12-epoxy', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Hai ống keo đứng riêng', en: 'Two tubes kept apart' },
+      ref: { vi: 'Hoá học 12 · Polymer: keo epoxy (mở rộng)', en: 'Chemistry 12 · Polymers: epoxy glue (extension)' },
+      prerequisites: ['c12-polymer', 'c12-amine'], related: ['c12-materials', 'c12-cement'] }
   ]
 });
