@@ -44,6 +44,7 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 's2-family-work', course: 'tnxh2', grade: 2 }, { id: 's2-traffic-signs', course: 'tnxh2', grade: 2 },
   { id: 's2-urinary', course: 'tnxh2', grade: 2 }, { id: 's2-shopping', course: 'tnxh2', grade: 2 },
   { id: 'm2-points-lines', course: 'toan2', grade: 2 }, { id: 'm2-times-parts', course: 'toan2', grade: 2 },
+  { id: 'm2-estimate-tens', course: 'toan2', grade: 2 }, { id: 'm2-left-to-right', course: 'toan2', grade: 2 },
   { id: 'm2-number-line', course: 'toan2', grade: 2 }, { id: 'm2-sum-parts', course: 'toan2', grade: 2 },
   { id: 's2-home-safety', course: 'tnxh2', grade: 2 }, { id: 's2-school-events', course: 'tnxh2', grade: 2 },
   { id: 's2-habitat-care', course: 'tnxh2', grade: 2 }, { id: 's2-transport', course: 'tnxh2', grade: 2 }];
@@ -515,6 +516,24 @@ async function explore(page, id) {
     await tap(page, '[data-role="check-predict"]');   // no guess yet
     await tap(page, '[data-role="guess-more"]');
     await tap(page, '[data-role="check-predict"]');
+  } else if (id === 'm2-estimate-tens') {
+    await listen(page);
+    const board = '[data-role="jar-board"]';
+    await tap(page, '[data-role="guess-20"]');          // no guide group yet
+    assert.equal(await page.getAttribute(board, 'data-guess'), '');
+    for (const k of ['btn-circle', 'guess-20', 'btn-count', 'basket-1', 'btn-circle', 'guess-40', 'btn-count']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-counted'), '1');
+    for (const k of ['tab-predict', 'pred-left', 'pred-count']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-pred-revealed'), '1');
+  } else if (id === 'm2-left-to-right') {
+    await listen(page);
+    const board = '[data-role="bus-board"]';
+    await tap(page, '[data-role="expr-1"]');          // signs the wrong way round
+    assert.equal(await page.getAttribute(board, 'data-expr-ok'), '0');
+    for (const k of ['expr-0', 'btn-stop1', 'btn-stop2', 'ans-0']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-ans'), '17');
+    for (const k of ['tab-predict', 'pred-lan', 'pred-run']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-pred-revealed'), '1');
   } else if (id === 'm2-points-lines') {
     await listen(page);
     const board = '[data-role="pl-board"]';

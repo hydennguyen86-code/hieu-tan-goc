@@ -2000,7 +2000,11 @@
     S('m2-pt-identify', 'm2-points-lines', 'phân biệt đoạn thẳng, đường thẳng, đường cong', 'telling segments, straight lines and curves apart', 'w-seg p1 p3 a2'),
     S('m2-pt-collinear', 'm2-points-lines', 'nhận ra ba điểm thẳng hàng', 'spotting three points in one line', 'w-col p2 p4 a1'),
     S('m2-tp-mul', 'm2-times-parts', 'dùng đúng tên thừa số và tích', 'using the names factor and product', 'w-mul p1 p4 a2'),
-    S('m2-tp-div', 'm2-times-parts', 'dùng đúng tên số bị chia, số chia và thương', 'using the names dividend, divisor and quotient', 'w-div p2 p3 a1')
+    S('m2-tp-div', 'm2-times-parts', 'dùng đúng tên số bị chia, số chia và thương', 'using the names dividend, divisor and quotient', 'w-div p2 p3 a1'),
+    S('m2-et-estimate', 'm2-estimate-tens', 'ước lượng số đồ vật theo nhóm chục', 'estimating how many by groups of ten', 'w-shells w-buttons p-connect-tens p-shelves p-add-ten'),
+    S('m2-et-sense', 'm2-estimate-tens', 'kiểm tra nhóm mẫu, nói "khoảng" hay đếm đúng', 'checking the guide group and choosing about or exact', 'p-sample-err a-exact-or-est a-say-about'),
+    S('m2-lr-compute', 'm2-left-to-right', 'tính lần lượt từ trái sang phải', 'working out two steps left to right', 'w-compute-plain p-compute-carry p-find-error p-swap-signs'),
+    S('m2-lr-story', 'm2-left-to-right', 'chọn phép tính và giải chuyện hai chặng', 'matching and solving two-step stories', 'w-story-expr p-story-shelf a-duck-pond a-apples-two')
   ];
   var tnxh2 = [
     S('s2-hb-home', 's2-habitats', 'con vật, cây hợp với nơi sống', 'how living things fit their homes', 'w-duck-feet p-water-plant p-crab p-both'),
