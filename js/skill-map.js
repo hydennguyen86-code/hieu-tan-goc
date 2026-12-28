@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 2 (toan4-, khoahoc4-bai-moi-2.js, toan5-bai-moi-3.js, khoahoc5-bai-moi-2.js): mỗi kỹ năng 4 câu. */
+    'luyen-toan4-bm-song-song': T({ 'm4-pl-lines': 'm4-pl-lines-de1 m4-pl-lines-de2 m4-pl-lines-tt1 m4-pl-lines-tt2', 'm4-pl-quads': 'm4-pl-quads-de1 m4-pl-quads-de2 m4-pl-quads-tt1 m4-pl-quads-tt2' }),
+    'luyen-khoahoc4-bm-anh-sang': T({ 's4-li-seeing': 's4-li-seeing-de1 s4-li-seeing-de2 s4-li-seeing-tt1 s4-li-seeing-tt2', 's4-li-shadows': 's4-li-shadows-de1 s4-li-shadows-de2 s4-li-shadows-tt1 s4-li-shadows-tt2' }),
+    'luyen-toan5-bm-hinh-quat': T({ 'm5-pi-read': 'm5-pi-read-de1 m5-pi-read-de2 m5-pi-read-tt1 m5-pi-read-tt2', 'm5-pi-calc': 'm5-pi-calc-de1 m5-pi-calc-de2 m5-pi-calc-tt1 m5-pi-calc-tt2' }),
+    'luyen-khoahoc5-bm-vi-khuan': T({ 's5-ba-roles': 's5-ba-roles-de1 s5-ba-roles-de2 s5-ba-roles-tt1 s5-ba-roles-tt2', 's5-ba-hygiene': 's5-ba-hygiene-de1 s5-ba-hygiene-de2 s5-ba-hygiene-tt1 s5-ba-hygiene-tt2' }),
     /* Bộ luyện cho bốn bài lớp 5 mới (toan5-bai-moi-2.js, khoahoc5-bai-moi-1.js): mỗi kỹ năng 4 câu. */
     'luyen-toan5-bm-phan-tram': T({ 'm5-pc-meaning': 'm5-pc-meaning-de1 m5-pc-meaning-de2 m5-pc-meaning-tt1 m5-pc-meaning-tt2', 'm5-pc-apply': 'm5-pc-apply-de1 m5-pc-apply-de2 m5-pc-apply-tt1 m5-pc-apply-tt2' }),
     'luyen-toan5-bm-dien-tich': T({ 'm5-ta-triangle': 'm5-ta-triangle-de1 m5-ta-triangle-de2 m5-ta-triangle-tt1 m5-ta-triangle-tt2', 'm5-ta-trapezium': 'm5-ta-trapezium-de1 m5-ta-trapezium-de2 m5-ta-trapezium-tt1 m5-ta-trapezium-tt2' }),
