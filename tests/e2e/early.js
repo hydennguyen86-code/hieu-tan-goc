@@ -35,6 +35,7 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 'm2-times-2-5', course: 'toan2', grade: 2 }, { id: 'm2-numbers-1000', course: 'toan2', grade: 2 },
   { id: 'm2-clock', course: 'toan2', grade: 2 }, { id: 'm2-lengths', course: 'toan2', grade: 2 }, { id: 'm2-lines-solids', course: 'toan2', grade: 2 },
   { id: 'm2-pictograph', course: 'toan2', grade: 2 }, { id: 'm2-chance', course: 'toan2', grade: 2 },
+  { id: 'm2-add-sub-1000', course: 'toan2', grade: 2 }, { id: 'm2-money', course: 'toan2', grade: 2 },
   { id: 's2-habitats', course: 'tnxh2', grade: 2 }, { id: 's2-seasons', course: 'tnxh2', grade: 2 },
   { id: 's2-floods-landslides', course: 'tnxh2', grade: 2 },
   { id: 's2-bones-muscles', course: 'tnxh2', grade: 2 }, { id: 's2-breathing', course: 'tnxh2', grade: 2 },
@@ -395,6 +396,35 @@ async function explore(page, id) {
     for (let i = 0; i < 10; i++) await tap(page, '[data-role="item-' + i + '"]');
     await tap(page, '[data-role="item-3"]');          // sorted already: not counted twice
     assert.equal(await page.getAttribute('[data-role="pg-board"]', 'data-sorted-count'), '10');
+  } else if (id === 'm2-add-sub-1000') {
+    await listen(page);
+    const board = '[data-role="ab-board"]';
+    await tap(page, '[data-role="swap"]');            // not combined yet: nothing to swap
+    assert.equal(await page.getAttribute(board, 'data-phase'), 'split');
+    await tap(page, '[data-role="combine"]');
+    await tap(page, '[data-role="swap"]');
+    assert.equal(await page.getAttribute(board, 'data-phase'), 'swapped');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="calc-predict"]');    // no guess yet
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '0');
+    await tap(page, '[data-role="guess-less"]');
+    await tap(page, '[data-role="calc-predict"]');
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '1');
+  } else if (id === 'm2-money') {
+    await listen(page);
+    const board = '[data-role="mn-board"]';
+    await tap(page, '[data-role="check-build"]');     // empty wallet
+    for (const k of ['500', '200', '100']) await tap(page, '[data-role="add-' + k + '"]');
+    await tap(page, '[data-role="check-build"]');     // 800: too much
+    await tap(page, '[data-role="pop-note"]');
+    assert.equal(await page.getAttribute(board, 'data-total'), '700');
+    await tap(page, '[data-role="check-build"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="count-predict"]');   // no guess yet
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '0');
+    await tap(page, '[data-role="guess-b"]');
+    await tap(page, '[data-role="count-predict"]');
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '1');
   } else if (id === 'm2-chance') {
     await listen(page);
     for (let i = 0; i < 2; i++) await tap(page, '[data-role="sub-yellow"]');

@@ -1964,7 +1964,11 @@
     S('m2-pg-read', 'm2-pictograph', 'đọc vạch kiểm đếm và biểu đồ tranh', 'reading tally marks and pictographs', 'w-tally-read w-fewest-row p-tally-err a-zero-row'),
     S('m2-pg-compare', 'm2-pictograph', 'so sánh và tính từ biểu đồ tranh', 'comparing and working out from pictographs', 'p-add-whatif p-diff-more p-total-all a-more-books'),
     S('m2-ch-judge', 'm2-chance', 'chọn đúng chắc chắn, có thể hay không thể', 'choosing certain, possible or impossible', 'w-all-yellow w-no-red p-cards-odd p-spinner-all'),
-    S('m2-ch-reason', 'm2-chance', 'nói về khả năng khi đồ trong hộp thay đổi hoặc có rất ít', 'judging chance when the box changes or has very few', 'p-streak-err p-remove-whatif a-pencil-case a-fruit-basket')
+    S('m2-ch-reason', 'm2-chance', 'nói về khả năng khi đồ trong hộp thay đổi hoặc có rất ít', 'judging chance when the box changes or has very few', 'p-streak-err p-remove-whatif a-pencil-case a-fruit-basket'),
+    S('m2-at-add', 'm2-add-sub-1000', 'đặt tính, cộng trong phạm vi 1 000 và ước lượng', 'column addition within 1,000 and estimating', 'w-add p-whatif p-align p-est a-garden'),
+    S('m2-at-sub', 'm2-add-sub-1000', 'trừ trong phạm vi 1 000, đổi 1 chục thành 10 đơn vị', 'subtracting within 1,000, swapping 1 ten for 10 ones', 'w-sub p-error a-chairs'),
+    S('m2-mo-read', 'm2-money', 'đọc giá trị tờ tiền và so sánh hai nhóm tiền', 'reading note values and comparing two groups of money', 'w-read p-error p-compare a-found'),
+    S('m2-mo-count', 'm2-money', 'cộng và đổi tiền ngang giá trong phạm vi 1 000 đồng', 'adding and swapping equal money within 1,000 dong', 'w-swap p-whatif p-swap2 a-toyshop')
   ];
   var tnxh2 = [
     S('s2-hb-home', 's2-habitats', 'con vật, cây hợp với nơi sống', 'how living things fit their homes', 'w-duck-feet p-water-plant p-crab p-both'),
