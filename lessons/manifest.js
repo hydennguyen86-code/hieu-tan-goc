@@ -3150,6 +3150,18 @@ KL.defineManifest({
     { id: 'b11-dognose', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Con Mực tìm ra chùm chìa khoá', en: 'How Inky found the keys' },
       ref: { vi: 'Sinh học 11 · Cảm ứng: khứu giác của chó (mở rộng)', en: 'Biology 11 · Sensing: a dog’s sense of smell (extension)' },
-      prerequisites: ['b11-taste'], related: ['b11-nerve', 'b11-behavior', 'b12-pug', 'c11-essential-oil'] }
+      prerequisites: ['b11-taste'], related: ['b11-nerve', 'b11-behavior', 'b12-pug', 'c11-essential-oil'] },
+    { id: 'p10-elevator', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Khối sắt đi ngược thang máy', en: 'The iron block that goes the other way' },
+      ref: { vi: 'Vật lí 10 · Công, công suất: thang máy (mở rộng)', en: 'Physics 10 · Work and power: lifts (extension)' },
+      prerequisites: ['p10-work'], related: ['p10-power', 'p10-weight-tension', 'p10-dynamics', 'p10-acceleration'] },
+    { id: 'c12-tofu', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Nồi sữa đậu bỗng đứng yên', en: 'The soy milk that stood still' },
+      ref: { vi: 'Hoá học 12 · Protein: đậu hũ (mở rộng)', en: 'Chemistry 12 · Proteins: tofu (extension)' },
+      prerequisites: ['c12-protein'], related: ['c12-gluten', 'c12-jelly'] },
+    { id: 'b11-mantis', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cú đấm trước cái chớp mắt', en: 'The punch before you can blink' },
+      ref: { vi: 'Sinh học 11 · Cơ và vận động: tôm tít (mở rộng)', en: 'Biology 11 · Muscle and movement: mantis shrimp (extension)' },
+      prerequisites: ['b11-muscle'], related: ['b11-octopus', 'p12-cavitation'] }
   ]
 });

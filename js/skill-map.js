@@ -1585,7 +1585,9 @@
     S('p10-hg-why', 'p10-hourglass', 'biết điều gì làm cát chảy nhanh hay chậm', 'knowing what speeds or slows sand', 'p10hg-c1 p10hg-p1 p10hg-p2 p10hg-p3 p10hg-a1'),
     S('p10-hg-act', 'p10-hourglass', 'biết chơi cát an toàn', 'playing safely with sand', 'p10hg-c2 p10hg-p4 p10hg-p5 p10hg-p6 p10hg-a2 p10hg-a3'),
     S('p10-gk-why', 'p10-woodpecker', 'biết điều gì làm cú cụng đầu nhẹ hay nặng', 'knowing what makes a knock soft or hard', 'p10gk-c1 p10gk-p1 p10gk-p2 p10gk-p3 p10gk-a1'),
-    S('p10-gk-act', 'p10-woodpecker', 'biết giữ an toàn cho đầu', 'keeping heads safe', 'p10gk-c2 p10gk-p4 p10gk-p5 p10gk-p6 p10gk-a2 p10gk-a3')
+    S('p10-gk-act', 'p10-woodpecker', 'biết giữ an toàn cho đầu', 'keeping heads safe', 'p10gk-c2 p10gk-p4 p10gk-p5 p10gk-p6 p10gk-a2 p10gk-a3'),
+    S('p10-tm-why', 'p10-elevator', 'biết điều gì làm motor thang máy nặng hay nhẹ', 'knowing what makes lift motors work less', 'p10tm-c1 p10tm-p1 p10tm-p2 p10tm-p3 p10tm-a1'),
+    S('p10-tm-act', 'p10-elevator', 'biết đi thang máy an toàn', 'riding lifts safely', 'p10tm-c2 p10tm-p4 p10tm-p5 p10tm-p6 p10tm-a2 p10tm-a3')
   ];
 
   var hh10 = [
@@ -1999,7 +2001,9 @@
     S('b11-sh-why', 'b11-seahorse', 'biết điều gì giúp phôi sống tốt', 'knowing what helps embryos thrive', 'b11sh-c1 b11sh-p1 b11sh-p2 b11sh-p3 b11sh-a1'),
     S('b11-sh-act', 'b11-seahorse', 'biết bảo vệ cá ngựa', 'knowing how to protect seahorses', 'b11sh-c2 b11sh-p4 b11sh-p5 b11sh-p6 b11sh-a2 b11sh-a3'),
     S('b11-cn-why', 'b11-dognose', 'biết điều gì giúp hay cản con chó đánh hơi', 'knowing what helps or hinders a sniffing dog', 'b11cn-c1 b11cn-p1 b11cn-p2 b11cn-p3 b11cn-a1'),
-    S('b11-cn-act', 'b11-dognose', 'biết an toàn khi ở gần chó', 'staying safe around dogs', 'b11cn-c2 b11cn-p4 b11cn-p5 b11cn-p6 b11cn-a2 b11cn-a3')
+    S('b11-cn-act', 'b11-dognose', 'biết an toàn khi ở gần chó', 'staying safe around dogs', 'b11cn-c2 b11cn-p4 b11cn-p5 b11cn-p6 b11cn-a2 b11cn-a3'),
+    S('b11-mt-why', 'b11-mantis', 'biết điều gì làm cú đấm tôm tít mạnh hay yếu', 'knowing what makes the punch stronger', 'b11mt-c1 b11mt-p1 b11mt-p2 b11mt-p3 b11mt-a1'),
+    S('b11-mt-act', 'b11-mantis', 'biết xem con vật biển an toàn', 'watching sea animals safely', 'b11mt-c2 b11mt-p4 b11mt-p5 b11mt-p6 b11mt-a2 b11mt-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2215,7 +2219,9 @@
     S('c12-fp-why', 'c12-fireproof', 'biết điều gì làm vải dễ hay khó cháy', 'knowing what makes cloth burn easily or not', 'c12fp-c1 c12fp-p1 c12fp-p2 c12fp-p3 c12fp-a1'),
     S('c12-fp-act', 'c12-fireproof', 'biết phòng cháy trong nhà', 'knowing fire safety at home', 'c12fp-c2 c12fp-p4 c12fp-p5 c12fp-p6 c12fp-a2 c12fp-a3'),
     S('c12-fx-why', 'c12-ferrofluid', 'biết điều gì giữ chất lỏng từ tính khỏi hỏng', 'knowing what keeps a magnetic liquid good', 'c12fx-c1 c12fx-p1 c12fx-p2 c12fx-p3 c12fx-a1'),
-    S('c12-fx-act', 'c12-ferrofluid', 'biết dùng nam châm mạnh an toàn', 'using strong magnets safely', 'c12fx-c2 c12fx-p4 c12fx-p5 c12fx-p6 c12fx-a2 c12fx-a3')
+    S('c12-fx-act', 'c12-ferrofluid', 'biết dùng nam châm mạnh an toàn', 'using strong magnets safely', 'c12fx-c2 c12fx-p4 c12fx-p5 c12fx-p6 c12fx-a2 c12fx-a3'),
+    S('c12-tf-why', 'c12-tofu', 'biết điều gì giúp đậu hũ đông đẹp', 'knowing what helps tofu set well', 'c12tf-c1 c12tf-p1 c12tf-p2 c12tf-p3 c12tf-a1'),
+    S('c12-tf-act', 'c12-tofu', 'biết ăn món đậu nành an toàn', 'eating soy foods safely', 'c12tf-c2 c12tf-p4 c12tf-p5 c12tf-p6 c12tf-a2 c12tf-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
