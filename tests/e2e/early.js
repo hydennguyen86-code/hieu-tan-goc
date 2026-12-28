@@ -23,6 +23,7 @@ const L = require('./lib');
 // In unlock order: m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole (Toán 1, đợt 2).
 // Grade 2 (Toán 2, đợt 1): m2-more-less, m2-kg-litre, m2-add-sub-100, m2-times-2-5 and m2-numbers-1000 need m2-add-sub-20. Each grade runs with its own learner.
 const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-senses', course: 'tnxh1', grade: 1 }, { id: 's1-sky', course: 'tnxh1', grade: 1 },
+  { id: 's1-plants-animals', course: 'tnxh1', grade: 1 }, { id: 's1-road-safety', course: 'tnxh1', grade: 1 },
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
   { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
   { id: 'm2-add-sub-20', course: 'toan2', grade: 2 }, { id: 'm2-more-less', course: 'toan2', grade: 2 },
@@ -390,6 +391,25 @@ async function explore(page, id) {
     await tap(page, '[data-role="guess-430"]');
     await tap(page, '[data-role="listen"]');
     assert.equal(await page.getAttribute(board, 'data-revealed'), '1');
+  } else if (id === 's1-plants-animals') {
+    await listen(page);
+    await tap(page, '[data-role="water-right"]');
+    await tap(page, '[data-role="wait-days"]');
+    assert.match(await page.textContent('[data-role="msg-care"]'), /tươi xanh/);
+    await tap(page, '[data-role="tab-predict"]');
+    assert.ok(await page.isDisabled('[data-role="check-predict"]'), 'guess before checking');
+    await tap(page, '[data-role="guess-pale"]');
+    await tap(page, '[data-role="check-predict"]');
+  } else if (id === 's1-road-safety') {
+    await listen(page);
+    await tap(page, '[data-role="act-cross"]');   // red light: nobody steps onto the road
+    assert.match(await page.textContent('[data-role="msg-cross"]'), /Chưa đi được/);
+    await tap(page, '[data-role="toggle-light"]');
+    await tap(page, '[data-role="act-cross"]');
+    assert.match(await page.textContent('[data-role="msg-cross"]'), /Đúng rồi/);
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="guess-wait"]');
+    await tap(page, '[data-role="check-predict"]');
   } else if (id === 's1-sky') {
     await listen(page);
     const board = '[data-role="sky-board"]';

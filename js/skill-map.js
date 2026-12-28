@@ -1932,7 +1932,11 @@
     S('s1-sn-organs', 's1-senses', 'nhận biết năm giác quan và bộ phận tương ứng', 'identifying the five senses and their organs', 'w-bell w-still p-blocked-nose p-covered-ears'),
     S('s1-sn-safe', 's1-senses', 'dùng giác quan và giữ an toàn mỗi ngày', 'using the senses and staying safe each day', 'p-ice p-bread a-candy a-sun'),
     S('s1-sk-sun', 's1-sky', 'Mặt Trời mọc, lặn và cái bóng', 'sunrise, sunset and shadows', 'w-shortest p-sunset p-noon-shadow a-school-shadow'),
-    S('s1-sk-night', 's1-sky', 'bầu trời ban ngày, ban đêm và giữ mắt an toàn', 'the day and night sky and keeping eyes safe', 'w-night p-day-stars p-day-moon a-bright-sun')
+    S('s1-sk-night', 's1-sky', 'bầu trời ban ngày, ban đêm và giữ mắt an toàn', 'the day and night sky and keeping eyes safe', 'w-night p-day-stars p-day-moon a-bright-sun'),
+    S('s1-pa-parts', 's1-plants-animals', 'bộ phận của cây, con vật và cây cần gì', 'parts of plants and animals, and what plants need', 'w-roots w-move p-eat-soil p-animal-legs'),
+    S('s1-pa-care', 's1-plants-animals', 'chăm cây, vật nuôi và giữ an toàn', 'caring for plants and pets, and staying safe', 'p-overwater p-stray-dog a-thorns a-wash-hands'),
+    S('s1-rs-walk', 's1-road-safety', 'đi bộ đúng chỗ và đội mũ bảo hiểm', 'walking in the right place and wearing a helmet', 'w-sidewalk p-no-pavement p-ball p-helmet'),
+    S('s1-rs-cross', 's1-road-safety', 'qua đường cùng người lớn, nhìn đèn và nhìn xe', 'crossing with a grown-up, watching lights and cars', 'w-ped-light p-empty-road a-crossing-place a-car-stop')
   ];
   var tnxh3 = [
     S('s3-pp-parts', 's3-plant-parts', 'chức năng của rễ, thân, lá, hoa, quả, hạt', 'jobs of roots, stem, leaves, flowers, fruit and seeds', 'c-roots c-minerals p-jobs p-water-path p-roots'),

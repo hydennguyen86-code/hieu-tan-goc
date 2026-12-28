@@ -769,6 +769,14 @@ KL.defineManifest({
     { id: 's1-senses', grade: 1, subject: 'science', owner: 'Opus', title: { vi: 'Năm giác quan', en: 'Our five senses' }, ref: { vi: 'TN&XH 1 · Con người và sức khoẻ (chờ đối chiếu SGK)', en: 'Nature & Society 1 · People and health (textbook check pending)' }, prerequisites: [], related: [] },
     /* TN&XH 1–2 (docs/LOP1-LOP2.md §3.5, §3.6). Draft text by Gemini, checked and built by Claude. ref says "chờ đối chiếu SGK" until the textbook is checked. */
     { id: 's1-sky', grade: 1, subject: 'science', owner: 'Claude', title: { vi: 'Bầu trời ban ngày và ban đêm', en: 'The sky by day and by night' }, ref: { vi: 'TN&XH 1 · Trái Đất và bầu trời (chờ đối chiếu SGK)', en: 'Nature & Society 1 · Earth and sky (textbook check pending)' }, prerequisites: [], related: ['s1-senses'] },
+    { id: 's1-road-safety', grade: 1, subject: 'science', owner: 'Gemini-SGK',
+      title: { vi: 'Đi bộ an toàn trên đường', en: 'Walking safely by the road' },
+      ref: { vi: 'TN&XH 1 · Cộng đồng địa phương (chờ đối chiếu SGK)', en: 'Nature & Society 1 · Local community (textbook check pending)' },
+      prerequisites: [], related: ['s1-senses'] },
+    { id: 's1-plants-animals', grade: 1, subject: 'science', owner: 'Gemini-SGK',
+      title: { vi: 'Cây và con vật quanh em', en: 'Plants and animals around us' },
+      ref: { vi: 'TN&XH 1 · Thực vật và động vật (chờ đối chiếu SGK)', en: 'Nature & Society 1 · Plants and animals (textbook check pending)' },
+      prerequisites: [], related: ['s1-senses'] },
     { id: 's2-habitats', grade: 2, subject: 'science', owner: 'Claude', title: { vi: 'Cây và con vật sống ở đâu?', en: 'Where do plants and animals live?' }, ref: { vi: 'TN&XH 2 · Thực vật và động vật (chờ đối chiếu SGK)', en: 'Nature & Society 2 · Plants and animals (textbook check pending)' }, prerequisites: [], related: ['s3-animal-parts'] },
     { id: 's2-seasons', grade: 2, subject: 'science', owner: 'Claude', title: { vi: 'Các mùa trong năm', en: 'Seasons of the year' }, ref: { vi: 'TN&XH 2 · Trái Đất và bầu trời (chờ đối chiếu SGK)', en: 'Nature & Society 2 · Earth and sky (textbook check pending)' }, prerequisites: [], related: ['s3-climate-zones'] },
     /* Toán 1, đợt 2 (docs/LOP1-LOP2.md §3.3). ref says "chờ đối chiếu SGK" until the textbook is checked. */
