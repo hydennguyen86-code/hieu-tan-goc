@@ -3090,6 +3090,18 @@ KL.defineManifest({
     { id: 'b11-penguin', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Đôi chân trần trên băng', en: 'Bare feet on the ice' },
       ref: { vi: 'Sinh học 11 · Tuần hoàn: chân chim cánh cụt (mở rộng)', en: 'Biology 11 · Circulation: penguin feet (extension)' },
-      prerequisites: ['b11-circulation'], related: ['b11-breathing', 'b11-whale', 'b11-camel', 'b11-goosebumps'] }
+      prerequisites: ['b11-circulation'], related: ['b11-breathing', 'b11-whale', 'b11-camel', 'b11-goosebumps'] },
+    { id: 'p10-spin', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Vòng quần áo trong lồng giặt', en: 'The ring of clothes in the drum' },
+      ref: { vi: 'Vật lí 10 · Chuyển động tròn: máy giặt vắt (mở rộng)', en: 'Physics 10 · Circular motion: the spin cycle (extension)' },
+      prerequisites: ['p10-circular'], related: ['p10-loop', 'p10-newton-laws', 'p10-tornado', 'p10-coriolis'] },
+    { id: 'c12-oldpaper', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Tờ báo bằng tuổi mẹ', en: 'A newspaper as old as Mum' },
+      ref: { vi: 'Hoá học 12 · Cellulose: vì sao giấy cũ ngả vàng (mở rộng)', en: 'Chemistry 12 · Cellulose: why old paper yellows (extension)' },
+      prerequisites: ['c12-starch'], related: ['c12-viscose', 'c11-vanilla', 'c12-kevlar', 'c10-rate'] },
+    { id: 'b11-hibernate', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Sáu tháng không ăn', en: 'Six months without a meal' },
+      ref: { vi: 'Sinh học 11 · Trao đổi chất: gấu ngủ đông (mở rộng)', en: 'Biology 11 · Metabolism: the hibernating bear (extension)' },
+      prerequisites: ['b11-exchange'], related: ['b10-lipids', 'b11-excretion', 'b11-sleep', 'b11-penguin'] }
   ]
 });
