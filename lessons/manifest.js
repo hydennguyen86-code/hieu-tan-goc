@@ -3042,6 +3042,18 @@ KL.defineManifest({
     { id: 'b11-disc', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Sáng cao, tối thấp', en: 'Tall at dawn, short at dusk' },
       ref: { vi: 'Sinh học 11 · Xương: đĩa đệm và thoát vị (mở rộng)', en: 'Biology 11 · Bone: spinal discs and herniation (extension)' },
-      prerequisites: ['b11-bone'], related: ['b11-scoliosis', 'b11-numb', 'b11-nerve'] }
+      prerequisites: ['b11-bone'], related: ['b11-scoliosis', 'b11-numb', 'b11-nerve'] },
+    { id: 'p10-abs', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bàn phanh biết run', en: 'The pedal that judders' },
+      ref: { vi: 'Vật lí 10 · Ma sát: phanh ABS (mở rộng)', en: 'Physics 10 · Friction: anti-lock brakes (extension)' },
+      prerequisites: ['p10-friction'], related: ['p7-braking', 'p10-acceleration', 'p10-newton-laws'] },
+    { id: 'c12-lacquer', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chiếc hộp sợ nắng', en: 'The box that fears the sun' },
+      ref: { vi: 'Hoá học 12 · Polymer: sơn mài (mở rộng)', en: 'Chemistry 12 · Polymers: natural lacquer (extension)' },
+      prerequisites: ['c12-polymer'], related: ['c11-phenol', 'c12-epoxy', 'c11-nailpolish', 'c12-amber'] },
+    { id: 'b12-wisdom', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hai mươi tuổi còn mọc răng', en: 'Teething at twenty' },
+      ref: { vi: 'Sinh học 12 · Bằng chứng tiến hoá: răng khôn (mở rộng)', en: 'Biology 12 · Evidence for evolution: wisdom teeth (extension)' },
+      prerequisites: ['b12-evidence'], related: ['b12-darwin', 'b12-population', 'b11-appendix', 'c11-enamel'] }
   ]
 });
