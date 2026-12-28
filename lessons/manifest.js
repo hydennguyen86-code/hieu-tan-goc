@@ -2706,6 +2706,18 @@ KL.defineManifest({
     { id: 'b11-octopus', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Tảng đá biết mở mắt', en: 'The rock that opened its eyes' },
       ref: { vi: 'Sinh học 11 · Cảm ứng: bạch tuộc đổi màu (mở rộng)', en: 'Biology 11 · Responses: colour-changing octopus (extension)' },
-      prerequisites: ['b11-nerve', 'b11-muscle'], related: ['b11-synapse', 'p11-interference'] }
+      prerequisites: ['b11-nerve', 'b11-muscle'], related: ['b11-synapse', 'p11-interference'] },
+    { id: 'p10-yoyo', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Món đồ chơi tự leo về tay', en: 'The toy that climbs home' },
+      ref: { vi: 'Vật lí 10 · Năng lượng: yo-yo (mở rộng)', en: 'Physics 10 · Energy: the yo-yo (extension)' },
+      prerequisites: ['p10-energy', 'p10-moment'], related: ['p10-vault', 'p10-gyro'] },
+    { id: 'c12-ruby', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Bí mật màu đỏ của hồng ngọc', en: 'The red secret of rubies' },
+      ref: { vi: 'Hoá học 12 · Kim loại chuyển tiếp: hồng ngọc (mở rộng)', en: 'Chemistry 12 · Transition metals: ruby (extension)' },
+      prerequisites: ['c12-transition', 'c12-complex'], related: ['c12-photochromic', 'c10-glow'] },
+    { id: 'b10-tail', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Bỏ lại cái đuôi', en: 'Leaving a tail behind' },
+      ref: { vi: 'Sinh học 10 · Phân bào: tái sinh ở thằn lằn (mở rộng)', en: 'Biology 10 · Cell division: regrowth in lizards (extension)' },
+      prerequisites: ['b10-cell-cycle', 'b10-cell-tech'], related: ['b10-cancer', 'b10-signals'] }
   ]
 });

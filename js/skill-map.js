@@ -1553,7 +1553,9 @@
     S('p10-tg-why', 'p10-glass', 'nhận ra kính cường lực, kính dán, kính thường', 'telling tempered, laminated and ordinary glass apart', 'p10tg-c1 p10tg-p1 p10tg-p2 p10tg-p3 p10tg-a1'),
     S('p10-tg-act', 'p10-glass', 'đoán vết xước mở ra hay khép lại', 'predicting whether a scratch opens or closes', 'p10tg-c2 p10tg-p4 p10tg-p5 p10tg-p6 p10tg-a2 p10tg-a3'),
     S('p10-gy-why', 'p10-gyro', 'biết vật không đổ là nhờ quay, nhờ lái hay nhờ chân đế', 'telling spinning, steering and base support apart', 'p10gy-c1 p10gy-p1 p10gy-p2 p10gy-p3 p10gy-a1'),
-    S('p10-gy-act', 'p10-gyro', 'đoán trục quay giữ nguyên, quét vòng hay đổ', 'predicting whether an axis holds, sweeps or falls', 'p10gy-c2 p10gy-p4 p10gy-p5 p10gy-p6 p10gy-a2 p10gy-a3')
+    S('p10-gy-act', 'p10-gyro', 'đoán trục quay giữ nguyên, quét vòng hay đổ', 'predicting whether an axis holds, sweeps or falls', 'p10gy-c2 p10gy-p4 p10gy-p5 p10gy-p6 p10gy-a2 p10gy-a3'),
+    S('p10-yy-why', 'p10-yoyo', 'biết năng lượng đang ở độ cao, ở vòng quay hay đã mất', 'telling height, spin and lost energy apart', 'p10yy-c1 p10yy-p1 p10yy-p2 p10yy-p3 p10yy-a1'),
+    S('p10-yy-act', 'p10-yoyo', 'đoán một thay đổi làm yo-yo ngủ lâu hay ngắn', 'predicting what a change does to a yo-yo’s sleep', 'p10yy-c2 p10yy-p4 p10yy-p5 p10yy-p6 p10yy-a2 p10yy-a3')
   ];
 
   var hh10 = [
@@ -1653,7 +1655,9 @@
     S('b10-mt-why', 'b10-methods', 'đoán một cách thử đã so được chưa', 'judging whether a test is fair', 'b10mt-c1 b10mt-p1 b10mt-p2 b10mt-p3 b10mt-a1'),
     S('b10-mt-act', 'b10-methods', 'đoán hai chuyện dính nhau kiểu nào', 'judging how two events are linked', 'b10mt-c2 b10mt-p4 b10mt-p5 b10mt-p6 b10mt-a2 b10mt-a3'),
     S('b10-od-why', 'b10-odour', 'nhận ra tuyến nào trên da đang làm việc', 'telling which skin gland is at work', 'b10od-c1 b10od-p1 b10od-p2 b10od-p3 b10od-a1'),
-    S('b10-od-act', 'b10-odour', 'đoán việc nào làm mùi nặng hay nhẹ đi', 'predicting what makes a smell stronger or weaker', 'b10od-c2 b10od-p4 b10od-p5 b10od-p6 b10od-a2 b10od-a3')
+    S('b10-od-act', 'b10-odour', 'đoán việc nào làm mùi nặng hay nhẹ đi', 'predicting what makes a smell stronger or weaker', 'b10od-c2 b10od-p4 b10od-p5 b10od-p6 b10od-a2 b10od-a3'),
+    S('b10-gk-why', 'b10-tail', 'đoán bộ phận bị mất mọc lại tới đâu', 'predicting how much of a lost part returns', 'b10gk-c1 b10gk-p1 b10gk-p2 b10gk-p3 b10gk-a1'),
+    S('b10-gk-act', 'b10-tail', 'xếp các chặng tái sinh: chia rồi biệt hoá', 'ordering regrowth: divide, then specialise', 'b10gk-c2 b10gk-p4 b10gk-p5 b10gk-p6 b10gk-a2 b10gk-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
@@ -2007,7 +2011,9 @@
     S('c12-ce-why', 'c12-cement', 'biết vật cứng lại do mất nước, phản ứng hay nguội', 'telling drying, reacting and cooling apart as things harden', 'c12ce-c1 c12ce-p1 c12ce-p2 c12ce-p3 c12ce-a1'),
     S('c12-ce-act', 'c12-cement', 'đoán mẻ bê tông cứng, yếu hay chưa cứng', 'predicting whether concrete is strong, weak or unset', 'c12ce-c2 c12ce-p4 c12ce-p5 c12ce-p6 c12ce-a2 c12ce-a3'),
     S('c12-sk-why', 'c12-silk', 'biết phần nào của lưới lo việc gì', 'matching parts of a web to their jobs', 'c12sk-c1 c12sk-p1 c12sk-p2 c12sk-p3 c12sk-a1'),
-    S('c12-sk-act', 'c12-silk', 'so tơ nhện với thép cho công bằng', 'comparing silk with steel fairly', 'c12sk-c2 c12sk-p4 c12sk-p5 c12sk-p6 c12sk-a2 c12sk-a3')
+    S('c12-sk-act', 'c12-silk', 'so tơ nhện với thép cho công bằng', 'comparing silk with steel fairly', 'c12sk-c2 c12sk-p4 c12sk-p5 c12sk-p6 c12sk-a2 c12sk-a3'),
+    S('c12-rb-why', 'c12-ruby', 'biết ion nào tạo ra màu của một chất', 'naming the ion behind a colour', 'c12rb-c1 c12rb-p1 c12rb-p2 c12rb-p3 c12rb-a1'),
+    S('c12-rb-act', 'c12-ruby', 'phân biệt đá mỏ, đá lò và đồ nhái', 'telling mined, furnace-made and imitation stones apart', 'c12rb-c2 c12rb-p4 c12rb-p5 c12rb-p6 c12rb-a2 c12rb-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
