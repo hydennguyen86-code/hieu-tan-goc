@@ -1861,7 +1861,9 @@
     S('b11-nh-why', 'b11-wrinkle', 'biết nếp da do mạch co, do tuổi hay có sẵn', 'telling folds from vessels, ageing or birth apart', 'b11nh-c1 b11nh-p1 b11nh-p2 b11nh-p3 b11nh-a1'),
     S('b11-nh-act', 'b11-wrinkle', 'đoán da ngâm nước có nhăn không', 'predicting whether soaked skin will wrinkle', 'b11nh-c2 b11nh-p4 b11nh-p5 b11nh-p6 b11nh-a2 b11nh-a3'),
     S('b11-lu-why', 'b11-eel', 'đoán cách xếp tế bào làm tăng điện áp hay dòng', 'predicting whether stacking raises voltage or current', 'b11lu-c1 b11lu-p1 b11lu-p2 b11lu-p3 b11lu-a1'),
-    S('b11-lu-act', 'b11-eel', 'biết điện dùng để dò, làm tê hay truyền tin', 'knowing if electricity senses, stuns or signals', 'b11lu-c2 b11lu-p4 b11lu-p5 b11lu-p6 b11lu-a2 b11lu-a3')
+    S('b11-lu-act', 'b11-eel', 'biết điện dùng để dò, làm tê hay truyền tin', 'knowing if electricity senses, stuns or signals', 'b11lu-c2 b11lu-p4 b11lu-p5 b11lu-p6 b11lu-a2 b11lu-a3'),
+    S('b11-wh-why', 'b11-whale', 'biết đặc điểm nào giúp thú lặn lâu', 'telling which feature makes a long dive possible', 'b11wh-c1 b11wh-p1 b11wh-p2 b11wh-p3 b11wh-a1'),
+    S('b11-wh-act', 'b11-whale', 'biết con vật lấy oxygen dưới nước bằng cách nào', 'knowing how each swimmer gets its oxygen', 'b11wh-c2 b11wh-p4 b11wh-p5 b11wh-p6 b11wh-a2 b11wh-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1924,7 +1926,9 @@
     S('p12-pk-why', 'p12-popcorn', 'đoán hột bắp nổ, xì hơi hay nằm im', 'predicting whether a kernel pops, hisses or sits', 'p12pk-c1 p12pk-p1 p12pk-p2 p12pk-p3 p12pk-a1'),
     S('p12-pk-act', 'p12-popcorn', 'đoán áp suất khí tăng hay giảm', 'predicting which way gas pressure goes', 'p12pk-c2 p12pk-p4 p12pk-p5 p12pk-p6 p12pk-a2 p12pk-a3'),
     S('p12-wc-why', 'p12-wireless', 'đoán cuộn thu nhận điện tốt, yếu hay không', 'predicting good, weak or no power in the coil', 'p12wc-c1 p12wc-p1 p12wc-p2 p12wc-p3 p12wc-a1'),
-    S('p12-wc-act', 'p12-wireless', 'đoán vật nóng lên, được sạc hay không sao', 'predicting whether a thing heats, charges or neither', 'p12wc-c2 p12wc-p4 p12wc-p5 p12wc-p6 p12wc-a2 p12wc-a3')
+    S('p12-wc-act', 'p12-wireless', 'đoán vật nóng lên, được sạc hay không sao', 'predicting whether a thing heats, charges or neither', 'p12wc-c2 p12wc-p4 p12wc-p5 p12wc-p6 p12wc-a2 p12wc-a3'),
+    S('p12-lf-why', 'p12-leidenfrost', 'đoán giọt nước khô dần, sôi hay lăn tròn', 'predicting if a drop dries, sizzles or rolls', 'p12lf-c1 p12lf-p1 p12lf-p2 p12lf-p3 p12lf-a1'),
+    S('p12-lf-act', 'p12-leidenfrost', 'biết lớp hơi giúp, gây hại hay không có', 'knowing if a gas film helps, harms or is absent', 'p12lf-c2 p12lf-p4 p12lf-p5 p12lf-p6 p12lf-a2 p12lf-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -1995,7 +1999,9 @@
     S('c12-hd-why', 'c12-hairdye', 'biết màu tóc nằm ở ngoài vảy hay trong lõi', 'telling whether hair colour is outside or in the core', 'c12hd-c1 c12hd-p1 c12hd-p2 c12hd-p3 c12hd-a1'),
     S('c12-hd-act', 'c12-hairdye', 'biết chất nào mở vảy, oxi hoá, khép vảy', 'knowing what opens scales, oxidises or closes them', 'c12hd-c2 c12hd-p4 c12hd-p5 c12hd-p6 c12hd-a2 c12hd-a3'),
     S('c12-ce-why', 'c12-cement', 'biết vật cứng lại do mất nước, phản ứng hay nguội', 'telling drying, reacting and cooling apart as things harden', 'c12ce-c1 c12ce-p1 c12ce-p2 c12ce-p3 c12ce-a1'),
-    S('c12-ce-act', 'c12-cement', 'đoán mẻ bê tông cứng, yếu hay chưa cứng', 'predicting whether concrete is strong, weak or unset', 'c12ce-c2 c12ce-p4 c12ce-p5 c12ce-p6 c12ce-a2 c12ce-a3')
+    S('c12-ce-act', 'c12-cement', 'đoán mẻ bê tông cứng, yếu hay chưa cứng', 'predicting whether concrete is strong, weak or unset', 'c12ce-c2 c12ce-p4 c12ce-p5 c12ce-p6 c12ce-a2 c12ce-a3'),
+    S('c12-sk-why', 'c12-silk', 'biết phần nào của lưới lo việc gì', 'matching parts of a web to their jobs', 'c12sk-c1 c12sk-p1 c12sk-p2 c12sk-p3 c12sk-a1'),
+    S('c12-sk-act', 'c12-silk', 'so tơ nhện với thép cho công bằng', 'comparing silk with steel fairly', 'c12sk-c2 c12sk-p4 c12sk-p5 c12sk-p6 c12sk-a2 c12sk-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
