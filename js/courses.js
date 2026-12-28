@@ -120,7 +120,9 @@
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 5', en: 'Grade 5 maths' },
       chapters: [
         { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals'] },
+        { title: { vi: 'Phần trăm', en: 'Percentages' }, ids: ['m5-percent'] },
         { title: { vi: 'Đơn vị đo diện tích', en: 'Units of area' }, ids: ['m5-area-units'] },
+        { title: { vi: 'Hình tam giác, hình thang', en: 'Triangles and trapeziums' }, ids: ['m5-triangle-area'] },
         { title: { vi: 'Hình tròn', en: 'Circles' }, ids: ['m5-circle'] },
         { title: { vi: 'Thể tích', en: 'Volume' }, ids: ['m5-volume'] },
         { title: { vi: 'Tỉ số và các bài toán liên quan', en: 'Ratios and related problems' }, ids: ['m5-difference-ratio', 'm5-map-scale'] },

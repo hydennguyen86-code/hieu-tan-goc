@@ -114,4 +114,29 @@ D['m5-volume'] = async function (page) {
   await waitAll(page, 'm5-volume', ['pack-one', 'pack-three', 'predict-cube']);
 };
 
+// Three bags turned into exactly 100 cells, one wrong scale on the way, then a wrong guess in Predict
+D['m5-percent'] = async function (page) {
+  await tap(page, '[data-role="scale-2"]'); await tap(page, '[data-role="btn-fill"]');
+  for (const [id, n, c] of [['b1', 10, 1], ['b2', 5, 0], ['b3', 4, 2]]) {
+    for (const r of ['bag-' + id, 'scale-' + n, 'btn-fill', 'choice-' + c]) await tap(page, '[data-role="' + r + '"]');
+  }
+  await waitTask(page, 'fill-three');
+  for (const r of ['mode-predict', 'guess-higher', 'btn-predict-fill']) await tap(page, '[data-role="' + r + '"]');
+  await waitAll(page, 'm5-percent', ['fill-one', 'fill-three', 'predict-compare']);
+};
+
+// Four triangles set to the target height, joined into a rectangle and halved, then a wrong guess in Predict
+D['m5-triangle-area'] = async function (page) {
+  for (const [id, step, n, c] of [['t1', 'h-up', 1, 1], ['t2', 'h-up', 2, 0], ['t3', 'h-down', 2, 2], ['t4', 'h-up', 2, 1]]) {
+    await tap(page, '[data-role="task-' + id + '"]');
+    await taps(page, '[data-role="' + step + '"]', n);
+    await tap(page, '[data-role="apex-right"]');
+    await tap(page, '[data-role="btn-double"]');
+    await tap(page, '[data-role="choice-' + c + '"]');
+  }
+  await waitTask(page, 'solve-four');
+  for (const r of ['mode-predict', 'guess-more', 'btn-predict-check']) await tap(page, '[data-role="' + r + '"]');
+  await waitAll(page, 'm5-triangle-area', ['double-one', 'solve-four', 'predict-shear']);
+};
+
 module.exports = D;
