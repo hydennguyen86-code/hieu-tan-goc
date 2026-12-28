@@ -38,7 +38,8 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 's2-habitats', course: 'tnxh2', grade: 2 }, { id: 's2-seasons', course: 'tnxh2', grade: 2 },
   { id: 's2-floods-landslides', course: 'tnxh2', grade: 2 },
   { id: 's2-bones-muscles', course: 'tnxh2', grade: 2 }, { id: 's2-breathing', course: 'tnxh2', grade: 2 },
-  { id: 's2-family-work', course: 'tnxh2', grade: 2 }, { id: 's2-traffic-signs', course: 'tnxh2', grade: 2 }];
+  { id: 's2-family-work', course: 'tnxh2', grade: 2 }, { id: 's2-traffic-signs', course: 'tnxh2', grade: 2 },
+  { id: 's2-urinary', course: 'tnxh2', grade: 2 }, { id: 's2-shopping', course: 'tnxh2', grade: 2 }];
 const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
 const LESSONS = (process.env.LESSONS ? ALL.filter((l) => process.env.LESSONS.split(',').indexOf(l.id) >= 0) : ALL).filter((l) => GRADES.indexOf(l.grade) >= 0);
 const NAME = { 1: 'Bin', 2: 'Na' };
@@ -444,6 +445,30 @@ async function explore(page, id) {
     await tap(page, '[data-role="guess-yes"]');
     await tap(page, '[data-role="test-joint"]');
     assert.equal(await page.getAttribute('[data-role="bm-board"]', 'data-tested'), '1');
+  } else if (id === 's2-urinary') {
+    await listen(page);
+    await tap(page, '[data-role="pick-bladder"]');    // wrong organ first
+    for (const k of ['kidney', 'ureter', 'bladder', 'urethra']) await tap(page, '[data-role="pick-' + k + '"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="check-predict"]');   // no guess yet
+    await tap(page, '[data-role="guess-more"]');
+    await tap(page, '[data-role="check-predict"]');
+  } else if (id === 's2-shopping') {
+    await listen(page);
+    const board = '[data-role="sh-board"]';
+    await tap(page, '[data-role="pick-b"]');          // nothing checked yet: not accepted
+    assert.equal(await page.getAttribute(board, 'data-done-count'), '0');
+    for (const pick of ['b', 'a', 'a']) {
+      for (const k of ['date', 'pack', 'price']) await tap(page, '[data-role="check-' + k + '"]');
+      await tap(page, '[data-role="pick-' + pick + '"]');
+    }
+    assert.equal(await page.getAttribute(board, 'data-done-count'), '3');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="flip-carton"]');     // no guess yet
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '0');
+    await tap(page, '[data-role="guess-buy"]');
+    await tap(page, '[data-role="flip-carton"]');
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '1');
   } else if (id === 's2-family-work') {
     await listen(page);
     await tap(page, '[data-role="row-3"]');           // wrong row first

@@ -1980,7 +1980,11 @@
     S('s2-fw-generations', 's2-family-work', 'nhận ra các thế hệ trên sơ đồ gia đình', 'spotting generations on a family tree', 'w-gen-row p-error p-whatif p-family-type'),
     S('s2-fw-work-share', 's2-family-work', 'quý trọng mọi công việc và chia sẻ việc nhà', 'valuing all helpful work and sharing chores', 'w-work-val p-jobs a-chores a-volunteer'),
     S('s2-ts-signs', 's2-traffic-signs', 'nhận ra nhóm biển báo qua hình dạng và màu', 'telling sign types by shape and colour', 'w-sign-shape w-why-obey p-error p-whatif a-hospital'),
-    S('s2-ts-safe-travel', 's2-traffic-signs', 'an toàn khi đi xe máy, xe buýt và đò', 'staying safe on motorbikes, buses and boats', 'p-motorbike p-bus a-boat')
+    S('s2-ts-safe-travel', 's2-traffic-signs', 'an toàn khi đi xe máy, xe buýt và đò', 'staying safe on motorbikes, buses and boats', 'p-motorbike p-bus a-boat'),
+    S('s2-ur-organs', 's2-urinary', 'biết các bộ phận tạo ra và đưa nước tiểu ra ngoài', 'knowing the organs that make and carry urine', 'w-filter w-path p-error p-whatif'),
+    S('s2-ur-care', 's2-urinary', 'giữ sạch, uống đủ nước và không nhịn tiểu', 'staying clean, drinking enough and not holding on', 'p-hold p-drink a-care a-adult'),
+    S('s2-sh-order', 's2-shopping', 'mua bán đúng thứ tự và chọn đồ cần trước', 'buying in the right order and putting needs first', 'w-order p-market p-need a-list'),
+    S('s2-sh-select', 's2-shopping', 'xem hạn dùng, bao bì và giá trước khi mua', 'checking date, pack and price before buying', 'w-check p-error p-whatif a-checkout')
   ];
   var tnxh1 = [
     S('s1-sn-organs', 's1-senses', 'nhận biết năm giác quan và bộ phận tương ứng', 'identifying the five senses and their organs', 'w-bell w-still p-blocked-nose p-covered-ears'),
