@@ -1589,7 +1589,9 @@
     S('p10-tm-why', 'p10-elevator', 'biết điều gì làm motor thang máy nặng hay nhẹ', 'knowing what makes lift motors work less', 'p10tm-c1 p10tm-p1 p10tm-p2 p10tm-p3 p10tm-a1'),
     S('p10-tm-act', 'p10-elevator', 'biết đi thang máy an toàn', 'riding lifts safely', 'p10tm-c2 p10tm-p4 p10tm-p5 p10tm-p6 p10tm-a2 p10tm-a3'),
     S('p10-dn-why', 'p10-drone', 'biết điều gì giúp drone bay lâu hơn', 'knowing what keeps a drone up longer', 'p10dn-c1 p10dn-p1 p10dn-p2 p10dn-p3 p10dn-a1'),
-    S('p10-dn-act', 'p10-drone', 'biết lái drone an toàn', 'flying a drone safely', 'p10dn-c2 p10dn-p4 p10dn-p5 p10dn-p6 p10dn-a2 p10dn-a3')
+    S('p10-dn-act', 'p10-drone', 'biết lái drone an toàn', 'flying a drone safely', 'p10dn-c2 p10dn-p4 p10dn-p5 p10dn-p6 p10dn-a2 p10dn-a3'),
+    S('p10-bj-why', 'p10-bungee', 'biết điều gì làm cú nhảy xuống sâu hay ít', 'knowing what makes a jump go deeper', 'p10bj-c1 p10bj-p1 p10bj-p2 p10bj-p3 p10bj-a1'),
+    S('p10-bj-act', 'p10-bungee', 'biết chơi an toàn với dây thun', 'playing safely with elastic', 'p10bj-c2 p10bj-p4 p10bj-p5 p10bj-p6 p10bj-a2 p10bj-a3')
   ];
 
   var hh10 = [
@@ -1642,7 +1644,9 @@
     S('c10-io-why', 'c10-iodate', 'nhận ra iodine đang ở dạng nào', 'telling which form iodine is in', 'c10io-c1 c10io-p1 c10io-p2 c10io-p3 c10io-a1'),
     S('c10-io-act', 'c10-iodate', 'biết giữ muối i-ốt khỏi hao', 'knowing how to keep iodine in salt', 'c10io-c2 c10io-p4 c10io-p5 c10io-p6 c10io-a2 c10io-a3'),
     S('c10-dk-why', 'c10-dryice', 'biết điều gì làm đá khô mau hết hay lâu hết', 'knowing what makes dry ice last', 'c10dk-c1 c10dk-p1 c10dk-p2 c10dk-p3 c10dk-a1'),
-    S('c10-dk-act', 'c10-dryice', 'biết giữ an toàn với đá khô', 'staying safe with dry ice', 'c10dk-c2 c10dk-p4 c10dk-p5 c10dk-p6 c10dk-a2 c10dk-a3')
+    S('c10-dk-act', 'c10-dryice', 'biết giữ an toàn với đá khô', 'staying safe with dry ice', 'c10dk-c2 c10dk-p4 c10dk-p5 c10dk-p6 c10dk-a2 c10dk-a3'),
+    S('c10-hl-why', 'c10-halogenlamp', 'biết điều gì làm bóng đèn bền hay mau hỏng', 'knowing what makes a bulb last', 'c10hl-c1 c10hl-p1 c10hl-p2 c10hl-p3 c10hl-a1'),
+    S('c10-hl-act', 'c10-halogenlamp', 'biết giữ an toàn với đèn nóng', 'staying safe around hot lamps', 'c10hl-c2 c10hl-p4 c10hl-p5 c10hl-p6 c10hl-a2 c10hl-a3')
   ];
 
   var sinh10 = [
@@ -2334,7 +2338,9 @@
     S('b12-tw-why', 'b12-twins', 'biết manh mối nào cho thấy cùng trứng hay khác trứng', 'knowing which clues tell twin types apart', 'b12tw-c1 b12tw-p1 b12tw-p2 b12tw-p3 b12tw-a1'),
     S('b12-tw-act', 'b12-twins', 'biết tôn trọng từng người trong cặp sinh đôi', 'respecting each twin as a person', 'b12tw-c2 b12tw-p4 b12tw-p5 b12tw-p6 b12tw-a2 b12tw-a3'),
     S('b12-lf-why', 'b12-livingfossil', 'biết điều gì giúp một con vật thành hoá thạch', 'knowing what helps an animal become a fossil', 'b12lf-c1 b12lf-p1 b12lf-p2 b12lf-p3 b12lf-a1'),
-    S('b12-lf-act', 'b12-livingfossil', 'biết đi tìm hoá thạch an toàn', 'looking for fossils safely', 'b12lf-c2 b12lf-p4 b12lf-p5 b12lf-p6 b12lf-a2 b12lf-a3')
+    S('b12-lf-act', 'b12-livingfossil', 'biết đi tìm hoá thạch an toàn', 'looking for fossils safely', 'b12lf-c2 b12lf-p4 b12lf-p5 b12lf-p6 b12lf-a2 b12lf-a3'),
+    S('b12-ck-why', 'b12-cuckoo', 'biết điều gì làm chim chủ nhà dễ hay khó bị lừa', 'knowing what makes a host easy to fool', 'b12ck-c1 b12ck-p1 b12ck-p2 b12ck-p3 b12ck-a1'),
+    S('b12-ck-act', 'b12-cuckoo', 'biết cư xử đúng khi gặp tổ chim', 'behaving well around nests', 'b12ck-c2 b12ck-p4 b12ck-p5 b12ck-p6 b12ck-a2 b12ck-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
