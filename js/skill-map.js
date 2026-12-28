@@ -1579,7 +1579,9 @@
     S('p10-ab-why', 'p10-abs', 'biết bánh xe dễ khoá cứng lúc nào', 'knowing when a wheel is likely to lock', 'p10ab-c1 p10ab-p1 p10ab-p2 p10ab-p3 p10ab-a1'),
     S('p10-ab-act', 'p10-abs', 'biết chạy xe an toàn', 'knowing how to ride safely', 'p10ab-c2 p10ab-p4 p10ab-p5 p10ab-p6 p10ab-a2 p10ab-a3'),
     S('p10-ws-why', 'p10-spin', 'biết điều gì làm đồ vắt khô hơn', 'knowing what makes a spin dry better', 'p10ws-c1 p10ws-p1 p10ws-p2 p10ws-p3 p10ws-a1'),
-    S('p10-ws-act', 'p10-spin', 'biết an toàn bên máy đang quay', 'staying safe near spinning machines', 'p10ws-c2 p10ws-p4 p10ws-p5 p10ws-p6 p10ws-a2 p10ws-a3')
+    S('p10-ws-act', 'p10-spin', 'biết an toàn bên máy đang quay', 'staying safe near spinning machines', 'p10ws-c2 p10ws-p4 p10ws-p5 p10ws-p6 p10ws-a2 p10ws-a3'),
+    S('p10-gn-why', 'p10-waterwheel', 'biết điều gì giúp cọn đưa được nhiều nước', 'knowing what helps a wheel lift more water', 'p10gn-c1 p10gn-p1 p10gn-p2 p10gn-p3 p10gn-a1'),
+    S('p10-gn-act', 'p10-waterwheel', 'biết an toàn bên dòng suối', 'staying safe by a stream', 'p10gn-c2 p10gn-p4 p10gn-p5 p10gn-p6 p10gn-a2 p10gn-a3')
   ];
 
   var hh10 = [
@@ -1985,7 +1987,9 @@
     S('b11-pe-why', 'b11-penguin', 'biết điều gì giúp con vật giữ ấm', 'knowing what keeps an animal warm', 'b11pe-c1 b11pe-p1 b11pe-p2 b11pe-p3 b11pe-a1'),
     S('b11-pe-act', 'b11-penguin', 'biết giữ da khi gặp lạnh', 'knowing how to protect skin in the cold', 'b11pe-c2 b11pe-p4 b11pe-p5 b11pe-p6 b11pe-a2 b11pe-a3'),
     S('b11-hn-why', 'b11-hibernate', 'biết điều gì giúp con vật tiết kiệm năng lượng', 'knowing what helps an animal save energy', 'b11hn-c1 b11hn-p1 b11hn-p2 b11hn-p3 b11hn-a1'),
-    S('b11-hn-act', 'b11-hibernate', 'biết chăm giấc ngủ và con vật quanh mình', 'caring for our sleep and the animals around us', 'b11hn-c2 b11hn-p4 b11hn-p5 b11hn-p6 b11hn-a2 b11hn-a3')
+    S('b11-hn-act', 'b11-hibernate', 'biết chăm giấc ngủ và con vật quanh mình', 'caring for our sleep and the animals around us', 'b11hn-c2 b11hn-p4 b11hn-p5 b11hn-p6 b11hn-a2 b11hn-a3'),
+    S('b11-sh-why', 'b11-seahorse', 'biết điều gì giúp phôi sống tốt', 'knowing what helps embryos thrive', 'b11sh-c1 b11sh-p1 b11sh-p2 b11sh-p3 b11sh-a1'),
+    S('b11-sh-act', 'b11-seahorse', 'biết bảo vệ cá ngựa', 'knowing how to protect seahorses', 'b11sh-c2 b11sh-p4 b11sh-p5 b11sh-p6 b11sh-a2 b11sh-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2193,7 +2197,9 @@
     S('c12-wp-why', 'c12-paint', 'biết điều gì làm sơn khô nhanh hay chậm', 'knowing what makes paint dry fast or slowly', 'c12wp-c1 c12wp-p1 c12wp-p2 c12wp-p3 c12wp-a1'),
     S('c12-wp-act', 'c12-paint', 'biết sơn nhà an toàn', 'knowing how to paint safely', 'c12wp-c2 c12wp-p4 c12wp-p5 c12wp-p6 c12wp-a2 c12wp-a3'),
     S('c12-op-why', 'c12-oldpaper', 'biết điều gì làm giấy mau ố', 'knowing what makes paper yellow faster', 'c12op-c1 c12op-p1 c12op-p2 c12op-p3 c12op-a1'),
-    S('c12-op-act', 'c12-oldpaper', 'biết giữ gìn sách cũ', 'knowing how to care for old books', 'c12op-c2 c12op-p4 c12op-p5 c12op-p6 c12op-a2 c12op-a3')
+    S('c12-op-act', 'c12-oldpaper', 'biết giữ gìn sách cũ', 'knowing how to care for old books', 'c12op-c2 c12op-p4 c12op-p5 c12op-p6 c12op-a2 c12op-a3'),
+    S('c12-ls-why', 'c12-lipstick', 'biết điều gì làm thỏi son cứng hay mềm', 'knowing what makes a stick hard or soft', 'c12ls-c1 c12ls-p1 c12ls-p2 c12ls-p3 c12ls-a1'),
+    S('c12-ls-act', 'c12-lipstick', 'biết chăm môi và dùng son an toàn', 'caring for lips and using lipstick safely', 'c12ls-c2 c12ls-p4 c12ls-p5 c12ls-p6 c12ls-a2 c12ls-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
