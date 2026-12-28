@@ -1759,7 +1759,9 @@
     S('p11-vr-why', 'p11-cinema', 'biết lúc nào cần cả hai mắt', 'knowing when both eyes are needed', 'p11vr-c1 p11vr-p1 p11vr-p2 p11vr-p3 p11vr-a1'),
     S('p11-vr-act', 'p11-cinema', 'biết mỗi mắt nhận hình nào', 'knowing which picture each eye gets', 'p11vr-c2 p11vr-p4 p11vr-p5 p11vr-p6 p11vr-a2 p11vr-a3'),
     S('p11-dg-why', 'p11-shoulderpole', 'biết điều gì làm vai đỡ bị dội', 'knowing what softens the jolt on a shoulder', 'p11dg-c1 p11dg-p1 p11dg-p2 p11dg-p3 p11dg-a1'),
-    S('p11-dg-act', 'p11-shoulderpole', 'mang vác cho an toàn', 'carrying loads safely', 'p11dg-c2 p11dg-p4 p11dg-p5 p11dg-p6 p11dg-a2 p11dg-a3')
+    S('p11-dg-act', 'p11-shoulderpole', 'mang vác cho an toàn', 'carrying loads safely', 'p11dg-c2 p11dg-p4 p11dg-p5 p11dg-p6 p11dg-a2 p11dg-a3'),
+    S('p11-lr-why', 'p11-lightningrod', 'biết sét dễ trúng chỗ nào', 'knowing where lightning tends to strike', 'p11lr-c1 p11lr-p1 p11lr-p2 p11lr-p3 p11lr-a1'),
+    S('p11-lr-act', 'p11-lightningrod', 'biết giữ an toàn khi trời giông', 'knowing how to stay safe in a storm', 'p11lr-c2 p11lr-p4 p11lr-p5 p11lr-p6 p11lr-a2 p11lr-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1830,7 +1832,9 @@
     S('c11-so-why', 'c11-dried-fruit', 'biết cách nào làm trái cây chậm nâu', 'knowing how to slow browning in fruit', 'c11so-c1 c11so-p1 c11so-p2 c11so-p3 c11so-a1'),
     S('c11-so-act', 'c11-dried-fruit', 'biết chọn trái cây sấy', 'knowing how to choose dried fruit', 'c11so-c2 c11so-p4 c11so-p5 c11so-p6 c11so-a2 c11so-a3'),
     S('c11-dc-why', 'c11-decaf', 'biết cách nào kéo caffeine ra mà chừa vị', 'knowing which treatment takes caffeine and spares taste', 'c11dc-c1 c11dc-p1 c11dc-p2 c11dc-p3 c11dc-a1'),
-    S('c11-dc-act', 'c11-decaf', 'biết món nào có caffeine', 'knowing which drinks hold caffeine', 'c11dc-c2 c11dc-p4 c11dc-p5 c11dc-p6 c11dc-a2 c11dc-a3')
+    S('c11-dc-act', 'c11-decaf', 'biết món nào có caffeine', 'knowing which drinks hold caffeine', 'c11dc-c2 c11dc-p4 c11dc-p5 c11dc-p6 c11dc-a2 c11dc-a3'),
+    S('c11-hl-why', 'c11-highlighter', 'biết mực dạ quang loé lên lúc nào', 'knowing when highlighter ink glows', 'c11hl-c1 c11hl-p1 c11hl-p2 c11hl-p3 c11hl-a1'),
+    S('c11-hl-act', 'c11-highlighter', 'biết dùng đèn cực tím an toàn', 'knowing how to use an ultraviolet lamp safely', 'c11hl-c2 c11hl-p4 c11hl-p5 c11hl-p6 c11hl-a2 c11hl-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1965,7 +1969,9 @@
     S('b11-ct-why', 'b11-cataract', 'biết dấu hiệu nào ở mắt phải đi khám ngay', 'knowing which eye signs need urgent care', 'b11ct-c1 b11ct-p1 b11ct-p2 b11ct-p3 b11ct-a1'),
     S('b11-ct-act', 'b11-cataract', 'biết điều gì hại thuỷ tinh thể', 'knowing what harms the lens', 'b11ct-c2 b11ct-p4 b11ct-p5 b11ct-p6 b11ct-a2 b11ct-a3'),
     S('b11-ck-why', 'b11-ecg', 'biết nhịp tim đổi thì hình trên giấy đổi ra sao', 'knowing how a changing beat changes the trace', 'b11ck-c1 b11ck-p1 b11ck-p2 b11ck-p3 b11ck-a1'),
-    S('b11-ck-act', 'b11-ecg', 'biết điều gì giúp đo điện tim rõ', 'knowing what gives a clear ECG', 'b11ck-c2 b11ck-p4 b11ck-p5 b11ck-p6 b11ck-a2 b11ck-a3')
+    S('b11-ck-act', 'b11-ecg', 'biết điều gì giúp đo điện tim rõ', 'knowing what gives a clear ECG', 'b11ck-c2 b11ck-p4 b11ck-p5 b11ck-p6 b11ck-a2 b11ck-a3'),
+    S('b11-dk-why', 'b11-disc', 'biết đĩa đệm mất nước hay hút nước', 'knowing when discs lose or gain water', 'b11dk-c1 b11dk-p1 b11dk-p2 b11dk-p3 b11dk-a1'),
+    S('b11-dk-act', 'b11-disc', 'biết giữ gìn cái lưng', 'knowing how to look after your back', 'b11dk-c2 b11dk-p4 b11dk-p5 b11dk-p6 b11dk-a2 b11dk-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
