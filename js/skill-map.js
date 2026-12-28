@@ -1885,7 +1885,9 @@
     S('b11-cm-why', 'b11-camel', 'biết điều gì giữ nước và điều gì làm mất nước', 'telling what saves water from what loses it', 'b11cm-c1 b11cm-p1 b11cm-p2 b11cm-p3 b11cm-a1'),
     S('b11-cm-act', 'b11-camel', 'đoán cách một con vật chịu nóng', 'predicting how an animal copes with heat', 'b11cm-c2 b11cm-p4 b11cm-p5 b11cm-p6 b11cm-a2 b11cm-a3'),
     S('b11-cl-why', 'b11-chameleon', 'phân biệt màu do cấu trúc, do chất màu và tự phát sáng', 'telling structural colour from pigment and from light of its own', 'b11cl-c1 b11cl-p1 b11cl-p2 b11cl-p3 b11cl-a1'),
-    S('b11-cl-act', 'b11-chameleon', 'đoán tắc kè hoa sáng lên, sẫm lại hay giữ màu', 'predicting whether a chameleon brightens, darkens or stays', 'b11cl-c2 b11cl-p4 b11cl-p5 b11cl-p6 b11cl-a2 b11cl-a3')
+    S('b11-cl-act', 'b11-chameleon', 'đoán tắc kè hoa sáng lên, sẫm lại hay giữ màu', 'predicting whether a chameleon brightens, darkens or stays', 'b11cl-c2 b11cl-p4 b11cl-p5 b11cl-p6 b11cl-a2 b11cl-a3'),
+    S('b11-gb-why', 'b11-goosebumps', 'biết lúc nào lông dựng lên và da nổi sần', 'knowing when hairs rise and skin bumps', 'b11gb-c1 b11gb-p1 b11gb-p2 b11gb-p3 b11gb-a1'),
+    S('b11-gb-act', 'b11-goosebumps', 'biết dựng lông giúp gì ở từng loài', 'telling what raised hair does for each animal', 'b11gb-c2 b11gb-p4 b11gb-p5 b11gb-p6 b11gb-a2 b11gb-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1954,7 +1956,9 @@
     S('p12-md-why', 'p12-metal-detector', 'đoán vật nào làm máy dò kêu', 'predicting what sets off a detector', 'p12md-c1 p12md-p1 p12md-p2 p12md-p3 p12md-a1'),
     S('p12-md-act', 'p12-metal-detector', 'phân biệt máy dò dùng dòng xoáy, tia X hay sóng âm', 'telling scanners that use eddy currents, X-rays or sound apart', 'p12md-c2 p12md-p4 p12md-p5 p12md-p6 p12md-a2 p12md-a3'),
     S('p12-gy-why', 'p12-geyser', 'biết điều gì làm điểm sôi cao lên hay thấp xuống', 'knowing what raises or lowers the boiling point', 'p12gy-c1 p12gy-p1 p12gy-p2 p12gy-p3 p12gy-a1'),
-    S('p12-gy-act', 'p12-geyser', 'đoán một miệng nước nóng sẽ phun, đọng hồ hay xì hơi', 'predicting whether a hot vent erupts, pools or steams', 'p12gy-c2 p12gy-p4 p12gy-p5 p12gy-p6 p12gy-a2 p12gy-a3')
+    S('p12-gy-act', 'p12-geyser', 'đoán một miệng nước nóng sẽ phun, đọng hồ hay xì hơi', 'predicting whether a hot vent erupts, pools or steams', 'p12gy-c2 p12gy-p4 p12gy-p5 p12gy-p6 p12gy-a2 p12gy-a3'),
+    S('p12-nd-why', 'p12-neodymium', 'biết điều gì làm nam châm mạnh lên hay yếu đi', 'knowing what makes a magnet stronger or weaker', 'p12nd-c1 p12nd-p1 p12nd-p2 p12nd-p3 p12nd-a1'),
+    S('p12-nd-act', 'p12-neodymium', 'chọn vật liệu từ hợp với công việc', 'picking a magnetic material to suit the job', 'p12nd-c2 p12nd-p4 p12nd-p5 p12nd-p6 p12nd-a2 p12nd-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -2037,7 +2041,9 @@
     S('c12-gz-why', 'c12-glaze', 'biết từng chất trong men làm việc gì', 'knowing what each ingredient of a glaze does', 'c12gz-c1 c12gz-p1 c12gz-p2 c12gz-p3 c12gz-a1'),
     S('c12-gz-act', 'c12-glaze', 'đoán lỗi của men từ cách nung', 'predicting glaze faults from the firing', 'c12gz-c2 c12gz-p4 c12gz-p5 c12gz-p6 c12gz-a2 c12gz-a3'),
     S('c12-hp-why', 'c12-amber', 'đoán giọt nhựa cây thành hổ phách, dở dang hay mất hẳn', 'predicting whether resin becomes amber, stays part way or is lost', 'c12hp-c1 c12hp-p1 c12hp-p2 c12hp-p3 c12hp-a1'),
-    S('c12-hp-act', 'c12-amber', 'phân biệt hổ phách, copal và đồ giả', 'telling amber, copal and fakes apart', 'c12hp-c2 c12hp-p4 c12hp-p5 c12hp-p6 c12hp-a2 c12hp-a3')
+    S('c12-hp-act', 'c12-amber', 'phân biệt hổ phách, copal và đồ giả', 'telling amber, copal and fakes apart', 'c12hp-c2 c12hp-p4 c12hp-p5 c12hp-p6 c12hp-a2 c12hp-a3'),
+    S('c12-dx-why', 'c12-patina', 'đoán đồng sẽ mang màu gì ở từng nơi', 'predicting the colour copper takes on in each place', 'c12dx-c1 c12dx-p1 c12dx-p2 c12dx-p3 c12dx-a1'),
+    S('c12-dx-act', 'c12-patina', 'biết lớp ngoài có che được kim loại không', 'telling whether a surface layer protects the metal', 'c12dx-c2 c12dx-p4 c12dx-p5 c12dx-p6 c12dx-a2 c12dx-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
