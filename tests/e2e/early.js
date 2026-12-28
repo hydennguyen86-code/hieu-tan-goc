@@ -25,6 +25,7 @@ const L = require('./lib');
 const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-senses', course: 'tnxh1', grade: 1 }, { id: 's1-sky', course: 'tnxh1', grade: 1 },
   { id: 's1-plants-animals', course: 'tnxh1', grade: 1 }, { id: 's1-road-safety', course: 'tnxh1', grade: 1 },
   { id: 's1-family-home', course: 'tnxh1', grade: 1 }, { id: 's1-school', course: 'tnxh1', grade: 1 },
+  { id: 's1-healthy-body', course: 'tnxh1', grade: 1 }, { id: 's1-community', course: 'tnxh1', grade: 1 },
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
   { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
   { id: 'm1-add-sub-100', course: 'toan1', grade: 1 }, { id: 'm1-clock-week', course: 'toan1', grade: 1 },
@@ -496,6 +497,24 @@ async function explore(page, id) {
     await tap(page, '[data-tab="predict"]');
     await tap(page, '[data-guess="slow"]');
     await tap(page, '[data-action="show"]');
+  } else if (id === 's1-healthy-body') {
+    await listen(page);
+    await tap(page, '[data-role="step-dry"]');   // nothing washed yet
+    assert.match(await page.textContent('[data-role="hb-msg"]'), /Tay chưa rửa/);
+    for (const step of ['wet', 'soap', 'rub', 'rinse', 'dry']) await tap(page, '[data-role="step-' + step + '"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="guess-soap"]');
+    await tap(page, '[data-role="pred-check"]');
+  } else if (id === 's1-community') {
+    await listen(page);
+    await tap(page, '[data-role="place-market"]');   // a cough: not the market
+    assert.match(await page.textContent('[data-role="cm-msg"]'), /chưa hợp/);
+    await tap(page, '[data-role="place-clinic"]');
+    await tap(page, '[data-role="next-need"]');
+    await tap(page, '[data-role="place-post"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="guess-messy"]');
+    await tap(page, '[data-role="pred-check"]');
   } else if (id === 's1-school') {
     await listen(page);
     await tap(page, '[data-place="yard"]');      // borrowing a book: not the playground

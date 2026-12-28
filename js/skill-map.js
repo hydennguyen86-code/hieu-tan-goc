@@ -1976,7 +1976,11 @@
     S('s1-fh-care', 's1-family-home', 'giúp việc nhà vừa sức và giữ nhà gọn', 'helping with small jobs and keeping home tidy', 'w-help p-room p-whatif a-home-size'),
     S('s1-fh-safety', 's1-family-home', 'an toàn với đồ nóng, đồ sắc và ổ điện', 'staying safe with hot things, sharp things and sockets', 'w-socket p-error p-chore a-glass'),
     S('s1-sc-places-people', 's1-school', 'các nơi, mọi người và đồ dùng chung ở trường', 'places, people and shared things at school', 'w-places w-people p-cleaner a-desk'),
-    S('s1-sc-safe-play', 's1-school', 'đi lại, chơi an toàn và tìm người giúp ở trường', 'moving and playing safely and asking for help at school', 'p-error p-whatif p-stairs a-lost')
+    S('s1-sc-safe-play', 's1-school', 'đi lại, chơi an toàn và tìm người giúp ở trường', 'moving and playing safely and asking for help at school', 'p-error p-whatif p-stairs a-lost'),
+    S('s1-hb-hygiene', 's1-healthy-body', 'rửa tay bằng xà phòng và đánh răng đúng lúc', 'washing hands with soap and brushing teeth at the right times', 'w-when w-teeth p-error p-brush-time a-eat'),
+    S('s1-hb-habits', 's1-healthy-body', 'ăn nhiều loại thức ăn, ngủ đủ, hỏi trước khi ăn món lạ', 'eating varied food, sleeping enough, asking before new food', 'p-food p-whatif a-allergy'),
+    S('s1-cm-places-jobs', 's1-community', 'nơi chung quanh nhà và việc của mọi người ở đó', 'shared places near home and the jobs people do there', 'w-place p-jobs p-rural'),
+    S('s1-cm-care-customs', 's1-community', 'giữ sạch nơi chung, đón Tết và cách làm khi bị lạc', 'keeping shared places clean, celebrating Tet and what to do when lost', 'w-clean p-error p-whatif a-lost a-tet')
   ];
   var tnxh3 = [
     S('s3-pp-parts', 's3-plant-parts', 'chức năng của rễ, thân, lá, hoa, quả, hạt', 'jobs of roots, stem, leaves, flowers, fruit and seeds', 'c-roots c-minerals p-jobs p-water-path p-roots'),
