@@ -2826,6 +2826,18 @@ KL.defineManifest({
     { id: 'c12-hydrangea', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Cùng một cành, hai màu hoa', en: 'One cutting, two colours' },
       ref: { vi: 'Hoá học 12 · Phức chất: cẩm tú cầu đổi màu (mở rộng)', en: 'Chemistry 12 · Complexes: hydrangeas change colour (extension)' },
-      prerequisites: ['c12-complex', 'c12-metals'], related: ['c12-transition', 'c12-water', 'c11-ph', 'c11-secretink'] }
+      prerequisites: ['c12-complex', 'c12-metals'], related: ['c12-transition', 'c12-water', 'c11-ph', 'c11-secretink'] },
+    { id: 'p12-smokealarm', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Chiếc hộp thức canh cả đêm', en: 'The box that stays up all night' },
+      ref: { vi: 'Vật lí 12 · Phóng xạ: máy báo khói (mở rộng)', en: 'Physics 12 · Radioactivity: smoke alarms (extension)' },
+      prerequisites: ['p12-nucleus', 'p12-radioactivity'], related: ['p12-nuclear-power', 'c9-fuels'] },
+    { id: 'b10-rainsmell', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hít một hơi cơn mưa đầu mùa', en: 'A deep breath of the first rain' },
+      ref: { vi: 'Sinh học 10 · Vi sinh vật: mùi đất sau mưa (mở rộng)', en: 'Biology 10 · Microbes: the smell of rain (extension)' },
+      prerequisites: ['b10-prokaryote', 'b10-microbes'], related: ['b10-odour', 'b10-cleanup'] },
+    { id: 'c12-cottoncandy', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Đám mây làm từ hai muỗng đường', en: 'A cloud from two spoons of sugar' },
+      ref: { vi: 'Hoá học 12 · Carbohydrate: kẹo bông (mở rộng)', en: 'Chemistry 12 · Carbohydrates: cotton candy (extension)' },
+      prerequisites: ['c12-glucose', 'c12-sucrose'], related: ['c12-sweetener', 'c12-maillard', 'c12-silk'] }
   ]
 });
