@@ -1565,7 +1565,9 @@
     S('p10-bo-why', 'p10-boomerang', 'so tốc độ của từng điểm trên vật vừa đi vừa xoay', 'comparing speeds of points on a moving, spinning body', 'p10bo-c1 p10bo-p1 p10bo-p2 p10bo-p3 p10bo-a1'),
     S('p10-bo-act', 'p10-boomerang', 'đoán một cú ném boomerang sẽ bay ra sao', 'predicting how a boomerang throw will fly', 'p10bo-c2 p10bo-p4 p10bo-p5 p10bo-p6 p10bo-a2 p10bo-a3'),
     S('p10-cf-why', 'p10-catfall', 'đoán vật dễ xoay hay khó xoay', 'predicting whether a thing is easy or hard to turn', 'p10cf-c1 p10cf-p1 p10cf-p2 p10cf-p3 p10cf-a1'),
-    S('p10-cf-act', 'p10-catfall', 'biết một vật xoay được nhờ đâu', 'telling what lets a thing turn', 'p10cf-c2 p10cf-p4 p10cf-p5 p10cf-p6 p10cf-a2 p10cf-a3')
+    S('p10-cf-act', 'p10-catfall', 'biết một vật xoay được nhờ đâu', 'telling what lets a thing turn', 'p10cf-c2 p10cf-p4 p10cf-p5 p10cf-p6 p10cf-a2 p10cf-a3'),
+    S('p10-oc-why', 'p10-screw', 'biết ren dùng để giữ hay để đẩy', 'telling if a thread holds or moves things', 'p10oc-c1 p10oc-p1 p10oc-p2 p10oc-p3 p10oc-a1'),
+    S('p10-oc-act', 'p10-screw', 'đoán con ốc chặt hơn hay lỏng hơn', 'predicting if a bolt gets tighter or looser', 'p10oc-c2 p10oc-p4 p10oc-p5 p10oc-p6 p10oc-a2 p10oc-a3')
   ];
 
   var hh10 = [
@@ -1915,7 +1917,9 @@
     S('b11-yw-why', 'b11-yawn', 'đoán điều gì làm người ta ngáp nhiều hay ít', 'predicting what makes people yawn more or less', 'b11yw-c1 b11yw-p1 b11yw-p2 b11yw-p3 b11yw-a1'),
     S('b11-yw-act', 'b11-yawn', 'phân biệt ngáp tự có, ngáp lây và dấu hiệu nguy hiểm', 'telling a built-in yawn, a caught yawn and a danger sign apart', 'b11yw-c2 b11yw-p4 b11yw-p5 b11yw-p6 b11yw-a2 b11yw-a3'),
     S('b11-ti-why', 'b11-tickle', 'biết cú chạm nào não đoán trước được', 'telling which touches the brain sees coming', 'b11ti-c1 b11ti-p1 b11ti-p2 b11ti-p3 b11ti-a1'),
-    S('b11-ti-act', 'b11-tickle', 'phân biệt các kiểu nhột', 'telling the kinds of tickle apart', 'b11ti-c2 b11ti-p4 b11ti-p5 b11ti-p6 b11ti-a2 b11ti-a3')
+    S('b11-ti-act', 'b11-tickle', 'phân biệt các kiểu nhột', 'telling the kinds of tickle apart', 'b11ti-c2 b11ti-p4 b11ti-p5 b11ti-p6 b11ti-a2 b11ti-a3'),
+    S('b11-vb-why', 'b11-bruise', 'đoán màu vết bầm là do cái gì', 'working out what makes a bruise’s colour', 'b11vb-c1 b11vb-p1 b11vb-p2 b11vb-p3 b11vb-a1'),
+    S('b11-vb-act', 'b11-bruise', 'biết lúc nào vết bầm cần đi khám', 'knowing when a bruise needs a doctor', 'b11vb-c2 b11vb-p4 b11vb-p5 b11vb-p6 b11vb-a2 b11vb-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2085,7 +2089,9 @@
     S('c12-cl-why', 'c12-contactlens', 'biết thói quen nào hại mắt khi đeo kính áp tròng', 'telling safe contact lens habits from harmful ones', 'c12cl-c1 c12cl-p1 c12cl-p2 c12cl-p3 c12cl-a1'),
     S('c12-cl-act', 'c12-contactlens', 'đoán oxygen đi qua vật liệu bằng lối nào', 'predicting how oxygen crosses a material', 'c12cl-c2 c12cl-p4 c12cl-p5 c12cl-p6 c12cl-a2 c12cl-a3'),
     S('c12-xs-why', 'c12-shrimp', 'đoán màu của món ăn từ đâu ra', 'working out where a food’s colour comes from', 'c12xs-c1 c12xs-p1 c12xs-p2 c12xs-p3 c12xs-a1'),
-    S('c12-xs-act', 'c12-shrimp', 'biết protein bung ra, bị cắt hay còn nguyên', 'telling if protein is unfolded, cut or intact', 'c12xs-c2 c12xs-p4 c12xs-p5 c12xs-p6 c12xs-a2 c12xs-a3')
+    S('c12-xs-act', 'c12-shrimp', 'biết protein bung ra, bị cắt hay còn nguyên', 'telling if protein is unfolded, cut or intact', 'c12xs-c2 c12xs-p4 c12xs-p5 c12xs-p6 c12xs-a2 c12xs-a3'),
+    S('c12-kc-why', 'c12-gum', 'đoán thứ mình nhai sẽ tan hay còn', 'predicting whether something chewed dissolves', 'c12kc-c1 c12kc-p1 c12kc-p2 c12kc-p3 c12kc-a1'),
+    S('c12-kc-act', 'c12-gum', 'nhận ra polymer tự nhiên và nhân tạo', 'telling natural and man-made polymers apart', 'c12kc-c2 c12kc-p4 c12kc-p5 c12kc-p6 c12kc-a2 c12kc-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [

@@ -2874,6 +2874,18 @@ KL.defineManifest({
     { id: 'b11-tickle', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Tự cù mình mà chẳng nhột', en: 'The tickle you cannot give yourself' },
       ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: chuyện nhột (mở rộng)', en: 'Biology 11 · Animal responses: tickling (extension)' },
-      prerequisites: ['b11-nerve'], related: ['b11-pain', 'b11-carsick'] }
+      prerequisites: ['b11-nerve'], related: ['b11-pain', 'b11-carsick'] },
+    { id: 'p10-screw', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Con ốc nhỏ, sức kẹp lớn', en: 'A small bolt with a big grip' },
+      ref: { vi: 'Vật lí 10 · Công và năng lượng: ren ốc (mở rộng)', en: 'Physics 10 · Work and energy: screw threads (extension)' },
+      prerequisites: ['p10-work', 'p10-friction', 'p10-moment'], related: ['p10-bow'] },
+    { id: 'c12-gum', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cục kẹo nhai hoài không hết', en: 'The sweet that never runs out' },
+      ref: { vi: 'Hoá học 12 · Polymer: kẹo cao su (mở rộng)', en: 'Chemistry 12 · Polymers: chewing gum (extension)' },
+      prerequisites: ['c12-polymer'], related: ['c12-sweetener', 'c12-gluten'] },
+    { id: 'b11-bruise', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vết bầm tím rồi xanh rồi vàng', en: 'Purple, then green, then yellow' },
+      ref: { vi: 'Sinh học 11 · Tuần hoàn và miễn dịch: vết bầm (mở rộng)', en: 'Biology 11 · Circulation and immunity: bruises (extension)' },
+      prerequisites: ['b11-clotting', 'b11-immunity'], related: ['b11-tattoo', 'b11-pain'] }
   ]
 });
