@@ -1561,7 +1561,9 @@
     S('p10-ic-why', 'p10-skate', 'biết điều gì làm mặt sàn trơn hay bám hơn', 'knowing what makes a surface slip or grip', 'p10ic-c1 p10ic-p1 p10ic-p2 p10ic-p3 p10ic-a1'),
     S('p10-ic-act', 'p10-skate', 'đoán người trượt băng nhanh lên, lướt đều hay dừng', 'predicting whether a skater speeds up, glides or stops', 'p10ic-c2 p10ic-p4 p10ic-p5 p10ic-p6 p10ic-a2 p10ic-a3'),
     S('p10-si-why', 'p10-siphon', 'đoán nước trong xi phông chảy về phía nào', 'predicting which way a siphon flows', 'p10si-c1 p10si-p1 p10si-p2 p10si-p3 p10si-a1'),
-    S('p10-si-act', 'p10-siphon', 'phân biệt xi phông với dòng chảy thường và máy bơm', 'telling a siphon from plain flow and pumps', 'p10si-c2 p10si-p4 p10si-p5 p10si-p6 p10si-a2 p10si-a3')
+    S('p10-si-act', 'p10-siphon', 'phân biệt xi phông với dòng chảy thường và máy bơm', 'telling a siphon from plain flow and pumps', 'p10si-c2 p10si-p4 p10si-p5 p10si-p6 p10si-a2 p10si-a3'),
+    S('p10-bo-why', 'p10-boomerang', 'so tốc độ của từng điểm trên vật vừa đi vừa xoay', 'comparing speeds of points on a moving, spinning body', 'p10bo-c1 p10bo-p1 p10bo-p2 p10bo-p3 p10bo-a1'),
+    S('p10-bo-act', 'p10-boomerang', 'đoán một cú ném boomerang sẽ bay ra sao', 'predicting how a boomerang throw will fly', 'p10bo-c2 p10bo-p4 p10bo-p5 p10bo-p6 p10bo-a2 p10bo-a3')
   ];
 
   var hh10 = [
@@ -1665,7 +1667,9 @@
     S('b10-gk-why', 'b10-tail', 'đoán bộ phận bị mất mọc lại tới đâu', 'predicting how much of a lost part returns', 'b10gk-c1 b10gk-p1 b10gk-p2 b10gk-p3 b10gk-a1'),
     S('b10-gk-act', 'b10-tail', 'xếp các chặng tái sinh: chia rồi biệt hoá', 'ordering regrowth: divide, then specialise', 'b10gk-c2 b10gk-p4 b10gk-p5 b10gk-p6 b10gk-a2 b10gk-a3'),
     S('b10-wa-why', 'b10-wart', 'nhận ra cách mụn cóc lây và không lây', 'telling how warts do and do not spread', 'b10wa-c1 b10wa-p1 b10wa-p2 b10wa-p3 b10wa-a1'),
-    S('b10-wa-act', 'b10-wart', 'phân biệt mụn cóc, chai da và nốt cần đi khám', 'telling a wart, a callus and a spot that needs a doctor', 'b10wa-c2 b10wa-p4 b10wa-p5 b10wa-p6 b10wa-a2 b10wa-a3')
+    S('b10-wa-act', 'b10-wart', 'phân biệt mụn cóc, chai da và nốt cần đi khám', 'telling a wart, a callus and a spot that needs a doctor', 'b10wa-c2 b10wa-p4 b10wa-p5 b10wa-p6 b10wa-a2 b10wa-a3'),
+    S('b10-se-why', 'b10-saltedegg', 'biết nước đi về phía nào khi hai bên khác độ đậm đặc', 'telling which way water moves between unequal concentrations', 'b10se-c1 b10se-p1 b10se-p2 b10se-p3 b10se-a1'),
+    S('b10-se-act', 'b10-saltedegg', 'đoán lòng đỏ đã đông tới đâu', 'predicting how far a yolk has set', 'b10se-c2 b10se-p4 b10se-p5 b10se-p6 b10se-a2 b10se-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
@@ -2055,7 +2059,9 @@
     S('c12-hp-why', 'c12-amber', 'đoán giọt nhựa cây thành hổ phách, dở dang hay mất hẳn', 'predicting whether resin becomes amber, stays part way or is lost', 'c12hp-c1 c12hp-p1 c12hp-p2 c12hp-p3 c12hp-a1'),
     S('c12-hp-act', 'c12-amber', 'phân biệt hổ phách, copal và đồ giả', 'telling amber, copal and fakes apart', 'c12hp-c2 c12hp-p4 c12hp-p5 c12hp-p6 c12hp-a2 c12hp-a3'),
     S('c12-dx-why', 'c12-patina', 'đoán đồng sẽ mang màu gì ở từng nơi', 'predicting the colour copper takes on in each place', 'c12dx-c1 c12dx-p1 c12dx-p2 c12dx-p3 c12dx-a1'),
-    S('c12-dx-act', 'c12-patina', 'biết lớp ngoài có che được kim loại không', 'telling whether a surface layer protects the metal', 'c12dx-c2 c12dx-p4 c12dx-p5 c12dx-p6 c12dx-a2 c12dx-a3')
+    S('c12-dx-act', 'c12-patina', 'biết lớp ngoài có che được kim loại không', 'telling whether a surface layer protects the metal', 'c12dx-c2 c12dx-p4 c12dx-p5 c12dx-p6 c12dx-a2 c12dx-a3'),
+    S('c12-hg-why', 'c12-hydrangea', 'đoán màu cẩm tú cầu từ giống và loại đất', 'predicting hydrangea colour from kind and soil', 'c12hg-c1 c12hg-p1 c12hg-p2 c12hg-p3 c12hg-a1'),
+    S('c12-hg-act', 'c12-hydrangea', 'nhận ra nhôm đang ở dạng ion, kết tủa hay phức', 'telling whether aluminium is an ion, a solid or a complex', 'c12hg-c2 c12hg-p4 c12hg-p5 c12hg-p6 c12hg-a2 c12hg-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
