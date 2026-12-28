@@ -2646,6 +2646,18 @@ KL.defineManifest({
     { id: 'p11-hologram', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Tấm kính có con tàu', en: 'The plate with a ship in it' },
       ref: { vi: 'Vật lí 11 · Sóng: toàn ảnh, giao thoa và nhiễu xạ (mở rộng)', en: 'Physics 11 · Waves: holograms, interference and diffraction (extension)' },
-      prerequisites: ['p11-interference', 'p11-diffraction'], related: ['p11-bubble', 'p11-polarised'] }
+      prerequisites: ['p11-interference', 'p11-diffraction'], related: ['p11-bubble', 'p11-polarised'] },
+    { id: 'p10-gyro', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bánh xe treo một đầu', en: 'The wheel hung by one end' },
+      ref: { vi: 'Vật lí 10 · Chuyển động tròn: con quay và tiến động (mở rộng)', en: 'Physics 10 · Circular motion: gyroscopes and precession (extension)' },
+      prerequisites: ['p10-moment', 'p10-circular'], related: ['p10-stability', 'p10-coriolis'] },
+    { id: 'c10-cloudseed', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Bột vàng trong đám mây', en: 'Yellow powder in a cloud' },
+      ref: { vi: 'Hoá học 10 · Halogen: bạc iodide và mưa nhân tạo (mở rộng)', en: 'Chemistry 10 · Halogens: silver iodide and artificial rain (extension)' },
+      prerequisites: ['c10-halogens', 'c10-intermolecular'], related: ['p12-latent', 'c10-entropy'] },
+    { id: 'b12-telomere', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đĩa tế bào ngừng ở lần năm mươi', en: 'The dish that stopped at fifty' },
+      ref: { vi: 'Sinh học 12 · Nhiễm sắc thể: đầu mút và số lần chia (mở rộng)', en: 'Biology 12 · Chromosomes: telomeres and the division limit (extension)' },
+      prerequisites: ['b12-dna', 'b12-chromosome'], related: ['b10-cancer', 'b12-epigenetics'] }
   ]
 });
