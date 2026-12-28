@@ -1986,7 +1986,11 @@
     S('m2-nl-read', 'm2-number-line', 'đọc tia số: xem mỗi vạch hơn nhau mấy, bên phải lớn hơn', 'reading number lines: find the step, right means larger', 'p-step-5 p-connect-10'),
     S('m2-nl-next', 'm2-number-line', 'tìm số liền trước, số liền sau', 'finding the numbers just before and just after', 'w-prev-basic w-next-basic p-find-err p-whatif-ten a-book-page a-cinema-seat'),
     S('m2-sp-sum', 'm2-sum-parts', 'dùng đúng tên số hạng và tổng', 'using the names addend and sum', 'w-find-sum p-whatif-addend p-connect-word'),
-    S('m2-sp-diff', 'm2-sum-parts', 'dùng đúng tên số bị trừ, số trừ và hiệu', 'using the names minuend, subtrahend and difference', 'w-pick-diff-expr p-find-err p-compute-diff a-basket-subtrahend a-sticks-diff')
+    S('m2-sp-diff', 'm2-sum-parts', 'dùng đúng tên số bị trừ, số trừ và hiệu', 'using the names minuend, subtrahend and difference', 'w-pick-diff-expr p-find-err p-compute-diff a-basket-subtrahend a-sticks-diff'),
+    S('m2-pt-identify', 'm2-points-lines', 'phân biệt đoạn thẳng, đường thẳng, đường cong', 'telling segments, straight lines and curves apart', 'w-seg p1 p3 a2'),
+    S('m2-pt-collinear', 'm2-points-lines', 'nhận ra ba điểm thẳng hàng', 'spotting three points in one line', 'w-col p2 p4 a1'),
+    S('m2-tp-mul', 'm2-times-parts', 'dùng đúng tên thừa số và tích', 'using the names factor and product', 'w-mul p1 p4 a2'),
+    S('m2-tp-div', 'm2-times-parts', 'dùng đúng tên số bị chia, số chia và thương', 'using the names dividend, divisor and quotient', 'w-div p2 p3 a1')
   ];
   var tnxh2 = [
     S('s2-hb-home', 's2-habitats', 'con vật, cây hợp với nơi sống', 'how living things fit their homes', 'w-duck-feet p-water-plant p-crab p-both'),

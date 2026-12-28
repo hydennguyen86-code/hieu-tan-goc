@@ -42,6 +42,7 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 's2-bones-muscles', course: 'tnxh2', grade: 2 }, { id: 's2-breathing', course: 'tnxh2', grade: 2 },
   { id: 's2-family-work', course: 'tnxh2', grade: 2 }, { id: 's2-traffic-signs', course: 'tnxh2', grade: 2 },
   { id: 's2-urinary', course: 'tnxh2', grade: 2 }, { id: 's2-shopping', course: 'tnxh2', grade: 2 },
+  { id: 'm2-points-lines', course: 'toan2', grade: 2 }, { id: 'm2-times-parts', course: 'toan2', grade: 2 },
   { id: 'm2-number-line', course: 'toan2', grade: 2 }, { id: 'm2-sum-parts', course: 'toan2', grade: 2 },
   { id: 's2-home-safety', course: 'tnxh2', grade: 2 }, { id: 's2-school-events', course: 'tnxh2', grade: 2 }];
 const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
@@ -512,6 +513,27 @@ async function explore(page, id) {
     await tap(page, '[data-role="check-predict"]');   // no guess yet
     await tap(page, '[data-role="guess-more"]');
     await tap(page, '[data-role="check-predict"]');
+  } else if (id === 'm2-points-lines') {
+    await listen(page);
+    const board = '[data-role="pl-board"]';
+    for (const k of ['pt-A', 'pt-B', 'pt-D', 'btn-place']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-collinear'), '0');
+    for (const k of ['btn-reset', 'pt-A', 'pt-D', 'pt-H', 'btn-place']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-collinear'), '1');
+    for (const k of ['tab-predict', 'guess-no', 'btn-pred-check']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-pred-checked'), '1');
+  } else if (id === 'm2-times-parts') {
+    await listen(page);
+    const board = '[data-role="tp-board"]';
+    await tap(page, '[data-role="term-product"]');
+    await tap(page, '[data-role="slot-0"]');          // a factor is not the product
+    assert.equal(await page.getAttribute(board, 'data-matched'), '0');
+    for (const k of ['slot-2', 'term-factor', 'slot-0', 'slot-1']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-matched'), '3');
+    for (const k of ['btn-next', 'btn-next', 'term-dividend', 'slot-0', 'term-divisor', 'slot-1', 'term-quotient', 'slot-2']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-matched'), '3');
+    for (const k of ['tab-predict', 'guess-1', 'btn-add']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-added'), '1');
   } else if (id === 'm2-number-line') {
     await listen(page);
     const board = '[data-role="nl-board"]';
