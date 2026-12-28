@@ -17,7 +17,7 @@ const E = require('./early');
 const REAL = !!process.env.REAL;
 // In unlock order (m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole; the grade-2
 // lessons after m2-add-sub-20 need it). LESSONS=a,b to pick; GRADES=1 or 2 to run one grade. Each grade has its own learner.
-const ALL = { 1: ['m1-numbers-10', 's1-senses', 's1-sky', 's1-plants-animals', 's1-road-safety', 'm1-compare', 'm1-part-whole', 'm1-add-sub-10', 'm1-shapes', 'm1-numbers-100'], 2: ['m2-add-sub-20', 'm2-more-less', 'm2-kg-litre', 'm2-add-sub-100', 'm2-times-2-5', 'm2-numbers-1000', 'm2-clock', 'm2-lengths', 'm2-lines-solids', 's2-habitats', 's2-seasons', 's2-floods-landslides'] };
+const ALL = { 1: ['m1-numbers-10', 's1-senses', 's1-sky', 's1-plants-animals', 's1-road-safety', 'm1-compare', 'm1-part-whole', 'm1-add-sub-10', 'm1-shapes', 'm1-numbers-100'], 2: ['m2-add-sub-20', 'm2-more-less', 'm2-kg-litre', 'm2-add-sub-100', 'm2-times-2-5', 'm2-numbers-1000', 'm2-clock', 'm2-lengths', 'm2-lines-solids', 's2-habitats', 's2-seasons', 's2-floods-landslides', 's2-bones-muscles', 's2-breathing'] };
 const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
 const PICK = process.env.LESSONS ? process.env.LESSONS.split(',') : null;
 

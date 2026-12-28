@@ -34,7 +34,7 @@ const numeric = (id, answer, errors) => {
 
 /** Kĩ năng → bài gốc. js/skill-map.js lúc soạn chưa có kĩ năng s2-*; khi điều phối thêm vào thì hai bên phải khớp. */
 const SKILLS = { 's2-hb-home': 's2-habitats', 's2-hb-keep': 's2-habitats', 's2-se-know': 's2-seasons', 's2-se-wear': 's2-seasons' };
-const MAPPED = plain(KL.skillMap.tnxh2 || []).filter((s) => !/^s2-fl-/.test(s.id));   // bộ này soạn trước bài s2-floods-landslides
+const MAPPED = plain(KL.skillMap.tnxh2 || []).filter((s) => !/^s2-(fl|bm|br)-/.test(s.id));   // bộ này soạn trước bài s2-floods-landslides
 if (MAPPED.length) test('mã kĩ năng khớp js/skill-map.js', () => assert.deepEqual(Object.fromEntries(MAPPED.map((s) => [s.id, s.lesson])), SKILLS));
 
 test('khung: mỗi bộ 6–12 câu, phủ mọi kĩ năng, mỗi kĩ năng 2 câu, xem lại đúng bài', () => {

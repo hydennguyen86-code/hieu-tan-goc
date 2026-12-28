@@ -1940,7 +1940,11 @@
     S('s2-se-know', 's2-seasons', 'các mùa ở miền Bắc và miền Nam', 'the seasons in the North and the South', 'w-south w-winter p-four p-snow'),
     S('s2-se-wear', 's2-seasons', 'mặc và sinh hoạt hợp thời tiết', 'dressing and living with the weather', 'p-thin p-summer a-rain a-winter'),
     S('s2-fl-cause', 's2-floods-landslides', 'vì sao có lũ, sạt lở và cây giúp gì', 'why floods and landslides happen and how trees help', 'w-roots p-cut p-trees'),
-    S('s2-fl-safety', 's2-floods-landslides', 'nhận ra dấu hiệu nguy hiểm và giữ an toàn khi có lũ', 'spotting warning signs and staying safe in floods', 'w-after-rain p-wade p-far a-alert a-crack')
+    S('s2-fl-safety', 's2-floods-landslides', 'nhận ra dấu hiệu nguy hiểm và giữ an toàn khi có lũ', 'spotting warning signs and staying safe in floods', 'w-after-rain p-wade p-far a-alert a-crack'),
+    S('s2-bm-structure', 's2-bones-muscles', 'xương, khớp và việc nâng đỡ, che chở cơ thể', 'bones and joints, support and protection', 'w-rib-guard p-bend-err p-grow-whatif p-skull-guard'),
+    S('s2-bm-muscles', 's2-bones-muscles', 'cơ kéo xương và giữ xương, cơ khoẻ', 'muscles pulling bones, and keeping them healthy', 'w-muscle-where p-biceps-pull a-backpack a-sit-desk'),
+    S('s2-br-air', 's2-breathing', 'đường đi của không khí và hai lá phổi', 'the path of air and the two lungs', 'w-path-order p-chest-in p-lung-count'),
+    S('s2-br-care', 's2-breathing', 'nhịp thở và giữ gìn đường thở', 'breathing pace and caring for the airways', 'w-sleep-myth p-hold-err p-run-whatif a-dust-road a-nose-bead')
   ];
   var tnxh1 = [
     S('s1-sn-organs', 's1-senses', 'nhận biết năm giác quan và bộ phận tương ứng', 'identifying the five senses and their organs', 'w-bell w-still p-blocked-nose p-covered-ears'),

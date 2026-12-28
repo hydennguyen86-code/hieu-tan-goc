@@ -31,7 +31,8 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 'm2-times-2-5', course: 'toan2', grade: 2 }, { id: 'm2-numbers-1000', course: 'toan2', grade: 2 },
   { id: 'm2-clock', course: 'toan2', grade: 2 }, { id: 'm2-lengths', course: 'toan2', grade: 2 }, { id: 'm2-lines-solids', course: 'toan2', grade: 2 },
   { id: 's2-habitats', course: 'tnxh2', grade: 2 }, { id: 's2-seasons', course: 'tnxh2', grade: 2 },
-  { id: 's2-floods-landslides', course: 'tnxh2', grade: 2 }];
+  { id: 's2-floods-landslides', course: 'tnxh2', grade: 2 },
+  { id: 's2-bones-muscles', course: 'tnxh2', grade: 2 }, { id: 's2-breathing', course: 'tnxh2', grade: 2 }];
 const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
 const LESSONS = (process.env.LESSONS ? ALL.filter((l) => process.env.LESSONS.split(',').indexOf(l.id) >= 0) : ALL).filter((l) => GRADES.indexOf(l.grade) >= 0);
 const NAME = { 1: 'Bin', 2: 'Na' };
@@ -369,6 +370,26 @@ async function explore(page, id) {
     assert.equal(await page.getAttribute(face, 'data-revealed'), 'yes');
     await tap(page, '[data-role="tab"][data-tab="afternoon"]');
     await tap(page, '[data-role="pm-opt"][data-val="15"]');
+  } else if (id === 's2-bones-muscles') {
+    await listen(page);
+    for (let i = 0; i < 4; i++) await tap(page, '[data-role="bend-arm"]');   // one tap more than needed
+    assert.match(await page.textContent('[data-role="bm-msg"]'), /gập hết cỡ/);
+    await tap(page, '[data-role="tab-guess"]');
+    await tap(page, '[data-role="test-joint"]');   // no guess yet
+    assert.equal(await page.getAttribute('[data-role="bm-board"]', 'data-tested'), '0');
+    await tap(page, '[data-role="guess-yes"]');
+    await tap(page, '[data-role="test-joint"]');
+    assert.equal(await page.getAttribute('[data-role="bm-board"]', 'data-tested'), '1');
+  } else if (id === 's2-breathing') {
+    await listen(page);
+    await tap(page, '[data-role="btn-in"]');
+    await tap(page, '[data-role="btn-out"]');
+    await tap(page, '[data-role="tab-pace"]');
+    await tap(page, '[data-role="test-pace"]');   // no guess yet
+    assert.equal(await page.getAttribute('[data-role="br-board"]', 'data-tested'), '0');
+    await tap(page, '[data-role="guess-slower"]');
+    await tap(page, '[data-role="test-pace"]');
+    assert.equal(await page.getAttribute('[data-role="br-board"]', 'data-tested'), '1');
   } else if (id === 's2-floods-landslides') {
     await listen(page);
     const hill = '[data-role="fl-svg"]';
