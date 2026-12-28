@@ -654,6 +654,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 1 mới, phần 4 (toan1-, tnxh1-bai-moi-4.js): mỗi kỹ năng 2 câu. */
+    'luyen-toan1-bm-khoi': T({ 'm1-so-identify': 'm1-so-identify-tt1 m1-so-identify-tt2', 'm1-so-count': 'm1-so-count-tt1 m1-so-count-tt2' }),
+    'luyen-toan1-bm-loi-van': T({ 'm1-wp-choose': 'm1-wp-choose-tt1 m1-wp-choose-tt2', 'm1-wp-answer': 'm1-wp-answer-tt1 m1-wp-answer-tt2' }),
+    'luyen-tnxh1-bm-thoi-tiet': T({ 's1-we-observe': 's1-we-observe-tt1 s1-we-observe-tt2', 's1-we-prepare': 's1-we-prepare-tt1 s1-we-prepare-tt2' }),
+    'luyen-tnxh1-bm-bo-phan': T({ 's1-bp-parts': 's1-bp-parts-tt1 s1-bp-parts-tt2', 's1-bp-team': 's1-bp-team-tt1 s1-bp-team-tt2' }),
     /* Bộ luyện cho bốn bài lớp 1 mới, phần 3 (toan1-, tnxh1-bai-moi-3.js): mỗi kỹ năng 2 câu. */
     'luyen-toan1-bm-do-dai': T({ 'm1-lc-compare': 'm1-lc-compare-tt1 m1-lc-compare-tt2', 'm1-lc-ruler': 'm1-lc-ruler-tt1 m1-lc-ruler-tt2' }),
     'luyen-toan1-bm-vi-tri': T({ 'm1-ps-grid': 'm1-ps-grid-tt1 m1-ps-grid-tt2', 'm1-ps-order': 'm1-ps-order-tt1 m1-ps-order-tt2' }),
