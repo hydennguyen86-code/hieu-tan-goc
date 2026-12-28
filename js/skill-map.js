@@ -1748,7 +1748,9 @@
     S('c11-gu-why', 'c11-mirror', 'biết hai thứ là một hay là cặp trái phải', 'telling one thing from a left–right pair', 'c11gu-c1 c11gu-p1 c11gu-p2 c11gu-p3 c11gu-a1'),
     S('c11-gu-act', 'c11-mirror', 'đoán phản ứng ra một dạng hay cả hai', 'judging if a reaction gives one form or both', 'c11gu-c2 c11gu-p4 c11gu-p5 c11gu-p6 c11gu-a2 c11gu-a3'),
     S('c11-bq-why', 'c11-preservative', 'đoán benzoate mạnh hay yếu theo pH', 'predicting how well benzoate works at a pH', 'c11bq-c1 c11bq-p1 c11bq-p2 c11bq-p3 c11bq-a1'),
-    S('c11-bq-act', 'c11-preservative', 'nhận ra món ăn được giữ bằng cách nào', 'telling in which way a food is kept', 'c11bq-c2 c11bq-p4 c11bq-p5 c11bq-p6 c11bq-a2 c11bq-a3')
+    S('c11-bq-act', 'c11-preservative', 'nhận ra món ăn được giữ bằng cách nào', 'telling in which way a food is kept', 'c11bq-c2 c11bq-p4 c11bq-p5 c11bq-p6 c11bq-a2 c11bq-a3'),
+    S('c11-br-why', 'c11-flush', 'đọc công thức ra alcohol, aldehyde hay acid', 'reading a formula as alcohol, aldehyde or acid', 'c11br-c1 c11br-p1 c11br-p2 c11br-p3 c11br-a1'),
+    S('c11-br-act', 'c11-flush', 'xét một lời đồn về rượu bia', 'weighing a popular claim about alcohol', 'c11br-c2 c11br-p4 c11br-p5 c11br-p6 c11br-a2 c11br-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1835,7 +1837,9 @@
     S('b11-dc-why', 'b11-migration', 'biết chim nhìn được gì để tìm hướng', 'knowing what a bird can see to steer by', 'b11dc-c1 b11dc-p1 b11dc-p2 b11dc-p3 b11dc-a1'),
     S('b11-dc-act', 'b11-migration', 'phân biệt đường bay bẩm sinh và học được', 'telling inborn routes from learnt ones', 'b11dc-c2 b11dc-p4 b11dc-p5 b11dc-p6 b11dc-a2 b11dc-a3'),
     S('b11-hc-why', 'b11-hiccup', 'phân biệt phản xạ với việc mình ra lệnh', 'telling a reflex from an action you order', 'b11hc-c1 b11hc-p1 b11hc-p2 b11hc-p3 b11hc-a1'),
-    S('b11-hc-act', 'b11-hiccup', 'biết cơn nấc nào chờ được, cơn nào cần khám', 'knowing which hiccups can wait and which need care', 'b11hc-c2 b11hc-p4 b11hc-p5 b11hc-p6 b11hc-a2 b11hc-a3')
+    S('b11-hc-act', 'b11-hiccup', 'biết cơn nấc nào chờ được, cơn nào cần khám', 'knowing which hiccups can wait and which need care', 'b11hc-c2 b11hc-p4 b11hc-p5 b11hc-p6 b11hc-a2 b11hc-a3'),
+    S('b11-hk-why', 'b11-heatstroke', 'nhận ra nóng thường, kiệt sức hay sốc nhiệt', 'telling plain heat, exhaustion and heatstroke apart', 'b11hk-c1 b11hk-p1 b11hk-p2 b11hk-p3 b11hk-a1'),
+    S('b11-hk-act', 'b11-heatstroke', 'biết việc nào thật sự làm mát cơ thể', 'knowing what really cools the body', 'b11hk-c2 b11hk-p4 b11hk-p5 b11hk-p6 b11hk-a2 b11hk-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1894,7 +1898,9 @@
     S('p12-ls-why', 'p12-laser', 'đoán photon bị nuốt hay được nhân đôi', 'predicting whether a photon is swallowed or doubled', 'p12ls-c1 p12ls-p1 p12ls-p2 p12ls-p3 p12ls-a1'),
     S('p12-ls-act', 'p12-laser', 'biết laser cần nguồn bơm và gương', 'knowing a laser needs a pump and mirrors', 'p12ls-c2 p12ls-p4 p12ls-p5 p12ls-p6 p12ls-a2 p12ls-a3'),
     S('p12-el-why', 'p12-electron-microscope', 'biết vật nhỏ cỡ nào thì cần kính nào', 'knowing which microscope a given size needs', 'p12el-c1 p12el-p1 p12el-p2 p12el-p3 p12el-a1'),
-    S('p12-el-act', 'p12-electron-microscope', 'chọn quét bề mặt hay bắn xuyên qua', 'choosing to scan a surface or shoot through', 'p12el-c2 p12el-p4 p12el-p5 p12el-p6 p12el-a2 p12el-a3')
+    S('p12-el-act', 'p12-electron-microscope', 'chọn quét bề mặt hay bắn xuyên qua', 'choosing to scan a surface or shoot through', 'p12el-c2 p12el-p4 p12el-p5 p12el-p6 p12el-a2 p12el-a3'),
+    S('p12-pk-why', 'p12-popcorn', 'đoán hột bắp nổ, xì hơi hay nằm im', 'predicting whether a kernel pops, hisses or sits', 'p12pk-c1 p12pk-p1 p12pk-p2 p12pk-p3 p12pk-a1'),
+    S('p12-pk-act', 'p12-popcorn', 'đoán áp suất khí tăng hay giảm', 'predicting which way gas pressure goes', 'p12pk-c2 p12pk-p4 p12pk-p5 p12pk-p6 p12pk-a2 p12pk-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
