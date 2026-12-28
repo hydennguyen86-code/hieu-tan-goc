@@ -2850,6 +2850,18 @@ KL.defineManifest({
     { id: 'b11-scoliosis', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Hai vai không bằng nhau', en: 'Two uneven shoulders' },
       ref: { vi: 'Sinh học 11 · Sinh trưởng và phát triển: vẹo cột sống (mở rộng)', en: 'Biology 11 · Growth and development: scoliosis (extension)' },
-      prerequisites: ['b11-animal-growth', 'b11-bone'], related: ['b8-movement', 'p12-mri'] }
+      prerequisites: ['b11-animal-growth', 'b11-bone'], related: ['b8-movement', 'p12-mri'] },
+    { id: 'p11-fingerprint', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Chiếc ô biết nhận ra ngón tay', en: 'The pad that knows your finger' },
+      ref: { vi: 'Vật lí 11 · Điện trường: cảm biến vân tay (mở rộng)', en: 'Physics 11 · Electric fields: fingerprint sensors (extension)' },
+      prerequisites: ['p11-capacitor'], related: ['b12-fingerprint', 'p11-quartz'] },
+    { id: 'c12-contactlens', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Tấm kính mềm trên con mắt', en: 'The soft lens on an eye' },
+      ref: { vi: 'Hoá học 12 · Polymer: kính áp tròng (mở rộng)', en: 'Chemistry 12 · Polymers: contact lenses (extension)' },
+      prerequisites: ['c12-polymer', 'c12-diaper'], related: ['b11-vision', 'c12-materials'] },
+    { id: 'b11-yawn', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cái ngáp chạy quanh lớp', en: 'The yawn that ran round the class' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng: ngáp và ngáp lây (mở rộng)', en: 'Biology 11 · Responding to stimuli: yawning (extension)' },
+      prerequisites: ['b11-nerve', 'b11-sleep'], related: ['b11-hiccup', 'b11-behavior'] }
   ]
 });

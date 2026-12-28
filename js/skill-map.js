@@ -1735,7 +1735,9 @@
     S('p11-db-why', 'p11-danbau', 'đoán dây rung thành mấy khúc khi chạm vào một điểm', 'predicting how a touched string splits', 'p11db-c1 p11db-p1 p11db-p2 p11db-p3 p11db-a1'),
     S('p11-db-act', 'p11-danbau', 'biết điều gì làm nốt cao lên hay thấp xuống', 'knowing what raises or lowers a note', 'p11db-c2 p11db-p4 p11db-p5 p11db-p6 p11db-a2 p11db-a3'),
     S('p11-ow-why', 'p11-oneway', 'đoán con thấy gì khi nhìn vào kính tráng kim loại mỏng', 'predicting what you see in thinly coated glass', 'p11ow-c1 p11ow-p1 p11ow-p2 p11ow-p3 p11ow-a1'),
-    S('p11-ow-act', 'p11-oneway', 'phân biệt kính một chiều, gương thường và kính mờ', 'telling one-way glass, mirrors and frosted glass apart', 'p11ow-c2 p11ow-p4 p11ow-p5 p11ow-p6 p11ow-a2 p11ow-a3')
+    S('p11-ow-act', 'p11-oneway', 'phân biệt kính một chiều, gương thường và kính mờ', 'telling one-way glass, mirrors and frosted glass apart', 'p11ow-c2 p11ow-p4 p11ow-p5 p11ow-p6 p11ow-a2 p11ow-a3'),
+    S('p11-fp-why', 'p11-fingerprint', 'đoán điện dung tăng, giảm hay không đổi', 'predicting whether capacitance rises, falls or stays', 'p11fp-c1 p11fp-p1 p11fp-p2 p11fp-p3 p11fp-a1'),
+    S('p11-fp-act', 'p11-fingerprint', 'biết khi nào cảm biến khó nhận vân tay', 'knowing when a pad struggles to read a finger', 'p11fp-c2 p11fp-p4 p11fp-p5 p11fp-p6 p11fp-a2 p11fp-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1907,7 +1909,9 @@
     S('b11-nb-why', 'b11-numb', 'đoán vì sao tay chân bị tê', 'telling why an arm or leg goes numb', 'b11nb-c1 b11nb-p1 b11nb-p2 b11nb-p3 b11nb-a1'),
     S('b11-nb-act', 'b11-numb', 'nhận ra dây đang bị đè, vừa thả ra hay đã bình thường', 'telling a pressed, just-released or normal nerve', 'b11nb-c2 b11nb-p4 b11nb-p5 b11nb-p6 b11nb-a2 b11nb-a3'),
     S('b11-sc-why', 'b11-scoliosis', 'biết dấu hiệu nào ở lưng cần đi khám', 'telling which back signs need a doctor', 'b11sc-c1 b11sc-p1 b11sc-p2 b11sc-p3 b11sc-a1'),
-    S('b11-sc-act', 'b11-scoliosis', 'biết góc cong dẫn tới cách xử lí nào', 'matching a curve angle to what doctors do', 'b11sc-c2 b11sc-p4 b11sc-p5 b11sc-p6 b11sc-a2 b11sc-a3')
+    S('b11-sc-act', 'b11-scoliosis', 'biết góc cong dẫn tới cách xử lí nào', 'matching a curve angle to what doctors do', 'b11sc-c2 b11sc-p4 b11sc-p5 b11sc-p6 b11sc-a2 b11sc-a3'),
+    S('b11-yw-why', 'b11-yawn', 'đoán điều gì làm người ta ngáp nhiều hay ít', 'predicting what makes people yawn more or less', 'b11yw-c1 b11yw-p1 b11yw-p2 b11yw-p3 b11yw-a1'),
+    S('b11-yw-act', 'b11-yawn', 'phân biệt ngáp tự có, ngáp lây và dấu hiệu nguy hiểm', 'telling a built-in yawn, a caught yawn and a danger sign apart', 'b11yw-c2 b11yw-p4 b11yw-p5 b11yw-p6 b11yw-a2 b11yw-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2073,7 +2077,9 @@
     S('c12-kb-why', 'c12-cottoncandy', 'phân biệt đường tinh thể, đường lộn xộn và đường tan', 'telling crystal, jumbled and dissolved sugar apart', 'c12kb-c1 c12kb-p1 c12kb-p2 c12kb-p3 c12kb-a1'),
     S('c12-kb-act', 'c12-cottoncandy', 'đoán kẹo bông sẽ ra sao ở từng nơi', 'predicting what becomes of cotton candy in each place', 'c12kb-c2 c12kb-p4 c12kb-p5 c12kb-p6 c12kb-a2 c12kb-a3'),
     S('c12-jl-why', 'c12-jelly', 'đoán món thạch đông, lỏng hay chảy', 'predicting whether a jelly sets, stays runny or melts', 'c12jl-c1 c12jl-p1 c12jl-p2 c12jl-p3 c12jl-a1'),
-    S('c12-jl-act', 'c12-jelly', 'phân biệt protein với chuỗi đường dài', 'telling a protein from a long sugar chain', 'c12jl-c2 c12jl-p4 c12jl-p5 c12jl-p6 c12jl-a2 c12jl-a3')
+    S('c12-jl-act', 'c12-jelly', 'phân biệt protein với chuỗi đường dài', 'telling a protein from a long sugar chain', 'c12jl-c2 c12jl-p4 c12jl-p5 c12jl-p6 c12jl-a2 c12jl-a3'),
+    S('c12-cl-why', 'c12-contactlens', 'biết thói quen nào hại mắt khi đeo kính áp tròng', 'telling safe contact lens habits from harmful ones', 'c12cl-c1 c12cl-p1 c12cl-p2 c12cl-p3 c12cl-a1'),
+    S('c12-cl-act', 'c12-contactlens', 'đoán oxygen đi qua vật liệu bằng lối nào', 'predicting how oxygen crosses a material', 'c12cl-c2 c12cl-p4 c12cl-p5 c12cl-p6 c12cl-a2 c12cl-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
