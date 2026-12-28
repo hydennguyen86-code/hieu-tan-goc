@@ -3222,6 +3222,18 @@ KL.defineManifest({
     { id: 'b11-bat', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Bữa tối giữa sân tối thui', en: 'Supper in a pitch-dark yard' },
       ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: con dơi (mở rộng)', en: 'Biology 11 · Animal responses: bats (extension)' },
-      prerequisites: ['b11-nerve'], related: ['p11-doppler', 'b11-mantis', 'b11-dognose', 'p7-sound-reflection'] }
+      prerequisites: ['b11-nerve'], related: ['p11-doppler', 'b11-mantis', 'b11-dognose', 'p7-sound-reflection'] },
+    { id: 'p10-bungee', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cú rơi biết quay đầu', en: 'The fall that turns around' },
+      ref: { vi: 'Vật lí 10 · Cơ năng: nhảy bungee (mở rộng)', en: 'Physics 10 · Mechanical energy: bungee jumping (extension)' },
+      prerequisites: ['p10-energy'], related: ['p10-bow', 'p10-vault', 'p10-free-fall', 'p10-deform'] },
+    { id: 'c10-halogenlamp', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cái bóng đèn có người dọn nhà', en: 'The light bulb with a cleaner inside' },
+      ref: { vi: 'Hoá học 10 · Nhóm halogen: bóng đèn halogen (mở rộng)', en: 'Chemistry 10 · The halogens: halogen lamps (extension)' },
+      prerequisites: ['c10-halogens'], related: ['c10-argon', 'c10-redox', 'c10-catalyst', 'p11-resistance'] },
+    { id: 'b12-cuckoo', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đứa con to gấp mấy lần mẹ', en: 'The child several times its mother’s size' },
+      ref: { vi: 'Sinh học 12 · Quần xã: chim đẻ nhờ (mở rộng)', en: 'Biology 12 · Communities: brood parasites (extension)' },
+      prerequisites: ['b12-community'], related: ['b12-darwin', 'b12-zebra', 'b12-foodweb', 'b11-behavior'] }
   ]
 });
