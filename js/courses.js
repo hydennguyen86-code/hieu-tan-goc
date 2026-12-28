@@ -267,7 +267,7 @@
     { id: 'vatly11', grade: 11, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 11', en: 'Grade 11 physics' },
       chapters: [
-        { title: { vi: 'Chương I · Dao động', en: 'Chapter I · Oscillations' }, ids: ['p11-oscillation', 'p11-resonance'] },
+        { title: { vi: 'Chương I · Dao động', en: 'Chapter I · Oscillations' }, ids: ['p11-oscillation', 'p11-resonance', 'p11-quartz'] },
         { title: { vi: 'Chương II · Sóng', en: 'Chapter II · Waves' }, ids: ['p11-waves', 'p11-interference', 'p11-diffraction', 'p11-bubble', 'p11-standing', 'p11-polarised', 'p11-timbre', 'p11-doppler', 'p11-tsunami'] },
         { title: { vi: 'Chương III · Điện trường', en: 'Chapter III · Electric fields' }, ids: ['p11-coulomb', 'p11-efield', 'p11-potential', 'p11-capacitor'] },
         { title: { vi: 'Chương IV · Dòng điện, mạch điện', en: 'Chapter IV · Currents and circuits' }, ids: ['p11-current', 'p11-resistance', 'p11-emf', 'p11-electric-power'] },
@@ -292,7 +292,7 @@
       chapters: [
         { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-plant-water', 'b11-minerals', 'b11-photosynthesis', 'b11-pitcher', 'b11-respiration', 'b11-digestion', 'b11-ulcer', 'b11-breathing', 'b11-asthma', 'b11-altitude', 'b11-circulation', 'b11-aed', 'b11-clotting', 'b11-blood-pressure', 'b11-immunity', 'b11-blood-match', 'b11-allergy', 'b11-excretion', 'b11-bone', 'b11-dialysis'] },
         { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-synapse', 'b11-vision', 'b11-muscle', 'b11-sleep', 'b11-pain', 'b11-taste', 'b11-carsick', 'b11-stress', 'b11-behavior'] },
-        { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-animal-growth'] },
+        { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-animal-growth', 'b11-acne'] },
         { title: { vi: 'Chương 4 · Sinh sản', en: 'Chapter 4 · Reproduction' }, ids: ['b11-plant-repro', 'b11-animal-repro'] },
         { title: { vi: 'Chương 5 · Cơ thể là một thể thống nhất', en: 'Chapter 5 · The body as one whole' }, ids: ['b11-whole-body'] },
         { title: { vi: 'Chuyên đề · Dịch bệnh và an toàn thực phẩm', en: 'Special topic · Epidemics and food safety' }, ids: ['b11-epidemic', 'b11-food-safety'] }
@@ -311,7 +311,7 @@
     { id: 'hoahoc12', grade: 12, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 12', en: 'Grade 12 chemistry' },
       chapters: [
-        { title: { vi: 'Chương 1 · Ester, lipid', en: 'Chapter 1 · Esters and lipids' }, ids: ['c12-ester', 'c12-chocolate', 'c12-soap'] },
+        { title: { vi: 'Chương 1 · Ester, lipid', en: 'Chapter 1 · Esters and lipids' }, ids: ['c12-ester', 'c12-chocolate', 'c12-soap', 'c12-aspirin'] },
         { title: { vi: 'Chương 2 · Carbohydrate', en: 'Chapter 2 · Carbohydrates' }, ids: ['c12-glucose', 'c12-sucrose', 'c12-starch'] },
         { title: { vi: 'Chương 3 · Hợp chất chứa nitrogen', en: 'Chapter 3 · Nitrogen compounds' }, ids: ['c12-amine', 'c12-indigo', 'c12-peptide', 'c12-protein', 'c12-gluten', 'c12-maillard'] },
         { title: { vi: 'Chương 4 · Polymer', en: 'Chapter 4 · Polymers' }, ids: ['c12-polymer', 'c12-materials', 'c12-bioplastic', 'c12-diaper'] },
