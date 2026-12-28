@@ -1569,7 +1569,9 @@
     S('p10-oc-why', 'p10-screw', 'biết ren dùng để giữ hay để đẩy', 'telling if a thread holds or moves things', 'p10oc-c1 p10oc-p1 p10oc-p2 p10oc-p3 p10oc-a1'),
     S('p10-oc-act', 'p10-screw', 'đoán con ốc chặt hơn hay lỏng hơn', 'predicting if a bolt gets tighter or looser', 'p10oc-c2 p10oc-p4 p10oc-p5 p10oc-p6 p10oc-a2 p10oc-a3'),
     S('p10-tk-why', 'p10-caliper', 'chọn thước hợp với vật cần đo', 'choosing the right tool to measure with', 'p10tk-c1 p10tk-p1 p10tk-p2 p10tk-p3 p10tk-a1'),
-    S('p10-tk-act', 'p10-caliper', 'biết từng bước đọc thước kẹp', 'knowing the steps for reading a caliper', 'p10tk-c2 p10tk-p4 p10tk-p5 p10tk-p6 p10tk-a2 p10tk-a3')
+    S('p10-tk-act', 'p10-caliper', 'biết từng bước đọc thước kẹp', 'knowing the steps for reading a caliper', 'p10tk-c2 p10tk-p4 p10tk-p5 p10tk-p6 p10tk-a2 p10tk-a3'),
+    S('p10-vr-why', 'p10-tornado', 'đoán vật xoay nhanh lên hay chậm lại', 'predicting whether a spin speeds up or slows', 'p10vr-c1 p10vr-p1 p10vr-p2 p10vr-p3 p10vr-a1'),
+    S('p10-vr-act', 'p10-tornado', 'biết trú ở đâu khi có lốc', 'knowing where to shelter from a tornado', 'p10vr-c2 p10vr-p4 p10vr-p5 p10vr-p6 p10vr-a2 p10vr-a3')
   ];
 
   var hh10 = [
@@ -1812,7 +1814,9 @@
     S('c11-iv-why', 'c11-secretink', 'chọn cách làm hiện từng loại mực tàng hình', 'choosing how to reveal each invisible ink', 'c11iv-c1 c11iv-p1 c11iv-p2 c11iv-p3 c11iv-a1'),
     S('c11-iv-act', 'c11-secretink', 'phân biệt màu đổi lại được, không đổi lại được và phát quang', 'telling reversible colour, permanent colour and glow apart', 'c11iv-c2 c11iv-p4 c11iv-p5 c11iv-p6 c11iv-a2 c11iv-a3'),
     S('c11-sm-why', 'c11-nailpolish', 'biết vết nào chùi bằng gì', 'knowing what takes off which stain', 'c11sm-c1 c11sm-p1 c11sm-p2 c11sm-p3 c11sm-a1'),
-    S('c11-sm-act', 'c11-nailpolish', 'biết dùng nước tẩy sơn an toàn', 'knowing how to use remover safely', 'c11sm-c2 c11sm-p4 c11sm-p5 c11sm-p6 c11sm-a2 c11sm-a3')
+    S('c11-sm-act', 'c11-nailpolish', 'biết dùng nước tẩy sơn an toàn', 'knowing how to use remover safely', 'c11sm-c2 c11sm-p4 c11sm-p5 c11sm-p6 c11sm-a2 c11sm-a3'),
+    S('c11-vn-why', 'c11-vanilla', 'nhận ra ba nhóm chức trong vanillin', 'spotting the three functional groups in vanillin', 'c11vn-c1 c11vn-p1 c11vn-p2 c11vn-p3 c11vn-a1'),
+    S('c11-vn-act', 'c11-vanilla', 'biết dùng hương vani cho đúng', 'knowing how to use vanilla flavour well', 'c11vn-c2 c11vn-p4 c11vn-p5 c11vn-p6 c11vn-a2 c11vn-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1935,7 +1939,9 @@
     S('b11-cc-why', 'b11-nosebleed', 'nhận ra điều gì làm mũi dễ chảy máu', 'spotting what makes nosebleeds likelier', 'b11cc-c1 b11cc-p1 b11cc-p2 b11cc-p3 b11cc-a1'),
     S('b11-cc-act', 'b11-nosebleed', 'biết sơ cứu chảy máu mũi', 'knowing first aid for a nosebleed', 'b11cc-c2 b11cc-p4 b11cc-p5 b11cc-p6 b11cc-a2 b11cc-a3'),
     S('b11-rt-why', 'b11-earwax', 'biết việc nào đẩy ráy tai vào hay ra', 'knowing what moves earwax in or out', 'b11rt-c1 b11rt-p1 b11rt-p2 b11rt-p3 b11rt-a1'),
-    S('b11-rt-act', 'b11-earwax', 'biết chăm tai an toàn', 'knowing safe ear care', 'b11rt-c2 b11rt-p4 b11rt-p5 b11rt-p6 b11rt-a2 b11rt-a3')
+    S('b11-rt-act', 'b11-earwax', 'biết chăm tai an toàn', 'knowing safe ear care', 'b11rt-c2 b11rt-p4 b11rt-p5 b11rt-p6 b11rt-a2 b11rt-a3'),
+    S('b11-bl-why', 'b11-blister', 'đoán điều gì làm chân dễ phồng', 'predicting what makes feet blister', 'b11bl-c1 b11bl-p1 b11bl-p2 b11bl-p3 b11bl-a1'),
+    S('b11-bl-act', 'b11-blister', 'biết chăm chỗ phồng cho an toàn', 'knowing how to care for a blister safely', 'b11bl-c2 b11bl-p4 b11bl-p5 b11bl-p6 b11bl-a2 b11bl-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [

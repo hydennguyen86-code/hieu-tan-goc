@@ -2934,6 +2934,18 @@ KL.defineManifest({
     { id: 'b11-earwax', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Chữ nhỏ trên hộp tăm bông', en: 'Small print on the cotton buds' },
       ref: { vi: 'Sinh học 11 · Miễn dịch: ráy tai, hàng rào bảo vệ (mở rộng)', en: 'Biology 11 · Immunity: earwax, a protective barrier (extension)' },
-      prerequisites: ['b11-immunity'], related: ['b11-altitude', 'b11-tears'] }
+      prerequisites: ['b11-immunity'], related: ['b11-altitude', 'b11-tears'] },
+    { id: 'p10-tornado', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cái vòi thò xuống từ mây', en: 'A trunk reaching down from a cloud' },
+      ref: { vi: 'Vật lí 10 · Chuyển động tròn: vòi rồng (mở rộng)', en: 'Physics 10 · Circular motion: tornadoes (extension)' },
+      prerequisites: ['p10-circular'], related: ['p10-coriolis', 'p10-gyro', 'p10-catfall'] },
+    { id: 'c11-vanilla', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cây kem vani không có trái vani', en: 'Vanilla ice cream without vanilla pods' },
+      ref: { vi: 'Hoá học 11 · Hợp chất carbonyl: vanillin (mở rộng)', en: 'Chemistry 11 · Carbonyl compounds: vanillin (extension)' },
+      prerequisites: ['c11-carbonyl'], related: ['c11-phenol', 'c11-functional-groups'] },
+    { id: 'b11-blister', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Bọng nước trong chiếc giày khô', en: 'A bubble of water in a dry shoe' },
+      ref: { vi: 'Sinh học 11 · Miễn dịch: phồng rộp da (mở rộng)', en: 'Biology 11 · Immunity: friction blisters (extension)' },
+      prerequisites: ['b11-immunity'], related: ['b11-bruise', 'b11-clotting'] }
   ]
 });
