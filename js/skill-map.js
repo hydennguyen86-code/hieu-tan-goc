@@ -657,6 +657,9 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho hai bài lớp 1 mới, phần 5 (toan1-, tnxh1-bai-moi-5.js): mỗi kỹ năng 2 câu. */
+    'luyen-toan1-bm-ghep-hinh': T({ 'm1-ms-fit': 'm1-ms-fit-tt1 m1-ms-fit-tt2', 'm1-ms-make': 'm1-ms-make-tt1 m1-ms-make-tt2' }),
+    'luyen-tnxh1-bm-giac-quan': T({ 's1-se-habits': 's1-se-habits-tt1 s1-se-habits-tt2', 's1-se-help': 's1-se-help-tt1 s1-se-help-tt2' }),
     /* Bộ luyện cho bốn bài lớp 1 mới, phần 4 (toan1-, tnxh1-bai-moi-4.js): mỗi kỹ năng 2 câu. */
     'luyen-toan1-bm-khoi': T({ 'm1-so-identify': 'm1-so-identify-tt1 m1-so-identify-tt2', 'm1-so-count': 'm1-so-count-tt1 m1-so-count-tt2' }),
     'luyen-toan1-bm-loi-van': T({ 'm1-wp-choose': 'm1-wp-choose-tt1 m1-wp-choose-tt2', 'm1-wp-answer': 'm1-wp-answer-tt1 m1-wp-answer-tt2' }),
