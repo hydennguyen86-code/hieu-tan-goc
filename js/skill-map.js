@@ -1979,7 +1979,9 @@
     S('b11-dk-why', 'b11-disc', 'biết đĩa đệm mất nước hay hút nước', 'knowing when discs lose or gain water', 'b11dk-c1 b11dk-p1 b11dk-p2 b11dk-p3 b11dk-a1'),
     S('b11-dk-act', 'b11-disc', 'biết giữ gìn cái lưng', 'knowing how to look after your back', 'b11dk-c2 b11dk-p4 b11dk-p5 b11dk-p6 b11dk-a2 b11dk-a3'),
     S('b11-bm-why', 'b11-milk', 'biết miễn dịch nào được cho, miễn dịch nào tự tạo', 'telling lent immunity from home-made immunity', 'b11bm-c1 b11bm-p1 b11bm-p2 b11bm-p3 b11bm-a1'),
-    S('b11-bm-act', 'b11-milk', 'biết chăm trẻ sơ sinh an toàn', 'knowing how to look after a newborn safely', 'b11bm-c2 b11bm-p4 b11bm-p5 b11bm-p6 b11bm-a2 b11bm-a3')
+    S('b11-bm-act', 'b11-milk', 'biết chăm trẻ sơ sinh an toàn', 'knowing how to look after a newborn safely', 'b11bm-c2 b11bm-p4 b11bm-p5 b11bm-p6 b11bm-a2 b11bm-a3'),
+    S('b11-pe-why', 'b11-penguin', 'biết điều gì giúp con vật giữ ấm', 'knowing what keeps an animal warm', 'b11pe-c1 b11pe-p1 b11pe-p2 b11pe-p3 b11pe-a1'),
+    S('b11-pe-act', 'b11-penguin', 'biết giữ da khi gặp lạnh', 'knowing how to protect skin in the cold', 'b11pe-c2 b11pe-p4 b11pe-p5 b11pe-p6 b11pe-a2 b11pe-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2066,7 +2068,9 @@
     S('p12-cv-why', 'p12-cavitation', 'biết khi nào nước sôi mà không cần đun', 'knowing when water boils without heating', 'p12cv-c1 p12cv-p1 p12cv-p2 p12cv-p3 p12cv-a1'),
     S('p12-cv-act', 'p12-cavitation', 'biết bọt hơi có hại hay có ích', 'knowing where vapour bubbles harm or help', 'p12cv-c2 p12cv-p4 p12cv-p5 p12cv-p6 p12cv-a2 p12cv-a3'),
     S('p12-cu-why', 'p12-runlantern', 'biết vì sao đèn kéo quân quay', 'knowing why the lantern turns', 'p12cu-c1 p12cu-p1 p12cu-p2 p12cu-p3 p12cu-a1'),
-    S('p12-cu-act', 'p12-runlantern', 'biết chơi đèn có nến cho an toàn', 'knowing how to use a candle lantern safely', 'p12cu-c2 p12cu-p4 p12cu-p5 p12cu-p6 p12cu-a2 p12cu-a3')
+    S('p12-cu-act', 'p12-runlantern', 'biết chơi đèn có nến cho an toàn', 'knowing how to use a candle lantern safely', 'p12cu-c2 p12cu-p4 p12cu-p5 p12cu-p6 p12cu-a2 p12cu-a3'),
+    S('p12-sk-why', 'p12-sparkplug', 'biết điều gì làm điện áp cảm ứng cao hay thấp', 'knowing what raises or lowers an induced voltage', 'p12sk-c1 p12sk-p1 p12sk-p2 p12sk-p3 p12sk-a1'),
+    S('p12-sk-act', 'p12-sparkplug', 'biết an toàn quanh máy nổ và xăng', 'staying safe near engines and petrol', 'p12sk-c2 p12sk-p4 p12sk-p5 p12sk-p6 p12sk-a2 p12sk-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -2181,7 +2185,9 @@
     S('c12-pe-why', 'c12-pearl', 'biết thứ gì làm hại ngọc trai', 'knowing what harms a pearl', 'c12pe-c1 c12pe-p1 c12pe-p2 c12pe-p3 c12pe-a1'),
     S('c12-pe-act', 'c12-pearl', 'biết giữ nữ trang an toàn', 'knowing how to look after jewellery safely', 'c12pe-c2 c12pe-p4 c12pe-p5 c12pe-p6 c12pe-a2 c12pe-a3'),
     S('c12-kv-why', 'c12-kevlar', 'biết điều gì làm sợi chắc hay yếu', 'knowing what makes a fibre strong or weak', 'c12kv-c1 c12kv-p1 c12kv-p2 c12kv-p3 c12kv-a1'),
-    S('c12-kv-act', 'c12-kevlar', 'biết giữ tay an toàn', 'knowing how to keep hands safe', 'c12kv-c2 c12kv-p4 c12kv-p5 c12kv-p6 c12kv-a2 c12kv-a3')
+    S('c12-kv-act', 'c12-kevlar', 'biết giữ tay an toàn', 'knowing how to keep hands safe', 'c12kv-c2 c12kv-p4 c12kv-p5 c12kv-p6 c12kv-a2 c12kv-a3'),
+    S('c12-wp-why', 'c12-paint', 'biết điều gì làm sơn khô nhanh hay chậm', 'knowing what makes paint dry fast or slowly', 'c12wp-c1 c12wp-p1 c12wp-p2 c12wp-p3 c12wp-a1'),
+    S('c12-wp-act', 'c12-paint', 'biết sơn nhà an toàn', 'knowing how to paint safely', 'c12wp-c2 c12wp-p4 c12wp-p5 c12wp-p6 c12wp-a2 c12wp-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
