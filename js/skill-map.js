@@ -1988,7 +1988,11 @@
     S('s2-ur-organs', 's2-urinary', 'biết các bộ phận tạo ra và đưa nước tiểu ra ngoài', 'knowing the organs that make and carry urine', 'w-filter w-path p-error p-whatif'),
     S('s2-ur-care', 's2-urinary', 'giữ sạch, uống đủ nước và không nhịn tiểu', 'staying clean, drinking enough and not holding on', 'p-hold p-drink a-care a-adult'),
     S('s2-sh-order', 's2-shopping', 'mua bán đúng thứ tự và chọn đồ cần trước', 'buying in the right order and putting needs first', 'w-order p-market p-need a-list'),
-    S('s2-sh-select', 's2-shopping', 'xem hạn dùng, bao bì và giá trước khi mua', 'checking date, pack and price before buying', 'w-check p-error p-whatif a-checkout')
+    S('s2-sh-select', 's2-shopping', 'xem hạn dùng, bao bì và giá trước khi mua', 'checking date, pack and price before buying', 'w-check p-error p-whatif a-checkout'),
+    S('s2-hs-poison', 's2-home-safety', 'phòng tránh ngộ độc trong nhà', 'preventing poisoning at home', 'w-medicine p-whatif p-connect-1 a-swallow'),
+    S('s2-hs-clean', 's2-home-safety', 'giữ nhà sạch và ăn uống an toàn', 'keeping home clean and food safe', 'w-clean p-error p-connect-2 a-kitchen'),
+    S('s2-ev-purpose', 's2-school-events', 'biết mục đích sự kiện và việc cần chuẩn bị', 'knowing what events are for and what to prepare', 'w-purpose p-connect-1 p-connect-2 a-school-diff'),
+    S('s2-ev-safety', 's2-school-events', 'giữ an toàn khi dự sự kiện đông người', 'staying safe at busy events', 'w-lost p-error p-whatif a-wheelchair')
   ];
   var tnxh1 = [
     S('s1-sn-organs', 's1-senses', 'nhận biết năm giác quan và bộ phận tương ứng', 'identifying the five senses and their organs', 'w-bell w-still p-blocked-nose p-covered-ears'),
