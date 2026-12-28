@@ -30,6 +30,7 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
   { id: 'm1-add-sub-100', course: 'toan1', grade: 1 }, { id: 'm1-clock-week', course: 'toan1', grade: 1 },
   { id: 'm1-length-cm', course: 'toan1', grade: 1 }, { id: 'm1-position', course: 'toan1', grade: 1 },
+  { id: 'm1-solids', course: 'toan1', grade: 1 }, { id: 'm1-word-problems', course: 'toan1', grade: 1 },
   { id: 'm2-add-sub-20', course: 'toan2', grade: 2 }, { id: 'm2-more-less', course: 'toan2', grade: 2 },
   { id: 'm2-kg-litre', course: 'toan2', grade: 2 }, { id: 'm2-add-sub-100', course: 'toan2', grade: 2 },
   { id: 'm2-times-2-5', course: 'toan2', grade: 2 }, { id: 'm2-numbers-1000', course: 'toan2', grade: 2 },
@@ -232,6 +233,32 @@ async function explore(page, id) {
     await tap(page, '[data-tab="predict"]');
     await tap(page, '[data-guess="green"]');
     await tap(page, '[data-action="align"]');
+  } else if (id === 'm1-solids') {
+    await listen(page);
+    const board = '[data-role="so-board"]';
+    await tap(page, '[data-role="pick-cuboid"]');     // a die is not a cuboid
+    assert.equal(await page.getAttribute(board, 'data-item'), 'die');
+    for (const k of ['cube', 'cube']) await tap(page, '[data-role="pick-' + k + '"]');
+    await tap(page, '[data-role="btn-rotate"]');
+    assert.equal(await page.getAttribute(board, 'data-rotated'), '1');
+    for (const k of ['cuboid', 'cube']) await tap(page, '[data-role="pick-' + k + '"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="guess-cube"]');
+    await tap(page, '[data-role="btn-join"]');
+    assert.equal(await page.getAttribute(board, 'data-joined'), '1');
+  } else if (id === 'm1-word-problems') {
+    await listen(page);
+    const board = '[data-role="wp-board"]';
+    await tap(page, '[data-role="pick-minus"]');      // more butterflies fly in: not a subtraction
+    assert.equal(await page.getAttribute(board, 'data-op-done'), '0');
+    for (const [op, slot] of [['plus', 1], ['minus', 1], ['minus', 0], ['plus', 0]]) {
+      await tap(page, '[data-role="pick-' + op + '"]');
+      await tap(page, '[data-role="ans-' + slot + '"]');
+    }
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="pred-minus"]');
+    await tap(page, '[data-role="btn-watch"]');
+    assert.equal(await page.getAttribute(board, 'data-watched'), '1');
   } else if (id === 'm1-position') {
     await listen(page);
     await tap(page, '[data-cell="0-0"]');        // asked for the top right space

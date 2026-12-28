@@ -1945,7 +1945,11 @@
     S('m1-lc-compare', 'm1-length-cm', 'so sánh độ dài: xếp bằng đầu, dùng cùng đơn vị', 'comparing lengths: line up ends, use the same unit', 'w-align p-whatif p-compare a-box'),
     S('m1-lc-ruler', 'm1-length-cm', 'đo độ dài theo cm từ vạch 0', 'measuring in cm from the 0 mark', 'w-read p-measure p-error a-ruler-edge'),
     S('m1-ps-grid', 'm1-position', 'nói đúng trên, dưới, trái, phải so với một vật', 'saying above, below, left and right of something', 'w-leftright p-above-below p-relative a-desk'),
-    S('m1-ps-order', 'm1-position', 'nói đúng trước, sau, ở giữa trong một hàng', 'saying in front, behind and between in a line', 'w-between p-error p-whatif a-queue')
+    S('m1-ps-order', 'm1-position', 'nói đúng trước, sau, ở giữa trong một hàng', 'saying in front, behind and between in a line', 'w-between p-error p-whatif a-queue'),
+    S('m1-so-identify', 'm1-solids', 'nhận ra khối lập phương, khối hộp chữ nhật', 'recognising cubes and cuboids', 'w-cube-vs-flat w-cuboid-pick p-size-err p-turn-whatif a-gift-box a-pencil-box'),
+    S('m1-so-count', 'm1-solids', 'đếm khối trong hình ghép', 'counting cubes in a stack', 'p-count-cubes p-connect-count'),
+    S('m1-wp-choose', 'm1-word-problems', 'chọn phép cộng hay phép trừ cho bài toán', 'choosing to add or subtract', 'w-what-asked w-pick-op p-trap-word a-books-20'),
+    S('m1-wp-answer', 'm1-word-problems', 'tính và trả lời đúng điều được hỏi', 'working out and answering what is asked', 'p-error-answer p-compute-10 p-connect-bond a-stickers-20')
   ];
   var toan2 = [
     S('m2-a20-add', 'm2-add-sub-20', 'cộng qua 10 bằng cách lấp đủ 10', 'adding across 10 by making 10', 'w-nine p-split p-nine p-teen a-eggs'),
