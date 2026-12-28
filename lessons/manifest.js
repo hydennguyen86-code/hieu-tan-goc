@@ -3030,6 +3030,18 @@ KL.defineManifest({
     { id: 'b11-ecg', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Đường răng cưa của bà ngoại', en: 'Grandma’s zigzag line' },
       ref: { vi: 'Sinh học 11 · Tuần hoàn: điện tâm đồ (mở rộng)', en: 'Biology 11 · Circulation: the ECG (extension)' },
-      prerequisites: ['b11-circulation'], related: ['b11-aed', 'b11-nerve', 'b11-blood-pressure'] }
+      prerequisites: ['b11-circulation'], related: ['b11-aed', 'b11-nerve', 'b11-blood-pressure'] },
+    { id: 'p11-lightningrod', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cây kim trên nóc trường', en: 'The needle on the school roof' },
+      ref: { vi: 'Vật lí 11 · Điện trường: kim thu sét (mở rộng)', en: 'Physics 11 · Electric field: lightning rods (extension)' },
+      prerequisites: ['p11-efield'], related: ['p11-potential', 'p11-current', 'p11-resistance'] },
+    { id: 'c11-highlighter', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Dòng chữ vàng loé sáng', en: 'The blazing yellow line' },
+      ref: { vi: 'Hoá học 11 · Arene: bút dạ quang (mở rộng)', en: 'Chemistry 11 · Arenes: highlighter ink (extension)' },
+      prerequisites: ['c11-arene'], related: ['c11-ink', 'c10-glow', 'c11-secretink'] },
+    { id: 'b11-disc', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Sáng cao, tối thấp', en: 'Tall at dawn, short at dusk' },
+      ref: { vi: 'Sinh học 11 · Xương: đĩa đệm và thoát vị (mở rộng)', en: 'Biology 11 · Bone: spinal discs and herniation (extension)' },
+      prerequisites: ['b11-bone'], related: ['b11-scoliosis', 'b11-numb', 'b11-nerve'] }
   ]
 });
