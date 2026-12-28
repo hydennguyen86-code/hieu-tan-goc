@@ -270,7 +270,7 @@
         { title: { vi: 'Chương I · Dao động', en: 'Chapter I · Oscillations' }, ids: ['p11-oscillation', 'p11-resonance', 'p11-quartz'] },
         { title: { vi: 'Chương II · Sóng', en: 'Chapter II · Waves' }, ids: ['p11-waves', 'p11-interference', 'p11-diffraction', 'p11-bubble', 'p11-hologram', 'p11-standing', 'p11-polarised', 'p11-timbre', 'p11-doppler', 'p11-tsunami'] },
         { title: { vi: 'Chương III · Điện trường', en: 'Chapter III · Electric fields' }, ids: ['p11-coulomb', 'p11-efield', 'p11-potential', 'p11-capacitor'] },
-        { title: { vi: 'Chương IV · Dòng điện, mạch điện', en: 'Chapter IV · Currents and circuits' }, ids: ['p11-current', 'p11-resistance', 'p11-loadcell', 'p11-emf', 'p11-electric-power'] },
+        { title: { vi: 'Chương IV · Dòng điện, mạch điện', en: 'Chapter IV · Currents and circuits' }, ids: ['p11-current', 'p11-resistance', 'p11-loadcell', 'p11-emf', 'p11-thermocouple', 'p11-electric-power'] },
         { title: { vi: 'Chuyên đề · Trường hấp dẫn', en: 'Special topic · Gravitational fields' }, ids: ['p11-gravity-field', 'p11-black-hole'] },
         { title: { vi: 'Chuyên đề · Truyền thông bằng sóng vô tuyến', en: 'Special topic · Radio communication' }, ids: ['p11-radio', 'p11-gps'] },
         { title: { vi: 'Chuyên đề · Mở đầu về điện tử học', en: 'Special topic · Introducing electronics' }, ids: ['p11-sensors'] }
@@ -278,7 +278,7 @@
     { id: 'hoahoc11', grade: 11, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 11', en: 'Grade 11 chemistry' },
       chapters: [
-        { title: { vi: 'Chương 1 · Cân bằng hoá học', en: 'Chapter 1 · Chemical equilibrium' }, ids: ['c11-equilibrium', 'c11-ph', 'c11-salts', 'c11-titration'] },
+        { title: { vi: 'Chương 1 · Cân bằng hoá học', en: 'Chapter 1 · Chemical equilibrium' }, ids: ['c11-equilibrium', 'c11-ph', 'c11-enamel', 'c11-salts', 'c11-titration'] },
         { title: { vi: 'Chương 2 · Nitrogen và sulfur', en: 'Chapter 2 · Nitrogen and sulfur' }, ids: ['c11-nitrogen', 'c11-nox', 'c11-sulfur', 'c11-onion'] },
         { title: { vi: 'Chương 3 · Đại cương về hoá học hữu cơ', en: 'Chapter 3 · Introducing organic chemistry' }, ids: ['c11-functional-groups', 'c11-separation', 'c11-formula', 'c11-isomers', 'c11-mirror'] },
         { title: { vi: 'Chương 4 · Hydrocarbon', en: 'Chapter 4 · Hydrocarbons' }, ids: ['c11-alkane', 'c11-unsaturated', 'c11-arene'] },
@@ -291,7 +291,7 @@
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 11', en: 'Grade 11 biology' },
       chapters: [
         { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-plant-water', 'b11-minerals', 'b11-photosynthesis', 'b11-pitcher', 'b11-respiration', 'b11-digestion', 'b11-ulcer', 'b11-breathing', 'b11-asthma', 'b11-altitude', 'b11-circulation', 'b11-whale', 'b11-aed', 'b11-clotting', 'b11-blood-pressure', 'b11-immunity', 'b11-blood-match', 'b11-allergy', 'b11-tattoo', 'b11-excretion', 'b11-bone', 'b11-dialysis', 'b11-heatstroke'] },
-        { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-wrinkle', 'b11-hiccup', 'b11-synapse', 'b11-eel', 'b11-vision', 'b11-muscle', 'b11-sleep', 'b11-pain', 'b11-taste', 'b11-carsick', 'b11-stress', 'b11-behavior', 'b11-migration'] },
+        { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-wrinkle', 'b11-hiccup', 'b11-synapse', 'b11-eel', 'b11-vision', 'b11-muscle', 'b11-octopus', 'b11-sleep', 'b11-pain', 'b11-taste', 'b11-carsick', 'b11-stress', 'b11-behavior', 'b11-migration'] },
         { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-animal-growth', 'b11-acne'] },
         { title: { vi: 'Chương 4 · Sinh sản', en: 'Chapter 4 · Reproduction' }, ids: ['b11-plant-repro', 'b11-animal-repro'] },
         { title: { vi: 'Chương 5 · Cơ thể là một thể thống nhất', en: 'Chapter 5 · The body as one whole' }, ids: ['b11-whole-body'] },

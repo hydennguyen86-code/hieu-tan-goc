@@ -1711,7 +1711,9 @@
     S('p11-hg-why', 'p11-hologram', 'phân biệt toàn ảnh thật với hình phản chiếu', 'telling true holograms from reflections', 'p11hg-c1 p11hg-p1 p11hg-p2 p11hg-p3 p11hg-a1'),
     S('p11-hg-act', 'p11-hologram', 'biết toàn ảnh hỏng hay vỡ thì còn thấy gì', 'knowing what a damaged hologram still shows', 'p11hg-c2 p11hg-p4 p11hg-p5 p11hg-p6 p11hg-a2 p11hg-a3'),
     S('p11-lc-why', 'p11-loadcell', 'đoán lá dán tăng hay giảm điện trở', 'predicting if a foil’s resistance rises or falls', 'p11lc-c1 p11lc-p1 p11lc-p2 p11lc-p3 p11lc-a1'),
-    S('p11-lc-act', 'p11-loadcell', 'biết khi nào cân hiện thấp hay cao hơn thật', 'knowing when a scale reads low or high', 'p11lc-c2 p11lc-p4 p11lc-p5 p11lc-p6 p11lc-a2 p11lc-a3')
+    S('p11-lc-act', 'p11-loadcell', 'biết khi nào cân hiện thấp hay cao hơn thật', 'knowing when a scale reads low or high', 'p11lc-c2 p11lc-p4 p11lc-p5 p11lc-p6 p11lc-a2 p11lc-a3'),
+    S('p11-th-why', 'p11-thermocouple', 'đoán cặp nhiệt điện cho nhiều hay ít điện áp', 'predicting how much voltage a thermocouple gives', 'p11th-c1 p11th-p1 p11th-p2 p11th-p3 p11th-a1'),
+    S('p11-th-act', 'p11-thermocouple', 'biết van gas đang mở hay đóng và nhờ đâu', 'knowing if a gas valve is open and what holds it', 'p11th-c2 p11th-p4 p11th-p5 p11th-p6 p11th-a2 p11th-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1766,7 +1768,9 @@
     S('c11-ik-why', 'c11-ink', 'đoán chữ mất màu hay hiện lại theo nhiệt độ', 'predicting whether writing fades or returns with temperature', 'c11ik-c1 c11ik-p1 c11ik-p2 c11ik-p3 c11ik-a1'),
     S('c11-ik-act', 'c11-ink', 'tìm thứ đã làm màu thay đổi', 'finding what made a colour change', 'c11ik-c2 c11ik-p4 c11ik-p5 c11ik-p6 c11ik-a2 c11ik-a3'),
     S('c11-on-why', 'c11-onion', 'đoán cách cắt hành nào làm cay mắt', 'predicting which cuts sting the eyes', 'c11on-c1 c11on-p1 c11on-p2 c11on-p3 c11on-a1'),
-    S('c11-on-act', 'c11-onion', 'biết mùi sinh ra khi vỡ, có sẵn hay do nóng', 'telling smells made by breaking, stored or heated', 'c11on-c2 c11on-p4 c11on-p5 c11on-p6 c11on-a2 c11on-a3')
+    S('c11-on-act', 'c11-onion', 'biết mùi sinh ra khi vỡ, có sẵn hay do nóng', 'telling smells made by breaking, stored or heated', 'c11on-c2 c11on-p4 c11on-p5 c11on-p6 c11on-a2 c11on-a3'),
+    S('c11-en-why', 'c11-enamel', 'đoán men răng đang tan hay đang được đắp lại', 'telling if enamel is losing or regaining mineral', 'c11en-c1 c11en-p1 c11en-p2 c11en-p3 c11en-a1'),
+    S('c11-en-act', 'c11-enamel', 'biết thói quen nào giúp, thói quen nào hại men', 'sorting habits that help or harm enamel', 'c11en-c2 c11en-p4 c11en-p5 c11en-p6 c11en-a2 c11en-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1863,7 +1867,9 @@
     S('b11-lu-why', 'b11-eel', 'đoán cách xếp tế bào làm tăng điện áp hay dòng', 'predicting whether stacking raises voltage or current', 'b11lu-c1 b11lu-p1 b11lu-p2 b11lu-p3 b11lu-a1'),
     S('b11-lu-act', 'b11-eel', 'biết điện dùng để dò, làm tê hay truyền tin', 'knowing if electricity senses, stuns or signals', 'b11lu-c2 b11lu-p4 b11lu-p5 b11lu-p6 b11lu-a2 b11lu-a3'),
     S('b11-wh-why', 'b11-whale', 'biết đặc điểm nào giúp thú lặn lâu', 'telling which feature makes a long dive possible', 'b11wh-c1 b11wh-p1 b11wh-p2 b11wh-p3 b11wh-a1'),
-    S('b11-wh-act', 'b11-whale', 'biết con vật lấy oxygen dưới nước bằng cách nào', 'knowing how each swimmer gets its oxygen', 'b11wh-c2 b11wh-p4 b11wh-p5 b11wh-p6 b11wh-a2 b11wh-a3')
+    S('b11-wh-act', 'b11-whale', 'biết con vật lấy oxygen dưới nước bằng cách nào', 'knowing how each swimmer gets its oxygen', 'b11wh-c2 b11wh-p4 b11wh-p5 b11wh-p6 b11wh-a2 b11wh-a3'),
+    S('b11-oc-why', 'b11-octopus', 'biết da đổi vì túi màu hay vì thứ khác', 'telling colour sacs from other causes of change', 'b11oc-c1 b11oc-p1 b11oc-p2 b11oc-p3 b11oc-a1'),
+    S('b11-oc-act', 'b11-octopus', 'biết con vật mang màu để trốn, báo hay tìm bạn', 'knowing if a colour hides, warns or woos', 'b11oc-c2 b11oc-p4 b11oc-p5 b11oc-p6 b11oc-a2 b11oc-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
