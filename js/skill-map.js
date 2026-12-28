@@ -1971,7 +1971,11 @@
     S('s2-bm-structure', 's2-bones-muscles', 'xương, khớp và việc nâng đỡ, che chở cơ thể', 'bones and joints, support and protection', 'w-rib-guard p-bend-err p-grow-whatif p-skull-guard'),
     S('s2-bm-muscles', 's2-bones-muscles', 'cơ kéo xương và giữ xương, cơ khoẻ', 'muscles pulling bones, and keeping them healthy', 'w-muscle-where p-biceps-pull a-backpack a-sit-desk'),
     S('s2-br-air', 's2-breathing', 'đường đi của không khí và hai lá phổi', 'the path of air and the two lungs', 'w-path-order p-chest-in p-lung-count'),
-    S('s2-br-care', 's2-breathing', 'nhịp thở và giữ gìn đường thở', 'breathing pace and caring for the airways', 'w-sleep-myth p-hold-err p-run-whatif a-dust-road a-nose-bead')
+    S('s2-br-care', 's2-breathing', 'nhịp thở và giữ gìn đường thở', 'breathing pace and caring for the airways', 'w-sleep-myth p-hold-err p-run-whatif a-dust-road a-nose-bead'),
+    S('s2-fw-generations', 's2-family-work', 'nhận ra các thế hệ trên sơ đồ gia đình', 'spotting generations on a family tree', 'w-gen-row p-error p-whatif p-family-type'),
+    S('s2-fw-work-share', 's2-family-work', 'quý trọng mọi công việc và chia sẻ việc nhà', 'valuing all helpful work and sharing chores', 'w-work-val p-jobs a-chores a-volunteer'),
+    S('s2-ts-signs', 's2-traffic-signs', 'nhận ra nhóm biển báo qua hình dạng và màu', 'telling sign types by shape and colour', 'w-sign-shape w-why-obey p-error p-whatif a-hospital'),
+    S('s2-ts-safe-travel', 's2-traffic-signs', 'an toàn khi đi xe máy, xe buýt và đò', 'staying safe on motorbikes, buses and boats', 'p-motorbike p-bus a-boat')
   ];
   var tnxh1 = [
     S('s1-sn-organs', 's1-senses', 'nhận biết năm giác quan và bộ phận tương ứng', 'identifying the five senses and their organs', 'w-bell w-still p-blocked-nose p-covered-ears'),

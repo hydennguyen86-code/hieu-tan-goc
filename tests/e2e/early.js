@@ -37,7 +37,8 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 'm2-pictograph', course: 'toan2', grade: 2 }, { id: 'm2-chance', course: 'toan2', grade: 2 },
   { id: 's2-habitats', course: 'tnxh2', grade: 2 }, { id: 's2-seasons', course: 'tnxh2', grade: 2 },
   { id: 's2-floods-landslides', course: 'tnxh2', grade: 2 },
-  { id: 's2-bones-muscles', course: 'tnxh2', grade: 2 }, { id: 's2-breathing', course: 'tnxh2', grade: 2 }];
+  { id: 's2-bones-muscles', course: 'tnxh2', grade: 2 }, { id: 's2-breathing', course: 'tnxh2', grade: 2 },
+  { id: 's2-family-work', course: 'tnxh2', grade: 2 }, { id: 's2-traffic-signs', course: 'tnxh2', grade: 2 }];
 const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
 const LESSONS = (process.env.LESSONS ? ALL.filter((l) => process.env.LESSONS.split(',').indexOf(l.id) >= 0) : ALL).filter((l) => GRADES.indexOf(l.grade) >= 0);
 const NAME = { 1: 'Bin', 2: 'Na' };
@@ -443,6 +444,29 @@ async function explore(page, id) {
     await tap(page, '[data-role="guess-yes"]');
     await tap(page, '[data-role="test-joint"]');
     assert.equal(await page.getAttribute('[data-role="bm-board"]', 'data-tested'), '1');
+  } else if (id === 's2-family-work') {
+    await listen(page);
+    await tap(page, '[data-role="row-3"]');           // wrong row first
+    assert.equal(await page.getAttribute('[data-role="fw-board"]', 'data-placed'), '1');
+    for (const r of [1, 2, 3, 3]) await tap(page, '[data-role="row-' + r + '"]');
+    assert.equal(await page.getAttribute('[data-role="fw-board"]', 'data-gens'), '3');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="check-predict"]');   // no guess yet
+    assert.equal(await page.getAttribute('[data-role="fw-board"]', 'data-predict-shown'), '0');
+    await tap(page, '[data-role="guess-4"]');
+    await tap(page, '[data-role="check-predict"]');
+    assert.equal(await page.getAttribute('[data-role="fw-board"]', 'data-predict-shown'), '1');
+  } else if (id === 's2-traffic-signs') {
+    await listen(page);
+    await tap(page, '[data-role="sort-guide"]');      // wrong group first
+    assert.equal(await page.getAttribute('[data-role="ts-board"]', 'data-sorted'), '0');
+    for (const k of ['prohibit', 'warning', 'guide', 'prohibit']) await tap(page, '[data-role="sort-' + k + '"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="reveal-sign"]');     // no guess yet
+    assert.equal(await page.getAttribute('[data-role="ts-board"]', 'data-revealed'), '0');
+    await tap(page, '[data-role="pred-warning"]');
+    await tap(page, '[data-role="reveal-sign"]');
+    assert.equal(await page.getAttribute('[data-role="ts-board"]', 'data-revealed'), '1');
   } else if (id === 's2-breathing') {
     await listen(page);
     await tap(page, '[data-role="btn-in"]');
