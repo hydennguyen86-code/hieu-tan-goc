@@ -2778,6 +2778,18 @@ KL.defineManifest({
     { id: 'b12-greyhair', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Sợi bạc trên tóc mẹ', en: 'A silver thread in Mum’s hair' },
       ref: { vi: 'Sinh học 12 · Di truyền người: tóc bạc (mở rộng)', en: 'Biology 12 · Human genetics: grey hair (extension)' },
-      prerequisites: ['b12-regulation', 'b12-environment'], related: ['b10-cell-tech', 'c12-hairdye'] }
+      prerequisites: ['b12-regulation', 'b12-environment'], related: ['b10-cell-tech', 'c12-hairdye'] },
+    { id: 'p12-neodymium', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Đồng xu nhấc bổng cây búa', en: 'The coin that lifts a hammer' },
+      ref: { vi: 'Vật lí 12 · Từ trường: nam châm đất hiếm (mở rộng)', en: 'Physics 12 · Magnetic fields: rare earth magnets (extension)' },
+      prerequisites: ['p12-magnetic-field', 'p12-magnetic-force'], related: ['p12-transformer', 'p12-metal-detector'] },
+    { id: 'c12-patina', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Bức tượng tự thay áo', en: 'The statue that changed its coat' },
+      ref: { vi: 'Hoá học 12 · Kim loại: lớp gỉ xanh trên đồng (mở rộng)', en: 'Chemistry 12 · Metals: the green coat on copper (extension)' },
+      prerequisites: ['c12-metals', 'c12-corrosion'], related: ['c12-transition', 'c12-glaze'] },
+    { id: 'b11-goosebumps', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Khi cánh tay hoá da gà', en: 'When your arm turns to goose skin' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng: nổi da gà (mở rộng)', en: 'Biology 11 · Responses: goosebumps (extension)' },
+      prerequisites: ['b11-nerve', 'b11-muscle'], related: ['b11-wrinkle', 'b12-greyhair'] }
   ]
 });
