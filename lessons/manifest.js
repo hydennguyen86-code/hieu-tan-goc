@@ -2718,6 +2718,18 @@ KL.defineManifest({
     { id: 'b10-tail', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Bỏ lại cái đuôi', en: 'Leaving a tail behind' },
       ref: { vi: 'Sinh học 10 · Phân bào: tái sinh ở thằn lằn (mở rộng)', en: 'Biology 10 · Cell division: regrowth in lizards (extension)' },
-      prerequisites: ['b10-cell-cycle', 'b10-cell-tech'], related: ['b10-cancer', 'b10-signals'] }
+      prerequisites: ['b10-cell-cycle', 'b10-cell-tech'], related: ['b10-cancer', 'b10-signals'] },
+    { id: 'p12-metal-detector', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tiếng bíp ở cổng an ninh', en: 'The beep at the security gate' },
+      ref: { vi: 'Vật lí 12 · Từ trường: máy dò kim loại (mở rộng)', en: 'Physics 12 · Magnetic fields: metal detectors (extension)' },
+      prerequisites: ['p12-induction'], related: ['p12-wireless', 'p12-transformer', 'p12-ac'] },
+    { id: 'c12-nitinol', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Sợi dây tự gỡ rối', en: 'The wire that untangles itself' },
+      ref: { vi: 'Hoá học 12 · Kim loại: hợp kim nhớ hình (mở rộng)', en: 'Chemistry 12 · Metals: shape memory alloys (extension)' },
+      prerequisites: ['c12-metals'], related: ['c12-corrosion', 'c12-transition'] },
+    { id: 'b12-zebra', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Bộ áo không giống cỏ', en: 'A coat unlike the grass' },
+      ref: { vi: 'Sinh học 12 · Tiến hoá: sọc ngựa vằn (mở rộng)', en: 'Biology 12 · Evolution: zebra stripes (extension)' },
+      prerequisites: ['b12-darwin'], related: ['b10-methods', 'b12-synthesis'] }
   ]
 });
