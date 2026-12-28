@@ -2610,6 +2610,18 @@ KL.defineManifest({
     { id: 'p10-bow', grade: 10, subject: 'physics', owner: 'Claude',
       title: { vi: 'Cấm buông dây khi chưa có tên', en: 'Never loose an empty string' },
       ref: { vi: 'Vật lí 10 · Năng lượng: cung tên và thế năng đàn hồi (mở rộng)', en: 'Physics 10 · Energy: the bow and elastic energy (extension)' },
-      prerequisites: ['p10-energy', 'p10-work'], related: ['p10-deform', 'p10-vault'] }
+      prerequisites: ['p10-energy', 'p10-work'], related: ['p10-deform', 'p10-vault'] },
+    { id: 'p12-popcorn', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Hột bắp không chịu nổ', en: 'The kernel that would not pop' },
+      ref: { vi: 'Vật lí 12 · Khí lí tưởng: áp suất trong hột bắp rang (mở rộng)', en: 'Physics 12 · Ideal gases: the pressure inside popcorn (extension)' },
+      prerequisites: ['p12-ideal-gas', 'p12-latent'], related: ['p12-boyle', 'c12-starch'] },
+    { id: 'c11-flush', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Một ly bia, mặt đỏ rực', en: 'One beer and a bright red face' },
+      ref: { vi: 'Hoá học 11 · Hợp chất carbonyl: ethanal trong cơ thể (mở rộng)', en: 'Chemistry 11 · Carbonyl compounds: ethanal in the body (extension)' },
+      prerequisites: ['c11-alcohol', 'c11-carbonyl'], related: ['c11-carboxylic', 'c9-ethanol'] },
+    { id: 'b11-heatstroke', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đá banh giữa trưa', en: 'Football at noon' },
+      ref: { vi: 'Sinh học 11 · Cân bằng nội môi: thân nhiệt và sốc nhiệt (mở rộng)', en: 'Biology 11 · Homeostasis: body heat and heatstroke (extension)' },
+      prerequisites: ['b11-excretion', 'b11-circulation'], related: ['b8-skin-temperature', 'p12-latent'] }
   ]
 });
