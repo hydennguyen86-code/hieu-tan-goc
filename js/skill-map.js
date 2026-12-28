@@ -1695,7 +1695,9 @@
     S('p11-gp-why', 'p11-gps', 'đoán lúc nào máy định vị đúng, lệch hay mất', 'predicting when a fix is good, off or lost', 'p11gp-c1 p11gp-p1 p11gp-p2 p11gp-p3 p11gp-a1'),
     S('p11-gp-act', 'p11-gps', 'biết việc nào cần vệ tinh, việc nào cần mạng', 'telling satellite tasks from network tasks', 'p11gp-c2 p11gp-p4 p11gp-p5 p11gp-p6 p11gp-a2 p11gp-a3'),
     S('p11-df-why', 'p11-diffraction', 'đoán sóng toả hay đi thẳng sau khe', 'predicting whether a wave spreads after a gap', 'p11df-c1 p11df-p1 p11df-p2 p11df-p3 p11df-a1'),
-    S('p11-df-act', 'p11-diffraction', 'biết điều gì làm hình nét hơn', 'knowing what makes a picture sharper', 'p11df-c2 p11df-p4 p11df-p5 p11df-p6 p11df-a2 p11df-a3')
+    S('p11-df-act', 'p11-diffraction', 'biết điều gì làm hình nét hơn', 'knowing what makes a picture sharper', 'p11df-c2 p11df-p4 p11df-p5 p11df-p6 p11df-a2 p11df-a3'),
+    S('p11-qz-why', 'p11-quartz', 'đoán số tầng chia đôi cho ra một nhịp mỗi giây', 'telling whether halvings give one beat a second', 'p11qz-c1 p11qz-p1 p11qz-p2 p11qz-p3 p11qz-a1'),
+    S('p11-qz-act', 'p11-quartz', 'nhận ra vật áp điện và chiều nó làm việc', 'recognising piezoelectric things and which way they work', 'p11qz-c2 p11qz-p4 p11qz-p5 p11qz-p6 p11qz-a2 p11qz-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1825,7 +1827,9 @@
     S('b11-mu-why', 'b11-muscle', 'biết cơ lấy năng lượng từ đâu', 'knowing where muscle gets its energy', 'b11mu-c1 b11mu-p1 b11mu-p2 b11mu-p3 b11mu-a1'),
     S('b11-mu-act', 'b11-muscle', 'nhận ra cơ nào đang kéo', 'recognising which muscle pulls', 'b11mu-c2 b11mu-p4 b11mu-p5 b11mu-p6 b11mu-a2 b11mu-a3'),
     S('b11-vs-why', 'b11-vision', 'biết lúc nào que, lúc nào nón làm việc', 'knowing when rods and when cones are at work', 'b11vs-c1 b11vs-p1 b11vs-p2 b11vs-p3 b11vs-a1'),
-    S('b11-vs-act', 'b11-vision', 'đoán màu khi trộn ánh sáng', 'predicting the colour of mixed light', 'b11vs-c2 b11vs-p4 b11vs-p5 b11vs-p6 b11vs-a2 b11vs-a3')
+    S('b11-vs-act', 'b11-vision', 'đoán màu khi trộn ánh sáng', 'predicting the colour of mixed light', 'b11vs-c2 b11vs-p4 b11vs-p5 b11vs-p6 b11vs-a2 b11vs-a3'),
+    S('b11-ac-why', 'b11-acne', 'biết thói quen nào giúp, thói quen nào hại da mụn', 'knowing which habits help or harm skin with acne', 'b11ac-c1 b11ac-p1 b11ac-p2 b11ac-p3 b11ac-a1'),
+    S('b11-ac-act', 'b11-acne', 'nhận ra lỗ chân lông đang nghẽn hay đã viêm', 'telling a blocked pore from an inflamed one', 'b11ac-c2 b11ac-p4 b11ac-p5 b11ac-p6 b11ac-a2 b11ac-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1943,7 +1947,9 @@
     S('c12-ph-why', 'c12-photochromic', 'đoán kính sẫm lại hay trong lại', 'predicting whether the lens darkens or clears', 'c12ph-c1 c12ph-p1 c12ph-p2 c12ph-p3 c12ph-a1'),
     S('c12-ph-act', 'c12-photochromic', 'nhận ra hạt nào cho, hạt nào nhận electron', 'telling which particle gives and which takes electrons', 'c12ph-c2 c12ph-p4 c12ph-p5 c12ph-p6 c12ph-a2 c12ph-a3'),
     S('c12-dy-why', 'c12-diaper', 'đoán hạt siêu thấm nở nhiều hay ít', 'predicting how far superabsorbent beads swell', 'c12dy-c1 c12dy-p1 c12dy-p2 c12dy-p3 c12dy-a1'),
-    S('c12-dy-act', 'c12-diaper', 'biết nước đi vào hay đi ra khỏi hạt', 'telling whether water enters or leaves the bead', 'c12dy-c2 c12dy-p4 c12dy-p5 c12dy-p6 c12dy-a2 c12dy-a3')
+    S('c12-dy-act', 'c12-diaper', 'biết nước đi vào hay đi ra khỏi hạt', 'telling whether water enters or leaves the bead', 'c12dy-c2 c12dy-p4 c12dy-p5 c12dy-p6 c12dy-a2 c12dy-a3'),
+    S('c12-as-why', 'c12-aspirin', 'biết cất aspirin ở đâu thì lâu hư', 'knowing where aspirin keeps longest', 'c12as-c1 c12as-p1 c12as-p2 c12as-p3 c12as-a1'),
+    S('c12-as-act', 'c12-aspirin', 'nhận ra nhóm ester và nhóm OH của phenol', 'recognising an ester group and a phenol OH', 'c12as-c2 c12as-p4 c12as-p5 c12as-p6 c12as-a2 c12as-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [

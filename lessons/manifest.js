@@ -2574,6 +2574,18 @@ KL.defineManifest({
     { id: 'c11-preservative', grade: 11, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Chai tương ớt không chịu thiu', en: 'The chilli sauce that will not go off' },
       ref: { vi: 'Hoá học 11 · Carboxylic acid: chất bảo quản thực phẩm (mở rộng)', en: 'Chemistry 11 · Carboxylic acids: food preservatives (extension)' },
-      prerequisites: ['c11-carboxylic', 'c11-ph'], related: ['b11-food-safety', 'b10-microbes'] }
+      prerequisites: ['c11-carboxylic', 'c11-ph'], related: ['b11-food-safety', 'b10-microbes'] },
+    { id: 'b11-acne', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hột đỏ trước ngày chụp hình', en: 'A red spot before photo day' },
+      ref: { vi: 'Sinh học 11 · Phát triển ở người: tuổi dậy thì và làn da (mở rộng)', en: 'Biology 11 · Human development: puberty and skin (extension)' },
+      prerequisites: ['b11-animal-growth', 'b11-immunity'], related: ['b8-skin-temperature', 'b11-stress'] },
+    { id: 'p11-quartz', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Chiếc đồng hồ không có con lắc', en: 'The clock with no pendulum' },
+      ref: { vi: 'Vật lí 11 · Dao động: cộng hưởng trong đồng hồ thạch anh (mở rộng)', en: 'Physics 11 · Oscillations: resonance in quartz clocks (extension)' },
+      prerequisites: ['p11-oscillation', 'p11-resonance'], related: ['p11-gps', 'p12-imaging'] },
+    { id: 'c12-aspirin', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Lọ thuốc có mùi giấm', en: 'The medicine bottle that smells of vinegar' },
+      ref: { vi: 'Hoá học 12 · Ester: aspirin (mở rộng)', en: 'Chemistry 12 · Esters: aspirin (extension)' },
+      prerequisites: ['c12-ester', 'c12-soap'], related: ['c11-phenol', 'c12-mechanism', 'b11-clotting'] }
   ]
 });
