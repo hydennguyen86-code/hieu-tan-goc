@@ -1557,7 +1557,9 @@
     S('p10-yy-why', 'p10-yoyo', 'biết năng lượng đang ở độ cao, ở vòng quay hay đã mất', 'telling height, spin and lost energy apart', 'p10yy-c1 p10yy-p1 p10yy-p2 p10yy-p3 p10yy-a1'),
     S('p10-yy-act', 'p10-yoyo', 'đoán một thay đổi làm yo-yo ngủ lâu hay ngắn', 'predicting what a change does to a yo-yo’s sleep', 'p10yy-c2 p10yy-p4 p10yy-p5 p10yy-p6 p10yy-a2 p10yy-a3'),
     S('p10-cb-why', 'p10-bridge', 'biết bộ phận nào của cầu bị kéo, bộ phận nào bị nén', 'telling pulled parts of a bridge from squeezed ones', 'p10cb-c1 p10cb-p1 p10cb-p2 p10cb-p3 p10cb-a1'),
-    S('p10-cb-act', 'p10-bridge', 'nhận ra cầu dây văng, cầu treo và cầu dầm', 'telling cable-stayed, suspension and beam bridges apart', 'p10cb-c2 p10cb-p4 p10cb-p5 p10cb-p6 p10cb-a2 p10cb-a3')
+    S('p10-cb-act', 'p10-bridge', 'nhận ra cầu dây văng, cầu treo và cầu dầm', 'telling cable-stayed, suspension and beam bridges apart', 'p10cb-c2 p10cb-p4 p10cb-p5 p10cb-p6 p10cb-a2 p10cb-a3'),
+    S('p10-ic-why', 'p10-skate', 'biết điều gì làm mặt sàn trơn hay bám hơn', 'knowing what makes a surface slip or grip', 'p10ic-c1 p10ic-p1 p10ic-p2 p10ic-p3 p10ic-a1'),
+    S('p10-ic-act', 'p10-skate', 'đoán người trượt băng nhanh lên, lướt đều hay dừng', 'predicting whether a skater speeds up, glides or stops', 'p10ic-c2 p10ic-p4 p10ic-p5 p10ic-p6 p10ic-a2 p10ic-a3')
   ];
 
   var hh10 = [
@@ -1778,7 +1780,9 @@
     S('c11-on-why', 'c11-onion', 'đoán cách cắt hành nào làm cay mắt', 'predicting which cuts sting the eyes', 'c11on-c1 c11on-p1 c11on-p2 c11on-p3 c11on-a1'),
     S('c11-on-act', 'c11-onion', 'biết mùi sinh ra khi vỡ, có sẵn hay do nóng', 'telling smells made by breaking, stored or heated', 'c11on-c2 c11on-p4 c11on-p5 c11on-p6 c11on-a2 c11on-a3'),
     S('c11-en-why', 'c11-enamel', 'đoán men răng đang tan hay đang được đắp lại', 'telling if enamel is losing or regaining mineral', 'c11en-c1 c11en-p1 c11en-p2 c11en-p3 c11en-a1'),
-    S('c11-en-act', 'c11-enamel', 'biết thói quen nào giúp, thói quen nào hại men', 'sorting habits that help or harm enamel', 'c11en-c2 c11en-p4 c11en-p5 c11en-p6 c11en-a2 c11en-a3')
+    S('c11-en-act', 'c11-enamel', 'biết thói quen nào giúp, thói quen nào hại men', 'sorting habits that help or harm enamel', 'c11en-c2 c11en-p4 c11en-p5 c11en-p6 c11en-a2 c11en-a3'),
+    S('c11-tp-why', 'c11-tea', 'đoán lá trà nâu nhanh, nâu chậm hay giữ xanh', 'predicting whether tea leaves brown fast, slowly or stay green', 'c11tp-c1 c11tp-p1 c11tp-p2 c11tp-p3 c11tp-a1'),
+    S('c11-tp-act', 'c11-tea', 'biết điều gì làm nước trà nhạt hay sẫm', 'knowing what makes tea paler or darker', 'c11tp-c2 c11tp-p4 c11tp-p5 c11tp-p6 c11tp-a2 c11tp-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1879,7 +1883,9 @@
     S('b11-oc-why', 'b11-octopus', 'biết da đổi vì túi màu hay vì thứ khác', 'telling colour sacs from other causes of change', 'b11oc-c1 b11oc-p1 b11oc-p2 b11oc-p3 b11oc-a1'),
     S('b11-oc-act', 'b11-octopus', 'biết con vật mang màu để trốn, báo hay tìm bạn', 'knowing if a colour hides, warns or woos', 'b11oc-c2 b11oc-p4 b11oc-p5 b11oc-p6 b11oc-a2 b11oc-a3'),
     S('b11-cm-why', 'b11-camel', 'biết điều gì giữ nước và điều gì làm mất nước', 'telling what saves water from what loses it', 'b11cm-c1 b11cm-p1 b11cm-p2 b11cm-p3 b11cm-a1'),
-    S('b11-cm-act', 'b11-camel', 'đoán cách một con vật chịu nóng', 'predicting how an animal copes with heat', 'b11cm-c2 b11cm-p4 b11cm-p5 b11cm-p6 b11cm-a2 b11cm-a3')
+    S('b11-cm-act', 'b11-camel', 'đoán cách một con vật chịu nóng', 'predicting how an animal copes with heat', 'b11cm-c2 b11cm-p4 b11cm-p5 b11cm-p6 b11cm-a2 b11cm-a3'),
+    S('b11-cl-why', 'b11-chameleon', 'phân biệt màu do cấu trúc, do chất màu và tự phát sáng', 'telling structural colour from pigment and from light of its own', 'b11cl-c1 b11cl-p1 b11cl-p2 b11cl-p3 b11cl-a1'),
+    S('b11-cl-act', 'b11-chameleon', 'đoán tắc kè hoa sáng lên, sẫm lại hay giữ màu', 'predicting whether a chameleon brightens, darkens or stays', 'b11cl-c2 b11cl-p4 b11cl-p5 b11cl-p6 b11cl-a2 b11cl-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [

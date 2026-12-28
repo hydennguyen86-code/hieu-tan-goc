@@ -2754,6 +2754,18 @@ KL.defineManifest({
     { id: 'b12-cicada', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Cuộc hẹn dưới lòng đất', en: 'A meeting planned underground' },
       ref: { vi: 'Sinh học 12 · Quần thể: ve sầu 17 năm (mở rộng)', en: 'Biology 12 · Populations: 17-year cicadas (extension)' },
-      prerequisites: ['b12-popecology', 'b12-darwin'], related: ['b12-community', 'b12-biocontrol'] }
+      prerequisites: ['b12-popecology', 'b12-darwin'], related: ['b12-community', 'b12-biocontrol'] },
+    { id: 'p10-skate', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Đứng trên hai lưỡi thép', en: 'Standing on two steel blades' },
+      ref: { vi: 'Vật lí 10 · Ma sát: trượt băng (mở rộng)', en: 'Physics 10 · Friction: ice skating (extension)' },
+      prerequisites: ['p10-friction', 'p10-newton-laws'], related: ['p10-pressure', 'p10-gyro'] },
+    { id: 'c11-tea', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Hai ấm trà, một cái cây', en: 'Two teapots, one plant' },
+      ref: { vi: 'Hoá học 11 · Phenol: trà xanh và trà đen (mở rộng)', en: 'Chemistry 11 · Phenols: green and black tea (extension)' },
+      prerequisites: ['c11-phenol'], related: ['c10-redox', 'b10-enzyme'] },
+    { id: 'b11-chameleon', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Khi hai chàng xanh gặp nhau', en: 'When two green rivals meet' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng: tắc kè hoa (mở rộng)', en: 'Biology 11 · Responses: chameleons (extension)' },
+      prerequisites: ['b11-octopus', 'b11-behavior'], related: ['p11-interference', 'p11-diffraction'] }
   ]
 });
