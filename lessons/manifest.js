@@ -2598,6 +2598,18 @@ KL.defineManifest({
     { id: 'p12-electron-microscope', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Tấm hình không có màu', en: 'The picture with no colour' },
       ref: { vi: 'Vật lí 12 · Vật lí lượng tử: kính hiển vi electron (mở rộng)', en: 'Physics 12 · Quantum physics: the electron microscope (extension)' },
-      prerequisites: ['p12-quantum', 'p12-magnetic-force'], related: ['p11-diffraction', 'b6-viruses'] }
+      prerequisites: ['p12-quantum', 'p12-magnetic-force'], related: ['p11-diffraction', 'b6-viruses'] },
+    { id: 'b11-hiccup', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Nấc giữa giờ chào cờ', en: 'Hiccups in the middle of assembly' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: phản xạ nấc (mở rộng)', en: 'Biology 11 · Responding to stimuli: the hiccup reflex (extension)' },
+      prerequisites: ['b11-nerve', 'b11-breathing'], related: ['b8-breathing', 'b11-carsick'] },
+    { id: 'c12-boba', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Viên trân châu để qua đêm', en: 'The pearl left overnight' },
+      ref: { vi: 'Hoá học 12 · Carbohydrate: tinh bột khi nấu và khi nguội (mở rộng)', en: 'Chemistry 12 · Carbohydrates: starch, cooked and cooled (extension)' },
+      prerequisites: ['c12-starch', 'c12-sucrose'], related: ['c12-polymer', 'b11-food-safety'] },
+    { id: 'p10-bow', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cấm buông dây khi chưa có tên', en: 'Never loose an empty string' },
+      ref: { vi: 'Vật lí 10 · Năng lượng: cung tên và thế năng đàn hồi (mở rộng)', en: 'Physics 10 · Energy: the bow and elastic energy (extension)' },
+      prerequisites: ['p10-energy', 'p10-work'], related: ['p10-deform', 'p10-vault'] }
   ]
 });
