@@ -2994,6 +2994,18 @@ KL.defineManifest({
     { id: 'b10-dandruff', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Tuyết rơi trên vai áo', en: 'Snow on a black shirt' },
       ref: { vi: 'Sinh học 10 · Vi sinh vật: nấm men và gàu (mở rộng)', en: 'Biology 10 · Microbes: yeast and dandruff (extension)' },
-      prerequisites: ['b10-microbes'], related: ['b10-odour', 'b10-gut', 'b10-lipids'] }
+      prerequisites: ['b10-microbes'], related: ['b10-odour', 'b10-gut', 'b10-lipids'] },
+    { id: 'p10-bikegears', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Hai chiếc xe, một con dốc', en: 'Two bikes, one hill' },
+      ref: { vi: 'Vật lí 10 · Công và công suất: số xe đạp (mở rộng)', en: 'Physics 10 · Work and power: bicycle gears (extension)' },
+      prerequisites: ['p10-power'], related: ['p10-moment', 'p10-work', 'p10-screw'] },
+    { id: 'c11-decaf', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Hai ly cà phê, một ly ghi decaf', en: 'Two coffees, one marked decaf' },
+      ref: { vi: 'Hoá học 11 · Phương pháp tách: khử caffeine (mở rộng)', en: 'Chemistry 11 · Separation: removing caffeine (extension)' },
+      prerequisites: ['c11-separation'], related: ['c11-tea', 'b11-sleep', 'b11-synapse'] },
+    { id: 'b11-cataract', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Ông ngoại lau kính hoài', en: 'Grandpa keeps wiping his glasses' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng: đục thuỷ tinh thể (mở rộng)', en: 'Biology 11 · Senses: cataracts (extension)' },
+      prerequisites: ['b11-vision'], related: ['b11-cateye', 'p11-diffraction'] }
   ]
 });

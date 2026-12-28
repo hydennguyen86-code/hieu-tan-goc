@@ -1573,7 +1573,9 @@
     S('p10-vr-why', 'p10-tornado', 'đoán vật xoay nhanh lên hay chậm lại', 'predicting whether a spin speeds up or slows', 'p10vr-c1 p10vr-p1 p10vr-p2 p10vr-p3 p10vr-a1'),
     S('p10-vr-act', 'p10-tornado', 'biết trú ở đâu khi có lốc', 'knowing where to shelter from a tornado', 'p10vr-c2 p10vr-p4 p10vr-p5 p10vr-p6 p10vr-a2 p10vr-a3'),
     S('p10-sp-why', 'p10-diving-bell', 'biết điều gì làm chuông khí to hay nhỏ', 'knowing what makes an air bell grow or shrink', 'p10sp-c1 p10sp-p1 p10sp-p2 p10sp-p3 p10sp-a1'),
-    S('p10-sp-act', 'p10-diving-bell', 'biết điều gì giúp giữ lớp khí dưới nước', 'knowing what helps hold air under water', 'p10sp-c2 p10sp-p4 p10sp-p5 p10sp-p6 p10sp-a2 p10sp-a3')
+    S('p10-sp-act', 'p10-diving-bell', 'biết điều gì giúp giữ lớp khí dưới nước', 'knowing what helps hold air under water', 'p10sp-c2 p10sp-p4 p10sp-p5 p10sp-p6 p10sp-a2 p10sp-a3'),
+    S('p10-bg-why', 'p10-bikegears', 'biết đổi số thì chân nặng hay nhẹ', 'knowing how a gear change feels', 'p10bg-c1 p10bg-p1 p10bg-p2 p10bg-p3 p10bg-a1'),
+    S('p10-bg-act', 'p10-bikegears', 'biết chọn số cho từng đoạn đường', 'knowing which gear suits a road', 'p10bg-c2 p10bg-p4 p10bg-p5 p10bg-p6 p10bg-a2 p10bg-a3')
   ];
 
   var hh10 = [
@@ -1826,7 +1828,9 @@
     S('c11-vn-why', 'c11-vanilla', 'nhận ra ba nhóm chức trong vanillin', 'spotting the three functional groups in vanillin', 'c11vn-c1 c11vn-p1 c11vn-p2 c11vn-p3 c11vn-a1'),
     S('c11-vn-act', 'c11-vanilla', 'biết dùng hương vani cho đúng', 'knowing how to use vanilla flavour well', 'c11vn-c2 c11vn-p4 c11vn-p5 c11vn-p6 c11vn-a2 c11vn-a3'),
     S('c11-so-why', 'c11-dried-fruit', 'biết cách nào làm trái cây chậm nâu', 'knowing how to slow browning in fruit', 'c11so-c1 c11so-p1 c11so-p2 c11so-p3 c11so-a1'),
-    S('c11-so-act', 'c11-dried-fruit', 'biết chọn trái cây sấy', 'knowing how to choose dried fruit', 'c11so-c2 c11so-p4 c11so-p5 c11so-p6 c11so-a2 c11so-a3')
+    S('c11-so-act', 'c11-dried-fruit', 'biết chọn trái cây sấy', 'knowing how to choose dried fruit', 'c11so-c2 c11so-p4 c11so-p5 c11so-p6 c11so-a2 c11so-a3'),
+    S('c11-dc-why', 'c11-decaf', 'biết cách nào kéo caffeine ra mà chừa vị', 'knowing which treatment takes caffeine and spares taste', 'c11dc-c1 c11dc-p1 c11dc-p2 c11dc-p3 c11dc-a1'),
+    S('c11-dc-act', 'c11-decaf', 'biết món nào có caffeine', 'knowing which drinks hold caffeine', 'c11dc-c2 c11dc-p4 c11dc-p5 c11dc-p6 c11dc-a2 c11dc-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1957,7 +1961,9 @@
     S('b11-mo-why', 'b11-snakeskin', 'biết điều gì giúp rắn lột da dễ', 'knowing what helps a snake shed', 'b11mo-c1 b11mo-p1 b11mo-p2 b11mo-p3 b11mo-a1'),
     S('b11-mo-act', 'b11-snakeskin', 'giữ an toàn khi ở gần rắn', 'staying safe near snakes', 'b11mo-c2 b11mo-p4 b11mo-p5 b11mo-p6 b11mo-a2 b11mo-a3'),
     S('b11-ap-why', 'b11-appendix', 'biết cơn đau bụng nào đáng lo', 'knowing which belly pains are a worry', 'b11ap-c1 b11ap-p1 b11ap-p2 b11ap-p3 b11ap-a1'),
-    S('b11-ap-act', 'b11-appendix', 'biết làm gì khi đau bụng dữ', 'knowing what to do about bad belly pain', 'b11ap-c2 b11ap-p4 b11ap-p5 b11ap-p6 b11ap-a2 b11ap-a3')
+    S('b11-ap-act', 'b11-appendix', 'biết làm gì khi đau bụng dữ', 'knowing what to do about bad belly pain', 'b11ap-c2 b11ap-p4 b11ap-p5 b11ap-p6 b11ap-a2 b11ap-a3'),
+    S('b11-ct-why', 'b11-cataract', 'biết dấu hiệu nào ở mắt phải đi khám ngay', 'knowing which eye signs need urgent care', 'b11ct-c1 b11ct-p1 b11ct-p2 b11ct-p3 b11ct-a1'),
+    S('b11-ct-act', 'b11-cataract', 'biết điều gì hại thuỷ tinh thể', 'knowing what harms the lens', 'b11ct-c2 b11ct-p4 b11ct-p5 b11ct-p6 b11ct-a2 b11ct-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
