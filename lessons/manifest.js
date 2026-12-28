@@ -2586,6 +2586,18 @@ KL.defineManifest({
     { id: 'c12-aspirin', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Lọ thuốc có mùi giấm', en: 'The medicine bottle that smells of vinegar' },
       ref: { vi: 'Hoá học 12 · Ester: aspirin (mở rộng)', en: 'Chemistry 12 · Esters: aspirin (extension)' },
-      prerequisites: ['c12-ester', 'c12-soap'], related: ['c11-phenol', 'c12-mechanism', 'b11-clotting'] }
+      prerequisites: ['c12-ester', 'c12-soap'], related: ['c11-phenol', 'c12-mechanism', 'b11-clotting'] },
+    { id: 'b11-migration', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Mười một ngày không đáp xuống', en: 'Eleven days without landing' },
+      ref: { vi: 'Sinh học 11 · Tập tính ở động vật: di cư (mở rộng)', en: 'Biology 11 · Animal behaviour: migration (extension)' },
+      prerequisites: ['b11-behavior', 'b11-respiration'], related: ['b12-conservation', 'b11-whole-body'] },
+    { id: 'c12-sweetener', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Lon nước không đường mà vẫn ngọt', en: 'No sugar, yet still sweet' },
+      ref: { vi: 'Hoá học 12 · Carbohydrate: chất tạo ngọt (mở rộng)', en: 'Chemistry 12 · Carbohydrates: sweeteners (extension)' },
+      prerequisites: ['c12-sucrose', 'c12-peptide'], related: ['b11-taste', 'c12-glucose'] },
+    { id: 'p12-electron-microscope', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tấm hình không có màu', en: 'The picture with no colour' },
+      ref: { vi: 'Vật lí 12 · Vật lí lượng tử: kính hiển vi electron (mở rộng)', en: 'Physics 12 · Quantum physics: the electron microscope (extension)' },
+      prerequisites: ['p12-quantum', 'p12-magnetic-force'], related: ['p11-diffraction', 'b6-viruses'] }
   ]
 });

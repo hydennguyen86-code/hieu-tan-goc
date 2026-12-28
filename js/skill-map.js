@@ -1829,7 +1829,9 @@
     S('b11-vs-why', 'b11-vision', 'biết lúc nào que, lúc nào nón làm việc', 'knowing when rods and when cones are at work', 'b11vs-c1 b11vs-p1 b11vs-p2 b11vs-p3 b11vs-a1'),
     S('b11-vs-act', 'b11-vision', 'đoán màu khi trộn ánh sáng', 'predicting the colour of mixed light', 'b11vs-c2 b11vs-p4 b11vs-p5 b11vs-p6 b11vs-a2 b11vs-a3'),
     S('b11-ac-why', 'b11-acne', 'biết thói quen nào giúp, thói quen nào hại da mụn', 'knowing which habits help or harm skin with acne', 'b11ac-c1 b11ac-p1 b11ac-p2 b11ac-p3 b11ac-a1'),
-    S('b11-ac-act', 'b11-acne', 'nhận ra lỗ chân lông đang nghẽn hay đã viêm', 'telling a blocked pore from an inflamed one', 'b11ac-c2 b11ac-p4 b11ac-p5 b11ac-p6 b11ac-a2 b11ac-a3')
+    S('b11-ac-act', 'b11-acne', 'nhận ra lỗ chân lông đang nghẽn hay đã viêm', 'telling a blocked pore from an inflamed one', 'b11ac-c2 b11ac-p4 b11ac-p5 b11ac-p6 b11ac-a2 b11ac-a3'),
+    S('b11-dc-why', 'b11-migration', 'biết chim nhìn được gì để tìm hướng', 'knowing what a bird can see to steer by', 'b11dc-c1 b11dc-p1 b11dc-p2 b11dc-p3 b11dc-a1'),
+    S('b11-dc-act', 'b11-migration', 'phân biệt đường bay bẩm sinh và học được', 'telling inborn routes from learnt ones', 'b11dc-c2 b11dc-p4 b11dc-p5 b11dc-p6 b11dc-a2 b11dc-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1886,7 +1888,9 @@
     S('p12-sp-why', 'p12-spectra', 'đoán dải liền, vạch sáng hay vạch tối', 'predicting band, bright lines or dark lines', 'p12sp-c1 p12sp-p1 p12sp-p2 p12sp-p3 p12sp-a1'),
     S('p12-sp-act', 'p12-spectra', 'biết khi nào nguyên tử nhả hay nuốt photon', 'knowing when an atom gives out or takes in a photon', 'p12sp-c2 p12sp-p4 p12sp-p5 p12sp-p6 p12sp-a2 p12sp-a3'),
     S('p12-ls-why', 'p12-laser', 'đoán photon bị nuốt hay được nhân đôi', 'predicting whether a photon is swallowed or doubled', 'p12ls-c1 p12ls-p1 p12ls-p2 p12ls-p3 p12ls-a1'),
-    S('p12-ls-act', 'p12-laser', 'biết laser cần nguồn bơm và gương', 'knowing a laser needs a pump and mirrors', 'p12ls-c2 p12ls-p4 p12ls-p5 p12ls-p6 p12ls-a2 p12ls-a3')
+    S('p12-ls-act', 'p12-laser', 'biết laser cần nguồn bơm và gương', 'knowing a laser needs a pump and mirrors', 'p12ls-c2 p12ls-p4 p12ls-p5 p12ls-p6 p12ls-a2 p12ls-a3'),
+    S('p12-el-why', 'p12-electron-microscope', 'biết vật nhỏ cỡ nào thì cần kính nào', 'knowing which microscope a given size needs', 'p12el-c1 p12el-p1 p12el-p2 p12el-p3 p12el-a1'),
+    S('p12-el-act', 'p12-electron-microscope', 'chọn quét bề mặt hay bắn xuyên qua', 'choosing to scan a surface or shoot through', 'p12el-c2 p12el-p4 p12el-p5 p12el-p6 p12el-a2 p12el-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -1949,7 +1953,9 @@
     S('c12-dy-why', 'c12-diaper', 'đoán hạt siêu thấm nở nhiều hay ít', 'predicting how far superabsorbent beads swell', 'c12dy-c1 c12dy-p1 c12dy-p2 c12dy-p3 c12dy-a1'),
     S('c12-dy-act', 'c12-diaper', 'biết nước đi vào hay đi ra khỏi hạt', 'telling whether water enters or leaves the bead', 'c12dy-c2 c12dy-p4 c12dy-p5 c12dy-p6 c12dy-a2 c12dy-a3'),
     S('c12-as-why', 'c12-aspirin', 'biết cất aspirin ở đâu thì lâu hư', 'knowing where aspirin keeps longest', 'c12as-c1 c12as-p1 c12as-p2 c12as-p3 c12as-a1'),
-    S('c12-as-act', 'c12-aspirin', 'nhận ra nhóm ester và nhóm OH của phenol', 'recognising an ester group and a phenol OH', 'c12as-c2 c12as-p4 c12as-p5 c12as-p6 c12as-a2 c12as-a3')
+    S('c12-as-act', 'c12-aspirin', 'nhận ra nhóm ester và nhóm OH của phenol', 'recognising an ester group and a phenol OH', 'c12as-c2 c12as-p4 c12as-p5 c12as-p6 c12as-a2 c12as-a3'),
+    S('c12-sw-why', 'c12-sweetener', 'nhận ra họ chất ngọt trên nhãn', 'recognising sweetener families on a label', 'c12sw-c1 c12sw-p1 c12sw-p2 c12sw-p3 c12sw-a1'),
+    S('c12-sw-act', 'c12-sweetener', 'ước lượng cần bao nhiêu chất ngọt thay đường', 'judging how much sweetener replaces sugar', 'c12sw-c2 c12sw-p4 c12sw-p5 c12sw-p6 c12sw-a2 c12sw-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
