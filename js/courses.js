@@ -268,7 +268,7 @@
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 11', en: 'Grade 11 physics' },
       chapters: [
         { title: { vi: 'Chương I · Dao động', en: 'Chapter I · Oscillations' }, ids: ['p11-oscillation', 'p11-resonance', 'p11-shoulderpole', 'p11-quartz'] },
-        { title: { vi: 'Chương II · Sóng', en: 'Chapter II · Waves' }, ids: ['p11-waves', 'p11-interference', 'p11-diffraction', 'p11-bubble', 'p11-oneway', 'p11-hologram', 'p11-standing', 'p11-polarised', 'p11-cinema', 'p11-timbre', 'p11-danbau', 'p11-doppler', 'p11-tsunami'] },
+        { title: { vi: 'Chương II · Sóng', en: 'Chapter II · Waves' }, ids: ['p11-waves', 'p11-interference', 'p11-diffraction', 'p11-bubble', 'p11-oneway', 'p11-hologram', 'p11-standing', 'p11-windchime', 'p11-polarised', 'p11-cinema', 'p11-timbre', 'p11-danbau', 'p11-doppler', 'p11-tsunami'] },
         { title: { vi: 'Chương III · Điện trường', en: 'Chapter III · Electric fields' }, ids: ['p11-coulomb', 'p11-efield', 'p11-lightningrod', 'p11-dustfilter', 'p11-potential', 'p11-capacitor', 'p11-fingerprint'] },
         { title: { vi: 'Chương IV · Dòng điện, mạch điện', en: 'Chapter IV · Currents and circuits' }, ids: ['p11-current', 'p11-resistance', 'p11-loadcell', 'p11-emf', 'p11-thermocouple', 'p11-electric-power', 'p11-breaker'] },
         { title: { vi: 'Chuyên đề · Trường hấp dẫn', en: 'Special topic · Gravitational fields' }, ids: ['p11-gravity-field', 'p11-black-hole'] },
@@ -290,7 +290,7 @@
     { id: 'sinhhoc11', grade: 11, subjects: ['biology'], color: '#15803d', soft: '#dcfce7', icon: 'biology',
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 11', en: 'Grade 11 biology' },
       chapters: [
-        { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-hibernate', 'b11-plant-water', 'b11-minerals', 'b11-photosynthesis', 'b11-pitcher', 'b11-respiration', 'b11-digestion', 'b11-appendix', 'b11-ulcer', 'b11-breathing', 'b11-asthma', 'b11-altitude', 'b11-circulation', 'b11-penguin', 'b11-ecg', 'b11-whale', 'b11-aed', 'b11-clotting', 'b11-nosebleed', 'b11-blood-pressure', 'b11-immunity', 'b11-milk', 'b11-earwax', 'b11-blister', 'b11-bruise', 'b11-blood-match', 'b11-allergy', 'b11-tattoo', 'b11-excretion', 'b11-bone', 'b11-disc', 'b11-dialysis', 'b11-heatstroke', 'b11-camel'] },
+        { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-hibernate', 'b11-plant-water', 'b11-minerals', 'b11-photosynthesis', 'b11-pitcher', 'b11-respiration', 'b11-digestion', 'b11-appendix', 'b11-ulcer', 'b11-breathing', 'b11-asthma', 'b11-altitude', 'b11-circulation', 'b11-penguin', 'b11-ecg', 'b11-whale', 'b11-aed', 'b11-clotting', 'b11-nosebleed', 'b11-blood-pressure', 'b11-immunity', 'b11-horseshoecrab', 'b11-milk', 'b11-earwax', 'b11-blister', 'b11-bruise', 'b11-blood-match', 'b11-allergy', 'b11-tattoo', 'b11-excretion', 'b11-bone', 'b11-disc', 'b11-dialysis', 'b11-heatstroke', 'b11-camel'] },
         { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-tears', 'b11-wrinkle', 'b11-hiccup', 'b11-synapse', 'b11-numb', 'b11-tickle', 'b11-eel', 'b11-vision', 'b11-cataract', 'b11-cateye', 'b11-muscle', 'b11-goosebumps', 'b11-octopus', 'b11-mantis', 'b11-chameleon', 'b11-sleep', 'b11-sleepwalk', 'b11-yawn', 'b11-pain', 'b11-taste', 'b11-dognose', 'b11-carsick', 'b11-stress', 'b11-behavior', 'b11-migration'] },
         { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-animal-growth', 'b11-snakeskin', 'b11-scoliosis', 'b11-acne'] },
         { title: { vi: 'Chương 4 · Sinh sản', en: 'Chapter 4 · Reproduction' }, ids: ['b11-plant-repro', 'b11-animal-repro', 'b11-seahorse'] },
@@ -318,7 +318,7 @@
         { title: { vi: 'Chương 5 · Pin điện và điện phân', en: 'Chapter 5 · Cells and electrolysis' }, ids: ['c12-battery', 'c12-electrolysis', 'c12-fuelcell'] },
         { title: { vi: 'Chương 6 · Đại cương về kim loại', en: 'Chapter 6 · Metals' }, ids: ['c12-metals', 'c12-solder', 'c12-nitinol', 'c12-extraction', 'c12-corrosion', 'c12-patina'] },
         { title: { vi: 'Chương 7 · Nguyên tố nhóm IA và IIA', en: 'Chapter 7 · Groups IA and IIA' }, ids: ['c12-alkali', 'c12-hardwater', 'c12-pearl', 'c12-cement'] },
-        { title: { vi: 'Chương 8 · Kim loại chuyển tiếp và phức chất', en: 'Chapter 8 · Transition metals and complexes' }, ids: ['c12-transition', 'c12-complex', 'c12-hydrangea', 'c12-ruby', 'c12-glaze', 'c12-photochromic', 'c12-ferrofluid'] },
+        { title: { vi: 'Chương 8 · Kim loại chuyển tiếp và phức chất', en: 'Chapter 8 · Transition metals and complexes' }, ids: ['c12-transition', 'c12-chemgarden', 'c12-complex', 'c12-hydrangea', 'c12-ruby', 'c12-glaze', 'c12-photochromic', 'c12-ferrofluid'] },
         { title: { vi: 'Chuyên đề · Xử lí nước', en: 'Special topic · Water treatment' }, ids: ['c12-water', 'c12-desalination'] },
         { title: { vi: 'Chuyên đề · Cơ chế phản ứng hữu cơ', en: 'Special topic · Organic mechanisms' }, ids: ['c12-mechanism'] }
       ] },

@@ -3162,6 +3162,18 @@ KL.defineManifest({
     { id: 'b11-mantis', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Cú đấm trước cái chớp mắt', en: 'The punch before you can blink' },
       ref: { vi: 'Sinh học 11 · Cơ và vận động: tôm tít (mở rộng)', en: 'Biology 11 · Muscle and movement: mantis shrimp (extension)' },
-      prerequisites: ['b11-muscle'], related: ['b11-octopus', 'p12-cavitation'] }
+      prerequisites: ['b11-muscle'], related: ['b11-octopus', 'p12-cavitation'] },
+    { id: 'p11-windchime', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cái lỗ khoan lệch chỗ', en: 'The hole in an odd place' },
+      ref: { vi: 'Vật lí 11 · Dao động và sóng: chuông gió (mở rộng)', en: 'Physics 11 · Vibrations and waves: wind chimes (extension)' },
+      prerequisites: ['p11-standing'], related: ['p11-timbre', 'p11-danbau', 'p11-resonance'] },
+    { id: 'b11-horseshoecrab', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con vật canh cửa cho mũi tiêm', en: 'The animal that guards the needle' },
+      ref: { vi: 'Sinh học 11 · Miễn dịch: con sam (mở rộng)', en: 'Biology 11 · Immunity: the horseshoe crab (extension)' },
+      prerequisites: ['b11-immunity'], related: ['b11-circulation', 'b11-octopus', 'c12-complex'] },
+    { id: 'c12-chemgarden', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Khu vườn không cần đất', en: 'The garden without soil' },
+      ref: { vi: 'Hoá học 12 · Kim loại chuyển tiếp: vườn hoá học (mở rộng)', en: 'Chemistry 12 · Transition metals: chemical gardens (extension)' },
+      prerequisites: ['c12-transition'], related: ['c12-complex', 'c12-glaze', 'c12-hydrangea'] }
   ]
 });
