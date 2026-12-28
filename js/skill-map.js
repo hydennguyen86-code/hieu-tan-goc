@@ -1917,7 +1917,11 @@
     S('m1-sh-name', 'm1-shapes', 'gọi đúng tên hình tròn, tam giác, vuông, chữ nhật', 'naming circles, triangles, squares and rectangles', 'w-sides w-rect p-curve p-clock a-door a-sign'),
     S('m1-sh-change', 'm1-shapes', 'nhận ra hình khi đổi cỡ, đổi màu hoặc nằm trong tranh', 'spotting shapes when resized, recoloured or inside a picture', 'p-size p-house'),
     S('m1-nh-tens', 'm1-numbers-100', 'đếm theo bó chục, đọc và viết số đến 100', 'counting in tens, reading and writing numbers to 100', 'w-bundle p-read p-error p-whatif a-pencils'),
-    S('m1-nh-compare', 'm1-numbers-100', 'so sánh hai số đến 100', 'comparing two numbers to 100', 'w-compare p-compare-big a-stickers')
+    S('m1-nh-compare', 'm1-numbers-100', 'so sánh hai số đến 100', 'comparing two numbers to 100', 'w-compare p-compare-big a-stickers'),
+    S('m1-ah-add', 'm1-add-sub-100', 'cộng không nhớ trong phạm vi 100', 'adding within 100 without regrouping', 'w-add-ones p-add-two p-error a-crayons'),
+    S('m1-ah-sub', 'm1-add-sub-100', 'trừ không nhớ trong phạm vi 100', 'subtracting within 100 without regrouping', 'w-sub-tens p-whatif p-connect a-books'),
+    S('m1-cw-clock', 'm1-clock-week', 'xem giờ đúng trên đồng hồ', 'reading o’clock times', 'w-clock p-clock-pick p-error p-whatif a-dinner'),
+    S('m1-cw-week', 'm1-clock-week', 'các ngày trong tuần, hôm qua và ngày mai', 'days of the week, yesterday and tomorrow', 'w-week p-connect a-singing')
   ];
   var toan2 = [
     S('m2-a20-add', 'm2-add-sub-20', 'cộng qua 10 bằng cách lấp đủ 10', 'adding across 10 by making 10', 'w-nine p-split p-nine p-teen a-eggs'),

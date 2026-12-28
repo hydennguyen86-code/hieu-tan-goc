@@ -26,6 +26,7 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 's1-plants-animals', course: 'tnxh1', grade: 1 }, { id: 's1-road-safety', course: 'tnxh1', grade: 1 },
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
   { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
+  { id: 'm1-add-sub-100', course: 'toan1', grade: 1 }, { id: 'm1-clock-week', course: 'toan1', grade: 1 },
   { id: 'm2-add-sub-20', course: 'toan2', grade: 2 }, { id: 'm2-more-less', course: 'toan2', grade: 2 },
   { id: 'm2-kg-litre', course: 'toan2', grade: 2 }, { id: 'm2-add-sub-100', course: 'toan2', grade: 2 },
   { id: 'm2-times-2-5', course: 'toan2', grade: 2 }, { id: 'm2-numbers-1000', course: 'toan2', grade: 2 },
@@ -205,6 +206,22 @@ async function explore(page, id) {
     assert.ok(await page.isDisabled('[data-role="rotate-btn"]'), 'guess before turning');
     await tap(page, '[data-role="guess-yes"]');
     await tap(page, '[data-role="rotate-btn"]');
+  } else if (id === 'm1-add-sub-100') {
+    await listen(page);
+    for (let i = 0; i < 3; i++) await tap(page, '[data-role="add-one"]');
+    assert.equal(await page.locator('[data-role="build-svg"] .obj-stick').count(), 25, '2 bundles and 5 loose sticks');
+    await tap(page, '[data-role="sub-ten"]');
+    await tap(page, '[data-role="tab-guess"]');
+    assert.ok(await page.isDisabled('[data-role="reveal-btn"]'), 'guess before looking');
+    await tap(page, '[data-role="pick-tens"]');
+    await tap(page, '[data-role="reveal-btn"]');
+  } else if (id === 'm1-clock-week') {
+    await listen(page);
+    for (let i = 0; i < 8; i++) await tap(page, '[data-role="hour-inc"]');
+    assert.equal(await page.getAttribute('[data-role="clock-svg"]', 'data-hour'), '9');
+    await tap(page, '[data-role="tab-week"]');
+    await tap(page, '[data-role="pick-mon"]');
+    await tap(page, '[data-role="next-day"]');
   } else if (id === 'm1-numbers-100') {
     await listen(page);
     for (let i = 0; i < 7; i++) await tap(page, '[data-role="add-one"]');
