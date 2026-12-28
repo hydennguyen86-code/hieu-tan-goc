@@ -2634,6 +2634,18 @@ KL.defineManifest({
     { id: 'b10-odour', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Chiếc áo trong bao cột kín', en: 'The shirt in the tied-up bag' },
       ref: { vi: 'Sinh học 10 · Vi sinh vật: mùi cơ thể tuổi dậy thì (mở rộng)', en: 'Biology 10 · Microbes: body odour at puberty (extension)' },
-      prerequisites: ['b10-microbes', 'b10-enzyme'], related: ['b10-gut', 'b11-acne'] }
+      prerequisites: ['b10-microbes', 'b10-enzyme'], related: ['b10-gut', 'b11-acne'] },
+    { id: 'b11-tattoo', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con rồng trên vai ông', en: 'The dragon on Grandpa’s shoulder' },
+      ref: { vi: 'Sinh học 11 · Miễn dịch: vì sao hình xăm ở lại (mở rộng)', en: 'Biology 11 · Immunity: why tattoos stay (extension)' },
+      prerequisites: ['b11-immunity', 'b11-circulation'], related: ['b11-allergy', 'b11-acne'] },
+    { id: 'c12-hairdye', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Hai chai trắng, mái tóc đen', en: 'Two white bottles, black hair' },
+      ref: { vi: 'Hoá học 12 · Amine: thuốc nhuộm tóc (mở rộng)', en: 'Chemistry 12 · Amines: hair dye (extension)' },
+      prerequisites: ['c12-amine'], related: ['c11-nitrogen', 'c12-indigo', 'c10-electron-balance'] },
+    { id: 'p11-hologram', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tấm kính có con tàu', en: 'The plate with a ship in it' },
+      ref: { vi: 'Vật lí 11 · Sóng: toàn ảnh, giao thoa và nhiễu xạ (mở rộng)', en: 'Physics 11 · Waves: holograms, interference and diffraction (extension)' },
+      prerequisites: ['p11-interference', 'p11-diffraction'], related: ['p11-bubble', 'p11-polarised'] }
   ]
 });
