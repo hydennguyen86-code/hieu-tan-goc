@@ -1549,7 +1549,9 @@
     S('p10-cr-why', 'p10-coriolis', 'đoán bão xoáy chiều nào', 'predicting which way a storm spins', 'p10cr-c1 p10cr-p1 p10cr-p2 p10cr-p3 p10cr-a1'),
     S('p10-cr-act', 'p10-coriolis', 'đoán vật đi xa lệch về đâu', 'predicting which way a far traveller drifts', 'p10cr-c2 p10cr-p4 p10cr-p5 p10cr-p6 p10cr-a2 p10cr-a3'),
     S('p10-bw-why', 'p10-bow', 'nhận ra năng lượng đang nằm ở dạng nào', 'spotting which form energy is in', 'p10bw-c1 p10bw-p1 p10bw-p2 p10bw-p3 p10bw-a1'),
-    S('p10-bw-act', 'p10-bow', 'đoán đổi một điều thì tên nhanh hay chậm', 'predicting how one change alters an arrow’s speed', 'p10bw-c2 p10bw-p4 p10bw-p5 p10bw-p6 p10bw-a2 p10bw-a3')
+    S('p10-bw-act', 'p10-bow', 'đoán đổi một điều thì tên nhanh hay chậm', 'predicting how one change alters an arrow’s speed', 'p10bw-c2 p10bw-p4 p10bw-p5 p10bw-p6 p10bw-a2 p10bw-a3'),
+    S('p10-tg-why', 'p10-glass', 'nhận ra kính cường lực, kính dán, kính thường', 'telling tempered, laminated and ordinary glass apart', 'p10tg-c1 p10tg-p1 p10tg-p2 p10tg-p3 p10tg-a1'),
+    S('p10-tg-act', 'p10-glass', 'đoán vết xước mở ra hay khép lại', 'predicting whether a scratch opens or closes', 'p10tg-c2 p10tg-p4 p10tg-p5 p10tg-p6 p10tg-a2 p10tg-a3')
   ];
 
   var hh10 = [
@@ -1645,7 +1647,9 @@
     S('b10-hv-why', 'b10-chemosynthesis', 'đoán sinh vật lấy năng lượng từ đâu', 'predicting where a living thing gets its energy', 'b10hv-c1 b10hv-p1 b10hv-p2 b10hv-p3 b10hv-a1'),
     S('b10-hv-act', 'b10-chemosynthesis', 'đoán chất được thả ra', 'predicting what is let out', 'b10hv-c2 b10hv-p4 b10hv-p5 b10hv-p6 b10hv-a2 b10hv-a3'),
     S('b10-mt-why', 'b10-methods', 'đoán một cách thử đã so được chưa', 'judging whether a test is fair', 'b10mt-c1 b10mt-p1 b10mt-p2 b10mt-p3 b10mt-a1'),
-    S('b10-mt-act', 'b10-methods', 'đoán hai chuyện dính nhau kiểu nào', 'judging how two events are linked', 'b10mt-c2 b10mt-p4 b10mt-p5 b10mt-p6 b10mt-a2 b10mt-a3')
+    S('b10-mt-act', 'b10-methods', 'đoán hai chuyện dính nhau kiểu nào', 'judging how two events are linked', 'b10mt-c2 b10mt-p4 b10mt-p5 b10mt-p6 b10mt-a2 b10mt-a3'),
+    S('b10-od-why', 'b10-odour', 'nhận ra tuyến nào trên da đang làm việc', 'telling which skin gland is at work', 'b10od-c1 b10od-p1 b10od-p2 b10od-p3 b10od-a1'),
+    S('b10-od-act', 'b10-odour', 'đoán việc nào làm mùi nặng hay nhẹ đi', 'predicting what makes a smell stronger or weaker', 'b10od-c2 b10od-p4 b10od-p5 b10od-p6 b10od-a2 b10od-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
@@ -1750,7 +1754,9 @@
     S('c11-bq-why', 'c11-preservative', 'đoán benzoate mạnh hay yếu theo pH', 'predicting how well benzoate works at a pH', 'c11bq-c1 c11bq-p1 c11bq-p2 c11bq-p3 c11bq-a1'),
     S('c11-bq-act', 'c11-preservative', 'nhận ra món ăn được giữ bằng cách nào', 'telling in which way a food is kept', 'c11bq-c2 c11bq-p4 c11bq-p5 c11bq-p6 c11bq-a2 c11bq-a3'),
     S('c11-br-why', 'c11-flush', 'đọc công thức ra alcohol, aldehyde hay acid', 'reading a formula as alcohol, aldehyde or acid', 'c11br-c1 c11br-p1 c11br-p2 c11br-p3 c11br-a1'),
-    S('c11-br-act', 'c11-flush', 'xét một lời đồn về rượu bia', 'weighing a popular claim about alcohol', 'c11br-c2 c11br-p4 c11br-p5 c11br-p6 c11br-a2 c11br-a3')
+    S('c11-br-act', 'c11-flush', 'xét một lời đồn về rượu bia', 'weighing a popular claim about alcohol', 'c11br-c2 c11br-p4 c11br-p5 c11br-p6 c11br-a2 c11br-a3'),
+    S('c11-ik-why', 'c11-ink', 'đoán chữ mất màu hay hiện lại theo nhiệt độ', 'predicting whether writing fades or returns with temperature', 'c11ik-c1 c11ik-p1 c11ik-p2 c11ik-p3 c11ik-a1'),
+    S('c11-ik-act', 'c11-ink', 'tìm thứ đã làm màu thay đổi', 'finding what made a colour change', 'c11ik-c2 c11ik-p4 c11ik-p5 c11ik-p6 c11ik-a2 c11ik-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
