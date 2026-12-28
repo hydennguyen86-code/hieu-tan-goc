@@ -1898,7 +1898,11 @@
     S('m1-pw-split', 'm1-part-whole', 'tách và gộp một số thành hai phần', 'splitting and joining a number into two parts', 'w-hands w-ten p-one-way p-join-back'),
     S('m1-pw-apply', 'm1-part-whole', 'vận dụng tách gộp vào chia bánh và ghế', 'applying part-whole to sharing cakes and chairs', 'p-zero p-count a-cakes a-chairs'),
     S('m1-as-ops', 'm1-add-sub-10', 'ý nghĩa phép cộng, phép trừ trong phạm vi 10', 'meaning of adding and subtracting within 10', 'w-hop w-cakes p-swap-sub p-plus-zero'),
-    S('m1-as-apply', 'm1-add-sub-10', 'họ phép tính và bài toán thêm, bớt trong đời sống', 'fact families and adding/subtracting word problems', 'p-equals p-family a-bus a-sweets')
+    S('m1-as-apply', 'm1-add-sub-10', 'họ phép tính và bài toán thêm, bớt trong đời sống', 'fact families and adding/subtracting word problems', 'p-equals p-family a-bus a-sweets'),
+    S('m1-sh-name', 'm1-shapes', 'gọi đúng tên hình tròn, tam giác, vuông, chữ nhật', 'naming circles, triangles, squares and rectangles', 'w-sides w-rect p-curve p-clock a-door a-sign'),
+    S('m1-sh-change', 'm1-shapes', 'nhận ra hình khi đổi cỡ, đổi màu hoặc nằm trong tranh', 'spotting shapes when resized, recoloured or inside a picture', 'p-size p-house'),
+    S('m1-nh-tens', 'm1-numbers-100', 'đếm theo bó chục, đọc và viết số đến 100', 'counting in tens, reading and writing numbers to 100', 'w-bundle p-read p-error p-whatif a-pencils'),
+    S('m1-nh-compare', 'm1-numbers-100', 'so sánh hai số đến 100', 'comparing two numbers to 100', 'w-compare p-compare-big a-stickers')
   ];
   var toan2 = [
     S('m2-a20-add', 'm2-add-sub-20', 'cộng qua 10 bằng cách lấp đủ 10', 'adding across 10 by making 10', 'w-nine p-split p-nine p-teen a-eggs'),

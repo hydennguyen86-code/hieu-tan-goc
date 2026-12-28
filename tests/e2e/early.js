@@ -24,6 +24,7 @@ const L = require('./lib');
 // Grade 2 (Toán 2, đợt 1): m2-more-less, m2-kg-litre, m2-add-sub-100, m2-times-2-5 and m2-numbers-1000 need m2-add-sub-20. Each grade runs with its own learner.
 const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-senses', course: 'tnxh1', grade: 1 }, { id: 's1-sky', course: 'tnxh1', grade: 1 },
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
+  { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
   { id: 'm2-add-sub-20', course: 'toan2', grade: 2 }, { id: 'm2-more-less', course: 'toan2', grade: 2 },
   { id: 'm2-kg-litre', course: 'toan2', grade: 2 }, { id: 'm2-add-sub-100', course: 'toan2', grade: 2 },
   { id: 'm2-times-2-5', course: 'toan2', grade: 2 }, { id: 'm2-numbers-1000', course: 'toan2', grade: 2 },
@@ -193,6 +194,25 @@ async function explore(page, id) {
     await tap(page, '[data-role="view-frame"]');
     for (let i = 0; i < 10; i++) if (await page.isEnabled('[data-role="frame-plus"]')) await tap(page, '[data-role="frame-plus"]');
     for (let i = 0; i < 10; i++) if (await page.isEnabled('[data-role="frame-minus"]')) await tap(page, '[data-role="frame-minus"]');
+  } else if (id === 'm1-shapes') {
+    await listen(page);
+    await tap(page, '[data-role="bin-circle"]');   // wrong box: the triangle stays in the tray
+    assert.ok(await page.isEnabled('[data-role="item-triangle"]'));
+    for (const kind of ['triangle', 'circle', 'square', 'rectangle']) await tap(page, '[data-role="bin-' + kind + '"]');
+    await tap(page, '[data-role="tab-rot"]');
+    assert.ok(await page.isDisabled('[data-role="rotate-btn"]'), 'guess before turning');
+    await tap(page, '[data-role="guess-yes"]');
+    await tap(page, '[data-role="rotate-btn"]');
+  } else if (id === 'm1-numbers-100') {
+    await listen(page);
+    for (let i = 0; i < 7; i++) await tap(page, '[data-role="add-one"]');
+    await tap(page, '[data-role="bundle-btn"]');
+    await tap(page, '[data-role="add-ten"]');
+    for (let i = 0; i < 6; i++) await tap(page, '[data-role="add-one"]');
+    assert.equal(await page.locator('[data-role="build-svg"] .obj-stick').count(), 36, '3 bundles and 6 loose sticks');
+    await tap(page, '[data-role="tab-guess"]');
+    await tap(page, '[data-role="pick-42"]');
+    await tap(page, '[data-role="reveal-btn"]');
   } else if (id === 'm1-compare') {
     await listen(page);   // a child who listens to the task list before touching the widget
     for (let i = 0; i < 12 && await page.isEnabled('[data-role="pair"]'); i++) await tap(page, '[data-role="pair"]');

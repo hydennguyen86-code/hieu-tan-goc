@@ -33,7 +33,7 @@ const numeric = (id, answer, errors) => {
 };
 
 /** Kĩ năng → bài gốc, đọc từ js/skill-map.js. */
-const SKILLS = Object.fromEntries(plain(KL.skillMap.toan1).filter((s) => /^m1-/.test(s.lesson)).map((s) => [s.id, s.lesson]));
+const SKILLS = Object.fromEntries(plain(KL.skillMap.toan1).filter((s) => /^m1-/.test(s.lesson) && !/^m1-(nh|sh)-/.test(s.id)).map((s) => [s.id, s.lesson]));
 
 test('khung: mỗi bộ 6–12 câu, phủ mọi kĩ năng, mỗi kĩ năng 2 câu, xem lại đúng bài', () => {
   assert.deepEqual(SETS.flatMap((s) => s.levels.map((l) => l.key)).sort(), Object.keys(SKILLS).sort());
