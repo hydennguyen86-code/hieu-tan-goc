@@ -3210,6 +3210,18 @@ KL.defineManifest({
     { id: 'b11-jellyfish', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Miếng rau câu biết đốt', en: 'The jelly that stings' },
       ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: con sứa (mở rộng)', en: 'Biology 11 · Animal responses: jellyfish (extension)' },
-      prerequisites: ['b11-nerve'], related: ['b11-octopus', 'b11-allergy', 'c10-glow'] }
+      prerequisites: ['b11-nerve'], related: ['b11-octopus', 'b11-allergy', 'c10-glow'] },
+    { id: 'p10-drone', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bốn cái chong chóng biết rẽ', en: 'Four propellers that can steer' },
+      ref: { vi: 'Vật lí 10 · Lực và phản lực: drone (mở rộng)', en: 'Physics 10 · Action and reaction: drones (extension)' },
+      prerequisites: ['p10-action-reaction'], related: ['p10-newton-laws', 'p10-lift', 'p10-force-sum', 'p10-gyro'] },
+    { id: 'c10-dryice', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cục trắng biến mất không để lại nước', en: 'The white lump that leaves no water' },
+      ref: { vi: 'Hoá học 10 · Tương tác giữa các phân tử: đá khô (mở rộng)', en: 'Chemistry 10 · Intermolecular forces: dry ice (extension)' },
+      prerequisites: ['c10-intermolecular'], related: ['c10-entropy', 'c10-shapes', 'c10-fire'] },
+    { id: 'b11-bat', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Bữa tối giữa sân tối thui', en: 'Supper in a pitch-dark yard' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: con dơi (mở rộng)', en: 'Biology 11 · Animal responses: bats (extension)' },
+      prerequisites: ['b11-nerve'], related: ['p11-doppler', 'b11-mantis', 'b11-dognose', 'p7-sound-reflection'] }
   ]
 });
