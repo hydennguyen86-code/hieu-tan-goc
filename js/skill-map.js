@@ -1567,7 +1567,9 @@
     S('p10-cf-why', 'p10-catfall', 'đoán vật dễ xoay hay khó xoay', 'predicting whether a thing is easy or hard to turn', 'p10cf-c1 p10cf-p1 p10cf-p2 p10cf-p3 p10cf-a1'),
     S('p10-cf-act', 'p10-catfall', 'biết một vật xoay được nhờ đâu', 'telling what lets a thing turn', 'p10cf-c2 p10cf-p4 p10cf-p5 p10cf-p6 p10cf-a2 p10cf-a3'),
     S('p10-oc-why', 'p10-screw', 'biết ren dùng để giữ hay để đẩy', 'telling if a thread holds or moves things', 'p10oc-c1 p10oc-p1 p10oc-p2 p10oc-p3 p10oc-a1'),
-    S('p10-oc-act', 'p10-screw', 'đoán con ốc chặt hơn hay lỏng hơn', 'predicting if a bolt gets tighter or looser', 'p10oc-c2 p10oc-p4 p10oc-p5 p10oc-p6 p10oc-a2 p10oc-a3')
+    S('p10-oc-act', 'p10-screw', 'đoán con ốc chặt hơn hay lỏng hơn', 'predicting if a bolt gets tighter or looser', 'p10oc-c2 p10oc-p4 p10oc-p5 p10oc-p6 p10oc-a2 p10oc-a3'),
+    S('p10-tk-why', 'p10-caliper', 'chọn thước hợp với vật cần đo', 'choosing the right tool to measure with', 'p10tk-c1 p10tk-p1 p10tk-p2 p10tk-p3 p10tk-a1'),
+    S('p10-tk-act', 'p10-caliper', 'biết từng bước đọc thước kẹp', 'knowing the steps for reading a caliper', 'p10tk-c2 p10tk-p4 p10tk-p5 p10tk-p6 p10tk-a2 p10tk-a3')
   ];
 
   var hh10 = [
@@ -1614,7 +1616,9 @@
     S('c10-fw-why', 'c10-fireworks', 'phân biệt các nguồn sáng', 'telling light sources apart', 'c10fw-c1 c10fw-p1 c10fw-p2 c10fw-p3 c10fw-a1'),
     S('c10-fw-act', 'c10-fireworks', 'đoán màu từ khoảng rơi của electron', 'predicting colour from an electron’s fall', 'c10fw-c2 c10fw-p4 c10fw-p5 c10fw-p6 c10fw-a2 c10fw-a3'),
     S('c10-cs-why', 'c10-cloudseed', 'biết nước lạnh đông nhờ khuôn hay nhờ quá lạnh', 'telling whether water froze on a pattern or from cold', 'c10cs-c1 c10cs-p1 c10cs-p2 c10cs-p3 c10cs-a1'),
-    S('c10-cs-act', 'c10-cloudseed', 'biết đám mây nào hợp để gieo', 'knowing which cloud is right for seeding', 'c10cs-c2 c10cs-p4 c10cs-p5 c10cs-p6 c10cs-a2 c10cs-a3')
+    S('c10-cs-act', 'c10-cloudseed', 'biết đám mây nào hợp để gieo', 'knowing which cloud is right for seeding', 'c10cs-c2 c10cs-p4 c10cs-p5 c10cs-p6 c10cs-a2 c10cs-a3'),
+    S('c10-qd-why', 'c10-match', 'biết chất nào nằm ở đâu trong hộp diêm', 'knowing where each substance sits in a matchbox', 'c10qd-c1 c10qd-p1 c10qd-p2 c10qd-p3 c10qd-a1'),
+    S('c10-qd-act', 'c10-match', 'biết việc nào với diêm là an toàn', 'knowing what is safe with matches', 'c10qd-c2 c10qd-p4 c10qd-p5 c10qd-p6 c10qd-a2 c10qd-a3')
   ];
 
   var sinh10 = [
@@ -1919,7 +1923,9 @@
     S('b11-ti-why', 'b11-tickle', 'biết cú chạm nào não đoán trước được', 'telling which touches the brain sees coming', 'b11ti-c1 b11ti-p1 b11ti-p2 b11ti-p3 b11ti-a1'),
     S('b11-ti-act', 'b11-tickle', 'phân biệt các kiểu nhột', 'telling the kinds of tickle apart', 'b11ti-c2 b11ti-p4 b11ti-p5 b11ti-p6 b11ti-a2 b11ti-a3'),
     S('b11-vb-why', 'b11-bruise', 'đoán màu vết bầm là do cái gì', 'working out what makes a bruise’s colour', 'b11vb-c1 b11vb-p1 b11vb-p2 b11vb-p3 b11vb-a1'),
-    S('b11-vb-act', 'b11-bruise', 'biết lúc nào vết bầm cần đi khám', 'knowing when a bruise needs a doctor', 'b11vb-c2 b11vb-p4 b11vb-p5 b11vb-p6 b11vb-a2 b11vb-a3')
+    S('b11-vb-act', 'b11-bruise', 'biết lúc nào vết bầm cần đi khám', 'knowing when a bruise needs a doctor', 'b11vb-c2 b11vb-p4 b11vb-p5 b11vb-p6 b11vb-a2 b11vb-a3'),
+    S('b11-nm-why', 'b11-tears', 'biết nước mắt chảy do đâu', 'telling what is behind the tears', 'b11nm-c1 b11nm-p1 b11nm-p2 b11nm-p3 b11nm-a1'),
+    S('b11-nm-act', 'b11-tears', 'biết chăm sóc đôi mắt đúng cách', 'knowing how to look after your eyes', 'b11nm-c2 b11nm-p4 b11nm-p5 b11nm-p6 b11nm-a2 b11nm-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [

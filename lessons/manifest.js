@@ -2886,6 +2886,18 @@ KL.defineManifest({
     { id: 'b11-bruise', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Vết bầm tím rồi xanh rồi vàng', en: 'Purple, then green, then yellow' },
       ref: { vi: 'Sinh học 11 · Tuần hoàn và miễn dịch: vết bầm (mở rộng)', en: 'Biology 11 · Circulation and immunity: bruises (extension)' },
-      prerequisites: ['b11-clotting', 'b11-immunity'], related: ['b11-tattoo', 'b11-pain'] }
+      prerequisites: ['b11-clotting', 'b11-immunity'], related: ['b11-tattoo', 'b11-pain'] },
+    { id: 'p10-caliper', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cây thước có hai hàng vạch', en: 'The ruler with two rows of marks' },
+      ref: { vi: 'Vật lí 10 · Phép đo: thước kẹp (mở rộng)', en: 'Physics 10 · Measurement: the caliper (extension)' },
+      prerequisites: ['p10-uncertainty'], related: ['p10-lab', 'p10-screw'] },
+    { id: 'c10-match', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Que diêm và cạnh hộp', en: 'The match and the side of the box' },
+      ref: { vi: 'Hoá học 10 · Phản ứng oxi hoá – khử: que diêm (mở rộng)', en: 'Chemistry 10 · Redox reactions: the match (extension)' },
+      prerequisites: ['c10-redox'], related: ['c10-fire', 'c10-rate'] },
+    { id: 'b11-tears', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đang vui sao nước mắt vẫn chảy', en: 'Happy, yet in tears' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: nước mắt (mở rộng)', en: 'Biology 11 · Animal responses: tears (extension)' },
+      prerequisites: ['b11-nerve'], related: ['c11-onion', 'c12-contactlens'] }
   ]
 });

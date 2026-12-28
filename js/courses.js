@@ -227,7 +227,7 @@
     { id: 'vatly10', grade: 10, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 10', en: 'Grade 10 physics' },
       chapters: [
-        { title: { vi: 'Chương I · Mở đầu', en: 'Chapter I · Introduction' }, ids: ['p10-uncertainty', 'p10-lab', 'p10-neptune'] },
+        { title: { vi: 'Chương I · Mở đầu', en: 'Chapter I · Introduction' }, ids: ['p10-uncertainty', 'p10-caliper', 'p10-lab', 'p10-neptune'] },
         { title: { vi: 'Chương II · Động học', en: 'Chapter II · Kinematics' }, ids: ['p10-displacement-velocity', 'p10-position-graph', 'p10-acceleration', 'p10-free-fall', 'p10-projectile'] },
         { title: { vi: 'Chương III · Động lực học', en: 'Chapter III · Dynamics' }, ids: ['p10-force-sum', 'p10-newton-laws', 'p10-action-reaction', 'p10-weight-tension', 'p10-friction', 'p10-skate', 'p10-drag', 'p10-lift', 'p10-dynamics', 'p10-moment', 'p10-stability', 'p10-bridge'] },
         { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-screw', 'p10-power', 'p10-energy', 'p10-yoyo', 'p10-vault', 'p10-bow'] },
@@ -243,7 +243,7 @@
         { title: { vi: 'Chương 1 · Cấu tạo nguyên tử', en: 'Chapter 1 · Inside the atom' }, ids: ['c10-isotopes', 'c10-orbitals', 'c10-fireworks'] },
         { title: { vi: 'Chương 2 · Bảng tuần hoàn', en: 'Chapter 2 · The periodic table' }, ids: ['c10-periodic-table', 'c10-trends', 'c10-argon'] },
         { title: { vi: 'Chương 3 · Liên kết hoá học', en: 'Chapter 3 · Chemical bonds' }, ids: ['c10-bonding', 'c10-intermolecular'] },
-        { title: { vi: 'Chương 4 · Phản ứng oxi hoá – khử', en: 'Chapter 4 · Redox reactions' }, ids: ['c10-redox', 'c10-electron-balance'] },
+        { title: { vi: 'Chương 4 · Phản ứng oxi hoá – khử', en: 'Chapter 4 · Redox reactions' }, ids: ['c10-redox', 'c10-electron-balance', 'c10-match'] },
         { title: { vi: 'Chương 5 · Năng lượng hoá học', en: 'Chapter 5 · Chemical energy' }, ids: ['c10-enthalpy', 'c10-hess', 'c10-glow'] },
         { title: { vi: 'Chương 6 · Tốc độ phản ứng', en: 'Chapter 6 · Reaction rate' }, ids: ['c10-rate', 'c10-catalyst'] },
         { title: { vi: 'Chương 7 · Nhóm halogen', en: 'Chapter 7 · The halogens' }, ids: ['c10-halogens', 'c10-hydrohalic', 'c10-cloudseed'] },
@@ -291,7 +291,7 @@
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 11', en: 'Grade 11 biology' },
       chapters: [
         { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-plant-water', 'b11-minerals', 'b11-photosynthesis', 'b11-pitcher', 'b11-respiration', 'b11-digestion', 'b11-ulcer', 'b11-breathing', 'b11-asthma', 'b11-altitude', 'b11-circulation', 'b11-whale', 'b11-aed', 'b11-clotting', 'b11-blood-pressure', 'b11-immunity', 'b11-bruise', 'b11-blood-match', 'b11-allergy', 'b11-tattoo', 'b11-excretion', 'b11-bone', 'b11-dialysis', 'b11-heatstroke', 'b11-camel'] },
-        { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-wrinkle', 'b11-hiccup', 'b11-synapse', 'b11-numb', 'b11-tickle', 'b11-eel', 'b11-vision', 'b11-muscle', 'b11-goosebumps', 'b11-octopus', 'b11-chameleon', 'b11-sleep', 'b11-yawn', 'b11-pain', 'b11-taste', 'b11-carsick', 'b11-stress', 'b11-behavior', 'b11-migration'] },
+        { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-tears', 'b11-wrinkle', 'b11-hiccup', 'b11-synapse', 'b11-numb', 'b11-tickle', 'b11-eel', 'b11-vision', 'b11-muscle', 'b11-goosebumps', 'b11-octopus', 'b11-chameleon', 'b11-sleep', 'b11-yawn', 'b11-pain', 'b11-taste', 'b11-carsick', 'b11-stress', 'b11-behavior', 'b11-migration'] },
         { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-animal-growth', 'b11-scoliosis', 'b11-acne'] },
         { title: { vi: 'Chương 4 · Sinh sản', en: 'Chapter 4 · Reproduction' }, ids: ['b11-plant-repro', 'b11-animal-repro'] },
         { title: { vi: 'Chương 5 · Cơ thể là một thể thống nhất', en: 'Chapter 5 · The body as one whole' }, ids: ['b11-whole-body'] },
