@@ -2922,6 +2922,18 @@ KL.defineManifest({
     { id: 'b11-nosebleed', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Giọt đỏ trên bài kiểm tra', en: 'A red drop on the test' },
       ref: { vi: 'Sinh học 11 · Tuần hoàn ở động vật: chảy máu cam (mở rộng)', en: 'Biology 11 · Circulation in animals: nosebleeds (extension)' },
-      prerequisites: ['b11-clotting'], related: ['b11-bruise', 'b11-blood-pressure'] }
+      prerequisites: ['b11-clotting'], related: ['b11-bruise', 'b11-blood-pressure'] },
+    { id: 'p12-balloon', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cái túi vải nhấc năm người', en: 'The cloth bag that lifts five people' },
+      ref: { vi: 'Vật lí 12 · Khí lí tưởng: khinh khí cầu (mở rộng)', en: 'Physics 12 · Ideal gases: the hot-air balloon (extension)' },
+      prerequisites: ['p12-charles'], related: ['p12-ideal-gas', 'p8-buoyancy'] },
+    { id: 'c12-lotus', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chiếc lá không chịu ướt', en: 'The leaf that will not get wet' },
+      ref: { vi: 'Hoá học 12 · Ester, lipid: sáp trên lá sen (mở rộng)', en: 'Chemistry 12 · Esters and lipids: wax on the lotus leaf (extension)' },
+      prerequisites: ['c12-ester'], related: ['c12-soap', 'p10-surface'] },
+    { id: 'b11-earwax', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Chữ nhỏ trên hộp tăm bông', en: 'Small print on the cotton buds' },
+      ref: { vi: 'Sinh học 11 · Miễn dịch: ráy tai, hàng rào bảo vệ (mở rộng)', en: 'Biology 11 · Immunity: earwax, a protective barrier (extension)' },
+      prerequisites: ['b11-immunity'], related: ['b11-altitude', 'b11-tears'] }
   ]
 });
