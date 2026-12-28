@@ -1620,7 +1620,9 @@
     S('c10-cs-why', 'c10-cloudseed', 'biết nước lạnh đông nhờ khuôn hay nhờ quá lạnh', 'telling whether water froze on a pattern or from cold', 'c10cs-c1 c10cs-p1 c10cs-p2 c10cs-p3 c10cs-a1'),
     S('c10-cs-act', 'c10-cloudseed', 'biết đám mây nào hợp để gieo', 'knowing which cloud is right for seeding', 'c10cs-c2 c10cs-p4 c10cs-p5 c10cs-p6 c10cs-a2 c10cs-a3'),
     S('c10-qd-why', 'c10-match', 'biết chất nào nằm ở đâu trong hộp diêm', 'knowing where each substance sits in a matchbox', 'c10qd-c1 c10qd-p1 c10qd-p2 c10qd-p3 c10qd-a1'),
-    S('c10-qd-act', 'c10-match', 'biết việc nào với diêm là an toàn', 'knowing what is safe with matches', 'c10qd-c2 c10qd-p4 c10qd-p5 c10qd-p6 c10qd-a2 c10qd-a3')
+    S('c10-qd-act', 'c10-match', 'biết việc nào với diêm là an toàn', 'knowing what is safe with matches', 'c10qd-c2 c10qd-p4 c10qd-p5 c10qd-p6 c10qd-a2 c10qd-a3'),
+    S('c10-io-why', 'c10-iodate', 'nhận ra iodine đang ở dạng nào', 'telling which form iodine is in', 'c10io-c1 c10io-p1 c10io-p2 c10io-p3 c10io-a1'),
+    S('c10-io-act', 'c10-iodate', 'biết giữ muối i-ốt khỏi hao', 'knowing how to keep iodine in salt', 'c10io-c2 c10io-p4 c10io-p5 c10io-p6 c10io-a2 c10io-a3')
   ];
 
   var sinh10 = [
@@ -1941,7 +1943,9 @@
     S('b11-rt-why', 'b11-earwax', 'biết việc nào đẩy ráy tai vào hay ra', 'knowing what moves earwax in or out', 'b11rt-c1 b11rt-p1 b11rt-p2 b11rt-p3 b11rt-a1'),
     S('b11-rt-act', 'b11-earwax', 'biết chăm tai an toàn', 'knowing safe ear care', 'b11rt-c2 b11rt-p4 b11rt-p5 b11rt-p6 b11rt-a2 b11rt-a3'),
     S('b11-bl-why', 'b11-blister', 'đoán điều gì làm chân dễ phồng', 'predicting what makes feet blister', 'b11bl-c1 b11bl-p1 b11bl-p2 b11bl-p3 b11bl-a1'),
-    S('b11-bl-act', 'b11-blister', 'biết chăm chỗ phồng cho an toàn', 'knowing how to care for a blister safely', 'b11bl-c2 b11bl-p4 b11bl-p5 b11bl-p6 b11bl-a2 b11bl-a3')
+    S('b11-bl-act', 'b11-blister', 'biết chăm chỗ phồng cho an toàn', 'knowing how to care for a blister safely', 'b11bl-c2 b11bl-p4 b11bl-p5 b11bl-p6 b11bl-a2 b11bl-a3'),
+    S('b11-mm-why', 'b11-cateye', 'biết điều gì giúp mèo nhìn đêm', 'knowing what helps cats see at night', 'b11mm-c1 b11mm-p1 b11mm-p2 b11mm-p3 b11mm-a1'),
+    S('b11-mm-act', 'b11-cateye', 'biết dùng đèn và gần mèo cho an toàn', 'using lights and approaching cats safely', 'b11mm-c2 b11mm-p4 b11mm-p5 b11mm-p6 b11mm-a2 b11mm-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2020,7 +2024,9 @@
     S('p12-af-why', 'p12-airfryer', 'nhận ra nhiệt truyền bằng cách nào', 'telling how heat is travelling', 'p12af-c1 p12af-p1 p12af-p2 p12af-p3 p12af-a1'),
     S('p12-af-act', 'p12-airfryer', 'biết cách làm đồ ăn giòn và an toàn', 'knowing how to cook crisp and safely', 'p12af-c2 p12af-p4 p12af-p5 p12af-p6 p12af-a2 p12af-a3'),
     S('p12-kh-why', 'p12-balloon', 'đoán khí cầu lên hay xuống', 'predicting whether a balloon rises or sinks', 'p12kh-c1 p12kh-p1 p12kh-p2 p12kh-p3 p12kh-a1'),
-    S('p12-kh-act', 'p12-balloon', 'biết điều gì làm khí cầu chở nhiều hơn', 'knowing what lets a balloon carry more', 'p12kh-c2 p12kh-p4 p12kh-p5 p12kh-p6 p12kh-a2 p12kh-a3')
+    S('p12-kh-act', 'p12-balloon', 'biết điều gì làm khí cầu chở nhiều hơn', 'knowing what lets a balloon carry more', 'p12kh-c2 p12kh-p4 p12kh-p5 p12kh-p6 p12kh-a2 p12kh-a3'),
+    S('p12-mp-why', 'p12-mpemba', 'biết điều gì làm ly nước nguội nhanh hay chậm', 'knowing what makes a cup cool fast or slowly', 'p12mp-c1 p12mp-p1 p12mp-p2 p12mp-p3 p12mp-a1'),
+    S('p12-mp-act', 'p12-mpemba', 'nhận ra một so sánh công bằng', 'recognising a fair test', 'p12mp-c2 p12mp-p4 p12mp-p5 p12mp-p6 p12mp-a2 p12mp-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [

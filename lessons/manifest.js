@@ -2946,6 +2946,18 @@ KL.defineManifest({
     { id: 'b11-blister', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Bọng nước trong chiếc giày khô', en: 'A bubble of water in a dry shoe' },
       ref: { vi: 'Sinh học 11 · Miễn dịch: phồng rộp da (mở rộng)', en: 'Biology 11 · Immunity: friction blisters (extension)' },
-      prerequisites: ['b11-immunity'], related: ['b11-bruise', 'b11-clotting'] }
+      prerequisites: ['b11-immunity'], related: ['b11-bruise', 'b11-clotting'] },
+    { id: 'p12-mpemba', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cậu học trò và ly sữa nóng', en: 'The schoolboy and the hot milk' },
+      ref: { vi: 'Vật lí 12 · Vật lí nhiệt: hiệu ứng Mpemba (mở rộng)', en: 'Physics 12 · Thermal physics: the Mpemba effect (extension)' },
+      prerequisites: ['p12-latent'], related: ['p12-heat-capacity', 'p12-freezedry', 'p10-lab'] },
+    { id: 'c10-iodate', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'I-ốt trốn đâu trong hũ muối', en: 'Where iodine hides in the salt jar' },
+      ref: { vi: 'Hoá học 10 · Oxi hoá – khử: iodate trong muối (mở rộng)', en: 'Chemistry 10 · Redox: iodate in table salt (extension)' },
+      prerequisites: ['c10-redox'], related: ['c10-halogens', 'c10-hydrohalic', 'b8-hormones'] },
+    { id: 'b11-cateye', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hai đốm sáng dưới gầm giường', en: 'Two lights under the bed' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng: mắt mèo trong đêm (mở rộng)', en: 'Biology 11 · Response to stimuli: cat eyes at night (extension)' },
+      prerequisites: ['b11-vision'], related: ['b11-octopus', 'b11-chameleon'] }
   ]
 });
