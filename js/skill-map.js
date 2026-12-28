@@ -2102,7 +2102,9 @@
     S('p12-eb-why', 'p12-eddybrake', 'biết điều gì làm phanh từ mạnh hay yếu', 'knowing what makes a magnetic brake stronger', 'p12eb-c1 p12eb-p1 p12eb-p2 p12eb-p3 p12eb-a1'),
     S('p12-eb-act', 'p12-eddybrake', 'biết chơi tàu lượn an toàn', 'riding a coaster safely', 'p12eb-c2 p12eb-p4 p12eb-p5 p12eb-p6 p12eb-a2 p12eb-a3'),
     S('p12-tc-why', 'p12-thermalcam', 'biết điều gì giúp camera nhiệt thấy rõ', 'knowing what helps a thermal camera see', 'p12tc-c1 p12tc-p1 p12tc-p2 p12tc-p3 p12tc-a1'),
-    S('p12-tc-act', 'p12-thermalcam', 'biết giữ an toàn với vật nóng và bóng tối', 'staying safe with heat and darkness', 'p12tc-c2 p12tc-p4 p12tc-p5 p12tc-p6 p12tc-a2 p12tc-a3')
+    S('p12-tc-act', 'p12-thermalcam', 'biết giữ an toàn với vật nóng và bóng tối', 'staying safe with heat and darkness', 'p12tc-c2 p12tc-p4 p12tc-p5 p12tc-p6 p12tc-a2 p12tc-a3'),
+    S('p12-gt-why', 'p12-pickup', 'biết điều gì làm guitar điện kêu to hay nhỏ', 'knowing what makes an electric guitar loud', 'p12gt-c1 p12gt-p1 p12gt-p2 p12gt-p3 p12gt-a1'),
+    S('p12-gt-act', 'p12-pickup', 'biết giữ tai và dùng ampli an toàn', 'protecting ears and using amps safely', 'p12gt-c2 p12gt-p4 p12gt-p5 p12gt-p6 p12gt-a2 p12gt-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -2233,7 +2235,9 @@
     S('c12-cg-why', 'c12-chemgarden', 'biết điều gì giúp vườn hoá học mọc tốt', 'knowing what helps a chemical garden', 'c12cg-c1 c12cg-p1 c12cg-p2 c12cg-p3 c12cg-a1'),
     S('c12-cg-act', 'c12-chemgarden', 'biết làm việc an toàn với hoá chất', 'working safely with chemicals', 'c12cg-c2 c12cg-p4 c12cg-p5 c12cg-p6 c12cg-a2 c12cg-a3'),
     S('c12-le-why', 'c12-leather', 'biết điều gì làm giày da bền hay mau hỏng', 'knowing what makes leather last', 'c12le-c1 c12le-p1 c12le-p2 c12le-p3 c12le-a1'),
-    S('c12-le-act', 'c12-leather', 'biết dùng xi và hoá chất an toàn', 'using polish and chemicals safely', 'c12le-c2 c12le-p4 c12le-p5 c12le-p6 c12le-a2 c12le-a3')
+    S('c12-le-act', 'c12-leather', 'biết dùng xi và hoá chất an toàn', 'using polish and chemicals safely', 'c12le-c2 c12le-p4 c12le-p5 c12le-p6 c12le-a2 c12le-a3'),
+    S('c12-ti-why', 'c12-titanium', 'biết điều gì giúp vít bám chắc vào xương', 'knowing what helps a bone screw hold', 'c12ti-c1 c12ti-p1 c12ti-p2 c12ti-p3 c12ti-a1'),
+    S('c12-ti-act', 'c12-titanium', 'biết giữ an toàn sau khi mổ xương', 'staying safe after bone surgery', 'c12ti-c2 c12ti-p4 c12ti-p5 c12ti-p6 c12ti-a2 c12ti-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
@@ -2316,7 +2320,9 @@
     S('b12-sh-why', 'b12-coral', 'biết điều gì làm rạn san hô mạnh hay yếu', 'knowing what makes a reef stronger or weaker', 'b12sh-c1 b12sh-p1 b12sh-p2 b12sh-p3 b12sh-a1'),
     S('b12-sh-act', 'b12-coral', 'biết ngắm rạn an toàn', 'knowing how to visit a reef safely', 'b12sh-c2 b12sh-p4 b12sh-p5 b12sh-p6 b12sh-a2 b12sh-a3'),
     S('b12-tw-why', 'b12-twins', 'biết manh mối nào cho thấy cùng trứng hay khác trứng', 'knowing which clues tell twin types apart', 'b12tw-c1 b12tw-p1 b12tw-p2 b12tw-p3 b12tw-a1'),
-    S('b12-tw-act', 'b12-twins', 'biết tôn trọng từng người trong cặp sinh đôi', 'respecting each twin as a person', 'b12tw-c2 b12tw-p4 b12tw-p5 b12tw-p6 b12tw-a2 b12tw-a3')
+    S('b12-tw-act', 'b12-twins', 'biết tôn trọng từng người trong cặp sinh đôi', 'respecting each twin as a person', 'b12tw-c2 b12tw-p4 b12tw-p5 b12tw-p6 b12tw-a2 b12tw-a3'),
+    S('b12-lf-why', 'b12-livingfossil', 'biết điều gì giúp một con vật thành hoá thạch', 'knowing what helps an animal become a fossil', 'b12lf-c1 b12lf-p1 b12lf-p2 b12lf-p3 b12lf-a1'),
+    S('b12-lf-act', 'b12-livingfossil', 'biết đi tìm hoá thạch an toàn', 'looking for fossils safely', 'b12lf-c2 b12lf-p4 b12lf-p5 b12lf-p6 b12lf-a2 b12lf-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

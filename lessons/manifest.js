@@ -3186,6 +3186,18 @@ KL.defineManifest({
     { id: 'b11-bamboo', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Khu rừng hẹn nhau trổ hoa', en: 'The forest with a date to keep' },
       ref: { vi: 'Sinh học 11 · Sinh trưởng ở thực vật: tre trổ hoa (mở rộng)', en: 'Biology 11 · Plant growth: flowering bamboo (extension)' },
-      prerequisites: ['b11-plant-growth'], related: ['b11-plant-repro', 'b12-cicada', 'b12-popecology'] }
+      prerequisites: ['b11-plant-growth'], related: ['b11-plant-repro', 'b12-cicada', 'b12-popecology'] },
+    { id: 'p12-pickup', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cây đàn không có micro', en: 'The guitar without a microphone' },
+      ref: { vi: 'Vật lí 12 · Cảm ứng điện từ: guitar điện (mở rộng)', en: 'Physics 12 · Induction: the electric guitar (extension)' },
+      prerequisites: ['p12-induction'], related: ['p12-transformer', 'p11-standing', 'p11-timbre'] },
+    { id: 'c12-titanium', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Mười năm trong nước muối', en: 'Ten years in salt water' },
+      ref: { vi: 'Hoá học 12 · Kim loại: titan cấy ghép (mở rộng)', en: 'Chemistry 12 · Metals: titanium implants (extension)' },
+      prerequisites: ['c12-metals'], related: ['c12-corrosion', 'c12-nitinol', 'c12-transition'] },
+    { id: 'b12-livingfossil', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con cá bước ra từ trang sách', en: 'The fish that swam out of a book' },
+      ref: { vi: 'Sinh học 12 · Tiến hoá: hoá thạch sống (mở rộng)', en: 'Biology 12 · Evolution: living fossils (extension)' },
+      prerequisites: ['b12-evidence'], related: ['b12-synthesis', 'b12-tree', 'b11-horseshoecrab'] }
   ]
 });
