@@ -74,21 +74,24 @@
   function atoms(mix) { var s = '', r, c; for (r = 0; r < 3; r++) for (c = 0; c < 4; c++) { var b = mix && (r * 4 + c) % 3 === 1; s += ball(74 + 20 * c + (mix ? (r % 2) * 5 : 0), 40 + 23 * r + (mix ? (c % 2) * 4 : 0), b ? 10 : 7, b ? DG : GY); } return s; }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card('<path d="M58,104 Q56,72 78,70 Q104,68 104,104 Z" fill="' + BR + '" stroke="' + INK + '" stroke-width="4"/>' + iron(102, 66) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figGlue = card(wires() + '<path d="M86,86 Q102,56 118,92 Q102,104 86,86 Z" fill="' + GY + '" stroke="' + INK + '" stroke-width="3"/>' + sep(172), 126);
-  var figPure = card(atoms(false) + sep(172), 126);
-  var figMix = card(atoms(true) + sep(172), 126);
+  var figGlue = centred(wires() + '<path d="M86,86 Q102,56 118,92 Q102,104 86,86 Z" fill="' + GY + '" stroke="' + INK + '" stroke-width="3"/>', 97);
+  var figPure = centred(atoms(false), 96);
+  var figMix = centred(atoms(true), 92);
 
   /* learning part 2 */
-  var figRust = card(rect(56, 74, 96, 30, CU, 2) + rect(56, 66, 96, 9, BK, 1) + ball(104, 48, 16, GY) + sep(172), 126);
-  var figFlux = card(rect(56, 74, 96, 30, CU, 2) + rect(56, 66, 26, 9, BK, 1) + rect(126, 66, 26, 9, BK, 1) + '<path d="M84,73 Q88,46 104,46 Q120,46 124,73 Z" fill="' + AM + '" stroke="' + INK + '" stroke-width="3"/>' + sep(172), 126);
-  var figWet = card(rect(56, 82, 96, 24, CU, 2) + fillet(104, 80) + sep(172), 126);
+  var figRust = centred(rect(56, 74, 96, 30, CU, 2) + rect(56, 66, 96, 9, BK, 1) + ball(104, 48, 16, GY), 96);
+  var figFlux = centred(rect(56, 74, 96, 30, CU, 2) + rect(56, 66, 26, 9, BK, 1) + rect(126, 66, 26, 9, BK, 1) + '<path d="M84,73 Q88,46 104,46 Q120,46 124,73 Z" fill="' + AM + '" stroke="' + INK + '" stroke-width="3"/>', 96);
+  var figWet = centred(rect(56, 82, 96, 24, CU, 2) + fillet(104, 80), 96);
 
   /* learning part 3 */
-  var figLead = card(rect(74, 24, 60, 80, YL, 6) + big(104, 80, '82', INK, 34) + sep(172), 126);
-  var figFume = card(iron(70, 104) + path('M62,92 Q54,80 62,70 Q70,60 62,50 Q54,40 62,28 M126,98 V72 M118,81 L126,71 L134,81', '#94a3b8', 6) + sep(172), 126);
+  var figLead = centred(rect(74, 24, 60, 80, YL, 6) + big(104, 80, '82', INK, 34), 96);
+  var figFume = centred(iron(70, 104) + path('M62,92 Q54,80 62,70 Q70,60 62,50 Q54,40 62,28 M126,98 V72 M118,81 L126,71 L134,81', '#94a3b8', 6), 104);
 
   /* questions */
   var figC1 = card(rect(56, 88, 96, 10, DG, 3) + rect(62, 66, 22, 21, GY, 3) + rect(93, 66, 22, 21, '#94a3b8', 3) + rect(124, 66, 22, 21, '#e2e8f0', 3) + sep(172) + ques(286, 84), 126);

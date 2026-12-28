@@ -73,21 +73,24 @@
   function strand(x, y, e, m) { return rect(x, y, e, 14, OR, 1) + rect(x + e, y, m, 14, BL, 1) + rect(x + e + m, y, e, 14, OR, 1); }
   function dish(x) { return '<path d="M' + x + ',52 H' + (x + 80) + ' V78 Q' + (x + 80) + ',86 ' + (x + 72) + ',86 H' + (x + 8) + ' Q' + x + ',86 ' + x + ',78 Z" fill="#e0f2fe" stroke="' + INK + '" stroke-width="3"/>' + ball(x + 20, 70, 8, '#bbf7d0') + ball(x + 40, 70, 8, '#bbf7d0') + ball(x + 60, 70, 8, '#bbf7d0'); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(dish(60) + sep(164) + big(282, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figEnds = card(strand(60, 57, 22, 50) + sep(176), 126);
-  var figPrimer = card(rect(60, 44, 90, 12, BL, 1) + rect(60, 70, 62, 12, GN, 1) + rect(128, 70, 22, 12, '#fff', 1, RD) + sep(172), 126);
-  var figShrink = card(strand(60, 38, 20, 44) + strand(66, 58, 14, 44) + strand(72, 78, 8, 44) + sep(166), 126);
+  var figEnds = centred(strand(60, 57, 22, 50), 93);
+  var figPrimer = centred(rect(60, 44, 90, 12, BL, 1) + rect(60, 70, 62, 12, GN, 1) + rect(128, 70, 22, 12, '#fff', 1, RD), 95);
+  var figShrink = centred(strand(60, 38, 20, 44) + strand(66, 58, 14, 44) + strand(72, 78, 8, 44), 98);
 
   /* learning part 2 */
-  var figStop = card(ball(92, 64, 27, '#fecaca') + rect(81, 54, 7, 20, RD, 1, RD, 1) + rect(96, 54, 7, 20, RD, 1, RD, 1) + sep(142), 126);
-  var figTelo = card(rect(60, 57, 40, 14, BL, 1) + rect(100, 57, 16, 14, OR, 1) + rect(124, 57, 16, 14, OR, 1) + path('M132,36 V50 M125,43 H139', GN, 4) + sep(162), 126);
-  var figOff = card(ball(92, 64, 27, SK) + path('M82,54 L102,74 M102,54 L82,74', RD, 5) + sep(142), 126);
+  var figStop = centred(ball(92, 64, 27, '#fecaca') + rect(81, 54, 7, 20, RD, 1, RD, 1) + rect(96, 54, 7, 20, RD, 1, RD, 1), 108);
+  var figTelo = centred(rect(60, 57, 40, 14, BL, 1) + rect(100, 57, 16, 14, OR, 1) + rect(124, 57, 16, 14, OR, 1) + path('M132,36 V50 M125,43 H139', GN, 4), 100);
+  var figOff = centred(ball(92, 64, 27, SK) + path('M82,54 L102,74 M102,54 L82,74', RD, 5), 108);
 
   /* learning part 3 */
-  var figTest = card(rect(66, 40, 44, 50, '#fff', 3) + path('M74,52 H102 M74,64 H102 M74,76 H90', GY, 3.5) + big(140, 80, '±', RD, 40) + sep(172), 126);
-  var figPill = card(rect(60, 54, 42, 20, OR, 10) + big(130, 80, '?', RED, 40) + sep(160), 126);
+  var figTest = centred(rect(66, 40, 44, 50, '#fff', 3) + path('M74,52 H102 M74,64 H102 M74,76 H90', GY, 3.5) + big(140, 80, '±', RD, 40), 91);
+  var figPill = centred(rect(60, 54, 42, 20, OR, 10) + big(130, 80, '?', RED, 40), 99);
 
   /* questions */
   var figC1 = card(strand(60, 57, 14, 50) + sep(160) + big(280, 84, '?', RED, 54), 126);
@@ -101,7 +104,7 @@
   var figA1 = card(rect(74, 48, 36, 44, '#fff', 4) + rect(78, 36, 28, 11, GN, 2) + rect(80, 60, 24, 18, OR, 2) + sep(134) + big(267, 84, '?', RED, 54), 126);
   var figA2 = card(path('M60,76 Q84,40 104,64 Q114,76 126,64', BL, 7) + rect(128, 54, 24, 12, GY, 2) + sep(174) + big(287, 84, '?', RED, 54), 126);
   var figA3 = card(rect(62, 36, 58, 56, '#fff', 3) + big(91, 74, '25', RD, 28) + sep(142) + big(271, 84, '?', RED, 54), 126);
-  var figSummary = card(strand(60, 38, 20, 44) + strand(66, 58, 14, 44) + strand(72, 78, 8, 44) + sep(166), 126);
+  var figSummary = centred(strand(60, 38, 20, 44) + strand(66, 58, 14, 44) + strand(72, 78, 8, 44), 98);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

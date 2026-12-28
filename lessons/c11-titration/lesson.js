@@ -73,21 +73,24 @@
   function bottle(x, c) { return '<path d="M' + (x - 7) + ',34 H' + (x + 7) + ' V48 L' + (x + 16) + ',58 V96 H' + (x - 16) + ' V58 L' + (x - 7) + ',48 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>'; }
   function person(x, c) { return ball(x, 44, 9, '#fed7aa') + rect(x - 11, 56, 22, 38, c || '#93c5fd', 7); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(bottle(76, '#fef3c7') + rect(66, 66, 20, 16, '#fff', 1) + sep(108) + big(254, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figSetup = card(burette(70) + sep(92) + flask(126, '#e0f2fe') + sep(162), 126);
-  var figPair = card(ball(66, 54, 11, '#f87171') + ball(96, 54, 11, '#f87171') + ball(126, 54, 11, '#f87171') + ball(66, 80, 11, '#60a5fa') + ball(96, 80, 11, '#60a5fa') + ball(126, 80, 11, '#60a5fa') + sep(154), 126);
-  var figEnd = card(flask(82, '#fce7f3') + sep(120) + path('M136,66 L148,80 L172,50', GN, 6) + sep(190), 126);
+  var figSetup = centred(burette(70) + sep(92) + flask(126, '#e0f2fe'), 95);
+  var figPair = centred(ball(66, 54, 11, '#f87171') + ball(96, 54, 11, '#f87171') + ball(126, 54, 11, '#f87171') + ball(66, 80, 11, '#60a5fa') + ball(96, 80, 11, '#60a5fa') + ball(126, 80, 11, '#60a5fa'), 104);
+  var figEnd = centred(flask(82, '#fce7f3') + sep(120) + path('M136,66 L148,80 L172,50', GN, 6), 84);
 
   /* learning part 2 */
-  var figRead = card(rect(60, 32, 40, 64, '#fff', 2) + '<path d="M62,58 Q80,72 98,58 V94 H62 Z" fill="#93c5fd"/>' + path('M62,58 Q80,72 98,58', INK, 3) + path('M106,66 H142 M114,59 L106,66 L114,73', RD, 3) + sep(158), 126);
-  var figPink = card(flask(80, '#e0f2fe') + sep(116) + flask(152, '#f472b6') + sep(188), 126);
-  var figThree = card(flask(80, '#fce7f3') + flask(130, '#fce7f3') + flask(180, '#fce7f3') + sep(216), 126);
+  var figRead = centred(rect(60, 32, 40, 64, '#fff', 2) + '<path d="M62,58 Q80,72 98,58 V94 H62 Z" fill="#93c5fd"/>' + path('M62,58 Q80,72 98,58', INK, 3) + path('M106,66 H142 M114,59 L106,66 L114,73', RD, 3), 99);
+  var figPink = centred(flask(80, '#e0f2fe') + sep(116) + flask(152, '#f472b6'), 84);
+  var figThree = centred(flask(80, '#fce7f3') + flask(130, '#fce7f3') + flask(180, '#fce7f3'), 70);
 
   /* learning part 3 */
-  var figMilk = card('<path d="M62,36 H98 L94,96 H66 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + sep(116) + bottle(144, '#b45309') + sep(174), 126);
-  var figMeter = card(rect(60, 34, 40, 30, '#e2e8f0', 5) + rect(66, 40, 28, 13, '#bbf7d0', 1) + path('M80,64 V96', INK, 5) + sep(120), 126);
+  var figMilk = centred('<path d="M62,36 H98 L94,96 H66 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + sep(116) + bottle(144, '#b45309'), 89);
+  var figMeter = centred(rect(60, 34, 40, 30, '#e2e8f0', 5) + rect(66, 40, 28, 13, '#bbf7d0', 1) + path('M80,64 V96', INK, 5), 120);
 
   /* questions */
   var figC1 = card(flask(82, '#e0f2fe') + '<circle cx="82" cy="83" r="7" fill="#ec4899"/>' + sep(120) + big(258, 84, '?', RED, 54), 126);
@@ -101,7 +104,7 @@
   var figA1 = card(bottle(76, '#fecaca') + path('M69,68 L83,82 M83,68 L69,82', RD, 4) + sep(106) + person(132) + sep(158) + big(278, 84, '?', RED, 54), 126);
   var figA2 = card(path('M60,48 V94 M60,72 H80 V94 M96,48 V94 M96,72 H116 V94', '#a16207', 5) + sep(134) + person(162) + sep(190) + big(294, 84, '?', RED, 54), 126);
   var figA3 = card(bottle(76, '#fef3c7') + sep(106) + big(252, 84, '?', RED, 54), 126);
-  var figSummary = card(burette(70) + sep(92) + flask(126, '#fce7f3') + sep(162), 126);
+  var figSummary = centred(burette(70) + sep(92) + flask(126, '#fce7f3'), 95);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

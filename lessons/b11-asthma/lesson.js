@@ -72,21 +72,24 @@
   function lungs(x) { return path('M' + x + ',34 V54', INK, 6) + '<path d="M' + (x - 5) + ',50 Q' + (x - 28) + ',50 ' + (x - 28) + ',92 Q' + (x - 14) + ',96 ' + (x - 5) + ',86 Z M' + (x + 5) + ',50 Q' + (x + 28) + ',50 ' + (x + 28) + ',92 Q' + (x + 14) + ',96 ' + (x + 5) + ',86 Z" fill="#fda4af" stroke="' + INK + '" stroke-width="3"/>'; }
   function spray(x) { return rect(x - 8, 34, 16, 26, '#94a3b8', 3) + '<path d="M' + (x - 12) + ',54 H' + (x + 12) + ' V78 H' + (x + 26) + ' V94 H' + (x - 12) + ' Z" fill="#38bdf8" stroke="' + INK + '" stroke-width="3"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(person(72) + path('M94,40 Q104,34 114,40 M94,50 Q104,44 114,50', GY, 4) + sep(134) + big(266, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figMuscle = card(ball(82, 64, 27, '#fda4af', 8) + ball(82, 64, 13, '#fff') + sep(126), 126);
-  var figSwell = card(ball(82, 64, 27, '#fb7185') + ball(82, 64, 8, '#fff') + sep(126), 126);
-  var figMucus = card(ball(82, 64, 27, '#fda4af') + ball(82, 64, 15, '#fff') + '<path d="M69,66 Q76,58 82,66 Q90,72 95,64 Q94,77 82,77 Q71,77 69,66 Z" fill="#fde047"/>' + sep(126), 126);
+  var figMuscle = centred(ball(82, 64, 27, '#fda4af', 8) + ball(82, 64, 13, '#fff'), 118);
+  var figSwell = centred(ball(82, 64, 27, '#fb7185') + ball(82, 64, 8, '#fff'), 118);
+  var figMucus = centred(ball(82, 64, 27, '#fda4af') + ball(82, 64, 15, '#fff') + '<path d="M69,66 Q76,58 82,66 Q90,72 95,64 Q94,77 82,77 Q71,77 69,66 Z" fill="#fde047"/>', 118);
 
   /* learning part 2 */
-  var figTouchy = card(lungs(84) + path('M122,40 L132,30 M126,52 H140', RD, 4) + sep(156), 126);
-  var figTrigger = card(rect(58, 48, 44, 32, '#e2e8f0', 12) + sep(118) + path('M150,94 V66 M150,58 Q140,50 150,42 Q160,36 150,30', GY, 4) + sep(182), 126);
-  var figFamily = card(person(66, '#fca5a5') + person(98, '#93c5fd') + person(130, '#86efac') + sep(158), 126);
+  var figTouchy = centred(lungs(84) + path('M122,40 L132,30 M126,52 H140', RD, 4), 102);
+  var figTrigger = centred(rect(58, 48, 44, 32, '#e2e8f0', 12) + sep(118) + path('M150,94 V66 M150,58 Q140,50 150,42 Q160,36 150,30', GY, 4), 93);
+  var figFamily = centred(person(66, '#fca5a5') + person(98, '#93c5fd') + person(130, '#86efac'), 102);
 
   /* learning part 3 */
-  var figRelief = card(spray(74) + sep(116) + ball(146, 64, 19, '#fda4af') + ball(146, 64, 11, '#fff') + sep(182), 126);
-  var figSteps = card(person(70, '#93c5fd') + rect(56, 88, 30, 8, '#a16207', 2) + sep(98) + spray(126) + sep(168), 126);
+  var figRelief = centred(spray(74) + sep(116) + ball(146, 64, 19, '#fda4af') + ball(146, 64, 11, '#fff'), 87);
+  var figSteps = centred(person(70, '#93c5fd') + rect(56, 88, 30, 8, '#a16207', 2) + sep(98) + spray(126), 96);
 
   /* questions */
   var figC1 = card(lungs(84) + sep(126) + big(262, 84, '?', RED, 54), 126);
@@ -100,7 +103,7 @@
   var figA1 = card(person(72, '#86efac') + rect(98, 68, 26, 26, '#a78bfa', 5) + sep(140) + big(270, 84, '?', RED, 54), 126);
   var figA2 = card('<path d="M56,92 V62 Q56,36 90,36 Q124,36 124,62 V92 Z" fill="#475569" stroke="' + INK + '" stroke-width="3"/>' + rect(66, 76, 20, 12, '#93c5fd', 3) + rect(94, 76, 20, 12, '#f87171', 3) + sep(142) + big(270, 84, '?', RED, 54), 126);
   var figA3 = card(person(72, '#fcd34d') + sep(98) + big(248, 84, '?', RED, 54), 126);
-  var figSummary = card(lungs(84) + sep(126) + spray(156) + sep(198), 126);
+  var figSummary = centred(lungs(84) + sep(126) + spray(156), 81);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

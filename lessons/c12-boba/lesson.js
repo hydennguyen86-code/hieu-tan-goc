@@ -76,21 +76,24 @@
   function fridge(x) { return rect(x, 34, 42, 60, '#e0f2fe', 4) + path('M' + x + ',54 H' + (x + 42) + ' M' + (x + 34) + ',62 V74 M' + (x + 34) + ',42 V48', INK, 3); }
   function loaf(x) { return '<path d="M' + x + ',78 Q' + (x + 2) + ',52 ' + (x + 32) + ',50 Q' + (x + 62) + ',52 ' + (x + 64) + ',78 Z" fill="#d6a56b" stroke="' + INK + '" stroke-width="3"/>' + path('M' + (x + 18) + ',60 L' + (x + 24) + ',68 M' + (x + 32) + ',58 L' + (x + 38) + ',66 M' + (x + 46) + ',60 L' + (x + 50) + ',67', BR, 3); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(cup(62) + arr(116, 132, 66) + fridge(140) + sep(200) + big(300, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figRaw = card(grain(86, 64, 24) + ball(124, 48, 5, AQ) + ball(130, 66, 5, AQ) + ball(122, 84, 5, AQ) + sep(152), 126);
-  var figSwell = card(grain(74, 64, 15) + arr(96, 112, 64, OR) + ball(146, 64, 28, '#dbeafe') + path('M128,58 Q138,46 146,58 Q154,70 164,60 M130,74 Q140,64 148,76 Q156,84 162,74', BL, 3) + sep(190), 126);
-  var figNet = card(net(62, 64) + sep(152), 126);
+  var figRaw = centred(grain(86, 64, 24) + ball(124, 48, 5, AQ) + ball(130, 66, 5, AQ) + ball(122, 84, 5, AQ), 102);
+  var figSwell = centred(grain(74, 64, 15) + arr(96, 112, 64, OR) + ball(146, 64, 28, '#dbeafe') + path('M128,58 Q138,46 146,58 Q154,70 164,60 M130,74 Q140,64 148,76 Q156,84 162,74', BL, 3), 84);
+  var figNet = centred(net(62, 64), 104);
 
   /* learning part 2 */
-  var figCool = card(net(60, 64) + arr(136, 152, 64) + stack(162, 64) + sep(230), 126);
-  var figSqueeze = card(stack(64, 64) + ball(130, 48, 5, AQ) + ball(138, 66, 5, AQ) + ball(128, 84, 5, AQ) + sep(160), 126);
-  var figFridge = card(fridge(64) + ball(84, 76, 6, BR) + path('M136,44 V84 M118,54 L154,74 M154,54 L118,74', BL, 3.5) + sep(174), 126);
+  var figCool = centred(net(60, 64) + arr(136, 152, 64) + stack(162, 64), 64);
+  var figSqueeze = centred(stack(64, 64) + ball(130, 48, 5, AQ) + ball(138, 66, 5, AQ) + ball(128, 84, 5, AQ), 97);
+  var figFridge = centred(fridge(64) + ball(84, 76, 6, BR) + path('M136,44 V84 M118,54 L154,74 M154,54 L118,74', BL, 3.5), 91);
 
   /* learning part 3 */
-  var figHeat = card('<path d="M62,72 H122 Q120,92 92,92 Q64,92 62,72 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + path('M80,64 Q74,56 80,48 Q86,42 80,36 M104,64 Q98,56 104,48 Q110,42 104,36', OR, 3.5) + sep(144), 126);
-  var figSugar = card(path('M62,46 H128 M62,82 H128', BL, 5) + rect(70, 57, 14, 14, '#fff', 2) + rect(106, 57, 14, 14, '#fff', 2) + ball(95, 64, 5, AQ) + sep(148), 126);
+  var figHeat = centred('<path d="M62,72 H122 Q120,92 92,92 Q64,92 62,72 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + path('M80,64 Q74,56 80,48 Q86,42 80,36 M104,64 Q98,56 104,48 Q110,42 104,36', OR, 3.5), 108);
+  var figSugar = centred(path('M62,46 H128 M62,82 H128', BL, 5) + rect(70, 57, 14, 14, '#fff', 2) + rect(106, 57, 14, 14, '#fff', 2) + ball(95, 64, 5, AQ), 105);
 
   /* questions */
   var figC1 = card('<path d="M64,38 H112 L106,92 H70 Z" fill="#e0f2fe" stroke="' + INK + '" stroke-width="3"/>' + path('M98,34 L88,72', GY, 5) + sep(134) + big(267, 84, '?', RED, 54), 126);
@@ -104,7 +107,7 @@
   var figA1 = card(cup(62) + ball(140, 48, 10, '#fcd9b6') + path('M140,59 V76 M140,76 L130,91 M140,76 L152,88 M128,68 L152,62', INK, 4) + sep(172) + big(286, 84, '?', RED, 54), 126);
   var figA2 = card(ball(70, 46, 6, OR) + ball(70, 64, 6, OR) + ball(70, 82, 6, OR) + ball(86, 46, 6, OR) + ball(86, 64, 6, OR) + ball(86, 82, 6, OR) + ball(122, 64, 10, '#fff') + sep(150) + big(275, 84, '?', RED, 54), 126);
   var figA3 = card(rect(60, 56, 60, 34, GY, 5) + path('M54,56 H126 M90,56 V48', INK, 4) + ball(148, 62, 14, '#fff') + path('M148,54 V62 L154,66', INK, 3) + sep(178) + big(289, 84, '?', RED, 54), 126);
-  var figSummary = card(net(60, 64) + arr(136, 152, 64) + stack(162, 64) + sep(230), 126);
+  var figSummary = centred(net(60, 64) + arr(136, 152, 64) + stack(162, 64), 64);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

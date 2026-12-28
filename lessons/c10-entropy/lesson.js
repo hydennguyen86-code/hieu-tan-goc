@@ -79,21 +79,24 @@
   function solid(x, y) { return some(SOLID.map(function (d) { return [x + d[0], y + d[1]]; }), 6, GAS); }
   function band(x, flat) { return flat ? '<ellipse cx="' + x + '" cy="64" rx="34" ry="8" fill="none" stroke="#b45309" stroke-width="6"/>' : '<circle cx="' + x + '" cy="64" r="17" fill="none" stroke="#b45309" stroke-width="7"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(band(80, true) + sep(126) + band(158, false) + sep(190) + '<path d="M206,64 Q218,50 228,58 Q238,50 250,64 Q228,86 206,64 Z" fill="#fb7185" stroke="' + INK + '" stroke-width="3"/>' + path('M206,64 H250', INK, 3) + sep(266) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
   var figWays = card(solid(68, 64) + sep(98) + some([[122, 38], [150, 52], [124, 70], [160, 84], [136, 96], [168, 34]], 6, GAS) + sep(188) + arr(204, 236, 64, INK) + sep(252) + big(286, 82, 'S', GN, 46), 126);
-  var figStates = card(solid(66, 64) + sep(94) + some([[112, 82], [126, 72], [140, 84], [118, 96], [133, 97], [150, 95]], 6, GAS) + sep(168) + some([[188, 36], [222, 52], [192, 78], [226, 94]], 6, GAS) + sep(246), 126);
-  var figGas = card(rect(48, 50, 40, 30, '#cbd5e1', 4) + arr(98, 122, 64, INK) + rect(132, 72, 30, 22, '#f8fafc', 4) + some([[136, 48], [158, 36], [174, 56]], 7, GAS) + sep(194) + big(224, 80, 'S', GN, 42) + path('M264,86 V44 M255,55 L264,43 L273,55', GN, 5) + sep(290), 126);
+  var figStates = centred(solid(66, 64) + sep(94) + some([[112, 82], [126, 72], [140, 84], [118, 96], [133, 97], [150, 95]], 6, GAS) + sep(168) + some([[188, 36], [222, 52], [192, 78], [226, 94]], 6, GAS), 60);
+  var figGas = centred(rect(48, 50, 40, 30, '#cbd5e1', 4) + arr(98, 122, 64, INK) + rect(132, 72, 30, 22, '#f8fafc', 4) + some([[136, 48], [158, 36], [174, 56]], 7, GAS) + sep(194) + big(224, 80, 'S', GN, 42) + path('M264,86 V44 M255,55 L264,43 L273,55', GN, 5), 39);
 
   /* learning part 2 */
   var figPushes = card(fire(72, 62) + arr(92, 116, 62, GN) + sep(132) + some([[152, 48], [152, 78], [166, 63]], 6, GAS) + arr(178, 202, 63, GN) + sep(218) + tick(250, 62), 126);
-  var figGibbs = card(big(174, 78, 'ΔG = ΔH − TΔS', INK, 34) + sep(326), 126);
-  var figHot = card(thermo(66, false) + fire(108, 62) + sep(140) + thermo(170, true) + some([[202, 40], [226, 54], [204, 72], [230, 88]], 6, GAS) + sep(252), 126);
+  var figGibbs = centred(big(174, 78, 'ΔG = ΔH − TΔS', INK, 34), 26);
+  var figHot = centred(thermo(66, false) + fire(108, 62) + sep(140) + thermo(170, true) + some([[202, 40], [226, 54], [204, 72], [230, 88]], 6, GAS), 55);
 
   /* where you meet it */
-  var figBand = card(path('M46,52 H118 M46,64 H118 M46,76 H118', '#b45309', 5) + sep(134) + arr(148, 170, 64, INK) + sep(184) + path('M206,46 Q246,34 236,60 Q226,84 208,70 Q196,56 226,52 Q256,52 244,82 Q230,98 212,88', '#b45309', 5) + sep(270), 126);
-  var figSalt = card(glass(74, solid(74, 82)) + sep(110) + glass(146, some([[136, 50], [156, 60], [138, 74], [154, 88], [140, 92]], 5, GAS)) + sep(182) + thermo(206, false) + sep(230), 126);
+  var figBand = centred(path('M46,52 H118 M46,64 H118 M46,76 H118', '#b45309', 5) + sep(134) + arr(148, 170, 64, INK) + sep(184) + path('M206,46 Q246,34 236,60 Q226,84 208,70 Q196,56 226,52 Q256,52 244,82 Q230,98 212,88', '#b45309', 5), 53);
+  var figSalt = centred(glass(74, solid(74, 82)) + sep(110) + glass(146, some([[136, 50], [156, 60], [138, 74], [154, 88], [140, 92]], 5, GAS)) + sep(182) + thermo(206, false), 66);
 
   /* questions */
   var figC1 = card(glass(74, path('M56,70 H92', BL, 3) + some([[66, 56], [80, 48], [74, 62]], 5, '#fff')) + sep(110) + thermo(136, false) + sep(162) + big(334, 84, '?', RED, 54), 126);

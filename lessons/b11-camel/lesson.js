@@ -76,21 +76,24 @@
   function therm(x, h) { return rect(x - 6, 22, 12, 66, '#fff', 6) + ball(x, 94, 11, RD) + rect(x - 2, 88 - h, 4, h + 2, RD, 2, RD, 1); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(camel(92, 60) + sep(178) + ques(289, 84), 126);
 
   /* learning part 1 */
-  var figSweat = card(ball(84, 48, 20, '#fcd9b6') + drop(120, 34, 0.9) + drop(132, 62, 0.9) + drop(114, 86, 0.9) + sep(160), 126);
-  var figWarm = card(sun(72, 34) + therm(112, 22) + therm(146, 54) + sep(172), 126);
-  var figNight = card(moon(76, 44) + therm(114, 54) + therm(148, 22) + sep(174), 126);
+  var figSweat = centred(ball(84, 48, 20, '#fcd9b6') + drop(120, 34, 0.9) + drop(132, 62, 0.9) + drop(114, 86, 0.9), 99);
+  var figWarm = centred(sun(72, 34) + therm(112, 22) + therm(146, 54), 95);
+  var figNight = centred(moon(76, 44) + therm(114, 54) + therm(148, 22), 88);
 
   /* learning part 2 */
-  var figNose = card('<path d="M58,30 H112 Q140,34 142,56 Q142,76 112,78 H58 Z" fill="' + CM + '" stroke="' + INK + '" stroke-width="3"/>' + path('M66,44 Q80,36 94,44 Q108,52 122,46 M66,62 Q80,54 94,62 Q108,70 122,64', '#fff', 4) + drop(70, 98, 0.7) + drop(94, 98, 0.7) + sep(162), 126);
-  var figKidney = card('<path d="M84,28 Q124,24 124,62 Q124,100 84,96 Q66,92 74,76 Q82,62 74,48 Q66,32 84,28 Z" fill="#b45309" stroke="' + INK + '" stroke-width="3"/>' + drop(148, 62, 0.8, '#f59e0b') + sep(176), 126);
-  var figHump = card(camel(92, 60) + path('M68,24 Q88,10 106,24', OR, 4) + sep(178), 126);
+  var figNose = centred('<path d="M58,30 H112 Q140,34 142,56 Q142,76 112,78 H58 Z" fill="' + CM + '" stroke="' + INK + '" stroke-width="3"/>' + path('M66,44 Q80,36 94,44 Q108,52 122,46 M66,62 Q80,54 94,62 Q108,70 122,64', '#fff', 4) + drop(70, 98, 0.7) + drop(94, 98, 0.7), 100);
+  var figKidney = centred('<path d="M84,28 Q124,24 124,62 Q124,100 84,96 Q66,92 74,76 Q82,62 74,48 Q66,32 84,28 Z" fill="#b45309" stroke="' + INK + '" stroke-width="3"/>' + drop(148, 62, 0.8, '#f59e0b'), 87);
+  var figHump = centred(camel(92, 60) + path('M68,24 Q88,10 106,24', OR, 4), 95);
 
   /* learning part 3 */
-  var figOval = card(oval(74, 46, 17, 9, '#ef4444') + oval(112, 66, 17, 9, '#ef4444') + oval(74, 86, 17, 9, '#ef4444') + sep(148), 126);
-  var figSwell = card(oval(72, 62, 15, 8, '#ef4444') + path('M94,62 H112 M105,55 L113,62 L105,69', INK, 4) + oval(146, 62, 24, 20, '#ef4444') + sep(188), 126);
+  var figOval = centred(oval(74, 46, 17, 9, '#ef4444') + oval(112, 66, 17, 9, '#ef4444') + oval(74, 86, 17, 9, '#ef4444'), 107);
+  var figSwell = centred(oval(72, 62, 15, 8, '#ef4444') + path('M94,62 H112 M105,55 L113,62 L105,69', INK, 4) + oval(146, 62, 24, 20, '#ef4444'), 87);
 
   /* questions */
   var figC1 = card(camel(88, 60) + drop(160, 60, 1) + sep(184) + ques(292, 84), 126);
@@ -104,7 +107,7 @@
   var figA1 = card(sun(70, 34) + ball(118, 78, 20, '#fff') + '<path d="M118,68 L127,75 L124,86 H112 L109,75 Z" fill="' + INK + '"/>' + sep(158) + ques(279, 84), 126);
   var figA2 = card(rect(62, 30, 18, 70, '#c2410c', 2) + path('M62,54 H80 M62,78 H80', '#fff', 2.5) + sun(118, 40) + moon(118, 88) + sep(158) + ques(279, 84), 126);
   var figA3 = card(ball(76, 46, 17, '#fcd9b6') + path('M69,45 H73 M79,45 H83 M71,55 Q76,51 81,55', INK, 2.5) + path('M114,38 L118,94 H142 L146,38 Z', INK, 3.5) + rect(119, 62, 22, 30, '#bae6fd', 1, '#bae6fd', 1) + sep(166) + ques(283, 84), 126);
-  var figSummary = card(sun(72, 34) + therm(112, 22) + therm(146, 54) + sep(172), 126);
+  var figSummary = centred(sun(72, 34) + therm(112, 22) + therm(146, 54), 95);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

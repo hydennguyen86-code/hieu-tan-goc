@@ -76,21 +76,24 @@
   function wav(x, w, y, a, k, c) { var d = '', ph = 0, i, t, h; for (i = 0; i <= w; i += 1) { t = i / w; h = k === 1 ? a * (0.6 + 0.4 * Math.sin(t * 2 * Math.PI)) : a; ph += 2 * Math.PI / (k === 2 ? 11 + 5.5 * Math.sin(t * 2 * Math.PI) : k === 3 ? w : 9); d += (i ? ' L' : 'M') + (x + i) + ',' + (Math.round((y - h * Math.sin(ph)) * 10) / 10); } return path(d, c, 3); }
   function bits(x, y, h, c) { var b = [1, 0, 1, 1, 0], d = 'M' + x + ',' + (y - h), i; for (i = 0; i < 5; i++) d += ' V' + (b[i] ? y - h : y + h) + ' H' + (x + (i + 1) * 14); return path(d, c, 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(radio(78) + sep(126) + '<path d="M176,38 Q142,42 142,66 Q142,90 176,94 Q158,84 158,66 Q158,48 176,38 Z" fill="#fde047" stroke="' + INK + '" stroke-width="3"/>' + sep(190) + ball(222, 64, 17, '#fde047') + sep(256) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
   var figCarrier = card(wav(46, 70, 64, 22, 3, OR) + sep(130) + wav(146, 70, 64, 24, 0, BL) + sep(230) + tick(264, 62), 126);
-  var figAm = card(wav(46, 130, 64, 36, 1, RD) + sep(192) + big(242, 78, 'AM', RD, 38) + sep(290), 126);
-  var figFm = card(wav(46, 130, 64, 30, 2, GN) + sep(192) + big(242, 78, 'FM', GN, 38) + sep(290), 126);
+  var figAm = centred(wav(46, 130, 64, 36, 1, RD) + sep(192) + big(242, 78, 'AM', RD, 38), 41);
+  var figFm = centred(wav(46, 130, 64, 30, 2, GN) + sep(192) + big(242, 78, 'FM', GN, 38), 42);
 
   /* learning part 2 */
-  var figFade = card(tower(66) + wav(92, 34, 64, 26, 0, BL) + wav(134, 34, 64, 14, 0, BL) + wav(176, 34, 64, 6, 0, BL) + sep(224), 126);
-  var figSample = card(path('M46,100 V80 M60,100 V56 M74,100 V44 M88,100 V52 M102,100 V74 M116,100 V88', BL, 5) + path('M42,100 H122', INK, 4) + sep(138) + bits(154, 64, 20, BL) + sep(240), 126);
+  var figFade = centred(tower(66) + wav(92, 34, 64, 26, 0, BL) + wav(134, 34, 64, 14, 0, BL) + wav(176, 34, 64, 6, 0, BL), 69);
+  var figSample = centred(path('M46,100 V80 M60,100 V56 M74,100 V44 M88,100 V52 M102,100 V74 M116,100 V88', BL, 5) + path('M42,100 H122', INK, 4) + sep(138) + bits(154, 64, 20, BL), 67);
   var figClean = card(path('M46,46 L54,38 L62,44 L66,84 L74,92 L82,82 L86,44 L94,36 L104,46 L114,40 L118,86 L126,92', OR, 4) + sep(142) + tower(172, BL) + sep(202) + bits(218, 64, 20, GN) + sep(302) + tick(334, 62), 126);
 
   /* where you meet it */
-  var figPhone = card(phone(68) + path('M94,50 Q104,64 94,78 M108,42 Q122,64 108,86', BL, 4) + sep(136) + tower(168) + sep(198) + path('M212,82 Q240,40 268,82', GN, 7) + sep(282), 126);
-  var figWifi = card(rect(46, 66, 52, 24, '#e2e8f0', 5) + path('M58,64 V38 M86,64 V38', INK, 5) + sep(114) + path('M128,54 Q136,64 128,74 M140,46 Q152,64 140,82', BL, 4) + rect(164, 28, 14, 74, '#fca5a5', 2) + path('M192,56 Q198,64 192,72', BL, 4) + sep(210) + phone(242) + sep(274), 126);
+  var figPhone = centred(phone(68) + path('M94,50 Q104,64 94,78 M108,42 Q122,64 108,86', BL, 4) + sep(136) + tower(168) + sep(198) + path('M212,82 Q240,40 268,82', GN, 7), 40);
+  var figWifi = centred(rect(46, 66, 52, 24, '#e2e8f0', 5) + path('M58,64 V38 M86,64 V38', INK, 5) + sep(114) + path('M128,54 Q136,64 128,74 M140,46 Q152,64 140,82', BL, 4) + rect(164, 28, 14, 74, '#fca5a5', 2) + path('M192,56 Q198,64 192,72', BL, 4) + sep(210) + phone(242), 48);
 
   /* questions */
   var figC1 = card('<path d="M76,24 L52,68 H72 L62,104 L100,56 H78 L92,24 Z" fill="#fde047" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + sep(116) + radio(166) + sep(214) + big(334, 84, '?', RED, 54), 126);

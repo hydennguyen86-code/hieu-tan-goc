@@ -73,6 +73,9 @@
   function boat(x, y) { return '<path d="M' + (x - 26) + ',' + y + ' H' + (x + 26) + ' L' + (x + 17) + ',' + (y + 14) + ' H' + (x - 17) + ' Z" fill="#92400e" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + path('M' + x + ',' + y + ' V' + (y - 24), INK, 3) + '<path d="M' + (x + 3) + ',' + (y - 24) + ' L' + (x + 19) + ',' + (y - 6) + ' H' + (x + 3) + ' Z" fill="#fef3c7" stroke="' + INK + '" stroke-width="2"/>'; }
   function man(x, y, c) { return '<circle cx="' + x + '" cy="' + (y - 34) + '" r="8" fill="#fcd9b6" stroke="' + INK + '" stroke-width="3"/>' + path('M' + x + ',' + (y - 25) + ' V' + (y - 10) + ' M' + (x - 10) + ',' + (y - 19) + ' H' + (x + 10) + ' M' + x + ',' + (y - 10) + ' L' + (x - 7) + ',' + y + ' M' + x + ',' + (y - 10) + ' L' + (x + 7) + ',' + y, c || INK, 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(wave(44, 50, 52) + wave(100, 88, 52) + wave(156, 50, 52) + sep(232) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
@@ -82,12 +85,12 @@
 
   /* learning part 2 */
   var figLine = card(ball(62, 64, 20, SUN) + ball(112, 64, 8, MO) + sea(166, 64, 38, 22) + ball(166, 64, 17, EA) + sep(222) + path('M248,100 V30 M238,42 L248,28 L258,42', GN, 6) + sep(276) + tick(310, 62), 126);
-  var figRight = card(ball(62, 72, 20, SUN) + ball(158, 28, 8, MO) + sea(158, 76, 24, 24) + ball(158, 76, 17, EA) + sep(208) + path('M234,96 V66 M226,76 L234,64 L242,76', RD, 6) + sep(262), 126);
-  var figEclipse = card(ball(60, 62, 18, SUN) + '<path d="M102,54 L150,60 V66 L102,70 Z" fill="#64748b"/>' + ball(102, 62, 8, MO) + ball(156, 62, 15, EA) + sep(186) + ball(212, 62, 18, SUN) + '<path d="M258,47 L330,50 V74 L258,77 Z" fill="#64748b"/>' + ball(258, 62, 15, EA) + ball(306, 62, 8, '#c2410c') + sep(346), 126);
+  var figRight = centred(ball(62, 72, 20, SUN) + ball(158, 28, 8, MO) + sea(158, 76, 24, 24) + ball(158, 76, 17, EA) + sep(208) + path('M234,96 V66 M226,76 L234,64 L242,76', RD, 6), 57);
+  var figEclipse = centred(ball(60, 62, 18, SUN) + '<path d="M102,54 L150,60 V66 L102,70 Z" fill="#64748b"/>' + ball(102, 62, 8, MO) + ball(156, 62, 15, EA) + sep(186) + ball(212, 62, 18, SUN) + '<path d="M258,47 L330,50 V74 L258,77 Z" fill="#64748b"/>' + ball(258, 62, 15, EA) + ball(306, 62, 8, '#c2410c'), 15);
 
   /* where you meet it */
   var figStakes = card(wave(44, 76, 100) + path('M64,102 L70,84 M94,102 L100,84 M124,102 L130,84', '#78350f', 6) + boat(92, 62) + sep(162) + wave(180, 100, 84) + path('M192,102 L198,72 M222,102 L228,72 M250,102 L256,72', '#78350f', 6) + sep(284) + tick(318, 62), 126);
-  var figSalt = card(wave(44, 76, 60) + go(110, 84, 136, 84, SEA) + '<rect x="144" y="74" width="58" height="26" fill="#bae6fd" stroke="' + INK + '" stroke-width="3"/>' + sep(222) + '<path d="M240,100 L266,58 L292,100 Z" fill="#fff" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + sep(310), 126);
+  var figSalt = centred(wave(44, 76, 60) + go(110, 84, 136, 84, SEA) + '<rect x="144" y="74" width="58" height="26" fill="#bae6fd" stroke="' + INK + '" stroke-width="3"/>' + sep(222) + '<path d="M240,100 L266,58 L292,100 Z" fill="#fff" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>', 32);
 
   /* questions */
   var figC1 = card(ball(80, 64, 26, EA) + ball(180, 64, 11, MO) + go(74, 42, 104, 42, RD) + go(74, 86, 104, 86, RD) + sep(212) + big(334, 84, '?', RED, 54), 126);

@@ -75,6 +75,9 @@
   function swim(x, y, c) { return dot(x + 26, y, 9, c) + path('M' + (x + 16) + ',' + (y + 2) + ' H' + (x - 12), c, 7); }
   function pend(x) { return path('M' + (x - 26) + ',24 H' + (x + 26), INK, 6) + path('M' + x + ',26 L' + (x + 20) + ',80', INK, 3) + dot(x + 22, 88, 11, '#a78bfa'); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(path('M40,28 H146 M40,62 H146 M40,96 H146', BL, 4) + swim(66, 45, '#fca5a5') + swim(66, 79, '#fcd34d') + path('M118,30 V94', INK, 5) + sep(160) + watch(194, 66, 24) + sep(228) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
@@ -84,7 +87,7 @@
 
   /* learning part 2 */
   var figWrite = card(path('M44,84 H176', INK, 5) + path('M82,64 V52 H138 V64', RD, 5) + dot(110, 84, 10, GN) + sep(196) + big(264, 78, '52±1', INK, 38), 126);
-  var figRel = card(ruler(44, 58, 48) + path('M80,46 H92', RD, 7) + sep(110) + ruler(126, 58, 176) + path('M290,46 H302', RD, 7) + sep(320), 126);
+  var figRel = centred(ruler(44, 58, 48) + path('M80,46 H92', RD, 7) + sep(110) + ruler(126, 58, 176) + path('M290,46 H302', RD, 7), 26);
   var figCombine = card(big(72, 78, 'A+B', INK, 30) + go(110, 66, 132, 66, INK) + big(168, 80, '±', BL, 42) + sep(196) + big(246, 78, 'A×B', INK, 30) + go(284, 66, 306, 66, INK) + big(342, 78, '%', RD, 32), 126);
 
   /* where you meet it */

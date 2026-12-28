@@ -81,10 +81,13 @@
   function snail(x, y) { return path('M' + (x - 24) + ',' + (y + 16) + ' H' + (x + 24) + ' M' + (x + 22) + ',' + (y + 14) + ' V' + (y - 2), '#a16207', 8) + dot(x - 2, y - 2, 17, '#facc15') + dot(x - 2, y - 2, 7, '#fde68a'); }
   function chair(x) { return path('M' + x + ',44 V96 M' + x + ',72 H' + (x + 24) + ' V96', '#92400e', 6); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(deer(74, 72, 0.9) + sep(124) + go(136, 62, 164, 62, INK) + dots([[182, 34], [200, 46], [184, 58], [204, 68], [186, 80], [206, 90], [222, 36], [224, 56], [226, 78]], '#a8764a') + sep(248) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figPop = card(tile(40, 28, 116, 74, '#dcfce7') + deer(84, 74, 0.6) + deer(126, 74, 0.6) + sep(176) + tile(196, 38, 54, 54, '#dcfce7') + dots([[212, 54], [234, 60], [218, 78]], '#a8764a') + big(296, 78, '3', INK, 40) + sep(270), 126);
+  var figPop = centred(tile(40, 28, 116, 74, '#dcfce7') + deer(84, 74, 0.6) + deer(126, 74, 0.6) + sep(176) + tile(196, 38, 54, 54, '#dcfce7') + dots([[212, 54], [234, 60], [218, 78]], '#a8764a') + big(296, 78, '3', INK, 40), 26);
   var figAge = card(pyr(92, [30, 60, 100]) + sep(164) + dots([[190, 44], [214, 44], [238, 44]], BL) + dots([[190, 82], [214, 82], [238, 82]], '#f9a8d4') + sep(262) + tick(312, 62), 126);
   var figSpread = card(dots([[52, 40], [66, 48], [54, 56], [104, 76], [118, 84], [106, 92]], OR) + sep(140) + dots([[160, 36], [188, 36], [216, 36], [160, 62], [188, 62], [216, 62], [160, 88], [188, 88], [216, 88]], OR) + sep(236) + dots([[256, 44], [282, 34], [270, 78], [306, 60], [334, 88], [330, 40]], OR), 126);
 

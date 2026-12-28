@@ -73,21 +73,24 @@
   function arm(x) { return rect(x, 54, 84, 22, '#fed7aa', 11) + rect(x + 22, 46, 34, 38, '#475569', 5); }
   function tube(x, w, h, c) { return rect(x, 64 - h / 2, w, h, c || '#fecaca', 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(arm(56) + sep(158) + big(280, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figTop = card(heart(80, 0.8) + sep(116) + tube(132, 60, 38, '#f87171') + sep(210), 126);
-  var figLow = card(heart(80, 1) + sep(120) + tube(136, 60, 20, '#fca5a5') + sep(214), 126);
-  var figUnit = card(rect(66, 32, 18, 64, '#fff', 3) + rect(69, 54, 12, 39, '#94a3b8', 1, '#94a3b8') + path('M84,44 H94 M84,54 H100 M84,64 H94 M84,74 H94', INK, 2) + sep(118), 126);
+  var figTop = centred(heart(80, 0.8) + sep(116) + tube(132, 60, 38, '#f87171'), 74);
+  var figLow = centred(heart(80, 1) + sep(120) + tube(136, 60, 20, '#fca5a5'), 75);
+  var figUnit = centred(rect(66, 32, 18, 64, '#fff', 3) + rect(69, 54, 12, 39, '#94a3b8', 1, '#94a3b8') + path('M84,44 H94 M84,54 H100 M84,64 H94 M84,74 H94', INK, 2), 117);
 
   /* learning part 2 */
-  var figHard = card(tube(56, 70, 44, '#fecaca') + '<path d="M56,46 Q90,66 126,46 Z M56,82 Q90,62 126,82 Z" fill="#facc15"/>' + sep(146), 126);
-  var figThick = card(heart(84, 1.1) + path('M64,60 Q84,46 104,60', '#7f1d1d', 5) + sep(126), 126);
-  var figQuiet = card(person(74, '#93c5fd') + path('M94,48 L106,38 M96,60 H112', GY, 3) + path('M90,74 L124,40', RD, 4) + sep(144), 126);
+  var figHard = centred(tube(56, 70, 44, '#fecaca') + '<path d="M56,46 Q90,66 126,46 Z M56,82 Q90,62 126,82 Z" fill="#facc15"/>', 109);
+  var figThick = centred(heart(84, 1.1) + path('M64,60 Q84,46 104,60', '#7f1d1d', 5), 116);
+  var figQuiet = centred(person(74, '#93c5fd') + path('M94,48 L106,38 M96,60 H112', GY, 3) + path('M90,74 L124,40', RD, 4), 106);
 
   /* learning part 3 */
-  var figClot = card('<path d="M56,66 Q54,38 84,38 Q116,38 116,64 Q116,84 92,84 H72 Q56,84 56,66 Z" fill="#fbcfe8" stroke="' + INK + '" stroke-width="3"/>' + path('M66,66 Q78,52 88,62', RD, 4) + ball(94, 62, 5, '#7f1d1d') + sep(136), 126);
-  var figFast = card(ball(80, 64, 24, '#fed7aa') + ball(72, 58, 2, INK) + ball(88, 58, 2, INK) + path('M70,74 Q82,76 92,68', INK, 3) + sep(122) + ball(152, 64, 20, '#fff') + path('M152,64 V50 M152,64 L162,70', INK, 3) + sep(190), 126);
+  var figClot = centred('<path d="M56,66 Q54,38 84,38 Q116,38 116,64 Q116,84 92,84 H72 Q56,84 56,66 Z" fill="#fbcfe8" stroke="' + INK + '" stroke-width="3"/>' + path('M66,66 Q78,52 88,62', RD, 4) + ball(94, 62, 5, '#7f1d1d'), 114);
+  var figFast = centred(ball(80, 64, 24, '#fed7aa') + ball(72, 58, 2, INK) + ball(88, 58, 2, INK) + path('M70,74 Q82,76 92,68', INK, 3) + sep(122) + ball(152, 64, 20, '#fff') + path('M152,64 V50 M152,64 L162,70', INK, 3), 86);
 
   /* questions */
   var figC1 = card(rect(56, 54, 60, 20, '#fed7aa', 9) + path('M86,54 L94,42 M92,54 L104,46', RD, 4) + sep(134) + big(266, 84, '?', RED, 54), 126);
@@ -101,7 +104,7 @@
   var figA1 = card(person(72, '#d8b4fe') + path('M94,88 L122,78 M94,94 L124,90', '#a16207', 4) + sep(142) + big(270, 84, '?', RED, 54), 126);
   var figA2 = card(rect(56, 36, 88, 56, '#cbd5e1', 2) + rect(62, 40, 76, 18, '#f97316', 2) + rect(68, 68, 24, 14, '#93c5fd', 4) + rect(104, 68, 24, 14, '#f87171', 4) + sep(162) + big(280, 84, '?', RED, 54), 126);
   var figA3 = card(person(72, '#86efac') + sep(98) + big(248, 84, '?', RED, 54), 126);
-  var figSummary = card(heart(82, 0.9) + sep(120) + arm(136) + sep(238), 126);
+  var figSummary = centred(heart(82, 0.9) + sep(120) + arm(136), 61);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

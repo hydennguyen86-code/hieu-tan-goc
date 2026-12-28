@@ -77,20 +77,23 @@
   function clock(x) { return '<circle cx="' + x + '" cy="64" r="22" fill="#fff" stroke="' + INK + '" stroke-width="4"/>' + path('M' + x + ',52 V64 H' + (x + 9), INK, 4); }
   function alarm(x) { return '<ellipse cx="' + x + '" cy="52" rx="34" ry="16" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + ball(x, 54, 5, RD) + path('M' + (x - 24) + ',34 H' + (x + 24), INK, 5); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(ball(70, 64, 21, YE) + sep(104) + lamp(150, true) + sep(192) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figLdr = card(ball(62, 38, 11, YE) + res(42, 26, '#fef08a') + sep(106) + '<path d="M150,18 Q132,22 132,36 Q132,48 150,50 Q142,44 142,34 Q142,24 150,18 Z" fill="' + YE + '" stroke="' + INK + '" stroke-width="3"/>' + res(122, 74, '#fef08a') + sep(226), 126);
-  var figNtc = card(therm(56, 52, RD) + res(76, 18, '#fecaca') + sep(124) + therm(148, 16, BL) + res(168, 70, '#fecaca') + sep(268), 126);
+  var figLdr = centred(ball(62, 38, 11, YE) + res(42, 26, '#fef08a') + sep(106) + '<path d="M150,18 Q132,22 132,36 Q132,48 150,50 Q142,44 142,34 Q142,24 150,18 Z" fill="' + YE + '" stroke="' + INK + '" stroke-width="3"/>' + res(122, 74, '#fef08a'), 73);
+  var figNtc = centred(therm(56, 52, RD) + res(76, 18, '#fecaca') + sep(124) + therm(148, 16, BL) + res(168, 70, '#fecaca'), 50);
   var figDivider = card(res(44, 60, '#fecaca') + res(120, 20, '#cbd5e1') + path('M52,92 H112 M52,86 V98 M112,86 V98', RD, 4) + path('M128,92 H148 M128,86 V98 M148,86 V98', BL, 4) + sep(172) + tick(206, 62), 126);
 
   /* learning part 2 */
-  var figCompare = card(rect(48, 42, 20, 58, BL, 2) + rect(80, 54, 20, 46, OR, 2) + sep(118) + '<path d="M138,34 V94 L186,64 Z" fill="#e2e8f0" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' + sep(204) + path('M220,94 H246 V36 H274', GN, 6) + sep(290), 126);
-  var figRelay = card(path('M44,64 H58', BL, 4) + rect(58, 44, 28, 40, '#bfdbfe', 3) + path('M60,54 H84 M60,64 H84 M60,74 H84', BL, 4) + sep(104) + path('M120,82 H138 L164,58 M168,82 H188', RD, 8) + sep(204) + ball(240, 66, 21, '#fca5a5') + path('M232,78 V56 L240,68 L248,56 V78', INK, 4) + sep(276), 126);
-  var figKnob = card(ball(74, 64, 24, '#cbd5e1') + path('M74,64 L88,48', INK, 6) + sep(114) + path('M136,40 V96', INK, 4) + path('M126,82 H148', '#94a3b8', 6) + path('M126,52 H148', OR, 6) + sep(164) + lamp(212, true) + sep(254), 126);
+  var figCompare = centred(rect(48, 42, 20, 58, BL, 2) + rect(80, 54, 20, 46, OR, 2) + sep(118) + '<path d="M138,34 V94 L186,64 Z" fill="#e2e8f0" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' + sep(204) + path('M220,94 H246 V36 H274', GN, 6), 38);
+  var figRelay = centred(path('M44,64 H58', BL, 4) + rect(58, 44, 28, 40, '#bfdbfe', 3) + path('M60,54 H84 M60,64 H84 M60,74 H84', BL, 4) + sep(104) + path('M120,82 H138 L164,58 M168,82 H188', RD, 8) + sep(204) + ball(240, 66, 21, '#fca5a5') + path('M232,78 V56 L240,68 L248,56 V78', INK, 4), 48);
+  var figKnob = centred(ball(74, 64, 24, '#cbd5e1') + path('M74,64 L88,48', INK, 6) + sep(114) + path('M136,40 V96', INK, 4) + path('M126,82 H148', '#94a3b8', 6) + path('M126,52 H148', OR, 6) + sep(164) + lamp(212, true), 55);
 
   /* where you meet it */
-  var figHouse = card(rect(46, 26, 44, 76, '#e0f2fe', 5) + path('M46,52 H90 M82,34 V44 M82,60 V76', INK, 4) + sep(108) + rect(124, 38, 66, 26, '#fff', 5) + path('M136,74 V86 M157,74 V86 M178,74 V86', '#38bdf8', 4) + sep(206) + lamp(248, true) + sep(290), 126);
+  var figHouse = centred(rect(46, 26, 44, 76, '#e0f2fe', 5) + path('M46,52 H90 M82,34 V44 M82,60 V76', INK, 4) + sep(108) + rect(124, 38, 66, 26, '#fff', 5) + path('M136,74 V86 M157,74 V86 M178,74 V86', '#38bdf8', 4) + sep(206) + lamp(248, true), 39);
   var figSmoke = card(alarm(82) + path('M62,96 Q54,86 62,76 M82,98 Q74,88 82,78 M102,96 Q94,86 102,76', '#64748b', 4) + sep(134) + path('M156,40 Q168,64 156,88 M174,30 Q192,64 174,98', RD, 6) + sep(204) + tick(238, 62), 126);
 
   /* questions */

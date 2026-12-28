@@ -72,21 +72,24 @@
   function wall(x, g) { return path('M' + x + ',32 V' + (65 - g) + ' M' + x + ',' + (65 + g) + ' V98', INK, 5); }
   function fan(x) { return path('M' + x + ',56 Q' + (x + 8) + ',65 ' + x + ',74 M' + (x + 8) + ',46 Q' + (x + 26) + ',65 ' + (x + 8) + ',84', BL, 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(ball(84, 65, 27, '#e2e8f0') + path('M84,58 V42', INK, 3) + '<path d="M85,42 H98 V51 H85 Z" fill="' + RD + '"/>' + sep(130) + big(265, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figSlit = card(path('M58,46 V84 M70,46 V84', BL, 4) + wall(86, 8) + fan(98) + sep(144), 126);
-  var figRatio = card(wall(66, 6) + fan(78) + wall(138, 18) + path('M152,50 V80 M164,50 V80 M176,50 V80', BL, 4) + sep(196), 126);
-  var figDoor = card(rect(62, 36, 28, 56, '#fde68a', 1) + path('M106,50 Q114,64 106,78 M118,42 Q132,64 118,86', BL, 4) + sep(148), 126);
+  var figSlit = centred(path('M58,46 V84 M70,46 V84', BL, 4) + wall(86, 8) + fan(98), 114);
+  var figRatio = centred(wall(66, 6) + fan(78) + wall(138, 18) + path('M152,50 V80 M164,50 V80 M176,50 V80', BL, 4), 79);
+  var figDoor = centred(rect(62, 36, 28, 56, '#fde68a', 1) + path('M106,50 Q114,64 106,78 M118,42 Q132,64 118,86', BL, 4), 106);
 
   /* learning part 2 */
-  var figBlob = card('<circle cx="66" cy="65" r="4" fill="' + OR + '"/>' + path('M80,65 H102 M95,58 L103,65 L95,72', INK, 4) + blob(130, 18, OR) + sep(166), 126);
-  var figMerge = card(blob(80, 21, OR) + blob(102, 21, OR) + sep(140), 126);
-  var figWide = card(path('M58,46 Q66,65 58,84', INK, 5) + blob(88, 17, OR) + path('M126,34 Q142,65 126,96', INK, 5) + blob(156, 6, OR) + sep(180), 126);
+  var figBlob = centred('<circle cx="66" cy="65" r="4" fill="' + OR + '"/>' + path('M80,65 H102 M95,58 L103,65 L95,72', INK, 4) + blob(130, 18, OR), 95);
+  var figMerge = centred(blob(80, 21, OR) + blob(102, 21, OR), 109);
+  var figWide = centred(path('M58,46 Q66,65 58,84', INK, 5) + blob(88, 17, OR) + path('M126,34 Q142,65 126,96', INK, 5) + blob(156, 6, OR), 91);
 
   /* learning part 3 */
-  var figEarth = card(ball(86, 65, 27, '#bfdbfe') + '<circle cx="70" cy="50" r="5" fill="' + RD + '"/><circle cx="102" cy="58" r="5" fill="' + RD + '"/><circle cx="82" cy="82" r="5" fill="' + RD + '"/>' + sep(134), 126);
-  var figTiny = card(path('M56,65 Q68,40 80,65 Q92,90 104,65', OR, 5) + ball(124, 65, 6, GN) + sep(150), 126);
+  var figEarth = centred(ball(86, 65, 27, '#bfdbfe') + '<circle cx="70" cy="50" r="5" fill="' + RD + '"/><circle cx="102" cy="58" r="5" fill="' + RD + '"/><circle cx="82" cy="82" r="5" fill="' + RD + '"/>', 114);
+  var figTiny = centred(path('M56,65 Q68,40 80,65 Q92,90 104,65', OR, 5) + ball(124, 65, 6, GN), 108);
 
   /* questions */
   var figC1 = card(rect(62, 36, 28, 56, '#fde68a', 1) + path('M106,36 V92', INK, 5) + ball(128, 52, 9, '#fed7aa') + rect(119, 64, 18, 28, '#86efac', 6) + sep(158) + big(279, 84, '?', RED, 54), 126);
@@ -100,7 +103,7 @@
   var figA1 = card(path('M60,74 L112,50', '#334155', 13) + path('M84,68 L70,96 M86,68 L102,96', INK, 4) + sep(136) + big(268, 84, '?', RED, 54), 126);
   var figA2 = card(path('M62,40 L74,66', '#334155', 11) + blob(94, 12, BL) + blob(108, 12, BL) + sep(138) + big(269, 84, '?', RED, 54), 126);
   var figA3 = card(ball(84, 65, 27, '#e2e8f0') + '<circle cx="76" cy="56" r="5" fill="' + GY + '"/><circle cx="94" cy="74" r="6" fill="' + GY + '"/>' + sep(130) + big(265, 84, '?', RED, 54), 126);
-  var figSummary = card(path('M58,46 V84 M70,46 V84', BL, 4) + wall(86, 8) + fan(98) + sep(144), 126);
+  var figSummary = centred(path('M58,46 V84 M70,46 V84', BL, 4) + wall(86, 8) + fan(98), 114);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

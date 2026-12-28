@@ -90,12 +90,15 @@
   function carry(x, c) { return path('M' + (x - 11) + ',56 Q' + (x - 11) + ',34 ' + x + ',34 Q' + (x + 11) + ',34 ' + (x + 11) + ',56', INK, 4) + '<rect x="' + (x - 21) + '" y="54" width="42" height="46" rx="4" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>'; }
   function coin(x, y) { return dot(x, y, 14, '#facc15') + path('M' + (x - 5) + ',' + y + ' H' + (x + 5), INK, 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(ground(40, 76, '#a8a29e') + stump(62) + stump(94) + sep(130) + clock(166, 62, 22) + sep(202) + big(334, 84, '?', RED, 54), 126);
   function clock(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff" stroke="' + INK + '" stroke-width="4"/>' + path('M' + x + ',' + (y - r * 0.62) + ' V' + y + ' H' + (x + r * 0.45), INK, 4); }
 
   /* learning part 1 */
   var figWhy = card(stump(56) + stump(82) + ground(42, 56, SO) + sep(112) + path('M130,40 H176 M130,40 V88 H176 V40 M130,56 H176 M130,72 H176 M146,40 V88 M161,40 V88', '#64748b', 3) + sep(192) + dots([[212, 48], [230, 62], [212, 78]], '#334155') + sep(248) + thermo(278, 76), 126);
-  var figSmall = card(dots([[50, 40], [66, 54], [50, 68], [68, 80], [84, 42], [84, 68], [52, 94]], OR) + go(100, 62, 126, 62, INK) + dots([[144, 52], [144, 76]], OR) + sep(166) + no(192, 62) + sep(218), 126);
+  var figSmall = centred(dots([[50, 40], [66, 54], [50, 68], [68, 80], [84, 42], [84, 68], [52, 94]], OR) + go(100, 62, 126, 62, INK) + dots([[144, 52], [144, 76]], OR) + sep(166) + no(192, 62), 77);
   var figWorth = card(leaf(76, 62) + sep(120) + bee(154, 62, 1) + sep(192) + oak(216, 1.2) + ground(200, 60, SO) + oak(244, 1.1) + sep(272) + tick(306, 62), 126);
 
   /* learning part 2 */

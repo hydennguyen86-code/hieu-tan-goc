@@ -76,21 +76,24 @@
   function horse(x, y, c) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="13" ry="7" fill="' + c + '"/>' + path('M' + (x + 10) + ',' + (y - 4) + ' L' + (x + 18) + ',' + (y - 14) + ' M' + (x - 8) + ',' + (y + 5) + ' L' + (x - 12) + ',' + (y + 16) + ' M' + (x + 8) + ',' + (y + 5) + ' L' + (x + 13) + ',' + (y + 16), c, 5); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(lamp() + horse(100, 54, DG) + flame(104, 106) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figWarm = card(candle(104, 92) + ball(74, 26, 5, YL) + ball(104, 18, 5, YL) + ball(134, 28, 5, YL) + ball(86, 48, 5, YL) + ball(124, 48, 5, YL) + sep(172), 126);
-  var figRise = card(candle(104, 90) + up(84, 54, 32, RD) + up(104, 48, 32, RD) + up(124, 54, 32, RD) + sep(172), 126);
-  var figFeed = card(lamp() + flame(104, 106) + up(104, 70, 34, RD) + path('M50,102 H60 M148,102 H158', BL, 5) + sep(172), 126);
+  var figWarm = centred(candle(104, 92) + ball(74, 26, 5, YL) + ball(104, 18, 5, YL) + ball(134, 28, 5, YL) + ball(86, 48, 5, YL) + ball(124, 48, 5, YL), 96);
+  var figRise = centred(candle(104, 90) + up(84, 54, 32, RD) + up(104, 48, 32, RD) + up(124, 54, 32, RD), 96);
+  var figFeed = centred(lamp() + flame(104, 106) + up(104, 70, 34, RD) + path('M50,102 H60 M148,102 H158', BL, 5), 96);
 
   /* learning part 2 */
-  var figVane = card(vanes(110, 42) + up(84, 100, 38, RD) + up(108, 100, 38, RD) + up(132, 100, 38, RD) + path('M130,20 H80 M89,13 L79,20 L89,27', GN, 5) + sep(172), 126);
-  var figPivot = card(path('M104,24 V84', DG, 5) + '<path d="M98,82 H110 L104,100 Z" fill="' + DG + '" stroke="' + INK + '" stroke-width="2"/>' + path('M80,102 H128', INK, 6) + path('M74,30 H134', BL, 7) + sep(172), 126);
-  var figShadow = card(flame(66, 80) + horse(98, 66, BR) + path('M144,22 V108', DG, 6) + path('M72,62 L138,30 M72,70 L138,102', YL, 3) + sep(172), 126);
+  var figVane = centred(vanes(110, 42) + up(84, 100, 38, RD) + up(108, 100, 38, RD) + up(132, 100, 38, RD) + path('M130,20 H80 M89,13 L79,20 L89,27', GN, 5), 94);
+  var figPivot = centred(path('M104,24 V84', DG, 5) + '<path d="M98,82 H110 L104,100 Z" fill="' + DG + '" stroke="' + INK + '" stroke-width="2"/>' + path('M80,102 H128', INK, 6) + path('M74,30 H134', BL, 7), 96);
+  var figShadow = centred(flame(66, 80) + horse(98, 66, BR) + path('M144,22 V108', DG, 6) + path('M72,62 L138,30 M72,70 L138,102', YL, 3), 98);
 
   /* learning part 3 */
-  var figPlant = card(ball(104, 62, 34, WH) + path('M104,32 V92 M74,62 H134 M83,41 L125,83 M125,41 L83,83', DG, 5) + ball(104, 62, 8, GY) + path('M58,30 Q66,18 80,16', RD, 5) + sep(172), 126);
-  var figLoss = card(candle(74, 90) + path('M96,78 H142 M133,71 L143,78 L133,85', DG, 3) + path('M96,52 L140,28 M129,28 L141,27 L136,38', RD, 9) + sep(172), 126);
+  var figPlant = centred(ball(104, 62, 34, WH) + path('M104,32 V92 M74,62 H134 M83,41 L125,83 M125,41 L83,83', DG, 5) + ball(104, 62, 8, GY) + path('M58,30 Q66,18 80,16', RD, 5), 103);
+  var figLoss = centred(candle(74, 90) + path('M96,78 H142 M133,71 L143,78 L133,85', DG, 3) + path('M96,52 L140,28 M129,28 L141,27 L136,38', RD, 9), 95);
 
   /* questions */
   var figC1 = card(lamp() + flame(104, 106) + path('M60,122 H148', RD, 5) + sep(172) + ques(286, 84), 126);

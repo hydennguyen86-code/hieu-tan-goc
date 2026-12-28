@@ -73,21 +73,24 @@
   function hung(x) { return path('M' + x + ',34 V64', GY, 3) + path('M' + x + ',64 H' + (x + 52), INK, 5) + rect(x + 32, 40, 12, 48, OR, 5); }
   function ring(x, y, a, b) { return '<path d="M' + (x - a) + ',' + y + ' Q' + (x - a) + ',' + (y - b) + ' ' + x + ',' + (y - b) + ' Q' + (x + a) + ',' + (y - b) + ' ' + (x + a) + ',' + y + ' Q' + (x + a) + ',' + (y + b) + ' ' + x + ',' + (y + b) + ' Q' + (x - a) + ',' + (y + b) + ' ' + (x - a) + ',' + y + ' Z" fill="none" stroke="' + BL + '" stroke-width="4"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(hung(70) + sep(146) + big(273, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figKeep = card(path('M96,92 V36 M88,46 L96,36 L104,46', BL, 4) + rect(66, 58, 60, 14, OR, 3) + sep(150), 126);
-  var figBig = card(ball(76, 64, 12, OR) + big(110, 74, '<', INK, 28) + ball(152, 64, 25, '#fff') + ball(152, 64, 18, '#f8fafc') + sep(200), 126);
-  var figStill = card('<path d="M62,86 L60,52 L118,80 L116,88 Z" fill="' + OR + '" stroke="' + INK + '" stroke-width="3"/>' + path('M138,40 V70 M130,62 L138,70 L146,62', RD, 4) + sep(168), 126);
+  var figKeep = centred(path('M96,92 V36 M88,46 L96,36 L104,46', BL, 4) + rect(66, 58, 60, 14, OR, 3), 104);
+  var figBig = centred(ball(76, 64, 12, OR) + big(110, 74, '<', INK, 28) + ball(152, 64, 25, '#fff') + ball(152, 64, 18, '#f8fafc'), 80);
+  var figStill = centred('<path d="M62,86 L60,52 L118,80 L116,88 Z" fill="' + OR + '" stroke="' + INK + '" stroke-width="3"/>' + path('M138,40 V70 M130,62 L138,70 L146,62', RD, 4), 97);
 
   /* learning part 2 */
-  var figTorque = card(hung(64) + path('M130,48 V80 M122,72 L130,80 L138,72', RD, 5) + sep(162), 126);
-  var figSide = card(ring(100, 64, 38, 18) + ball(100, 64, 4, INK) + path('M104,64 H132', INK, 4) + sep(162), 126);
-  var figString = card(path('M92,36 V62', GY, 4) + rect(70, 62, 44, 26, OR, 4) + path('M130,86 V44 M122,54 L130,44 L138,54', GN, 5) + sep(160), 126);
+  var figTorque = centred(hung(64) + path('M130,48 V80 M122,72 L130,80 L138,72', RD, 5), 99);
+  var figSide = centred(ring(100, 64, 38, 18) + ball(100, 64, 4, INK) + path('M104,64 H132', INK, 4), 100);
+  var figString = centred(path('M92,36 V62', GY, 4) + rect(70, 62, 44, 26, OR, 4) + path('M130,86 V44 M122,54 L130,44 L138,54', GN, 5), 96);
 
   /* learning part 3 */
-  var figSat = card(rect(88, 48, 30, 32, '#fde68a', 2) + rect(60, 56, 24, 16, BL, 1) + rect(122, 56, 24, 16, BL, 1) + sep(168), 126);
-  var figPhone = card(rect(80, 36, 32, 56, '#fff', 6) + path('M62,50 Q56,64 62,78 M130,50 Q136,64 130,78', RD, 4) + sep(158), 126);
+  var figSat = centred(rect(88, 48, 30, 32, '#fde68a', 2) + rect(60, 56, 24, 16, BL, 1) + rect(122, 56, 24, 16, BL, 1), 97);
+  var figPhone = centred(rect(80, 36, 32, 56, '#fff', 6) + path('M62,50 Q56,64 62,78 M130,50 Q136,64 130,78', RD, 4), 104);
 
   /* questions */
   var figC1 = card('<path d="M60,70 Q62,50 96,50 Q130,50 132,70 Z" fill="' + BL + '" stroke="' + INK + '" stroke-width="3"/>' + sep(154) + big(277, 84, '?', RED, 54), 126);
@@ -101,7 +104,7 @@
   var figA1 = card(top(92) + sep(144) + big(272, 84, '?', RED, 54), 126);
   var figA2 = card(rect(66, 56, 44, 18, OR, 8) + ball(118, 54, 9, OR) + path('M72,76 V90 M84,76 V90 M94,76 V90 M106,76 V90', INK, 4) + path('M118,44 L140,34', RD, 4) + sep(164) + big(282, 84, '?', RED, 54), 126);
   var figA3 = card(rect(66, 60, 60, 28, GY, 3) + path('M96,54 V34 M88,42 L96,34 L104,42', GN, 5) + sep(150) + big(275, 84, '?', RED, 54), 126);
-  var figSummary = card(ring(100, 64, 38, 18) + ball(100, 64, 4, INK) + path('M104,64 H132', INK, 4) + sep(162), 126);
+  var figSummary = centred(ring(100, 64, 38, 18) + ball(100, 64, 4, INK) + path('M104,64 H132', INK, 4), 100);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

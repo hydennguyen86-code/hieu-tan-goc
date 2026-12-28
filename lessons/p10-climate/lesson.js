@@ -78,17 +78,20 @@
   function gas(x, y) { return dot(x - 12, y, 6, '#ef4444') + dot(x + 12, y, 6, '#ef4444') + dot(x, y, 7, '#334155'); }
   function house(x) { return '<path d="M' + (x - 28) + ',62 L' + x + ',34 L' + (x + 28) + ',62 V98 H' + (x - 28) + ' Z" fill="#fef3c7" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(ball(60, 64, 20, YL) + ball(106, 64, 7, '#a8a29e') + ball(154, 64, 14, '#fdba74') + sep(190) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
   var figIn = card(ball(66, 40, 16, YL) + arr(84, 54, 116, 80, OR) + ground(94, 66) + sep(178) + ground(198, 62) + arr(218, 80, 218, 40, RD) + arr(240, 80, 240, 40, RD) + sep(278) + tick(312, 62), 126);
   var figTrap = card(ground(46, 104) + gas(98, 42) + arr(66, 82, 80, 54, RD) + arr(114, 54, 130, 80, RD) + arr(104, 30, 116, 20, RD) + sep(168) + tick(202, 62), 126);
-  var figBalance = card(ground(44, 74) + arr(64, 40, 64, 82, OR, 7) + arr(98, 82, 98, 40, RD, 7) + sep(136) + path('M156,54 H184 M156,72 H184', INK, 7) + sep(204) + ground(222, 74) + arr(242, 40, 242, 82, OR, 7) + arr(276, 82, 276, 52, RD, 4) + sep(314), 126);
+  var figBalance = centred(ground(44, 74) + arr(64, 40, 64, 82, OR, 7) + arr(98, 82, 98, 40, RD, 7) + sep(136) + path('M156,54 H184 M156,72 H184', INK, 7) + sep(204) + ground(222, 74) + arr(242, 40, 242, 82, OR, 7) + arr(276, 82, 276, 52, RD, 4), 30);
 
   /* learning part 2 */
-  var figRise = card(big(82, 76, '280', BL, 34) + arr(122, 64, 148, 64, INK) + big(192, 76, '425', RD, 34) + sep(236) + gas(270, 64) + sep(302), 126);
+  var figRise = centred(big(82, 76, '280', BL, 34) + arr(122, 64, 148, 64, INK) + big(192, 76, '425', RD, 34) + sep(236) + gas(270, 64), 32);
   var figRenew = card(panel(74) + sep(118) + mill(158) + sep(198) + '<path d="M218,40 H246 V100 H218 Z" fill="#60a5fa" stroke="' + INK + '" stroke-width="3"/><path d="M248,30 H258 L272,100 H248 Z" fill="#cbd5e1" stroke="' + INK + '" stroke-width="3"/>' + sep(292) + tick(326, 62), 126);
-  var figDust = card(stack(68, '#475569') + sep(104) + cloud(148, 48, '#cbd5e1') + path('M132,72 L126,88 M150,72 L144,88 M168,72 L162,88', BL, 4) + sep(196) + rect(216, 48, 46, 30, '#bae6fd', 8) + path('M216,54 L206,48 M262,54 L272,48', INK, 3) + sep(292), 126);
+  var figDust = centred(stack(68, '#475569') + sep(104) + cloud(148, 48, '#cbd5e1') + path('M132,72 L126,88 M150,72 L144,88 M168,72 L162,88', BL, 4) + sep(196) + rect(216, 48, 46, 30, '#bae6fd', 8) + path('M216,54 L206,48 M262,54 L272,48', INK, 3), 36);
 
   /* where you meet it */
   var figBill = card(rect(48, 28, 52, 72, '#fff', 4) + path('M58,44 H90 M58,58 H80', '#94a3b8', 4) + path('M78,66 L66,82 H78 L70,94', OR, 4) + sep(120) + panel(162) + sep(208) + tick(242, 62), 126);

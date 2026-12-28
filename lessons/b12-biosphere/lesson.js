@@ -84,12 +84,15 @@
   function moto(x) { return '<circle cx="' + (x - 20) + '" cy="90" r="12" fill="none" stroke="' + INK + '" stroke-width="5"/><circle cx="' + (x + 22) + '" cy="90" r="12" fill="none" stroke="' + INK + '" stroke-width="5"/>' + path('M' + (x - 20) + ',88 L' + (x - 6) + ',66 H' + (x + 12) + ' L' + (x + 22) + ',88 M' + (x + 12) + ',66 L' + (x + 8) + ',50 H' + (x + 18), RD, 6); }
   function book(x, y, c) { return '<rect x="' + x + '" y="' + y + '" width="14" height="40" rx="2" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(oak(60, 1.1) + oak(92, 1.4) + oak(124, 1.1) + sep(152) + drop(176, 44) + drop(192, 78) + sep(214) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
   var figC = card(leaf(80, 40) + go(118, 40, 142, 40, INK) + man(166) + go(144, 90, 100, 90, INK) + dot(74, 88, 10, CO) + sep(196) + plant(212) + sep(276) + loop(320, 62), 126);
   var figN = card(big(66, 74, 'N', BL, 44) + sep(100) + germ(130, 40, 13) + path('M136,64 L122,86 H136 L126,106', '#eab308', 6) + go(156, 62, 182, 62, INK) + rice(208) + sep(236) + no(262, 40) + big(300, 74, 'N', BL, 34), 126);
-  var figW = card(sun(62, 40) + path('M42,98 Q56,86 70,98 Q84,110 98,98', BL, 7) + go(106, 84, 128, 58, INK) + cloud(166, 46) + drop(156, 84) + drop(180, 84) + sep(212) + loop(258, 62) + sep(300), 126);
+  var figW = centred(sun(62, 40) + path('M42,98 Q56,86 70,98 Q84,110 98,98', BL, 7) + go(106, 84, 128, 58, INK) + cloud(166, 46) + drop(156, 84) + drop(180, 84) + sep(212) + loop(258, 62), 41);
 
   /* learning part 2 */
   var figBio = card(globe(82, 62, 34) + sep(138) + cloud(178, 40) + path('M150,84 H206', SO, 9) + path('M150,100 H206', BL, 8) + sep(222) + leaf(268, 62), 126);
@@ -97,7 +100,7 @@
   var figSea = card(path('M40,52 Q60,42 80,52 Q100,62 120,52', BL, 7) + minnow(80, 84, 0.9, OR) + sep(142) + '<rect x="160" y="28" width="66" height="26" fill="#bae6fd"/><rect x="160" y="54" width="66" height="24" fill="#38bdf8"/><rect x="160" y="78" width="66" height="26" fill="#075985"/>' + dots([[176, 40], [194, 42], [212, 38]], '#4ade80') + sep(246) + sun(290, 62), 126);
 
   /* where you meet it */
-  var figBloom = card(rice(66) + go(86, 62, 110, 62, INK) + dots([[126, 48], [142, 48], [158, 48], [126, 64], [142, 64], [158, 64], [134, 80], [150, 80]], '#4ade80') + go(172, 62, 196, 62, INK) + minnow(228, 62, 1, SL) + no(274, 62) + sep(296), 126);
+  var figBloom = centred(rice(66) + go(86, 62, 110, 62, INK) + dots([[126, 48], [142, 48], [158, 48], [126, 64], [142, 64], [158, 64], [134, 80], [150, 80]], '#4ade80') + go(172, 62, 196, 62, INK) + minnow(228, 62, 1, SL) + no(274, 62), 32);
   var figWarm = card(plant(44) + sep(106) + dots([[130, 40], [150, 52], [130, 66], [152, 80], [132, 92]], CO) + go(166, 62, 190, 62, INK) + globe(230, 62, 26) + sep(274) + thermo(306, 76), 126);
 
   /* questions */

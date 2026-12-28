@@ -73,21 +73,24 @@
   function phone(x, y) { return rect(x, y, 24, 42, '#fff', 5); }
   function clock(x, y, r) { return ball(x, y, r, '#fff') + path('M' + x + ',' + (y - r + 7) + ' V' + y + ' H' + (x + r - 8), INK, 3); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(phone(58, 44) + '<circle cx="70" cy="64" r="5" fill="' + BL + '"/>' + path('M94,92 L112,56 L130,92', GN, 4) + sep(150) + big(275, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figShout = card(sat(84, 46) + path('M70,66 Q84,76 98,66 M62,78 Q84,94 106,78', OR, 3) + sep(130), 126);
-  var figTime = card(sat(84, 40) + path('M84,56 V94 M77,86 L84,95 L91,86', OR, 4) + clock(136, 66, 17) + sep(174), 126);
-  var figCross = card(ring(76, 54, 20, BL) + ring(102, 54, 20, GN) + ring(89, 76, 20, OR) + sep(140), 126);
+  var figShout = centred(sat(84, 46) + path('M70,66 Q84,76 98,66 M62,78 Q84,94 106,78', OR, 3), 116);
+  var figTime = centred(sat(84, 40) + path('M84,56 V94 M77,86 L84,95 L91,86', OR, 4) + clock(136, 66, 17), 94);
+  var figCross = centred(ring(76, 54, 20, BL) + ring(102, 54, 20, GN) + ring(89, 76, 20, OR), 111);
 
   /* learning part 2 */
-  var figCheap = card(phone(58, 44) + clock(114, 65, 18) + sep(154), 126);
-  var figFour = card(sat(82, 38) + sat(148, 38) + sat(82, 88) + sat(148, 88) + sep(196), 126);
-  var figEinstein = card(clock(80, 42, 15) + path('M106,42 H120 M113,35 V49', GN, 4) + '<path d="M56,96 Q92,68 128,96 Z" fill="#93c5fd" stroke="' + INK + '" stroke-width="3"/>' + sep(148), 126);
+  var figCheap = centred(phone(58, 44) + clock(114, 65, 18), 105);
+  var figFour = centred(sat(82, 38) + sat(148, 38) + sat(82, 88) + sat(148, 88), 85);
+  var figEinstein = centred(clock(80, 42, 15) + path('M106,42 H120 M113,35 V49', GN, 4) + '<path d="M56,96 Q92,68 128,96 Z" fill="#93c5fd" stroke="' + INK + '" stroke-width="3"/>', 108);
 
   /* learning part 3 */
-  var figFleet = card(ball(92, 66, 13, '#93c5fd') + ring(92, 66, 29, '#94a3b8') + '<circle cx="92" cy="37" r="5" fill="' + RD + '"/><circle cx="117" cy="81" r="5" fill="' + GN + '"/><circle cx="67" cy="81" r="5" fill="' + OR + '"/>' + sep(142), 126);
-  var figUse = card(path('M58,94 V46 M58,54 H88 M88,54 V94 M58,74 H88', INK, 4) + clock(122, 66, 17) + sep(160), 126);
+  var figFleet = centred(ball(92, 66, 13, '#93c5fd') + ring(92, 66, 29, '#94a3b8') + '<circle cx="92" cy="37" r="5" fill="' + RD + '"/><circle cx="117" cy="81" r="5" fill="' + GN + '"/><circle cx="67" cy="81" r="5" fill="' + OR + '"/>', 108);
+  var figUse = centred(path('M58,94 V46 M58,54 H88 M88,54 V94 M58,74 H88', INK, 4) + clock(122, 66, 17), 102);
 
   /* questions */
   var figC1 = card(rect(58, 38, 62, 52, '#cbd5e1', 2) + path('M58,56 H120 M58,73 H120', INK, 3) + sep(142) + big(271, 84, '?', RED, 54), 126);
@@ -101,7 +104,7 @@
   var figA1 = card(phone(60, 42) + path('M102,42 Q116,42 116,56 Q116,68 102,90 Q88,68 88,56 Q88,42 102,42 Z', RD, 4) + sep(138) + big(269, 84, '?', RED, 54), 126);
   var figA2 = card('<path d="M58,56 Q56,42 72,42 Q80,30 94,40 Q112,40 108,56 Z" fill="#cbd5e1" stroke="' + INK + '" stroke-width="3"/>' + path('M84,62 L74,78 H88 L80,94', OR, 4) + sep(130) + big(265, 84, '?', RED, 54), 126);
   var figA3 = card(path('M60,94 L74,40 M116,94 L102,40', INK, 4) + path('M88,92 V84 M88,74 V68 M88,58 V52', '#94a3b8', 4) + sep(138) + big(269, 84, '?', RED, 54), 126);
-  var figSummary = card(ring(76, 54, 20, BL) + ring(102, 54, 20, GN) + ring(89, 76, 20, OR) + '<circle cx="89" cy="62" r="4" fill="' + RD + '"/>' + sep(140), 126);
+  var figSummary = centred(ring(76, 54, 20, BL) + ring(102, 54, 20, GN) + ring(89, 76, 20, OR) + '<circle cx="89" cy="62" r="4" fill="' + RD + '"/>', 111);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

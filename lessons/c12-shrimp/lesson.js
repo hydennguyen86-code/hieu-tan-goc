@@ -78,21 +78,24 @@
   function clamp(x, y) { return path('M' + (x - 14) + ',' + (y - 32) + ' Q' + (x - 40) + ',' + (y - 8) + ' ' + (x - 12) + ',' + (y - 14) + ' H' + (x + 12) + ' Q' + (x + 40) + ',' + (y - 8) + ' ' + (x + 14) + ',' + (y - 32), BL, 6) + path('M' + (x - 14) + ',' + (y + 32) + ' Q' + (x - 40) + ',' + (y + 8) + ' ' + (x - 12) + ',' + (y + 14) + ' H' + (x + 12) + ' Q' + (x + 40) + ',' + (y + 8) + ' ' + (x + 14) + ',' + (y + 32), BL, 6); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(shrimp(108, 62, SL) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figFree = card(pig(104, 62, OR) + sep(172), 126);
-  var figHeld = card(clamp(104, 62) + pig(104, 62, SL) + sep(172), 126);
-  var figGrey = card(shrimp(108, 62, SL) + sep(172), 126);
+  var figFree = centred(pig(104, 62, OR), 96);
+  var figHeld = centred(clamp(104, 62) + pig(104, 62, SL), 96);
+  var figGrey = centred(shrimp(108, 62, SL), 95);
 
   /* learning part 2 */
-  var figHeat = card(path('M62,40 Q76,14 90,40 Q104,66 118,40 Q132,14 146,40', BL, 6) + path('M78,104 Q86,90 78,78 M104,104 Q112,90 104,78 M130,104 Q138,90 130,78', RD, 5) + sep(172), 126);
-  var figOut = card(path('M58,36 Q72,12 86,36 Q100,60 114,36 Q128,12 142,36', BL, 6) + pig(104, 88, OR) + sep(172), 126);
-  var figRed = card(shrimp(108, 62, OR) + sep(172), 126);
+  var figHeat = centred(path('M62,40 Q76,14 90,40 Q104,66 118,40 Q132,14 146,40', BL, 6) + path('M78,104 Q86,90 78,78 M104,104 Q112,90 104,78 M130,104 Q138,90 130,78', RD, 5), 96);
+  var figOut = centred(path('M58,36 Q72,12 86,36 Q100,60 114,36 Q128,12 142,36', BL, 6) + pig(104, 88, OR), 100);
+  var figRed = centred(shrimp(108, 62, OR), 95);
 
   /* learning part 3 */
-  var figAlgae = card(ball(68, 38, 8, GN) + ball(64, 66, 8, GN) + ball(72, 92, 8, GN) + path('M86,64 H102 M95,56 L103,64 L95,72', INK, 4) + '<g>' + ball(132, 64, 22, OR) + '</g>' + sep(172), 126);
-  var figSalmon = card('<path d="M62,62 Q90,30 128,54 L150,38 V88 L128,72 Q90,96 62,62 Z" fill="' + PK + '" stroke="' + INK + '" stroke-width="3"/>' + ball(78, 58, 3, INK) + sep(172), 126);
+  var figAlgae = centred(ball(68, 38, 8, GN) + ball(64, 66, 8, GN) + ball(72, 92, 8, GN) + path('M86,64 H102 M95,56 L103,64 L95,72', INK, 4) + '<g>' + ball(132, 64, 22, OR) + '</g>', 95);
+  var figSalmon = centred('<path d="M62,62 Q90,30 128,54 L150,38 V88 L128,72 Q90,96 62,62 Z" fill="' + PK + '" stroke="' + INK + '" stroke-width="3"/>' + ball(78, 58, 3, INK), 94);
 
   /* questions */
   var figC1 = card(rect(64, 26, 80, 78, '#e0f2fe', 6) + rect(74, 40, 22, 22, '#ffffff', 4, BL) + rect(108, 50, 22, 22, '#ffffff', 4, BL) + rect(84, 74, 22, 22, '#ffffff', 4, BL) + sep(172) + ques(286, 84), 126);
@@ -106,7 +109,7 @@
   var figA1 = card(shrimp(108, 62, OR) + sep(172) + ques(286, 84), 126);
   var figA2 = card(path('M60,44 H150 M60,64 H150 M60,84 H150', INK, 3) + '<ellipse cx="104" cy="64" rx="13" ry="30" fill="#fed7aa" stroke="' + INK + '" stroke-width="3"/>' + sep(172) + ques(286, 84), 126);
   var figA3 = card('<path d="M58,58 H150 Q146,102 104,102 Q62,102 58,58 Z" fill="#ffffff" stroke="' + INK + '" stroke-width="4"/>' + ball(86, 44, 10, PK) + ball(118, 44, 10, PK) + sep(172) + ques(286, 84), 126);
-  var figSummary = card(clamp(104, 62) + pig(104, 62, SL) + sep(172), 126);
+  var figSummary = centred(clamp(104, 62) + pig(104, 62, SL), 96);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

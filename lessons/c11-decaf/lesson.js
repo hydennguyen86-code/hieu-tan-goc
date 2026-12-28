@@ -74,21 +74,24 @@
   function tank(c) { return rect(62, 22, 84, 86, c, 10, INK, 5); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(cup(78, 54, BR) + cup(132, 54, BR) + path('M70,44 Q64,34 72,24 M84,44 Q78,34 86,24 M124,44 Q118,34 126,24 M138,44 Q132,34 140,24', GY, 4) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figPlant = card(path('M104,112 V30 M104,70 L72,52 M104,56 L136,38', '#15803d', 6) + ball(72, 62, 9, RD) + ball(136, 50, 9, RD) + ball(90, 40, 9, RD) + sep(172), 126);
-  var figMix = card(bean(104, 62, LG, 1.9) + caf(80, 50) + caf(104, 80) + caf(128, 74) + rect(94, 40, 9, 9, YL) + rect(122, 48, 9, 9, YL) + rect(78, 70, 9, 9, YL) + sep(172), 126);
-  var figLoss = card(rect(62, 54, 84, 52, LB, 6) + bean(104, 34, LG, 0.9) + caf(80, 74) + caf(120, 92) + caf(100, 88) + rect(92, 66, 9, 9, YL) + rect(124, 66, 9, 9, YL) + rect(74, 88, 9, 9, YL) + sep(172), 126);
+  var figPlant = centred(path('M104,112 V30 M104,70 L72,52 M104,56 L136,38', '#15803d', 6) + ball(72, 62, 9, RD) + ball(136, 50, 9, RD) + ball(90, 40, 9, RD), 96);
+  var figMix = centred(bean(104, 62, LG, 1.9) + caf(80, 50) + caf(104, 80) + caf(128, 74) + rect(94, 40, 9, 9, YL) + rect(122, 48, 9, 9, YL) + rect(78, 70, 9, 9, YL), 96);
+  var figLoss = centred(rect(62, 54, 84, 52, LB, 6) + bean(104, 34, LG, 0.9) + caf(80, 74) + caf(120, 92) + caf(100, 88) + rect(92, 66, 9, 9, YL) + rect(124, 66, 9, 9, YL) + rect(74, 88, 9, 9, YL), 96);
 
   /* learning part 2 */
-  var figWater = card(rect(58, 36, 40, 62, LB, 4) + rect(118, 36, 34, 62, DG, 4) + path('M100,52 H114 M108,45 L115,52 L108,59 M116,84 H102 M108,77 L101,84 L108,91', BL, 4) + caf(128, 50) + caf(142, 66) + caf(130, 82) + sep(172), 126);
-  var figSolvent = card(tank('#ecfccb') + bean(104, 84, LG, 0.9) + path('M92,60 L84,40 M116,60 L124,40', GN, 4) + caf(82, 34) + caf(126, 34) + caf(104, 48) + sep(172), 126);
-  var figSuper = card(tank('#e0e7ff') + bean(104, 82, LG, 0.9) + path('M50,65 H58 M150,65 H158', INK, 5) + caf(80, 40) + caf(104, 50) + caf(128, 38) + sep(172), 126);
+  var figWater = centred(rect(58, 36, 40, 62, LB, 4) + rect(118, 36, 34, 62, DG, 4) + path('M100,52 H114 M108,45 L115,52 L108,59 M116,84 H102 M108,77 L101,84 L108,91', BL, 4) + caf(128, 50) + caf(142, 66) + caf(130, 82), 95);
+  var figSolvent = centred(tank('#ecfccb') + bean(104, 84, LG, 0.9) + path('M92,60 L84,40 M116,60 L124,40', GN, 4) + caf(82, 34) + caf(126, 34) + caf(104, 48), 96);
+  var figSuper = centred(tank('#e0e7ff') + bean(104, 82, LG, 0.9) + path('M50,65 H58 M150,65 H158', INK, 5) + caf(80, 40) + caf(104, 50) + caf(128, 38), 96);
 
   /* learning part 3 */
-  var figLeft = card(cup(104, 46, BR) + caf(104, 70) + sep(172), 126);
-  var figTeen = card(ball(78, 42, 14, SK) + path('M78,58 V88 L68,108 M78,88 L88,108 M60,72 H96', INK, 5) + rect(118, 44, 26, 48, YL, 4) + path('M110,34 L152,102 M152,34 L110,102', RD, 6) + sep(172), 126);
+  var figLeft = centred(cup(104, 46, BR) + caf(104, 70), 96);
+  var figTeen = centred(ball(78, 42, 14, SK) + path('M78,58 V88 L68,108 M78,88 L88,108 M60,72 H96', INK, 5) + rect(118, 44, 26, 48, YL, 4) + path('M110,34 L152,102 M152,34 L110,102', RD, 6), 94);
 
   /* questions */
   var figC1 = card(rect(60, 28, 88, 78, LB, 6) + bean(104, 78, LG) + rect(74, 40, 9, 9, YL) + rect(98, 36, 9, 9, YL) + rect(124, 42, 9, 9, YL) + sep(172) + ques(286, 84), 126);

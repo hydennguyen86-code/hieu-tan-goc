@@ -77,6 +77,9 @@
   function arr(x1, y1, x2, y2, c) { var L = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)), u = (x2 - x1) / L, v = (y2 - y1) / L, r = function (n) { return Math.round(n * 10) / 10; }; return path('M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2 + ' M' + r(x2 - 9 * u + 6 * v) + ',' + r(y2 - 9 * v - 6 * u) + ' L' + x2 + ',' + y2 + ' L' + r(x2 - 9 * u - 6 * v) + ',' + r(y2 - 9 * v + 6 * u), c, 5); }
   function slopeBox(x, w, h, k, c) { var a = Math.atan2(h, w), t = 0.45; return hill(x, w, h, c) + tilt(x + w * t, 102 - h * (1 - t), a, k); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(car(42, BL) + link(76, 10) + car(86, BL) + link(120, 10) + car(130, BL) + link(164, 10) + loco(174) + sep(236) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
@@ -85,7 +88,7 @@
   var figLaw = card(big(58, 80, 'F', GN, 46) + big(102, 80, '=', INK, 40) + big(178, 80, 'm×a', DB, 40) + sep(232) + tick(268, 62), 126);
 
   /* learning part 2 */
-  var figSplit = card(slopeBox(44, 132, 66, 0.8) + sep(192) + arr(224, 26, 224, 100, DB) + arr(224, 26, 254, 41, GN) + arr(254, 41, 224, 100, '#7c3aed') + sep(284), 126);
+  var figSplit = centred(slopeBox(44, 132, 66, 0.8) + sep(192) + arr(224, 26, 224, 100, DB) + arr(224, 26, 254, 41, GN) + arr(254, 41, 224, 100, '#7c3aed'), 51);
   var figSteep = card(slopeBox(42, 100, 26, 0.7) + arr(96, 72, 118, 78, GN) + sep(158) + slopeBox(174, 72, 74, 0.7) + arr(216, 52, 248, 86, GN) + sep(262) + tick(296, 62), 126);
   var figChain = card(car(42, BL) + link(76, 12) + car(88, BL) + link(122, 26, RD) + sep(136 + 26) + arr(178, 72, 206, 72, GN) + arr(178, 48, 206, 48, GN) + sep(222) + tick(256, 62), 126);
 

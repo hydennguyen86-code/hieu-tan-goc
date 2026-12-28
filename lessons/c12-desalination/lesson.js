@@ -74,21 +74,24 @@
   function tree(c) { return rect(99, 70, 10, 38, BR, 1) + ball(104, 46, 26, c); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card('<path d="M76,20 H132 L142,106 H66 Z" fill="' + LB + '" stroke="' + INK + '" stroke-width="4"/>' + salt([[90, 50], [116, 58], [94, 80], [118, 88]]) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figIons = card(rect(56, 22, 98, 86, LB, 4) + ball(78, 48, 11, YL) + ball(126, 80, 15, GN) + ball(80, 86, 11, YL) + ball(124, 42, 15, GN) + sep(172), 126);
-  var figCloth = card(path('M56,64 H70 M80,64 H94 M104,64 H118 M128,64 H150', BR, 7) + salt([[75, 40], [99, 36], [123, 42], [75, 90], [99, 94], [123, 88]]) + path('M140,30 V50 M140,78 V98 M133,90 L140,99 L147,90', BL, 4) + sep(172), 126);
-  var figBoil = card(pot(62) + salt([[80, 86], [104, 92], [128, 84]]) + path('M84,52 Q76,42 84,32 Q92,22 84,14 M124,52 Q116,42 124,32 Q132,22 124,14', '#94a3b8', 5) + sep(172), 126);
+  var figIons = centred(rect(56, 22, 98, 86, LB, 4) + ball(78, 48, 11, YL) + ball(126, 80, 15, GN) + ball(80, 86, 11, YL) + ball(124, 42, 15, GN), 95);
+  var figCloth = centred(path('M56,64 H70 M80,64 H94 M104,64 H118 M128,64 H150', BR, 7) + salt([[75, 40], [99, 36], [123, 42], [75, 90], [99, 94], [123, 88]]) + path('M140,30 V50 M140,78 V98 M133,90 L140,99 L147,90', BL, 4), 97);
+  var figBoil = centred(pot(62) + salt([[80, 86], [104, 92], [128, 84]]) + path('M84,52 Q76,42 84,32 Q92,22 84,14 M124,52 Q116,42 124,32 Q132,22 124,14', '#94a3b8', 5), 96);
 
   /* learning part 2 */
-  var figOsmosis = card(tank(LB, LB) + salt([[122, 44], [140, 60], [122, 78], [140, 94]]) + path('M66,64 H94 M85,55 L95,64 L85,73', BL, 5) + sep(172), 126);
-  var figReverse = card(tank(LB, LB) + salt([[122, 42], [142, 46], [122, 90], [142, 94]]) + path('M146,68 H66 M77,59 L65,68 L77,77', RD, 5) + sep(172), 126);
-  var figPump = card(rect(56, 46, 40, 40, DG, 6) + ball(76, 66, 12, WH) + path('M76,66 L84,58', RD, 4) + path('M98,66 H122 M113,57 L123,66 L113,75', RD, 5) + rect(128, 34, 22, 64, GY, 8) + sep(172), 126);
+  var figOsmosis = centred(tank(LB, LB) + salt([[122, 44], [140, 60], [122, 78], [140, 94]]) + path('M66,64 H94 M85,55 L95,64 L85,73', BL, 5), 95);
+  var figReverse = centred(tank(LB, LB) + salt([[122, 42], [142, 46], [122, 90], [142, 94]]) + path('M146,68 H66 M77,59 L65,68 L77,77', RD, 5), 95);
+  var figPump = centred(rect(56, 46, 40, 40, DG, 6) + ball(76, 66, 12, WH) + path('M76,66 L84,58', RD, 4) + path('M98,66 H122 M113,57 L123,66 L113,75', RD, 5) + rect(128, 34, 22, 64, GY, 8), 97);
 
   /* learning part 3 */
-  var figPrice = card('<path d="M78,18 L58,66 H76 L68,106 L98,52 H80 L92,18 Z" fill="' + YL + '" stroke="' + INK + '" stroke-width="4"/>' + rect(112, 44, 38, 62, LB, 3) + salt([[122, 58], [140, 62], [122, 78], [140, 82], [131, 96]]) + sep(172), 126);
-  var figRain = card(path('M66,18 L60,32 M92,14 L86,28 M118,14 L112,28 M144,18 L138,32', BL, 5) + '<path d="M80,44 H128 Q146,74 128,108 H80 Q62,74 80,44 Z" fill="' + BR + '" stroke="' + INK + '" stroke-width="4"/>' + rect(74, 38, 60, 9, DG, 3) + sep(172), 126);
+  var figPrice = centred('<path d="M78,18 L58,66 H76 L68,106 L98,52 H80 L92,18 Z" fill="' + YL + '" stroke="' + INK + '" stroke-width="4"/>' + rect(112, 44, 38, 62, LB, 3) + salt([[122, 58], [140, 62], [122, 78], [140, 82], [131, 96]]), 96);
+  var figRain = centred(path('M66,18 L60,32 M92,14 L86,28 M118,14 L112,28 M144,18 L138,32', BL, 5) + '<path d="M80,44 H128 Q146,74 128,108 H80 Q62,74 80,44 Z" fill="' + BR + '" stroke="' + INK + '" stroke-width="4"/>' + rect(74, 38, 60, 9, DG, 3), 98);
 
   /* questions */
   var figC1 = card(pot(56) + rect(56, 42, 96, 10, DG, 4) + ball(104, 34, 6, INK) + sep(172) + ques(286, 84), 126);

@@ -80,6 +80,9 @@
   function mozzie(x, y) { return path('M' + (x - 4) + ',' + (y + 4) + ' L' + (x - 12) + ',' + (y + 26) + ' M' + (x + 2) + ',' + (y + 4) + ' L' + (x + 4) + ',' + (y + 28) + ' M' + (x + 8) + ',' + (y + 2) + ' L' + (x + 18) + ',' + (y + 24) + ' M' + (x - 16) + ',' + (y - 2) + ' L' + (x - 25) + ',' + (y + 12), INK, 3) + '<ellipse cx="' + (x + 6) + '" cy="' + y + '" rx="17" ry="6" fill="#64748b" stroke="' + INK + '" stroke-width="3"/>' + tri('M' + x + ',' + (y - 4) + ' Q' + (x + 4) + ',' + (y - 30) + ' ' + (x + 20) + ',' + (y - 26) + ' Q' + (x + 18) + ',' + (y - 10) + ' ' + x + ',' + (y - 4) + ' Z', '#e0f2fe') + dot(x - 13, y - 2, 6, '#334155'); }
   function glassbox(x, w) { return '<rect x="' + x + '" y="34" width="' + w + '" height="68" rx="6" fill="#e0f2fe" stroke="' + INK + '" stroke-width="4"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(path('M40,84 Q54,76 68,84 Q82,92 96,84 Q110,76 124,84 Q138,92 152,84', BL, 6) + dots([[66, 66], [80, 66], [94, 66], [108, 66], [122, 66], [73, 54], [87, 54], [101, 54], [115, 54], [87, 42], [101, 42]], '#9a3412') + sep(172) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
@@ -89,12 +92,12 @@
 
   /* learning part 2 */
   var figNest = card(cell(52, 40, 13) + cell(86, 40, 13) + cell(120, 40, 13) + cell(52, 84, 13) + cell(86, 84, 13) + cell(120, 84, 13) + go(150, 62, 206, 62, INK) + heart(262, 64, 1.05) + sep(300) + tick(330, 62), 126);
-  var figOpen = card(go(40, 48, 74, 48, GN) + leaf(114, 62) + go(152, 78, 186, 78, RD) + sep(202) + path('M216,62 H304', GN, 4) + path('M220,62 Q236,18 252,62 Q264,92 276,62 Q284,46 292,62 H304', BL, 5) + sep(320), 126);
-  var figEvolve = card(helix(62) + go(88, 62, 112, 62, INK) + helix(136) + sep(166) + bush(196, 54) + bush(236, 54) + minnow(284, 62, 0.8, OR) + sep(316), 126);
+  var figOpen = centred(go(40, 48, 74, 48, GN) + leaf(114, 62) + go(152, 78, 186, 78, RD) + sep(202) + path('M216,62 H304', GN, 4) + path('M220,62 Q236,18 252,62 Q264,92 276,62 Q284,46 292,62 H304', BL, 5), 28);
+  var figEvolve = centred(helix(62) + go(88, 62, 112, 62, INK) + helix(136) + sep(166) + bush(196, 54) + bush(236, 54) + minnow(284, 62, 0.8, OR), 25);
 
   /* where you meet it */
-  var figFever = card(germ(62, 62, 14) + sep(90) + man(116) + sep(144) + mozzie(178, 62) + sep(216) + '<rect x="234" y="62" width="50" height="40" rx="4" fill="#94a3b8" stroke="' + INK + '" stroke-width="3"/><rect x="239" y="68" width="40" height="12" fill="#7dd3fc"/>' + sep(302), 126);
-  var figSickle = card(helix(62) + no(62, 62) + go(88, 62, 112, 62, INK) + tri('M126,40 Q170,62 126,86 Q146,62 126,40 Z', '#ef4444') + go(164, 62, 188, 62, INK) + man(218) + sep(246), 126);
+  var figFever = centred(germ(62, 62, 14) + sep(90) + man(116) + sep(144) + mozzie(178, 62) + sep(216) + '<rect x="234" y="62" width="50" height="40" rx="4" fill="#94a3b8" stroke="' + INK + '" stroke-width="3"/><rect x="239" y="68" width="40" height="12" fill="#7dd3fc"/>', 38);
+  var figSickle = centred(helix(62) + no(62, 62) + go(88, 62, 112, 62, INK) + tri('M126,40 Q170,62 126,86 Q146,62 126,40 Z', '#ef4444') + go(164, 62, 188, 62, INK) + man(218), 58);
 
   /* questions */
   var figC1 = card(cell(78, 62, 34) + sep(130) + big(334, 84, '?', RED, 54), 126);
@@ -108,7 +111,7 @@
   var figA1 = card(man(66) + '<rect x="50" y="62" width="32" height="18" fill="#bae6fd" stroke="' + INK + '" stroke-width="3"/>' + sep(104) + sun(144, 62) + sep(184) + big(334, 84, '?', RED, 54), 126);
   var figA2 = card(big(56, 60, 'M', INK, 28) + big(92, 90, 'E', INK, 28) + big(118, 56, 'O', INK, 28) + sep(146) + '<rect x="164" y="34" width="60" height="66" rx="4" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + path('M174,50 H214 M174,66 H214 M174,82 H202', INK, 4) + sep(244) + big(334, 84, '?', RED, 54), 126);
   var figA3 = card('<ellipse cx="84" cy="74" rx="40" ry="24" fill="#475569" stroke="' + INK + '" stroke-width="3"/>' + dot(84, 62, 8, '#4ade80') + sep(144) + big(334, 84, '?', RED, 54), 126);
-  var figSummary = card(cell(62, 62, 18) + go(86, 62, 108, 62, INK) + man(134) + go(158, 62, 180, 62, INK) + bush(208, 54) + man(238) + minnow(276, 62, 0.7, OR) + sep(308), 126);
+  var figSummary = centred(cell(62, 62, 18) + go(86, 62, 108, 62, INK) + man(134) + go(158, 62, 180, 62, INK) + bush(208, 54) + man(238) + minnow(276, 62, 0.7, OR), 33);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

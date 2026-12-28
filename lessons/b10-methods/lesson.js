@@ -74,21 +74,24 @@
   function pot(x, h) { return path('M' + x + ',74 V' + (74 - h), GN, 5) + ball(x, 74 - h, 7, '#4ade80') + '<path d="M' + (x - 16) + ',74 H' + (x + 16) + ' L' + (x + 11) + ',98 H' + (x - 11) + ' Z" fill="#fb923c" stroke="' + INK + '" stroke-width="3"/>'; }
   function orange(x) { return ball(x, 66, 20, '#fb923c') + path('M' + x + ',46 Q' + (x + 6) + ',36 ' + (x + 16) + ',38', GN, 5); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(pill(88, '#fff', '#fff') + sep(130) + person(156) + sep(182) + big(292, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figAsk = card('<path d="M54,64 Q78,36 102,64 Q78,92 54,64 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + ball(78, 64, 9, '#1e293b') + arr(110, 134, 64, INK) + ball(162, 58, 16, '#fde047') + rect(155, 77, 14, 12, '#94a3b8', 2) + sep(194), 126);
-  var figControl = card(pot(80, 40) + pot(126, 18) + sep(158), 126);
-  var figMany = card(person(66) + person(94) + person(122) + person(150) + person(178) + sep(204), 126);
+  var figAsk = centred('<path d="M54,64 Q78,36 102,64 Q78,92 54,64 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + ball(78, 64, 9, '#1e293b') + arr(110, 134, 64, INK) + ball(162, 58, 16, '#fde047') + rect(155, 77, 14, 12, '#94a3b8', 2), 84);
+  var figControl = centred(pot(80, 40) + pot(126, 18), 97);
+  var figMany = centred(person(66) + person(94) + person(122) + person(150) + person(178), 78);
 
   /* learning part 2 */
-  var figPlacebo = card(pill(84, '#ef4444', '#fff') + sep(122) + pill(160, '#ef4444', '#fff') + sep(198), 126);
-  var figBlind = card(ball(86, 58, 26, '#fed7aa') + rect(58, 48, 56, 16, '#1e293b', 3) + sep(130) + ball(174, 58, 26, '#fed7aa') + rect(146, 48, 56, 16, '#1e293b', 3) + sep(218), 126);
-  var figBoth = card(ball(110, 42, 13, '#fde047') + path('M98,52 L80,70 M122,52 L140,70', INK, 4) + ball(72, 84, 12, '#93c5fd') + ball(148, 84, 12, '#fda4af') + sep(178), 126);
+  var figPlacebo = centred(pill(84, '#ef4444', '#fff') + sep(122) + pill(160, '#ef4444', '#fff'), 78);
+  var figBlind = centred(ball(86, 58, 26, '#fed7aa') + rect(58, 48, 56, 16, '#1e293b', 3) + sep(130) + ball(174, 58, 26, '#fed7aa') + rect(146, 48, 56, 16, '#1e293b', 3), 70);
+  var figBoth = centred(ball(110, 42, 13, '#fde047') + path('M98,52 L80,70 M122,52 L140,70', INK, 4) + ball(72, 84, 12, '#93c5fd') + ball(148, 84, 12, '#fda4af'), 90);
 
   /* learning part 3 */
-  var figField = card(rect(54, 50, 30, 38, '#475569', 6) + rect(92, 50, 30, 38, '#475569', 6) + path('M84,60 H92', INK, 6) + sep(140) + path('M158,90 L178,70 L196,78 L220,42', BL, 5) + sep(238), 126);
-  var figModel = card(rect(56, 38, 60, 40, '#dbeafe', 4) + path('M74,92 H98 M86,80 V92', INK, 4) + sep(134) + '<ellipse cx="180" cy="68" rx="30" ry="14" fill="#fecdd3" stroke="' + INK + '" stroke-width="3"/>' + sep(228), 126);
+  var figField = centred(rect(54, 50, 30, 38, '#475569', 6) + rect(92, 50, 30, 38, '#475569', 6) + path('M84,60 H92', INK, 6) + sep(140) + path('M158,90 L178,70 L196,78 L220,42', BL, 5), 63);
+  var figModel = centred(rect(56, 38, 60, 40, '#dbeafe', 4) + path('M74,92 H98 M86,80 V92', INK, 4) + sep(134) + '<ellipse cx="180" cy="68" rx="30" ry="14" fill="#fecdd3" stroke="' + INK + '" stroke-width="3"/>', 67);
 
   /* questions */
   var figC1 = card(person(66) + person(94) + sep(118) + orange(152) + sep(188) + big(296, 84, '?', RED, 54), 126);
@@ -102,7 +105,7 @@
   var figA1 = card(rect(58, 34, 34, 62, '#1e293b', 6) + rect(63, 41, 24, 44, '#fef9c3', 2) + sep(110) + '<path d="M126,88 Q124,46 172,44 Q174,88 126,88 Z" fill="#4ade80" stroke="' + INK + '" stroke-width="3"/>' + sep(190) + big(296, 84, '?', RED, 54), 126);
   var figA2 = card(rect(56, 52, 44, 36, '#94a3b8', 6) + rect(112, 52, 44, 36, '#94a3b8', 6) + path('M72,44 Q66,38 72,32 M128,44 Q122,38 128,32', GY, 4) + sep(174) + big(288, 84, '?', RED, 54), 126);
   var figA3 = card(pot(84, 40) + sep(116) + big(260, 84, '?', RED, 54), 126);
-  var figSummary = card(pot(76, 40) + pot(118, 18) + sep(148) + pill(186, '#ef4444', '#fff') + sep(224), 126);
+  var figSummary = centred(pot(76, 40) + pot(118, 18) + sep(148) + pill(186, '#ef4444', '#fff'), 65);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

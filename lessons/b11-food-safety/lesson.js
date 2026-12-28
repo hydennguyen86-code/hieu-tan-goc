@@ -77,21 +77,24 @@
   function knife(x) { return path('M' + x + ',34 V58', '#64748b', 9) + path('M' + x + ',62 V82', INK, 8); }
   function meat(x, y, c) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="28" ry="17" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(pot(92) + path('M76,34 Q70,28 76,20 M108,34 Q102,28 108,20', '#94a3b8', 4) + sep(150) + clock(186) + sep(222) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figThree = card(germ(66, 50) + germ(82, 70) + germ(62, 88) + sep(112) + rect(136, 48, 32, 50, '#fde047', 5) + rect(144, 32, 16, 16, '#64748b', 2) + sep(192) + meat(240, 72, '#d6b98c') + path('M232,56 Q226,42 234,32 M252,56 Q260,46 256,34', GN, 5) + sep(290), 126);
+  var figThree = centred(germ(66, 50) + germ(82, 70) + germ(62, 88) + sep(112) + rect(136, 48, 32, 50, '#fde047', 5) + rect(144, 32, 16, 16, '#64748b', 2) + sep(192) + meat(240, 72, '#d6b98c') + path('M232,56 Q226,42 234,32 M252,56 Q260,46 256,34', GN, 5), 41);
   var figZone = card(rect(58, 22, 18, 82, '#fff', 9) + rect(58, 46, 18, 34, OR, 1) + big(114, 54, '60', RD, 26) + big(114, 92, '5', BL, 26) + sep(146) + germ(172, 64) + path('M194,64 H214 M207,57 L214,64 L207,71', INK, 4) + germ(240, 50) + germ(240, 78) + sep(270) + clock(306), 126);
-  var figToxin = card(pot(88) + path('M74,34 Q68,28 74,20 M104,34 Q98,28 104,20', RD, 4) + sep(142) + germ(178, 64) + cross(178, 64, 15) + sep(212) + dot(240, 48, 7, PU) + dot(262, 66, 7, PU) + dot(238, 84, 7, PU) + sep(290), 126);
+  var figToxin = centred(pot(88) + path('M74,34 Q68,28 74,20 M104,34 Q98,28 104,20', RD, 4) + sep(142) + germ(178, 64) + cross(178, 64, 15) + sep(212) + dot(240, 48, 7, PU) + dot(262, 66, 7, PU) + dot(238, 84, 7, PU), 41);
 
   /* learning part 2 */
   var figClean = card(path('M50,36 H84 V48', '#64748b', 9) + path('M84,58 V96', BL, 6) + sep(110) + board(152, '#fca5a5') + sep(194) + board(236, '#bbf7d0') + sep(278) + tick(312, 62), 126);
   var figCook = card(meat(84, 66, '#a16207') + path('M84,64 V24', '#64748b', 5) + sep(128) + big(174, 80, '70', RD, 42) + sep(220) + tick(256, 62), 126);
-  var figCold = card(clock(66) + big(114, 78, '2', INK, 38) + sep(138) + fridge(176) + sep(214) + germ(246, 50) + germ(246, 78) + sep(276), 126);
+  var figCold = centred(clock(66) + big(114, 78, '2', INK, 38) + sep(138) + fridge(176) + sep(214) + germ(246, 50) + germ(246, 78), 50);
 
   /* where you meet it */
-  var figLabel = card(rect(46, 30, 56, 68, '#fff', 4) + path('M56,46 H92 M56,60 H84 M56,74 H92', '#94a3b8', 4) + sep(122) + '<path d="M144,40 Q172,24 200,40 V92 Q172,108 144,92 Z" fill="#cbd5e1" stroke="' + INK + '" stroke-width="3"/>' + sep(222) + cross(252, 64, 16) + sep(284), 126);
-  var figMarket = card(path('M44,46 H112 L102,92 H54 Z M58,46 Q78,12 98,46', INK, 5) + sep(132) + meat(172, 66, '#fca5a5') + sep(212) + fridge(250) + sep(288), 126);
+  var figLabel = centred(rect(46, 30, 56, 68, '#fff', 4) + path('M56,46 H92 M56,60 H84 M56,74 H92', '#94a3b8', 4) + sep(122) + '<path d="M144,40 Q172,24 200,40 V92 Q172,108 144,92 Z" fill="#cbd5e1" stroke="' + INK + '" stroke-width="3"/>' + sep(222) + cross(252, 64, 16), 42);
+  var figMarket = centred(path('M44,46 H112 L102,92 H54 Z M58,46 Q78,12 98,46', INK, 5) + sep(132) + meat(172, 66, '#fca5a5') + sep(212) + fridge(250), 42);
 
   /* questions */
   var figC1 = card(meat(80, 66, '#ef4444') + sep(124) + '<circle cx="164" cy="66" r="22" fill="#ef4444" stroke="' + INK + '" stroke-width="3"/>' + dot(156, 60, 3, INK) + dot(170, 72, 3, INK) + sep(204) + big(334, 84, '?', RED, 54), 126);

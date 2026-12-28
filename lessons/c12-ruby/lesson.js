@@ -72,21 +72,24 @@
   function go(x, y, w, c) { return path('M' + x + ',' + y + ' H' + (x + w) + ' M' + (x + w - 8) + ',' + (y - 6) + ' L' + (x + w) + ',' + y + ' L' + (x + w - 8) + ',' + (y + 6), c, 4); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(gem(82, 62, '#fff') + gem(140, 62, RB) + sep(180) + ques(290, 84), 126);
 
   /* learning part 1 */
-  var figPure = card(gem(100, 62, '#fff') + sep(150), 126);
-  var figSwap = card(ball(68, 42, 9, '#e2e8f0') + ball(92, 42, 9, '#e2e8f0') + ball(116, 42, 9, '#e2e8f0') + ball(140, 42, 9, '#e2e8f0') + ball(68, 74, 9, '#e2e8f0') + ball(92, 74, 9, RB) + ball(116, 74, 9, '#e2e8f0') + ball(140, 74, 9, '#e2e8f0') + sep(170), 126);
-  var figEat = card(go(56, 40, 22, VI) + go(56, 60, 22, GN) + go(56, 80, 22, RD) + gem(110, 62, RB) + go(140, 60, 26, RD) + sep(184), 126);
+  var figPure = centred(gem(100, 62, '#fff'), 100);
+  var figSwap = centred(ball(68, 42, 9, '#e2e8f0') + ball(92, 42, 9, '#e2e8f0') + ball(116, 42, 9, '#e2e8f0') + ball(140, 42, 9, '#e2e8f0') + ball(68, 74, 9, '#e2e8f0') + ball(92, 74, 9, RB) + ball(116, 74, 9, '#e2e8f0') + ball(140, 74, 9, '#e2e8f0'), 96);
+  var figEat = centred(go(56, 40, 22, VI) + go(56, 60, 22, GN) + go(56, 80, 22, RD) + gem(110, 62, RB) + go(140, 60, 26, RD), 89);
 
   /* learning part 2 */
-  var figCage = card(ball(100, 62, 10, RB) + ball(68, 62, 9, '#bae6fd') + ball(132, 62, 9, '#bae6fd') + ball(100, 32, 9, '#bae6fd') + ball(100, 92, 9, '#bae6fd') + ball(78, 84, 9, '#bae6fd') + ball(122, 40, 9, '#bae6fd') + sep(158), 126);
-  var figGlow = card(go(56, 62, 24, VI) + gem(112, 62, RB) + path('M144,46 L156,38 M146,62 H160 M144,78 L156,86', RD, 4) + sep(178), 126);
-  var figBlue = card(gem(76, 62, RB) + gem(134, 62, '#60a5fa') + sep(176), 126);
+  var figCage = centred(ball(100, 62, 10, RB) + ball(68, 62, 9, '#bae6fd') + ball(132, 62, 9, '#bae6fd') + ball(100, 32, 9, '#bae6fd') + ball(100, 92, 9, '#bae6fd') + ball(78, 84, 9, '#bae6fd') + ball(122, 40, 9, '#bae6fd'), 100);
+  var figGlow = centred(go(56, 62, 24, VI) + gem(112, 62, RB) + path('M144,46 L156,38 M146,62 H160 M144,78 L156,86', RD, 4), 92);
+  var figBlue = centred(gem(76, 62, RB) + gem(134, 62, '#60a5fa'), 95);
 
   /* learning part 3 */
-  var figDrop = card('<path d="M88,24 H112 L104,42 H96 Z" fill="' + GY + '" stroke="' + INK + '" stroke-width="3"/><path d="M100,46 Q108,56 100,60 Q92,56 100,46 Z" fill="' + RB + '" stroke="' + INK + '" stroke-width="2"/>' + rect(86, 66, 28, 32, RB, 8) + sep(150), 126);
-  var figLaser = card(rect(58, 50, 60, 24, RB, 4) + path('M122,62 H160', RD, 6) + sep(178), 126);
+  var figDrop = centred('<path d="M88,24 H112 L104,42 H96 Z" fill="' + GY + '" stroke="' + INK + '" stroke-width="3"/><path d="M100,46 Q108,56 100,60 Q92,56 100,46 Z" fill="' + RB + '" stroke="' + INK + '" stroke-width="2"/>' + rect(86, 66, 28, 32, RB, 8), 100);
+  var figLaser = centred(rect(58, 50, 60, 24, RB, 4) + path('M122,62 H160', RD, 6), 90);
 
   /* questions */
   var figC1 = card(ball(68, 42, 8, '#e2e8f0') + ball(90, 42, 8, '#e2e8f0') + ball(112, 42, 8, '#e2e8f0') + ball(134, 42, 8, '#e2e8f0') + ball(68, 76, 8, '#e2e8f0') + ball(90, 76, 8, '#e2e8f0') + ball(112, 76, 8, '#e2e8f0') + ball(134, 76, 5, RB) + sep(164) + ques(282, 84), 126);
@@ -100,7 +103,7 @@
   var figA1 = card(gem(82, 58, RB) + rect(118, 38, 40, 50, '#fff', 3) + path('M126,52 H150 M126,64 H150', GY, 3) + sep(178) + ques(289, 84), 126);
   var figA2 = card(path('M62,40 H144 M62,62 H144', OR, 3) + path('M62,84 Q82,74 103,84 Q124,94 144,84', OR, 3) + sep(164) + ques(282, 84), 126);
   var figA3 = card(path('M64,36 Q64,86 100,86 Q136,86 136,36', GY, 4) + ball(100, 82, 12, RB) + sep(160) + ques(280, 84), 126);
-  var figSummary = card(go(56, 40, 22, VI) + go(56, 60, 22, GN) + go(56, 80, 22, RD) + gem(110, 62, RB) + go(140, 60, 26, RD) + sep(184), 126);
+  var figSummary = centred(go(56, 40, 22, VI) + go(56, 60, 22, GN) + go(56, 80, 22, RD) + gem(110, 62, RB) + go(140, 60, 26, RD), 89);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

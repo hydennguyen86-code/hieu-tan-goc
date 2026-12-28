@@ -74,20 +74,23 @@
   function cup(x, c) { return shape('M' + (x - 22) + ',52 L' + (x - 17) + ',100 H' + (x + 17) + ' L' + (x + 22) + ',52 Z', c) + path('M' + (x - 25) + ',30 L' + (x - 17) + ',100 M' + (x + 25) + ',30 L' + (x + 17) + ',100', INK, 3); }
   function fish(x, y, c) { return shape('M' + (x - 16) + ',' + y + ' Q' + x + ',' + (y - 15) + ' ' + (x + 16) + ',' + y + ' L' + (x + 27) + ',' + (y - 9) + ' V' + (y + 9) + ' L' + (x + 16) + ',' + y + ' Q' + x + ',' + (y + 15) + ' ' + (x - 16) + ',' + y + ' Z', c) + ball(x - 7, y - 2, 1, INK); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card('<rect x="44" y="50" width="104" height="48" fill="#e0f2fe"/>' + path('M44,48 Q57,40 70,48 Q83,56 96,48 Q109,40 122,48 Q135,56 148,48', BL, 4) + path('M44,100 H148', '#92400e', 7) + sep(168) + fish(204, 64, '#fdba74') + path('M186,90 L232,38', RD, 6) + sep(252) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figGive = card(ball(66, 64, 17, '#fecaca') + arr(88, 126, 64, INK) + ball(148, 64, 17, '#bfdbfe') + sep(180) + big(212, 74, 'H⁺', RD, 30) + sep(246), 126);
-  var figPair = card(big(82, 74, 'NH₄⁺', RD, 28) + sep(126) + arr(140, 166, 52, INK) + path('M166,78 H140 M148,71 L140,78 L148,85', INK, 4) + sep(180) + big(218, 74, 'NH₃', BL, 28) + sep(258), 126);
-  var figWeak = card(big(76, 74, 'Cl⁻', INK, 28) + sep(112) + path('M130,64 H160', '#94a3b8', 6) + sep(178) + big(233, 74, 'CO₃²⁻', BL, 28) + sep(290) + big(324, 74, 'H⁺', RD, 28) + sep(358), 126);
+  var figGive = centred(ball(66, 64, 17, '#fecaca') + arr(88, 126, 64, INK) + ball(148, 64, 17, '#bfdbfe') + sep(180) + big(212, 74, 'H⁺', RD, 30), 62);
+  var figPair = centred(big(82, 74, 'NH₄⁺', RD, 28) + sep(126) + arr(140, 166, 52, INK) + path('M166,78 H140 M148,71 L140,78 L148,85', INK, 4) + sep(180) + big(218, 74, 'NH₃', BL, 28), 53);
+  var figWeak = centred(big(76, 74, 'Cl⁻', INK, 28) + sep(112) + path('M130,64 H160', '#94a3b8', 6) + sep(178) + big(233, 74, 'CO₃²⁻', BL, 28) + sep(290) + big(324, 74, 'H⁺', RD, 28), 2);
 
   /* learning part 2 */
-  var figBase = card(big(82, 74, 'CO₃²⁻', BL, 28) + sep(140) + cup(178, '#86efac') + sep(216) + big(256, 74, 'OH⁻', BL, 28) + sep(298), 126);
-  var figAcid = card(big(76, 74, 'Al³⁺', RD, 28) + sep(126) + cup(164, '#fca5a5') + sep(202) + big(238, 74, 'H⁺', RD, 28) + sep(272), 126);
-  var figCalm = card(big(76, 74, 'Na⁺', INK, 28) + sep(114) + big(152, 74, 'Cl⁻', INK, 28) + sep(190) + cup(228, '#c4b5fd') + sep(266), 126);
+  var figBase = centred(big(82, 74, 'CO₃²⁻', BL, 28) + sep(140) + cup(178, '#86efac') + sep(216) + big(256, 74, 'OH⁻', BL, 28), 37);
+  var figAcid = centred(big(76, 74, 'Al³⁺', RD, 28) + sep(126) + cup(164, '#fca5a5') + sep(202) + big(238, 74, 'H⁺', RD, 28), 49);
+  var figCalm = centred(big(76, 74, 'Na⁺', INK, 28) + sep(114) + big(152, 74, 'Cl⁻', INK, 28) + sep(190) + cup(228, '#c4b5fd'), 47);
 
   /* where you meet it */
-  var figAlum = card(cup(74, '#d6a35c') + sep(110) + ball(136, 52, 9, '#fff') + ball(152, 60, 9, '#fff') + ball(138, 70, 9, '#fff') + ball(154, 78, 4, '#92400e') + ball(126, 84, 4, '#92400e') + sep(176) + cup(214, WT) + path('M200,97 H228', '#92400e', 5) + sep(250), 126);
+  var figAlum = centred(cup(74, '#d6a35c') + sep(110) + ball(136, 52, 9, '#fff') + ball(152, 60, 9, '#fff') + ball(138, 70, 9, '#fff') + ball(154, 78, 4, '#92400e') + ball(126, 84, 4, '#92400e') + sep(176) + cup(214, WT) + path('M200,97 H228', '#92400e', 5), 56);
   var figBuffer = card('<path d="M66,34 Q84,62 77,78 Q66,90 55,78 Q48,62 66,34 Z" fill="#ef4444" stroke="' + INK + '" stroke-width="3"/>' + sep(100) + path('M124,64 H196 M160,64 V98 M144,98 H176', INK, 5) + ball(130, 50, 11, '#fecaca') + ball(190, 50, 11, '#bfdbfe') + sep(218) + tick(250, 62), 126);
 
   /* questions */

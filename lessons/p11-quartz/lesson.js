@@ -75,21 +75,24 @@
   function chip(x) { return rect(x, 46, 36, 36, '#334155', 3) + path('M' + (x + 8) + ',40 V44 M' + (x + 18) + ',40 V44 M' + (x + 28) + ',40 V44 M' + (x + 8) + ',84 V88 M' + (x + 18) + ',84 V88 M' + (x + 28) + ',84 V88', INK, 3); }
   function gear(x) { return ball(x, 64, 17, GY) + ball(x, 64, 5, '#fff') + path('M' + x + ',40 V46 M' + x + ',82 V88 M' + (x - 24) + ',64 H' + (x - 18) + ' M' + (x + 18) + ',64 H' + (x + 24), INK, 5); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(clock(88) + sep(134) + big(267, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figPress = card(rect(62, 54, 50, 20, QZ, 3) + path('M87,34 V48 M80,42 L87,49 L94,42 M87,94 V80 M80,86 L87,79 L94,86', INK, 3) + bolt(126) + sep(168), 126);
-  var figBend = card(bolt(62) + arr(94, 110, 66) + path('M122,74 Q146,46 170,74', '#7c3aed', 11) + sep(188), 126);
-  var figFork = card(fork(94) + path('M76,38 Q70,50 76,62 M112,38 Q118,50 112,62', BL, 3) + sep(136), 126);
+  var figPress = centred(rect(62, 54, 50, 20, QZ, 3) + path('M87,34 V48 M80,42 L87,49 L94,42 M87,94 V80 M80,86 L87,79 L94,86', INK, 3) + bolt(126), 94);
+  var figBend = centred(bolt(62) + arr(94, 110, 66) + path('M122,74 Q146,46 170,74', '#7c3aed', 11), 82);
+  var figFork = centred(fork(94) + path('M76,38 Q70,50 76,62 M112,38 Q118,50 112,62', BL, 3), 106);
 
   /* learning part 2 */
-  var figHalf = card(path('M58,64 V50 H68 V64 H78 V50 H88 V64 H98 V50 H108 V64', BL, 3) + arr(116, 132, 64) + path('M140,64 V50 H160 V64 H180 V50 H190', RD, 3) + sep(206), 126);
-  var figFifteen = card(chip(62) + arr(106, 122, 64) + big(142, 74, '1', RD, 32) + sep(166), 126);
-  var figMotor = card(chip(60) + arr(102, 116, 64) + gear(146) + sep(186), 126);
+  var figHalf = centred(path('M58,64 V50 H68 V64 H78 V50 H88 V64 H98 V50 H108 V64', BL, 3) + arr(116, 132, 64) + path('M140,64 V50 H160 V64 H180 V50 H190', RD, 3), 76);
+  var figFifteen = centred(chip(62) + arr(106, 122, 64) + big(142, 74, '1', RD, 32), 95);
+  var figMotor = centred(chip(60) + arr(102, 116, 64) + gear(146), 85);
 
   /* learning part 3 */
-  var figTemp = card(clock(88) + path('M60,42 Q50,64 60,86 M116,42 Q126,64 116,86', OR, 4) + sep(142), 126);
-  var figElse = card(rect(62, 40, 24, 32, '#e2e8f0', 6) + path('M66,80 Q74,86 82,80 M60,88 Q74,97 88,88', BL, 3) + bolt(108) + sep(150), 126);
+  var figTemp = centred(clock(88) + path('M60,42 Q50,64 60,86 M116,42 Q126,64 116,86', OR, 4), 112);
+  var figElse = centred(rect(62, 40, 24, 32, '#e2e8f0', 6) + path('M66,80 Q74,86 82,80 M60,88 Q74,97 88,88', BL, 3) + bolt(108), 104);
 
   /* questions */
   var figC1 = card(rect(62, 58, 58, 32, '#e2e8f0', 5) + ball(80, 74, 8, INK) + ball(104, 74, 8, INK) + path('M91,50 V38 M80,48 L74,40 M102,48 L108,40', OR, 4) + sep(142) + big(271, 84, '?', RED, 54), 126);
@@ -103,7 +106,7 @@
   var figA1 = card(rect(60, 62, 64, 28, '#e2e8f0', 5) + path('M72,52 Q64,44 72,36 M92,52 Q84,44 92,36 M112,52 Q104,44 112,36', GN, 4) + sep(144) + big(272, 84, '?', RED, 54), 126);
   var figA2 = card(rect(62, 46, 44, 44, RD, 8) + '<path d="M58,46 H110" fill="none" stroke="' + YE + '" stroke-width="8"/>' + path('M118,38 L138,56', INK, 5) + sep(156) + big(278, 84, '?', RED, 54), 126);
   var figA3 = card(clock(86) + clock(152, OR) + sep(198) + big(299, 84, '?', RED, 54), 126);
-  var figSummary = card(fork(76) + arr(94, 108, 64) + chip(118) + arr(162, 176, 64) + clock(212) + sep(256), 126);
+  var figSummary = centred(fork(76) + arr(94, 108, 64) + chip(118) + arr(162, 176, 64) + clock(212), 48);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

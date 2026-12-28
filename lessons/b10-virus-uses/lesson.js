@@ -77,21 +77,24 @@
   function wave(x, y, c) { return path('M' + x + ',' + y + ' Q' + (x + 8) + ',' + (y - 13) + ' ' + (x + 16) + ',' + y + ' Q' + (x + 24) + ',' + (y + 13) + ' ' + (x + 32) + ',' + y, c, 5); }
   function pill(x, y) { return rect(x, y, 20, 18, '#fca5a5', 4) + rect(x + 20, y, 20, 18, '#fff', 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(rect(50, 60, 110, 18, '#e2e8f0', 4) + ball(68, 48, 10, '#fed7aa') + rect(80, 44, 74, 16, '#bfdbfe', 6) + path('M54,80 V100 M156,80 V100', INK, 4) + sep(182) + pill(202, 36) + pill(202, 72) + path('M198,98 L248,28', RD, 5) + sep(270) + big(332, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figPhage = card(phage(80, 40) + germ(50, 78, 62) + sep(140) + phage(182, 40) + ball(182, 92, 14, '#fed7aa') + path('M206,40 L226,60 M226,40 L206,60', RD, 5) + sep(248), 126);
-  var figBurst = card(phage(80, 38) + germ(50, 76, 62) + arr(126, 150, 64, GN) + path('M166,92 Q164,76 180,76 M196,74 L204,66 M212,76 Q230,76 228,92 M222,104 H176', INK, 4) + phage(180, 34) + phage(220, 34) + sep(250), 126);
-  var figFit = card(phage(78, 40) + rect(54, 78, 48, 24, '#bbf7d0', 12, GN, 4) + sep(124) + rect(142, 28, 48, 24, '#dbeafe', 12, INK, 4) + rect(142, 74, 48, 24, '#fef9c3', 12, INK, 4) + sep(210), 126);
+  var figPhage = centred(phage(80, 40) + germ(50, 78, 62) + sep(140) + phage(182, 40) + ball(182, 92, 14, '#fed7aa') + path('M206,40 L226,60 M226,40 L206,60', RD, 5), 62);
+  var figBurst = centred(phage(80, 38) + germ(50, 76, 62) + arr(126, 150, 64, GN) + path('M166,92 Q164,76 180,76 M196,74 L204,66 M212,76 Q230,76 228,92 M222,104 H176', INK, 4) + phage(180, 34) + phage(220, 34), 58);
+  var figFit = centred(phage(78, 40) + rect(54, 78, 48, 24, '#bbf7d0', 12, GN, 4) + sep(124) + rect(142, 28, 48, 24, '#dbeafe', 12, INK, 4) + rect(142, 74, 48, 24, '#fef9c3', 12, INK, 4), 78);
 
   /* learning part 2 */
-  var figSpray = card(leaf(52, 66, '#bbf7d0') + ball(74, 62, 3, RD) + ball(92, 72, 3, RD) + ball(98, 56, 3, RD) + sep(136) + worm(162, 66, '#86efac') + sep(238), 126);
-  var figSick = card(worm(62, 66, '#a3a3a3') + arr(134, 160, 64, GN) + ball(178, 44, 3, RD) + ball(190, 58, 3, RD) + ball(176, 72, 3, RD) + ball(192, 84, 3, RD) + sep(210) + worm(234, 66, '#86efac') + sep(310), 126);
-  var figSpare = card(rect(56, 50, 44, 28, '#fde047', 14, INK, 3) + path('M70,50 V78 M84,50 V78', INK, 4) + ball(72, 36, 9, '#e0f2fe') + ball(90, 36, 9, '#e0f2fe') + tick(124, 92) + sep(160) + ball(196, 44, 12, '#fed7aa') + path('M178,98 Q178,64 196,64 Q214,64 214,98', INK, 4) + tick(238, 92) + sep(272), 126);
+  var figSpray = centred(leaf(52, 66, '#bbf7d0') + ball(74, 62, 3, RD) + ball(92, 72, 3, RD) + ball(98, 56, 3, RD) + sep(136) + worm(162, 66, '#86efac'), 65);
+  var figSick = centred(worm(62, 66, '#a3a3a3') + arr(134, 160, 64, GN) + ball(178, 44, 3, RD) + ball(190, 58, 3, RD) + ball(176, 72, 3, RD) + ball(192, 84, 3, RD) + sep(210) + worm(234, 66, '#86efac'), 29);
+  var figSpare = centred(rect(56, 50, 44, 28, '#fde047', 14, INK, 3) + path('M70,50 V78 M84,50 V78', INK, 4) + ball(72, 36, 9, '#e0f2fe') + ball(90, 36, 9, '#e0f2fe') + tick(124, 92) + sep(160) + ball(196, 44, 12, '#fed7aa') + path('M178,98 Q178,64 196,64 Q214,64 214,98', INK, 4) + tick(238, 92), 45);
 
   /* learning part 3 */
-  var figCarry = card(ball(82, 64, 28, '#fef3c7') + wave(66, 64, RD) + sep(128) + ball(176, 64, 28, '#fef3c7') + wave(160, 64, GN) + arr(214, 238, 64, GN) + rect(250, 34, 70, 60, '#fff', 28, INK, 4) + wave(269, 64, GN) + sep(342), 126);
-  var figVac = card(rect(56, 52, 56, 22, '#e0f2fe', 4) + path('M112,63 H138 M56,63 H44 M44,52 V74', INK, 4) + sep(158) + ball(208, 64, 24, '#fff') + path('M208,40 V30 M225,47 L232,40 M232,64 H242 M191,47 L184,40 M184,64 H174', GN, 5) + sep(262), 126);
+  var figCarry = centred(ball(82, 64, 28, '#fef3c7') + wave(66, 64, RD) + sep(128) + ball(176, 64, 28, '#fef3c7') + wave(160, 64, GN) + arr(214, 238, 64, GN) + rect(250, 34, 70, 60, '#fff', 28, INK, 4) + wave(269, 64, GN), 13);
+  var figVac = centred(rect(56, 52, 56, 22, '#e0f2fe', 4) + path('M112,63 H138 M56,63 H44 M44,52 V74', INK, 4) + sep(158) + ball(208, 64, 24, '#fff') + path('M208,40 V30 M225,47 L232,40 M232,64 H242 M191,47 L184,40 M184,64 H174', GN, 5), 57);
 
   /* questions */
   var figC1 = card(path('M56,30 V98 H168', INK, 4) + path('M62,40 Q84,46 96,80 Q112,98 126,80 Q138,52 162,44', BL, 5) + sep(192) + big(300, 84, '?', RED, 54), 126);

@@ -76,20 +76,23 @@
   function lobe(x, y) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="12" ry="9" fill="' + LP + '" stroke="#7c3aed" stroke-width="3"/>' + el(x - 4, y) + el(x + 4, y); }
   function balloon(x, y, c) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="13" ry="16" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(balloon(64, 50, '#f87171') + path('M64,66 V96', INK, 3) + balloon(98, 50, '#fde047') + path('M98,66 V96', INK, 3) + balloon(132, 50, '#4ade80') + path('M132,66 V96', INK, 3) + balloon(166, 50, '#60a5fa') + path('M166,66 V96', INK, 3) + sep(196) + path('M214,64 Q230,40 246,64 Q230,88 214,64 M238,56 L258,44 M238,72 L258,84', INK, 4) + sep(276) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figLewis = card(ball(66, 64, 14, '#fca5a5') + path('M81,64 H105', INK, 5) + ball(120, 64, 14, '#fff') + sep(148) + ball(182, 64, 14, '#fca5a5') + el(176, 42) + el(188, 42) + sep(212), 126);
-  var figPush = card(mol(86, 64, LINE, '#cbd5e1', '#fde68a') + sep(138) + mol(182, 66, TRI, '#cbd5e1', '#fde68a') + sep(226) + mol(272, 64, TET, '#cbd5e1', '#fde68a') + sep(318), 126);
-  var figAngle = card(big(68, 78, '180°', INK, 28) + sep(118) + big(162, 78, '120°', INK, 28) + sep(206) + big(262, 78, '≈110°', INK, 28) + sep(318), 126);
+  var figLewis = centred(ball(66, 64, 14, '#fca5a5') + path('M81,64 H105', INK, 5) + ball(120, 64, 14, '#fff') + sep(148) + ball(182, 64, 14, '#fca5a5') + el(176, 42) + el(188, 42), 76);
+  var figPush = centred(mol(86, 64, LINE, '#cbd5e1', '#fde68a') + sep(138) + mol(182, 66, TRI, '#cbd5e1', '#fde68a') + sep(226) + mol(272, 64, TET, '#cbd5e1', '#fde68a'), 22);
+  var figAngle = centred(big(68, 78, '180°', INK, 28) + sep(118) + big(162, 78, '120°', INK, 28) + sep(206) + big(262, 78, '≈110°', INK, 28), 32);
 
   /* learning part 2 */
-  var figWater = card(mol(84, 60, BENT, '#fca5a5', '#fff') + lobe(68, 34) + lobe(100, 34) + sep(132) + path('M154,44 L176,86 L198,44', INK, 7) + sep(220), 126);
-  var figAmmo = card(mol(84, 62, PYR, '#93c5fd', '#fff') + lobe(84, 36) + sep(132) + '<path d="M150,94 L176,38 L202,94 Z" fill="#bfdbfe" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' + sep(220), 126);
-  var figHybrid = card(ball(62, 64, 14, '#fde68a') + '<path d="M98,62 Q82,42 98,32 Q114,42 98,62 Q114,86 98,96 Q82,86 98,62 Z" fill="#a5f3fc" stroke="' + INK + '" stroke-width="3"/>' + sep(124) + arr(136, 160, 64, INK) + sep(172) + '<path d="M212,66 Q198,46 212,32 Q226,46 212,66 Q190,68 184,84 Q202,92 212,66 Q222,92 240,84 Q234,68 212,66 Z" fill="#bbf7d0" stroke="' + INK + '" stroke-width="3"/>' + sep(254), 126);
+  var figWater = centred(mol(84, 60, BENT, '#fca5a5', '#fff') + lobe(68, 34) + lobe(100, 34) + sep(132) + path('M154,44 L176,86 L198,44', INK, 7), 75);
+  var figAmmo = centred(mol(84, 62, PYR, '#93c5fd', '#fff') + lobe(84, 36) + sep(132) + '<path d="M150,94 L176,38 L202,94 Z" fill="#bfdbfe" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>', 75);
+  var figHybrid = centred(ball(62, 64, 14, '#fde68a') + '<path d="M98,62 Q82,42 98,32 Q114,42 98,62 Q114,86 98,96 Q82,86 98,62 Z" fill="#a5f3fc" stroke="' + INK + '" stroke-width="3"/>' + sep(124) + arr(136, 160, 64, INK) + sep(172) + '<path d="M212,66 Q198,46 212,32 Q226,46 212,66 Q190,68 184,84 Q202,92 212,66 Q222,92 240,84 Q234,68 212,66 Z" fill="#bbf7d0" stroke="' + INK + '" stroke-width="3"/>', 56);
 
   /* where you meet it */
-  var figSmell = card(mol(82, 64, TET, '#cbd5e1', '#86efac') + sep(126) + path('M168,34 Q160,58 148,74 Q146,88 164,88 H182', INK, 5) + path('M190,86 Q198,78 206,86 M190,72 Q198,64 206,72', GN, 4) + sep(224), 126);
+  var figSmell = centred(mol(82, 64, TET, '#cbd5e1', '#86efac') + sep(126) + path('M168,34 Q160,58 148,74 Q146,88 164,88 H182', INK, 5) + path('M190,86 Q198,78 206,86 M190,72 Q198,64 206,72', GN, 4), 75);
   var figDrug = card('<ellipse cx="72" cy="64" rx="24" ry="14" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + path('M72,51 V77', INK, 3) + sep(110) + rect(126, 38, 62, 44, '#1e293b', 4) + mol(157, 62, [[-14, 8], [14, 8], [0, -14]], '#cbd5e1', '#fde68a', 4) + path('M157,84 V96 M140,98 H174', INK, 4) + sep(204) + tick(236, 62), 126);
 
   /* questions */

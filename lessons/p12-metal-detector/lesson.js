@@ -73,21 +73,24 @@
   function coil(x, y) { return oval(x, y, 34, 9, INK, 5); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(coil(100, 34) + keyy(84, 82) + path('M54,24 L44,16 M146,24 L156,16', OR, 4) + sep(178) + ques(289, 84), 126);
 
   /* learning part 1 */
-  var figSend = card(coil(100, 34) + path('M80,50 V100 M100,50 V106 M120,50 V100', BL, 3.5) + sep(158), 126);
-  var figSwirl = card(oval(100, 70, 42, 22, INK, 4, BR) + oval(100, 70, 28, 13, RD, 4) + oval(100, 70, 13, 5, RD, 3.5) + sep(166), 126);
-  var figReply = card(coil(100, 28) + path('M82,64 V46 M100,64 V46 M118,64 V46', RD, 3.5) + oval(100, 84, 36, 15, INK, 4, BR) + sep(158), 126);
+  var figSend = centred(coil(100, 34) + path('M80,50 V100 M100,50 V106 M120,50 V100', BL, 3.5), 100);
+  var figSwirl = centred(oval(100, 70, 42, 22, INK, 4, BR) + oval(100, 70, 28, 13, RD, 4) + oval(100, 70, 13, 5, RD, 3.5), 100);
+  var figReply = centred(coil(100, 28) + path('M82,64 V46 M100,64 V46 M118,64 V46', RD, 3.5) + oval(100, 84, 36, 15, INK, 4, BR), 100);
 
   /* learning part 2 */
-  var figKinds = card(path('M60,96 V24 M60,60 H146', GY, 2.5) + path('M60,60 Q74,24 88,60 Q102,96 116,60 Q130,24 144,60', BL, 4) + path('M72,60 Q86,30 100,60 Q114,90 128,60 Q136,42 146,42', RD, 4) + sep(168), 126);
-  var figFar = card(coil(96, 24) + ball(72, 56, 9, BR) + ball(120, 100, 9, BR) + path('M72,38 V42 M120,38 V86', GY, 3) + sep(158), 126);
-  var figFreq = card(path('M56,36 Q78,12 100,36 Q122,60 144,36', BL, 4) + path('M56,88 Q61,66 67,88 Q72,110 78,88 Q83,66 89,88 Q94,110 100,88 Q105,66 111,88 Q116,110 122,88 Q127,66 133,88 Q138,110 144,88', OR, 3.5) + sep(166), 126);
+  var figKinds = centred(path('M60,96 V24 M60,60 H146', GY, 2.5) + path('M60,60 Q74,24 88,60 Q102,96 116,60 Q130,24 144,60', BL, 4) + path('M72,60 Q86,30 100,60 Q114,90 128,60 Q136,42 146,42', RD, 4), 97);
+  var figFar = centred(coil(96, 24) + ball(72, 56, 9, BR) + ball(120, 100, 9, BR) + path('M72,38 V42 M120,38 V86', GY, 3), 104);
+  var figFreq = centred(path('M56,36 Q78,12 100,36 Q122,60 144,36', BL, 4) + path('M56,88 Q61,66 67,88 Q72,110 78,88 Q83,66 89,88 Q94,110 100,88 Q105,66 111,88 Q116,110 122,88 Q127,66 133,88 Q138,110 144,88', OR, 3.5), 100);
 
   /* learning part 3 */
-  var figGate = card(path('M72,106 V20 H128 V106', INK, 7) + path('M72,40 H84 M72,64 H84 M72,88 H84', OR, 5) + ball(106, 48, 8, '#fcd9b6') + path('M106,57 V82 L98,102 M106,82 L114,102', INK, 4) + sep(156), 126);
-  var figBelt = card(path('M70,76 V26 H132 V76', INK, 6) + path('M56,92 H150', GY, 8) + rect(88, 62, 26, 22, '#fde68a', 4) + sep(172), 126);
+  var figGate = centred(path('M72,106 V20 H128 V106', INK, 7) + path('M72,40 H84 M72,64 H84 M72,88 H84', OR, 5) + ball(106, 48, 8, '#fcd9b6') + path('M106,57 V82 L98,102 M106,82 L114,102', INK, 4), 100);
+  var figBelt = centred(path('M70,76 V26 H132 V76', INK, 6) + path('M56,92 H150', GY, 8) + rect(88, 62, 26, 22, '#fde68a', 4), 97);
 
   /* questions */
   var figC1 = card(coil(92, 34) + path('M66,72 H118', BL, 4) + keyy(72, 96) + sep(160) + ques(280, 84), 126);
@@ -101,7 +104,7 @@
   var figA1 = card(path('M64,106 V22 H112 V106', INK, 7) + '<path d="M138,84 Q112,62 124,48 Q134,40 138,54 Q142,40 152,48 Q164,62 138,84 Z" fill="' + RD + '" stroke="' + INK + '" stroke-width="3"/>' + sep(178) + ques(289, 84), 126);
   var figA2 = card(ball(68, 60, 10, '#fcd9b6') + path('M88,46 Q96,60 88,74 M100,38 Q112,60 100,82', BL, 4) + '<path d="M128,18 H152 V106 H122 L132,84 L122,62 L134,40 Z" fill="' + GY + '" stroke="' + INK + '" stroke-width="3"/>' + sep(172) + ques(286, 84), 126);
   var figA3 = card(path('M56,62 H146', '#a16207', 5) + coil(100, 34) + oval(100, 90, 26, 12, INK, 4, GY) + sep(166) + ques(283, 84), 126);
-  var figSummary = card(coil(100, 28) + path('M82,64 V46 M100,64 V46 M118,64 V46', RD, 3.5) + oval(100, 84, 36, 15, INK, 4, BR) + sep(158), 126);
+  var figSummary = centred(coil(100, 28) + path('M82,64 V46 M100,64 V46 M118,64 V46', RD, 3.5) + oval(100, 84, 36, 15, INK, 4, BR), 100);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

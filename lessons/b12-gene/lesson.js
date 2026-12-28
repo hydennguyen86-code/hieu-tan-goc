@@ -71,6 +71,9 @@
   function ribo(x, y) { return '<path d="M' + (x - 32) + ',' + (y - 2) + ' Q' + x + ',' + (y - 58) + ' ' + (x + 32) + ',' + (y - 2) + ' Z" fill="#fcd34d" stroke="' + INK + '" stroke-width="3"/>' + '<path d="M' + (x - 26) + ',' + (y + 8) + ' H' + (x + 26) + ' Q' + x + ',' + (y + 34) + ' ' + (x - 26) + ',' + (y + 8) + ' Z" fill="#fde68a" stroke="' + INK + '" stroke-width="3"/>'; }
   function rod(x, y, c) { return tile(x, y, 72, 30, c) + path('M' + (x + 14) + ',' + (y + 15) + ' H' + (x + 58), BL, 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(rod(36, 48, '#bbf7d0') + go(122, 62, 160, 62, INK) + tile(190, 34, 40, 64, '#e0f2fe') + tile(198, 20, 24, 14, '#94a3b8') + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
@@ -93,7 +96,7 @@
   var figP1 = card(big(136, 50, 'TAC GGA CTT', BL, 26) + big(136, 98, 'ATG CCT GAA', OR, 26) + sep(246) + big(334, 84, '?', RED, 54), 126);
   var figP2 = card(big(66, 74, 'GAA', OR, 32) + go(108, 62, 148, 62, INK) + big(196, 74, 'GAG', OR, 32) + big(334, 84, '?', RED, 54), 126);
   var figP3 = card(path('M24,84 H176', OR, 7) + ribo(96, 82) + tile(206, 48, 52, 26, '#ef4444') + big(334, 84, '?', RED, 54), 126);
-  var figP4 = card(path('M30,62 H230', OR, 8) + big(334, 84, '?', RED, 54) + sep(256), 126);
+  var figP4 = centred(path('M30,62 H230', OR, 8) + big(334, 84, '?', RED, 54), 11);
   var figP5 = card(big(66, 80, 'A', INK, 46) + sep(130) + big(196, 80, 'B', INK, 46) + sep(262) + big(328, 80, 'C', INK, 46), 126);
   var figP6 = card(chn(38, 62) + sep(144) + dot(200, 62, 32, '#fff') + path('M200,62 V40 M200,62 L216,70', INK, 5) + big(334, 84, '?', RED, 54), 126);
   var figA1 = card(tile(46, 18, 54, 90, '#1e293b') + tile(52, 28, 42, 66, '#e0f2fe') + path('M60,44 H86 M60,58 H86 M60,72 H78', INK, 4) + sep(136) + kid(186, 36, 0.95) + big(334, 84, '?', RED, 54), 126);

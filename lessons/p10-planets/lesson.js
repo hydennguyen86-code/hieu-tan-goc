@@ -78,21 +78,24 @@
   function star4(x, y, k) { return '<path d="M' + x + ',' + (y - k) + ' L' + (x + k / 4) + ',' + (y - k / 4) + ' L' + (x + k) + ',' + y + ' L' + (x + k / 4) + ',' + (y + k / 4) + ' L' + x + ',' + (y + k) + ' L' + (x - k / 4) + ',' + (y + k / 4) + ' L' + (x - k) + ',' + y + ' L' + (x - k / 4) + ',' + (y - k / 4) + ' Z" fill="#fef9c3"/>'; }
   function hunter(x, y) { return [[-14, -24], [12, -22], [-5, 0], [0, 1], [5, 2], [-12, 24], [14, 22]].map(function (p) { return pt(x + p[0], y + p[1], 3); }).join(''); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(sky(46, 190) + path('M66,76 H140 Q168,76 160,62 Q152,50 128,54 H112 Q92,52 100,42 Q106,36 124,36 H214', '#fdba74', 5) + pt(80, 40, 2) + pt(204, 86, 2) + pt(180, 58, 2) + pt(56, 58, 2) + sep(256) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figDaily = card(ball(74, 64, 20, '#93c5fd') + path('M46,76 Q74,108 102,76 M92,78 L103,74 L104,86', RD, 4) + sep(122) + path('M138,96 H226 M146,90 Q182,8 218,90', '#94a3b8', 3) + ball(182, 49, 10, SUN) + arr(196, 216, 40, ORANGE) + sep(244), 126);
-  var figMonth = card(ball(74, 64, 14, '#93c5fd') + ringo(74, 64, 32, '#94a3b8') + ball(102, 48, 7, '#e2e8f0') + sep(128) + ball(158, 64, 19, '#fff') + path('M158,52 V64 H167', INK, 4) + arr(188, 210, 64, BL) + sep(224), 126);
-  var figYear = card(ringo(82, 64, 32, '#94a3b8') + ball(82, 64, 10, SUN) + ball(50, 64, 7, '#60a5fa') + ball(114, 64, 7, '#60a5fa') + sep(134) + sky(146, 50) + hunter(171, 63) + sep(208) + sky(220, 50) + path('M232,44 L246,52 L250,72 L262,82', '#94a3b8', 2) + pt(232, 44, 3) + pt(246, 52, 3) + pt(250, 72, 3) + pt(262, 82, 3) + sep(282), 126);
+  var figDaily = centred(ball(74, 64, 20, '#93c5fd') + path('M46,76 Q74,108 102,76 M92,78 L103,74 L104,86', RD, 4) + sep(122) + path('M138,96 H226 M146,90 Q182,8 218,90', '#94a3b8', 3) + ball(182, 49, 10, SUN) + arr(196, 216, 40, ORANGE), 64);
+  var figMonth = centred(ball(74, 64, 14, '#93c5fd') + ringo(74, 64, 32, '#94a3b8') + ball(102, 48, 7, '#e2e8f0') + sep(128) + ball(158, 64, 19, '#fff') + path('M158,52 V64 H167', INK, 4) + arr(188, 210, 64, BL), 74);
+  var figYear = centred(ringo(82, 64, 32, '#94a3b8') + ball(82, 64, 10, SUN) + ball(50, 64, 7, '#60a5fa') + ball(114, 64, 7, '#60a5fa') + sep(134) + sky(146, 50) + hunter(171, 63) + sep(208) + sky(220, 50) + path('M232,44 L246,52 L250,72 L262,82', '#94a3b8', 2) + pt(232, 44, 3) + pt(246, 52, 3) + pt(250, 72, 3) + pt(262, 82, 3), 44);
 
   /* learning part 2 */
-  var figWander = card(sky(46, 130) + pt(66, 44, 3) + pt(98, 78, 3) + pt(150, 40, 3) + pt(160, 84, 3) + pt(142, 62, 4, '#92400e') + pt(120, 59, 4, '#c2410c') + pt(98, 56, 5, '#fb923c') + pt(76, 53, 7, '#fdba74') + sep(192), 126);
-  var figPass = card(ringo(84, 64, 22, '#93c5fd') + ringo(84, 64, 37, '#fca5a5') + ball(84, 64, 8, SUN) + ball(106, 64, 6, BL) + ball(120, 58, 5, RD) + sep(140) + ball(166, 82, 9, BL) + arr(178, 218, 82, BL) + ball(166, 46, 8, RD) + arr(178, 196, 46, RD) + sep(232), 126);
-  var figInner = card(ball(80, 64, 14, SUN) + ringo(80, 64, 26, '#94a3b8') + ball(80, 38, 6, '#fef08a') + sep(122) + path('M146,64 L214,40 M146,64 L214,88', '#94a3b8', 3) + ball(146, 64, 9, BL) + ball(208, 64, 10, SUN) + sep(236), 126);
+  var figWander = centred(sky(46, 130) + pt(66, 44, 3) + pt(98, 78, 3) + pt(150, 40, 3) + pt(160, 84, 3) + pt(142, 62, 4, '#92400e') + pt(120, 59, 4, '#c2410c') + pt(98, 56, 5, '#fb923c') + pt(76, 53, 7, '#fdba74'), 89);
+  var figPass = centred(ringo(84, 64, 22, '#93c5fd') + ringo(84, 64, 37, '#fca5a5') + ball(84, 64, 8, SUN) + ball(106, 64, 6, BL) + ball(120, 58, 5, RD) + sep(140) + ball(166, 82, 9, BL) + arr(178, 218, 82, BL) + ball(166, 46, 8, RD) + arr(178, 196, 46, RD), 67);
+  var figInner = centred(ball(80, 64, 14, SUN) + ringo(80, 64, 26, '#94a3b8') + ball(80, 38, 6, '#fef08a') + sep(122) + path('M146,64 L214,40 M146,64 L214,88', '#94a3b8', 3) + ball(146, 64, 9, BL) + ball(208, 64, 10, SUN), 64);
 
   /* looking up */
   var figModel = card(ringo(76, 64, 30, '#94a3b8') + ball(76, 64, 8, '#93c5fd') + ringo(106, 64, 11, '#94a3b8') + ball(106, 53, 5, RD) + sep(134) + ringo(172, 64, 20, '#94a3b8') + ringo(172, 64, 33, '#94a3b8') + ball(172, 64, 9, SUN) + ball(192, 64, 5, BL) + ball(148, 41, 5, RD) + sep(222) + tick(254, 62), 126);
-  var figTell = card(sky(46, 58) + star4(75, 63, 20) + sep(118) + sky(132, 58) + pt(161, 63, 12, '#fdba74') + sep(204) + sky(218, 58) + path('M228,90 L262,42', '#94a3b8', 3) + pt(263, 40, 6) + sep(290), 126);
+  var figTell = centred(sky(46, 58) + star4(75, 63, 20) + sep(118) + sky(132, 58) + pt(161, 63, 12, '#fdba74') + sep(204) + sky(218, 58) + path('M228,90 L262,42', '#94a3b8', 3) + pt(263, 40, 6), 39);
 
   /* questions */
   var figC1 = card(sky(46, 58) + hunter(75, 63) + sep(118) + sky(132, 58) + path('M148,50 L174,76 M174,50 L148,76', RD, 6) + sep(204) + big(334, 84, '?', RED, 54), 126);
