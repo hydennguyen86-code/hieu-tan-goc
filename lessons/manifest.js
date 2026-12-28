@@ -2862,6 +2862,18 @@ KL.defineManifest({
     { id: 'b11-yawn', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Cái ngáp chạy quanh lớp', en: 'The yawn that ran round the class' },
       ref: { vi: 'Sinh học 11 · Cảm ứng: ngáp và ngáp lây (mở rộng)', en: 'Biology 11 · Responding to stimuli: yawning (extension)' },
-      prerequisites: ['b11-nerve', 'b11-sleep'], related: ['b11-hiccup', 'b11-behavior'] }
+      prerequisites: ['b11-nerve', 'b11-sleep'], related: ['b11-hiccup', 'b11-behavior'] },
+    { id: 'p10-catfall', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Con mèo lật người giữa không trung', en: 'The cat that flips in mid-air' },
+      ref: { vi: 'Vật lí 10 · Chuyển động tròn: mèo rơi (mở rộng)', en: 'Physics 10 · Circular motion: the falling cat (extension)' },
+      prerequisites: ['p10-momentum', 'p10-circular'], related: ['p10-gyro', 'p10-stability'] },
+    { id: 'c12-shrimp', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Con tôm xám đổi áo trong nồi', en: 'The grey shrimp that changes coat in the pot' },
+      ref: { vi: 'Hoá học 12 · Protein: vì sao tôm luộc đỏ (mở rộng)', en: 'Chemistry 12 · Protein: why boiled shrimp turn red (extension)' },
+      prerequisites: ['c12-protein'], related: ['c12-jelly', 'c12-maillard'] },
+    { id: 'b11-tickle', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Tự cù mình mà chẳng nhột', en: 'The tickle you cannot give yourself' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: chuyện nhột (mở rộng)', en: 'Biology 11 · Animal responses: tickling (extension)' },
+      prerequisites: ['b11-nerve'], related: ['b11-pain', 'b11-carsick'] }
   ]
 });
