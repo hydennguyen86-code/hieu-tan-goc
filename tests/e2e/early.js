@@ -27,8 +27,9 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 's1-family-home', course: 'tnxh1', grade: 1 }, { id: 's1-school', course: 'tnxh1', grade: 1 },
   { id: 's1-healthy-body', course: 'tnxh1', grade: 1 }, { id: 's1-community', course: 'tnxh1', grade: 1 },
   { id: 's1-weather', course: 'tnxh1', grade: 1 }, { id: 's1-body-parts', course: 'tnxh1', grade: 1 },
+  { id: 's1-senses-care', course: 'tnxh1', grade: 1 },
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
-  { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
+  { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-make-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
   { id: 'm1-add-sub-100', course: 'toan1', grade: 1 }, { id: 'm1-clock-week', course: 'toan1', grade: 1 },
   { id: 'm1-length-cm', course: 'toan1', grade: 1 }, { id: 'm1-position', course: 'toan1', grade: 1 },
   { id: 'm1-solids', course: 'toan1', grade: 1 }, { id: 'm1-word-problems', course: 'toan1', grade: 1 },
@@ -756,6 +757,24 @@ async function explore(page, id) {
     await tap(page, '[data-role="tab-predict"]');
     await tap(page, '[data-role="guess-messy"]');
     await tap(page, '[data-role="pred-check"]');
+  } else if (id === 'm1-make-shapes') {
+    await listen(page);
+    const board = '[data-role="puzzle-svg"]';
+    await tap(page, '[data-role="slot-s2"]');        // piece 1 is facing the wrong way for space 2
+    assert.equal(await page.getAttribute(board, 'data-placed'), '0');
+    for (const k of ['slot-s1', 'btn-rotate', 'slot-s2']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-placed'), '2');
+    for (const k of ['board-boat', 'tab-predict', 'guess-no', 'pred-check']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute('[data-role="pred-svg"]', 'data-revealed'), '1');
+  } else if (id === 's1-senses-care') {
+    await listen(page);
+    const room = '[data-role="room-svg"]';
+    await tap(page, '[data-role="choice-close"]');
+    assert.equal(await page.getAttribute(room, 'data-fixed'), '0');
+    for (const k of ['choice-lamp', 'scene-sound', 'choice-lower', 'scene-hot', 'choice-cool', 'scene-sun', 'choice-hat']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute(room, 'data-solved'), '4');
+    for (const k of ['tab-predict', 'guess-louder', 'pred-check']) await tap(page, '[data-role="' + k + '"]');
+    assert.equal(await page.getAttribute('[data-role="pred-svg"]', 'data-revealed'), '1');
   } else if (id === 's1-weather') {
     await listen(page);
     const board = '[data-role="weather-svg"]';

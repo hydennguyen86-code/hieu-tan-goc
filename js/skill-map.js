@@ -1964,7 +1964,9 @@
     S('m1-so-identify', 'm1-solids', 'nhận ra khối lập phương, khối hộp chữ nhật', 'recognising cubes and cuboids', 'w-cube-vs-flat w-cuboid-pick p-size-err p-turn-whatif a-gift-box a-pencil-box'),
     S('m1-so-count', 'm1-solids', 'đếm khối trong hình ghép', 'counting cubes in a stack', 'p-count-cubes p-connect-count'),
     S('m1-wp-choose', 'm1-word-problems', 'chọn phép cộng hay phép trừ cho bài toán', 'choosing to add or subtract', 'w-what-asked w-pick-op p-trap-word a-books-20'),
-    S('m1-wp-answer', 'm1-word-problems', 'tính và trả lời đúng điều được hỏi', 'working out and answering what is asked', 'p-error-answer p-compute-10 p-connect-bond a-stickers-20')
+    S('m1-wp-answer', 'm1-word-problems', 'tính và trả lời đúng điều được hỏi', 'working out and answering what is asked', 'p-error-answer p-compute-10 p-connect-bond a-stickers-20'),
+    S('m1-ms-fit', 'm1-make-shapes', 'ghép khít và đếm miếng ghép', 'fitting pieces tightly and counting them', 'w-fit-gap w-missing p-count p-error'),
+    S('m1-ms-make', 'm1-make-shapes', 'xếp hình mới, cắt và gấp hình', 'making new shapes, cutting and folding', 'p-rearrange p-cut a-tile a-napkin')
   ];
   var toan2 = [
     S('m2-a20-add', 'm2-add-sub-20', 'cộng qua 10 bằng cách lấp đủ 10', 'adding across 10 by making 10', 'w-nine p-split p-nine p-teen a-eggs'),
@@ -2054,7 +2056,9 @@
     S('s1-we-observe', 's1-weather', 'nhận ra thời tiết và lúc thời tiết đổi', 'spotting the weather and when it changes', 'w-wind w-clouds p-change p-forecast'),
     S('s1-we-prepare', 's1-weather', 'chọn đồ và giữ an toàn theo thời tiết', 'choosing gear and staying safe in the weather', 'p-cloudy-water p-plan a-shade a-thunder'),
     S('s1-bp-parts', 's1-body-parts', 'gọi đúng tên và việc của từng bộ phận', 'naming body parts and what they do', 'c1 c2 p1 p2'),
-    S('s1-bp-team', 's1-body-parts', 'nhiều bộ phận phối hợp, mỗi người mỗi khác', 'body parts working together, and everyone being different', 'p3 p4 a1 a2')
+    S('s1-bp-team', 's1-body-parts', 'nhiều bộ phận phối hợp, mỗi người mỗi khác', 'body parts working together, and everyone being different', 'p3 p4 a1 a2'),
+    S('s1-se-habits', 's1-senses-care', 'thói quen giữ gìn năm giác quan', 'daily habits that look after our senses', 'w-tissue p-glasses p-soup-test p-skin-sun a-eye-rest'),
+    S('s1-se-help', 's1-senses-care', 'tránh nguy hiểm và báo người lớn sớm', 'avoiding harm and telling a grown-up early', 'w-ear-stuck p-ear-why a-blurry')
   ];
   var tnxh3 = [
     S('s3-pp-parts', 's3-plant-parts', 'chức năng của rễ, thân, lá, hoa, quả, hạt', 'jobs of roots, stem, leaves, flowers, fruit and seeds', 'c-roots c-minerals p-jobs p-water-path p-roots'),
