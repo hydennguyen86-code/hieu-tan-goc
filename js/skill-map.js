@@ -1908,7 +1908,11 @@
     S('m2-a100-add', 'm2-add-sub-100', 'cộng có nhớ trong phạm vi 100', 'adding with a carry within 100', 'w-carry p-forget p-no-carry p-align a-notebooks'),
     S('m2-a100-sub', 'm2-add-sub-100', 'trừ có nhớ trong phạm vi 100', 'subtracting by swapping a ten within 100', 'w-borrow p-sub a-pages'),
     S('m2-kl-mass', 'm2-kg-litre', 'cân đĩa và ki-lô-gam', 'the balance and kilograms', 'w-cotton p-pumpkin p-add-kg p-bags a-shopping'),
-    S('m2-kl-litre', 'm2-kg-litre', 'đo lượng nước bằng lít', 'measuring water in litres', 'w-tank p-vase a-water')
+    S('m2-kl-litre', 'm2-kg-litre', 'đo lượng nước bằng lít', 'measuring water in litres', 'w-tank p-vase a-water'),
+    S('m2-tm-mul', 'm2-times-2-5', 'hiểu phép nhân, dùng bảng 2 và bảng 5', 'understanding multiplication, using the 2s and 5s', 'w-mul-meaning p-unequal p-add-plate p-connect-add a-chopsticks'),
+    S('m2-tm-div', 'm2-times-2-5', 'chia đều và chia theo nhóm 2, nhóm 5', 'sharing equally and grouping by 2 or 5', 'w-div-share p-div-group a-notebooks'),
+    S('m2-nk-read', 'm2-numbers-1000', 'đọc, viết số đến 1 000 theo trăm, chục, đơn vị', 'reading and writing numbers to 1,000 by place value', 'w-place-zero p-after-399 p-connect-tens p-read-num a-seats'),
+    S('m2-nk-cmp', 'm2-numbers-1000', 'thêm một trăm và so sánh số có ba chữ số', 'adding a hundred and comparing 3-digit numbers', 'w-compare-place p-add-hundred a-pages')
   ];
   var tnxh2 = [
     S('s2-hb-home', 's2-habitats', 'con vật, cây hợp với nơi sống', 'how living things fit their homes', 'w-duck-feet p-water-plant p-crab p-both'),

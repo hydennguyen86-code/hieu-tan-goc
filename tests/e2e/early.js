@@ -21,11 +21,12 @@ const path = require('path');
 const L = require('./lib');
 
 // In unlock order: m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole (Toán 1, đợt 2).
-// Grade 2 (Toán 2, đợt 1): m2-more-less, m2-kg-litre and m2-add-sub-100 need m2-add-sub-20. Each grade runs with its own learner.
+// Grade 2 (Toán 2, đợt 1): m2-more-less, m2-kg-litre, m2-add-sub-100, m2-times-2-5 and m2-numbers-1000 need m2-add-sub-20. Each grade runs with its own learner.
 const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-senses', course: 'tnxh1', grade: 1 }, { id: 's1-sky', course: 'tnxh1', grade: 1 },
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
   { id: 'm2-add-sub-20', course: 'toan2', grade: 2 }, { id: 'm2-more-less', course: 'toan2', grade: 2 },
   { id: 'm2-kg-litre', course: 'toan2', grade: 2 }, { id: 'm2-add-sub-100', course: 'toan2', grade: 2 },
+  { id: 'm2-times-2-5', course: 'toan2', grade: 2 }, { id: 'm2-numbers-1000', course: 'toan2', grade: 2 },
   { id: 's2-habitats', course: 'tnxh2', grade: 2 }, { id: 's2-seasons', course: 'tnxh2', grade: 2 }];
 const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
 const LESSONS = (process.env.LESSONS ? ALL.filter((l) => process.env.LESSONS.split(',').indexOf(l.id) >= 0) : ALL).filter((l) => GRADES.indexOf(l.grade) >= 0);
@@ -306,6 +307,37 @@ async function explore(page, id) {
     await tap(page, '[data-role="break"]');
     await tap(page, '[data-role="take"]');
     assert.equal(await page.getAttribute(board, 'data-expr'), '52 − 17 = 35');
+  } else if (id === 'm2-times-2-5') {
+    await listen(page);
+    const board = '[data-role="pl-board"]';
+    await tap(page, '[data-role="size-5"]');
+    for (let i = 0; i < 3; i++) await tap(page, '[data-role="add-plate"]');
+    assert.equal(await page.getAttribute(board, 'data-total'), '20');
+    await tap(page, '[data-role="view-predict"]');
+    await tap(page, '[data-role="guess-8"]');   // a wrong guess: nothing is shown
+    await tap(page, '[data-role="reveal"]');
+    assert.equal(await page.getAttribute(board, 'data-revealed'), '0');
+    await tap(page, '[data-role="guess-12"]');
+    await tap(page, '[data-role="reveal"]');
+    assert.equal(await page.getAttribute(board, 'data-revealed'), '1');
+    await tap(page, '[data-role="view-share"]');
+    for (let i = 0; i < 5; i++) { await tap(page, '[data-role="deal-0"]'); await tap(page, '[data-role="deal-1"]'); }
+    assert.equal(await page.getAttribute(board, 'data-left'), '0');
+  } else if (id === 'm2-numbers-1000') {
+    await listen(page);
+    const board = '[data-role="bk-board"]';
+    assert.equal(await page.getAttribute(board, 'data-value'), '112');
+    for (let i = 0; i < 8; i++) await tap(page, '[data-role="add-o"]');   // 10 ones -> 1 ten
+    await tap(page, '[data-role="trade"]');
+    assert.equal(await page.getAttribute(board, 'data-value'), '120');
+    await tap(page, '[data-role="add-h"]');
+    for (let i = 0; i < 2; i++) await tap(page, '[data-role="sub-t"]');
+    for (let i = 0; i < 4; i++) await tap(page, '[data-role="add-o"]');
+    assert.equal(await page.getAttribute(board, 'data-value'), '204');
+    await tap(page, '[data-role="view-guess"]');
+    await tap(page, '[data-role="guess-430"]');
+    await tap(page, '[data-role="listen"]');
+    assert.equal(await page.getAttribute(board, 'data-revealed'), '1');
   } else if (id === 's1-sky') {
     await listen(page);
     const board = '[data-role="sky-board"]';
