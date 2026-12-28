@@ -1587,7 +1587,9 @@
     S('p10-gk-why', 'p10-woodpecker', 'biết điều gì làm cú cụng đầu nhẹ hay nặng', 'knowing what makes a knock soft or hard', 'p10gk-c1 p10gk-p1 p10gk-p2 p10gk-p3 p10gk-a1'),
     S('p10-gk-act', 'p10-woodpecker', 'biết giữ an toàn cho đầu', 'keeping heads safe', 'p10gk-c2 p10gk-p4 p10gk-p5 p10gk-p6 p10gk-a2 p10gk-a3'),
     S('p10-tm-why', 'p10-elevator', 'biết điều gì làm motor thang máy nặng hay nhẹ', 'knowing what makes lift motors work less', 'p10tm-c1 p10tm-p1 p10tm-p2 p10tm-p3 p10tm-a1'),
-    S('p10-tm-act', 'p10-elevator', 'biết đi thang máy an toàn', 'riding lifts safely', 'p10tm-c2 p10tm-p4 p10tm-p5 p10tm-p6 p10tm-a2 p10tm-a3')
+    S('p10-tm-act', 'p10-elevator', 'biết đi thang máy an toàn', 'riding lifts safely', 'p10tm-c2 p10tm-p4 p10tm-p5 p10tm-p6 p10tm-a2 p10tm-a3'),
+    S('p10-dn-why', 'p10-drone', 'biết điều gì giúp drone bay lâu hơn', 'knowing what keeps a drone up longer', 'p10dn-c1 p10dn-p1 p10dn-p2 p10dn-p3 p10dn-a1'),
+    S('p10-dn-act', 'p10-drone', 'biết lái drone an toàn', 'flying a drone safely', 'p10dn-c2 p10dn-p4 p10dn-p5 p10dn-p6 p10dn-a2 p10dn-a3')
   ];
 
   var hh10 = [
@@ -1638,7 +1640,9 @@
     S('c10-qd-why', 'c10-match', 'biết chất nào nằm ở đâu trong hộp diêm', 'knowing where each substance sits in a matchbox', 'c10qd-c1 c10qd-p1 c10qd-p2 c10qd-p3 c10qd-a1'),
     S('c10-qd-act', 'c10-match', 'biết việc nào với diêm là an toàn', 'knowing what is safe with matches', 'c10qd-c2 c10qd-p4 c10qd-p5 c10qd-p6 c10qd-a2 c10qd-a3'),
     S('c10-io-why', 'c10-iodate', 'nhận ra iodine đang ở dạng nào', 'telling which form iodine is in', 'c10io-c1 c10io-p1 c10io-p2 c10io-p3 c10io-a1'),
-    S('c10-io-act', 'c10-iodate', 'biết giữ muối i-ốt khỏi hao', 'knowing how to keep iodine in salt', 'c10io-c2 c10io-p4 c10io-p5 c10io-p6 c10io-a2 c10io-a3')
+    S('c10-io-act', 'c10-iodate', 'biết giữ muối i-ốt khỏi hao', 'knowing how to keep iodine in salt', 'c10io-c2 c10io-p4 c10io-p5 c10io-p6 c10io-a2 c10io-a3'),
+    S('c10-dk-why', 'c10-dryice', 'biết điều gì làm đá khô mau hết hay lâu hết', 'knowing what makes dry ice last', 'c10dk-c1 c10dk-p1 c10dk-p2 c10dk-p3 c10dk-a1'),
+    S('c10-dk-act', 'c10-dryice', 'biết giữ an toàn với đá khô', 'staying safe with dry ice', 'c10dk-c2 c10dk-p4 c10dk-p5 c10dk-p6 c10dk-a2 c10dk-a3')
   ];
 
   var sinh10 = [
@@ -2013,7 +2017,9 @@
     S('b11-tr-why', 'b11-bamboo', 'biết điều gì giúp cây tre con mọc được', 'knowing what helps bamboo seedlings', 'b11tr-c1 b11tr-p1 b11tr-p2 b11tr-p3 b11tr-a1'),
     S('b11-tr-act', 'b11-bamboo', 'biết đi trong rừng tre an toàn', 'walking safely in a bamboo grove', 'b11tr-c2 b11tr-p4 b11tr-p5 b11tr-p6 b11tr-a2 b11tr-a3'),
     S('b11-su-why', 'b11-jellyfish', 'biết điều gì làm vết sứa đốt đỡ hay nặng thêm', 'knowing what helps or worsens a sting', 'b11su-c1 b11su-p1 b11su-p2 b11su-p3 b11su-a1'),
-    S('b11-su-act', 'b11-jellyfish', 'biết giữ an toàn ở bãi biển có sứa', 'staying safe on a beach with jellyfish', 'b11su-c2 b11su-p4 b11su-p5 b11su-p6 b11su-a2 b11su-a3')
+    S('b11-su-act', 'b11-jellyfish', 'biết giữ an toàn ở bãi biển có sứa', 'staying safe on a beach with jellyfish', 'b11su-c2 b11su-p4 b11su-p5 b11su-p6 b11su-a2 b11su-a3'),
+    S('b11-do-why', 'b11-bat', 'biết điều gì giúp dơi bắt mồi trong đêm', 'knowing what helps a bat hunt at night', 'b11do-c1 b11do-p1 b11do-p2 b11do-p3 b11do-a1'),
+    S('b11-do-act', 'b11-bat', 'biết cư xử an toàn khi gặp dơi', 'staying safe around bats', 'b11do-c2 b11do-p4 b11do-p5 b11do-p6 b11do-a2 b11do-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
