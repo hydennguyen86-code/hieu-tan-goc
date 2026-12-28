@@ -233,7 +233,7 @@
         { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-power', 'p10-energy', 'p10-yoyo', 'p10-vault', 'p10-bow'] },
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
         { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular', 'p10-loop', 'p10-coriolis', 'p10-gyro'] },
-        { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure', 'p10-glass', 'p10-surface'] },
+        { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure', 'p10-siphon', 'p10-glass', 'p10-surface'] },
         { title: { vi: 'Chuyên đề · Trái Đất và bầu trời', en: 'Special topic · Earth and sky' }, ids: ['p10-tides', 'p10-planets'] },
         { title: { vi: 'Chuyên đề · Vật lí và môi trường', en: 'Special topic · Physics and the environment' }, ids: ['p10-climate'] }
       ] },
@@ -260,7 +260,7 @@
         { title: { vi: 'Chương 4 · Chuyển hoá năng lượng trong tế bào', en: 'Chapter 4 · Energy in the cell' }, ids: ['b10-enzyme', 'b10-respiration', 'b10-photosynthesis', 'b10-chemosynthesis'] },
         { title: { vi: 'Chương 5 · Chu kì tế bào và phân bào', en: 'Chapter 5 · The cell cycle and division' }, ids: ['b10-cell-cycle', 'b10-cancer', 'b10-meiosis', 'b10-cell-tech', 'b10-tail'] },
         { title: { vi: 'Chương 6 · Sinh học vi sinh vật', en: 'Chapter 6 · Microbes' }, ids: ['b10-microbes', 'b10-ferment', 'b10-gut', 'b10-odour'] },
-        { title: { vi: 'Chương 7 · Virus', en: 'Chapter 7 · Viruses' }, ids: ['b10-virus', 'b10-virus-uses'] },
+        { title: { vi: 'Chương 7 · Virus', en: 'Chapter 7 · Viruses' }, ids: ['b10-virus', 'b10-wart', 'b10-virus-uses'] },
         { title: { vi: 'Chuyên đề · Công nghệ enzyme', en: 'Special topic · Enzyme technology' }, ids: ['b10-enzyme-tech'] },
         { title: { vi: 'Chuyên đề · Vi sinh vật và môi trường', en: 'Special topic · Microbes and the environment' }, ids: ['b10-cleanup'] }
       ] },
@@ -278,7 +278,7 @@
     { id: 'hoahoc11', grade: 11, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 11', en: 'Grade 11 chemistry' },
       chapters: [
-        { title: { vi: 'Chương 1 · Cân bằng hoá học', en: 'Chapter 1 · Chemical equilibrium' }, ids: ['c11-equilibrium', 'c11-ph', 'c11-enamel', 'c11-salts', 'c11-titration'] },
+        { title: { vi: 'Chương 1 · Cân bằng hoá học', en: 'Chapter 1 · Chemical equilibrium' }, ids: ['c11-equilibrium', 'c11-ph', 'c11-pidan', 'c11-enamel', 'c11-salts', 'c11-titration'] },
         { title: { vi: 'Chương 2 · Nitrogen và sulfur', en: 'Chapter 2 · Nitrogen and sulfur' }, ids: ['c11-nitrogen', 'c11-nox', 'c11-sulfur', 'c11-onion'] },
         { title: { vi: 'Chương 3 · Đại cương về hoá học hữu cơ', en: 'Chapter 3 · Introducing organic chemistry' }, ids: ['c11-functional-groups', 'c11-separation', 'c11-formula', 'c11-isomers', 'c11-mirror'] },
         { title: { vi: 'Chương 4 · Hydrocarbon', en: 'Chapter 4 · Hydrocarbons' }, ids: ['c11-alkane', 'c11-unsaturated', 'c11-arene'] },
