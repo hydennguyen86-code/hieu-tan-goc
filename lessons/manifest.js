@@ -2970,6 +2970,18 @@ KL.defineManifest({
     { id: 'b11-snakeskin', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Con rắn trong veo sau hè', en: 'The see-through snake behind the house' },
       ref: { vi: 'Sinh học 11 · Sinh trưởng và phát triển: rắn lột da (mở rộng)', en: 'Biology 11 · Growth and development: how snakes shed (extension)' },
-      prerequisites: ['b11-animal-growth'], related: ['b11-wrinkle', 'b11-blister', 'c12-protein'] }
+      prerequisites: ['b11-animal-growth'], related: ['b11-wrinkle', 'b11-blister', 'c12-protein'] },
+    { id: 'p11-shoulderpole', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Đôi gánh nhún theo nhịp', en: 'The pole that bobs in time' },
+      ref: { vi: 'Vật lí 11 · Dao động: đòn gánh tre (mở rộng)', en: 'Physics 11 · Oscillations: the bamboo carrying pole (extension)' },
+      prerequisites: ['p11-resonance'], related: ['p10-moment', 'p11-oscillation', 'p10-deform'] },
+    { id: 'c12-pet', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chai nhựa biến mất trong bồn nước', en: 'The bottles that vanished in a tank' },
+      ref: { vi: 'Hoá học 12 · Polymer: tái chế hoá học PET (mở rộng)', en: 'Chemistry 12 · Polymers: chemical recycling of PET (extension)' },
+      prerequisites: ['c12-materials'], related: ['c12-ester', 'c12-polymer', 'c12-bioplastic', 'b10-enzyme'] },
+    { id: 'b11-appendix', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Bác sĩ đau bụng giữa Nam Cực', en: 'A doctor in pain in Antarctica' },
+      ref: { vi: 'Sinh học 11 · Tiêu hoá: ruột thừa (mở rộng)', en: 'Biology 11 · Digestion: the appendix (extension)' },
+      prerequisites: ['b11-digestion'], related: ['b11-ulcer', 'b11-immunity', 'b12-evidence'] }
   ]
 });

@@ -1753,7 +1753,9 @@
     S('p11-fp-why', 'p11-fingerprint', 'đoán điện dung tăng, giảm hay không đổi', 'predicting whether capacitance rises, falls or stays', 'p11fp-c1 p11fp-p1 p11fp-p2 p11fp-p3 p11fp-a1'),
     S('p11-fp-act', 'p11-fingerprint', 'biết khi nào cảm biến khó nhận vân tay', 'knowing when a pad struggles to read a finger', 'p11fp-c2 p11fp-p4 p11fp-p5 p11fp-p6 p11fp-a2 p11fp-a3'),
     S('p11-vr-why', 'p11-cinema', 'biết lúc nào cần cả hai mắt', 'knowing when both eyes are needed', 'p11vr-c1 p11vr-p1 p11vr-p2 p11vr-p3 p11vr-a1'),
-    S('p11-vr-act', 'p11-cinema', 'biết mỗi mắt nhận hình nào', 'knowing which picture each eye gets', 'p11vr-c2 p11vr-p4 p11vr-p5 p11vr-p6 p11vr-a2 p11vr-a3')
+    S('p11-vr-act', 'p11-cinema', 'biết mỗi mắt nhận hình nào', 'knowing which picture each eye gets', 'p11vr-c2 p11vr-p4 p11vr-p5 p11vr-p6 p11vr-a2 p11vr-a3'),
+    S('p11-dg-why', 'p11-shoulderpole', 'biết điều gì làm vai đỡ bị dội', 'knowing what softens the jolt on a shoulder', 'p11dg-c1 p11dg-p1 p11dg-p2 p11dg-p3 p11dg-a1'),
+    S('p11-dg-act', 'p11-shoulderpole', 'mang vác cho an toàn', 'carrying loads safely', 'p11dg-c2 p11dg-p4 p11dg-p5 p11dg-p6 p11dg-a2 p11dg-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1949,7 +1951,9 @@
     S('b11-mm-why', 'b11-cateye', 'biết điều gì giúp mèo nhìn đêm', 'knowing what helps cats see at night', 'b11mm-c1 b11mm-p1 b11mm-p2 b11mm-p3 b11mm-a1'),
     S('b11-mm-act', 'b11-cateye', 'biết dùng đèn và gần mèo cho an toàn', 'using lights and approaching cats safely', 'b11mm-c2 b11mm-p4 b11mm-p5 b11mm-p6 b11mm-a2 b11mm-a3'),
     S('b11-mo-why', 'b11-snakeskin', 'biết điều gì giúp rắn lột da dễ', 'knowing what helps a snake shed', 'b11mo-c1 b11mo-p1 b11mo-p2 b11mo-p3 b11mo-a1'),
-    S('b11-mo-act', 'b11-snakeskin', 'giữ an toàn khi ở gần rắn', 'staying safe near snakes', 'b11mo-c2 b11mo-p4 b11mo-p5 b11mo-p6 b11mo-a2 b11mo-a3')
+    S('b11-mo-act', 'b11-snakeskin', 'giữ an toàn khi ở gần rắn', 'staying safe near snakes', 'b11mo-c2 b11mo-p4 b11mo-p5 b11mo-p6 b11mo-a2 b11mo-a3'),
+    S('b11-ap-why', 'b11-appendix', 'biết cơn đau bụng nào đáng lo', 'knowing which belly pains are a worry', 'b11ap-c1 b11ap-p1 b11ap-p2 b11ap-p3 b11ap-a1'),
+    S('b11-ap-act', 'b11-appendix', 'biết làm gì khi đau bụng dữ', 'knowing what to do about bad belly pain', 'b11ap-c2 b11ap-p4 b11ap-p5 b11ap-p6 b11ap-a2 b11ap-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2133,7 +2137,9 @@
     S('c12-sn-why', 'c12-lotus', 'đoán giọt nước vo tròn, loang hay thấm', 'predicting whether a drop beads, spreads or soaks in', 'c12sn-c1 c12sn-p1 c12sn-p2 c12sn-p3 c12sn-a1'),
     S('c12-sn-act', 'c12-lotus', 'biết điều gì làm lá mất tài chống nước', 'knowing what makes a leaf stop shedding water', 'c12sn-c2 c12sn-p4 c12sn-p5 c12sn-p6 c12sn-a2 c12sn-a3'),
     S('c12-ds-why', 'c12-desalination', 'biết cách nào làm nước bớt mặn', 'knowing what makes water less salty', 'c12ds-c1 c12ds-p1 c12ds-p2 c12ds-p3 c12ds-a1'),
-    S('c12-ds-act', 'c12-desalination', 'dùng nước an toàn trong mùa hạn mặn', 'using water safely in the salty season', 'c12ds-c2 c12ds-p4 c12ds-p5 c12ds-p6 c12ds-a2 c12ds-a3')
+    S('c12-ds-act', 'c12-desalination', 'dùng nước an toàn trong mùa hạn mặn', 'using water safely in the salty season', 'c12ds-c2 c12ds-p4 c12ds-p5 c12ds-p6 c12ds-a2 c12ds-a3'),
+    S('c12-pt-why', 'c12-pet', 'biết điều gì làm chai PET dễ tái chế', 'knowing what makes PET bottles easy to recycle', 'c12pt-c1 c12pt-p1 c12pt-p2 c12pt-p3 c12pt-a1'),
+    S('c12-pt-act', 'c12-pet', 'biết khi nào mạch polymer dài ra, ngắn đi', 'knowing when polymer chains grow or shorten', 'c12pt-c2 c12pt-p4 c12pt-p5 c12pt-p6 c12pt-a2 c12pt-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
