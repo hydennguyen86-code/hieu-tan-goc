@@ -1950,7 +1950,11 @@
     S('m2-le-units', 'm2-lengths', 'đổi và chọn đơn vị dm, m, km', 'converting and choosing dm, m and km', 'w-unit-pick w-dm-cm p-compare-err a-desk-unit a-town-km'),
     S('m2-le-measure', 'm2-lengths', 'đọc số đo trên thước và tính độ dài', 'reading a ruler and working out lengths', 'p-shift-whatif p-rope-add p-road-sub'),
     S('m2-ls-lines', 'm2-lines-solids', 'đường gấp khúc và hình tứ giác', 'bent lines and quadrilaterals', 'w-quad-pick p-points-err p-add-seg-whatif p-path-sum p-square-quad a-walk-path'),
-    S('m2-ls-solids', 'm2-lines-solids', 'nhận biết khối trụ và khối cầu', 'telling cylinders and spheres', 'w-solid-ball a-can-roll')
+    S('m2-ls-solids', 'm2-lines-solids', 'nhận biết khối trụ và khối cầu', 'telling cylinders and spheres', 'w-solid-ball a-can-roll'),
+    S('m2-pg-read', 'm2-pictograph', 'đọc vạch kiểm đếm và biểu đồ tranh', 'reading tally marks and pictographs', 'w-tally-read w-fewest-row p-tally-err a-zero-row'),
+    S('m2-pg-compare', 'm2-pictograph', 'so sánh và tính từ biểu đồ tranh', 'comparing and working out from pictographs', 'p-add-whatif p-diff-more p-total-all a-more-books'),
+    S('m2-ch-judge', 'm2-chance', 'chọn đúng chắc chắn, có thể hay không thể', 'choosing certain, possible or impossible', 'w-all-yellow w-no-red p-cards-odd p-spinner-all'),
+    S('m2-ch-reason', 'm2-chance', 'nói về khả năng khi đồ trong hộp thay đổi hoặc có rất ít', 'judging chance when the box changes or has very few', 'p-streak-err p-remove-whatif a-pencil-case a-fruit-basket')
   ];
   var tnxh2 = [
     S('s2-hb-home', 's2-habitats', 'con vật, cây hợp với nơi sống', 'how living things fit their homes', 'w-duck-feet p-water-plant p-crab p-both'),

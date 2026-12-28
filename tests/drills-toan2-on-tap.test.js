@@ -37,7 +37,7 @@ const SKILLS = {
   'm2-a20-add': 'm2-add-sub-20', 'm2-a20-sub': 'm2-add-sub-20', 'm2-ml-find': 'm2-more-less', 'm2-ml-who': 'm2-more-less',
   'm2-a100-add': 'm2-add-sub-100', 'm2-a100-sub': 'm2-add-sub-100', 'm2-kl-mass': 'm2-kg-litre', 'm2-kl-litre': 'm2-kg-litre'
 };
-const MAPPED = plain(KL.skillMap.toan2 || []).filter((s) => !/^(m2-(tm|nk|ck|le|ls)|s2-(fl|bm|br))-/.test(s.id));   // bộ này soạn trước hai bài m2-times-2-5, m2-numbers-1000
+const MAPPED = plain(KL.skillMap.toan2 || []).filter((s) => !/^(m2-(tm|nk|ck|le|ls|pg|ch)|s2-(fl|bm|br))-/.test(s.id));   // bộ này soạn trước hai bài m2-times-2-5, m2-numbers-1000
 if (MAPPED.length) test('mã kĩ năng khớp js/skill-map.js', () => assert.deepEqual(Object.fromEntries(MAPPED.map((s) => [s.id, s.lesson])), SKILLS));
 
 test('khung: mỗi bộ 6–12 câu, phủ mọi kĩ năng, mỗi kĩ năng 2 câu, xem lại đúng bài', () => {

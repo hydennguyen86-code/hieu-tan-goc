@@ -34,6 +34,7 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 'm2-kg-litre', course: 'toan2', grade: 2 }, { id: 'm2-add-sub-100', course: 'toan2', grade: 2 },
   { id: 'm2-times-2-5', course: 'toan2', grade: 2 }, { id: 'm2-numbers-1000', course: 'toan2', grade: 2 },
   { id: 'm2-clock', course: 'toan2', grade: 2 }, { id: 'm2-lengths', course: 'toan2', grade: 2 }, { id: 'm2-lines-solids', course: 'toan2', grade: 2 },
+  { id: 'm2-pictograph', course: 'toan2', grade: 2 }, { id: 'm2-chance', course: 'toan2', grade: 2 },
   { id: 's2-habitats', course: 'tnxh2', grade: 2 }, { id: 's2-seasons', course: 'tnxh2', grade: 2 },
   { id: 's2-floods-landslides', course: 'tnxh2', grade: 2 },
   { id: 's2-bones-muscles', course: 'tnxh2', grade: 2 }, { id: 's2-breathing', course: 'tnxh2', grade: 2 }];
@@ -382,6 +383,30 @@ async function explore(page, id) {
     await tap(page, '[data-role="guess-5"]');
     await tap(page, '[data-role="check-meter"]');
     assert.equal(await page.getAttribute('[data-role="rl-board"]', 'data-revealed'), '1');
+  } else if (id === 'm2-pictograph') {
+    await listen(page);
+    await tap(page, '[data-role="check-predict"]');   // no guess yet
+    assert.equal(await page.getAttribute('[data-role="pg-board"]', 'data-revealed'), '0');
+    await tap(page, '[data-role="guess-eraser"]');
+    await tap(page, '[data-role="check-predict"]');
+    await tap(page, '[data-role="tab-sort"]');
+    for (let i = 0; i < 10; i++) await tap(page, '[data-role="item-' + i + '"]');
+    await tap(page, '[data-role="item-3"]');          // sorted already: not counted twice
+    assert.equal(await page.getAttribute('[data-role="pg-board"]', 'data-sorted-count'), '10');
+  } else if (id === 'm2-chance') {
+    await listen(page);
+    for (let i = 0; i < 2; i++) await tap(page, '[data-role="sub-yellow"]');
+    await tap(page, '[data-role="pick-sure"]');
+    await tap(page, '[data-role="draw-build"]');
+    for (let i = 0; i < 2; i++) await tap(page, '[data-role="sub-blue"]');
+    await tap(page, '[data-role="pick-never"]');
+    await tap(page, '[data-role="draw-build"]');      // empty box: nothing to draw
+    assert.match(await page.textContent('[data-role="ch-msg"]'), /trống/);
+    await tap(page, '[data-role="add-yellow"]');
+    await tap(page, '[data-role="draw-build"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="pred-maybe"]');
+    for (let i = 0; i < 2; i++) await tap(page, '[data-role="draw-predict"]');
   } else if (id === 'm2-lines-solids') {
     await listen(page);
     for (const p of ['A', 'B', 'C', 'D']) await tap(page, '[data-role="pt-' + p + '"]');
