@@ -1685,7 +1685,9 @@
     S('b10-se-why', 'b10-saltedegg', 'biết nước đi về phía nào khi hai bên khác độ đậm đặc', 'telling which way water moves between unequal concentrations', 'b10se-c1 b10se-p1 b10se-p2 b10se-p3 b10se-a1'),
     S('b10-se-act', 'b10-saltedegg', 'đoán lòng đỏ đã đông tới đâu', 'predicting how far a yolk has set', 'b10se-c2 b10se-p4 b10se-p5 b10se-p6 b10se-a2 b10se-a3'),
     S('b10-ra-why', 'b10-rainsmell', 'nhận ra mùi nào do vi sinh vật tạo ra', 'telling which smells are made by microbes', 'b10ra-c1 b10ra-p1 b10ra-p2 b10ra-p3 b10ra-a1'),
-    S('b10-ra-act', 'b10-rainsmell', 'đoán cơn mưa nào dậy mùi đất', 'predicting which rain brings out the smell of earth', 'b10ra-c2 b10ra-p4 b10ra-p5 b10ra-p6 b10ra-a2 b10ra-a3')
+    S('b10-ra-act', 'b10-rainsmell', 'đoán cơn mưa nào dậy mùi đất', 'predicting which rain brings out the smell of earth', 'b10ra-c2 b10ra-p4 b10ra-p5 b10ra-p6 b10ra-a2 b10ra-a3'),
+    S('b10-gu-why', 'b10-dandruff', 'biết điều gì làm gàu đỡ hay nặng thêm', 'knowing what eases or worsens dandruff', 'b10gu-c1 b10gu-p1 b10gu-p2 b10gu-p3 b10gu-a1'),
+    S('b10-gu-act', 'b10-dandruff', 'biết khi nào nên đi khám da đầu', 'knowing when a scalp needs a doctor', 'b10gu-c2 b10gu-p4 b10gu-p5 b10gu-p6 b10gu-a2 b10gu-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
@@ -1822,7 +1824,9 @@
     S('c11-sm-why', 'c11-nailpolish', 'biết vết nào chùi bằng gì', 'knowing what takes off which stain', 'c11sm-c1 c11sm-p1 c11sm-p2 c11sm-p3 c11sm-a1'),
     S('c11-sm-act', 'c11-nailpolish', 'biết dùng nước tẩy sơn an toàn', 'knowing how to use remover safely', 'c11sm-c2 c11sm-p4 c11sm-p5 c11sm-p6 c11sm-a2 c11sm-a3'),
     S('c11-vn-why', 'c11-vanilla', 'nhận ra ba nhóm chức trong vanillin', 'spotting the three functional groups in vanillin', 'c11vn-c1 c11vn-p1 c11vn-p2 c11vn-p3 c11vn-a1'),
-    S('c11-vn-act', 'c11-vanilla', 'biết dùng hương vani cho đúng', 'knowing how to use vanilla flavour well', 'c11vn-c2 c11vn-p4 c11vn-p5 c11vn-p6 c11vn-a2 c11vn-a3')
+    S('c11-vn-act', 'c11-vanilla', 'biết dùng hương vani cho đúng', 'knowing how to use vanilla flavour well', 'c11vn-c2 c11vn-p4 c11vn-p5 c11vn-p6 c11vn-a2 c11vn-a3'),
+    S('c11-so-why', 'c11-dried-fruit', 'biết cách nào làm trái cây chậm nâu', 'knowing how to slow browning in fruit', 'c11so-c1 c11so-p1 c11so-p2 c11so-p3 c11so-a1'),
+    S('c11-so-act', 'c11-dried-fruit', 'biết chọn trái cây sấy', 'knowing how to choose dried fruit', 'c11so-c2 c11so-p4 c11so-p5 c11so-p6 c11so-a2 c11so-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -2034,7 +2038,9 @@
     S('p12-kh-why', 'p12-balloon', 'đoán khí cầu lên hay xuống', 'predicting whether a balloon rises or sinks', 'p12kh-c1 p12kh-p1 p12kh-p2 p12kh-p3 p12kh-a1'),
     S('p12-kh-act', 'p12-balloon', 'biết điều gì làm khí cầu chở nhiều hơn', 'knowing what lets a balloon carry more', 'p12kh-c2 p12kh-p4 p12kh-p5 p12kh-p6 p12kh-a2 p12kh-a3'),
     S('p12-mp-why', 'p12-mpemba', 'biết điều gì làm ly nước nguội nhanh hay chậm', 'knowing what makes a cup cool fast or slowly', 'p12mp-c1 p12mp-p1 p12mp-p2 p12mp-p3 p12mp-a1'),
-    S('p12-mp-act', 'p12-mpemba', 'nhận ra một so sánh công bằng', 'recognising a fair test', 'p12mp-c2 p12mp-p4 p12mp-p5 p12mp-p6 p12mp-a2 p12mp-a3')
+    S('p12-mp-act', 'p12-mpemba', 'nhận ra một so sánh công bằng', 'recognising a fair test', 'p12mp-c2 p12mp-p4 p12mp-p5 p12mp-p6 p12mp-a2 p12mp-a3'),
+    S('p12-rk-why', 'p12-ricecooker', 'biết khi nào nồi cơm tự ngắt', 'knowing when a rice cooker switches off', 'p12rk-c1 p12rk-p1 p12rk-p2 p12rk-p3 p12rk-a1'),
+    S('p12-rk-act', 'p12-ricecooker', 'dùng nồi cơm điện cho an toàn', 'using a rice cooker safely', 'p12rk-c2 p12rk-p4 p12rk-p5 p12rk-p6 p12rk-a2 p12rk-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
