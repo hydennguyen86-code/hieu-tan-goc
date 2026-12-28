@@ -27,7 +27,9 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 'm2-add-sub-20', course: 'toan2', grade: 2 }, { id: 'm2-more-less', course: 'toan2', grade: 2 },
   { id: 'm2-kg-litre', course: 'toan2', grade: 2 }, { id: 'm2-add-sub-100', course: 'toan2', grade: 2 },
   { id: 'm2-times-2-5', course: 'toan2', grade: 2 }, { id: 'm2-numbers-1000', course: 'toan2', grade: 2 },
-  { id: 's2-habitats', course: 'tnxh2', grade: 2 }, { id: 's2-seasons', course: 'tnxh2', grade: 2 }];
+  { id: 'm2-clock', course: 'toan2', grade: 2 },
+  { id: 's2-habitats', course: 'tnxh2', grade: 2 }, { id: 's2-seasons', course: 'tnxh2', grade: 2 },
+  { id: 's2-floods-landslides', course: 'tnxh2', grade: 2 }];
 const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
 const LESSONS = (process.env.LESSONS ? ALL.filter((l) => process.env.LESSONS.split(',').indexOf(l.id) >= 0) : ALL).filter((l) => GRADES.indexOf(l.grade) >= 0);
 const NAME = { 1: 'Bin', 2: 'Na' };
@@ -307,6 +309,36 @@ async function explore(page, id) {
     await tap(page, '[data-role="break"]');
     await tap(page, '[data-role="take"]');
     assert.equal(await page.getAttribute(board, 'data-expr'), '52 − 17 = 35');
+  } else if (id === 'm2-clock') {
+    await listen(page);
+    const face = '[data-role="ck-svg"]';
+    await tap(page, '[data-role="hour-inc"]');
+    await tap(page, '[data-role="min-pick"][data-min="15"]');
+    assert.equal(await page.getAttribute(face, 'data-h') + ':' + await page.getAttribute(face, 'data-m'), '2:15');
+    await tap(page, '[data-role="tab"][data-tab="predict"]');
+    await tap(page, '[data-role="predict-show"]');   // no guess yet: the hands stay hidden
+    assert.equal(await page.getAttribute(face, 'data-revealed'), 'no');
+    await tap(page, '[data-role="predict-opt"][data-guess="between"]');
+    await tap(page, '[data-role="predict-show"]');
+    assert.equal(await page.getAttribute(face, 'data-revealed'), 'yes');
+    await tap(page, '[data-role="tab"][data-tab="afternoon"]');
+    await tap(page, '[data-role="pm-opt"][data-val="15"]');
+  } else if (id === 's2-floods-landslides') {
+    await listen(page);
+    const hill = '[data-role="fl-svg"]';
+    const rain = async (level, trees) => {
+      await tap(page, '[data-role="rain"][data-rain="' + level + '"]');
+      await tap(page, '[data-role="trees"][data-trees="' + trees + '"]');
+      await tap(page, '[data-role="go-rain"]');
+      return page.locator(hill + ' .obj-soil').count();
+    };
+    const wooded = await rain('heavy', 'yes'), light = await rain('light', 'no'), bare = await rain('heavy', 'no');
+    assert.ok(bare > wooded && wooded > 0 && bare > light, 'bare hill in heavy rain loses the most soil');
+    await tap(page, '[data-role="tab"][data-tab="predict"]');
+    await tap(page, '[data-role="predict-opt"][data-guess="bare"]');
+    assert.equal(await page.locator(hill + ' .obj-soil').count(), 0, 'nothing shown before the rain');
+    await tap(page, '[data-role="predict-go"]');
+    assert.equal(await page.getAttribute(hill, 'data-revealed'), 'yes');
   } else if (id === 'm2-times-2-5') {
     await listen(page);
     const board = '[data-role="pl-board"]';

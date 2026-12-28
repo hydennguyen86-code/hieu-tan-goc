@@ -1912,13 +1912,17 @@
     S('m2-tm-mul', 'm2-times-2-5', 'hiểu phép nhân, dùng bảng 2 và bảng 5', 'understanding multiplication, using the 2s and 5s', 'w-mul-meaning p-unequal p-add-plate p-connect-add a-chopsticks'),
     S('m2-tm-div', 'm2-times-2-5', 'chia đều và chia theo nhóm 2, nhóm 5', 'sharing equally and grouping by 2 or 5', 'w-div-share p-div-group a-notebooks'),
     S('m2-nk-read', 'm2-numbers-1000', 'đọc, viết số đến 1 000 theo trăm, chục, đơn vị', 'reading and writing numbers to 1,000 by place value', 'w-place-zero p-after-399 p-connect-tens p-read-num a-seats'),
-    S('m2-nk-cmp', 'm2-numbers-1000', 'thêm một trăm và so sánh số có ba chữ số', 'adding a hundred and comparing 3-digit numbers', 'w-compare-place p-add-hundred a-pages')
+    S('m2-nk-cmp', 'm2-numbers-1000', 'thêm một trăm và so sánh số có ba chữ số', 'adding a hundred and comparing 3-digit numbers', 'w-compare-place p-add-hundred a-pages'),
+    S('m2-ck-time', 'm2-clock', 'xem đồng hồ đến 15 phút, 30 phút và đổi giờ chiều', 'reading clocks to 15 and 30 minutes, and afternoon hours', 'w-quarter w-afternoon p-half p-error p-whatif a-football'),
+    S('m2-ck-calendar', 'm2-clock', 'tìm thứ, ngày trên tờ lịch', 'finding days and dates on a calendar', 'p-calendar a-trip')
   ];
   var tnxh2 = [
     S('s2-hb-home', 's2-habitats', 'con vật, cây hợp với nơi sống', 'how living things fit their homes', 'w-duck-feet p-water-plant p-crab p-both'),
     S('s2-hb-keep', 's2-habitats', 'nơi sống cần gì và giữ nơi sống sạch', 'what a home needs and keeping it clean', 'p-fish-grass a-trash a-nest'),
     S('s2-se-know', 's2-seasons', 'các mùa ở miền Bắc và miền Nam', 'the seasons in the North and the South', 'w-south w-winter p-four p-snow'),
-    S('s2-se-wear', 's2-seasons', 'mặc và sinh hoạt hợp thời tiết', 'dressing and living with the weather', 'p-thin p-summer a-rain a-winter')
+    S('s2-se-wear', 's2-seasons', 'mặc và sinh hoạt hợp thời tiết', 'dressing and living with the weather', 'p-thin p-summer a-rain a-winter'),
+    S('s2-fl-cause', 's2-floods-landslides', 'vì sao có lũ, sạt lở và cây giúp gì', 'why floods and landslides happen and how trees help', 'w-roots p-cut p-trees'),
+    S('s2-fl-safety', 's2-floods-landslides', 'nhận ra dấu hiệu nguy hiểm và giữ an toàn khi có lũ', 'spotting warning signs and staying safe in floods', 'w-after-rain p-wade p-far a-alert a-crack')
   ];
   var tnxh1 = [
     S('s1-sn-organs', 's1-senses', 'nhận biết năm giác quan và bộ phận tương ứng', 'identifying the five senses and their organs', 'w-bell w-still p-blocked-nose p-covered-ears'),
