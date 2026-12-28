@@ -1938,7 +1938,9 @@
     S('p12-wc-why', 'p12-wireless', 'đoán cuộn thu nhận điện tốt, yếu hay không', 'predicting good, weak or no power in the coil', 'p12wc-c1 p12wc-p1 p12wc-p2 p12wc-p3 p12wc-a1'),
     S('p12-wc-act', 'p12-wireless', 'đoán vật nóng lên, được sạc hay không sao', 'predicting whether a thing heats, charges or neither', 'p12wc-c2 p12wc-p4 p12wc-p5 p12wc-p6 p12wc-a2 p12wc-a3'),
     S('p12-lf-why', 'p12-leidenfrost', 'đoán giọt nước khô dần, sôi hay lăn tròn', 'predicting if a drop dries, sizzles or rolls', 'p12lf-c1 p12lf-p1 p12lf-p2 p12lf-p3 p12lf-a1'),
-    S('p12-lf-act', 'p12-leidenfrost', 'biết lớp hơi giúp, gây hại hay không có', 'knowing if a gas film helps, harms or is absent', 'p12lf-c2 p12lf-p4 p12lf-p5 p12lf-p6 p12lf-a2 p12lf-a3')
+    S('p12-lf-act', 'p12-leidenfrost', 'biết lớp hơi giúp, gây hại hay không có', 'knowing if a gas film helps, harms or is absent', 'p12lf-c2 p12lf-p4 p12lf-p5 p12lf-p6 p12lf-a2 p12lf-a3'),
+    S('p12-md-why', 'p12-metal-detector', 'đoán vật nào làm máy dò kêu', 'predicting what sets off a detector', 'p12md-c1 p12md-p1 p12md-p2 p12md-p3 p12md-a1'),
+    S('p12-md-act', 'p12-metal-detector', 'phân biệt máy dò dùng dòng xoáy, tia X hay sóng âm', 'telling scanners that use eddy currents, X-rays or sound apart', 'p12md-c2 p12md-p4 p12md-p5 p12md-p6 p12md-a2 p12md-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -2013,7 +2015,9 @@
     S('c12-sk-why', 'c12-silk', 'biết phần nào của lưới lo việc gì', 'matching parts of a web to their jobs', 'c12sk-c1 c12sk-p1 c12sk-p2 c12sk-p3 c12sk-a1'),
     S('c12-sk-act', 'c12-silk', 'so tơ nhện với thép cho công bằng', 'comparing silk with steel fairly', 'c12sk-c2 c12sk-p4 c12sk-p5 c12sk-p6 c12sk-a2 c12sk-a3'),
     S('c12-rb-why', 'c12-ruby', 'biết ion nào tạo ra màu của một chất', 'naming the ion behind a colour', 'c12rb-c1 c12rb-p1 c12rb-p2 c12rb-p3 c12rb-a1'),
-    S('c12-rb-act', 'c12-ruby', 'phân biệt đá mỏ, đá lò và đồ nhái', 'telling mined, furnace-made and imitation stones apart', 'c12rb-c2 c12rb-p4 c12rb-p5 c12rb-p6 c12rb-a2 c12rb-a3')
+    S('c12-rb-act', 'c12-ruby', 'phân biệt đá mỏ, đá lò và đồ nhái', 'telling mined, furnace-made and imitation stones apart', 'c12rb-c2 c12rb-p4 c12rb-p5 c12rb-p6 c12rb-a2 c12rb-a3'),
+    S('c12-nt-why', 'c12-nitinol', 'đoán vật bị bẻ có về dáng cũ không', 'predicting whether a bent thing returns', 'c12nt-c1 c12nt-p1 c12nt-p2 c12nt-p3 c12nt-a1'),
+    S('c12-nt-act', 'c12-nitinol', 'biết hàng nguyên tử nghiêng, vuông hay đã trượt', 'telling leaning, square and slipped rows of atoms apart', 'c12nt-c2 c12nt-p4 c12nt-p5 c12nt-p6 c12nt-a2 c12nt-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
@@ -2082,7 +2086,9 @@
     S('b12-cp-why', 'b12-crispr', 'biết Cas9 cắt hay không và cắt ở đâu', 'knowing whether and where Cas9 cuts', 'b12cp-c1 b12cp-p1 b12cp-p2 b12cp-p3 b12cp-a1'),
     S('b12-cp-act', 'b12-crispr', 'đoán gene ra sao sau khi tế bào vá', 'predicting the gene after the cell mends it', 'b12cp-c2 b12cp-p4 b12cp-p5 b12cp-p6 b12cp-a2 b12cp-a3'),
     S('b12-tl-why', 'b12-telomere', 'biết DNA nào có đầu và đầu có ngắn dần không', 'telling which DNA has ends and whether they shrink', 'b12tl-c1 b12tl-p1 b12tl-p2 b12tl-p3 b12tl-a1'),
-    S('b12-tl-act', 'b12-telomere', 'đoán tế bào còn chia được nữa không', 'predicting whether a cell can still divide', 'b12tl-c2 b12tl-p4 b12tl-p5 b12tl-p6 b12tl-a2 b12tl-a3')
+    S('b12-tl-act', 'b12-telomere', 'đoán tế bào còn chia được nữa không', 'predicting whether a cell can still divide', 'b12tl-c2 b12tl-p4 b12tl-p5 b12tl-p6 b12tl-a2 b12tl-a3'),
+    S('b12-zb-why', 'b12-zebra', 'chấm một chứng cứ hợp hay làm yếu giả thuyết', 'judging whether a clue supports or weakens a hypothesis', 'b12zb-c1 b12zb-p1 b12zb-p2 b12zb-p3 b12zb-a1'),
+    S('b12-zb-act', 'b12-zebra', 'đoán một vẻ ngoài dùng để trốn, cảnh báo hay tìm bạn đời', 'telling hiding, warning and courting looks apart', 'b12zb-c2 b12zb-p4 b12zb-p5 b12zb-p6 b12zb-a2 b12zb-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
