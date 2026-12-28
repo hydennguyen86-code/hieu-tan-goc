@@ -2838,6 +2838,18 @@ KL.defineManifest({
     { id: 'c12-cottoncandy', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Đám mây làm từ hai muỗng đường', en: 'A cloud from two spoons of sugar' },
       ref: { vi: 'Hoá học 12 · Carbohydrate: kẹo bông (mở rộng)', en: 'Chemistry 12 · Carbohydrates: cotton candy (extension)' },
-      prerequisites: ['c12-glucose', 'c12-sucrose'], related: ['c12-sweetener', 'c12-maillard', 'c12-silk'] }
+      prerequisites: ['c12-glucose', 'c12-sucrose'], related: ['c12-sweetener', 'c12-maillard', 'c12-silk'] },
+    { id: 'p12-knuckle', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tiếng rắc trong ngón tay', en: 'The crack inside a finger' },
+      ref: { vi: 'Vật lí 12 · Khí lí tưởng: bẻ khớp ngón tay (mở rộng)', en: 'Physics 12 · Ideal gases: cracking knuckles (extension)' },
+      prerequisites: ['p12-boyle', 'p12-ideal-gas'], related: ['p12-popcorn', 'b11-bone'] },
+    { id: 'c12-jelly', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Khay thạch mãi không đông', en: 'The jelly that never set' },
+      ref: { vi: 'Hoá học 12 · Hợp chất chứa nitrogen: gelatin và agar (mở rộng)', en: 'Chemistry 12 · Nitrogen compounds: gelatin and agar (extension)' },
+      prerequisites: ['c12-protein', 'c12-starch'], related: ['b10-enzyme', 'c12-boba', 'b10-prokaryote'] },
+    { id: 'b11-scoliosis', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Hai vai không bằng nhau', en: 'Two uneven shoulders' },
+      ref: { vi: 'Sinh học 11 · Sinh trưởng và phát triển: vẹo cột sống (mở rộng)', en: 'Biology 11 · Growth and development: scoliosis (extension)' },
+      prerequisites: ['b11-animal-growth', 'b11-bone'], related: ['b8-movement', 'p12-mri'] }
   ]
 });
