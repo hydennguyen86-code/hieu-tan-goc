@@ -2742,6 +2742,18 @@ KL.defineManifest({
     { id: 'c12-epoxy', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Hai ống keo đứng riêng', en: 'Two tubes kept apart' },
       ref: { vi: 'Hoá học 12 · Polymer: keo epoxy (mở rộng)', en: 'Chemistry 12 · Polymers: epoxy glue (extension)' },
-      prerequisites: ['c12-polymer', 'c12-amine'], related: ['c12-materials', 'c12-cement'] }
+      prerequisites: ['c12-polymer', 'c12-amine'], related: ['c12-materials', 'c12-cement'] },
+    { id: 'p11-danbau', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Một sợi dây, cả bài hát', en: 'One string, a whole song' },
+      ref: { vi: 'Vật lí 11 · Sóng dừng: đàn bầu (mở rộng)', en: 'Physics 11 · Standing waves: the dan bau (extension)' },
+      prerequisites: ['p11-standing', 'p11-timbre'], related: ['p11-resonance', 'p11-doppler'] },
+    { id: 'c12-glaze', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cái tô không rịn nước', en: 'The bowl that never weeps' },
+      ref: { vi: 'Hoá học 12 · Kim loại chuyển tiếp: men gốm (mở rộng)', en: 'Chemistry 12 · Transition metals: pottery glaze (extension)' },
+      prerequisites: ['c12-transition', 'c12-ruby'], related: ['c12-cement', 'c10-redox'] },
+    { id: 'b12-cicada', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cuộc hẹn dưới lòng đất', en: 'A meeting planned underground' },
+      ref: { vi: 'Sinh học 12 · Quần thể: ve sầu 17 năm (mở rộng)', en: 'Biology 12 · Populations: 17-year cicadas (extension)' },
+      prerequisites: ['b12-popecology', 'b12-darwin'], related: ['b12-community', 'b12-biocontrol'] }
   ]
 });

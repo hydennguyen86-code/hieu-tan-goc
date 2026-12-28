@@ -1719,7 +1719,9 @@
     S('p11-lc-why', 'p11-loadcell', 'đoán lá dán tăng hay giảm điện trở', 'predicting if a foil’s resistance rises or falls', 'p11lc-c1 p11lc-p1 p11lc-p2 p11lc-p3 p11lc-a1'),
     S('p11-lc-act', 'p11-loadcell', 'biết khi nào cân hiện thấp hay cao hơn thật', 'knowing when a scale reads low or high', 'p11lc-c2 p11lc-p4 p11lc-p5 p11lc-p6 p11lc-a2 p11lc-a3'),
     S('p11-th-why', 'p11-thermocouple', 'đoán cặp nhiệt điện cho nhiều hay ít điện áp', 'predicting how much voltage a thermocouple gives', 'p11th-c1 p11th-p1 p11th-p2 p11th-p3 p11th-a1'),
-    S('p11-th-act', 'p11-thermocouple', 'biết van gas đang mở hay đóng và nhờ đâu', 'knowing if a gas valve is open and what holds it', 'p11th-c2 p11th-p4 p11th-p5 p11th-p6 p11th-a2 p11th-a3')
+    S('p11-th-act', 'p11-thermocouple', 'biết van gas đang mở hay đóng và nhờ đâu', 'knowing if a gas valve is open and what holds it', 'p11th-c2 p11th-p4 p11th-p5 p11th-p6 p11th-a2 p11th-a3'),
+    S('p11-db-why', 'p11-danbau', 'đoán dây rung thành mấy khúc khi chạm vào một điểm', 'predicting how a touched string splits', 'p11db-c1 p11db-p1 p11db-p2 p11db-p3 p11db-a1'),
+    S('p11-db-act', 'p11-danbau', 'biết điều gì làm nốt cao lên hay thấp xuống', 'knowing what raises or lowers a note', 'p11db-c2 p11db-p4 p11db-p5 p11db-p6 p11db-a2 p11db-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -2023,7 +2025,9 @@
     S('c12-nt-why', 'c12-nitinol', 'đoán vật bị bẻ có về dáng cũ không', 'predicting whether a bent thing returns', 'c12nt-c1 c12nt-p1 c12nt-p2 c12nt-p3 c12nt-a1'),
     S('c12-nt-act', 'c12-nitinol', 'biết hàng nguyên tử nghiêng, vuông hay đã trượt', 'telling leaning, square and slipped rows of atoms apart', 'c12nt-c2 c12nt-p4 c12nt-p5 c12nt-p6 c12nt-a2 c12nt-a3'),
     S('c12-ep-why', 'c12-epoxy', 'biết một thứ cứng lại nhờ khô, nhờ nguội hay nhờ phản ứng', 'telling drying, cooling and reacting apart when things harden', 'c12ep-c1 c12ep-p1 c12ep-p2 c12ep-p3 c12ep-a1'),
-    S('c12-ep-act', 'c12-epoxy', 'phân biệt polymer mạch lưới và mạch rời', 'telling networks from loose chains', 'c12ep-c2 c12ep-p4 c12ep-p5 c12ep-p6 c12ep-a2 c12ep-a3')
+    S('c12-ep-act', 'c12-epoxy', 'phân biệt polymer mạch lưới và mạch rời', 'telling networks from loose chains', 'c12ep-c2 c12ep-p4 c12ep-p5 c12ep-p6 c12ep-a2 c12ep-a3'),
+    S('c12-gz-why', 'c12-glaze', 'biết từng chất trong men làm việc gì', 'knowing what each ingredient of a glaze does', 'c12gz-c1 c12gz-p1 c12gz-p2 c12gz-p3 c12gz-a1'),
+    S('c12-gz-act', 'c12-glaze', 'đoán lỗi của men từ cách nung', 'predicting glaze faults from the firing', 'c12gz-c2 c12gz-p4 c12gz-p5 c12gz-p6 c12gz-a2 c12gz-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
@@ -2094,7 +2098,9 @@
     S('b12-tl-why', 'b12-telomere', 'biết DNA nào có đầu và đầu có ngắn dần không', 'telling which DNA has ends and whether they shrink', 'b12tl-c1 b12tl-p1 b12tl-p2 b12tl-p3 b12tl-a1'),
     S('b12-tl-act', 'b12-telomere', 'đoán tế bào còn chia được nữa không', 'predicting whether a cell can still divide', 'b12tl-c2 b12tl-p4 b12tl-p5 b12tl-p6 b12tl-a2 b12tl-a3'),
     S('b12-zb-why', 'b12-zebra', 'chấm một chứng cứ hợp hay làm yếu giả thuyết', 'judging whether a clue supports or weakens a hypothesis', 'b12zb-c1 b12zb-p1 b12zb-p2 b12zb-p3 b12zb-a1'),
-    S('b12-zb-act', 'b12-zebra', 'đoán một vẻ ngoài dùng để trốn, cảnh báo hay tìm bạn đời', 'telling hiding, warning and courting looks apart', 'b12zb-c2 b12zb-p4 b12zb-p5 b12zb-p6 b12zb-a2 b12zb-a3')
+    S('b12-zb-act', 'b12-zebra', 'đoán một vẻ ngoài dùng để trốn, cảnh báo hay tìm bạn đời', 'telling hiding, warning and courting looks apart', 'b12zb-c2 b12zb-p4 b12zb-p5 b12zb-p6 b12zb-a2 b12zb-a3'),
+    S('b12-cd-why', 'b12-cicada', 'biết con mồi sống sót bằng cách nào', 'telling how prey survive', 'b12cd-c1 b12cd-p1 b12cd-p2 b12cd-p3 b12cd-a1'),
+    S('b12-cd-act', 'b12-cicada', 'đoán hai chu kì bao lâu thì trùng nhau', 'predicting how often two cycles coincide', 'b12cd-c2 b12cd-p4 b12cd-p5 b12cd-p6 b12cd-a2 b12cd-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
