@@ -279,7 +279,7 @@
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 11', en: 'Grade 11 chemistry' },
       chapters: [
         { title: { vi: 'Chương 1 · Cân bằng hoá học', en: 'Chapter 1 · Chemical equilibrium' }, ids: ['c11-equilibrium', 'c11-ph', 'c11-pidan', 'c11-enamel', 'c11-salts', 'c11-titration'] },
-        { title: { vi: 'Chương 2 · Nitrogen và sulfur', en: 'Chapter 2 · Nitrogen and sulfur' }, ids: ['c11-nitrogen', 'c11-nox', 'c11-sulfur', 'c11-dried-fruit', 'c11-onion'] },
+        { title: { vi: 'Chương 2 · Nitrogen và sulfur', en: 'Chapter 2 · Nitrogen and sulfur' }, ids: ['c11-nitrogen', 'c11-airbag', 'c11-nox', 'c11-sulfur', 'c11-dried-fruit', 'c11-onion'] },
         { title: { vi: 'Chương 3 · Đại cương về hoá học hữu cơ', en: 'Chapter 3 · Introducing organic chemistry' }, ids: ['c11-functional-groups', 'c11-separation', 'c11-decaf', 'c11-formula', 'c11-isomers', 'c11-mirror'] },
         { title: { vi: 'Chương 4 · Hydrocarbon', en: 'Chapter 4 · Hydrocarbons' }, ids: ['c11-alkane', 'c11-unsaturated', 'c11-arene', 'c11-highlighter'] },
         { title: { vi: 'Chương 5 · Dẫn xuất halogen, alcohol, phenol', en: 'Chapter 5 · Halogen derivatives, alcohols, phenols' }, ids: ['c11-haloalkane', 'c11-alcohol', 'c11-phenol', 'c11-tea', 'c11-ink'] },
@@ -291,7 +291,7 @@
       title: { vi: 'Sinh học', en: 'Biology' }, full: { vi: 'Sinh học 11', en: 'Grade 11 biology' },
       chapters: [
         { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-hibernate', 'b11-plant-water', 'b11-minerals', 'b11-photosynthesis', 'b11-pitcher', 'b11-respiration', 'b11-digestion', 'b11-appendix', 'b11-ulcer', 'b11-breathing', 'b11-asthma', 'b11-altitude', 'b11-circulation', 'b11-penguin', 'b11-ecg', 'b11-whale', 'b11-aed', 'b11-clotting', 'b11-nosebleed', 'b11-blood-pressure', 'b11-immunity', 'b11-horseshoecrab', 'b11-milk', 'b11-earwax', 'b11-blister', 'b11-bruise', 'b11-blood-match', 'b11-allergy', 'b11-tattoo', 'b11-excretion', 'b11-bone', 'b11-disc', 'b11-dialysis', 'b11-heatstroke', 'b11-camel'] },
-        { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-tears', 'b11-wrinkle', 'b11-hiccup', 'b11-synapse', 'b11-numb', 'b11-tickle', 'b11-eel', 'b11-vision', 'b11-cataract', 'b11-cateye', 'b11-muscle', 'b11-goosebumps', 'b11-octopus', 'b11-mantis', 'b11-chameleon', 'b11-sleep', 'b11-sleepwalk', 'b11-yawn', 'b11-pain', 'b11-taste', 'b11-dognose', 'b11-carsick', 'b11-stress', 'b11-behavior', 'b11-migration'] },
+        { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-tears', 'b11-wrinkle', 'b11-hiccup', 'b11-synapse', 'b11-numb', 'b11-tickle', 'b11-jellyfish', 'b11-eel', 'b11-vision', 'b11-cataract', 'b11-cateye', 'b11-muscle', 'b11-goosebumps', 'b11-octopus', 'b11-mantis', 'b11-chameleon', 'b11-sleep', 'b11-sleepwalk', 'b11-yawn', 'b11-pain', 'b11-taste', 'b11-dognose', 'b11-carsick', 'b11-stress', 'b11-behavior', 'b11-migration'] },
         { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-bamboo', 'b11-animal-growth', 'b11-snakeskin', 'b11-scoliosis', 'b11-acne'] },
         { title: { vi: 'Chương 4 · Sinh sản', en: 'Chapter 4 · Reproduction' }, ids: ['b11-plant-repro', 'b11-animal-repro', 'b11-seahorse'] },
         { title: { vi: 'Chương 5 · Cơ thể là một thể thống nhất', en: 'Chapter 5 · The body as one whole' }, ids: ['b11-whole-body'] },
@@ -306,7 +306,7 @@
         { title: { vi: 'Chương IV · Vật lí hạt nhân', en: 'Chapter IV · Nuclear physics' }, ids: ['p12-nucleus', 'p12-binding', 'p12-radioactivity', 'p12-smokealarm', 'p12-nuclear-power'] },
         { title: { vi: 'Chuyên đề · Dòng điện xoay chiều', en: 'Special topic · Alternating current' }, ids: ['p12-rectifier'] },
         { title: { vi: 'Chuyên đề · Vật lí trong chẩn đoán y học', en: 'Special topic · Medical imaging' }, ids: ['p12-imaging', 'p12-mri'] },
-        { title: { vi: 'Chuyên đề · Vật lí lượng tử', en: 'Special topic · Quantum physics' }, ids: ['p12-quantum', 'p12-electron-microscope', 'p12-spectra', 'p12-laser', 'p12-bands'] }
+        { title: { vi: 'Chuyên đề · Vật lí lượng tử', en: 'Special topic · Quantum physics' }, ids: ['p12-quantum', 'p12-electron-microscope', 'p12-spectra', 'p12-aurora', 'p12-laser', 'p12-bands'] }
       ] },
     { id: 'hoahoc12', grade: 12, subjects: ['chemistry'], color: '#c2410c', soft: '#ffedd5', icon: 'chemistry',
       title: { vi: 'Hoá học', en: 'Chemistry' }, full: { vi: 'Hoá học 12', en: 'Grade 12 chemistry' },

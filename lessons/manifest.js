@@ -3198,6 +3198,18 @@ KL.defineManifest({
     { id: 'b12-livingfossil', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Con cá bước ra từ trang sách', en: 'The fish that swam out of a book' },
       ref: { vi: 'Sinh học 12 · Tiến hoá: hoá thạch sống (mở rộng)', en: 'Biology 12 · Evolution: living fossils (extension)' },
-      prerequisites: ['b12-evidence'], related: ['b12-synthesis', 'b12-tree', 'b11-horseshoecrab'] }
+      prerequisites: ['b12-evidence'], related: ['b12-synthesis', 'b12-tree', 'b11-horseshoecrab'] },
+    { id: 'p12-aurora', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tấm rèm xanh giữa đêm tuyết', en: 'A green curtain in a snowy night' },
+      ref: { vi: 'Vật lí 12 · Quang phổ vạch: cực quang (mở rộng)', en: 'Physics 12 · Line spectra: auroras (extension)' },
+      prerequisites: ['p12-spectra'], related: ['p12-magnetic-field', 'p12-magnetic-force', 'p12-quantum'] },
+    { id: 'c11-airbag', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cái túi nhanh hơn chớp mắt', en: 'The bag that beats a blink' },
+      ref: { vi: 'Hoá học 11 · Nitrogen: túi khí xe hơi (mở rộng)', en: 'Chemistry 11 · Nitrogen: car airbags (extension)' },
+      prerequisites: ['c11-nitrogen'], related: ['p10-momentum', 'p10-acceleration', 'p12-ideal-gas'] },
+    { id: 'b11-jellyfish', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Miếng rau câu biết đốt', en: 'The jelly that stings' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: con sứa (mở rộng)', en: 'Biology 11 · Animal responses: jellyfish (extension)' },
+      prerequisites: ['b11-nerve'], related: ['b11-octopus', 'b11-allergy', 'c10-glow'] }
   ]
 });

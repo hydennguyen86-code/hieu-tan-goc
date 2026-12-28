@@ -1856,7 +1856,9 @@
     S('c11-hl-why', 'c11-highlighter', 'biết mực dạ quang loé lên lúc nào', 'knowing when highlighter ink glows', 'c11hl-c1 c11hl-p1 c11hl-p2 c11hl-p3 c11hl-a1'),
     S('c11-hl-act', 'c11-highlighter', 'biết dùng đèn cực tím an toàn', 'knowing how to use an ultraviolet lamp safely', 'c11hl-c2 c11hl-p4 c11hl-p5 c11hl-p6 c11hl-a2 c11hl-a3'),
     S('c11-ag-why', 'c11-agarwood', 'biết điều gì làm cây tiết nhiều nhựa', 'knowing what makes a tree build resin', 'c11ag-c1 c11ag-p1 c11ag-p2 c11ag-p3 c11ag-a1'),
-    S('c11-ag-act', 'c11-agarwood', 'biết thắp nhang an toàn', 'burning incense safely', 'c11ag-c2 c11ag-p4 c11ag-p5 c11ag-p6 c11ag-a2 c11ag-a3')
+    S('c11-ag-act', 'c11-agarwood', 'biết thắp nhang an toàn', 'burning incense safely', 'c11ag-c2 c11ag-p4 c11ag-p5 c11ag-p6 c11ag-a2 c11ag-a3'),
+    S('c11-tk-why', 'c11-airbag', 'biết điều gì làm cú va xe nhẹ hay nặng hơn', 'knowing what makes a crash gentler', 'c11tk-c1 c11tk-p1 c11tk-p2 c11tk-p3 c11tk-a1'),
+    S('c11-tk-act', 'c11-airbag', 'biết ngồi xe an toàn', 'riding safely in a car', 'c11tk-c2 c11tk-p4 c11tk-p5 c11tk-p6 c11tk-a2 c11tk-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -2009,7 +2011,9 @@
     S('b11-sb-why', 'b11-horseshoecrab', 'biết điều gì giúp hay hại con sam', 'knowing what helps or harms horseshoe crabs', 'b11sb-c1 b11sb-p1 b11sb-p2 b11sb-p3 b11sb-a1'),
     S('b11-sb-act', 'b11-horseshoecrab', 'biết xử lý vết xước và kim tiêm an toàn', 'handling scratches and needles safely', 'b11sb-c2 b11sb-p4 b11sb-p5 b11sb-p6 b11sb-a2 b11sb-a3'),
     S('b11-tr-why', 'b11-bamboo', 'biết điều gì giúp cây tre con mọc được', 'knowing what helps bamboo seedlings', 'b11tr-c1 b11tr-p1 b11tr-p2 b11tr-p3 b11tr-a1'),
-    S('b11-tr-act', 'b11-bamboo', 'biết đi trong rừng tre an toàn', 'walking safely in a bamboo grove', 'b11tr-c2 b11tr-p4 b11tr-p5 b11tr-p6 b11tr-a2 b11tr-a3')
+    S('b11-tr-act', 'b11-bamboo', 'biết đi trong rừng tre an toàn', 'walking safely in a bamboo grove', 'b11tr-c2 b11tr-p4 b11tr-p5 b11tr-p6 b11tr-a2 b11tr-a3'),
+    S('b11-su-why', 'b11-jellyfish', 'biết điều gì làm vết sứa đốt đỡ hay nặng thêm', 'knowing what helps or worsens a sting', 'b11su-c1 b11su-p1 b11su-p2 b11su-p3 b11su-a1'),
+    S('b11-su-act', 'b11-jellyfish', 'biết giữ an toàn ở bãi biển có sứa', 'staying safe on a beach with jellyfish', 'b11su-c2 b11su-p4 b11su-p5 b11su-p6 b11su-a2 b11su-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2104,7 +2108,9 @@
     S('p12-tc-why', 'p12-thermalcam', 'biết điều gì giúp camera nhiệt thấy rõ', 'knowing what helps a thermal camera see', 'p12tc-c1 p12tc-p1 p12tc-p2 p12tc-p3 p12tc-a1'),
     S('p12-tc-act', 'p12-thermalcam', 'biết giữ an toàn với vật nóng và bóng tối', 'staying safe with heat and darkness', 'p12tc-c2 p12tc-p4 p12tc-p5 p12tc-p6 p12tc-a2 p12tc-a3'),
     S('p12-gt-why', 'p12-pickup', 'biết điều gì làm guitar điện kêu to hay nhỏ', 'knowing what makes an electric guitar loud', 'p12gt-c1 p12gt-p1 p12gt-p2 p12gt-p3 p12gt-a1'),
-    S('p12-gt-act', 'p12-pickup', 'biết giữ tai và dùng ampli an toàn', 'protecting ears and using amps safely', 'p12gt-c2 p12gt-p4 p12gt-p5 p12gt-p6 p12gt-a2 p12gt-a3')
+    S('p12-gt-act', 'p12-pickup', 'biết giữ tai và dùng ampli an toàn', 'protecting ears and using amps safely', 'p12gt-c2 p12gt-p4 p12gt-p5 p12gt-p6 p12gt-a2 p12gt-a3'),
+    S('p12-au-why', 'p12-aurora', 'biết điều gì giúp thấy cực quang rõ hơn', 'knowing what helps you see an aurora', 'p12au-c1 p12au-p1 p12au-p2 p12au-p3 p12au-a1'),
+    S('p12-au-act', 'p12-aurora', 'biết giữ an toàn trong đêm lạnh và tối', 'staying safe on a cold dark night', 'p12au-c2 p12au-p4 p12au-p5 p12au-p6 p12au-a2 p12au-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
