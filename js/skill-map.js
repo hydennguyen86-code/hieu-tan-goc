@@ -2014,7 +2014,11 @@
     S('s2-hs-poison', 's2-home-safety', 'phòng tránh ngộ độc trong nhà', 'preventing poisoning at home', 'w-medicine p-whatif p-connect-1 a-swallow'),
     S('s2-hs-clean', 's2-home-safety', 'giữ nhà sạch và ăn uống an toàn', 'keeping home clean and food safe', 'w-clean p-error p-connect-2 a-kitchen'),
     S('s2-ev-purpose', 's2-school-events', 'biết mục đích sự kiện và việc cần chuẩn bị', 'knowing what events are for and what to prepare', 'w-purpose p-connect-1 p-connect-2 a-school-diff'),
-    S('s2-ev-safety', 's2-school-events', 'giữ an toàn khi dự sự kiện đông người', 'staying safe at busy events', 'w-lost p-error p-whatif a-wheelchair')
+    S('s2-ev-safety', 's2-school-events', 'giữ an toàn khi dự sự kiện đông người', 'staying safe at busy events', 'w-lost p-error p-whatif a-wheelchair'),
+    S('s2-hc-impact', 's2-habitat-care', 'nhận ra việc làm hại hay giữ nơi sống', 'telling what harms or helps habitats', 'w-harm w-pesticide p1 p3'),
+    S('s2-hc-action', 's2-habitat-care', 'chọn việc làm đúng cho cây và con vật', 'choosing the right thing to do for plants and animals', 'p2 p4 a1 a2'),
+    S('s2-tr-classify', 's2-transport', 'xếp phương tiện vào đúng loại đường', 'matching vehicles to their routes', 'w-bridge p1 p2'),
+    S('s2-tr-choose', 's2-transport', 'chọn phương tiện, nơi đón khách hợp chuyến đi', 'choosing vehicles and boarding places for a trip', 'w-station p3 p4 a1 a2')
   ];
   var tnxh1 = [
     S('s1-sn-organs', 's1-senses', 'nhận biết năm giác quan và bộ phận tương ứng', 'identifying the five senses and their organs', 'w-bell w-still p-blocked-nose p-covered-ears'),

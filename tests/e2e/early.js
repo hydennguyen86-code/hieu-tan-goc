@@ -44,7 +44,8 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 's2-urinary', course: 'tnxh2', grade: 2 }, { id: 's2-shopping', course: 'tnxh2', grade: 2 },
   { id: 'm2-points-lines', course: 'toan2', grade: 2 }, { id: 'm2-times-parts', course: 'toan2', grade: 2 },
   { id: 'm2-number-line', course: 'toan2', grade: 2 }, { id: 'm2-sum-parts', course: 'toan2', grade: 2 },
-  { id: 's2-home-safety', course: 'tnxh2', grade: 2 }, { id: 's2-school-events', course: 'tnxh2', grade: 2 }];
+  { id: 's2-home-safety', course: 'tnxh2', grade: 2 }, { id: 's2-school-events', course: 'tnxh2', grade: 2 },
+  { id: 's2-habitat-care', course: 'tnxh2', grade: 2 }, { id: 's2-transport', course: 'tnxh2', grade: 2 }];
 const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
 const LESSONS = (process.env.LESSONS ? ALL.filter((l) => process.env.LESSONS.split(',').indexOf(l.id) >= 0) : ALL).filter((l) => GRADES.indexOf(l.grade) >= 0);
 const NAME = { 1: 'Bin', 2: 'Na' };
@@ -555,6 +556,24 @@ async function explore(page, id) {
     assert.equal(await page.getAttribute(board, 'data-matched'), '3');
     for (const k of ['tab-predict', 'guess-bigger', 'btn-swap']) await tap(page, '[data-role="' + k + '"]');
     assert.equal(await page.getAttribute(board, 'data-swapped'), '1');
+  } else if (id === 's2-habitat-care') {
+    await listen(page);
+    const board = '[data-role="hc-board"]';
+    await tap(page, '[data-k="act-soap"]');
+    assert.equal(await page.getAttribute(board, 'data-water'), '0');
+    for (const k of ['act-reset', 'act-scoop', 'tab-predict', 'pred-run']) await tap(page, '[data-k="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-shown'), '0');   // no guess yet
+    for (const k of ['pred-snail', 'pred-run']) await tap(page, '[data-k="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-shown'), '1');
+  } else if (id === 's2-transport') {
+    await listen(page);
+    const board = '[data-role="tr-board"]';
+    await tap(page, '[data-k="veh-plane"]');          // no runway in the town
+    assert.equal(await page.getAttribute(board, 'data-moved'), '0');
+    for (const k of ['veh-train', 'dest-island', 'veh-boat']) await tap(page, '[data-k="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-moved'), '1');
+    for (const k of ['tab-predict', 'pred-road', 'pred-run']) await tap(page, '[data-k="' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-crossed'), '1');
   } else if (id === 's2-home-safety') {
     await listen(page);
     const board = '[data-role="hs-board"]';
