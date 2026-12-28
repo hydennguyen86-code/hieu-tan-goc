@@ -3138,6 +3138,18 @@ KL.defineManifest({
     { id: 'b12-twins', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Sinh đôi mà chẳng giống nhau', en: 'Twins who look nothing alike' },
       ref: { vi: 'Sinh học 12 · Di truyền người: sinh đôi (mở rộng)', en: 'Biology 12 · Human genetics: twins (extension)' },
-      prerequisites: ['b12-human-genetics'], related: ['b12-fingerprint', 'b12-epigenetics', 'b12-mutation', 'b11-animal-repro'] }
+      prerequisites: ['b12-human-genetics'], related: ['b12-fingerprint', 'b12-epigenetics', 'b12-mutation', 'b11-animal-repro'] },
+    { id: 'p10-woodpecker', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cái đầu đập cả ngày không đau', en: 'The head that drums all day' },
+      ref: { vi: 'Vật lí 10 · Động lượng: chim gõ kiến (mở rộng)', en: 'Physics 10 · Momentum: the woodpecker (extension)' },
+      prerequisites: ['p10-momentum'], related: ['p10-collision', 'p10-dynamics', 'p10-newton-laws', 'p10-deform'] },
+    { id: 'c11-agarwood', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Miếng gỗ thơm từ vết thương', en: 'The scent that came from a wound' },
+      ref: { vi: 'Hoá học 11 · Tinh dầu: trầm hương (mở rộng)', en: 'Chemistry 11 · Essential oils: agarwood (extension)' },
+      prerequisites: ['c11-essential-oil'], related: ['c12-amber', 'c11-separation', 'c11-vanilla', 'c12-pearl'] },
+    { id: 'b11-dognose', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con Mực tìm ra chùm chìa khoá', en: 'How Inky found the keys' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng: khứu giác của chó (mở rộng)', en: 'Biology 11 · Sensing: a dog’s sense of smell (extension)' },
+      prerequisites: ['b11-taste'], related: ['b11-nerve', 'b11-behavior', 'b12-pug', 'c11-essential-oil'] }
   ]
 });

@@ -1583,7 +1583,9 @@
     S('p10-gn-why', 'p10-waterwheel', 'biết điều gì giúp cọn đưa được nhiều nước', 'knowing what helps a wheel lift more water', 'p10gn-c1 p10gn-p1 p10gn-p2 p10gn-p3 p10gn-a1'),
     S('p10-gn-act', 'p10-waterwheel', 'biết an toàn bên dòng suối', 'staying safe by a stream', 'p10gn-c2 p10gn-p4 p10gn-p5 p10gn-p6 p10gn-a2 p10gn-a3'),
     S('p10-hg-why', 'p10-hourglass', 'biết điều gì làm cát chảy nhanh hay chậm', 'knowing what speeds or slows sand', 'p10hg-c1 p10hg-p1 p10hg-p2 p10hg-p3 p10hg-a1'),
-    S('p10-hg-act', 'p10-hourglass', 'biết chơi cát an toàn', 'playing safely with sand', 'p10hg-c2 p10hg-p4 p10hg-p5 p10hg-p6 p10hg-a2 p10hg-a3')
+    S('p10-hg-act', 'p10-hourglass', 'biết chơi cát an toàn', 'playing safely with sand', 'p10hg-c2 p10hg-p4 p10hg-p5 p10hg-p6 p10hg-a2 p10hg-a3'),
+    S('p10-gk-why', 'p10-woodpecker', 'biết điều gì làm cú cụng đầu nhẹ hay nặng', 'knowing what makes a knock soft or hard', 'p10gk-c1 p10gk-p1 p10gk-p2 p10gk-p3 p10gk-a1'),
+    S('p10-gk-act', 'p10-woodpecker', 'biết giữ an toàn cho đầu', 'keeping heads safe', 'p10gk-c2 p10gk-p4 p10gk-p5 p10gk-p6 p10gk-a2 p10gk-a3')
   ];
 
   var hh10 = [
@@ -1848,7 +1850,9 @@
     S('c11-dc-why', 'c11-decaf', 'biết cách nào kéo caffeine ra mà chừa vị', 'knowing which treatment takes caffeine and spares taste', 'c11dc-c1 c11dc-p1 c11dc-p2 c11dc-p3 c11dc-a1'),
     S('c11-dc-act', 'c11-decaf', 'biết món nào có caffeine', 'knowing which drinks hold caffeine', 'c11dc-c2 c11dc-p4 c11dc-p5 c11dc-p6 c11dc-a2 c11dc-a3'),
     S('c11-hl-why', 'c11-highlighter', 'biết mực dạ quang loé lên lúc nào', 'knowing when highlighter ink glows', 'c11hl-c1 c11hl-p1 c11hl-p2 c11hl-p3 c11hl-a1'),
-    S('c11-hl-act', 'c11-highlighter', 'biết dùng đèn cực tím an toàn', 'knowing how to use an ultraviolet lamp safely', 'c11hl-c2 c11hl-p4 c11hl-p5 c11hl-p6 c11hl-a2 c11hl-a3')
+    S('c11-hl-act', 'c11-highlighter', 'biết dùng đèn cực tím an toàn', 'knowing how to use an ultraviolet lamp safely', 'c11hl-c2 c11hl-p4 c11hl-p5 c11hl-p6 c11hl-a2 c11hl-a3'),
+    S('c11-ag-why', 'c11-agarwood', 'biết điều gì làm cây tiết nhiều nhựa', 'knowing what makes a tree build resin', 'c11ag-c1 c11ag-p1 c11ag-p2 c11ag-p3 c11ag-a1'),
+    S('c11-ag-act', 'c11-agarwood', 'biết thắp nhang an toàn', 'burning incense safely', 'c11ag-c2 c11ag-p4 c11ag-p5 c11ag-p6 c11ag-a2 c11ag-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1993,7 +1997,9 @@
     S('b11-hn-why', 'b11-hibernate', 'biết điều gì giúp con vật tiết kiệm năng lượng', 'knowing what helps an animal save energy', 'b11hn-c1 b11hn-p1 b11hn-p2 b11hn-p3 b11hn-a1'),
     S('b11-hn-act', 'b11-hibernate', 'biết chăm giấc ngủ và con vật quanh mình', 'caring for our sleep and the animals around us', 'b11hn-c2 b11hn-p4 b11hn-p5 b11hn-p6 b11hn-a2 b11hn-a3'),
     S('b11-sh-why', 'b11-seahorse', 'biết điều gì giúp phôi sống tốt', 'knowing what helps embryos thrive', 'b11sh-c1 b11sh-p1 b11sh-p2 b11sh-p3 b11sh-a1'),
-    S('b11-sh-act', 'b11-seahorse', 'biết bảo vệ cá ngựa', 'knowing how to protect seahorses', 'b11sh-c2 b11sh-p4 b11sh-p5 b11sh-p6 b11sh-a2 b11sh-a3')
+    S('b11-sh-act', 'b11-seahorse', 'biết bảo vệ cá ngựa', 'knowing how to protect seahorses', 'b11sh-c2 b11sh-p4 b11sh-p5 b11sh-p6 b11sh-a2 b11sh-a3'),
+    S('b11-cn-why', 'b11-dognose', 'biết điều gì giúp hay cản con chó đánh hơi', 'knowing what helps or hinders a sniffing dog', 'b11cn-c1 b11cn-p1 b11cn-p2 b11cn-p3 b11cn-a1'),
+    S('b11-cn-act', 'b11-dognose', 'biết an toàn khi ở gần chó', 'staying safe around dogs', 'b11cn-c2 b11cn-p4 b11cn-p5 b11cn-p6 b11cn-a2 b11cn-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
