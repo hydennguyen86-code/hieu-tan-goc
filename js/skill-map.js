@@ -1581,7 +1581,9 @@
     S('p10-ws-why', 'p10-spin', 'biết điều gì làm đồ vắt khô hơn', 'knowing what makes a spin dry better', 'p10ws-c1 p10ws-p1 p10ws-p2 p10ws-p3 p10ws-a1'),
     S('p10-ws-act', 'p10-spin', 'biết an toàn bên máy đang quay', 'staying safe near spinning machines', 'p10ws-c2 p10ws-p4 p10ws-p5 p10ws-p6 p10ws-a2 p10ws-a3'),
     S('p10-gn-why', 'p10-waterwheel', 'biết điều gì giúp cọn đưa được nhiều nước', 'knowing what helps a wheel lift more water', 'p10gn-c1 p10gn-p1 p10gn-p2 p10gn-p3 p10gn-a1'),
-    S('p10-gn-act', 'p10-waterwheel', 'biết an toàn bên dòng suối', 'staying safe by a stream', 'p10gn-c2 p10gn-p4 p10gn-p5 p10gn-p6 p10gn-a2 p10gn-a3')
+    S('p10-gn-act', 'p10-waterwheel', 'biết an toàn bên dòng suối', 'staying safe by a stream', 'p10gn-c2 p10gn-p4 p10gn-p5 p10gn-p6 p10gn-a2 p10gn-a3'),
+    S('p10-hg-why', 'p10-hourglass', 'biết điều gì làm cát chảy nhanh hay chậm', 'knowing what speeds or slows sand', 'p10hg-c1 p10hg-p1 p10hg-p2 p10hg-p3 p10hg-a1'),
+    S('p10-hg-act', 'p10-hourglass', 'biết chơi cát an toàn', 'playing safely with sand', 'p10hg-c2 p10hg-p4 p10hg-p5 p10hg-p6 p10hg-a2 p10hg-a3')
   ];
 
   var hh10 = [
@@ -1695,7 +1697,9 @@
     S('b10-ra-why', 'b10-rainsmell', 'nhận ra mùi nào do vi sinh vật tạo ra', 'telling which smells are made by microbes', 'b10ra-c1 b10ra-p1 b10ra-p2 b10ra-p3 b10ra-a1'),
     S('b10-ra-act', 'b10-rainsmell', 'đoán cơn mưa nào dậy mùi đất', 'predicting which rain brings out the smell of earth', 'b10ra-c2 b10ra-p4 b10ra-p5 b10ra-p6 b10ra-a2 b10ra-a3'),
     S('b10-gu-why', 'b10-dandruff', 'biết điều gì làm gàu đỡ hay nặng thêm', 'knowing what eases or worsens dandruff', 'b10gu-c1 b10gu-p1 b10gu-p2 b10gu-p3 b10gu-a1'),
-    S('b10-gu-act', 'b10-dandruff', 'biết khi nào nên đi khám da đầu', 'knowing when a scalp needs a doctor', 'b10gu-c2 b10gu-p4 b10gu-p5 b10gu-p6 b10gu-a2 b10gu-a3')
+    S('b10-gu-act', 'b10-dandruff', 'biết khi nào nên đi khám da đầu', 'knowing when a scalp needs a doctor', 'b10gu-c2 b10gu-p4 b10gu-p5 b10gu-p6 b10gu-a2 b10gu-a3'),
+    S('b10-ko-why', 'b10-nata', 'biết điều gì giúp tấm thạch lớn tốt', 'knowing what helps the sheet grow', 'b10ko-c1 b10ko-p1 b10ko-p2 b10ko-p3 b10ko-a1'),
+    S('b10-ko-act', 'b10-nata', 'biết ăn đồ lên men an toàn', 'eating fermented food safely', 'b10ko-c2 b10ko-p4 b10ko-p5 b10ko-p6 b10ko-a2 b10ko-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
@@ -2199,7 +2203,9 @@
     S('c12-op-why', 'c12-oldpaper', 'biết điều gì làm giấy mau ố', 'knowing what makes paper yellow faster', 'c12op-c1 c12op-p1 c12op-p2 c12op-p3 c12op-a1'),
     S('c12-op-act', 'c12-oldpaper', 'biết giữ gìn sách cũ', 'knowing how to care for old books', 'c12op-c2 c12op-p4 c12op-p5 c12op-p6 c12op-a2 c12op-a3'),
     S('c12-ls-why', 'c12-lipstick', 'biết điều gì làm thỏi son cứng hay mềm', 'knowing what makes a stick hard or soft', 'c12ls-c1 c12ls-p1 c12ls-p2 c12ls-p3 c12ls-a1'),
-    S('c12-ls-act', 'c12-lipstick', 'biết chăm môi và dùng son an toàn', 'caring for lips and using lipstick safely', 'c12ls-c2 c12ls-p4 c12ls-p5 c12ls-p6 c12ls-a2 c12ls-a3')
+    S('c12-ls-act', 'c12-lipstick', 'biết chăm môi và dùng son an toàn', 'caring for lips and using lipstick safely', 'c12ls-c2 c12ls-p4 c12ls-p5 c12ls-p6 c12ls-a2 c12ls-a3'),
+    S('c12-fp-why', 'c12-fireproof', 'biết điều gì làm vải dễ hay khó cháy', 'knowing what makes cloth burn easily or not', 'c12fp-c1 c12fp-p1 c12fp-p2 c12fp-p3 c12fp-a1'),
+    S('c12-fp-act', 'c12-fireproof', 'biết phòng cháy trong nhà', 'knowing fire safety at home', 'c12fp-c2 c12fp-p4 c12fp-p5 c12fp-p6 c12fp-a2 c12fp-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [

@@ -229,7 +229,7 @@
       chapters: [
         { title: { vi: 'Chương I · Mở đầu', en: 'Chapter I · Introduction' }, ids: ['p10-uncertainty', 'p10-caliper', 'p10-lab', 'p10-neptune'] },
         { title: { vi: 'Chương II · Động học', en: 'Chapter II · Kinematics' }, ids: ['p10-displacement-velocity', 'p10-position-graph', 'p10-acceleration', 'p10-free-fall', 'p10-projectile'] },
-        { title: { vi: 'Chương III · Động lực học', en: 'Chapter III · Dynamics' }, ids: ['p10-force-sum', 'p10-newton-laws', 'p10-action-reaction', 'p10-weight-tension', 'p10-friction', 'p10-abs', 'p10-skate', 'p10-drag', 'p10-lift', 'p10-dynamics', 'p10-moment', 'p10-stability', 'p10-bridge'] },
+        { title: { vi: 'Chương III · Động lực học', en: 'Chapter III · Dynamics' }, ids: ['p10-force-sum', 'p10-newton-laws', 'p10-action-reaction', 'p10-weight-tension', 'p10-friction', 'p10-hourglass', 'p10-abs', 'p10-skate', 'p10-drag', 'p10-lift', 'p10-dynamics', 'p10-moment', 'p10-stability', 'p10-bridge'] },
         { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-screw', 'p10-power', 'p10-waterwheel', 'p10-bikegears', 'p10-energy', 'p10-yoyo', 'p10-vault', 'p10-bow'] },
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
         { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular', 'p10-spin', 'p10-loop', 'p10-coriolis', 'p10-tornado', 'p10-gyro', 'p10-boomerang', 'p10-catfall'] },
@@ -259,7 +259,7 @@
         { title: { vi: 'Chương 3 · Trao đổi chất qua màng', en: 'Chapter 3 · Transport across membranes' }, ids: ['b10-membrane', 'b10-saltedegg', 'b10-signals'] },
         { title: { vi: 'Chương 4 · Chuyển hoá năng lượng trong tế bào', en: 'Chapter 4 · Energy in the cell' }, ids: ['b10-enzyme', 'b10-respiration', 'b10-photosynthesis', 'b10-chemosynthesis'] },
         { title: { vi: 'Chương 5 · Chu kì tế bào và phân bào', en: 'Chapter 5 · The cell cycle and division' }, ids: ['b10-cell-cycle', 'b10-cancer', 'b10-meiosis', 'b10-cell-tech', 'b10-tail'] },
-        { title: { vi: 'Chương 6 · Sinh học vi sinh vật', en: 'Chapter 6 · Microbes' }, ids: ['b10-microbes', 'b10-ferment', 'b10-gut', 'b10-odour', 'b10-dandruff', 'b10-rainsmell'] },
+        { title: { vi: 'Chương 6 · Sinh học vi sinh vật', en: 'Chapter 6 · Microbes' }, ids: ['b10-microbes', 'b10-ferment', 'b10-nata', 'b10-gut', 'b10-odour', 'b10-dandruff', 'b10-rainsmell'] },
         { title: { vi: 'Chương 7 · Virus', en: 'Chapter 7 · Viruses' }, ids: ['b10-virus', 'b10-wart', 'b10-virus-uses'] },
         { title: { vi: 'Chuyên đề · Công nghệ enzyme', en: 'Special topic · Enzyme technology' }, ids: ['b10-enzyme-tech'] },
         { title: { vi: 'Chuyên đề · Vi sinh vật và môi trường', en: 'Special topic · Microbes and the environment' }, ids: ['b10-cleanup'] }
@@ -314,7 +314,7 @@
         { title: { vi: 'Chương 1 · Ester, lipid', en: 'Chapter 1 · Esters and lipids' }, ids: ['c12-ester', 'c12-lotus', 'c12-lipstick', 'c12-chocolate', 'c12-soap', 'c12-aspirin'] },
         { title: { vi: 'Chương 2 · Carbohydrate', en: 'Chapter 2 · Carbohydrates' }, ids: ['c12-glucose', 'c12-sucrose', 'c12-popcandy', 'c12-cottoncandy', 'c12-sweetener', 'c12-starch', 'c12-oldpaper', 'c12-viscose', 'c12-boba'] },
         { title: { vi: 'Chương 3 · Hợp chất chứa nitrogen', en: 'Chapter 3 · Nitrogen compounds' }, ids: ['c12-amine', 'c12-hairdye', 'c12-indigo', 'c12-peptide', 'c12-protein', 'c12-shrimp', 'c12-silk', 'c12-gluten', 'c12-jelly', 'c12-maillard'] },
-        { title: { vi: 'Chương 4 · Polymer', en: 'Chapter 4 · Polymers' }, ids: ['c12-polymer', 'c12-lacquer', 'c12-kevlar', 'c12-paint', 'c12-gum', 'c12-materials', 'c12-epoxy', 'c12-amber', 'c12-bioplastic', 'c12-pet', 'c12-diaper', 'c12-contactlens'] },
+        { title: { vi: 'Chương 4 · Polymer', en: 'Chapter 4 · Polymers' }, ids: ['c12-polymer', 'c12-lacquer', 'c12-kevlar', 'c12-fireproof', 'c12-paint', 'c12-gum', 'c12-materials', 'c12-epoxy', 'c12-amber', 'c12-bioplastic', 'c12-pet', 'c12-diaper', 'c12-contactlens'] },
         { title: { vi: 'Chương 5 · Pin điện và điện phân', en: 'Chapter 5 · Cells and electrolysis' }, ids: ['c12-battery', 'c12-electrolysis', 'c12-fuelcell'] },
         { title: { vi: 'Chương 6 · Đại cương về kim loại', en: 'Chapter 6 · Metals' }, ids: ['c12-metals', 'c12-solder', 'c12-nitinol', 'c12-extraction', 'c12-corrosion', 'c12-patina'] },
         { title: { vi: 'Chương 7 · Nguyên tố nhóm IA và IIA', en: 'Chapter 7 · Groups IA and IIA' }, ids: ['c12-alkali', 'c12-hardwater', 'c12-pearl', 'c12-cement'] },

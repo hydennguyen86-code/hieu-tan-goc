@@ -3114,6 +3114,18 @@ KL.defineManifest({
     { id: 'b11-seahorse', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Con đó là cha', en: 'That one is the father' },
       ref: { vi: 'Sinh học 11 · Sinh sản ở động vật: cá ngựa (mở rộng)', en: 'Biology 11 · Animal reproduction: seahorses (extension)' },
-      prerequisites: ['b11-animal-repro'], related: ['b11-penguin', 'b11-exchange', 'b11-milk', 'b12-evidence'] }
+      prerequisites: ['b11-animal-repro'], related: ['b11-penguin', 'b11-exchange', 'b11-milk', 'b12-evidence'] },
+    { id: 'p10-hourglass', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Hai cái đồng hồ bằng chai nhựa', en: 'Two clocks from plastic bottles' },
+      ref: { vi: 'Vật lí 10 · Lực ma sát: đồng hồ cát (mở rộng)', en: 'Physics 10 · Friction: the hourglass (extension)' },
+      prerequisites: ['p10-friction'], related: ['p10-weight-tension', 'p10-newton-laws', 'p10-skate', 'p10-abs'] },
+    { id: 'c12-fireproof', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chiếc áo lửa liếm không cháy', en: 'The coat that flames could not light' },
+      ref: { vi: 'Hoá học 12 · Polymer: vải chống cháy (mở rộng)', en: 'Chemistry 12 · Polymers: flame-resistant cloth (extension)' },
+      prerequisites: ['c12-polymer'], related: ['c12-kevlar', 'c12-oldpaper', 'c10-fire', 'c10-match'] },
+    { id: 'b10-nata', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Tấm trắng tự mọc trên nước dừa', en: 'The white sheet that grew by itself' },
+      ref: { vi: 'Sinh học 10 · Vi sinh vật: thạch dừa (mở rộng)', en: 'Biology 10 · Microbes: nata de coco (extension)' },
+      prerequisites: ['b10-ferment'], related: ['b10-microbes', 'b10-gut', 'c12-starch', 'c12-jelly'] }
   ]
 });
