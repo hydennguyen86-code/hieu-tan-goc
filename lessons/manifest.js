@@ -2814,6 +2814,18 @@ KL.defineManifest({
     { id: 'b11-numb', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Đàn kiến vô hình trong bàn chân', en: 'Invisible ants in your foot' },
       ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: tê chân (mở rộng)', en: 'Biology 11 · Animal responses: numb legs (extension)' },
-      prerequisites: ['b11-nerve'], related: ['b11-pain', 'b11-synapse', 'b11-clotting'] }
+      prerequisites: ['b11-nerve'], related: ['b11-pain', 'b11-synapse', 'b11-clotting'] },
+    { id: 'p10-boomerang', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Thanh gỗ biết đường về', en: 'The stick that knows the way home' },
+      ref: { vi: 'Vật lí 10 · Chuyển động xoay: boomerang (mở rộng)', en: 'Physics 10 · Rotation: boomerangs (extension)' },
+      prerequisites: ['p10-lift', 'p10-gyro'], related: ['p10-coriolis', 'p10-moment', 'p10-circular'] },
+    { id: 'b10-saltedegg', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Viên bi cam trong hũ muối', en: 'The orange ball in the brine jar' },
+      ref: { vi: 'Sinh học 10 · Trao đổi chất qua màng: trứng muối (mở rộng)', en: 'Biology 10 · Transport across membranes: salted eggs (extension)' },
+      prerequisites: ['b10-membrane', 'b10-microbes'], related: ['b10-ferment', 'b11-camel', 'c11-pidan'] },
+    { id: 'c12-hydrangea', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cùng một cành, hai màu hoa', en: 'One cutting, two colours' },
+      ref: { vi: 'Hoá học 12 · Phức chất: cẩm tú cầu đổi màu (mở rộng)', en: 'Chemistry 12 · Complexes: hydrangeas change colour (extension)' },
+      prerequisites: ['c12-complex', 'c12-metals'], related: ['c12-transition', 'c12-water', 'c11-ph', 'c11-secretink'] }
   ]
 });

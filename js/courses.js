@@ -232,7 +232,7 @@
         { title: { vi: 'Chương III · Động lực học', en: 'Chapter III · Dynamics' }, ids: ['p10-force-sum', 'p10-newton-laws', 'p10-action-reaction', 'p10-weight-tension', 'p10-friction', 'p10-skate', 'p10-drag', 'p10-lift', 'p10-dynamics', 'p10-moment', 'p10-stability', 'p10-bridge'] },
         { title: { vi: 'Chương IV · Năng lượng, công, công suất', en: 'Chapter IV · Energy, work and power' }, ids: ['p10-work', 'p10-power', 'p10-energy', 'p10-yoyo', 'p10-vault', 'p10-bow'] },
         { title: { vi: 'Chương V · Động lượng', en: 'Chapter V · Momentum' }, ids: ['p10-momentum', 'p10-collision'] },
-        { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular', 'p10-loop', 'p10-coriolis', 'p10-gyro'] },
+        { title: { vi: 'Chương VI · Chuyển động tròn', en: 'Chapter VI · Circular motion' }, ids: ['p10-circular', 'p10-loop', 'p10-coriolis', 'p10-gyro', 'p10-boomerang'] },
         { title: { vi: 'Chương VII · Biến dạng của vật rắn. Áp suất chất lỏng', en: 'Chapter VII · Deformation of solids. Liquid pressure' }, ids: ['p10-deform', 'p10-pressure', 'p10-siphon', 'p10-glass', 'p10-surface'] },
         { title: { vi: 'Chuyên đề · Trái Đất và bầu trời', en: 'Special topic · Earth and sky' }, ids: ['p10-tides', 'p10-planets'] },
         { title: { vi: 'Chuyên đề · Vật lí và môi trường', en: 'Special topic · Physics and the environment' }, ids: ['p10-climate'] }
@@ -256,7 +256,7 @@
         { title: { vi: 'Phần mở đầu', en: 'Introduction' }, ids: ['b10-levels', 'b10-methods'] },
         { title: { vi: 'Chương 1 · Thành phần hoá học của tế bào', en: 'Chapter 1 · What cells are made of' }, ids: ['b10-biomolecules', 'b10-lipids'] },
         { title: { vi: 'Chương 2 · Cấu trúc của tế bào', en: 'Chapter 2 · The structure of cells' }, ids: ['b10-cell', 'b10-prokaryote', 'b10-organelles'] },
-        { title: { vi: 'Chương 3 · Trao đổi chất qua màng', en: 'Chapter 3 · Transport across membranes' }, ids: ['b10-membrane', 'b10-signals'] },
+        { title: { vi: 'Chương 3 · Trao đổi chất qua màng', en: 'Chapter 3 · Transport across membranes' }, ids: ['b10-membrane', 'b10-saltedegg', 'b10-signals'] },
         { title: { vi: 'Chương 4 · Chuyển hoá năng lượng trong tế bào', en: 'Chapter 4 · Energy in the cell' }, ids: ['b10-enzyme', 'b10-respiration', 'b10-photosynthesis', 'b10-chemosynthesis'] },
         { title: { vi: 'Chương 5 · Chu kì tế bào và phân bào', en: 'Chapter 5 · The cell cycle and division' }, ids: ['b10-cell-cycle', 'b10-cancer', 'b10-meiosis', 'b10-cell-tech', 'b10-tail'] },
         { title: { vi: 'Chương 6 · Sinh học vi sinh vật', en: 'Chapter 6 · Microbes' }, ids: ['b10-microbes', 'b10-ferment', 'b10-gut', 'b10-odour'] },
@@ -318,7 +318,7 @@
         { title: { vi: 'Chương 5 · Pin điện và điện phân', en: 'Chapter 5 · Cells and electrolysis' }, ids: ['c12-battery', 'c12-electrolysis', 'c12-fuelcell'] },
         { title: { vi: 'Chương 6 · Đại cương về kim loại', en: 'Chapter 6 · Metals' }, ids: ['c12-metals', 'c12-nitinol', 'c12-extraction', 'c12-corrosion', 'c12-patina'] },
         { title: { vi: 'Chương 7 · Nguyên tố nhóm IA và IIA', en: 'Chapter 7 · Groups IA and IIA' }, ids: ['c12-alkali', 'c12-hardwater', 'c12-cement'] },
-        { title: { vi: 'Chương 8 · Kim loại chuyển tiếp và phức chất', en: 'Chapter 8 · Transition metals and complexes' }, ids: ['c12-transition', 'c12-complex', 'c12-ruby', 'c12-glaze', 'c12-photochromic'] },
+        { title: { vi: 'Chương 8 · Kim loại chuyển tiếp và phức chất', en: 'Chapter 8 · Transition metals and complexes' }, ids: ['c12-transition', 'c12-complex', 'c12-hydrangea', 'c12-ruby', 'c12-glaze', 'c12-photochromic'] },
         { title: { vi: 'Chuyên đề · Xử lí nước', en: 'Special topic · Water treatment' }, ids: ['c12-water'] },
         { title: { vi: 'Chuyên đề · Cơ chế phản ứng hữu cơ', en: 'Special topic · Organic mechanisms' }, ids: ['c12-mechanism'] }
       ] },
