@@ -1875,6 +1875,8 @@
     S('m4-an-kinds', 'm4-angles', 'phân biệt góc nhọn, góc vuông, góc tù, góc bẹt', 'identifying acute, right, obtuse and straight angles', 'c-sides c-clock p-kinds p-order p-straight m4-ang-whatif-open'),
     S('m4-an-meas', 'm4-angles', 'đọc số đo góc bằng thước đo độ', 'measuring angles with a protractor', 'c-ring p-measure p-error p-whatif p-clock'),
     S('m4-an-apply', 'm4-angles', 'nhận biết các loại góc trong đồ vật quanh ta', 'spotting angles in everyday objects', 'a-book a-laptop a-corner m4-ang-apply-door'),
+    S('m4-pl-lines', 'm4-parallel-lines', 'nhận ra hai đường thẳng vuông góc, song song và cách kiểm tra', 'recognising perpendicular and parallel lines and how to check them', 'c-tilted-parallel p-find-error a-ladder a-shelves'),
+    S('m4-pl-quads', 'm4-parallel-lines', 'nhận ra hình bình hành, hình thoi qua các cạnh', 'recognising parallelograms and rhombuses from their sides', 'c-para-vs-rhom p-fourth-vertex p-whatif-equal p-rhombus-sticks'),
     S('m4-ex-val', 'm4-expressions', 'tính giá trị biểu thức có chứa một, hai, ba chữ', 'evaluating expressions with letters', 'c-value p-abc p-error p-53'),
     S('m4-ex-form', 'm4-expressions', 'lập công thức chu vi, diện tích và thứ tự tính', 'writing perimeter/area formulas and steps', 'c-rect p-whatif p-classify p-steps p-matches m4-ex-whatif-matches'),
     S('m4-ex-apply', 'm4-expressions', 'vận dụng biểu thức chữ vào hàng rào, khung và vé', 'applying expressions to fences, frames and tickets', 'a-fence a-frame a-ticket m4-ex-apply-shop'),
@@ -1920,7 +1922,9 @@
     S('s4-hc-heat', 's4-hot-car', 'nhiệt truyền từ vật nóng hơn sang vật lạnh hơn: vì sao ô tô đỗ nắng nóng lên và làm cơ thể nóng theo', 'heat flows from hotter to colder: why a car parked in the sun heats up and heats the body', 's4hc-c1 s4hc-p1 s4hc-p3 s4hc-p5 s4hc-a1'),
     S('s4-hc-act', 's4-hot-car', 'giữ an toàn quanh ô tô: không ngồi chờ trong xe kín, cách cầu cứu khi bị kẹt, báo người lớn và gọi 112', 'staying safe around cars: not waiting in a closed car, signalling for help if trapped, telling adults and calling 112', 's4hc-p2 s4hc-p4 s4hc-a2 s4hc-a3 s4hc-a4'),
     S('s4-so-vibrate', 's4-sound', 'nhận ra vật rung tạo ra âm thanh và rung mạnh hơn thì tiếng to hơn', 'knowing that vibrating objects make sound and stronger vibration is louder', 'p-find-error p-whatif-film a-box-guitar'),
-    S('s4-so-travel', 's4-sound', 'giải thích âm thanh truyền qua không khí, nước, vật rắn, nhỏ dần khi ra xa và cách giữ tai', 'explaining how sound travels through air, water and solids, fades with distance, and how to protect ears', 'c-media-solid c-near-far p-media-water p-ear-care a-cup-phone')
+    S('s4-so-travel', 's4-sound', 'giải thích âm thanh truyền qua không khí, nước, vật rắn, nhỏ dần khi ra xa và cách giữ tai', 'explaining how sound travels through air, water and solids, fades with distance, and how to protect ears', 'c-media-solid c-near-far p-media-water p-ear-care a-cup-phone'),
+    S('s4-li-seeing', 's4-light', 'phân biệt vật tự phát sáng với vật được chiếu sáng, giải thích vì sao ta thấy vật và giữ mắt an toàn', 'telling light sources from lit objects, explaining how we see things, and keeping eyes safe', 'c-light-source c-ray-to-eye p-find-error p-wall-spot a-sunglasses'),
+    S('s4-li-shadows', 's4-light', 'dùng ý ánh sáng đi thẳng để giải thích bóng và chọn vật chắn sáng', 'using straight-line light to explain shadows and choose materials that block light', 'p-three-cards p-material-block a-study-lamp')
   ];
   var toan5 = [
     S('m5-dc-place', 'm5-decimals', 'đọc, viết số thập phân và giá trị từng hàng', 'reading, writing decimals and place value', 'c-hundredth c-read p-error p-place p-read'),

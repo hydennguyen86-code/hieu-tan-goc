@@ -57,4 +57,34 @@ D['s4-sound'] = async function (page) {
   await waitAll(page, 's4-sound', ['try-drum', 'rank-four', 'predict-hand']);
 };
 
+// A wrong answer first, then four pairs, each inspected with a tool; then a wrong guess in Predict
+D['m4-parallel-lines'] = async function (page) {
+  await tap(page, '[data-role="tool-measure"]'); await tap(page, '[data-role="ans-intersect"]');
+  for (const [tool, ans] of [['extend', 'parallel'], ['setsquare', 'perpendicular'], ['measure', 'intersect'], ['setsquare', 'perpendicular']]) {
+    await tap(page, '[data-role="tool-' + tool + '"]'); await tap(page, '[data-role="ans-' + ans + '"]'); await tap(page, '[data-role="next-pair"]');
+  }
+  await waitTask(page, 'solve-four');
+  for (const r of ['tab-predict', 'pred-never', 'pred-run']) await tap(page, '[data-role="' + r + '"]');
+  await waitAll(page, 'm4-parallel-lines', ['check-one', 'solve-four', 'predict-extend']);
+};
+
+// Three materials, one wrong order, the right order, then a wrong guess in Predict
+D['s4-light'] = async function (page) {
+  for (const r of ['mat-frosted', 'mat-glass', 'mat-cardboard', 'pos-far', 'pos-near']) await tap(page, '[data-role="' + r + '"]');
+  await waitTask(page, 'test-materials');
+  for (const r of ['order-near', 'order-mid', 'order-far', 'order-far', 'order-mid', 'order-near']) await tap(page, '[data-role="' + r + '"]');
+  await waitTask(page, 'order-shadows');
+  for (const r of ['tab-predict', 'pred-bigger', 'pred-run']) await tap(page, '[data-role="' + r + '"]');
+  await waitAll(page, 's4-light', ['test-materials', 'order-shadows', 'predict-wall']);
+};
+
+// Open the side from 40° to 90°, 100°, then 180°, and make the sides short (needed because m4-parallel-lines opens after it)
+D['m4-angles'] = async function (page) {
+  await taps(page, '[data-delta="10"]', 5); await waitTask(page, 'right');
+  await tap(page, '[data-delta="10"]'); await waitTask(page, 'obtuse');
+  await taps(page, '[data-delta="10"]', 8);
+  await pick(page, 'sides', 'false');
+  await waitAll(page, 'm4-angles', ['right', 'obtuse', 'straight', 'sides']);
+};
+
 module.exports = D;
