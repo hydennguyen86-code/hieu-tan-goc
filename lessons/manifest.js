@@ -3078,6 +3078,18 @@ KL.defineManifest({
     { id: 'b11-milk', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Mấy giọt sữa vàng', en: 'A few yellow drops' },
       ref: { vi: 'Sinh học 11 · Miễn dịch và hormone: sữa mẹ (mở rộng)', en: 'Biology 11 · Immunity and hormones: breast milk (extension)' },
-      prerequisites: ['b11-immunity'], related: ['b11-allergy', 'b11-animal-repro', 'b11-animal-growth', 'c12-protein'] }
+      prerequisites: ['b11-immunity'], related: ['b11-allergy', 'b11-animal-repro', 'b11-animal-growth', 'c12-protein'] },
+    { id: 'p12-sparkplug', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tia lửa từ cái ắc quy bé xíu', en: 'Sparks from a tiny battery' },
+      ref: { vi: 'Vật lí 12 · Cảm ứng điện từ: bugi (mở rộng)', en: 'Physics 12 · Electromagnetic induction: the spark plug (extension)' },
+      prerequisites: ['p12-induction'], related: ['p12-transformer', 'p11-lightningrod', 'p11-dustfilter', 'p12-wireless'] },
+    { id: 'c12-paint', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Sơn không sợ mưa đêm', en: 'The paint that laughed at the rain' },
+      ref: { vi: 'Hoá học 12 · Polymer: sơn nước (mở rộng)', en: 'Chemistry 12 · Polymers: water-based paint (extension)' },
+      prerequisites: ['c12-polymer'], related: ['c12-lacquer', 'c12-soap', 'c12-epoxy', 'c12-lotus'] },
+    { id: 'b11-penguin', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đôi chân trần trên băng', en: 'Bare feet on the ice' },
+      ref: { vi: 'Sinh học 11 · Tuần hoàn: chân chim cánh cụt (mở rộng)', en: 'Biology 11 · Circulation: penguin feet (extension)' },
+      prerequisites: ['b11-circulation'], related: ['b11-breathing', 'b11-whale', 'b11-camel', 'b11-goosebumps'] }
   ]
 });
