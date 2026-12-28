@@ -2682,6 +2682,18 @@ KL.defineManifest({
     { id: 'p11-loadcell', grade: 11, subject: 'physics', owner: 'Claude',
       title: { vi: 'Thanh nhôm đoán đúng quả trứng', en: 'The bar that weighed an egg' },
       ref: { vi: 'Vật lí 11 · Điện trở: cân điện tử (mở rộng)', en: 'Physics 11 · Resistance: digital scales (extension)' },
-      prerequisites: ['p11-potential', 'p11-resistance'], related: ['p10-deform', 'p10-uncertainty', 'p11-sensors'] }
+      prerequisites: ['p11-potential', 'p11-resistance'], related: ['p10-deform', 'p10-uncertainty', 'p11-sensors'] },
+    { id: 'p12-leidenfrost', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Giọt nước trượt băng trên chảo', en: 'A drop that skates on a pan' },
+      ref: { vi: 'Vật lí 12 · Vật lí nhiệt: giọt nước trên mặt nóng (mở rộng)', en: 'Physics 12 · Thermal physics: drops on hot surfaces (extension)' },
+      prerequisites: ['p12-latent', 'p12-states'], related: ['p12-temperature', 'p10-surface'] },
+    { id: 'c12-silk', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Con ong và sợi chỉ vô hình', en: 'The bee and the invisible thread' },
+      ref: { vi: 'Hoá học 12 · Protein: tơ nhện (mở rộng)', en: 'Chemistry 12 · Proteins: spider silk (extension)' },
+      prerequisites: ['c12-protein', 'c12-peptide'], related: ['c12-materials', 'c12-polymer'] },
+    { id: 'b11-whale', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Một hơi cho chuyến săn mực', en: 'One breath for a squid hunt' },
+      ref: { vi: 'Sinh học 11 · Tuần hoàn và hô hấp: thú lặn (mở rộng)', en: 'Biology 11 · Circulation and breathing: diving mammals (extension)' },
+      prerequisites: ['b11-circulation', 'b11-breathing'], related: ['b11-altitude', 'b11-muscle'] }
   ]
 });
