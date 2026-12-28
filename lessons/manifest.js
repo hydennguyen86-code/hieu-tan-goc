@@ -3006,6 +3006,18 @@ KL.defineManifest({
     { id: 'b11-cataract', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Ông ngoại lau kính hoài', en: 'Grandpa keeps wiping his glasses' },
       ref: { vi: 'Sinh học 11 · Cảm ứng: đục thuỷ tinh thể (mở rộng)', en: 'Biology 11 · Senses: cataracts (extension)' },
-      prerequisites: ['b11-vision'], related: ['b11-cateye', 'p11-diffraction'] }
+      prerequisites: ['b11-vision'], related: ['b11-cateye', 'p11-diffraction'] },
+    { id: 'p12-cavitation', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Con tôm ồn nhất rạn san hô', en: 'The loudest shrimp on the reef' },
+      ref: { vi: 'Vật lí 12 · Sự chuyển thể: xâm thực (mở rộng)', en: 'Physics 12 · Changes of state: cavitation (extension)' },
+      prerequisites: ['p12-latent'], related: ['p12-geyser', 'p12-knuckle', 'p10-lift'] },
+    { id: 'c12-viscose', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cái áo rủ như lụa', en: 'The shirt that drapes like silk' },
+      ref: { vi: 'Hoá học 12 · Cellulose: tơ viscose (mở rộng)', en: 'Chemistry 12 · Cellulose: viscose fibre (extension)' },
+      prerequisites: ['c12-starch'], related: ['c12-silk', 'c12-materials', 'c12-glucose'] },
+    { id: 'b12-pug', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con chó ngáy khò khò', en: 'The dog that snores' },
+      ref: { vi: 'Sinh học 12 · Di truyền quần thể: chó mặt ngắn (mở rộng)', en: 'Biology 12 · Population genetics: flat-faced dogs (extension)' },
+      prerequisites: ['b12-population'], related: ['b12-darwin', 'b12-conservation', 'b12-mendel'] }
   ]
 });

@@ -2046,7 +2046,9 @@
     S('p12-mp-why', 'p12-mpemba', 'biết điều gì làm ly nước nguội nhanh hay chậm', 'knowing what makes a cup cool fast or slowly', 'p12mp-c1 p12mp-p1 p12mp-p2 p12mp-p3 p12mp-a1'),
     S('p12-mp-act', 'p12-mpemba', 'nhận ra một so sánh công bằng', 'recognising a fair test', 'p12mp-c2 p12mp-p4 p12mp-p5 p12mp-p6 p12mp-a2 p12mp-a3'),
     S('p12-rk-why', 'p12-ricecooker', 'biết khi nào nồi cơm tự ngắt', 'knowing when a rice cooker switches off', 'p12rk-c1 p12rk-p1 p12rk-p2 p12rk-p3 p12rk-a1'),
-    S('p12-rk-act', 'p12-ricecooker', 'dùng nồi cơm điện cho an toàn', 'using a rice cooker safely', 'p12rk-c2 p12rk-p4 p12rk-p5 p12rk-p6 p12rk-a2 p12rk-a3')
+    S('p12-rk-act', 'p12-ricecooker', 'dùng nồi cơm điện cho an toàn', 'using a rice cooker safely', 'p12rk-c2 p12rk-p4 p12rk-p5 p12rk-p6 p12rk-a2 p12rk-a3'),
+    S('p12-cv-why', 'p12-cavitation', 'biết khi nào nước sôi mà không cần đun', 'knowing when water boils without heating', 'p12cv-c1 p12cv-p1 p12cv-p2 p12cv-p3 p12cv-a1'),
+    S('p12-cv-act', 'p12-cavitation', 'biết bọt hơi có hại hay có ích', 'knowing where vapour bubbles harm or help', 'p12cv-c2 p12cv-p4 p12cv-p5 p12cv-p6 p12cv-a2 p12cv-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -2151,7 +2153,9 @@
     S('c12-ds-why', 'c12-desalination', 'biết cách nào làm nước bớt mặn', 'knowing what makes water less salty', 'c12ds-c1 c12ds-p1 c12ds-p2 c12ds-p3 c12ds-a1'),
     S('c12-ds-act', 'c12-desalination', 'dùng nước an toàn trong mùa hạn mặn', 'using water safely in the salty season', 'c12ds-c2 c12ds-p4 c12ds-p5 c12ds-p6 c12ds-a2 c12ds-a3'),
     S('c12-pt-why', 'c12-pet', 'biết điều gì làm chai PET dễ tái chế', 'knowing what makes PET bottles easy to recycle', 'c12pt-c1 c12pt-p1 c12pt-p2 c12pt-p3 c12pt-a1'),
-    S('c12-pt-act', 'c12-pet', 'biết khi nào mạch polymer dài ra, ngắn đi', 'knowing when polymer chains grow or shorten', 'c12pt-c2 c12pt-p4 c12pt-p5 c12pt-p6 c12pt-a2 c12pt-a3')
+    S('c12-pt-act', 'c12-pet', 'biết khi nào mạch polymer dài ra, ngắn đi', 'knowing when polymer chains grow or shorten', 'c12pt-c2 c12pt-p4 c12pt-p5 c12pt-p6 c12pt-a2 c12pt-a3'),
+    S('c12-vi-why', 'c12-viscose', 'biết sợi vải từ đâu mà ra', 'knowing where a fibre comes from', 'c12vi-c1 c12vi-p1 c12vi-p2 c12vi-p3 c12vi-a1'),
+    S('c12-vi-act', 'c12-viscose', 'biết giữ áo viscose cho bền', 'knowing how to care for viscose', 'c12vi-c2 c12vi-p4 c12vi-p5 c12vi-p6 c12vi-a2 c12vi-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
@@ -2226,7 +2230,9 @@
     S('b12-cd-why', 'b12-cicada', 'biết con mồi sống sót bằng cách nào', 'telling how prey survive', 'b12cd-c1 b12cd-p1 b12cd-p2 b12cd-p3 b12cd-a1'),
     S('b12-cd-act', 'b12-cicada', 'đoán hai chu kì bao lâu thì trùng nhau', 'predicting how often two cycles coincide', 'b12cd-c2 b12cd-p4 b12cd-p5 b12cd-p6 b12cd-a2 b12cd-a3'),
     S('b12-tb-why', 'b12-greyhair', 'đoán sợi tóc có màu, trắng hay nửa nọ nửa kia', 'predicting whether a hair is coloured, white or part and part', 'b12tb-c1 b12tb-p1 b12tb-p2 b12tb-p3 b12tb-a1'),
-    S('b12-tb-act', 'b12-greyhair', 'biết một lời nói về tóc dựa vào chứng cứ nào', 'telling what evidence a claim about hair rests on', 'b12tb-c2 b12tb-p4 b12tb-p5 b12tb-p6 b12tb-a2 b12tb-a3')
+    S('b12-tb-act', 'b12-greyhair', 'biết một lời nói về tóc dựa vào chứng cứ nào', 'telling what evidence a claim about hair rests on', 'b12tb-c2 b12tb-p4 b12tb-p5 b12tb-p6 b12tb-a2 b12tb-a3'),
+    S('b12-pg-why', 'b12-pug', 'biết điều gì làm gene bớt đa dạng', 'knowing what shrinks gene variety', 'b12pg-c1 b12pg-p1 b12pg-p2 b12pg-p3 b12pg-a1'),
+    S('b12-pg-act', 'b12-pug', 'biết chăm chó mặt ngắn', 'knowing how to care for flat-faced dogs', 'b12pg-c2 b12pg-p4 b12pg-p5 b12pg-p6 b12pg-a2 b12pg-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
