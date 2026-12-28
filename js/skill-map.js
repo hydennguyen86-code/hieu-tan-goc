@@ -1703,7 +1703,9 @@
     S('p11-df-why', 'p11-diffraction', 'đoán sóng toả hay đi thẳng sau khe', 'predicting whether a wave spreads after a gap', 'p11df-c1 p11df-p1 p11df-p2 p11df-p3 p11df-a1'),
     S('p11-df-act', 'p11-diffraction', 'biết điều gì làm hình nét hơn', 'knowing what makes a picture sharper', 'p11df-c2 p11df-p4 p11df-p5 p11df-p6 p11df-a2 p11df-a3'),
     S('p11-qz-why', 'p11-quartz', 'đoán số tầng chia đôi cho ra một nhịp mỗi giây', 'telling whether halvings give one beat a second', 'p11qz-c1 p11qz-p1 p11qz-p2 p11qz-p3 p11qz-a1'),
-    S('p11-qz-act', 'p11-quartz', 'nhận ra vật áp điện và chiều nó làm việc', 'recognising piezoelectric things and which way they work', 'p11qz-c2 p11qz-p4 p11qz-p5 p11qz-p6 p11qz-a2 p11qz-a3')
+    S('p11-qz-act', 'p11-quartz', 'nhận ra vật áp điện và chiều nó làm việc', 'recognising piezoelectric things and which way they work', 'p11qz-c2 p11qz-p4 p11qz-p5 p11qz-p6 p11qz-a2 p11qz-a3'),
+    S('p11-hg-why', 'p11-hologram', 'phân biệt toàn ảnh thật với hình phản chiếu', 'telling true holograms from reflections', 'p11hg-c1 p11hg-p1 p11hg-p2 p11hg-p3 p11hg-a1'),
+    S('p11-hg-act', 'p11-hologram', 'biết toàn ảnh hỏng hay vỡ thì còn thấy gì', 'knowing what a damaged hologram still shows', 'p11hg-c2 p11hg-p4 p11hg-p5 p11hg-p6 p11hg-a2 p11hg-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1845,7 +1847,9 @@
     S('b11-hc-why', 'b11-hiccup', 'phân biệt phản xạ với việc mình ra lệnh', 'telling a reflex from an action you order', 'b11hc-c1 b11hc-p1 b11hc-p2 b11hc-p3 b11hc-a1'),
     S('b11-hc-act', 'b11-hiccup', 'biết cơn nấc nào chờ được, cơn nào cần khám', 'knowing which hiccups can wait and which need care', 'b11hc-c2 b11hc-p4 b11hc-p5 b11hc-p6 b11hc-a2 b11hc-a3'),
     S('b11-hk-why', 'b11-heatstroke', 'nhận ra nóng thường, kiệt sức hay sốc nhiệt', 'telling plain heat, exhaustion and heatstroke apart', 'b11hk-c1 b11hk-p1 b11hk-p2 b11hk-p3 b11hk-a1'),
-    S('b11-hk-act', 'b11-heatstroke', 'biết việc nào thật sự làm mát cơ thể', 'knowing what really cools the body', 'b11hk-c2 b11hk-p4 b11hk-p5 b11hk-p6 b11hk-a2 b11hk-a3')
+    S('b11-hk-act', 'b11-heatstroke', 'biết việc nào thật sự làm mát cơ thể', 'knowing what really cools the body', 'b11hk-c2 b11hk-p4 b11hk-p5 b11hk-p6 b11hk-a2 b11hk-a3'),
+    S('b11-tt-why', 'b11-tattoo', 'chỉ ra một vết màu nằm ở lớp da nào', 'telling which skin layer a mark sits in', 'b11tt-c1 b11tt-p1 b11tt-p2 b11tt-p3 b11tt-a1'),
+    S('b11-tt-act', 'b11-tattoo', 'biết đại thực bào tiêu được thứ gì', 'knowing what a macrophage can digest', 'b11tt-c2 b11tt-p4 b11tt-p5 b11tt-p6 b11tt-a2 b11tt-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1973,7 +1977,9 @@
     S('c12-sw-why', 'c12-sweetener', 'nhận ra họ chất ngọt trên nhãn', 'recognising sweetener families on a label', 'c12sw-c1 c12sw-p1 c12sw-p2 c12sw-p3 c12sw-a1'),
     S('c12-sw-act', 'c12-sweetener', 'ước lượng cần bao nhiêu chất ngọt thay đường', 'judging how much sweetener replaces sugar', 'c12sw-c2 c12sw-p4 c12sw-p5 c12sw-p6 c12sw-a2 c12sw-a3'),
     S('c12-bt-why', 'c12-boba', 'nhận ra tinh bột đang sống, dẻo hay đã cứng lại', 'telling raw, chewy and hardened starch apart', 'c12bt-c1 c12bt-p1 c12bt-p2 c12bt-p3 c12bt-a1'),
-    S('c12-bt-act', 'c12-boba', 'biết cách nào làm món tinh bột lâu cứng', 'knowing what keeps starchy food soft', 'c12bt-c2 c12bt-p4 c12bt-p5 c12bt-p6 c12bt-a2 c12bt-a3')
+    S('c12-bt-act', 'c12-boba', 'biết cách nào làm món tinh bột lâu cứng', 'knowing what keeps starchy food soft', 'c12bt-c2 c12bt-p4 c12bt-p5 c12bt-p6 c12bt-a2 c12bt-a3'),
+    S('c12-hd-why', 'c12-hairdye', 'biết màu tóc nằm ở ngoài vảy hay trong lõi', 'telling whether hair colour is outside or in the core', 'c12hd-c1 c12hd-p1 c12hd-p2 c12hd-p3 c12hd-a1'),
+    S('c12-hd-act', 'c12-hairdye', 'biết chất nào mở vảy, oxi hoá, khép vảy', 'knowing what opens scales, oxidises or closes them', 'c12hd-c2 c12hd-p4 c12hd-p5 c12hd-p6 c12hd-a2 c12hd-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
