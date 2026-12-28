@@ -2982,6 +2982,18 @@ KL.defineManifest({
     { id: 'b11-appendix', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Bác sĩ đau bụng giữa Nam Cực', en: 'A doctor in pain in Antarctica' },
       ref: { vi: 'Sinh học 11 · Tiêu hoá: ruột thừa (mở rộng)', en: 'Biology 11 · Digestion: the appendix (extension)' },
-      prerequisites: ['b11-digestion'], related: ['b11-ulcer', 'b11-immunity', 'b12-evidence'] }
+      prerequisites: ['b11-digestion'], related: ['b11-ulcer', 'b11-immunity', 'b12-evidence'] },
+    { id: 'p12-ricecooker', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tiếng “cạch” của nồi cơm', en: 'The click of the rice cooker' },
+      ref: { vi: 'Vật lí 12 · Từ trường: nồi cơm điện (mở rộng)', en: 'Physics 12 · Magnetic fields: the rice cooker (extension)' },
+      prerequisites: ['p12-neodymium'], related: ['p12-latent', 'p12-magnetic-field', 'p11-sensors'] },
+    { id: 'c11-dried-fruit', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Hai bịch mơ, một cam một nâu', en: 'Two bags of apricots' },
+      ref: { vi: 'Hoá học 11 · Lưu huỳnh và SO₂: trái cây sấy (mở rộng)', en: 'Chemistry 11 · Sulfur and SO₂: dried fruit (extension)' },
+      prerequisites: ['c11-sulfur'], related: ['c11-preservative', 'c11-tea', 'b10-enzyme'] },
+    { id: 'b10-dandruff', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Tuyết rơi trên vai áo', en: 'Snow on a black shirt' },
+      ref: { vi: 'Sinh học 10 · Vi sinh vật: nấm men và gàu (mở rộng)', en: 'Biology 10 · Microbes: yeast and dandruff (extension)' },
+      prerequisites: ['b10-microbes'], related: ['b10-odour', 'b10-gut', 'b10-lipids'] }
   ]
 });
