@@ -2622,6 +2622,18 @@ KL.defineManifest({
     { id: 'b11-heatstroke', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Đá banh giữa trưa', en: 'Football at noon' },
       ref: { vi: 'Sinh học 11 · Cân bằng nội môi: thân nhiệt và sốc nhiệt (mở rộng)', en: 'Biology 11 · Homeostasis: body heat and heatstroke (extension)' },
-      prerequisites: ['b11-excretion', 'b11-circulation'], related: ['b8-skin-temperature', 'p12-latent'] }
+      prerequisites: ['b11-excretion', 'b11-circulation'], related: ['b8-skin-temperature', 'p12-latent'] },
+    { id: 'p10-glass', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tấm kính vỡ như muối hột', en: 'The glass that broke like salt' },
+      ref: { vi: 'Vật lí 10 · Biến dạng của vật rắn: kính cường lực (mở rộng)', en: 'Physics 10 · Deformation of solids: tempered glass (extension)' },
+      prerequisites: ['p10-deform', 'p10-pressure'], related: ['p10-bow', 'c12-photochromic'] },
+    { id: 'c11-ink', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Trang vở tự trắng', en: 'The page that went blank' },
+      ref: { vi: 'Hoá học 11 · Phenol: mực đổi màu theo nhiệt (mở rộng)', en: 'Chemistry 11 · Phenol: heat-sensitive ink (extension)' },
+      prerequisites: ['c11-phenol', 'c11-arene'], related: ['c12-photochromic', 'c11-alcohol'] },
+    { id: 'b10-odour', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Chiếc áo trong bao cột kín', en: 'The shirt in the tied-up bag' },
+      ref: { vi: 'Sinh học 10 · Vi sinh vật: mùi cơ thể tuổi dậy thì (mở rộng)', en: 'Biology 10 · Microbes: body odour at puberty (extension)' },
+      prerequisites: ['b10-microbes', 'b10-enzyme'], related: ['b10-gut', 'b11-acne'] }
   ]
 });
