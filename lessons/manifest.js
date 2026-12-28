@@ -2670,6 +2670,18 @@ KL.defineManifest({
     { id: 'p12-wireless', grade: 12, subject: 'physics', owner: 'Claude',
       title: { vi: 'Nhích ba phân là hết sạc', en: 'Three centimetres and it stops' },
       ref: { vi: 'Vật lí 12 · Cảm ứng điện từ: sạc không dây (mở rộng)', en: 'Physics 12 · Induction: wireless charging (extension)' },
-      prerequisites: ['p12-induction', 'p12-transformer'], related: ['p12-rectifier', 'p12-em-waves'] }
+      prerequisites: ['p12-induction', 'p12-transformer'], related: ['p12-rectifier', 'p12-em-waves'] },
+    { id: 'b11-eel', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cú giật dưới sông Amazon', en: 'A shock in the Amazon' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng: lươn điện (mở rộng)', en: 'Biology 11 · Responses: electric eels (extension)' },
+      prerequisites: ['b11-nerve', 'b11-synapse'], related: ['b11-muscle', 'p11-emf'] },
+    { id: 'c11-onion', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Củ hành hiền cho tới khi gặp dao', en: 'Gentle until the knife' },
+      ref: { vi: 'Hoá học 11 · Sulfur: vì sao cắt hành cay mắt (mở rộng)', en: 'Chemistry 11 · Sulfur: why onions sting (extension)' },
+      prerequisites: ['c11-sulfur'], related: ['c11-functional-groups', 'b10-odour', 'b11-taste', 'c10-glow'] },
+    { id: 'p11-loadcell', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Thanh nhôm đoán đúng quả trứng', en: 'The bar that weighed an egg' },
+      ref: { vi: 'Vật lí 11 · Điện trở: cân điện tử (mở rộng)', en: 'Physics 11 · Resistance: digital scales (extension)' },
+      prerequisites: ['p11-potential', 'p11-resistance'], related: ['p10-deform', 'p10-uncertainty', 'p11-sensors'] }
   ]
 });

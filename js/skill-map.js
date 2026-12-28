@@ -1709,7 +1709,9 @@
     S('p11-qz-why', 'p11-quartz', 'đoán số tầng chia đôi cho ra một nhịp mỗi giây', 'telling whether halvings give one beat a second', 'p11qz-c1 p11qz-p1 p11qz-p2 p11qz-p3 p11qz-a1'),
     S('p11-qz-act', 'p11-quartz', 'nhận ra vật áp điện và chiều nó làm việc', 'recognising piezoelectric things and which way they work', 'p11qz-c2 p11qz-p4 p11qz-p5 p11qz-p6 p11qz-a2 p11qz-a3'),
     S('p11-hg-why', 'p11-hologram', 'phân biệt toàn ảnh thật với hình phản chiếu', 'telling true holograms from reflections', 'p11hg-c1 p11hg-p1 p11hg-p2 p11hg-p3 p11hg-a1'),
-    S('p11-hg-act', 'p11-hologram', 'biết toàn ảnh hỏng hay vỡ thì còn thấy gì', 'knowing what a damaged hologram still shows', 'p11hg-c2 p11hg-p4 p11hg-p5 p11hg-p6 p11hg-a2 p11hg-a3')
+    S('p11-hg-act', 'p11-hologram', 'biết toàn ảnh hỏng hay vỡ thì còn thấy gì', 'knowing what a damaged hologram still shows', 'p11hg-c2 p11hg-p4 p11hg-p5 p11hg-p6 p11hg-a2 p11hg-a3'),
+    S('p11-lc-why', 'p11-loadcell', 'đoán lá dán tăng hay giảm điện trở', 'predicting if a foil’s resistance rises or falls', 'p11lc-c1 p11lc-p1 p11lc-p2 p11lc-p3 p11lc-a1'),
+    S('p11-lc-act', 'p11-loadcell', 'biết khi nào cân hiện thấp hay cao hơn thật', 'knowing when a scale reads low or high', 'p11lc-c2 p11lc-p4 p11lc-p5 p11lc-p6 p11lc-a2 p11lc-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1762,7 +1764,9 @@
     S('c11-br-why', 'c11-flush', 'đọc công thức ra alcohol, aldehyde hay acid', 'reading a formula as alcohol, aldehyde or acid', 'c11br-c1 c11br-p1 c11br-p2 c11br-p3 c11br-a1'),
     S('c11-br-act', 'c11-flush', 'xét một lời đồn về rượu bia', 'weighing a popular claim about alcohol', 'c11br-c2 c11br-p4 c11br-p5 c11br-p6 c11br-a2 c11br-a3'),
     S('c11-ik-why', 'c11-ink', 'đoán chữ mất màu hay hiện lại theo nhiệt độ', 'predicting whether writing fades or returns with temperature', 'c11ik-c1 c11ik-p1 c11ik-p2 c11ik-p3 c11ik-a1'),
-    S('c11-ik-act', 'c11-ink', 'tìm thứ đã làm màu thay đổi', 'finding what made a colour change', 'c11ik-c2 c11ik-p4 c11ik-p5 c11ik-p6 c11ik-a2 c11ik-a3')
+    S('c11-ik-act', 'c11-ink', 'tìm thứ đã làm màu thay đổi', 'finding what made a colour change', 'c11ik-c2 c11ik-p4 c11ik-p5 c11ik-p6 c11ik-a2 c11ik-a3'),
+    S('c11-on-why', 'c11-onion', 'đoán cách cắt hành nào làm cay mắt', 'predicting which cuts sting the eyes', 'c11on-c1 c11on-p1 c11on-p2 c11on-p3 c11on-a1'),
+    S('c11-on-act', 'c11-onion', 'biết mùi sinh ra khi vỡ, có sẵn hay do nóng', 'telling smells made by breaking, stored or heated', 'c11on-c2 c11on-p4 c11on-p5 c11on-p6 c11on-a2 c11on-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1855,7 +1859,9 @@
     S('b11-tt-why', 'b11-tattoo', 'chỉ ra một vết màu nằm ở lớp da nào', 'telling which skin layer a mark sits in', 'b11tt-c1 b11tt-p1 b11tt-p2 b11tt-p3 b11tt-a1'),
     S('b11-tt-act', 'b11-tattoo', 'biết đại thực bào tiêu được thứ gì', 'knowing what a macrophage can digest', 'b11tt-c2 b11tt-p4 b11tt-p5 b11tt-p6 b11tt-a2 b11tt-a3'),
     S('b11-nh-why', 'b11-wrinkle', 'biết nếp da do mạch co, do tuổi hay có sẵn', 'telling folds from vessels, ageing or birth apart', 'b11nh-c1 b11nh-p1 b11nh-p2 b11nh-p3 b11nh-a1'),
-    S('b11-nh-act', 'b11-wrinkle', 'đoán da ngâm nước có nhăn không', 'predicting whether soaked skin will wrinkle', 'b11nh-c2 b11nh-p4 b11nh-p5 b11nh-p6 b11nh-a2 b11nh-a3')
+    S('b11-nh-act', 'b11-wrinkle', 'đoán da ngâm nước có nhăn không', 'predicting whether soaked skin will wrinkle', 'b11nh-c2 b11nh-p4 b11nh-p5 b11nh-p6 b11nh-a2 b11nh-a3'),
+    S('b11-lu-why', 'b11-eel', 'đoán cách xếp tế bào làm tăng điện áp hay dòng', 'predicting whether stacking raises voltage or current', 'b11lu-c1 b11lu-p1 b11lu-p2 b11lu-p3 b11lu-a1'),
+    S('b11-lu-act', 'b11-eel', 'biết điện dùng để dò, làm tê hay truyền tin', 'knowing if electricity senses, stuns or signals', 'b11lu-c2 b11lu-p4 b11lu-p5 b11lu-p6 b11lu-a2 b11lu-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
