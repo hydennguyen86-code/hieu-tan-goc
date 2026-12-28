@@ -255,7 +255,7 @@
             [
               [q('10 N', '10 N'), q('Con đã đổi gam ra kilôgam.', 'You changed grams to kilograms.'), true],
               [q('10 000 N', '10 000 N'), q('Khối lượng đang tính bằng đơn vị gì?', 'What unit is the mass in?')],
-              [q('100 N', '100 N'), q('Kiểm lại một chữ số không.', 'Check one of the zeros.')],
+              [q('100 N', '100 N'), q('Một gam bằng mấy phần của kilôgam?', 'What fraction of a kilogram is one gram?')],
               [q('1 N', '1 N'), q('Kiểm lại một chữ số không.', 'Check one of the zeros.')]
             ],
             q('Não người nặng cỡ 1,4 kg, cùng cú dừng ấy lực sẽ lên tới hàng nghìn niutơn.', 'A human brain is about 1.4 kg; the same stop would need thousands of newtons.'),
