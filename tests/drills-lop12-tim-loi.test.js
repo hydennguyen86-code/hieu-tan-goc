@@ -164,7 +164,7 @@ test('Tự nhiên và Xã hội 1: bóng ngược phía Mặt Trời trừ tranh
   const near = (a, b, msg, e) => assert.ok(Math.abs(a - b) < (e || 0.3), msg + ': ' + a + ' ≠ ' + b);
 
   test('lớp 2, khung: 3 bộ, 12 kĩ năng, mỗi kĩ năng 2 câu, xem lại đúng bài', () => {
-    const skills = plain(KL.today.SKILLS).filter((s) => /^(toan2|tnxh2)$/.test(s.course) && !/^(m2-(tm|nk|ck|le|ls|pg|ch|at|mo)|s2-(fl|bm|br|fw|ts|ur|sh|hs|ev))-/.test(s.id));
+    const skills = plain(KL.today.SKILLS).filter((s) => /^(toan2|tnxh2)$/.test(s.course) && !/^(m2-(tm|nk|ck|le|ls|pg|ch|at|mo|nl|sp)|s2-(fl|bm|br|fw|ts|ur|sh|hs|ev))-/.test(s.id));
     assert.equal(SETS.length, 3); assert.equal(QS.length, 24); assert.equal(new Set(QS.map((q) => q.id)).size, 24); assert.equal(skills.length, 12);
     assert.deepEqual(SETS.flatMap((s) => s.levels.map((l) => l.key)).sort(), skills.map((s) => s.id).sort());
     SETS.forEach((s) => s.levels.forEach((l) => {

@@ -1977,7 +1977,11 @@
     S('m2-at-add', 'm2-add-sub-1000', 'đặt tính, cộng trong phạm vi 1 000 và ước lượng', 'column addition within 1,000 and estimating', 'w-add p-whatif p-align p-est a-garden'),
     S('m2-at-sub', 'm2-add-sub-1000', 'trừ trong phạm vi 1 000, đổi 1 chục thành 10 đơn vị', 'subtracting within 1,000, swapping 1 ten for 10 ones', 'w-sub p-error a-chairs'),
     S('m2-mo-read', 'm2-money', 'đọc giá trị tờ tiền và so sánh hai nhóm tiền', 'reading note values and comparing two groups of money', 'w-read p-error p-compare a-found'),
-    S('m2-mo-count', 'm2-money', 'cộng và đổi tiền ngang giá trong phạm vi 1 000 đồng', 'adding and swapping equal money within 1,000 dong', 'w-swap p-whatif p-swap2 a-toyshop')
+    S('m2-mo-count', 'm2-money', 'cộng và đổi tiền ngang giá trong phạm vi 1 000 đồng', 'adding and swapping equal money within 1,000 dong', 'w-swap p-whatif p-swap2 a-toyshop'),
+    S('m2-nl-read', 'm2-number-line', 'đọc tia số: xem mỗi vạch hơn nhau mấy, bên phải lớn hơn', 'reading number lines: find the step, right means larger', 'p-step-5 p-connect-10'),
+    S('m2-nl-next', 'm2-number-line', 'tìm số liền trước, số liền sau', 'finding the numbers just before and just after', 'w-prev-basic w-next-basic p-find-err p-whatif-ten a-book-page a-cinema-seat'),
+    S('m2-sp-sum', 'm2-sum-parts', 'dùng đúng tên số hạng và tổng', 'using the names addend and sum', 'w-find-sum p-whatif-addend p-connect-word'),
+    S('m2-sp-diff', 'm2-sum-parts', 'dùng đúng tên số bị trừ, số trừ và hiệu', 'using the names minuend, subtrahend and difference', 'w-pick-diff-expr p-find-err p-compute-diff a-basket-subtrahend a-sticks-diff')
   ];
   var tnxh2 = [
     S('s2-hb-home', 's2-habitats', 'con vật, cây hợp với nơi sống', 'how living things fit their homes', 'w-duck-feet p-water-plant p-crab p-both'),
