@@ -2898,6 +2898,18 @@ KL.defineManifest({
     { id: 'b11-tears', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Đang vui sao nước mắt vẫn chảy', en: 'Happy, yet in tears' },
       ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: nước mắt (mở rộng)', en: 'Biology 11 · Animal responses: tears (extension)' },
-      prerequisites: ['b11-nerve'], related: ['c11-onion', 'c12-contactlens'] }
+      prerequisites: ['b11-nerve'], related: ['c11-onion', 'c12-contactlens'] },
+    { id: 'p11-cinema', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Con cá mập nhảy ra khỏi màn', en: 'The shark that leaves the screen' },
+      ref: { vi: 'Vật lí 11 · Sóng: phim 3D (mở rộng)', en: 'Physics 11 · Waves: 3D films (extension)' },
+      prerequisites: ['p11-polarised'], related: ['b11-vision', 'b11-carsick'] },
+    { id: 'c11-nailpolish', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Rửa cả tuần không trôi, quẹt cái là hết', en: 'Washed all week, gone in one wipe' },
+      ref: { vi: 'Hoá học 11 · Hợp chất carbonyl: acetone và sơn móng (mở rộng)', en: 'Chemistry 11 · Carbonyl compounds: acetone and nail polish (extension)' },
+      prerequisites: ['c11-carbonyl'], related: ['c10-intermolecular', 'c12-epoxy'] },
+    { id: 'b11-sleepwalk', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cái chảo trên gối', en: 'The frying pan on the pillow' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: mộng du (mở rộng)', en: 'Biology 11 · Animal responses: sleepwalking (extension)' },
+      prerequisites: ['b11-sleep'], related: ['b11-nerve', 'b11-yawn'] }
   ]
 });

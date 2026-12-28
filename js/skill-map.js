@@ -1745,7 +1745,9 @@
     S('p11-ow-why', 'p11-oneway', 'đoán con thấy gì khi nhìn vào kính tráng kim loại mỏng', 'predicting what you see in thinly coated glass', 'p11ow-c1 p11ow-p1 p11ow-p2 p11ow-p3 p11ow-a1'),
     S('p11-ow-act', 'p11-oneway', 'phân biệt kính một chiều, gương thường và kính mờ', 'telling one-way glass, mirrors and frosted glass apart', 'p11ow-c2 p11ow-p4 p11ow-p5 p11ow-p6 p11ow-a2 p11ow-a3'),
     S('p11-fp-why', 'p11-fingerprint', 'đoán điện dung tăng, giảm hay không đổi', 'predicting whether capacitance rises, falls or stays', 'p11fp-c1 p11fp-p1 p11fp-p2 p11fp-p3 p11fp-a1'),
-    S('p11-fp-act', 'p11-fingerprint', 'biết khi nào cảm biến khó nhận vân tay', 'knowing when a pad struggles to read a finger', 'p11fp-c2 p11fp-p4 p11fp-p5 p11fp-p6 p11fp-a2 p11fp-a3')
+    S('p11-fp-act', 'p11-fingerprint', 'biết khi nào cảm biến khó nhận vân tay', 'knowing when a pad struggles to read a finger', 'p11fp-c2 p11fp-p4 p11fp-p5 p11fp-p6 p11fp-a2 p11fp-a3'),
+    S('p11-vr-why', 'p11-cinema', 'biết lúc nào cần cả hai mắt', 'knowing when both eyes are needed', 'p11vr-c1 p11vr-p1 p11vr-p2 p11vr-p3 p11vr-a1'),
+    S('p11-vr-act', 'p11-cinema', 'biết mỗi mắt nhận hình nào', 'knowing which picture each eye gets', 'p11vr-c2 p11vr-p4 p11vr-p5 p11vr-p6 p11vr-a2 p11vr-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1808,7 +1810,9 @@
     S('c11-bt-why', 'c11-pidan', 'phân biệt đạm đông do nhiệt, axit hay kiềm', 'telling protein set by heat, acid or alkali', 'c11bt-c1 c11bt-p1 c11bt-p2 c11bt-p3 c11bt-a1'),
     S('c11-bt-act', 'c11-pidan', 'nhận ra dấu vết của FeS, khí NH₃ và kiềm trên đạm', 'spotting signs of FeS, NH₃ gas and alkali on protein', 'c11bt-c2 c11bt-p4 c11bt-p5 c11bt-p6 c11bt-a2 c11bt-a3'),
     S('c11-iv-why', 'c11-secretink', 'chọn cách làm hiện từng loại mực tàng hình', 'choosing how to reveal each invisible ink', 'c11iv-c1 c11iv-p1 c11iv-p2 c11iv-p3 c11iv-a1'),
-    S('c11-iv-act', 'c11-secretink', 'phân biệt màu đổi lại được, không đổi lại được và phát quang', 'telling reversible colour, permanent colour and glow apart', 'c11iv-c2 c11iv-p4 c11iv-p5 c11iv-p6 c11iv-a2 c11iv-a3')
+    S('c11-iv-act', 'c11-secretink', 'phân biệt màu đổi lại được, không đổi lại được và phát quang', 'telling reversible colour, permanent colour and glow apart', 'c11iv-c2 c11iv-p4 c11iv-p5 c11iv-p6 c11iv-a2 c11iv-a3'),
+    S('c11-sm-why', 'c11-nailpolish', 'biết vết nào chùi bằng gì', 'knowing what takes off which stain', 'c11sm-c1 c11sm-p1 c11sm-p2 c11sm-p3 c11sm-a1'),
+    S('c11-sm-act', 'c11-nailpolish', 'biết dùng nước tẩy sơn an toàn', 'knowing how to use remover safely', 'c11sm-c2 c11sm-p4 c11sm-p5 c11sm-p6 c11sm-a2 c11sm-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1925,7 +1929,9 @@
     S('b11-vb-why', 'b11-bruise', 'đoán màu vết bầm là do cái gì', 'working out what makes a bruise’s colour', 'b11vb-c1 b11vb-p1 b11vb-p2 b11vb-p3 b11vb-a1'),
     S('b11-vb-act', 'b11-bruise', 'biết lúc nào vết bầm cần đi khám', 'knowing when a bruise needs a doctor', 'b11vb-c2 b11vb-p4 b11vb-p5 b11vb-p6 b11vb-a2 b11vb-a3'),
     S('b11-nm-why', 'b11-tears', 'biết nước mắt chảy do đâu', 'telling what is behind the tears', 'b11nm-c1 b11nm-p1 b11nm-p2 b11nm-p3 b11nm-a1'),
-    S('b11-nm-act', 'b11-tears', 'biết chăm sóc đôi mắt đúng cách', 'knowing how to look after your eyes', 'b11nm-c2 b11nm-p4 b11nm-p5 b11nm-p6 b11nm-a2 b11nm-a3')
+    S('b11-nm-act', 'b11-tears', 'biết chăm sóc đôi mắt đúng cách', 'knowing how to look after your eyes', 'b11nm-c2 b11nm-p4 b11nm-p5 b11nm-p6 b11nm-a2 b11nm-a3'),
+    S('b11-md-why', 'b11-sleepwalk', 'biết giấc ngủ đang ở đoạn nào', 'telling which stage of sleep it is', 'b11md-c1 b11md-p1 b11md-p2 b11md-p3 b11md-a1'),
+    S('b11-md-act', 'b11-sleepwalk', 'biết giúp người mộng du', 'knowing how to help a sleepwalker', 'b11md-c2 b11md-p4 b11md-p5 b11md-p6 b11md-a2 b11md-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
