@@ -1559,7 +1559,9 @@
     S('p10-cb-why', 'p10-bridge', 'biết bộ phận nào của cầu bị kéo, bộ phận nào bị nén', 'telling pulled parts of a bridge from squeezed ones', 'p10cb-c1 p10cb-p1 p10cb-p2 p10cb-p3 p10cb-a1'),
     S('p10-cb-act', 'p10-bridge', 'nhận ra cầu dây văng, cầu treo và cầu dầm', 'telling cable-stayed, suspension and beam bridges apart', 'p10cb-c2 p10cb-p4 p10cb-p5 p10cb-p6 p10cb-a2 p10cb-a3'),
     S('p10-ic-why', 'p10-skate', 'biết điều gì làm mặt sàn trơn hay bám hơn', 'knowing what makes a surface slip or grip', 'p10ic-c1 p10ic-p1 p10ic-p2 p10ic-p3 p10ic-a1'),
-    S('p10-ic-act', 'p10-skate', 'đoán người trượt băng nhanh lên, lướt đều hay dừng', 'predicting whether a skater speeds up, glides or stops', 'p10ic-c2 p10ic-p4 p10ic-p5 p10ic-p6 p10ic-a2 p10ic-a3')
+    S('p10-ic-act', 'p10-skate', 'đoán người trượt băng nhanh lên, lướt đều hay dừng', 'predicting whether a skater speeds up, glides or stops', 'p10ic-c2 p10ic-p4 p10ic-p5 p10ic-p6 p10ic-a2 p10ic-a3'),
+    S('p10-si-why', 'p10-siphon', 'đoán nước trong xi phông chảy về phía nào', 'predicting which way a siphon flows', 'p10si-c1 p10si-p1 p10si-p2 p10si-p3 p10si-a1'),
+    S('p10-si-act', 'p10-siphon', 'phân biệt xi phông với dòng chảy thường và máy bơm', 'telling a siphon from plain flow and pumps', 'p10si-c2 p10si-p4 p10si-p5 p10si-p6 p10si-a2 p10si-a3')
   ];
 
   var hh10 = [
@@ -1661,7 +1663,9 @@
     S('b10-od-why', 'b10-odour', 'nhận ra tuyến nào trên da đang làm việc', 'telling which skin gland is at work', 'b10od-c1 b10od-p1 b10od-p2 b10od-p3 b10od-a1'),
     S('b10-od-act', 'b10-odour', 'đoán việc nào làm mùi nặng hay nhẹ đi', 'predicting what makes a smell stronger or weaker', 'b10od-c2 b10od-p4 b10od-p5 b10od-p6 b10od-a2 b10od-a3'),
     S('b10-gk-why', 'b10-tail', 'đoán bộ phận bị mất mọc lại tới đâu', 'predicting how much of a lost part returns', 'b10gk-c1 b10gk-p1 b10gk-p2 b10gk-p3 b10gk-a1'),
-    S('b10-gk-act', 'b10-tail', 'xếp các chặng tái sinh: chia rồi biệt hoá', 'ordering regrowth: divide, then specialise', 'b10gk-c2 b10gk-p4 b10gk-p5 b10gk-p6 b10gk-a2 b10gk-a3')
+    S('b10-gk-act', 'b10-tail', 'xếp các chặng tái sinh: chia rồi biệt hoá', 'ordering regrowth: divide, then specialise', 'b10gk-c2 b10gk-p4 b10gk-p5 b10gk-p6 b10gk-a2 b10gk-a3'),
+    S('b10-wa-why', 'b10-wart', 'nhận ra cách mụn cóc lây và không lây', 'telling how warts do and do not spread', 'b10wa-c1 b10wa-p1 b10wa-p2 b10wa-p3 b10wa-a1'),
+    S('b10-wa-act', 'b10-wart', 'phân biệt mụn cóc, chai da và nốt cần đi khám', 'telling a wart, a callus and a spot that needs a doctor', 'b10wa-c2 b10wa-p4 b10wa-p5 b10wa-p6 b10wa-a2 b10wa-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
@@ -1782,7 +1786,9 @@
     S('c11-en-why', 'c11-enamel', 'đoán men răng đang tan hay đang được đắp lại', 'telling if enamel is losing or regaining mineral', 'c11en-c1 c11en-p1 c11en-p2 c11en-p3 c11en-a1'),
     S('c11-en-act', 'c11-enamel', 'biết thói quen nào giúp, thói quen nào hại men', 'sorting habits that help or harm enamel', 'c11en-c2 c11en-p4 c11en-p5 c11en-p6 c11en-a2 c11en-a3'),
     S('c11-tp-why', 'c11-tea', 'đoán lá trà nâu nhanh, nâu chậm hay giữ xanh', 'predicting whether tea leaves brown fast, slowly or stay green', 'c11tp-c1 c11tp-p1 c11tp-p2 c11tp-p3 c11tp-a1'),
-    S('c11-tp-act', 'c11-tea', 'biết điều gì làm nước trà nhạt hay sẫm', 'knowing what makes tea paler or darker', 'c11tp-c2 c11tp-p4 c11tp-p5 c11tp-p6 c11tp-a2 c11tp-a3')
+    S('c11-tp-act', 'c11-tea', 'biết điều gì làm nước trà nhạt hay sẫm', 'knowing what makes tea paler or darker', 'c11tp-c2 c11tp-p4 c11tp-p5 c11tp-p6 c11tp-a2 c11tp-a3'),
+    S('c11-bt-why', 'c11-pidan', 'phân biệt đạm đông do nhiệt, axit hay kiềm', 'telling protein set by heat, acid or alkali', 'c11bt-c1 c11bt-p1 c11bt-p2 c11bt-p3 c11bt-a1'),
+    S('c11-bt-act', 'c11-pidan', 'nhận ra dấu vết của FeS, khí NH₃ và kiềm trên đạm', 'spotting signs of FeS, NH₃ gas and alkali on protein', 'c11bt-c2 c11bt-p4 c11bt-p5 c11bt-p6 c11bt-a2 c11bt-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [

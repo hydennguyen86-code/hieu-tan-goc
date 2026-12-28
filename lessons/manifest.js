@@ -2790,6 +2790,18 @@ KL.defineManifest({
     { id: 'b11-goosebumps', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Khi cánh tay hoá da gà', en: 'When your arm turns to goose skin' },
       ref: { vi: 'Sinh học 11 · Cảm ứng: nổi da gà (mở rộng)', en: 'Biology 11 · Responses: goosebumps (extension)' },
-      prerequisites: ['b11-nerve', 'b11-muscle'], related: ['b11-wrinkle', 'b12-greyhair'] }
+      prerequisites: ['b11-nerve', 'b11-muscle'], related: ['b11-wrinkle', 'b12-greyhair'] },
+    { id: 'p10-siphon', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Nước trèo qua thành bể', en: 'The water that climbs the wall' },
+      ref: { vi: 'Vật lí 10 · Áp suất chất lỏng: xi phông (mở rộng)', en: 'Physics 10 · Liquid pressure: siphons (extension)' },
+      prerequisites: ['p10-energy', 'p10-pressure'], related: ['p10-surface', 'p12-geyser'] },
+    { id: 'c11-pidan', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Quả trứng chưa từng gặp lửa', en: 'The egg that never met a fire' },
+      ref: { vi: 'Hoá học 11 · pH: trứng bắc thảo (mở rộng)', en: 'Chemistry 11 · pH: century eggs (extension)' },
+      prerequisites: ['c11-ph'], related: ['c12-protein', 'c11-sulfur', 'c11-nitrogen'] },
+    { id: 'b10-wart', grade: 10, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Con cóc và ngón tay sần', en: 'The toad and the rough finger' },
+      ref: { vi: 'Sinh học 10 · Virus: mụn cóc (mở rộng)', en: 'Biology 10 · Viruses: warts (extension)' },
+      prerequisites: ['b10-cell-cycle', 'b10-virus'], related: ['b10-cancer', 'b11-immunity', 'b11-epidemic'] }
   ]
 });
