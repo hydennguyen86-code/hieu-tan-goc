@@ -2562,6 +2562,18 @@ KL.defineManifest({
     { id: 'c12-diaper', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Miếng tã uống cả ly nước', en: 'The nappy that drinks a glass of water' },
       ref: { vi: 'Hoá học 12 · Polymer: polymer siêu thấm (mở rộng)', en: 'Chemistry 12 · Polymers: superabsorbents (extension)' },
-      prerequisites: ['c12-polymer', 'c12-bioplastic'], related: ['b10-membrane', 'c11-carboxylic'] }
+      prerequisites: ['c12-polymer', 'c12-bioplastic'], related: ['b10-membrane', 'c11-carboxylic'] },
+    { id: 'b12-crispr', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Mẩu DNA lạ trong vi khuẩn', en: 'Strange DNA in a bacterium' },
+      ref: { vi: 'Sinh học 12 · Công nghệ gene: chỉnh sửa gene (mở rộng)', en: 'Biology 12 · Gene technology: gene editing (extension)' },
+      prerequisites: ['b12-gene', 'b12-mutation'], related: ['b12-genetech', 'b10-virus'] },
+    { id: 'p12-laser', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tia sáng không chịu loe ra', en: 'The light that will not spread' },
+      ref: { vi: 'Vật lí 12 · Vật lí lượng tử: laser (mở rộng)', en: 'Physics 12 · Quantum physics: lasers (extension)' },
+      prerequisites: ['p12-spectra', 'p12-quantum'], related: ['p9-total-reflection-prism', 'p11-interference'] },
+    { id: 'c11-preservative', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chai tương ớt không chịu thiu', en: 'The chilli sauce that will not go off' },
+      ref: { vi: 'Hoá học 11 · Carboxylic acid: chất bảo quản thực phẩm (mở rộng)', en: 'Chemistry 11 · Carboxylic acids: food preservatives (extension)' },
+      prerequisites: ['c11-carboxylic', 'c11-ph'], related: ['b11-food-safety', 'b10-microbes'] }
   ]
 });

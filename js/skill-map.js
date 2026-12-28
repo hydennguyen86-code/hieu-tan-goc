@@ -1742,7 +1742,9 @@
     S('c11-tt-why', 'c11-titration', 'đoán lỗi làm kết quả lệch về đâu', 'telling which way a slip pushes the result', 'c11tt-c1 c11tt-p1 c11tt-p2 c11tt-p3 c11tt-a1'),
     S('c11-tt-act', 'c11-titration', 'biết trong bình còn dư chất nào', 'knowing what is left in the flask', 'c11tt-c2 c11tt-p4 c11tt-p5 c11tt-p6 c11tt-a2 c11tt-a3'),
     S('c11-gu-why', 'c11-mirror', 'biết hai thứ là một hay là cặp trái phải', 'telling one thing from a left–right pair', 'c11gu-c1 c11gu-p1 c11gu-p2 c11gu-p3 c11gu-a1'),
-    S('c11-gu-act', 'c11-mirror', 'đoán phản ứng ra một dạng hay cả hai', 'judging if a reaction gives one form or both', 'c11gu-c2 c11gu-p4 c11gu-p5 c11gu-p6 c11gu-a2 c11gu-a3')
+    S('c11-gu-act', 'c11-mirror', 'đoán phản ứng ra một dạng hay cả hai', 'judging if a reaction gives one form or both', 'c11gu-c2 c11gu-p4 c11gu-p5 c11gu-p6 c11gu-a2 c11gu-a3'),
+    S('c11-bq-why', 'c11-preservative', 'đoán benzoate mạnh hay yếu theo pH', 'predicting how well benzoate works at a pH', 'c11bq-c1 c11bq-p1 c11bq-p2 c11bq-p3 c11bq-a1'),
+    S('c11-bq-act', 'c11-preservative', 'nhận ra món ăn được giữ bằng cách nào', 'telling in which way a food is kept', 'c11bq-c2 c11bq-p4 c11bq-p5 c11bq-p6 c11bq-a2 c11bq-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1878,7 +1880,9 @@
     S('p12-mr-why', 'p12-mri', 'biết thứ gì được mang vào phòng máy', 'knowing what may enter the scanner room', 'p12mr-c1 p12mr-p1 p12mr-p2 p12mr-p3 p12mr-a1'),
     S('p12-mr-act', 'p12-mri', 'chỉnh sóng khớp với nhịp proton', 'matching radio to the protons’ beat', 'p12mr-c2 p12mr-p4 p12mr-p5 p12mr-p6 p12mr-a2 p12mr-a3'),
     S('p12-sp-why', 'p12-spectra', 'đoán dải liền, vạch sáng hay vạch tối', 'predicting band, bright lines or dark lines', 'p12sp-c1 p12sp-p1 p12sp-p2 p12sp-p3 p12sp-a1'),
-    S('p12-sp-act', 'p12-spectra', 'biết khi nào nguyên tử nhả hay nuốt photon', 'knowing when an atom gives out or takes in a photon', 'p12sp-c2 p12sp-p4 p12sp-p5 p12sp-p6 p12sp-a2 p12sp-a3')
+    S('p12-sp-act', 'p12-spectra', 'biết khi nào nguyên tử nhả hay nuốt photon', 'knowing when an atom gives out or takes in a photon', 'p12sp-c2 p12sp-p4 p12sp-p5 p12sp-p6 p12sp-a2 p12sp-a3'),
+    S('p12-ls-why', 'p12-laser', 'đoán photon bị nuốt hay được nhân đôi', 'predicting whether a photon is swallowed or doubled', 'p12ls-c1 p12ls-p1 p12ls-p2 p12ls-p3 p12ls-a1'),
+    S('p12-ls-act', 'p12-laser', 'biết laser cần nguồn bơm và gương', 'knowing a laser needs a pump and mirrors', 'p12ls-c2 p12ls-p4 p12ls-p5 p12ls-p6 p12ls-a2 p12ls-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -2004,7 +2008,9 @@
     S('b12-eg-why', 'b12-epigenetics', 'phân biệt đổi chữ và đổi dấu trên DNA', 'telling changed letters from changed tags', 'b12eg-c1 b12eg-p1 b12eg-p2 b12eg-p3 b12eg-a1'),
     S('b12-eg-act', 'b12-epigenetics', 'biết gene đang được đọc hay im lặng', 'knowing whether a gene is read or silent', 'b12eg-c2 b12eg-p4 b12eg-p5 b12eg-p6 b12eg-a2 b12eg-a3'),
     S('b12-fp-why', 'b12-fingerprint', 'so số lần lặp để tìm cha', 'comparing repeats to find a father', 'b12fp-c1 b12fp-p1 b12fp-p2 b12fp-p3 b12fp-a1'),
-    S('b12-fp-act', 'b12-fingerprint', 'chọn đúng loại DNA cho câu hỏi', 'choosing the right DNA for the question', 'b12fp-c2 b12fp-p4 b12fp-p5 b12fp-p6 b12fp-a2 b12fp-a3')
+    S('b12-fp-act', 'b12-fingerprint', 'chọn đúng loại DNA cho câu hỏi', 'choosing the right DNA for the question', 'b12fp-c2 b12fp-p4 b12fp-p5 b12fp-p6 b12fp-a2 b12fp-a3'),
+    S('b12-cp-why', 'b12-crispr', 'biết Cas9 cắt hay không và cắt ở đâu', 'knowing whether and where Cas9 cuts', 'b12cp-c1 b12cp-p1 b12cp-p2 b12cp-p3 b12cp-a1'),
+    S('b12-cp-act', 'b12-crispr', 'đoán gene ra sao sau khi tế bào vá', 'predicting the gene after the cell mends it', 'b12cp-c2 b12cp-p4 b12cp-p5 b12cp-p6 b12cp-a2 b12cp-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);
