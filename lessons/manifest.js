@@ -3174,6 +3174,18 @@ KL.defineManifest({
     { id: 'c12-chemgarden', grade: 12, subject: 'chemistry', owner: 'Claude',
       title: { vi: 'Khu vườn không cần đất', en: 'The garden without soil' },
       ref: { vi: 'Hoá học 12 · Kim loại chuyển tiếp: vườn hoá học (mở rộng)', en: 'Chemistry 12 · Transition metals: chemical gardens (extension)' },
-      prerequisites: ['c12-transition'], related: ['c12-complex', 'c12-glaze', 'c12-hydrangea'] }
+      prerequisites: ['c12-transition'], related: ['c12-complex', 'c12-glaze', 'c12-hydrangea'] },
+    { id: 'p12-thermalcam', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Con chó đen trong đêm tối', en: 'A black dog on a black night' },
+      ref: { vi: 'Vật lí 12 · Nhiệt độ: camera nhiệt (mở rộng)', en: 'Physics 12 · Temperature: thermal cameras (extension)' },
+      prerequisites: ['p12-temperature'], related: ['p12-em-waves', 'p12-spectra', 'p11-sensors'] },
+    { id: 'c12-leather', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Đôi giày của ông ngoại', en: 'Grandad’s old shoes' },
+      ref: { vi: 'Hoá học 12 · Protein: thuộc da (mở rộng)', en: 'Chemistry 12 · Proteins: tanning leather (extension)' },
+      prerequisites: ['c12-protein'], related: ['c12-silk', 'c12-tofu', 'c12-complex'] },
+    { id: 'b11-bamboo', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Khu rừng hẹn nhau trổ hoa', en: 'The forest with a date to keep' },
+      ref: { vi: 'Sinh học 11 · Sinh trưởng ở thực vật: tre trổ hoa (mở rộng)', en: 'Biology 11 · Plant growth: flowering bamboo (extension)' },
+      prerequisites: ['b11-plant-growth'], related: ['b11-plant-repro', 'b12-cicada', 'b12-popecology'] }
   ]
 });

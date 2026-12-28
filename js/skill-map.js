@@ -2007,7 +2007,9 @@
     S('b11-mt-why', 'b11-mantis', 'biết điều gì làm cú đấm tôm tít mạnh hay yếu', 'knowing what makes the punch stronger', 'b11mt-c1 b11mt-p1 b11mt-p2 b11mt-p3 b11mt-a1'),
     S('b11-mt-act', 'b11-mantis', 'biết xem con vật biển an toàn', 'watching sea animals safely', 'b11mt-c2 b11mt-p4 b11mt-p5 b11mt-p6 b11mt-a2 b11mt-a3'),
     S('b11-sb-why', 'b11-horseshoecrab', 'biết điều gì giúp hay hại con sam', 'knowing what helps or harms horseshoe crabs', 'b11sb-c1 b11sb-p1 b11sb-p2 b11sb-p3 b11sb-a1'),
-    S('b11-sb-act', 'b11-horseshoecrab', 'biết xử lý vết xước và kim tiêm an toàn', 'handling scratches and needles safely', 'b11sb-c2 b11sb-p4 b11sb-p5 b11sb-p6 b11sb-a2 b11sb-a3')
+    S('b11-sb-act', 'b11-horseshoecrab', 'biết xử lý vết xước và kim tiêm an toàn', 'handling scratches and needles safely', 'b11sb-c2 b11sb-p4 b11sb-p5 b11sb-p6 b11sb-a2 b11sb-a3'),
+    S('b11-tr-why', 'b11-bamboo', 'biết điều gì giúp cây tre con mọc được', 'knowing what helps bamboo seedlings', 'b11tr-c1 b11tr-p1 b11tr-p2 b11tr-p3 b11tr-a1'),
+    S('b11-tr-act', 'b11-bamboo', 'biết đi trong rừng tre an toàn', 'walking safely in a bamboo grove', 'b11tr-c2 b11tr-p4 b11tr-p5 b11tr-p6 b11tr-a2 b11tr-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2098,7 +2100,9 @@
     S('p12-sk-why', 'p12-sparkplug', 'biết điều gì làm điện áp cảm ứng cao hay thấp', 'knowing what raises or lowers an induced voltage', 'p12sk-c1 p12sk-p1 p12sk-p2 p12sk-p3 p12sk-a1'),
     S('p12-sk-act', 'p12-sparkplug', 'biết an toàn quanh máy nổ và xăng', 'staying safe near engines and petrol', 'p12sk-c2 p12sk-p4 p12sk-p5 p12sk-p6 p12sk-a2 p12sk-a3'),
     S('p12-eb-why', 'p12-eddybrake', 'biết điều gì làm phanh từ mạnh hay yếu', 'knowing what makes a magnetic brake stronger', 'p12eb-c1 p12eb-p1 p12eb-p2 p12eb-p3 p12eb-a1'),
-    S('p12-eb-act', 'p12-eddybrake', 'biết chơi tàu lượn an toàn', 'riding a coaster safely', 'p12eb-c2 p12eb-p4 p12eb-p5 p12eb-p6 p12eb-a2 p12eb-a3')
+    S('p12-eb-act', 'p12-eddybrake', 'biết chơi tàu lượn an toàn', 'riding a coaster safely', 'p12eb-c2 p12eb-p4 p12eb-p5 p12eb-p6 p12eb-a2 p12eb-a3'),
+    S('p12-tc-why', 'p12-thermalcam', 'biết điều gì giúp camera nhiệt thấy rõ', 'knowing what helps a thermal camera see', 'p12tc-c1 p12tc-p1 p12tc-p2 p12tc-p3 p12tc-a1'),
+    S('p12-tc-act', 'p12-thermalcam', 'biết giữ an toàn với vật nóng và bóng tối', 'staying safe with heat and darkness', 'p12tc-c2 p12tc-p4 p12tc-p5 p12tc-p6 p12tc-a2 p12tc-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -2227,7 +2231,9 @@
     S('c12-tf-why', 'c12-tofu', 'biết điều gì giúp đậu hũ đông đẹp', 'knowing what helps tofu set well', 'c12tf-c1 c12tf-p1 c12tf-p2 c12tf-p3 c12tf-a1'),
     S('c12-tf-act', 'c12-tofu', 'biết ăn món đậu nành an toàn', 'eating soy foods safely', 'c12tf-c2 c12tf-p4 c12tf-p5 c12tf-p6 c12tf-a2 c12tf-a3'),
     S('c12-cg-why', 'c12-chemgarden', 'biết điều gì giúp vườn hoá học mọc tốt', 'knowing what helps a chemical garden', 'c12cg-c1 c12cg-p1 c12cg-p2 c12cg-p3 c12cg-a1'),
-    S('c12-cg-act', 'c12-chemgarden', 'biết làm việc an toàn với hoá chất', 'working safely with chemicals', 'c12cg-c2 c12cg-p4 c12cg-p5 c12cg-p6 c12cg-a2 c12cg-a3')
+    S('c12-cg-act', 'c12-chemgarden', 'biết làm việc an toàn với hoá chất', 'working safely with chemicals', 'c12cg-c2 c12cg-p4 c12cg-p5 c12cg-p6 c12cg-a2 c12cg-a3'),
+    S('c12-le-why', 'c12-leather', 'biết điều gì làm giày da bền hay mau hỏng', 'knowing what makes leather last', 'c12le-c1 c12le-p1 c12le-p2 c12le-p3 c12le-a1'),
+    S('c12-le-act', 'c12-leather', 'biết dùng xi và hoá chất an toàn', 'using polish and chemicals safely', 'c12le-c2 c12le-p4 c12le-p5 c12le-p6 c12le-a2 c12le-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
