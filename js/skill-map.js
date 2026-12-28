@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 5 mới (toan5-bai-moi-2.js, khoahoc5-bai-moi-1.js): mỗi kỹ năng 4 câu. */
+    'luyen-toan5-bm-phan-tram': T({ 'm5-pc-meaning': 'm5-pc-meaning-de1 m5-pc-meaning-de2 m5-pc-meaning-tt1 m5-pc-meaning-tt2', 'm5-pc-apply': 'm5-pc-apply-de1 m5-pc-apply-de2 m5-pc-apply-tt1 m5-pc-apply-tt2' }),
+    'luyen-toan5-bm-dien-tich': T({ 'm5-ta-triangle': 'm5-ta-triangle-de1 m5-ta-triangle-de2 m5-ta-triangle-tt1 m5-ta-triangle-tt2', 'm5-ta-trapezium': 'm5-ta-trapezium-de1 m5-ta-trapezium-de2 m5-ta-trapezium-tt1 m5-ta-trapezium-tt2' }),
+    'luyen-toan5-bm-so-thap-phan': T({ 'm5-do-addsub': 'm5-do-addsub-de1 m5-do-addsub-de2 m5-do-addsub-tt1 m5-do-addsub-tt2', 'm5-do-muldiv': 'm5-do-muldiv-de1 m5-do-muldiv-de2 m5-do-muldiv-tt1 m5-do-muldiv-tt2' }),
+    'luyen-khoahoc5-bm-mach-dien': T({ 's5-ec-loop': 's5-ec-loop-de1 s5-ec-loop-de2 s5-ec-loop-tt1 s5-ec-loop-tt2', 's5-ec-materials-safety': 's5-ec-materials-safety-de1 s5-ec-materials-safety-de2 s5-ec-materials-safety-tt1 s5-ec-materials-safety-tt2' }),
     /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 1 (toan4-, khoahoc4-, toan5-bai-moi-1.js): mỗi kỹ năng 4 câu. */
     'luyen-toan4-bm-cong-phan-so': T({ 'm4-af-same': 'm4-af-same-de1 m4-af-same-de2 m4-af-same-tt1 m4-af-same-tt2', 'm4-af-diff': 'm4-af-diff-de1 m4-af-diff-de2 m4-af-diff-tt1 m4-af-diff-tt2' }),
     'luyen-khoahoc4-bm-am-thanh': T({ 's4-so-vibrate': 's4-so-vibrate-de1 s4-so-vibrate-de2 s4-so-vibrate-tt1 s4-so-vibrate-tt2', 's4-so-travel': 's4-so-travel-de1 s4-so-travel-de2 s4-so-travel-tt1 s4-so-travel-tt2' }),
