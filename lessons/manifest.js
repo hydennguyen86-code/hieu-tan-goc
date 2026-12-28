@@ -3066,6 +3066,18 @@ KL.defineManifest({
     { id: 'b12-coral', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Rạn trắng như tuyết', en: 'A reef as white as snow' },
       ref: { vi: 'Sinh học 12 · Quần xã sinh vật: san hô (mở rộng)', en: 'Biology 12 · Communities: coral (extension)' },
-      prerequisites: ['b12-community'], related: ['b12-ecofactors', 'b12-foodweb', 'b12-human-ecology', 'c12-pearl'] }
+      prerequisites: ['b12-community'], related: ['b12-ecofactors', 'b12-foodweb', 'b12-human-ecology', 'c12-pearl'] },
+    { id: 'p11-dustfilter', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Khói đen đi đâu mất?', en: 'Where did the black smoke go?' },
+      ref: { vi: 'Vật lí 11 · Điện trường: lọc bụi tĩnh điện (mở rộng)', en: 'Physics 11 · Electric fields: the electrostatic dust filter (extension)' },
+      prerequisites: ['p11-efield'], related: ['p11-coulomb', 'p11-lightningrod', 'c12-cement', 'b11-asthma'] },
+    { id: 'c12-kevlar', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Đôi găng vải vàng', en: 'The yellow cloth gloves' },
+      ref: { vi: 'Hoá học 12 · Polymer: sợi Kevlar (mở rộng)', en: 'Chemistry 12 · Polymers: Kevlar fibre (extension)' },
+      prerequisites: ['c12-polymer'], related: ['c12-silk', 'c12-peptide', 'c12-lacquer', 'c12-pet'] },
+    { id: 'b11-milk', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Mấy giọt sữa vàng', en: 'A few yellow drops' },
+      ref: { vi: 'Sinh học 11 · Miễn dịch và hormone: sữa mẹ (mở rộng)', en: 'Biology 11 · Immunity and hormones: breast milk (extension)' },
+      prerequisites: ['b11-immunity'], related: ['b11-allergy', 'b11-animal-repro', 'b11-animal-growth', 'c12-protein'] }
   ]
 });
