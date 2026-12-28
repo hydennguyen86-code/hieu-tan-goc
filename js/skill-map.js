@@ -1963,7 +1963,9 @@
     S('b11-ap-why', 'b11-appendix', 'biết cơn đau bụng nào đáng lo', 'knowing which belly pains are a worry', 'b11ap-c1 b11ap-p1 b11ap-p2 b11ap-p3 b11ap-a1'),
     S('b11-ap-act', 'b11-appendix', 'biết làm gì khi đau bụng dữ', 'knowing what to do about bad belly pain', 'b11ap-c2 b11ap-p4 b11ap-p5 b11ap-p6 b11ap-a2 b11ap-a3'),
     S('b11-ct-why', 'b11-cataract', 'biết dấu hiệu nào ở mắt phải đi khám ngay', 'knowing which eye signs need urgent care', 'b11ct-c1 b11ct-p1 b11ct-p2 b11ct-p3 b11ct-a1'),
-    S('b11-ct-act', 'b11-cataract', 'biết điều gì hại thuỷ tinh thể', 'knowing what harms the lens', 'b11ct-c2 b11ct-p4 b11ct-p5 b11ct-p6 b11ct-a2 b11ct-a3')
+    S('b11-ct-act', 'b11-cataract', 'biết điều gì hại thuỷ tinh thể', 'knowing what harms the lens', 'b11ct-c2 b11ct-p4 b11ct-p5 b11ct-p6 b11ct-a2 b11ct-a3'),
+    S('b11-ck-why', 'b11-ecg', 'biết nhịp tim đổi thì hình trên giấy đổi ra sao', 'knowing how a changing beat changes the trace', 'b11ck-c1 b11ck-p1 b11ck-p2 b11ck-p3 b11ck-a1'),
+    S('b11-ck-act', 'b11-ecg', 'biết điều gì giúp đo điện tim rõ', 'knowing what gives a clear ECG', 'b11ck-c2 b11ck-p4 b11ck-p5 b11ck-p6 b11ck-a2 b11ck-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2048,7 +2050,9 @@
     S('p12-rk-why', 'p12-ricecooker', 'biết khi nào nồi cơm tự ngắt', 'knowing when a rice cooker switches off', 'p12rk-c1 p12rk-p1 p12rk-p2 p12rk-p3 p12rk-a1'),
     S('p12-rk-act', 'p12-ricecooker', 'dùng nồi cơm điện cho an toàn', 'using a rice cooker safely', 'p12rk-c2 p12rk-p4 p12rk-p5 p12rk-p6 p12rk-a2 p12rk-a3'),
     S('p12-cv-why', 'p12-cavitation', 'biết khi nào nước sôi mà không cần đun', 'knowing when water boils without heating', 'p12cv-c1 p12cv-p1 p12cv-p2 p12cv-p3 p12cv-a1'),
-    S('p12-cv-act', 'p12-cavitation', 'biết bọt hơi có hại hay có ích', 'knowing where vapour bubbles harm or help', 'p12cv-c2 p12cv-p4 p12cv-p5 p12cv-p6 p12cv-a2 p12cv-a3')
+    S('p12-cv-act', 'p12-cavitation', 'biết bọt hơi có hại hay có ích', 'knowing where vapour bubbles harm or help', 'p12cv-c2 p12cv-p4 p12cv-p5 p12cv-p6 p12cv-a2 p12cv-a3'),
+    S('p12-cu-why', 'p12-runlantern', 'biết vì sao đèn kéo quân quay', 'knowing why the lantern turns', 'p12cu-c1 p12cu-p1 p12cu-p2 p12cu-p3 p12cu-a1'),
+    S('p12-cu-act', 'p12-runlantern', 'biết chơi đèn có nến cho an toàn', 'knowing how to use a candle lantern safely', 'p12cu-c2 p12cu-p4 p12cu-p5 p12cu-p6 p12cu-a2 p12cu-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -2155,7 +2159,9 @@
     S('c12-pt-why', 'c12-pet', 'biết điều gì làm chai PET dễ tái chế', 'knowing what makes PET bottles easy to recycle', 'c12pt-c1 c12pt-p1 c12pt-p2 c12pt-p3 c12pt-a1'),
     S('c12-pt-act', 'c12-pet', 'biết khi nào mạch polymer dài ra, ngắn đi', 'knowing when polymer chains grow or shorten', 'c12pt-c2 c12pt-p4 c12pt-p5 c12pt-p6 c12pt-a2 c12pt-a3'),
     S('c12-vi-why', 'c12-viscose', 'biết sợi vải từ đâu mà ra', 'knowing where a fibre comes from', 'c12vi-c1 c12vi-p1 c12vi-p2 c12vi-p3 c12vi-a1'),
-    S('c12-vi-act', 'c12-viscose', 'biết giữ áo viscose cho bền', 'knowing how to care for viscose', 'c12vi-c2 c12vi-p4 c12vi-p5 c12vi-p6 c12vi-a2 c12vi-a3')
+    S('c12-vi-act', 'c12-viscose', 'biết giữ áo viscose cho bền', 'knowing how to care for viscose', 'c12vi-c2 c12vi-p4 c12vi-p5 c12vi-p6 c12vi-a2 c12vi-a3'),
+    S('c12-sm-why', 'c12-solder', 'biết khi nào thiếc hàn bám chắc', 'knowing when solder grips', 'c12sm-c1 c12sm-p1 c12sm-p2 c12sm-p3 c12sm-a1'),
+    S('c12-sm-act', 'c12-solder', 'biết giữ an toàn khi hàn thiếc', 'knowing how to solder safely', 'c12sm-c2 c12sm-p4 c12sm-p5 c12sm-p6 c12sm-a2 c12sm-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [

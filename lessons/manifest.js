@@ -3018,6 +3018,18 @@ KL.defineManifest({
     { id: 'b12-pug', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Con chó ngáy khò khò', en: 'The dog that snores' },
       ref: { vi: 'Sinh học 12 · Di truyền quần thể: chó mặt ngắn (mở rộng)', en: 'Biology 12 · Population genetics: flat-faced dogs (extension)' },
-      prerequisites: ['b12-population'], related: ['b12-darwin', 'b12-conservation', 'b12-mendel'] }
+      prerequisites: ['b12-population'], related: ['b12-darwin', 'b12-conservation', 'b12-mendel'] },
+    { id: 'p12-runlantern', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Đoàn quân chạy trong đèn', en: 'The troops running in a lantern' },
+      ref: { vi: 'Vật lí 12 · Khí lí tưởng: đèn kéo quân (mở rộng)', en: 'Physics 12 · Ideal gases: the trotting-horse lamp (extension)' },
+      prerequisites: ['p12-charles'], related: ['p12-balloon', 'p8-heat-transfer', 'p12-heatpump'] },
+    { id: 'c12-solder', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Giọt bạc của chú sửa quạt', en: 'The repairer’s silver drop' },
+      ref: { vi: 'Hoá học 12 · Kim loại: hàn thiếc (mở rộng)', en: 'Chemistry 12 · Metals: soldering (extension)' },
+      prerequisites: ['c12-metals'], related: ['c12-nitinol', 'c12-corrosion', 'c12-patina'] },
+    { id: 'b11-ecg', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đường răng cưa của bà ngoại', en: 'Grandma’s zigzag line' },
+      ref: { vi: 'Sinh học 11 · Tuần hoàn: điện tâm đồ (mở rộng)', en: 'Biology 11 · Circulation: the ECG (extension)' },
+      prerequisites: ['b11-circulation'], related: ['b11-aed', 'b11-nerve', 'b11-blood-pressure'] }
   ]
 });
