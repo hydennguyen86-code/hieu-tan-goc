@@ -1921,7 +1921,11 @@
     S('m1-ah-add', 'm1-add-sub-100', 'cộng không nhớ trong phạm vi 100', 'adding within 100 without regrouping', 'w-add-ones p-add-two p-error a-crayons'),
     S('m1-ah-sub', 'm1-add-sub-100', 'trừ không nhớ trong phạm vi 100', 'subtracting within 100 without regrouping', 'w-sub-tens p-whatif p-connect a-books'),
     S('m1-cw-clock', 'm1-clock-week', 'xem giờ đúng trên đồng hồ', 'reading o’clock times', 'w-clock p-clock-pick p-error p-whatif a-dinner'),
-    S('m1-cw-week', 'm1-clock-week', 'các ngày trong tuần, hôm qua và ngày mai', 'days of the week, yesterday and tomorrow', 'w-week p-connect a-singing')
+    S('m1-cw-week', 'm1-clock-week', 'các ngày trong tuần, hôm qua và ngày mai', 'days of the week, yesterday and tomorrow', 'w-week p-connect a-singing'),
+    S('m1-lc-compare', 'm1-length-cm', 'so sánh độ dài: xếp bằng đầu, dùng cùng đơn vị', 'comparing lengths: line up ends, use the same unit', 'w-align p-whatif p-compare a-box'),
+    S('m1-lc-ruler', 'm1-length-cm', 'đo độ dài theo cm từ vạch 0', 'measuring in cm from the 0 mark', 'w-read p-measure p-error a-ruler-edge'),
+    S('m1-ps-grid', 'm1-position', 'nói đúng trên, dưới, trái, phải so với một vật', 'saying above, below, left and right of something', 'w-leftright p-above-below p-relative a-desk'),
+    S('m1-ps-order', 'm1-position', 'nói đúng trước, sau, ở giữa trong một hàng', 'saying in front, behind and between in a line', 'w-between p-error p-whatif a-queue')
   ];
   var toan2 = [
     S('m2-a20-add', 'm2-add-sub-20', 'cộng qua 10 bằng cách lấp đủ 10', 'adding across 10 by making 10', 'w-nine p-split p-nine p-teen a-eggs'),

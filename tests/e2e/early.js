@@ -28,6 +28,7 @@ const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-sense
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
   { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
   { id: 'm1-add-sub-100', course: 'toan1', grade: 1 }, { id: 'm1-clock-week', course: 'toan1', grade: 1 },
+  { id: 'm1-length-cm', course: 'toan1', grade: 1 }, { id: 'm1-position', course: 'toan1', grade: 1 },
   { id: 'm2-add-sub-20', course: 'toan2', grade: 2 }, { id: 'm2-more-less', course: 'toan2', grade: 2 },
   { id: 'm2-kg-litre', course: 'toan2', grade: 2 }, { id: 'm2-add-sub-100', course: 'toan2', grade: 2 },
   { id: 'm2-times-2-5', course: 'toan2', grade: 2 }, { id: 'm2-numbers-1000', course: 'toan2', grade: 2 },
@@ -216,6 +217,24 @@ async function explore(page, id) {
     assert.ok(await page.isDisabled('[data-role="reveal-btn"]'), 'guess before looking');
     await tap(page, '[data-role="pick-tens"]');
     await tap(page, '[data-role="reveal-btn"]');
+  } else if (id === 'm1-length-cm') {
+    await listen(page);
+    await tap(page, '[data-action="read"]');     // starts at 2: no reading yet
+    assert.match(await page.textContent('.kl-w-ruler .msg'), /chưa ở vạch 0/);
+    for (let i = 0; i < 2; i++) await tap(page, '[data-action="left"]');
+    await tap(page, '[data-action="read"]');
+    await tap(page, '[data-tab="predict"]');
+    await tap(page, '[data-guess="green"]');
+    await tap(page, '[data-action="align"]');
+  } else if (id === 'm1-position') {
+    await listen(page);
+    await tap(page, '[data-cell="0-0"]');        // asked for the top right space
+    assert.match(await page.textContent('.kl-w-shelf .msg'), /tìm lại/);
+    await tap(page, '[data-cell="0-2"]');
+    await tap(page, '[data-cell="2-0"]');
+    await tap(page, '[data-tab="predict"]');
+    await tap(page, '[data-guess="top"]');
+    await tap(page, '[data-action="show"]');
   } else if (id === 'm1-clock-week') {
     await listen(page);
     for (let i = 0; i < 8; i++) await tap(page, '[data-role="hour-inc"]');
