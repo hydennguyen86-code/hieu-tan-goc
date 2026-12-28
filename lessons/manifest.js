@@ -2658,6 +2658,18 @@ KL.defineManifest({
     { id: 'b12-telomere', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Đĩa tế bào ngừng ở lần năm mươi', en: 'The dish that stopped at fifty' },
       ref: { vi: 'Sinh học 12 · Nhiễm sắc thể: đầu mút và số lần chia (mở rộng)', en: 'Biology 12 · Chromosomes: telomeres and the division limit (extension)' },
-      prerequisites: ['b12-dna', 'b12-chromosome'], related: ['b10-cancer', 'b12-epigenetics'] }
+      prerequisites: ['b12-dna', 'b12-chromosome'], related: ['b10-cancer', 'b12-epigenetics'] },
+    { id: 'b11-wrinkle', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Ngón út không chịu nhăn', en: 'The little finger that would not wrinkle' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng: tay nhăn khi ngâm nước (mở rộng)', en: 'Biology 11 · Responses: wrinkled fingers in water (extension)' },
+      prerequisites: ['b11-nerve', 'b11-circulation'], related: ['b11-heatstroke', 'b11-pain'] },
+    { id: 'c12-cement', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Trụ cầu dưới đáy sông', en: 'The pier on the river bed' },
+      ref: { vi: 'Hoá học 12 · Nhóm IIA: xi măng và bê tông (mở rộng)', en: 'Chemistry 12 · Group IIA: cement and concrete (extension)' },
+      prerequisites: ['c12-hardwater', 'c12-corrosion'], related: ['c12-materials', 'c12-alkali'] },
+    { id: 'p12-wireless', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Nhích ba phân là hết sạc', en: 'Three centimetres and it stops' },
+      ref: { vi: 'Vật lí 12 · Cảm ứng điện từ: sạc không dây (mở rộng)', en: 'Physics 12 · Induction: wireless charging (extension)' },
+      prerequisites: ['p12-induction', 'p12-transformer'], related: ['p12-rectifier', 'p12-em-waves'] }
   ]
 });

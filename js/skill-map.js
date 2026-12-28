@@ -1853,7 +1853,9 @@
     S('b11-hk-why', 'b11-heatstroke', 'nhận ra nóng thường, kiệt sức hay sốc nhiệt', 'telling plain heat, exhaustion and heatstroke apart', 'b11hk-c1 b11hk-p1 b11hk-p2 b11hk-p3 b11hk-a1'),
     S('b11-hk-act', 'b11-heatstroke', 'biết việc nào thật sự làm mát cơ thể', 'knowing what really cools the body', 'b11hk-c2 b11hk-p4 b11hk-p5 b11hk-p6 b11hk-a2 b11hk-a3'),
     S('b11-tt-why', 'b11-tattoo', 'chỉ ra một vết màu nằm ở lớp da nào', 'telling which skin layer a mark sits in', 'b11tt-c1 b11tt-p1 b11tt-p2 b11tt-p3 b11tt-a1'),
-    S('b11-tt-act', 'b11-tattoo', 'biết đại thực bào tiêu được thứ gì', 'knowing what a macrophage can digest', 'b11tt-c2 b11tt-p4 b11tt-p5 b11tt-p6 b11tt-a2 b11tt-a3')
+    S('b11-tt-act', 'b11-tattoo', 'biết đại thực bào tiêu được thứ gì', 'knowing what a macrophage can digest', 'b11tt-c2 b11tt-p4 b11tt-p5 b11tt-p6 b11tt-a2 b11tt-a3'),
+    S('b11-nh-why', 'b11-wrinkle', 'biết nếp da do mạch co, do tuổi hay có sẵn', 'telling folds from vessels, ageing or birth apart', 'b11nh-c1 b11nh-p1 b11nh-p2 b11nh-p3 b11nh-a1'),
+    S('b11-nh-act', 'b11-wrinkle', 'đoán da ngâm nước có nhăn không', 'predicting whether soaked skin will wrinkle', 'b11nh-c2 b11nh-p4 b11nh-p5 b11nh-p6 b11nh-a2 b11nh-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -1914,7 +1916,9 @@
     S('p12-el-why', 'p12-electron-microscope', 'biết vật nhỏ cỡ nào thì cần kính nào', 'knowing which microscope a given size needs', 'p12el-c1 p12el-p1 p12el-p2 p12el-p3 p12el-a1'),
     S('p12-el-act', 'p12-electron-microscope', 'chọn quét bề mặt hay bắn xuyên qua', 'choosing to scan a surface or shoot through', 'p12el-c2 p12el-p4 p12el-p5 p12el-p6 p12el-a2 p12el-a3'),
     S('p12-pk-why', 'p12-popcorn', 'đoán hột bắp nổ, xì hơi hay nằm im', 'predicting whether a kernel pops, hisses or sits', 'p12pk-c1 p12pk-p1 p12pk-p2 p12pk-p3 p12pk-a1'),
-    S('p12-pk-act', 'p12-popcorn', 'đoán áp suất khí tăng hay giảm', 'predicting which way gas pressure goes', 'p12pk-c2 p12pk-p4 p12pk-p5 p12pk-p6 p12pk-a2 p12pk-a3')
+    S('p12-pk-act', 'p12-popcorn', 'đoán áp suất khí tăng hay giảm', 'predicting which way gas pressure goes', 'p12pk-c2 p12pk-p4 p12pk-p5 p12pk-p6 p12pk-a2 p12pk-a3'),
+    S('p12-wc-why', 'p12-wireless', 'đoán cuộn thu nhận điện tốt, yếu hay không', 'predicting good, weak or no power in the coil', 'p12wc-c1 p12wc-p1 p12wc-p2 p12wc-p3 p12wc-a1'),
+    S('p12-wc-act', 'p12-wireless', 'đoán vật nóng lên, được sạc hay không sao', 'predicting whether a thing heats, charges or neither', 'p12wc-c2 p12wc-p4 p12wc-p5 p12wc-p6 p12wc-a2 p12wc-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -1983,7 +1987,9 @@
     S('c12-bt-why', 'c12-boba', 'nhận ra tinh bột đang sống, dẻo hay đã cứng lại', 'telling raw, chewy and hardened starch apart', 'c12bt-c1 c12bt-p1 c12bt-p2 c12bt-p3 c12bt-a1'),
     S('c12-bt-act', 'c12-boba', 'biết cách nào làm món tinh bột lâu cứng', 'knowing what keeps starchy food soft', 'c12bt-c2 c12bt-p4 c12bt-p5 c12bt-p6 c12bt-a2 c12bt-a3'),
     S('c12-hd-why', 'c12-hairdye', 'biết màu tóc nằm ở ngoài vảy hay trong lõi', 'telling whether hair colour is outside or in the core', 'c12hd-c1 c12hd-p1 c12hd-p2 c12hd-p3 c12hd-a1'),
-    S('c12-hd-act', 'c12-hairdye', 'biết chất nào mở vảy, oxi hoá, khép vảy', 'knowing what opens scales, oxidises or closes them', 'c12hd-c2 c12hd-p4 c12hd-p5 c12hd-p6 c12hd-a2 c12hd-a3')
+    S('c12-hd-act', 'c12-hairdye', 'biết chất nào mở vảy, oxi hoá, khép vảy', 'knowing what opens scales, oxidises or closes them', 'c12hd-c2 c12hd-p4 c12hd-p5 c12hd-p6 c12hd-a2 c12hd-a3'),
+    S('c12-ce-why', 'c12-cement', 'biết vật cứng lại do mất nước, phản ứng hay nguội', 'telling drying, reacting and cooling apart as things harden', 'c12ce-c1 c12ce-p1 c12ce-p2 c12ce-p3 c12ce-a1'),
+    S('c12-ce-act', 'c12-cement', 'đoán mẻ bê tông cứng, yếu hay chưa cứng', 'predicting whether concrete is strong, weak or unset', 'c12ce-c2 c12ce-p4 c12ce-p5 c12ce-p6 c12ce-a2 c12ce-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
