@@ -119,7 +119,7 @@
     { id: 'toan5', grade: 5, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 5', en: 'Grade 5 maths' },
       chapters: [
-        { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals'] },
+        { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals', 'm5-decimal-ops'] },
         { title: { vi: 'Phần trăm', en: 'Percentages' }, ids: ['m5-percent'] },
         { title: { vi: 'Đơn vị đo diện tích', en: 'Units of area' }, ids: ['m5-area-units'] },
         { title: { vi: 'Hình tam giác, hình thang', en: 'Triangles and trapeziums' }, ids: ['m5-triangle-area'] },
@@ -134,6 +134,7 @@
       title: { vi: 'Khoa học', en: 'Science' }, full: { vi: 'Khoa học 5', en: 'Grade 5 science' },
       chapters: [
         { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures'] },
+        { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s5-circuit'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] }
       ] },

@@ -87,4 +87,16 @@ D['s5-life-stages'] = async function (page) {
   await waitAll(page, 's5-life-stages', ['test-small', 'test-large', 'fix-home']);
 };
 
+// Bulb stays off with the switch open, lights with the nail, four things sorted, then a wrong guess in Predict
+D['s5-circuit'] = async function (page) {
+  await tap(page, '[data-action="test"]');
+  await tap(page, '[data-action="toggle-switch"]');
+  for (const [id, kind] of [['nail', 'conductor'], ['spoon', 'conductor'], ['ruler', 'insulator'], ['band', 'insulator']]) {
+    for (const sel of ['[data-pick="' + id + '"]', '[data-action="test"]', '[data-sort="' + kind + '"]']) await tap(page, sel);
+  }
+  await waitTask(page, 'sort-items');
+  for (const sel of ['[data-tab="predict"]', '[data-guess="lit"]', '[data-action="predict-test"]']) await tap(page, sel);
+  await waitAll(page, 's5-circuit', ['light-bulb', 'sort-items', 'predict-switch']);
+};
+
 module.exports = D;

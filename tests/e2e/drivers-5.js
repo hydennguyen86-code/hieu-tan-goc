@@ -139,4 +139,17 @@ D['m5-triangle-area'] = async function (page) {
   await waitAll(page, 'm5-triangle-area', ['double-one', 'solve-four', 'predict-shear']);
 };
 
+// Compute once while the points are out of line, then line up and solve five sums, then a wrong guess in Predict
+D['m5-decimal-ops'] = async function (page) {
+  await tap(page, '[data-role="compute"]');
+  const five = [['left', 1], ['right', 2], ['left', 0], ['right', 2], ['left', 1]];
+  for (let i = 0; i < five.length; i++) {
+    if (i) await tap(page, '[data-role="next-puzzle"]');
+    for (const r of ['shift-' + five[i][0], 'compute', 'choice-' + five[i][1]]) await tap(page, '[data-role="' + r + '"]');
+  }
+  await waitTask(page, 'solve-five');
+  for (const r of ['tab-predict', 'pred-lt', 'pred-run']) await tap(page, '[data-role="' + r + '"]');
+  await waitAll(page, 'm5-decimal-ops', ['align-one', 'solve-five', 'predict-times']);
+};
+
 module.exports = D;

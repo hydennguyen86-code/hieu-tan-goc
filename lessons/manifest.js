@@ -425,6 +425,10 @@ KL.defineManifest({
       title: { vi: 'Số thập phân', en: 'Decimals' },
       ref: { vi: 'Toán 5 · Số thập phân', en: 'Maths 5 · Decimals' },
       prerequisites: [], related: ['m4-fractions'] },
+    { id: 'm5-decimal-ops', grade: 5, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Cộng, trừ, nhân, chia số thập phân', en: 'Adding, subtracting, multiplying and dividing decimals' },
+      ref: { vi: 'Toán 5 · Số thập phân (chờ đối chiếu SGK)', en: 'Maths 5 · Decimals (textbook check pending)' },
+      prerequisites: ['m5-decimals'], related: ['m6-decimals'] },
     { id: 'm5-area-units', grade: 5, subject: 'math', owner: 'Opus',
       title: { vi: 'Ki-lô-mét vuông. Héc-ta', en: 'Square kilometres and hectares' },
       ref: { vi: 'Toán 5 · Đơn vị đo diện tích', en: 'Maths 5 · Units of area' },
@@ -469,6 +473,10 @@ KL.defineManifest({
       title: { vi: 'Hỗn hợp và dung dịch', en: 'Mixtures and solutions' },
       ref: { vi: 'Khoa học 5 · Chủ đề Chất', en: 'Science 5 · Matter' },
       prerequisites: [], related: ['s4-water'] },
+    { id: 's5-circuit', grade: 5, subject: 'natsci', owner: 'Gemini-SGK',
+      title: { vi: 'Vì sao bóng đèn sáng? Mạch điện, vật dẫn điện', en: 'Why does the bulb light up? Circuits and conductors' },
+      ref: { vi: 'Khoa học 5 · Năng lượng (chờ đối chiếu SGK)', en: 'Science 5 · Energy (textbook check pending)' },
+      prerequisites: [], related: ['p8-circuits'] },
 
     /* ---------- Grade 9 (đợt 4) ---------- */
     { id: 'm9-linear-systems', grade: 9, subject: 'math', owner: 'Opus',
