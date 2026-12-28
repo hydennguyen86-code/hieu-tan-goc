@@ -74,21 +74,24 @@
   function log() { return rect(60, 46, 74, 34, BR, 6) + '<ellipse cx="134" cy="63" rx="11" ry="17" fill="' + OR + '" stroke="' + INK + '" stroke-width="3"/><ellipse cx="134" cy="63" rx="5" ry="8" fill="none" stroke="' + BR + '" stroke-width="2"/>'; }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(shirt(104, 62, '#c4b5fd') + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figChain = card(beads(38) + beads(63) + beads(88) + sep(172), 126);
-  var figWood = card(beads(44) + beads(82) + path('M60,60 Q72,68 84,60 Q96,52 108,60 Q120,68 132,60 Q142,54 150,60', BR, 9) + sep(172), 126);
-  var figHold = card(beads(40) + beads(84) + path('M72,50 V56 M72,62 V68 M72,74 V76 M104,50 V56 M104,62 V68 M104,74 V76 M136,50 V56 M136,62 V68 M136,74 V76', RD, 4) + sep(172), 126);
+  var figChain = centred(beads(38) + beads(63) + beads(88), 96);
+  var figWood = centred(beads(44) + beads(82) + path('M60,60 Q72,68 84,60 Q96,52 108,60 Q120,68 132,60 Q142,54 150,60', BR, 9), 95);
+  var figHold = centred(beads(40) + beads(84) + path('M72,50 V56 M72,62 V68 M72,74 V76 M104,50 V56 M104,62 V68 M104,74 V76 M136,50 V56 M136,62 V68 M136,74 V76', RD, 4), 96);
 
   /* learning part 2 */
-  var figSyrup = card(vat('#fb923c') + path('M104,14 V74 M92,74 H116', DG, 6) + sep(172), 126);
-  var figSpin = card(rect(80, 14, 48, 20, GY, 3) + path('M62,48 V110 H146 V48', INK, 5) + rect(65, 62, 78, 45, LB, 1, LB, 1) + path('M88,36 V98 M99,36 V98 M110,36 V98 M121,36 V98', PU, 3) + sep(172), 126);
-  var figBack = card(rect(72, 26, 64, 74, WH, 4) + path('M72,38 H136 M72,48 H136 M72,58 H136 M72,68 H136 M72,78 H136 M72,88 H136', PU, 5) + rect(64, 18, 80, 10, BR, 2) + rect(64, 98, 80, 10, BR, 2) + sep(172), 126);
+  var figSyrup = centred(vat('#fb923c') + path('M104,14 V74 M92,74 H116', DG, 6), 96);
+  var figSpin = centred(rect(80, 14, 48, 20, GY, 3) + path('M62,48 V110 H146 V48', INK, 5) + rect(65, 62, 78, 45, LB, 1, LB, 1) + path('M88,36 V98 M99,36 V98 M110,36 V98 M121,36 V98', PU, 3), 96);
+  var figBack = centred(rect(72, 26, 64, 74, WH, 4) + path('M72,38 H136 M72,48 H136 M72,58 H136 M72,68 H136 M72,78 H136 M72,88 H136', PU, 5) + rect(64, 18, 80, 10, BR, 2) + rect(64, 98, 80, 10, BR, 2), 96);
 
   /* learning part 3 */
-  var figToxic = card(rect(74, 46, 60, 60, YL, 4) + rect(92, 32, 24, 14, DG, 2) + path('M104,60 V80 M104,91 V95', INK, 8) + path('M126,30 Q136,22 128,12 M140,34 Q150,26 142,16', GY, 5) + sep(172), 126);
-  var figLoop = card(path('M70,54 Q104,8 138,54 M128,46 L139,56 L144,42 M138,74 Q104,118 70,74 M80,82 L69,72 L64,86', GN, 7) + beads(63) + sep(172), 126);
+  var figToxic = centred(rect(74, 46, 60, 60, YL, 4) + rect(92, 32, 24, 14, DG, 2) + path('M104,60 V80 M104,91 V95', INK, 8) + path('M126,30 Q136,22 128,12 M140,34 Q150,26 142,16', GY, 5), 90);
+  var figLoop = centred(path('M70,54 Q104,8 138,54 M128,46 L139,56 L144,42 M138,74 Q104,118 70,74 M80,82 L69,72 L64,86', GN, 7) + beads(63), 96);
 
   /* questions */
   var figC1 = card(rect(66, 66, 76, 14, GY, 3) + rect(84, 46, 40, 20, '#fef3c7', 4) + '<path d="M104,84 Q86,102 104,110 Q122,102 104,84 Z" fill="' + RD + '" stroke="' + INK + '" stroke-width="3"/>' + sep(172) + ques(286, 84), 126);

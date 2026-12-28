@@ -72,21 +72,24 @@
   function gen(x, y, a, b) { return rect(x - 13, y - 16, 10, 32, a, 5) + rect(x + 3, y - 16, 10, 32, b, 5); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(dog(92, 74, 0) + path('M124,46 H136 L124,60 H136 M140,20 H152 L140,34 H152', BL, 4) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figFew = card(gen(74, 40, RD, BL) + gen(74, 88, BL, BL) + path('M94,64 H112 M105,57 L113,64 L105,71', DG, 4) + gen(134, 24, BL, RD) + gen(134, 64, BL, BL) + gen(134, 104, RD, BL) + sep(172), 126);
-  var figPick = card(dog(80, 34, 16) + dog(80, 90, 0) + path('M126,88 L134,98 L150,76', GN, 5) + path('M130,22 L146,38 M146,22 L130,38', RD, 5) + sep(172), 126);
-  var figHomo = card(gen(78, 34, YL, RD) + gen(130, 34, YL, RD) + path('M82,56 L100,74 M126,56 L108,74', DG, 4) + gen(104, 94, RD, RD) + sep(172), 126);
+  var figFew = centred(gen(74, 40, RD, BL) + gen(74, 88, BL, BL) + path('M94,64 H112 M105,57 L113,64 L105,71', DG, 4) + gen(134, 24, BL, RD) + gen(134, 64, BL, BL) + gen(134, 104, RD, BL), 96);
+  var figPick = centred(dog(80, 34, 16) + dog(80, 90, 0) + path('M126,88 L134,98 L150,76', GN, 5) + path('M130,22 L146,38 M146,22 L130,38', RD, 5), 95);
+  var figHomo = centred(gen(78, 34, YL, RD) + gen(130, 34, YL, RD) + path('M82,56 L100,74 M126,56 L108,74', DG, 4) + gen(104, 94, RD, RD), 96);
 
   /* learning part 2 */
-  var figFace = card(dog(76, 34, 20) + dog(76, 92, 0) + sep(172), 126);
-  var figBlock = card(path('M56,44 H152 M56,86 H86 Q104,46 122,86 H152', INK, 5) + path('M60,64 H84 M76,57 L85,64 L76,71', BL, 5) + path('M104,50 V60', RD, 6) + sep(172), 126);
-  var figHeat = card(dog(84, 60, 2) + '<path d="M98,76 Q108,76 108,90 Q102,98 96,88 Z" fill="' + PK + '" stroke="' + INK + '" stroke-width="3"/>' + ball(140, 28, 11, YL) + sep(172), 126);
+  var figFace = centred(dog(76, 34, 20) + dog(76, 92, 0), 114);
+  var figBlock = centred(path('M56,44 H152 M56,86 H86 Q104,46 122,86 H152', INK, 5) + path('M60,64 H84 M76,57 L85,64 L76,71', BL, 5) + path('M104,50 V60', RD, 6), 96);
+  var figHeat = centred(dog(84, 60, 2) + '<path d="M98,76 Q108,76 108,90 Q102,98 96,88 Z" fill="' + PK + '" stroke="' + INK + '" stroke-width="3"/>' + ball(140, 28, 11, YL), 93);
 
   /* learning part 3 */
-  var figTest = card(dog(78, 48, 6) + path('M78,72 Q80,104 110,102 Q132,100 132,82', DG, 4) + ball(132, 74, 9, GY) + sep(172), 126);
-  var figAsk = card(ball(74, 42, 14, SK) + path('M74,58 V88 L64,108 M74,88 L84,108', INK, 5) + rect(108, 28, 42, 56, WH, 3) + path('M116,42 L121,48 L130,36 M116,62 L121,68 L130,56 M134,44 H144 M134,64 H144', GN, 4) + sep(172), 126);
+  var figTest = centred(dog(78, 48, 6) + path('M78,72 Q80,104 110,102 Q132,100 132,82', DG, 4) + ball(132, 74, 9, GY), 101);
+  var figAsk = centred(ball(74, 42, 14, SK) + path('M74,58 V88 L64,108 M74,88 L84,108', INK, 5) + rect(108, 28, 42, 56, WH, 3) + path('M116,42 L121,48 L130,36 M116,62 L121,68 L130,56 M134,44 H144 M134,64 H144', GN, 4), 95);
 
   /* questions */
   var figC1 = card(gen(84, 40, YL, RD) + path('M84,62 V78 M77,71 L84,79 L91,71', DG, 4) + ball(66, 98, 9, TN) + ball(90, 98, 9, TN) + ball(114, 98, 9, TN) + ball(138, 98, 9, TN) + sep(172) + ques(286, 84), 126);

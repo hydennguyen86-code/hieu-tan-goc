@@ -72,21 +72,24 @@
   function coil(x, c) { return path('M' + x + ',42 H' + (x + 34) + ' V54 H' + x + ' V66 H' + (x + 34) + ' V78 H' + x + ' V90 H' + (x + 34), c, 5); }
   function arrow(x, c) { return path('M' + x + ',64 H' + (x + 20) + ' M' + (x + 13) + ',56 L' + (x + 21) + ',64 L' + (x + 13) + ',72', c, 5); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(fridge(58, true) + sep(130) + big(265, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figCarry = card(rect(56, 42, 34, 46, '#dbeafe', 4) + arrow(98, RD) + rect(126, 42, 22, 46, '#fee2e2', 4) + sep(166), 126);
-  var figEvap = card(coil(62, BL) + path('M104,48 L114,48 M104,64 L114,64 M104,80 L114,80', RD, 4) + sep(134), 126);
-  var figCond = card(coil(58, RD) + path('M102,48 H118 M102,64 H118 M102,80 H118', RD, 4) + sep(138), 126);
+  var figCarry = centred(rect(56, 42, 34, 46, '#dbeafe', 4) + arrow(98, RD) + rect(126, 42, 22, 46, '#fee2e2', 4), 98);
+  var figEvap = centred(coil(62, BL) + path('M104,48 L114,48 M104,64 L114,64 M104,80 L114,80', RD, 4), 112);
+  var figCond = centred(coil(58, RD) + path('M102,48 H118 M102,64 H118 M102,80 H118', RD, 4), 112);
 
   /* learning part 2 */
-  var figPump = card(ball(84, 64, 22, '#e2e8f0') + path('M74,64 H92 M85,56 L94,64 L85,72', INK, 4) + sep(126), 126);
-  var figValve = card('<path d="M56,48 H78 L90,61 L102,48 H124 V80 H102 L90,67 L78,80 H56 Z" fill="#bfdbfe" stroke="' + INK + '" stroke-width="3"/>' + sep(142), 126);
-  var figRatio = card(rect(58, 72, 18, 20, '#facc15', 2) + rect(88, 32, 18, 60, '#f87171', 2) + sep(124), 126);
+  var figPump = centred(ball(84, 64, 22, '#e2e8f0') + path('M74,64 H92 M85,56 L94,64 L85,72', INK, 4), 116);
+  var figValve = centred('<path d="M56,48 H78 L90,61 L102,48 H124 V80 H102 L90,67 L78,80 H56 Z" fill="#bfdbfe" stroke="' + INK + '" stroke-width="3"/>', 110);
+  var figRatio = centred(rect(58, 72, 18, 20, '#facc15', 2) + rect(88, 32, 18, 60, '#f87171', 2), 118);
 
   /* learning part 3 */
-  var figWinter = card('<path d="M56,62 L86,36 L116,62 V93 H56 Z" fill="#fed7aa" stroke="' + INK + '" stroke-width="3"/>' + path('M144,76 H124 M131,69 L123,76 L131,83', RD, 5) + sep(162), 126);
-  var figCare = card(rect(58, 46, 56, 26, '#fff', 4) + path('M64,64 H108', INK, 3) + path('M70,80 V90 M86,80 V90 M102,80 V90', '#38bdf8', 4) + sep(132), 126);
+  var figWinter = centred('<path d="M56,62 L86,36 L116,62 V93 H56 Z" fill="#fed7aa" stroke="' + INK + '" stroke-width="3"/>' + path('M144,76 H124 M131,69 L123,76 L131,83', RD, 5), 100);
+  var figCare = centred(rect(58, 46, 56, 26, '#fff', 4) + path('M64,64 H108', INK, 3) + path('M70,80 V90 M86,80 V90 M102,80 V90', '#38bdf8', 4), 114);
 
   /* questions */
   var figC1 = card(rect(58, 40, 58, 52, '#e2e8f0', 4) + ball(87, 66, 17, '#fff') + path('M87,52 V80 M73,66 H101', INK, 3) + sep(134) + big(267, 84, '?', RED, 54), 126);
@@ -100,7 +103,7 @@
   var figA1 = card(rect(56, 34, 14, 60, '#d6b27c', 1) + rect(78, 44, 42, 46, '#e2e8f0', 4) + ball(99, 67, 13, '#fff') + sep(138) + big(269, 84, '?', RED, 54), 126);
   var figA2 = card('<path d="M58,70 Q86,34 114,70 L102,90 H70 Z" fill="#7dd3fc" stroke="' + INK + '" stroke-width="3"/>' + path('M124,88 V52 M117,60 L124,50 L131,60', INK, 4) + sep(150) + big(275, 84, '?', RED, 54), 126);
   var figA3 = card(ball(76, 48, 10, '#fed7aa') + rect(65, 62, 22, 32, '#fde68a', 7) + rect(98, 42, 16, 42, '#fff', 3) + sep(132) + big(266, 84, '?', RED, 54), 126);
-  var figSummary = card(rect(56, 42, 34, 46, '#dbeafe', 4) + arrow(98, RD) + rect(126, 42, 22, 46, '#fee2e2', 4) + sep(166), 126);
+  var figSummary = centred(rect(56, 42, 34, 46, '#dbeafe', 4) + arrow(98, RD) + rect(126, 42, 22, 46, '#fee2e2', 4), 98);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

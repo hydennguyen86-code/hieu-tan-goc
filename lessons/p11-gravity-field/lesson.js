@@ -74,6 +74,9 @@
   function floater(x, y) { return ball(x, y - 18, 9, '#fcd9b6') + path('M' + x + ',' + (y - 8) + ' L' + (x + 6) + ',' + (y + 10) + ' M' + (x - 14) + ',' + (y - 8) + ' L' + (x + 3) + ',' + (y - 2) + ' L' + (x + 18) + ',' + (y - 12) + ' M' + (x + 6) + ',' + (y + 10) + ' L' + (x - 8) + ',' + (y + 20) + ' M' + (x + 6) + ',' + (y + 10) + ' L' + (x + 20) + ',' + (y + 20), INK, 4); }
   function dish(x, y) { return '<path d="M' + (x - 22) + ',' + (y - 24) + ' Q' + (x - 20) + ',' + (y + 10) + ' ' + (x + 16) + ',' + (y + 10) + ' Z" fill="#cbd5e1" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + path('M' + (x - 8) + ',' + (y + 4) + ' V' + (y + 34) + ' M' + (x - 20) + ',' + (y + 34) + ' H' + (x + 6) + ' M' + (x - 4) + ',' + (y - 6) + ' L' + (x + 10) + ',' + (y - 20), INK, 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card('<rect x="44" y="24" width="124" height="78" rx="16" fill="#e0f2fe" stroke="' + INK + '" stroke-width="4"/>' + floater(100, 62) + ball(146, 44, 6, OR) + sep(196) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
@@ -82,13 +85,13 @@
   var figInverse = card(ball(62, 64, 15, EA) + ball(98, 64, 5, INK) + arr(98, 40, 98, 24, RD) + sep(118) + ball(146, 64, 15, EA) + ball(212, 64, 5, INK) + sep(236) + big(294, 82, '1/4', RD, 40), 126);
 
   /* learning part 2 */
-  var figFall = card(ball(104, 78, 20, EA) + path('M104,44 Q128,46 127,68', OR, 4) + '<circle cx="104" cy="78" r="36" fill="none" stroke="' + BL + '" stroke-width="4"/>' + dot(104, 42, 6, OR) + sep(166) + floater(200, 60) + arr(240, 46, 240, 82, RD) + sep(260), 126);
-  var figHigh = card(ball(110, 64, 10, EA) + ring(110, 64, 20, RD) + ring(110, 64, 40, BL) + dot(130, 64, 6, RD) + dot(150, 64, 6, BL) + sep(172) + arr(194, 46, 266, 46, RD) + arr(194, 82, 226, 82, BL) + sep(286), 126);
+  var figFall = centred(ball(104, 78, 20, EA) + path('M104,44 Q128,46 127,68', OR, 4) + '<circle cx="104" cy="78" r="36" fill="none" stroke="' + BL + '" stroke-width="4"/>' + dot(104, 42, 6, OR) + sep(166) + floater(200, 60) + arr(240, 46, 240, 82, RD), 43);
+  var figHigh = centred(ball(110, 64, 10, EA) + ring(110, 64, 20, RD) + ring(110, 64, 40, BL) + dot(130, 64, 6, RD) + dot(150, 64, 6, BL) + sep(172) + arr(194, 46, 266, 46, RD) + arr(194, 82, 226, 82, BL), 32);
   var figGeo = card(ball(84, 64, 12, EA) + ring(84, 64, 38, BL) + dot(122, 64, 7, OR) + sep(148) + big(184, 80, '24', BL, 40) + sep(224) + tick(260, 62), 126);
 
   /* where you meet it */
   var figDish = card(dish(76, 60) + arr(96, 40, 124, 28, OR) + sat(164, 30) + sep(212) + tick(248, 62), 126);
-  var figGps = card(sat(72, 32) + sat(148, 32) + path('M76,44 L104,86 M144,44 L114,86', '#94a3b8', 3) + '<rect x="98" y="72" width="22" height="32" rx="4" fill="#1e293b" stroke="' + INK + '" stroke-width="2"/>' + sep(196) + ball(224, 64, 12, '#fff') + path('M224,57 V64 H230', INK, 3) + sep(254), 126);
+  var figGps = centred(sat(72, 32) + sat(148, 32) + path('M76,44 L104,86 M144,44 L114,86', '#94a3b8', 3) + '<rect x="98" y="72" width="22" height="32" rx="4" fill="#1e293b" stroke="' + INK + '" stroke-width="2"/>' + sep(196) + ball(224, 64, 12, '#fff') + path('M224,57 V64 H230', INK, 3), 59);
 
   /* questions */
   var figC1 = card(ball(66, 64, 20, EA) + path('M90,64 H168', '#94a3b8', 3) + ball(176, 64, 7, OR) + sep(206) + big(334, 84, '?', RED, 54), 126);

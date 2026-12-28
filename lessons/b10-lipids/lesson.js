@@ -76,21 +76,24 @@
   function bird(x) { return '<ellipse cx="' + x + '" cy="66" rx="24" ry="14" fill="#93c5fd" stroke="' + INK + '" stroke-width="3"/>' + ball(x + 24, 52, 9, '#93c5fd') + path('M' + (x + 33) + ',52 L' + (x + 42) + ',54 M' + (x - 8) + ',58 L' + (x - 22) + ',36 L' + (x + 8) + ',54 M' + (x - 24) + ',66 L' + (x - 36) + ',72', INK, 4); }
   function camel(x) { return '<path d="M' + (x - 38) + ',98 V66 Q' + (x - 36) + ',56 ' + (x - 22) + ',54 Q' + (x - 6) + ',14 ' + (x + 10) + ',54 Q' + (x + 26) + ',60 ' + (x + 32) + ',40 V32 H' + (x + 52) + ' V42 H' + (x + 44) + ' Q' + (x + 40) + ',72 ' + (x + 22) + ',76 V98 H' + (x + 12) + ' V78 H' + (x - 26) + ' V98 Z" fill="#d6a15c" stroke="' + INK + '" stroke-width="3"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(camel(92) + sep(158) + big(276, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figTri = card(rect(54, 32, 14, 66, '#fb923c', 4) + path('M70,42 H82 L90,36 L100,48 L110,36 L120,48 L130,42 M70,65 H82 L90,59 L100,71 L110,59 L120,71 L130,65 M70,88 H82 L90,82 L100,94 L110,82 L120,94 L130,88', '#a16207', 4) + sep(148), 126);
-  var figEnergy = card(path('M52,98 H142', INK, 4) + rect(64, 34, 24, 62, '#fb923c', 2) + rect(106, 68, 24, 28, '#e0f2fe', 2) + sep(160), 126);
-  var figWarm = card(ball(82, 64, 30, FAT) + ball(82, 64, 17, '#fca5a5') + sep(130) + '<ellipse cx="172" cy="66" rx="24" ry="28" fill="#fb7185" stroke="' + INK + '" stroke-width="3"/>' + path('M150,96 Q172,108 194,96', '#eab308', 7) + sep(214), 126);
+  var figTri = centred(rect(54, 32, 14, 66, '#fb923c', 4) + path('M70,42 H82 L90,36 L100,48 L110,36 L120,48 L130,42 M70,65 H82 L90,59 L100,71 L110,59 L120,71 L130,65 M70,88 H82 L90,82 L100,94 L110,82 L120,94 L130,88', '#a16207', 4), 108);
+  var figEnergy = centred(path('M52,98 H142', INK, 4) + rect(64, 34, 24, 62, '#fb923c', 2) + rect(106, 68, 24, 28, '#e0f2fe', 2), 103);
+  var figWarm = centred(ball(82, 64, 30, FAT) + ball(82, 64, 17, '#fca5a5') + sep(130) + '<ellipse cx="172" cy="66" rx="24" ry="28" fill="#fb7185" stroke="' + INK + '" stroke-width="3"/>' + path('M150,96 Q172,108 194,96', '#eab308', 7), 76);
 
   /* learning part 2 */
-  var figRing = card(rings(66, 64) + sep(158), 126);
-  var figMake = card(rings(66, 64) + arr(154, 180, 64, INK) + ball(204, 40, 9, '#f9a8d4') + ball(204, 66, 9, '#fde047') + ball(204, 92, 9, '#84cc16') + sep(232), 126);
-  var figShip = card('<path d="M56,60 Q80,48 100,60 Q96,92 78,94 Q58,92 56,60 Z" fill="#7f1d1d" stroke="' + INK + '" stroke-width="3"/>' + arr(114, 162, 46, RD) + back(114, 162, 82, GN) + rect(174, 40, 40, 48, '#fecdd3', 8) + sep(232), 126);
+  var figRing = centred(rings(66, 64), 104);
+  var figMake = centred(rings(66, 64) + arr(154, 180, 64, INK) + ball(204, 40, 9, '#f9a8d4') + ball(204, 66, 9, '#fde047') + ball(204, 92, 9, '#84cc16'), 67);
+  var figShip = centred('<path d="M56,60 Q80,48 100,60 Q96,92 78,94 Q58,92 56,60 Z" fill="#7f1d1d" stroke="' + INK + '" stroke-width="3"/>' + arr(114, 162, 46, RD) + back(114, 162, 82, GN) + rect(174, 40, 40, 48, '#fecdd3', 8), 65);
 
   /* learning part 3 */
-  var figPlaque = card(path('M52,36 H124 M52,92 H124', '#be123c', 7) + sep(142) + path('M160,36 H236 M160,92 H236', '#be123c', 7) + '<path d="M176,88 Q198,48 222,88 Z" fill="' + FAT + '" stroke="' + INK + '" stroke-width="3"/>' + sep(254), 126);
-  var figChoose = card(rect(58, 50, 40, 26, '#fef08a', 3) + path('M116,40 V88 M108,50 L116,40 L124,50', RD, 5) + sep(142) + '<path d="M160,64 Q184,40 210,64 Q184,88 160,64 Z M206,64 L226,50 V78 Z" fill="#93c5fd" stroke="' + INK + '" stroke-width="3"/>' + path('M244,40 V88 M236,78 L244,88 L252,78', GN, 5) + sep(270), 126);
+  var figPlaque = centred(path('M52,36 H124 M52,92 H124', '#be123c', 7) + sep(142) + path('M160,36 H236 M160,92 H236', '#be123c', 7) + '<path d="M176,88 Q198,48 222,88 Z" fill="' + FAT + '" stroke="' + INK + '" stroke-width="3"/>', 56);
+  var figChoose = centred(rect(58, 50, 40, 26, '#fef08a', 3) + path('M116,40 V88 M108,50 L116,40 L124,50', RD, 5) + sep(142) + '<path d="M160,64 Q184,40 210,64 Q184,88 160,64 Z M206,64 L226,50 V78 Z" fill="#93c5fd" stroke="' + INK + '" stroke-width="3"/>' + path('M244,40 V88 M236,78 L244,88 L252,78', GN, 5), 45);
 
   /* questions */
   var figC1 = card(bird(92) + sep(150) + big(278, 84, '?', RED, 54), 126);
@@ -104,7 +107,7 @@
   var figA1 = card(ball(86, 64, 32, '#fff') + path('M76,64 H96', GY, 4) + sep(138) + big(270, 84, '?', RED, 54), 126);
   var figA2 = card(rect(54, 50, 46, 30, '#fb923c', 3) + rect(101, 60, 18, 20, '#fde68a', 2) + ball(68, 86, 7, INK) + ball(108, 86, 7, INK) + sep(140) + rect(158, 78, 14, 10, '#b45309', 1) + rect(178, 84, 14, 10, '#b45309', 1) + rect(168, 62, 14, 10, '#b45309', 1) + sep(212) + big(302, 84, '?', RED, 54), 126);
   var figA3 = card(egg(88) + sep(134) + big(268, 84, '?', RED, 54), 126);
-  var figSummary = card(rect(54, 34, 12, 62, '#fb923c', 3) + path('M68,44 H100 M68,65 H100 M68,86 H100', '#a16207', 5) + sep(120) + rings(150, 64) + sep(242), 126);
+  var figSummary = centred(rect(54, 34, 12, 62, '#fb923c', 3) + path('M68,44 H100 M68,65 H100 M68,86 H100', '#a16207', 5) + sep(120) + rings(150, 64), 62);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

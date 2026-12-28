@@ -74,22 +74,25 @@
   function wave(x, y, k, c) { var s = 'M' + x + ',' + y, i; for (i = 0; i < k; i++) s += ' Q' + (x + i * 16 + 4) + ',' + (y - 14) + ' ' + (x + i * 16 + 8) + ',' + y + ' Q' + (x + i * 16 + 12) + ',' + (y + 14) + ' ' + (x + i * 16 + 16) + ',' + y; return path(s, c, 4); }
   function man(x, c) { return ball(x, 38, 9, c) + path('M' + x + ',49 V74 M' + (x - 13) + ',58 H' + (x + 13) + ' M' + x + ',74 L' + (x - 9) + ',98 M' + x + ',74 L' + (x + 9) + ',98', INK, 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(rect(48, 34, 50, 64, '#7f1d1d', 6) + path('M58,46 V86 M73,46 V86 M88,46 V86', '#f97316', 5) + sep(120) + ball(164, 64, 24, YL) + sep(210) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
   var figPacket = card(ball(56, 64, 7, YL) + ball(80, 50, 7, YL) + ball(84, 78, 7, YL) + ball(108, 64, 7, YL) + sep(132) + big(200, 78, 'E=h×f', INK, 36) + sep(268) + tick(302, 62), 126);
-  var figColour = card(ball(72, 64, 9, '#ef4444') + ball(112, 64, 14, '#22c55e') + ball(162, 64, 20, VI) + sep(198) + path('M218,92 L268,36 M252,38 L268,36 L268,52', INK, 5) + sep(288), 126);
-  var figOne = card(metal(48, 96) + ball(96, 92, 7, EL) + arr(62, 30, 88, 74, VI) + sep(162) + metal(180, 96) + ball(258, 40, 7, EL) + arr(230, 76, 248, 52, EL) + sep(294), 126);
+  var figColour = centred(ball(72, 64, 9, '#ef4444') + ball(112, 64, 14, '#22c55e') + ball(162, 64, 20, VI) + sep(198) + path('M218,92 L268,36 M252,38 L268,36 L268,52', INK, 5), 34);
+  var figOne = centred(metal(48, 96) + ball(96, 92, 7, EL) + arr(62, 30, 88, 74, VI) + sep(162) + metal(180, 96) + ball(258, 40, 7, EL) + arr(230, 76, 248, 52, EL), 38);
 
   /* learning part 2 */
-  var figEin = card(rect(48, 26, 26, 76, VI, 3) + sep(92) + rect(110, 60, 26, 42, MT, 3) + rect(110, 26, 26, 34, EL, 3) + sep(154) + ball(184, 64, 8, EL) + arr(200, 64, 236, 64, EL) + sep(254), 126);
-  var figDual = card(wave(48, 64, 4, VI) + sep(130) + ball(156, 64, 8, VI) + ball(184, 64, 8, VI) + sep(212) + ball(240, 64, 8, EL) + wave(258, 64, 2, EL) + sep(308), 126);
+  var figEin = centred(rect(48, 26, 26, 76, VI, 3) + sep(92) + rect(110, 60, 26, 42, MT, 3) + rect(110, 26, 26, 34, EL, 3) + sep(154) + ball(184, 64, 8, EL) + arr(200, 64, 236, 64, EL), 58);
+  var figDual = centred(wave(48, 64, 4, VI) + sep(130) + ball(156, 64, 8, VI) + ball(184, 64, 8, VI) + sep(212) + ball(240, 64, 8, EL) + wave(258, 64, 2, EL), 31);
   var figLevel = card(path('M48,94 H118 M48,60 H118 M48,36 H118', INK, 4) + ball(66, 36, 7, EL) + arr(92, 38, 92, 88, RD) + sep(138) + wave(158, 64, 3, '#f97316') + sep(224) + rect(244, 44, 62, 40, NT(), 3) + path('M260,46 V82 M274,46 V82 M294,46 V82', '#f97316', 4), 126);
   function NT() { return '#0f172a'; }
 
   /* where you meet it */
-  var figPv = card(ball(60, 40, 13, YL) + arr(74, 52, 94, 70, '#f59e0b') + rect(80, 78, 62, 18, '#1d4ed8', 3) + sep(162) + rect(188, 34, 52, 64, '#e2e8f0', 4) + path('M214,36 V96', INK, 4) + sep(262), 126);
-  var figLed = card('<path d="M52,86 V62 Q52,38 74,38 Q96,38 96,62 V86 Z" fill="#fca5a5" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + path('M64,88 V104 M84,88 V104', INK, 4) + sep(118) + big(158, 74, 'UV', VI, 32) + sep(198) + path('M218,64 Q246,38 274,64 Q246,90 218,64 Z', INK, 4) + ball(246, 64, 7, BL) + path('M222,94 L270,34', RD, 6) + sep(294), 126);
+  var figPv = centred(ball(60, 40, 13, YL) + arr(74, 52, 94, 70, '#f59e0b') + rect(80, 78, 62, 18, '#1d4ed8', 3) + sep(162) + rect(188, 34, 52, 64, '#e2e8f0', 4) + path('M214,36 V96', INK, 4), 57);
+  var figLed = centred('<path d="M52,86 V62 Q52,38 74,38 Q96,38 96,62 V86 Z" fill="#fca5a5" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + path('M64,88 V104 M84,88 V104', INK, 4) + sep(118) + big(158, 74, 'UV', VI, 32) + sep(198) + path('M218,64 Q246,38 274,64 Q246,90 218,64 Z', INK, 4) + ball(246, 64, 7, BL) + path('M222,94 L270,34', RD, 6), 37);
 
   /* questions */
   var figC1 = card(metal(48, 88) + arr(56, 28, 66, 74, '#ef4444') + arr(84, 28, 94, 74, '#ef4444') + arr(112, 28, 122, 74, '#ef4444') + sep(158) + big(334, 84, '?', RED, 54), 126);

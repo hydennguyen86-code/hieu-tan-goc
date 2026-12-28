@@ -74,12 +74,15 @@
   function mri(x) { return '<circle cx="' + x + '" cy="64" r="38" fill="#e2e8f0" stroke="' + INK + '" stroke-width="4"/><circle cx="' + x + '" cy="64" r="19" fill="#475569" stroke="' + INK + '" stroke-width="3"/>'; }
   function man(x, c) { return '<circle cx="' + x + '" cy="36" r="10" fill="#fcd9b6" stroke="' + INK + '" stroke-width="3"/>' + path('M' + x + ',48 V72 M' + (x - 13) + ',56 H' + (x + 13) + ' M' + x + ',72 L' + (x - 10) + ',96 M' + x + ',72 L' + (x + 10) + ',96', c || INK, 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card('<path d="M44,98 Q104,40 164,98 Z" fill="#fcd9b6" stroke="' + INK + '" stroke-width="3"/>' + '<ellipse cx="104" cy="66" rx="24" ry="7" fill="#38bdf8" stroke="' + INK + '" stroke-width="2"/>' + probe(104, 26) + sep(190) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
   var figEcho = card(rect(44, 56, 76, 46, FL) + probe(82, 24) + path('M54,92 H110', '#7c2d12', 6) + arr(74, 58, 74, 82, BL) + arr(92, 82, 92, 58, GN) + sep(140) + '<circle cx="180" cy="64" r="24" fill="#fff" stroke="' + INK + '" stroke-width="4"/>' + path('M180,50 V64 H190', INK, 4) + sep(222) + tick(256, 62), 126);
   var figHalf = card(big(62, 80, 'd', BL, 44) + big(98, 80, '=', INK, 36) + big(160, 58, 'v×t', INK, 34) + path('M124,68 H196', INK, 4) + big(160, 100, '2', RD, 32) + sep(224) + tick(260, 62), 126);
-  var figLayer = card(rect(44, 30, 62, 34, FL) + rect(44, 64, 62, 34, '#fda4af') + arr(62, 34, 62, 58, BL) + arr(82, 60, 82, 48, GN) + sep(124) + rect(144, 30, 62, 34, FL) + rect(144, 64, 62, 34, '#fff') + arr(160, 34, 160, 58, BL) + arr(188, 60, 188, 36, RD) + sep(224), 126);
+  var figLayer = centred(rect(44, 30, 62, 34, FL) + rect(44, 64, 62, 34, '#fda4af') + arr(62, 34, 62, 58, BL) + arr(82, 60, 82, 48, GN) + sep(124) + rect(144, 30, 62, 34, FL) + rect(144, 64, 62, 34, '#fff') + arr(160, 34, 160, 58, BL) + arr(188, 60, 188, 36, RD), 75);
 
   /* learning part 2 */
   var figXray = card(rect(46, 26, 26, 22, DK) + path('M59,50 L46,94 M59,50 L59,94 M59,50 L74,94', '#f59e0b', 4) + sep(94) + film(114) + sep(190) + tick(226, 62), 126);
@@ -87,8 +90,8 @@
   var figMri = card(mri(86) + sep(144) + path('M160,64 Q168,34 176,64 Q184,94 192,64', BL, 5) + big(222, 78, 'H', RD, 40) + sep(254) + tick(290, 62), 126);
 
   /* where you meet it */
-  var figBaby = card(man(66) + '<circle cx="66" cy="62" r="10" fill="#fda4af" stroke="' + INK + '" stroke-width="3"/>' + sep(98) + probe(126, 46) + sep(154) + rect(174, 40, 26, 22, DK) + path('M170,76 L206,104 M206,76 L170,104', RD, 7) + sep(226), 126);
-  var figMetal = card(mri(86) + sep(144) + '<circle cx="174" cy="56" r="10" fill="none" stroke="#a16207" stroke-width="6"/>' + path('M184,60 L206,72 M198,68 L194,78', '#a16207', 6) + sep(226) + path('M250,44 L286,84 M286,44 L250,84', RD, 8) + sep(306), 126);
+  var figBaby = centred(man(66) + '<circle cx="66" cy="62" r="10" fill="#fda4af" stroke="' + INK + '" stroke-width="3"/>' + sep(98) + probe(126, 46) + sep(154) + rect(174, 40, 26, 22, DK) + path('M170,76 L206,104 M206,76 L170,104', RD, 7), 70);
+  var figMetal = centred(mri(86) + sep(144) + '<circle cx="174" cy="56" r="10" fill="none" stroke="#a16207" stroke-width="6"/>' + path('M184,60 L206,72 M198,68 L194,78', '#a16207', 6) + sep(226) + path('M250,44 L286,84 M286,44 L250,84', RD, 8), 32);
 
   /* questions */
   var figC1 = card('<path d="M84,30 Q48,40 50,98 H80 Z" fill="' + FL + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/><path d="M100,30 Q136,40 134,98 H104 Z" fill="' + FL + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + path('M92,24 V46', INK, 5) + sep(156) + probe(184, 48) + sep(212) + big(334, 84, '?', RED, 54), 126);

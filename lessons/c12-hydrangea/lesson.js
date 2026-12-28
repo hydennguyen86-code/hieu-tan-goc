@@ -71,21 +71,24 @@
   function bloom(x, y, c) { return ball(x, y - 13, 10, c) + ball(x + 12, y - 4, 10, c) + ball(x + 8, y + 10, 10, c) + ball(x - 8, y + 10, 10, c) + ball(x - 12, y - 4, 10, c) + ball(x, y, 4, '#fde047'); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(path('M80,56 V96 M136,56 V96', GN, 5) + bloom(80, 40, PK) + bloom(136, 40, BL) + rect(56, 94, 104, 14, SO) + sep(176) + ques(288, 84), 126);
 
   /* learning part 1 */
-  var figAcid = card(rect(56, 28, 100, 74, SO, 4) + ball(76, 48, 8, OR) + ball(108, 44, 8, OR) + ball(136, 56, 8, OR) + ball(84, 80, 8, OR) + ball(120, 82, 8, OR) + sep(172), 126);
-  var figLime = card(rect(56, 28, 100, 74, SO, 4) + rect(58, 78, 96, 22, '#ffffff', 2) + sep(172), 126);
-  var figRoot = card(bloom(104, 32, PK) + path('M104,48 V92 M104,76 Q92,88 84,104 M104,76 Q116,88 124,104', GN, 4) + ball(66, 96, 7, OR) + ball(142, 96, 7, OR) + path('M130,72 V38 M124,45 L130,37 L136,45', OR, 4) + sep(172), 126);
+  var figAcid = centred(rect(56, 28, 100, 74, SO, 4) + ball(76, 48, 8, OR) + ball(108, 44, 8, OR) + ball(136, 56, 8, OR) + ball(84, 80, 8, OR) + ball(120, 82, 8, OR), 94);
+  var figLime = centred(rect(56, 28, 100, 74, SO, 4) + rect(58, 78, 96, 22, '#ffffff', 2), 94);
+  var figRoot = centred(bloom(104, 32, PK) + path('M104,48 V92 M104,76 Q92,88 84,104 M104,76 Q116,88 124,104', GN, 4) + ball(66, 96, 7, OR) + ball(142, 96, 7, OR) + path('M130,72 V38 M124,45 L130,37 L136,45', OR, 4), 96);
 
   /* learning part 2 */
-  var figPig = card(ball(104, 64, 34, PK) + sep(166), 126);
-  var figPlex = card(ball(80, 46, 18, BL) + ball(128, 46, 18, BL) + ball(104, 88, 18, BL) + path('M92,54 L98,58 M116,54 L110,58 M104,75 V70', INK, 4) + ball(104, 62, 8, OR) + sep(168), 126);
-  var figCop = card(rect(64, 32, 80, 14, BL, 4) + rect(64, 57, 80, 14, '#fde68a', 4) + rect(64, 82, 80, 14, BL, 4) + sep(166), 126);
+  var figPig = centred(ball(104, 64, 34, PK), 96);
+  var figPlex = centred(ball(80, 46, 18, BL) + ball(128, 46, 18, BL) + ball(104, 88, 18, BL) + path('M92,54 L98,58 M116,54 L110,58 M104,75 V70', INK, 4) + ball(104, 62, 8, OR), 96);
+  var figCop = centred(rect(64, 32, 80, 14, BL, 4) + rect(64, 57, 80, 14, '#fde68a', 4) + rect(64, 82, 80, 14, BL, 4), 96);
 
   /* learning part 3 */
-  var figSepal = card(bloom(104, 60, BL) + path('M104,84 V108', GN, 5) + sep(166), 126);
-  var figTea = card(path('M104,106 V66', GN, 5) + path('M104,76 Q62,76 64,40 Q102,40 104,76 Z', GN, 4) + path('M104,66 Q144,66 144,30 Q106,32 104,66 Z', GN, 4) + ball(80, 56, 5, OR) + ball(128, 46, 5, OR) + sep(166), 126);
+  var figSepal = centred(bloom(104, 60, BL) + path('M104,84 V108', GN, 5), 96);
+  var figTea = centred(path('M104,106 V66', GN, 5) + path('M104,76 Q62,76 64,40 Q102,40 104,76 Z', GN, 4) + path('M104,66 Q144,66 144,30 Q106,32 104,66 Z', GN, 4) + ball(80, 56, 5, OR) + ball(128, 46, 5, OR), 96);
 
   /* questions */
   var figC1 = card(bloom(104, 38, '#ffffff') + path('M104,56 V90', GN, 5) + rect(66, 90, 76, 18, SO) + sep(166) + ques(283, 84), 126);
@@ -99,7 +102,7 @@
   var figA1 = card(ball(82, 46, 20, '#fcd9b6') + path('M82,68 V100', INK, 6) + path('M112,56 Q126,34 152,40 Q146,66 112,56 Z', GN, 5) + sep(174) + ques(287, 84), 126);
   var figA2 = card(path('M56,56 L104,26 L152,56', INK, 5) + rect(64, 56, 80, 48, '#fde68a') + rect(92, 70, 24, 22, GY, 3) + ball(104, 82, 3, INK) + sep(172) + ques(286, 84), 126);
   var figA3 = card(bloom(104, 36, PK) + path('M104,54 V74', GN, 5) + '<path d="M70,76 H138 L130,108 H78 Z" fill="#c2410c" stroke="' + INK + '" stroke-width="3"/>' + sep(166) + ques(283, 84), 126);
-  var figSummary = card(bloom(76, 56, BL) + ball(134, 60, 10, OR) + path('M120,60 H104 M110,54 L103,60 L110,66', OR, 4) + sep(172), 126);
+  var figSummary = centred(bloom(76, 56, BL) + ball(134, 60, 10, OR) + path('M120,60 H104 M110,54 L103,60 L110,66', OR, 4), 101);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

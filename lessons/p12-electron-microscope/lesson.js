@@ -73,21 +73,24 @@
   function wave(x, y, n, w, h, c) { var d = 'M' + x + ',' + y, i; for (i = 0; i < n; i++) d += ' Q' + (x + i * w + w / 2) + ',' + (y + (i % 2 ? h : -h)) + ' ' + (x + (i + 1) * w) + ',' + y; return path(d, c, 4); }
   function coil(x, y) { return rect(x, y, 15, 18, OR, 3) + path('M' + (x + 4) + ',' + (y + 4) + ' L' + (x + 11) + ',' + (y + 14) + ' M' + (x + 11) + ',' + (y + 4) + ' L' + (x + 4) + ',' + (y + 14), INK, 2); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(virus(88, 64, 16) + sep(130) + big(265, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figLimit = card(wave(58, 64, 3, 32, 34, YE) + ball(106, 64, 5, RD) + sep(172), 126);
-  var figWave = card(ball(72, 64, 9, BL) + arr(88, 104, 64) + wave(112, 64, 6, 9, 20, BL) + sep(184), 126);
-  var figVolt = card(wave(60, 46, 3, 28, 22, YE) + wave(60, 80, 12, 7, 16, BL) + sep(164), 126);
+  var figLimit = centred(wave(58, 64, 3, 32, 34, YE) + ball(106, 64, 5, RD), 94);
+  var figWave = centred(ball(72, 64, 9, BL) + arr(88, 104, 64) + wave(112, 64, 6, 9, 20, BL), 85);
+  var figVolt = centred(wave(60, 46, 3, 28, 22, YE) + wave(60, 80, 12, 7, 16, BL), 98);
 
   /* learning part 2 */
-  var figLens = card(coil(60, 55) + coil(125, 55) + path('M84,36 Q88,64 100,90 M116,36 Q112,64 100,90', BL, 3.5) + sep(160), 126);
-  var figVacuum = card(rect(66, 36, 38, 56, '#fff', 4) + path('M85,42 V86 M79,79 L85,87 L91,79', BL, 3) + ball(126, 48, 5, GY) + ball(142, 68, 5, GY) + ball(124, 84, 5, GY) + sep(166), 126);
-  var figCoat = card('<path d="M60,88 Q74,50 94,56 Q116,60 126,88 Z" fill="#92400e" stroke="' + YE + '" stroke-width="7"/>' + sep(146), 126);
+  var figLens = centred(coil(60, 55) + coil(125, 55) + path('M84,36 Q88,64 100,90 M116,36 Q112,64 100,90', BL, 3.5), 100);
+  var figVacuum = centred(rect(66, 36, 38, 56, '#fff', 4) + path('M85,42 V86 M79,79 L85,87 L91,79', BL, 3) + ball(126, 48, 5, GY) + ball(142, 68, 5, GY) + ball(124, 84, 5, GY), 94);
+  var figCoat = centred('<path d="M60,88 Q74,50 94,56 Q116,60 126,88 Z" fill="#92400e" stroke="' + YE + '" stroke-width="7"/>', 107);
 
   /* learning part 3 */
-  var figTwo = card(rect(58, 60, 48, 8, '#fde68a', 1) + path('M70,38 V54 M94,38 V54 M70,74 V90 M94,74 V90', BL, 3.5) + path('M124,84 L138,66 L152,84 L166,66 L180,84', '#92400e', 5) + path('M152,38 V58 M146,52 L152,59 L158,52', BL, 3.5) + sep(202), 126);
-  var figColour = card(virus(82, 64, 13) + arr(108, 124, 64) + virus(150, 64, 13, '#fb7185') + sep(182), 126);
+  var figTwo = centred(rect(58, 60, 48, 8, '#fde68a', 1) + path('M70,38 V54 M94,38 V54 M70,74 V90 M94,74 V90', BL, 3.5) + path('M124,84 L138,66 L152,84 L166,66 L180,84', '#92400e', 5) + path('M152,38 V58 M146,52 L152,59 L158,52', BL, 3.5), 81);
+  var figColour = centred(virus(82, 64, 13) + arr(108, 124, 64) + virus(150, 64, 13, '#fb7185'), 84);
 
   /* questions */
   var figC1 = card(ball(88, 62, 24, '#fff') + path('M88,62 L102,48', RD, 5) + path('M70,92 H106', INK, 4) + sep(134) + big(267, 84, '?', RED, 54), 126);
@@ -101,7 +104,7 @@
   var figA1 = card('<path d="M66,50 H122 V72 Q94,96 66,72 Z" fill="#bae6fd" stroke="' + INK + '" stroke-width="3"/>' + path('M66,54 Q52,62 66,70 M122,54 Q136,62 122,70', INK, 3) + sep(152) + big(276, 84, '?', RED, 54), 126);
   var figA2 = card(path('M66,86 V72 H80 V58 H94 V72 H108 V86', INK, 5) + ball(76, 44, 9, OR) + ball(118, 52, 3, YE) + ball(128, 62, 3, YE) + ball(120, 72, 3, YE) + sep(150) + big(275, 84, '?', RED, 54), 126);
   var figA3 = card(rect(62, 38, 40, 54, INK, 5) + virus(82, 62, 7, '#fb7185') + path('M118,42 L142,66 M142,42 L118,66', RD, 5) + sep(162) + big(281, 84, '?', RED, 54), 126);
-  var figSummary = card(wave(60, 46, 3, 28, 22, YE) + wave(60, 80, 12, 7, 16, BL) + sep(164), 126);
+  var figSummary = centred(wave(60, 46, 3, 28, 22, YE) + wave(60, 80, 12, 7, 16, BL), 98);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

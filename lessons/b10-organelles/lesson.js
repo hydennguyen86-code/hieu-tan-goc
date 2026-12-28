@@ -76,21 +76,24 @@
   function motor(x, y, c) { return path('M' + (x - 9) + ',' + y + ' L' + x + ',' + (y - 20) + ' L' + (x + 9) + ',' + y, c, 4) + ball(x, y - 34, 12, '#fde68a'); }
   function person(x, c) { return ball(x, 34, 11, '#fed7aa') + path('M' + x + ',46 V76 M' + (x - 15) + ',58 H' + (x + 15) + ' M' + (x - 12) + ',104 L' + x + ',76 L' + (x + 12) + ',104', c, 5); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(person(80, INK) + sep(124) + ball(158, 64, 13, '#ede9fe') + path('M174,64 H262 M262,64 L274,54 M262,64 L274,74', PU, 5) + ball(218, 42, 9, '#fde68a') + sep(296) + big(344, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figSac = card(sac(100, 64, 34) + bits(92, 60) + bits(112, 72) + sep(166), 126);
-  var figMerge = card(sac(76, 64, 20) + bits(76, 64) + rect(106, 44, 52, 40, '#fff', 20, GY, 4) + bean(132, 64) + sep(180) + sac(224, 64, 28) + ball(214, 56, 4, '#fecaca') + ball(232, 60, 4, '#fecaca') + ball(222, 76, 4, '#fecaca') + sep(268), 126);
-  var figER = card(path('M60,40 Q80,24 100,40 Q120,56 140,40 M60,66 Q80,50 100,66 Q120,82 140,66 M60,92 Q80,76 100,92 Q120,108 140,92', OR, 8) + sep(166), 126);
+  var figSac = centred(sac(100, 64, 34) + bits(92, 60) + bits(112, 72), 100);
+  var figMerge = centred(sac(76, 64, 20) + bits(76, 64) + rect(106, 44, 52, 40, '#fff', 20, GY, 4) + bean(132, 64) + sep(180) + sac(224, 64, 28) + ball(214, 56, 4, '#fecaca') + ball(232, 60, 4, '#fecaca') + ball(222, 76, 4, '#fecaca'), 46);
+  var figER = centred(path('M60,40 Q80,24 100,40 Q120,56 140,40 M60,66 Q80,50 100,66 Q120,82 140,66 M60,92 Q80,76 100,92 Q120,108 140,92', OR, 8), 100);
 
   /* learning part 2 */
-  var figRails = card(rect(48, 22, 132, 84, '#fff', 40, INK, 4) + ball(114, 64, 14, '#ede9fe') + path('M94,64 H62 M134,64 H166 M102,48 L82,34 M126,48 L146,34 M102,80 L82,94 M126,80 L146,94', BL, 4) + sep(204), 126);
-  var figWalk = card(path('M50,96 H176', BL, 7) + motor(82, 90, OR) + motor(140, 90, OR) + arr(102, 122, 56, GN) + sep(200), 126);
-  var figTwo = card(ball(66, 92, 12, '#ede9fe') + path('M84,96 H232', BL, 7) + motor(128, 90, RD) + arr(108, 88, 56, GN) + motor(184, 90, OR) + arr(204, 226, 56, GN) + sep(256), 126);
+  var figRails = centred(rect(48, 22, 132, 84, '#fff', 40, INK, 4) + ball(114, 64, 14, '#ede9fe') + path('M94,64 H62 M134,64 H166 M102,48 L82,34 M126,48 L146,34 M102,80 L82,94 M126,80 L146,94', BL, 4), 86);
+  var figWalk = centred(path('M50,96 H176', BL, 7) + motor(82, 90, OR) + motor(140, 90, OR) + arr(102, 122, 56, GN), 87);
+  var figTwo = centred(ball(66, 92, 12, '#ede9fe') + path('M84,96 H232', BL, 7) + motor(128, 90, RD) + arr(108, 88, 56, GN) + motor(184, 90, OR) + arr(204, 226, 56, GN), 56);
 
   /* learning part 3 */
-  var figVac = card(rect(50, 24, 116, 80, '#dcfce7', 8, GN, 5) + rect(68, 38, 80, 52, '#c4b5fd', 16, INK, 3) + sep(190), 126);
-  var figKinds = card(rect(48, 28, 92, 72, '#fff', 24, INK, 4) + path('M62,50 Q76,40 90,50 Q106,60 124,50 M62,66 Q76,56 90,66 Q106,76 124,66 M62,82 Q76,72 90,82 Q106,92 124,82', OR, 4) + sep(162) + rect(182, 28, 92, 72, '#fff', 24, INK, 4) + sac(206, 50, 8) + sac(236, 46, 8) + sac(256, 66, 8) + sac(222, 76, 8) + sep(296), 126);
+  var figVac = centred(rect(50, 24, 116, 80, '#dcfce7', 8, GN, 5) + rect(68, 38, 80, 52, '#c4b5fd', 16, INK, 3), 92);
+  var figKinds = centred(rect(48, 28, 92, 72, '#fff', 24, INK, 4) + path('M62,50 Q76,40 90,50 Q106,60 124,50 M62,66 Q76,56 90,66 Q106,76 124,66 M62,82 Q76,72 90,82 Q106,92 124,82', OR, 4) + sep(162) + rect(182, 28, 92, 72, '#fff', 24, INK, 4) + sac(206, 50, 8) + sac(236, 46, 8) + sac(256, 66, 8) + sac(222, 76, 8), 39);
 
   /* questions */
   var figC1 = card(path('M92,34 Q56,42 58,68 Q64,98 94,98 Q126,96 128,64 Q127,52 118,44', OR, 4) + bits(94, 70) + ball(136, 34, 2, RD) + ball(148, 44, 2, RD) + sep(172) + big(286, 84, '?', RED, 54), 126);

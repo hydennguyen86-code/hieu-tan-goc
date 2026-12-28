@@ -74,21 +74,24 @@
   function man(x, y) { return ball(x, y, 13, SK) + rect(x - 20, y + 15, 40, 50, SK, 10); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(man(104, 34) + ball(94, 62, 5, WH) + ball(108, 66, 5, WH) + ball(116, 80, 5, WH) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figNode = card(heart(104, 62, PK, PK) + ball(80, 27, 7, YL) + sep(172), 126);
-  var figWave = card(heart(104, 62, YL, PK) + ball(104, 50, 6, RD) + sep(172), 126);
-  var figSkin = card(man(104, 34) + ball(108, 68, 7, RD) + path('M94,58 Q84,68 94,78 M122,58 Q132,68 122,78', BL, 4) + sep(172), 126);
+  var figNode = centred(heart(104, 62, PK, PK) + ball(80, 27, 7, YL), 96);
+  var figWave = centred(heart(104, 62, YL, PK) + ball(104, 50, 6, RD), 96);
+  var figSkin = centred(man(104, 34) + ball(108, 68, 7, RD) + path('M94,58 Q84,68 94,78 M122,58 Q132,68 122,78', BL, 4), 94);
 
   /* learning part 2 */
-  var figP = card(trace(GY) + path('M68,76 Q74,62 80,76', RD, 7) + sep(172), 126);
-  var figQRS = card(trace(GY) + path('M90,76 L94,82 L101,26 L108,98 L113,76', RD, 6) + sep(172), 126);
-  var figT = card(trace(GY) + path('M124,76 Q134,54 144,76', RD, 7) + sep(172), 126);
+  var figP = centred(trace(GY) + path('M68,76 Q74,62 80,76', RD, 7), 95);
+  var figQRS = centred(trace(GY) + path('M90,76 L94,82 L101,26 L108,98 L113,76', RD, 6), 95);
+  var figT = centred(trace(GY) + path('M124,76 Q134,54 144,76', RD, 7), 95);
 
   /* learning part 3 */
-  var figRead = card(rect(56, 26, 96, 70, PA, 2) + path('M60,78 H70 L74,44 L78,78 H100 L104,44 L108,78 H130 L134,44 L138,78 H148', RD, 4) + path('M74,108 H104 M80,102 L74,108 L80,114 M98,102 L104,108 L98,114', BL, 4) + sep(172), 126);
-  var figLimit = card(rect(56, 30, 58, 58, PA, 2) + path('M60,66 H72 L77,44 L82,76 L86,66 H110', RD, 4) + path('M126,62 L136,74 L152,46', GN, 6) + path('M116,100 H152', OR, 6) + sep(172), 126);
+  var figRead = centred(rect(56, 26, 96, 70, PA, 2) + path('M60,78 H70 L74,44 L78,78 H100 L104,44 L108,78 H130 L134,44 L138,78 H148', RD, 4) + path('M74,108 H104 M80,102 L74,108 L80,114 M98,102 L104,108 L98,114', BL, 4), 96);
+  var figLimit = centred(rect(56, 30, 58, 58, PA, 2) + path('M60,66 H72 L77,44 L82,76 L86,66 H110', RD, 4) + path('M126,62 L136,74 L152,46', GN, 6) + path('M116,100 H152', OR, 6), 95);
 
   /* questions */
   var figC1 = card(heart(104, 62, PK, PK) + ball(104, 50, 6, RD) + sep(172) + ques(286, 84), 126);

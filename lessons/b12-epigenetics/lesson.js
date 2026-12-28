@@ -72,21 +72,24 @@
   function dna(x, y, n, tags) { var s = '', i; for (i = 0; i < n; i++) s += rect(x + i * 15, y, 13, 18, LB, 2, INK, 2); (tags || []).forEach(function (i) { s += path('M' + (x + i * 15 + 6) + ',' + (y - 1) + ' V' + (y - 9), INK, 2.5) + ball(x + i * 15 + 6, y - 14, 5.5, OR); }); return s; }
   function face(x, c) { return ball(x, 62, 16, c || '#fcd9b6') + '<circle cx="' + (x - 5) + '" cy="60" r="2" fill="' + INK + '"/><circle cx="' + (x + 5) + '" cy="60" r="2" fill="' + INK + '"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(bee(82, 50, 20) + bee(80, 84, 13) + sep(130) + big(265, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figMark = card(dna(58, 62, 6, [1, 4]) + sep(166), 126);
-  var figCoil = card(ball(76, 66, 13, '#d8b4fe') + ball(104, 66, 13, '#d8b4fe') + path('M58,58 Q76,44 94,60 Q104,80 122,60', BL, 4) + path('M136,78 Q150,48 164,66 Q176,84 186,56', BL, 4) + sep(204), 126);
-  var figCopy = card(dna(58, 46, 4, [1]) + path('M126,56 H144 M137,49 L145,56 L137,63', INK, 3) + dna(156, 46, 4, [1]) + sep(230), 126);
+  var figMark = centred(dna(58, 62, 6, [1, 4]), 98);
+  var figCoil = centred(ball(76, 66, 13, '#d8b4fe') + ball(104, 66, 13, '#d8b4fe') + path('M58,58 Q76,44 94,60 Q104,80 122,60', BL, 4) + path('M136,78 Q150,48 164,66 Q176,84 186,56', BL, 4), 78);
+  var figCopy = centred(dna(58, 46, 4, [1]) + path('M126,56 H144 M137,49 L145,56 L137,63', INK, 3) + dna(156, 46, 4, [1]), 64);
 
   /* learning part 2 */
-  var figBee = card(rect(58, 46, 34, 40, '#fef3c7', 8) + '<ellipse cx="75" cy="68" rx="10" ry="6" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' + path('M100,66 H116 M109,59 L117,66 L109,73', INK, 3) + bee(152, 68, 20) + sep(186), 126);
-  var figBlock = card(ball(78, 66, 14, '#86efac') + path('M62,50 L94,82 M94,50 L62,82', RD, 5) + path('M104,66 H120 M113,59 L121,66 L113,73', INK, 3) + bee(156, 68, 20) + sep(190), 126);
-  var figSmoke = card(rect(58, 72, 44, 9, '#fff', 2) + rect(102, 72, 10, 9, OR, 2) + path('M108,64 Q100,56 108,48 Q116,42 110,36', GY, 4) + dna(130, 68, 4, [2]) + sep(204), 126);
+  var figBee = centred(rect(58, 46, 34, 40, '#fef3c7', 8) + '<ellipse cx="75" cy="68" rx="10" ry="6" fill="#fff" stroke="' + INK + '" stroke-width="2.5"/>' + path('M100,66 H116 M109,59 L117,66 L109,73', INK, 3) + bee(152, 68, 20), 85);
+  var figBlock = centred(ball(78, 66, 14, '#86efac') + path('M62,50 L94,82 M94,50 L62,82', RD, 5) + path('M104,66 H120 M113,59 L121,66 L113,73', INK, 3) + bee(156, 68, 20), 82);
+  var figSmoke = centred(rect(58, 72, 44, 9, '#fff', 2) + rect(102, 72, 10, 9, OR, 2) + path('M108,64 Q100,56 108,48 Q116,42 110,36', GY, 4) + dna(130, 68, 4, [2]), 77);
 
   /* learning part 3 */
-  var figErase = card(dna(58, 62, 3, [1]) + path('M110,70 H126 M119,63 L127,70 L119,77', INK, 3) + dna(138, 62, 3, []) + sep(198), 126);
-  var figDrug = card(rect(60, 52, 40, 20, '#fff', 10) + path('M80,52 V72', INK, 3) + path('M110,62 H126 M119,55 L127,62 L119,69', INK, 3) + rect(138, 44, 34, 40, '#fff', 3) + path('M145,56 H165 M145,66 H165 M145,76 H165', GN, 3) + sep(190), 126);
+  var figErase = centred(dna(58, 62, 3, [1]) + path('M110,70 H126 M119,63 L127,70 L119,77', INK, 3) + dna(138, 62, 3, []), 81);
+  var figDrug = centred(rect(60, 52, 40, 20, '#fff', 10) + path('M80,52 V72', INK, 3) + path('M110,62 H126 M119,55 L127,62 L119,69', INK, 3) + rect(138, 44, 34, 40, '#fff', 3) + path('M145,56 H165 M145,66 H165 M145,76 H165', GN, 3), 84);
 
   /* questions */
   var figC1 = card(face(76) + face(116) + sep(148) + big(274, 84, '?', RED, 54), 126);
@@ -100,7 +103,7 @@
   var figA1 = card(face(76) + face(116) + path('M96,40 V32 M90,36 H102', RD, 4) + sep(148) + big(274, 84, '?', RED, 54), 126);
   var figA2 = card(rect(58, 40, 34, 48, '#fff') + path('M64,52 H86 M64,62 H86 M64,72 H86', INK, 3) + rect(106, 40, 34, 48, '#fff') + path('M112,52 H134 M112,72 H134', INK, 3) + rect(110, 57, 26, 10, OR, 2, OR, 1) + sep(158) + big(279, 84, '?', RED, 54), 126);
   var figA3 = card(face(82) + path('M75,71 Q82,66 89,71', INK, 3) + sep(120) + big(260, 84, '?', RED, 54), 126);
-  var figSummary = card(dna(58, 62, 6, [1, 4]) + sep(166), 126);
+  var figSummary = centred(dna(58, 62, 6, [1, 4]), 98);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

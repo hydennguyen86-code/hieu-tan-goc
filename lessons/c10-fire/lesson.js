@@ -75,20 +75,23 @@
   function bottle(x) { return '<path d="M' + (x - 7) + ',28 H' + (x + 7) + ' V44 L' + (x + 16) + ',58 V102 H' + (x - 16) + ' V58 L' + (x - 7) + ',44 Z" fill="#fef08a" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>'; }
   function heap(x) { return '<path d="M' + x + ',102 Q' + (x + 32) + ',52 ' + (x + 64) + ',102 Z" fill="#fde68a" stroke="' + INK + '" stroke-width="3"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(heap(44) + sep(126) + dust(150, 44) + sep(232) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
   var figTri = card(path('M52,100 H138', WD, 9) + path('M52,100 L95,30', AIR, 9) + path('M138,100 L95,30', RD, 9) + flame(95, 76, 0.55) + sep(162) + tick(198, 62), 126);
   var figVapour = card(can(74, '#fca5a5') + haze(74, 30) + sep(112) + flame(144, 62, 0.9) + sep(178) + tick(214, 62), 126);
-  var figMarks = card('<rect x="52" y="24" width="20" height="80" rx="10" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + path('M80,82 H112', '#f59e0b', 6) + path('M80,42 H112', RD, 6) + sep(130) + path('M150,92 L172,76', WD, 6) + flame(184, 58, 0.6) + sep(214) + flame(244, 62, 0.9) + sep(276), 126);
+  var figMarks = centred('<rect x="52" y="24" width="20" height="80" rx="10" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + path('M80,82 H112', '#f59e0b', 6) + path('M80,42 H112', RD, 6) + sep(130) + path('M150,92 L172,76', WD, 6) + flame(184, 58, 0.6) + sep(214) + flame(244, 62, 0.9), 102);
 
   /* learning part 2 */
-  var figFast = card(flame(66, 64, 0.8) + go(94, 64, 122, 64, INK) + '<path d="M176,22 L186,44 L212,36 L200,58 L222,72 L196,76 L198,102 L178,84 L158,102 L158,76 L134,70 L154,56 L144,34 L168,44 Z" fill="#fde047" stroke="' + RD + '" stroke-width="4" stroke-linejoin="round"/>' + sep(238), 126);
-  var figDust = card('<rect x="46" y="44" width="50" height="50" fill="#fde68a" stroke="' + INK + '" stroke-width="3"/>' + go(106, 68, 132, 68, INK) + dust(146, 48) + sep(226) + go(290, 68, 316, 68, RD) + go(244, 68, 280, 68, RD) + sep(332), 126);
-  var figRange = card(big(58, 78, 'O', '#cbd5e1', 40) + sep(92) + flame(130, 62, 0.9) + sep(168) + dust(188, 36) + dust(198, 48) + sep(276), 126);
+  var figFast = centred(flame(66, 64, 0.8) + go(94, 64, 122, 64, INK) + '<path d="M176,22 L186,44 L212,36 L200,58 L222,72 L196,76 L198,102 L178,84 L158,102 L158,76 L134,70 L154,56 L144,34 L168,44 Z" fill="#fde047" stroke="' + RD + '" stroke-width="4" stroke-linejoin="round"/>', 98);
+  var figDust = centred('<rect x="46" y="44" width="50" height="50" fill="#fde68a" stroke="' + INK + '" stroke-width="3"/>' + go(106, 68, 132, 68, INK) + dust(146, 48) + sep(226) + go(290, 68, 316, 68, RD) + go(244, 68, 280, 68, RD), 18);
+  var figRange = centred(big(58, 78, 'O', '#cbd5e1', 40) + sep(92) + flame(130, 62, 0.9) + sep(168) + dust(188, 36) + dust(198, 48), 77);
 
   /* where you meet it */
-  var figPan = card('<path d="M46,70 H122 L112,96 H56 Z" fill="#334155" stroke="' + INK + '" stroke-width="3"/>' + path('M122,76 H146', INK, 7) + flame(84, 50, 0.6) + sep(162) + '<path d="M192,28 Q216,58 192,62 Q168,58 192,28 Z" fill="#38bdf8" stroke="' + INK + '" stroke-width="3"/>' + path('M174,76 L210,100 M210,76 L174,100', RD, 7) + sep(226), 126);
+  var figPan = centred('<path d="M46,70 H122 L112,96 H56 Z" fill="#334155" stroke="' + INK + '" stroke-width="3"/>' + path('M122,76 H146', INK, 7) + flame(84, 50, 0.6) + sep(162) + '<path d="M192,28 Q216,58 192,62 Q168,58 192,28 Z" fill="#38bdf8" stroke="' + INK + '" stroke-width="3"/>' + path('M174,76 L210,100 M210,76 L174,100', RD, 7), 103);
   var figSaw = card('<rect x="44" y="60" width="58" height="22" rx="3" fill="#d6a56b" stroke="' + INK + '" stroke-width="3"/>' + dust(112, 48) + sep(192) + '<rect x="212" y="36" width="44" height="62" rx="8" fill="#93c5fd" stroke="' + INK + '" stroke-width="3"/>' + path('M222,54 H246 M222,68 H246 M222,82 H246', INK, 3) + sep(276) + tick(310, 62), 126);
 
   /* questions */

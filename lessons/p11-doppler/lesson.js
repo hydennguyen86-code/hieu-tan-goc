@@ -78,21 +78,24 @@
   function wave(x1, step, n, y, h) { var s = 'M' + x1 + ',' + y, i; for (i = 0; i < n; i += 1) s += ' Q' + (x1 + step * i + step / 2) + ',' + (y + (i % 2 ? h : -h)) + ' ' + (x1 + step * (i + 1)) + ',' + y; return s; }
   function jet(x, y) { return '<path d="M' + (x + 14) + ',' + y + ' L' + (x - 12) + ',' + (y - 9) + ' V' + (y + 9) + ' Z" fill="' + RD + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(car(50, 60) + arr(100, 128, 72, RD) + sep(144) + man(166, 42) + sep(190) + car(206, 60) + arr(254, 280, 72, RD) + sep(294) + big(344, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figBunch = card(ringo(86, 64, 11) + ringo(82, 64, 21) + ringo(78, 64, 31) + ball(90, 64, 6, RD) + arr(124, 150, 64, RD) + sep(166), 126);
+  var figBunch = centred(ringo(86, 64, 11) + ringo(82, 64, 21) + ringo(78, 64, 31) + ball(90, 64, 6, RD) + arr(124, 150, 64, RD), 101);
   var figPitch = card(path(wave(50, 7, 10, 64, 34), BL, 4) + big(148, 76, 'f↑', GN, 30) + sep(178) + path(wave(192, 20, 4, 64, 34), ORANGE, 4) + big(302, 76, 'f↓', ORANGE, 30), 126);
-  var figMe = card(ball(66, 64, 10, RD) + ringo(66, 64, 19) + ringo(66, 64, 29) + man(130, 42) + sep(152) + back(166, 194, 64, BL) + sep(208), 126);
+  var figMe = centred(ball(66, 64, 10, RD) + ringo(66, 64, 19) + ringo(66, 64, 29) + man(130, 42) + sep(152) + back(166, 194, 64, BL), 84);
 
   /* learning part 2 */
-  var figMach = card(ringo(100, 64, 10) + ringo(90, 64, 20) + ringo(80, 64, 30) + ball(110, 64, 6, RD) + sep(134) + big(196, 76, 'M = 1', RED, 34) + sep(258), 126);
-  var figCone = card(ringo(120, 64, 8) + ringo(96, 64, 18) + ringo(74, 64, 27) + path('M66,28 L144,64 L66,100', RD, 4) + jet(140, 64) + sep(170), 126);
-  var figLight = card(ball(72, 64, 18, '#60a5fa') + arr(96, 122, 64, INK) + sep(138) + ball(196, 64, 18, '#f87171') + back(150, 172, 64, INK) + sep(230), 126);
+  var figMach = centred(ringo(100, 64, 10) + ringo(90, 64, 20) + ringo(80, 64, 30) + ball(110, 64, 6, RD) + sep(134) + big(196, 76, 'M = 1', RED, 34), 56);
+  var figCone = centred(ringo(120, 64, 8) + ringo(96, 64, 18) + ringo(74, 64, 27) + path('M66,28 L144,64 L66,100', RD, 4) + jet(140, 64), 100);
+  var figLight = centred(ball(72, 64, 18, '#60a5fa') + arr(96, 122, 64, INK) + sep(138) + ball(196, 64, 18, '#f87171') + back(150, 172, 64, INK), 66);
 
   /* using it */
-  var figBlood = card(rect(50, 30, 26, 16, '#94a3b8') + path('M54,52 V60 M63,52 V60 M72,52 V60', BL, 3) + rect(46, 66, 90, 30, '#fecaca', 6) + ball(64, 81, 6, RD) + ball(86, 81, 6, RD) + arr(100, 126, 81, INK) + sep(152), 126);
-  var figRadar = card(rect(48, 46, 22, 34, '#94a3b8', 3) + path('M59,84 V100', INK, 4) + path('M80,46 Q90,62 80,78 M92,40 Q106,62 92,84', BL, 4) + car(122, 58) + sep(178) + ball(206, 64, 18, '#fff') + path('M206,64 L216,53', RD, 4) + sep(238), 126);
+  var figBlood = centred(rect(50, 30, 26, 16, '#94a3b8') + path('M54,52 V60 M63,52 V60 M72,52 V60', BL, 3) + rect(46, 66, 90, 30, '#fecaca', 6) + ball(64, 81, 6, RD) + ball(86, 81, 6, RD) + arr(100, 126, 81, INK), 109);
+  var figRadar = centred(rect(48, 46, 22, 34, '#94a3b8', 3) + path('M59,84 V100', INK, 4) + path('M80,46 Q90,62 80,78 M92,40 Q106,62 92,84', BL, 4) + car(122, 58) + sep(178) + ball(206, 64, 18, '#fff') + path('M206,64 L216,53', RD, 4), 64);
 
   /* questions */
   var figC1 = card(ringo(90, 64, 36, '#94a3b8') + ball(90, 64, 9, '#fcd9b6') + rect(78, 21, 24, 14, '#fff', 3) + sep(144) + big(334, 84, '?', RED, 54), 126);

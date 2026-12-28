@@ -86,12 +86,15 @@
   function bucket(x, y, k, f) { var h = 34 * k, w = 17 * k; return '<path d="M' + (x - w + 3) + ',' + (y + h * (1 - f)) + ' H' + (x + w - 3) + ' L' + (x + w * 0.7) + ',' + (y + h) + ' H' + (x - w * 0.7) + ' Z" fill="#38bdf8"/>' + path('M' + (x - w) + ',' + y + ' L' + (x - w * 0.7) + ',' + (y + h) + ' H' + (x + w * 0.7) + ' L' + (x + w) + ',' + y, INK, 4); }
   function bowl(x, y, c) { return tri('M' + (x - 24) + ',' + y + ' H' + (x + 24) + ' Q' + (x + 20) + ',' + (y + 24) + ' ' + x + ',' + (y + 24) + ' Q' + (x - 20) + ',' + (y + 24) + ' ' + (x - 24) + ',' + y + ' Z', '#fff') + '<ellipse cx="' + x + '" cy="' + y + '" rx="24" ry="7" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(whale(112, 66, 1, BL) + sep(188) + shrimp(218, 48) + shrimp(218, 82) + sep(250) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
   var figChain = card(leaf(76, 62) + go(114, 62, 138, 62, INK) + grub(172, 62) + go(202, 62, 226, 62, INK) + bird(254, 62, 0.8, BL, 8) + go(288, 62, 312, 62, INK) + dot(334, 62, 12, '#a16207'), 126);
   var figWeb = card(leaf(82, 88) + go(74, 70, 66, 54, INK) + go(96, 70, 116, 52, INK) + grub(66, 38) + mouse(142, 38) + sep(182) + bird(222, 40, 0.8, BL, 8) + dog(226, 86, 0.6, OR) + sep(262) + tick(310, 62), 126);
-  var figLevel = card(pyr(84, [22, 44, 66, 92]) + sep(146) + leaf(188, 88) + deer(182, 52, 0.55) + sep(230) + go(262, 96, 262, 30, INK) + sep(294), 126);
+  var figLevel = centred(pyr(84, [22, 44, 66, 92]) + sep(146) + leaf(188, 88) + deer(182, 52, 0.55) + sep(230) + go(262, 96, 262, 30, INK), 46);
 
   /* learning part 2 */
   var figLoss = card(bush(60, 52) + go(80, 62, 104, 62, INK) + deer(130, 72, 0.65) + sep(168) + heat(188, 62) + sep(236) + pyr(294, [10, 84], ['#fb923c', '#4ade80']), 126);
@@ -114,7 +117,7 @@
   var figA1 = card(minnow(96, 62, 2, '#94a3b8') + sep(158) + minnow(188, 38, 0.7, OR) + minnow(188, 62, 0.7, OR) + minnow(188, 86, 0.7, OR) + sep(222) + big(334, 84, '?', RED, 54), 126);
   var figA2 = card(bucket(68, 44, 1.2, 0.85) + go(96, 62, 118, 62, INK) + bucket(144, 44, 1.2, 0.5) + go(172, 62, 194, 62, INK) + bucket(220, 44, 1.2, 0.18) + sep(250) + big(334, 84, '?', RED, 54), 126);
   var figA3 = card(bowl(74, 62, '#4ade80') + sep(116) + bowl(154, 62, '#fca5a5') + sep(196) + big(334, 84, '?', RED, 54), 126);
-  var figSummary = card(leaf(78, 62) + go(114, 62, 136, 62, INK) + grub(168, 62) + sep(206) + pyr(264, [8, 22, 50, 98]) + sep(326), 126);
+  var figSummary = centred(leaf(78, 62) + go(114, 62, 136, 62, INK) + grub(168, 62) + sep(206) + pyr(264, [8, 22, 50, 98]), 22);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

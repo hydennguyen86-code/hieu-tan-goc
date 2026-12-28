@@ -82,20 +82,23 @@
   function spray(x) { return rect(x - 14, 46, 30, 56, '#fca5a5', 5) + path('M' + x + ',46 V32 H' + (x + 22) + ' M' + (x + 30) + ',24 L' + (x + 40) + ',18 M' + (x + 30) + ',32 H' + (x + 42) + ' M' + (x + 30) + ',40 L' + (x + 40) + ',46', INK, 4); }
   function flower(x, y) { return path('M' + x + ',' + y + ' V104', GN, 4) + ball(x - 8, y, 7, '#f9a8d4') + ball(x + 8, y, 7, '#f9a8d4') + ball(x, y - 8, 7, '#f9a8d4') + ball(x, y + 8, 7, '#f9a8d4') + ball(x, y, 6, '#fde047'); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(cane(76) + sep(116) + toad(156, 78) + sep(196) + toad(224, 46) + toad(224, 88) + toad(276, 46) + toad(276, 88) + sep(310) + big(354, 84, '?', RED, 48), 126);
 
   /* learning part 1 */
   var figHunt = card(lady(74, 66) + arr(112, 138, 72, INK) + bug(158, 56, 1, '#bbf7d0') + bug(162, 82, 1, '#bbf7d0') + sep(186) + tick(220, 62), 126);
-  var figLay = card(wasp(70, 56) + eggs(72, 94) + sep(112) + arr(126, 152, 64, INK) + sep(166) + wasp(192, 50) + wasp(192, 92) + sep(230), 126);
+  var figLay = centred(wasp(70, 56) + eggs(72, 94) + sep(112) + arr(126, 152, 64, INK) + sep(166) + wasp(192, 50) + wasp(192, 92), 64);
   var figGerm = card(rect(48, 42, 30, 14, '#86efac', 7) + rect(66, 64, 30, 14, '#86efac', 7) + sep(114) + grub(136, 68, '#a8a29e') + path('M136,54 V40 M148,50 V36 M160,54 V40 M172,50 V36', GN, 3) + sep(198) + tick(232, 62), 126);
 
   /* learning part 2 */
   var figBalance = card(path('M46,60 Q60,28 76,60 Q92,92 108,60 Q124,34 140,60 Q154,84 166,60', GN, 5) + path('M44,100 H170 M44,100 V28', INK, 4) + sep(188) + bug(214, 50, 1, '#d6b98c') + bug(214, 82, 1, '#d6b98c') + sep(238) + tick(272, 62), 126);
-  var figSpray = card(spray(70) + sep(128) + lady(162, 50) + cross(162, 50, 18) + grub(142, 92, '#86efac') + sep(204) + grub(224, 50, '#86efac') + grub(224, 90, '#86efac') + sep(280), 126);
-  var figTest = card(wasp(66, 60) + sep(104) + grub(124, 44, '#86efac') + tick(192, 40) + '<path d="M144,88 Q120,64 122,84 Q124,102 144,92 Q164,102 166,84 Q168,64 144,88 Z" fill="#c4b5fd" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + path('M144,78 V100 M144,78 L138,70 M144,78 L150,70', INK, 3) + cross(192, 88, 11) + sep(220), 126);
+  var figSpray = centred(spray(70) + sep(128) + lady(162, 50) + cross(162, 50, 18) + grub(142, 92, '#86efac') + sep(204) + grub(224, 50, '#86efac') + grub(224, 90, '#86efac'), 38);
+  var figTest = centred(wasp(66, 60) + sep(104) + grub(124, 44, '#86efac') + tick(192, 40) + '<path d="M144,88 Q120,64 122,84 Q124,102 144,92 Q164,102 166,84 Q168,64 144,88 Z" fill="#c4b5fd" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + path('M144,78 V100 M144,78 L138,70 M144,78 L150,70', INK, 3) + cross(192, 88, 11), 70);
 
   /* where you meet it */
-  var figBank = card(flower(62, 58) + flower(92, 46) + flower(122, 60) + sep(146) + path('M164,104 Q166,60 158,34 M178,104 Q178,60 184,36 M194,104 Q196,60 204,40', GN, 5) + sep(222) + wasp(246, 66) + sep(286), 126);
+  var figBank = centred(flower(62, 58) + flower(92, 46) + flower(122, 60) + sep(146) + path('M164,104 Q166,60 158,34 M178,104 Q178,60 184,36 M194,104 Q196,60 204,40', GN, 5) + sep(222) + wasp(246, 66), 41);
   var figGlove = card(spray(70) + sep(128) + '<path d="M150,102 V62 Q150,54 156,54 V38 Q160,32 164,38 V32 Q169,26 174,32 V38 Q179,32 184,40 V58 L192,52 Q198,54 196,62 L184,84 V102 Z" fill="#93c5fd" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + sep(212) + tick(246, 62), 126);
 
   /* questions */

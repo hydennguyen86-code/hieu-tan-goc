@@ -72,21 +72,24 @@
   function tool(x, y) { return '<path d="M' + x + ',' + y + ' H' + (x + 92) + ' V' + (y + 16) + ' H' + (x + 16) + ' V' + (y + 62) + ' L' + (x + 6) + ',' + (y + 52) + ' H' + x + ' Z" fill="' + GY + '" stroke="' + INK + '" stroke-width="3"/><path d="M' + (x + 44) + ',' + (y + 18) + ' H' + (x + 78) + ' V' + (y + 32) + ' H' + (x + 56) + ' V' + (y + 52) + ' L' + (x + 44) + ',' + (y + 62) + ' Z" fill="' + PB + '" stroke="' + INK + '" stroke-width="3"/>'; }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(tool(58, 28) + ball(88, 68, 12, OR) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figRuler = card(rect(58, 70, 92, 24, '#fde68a') + marks(66, 72, 9, 9.5, 10) + ball(98, 48, 19, OR) + sep(172), 126);
-  var figJaws = card(tool(58, 28) + ball(88, 68, 12, OR) + sep(172), 126);
-  var figTwo = card(rect(58, 28, 92, 30, GY) + marks(66, 42, 9, 9.5, 14) + rect(66, 62, 72, 30, PB) + marks(73, 64, 8, 8.5, 14, BL) + sep(172), 126);
+  var figRuler = centred(rect(58, 70, 92, 24, '#fde68a') + marks(66, 72, 9, 9.5, 10) + ball(98, 48, 19, OR), 96);
+  var figJaws = centred(tool(58, 28) + ball(88, 68, 12, OR), 96);
+  var figTwo = centred(rect(58, 28, 92, 30, GY) + marks(66, 42, 9, 9.5, 14) + rect(66, 62, 72, 30, PB) + marks(73, 64, 8, 8.5, 14, BL), 96);
 
   /* learning part 2: ten small spaces cover nine large ones */
-  var figNine = card(path('M58,46 H152', INK, 3) + marks(60, 22, 11, 9, 24) + path('M58,62 H143', BL, 3) + marks(60, 62, 11, 8.1, 24, BL) + sep(172), 126);
-  var figStep = card(marks(70, 24, 2, 58, 34) + marks(70, 72, 2, 50, 34, BL) + path('M120,66 H128', OR, 6) + sep(172), 126);
-  var figMatch = card(marks(60, 24, 10, 10, 34) + marks(63, 68, 10, 9, 34, BL) + path('M90,14 V112', GN, 5) + sep(172), 126);
+  var figNine = centred(path('M58,46 H152', INK, 3) + marks(60, 22, 11, 9, 24) + path('M58,62 H143', BL, 3) + marks(60, 62, 11, 8.1, 24, BL), 95);
+  var figStep = centred(marks(70, 24, 2, 58, 34) + marks(70, 72, 2, 50, 34, BL) + path('M120,66 H128', OR, 6), 100);
+  var figMatch = centred(marks(60, 24, 10, 10, 34) + marks(63, 68, 10, 9, 34, BL) + path('M90,14 V112', GN, 5), 95);
 
   /* learning part 3 */
-  var figZero = card(rect(62, 26, 14, 76, GY) + rect(78, 26, 14, 76, PB) + big(126, 76, '0', GN, 40) + sep(172), 126);
-  var figThree = card(ball(74, 64, 15, OR) + ball(108, 64, 15, OR) + ball(142, 64, 15, OR) + sep(172), 126);
+  var figZero = centred(rect(62, 26, 14, 76, GY) + rect(78, 26, 14, 76, PB) + big(126, 76, '0', GN, 40), 100);
+  var figThree = centred(ball(74, 64, 15, OR) + ball(108, 64, 15, OR) + ball(142, 64, 15, OR), 92);
 
   /* questions */
   var figC1 = card(rect(58, 58, 92, 26, '#fde68a') + marks(66, 60, 9, 9.5, 12) + sep(172) + ques(286, 84), 126);
@@ -100,7 +103,7 @@
   var figA1 = card(rect(60, 34, 88, 60, '#d6a26a') + ball(104, 64, 15, '#ffffff') + sep(172) + ques(286, 84), 126);
   var figA2 = card('<circle cx="104" cy="64" r="40" fill="#ffffff" stroke="' + INK + '" stroke-width="4"/>' + path('M104,64 L122,70', INK, 6) + path('M104,64 L88,91', INK, 3.5) + sep(172) + ques(286, 84), 126);
   var figA3 = card(rect(64, 26, 80, 78, '#ffffff', 4) + path('M76,48 H132 M76,66 H132 M76,84 H112', BL, 4) + sep(172) + ques(286, 84), 126);
-  var figSummary = card(marks(60, 24, 10, 10, 34) + marks(63, 68, 10, 9, 34, BL) + path('M90,14 V112', GN, 5) + sep(172), 126);
+  var figSummary = centred(marks(60, 24, 10, 10, 34) + marks(63, 68, 10, 9, 34, BL) + path('M90,14 V112', GN, 5), 95);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

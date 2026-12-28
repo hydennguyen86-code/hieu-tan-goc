@@ -76,16 +76,19 @@
   function clock(x) { return '<circle cx="' + x + '" cy="64" r="22" fill="#fff" stroke="' + INK + '" stroke-width="4"/>' + path('M' + x + ',52 V64 H' + (x + 9), INK, 4); }
   function pot(x) { return rect(x - 30, 56, 60, 42, '#94a3b8', 8) + path('M' + (x - 36) + ',56 H' + (x + 36), INK, 5) + path('M' + (x - 12) + ',44 Q' + (x - 18) + ',36 ' + (x - 12) + ',26 M' + (x + 12) + ',44 Q' + (x + 6) + ',36 ' + (x + 12) + ',26', RD, 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(cup(74, WA) + sep(116) + clock(152) + sep(188) + cup(228, '#fbbf24') + sep(268) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figRepel = card(ball(66, 64, 12, MU) + path('M60,64 H72', INK, 3) + ball(136, 64, 12, MU) + path('M130,64 H142', INK, 3) + path('M94,64 H84 M90,58 L84,64 L90,70 M108,64 H118 M112,58 L118,64 L112,70', RD, 4) + sep(166) + cup(206, MU) + sep(246), 126);
+  var figRepel = centred(ball(66, 64, 12, MU) + path('M60,64 H72', INK, 3) + ball(136, 64, 12, MU) + path('M130,64 H142', INK, 3) + path('M94,64 H84 M90,58 L84,64 L90,70 M108,64 H118 M112,58 L118,64 L112,70', RD, 4) + sep(166) + cup(206, MU), 57);
   var figAlum = card(ball(70, 50, 9, MU) + ball(92, 44, 9, MU) + ball(74, 76, 9, MU) + ball(100, 76, 9, MU) + ball(84, 62, 9, '#fff') + sep(126) + cup(166, WA) + dot(154, 92, 6, BR) + dot(168, 92, 6, BR) + dot(180, 92, 6, BR) + sep(206) + tick(240, 62), 126);
   var figSand = card(rect(48, 24, 64, 22, MU, 2) + rect(48, 46, 64, 26, '#fde68a', 2) + rect(48, 72, 64, 30, '#cbd5e1', 2) + sep(130) + cup(170, WA) + sep(210) + tick(244, 62), 126);
 
   /* learning part 2 */
-  var figClear = card(cup(76, WA) + germ(76, 52) + germ(72, 82) + sep(118) + ball(146, 50, 7, PU) + ball(166, 68, 7, PU) + ball(146, 86, 7, PU) + sep(190) + path('M210,64 Q240,36 270,64 Q240,92 210,64 Z', INK, 4) + ball(240, 64, 8, BL) + path('M214,96 L266,32', RD, 6) + sep(290), 126);
-  var figKill = card(pot(82) + sep(134) + big(172, 78, 'Cl', GN, 38) + sep(208) + germ(242, 64) + cross(242, 64, 15) + sep(276), 126);
+  var figClear = centred(cup(76, WA) + germ(76, 52) + germ(72, 82) + sep(118) + ball(146, 50, 7, PU) + ball(166, 68, 7, PU) + ball(146, 86, 7, PU) + sep(190) + path('M210,64 Q240,36 270,64 Q240,92 210,64 Z', INK, 4) + ball(240, 64, 8, BL) + path('M214,96 L266,32', RD, 6), 40);
+  var figKill = centred(pot(82) + sep(134) + big(172, 78, 'Cl', GN, 38) + sep(208) + germ(242, 64) + cross(242, 64, 15), 48);
   var figMembrane = card(rect(86, 24, 14, 80, '#cbd5e1', 3) + ball(62, 42, 7, PU) + ball(62, 64, 7, PU) + ball(62, 86, 7, PU) + arr(108, 136, 64, BL) + sep(152) + rect(172, 34, 44, 64, '#475569', 6) + ball(184, 50, 6, PU) + ball(204, 66, 6, PU) + ball(186, 84, 6, PU) + sep(236) + tick(270, 62), 126);
 
   /* where you meet it */

@@ -84,6 +84,9 @@
   function house(x, c) { return '<rect x="' + x + '" y="58" width="46" height="44" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>' + tri('M' + (x - 6) + ',58 L' + (x + 23) + ',32 L' + (x + 52) + ',58 Z', '#f87171'); }
   function basin(x, d, c) { return '<path d="M' + x + ',44 Q' + (x + 6) + ',104 ' + (x + 40) + ',104 Q' + (x + 74) + ',104 ' + (x + 80) + ',44 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>' + path('M' + (x + (d > 90 ? 28 : 16)) + ',' + d + ' H' + (x + (d > 90 ? 52 : 64)), SO, 10); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(tri('M40,104 L80,40 H104 L144,104 Z', '#475569') + path('M84,30 Q78,22 86,16 M100,30 Q106,20 98,14', '#94a3b8', 5) + sep(162) + clock(200, 62, 22) + sep(240) + big(334, 84, '?', RED, 54), 126);
   function clock(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff" stroke="' + INK + '" stroke-width="4"/>' + path('M' + x + ',' + (y - r * 0.62) + ' V' + y + ' H' + (x + r * 0.45), INK, 4); }
 
@@ -94,7 +97,7 @@
 
   /* learning part 2 */
   var figMake = card(ground(40, 70, RK) + moss([56, 74, 92]) + go(118, 62, 142, 62, INK) + '<rect x="150" y="80" width="70" height="25" rx="3" fill="' + SO + '" stroke="' + INK + '" stroke-width="2.5"/>' + go(228, 62, 252, 62, INK) + ground(260, 76, SO) + tuft(278) + oak(312, 1), 126);
-  var figPush = card(path('M76,26 L58,58 H78 L62,92', '#eab308', 7) + sep(108) + fire(140, 92, 1.2) + sep(172) + drop(200, 44) + drop(216, 78) + sep(238) + man(268) + sep(298), 126);
+  var figPush = centred(path('M76,26 L58,58 H78 L62,92', '#eab308', 7) + sep(108) + fire(140, 92, 1.2) + sep(172) + drop(200, 44) + drop(216, 78) + sep(238) + man(268), 30);
   var figEnd = card(ground(40, 150, SO) + oak(62, 1.2) + oak(100, 1.5) + oak(138, 1.3) + oak(170, 1) + sep(206) + loop(248, 62) + sep(290) + tick(324, 62), 126);
 
   /* where you meet it */

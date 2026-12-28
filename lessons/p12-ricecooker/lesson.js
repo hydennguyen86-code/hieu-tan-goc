@@ -74,21 +74,24 @@
   function therm(h) { return path('M104,20 V84', GY, 16) + path('M104,' + (84 - h) + ' V84', RD, 10) + ball(104, 94, 13, RD); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(cooker() + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figBoil = card(pot(true) + plate() + path('M84,18 V10 M104,18 V8 M124,18 V10', BL, 4) + ball(84, 60, 4, WH) + ball(104, 54, 4, WH) + ball(124, 62, 4, WH) + sep(172), 126);
-  var figRise = card(path('M58,20 V104 H152', INK, 4) + path('M62,96 L84,58 H122 L142,26', RD, 5) + sep(172), 126);
-  var figTouch = card(pot(false) + plate() + rect(96, 82, 16, 12, BL, 2) + path('M96,98 L112,102 M112,102 L96,106', DG, 3) + sep(172), 126);
+  var figBoil = centred(pot(true) + plate() + path('M84,18 V10 M104,18 V8 M124,18 V10', BL, 4) + ball(84, 60, 4, WH) + ball(104, 54, 4, WH) + ball(124, 62, 4, WH), 96);
+  var figRise = centred(path('M58,20 V104 H152', INK, 4) + path('M62,96 L84,58 H122 L142,26', RD, 5), 95);
+  var figTouch = centred(pot(false) + plate() + rect(96, 82, 16, 12, BL, 2) + path('M96,98 L112,102 M112,102 L96,106', DG, 3), 96);
 
   /* learning part 2 */
-  var figHold = card(path('M58,20 H150', DG, 8) + rect(80, 28, 48, 20, GY, 3) + rect(80, 52, 48, 22, RD, 3) + path('M92,84 L116,90 L92,96 L116,102', DG, 4) + sep(172), 126);
-  var figLose = card(path('M62,36 H84 M77,29 L85,36 L77,43 M96,36 H118 M111,29 L119,36 L111,43 M130,36 H150 M143,29 L151,36 L143,43', BL, 4) + path('M64,96 L80,80 M108,78 V98 M132,82 L150,94', RD, 5) + path('M104,50 V64 M97,58 L104,66 L111,58', DG, 4) + sep(172), 126);
-  var figDrop = card(path('M58,20 H150', DG, 8) + rect(80, 28, 48, 20, GY, 3) + rect(80, 76, 48, 22, RD, 3) + path('M104,52 V68 M97,62 L104,70 L111,62', GN, 4) + sep(172), 126);
+  var figHold = centred(path('M58,20 H150', DG, 8) + rect(80, 28, 48, 20, GY, 3) + rect(80, 52, 48, 22, RD, 3) + path('M92,84 L116,90 L92,96 L116,102', DG, 4), 96);
+  var figLose = centred(path('M62,36 H84 M77,29 L85,36 L77,43 M96,36 H118 M111,29 L119,36 L111,43 M130,36 H150 M143,29 L151,36 L143,43', BL, 4) + path('M64,96 L80,80 M108,78 V98 M132,82 L150,94', RD, 5) + path('M104,50 V64 M97,58 L104,66 L111,58', DG, 4), 94);
+  var figDrop = centred(path('M58,20 H150', DG, 8) + rect(80, 28, 48, 20, GY, 3) + rect(80, 76, 48, 22, RD, 3) + path('M104,52 V68 M97,62 L104,70 L111,62', GN, 4), 96);
 
   /* learning part 3 */
-  var figBack = card(path('M80,40 Q104,14 130,40 M130,26 V41 H116', RD, 5) + path('M130,84 Q104,110 80,84 M80,98 V83 H94', BL, 5) + sep(172), 126);
-  var figMix = card(rect(62, 34, 24, 66, GY, 2) + rect(92, 50, 24, 50, '#94a3b8', 2) + rect(122, 66, 24, 34, DG, 2) + path('M56,104 H152', INK, 4) + sep(172), 126);
+  var figBack = centred(path('M80,40 Q104,14 130,40 M130,26 V41 H116', RD, 5) + path('M130,84 Q104,110 80,84 M80,98 V83 H94', BL, 5), 95);
+  var figMix = centred(rect(62, 34, 24, 66, GY, 2) + rect(92, 50, 24, 50, '#94a3b8', 2) + rect(122, 66, 24, 34, DG, 2) + path('M56,104 H152', INK, 4), 96);
 
   /* questions */
   var figC1 = card(pot(true) + ball(80, 64, 3, WH) + ball(108, 66, 3, WH) + ball(130, 62, 3, WH) + plate() + sep(172) + ques(286, 84), 126);

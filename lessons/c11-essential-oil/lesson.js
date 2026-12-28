@@ -78,21 +78,24 @@
   function steam(x, y, c) { return path('M' + x + ',' + (y + 22) + ' Q' + (x - 7) + ',' + (y + 11) + ' ' + x + ',' + y + ' Q' + (x + 7) + ',' + (y - 11) + ' ' + x + ',' + (y - 22), c || BL, 4); }
   function bottle(x, c) { return rect(x - 7, 26, 14, 14, '#334155', 2) + shape('M' + (x - 8) + ',40 H' + (x + 8) + ' Q' + (x + 18) + ',46 ' + (x + 18) + ',58 V102 H' + (x - 18) + ' V58 Q' + (x - 18) + ',46 ' + (x - 8) + ',40 Z', c); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(orange(70, 64) + sep(104) + '<ellipse cx="144" cy="54" rx="24" ry="28" fill="#f87171" stroke="' + INK + '" stroke-width="3"/>' + path('M144,83 Q138,94 146,104', INK, 3) + sep(180) + path('M216,64 L216,38 M216,64 L240,52 M216,64 L236,86 M216,64 L208,94 M216,64 L192,82 M216,64 L194,48', RD, 5) + sep(256) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figSac = card(orange(72, 64) + sep(110) + rect(126, 40, 78, 50, '#fdba74', 4) + ball(144, 58, 8, '#fde047') + ball(166, 58, 8, '#fde047') + ball(188, 58, 8, '#fde047') + path('M126,76 H204', INK, 2) + sep(220), 126);
+  var figSac = centred(orange(72, 64) + sep(110) + rect(126, 40, 78, 50, '#fdba74', 4) + ball(144, 58, 8, '#fde047') + ball(166, 58, 8, '#fde047') + ball(188, 58, 8, '#fde047') + path('M126,76 H204', INK, 2), 73);
   function five(x) { return path('M' + x + ',72 L' + (x + 14) + ',56 L' + (x + 28) + ',72 L' + (x + 42) + ',56 M' + (x + 14) + ',56 V38', INK, 4) + [[x, 72], [x + 14, 56], [x + 28, 72], [x + 42, 56], [x + 14, 38]].map(function (p) { return ball(p[0], p[1], 6, '#475569'); }).join(''); }
-  var figTerp = card(five(56) + sep(116) + five(134) + five(192) + sep(252), 126);
-  var figKinds = card(leaf(68, 64) + sep(104) + big(134, 74, 'OH', BL, 28) + sep(166) + shape('M184,30 Q198,64 184,98 H196 Q210,64 196,30 Z', '#bef264') + sep(222) + big(260, 74, 'CHO', RD, 28) + sep(302), 126);
+  var figTerp = centred(five(56) + sep(116) + five(134) + five(192), 55);
+  var figKinds = centred(leaf(68, 64) + sep(104) + big(134, 74, 'OH', BL, 28) + sep(166) + shape('M184,30 Q198,64 184,98 H196 Q210,64 196,30 Z', '#bef264') + sep(222) + big(260, 74, 'CHO', RD, 28), 29);
 
   /* learning part 2 */
-  var figSteam = card(steam(58, 64) + steam(76, 64) + sep(94) + leaf(126, 64) + sep(160) + steam(178, 64) + steam(196, 64, OR) + sep(216), 126);
-  var figPush = card(arr(48, 74, 48, BL) + arr(48, 74, 80, OR) + rect(82, 30, 10, 70, '#94a3b8', 2) + sep(112) + rect(140, 26, 14, 54, '#fff', 7) + ball(147, 88, 11, RD) + path('M147,84 V54', RD, 6) + sep(182) + big(240, 74, '<100', INK, 28) + sep(292), 126);
-  var figOther = card(rect(52, 34, 52, 12, '#94a3b8') + path('M78,34 V22', INK, 5) + rect(60, 58, 36, 12, OR) + rect(52, 82, 52, 12, '#94a3b8') + sep(122) + shape('M144,34 V100 H196 V34 Z', '#fef9c3') + ball(162, 80, 8, '#fff') + ball(180, 66, 8, '#fff') + sep(216), 126);
+  var figSteam = centred(steam(58, 64) + steam(76, 64) + sep(94) + leaf(126, 64) + sep(160) + steam(178, 64) + steam(196, 64, OR), 73);
+  var figPush = centred(arr(48, 74, 48, BL) + arr(48, 74, 80, OR) + rect(82, 30, 10, 70, '#94a3b8', 2) + sep(112) + rect(140, 26, 14, 54, '#fff', 7) + ball(147, 88, 11, RD) + path('M147,84 V54', RD, 6) + sep(182) + big(240, 74, '<100', INK, 28), 40);
+  var figOther = centred(rect(52, 34, 52, 12, '#94a3b8') + path('M78,34 V22', INK, 5) + rect(60, 58, 36, 12, OR) + rect(52, 82, 52, 12, '#94a3b8') + sep(122) + shape('M144,34 V100 H196 V34 Z', '#fef9c3') + ball(162, 80, 8, '#fff') + ball(180, 66, 8, '#fff'), 76);
 
   /* safe use */
-  var figStrong = card(leaf(62, 50) + leaf(100, 50) + leaf(80, 82) + sep(132) + arr(144, 168, 64, INK) + sep(182) + drop(204, 62, OR) + sep(228), 126);
+  var figStrong = centred(leaf(62, 50) + leaf(100, 50) + leaf(80, 82) + sep(132) + arr(144, 168, 64, INK) + sep(182) + drop(204, 62, OR), 71);
   var figHigh = card(rect(50, 58, 78, 8, '#b45309', 1) + rect(70, 32, 14, 25, '#86efac', 2) + rect(96, 32, 14, 25, '#86efac', 2) + ball(90, 90, 10, '#fcd9b6') + sep(148) + rect(166, 60, 36, 32, '#fde047', 3) + path('M173,58 V48 Q173,36 184,36 Q195,36 195,48 V58', INK, 5) + sep(220) + tick(252, 62), 126);
 
   /* questions */

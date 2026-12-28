@@ -77,17 +77,20 @@
   function pump(x) { return rect(x - 9, 34, 18, 66, '#64748b', 4) + path('M' + (x + 10) + ',54 H' + (x + 26) + ' V66 M' + (x - 10) + ',46 L' + (x - 28) + ',30 V52', INK, 5); }
   function virus(x, y) { return path('M' + (x - 17) + ',' + y + ' H' + (x + 17) + ' M' + x + ',' + (y - 17) + ' V' + (y + 17) + ' M' + (x - 12) + ',' + (y - 12) + ' L' + (x + 12) + ',' + (y + 12) + ' M' + (x + 12) + ',' + (y - 12) + ' L' + (x - 12) + ',' + (y + 12), INK, 3) + '<circle cx="' + x + '" cy="' + y + '" r="10" fill="#86efac" stroke="' + INK + '" stroke-width="3"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(rect(48, 48, 26, 50, '#fecaca') + rect(80, 36, 26, 62, '#fecaca') + sep(126) + man(158, 64, '#fde68a') + man(190, 64, '#fde68a') + sep(222) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
   var figLinks = card(virus(70, 64) + sep(104) + arr(120, 156, 64, RD) + sep(172) + man(204, 64, OK) + sep(236) + tick(270, 62), 126);
-  var figRoutes = card([[52, 58], [68, 46], [72, 70], [88, 56]].map(function (p) { return dot(p[0], p[1], 5, '#38bdf8'); }).join('') + sep(110) + glass(144) + sep(178) + bug(214) + sep(262), 126);
-  var figHidden = card(man(68, 64, OK) + arr(90, 116, 64, BL) + clock(148) + arr(180, 206, 64, BL) + man(230, 64, SK) + sep(262), 126);
+  var figRoutes = centred([[52, 58], [68, 46], [72, 70], [88, 56]].map(function (p) { return dot(p[0], p[1], 5, '#38bdf8'); }).join('') + sep(110) + glass(144) + sep(178) + bug(214), 52);
+  var figHidden = centred(man(68, 64, OK) + arr(90, 116, 64, BL) + clock(148) + arr(180, 206, 64, BL) + man(230, 64, SK), 51);
 
   /* learning part 2 */
-  var figR = card(big(62, 82, 'R', RD, 46) + sep(96) + man(122, 64, SK) + arr(142, 164, 64, RD) + man(186, 64, SK) + man(218, 64, SK) + sep(248), 126);
-  var figOne = card(path('M48,94 Q92,92 104,30', RD, 6) + sep(124) + path('M146,62 H200', BL, 6) + sep(220) + path('M242,32 Q250,92 298,96', GN, 6) + sep(316), 126);
-  var figLevers = card(man(58, 64, OK) + path('M78,64 H112', '#94a3b8', 4) + man(132, 64, OK) + sep(164) + rect(186, 48, 44, 30, '#bae6fd', 8) + path('M186,54 L176,48 M230,54 L240,48', INK, 3) + sep(256) + path('M280,30 V44 M270,30 H290', INK, 4) + rect(272, 46, 16, 36, '#fff', 2) + path('M280,84 V102', INK, 3) + sep(304), 126);
+  var figR = centred(big(62, 82, 'R', RD, 46) + sep(96) + man(122, 64, SK) + arr(142, 164, 64, RD) + man(186, 64, SK) + man(218, 64, SK), 61);
+  var figOne = centred(path('M48,94 Q92,92 104,30', RD, 6) + sep(124) + path('M146,62 H200', BL, 6) + sep(220) + path('M242,32 Q250,92 298,96', GN, 6), 27);
+  var figLevers = centred(man(58, 64, OK) + path('M78,64 H112', '#94a3b8', 4) + man(132, 64, OK) + sep(164) + rect(186, 48, 44, 30, '#bae6fd', 8) + path('M186,54 L176,48 M230,54 L240,48', INK, 3) + sep(256) + path('M280,30 V44 M270,30 H290', INK, 4) + rect(272, 46, 16, 36, '#fff', 2) + path('M280,84 V102', INK, 3), 32);
 
   /* where you meet it */
   var figHome = card(bug(76) + sep(122) + '<path d="M142,92 L150,52 H190 L198,92 Z" fill="#fb923c" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + path('M150,50 H190', INK, 5) + sep(218) + tick(252, 62), 126);

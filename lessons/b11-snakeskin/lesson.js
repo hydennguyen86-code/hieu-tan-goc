@@ -74,21 +74,24 @@
   function layer(y, c, h) { return rect(56, y, 98, h, c, 1); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(skin() + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figScale = card(layer(72, SK, 34) + '<path d="M56,72 Q68,44 82,72 Q94,44 106,72 Q118,44 130,72 Q142,44 154,72 Z" fill="' + GY + '" stroke="' + INK + '" stroke-width="4"/>' + sep(172), 126);
-  var figGrow = card(rect(60, 50, 30, 16, OL, 8) + rect(108, 38, 44, 40, OL, 14) + path('M108,34 H152 M108,82 H152', RD, 5) + sep(172), 126);
-  var figNew = card(layer(26, GY, 18) + layer(56, YL, 18) + layer(80, SK, 28) + sep(172), 126);
+  var figScale = centred(layer(72, SK, 34) + '<path d="M56,72 Q68,44 82,72 Q94,44 106,72 Q118,44 130,72 Q142,44 154,72 Z" fill="' + GY + '" stroke="' + INK + '" stroke-width="4"/>', 95);
+  var figGrow = centred(rect(60, 50, 30, 16, OL, 8) + rect(108, 38, 44, 40, OL, 14) + path('M108,34 H152 M108,82 H152', RD, 5), 94);
+  var figNew = centred(layer(26, GY, 18) + layer(56, YL, 18) + layer(80, SK, 28), 95);
 
   /* learning part 2 */
-  var figFluid = card(layer(24, GY, 18) + layer(48, LB, 16) + layer(70, YL, 18) + ball(80, 56, 3, BL) + ball(104, 56, 3, BL) + ball(128, 56, 3, BL) + sep(172), 126);
-  var figRub = card(snake(OL) + eye(INK) + rect(156, 26, 8, 80, BR, 1) + sep(176), 126);
-  var figInside = card(path('M74,72 H100', INK, 19) + path('M74,72 H100', OL, 13) + '<ellipse cx="68" cy="72" rx="13" ry="11" fill="' + OL + '" stroke="' + INK + '" stroke-width="3"/><circle cx="65" cy="68" r="3" fill="' + INK + '"/>' + path('M100,58 Q136,50 150,72 Q136,94 100,86', '#94a3b8', 5) + path('M136,30 H100 M111,21 L99,30 L111,39', RD, 5) + sep(172), 126);
+  var figFluid = centred(layer(24, GY, 18) + layer(48, LB, 16) + layer(70, YL, 18) + ball(80, 56, 3, BL) + ball(104, 56, 3, BL) + ball(128, 56, 3, BL), 95);
+  var figRub = centred(snake(OL) + eye(INK) + rect(156, 26, 8, 80, BR, 1), 92);
+  var figInside = centred(path('M74,72 H100', INK, 19) + path('M74,72 H100', OL, 13) + '<ellipse cx="68" cy="72" rx="13" ry="11" fill="' + OL + '" stroke="' + INK + '" stroke-width="3"/><circle cx="65" cy="68" r="3" fill="' + INK + '"/>' + path('M100,58 Q136,50 150,72 Q136,94 100,86', '#94a3b8', 5) + path('M136,30 H100 M111,21 L99,30 L111,39', RD, 5), 97);
 
   /* learning part 3 */
-  var figOften = card(path('M60,92 Q74,74 88,92', INK, 11) + path('M60,92 Q74,74 88,92', OL, 6) + path('M104,96 Q114,58 128,80 Q140,102 152,62', INK, 15) + path('M104,96 Q114,58 128,80 Q140,102 152,62', OL, 9) + rect(62, 30, 8, 18, GY, 1) + rect(74, 30, 8, 18, GY, 1) + rect(86, 30, 8, 18, GY, 1) + rect(126, 26, 8, 18, GY, 1) + sep(172), 126);
-  var figHuman = card('<path d="M58,108 V70 Q104,50 150,70 V108 Z" fill="' + SK + '" stroke="' + INK + '" stroke-width="4"/>' + ball(74, 42, 3, SK) + ball(92, 32, 3, SK) + ball(112, 40, 3, SK) + ball(130, 28, 3, SK) + ball(138, 48, 3, SK) + sep(172), 126);
+  var figOften = centred(path('M60,92 Q74,74 88,92', INK, 11) + path('M60,92 Q74,74 88,92', OL, 6) + path('M104,96 Q114,58 128,80 Q140,102 152,62', INK, 15) + path('M104,96 Q114,58 128,80 Q140,102 152,62', OL, 9) + rect(62, 30, 8, 18, GY, 1) + rect(74, 30, 8, 18, GY, 1) + rect(86, 30, 8, 18, GY, 1) + rect(126, 26, 8, 18, GY, 1), 93);
+  var figHuman = centred('<path d="M58,108 V70 Q104,50 150,70 V108 Z" fill="' + SK + '" stroke="' + INK + '" stroke-width="4"/>' + ball(74, 42, 3, SK) + ball(92, 32, 3, SK) + ball(112, 40, 3, SK) + ball(130, 28, 3, SK) + ball(138, 48, 3, SK), 96);
 
   /* questions */
   var figC1 = card('<path d="M56,78 Q70,34 116,38 Q152,46 154,72 Q150,96 104,96 H56 Z" fill="' + OL + '" stroke="' + INK + '" stroke-width="4"/>' + ball(112, 60, 13, '#cbd5f5') + sep(172) + ques(286, 84), 126);

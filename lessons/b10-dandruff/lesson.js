@@ -75,21 +75,24 @@
   function face(x, y, c) { return ball(x, y, 17, SK) + path('M' + (x - 17) + ',' + (y - 4) + ' Q' + x + ',' + (y - 30) + ' ' + (x + 17) + ',' + (y - 4), INK, 8) + path(c ? 'M' + (x - 7) + ',' + (y + 8) + ' Q' + x + ',' + (y + 14) + ' ' + (x + 7) + ',' + (y + 8) : 'M' + (x - 7) + ',' + (y + 11) + ' Q' + x + ',' + (y + 5) + ' ' + (x + 7) + ',' + (y + 11), INK, 3); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card('<path d="M56,106 Q60,58 104,54 Q148,58 152,106 Z" fill="' + INK + '" stroke="' + INK + '" stroke-width="4"/>' + rect(74, 74, 7, 5, WH, 1, WH, 1) + rect(92, 68, 6, 5, WH, 1, WH, 1) + rect(116, 70, 7, 5, WH, 1, WH, 1) + rect(130, 82, 6, 5, WH, 1, WH, 1) + rect(84, 90, 6, 5, WH, 1, WH, 1) + ball(104, 34, 16, SK) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figShed = card(skin(70) + rect(62, 54, 20, 8, WH, 2) + rect(90, 54, 20, 8, WH, 2) + rect(118, 54, 20, 8, WH, 2) + rect(72, 32, 14, 6, WH, 2) + rect(108, 26, 14, 6, WH, 2) + path('M142,46 V22 M135,30 L142,21 L149,30', DG, 4) + sep(172), 126);
-  var figOil = card(skin(62) + path('M84,106 V18 M124,106 V18', INK, 6) + ball(104, 88, 11, YL) + drop(104, 48) + sep(172), 126);
-  var figYeast = card(skin(74) + yeast(72, 60) + yeast(100, 58) + yeast(128, 60) + yeast(86, 36) + yeast(116, 34) + sep(172), 126);
+  var figShed = centred(skin(70) + rect(62, 54, 20, 8, WH, 2) + rect(90, 54, 20, 8, WH, 2) + rect(118, 54, 20, 8, WH, 2) + rect(72, 32, 14, 6, WH, 2) + rect(108, 26, 14, 6, WH, 2) + path('M142,46 V22 M135,30 L142,21 L149,30', DG, 4), 96);
+  var figOil = centred(skin(62) + path('M84,106 V18 M124,106 V18', INK, 6) + ball(104, 88, 11, YL) + drop(104, 48), 96);
+  var figYeast = centred(skin(74) + yeast(72, 60) + yeast(100, 58) + yeast(128, 60) + yeast(86, 36) + yeast(116, 34), 96);
 
   /* learning part 2 */
-  var figCut = card(drop(74, 44) + path('M94,40 H112 M104,32 L113,40 L104,48', DG, 4) + path('M122,26 H150 M122,40 H150', BL, 5) + path('M122,54 L136,62 L150,54', RD, 5) + yeast(100, 92) + sep(172), 126);
-  var figIrritate = card(skin(66) + path('M68,24 L80,32 L92,24 M116,24 L128,32 L140,24', RD, 5) + path('M80,42 V56 M73,49 L80,57 L87,49 M128,42 V56 M121,49 L128,57 L135,49', RD, 4) + path('M66,88 Q76,78 86,88 Q96,98 106,88 Q116,78 126,88 Q136,98 144,88', RD, 4) + sep(172), 126);
-  var figFlake = card(skin(78) + '<path d="M66,50 L104,40 L140,48 L132,64 L92,68 Z" fill="' + WH + '" stroke="' + INK + '" stroke-width="4"/>' + path('M84,48 L90,66 M104,42 L110,66 M122,46 L124,64', GY, 3) + sep(172), 126);
+  var figCut = centred(drop(74, 44) + path('M94,40 H112 M104,32 L113,40 L104,48', DG, 4) + path('M122,26 H150 M122,40 H150', BL, 5) + path('M122,54 L136,62 L150,54', RD, 5) + yeast(100, 92), 91);
+  var figIrritate = centred(skin(66) + path('M68,24 L80,32 L92,24 M116,24 L128,32 L140,24', RD, 5) + path('M80,42 V56 M73,49 L80,57 L87,49 M128,42 V56 M121,49 L128,57 L135,49', RD, 4) + path('M66,88 Q76,78 86,88 Q96,98 106,88 Q116,78 126,88 Q136,98 144,88', RD, 4), 96);
+  var figFlake = centred(skin(78) + '<path d="M66,50 L104,40 L140,48 L132,64 L92,68 Z" fill="' + WH + '" stroke="' + INK + '" stroke-width="4"/>' + path('M84,48 L90,66 M104,42 L110,66 M122,46 L124,64', GY, 3), 96);
 
   /* learning part 3 */
-  var figFriends = card(face(78, 50, true) + face(130, 50, true) + path('M70,96 L78,104 L92,88 M122,96 L130,104 L144,88', GN, 5) + sep(172), 126);
-  var figCare = card(bottle(78, 24) + rect(110, 34, 36, 62, WH, 3) + path('M128,48 V82 M111,65 H145', RD, 8) + sep(172), 126);
+  var figFriends = centred(face(78, 50, true) + face(130, 50, true) + path('M70,96 L78,104 L92,88 M122,96 L130,104 L144,88', GN, 5), 96);
+  var figCare = centred(bottle(78, 24) + rect(110, 34, 36, 62, WH, 3) + path('M128,48 V82 M111,65 H145', RD, 8), 95);
 
   /* questions */
   var figC1 = card(ball(104, 26, 13, SK) + path('M104,40 V78 L90,108 M104,78 L118,108 M80,56 H128', INK, 6) + sep(172) + ques(286, 84), 126);

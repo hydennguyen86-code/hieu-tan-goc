@@ -79,21 +79,24 @@
   function bulb(x, on) { return ball(x, 54, 20, on ? '#fde047' : '#e2e8f0') + rect(x - 9, 75, 18, 17, EL, 2); }
   function tank(x) { return rect(x, 40, 40, 62, '#e2e8f0', 10) + rect(x + 14, 28, 12, 12, EL, 2); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(shape('M84,22 L112,74 Q84,86 56,74 Z', '#e2e8f0') + ball(84, 56, 8, '#93c5fd') + path('M66,86 V100 M84,90 V106 M102,86 V100', ORANGE, 4) + sep(134) + shape('M160,40 H198 L193,98 H165 Z', '#fff') + shape('M162,58 H196 L193,98 H165 Z', '#93c5fd') + sep(222) + big(310, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figFeed = card(arr(48, 78, 68, BL) + cell(88) + arr(170, 140, 68, RD) + sep(190) + bolt(220, 66) + sep(250), 126);
+  var figFeed = centred(arr(48, 78, 68, BL) + cell(88) + arr(170, 140, 68, RD) + sep(190) + bolt(220, 66), 60);
   var figAnode = card(big(64, 76, 'H₂', BL, 26) + arr(98, 119, 68, BL) + cell(126) + path('M133,32 V18 H180', GN, 4) + arr(136, 162, 84, ORANGE) + sep(192) + big(226, 76, 'H⁺', ORANGE, 28) + sep(258) + big(294, 76, 'e⁻', GN, 28), 126);
-  var figCathode = card(cell(52) + arr(132, 102, 68, RD) + big(162, 76, 'O₂', RD, 28) + sep(192) + drop(222, 66) + sep(252), 126);
+  var figCathode = centred(cell(52) + arr(132, 102, 68, RD) + big(162, 76, 'O₂', RD, 28) + sep(192) + drop(222, 66), 57);
 
   /* learning part 2 */
-  var figVolt = card(cell(56) + sep(120) + KL.svg.t(182, 76, '0,7 V', '0.7 V', { size: 30, weight: 800, fill: BL }) + sep(246), 126);
-  var figStack = card(cell(50) + cell(98) + cell(146) + path('M50,68 H42 V18 H196 V68 H188', INK, 3) + sep(212) + bolt(244, 66) + sep(276), 126);
-  var figHeat = card(rect(50, 44, 56, 40, '#fde047', 2) + rect(106, 44, 56, 40, '#fdba74', 2) + sep(182) + bolt(212, 66) + sep(240) + path('M262,92 Q254,78 262,64 Q270,50 262,36 M282,92 Q274,78 282,64 Q290,50 282,36', ORANGE, 5) + sep(306), 126);
+  var figVolt = centred(cell(56) + sep(120) + KL.svg.t(182, 76, '0,7 V', '0.7 V', { size: 30, weight: 800, fill: BL }), 62);
+  var figStack = centred(cell(50) + cell(98) + cell(146) + path('M50,68 H42 V18 H196 V68 H188', INK, 3) + sep(212) + bolt(244, 66), 51);
+  var figHeat = centred(rect(50, 44, 56, 40, '#fde047', 2) + rect(106, 44, 56, 40, '#fdba74', 2) + sep(182) + bolt(212, 66) + sep(240) + path('M262,92 Q254,78 262,64 Q270,50 262,36 M282,92 Q274,78 282,64 Q290,50 282,36', ORANGE, 5), 32);
 
   /* learning part 3 */
-  var figSource = card(rect(50, 64, 52, 38, EL, 2) + rect(58, 40, 12, 24, '#64748b', 1) + ball(72, 26, 7, '#cbd5e1') + ball(88, 20, 8, '#cbd5e1') + sep(122) + path('M160,104 V56', INK, 5) + path('M160,56 V24 M160,56 L186,72 M160,56 L134,72', BL, 6) + ball(160, 56, 5, '#fff') + sep(206), 126);
-  var figTank = card(tank(60) + sep(122) + ball(156, 64, 17, '#fff') + path('M156,64 L166,53', RD, 4) + sep(190) + path('M216,100 Q196,78 214,58 Q218,70 224,66 Q222,42 236,28 Q236,50 248,66 Q258,86 238,100 Z', ORANGE, 4) + sep(270), 126);
+  var figSource = centred(rect(50, 64, 52, 38, EL, 2) + rect(58, 40, 12, 24, '#64748b', 1) + ball(72, 26, 7, '#cbd5e1') + ball(88, 20, 8, '#cbd5e1') + sep(122) + path('M160,104 V56', INK, 5) + path('M160,56 V24 M160,56 L186,72 M160,56 L134,72', BL, 6) + ball(160, 56, 5, '#fff'), 81);
+  var figTank = centred(tank(60) + sep(122) + ball(156, 64, 17, '#fff') + path('M156,64 L166,53', RD, 4) + sep(190) + path('M216,100 Q196,78 214,58 Q218,70 224,66 Q222,42 236,28 Q236,50 248,66 Q258,86 238,100 Z', ORANGE, 4), 44);
 
   /* questions */
   var figC1 = card(arr(48, 78, 68, BL) + cell(88) + path('M150,68 H176', '#94a3b8', 4) + cross(188, 68, 8) + sep(212) + big(320, 84, '?', RED, 54), 126);

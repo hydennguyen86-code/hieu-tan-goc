@@ -73,21 +73,24 @@
   function bike(x, y, X2, Y2, c) { return path('M' + x + ',' + y + ' L' + ((x + X2) / 2) + ',' + ((y + Y2) / 2 - 12) + ' L' + X2 + ',' + Y2, c, 4) + ball(x, y, 8, WH) + ball(X2, Y2, 8, WH) + ball((x + X2) / 2, (y + Y2) / 2 - 24, 7, SK); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(path('M56,110 L156,50 V110 Z', BR, 5) + bike(70, 86, 92, 73, RD) + bike(114, 60, 136, 47, BL) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figRhythm = card(gear(104, 62, 24, 14, GY) + path('M104,62 L128,86 M120,90 H138', INK, 6) + path('M66,60 Q66,24 100,20 M90,12 L101,20 L92,29', GN, 4) + sep(172), 126);
-  var figTeeth = card(drive(26, 12) + sep(172), 126);
-  var figShift = card(rect(84, 22, 8, 80, OR) + rect(98, 34, 8, 56, OR) + rect(112, 44, 8, 36, OR) + path('M66,62 H142', INK, 6) + path('M142,30 H126 M133,22 L125,30 L133,38', GN, 4) + sep(172), 126);
+  var figRhythm = centred(gear(104, 62, 24, 14, GY) + path('M104,62 L128,86 M120,90 H138', INK, 6) + path('M66,60 Q66,24 100,20 M90,12 L101,20 L92,29', GN, 4), 98);
+  var figTeeth = centred(drive(26, 12), 98);
+  var figShift = centred(rect(84, 22, 8, 80, OR) + rect(98, 34, 8, 56, OR) + rect(112, 44, 8, 36, OR) + path('M66,62 H142', INK, 6) + path('M142,30 H126 M133,22 L125,30 L133,38', GN, 4), 96);
 
   /* learning part 2 */
-  var figEasy = card(drive(18, 26) + sep(172), 126);
-  var figTrade = card(path('M70,30 V52 M62,44 L70,53 L78,44', RD, 5) + path('M96,40 H150 M142,32 L151,40 L142,48', BL, 5) + path('M70,66 V104 M58,92 L70,105 L82,92', RD, 9) + path('M96,86 H122 M114,78 L123,86 L114,94', BL, 5) + sep(172), 126);
-  var figHard = card(drive(28, 10) + sep(172), 126);
+  var figEasy = centred(drive(18, 26), 87);
+  var figTrade = centred(path('M70,30 V52 M62,44 L70,53 L78,44', RD, 5) + path('M96,40 H150 M142,32 L151,40 L142,48', BL, 5) + path('M70,66 V104 M58,92 L70,105 L82,92', RD, 9) + path('M96,86 H122 M114,78 L123,86 L114,94', BL, 5), 97);
+  var figHard = centred(drive(28, 10), 100);
 
   /* learning part 3 */
-  var figPower = card(path('M58,104 L92,104 L124,60 H152', BR, 6) + gear(82, 40, 16, 12, GY) + path('M112,26 Q134,14 144,34 M136,32 L145,36 L148,26', GN, 4) + sep(172), 126);
-  var figEarly = card(path('M56,104 H100 L152,58', BR, 6) + bike(66, 92, 86, 92, BL) + path('M104,34 V56 M97,49 L104,57 L111,49', GN, 5) + sep(172), 126);
+  var figPower = centred(path('M58,104 L92,104 L124,60 H152', BR, 6) + gear(82, 40, 16, 12, GY) + path('M112,26 Q134,14 144,34 M136,32 L145,36 L148,26', GN, 4), 95);
+  var figEarly = centred(path('M56,104 H100 L152,58', BR, 6) + bike(66, 92, 86, 92, BL) + path('M104,34 V56 M97,49 L104,57 L111,49', GN, 5), 96);
 
   /* questions */
   var figC1 = card(path('M82,29 L136,45 M82,91 L136,75', DG, 3) + gear(82, 60, 26, 14, GY) + gear(136, 60, 10, 8, OR) + sep(172) + ques(286, 84), 126);

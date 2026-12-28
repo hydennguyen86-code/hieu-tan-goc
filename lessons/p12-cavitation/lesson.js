@@ -74,21 +74,24 @@
   function inward(x, y) { return path('M' + (x - 42) + ',' + y + ' H' + (x - 24) + ' M' + (x - 30) + ',' + (y - 6) + ' L' + (x - 23) + ',' + y + ' L' + (x - 30) + ',' + (y + 6) + ' M' + (x + 42) + ',' + y + ' H' + (x + 24) + ' M' + (x + 30) + ',' + (y - 6) + ' L' + (x + 23) + ',' + y + ' L' + (x + 30) + ',' + (y + 6) + ' M' + x + ',' + (y - 44) + ' V' + (y - 24) + ' M' + (x - 6) + ',' + (y - 30) + ' L' + x + ',' + (y - 23) + ' L' + (x + 6) + ',' + (y - 30) + ' M' + x + ',' + (y + 44) + ' V' + (y + 24) + ' M' + (x - 6) + ',' + (y + 30) + ' L' + x + ',' + (y + 23) + ' L' + (x + 6) + ',' + (y + 30), BL, 4); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(claw(88, 66, true) + path('M64,82 L56,104 M78,84 L74,106', INK, 4) + ball(68, 58, 3, INK) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figPush = card(glass(104, 56, LB) + path('M84,14 V40 M77,33 L84,41 L91,33 M124,14 V40 M117,33 L124,41 L131,33', RD, 4) + path('M104,66 V48 M97,55 L104,47 L111,55', BL, 4) + sep(172), 126);
-  var figPump = card(rect(66, 24, 76, 84, WH, 10) + glass(104, 52, LB) + ball(98, 76, 4, WH) + ball(112, 84, 4, WH) + ball(106, 92, 4, WH) + path('M124,24 V12 H146', DG, 5) + sep(172), 126);
-  var figFast = card(path('M56,36 Q104,62 152,36 M56,92 Q104,66 152,92', INK, 5) + path('M60,64 H78 M88,64 H122 M114,57 L123,64 L114,71 M132,64 H148', BL, 4) + sep(172), 126);
+  var figPush = centred(glass(104, 56, LB) + path('M84,14 V40 M77,33 L84,41 L91,33 M124,14 V40 M117,33 L124,41 L131,33', RD, 4) + path('M104,66 V48 M97,55 L104,47 L111,55', BL, 4), 96);
+  var figPump = centred(rect(66, 24, 76, 84, WH, 10) + glass(104, 52, LB) + ball(98, 76, 4, WH) + ball(112, 84, 4, WH) + ball(106, 92, 4, WH) + path('M124,24 V12 H146', DG, 5), 94);
+  var figFast = centred(path('M56,36 Q104,62 152,36 M56,92 Q104,66 152,92', INK, 5) + path('M60,64 H78 M88,64 H122 M114,57 L123,64 L114,71 M132,64 H148', BL, 4), 96);
 
   /* learning part 2 */
-  var figBorn = card(claw(82, 64, false) + ball(140, 63, 13, WH) + sep(172), 126);
-  var figCrush = card(inward(104, 63) + ball(104, 63, 13, WH) + sep(172), 126);
-  var figFlash = card(path('M104,18 V40 M104,86 V108 M60,63 H82 M126,63 H148 M74,33 L88,47 M120,79 L134,93 M134,33 L120,47 M88,79 L74,93', '#f59e0b', 5) + ball(104, 63, 9, YL) + sep(172), 126);
+  var figBorn = centred(claw(82, 64, false) + ball(140, 63, 13, WH), 96);
+  var figCrush = centred(inward(104, 63) + ball(104, 63, 13, WH), 96);
+  var figFlash = centred(path('M104,18 V40 M104,86 V108 M60,63 H82 M126,63 H148 M74,33 L88,47 M120,79 L134,93 M134,33 L120,47 M88,79 L74,93', '#f59e0b', 5) + ball(104, 63, 9, YL), 96);
 
   /* learning part 3 */
-  var figShip = card(prop(104, 60) + ball(70, 34, 4, WH) + ball(60, 46, 5, WH) + ball(140, 34, 4, WH) + ball(148, 46, 5, WH) + sep(172), 126);
-  var figClean = card(path('M58,40 V106 H150 V40', INK, 5) + rect(61, 56, 86, 47, LB, 1, LB, 1) + '<circle cx="86" cy="80" r="13" fill="' + WH + '" stroke="' + INK + '" stroke-width="4"/><circle cx="122" cy="80" r="13" fill="' + WH + '" stroke="' + INK + '" stroke-width="4"/>' + path('M99,80 H109', INK, 4) + ball(70, 66, 3, WH) + ball(104, 64, 3, WH) + ball(140, 66, 3, WH) + sep(172), 126);
+  var figShip = centred(prop(104, 60) + ball(70, 34, 4, WH) + ball(60, 46, 5, WH) + ball(140, 34, 4, WH) + ball(148, 46, 5, WH), 96);
+  var figClean = centred(path('M58,40 V106 H150 V40', INK, 5) + rect(61, 56, 86, 47, LB, 1, LB, 1) + '<circle cx="86" cy="80" r="13" fill="' + WH + '" stroke="' + INK + '" stroke-width="4"/><circle cx="122" cy="80" r="13" fill="' + WH + '" stroke="' + INK + '" stroke-width="4"/>' + path('M99,80 H109', INK, 4) + ball(70, 66, 3, WH) + ball(104, 64, 3, WH) + ball(140, 66, 3, WH), 96);
 
   /* questions */
   var figC1 = card(glass(84, 52, LB) + ball(78, 78, 4, WH) + ball(90, 88, 4, WH) + rect(120, 50, 24, 44, SK, 8) + sep(172) + ques(286, 84), 126);

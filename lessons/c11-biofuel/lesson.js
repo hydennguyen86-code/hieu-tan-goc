@@ -79,21 +79,24 @@
   function leaf(x, y) { return path('M' + x + ',' + (y + 30) + ' V' + (y - 4), '#15803d', 5) + shape('M' + x + ',' + (y + 4) + ' Q' + (x + 8) + ',' + (y - 24) + ' ' + (x + 28) + ',' + (y - 20) + ' Q' + (x + 26) + ',' + (y + 2) + ' ' + x + ',' + (y + 4) + ' Z', '#4ade80') + shape('M' + x + ',' + (y + 16) + ' Q' + (x - 8) + ',' + (y - 10) + ' ' + (x - 28) + ',' + (y - 6) + ' Q' + (x - 26) + ',' + (y + 14) + ' ' + x + ',' + (y + 16) + ' Z', '#4ade80'); }
   function bus(x, y) { return rect(x, y, 64, 34, OIL, 5) + rect(x + 8, y + 7, 13, 11, '#e0f2fe', 2) + rect(x + 26, y + 7, 13, 11, '#e0f2fe', 2) + rect(x + 44, y + 7, 13, 11, '#e0f2fe', 2) + ball(x + 15, y + 37, 7, '#334155') + ball(x + 49, y + 37, 7, '#334155'); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(bus(50, 46) + sep(134) + rect(154, 52, 34, 44, '#fecaca', 3) + path('M160,50 V32 M168,50 V28 M176,50 V32 M184,50 V36', OIL, 6) + sep(208) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figFat = card(fat(48) + sep(134) + drop(160, 64, OIL) + sep(186), 126);
-  var figSwap = card(rect(48, 32, 12, 66, '#93c5fd', 4) + path('M68,64 H84 M76,56 V72', INK, 4) + tail(102, 38, 6) + ball(98, 38, 5, RD) + tail(102, 60, 6) + ball(98, 60, 5, RD) + tail(102, 82, 6) + ball(98, 82, 5, RD) + sep(174), 126);
-  var figLayer = card(rect(52, 28, 60, 34, OIL, 3) + rect(52, 62, 60, 34, '#bfdbfe', 3) + sep(130) + path('M150,40 V72 M142,62 L150,74 L158,62', BL, 5) + sep(174), 126);
+  var figFat = centred(fat(48) + sep(134) + drop(160, 64, OIL), 89);
+  var figSwap = centred(rect(48, 32, 12, 66, '#93c5fd', 4) + path('M68,64 H84 M76,56 V72', INK, 4) + tail(102, 38, 6) + ball(98, 38, 5, RD) + tail(102, 60, 6) + ball(98, 60, 5, RD) + tail(102, 82, 6) + ball(98, 82, 5, RD), 98);
+  var figLayer = centred(rect(52, 28, 60, 34, OIL, 3) + rect(52, 62, 60, 34, '#bfdbfe', 3) + sep(130) + path('M150,40 V72 M142,62 L150,74 L158,62', BL, 5), 95);
 
   /* learning part 2 */
-  var figWet = card(coal(74, 78) + path('M62,52 Q56,44 62,36 M78,52 Q72,44 78,36', '#60a5fa', 4) + sep(112) + big(142, 74, 'CO', RD, 30) + big(183, 74, '+', INK, 28) + big(223, 74, 'H₂', BL, 30) + sep(256), 126);
-  var figDry = card(coal(74, 78) + arr(50, 96, 42, '#94a3b8') + sep(112) + big(142, 74, 'CO', RD, 30) + big(183, 74, '+', INK, 28) + big(223, 74, 'N₂', '#64748b', 30) + sep(256), 126);
-  var figSyn = card(big(66, 74, 'CO', RD, 26) + big(112, 74, 'H₂', BL, 26) + sep(138) + arr(152, 182, 64, INK) + sep(196) + rect(214, 40, 34, 56, '#ddd6fe', 5) + rect(222, 28, 18, 12, '#94a3b8', 2) + sep(266), 126);
+  var figWet = centred(coal(74, 78) + path('M62,52 Q56,44 62,36 M78,52 Q72,44 78,36', '#60a5fa', 4) + sep(112) + big(142, 74, 'CO', RD, 30) + big(183, 74, '+', INK, 28) + big(223, 74, 'H₂', BL, 30), 55);
+  var figDry = centred(coal(74, 78) + arr(50, 96, 42, '#94a3b8') + sep(112) + big(142, 74, 'CO', RD, 30) + big(183, 74, '+', INK, 28) + big(223, 74, 'N₂', '#64748b', 30), 56);
+  var figSyn = centred(big(66, 74, 'CO', RD, 26) + big(112, 74, 'H₂', BL, 26) + sep(138) + arr(152, 182, 64, INK) + sep(196) + rect(214, 40, 34, 56, '#ddd6fe', 5) + rect(222, 28, 18, 12, '#94a3b8', 2), 53);
 
   /* choosing */
-  var figLoop = card(leaf(84, 60) + sep(128) + big(168, 60, 'CO₂', '#64748b', 28) + path('M196,80 H146 M154,73 L144,80 L154,87', GN, 4) + sep(210) + bus(228, 46) + sep(308), 126);
-  var figPrice = card(path('M48,96 H112 M56,96 Q62,60 54,44 M72,96 Q74,56 80,40 M88,96 Q86,60 96,46 M104,96 Q104,66 112,56', GN, 5) + sep(130) + path('M164,34 V94 M138,49 L190,79 M190,49 L138,79', '#60a5fa', 5) + sep(208), 126);
+  var figLoop = centred(leaf(84, 60) + sep(128) + big(168, 60, 'CO₂', '#64748b', 28) + path('M196,80 H146 M154,73 L144,80 L154,87', GN, 4) + sep(210) + bus(228, 46), 26);
+  var figPrice = centred(path('M48,96 H112 M56,96 Q62,60 54,44 M72,96 Q74,56 80,40 M88,96 Q86,60 96,46 M104,96 Q104,66 112,56', GN, 5) + sep(130) + path('M164,34 V94 M138,49 L190,79 M190,49 L138,79', '#60a5fa', 5), 81);
 
   /* questions */
   var figC1 = card(path('M52,56 H96 M88,49 L98,56 M98,74 H54 M62,81 L52,74', INK, 5) + sep(114) + big(174, 74, 'CH₃OH', BL, 28) + sep(234) + big(334, 84, '?', RED, 54), 126);

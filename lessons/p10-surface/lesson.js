@@ -78,21 +78,24 @@
   function pipe(x, w, top, bend, c) { return flat('M' + (x - 34) + ',84 H' + (x + 34) + ' V108 H' + (x - 34) + ' Z', c) + '<rect x="' + (x - w) + '" y="20" width="' + (2 * w) + '" height="80" fill="#fff"/>' + flat('M' + (x - w) + ',' + (top - bend) + ' Q' + x + ',' + (top + bend) + ' ' + (x + w) + ',' + (top - bend) + ' V100 H' + (x - w) + ' Z', c) + path('M' + (x - w) + ',20 V100 M' + (x + w) + ',20 V100', INK, 3) + path('M' + (x - 36) + ',72 V109 H' + (x + 36) + ' V72', INK, 3); }
   function glass(x) { return flat('M' + (x - 34) + ',44 Q' + x + ',26 ' + (x + 34) + ',44 L' + (x + 28) + ',106 H' + (x - 28) + ' Z', WT) + path('M' + (x - 34) + ',44 Q' + x + ',26 ' + (x + 34) + ',44', BL, 4) + path('M' + (x - 34) + ',44 L' + (x - 28) + ',107 H' + (x + 28) + ' L' + (x + 34) + ',44', INK, 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(glass(92) + clip(84, 96) + clip(98, 80) + clip(88, 64) + sep(148) + clip(190, 52) + va(190, 68, 96, RD) + sep(232) + big(320, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figPull = card(flat('M46,40 H186 V108 H46 Z', WT) + ball(82, 40, 9, BL) + arr(94, 114, 40, RD) + arr(70, 50, 40, RD) + va(82, 52, 72, RD) + ball(148, 80, 9, BL) + arr(160, 178, 80, GN) + arr(136, 118, 80, GN) + va(148, 68, 50, GN) + va(148, 92, 106, GN) + sep(206), 126);
-  var figDrop = card(rect(50, 46, 60, 36, WT, 2) + arr(124, 152, 64, INK) + ball(192, 64, 25, WT) + sep(238), 126);
+  var figPull = centred(flat('M46,40 H186 V108 H46 Z', WT) + ball(82, 40, 9, BL) + arr(94, 114, 40, RD) + arr(70, 50, 40, RD) + va(82, 52, 72, RD) + ball(148, 80, 9, BL) + arr(160, 178, 80, GN) + arr(136, 118, 80, GN) + va(148, 68, 50, GN) + va(148, 92, 106, GN), 84);
+  var figDrop = centred(rect(50, 46, 60, 36, WT, 2) + arr(124, 152, 64, INK) + ball(192, 64, 25, WT), 67);
   var figForce = card(flat('M46,20 H194 V108 H46 Z', WT) + path('M62,64 H178', INK, 7) + va(84, 54, 28, RD) + va(120, 54, 28, RD) + va(156, 54, 28, RD) + va(84, 74, 100, RD) + va(120, 74, 100, RD) + va(156, 74, 100, RD) + sep(212) + big(304, 76, 'F = σ·l', BL, 32), 126);
 
   /* learning part 2 */
-  var figWet = card(pipe(90, 13, 48, 6, '#93c5fd') + sep(144) + va(176, 92, 40, GN) + sep(208), 126);
-  var figMerc = card(pipe(90, 13, 94, -5, '#94a3b8') + sep(144) + va(176, 40, 92, ORANGE) + sep(208), 126);
-  var figThin = card(pipe(90, 20, 68, 5, '#93c5fd') + sep(140) + pipe(190, 7, 36, 4, '#93c5fd') + sep(240), 126);
+  var figWet = centred(pipe(90, 13, 48, 6, '#93c5fd') + sep(144) + va(176, 92, 40, GN), 81);
+  var figMerc = centred(pipe(90, 13, 94, -5, '#94a3b8') + sep(144) + va(176, 40, 92, ORANGE), 81);
+  var figThin = centred(pipe(90, 20, 68, 5, '#93c5fd') + sep(140) + pipe(190, 7, 36, 4, '#93c5fd'), 60);
 
   /* learning part 3 */
-  var figSoap = card(flat('M50,64 H190 V106 H50 Z', WT) + ball(64, 62, 7, ORANGE) + path('M64,70 V88', ORANGE, 4) + ball(96, 62, 7, ORANGE) + path('M96,70 V88', ORANGE, 4) + ball(128, 62, 7, ORANGE) + path('M128,70 V88', ORANGE, 4) + ball(160, 62, 7, ORANGE) + path('M160,70 V88', ORANGE, 4) + sep(208), 126);
-  var figLung = card(path('M90,22 V44 M90,44 L70,58 M90,44 L110,58', INK, 5) + ball(64, 76, 19, '#fecaca') + ball(116, 76, 19, '#fecaca') + sep(154) + ball(196, 64, 24, '#fecaca') + '<circle cx="196" cy="64" r="16" fill="none" stroke="' + ORANGE + '" stroke-width="4"/>' + sep(238), 126);
+  var figSoap = centred(flat('M50,64 H190 V106 H50 Z', WT) + ball(64, 62, 7, ORANGE) + path('M64,70 V88', ORANGE, 4) + ball(96, 62, 7, ORANGE) + path('M96,70 V88', ORANGE, 4) + ball(128, 62, 7, ORANGE) + path('M128,70 V88', ORANGE, 4) + ball(160, 62, 7, ORANGE) + path('M160,70 V88', ORANGE, 4), 80);
+  var figLung = centred(path('M90,22 V44 M90,44 L70,58 M90,44 L110,58', INK, 5) + ball(64, 76, 19, '#fecaca') + ball(116, 76, 19, '#fecaca') + sep(154) + ball(196, 64, 24, '#fecaca') + '<circle cx="196" cy="64" r="16" fill="none" stroke="' + ORANGE + '" stroke-width="4"/>', 68);
 
   /* questions */
   var figC1 = card(rect(50, 32, 86, 64, '#1e293b', 10) + ball(80, 64, 3, '#fde68a') + ball(110, 48, 3, '#fde68a') + ball(118, 80, 3, '#fde68a') + sep(156) + man(188, 42) + sep(220) + big(320, 84, '?', RED, 54), 126);

@@ -73,21 +73,24 @@
   function tube(w) { return path('M76,20 V96', PK, 34) + path('M76,74 H140', INK, w + 6) + path('M76,74 H138', PK, w); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(path('M54,104 H154', LB, 10) + '<path d="M62,98 Q104,18 146,98 Z" fill="' + RD + '" stroke="' + INK + '" stroke-width="4"/>' + path('M104,52 V76 M92,64 H116', WH, 7) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figWhere = card(belly() + path('M82,94 V78', PK, 12) + path('M82,90 L94,100', RD, 6) + sep(172), 126);
-  var figBlind = card(tube(16) + sep(172), 126);
-  var figGuard = card(path('M58,46 H150 M58,92 H150', PK, 12) + ball(76, 46, 8, LB) + ball(104, 46, 8, LB) + ball(132, 46, 8, LB) + bug(84, 69, GN) + bug(106, 71, GN) + bug(130, 68, GN) + sep(172), 126);
+  var figWhere = centred(belly() + path('M82,94 V78', PK, 12) + path('M82,90 L94,100', RD, 6), 96);
+  var figBlind = centred(tube(16), 95);
+  var figGuard = centred(path('M58,46 H150 M58,92 H150', PK, 12) + ball(76, 46, 8, LB) + ball(104, 46, 8, LB) + ball(132, 46, 8, LB) + bug(84, 69, GN) + bug(106, 71, GN) + bug(130, 68, GN), 96);
 
   /* learning part 2 */
-  var figSwell = card(tube(30) + ball(98, 74, 9, BR) + bug(114, 68, GN) + bug(126, 78, GN) + bug(114, 83, GN) + sep(172), 126);
-  var figMove = card(belly() + path('M104,62 L86,88', RD, 5) + ball(84, 90, 8, RD) + sep(172), 126);
-  var figBurst = card(tube(30) + ball(98, 74, 9, BR) + path('M134,58 L146,46 M142,74 H156 M134,90 L146,102', RD, 5) + sep(172), 126);
+  var figSwell = centred(tube(30) + ball(98, 74, 9, BR) + bug(114, 68, GN) + bug(126, 78, GN) + bug(114, 83, GN), 92);
+  var figMove = centred(belly() + path('M104,62 L86,88', RD, 5) + ball(84, 90, 8, RD), 96);
+  var figBurst = centred(tube(30) + ball(98, 74, 9, BR) + path('M134,58 L146,46 M142,74 H156 M134,90 L146,102', RD, 5), 92);
 
   /* learning part 3 */
-  var figSafe = card('<path d="M62,64 L104,24 L146,64 V106 H62 Z" fill="' + WH + '" stroke="' + INK + '" stroke-width="4"/>' + bug(84, 82, GN) + bug(104, 76, GN) + bug(124, 84, GN) + bug(94, 95, GN) + bug(114, 95, GN) + sep(172), 126);
-  var figWell = card(belly() + path('M76,84 L90,94', DG, 4) + path('M112,92 L120,100 L138,82', GN, 6) + sep(172), 126);
+  var figSafe = centred('<path d="M62,64 L104,24 L146,64 V106 H62 Z" fill="' + WH + '" stroke="' + INK + '" stroke-width="4"/>' + bug(84, 82, GN) + bug(104, 76, GN) + bug(124, 84, GN) + bug(94, 95, GN) + bug(114, 95, GN), 96);
+  var figWell = centred(belly() + path('M76,84 L90,94', DG, 4) + path('M112,92 L120,100 L138,82', GN, 6), 96);
 
   /* questions */
   var figC1 = card(tube(16) + ball(98, 74, 7, BR) + sep(172) + ques(286, 84), 126);

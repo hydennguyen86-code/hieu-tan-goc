@@ -77,21 +77,24 @@
   function oil(x, lid) { return '<path d="M' + (x - 8) + ',28 H' + (x + 8) + ' V42 Q' + (x + 20) + ',48 ' + (x + 20) + ',60 V102 H' + (x - 20) + ' V60 Q' + (x - 20) + ',48 ' + (x - 8) + ',42 Z" fill="' + OILC + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + (lid === false ? '' : rect(x - 11, 20, 22, 11, '#475569', 2)); }
   function sun(x, y) { return ball(x, y, 13, '#fde047') + path('M' + x + ',' + (y - 18) + ' V' + (y - 25) + ' M' + (x + 18) + ',' + y + ' H' + (x + 25) + ' M' + (x - 18) + ',' + y + ' H' + (x - 25) + ' M' + x + ',' + (y + 18) + ' V' + (y + 25), '#eab308', 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(oil(72) + sep(108) + '<path d="M140,38 Q160,72 152,86 Q140,98 128,86 Q120,72 140,38 Z" fill="#fb923c" stroke="' + INK + '" stroke-width="3"/>' + sep(172) + '<circle cx="208" cy="64" r="22" fill="#fff" stroke="' + INK + '" stroke-width="4"/>' + path('M208,52 V64 H217', INK, 4) + sep(244) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figStory = card(ball(60, 64, 14, '#e2e8f0') + path('M75,64 H89', INK, 5) + ball(104, 64, 14, '#fde68a') + sep(134) + ball(162, 64, 14, '#e2e8f0') + ball(214, 64, 14, '#fde68a') + sep(244) + ball(272, 64, 14, '#e2e8f0') + path('M287,64 H301', GN, 6) + ball(316, 64, 14, '#c4b5fd') + sep(346), 126);
-  var figEven = card(ball(62, 64, 15, '#fde68a') + el(82, 58) + el(92, 70) + ball(112, 64, 15, '#fde68a') + sep(142) + ball(172, 64, 15, '#fde68a') + el(196, 64) + path('M212,40 V88', RD, 5) + el(228, 64) + ball(252, 64, 15, '#fde68a') + sep(282), 126);
-  var figUneven = card(ball(62, 64, 15, '#e2e8f0') + el(82, 58) + el(92, 70) + ball(112, 64, 15, '#fde68a') + sep(142) + plus(174, 64, 15) + path('M206,40 V88', RD, 5) + el(222, 56) + el(222, 72) + minus(248, 64, 15) + sep(280), 126);
+  var figStory = centred(ball(60, 64, 14, '#e2e8f0') + path('M75,64 H89', INK, 5) + ball(104, 64, 14, '#fde68a') + sep(134) + ball(162, 64, 14, '#e2e8f0') + ball(214, 64, 14, '#fde68a') + sep(244) + ball(272, 64, 14, '#e2e8f0') + path('M287,64 H301', GN, 6) + ball(316, 64, 14, '#c4b5fd'), 12);
+  var figEven = centred(ball(62, 64, 15, '#fde68a') + el(82, 58) + el(92, 70) + ball(112, 64, 15, '#fde68a') + sep(142) + ball(172, 64, 15, '#fde68a') + el(196, 64) + path('M212,40 V88', RD, 5) + el(228, 64) + ball(252, 64, 15, '#fde68a'), 43);
+  var figUneven = centred(ball(62, 64, 15, '#e2e8f0') + el(82, 58) + el(92, 70) + ball(112, 64, 15, '#fde68a') + sep(142) + plus(174, 64, 15) + path('M206,40 V88', RD, 5) + el(222, 56) + el(222, 72) + minus(248, 64, 15), 45);
 
   /* learning part 2 */
   var figNu = card(minus(66, 64, 17) + el(90, 56) + el(90, 72) + arr(102, 134, 64, INK) + plus(162, 64, 17) + sep(196) + tick(230, 62), 126);
   var figEl = card(plus(66, 64, 17) + arr(94, 126, 64, INK) + el(142, 56) + el(142, 72) + minus(166, 64, 17) + sep(200) + tick(234, 62), 126);
-  var figSwap = card(minus(60, 64, 14) + arr(80, 100, 64, INK) + ball(122, 64, 14, '#e2e8f0') + path('M137,64 H149', INK, 5) + ball(164, 64, 14, '#fb923c') + sep(194) + minus(220, 64, 14) + path('M235,64 H247', GN, 6) + ball(262, 64, 14, '#e2e8f0') + arr(286, 306, 64, INK) + ball(328, 64, 14, '#fb923c') + sep(356), 126);
+  var figSwap = centred(minus(60, 64, 14) + arr(80, 100, 64, INK) + ball(122, 64, 14, '#e2e8f0') + path('M137,64 H149', INK, 5) + ball(164, 64, 14, '#fb923c') + sep(194) + minus(220, 64, 14) + path('M235,64 H247', GN, 6) + ball(262, 64, 14, '#e2e8f0') + arr(286, 306, 64, INK) + ball(328, 64, 14, '#fb923c'), 6);
 
   /* where you meet it */
-  var figPlastic = card([52, 74, 96, 118, 140, 162].map(function (x, i) { return ball(x, i % 2 ? 72 : 56, 11, '#86efac'); }).join('') + sep(186) + '<path d="M206,44 H250 L244,102 H212 Z" fill="#bbf7d0" stroke="' + INK + '" stroke-width="3"/>' + path('M216,44 Q216,26 228,26 Q240,26 240,44', INK, 4) + sep(270), 126);
-  var figDrug = card('<ellipse cx="74" cy="64" rx="26" ry="16" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + path('M74,49 V79', INK, 3) + sep(118) + arr(132, 160, 64, INK) + sep(174) + '<path d="M194,34 H250 V94 H194 V76 H214 V52 H194 Z" fill="#c4b5fd" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + ball(204, 64, 10, '#fff') + sep(268), 126);
+  var figPlastic = centred([52, 74, 96, 118, 140, 162].map(function (x, i) { return ball(x, i % 2 ? 72 : 56, 11, '#86efac'); }).join('') + sep(186) + '<path d="M206,44 H250 L244,102 H212 Z" fill="#bbf7d0" stroke="' + INK + '" stroke-width="3"/>' + path('M216,44 Q216,26 228,26 Q240,26 240,44', INK, 4), 55);
+  var figDrug = centred('<ellipse cx="74" cy="64" rx="26" ry="16" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + path('M74,49 V79', INK, 3) + sep(118) + arr(132, 160, 64, INK) + sep(174) + '<path d="M194,34 H250 V94 H194 V76 H214 V52 H194 Z" fill="#c4b5fd" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' + ball(204, 64, 10, '#fff'), 51);
 
   /* questions */
   var figC1 = card(rect(48, 40, 52, 60, '#334155', 4) + sep(118) + rect(186, 40, 48, 60, '#e0f2fe', 4) + sun(150, 52) + sep(252) + big(334, 84, '?', RED, 54), 126);

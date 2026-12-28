@@ -75,21 +75,24 @@
   function row(y, n, step, c) { var s = '', i; for (i = 0; i < n; i++) s += ball(64 + i * step, y, 6, c); return s; }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(bug(68, 34) + bug(104, 34) + bug(140, 34) + bug(86, 80) + bug(122, 80) + sep(174) + ques(287, 84), 126);
 
   /* learning part 1 */
-  var figRoot = card(ground(34) + path('M100,34 V58 M100,44 L76,66 M100,48 L126,70', BR, 4) + grub(74, 82) + grub(128, 86) + sep(168), 126);
-  var figUp = card(ground(72) + grub(80, 96) + path('M116,98 V46 M106,58 L116,45 L126,58', RD, 5) + bug(80, 38) + sep(168), 126);
-  var figFull = card(bird(84, 40) + bug(68, 82) + bug(102, 82) + bug(136, 82) + bug(136, 34) + sep(172), 126);
+  var figRoot = centred(ground(34) + path('M100,34 V58 M100,44 L76,66 M100,48 L126,70', BR, 4) + grub(74, 82) + grub(128, 86), 97);
+  var figUp = centred(ground(72) + grub(80, 96) + path('M116,98 V46 M106,58 L116,45 L126,58', RD, 5) + bug(80, 38), 97);
+  var figFull = centred(bird(84, 40) + bug(68, 82) + bug(102, 82) + bug(136, 82) + bug(136, 34), 98);
 
   /* learning part 2 */
-  var figPrime = card(big(78, 76, '13', BL, 36) + big(142, 76, '17', RD, 36) + sep(178), 126);
-  var figClock = card(row(40, 3, 40, RD) + row(84, 5, 20, BL) + sep(166), 126);
-  var figMixed = card(bug(72, 56, '#1e293b') + bug(134, 56, '#7c3aed') + path('M92,56 H114', INK, 4) + sep(170), 126);
+  var figPrime = centred(big(78, 76, '13', BL, 36) + big(142, 76, '17', RD, 36), 91);
+  var figClock = centred(row(40, 3, 40, RD) + row(84, 5, 20, BL), 96);
+  var figMixed = centred(bug(72, 56, '#1e293b') + bug(134, 56, '#7c3aed') + path('M92,56 H114', INK, 4), 97);
 
   /* learning part 3 */
-  var figMap = card(rect(58, 34, 28, 28, '#bbf7d0', 2) + rect(90, 34, 28, 28, '#fde68a', 2) + rect(122, 34, 28, 28, '#bfdbfe', 2) + rect(58, 66, 28, 28, '#fecaca', 2) + rect(90, 66, 28, 28, '#ddd6fe', 2) + rect(122, 66, 28, 28, '#bbf7d0', 2) + sep(168), 126);
-  var figFeed = card(ground(84) + path('M104,84 V56', BR, 6) + ball(104, 42, 18, '#4ade80') + bug(66, 56, GY) + path('M128,98 H144 M136,90 V106', GN, 4) + sep(168), 126);
+  var figMap = centred(rect(58, 34, 28, 28, '#bbf7d0', 2) + rect(90, 34, 28, 28, '#fde68a', 2) + rect(122, 34, 28, 28, '#bfdbfe', 2) + rect(58, 66, 28, 28, '#fecaca', 2) + rect(90, 66, 28, 28, '#ddd6fe', 2) + rect(122, 66, 28, 28, '#bbf7d0', 2), 96);
+  var figFeed = centred(ground(84) + path('M104,84 V56', BR, 6) + ball(104, 42, 18, '#4ade80') + bug(66, 56, GY) + path('M128,98 H144 M136,90 V106', GN, 4), 97);
 
   /* questions */
   var figC1 = card(bug(72, 58) + bird(130, 58) + sep(174) + ques(287, 84), 126);
@@ -103,7 +106,7 @@
   var figA1 = card(rect(60, 30, 44, 60, '#bae6fd', 3) + path('M82,30 V90 M60,60 H104', INK, 3) + bug(134, 58) + sep(168) + ques(284, 84), 126);
   var figA2 = card(rect(58, 44, 40, 50, '#fde68a', 3) + ball(78, 34, 9, '#fcd9b6') + ball(118, 42, 8, '#fcd9b6') + ball(140, 42, 8, '#fcd9b6') + ball(118, 64, 8, '#fcd9b6') + ball(140, 64, 8, '#fcd9b6') + ball(118, 86, 8, '#fcd9b6') + ball(140, 86, 8, '#fcd9b6') + sep(166) + ques(283, 84), 126);
   var figA3 = card(ground(92) + '<ellipse cx="98" cy="76" rx="22" ry="11" fill="#d6a55c" stroke="' + INK + '" stroke-width="3"/>' + path('M88,64 V38 M100,62 V32 M112,66 V42', '#fb7185', 6) + sep(168) + ques(284, 84), 126);
-  var figSummary = card(bird(84, 40) + bug(68, 82) + bug(102, 82) + bug(136, 82) + bug(136, 34) + sep(172), 126);
+  var figSummary = centred(bird(84, 40) + bug(68, 82) + bug(102, 82) + bug(136, 82) + bug(136, 34), 98);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

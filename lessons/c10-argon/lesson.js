@@ -73,21 +73,24 @@
   function bulb(x) { return ball(x, 56, 23, '#fef9c3') + path('M' + (x - 9) + ',62 L' + (x - 4) + ',48 L' + (x + 4) + ',62 L' + (x + 9) + ',48', OR, 3) + rect(x - 9, 80, 18, 15, '#94a3b8', 2); }
   function balloon(x, c) { return '<ellipse cx="' + x + '" cy="54" rx="20" ry="24" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>' + path('M' + x + ',79 V100', INK, 3); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(flask(80, '#bfdbfe') + sep(118) + flask(156, '#bfdbfe') + sep(194) + big(298, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figShell = card(atom(90, 8) + sep(138), 126);
-  var figSingle = card(ball(66, 44, 11, '#c4b5fd') + ball(104, 82, 11, '#c4b5fd') + ball(142, 48, 11, '#c4b5fd') + sep(170) + ball(200, 64, 11, '#93c5fd') + ball(221, 64, 11, '#93c5fd') + sep(248), 126);
-  var figAir = card(rect(54, 34, 100, 20, '#93c5fd', 2) + rect(54, 58, 27, 20, '#fca5a5', 2) + rect(54, 82, 5, 16, '#8b5cf6', 1) + sep(174), 126);
+  var figShell = centred(atom(90, 8), 110);
+  var figSingle = centred(ball(66, 44, 11, '#c4b5fd') + ball(104, 82, 11, '#c4b5fd') + ball(142, 48, 11, '#c4b5fd') + sep(170) + ball(200, 64, 11, '#93c5fd') + ball(221, 64, 11, '#93c5fd'), 57);
+  var figAir = centred(rect(54, 34, 100, 20, '#93c5fd', 2) + rect(54, 58, 27, 20, '#fca5a5', 2) + rect(54, 82, 5, 16, '#8b5cf6', 1), 96);
 
   /* learning part 2 */
-  var figBulb = card(bulb(86) + sep(126), 126);
-  var figWeld = card(rect(54, 82, 46, 14, '#94a3b8', 2) + rect(104, 82, 46, 14, '#94a3b8', 2) + path('M126,34 L104,66', '#475569', 9) + ball(66, 70, 7, '#c4b5fd') + ball(84, 70, 7, '#c4b5fd') + ball(122, 70, 7, '#c4b5fd') + ball(140, 70, 7, '#c4b5fd') + sep(170), 126);
-  var figGlow = card(rect(54, 54, 100, 20, '#fb923c', 10) + path('M46,64 H54 M154,64 H164', INK, 4) + sep(182), 126);
+  var figBulb = centred(bulb(86), 114);
+  var figWeld = centred(rect(54, 82, 46, 14, '#94a3b8', 2) + rect(104, 82, 46, 14, '#94a3b8', 2) + path('M126,34 L104,66', '#475569', 9) + ball(66, 70, 7, '#c4b5fd') + ball(84, 70, 7, '#c4b5fd') + ball(122, 70, 7, '#c4b5fd') + ball(140, 70, 7, '#c4b5fd'), 98);
+  var figGlow = centred(rect(54, 54, 100, 20, '#fb923c', 10) + path('M46,64 H54 M154,64 H164', INK, 4), 95);
 
   /* learning part 3 */
-  var figHelium = card(balloon(80, '#fca5a5') + sep(116) + rect(134, 36, 56, 58, '#e2e8f0', 8) + '<circle cx="162" cy="65" r="16" fill="#fff" stroke="' + INK + '" stroke-width="3"/>' + sep(208), 126);
-  var figXenon = card(ball(104, 64, 17, '#a5b4fc') + path('M86,64 H74 M122,64 H134', INK, 5) + ball(64, 64, 10, '#bef264') + ball(144, 64, 10, '#bef264') + sep(172), 126);
+  var figHelium = centred(balloon(80, '#fca5a5') + sep(116) + rect(134, 36, 56, 58, '#e2e8f0', 8) + '<circle cx="162" cy="65" r="16" fill="#fff" stroke="' + INK + '" stroke-width="3"/>', 75);
+  var figXenon = centred(ball(104, 64, 17, '#a5b4fc') + path('M86,64 H74 M122,64 H134', INK, 5) + ball(64, 64, 10, '#bef264') + ball(144, 64, 10, '#bef264'), 96);
 
   /* questions */
   var figC1 = card(ball(78, 58, 22, '#fed7aa') + path('M104,64 Q118,56 132,64 M104,76 Q118,68 132,76', BL, 4) + sep(150) + big(276, 84, '?', RED, 54), 126);
@@ -101,7 +104,7 @@
   var figA1 = card(rect(62, 48, 32, 50, '#f87171', 8) + rect(72, 34, 12, 12, '#475569', 2) + sep(112) + balloon(146, '#93c5fd') + sep(180) + big(290, 84, '?', RED, 54), 126);
   var figA2 = card(rect(56, 42, 24, 34, '#fde68a', 3) + rect(86, 42, 24, 34, '#bbf7d0', 3) + rect(116, 42, 24, 34, '#fbcfe8', 3) + sep(160) + big(280, 84, '?', RED, 54), 126);
   var figA3 = card(rect(56, 34, 12, 62, '#bae6fd', 1) + rect(92, 34, 12, 62, '#bae6fd', 1) + ball(80, 50, 5, '#c4b5fd') + ball(80, 66, 5, '#c4b5fd') + ball(80, 82, 5, '#c4b5fd') + sep(122) + big(262, 84, '?', RED, 54), 126);
-  var figSummary = card(atom(90, 8) + sep(138) + rect(156, 34, 80, 20, '#93c5fd', 2) + rect(156, 58, 22, 20, '#fca5a5', 2) + rect(156, 82, 5, 16, '#8b5cf6', 1) + sep(256), 126);
+  var figSummary = centred(atom(90, 8) + sep(138) + rect(156, 34, 80, 20, '#93c5fd', 2) + rect(156, 58, 22, 20, '#fca5a5', 2) + rect(156, 82, 5, 16, '#8b5cf6', 1), 53);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

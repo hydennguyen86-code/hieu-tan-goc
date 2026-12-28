@@ -73,21 +73,24 @@
   function flame(x, y) { return '<path d="M' + x + ',' + (y - 24) + ' Q' + (x + 18) + ',' + (y - 2) + ' ' + (x + 10) + ',' + (y + 12) + ' Q' + x + ',' + (y + 20) + ' ' + (x - 10) + ',' + (y + 12) + ' Q' + (x - 18) + ',' + (y - 2) + ' ' + x + ',' + (y - 24) + ' Z" fill="' + OR + '" stroke="' + INK + '" stroke-width="3"/>'; }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(stick(62, 34) + box(62, 62) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figHead = card(stick(62, 64) + sep(172), 126);
-  var figStrip = card(box(62, 42) + sep(172), 126);
-  var figApart = card(stick(62, 30) + path('M60,58 H150', GN, 5) + rect(66, 78, 78, 18, DK, 1) + sep(172), 126);
+  var figHead = centred(stick(62, 64), 99);
+  var figStrip = centred(box(62, 42), 96);
+  var figApart = centred(stick(62, 30) + path('M60,58 H150', GN, 5) + rect(66, 78, 78, 18, DK, 1), 95);
 
   /* learning part 2 */
-  var figRub = card(rect(58, 82, 92, 20, DK, 1) + '<ellipse cx="104" cy="70" rx="11" ry="8" fill="' + RD + '" stroke="' + INK + '" stroke-width="3"/>' + path('M104,60 L80,26', '#ca8a04', 7) + path('M122,62 H150 M141,54 L151,62 L141,70', BL, 4) + sep(172), 126);
-  var figFlash = card(path('M104,20 V36 M104,92 V108 M60,64 H76 M132,64 H148 M73,33 L84,44 M124,84 L135,95 M135,33 L124,44 M84,84 L73,95', OR, 6) + ball(104, 64, 14, RD) + sep(172), 126);
-  var figWood = card(rect(60, 72, 66, 8, WD, 1) + flame(136, 66) + sep(172), 126);
+  var figRub = centred(rect(58, 82, 92, 20, DK, 1) + '<ellipse cx="104" cy="70" rx="11" ry="8" fill="' + RD + '" stroke="' + INK + '" stroke-width="3"/>' + path('M104,60 L80,26', '#ca8a04', 7) + path('M122,62 H150 M141,54 L151,62 L141,70', BL, 4), 95);
+  var figFlash = centred(path('M104,20 V36 M104,92 V108 M60,64 H76 M132,64 H148 M73,33 L84,44 M124,84 L135,95 M135,33 L124,44 M84,84 L73,95', OR, 6) + ball(104, 64, 14, RD), 96);
+  var figWood = centred(rect(60, 72, 66, 8, WD, 1) + flame(136, 66), 96);
 
   /* learning part 3 */
-  var figOld = card('<path d="M88,22 H120 V46 L140,88 Q144,104 128,104 H80 Q64,104 68,88 L88,46 Z" fill="#fef9c3" stroke="' + INK + '" stroke-width="4"/>' + ball(94, 78, 6, INK) + ball(114, 78, 6, INK) + path('M92,94 H116', INK, 4) + sep(172), 126);
-  var figBan = card('<circle cx="104" cy="64" r="38" fill="#ffffff" stroke="' + RD + '" stroke-width="9"/>' + path('M78,90 L130,38', RD, 9) + sep(172), 126);
+  var figOld = centred('<path d="M88,22 H120 V46 L140,88 Q144,104 128,104 H80 Q64,104 68,88 L88,46 Z" fill="#fef9c3" stroke="' + INK + '" stroke-width="4"/>' + ball(94, 78, 6, INK) + ball(114, 78, 6, INK) + path('M92,94 H116', INK, 4), 96);
+  var figBan = centred('<circle cx="104" cy="64" r="38" fill="#ffffff" stroke="' + RD + '" stroke-width="9"/>' + path('M78,90 L130,38', RD, 9), 96);
 
   /* questions */
   var figC1 = card(stick(62, 34) + rect(60, 62, 90, 40, '#cbd5e1', 1) + path('M60,82 H150 M88,62 V82 M118,82 V102', INK, 2.5) + sep(172) + ques(286, 84), 126);
@@ -101,7 +104,7 @@
   var figA1 = card(ball(80, 50, 16, '#fed7aa') + path('M56,106 Q58,74 80,74 Q102,74 104,106', INK, 5) + rect(116, 74, 36, 24, '#93c5fd', 2) + sep(172) + ques(286, 84), 126);
   var figA2 = card(rect(62, 24, 84, 78, GY, 5) + ball(88, 62, 9, '#ffffff') + ball(120, 62, 9, '#ffffff') + path('M88,60 V68 M120,60 V68', INK, 4) + sep(172) + ques(286, 84), 126);
   var figA3 = card(box(62, 56) + stick(62, 34) + sep(172) + ques(286, 84), 126);
-  var figSummary = card(stick(62, 30) + path('M60,58 H150', GN, 5) + rect(66, 78, 78, 18, DK, 1) + sep(172), 126);
+  var figSummary = centred(stick(62, 30) + path('M60,58 H150', GN, 5) + rect(66, 78, 78, 18, DK, 1), 95);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

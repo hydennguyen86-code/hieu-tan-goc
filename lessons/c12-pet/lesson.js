@@ -73,21 +73,24 @@
   function flake(x, y, c) { return '<path d="M' + x + ',' + y + ' L' + (x + 13) + ',' + (y - 4) + ' L' + (x + 16) + ',' + (y + 8) + ' L' + (x + 4) + ',' + (y + 11) + ' Z" fill="' + c + '" stroke="' + INK + '" stroke-width="2"/>'; }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(rect(60, 34, 88, 72, LB, 6) + flake(74, 52, WH) + flake(104, 48, WH) + flake(88, 76, WH) + flake(120, 78, WH) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figChain = card(row(40, 5) + row(76, 5) + sep(172), 126);
-  var figEster = card(path('M72,60 H136', RD, 10) + ball(72, 60, 18, BL) + ball(136, 60, 18, OR) + path('M104,104 V80 M96,88 L104,78 L112,88', RD, 4) + sep(172), 126);
-  var figWater = card(ball(68, 42, 12, BL) + ball(94, 42, 12, OR) + path('M80,42 H82', INK, 4) + path('M118,42 H146 M137,34 L147,42 L137,50', DG, 4) + '<path d="M104,66 Q122,88 104,102 Q86,88 104,66 Z" fill="' + LB + '" stroke="' + INK + '" stroke-width="3"/>' + sep(172), 126);
+  var figChain = centred(row(40, 5) + row(76, 5), 96);
+  var figEster = centred(path('M72,60 H136', RD, 10) + ball(72, 60, 18, BL) + ball(136, 60, 18, OR) + path('M104,104 V80 M96,88 L104,78 L112,88', RD, 4), 96);
+  var figWater = centred(ball(68, 42, 12, BL) + ball(94, 42, 12, OR) + path('M80,42 H82', INK, 4) + path('M118,42 H146 M137,34 L147,42 L137,50', DG, 4) + '<path d="M104,66 Q122,88 104,102 Q86,88 104,66 Z" fill="' + LB + '" stroke="' + INK + '" stroke-width="3"/>', 98);
 
   /* learning part 2 */
-  var figMelt = card(flake(58, 34, LB) + flake(66, 58, LB) + flake(56, 80, LB) + path('M88,62 H112 M104,54 L113,62 L104,70', DG, 4) + bottle(138, 22, LB) + sep(172), 126);
-  var figWet = card(path('M66,36 H104 M120,36 H142', INK, 4) + ball(66, 36, 8, BL) + ball(85, 36, 8, OR) + ball(104, 36, 8, BL) + ball(123, 36, 8, OR) + ball(142, 36, 8, BL) + '<path d="M113,54 Q126,72 113,82 Q100,72 113,54 Z" fill="' + LB + '" stroke="' + INK + '" stroke-width="3"/>' + path('M80,106 Q90,96 100,106 Q110,96 120,106 Q130,96 140,106', RD, 4) + sep(172), 126);
-  var figCut = card(row(30, 5) + path('M104,46 V64 M96,56 L104,66 L112,56', DG, 4) + ball(62, 90, 8, BL) + ball(84, 90, 8, OR) + ball(106, 90, 8, BL) + ball(128, 90, 8, OR) + ball(150, 90, 8, BL) + sep(172), 126);
+  var figMelt = centred(flake(58, 34, LB) + flake(66, 58, LB) + flake(56, 80, LB) + path('M88,62 H112 M104,54 L113,62 L104,70', DG, 4) + bottle(138, 22, LB), 95);
+  var figWet = centred(path('M66,36 H104 M120,36 H142', INK, 4) + ball(66, 36, 8, BL) + ball(85, 36, 8, OR) + ball(104, 36, 8, BL) + ball(123, 36, 8, OR) + ball(142, 36, 8, BL) + '<path d="M113,54 Q126,72 113,82 Q100,72 113,54 Z" fill="' + LB + '" stroke="' + INK + '" stroke-width="3"/>' + path('M80,106 Q90,96 100,106 Q110,96 120,106 Q130,96 140,106', RD, 4), 96);
+  var figCut = centred(row(30, 5) + path('M104,46 V64 M96,56 L104,66 L112,56', DG, 4) + ball(62, 90, 8, BL) + ball(84, 90, 8, OR) + ball(106, 90, 8, BL) + ball(128, 90, 8, OR) + ball(150, 90, 8, BL), 94);
 
   /* learning part 3 */
-  var figChoose = card(bottle(78, 24, LB) + bottle(130, 24, PU) + path('M68,112 L76,119 L90,107', GN, 5) + sep(172), 130);
-  var figEnzyme = card(rect(60, 28, 88, 78, LB, 6) + ball(84, 54, 12, YL) + ball(124, 64, 12, YL) + ball(84, 88, 5, BL) + ball(102, 82, 5, OR) + ball(128, 92, 5, BL) + sep(172), 126);
+  var figChoose = card('<g transform="translate(96 0)">' + bottle(78, 24, LB) + bottle(130, 24, PU) + path('M68,112 L76,119 L90,107', GN, 5) + '</g>', 130);
+  var figEnzyme = centred(rect(60, 28, 88, 78, LB, 6) + ball(84, 54, 12, YL) + ball(124, 64, 12, YL) + ball(84, 88, 5, BL) + ball(102, 82, 5, OR) + ball(128, 92, 5, BL), 96);
 
   /* questions */
   var figC1 = card(path('M80,34 Q104,14 128,34 M118,26 L130,36 L116,40 M128,88 Q104,108 80,88 M90,96 L78,86 L92,82', GN, 6) + flake(94, 56, LB) + sep(172) + ques(286, 84), 126);

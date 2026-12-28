@@ -75,21 +75,24 @@
   function bike(x, y, d) { return path('M' + x + ',' + y + ' L' + (x + d) + ',' + (y - 40), INK, 6) + ball(x + d * 1.25, y - 51, 9, '#fdba74'); }
   function truck(x, h, c) { return rect(x - 24, 84 - h, 48, h, c, 4) + rect(x - 24, 84, 48, 8, '#64748b', 2) + ball(x - 14, 98, 6, INK) + ball(x + 14, 98, 6, INK); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(drop(102) + sep(170) + big(286, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figDip = card(path('M52,56 Q100,142 148,56', INK, 5) + ball(100, 82, 10, '#fdba74') + up(100, 66, 26, RD) + sep(166), 126);
-  var figHump = card(path('M52,102 Q100,18 148,102', INK, 5) + ball(100, 45, 10, '#fdba74') + up(172, 88, 68, BL) + sep(192), 126);
-  var figTop = card(path('M60,92 Q56,26 102,26 Q148,26 144,92', INK, 5) + ball(102, 42, 10, '#fdba74') + down(102, 58, 92, RD) + sep(166), 126);
+  var figDip = centred(path('M52,56 Q100,142 148,56', INK, 5) + ball(100, 82, 10, '#fdba74') + up(100, 66, 26, RD), 100);
+  var figHump = centred(path('M52,102 Q100,18 148,102', INK, 5) + ball(100, 45, 10, '#fdba74') + up(172, 88, 68, BL), 85);
+  var figTop = centred(path('M60,92 Q56,26 102,26 Q148,26 144,92', INK, 5) + ball(102, 42, 10, '#fdba74') + down(102, 58, 92, RD), 98);
 
   /* learning part 2 */
-  var figLean = card(path('M52,100 H146', INK, 5) + bike(84, 95, 26) + down(126, 48, 80, GY) + sep(166), 126);
-  var figAngle = card(path('M50,100 H118', INK, 5) + bike(74, 95, 12) + sep(134) + path('M150,100 H226', INK, 5) + bike(168, 95, 30) + sep(244), 126);
-  var figCar = card(rect(66, 46, 60, 36, '#60a5fa', 8) + ball(76, 90, 8, INK) + ball(116, 90, 8, INK) + down(150, 40, 96, RD) + down(48, 72, 96, BL) + sep(172), 126);
+  var figLean = centred(path('M52,100 H146', INK, 5) + bike(84, 95, 26) + down(126, 48, 80, GY), 101);
+  var figAngle = centred(path('M50,100 H118', INK, 5) + bike(74, 95, 12) + sep(134) + path('M150,100 H226', INK, 5) + bike(168, 95, 30), 62);
+  var figCar = centred(rect(66, 46, 60, 36, '#60a5fa', 8) + ball(76, 90, 8, INK) + ball(116, 90, 8, INK) + down(150, 40, 96, RD) + down(48, 72, 96, BL), 101);
 
   /* learning part 3 */
-  var figDrop = card(drop(102) + sep(170), 126);
-  var figRoad = card(path('M70,102 V76 Q70,34 114,34 H148', GY, 20) + sep(166) + ball(204, 64, 26, '#fff') + path('M204,40 Q180,40 180,64 Q180,88 204,88 Q228,88 228,64 Q228,40 204,40', RD, 5) + path('M194,64 H214', INK, 6) + sep(244), 126);
+  var figDrop = centred(drop(102), 98);
+  var figRoad = centred(path('M70,102 V76 Q70,34 114,34 H148', GY, 20) + sep(166) + ball(204, 64, 26, '#fff') + path('M204,40 Q180,40 180,64 Q180,88 204,88 Q228,88 228,64 Q228,40 204,40', RD, 5) + path('M194,64 H214', INK, 6), 54);
 
   /* questions */
   var figC1 = card(path('M48,62 Q78,108 108,62 H150 Q180,16 210,62', INK, 5) + sep(228) + big(308, 84, '?', RED, 54), 126);
@@ -103,7 +106,7 @@
   var figA1 = card(rect(60, 30, 66, 50, '#fef9c3', 5) + path('M72,46 H114 M72,62 H104', INK, 4) + path('M93,82 V102', INK, 5) + sep(146) + big(272, 84, '?', RED, 54), 126);
   var figA2 = card('<path d="M52,94 L136,94 L136,36 Z" fill="#60a5fa" stroke="' + INK + '" stroke-width="4"/>' + sep(156) + big(278, 84, '?', RED, 54), 126);
   var figA3 = card(path('M56,30 H140 M98,32 L72,84 M98,32 V94', INK, 4) + ball(72, 90, 8, '#cbd5e1') + ball(98, 98, 8, '#fdba74') + sep(158) + big(280, 84, '?', RED, 54), 126);
-  var figSummary = card(path('M50,56 Q84,120 118,56', INK, 5) + up(84, 72, 30, RD) + sep(136) + drop(210) + sep(280), 126);
+  var figSummary = centred(path('M50,56 Q84,120 118,56', INK, 5) + up(84, 72, 30, RD) + sep(136) + drop(210), 44);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

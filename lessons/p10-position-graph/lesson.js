@@ -74,16 +74,19 @@
   function man(x, c) { return '<circle cx="' + x + '" cy="36" r="10" fill="#fcd9b6" stroke="' + INK + '" stroke-width="3"/>' + path('M' + x + ',48 V72 M' + (x - 13) + ',56 H' + (x + 13) + ' M' + x + ',72 L' + (x - 10) + ',96 M' + x + ',72 L' + (x + 10) + ',96', c || INK, 4); }
   function watch(x) { return '<rect x="' + (x - 12) + '" y="24" width="24" height="78" rx="6" fill="#94a3b8"/>' + '<rect x="' + (x - 21) + '" y="42" width="42" height="42" rx="9" fill="#1e293b" stroke="' + INK + '" stroke-width="3"/>' + path('M' + (x - 13) + ',74 L' + (x - 3) + ',56 H' + (x + 13), '#4ade80', 4); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(ax(50, 130) + ln([[50, 98], [92, 40], [130, 40], [174, 92]], BL) + sep(206) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
   var figPoint = card(home(58, 72) + path('M76,86 H134', '#94a3b8', 4) + dot(140, 80, 8, OR) + sep(160) + ax(182, 84) + path('M186,56 H232 M232,94 V56', '#94a3b8', 3) + dot(232, 56, 8, OR) + sep(284) + tick(318, 62), 126);
-  var figThree = card(ax(42, 70) + ln([[46, 94], [106, 36]], GN) + sep(126) + ax(142, 70) + ln([[146, 58], [206, 58]], OR) + sep(226) + ax(242, 70) + ln([[246, 36], [306, 94]], BL) + sep(326), 126);
+  var figThree = centred(ax(42, 70) + ln([[46, 94], [106, 36]], GN) + sep(126) + ax(142, 70) + ln([[146, 58], [206, 58]], OR) + sep(226) + ax(242, 70) + ln([[246, 36], [306, 94]], BL), 23);
   var figNotHill = card(ax(44, 90) + ln([[46, 96], [84, 42], [126, 92]], BL) + sep(152) + home(182, 82) + path('M202,96 H288', '#94a3b8', 4) + go(208, 70, 280, 70, GN) + go(280, 46, 208, 46, BL) + sep(304) + tick(336, 62), 126);
 
   /* learning part 2 */
   var figSlope = card(ax(44, 100) + ln([[50, 88], [134, 38]], BL) + path('M50,88 H134 V38', OR, 3) + sep(160) + big(206, 56, 'd', INK, 32) + path('M186,66 H226', INK, 4) + big(206, 98, 't', INK, 32) + sep(248) + tick(282, 62), 126);
-  var figSteep = card(ax(44, 100) + ln([[46, 96], [80, 30]], RD) + ln([[46, 96], [138, 66]], BL) + sep(162) + go(182, 46, 262, 46, RD) + go(182, 80, 214, 80, BL) + sep(280), 126);
+  var figSteep = centred(ax(44, 100) + ln([[46, 96], [80, 30]], RD) + ln([[46, 96], [138, 66]], BL) + sep(162) + go(182, 46, 262, 46, RD) + go(182, 80, 214, 80, BL), 47);
   var figNeg = card(ax(44, 90) + ln([[48, 34], [128, 92]], BL) + sep(152) + home(182, 74) + go(270, 74, 210, 74, BL) + sep(286) + path('M306,62 H338', RD, 8), 126);
 
   /* where you meet it */

@@ -76,21 +76,24 @@
   function cupw(x, c) { return '<path d="M' + (x - 16) + ',34 H' + (x + 16) + ' L' + (x + 12) + ',92 H' + (x - 12) + ' Z" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>'; }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(glasses(104, 58) + path('M70,96 Q104,84 138,96 M80,108 Q104,100 128,108', GY, 4) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figLens = card(eye(CL) + path('M56,50 L88,50 L148,63 M56,76 L88,76 L148,63', '#ca8a04', 3) + sep(172), 126);
-  var figClear = card(rect(60, 26, 88, 74, CL, 6) + path('M72,42 H136 M72,56 H136 M72,70 H136 M72,84 H136', BL, 4) + sep(172), 126);
-  var figOld = card(ball(104, 62, 42, CL) + ball(104, 62, 28, CL) + ball(104, 62, 14, FO) + sep(172), 126);
+  var figLens = centred(eye(CL) + path('M56,50 L88,50 L148,63 M56,76 L88,76 L148,63', '#ca8a04', 3), 96);
+  var figClear = centred(rect(60, 26, 88, 74, CL, 6) + path('M72,42 H136 M72,56 H136 M72,70 H136 M72,84 H136', BL, 4), 96);
+  var figOld = centred(ball(104, 62, 42, CL) + ball(104, 62, 28, CL) + ball(104, 62, 14, FO), 96);
 
   /* learning part 2 */
-  var figLump = card(rect(60, 26, 88, 74, FO, 6) + lump(80, 46) + lump(88, 52) + lump(82, 57) + lump(122, 70) + lump(130, 76) + lump(120, 80) + lump(116, 42) + lump(124, 46) + path('M72,88 H96', BL, 4) + sep(172), 126);
-  var figScatter = card(lens(104, 62, FO) + path('M56,62 H90', '#ca8a04', 5) + path('M118,56 L146,30 M120,62 H152 M118,68 L146,94 M110,38 L122,16 M110,86 L122,108', '#ca8a04', 4) + sep(172), 126);
-  var figGlare = card(ball(104, 62, 13, YL) + '<circle cx="104" cy="62" r="28" fill="none" stroke="#fbbf24" stroke-width="5"/><circle cx="104" cy="62" r="42" fill="none" stroke="#fde68a" stroke-width="6"/>' + sep(172), 126);
+  var figLump = centred(rect(60, 26, 88, 74, FO, 6) + lump(80, 46) + lump(88, 52) + lump(82, 57) + lump(122, 70) + lump(130, 76) + lump(120, 80) + lump(116, 42) + lump(124, 46) + path('M72,88 H96', BL, 4), 96);
+  var figScatter = centred(lens(104, 62, FO) + path('M56,62 H90', '#ca8a04', 5) + path('M118,56 L146,30 M120,62 H152 M118,68 L146,94 M110,38 L122,16 M110,86 L122,108', '#ca8a04', 4), 96);
+  var figGlare = centred(ball(104, 62, 13, YL) + '<circle cx="104" cy="62" r="28" fill="none" stroke="#fbbf24" stroke-width="5"/><circle cx="104" cy="62" r="42" fill="none" stroke="#fde68a" stroke-width="6"/>', 96);
 
   /* learning part 3 */
-  var figNew = card(lens(76, 62, FO) + path('M94,62 H112 M105,55 L113,62 L105,69', DG, 4) + '<ellipse cx="136" cy="62" rx="7" ry="18" fill="#bae6fd" stroke="' + BL + '" stroke-width="4"/>' + path('M136,42 Q148,32 150,24 M136,82 Q124,92 122,100', BL, 3) + sep(172), 126);
-  var figTalk = card(face(76, 56, true) + ball(132, 52, 16, SK) + rect(112, 74, 40, 34, WH, 4) + path('M132,80 V102 M121,91 H143', RD, 6) + sep(172), 126);
+  var figNew = centred(lens(76, 62, FO) + path('M94,62 H112 M105,55 L113,62 L105,69', DG, 4) + '<ellipse cx="136" cy="62" rx="7" ry="18" fill="#bae6fd" stroke="' + BL + '" stroke-width="4"/>' + path('M136,42 Q148,32 150,24 M136,82 Q124,92 122,100', BL, 3), 92);
+  var figTalk = centred(face(76, 56, true) + ball(132, 52, 16, SK) + rect(112, 74, 40, 34, WH, 4) + path('M132,80 V102 M121,91 H143', RD, 6), 95);
 
   /* questions */
   var figC1 = card(cupw(76, CL) + cupw(126, '#f5f5f4') + path('M56,106 H150', BR, 5) + sep(172) + ques(286, 84), 126);

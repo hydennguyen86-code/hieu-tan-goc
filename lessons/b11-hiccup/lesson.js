@@ -76,21 +76,24 @@
   function brain(x, y, c) { return '<path d="M' + (x - 24) + ',' + y + ' Q' + (x - 24) + ',' + (y - 26) + ' ' + x + ',' + (y - 26) + ' Q' + (x + 24) + ',' + (y - 26) + ' ' + (x + 24) + ',' + y + ' Q' + (x + 18) + ',' + (y + 9) + ' ' + (x + 6) + ',' + (y + 9) + ' H' + (x - 6) + ' Q' + (x - 18) + ',' + (y + 9) + ' ' + (x - 24) + ',' + y + ' Z" fill="' + (c || '#e2e8f0') + '" stroke="' + INK + '" stroke-width="3"/>' + rect(x - 5, y + 10, 10, 20, OR, 2); }
   function belly(x) { return '<path d="M' + x + ',40 V52 Q' + (x - 4) + ',84 ' + (x + 22) + ',88 Q' + (x + 48) + ',86 ' + (x + 42) + ',60 Q' + (x + 30) + ',46 ' + (x + 14) + ',56 V40 Z" fill="' + PK + '" stroke="' + INK + '" stroke-width="3"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(face(84, 64, 1) + path('M112,54 L122,48 M112,64 H124 M112,74 L122,80', RD, 3) + sep(142) + big(271, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
-  var figDome = card(chest(64, 0) + sep(130), 126);
-  var figPull = card(chest(64, 1) + down(130, 40, 76, BL) + sep(154), 126);
-  var figShut = card(gate(62, 1) + path('M114,54 L124,46 M114,64 H128 M114,74 L124,82', RD, 3) + sep(146), 126);
+  var figDome = centred(chest(64, 0), 116);
+  var figPull = centred(chest(64, 1) + down(130, 40, 76, BL), 104);
+  var figShut = centred(gate(62, 1) + path('M114,54 L124,46 M114,64 H128 M114,74 L124,82', RD, 3), 105);
 
   /* learning part 2 */
-  var figIn = card(belly(64) + path('M116,70 Q134,70 134,40 M127,48 L134,39 L141,48', OR, 3.5) + sep(158), 126);
-  var figCentre = card(brain(90, 62) + sep(134), 126);
-  var figOut = card(rect(64, 36, 10, 24, OR, 2) + path('M78,48 H92 V76 M85,69 L92,77 L99,69', OR, 3.5) + path('M66,92 Q92,76 118,92', RD, 6) + sep(136), 126);
+  var figIn = centred(belly(64) + path('M116,70 Q134,70 134,40 M127,48 L134,39 L141,48', OR, 3.5), 98);
+  var figCentre = centred(brain(90, 62), 110);
+  var figOut = centred(rect(64, 36, 10, 24, OR, 2) + path('M78,48 H92 V76 M85,69 L92,77 L99,69', OR, 3.5) + path('M66,92 Q92,76 118,92', RD, 6), 108);
 
   /* learning part 3 */
-  var figHold = card(face(84, 64, 0) + path('M62,44 L54,38 M106,44 L114,38', BL, 3) + sep(132), 126);
-  var figDoc = card(path('M66,38 V54 Q66,70 80,70 Q94,70 94,54 V38 M80,70 V78 Q80,92 96,92 Q112,92 112,78 V72', INK, 4) + ball(112, 62, 7, BL) + sep(138), 126);
+  var figHold = centred(face(84, 64, 0) + path('M62,44 L54,38 M106,44 L114,38', BL, 3), 116);
+  var figDoc = centred(path('M66,38 V54 Q66,70 80,70 Q94,70 94,54 V38 M80,70 V78 Q80,92 96,92 Q112,92 112,78 V72', INK, 4) + ball(112, 62, 7, BL), 108);
 
   /* questions */
   var figC1 = card(path('M66,36 V92 M100,36 V56 M100,74 V92', INK, 4) + '<rect x="88" y="60" width="32" height="10" rx="3" fill="' + BL + '" stroke="' + INK + '" stroke-width="2.5"/>' + sep(142) + big(271, 84, '?', RED, 54), 126);
@@ -104,7 +107,7 @@
   var figA1 = card(face(82, 64, 1) + rect(112, 62, 30, 24, YE, 4) + path('M118,56 L122,50 M128,56 L132,50', GY, 3) + sep(162) + big(281, 84, '?', RED, 54), 126);
   var figA2 = card(rect(66, 36, 40, 56, '#d97706', 2) + ball(98, 66, 3, YE) + path('M118,50 Q128,42 138,50 M118,66 Q130,58 142,66 M118,82 Q128,74 138,82', BL, 3) + sep(162) + big(281, 84, '?', RED, 54), 126);
   var figA3 = card(face(82, 64, 1) + path('M68,46 Q82,36 96,46', '#cbd5e1', 6) + rect(116, 42, 34, 42, '#fff', 3) + path('M116,54 H150', RD, 5) + sep(170) + big(285, 84, '?', RED, 54), 126);
-  var figSummary = card(chest(64, 1) + down(130, 40, 76, BL) + sep(154), 126);
+  var figSummary = centred(chest(64, 1) + down(130, 40, 76, BL), 104);
   function mc(id, kind, prompt, options, explain, figure) {   // options: [text, feedback, true for the right one]
     var o = { id: id, type: 'mcq', kind: kind, prompt: prompt, options: options.map(function (x) { var r = { text: x[0], feedback: x[1] }; if (x[2]) r.correct = true; return r; }), explain: explain };
     if (figure) o.figure = figure;

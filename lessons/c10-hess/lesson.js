@@ -75,21 +75,24 @@
   function lump(x, y) { return '<path d="M' + (x - 26) + ',' + (y + 14) + ' L' + (x - 18) + ',' + (y - 12) + ' L' + (x + 6) + ',' + (y - 18) + ' L' + (x + 26) + ',' + (y - 2) + ' L' + (x + 20) + ',' + (y + 16) + ' Z" fill="#475569" stroke="' + INK + '" stroke-width="4"/>'; }
   function flame(x, y) { return '<path d="M' + x + ',' + (y - 24) + ' Q' + (x + 20) + ',' + (y - 2) + ' ' + (x + 12) + ',' + (y + 14) + ' Q' + x + ',' + (y + 26) + ' ' + (x - 12) + ',' + (y + 14) + ' Q' + (x - 20) + ',' + (y - 2) + ' ' + x + ',' + (y - 24) + ' Z" fill="#fdba74" stroke="' + OR + '" stroke-width="4"/>'; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(gem(82, 64) + sep(128) + lump(176, 64) + sep(224) + big(306, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
   var figSame = card(lev(48, 30) + lev(140, 98) + path('M92,32 L136,94', RD, 4) + sep(200) + lev(220, 30) + lev(268, 60) + lev(316, 98) + path('M262,34 L268,54 M310,64 L318,90', RD, 4), 126);
-  var figEnds = card(lev(52, 30, 100) + lev(52, 98, 100) + shaft(102, 38, 88, RD) + sep(176), 126);
-  var figLoop = card(lev(52, 98, 110) + shaft(80, 90, 38, BL) + shaft(134, 38, 88, RD) + lev(52, 28, 110) + sep(188), 126);
+  var figEnds = centred(lev(52, 30, 100) + lev(52, 98, 100) + shaft(102, 38, 88, RD), 98);
+  var figLoop = centred(lev(52, 98, 110) + shaft(80, 90, 38, BL) + shaft(134, 38, 88, RD) + lev(52, 28, 110), 93);
 
   /* learning part 2 */
-  var figFlip = card(lev(50, 30, 60) + lev(50, 98, 60) + shaft(80, 38, 88, RD) + sep(134) + lev(156, 30, 60) + lev(156, 98, 60) + shaft(186, 90, 40, BL) + sep(240), 126);
-  var figTimes = card(flame(76, 64) + sep(116) + flame(150, 64) + flame(200, 64) + sep(240), 126);
-  var figCancel = card(ball(66, 42, 14, '#93c5fd') + ball(110, 42, 14, '#e2e8f0') + ball(66, 88, 14, '#e2e8f0') + ball(110, 88, 14, '#fde047') + path('M96,56 L124,28 M52,102 L80,74', RD, 5) + sep(146) + ball(178, 64, 16, '#93c5fd') + ball(218, 64, 16, '#fde047') + sep(252), 126);
+  var figFlip = centred(lev(50, 30, 60) + lev(50, 98, 60) + shaft(80, 38, 88, RD) + sep(134) + lev(156, 30, 60) + lev(156, 98, 60) + shaft(186, 90, 40, BL), 67);
+  var figTimes = centred(flame(76, 64) + sep(116) + flame(150, 64) + flame(200, 64), 62);
+  var figCancel = centred(ball(66, 42, 14, '#93c5fd') + ball(110, 42, 14, '#e2e8f0') + ball(66, 88, 14, '#e2e8f0') + ball(110, 88, 14, '#fde047') + path('M96,56 L124,28 M52,102 L80,74', RD, 5) + sep(146) + ball(178, 64, 16, '#93c5fd') + ball(218, 64, 16, '#fde047'), 58);
 
   /* learning part 3 */
-  var figGround = card(lev(48, 96, 150) + path('M58,104 L50,112 M82,104 L74,112 M106,104 L98,112 M130,104 L122,112 M154,104 L146,112 M178,104 L170,112', GY, 3) + lev(56, 40, 48) + lev(142, 64, 48) + shaft(80, 88, 50, BL) + shaft(166, 88, 74, BL) + sep(222), 126);
-  var figFood = card(rect(50, 36, 60, 56, '#fde68a', 6) + path('M62,52 H98 M62,66 H98 M62,80 H84', INK, 3) + sep(132) + rect(152, 28, 76, 72, '#bae6fd', 6) + rect(170, 46, 40, 36, '#e2e8f0', 4) + path('M184,72 Q180,62 190,52 Q200,62 196,72', OR, 5) + sep(250), 126);
+  var figGround = centred(lev(48, 96, 150) + path('M58,104 L50,112 M82,104 L74,112 M106,104 L98,112 M130,104 L122,112 M154,104 L146,112 M178,104 L170,112', GY, 3) + lev(56, 40, 48) + lev(142, 64, 48) + shaft(80, 88, 50, BL) + shaft(166, 88, 74, BL), 77);
+  var figFood = centred(rect(50, 36, 60, 56, '#fde68a', 6) + path('M62,52 H98 M62,66 H98 M62,80 H84', INK, 3) + sep(132) + rect(152, 28, 76, 72, '#bae6fd', 6) + rect(170, 46, 40, 36, '#e2e8f0', 4) + path('M184,72 Q180,62 190,52 Q200,62 196,72', OR, 5), 61);
 
   /* questions */
   var figC1 = card(lev(52, 98, 110) + shaft(80, 90, 38, BL) + shaft(134, 38, 88, RD) + lev(52, 28, 110) + sep(188) + big(296, 84, '?', RED, 54), 126);

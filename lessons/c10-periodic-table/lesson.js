@@ -73,11 +73,14 @@
   function el(x, w, t, c) { return '<rect x="' + x + '" y="34" width="' + w + '" height="62" rx="6" fill="' + c + '" stroke="' + INK + '" stroke-width="3"/>' + big(x + w / 2, 76, t, INK, 30); }
   function atom(x, y, n, o) { var s = dot(x, y, 6, '#f59e0b'), i, r; for (i = 0; i < n; i++) s += '<circle cx="' + x + '" cy="' + y + '" r="' + (14 + i * 10) + '" fill="none" stroke="#64748b" stroke-width="2.5"/>'; r = 14 + (n - 1) * 10; for (i = 0; i < o; i++) { var g = Math.PI * 2 * i / o - Math.PI / 2; s += dot(Math.round(x + r * Math.cos(g)), Math.round(y + r * Math.sin(g)), 4, '#ef4444'); } return s; }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(cells(44, 30, 5, 3, function (i, j) { return j === 1 && (i === 2 || i === 3) ? '#fff' : YE; }) + sep(174) + path('M186,96 L218,46', OR, 11) + path('M186,96 L190,90', INK, 11) + sep(238) + big(334, 84, '?', RED, 54), 126);
 
   /* learning part 1 */
   var figOrder = card(dot(58, 62, 13, '#fca5a5') + go(80, 62, 100, 62, INK) + dot(122, 54, 13, '#fca5a5') + dot(134, 74, 13, '#fca5a5') + go(158, 62, 178, 62, INK) + dot(202, 50, 13, '#fca5a5') + dot(192, 74, 13, '#fca5a5') + dot(216, 74, 13, '#fca5a5') + sep(246) + tick(282, 62), 126);
-  var figRow = card(cells(42, 40, 4, 2, function (i, j) { return j === 0 ? LG : '#fff'; }) + sep(148) + atom(186, 62, 2, 0) + go(222, 62, 244, 62, INK) + atom(280, 62, 2, 0) + sep(318), 126);
+  var figRow = centred(cells(42, 40, 4, 2, function (i, j) { return j === 0 ? LG : '#fff'; }) + sep(148) + atom(186, 62, 2, 0) + go(222, 62, 244, 62, INK) + atom(280, 62, 2, 0), 27);
   var figCol = card(cells(42, 30, 3, 3, function (i) { return i === 1 ? LG : '#fff'; }) + sep(126) + atom(164, 62, 2, 1) + sep(204) + atom(248, 62, 3, 1) + sep(294) + tick(326, 62), 126);
 
   /* learning part 2 */

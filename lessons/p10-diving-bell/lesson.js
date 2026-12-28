@@ -74,21 +74,24 @@
   function weed() { return path('M66,106 Q58,80 68,58 M148,106 Q156,80 146,58', GN, 5); }
   function ques(x, y) { return big(x, y, '?', RED, 54); }
 
+  /* Hình trong phần Vì sao: dời dx sang phải cho nội dung nằm giữa khung. */
+  function centred(inner, dx) { return card('<g transform="translate(' + dx + ' 0)">' + inner + '</g>', 126); }
+
   var figHook = card(pond() + spider(106, 64) + sep(172) + ques(286, 84), 126);
 
   /* learning part 1 */
-  var figCoat = card(pond() + '<ellipse cx="106" cy="70" rx="17" ry="20" fill="' + WH + '" stroke="' + BL + '" stroke-width="3"/>' + spider(106, 64) + sep(172), 126);
-  var figBell = card(pond() + weed() + bell(106, 62, 29) + spider(106, 62) + sep(172), 126);
-  var figPush = card(pond() + bell(106, 54, 20) + path('M90,68 L66,104 M122,68 L148,104', DG, 4) + path('M106,104 V84 M98,92 L106,83 L114,92', RD, 5) + sep(172), 126);
+  var figCoat = centred(pond() + '<ellipse cx="106" cy="70" rx="17" ry="20" fill="' + WH + '" stroke="' + BL + '" stroke-width="3"/>' + spider(106, 64), 93);
+  var figBell = centred(pond() + weed() + bell(106, 62, 29) + spider(106, 62), 93);
+  var figPush = centred(pond() + bell(106, 54, 20) + path('M90,68 L66,104 M122,68 L148,104', DG, 4) + path('M106,104 V84 M98,92 L106,83 L114,92', RD, 5), 93);
 
   /* learning part 2 */
-  var figIn = card(pond() + bell(118, 64, 28) + path('M62,64 H100 M91,55 L101,64 L91,73', RD, 5) + ball(68, 42, 5, RD) + ball(68, 88, 5, RD) + ball(118, 64, 5, RD) + sep(172), 126);
-  var figWaste = card(pond() + bell(90, 64, 28) + path('M106,64 H148 M139,55 L149,64 L139,73', DG, 5) + ball(84, 64, 6, DG) + sep(172), 126);
-  var figOut = card(pond() + '<circle cx="106" cy="64" r="36" fill="none" stroke="' + BL + '" stroke-width="3" stroke-dasharray="6 6"/>' + bell(106, 64, 19) + sep(172), 126);
+  var figIn = centred(pond() + bell(118, 64, 28) + path('M62,64 H100 M91,55 L101,64 L91,73', RD, 5) + ball(68, 42, 5, RD) + ball(68, 88, 5, RD) + ball(118, 64, 5, RD), 93);
+  var figWaste = centred(pond() + bell(90, 64, 28) + path('M106,64 H148 M139,55 L149,64 L139,73', DG, 5) + ball(84, 64, 6, DG), 93);
+  var figOut = centred(pond() + '<circle cx="106" cy="64" r="36" fill="none" stroke="' + BL + '" stroke-width="3" stroke-dasharray="6 6"/>' + bell(106, 64, 19), 93);
 
   /* learning part 3 */
-  var figTrip = card(rect(54, 46, 106, 64, LB, 4, LB, 1) + path('M54,46 H160', BL, 4) + spider(84, 80) + path('M126,100 V58 M117,68 L126,57 L135,68', RD, 5) + sep(172), 126);
-  var figBeetle = card(pond() + '<ellipse cx="104" cy="62" rx="32" ry="17" fill="' + DG + '" stroke="' + INK + '" stroke-width="4"/>' + path('M104,46 V78 M88,80 L78,94 M118,80 L128,94', INK, 4) + ball(144, 64, 9, WH) + sep(172), 126);
+  var figTrip = centred(rect(54, 46, 106, 64, LB, 4, LB, 1) + path('M54,46 H160', BL, 4) + spider(84, 80) + path('M126,100 V58 M117,68 L126,57 L135,68', RD, 5), 93);
+  var figBeetle = centred(pond() + '<ellipse cx="104" cy="62" rx="32" ry="17" fill="' + DG + '" stroke="' + INK + '" stroke-width="4"/>' + path('M104,46 V78 M88,80 L78,94 M118,80 L128,94', INK, 4) + ball(144, 64, 9, WH), 93);
 
   /* questions */
   var figC1 = card(pond() + ball(106, 36, 10, WH) + path('M106,54 V98 M97,88 L106,99 L115,88', RD, 5) + sep(172) + ques(286, 84), 126);
