@@ -270,7 +270,7 @@
         { title: { vi: 'Chương I · Dao động', en: 'Chapter I · Oscillations' }, ids: ['p11-oscillation', 'p11-resonance', 'p11-shoulderpole', 'p11-quartz'] },
         { title: { vi: 'Chương II · Sóng', en: 'Chapter II · Waves' }, ids: ['p11-waves', 'p11-interference', 'p11-diffraction', 'p11-bubble', 'p11-oneway', 'p11-hologram', 'p11-standing', 'p11-polarised', 'p11-cinema', 'p11-timbre', 'p11-danbau', 'p11-doppler', 'p11-tsunami'] },
         { title: { vi: 'Chương III · Điện trường', en: 'Chapter III · Electric fields' }, ids: ['p11-coulomb', 'p11-efield', 'p11-lightningrod', 'p11-potential', 'p11-capacitor', 'p11-fingerprint'] },
-        { title: { vi: 'Chương IV · Dòng điện, mạch điện', en: 'Chapter IV · Currents and circuits' }, ids: ['p11-current', 'p11-resistance', 'p11-loadcell', 'p11-emf', 'p11-thermocouple', 'p11-electric-power'] },
+        { title: { vi: 'Chương IV · Dòng điện, mạch điện', en: 'Chapter IV · Currents and circuits' }, ids: ['p11-current', 'p11-resistance', 'p11-loadcell', 'p11-emf', 'p11-thermocouple', 'p11-electric-power', 'p11-breaker'] },
         { title: { vi: 'Chuyên đề · Trường hấp dẫn', en: 'Special topic · Gravitational fields' }, ids: ['p11-gravity-field', 'p11-black-hole'] },
         { title: { vi: 'Chuyên đề · Truyền thông bằng sóng vô tuyến', en: 'Special topic · Radio communication' }, ids: ['p11-radio', 'p11-gps'] },
         { title: { vi: 'Chuyên đề · Mở đầu về điện tử học', en: 'Special topic · Introducing electronics' }, ids: ['p11-sensors'] }
@@ -317,7 +317,7 @@
         { title: { vi: 'Chương 4 · Polymer', en: 'Chapter 4 · Polymers' }, ids: ['c12-polymer', 'c12-lacquer', 'c12-gum', 'c12-materials', 'c12-epoxy', 'c12-amber', 'c12-bioplastic', 'c12-pet', 'c12-diaper', 'c12-contactlens'] },
         { title: { vi: 'Chương 5 · Pin điện và điện phân', en: 'Chapter 5 · Cells and electrolysis' }, ids: ['c12-battery', 'c12-electrolysis', 'c12-fuelcell'] },
         { title: { vi: 'Chương 6 · Đại cương về kim loại', en: 'Chapter 6 · Metals' }, ids: ['c12-metals', 'c12-solder', 'c12-nitinol', 'c12-extraction', 'c12-corrosion', 'c12-patina'] },
-        { title: { vi: 'Chương 7 · Nguyên tố nhóm IA và IIA', en: 'Chapter 7 · Groups IA and IIA' }, ids: ['c12-alkali', 'c12-hardwater', 'c12-cement'] },
+        { title: { vi: 'Chương 7 · Nguyên tố nhóm IA và IIA', en: 'Chapter 7 · Groups IA and IIA' }, ids: ['c12-alkali', 'c12-hardwater', 'c12-pearl', 'c12-cement'] },
         { title: { vi: 'Chương 8 · Kim loại chuyển tiếp và phức chất', en: 'Chapter 8 · Transition metals and complexes' }, ids: ['c12-transition', 'c12-complex', 'c12-hydrangea', 'c12-ruby', 'c12-glaze', 'c12-photochromic'] },
         { title: { vi: 'Chuyên đề · Xử lí nước', en: 'Special topic · Water treatment' }, ids: ['c12-water', 'c12-desalination'] },
         { title: { vi: 'Chuyên đề · Cơ chế phản ứng hữu cơ', en: 'Special topic · Organic mechanisms' }, ids: ['c12-mechanism'] }
@@ -330,7 +330,7 @@
         { title: { vi: 'Chương 3 · Di truyền người và quần thể', en: 'Chapter 3 · Human and population genetics' }, ids: ['b12-human-genetics', 'b12-greyhair', 'b12-fingerprint', 'b12-population', 'b12-pug'] },
         { title: { vi: 'Chương 4 · Bằng chứng và cơ chế tiến hoá', en: 'Chapter 4 · Evolution: evidence and mechanisms' }, ids: ['b12-evidence', 'b12-wisdom', 'b12-darwin', 'b12-zebra', 'b12-synthesis', 'b12-tree'] },
         { title: { vi: 'Chương 5 · Môi trường và quần thể', en: 'Chapter 5 · Environment and populations' }, ids: ['b12-ecofactors', 'b12-popecology', 'b12-cicada'] },
-        { title: { vi: 'Chương 6 · Quần xã', en: 'Chapter 6 · Communities' }, ids: ['b12-community'] },
+        { title: { vi: 'Chương 6 · Quần xã', en: 'Chapter 6 · Communities' }, ids: ['b12-community', 'b12-coral'] },
         { title: { vi: 'Chương 7 · Hệ sinh thái', en: 'Chapter 7 · Ecosystems' }, ids: ['b12-ecosystem', 'b12-foodweb', 'b12-succession', 'b12-biosphere'] },
         { title: { vi: 'Chương 8 · Bảo tồn và phục hồi', en: 'Chapter 8 · Conservation and restoration' }, ids: ['b12-conservation'] },
         { title: { vi: 'Chuyên đề · Kiểm soát sinh học', en: 'Special topic · Biological control' }, ids: ['b12-biocontrol'] },

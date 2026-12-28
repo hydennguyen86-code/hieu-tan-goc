@@ -3054,6 +3054,18 @@ KL.defineManifest({
     { id: 'b12-wisdom', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Hai mươi tuổi còn mọc răng', en: 'Teething at twenty' },
       ref: { vi: 'Sinh học 12 · Bằng chứng tiến hoá: răng khôn (mở rộng)', en: 'Biology 12 · Evidence for evolution: wisdom teeth (extension)' },
-      prerequisites: ['b12-evidence'], related: ['b12-darwin', 'b12-population', 'b11-appendix', 'c11-enamel'] }
+      prerequisites: ['b12-evidence'], related: ['b12-darwin', 'b12-population', 'b11-appendix', 'c11-enamel'] },
+    { id: 'p11-breaker', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cái cần gạt tự nhảy', en: 'The lever that drops by itself' },
+      ref: { vi: 'Vật lí 11 · Năng lượng điện: aptomat (mở rộng)', en: 'Physics 11 · Electrical energy: the circuit breaker (extension)' },
+      prerequisites: ['p11-electric-power'], related: ['p11-current', 'p11-thermocouple', 'p12-ricecooker', 'p12-magnetic-force'] },
+    { id: 'c12-pearl', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chuỗi hạt của bà', en: 'Grandma’s beads' },
+      ref: { vi: 'Hoá học 12 · Hợp chất calcium: ngọc trai (mở rộng)', en: 'Chemistry 12 · Calcium compounds: pearls (extension)' },
+      prerequisites: ['c12-hardwater'], related: ['c12-cement', 'c12-protein', 'p11-bubble', 'c11-enamel', 'c12-amber'] },
+    { id: 'b12-coral', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Rạn trắng như tuyết', en: 'A reef as white as snow' },
+      ref: { vi: 'Sinh học 12 · Quần xã sinh vật: san hô (mở rộng)', en: 'Biology 12 · Communities: coral (extension)' },
+      prerequisites: ['b12-community'], related: ['b12-ecofactors', 'b12-foodweb', 'b12-human-ecology', 'c12-pearl'] }
   ]
 });
