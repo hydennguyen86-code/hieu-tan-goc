@@ -1931,7 +1931,9 @@
     S('b11-nm-why', 'b11-tears', 'biết nước mắt chảy do đâu', 'telling what is behind the tears', 'b11nm-c1 b11nm-p1 b11nm-p2 b11nm-p3 b11nm-a1'),
     S('b11-nm-act', 'b11-tears', 'biết chăm sóc đôi mắt đúng cách', 'knowing how to look after your eyes', 'b11nm-c2 b11nm-p4 b11nm-p5 b11nm-p6 b11nm-a2 b11nm-a3'),
     S('b11-md-why', 'b11-sleepwalk', 'biết giấc ngủ đang ở đoạn nào', 'telling which stage of sleep it is', 'b11md-c1 b11md-p1 b11md-p2 b11md-p3 b11md-a1'),
-    S('b11-md-act', 'b11-sleepwalk', 'biết giúp người mộng du', 'knowing how to help a sleepwalker', 'b11md-c2 b11md-p4 b11md-p5 b11md-p6 b11md-a2 b11md-a3')
+    S('b11-md-act', 'b11-sleepwalk', 'biết giúp người mộng du', 'knowing how to help a sleepwalker', 'b11md-c2 b11md-p4 b11md-p5 b11md-p6 b11md-a2 b11md-a3'),
+    S('b11-cc-why', 'b11-nosebleed', 'nhận ra điều gì làm mũi dễ chảy máu', 'spotting what makes nosebleeds likelier', 'b11cc-c1 b11cc-p1 b11cc-p2 b11cc-p3 b11cc-a1'),
+    S('b11-cc-act', 'b11-nosebleed', 'biết sơ cứu chảy máu mũi', 'knowing first aid for a nosebleed', 'b11cc-c2 b11cc-p4 b11cc-p5 b11cc-p6 b11cc-a2 b11cc-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2006,7 +2008,9 @@
     S('p12-sm-why', 'p12-smokealarm', 'đoán loại máy báo khói nào nhạy hơn với từng đám cháy', 'predicting which smoke alarm suits each fire', 'p12sm-c1 p12sm-p1 p12sm-p2 p12sm-p3 p12sm-a1'),
     S('p12-sm-act', 'p12-smokealarm', 'hiểu máy báo khói đang báo điều gì', 'understanding what a smoke alarm is telling you', 'p12sm-c2 p12sm-p4 p12sm-p5 p12sm-p6 p12sm-a2 p12sm-a3'),
     S('p12-kn-why', 'p12-knuckle', 'đoán áp suất tăng, giảm hay không đổi', 'predicting whether pressure rises, falls or stays', 'p12kn-c1 p12kn-p1 p12kn-p2 p12kn-p3 p12kn-a1'),
-    S('p12-kn-act', 'p12-knuckle', 'biết tiếng kêu ở khớp nào là thường, khi nào cần khám', 'telling a harmless joint sound from one that needs a doctor', 'p12kn-c2 p12kn-p4 p12kn-p5 p12kn-p6 p12kn-a2 p12kn-a3')
+    S('p12-kn-act', 'p12-knuckle', 'biết tiếng kêu ở khớp nào là thường, khi nào cần khám', 'telling a harmless joint sound from one that needs a doctor', 'p12kn-c2 p12kn-p4 p12kn-p5 p12kn-p6 p12kn-a2 p12kn-a3'),
+    S('p12-af-why', 'p12-airfryer', 'nhận ra nhiệt truyền bằng cách nào', 'telling how heat is travelling', 'p12af-c1 p12af-p1 p12af-p2 p12af-p3 p12af-a1'),
+    S('p12-af-act', 'p12-airfryer', 'biết cách làm đồ ăn giòn và an toàn', 'knowing how to cook crisp and safely', 'p12af-c2 p12af-p4 p12af-p5 p12af-p6 p12af-a2 p12af-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -2103,7 +2107,9 @@
     S('c12-xs-why', 'c12-shrimp', 'đoán màu của món ăn từ đâu ra', 'working out where a food’s colour comes from', 'c12xs-c1 c12xs-p1 c12xs-p2 c12xs-p3 c12xs-a1'),
     S('c12-xs-act', 'c12-shrimp', 'biết protein bung ra, bị cắt hay còn nguyên', 'telling if protein is unfolded, cut or intact', 'c12xs-c2 c12xs-p4 c12xs-p5 c12xs-p6 c12xs-a2 c12xs-a3'),
     S('c12-kc-why', 'c12-gum', 'đoán thứ mình nhai sẽ tan hay còn', 'predicting whether something chewed dissolves', 'c12kc-c1 c12kc-p1 c12kc-p2 c12kc-p3 c12kc-a1'),
-    S('c12-kc-act', 'c12-gum', 'nhận ra polymer tự nhiên và nhân tạo', 'telling natural and man-made polymers apart', 'c12kc-c2 c12kc-p4 c12kc-p5 c12kc-p6 c12kc-a2 c12kc-a3')
+    S('c12-kc-act', 'c12-gum', 'nhận ra polymer tự nhiên và nhân tạo', 'telling natural and man-made polymers apart', 'c12kc-c2 c12kc-p4 c12kc-p5 c12kc-p6 c12kc-a2 c12kc-a3'),
+    S('c12-pp-why', 'c12-popcandy', 'phân biệt khí có sẵn và khí mới sinh ra', 'telling stored gas from newly made gas', 'c12pp-c1 c12pp-p1 c12pp-p2 c12pp-p3 c12pp-a1'),
+    S('c12-pp-act', 'c12-popcandy', 'đoán kẹo nổ kêu to hay im', 'predicting whether popping candy will crackle', 'c12pp-c2 c12pp-p4 c12pp-p5 c12pp-p6 c12pp-a2 c12pp-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [

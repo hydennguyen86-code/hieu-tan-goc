@@ -2910,6 +2910,18 @@ KL.defineManifest({
     { id: 'b11-sleepwalk', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Cái chảo trên gối', en: 'The frying pan on the pillow' },
       ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: mộng du (mở rộng)', en: 'Biology 11 · Animal responses: sleepwalking (extension)' },
-      prerequisites: ['b11-sleep'], related: ['b11-nerve', 'b11-yawn'] }
+      prerequisites: ['b11-sleep'], related: ['b11-nerve', 'b11-yawn'] },
+    { id: 'p12-airfryer', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Chiên khoai bằng gió', en: 'Frying chips with wind' },
+      ref: { vi: 'Vật lí 12 · Vật lí nhiệt: nồi chiên không dầu (mở rộng)', en: 'Physics 12 · Thermal physics: the air fryer (extension)' },
+      prerequisites: ['p12-latent'], related: ['c12-maillard', 'p12-heatpump'] },
+    { id: 'c12-popcandy', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Mưa rơi trong miệng', en: 'Rain inside your mouth' },
+      ref: { vi: 'Hoá học 12 · Carbohydrate: kẹo nổ (mở rộng)', en: 'Chemistry 12 · Carbohydrates: popping candy (extension)' },
+      prerequisites: ['c12-sucrose'], related: ['c12-cottoncandy', 'p12-boyle'] },
+    { id: 'b11-nosebleed', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Giọt đỏ trên bài kiểm tra', en: 'A red drop on the test' },
+      ref: { vi: 'Sinh học 11 · Tuần hoàn ở động vật: chảy máu cam (mở rộng)', en: 'Biology 11 · Circulation in animals: nosebleeds (extension)' },
+      prerequisites: ['b11-clotting'], related: ['b11-bruise', 'b11-blood-pressure'] }
   ]
 });
