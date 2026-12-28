@@ -1727,7 +1727,9 @@
     S('p11-th-why', 'p11-thermocouple', 'đoán cặp nhiệt điện cho nhiều hay ít điện áp', 'predicting how much voltage a thermocouple gives', 'p11th-c1 p11th-p1 p11th-p2 p11th-p3 p11th-a1'),
     S('p11-th-act', 'p11-thermocouple', 'biết van gas đang mở hay đóng và nhờ đâu', 'knowing if a gas valve is open and what holds it', 'p11th-c2 p11th-p4 p11th-p5 p11th-p6 p11th-a2 p11th-a3'),
     S('p11-db-why', 'p11-danbau', 'đoán dây rung thành mấy khúc khi chạm vào một điểm', 'predicting how a touched string splits', 'p11db-c1 p11db-p1 p11db-p2 p11db-p3 p11db-a1'),
-    S('p11-db-act', 'p11-danbau', 'biết điều gì làm nốt cao lên hay thấp xuống', 'knowing what raises or lowers a note', 'p11db-c2 p11db-p4 p11db-p5 p11db-p6 p11db-a2 p11db-a3')
+    S('p11-db-act', 'p11-danbau', 'biết điều gì làm nốt cao lên hay thấp xuống', 'knowing what raises or lowers a note', 'p11db-c2 p11db-p4 p11db-p5 p11db-p6 p11db-a2 p11db-a3'),
+    S('p11-ow-why', 'p11-oneway', 'đoán con thấy gì khi nhìn vào kính tráng kim loại mỏng', 'predicting what you see in thinly coated glass', 'p11ow-c1 p11ow-p1 p11ow-p2 p11ow-p3 p11ow-a1'),
+    S('p11-ow-act', 'p11-oneway', 'phân biệt kính một chiều, gương thường và kính mờ', 'telling one-way glass, mirrors and frosted glass apart', 'p11ow-c2 p11ow-p4 p11ow-p5 p11ow-p6 p11ow-a2 p11ow-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1788,7 +1790,9 @@
     S('c11-tp-why', 'c11-tea', 'đoán lá trà nâu nhanh, nâu chậm hay giữ xanh', 'predicting whether tea leaves brown fast, slowly or stay green', 'c11tp-c1 c11tp-p1 c11tp-p2 c11tp-p3 c11tp-a1'),
     S('c11-tp-act', 'c11-tea', 'biết điều gì làm nước trà nhạt hay sẫm', 'knowing what makes tea paler or darker', 'c11tp-c2 c11tp-p4 c11tp-p5 c11tp-p6 c11tp-a2 c11tp-a3'),
     S('c11-bt-why', 'c11-pidan', 'phân biệt đạm đông do nhiệt, axit hay kiềm', 'telling protein set by heat, acid or alkali', 'c11bt-c1 c11bt-p1 c11bt-p2 c11bt-p3 c11bt-a1'),
-    S('c11-bt-act', 'c11-pidan', 'nhận ra dấu vết của FeS, khí NH₃ và kiềm trên đạm', 'spotting signs of FeS, NH₃ gas and alkali on protein', 'c11bt-c2 c11bt-p4 c11bt-p5 c11bt-p6 c11bt-a2 c11bt-a3')
+    S('c11-bt-act', 'c11-pidan', 'nhận ra dấu vết của FeS, khí NH₃ và kiềm trên đạm', 'spotting signs of FeS, NH₃ gas and alkali on protein', 'c11bt-c2 c11bt-p4 c11bt-p5 c11bt-p6 c11bt-a2 c11bt-a3'),
+    S('c11-iv-why', 'c11-secretink', 'chọn cách làm hiện từng loại mực tàng hình', 'choosing how to reveal each invisible ink', 'c11iv-c1 c11iv-p1 c11iv-p2 c11iv-p3 c11iv-a1'),
+    S('c11-iv-act', 'c11-secretink', 'phân biệt màu đổi lại được, không đổi lại được và phát quang', 'telling reversible colour, permanent colour and glow apart', 'c11iv-c2 c11iv-p4 c11iv-p5 c11iv-p6 c11iv-a2 c11iv-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -1893,7 +1897,9 @@
     S('b11-cl-why', 'b11-chameleon', 'phân biệt màu do cấu trúc, do chất màu và tự phát sáng', 'telling structural colour from pigment and from light of its own', 'b11cl-c1 b11cl-p1 b11cl-p2 b11cl-p3 b11cl-a1'),
     S('b11-cl-act', 'b11-chameleon', 'đoán tắc kè hoa sáng lên, sẫm lại hay giữ màu', 'predicting whether a chameleon brightens, darkens or stays', 'b11cl-c2 b11cl-p4 b11cl-p5 b11cl-p6 b11cl-a2 b11cl-a3'),
     S('b11-gb-why', 'b11-goosebumps', 'biết lúc nào lông dựng lên và da nổi sần', 'knowing when hairs rise and skin bumps', 'b11gb-c1 b11gb-p1 b11gb-p2 b11gb-p3 b11gb-a1'),
-    S('b11-gb-act', 'b11-goosebumps', 'biết dựng lông giúp gì ở từng loài', 'telling what raised hair does for each animal', 'b11gb-c2 b11gb-p4 b11gb-p5 b11gb-p6 b11gb-a2 b11gb-a3')
+    S('b11-gb-act', 'b11-goosebumps', 'biết dựng lông giúp gì ở từng loài', 'telling what raised hair does for each animal', 'b11gb-c2 b11gb-p4 b11gb-p5 b11gb-p6 b11gb-a2 b11gb-a3'),
+    S('b11-nb-why', 'b11-numb', 'đoán vì sao tay chân bị tê', 'telling why an arm or leg goes numb', 'b11nb-c1 b11nb-p1 b11nb-p2 b11nb-p3 b11nb-a1'),
+    S('b11-nb-act', 'b11-numb', 'nhận ra dây đang bị đè, vừa thả ra hay đã bình thường', 'telling a pressed, just-released or normal nerve', 'b11nb-c2 b11nb-p4 b11nb-p5 b11nb-p6 b11nb-a2 b11nb-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [

@@ -2802,6 +2802,18 @@ KL.defineManifest({
     { id: 'b10-wart', grade: 10, subject: 'biology', owner: 'Claude',
       title: { vi: 'Con cóc và ngón tay sần', en: 'The toad and the rough finger' },
       ref: { vi: 'Sinh học 10 · Virus: mụn cóc (mở rộng)', en: 'Biology 10 · Viruses: warts (extension)' },
-      prerequisites: ['b10-cell-cycle', 'b10-virus'], related: ['b10-cancer', 'b11-immunity', 'b11-epidemic'] }
+      prerequisites: ['b10-cell-cycle', 'b10-virus'], related: ['b10-cancer', 'b11-immunity', 'b11-epidemic'] },
+    { id: 'p11-oneway', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tấm gương trong phòng thẩm vấn', en: 'The mirror in the interview room' },
+      ref: { vi: 'Vật lí 11 · Sóng ánh sáng: kính một chiều (mở rộng)', en: 'Physics 11 · Light waves: one-way glass (extension)' },
+      prerequisites: ['p11-bubble', 'p11-waves'], related: ['p11-polarised', 'p11-hologram'] },
+    { id: 'c11-secretink', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Lá thư chỉ có giấy trắng', en: 'The letter with nothing on it' },
+      ref: { vi: 'Hoá học 11 · Carboxylic acid: mực tàng hình (mở rộng)', en: 'Chemistry 11 · Carboxylic acids: invisible ink (extension)' },
+      prerequisites: ['c11-ph', 'c11-carboxylic'], related: ['c11-ink', 'c12-maillard', 'c10-glow'] },
+    { id: 'b11-numb', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đàn kiến vô hình trong bàn chân', en: 'Invisible ants in your foot' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: tê chân (mở rộng)', en: 'Biology 11 · Animal responses: numb legs (extension)' },
+      prerequisites: ['b11-nerve'], related: ['b11-pain', 'b11-synapse', 'b11-clotting'] }
   ]
 });
