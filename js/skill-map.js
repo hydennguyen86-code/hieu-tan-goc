@@ -1669,7 +1669,9 @@
     S('b10-wa-why', 'b10-wart', 'nhận ra cách mụn cóc lây và không lây', 'telling how warts do and do not spread', 'b10wa-c1 b10wa-p1 b10wa-p2 b10wa-p3 b10wa-a1'),
     S('b10-wa-act', 'b10-wart', 'phân biệt mụn cóc, chai da và nốt cần đi khám', 'telling a wart, a callus and a spot that needs a doctor', 'b10wa-c2 b10wa-p4 b10wa-p5 b10wa-p6 b10wa-a2 b10wa-a3'),
     S('b10-se-why', 'b10-saltedegg', 'biết nước đi về phía nào khi hai bên khác độ đậm đặc', 'telling which way water moves between unequal concentrations', 'b10se-c1 b10se-p1 b10se-p2 b10se-p3 b10se-a1'),
-    S('b10-se-act', 'b10-saltedegg', 'đoán lòng đỏ đã đông tới đâu', 'predicting how far a yolk has set', 'b10se-c2 b10se-p4 b10se-p5 b10se-p6 b10se-a2 b10se-a3')
+    S('b10-se-act', 'b10-saltedegg', 'đoán lòng đỏ đã đông tới đâu', 'predicting how far a yolk has set', 'b10se-c2 b10se-p4 b10se-p5 b10se-p6 b10se-a2 b10se-a3'),
+    S('b10-ra-why', 'b10-rainsmell', 'nhận ra mùi nào do vi sinh vật tạo ra', 'telling which smells are made by microbes', 'b10ra-c1 b10ra-p1 b10ra-p2 b10ra-p3 b10ra-a1'),
+    S('b10-ra-act', 'b10-rainsmell', 'đoán cơn mưa nào dậy mùi đất', 'predicting which rain brings out the smell of earth', 'b10ra-c2 b10ra-p4 b10ra-p5 b10ra-p6 b10ra-a2 b10ra-a3')
   ];
 
   /* ---------- Vật lí 11 ---------- */
@@ -1974,7 +1976,9 @@
     S('p12-gy-why', 'p12-geyser', 'biết điều gì làm điểm sôi cao lên hay thấp xuống', 'knowing what raises or lowers the boiling point', 'p12gy-c1 p12gy-p1 p12gy-p2 p12gy-p3 p12gy-a1'),
     S('p12-gy-act', 'p12-geyser', 'đoán một miệng nước nóng sẽ phun, đọng hồ hay xì hơi', 'predicting whether a hot vent erupts, pools or steams', 'p12gy-c2 p12gy-p4 p12gy-p5 p12gy-p6 p12gy-a2 p12gy-a3'),
     S('p12-nd-why', 'p12-neodymium', 'biết điều gì làm nam châm mạnh lên hay yếu đi', 'knowing what makes a magnet stronger or weaker', 'p12nd-c1 p12nd-p1 p12nd-p2 p12nd-p3 p12nd-a1'),
-    S('p12-nd-act', 'p12-neodymium', 'chọn vật liệu từ hợp với công việc', 'picking a magnetic material to suit the job', 'p12nd-c2 p12nd-p4 p12nd-p5 p12nd-p6 p12nd-a2 p12nd-a3')
+    S('p12-nd-act', 'p12-neodymium', 'chọn vật liệu từ hợp với công việc', 'picking a magnetic material to suit the job', 'p12nd-c2 p12nd-p4 p12nd-p5 p12nd-p6 p12nd-a2 p12nd-a3'),
+    S('p12-sm-why', 'p12-smokealarm', 'đoán loại máy báo khói nào nhạy hơn với từng đám cháy', 'predicting which smoke alarm suits each fire', 'p12sm-c1 p12sm-p1 p12sm-p2 p12sm-p3 p12sm-a1'),
+    S('p12-sm-act', 'p12-smokealarm', 'hiểu máy báo khói đang báo điều gì', 'understanding what a smoke alarm is telling you', 'p12sm-c2 p12sm-p4 p12sm-p5 p12sm-p6 p12sm-a2 p12sm-a3')
   ];
   /* ---------- Hoá học 12 ---------- */
   var hh12 = [
@@ -2061,7 +2065,9 @@
     S('c12-dx-why', 'c12-patina', 'đoán đồng sẽ mang màu gì ở từng nơi', 'predicting the colour copper takes on in each place', 'c12dx-c1 c12dx-p1 c12dx-p2 c12dx-p3 c12dx-a1'),
     S('c12-dx-act', 'c12-patina', 'biết lớp ngoài có che được kim loại không', 'telling whether a surface layer protects the metal', 'c12dx-c2 c12dx-p4 c12dx-p5 c12dx-p6 c12dx-a2 c12dx-a3'),
     S('c12-hg-why', 'c12-hydrangea', 'đoán màu cẩm tú cầu từ giống và loại đất', 'predicting hydrangea colour from kind and soil', 'c12hg-c1 c12hg-p1 c12hg-p2 c12hg-p3 c12hg-a1'),
-    S('c12-hg-act', 'c12-hydrangea', 'nhận ra nhôm đang ở dạng ion, kết tủa hay phức', 'telling whether aluminium is an ion, a solid or a complex', 'c12hg-c2 c12hg-p4 c12hg-p5 c12hg-p6 c12hg-a2 c12hg-a3')
+    S('c12-hg-act', 'c12-hydrangea', 'nhận ra nhôm đang ở dạng ion, kết tủa hay phức', 'telling whether aluminium is an ion, a solid or a complex', 'c12hg-c2 c12hg-p4 c12hg-p5 c12hg-p6 c12hg-a2 c12hg-a3'),
+    S('c12-kb-why', 'c12-cottoncandy', 'phân biệt đường tinh thể, đường lộn xộn và đường tan', 'telling crystal, jumbled and dissolved sugar apart', 'c12kb-c1 c12kb-p1 c12kb-p2 c12kb-p3 c12kb-a1'),
+    S('c12-kb-act', 'c12-cottoncandy', 'đoán kẹo bông sẽ ra sao ở từng nơi', 'predicting what becomes of cotton candy in each place', 'c12kb-c2 c12kb-p4 c12kb-p5 c12kb-p6 c12kb-a2 c12kb-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [
