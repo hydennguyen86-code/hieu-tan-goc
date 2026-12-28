@@ -2694,6 +2694,18 @@ KL.defineManifest({
     { id: 'b11-whale', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Một hơi cho chuyến săn mực', en: 'One breath for a squid hunt' },
       ref: { vi: 'Sinh học 11 · Tuần hoàn và hô hấp: thú lặn (mở rộng)', en: 'Biology 11 · Circulation and breathing: diving mammals (extension)' },
-      prerequisites: ['b11-circulation', 'b11-breathing'], related: ['b11-altitude', 'b11-muscle'] }
+      prerequisites: ['b11-circulation', 'b11-breathing'], related: ['b11-altitude', 'b11-muscle'] },
+    { id: 'c11-enamel', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cuộc giằng co trên mặt răng', en: 'Tug of war on a tooth' },
+      ref: { vi: 'Hoá học 11 · Cân bằng hoá học: men răng (mở rộng)', en: 'Chemistry 11 · Equilibrium: tooth enamel (extension)' },
+      prerequisites: ['c11-equilibrium', 'c11-ph'], related: ['c11-salts', 'c11-titration'] },
+    { id: 'p11-thermocouple', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Tiếng “tách” sau khi lửa tắt', en: 'The click after the flame dies' },
+      ref: { vi: 'Vật lí 11 · Suất điện động: cặp nhiệt điện (mở rộng)', en: 'Physics 11 · E.m.f.: thermocouples (extension)' },
+      prerequisites: ['p11-emf', 'p11-current'], related: ['p11-sensors', 'p11-resistance'] },
+    { id: 'b11-octopus', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Tảng đá biết mở mắt', en: 'The rock that opened its eyes' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng: bạch tuộc đổi màu (mở rộng)', en: 'Biology 11 · Responses: colour-changing octopus (extension)' },
+      prerequisites: ['b11-nerve', 'b11-muscle'], related: ['b11-synapse', 'p11-interference'] }
   ]
 });
