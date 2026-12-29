@@ -881,6 +881,9 @@
     'luyen-toan1-bm-gio-tuan-5': T({ 'm1-cw-clock': 'm1-cw-clock-tt9 m1-cw-clock-tt10', 'm1-cw-week': 'm1-cw-week-tt9 m1-cw-week-tt10' }),
     'luyen-toan1-bm-do-dai-5': T({ 'm1-lc-compare': 'm1-lc-compare-tt9 m1-lc-compare-tt10', 'm1-lc-ruler': 'm1-lc-ruler-tt9 m1-lc-ruler-tt10' }),
     'luyen-toan1-bm-loi-van-5': T({ 'm1-wp-choose': 'm1-wp-choose-tt9 m1-wp-choose-tt10', 'm1-wp-answer': 'm1-wp-answer-tt9 m1-wp-answer-tt10' }),
+    /* Bộ luyện lớp 5 tìm chỗ nhầm và đổi một dữ kiện: lặp lại phép thử (toan5-tim-loi-5.js), vi khuẩn (khoahoc5-tim-loi-4.js): mỗi kĩ năng 4 câu. */
+    'luyen-toan5-tl-lap-phep-thu': T({ 'm5-rc-ratio': 'm5-rc-ratio-tt5 m5-rc-ratio-tt6 m5-rc-ratio-tt7 m5-rc-ratio-tt8', 'm5-rc-variation': 'm5-rc-variation-tt5 m5-rc-variation-tt6 m5-rc-variation-tt7 m5-rc-variation-tt8' }),
+    'luyen-khoahoc5-tl-vi-khuan': T({ 's5-ba-roles': 's5-ba-roles-tt5 s5-ba-roles-tt6 s5-ba-roles-tt7 s5-ba-roles-tt8', 's5-ba-hygiene': 's5-ba-hygiene-tt5 s5-ba-hygiene-tt6 s5-ba-hygiene-tt7 s5-ba-hygiene-tt8' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),
