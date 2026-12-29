@@ -1591,7 +1591,9 @@
     S('p10-dn-why', 'p10-drone', 'biết điều gì giúp drone bay lâu hơn', 'knowing what keeps a drone up longer', 'p10dn-c1 p10dn-p1 p10dn-p2 p10dn-p3 p10dn-a1'),
     S('p10-dn-act', 'p10-drone', 'biết lái drone an toàn', 'flying a drone safely', 'p10dn-c2 p10dn-p4 p10dn-p5 p10dn-p6 p10dn-a2 p10dn-a3'),
     S('p10-bj-why', 'p10-bungee', 'biết điều gì làm cú nhảy xuống sâu hay ít', 'knowing what makes a jump go deeper', 'p10bj-c1 p10bj-p1 p10bj-p2 p10bj-p3 p10bj-a1'),
-    S('p10-bj-act', 'p10-bungee', 'biết chơi an toàn với dây thun', 'playing safely with elastic', 'p10bj-c2 p10bj-p4 p10bj-p5 p10bj-p6 p10bj-a2 p10bj-a3')
+    S('p10-bj-act', 'p10-bungee', 'biết chơi an toàn với dây thun', 'playing safely with elastic', 'p10bj-c2 p10bj-p4 p10bj-p5 p10bj-p6 p10bj-a2 p10bj-a3'),
+    S('p10-fn-why', 'p10-bladeless', 'biết điều gì làm gió mạnh hay yếu', 'knowing what makes the wind stronger', 'p10fn-c1 p10fn-p1 p10fn-p2 p10fn-p3 p10fn-a1'),
+    S('p10-fn-act', 'p10-bladeless', 'biết dùng quạt điện an toàn', 'using an electric fan safely', 'p10fn-c2 p10fn-p4 p10fn-p5 p10fn-p6 p10fn-a2 p10fn-a3')
   ];
 
   var hh10 = [
@@ -1646,7 +1648,9 @@
     S('c10-dk-why', 'c10-dryice', 'biết điều gì làm đá khô mau hết hay lâu hết', 'knowing what makes dry ice last', 'c10dk-c1 c10dk-p1 c10dk-p2 c10dk-p3 c10dk-a1'),
     S('c10-dk-act', 'c10-dryice', 'biết giữ an toàn với đá khô', 'staying safe with dry ice', 'c10dk-c2 c10dk-p4 c10dk-p5 c10dk-p6 c10dk-a2 c10dk-a3'),
     S('c10-hl-why', 'c10-halogenlamp', 'biết điều gì làm bóng đèn bền hay mau hỏng', 'knowing what makes a bulb last', 'c10hl-c1 c10hl-p1 c10hl-p2 c10hl-p3 c10hl-a1'),
-    S('c10-hl-act', 'c10-halogenlamp', 'biết giữ an toàn với đèn nóng', 'staying safe around hot lamps', 'c10hl-c2 c10hl-p4 c10hl-p5 c10hl-p6 c10hl-a2 c10hl-a3')
+    S('c10-hl-act', 'c10-halogenlamp', 'biết giữ an toàn với đèn nóng', 'staying safe around hot lamps', 'c10hl-c2 c10hl-p4 c10hl-p5 c10hl-p6 c10hl-a2 c10hl-a3'),
+    S('c10-wt-why', 'c10-whitening', 'biết điều gì làm răng trắng hay ố', 'knowing what whitens or stains teeth', 'c10wt-c1 c10wt-p1 c10wt-p2 c10wt-p3 c10wt-a1'),
+    S('c10-wt-act', 'c10-whitening', 'biết giữ răng an toàn', 'looking after teeth safely', 'c10wt-c2 c10wt-p4 c10wt-p5 c10wt-p6 c10wt-a2 c10wt-a3')
   ];
 
   var sinh10 = [
@@ -2027,7 +2031,9 @@
     S('b11-do-why', 'b11-bat', 'biết điều gì giúp dơi bắt mồi trong đêm', 'knowing what helps a bat hunt at night', 'b11do-c1 b11do-p1 b11do-p2 b11do-p3 b11do-a1'),
     S('b11-do-act', 'b11-bat', 'biết cư xử an toàn khi gặp dơi', 'staying safe around bats', 'b11do-c2 b11do-p4 b11do-p5 b11do-p6 b11do-a2 b11do-a3'),
     S('b11-au-why', 'b11-autumn', 'biết điều gì làm lá đỏ đậm hay nhạt', 'knowing what makes leaves redder', 'b11au-c1 b11au-p1 b11au-p2 b11au-p3 b11au-a1'),
-    S('b11-au-act', 'b11-autumn', 'biết chơi an toàn với lá rụng', 'staying safe with fallen leaves', 'b11au-c2 b11au-p4 b11au-p5 b11au-p6 b11au-a2 b11au-a3')
+    S('b11-au-act', 'b11-autumn', 'biết chơi an toàn với lá rụng', 'staying safe with fallen leaves', 'b11au-c2 b11au-p4 b11au-p5 b11au-p6 b11au-a2 b11au-a3'),
+    S('b11-ow-why', 'b11-owl', 'biết điều gì giúp cú săn bằng tai', 'knowing what helps an owl hunt by ear', 'b11ow-c1 b11ow-p1 b11ow-p2 b11ow-p3 b11ow-a1'),
+    S('b11-ow-act', 'b11-owl', 'biết sống an toàn cạnh cú', 'living safely beside owls', 'b11ow-c2 b11ow-p4 b11ow-p5 b11ow-p6 b11ow-a2 b11ow-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
