@@ -175,6 +175,16 @@
     var pickedId = null;
     var solved = [];
     var feedback = null;
+    var reported = {};
+
+    /* ctx.done(id) là cách app tích việc; mỗi việc báo một lần, chỉ sau thao tác của bé */
+    function report(done) {
+      Object.keys(done).forEach(function (tid) {
+        if (reported[tid]) return;
+        reported[tid] = true;
+        if (ctx && typeof ctx.done === 'function') ctx.done(tid);
+      });
+    }
 
     function render() {
       var item = ITEMS[idx];
@@ -244,10 +254,7 @@
           feedback = res;
           if (res.ok && solved.indexOf(item.id) < 0) {
             solved.push(item.id);
-            if (ctx && ctx.onTask) {
-              var done = tasksDone(solved);
-              Object.keys(done).forEach(function (tid) { ctx.onTask(tid); });
-            }
+            report(tasksDone(solved));
           }
           render();
         };

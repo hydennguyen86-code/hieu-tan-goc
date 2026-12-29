@@ -136,7 +136,7 @@
 
   KL.registerLesson({
     id: 'm3-find-unknown',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: q(
       'Khi một con số bị che mất trong phép cộng, trừ, nhân hay chia, làm sao con tìm ra nó và chắc chắn đúng?',
