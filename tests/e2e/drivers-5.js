@@ -225,4 +225,17 @@ D['m5-round-decimals'] = async function (page) {
   await waitAll(page, 'm5-round-decimals', ['t-zoom', 't-find', 't-predict']);
 };
 
+// A card that overlaps, then two real nets; a neighbour picked before the opposite face; then a wrong guess
+D['m5-nets'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  const cells = (list) => list.map((c) => 'cell-' + c);
+  await go(cells(['0-1', '0-2', '1-0', '1-1', '1-2', '1-3']).concat(['check-net', 'cell-0-2', 'cell-2-1', 'check-net', 'clear-grid']));
+  await go(cells(['0-0', '0-1', '1-1', '1-2', '2-2', '2-3']).concat(['check-net']));
+  await waitTask(page, 't-two-nets');
+  await go(['tab-opposite', 'opp-face-0', 'fold-check', 'opp-face-3', 'fold-check', 'opp-net-1', 'opp-face-5', 'fold-check']);
+  await waitTask(page, 't-opposite');
+  await go(['tab-predict', 'pred-opt-0', 'pred-reveal']);
+  await waitAll(page, 'm5-nets', ['t-two-nets', 't-opposite', 't-predict']);
+};
+
 module.exports = D;

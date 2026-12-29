@@ -69,7 +69,7 @@
         { title: { vi: 'Phép cộng và phép trừ', en: 'Addition and subtraction' }, ids: ['m4-sum-difference'] },
         { title: { vi: 'Một số đại lượng', en: 'Some quantities' }, ids: ['m4-mass-units', 'm4-area-units', 'm4-century'] },
         { title: { vi: 'Phép nhân và phép chia', en: 'Multiplication and division' }, ids: ['m4-smart-calc', 'm4-multiply-2digit', 'm4-divide-2digit'] },
-        { title: { vi: 'Biểu đồ cột', en: 'Bar charts' }, ids: ['m4-bar-charts'] },
+        { title: { vi: 'Dãy số liệu và biểu đồ cột', en: 'Data series and bar charts' }, ids: ['m4-data-series', 'm4-bar-charts'] },
         { title: { vi: 'Số trung bình cộng', en: 'The mean' }, ids: ['m4-average'] },
         { title: { vi: 'Bài toán rút về đơn vị', en: 'Finding one first' }, ids: ['m4-unit-rate'] },
         { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions', 'm4-compare-fractions', 'm4-add-fractions', 'm4-multiply-fractions'] }
@@ -129,7 +129,7 @@
         { title: { vi: 'Đơn vị đo diện tích', en: 'Units of area' }, ids: ['m5-area-units'] },
         { title: { vi: 'Hình tam giác, hình thang', en: 'Triangles and trapeziums' }, ids: ['m5-triangle-area'] },
         { title: { vi: 'Hình tròn', en: 'Circles' }, ids: ['m5-circle'] },
-        { title: { vi: 'Diện tích mặt hộp', en: 'Surface area of boxes' }, ids: ['m5-box-surface'] },
+        { title: { vi: 'Hình khai triển và diện tích mặt hộp', en: 'Nets and surface area of boxes' }, ids: ['m5-nets', 'm5-box-surface'] },
         { title: { vi: 'Thể tích', en: 'Volume' }, ids: ['m5-volume'] },
         { title: { vi: 'Tỉ số và các bài toán liên quan', en: 'Ratios and related problems' }, ids: ['m5-difference-ratio', 'm5-map-scale'] },
         { title: { vi: 'Sử dụng máy tính cầm tay', en: 'Using a calculator' }, ids: ['m5-calculator'] },

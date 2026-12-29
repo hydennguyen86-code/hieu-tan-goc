@@ -221,4 +221,24 @@ D['s4-balanced-meals'] = async function (page) {
   await waitAll(page, 's4-balanced-meals', ['t-meal', 't-week', 't-predict']);
 };
 
+// Checks too early, then records eight minutes; sorts by swapping; a wrong day first; then a wrong guess
+D['m4-data-series'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['check-record']);
+  for (const [i, n] of [3, 5, 0, 4, 5, 2, 6, 3].entries()) await go(['turn-' + i].concat(Array(n).fill('val-plus'), ['save-turn']));
+  await go(['check-record']);
+  await waitTask(page, 't-record');
+  await go(['tab-sort', 'card-0', 'card-1', 'card-1', 'card-3', 'card-2', 'card-5', 'card-3', 'card-5', 'card-3', 'card-4']);
+  const cards = await page.locator('[data-role^="card-"]').allTextContents();
+  const cur = cards.map(Number);
+  for (let i = 0; i < cur.length; i++) {
+    let m = i; for (let j = i + 1; j < cur.length; j++) if (cur[j] < cur[m]) m = j;
+    if (m !== i) { await go(['card-' + i, 'card-' + m]); [cur[i], cur[m]] = [cur[m], cur[i]]; }
+  }
+  await go(['q1-sorted', 'q1-ans-t1', 'q2-orig', 'q2-ans-3', 'check-sort', 'q1-orig', 'q1-ans-t2', 'check-sort']);
+  await waitTask(page, 't-sort');
+  await go(['tab-predict', 'pred-max', 'pred-reveal']);
+  await waitAll(page, 'm4-data-series', ['t-record', 't-sort', 't-predict']);
+};
+
 module.exports = D;
