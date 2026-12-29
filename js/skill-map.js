@@ -1353,6 +1353,8 @@
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
     S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons'),
+    S('p8-sw-why', 'p8-stair-switch', 'vì sao hai công tắc đổi đường cùng bật tắt được một đèn, gạt cái nào đèn cũng đổi', 'why two changeover switches both control one lamp, so flipping either one changes it', 'p8sw-c1 p8sw-p1 p8sw-p2 p8sw-p3 p8sw-a1'),
+    S('p8-sw-act', 'p8-stair-switch', 'đếm số lần đèn sáng, đọc bảng thử mạch cầu thang và chọn cách nối đúng bằng pin', 'counting how often the lamp lights, reading stair circuit tests and choosing the right battery wiring', 'p8sw-c2 p8sw-p4 p8sw-p5 p8sw-p6 p8sw-a2 p8sw-a3'),
     S('p8-ch-transfer', 'p8-charges', 'nhiễm điện do cọ xát và sự dịch chuyển electron', 'charging by rubbing and electron transfer', 'p8ch-chk1 p8ch-p1 p8ch-a1 p8ch-a2'),
     S('p8-ch-force', 'p8-charges', 'hút, đẩy giữa các vật nhiễm điện', 'attraction and repulsion between charged objects', 'p8ch-p2 p8ch-p3 p8ch-p4'),
     S('p8-ce-effects', 'p8-current-effects', 'các tác dụng nhiệt, phát sáng, hoá học, sinh lí của dòng điện', 'heating, light, chemical and physiological effects of current', 'p8ce-chk1 p8ce-p1 p8ce-p3 p8ce-a2'),
