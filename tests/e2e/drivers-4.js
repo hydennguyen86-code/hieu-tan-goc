@@ -87,4 +87,22 @@ D['m4-angles'] = async function (page) {
   await waitAll(page, 'm4-angles', ['right', 'obtuse', 'straight', 'sides']);
 };
 
+// An answer before the bar is ready, a wrong answer, two problems, then a wrong guess in Predict
+D['m4-multiply-fractions'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['ans-1_10', 'cols-2', 'takec-1', 'rows-5', 'taker-1', 'ans-2_7', 'ans-1_10', 'next-prob', 'cols-3', 'takec-2', 'rows-5', 'taker-1', 'ans-2_15']);
+  await waitTask(page, 'make-two');
+  await go(['tab-predict', 'pred-bigger', 'pred-view']);
+  await waitAll(page, 'm4-multiply-fractions', ['make-two', 'predict-smaller']);
+};
+
+// One backwards chain, reset, two right chains, then a wrong guess in Predict
+D['s4-food-chains'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['card-ran', 'card-chuot', 'card-lua', 'reset-chain', 'card-lua', 'card-chuot', 'card-ran', 'hab-pond', 'card-beo', 'card-tom', 'card-canho', 'card-co']);
+  await waitTask(page, 'build-two');
+  await go(['tab-predict', 'pred-down', 'pred-view']);
+  await waitAll(page, 's4-food-chains', ['build-two', 'predict-snake']);
+};
+
 module.exports = D;

@@ -1879,6 +1879,8 @@
     S('m4-fr-apply', 'm4-fractions', 'vận dụng phân số vào chia bánh, dây ruy băng', 'applying fractions to sharing food and ribbons', 'a-choco a-bread a-ribbon'),
     S('m4-af-same', 'm4-add-fractions', 'cộng, trừ phân số cùng mẫu số và so tổng với 1', 'adding and subtracting fractions with the same denominator and comparing a sum with 1', 'c-same-add c-same-sub p-whatif-one'),
     S('m4-af-diff', 'm4-add-fractions', 'chia lại cho cùng cỡ phần để cộng, trừ phân số khác mẫu số', 'splitting into equal-sized parts to add and subtract fractions with different denominators', 'p-first-step p-diff-sub p-find-error a-book a-ribbon'),
+    S('m4-mf-mul', 'm4-multiply-fractions', 'nhân phân số với phân số, với số tự nhiên và hiểu vì sao kết quả có thể nhỏ đi', 'multiplying fractions by fractions and whole numbers, and seeing why the answer can shrink', 'c-mul-grid p-mul-connect p-nat p-whatif a-recipe'),
+    S('m4-mf-div', 'm4-multiply-fractions', 'chia cho một phân số: có mấy lần phần ấy', 'dividing by a fraction: how many of that part fit', 'c-div-pic p-error a-juice'),
     S('m4-bn-read', 'm4-big-numbers', 'đọc, viết số đến lớp triệu và giá trị chữ số', 'reading, writing numbers to millions and place value', 'c-value c-read p-read p-error p-value m4-bn-whatif-swap'),
     S('m4-bn-build', 'm4-big-numbers', 'phân lớp hàng và tạo số lớn đến lớp triệu', 'grouping periods and building large numbers', 'p-carry p-classify p-order p-build'),
     S('m4-bn-apply', 'm4-big-numbers', 'vận dụng số lớn vào tiền, khoảng cách và giá hàng', 'applying large numbers to money and prices', 'a-money a-sun a-price'),
@@ -1934,7 +1936,9 @@
     S('s4-so-vibrate', 's4-sound', 'nhận ra vật rung tạo ra âm thanh và rung mạnh hơn thì tiếng to hơn', 'knowing that vibrating objects make sound and stronger vibration is louder', 'p-find-error p-whatif-film a-box-guitar'),
     S('s4-so-travel', 's4-sound', 'giải thích âm thanh truyền qua không khí, nước, vật rắn, nhỏ dần khi ra xa và cách giữ tai', 'explaining how sound travels through air, water and solids, fades with distance, and how to protect ears', 'c-media-solid c-near-far p-media-water p-ear-care a-cup-phone'),
     S('s4-li-seeing', 's4-light', 'phân biệt vật tự phát sáng với vật được chiếu sáng, giải thích vì sao ta thấy vật và giữ mắt an toàn', 'telling light sources from lit objects, explaining how we see things, and keeping eyes safe', 'c-light-source c-ray-to-eye p-find-error p-wall-spot a-sunglasses'),
-    S('s4-li-shadows', 's4-light', 'dùng ý ánh sáng đi thẳng để giải thích bóng và chọn vật chắn sáng', 'using straight-line light to explain shadows and choose materials that block light', 'p-three-cards p-material-block a-study-lamp')
+    S('s4-li-shadows', 's4-light', 'dùng ý ánh sáng đi thẳng để giải thích bóng và chọn vật chắn sáng', 'using straight-line light to explain shadows and choose materials that block light', 'p-three-cards p-material-block a-study-lamp'),
+    S('s4-fc-read', 's4-food-chains', 'đọc và xếp chuỗi thức ăn theo hướng mũi tên', 'reading and building food chains by the arrows', 'c-plant-food c-arrow-read p-first-link p-arrow-error p-two-chains a-fish-jar'),
+    S('s4-fc-balance', 's4-food-chains', 'đoán điều có thể xảy ra lúc đầu khi một mắt xích thay đổi', 'predicting what may happen at first when one link changes', 'p-whatif-frog a-owl-field')
   ];
   var toan5 = [
     S('m5-dc-place', 'm5-decimals', 'đọc, viết số thập phân và giá trị từng hàng', 'reading, writing decimals and place value', 'c-hundredth c-read p-error p-place p-read'),

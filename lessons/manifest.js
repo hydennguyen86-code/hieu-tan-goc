@@ -190,6 +190,10 @@ KL.defineManifest({
       ref: { vi: 'Toán 4 · Phân số (chờ đối chiếu SGK)', en: 'Maths 4 · Fractions (textbook check pending)' },
       prerequisites: ['m4-fractions'], related: [] },
     /* ---------- Grade 4 · đợt 1 (docs/DOT1-LOP4-LOP8.md) ---------- */
+    { id: 'm4-multiply-fractions', grade: 4, subject: 'math', owner: 'Gemini-SGK',
+      title: { vi: 'Nhân, chia phân số', en: 'Multiplying and dividing fractions' },
+      ref: { vi: 'Toán 4 · Phân số (chờ đối chiếu SGK)', en: 'Maths 4 · Fractions (textbook check pending)' },
+      prerequisites: ['m4-fractions'], related: ['m4-add-fractions'] },
     { id: 'm4-big-numbers', grade: 4, subject: 'math', owner: 'Opus',
       title: { vi: 'Số có nhiều chữ số: hàng và lớp', en: 'Large numbers: places and periods' },
       ref: { vi: 'Toán 4 · Chủ đề Số có nhiều chữ số', en: 'Math 4 · Numbers with many digits' },
@@ -304,6 +308,10 @@ KL.defineManifest({
       title: { vi: 'Ánh sáng đi thế nào mà ta nhìn thấy vật?', en: 'How does light let us see things?' },
       ref: { vi: 'Khoa học 4 · Năng lượng (chờ đối chiếu SGK)', en: 'Science 4 · Energy (textbook check pending)' },
       prerequisites: [], related: ['s3-sun-shadow'] },
+    { id: 's4-food-chains', grade: 4, subject: 'natsci', owner: 'Gemini-SGK',
+      title: { vi: 'Chuỗi thức ăn: ai ăn ai?', en: 'Food chains: who eats whom?' },
+      ref: { vi: 'Khoa học 4 · Sinh vật và môi trường (chờ đối chiếu SGK)', en: 'Science 4 · Living things and the environment (textbook check pending)' },
+      prerequisites: [], related: ['b8-ecosystem'] },
     /* ---------- Grade 8 · đợt 2 ---------- */
     { id: 'm8-poly-ops', grade: 8, subject: 'math', owner: 'Opus',
       title: { vi: 'Cộng, trừ, nhân, chia đa thức', en: 'Adding, subtracting, multiplying and dividing polynomials' },
