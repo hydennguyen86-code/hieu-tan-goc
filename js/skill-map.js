@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 14 (toan4-bai-moi-14.js, toan5-bai-moi-14.js, khoahoc4-bai-moi-11.js, khoahoc5-bai-moi-11.js): mỗi kỹ năng thêm 4 câu. */
+    'luyen-toan4-bm-chan-le-2': T({ 'm4-eo-identify': 'm4-eo-identify-de3 m4-eo-identify-de4 m4-eo-identify-tt3 m4-eo-identify-tt4', 'm4-eo-reason': 'm4-eo-reason-de3 m4-eo-reason-de4 m4-eo-reason-tt3 m4-eo-reason-tt4' }),
+    'luyen-toan5-bm-lam-tron-2': T({ 'm5-rd-place': 'm5-rd-place-de3 m5-rd-place-de4 m5-rd-place-tt3 m5-rd-place-tt4', 'm5-rd-use': 'm5-rd-use-de3 m5-rd-use-de4 m5-rd-use-tt3 m5-rd-use-tt4' }),
+    'luyen-khoahoc4-bm-nam-2': T({ 's4-fu-nature': 's4-fu-nature-de3 s4-fu-nature-de4 s4-fu-nature-tt3 s4-fu-nature-tt4', 's4-fu-safety': 's4-fu-safety-de3 s4-fu-safety-de4 s4-fu-safety-tt3 s4-fu-safety-tt4' }),
+    'luyen-khoahoc5-bm-moi-truong-2': T({ 's5-en-impact': 's5-en-impact-de3 s5-en-impact-de4 s5-en-impact-tt3 s5-en-impact-tt4', 's5-en-action': 's5-en-action-de3 s5-en-action-de4 s5-en-action-tt3 s5-en-action-tt4' }),
     /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 13 (toan4-bai-moi-13.js, toan5-bai-moi-13.js, khoahoc4-bai-moi-10.js, khoahoc5-bai-moi-10.js): mỗi kỹ năng thêm 4 câu. */
     'luyen-toan4-bm-so-phan-so-2': T({ 'm4-cf-equal': 'm4-cf-equal-de3 m4-cf-equal-de4 m4-cf-equal-tt3 m4-cf-equal-tt4', 'm4-cf-compare': 'm4-cf-compare-de3 m4-cf-compare-de4 m4-cf-compare-tt3 m4-cf-compare-tt4' }),
     'luyen-toan5-bm-dien-tich-2': T({ 'm5-ta-triangle': 'm5-ta-triangle-de3 m5-ta-triangle-de4 m5-ta-triangle-tt3 m5-ta-triangle-tt4', 'm5-ta-trapezium': 'm5-ta-trapezium-de3 m5-ta-trapezium-de4 m5-ta-trapezium-tt3 m5-ta-trapezium-tt4' }),
