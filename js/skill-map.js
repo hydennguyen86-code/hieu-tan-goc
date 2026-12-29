@@ -790,6 +790,10 @@
     'luyen-khoahoc4-bm-am-thanh': T({ 's4-so-vibrate': 's4-so-vibrate-de1 s4-so-vibrate-de2 s4-so-vibrate-tt1 s4-so-vibrate-tt2', 's4-so-travel': 's4-so-travel-de1 s4-so-travel-de2 s4-so-travel-tt1 s4-so-travel-tt2' }),
     'luyen-toan5-bm-hinh-tron': T({ 'm5-ci-round': 'm5-ci-round-de1 m5-ci-round-de2 m5-ci-round-tt1 m5-ci-round-tt2', 'm5-ci-area': 'm5-ci-area-de1 m5-ci-area-de2 m5-ci-area-tt1 m5-ci-area-tt2' }),
     'luyen-toan5-bm-the-tich': T({ 'm5-vo-count': 'm5-vo-count-de1 m5-vo-count-de2 m5-vo-count-tt1 m5-vo-count-tt2', 'm5-vo-real': 'm5-vo-real-de1 m5-vo-real-de2 m5-vo-real-tt1 m5-vo-real-tt2' }),
+    /* Bộ luyện Vật lý 7 tìm chỗ nhầm và đổi một dữ kiện, phần 3 (vatly7-tim-loi-3.js): mỗi kĩ năng 4 câu. */
+    'luyen-vatly7-tl-phuong-phap-do': T({ 'p7-method-plan': 'p7-method-plan-tt9 p7-method-plan-tt10 p7-method-plan-tt11 p7-method-plan-tt12', 'p7-method-data': 'p7-method-data-tt9 p7-method-data-tt10 p7-method-data-tt11 p7-method-data-tt12' }),
+    'luyen-vatly7-tl-chu-vi-trai-dat': T({ 'p7-er-angle': 'p7-er-angle-tt9 p7-er-angle-tt10 p7-er-angle-tt11 p7-er-angle-tt12', 'p7-er-compute': 'p7-er-compute-tt9 p7-er-compute-tt10 p7-er-compute-tt11 p7-er-compute-tt12' }),
+    'luyen-vatly7-tl-vung-mu': T({ 'p7-tb-cone': 'p7-tb-cone-tt9 p7-tb-cone-tt10 p7-tb-cone-tt11 p7-tb-cone-tt12', 'p7-tb-safe': 'p7-tb-safe-tt9 p7-tb-safe-tt10 p7-tb-safe-tt11 p7-tb-safe-tt12' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),
