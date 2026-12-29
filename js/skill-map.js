@@ -1365,6 +1365,8 @@
     S('p8-bm-real', 'p8-bath-mix', 'hao phí nhiệt và pha nước tắm an toàn', 'heat losses and mixing bath water safely', 'p8bm-p3 p8bm-p6 p8bm-a1 p8bm-a3 p8bm-a4'),
     S('p8-ht-ways', 'p8-heat-transfer', 'dẫn nhiệt, đối lưu, bức xạ nhiệt', 'conduction, convection and radiation', 'p8ht-chk1 p8ht-p1 p8ht-p2 p8ht-p3'),
     S('p8-ht-use', 'p8-heat-transfer', 'vận dụng truyền nhiệt trong đời sống', 'using heat transfer in daily life', 'p8ht-p4 p8ht-a1 p8ht-a2 p8ht-a3'),
+    S('p8-sr-why', 'p8-sand-roast', 'vì sao cát nóng truyền nhiệt cho hạt từ mọi phía nên hạt chín đều và ít cháy', 'why hot sand heats kernels from every side so they cook evenly with little burning', 'p8sr-c1 p8sr-p1 p8sr-p2 p8sr-p3 p8sr-a1'),
+    S('p8-sr-act', 'p8-sand-roast', 'tính nhiệt độ của cát sau khi rang, đọc bảng bốn mẻ rang và chọn cách rang cho đều, an toàn', 'working out the sand temperature after roasting, reading a four-batch table and choosing an even, safe way to roast', 'p8sr-c2 p8sr-p4 p8sr-p5 p8sr-p6 p8sr-a2 p8sr-a3'),
     S('p8-tx-rule', 'p8-thermal-expansion', 'chất rắn, lỏng, khí nở ra khi nóng, co lại khi lạnh', 'solids, liquids and gases expand when heated', 'p8tx-chk1 p8tx-p1 p8tx-p4'),
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
