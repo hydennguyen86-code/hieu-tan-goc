@@ -284,6 +284,7 @@
       ['tnxh1BaiMoi4Drills', 'tnxh1'],
       ['toan1BaiMoi5Drills', 'toan1'],
       ['toan1BaiMoi6Drills', 'toan1'],
+      ['toan1BaiMoi7Drills', 'toan1'],
       ['tnxh1BaiMoi5Drills', 'tnxh1'],
       ['toan2BaiMoi3Drills', 'toan2'],
       ['tnxh2BaiMoi3Drills', 'tnxh2'],
