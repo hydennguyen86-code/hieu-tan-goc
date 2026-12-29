@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài Toán 2, phần 9 (toan2-bai-moi-9.js): mỗi kỹ năng thêm 4 câu. */
+    'luyen-toan2-bm-dong-ho-lich-2': T({ 'm2-ck-time': 'm2-ck-time-de3 m2-ck-time-de4 m2-ck-time-tt3 m2-ck-time-tt4', 'm2-ck-calendar': 'm2-ck-calendar-de3 m2-ck-calendar-de4 m2-ck-calendar-tt3 m2-ck-calendar-tt4' }),
+    'luyen-toan2-bm-do-dai-2': T({ 'm2-le-units': 'm2-le-units-de3 m2-le-units-de4 m2-le-units-tt3 m2-le-units-tt4', 'm2-le-measure': 'm2-le-measure-de3 m2-le-measure-de4 m2-le-measure-tt3 m2-le-measure-tt4' }),
+    'luyen-toan2-bm-bieu-do-2': T({ 'm2-pg-read': 'm2-pg-read-de3 m2-pg-read-de4 m2-pg-read-tt3 m2-pg-read-tt4', 'm2-pg-compare': 'm2-pg-compare-de3 m2-pg-compare-de4 m2-pg-compare-tt3 m2-pg-compare-tt4' }),
+    'luyen-toan2-bm-cong-tru-1000-2': T({ 'm2-at-add': 'm2-at-add-de3 m2-at-add-de4 m2-at-add-tt3 m2-at-add-tt4', 'm2-at-sub': 'm2-at-sub-de3 m2-at-sub-de4 m2-at-sub-tt3 m2-at-sub-tt4' }),
     /* Bộ luyện cho bốn bài Toán 2, phần 8 (toan2-bai-moi-8.js): mỗi kỹ năng thêm 4 câu. */
     'luyen-toan2-bm-tia-so-2': T({ 'm2-nl-read': 'm2-nl-read-de3 m2-nl-read-de4 m2-nl-read-tt3 m2-nl-read-tt4', 'm2-nl-next': 'm2-nl-next-de3 m2-nl-next-de4 m2-nl-next-tt3 m2-nl-next-tt4' }),
     'luyen-toan2-bm-ten-goi-2': T({ 'm2-sp-sum': 'm2-sp-sum-de3 m2-sp-sum-de4 m2-sp-sum-tt3 m2-sp-sum-tt4', 'm2-sp-diff': 'm2-sp-diff-de3 m2-sp-diff-de4 m2-sp-diff-tt3 m2-sp-diff-tt4' }),
