@@ -891,7 +891,7 @@
       "Clips y are proportional to turns x with k = 4 : 20 = 0.2, so y = 0.2 × 30 = 6."),
     q("p7-et-ratio-de2", "find-error", "p7-et-ratio", "p7-electromagnet-turns", "Bảng giả sử: 20 vòng hút 4 ghim, 40 vòng hút 8 ghim, 60 vòng hút 12 ghim. Lan nói: “Số vòng tăng thì số ghim tăng, vậy hai đại lượng tỉ lệ nghịch.” Lan sai ở đâu?", "Assumed table: 20 turns hold 4 clips, 40 hold 8, 60 hold 12. Lan says: “More turns give more clips, so the two are inversely proportional.” What is Lan's mistake?",
       [
-        o("Tích x × y bằng nhau mới là tỉ lệ nghịch", "Inverse means x × y stays equal", "Ở đây tích thay đổi (80, 320, 720), nên không phải tỉ lệ nghịch.", "Here the product changes (80, 320, 720), so it is not inverse proportion.", false),
+        o("Số ghim tăng nhanh hơn số vòng nên không tỉ lệ", "Clips grow faster than turns, so no proportion", "Số vòng gấp 2, gấp 3 thì số ghim cũng gấp 2, gấp 3, nên hai bên tăng đều như nhau.", "When the turns double or triple, the clips double or triple too, so both grow at the same rate.", false),
         o("Tỉ số y : x luôn bằng 0,2 nên tỉ lệ thuận", "y : x stays 0.2, so it is direct", "Đúng: 4 : 20 = 8 : 40 = 12 : 60 = 0,2, tỉ số không đổi là dấu hiệu tỉ lệ thuận.", "Right: 4 : 20 = 8 : 40 = 12 : 60 = 0.2, a constant ratio means direct proportion.", true),
         o("Hai đại lượng không liên quan gì nhau", "The two quantities are unrelated", "Bảng cho thấy số ghim tăng đều theo số vòng, nên chúng có liên hệ.", "The table shows clips rising steadily with turns, so they are related.", false),
         o("Phải đổi số vòng sang mét dây trước", "Turns must be turned into metres first", "Đổi đơn vị không cần; chỉ cần so tỉ số y : x.", "No unit change is needed; just compare the ratio y : x.", false)],
