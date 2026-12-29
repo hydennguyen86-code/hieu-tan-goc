@@ -1,4 +1,14 @@
-/* [Gemini] Lô LO-2 — KHTN 8 KNTT, Chương V Bài 20 (Hiện tượng nhiễm điện do cọ xát). Tự soạn 100%. */
+/* [Gemini] Lô LO-2 — KHTN 8 KNTT, Chương V Bài 20 (Hiện tượng nhiễm điện do cọ xát). Tự soạn 100%.
+ * Version 3 (26/12/2026): two guess-first games, six short why lines with one picture each. Sources opened 2026-12-26:
+ *  - Glass + silk: glass positive; the material with the greater affinity for electrons becomes negative; total charge is constant: OpenStax, College Physics 2e, 18.1,
+ *    https://openstax.org/books/college-physics-2e/pages/18-1-static-electricity-and-charge-conservation-of-charge
+ *  - A charged object attracts neutral paper because charges in its molecules shift slightly and the unlike ones are nearer; charge cannot move easily in insulators; the Earth
+ *    accepts excess charge easily: OpenStax, 18.2, https://openstax.org/books/college-physics-2e/pages/18-2-conductors-and-insulators
+ *  - Electrostatic painting, static charge and gasoline: OpenStax, 18.8, https://openstax.org/books/college-physics-2e/pages/18-8-applications-of-electrostatics
+ *  - Charged powder is drawn to the earthed metal part: Wikipedia, https://en.wikipedia.org/wiki/Powder_coating ; used on aluminium window frames: https://technical.iqglassuk.com/technical-terms/powder-coating/
+ *  - Order of materials (glass, wool and silk far above the plastics); the sign depends on the pair: Carolina Knowledge Center,
+ *    https://knowledge.carolina.com/uncategorized/the-triboelectric-series-an-introduction-for-static-electricity-labs/
+ *  - In humid air a thin film of water on surfaces carries static charge away: University of Kentucky, https://www.pa.uky.edu/sciworks/courses/heat/static.htm */
 (function (root) {
   'use strict';
   var T = root.KL.svg.t, card = root.KL.svg.card;
@@ -40,8 +50,34 @@
     [282, 318].forEach(function (x) { body += dot(x, 100, '−', 11, 'w-minus'); });
     /* Arrow: electrons moved wool -> plastic */
     body += '<path d="M214,120 H188 M196,113 L187,120 L196,127" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>';
-    return card(body + label(99, 188, 'Nhựa: âm (−)', 'Plastic: negative', '#1e3a8a') + label(301, 188, 'Len: dương (+)', 'Wool: positive', '#9a3412'), 224);
+    return card(body + label(99, 188, 'Nhựa (−)', 'Plastic (−)', '#1e3a8a') + label(301, 188, 'Len (+)', 'Wool (+)', '#9a3412'), 224);
   })();
+
+  function arrow(d, color, cls) { return '<path class="' + cls + '" d="' + d + '" fill="none" stroke="' + color + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  /* Why 1: a plastic rod before rubbing, 5 plus and 5 minus */
+  var picNeutral = card('<rect class="rod" x="40" y="34" width="320" height="92" rx="40" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>' +
+    [80, 140, 200, 260, 320].map(function (x) { return dot(x, 62, '+', 12, 'n-plus') + dot(x, 98, '−', 12, 'n-minus'); }).join('') +
+    label(200, 160, 'Trung hoà: + bằng −', 'Neutral: + equals −', INK), 198);
+
+  /* Why 4: the negative comb above one paper bit drawn very large; in each pair the + sits a little nearer to the comb */
+  var picPolar = card(comb(12) + [100, 150, 200, 250, 300].map(function (x) { return dot(x, 24, '−', 9, 'c-minus'); }).join('') +
+    '<path class="bit" d="M64,112 L236,104 L244,198 L58,206 Z" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round"/>' +
+    [92, 130, 168, 206].map(function (x) { return dot(x, 132, '+', 12, 'g-plus') + dot(x, 176, '−', 12, 'g-minus'); }).join('') +
+    arrow('M270,140 V84 M259,96 L270,84 L281,96', '#15803d', 'pull') + arrow('M270,170 V196 M261,187 L270,196 L279,187', '#c2410c', 'push') +
+    label(332, 116, 'Hút', 'Pull', '#15803d') + label(332, 180, 'Đẩy', 'Push', '#c2410c'), 222);
+
+  /* Why 5: charge stays at the rubbed end of the plastic rod */
+  var picStay = card('<rect class="rod" x="30" y="50" width="340" height="52" rx="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>' +
+    [[56, 66], [84, 86], [112, 66], [140, 86]].map(function (q) { return dot(q[0], q[1], '−', 10, 's-minus'); }).join('') +
+    '<path d="M40,118 V126 H156 V118" fill="none" stroke="#475569" stroke-width="3"/>' + label(100, 156, 'Chỗ đã cọ', 'Rubbed part', INK) + label(286, 156, 'Chưa cọ', 'Not rubbed', INK), 194);
+
+  /* Why 6: charged paint powder flies to an earthed metal window frame, also round to its side */
+  var picPaint = card('<path class="gun" d="M20,70 H86 V94 H58 L52,136 H26 L32,94 H20 Z" fill="#cbd5e1" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+    [[112, 82], [146, 64], [146, 100], [182, 48], [182, 82], [182, 116]].map(function (q) { return dot(q[0], q[1], '−', 9, 'powder'); }).join('') +
+    arrow('M200,82 H226 M216,73 L226,82 L216,91', '#15803d', 'pull') +
+    '<path class="frame" fill-rule="evenodd" d="M240,18 H340 V150 H240 Z M256,34 H324 V134 H256 Z" fill="#94a3b8" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/><path d="M290,34 V134" fill="none" stroke="' + INK + '" stroke-width="5"/>' +
+    '<path class="wire" d="M340,130 H366 V210" fill="none" stroke="#15803d" stroke-width="5" stroke-linejoin="round"/>' + arrow('M384,158 V194 M376,185 L384,194 L392,185', '#1d4ed8', 'down') +
+    '<rect class="ground" x="14" y="210" width="372" height="16" fill="#a16207"/>' + label(108, 162, 'Bột sơn', 'Paint powder', INK) + label(290, 176, 'Nối đất', 'Earthed', '#166534'), 240);
 
   /* 3. Why chain 2: two suspended spheres — like repel, unlike attract */
   var picInteract = card(
@@ -56,11 +92,11 @@
   var picSummary = card(
     '<rect x="50" y="12" width="300" height="62" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>' +
     label(200, 38, 'Nhiễm điện do cọ xát', 'Charging by rubbing', '#1e3a8a') +
-    '<path d="M200,74 V90 M104,90 H296 M104,90 V106 M296,90 V106" fill="none" stroke="#64748b" stroke-width="2.5"/>' +
-    '<rect x="14" y="106" width="180" height="122" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>' +
-    label(104, 134, 'Nhận e⁻: âm', 'Gain e⁻: negative', '#1e3a8a') + label(104, 190, 'Mất e⁻: dương', 'Lose e⁻: positive', '#1d4ed8') +
-    '<rect x="206" y="106" width="180" height="122" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
-    label(296, 134, 'Cùng dấu: đẩy', 'Like: repel', '#047857') + label(296, 190, 'Khác dấu: hút', 'Unlike: attract', '#065f46'),
+    '<path d="M200,74 V90 M94,90 H292 M94,90 V106 M292,90 V106" fill="none" stroke="#64748b" stroke-width="2.5"/>' +
+    '<rect x="8" y="106" width="172" height="122" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>' +
+    label(94, 134, 'Nhận e⁻: −', 'Gain e⁻: −', '#1e3a8a') + label(94, 190, 'Mất e⁻: +', 'Lose e⁻: +', '#1d4ed8') +
+    '<rect x="192" y="106" width="200" height="122" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
+    label(292, 134, 'Cùng dấu: đẩy', 'Like: repel', '#047857') + label(292, 190, 'Khác dấu: hút', 'Unlike: attract', '#065f46'),
     242
   );
 
@@ -71,10 +107,10 @@
     for (i = 0; i < 5; i++) s += dot(cx + 25 * Math.sin(i * 2 * Math.PI / 5), cy - 25 * Math.cos(i * 2 * Math.PI / 5), '+', 11, 'proton');
     s += dot(cx - 62, cy, '−', 11, 'electron') + dot(cx + 62, cy, '−', 11, 'electron');
     for (i = 0; i < 4; i++) s += dot(cx + 98 * Math.cos(Math.PI / 4 + i * Math.PI / 2), cy + 98 * Math.sin(Math.PI / 4 + i * Math.PI / 2), '−', 11, 'electron');
-    return card(s + dot(268, 80, '+', 11, 'key') + dot(268, 140, '−', 11, 'key') + T(338, 87, 'proton', 'proton', { size: 22, weight: 800, fill: '#b91c1c' }) + T(338, 147, 'electron', 'electron', { size: 22, weight: 800, fill: '#1d4ed8' }), 230);
+    return card(s + dot(260, 80, '+', 11, 'key') + dot(260, 140, '−', 11, 'key') + T(334, 87, 'proton', 'proton', { size: 22, weight: 800, fill: '#b91c1c' }) + T(334, 147, 'electron', 'electron', { size: 22, weight: 800, fill: '#1d4ed8' }), 230);
   })();
 
-  /* 6. Electroscope for p8ch-p4: the rod touches the knob; both spread leaves carry − (same sign) */
+  /* 6. Electroscope for p8ch-p4: the rod touches the knob; the leaves carry no sign: the question asks for it */
   var picElectroscope = card(
     '<rect class="rod" x="34" y="30" width="148" height="20" rx="8" fill="#93c5fd" stroke="#1e3a8a" stroke-width="2"/>' +
     dot(60, 40, '−', 8, 'rod-sign') + dot(96, 40, '−', 8, 'rod-sign') + dot(132, 40, '−', 8, 'rod-sign') + dot(164, 40, '−', 8, 'rod-sign') +
@@ -84,14 +120,13 @@
     '<circle class="knob" cx="200" cy="40" r="18" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/>' +
     '<line class="leaf" x1="200" y1="140" x2="174" y2="188" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/>' +
     '<line class="leaf" x1="200" y1="140" x2="226" y2="188" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/>' +
-    dot(170, 170, '−', 10, 'leaf-sign') + dot(230, 170, '−', 10, 'leaf-sign') +
-    label(310, 44, 'Quả cầu', 'Metal knob', INK) + label(326, 166, 'Lá kim loại', 'Metal leaves', '#92400e'),
+    label(310, 44, 'Quả cầu', 'Metal knob', INK) + label(322, 166, 'Hai lá', 'Two leaves', '#92400e'),
     226
   );
 
   root.KL.registerLesson({
     id: 'p8-charges',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: {
       vi: 'Vì sao chải tóc ngày hanh khô lại thấy tóc dựng đứng theo lược nhựa, và điện tích từ đâu mà có?',
@@ -148,15 +183,15 @@
       },
       explore: {
         intro: {
-          vi: 'Chọn cặp vật rồi bấm Cọ xát để đếm số electron chuyển từ vật này sang vật kia. Sau đó thử đưa hai quả cầu nhiễm điện lại gần nhau.',
-          en: 'Pick a pair of objects, click Rub to count transferring electrons, then test bringing two charged spheres close together.'
+          vi: 'Có hai trò, trò 2 cần kết quả của trò 1. Mỗi câu chỉ tính lần đoán đầu tiên. Đoán sai thì con đoán đúng một câu mới rồi quay lại. Đúng đủ 4 câu trong một trò thì nhiệm vụ của trò đó mới được tích.',
+          en: 'There are two games, and game 2 needs the results of game 1. Only your first guess counts. After a miss, get a new one right, then come back. The tasks of a game tick once 4 of its questions are right.'
         },
         widget: 'p8-charges/friction-lab',
         tasks: [
-          { id: 't-plastic', text: { vi: 'Cọ xát đũa nhựa với mảnh len và đếm dấu + và −.', en: 'Rub the plastic rod with wool and count + and − signs.' }, auto: true },
-          { id: 't-glass', text: { vi: 'Đổi sang đũa thuỷ tinh + mảnh lụa rồi bấm Cọ xát.', en: 'Switch to glass rod + silk and click Rub.' }, auto: true },
-          { id: 't-repel', text: { vi: 'Thử đưa hai quả cầu cùng dấu lại gần nhau.', en: 'Bring two like-charged spheres near each other.' }, auto: true },
-          { id: 't-attract', text: { vi: 'Thử đưa hai quả cầu khác dấu lại gần nhau.', en: 'Bring two oppositely charged spheres near each other.' }, auto: true }
+          { id: 't-plastic', text: { vi: 'Trò 1: đoán đúng 2 câu về đũa nhựa và len.', en: 'Game 1: get 2 questions about plastic and wool right.' }, auto: true },
+          { id: 't-glass', text: { vi: 'Trò 1: đoán đúng 2 câu về đũa thuỷ tinh và lụa.', en: 'Game 1: get 2 questions about glass and silk right.' }, auto: true },
+          { id: 't-repel', text: { vi: 'Trò 2: đoán đúng 2 câu có hai mẩu đẩy nhau.', en: 'Game 2: get right the 2 questions where the pieces repel.' }, auto: true },
+          { id: 't-attract', text: { vi: 'Trò 2: đoán đúng 2 câu có hai mẩu hút nhau.', en: 'Game 2: get right 2 questions where the pieces attract.' }, auto: true }
         ]
       },
       why: {
@@ -164,32 +199,28 @@
           {
             type: 'chain',
             items: [
-              {
-                text: { vi: 'Khi cọ xát đũa nhựa vào len, electron từ len chạy sang nhựa: nhựa nhận thêm e⁻ thành âm, len mất e⁻ thành dương.', en: 'Rubbing plastic with wool moves electrons from wool to plastic: plastic gains e⁻ (−), wool loses e⁻ (+).' },
-                alt: { vi: 'Đũa nhựa có 4 dấu cộng và 6 dấu trừ, mảnh len có 4 dấu cộng và 2 dấu trừ sau khi 2 electron chuyển sang.', en: 'Plastic rod with 4 plus and 6 minus signs, wool cloth with 4 plus and 2 minus signs after 2 electrons move.' },
-                svg: picTransfer
-              },
-              {
-                text: { vi: 'Có hai loại điện tích: dương (+) và âm (−). Vật nhiễm điện cùng dấu đẩy nhau, khác dấu hút nhau.', en: 'There are two charge types: positive (+) and negative (−). Like charges repel; opposite charges attract.' },
-                alt: { vi: 'Hai quả cầu mang điện âm đẩy nhau và hai quả cầu trái dấu âm dương hút nhau.', en: 'Two negative spheres repelling and a negative and positive sphere attracting.' },
-                svg: picInteract
-              }
+              { text: { vi: 'Vật chưa cọ có điện tích dương (+) và âm (−) bằng nhau, nên trung hoà. Phần âm nằm ở các electron.', en: 'Before rubbing, an object has equal positive (+) and negative (−) charge, so it is neutral. Electrons carry the negative part.' },
+                alt: { vi: 'Một đũa nhựa có 5 dấu cộng và 5 dấu trừ.', en: 'A plastic rod with 5 plus and 5 minus signs.' }, svg: picNeutral },
+              { text: { vi: 'Khi cọ xát, vài electron (e⁻) chạy sang vật giữ electron chặt hơn. Vật nhận thêm thành âm, vật mất bớt thành dương.', en: 'Rubbing moves some electrons (e⁻) to the material that holds them more tightly. The gainer becomes negative, the loser positive.' },
+                alt: { vi: 'Đũa nhựa có 4 dấu cộng và 6 dấu trừ, mảnh len có 4 dấu cộng và 2 dấu trừ sau khi 2 electron chuyển sang.', en: 'Plastic rod with 4 plus and 6 minus signs, wool cloth with 4 plus and 2 minus signs after 2 electrons move.' }, svg: picTransfer },
+              { text: { vi: 'Hai vật nhiễm điện cùng dấu thì đẩy nhau, khác dấu thì hút nhau.', en: 'Two objects with like charges repel; with opposite charges they attract.' },
+                alt: { vi: 'Hai quả cầu mang điện âm đẩy nhau và hai quả cầu trái dấu âm dương hút nhau.', en: 'Two negative spheres repelling and a negative and positive sphere attracting.' }, svg: picInteract },
+              { text: { vi: 'Lược âm đẩy electron trong mẩu giấy trung hoà lệch ra xa. Phần dương ở gần lược hơn, nên hút mạnh hơn đẩy.', en: 'A negative comb pushes electrons in neutral paper slightly away. The positive part is nearer the comb, so the pull beats the push.' },
+                alt: { vi: 'Lược mang dấu trừ ở trên một mẩu giấy vẽ rất to. Trong giấy, các dấu cộng ở gần lược hơn các dấu trừ. Mũi tên hút dài hơn mũi tên đẩy.', en: 'A comb with minus signs above a paper bit drawn very large. In the paper the plus signs are nearer the comb than the minus signs. The pull arrow is longer than the push arrow.' }, svg: picPolar }
             ]
           },
           {
-            type: 'callout',
-            kind: 'myth',
+            type: 'callout', kind: 'myth',
             text: {
               vi: '**Cọ xát tạo ra điện tích mới.** Sai. Cọ xát chỉ làm electron dịch chuyển từ vật này sang vật kia; tổng điện tích hai vật không đổi.',
-              en: '**Rubbing creates brand-new charges out of nowhere.** Wrong. Friction only transfers existing electrons; total charge stays conserved.'
+              en: '**Rubbing creates brand-new charges.** Wrong. It only moves electrons from one object to the other; the total charge of the two stays the same.'
             }
           },
           {
-            type: 'callout',
-            kind: 'tip',
+            type: 'callout', kind: 'tip',
             text: {
-              vi: 'Quy ước chuẩn: đũa thuỷ tinh cọ vải lụa nhiễm điện dương (+); đũa nhựa cọ vải len nhiễm điện âm (−).',
-              en: 'Standard convention: glass rubbed with silk becomes positive (+); plastic rubbed with wool becomes negative (−).'
+              vi: 'Quy ước: thuỷ tinh cọ lụa nhiễm điện dương (+), nhựa cọ len nhiễm điện âm (−). Đổi cặp vật thì dấu có thể đổi.',
+              en: 'Convention: glass rubbed with silk is positive (+), plastic rubbed with wool is negative (−). With another pair, the sign may change.'
             }
           },
           {
@@ -215,6 +246,22 @@
                   feedback: { vi: 'Cọ xát không sinh ra điện tích. Số dấu + của vật vẫn là 8.', en: 'Rubbing does not create charge. The object still has 8 plus signs.' }
                 }
               ]
+            }
+          },
+          {
+            type: 'chain',
+            items: [
+              { text: { vi: 'Nhựa và thuỷ tinh cách điện nên điện tích nằm lại chỗ đã cọ. Không khí càng khô, điện tích ở lại càng lâu.', en: 'Plastic and glass are insulators, so charge stays where they were rubbed. The drier the air, the longer it stays.' },
+                alt: { vi: 'Đũa nhựa có 4 dấu trừ ở đầu đã cọ, đầu kia không có dấu nào.', en: 'A plastic rod with 4 minus signs at the rubbed end and none at the other end.' }, svg: picStay },
+              { text: { vi: 'Bột sơn nhiễm điện bị hút vào khung cửa kim loại. Khung **nối đất** bằng dây dẫn, nên điện tích thừa chạy xuống đất.', en: 'Charged paint powder is pulled onto a metal window frame. The frame is **earthed** by a wire, so extra charge flows into the ground.' },
+                alt: { vi: 'Súng phun các hạt bột sơn mang dấu trừ bay tới khung cửa kim loại. Một dây dẫn nối khung xuống đất.', en: 'A gun sprays paint powder with minus signs toward a metal window frame. A wire joins the frame to the ground.' }, svg: picPaint }
+            ]
+          },
+          {
+            type: 'callout', kind: 'warning',
+            text: {
+              vi: 'Con chỉ thử với lược, giấy và vải khô. Không thử với ổ điện hay đồ đang cắm điện, và không thử ở chỗ có xăng.',
+              en: 'Only try this with a comb, paper and dry cloth. Never with sockets or plugged-in devices, and never near gasoline.'
             }
           }
         ]
@@ -300,7 +347,7 @@
                 },
                 {
                   text: { vi: 'Đũa nhựa cọ với vải len luôn nhiễm điện dương chứ không phải âm', en: 'Plastic rubbed with wool becomes positive rather than negative' },
-                  feedback: { vi: 'Theo quy ước, đũa nhựa cọ len nhiễm điện âm; lỗi của Hùng là quên vật trung hoà vẫn bị hút.', en: 'Plastic rubbed with wool is negative; the flaw is forgetting neutral objects are attracted too.' }
+                  feedback: { vi: 'Theo quy ước, đũa nhựa cọ len nhiễm điện âm. Chỗ này Hùng không nhầm.', en: 'By convention, plastic rubbed with wool is negative. Hung is not wrong about this.' }
                 },
                 {
                   text: { vi: 'Hai vật nhiễm điện không hút nhau', en: 'Charged objects never attract' },
@@ -323,7 +370,7 @@
             options: [
               {
                 text: { vi: 'Hai thanh nhựa đẩy nhau ra xa hơn', en: 'The two plastic rods repel each other' },
-                feedback: { vi: 'Đúng rồi: cả hai cùng nhiễm điện âm nên đẩy nhau.', en: 'Right: both carry negative charge, so they repel.' },
+                feedback: { vi: 'Cả hai cùng nhiễm điện âm, tức là cùng dấu.', en: 'Both carry negative charge, so their signs are alike.' },
                 correct: true
               },
               {
@@ -332,7 +379,7 @@
               },
               {
                 text: { vi: 'Hai thanh đứng yên vì cùng chất nhựa nên trung hoà nhau', en: 'Nothing happens because two matching rods cancel out' },
-                feedback: { vi: 'Cùng chất và cùng cọ vào len khiến chúng tích điện cùng dấu nên đẩy nhau rõ rệt.', en: 'Being identical and both rubbed with wool gives them the same charge, causing repulsion.' }
+                feedback: { vi: 'Cọ vào len rồi thì mỗi thanh đều nhiễm điện, không còn trung hoà. Con tìm dấu của từng thanh.', en: 'After rubbing with wool, each rod is charged, no longer neutral. Find the sign on each rod.' }
               }
             ]
           },
@@ -347,8 +394,8 @@
             figure: {
               svg: picElectroscope,
               alt: {
-                vi: 'Điện nghiệm gồm quả cầu kim loại, thanh dẫn cắm qua nút cách điện vào bình thuỷ tinh và hai lá kim loại mỏng xoè ra đều mang dấu trừ.',
-                en: 'An electroscope with a metal knob touched by a negative rod, a stem through a stopper into a glass jar, and two spread metal leaves both marked negative.'
+                vi: 'Điện nghiệm gồm quả cầu kim loại, thanh dẫn cắm qua nút cách điện vào bình thuỷ tinh và hai lá kim loại mỏng xoè ra.',
+                en: 'An electroscope with a metal knob touched by a negative rod, a stem through a stopper into a glass jar, and two thin metal leaves spread apart.'
               }
             },
             explain: {
@@ -367,7 +414,7 @@
                 },
                 {
                   text: { vi: 'Điện tích chỉ xuống một lá rồi kéo lá còn lại dịch chuyển theo', en: 'Charge reaches only one leaf and then pulls the other leaf away' },
-                  feedback: { vi: 'Cả hai lá cùng nối chung với thanh kim loại nên đều nhận điện tích cùng dấu và đẩy nhau.', en: 'Both leaves connect to the same metal stem, so both gain the same charge and repel.' }
+                  feedback: { vi: 'Con nhìn lại hình: hai lá cùng gắn vào một thanh kim loại. Điện tích có lí do gì chỉ xuống một lá?', en: 'Look again: both leaves hang from one metal stem. Is there any reason for charge to reach only one?' }
                 }
               ]
           }
@@ -384,26 +431,26 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Sau một thời gian sử dụng, vì sao mép cánh quạt điện thường bám rất nhiều bụi mịn?',
-              en: 'After running for weeks, why do electric fan blades collect thick dust along their edges?'
+              vi: 'Quạt điện cánh nhựa dùng một thời gian thì mép cánh bám nhiều bụi mịn. Điều nào góp phần giữ bụi ở đó?',
+              en: 'After weeks of use, the edges of plastic fan blades hold a lot of fine dust. Which of these helps keep it there?'
             },
             explain: {
-              vi: 'Cánh quạt quay nhanh cọ xát liên tục với không khí nên bị nhiễm điện và hút các hạt bụi nhẹ trong phòng. Khi lau quạt phải nhờ người lớn rút điện.',
-              en: 'Spinning blades rub continuously against air, become charged, and attract light dust particles. When a fan needs cleaning, an adult must unplug it first.'
+              vi: 'Cánh quạt quay nhanh cọ xát liên tục với không khí nên bị nhiễm điện và hút các hạt bụi nhẹ trong phòng. Đây là một phần lí do. Khi lau quạt phải nhờ người lớn rút điện.',
+              en: 'Spinning blades rub continuously against air, become charged, and attract light dust particles. This is part of the reason. When a fan needs cleaning, an adult must unplug it first.'
             },
             options: [
               {
                 text: { vi: 'Cánh quạt cọ không khí bị nhiễm điện nên hút bụi', en: 'Air friction charges the blades so they attract dust' },
-                feedback: { vi: 'Chuẩn xác: cọ xát liên tục với không khí làm cánh quạt nhiễm điện và hút bụi. Nhớ chỉ lau quạt khi người lớn đã rút điện.', en: 'Right on: friction with airflow charges the blades so they pull in dust. Only clean a fan after an adult unplugs it.' },
+                feedback: { vi: 'Bụi rất nhẹ nên vật nhiễm điện hút được. Nhớ chỉ lau quạt khi người lớn đã rút điện.', en: 'Dust is so light that a charged object can pull it in. Only clean a fan after an adult unplugs it.' },
                 correct: true
               },
               {
-                text: { vi: 'Luồng gió mạnh ép chặt các hạt bụi mịn dính cứng vào mép cánh quạt', en: 'Strong airflow presses fine dust tightly onto the edges of the blades' },
-                feedback: { vi: 'Gió thổi qua sẽ cuốn bụi nhẹ đi chứ không tự dính chặt vào mép cánh; nguyên nhân chính là lực hút tĩnh điện.', en: 'Airflow alone would sweep dust off; electrostatic attraction from air friction holds it on.' }
+                text: { vi: 'Cánh quạt quay nhanh thì hoá thành nam châm nên giữ được các hạt bụi', en: 'Spinning fast turns the blades into magnets that hold on to the dust' },
+                feedback: { vi: 'Quay nhanh không biến nhựa thành nam châm. Nam châm hút sắt, còn bụi trong nhà phần lớn không phải sắt.', en: 'Spinning does not turn plastic into a magnet. Magnets attract iron, and most house dust is not iron.' }
               },
               {
                 text: { vi: 'Dòng điện từ dây quạt truyền ra hút bụi', en: 'Motor current leaks out to attract dust' },
-                feedback: { vi: 'Cánh quạt bằng nhựa cách điện không dẫn dòng điện từ động cơ ra ngoài; nó nhiễm điện do cọ xát với không khí.', en: 'Plastic blades insulate against motor current; they charge up by rubbing against air.' }
+                feedback: { vi: 'Nhựa cách điện nên dòng điện trong động cơ không chạy ra cánh quạt.', en: 'Plastic is an insulator, so current in the motor does not flow out to the blades.' }
               }
             ]
           },

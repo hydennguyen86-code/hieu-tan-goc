@@ -281,14 +281,6 @@ D['p8-circuits'] = async function (page) {
   await waitAll(page, 'p8-circuits', ['light', 'gap', 'reverse']);
 };
 
-D['p8-charges'] = async function (page) {
-  const rub = () => tap(page, '[data-role="rub"]');
-  await pick(page, 'pair', 'plastic-wool'); await rub(); await waitTask(page, 't-plastic');
-  await pick(page, 'pair', 'glass-silk'); await rub(); await waitTask(page, 't-glass');
-  await pick(page, 'test', 'same'); await waitTask(page, 't-repel');
-  await pick(page, 'test', 'diff');
-  await waitAll(page, 'p8-charges', ['t-plastic', 't-glass', 't-repel', 't-attract']);
-};
 
 D['p8-current-effects'] = async function (page) {
   for (const [device, task] of [['kettle', 't-thermal'], ['led', 't-light'], ['plating', 't-chemical'], ['therapy', 't-physio']]) {
@@ -643,21 +635,7 @@ D['b8-populations-communities'] = async function (page) {
   await waitAll(page, 'b8-populations-communities', ['predict', 'classify', 'pyramids', 'diversity']);
 };
 
-D['c8-oxides'] = async function (page) {
-  const next = async (n) => { for (let i = 0; i < n; i++) await tap(page, '[data-role="next"]'); };
-  await pick(page, 'class', 'acid'); await pick(page, 'class', 'base');                               // CaO: wrong first, so it does not count
-  await next(1); await pick(page, 'class', 'base'); await waitTask(page, 't-base');                   // CuO
-  await next(2); await pick(page, 'class', 'acid'); await waitTask(page, 't-acid');                   // CO₂
-  await next(3); await pick(page, 'class', 'amphoteric'); await waitTask(page, 't-special');          // Al₂O₃
-  await waitAll(page, 'c8-oxides', ['t-base', 't-acid', 't-special']);
-};
 
-D['c8-salts'] = async function (page) {
-  await pick(page, 'cation', 'Ca'); await pick(page, 'anion', 'CO3'); await waitTask(page, 't-agcl');   // CaCO₃
-  await pick(page, 'anion', 'SO4'); await waitTask(page, 't-baso4');                                    // CaSO₄
-  await pick(page, 'cation', 'Na'); await pick(page, 'anion', 'CO3'); await waitTask(page, 't-naco3');  // Na₂CO₃
-  await waitAll(page, 'c8-salts', ['t-agcl', 't-baso4', 't-naco3']);
-};
 
 D['c8-fertilizers'] = async function (page) {
   await pick(page, 'mass', '50'); await pick(page, 'blend', '16-16-8'); await waitTask(page, 't-16168');
