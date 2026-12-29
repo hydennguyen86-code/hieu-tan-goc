@@ -138,4 +138,15 @@ D['s5-animal-young'] = async function (page) {
   await waitAll(page, 's5-animal-young', ['t-sort-4', 't-tricky-4', 't-predict']);
 };
 
+// A leaf that does not grow, a plant with no tuber, two seeds, two other parts, then a wrong guess about the dishes
+D['s5-new-plants'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['part-la', 'grow-btn', 'part-cu', 'grow-btn', 'part-hat', 'grow-btn', 'plant-ngo', 'part-hat', 'grow-btn']);
+  await waitTask(page, 't-seed');
+  await go(['plant-khoai-tay', 'part-cu', 'grow-btn', 'plant-la-bong', 'part-la', 'grow-btn']);
+  await waitTask(page, 't-other');
+  await go(['tab-predict', 'pred-flood', 'day-next', 'day-next', 'day-next', 'day-next']);
+  await waitAll(page, 's5-new-plants', ['t-seed', 't-other', 't-predict']);
+};
+
 module.exports = D;

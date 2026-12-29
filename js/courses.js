@@ -134,6 +134,7 @@
         { title: { vi: 'Sử dụng máy tính cầm tay', en: 'Using a calculator' }, ids: ['m5-calculator'] },
         { title: { vi: 'Số đo thời gian', en: 'Measures of time' }, ids: ['m5-time-calc'] },
         { title: { vi: 'Biểu đồ hình quạt tròn', en: 'Pie charts' }, ids: ['m5-pie-charts'] },
+        { title: { vi: 'Số lần lặp lại của một kết quả', en: 'How often a result comes up' }, ids: ['m5-repeat-count'] },
         { title: { vi: 'Chuyển động đều', en: 'Steady motion' }, ids: ['m5-speed'] }
       ] },
     { id: 'khoahoc5', grade: 5, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
@@ -141,7 +142,7 @@
       chapters: [
         { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures', 's5-new-substance'] },
         { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s5-circuit', 's5-clean-energy'] },
-        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers', 's5-animal-young'] },
+        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers', 's5-new-plants', 's5-animal-young'] },
         { title: { vi: 'Vi khuẩn', en: 'Bacteria' }, ids: ['s5-bacteria'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] }
       ] },

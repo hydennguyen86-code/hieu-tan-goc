@@ -186,4 +186,20 @@ D['m5-box-surface'] = async function (page) {
   await waitAll(page, 'm5-box-surface', ['t-wrap-all', 't-wrap-part', 't-predict']);
 };
 
+// Random runs: count the drawn tallies, tap one wrong ratio, then the right one; then a wrong guess in Predict
+D['m5-repeat-count'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  for (const [tab, task] of [['tab-coin', 't-coin'], ['tab-spinner', 't-spin']]) {
+    await go([tab, 'toss-10', 'toss-1', 'toss-10']);
+    const [hit, miss] = await page.$$eval('.tally-hit, .tally-miss', (rows) => rows.map((r) => r.querySelectorAll('.obj-tally').length));
+    const texts = await page.$$eval('[data-role^="choice-"]', (bs) => bs.map((b) => b.textContent.trim()));
+    const at = texts.indexOf(hit + '/' + (hit + miss));
+    if (hit + miss !== 21 || at < 0) throw new Error('tallies ' + hit + ', ' + miss + ' do not match ' + texts);
+    await go(['choice-' + (at + 1) % 3, 'choice-' + at]);
+    await waitTask(page, task);
+  }
+  await go(['tab-predict', 'pred-same', 'pred-reveal']);
+  await waitAll(page, 'm5-repeat-count', ['t-coin', 't-spin', 't-predict']);
+};
+
 module.exports = D;
