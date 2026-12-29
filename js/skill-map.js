@@ -790,6 +790,11 @@
     'luyen-khoahoc4-bm-am-thanh': T({ 's4-so-vibrate': 's4-so-vibrate-de1 s4-so-vibrate-de2 s4-so-vibrate-tt1 s4-so-vibrate-tt2', 's4-so-travel': 's4-so-travel-de1 s4-so-travel-de2 s4-so-travel-tt1 s4-so-travel-tt2' }),
     'luyen-toan5-bm-hinh-tron': T({ 'm5-ci-round': 'm5-ci-round-de1 m5-ci-round-de2 m5-ci-round-tt1 m5-ci-round-tt2', 'm5-ci-area': 'm5-ci-area-de1 m5-ci-area-de2 m5-ci-area-tt1 m5-ci-area-tt2' }),
     'luyen-toan5-bm-the-tich': T({ 'm5-vo-count': 'm5-vo-count-de1 m5-vo-count-de2 m5-vo-count-tt1 m5-vo-count-tt2', 'm5-vo-real': 'm5-vo-real-de1 m5-vo-real-de2 m5-vo-real-tt1 m5-vo-real-tt2' }),
+    /* Bộ luyện thêm cho bốn bài lớp 1, phần 12 (toan1-bai-moi-11.js, tnxh1-bai-moi-9.js): mỗi kỹ năng thêm 2 câu. */
+    'luyen-toan1-bm-ghep-hinh-3': T({ 'm1-ms-fit': 'm1-ms-fit-tt5 m1-ms-fit-tt6', 'm1-ms-make': 'm1-ms-make-tt5 m1-ms-make-tt6' }),
+    'luyen-tnxh1-bm-cay-con-vat-3': T({ 's1-pa-parts': 's1-pa-parts-tt5 s1-pa-parts-tt6', 's1-pa-care': 's1-pa-care-tt5 s1-pa-care-tt6' }),
+    'luyen-tnxh1-bm-thoi-tiet-3': T({ 's1-we-observe': 's1-we-observe-tt5 s1-we-observe-tt6', 's1-we-prepare': 's1-we-prepare-tt5 s1-we-prepare-tt6' }),
+    'luyen-tnxh1-bm-truong-hoc-3': T({ 's1-sc-places-people': 's1-sc-places-people-tt5 s1-sc-places-people-tt6', 's1-sc-safe-play': 's1-sc-safe-play-tt5 s1-sc-safe-play-tt6' }),
     /* Bộ luyện thêm cho bốn bài Toán 1, phần 11 (toan1-bai-moi-10.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-hinh-phang-3': T({ 'm1-sh-name': 'm1-sh-name-tt5 m1-sh-name-tt6', 'm1-sh-change': 'm1-sh-change-tt5 m1-sh-change-tt6' }),
     'luyen-toan1-bm-vi-tri-3': T({ 'm1-ps-grid': 'm1-ps-grid-tt5 m1-ps-grid-tt6', 'm1-ps-order': 'm1-ps-order-tt5 m1-ps-order-tt6' }),
