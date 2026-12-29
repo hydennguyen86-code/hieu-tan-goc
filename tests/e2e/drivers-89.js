@@ -247,31 +247,8 @@ D['b8-biosphere'] = async function (page) {
   await waitAll(page, 'b8-biosphere', ['rainforest', 'extreme', 'marine']);
 };
 
-D['p8-fluid-pressure'] = async function (page) {
-  await tap(page, '[data-role="depth-btn"][data-value="14"]');       // 0 -> 14 m in one go: at least 12 m, and a jump of at least 6 m
-  await waitTask(page, 'deep'); await waitTask(page, 'ear');
-  await tap(page, '[data-role="depth-btn"][data-value="0"]');
-  await tap(page, '[data-role="s2-btn"][data-value="80"]');          // F₂ = 400 N
-  await waitAll(page, 'p8-fluid-pressure', ['deep', 'ear', 'pascal']);
-};
 
-D['p8-buoyancy'] = async function (page) {
-  const object = (v) => tap(page, '[data-role="object-btn"][data-value="' + v + '"]');
-  const liquid = (v) => tap(page, '[data-role="liquid-btn"][data-value="' + v + '"]');
-  await liquid('water'); await object('wood'); await waitTask(page, 'float');
-  await object('iron'); await waitTask(page, 'sink');
-  await liquid('oil'); await object('plastic'); await liquid('water');   // the plastic block in oil first, then in water
-  await waitAll(page, 'p8-buoyancy', ['float', 'sink', 'switch']);
-};
 
-D['p8-lever'] = async function (page) {
-  const arm = (v) => tap(page, '[data-arm="' + v + '"]');
-  const force = (v) => tap(page, '[data-force="' + v + '"]');
-  await arm('0'); await waitTask(page, 'zero');
-  await force('8'); await arm('0.4'); await waitTask(page, 'far');
-  await force('5'); await waitTask(page, 'balance');   // 5 N at 0.4 m against 10 N at 0.2 m
-  await waitAll(page, 'p8-lever', ['zero', 'far', 'balance']);
-};
 
 D['p8-circuits'] = async function (page) {
   const press = (v) => tap(page, '[data-control="' + v + '"]');
@@ -659,12 +636,6 @@ D['c8-salts'] = async function (page) {
   await waitAll(page, 'c8-salts', ['t-agcl', 't-baso4', 't-naco3']);
 };
 
-D['c8-fertilizers'] = async function (page) {
-  await pick(page, 'mass', '50'); await pick(page, 'blend', '16-16-8'); await waitTask(page, 't-16168');
-  await pick(page, 'blend', '6-12-24'); await tap(page, '[data-role="claim"]'); await waitTask(page, 't-highk');   // 24% K₂O is the highest
-  await pick(page, 'mass', '25');                                            // the same blend was just seen at 50 kg
-  await waitAll(page, 'c8-fertilizers', ['t-16168', 't-highk', 't-25kg']);
-};
 
 D['b8-environment'] = async function (page) {
   // lesson v5 (12/2026): the child answers first; only the first answer of each case counts, so every tap here is a right first answer

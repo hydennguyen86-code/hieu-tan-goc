@@ -1,6 +1,16 @@
 /* Lesson: p8-fluid-pressure — Áp suất chất lỏng. Áp suất khí quyển (KHTN 8 KNTT · Bài 16).
    Note: KHTN 8 KNTT teaches liquid pressure qualitatively by depth (no p = d·h formula),
-   Pascal's principle (p1 = p2 => F2 = F1 * S2/S1), and atmospheric pressure & applications. */
+   Pascal's principle (p1 = p2 => F2 = F1 * S2/S1), and atmospheric pressure & applications.
+   Version 3: hook asks for a guess, explore is three guess-first games, the why step has one idea a line.
+   Sources, read 2026-12-26:
+   - OpenStax, College Physics 11.4 "Variation of Pressure with Depth in a Fluid" (weight of the water above; a lake's width and length do not
+     matter; dams are thicker lower down): https://openstax.org/books/college-physics/pages/11-4-variation-of-pressure-with-depth-in-a-fluid
+   - OpenStax, College Physics 11.5 "Pascal's Principle" (enclosed fluid; more force but not more work, the larger piston moves less; same height,
+     no friction): https://openstax.org/books/college-physics/pages/11-5-pascals-principle
+   - MedlinePlus (US National Library of Medicine), "Ear barotrauma" (swallowing or yawning opens the Eustachian tube; divers go down and come up
+     slowly; diving while congested is dangerous): https://medlineplus.gov/ency/article/001064.htm
+   - Divers Alert Network, "Ear Equalization Guidelines for Scuba Divers" (injury possible at 1-3 m; discomfort: ascend and try again; do not force):
+     https://dan.org/safety-prevention/diver-safety/divers-blog/ear-equalization-guidelines-for-scuba-divers/ */
 (function (root) {
   'use strict';
   var T = root.KL.svg.t;
@@ -25,18 +35,64 @@
     return '<circle class="jet-hole" cx="170" cy="' + y.toFixed(1) + '" r="4" fill="#0f172a"/>' +
       '<path class="water-jet" data-h="' + h + '" d="M 170 ' + y.toFixed(1) + ' Q ' + (170 + reach / 2).toFixed(1) + ' ' + y.toFixed(1) + ' ' + (170 + reach).toFixed(1) + ' 236" fill="none" stroke="#0284c7" stroke-width="3.5"/>';
   }
-  var picHook = card([
-    '<rect class="block" x="44" y="146" width="132" height="90" rx="4" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>',
-    num(110, 199, '18 cm', '#ffffff'),
-    '<rect x="52" y="64.3" width="116" height="80.2" fill="#bae6fd"/>',
-    '<line class="surface" x1="50" y1="64.3" x2="170" y2="64.3" stroke="#0284c7" stroke-width="2.5"/>',
-    '<path d="M 50 40 L 50 146 L 170 146 L 170 40" fill="none" stroke="#334155" stroke-width="3"/>',
+  var BOTTLE = [
+    '<rect class="block" x="24" y="146" width="152" height="90" rx="4" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>',
+    num(100, 199, '18 cm', '#ffffff'),
+    '<rect x="32" y="64.3" width="136" height="80.2" fill="#bae6fd"/>',
+    '<line class="surface" x1="30" y1="64.3" x2="170" y2="64.3" stroke="#0284c7" stroke-width="2.5"/>',
+    '<path d="M 30 40 L 30 146 L 170 146 L 170 40" fill="none" stroke="#334155" stroke-width="3"/>',
     '<line class="floor" x1="20" y1="236" x2="390" y2="236" stroke="#475569" stroke-width="3"/>',
-    jet(5), jet(10), jet(15),
-    num(108, 92, 'A: 5 cm', '#0c4a6e'), num(108, 116, 'B: 10 cm', '#0c4a6e'), num(108, 140, 'C: 15 cm', '#0c4a6e')
-  ].join(''), 252);
+    num(100, 89, 'C: 5 cm', '#0c4a6e'), num(100, 112, 'B: 10 cm', '#0c4a6e'), num(100, 135, 'A: 15 cm', '#0c4a6e')
+  ].join('');
+  /* Hook: the holes are still taped. The jets appear in the why step. */
+  var picHook = card(BOTTLE + [5, 10, 15].map(function (h) {
+    return '<rect class="tape" x="167" y="' + (59.3 + 5 * h).toFixed(1) + '" width="10" height="12" fill="#dc2626"/>';
+  }).join('') + '<text x="280" y="130" text-anchor="middle" font-size="40" font-weight="800" fill="#dc2626">?</text>', 252);
+  var picJets = card(BOTTLE + jet(5) + jet(10) + jet(15), 252);
 
-  /* Why chain 1: a box under water, surface y = 44. Every arrow is 0.42 px long per px of depth of the face it presses:
+  /* Why 1: columns of equal blocks of water above a shallow and a deep point; the push is 11 px for each block (2 and 5 blocks). */
+  function column(x, n) {
+    var out = '';
+    for (var i = 0; i < n; i++) out += '<rect class="block-' + n + '" x="' + (x - 22) + '" y="' + (84 + 24 * i) + '" width="44" height="24" fill="#7dd3fc" stroke="#0369a1" stroke-width="2"/>';
+    return out + arr(x, 84 + 24 * n, x, 84 + 35 * n, '#dc2626', 'load-' + n);
+  }
+  var picColumn = card([
+    '<rect x="40" y="84" width="320" height="196" fill="#e0f2fe"/>',
+    '<path d="M 40 64 L 40 280 L 360 280 L 360 64" fill="none" stroke="#334155" stroke-width="3"/>',
+    '<line class="surface" x1="40" y1="84" x2="360" y2="84" stroke="#0284c7" stroke-width="2.5"/>',
+    word(120, 32, 'Nông', 'Shallow', '#0f172a'), word(280, 32, 'Sâu', 'Deep', '#0f172a'), column(120, 2), column(280, 5)
+  ].join(''), 294);
+
+  /* Why 2: a wide lake and a narrow well, surface y = 80, both points 72 px (3 m) deep, eight equal arrows. */
+  function around(x, y, len) {
+    return arr(x - 8 - len, y, x - 8, y, '#dc2626', 'same') + arr(x + 8 + len, y, x + 8, y, '#dc2626', 'same') +
+      arr(x, y - 8 - len, x, y - 8, '#dc2626', 'same') + arr(x, y + 8 + len, x, y + 8, '#dc2626', 'same') + '<circle class="point" cx="' + x + '" cy="' + y + '" r="6" fill="#0f172a"/>';
+  }
+  var picSame = card([
+    '<rect x="8" y="80" width="384" height="152" fill="#d6b98c"/>',
+    '<path class="lake" d="M 20 80 L 50 212 L 220 212 L 254 80 Z" fill="#bae6fd"/>', '<rect class="well" x="292" y="80" width="64" height="132" fill="#bae6fd"/>',
+    word(136, 32, 'Hồ rộng', 'Wide lake', '#0f172a'), word(316, 32, 'Giếng hẹp', 'Narrow well', '#0f172a'),
+    around(94, 152, 18), around(324, 152, 18),
+    '<line x1="128" y1="152" x2="292" y2="152" stroke="#0369a1" stroke-width="2" stroke-dasharray="6 5"/>',
+    '<line class="depth" x1="160" y1="80" x2="160" y2="152" stroke="#0369a1" stroke-width="3"/>', num(196, 126, '3 m', '#0c4a6e')
+  ].join(''), 240);
+
+  /* Why 3: a boat with a hole in its bottom. Water level y = 130; arrows 0.6 px for each px of depth; the jet stays below the outside level. */
+  function side(dir) {   // the middle of the wet part of a sloping side, y = 155, pushed at a right angle
+    var x = 200 - dir * (130 - 40 * 65 / 90), n = Math.hypot(90, 40), ux = dir * 90 / n, uy = -40 / n;
+    return arr(+(x - 15 * ux).toFixed(1), +(155 - 15 * uy).toFixed(1), +x.toFixed(1), 155, '#dc2626', 'hull-side');
+  }
+  var picBoat = card([
+    '<rect x="8" y="130" width="384" height="104" fill="#bae6fd"/>', '<line class="surface" x1="8" y1="130" x2="392" y2="130" stroke="#0284c7" stroke-width="2.5"/>',
+    '<path d="M 70 90 L 110 180 L 290 180 L 330 90 Z" fill="#fef3c7"/>',
+    '<path d="M 70 90 L 110 180 L 190 180" fill="none" stroke="#92400e" stroke-width="7"/>', '<path d="M 330 90 L 290 180 L 210 180" fill="none" stroke="#92400e" stroke-width="7"/>',
+    '<path class="leak" d="M 200 182 L 200 146" fill="none" stroke="#0284c7" stroke-width="8"/>',
+    '<path class="leak" d="M 200 150 Q 184 140 176 172" fill="none" stroke="#0284c7" stroke-width="4"/>', '<path class="leak" d="M 200 150 Q 216 140 224 172" fill="none" stroke="#0284c7" stroke-width="4"/>',
+    arr(145, 214, 145, 184, '#dc2626', 'hull-bottom'), arr(255, 214, 255, 184, '#dc2626', 'hull-bottom'), side(1), side(-1),
+    word(200, 36, 'Nước phun lên', 'Water spurts up', '#0369a1')
+  ].join(''), 242);
+
+  /* Key point 1: a box under water, surface y = 44. Every arrow is 0.42 px long per px of depth of the face it presses:
      top 50 -> 21, sides 84 -> 35.3, bottom 118 -> 49.6. */
   var picAllDir = card([
     '<rect x="30" y="20" width="340" height="204" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>',
@@ -49,7 +105,7 @@
     word(200, 124, 'Mọi phương', 'All directions', '#0f172a')
   ].join(''), 240);
 
-  /* Why chain 2: hydraulic press, all 1 : 4. Piston widths 26 and 104 px (S = 20 and 80 cm²),
+  /* Why 4: hydraulic press, all 1 : 4. Piston widths 26 and 104 px (S = 20 and 80 cm²),
      force arrows 22 and 88 px with their heads (F = 100 and 400 N). */
   var picPascal = card([
     '<path d="M 58 136 L 58 226 L 340 226 L 340 162 L 236 162 L 236 194 L 84 194 L 84 136 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>',
@@ -60,7 +116,18 @@
     num(84, 254, 'S₁ = 20 cm²', '#0f172a'), num(288, 254, 'S₂ = 80 cm²', '#0f172a'), num(160, 217, 'p₁ = p₂', '#0369a1')
   ].join(''), 268);
 
-  /* Why chain 3: air presses up on the cover of an upside-down cup, and from outside on a suction cup. Names only. */
+  /* Why 5: the same press after a push. 7 px = 1 cm: the small piston went down 8 cm, the large one up 2 cm, so 26 x 56 = 104 x 14. */
+  var picTravel = card([
+    '<path class="water" d="M 70 200 L 70 234 L 344 234 L 344 130 L 240 130 L 240 206 L 96 206 L 96 200 Z" fill="#bae6fd"/>',
+    '<path d="M 70 118 L 70 234 L 344 234 L 344 108" fill="none" stroke="#0284c7" stroke-width="2.5"/>', '<path d="M 96 118 L 96 206 L 240 206 L 240 108" fill="none" stroke="#0284c7" stroke-width="2.5"/>',
+    '<rect class="travel-small" x="70" y="186" width="26" height="14" fill="#475569"/>', '<rect class="travel-large" x="240" y="116" width="104" height="14" fill="#1e293b"/>',
+    '<line class="start" x1="50" y1="130" x2="116" y2="130" stroke="#334155" stroke-width="2" stroke-dasharray="5 4"/>', '<line class="start" x1="224" y1="130" x2="378" y2="130" stroke="#334155" stroke-width="2" stroke-dasharray="5 4"/>',
+    arr(83, 130, 83, 186, '#0369a1', 'travel-down'), arr(364, 130, 364, 116, '#dc2626', 'travel-up'),
+    num(83, 104, '8 cm', '#0369a1'), num(292, 96, '2 cm', '#dc2626'),
+    word(83, 40, 'Xuống', 'Down', '#0369a1'), word(292, 40, 'Lên', 'Up', '#dc2626')
+  ].join(''), 250);
+
+  /* Why 6: air presses up on the cover of an upside-down cup, and from outside on a suction cup. Names only. */
   var picAtm = card([
     '<rect x="44" y="30" width="104" height="106" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>',
     '<rect x="34" y="136" width="124" height="10" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>',
@@ -91,11 +158,11 @@
 
   KL.registerLesson({
     id: 'p8-fluid-pressure',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: {
-      vi: 'Vì sao lặn càng sâu tai càng ù, và máy nén thuỷ lực dùng lực nhỏ nâng được cả ô tô?',
-      en: 'Why do ears pop deeper underwater, and how does a small push lift a whole car?'
+      vi: 'Vì sao lặn xuống nhanh thì ù tai, và máy nén thuỷ lực dùng lực nhỏ nâng được cả ô tô?',
+      en: 'Why do ears hurt when you dive down fast, and how does a small push lift a whole car?'
     },
     terms: [
       { vi: 'áp suất chất lỏng', en: 'liquid pressure' },
@@ -130,41 +197,41 @@
     ],
     steps: {
       hook: {
-        scenario: { vi: 'Giả sử người lớn khoét ba lỗ nhỏ giống nhau A, B, C trên thành một chai nước mở nắp, ở độ sâu 5 cm, 10 cm, 15 cm tính từ mặt thoáng. Chai đặt trên bệ cao 18 cm.', en: 'Suppose an adult makes three identical small holes A, B and C in the side of an open bottle of water, 5 cm, 10 cm and 15 cm below the surface. The bottle stands on an 18 cm block.' },
-        prompt: { vi: 'Vì sao tia nước từ lỗ C phun ra mạnh nhất?', en: 'Why does the jet from hole C come out most strongly?' },
+        scenario: { vi: 'Giả sử người lớn khoét ba lỗ nhỏ giống nhau A, B, C trên thành một chai nước mở nắp, rồi dán băng dính bịt lại. Ba lỗ sâu 15 cm, 10 cm, 5 cm tính từ mặt nước. Bây giờ bóc cả ba miếng băng cùng lúc.', en: 'Suppose an adult makes three identical small holes A, B and C in the side of an open bottle of water and tapes them shut. The holes are 15 cm, 10 cm and 5 cm below the surface. Now all three tapes come off at once.' },
+        prompt: { vi: 'Con đoán xem tia nước nào phun ra mạnh nhất?', en: 'Which jet of water do you think comes out most strongly?' },
         figure: {
           svg: picHook,
-          alt: { vi: 'Chai nước trên bệ cao 18 cm có ba lỗ A, B, C ở độ sâu 5, 10, 15 cm, mỗi lỗ có một tia nước', en: 'A bottle on an 18 cm block with three holes A, B, C at depths of 5, 10 and 15 cm, each with a jet of water' }
+          alt: { vi: 'Chai nước trên bệ cao 18 cm có ba lỗ A, B, C ở độ sâu 15, 10, 5 cm, lỗ nào cũng đang dán băng đỏ', en: 'A bottle on an 18 cm block with three holes A, B, C at depths of 15, 10 and 5 cm, each still covered with red tape' }
         },
         options: [
-          { text: { vi: 'Áp suất nước ở lỗ C lớn nhất', en: 'The water pressure is greatest at hole C' } },
-          { text: { vi: 'Không khí hút nước ở lỗ C mạnh hơn', en: 'The air pulls the water harder at hole C' } },
-          { text: { vi: 'Nước ở đáy chai nặng hơn nước ở trên', en: 'Water at the bottom is heavier than at the top' } },
-          { text: { vi: 'Lỗ C gần bệ nên nước rơi nhanh hơn', en: 'Hole C is near the block, so water falls faster' } }
+          { text: { vi: 'Tia ở lỗ A', en: 'The jet from hole A' } },
+          { text: { vi: 'Tia ở lỗ B', en: 'The jet from hole B' } },
+          { text: { vi: 'Tia ở lỗ C', en: 'The jet from hole C' } },
+          { text: { vi: 'Ba tia mạnh như nhau', en: 'All three are equally strong' } }
         ],
         answer: 0,
-        reveal: { vi: 'Chất lỏng đứng yên gây áp suất theo mọi phương và càng sâu thì áp suất càng lớn, nên nước ở lỗ C bị đẩy ra mạnh nhất. Chai đặt trên bệ cao nên tia nước từ C còn đủ độ cao rơi để văng xa nhất.', en: 'A still liquid presses in all directions, and pressure increases with depth, so water is pushed out of hole C most strongly. The bottle stands on a block, so jet C also has enough height to land farthest.' }
+        reveal: { vi: 'Tia ở lỗ A phun mạnh nhất. Cùng một chai nước, nhưng nước ở lỗ A bị ép mạnh hơn nước ở gần mặt thoáng.', en: 'The jet from hole A is the strongest. It is the same bottle of water, but the water at hole A is pressed harder than the water near the surface.' }
       },
       explore: {
         intro: {
-          vi: 'Kéo thanh độ sâu để xem mũi tên áp suất nước tác dụng lên thợ lặn, rồi thử đổi pit-tông lớn của máy nén thuỷ lực.',
-          en: 'Drag the dive-depth slider to see the water pressure arrows on the diver, then change the large piston of the hydraulic press.'
+          vi: 'Có ba trò. Con đoán trước, rồi hình mới hiện kết quả. Mỗi câu chỉ tính lần đoán đầu tiên. Đoán sai thì con đoán đúng một câu mới rồi quay lại.',
+          en: 'There are three games. Guess first, then the picture shows the result. Only your first guess of each case counts. After a wrong guess, get a new one right, then come back.'
         },
         widget: 'p8-fluid-pressure/diver-depth',
         tasks: [
           {
             id: 'deep',
-            text: { vi: 'Lặn xuống và dừng ở độ sâu ít nhất 12 m để thấy mũi tên áp suất dài ra.', en: 'Dive and stop at a depth of at least 12 m to watch the pressure arrows grow.' },
+            text: { vi: 'Trò **Nước ép ở đâu mạnh hơn**: con so hai chỗ A, B và đoán đúng 3 câu.', en: 'Game **Where does water press harder**: compare places A and B and guess 3 cases right.' },
             auto: true
           },
           {
             id: 'ear',
-            text: { vi: 'Đổi độ sâu thật nhanh, ít nhất 6 m một lần (bấm nút hoặc kéo rồi thả), để thấy báo ù tai.', en: 'Change depth quickly, by at least 6 m in one go (press a button, or drag and release), to see the ear alert.' },
+            text: { vi: 'Trò **Màng nhĩ**: con đoán màng nhĩ bị đẩy về phía nào và đoán đúng 3 câu.', en: 'Game **Eardrum**: guess which way the eardrum is pushed and get 3 cases right.' },
             auto: true
           },
           {
             id: 'pascal',
-            text: { vi: 'Chọn pit-tông lớn S₂ từ 80 cm² trở lên để nâng lực đạt ít nhất 400 N.', en: 'Pick S₂ of 80 cm² or more to reach at least 400 N.' },
+            text: { vi: 'Trò **Hai pit-tông**: con đoán pit-tông bên phải nhận gì và đoán đúng 3 câu.', en: 'Game **Two pistons**: guess what the right piston gets and get 3 cases right.' },
             auto: true
           }
         ]
@@ -172,31 +239,28 @@
       why: {
         blocks: [
           {
+            type: 'figure',
+            svg: picJets,
+            alt: { vi: 'Ba lỗ đã bóc băng, tia nước từ lỗ A ở sâu nhất văng xa nhất', en: 'The three tapes are off; the jet from A, the deepest hole, lands farthest' },
+            caption: { vi: 'Bóc băng ra, lỗ càng sâu thì tia nước càng mạnh.', en: 'With the tape off, the deeper the hole, the stronger the jet.' }
+          },
+          {
             type: 'chain',
             items: [
               {
-                text: {
-                  vi: 'Chất lỏng đứng yên gây áp suất theo mọi phương; càng sâu, áp suất chất lỏng càng lớn.',
-                  en: 'Still liquids exert pressure in all directions; deeper points feel greater liquid pressure.'
-                },
-                svg: picAllDir,
-                alt: { vi: 'Vật chìm trong nước có mũi tên áp suất hướng vào từ bốn phía, mũi tên ở mặt dưới dài nhất', en: 'A submerged object with pressure arrows pointing in from four sides; the arrow on the bottom face is the longest' }
+                text: { vi: 'Nước ở dưới phải đỡ phần nước nặng phía trên. Càng sâu, phần ấy càng nhiều nên áp suất càng lớn.', en: 'Water lower down holds up the heavy water above it. The deeper you go, the more there is, so the pressure is greater.' },
+                svg: picColumn,
+                alt: { vi: 'Chỗ nông có 2 khối nước đè lên, chỗ sâu có 5 khối nước đè lên nên mũi tên ép dài hơn', en: '2 blocks of water rest above the shallow place and 5 above the deep one, so its arrow is longer' }
               },
               {
-                text: {
-                  vi: 'Theo nguyên lí Pascal, áp suất truyền nguyên vẹn, nên pit-tông có diện tích gấp k lần thì tạo lực gấp k lần.',
-                  en: 'By Pascal’s principle, pressure is passed on unchanged, so a piston with k times the area gives k times the force.'
-                },
-                svg: picPascal,
-                alt: { vi: 'Máy nén thuỷ lực vẽ tỉ lệ 1:4 với 100 N trên 20 cm² tạo ra 400 N trên 80 cm²', en: 'Hydraulic press scaled 1:4 showing 100 N on 20 cm² producing 400 N on 80 cm²' }
+                text: { vi: 'Cùng ở trong nước ngọt sâu 3 m, giữa hồ rộng hay trong giếng hẹp, thợ lặn đều bị nước ép như nhau.', en: 'At 3 m in fresh water, in a wide lake or a narrow well, water presses on a diver just as hard.' },
+                svg: picSame,
+                alt: { vi: 'Hồ rộng và giếng hẹp, hai điểm cùng sâu 3 m có các mũi tên áp suất dài bằng nhau', en: 'A wide lake and a narrow well; two points 3 m deep have pressure arrows of equal length' }
               },
               {
-                text: {
-                  vi: 'Khí quyển bao quanh Trái Đất cũng gây áp suất theo mọi phương lên mọi vật.',
-                  en: 'Earth’s atmosphere also exerts pressure in all directions on every object.'
-                },
-                svg: picAtm,
-                alt: { vi: 'Cốc nước úp ngược có mũi tên từ dưới lên, giác mút trên kính có mũi tên từ ngoài vào', en: 'An upside-down cup of water with arrows pointing up, and a suction cup on glass with arrows pointing in' }
+                text: { vi: 'Chất lỏng ép theo mọi phương, cả từ dưới lên. Vì vậy đáy thuyền bị thủng thì nước phun ngược lên trong thuyền.', en: 'A liquid presses in all directions, even upward. That is why water spurts up through a hole in the bottom of a boat.' },
+                svg: picBoat,
+                alt: { vi: 'Thuyền thủng đáy, mũi tên nước ép vào hai bên và từ dưới lên, nước phun lên qua lỗ', en: 'A boat with a hole in its bottom; arrows press on both sides and from below, and water spurts up through the hole' }
               }
             ]
           },
@@ -204,8 +268,8 @@
             type: 'callout',
             kind: 'myth',
             text: {
-              vi: 'Nhiều bạn tưởng chất lỏng chỉ ép xuống đáy bình như vật rắn. Thật ra màng cao su bịt lỗ ở thành bình cũng phồng ra ngoài, vì chất lỏng ép theo mọi phương.',
-              en: 'Many think liquids press only downward like solids. In fact, a rubber membrane over a hole in the side wall bulges outward, because liquids press in all directions.'
+              vi: 'Nhiều bạn tưởng nước chỉ ép xuống đáy bình. Thật ra bịt lỗ ở thành bình bằng màng cao su, con sẽ thấy màng phồng ra ngoài.',
+              en: 'Many think water presses only on the bottom. In fact, cover a hole in the side wall with a rubber sheet and the sheet bulges outward.'
             }
           },
           {
@@ -223,17 +287,53 @@
                 {
                   text: { vi: 'Hai màng lõm như nhau', en: 'Both of them bend equally' },
                   correct: true,
-                  feedback: { vi: 'Đúng! Áp suất trong nước đứng yên ở cùng độ sâu bằng nhau theo mọi phương.', en: 'Correct! Pressure in still water at equal depth is the same in all directions.' }
+                  feedback: { vi: 'Áp suất trong nước đứng yên ở cùng độ sâu bằng nhau theo mọi phương.', en: 'Pressure in still water at equal depth is the same in all directions.' }
                 },
                 {
                   text: { vi: 'Màng thẳng đứng lõm nhiều hơn', en: 'The vertical one bends more' },
-                  feedback: { vi: 'Trong nước đứng yên, áp suất không phụ thuộc hướng đặt màng.', en: 'In still water, pressure does not depend on membrane tilt.' }
+                  feedback: { vi: 'Con so độ sâu của tâm hai màng xem. Hướng đặt có làm độ sâu ấy đổi không?', en: 'Compare how deep the two centres are. Does the way a membrane faces change that depth?' }
                 },
                 {
                   text: { vi: 'Màng nghiêng không lõm', en: 'The tilted one does not bend' },
-                  feedback: { vi: 'Khác với vật rắn, chất lỏng gây áp suất theo mọi phương.', en: 'Unlike solids, liquids press in every direction.' }
+                  feedback: { vi: 'Nước chạm vào cả hai màng. Con nhớ lại nước ép lên thành bình và đáy thuyền.', en: 'Water touches both membranes. Remember how it presses on side walls and on the bottom of a boat.' }
                 }
               ]
+            }
+          },
+          {
+            type: 'chain',
+            items: [
+              {
+                text: { vi: 'Ấn lên chất lỏng trong bình kín, áp suất truyền nguyên vẹn đi mọi hướng. Pit-tông rộng gấp 4 thì nhận lực gấp 4.', en: 'Push on a liquid in a closed vessel and the pressure passes on unchanged everywhere. Four times the area gets four times the force.' },
+                svg: picPascal,
+                alt: { vi: 'Máy nén thuỷ lực vẽ tỉ lệ 1:4 với 100 N trên 20 cm² tạo ra 400 N trên 80 cm²', en: 'Hydraulic press scaled 1:4 showing 100 N on 20 cm² producing 400 N on 80 cm²' }
+              },
+              {
+                text: { vi: 'Đổi lại, pit-tông nhỏ phải đi dài hơn. Vì vậy thợ bơm kích thuỷ lực nhiều nhịp, xe mới lên cao một chút.', en: 'In return, the small piston must travel farther. So a mechanic pumps a hydraulic jack many times to raise the car a little.' },
+                svg: picTravel,
+                alt: { vi: 'Pit-tông nhỏ đi xuống 8 cm, pit-tông có diện tích gấp 4 chỉ đi lên 2 cm', en: 'The small piston goes down 8 cm; the piston with 4 times the area rises only 2 cm' }
+              },
+              {
+                text: { vi: 'Lớp không khí quanh Trái Đất cũng ép theo mọi phương. Nó đỡ được tấm nylon dưới cốc nước úp ngược.', en: 'The air around Earth also presses in all directions. It can hold up the plastic sheet under an upside-down cup of water.' },
+                svg: picAtm,
+                alt: { vi: 'Cốc nước úp ngược có mũi tên từ dưới lên, giác mút trên kính có mũi tên từ ngoài vào', en: 'An upside-down cup of water with arrows pointing up, and a suction cup on glass with arrows pointing in' }
+              }
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'real',
+            text: {
+              vi: 'Vòi tai nối tai giữa với họng. Khi con nuốt hay ngáp, vòi tai mở cho khí ra vào, hai bên màng nhĩ lại bị ép như nhau.',
+              en: 'The Eustachian tube links the middle ear to the throat. When you swallow or yawn, it opens and lets air through, so both sides of the eardrum are pressed equally again.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: {
+              vi: 'Lặn phải có người hướng dẫn. Tai khó chịu thì ngoi lên từ từ, đừng cố thổi mạnh. Nghẹt mũi thì không lặn. Đau tai thì báo người lớn.',
+              en: 'Dive only with an instructor. If your ears feel bad, come up slowly and do not blow hard. Never dive with a blocked nose. Tell an adult about ear pain.'
             }
           },
           {
@@ -254,15 +354,15 @@
                 {
                   text: { vi: 'Khí quyển bên ngoài đẩy nước lên', en: 'The outside air pushes the water up' },
                   correct: true,
-                  feedback: { vi: 'Chính xác! Áp suất khí quyển bên ngoài ép xuống mặt thoáng và đẩy nước lên trong ống.', en: 'Exactly! Outside atmospheric pressure presses the liquid surface and pushes liquid up the straw.' }
+                  feedback: { vi: 'Áp suất khí quyển bên ngoài ép xuống mặt thoáng và đẩy nước lên trong ống.', en: 'Outside atmospheric pressure presses the liquid surface and pushes liquid up the straw.' }
                 },
                 {
                   text: { vi: 'Ống hút tự kéo nước lên', en: 'The straw itself pulls the water up' },
-                  feedback: { vi: 'Ống hút không có lực kéo nước; chính chênh lệch áp suất khí quyển đẩy nước đi lên.', en: 'A straw cannot pull liquid; the atmospheric pressure difference pushes it up.' }
+                  feedback: { vi: 'Cắm ống hút vào cốc mà không hút thì nước có tự lên tới miệng con không?', en: 'If you put a straw in a cup and do not sip, does water climb to your mouth by itself?' }
                 },
                 {
                   text: { vi: 'Chân không trong ống hút nước lên', en: 'The vacuum in the straw pulls the water up' },
-                  feedback: { vi: 'Chân không không hút. Trong ống áp suất nhỏ hơn, nên không khí bên ngoài đẩy nước lên.', en: 'A vacuum does not pull. The pressure in the straw is lower, so the outside air pushes the water up.' }
+                  feedback: { vi: 'Chỗ trống không có gì để kéo nước. Con tìm xem cái gì đang ép lên mặt nước trong cốc.', en: 'An empty space has nothing to pull with. What is pressing on the water in the cup?' }
                 }
               ]
             }
@@ -281,7 +381,7 @@
             alt: { vi: 'Mũi tên áp suất chất lỏng theo mọi phương', en: 'All-direction liquid pressure arrows' }
           },
           {
-            text: { vi: 'Nguyên lí Pascal: áp suất truyền nguyên vẹn mọi hướng.', en: 'Pascal’s law: pressure transmits undiminished everywhere.' },
+            text: { vi: 'Nguyên lí Pascal: chất lỏng kín truyền áp suất nguyên vẹn mọi hướng.', en: 'Pascal’s principle: an enclosed liquid passes pressure on unchanged in all directions.' },
             svg: picPascal,
             alt: { vi: 'Máy nén thuỷ lực vẽ theo tỉ lệ 1:4', en: 'Pascal hydraulic press scaled 1:4' }
           },
@@ -315,23 +415,23 @@
             type: 'numeric',
             kind: 'connect',
             prompt: {
-              vi: 'Liên hệ công thức p = F/S: máy nén thuỷ lực có S₁ = 10 cm², S₂ = 50 cm². Tác dụng F₁ = 60 N lên pit-tông nhỏ thì lực nâng F₂ bằng bao nhiêu N?',
+              vi: 'Liên hệ công thức p = F/S: máy nén thuỷ lực có S₁ = 10 cm², S₂ = 50 cm². Tác dụng F₁ = 60 N lên pit-tông nhỏ thì lực nâng F₂ bằng bao nhiêu N?',
               en: 'Connecting p = F/S: a hydraulic press has S₁ = 10 cm² and S₂ = 50 cm². Pushing with F₁ = 60 N gives what output force F₂ (in N)?'
             },
             figure: {
               svg: picConnect,
-              alt: { vi: 'Máy nén thuỷ lực tỉ lệ 1:5 với S1 = 10 cm², S2 = 50 cm² và F1 = 60 N', en: 'Hydraulic press drawn to 1:5 scale with S1 = 10 cm², S2 = 50 cm², F1 = 60 N' }
+              alt: { vi: 'Máy nén thuỷ lực tỉ lệ 1:5 với S1 = 10 cm², S2 = 50 cm² và F1 = 60 N', en: 'Hydraulic press drawn to 1:5 scale with S1 = 10 cm², S2 = 50 cm², F1 = 60 N' }
             },
             answer: 300,
             tolerance: 0,
             unit: { vi: 'N', en: 'N' },
             explain: {
-              vi: 'Áp suất truyền nguyên vẹn (bỏ qua ma sát và chênh lệch độ cao): p₁ = p₂ ⇒ F₂ = F₁ × (S₂ / S₁) = 60 × (50 / 10) = 300 N.',
+              vi: 'Áp suất truyền nguyên vẹn (bỏ qua ma sát và chênh lệch độ cao): p₁ = p₂ ⇒ F₂ = F₁ × (S₂ / S₁) = 60 × (50 / 10) = 300 N.',
               en: 'Equal pressure (ignoring friction and height difference) gives F₂ = F₁ × (S₂ / S₁) = 60 × (50 / 10) = 300 N.'
             },
             wrongFeedback: {
-              vi: 'Dùng nguyên lí Pascal: F₁/S₁ = F₂/S₂, nên F₂ gấp S₂/S₁ = 5 lần F₁.',
-              en: 'Use Pascal’s principle: F₁/S₁ = F₂/S₂, so F₂ is S₂/S₁ = 5 times F₁.'
+              vi: 'Áp suất ở hai pit-tông bằng nhau: F₁/S₁ = F₂/S₂. Con xem S₂ gấp mấy lần S₁ trước.',
+              en: 'The pressure is equal at both pistons: F₁/S₁ = F₂/S₂. First find how many times S₁ goes into S₂.'
             }
           },
           {
@@ -344,15 +444,15 @@
               {
                 text: { vi: 'Trong bình không còn khí quyển để ép giác mút', en: 'No atmosphere is left in the jar to press the cup' },
                 correct: true,
-                feedback: { vi: 'Đúng! Giác mút bám được là nhờ không khí bên ngoài ép vào. Hết không khí thì hết lực ép ấy.', en: 'Right! The cup holds because outside air presses on it. With no air, that push is gone.' }
+                feedback: { vi: 'Giác mút bám được là nhờ không khí bên ngoài ép vào. Hết không khí thì hết lực ép ấy.', en: 'The cup holds because outside air presses on it. With no air, that push is gone.' }
               },
               {
                 text: { vi: 'Chân không trong bình hút yếu hơn trong giác mút', en: 'The vacuum in the jar pulls less than the one in the cup' },
-                feedback: { vi: 'Chân không không hút. Không khí bên ngoài mới là thứ đẩy, ép.', en: 'A vacuum does not pull. It is the outside air that pushes.' }
+                feedback: { vi: 'Khoảng trống nào cũng không kéo được vật. Giác mút phải bị ép từ phía khác.', en: 'No empty space can pull on things. The cup must be pressed from another side.' }
               },
               {
                 text: { vi: 'Cao su mất hết độ dính khi không có không khí', en: 'Rubber loses its stickiness when there is no air' },
-                feedback: { vi: 'Giác mút không bám nhờ cao su dính. Nó bám nhờ chênh lệch áp suất trong và ngoài.', en: 'The cup does not hold because rubber is sticky. It holds because of the pressure difference between inside and outside.' }
+                feedback: { vi: 'Chạm nhẹ giác mút vào kính mà không ấn thì nó rơi ngay. Vậy có phải nhờ cao su dính không?', en: 'Touch the cup to the glass without pressing and it falls off. So is sticky rubber the reason?' }
               },
               {
                 text: { vi: 'Kính rắn nên chân không không hút được', en: 'Glass is a solid, so a vacuum cannot pull on it' },
@@ -373,19 +473,19 @@
               {
                 text: { vi: 'Nước chảy chậm dần rồi ngừng', en: 'It slows down and then stops' },
                 correct: true,
-                feedback: { vi: 'Đúng! Không khí không vào được nên áp suất trên mặt nước giảm thấp hơn khí quyển ngoài.', en: 'Correct! Without air entering, pressure above the water drops below outside air pressure.' }
+                feedback: { vi: 'Không khí không vào được nên áp suất trên mặt nước giảm thấp hơn khí quyển ngoài.', en: 'Without air entering, pressure above the water drops below outside air pressure.' }
               },
               {
                 text: { vi: 'Nước phun mạnh hơn trước', en: 'It shoots out faster than before' },
-                feedback: { vi: 'Thể tích phần khí tăng lên khi nước chảy ra nên áp suất khí trong bình giảm, không tăng.', en: 'Air volume expands as water leaves, lowering inside pressure.' }
+                feedback: { vi: 'Nước ra bớt thì phần khí trong bình có chỗ rộng hơn. Khí ấy ép mạnh lên hay yếu đi?', en: 'As water leaves, the air inside gets more room. Does it press harder or more weakly?' }
               },
               {
                 text: { vi: 'Nước vẫn chảy đều như trước', en: 'It keeps flowing just as before' },
-                feedback: { vi: 'Không có khí quyển đẩy từ trên xuống, áp suất ngoài ở đầu vòi sẽ chặn nước lại.', en: 'Without outside air pushing from above, air at the tap holds water back.' }
+                feedback: { vi: 'Lúc trước, khí mới vào qua lỗ để thế chỗ nước. Bây giờ lỗ bị bịt thì khí trong bình thay đổi thế nào?', en: 'Before, new air came in through the vent to replace the water. With the vent sealed, what happens to the air inside?' }
               },
               {
                 text: { vi: 'Nước bị hút ngược lên nắp', en: 'It is sucked back up to the lid' },
-                feedback: { vi: 'Nước chỉ dừng chảy khi áp suất cân bằng, không tự bay lên nắp.', en: 'Flow stops at balance rather than jumping to the lid.' }
+                feedback: { vi: 'Nước vẫn nặng và vẫn bị kéo xuống. Trong bình cũng còn khí ép lên mặt nước.', en: 'The water is still heavy and pulled down. There is also still air in the container pressing on it.' }
               }
             ]
           },
@@ -393,17 +493,17 @@
             id: 'p8fp-p4',
             type: 'mcq',
             kind: 'explain',
-            prompt: { vi: 'Hai hồ nước ngọt đứng yên, đều có đập chắn. Hồ A rộng 5 km, sâu 10 m. Hồ B rộng 300 m, sâu 30 m. Áp suất nước ở chân đập nào lớn hơn?', en: 'Two still freshwater lakes each have a dam. Lake A is 5 km wide and 10 m deep. Lake B is 300 m wide and 30 m deep. At the foot of which dam is the water pressure greater?' },
+            prompt: { vi: 'Hai hồ nước ngọt đứng yên, đều có đập chắn. Hồ A rộng 5 km, sâu 10 m. Hồ B rộng 300 m, sâu 30 m. Áp suất nước ở chân đập nào lớn hơn?', en: 'Two still freshwater lakes each have a dam. Lake A is 5 km wide and 10 m deep. Lake B is 300 m wide and 30 m deep. At the foot of which dam is the water pressure greater?' },
             explain: { vi: 'Trong cùng một chất lỏng đứng yên, áp suất tăng theo độ sâu, không phụ thuộc bề rộng của hồ. Vì vậy chân đập được xây dày hơn đỉnh đập.', en: 'In the same still liquid, pressure grows with depth and does not depend on how wide the lake is. That is why dams are built thicker at the foot than at the top.' },
             options: [
               {
                 text: { vi: 'Chân đập hồ B', en: 'The foot of dam B' },
                 correct: true,
-                feedback: { vi: 'Đúng! Cùng là nước ngọt đứng yên thì chỉ so độ sâu: 30 m sâu hơn 10 m.', en: 'Right! In the same still water only depth matters: 30 m is deeper than 10 m.' }
+                feedback: { vi: 'Cùng là nước ngọt đứng yên thì chỉ so độ sâu: 30 m sâu hơn 10 m.', en: 'In the same still water only depth matters: 30 m is deeper than 10 m.' }
               },
               {
                 text: { vi: 'Chân đập hồ A', en: 'The foot of dam A' },
-                feedback: { vi: 'Hồ A có thể chứa nhiều nước hơn, nhưng áp suất ở một điểm không phụ thuộc hồ rộng hay hẹp.', en: 'Lake A may hold more water, but the pressure at a point does not depend on how wide the lake is.' }
+                feedback: { vi: 'Hồ A có thể chứa nhiều nước hơn. Nhưng ngay trên chân đập, lớp nước dày bao nhiêu mét?', en: 'Lake A may hold more water. But how many metres of water lie above the foot of the dam?' }
               },
               {
                 text: { vi: 'Hai nơi bằng nhau', en: 'The same at both' },
@@ -415,11 +515,11 @@
             id: 'p8fp-p5',
             type: 'numeric',
             kind: 'compute',
-            prompt: { vi: 'Kích thuỷ lực có pit-tông nhỏ 5 cm², chịu được lực tối đa 100 N (bỏ qua ma sát). Trong năm pit-tông lớn 20, 40, 60, 80, 100 cm², bao nhiêu cái đỡ được vật nặng 1200 N?', en: 'A hydraulic jack has a 5 cm² small piston that takes at most 100 N (ignore friction). Of five large pistons of 20, 40, 60, 80 and 100 cm², how many can hold up a 1200 N load?' },
+            prompt: { vi: 'Kích thuỷ lực có pit-tông nhỏ 5 cm², chịu được lực tối đa 100 N (bỏ qua ma sát). Trong năm pit-tông lớn 20, 40, 60, 80, 100 cm², bao nhiêu cái đỡ được vật nặng 1 200 N?', en: 'A hydraulic jack has a 5 cm² small piston that takes at most 100 N (ignore friction). Of five large pistons of 20, 40, 60, 80 and 100 cm², how many can hold up a 1,200 N load?' },
             answer: 3,
             tolerance: 0,
             unit: { vi: 'pit-tông', en: 'pistons' },
-            explain: { vi: '100 : 5 = 20 N trên mỗi cm². Cần S₂ ít nhất 1200 : 20 = 60 cm², nên 60, 80 và 100 cm² dùng được: 3 cái.', en: '100 / 5 = 20 N on each cm². S₂ must be at least 1200 / 20 = 60 cm², so 60, 80 and 100 cm² work: 3 pistons.' },
+            explain: { vi: '100 : 5 = 20 N trên mỗi cm². Cần S₂ ít nhất 1 200 : 20 = 60 cm², nên 60, 80 và 100 cm² dùng được: 3 cái.', en: '100 / 5 = 20 N on each cm². S₂ must be at least 1,200 / 20 = 60 cm², so 60, 80 and 100 cm² work: 3 pistons.' },
             wrongFeedback: { vi: 'Mỗi cm² của pit-tông nhỏ chịu nhiều nhất bao nhiêu niutơn? Áp suất ấy truyền nguyên vẹn sang pit-tông lớn.', en: 'How many newtons at most does each cm² of the small piston take? That pressure is passed on unchanged to the large piston.' }
           }
         ]
@@ -435,8 +535,8 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Khi bấm cần bơm của bình xịt tưới cây, vì sao nước lại phun mạnh ra khỏi vòi?',
-              en: 'When you pump a garden sprayer bottle, why does water spray out forcefully?'
+              vi: 'Bình xịt tưới cây có bơm tay đưa không khí vào bình. Bơm một lúc, buông tay rồi mở van, vì sao nước phun mạnh ra khỏi vòi?',
+              en: 'A garden sprayer has a hand pump that pushes air into the bottle. You pump for a while, let go and open the valve. Why does water spray out hard?'
             },
             explain: {
               vi: 'Bơm nén thêm không khí vào bình làm áp suất khí trên mặt nước lớn hơn áp suất khí quyển bên ngoài, đẩy nước lên ống và phun ra vòi.',
@@ -446,15 +546,15 @@
               {
                 text: { vi: 'Khí nén trong bình đẩy nước lên', en: 'Compressed air in the bottle pushes the water up' },
                 correct: true,
-                feedback: { vi: 'Đúng! Chênh lệch áp suất khí đẩy nước chạy qua vòi phun.', en: 'Correct! The air pressure difference drives water out.' }
+                feedback: { vi: 'Chênh lệch áp suất khí đẩy nước chạy qua vòi phun.', en: 'The air pressure difference drives water out.' }
               },
               {
                 text: { vi: 'Vòi xịt hút nước từ bình lên', en: 'The nozzle sucks the water up out of the bottle' },
-                feedback: { vi: 'Chân không không tự hút nước; bơm nén khí tạo áp suất lớn hơn bên ngoài để đẩy nước lên.', en: 'A vacuum does not pull water; compressed air creates higher pressure inside to push water up.' }
+                feedback: { vi: 'Vòi chỉ là lỗ cho nước ra. Nếu vòi tự hút được thì cần gì phải bơm trước?', en: 'The nozzle is only an opening. If it could suck, why would you need to pump first?' }
               },
               {
                 text: { vi: 'Cần bơm đẩy thẳng vào nước trong bình', en: 'The pump handle pushes directly on the water' },
-                feedback: { vi: 'Cần bơm chỉ nén thêm không khí vào phần trên mặt nước. Chính lớp khí nén đó đẩy nước.', en: 'The handle only squeezes more air into the space above the water. That compressed air is what pushes the water.' }
+                feedback: { vi: 'Bơm xong, buông tay ra rồi mở van, nước vẫn phun. Lúc ấy cần bơm có đẩy gì không?', en: 'After pumping, let go and open the valve: water still sprays. Is the handle pushing anything then?' }
               }
             ]
           },
@@ -474,15 +574,15 @@
               {
                 text: { vi: 'Đệm khí nâng tàu lên, giảm ma sát', en: 'An air cushion lifts it and cuts friction' },
                 correct: true,
-                feedback: { vi: 'Đúng! Áp suất dưới gầm chỉ cần nhỉnh hơn khí quyển một chút nhưng trải trên gầm rộng nên đủ nâng tàu.', en: 'Right! Even a modest pressure excess spread over a wide hull produces enough lift.' }
+                feedback: { vi: 'Áp suất dưới gầm chỉ cần nhỉnh hơn khí quyển một chút nhưng trải trên gầm rộng nên đủ nâng tàu.', en: 'Even a modest pressure excess spread over a wide hull produces enough lift.' }
               },
               {
                 text: { vi: 'Đáy tàu rất trơn nên hầu như không ma sát', en: 'Its smooth bottom leaves hardly any friction' },
-                feedback: { vi: 'Đáy trơn vẫn cọ vào nước và cát. Tàu chạy êm vì có lớp khí nâng đáy lên.', en: 'Even a smooth bottom rubs on water and sand. The craft glides because a layer of air lifts it.' }
+                feedback: { vi: 'Đáy trơn đặt trên cát vẫn cọ vào cát. Con thử nghĩ cách để đáy tàu không chạm cát.', en: 'A smooth bottom lying on sand still rubs on it. How could the bottom avoid touching the sand?' }
               },
               {
                 text: { vi: 'Cánh quạt phía sau nâng thân tàu lên', en: 'The rear propeller lifts the hull' },
-                feedback: { vi: 'Cánh quạt phía sau đẩy tàu đi tới. Nâng tàu là việc của quạt bơm khí xuống gầm.', en: 'The rear propeller pushes the craft forward. Lifting is done by the fans that blow air underneath.' }
+                feedback: { vi: 'Cánh quạt phía sau thổi khí ra sau nên đẩy tàu đi tới, không đẩy lên.', en: 'The rear propeller blows air backward, so it pushes the craft forward, not up.' }
               }
             ]
           },
@@ -491,7 +591,7 @@
             type: 'open',
             kind: 'explain',
             prompt: {
-              vi: 'Khi đi cáp treo lên đỉnh núi cao, em bị ù tai. Hãy giải thích nguyên nhân và nêu một cách đơn giản giúp hết ù tai.',
+              vi: 'Khi đi cáp treo lên đỉnh núi cao, con bị ù tai. Hãy giải thích nguyên nhân và nêu một cách đơn giản giúp hết ù tai.',
               en: 'Your ears pop while riding a cable car up a tall mountain. Explain why and name one simple way to relieve it.'
             },
             explain: {
@@ -499,7 +599,7 @@
               en: 'Rising quickly drops outside air pressure below middle-ear pressure, bulging the eardrum; swallowing or yawning opens the Eustachian tube.'
             },
             model: {
-              vi: 'Khi lên núi cao nhanh, áp suất khí quyển bên ngoài giảm xuống nhỏ hơn áp suất khí trong tai giữa vì vòi tai chưa kịp cân bằng. Màng nhĩ bị đẩy ra ngoài gây ù tai. Ta chỉ cần nuốt nước bọt hoặc ngáp để mở rộng vòi tai cho áp suất hai bên cân bằng lại.',
+              vi: 'Khi lên núi cao nhanh, áp suất khí quyển bên ngoài giảm xuống nhỏ hơn áp suất khí trong tai giữa vì vòi tai chưa kịp cân bằng. Màng nhĩ bị đẩy ra ngoài gây ù tai. Nuốt nước bọt hoặc ngáp thì vòi tai mở, áp suất hai bên cân bằng lại.',
               en: 'Going up quickly lowers outside air pressure below middle-ear pressure before the Eustachian tube adjusts, pushing the eardrum outward. Swallowing or yawning opens the tube so pressure equalizes.'
             },
             points: [

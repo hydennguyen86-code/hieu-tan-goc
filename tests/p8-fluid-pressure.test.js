@@ -1,530 +1,177 @@
 'use strict';
-var test = require('node:test');
-var assert = require('node:assert/strict');
-var fs = require('node:fs');
-var path = require('node:path');
-var vm = require('node:vm');
-var load = require('./helpers').load;
+/* p8-fluid-pressure: numbers recomputed, pictures measured from the SVG, three games played with real presses. */
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { load } = require('./helpers');
+const ID = 'p8-fluid-pressure', WIDGET = ID + '/diver-depth';
+const H = require('./lesson-rules')(ID);
+const env = load({ lessons: [ID] }), KL = env.KL, model = KL.widgets[WIDGET].model;
+const lesson = JSON.parse(JSON.stringify(H.readLesson()).replace(/\u00a0/g, ' ')), Q = H.questions(lesson), S = lesson.steps;
+const chains = S.why.blocks.filter((b) => b.type === 'chain'), lines = chains.flatMap((b) => b.items), calls = S.why.blocks.filter((b) => b.type === 'callout');
+const near = (a, b, tol, m) => assert.ok(Math.abs(a - b) <= tol, (m || '') + ' ' + a + ' vs ' + b);
+const attr = H.attr, num = H.num;
+/** The one element with this class, as an attribute string. */
+const byClass = (svg, cls) => { const m = [...svg.matchAll(new RegExp('<\\w+ class="' + cls + '"([^>]*)/>', 'g'))]; assert.equal(m.length, 1, cls); return m[0][1]; };
+/** Arrows of one class: tail, tip, whole length with the head. */
+const arrows = (svg, cls) => [...svg.matchAll(new RegExp('<line class="' + cls + '"([^>]*)/><polygon points="([^" ]+)', 'g'))].map((m) => {
+  const a = { x: num(m[1], 'x1'), y: num(m[1], 'y1') }, t = m[2].split(',').map(Number), b = { x: t[0], y: t[1] }, e = { x: num(m[1], 'x2'), y: num(m[1], 'y2') };
+  near(Math.hypot(a.x - e.x, a.y - e.y) + Math.hypot(e.x - b.x, e.y - b.y), Math.hypot(a.x - b.x, a.y - b.y), 0.15, cls + ' head in line');
+  return { tail: a, tip: b, len: Math.hypot(a.x - b.x, a.y - b.y) };
+});
+const one = (svg, cls) => { const a = arrows(svg, cls); assert.equal(a.length, 1, cls); return a[0]; };
 
-var ID = 'p8-fluid-pressure';
-
-/* ================= Rule 91 on every figure and widget state. Text width = 0.55 x size x characters; VI and shared text >= 21, EN >= 18
- * at width 400; 2 px from all four edges; nested <g translate/scale> measured; no two labels on top of each other in VI, EN or VI+EN mode;
- * no drawn stroke or shape edge through a label; text shared by both languages carries no vi/en class (css hides it otherwise). ===== */
-var VN = /[ăâđêôơưáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
-function attr(tag, k) { var x = tag.match(new RegExp('(?:^|\\s)' + k + '="([^"]*)"')); return x ? x[1] : null; }
-function num(tag, k, d) { var v = parseFloat(attr(tag, k)); return Number.isNaN(v) ? d : v; }
-function segment(a, b) {
-  var n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2));
-  return Array.from({ length: n + 1 }, function (_, i) { return [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]; });
-}
-function pts(tag) { return attr(tag, 'points').trim().split(/\s+/).map(function (s) { return s.split(',').map(Number); }); }
-/** Points along a path of M, L, Q, Z with absolute numbers (all these figures use): one list for each stroke piece. */
-function pathPoints(d) {
-  assert.match(d, /^(?:[MLQZ]|[\d.\s,-])+$/, 'path command not measured: ' + d);
-  var out = [], at = null, start = null;
-  Array.from(d.matchAll(/([MLQZ])([^MLQZ]*)/g)).forEach(function (c) {
-    var v = (c[2].match(/-?[\d.]+/g) || []).map(Number);
-    if (c[1] === 'M') { at = start = v; return; }
-    if (c[1] === 'Z') { out.push(segment(at, start)); at = start; return; }
-    if (c[1] === 'L') { out.push(segment(at, v)); at = v; return; }
-    var a = at, q = [];
-    for (var i = 0; i <= 100; i++) { var u = i / 100; q.push([0, 1].map(function (k) { return (1 - u) * (1 - u) * a[k] + 2 * u * (1 - u) * v[k] + u * u * v[2 + k]; })); }
-    out.push(q); at = [v[2], v[3]];
-  });
-  return out;
-}
-function outline(kind, tag) {   // points every 2 px along the drawn stroke
-  if (kind === 'line') return segment([num(tag, 'x1', 0), num(tag, 'y1', 0)], [num(tag, 'x2', 0), num(tag, 'y2', 0)]);
-  if (kind === 'rect') {
-    var x = num(tag, 'x', 0), y = num(tag, 'y', 0), w = num(tag, 'width', 0), h = num(tag, 'height', 0);
-    var c = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
-    return c.flatMap(function (a, i) { return segment(a, c[(i + 1) % 4]); });
-  }
-  if (kind === 'path') return pathPoints(attr(tag, 'd')).flat();
-  if (kind === 'circle' || kind === 'ellipse') {
-    var rx = num(tag, kind === 'circle' ? 'r' : 'rx', 0), ry = num(tag, kind === 'circle' ? 'r' : 'ry', 0);
-    return Array.from({ length: 180 }, function (_, i) { return [num(tag, 'cx', 0) + rx * Math.cos(i * Math.PI / 90), num(tag, 'cy', 0) + ry * Math.sin(i * Math.PI / 90)]; });
-  }
-  var p = pts(tag);
-  return p.flatMap(function (a, i) { return i + 1 < p.length ? segment(a, p[i + 1]) : kind === 'polygon' ? segment(a, p[0]) : [a]; });
-}
-function checkRule91Svg(svg, where) {
-  var vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
-  assert.ok(vb, where + ': missing viewBox');
-  var W = +vb[1], H = +vb[2];
-  assert.doesNotMatch(svg, /NaN|undefined|&amp;amp;|<tspan/, where + ': broken or unmeasured markup');
-  assert.ok(W <= 400, where + ': viewBox width ' + W);
-  function shift(top, tag) {
-    var r = { k: top.k, x: top.x, y: top.y };
-    Array.from((attr(tag, 'transform') || '').matchAll(/(\w+)\(([^)]*)\)/g)).forEach(function (t) {
-      var v = t[2].trim().split(/[\s,]+/).map(Number);
-      if (t[1] === 'translate') { r.x += r.k * v[0]; r.y += r.k * (v[1] || 0); }
-      else if (t[1] === 'scale' && v.length === 1 && v[0] > 0) r.k *= v[0];
-      else assert.fail(where + ': ' + t[0] + ' is not measured');
-    });
-    return r;
-  }
-  var shapes = [], texts = [], stack = [{ k: 1, x: 0, y: 0, bi: 0 }], biId = 0, order = 0;
-  Array.from(svg.matchAll(/<g\b([^>]*)>|<\/g>|<(rect|line|circle|ellipse|polygon|polyline|path)\b([^>]*)\/>|<text\b([^>]*)>([\s\S]*?)<\/text>/g)).forEach(function (tok) {
-    var top = stack[stack.length - 1], t;
-    order++;
-    if (tok[0] === '</g>') { stack.pop(); assert.ok(stack.length, where + ': extra </g>'); return; }
-    if (tok[1] !== undefined) {
-      t = shift(top, tok[1]);
-      t.bi = (attr(tok[1], 'class') || '').split(' ').includes('bi-svg') ? ++biId : top.bi;
-      stack.push(t); return;
-    }
-    if (tok[2]) {
-      t = shift(top, tok[3]);
-      var p = outline(tok[2], tok[3]).map(function (q) { return [t.x + t.k * q[0], t.y + t.k * q[1]]; });
-      var xs = p.map(function (v) { return v[0]; }), ys = p.map(function (v) { return v[1]; }), fill = attr(tok[3], 'fill');
-      shapes.push({ order: order, kind: tok[2], p: p, l: Math.min.apply(null, xs), r: Math.max.apply(null, xs), t: Math.min.apply(null, ys), b: Math.max.apply(null, ys),
-        solid: tok[2] === 'rect' && fill && fill !== 'none' && attr(tok[3], 'fill-opacity') === null });
-      return;
-    }
-    t = shift(top, tok[4]);
-    var txt = tok[5].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
-    if (!txt) return;
-    var cls = (attr(tok[4], 'class') || '').split(' '), size = t.k * num(tok[4], 'font-size', 0), w = txt.length * 0.55 * size;
-    var x = t.x + t.k * num(tok[4], 'x', 0), y = t.y + t.k * num(tok[4], 'y', 0), anchor = attr(tok[4], 'text-anchor') || 'start';
-    var l = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
-    texts.push({ txt: txt, y: y, fs: size, l: l, r: l + w, t: y - 0.76 * size, b: y + 0.2 * size, vi: cls.includes('vi'), en: cls.includes('en'), bi: top.bi });
-  });
-  assert.equal(stack.length, 1, where + ': missing </g>');
-  for (var id = 1; id <= biId; id++) {
-    var mine = texts.filter(function (t) { return t.bi === id; }), v = mine.find(function (t) { return t.vi; }), e = mine.find(function (t) { return t.en; });
-    if (mine.length === 1 && !v && !e) continue;   // the same text in both languages: one line without a class, always visible
-    assert.ok(v && e, where + ': bi-svg group without both languages');
-    assert.notEqual(v.txt, e.txt, where + ': same text twice');
-    assert.ok(e.y - v.y >= 0.98 * v.fs, where + ': VI-EN gap "' + e.txt + '"');
-  }
-  texts.forEach(function (t) {
-    var name = where + ' "' + t.txt + '"';
-    assert.ok(t.fs >= (t.en ? 18 : 21) - 1e-6, name + ': font-size ' + t.fs);
-    if (t.vi || t.en) assert.ok(t.bi, name + ': vi/en class outside bi-svg');
-    else assert.ok(!(VN.test(t.txt) || /\d[,.]\d/.test(t.txt) || /[a-z]{2}/.test(t.txt.replace(/\b(?:cm[²³]?|kg|m³)(?![a-z])/g, ''))), name + ': no vi/en class');
-    if (t.en) assert.ok(!VN.test(t.txt) && !/\d,\d/.test(t.txt), name + ': Vietnamese in EN');
-    assert.ok(t.l >= 2 && t.r <= W - 2, name + ': canvas overflow [' + t.l.toFixed(1) + ', ' + t.r.toFixed(1) + ']');
-    assert.ok(t.t >= 2 && t.b <= H - 2, name + ': vertical overflow [' + t.t.toFixed(1) + ', ' + t.b.toFixed(1) + '] of ' + H);
-    var back = Math.max.apply(null, [0].concat(shapes.filter(function (s) { return s.solid && s.l <= t.l && s.r >= t.r && s.t <= t.t && s.b >= t.b; }).map(function (s) { return s.order; })));
-    var hit = shapes.find(function (s) { return s.order > back && s.p.some(function (q) { return q[0] > t.l + 1 && q[0] < t.r - 1 && q[1] > t.t + 1 && q[1] < t.b - 1; }); });
-    assert.ok(!hit, name + ': text over a drawn ' + (hit && hit.kind));
-  });
-  var modes = { vi: function (t) { return !t.en; }, en: function (t) { return !t.vi; }, both: function () { return true; } };
-  Object.keys(modes).forEach(function (m) {
-    var on = texts.filter(modes[m]);
-    on.forEach(function (a, i) {
-      on.slice(i + 1).forEach(function (b) {
-        assert.ok(a.r <= b.l + 1 || b.r <= a.l + 1 || a.b <= b.t + 1 || b.b <= a.t + 1, where + ' (' + m + '): label overlap "' + a.txt + '" x "' + b.txt + '"');
-      });
-    });
-  });
-  return texts;
-}
-function rule91Negatives() {
-  function svg(inner, w) { return '<svg viewBox="0 0 ' + (w || 400) + ' 120">' + inner + '</svg>'; }
-  function text(x, y, s, extra, size) { return '<text x="' + x + '" y="' + y + '" ' + (extra || 'text-anchor="middle"') + ' font-size="' + (size || 21) + '">' + s + '</text>'; }
-  function pair(enSize, enY, viSize, vi, en) {
-    return '<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="' + (viSize || 21) + '">' + (vi || 'Cạnh đáy') + '</text><text class="en" x="100" y="' + enY + '" text-anchor="middle" font-size="' + enSize + '">' + (en || 'Base side') + '</text></g>';
-  }
-  function bad(s, re) { assert.throws(function () { checkRule91Svg(s, 'neg'); }, re); }
-  checkRule91Svg(svg('<rect width="400" height="120" fill="#fff"/><g transform="translate(100 10)">' + pair(18, 65) + '</g>' + text(40, 40, 'AB')), 'pos');
-  bad(svg(text(385, 56, 'ABCD')), /canvas overflow/);
-  bad(svg(text(15, 56, 'ABCD')), /canvas overflow/);
-  bad(svg(text(200, 14, 'ABCD')), /vertical overflow/);
-  bad(svg(text(200, 117, 'ABCD')), /vertical overflow/);
-  bad(svg('<g transform="translate(180,0)"><g transform="translate(190 0)">' + text(5, 56, 'ABCD', 'text-anchor="start"') + '</g></g>'), /canvas overflow/);
-  bad(svg('<g transform="scale(0.8)">' + text(200, 56, 'AB') + '</g>'), /font-size/);
-  bad(svg(text(200, 56, 'AB', '', 20)), /font-size 20/);
-  bad(svg(pair(17, 65)), /font-size 17/);
-  bad(svg(pair(18, 65, 20)), /font-size 20/);
-  bad(svg(text(200, 56, 'AB') + text(210, 62, 'CD')), /\(vi\): label overlap/);
-  bad(svg(pair(18, 65) + text(100, 72, 'AB')), /\(en\): label overlap/);
-  bad(svg(pair(18, 65) + '<g class="bi-svg"><text class="vi" x="100" y="68" text-anchor="middle" font-size="21">Đường cao</text><text class="en" x="100" y="100" text-anchor="middle" font-size="18">Height</text></g>'), /\(both\): label overlap/);
-  bad(svg(text(200, 56, 'AB') + '<line x1="180" y1="20" x2="220" y2="90"/>'), /over a drawn line/);
-  bad(svg('<polygon points="200,10 100,110 300,110"/>' + text(160, 56, 'D')), /over a drawn polygon/);
-  bad(svg('<polyline points="180,20 200,50 180,90"/>' + text(200, 56, 'AB')), /over a drawn polyline/);
-  bad(svg('<path d="M 180 20 Q 200 20 210 90"/>' + text(200, 56, 'AB')), /over a drawn path/);
-  bad(svg('<rect x="150" y="20" width="60" height="60" fill="#fff"/>' + text(200, 56, 'ABCD')), /over a drawn rect/);
-  bad(svg(text(200, 56, '1,2 N')), /no vi\/en class/);
-  bad(svg(pair(18, 65, 21, '1,2 N', '1,2 N')), /same text twice/);
-  bad(svg(pair(18, 65, 21, 'nặng 1,2 N', 'weighs 1,2 N')), /Vietnamese in EN/);
-  bad(svg(pair(18, 65, 21, 'DE // BC', 'DE // BC')), /same text twice/);
-  bad(svg('<text class="vi" x="200" y="56" text-anchor="middle" font-size="21">DE</text>'), /outside bi-svg/);
-  bad(svg('<g class="bi-svg"><text class="vi" x="100" y="40" text-anchor="middle" font-size="21">3 N</text></g>'), /without both languages/);
-  bad(svg(text(200, 56, 'Kênh')), /no vi\/en class/);
-  bad(svg(text(200, 56, 'AB'), 480), /width 480/);
-}
-function allSvgs(root) {
-  var figs = [];
-  (function walk(v, trail) {
-    if (!v || typeof v !== 'object') return;
-    Object.keys(v).forEach(function (k) {
-      if (typeof v[k] === 'string' && v[k].indexOf('<svg') === 0) figs.push([trail + '.' + k, v[k]]);
-      else walk(v[k], trail + '.' + ((v[k] && v[k].id) || k));
-    });
-  })(root, 'steps');
-  return figs;
-}
-
-/* ================= The widget with the app's own KL.ui (js/components.js listens to addEventListener(k.slice(2))) on a small DOM ===== */
-function makeDoc() {
-  function El(tag) { this.tag = tag; this.attrs = {}; this.children = []; this.ls = {}; this.className = ''; this.own = ''; this.html = ''; this.value = ''; this.parentNode = null; }
-  El.prototype = {
-    get firstChild() { return this.children[0] || null; },
-    get textContent() { return this.own + this.children.map(function (c) { return c.textContent; }).join(''); },
-    set textContent(v) { this.own = String(v); this.children = []; },
-    get innerHTML() { return this.html; },
-    set innerHTML(v) { this.html = String(v); this.children = []; },
-    setAttribute: function (k, v) { this.attrs[k] = String(v); if (k === 'class') this.className = String(v); if (k === 'value') this.value = String(v); },
-    getAttribute: function (k) { return k in this.attrs ? this.attrs[k] : null; },
-    addEventListener: function (k, f) { (this.ls[k] = this.ls[k] || []).push(f); },   // case-sensitive, as in a browser
-    appendChild: function (c) {
-      if (c.tag === '#frag') { c.children.slice().forEach(this.appendChild, this); return c; }
-      this.children.push(c); c.parentNode = this; return c;
-    },
-    removeChild: function (c) { this.children = this.children.filter(function (x) { return x !== c; }); c.parentNode = null; return c; },
-    dispatch: function (type) { var me = this; (this.ls[type] || []).forEach(function (f) { f({ type: type, target: me, currentTarget: me }); }); },
-    all: function (pred, out) { out = out || []; if (pred(this)) out.push(this); this.children.forEach(function (c) { c.all(pred, out); }); return out; },
-    text: function (lang) { return this.className === (lang === 'vi' ? 'en' : 'vi') ? '' : this.own + this.children.map(function (c) { return c.text(lang); }).join(''); }
-  };
-  return {
-    createElement: function (t) { return new El(t); },
-    createElementNS: function (_, t) { return new El(t); },
-    createTextNode: function (s) { var n = new El('#text'); n.own = String(s); return n; },
-    createDocumentFragment: function () { return new El('#frag'); }
-  };
-}
-/** The lesson as plain data of this realm. */
-function readLesson() { return JSON.parse(JSON.stringify(load({ lessons: [ID] }).KL.lessons[ID])); }
-/** Mounts the lesson's widget; edit(source) lets a negative case break the file first. */
-function mount(edit) {
-  var env = load({ lessons: [ID] }), KL = env.KL, calls = [];
-  env.ctx.document = makeDoc();
-  env.run('js/i18n.js');
-  env.run('js/components.js');
-  var src = fs.readFileSync(path.join(env.ROOT, 'lessons', ID, 'widgets.js'), 'utf8');
-  if (edit) { var changed = edit(src); assert.notEqual(changed, src, 'the negative case edits the file'); src = changed; }
-  delete KL.widgets[KL.lessons[ID].steps.explore.widget];   // registerWidget keeps the first one
-  vm.runInContext(src, env.ctx, { filename: 'widgets.js' });
-  var root = env.ctx.document.createElement('div');
-  KL.widgets[KL.lessons[ID].steps.explore.widget](root, { done: function (t) { calls.push(t); } });
-  function byTag(t) { return root.all(function (e) { return e.tag === t; }); }
-  return {
-    root: root, calls: calls, model: KL.widgets[KL.lessons[ID].steps.explore.widget].model,
-    ranges: function () { return byTag('input'); },
-    buttons: function () { return byTag('button'); },
-    /** what a mouse, finger or arrow key does to a range input: new value inside min/max/step, then an "input" event */
-    drag: function (i, value) {
-      var r = byTag('input')[i], a = r.attrs;
-      assert.ok(value >= +a.min && value <= +a.max && (value - a.min) % a.step === 0, 'reachable value ' + value);
-      r.value = String(value); r.dispatch('input');
-    },
-    nudge: function (i, steps) { this.drag(i, Number(byTag('input')[i].value) + steps * Number(byTag('input')[i].attrs.step)); },
-    click: function (label) {
-      var b = byTag('button').find(function (x) { return x.text('vi').indexOf(label) === 0 || x.text('en').indexOf(label) === 0; });
-      assert.ok(b, 'button "' + label + '"'); b.dispatch('click'); return b;
-    },
-    svg: function () { return root.all(function (e) { return e.html; })[0].html; },
-    says: function (lang) { return root.all(function (e) { return /^wk-(value|msg)/.test(e.className); }).map(function (e) { return e.text(lang); }).join(' | '); }
-  };
-}
-/** Any widget file: lowercase events, labelled sliders, controls that survive a drag, buttons that tell their state. */
-function checkControls(w, keepAlive) {
-  var before = w.ranges().concat(w.buttons());
-  assert.ok(w.ranges().every(function (r) { return (r.attrs['aria-label'] || '').length > 5; }), 'aria-label on every slider');
-  keepAlive();
-  var after = w.ranges().concat(w.buttons());
-  assert.equal(after.length, before.length);
-  after.forEach(function (el, i) { assert.equal(el, before[i], 'the control in use is not rebuilt'); });
-  w.buttons().forEach(function (b) {
-    assert.match(b.getAttribute('aria-pressed') || '', /^(true|false)$/, 'aria-pressed on "' + b.text('vi') + '"');
-    assert.match(b.parentNode.className, /\bwk-seg\b/, 'the pressed look of "' + b.text('vi') + '" has CSS only inside .wk-seg');
-    assert.doesNotMatch(b.className, /is-active/);
-  });
-}
-
-/* ================= Reading order: what a pupil has already seen before each question ================= */
-function svgWords(svg, lang) {
-  return Array.from(svg.matchAll(/<text\b([^>]*)>([^<]*)<\/text>/g)).filter(function (m) { return attr(m[1], 'class') !== (lang === 'vi' ? 'en' : 'vi'); }).map(function (m) { return m[2]; }).join(' · ');
-}
-function wordsIn(v, lang) {
-  var out = [];
-  (function walk(o) {
-    if (o == null) return;
-    if (typeof o === 'string') { if (o.indexOf('<svg') === 0) out.push(svgWords(o, lang)); return; }
-    if (typeof o !== 'object') return;
-    if (typeof o[lang] === 'string') { out.push(o[lang]); return; }
-    Object.keys(o).forEach(function (k) { walk(o[k]); });
-  })(v);
-  return out.join(' · ');
-}
-/** Scenes in the order of the app: hook, explore + widget states, chain links, callout, check, summary, practice, apply. */
-function scenes(lesson, states, lang) {
-  var S = lesson.steps, out = [];
-  function add(name, v, q) { out.push({ name: name, text: typeof v === 'string' ? v : wordsIn(v, lang), q: q || null }); }
-  add('hook', S.hook);
-  add('explore', [S.explore.intro, S.explore.tasks]);
-  states.forEach(function (s, i) { add('widget state ' + i, s[lang]); });
-  S.why.blocks.forEach(function (b, i) {
-    if (b.type === 'chain') b.items.forEach(function (it, j) { add('chain ' + (j + 1), it); });
-    else add(b.question ? b.question.id : 'why ' + i, b.question || b, b.question);
-  });
-  S.summary.keyPoints.forEach(function (k, i) { add('key point ' + (i + 1), k); });
-  add('summary', [S.summary.figure, S.summary.links]);
-  S.practice.questions.concat(S.apply.questions).forEach(function (q) { add(q.id, q, q); });
-  return out;
-}
-function plain(s) { return s.replace(/(\d),(\d)/g, '$1.$2').replace(/\s+/g, ' ').toLowerCase(); }
-function numbersIn(s) {   // "10 000" (VI) and "10,000" (EN) are ten thousand; "0,005" stays a decimal
-  s = s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1').replace(/(?<![\d.,])[1-9]\d{0,2}(?:,\d{3})+(?!\d)/g, function (m) { return m.replace(/,/g, ''); });
-  return Array.from(plain(s).matchAll(/(?<![\d.])\d+(?:\.\d+)?/g), function (m) { return Number(m[0]); });
-}
-function right(q, lang) { return q.options.find(function (o) { return o.correct; }).text[lang]; }
-function grams(s) { var w = plain(s).replace(/[.,:;?!“”"()]/g, ' ').split(/\s+/).filter(Boolean); return w.slice(2).map(function (_, i) { return w.slice(i, i + 3).join(' '); }); }
-/** Lists every question whose result, or whose whole set of given numbers, was already seen earlier (a figure, a widget state, a chain
- *  line, a callout, another question with its feedback and explanation), or whose right option copies a sentence already read. */
-function seenBefore(lesson, states) {
-  var bad = [];
-  ['vi', 'en'].forEach(function (lang) {
-    var list = scenes(lesson, states, lang);
-    list.forEach(function (sc, i) {
-      var q = sc.q; if (!q || q.type === 'open') return;
-      var fig = q.figure ? svgWords(q.figure.svg, lang) + ' ' + q.figure.alt[lang] : '', own = plain(q.prompt[lang] + ' ' + fig), given = Array.from(new Set(numbersIn(q.prompt[lang])));
-      var ans = q.type === 'numeric' ? String(q.answer) : plain(right(q, lang)), g = q.type === 'numeric' ? [] : grams(ans);
-      var re = q.type === 'numeric' ? new RegExp('(?:[=≈] ?' + ans.replace('.', '\\.') + '(?![\\d.])|(?<![\\d.])' + ans.replace('.', '\\.') + ' ?' + q.unit[lang].toLowerCase() + '(?![a-zà-ỹ/]))') : null;
-      function has(t) { return re ? re.test(t) : t.includes(ans); }
-      if (has(own)) bad.push(lang + ' ' + q.id + ' prints its own answer');
-      list.slice(0, i).forEach(function (old) {
-        var t = plain(old.text), nums = numbersIn(old.text), og = grams(old.text);
-        if (has(t)) bad.push(lang + ' ' + q.id + ': "' + ans + '" already in ' + old.name);
-        else if (g.length >= 3 && g.filter(function (x) { return og.includes(x); }).length / g.length >= 0.6) bad.push(lang + ' ' + q.id + ': option copied from ' + old.name);
-        if (given.length >= 2 && given.every(function (n) { return nums.includes(n); })) bad.push(lang + ' ' + q.id + ': data ' + given.join(', ') + ' already in ' + old.name);
-      });
-    });
-  });
-  return bad;
-}
-function checkSeenBefore(lesson, states, numericId, mcqId) {
-  assert.deepEqual(seenBefore(lesson, states), []);
-  /* negative cases: a result in a widget line, the numbers of a question in the callout, the right option in a chain line */
-  var Q = questions(lesson), q = Q[numericId];
-  var leak = { vi: 'F = ' + String(q.answer).replace('.', ',') + ' ' + q.unit.vi, en: 'F = ' + q.answer + ' ' + q.unit.en };
-  assert.ok(seenBefore(lesson, states.concat([leak])).some(function (m) { return m.includes(numericId) && /already in widget/.test(m); }), 'negative: result shown by the widget');
-  var copy = JSON.parse(JSON.stringify(lesson));
-  copy.steps.why.blocks[1].text = q.prompt;
-  assert.ok(seenBefore(copy, states).some(function (m) { return m.includes(numericId) && /: data /.test(m); }), 'negative: data shown in the callout');
-  copy = JSON.parse(JSON.stringify(lesson));
-  copy.steps.why.blocks[0].items[0].text = { vi: right(Q[mcqId], 'vi'), en: right(Q[mcqId], 'en') };
-  assert.ok(seenBefore(copy, states).some(function (m) { return m.includes(mcqId) && /already in chain 1/.test(m); }), 'negative: right option printed in the chain');
-}
-
-function questions(lesson) {
-  var all = lesson.steps.why.blocks.filter(function (b) { return b.question; }).map(function (b) { return b.question; }).concat(lesson.steps.practice.questions, lesson.steps.apply.questions), by = {};
-  all.forEach(function (q) { by[q.id] = q; });
-  return by;
-}
-function wordCount(s) { return s.split(/\s+/).filter(Boolean).length; }
-/** One correct option at its fixed place, options all different, numbers equal in VI and EN, prompts and lines short. */
-function checkQuestions(lesson, places) {
-  var Q = questions(lesson);
-  Object.keys(places).forEach(function (id) {
-    var q = Q[id];
-    assert.deepEqual(q.options.map(function (o) { return !!o.correct; }), q.options.map(function (_, i) { return i === places[id]; }), id + ' correct place');
-    ['vi', 'en'].forEach(function (l) { assert.equal(new Set(q.options.map(function (o) { return o.text[l]; })).size, q.options.length, id + ' options differ'); });
-  });
-  Object.keys(Q).forEach(function (id) {
-    var q = Q[id];
-    assert.deepEqual(numbersIn(q.prompt.vi).sort(), numbersIn(q.prompt.en).sort(), id + ' same numbers in VI and EN');
-    (q.options || []).forEach(function (o, i) { assert.deepEqual(numbersIn(o.text.vi).sort(), numbersIn(o.text.en).sort(), id + ' option ' + i); });
-    assert.ok(wordCount(q.prompt.vi) <= 60 && wordCount(q.prompt.en) <= 60, id + ' prompt ' + wordCount(q.prompt.vi) + '/' + wordCount(q.prompt.en));
-  });
-  assert.ok(lesson.steps.why.blocks[0].items.every(function (it) { return wordCount(it.text.vi) <= 24 && wordCount(it.text.en) <= 24; }), 'chain lines <= 24 words');
-  return Q;
-}
-function near(a, b, tol, msg) { assert.ok(Math.abs(a - b) <= tol, (msg || '') + ' ' + a + ' vs ' + b); }
-function P(p) { return { x: p[0], y: p[1] }; }
-/** All drawn elements of one kind in a figure, as attribute strings. */
-function tags(svg, kind) { return Array.from(svg.matchAll(new RegExp('<' + kind + '\\b([^>]*)/>', 'g')), function (m) { return m[1]; }); }
-function lineEnds(svg) { return tags(svg, 'line').map(function (t) { return [{ x: num(t, 'x1'), y: num(t, 'y1') }, { x: num(t, 'x2'), y: num(t, 'y2') }]; }); }
-function gap(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
-/** The arrow drawn with this class: a line and the head right after it. Tail, tip and whole length with the head. */
-function arrowsOf(svg, cls) {
-  return Array.from(svg.matchAll(new RegExp('<line class="' + cls + '"([^>]*)/><polygon points="([^" ]+)', 'g')), function (m) {
-    var a = { x: num(m[1], 'x1'), y: num(m[1], 'y1') }, b = P(m[2].split(',').map(Number)), e = { x: num(m[1], 'x2'), y: num(m[1], 'y2') };
-    near(gap(a, e) + gap(e, b), gap(a, b), 0.1, cls + ' head in line with its shaft');
-    return { tail: a, tip: b, len: gap(a, b) };
-  });
-}
-function one(svg, cls) { var a = arrowsOf(svg, cls); assert.equal(a.length, 1, 'one arrow ' + cls); return a[0]; }
-/** The element with this class, as an attribute string. */
-function byClass(svg, cls) { var m = svg.match(new RegExp('<\\w+ class="' + cls + '"([^>]*)/>')); assert.ok(m, 'element .' + cls); return m[1]; }
-
-var WIDGET = 'p8-fluid-pressure/diver-depth';
-function depthNow(w) { return Number(/^Depth (\d+) m/.exec(w.says('en'))[1]); }
-/** A slow or fast drag: every value on the way sends "input", letting go sends "change". */
-function pull(w, values) { values.forEach(function (v) { w.drag(0, v); }); w.ranges()[0].dispatch('change'); }
-function upTo(a, b) { var out = [], d = a < b ? 1 : -1; for (var v = a + d; v !== b + d; v += d) out.push(v); return out; }
-/** Every state a pupil can see: 21 depths with and without the ear alert, 3 pistons. */
-function eachState(w, visit) {
-  ['40 cm²', '80 cm²', '160 cm²'].forEach(function (b) { w.click(b); for (var d = 0; d <= 20; d++) { pull(w, [d]); visit(d, parseInt(b, 10)); } });
-  w.click('0 m'); visit(0, 160); w.click('20 m'); visit(20, 160); w.click('6 m'); visit(6, 160);
-}
-
-test('p8-fluid-pressure widget model: depthLevel and arrowLen growing evenly with depth', function () {
-  var model = load({ lessons: [ID] }).KL.widgets[WIDGET].model;
-  assert.equal(readLesson().version, 2);
-  assert.equal(model.depthLevel(0).code, 'surface');
-  assert.equal(model.depthLevel(4).code, 'low');
-  assert.equal(model.depthLevel(10).code, 'medium');
-  assert.equal(model.depthLevel(15).code, 'high');
-  assert.equal(model.arrowLen(0), 6);
-  near(model.arrowLen(10), 17, 1e-9);
-  assert.equal(model.arrowLen(20), 28);
-  assert.ok(model.arrowLen(15) > model.arrowLen(5));
+test('schema, version, ids, curriculum, old model functions', () => {
+  assert.deepEqual(Array.from(KL.validate.lesson(KL.lessons[ID])), []);
+  assert.equal(lesson.version, 3); assert.equal(S.hook.answer, 0); assert.equal(S.hook.options.length, 4);
+  assert.deepEqual(Object.keys(Q), ['chk1', 'chk2', 'p1', 'p2', 'p3', 'p4', 'p5', 'a1', 'a2', 'a3'].map((x) => 'p8fp-' + x));
+  assert.deepEqual(S.review.cards.map((c) => c.id), [1, 2, 3, 4, 5, 6].map((n) => 'p8fp-r' + n));
+  assert.deepEqual(S.explore.tasks.map((t) => [t.id, t.auto]), [['deep', true], ['ear', true], ['pascal', true]]);
+  assert.equal(/p\s*=\s*d\s*[·*×.]?\s*h/i.test(JSON.stringify(lesson)), false, 'no p = d·h');
+  ['p8-pressure', 'p8-density'].forEach((id) => assert.ok(S.summary.links.some((l) => l.lesson === id)));
+  assert.match(fs.readFileSync(path.join(env.ROOT, 'lessons', ID, 'lesson.js'), 'utf8').split('\n')[0], /KHTN 8 KNTT · Bài 16/);
+  assert.deepEqual([0, 4, 10, 15].map((d) => model.depthLevel(d).code), ['surface', 'low', 'medium', 'high']);
+  assert.equal(model.arrowLen(0), 6); near(model.arrowLen(10), 17, 1e-9); assert.equal(model.arrowLen(99), 28);
+  assert.deepEqual([[0, 2], [5, 10], [0, 6], [14, 4]].map((x) => model.earAlert(x[0], x[1])), [false, false, true, true]);
+  assert.deepEqual({ ...model.transmit(100, 20, 80) }, { p: 5, F2: 400, ratio: 4 }); assert.equal(model.transmit(60, 0, 50).F2, 0);
+  assert.deepEqual(Array.from(model.tasksDone({ deep: 3, ear: 2, pascal: 4 })), ['deep', 'pascal']);
 });
 
-test('p8-fluid-pressure widget model: earAlert, Pascal transmit and tasksDone', function () {
-  var model = load({ lessons: [ID] }).KL.widgets[WIDGET].model;
-  assert.equal(model.earAlert(0, 2), false);
-  assert.equal(model.earAlert(5, 10), false);
-  assert.equal(model.earAlert(0, 6), true);
-  assert.equal(model.earAlert(14, 4), true);
-  var res = model.transmit(100, 20, 80);
-  assert.equal(res.ratio, 4); assert.equal(res.p, 5); assert.equal(res.F2, 400);
-  assert.equal(model.transmit(60, 10, 50).F2, 300);
-  assert.deepEqual(Array.from(model.tasksDone({ reachedDeep: true, triggeredEar: false, testedPascal: true })), ['deep', 'pascal']);
+test('why: one idea a line, own pictures, safety kept', () => {
+  assert.deepEqual(S.why.blocks.map((b) => b.type + (b.kind || '')), ['figure', 'chain', 'calloutmyth', 'check', 'chain', 'calloutreal', 'calloutwarning', 'check']);
+  assert.deepEqual(chains.map((b) => b.items.length), [3, 3]); assert.equal(new Set(lines.map((i) => i.svg)).size, 6);
+  lines.forEach((i) => assert.ok(H.wordCount(i.text.vi) <= 24 && H.wordCount(i.text.en) <= 26, i.text.vi));
+  [/Càng sâu.*áp suất càng lớn/, /sâu 3 m.*như nhau/, /mọi phương.*từ dưới lên/, /bình kín.*nguyên vẹn.*mọi hướng/, /pit-tông nhỏ phải đi dài hơn/, /không khí.*mọi phương/].forEach((re, i) => assert.match(lines[i].text.vi, re));
+  calls.forEach((b) => assert.ok(b.text.vi.length <= 140 && H.wordCount(b.text.en) <= 45, b.text.vi));
+  assert.match(calls[2].text.vi, /người hướng dẫn.*ngoi lên từ từ.*đừng cố thổi mạnh.*Nghẹt mũi thì không lặn.*báo người lớn/); assert.match(calls[2].text.en, /instructor.*come up slowly.*do not blow hard.*blocked nose.*Tell an adult/);
+  ['vi', 'en'].forEach((l) => { S.summary.keyPoints.forEach((k) => assert.ok(H.wordCount(k.text[l]) <= 14, k.text[l])); assert.ok(H.wordCount(S.hook.reveal[l]) <= 60); });
 });
 
-test('p8-fluid-pressure figures: hook jets are the parabolas given by depth and fall, one scale across and down', function () {
-  var svg = readLesson().steps.hook.figure.svg, block = byClass(svg, 'block'), surface = num(byClass(svg, 'surface'), 'y1'), floor = num(byClass(svg, 'floor'), 'y1');
-  var px = num(block, 'height') / 18;   // the block is 18 cm high
-  near(num(block, 'y') + num(block, 'height'), floor, 0.01, 'the block stands on the floor');
-  var holes = Array.from(svg.matchAll(/<circle class="jet-hole"([^>]*)\/>/g), function (m) { return { x: num(m[1], 'cx'), y: num(m[1], 'cy') }; });
-  var jets = Array.from(svg.matchAll(/<path class="water-jet"([^>]*)\/>/g), function (m) { return m[1]; });
-  assert.deepEqual(jets.map(function (j) { return num(j, 'data-h'); }), [5, 10, 15]);
-  function checkJet(tag, hole) {
-    var v = attr(tag, 'd').match(/[\d.]+/g).map(Number), h = (v[1] - surface) / px, fall = (v[5] - v[1]) / px, reach = 2 * Math.sqrt(h * fall);
-    near(h, num(tag, 'data-h'), 0.02, 'depth of the hole'); near(v[0], hole.x, 0.01); near(v[1], hole.y, 0.01); near(v[5], floor, 0.01, 'lands on the floor');
-    near((v[4] - v[0]) / px, reach, 0.05, 'range'); near(v[3], v[1], 0.01, 'leaves level'); near(v[2] - v[0], (v[4] - v[0]) / 2, 0.06, 'parabola');
+test('hook and first figure: same bottle, taped first, then exact jets to one scale', () => {
+  const hook = S.hook.figure.svg, svg = S.why.blocks[0].svg;
+  assert.doesNotMatch(hook, /water-jet/); assert.equal((hook.match(/class="tape"/g) || []).length, 3); assert.match(hook, />\?</);
+  assert.doesNotMatch(JSON.stringify([S.hook.scenario, S.hook.prompt, S.hook.figure.alt]), /áp suất|pressure/i);
+  const surface = num(byClass(svg, 'surface'), 'y1'), floor = num(byClass(svg, 'floor'), 'y1'), block = byClass(svg, 'block'), px = num(block, 'height') / 18;
+  near(num(block, 'y') + num(block, 'height'), floor, 0.01);
+  const reach = [...svg.matchAll(/<path class="water-jet"([^>]*)\/>/g)].map((m, i) => {
+    const v = attr(m[1], 'd').match(/[\d.]+/g).map(Number), h = (v[1] - surface) / px, fall = (floor - v[1]) / px;
+    near(h, [5, 10, 15][i], 0.02); near((v[4] - v[0]) / px, 2 * Math.sqrt(h * fall), 0.05, 'range'); near(v[3], v[1], 0.01); near(v[2] - v[0], (v[4] - v[0]) / 2, 0.06); near(v[5], floor, 0.01);
+    const tape = [...hook.matchAll(/class="tape"([^>]*)\//g)][i][1]; near(num(tape, 'y') + num(tape, 'height') / 2, v[1], 1.1, 'the tape covers the hole');
     return v[4] - v[0];
-  }
-  var reach = jets.map(function (j, i) { return checkJet(j, holes[i]); });
-  assert.ok(reach[0] < reach[1] && reach[1] < reach[2], 'C is the farthest, as the reveal says');
-  /* negative: the old curve (3.2 px per cm across, 6 px per cm down, control point too far) */
-  assert.throws(function () { checkJet(' data-h="5" d="M 170 89.3 Q 222 89.3 248 236"', holes[0]); }, /range/);
-  assert.doesNotMatch(svgWords(svg, 'vi') + svgWords(svg, 'en'), /mạnh|strong|áp suất|pressure/i, 'no conclusion on the hook figure');
-});
-
-test('p8-fluid-pressure figures: presses 1 : 4 and 1 : 5, force arrows 1 : 4 with their heads, pressure arrows follow the depth', function () {
-  var S = readLesson().steps, why = S.why.blocks[0].items, p = why[1].svg;
-  near(num(byClass(p, 'piston-large'), 'width') / num(byClass(p, 'piston-small'), 'width'), 80 / 20, 1e-9);
-  near(one(p, 'force-f2').len / one(p, 'force-f1').len, 400 / 100, 1e-6);
-  near(one(p, 'force-f1').tip.y, num(byClass(p, 'piston-small'), 'y'), 0.01, 'F₁ ends on the small piston');
-  near(one(p, 'force-f2').tail.y, num(byClass(p, 'piston-large'), 'y'), 0.01, 'F₂ starts on the large piston');
-  var c = S.practice.questions[0].figure.svg;
-  near(num(byClass(c, 'connect-s2'), 'width') / num(byClass(c, 'connect-s1'), 'width'), 50 / 10, 1e-9);
-  var a = why[0].svg, y0 = num(byClass(a, 'surface'), 'y1'), k = one(a, 'press-top').len / (one(a, 'press-top').tip.y - y0);
-  ['press-left', 'press-right', 'press-bottom'].forEach(function (n) { near(one(a, n).len / (one(a, n).tip.y - y0), k, 0.002, n); });
-});
-
-test('p8-fluid-pressure curriculum: no p = d·h formula, textbook line kept, links cover prerequisites + related', function () {
-  var lesson = readLesson(), full = JSON.stringify(lesson);
-  assert.equal(/p\s*=\s*d\s*[·*×.]?\s*h/i.test(full), false);
-  var linked = lesson.steps.summary.links.map(function (l) { return l.lesson; });
-  assert.ok(linked.includes('p8-pressure')); assert.ok(linked.includes('p8-density'));
-  assert.match(fs.readFileSync(path.join(load({}).ROOT, 'lessons', ID, 'lesson.js'), 'utf8').split('\n')[0], /KHTN 8 KNTT · Bài 16/);
-});
-
-test('p8-fluid-pressure questions: right option in place, results recomputed from the prompts', function () {
-  var lesson = readLesson(), M = load({ lessons: [ID] }).KL.widgets[WIDGET].model;
-  var Q = checkQuestions(lesson, { 'p8fp-chk1': 0, 'p8fp-chk2': 0, 'p8fp-p2': 0, 'p8fp-p3': 0, 'p8fp-p4': 0, 'p8fp-a1': 0, 'p8fp-a2': 0 });
-  assert.equal(Q['p8fp-p2'].options.length, 4); assert.equal(Q['p8fp-p3'].options.length, 4);
-  var n = numbersIn(Q['p8fp-p1'].prompt.vi).filter(function (x) { return x >= 10; });
-  assert.deepEqual(n, [10, 50, 60]); assert.equal(Q['p8fp-p1'].answer, M.transmit(n[2], n[0], n[1]).F2);
-  ['vi', 'en'].forEach(function (l) {
-    /* p4: the deeper lake is the narrower one, and the right option names it */
-    var lake = l === 'vi' ? /Hồ (\w) rộng (\d+) (km|m), sâu (\d+) m/g : /Lake (\w) is (\d+) (km|m) wide and (\d+) m deep/g;
-    var L = Array.from(Q['p8fp-p4'].prompt[l].matchAll(lake), function (m) { return { name: m[1], wide: m[2] * (m[3] === 'km' ? 1000 : 1), deep: +m[4] }; });
-    assert.equal(L.length, 2); L.sort(function (a, b) { return b.deep - a.deep; });
-    assert.ok(L[0].deep > L[1].deep && L[0].wide < L[1].wide); assert.ok(right(Q['p8fp-p4'], l).endsWith(' ' + L[0].name));
-    /* p5: count the pistons that lift the load */
-    var v = numbersIn(Q['p8fp-p5'].prompt[l]), S1 = v[0], F1 = v[1], load2 = v[v.length - 1], big = v.slice(2, -1);
-    assert.deepEqual(big, [20, 40, 60, 80, 100]);
-    var ok = big.filter(function (s) { return M.transmit(F1, S1, s).F2 >= load2; });
-    assert.equal(Q['p8fp-p5'].answer, ok.length); assert.deepEqual(ok, [60, 80, 100]);
-    ok.concat([F1 / S1]).forEach(function (s) { assert.ok(numbersIn(Q['p8fp-p5'].explain[l]).includes(s)); });
   });
-  assert.deepEqual(Q['p8fp-p5'].unit, { vi: 'pit-tông', en: 'pistons' });
+  assert.ok(reach.length === 3 && reach[0] < reach[1] && reach[1] < reach[2]);
 });
 
-/** Plays the tasks as their texts say. */
-function play(w, tasks) {
-  tasks.forEach(function (t) {
-    if (t.id === 'deep') pull(w, upTo(depthNow(w), Number(/ít nhất (\d+) m/.exec(t.text.vi)[1])));
-    if (t.id === 'ear') { w.click('0 m'); w.click(/ít nhất (\d+) m/.exec(t.text.vi)[1] + ' m'); }
-    if (t.id === 'pascal') w.click(/từ (\d+) cm²/.exec(t.text.vi)[1] + ' cm²');
+test('why figures: weight, equal depth, boat, press 1 : 4, equal volume', () => {
+  let svg = lines[0].svg; [2, 5].forEach((n) => assert.equal((svg.match(new RegExp('class="block-' + n + '"', 'g')) || []).length, n)); near(one(svg, 'load-5').len / one(svg, 'load-2').len, 5 / 2, 1e-6);
+  svg = lines[1].svg; const p = [...svg.matchAll(/class="point" cx="(\d+)" cy="(\d+)"/g)], a = arrows(svg, 'same'); assert.equal(p[0][2], p[1][2]); assert.equal(a.length, 8); a.forEach((x) => near(x.len, a[0].len, 0.01)); near(num(byClass(svg, 'depth'), 'y2'), +p[0][2], 0.01);
+  svg = lines[2].svg; const y0 = num(byClass(svg, 'surface'), 'y1'), up = arrows(svg, 'hull-bottom'), side = arrows(svg, 'hull-side'); assert.ok(up.length === 2 && side.length === 2);
+  up.concat(side).forEach((x) => near(x.len / ((x === up[0] || x === up[1] ? 180 : x.tip.y) - y0), 0.6, 0.01, 'longer when deeper')); assert.ok(up.every((x) => x.tip.y < x.tail.y)); assert.ok(side[0].tip.x > side[0].tail.x && side[1].tip.x < side[1].tail.x);
+  side.forEach((x) => near((x.tip.x - x.tail.x) * (x.tip.x < 200 ? 40 : -40) + (x.tip.y - x.tail.y) * 90, 0, 12, 'square to the hull')); [...svg.matchAll(/class="leak" d="([^"]+)"/g)].forEach((m) => m[1].match(/[\d.]+/g).map(Number).forEach((v, i) => { if (i % 2) assert.ok(v > y0, 'no higher than the water outside'); }));
+  svg = lines[3].svg; near(num(byClass(svg, 'piston-large'), 'width') / num(byClass(svg, 'piston-small'), 'width'), 4, 1e-9); near(one(svg, 'force-f2').len / one(svg, 'force-f1').len, 400 / 100, 1e-6);
+  svg = lines[4].svg; const w = ['travel-small', 'travel-large'].map((c) => num(byClass(svg, c), 'width')), d = [one(svg, 'travel-down').len, one(svg, 'travel-up').len]; near(w[0] * d[0], w[1] * d[1], 1e-6, 'same volume'); near(d[0] / d[1], 8 / 2, 1e-6); near(num(byClass(svg, 'travel-small'), 'y') - num(byClass(svg, 'travel-large'), 'y'), d[0] + d[1], 1e-6);
+  svg = S.summary.keyPoints[0].svg; const t = one(svg, 'press-top'), s0 = num(byClass(svg, 'surface'), 'y1'); ['press-left', 'press-right', 'press-bottom'].forEach((n) => near(one(svg, n).len / (one(svg, n).tip.y - s0), t.len / (t.tip.y - s0), 0.002, n));
+  svg = Q['p8fp-p1'].figure.svg; near(num(byClass(svg, 'connect-s2'), 'width') / num(byClass(svg, 'connect-s1'), 'width'), 5, 1e-9);
+});
+
+/* ===== Widget ===== */
+const GAMES = ['deep', 'ear', 'pascal'], OK = { deep: [2, 1, 1, 0], ear: [0, 1, 1, 2], pascal: [1, 1, 0, 0] };
+const press = (w, role, v) => { const b = w.role(role).all((x) => x.tag === 'button' && x.getAttribute('data-value') === String(v))[0]; assert.ok(b, role + ' ' + v); b.dispatch('click'); return b; };
+const play = (w, g, i, p) => { press(w, g + '-case', i); return press(w, g + '-pick', p); };
+const open = (g) => { const w = H.mount(); press(w, 'mode', g); return w; };
+const msg = (w, g, l) => w.role('msg-' + g).text(l || 'vi').replace(/\u00a0/g, ' ');
+
+test('widget: right places follow from the drawings and from physics worked out here', () => {
+  model.GAMES.deep.list.forEach((c, i) => {
+    const svg = model.picture('deep', c, true), depth = ['A', 'B'].map((n) => num(byClass(svg, 'point-' + n), 'cy') - num(byClass(svg, 'depth-' + n), 'y1')), bar = ['A', 'B'].map((n) => num(byClass(svg, 'bar-' + n), 'width'));
+    [c.a, c.b].forEach((d, k) => near(depth[k], d * c.px, 0.06, c.id)); near(bar[0] * c.b, bar[1] * c.a, 2, 'bars'); assert.equal(Math.abs(depth[0] - depth[1]) < 0.1 ? 1 : depth[0] > depth[1] ? 0 : 2, OK.deep[i]);
   });
+  /* the tilted bottle holds the same water: area of the two water shapes */
+  const area = [...model.picture('deep', model.GAMES.deep.list[3], false).matchAll(/class="water" d="([^"]+)"/g)].map((m, i) => { if (!i) { assert.equal(m[1], 'M 40 70 H 100 V 200 H 40 Z'); return 60 * 130; } const v = m[1].match(/[\d.]+/g).map(Number), p = [0, 2, 4, 6].map((k) => [v[k], v[k + 1]]); near(p[0][1], 70, 0.1); near(p[3][1], 70, 0.1); return Math.abs(p.reduce((s, q, k) => { const r = p[(k + 1) % 4]; return s + q[0] * r[1] - r[0] * q[1]; }, 0)) / 2; });
+  near(area[0], area[1], 25, 'same water');
+  model.GAMES.ear.list.forEach((c, i) => {
+    const svg = model.picture('ear', c, true), out = one(svg, 'from-out').len, inn = one(svg, 'from-in').len, mid = +attr(byClass(svg, 'drum'), 'd').match(/Q ([\d.]+)/)[1];
+    assert.equal(out > inn ? 0 : out < inn ? 2 : 1, OK.ear[i]); assert.equal(Math.sign(mid - 200), 1 - OK.ear[i], 'bulges away from the harder push');
+  });
+  const ans = [20 / 5 * 30, 70, 12 * 6 / 24, 240 / 45 * 15];
+  model.GAMES.pascal.list.forEach((c, i) => {
+    near(c.choices[OK.pascal[i]], ans[i], 1e-9); near(model.result(c), ans[i], 1e-9); const svg = model.picture('pascal', c, true);
+    near(num(byClass(svg, 'right'), 'width') / num(byClass(svg, 'left'), 'width'), c.s[1] / c.s[0], 1e-9);
+    if (c.f) near(one(svg, 'f2').len / one(svg, 'f1').len, ans[i] / c.f, 0.02); else { near(one(svg, 'go-down').len / one(svg, 'go-up').len, 4, 1e-6); near(num(byClass(svg, 'left'), 'y') - 130, one(svg, 'go-down').len, 1e-6); near(130 - num(byClass(svg, 'right'), 'y'), one(svg, 'go-up').len, 1e-6); }
+  });
+  GAMES.forEach((g) => { assert.equal(model.GAMES[g].list.length, 4); model.GAMES[g].list.forEach((c, i) => assert.equal(model.answer(g, c), OK[g][i], c.id)); });
+});
+test('widget: nothing done and no result before the guess', () => {
+  GAMES.forEach((g) => { const w = open(g); OK[g].forEach((_, i) => {
+    press(w, g + '-case', i); assert.match(w.svg(), />\?</); assert.doesNotMatch(w.svg(), /class="(?:bar-A|depth-A|from-out|from-in|f2|go-up)"/); assert.doesNotMatch(H.svgWords(w.svg(), 'vi'), /F₂|A: /); assert.doesNotMatch(msg(w, g), /Đúng\.|Chưa đúng/);
+    if (g === 'ear') assert.match(w.svg(), /Q 200 127/); assert.match(w.role(g + '-pick').parentNode.parentNode.all((x) => x.getAttribute('data-role') === 'picture')[0].getAttribute('aria-label'), /Chưa hiện kết quả|No result yet/);
+  }); assert.deepEqual(w.calls, []); });
+});
+test('widget: doing what the words say completes each task', () => {
+  S.explore.tasks.forEach((t, k) => { assert.match(t.text.vi, /đoán đúng 3 câu/); assert.ok(t.text.vi.includes('Trò **' + model.GAMES[GAMES[k]].tab.vi + '**')); assert.ok(t.text.en.includes('**' + model.GAMES[GAMES[k]].tab.en + '**')); });
+  const w = H.mount();
+  GAMES.forEach((g, k) => { press(w, 'mode', g); play(w, g, 0, OK[g][0]); play(w, g, 0, OK[g][0]); play(w, g, 1, OK[g][1]); assert.equal(w.calls.length, k, 'the same case does not count twice'); play(w, g, 3, OK[g][3]); assert.deepEqual(w.calls, GAMES.slice(0, k + 1)); play(w, g, 2, OK[g][2]); assert.equal(w.calls.length, k + 1); });
+  assert.equal(press(w, 'ear-case', 3).getAttribute('data-mark'), 'ok'); assert.match(msg(w, 'ear'), /đẩy ra ngoài/);
+});
+test('widget: a wrong guess is explained, waits for a new right one, never gets stuck', () => {
+  GAMES.forEach((g) => {
+    const ok = OK[g], bad = (i) => (ok[i] + 1) % 3, w = open(g);
+    play(w, g, 0, bad(0)); assert.match(msg(w, g), /^Chưa đúng\. /); press(w, g + '-pick', ok[0]); assert.match(msg(w, g), /để sau/);
+    play(w, g, 1, ok[1]); assert.match(msg(w, g), /đã mở lại/); [2, 0].forEach((i) => play(w, g, i, ok[i])); assert.equal(w.calls.length, 1);
+    const x = open(g); [0, 1, 2, 3].forEach((i) => play(x, g, i, bad(i))); assert.match(msg(x, g), /thử lại các câu sai/); assert.deepEqual(x.calls, []); [0, 1, 2, 3].forEach((i) => play(x, g, i, ok[i])); assert.equal(x.calls.length, 1);
+  });
+});
+test('widget: pressing without thinking, or in a simple rhythm, finishes nothing', () => {
+  GAMES.forEach((g) => {
+    [[0], [1], [2], [0, 1, 2], [2, 1, 0], [0, 2], [2, 0]].forEach((b) => { const w = open(g); [0, 1, 2, 3].forEach((i) => play(w, g, i, b[i % b.length])); assert.deepEqual(w.calls, [], g + b); });
+    [[0, 1, 2], [2, 1, 0]].forEach((all) => { const w = open(g); [0, 1, 2, 3].forEach((i) => { press(w, g + '-case', i); all.forEach((p) => press(w, g + '-pick', p)); }); assert.deepEqual(w.calls, []); });
+  });
+  const most = (a, n) => { const P = [], fro = [...Array(n).keys(), ...Array.from({ length: n - 2 }, (_, i) => n - 2 - i)];
+    for (let s = 0; s < n; s++) for (let d = 0; d < n; d++) { P.push(a.map((_, i) => (s + d * i) % n)); P.push(a.map((_, i) => (i % 2 ? d : s))); }
+    fro.forEach((_, s) => P.push(a.map((_, i) => fro[(s + i) % fro.length])));
+    return Math.max(...P.map((p) => p.filter((v, i) => v === a[i]).length)); };
+  GAMES.forEach((g) => assert.ok(most(OK[g], 3) < model.NEED, g)); assert.equal(new Set(GAMES.map((g) => String(OK[g]))).size, 3); assert.ok(most([0, 1, 2, 0], 3) >= 3, 'negative');
+});
+test('widget: buttons made once, labelled groups; negatives: no lock, camel-case events', () => {
+  let w = H.mount(); const before = w.buttons(); GAMES.forEach((g) => { press(w, 'mode', g); OK[g].forEach((p, i) => play(w, g, i, p)); });
+  w.buttons().forEach((b, i) => { assert.equal(b, before[i]); assert.match(b.getAttribute('aria-pressed'), /^(true|false)$/); }); assert.equal(before.length, 3 + 3 * 7);
+  w = H.mount((s) => s.replace('lock[id] = true;', '')); [0, 1, 2, 3].forEach((i) => { press(w, 'deep-case', i); [0, 1, 2].forEach((p) => press(w, 'deep-pick', p)); }); assert.ok(w.calls.length);
+  w = H.mount((s) => s.replace(/\bonclick:/g, 'onClick:')); OK.deep.forEach((p, i) => play(w, 'deep', i, p)); assert.deepEqual(w.calls, []);
+});
+
+function states() {
+  const out = [];
+  GAMES.forEach((g) => OK[g].forEach((p, i) => [null, p, (p + 1) % 3].forEach((k) => {
+    const w = open(g); press(w, g + '-case', i); if (k !== null) press(w, g + '-pick', k);
+    const say = (l) => (['ask-', 'msg-'].map((r) => w.role(r + g).text(l)).join(' | ') + ' | ' + H.svgWords(w.svg(), l)).replace(/\u00a0/g, ' ');
+    out.push({ svg: w.svg(), vi: say('vi'), en: say('en') });
+  })));
+  return out;
 }
-test('p8-fluid-pressure widget: real events, each task only when its text is followed, the slider is never rebuilt', function () {
-  var tasks = readLesson().steps.explore.tasks, w = mount();
-  assert.deepEqual(tasks.map(function (t) { return t.id; }), ['deep', 'ear', 'pascal']); assert.ok(tasks.every(function (t) { return t.auto === true; }));
-  assert.deepEqual(w.calls, [], 'nothing is done on opening');
-  play(w, tasks); assert.deepEqual(w.calls, ['deep', 'ear', 'pascal']);
-  play(w, tasks); assert.equal(w.calls.length, 3, 'each task is reported once');
+test('rule 91: every drawn figure and widget picture', () => {
+  H.rule91Negatives(); const bad = []; H.allSvgs(S).concat(states().map((s, i) => ['widget state ' + i, s.svg])).forEach((f) => { try { H.checkRule91Svg(f[1], f[0]); } catch (e) { bad.push(e.message); } }); assert.deepEqual(bad, []);
+});
 
-  /* slow drag 0 -> 20 in one go: alert after letting go, same slider element, nothing ticks on the way */
-  w = mount(); var el = w.ranges()[0];
-  upTo(0, 20).forEach(function (v) { w.drag(0, v); assert.equal(w.ranges()[0], el, 'slider kept'); assert.equal(depthNow(w), v); assert.match(w.says('vi'), /Chưa có báo ù tai/); });
-  assert.deepEqual(w.calls, [], 'still holding the slider');
-  el.dispatch('change'); assert.deepEqual(w.calls, ['deep', 'ear']); assert.match(w.says('vi'), /Báo ù tai!/); assert.match(w.says('en'), /Ear alert!/);
-  w.click('160 cm²'); assert.match(w.says('vi'), /Báo ù tai!/, 'the alert stays until the next change of depth');
-
-  /* one metre at a time (arrow keys): no alert, as in a slow descent */
-  w = mount(); upTo(0, 20).forEach(function (v) { pull(w, [v]); assert.match(w.says('vi'), /Chưa có báo ù tai/); }); assert.deepEqual(w.calls, ['deep']);
-  /* passing 12 m and coming back is not stopping there; 5 m is not 6 m; 40 cm² is not 80 cm² */
-  w = mount(); pull(w, upTo(0, 14).concat(upTo(14, 0))); assert.deepEqual(w.calls, []);
-  pull(w, upTo(0, 5)); assert.deepEqual(w.calls, []); w.click('0 m'); assert.deepEqual(w.calls, []);
-  w.click('40 cm²'); assert.deepEqual(w.calls, []); w.click('6 m'); assert.deepEqual(w.calls, ['ear']);
-
-  checkControls(mount(), function () {});
-  var c = mount(); checkControls(c, function () { c.nudge(0, 1); c.nudge(0, 3); c.click('80 cm²'); c.click('14 m'); c.nudge(0, -1); });
-  assert.equal(c.click('6 m').getAttribute('aria-pressed'), 'true'); assert.equal(c.buttons().filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length, 2);
-
-  /* negative: camel-case events never fire in the app; a slider remade in draw() is caught */
-  [[/\bonclick:/g, 'onClick:'], [/\bonchange:/g, 'onChange:']].forEach(function (x) {
-    var broken = mount(function (src) { return src.replace(x[0], x[1]); });
-    play(broken, tasks); assert.ok(broken.calls.length < 3, x[1]);
+/* ===== Questions ===== */
+test('questions: right places, balance, results recomputed, nothing seen before its question', () => {
+  const at0 = {}; ['chk1', 'chk2', 'p2', 'p3', 'p4', 'a1', 'a2'].forEach((k) => { at0['p8fp-' + k] = 0; }); H.checkQuestions(lesson, at0); H.checkBalance(lesson);
+  ['vi', 'en'].forEach((l) => {
+    const n = H.numbersIn(Q['p8fp-p1'].prompt[l]).filter((x) => x >= 10); assert.deepEqual(n, [10, 50, 60]); assert.equal(Q['p8fp-p1'].answer, n[2] * n[1] / n[0]);
+    const v = H.numbersIn(Q['p8fp-p5'].prompt[l]).filter((x) => x), ok = [20, 40, 60, 80, 100].filter((s) => v[1] / v[0] * s >= 1200); assert.deepEqual(v, [5, 100, 20, 40, 60, 80, 100, 1200]); assert.equal(Q['p8fp-p5'].answer, ok.length); ok.concat(20).forEach((s) => assert.ok(H.numbersIn(Q['p8fp-p5'].explain[l]).includes(s)));
+    const lake = l === 'vi' ? /Hồ (\w) rộng (\d+) (km|m), sâu (\d+) m/g : /Lake (\w) is (\d+) (km|m) wide and (\d+) m deep/g, L = [...Q['p8fp-p4'].prompt[l].matchAll(lake)].map((m) => ({ name: m[1], wide: m[2] * (m[3] === 'km' ? 1000 : 1), deep: +m[4] })).sort((a, b) => b.deep - a.deep);
+    assert.ok(L.length === 2 && L[0].deep > L[1].deep && L[0].wide < L[1].wide); assert.ok(H.right(Q['p8fp-p4'], l).endsWith(' ' + L[0].name));
   });
-  var remade = mount(function (src) { return src.replace('figBox.innerHTML = picture();', 'figBox.innerHTML = picture(); var p = slider.parentNode; p.removeChild(slider); slider = h("input", { type: "range", min: "0", max: "20", step: "1", value: String(state.depth), "aria-label": "Độ sâu lặn", oninput: function () { state.depth = Number(slider.value); draw(); } }); p.appendChild(slider);'); });
-  assert.throws(function () { checkControls(remade, function () { remade.nudge(0, 1); }); }, /not rebuilt/);
+  H.checkSeenBefore(lesson, states(), 'p8fp-p4');
 });
-
-test('p8-fluid-pressure widget: picture, numbers and messages agree in every state', function () {
-  var w = mount(), M = w.model, seen = {};
-  eachState(w, function (d, S2) {
-    var svg = w.svg(), y0 = num(byClass(svg, 'surface'), 'y1'), r = num(byClass(svg, 'diver'), 'r'), top = num(byClass(svg, 'diver'), 'cy') - r, push = arrowsOf(svg, 'water-push');
-    near((top - y0) / 8, d, 1e-9, 'diver depth'); assert.ok(svg.includes('>' + d + ' m</text>')); assert.equal(depthNow(w), d);
-    assert.equal(push.length, d ? 4 : 0); push.forEach(function (a) { near(a.len, M.arrowLen(d), 0.11, 'four equal arrows'); assert.ok(a.tail.y >= y0 - 0.1, 'water pushes only under water'); });
-    var F2 = M.transmit(100, 20, S2).F2, w1 = num(byClass(svg, 'piston-1'), 'width'), w2 = num(byClass(svg, 'piston-2'), 'width');
-    near(w2 / w1, S2 / 20, 1e-9, 'piston widths'); near(one(svg, 'push-2').len / one(svg, 'push-1').len, F2 / 100, 1e-6, 'force arrows'); assert.ok(svg.includes('F₂ = ' + F2 + ' N')); assert.ok(svg.includes('S₂ = ' + S2 + ' cm²'));
-    seen[S2] = w2; assert.match(w.says('vi'), new RegExp('F₂ gấp ' + S2 / 20 + ' lần F₁')); assert.match(w.says('en'), new RegExp('F₂ is ' + S2 / 20 + ' times F₁'));
-  });
-  assert.ok(seen[40] < seen[80] && seen[80] < seen[160], '80 and 160 cm² look different');
+test('what later questions ask stays out of the part before them', () => {
+  const words = (o) => JSON.stringify(o, (k, v) => (k === 'svg' ? H.svgWords(v, 'vi') + H.svgWords(v, 'en') : v)), part = words([S.hook, S.explore, S.why.blocks.filter((b) => !b.question), S.summary]) + words(states().map((s) => [s.vi, s.en]));
+  const hit = part.match(/chân đập|\bdams?\b|cáp treo|cable car|ống hút|\bstraws?\b|bình xịt|sprayer|đệm khí|hovercraft|nghiêng.{0,20}màng|tilted.{0,20}membrane/i); assert.equal(hit && hit[0], null);
 });
-
-test('p8-fluid-pressure reading order: no result, number set or right option was seen before its question', function () {
-  var states = [], w = mount();
-  eachState(w, function () { states.push({ vi: w.says('vi') + ' ' + svgWords(w.svg(), 'vi'), en: w.says('en') + ' ' + svgWords(w.svg(), 'en') }); });
-  var S = readLesson().steps;
-  ['vi', 'en'].forEach(function (l) { assert.ok(!plain(S.hook.scenario[l] + svgWords(S.hook.figure.svg, l) + S.hook.figure.alt[l]).includes(plain(S.hook.options[S.hook.answer].text[l]))); });
-  checkSeenBefore(readLesson(), states, 'p8fp-p1', 'p8fp-p4');
-});
-
-test('Rule 91: every figure and every widget state (4 edges, sizes, overlaps, strokes) + negative cases', function () {
-  rule91Negatives();
-  var figs = allSvgs(readLesson().steps); assert.ok(figs.length >= 6);
-  figs.forEach(function (f) { checkRule91Svg(f[1], f[0]); });
-  var w = mount(); eachState(w, function (d, s) { checkRule91Svg(w.svg(), 'widget ' + d + ' m, ' + s); });
+test('feedback: a wrong option never states the right one; a right one does not start with praise', () => {
+  const tell = /không khí bên ngoài|khí quyển|outside air|atmospher|khí nén|compressed|không phụ thuộc|does not depend|đệm khí|air cushion|cân bằng|balance/i;
+  Object.keys(Q).filter((id) => Q[id].options).forEach((id) => Q[id].options.forEach((o) => ['vi', 'en'].forEach((l) => {
+    if (o.correct) assert.doesNotMatch(o.feedback[l], /^(Đúng|Chính xác|Tốt lắm|Right|Correct|Exactly|Great)/); else { assert.ok(!H.plain(o.feedback[l]).includes(H.plain(H.right(Q[id], l))), id); assert.doesNotMatch(o.feedback[l], tell, id); }
+  })));
+  assert.doesNotMatch(Q['p8fp-p1'].wrongFeedback.vi + Q['p8fp-p1'].wrongFeedback.en, /5|300/);
 });
