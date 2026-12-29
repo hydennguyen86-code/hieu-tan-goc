@@ -103,8 +103,8 @@
     '<rect x="260" y="54" width="74" height="96" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>' +
     '<line x1="297" y1="54" x2="297" y2="150" stroke="#475569" stroke-width="3"/>' +
     D.noMark(297, 102, 42) +
-    label(297, 198, 'Không thang máy', 'No elevator', { fill: RED }), 244),
-  q('Bên trái là cầu thang bộ có dấu tích xanh; bên phải là thang máy bị gạch chéo đỏ.', 'Left: stairs with a green tick; right: an elevator crossed out in red.'),
+    label(297, 198, 'Không thang máy', 'No lift', { fill: RED }), 244),
+  q('Bên trái là cầu thang bộ có dấu tích xanh; bên phải là thang máy bị gạch chéo đỏ.', 'Left: stairs with a green tick; right: a lift crossed out in red.'),
   q('Đi cầu thang bộ thoát hiểm, không bao giờ đi thang máy.', 'Take the stairs to escape and never use the lift.'));
 
   var outSafePic = art(S.card(
@@ -203,7 +203,7 @@
         { type: 'check', question: question('s3fs-c2', 'explain',
           q('Chuông báo cháy chung cư reo vang. Con chọn lối nào để xuống tầng trệt?', 'The apartment fire alarm rings. Which way should you go downstairs?'), [
             right(q('Đi theo lối cầu thang bộ', 'Take the stairs down'), q('Cầu thang bộ luôn an toàn hơn khi có cháy vì không sợ kẹt điện.', 'Stairs are safer in a fire because they do not get stuck if power fails.')),
-            wrong(q('Đi thang máy cho nhanh', 'Take the elevator'), q('Khi cháy dễ mất điện làm kẹt thang máy và khói tràn vào hố thang.', 'Fires can cut power, trap the lift and fill the shaft with smoke.')),
+            wrong(q('Đi thang máy cho nhanh', 'Take the lift'), q('Khi cháy dễ mất điện làm kẹt thang máy và khói tràn vào hố thang.', 'Fires can cut power, trap the lift and fill the shaft with smoke.')),
             wrong(q('Trốn trong tủ chờ người tìm', 'Hide in a closet and wait'), q('Trốn trong tủ làm người cứu hộ khó tìm thấy con và dễ ngạt khói.', 'Hiding in a closet makes you hard to find and puts you in danger from smoke.'))
           ], q('Luôn đi cầu thang bộ theo biển chỉ dẫn thoát hiểm, không bao giờ đi thang máy.', 'Always follow exit signs down the stairs and never use the lift.'), stairsVsLift) }
       ] },

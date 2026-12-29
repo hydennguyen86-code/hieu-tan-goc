@@ -52,7 +52,7 @@
       id: 'classroom',
       name: q('Lớp học', 'Classroom'),
       choices: [
-        { id: 'tidy-bin', safe: true, text: q('Bỏ rác đúng thùng, ngồi xa cửa sổ', 'Use trash bin, stay back from window'),
+        { id: 'tidy-bin', safe: true, text: q('Bỏ rác đúng thùng, ngồi xa cửa sổ', 'Use rubbish bin, stay back from window'),
           reason: q('Sạch và an toàn! Lớp gọn gàng và không leo trèo cửa sổ tầng cao.', 'Clean and safe! A tidy room and staying off windowsills keep everyone safe.') },
         { id: 'lean-window', safe: false, text: q('Chồm người ra ngoài cửa sổ tầng 2', 'Lean out of the second-floor window'),
           reason: q('Rất nguy hiểm! Con lùi lại, đứng xa cửa sổ nhé.', 'Very unsafe! Step back and stay away from the window.') },

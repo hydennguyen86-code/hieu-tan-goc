@@ -110,7 +110,7 @@
       at(164, 76, shape('M4,26 Q4,2 32,4 Q70,4 68,30 Q62,50 36,44 Q10,50 4,26 Z', '#fca5a5') + shape('M22,24 Q22,14 34,15 Q44,17 41,26 Q32,33 22,24 Z', '#fff')) +
       '<path d="M184,68 q-6,-7 0,-13 q6,-6 0,-13 M200,68 q-6,-7 0,-13 q6,-6 0,-13 M216,68 q-6,-7 0,-13 q6,-6 0,-13" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>' +
       '<path d="M174,70 L226,40" stroke="' + RED + '" stroke-width="4" stroke-linecap="round" fill="none"/>' +
-      lbl(200, 160, 'Không ôi', 'No odor', { size: 21, fill: BLUE }) +
+      lbl(200, 160, 'Không ôi', 'No odour', { size: 21, fill: BLUE }) +
       '<rect x="262" y="30" width="116" height="188" rx="10" fill="#fff" stroke="' + AMBER + '" stroke-width="2.5"/>' +
       at(286, 60, shape('M34,18 Q66,14 68,42 Q66,68 34,68 Q2,68 0,42 Q2,14 34,18 Z', '#f87171') + shape('M34,18 L22,12 M34,18 L46,12 M34,18 V8', 'none')) +
       at(326, 38, shape('M12,46 Q0,46 2,36 L10,6 Q14,-4 24,2 Q30,6 27,14 L20,40 Q18,46 12,46 Z', '#fcd9b6')) +

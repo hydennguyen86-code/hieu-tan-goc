@@ -417,7 +417,7 @@
       },
       review: {
         cards: [
-          { id: 's4nd-r1', front: b('Thiếu sắt lâu ngày gợi ý bệnh gì và có dấu hiệu nào?', 'What can long-term lack of iron suggest, and what are the signs?'), back: b('Thiếu máu thiếu sắt: hay mệt mỏi, da xanh xao, khó tập trung.', 'Iron deficiency anemia: frequent tiredness, pale skin, poor focus.') },
+          { id: 's4nd-r1', front: b('Thiếu sắt lâu ngày gợi ý bệnh gì và có dấu hiệu nào?', 'What can long-term lack of iron suggest, and what are the signs?'), back: b('Thiếu máu thiếu sắt: hay mệt mỏi, da xanh xao, khó tập trung.', 'Iron deficiency anaemia: frequent tiredness, pale skin, poor focus.') },
           { id: 's4nd-r2', front: b('Dấu hiệu chính gợi ý thiếu vitamin A là gì?', 'What are the main signs suggesting vitamin A deficiency?'), back: b('Khô mắt, nhìn kém hẳn vào lúc chạng vạng tối (quáng gà).', 'Dry eyes and poor vision in dim dusk light (night blindness).') },
           { id: 's4nd-r3', front: b('Thiếu vitamin D và canxi ở trẻ nhỏ gợi ý nguy cơ bệnh gì?', 'What condition is linked to low vitamin D and calcium in children?'), back: b('Còi xương (xương yếu, chậm phát triển chiều cao).', 'Rickets (weakened bones and slower growth).') },
           { id: 's4nd-r4', front: b('Nguyên nhân chính gây thừa cân, béo phì ở tuổi học sinh là gì?', 'What mainly causes overweight and obesity in school-age children?'), back: b('Ăn nhiều đồ ngọt, thức ăn chiên béo kết hợp ít vận động.', 'Too many sugary or fried foods combined with too little physical activity.') },

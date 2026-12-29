@@ -262,7 +262,7 @@
             text: q('Chờ chỗ sáng, đi cùng người lớn.', 'Wait in bright spots with adults.') }
         ],
         links: [
-          { lesson: 's3-school-route', note: q('Ở lớp 3 con chọn đường đến trường có vỉa hè; bài này thêm cách giúp xe thấy con khi về muộn lúc trời tối.', 'Grade 3 chose safe routes with sidewalks; this lesson adds how to be seen when walking after dark.') },
+          { lesson: 's3-school-route', note: q('Ở lớp 3 con chọn đường đến trường có vỉa hè; bài này thêm cách giúp xe thấy con khi về muộn lúc trời tối.', 'Grade 3 chose safe routes with pavements; this lesson adds how to be seen when walking after dark.') },
           { lesson: 'p7-light-shadow', note: q('Lên lớp 7 con sẽ học sâu hơn về tia sáng truyền thẳng và cách tạo bóng tối.', 'In grade 7 you will study straight light rays and shadows in more detail.') }
         ]
       },

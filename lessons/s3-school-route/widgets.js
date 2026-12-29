@@ -237,7 +237,7 @@
       // Chú giải: hai kí hiệu trên bản đồ
       shape(svg, 'path', { d: 'M20,386 H66', fill: 'none', stroke: '#b45309', 'stroke-width': 12 });
       shape(svg, 'path', { d: 'M20,386 H66', fill: 'none', stroke: '#fde9c8', 'stroke-width': 10, 'stroke-dasharray': '10 2' });
-      label(svg, 78, 382, 'Vỉa hè', 'Sidewalk', null, 'start');
+      label(svg, 78, 382, 'Vỉa hè', 'Pavement', null, 'start');
       drawSignal(svg, 206, 408);
       label(svg, 226, 382, 'Đèn tín hiệu', 'Signals', null, 'start');
       stage.appendChild(svg);

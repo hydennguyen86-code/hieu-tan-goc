@@ -187,7 +187,7 @@
             {"vi":"60 kJ","en":"60 kJ","loi":{"vi":"Bước đổi jun sang kilôjun bị lệch; nhớ 1 kJ bằng 1 000 J.","en":"The joules-to-kilojoules conversion is off; remember 1 kJ equals 1 000 J."}}],
           {"vi":"Đổi 2,5 phút = 2,5 · 60 = 150 (s). Quạt nhận 150 · 40 = 6 000 (J) = 6 kJ.","en":"2.5 minutes = 2.5 · 60 = 150 (s). The fan receives 150 · 40 = 6 000 (J) = 6 kJ."}),
         q("p6-tm-convert-tt6", "p6-time", 1,
-          {"vi":"Nhóm học sinh quan sát đồng hồ mặt trời (bóng que quay đều 15° mỗi giờ do Trái Đất tự quay) từ lúc bắt đầu đến lúc kết thúc buổi sáng như hai đồng hồ. Bóng que đã quay bao nhiêu độ?","en":"Students observe a sundial (whose shadow turns 15° each hour as Earth rotates) between the two morning clock times shown. How many degrees did the shadow turn?"},
+          {"vi":"Nhóm học sinh quan sát đồng hồ mặt trời đặt nghiêng đúng cách (bóng que quay đều 15° mỗi giờ do Trái Đất tự quay) từ lúc bắt đầu đến lúc kết thúc buổi sáng như hai đồng hồ. Bóng que đã quay bao nhiêu độ?","en":"Students observe a sundial tilted the right way (its shadow turns 15° each hour as Earth rotates) between the two morning clock times shown. How many degrees did the shadow turn?"},
           {"vi":"40°","en":"40°"},
           [{"vi":"36°","en":"36°","loi":{"vi":"Con số này đổi 2 giờ 40 phút thành 2,4 giờ theo hệ 100; hãy tính theo 60 phút mỗi giờ.","en":"This turns 2 hours 40 minutes into 2.4 hours using base 100; use 60 minutes per hour."}},
             {"vi":"30°","en":"30°","loi":{"vi":"Phép tính này mới tính phần nguyên 2 giờ mà bỏ qua 40 phút lẻ.","en":"This counts only the 2 whole hours and leaves out the extra 40 minutes."}},

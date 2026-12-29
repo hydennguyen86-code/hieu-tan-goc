@@ -340,7 +340,7 @@
         [
           o("1/5 chiếc bánh", "1/5 of the cake", "Bánh chia thành 5 phần bằng nhau và con ăn 1 phần, tức là 1/5.", "The cake has 5 equal pieces and you ate 1, which is 1/5.", true),
           o("1/4 chiếc bánh", "1/4 of the cake", "4 là số miếng còn lại. Phải đếm tổng cả 5 miếng bằng nhau.", "4 is what stays left. Count all 5 equal pieces in the whole."), // lỗi: đếm số miếng còn lại
-          o("1/6 chiếc bánh", "1/6 of the cake", "Mẹ chỉ cắt thành 5 miếng đều nhau chứ không phải 6 miếng.", "Mom cut only 5 equal pieces, not 6."), // lỗi: đếm thừa 1 phần
+          o("1/6 chiếc bánh", "1/6 of the cake", "Mẹ chỉ cắt thành 5 miếng đều nhau chứ không phải 6 miếng.", "Mum cut only 5 equal pieces, not 6."), // lỗi: đếm thừa 1 phần
           o("Không gọi được tên phần", "Cannot name the fraction", "Vì 5 miếng đều nhau nên mỗi miếng gọi đúng là 1/5 chiếc bánh.", "Since all 5 pieces are equal, each piece is 1/5 of the cake.") // lỗi: nghĩ 5 miếng không gọi được
         ], "Chia thành 5 phần bằng nhau, lấy 1 phần thì được 1/5 chiếc bánh.",
         "Splitting into 5 equal parts and taking 1 gives 1/5 of the cake."),
@@ -433,12 +433,12 @@
           o("dm", "dm", "Đề-xi-mét dài bằng một gang tay ngắn, lớn hơn nhiều so với hạt gạo.", "A decimeter is about a hand width, much bigger than a grain of rice."), // lỗi: chọn đơn vị lớn hơn cm
           o("mm", "mm", "Mi-li-mét dùng đo các vật rất nhỏ như bề dày đồng xu hay hạt gạo.", "Millimetres measure tiny lengths like a coin thickness or rice grain.", true)
         ], "Vật rất nhỏ như bề dày đồng xu hoặc hạt gạo đo bằng mi-li-mét (mm).",
-        "Very small lengths like coin thickness or rice grains use millimeters (mm).", FIG["km-unit-de1"]),
+        "Very small lengths like coin thickness or rice grains use millimetres (mm).", FIG["km-unit-de1"]),
       /* km-unit-de2 · thông hiểu */
       q("km-unit-de2", "find-error", "km-unit", "m3-km", "Long ghi: \"Quãng đường từ Hà Nội đến Hải Phòng dài khoảng 100 m.\" Long sai ở đâu?", "Long writes: \"The road from Hanoi to Hai Phong is about 100 m.\" What is wrong?",
         [
           o("Phải ghi là 100 mm", "Should write 100 mm", "100 mm chỉ dài 10 cm bằng chiếc bút, càng không thể nối hai thành phố.", "100 mm is only 10 cm, far too short between two cities."), // lỗi: chọn đơn vị còn nhỏ hơn
-          o("Nhầm đơn vị, phải là km", "Wrong unit, should be km", "Khoảng cách giữa hai thành phố phải đo bằng ki-lô-mét: khoảng 100 km.", "Distance between two cities uses kilometers: about 100 km.", true),
+          o("Nhầm đơn vị, phải là km", "Wrong unit, should be km", "Khoảng cách giữa hai thành phố phải đo bằng ki-lô-mét: khoảng 100 km.", "Distance between two cities uses kilometres: about 100 km.", true),
           o("Phải ghi là 100 cm", "Should write 100 cm", "100 cm chỉ bằng 1 m, dài cỡ một sải tay chứ không phải hai thành phố.", "100 cm is just 1 m, far shorter than a city-to-city road."), // lỗi: chọn đơn vị đo vật ngắn
           o("Long ghi đúng rồi", "Long wrote it right", "100 m chỉ cỡ chiều dài một sân bóng, không thể đi từ Hà Nội tới Hải Phòng.", "100 m is only about a football pitch, not between two cities.") // lỗi: không ước lượng được 100 m
         ], "Khoảng cách giữa hai thành phố rất xa nên dùng ki-lô-mét (km), không dùng mét.",
@@ -529,7 +529,7 @@
         [
           o("Chu vi con bướm", "Perimeter of the butterfly", "Chu vi là đường viền ngoài cùng, còn nếp gấp chạy dọc chính giữa con bướm.", "Perimeter is the outer edge, while the fold runs down the middle."), // lỗi: nhầm đường giữa với đường viền
           o("Diện tích con bướm", "Area of the butterfly", "Diện tích là phần bề mặt tờ giấy, không phải đường thẳng nếp gấp.", "Area is the flat surface, not the straight crease line."), // lỗi: nhầm đường với bề mặt
-          o("Tâm hình tròn", "Center of a circle", "Tâm là một điểm, còn nếp gấp là một đường thẳng chia đôi con bướm.", "A centre is a single point, whereas the fold is a straight line."), // lỗi: nhầm đường thẳng với một điểm
+          o("Tâm hình tròn", "Centre of a circle", "Tâm là một điểm, còn nếp gấp là một đường thẳng chia đôi con bướm.", "A centre is a single point, whereas the fold is a straight line."), // lỗi: nhầm đường thẳng với một điểm
           o("Đường đối xứng của con bướm", "Line of symmetry of the butterfly", "Hai cánh bướm hai bên nếp gấp giống hệt nhau và gấp lại đè khít lên nhau.", "Both wings match across the crease and overlap exactly when folded.", true)
         ], "Cắt hình từ giấy gấp đôi luôn tạo ra hình đối xứng nhận nếp gấp làm đường đối xứng.",
         "Cutting folded paper always makes a symmetric shape with the fold as its symmetry line."),

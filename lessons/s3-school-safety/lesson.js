@@ -137,7 +137,7 @@
       '<path d="M200,58 Q186,82 200,100 Q214,82 200,58 Z" fill="#38bdf8"/>' +
       '<line x1="308" y1="36" x2="308" y2="90" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>' +
       '<path d="M286,90 L330,90 L338,118 L278,118 Z" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>' +
-      T(200, 164, 'Bỏ rác · Rửa tay · Giữ sạch', 'Bin trash · Wash · Stay clean', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' });
+      T(200, 164, 'Bỏ rác · Rửa tay · Giữ sạch', 'Bin rubbish · Wash · Stay clean', { size: 22, weight: 800, fill: GREEN, anchor: 'middle' });
     return S.card(inner, 238);
   }
 

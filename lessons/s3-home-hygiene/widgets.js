@@ -15,14 +15,14 @@
     { id: 'overturn', color: '#0284c7', bg: '#e0f2fe', label: q('Đổ nước, úp ngược', 'Empty & overturn') },
     { id: 'organic',  color: '#15803d', bg: '#dcfce7', label: q('Thùng hữu cơ', 'Organic bin') },
     { id: 'recycle',  color: '#d97706', bg: '#fef3c7', label: q('Thùng tái chế', 'Recycle bin') },
-    { id: 'other',    color: '#475569', bg: '#f1f5f9', label: q('Thùng rác khác', 'General trash') }
+    { id: 'other',    color: '#475569', bg: '#f1f5f9', label: q('Thùng rác khác', 'General rubbish') }
   ];
 
   var ITEMS = [
     { id: 'bucket', action: 'overturn', label: q('Xô đọng nước mưa', 'Rainwater bucket'),
       why: q('Đổ hết nước và úp ngược xô để muỗi không đẻ trứng thành lăng quăng.', 'Empty and overturn the bucket so mosquitoes cannot lay eggs.') },
-    { id: 'tire', action: 'overturn', label: q('Lốp xe cũ có nước', 'Wet old tire'),
-      why: q('Đổ nước đọng và cất khô lốp cũ, không cho muỗi trú và sinh sản.', 'Drain standing water and keep old tires dry to stop mosquitoes.') },
+    { id: 'tire', action: 'overturn', label: q('Lốp xe cũ có nước', 'Wet old tyre'),
+      why: q('Đổ nước đọng và cất khô lốp cũ, không cho muỗi trú và sinh sản.', 'Drain standing water and keep old tyres dry to stop mosquitoes.') },
     { id: 'peel', action: 'organic', label: q('Vỏ chuối thừa', 'Banana peel'),
       why: q('Vỏ trái cây dễ phân huỷ nên bỏ vào thùng rác hữu cơ.', 'Fruit peels decay naturally and belong in the organic bin.') },
     { id: 'leaves', action: 'organic', label: q('Lá khô rụng', 'Dry fallen leaves'),
@@ -30,7 +30,7 @@
     { id: 'bottle', action: 'recycle', label: q('Chai nhựa rỗng khô', 'Dry plastic bottle'),
       why: q('Chai nhựa rỗng, sạch bỏ thùng tái chế để làm đồ dùng mới.', 'Clean empty plastic bottles go in the recycle bin for reuse.') },
     { id: 'wrapper', action: 'other', label: q('Vỏ kẹo dính dầu', 'Greasy candy wrapper'),
-      why: q('Bao bì dính bẩn khó tái chế và khó phân huỷ nên bỏ thùng rác khác.', 'Dirty wrappers cannot be recycled or composted, so use general trash.') }
+      why: q('Bao bì dính bẩn khó tái chế và khó phân huỷ nên bỏ thùng rác khác.', 'Dirty wrappers cannot be recycled or composted, so use general rubbish.') }
   ];
 
   var BY_ITEM = {};

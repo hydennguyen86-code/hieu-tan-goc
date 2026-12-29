@@ -31,10 +31,10 @@
    * No "wait here" label: the picture only names the places. */
   var figHook = card(
     '<rect x="6" y="6" width="388" height="276" rx="12" fill="#f8fafc" stroke="' + BLUE + '" stroke-width="2"/>' +
-    B(200, 32, 'Xe tải bật xi-nhan rẽ phải', 'Truck signaling right turn', 21, BLUE) +
+    B(200, 32, 'Xe tải bật xi-nhan rẽ phải', 'Truck signalling right turn', 21, BLUE) +
     '<rect x="12" y="72" width="276" height="204" rx="8" fill="#f1f5f9"/>' +
     '<rect x="288" y="72" width="100" height="204" rx="8" fill="#ecfdf5" stroke="#86efac" stroke-width="1.5"/>' +
-    B(338, 114, 'Vỉa hè', 'Sidewalk', 21, GREEN) +
+    B(338, 114, 'Vỉa hè', 'Pavement', 21, GREEN) +
     '<rect x="78" y="114" width="100" height="30" rx="8" fill="#cbd5e1" stroke="#334155" stroke-width="2.2"/>' +
     '<rect x="74" y="146" width="108" height="96" rx="5" fill="#e2e8f0" stroke="#334155" stroke-width="2.2"/>' +
     '<rect x="168" y="110" width="12" height="9" rx="3" fill="#f59e0b"/>' +
@@ -153,7 +153,7 @@
     s += '<rect x="10" y="10" width="380" height="68" rx="14" fill="#ede9fe" stroke="' + PURPLE + '" stroke-width="3"/>' +
       B(200, 36, 'VÙNG MÙ CỦA XE TẢI', 'TRUCK BLIND SPOTS', 21, '#4c1d95');
     s += cell(10, 88, PURPLE, miniCone, "Dựng từ ảnh E'", "Drawn from E'") + cell(204, 88, BLUE, miniLaw, "Phản xạ i' = i", "Reflection i' = i");
-    s += cell(10, 270, RED, miniZones, 'Các vùng mù', 'Blind zones') + cell(204, 270, GREEN, miniSafe, 'Chờ ở vỉa hè', 'Wait on sidewalk');
+    s += cell(10, 270, RED, miniZones, 'Các vùng mù', 'Blind zones') + cell(204, 270, GREEN, miniSafe, 'Chờ ở vỉa hè', 'Wait on pavement');
     s += '<rect x="10" y="454" width="380" height="78" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
       B(200, 484, 'Chờ trên vỉa hè, ngoài tầm rẽ!', 'Wait on pavement, outside turn!', 21, GREEN);
     return s + '</svg>';

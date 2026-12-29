@@ -264,7 +264,7 @@
               opt('An đúng, chỉ cần tránh xa người lạ là đủ', 'An is right; just avoiding strangers is enough', 'Tránh người lạ là tốt nhưng chưa đủ: người quen cũng phải tôn trọng cơ thể con; thấy khó chịu con cứ nói không và kể bố mẹ.', 'Avoiding strangers helps, yet people you know must also respect your body; say no and tell parents if uneasy.'),
               opt('Con nên tránh nói chuyện với tất cả thầy cô và họ hàng', 'You should stop talking to all teachers and relatives', 'Không cần sợ mọi người; con chỉ cần nhớ quy tắc ranh giới và giữ danh sách 5 người đáng tin cậy để kể khi cần.', 'No need to fear everyone; just know your boundaries and your 5 trusted adults to talk to anytime.')
             ],
-            explain: b('Người làm hại không chỉ là người lạ mà có thể là người quen; con luôn có quyền nói không, rời đi và kể với người đáng tin.', 'Unsafe behavior can come from people you know too; always say no, leave and tell a trusted adult.')
+            explain: b('Người làm hại không chỉ là người lạ mà có thể là người quen; con luôn có quyền nói không, rời đi và kể với người đáng tin.', 'Unsafe behaviour can come from people you know too; always say no, leave and tell a trusted adult.')
           },
           {
             id: 's5bs-p2',

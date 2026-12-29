@@ -246,7 +246,7 @@
         lv("s3-fs-hazard", "Nguy cơ cháy trong nhà", "Fire hazards at home"),
         lv("s3-fs-escape", "Thoát nạn khi có khói", "Escaping smoke"),
         lv("s3-hh-mosquito", "Nước đọng và muỗi", "Standing water and mosquitoes"),
-        lv("s3-hh-clean", "Phân loại rác, rửa tay", "Sorting trash, washing hands")
+        lv("s3-hh-clean", "Phân loại rác, rửa tay", "Sorting rubbish, washing hands")
       ],
       questions: [
         q("s3-rc-read-tt1", "s3-ruler-catch", 1,

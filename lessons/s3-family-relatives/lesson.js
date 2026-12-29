@@ -51,7 +51,7 @@
       bi(107, 126, 'BÊN BỐ', 'DAD’S SIDE', { fill: BLUE }) +
       '<rect x="208" y="24" width="170" height="140" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
       person(260, 56, GREEN, { f: 1, s: 1.2 }) + person(326, 56, '#22c55e', { f: 1, s: 1.2 }) +
-      bi(293, 126, 'BÊN MẸ', 'MOM’S SIDE', { fill: GREEN }) +
+      bi(293, 126, 'BÊN MẸ', 'Mum’S SIDE', { fill: GREEN }) +
       bi(200, 200, 'CÔ HAY DÌ?', 'CO OR DI?', { size: 24, fill: ORANGE }),
       256
     );
@@ -75,7 +75,7 @@
     return figBranch(BLUE, '#3b82f6', '#eff6ff', '#60a5fa', ['ÔNG BÀ NỘI', 'DAD’S PARENTS'], [['BỐ', 'DAD', 0], ['CÔ', 'AUNT CO', 1], ['CHÚ', 'UNCLE CHU', 0]]);
   }
   function figChainMaternal() {
-    return figBranch(GREEN, '#22a65a', '#f0fdf4', '#4ade80', ['ÔNG BÀ NGOẠI', 'MOM’S PARENTS'], [['MẸ', 'MOM', 1], ['DÌ', 'AUNT DI', 1], ['CẬU', 'UNCLE CAU', 0]]);
+    return figBranch(GREEN, '#22a65a', '#f0fdf4', '#4ade80', ['ÔNG BÀ NGOẠI', 'Mum’S PARENTS'], [['MẸ', 'Mum', 1], ['DÌ', 'AUNT DI', 1], ['CẬU', 'UNCLE CAU', 0]]);
   }
 
   function figChainDays() {
@@ -104,7 +104,7 @@
       bi(107, 124, 'HỌ NỘI', 'DAD’S SIDE', { fill: BLUE }) +
       '<rect x="208" y="24" width="170" height="138" rx="12" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="2.5"/>' +
       person(266, 54, GREEN, { old: 1, s: 1.2 }) + person(320, 54, '#22a65a', { old: 1, f: 1, s: 1.2 }) +
-      bi(293, 124, 'HỌ NGOẠI', 'MOM’S SIDE', { fill: GREEN }) +
+      bi(293, 124, 'HỌ NGOẠI', 'Mum’S SIDE', { fill: GREEN }) +
       '<rect x="22" y="176" width="356" height="76" rx="12" fill="#fff7ed" stroke="' + ORANGE + '" stroke-width="2.5"/>' +
       cake(72, 214) +
       bi(236, 208, 'NGÀY KỈ NIỆM', 'SPECIAL DAYS', { fill: ORANGE }),
@@ -196,7 +196,7 @@
         widget: 's3-family-relatives/family-tree',
         tasks: [
           { id: 't-paternal', auto: true, text: q('Xếp đủ 4 thẻ họ nội (bên bố)', 'Sort all 4 dad’s-side relative cards') },
-          { id: 't-maternal', auto: true, text: q('Xếp đủ 4 thẻ họ ngoại (bên mẹ)', 'Sort all 4 mom’s-side relative cards') },
+          { id: 't-maternal', auto: true, text: q('Xếp đủ 4 thẻ họ ngoại (bên mẹ)', 'Sort all 4 mum’s-side relative cards') },
           { id: 't-all', auto: true, text: q('Hoàn thành cả sơ đồ họ hàng không nhầm thẻ nào', 'Complete the whole chart with zero mistakes') }
         ]
       },
@@ -275,7 +275,7 @@
         ],
         keyPoints: [
           { svg: figChainPaternal(), alt: q('Nhánh họ nội bên bố', 'Paternal side'), text: q('Bên bố: ông bà nội, cô, chú.', 'Dad’s side: grandparents, Co, Chu.') },
-          { svg: figChainMaternal(), alt: q('Nhánh họ ngoại bên mẹ', 'Maternal side'), text: q('Bên mẹ: ông bà ngoại, dì, cậu.', 'Mom’s side: grandparents, Di, Cau.') },
+          { svg: figChainMaternal(), alt: q('Nhánh họ ngoại bên mẹ', 'Maternal side'), text: q('Bên mẹ: ông bà ngoại, dì, cậu.', 'Mum’s side: grandparents, Di, Cau.') },
           { svg: figChainDays(), alt: q('Ngày kỉ niệm gia đình', 'Family days'), text: q('Gửi lời chúc, phụ việc vừa sức.', 'Send wishes, help safely.') }
         ]
       },
@@ -484,8 +484,8 @@
         cards: [
           { id: 's3fr-r1', front: q('Họ nội là những ai?', 'Who belongs to Dad’s side (paternal)?'), back: q('Ông bà sinh ra bố cùng anh, chị, em ruột của bố (bác, cô, chú).', 'Dad’s parents and Dad’s siblings.') },
           { id: 's3fr-r2', front: q('Họ ngoại là những ai?', 'Who belongs to Mum’s side (maternal)?'), back: q('Ông bà sinh ra mẹ cùng anh, chị, em ruột của mẹ (bác, dì, cậu).', 'Mum’s parents and Mum’s siblings.') },
-          { id: 's3fr-r3', front: q('Phân biệt “cô” và “dì” thế nào?', 'How do Aunt Co and Aunt Di differ?'), back: q('Cô là em gái của bố (họ nội); dì là em gái của mẹ (họ ngoại).', 'Co is Dad’s younger sister; Di is Mom’s younger sister.') },
-          { id: 's3fr-r4', front: q('Phân biệt “chú” và “cậu” thế nào?', 'How do Uncle Chu and Uncle Cau differ?'), back: q('Chú là em trai của bố (họ nội); cậu là em trai của mẹ (họ ngoại).', 'Chu is Dad’s younger brother; Cau is Mom’s younger brother.') },
+          { id: 's3fr-r3', front: q('Phân biệt “cô” và “dì” thế nào?', 'How do Aunt Co and Aunt Di differ?'), back: q('Cô là em gái của bố (họ nội); dì là em gái của mẹ (họ ngoại).', 'Co is Dad’s younger sister; Di is Mum’s younger sister.') },
+          { id: 's3fr-r4', front: q('Phân biệt “chú” và “cậu” thế nào?', 'How do Uncle Chu and Uncle Cau differ?'), back: q('Chú là em trai của bố (họ nội); cậu là em trai của mẹ (họ ngoại).', 'Chu is Dad’s younger brother; Cau is Mum’s younger brother.') },
           { id: 's3fr-r5', front: q('Kể tên 3 ngày kỉ niệm quen thuộc của gia đình.', 'Name 3 common family celebration days.'), back: q('Sinh nhật người thân, ngày đoàn tụ dịp Tết, ngày giỗ tổ tiên.', 'Birthdays, Tet reunions, and family memorial days.') },
           { id: 's3fr-r6', front: q('Khi nhà có tiệc dùng nến hoặc bếp nóng, con cần nhớ gì?', 'What safety rule applies around candles or stoves at parties?'), back: q('Để người lớn xử lí lửa và bếp nóng; con chỉ làm việc nhẹ an toàn.', 'Let adults handle fire and stoves; children help with safe tasks.') }
         ]

@@ -660,7 +660,7 @@
           /* Added 12/12/2026 (idea only from Illustrative Mathematics 6–8, v3, Grade 8 Unit 1 "Rigid Transformations and Congruence", CC BY 4.0; words and pictures our own) */
           { id: 'm6-sy-apply-sign', type: 'mcq', kind: 'real-world',
             prompt: q('Biển báo "Cấm đi ngược chiều" gồm hình tròn đỏ và vạch trắng hình chữ nhật nằm ngang, tâm vạch trùng tâm hình tròn. Hỏi biển báo này có bao nhiêu trục đối xứng?', 'A "No Entry" sign is a red circle with a horizontal white rectangle whose centre matches the circle\'s centre. How many axes of symmetry does it have?'),
-            figure: { svg: picNoEntry, alt: q('Biển báo hình tròn đỏ có vạch trắng hình chữ nhật nằm ngang ở chính giữa; bên phải ghi ? trục.', 'A red circular sign with a centered horizontal white rectangle; ? axes on the right.') },
+            figure: { svg: picNoEntry, alt: q('Biển báo hình tròn đỏ có vạch trắng hình chữ nhật nằm ngang ở chính giữa; bên phải ghi ? trục.', 'A red circular sign with a centred horizontal white rectangle; ? axes on the right.') },
             options: [
               { text: q('2 trục', '2 axes'), correct: true, feedback: q('Đúng! Gấp theo đường ngang dọc vạch trắng hoặc đường dọc qua giữa vạch trắng đều chồng khít, giống hình chữ nhật.', 'Right! Folding along the horizontal line or the vertical line through the middle both fit, just like a rectangle.') },
               { text: q('Vô số trục', 'Infinitely many'), feedback: q('Vô số trục là của hình tròn trơn. Vì có thêm vạch trắng hình chữ nhật ở giữa nên gấp xiên sẽ bị lệch vạch trắng.', 'Infinitely many is for a plain circle. With the white rectangle inside, slanted folds leave the bar askew.') },

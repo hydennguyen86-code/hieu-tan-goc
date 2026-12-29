@@ -158,7 +158,7 @@
       /* Roadway and sidewalk */
       svg.appendChild(S.el('rect', { x: 86, y: 4, width: 212, height: 278, fill: '#f1f5f9' }));
       svg.appendChild(S.el('rect', { x: 298, y: 4, width: 98, height: 278, rx: 8, fill: '#ecfdf5', stroke: '#86efac', 'stroke-width': 1.5 }));
-      addBiText(S, svg, 347, 84, 'Vỉa hè', 'Sidewalk', { size: 21, weight: 800, fill: '#15803d' });
+      addBiText(S, svg, 347, 84, 'Vỉa hè', 'Pavement', { size: 21, weight: 800, fill: '#15803d' });
 
       if (state.unlocked) {
         var xL = rayXAtY(MIRROR_X1, 274);

@@ -127,7 +127,7 @@
     F(172, 78, '1 000 m', BLUE) + F(200, 114, '1 km 200 m = 1 200 m', INK) + L('M20,130 H380', '#cbd5e1', 2) +
     house(52, 206, 1.1) + tree(110, 206, 1.1) + house(320, 206, 1.1, '#bbf7d0') + tree(368, 206, 1) +
     sidewalk(10, 206, 380, 22) + R(10, 228, 380, 36, ROAD) + zebra(232, 228, 64, 36) + walkers(150, 222, 0.92) + signal(222, 224, 1) +
-    B(200, 290, 'Vỉa hè, đèn tín hiệu', 'Sidewalk, signals', GREEN), 328);
+    B(200, 290, 'Vỉa hè, đèn tín hiệu', 'Pavement, signals', GREEN), 328);
 
   /* p1: bản đồ đúng tỉ lệ 0,4 px cho 1 m; chỉ có mũi tên hướng Bắc, không ghi hướng của từng chặng */
   var picConnect = card(
@@ -248,7 +248,7 @@
           { type: 'chain', title: q('Cộng các chặng, so hai tuyến và chọn đường an toàn', 'Adding legs, comparing routes and picking a safe path'), items: [
             { svg: picCompass, alt: q('Từ nhà tới trường gồm hai chặng: 240 + 350 = 590 m. Hai thanh dài 860 m và 590 m, phần chênh là 270 m.', 'From home to school there are two legs: 240 + 350 = 590 m. Two bars, 860 m and 590 m, with a gap of 270 m.'),
               text: q('Cộng **các chặng**, rồi lấy tuyến dài trừ tuyến ngắn để so.', 'Add **the legs**, then take the shorter route from the longer one.') },
-            { svg: picRoute, alt: q('Thanh 1 km và 200 m ghép lại là 1 200 m; bên dưới là phố có vỉa hè, vạch qua đường và đèn tín hiệu.', 'A 1 km bar and a 200 m bar make 1 200 m; below, a street with a sidewalk, a crossing and signals.'),
+            { svg: picRoute, alt: q('Thanh 1 km và 200 m ghép lại là 1 200 m; bên dưới là phố có vỉa hè, vạch qua đường và đèn tín hiệu.', 'A 1 km bar and a 200 m bar make 1 200 m; below, a street with a pavement, a crossing and signals.'),
               text: q('Đổi **ra mét** rồi mới so, và chọn lối **an toàn**.', 'Change to **metres** before comparing, and pick a **safe** path.') }
           ] },
           { type: 'check', question: { id: 's3sr-c1', type: 'mcq',
@@ -386,7 +386,7 @@
           { id: 's3sr-a3', type: 'mcq', kind: 'real-world',
             prompt: q('Con đi bộ với mẹ tới trường. Tới một đoạn, vỉa hè bị xe máy đỗ kín. Đi tiếp thế nào là an toàn nhất?', 'You are walking to school with Mum. On one stretch, parked motorbikes fill the pavement. What is the safest way on?'),
             options: [
-              opt('Nắm tay mẹ, nhìn xe, đi sát mép đường', 'Hold Mum’s hand, look, keep to the edge', 'Đúng. Nhìn không có xe tới mới đi. Mẹ đi phía ngoài, con đi phía trong, đi chậm rồi lên lại vỉa hè.', 'Yes. Go when no vehicle is coming. Mum walks on the traffic side; go slowly, then step back onto the sidewalk.', true),
+              opt('Nắm tay mẹ, nhìn xe, đi sát mép đường', 'Hold Mum’s hand, look, keep to the edge', 'Đúng. Nhìn không có xe tới mới đi. Mẹ đi phía ngoài, con đi phía trong, đi chậm rồi lên lại vỉa hè.', 'Yes. Go when no vehicle is coming. Mum walks on the traffic side; go slowly, then step back onto the pavement.', true),
               opt('Cùng mẹ chạy thật nhanh dưới lòng đường', 'Run quickly along the road with Mum', 'Chạy dưới lòng đường, xe tới không kịp tránh.', 'Drivers may not avoid someone running in the road.'),
               opt('Lách qua khe giữa các xe máy đang đỗ', 'Squeeze between the parked motorbikes', 'Xe có thể đổ, ống xả còn nóng.', 'A bike may fall over, and exhaust pipes can be hot.'),
               opt('Đi trước mẹ một đoạn cho rộng chỗ', 'Walk ahead of Mum to make more room', 'Người lái khó thấy một bạn nhỏ đi tách ra. Con đi sát bên mẹ nhé.', 'Drivers can easily miss a small child walking apart. Stay right beside Mum.')

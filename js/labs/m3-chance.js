@@ -106,7 +106,7 @@
             unit: B('viên bi', 'marbles'),
             range: B('0 đến 4 bi đỏ', '0 to 4 red marbles'),
             keep: B('cách lấy 1 bi nhắm mắt và sự kiện "lấy được bi đỏ"', 'picking 1 marble eyes closed and event "picking red"'),
-            rule: B('có 0 bi đỏ (và có bi xanh) thì không thể; có bi đỏ và có bi xanh thì có thể; chỉ toàn bi đỏ thì chắc chắn', '0 red (with blue) is impossible; both colors is possible; only red is certain')
+            rule: B('có 0 bi đỏ (và có bi xanh) thì không thể; có bi đỏ và có bi xanh thì có thể; chỉ toàn bi đỏ thì chắc chắn', '0 red (with blue) is impossible; both colours is possible; only red is certain')
           }
         },
         {

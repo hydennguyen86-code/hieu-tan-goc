@@ -387,7 +387,7 @@
             'When visiting a historical site with family, which behaviour is respectful?',
             [
               o('Khắc tên mình lên tường cổ làm kỉ niệm', 'Carve your name on an old wall', 'Viết, vẽ, khắc tên làm hư hại di tích quý giá.', 'Carving damages priceless heritage.'),
-              o('Bỏ rác đúng thùng, không sờ hay vẽ lên hiện vật', 'Bin trash, do not touch relics', 'Tuyệt vời! Con đã góp phần bảo tồn di tích xanh sạch đẹp.', 'Great! You help protect and keep the site clean.', true),
+              o('Bỏ rác đúng thùng, không sờ hay vẽ lên hiện vật', 'Bin rubbish, do not touch relics', 'Tuyệt vời! Con đã góp phần bảo tồn di tích xanh sạch đẹp.', 'Great! You help protect and keep the site clean.', true),
               o('Chạy nhảy, la hét thật to trong khu tưởng niệm', 'Run and shout loudly in the memorial', 'Cần giữ trật tự, đi nhẹ nói khẽ ở nơi trang nghiêm.', 'Stay quiet and calm in respectful places.'),
               o('Bẻ cành hoa trong khuôn viên đem về nhà', 'Pick flowers from the grounds to take home', 'Không ngắt hoa bẻ cành để giữ vẻ đẹp chung cho mọi người.', 'Leave flowers intact for everyone to enjoy.')
             ],

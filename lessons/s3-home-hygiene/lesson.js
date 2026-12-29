@@ -136,7 +136,7 @@
   }
 
   var ALT_YARD = b('Hình so sánh sân bẩn có xô nước đọng, lốp xe cũ, muỗi và sân sạch đã úp ngược xô.', 'Comparison of a messy yard with standing water and mosquitoes versus a clean yard with an overturned bucket.');
-  var ALT_HOOK = b('Sân bẩn có xô đọng nước, lốp xe cũ, vỏ chuối và muỗi; bên cạnh là một dấu hỏi.', 'A messy yard with a bucket of water, an old tire, a banana peel and mosquitoes; next to it, a question mark.');
+  var ALT_HOOK = b('Sân bẩn có xô đọng nước, lốp xe cũ, vỏ chuối và muỗi; bên cạnh là một dấu hỏi.', 'A messy yard with a bucket of water, an old tyre, a banana peel and mosquitoes; next to it, a question mark.');
   var ALT_CYCLE = b('Sơ đồ vòng đời muỗi 4 giai đoạn: trứng, lăng quăng, quăng và muỗi trưởng thành.', 'Four-stage mosquito life cycle diagram: eggs, larva, pupa, and adult mosquito.');
   var ALT_BINS = b('Ba thùng rác phân loại: hữu cơ, tái chế và rác khác.', 'Three sorted rubbish bins: organic, recycle, and general rubbish.');
   var ALT_OVERTURN = b('Chiếc xô úp ngược kèm dấu tích xanh báo hết nước đọng và lăng quăng.', 'An overturned bucket with a green check showing no standing water or larvae.');
@@ -203,7 +203,7 @@
         ),
         widget: 's3-home-hygiene/yard-clean',
         tasks: [
-          { id: 'clear-water', auto: true, text: b('Xử lí xong 2 vật có nước đọng (xô và lốp xe cũ)', 'Handle both items with standing water (bucket and old tire)') },
+          { id: 'clear-water', auto: true, text: b('Xử lí xong 2 vật có nước đọng (xô và lốp xe cũ)', 'Handle both items with standing water (bucket and old tyre)') },
           { id: 'sort-organic', auto: true, text: b('Bỏ đúng 2 món rác hữu cơ (vỏ chuối và lá khô)', 'Sort both organic items (banana peel and dry leaves)') },
           { id: 'clean-all', auto: true, text: b('Dọn đúng hết cả 6 vật ngoài sân', 'Clean up all 6 yard items correctly') }
         ]
@@ -304,13 +304,13 @@
             id: 's3hh-p2',
             type: 'mcq',
             kind: 'find-error',
-            prompt: b('An nói: "Nhà mình lau trong nhà thật sạch là đủ, rác ngoài sân kệ đó." Theo con, bạn nói đúng hay sai?', 'An says: "Cleaning inside is enough; yard trash does not matter." Is An right or wrong?'),
+            prompt: b('An nói: "Nhà mình lau trong nhà thật sạch là đủ, rác ngoài sân kệ đó." Theo con, bạn nói đúng hay sai?', 'An says: "Cleaning inside is enough; yard rubbish does not matter." Is An right or wrong?'),
             options: [
               { text: b('Đúng vì gia đình chỉ ở trong nhà', 'Right, we only stay indoors'), correct: false,
                 feedback: b('Ruồi, muỗi, chuột từ sân bẩn vẫn bay và bò vào nhà gây bệnh.', 'Flies, mosquitoes, and rats from a dirty yard still enter the house.') },
               { text: b('Sai vì ruồi muỗi ở sân sẽ vào nhà', 'Wrong, yard pests fly inside'), correct: true,
                 feedback: b('Xung quanh nhà bẩn tạo mùi hôi và nơi sinh sản cho ruồi, muỗi, chuột.', 'A dirty yard smells bad and breeds flies, mosquitoes, and rats.') },
-              { text: b('Sai vì hàng xóm sẽ chê nhà bẩn', 'Wrong, neighbors will complain'), correct: false,
+              { text: b('Sai vì hàng xóm sẽ chê nhà bẩn', 'Wrong, neighbours will complain'), correct: false,
                 feedback: b('Lí do chính là sân bẩn sinh ruồi, muỗi, chuột gây bệnh, không phải lời chê.', 'The main reason is that dirty yards breed disease-carrying pests, not complaints.') }
             ],
             explain: b('Cần giữ sạch cả trong nhà lẫn xung quanh nhà để ruồi, muỗi, chuột không có nơi trú ngụ.', 'Both indoors and the yard must stay clean so pests have nowhere to breed.')
@@ -343,7 +343,7 @@
               { text: b('Khăn giấy ướt đã lau bàn bếp', 'Used wet kitchen tissue'), correct: false,
                 feedback: b('Khăn giấy bẩn không tái chế được nên bỏ vào thùng rác khác.', 'Dirty tissues cannot be recycled and go in general rubbish.') }
             ],
-            explain: b('Lon sạch bỏ thùng tái chế; cơm, rau thừa bỏ thùng hữu cơ; khăn giấy bẩn bỏ thùng rác khác.', 'Clean cans go in recycling; leftover rice and stems go in organic; dirty tissues go in general trash.')
+            explain: b('Lon sạch bỏ thùng tái chế; cơm, rau thừa bỏ thùng hữu cơ; khăn giấy bẩn bỏ thùng rác khác.', 'Clean cans go in recycling; leftover rice and stems go in organic; dirty tissues go in general rubbish.')
           },
           {
             id: 's3hh-p5',
@@ -371,7 +371,7 @@
               { text: b('Mở cửa nhà vệ sinh suốt cả ngày', 'Keep the toilet door open all day'), correct: false,
                 feedback: b('Giữ sạch là xả nước, cọ rửa đều đặn chứ không phải mở cửa suốt ngày.', 'Cleanliness comes from flushing and regular cleaning, not leaving doors open.') },
               { text: b('Bỏ vỏ kẹo, túi ni-lông vào bồn cầu', 'Drop wrappers, bags in the toilet'), correct: false,
-                feedback: b('Túi ni-lông và vỏ kẹo làm tắc bồn cầu, phải bỏ vào thùng rác.', 'Wrappers and plastic bags clog the toilet; put them in the trash bin.') }
+                feedback: b('Túi ni-lông và vỏ kẹo làm tắc bồn cầu, phải bỏ vào thùng rác.', 'Wrappers and plastic bags clog the toilet; put them in the rubbish bin.') }
             ],
             explain: b('Xả nước sạch, bỏ rác đúng thùng và rửa tay bằng xà phòng giúp nhà vệ sinh luôn sạch và an toàn.', 'Flushing, using the bin, and washing hands keep the family bathroom clean and safe.')
           }

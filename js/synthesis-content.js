@@ -3839,7 +3839,7 @@ window.KL.synthesisContent = [
   "home": "p7-friction",
   "title": {
     "vi": "Cùng mặt đường, vì sao lốp cần bám nhưng bánh xe cần quay trơn?",
-    "en": "On the same road, why must tires grip while wheel axles spin smoothly?"
+    "en": "On the same road, why must tyres grip while wheel axles spin smoothly?"
   },
   "rows": [
     [

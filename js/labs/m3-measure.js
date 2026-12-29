@@ -93,7 +93,7 @@
     use: B('Thử rót nhiều cốc nước với cỡ cốc khác nhau vào chai 1 lít để thấy 1 lít = 1 000 ml và khi nào chai tràn.',
       'Pour cups of different sizes into a 1-liter bottle to see that 1 l = 1,000 ml and when the bottle overflows.'),
     hero: {
-      tag: B('Rót nước vào chai 1 lít', 'Filling a 1-liter bottle'),
+      tag: B('Rót nước vào chai 1 lít', 'Filling a 1-litre bottle'),
       question: B('Rót 5 cốc nước, mỗi cốc 250 ml, vào chai 1 lít: chai có tràn không?',
         'Pour 5 cups of 250 ml water into a 1-litre bottle: will it overflow?'),
       lead: B('Con thử đổi cỡ cốc và số cốc rồi nhìn mực nước trên vạch chia 100 ml của chai nhé!',
@@ -188,7 +188,7 @@
         B('5 cốc 250 ml có tổng 5 × 250 = 1 250 ml; vì 1 250 ml lớn hơn 1 000 ml nên nước tràn ra 250 ml.',
           '5 cups of 250 ml total 5 × 250 = 1,250 ml; since 1,250 ml > 1,000 ml, 250 ml overflows.'),
         B('Với cốc 250 ml thì 4 cốc vừa đầy 1 lít; với cốc 200 ml thì 5 cốc vừa đầy 1 lít.',
-          'With 250 ml cups, 4 cups fill 1 liter; with 200 ml cups, 5 cups fill 1 liter.')
+          'With 250 ml cups, 4 cups fill 1 litre; with 200 ml cups, 5 cups fill 1 litre.')
       ],
       limit: B('Chỉ được cộng, trừ hoặc so sánh hai số đo dung tích sau khi đổi chúng về cùng một đơn vị (cùng lít hoặc cùng ml).',
         'You can add, subtract, or compare volumes only after converting them to the same unit (both litres or both ml).')
@@ -220,7 +220,7 @@
           'Pouring 3 jugs of 400 ml each, Minh computes 3 × 400 = 1,200 and writes 1,200 liters. What is Minh\'s mistake?'),
         options: [
           { text: B('Kết quả là 1 200 ml, không phải 1 200 lít', 'The result is 1,200 ml, not 1,200 litres') },
-          { text: B('Minh nhân nhầm, 3 × 400 phải bằng 120 lít', 'Minh multiplied wrong; 3 × 400 should be 120 liters'),
+          { text: B('Minh nhân nhầm, 3 × 400 phải bằng 120 lít', 'Minh multiplied wrong; 3 × 400 should be 120 litres'),
             hint: B('Phép nhân 3 × 400 = 1 200 là đúng số rồi, nhưng con hãy nhìn kỹ tên đơn vị của mỗi ca nước.',
               'The product 3 × 400 = 1,200 is right, so check the unit of each jug closely.') },
           { text: B('Phải lấy 400 : 3 vì đổi từ ca sang lít', 'You must divide 400 by 3 to convert jugs to litres'),
