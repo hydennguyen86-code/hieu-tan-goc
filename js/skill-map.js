@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 8 (toan4-bai-moi-8.js, toan5-bai-moi-8.js, khoahoc4-bai-moi-6.js): mỗi kỹ năng thêm 4 câu, tiếp theo phần 1. */
+    'luyen-toan4-bm-cong-phan-so-2': T({ 'm4-af-same': 'm4-af-same-de3 m4-af-same-de4 m4-af-same-tt3 m4-af-same-tt4', 'm4-af-diff': 'm4-af-diff-de3 m4-af-diff-de4 m4-af-diff-tt3 m4-af-diff-tt4' }),
+    'luyen-toan5-bm-hinh-tron-2': T({ 'm5-ci-round': 'm5-ci-round-de3 m5-ci-round-de4 m5-ci-round-tt3 m5-ci-round-tt4', 'm5-ci-area': 'm5-ci-area-de3 m5-ci-area-de4 m5-ci-area-tt3 m5-ci-area-tt4' }),
+    'luyen-toan5-bm-the-tich-2': T({ 'm5-vo-count': 'm5-vo-count-de3 m5-vo-count-de4 m5-vo-count-tt3 m5-vo-count-tt4', 'm5-vo-real': 'm5-vo-real-de3 m5-vo-real-de4 m5-vo-real-tt3 m5-vo-real-tt4' }),
+    'luyen-khoahoc4-bm-am-thanh-2': T({ 's4-so-vibrate': 's4-so-vibrate-de3 s4-so-vibrate-de4 s4-so-vibrate-tt3 s4-so-vibrate-tt4', 's4-so-travel': 's4-so-travel-de3 s4-so-travel-de4 s4-so-travel-tt3 s4-so-travel-tt4' }),
     /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 7 (toan4-bai-moi-7.js, toan5-bai-moi-7.js, khoahoc4-bai-moi-5.js, khoahoc5-bai-moi-6.js): mỗi kỹ năng 4 câu. */
     'luyen-toan4-bm-so-phan-so': T({ 'm4-cf-equal': 'm4-cf-equal-de1 m4-cf-equal-de2 m4-cf-equal-tt1 m4-cf-equal-tt2', 'm4-cf-compare': 'm4-cf-compare-de1 m4-cf-compare-de2 m4-cf-compare-tt1 m4-cf-compare-tt2' }),
     'luyen-toan5-bm-lam-tron': T({ 'm5-rd-place': 'm5-rd-place-de1 m5-rd-place-de2 m5-rd-place-tt1 m5-rd-place-tt2', 'm5-rd-use': 'm5-rd-use-de1 m5-rd-use-de2 m5-rd-use-tt1 m5-rd-use-tt2' }),
