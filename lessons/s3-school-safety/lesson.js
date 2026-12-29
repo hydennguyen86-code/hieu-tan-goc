@@ -146,7 +146,7 @@
   var ALT_ALARM = b('Trường học 3 tầng, các bạn đang ở tầng 3, chuông báo cháy màu đỏ đang reo, có dấu hỏi.', 'A 3-floor school with children on floor 3, a red fire alarm ringing, and a question mark.');
   var ALT_STAIRS = b('So sánh đúng sai trên cầu thang: đi chậm vịn tay có dấu tích xanh, trượt lan can có dấu gạch đỏ.', 'Side-by-side stair comparison: walking slowly with handrail checked green, sliding on railing crossed red.');
   var ALT_YARD = b('So sánh đúng sai trên sân chơi: chơi hoà đồng được đánh dấu xanh, xô đẩy bị gạch đỏ.', 'Playground comparison: playing safely marked green, pushing classmates marked red.');
-  var ALT_CLEAN = b('Ba biểu tượng giữ vệ sinh trường lớp: thùng rác, giọt nước rửa tay và chổi quét.', 'Three school hygiene icons: trash bin, handwashing water droplet, and broom.');
+  var ALT_CLEAN = b('Ba biểu tượng giữ vệ sinh trường lớp: thùng rác, giọt nước rửa tay và chổi quét.', 'Three school hygiene icons: rubbish bin, handwashing water droplet, and broom.');
   var ALT_REPORT = b('Cửa sổ bị nứt kính nối mũi tên sang thầy cô để báo sửa chữa an toàn.', 'A cracked window with an arrow pointing to a teacher to report broken fixtures.');
 
   KL.registerLesson({
@@ -245,7 +245,7 @@
             type: 'chain',
             items: [
               { svg: figYardCompare(), alt: ALT_YARD, text: b('Sân chơi không xô đẩy, tránh chỗ sàn ướt trơn.', 'Do not push on the playground and avoid wet floors.') },
-              { svg: figCleanSchool(), alt: ALT_CLEAN, text: b('Bỏ rác đúng thùng, xả nước, rửa tay sạch.', 'Use trash bins, flush toilets, and wash hands.') },
+              { svg: figCleanSchool(), alt: ALT_CLEAN, text: b('Bỏ rác đúng thùng, xả nước, rửa tay sạch.', 'Use rubbish bins, flush toilets, and wash hands.') },
               { svg: figReportTeacher(), alt: ALT_REPORT, text: b('Thấy đồ hỏng, báo ngay thầy cô xử lí.', 'Report broken fixtures to a teacher right away.') }
             ]
           },
@@ -343,14 +343,14 @@
             kind: 'explain',
             prompt: b('Trong giờ trực nhật lớp, việc nào giúp lớp học vừa sạch vừa an toàn?', 'During classroom duty, which habit keeps the room clean and safe?'),
             options: [
-              { text: b('Quét rác vào gầm bàn cuối lớp cho khuất', 'Sweep trash under the back desks'), correct: false,
-                feedback: b('Quét giấu rác làm lớp vẫn bẩn và thu hút kiến, gián.', 'Hiding trash leaves the room dirty and attracts ants and roaches.') },
-              { text: b('Quét gọn, bỏ rác đúng thùng, xếp bàn ngay ngắn', 'Sweep, bin trash, and tidy desks'), correct: true,
+              { text: b('Quét rác vào gầm bàn cuối lớp cho khuất', 'Sweep rubbish under the back desks'), correct: false,
+                feedback: b('Quét giấu rác làm lớp vẫn bẩn và thu hút kiến, gián.', 'Hiding rubbish leaves the room dirty and attracts ants and roaches.') },
+              { text: b('Quét gọn, bỏ rác đúng thùng, xếp bàn ngay ngắn', 'Sweep, bin rubbish, and tidy desks'), correct: true,
                 feedback: b('Lớp gọn gàng giúp lối đi thông thoáng, không vấp ngã và sạch đẹp.', 'A tidy room keeps walkways clear and prevents tripping.') },
               { text: b('Trèo lên bàn để lau cửa kính trên cao', 'Climb on a desk to wipe high windows'), correct: false,
                 feedback: b('Trèo cao dễ ngã. Việc đó để người lớn làm.', 'Climbing high can make you fall. Leave that to adults.') }
             ],
-            explain: b('Trực nhật an toàn là làm việc vừa sức như quét lớp, bỏ rác đúng thùng, xếp bàn ghế gọn.', 'Safe classroom chores match your age: sweeping, binning trash, and tidying desks.')
+            explain: b('Trực nhật an toàn là làm việc vừa sức như quét lớp, bỏ rác đúng thùng, xếp bàn ghế gọn.', 'Safe classroom chores match your age: sweeping, binning rubbish, and tidying desks.')
           },
           {
             id: 's3ss-p5',
@@ -431,7 +431,7 @@
               { text: b('Cầm mang tới thùng rác khác còn trống gần đó', 'Carry it to another bin with space'), correct: true,
                 feedback: b('Bỏ vào thùng còn trống giữ sân trường sạch đẹp và không để rác rơi vãi.', 'Using another bin keeps the yard clean and free of scattered litter.') },
               { text: b('Nhét vào bụi cây ở góc sân cho khỏi ai thấy', 'Tuck it into a bush in the corner'), correct: false,
-                feedback: b('Nhét rác vào bụi cây gây ô nhiễm và làm bẩn vườn trường.', 'Hiding trash in bushes pollutes the school garden.') }
+                feedback: b('Nhét rác vào bụi cây gây ô nhiễm và làm bẩn vườn trường.', 'Hiding rubbish in bushes pollutes the school garden.') }
             ],
             explain: b('Luôn bỏ rác vào thùng còn chỗ trống để giữ sân trường sạch sẽ, văn minh.', 'Always place litter inside a bin with space to keep the schoolyard clean.')
           },
@@ -451,12 +451,12 @@
             prompt: b('Kể 2 việc con sẽ làm để giữ an toàn và sạch sẽ khi ở trường học.', 'Name 2 things you will do to stay safe and keep your school clean.'),
             points: [
               b('Đi cầu thang chậm, bám tay vịn, không xô đẩy hay chồm ra cửa sổ', 'Walk on stairs holding the rail; no pushing or leaning out windows'),
-              b('Bỏ rác đúng thùng, xả nước và rửa tay xà phòng sau khi đi vệ sinh', 'Bin trash, flush toilets, and wash hands with soap'),
+              b('Bỏ rác đúng thùng, xả nước và rửa tay xà phòng sau khi đi vệ sinh', 'Bin rubbish, flush toilets, and wash hands with soap'),
               b('Thấy đồ hỏng, sàn ướt hay ổ điện nứt thì tránh xa và báo thầy cô', 'Stay clear of broken items, wet floors, or cracked outlets and tell a teacher')
             ],
             model: b(
               'Ở trường con sẽ đi cầu thang chậm, bám tay vịn và không xô đẩy bạn. Con cũng bỏ rác đúng thùng, rửa tay xà phòng sau khi đi vệ sinh và báo ngay thầy cô nếu thấy đồ hỏng.',
-              'At school I will walk slowly on stairs holding the rail and never push friends. I will also bin trash, wash hands with soap after the restroom, and tell a teacher if anything is broken.'
+              'At school I will walk slowly on stairs holding the rail and never push friends. I will also bin rubbish, wash hands with soap after the restroom, and tell a teacher if anything is broken.'
             ),
             explain: b('Đi lại cẩn thận, giữ vệ sinh chung và báo thầy cô khi thấy nguy cơ giúp trường học luôn an toàn.', 'Moving carefully, keeping shared spaces clean, and reporting hazards keep school safe.')
           }

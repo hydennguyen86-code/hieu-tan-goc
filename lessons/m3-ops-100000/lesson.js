@@ -520,7 +520,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><rect x=\"26\" y=\"36\" width=\"348\" height=\"72\" rx=\"14\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"200\" y=\"82\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#16a34a\">54 000 − 9 000 = ?</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"152\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">54 nghìn − 9 nghìn</text><text class=\"en\" x=\"200\" y=\"173\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">54 thousand − 9 thousand</text></g></svg>",
    "alt": {
     "vi": "Thẻ nhẩm 54 000 − 9 000 = ?",
-    "en": "Mental math card 54 000 - 9 000 = ?"
+    "en": "Mental maths card 54 000 - 9 000 = ?"
    }
   },
   "p-whatif": {

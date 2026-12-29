@@ -201,7 +201,7 @@
         picked = null;
       } else {
         say(q('Chưa hợp lí! Hãy nghĩ xem "' + it.label.vi + '" có nước đọng hay thuộc loại rác nào.',
-          'Not quite! Think if "' + it.label.en + '" holds water or what kind of trash it is.'));
+          'Not quite! Think if "' + it.label.en + '" holds water or what kind of rubbish it is.'));
       }
       draw();
       var done = model.tasksDone(choices);

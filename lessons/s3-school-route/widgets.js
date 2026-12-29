@@ -262,18 +262,18 @@
       if (!active) {
         readout.appendChild(ui.bi({
           vi: 'Hãy bấm chọn từng đường trên bản đồ để xem hướng, vỉa hè và đèn tín hiệu rồi giải hai nhiệm vụ bên dưới.',
-          en: 'Tap each route on the map to inspect its directions, sidewalks, and traffic lights, then solve both tasks below.'
+          en: 'Tap each route on the map to inspect its directions, pavements, and traffic lights, then solve both tasks below.'
         }));
       } else if (active === 'market') {
         const safeVi = safeSolved ? ' (đoạn hẹp, không có vỉa hè).' : '. Quan sát vỉa hè và đèn tín hiệu trên bản đồ nhé.';
-        const safeEn = safeSolved ? ' (narrow road, no sidewalk).' : '. Check sidewalks and traffic lights on the map.';
+        const safeEn = safeSolved ? ' (narrow road, no sidewalk).' : '. Check pavements and traffic lights on the map.';
         readout.appendChild(ui.bi({
           vi: 'Đường qua Chợ: đi hướng Bắc 300 m, rẽ hướng Đông 450 m' + safeVi,
           en: 'Via Market: go North 300 m, turn East 450 m' + safeEn
         }));
       } else {
         const safeVi = safeSolved ? ' (có vỉa hè và đèn tín hiệu)' : '';
-        const safeEn = safeSolved ? ' (sidewalk and traffic lights)' : '';
+        const safeEn = safeSolved ? ' (pavement and traffic lights)' : '';
         const totVi = lenSolved ? ' → Tổng = 950 m.' : ' (cộng 3 chặng ở Nhiệm vụ 1).';
         const totEn = lenSolved ? ' → Total = 950 m.' : ' (add 3 legs in Task 1).';
         readout.appendChild(ui.bi({
@@ -325,10 +325,10 @@
           onclick: () => {
             if (check({ kind: 'safe' }, opt.id)) {
               safeSolved = true;
-              q2Msg = { vi: 'Chuẩn! Dù dài hơn, đường qua Công viên có vỉa hè và đèn tín hiệu nên an toàn hơn.', en: 'Spot on! It is longer, but the Park route has sidewalks and traffic lights, so it is safer.' };
+              q2Msg = { vi: 'Chuẩn! Dù dài hơn, đường qua Công viên có vỉa hè và đèn tín hiệu nên an toàn hơn.', en: 'Spot on! It is longer, but the Park route has pavements and traffic lights, so it is safer.' };
               done('check-safe');
             } else {
-              q2Msg = { vi: 'Đường qua Chợ ngắn hơn nhưng không có vỉa hè; đi bộ cần ưu tiên đường an toàn trước.', en: 'Via Market is shorter but lacks a sidewalk; safety comes first when walking.' };
+              q2Msg = { vi: 'Đường qua Chợ ngắn hơn nhưng không có vỉa hè; đi bộ cần ưu tiên đường an toàn trước.', en: 'Via Market is shorter but lacks a pavement; safety comes first when walking.' };
             }
             render();
           }

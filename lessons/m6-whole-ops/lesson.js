@@ -601,7 +601,7 @@
           },
           {
             id: 'm6wo-r5',
-            front: { vi: 'Hai cặp tích tròn trăm, tròn nghìn hay dùng để tính nhẩm?', en: 'Two friendly products used for fast mental math?' },
+            front: { vi: 'Hai cặp tích tròn trăm, tròn nghìn hay dùng để tính nhẩm?', en: 'Two friendly products used for fast mental maths?' },
             back: { vi: '25 · 4 = 100 và 125 · 8 = 1 000.', en: '25 · 4 = 100 and 125 · 8 = 1 000.' }
           },
           {

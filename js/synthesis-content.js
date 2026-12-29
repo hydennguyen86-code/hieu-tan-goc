@@ -501,7 +501,7 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Dùng nhiều lít hơn có thể vì hộ B đông người hơn hoặc phải tưới cây, giặt nhiều hơn. Chỉ nhìn tổng số lít chưa đủ để kết luận hộ nào lãng phí.",
-      "en": "Using more liters may simply mean Home B has more people or extra watering and laundry. Totals alone cannot prove which home is more wasteful."
+      "en": "Using more litres may simply mean Home B has more people or extra watering and laundry. Totals alone cannot prove which home is more wasteful."
     }
   },
   "art": {
@@ -1630,7 +1630,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Khi con chia một hộp bánh nhỏ và một hộp bánh lớn làm bốn phần đều nhau, một phần tư của hộp lớn luôn có nhiều bánh hơn.",
-    "en": "When you split a small box and a large box of cookies into four equal parts, one quarter of the larger box always has more cookies."
+    "en": "When you split a small box and a large box of biscuits into four equal parts, one quarter of the larger box always has more biscuits."
   },
   "video": {
     "title": {
@@ -1856,7 +1856,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Mẹ cần một chiếc túi dùng nhiều lần để đựng rau vừa rửa còn ướt. Nên chọn mẫu nào dưới đây?",
-      "en": "Mom needs a reusable bag to carry freshly washed wet vegetables. Which sample should she pick?"
+      "en": "Mum needs a reusable bag to carry freshly washed wet vegetables. Which sample should she pick?"
     },
     "choices": [
       {
@@ -3010,7 +3010,7 @@ window.KL.synthesisContent = [
   ],
   "note": {
     "vi": "Để trừ một số gần tròn trăm, con trừ hẳn số tròn trăm rồi cộng bù phần đã bớt thừa. Cách này giúp tính nhẩm rất nhanh.",
-    "en": "To subtract a number near a hundred, subtract the round hundred first and add back the extra amount. This makes mental math fast."
+    "en": "To subtract a number near a hundred, subtract the round hundred first and add back the extra amount. This makes mental maths fast."
   },
   "check": {
     "question": {
@@ -3039,7 +3039,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Khi mua món đồ giá 99 nghìn đồng, con đưa 100 nghìn rồi nhận lại 1 nghìn tiền thối là tính nhẩm xong ngay.",
-    "en": "When an item costs 99 cents, paying one dollar and getting 1 cent back uses the exact same mental math trick."
+    "en": "When an item costs 99 cents, paying one dollar and getting 1 cent back uses the exact same mental maths trick."
   },
   "video": {
     "title": {
@@ -3722,7 +3722,7 @@ window.KL.synthesisContent = [
   "course": "toan7",
   "title": {
     "vi": "Vòng quay có ba màu thì mỗi màu có chắc có cơ hội như nhau?",
-    "en": "If a spinner has three colors, do all three colors have equal chances?"
+    "en": "If a spinner has three colours, do all three colours have equal chances?"
   },
   "rows": [
     [
@@ -3731,11 +3731,11 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "label": {
           "vi": "Cùng quay kim công bằng trên đĩa có ba màu",
-          "en": "Spin a fair pointer on two three-color wheels"
+          "en": "Spin a fair pointer on two three-colour wheels"
         },
         "badge": {
           "vi": "Cùng 3 màu · 360°",
-          "en": "Same 3 colors · 360°"
+          "en": "Same 3 colours · 360°"
         }
       }
     ],
@@ -3765,7 +3765,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "label": {
           "vi": "Ba màu đồng khả năng, mỗi màu xác suất 1/3",
-          "en": "All three colors are equally likely at 1/3"
+          "en": "All three colours are equally likely at 1/3"
         },
         "badge": "120° / 360° = 1/3"
       },
@@ -3774,7 +3774,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "label": {
           "vi": "Màu xanh có xác suất gấp đôi mỗi màu còn lại",
-          "en": "Blue has twice the chance of each other color"
+          "en": "Blue has twice the chance of each other colour"
         },
         "badge": "180° / 360° = 1/2"
       }
@@ -3798,13 +3798,13 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Tính xác suất theo tỉ số phần bằng nhau, không đếm màu",
-        "en": "Use equal-part ratios rather than just counting colors"
+        "en": "Use equal-part ratios rather than just counting colours"
       }
     ]
   ],
   "note": {
     "vi": "Với kim quay công bằng, xác suất mỗi màu phụ thuộc tỉ lệ góc (hoặc số phần bằng nhau) màu đó chiếm chứ không phụ thuộc chỉ vào số lượng màu. Lưu ý xác suất lí thuyết 1/2 hay 1/3 không có nghĩa quay 3 hay 4 lượt sẽ luôn ra đúng tỉ lệ đó.",
-    "en": "On a fair spinner, each color’s probability depends on its angle share (or count of equal parts), not just how many colors appear. Theoretical probability like 1/2 or 1/3 also does not guarantee exact counts in a few spins."
+    "en": "On a fair spinner, each colour’s probability depends on its angle share (or count of equal parts), not just how many colours appear. Theoretical probability like 1/2 or 1/3 also does not guarantee exact counts in a few spins."
   },
   "check": {
     "question": {
@@ -3818,7 +3818,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "1/3, vì trên vòng quay có tất cả ba màu khác nhau",
-        "en": "1/3, because there are three different colors in total"
+        "en": "1/3, because there are three different colours in total"
       }
     ],
     "correct": 0,
@@ -4514,7 +4514,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "label": {
           "vi": "Nước hồ bay hơi thành hơi nước vô hình",
-          "en": "Lake water evaporates into invisible water vapor"
+          "en": "Lake water evaporates into invisible water vapour"
         },
         "badge": {
           "vi": "Lỏng → Khí (vô hình)",
@@ -4567,7 +4567,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Đổi thể từ hơi sang giọt nước trong mây",
-        "en": "State change from vapor to tiny cloud droplets"
+        "en": "State change from vapour to tiny cloud droplets"
       },
       {
         "vi": "Không khí chuyển động tạo gió đưa mây đi",
@@ -4587,7 +4587,7 @@ window.KL.synthesisContent = [
   ],
   "note": {
     "vi": "Hơi nước là khí không nhìn thấy, khác với giọt nước nhỏ tạo nên mây. Gió đưa mây đi xa nên mưa có thể rơi ở nơi khác.",
-    "en": "Water vapor is invisible gas, unlike the tiny droplets in clouds. Wind carries clouds far away, so rain can fall somewhere else."
+    "en": "Water vapour is invisible gas, unlike the tiny droplets in clouds. Wind carries clouds far away, so rain can fall somewhere else."
   },
   "check": {
     "question": {
@@ -5032,7 +5032,7 @@ window.KL.synthesisContent = [
   "home": "b6-classification",
   "title": {
     "vi": "Chỉ nhìn màu xanh có đủ để xếp một sinh vật vào nhóm thực vật không?",
-    "en": "Is seeing green color alone enough to classify an organism as a plant?"
+    "en": "Is seeing green colour alone enough to classify an organism as a plant?"
   },
   "rows": [
     [
@@ -5045,7 +5045,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Màu ngoài chưa đủ",
-          "en": "Color alone is not enough"
+          "en": "Colour alone is not enough"
         }
       }
     ],
@@ -5966,7 +5966,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Đong bằng ca chia vạch mi-li-lít",
-        "en": "Measured with a milliliter scale"
+        "en": "Measured with a millilitre scale"
       },
       {
         "vi": "Đong lượng nước gấp ba lần cốc A",
@@ -5976,7 +5976,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Mi-li-lít cho biết cốc đựng nhiều hay ít",
-        "en": "Milliliters tell how much water is in the cup"
+        "en": "Millilitres tell how much water is in the cup"
       },
       {
         "vi": "Nhiệt kế cho biết nước nóng đến mức nào",
@@ -5986,7 +5986,7 @@ window.KL.synthesisContent = [
   ],
   "note": {
     "vi": "Mi-li-lít (mL) đo lượng nước, còn độ C (°C) đo độ nóng lạnh. Hai cốc đựng lượng nước khác nhau vẫn có thể nóng bằng nhau.",
-    "en": "Milliliters (mL) measure liquid amount, while degrees Celsius (°C) measure temperature. Different water amounts can be equally hot."
+    "en": "Millilitres (mL) measure liquid amount, while degrees Celsius (°C) measure temperature. Different water amounts can be equally hot."
   },
   "check": {
     "question": {
@@ -7324,7 +7324,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Khi so sánh hai loại phân bón cho hai chậu cây cùng giống, con phải đặt chung chỗ nắng và tưới cùng lượng nước để biết loại nào tốt hơn.",
-    "en": "When comparing two fertilizers on identical potted plants, keep sunlight and watering equal so you can tell which fertilizer works better."
+    "en": "When comparing two fertilisers on identical potted plants, keep sunlight and watering equal so you can tell which fertiliser works better."
   },
   "video": {
     "title": {
@@ -8824,11 +8824,11 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "label": {
           "vi": "Không khí quanh cốc luôn có sẵn hơi nước",
-          "en": "Room air around both cups already holds water vapor"
+          "en": "Room air around both cups already holds water vapour"
         },
         "badge": {
           "vi": "Nguồn hơi nước",
-          "en": "Water vapor source"
+          "en": "Water vapour source"
         }
       },
       {
@@ -8886,7 +8886,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Hơi nước vô hình sẵn có trong phòng",
-        "en": "Invisible water vapor is already in the room"
+        "en": "Invisible water vapour is already in the room"
       },
       {
         "vi": "Đo nước trong cốc khác đo không khí",
@@ -8900,7 +8900,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Thành cốc đủ lạnh làm hơi nước ngưng tụ",
-        "en": "A cold enough surface causes vapor to condense"
+        "en": "A cold enough surface causes vapour to condense"
       }
     ],
     [
@@ -8910,13 +8910,13 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Hai điều kiện cùng đủ mới xuất hiện giọt",
-        "en": "Both vapor and a cold surface are needed"
+        "en": "Both vapour and a cold surface are needed"
       }
     ]
   ],
   "note": {
     "vi": "Hơi nước có sẵn trong không khí gặp thành cốc đủ lạnh sẽ ngưng tụ thành giọt nước. Nước này không rò ra từ bên trong cốc.",
-    "en": "Water vapor in the air condenses into droplets when it touches a cold cup. The water does not leak from inside the cup."
+    "en": "Water vapour in the air condenses into droplets when it touches a cold cup. The water does not leak from inside the cup."
   },
   "check": {
     "question": {
@@ -8926,7 +8926,7 @@ window.KL.synthesisContent = [
     "choices": [
       {
         "vi": "Không khí trong phòng có hơi nước",
-        "en": "The room air contains water vapor"
+        "en": "The room air contains water vapour"
       },
       {
         "vi": "Nước rò từ bên trong hộp ra",
@@ -8936,7 +8936,7 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Bên trong hộp hoàn toàn rỗng và khô, không hề có nước để rò ra ngoài. Vậy các giọt nước bám bên ngoài chỉ có thể do hơi nước trong không khí phòng gặp mặt hộp lạnh rồi ngưng tụ.",
-      "en": "Because the sealed box is empty and dry inside, no water could leak out. The outside droplets must come from water vapor in the room air condensing on the cold surface."
+      "en": "Because the sealed box is empty and dry inside, no water could leak out. The outside droplets must come from water vapour in the room air condensing on the cold surface."
     }
   },
   "art": {
@@ -11839,7 +11839,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "label": {
           "vi": "Đặt tâm thước trùng trục kim, đọc góc nhỏ hai hướng",
-          "en": "Align protractor center to read the smaller angle"
+          "en": "Align protractor centre to read the smaller angle"
         },
         "badge": {
           "vi": "Lệch 35°, không lấy 325°",
@@ -11883,7 +11883,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Cùng tâm, cùng mốc, lấy góc nhỏ",
-          "en": "Same center, same zero, smaller angle"
+          "en": "Same centre, same zero, smaller angle"
         }
       }
     ]
@@ -12718,7 +12718,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Đo bằng gam, không nhầm ml",
-          "en": "Measured in grams, not milliliters"
+          "en": "Measured in grams, not millilitres"
         }
       }
     ]
@@ -12751,13 +12751,13 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Gam đo khối lượng, ml đo sức chứa",
-        "en": "Grams measure mass while milliliters measure volume"
+        "en": "Grams measure mass while millilitres measure volume"
       }
     ]
   ],
   "note": {
     "vi": "Đá tan thành nước trong túi thật kín thì khối lượng không đổi. Con nhớ phân biệt gam (g) đo độ nặng với mi-li-lít (ml) đo lượng nước.",
-    "en": "Ice melting inside a sealed bag keeps the same mass. Remember that grams (g) measure mass, while milliliters (ml) measure liquid volume."
+    "en": "Ice melting inside a sealed bag keeps the same mass. Remember that grams (g) measure mass, while millilitres (ml) measure liquid volume."
   },
   "check": {
     "question": {
@@ -13430,7 +13430,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Mỗi ô dài 2 m. Đi 3 ô về phía đông, quay lại 5 ô về phía tây. Bạn dừng ở đâu so với chỗ xuất phát và đi mấy mét?",
-      "en": "Each tile is 2 m long. Walk 3 tiles east, then turn back 5 tiles west. Where do you stop relative to the start, and how many meters did you walk?"
+      "en": "Each tile is 2 m long. Walk 3 tiles east, then turn back 5 tiles west. Where do you stop relative to the start, and how many metres did you walk?"
     },
     "choices": [
       {
@@ -13592,7 +13592,7 @@ window.KL.synthesisContent = [
   ],
   "note": {
     "vi": "Khi hai cốc khác cỡ, con đổi sang cùng đơn vị ml để so sánh. Chỉ hứng nước từ vòi đang rò để tưới cây, không tự mở vòi thử.",
-    "en": "When cups have different sizes, convert both to milliliters to compare. Only catch drips from a leaking tap to water plants."
+    "en": "When cups have different sizes, convert both to millilitres to compare. Only catch drips from a leaking tap to water plants."
   },
   "check": {
     "question": {
@@ -14374,7 +14374,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Ki-lô-mét",
-          "en": "Kilometer"
+          "en": "Kilometre"
         }
       }
     ],
@@ -14411,7 +14411,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Đổi sang ki-lô-mét để dễ so sánh",
-        "en": "Convert to kilometers to compare"
+        "en": "Convert to kilometres to compare"
       }
     ],
     [
@@ -14456,7 +14456,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Khi đi du lịch vùng đồi núi, con sẽ thấy đường xe chạy thường uốn quanh sườn dốc thay vì leo thẳng lên đỉnh.",
-    "en": "When traveling through hills or mountains, you will see roads wind around slopes instead of climbing straight up the peak."
+    "en": "When travelling through hills or mountains, you will see roads wind around slopes instead of climbing straight up the peak."
   },
   "video": {
     "title": {
@@ -14515,7 +14515,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7 · Tỉ lệ thức",
-          "en": "Math 7 · Proportion"
+          "en": "Maths 7 · Proportion"
         }
       }
     ],
@@ -14541,7 +14541,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7 · Tỉ số tối giản",
-          "en": "Math 7 · Simplest ratio"
+          "en": "Maths 7 · Simplest ratio"
         }
       }
     ],
@@ -14682,7 +14682,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         }
       }
     ],
@@ -14692,7 +14692,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "label": {
           "vi": "Nắp kín không cho hơi nước thoát ra ngoài",
-          "en": "Tight lid keeps all vapor from escaping"
+          "en": "Tight lid keeps all vapour from escaping"
         },
         "badge": {
           "vi": "Khoa học 4",
@@ -14704,11 +14704,11 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "label": {
           "vi": "Đáy còn 5/8, nắp 2/8, hơi nước 1/8",
-          "en": "Bottom 5/8, lid 2/8, water vapor 1/8"
+          "en": "Bottom 5/8, lid 2/8, water vapour 1/8"
         },
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         }
       }
     ],
@@ -14722,7 +14722,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         }
       }
     ]
@@ -14741,7 +14741,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Không rò hơi nước",
-        "en": "No vapor leaks out"
+        "en": "No vapour leaks out"
       },
       {
         "vi": "Đếm phần ở ba vị trí",
@@ -14766,7 +14766,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Bình đậy kín chứa nước đặt ngoài nắng. Sau đó, 4/10 lượng nước ở đáy bình và 3/10 ngưng tụ trên nắp. Hơi nước không thoát ra ngoài; hỏi hơi nước trong bình chiếm mấy phần lượng nước ban đầu?",
-      "en": "A sealed container of water is placed in the sun. Later, 4/10 of the water is at the bottom and 3/10 has condensed on the lid. No vapor escapes; what fraction of the initial water is water vapor inside?"
+      "en": "A sealed container of water is placed in the sun. Later, 4/10 of the water is at the bottom and 3/10 has condensed on the lid. No vapour escapes; what fraction of the initial water is water vapour inside?"
     },
     "choices": [
       {
@@ -14781,7 +14781,7 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Bình đậy kín nên tổng lượng nước vẫn là 10/10. Phần nước nhìn thấy là 4/10 + 3/10 = 7/10, vậy hơi nước còn lại là 10/10 − 7/10 = 3/10 lượng nước ban đầu.",
-      "en": "Since the jar is sealed, total water stays 10/10. Visible water is 4/10 + 3/10 = 7/10, so vapor inside is 10/10 − 7/10 = 3/10 of the initial water."
+      "en": "Since the jar is sealed, total water stays 10/10. Visible water is 4/10 + 3/10 = 7/10, so vapour inside is 10/10 − 7/10 = 3/10 of the initial water."
     }
   },
   "art": {
@@ -14790,7 +14790,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Ở nhà, bé đậy kín cốc nước ấm bằng đĩa nhỏ để quan sát hơi nước bay lên rồi đọng thành giọt trên mặt đĩa.",
-    "en": "At home, cover a cup of warm water with a small plate to watch vapor rise and condense into droplets underneath."
+    "en": "At home, cover a cup of warm water with a small plate to watch vapour rise and condense into droplets underneath."
   },
   "video": {
     "title": {
@@ -14863,7 +14863,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       },
       {
@@ -14875,7 +14875,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       }
     ],
@@ -14889,7 +14889,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       }
     ]
@@ -15197,7 +15197,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7 · Trung trực",
-          "en": "Math 7 · Bisector"
+          "en": "Maths 7 · Bisector"
         }
       },
       {
@@ -15223,7 +15223,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7 · Kết luận",
-          "en": "Math 7 · Takeaway"
+          "en": "Maths 7 · Takeaway"
         }
       }
     ]
@@ -15246,7 +15246,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Khi dời trống lệch khỏi đường thẳng chia đôi",
-        "en": "If the drum shifts off the dividing center line"
+        "en": "If the drum shifts off the dividing centre line"
       }
     ],
     [
@@ -15262,7 +15262,7 @@ window.KL.synthesisContent = [
   ],
   "note": {
     "vi": "Âm truyền cùng tốc độ nên hai bạn nghe trống cùng lúc khi trống nằm trên đường trung trực nối hai vị trí, tức cách đều cả hai.",
-    "en": "With sound traveling at one speed, both students hear the drum together when it lies on their perpendicular bisector, equidistant from both."
+    "en": "With sound travelling at one speed, both students hear the drum together when it lies on their perpendicular bisector, equidistant from both."
   },
   "check": {
     "question": {
@@ -15350,7 +15350,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 5",
-          "en": "Math 5"
+          "en": "Maths 5"
         }
       }
     ],
@@ -15376,7 +15376,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 5",
-          "en": "Math 5"
+          "en": "Maths 5"
         }
       }
     ],
@@ -15517,7 +15517,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       }
     ],
@@ -15543,7 +15543,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       }
     ],
@@ -15557,7 +15557,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       }
     ]
@@ -15684,7 +15684,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       }
     ],
@@ -15710,7 +15710,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       }
     ],
@@ -15724,7 +15724,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       }
     ]
@@ -15865,7 +15865,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8 · Hệ số góc",
-          "en": "Math 8 · Slope"
+          "en": "Maths 8 · Slope"
         }
       },
       {
@@ -15877,7 +15877,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8 · Hệ số góc",
-          "en": "Math 8 · Slope"
+          "en": "Maths 8 · Slope"
         }
       }
     ],
@@ -15891,7 +15891,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Kết nối Hóa – Toán",
-          "en": "Chem – Math link"
+          "en": "Chem – Maths link"
         }
       }
     ]
@@ -15935,7 +15935,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Ở 25 °C, 1 bar (mô hình khí lí tưởng, 24,79 L/mol), lấy cùng 352 g khí O₂ (32 g/mol) và 352 g khí CO₂ (44 g/mol). Khí O₂ chiếm thể tích lớn hơn khí CO₂ bao nhiêu lít?",
-      "en": "At 25 °C and 1 bar (ideal gas model, 24.79 L/mol), take 352 g of O₂ (32 g/mol) and 352 g of CO₂ (44 g/mol). By how many liters does the volume of O₂ exceed that of CO₂?"
+      "en": "At 25 °C and 1 bar (ideal gas model, 24.79 L/mol), take 352 g of O₂ (32 g/mol) and 352 g of CO₂ (44 g/mol). By how many litres does the volume of O₂ exceed that of CO₂?"
     },
     "choices": [
       {
@@ -16185,7 +16185,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         }
       }
     ],
@@ -16211,7 +16211,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         }
       }
     ],
@@ -16225,7 +16225,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         }
       }
     ]
@@ -16269,7 +16269,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Bình lúc đầu có 1000 ml nước. Hai cốc đầu mỗi cốc rót 200 ml, riêng cốc thứ ba rót 250 ml và không làm tràn. Trong bình còn lại bao nhiêu mi-li-lít nước?",
-      "en": "The jug starts with 1000 ml of water. The first two cups each get 200 ml, while only the third cup gets 250 ml with no spills. How many milliliters of water remain in the jug?"
+      "en": "The jug starts with 1000 ml of water. The first two cups each get 200 ml, while only the third cup gets 250 ml with no spills. How many millilitres of water remain in the jug?"
     },
     "choices": [
       {
@@ -16348,11 +16348,11 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "label": {
           "vi": "Trục đối xứng là đường thẳng, tâm đối xứng là điểm",
-          "en": "A symmetry axis is a line, a center is a point"
+          "en": "A symmetry axis is a line, a centre is a point"
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       }
     ],
@@ -16366,7 +16366,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       },
       {
@@ -16392,7 +16392,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       }
     ]
@@ -16519,7 +16519,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8 · Đa thức",
-          "en": "Math 8 · Polynomials"
+          "en": "Maths 8 · Polynomials"
         }
       }
     ],
@@ -16533,7 +16533,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8 · Nhân đa thức",
-          "en": "Math 8 · Poly Ops"
+          "en": "Maths 8 · Poly Ops"
         }
       },
       {
@@ -16559,7 +16559,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8 · Suy ngược",
-          "en": "Math 8 · Reverse"
+          "en": "Maths 8 · Reverse"
         }
       }
     ]
@@ -16686,7 +16686,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       }
     ],
@@ -16794,7 +16794,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Khi mở cửa hoặc dùng cờ lê vặn ốc, kéo vuông góc với tay đòn tạo cánh tay đòn lớn nhất giúp dễ quay hơn.",
-    "en": "When opening a door or turning a wrench, pulling perpendicular to the handle maximizes the lever arm for easier rotation."
+    "en": "When opening a door or turning a wrench, pulling perpendicular to the handle maximises the lever arm for easier rotation."
   },
   "video": {
     "title": {
@@ -16867,7 +16867,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 1",
-          "en": "Math 1"
+          "en": "Maths 1"
         }
       },
       {
@@ -16879,7 +16879,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 1",
-          "en": "Math 1"
+          "en": "Maths 1"
         }
       }
     ],
@@ -16893,7 +16893,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 1",
-          "en": "Math 1"
+          "en": "Maths 1"
         }
       }
     ]
@@ -17020,7 +17020,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 1",
-          "en": "Math 1"
+          "en": "Maths 1"
         }
       }
     ],
@@ -17046,7 +17046,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 1",
-          "en": "Math 1"
+          "en": "Maths 1"
         }
       }
     ],
@@ -17060,7 +17060,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 1",
-          "en": "Math 1"
+          "en": "Maths 1"
         }
       }
     ]
@@ -17187,7 +17187,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 2",
-          "en": "Math 2"
+          "en": "Maths 2"
         }
       }
     ],
@@ -17213,7 +17213,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 2",
-          "en": "Math 2"
+          "en": "Maths 2"
         }
       }
     ],
@@ -17227,7 +17227,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 2",
-          "en": "Math 2"
+          "en": "Maths 2"
         }
       }
     ]
@@ -17354,7 +17354,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 2",
-          "en": "Math 2"
+          "en": "Maths 2"
         }
       }
     ],
@@ -17380,7 +17380,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 2",
-          "en": "Math 2"
+          "en": "Maths 2"
         }
       }
     ],
@@ -17394,7 +17394,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 2",
-          "en": "Math 2"
+          "en": "Maths 2"
         }
       }
     ]
@@ -17509,7 +17509,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -17535,7 +17535,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -17547,7 +17547,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -17676,7 +17676,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -17688,7 +17688,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -17702,7 +17702,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -17851,7 +17851,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         },
         "label": {
           "vi": "Hàng trăm là 4 và 1, đều dưới 5",
@@ -17877,7 +17877,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         },
         "label": {
           "vi": "Làm tròn hàng nghìn đều ra 12 000 L",
@@ -17891,7 +17891,7 @@ window.KL.synthesisContent = [
         "tone": "rose",
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         },
         "label": {
           "vi": "Làm tròn che mất mức giảm 300 L",
@@ -17939,7 +17939,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Cùng mô hình chỉ bay hơi, hồ giảm từ 12 520 L còn 12 480 L (giảm thật 40 L). Làm tròn hai số đến hàng nghìn lít thì độ giảm sau làm tròn ra sao?",
-      "en": "In the same evaporation-only model, lake water drops from 12,520 L to 12,480 L (a real 40 L drop). After rounding both to the nearest thousand liters, what happens to the drop?"
+      "en": "In the same evaporation-only model, lake water drops from 12,520 L to 12,480 L (a real 40 L drop). After rounding both to the nearest thousand litres, what happens to the drop?"
     },
     "choices": [
       {
@@ -18022,7 +18022,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         }
       }
     ],
@@ -18048,7 +18048,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         }
       }
     ],
@@ -18177,7 +18177,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 5",
-          "en": "Math 5"
+          "en": "Maths 5"
         }
       },
       {
@@ -18189,7 +18189,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 5",
-          "en": "Math 5"
+          "en": "Maths 5"
         }
       }
     ],
@@ -18203,7 +18203,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 5",
-          "en": "Math 5"
+          "en": "Maths 5"
         }
       },
       {
@@ -18356,7 +18356,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 5",
-          "en": "Math 5"
+          "en": "Maths 5"
         }
       }
     ],
@@ -18382,7 +18382,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 5",
-          "en": "Math 5"
+          "en": "Maths 5"
         }
       }
     ],
@@ -18519,7 +18519,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "label": {
           "vi": "Hai ảnh khác độ phóng đại nên không so trực tiếp số cm",
-          "en": "Different magnifications prevent comparing print centimeters directly"
+          "en": "Different magnifications prevent comparing print centimetres directly"
         },
         "badge": {
           "vi": "Sinh học 6",
@@ -18537,7 +18537,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       },
       {
@@ -18549,7 +18549,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       }
     ],
@@ -18576,7 +18576,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Cùng 1 cm trên bản in ứng độ dài thật khác nhau",
-        "en": "One print centimeter stands for different real lengths"
+        "en": "One print centimetre stands for different real lengths"
       }
     ],
     [
@@ -18686,7 +18686,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         },
         "label": {
           "vi": "A ghi vào bội của 4, B ghi vào bội của 6",
@@ -18712,7 +18712,7 @@ window.KL.synthesisContent = [
         "tone": "rose",
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         },
         "label": {
           "vi": "BCNN(4, 6) bằng 12 nên hai máy ghi trùng mỗi 12 phút",
@@ -18726,7 +18726,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         },
         "label": {
           "vi": "So công bằng từ phút 0, cứ 12 phút lại trùng",
@@ -18845,7 +18845,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       },
       {
@@ -18857,7 +18857,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       }
     ],
@@ -19024,7 +19024,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       }
     ],
@@ -19050,7 +19050,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       }
     ],
@@ -19064,7 +19064,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       }
     ]
@@ -19191,7 +19191,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         }
       }
     ],
@@ -19205,7 +19205,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         }
       },
       {
@@ -19217,7 +19217,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         }
       }
     ],
@@ -19231,7 +19231,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         }
       }
     ]
@@ -19358,7 +19358,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán",
-          "en": "Math"
+          "en": "Maths"
         }
       }
     ],
@@ -19384,7 +19384,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán",
-          "en": "Math"
+          "en": "Maths"
         }
       }
     ],
@@ -19398,7 +19398,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán",
-          "en": "Math"
+          "en": "Maths"
         }
       }
     ]
@@ -19525,7 +19525,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 9",
-          "en": "Math 9"
+          "en": "Maths 9"
         }
       }
     ],
@@ -19539,7 +19539,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 9",
-          "en": "Math 9"
+          "en": "Maths 9"
         }
       },
       {
@@ -19551,7 +19551,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 9",
-          "en": "Math 9"
+          "en": "Maths 9"
         }
       }
     ],
@@ -19680,7 +19680,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 9",
-          "en": "Math 9"
+          "en": "Maths 9"
         }
       },
       {
@@ -19706,7 +19706,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 9",
-          "en": "Math 9"
+          "en": "Maths 9"
         }
       },
       {
@@ -19732,7 +19732,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 9",
-          "en": "Math 9"
+          "en": "Maths 9"
         }
       }
     ]
@@ -19847,7 +19847,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -19859,7 +19859,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -19873,7 +19873,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -19885,7 +19885,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -20014,7 +20014,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -20026,7 +20026,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -20066,7 +20066,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ]
@@ -20318,7 +20318,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 1",
-          "en": "Math 1"
+          "en": "Maths 1"
         }
       }
     ],
@@ -20358,7 +20358,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 1",
-          "en": "Math 1"
+          "en": "Maths 1"
         }
       }
     ],
@@ -20372,7 +20372,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 1",
-          "en": "Math 1"
+          "en": "Maths 1"
         }
       }
     ]
@@ -20427,7 +20427,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "8 − 3 = 5 nên con cần lấy ra 3 miếng. Trong túi kín không nhìn thấy màu đỏ, tay chỉ sờ phân biệt được mặt nhám và mặt nhẵn.",
-      "en": "Since 8 − 3 = 5, you need to remove 3 blocks. Without looking, touch can tell rough from smooth surfaces, not red color."
+      "en": "Since 8 − 3 = 5, you need to remove 3 blocks. Without looking, touch can tell rough from smooth surfaces, not red colour."
     }
   },
   "art": {
@@ -20479,11 +20479,11 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "label": {
           "vi": "Thùng chứa tối đa 10 lít, đang có 3 lít",
-          "en": "Bucket holds at most 10 liters, has 3 liters"
+          "en": "Bucket holds at most 10 litres, has 3 litres"
         },
         "badge": {
           "vi": "Toán 2",
-          "en": "Math 2"
+          "en": "Maths 2"
         }
       },
       {
@@ -20491,7 +20491,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "label": {
           "vi": "Cơn mưa rơi thêm 9 lít nước vào thùng",
-          "en": "The shower adds 9 liters of rain inside"
+          "en": "The shower adds 9 litres of rain inside"
         },
         "badge": {
           "vi": "TNXH 2",
@@ -20505,11 +20505,11 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "label": {
           "vi": "Có tất cả 3 + 9 = 12 lít",
-          "en": "Total water is 3 + 9 = 12 liters"
+          "en": "Total water is 3 + 9 = 12 litres"
         },
         "badge": {
           "vi": "Toán 2",
-          "en": "Math 2"
+          "en": "Maths 2"
         }
       },
       {
@@ -20517,11 +20517,11 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "label": {
           "vi": "Vượt sức chứa 12 − 10 = 2 lít",
-          "en": "Extra water is 12 − 10 = 2 liters"
+          "en": "Extra water is 12 − 10 = 2 litres"
         },
         "badge": {
           "vi": "Toán 2",
-          "en": "Math 2"
+          "en": "Maths 2"
         }
       }
     ],
@@ -20531,11 +20531,11 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "label": {
           "vi": "Thùng giữ tối đa 10 lít, tràn 2 lít",
-          "en": "Bucket keeps at most 10 liters, 2 liters spill"
+          "en": "Bucket keeps at most 10 litres, 2 litres spill"
         },
         "badge": {
           "vi": "Toán 2",
-          "en": "Math 2"
+          "en": "Maths 2"
         }
       }
     ]
@@ -20564,7 +20564,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Tổng 12 lít lớn hơn sức chứa 10 lít",
-        "en": "Total 12 liters exceeds 10-liter capacity"
+        "en": "Total 12 litres exceeds 10-litre capacity"
       },
       {
         "vi": "Phần thừa không chỗ chứa nên chảy tràn",
@@ -20650,7 +20650,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       },
       {
@@ -20676,7 +20676,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       }
     ],
@@ -20813,7 +20813,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       }
     ],
@@ -20827,7 +20827,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       },
       {
@@ -20980,7 +20980,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ],
@@ -21006,7 +21006,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ],
@@ -21175,7 +21175,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -21189,7 +21189,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ]
@@ -21306,7 +21306,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -21318,7 +21318,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -21332,7 +21332,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -21358,7 +21358,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -21523,7 +21523,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       },
       {
@@ -21535,7 +21535,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ],
@@ -21549,7 +21549,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ]
@@ -21664,7 +21664,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Thanh tựa giữa tự cân bằng, mômen bằng P nhân d",
-          "en": "Center-pivoted plank self-balances, torque equals weight P times distance d"
+          "en": "Centre-pivoted plank self-balances, torque equals weight P times distance d"
         }
       },
       {
@@ -21672,7 +21672,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         },
         "label": {
           "vi": "Mỗi bạn có đường thẳng M = Pd với độ dốc P",
@@ -21686,7 +21686,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         },
         "label": {
           "vi": "Bạn 400N ngồi 1m, bạn 200N phải ngồi 2m mới bằng mômen",
@@ -21760,7 +21760,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Thanh dài 3,6m tựa chính giữa. Bạn 400N ngồi cách tựa 0,8m, bạn 200N có cân bằng được không?",
-      "en": "A 3.6m plank pivots at center. A 400N child sits at 0.8m; can a 200N child balance it?"
+      "en": "A 3.6m plank pivots at centre. A 400N child sits at 0.8m; can a 200N child balance it?"
     },
     "choices": [
       {
@@ -21853,7 +21853,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         },
         "label": {
           "vi": "Lưu lượng Q là hệ số góc hàm V(t) = Q × t.",
@@ -21867,7 +21867,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         },
         "label": {
           "vi": "Đồ thị qua gốc tọa độ, đường B dốc hơn đường A.",
@@ -21982,7 +21982,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -21994,7 +21994,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -22008,7 +22008,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -22067,7 +22067,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Đi qua thực quản xuống dạ dày",
-        "en": "Passes down the esophagus to stomach"
+        "en": "Passes down the oesophagus to stomach"
       }
     ]
   ],
@@ -22161,7 +22161,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -22187,7 +22187,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -22201,7 +22201,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ]
@@ -22302,7 +22302,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ],
@@ -22316,7 +22316,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       },
       {
@@ -22328,7 +22328,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ],
@@ -22489,7 +22489,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Chọn ngẫu nhiên luống giâm, gặp hoa đỏ chắc chắn 8/8",
@@ -22501,7 +22501,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Chọn ngẫu nhiên luống hạt, xác suất gặp hoa trắng là 3/8",
@@ -22519,7 +22519,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Cây giâm chắc giữ màu hoa, nhưng thiếu nước vẫn thấp hơn",
-          "en": "Cuttings surely keep flower color, yet lack of water still stunts height"
+          "en": "Cuttings surely keep flower colour, yet lack of water still stunts height"
         }
       }
     ]
@@ -22558,7 +22558,7 @@ window.KL.synthesisContent = [
   ],
   "note": {
     "vi": "Cây giâm giữ đặc điểm di truyền của cây mẹ tốt hơn cây từ hạt, nhưng chiều cao hay sức sống vẫn chịu ảnh hưởng của môi trường.",
-    "en": "Stem cuttings preserve parent genetic traits more reliably than seeds, though height and vigor still depend on environmental conditions."
+    "en": "Stem cuttings preserve parent genetic traits more reliably than seeds, though height and vigour still depend on environmental conditions."
   },
   "check": {
     "question": {
@@ -22587,7 +22587,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Nhà vườn thường giâm cành hoa hồng hoặc chiết cành bưởi ngon để cây con giữ đúng màu hoa, vị quả của cây mẹ rồi chăm đủ nước, nắng.",
-    "en": "Gardeners propagate prize roses by cuttings or pomelos by layering to keep the parent's flower color and fruit flavor, then ensure water and sun."
+    "en": "Gardeners propagate prize roses by cuttings or pomelos by layering to keep the parent's flower colour and fruit flavour, then ensure water and sun."
   },
   "video": {
     "title": {
@@ -22620,7 +22620,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -22634,7 +22634,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -22646,7 +22646,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -22660,7 +22660,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -22672,7 +22672,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -22686,7 +22686,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -22833,7 +22833,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ],
@@ -22847,7 +22847,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ],
@@ -22875,7 +22875,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ]
@@ -22945,7 +22945,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Khi đi dạo ban ngày, bóng các cột đèn dọc vỉa hè đều song song nhau, nhưng ban đêm dưới đèn đường gần thì bóng người và cột đổ tỏa ra.",
-    "en": "By day, streetlight shadows along a sidewalk run parallel, whereas at night under a nearby lamp shadows fan outward in different directions."
+    "en": "By day, streetlight shadows along a pavement run parallel, whereas at night under a nearby lamp shadows fan outward in different directions."
   },
   "video": {
     "title": {
@@ -22978,7 +22978,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ],
@@ -22992,7 +22992,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       },
       {
@@ -23018,7 +23018,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       },
       {
@@ -23171,7 +23171,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ],
@@ -23185,7 +23185,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ],
@@ -23199,7 +23199,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         }
       }
     ]
@@ -23306,7 +23306,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 8 · 27+27+9+1 cm³",
-          "en": "Math 8 · 27+27+9+1 cm³"
+          "en": "Maths 8 · 27+27+9+1 cm³"
         },
         "label": {
           "vi": "Đủ tám khối a³, 3a²b, 3ab², b³ tổng 64 cm³",
@@ -23640,7 +23640,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       }
     ],
@@ -23666,7 +23666,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       }
     ],
@@ -23680,7 +23680,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       }
     ]
@@ -23709,7 +23709,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Nồng độ chất thải giảm nên màu nhạt hơn",
-        "en": "Lower waste concentration makes the color paler"
+        "en": "Lower waste concentration makes the colour paler"
       },
       {
         "vi": "Mẫu V tăng làm giá trị phân thức giảm",
@@ -23724,7 +23724,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Giả sử cả lượng chất thải (2a) và thể tích nước tiểu (2V) đều tăng gấp đôi (V ≠ 0), màu nước tiểu so với trước ra sao?",
-      "en": "Suppose both waste mass (2a) and urine volume (2V) double (V ≠ 0). How does urine color compare to before?"
+      "en": "Suppose both waste mass (2a) and urine volume (2V) double (V ≠ 0). How does urine colour compare to before?"
     },
     "choices": [
       {
@@ -23739,7 +23739,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Theo tính chất cơ bản của phân thức đại số, nhân cả tử và mẫu với 2 (V ≠ 0) cho 2a / (2V) = a / V. Nồng độ chất thải tính theo g/L không đổi nên màu nước tiểu giữ như cũ.",
-      "en": "By the basic property of algebraic fractions, multiplying numerator and denominator by 2 (V ≠ 0) gives 2a / (2V) = a / V. The waste concentration in g/L stays unchanged, so urine color stays the same."
+      "en": "By the basic property of algebraic fractions, multiplying numerator and denominator by 2 (V ≠ 0) gives 2a / (2V) = a / V. The waste concentration in g/L stays unchanged, so urine colour stays the same."
     }
   },
   "note": {
@@ -23833,7 +23833,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Tầng 3 Toán học",
-          "en": "Level 3 Math"
+          "en": "Level 3 Maths"
         }
       }
     ],
@@ -23974,7 +23974,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         }
       }
     ],
@@ -24141,7 +24141,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7 · Số hữu tỉ",
-          "en": "Math 7 · Rationals"
+          "en": "Maths 7 · Rationals"
         }
       }
     ],
@@ -24167,7 +24167,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7 · Tổng bằng 0",
-          "en": "Math 7 · Zero sum"
+          "en": "Maths 7 · Zero sum"
         }
       }
     ],
@@ -24463,7 +24463,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -24489,7 +24489,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       },
       {
@@ -24524,7 +24524,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Xem giờ trên đồng hồ kim",
-        "en": "Read the analog clock hands"
+        "en": "Read the analogue clock hands"
       },
       {
         "vi": "Trái Đất quay từ tây sang đông",
@@ -24642,7 +24642,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3 · Đo °C",
-          "en": "Math 3 · °C"
+          "en": "Maths 3 · °C"
         }
       }
     ],
@@ -24835,7 +24835,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 7 · Biểu đồ",
-          "en": "Math 7 · Line chart"
+          "en": "Maths 7 · Line chart"
         }
       }
     ],
@@ -24972,11 +24972,11 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "label": {
           "vi": "Một lần rửa thừa 2 lít nước sạch",
-          "en": "One wash wastes 2 liters of water"
+          "en": "One wash wastes 2 litres of water"
         },
         "badge": {
           "vi": "Đo lít",
-          "en": "Liters"
+          "en": "litres"
         }
       }
     ],
@@ -24986,7 +24986,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "label": {
           "vi": "Lớp 35 bạn mỗi ngày phí 210 lít",
-          "en": "35 students waste 210 liters each day"
+          "en": "35 students waste 210 litres each day"
         },
         "badge": {
           "vi": "Một ngày",
@@ -24998,7 +24998,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "label": {
           "vi": "20 ngày học phí 4 200 lít nước",
-          "en": "20 school days waste 4,200 liters"
+          "en": "20 school days waste 4,200 litres"
         },
         "badge": {
           "vi": "20 ngày",
@@ -25029,7 +25029,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Đo lượng nước thừa bằng chai 1 lít",
-        "en": "Measure wasted water with 1-liter bottles"
+        "en": "Measure wasted water with 1-litre bottles"
       }
     ],
     [
@@ -25064,22 +25064,22 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Lớp 30 bạn, mỗi bạn rửa tay 2 lần một ngày và mỗi lần để chảy thừa 2 lít. Một ngày lớp phí bao nhiêu nước?",
-      "en": "A class of 30 students washes hands twice a day, wasting 2 liters each time. How much water is wasted in one day?"
+      "en": "A class of 30 students washes hands twice a day, wasting 2 litres each time. How much water is wasted in one day?"
     },
     "choices": [
       {
         "vi": "120 lít mỗi ngày",
-        "en": "120 liters each day"
+        "en": "120 litres each day"
       },
       {
         "vi": "60 lít mỗi ngày",
-        "en": "60 liters each day"
+        "en": "60 litres each day"
       }
     ],
     "correct": 0,
     "why": {
       "vi": "Ta tính 30 × 2 × 2 = 120 lít mỗi ngày. Đáp án 60 lít bị sai vì mới nhân 30 bạn với 2 lần hoặc 2 lít, bỏ quên một thừa số 2.",
-      "en": "Calculate 30 × 2 × 2 = 120 liters each day. Choosing 60 liters misses multiplying by either the 2 washes or the 2 liters per wash."
+      "en": "Calculate 30 × 2 × 2 = 120 litres each day. Choosing 60 litres misses multiplying by either the 2 washes or the 2 litres per wash."
     }
   },
   "apply": {
@@ -25628,7 +25628,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 8 • Hàm số",
-          "en": "Math 8 • Function"
+          "en": "Maths 8 • Function"
         },
         "label": {
           "vi": "Mỗi mốc giờ ứng một mức đường nên tạo thành hàm số",
@@ -25654,7 +25654,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 8 • Đồ thị",
-          "en": "Math 8 • Graph"
+          "en": "Maths 8 • Graph"
         },
         "label": {
           "vi": "Đọc cặp toạ độ theo giờ thấy rõ khoảng tăng rồi giảm",
@@ -26003,7 +26003,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Xúc giác và toán giúp biết số hạt",
-        "en": "Touch and math tell how many beans"
+        "en": "Touch and maths tell how many beans"
       }
     ]
   ],
@@ -26085,7 +26085,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "label": {
           "vi": "Sao biển năm cánh có năm trục, không có tâm đối xứng",
-          "en": "A five-armed starfish has five symmetry axes, no symmetry center"
+          "en": "A five-armed starfish has five symmetry axes, no symmetry centre"
         }
       }
     ],
@@ -26467,7 +26467,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Nông dân đọc tỉ lệ %N trên bao phân bón để chọn đúng lượng đạm cho cây, tránh lãng phí và ô nhiễm đất.",
-    "en": "Farmers read the %N label on fertilizer bags to supply the right nitrogen dose without waste or soil pollution."
+    "en": "Farmers read the %N label on fertiliser bags to supply the right nitrogen dose without waste or soil pollution."
   },
   "video": {
     "title": {
@@ -26522,7 +26522,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         },
         "label": {
           "vi": "Tách 40 075 theo năm hàng số",
@@ -26548,7 +26548,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         },
         "label": {
           "vi": "Hàng trăm là 0 nên nhỏ hơn 5",
@@ -26562,7 +26562,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         },
         "label": {
           "vi": "Vòng xích đạo dài gần 40 000 km",
@@ -26689,7 +26689,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         },
         "label": {
           "vi": "Dùng biểu thức chứa chữ t = 8 × a",
@@ -26715,7 +26715,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         },
         "label": {
           "vi": "Thay a = 2 được 8 × 2 = 16",
@@ -26729,7 +26729,7 @@ window.KL.synthesisContent = [
         "tone": "rose",
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         },
         "label": {
           "vi": "Nhiều khí hơn, nến cháy khoảng 8 × a giây",
@@ -26856,7 +26856,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 5",
-          "en": "Math 5"
+          "en": "Maths 5"
         },
         "label": {
           "vi": "Chia số quả cho 40 hoa mỗi nhóm",
@@ -26882,7 +26882,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 5",
-          "en": "Math 5"
+          "en": "Maths 5"
         },
         "label": {
           "vi": "Che lưới 8 : 40 = 0,2",
@@ -27135,7 +27135,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Ở vùng đất phèn hoặc ao nuôi có pH quá thấp, nông dân thường rải vôi bột (CaO hoặc Ca(OH)₂) để trung hoà bớt acid, bảo vệ cá và cây trồng.",
-    "en": "In overly acidic ponds or soil, farmers add agricultural lime to neutralize excess acid and protect fish and crops."
+    "en": "In overly acidic ponds or soil, farmers add agricultural lime to neutralise excess acid and protect fish and crops."
   },
   "video": {
     "title": {
@@ -27194,7 +27194,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         }
       }
     ],
@@ -27361,7 +27361,7 @@ window.KL.synthesisContent = [
         },
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         }
       }
     ],
@@ -27524,7 +27524,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Viết thương thành phân số 24/3 = 8 và 18/2 = 9",
@@ -27550,7 +27550,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "So sánh hai số hữu tỉ thấy 8 nhỏ hơn 9",
@@ -27858,7 +27858,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         },
         "label": {
           "vi": "Mỗi bậc dinh dưỡng ứng duy nhất một giá trị năng lượng",
@@ -27915,7 +27915,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Mô tả bằng quy tắc hàm số",
-        "en": "Modeled as a mathematical function"
+        "en": "Modelled as a mathematical function"
       }
     ],
     [
@@ -28013,7 +28013,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 5",
-          "en": "Math 5"
+          "en": "Maths 5"
         },
         "label": {
           "vi": "Chia 100 ô để đọc số thập phân từng phần",
@@ -28112,7 +28112,7 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Đất trồng tốt gồm chất khoáng, nước, không khí và chất mùn, tỉ lệ thay đổi theo từng vùng. Em không tự chạm phân bón hóa học nhé.",
-    "en": "Good garden soil contains minerals, water, air, and humus in ratios that vary by place. Never touch chemical fertilizers without an adult."
+    "en": "Good garden soil contains minerals, water, air, and humus in ratios that vary by place. Never touch chemical fertilisers without an adult."
   },
   "check": {
     "question": {
@@ -28180,7 +28180,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         },
         "label": {
           "vi": "Đếm chữ số trước rồi so từ trái sang phải",
@@ -28206,7 +28206,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 4",
-          "en": "Math 4"
+          "en": "Maths 4"
         },
         "label": {
           "vi": "Xếp tăng dần và làm tròn tốc độ gió",
@@ -28514,7 +28514,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         },
         "label": {
           "vi": "Đọc bảng số liệu năm ngày xem màn hình",
@@ -28693,7 +28693,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Trục đối xứng chia hai nửa khớp nhau",
@@ -28825,7 +28825,7 @@ window.KL.synthesisContent = [
   "home": "m4-big-numbers",
   "title": {
     "vi": "Một tuần người lớn lúc nghỉ hít thở bao nhiêu lít không khí?",
-    "en": "How many liters of air does a resting adult breathe in a week?"
+    "en": "How many litres of air does a resting adult breathe in a week?"
   },
   "rows": [
     [
@@ -28838,7 +28838,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Người lớn lúc nghỉ hít khoảng 11 000 lít khí",
-          "en": "A resting adult breathes about 11,000 liters of air"
+          "en": "A resting adult breathes about 11,000 litres of air"
         }
       }
     ],
@@ -28904,7 +28904,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Một tuần lúc nghỉ hít khoảng 77 000 lít khí",
-          "en": "In a week at rest, about 77,000 liters of air"
+          "en": "In a week at rest, about 77,000 litres of air"
         }
       }
     ]
@@ -28947,27 +28947,27 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Người lớn lúc nghỉ hít khoảng 7–8 lít khí mỗi phút, khoảng 11 000 lít mỗi ngày. Lượng khí thay đổi theo độ tuổi và mức vận động.",
-    "en": "A resting adult breathes about 7–8 liters of air a minute, or about 11,000 liters a day. Actual volume varies with age and activity."
+    "en": "A resting adult breathes about 7–8 litres of air a minute, or about 11,000 litres a day. Actual volume varies with age and activity."
   },
   "check": {
     "question": {
       "vi": "Hai ngày nghỉ ngơi, phổi Minh hít khoảng 20 000 lít không khí sạch cấp oxygen. Sang 2 ngày vận động mạnh, lượng khí hít vào thay đổi 5 000 lít. Khi đó Minh hít khoảng bao nhiêu lít không khí sạch?",
-      "en": "During two resting days, Minh's lungs breathe in about 20,000 liters of clean air to supply oxygen. Over 2 days of vigorous exercise, the air breathed in changes by 5,000 liters. About how many liters of clean air does Minh breathe in then?"
+      "en": "During two resting days, Minh's lungs breathe in about 20,000 litres of clean air to supply oxygen. Over 2 days of vigorous exercise, the air breathed in changes by 5,000 litres. About how many litres of clean air does Minh breathe in then?"
     },
     "choices": [
       {
         "vi": "Khoảng 15 000 lít không khí sạch",
-        "en": "About 15,000 liters of clean air"
+        "en": "About 15,000 litres of clean air"
       },
       {
         "vi": "Khoảng 25 000 lít không khí sạch",
-        "en": "About 25,000 liters of clean air"
+        "en": "About 25,000 litres of clean air"
       }
     ],
     "correct": 1,
     "why": {
       "vi": "Khi vận động mạnh, cơ thể cần thêm oxygen nên phổi thở nhanh hơn, lượng khí tăng lên: 20 000 + 5 000 = 25 000 lít, không phải trừ đi.",
-      "en": "During vigorous exercise, the body needs more oxygen, so the lungs breathe faster and take in more air: 20,000 + 5,000 = 25,000 liters, not subtracting."
+      "en": "During vigorous exercise, the body needs more oxygen, so the lungs breathe faster and take in more air: 20,000 + 5,000 = 25,000 litres, not subtracting."
     }
   },
   "apply": {
@@ -29194,7 +29194,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 6 · Phần trăm",
-          "en": "Math 6 · Percent"
+          "en": "Maths 6 · Percent"
         },
         "label": {
           "vi": "Khoảng 9% của 1 000 cm³ là 90 cm³ tăng thêm",
@@ -29361,7 +29361,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Dấu hiệu chia hết cho 4 kiểm tra 4 khoảng đều nhau",
@@ -29528,7 +29528,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán học 9",
-          "en": "Math 9"
+          "en": "Maths 9"
         },
         "label": {
           "vi": "Lập hệ hai phương trình bậc nhất hai ẩn x và y",
@@ -29695,7 +29695,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Biểu thức a + b + c gồm ba chữ",
@@ -29862,7 +29862,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Đổi đơn vị diện tích, 2 m² = 200 dm²",
@@ -30029,11 +30029,11 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Xem giờ hai bữa ăn trên đồng hồ kim",
-          "en": "Read both meal times on analog clocks"
+          "en": "Read both meal times on analogue clocks"
         }
       }
     ],
@@ -30121,7 +30121,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Ăn trưa xong lúc 12 giờ 10 phút, Nam chọn đá bóng ngay hoặc nghỉ 30 phút. Để bảo vệ cơ quan tiêu hoá, dạ dày, Nam nên chơi lúc mấy giờ?",
-      "en": "After finishing lunch at 12:10, Nam chooses to play soccer right away or rest for 30 minutes. To protect his digestive system and stomach, what time should Nam start playing?"
+      "en": "After finishing lunch at 12:10, Nam chooses to play football right away or rest for 30 minutes. To protect his digestive system and stomach, what time should Nam start playing?"
     },
     "choices": [
       {
@@ -30188,7 +30188,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Hạt nhân ở tâm, vỏ electron quay quanh, bên trong gần rỗng",
-          "en": "Nucleus at the center, electron shell around, mostly empty inside"
+          "en": "Nucleus at the centre, electron shell around, mostly empty inside"
         }
       },
       {
@@ -30196,7 +30196,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 7 · Luỹ thừa",
-          "en": "Math 7 · Powers"
+          "en": "Maths 7 · Powers"
         },
         "label": {
           "vi": "Luỹ thừa (1/10)ⁿ là nhân n thừa số 1/10 với nhau",
@@ -30222,7 +30222,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "badge": {
           "vi": "Toán 7 · Viết gọn",
-          "en": "Math 7 · Compact form"
+          "en": "Maths 7 · Compact form"
         },
         "label": {
           "vi": "Viết (1/10)ⁿ gọn hơn nhiều so với chuỗi số 0 dài",
@@ -30269,7 +30269,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Đổi 0,1 nm sang mét bằng luỹ thừa",
-        "en": "Converting 0.1 nm to meters with powers"
+        "en": "Converting 0.1 nm to metres with powers"
       },
       {
         "vi": "Nhân mười lần 1/10 ra đúng bậc kích thước",
@@ -30420,7 +30420,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Mô tả bằng công thức toán với hệ số k = 6",
-        "en": "Modeling the ratio with constant k = 6"
+        "en": "Modelling the ratio with constant k = 6"
       }
     ],
     [
@@ -30741,7 +30741,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Cao hơn chưa chắc khoẻ, xem thêm màu lá",
-          "en": "Taller is not always healthier, check leaf color"
+          "en": "Taller is not always healthier, check leaf colour"
         }
       }
     ]
@@ -30864,7 +30864,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Biểu đồ đoạn thẳng vẽ bảng giả sử 30, 18, 10 bọt",
@@ -31212,7 +31212,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Nhận biết sốt",
-          "en": "Recognizing fever"
+          "en": "Recognising fever"
         },
         "label": {
           "vi": "Thân nhiệt cao hơn bình thường rõ rệt là dấu hiệu sốt",
@@ -31365,7 +31365,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 6 · Phần trăm",
-          "en": "Math 6 · Percent"
+          "en": "Maths 6 · Percent"
         },
         "label": {
           "vi": "60% tức 6 phần nước trên 10 phần bằng nhau",
@@ -31442,7 +31442,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Phép tính phần trăm giúp ước lượng nhanh lượng nước",
-        "en": "Percentage math lets us quickly estimate total body water"
+        "en": "Percentage maths lets us quickly estimate total body water"
       }
     ]
   ],
@@ -31532,7 +31532,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 7 · Biểu đồ",
-          "en": "Math 7 · Chart"
+          "en": "Maths 7 · Chart"
         },
         "label": {
           "vi": "Biểu đồ cột đếm số nguyên tố ở mỗi mức hoá trị",
@@ -31558,7 +31558,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "badge": {
           "vi": "Toán 7 · Kiểm đếm",
-          "en": "Math 7 · Tally"
+          "en": "Maths 7 · Tally"
         },
         "label": {
           "vi": "Mức III và IV mỗi mức chỉ có đúng một nguyên tố",
@@ -31572,7 +31572,7 @@ window.KL.synthesisContent = [
         "tone": "rose",
         "badge": {
           "vi": "Toán 7 · Nhận xét",
-          "en": "Math 7 · Insight"
+          "en": "Maths 7 · Insight"
         },
         "label": {
           "vi": "Nhóm hoá trị thấp I, II đông hơn nhóm III, IV",
@@ -31699,7 +31699,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         },
         "label": {
           "vi": "Ba mức: chắc chắn, có thể, không thể",
@@ -31866,7 +31866,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 7 · Trục số",
-          "en": "Math 7 · Number line"
+          "en": "Maths 7 · Number line"
         },
         "label": {
           "vi": "Đi sang phải +8 rồi lùi trái −8 về đúng gốc 0",
@@ -31892,7 +31892,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 7 · Số đối",
-          "en": "Math 7 · Opposites"
+          "en": "Maths 7 · Opposites"
         },
         "label": {
           "vi": "Tổng hai số đối nhau bằng 0, (+8) + (−8) = 0",
@@ -31998,7 +31998,7 @@ window.KL.synthesisContent = [
   "home": "m7-proportion",
   "title": {
     "vi": "Pha phân bón lá với nhiều nước hơn thì giữ đúng tỉ lệ ra sao?",
-    "en": "How do you keep the right ratio when mixing foliar fertilizer with more water?"
+    "en": "How do you keep the right ratio when mixing foliar fertiliser with more water?"
   },
   "rows": [
     [
@@ -32037,7 +32037,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Giả sử nhãn ghi pha 10 g phân với 5 lít nước",
-          "en": "Suppose a label says mix 10 g fertilizer in 5 L water"
+          "en": "Suppose a label says mix 10 g fertiliser in 5 L water"
         }
       }
     ],
@@ -32077,7 +32077,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Theo mẫu giả sử, nhân lượng phân cùng số lần tăng nước",
-          "en": "With the sample ratio, multiply fertilizer by the same factor as water"
+          "en": "With the sample ratio, multiply fertiliser by the same factor as water"
         }
       }
     ]
@@ -32090,7 +32090,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Bón phân qua lá cần pha đúng theo hướng dẫn định mức",
-        "en": "Foliar feeding requires mixing fertilizer according to a set guide"
+        "en": "Foliar feeding requires mixing fertiliser according to a set guide"
       }
     ],
     [
@@ -32100,7 +32100,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Đổi lượng nước thì phải tính lại lượng phân cho tương ứng",
-        "en": "Changing the water amount means recalculating the matching fertilizer amount"
+        "en": "Changing the water amount means recalculating the matching fertiliser amount"
       }
     ],
     [
@@ -32120,12 +32120,12 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Tăng nước phải tăng phân theo cùng tỉ lệ để giữ nồng độ an toàn. Pha quá loãng cây thiếu khoáng, pha quá đặc dễ hại lá.",
-    "en": "Keep fertilizer and water in the same ratio as volume grows. Too dilute starves plants of minerals; too strong can burn leaves."
+    "en": "Keep fertiliser and water in the same ratio as volume grows. Too dilute starves plants of minerals; too strong can burn leaves."
   },
   "check": {
     "question": {
       "vi": "Cần pha 6 g phân bón lá vào 3 lít nước để đạt nồng độ chất khoáng an toàn. Bác Hùng pha 36 g vào 12 lít nước. Dựa vào tỉ lệ thức và nồng độ dung dịch, cách pha này gây vấn đề gì cho cây?",
-      "en": "Foliar fertilizer requires mixing 6 g into 3 liters of water for a safe mineral concentration. Mr. Hung mixes 36 g into 12 liters of water. Based on proportions and solution concentration, what problem does this mixture cause for the plants?"
+      "en": "Foliar fertiliser requires mixing 6 g into 3 litres of water for a safe mineral concentration. Mr. Hung mixes 36 g into 12 litres of water. Based on proportions and solution concentration, what problem does this mixture cause for the plants?"
     },
     "choices": [
       {
@@ -32140,12 +32140,12 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Theo tỉ lệ thức 6 : 3 = x : 12, bình 12 lít nước chỉ cần 6 × 12 : 3 = 24 g phân. Bác Hùng cho 36 g (nhiều hơn 24 g) nên nồng độ quá đặc, dễ gây cháy lá và hại cây; không phải quá loãng.",
-      "en": "By the proportion 6 : 3 = x : 12, 12 liters of water require only 6 × 12 ÷ 3 = 24 g of fertilizer. Adding 36 g (more than 24 g) makes the solution too concentrated, which can burn leaves and harm the plants rather than being too dilute."
+      "en": "By the proportion 6 : 3 = x : 12, 12 litres of water require only 6 × 12 ÷ 3 = 24 g of fertiliser. Adding 36 g (more than 24 g) makes the solution too concentrated, which can burn leaves and harm the plants rather than being too dilute."
     }
   },
   "apply": {
     "vi": "Khi pha phân bón lá, dung dịch sát khuẩn hay siro cho bình lớn hơn, luôn nhân cả hai lượng theo cùng tỉ lệ trên bao bì.",
-    "en": "When scaling up foliar fertilizer, disinfectant, or syrup for a larger container, multiply both amounts by the same ratio on the label."
+    "en": "When scaling up foliar fertiliser, disinfectant, or syrup for a larger container, multiply both amounts by the same ratio on the label."
   },
   "video": {
     "title": {
@@ -32367,7 +32367,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Mỗi nguyên tố trong chu kì 3 ứng với một kết quả",
@@ -32393,7 +32393,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Xác suất bằng số kết quả thuận lợi chia tổng số kết quả",
@@ -32407,7 +32407,7 @@ window.KL.synthesisContent = [
         "tone": "rose",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Có 3 kim loại trong 8 nguyên tố, xác suất là 3/8",
@@ -32479,7 +32479,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Nhờ phân nhóm rõ trong bảng tuần hoàn, người ta chọn nhôm (Al) nhẹ làm vỏ lon và khí hiếm argon (Ar) trơ để nạp vào bóng đèn sợi đốt.",
-    "en": "Clear periodic table groupings guide everyday uses, from lightweight aluminum (Al) for drink cans to inert argon (Ar) inside light bulbs."
+    "en": "Clear periodic table groupings guide everyday uses, from lightweight aluminium (Al) for drink cans to inert argon (Ar) inside light bulbs."
   },
   "video": {
     "title": {
@@ -32534,7 +32534,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Chọn ngẫu nhiên 1 cây có 10 kết quả đồng khả năng",
@@ -32587,7 +32587,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Màu lá xanh phụ thuộc vào lượng đạm cây hút được",
-        "en": "Green leaf color depends on the nitrogen a plant absorbs"
+        "en": "Green leaf colour depends on the nitrogen a plant absorbs"
       },
       {
         "vi": "Mười cây giống cỡ tạo ra 10 khả năng chọn ngang nhau",
@@ -32626,7 +32626,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Sau khi bón bổ sung chất khoáng đạm giúp cây con tạo chất diệp lục, có 1 cây lá vàng hồi xanh và người trồng thêm 2 cây lá xanh mới vào luống. Chọn ngẫu nhiên một cây trong luống, xác suất của biến cố chọn được cây lá xanh khoẻ mạnh là bao nhiêu?",
-      "en": "After adding nitrogen mineral fertilizer to help the seedlings produce chlorophyll, 1 yellow-leafed seedling turns green again and 2 new green-leafed seedlings are planted in the bed. If one seedling is chosen at random, what is the probability of selecting a healthy green-leafed seedling?"
+      "en": "After adding nitrogen mineral fertiliser to help the seedlings produce chlorophyll, 1 yellow-leafed seedling turns green again and 2 new green-leafed seedlings are planted in the bed. If one seedling is chosen at random, what is the probability of selecting a healthy green-leafed seedling?"
     },
     "choices": [
       {
@@ -32646,7 +32646,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Nông dân kiểm tra ngẫu nhiên vài cây trong vườn để ước lượng tỉ lệ cây vàng lá thiếu đạm, từ đó bón phân đúng lượng và tránh lãng phí.",
-    "en": "Farmers inspect random seedlings across a bed to estimate nitrogen deficiency rates, applying just enough fertilizer without waste."
+    "en": "Farmers inspect random seedlings across a bed to estimate nitrogen deficiency rates, applying just enough fertiliser without waste."
   },
   "video": {
     "title": {
@@ -32868,7 +32868,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         },
         "label": {
           "vi": "Giả sử hai bông 1 200 và 850 hạt",
@@ -33035,7 +33035,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         },
         "label": {
           "vi": "Tìm phần nhiều hơn bằng phép trừ",
@@ -33061,7 +33061,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         },
         "label": {
           "vi": "Lấy 3 100 trừ 2 500 bằng 600",
@@ -33075,7 +33075,7 @@ window.KL.synthesisContent = [
         "tone": "rose",
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         },
         "label": {
           "vi": "Tháng này thu gom nhiều hơn 600 chai",
@@ -33202,7 +33202,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Dựng biểu đồ cột biểu diễn hoá trị của năm nguyên tố",
@@ -33228,7 +33228,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Mỗi cột cao đúng bằng số nguyên tử H trong công thức",
@@ -33242,7 +33242,7 @@ window.KL.synthesisContent = [
         "tone": "rose",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Hoá trị đọc được từ I đến IV, bằng số nguyên tử H",
@@ -33369,7 +33369,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "So sánh 90 > 60 > 30 phút",
@@ -33628,7 +33628,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Bếp có 7 thìa cán gỗ, 4 xoong cán nhựa và 3 thìa cán nhôm. Hỏi có mấy dụng cụ cán dẫn nhiệt kém giúp cầm đỡ nóng tay?",
-      "en": "A kitchen has 7 wooden-handled spoons, 4 plastic-handled pots, and 3 aluminum-handled spoons. How many tools have poor heat-conducting handles that keep hands cooler?"
+      "en": "A kitchen has 7 wooden-handled spoons, 4 plastic-handled pots, and 3 aluminium-handled spoons. How many tools have poor heat-conducting handles that keep hands cooler?"
     },
     "choices": [
       {
@@ -33643,7 +33643,7 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Gỗ, nhựa dẫn nhiệt kém; nhôm dẫn nhiệt tốt nên loại 3 thìa nhôm. Ta cộng: 7 + 4 = 11 dụng cụ. Chọn 14 dụng cụ là cộng nhầm cả 3 thìa nhôm.",
-      "en": "Wood and plastic conduct heat poorly, while aluminum conducts heat well, so exclude the 3 aluminum spoons. Add the rest: 7 + 4 = 11 utensils. Choosing 14 utensils mistakenly includes the 3 aluminum spoons."
+      "en": "Wood and plastic conduct heat poorly, while aluminium conducts heat well, so exclude the 3 aluminium spoons. Add the rest: 7 + 4 = 11 utensils. Choosing 14 utensils mistakenly includes the 3 aluminium spoons."
     }
   },
   "apply": {
@@ -33870,7 +33870,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Cả hình tròn ứng với 100%, tức góc 360°",
@@ -34538,7 +34538,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Biểu đồ cột kép đặt cột nghỉ cạnh cột sau khi chạy",
@@ -35039,7 +35039,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Cộng ba số thập phân 2,4 + 2,6 + 2,5 = 7,5",
@@ -35206,7 +35206,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Biểu thức ước lượng nước W = 30 · m (ml)",
@@ -35338,7 +35338,7 @@ window.KL.synthesisContent = [
   "grade": 3,
   "title": {
     "vi": "Ngồi nghỉ hay đá bóng có số nhịp tim lớn hơn?",
-    "en": "Does resting or soccer give more heartbeats per hour?"
+    "en": "Does resting or football give more heartbeats per hour?"
   },
   "rows": [
     [
@@ -35377,7 +35377,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Nghỉ 4 800 lần, đá bóng 7 200 lần",
-          "en": "Rest 4,800 beats, soccer 7,200 beats"
+          "en": "Rest 4,800 beats, football 7,200 beats"
         }
       }
     ],
@@ -35417,7 +35417,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Đá bóng 7 200 lần, lớn hơn 4 800",
-          "en": "Soccer gives 7,200 beats, more than 4,800"
+          "en": "Football gives 7,200 beats, more than 4,800"
         }
       }
     ]
@@ -35426,7 +35426,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Khi đá bóng cơ thể cần thêm máu",
-        "en": "Playing soccer makes the body need more blood"
+        "en": "Playing football makes the body need more blood"
       },
       {
         "vi": "Đếm nhịp tim co bóp trong 1 giờ",
@@ -35446,7 +35446,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Số nhịp lúc đá bóng vượt lúc nghỉ",
-        "en": "Soccer heartbeats exceed resting heartbeats each hour"
+        "en": "Football heartbeats exceed resting heartbeats each hour"
       },
       {
         "vi": "Nên 7 200 lớn hơn 4 800",
@@ -35460,7 +35460,7 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Tim co bóp đẩy máu đi khắp cơ thể. Khi con chạy nhảy hay đá bóng, tim đập nhanh hơn lúc ngồi nghỉ nên số nhịp tim lớn hơn.",
-    "en": "Your heart pumps blood through your body. When you run or play soccer, it beats faster than when resting, giving a higher count."
+    "en": "Your heart pumps blood through your body. When you run or play football, it beats faster than when resting, giving a higher count."
   },
   "check": {
     "question": {
@@ -35544,7 +35544,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "So phần thiếu với mốc 500 g ghi trên bao bì",
-          "en": "Compare the missing amount to the labeled 500 g"
+          "en": "Compare the missing amount to the labelled 500 g"
         }
       }
     ],
@@ -35603,7 +35603,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Lấy mức 500 g trừ số đọc 490 g trên mặt cân",
-        "en": "Subtract the 490 g scale reading from the labeled 500 g"
+        "en": "Subtract the 490 g scale reading from the labelled 500 g"
       },
       {
         "vi": "Lập tỉ số phần trăm 10 / 500 nhân 100 %",
@@ -35874,7 +35874,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         },
         "label": {
           "vi": "Giả sử A chia mỗi 20 phút, B chia mỗi 30 phút",
@@ -36173,7 +36173,7 @@ window.KL.synthesisContent = [
   "grade": 8,
   "title": {
     "vi": "Hai khối nhôm, sắt cùng thể tích nặng tổng 1 050 g, mỗi khối lớn mấy cm³?",
-    "en": "Equal-volume aluminum and iron blocks weigh 1,050 g in total, what is each volume?"
+    "en": "Equal-volume aluminium and iron blocks weigh 1,050 g in total, what is each volume?"
   },
   "rows": [
     [
@@ -36186,7 +36186,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Cân hai khối nhôm, sắt đặc cùng cỡ được 1 050 g",
-          "en": "Weighing equal-sized solid aluminum and iron blocks gives 1,050 g"
+          "en": "Weighing equal-sized solid aluminium and iron blocks gives 1,050 g"
         }
       }
     ],
@@ -36200,7 +36200,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Khối lượng riêng nhôm 2,7 g/cm³, sắt 7,8 g/cm³",
-          "en": "Aluminum density is 2.7 g/cm³, iron is 7.8 g/cm³"
+          "en": "Aluminium density is 2.7 g/cm³, iron is 7.8 g/cm³"
         }
       },
       {
@@ -36208,7 +36208,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         },
         "label": {
           "vi": "Gọi V là thể tích mỗi khối theo cm³",
@@ -36226,7 +36226,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Khối nhôm nặng 2,7V g, khối sắt nặng 7,8V g",
-          "en": "Aluminum weighs 2.7V g, iron weighs 7.8V g"
+          "en": "Aluminium weighs 2.7V g, iron weighs 7.8V g"
         }
       },
       {
@@ -36252,7 +36252,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Mỗi khối nhôm, sắt có thể tích 100 cm³",
-          "en": "Each aluminum and iron block has a volume of 100 cm³"
+          "en": "Each aluminium and iron block has a volume of 100 cm³"
         }
       }
     ]
@@ -36261,7 +36261,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Hai khối đặc bằng nhôm, sắt có khối lượng riêng khác nhau",
-        "en": "Two solid aluminum and iron blocks have different densities"
+        "en": "Two solid aluminium and iron blocks have different densities"
       },
       {
         "vi": "Hai khối cùng cỡ nên đặt chung một ẩn thể tích",
@@ -36300,7 +36300,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Cùng khối nhôm (2,7 g/cm³) và sắt (7,8 g/cm³) đặc cùng thể tích V có tổng khối lượng 525 g thì V bằng bao nhiêu?",
-      "en": "If solid aluminum (2.7 g/cm³) and iron (7.8 g/cm³) blocks of equal volume V weigh 525 g in total, what is V?"
+      "en": "If solid aluminium (2.7 g/cm³) and iron (7.8 g/cm³) blocks of equal volume V weigh 525 g in total, what is V?"
     },
     "choices": [
       {
@@ -36320,7 +36320,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Kỹ sư cơ khí dựa vào khối lượng riêng của nhôm và sắt để tính trước khối lượng khung xe và chọn vật liệu vừa bền vừa nhẹ.",
-    "en": "Mechanical engineers use the densities of aluminum and iron to estimate frame weight and choose strong yet lightweight materials."
+    "en": "Mechanical engineers use the densities of aluminium and iron to estimate frame weight and choose strong yet lightweight materials."
   },
   "video": {
     "title": {
@@ -36542,7 +36542,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 6",
-          "en": "Math 6"
+          "en": "Maths 6"
         },
         "label": {
           "vi": "Tìm phân số của một số, lấy số đó nhân phân số",
@@ -36876,7 +36876,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Trên trục số, nhiệt độ −218 °C nằm bên trái −183 °C",
@@ -36902,7 +36902,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Phép trừ (−183) − (−218) đổi thành −183 + 218",
@@ -37043,7 +37043,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Luỹ thừa cơ số 10 viết gọn tích nhiều thừa số 10",
@@ -37106,7 +37106,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Nhân 0,1 với 1 000 để đổi milimet sang micromet",
-        "en": "Multiply 0.1 by 1,000 to convert millimeters to micrometers"
+        "en": "Multiply 0.1 by 1,000 to convert millimetres to micrometers"
       },
       {
         "vi": "Tách 100 thành tích của hai thừa số 10",
@@ -37135,7 +37135,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Dưới kính hiển vi, một dải mô thực vật gồm nhiều tế bào nối tiếp dài đúng một xentimét. Đổi sang micromet (đơn vị đo kích thước tế bào) rồi viết dưới dạng luỹ thừa cơ số mười, số mũ là bao nhiêu?",
-      "en": "Under a microscope, a strip of plant tissue made of cells lined up end-to-end is exactly one centimeter long. Converting this to micrometers (the unit for cell size) and writing it as a power of ten, what is the exponent?"
+      "en": "Under a microscope, a strip of plant tissue made of cells lined up end-to-end is exactly one centimetre long. Converting this to micrometers (the unit for cell size) and writing it as a power of ten, what is the exponent?"
     },
     "choices": [
       {
@@ -37150,7 +37150,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Ta có 1 cm = 10 mm, mà mỗi milimét bằng 1 000 micromet nên 1 cm = 10 000 µm = 10⁴ µm, suy ra số mũ là 4. Chọn số mũ là 5 là do đổi nhầm 1 cm thành 100 mm hoặc đếm thừa một chữ số 0 khi viết luỹ thừa.",
-      "en": "Since 1 cm = 10 mm and each millimeter equals 1,000 micrometers, 1 cm = 10,000 µm = 10⁴ µm, giving an exponent of 4. Choosing 5 comes from mistakenly converting 1 cm to 100 mm or counting an extra zero in the power of ten."
+      "en": "Since 1 cm = 10 mm and each millimetre equals 1,000 micrometers, 1 cm = 10,000 µm = 10⁴ µm, giving an exponent of 4. Choosing 5 comes from mistakenly converting 1 cm to 100 mm or counting an extra zero in the power of ten."
     }
   },
   "apply": {
@@ -37210,7 +37210,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 8 · Lập phương trình",
-          "en": "Math 8 · Word problems"
+          "en": "Maths 8 · Word problems"
         },
         "label": {
           "vi": "Gọi A nặng x N thì B nặng x − 100 N",
@@ -37355,7 +37355,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Hơi nước gặp lạnh đông thành tinh thể băng lục giác đều",
-          "en": "Cold water vapor freezes into a regular hexagonal ice crystal"
+          "en": "Cold water vapour freezes into a regular hexagonal ice crystal"
         }
       }
     ],
@@ -37369,7 +37369,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Hơi nước chuyển sang thể rắn tạo lõi lục giác đều",
-          "en": "Water vapor turns solid and forms a regular hexagonal core"
+          "en": "Water vapour turns solid and forms a regular hexagonal core"
         }
       },
       {
@@ -37430,7 +37430,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Hạ nhiệt độ làm hơi nước đông lại thành tinh thể băng",
-        "en": "Cooling freezes water vapor into a solid ice crystal"
+        "en": "Cooling freezes water vapour into a solid ice crystal"
       },
       {
         "vi": "Xét dạng hình học của tinh thể băng lục giác đều",
@@ -37464,12 +37464,12 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Hơi nước gặp lạnh kết tinh thành tinh thể băng lục giác đều. Cấu trúc này có 6 trục đối xứng qua cặp đỉnh và trung điểm cạnh đối.",
-    "en": "Water vapor freezes into a regular hexagonal ice crystal. It has 6 symmetry lines through opposite vertices and side midpoints."
+    "en": "Water vapour freezes into a regular hexagonal ice crystal. It has 6 symmetry lines through opposite vertices and side midpoints."
   },
   "check": {
     "question": {
       "vi": "Một tinh thể băng hình lục giác đều hình thành khi hơi nước gặp lạnh đông sang thể rắn. Nếu một góc chạm vật ấm trên 0 °C làm nóng chảy đều riêng 1 đỉnh đó thành nước lỏng, phần thể rắn còn lại có mấy trục đối xứng?",
-      "en": "A regular hexagonal ice crystal forms when water vapor freezes into a solid in the cold. If one corner touches a warm object above 0 °C and melts just that 1 vertex evenly into liquid water, how many axes of symmetry does the remaining solid have?"
+      "en": "A regular hexagonal ice crystal forms when water vapour freezes into a solid in the cold. If one corner touches a warm object above 0 °C and melts just that 1 vertex evenly into liquid water, how many axes of symmetry does the remaining solid have?"
     },
     "choices": [
       {
@@ -37489,7 +37489,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Trong khoa học vật liệu, phân tích trục đối xứng của tinh thể giúp dự đoán cách chất rắn kết tinh và chịu lực.",
-    "en": "In materials science, analyzing crystal symmetry axes helps predict how solids crystallize and respond to stress."
+    "en": "In materials science, analysing crystal symmetry axes helps predict how solids crystallise and respond to stress."
   },
   "video": {
     "title": {
@@ -37818,7 +37818,7 @@ window.KL.synthesisContent = [
     "correct": 1,
     "why": {
       "vi": "Ta có p₁/p₃ = (F / S) ÷ (F / (3S)) = (F / S) · (3S / F) = 3 sau khi rút gọn F và S vì F > 0, S > 0. Chọn 1/3 là sai do tính ngược tỉ số p₃/p₁ hoặc quên đảo ngược phân thức F / (3S) khi chia.",
-      "en": "We get p₁/p₃ = (F / S) ÷ (F / (3S)) = (F / S) · (3S / F) = 3 after canceling F and S since F > 0, S > 0. Choosing 1/3 comes from computing the inverted ratio p₃/p₁ or forgetting to invert F / (3S) when dividing."
+      "en": "We get p₁/p₃ = (F / S) ÷ (F / (3S)) = (F / S) · (3S / F) = 3 after cancelling F and S since F > 0, S > 0. Choosing 1/3 comes from computing the inverted ratio p₃/p₁ or forgetting to invert F / (3S) when dividing."
     }
   },
   "apply": {
@@ -37878,7 +37878,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán 6 · Phần trăm",
-          "en": "Math 6 · Percent"
+          "en": "Maths 6 · Percent"
         },
         "label": {
           "vi": "Cả đĩa là 100 %, nửa đĩa ứng với phân số 1/2",
@@ -38380,7 +38380,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Tính phân số a/b của N bằng phép nhân (a/b) · N",
@@ -38680,7 +38680,7 @@ window.KL.synthesisContent = [
   "grade": 8,
   "title": {
     "vi": "Khối lượng hộp nhôm theo đơn thức tính ra sao?",
-    "en": "How is aluminum box mass computed with monomials?"
+    "en": "How is aluminium box mass computed with monomials?"
   },
   "rows": [
     [
@@ -38693,7 +38693,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Khối hộp nhôm có ba cạnh chứa biến x",
-          "en": "Aluminum box with three sides in x"
+          "en": "Aluminium box with three sides in x"
         }
       }
     ],
@@ -38707,7 +38707,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Nhôm nguyên chất có khối lượng riêng 2,7 g/cm³",
-          "en": "Pure aluminum has density 2.7 g/cm³"
+          "en": "Pure aluminium has density 2.7 g/cm³"
         }
       },
       {
@@ -38768,7 +38768,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Mỗi xăng-ti-mét khối nhôm nặng đúng 2,7 gam",
-        "en": "Every cubic centimeter of aluminum weighs 2.7 grams"
+        "en": "Every cubic centimetre of aluminium weighs 2.7 grams"
       },
       {
         "vi": "Nhân hệ số với nhau rồi nhân lũy thừa cùng cơ số",
@@ -38792,7 +38792,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Thay giả sử x = 2 cm thì khối nhôm nặng 86,4 g",
-        "en": "Substituting assumed x = 2 cm gives an aluminum mass of 86.4 g"
+        "en": "Substituting assumed x = 2 cm gives an aluminium mass of 86.4 g"
       }
     ]
   ],
@@ -38808,7 +38808,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Hai khối hộp đặc có cùng kích thước x cm, 3x cm và 10 cm, một khối bằng nhôm nguyên chất và một khối bằng sắt (7,8 g/cm³). Khối nào nặng hơn và nặng hơn bao nhiêu gam?",
-      "en": "Two solid boxes share dimensions x cm, 3x cm, and 10 cm, one made of pure aluminum and one of iron (7.8 g/cm³). Which block is heavier and by how many grams?"
+      "en": "Two solid boxes share dimensions x cm, 3x cm, and 10 cm, one made of pure aluminium and one of iron (7.8 g/cm³). Which block is heavier and by how many grams?"
     },
     "choices": [
       {
@@ -38823,7 +38823,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Cùng thể tích V = x · 3x · 10 = 30x² cm³, sắt có khối lượng riêng 7,8 g/cm³ lớn hơn nhôm (2,7 g/cm³) nên khối sắt nặng hơn (7,8 − 2,7) · 30x² = 153x² g. Chọn 234x² g là tính cả khối lượng khối sắt mà quên trừ phần khối lượng khối nhôm (81x² g).",
-      "en": "At equal volume V = x · 3x · 10 = 30x² cm³, iron has greater density (7.8 g/cm³) than aluminum (2.7 g/cm³), so the iron block is heavier by (7.8 − 2.7) · 30x² = 153x² g. Choosing 234x² g gives the iron block's full mass without subtracting the aluminum block (81x² g)."
+      "en": "At equal volume V = x · 3x · 10 = 30x² cm³, iron has greater density (7.8 g/cm³) than aluminium (2.7 g/cm³), so the iron block is heavier by (7.8 − 2.7) · 30x² = 153x² g. Choosing 234x² g gives the iron block's full mass without subtracting the aluminium block (81x² g)."
     }
   },
   "apply": {
@@ -38999,7 +38999,7 @@ window.KL.synthesisContent = [
   "grade": 3,
   "title": {
     "vi": "Đỉnh Phan-xi-păng cao hơn đồi giả sử mấy mét?",
-    "en": "How many meters higher is Fansipan than the hill?"
+    "en": "How many metres higher is Fansipan than the hill?"
   },
   "rows": [
     [
@@ -39127,7 +39127,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Bảng ghi hai độ cao 2 819 m và 95 m nhưng mất tên một đỉnh núi và một đỉnh đồi. Đồi cao bao nhiêu và thấp hơn núi bao nhiêu mét?",
-      "en": "A table lists 2,819 m and 95 m for a mountain peak and a hill top, but the names are missing. How high is the hill and how many meters lower than the mountain?"
+      "en": "A table lists 2,819 m and 95 m for a mountain peak and a hill top, but the names are missing. How high is the hill and how many metres lower than the mountain?"
     },
     "choices": [
       {
@@ -39631,7 +39631,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Nhôm Al có hoá trị III, clo Cl có hoá trị I. Công thức hoá học của hợp chất tạo bởi Al với Cl là gì?",
-      "en": "Aluminum Al has valence III and chlorine Cl has valence I. What is the chemical formula of the compound formed by Al with Cl?"
+      "en": "Aluminium Al has valence III and chlorine Cl has valence I. What is the chemical formula of the compound formed by Al with Cl?"
     },
     "choices": [
       {
@@ -39651,7 +39651,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Quy tắc hoá trị giúp học sinh đọc hiểu đúng công thức ghi trên bao phân bón, thuốc sát trùng hay nhãn hoá chất phòng thí nghiệm.",
-    "en": "The valence rule helps students read chemical formulas accurately on fertilizer bags, disinfectants, and science lab bottles."
+    "en": "The valence rule helps students read chemical formulas accurately on fertiliser bags, disinfectants, and science lab bottles."
   },
   "video": {
     "title": {
@@ -39874,7 +39874,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán dữ liệu",
-          "en": "Data math"
+          "en": "Data maths"
         },
         "label": {
           "vi": "Lập bảng số liệu electron lớp ngoài cùng theo từng nguyên tố",
@@ -40714,7 +40714,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Tăng đều mỗi mét",
-          "en": "Steady per meter"
+          "en": "Steady per metre"
         },
         "label": {
           "vi": "Mỗi 1 m độ sâu h góp thêm 10 000 Pa đều đặn",
@@ -40771,7 +40771,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Chia cho 10 để tìm mức tăng áp suất mỗi mét",
-        "en": "Divide by 10 to find the pressure gain per meter"
+        "en": "Divide by 10 to find the pressure gain per metre"
       }
     ],
     [
@@ -41218,7 +41218,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Một ngày đêm gồm đúng 24 giờ",
@@ -41525,7 +41525,7 @@ window.KL.synthesisContent = [
   "grade": 8,
   "title": {
     "vi": "Vì sao đèn pin lắp nhiều pin nối tiếp lại sáng mạnh?",
-    "en": "Why does a flashlight with series batteries shine brighter?"
+    "en": "Why does a torch with series batteries shine brighter?"
   },
   "rows": [
     [
@@ -41538,7 +41538,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Đèn pin lớn xếp bốn viên pin nối đuôi nhau",
-          "en": "Bright flashlights stack four batteries end to end inside"
+          "en": "Bright torches stack four batteries end to end inside"
         }
       }
     ],
@@ -41671,12 +41671,12 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Đảo ngược một pin làm hai pin đẩy dòng điện ngược chiều nhau nên hiệu điện thế tổng triệt tiêu về gần 0 V (1,5 − 1,5 = 0 V), bóng đèn gần như không sáng. Chọn phải sai vì chỉ khi ghép nối tiếp cùng chiều thì hiệu điện thế mới cộng thành 3 V.",
-      "en": "Reversing one battery makes the two 1.5 V cells push in opposite directions, canceling their voltages to about 0 V (1.5 − 1.5 = 0 V), so the bulb barely lights. The right option is wrong because voltages add to 3 V only when aligned in series."
+      "en": "Reversing one battery makes the two 1.5 V cells push in opposite directions, cancelling their voltages to about 0 V (1.5 − 1.5 = 0 V), so the bulb barely lights. The right option is wrong because voltages add to 3 V only when aligned in series."
     }
   },
   "apply": {
     "vi": "Đèn pin gia đình thường lắp hai hoặc ba viên pin nối tiếp theo đúng dấu cộng trừ để đạt đủ hiệu điện thế cho bóng sáng rõ.",
-    "en": "Household flashlights stack two or three batteries in series matching plus to minus to supply enough voltage for a bright beam."
+    "en": "Household torches stack two or three batteries in series matching plus to minus to supply enough voltage for a bright beam."
   },
   "video": {
     "title": {
@@ -42073,7 +42073,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Dây dọi treo quả nặng luôn chỉ phương thẳng đứng",
@@ -42099,7 +42099,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Thành nghiêng tạo góc nhọn hay tù với mặt nước",
@@ -43044,7 +43044,7 @@ window.KL.synthesisContent = [
   "home": "p7-magnet",
   "title": {
     "vi": "Sao nam châm hút lon sắt mà bỏ lại lon nhôm?",
-    "en": "Why does a magnet lift steel cans but leave aluminum cans?"
+    "en": "Why does a magnet lift steel cans but leave aluminium cans?"
   },
   "rows": [
     [
@@ -43079,7 +43079,7 @@ window.KL.synthesisContent = [
       {
         "label": {
           "vi": "Vỏ lon sắt chứa nguyên tố Fe, lon nhôm chứa Al",
-          "en": "Steel cans contain Fe while aluminum cans contain Al"
+          "en": "Steel cans contain Fe while aluminium cans contain Al"
         },
         "lesson": "c7-elements",
         "tone": "mint"
@@ -43087,7 +43087,7 @@ window.KL.synthesisContent = [
       {
         "label": {
           "vi": "Sắt bị lực từ hút mạnh, còn nhôm không bị hút",
-          "en": "Iron feels strong magnetic pull while aluminum does not"
+          "en": "Iron feels strong magnetic pull while aluminium does not"
         },
         "lesson": "p7-magnet",
         "tone": "blue"
@@ -43097,7 +43097,7 @@ window.KL.synthesisContent = [
       {
         "label": {
           "vi": "Nam châm nhấc lon sắt lên, để lại lon nhôm",
-          "en": "The magnet lifts steel cans and leaves aluminum cans behind"
+          "en": "The magnet lifts steel cans and leaves aluminium cans behind"
         },
         "lesson": "p7-magnet",
         "tone": "gold"
@@ -43142,7 +43142,7 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Nam châm chỉ hút vật liệu từ gồm sắt, nickel và cobalt. Nhờ đặc tính này, lực từ dễ dàng tách vật chứa sắt ra khỏi nhôm hay nhựa.",
-    "en": "Magnets attract only magnetic materials: iron, nickel, and cobalt. This property lets magnetic force cleanly separate steel from aluminum."
+    "en": "Magnets attract only magnetic materials: iron, nickel, and cobalt. This property lets magnetic force cleanly separate steel from aluminium."
   },
   "check": {
     "question": {
@@ -43167,7 +43167,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Nhà máy tái chế đặt băng tải gắn nam châm mạnh để tự động tách vỏ lon sắt thép ra khỏi lon nhôm và rác nhựa.",
-    "en": "Recycling plants use magnetic conveyor belts to automatically separate steel cans from aluminum cans and plastic waste."
+    "en": "Recycling plants use magnetic conveyor belts to automatically separate steel cans from aluminium cans and plastic waste."
   },
   "video": {
     "title": {
@@ -43187,14 +43187,14 @@ window.KL.synthesisContent = [
   "home": "b7-water-nutrients",
   "title": {
     "vi": "Vì sao áo khô sau khi đá bóng lại có vệt trắng mặn?",
-    "en": "Why does a dry soccer jersey have salty white streaks?"
+    "en": "Why does a dry football jersey have salty white streaks?"
   },
   "rows": [
     [
       {
         "label": {
           "vi": "Áo đá bóng khô lại hiện vệt trắng mịn có vị mặn",
-          "en": "Dry soccer jersey shows fine white salty streaks"
+          "en": "Dry football jersey shows fine white salty streaks"
         },
         "tone": "gold",
         "lesson": "b7-water-nutrients"
@@ -43222,7 +43222,7 @@ window.KL.synthesisContent = [
       {
         "label": {
           "vi": "NaCl tan trong nước rồi kết tinh khi nước bay hơi",
-          "en": "NaCl dissolves in water and crystallizes as water evaporates"
+          "en": "NaCl dissolves in water and crystallises as water evaporates"
         },
         "tone": "violet",
         "lesson": "c7-bonds"
@@ -43271,11 +43271,11 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Các ion Na⁺ và Cl⁻ kết tinh thành hạt trắng",
-        "en": "Na⁺ and Cl⁻ ions crystallize into white grains"
+        "en": "Na⁺ and Cl⁻ ions crystallise into white grains"
       },
       {
         "vi": "Muối khoáng mồ hôi đọng lại dọc theo sợi vải",
-        "en": "Sweat mineral salts collect along the fabric fibers"
+        "en": "Sweat mineral salts collect along the fabric fibres"
       }
     ]
   ],
@@ -43285,12 +43285,12 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Mồ hôi chứa nước và muối khoáng hòa tan như NaCl; khi nước bay hơi làm mát cơ thể, muối kết tinh thành vệt trắng mặn.",
-    "en": "Sweat contains water and dissolved mineral salts like NaCl; as water evaporates to cool the body, salts crystallize into white streaks."
+    "en": "Sweat contains water and dissolved mineral salts like NaCl; as water evaporates to cool the body, salts crystallise into white streaks."
   },
   "check": {
     "question": {
       "vi": "Bạn bị tiêu chảy mất nhiều nước. Bác sĩ cho uống dung dịch oresol có muối ăn và đường thay vì chỉ uống nước lọc. Vì sao?",
-      "en": "A student with diarrhea loses a lot of water. The doctor gives oral rehydration solution with salt and sugar instead of plain water alone. Why?"
+      "en": "A student with diarrhoea loses a lot of water. The doctor gives oral rehydration solution with salt and sugar instead of plain water alone. Why?"
     },
     "choices": [
       {
@@ -43305,7 +43305,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Khi tiêu chảy, cơ thể mất cả nước lẫn các ion muối khoáng như Na⁺ và Cl⁻ nên cần dung dịch oresol để bù đồng thời cả hai. Oresol không nhằm tạo vị dễ uống mà để bổ sung điện giải và hỗ trợ cơ thể hấp thu nước.",
-      "en": "During diarrhea, the body loses both water and mineral ions such as Na⁺ and Cl⁻, so oral rehydration solution replaces both together. It is not meant to add flavor, but to restore electrolytes and help the body absorb water."
+      "en": "During diarrhoea, the body loses both water and mineral ions such as Na⁺ and Cl⁻, so oral rehydration solution replaces both together. It is not meant to add flavour, but to restore electrolytes and help the body absorb water."
     }
   },
   "apply": {
@@ -43480,7 +43480,7 @@ window.KL.synthesisContent = [
       {
         "label": {
           "vi": "Cắm cành cần tây có lá vào cốc nước pha màu",
-          "en": "Place a leafy celery stalk in colored water"
+          "en": "Place a leafy celery stalk in coloured water"
         },
         "lesson": "b7-plant-transport",
         "tone": "gold"
@@ -43591,12 +43591,12 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Gió nhẹ làm hơi nước quanh lá khuếch tán nhanh, thúc đẩy lá thoát hơi nước mạnh hơn nên lực kéo nước trong mạch gỗ tăng và tốc độ nước đi lên nhanh hơn. Gió nhẹ ở chỗ thoáng không làm đóng băng hay chặn mạch gỗ mà giúp hơi nước bay đi dễ hơn.",
-      "en": "A gentle breeze disperses water vapor around the leaves, boosting leaf transpiration so the pull in the xylem grows stronger and water climbs faster. A light fan in an airy spot does not freeze or block the xylem, it helps water vapor escape more easily."
+      "en": "A gentle breeze disperses water vapour around the leaves, boosting leaf transpiration so the pull in the xylem grows stronger and water climbs faster. A light fan in an airy spot does not freeze or block the xylem, it helps water vapour escape more easily."
     }
   },
   "apply": {
     "vi": "Cắm hoa hồng trắng vào nước pha màu thực phẩm để qua đêm, cánh hoa đổi màu vì nước màu theo mạch gỗ leo lên tới hoa.",
-    "en": "Placing white flowers in dyed water tints the petals overnight as colored water climbs through the xylem."
+    "en": "Placing white flowers in dyed water tints the petals overnight as coloured water climbs through the xylem."
   },
   "video": {
     "title": {
@@ -43886,7 +43886,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Úp khay thứ ba bằng hộp nhựa trong suốt không màu thay hộp đen. Cây con trong hộp trong suốt thế nào?",
-      "en": "Cover a third tray with a clear colorless plastic box instead of the black box. How do the seedlings inside grow?"
+      "en": "Cover a third tray with a clear colourless plastic box instead of the black box. How do the seedlings inside grow?"
     },
     "choices": [
       {
@@ -43901,7 +43901,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Hộp nhựa trong suốt không màu cho ánh sáng truyền qua, nên cây vẫn nhận đủ sáng để quang hợp và sinh trưởng bình thường với thân ngắn, lá xanh như ngoài sáng. Lựa chọn còn lại sai vì cây chỉ mọc vống dài, thân trắng khi bị hộp đen cản sáng.",
-      "en": "A clear colorless plastic box lets light pass through, so the seedlings still get enough light to photosynthesize and grow normally with short stems and green leaves like in open light. The other choice is wrong because sprouts only grow tall and pale when a black box blocks light."
+      "en": "A clear colourless plastic box lets light pass through, so the seedlings still get enough light to photosynthesize and grow normally with short stems and green leaves like in open light. The other choice is wrong because sprouts only grow tall and pale when a black box blocks light."
     }
   },
   "apply": {
@@ -44142,11 +44142,11 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Trung hoà",
-          "en": "Neutralize"
+          "en": "Neutralise"
         },
         "label": {
           "vi": "Acid phản ứng trung hoà với base tạo ra muối và nước",
-          "en": "Acid reacts with base in neutralization to form salt and water"
+          "en": "Acid reacts with base in neutralisation to form salt and water"
         }
       },
       {
@@ -44172,7 +44172,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Xà phòng loãng trung hoà formic acid giúp vết đốt dịu rát",
-          "en": "Dilute soap neutralizes formic acid so the bite stings less"
+          "en": "Dilute soap neutralises formic acid so the bite stings less"
         }
       }
     ]
@@ -44201,7 +44201,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Phản ứng trung hoà làm giảm mạnh tính acid",
-        "en": "Neutralization greatly lowers the acidity"
+        "en": "Neutralisation greatly lowers the acidity"
       },
       {
         "vi": "Tín hiệu đau rát truyền từ da yếu dần",
@@ -44215,7 +44215,7 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Nọc nhiều loài kiến chứa formic acid gây rát da. Nước xà phòng loãng có tính base trung hoà acid tạo muối và nước, giúp dịu vết đốt.",
-    "en": "Many ant venoms contain formic acid that stings skin. Dilute soapy water is basic and neutralizes the acid, easing pain signals."
+    "en": "Many ant venoms contain formic acid that stings skin. Dilute soapy water is basic and neutralises the acid, easing pain signals."
   },
   "check": {
     "question": {
@@ -44235,7 +44235,7 @@ window.KL.synthesisContent = [
     "correct": 0,
     "why": {
       "vi": "Giấm ăn chứa acetic acid nên không trung hoà được formic acid trong nọc kiến mà còn có thể làm da rát hơn. Lựa chọn phải sai vì chỉ dội dung dịch acid không làm mất tính acid đang kích thích thụ quan cảm giác ở da.",
-      "en": "Vinegar contains acetic acid, so it cannot neutralize the formic acid in ant venom and may irritate the skin further. The right choice is wrong because rinsing with an acidic liquid does not remove the acidity stimulating skin sensory receptors."
+      "en": "Vinegar contains acetic acid, so it cannot neutralise the formic acid in ant venom and may irritate the skin further. The right choice is wrong because rinsing with an acidic liquid does not remove the acidity stimulating skin sensory receptors."
     }
   },
   "apply": {
@@ -44741,7 +44741,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Khi máy bay hạ cánh hoặc đi ô tô đổ đèo cao, nhai kẹo cao su hay nuốt nước bọt giúp mở vòi nhĩ và giảm cảm giác ù tai ngay.",
-    "en": "During airplane landings or steep mountain drives, chewing gum or swallowing opens the Eustachian tube and quickly relieves ear popping."
+    "en": "During aeroplane landings or steep mountain drives, chewing gum or swallowing opens the Eustachian tube and quickly relieves ear popping."
   },
   "video": {
     "title": {
@@ -44908,7 +44908,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Bãi tái chế rác dùng nam châm điện lớn để tách lon sắt, thép ra khỏi lon nhôm và vỏ nhựa vì nhôm không bị nam châm hút.",
-    "en": "Recycling centers use large electromagnets to separate steel and iron cans from aluminum cans and plastic, since aluminum is not magnetic."
+    "en": "Recycling centres use large electromagnets to separate steel and iron cans from aluminium cans and plastic, since aluminium is not magnetic."
   },
   "video": {
     "title": {
@@ -44981,7 +44981,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Vôi tính base trung hoà acid, nâng pH từ 4,5 lên khoảng 6",
-          "en": "Basic lime neutralizes acid, raising pH from 4.5 to about 6"
+          "en": "Basic lime neutralises acid, raising pH from 4.5 to about 6"
         }
       },
       {
@@ -45007,7 +45007,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Vôi trung hoà acid đưa pH lên khoảng 6, khớp khoảng hợp lúa",
-          "en": "Lime neutralizes acid to about pH 6, matching rice's suitable range"
+          "en": "Lime neutralises acid to about pH 6, matching rice's suitable range"
         }
       }
     ]
@@ -45026,7 +45026,7 @@ window.KL.synthesisContent = [
     [
       {
         "vi": "Vôi phản ứng trung hoà lượng acid dư trong đất",
-        "en": "Lime reacts to neutralize excess acid in the soil"
+        "en": "Lime reacts to neutralise excess acid in the soil"
       },
       {
         "vi": "Lúa cần mức pH đất thích hợp để phát triển khoẻ",
@@ -45050,7 +45050,7 @@ window.KL.synthesisContent = [
   },
   "note": {
     "vi": "Vôi có tính base trung hoà acid trong đất chua, đưa pH về khoảng phù hợp để rễ lúa hút dinh dưỡng thuận lợi hơn.",
-    "en": "Basic lime neutralizes acid in sour soil, bringing pH into a suitable range so rice roots absorb nutrients more easily."
+    "en": "Basic lime neutralises acid in sour soil, bringing pH into a suitable range so rice roots absorb nutrients more easily."
   },
   "check": {
     "question": {
@@ -45075,7 +45075,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Nông dân thường rải vôi bột lên ruộng phèn sau khi cày ải để khử chua và cải tạo đất trước vụ gieo sạ mới.",
-    "en": "Farmers spread powdered lime over acidic paddies after plowing to reduce acidity and improve soil before sowing."
+    "en": "Farmers spread powdered lime over acidic paddies after ploughing to reduce acidity and improve soil before sowing."
   },
   "video": {
     "title": {
@@ -45389,7 +45389,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Thay hơi thở bằng không khí từ quả bóng bơm sẵn ngoài trời thổi cùng thời gian vào cốc nước quỳ tím. Quỳ đổi màu nhanh hay chậm hơn so với hơi thở?",
-      "en": "Suppose you replace exhaled breath with outside air from a pre-inflated balloon, blowing for the same time into purple litmus water. Does the litmus change color faster or slower than with breath?"
+      "en": "Suppose you replace exhaled breath with outside air from a pre-inflated balloon, blowing for the same time into purple litmus water. Does the litmus change colour faster or slower than with breath?"
     },
     "choices": [
       {
@@ -45698,7 +45698,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Hạt đang rung kéo hạt bên cạnh rung theo",
-        "en": "Each vibrating particle nudges its neighbor to vibrate"
+        "en": "Each vibrating particle nudges its neighbour to vibrate"
       }
     ],
     [
@@ -45798,7 +45798,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Trời từ 22 °C lên 34 °C rồi xuống 26 °C",
@@ -45824,7 +45824,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Đường nhiệt độ trời uốn cong, đường thân nhiệt gần nằm ngang",
@@ -45965,7 +45965,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Tổng hai cạnh tam giác luôn lớn hơn cạnh còn lại",
@@ -45991,7 +45991,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Đường vòng qua C dài 900 m, hơn đường thẳng 600 m",
@@ -46132,7 +46132,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Mỗi cột, bóng và tia nắng tạo một tam giác vuông",
@@ -46158,7 +46158,7 @@ window.KL.synthesisContent = [
         "tone": "rose",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Hai tam giác vuông bằng nhau theo trường hợp g-c-g",
@@ -46189,7 +46189,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Dựng hình học trên sân",
-        "en": "Modeling the geometry"
+        "en": "Modelling the geometry"
       }
     ],
     [
@@ -46299,7 +46299,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Ba điểm A', J, B không thẳng hàng tạo tam giác A'JB",
@@ -46325,7 +46325,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Tổng hai cạnh JA' + JB lớn hơn A'B",
@@ -46466,7 +46466,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Khối nước trong bể kính có dạng hình hộp chữ nhật",
@@ -46492,7 +46492,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Thể tích V = a×b×h và mặt thoáng S = a×b",
@@ -46510,7 +46510,7 @@ window.KL.synthesisContent = [
         },
         "label": {
           "vi": "Bể 60×25×40 cm chứa 60 lít nước, mặt thoáng 1 500 cm²",
-          "en": "A 60×25×40 cm tank holds 60 liters, surface area 1 500 cm²"
+          "en": "A 60×25×40 cm tank holds 60 litres, surface area 1 500 cm²"
         }
       }
     ]
@@ -46558,7 +46558,7 @@ window.KL.synthesisContent = [
   "check": {
     "question": {
       "vi": "Đổ hết 60 lít nước sang bể đáy 30 cm × 25 cm (nước cao 80 cm), thả cùng số cá, không sục khí. Cá ở bể nào dễ thiếu oxygen hơn?",
-      "en": "Pour all 60 liters into a tank with a 30 cm × 25 cm base (water 80 cm deep), add the same number of fish, with no aerator. In which tank do fish run low on oxygen sooner?"
+      "en": "Pour all 60 litres into a tank with a 30 cm × 25 cm base (water 80 cm deep), add the same number of fish, with no aerator. In which tank do fish run low on oxygen sooner?"
     },
     "choices": [
       {
@@ -46567,13 +46567,13 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Như nhau, vì cùng 60 lít nước",
-        "en": "The same, since both hold 60 liters"
+        "en": "The same, since both hold 60 litres"
       }
     ],
     "correct": 0,
     "why": {
       "vi": "Bể mới vẫn 60 lít, nhưng mặt thoáng chỉ 30 × 25 = 750 cm², bằng nửa bể cũ (1 500 cm²). O₂ hoà vào nước chủ yếu qua mặt thoáng nên bể hẹp bổ sung O₂ chậm, cá dễ thiếu oxygen. Chọn phải sai vì cùng thể tích không có tốc độ hoà tan O₂ như nhau.",
-      "en": "The new tank still holds 60 liters, but its surface area is only 30 × 25 = 750 cm², half the old tank's (1,500 cm²). Since O₂ dissolves into water mainly through the surface, the narrow tank replenishes O₂ more slowly, leaving fish short of oxygen. The right choice is wrong because equal volumes do not mean equal O₂ dissolution rates."
+      "en": "The new tank still holds 60 litres, but its surface area is only 30 × 25 = 750 cm², half the old tank's (1,500 cm²). Since O₂ dissolves into water mainly through the surface, the narrow tank replenishes O₂ more slowly, leaving fish short of oxygen. The right choice is wrong because equal volumes do not mean equal O₂ dissolution rates."
     }
   },
   "apply": {
@@ -46633,7 +46633,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Từ điểm A tới đường thẳng, đường vuông góc AH ngắn nhất",
@@ -46745,7 +46745,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Khi băng qua đường tại vạch kẻ cho người đi bộ, đi vuông góc với lề đường giúp sang bên kia nhanh và an toàn nhất thay vì đi chéo.",
-    "en": "Crossing a street at a crosswalk perpendicular to the curb gets you to the other side faster and more safely than walking diagonally."
+    "en": "Crossing a street at a crosswalk perpendicular to the kerb gets you to the other side faster and more safely than walking diagonally."
   },
   "video": {
     "title": {
@@ -46800,7 +46800,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Xếp 4 tấm vuông thành 2 hàng đều",
@@ -46826,7 +46826,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Bốn tấm ghép khít thành mái vuông kín",
@@ -46967,7 +46967,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 7 · Đẳng thức",
-          "en": "Math 7 · Equation"
+          "en": "Maths 7 · Equation"
         },
         "label": {
           "vi": "Chia hai vế đẳng thức cho cùng một số khác 0",
@@ -46993,7 +46993,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán 7 · Chia vế",
-          "en": "Math 7 · Divide"
+          "en": "Maths 7 · Divide"
         },
         "label": {
           "vi": "Chia hai vế cho 2 (2 ≠ 0) nên a = 3",
@@ -47079,7 +47079,7 @@ window.KL.synthesisContent = [
   },
   "apply": {
     "vi": "Khi đọc nhãn phân bón hay hoá chất gia dụng như CaO hay MgO, ta có thể kiểm tra nhanh hoá trị kim loại bằng quy tắc hoá trị.",
-    "en": "When reading fertilizer or household chemical labels like CaO or MgO, you can quickly verify a metal's valence using the valence rule."
+    "en": "When reading fertiliser or household chemical labels like CaO or MgO, you can quickly verify a metal's valence using the valence rule."
   },
   "video": {
     "title": {
@@ -47301,7 +47301,7 @@ window.KL.synthesisContent = [
         "tone": "blue",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Dùng thước đo góc đo góc nghiêng ván so với mặt bàn",
@@ -47368,7 +47368,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Đặt tâm thước đúng chỗ bản lề",
-        "en": "Align the protractor center at the hinge"
+        "en": "Align the protractor centre at the hinge"
       }
     ],
     [
@@ -47468,7 +47468,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán 7 · Số thực",
-          "en": "Math 7 · Real numbers"
+          "en": "Maths 7 · Real numbers"
         },
         "label": {
           "vi": "Chia 100 : 12 ra chữ số 3 lặp mãi không dứt",
@@ -47635,7 +47635,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán học",
-          "en": "Math"
+          "en": "Maths"
         },
         "label": {
           "vi": "Nhân liên tiếp với 2 viết bằng luỹ thừa cơ số 2",
@@ -47802,7 +47802,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán · Phân giác",
-          "en": "Math · Bisector"
+          "en": "Maths · Bisector"
         },
         "label": {
           "vi": "Tia phân giác chia góc thành hai góc bằng nhau",
@@ -47828,7 +47828,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "badge": {
           "vi": "Toán · Chia đôi",
-          "en": "Math · Halving"
+          "en": "Maths · Halving"
         },
         "label": {
           "vi": "Chia đôi số đo góc SIR được 120 : 2 = 60°",
@@ -47969,7 +47969,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         },
         "label": {
           "vi": "Hằng đẳng thức (a+b)³ = a³ + 3a²b + 3ab² + b³",
@@ -47995,7 +47995,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         },
         "label": {
           "vi": "V = (10+2)³ = 1 000 + 600 + 120 + 8",
@@ -48136,7 +48136,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 8",
-          "en": "Math 8"
+          "en": "Maths 8"
         },
         "label": {
           "vi": "Đặt nhân tử chung gom hai tích có chung thừa số d",
@@ -48303,7 +48303,7 @@ window.KL.synthesisContent = [
         "tone": "gold",
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         },
         "label": {
           "vi": "Tính 9 : 3 = 3, được 3 km",
@@ -48329,7 +48329,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán 3",
-          "en": "Math 3"
+          "en": "Maths 3"
         },
         "label": {
           "vi": "Đổi 3 km thành 3 000 m",
@@ -48470,7 +48470,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Điểm thuộc tia phân giác thì cách đều hai cạnh của góc",
@@ -48496,7 +48496,7 @@ window.KL.synthesisContent = [
         "tone": "peach",
         "badge": {
           "vi": "Áp dụng Toán",
-          "en": "Math Step"
+          "en": "Maths Step"
         },
         "label": {
           "vi": "Điểm vỗ tay cách vuông góc hai tường đều bằng 34 m",
@@ -48637,7 +48637,7 @@ window.KL.synthesisContent = [
         "tone": "mint",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Cắm cọc dựng hai tam giác vuông bằng nhau trên bờ",
@@ -48694,7 +48694,7 @@ window.KL.synthesisContent = [
       },
       {
         "vi": "Hướng Toán dựng hình trên bờ thay đo trực tiếp",
-        "en": "Math approach builds triangles onshore instead"
+        "en": "Maths approach builds triangles onshore instead"
       }
     ],
     [
@@ -48804,7 +48804,7 @@ window.KL.synthesisContent = [
         "tone": "violet",
         "badge": {
           "vi": "Toán 7",
-          "en": "Math 7"
+          "en": "Maths 7"
         },
         "label": {
           "vi": "Biểu diễn quãng dừng bằng đa thức D(k) = 10k + 8k²",

@@ -129,7 +129,7 @@ KL.registerLesson({
   "minutes": 20,
   "summary": {
     "vi": "Một việc nhỏ của con ở trường có thể giúp khu phố sạch hơn và vui hơn thế nào?",
-    "en": "How can one small action at school make your whole neighborhood cleaner and kinder?"
+    "en": "How can one small action at school make your whole neighbourhood cleaner and kinder?"
   },
   "terms": [
     {
@@ -153,7 +153,7 @@ KL.registerLesson({
       "en": "Environmental care",
       "note": {
         "vi": "Giữ nơi chung sạch sẽ, bỏ rác đúng chỗ và chăm sóc cây xanh.",
-        "en": "Keeping shared places clean, sorting trash, and caring for plants."
+        "en": "Keeping shared places clean, sorting rubbish, and caring for plants."
       }
     },
     {
@@ -302,7 +302,7 @@ KL.registerLesson({
           "type": "text",
           "text": {
             "vi": "Hoạt động kết nối với cộng đồng giúp trường học gắn bó với xóm làng, khu phố.",
-            "en": "Community activities link your school with the neighborhood around it."
+            "en": "Community activities link your school with the neighbourhood around it."
           }
         },
         {
@@ -316,11 +316,11 @@ KL.registerLesson({
               "svg": figChainTree(),
               "alt": {
                 "vi": "Một bạn tưới cây non, một bạn bỏ giấy vào thùng rác.",
-                "en": "One child waters a young tree; another puts paper in a trash bin."
+                "en": "One child waters a young tree; another puts paper in a rubbish bin."
               },
               "text": {
                 "vi": "Trồng cây, bỏ rác đúng chỗ giúp nơi ở xanh sạch.",
-                "en": "Planting trees and binning trash keep places clean."
+                "en": "Planting trees and binning rubbish keep places clean."
               }
             },
             {
@@ -620,7 +620,7 @@ KL.registerLesson({
           "kind": "real-world",
           "prompt": {
             "vi": "Sáng Chủ nhật, tổ dân phố cùng nhau dọn con ngõ nhỏ. Đi cùng bố mẹ, con lớp 3 nên chọn việc nào?",
-            "en": "On Sunday morning, neighbors clean a small lane. With your parents nearby, which task suits Grade 3?"
+            "en": "On Sunday morning, neighbours clean a small lane. With your parents nearby, which task suits Grade 3?"
           },
           "options": [
             {
@@ -637,7 +637,7 @@ KL.registerLesson({
             {
               "text": {
                 "vi": "Đẩy xe rác đầy ra tận đầu ngõ",
-                "en": "Push the full trash cart down the lane"
+                "en": "Push the full rubbish cart down the lane"
               },
               "feedback": {
                 "vi": "Xe rác đầy rất nặng, dễ đổ vào người.",
@@ -807,11 +807,11 @@ KL.registerLesson({
             {
               "text": {
                 "vi": "Lớp có một chỗ bỏ chung mọi loại rác",
-                "en": "The class gets one bin for all its trash"
+                "en": "The class gets one bin for all its rubbish"
               },
               "feedback": {
                 "vi": "Chỉ gom giấy sạch, khô; rác khác bỏ đúng thùng.",
-                "en": "Only clean, dry paper; other trash goes in its own bin."
+                "en": "Only clean, dry paper; other rubbish goes in its own bin."
               },
               "correct": false
             }
@@ -834,7 +834,7 @@ KL.registerLesson({
           "kind": "real-world",
           "prompt": {
             "vi": "Cuối tuần này khu phố con tổ chức quyên góp đồ cũ và chăm sóc bồn hoa. Con chọn 1 việc vừa sức, nói việc đó giúp ai và nêu 1 cách giữ an toàn nhé.",
-            "en": "This weekend your neighborhood hosts a donation drive and flower-bed care. Pick 1 task that suits you, say who it helps, and give 1 way to stay safe."
+            "en": "This weekend your neighbourhood hosts a donation drive and flower-bed care. Pick 1 task that suits you, say who it helps, and give 1 way to stay safe."
           },
           "points": [
             {
@@ -843,7 +843,7 @@ KL.registerLesson({
             },
             {
               "vi": "Nói việc đó giúp ai: các bạn nhận đồ hoặc cô bác trong xóm.",
-              "en": "Say who it helps: the children who get the items, or your neighbors."
+              "en": "Say who it helps: the children who get the items, or your neighbours."
             },
             {
               "vi": "Nêu 1 cách giữ an toàn: đi cùng bố mẹ, tránh vật sắc nhọn.",
@@ -882,7 +882,7 @@ KL.registerLesson({
           },
           "back": {
             "vi": "Trồng, tưới cây xanh và bỏ rác đúng thùng phân loại.",
-            "en": "Planting or watering trees and putting trash in the right bin."
+            "en": "Planting or watering trees and putting rubbish in the right bin."
           }
         },
         {

@@ -376,14 +376,14 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(200,62) scale(1.35)\"><path d=\"M-32,8 A14,14 0 0,1 -26,-16 A18,18 0 0,1 8,-20 A16,16 0 0,1 32,-4 A12,12 0 0,1 26,12 L-28,12 Z\" fill=\"#475569\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><polygon points=\"2,10 -10,32 0,32 -8,52 16,24 5,24 14,10\" fill=\"#facc15\" stroke=\"#94a3b8\" stroke-width=\"1.8\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tia chớp: phóng điện mạnh</text><text class=\"en\" x=\"200\" y=\"208\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Lightning: big electric spark</text></g></svg>",
    "alt": {
     "vi": "Đám mây dông đen phóng tia chớp sáng ngoằn ngoèo xuống đất ghi Tia chớp phóng điện mạnh.",
-    "en": "Dark storm cloud firing a bright zigzag lightning bolt labeled Lightning strong discharge."
+    "en": "Dark storm cloud firing a bright zigzag lightning bolt labelled Lightning strong discharge."
    }
   },
   "thunder": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><polygon points=\"204,26 184,78 202,78 192,130 226,68 206,68\" fill=\"#facc15\" stroke=\"#94a3b8\" stroke-width=\"2\"/><circle cx=\"204\" cy=\"78\" r=\"40\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-dasharray=\"6,5\"/><circle cx=\"204\" cy=\"78\" r=\"58\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"6,5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Sấm: tiếng không khí nổ</text><text class=\"en\" x=\"200\" y=\"208\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Thunder: booming air sound</text></g></svg>",
    "alt": {
     "vi": "Tia chớp sáng loé kèm sóng âm tròn toả ra ghi Sấm tiếng không khí nổ.",
-    "en": "Lightning bolt with expanding sound wave rings labeled Thunder air boom sound."
+    "en": "Lightning bolt with expanding sound wave rings labelled Thunder air boom sound."
    }
   }
  },

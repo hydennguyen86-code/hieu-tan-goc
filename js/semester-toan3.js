@@ -249,7 +249,7 @@
             ],
             'Vì M là trung điểm nên AM = MB = 7 cm. Vậy AB = 7 + 7 = 14 cm.',
             'Since M is the midpoint, AM = MB = 7 cm, so AB = 14 cm.',
-            { svg: svgMidpoint, alt: { vi: 'Đoạn thẳng AB có trung điểm M với hai nửa đều ghi 7 cm.', en: 'Segment AB with midpoint M and both halves labeled 7 cm.' } })
+            { svg: svgMidpoint, alt: { vi: 'Đoạn thẳng AB có trung điểm M với hai nửa đều ghi 7 cm.', en: 'Segment AB with midpoint M and both halves labelled 7 cm.' } })
         },
         {
           review: 'm3-angles-shapes',

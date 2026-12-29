@@ -516,7 +516,7 @@
         o("Mai viết đúng rồi", "Mai wrote it right", "Phương trình x² = 16 có hai nghiệm ±4, nhưng giá trị √16 chỉ là 4.", "x² = 16 has solutions ±4, but √16 itself equals only 4.")], // lỗi: nhầm căn bậc hai số học với hai nghiệm
       "Căn bậc hai số học của 16 là số không âm có bình phương bằng 16, nên √16 = 4.",
       "The principal square root of 16 is nonnegative, so √16 = 4."),
-    q("real-sqrt-de2", "real-world", "real-sqrt", "m7-real", "Một mảnh vườn hình vuông có diện tích 49 m². Bác nông dân rào kín bốn cạnh vườn cần bao nhiêu mét lưới?", "A square garden has area 49 m². How many meters of fence are needed around all four sides?",
+    q("real-sqrt-de2", "real-world", "real-sqrt", "m7-real", "Một mảnh vườn hình vuông có diện tích 49 m². Bác nông dân rào kín bốn cạnh vườn cần bao nhiêu mét lưới?", "A square garden has area 49 m². How many metres of fence are needed around all four sides?",
       [
         o("7 m", "7 m", "7 m mới là độ dài 1 cạnh (√49 = 7); rào bốn cạnh cần 7 × 4 = 28 m.", "7 m is only one side (√49 = 7); four sides need 7 × 4 = 28 m."), // lỗi: mới tìm một cạnh
         o("28 m", "28 m", "Cạnh vườn là √49 = 7 m, nên chu vi hàng rào là 7 × 4 = 28 m.", "Side length is √49 = 7 m, so perimeter is 7 × 4 = 28 m.", true),
@@ -782,7 +782,7 @@
       questions: [
     q("data-kind-de1", "explain", "data-kind", "m7-data", "Khảo sát học sinh lớp 7A gồm bốn câu hỏi sau. Câu nào thu được dữ liệu không phải là số?", "A Class 7A survey asks four questions. Which one collects non-numerical data?",
       [
-        o("Chiều cao (cm) của mỗi bạn", "Height (cm) of each student", "Chiều cao đo bằng xăng-ti-mét là dữ liệu số (dữ liệu định lượng).", "Height in centimeters is numerical data."), // lỗi: nhầm số liệu đo với dữ liệu chữ
+        o("Chiều cao (cm) của mỗi bạn", "Height (cm) of each student", "Chiều cao đo bằng xăng-ti-mét là dữ liệu số (dữ liệu định lượng).", "Height in centimetres is numerical data."), // lỗi: nhầm số liệu đo với dữ liệu chữ
         o("Số cuốn sách mỗi bạn đọc trong tháng", "Number of books read per month", "Số cuốn sách là số đếm cụ thể nên là dữ liệu số.", "Book counts are numerical data."), // lỗi: nhầm số đếm với dữ liệu chữ
         o("Phương tiện đi học (xe đạp, đi bộ, xe buýt)", "Mode of transport (bike, walk, bus)", "Câu trả lời là tên các loại phương tiện, không phải giá trị số.", "Answers are transport categories, not numbers.", true),
         o("Thời gian đi từ nhà đến trường (phút)", "Travel time from home to school (minutes)", "Thời gian tính bằng phút là dữ liệu số.", "Travel time in minutes is numerical data.")], // lỗi: nhầm thời gian với dữ liệu chữ

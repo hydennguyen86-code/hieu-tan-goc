@@ -225,12 +225,12 @@
           { type: 'check', question: { id: 's3bd-c2', type: 'mcq',
             prompt: { vi: 'Vì sao cần đổ hết nước ngọt thừa và tráng sạch vỏ chai nhựa trước khi gom?', en: 'Why should students empty leftover sweet drinks and rinse plastic bottles before collecting them?' },
             options: [
-              { text: { vi: 'Tránh mùi hôi, kiến ruồi và giúp dễ tái chế', en: 'Prevents odors, pests, and helps recycling' }, correct: true, feedback: { vi: 'Chuẩn! Chai sạch, khô ráo giữ vệ sinh chung và giúp tái chế nhựa tốt hơn.', en: 'Spot on! Clean, dry bottles stay hygienic and recycle much better.' } },
+              { text: { vi: 'Tránh mùi hôi, kiến ruồi và giúp dễ tái chế', en: 'Prevents odours, pests, and helps recycling' }, correct: true, feedback: { vi: 'Chuẩn! Chai sạch, khô ráo giữ vệ sinh chung và giúp tái chế nhựa tốt hơn.', en: 'Spot on! Clean, dry bottles stay hygienic and recycle much better.' } },
               { text: { vi: 'Không cần rửa vì nhà máy sẽ làm sạch hết', en: 'No need to rinse since factories wash all' }, feedback: { vi: 'Để chai bẩn trong thùng lớp sẽ bốc mùi, gọi kiến ruồi và làm bẩn cả các chai sạch khác.', en: 'Dirty bottles in the class bin smell, draw ants, and spoil clean bottles.' } },
               { text: { vi: 'Chỉ cần vặn chặt nắp là nước không bị đổ', en: 'Just tighten the cap so drinks never spill' }, feedback: { vi: 'Nước ngọt giữ bên trong vẫn lên men gây mùi và khó tái chế khi mở ra.', en: 'Trapped sweet drink still spoils inside and contaminates the recycling batch.' } },
               { text: { vi: 'Chỉ cần phơi nắng cho khô mà không cần tráng', en: 'Just dry bottles in the sun without rinsing' }, feedback: { vi: 'Đường dính trong chai vẫn còn lại khi phơi nắng và thu hút kiến gián.', en: 'Sticky sugar stays inside after drying and still attracts ants.' } }
             ],
-            explain: { vi: 'Đổ hết nước thừa và tráng sạch giúp góc gom chai không hôi, không có kiến ruồi và tái chế hiệu quả.', en: 'Emptying and rinsing prevents odors and pests while making plastic easier to recycle.' } } },
+            explain: { vi: 'Đổ hết nước thừa và tráng sạch giúp góc gom chai không hôi, không có kiến ruồi và tái chế hiệu quả.', en: 'Emptying and rinsing prevents odours and pests while making plastic easier to recycle.' } } },
           { type: 'callout', kind: 'tip', text: {
             vi: '**Mẹo hai bước:** Luôn xem chú thích "1 hình = ?" trước khi đọc biểu đồ. Đổ hết nước và tráng sạch vỏ chai trước khi gom.',
             en: '**Two-step tip:** Check the key ("1 icon = ?") before reading a pictogram. Empty and rinse bottles before binning.'
@@ -375,11 +375,11 @@
           { id: 's3bd-r2', front: { vi: 'Vì sao lớp có 1 tuần cao nhất chưa chắc là lớp gom nhiều nhất cả tháng?', en: 'Why might the class with the highest single week not win the whole month?' },
             back: { vi: 'Vì các tuần còn lại lớp đó có thể gom ít hơn; phải cộng tổng mọi tuần mới biết ai nhiều nhất.', en: 'Other weeks may be much lower; always sum every week to compare fairly.' } },
           { id: 's3bd-r3', front: { vi: 'Trước khi gom vỏ chai nhựa đi tái chế, cần làm hai việc gì?', en: 'What two steps should you do before collecting plastic bottles for recycling?' },
-            back: { vi: 'Đổ hết nước còn thừa và tráng sạch, để ráo để tránh mùi hôi và kiến ruồi.', en: 'Empty any leftover drink and rinse them dry to avoid odors and pests.' } },
+            back: { vi: 'Đổ hết nước còn thừa và tráng sạch, để ráo để tránh mùi hôi và kiến ruồi.', en: 'Empty any leftover drink and rinse them dry to avoid odours and pests.' } },
           { id: 's3bd-r4', front: { vi: 'Lớp X gom 155 chai, Lớp Y gom 110 chai (giả sử). Lớp X nhiều hơn mấy chai?', en: 'Class X collected 155 bottles and Class Y 110 (assumed). How many more did X collect?' },
             back: { vi: '155 − 110 = 45 vỏ chai.', en: '155 − 110 = 45 bottles.' } },
           { id: 's3bd-r5', front: { vi: 'Vì sao gom vỏ chai nhựa sạch đổi cây xanh là một hoạt động vì cộng đồng?', en: 'Why is a clean bottle-for-plants drive a community action?' },
-            back: { vi: 'Vì cả tập thể cùng làm việc tốt giúp giảm rác nhựa và làm trường học, khu phố xanh sạch hơn.', en: 'Everyone works together to cut plastic waste and make the school and neighborhood greener.' } }
+            back: { vi: 'Vì cả tập thể cùng làm việc tốt giúp giảm rác nhựa và làm trường học, khu phố xanh sạch hơn.', en: 'Everyone works together to cut plastic waste and make the school and neighbourhood greener.' } }
         ]
       }
     }

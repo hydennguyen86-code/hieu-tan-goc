@@ -452,7 +452,7 @@
             kind: 'real-world',
             prompt: q('Một cửa hàng có một số hộp sữa (? : 6 = 9). Sau khi xếp đều vào 6 thùng thì mỗi thùng có 9 hộp. Con hãy tìm số hộp sữa ban đầu và viết phép tính thử lại để chứng minh đáp số đúng.', 'A shop packs all its milk cartons equally into 6 boxes, with 9 cartons per box (? ÷ 6 = 9). Find the starting number of cartons and write a check step.'),
             points: [
-              { vi: 'Nhận ra số cần tìm là số bị chia nên dùng phép nhân: 9 × 6 = 54 (hộp).', en: 'Recognize the unknown is the dividend, so multiply: 9 × 6 = 54 cartons.' },
+              { vi: 'Nhận ra số cần tìm là số bị chia nên dùng phép nhân: 9 × 6 = 54 (hộp).', en: 'Recognise the unknown is the dividend, so multiply: 9 × 6 = 54 cartons.' },
               { vi: 'Viết bước thử lại bằng phép chia: 54 : 6 = 9 (khớp với đề bài).', en: 'Write the check step by substituting back: 54 ÷ 6 = 9 (matches).' }
             ],
             model: q(

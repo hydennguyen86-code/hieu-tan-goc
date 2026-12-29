@@ -246,7 +246,7 @@
           {
             id: 'p-pie-105', type: 'mcq', kind: 'find-error',
             prompt: q('Biểu đồ quạt tròn khảo sát 40 bạn lớp 7A ghi: Toán 40%, Văn 30%, Anh 25%, Khác 10%. Huy nói biểu đồ hợp lí. Huy sai ở đâu?',
-              'A pie chart of 40 students in 7A shows Math 40%, Lit 30%, English 25%, Other 10%. Huy says it is valid. Where is Huy wrong?'),
+              'A pie chart of 40 students in 7A shows Maths 40%, Lit 30%, English 25%, Other 10%. Huy says it is valid. Where is Huy wrong?'),
             figure: { svg: picSubjects(), alt: q('Biểu đồ quạt tròn bốn phần ghi 40%, 30%, 25%, 10% (vẽ minh hoạ).', 'Pie chart with four parts labelled 40%, 30%, 25%, 10% (illustration).') },
             options: [
               { text: q('Vì 40% của 40 bạn không phải số nguyên', 'Because 40% of 40 is not a whole number'), feedback: q('40% của 40 là 16 bạn, vẫn là số nguyên. Lỗi nằm ở tổng bốn phần trăm.', '40% of 40 is 16, a whole number. The error is the total percentage.') },
@@ -330,7 +330,7 @@
               { text: q('Tháng 3 là tháng dùng nhiều điện nhất trong năm', 'March used the highest electricity of the year'), feedback: q('Tháng 3 dùng ít nhất trong bốn tháng (180 kWh), Tháng 6 cao nhất (310 kWh).', 'March was lowest (180 kWh), while June was highest (310 kWh).') },
               { text: q('Không thể đọc được xu hướng nào từ biểu đồ này', 'No clear trend can be read from this chart'), feedback: q('Đường nối bốn tháng đi lên liên tục, cho thấy xu hướng tăng rất rõ.', 'The line climbs steadily across all four months, showing a clear upward trend.') }
             ],
-            explain: q('Lượng điện tăng liên tục qua bốn tháng (180 → 210 → 260 → 310 kWh), nên gia đình cần dùng điện tiết kiệm hơn vào tháng 7.', 'Usage climbed steadily from 180 to 310 kWh, signaling the need to save energy in July.')
+            explain: q('Lượng điện tăng liên tục qua bốn tháng (180 → 210 → 260 → 310 kWh), nên gia đình cần dùng điện tiết kiệm hơn vào tháng 7.', 'Usage climbed steadily from 180 to 310 kWh, signalling the need to save energy in July.')
           }
         ]
       },
@@ -435,7 +435,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f0f9ff\"/><circle cx=\"116\" cy=\"96\" r=\"66\" fill=\"#ffffff\" stroke=\"#059669\" stroke-width=\"2.5\"/><circle cx=\"92\" cy=\"74\" r=\"10\" fill=\"#2563eb\"/><circle cx=\"136\" cy=\"72\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"114\" cy=\"100\" r=\"10\" fill=\"#059669\"/><circle cx=\"88\" cy=\"118\" r=\"10\" fill=\"#7c3aed\"/><circle cx=\"142\" cy=\"118\" r=\"10\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"116\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#059669\">Cần đại diện</text><text class=\"en\" x=\"116\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#059669\">Representative</text></g><circle cx=\"296\" cy=\"96\" r=\"50\" fill=\"#ffffff\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><circle cx=\"280\" cy=\"84\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"312\" cy=\"84\" r=\"10\" fill=\"#ea580c\"/><circle cx=\"296\" cy=\"112\" r=\"10\" fill=\"#ea580c\"/><line x1=\"258\" y1=\"58\" x2=\"334\" y2=\"134\" stroke=\"#dc2626\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"296\" y=\"184\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">Mẫu lệch</text><text class=\"en\" x=\"296\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Biased sample</text></g></svg>",
    "alt": {
     "vi": "Vòng tròn toàn trường nhiều màu so với vòng tròn mẫu lệch chỉ một màu bị gạch chéo.",
-    "en": "Multicolored school population circle beside a biased single-color sample crossed out."
+    "en": "Multicolored school population circle beside a biased single-colour sample crossed out."
    }
   }
  },

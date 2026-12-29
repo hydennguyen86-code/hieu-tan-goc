@@ -215,7 +215,7 @@
             en: '**Small habit, big savings:** Fill one cup, **turn off the tap** while brushing, then rinse thoroughly.'
           } },
           { type: 'check', question: { id: 's3tw-c2', type: 'mcq',
-            prompt: { vi: 'Vì sao vẫn cần tiết kiệm nước máy dù mở vòi lúc nào cũng thấy nước chảy?', en: 'Why must we save tap water even when water flows whenever we open the faucet?' },
+            prompt: { vi: 'Vì sao vẫn cần tiết kiệm nước máy dù mở vòi lúc nào cũng thấy nước chảy?', en: 'Why must we save tap water even when water flows whenever we open the tap?' },
             options: [
               { text: { vi: 'Vì nước sạch phải lọc kĩ và nguồn có hạn', en: 'Clean water needs treatment and is limited' }, correct: true, feedback: { vi: 'Chính xác! Lọc nước sạch tốn công sức, năng lượng và nguồn nước ngọt không vô tận.', en: 'Exact! Treating water takes energy and freshwater supplies are finite.' } },
               { text: { vi: 'Vì trong ống chỉ có đủ nước cho một ngày', en: 'The pipes hold just one day of water' }, feedback: { vi: 'Nước được bơm về liên tục. Điều cần nhớ là làm sạch nước rất tốn công.', en: 'Water is pumped in all the time. The point is that cleaning it takes a lot.' } },

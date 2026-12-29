@@ -90,7 +90,7 @@
     hero: {
       tag: B('Tia sáng gặp gương', 'Light hits a mirror'),
       question: B('Chiếu đèn pin xiên vào gương. Nghiêng đèn nhiều hơn thì tia phản xạ đi đâu?',
-        'Shine a flashlight at an angle on a mirror. Tilt it further: where does the reflected ray go?'),
+        'Shine a torch at an angle on a mirror. Tilt it further: where does the reflected ray go?'),
       lead: B('Con thử tăng góc tới i rồi chuyển giữa góc với pháp tuyến và góc với mặt gương nhé!',
         'Try increasing the incident angle i and switching between the normal angle and the mirror angle!')
     },

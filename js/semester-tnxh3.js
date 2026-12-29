@@ -84,7 +84,7 @@
       recap: [
         { vi: 'Bên bố là **họ nội** (ông bà nội, cô, chú); bên mẹ là **họ ngoại** (ông bà ngoại, dì, cậu).', en: 'Dad\'s side is **paternal**; Mum\'s side is **maternal**.' },
         { vi: 'Gặp cháy: hô to báo người lớn, cúi thấp thoát ra ngoài rồi gọi **114**.', en: 'In a fire: shout for adults, stay low, get out, then call **114**.' },
-        { vi: 'Đổ nước đọng, úp xô chậu, phân loại rác và rửa tay xà phòng.', en: 'Empty standing water, flip buckets, sort trash, wash hands.' }
+        { vi: 'Đổ nước đọng, úp xô chậu, phân loại rác và rửa tay xà phòng.', en: 'Empty standing water, flip buckets, sort rubbish, wash hands.' }
       ],
       items: [
         {
@@ -183,7 +183,7 @@
               o('Trộn chung cả hai vào một túi bỏ ra sân', 'Mix both in one bag in the yard', 'Không bỏ rác bừa ra sân và nên phân loại riêng.', 'Do not litter; sort waste properly.'),
               o('Vỏ rau vào rác hữu cơ, chai vào rác tái chế', 'Peels: organic; bottle: recycle', 'Chuẩn xác! Phân loại giúp tái chế nhựa và giảm ô nhiễm.', 'Correct! Sorting helps recycling and reduces waste.', true),
               o('Chai nhựa vào rác hữu cơ, vỏ rau đem đốt', 'Bottle in organic bin, burn the peels', 'Nhựa không phân huỷ hữu cơ; vỏ rau mới là rác hữu cơ.', 'Plastic is recyclable; peels are organic waste.'),
-              o('Vứt thẳng cả hai xuống cống thoát nước', 'Throw both down the drain', 'Bỏ rác xuống cống gây tắc nghẽn và ô nhiễm môi trường.', 'Dumping trash in drains causes clogs and pollution.')
+              o('Vứt thẳng cả hai xuống cống thoát nước', 'Throw both down the drain', 'Bỏ rác xuống cống gây tắc nghẽn và ô nhiễm môi trường.', 'Dumping rubbish in drains causes clogs and pollution.')
             ],
             'Vỏ rau là rác hữu cơ dễ phân huỷ; chai nhựa sạch là rác tái chế.',
             'Vegetable peels are organic waste; clean plastic bottles are recyclable.')
@@ -265,7 +265,7 @@
               o('Vở đã viết kín và sách bị rách nát', 'Used-up notebooks and torn books', 'Sách rách nát các bạn không dùng học được.', 'Torn or full notebooks cannot be used for study.'),
               o('Sách vở còn sạch đẹp, nguyên vẹn', 'Clean, usable books', 'Rất tốt! Tặng đồ còn tốt thể hiện sự tôn trọng và sẻ chia.', 'Great! Sharing clean items shows care and respect.', true),
               o('Giấy vụn không còn dùng được nữa', 'Scrap paper no longer usable', 'Đồ quyên góp cần còn giá trị sử dụng cho bạn.', 'Donated items should still be helpful to others.'),
-              o('Vỏ hộp bánh kẹo rỗng trong cặp', 'Empty snack wrappers', 'Vỏ bánh là rác cần bỏ thùng, không phải đồ quyên góp.', 'Empty wrappers are trash, not donations.')
+              o('Vỏ hộp bánh kẹo rỗng trong cặp', 'Empty snack wrappers', 'Vỏ bánh là rác cần bỏ thùng, không phải đồ quyên góp.', 'Empty wrappers are rubbish, not donations.')
             ],
             'Sẻ chia thiện nguyện nên chọn sách vở, đồ dùng còn sạch đẹp, dùng tốt.',
             'Donate clean, usable books and school supplies.')
@@ -279,7 +279,7 @@
               o('Tự ý tách đoàn đi chơi một mình', 'Wander off alone from the group', 'Đi một mình ngoài công viên dễ bị lạc hoặc gặp nguy hiểm.', 'Wandering alone risks getting lost or hurt.'),
               o('Đi theo thầy cô, người lớn tin cậy', 'Stay with trusted adults', 'Đúng rồi! Luôn đi cùng người lớn tin cậy để đảm bảo an toàn.', 'Correct! Stay with trusted adults to keep safe.', true),
               o('Nhổ thử cây mới trồng lên xem rễ', 'Pull up newly planted trees', 'Nhổ cây làm cây chết, mất công chăm sóc.', 'Pulling trees kills them.'),
-              o('Xả vỏ chai nước xuống bãi cỏ', 'Drop empty bottles on the grass', 'Trồng cây đi đôi với giữ sạch công viên, bỏ rác đúng thùng.', 'Keep the park clean by binning all trash.')
+              o('Xả vỏ chai nước xuống bãi cỏ', 'Drop empty bottles on the grass', 'Trồng cây đi đôi với giữ sạch công viên, bỏ rác đúng thùng.', 'Keep the park clean by binning all rubbish.')
             ],
             'Tham gia hoạt động cộng đồng luôn đi cùng người lớn tin cậy và giữ vệ sinh chung.',
             'Always stay with trusted adults and keep public spaces clean.')
@@ -392,7 +392,7 @@
               o('Bẻ cành hoa trong khuôn viên đem về nhà', 'Pick flowers from the grounds to take home', 'Không ngắt hoa bẻ cành để giữ vẻ đẹp chung cho mọi người.', 'Leave flowers intact for everyone to enjoy.')
             ],
             'Ứng xử văn minh: giữ trật tự, bỏ rác đúng nơi, không viết vẽ hay làm hỏng di tích.',
-            'Be quiet, bin your trash, and never write on or damage landmarks.')
+            'Be quiet, bin your rubbish, and never write on or damage landmarks.')
         }
       ]
     }

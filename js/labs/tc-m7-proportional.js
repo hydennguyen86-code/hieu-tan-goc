@@ -62,12 +62,12 @@
     character: {
       name: B('Nam', 'Nam'),
       says: B('“Đi lâu gấp đôi thời gian thì đi được quãng đường xa gấp đôi.”',
-        '“Traveling for twice as long always covers twice the distance.”')
+        '“Travelling for twice as long always covers twice the distance.”')
     },
     hero: {
       tag: B('Con thử làm thầy cô', 'You be the teacher'),
       question: B('Nam nói đi lâu gấp đôi thời gian thì đi được quãng đường xa gấp đôi. Bạn ấy nói đúng không?',
-        'Nam says traveling for twice as long always covers twice the distance. Is Nam right?'),
+        'Nam says travelling for twice as long always covers twice the distance. Is Nam right?'),
       lead: B('Đổi tốc độ hoặc thêm thời gian nghỉ ở chuyến 2 (2 giờ) rồi so với vạch 24 km nhé.',
         'Change the speed or add a rest stop on trip 2 (2 h) and compare with the 24 km mark.')
     },
@@ -81,7 +81,7 @@
     predict: {
       question: B('Nam nói đúng không?', 'Is Nam right?'),
       options: [
-        B('Sai: đi lâu gấp đôi thì quãng đường chỉ tăng thêm một đoạn nhỏ', 'Wrong: traveling twice as long only adds a small extra distance'),
+        B('Sai: đi lâu gấp đôi thì quãng đường chỉ tăng thêm một đoạn nhỏ', 'Wrong: travelling twice as long only adds a small extra distance'),
         B('Đúng: thời gian tăng gấp đôi thì quãng đường lúc nào cũng tăng gấp đôi', 'Right: doubling travel time always doubles the distance covered'),
         B('Chỉ đúng khi cả hai chuyến đi cùng một tốc độ không đổi và không dừng nghỉ', 'Only right when both trips keep the same constant speed with no stops')
       ],

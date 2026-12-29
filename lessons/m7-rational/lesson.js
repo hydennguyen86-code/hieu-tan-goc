@@ -749,7 +749,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"116\" y=\"24\" width=\"24\" height=\"162\" rx=\"12\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"128\" cy=\"186\" r=\"18\" fill=\"#2563eb\"/><rect x=\"122\" y=\"128\" width=\"12\" height=\"54\" fill=\"#2563eb\"/><line x1=\"108\" y1=\"48\" x2=\"122\" y2=\"48\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"76\" y=\"54\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">5°C</text><line x1=\"108\" y1=\"98\" x2=\"122\" y2=\"98\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"76\" y=\"104\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">0°C</text><line x1=\"108\" y1=\"128\" x2=\"122\" y2=\"128\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"74\" y=\"134\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">−3°C</text><line x1=\"108\" y1=\"148\" x2=\"122\" y2=\"148\" stroke=\"#1e293b\" stroke-width=\"2\"/><text x=\"74\" y=\"158\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">−5°C</text><circle cx=\"128\" cy=\"128\" r=\"6\" fill=\"#dc2626\"/><line x1=\"188\" y1=\"128\" x2=\"188\" y2=\"86\" stroke=\"#ea580c\" stroke-width=\"3.5\"/><polygon points=\"188,78 191.6,86 184.4,86\" fill=\"#ea580c\"/><text x=\"284\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">+5°C → ?</text></svg>",
    "alt": {
     "vi": "Nhiệt kế đứng có vạch −5, −3, 0, 5 độ C với mũi tên tăng thêm 5 độ C.",
-    "en": "Vertical thermometer marked -5, -3, 0, 5 C with an upward arrow labeled +5 C -> ?."
+    "en": "Vertical thermometer marked -5, -3, 0, 5 C with an upward arrow labelled +5 C -> ?."
    }
   },
   "p-water": {
@@ -786,7 +786,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"26\" y1=\"134\" x2=\"366\" y2=\"134\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><polygon points=\"374,134 366,137.6 366,130.4\" fill=\"#1e293b\"/><circle cx=\"200\" cy=\"134\" r=\"6\" fill=\"#1e293b\"/><text x=\"200\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">0</text><circle cx=\"96\" cy=\"134\" r=\"6\" fill=\"#dc2626\"/><text x=\"96\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#dc2626\">−3/4</text><circle cx=\"304\" cy=\"134\" r=\"6\" fill=\"#2563eb\"/><text x=\"304\" y=\"166\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">3/4</text><path d=\"M200,126 Q148,76 96,126\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><path d=\"M200,126 Q252,76 304,126\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"38\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Hai số đối nhau</text><text class=\"en\" x=\"200\" y=\"57\" text-anchor=\"middle\" font-size=\"14\" fill=\"#1e293b\">Opposite numbers</text></g></svg>",
    "alt": {
     "vi": "Trục số có 0 ở giữa, hai cung đối xứng nối tới −3/4 và 3/4.",
-    "en": "Number line centered at 0 with symmetric arcs to -3/4 and 3/4."
+    "en": "Number line centred at 0 with symmetric arcs to -3/4 and 3/4."
    }
   },
   "compare": {

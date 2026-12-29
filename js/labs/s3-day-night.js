@@ -196,7 +196,7 @@
         ],
         correct: 0,
         proof: B('Bước 1: Việt Nam ở giữa nửa được chiếu sáng (0 giờ, giữa trưa). Bước 2: Phía đối diện cách nửa vòng quay (12 giờ), nằm giữa nửa tối nên đang là nửa đêm.',
-          'Step 1: Vietnam is in the center of the lit half (noon). Step 2: The opposite side is half a turn (12 h) away in the center of the dark half, so it is midnight.')
+          'Step 1: Vietnam is in the centre of the lit half (noon). Step 2: The opposite side is half a turn (12 h) away in the centre of the dark half, so it is midnight.')
       },
       {
         id: 'xp-dn-sun-off',

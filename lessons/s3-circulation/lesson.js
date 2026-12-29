@@ -249,14 +249,14 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#ecfdf5\"/><g transform=\"translate(114,108) scale(1.25)\"><rect x=\"-5\" y=\"-38\" width=\"10\" height=\"24\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M-4,-16 C-26,-16 -36,8 -28,30 C-22,42 -4,36 -4,20 Z\" fill=\"#fda4af\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><path d=\"M4,-16 C26,-16 36,8 28,30 C22,42 4,36 4,20 Z\" fill=\"#fda4af\" stroke=\"#1e293b\" stroke-width=\"2.2\"/></g><path d=\"M162,124 Q240,124 334,124\" stroke=\"#dc2626\" stroke-width=\"12\" stroke-linecap=\"round\"/><line x1=\"168\" y1=\"86\" x2=\"216.9\" y2=\"112.2\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><polygon points=\"224,116 215.2,115.4 218.6,109\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"278\" y=\"54\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1d4ed8\">Nhận khí ?</text><text class=\"en\" x=\"278\" y=\"75\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1d4ed8\">Takes in air?</text></g></svg>",
    "alt": {
     "vi": "Hai lá phổi hồng nối mạch máu đi qua.",
-    "en": "Two pink lungs connected to a blood vessel with an arrow entering blood labeled Gets gas ?."
+    "en": "Two pink lungs connected to a blood vessel with an arrow entering blood labelled Gets gas ?."
    }
   },
   "a-habit": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#fefce8\"/><g transform=\"translate(166,116) scale(1.6)\"><path d=\"M0,26 C-28,6 -36,-14 -20,-26 C-8,-34 0,-22 0,-14 C0,-22 8,-34 20,-26 C36,-14 28,6 0,26 Z\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2.5\"/></g><circle cx=\"152\" cy=\"106\" r=\"4\" fill=\"#fff\"/><circle cx=\"180\" cy=\"106\" r=\"4\" fill=\"#fff\"/><path d=\"M154,122 Q166,134 178,122\" fill=\"none\" stroke=\"#fff\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"288\" cy=\"110\" r=\"28\" fill=\"#ea580c\"/><text x=\"288\" y=\"121\" text-anchor=\"middle\" font-size=\"35\" font-weight=\"700\" fill=\"#fff\">?</text></svg>",
    "alt": {
     "vi": "Trái tim tươi cười ở giữa và dấu chấm hỏi về thói quen tốt cho tim mỗi ngày.",
-    "en": "A smiling heart in the center with a question mark asking which daily habit is good for it."
+    "en": "A smiling heart in the centre with a question mark asking which daily habit is good for it."
    }
   }
  },
@@ -293,28 +293,28 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(200,92) scale(1.3)\"><path d=\"M0,26 C-28,6 -36,-14 -20,-26 C-8,-34 0,-22 0,-14 C0,-22 8,-34 20,-26 C36,-14 28,6 0,26 Z\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2.5\"/></g><line x1=\"156\" y1=\"86\" x2=\"93.6\" y2=\"64.6\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"86,62 94.7,61.2 92.4,68\" fill=\"#dc2626\"/><line x1=\"244\" y1=\"86\" x2=\"306.4\" y2=\"64.6\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"314,62 307.6,68 305.3,61.2\" fill=\"#dc2626\"/><line x1=\"156\" y1=\"108\" x2=\"99.4\" y2=\"131\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"92,134 98.1,127.7 100.8,134.3\" fill=\"#dc2626\"/><line x1=\"244\" y1=\"108\" x2=\"300.6\" y2=\"131\" stroke=\"#94a3b8\" stroke-width=\"3.5\"/><polygon points=\"308,134 299.2,134.3 301.9,127.7\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tim co bóp bơm máu</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Heart pumps blood</text></g></svg>",
    "alt": {
     "vi": "Trái tim đỏ co bóp với các mũi tên đẩy máu đi khắp cơ thể.",
-    "en": "A red heart pumping with arrows pushing blood out, labeled Heart pumps blood."
+    "en": "A red heart pumping with arrows pushing blood out, labelled Heart pumps blood."
    }
   },
   "artery": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(104,92) scale(1.2)\"><path d=\"M0,26 C-28,6 -36,-14 -20,-26 C-8,-34 0,-22 0,-14 C0,-22 8,-34 20,-26 C36,-14 28,6 0,26 Z\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2.5\"/></g><line x1=\"146\" y1=\"92\" x2=\"328\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"14\" stroke-linecap=\"round\"/><line x1=\"160\" y1=\"92\" x2=\"308\" y2=\"92\" stroke=\"#fff\" stroke-width=\"3.5\"/><polygon points=\"316,92 308,95.6 308,88.4\" fill=\"#fff\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Động mạch: ra khỏi tim</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Artery: out of heart</text></g></svg>",
    "alt": {
     "vi": "Trái tim và mạch đỏ lớn mũi tên ra ngoài ghi Động mạch ra khỏi tim.",
-    "en": "A heart and large red vessel with outward arrow labeled Artery out of heart."
+    "en": "A heart and large red vessel with outward arrow labelled Artery out of heart."
    }
   },
   "vein": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><line x1=\"72\" y1=\"92\" x2=\"254\" y2=\"92\" stroke=\"#94a3b8\" stroke-width=\"14\" stroke-linecap=\"round\"/><line x1=\"86\" y1=\"92\" x2=\"234\" y2=\"92\" stroke=\"#fff\" stroke-width=\"3.5\"/><polygon points=\"242,92 234,95.6 234,88.4\" fill=\"#fff\"/><g transform=\"translate(296,92) scale(1.2)\"><path d=\"M0,26 C-28,6 -36,-14 -20,-26 C-8,-34 0,-22 0,-14 C0,-22 8,-34 20,-26 C36,-14 28,6 0,26 Z\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2.5\"/></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tĩnh mạch: về tim</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Vein: back to heart</text></g></svg>",
    "alt": {
     "vi": "Mạch xanh có mũi tên quay về trái tim ghi Tĩnh mạch về tim.",
-    "en": "A blue vessel with an arrow returning to the heart labeled Vein back to heart."
+    "en": "A blue vessel with an arrow returning to the heart labelled Vein back to heart."
    }
   },
   "oxygen": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><g transform=\"translate(116,92) scale(1.2)\"><rect x=\"-5\" y=\"-38\" width=\"10\" height=\"24\" rx=\"4\" fill=\"#cbd5e1\" stroke=\"#1e293b\" stroke-width=\"2\"/><path d=\"M-4,-16 C-26,-16 -36,8 -28,30 C-22,42 -4,36 -4,20 Z\" fill=\"#fda4af\" stroke=\"#1e293b\" stroke-width=\"2.2\"/><path d=\"M4,-16 C26,-16 36,8 28,30 C22,42 4,36 4,20 Z\" fill=\"#fda4af\" stroke=\"#1e293b\" stroke-width=\"2.2\"/></g><line x1=\"164\" y1=\"108\" x2=\"352\" y2=\"108\" stroke=\"#94a3b8\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"212\" cy=\"78\" r=\"10\" fill=\"#38bdf8\"/><circle cx=\"246\" cy=\"88\" r=\"10\" fill=\"#38bdf8\"/><circle cx=\"282\" cy=\"76\" r=\"10\" fill=\"#38bdf8\"/><line x1=\"212\" y1=\"88\" x2=\"212\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polygon points=\"212,104 208.4,96 215.6,96\" fill=\"#1d4ed8\"/><line x1=\"246\" y1=\"98\" x2=\"246\" y2=\"96\" stroke=\"#94a3b8\" stroke-width=\"2.5\"/><polygon points=\"246,104 242.4,96 249.6,96\" fill=\"#1d4ed8\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhận khí ô-xi ở phổi</text><text class=\"en\" x=\"200\" y=\"203\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Gets oxygen in lungs</text></g></svg>",
    "alt": {
     "vi": "Dòng máu qua hai lá phổi nhận các bong bóng khí xanh dương ghi Ô-xi.",
-    "en": "Blood passing through lungs receiving blue gas bubbles labeled Oxygen."
+    "en": "Blood passing through lungs receiving blue gas bubbles labelled Oxygen."
    }
   },
   "pulse": {

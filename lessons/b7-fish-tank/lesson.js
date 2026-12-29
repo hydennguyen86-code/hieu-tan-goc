@@ -192,12 +192,12 @@
     minutes: 22,
     summary: {
       vi: 'Hai bể cá đều chứa 36 lít nước nhưng khác hình dạng: tính thể tích nước thế nào và vì sao bể rộng mặt lại tốt cho cá hơn?',
-      en: 'Two fish tanks both hold 36 liters in different shapes: how do you compute water volume and why does a wider surface help fish breathe?'
+      en: 'Two fish tanks both hold 36 litres in different shapes: how do you compute water volume and why does a wider surface help fish breathe?'
     },
 
     terms: [
       { vi: 'trao đổi khí qua mang', en: 'gas exchange via gills', note: { vi: 'cá lấy oxygen hoà tan trong nước và thải CO₂ qua các phiến mang giàu mao mạch', en: 'fish absorb dissolved oxygen from water and release CO₂ through gills' } },
-      { vi: 'thể tích nước (lít)', en: 'water volume (liters)', note: { vi: 'V = dài × rộng × mực nước; 1 dm³ = 1 000 cm³ = 1 lít', en: 'V = length × width × water depth; 1 dm³ = 1,000 cm³ = 1 liter' } },
+      { vi: 'thể tích nước (lít)', en: 'water volume (litres)', note: { vi: 'V = dài × rộng × mực nước; 1 dm³ = 1 000 cm³ = 1 lít', en: 'V = length × width × water depth; 1 dm³ = 1,000 cm³ = 1 litre' } },
       { vi: 'diện tích mặt thoáng', en: 'water surface area', note: { vi: 'S = dài × rộng, là nơi khí oxygen từ không khí hoà tan vào nước', en: 'S = length × width, where atmospheric oxygen dissolves into water' } },
       { vi: 'oxygen hoà tan', en: 'dissolved oxygen', note: { vi: 'lượng O₂ tan trong nước; giảm khi nhiệt độ nước tăng (USGS)', en: 'O₂ dissolved in water; decreases as water temperature rises (USGS)' } }
     ],
@@ -234,7 +234,7 @@
         options: [
           { text: { vi: 'Bể 1 vì mặt thoáng rộng gấp đôi', en: 'Tank 1 because its surface is double' } },
           { text: { vi: 'Bể 2 vì mực nước sâu gấp đôi', en: 'Tank 2 because water is twice as deep' } },
-          { text: { vi: 'Như nhau vì cùng chứa 36 lít nước', en: 'The same because both hold 36 liters' } }
+          { text: { vi: 'Như nhau vì cùng chứa 36 lít nước', en: 'The same because both hold 36 litres' } }
         ],
         answer: 0,
         reveal: {
@@ -246,7 +246,7 @@
       explore: {
         intro: {
           vi: 'Chỉnh chiều dài, chiều rộng và mực nước (dm) để tính thể tích nước (lít), diện tích mặt thoáng (dm²) và số cá tối đa theo quy tắc giả sử 5 lít/con.',
-          en: 'Adjust length, width, and water depth (dm) to compute liters, surface area (dm²), and max fish under the assumed 5 L/fish rule.'
+          en: 'Adjust length, width, and water depth (dm) to compute litres, surface area (dm²), and max fish under the assumed 5 L/fish rule.'
         },
         widget: 'b7-fish-tank/tank-lab',
         tasks: [
@@ -265,7 +265,7 @@
           } },
           { type: 'chain', title: { vi: 'Thể tích nước, mặt thoáng và mang cá', en: 'Water volume, surface area & fish gills' }, items: [
             { svg: picVol, alt: { vi: 'Bể dài 4 dm, rộng 2,5 dm, nước sâu 2 dm: V = dài × rộng × mực nước = 20 dm³ = 20 lít; thành bể cao hơn mực nước.', en: 'Tank 4 dm long, 2.5 dm wide, water 2 dm deep: V = length × width × depth = 20 dm³ = 20 L; the wall is higher than the water.' },
-              text: { vi: 'Đổi kích thước sang `dm` (1 dm = 10 cm) rồi nhân dài, rộng với **mực nước** để ra lít.', en: 'Convert to `dm` (1 dm = 10 cm), then multiply length and width by the **water depth** to get liters.' } },
+              text: { vi: 'Đổi kích thước sang `dm` (1 dm = 10 cm) rồi nhân dài, rộng với **mực nước** để ra lít.', en: 'Convert to `dm` (1 dm = 10 cm), then multiply length and width by the **water depth** to get litres.' } },
             { svg: picAir, alt: { vi: 'O₂ từ không khí vào nước qua mặt thoáng; nước vào miệng cá rồi ra ở mang.', en: 'O₂ passes from the air into the water at the surface; water enters the fish mouth and leaves at the gills.' },
               text: { vi: 'Cá lấy **oxygen hoà tan qua mang**; mặt thoáng rộng và máy sục khí giúp thêm O₂.', en: 'Fish absorb **dissolved O₂ via gills**; wider surface and aerators add O₂.' } }
           ] },
@@ -312,7 +312,7 @@
         ],
         links: [
           { lesson: 'b7-animal-exchange', note: { vi: 'Bài Trao đổi khí ở động vật giải thích cấu tạo mang cá và cơ chế lấy O₂ hoà tan.', en: 'Gas exchange in animals explains how fish gills absorb dissolved oxygen.' } },
-          { lesson: 'm7-prisms', note: { vi: 'Bài Hình hộp chữ nhật cung cấp công thức thể tích V = dài × rộng × cao và đổi đơn vị lít.', en: 'Cuboids provides volume V = l × w × h and dm³-to-liter conversion.' } }
+          { lesson: 'm7-prisms', note: { vi: 'Bài Hình hộp chữ nhật cung cấp công thức thể tích V = dài × rộng × cao và đổi đơn vị lít.', en: 'Cuboids provides volume V = l × w × h and dm³-to-litre conversion.' } }
         ]
       },
 
@@ -333,10 +333,10 @@
             explain: { vi: 'Đổi ra dm: 7; 4 và 2,5. V = 7 × 4 × 2,5 = 70 dm³ = 70 lít. S = 7 × 4 = 28 dm².', en: 'In dm: 7, 4 and 2.5. V = 7 × 4 × 2.5 = 70 dm³ = 70 L. S = 7 × 4 = 28 dm².' } },
 
           { id: 'b7ft-p2', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Lớp cần biết lượng nước để đong đúng thuốc khử clo. Bể dài 90 cm, rộng 40 cm, nước sâu 15 cm. Trong bể có bao nhiêu lít nước?', en: 'The class must know the water volume to measure out dechlorinator. The tank is 90 cm long, 40 cm wide, with water 15 cm deep. How many liters is that?' },
+            prompt: { vi: 'Lớp cần biết lượng nước để đong đúng thuốc khử clo. Bể dài 90 cm, rộng 40 cm, nước sâu 15 cm. Trong bể có bao nhiêu lít nước?', en: 'The class must know the water volume to measure out dechlorinator. The tank is 90 cm long, 40 cm wide, with water 15 cm deep. How many litres is that?' },
             answer: 54, tolerance: 0, unit: { vi: 'lít', en: 'L' },
             commonErrors: [
-              { value: 54000, feedback: { vi: 'Con đang có số cm³. Bao nhiêu cm³ thì bằng 1 lít?', en: 'You have the number of cm³. How many cm³ make 1 liter?' } },
+              { value: 54000, feedback: { vi: 'Con đang có số cm³. Bao nhiêu cm³ thì bằng 1 lít?', en: 'You have the number of cm³. How many cm³ make 1 litre?' } },
               { value: 540, feedback: { vi: 'Con xem lại số đo đổi ra dm: 15 cm chưa tới 2 dm.', en: 'Check the dm values: 15 cm is less than 2 dm.' } }
             ],
             wrongFeedback: { vi: 'Đổi các kích thước sang dm rồi nhân dài × rộng × mực nước.', en: 'Convert dimensions to dm, then multiply length × width × water depth.' },
@@ -385,11 +385,11 @@
         },
         questions: [
           { id: 'b7ft-a1', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Tính thể tích nước (lít) trong bể cá của lớp theo kích thước trên hình.', en: 'Calculate the water volume (liters) in the classroom fish tank above.' },
+            prompt: { vi: 'Tính thể tích nước (lít) trong bể cá của lớp theo kích thước trên hình.', en: 'Calculate the water volume (litres) in the classroom fish tank above.' },
             answer: 140, tolerance: 0, unit: { vi: 'lít', en: 'L' },
             commonErrors: [
               { value: 180, feedback: { vi: 'Con đã dùng chiều cao thành bể. Nước chỉ sâu tới đâu trên hình?', en: 'You used the wall height. How deep is the water in the picture?' } },
-              { value: 140000, feedback: { vi: 'Con đang có số cm³. Bao nhiêu cm³ thì bằng 1 lít?', en: 'You have the number of cm³. How many cm³ make 1 liter?' } }
+              { value: 140000, feedback: { vi: 'Con đang có số cm³. Bao nhiêu cm³ thì bằng 1 lít?', en: 'You have the number of cm³. How many cm³ make 1 litre?' } }
             ],
             wrongFeedback: { vi: 'Đổi chiều dài, chiều rộng và mực nước sang dm rồi nhân ba số.', en: 'Convert the length, width and water depth to dm, then multiply the three.' },
             explain: { vi: '8 dm × 5 dm × 3,5 dm = 140 dm³ = 140 lít.', en: '8 dm × 5 dm × 3.5 dm = 140 dm³ = 140 L.' } },
@@ -416,13 +416,13 @@
         ],
         mission: {
           vi: 'Nếu nhà hoặc lớp có bể cá (hoặc một hộp chữ nhật đựng nước), con thử đo chiều dài, chiều rộng và mực nước bằng cm, đổi sang dm rồi tính xem đang chứa bao nhiêu lít nước.',
-          en: 'Measure a fish tank or rectangular water container at home in cm, convert to dm, and calculate its water volume in liters.'
+          en: 'Measure a fish tank or rectangular water container at home in cm, convert to dm, and calculate its water volume in litres.'
         }
       },
 
       review: {
         cards: [
-          { id: 'b7ft-r1', front: { vi: 'Công thức tính thể tích nước trong bể hình hộp chữ nhật (theo lít) là gì?', en: 'How do you calculate water volume in liters for a rectangular tank?' },
+          { id: 'b7ft-r1', front: { vi: 'Công thức tính thể tích nước trong bể hình hộp chữ nhật (theo lít) là gì?', en: 'How do you calculate water volume in litres for a rectangular tank?' },
             back: { vi: 'Đổi dài, rộng, mực nước sang dm rồi tính V = dài × rộng × mực nước (1 dm³ = 1 lít).', en: 'Convert length, width, and water depth to dm, then V = l × w × h (1 dm³ = 1 L).' } },
           { id: 'b7ft-r2', front: { vi: 'Cá sống dưới nước lấy khí oxygen bằng cơ quan nào?', en: 'Which organ do fish use to take oxygen from water?' },
             back: { vi: 'Mang cá — hấp thụ khí oxygen hoà tan trong dòng nước chảy qua mang.', en: 'Gills — absorbing dissolved oxygen from water flowing over them.' } },

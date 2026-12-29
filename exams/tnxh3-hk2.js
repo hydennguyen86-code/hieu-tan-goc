@@ -145,7 +145,7 @@
       items: [
         q('hk3-01', 'explain', 's3-plant-parts',
           'Cắm hoa trắng vào cốc nước màu đỏ, hôm sau hoa đổi hồng. Bộ phận nào dẫn nước màu lên hoa?',
-          'A white flower in red water turns pink next day. Which plant part carried the colored water up?',
+          'A white flower in red water turns pink next day. Which plant part carried the coloured water up?',
           [
             o('Thân cây', 'The stem', 'Thân cây dẫn nước và chất hoà tan đi lên tới hoa.', 'The stem carries water up to the flower.', true),
             o('Hạt cây', 'The seed', 'Hạt dùng để mọc thành cây mới, không dẫn nước lên hoa.', 'Seeds grow new plants; they do not carry water up.'),

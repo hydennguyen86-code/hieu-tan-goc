@@ -182,7 +182,7 @@
     ),
     terms: [
       { vi: 'suy dinh dưỡng', en: 'malnutrition', note: b('Tình trạng nhẹ cân hoặc thấp còi do thiếu đạm và năng lượng lâu ngày.', 'Being underweight or stunted from long-term lack of protein and energy.') },
-      { vi: 'thiếu máu thiếu sắt', en: 'iron deficiency anemia', note: b('Cơ thể thiếu sắt khiến dễ mệt mỏi, da xanh xao, kém tập trung.', 'Low iron causing fatigue, pale skin and poor focus.') },
+      { vi: 'thiếu máu thiếu sắt', en: 'iron deficiency anaemia', note: b('Cơ thể thiếu sắt khiến dễ mệt mỏi, da xanh xao, kém tập trung.', 'Low iron causing fatigue, pale skin and poor focus.') },
       { vi: 'quáng gà', en: 'night blindness', note: b('Nhìn kém rõ lúc chạng vạng tối do thiếu vitamin A.', 'Difficulty seeing in dim dusk light linked to low vitamin A.') },
       { vi: 'còi xương', en: 'rickets', note: b('Xương yếu, chậm phát triển do thiếu vitamin D và canxi.', 'Weakened bone growth caused by low vitamin D and calcium.') },
       { vi: 'thừa cân, béo phì', en: 'overweight and obesity', note: b('Tích tụ mỡ thừa do ăn nhiều đồ ngọt, chất béo và ít vận động.', 'Excess body fat from sugary, fatty food and too little activity.') }

@@ -175,7 +175,7 @@ KL.registerLesson({
     },
     {
       "vi": "Ứng xử văn minh",
-      "en": "Respectful behavior",
+      "en": "Respectful behaviour",
       "note": {
         "vi": "Không xả rác, không viết vẽ bậy và đi nhẹ nói khẽ khi tham quan.",
         "en": "No littering, no graffiti, and speaking softly when visiting."
@@ -355,11 +355,11 @@ KL.registerLesson({
               "svg": figChainProtect(),
               "alt": {
                 "vi": "Thùng rác và biển cấm vẽ bậy",
-                "en": "Trash bin and no-drawing sign"
+                "en": "Rubbish bin and no-drawing sign"
               },
               "text": {
                 "vi": "Bỏ rác đúng chỗ, không vẽ bậy để giữ vẻ đẹp lâu dài.",
-                "en": "Bin trash and never deface sites so beauty lasts."
+                "en": "Bin rubbish and never deface sites so beauty lasts."
               }
             }
           ]
@@ -503,7 +503,7 @@ KL.registerLesson({
               },
               "feedback": {
                 "vi": "Ăn mặc lịch sự và giữ trật tự thể hiện sự tôn trọng lịch sử và mọi người xung quanh.",
-                "en": "Neat dress and quiet voices honor history and fellow visitors."
+                "en": "Neat dress and quiet voices honour history and fellow visitors."
               },
               "correct": true
             },
@@ -525,14 +525,14 @@ KL.registerLesson({
               },
               "feedback": {
                 "vi": "Ảnh đẹp không phải lí do chính. Đây là nơi mọi người đến tưởng nhớ.",
-                "en": "Nice photos are not the main reason. People come here to remember and honor."
+                "en": "Nice photos are not the main reason. People come here to remember and honour."
               },
               "correct": false
             }
           ],
           "explain": {
             "vi": "Đền, chùa và nhà tưởng niệm là nơi trang nghiêm; đi nhẹ nói khẽ thể hiện lòng tôn trọng.",
-            "en": "Temples and memorials are solemn places; quiet behavior shows respect."
+            "en": "Temples and memorials are solemn places; quiet behaviour shows respect."
           }
         },
         {
@@ -599,7 +599,7 @@ KL.registerLesson({
               },
               "feedback": {
                 "vi": "Sóng chỉ đưa rác trôi từ chỗ này sang chỗ khác, rác nhựa vẫn tồn tại rất lâu trong biển.",
-                "en": "Waves only carry trash elsewhere; plastic stays in the ocean for many years."
+                "en": "Waves only carry rubbish elsewhere; plastic stays in the ocean for many years."
               },
               "correct": false
             },
@@ -621,14 +621,14 @@ KL.registerLesson({
               },
               "feedback": {
                 "vi": "Khi nhiều người cùng vứt, rác tích tụ rất nhanh và gây nguy hiểm cho cá, chim biển.",
-                "en": "When many visitors litter, trash piles up quickly and endangers fish and seabirds."
+                "en": "When many visitors litter, rubbish piles up quickly and endangers fish and seabirds."
               },
               "correct": false
             }
           ],
           "explain": {
             "vi": "Rác nhựa gây ô nhiễm nước biển, hại sinh vật và làm mất vẻ đẹp của cảnh quan thiên nhiên.",
-            "en": "Plastic trash pollutes the bay, harms wildlife, and spoils natural beauty."
+            "en": "Plastic rubbish pollutes the bay, harms wildlife, and spoils natural beauty."
           }
         },
         {

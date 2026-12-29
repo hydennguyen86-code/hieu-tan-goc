@@ -732,7 +732,7 @@ KL.registerLesson({
               },
               "feedback": {
                 "vi": "Màu sơn không làm thay đổi góc hay hình dạng của khung gỗ.",
-                "en": "Paint color never changes the corners or shape of the frame."
+                "en": "Paint colour never changes the corners or shape of the frame."
               },
               "correct": false
             },

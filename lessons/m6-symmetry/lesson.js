@@ -666,7 +666,7 @@
               { text: q('Vô số trục', 'Infinitely many'), feedback: q('Vô số trục là của hình tròn trơn. Vì có thêm vạch trắng hình chữ nhật ở giữa nên gấp xiên sẽ bị lệch vạch trắng.', 'Infinitely many is for a plain circle. With the white rectangle inside, slanted folds leave the bar askew.') },
               { text: q('4 trục', '4 axes'), feedback: q('Vạch trắng là hình chữ nhật (dài hơn rộng), không phải hình vuông, nên gấp theo đường chéo 45° không chồng khít.', 'The white bar is a rectangle (longer than it is tall), not a square, so diagonal folds do not fit.') }
             ],
-            explain: q('Hình tròn có vô số trục, nhưng vạch trắng hình chữ nhật chỉ có 2 trục (ngang và dọc qua tâm), nên cả biển báo có 2 trục đối xứng.', 'A circle has infinitely many axes, but the centered white rectangle has only 2 (horizontal and vertical), so the sign has 2 axes.') }
+            explain: q('Hình tròn có vô số trục, nhưng vạch trắng hình chữ nhật chỉ có 2 trục (ngang và dọc qua tâm), nên cả biển báo có 2 trục đối xứng.', 'A circle has infinitely many axes, but the centred white rectangle has only 2 (horizontal and vertical), so the sign has 2 axes.') }
         ],
         mission: q('Con gấp đôi một tờ giấy, vẽ nửa hình trái tim hoặc nửa chữ M sát nếp gấp, cắt theo nét vẽ (dùng kéo cẩn thận, nhờ bố mẹ giúp nếu cần) rồi mở ra. Sau đó con viết tên mình bằng chữ in hoa và tìm xem chữ nào có trục, chữ nào có tâm.',
           'Fold a sheet in half, draw half a heart or half an M against the fold, cut along the line (use scissors carefully, ask a parent if needed) and open it. Then write your name in capitals and find which letters have an axis and which have a centre.')

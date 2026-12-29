@@ -826,7 +826,7 @@
   "h": 225,
   "alt": {
    "vi": "Một bạn nam mặc áo thể thao hơi ướt mồ hôi đứng nghỉ trên sân bóng đá cỏ, bên cạnh có quả bóng.",
-   "en": "A Vietnamese teenage boy in a damp blue sports jersey standing on a grassy football field with a soccer ball beside his shoes."
+   "en": "A Vietnamese teenage boy in a damp blue sports jersey standing on a grassy football field with a football beside his shoes."
   }
  },
  {

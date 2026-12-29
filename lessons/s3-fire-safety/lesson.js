@@ -36,7 +36,7 @@
     '<path d="M140,62 Q158,36 184,48 Q208,60 228,32" fill="none" stroke="#64748b" stroke-width="8" stroke-linecap="round" opacity=".65"/>' +
     '<path d="M180,68 Q204,44 232,54 Q256,62 276,40" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" opacity=".65"/>' +
     label(200, 186, 'Ổ cắm bốc khói', 'Smoking socket', { fill: RED }), 236),
-  q('Một ổ cắm điện cắm quá nhiều phích đang bốc khói xám và có tia lửa nhỏ.', 'An overloaded power strip with many plugs giving off gray smoke and small sparks.'),
+  q('Một ổ cắm điện cắm quá nhiều phích đang bốc khói xám và có tia lửa nhỏ.', 'An overloaded power strip with many plugs giving off grey smoke and small sparks.'),
   q('', ''));
 
   var houseCutaway = art(S.card(
@@ -77,7 +77,7 @@
     '<path d="M126,148 L120,164 M170,148 L182,164" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>' +
     S.arrow(204, 138, 344, 138, GREEN, 6) +
     label(200, 206, 'Cúi thấp sát sàn', 'Crawl low near floor', { fill: GREEN }), 252),
-  q('Phòng có lớp khói xám dày ở phía trên và lớp không khí sạch màu xanh sát sàn, bạn nhỏ cúi thấp bò theo mũi tên.', 'A room with thick gray smoke near the ceiling and clean air near the floor as a child crawls low.'),
+  q('Phòng có lớp khói xám dày ở phía trên và lớp không khí sạch màu xanh sát sàn, bạn nhỏ cúi thấp bò theo mũi tên.', 'A room with thick grey smoke near the ceiling and clean air near the floor as a child crawls low.'),
   q('Khói bay lên cao, không khí sạch ở sát sàn nhà.', 'Smoke rises high while cleaner air stays near the floor.'));
 
   var wetTowelPic = art(S.card(
@@ -105,7 +105,7 @@
     D.noMark(297, 102, 42) +
     label(297, 198, 'Không thang máy', 'No elevator', { fill: RED }), 244),
   q('Bên trái là cầu thang bộ có dấu tích xanh; bên phải là thang máy bị gạch chéo đỏ.', 'Left: stairs with a green tick; right: an elevator crossed out in red.'),
-  q('Đi cầu thang bộ thoát hiểm, không bao giờ đi thang máy.', 'Take the stairs to escape and never use the elevator.'));
+  q('Đi cầu thang bộ thoát hiểm, không bao giờ đi thang máy.', 'Take the stairs to escape and never use the lift.'));
 
   var outSafePic = art(S.card(
     '<rect x="18" y="132" width="364" height="34" rx="10" fill="#bbf7d0"/>' +
@@ -203,9 +203,9 @@
         { type: 'check', question: question('s3fs-c2', 'explain',
           q('Chuông báo cháy chung cư reo vang. Con chọn lối nào để xuống tầng trệt?', 'The apartment fire alarm rings. Which way should you go downstairs?'), [
             right(q('Đi theo lối cầu thang bộ', 'Take the stairs down'), q('Cầu thang bộ luôn an toàn hơn khi có cháy vì không sợ kẹt điện.', 'Stairs are safer in a fire because they do not get stuck if power fails.')),
-            wrong(q('Đi thang máy cho nhanh', 'Take the elevator'), q('Khi cháy dễ mất điện làm kẹt thang máy và khói tràn vào hố thang.', 'Fires can cut power, trap the elevator and fill the shaft with smoke.')),
+            wrong(q('Đi thang máy cho nhanh', 'Take the elevator'), q('Khi cháy dễ mất điện làm kẹt thang máy và khói tràn vào hố thang.', 'Fires can cut power, trap the lift and fill the shaft with smoke.')),
             wrong(q('Trốn trong tủ chờ người tìm', 'Hide in a closet and wait'), q('Trốn trong tủ làm người cứu hộ khó tìm thấy con và dễ ngạt khói.', 'Hiding in a closet makes you hard to find and puts you in danger from smoke.'))
-          ], q('Luôn đi cầu thang bộ theo biển chỉ dẫn thoát hiểm, không bao giờ đi thang máy.', 'Always follow exit signs down the stairs and never use the elevator.'), stairsVsLift) }
+          ], q('Luôn đi cầu thang bộ theo biển chỉ dẫn thoát hiểm, không bao giờ đi thang máy.', 'Always follow exit signs down the stairs and never use the lift.'), stairsVsLift) }
       ] },
       summary: {
         links: [
@@ -295,7 +295,7 @@
         review('s3fs-r1', q('Kể 4 thứ trong nhà dễ gây cháy.', 'Name 4 things at home that can start a fire.'), q('Bếp ga, nến, bật lửa, ổ cắm quá tải hoặc dây điện hở.', 'Gas stove, candle, lighter, overloaded socket or frayed cord.')),
         review('s3fs-r2', q('Thấy khói và mùi khét ở nhà, con làm gì ngay?', 'What do you do right away if you see smoke at home?'), q('Hô to báo người lớn, thoát ra ngoài và gọi 114.', 'Shout to adults, get outside and call 114.')),
         review('s3fs-r3', q('Vì sao phải cúi thấp sát sàn khi phòng có khói?', 'Why crawl low near the floor in a smoky room?'), q('Vì khói độc bay lên cao, sát sàn có không khí sạch hơn.', 'Toxic smoke rises high; cleaner air stays near the floor.')),
-        review('s3fs-r4', q('Có được đi thang máy khi chung cư có cháy không?', 'May you take the elevator during an apartment fire?'), q('Không. Phải đi cầu thang bộ theo lối thoát hiểm.', 'No. Always take the stairs along the escape route.')),
+        review('s3fs-r4', q('Có được đi thang máy khi chung cư có cháy không?', 'May you take the lift during an apartment fire?'), q('Không. Phải đi cầu thang bộ theo lối thoát hiểm.', 'No. Always take the stairs along the escape route.')),
         review('s3fs-r5', q('Có được tạt nước vào ổ cắm điện đang cháy không?', 'Should you pour water on a burning electrical socket?'), q('Không, nước dẫn điện gây giật. Tránh xa và báo người lớn.', 'No, water conducts electricity. Step back and tell an adult.')),
         review('s3fs-r6', q('Khi có cháy, có nên trốn trong tủ hay quay lại lấy đồ không?', 'Should you hide in a closet or go back for bags?'), q('Không. Thoát ngay ra ngoài nơi thoáng và không quay lại.', 'No. Get outside to fresh air right away and stay out.'))
       ] }

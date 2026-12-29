@@ -140,7 +140,7 @@
       hook: {
         scenario: {
           vi: 'Mẹ mua túi hạt mèo nặng 1 kg. Giả sử mỗi ngày mèo ăn 80 g. Nam nhẩm "1 không chia được cho 80" nên tưởng túi không đủ 1 ngày.',
-          en: 'Mom buys a 1 kg bag of cat food. Assume the cat eats 80 g/day. Nam tries "1 divided by 80" and thinks the bag cannot last a day.'
+          en: 'Mum buys a 1 kg bag of cat food. Assume the cat eats 80 g/day. Nam tries "1 divided by 80" and thinks the bag cannot last a day.'
         },
         figure: {
           svg: figHook,
@@ -269,7 +269,7 @@
             explain: { vi: 'Mèo không ăn được sô-cô-la và đồ mặn của người vì dễ gây hại sức khoẻ.', en: 'Chocolate and salty human foods are harmful to cats.' } },
 
           { id: 's3pf-p4', type: 'numeric', kind: 'compute',
-            prompt: { vi: 'Mẹ mua 1 kg hạt mèo rồi chia đều vào 5 hộp nhỏ bằng nhau để cất cho thơm. Mỗi hộp có bao nhiêu gam hạt?', en: 'Mom buys 1 kg of cat food and splits it equally into 5 small jars. How many grams are in each jar?' },
+            prompt: { vi: 'Mẹ mua 1 kg hạt mèo rồi chia đều vào 5 hộp nhỏ bằng nhau để cất cho thơm. Mỗi hộp có bao nhiêu gam hạt?', en: 'Mum buys 1 kg of cat food and splits it equally into 5 small jars. How many grams are in each jar?' },
             answer: 200, tolerance: 0, unit: { vi: 'g', en: 'g' },
             commonErrors: [
               { value: 20, feedback: { vi: 'Đổi 1 kg = 1 000 g; 1 000 : 5 = 200 g, không phải 20 g.', en: '1 kg = 1000 g; 1000 ÷ 5 = 200 g, not 20 g.' } },
@@ -311,7 +311,7 @@
             explain: { vi: '(80 + 120) × 6 = 200 × 6 = 1 200 (g).', en: '(80 + 120) × 6 = 1200 g.' } },
 
           { id: 's3pf-a2', type: 'numeric', kind: 'real-world',
-            prompt: { vi: 'Mẹ chia túi hạt 1 kg vào 4 hộp bằng nhau, mỗi hộp 250 g. Giả sử mỗi ngày mèo con ăn 50 g thì một hộp 250 g đủ cho mèo ăn mấy ngày?', en: 'Mom splits a 1 kg bag into 4 equal jars of 250 g each. Assume a kitten eats 50 g/day; how many days does one 250 g jar last?' },
+            prompt: { vi: 'Mẹ chia túi hạt 1 kg vào 4 hộp bằng nhau, mỗi hộp 250 g. Giả sử mỗi ngày mèo con ăn 50 g thì một hộp 250 g đủ cho mèo ăn mấy ngày?', en: 'Mum splits a 1 kg bag into 4 equal jars of 250 g each. Assume a kitten eats 50 g/day; how many days does one 250 g jar last?' },
             answer: 5, tolerance: 0, unit: { vi: 'ngày', en: 'days' },
             commonErrors: [
               { value: 4, feedback: { vi: '4 là số hộp; lấy 250 : 50 = 5 ngày (vì 50 × 5 = 250).', en: '4 is the number of jars; 250 ÷ 50 = 5 days.' } },

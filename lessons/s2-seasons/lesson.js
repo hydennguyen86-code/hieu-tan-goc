@@ -364,7 +364,7 @@
   "h": 225,
   "alt": {
    "vi": "Một bạn nhỏ mặc áo khoác ấm đứng cạnh cái cây trụi lá dưới bầu trời mùa đông xám nhạt có gió lạnh.",
-   "en": "A young Vietnamese child wearing a warm jacket standing beside a bare brown tree under a pale gray winter sky."
+   "en": "A young Vietnamese child wearing a warm jacket standing beside a bare brown tree under a pale grey winter sky."
   }
  },
  {
@@ -373,7 +373,7 @@
   "h": 225,
   "alt": {
    "vi": "Một bạn nhỏ mặc áo mưa vàng đứng cạnh cây dừa xanh cao dưới cơn mưa rào và bầu trời mây xám.",
-   "en": "A young Vietnamese child in a yellow raincoat standing beside a tall green coconut palm under falling rain and gray clouds."
+   "en": "A young Vietnamese child in a yellow raincoat standing beside a tall green coconut palm under falling rain and grey clouds."
   }
  },
  {
@@ -409,7 +409,7 @@
   "h": 225,
   "alt": {
    "vi": "Một bạn nhỏ đeo cặp sách đứng trước cửa nhà nhìn ra bầu trời đầy mây xám sắp mưa.",
-   "en": "A young Vietnamese child wearing a school backpack standing at an open doorway looking out at heavy gray clouds."
+   "en": "A young Vietnamese child wearing a school backpack standing at an open doorway looking out at heavy grey clouds."
   }
  },
  {
@@ -418,7 +418,7 @@
   "h": 225,
   "alt": {
    "vi": "Một chiếc tủ quần áo bằng gỗ đóng kín đứng cạnh cửa sổ nhìn ra cành cây mùa đông trong gió lạnh.",
-   "en": "A closed brown wooden wardrobe beside a window looking out at bare winter tree branches under a cold gray sky."
+   "en": "A closed brown wooden wardrobe beside a window looking out at bare winter tree branches under a cold grey sky."
   }
  }
 ]); })(typeof window !== 'undefined' ? window : globalThis);

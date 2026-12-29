@@ -155,7 +155,7 @@
     minutes: 20,
     summary: q(
       'Em gái của bố gọi là cô, còn em gái của mẹ gọi là gì? Con cùng khám phá họ nội, họ ngoại nhé!',
-      'Dad’s sister is Aunt Co, so what do we call Mom’s sister? Let’s explore relatives and family days!'
+      'Dad’s sister is Aunt Co, so what do we call Mum’s sister? Let’s explore relatives and family days!'
     ),
     terms: [
       { vi: 'Họ nội', en: 'Father’s side (paternal)', note: q('Ông bà sinh ra bố và anh, chị, em ruột của bố.', 'Father’s parents and siblings.') },
@@ -173,13 +173,13 @@
       hook: {
         scenario: q(
           'Dịp Tết, cả nhà Minh quây quần rất vui. Em gái của mẹ sang chúc Tết, Minh định gọi là “cô” giống như gọi em gái của bố.',
-          'At Tet, Minh’s relatives gather happily. Mom’s younger sister visits, and Minh is about to call her “Co” just like Dad’s sister.'
+          'At Tet, Minh’s relatives gather happily. Mum’s younger sister visits, and Minh is about to call her “Co” just like Dad’s sister.'
         ),
         figure: {
           svg: figHook(),
-          alt: q('Hai nhánh họ hàng bên bố và bên mẹ cùng câu hỏi gọi là cô hay dì.', 'Two branches for Dad’s side and Mom’s side asking whether to say Aunt Co or Aunt Di.')
+          alt: q('Hai nhánh họ hàng bên bố và bên mẹ cùng câu hỏi gọi là cô hay dì.', 'Two branches for Dad’s side and Mum’s side asking whether to say Aunt Co or Aunt Di.')
         },
-        prompt: q('Em gái ruột của mẹ thuộc họ nào và thường gọi là gì?', 'Which side is Mom’s younger sister on, and what is she usually called?'),
+        prompt: q('Em gái ruột của mẹ thuộc họ nào và thường gọi là gì?', 'Which side is Mum’s younger sister on, and what is she usually called?'),
         options: [
           { text: q('Họ nội và gọi là cô.', 'Father’s side, called Aunt Co.') },
           { text: q('Họ ngoại và gọi là dì.', 'Mother’s side, called Aunt Di.') },
@@ -188,7 +188,7 @@
         answer: 1,
         reveal: q(
           'Em gái ruột của mẹ thuộc **họ ngoại** và thường gọi là **dì**; còn em gái của bố thuộc **họ nội** và gọi là **cô**.',
-          'Mom’s younger sister is on the **maternal side** (**Di**), while Dad’s younger sister is on the **paternal side** (**Co**).'
+          'Mum’s younger sister is on the **maternal side** (**Di**), while Dad’s younger sister is on the **paternal side** (**Co**).'
         )
       },
       explore: {
@@ -202,7 +202,7 @@
       },
       why: {
         blocks: [
-          { type: 'text', text: q('Bên bố là **họ nội**, bên mẹ là **họ ngoại**. Mỗi nhà một khác, nhà nào cũng đáng quý.', 'Dad’s relatives are **paternal**, Mom’s are **maternal**. Every family is different, and each one matters.') },
+          { type: 'text', text: q('Bên bố là **họ nội**, bên mẹ là **họ ngoại**. Mỗi nhà một khác, nhà nào cũng đáng quý.', 'Dad’s relatives are **paternal**, Mum’s are **maternal**. Every family is different, and each one matters.') },
           {
             type: 'chain',
             title: q('Họ nội, họ ngoại và ngày kỉ niệm gia đình', 'Both sides of the family and special days'),
@@ -214,8 +214,8 @@
               },
               {
                 svg: figChainMaternal(),
-                alt: q('Sơ đồ họ ngoại: ông bà ngoại ở trên, mẹ, dì và cậu ở dưới.', 'Mom’s side: her parents on top, then Mom, Aunt Di and Uncle Cau below.'),
-                text: q('Họ ngoại gồm ông bà ngoại và dì, cậu, bác bên mẹ.', 'Mom’s side includes maternal grandparents, aunts and uncles.')
+                alt: q('Sơ đồ họ ngoại: ông bà ngoại ở trên, mẹ, dì và cậu ở dưới.', 'Mum’s side: her parents on top, then Mum, Aunt Di and Uncle Cau below.'),
+                text: q('Họ ngoại gồm ông bà ngoại và dì, cậu, bác bên mẹ.', 'Mum’s side includes maternal grandparents, aunts and uncles.')
               },
               {
                 svg: figChainDays(),
@@ -235,16 +235,16 @@
               id: 's3fr-c1',
               type: 'mcq',
               kind: 'explain',
-              prompt: q('Lan và em họ An có chung ông bà ngoại. Mẹ hai bạn là gì của nhau?', 'Lan and her cousin An share the same maternal grandparents. How are their moms related?'),
+              prompt: q('Lan và em họ An có chung ông bà ngoại. Mẹ hai bạn là gì của nhau?', 'Lan and her cousin An share the same maternal grandparents. How are their mums related?'),
               options: [
                 {
                   text: q('Là chị em ruột.', 'They are sisters.'),
-                  feedback: q('Hai mẹ đều là con của ông bà ngoại.', 'Both moms are children of the same grandparents.'),
+                  feedback: q('Hai mẹ đều là con của ông bà ngoại.', 'Both mums are children of the same grandparents.'),
                   correct: true
                 },
                 {
                   text: q('Là cô và cháu.', 'Aunt and niece.'),
-                  feedback: q('Cô và cháu thuộc hai thế hệ. Hai mẹ cùng một thế hệ.', 'An aunt and a niece are from two generations. The moms are from one.'),
+                  feedback: q('Cô và cháu thuộc hai thế hệ. Hai mẹ cùng một thế hệ.', 'An aunt and a niece are from two generations. The mums are from one.'),
                   correct: false
                 },
                 {
@@ -253,7 +253,7 @@
                   correct: false
                 }
               ],
-              explain: q('Ông bà ngoại sinh ra cả hai mẹ, nên hai mẹ là chị em ruột.', 'The same grandparents had both moms, so the moms are sisters.')
+              explain: q('Ông bà ngoại sinh ra cả hai mẹ, nên hai mẹ là chị em ruột.', 'The same grandparents had both mums, so the mums are sisters.')
             }
           }
         ]
@@ -261,7 +261,7 @@
       summary: {
         figure: {
           svg: figSummary(),
-          alt: q('Tóm tắt ba phần: họ nội bên bố, họ ngoại bên mẹ và ngày kỉ niệm của gia đình.', 'Summary in three parts: Dad’s side, Mom’s side, and family special days.')
+          alt: q('Tóm tắt ba phần: họ nội bên bố, họ ngoại bên mẹ và ngày kỉ niệm của gia đình.', 'Summary in three parts: Dad’s side, Mum’s side, and family special days.')
         },
         links: [
           {
@@ -309,7 +309,7 @@
             id: 's3fr-p2',
             type: 'mcq',
             kind: 'find-error',
-            prompt: q('Hà nói: “Cứ là phụ nữ thì thuộc họ ngoại.” Người nào cho thấy Hà nói sai?', 'Ha says: “Every woman in the family is on Mom’s side.” Who shows that Ha is wrong?'),
+            prompt: q('Hà nói: “Cứ là phụ nữ thì thuộc họ ngoại.” Người nào cho thấy Hà nói sai?', 'Ha says: “Every woman in the family is on Mum’s side.” Who shows that Ha is wrong?'),
             options: [
               {
                 text: q('Cô, vì cô là em gái của bố.', 'Aunt Co, because she is Dad’s sister.'),
@@ -317,17 +317,17 @@
                 correct: true
               },
               {
-                text: q('Dì, vì dì là em gái của mẹ.', 'Aunt Di, because she is Mom’s sister.'),
-                feedback: q('Dì đúng là họ ngoại, nên chưa cho thấy Hà sai.', 'Aunt Di is on Mom’s side, so she does not show Ha is wrong.'),
+                text: q('Dì, vì dì là em gái của mẹ.', 'Aunt Di, because she is Mum’s sister.'),
+                feedback: q('Dì đúng là họ ngoại, nên chưa cho thấy Hà sai.', 'Aunt Di is on Mum’s side, so she does not show Ha is wrong.'),
                 correct: false
               },
               {
-                text: q('Bà ngoại, vì bà là mẹ của mẹ.', 'Maternal grandma: she is Mom’s mother.'),
-                feedback: q('Bà ngoại đúng là họ ngoại, nên chưa cho thấy Hà sai.', 'Grandma is on Mom’s side, so she does not show Ha is wrong.'),
+                text: q('Bà ngoại, vì bà là mẹ của mẹ.', 'Maternal grandma: she is Mum’s mother.'),
+                feedback: q('Bà ngoại đúng là họ ngoại, nên chưa cho thấy Hà sai.', 'Grandma is on Mum’s side, so she does not show Ha is wrong.'),
                 correct: false
               }
             ],
-            explain: q('Họ nội hay họ ngoại là theo bên bố hay bên mẹ, không theo nam hay nữ.', 'Which side depends on Dad or Mom, not on being a man or a woman.')
+            explain: q('Họ nội hay họ ngoại là theo bên bố hay bên mẹ, không theo nam hay nữ.', 'Which side depends on Dad or Mum, not on being a man or a woman.')
           },
           {
             id: 's3fr-p3',
@@ -357,11 +357,11 @@
             id: 's3fr-p4',
             type: 'mcq',
             kind: 'compute',
-            prompt: q('Giả sử khách đến nhà có ông bà nội, ba cô, ông bà ngoại và một cậu. Bố chụp một tấm ảnh chỉ có khách họ nội. Trong ảnh có mấy người?', 'Suppose the guests are Dad’s parents, three Aunts Co, Mom’s parents and one Uncle Cau. Dad takes a photo of only the guests on his side. How many people are in it?'),
+            prompt: q('Giả sử khách đến nhà có ông bà nội, ba cô, ông bà ngoại và một cậu. Bố chụp một tấm ảnh chỉ có khách họ nội. Trong ảnh có mấy người?', 'Suppose the guests are Dad’s parents, three Aunts Co, Mum’s parents and one Uncle Cau. Dad takes a photo of only the guests on his side. How many people are in it?'),
             options: [
               {
                 text: q('3 người.', '3 people.'),
-                feedback: q('Ông bà ngoại và cậu là 3 khách họ ngoại. Khách họ nội có ông bà nội và ba cô.', 'Mom’s parents and Uncle Cau are the 3 guests on Mom’s side. Dad’s side has his parents and three aunts.'),
+                feedback: q('Ông bà ngoại và cậu là 3 khách họ ngoại. Khách họ nội có ông bà nội và ba cô.', 'Mum’s parents and Uncle Cau are the 3 guests on Mum’s side. Dad’s side has his parents and three aunts.'),
                 correct: false
               },
               {
@@ -393,7 +393,7 @@
                 correct: true
               },
               {
-                text: q('Bưng nồi canh nóng ra bàn giúp mẹ.', 'Carry the hot soup pot to the table for Mom.'),
+                text: q('Bưng nồi canh nóng ra bàn giúp mẹ.', 'Carry the hot soup pot to the table for Mum.'),
                 feedback: q('Canh nóng dễ gây bỏng. Việc này để người lớn làm.', 'Hot soup can burn you. Leave it to an adult.'),
                 correct: false
               },
@@ -422,7 +422,7 @@
                 correct: true
               },
               {
-                text: q('Ngồi trong phòng xem ti vi vì đã có bố mẹ tiếp khách.', 'Stay inside watching TV while Mom and Dad greet them.'),
+                text: q('Ngồi trong phòng xem ti vi vì đã có bố mẹ tiếp khách.', 'Stay inside watching TV while Mum and Dad greet them.'),
                 feedback: q('Ra chào hỏi người thân là phép lịch sự cơ bản và thể hiện tình cảm gia đình.', 'Coming out to greet relatives shows good manners and family affection.'),
                 correct: false
               },
@@ -474,7 +474,7 @@
             ],
             model: q(
               'Con muốn tự vẽ một tấm thiệp thật đẹp kèm lời chúc sức khoẻ gửi tặng người thân, và phụ giúp xếp gọn bàn ghế, bày hoa quả cùng người lớn để mọi người có một ngày kỉ niệm thật ấm áp.',
-              'I would like to draw a colorful card with warm health wishes and help adults tidy the table and arrange fruit so everyone enjoys a cozy celebration.'
+              'I would like to draw a colourful card with warm health wishes and help adults tidy the table and arrange fruit so everyone enjoys a cosy celebration.'
             ),
             explain: q('Những việc làm nhỏ, chân thành và an toàn luôn mang lại niềm vui lớn cho gia đình trong ngày kỉ niệm.', 'Small, sincere, safe gestures always bring joy to family celebrations.')
           }
@@ -483,7 +483,7 @@
       review: {
         cards: [
           { id: 's3fr-r1', front: q('Họ nội là những ai?', 'Who belongs to Dad’s side (paternal)?'), back: q('Ông bà sinh ra bố cùng anh, chị, em ruột của bố (bác, cô, chú).', 'Dad’s parents and Dad’s siblings.') },
-          { id: 's3fr-r2', front: q('Họ ngoại là những ai?', 'Who belongs to Mom’s side (maternal)?'), back: q('Ông bà sinh ra mẹ cùng anh, chị, em ruột của mẹ (bác, dì, cậu).', 'Mom’s parents and Mom’s siblings.') },
+          { id: 's3fr-r2', front: q('Họ ngoại là những ai?', 'Who belongs to Mum’s side (maternal)?'), back: q('Ông bà sinh ra mẹ cùng anh, chị, em ruột của mẹ (bác, dì, cậu).', 'Mum’s parents and Mum’s siblings.') },
           { id: 's3fr-r3', front: q('Phân biệt “cô” và “dì” thế nào?', 'How do Aunt Co and Aunt Di differ?'), back: q('Cô là em gái của bố (họ nội); dì là em gái của mẹ (họ ngoại).', 'Co is Dad’s younger sister; Di is Mom’s younger sister.') },
           { id: 's3fr-r4', front: q('Phân biệt “chú” và “cậu” thế nào?', 'How do Uncle Chu and Uncle Cau differ?'), back: q('Chú là em trai của bố (họ nội); cậu là em trai của mẹ (họ ngoại).', 'Chu is Dad’s younger brother; Cau is Mom’s younger brother.') },
           { id: 's3fr-r5', front: q('Kể tên 3 ngày kỉ niệm quen thuộc của gia đình.', 'Name 3 common family celebration days.'), back: q('Sinh nhật người thân, ngày đoàn tụ dịp Tết, ngày giỗ tổ tiên.', 'Birthdays, Tet reunions, and family memorial days.') },

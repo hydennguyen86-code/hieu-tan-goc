@@ -326,7 +326,7 @@
     "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"26\" y=\"42\" width=\"148\" height=\"36\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#475569\" stroke-width=\"2.2\"/><path d=\"M44,42V56 M64,42V52 M84,42V56 M104,42V52 M124,42V56 M144,42V52 M164,42V56\" stroke=\"#475569\" stroke-width=\"2\"/><text x=\"100\" y=\"116\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">cm</text></svg>",
     "alt": {
      "vi": "Chiếc thước kẻ có vạch xăng-ti-mét.",
-     "en": "A ruler with centimeter tick marks."
+     "en": "A ruler with centimetre tick marks."
     }
    },
    {
@@ -350,7 +350,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M98,62 L104,144 L156,144 L162,62 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M100,85 L104,143 L156,143 L160,85 Z\" fill=\"#fb923c\" opacity=\"0.8\"/><path d=\"M117.2,58 Q110.8,46 120.4,38 M139.6,58 Q146,46 136.4,38\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"208\" y=\"28\" width=\"16\" height=\"108\" rx=\"8\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><rect x=\"212\" y=\"81\" width=\"8\" height=\"57\" rx=\"4\" fill=\"#dc2626\"/><circle cx=\"216\" cy=\"142\" r=\"13\" fill=\"#dc2626\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"288\" y=\"92\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">40 °C</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhiệt kế đo nhiệt độ (°C)</text><text class=\"en\" x=\"200\" y=\"207\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Thermometer measures (°C)</text></g></svg>",
    "alt": {
     "vi": "Nhiệt kế đặt cạnh cốc nước ấm chỉ 40 độ C, ghi Nhiệt kế đo nhiệt độ độ C.",
-    "en": "Thermometer beside warm cup showing 40 degrees C, labeled Thermometer measures temperature."
+    "en": "Thermometer beside warm cup showing 40 degrees C, labelled Thermometer measures temperature."
    }
   },
   "ice": {
@@ -371,7 +371,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><path d=\"M56,56 L62,138 L116,138 L122,56 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M58,76 L62,137 L116,137 L120,76 Z\" fill=\"#fb923c\" opacity=\"0.8\"/><path d=\"M75.8,52 Q69.2,40 79.1,32 M98.9,52 Q105.5,40 95.6,32\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"89\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\">70°C</text><line x1=\"136\" y1=\"98\" x2=\"252\" y2=\"98\" stroke=\"#94a3b8\" stroke-width=\"5\"/><polygon points=\"260,98 252,101.6 252,94.4\" fill=\"#dc2626\"/><path d=\"M276,56 L282,138 L336,138 L342,56 Z\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><path d=\"M278,76 L282,137 L336,137 L340,76 Z\" fill=\"#60a5fa\" opacity=\"0.8\"/><text x=\"309\" y=\"114\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#fff\">20°C</text><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"184\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhiệt truyền: Nóng → Lạnh</text><text class=\"en\" x=\"200\" y=\"205\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Heat flows: Hot → Cold</text></g></svg>",
    "alt": {
     "vi": "Cốc nước nóng 70 độ C nối mũi tên đỏ sang cốc nước mát 20 độ C ghi Nhiệt.",
-    "en": "Hot 70 C cup with red arrow to cool 20 C cup labeled Heat flows Hot to Cold."
+    "en": "Hot 70 C cup with red arrow to cool 20 C cup labelled Heat flows Hot to Cold."
    }
   },
   "metal": {

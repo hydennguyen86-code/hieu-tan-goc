@@ -745,7 +745,7 @@
   "h": 225,
   "alt": {
    "vi": "Cận cảnh chiếc lốp cao su màu đen có các đường rãnh gai sâu rõ nét tiếp xúc với mặt đường nhựa xám.",
-   "en": "A close view of a black rubber bicycle tire with deep grooved tread patterns resting on a gray asphalt road."
+   "en": "A close view of a black rubber bicycle tyre with deep grooved tread patterns resting on a grey asphalt road."
   }
  },
  {

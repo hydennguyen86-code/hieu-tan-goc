@@ -527,11 +527,11 @@
             explain: { vi: 'Lúc đầu: 180° − 56° = 124°. Lúc sau: 180° − 70° = 110°. Góc bên hông giảm 14°.', en: 'Before: 180° − 56° = 124°. After: 180° − 70° = 110°. The side angle drops by 14°.' } },
 
           { id: 'a-scissors', type: 'mcq', kind: 'real-world',
-            prompt: { vi: 'Lối xe đạp OB rẽ ra từ vỉa hè thẳng AC, góc AOB = 30°. Hàng đèn đặt dọc tia phân giác của góc BOC bên cạnh. Hàng đèn tạo với OC góc bao nhiêu độ?', en: 'Bike lane OB branches off straight sidewalk AC, with angle AOB = 30°. Lights stand along the bisector of angle BOC next to it. What angle do the lights make with OC?' },
+            prompt: { vi: 'Lối xe đạp OB rẽ ra từ vỉa hè thẳng AC, góc AOB = 30°. Hàng đèn đặt dọc tia phân giác của góc BOC bên cạnh. Hàng đèn tạo với OC góc bao nhiêu độ?', en: 'Bike lane OB branches off straight pavement AC, with angle AOB = 30°. Lights stand along the bisector of angle BOC next to it. What angle do the lights make with OC?' },
             options: [
               { text: { vi: '75°', en: '75°' }, correct: true, feedback: { vi: 'Chuẩn xác! BOC kề bù với AOB = 30° nên BOC = 180° − 30° = 150°. Tia phân giác chia đôi BOC thành hai góc 75°.', en: 'Spot on! BOC is supplementary to AOB = 30°, so BOC = 150°. Its bisector splits it into two 75° angles.' } },
               { text: { vi: '15°', en: '15°' }, feedback: { vi: '15° là một nửa của góc AOB. Hàng đèn lại nằm trên tia phân giác của góc BOC bên cạnh.', en: '15° is half of AOB. The lights run along the bisector of angle BOC next to it.' } },
-              { text: { vi: '60°', en: '60°' }, feedback: { vi: 'Con lấy 90° trừ 30°. Nhưng vỉa hè AC là đường thẳng (180°). Con tìm góc BOC trước rồi chia đôi.', en: 'You did 90° − 30°. But sidewalk AC is a straight line (180°). Find angle BOC first, then halve it.' } }
+              { text: { vi: '60°', en: '60°' }, feedback: { vi: 'Con lấy 90° trừ 30°. Nhưng vỉa hè AC là đường thẳng (180°). Con tìm góc BOC trước rồi chia đôi.', en: 'You did 90° − 30°. But pavement AC is a straight line (180°). Find angle BOC first, then halve it.' } }
             ],
             explain: { vi: 'Kết hợp hai bước: trước hết tìm góc kề bù BOC = 180° − 30° = 150°, sau đó lấy phân giác 150° : 2 = 75°.', en: 'Two steps: first find linear pair BOC = 180° − 30° = 150°, then bisect it: 150° : 2 = 75°.' } },
 

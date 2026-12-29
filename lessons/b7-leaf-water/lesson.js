@@ -127,8 +127,8 @@
     },
 
     terms: [
-      { vi: 'thoát hơi nước', en: 'transpiration', note: { vi: 'quá trình hơi nước thoát ra ngoài chủ yếu qua khí khổng ở lá', en: 'loss of water vapor from plants mainly through leaf stomata' } },
-      { vi: 'khí khổng', en: 'stomata', note: { vi: 'các lỗ nhỏ trên biểu bì lá giúp trao đổi khí và thoát hơi nước', en: 'tiny pores on leaf surfaces for gas exchange and water vapor release' } },
+      { vi: 'thoát hơi nước', en: 'transpiration', note: { vi: 'quá trình hơi nước thoát ra ngoài chủ yếu qua khí khổng ở lá', en: 'loss of water vapour from plants mainly through leaf stomata' } },
+      { vi: 'khí khổng', en: 'stomata', note: { vi: 'các lỗ nhỏ trên biểu bì lá giúp trao đổi khí và thoát hơi nước', en: 'tiny pores on leaf surfaces for gas exchange and water vapour release' } },
       { vi: 'tỉ lệ thức', en: 'proportion', note: { vi: 'đẳng thức của hai tỉ số a/b = c/d, có tính chất tích chéo a·d = b·c', en: 'equation of two equal ratios a/b = c/d with cross-product a·d = b·c' } },
       { vi: 'mạch gỗ', en: 'xylem', note: { vi: 'ống dẫn vận chuyển nước và muối khoáng từ rễ lên thân và lá', en: 'vessels carrying water and minerals from roots up to leaves' } }
     ],
@@ -196,17 +196,17 @@
           } },
           { type: 'chain', title: { vi: 'Thoát hơi nước ở lá và tỉ lệ thức', en: 'Leaf transpiration & proportions' }, items: [
             { svg: picLeaf, alt: { vi: 'Nước đi từ rễ qua mạch gỗ lên lá rồi thoát qua khí khổng; nắng gió tăng, râm ẩm giảm.', en: 'Water moves roots -> xylem -> leaf stomata; sun/wind speeds it up, shade slows it.' },
-              text: { vi: 'Nước được rễ hút, lên theo mạch gỗ và thoát hơi qua **khí khổng ở lá**.', en: 'Roots absorb water, xylem lifts it, and **leaf stomata** release vapor.' } },
+              text: { vi: 'Nước được rễ hút, lên theo mạch gỗ và thoát hơi qua **khí khổng ở lá**.', en: 'Roots absorb water, xylem lifts it, and **leaf stomata** release vapour.' } },
             { svg: picProp, alt: { vi: 'Cùng điều kiện nắng: 5/10 = x/18 suy ra x = 9 mL; khác nắng gió thì tỉ số đổi.', en: 'Same sun: 5/10 = x/18 gives 9 mL; changing sun or wind changes the ratio.' },
               text: { vi: 'Cùng điều kiện thì lập `a/b = c/d` (giả định gần đúng); **khác nắng/gió thì tỉ số đổi**.', en: 'Under matching conditions use `a/b = c/d`; **changing sun/wind breaks the ratio**.' } }
           ] },
           { type: 'check', question: { id: 'b7lw-c1', type: 'mcq',
-            prompt: { vi: 'Phần lớn lượng nước mà cây hút vào từ đất thoát ra ngoài không khí qua bộ phận nào?', en: 'Through which plant part does most absorbed water escape into the air as vapor?' },
+            prompt: { vi: 'Phần lớn lượng nước mà cây hút vào từ đất thoát ra ngoài không khí qua bộ phận nào?', en: 'Through which plant part does most absorbed water escape into the air as vapour?' },
             options: [
               { text: { vi: 'Các lỗ khí khổng nhỏ ở lá cây', en: 'Tiny stomata pores on the leaves' }, correct: true, feedback: { vi: 'Chuẩn! Thoát hơi nước diễn ra chủ yếu qua các khí khổng ở lá.', en: 'Right! Transpiration occurs mainly through leaf stomata.' } },
               { text: { vi: 'Lông hút ở đầu rễ dưới đất', en: 'Root hairs underground in soil' }, feedback: { vi: 'Lông hút ở rễ làm nhiệm vụ hút nước từ đất, không phải nơi thoát hơi nước.', en: 'Root hairs absorb water from soil; they do not transpire it.' } },
-              { text: { vi: 'Cây giữ lại 100%, không thoát nước', en: 'Plants keep 100% and lose none' }, feedback: { vi: 'Cây thoát phần lớn nước qua lá để tạo động lực hút nước và làm mát lá.', en: 'Plants release most water as vapor to pull water up and cool leaves.' } },
-              { text: { vi: 'Chỉ thoát ra ở phần vỏ rễ già', en: 'Only through thick old root bark' }, feedback: { vi: 'Hơi nước thoát chủ yếu qua khí khổng trên lá.', en: 'Water vapor exits primarily through leaf stomata.' } }
+              { text: { vi: 'Cây giữ lại 100%, không thoát nước', en: 'Plants keep 100% and lose none' }, feedback: { vi: 'Cây thoát phần lớn nước qua lá để tạo động lực hút nước và làm mát lá.', en: 'Plants release most water as vapour to pull water up and cool leaves.' } },
+              { text: { vi: 'Chỉ thoát ra ở phần vỏ rễ già', en: 'Only through thick old root bark' }, feedback: { vi: 'Hơi nước thoát chủ yếu qua khí khổng trên lá.', en: 'Water vapour exits primarily through leaf stomata.' } }
             ],
             explain: { vi: 'Nước hút ở rễ đi lên theo mạch gỗ và thoát hơi nước chủ yếu qua khí khổng ở lá.', en: 'Water enters roots, travels up xylem, and exits mainly via leaf stomata.' } } },
           { type: 'callout', kind: 'tip', text: {
@@ -349,7 +349,7 @@
 
       review: {
         cards: [
-          { id: 'b7lw-r1', front: { vi: 'Nước trong cây thoát ra môi trường chủ yếu qua bộ phận nào?', en: 'Through which structure does a plant lose most water vapor?' },
+          { id: 'b7lw-r1', front: { vi: 'Nước trong cây thoát ra môi trường chủ yếu qua bộ phận nào?', en: 'Through which structure does a plant lose most water vapour?' },
             back: { vi: 'Chủ yếu qua các khí khổng ở lá cây.', en: 'Mainly through stomata on the leaves.' } },
           { id: 'b7lw-r2', front: { vi: 'Thoát hơi nước có vai trò gì đối với cây?', en: 'Why is transpiration important for a plant?' },
             back: { vi: 'Tạo lực hút nước từ rễ lên lá và giúp điều hoà nhiệt độ (làm mát lá).', en: 'It pulls water up from roots and cools the leaves.' } },

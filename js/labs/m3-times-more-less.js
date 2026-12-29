@@ -200,7 +200,7 @@
       {
         id: 'xp-tm-reduce',
         question: B('Một cuộn ruy-băng dài 24 m. Nếu cắt để độ dài giảm đi 4 lần, cuộn ruy-băng còn lại dài bao nhiêu mét?',
-          'A ribbon is 24 m long. If its length is reduced by a factor of 4, how many meters long is it now?'),
+          'A ribbon is 24 m long. If its length is reduced by a factor of 4, how many metres long is it now?'),
         options: [
           { text: B('6 m', '6 m') },
           { text: B('20 m', '20 m'),

@@ -650,7 +650,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"16\" y=\"34\" width=\"222\" height=\"152\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"127\" y=\"88\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#2563eb\">(−2/3)²</text><text x=\"127\" y=\"138\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"700\" fill=\"#1e293b\">= (−2/3)·(−2/3)</text><rect x=\"254\" y=\"34\" width=\"130\" height=\"152\" rx=\"12\" fill=\"#f1f5f9\" stroke=\"#64748b\" stroke-width=\"2.5\"/><text x=\"319\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#475569\">−(2/3)²</text><text x=\"319\" y=\"150\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">= ?</text></svg>",
    "alt": {
     "vi": "Hai thẻ so sánh (−2/3)² trong khung xanh dương và −(2/3)² trong khung xám.",
-    "en": "Two cards comparing (-2/3)² in a blue frame versus -(2/3)² in a gray frame."
+    "en": "Two cards comparing (-2/3)² in a blue frame versus -(2/3)² in a grey frame."
    }
   },
   "p-whatif": {

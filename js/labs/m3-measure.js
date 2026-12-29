@@ -95,25 +95,25 @@
     hero: {
       tag: B('Rót nước vào chai 1 lít', 'Filling a 1-liter bottle'),
       question: B('Rót 5 cốc nước, mỗi cốc 250 ml, vào chai 1 lít: chai có tràn không?',
-        'Pour 5 cups of 250 ml water into a 1-liter bottle: will it overflow?'),
+        'Pour 5 cups of 250 ml water into a 1-litre bottle: will it overflow?'),
       lead: B('Con thử đổi cỡ cốc và số cốc rồi nhìn mực nước trên vạch chia 100 ml của chai nhé!',
         'Try changing the cup size and number of cups and watch the water level against the 100 ml ticks!')
     },
     base: {
       text: B('Chai đựng tối đa 1 lít (có 10 vạch chia, mỗi vạch 100 ml). Bên cạnh là một cốc đầy 250 ml.',
-        'The bottle holds 1 liter (10 ticks of 100 ml each). Beside it is one 250 ml cup.'),
+        'The bottle holds 1 litre (10 ticks of 100 ml each). Beside it is one 250 ml cup.'),
       draw: function () {
-        var s = T(200, 26, 'Chai 1 lít và cốc 250 ml', '1-liter bottle and 250 ml cup', { size: 22, weight: 700, fill: INK, anchor: 'middle' });
+        var s = T(200, 26, 'Chai 1 lít và cốc 250 ml', '1-litre bottle and 250 ml cup', { size: 22, weight: 700, fill: INK, anchor: 'middle' });
         s += drawBottle(0, 0);
         s += drawCupIcon(316, 152, 250, 1);
         return svg(400, 276, s);
       },
       alt: B('Chai rỗng 1 lít có 10 vạch chia mỗi 100 ml đặt cạnh một cốc nước 250 ml.',
-        'An empty 1-liter bottle with 10 ticks of 100 ml next to a 250 ml cup.')
+        'An empty 1-litre bottle with 10 ticks of 100 ml next to a 250 ml cup.')
     },
     predict: {
       question: B('Rót 5 cốc nước, mỗi cốc 250 ml, vào chai 1 lít thì chai sẽ thế nào?',
-        'If you pour 5 cups of 250 ml into a 1-liter bottle, what happens?'),
+        'If you pour 5 cups of 250 ml into a 1-litre bottle, what happens?'),
       options: [
         B('Tràn ra ngoài', 'It overflows'),
         B('Vừa đầy', 'It is just full'),
@@ -124,7 +124,7 @@
     model: {
       title: B('Đổi cỡ cốc và số cốc rót vào chai 1 lít', 'Change cup size and number of cups'),
       keep: B('Giữ nguyên chai dung tích 1 lít (1 000 ml) với 10 vạch chia đều nhau.',
-        'Keep the 1-liter (1,000 ml) bottle with 10 equal ticks fixed.'),
+        'Keep the 1-litre (1,000 ml) bottle with 10 equal ticks fixed.'),
       controls: [
         {
           id: 'cup', kind: 'choice',
@@ -135,7 +135,7 @@
             change: B('lượng nước trong mỗi cốc', 'water volume in one cup'),
             unit: B('ml', 'ml'),
             range: B('100 ml, 200 ml hoặc 250 ml', '100 ml, 200 ml, or 250 ml'),
-            keep: B('chai 1 lít (1 000 ml) và số cốc đang chọn', '1-liter (1,000 ml) bottle and number of cups'),
+            keep: B('chai 1 lít (1 000 ml) và số cốc đang chọn', '1-litre (1,000 ml) bottle and number of cups'),
             rule: B('cốc càng to thì cần ít cốc hơn để đạt 1 000 ml', 'larger cups reach 1,000 ml in fewer pours')
           }
         },
@@ -148,7 +148,7 @@
             change: B('số cốc nước rót vào chai', 'number of cups poured into the bottle'),
             unit: B('cốc', 'cups'),
             range: B('1 đến 6 cốc', '1 to 6 cups'),
-            keep: B('dung tích chai 1 lít và cỡ mỗi cốc', '1-liter bottle and cup size'),
+            keep: B('dung tích chai 1 lít và cỡ mỗi cốc', '1-litre bottle and cup size'),
             rule: B('tổng lượng nước = n × cỡ cốc; vượt 1 000 ml thì phần thừa tràn ra ngoài', 'total water = n × cup size; anything above 1,000 ml overflows')
           }
         }
@@ -184,20 +184,20 @@
       title: B('Đổi về cùng đơn vị ml trước khi so sánh', 'Convert to ml before comparing'),
       lines: [
         B('1 lít bằng đúng 1 000 ml, nên chai 1 lít chứa được tối đa 1 000 ml nước.',
-          '1 liter equals 1,000 ml, so a 1-liter bottle holds at most 1,000 ml.'),
+          '1 litre equals 1,000 ml, so a 1-litre bottle holds at most 1,000 ml.'),
         B('5 cốc 250 ml có tổng 5 × 250 = 1 250 ml; vì 1 250 ml lớn hơn 1 000 ml nên nước tràn ra 250 ml.',
           '5 cups of 250 ml total 5 × 250 = 1,250 ml; since 1,250 ml > 1,000 ml, 250 ml overflows.'),
         B('Với cốc 250 ml thì 4 cốc vừa đầy 1 lít; với cốc 200 ml thì 5 cốc vừa đầy 1 lít.',
           'With 250 ml cups, 4 cups fill 1 liter; with 200 ml cups, 5 cups fill 1 liter.')
       ],
       limit: B('Chỉ được cộng, trừ hoặc so sánh hai số đo dung tích sau khi đổi chúng về cùng một đơn vị (cùng lít hoặc cùng ml).',
-        'You can add, subtract, or compare volumes only after converting them to the same unit (both liters or both ml).')
+        'You can add, subtract, or compare volumes only after converting them to the same unit (both litres or both ml).')
     },
     transfer: [
       {
         id: 'xp-ms-fill2l',
         question: B('Cần rót ít nhất mấy cốc nước loại 200 ml để đổ đầy một chai 2 lít?',
-          'What is the fewest number of 200 ml cups needed to fill a 2-liter bottle?'),
+          'What is the fewest number of 200 ml cups needed to fill a 2-litre bottle?'),
         options: [
           { text: B('10 cốc', '10 cups') },
           { text: B('5 cốc', '5 cups'),
@@ -205,7 +205,7 @@
               '5 × 200 = 1,000 ml, which is only 1 liter. This bottle holds 2 liters (2,000 ml)!') },
           { text: B('20 cốc', '20 cups'),
             hint: B('Thử nhân ngược lại: 20 × 200 ml bằng bao nhiêu lít?',
-              'Check by multiplying: how many liters is 20 × 200 ml?') },
+              'Check by multiplying: how many litres is 20 × 200 ml?') },
           { text: B('100 cốc', '100 cups'),
             hint: B('2 lít = 2 000 ml. Lấy 2 000 : 200 được mấy cốc?',
               '2 liters = 2,000 ml. What is 2,000 ÷ 200?') }
@@ -219,16 +219,16 @@
         question: B('Rót 3 ca nước, mỗi ca 400 ml. Minh tính 3 × 400 = 1 200 rồi viết đáp số là 1 200 lít. Minh sai ở đâu?',
           'Pouring 3 jugs of 400 ml each, Minh computes 3 × 400 = 1,200 and writes 1,200 liters. What is Minh\'s mistake?'),
         options: [
-          { text: B('Kết quả là 1 200 ml, không phải 1 200 lít', 'The result is 1,200 ml, not 1,200 liters') },
+          { text: B('Kết quả là 1 200 ml, không phải 1 200 lít', 'The result is 1,200 ml, not 1,200 litres') },
           { text: B('Minh nhân nhầm, 3 × 400 phải bằng 120 lít', 'Minh multiplied wrong; 3 × 400 should be 120 liters'),
             hint: B('Phép nhân 3 × 400 = 1 200 là đúng số rồi, nhưng con hãy nhìn kỹ tên đơn vị của mỗi ca nước.',
               'The product 3 × 400 = 1,200 is right, so check the unit of each jug closely.') },
-          { text: B('Phải lấy 400 : 3 vì đổi từ ca sang lít', 'You must divide 400 by 3 to convert jugs to liters'),
+          { text: B('Phải lấy 400 : 3 vì đổi từ ca sang lít', 'You must divide 400 by 3 to convert jugs to litres'),
             hint: B('Có 3 ca giống nhau thì tổng lượng nước phải gấp 3 lần 1 ca, nên dùng phép nhân là đúng.',
               'With 3 identical jugs, total volume is 3 times one jug, so multiplying is right.') },
-          { text: B('Minh viết đúng vì 1 lít bằng 1 ml', 'Minh is right because 1 liter equals 1 ml'),
+          { text: B('Minh viết đúng vì 1 lít bằng 1 ml', 'Minh is right because 1 litre equals 1 ml'),
             hint: B('Nhớ lại 1 lít bằng bao nhiêu mi-li-lít: hai đơn vị này có bằng nhau không?',
-              'Recall how many milliliters are in 1 liter: are the two units equal?') }
+              'Recall how many millilitres are in 1 litre: are the two units equal?') }
         ],
         correct: 0,
         proof: B('Mỗi ca có đơn vị là ml nên 3 × 400 ml = 1 200 ml (nhiều hơn 1 lít một chút), hoàn toàn không phải 1 200 lít.',
@@ -237,7 +237,7 @@
       {
         id: 'xp-ms-topup',
         question: B('Một bình 1 lít đang có sẵn 350 ml nước. Cần rót thêm bao nhiêu mi-li-lít nước nữa để bình vừa đầy?',
-          'A 1-liter pitcher already holds 350 ml of water. How many more milliliters are needed to fill it?'),
+          'A 1-litre pitcher already holds 350 ml of water. How many more millilitres are needed to fill it?'),
         options: [
           { text: B('650 ml', '650 ml') },
           { text: B('750 ml', '750 ml'),

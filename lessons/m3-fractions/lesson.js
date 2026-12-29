@@ -630,7 +630,7 @@
   "kind": "connect",
   "prompt": {
    "vi": "Mẹ chia đều 21 quả cam vào 3 đĩa. Mỗi đĩa là mấy phần và mấy quả? Con dùng phép tính nào?",
-   "en": "Mom has 21 oranges and puts them equally on 3 plates. What fraction is each plate, and how many oranges? Which operation do you use?"
+   "en": "Mum has 21 oranges and puts them equally on 3 plates. What fraction is each plate, and how many oranges? Which operation do you use?"
   },
   "points": [
    {

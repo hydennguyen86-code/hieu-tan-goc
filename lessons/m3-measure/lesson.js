@@ -631,21 +631,21 @@
     "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"28\" width=\"112\" height=\"84\" rx=\"16\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">800 g</text></svg>",
     "alt": {
      "vi": "Túi bột nhãn 800 g",
-     "en": "Flour bag labeled 800 g"
+     "en": "Flour bag labelled 800 g"
     }
    },
    {
     "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"28\" width=\"112\" height=\"84\" rx=\"16\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">500 g</text></svg>",
     "alt": {
      "vi": "Túi bột nhãn 500 g",
-     "en": "Flour bag labeled 500 g"
+     "en": "Flour bag labelled 500 g"
     }
    },
    {
     "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"44\" y=\"28\" width=\"112\" height=\"84\" rx=\"16\" fill=\"#fff\" stroke=\"#1e293b\" stroke-width=\"3\"/><text x=\"100\" y=\"80\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">700 g</text></svg>",
     "alt": {
      "vi": "Túi bột nhãn 700 g",
-     "en": "Flour bag labeled 700 g"
+     "en": "Flour bag labelled 700 g"
     }
    }
   ]
@@ -679,7 +679,7 @@
   "kind": "connect",
   "prompt": {
    "vi": "Mẹ mua 1 kg đường. Mẹ dùng 300 g làm bánh. Còn lại bao nhiêu gam đường? Vì sao con không lấy 1 trừ 300?",
-   "en": "Mom buys 1 kg of sugar and uses 300 g to bake. How many grams are left? Why can you not subtract 300 from 1?"
+   "en": "Mum buys 1 kg of sugar and uses 300 g to bake. How many grams are left? Why can you not subtract 300 from 1?"
   },
   "points": [
    {

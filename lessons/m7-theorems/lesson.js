@@ -118,7 +118,7 @@ KL.registerLesson({
   "minutes": 30,
   "summary": {
     "vi": "Đo 100 hình vẽ đều thấy đúng, vì sao toán học vẫn đòi một bản chứng minh?",
-    "en": "If measuring 100 drawings checks out, why does math still require a logical proof?"
+    "en": "If measuring 100 drawings checks out, why does maths still require a logical proof?"
   },
   "terms": [
     {

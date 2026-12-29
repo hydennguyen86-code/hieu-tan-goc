@@ -453,7 +453,7 @@
         ],
         mission: q(
           'Hôm nay con hãy xem đồng hồ mặt trời lặn và mọc ở địa phương mình, rồi thử tính độ dài ban đêm hiện tại và tìm khung 8 giờ đặt cân ở giữa đêm.',
-          'Today check local sunset and sunrise times, calculate tonight’s total darkness, and find the 8-hour window centered at the midpoint of the night.'
+          'Today check local sunset and sunrise times, calculate tonight’s total darkness, and find the 8-hour window centred at the midpoint of the night.'
         )
       },
       review: {
@@ -461,7 +461,7 @@
           { id: 'b7dl-r1', front: q('Thanh long là cây ngày dài hay cây ngày ngắn?', 'Is dragon fruit a long-day or short-day plant?'), back: q('Thanh long là cây ngày dài; nó ra hoa tự nhiên vào mùa ngày dài và cần ngắt đêm dài vào mùa trái vụ.', 'Dragon fruit is a long-day plant; it blooms naturally in long-day seasons and needs night-break lighting off-season.') },
           { id: 'b7dl-r2', front: q('Trong việc chong đèn thanh long, yếu tố nào quan trọng hơn tổng số giờ bật đèn?', 'In dragon fruit lighting, what matters more than total lamp hours alone?'), back: q('Độ dài của đoạn tối liền mạch dài nhất trong đêm và việc chiếu lặp lại đủ nhiều đêm liên tiếp.', 'The length of the longest unbroken dark span and lighting consistently over consecutive nights.') },
           { id: 'b7dl-r3', front: q('Cách tính số giờ đèn bật qua nửa đêm (ví dụ 21:00 đến 04:00)?', 'How do you calculate lamp hours across midnight (e.g., 21:00 to 04:00)?'), back: q('Tách tại mốc 00:00: (24 − 21) + 4 = 3 + 4 = 7 giờ.', 'Split at 00:00: (24 − 21) + 4 = 3 + 4 = 7 hours.') },
-          { id: 'b7dl-r4', front: q('Theo Trung tâm Nghiên cứu Thanh Long Bình Thuận (trích trên VAAS 12(73)/2016), đổi bóng sợi đốt 60 W sang compact 20 W tiết kiệm mấy phần điện?', 'Per the Binh Thuan Dragon Fruit Research Center (cited in VAAS 12(73)/2016), switching 60 W incandescent to 20 W compact saves what fraction of electricity?'), back: q('Tiết kiệm 2/3 lượng điện năng (40 W / 60 W) trong khi hiệu quả ra hoa tương đương.', 'Saves 2/3 of electricity (40 W / 60 W) while achieving similar flowering.') },
+          { id: 'b7dl-r4', front: q('Theo Trung tâm Nghiên cứu Thanh Long Bình Thuận (trích trên VAAS 12(73)/2016), đổi bóng sợi đốt 60 W sang compact 20 W tiết kiệm mấy phần điện?', 'Per the Binh Thuan Dragon Fruit Research Centre (cited in VAAS 12(73)/2016), switching 60 W incandescent to 20 W compact saves what fraction of electricity?'), back: q('Tiết kiệm 2/3 lượng điện năng (40 W / 60 W) trong khi hiệu quả ra hoa tương đương.', 'Saves 2/3 of electricity (40 W / 60 W) while achieving similar flowering.') },
           { id: 'b7dl-r5', front: q('Vì sao nói "thắp đèn ban đêm để cây quang hợp tạo quả" là ngộ nhận?', 'Why is "night lamps replace daytime photosynthesis" a misconception?'), back: q('Ánh đèn đêm chủ yếu gửi tín hiệu phá vỡ đêm dài kích thích hormone ra hoa; quang hợp chính vẫn nhờ nắng ban ngày.', 'Night lamps mainly send a dark-breaking cue for flowering hormones; daytime sunlight drives photosynthesis.') }
         ]
       }

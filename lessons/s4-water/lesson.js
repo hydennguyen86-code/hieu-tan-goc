@@ -649,7 +649,7 @@
   "h": 225,
   "alt": {
    "vi": "Một khay khuôn đá silicon màu xanh có các ô hình ngôi sao trống đặt trên bàn bếp cạnh ca nước trong.",
-   "en": "A blue silicone ice tray with hollow five-pointed star molds on a kitchen counter beside a clear glass pitcher of water."
+   "en": "A blue silicone ice tray with hollow five-pointed star moulds on a kitchen counter beside a clear glass pitcher of water."
   }
  },
  {

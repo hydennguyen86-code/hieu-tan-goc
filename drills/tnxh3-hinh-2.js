@@ -260,7 +260,7 @@
       C(DNP[1][0], DNP[1][1], 16, '#ffffff', K, 3) + T(DNP[1][0], DNP[1][1] + 8, '2', '2', { size: 22, weight: 900, fill: K }) +
       C(DNP[2][0], DNP[2][1], 16, '#ffffff', K, 3) + T(DNP[2][0], DNP[2][1] + 8, '3', '3', { size: 22, weight: 900, fill: K }), 220),
     vi: 'Đèn pin chiếu vào quả địa cầu nửa sáng nửa tối, có ba điểm số 1, 2, 3.',
-    en: 'A flashlight shines on a globe, half lit, half dark, with points numbered 1, 2, 3.'
+    en: 'A torch shines on a globe, half lit, half dark, with points numbered 1, 2, 3.'
   };
   function dnPick(i) {
     var sc = 0.62, cx = 128, cy = 70, r = DN.r * sc, out = flashScene(cx, cy, r, sc);
@@ -272,7 +272,7 @@
     return small(out);
   }
   A['s3-dn-apply-de1:A'] = { svg: dnPick(2), vi: 'Quả địa cầu, vòng đỏ khoanh điểm ở phía dưới bên phải.', en: 'The globe with a red ring around the lower right point.' };
-  A['s3-dn-apply-de1:B'] = { svg: dnPick(0), vi: 'Quả địa cầu, vòng đỏ khoanh điểm ở nửa phía đèn pin.', en: 'The globe with a red ring around the point on the flashlight side.' };
+  A['s3-dn-apply-de1:B'] = { svg: dnPick(0), vi: 'Quả địa cầu, vòng đỏ khoanh điểm ở nửa phía đèn pin.', en: 'The globe with a red ring around the point on the torch side.' };
   A['s3-dn-apply-de1:C'] = { svg: dnPick(1), vi: 'Quả địa cầu, vòng đỏ khoanh điểm ở giữa nửa bên phải.', en: 'The globe with a red ring around the point in the middle of the right half.' };
   A['s3-dn-apply-de2'] = {
     svg: card(

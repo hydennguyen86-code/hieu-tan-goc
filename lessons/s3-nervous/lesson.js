@@ -409,7 +409,7 @@
    "svg": "<svg viewBox=\"0 0 400 236\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"236\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"200\" cy=\"110\" rx=\"44\" ry=\"30\" fill=\"#fbcfe8\" stroke=\"#db2777\" stroke-width=\"2.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"117\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9d174d\">Não</text><text class=\"en en-swap\" x=\"200\" y=\"117\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#9d174d\">Brain</text></g><line x1=\"162\" y1=\"92\" x2=\"108\" y2=\"58\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"102,54 111,55 107,62\" fill=\"#334155\"/><ellipse cx=\"72\" cy=\"48\" rx=\"20\" ry=\"12\" fill=\"#ffffff\" stroke=\"#1e293b\" stroke-width=\"2\"/><circle cx=\"72\" cy=\"48\" r=\"6\" fill=\"#2563eb\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"72\" y=\"78\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Mắt</text><text class=\"en\" x=\"72\" y=\"101\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Eye</text></g><line x1=\"238\" y1=\"92\" x2=\"292\" y2=\"58\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"298,54 293,62 289,55\" fill=\"#334155\"/><path d=\"M324,34 C342,34 342,64 326,64 C320,64 320,52 326,52\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"3.5\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"328\" y=\"82\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tai</text><text class=\"en\" x=\"328\" y=\"105\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Ear</text></g><line x1=\"162\" y1=\"128\" x2=\"108\" y2=\"160\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"102,164 107,156 111,163\" fill=\"#334155\"/><rect x=\"56\" y=\"156\" width=\"24\" height=\"22\" rx=\"6\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"1.8\"/><line x1=\"60\" y1=\"156\" x2=\"60\" y2=\"142\" stroke=\"#b45309\" stroke-width=\"3\"/><line x1=\"68\" y1=\"156\" x2=\"68\" y2=\"140\" stroke=\"#b45309\" stroke-width=\"3\"/><line x1=\"76\" y1=\"156\" x2=\"76\" y2=\"143\" stroke=\"#b45309\" stroke-width=\"3\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"68\" y=\"200\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Tay</text><text class=\"en\" x=\"68\" y=\"223\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Hand</text></g><line x1=\"238\" y1=\"128\" x2=\"292\" y2=\"160\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"298,164 289,163 293,156\" fill=\"#334155\"/><path d=\"M312,150 L328,150 L328,172 L348,176 L348,184 L312,184 Z\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"330\" y=\"204\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Chân</text><text class=\"en\" x=\"330\" y=\"227\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Foot</text></g></svg>",
    "alt": {
     "vi": "Bộ não như trung tâm điều khiển phát tia tín hiệu tới mắt, tai, tay, chân.",
-    "en": "Brain as control center sending signals to eyes, ears, hands, and feet."
+    "en": "Brain as control centre sending signals to eyes, ears, hands, and feet."
    }
   },
   "nerve-job": {
@@ -423,14 +423,14 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"46\" y=\"92\" width=\"66\" height=\"68\" rx=\"8\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><path d=\"M112,106 Q130,106 130,124 Q130,142 112,142\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"3\"/><path d=\"M67,86 Q61,74 67,62 Q73,50 67,40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M79,86 Q73,74 79,62 Q85,50 79,40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M91,86 Q85,74 91,62 Q97,50 91,40\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"234\" y=\"106\" width=\"38\" height=\"32\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><line x1=\"234\" y1=\"112\" x2=\"212\" y2=\"112\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"122\" x2=\"210\" y2=\"122\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"234\" y1=\"132\" x2=\"214\" y2=\"132\" stroke=\"#b45309\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"164\" y1=\"122\" x2=\"202\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"208,122 199,127 199,117\" fill=\"#dc2626\"/><line x1=\"280\" y1=\"122\" x2=\"340\" y2=\"122\" stroke=\"#dc2626\" stroke-width=\"3.5\"/><polygon points=\"348,122 338,127 338,117\" fill=\"#dc2626\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#dc2626\">Chạm cốc nóng → rụt tay ra xa</text><text class=\"en\" x=\"200\" y=\"210\" text-anchor=\"middle\" font-size=\"18\" fill=\"#dc2626\">Touch hot cup → pull hand away</text></g></svg>",
    "alt": {
     "vi": "Ngón tay chạm gần cốc nước nóng rụt phắt lại kèm tia tín hiệu nhanh, ghi Phản xạ bảo vệ.",
-    "en": "Finger pulling back swiftly from a hot cup with fast nerve signal labeled Protective reflex."
+    "en": "Finger pulling back swiftly from a hot cup with fast nerve signal labelled Protective reflex."
    }
   },
   "helmet": {
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><circle cx=\"200\" cy=\"94\" r=\"32\" fill=\"#fde68a\" stroke=\"#92400e\" stroke-width=\"2.2\"/><circle cx=\"189\" cy=\"92\" r=\"3\" fill=\"#1e293b\"/><circle cx=\"211\" cy=\"92\" r=\"3\" fill=\"#1e293b\"/><path d=\"M192,104 Q200,111 208,104\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M162,84 A38,38 0 0,1 238,84 Z\" fill=\"#2563eb\" stroke=\"#1e3a8a\" stroke-width=\"2.8\"/><path d=\"M160,84 L242,84\" stroke=\"#1e3a8a\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M170,86 L184,126 L216,126 L230,86\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><rect x=\"192\" y=\"120\" width=\"16\" height=\"12\" rx=\"3\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"2\"/><line x1=\"244\" y1=\"126\" x2=\"214\" y2=\"126\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><polygon points=\"210,126 218,122 218,130\" fill=\"#16a34a\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"316\" y=\"125\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#166534\">Cài quai chặt</text><text class=\"en\" x=\"316\" y=\"148\" text-anchor=\"middle\" font-size=\"18\" fill=\"#166534\">Buckle the strap</text></g><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"176\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Đội mũ bảo hiểm bảo vệ não</text><text class=\"en\" x=\"200\" y=\"200\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Wear a helmet to protect the brain</text></g></svg>",
    "alt": {
     "vi": "Bạn nhỏ đội mũ bảo hiểm cài quai chắc chắn ghi Bảo vệ hộp sọ và não.",
-    "en": "Child wearing a strapped safety helmet labeled Protects skull and brain."
+    "en": "Child wearing a strapped safety helmet labelled Protects skull and brain."
    }
   }
  },
@@ -664,7 +664,7 @@
   "h": 225,
   "alt": {
    "vi": "Một bạn trai mặc áo đồng phục đang vui vẻ tâng quả cầu lông nhiều màu bằng chân trên sân trường nắng.",
-   "en": "A joyful Vietnamese boy in a school shirt kicking a colorful feathered shuttlecock in a sunny schoolyard."
+   "en": "A joyful Vietnamese boy in a school shirt kicking a colourful feathered shuttlecock in a sunny schoolyard."
   }
  },
  {
@@ -700,7 +700,7 @@
   "h": 225,
   "alt": {
    "vi": "Một bạn nhỏ đeo cặp đi bộ gọn gàng trên vỉa hè, phía sau trên lòng đường có xe máy đang tiến tới.",
-   "en": "A Vietnamese child walking along a paved sidewalk while a motorbike approaches along the street behind."
+   "en": "A Vietnamese child walking along a paved pavement while a motorbike approaches along the street behind."
   }
  }
 ]); })(typeof window !== 'undefined' ? window : globalThis);

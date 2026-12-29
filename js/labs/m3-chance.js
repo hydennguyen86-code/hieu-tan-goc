@@ -140,7 +140,7 @@
         var why = out.kind === 'impossible'
           ? B('Trong túi không có viên bi đỏ nào cả.', 'There are no red marbles in the bag at all.')
           : (out.kind === 'certain'
-            ? B('Mọi viên bi trong túi đều là bi đỏ, không còn màu nào khác.', 'Every marble in the bag is red, with no other color.')
+            ? B('Mọi viên bi trong túi đều là bi đỏ, không còn màu nào khác.', 'Every marble in the bag is red, with no other colour.')
             : B('Trong túi có cả bi đỏ lẫn bi xanh, nên có thể trúng đỏ hoặc trúng xanh.', 'Both red and blue are in the bag, so you could get red or blue.'));
         return [B('Kết luận: ' + out.vi + '.', 'Result: ' + out.en + '.'), why];
       }
@@ -151,7 +151,7 @@
         B('Chỉ cần còn 1 viên bi xanh trong túi, con vẫn có thể nhắm mắt lấy trúng viên bi xanh đó.',
           'As long as even 1 blue marble is in the bag, you can still pick it with eyes closed.'),
         B('Muốn chắc chắn lấy được bi đỏ, trong túi phải có ít nhất 1 bi đỏ và không có viên bi màu nào khác.',
-          'To be certain of picking red, the bag must have at least 1 red marble and no other colors.'),
+          'To be certain of picking red, the bag must have at least 1 red marble and no other colours.'),
         B('Chỉ khi trong túi có 0 bi đỏ (và có bi xanh) thì việc lấy được bi đỏ mới là không thể.',
           'Only when there are 0 red marbles (and some blue) is picking red impossible.')
       ],
@@ -197,7 +197,7 @@
         ],
         correct: 0,
         proof: B('Bước 1: Hộp có 1 bi xanh (không phải 0 bi xanh). Bước 2: Vì có cả bi đỏ lẫn bi xanh nên việc lấy được bi xanh là có thể, không phải không thể.',
-          'Step 1: The box has 1 blue marble (not 0). Step 2: Because both colors are present, picking blue is possible, not impossible.')
+          'Step 1: The box has 1 blue marble (not 0). Step 2: Because both colours are present, picking blue is possible, not impossible.')
       },
       {
         id: 'xp-ch-pick-two',
@@ -210,7 +210,7 @@
               'Check how many red marbles exist in the box: can you pick 2 red marbles from 1?') },
           { text: B('Sai, chỉ gọi là có thể vì trong hộp vẫn còn 1 bi đỏ', 'Wrong, it is only possible because 1 red marble is inside'),
             hint: B('Giả sử viên thứ nhất trúng đúng 1 bi đỏ duy nhất. Vậy viên thứ hai lấy trong 3 viên còn lại là màu gì?',
-              'Suppose the first marble is the only red one. What color must the second marble be?') },
+              'Suppose the first marble is the only red one. What colour must the second marble be?') },
           { text: B('Sai, vì nhắm mắt lấy thì không bao giờ chắc chắn được', 'Wrong, because picking eyes closed can never be certain'),
             hint: B('Thử liệt kê hai kết quả có thể khi lấy 2 viên: (1 đỏ, 1 xanh) hoặc (2 xanh). Cả hai đều có bi xanh không?',
               'List the only outcomes for 2 marbles: (1 red, 1 blue) or (2 blue). Do both include blue?') }
@@ -221,6 +221,6 @@
       }
     ],
     done: B('Với 1 lần lấy nhắm mắt: không có màu đó là không thể, chỉ toàn màu đó là chắc chắn, có từ hai màu trở lên là có thể.',
-      'For one blindfolded pick: none of that color is impossible, only that color is certain, and two or more colors is possible.')
+      'For one blindfolded pick: none of that colour is impossible, only that colour is certain, and two or more colours is possible.')
   });
 })((typeof window !== 'undefined' ? window : globalThis).KL);

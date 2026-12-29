@@ -236,7 +236,7 @@
           'Trên lá cây, bộ phận nào đảm nhiệm việc cho khí carbon dioxide đi vào và khí oxygen thoát ra?',
           'On a plant leaf, which structure lets carbon dioxide enter and oxygen exit?',
           [
-            o('Khí khổng', 'Stomata', 'Khí khổng đóng mở giúp lá trao đổi khí CO₂, O₂ và thoát hơi nước.', 'Stomata open and close to exchange CO₂, O₂, and water vapor.', true),
+            o('Khí khổng', 'Stomata', 'Khí khổng đóng mở giúp lá trao đổi khí CO₂, O₂ và thoát hơi nước.', 'Stomata open and close to exchange CO₂, O₂, and water vapour.', true),
             o('Cuống lá', 'Petiole', 'Cuống lá giúp gắn phiến lá vào thân, không trực tiếp trao đổi khí.', 'The petiole attaches the blade to the stem rather than exchanging gases.'),
             o('Vỏ rễ cây', 'Root bark', 'Rễ nằm dưới đất chủ yếu hút nước và muối khoáng.', 'Roots mainly absorb water and minerals underground.'),
             o('Lông hút', 'Root hairs', 'Lông hút ở rễ dùng để hút nước và khoáng, không nằm trên lá.', 'Root hairs are on roots for water absorption, not on leaves.')
@@ -258,7 +258,7 @@
         ),
         q('k7g2-11', 'compute', 'b7-photosynthesis',
           'Trong thí nghiệm chứng minh lá tạo tinh bột, sau khi đun lá trong cồn 90° và nhỏ dung dịch iodine, phần lá không bị bịt giấy đen có màu gì?',
-          'In the starch-in-leaf experiment, after boiling in 90° alcohol and adding iodine, what color does the uncovered part turn?',
+          'In the starch-in-leaf experiment, after boiling in 90° alcohol and adding iodine, what colour does the uncovered part turn?',
           [
             o('Màu xanh tím', 'Blue-black', 'Phần nhận ánh sáng tạo ra tinh bột, gặp iodine chuyển màu xanh tím.', 'The sunlit area produces starch, which turns blue-black with iodine.', true),
             o('Vẫn trắng nhạt', 'Still pale white', 'Phần không đổi màu là phần bị bịt băng giấy đen vì thiếu ánh sáng nên không tạo tinh bột.', 'The covered strip stays pale because it received no light to make starch.'),
@@ -359,7 +359,7 @@
           'Sau vụ gặt ở Đồng bằng sông Cửu Long, bà con thường phơi lúa thật khô trước khi cất vào kho. Mục đích chính là gì?',
           'After harvest in the Mekong Delta, farmers dry paddy thoroughly before storage. What is the main reason?',
           [
-            o('Giảm nước để hạ cường độ hô hấp của hạt', 'Lower moisture to slow seed respiration', 'Ít nước làm hô hấp hạt giảm mạnh, giữ được chất dinh dưỡng và tránh mốc.', 'Low moisture slows respiration, preserving nutrients and preventing mold.', true),
+            o('Giảm nước để hạ cường độ hô hấp của hạt', 'Lower moisture to slow seed respiration', 'Ít nước làm hô hấp hạt giảm mạnh, giữ được chất dinh dưỡng và tránh mốc.', 'Low moisture slows respiration, preserving nutrients and preventing mould.', true),
             o('Giúp hạt lúa hô hấp mạnh và nhanh nảy mầm', 'Help paddy respire faster and sprout', 'Khi bảo quản trong kho ta cần hạn chế hô hấp và không để hạt nảy mầm.', 'In storage we want to suppress respiration and prevent sprouting.'),
             o('Tăng lượng khí oxygen thấm vào trong hạt', 'Increase oxygen entering inside grains', 'Phơi khô làm giảm nước trong hạt, không nhằm tăng oxygen.', 'Drying removes moisture rather than increasing oxygen.'),
             o('Giúp hạt lúa quang hợp tốt trong kho tối', 'Help paddy photosynthesize in dark rooms', 'Hạt lúa khô trong kho tối không thực hiện quang hợp con nhé.', 'Stored dry grains in the dark do not photosynthesize.')
@@ -450,7 +450,7 @@
         '• a) Peanuts: dry storage (sun-drying lowers moisture) to slow respiration since water is the reaction medium (0.25 pts)\n' +
         '• Fresh oranges: cold storage around 6 °C to slow respiration without freezing cells (0.25 pts)\n' +
         '• b) Do not sun-dry fresh oranges because they lose water, freshness, and eating quality (0.25 pts)\n' +
-        '• Do not seal damp peanuts because high moisture boosts respiration, heats the bag, depletes nutrients, and causes mold or sprouting (0.25 pts)'
+        '• Do not seal damp peanuts because high moisture boosts respiration, heats the bag, depletes nutrients, and causes mould or sprouting (0.25 pts)'
       )
     }
   ];

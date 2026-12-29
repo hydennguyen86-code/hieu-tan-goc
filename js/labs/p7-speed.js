@@ -127,7 +127,7 @@
       options: [
         B('Đường dốc hơn là đi nhanh hơn', 'A steeper line means moving faster'),
         B('Đường dốc hơn là đang leo dốc', 'A steeper line means riding uphill'),
-        B('Đường dốc hơn là đi được lâu hơn', 'A steeper line means traveling longer')
+        B('Đường dốc hơn là đi được lâu hơn', 'A steeper line means travelling longer')
       ],
       answer: 0
     },
@@ -257,6 +257,6 @@
       }
     ],
     done: B('Trên đồ thị quãng đường – thời gian: đường càng dốc tốc độ càng lớn, đoạn nằm ngang là đứng yên, còn giao điểm hai đường (hai vật cùng xuất phát một chỗ, đi cùng hướng) là lúc hai vật gặp nhau.',
-      'On a distance-time graph: steeper slope means faster speed, a flat line means standing still, and where two lines cross (same start, same direction) the travelers meet.')
+      'On a distance-time graph: steeper slope means faster speed, a flat line means standing still, and where two lines cross (same start, same direction) the travellers meet.')
   });
 })((typeof window !== 'undefined' ? window : globalThis).KL);

@@ -187,7 +187,7 @@
           { text: q('Giúp phôi được đảo đủ hai mặt nên lớn nhanh gấp đôi.', 'It turns both sides so the embryo grows twice as fast.') },
           { text: q('Giúp trứng đổi mặt nằm mỗi đêm để phôi không dính vào màng vỏ.', 'It alternates the egg’s overnight resting side so embryos do not stick.') },
           { text: q('Giúp rút ngắn thời gian ấp trứng gà từ 21 ngày xuống còn 14 ngày.', 'It shortens chicken egg incubation from 21 days down to 14 days.') },
-          { text: q('Giúp làm ấm lõi trứng nhanh hơn so với cách đảo trứng 4 lần chẵn.', 'It warms the egg center faster than turning an even 4 times daily.') }
+          { text: q('Giúp làm ấm lõi trứng nhanh hơn so với cách đảo trứng 4 lần chẵn.', 'It warms the egg centre faster than turning an even 4 times daily.') }
         ],
         answer: 1,
         reveal: q(

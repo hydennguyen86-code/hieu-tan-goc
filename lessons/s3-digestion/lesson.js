@@ -528,7 +528,7 @@
     "svg": "<svg viewBox=\"0 0 200 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"200\" height=\"140\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"76\" y=\"14\" width=\"48\" height=\"10\" rx=\"4\" fill=\"#475569\"/><rect x=\"64\" y=\"24\" width=\"72\" height=\"68\" rx=\"12\" fill=\"#e0f2fe\" stroke=\"#475569\" stroke-width=\"2.2\"/><path d=\"M136,38 Q152,38 152,58 Q152,78 136,78\" fill=\"none\" stroke=\"#475569\" stroke-width=\"4\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"100\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#1e293b\">Đun sôi để nguội</text><text class=\"en\" x=\"100\" y=\"132\" text-anchor=\"middle\" font-size=\"16\" fill=\"#1e293b\">Boiled water</text></g></svg>",
     "alt": {
      "vi": "Bình nước trong sạch gắn nhãn Đun sôi để nguội.",
-     "en": "A clean water pitcher labeled Boiled cooled water."
+     "en": "A clean water pitcher labelled Boiled cooled water."
     }
    },
    {
@@ -566,7 +566,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><ellipse cx=\"200\" cy=\"96\" rx=\"76\" ry=\"48\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"3\"/><rect x=\"150\" y=\"54\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"170\" y=\"52\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"190\" y=\"52\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"210\" y=\"52\" width=\"16\" height=\"18\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"230\" y=\"54\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"154\" y=\"122\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"174\" y=\"124\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"194\" y=\"124\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"214\" y=\"124\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><rect x=\"234\" y=\"122\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><ellipse cx=\"184\" cy=\"96\" rx=\"7\" ry=\"4\" fill=\"#fefce8\" stroke=\"#ca8a04\"/><ellipse cx=\"204\" cy=\"90\" rx=\"7\" ry=\"4\" fill=\"#fefce8\" stroke=\"#ca8a04\"/><ellipse cx=\"216\" cy=\"102\" rx=\"7\" ry=\"4\" fill=\"#fefce8\" stroke=\"#ca8a04\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"182\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e293b\">Nhai kĩ cơm trước khi nuốt</text><text class=\"en\" x=\"200\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e293b\">Chew rice well before swallowing</text></g></svg>",
    "alt": {
     "vi": "Hàm răng nhai nhỏ miếng cơm cùng nước bọt, ghi Nhai kĩ giúp dạ dày đỡ mệt.",
-    "en": "Teeth chewing rice finely with saliva, labeled Chew well to help stomach."
+    "en": "Teeth chewing rice finely with saliva, labelled Chew well to help stomach."
    }
   },
   "after-meal": {
@@ -621,7 +621,7 @@
   "h": 225,
   "alt": {
    "vi": "Một bạn trai vừa rời bàn ăn có bát cơm trống đã chạy ngay ra sân cỏ chơi bóng đá.",
-   "en": "A cheerful Vietnamese boy running onto a grassy yard with a soccer ball beside a table with an empty rice bowl."
+   "en": "A cheerful Vietnamese boy running onto a grassy yard with a football beside a table with an empty rice bowl."
   }
  },
  {
@@ -639,7 +639,7 @@
   "h": 225,
   "alt": {
    "vi": "Một bạn nhỏ vừa đi đá bóng về bước vào bếp, ôm quả bóng và lau mồ hôi trên trán vì khát.",
-   "en": "A Vietnamese boy stepping into a bright kitchen holding a soccer ball and wiping his forehead after playing outside."
+   "en": "A Vietnamese boy stepping into a bright kitchen holding a football and wiping his forehead after playing outside."
   }
  },
  {
