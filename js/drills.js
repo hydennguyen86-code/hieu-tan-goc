@@ -278,6 +278,7 @@
       ['toan8TimLoi1Drills', 'toan8'],
       ['toan8TimLoi2Drills', 'toan8'],
       ['toan2TimLoi1Drills', 'toan2'],
+      ['toan2TimLoi2Drills', 'toan2'],
       ['tnxh2TimLoi1Drills', 'tnxh2'],
       ['toan1TimLoi1Drills', 'toan1'],
       ['tnxh1TimLoi1Drills', 'tnxh1'],
