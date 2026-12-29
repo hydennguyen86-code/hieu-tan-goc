@@ -910,6 +910,11 @@
     'luyen-tnxh1-bm-bau-troi': T({ 's1-sk-sun': 's1-sk-sun-tt9 s1-sk-sun-tt10', 's1-sk-night': 's1-sk-night-tt9 s1-sk-night-tt10' }),
     'luyen-tnxh1-bm-cay-con-vat-6': T({ 's1-pa-parts': 's1-pa-parts-tt11 s1-pa-parts-tt12', 's1-pa-care': 's1-pa-care-tt11 s1-pa-care-tt12' }),
     'luyen-tnxh1-bm-thoi-tiet-6': T({ 's1-we-observe': 's1-we-observe-tt11 s1-we-observe-tt12', 's1-we-prepare': 's1-we-prepare-tt11 s1-we-prepare-tt12' }),
+    /* Bộ luyện thêm cho bốn bài Toán 1, phần 24 (toan1-bai-moi-18.js): mỗi kỹ năng thêm 2 câu. */
+    'luyen-toan1-bm-so-100-6': T({ 'm1-nh-tens': 'm1-nh-tens-tt11 m1-nh-tens-tt12', 'm1-nh-compare': 'm1-nh-compare-tt11 m1-nh-compare-tt12' }),
+    'luyen-toan1-bm-cong-tru-100-6': T({ 'm1-ah-add': 'm1-ah-add-tt11 m1-ah-add-tt12', 'm1-ah-sub': 'm1-ah-sub-tt11 m1-ah-sub-tt12' }),
+    'luyen-toan1-bm-gio-tuan-6': T({ 'm1-cw-clock': 'm1-cw-clock-tt11 m1-cw-clock-tt12', 'm1-cw-week': 'm1-cw-week-tt11 m1-cw-week-tt12' }),
+    'luyen-toan1-bm-do-dai-6': T({ 'm1-lc-compare': 'm1-lc-compare-tt11 m1-lc-compare-tt12', 'm1-lc-ruler': 'm1-lc-ruler-tt11 m1-lc-ruler-tt12' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),
