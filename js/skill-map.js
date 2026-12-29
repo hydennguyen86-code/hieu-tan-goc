@@ -1279,6 +1279,8 @@
     S('b8-ho-internal', 'b8-homeostasis', 'thành phần môi trường trong', 'parts of the internal environment', 'b8ho-c1 b8ho-p5 b8ho-a3'),
     S('b8-ho-balance', 'b8-homeostasis', 'cân bằng môi trường trong và vai trò của thận', 'keeping the internal balance and the kidneys’ role', 'b8ho-p2 b8ho-p6 b8ho-a2'),
     S('b8-ho-tests', 'b8-homeostasis', 'đọc kết quả xét nghiệm glucose, uric acid', 'reading glucose and uric acid test results', 'b8ho-p1 b8ho-p3 b8ho-p4 b8ho-a1'),
+    S('b8-ob-why', 'b8-bee-nest', 'vì sao cả đàn ong giữ được ổ con non ấm gần như không đổi dù không con nào chỉ huy', 'why a whole bee colony keeps its brood at a nearly steady warmth with no bee in charge', 'b8ob-c1 b8ob-p1 b8ob-p2 b8ob-p3 b8ob-a1'),
+    S('b8-ob-act', 'b8-bee-nest', 'tính số ong lấy nước, đọc bảng nhiệt độ ổ con non và chọn cách giữ cho đàn ong sống tiếp', 'working out how many bees fetch water, reading brood temperature tables and choosing what keeps a colony going', 'b8ob-c2 b8ob-p4 b8ob-p5 b8ob-p6 b8ob-a2 b8ob-a3'),
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
