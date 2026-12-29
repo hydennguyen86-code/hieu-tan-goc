@@ -3270,6 +3270,18 @@ KL.defineManifest({
     { id: 'b11-leech', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Vết cắn bé xíu mà chảy hoài', en: 'The tiny bite that keeps bleeding' },
       ref: { vi: 'Sinh học 11 · Tuần hoàn: con đỉa và sự đông máu (mở rộng)', en: 'Biology 11 · Circulation: leeches and clotting (extension)' },
-      prerequisites: ['b11-clotting'], related: ['b11-nosebleed', 'b11-circulation', 'b11-bruise', 'c12-aspirin'] }
+      prerequisites: ['b11-clotting'], related: ['b11-nosebleed', 'b11-circulation', 'b11-bruise', 'c12-aspirin'] },
+    { id: 'p10-highjump', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Người qua trên, trọng tâm qua dưới', en: 'Over the bar and under it' },
+      ref: { vi: 'Vật lí 10 · Trọng tâm: nhảy lưng qua xà (mở rộng)', en: 'Physics 10 · Centre of gravity: the Fosbury flop (extension)' },
+      prerequisites: ['p10-stability'], related: ['p10-projectile', 'p10-energy', 'p10-moment', 'p10-weight-tension'] },
+    { id: 'c11-lighter', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chất lỏng trong bật lửa', en: 'The liquid in the lighter' },
+      ref: { vi: 'Hoá học 11 · Alkane: butane trong bật lửa (mở rộng)', en: 'Chemistry 11 · Alkanes: butane in a lighter (extension)' },
+      prerequisites: ['c11-alkane'], related: ['c10-match', 'c10-enthalpy', 'p12-ideal-gas', 'c9-fuels'] },
+    { id: 'b12-flamingo', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Mẹ hồng, con xám', en: 'Pink mother, grey chick' },
+      ref: { vi: 'Sinh học 12 · Kiểu gene, môi trường và kiểu hình: hồng hạc (mở rộng)', en: 'Biology 12 · Genotype, surroundings and phenotype: flamingos (extension)' },
+      prerequisites: ['b12-environment'], related: ['c12-shrimp', 'b11-autumn', 'b12-zebra', 'b11-milk'] }
   ]
 });
