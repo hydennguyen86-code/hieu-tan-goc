@@ -71,6 +71,7 @@
         { title: { vi: 'Phép nhân và phép chia', en: 'Multiplication and division' }, ids: ['m4-multiply-2digit', 'm4-divide-2digit'] },
         { title: { vi: 'Biểu đồ cột', en: 'Bar charts' }, ids: ['m4-bar-charts'] },
         { title: { vi: 'Số trung bình cộng', en: 'The mean' }, ids: ['m4-average'] },
+        { title: { vi: 'Bài toán rút về đơn vị', en: 'Finding one first' }, ids: ['m4-unit-rate'] },
         { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions', 'm4-add-fractions', 'm4-multiply-fractions'] }
       ] },
     { id: 'khoahoc4', grade: 4, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
@@ -78,7 +79,7 @@
       chapters: [
         { title: { vi: 'Chất: nước và không khí', en: 'Matter: water and air' }, ids: ['s4-water', 's4-water-cycle', 's4-air', 's4-wind'] },
         { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s4-be-seen', 's4-hot-car', 's4-sound', 's4-light', 's4-keep-heat'] },
-        { title: { vi: 'Sinh vật và môi trường', en: 'Living things and the environment' }, ids: ['s4-food-chains', 's4-fungi'] },
+        { title: { vi: 'Sinh vật và môi trường', en: 'Living things and the environment' }, ids: ['s4-body-exchange', 's4-food-chains', 's4-fungi'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s4-nutrition-diseases', 's4-food-label', 's4-drowning-safety'] }
       ] },
     { id: 'toan8', grade: 8, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math8',

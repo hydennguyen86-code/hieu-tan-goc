@@ -34,7 +34,7 @@ const only = (list, msg) => { assert.equal(list.length, 1, msg); return list[0];
 const angle = (a, b) => { const t = (r) => Math.atan2(r.y1 - r.y2, r.x2 - r.x1) * 180 / Math.PI; const d = Math.abs(t(a) - t(b)); return d > 180 ? 360 - d : d; };
 
 test('khung: 6 bộ, mỗi bộ 8–15 câu, phủ mọi kĩ năng m4-* của Toán 4, mỗi kĩ năng 2 câu, xem lại đúng bài', () => {
-  const skills = plain(KL.skillMap.toan4).filter((s) => /^m4-/.test(s.id) && !/^m4-(af|pl|mf|bc)-/.test(s.id));   // Cộng, trừ phân số: bài mới, chưa có câu luyện
+  const skills = plain(KL.skillMap.toan4).filter((s) => /^m4-/.test(s.id) && !/^m4-(af|pl|mf|bc|ur)-/.test(s.id));   // Cộng, trừ phân số: bài mới, chưa có câu luyện
   assert.deepEqual(SETS.flatMap((s) => s.levels.map((l) => l.key)).sort(), skills.map((s) => s.id).sort());
   assert.equal(SETS.length, 6);
   assert.equal(new Set(SETS.map((s) => s.id)).size, SETS.length);

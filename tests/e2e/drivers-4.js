@@ -137,4 +137,26 @@ D['m4-bar-charts'] = async function (page) {
   await waitAll(page, 'm4-bar-charts', ['t-build-small', 't-build-large', 't-predict']);
 };
 
+// A wrong value for one part, an answer before the bar is long enough, then the trays, then a wrong guess in Predict
+D['m4-unit-rate'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['split-btn', 'unit-0', 'unit-2', 'final-2', 'part-plus', 'part-plus', 'part-plus', 'final-0', 'final-2']);
+  await waitTask(page, 't-forward');
+  await go(['prob-3', 'split-btn', 'unit-0', 'final-check', 'part-plus', 'part-plus', 'part-plus', 'part-plus', 'final-check']);
+  await waitTask(page, 't-inverse');
+  await go(['tab-predict', 'pred-8', 'pred-reveal']);
+  await waitAll(page, 'm4-unit-rate', ['t-forward', 't-inverse', 't-predict']);
+};
+
+// One card on the wrong side, five cards for the cow, five for the bean plant by day, then a wrong guess about the night
+D['s4-body-exchange'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['card-o2', 'place-out', 'place-in', 'card-water', 'place-in', 'card-food', 'place-in', 'card-co2', 'place-out', 'card-waste', 'place-out']);
+  await waitTask(page, 't-animal');
+  await go(['org-plant-day', 'card-light', 'place-in', 'card-minerals', 'place-in', 'card-food', 'place-in', 'place-none', 'card-co2', 'place-in', 'card-o2', 'place-out']);
+  await waitTask(page, 't-plant');
+  await go(['tab-predict', 'pred-no', 'pred-reveal']);
+  await waitAll(page, 's4-body-exchange', ['t-animal', 't-plant', 't-predict']);
+};
+
 module.exports = D;
