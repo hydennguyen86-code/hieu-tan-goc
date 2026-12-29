@@ -3246,6 +3246,18 @@ KL.defineManifest({
     { id: 'b11-autumn', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Ngọn đuốc giữa sân trường', en: 'The torch in the school yard' },
       ref: { vi: 'Sinh học 11 · Quang hợp: lá đổi màu, rụng lá (mở rộng)', en: 'Biology 11 · Photosynthesis: autumn leaves (extension)' },
-      prerequisites: ['b11-photosynthesis'], related: ['b11-plant-water', 'b11-plant-growth', 'b11-minerals', 'c12-hydrangea'] }
+      prerequisites: ['b11-photosynthesis'], related: ['b11-plant-water', 'b11-plant-growth', 'b11-minerals', 'c12-hydrangea'] },
+    { id: 'p10-bladeless', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Chiếc vòng rỗng thổi ra gió', en: 'The empty hoop that blows wind' },
+      ref: { vi: 'Vật lí 10 · Động lượng: quạt không cánh (mở rộng)', en: 'Physics 10 · Momentum: the bladeless fan (extension)' },
+      prerequisites: ['p10-momentum'], related: ['p10-collision', 'p10-drag', 'p10-pressure'] },
+    { id: 'c10-whitening', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Vệt trà bốn chục năm', en: 'The forty-year tea stain' },
+      ref: { vi: 'Hoá học 10 · Phản ứng oxi hoá – khử: tẩy trắng răng (mở rộng)', en: 'Chemistry 10 · Redox reactions: tooth whitening (extension)' },
+      prerequisites: ['c10-redox'], related: ['c10-electron-balance', 'c11-enamel', 'c12-transition', 'c10-glow'] },
+    { id: 'b11-owl', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Cái bóng im lặng dưới trăng', en: 'The silent shadow in the moonlight' },
+      ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: cú mèo (mở rộng)', en: 'Biology 11 · Animal responses: owls (extension)' },
+      prerequisites: ['b11-nerve'], related: ['b11-bat', 'b11-vision', 'b11-cateye', 'b8-ecosystem'] }
   ]
 });
