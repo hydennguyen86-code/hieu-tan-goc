@@ -1,4 +1,4 @@
-/* Explore drivers for upgraded grade 8 lessons, batch 35: p8-circuits, c8-acids-bases, c8-lab-safety.
+/* Explore drivers for upgraded grade 8 lessons, batch 35: p8-circuits, c8-acids-bases, c8-lab-safety, b8-homeostasis.
  * Real input only. Each block keeps its own helpers. Loaded by grade89.js and full.js with every drivers-*.js file. */
 'use strict';
 const D = {};
@@ -61,6 +61,26 @@ module.exports = {
       let ok = false;
       for (let k = 0; k < 80 && !ok; k++) { ok = await page.locator('[data-task="' + id + '"]').isChecked(); if (!ok) await page.waitForTimeout(100); }
       if (!ok) throw new Error('c8-lab-safety: auto task "' + id + '" never ticked');
+    }
+  }
+};
+});
+
+add(function (module) {
+/* b8-homeostasis: real clicks only; four right first guesses in each of the three games until all tasks tick. */
+const EX = '.step-body[data-step="explore"] ';
+const tap = (page, role, value) => page.locator(EX + '[data-role="' + role + '"] [data-value="' + value + '"]').first().click();
+module.exports = {
+  'b8-homeostasis': async function (page) {
+    const play = { body: [0, 2, 2, 1], slip: [1, 0, 0, 2], uric: [2, 1, 1, 0] };   // right places of the first four cases
+    for (const g of Object.keys(play)) {
+      await tap(page, 'mode', g);
+      for (let i = 0; i < 4; i++) { await tap(page, g + '-case', i); await tap(page, g + '-pick', play[g][i]); }
+    }
+    for (const id of ['normal-glucose', 'high-glucose', 'female-uric']) {
+      let ok = false;
+      for (let k = 0; k < 80 && !ok; k++) { ok = await page.locator('[data-task="' + id + '"]').isChecked(); if (!ok) await page.waitForTimeout(100); }
+      if (!ok) throw new Error('b8-homeostasis: auto task "' + id + '" never ticked');
     }
   }
 };

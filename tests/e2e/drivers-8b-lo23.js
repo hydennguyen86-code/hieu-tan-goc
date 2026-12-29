@@ -1,4 +1,4 @@
-/* Explore drivers for new grade 8 lessons, batch 23: p8-sea-breeze, c8-limescale, b8-wildlife.
+/* Explore drivers for new grade 8 lessons, batch 23: p8-sea-breeze, c8-limescale, b8-skin-care, b8-wildlife.
  * Real input only. Each block keeps its own helpers. Loaded by grade89.js and full.js with every drivers-*.js file. */
 'use strict';
 const D = {};
@@ -36,6 +36,22 @@ module.exports = {
       for (let k = 0; k < 80 && !ok; k++) { ok = await page.locator('[data-task="' + id + '"]').isChecked(); if (!ok) await page.waitForTimeout(100); }
       if (!ok) throw new Error('c8-limescale: auto task "' + id + '" never ticked');
     }
+  }
+};
+});
+
+add(function (module) {
+/* b8-skin-care: real clicks only; one wrong first guess in each game, then four right first guesses. */
+const W = '.step-body[data-step="explore"] [data-widget] ';
+module.exports = {
+  'b8-skin-care': async function (page) {
+    const tap = (role, v) => page.locator(W + '[data-role="' + role + '"] button[data-value="' + v + '"]').first().click();
+    const play = [[[5, 1], [0, 0], [1, 2], [2, 2], [3, 1]], [[5, 0], [0, 1], [1, 1], [2, 0], [3, 0]]];   // [case, guess]
+    for (let g = 0; g < 2; g++) {
+      await tap('mode', g);
+      for (const [c, p] of play[g]) { await tap('case', c); await tap('pick', p); }
+    }
+    for (const id of ['b8sc-t1', 'b8sc-t2']) await page.waitForFunction((t) => { const c = document.querySelector('[data-task="' + t + '"]'); return c && c.checked; }, id, { timeout: 8000 });
   }
 };
 });
