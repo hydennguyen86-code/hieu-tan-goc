@@ -925,6 +925,11 @@
     'luyen-toan1-bm-vi-tri-6': T({ 'm1-ps-grid': 'm1-ps-grid-tt11 m1-ps-grid-tt12', 'm1-ps-order': 'm1-ps-order-tt11 m1-ps-order-tt12' }),
     'luyen-toan1-bm-khoi-6': T({ 'm1-so-identify': 'm1-so-identify-tt11 m1-so-identify-tt12', 'm1-so-count': 'm1-so-count-tt11 m1-so-count-tt12' }),
     'luyen-toan1-bm-ghep-hinh-6': T({ 'm1-ms-fit': 'm1-ms-fit-tt11 m1-ms-fit-tt12', 'm1-ms-make': 'm1-ms-make-tt11 m1-ms-make-tt12' }),
+    /* Bộ luyện thêm cho bốn bài lớp 1, phần 27 và 28 (toan1-bai-moi-20.js, tnxh1-bai-moi-17.js): mỗi kỹ năng thêm 2 câu. */
+    'luyen-toan1-bm-loi-van-6': T({ 'm1-wp-choose': 'm1-wp-choose-tt11 m1-wp-choose-tt12', 'm1-wp-answer': 'm1-wp-answer-tt11 m1-wp-answer-tt12' }),
+    'luyen-tnxh1-bm-co-the-6': T({ 's1-hb-hygiene': 's1-hb-hygiene-tt11 s1-hb-hygiene-tt12', 's1-hb-habits': 's1-hb-habits-tt11 s1-hb-habits-tt12' }),
+    'luyen-tnxh1-bm-bo-phan-6': T({ 's1-bp-parts': 's1-bp-parts-tt11 s1-bp-parts-tt12', 's1-bp-team': 's1-bp-team-tt11 s1-bp-team-tt12' }),
+    'luyen-tnxh1-bm-giac-quan-6': T({ 's1-se-habits': 's1-se-habits-tt11 s1-se-habits-tt12', 's1-se-help': 's1-se-help-tt11 s1-se-help-tt12' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),
