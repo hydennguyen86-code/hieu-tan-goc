@@ -210,4 +210,15 @@ D['m4-compare-fractions'] = async function (page) {
   await waitAll(page, 'm4-compare-fractions', ['t-equiv', 't-compare', 't-predict']);
 };
 
+// A tray that lacks a group, a look at one dish, a full tray, three days, then a wrong guess
+D['s4-balanced-meals'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['food-com', 'food-rau', 'check-meal', 'inspect-toggle', 'food-ca', 'inspect-toggle', 'food-ca', 'food-cam', 'food-bi', 'check-meal']);
+  await waitTask(page, 't-meal');
+  await go(['tab-week', 'check-week', 'day-1', 'food-bun', 'food-lac', 'food-carot', 'day-2', 'food-khoai', 'food-trung', 'check-week']);
+  await waitTask(page, 't-week');
+  await go(['tab-predict', 'pred-dau', 'pred-reveal']);
+  await waitAll(page, 's4-balanced-meals', ['t-meal', 't-week', 't-predict']);
+};
+
 module.exports = D;

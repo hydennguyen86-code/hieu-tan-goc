@@ -214,4 +214,15 @@ D['m5-measure-decimals'] = async function (page) {
   await waitAll(page, 'm5-measure-decimals', ['t-forward', 't-reverse', 't-predict']);
 };
 
+// A wrong flag first, then all three levels; a number that rounds elsewhere; then a wrong guess
+D['m5-round-decimals'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['check-zoom', 'flag-high', 'check-zoom', 'flag-low', 'check-zoom', 'level-1', 'flag-high', 'check-zoom', 'level-2', 'flag-high', 'check-zoom']);
+  await waitTask(page, 't-zoom');
+  await go(['tab-find', 'save-cand', 'step-p5', 'save-cand', 'step-p1', 'save-cand', 'step-p5', 'save-cand']);
+  await waitTask(page, 't-find');
+  await go(['tab-predict', 'pred-always', 'pred-reveal']);
+  await waitAll(page, 'm5-round-decimals', ['t-zoom', 't-find', 't-predict']);
+};
+
 module.exports = D;
