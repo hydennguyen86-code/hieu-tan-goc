@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 17 (toan4-bai-moi-17.js, toan5-bai-moi-17.js, khoahoc5-bai-moi-14.js): mỗi kỹ năng thêm 4 câu. */
+    'luyen-toan4-bm-day-so-lieu-2': T({ 'm4-ds-read': 'm4-ds-read-de3 m4-ds-read-de4 m4-ds-read-tt3 m4-ds-read-tt4', 'm4-ds-order': 'm4-ds-order-de3 m4-ds-order-de4 m4-ds-order-tt3 m4-ds-order-tt4' }),
+    'luyen-toan5-bm-so-do-thap-phan-2': T({ 'm5-md-convert': 'm5-md-convert-de3 m5-md-convert-de4 m5-md-convert-tt3 m5-md-convert-tt4', 'm5-md-apply': 'm5-md-apply-de3 m5-md-apply-de4 m5-md-apply-tt3 m5-md-apply-tt4' }),
+    'luyen-toan5-bm-tung-nhieu-lan-2': T({ 'm5-rc-ratio': 'm5-rc-ratio-de3 m5-rc-ratio-de4 m5-rc-ratio-tt3 m5-rc-ratio-tt4', 'm5-rc-variation': 'm5-rc-variation-de3 m5-rc-variation-de4 m5-rc-variation-tt3 m5-rc-variation-tt4' }),
+    'luyen-khoahoc5-bm-chat-dot-2': T({ 's5-fu-types': 's5-fu-types-de3 s5-fu-types-de4 s5-fu-types-tt3 s5-fu-types-tt4', 's5-fu-save': 's5-fu-save-de3 s5-fu-save-de4 s5-fu-save-tt3 s5-fu-save-tt4' }),
     /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 16 (toan4-bai-moi-16.js, toan5-bai-moi-16.js, khoahoc5-bai-moi-13.js): mỗi kỹ năng thêm 4 câu. */
     'luyen-toan4-bm-tinh-nhanh-2': T({ 'm4-sc-group': 'm4-sc-group-de3 m4-sc-group-de4 m4-sc-group-tt3 m4-sc-group-tt4', 'm4-sc-split': 'm4-sc-split-de3 m4-sc-split-de4 m4-sc-split-tt3 m4-sc-split-tt4' }),
     'luyen-toan4-bm-don-vi-dien-tich-2': T({ 'm4-au-convert': 'm4-au-convert-de3 m4-au-convert-de4 m4-au-convert-tt3 m4-au-convert-tt4', 'm4-au-tile': 'm4-au-tile-de3 m4-au-tile-de4 m4-au-tile-tt3 m4-au-tile-tt4' }),
