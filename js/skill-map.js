@@ -900,6 +900,11 @@
     'luyen-toan1-bm-vi-tri-5': T({ 'm1-ps-grid': 'm1-ps-grid-tt9 m1-ps-grid-tt10', 'm1-ps-order': 'm1-ps-order-tt9 m1-ps-order-tt10' }),
     'luyen-toan1-bm-khoi-5': T({ 'm1-so-identify': 'm1-so-identify-tt9 m1-so-identify-tt10', 'm1-so-count': 'm1-so-count-tt9 m1-so-count-tt10' }),
     'luyen-toan1-bm-ghep-hinh-5': T({ 'm1-ms-fit': 'm1-ms-fit-tt9 m1-ms-fit-tt10', 'm1-ms-make': 'm1-ms-make-tt9 m1-ms-make-tt10' }),
+    /* Bộ luyện thêm cho bốn bài Toán 1, phần 22 (toan1-bai-moi-17.js): mỗi kỹ năng thêm 2 câu. */
+    'luyen-toan1-bm-so-den-10': T({ 'm1-n10-count': 'm1-n10-count-tt9 m1-n10-count-tt10', 'm1-n10-apply': 'm1-n10-apply-tt9 m1-n10-apply-tt10' }),
+    'luyen-toan1-bm-nhieu-hon-it-hon': T({ 'm1-cm-pair': 'm1-cm-pair-tt9 m1-cm-pair-tt10', 'm1-cm-apply': 'm1-cm-apply-tt9 m1-cm-apply-tt10' }),
+    'luyen-toan1-bm-tach-gop-10': T({ 'm1-pw-split': 'm1-pw-split-tt9 m1-pw-split-tt10', 'm1-pw-apply': 'm1-pw-apply-tt9 m1-pw-apply-tt10' }),
+    'luyen-toan1-bm-cong-tru-den-10': T({ 'm1-as-ops': 'm1-as-ops-tt9 m1-as-ops-tt10', 'm1-as-apply': 'm1-as-apply-tt9 m1-as-apply-tt10' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),
