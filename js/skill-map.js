@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 2, phần 13 (tnxh2-bai-moi-9.js): mỗi kỹ năng thêm 4 câu. */
+    'luyen-tnxh2-bm-lu-sat-lo-2': T({ 's2-fl-cause': 's2-fl-cause-de3 s2-fl-cause-de4 s2-fl-cause-tt3 s2-fl-cause-tt4', 's2-fl-safety': 's2-fl-safety-de3 s2-fl-safety-de4 s2-fl-safety-tt3 s2-fl-safety-tt4' }),
+    'luyen-tnxh2-bm-bien-bao-2': T({ 's2-ts-signs': 's2-ts-signs-de3 s2-ts-signs-de4 s2-ts-signs-tt3 s2-ts-signs-tt4', 's2-ts-safe-travel': 's2-ts-safe-travel-de3 s2-ts-safe-travel-de4 s2-ts-safe-travel-tt3 s2-ts-safe-travel-tt4' }),
+    'luyen-tnxh2-bm-nha-sach-2': T({ 's2-hs-poison': 's2-hs-poison-de3 s2-hs-poison-de4 s2-hs-poison-tt3 s2-hs-poison-tt4', 's2-hs-clean': 's2-hs-clean-de3 s2-hs-clean-de4 s2-hs-clean-tt3 s2-hs-clean-tt4' }),
+    'luyen-tnxh2-bm-su-kien-2': T({ 's2-ev-purpose': 's2-ev-purpose-de3 s2-ev-purpose-de4 s2-ev-purpose-tt3 s2-ev-purpose-tt4', 's2-ev-safety': 's2-ev-safety-de3 s2-ev-safety-de4 s2-ev-safety-tt3 s2-ev-safety-tt4' }),
     /* Bộ luyện cho bốn bài lớp 2, phần 12 (tnxh2-bai-moi-8.js): mỗi kỹ năng thêm 4 câu. */
     'luyen-tnxh2-bm-xuong-co-2': T({ 's2-bm-structure': 's2-bm-structure-de3 s2-bm-structure-de4 s2-bm-structure-tt3 s2-bm-structure-tt4', 's2-bm-muscles': 's2-bm-muscles-de3 s2-bm-muscles-de4 s2-bm-muscles-tt3 s2-bm-muscles-tt4' }),
     'luyen-tnxh2-bm-hit-tho-2': T({ 's2-br-air': 's2-br-air-de3 s2-br-air-de4 s2-br-air-tt3 s2-br-air-tt4', 's2-br-care': 's2-br-care-de3 s2-br-care-de4 s2-br-care-tt3 s2-br-care-tt4' }),
