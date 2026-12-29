@@ -5,12 +5,22 @@
  * https://www.nidcd.nih.gov/health/noise-induced-hearing-loss ; more time outdoors, less myopia
  * https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/nearsightedness-myopia ; nicotine and the growing brain
  * https://www.cdc.gov/tobacco/e-cigarettes/youth.html
+ * Version 6, read 26/12/2026: withdrawal reflex and knee jerk run through the spinal cord, the eye blink through cranial nerves (OpenStax,
+ * Anatomy and Physiology 2e, 14.3) https://openstax.org/books/anatomy-and-physiology-2e/pages/14-3-motor-responses ; sneezing is run from the
+ * medulla https://pmc.ncbi.nlm.nih.gov/articles/PMC12098519/ ; reaction time 150-300 ms, eye - brain - hand muscles
+ * https://www.scientificamerican.com/article/bring-science-home-reaction-time/ ; a 10,000 dong note is 132 x 60 mm
+ * https://en.wikipedia.org/wiki/Vietnamese_%C4%91%E1%BB%93ng (free fall over half of it: 0.12 s) ; local anaesthetic stops nerves sending pain
+ * signals https://www.nhs.uk/conditions/local-anaesthesia/ ; a torn eardrum usually heals within 2 months
+ * https://www.nhs.uk/conditions/perforated-eardrum/ ; long eyeball: light meets in front, short eyeball: behind (NEI, pages on myopia and
+ * hyperopia) https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/farsightedness-hyperopia ; parts of the ear
+ * https://www.nidcd.nih.gov/health/how-do-we-hear ; a cupped hand collects more sound
+ * https://www.scientificamerican.com/article/ears-do-their-design-size-and-shape-matter/
  */
 (function (root) {
   'use strict';
   var KL = root.KL, T = KL.svg.t, arrow = KL.svg.arrow;
   var M = KL.widgets['b8-nerves-senses/signal-lab'].model, D = M.draw, C = M.colors;
-  var INK = C.ink, MUTED = C.muted, BRAIN = C.brain, BRAIN_SOFT = C.brainSoft, SENS = C.sens, MOT = C.mot, EFFECT = C.effect, STIM = C.stim, EAR = C.ear;
+  var INK = C.ink, MUTED = C.muted, BRAIN = C.brain, BRAIN_SOFT = C.brainSoft, SENS = C.sens, MOT = C.mot, EFFECT = C.effect, STIM = C.stim, EAR = C.ear, SKIN = C.skin, SKIN_EDGE = C.skinEdge;
 
   function q(vi, en) { return { vi: vi, en: en }; }
   function search(text) { return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(text); }
@@ -20,22 +30,57 @@
   }
   function lab(x, y, vi, en, color, size, anchor) { return T(x, y, vi, en, { size: size || 23, weight: 700, fill: color || INK, anchor: anchor || 'middle' }); }
 
-  /* Hook: bike bell sound -> mystery CNS silhouette -> stepping aside foot (no box-only diagram, >=23px) */
+  /* Hook: a friend lets go of a banknote between the child's open fingers; nobody has moved yet */
+  function note(x, y) { return '<g class="note"><rect x="' + x + '" y="' + y + '" width="52" height="118" rx="4" fill="#fde68a" stroke="#a16207" stroke-width="3"/><circle cx="' + (x + 26) + '" cy="' + (y + 59) + '" r="15" fill="none" stroke="#a16207" stroke-width="2.5"/><path d="M' + (x + 10) + ',' + (y + 14) + ' H' + (x + 42) + ' M' + (x + 10) + ',' + (y + 104) + ' H' + (x + 42) + '" stroke="#a16207" stroke-width="2.5"/></g>'; }
+  function limb(d, w) { return '<path d="' + d + '" fill="none" stroke="' + SKIN_EDGE + '" stroke-width="' + (w + 5) + '" stroke-linecap="round" stroke-linejoin="round"/><path d="' + d + '" fill="none" stroke="' + SKIN + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
   var picHook = pic(
-    /* Bicycle bell on left */
-    '<path d="M40,124 Q42,84 68,84 Q94,84 96,124 Z" fill="#fef3c7" stroke="' + EAR + '" stroke-width="3"/>' +
-    '<circle cx="68" cy="128" r="6" fill="' + EAR + '"/>' +
-    '<path d="M104,92 Q114,104 104,116" fill="none" stroke="' + EAR + '" stroke-width="3" stroke-linecap="round"/>' +
-    lab(82, 174, 'Tiếng chuông', 'Bell', EAR, 23) +
-    arrow(118, 106, 152, 106, SENS, 4) +
-    /* Mystery head silhouette in middle */
-    '<circle cx="200" cy="106" r="38" fill="' + BRAIN_SOFT + '" stroke="' + BRAIN + '" stroke-width="3"/>' +
-    lab(200, 114, '???', '???', BRAIN, 28) +
-    arrow(248, 106, 282, 106, MOT, 4) +
-    /* Stepping foot on right */
-    '<path d="M300,126 L342,126 C356,126 360,114 346,108 L322,102 L316,78 L296,82 Z" fill="#dcfce7" stroke="' + EFFECT + '" stroke-width="3"/>' +
-    lab(314, 174, 'Né sang bên', 'Step aside', EFFECT, 23) +
-    lab(200, 226, 'Bộ phận nào xử lí?', 'Which part processes?', INK, 23), 266);
+    limb('M150,20 L182,42', 15) + limb('M250,20 L218,42', 15) + note(174, 38) +
+    '<path d="M176,240 V212 C146,204 124,172 130,122 C131,104 154,104 154,122 C152,150 166,176 200,178 C234,176 248,150 246,122 C246,104 269,104 270,122 C276,172 254,204 224,212 V240 Z" fill="' + SKIN + '" stroke="' + SKIN_EDGE + '" stroke-width="3" stroke-linejoin="round"/>' +
+    lab(74, 40, 'Tay bạn', 'Friend', '#a16207', 23) + lab(66, 196, 'Tay con', 'Your hand', INK, 23) + lab(348, 92, '?', '?', BRAIN, 44), 240);
+
+  /* The same catch from inside: eye -> brain -> fingers, while the note is already below the hand */
+  var picCatch = pic(
+    '<path d="M22,74 Q58,42 94,74 Q58,104 22,74 Z" fill="#fff" stroke="' + INK + '" stroke-width="3"/><circle cx="58" cy="73" r="13" fill="' + SENS + '" stroke="' + INK + '" stroke-width="2"/>' +
+    arrow(102, 70, 142, 62, SENS, 5) + D.brainAt(192, 58, 1) + arrow(240, 66, 286, 92, MOT, 5) +
+    limb('M380,104 C360,92 344,96 334,106', 13) + limb('M380,104 C344,78 306,88 296,106', 13) +
+    '<g transform="translate(289 126) scale(0.5)">' + note(26, 0) + '</g><path class="fall" d="M296,132 V160 M334,132 V160" stroke="' + MUTED + '" stroke-width="3" stroke-dasharray="5 6"/>' +
+    lab(66, 134, 'Thấy rơi', 'Sees it', '#0369a1', 23) + lab(202, 134, 'Não xử lí', 'Brain works', BRAIN, 23) + lab(200, 216, 'Khoảng 0,2 giây', 'About 0.2 seconds', INK, 23), 256);
+
+  /* Eye -> optic nerve -> brain */
+  var picOptic = pic(
+    '<circle cx="84" cy="92" r="46" fill="#fff" stroke="' + INK + '" stroke-width="3"/><path d="M42,72 Q28,92 42,112" fill="#e0f2fe" stroke="' + SENS + '" stroke-width="3"/><ellipse cx="54" cy="92" rx="7" ry="19" fill="' + C.lens + '" stroke="' + SENS + '" stroke-width="2.5"/>' +
+    '<path class="optic" d="M130,96 C176,104 206,96 248,84" fill="none" stroke="#ca8a04" stroke-width="13" stroke-linecap="round"/><path d="M146,99 l10,1 M176,100 l10,-1 M206,95 l10,-2" stroke="#fef08a" stroke-width="5" stroke-linecap="round"/>' +
+    D.brainAt(308, 80, 1.35) + lab(84, 172, 'Mắt', 'Eye', '#0369a1', 23) + lab(200, 162, 'Dây thị giác', 'Optic nerve', '#a16207', 23) + lab(326, 172, 'Não', 'Brain', BRAIN, 23), 216);
+
+  /* Two glasses, light from the left: thin middle spreads it, thick middle gathers it */
+  var picLenses = pic(
+    '<path class="lens-thin" d="M84,42 Q98,92 84,142 H116 Q102,92 116,42 Z" fill="#e0f2fe" stroke="' + BRAIN + '" stroke-width="2.5"/>' +
+    '<path class="spread" d="M20,72 H98 L184,48 M20,92 H184 M20,112 H98 L184,136" fill="none" stroke="#ca8a04" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<line x1="200" y1="24" x2="200" y2="206" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
+    '<path class="lens-thick" d="M296,42 Q268,92 296,142 Q324,92 296,42 Z" fill="#e0f2fe" stroke="' + BRAIN + '" stroke-width="2.5"/>' +
+    '<path class="gather" d="M218,68 H296 L382,92 M218,92 H382 M218,116 H296 L382,92" fill="none" stroke="#ca8a04" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    lab(100, 180, 'Loe ra', 'Spreads', INK, 23) + lab(300, 180, 'Gom lại', 'Gathers', INK, 23), 222);
+
+  /* Inside the cochlea: vibration in, receptor cells, impulses out */
+  var picCochlea = pic(
+    '<path d="M18,92 Q28,68 38,92 Q48,116 58,92 Q68,68 78,92" fill="none" stroke="' + EAR + '" stroke-width="4" stroke-linecap="round"/>' + arrow(84, 92, 116, 92, EAR, 4) +
+    '<rect x="126" y="50" width="148" height="86" rx="20" fill="#ccfbf1" stroke="#0d9488" stroke-width="3"/>' +
+    [152, 184, 216, 248].map(function (x) { return '<g class="hair-cell"><rect x="' + (x - 9) + '" y="88" width="18" height="34" rx="7" fill="#fdba74" stroke="#c2410c" stroke-width="2.5"/><path d="M' + (x - 5) + ',86 V72 M' + x + ',86 V68 M' + (x + 5) + ',86 V72" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round"/></g>'; }).join('') +
+    '<path d="M282,104 H322" stroke="#eab308" stroke-width="9" stroke-linecap="round"/><path d="M330,104 h12 l6,-26 l8,44 l6,-18 h16" fill="none" stroke="' + BRAIN + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    lab(62, 172, 'Rung', 'Vibration', '#b45309', 23) + lab(200, 172, 'Ốc tai', 'Cochlea', '#0f766e', 23) + lab(346, 172, 'Xung', 'Impulses', BRAIN, 23), 216);
+
+  /* Care: a lit desk, a volume bar kept low, a moon for sleep */
+  var picCare = pic(
+    '<path d="M36,128 H108 M72,128 V84 L48,58" fill="none" stroke="' + EFFECT + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M28,66 L62,44 L74,68 Z" fill="#fef08a" stroke="' + EFFECT + '" stroke-width="3" stroke-linejoin="round"/><path d="M38,82 L32,98 M56,84 L54,100" stroke="#ca8a04" stroke-width="4" stroke-linecap="round"/>' +
+    [0, 1, 2, 3, 4].map(function (k) { return '<rect class="volume" data-on="' + (k < 2) + '" x="' + (152 + k * 21) + '" y="' + (108 - k * 15) + '" width="14" height="' + (20 + k * 15) + '" rx="3" fill="' + (k < 2 ? EFFECT : '#e2e8f0') + '" stroke="' + (k < 2 ? EFFECT : '#94a3b8') + '" stroke-width="2"/>'; }).join('') +
+    '<path d="M346,44 A44,44 0 1,0 372,112 A36,36 0 0,1 346,44 Z" fill="#fde68a" stroke="#a16207" stroke-width="3" stroke-linejoin="round"/>' +
+    lab(72, 166, 'Đủ sáng', 'Good light', INK, 23) + lab(200, 166, 'Vừa nghe', 'Low volume', INK, 23) + lab(330, 166, 'Đủ giấc', 'Good sleep', INK, 23), 210);
+
+  /* A cigarette and a bottle, crossed out */
+  var picNo = pic(
+    '<circle cx="118" cy="92" r="62" fill="#fff" stroke="' + STIM + '" stroke-width="6"/><rect x="76" y="86" width="64" height="15" rx="4" fill="#f8fafc" stroke="' + INK + '" stroke-width="2.5"/><rect x="140" y="86" width="20" height="15" rx="3" fill="#f59e0b" stroke="' + INK + '" stroke-width="2.5"/><path d="M72,78 Q62,66 74,56" fill="none" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/><path d="M74,48 L162,136" stroke="' + STIM + '" stroke-width="7"/>' +
+    '<circle cx="282" cy="92" r="62" fill="#fff" stroke="' + STIM + '" stroke-width="6"/><path d="M274,44 H290 V68 Q304,76 304,90 V132 H260 V90 Q260,76 274,68 Z" fill="#bbf7d0" stroke="#166534" stroke-width="3" stroke-linejoin="round"/><rect x="262" y="96" width="40" height="20" fill="#fff" stroke="#166534" stroke-width="2"/><path d="M238,48 L326,136" stroke="' + STIM + '" stroke-width="7"/>' +
+    lab(200, 190, 'Không thử, dù một lần', 'Do not try, not even once', INK, 23), 236);
 
   /* Anatomical CNS (brain + spinal cord) vs PNS (branching nerves + ganglia) */
   var picNsParts = pic(
@@ -50,48 +95,32 @@
     '<circle cx="174" cy="120" r="4.5" fill="' + SENS + '"/><circle cx="226" cy="120" r="4.5" fill="' + SENS + '"/>' +
     '<circle cx="172" cy="148" r="4.5" fill="' + SENS + '"/><circle cx="228" cy="148" r="4.5" fill="' + SENS + '"/>' +
     /* Labels on left & right */
-    lab(74, 72, 'Trung ương', 'Central NS', BRAIN, 23) +
-    lab(74, 134, 'Não, tuỷ', 'Brain, spine', INK, 23) +
-    lab(326, 72, 'Ngoại biên', 'Peripheral', SENS, 23) +
+    lab(80, 72, 'Trung ương', 'Central NS', BRAIN, 22) +
+    lab(70, 134, 'Não, tuỷ', 'Brain, cord', INK, 23) +
+    lab(320, 72, 'Ngoại biên', 'Peripheral', SENS, 22) +
     lab(326, 134, 'Dây, hạch', 'Nerves', INK, 23) +
     lab(200, 236, 'Hai bộ phận hệ thần kinh', 'Two nervous system parts', INK, 23), 274);
 
   var picArc = pic(D.signalSvg({ stim: 'hot' }), 312);
   var picSignal = pic(D.signalSvg({ stim: 'bell' }), 312);
   var picEyeNormal = pic(D.eyeSvg('normal'), 256);
-  var picEyeMyopia = pic(D.eyeSvg('myopia'), 256);
+  var picEyeLong = pic(D.eyeSvg('long'), 256);
+  var picEyeShort = pic(D.eyeSvg('short'), 256);
   var picEyeFix = pic(D.eyeSvg('myopia_fix'), 256);
   var picEar = pic(D.earSvg(), 256);
   /* a-sound-link: the same ear, with "?" on the three parts the question asks about */
   var picEarAsk = pic(D.earSvg(null, true), 256);
-
-  /* Protection: crossed-out bottle/cigarette + bright desk lamp & resting eye */
-  var picProtect = pic(
-    /* Left: no-sign over cigarette/bottle */
-    '<circle cx="100" cy="96" r="46" fill="#fee2e2" stroke="' + STIM + '" stroke-width="4"/>' +
-    '<rect x="72" y="88" width="56" height="14" rx="4" fill="#fff" stroke="' + INK + '" stroke-width="2"/>' +
-    '<rect x="112" y="88" width="16" height="14" rx="2" fill="#f59e0b"/>' +
-    '<line x1="68" y1="64" x2="132" y2="128" stroke="' + STIM + '" stroke-width="5" stroke-linecap="round"/>' +
-    lab(100, 178, 'Chất nghiện', 'Addictive drugs', STIM, 23) +
-    /* Divider */
-    '<line x1="200" y1="24" x2="200" y2="210" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>' +
-    /* Right: bright desk lamp */
-    '<path d="M286,126 L332,126 M309,126 L309,94 L292,72" fill="none" stroke="' + EFFECT + '" stroke-width="4" stroke-linecap="round"/>' +
-    '<path d="M276,78 L306,62 L314,82 Z" fill="#fef08a" stroke="' + EFFECT + '" stroke-width="2.5"/>' +
-    '<path d="M280,92 L274,104 M294,94 L292,108" stroke="#eab308" stroke-width="2.5" stroke-linecap="round"/>' +
-    lab(300, 178, 'Đủ sáng, bớt ồn', 'Bright, quieter', EFFECT, 23) +
-    lab(200, 232, 'Bảo vệ thần kinh, giác quan', 'Protect nerves, senses', INK, 23), 270);
 
   /* Summary visual map (real mini-icons, >=23px) */
   var mapPic = pic(
     /* Mini brain */
     '<ellipse cx="52" cy="56" rx="24" ry="18" fill="' + BRAIN_SOFT + '" stroke="' + BRAIN + '" stroke-width="2.5"/>' +
     '<line x1="52" y1="74" x2="52" y2="94" stroke="' + BRAIN + '" stroke-width="5" stroke-linecap="round"/>' +
-    lab(236, 56, 'Trung ương, ngoại biên', 'Central, peripheral NS', BRAIN, 23) +
+    lab(240, 56, 'Trung ương, ngoại biên', 'Central, peripheral NS', BRAIN, 22) +
     /* Mini eye */
     '<circle cx="52" cy="144" r="20" fill="#fff" stroke="' + SENS + '" stroke-width="2.5"/>' +
     '<circle cx="46" cy="144" r="7" fill="' + SENS + '"/>' +
-    lab(236, 142, 'Mắt: ảnh trên màng lưới', 'Eye: focus on retina', SENS, 23) +
+    lab(236, 142, 'Mắt: ảnh ở màng lưới', 'Eye: focus on retina', SENS, 23) +
     /* Mini ear */
     '<circle cx="52" cy="224" r="20" fill="#fef3c7" stroke="' + EAR + '" stroke-width="2.5"/>' +
     '<path d="M52,224 m-8,0 a8,8 0 1,1 14,4" fill="none" stroke="' + EAR + '" stroke-width="2.5"/>' +
@@ -111,7 +140,7 @@
       '<circle cx="350" cy="62" r="28" fill="#fff" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>' + comb + '</g>' +
       lab(320, 128, '?', '?', PURPLE, 30) +
       '<g class="closed-eyes"><path d="M46,144 q10,8 20,0 M76,144 q10,8 20,0" stroke="' + INK + '" stroke-width="3" fill="none" stroke-linecap="round"/></g>' +
-      lab(200, 166, 'Túi vải', 'Cloth bag', '#78350f', 23) + lab(70, 184, 'Nhắm mắt', 'Eyes closed', INK, 23) +
+      lab(200, 166, 'Túi vải', 'Cloth bag', '#78350f', 23) + lab(64, 186, 'Nhắm mắt', 'Eyes shut', INK, 22) +
       lab(200, 234, 'Cơ quan nào?', 'Which organ?', PURPLE, 23), 274);
   })();
   function mcFull(id, kind, prompt, figure, options, explain) {
@@ -121,7 +150,7 @@
 
   KL.registerLesson({
     id: 'b8-nerves-senses',
-    version: 5,
+    version: 6,
     minutes: 35,
     summary: q('Cơ thể tiếp nhận kích thích, truyền tín hiệu và xử lí phản ứng ra sao? Mắt và tai thu nhận ánh sáng, âm thanh thế nào?',
       'How does your body sense stimuli, send signals and respond? How do eyes and ears receive light and sound?'),
@@ -152,44 +181,46 @@
     steps: {
       /* 1 ---------------------------------------------------------------- */
       hook: {
-        scenario: q('Đang đi bộ trên lề đường, con chợt nghe tiếng chuông xe đạp reng lên ngay sau lưng và lập tức bước né sang bên.',
-          'Walking along the footpath, you hear a bicycle bell ring right behind you and immediately step aside.'),
-        figure: { svg: picHook, alt: q('Hình vẽ chuông xe đạp phát âm thanh, dấu hỏi xử lí và bàn chân bước né sang bên.', 'Drawing of a bike bell ringing, a mystery processing silhouette, and a foot stepping aside.') },
-        prompt: q('Bộ phận nào nhận tín hiệu từ tai rồi điều khiển cơ chân bước tránh sang một bên?', 'Which part receives the signal from the ears and directs the leg muscles to step aside?'),
+        scenario: q('Bạn cầm dọc một tờ 10\u00a0000 đồng. Con để ngón cái và ngón trỏ hờ hai bên, ngang giữa tờ tiền, không chạm vào. Bạn sẽ thả tay mà không báo trước.',
+          'A friend holds a 10,000 dong note upright. You keep your thumb and finger open on either side of its middle, not touching. Your friend will let go without warning.'),
+        figure: { svg: picHook, alt: q('Tờ tiền dựng đứng do bạn cầm ở trên, hai ngón tay của con để hờ hai bên giữa tờ tiền.', 'A note held upright from above, with your two fingers open on either side of its middle.') },
+        prompt: q('Con chỉ được chụp khi thấy tờ tiền rơi. Con đoán chuyện gì xảy ra?', 'You may only grab once you see the note fall. What do you think will happen?'),
         options: [
-          { text: q('Bộ phận trung ương của hệ thần kinh (não và tuỷ sống)', 'The central nervous system (brain and spinal cord)') },
-          { text: q('Tai, vì tai nghe thấy tiếng chuông trước tiên', 'The ears, because they hear the bell first') },
-          { text: q('Cơ chân tự nhận ra tiếng chuông rồi co lại', 'The leg muscles notice the bell and tighten by themselves') },
-          { text: q('Tim, vì tim đập nhanh hơn khi giật mình', 'The heart, because it beats faster when startled') }
+          { text: q('Hay trượt, vì tay khép lại chậm mất một nhịp', 'You mostly miss, as your fingers close a beat too late') },
+          { text: q('Dễ bắt, vì mắt vừa thấy là tay khép ngay', 'Easy catch, as your fingers close the moment you see it') },
+          { text: q('Dễ bắt, vì tờ tiền nhẹ nên rơi rất chậm', 'Easy catch, as a light note falls very slowly') },
+          { text: q('Ai có tay khoẻ hơn thì sẽ bắt được dễ hơn', 'People with stronger hands will catch it more easily') }
         ],
         answer: 0,
-        reveal: q('Tai nhận sóng âm và truyền xung thần kinh về não xử lí; não phát lệnh theo dây thần kinh vận động xuống cơ chân giúp con chủ động bước né.',
-          'Your ears detect sound and send nerve impulses to your brain; the brain then sends motor commands down to your leg muscles so you step aside.')
+        reveal: q('Nửa dưới tờ tiền lọt qua tay chỉ trong hơn 0,1\u00a0giây. Từ lúc con nhìn thấy tới lúc tay khép mất khoảng 0,2\u00a0giây. Tín hiệu phải chạy một chuyến trong người con, và chuyến đó cần thời gian.',
+          'The lower half of the note slips through in just over 0.1 seconds. From seeing it to closing your fingers takes about 0.2 seconds. A signal has to make a trip inside your body, and that trip takes time.')
       },
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: q('Con làm đủ ba phần của phòng thí nghiệm: dự đoán rồi theo dõi 5 chặng tín hiệu của hai tình huống, quan sát điểm hội tụ ở mắt và bấm các bộ phận tai (đã xáo trộn thứ tự).',
-          'Complete all three lab views: predict and trace the 5 signal stages of two cases, inspect focus points in the eye, and explore the shuffled ear parts.'),
+        intro: q('Bốn trò, trò nào cũng đoán trước rồi mới thấy kết quả. Chỉ tính lần đoán đầu của mỗi câu. Đoán sai thì con làm đúng một câu mới, câu cũ sẽ mở lại.',
+          'Four games. In each one you guess first, then see the result. Only the first guess of each question counts. After a miss, get a new question right and the old one opens again.'),
         widget: 'b8-nerves-senses/signal-lab',
         tasks: [
-          { id: 'predict', auto: true, text: q('Ở phần **1. Đường tín hiệu**, con chọn một dự đoán trước khi bấm chạy.', 'In **1. Signal path**, pick a prediction before stepping through.') },
-          { id: 'signal', auto: true, text: q('Chạy đủ 5 chặng của tình huống chạm nóng, bấm **Đổi tình huống**, rồi chạy đủ 5 chặng khi nghe chuông.', 'Run all 5 stages for the hot cup, press **Switch case**, then run all 5 stages for the bell.') },
-          { id: 'eye', auto: true, text: q('Ở phần **2. Ánh sáng ở mắt**, con chọn **Cận thị** rồi chọn **Cận thị + thấu kính lõm** để quan sát điểm đỏ.', 'In **2. Eye focus**, select **Myopia** and then **Myopia + concave lens** to watch the red dot.') },
-          { id: 'ear', auto: true, text: q('Ở phần **3. Âm thanh ở tai**, con bấm xem đủ cả 4 bộ phận của tai.', 'In **3. Ear path**, tap all 4 ear parts to inspect each stage.') }
+          { id: 'predict', auto: true, text: q('Mở **1. Phần nào lo?** Con đoán đúng ngay lần đầu 4 câu.', 'Open **1. Which part?** Get 4 questions right on the first guess.') },
+          { id: 'signal', auto: true, text: q('Mở **2. Ai ra lệnh?** Con đoán đúng ngay lần đầu 4 câu.', 'Open **2. Who gives orders?** Get 4 questions right on the first guess.') },
+          { id: 'eye', auto: true, text: q('Mở **3. Ánh sáng ở mắt**. Con đoán đúng ngay lần đầu 4 câu.', 'Open **3. Light in the eye**. Get 4 questions right on the first guess.') },
+          { id: 'ear', auto: true, text: q('Mở **4. Âm thanh ở tai**. Con đoán đúng ngay lần đầu 4 câu.', 'Open **4. Sound in the ear**. Get 4 questions right on the first guess.') }
         ]
       },
 
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: q('Hệ thần kinh giúp cơ thể tiếp nhận thông tin từ môi trường và phối hợp các cơ quan hoạt động nhịp nhàng.',
-            'The nervous system receives information from the surroundings and coordinates every organ smoothly.') },
-          { type: 'chain', title: q('Cấu tạo hệ thần kinh và đường truyền tín hiệu', 'Nervous system parts and signal pathway'), items: [
+          { type: 'chain', title: q('Tín hiệu đi trong người', 'Signals in your body'), items: [
             { svg: picNsParts, alt: q('Hình vẽ cơ thể người chỉ rõ trung ương gồm não và tuỷ sống, ngoại biên gồm dây và hạch thần kinh.', 'Body diagram showing central nervous system (brain, spinal cord) and peripheral nerves and ganglia.'),
-              text: q('Hệ thần kinh gồm **trung ương** (não, tuỷ sống) và **ngoại biên** (dây và hạch thần kinh).', 'The nervous system has a **central part** (brain, spinal cord) and a **peripheral part** (nerves, ganglia).') },
+              text: q('Não và tuỷ sống là bộ phận **trung ương**. Dây và hạch thần kinh toả khắp người là bộ phận **ngoại biên**.', 'The brain and spinal cord are the **central part**. Nerves and ganglia spreading through the body are the **peripheral part**.') },
+            { svg: picSignal, alt: q('Tai nghe chuông, dây cảm giác nối lên não, dây vận động nối từ não xuống cổ, đầu quay lại.', 'An ear hears a bell; a sensory nerve joins it to the brain, a motor nerve joins the brain to the neck, and the head turns.'),
+              text: q('**Dây vận động** đưa lệnh ra cơ. **Dây cảm giác** đưa tin về trung ương. Mỗi loại chỉ chạy một chiều.', '**Motor nerves** take orders out to muscles. **Sensory nerves** bring messages in to the centre. Each kind works one way.') },
             { svg: picArc, alt: q('Ngón tay chạm cốc nóng: dây cảm giác vào tuỷ sống ở phía lưng, dây vận động ra ở phía đối diện tới cơ.', 'A finger on a hot cup: the sensory nerve enters the spinal cord at the back side, the motor nerve leaves on the opposite side to the muscle.'),
-              text: q('Phản xạ rụt tay nóng do **tuỷ sống** lệnh ngay; hành động có ý thức do **não** xử lí trước.', 'Hot-touch withdrawal is a fast **spinal cord** reflex; voluntary actions are processed by the **brain** first.') }
+              text: q('Chạm vật nóng, **tuỷ sống** ra lệnh rụt tay ngay, không chờ não. Tay rời ra sớm nên đỡ bị bỏng.', 'Touch something hot and the **spinal cord** orders the hand back at once, without waiting for the brain. That limits the burn.') },
+            { svg: picCatch, alt: q('Mắt thấy tờ tiền rơi, não xử lí, ngón tay khép lại khi tờ tiền đã rơi xuống dưới.', 'The eye sees the note fall, the brain works, and the fingers close when the note is already below them.'),
+              text: q('Chụp tờ tiền thì phải nhờ **não** xử lí rồi mới có lệnh. Vì vậy tay khép chậm một nhịp.', 'Catching the note needs the **brain** to work first and only then give an order. So your fingers close a beat late.') }
           ] },
           { type: 'check', question: { id: 'c-parts', type: 'mcq', kind: 'explain',
             prompt: q('Con va khuỷu tay vào cạnh bàn, dây thần kinh sát dưới da bị ép nên tê rần xuống ngón út. Phần vừa bị ép thuộc bộ phận nào của hệ thần kinh?', 'You bump your elbow on a table. A nerve just under the skin is squeezed and your little finger tingles. Which part of the nervous system was squeezed?'),
@@ -199,13 +230,11 @@
               { text: q('Không phần nào, chỉ có da bị ép', 'Neither part, only skin was squeezed'), feedback: q('Chỉ ép da thì ngón út ở xa không tê. Dây thần kinh nối khuỷu tay với ngón út.', 'Squeezing skin alone would not make a far-off little finger tingle. A nerve links the elbow to it.') }
             ],
             explain: q('Trung ương là não và tuỷ sống. Dây thần kinh toả đi khắp nơi, có chỗ nằm ngay dưới da, là ngoại biên.', 'The central part is the brain and spinal cord. Nerves that spread everywhere, some just under the skin, are peripheral.')} },
-          { type: 'chain', title: q('Thị giác: đường đi của ánh sáng và tật khúc xạ', 'Vision: path of light and refractive errors'), items: [
+          { type: 'chain', title: q('Mắt nhìn thấy nhờ đâu?', 'How do your eyes see?'), items: [
             { svg: picEyeNormal, alt: q('Mặt cắt cầu mắt bình thường với tia sáng hội tụ đúng trên màng lưới (võng mạc).', 'Normal eye cross-section with light rays focusing right on the retina.'),
-              text: q('Ánh sáng qua **giác mạc** và **thể thuỷ tinh** tới **màng lưới (võng mạc)**, gửi xung theo dây thị giác lên não.', 'Light passes through **cornea** and **lens** onto the **retina**, sending impulses via the optic nerve to the brain.') },
-            { svg: picEyeMyopia, alt: q('Mặt cắt mắt cận thị cho thấy điểm hội tụ nằm phía trước màng lưới (võng mạc).', 'Myopic eye cross-section showing focus point in front of the retina.'),
-              text: q('**Cận thị**: ảnh rơi **trước** màng lưới (nhìn xa mờ). **Viễn thị**: ảnh rơi **sau** màng lưới (nhìn gần khó hơn nhìn xa).', '**Myopia**: image falls **before** retina (far is blurry). **Hyperopia**: image falls **behind** retina (near is harder than far).') },
-            { svg: picEyeFix, alt: q('Thấu kính phân kì giúp đẩy điểm hội tụ lùi về đúng màng lưới (võng mạc).', 'A diverging lens shifts the focus point back onto the retina.'),
-              text: q('Cận thị đeo **kính phân kì** (giữa mỏng, mép dày). Viễn thị đeo **kính hội tụ** (giữa dày, mép mỏng).', 'Myopia needs a **diverging lens** (thin middle, thick edge). Hyperopia needs a **converging lens** (thick middle, thin edge).') }
+              text: q('**Giác mạc** và **thể thuỷ tinh** gom ánh sáng. Gom đúng trên **màng lưới (võng mạc)** thì con nhìn rõ.', 'The **cornea** and **lens** bring light together. When it meets right on the **retina**, you see clearly.') },
+            { svg: picOptic, alt: q('Mắt nối với não bằng dây thần kinh thị giác.', 'The eye joined to the brain by the optic nerve.'),
+              text: q('**Dây thần kinh thị giác** đưa xung từ mắt về não. Não xử lí xong thì con mới thấy hình.', 'The **optic nerve** takes impulses from the eye to the brain. You see a picture only after the brain has processed them.') }
           ] },
           { type: 'check', question: { id: 'c-eye-path', type: 'mcq', kind: 'explain',
             prompt: q('Trong máy ảnh, thấu kính tạo ảnh rõ trên một tấm cảm biến, và cảm biến đổi ánh sáng thành tín hiệu điện. Phần nào của mắt giống tấm cảm biến?', 'In a camera, the lens makes a sharp image on a sensor, which turns light into electrical signals. Which part of the eye is like the sensor?'),
@@ -215,14 +244,28 @@
               { text: q('Giác mạc ở phía trước', 'The cornea at the front'), feedback: q('Giác mạc trong suốt, góp phần hội tụ ánh sáng, không phát ra xung thần kinh.', 'The cornea is clear and helps focus light. It does not send nerve impulses.') }
             ],
             explain: q('Giác mạc và thể thuỷ tinh hội tụ ánh sáng, màng lưới nhận ảnh rồi gửi xung về não. Ảnh trên màng lưới ngược chiều với vật, nhờ não ta vẫn thấy vật xuôi chiều.', 'The cornea and lens focus light; the retina receives the image and sends impulses to the brain. The image on the retina is upside down, yet the brain lets us see things the right way up.')} },
-          { type: 'chain', title: q('Thính giác và bảo vệ hệ thần kinh, giác quan', 'Hearing and protecting nerves and senses'), items: [
-            { svg: picEar, alt: q('Mặt cắt tai người có ghi tên vành tai, màng nhĩ, ốc tai và não.', 'Ear cross-section with the pinna, eardrum, cochlea and brain labelled.'),
-              text: q('Tai đổi rung động của âm thanh thành **xung thần kinh** ở **ốc tai**; màng nhĩ và xương tai giúp truyền rung động.', 'The ear turns sound vibrations into **nerve impulses** in the **cochlea**; the eardrum and ossicles pass the vibrations on.') },
-            { svg: picProtect, alt: q('Tránh thuốc lá, rượu bia, ma tuý; học đủ sáng và tránh tiếng ồn lớn kéo dài.', 'Avoid tobacco, alcohol, drugs; study in good light and avoid prolonged loud noise.'),
-              text: q('**Nicotine**, **rượu bia**, **ma tuý** gây nghiện. Ngủ đủ, học nơi đủ sáng, nghe âm lượng vừa phải.', '**Nicotine**, **alcohol** and **drugs** are addictive. Get enough sleep and good light, and keep the volume moderate.') }
+          { type: 'chain', title: q('Khi ánh sáng gom sai chỗ', 'When light meets in the wrong place'), items: [
+            { svg: picEyeLong, alt: q('Cầu mắt dài: điểm gom nằm phía trước màng lưới.', 'A long eyeball: the meeting point lies in front of the retina.'),
+              text: q('**Cận thị**: cầu mắt thường dài hơn bình thường, ảnh rơi **trước** màng lưới. Vật ở xa bị nhoè.', '**Myopia**: the eyeball is often longer than normal, so the image falls **in front of** the retina. Far things look blurry.') },
+            { svg: picEyeShort, alt: q('Cầu mắt ngắn: điểm gom nằm phía sau màng lưới.', 'A short eyeball: the meeting point lies behind the retina.'),
+              text: q('**Viễn thị**: cầu mắt thường ngắn hơn, ảnh rơi **sau** màng lưới. Nhìn gần khó hơn nhìn xa.', '**Hyperopia**: the eyeball is often shorter, so the image falls **behind** the retina. Near is harder than far.') },
+            { svg: picLenses, alt: q('Kính giữa mỏng làm chùm sáng loe ra; kính giữa dày gom chùm sáng lại.', 'A lens with a thin middle spreads light; a lens with a thick middle gathers it.'),
+              text: q('**Kính phân kì** giữa mỏng, làm chùm sáng loe ra. **Kính hội tụ** giữa dày, gom chùm sáng lại.', 'A **diverging lens** has a thin middle and spreads light. A **converging lens** has a thick middle and gathers it.') },
+            { svg: picEyeFix, alt: q('Kính phân kì đặt trước mắt cận, ảnh rơi đúng màng lưới (võng mạc).', 'A diverging lens in front of a myopic eye; the image falls right on the retina.'),
+              text: q('Mắt cận đeo kính phân kì, mắt viễn đeo kính hội tụ. Ảnh về đúng màng lưới nên nhìn rõ.', 'Myopia needs a diverging lens, hyperopia a converging one. The image lands on the retina, so things look clear.') }
           ] },
-          { type: 'callout', kind: 'myth', text: q('**"Mắt tự nhìn, tai tự nghe."** Không đúng. Mắt và tai chỉ chuyển ánh sáng, âm thanh thành xung thần kinh; **não** mới xử lí để ta nhìn và nghe.',
-            '**"Eyes see and ears hear alone."** Not true. They turn light and sound into impulses; the **brain** processes them so we see and hear.') }
+          { type: 'callout', kind: 'myth', text: q('**"Mắt tự nhìn, tai tự nghe."** Không đúng. Mắt, tai chỉ đổi ánh sáng, âm thanh thành xung thần kinh. Nhờ **não** xử lí, con mới thấy, nghe.',
+            '**"Eyes see and ears hear alone."** Not true. They turn light and sound into impulses; the **brain** processes them so we see and hear.') },
+          { type: 'chain', title: q('Tai, và cách giữ gìn', 'Your ears, and how to care'), items: [
+            { svg: picEar, alt: q('Mặt cắt tai người có ghi tên vành tai, màng nhĩ, ốc tai và não.', 'Ear cross-section with the pinna, eardrum, cochlea and brain labelled.'),
+              text: q('Sóng âm làm **màng nhĩ** rung. Ba xương tai chuyền rung động vào sâu và làm nó mạnh lên.', 'Sound waves shake the **eardrum**. Three ear bones pass the vibration deeper and make it stronger.') },
+            { svg: picCochlea, alt: q('Rung động vào ốc tai, gặp các tế bào thụ cảm, đi ra là xung thần kinh.', 'Vibration enters the cochlea, meets receptor cells and comes out as nerve impulses.'),
+              text: q('Trong **ốc tai**, các tế bào thụ cảm đổi rung động thành **xung thần kinh** để gửi về não.', 'In the **cochlea**, receptor cells turn vibration into **nerve impulses** to send to the brain.') },
+            { svg: picCare, alt: q('Bàn học có đèn sáng, thanh âm lượng để thấp, trăng khuyết chỉ giấc ngủ.', 'A lit study desk, a volume bar kept low, and a moon for sleep.'),
+              text: q('Con học nơi đủ sáng, nghe âm lượng vừa phải, ngủ đủ giấc. Mắt, tai và não đều cần được nghỉ.', 'Study in good light, keep the volume moderate and get enough sleep. Eyes, ears and brain all need rest.') },
+            { svg: picNo, alt: q('Biển cấm thuốc lá và biển cấm chai rượu.', 'A no-smoking sign and a no-alcohol sign.'),
+              text: q('**Nicotine**, **rượu bia**, **ma tuý** gây nghiện và hại hệ thần kinh. Đã nghiện thì rất khó bỏ.', '**Nicotine**, **alcohol** and **drugs** are addictive and harm the nervous system. Once addicted, it is very hard to stop.') }
+          ] }
         ]
       },
 
@@ -235,7 +278,7 @@
           { svg: picNsParts, alt: q('Bộ phận trung ương và ngoại biên.', 'Central and peripheral parts.'),
             text: q('Trung ương: não, tuỷ sống; ngoại biên: dây, hạch thần kinh.', 'CNS: brain, spinal cord; PNS: nerves, ganglia.') },
           { svg: picArc, alt: q('Đường tín hiệu qua tuỷ sống khi chạm nóng.', 'Signal path through the spinal cord after a hot touch.'),
-            text: q('Phản xạ nóng qua tuỷ sống; hành động chủ động qua não.', 'Hot reflexes use spinal cord; voluntary actions use brain.') },
+            text: q('Chạm nóng: tuỷ sống ra lệnh ngay. Việc cần nghĩ: não ra lệnh.', 'Hot touch: the spinal cord orders. Thinking needed: the brain orders.') },
           { svg: picEyeFix, alt: q('Kính phân kì sửa cận thị.', 'Diverging lens corrects myopia.'),
             text: q('Cận thị: ảnh trước màng lưới, đeo kính phân kì.', 'Myopia: focus before retina; wear diverging lens.') },
           { svg: picEar, alt: q('Đường truyền âm thanh ở tai.', 'Sound path through the ear.'),
@@ -260,7 +303,7 @@
               { text: q('Dây thần kinh vận động truyền lệnh xuống tay', 'Motor nerve carries command to the arm') },
               { text: q('Cơ cánh tay co duỗi hạ bình xuống bàn', 'Arm muscles lower the thermos onto the table') }
             ],
-            wrongFeedback: q('Với hành động có ý thức, xung đi từ thụ cảm ở da tay theo dây cảm giác lên não xử lí trước, rồi mới theo dây vận động ra cơ tay.', 'In a voluntary action, impulses travel from skin receptors along sensory nerves to the brain first, then along motor nerves to arm muscles.'),
+            wrongFeedback: q('Con tìm chặng gặp hơi ấm đầu tiên. Rồi tự hỏi: muốn quyết định thì phải có gì trước, quyết định xong thì cần gì?', 'Find the stage that meets the warmth first. Then ask: what must come before a decision, and what is needed after it?'),
             explain: q('Hành động có ý thức đi theo trình tự: thụ cảm da → dây cảm giác → não xử lí quyết định → dây vận động → cơ tay hạ bình (khác với phản xạ rụt tay nóng do tuỷ sống lệnh ngay).', 'Voluntary actions follow receptor → sensory nerve → brain decision → motor nerve → muscle (unlike hot-object withdrawal, which is a fast spinal cord reflex).') },
 
           { id: 'p-sort-ns', type: 'classify', kind: 'explain',
@@ -273,7 +316,7 @@
               { text: q('Não bộ nằm trong hộp sọ', 'Brain protected inside the skull'), bucket: 'cns', feedback: q('Não bộ thuộc bộ phận trung ương, giữ vai trò điều khiển và xử lí thông tin.', 'The brain belongs to the CNS, processing signals and directing actions.') },
               { text: q('Tuỷ sống nằm trong ống cột sống', 'Spinal cord inside the vertebral canal'), bucket: 'cns', feedback: q('Tuỷ sống cùng với não tạo nên bộ phận trung ương của hệ thần kinh.', 'The spinal cord and brain together form the central nervous system.') },
               { text: q('Các dây thần kinh nối tới cơ tay chân', 'Nerves connecting to arm and leg muscles'), bucket: 'pns', feedback: q('Dây thần kinh thuộc bộ phận ngoại biên, dẫn truyền xung đi và về.', 'Nerves belong to the peripheral nervous system carrying impulses.') },
-              { text: q('Các hạch thần kinh nằm ngoài trung ương', 'Nerve ganglia outside the CNS'), bucket: 'pns', feedback: q('Hạch thần kinh cùng dây thần kinh tạo thành bộ phận ngoại biên.', 'Ganglia together with nerves form the peripheral nervous system.') }
+              { text: q('Các hạch, chỗ phình nhỏ dọc theo dây thần kinh', 'Ganglia, small swellings along the nerves'), bucket: 'pns', feedback: q('Hạch thần kinh cùng dây thần kinh tạo thành bộ phận ngoại biên.', 'Ganglia together with nerves form the peripheral nervous system.') }
             ],
             explain: q('Trung ương gồm não và tuỷ sống; ngoại biên gồm các dây thần kinh và hạch thần kinh.', 'The CNS is the brain and spinal cord; the PNS is the nerves and ganglia.') },
 
@@ -294,7 +337,7 @@
               { text: q('Ốc tai (tai trong)', 'Cochlea (inner ear)') },
               { text: q('Dây thần kinh thính giác tới não', 'Auditory nerve to the brain') }
             ],
-            wrongFeedback: q('Âm thanh đi từ tai ngoài (vành tai, ống tai) → tai giữa (màng nhĩ, xương tai) → tai trong (ốc tai) → dây thính giác lên não.', 'Sound goes outer ear (pinna, canal) → middle ear (eardrum, ossicles) → inner ear (cochlea) → auditory nerve to brain.'),
+            wrongFeedback: q('Con đi theo âm thanh từ ngoài không khí vào. Phần nào còn rung động thì đứng trước, phần nào đã mang xung thần kinh thì đứng sau.', 'Follow the sound in from the air. Parts that still vibrate come earlier; parts that already carry nerve impulses come later.'),
             explain: q('Sóng âm đi lần lượt qua tai ngoài, tai giữa vào ốc tai ở tai trong, rồi chuyển thành xung thần kinh lên não.', 'Sound travels from outer to middle to inner ear (cochlea), then as nerve impulses to the brain.') },
 
           { id: 'p-whatif', type: 'mcq', kind: 'what-if',
@@ -309,9 +352,9 @@
           /* Added 11/12/2026 (idea only from OpenSciEd Middle School Science v2.0, unit 6.6, CC BY-NC 4.0; words and pictures our own) */
           mcFull('b8-ns-whatif-blind-bag', 'what-if', q('Trong trò chơi, con nhắm mắt thò tay vào túi vải sờ viên bi nhựa và chiếc lược nhựa. Không dùng thị giác, con phân biệt chúng chủ yếu nhờ cơ quan nào?', 'In a game, you close your eyes and reach into a cloth bag to feel a plastic marble and a plastic comb. Without sight, which organ mainly tells them apart?'),
             { svg: picBag, alt: q('Minh hoạ bàn tay thò vào túi vải kín trong trò chơi nhắm mắt đoán viên bi và chiếc lược với dấu hỏi cơ quan nào.', 'Illustration of a hand reaching into a cloth bag during an eyes-closed game with a marble and comb, asking which organ is used.') }, [
-              [q('Da bàn tay cảm nhận hình dạng, độ nhẵn rồi báo về não', 'Hand skin senses shape and smoothness, then signals the brain'), q('Đúng. Da bàn tay tiếp nhận kích thích chạm về hình dạng tròn hay có răng lược và độ nhẵn, rồi truyền xung thần kinh về não xử lí để gọi tên vật.', 'Right. Skin on the hand senses roundness, comb teeth, and smoothness, sending nerve impulses to the brain to identify each object.')],
-              [q('Tai, nhờ nghe tiếng hai vật nhựa va vào nhau trong túi', 'The ears, by hearing the two plastic objects bump in the bag'), q('Tiếng va chạm nhẹ của hai đồ nhựa không đủ cho biết vật nào tròn nhẵn hay có răng; con phân biệt chủ yếu nhờ da bàn tay sờ trực tiếp.', 'Faint plastic clicks do not show which object is round or toothed; you mainly tell them apart by feeling them directly with hand skin.')],
-              [q('Đầu ngón tay tự biết tên vật, không cần báo về não', 'Fingertips know the objects by themselves, without using the brain'), q('Da bàn tay chỉ tiếp nhận kích thích chạm; xung thần kinh vẫn phải truyền lên não xử lí thì con mới phân biệt được viên bi hay chiếc lược.', 'Hand skin only receives touch stimuli; nerve impulses must reach the brain for processing before you recognise the marble or comb.')]
+              [q('Da bàn tay cảm nhận hình dạng, độ nhẵn rồi báo về não', 'Hand skin senses shape and smoothness, then signals the brain'), q('Da bàn tay tiếp nhận kích thích chạm về hình dạng tròn hay có răng lược và độ nhẵn, rồi truyền xung thần kinh về não xử lí để gọi tên vật.', 'Skin on the hand senses roundness, comb teeth, and smoothness, sending nerve impulses to the brain to identify each object.')],
+              [q('Tai, nhờ nghe tiếng hai vật nhựa va vào nhau trong túi', 'The ears, by hearing the two plastic objects bump in the bag'), q('Hai món đều bằng nhựa nên tiếng va nghe gần giống nhau. Nghe tiếng cũng khó biết món nào tròn, món nào có răng.', 'Both are plastic, so the clicks sound much alike. A click hardly tells you which one is round and which has teeth.')],
+              [q('Đầu ngón tay tự biết tên vật, không cần báo về não', 'Fingertips know the objects by themselves, without using the brain'), q('Muốn gọi tên chiếc lược, con phải nhớ lược trông ra sao. Ngón tay không cất giữ trí nhớ ấy.', 'To name a comb you have to remember what a comb is like. Fingers do not store that memory.')]
             ], q('Khi tạm không dùng thị giác, da bàn tay tiếp nhận hình dạng và độ nhẵn của vật rồi truyền tín hiệu thần kinh về não xử lí.', 'Without sight, hand skin senses shape and smoothness and sends nerve signals to the brain to identify each object.')),
 
           { id: 'p-error', type: 'mcq', kind: 'find-error',
@@ -335,9 +378,9 @@
             prompt: q('Đang đạp xe trong khu phố, con thấy quả bóng lăn ngang trước bánh xe nên bóp phanh dừng lại. Bộ phận nào đảm nhiệm khâu tiếp nhận kích thích ban đầu?',
               'While cycling on a quiet lane, you spot a ball rolling across your path and brake to a stop. Which part performs the first step of receiving the stimulus?'),
             options: [
-              { text: q('Mắt với các tế bào thụ cảm ánh sáng ở màng lưới (võng mạc)', 'The eyes with light-receptor cells in the retina'), correct: true, feedback: q('Đúng rồi. Mắt nhận hình ảnh quả bóng đang lăn và truyền tín hiệu về não để ra lệnh bóp phanh.', 'Right. Your eyes detect the rolling ball and send signals to the brain to command braking.') },
+              { text: q('Mắt với các tế bào thụ cảm ánh sáng ở màng lưới (võng mạc)', 'The eyes with light-receptor cells in the retina'), correct: true, feedback: q('Mắt nhận hình ảnh quả bóng đang lăn và truyền tín hiệu về não để ra lệnh bóp phanh.', 'Your eyes detect the rolling ball and send signals to the brain, which orders the braking.') },
               { text: q('Các cơ ngón tay đang siết chặt lấy cần phanh trên ghi-đông xe', 'The finger muscles squeezing the brake lever on the bars'), feedback: q('Cơ ngón tay là cơ quan thực hiện động tác dừng xe, không phải nơi tiếp nhận kích thích ban đầu.', 'Finger muscles are the effector carrying out braking, not the initial receptor.')  },
-              { text: q('Dây thần kinh vận động dẫn lệnh từ não xuống bàn tay', 'Motor nerves carrying commands down to the hand'), feedback: q('Dây vận động chỉ truyền lệnh từ não ra cơ sau khi mắt đã nhận kích thích.', 'Motor nerves only carry the command after the eyes sense the ball.')  }
+              { text: q('Dây thần kinh vận động dẫn lệnh từ não xuống bàn tay', 'Motor nerves carrying commands down to the hand'), feedback: q('Dây này chở lệnh đi ra. Muốn có lệnh bóp phanh thì trước đó phải biết có quả bóng đã.', 'This nerve carries an order outwards. Before any order to brake, something must first notice the ball.')  }
             ],
             explain: q('Ở tình huống đạp xe tránh bóng, mắt là cơ quan thụ cảm nhận ánh sáng đầu tiên, sau đó não xử lí và lệnh cho cơ tay bóp phanh.', 'While cycling, the eyes act as the receptor detecting the ball first, before the brain commands the hand muscles to brake.') },
 
@@ -346,8 +389,8 @@
             prompt: q('Nghe tai nghe quá to trong nhiều tháng có thể làm nghe kém, và phần hỏng không mọc lại được. Phần dễ hỏng nhất là gì?', 'Months of listening to earphones too loudly can cause hearing loss, and the damaged part does not grow back. Which part is most easily harmed?'),
             options: [
               { text: q('Tế bào thụ cảm âm thanh ở ốc tai', 'Sound-receptor cells in the cochlea'), correct: true, feedback: q('Các tế bào này rất nhỏ và dễ hỏng vì rung mạnh kéo dài. Ở người, chúng không mọc lại.', 'These tiny cells are easily damaged by strong, long-lasting vibration. In people they do not grow back.') },
-              { text: q('Màng nhĩ ở cuối ống tai ngoài', 'The eardrum at the end of the canal'), feedback: q('Màng nhĩ có thể rách vì tiếng nổ rất lớn, nhưng nghe nhạc to lâu ngày chủ yếu hại ốc tai.', 'A very loud blast can tear the eardrum, but months of loud music mainly harm the cochlea.') },
-              { text: q('Vùng thính giác nằm trong não', 'The hearing area inside the brain'), feedback: q('Vùng này nhận xung từ tai. Tiếng to làm hỏng nơi tạo ra xung trước, đó là ốc tai.', 'This area receives impulses from the ear. Loud sound first harms the place that makes them: the cochlea.') }
+              { text: q('Màng nhĩ ở cuối ống tai ngoài', 'The eardrum at the end of the canal'), feedback: q('Tiếng nổ rất lớn có thể làm rách màng nhĩ, nhưng màng nhĩ rách thường tự lành. Đề bài nói phần hỏng không mọc lại được.', 'A very loud blast can tear the eardrum, but a torn eardrum usually heals. The question says the damaged part does not grow back.') },
+              { text: q('Vùng thính giác nằm trong não', 'The hearing area inside the brain'), feedback: q('Vùng này chỉ nhận xung thần kinh do tai gửi lên. Rung động mạnh không vào tới đó.', 'This area only receives nerve impulses sent by the ear. The strong vibration itself does not get that far.') }
             ],
             explain: q('Giữ âm lượng vừa phải, cho tai nghỉ thường xuyên và không nhét vật gì vào tai. Thấy ù tai hoặc nghe kém thì nói với bố mẹ.', 'Keep the volume moderate, give your ears regular breaks and never push anything into them. If your ears ring or you hear less well, tell a parent.')},
 
@@ -364,9 +407,9 @@
             prompt: q('Nếu có người lạ hoặc bạn xấu rủ thử một chất gây nghiện và bảo "thử một lần không sao đâu", cách xử lí an toàn nhất là gì?',
               'If someone urges you to try an addictive substance saying "just once is harmless", what is the safest response?'),
             options: [
-              { text: q('Từ chối dứt khoát, rời đi và báo ngay cho người lớn tin cậy', 'Refuse firmly, leave the spot and tell a trusted adult right away'), correct: true, feedback: q('Đúng rồi. Tuyệt đối không thử dù chỉ một lần; hãy từ chối rõ ràng, rời khỏi nơi đó và báo ngay cho cha mẹ hoặc thầy cô.', 'Right. Never try even once; refuse firmly, leave the situation and tell a parent or teacher right away.') },
+              { text: q('Từ chối dứt khoát, rời đi và báo ngay cho người lớn tin cậy', 'Refuse firmly, leave the spot and tell a trusted adult right away'), correct: true, feedback: q('Tuyệt đối không thử dù chỉ một lần; hãy từ chối rõ ràng, rời khỏi nơi đó và báo ngay cho cha mẹ hoặc thầy cô.', 'Never try even once; refuse firmly, leave the situation and tell a parent or teacher right away.') },
               { text: q('Nhận lấy rồi uống thật nhiều nước để thải nó ra ngoài', 'Take it, then drink plenty of water to flush it all out'), feedback: q('Uống nước không thể ngăn chất gây nghiện làm hại hệ thần kinh; tuyệt đối không thử.', 'Drinking water cannot stop addictive substances from harming the nervous system; never try them.')  },
-              { text: q('Nhận cho bạn vui rồi vứt đi, không cần kể với ai', 'Accept it to be polite, throw it away and tell nobody'), feedback: q('Đừng nhận dù chỉ để vứt đi. Từ chối, rời khỏi đó và kể với người lớn để được giúp.', 'Do not take it, even to throw it away. Say no, leave and tell an adult who can help.') }
+              { text: q('Nhận cho bạn vui rồi vứt đi, không cần kể với ai', 'Accept it to be polite, throw it away and tell nobody'), feedback: q('Đừng nhận, dù chỉ để vứt đi. Giấu chuyện này thì lần sau bị rủ nữa cũng không ai biết mà giúp con.', 'Do not take it, even to throw it away. If you hide this, nobody will know to help you when it happens again.') }
             ],
             explain: q('Chất gây nghiện làm hại nặng hệ thần kinh và gây phụ thuộc; cách an toàn nhất là từ chối dứt khoát, rời khỏi tình huống và báo cha mẹ hoặc thầy cô.', 'Addictive substances severely harm the nervous system; always refuse firmly, leave the situation and inform a trusted adult.') }
         ],

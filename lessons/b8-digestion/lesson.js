@@ -3,6 +3,17 @@
  * Pictures reuse the drawing kit of the widget (KL.widgets['b8-digestion/food-journey'].model.draw), so the body,
  * organs and molecules look the same in the lab and in the lesson. The body is always seen FROM THE FRONT:
  * the person's right side (liver) is on the LEFT of the picture, the stomach on the RIGHT.
+ * Version 9 (26/12/2026). Sources opened that day:
+ *   starch cut from the mouth on, pancreatic amylase doing the "heavy lifting"; virtually all lipid digested in the small intestine; protein from the
+ *   stomach on; fatty substances into the lacteals, water-soluble nutrients into the blood; no human enzyme for cellulose:
+ *   OpenStax, Anatomy and Physiology 2e, 23.7, https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look
+ *   peristalsis, bile made by the liver, water taken back by the large intestine: NIDDK, Your Digestive System & How it Works,
+ *   https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works
+ *   too few pancreatic enzymes: NIDDK, https://www.niddk.nih.gov/health-information/digestive-diseases/exocrine-pancreatic-insufficiency/definition-facts
+ *   small meals for life after the stomach is removed: NHS, https://www.nhs.uk/tests-and-treatments/gastrectomy/recovery
+ *   harder to stay hydrated without the large intestine: NHS, https://www.nhs.uk/tests-and-treatments/ileostomy/complications/
+ *   dry mouth from medicines, tooth decay: NHS, https://www.nhs.uk/symptoms/dry-mouth/
+ *   an enzyme for cane sugar missing from birth: MedlinePlus, https://medlineplus.gov/genetics/condition/congenital-sucrase-isomaltase-deficiency/
  * Classes tests can count: "glu" glucose unit, "aa" amino acid, "gly" glycerol, "fa" fatty acid, "villus", "organ organ-<id>".
  */
 (function (root) {
@@ -51,14 +62,12 @@
 
   /* ---------------- hook: lunch -> where does it go? ---------------- */
   var picHook = (function () {
-    var B = placed(312, 4, 0.47), q = B.M(200, 318);
+    var B = placed(312, 4, 0.47);
     return pic(
       '<rect x="14" y="40" width="186" height="110" rx="18" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>' +
       icon('rice', 52, 95, 0.85) + icon('meat', 107, 95, 0.85) + icon('greens', 162, 95, 0.85) +
       lab(107, 182, 'Bữa trưa', 'Lunch', INK, 22) + arrow(208, 95, 246, 95, MUTED, 5) +
-      B.draw({ glands: false }) +
-      '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="22" fill="#fff" stroke="' + PURPLE + '" stroke-width="3"/>' +
-      T(q[0], q[1] + 11, '?', '?', { size: 30, weight: 800, fill: PURPLE }), 224);
+      B.draw({ glands: false }) + T(228, 72, '?', '?', { size: 40, weight: 800, fill: PURPLE }), 224);
   })();
 
   /* ---------------- chain A: the digestive system ---------------- */
@@ -69,16 +78,16 @@
     lab(92, 222, 'chất khoáng', 'minerals', MUTED, 22) + lab(200, 222, 'nước', 'water', BLUE, 22) + lab(308, 222, 'chất xơ', 'fibre', GREEN, 22), 258);
 
   var picTract = (function () {
-    var B = placed(206, 8, 0.80), M = B.M, s = B.draw({ glands: false });
+    var B = placed(211, 8, 0.74), M = B.M, s = B.draw({ glands: false });
     function tag(lx, ly, px, py, vi, en, anchorEnd) {
       var p = M(px, py);
       return line(anchorEnd ? lx + 4 : lx - 4, ly + 4, p[0], p[1]) + '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="' + INK + '"/>' +
         lab(lx, ly, vi, en, INK, 22, anchorEnd ? 'end' : 'start');
     }
-    s += tag(116, 50, 187, 62, 'Miệng', 'Mouth', true) + tag(116, 96, 196, 88, 'Hầu', 'Pharynx', true) + tag(116, 146, 197, 128, 'Thực quản', 'Oesophagus', true) +
-      tag(114, 280, 134, 344, 'Ruột già', ['Large', 'intestine'], true) + tag(116, 358, 201, 432, 'Hậu môn', 'Anus', true) +
-      tag(297, 168, 272, 214, 'Dạ dày', 'Stomach', false) + tag(297, 260, 248, 340, 'Ruột non', ['Small', 'intestine'], false);
-    return pic(s, 392);
+    s += tag(124, 46, 187, 62, 'Miệng', 'Mouth', true) + tag(124, 92, 196, 88, 'Hầu', 'Pharynx', true) + tag(124, 142, 197, 128, 'Thực quản', 'Oesophagus', true) +
+      tag(124, 256, 134, 344, 'Ruột già', ['Large', 'intestine'], true) + tag(124, 326, 201, 432, 'Hậu môn', 'Anus', true) +
+      tag(297, 158, 272, 214, 'Dạ dày', 'Stomach', false) + tag(297, 244, 248, 340, 'Ruột non', ['Small', 'intestine'], false);
+    return pic(s, 366);
   })();
 
   var picGlands = (function () {
@@ -93,19 +102,6 @@
       tag(298, 142, 262, 200, 'Tuyến vị', ['Gastric', 'glands'], false, PURPLE) + tag(298, 224, 262, 274, 'Tuỵ', 'Pancreas', false, '#a16207') +
       tag(298, 304, 228, 354, ['Tuyến', 'ruột'], ['Intestinal', 'glands'], false, PURPLE);
     return pic(s, 412);
-  })();
-
-  var picSides = (function () {
-    var k = 1.5, tx = 200 - k * 200, ty = 44 - k * 170;
-    return '<svg viewBox="0 0 400 272" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="272" rx="16" fill="#f8fafc"/>' +
-      g(tx, ty, k, body({ glands: true })) +
-      '<rect x="70" y="84" width="84" height="50" rx="12" fill="#fff" stroke="#7c2d12" stroke-width="2.5"/>' + T(112, 106, 'Gan', 'Liver', { size: 22, weight: 800, fill: '#7c2d12' }) +
-      '<rect x="248" y="102" width="104" height="50" rx="12" fill="#fff" stroke="#9d174d" stroke-width="2.5"/>' + T(300, 124, 'Dạ dày', 'Stomach', { size: 22, weight: 800, fill: '#9d174d' }) +
-      '<rect x="0" y="0" width="400" height="52" fill="#f8fafc"/>' +
-      lab(100, 22, 'Bên PHẢI cơ thể', 'Body\'s RIGHT side', ORANGE, 22) + lab(300, 22, 'Bên TRÁI cơ thể', 'Body\'s LEFT side', BLUE, 22) +
-      '<rect x="0" y="220" width="400" height="52" fill="#f8fafc"/>' +
-      lab(200, 240, 'Hình vẽ nhìn từ phía trước', 'Drawn as seen from the front', INK, 22) +
-      '<rect x="1.5" y="1.5" width="397" height="269" rx="15" fill="none" stroke="#e2e8f0" stroke-width="3"/></svg>';
   })();
 
   var picMechChem = pic(
@@ -125,12 +121,6 @@
     icon('tooth', 136, 60, 0.8) + lump(190, 60, 18) + arrow(214, 60, 242, 60, MUTED, 4) + crumbs(272, 60) + lab(346, 56, 'nhai nhỏ', 'chewing', TEAL, 22) +
     D.starch(132, 124, 6, 18, 8) + arrow(232, 124, 256, 124, MUTED, 4) + D.starch(268, 124, 4, 18, 8) + D.starch(350, 124, 2, 18, 8) +
     lab(254, 162, ['nước bọt cắt', 'một phần tinh bột'], ['saliva cuts some', 'of the starch'], ORANGE, 22), 'Miệng', 'Mouth', 262);
-
-  var picGullet = stage('esophagus',
-    '<path d="M162,26 L198,26 L198,78 Q187,90 198,102 L198,192 L162,192 L162,102 Q173,90 162,78 Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="3" stroke-linejoin="round"/>' +
-    '<circle cx="180" cy="138" r="14" fill="#fde047" stroke="#a16207" stroke-width="3"/>' +
-    arrow(130, 90, 154, 90, RED, 4) + arrow(230, 90, 206, 90, RED, 4) + arrow(244, 70, 244, 170, MUTED, 5) +
-    lab(326, 84, ['co bóp', 'từng đợt'], ['squeezes', 'in waves'], RED, 22), ['Hầu,', 'thực quản'], ['Pharynx,', 'oesophagus'], 282);
 
   var picStomach = stage('stomach',
     D.tube('M162,4 Q164,26 174,42', 11, '#fbcfe8', '#9d174d', 'gullet') + D.tube('M134,146 Q120,150 118,164 L118,170', 11, '#fda4af', '#be123c', 'duo') +
@@ -181,18 +171,6 @@
     line(254, 146, 202, 146, '#a16207') + lab(260, 144, ['mạch', 'bạch huyết'], ['lymph', 'vessel'], '#a16207', 22, 'start') +
     line(128, 252, 153, 252, PINK) + lab(122, 250, 'lông ruột', 'villus', PINK, 22, 'end'), 326);
 
-  var picSurface = (function () {
-    var s = '<rect x="40" y="92" width="320" height="14" rx="4" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/>', i;
-    for (i = 0; i < 5; i++) s += D.glu(72 + i * 64, 80, 7);
-    s += lab(70, 32, 'mặt phẳng', 'flat surface', MUTED, 22, 'start');
-    s += '<rect x="40" y="246" width="320" height="14" rx="4" fill="#fda4af" stroke="#be123c" stroke-width="2.5"/>';
-    for (i = 0; i < 8; i++) s += D.villus(60 + i * 40, 248, 66, 26, false);
-    for (i = 0; i < 8; i++) s += D.glu(60 + i * 40, 172, 7);
-    for (i = 0; i < 7; i++) s += D.glu(80 + i * 40, 228, 6);
-    s += lab(70, 130, 'có lông ruột', 'with villi', PINK, 22, 'start');
-    return pic(s, 276);
-  })();
-
   /* ---------------- chain D: eat enough, eat clean ---------------- */
   var picTower = (function () {
     var top = 30, bot = 330, half = 104, ax = 118, s = '';
@@ -202,7 +180,7 @@
       s += '<polygon points="' + (ax - hw(b[0])).toFixed(1) + ',' + b[0] + ' ' + (ax + hw(b[0])).toFixed(1) + ',' + b[0] + ' ' + (ax + hw(b[1])).toFixed(1) + ',' + b[1] + ' ' + (ax - hw(b[1])).toFixed(1) + ',' + b[1] +
         '" fill="' + b[2] + '" stroke="#475569" stroke-width="2.5" stroke-linejoin="round"/>';
     });
-    function side(y) { return Math.round(ax + hw(y) + 10); }
+    function side(y) { return Math.round(ax + hw(y) + 17); }
     s += icon('salt', ax, 76, 0.42) + lab(side(60), 54, 'đường, muối: ít', 'sugar, salt: limit', MUTED, 22, 'start');
     s += icon('oil', ax, 124, 0.5) + lab(side(120), 114, 'dầu, mỡ: ít', 'fats: a little', '#a16207', 22, 'start');
     s += icon('fish', 96, 182, 0.45) + icon('egg', 142, 182, 0.42) + lab(side(180), 174, 'chất đạm', 'protein food', RED, 22, 'start');
@@ -249,8 +227,8 @@
 
   /* a-to-circulation: the start and the end are drawn; the way between them is the question */
   var picGutToLeg = pic(
-    '<path d="M36,52 Q36,34 60,34 H120 Q142,34 142,54 T120,74 H60 Q40,74 40,92 T60,112 H120 Q142,112 142,130" fill="none" stroke="#be123c" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<path d="M36,52 Q36,34 60,34 H120 Q142,34 142,54 T120,74 H60 Q40,74 40,92 T60,112 H120 Q142,112 142,130" fill="none" stroke="#fda4af" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M36,52 Q36,34 60,34 H120 Q142,34 142,54 Q142,74 120,74 H60 Q40,74 40,92 Q40,110 60,112 H120 Q142,112 142,130" fill="none" stroke="#be123c" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M36,52 Q36,34 60,34 H120 Q142,34 142,54 Q142,74 120,74 H60 Q40,74 40,92 Q40,110 60,112 H120 Q142,112 142,130" fill="none" stroke="#fda4af" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>' +
     D.glu(62, 74, 7) + D.glu(86, 74, 7) + D.glu(110, 74, 7) + arrow(164, 86, 234, 86, PURPLE, 5) + T(199, 70, '?', '?', { size: 36, weight: 800, fill: PURPLE }) +
     '<path d="M272,20 C268,60 276,88 280,108 L276,150 H330 L326,140 Q306,136 306,108 C318,80 320,50 316,20 Z" fill="#fde8d0" stroke="#d6a77a" stroke-width="3" stroke-linejoin="round"/>' +
     '<ellipse class="leg-muscle" cx="288" cy="62" rx="11" ry="30" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>' +
@@ -274,7 +252,7 @@
 
   KL.registerLesson({
     id: 'b8-digestion',
-    version: 8,
+    version: 9,
     minutes: 35,
     summary: { vi: 'Nhai cơm thật lâu, con thấy miệng ngọt dần. Vậy bữa cơm đi qua những đâu, biến thành gì, và vào máu ở chỗ nào?', en: 'Chew rice for a long time and it starts to taste sweet. So where does a meal go, what does it become, and where does it enter the blood?' },
 
@@ -286,7 +264,7 @@
       { vi: 'tiêu hoá cơ học', en: 'mechanical digestion' },
       { vi: 'tiêu hoá hoá học', en: 'chemical digestion' },
       { vi: 'enzyme', en: 'enzyme', note: { vi: 'chất trong dịch tiêu hoá giúp cắt chất lớn thành chất nhỏ', en: 'a substance in digestive juices that helps cut big molecules into small ones' } },
-      { vi: 'dịch mật', en: 'bile', note: { vi: 'do gan tiết ra, chứa trong túi mật', en: 'made by the liver, stored in the gallbladder' } },
+      { vi: 'dịch mật', en: 'bile', note: { vi: 'dịch màu vàng xanh đổ vào ruột non', en: 'a yellow-green juice poured into the small intestine' } },
       { vi: 'hấp thụ', en: 'absorption' },
       { vi: 'lông ruột', en: 'villi (one villus)' },
       { vi: 'tháp dinh dưỡng', en: 'food pyramid' }
@@ -311,7 +289,7 @@
       /* 1 ---------------------------------------------------------------- */
       hook: {
         scenario: { vi: 'Trưa nay con ăn cơm, thịt kho và rau luộc. Nhai cơm thật lâu, con thấy miệng ngọt dần. Vài giờ sau, bữa trưa đã thành chất nuôi cơ thể.', en: 'For lunch you eat rice, braised pork and boiled greens. Chew the rice for a long time and it tastes sweeter. A few hours later, the lunch has become food for your body.' },
-        figure: { svg: picHook, alt: { vi: 'Khay cơm có cơm, thịt và rau; mũi tên chỉ sang một cơ thể người với dấu hỏi ở bụng.', en: 'A tray with rice, meat and greens; an arrow points to a human body with a question mark on the belly.' } },
+        figure: { svg: picHook, alt: { vi: 'Khay cơm có cơm, thịt và rau; mũi tên có dấu hỏi chỉ sang một cơ thể người.', en: 'A tray with rice, meat and greens; an arrow with a question mark points to a human body.' } },
         prompt: { vi: 'Phần lớn thức ăn tiêu hoá xong và hấp thụ vào máu ở đâu?', en: 'Where is most food finally digested and absorbed into the blood?' },
         options: [
           { text: { vi: 'Ở dạ dày', en: 'In the stomach' } },
@@ -320,34 +298,32 @@
           { text: { vi: 'Ngay ở miệng', en: 'Right in the mouth' } }
         ],
         answer: 1,
-        reveal: { vi: 'Đó là **ruột non**. Ở miệng, enzyme trong nước bọt mới cắt một phần tinh bột thành đường đôi maltose nên cơm ngọt dần. Dạ dày bắt đầu cắt protein. Tới ruột non, dịch tuỵ, dịch ruột và dịch mật biến tinh bột, protein, lipid thành chất đơn giản, rồi lông ruột hấp thụ vào máu và bạch huyết.', en: 'It is the **small intestine**. In the mouth, saliva enzymes cut part of the starch into maltose so rice tastes sweet. The stomach starts on proteins. In the small intestine, pancreatic juice, intestinal juice and bile finish breaking down starch, protein and lipid, and villi absorb them into the blood and lymph.' }
+        reveal: { vi: 'Đó là **ruột non**. Miệng và dạ dày mới nghiền, trộn và biến đổi một phần bữa ăn. Tới ruột non, thức ăn mới thành chất nhỏ rồi thấm vào máu ngay tại đó. Cơm nhai lâu thấy ngọt vì một phần tinh bột đã thành đường từ trong miệng.', en: 'It is the **small intestine**. The mouth and stomach only grind, mix and change part of the meal. In the small intestine food finally becomes small substances and passes into the blood right there. Long-chewed rice tastes sweet because part of its starch is already sugar in the mouth.' }
       },
 
       /* 2 ---------------------------------------------------------------- */
       explore: {
-        intro: { vi: 'Máy thí nghiệm có hai trò. Ở trò **Hành trình miếng ăn**, con chọn một món rồi bấm “Đi tiếp” để đưa thức ăn qua từng cơ quan; hình dưới cho thấy chất dinh dưỡng nhỏ dần. Ở trò **Khay ăn cân đối**, con xếp một bữa trưa đủ chất.', en: 'The lab has two games. In **Journey of a bite**, pick a food and press “Next stop” to move it through each organ; the lower picture shows the nutrient being cut smaller. In **A balanced tray**, build a balanced lunch.' },
+        intro: { vi: 'Bốn trò, trò nào cũng đoán trước rồi mới thấy kết quả. Đoán sai thì câu đó tạm để lại, con đoán đúng một câu mới là nó mở ra.', en: 'Four games. In each one you guess first and only then see the result. After a wrong guess that case waits; get a new one right and it opens again.' },
         widget: 'b8-digestion/food-journey',
         tasks: [
-          { id: 'rice', auto: true, text: { vi: 'Chọn **Cơm**, bấm **Đi tiếp** tới ruột non và xem chuỗi tinh bột ngắn dần.', en: 'Pick **Rice**, press **Next stop** as far as the small intestine and watch the starch chain get shorter.' } },
-          { id: 'meat', auto: true, text: { vi: 'Chọn **Thịt nạc**, bấm **Đi tiếp** tới dạ dày và so chuỗi protein trước và sau.', en: 'Pick **Lean meat**, press **Next stop** as far as the stomach and compare the protein chain before and after.' } },
-          { id: 'oil', auto: true, text: { vi: 'Chọn **Dầu ăn**, bấm **Đi tiếp** tới ruột non và xem giọt dầu thay đổi.', en: 'Pick **Cooking oil**, press **Next stop** as far as the small intestine and watch the oil drop change.' } },
-          { id: 'tray', auto: true, text: { vi: 'Ở trò **Khay ăn cân đối**, con xếp một khay được khen là cân đối.', en: 'In **A balanced tray**, build a tray that is called balanced.' } }
+          { id: 'rice', auto: true, text: { vi: '**1. Bắt đầu cắt ở đâu?** Đoán chỗ enzyme bắt đầu cắt món ăn, đúng ngay lần đầu 4 câu.', en: '**1. Where does cutting start?** Guess where enzymes start cutting the food: get 4 cases right on the first guess.' } },
+          { id: 'meat', auto: true, text: { vi: '**2. Rồi đi đâu?** Đoán đường đi của từng chất từ ruột non, đúng ngay lần đầu 4 câu.', en: '**2. Where does it go next?** Guess where each substance goes from the small intestine: get 4 cases right on the first guess.' } },
+          { id: 'oil', auto: true, text: { vi: '**3. Thiếu một phần thì sao?** Đoán điều xảy ra khi một phần làm việc kém, đúng ngay lần đầu 4 câu.', en: '**3. What if a part is missing?** Guess what happens when a part works badly: get 4 cases right on the first guess.' } },
+          { id: 'tray', auto: true, text: { vi: '**4. Chấm khay ăn** Chấm khay theo luật ghi dưới hình, đúng ngay lần đầu 4 câu.', en: '**4. Judge the tray** Judge the trays by the rules under the picture: get 4 cases right on the first guess.' } }
         ]
       },
 
       /* 3 ---------------------------------------------------------------- */
       why: {
         blocks: [
-          { type: 'text', text: { vi: 'Trong máy thí nghiệm, món nào cũng đi chung một đường ống nhưng biến đổi ở những chỗ khác nhau. Ta xem bộ máy tiêu hoá trước, rồi theo một bữa ăn đi qua từng chặng.', en: 'In the lab, every food went down the same tube but changed in different places. First look at the digestive system, then follow a meal stop by stop.' } },
+          { type: 'text', text: { vi: 'Phân tử tinh bột, protein, lipid quá to nên không qua được thành ruột. Cơ thể phải biến chúng thành chất nhỏ trước đã. Ai làm việc đó, và làm ở đâu?', en: 'Molecules of starch, protein and lipid are too big to cross the gut wall. The body must first turn them into small substances. What does that job, and where?' } },
           { type: 'chain', title: { vi: 'Bộ máy tiêu hoá', en: 'The digestive system' }, items: [
             { svg: picNutrients, alt: { vi: 'Bảy hình: bát cơm (carbohydrate), miếng thịt (protein), chai dầu (lipid), quả cam (vitamin), lọ muối (chất khoáng), giọt nước (nước), bó rau (chất xơ).', en: 'Seven pictures: a bowl of rice (carbohydrate), meat (protein), a bottle of oil (lipid), an orange (vitamin), a salt shaker (minerals), a drop (water), greens (fibre).' },
-              text: { vi: 'Thức ăn chứa các chất dinh dưỡng: carbohydrate, protein, lipid, vitamin, chất khoáng. Cơ thể còn cần nước và chất xơ.', en: 'Food contains nutrients: carbohydrates, proteins, lipids, vitamins and minerals. The body also needs water and fibre.' } },
+              text: { vi: 'Thức ăn cho ta **chất dinh dưỡng**: carbohydrate, protein, lipid, vitamin, chất khoáng. Cơ thể còn cần nước và chất xơ.', en: 'Food gives us **nutrients**: carbohydrates, proteins, lipids, vitamins and minerals. The body also needs water and fibre.' } },
             { svg: picTract, alt: { vi: 'Cơ thể nhìn từ phía trước, vẽ ống tiêu hoá có nhãn: miệng, hầu, thực quản, dạ dày, ruột non cuộn ở giữa bụng, ruột già bao quanh, hậu môn.', en: 'A body seen from the front, with the digestive tract labelled: mouth, pharynx, oesophagus, stomach, the small intestine coiled in the middle, the large intestine around it, anus.' },
-              text: { vi: '**Ống tiêu hoá** là một đường ống liền từ miệng nối qua nhiều đoạn tới tận hậu môn.', en: 'The **digestive tract** is one continuous tube running from the mouth through several sections to the anus.' } },
-            { svg: picGlands, alt: { vi: 'Cùng cơ thể, ống tiêu hoá vẽ mờ. Nổi rõ: tuyến nước bọt cạnh miệng, gan và túi mật, tuỵ dưới dạ dày; chấm tím là tuyến vị trong thành dạ dày và tuyến ruột trong thành ruột non.', en: 'The same body with the tract drawn faint. Standing out: salivary glands by the mouth, the liver and gallbladder, the pancreas under the stomach; purple dots are gastric glands in the stomach wall and intestinal glands in the small intestine wall.' },
+              text: { vi: '**Ống tiêu hoá** là một ống liền từ miệng tới hậu môn. Cơ ở thành ống co bóp từng đợt, đẩy thức ăn đi.', en: 'The **digestive tract** is one tube from the mouth to the anus. Muscles in its wall squeeze in waves and push food along.' } },
+            { svg: picGlands, alt: { vi: 'Cùng cơ thể, ống tiêu hoá vẽ mờ. Nổi rõ: tuyến nước bọt cạnh miệng, gan và túi mật, tuỵ sau dạ dày; chấm tím là tuyến vị trong thành dạ dày và tuyến ruột trong thành ruột non.', en: 'The same body with the tract drawn faint. Standing out: salivary glands by the mouth, the liver and gallbladder, the pancreas behind the stomach; purple dots are gastric glands in the stomach wall and intestinal glands in the small intestine wall.' },
               text: { vi: '**Tuyến tiêu hoá** tiết dịch tiêu hoá. Có tuyến nằm trong thành ống, có tuyến nằm ngoài và đổ dịch vào qua ống dẫn.', en: '**Digestive glands** make digestive juices. Some lie in the wall of the tract; others lie outside and send juice in through ducts.' } },
-            { svg: picSides, alt: { vi: 'Phóng to vùng bụng trên nhìn từ phía trước: gan to ở bên trái hình, tức bên phải cơ thể; dạ dày ở bên phải hình, tức bên trái cơ thể.', en: 'Close-up of the upper belly seen from the front: the big liver is on the left of the picture, the body\'s right side; the stomach is on the right of the picture, the body\'s left side.' },
-              text: { vi: 'Hình vẽ nhìn từ phía trước, nên bên phải cơ thể nằm bên trái hình. Gan ở bên phải, dạ dày lệch trái.', en: 'Seen from the front, the body\'s right is on the picture\'s left. The liver is on the right, the stomach to the left.' } },
             { svg: picMechChem, alt: { vi: 'Bên trái, răng nghiền miếng cơm thành nhiều mẩu nhỏ nhưng vẫn là cơm. Bên phải, chiếc kéo enzyme cắt chuỗi 6 hạt glucose thành 6 hạt rời.', en: 'Left: a lump of rice ground by teeth into small crumbs, still rice. Right: a chain of 6 glucose units cut by enzyme scissors into 6 single units.' },
               text: { vi: '**Tiêu hoá cơ học** làm thức ăn nhỏ ra. **Tiêu hoá hoá học** dùng enzyme biến chất lớn thành chất mới, đơn giản hơn.', en: '**Mechanical digestion** makes food smaller. **Chemical digestion** uses enzymes to turn big molecules into new, simpler ones.' } }
           ] },
@@ -356,24 +332,10 @@
             options: [
               { text: { vi: 'Gan vẫn tạo ra dịch mật', en: 'The liver still makes bile' }, correct: true, feedback: { vi: 'Túi mật chỉ là chỗ chứa. Không còn túi mật, mật từ gan chảy thẳng theo ống dẫn xuống ruột non.', en: 'The gallbladder only stores bile. Without it, bile runs straight from the liver down the duct to the small intestine.' } },
               { text: { vi: 'Dạ dày tạo mật thay túi mật', en: 'The stomach makes bile instead' }, feedback: { vi: 'Dạ dày tiết dịch vị, không tạo dịch mật.', en: 'The stomach makes gastric juice, not bile.' } },
-              { text: { vi: 'Tuỵ tạo mật thay cho túi mật', en: 'The pancreas makes bile instead' }, feedback: { vi: 'Tuỵ tiết dịch tuỵ. Dịch mật chỉ do gan tạo ra.', en: 'The pancreas makes pancreatic juice. Only the liver makes bile.' } }
+              { text: { vi: 'Tuỵ tạo mật thay cho túi mật', en: 'The pancreas makes bile instead' }, feedback: { vi: 'Tuỵ tiết một loại dịch khác, gọi là dịch tuỵ.', en: 'The pancreas makes a different juice, called pancreatic juice.' } }
             ],
             explain: { vi: 'Gan là tuyến tiêu hoá tạo dịch mật, túi mật chỉ dự trữ. Cả hai nằm ngoài ống tiêu hoá.', en: 'The liver is the digestive gland that makes bile; the gallbladder only stores it. Both lie outside the digestive tract.' } } },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Gan nằm trong ống tiêu hoá."** Thức ăn không hề đi qua gan. Gan nằm ngoài ống, tiết dịch mật rồi đưa vào ruột non qua ống dẫn mật.', en: '**"The liver is part of the digestive tract."** Food never passes through the liver. The liver sits outside the tube, makes bile and sends it into the small intestine through the bile duct.' } },
-          { type: 'chain', title: { vi: 'Theo một bữa ăn đi qua ống tiêu hoá', en: 'Follow a meal through the tract' }, items: [
-            { svg: picMouth, alt: { vi: 'Miệng sáng lên trên hình cơ thể. Răng nghiền miếng cơm thành mẩu nhỏ. Chuỗi 6 hạt tinh bột thành chuỗi 4 hạt và một cặp 2 hạt.', en: 'The mouth lights up on the body. Teeth grind a lump of rice into crumbs. A chain of 6 starch units becomes a chain of 4 and a pair of 2.' },
-              text: { vi: '**Miệng**: răng nghiền, lưỡi đảo trộn (cơ học). Enzyme nước bọt cắt một phần tinh bột thành đường đôi maltose.', en: '**Mouth**: teeth grind, tongue mixes (mechanical). Saliva enzymes cut some starch into maltose sugar.' } },
-            { svg: picGullet, alt: { vi: 'Thực quản sáng lên. Đoạn ống thực quản thắt lại phía trên viên thức ăn, đẩy viên thức ăn xuống dưới.', en: 'The oesophagus lights up. The tube squeezes above the ball of food and pushes it down.' },
-              text: { vi: '**Hầu, thực quản**: con nuốt, cơ thực quản co bóp từng đợt đẩy thức ăn xuống dạ dày.', en: '**Pharynx, oesophagus**: you swallow, and the oesophagus squeezes in waves to push food down to the stomach.' } },
-            { svg: picStomach, alt: { vi: 'Dạ dày sáng lên, co bóp cùng dịch vị, cắt chuỗi 6 hạt protein thành hai chuỗi 3 hạt.', en: 'The stomach lights up. It churns with gastric juice. A chain of 6 protein units is cut into two chains of 3.' },
-              text: { vi: '**Dạ dày** co bóp, nhào trộn thức ăn với dịch vị. Enzyme của dịch vị cắt một phần protein thành chuỗi ngắn hơn.', en: 'The **stomach** churns food with gastric juice. An enzyme in it cuts part of the protein into shorter chains.' } },
-            { svg: picSmall, alt: { vi: 'Ruột non sáng lên. Tinh bột thành 6 hạt glucose, protein thành 6 amino acid, lipid tách thành glycerol và 3 acid béo, nhờ dịch tuỵ, dịch ruột và dịch mật.', en: 'The small intestine lights up. Starch becomes 6 glucose units, protein 6 amino acids, lipid splits into glycerol and 3 fatty acids, thanks to pancreatic juice, intestinal juice and bile.' },
-              text: { vi: '**Ruột non** nhận dịch tuỵ, dịch ruột và dịch mật, biến đổi tinh bột thành glucose, protein và lipid thành chất đơn giản.', en: 'The **small intestine** receives pancreatic juice, intestinal juice and bile, turning starch into glucose, and protein and lipid into simple units.' } },
-            { svg: picLarge, alt: { vi: 'Ruột già sáng lên, hút lại giọt nước từ trong ruột, còn chất xơ và chất bã đi tiếp thành phân.', en: 'The large intestine lights up. Water drops are taken out of the gut; fibre and waste move on as faeces.' },
-              text: { vi: '**Ruột già** hấp thụ thêm nước. Chất xơ và phần không tiêu hoá được tạo thành phân, thải ra qua hậu môn.', en: 'The **large intestine** takes back more water. Fibre and what could not be digested form faeces, which leave through the anus.' } }
-          ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Thức ăn được tiêu hoá chủ yếu ở dạ dày."** Dạ dày chỉ mở đầu với protein. Ruột non mới là nơi tiêu hoá xong tinh bột, protein, lipid và hấp thụ chủ yếu các chất.', en: '**"Food is digested mainly in the stomach."** The stomach only makes a start, on protein. Starch, protein and lipid are finished in the small intestine, and most absorption happens there too.' } },
-          { type: 'callout', kind: 'model', text: { vi: 'Chiếc kéo và chuỗi hạt chỉ là **mô hình**. Enzyme không phải kéo thật, mà là chất giúp việc cắt nhỏ xảy ra nhanh ở nhiệt độ cơ thể. Mỗi enzyme thường chỉ tác dụng lên một loại chất.', en: 'The scissors and bead chains are only a **model**. An enzyme is not real scissors but a substance that makes the cutting happen fast at body temperature. Each enzyme usually works on one kind of substance only.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**“Thức ăn đi qua gan.”** Không. Gan nằm ngoài ống tiêu hoá, tiết dịch mật rồi đưa vào ruột non qua ống dẫn mật.', en: '**“Food passes through the liver.”** No. The liver sits outside the tract, makes bile and sends it into the small intestine through the bile duct.' } },
           { type: 'check', question: { id: 'c-revise-starch', type: 'mcq', kind: 'explain',
             figure: { svg: picTwoTubes, alt: { vi: 'Sau khi nhỏ iodine: ống 1 có nước bọt màu vàng nâu, ống 2 chỉ có nước màu xanh đen.', en: 'After iodine: tube 1 with saliva is yellow-brown, tube 2 with water only is blue-black.' },
               caption: { vi: 'Hai ống sau khi nhỏ iodine.', en: 'The two tubes after adding iodine.' } },
@@ -384,6 +346,13 @@
               { text: { vi: 'Cả hai ống đều hết tinh bột', en: 'Both tubes have run out of starch' }, feedback: { vi: 'Iodine hoá xanh đen khi gặp tinh bột, nên ống 2 vẫn còn tinh bột.', en: 'Iodine turns blue-black with starch, so tube 2 still has starch.' } }
             ],
             explain: { vi: 'Hai ống chỉ khác nhau ở nước bọt. Vậy miệng vừa nghiền nhỏ vừa bắt đầu tiêu hoá hoá học. Đường tạo ra ở miệng chủ yếu là maltose; glucose tạo ra chủ yếu ở ruột non.', en: 'The tubes differ only in the saliva. So the mouth both grinds food and starts chemical digestion. The sugar made in the mouth is mostly maltose; glucose is made mostly in the small intestine.' } } },
+          { type: 'chain', title: { vi: 'Miệng và dạ dày mở đầu', en: 'The mouth and stomach make a start' }, items: [
+            { svg: picMouth, alt: { vi: 'Miệng sáng lên trên hình cơ thể. Răng nghiền miếng cơm thành mẩu nhỏ. Chuỗi 6 hạt tinh bột thành chuỗi 4 hạt và một cặp 2 hạt.', en: 'The mouth lights up on the body. Teeth grind a lump of rice into crumbs. A chain of 6 starch units becomes a chain of 4 and a pair of 2.' },
+              text: { vi: '**Miệng**: răng nghiền, lưỡi đảo trộn. Enzyme nước bọt cắt một phần tinh bột thành đường maltose, nên cơm nhai lâu thấy ngọt.', en: '**Mouth**: teeth grind, the tongue mixes. A saliva enzyme cuts some starch into a sugar, maltose, so long-chewed rice tastes sweet.' } },
+            { svg: picStomach, alt: { vi: 'Dạ dày sáng lên, co bóp cùng dịch vị, cắt chuỗi 6 hạt protein thành hai chuỗi 3 hạt.', en: 'The stomach lights up. It churns with gastric juice. A chain of 6 protein units is cut into two chains of 3.' },
+              text: { vi: '**Dạ dày** nhào trộn thức ăn với dịch vị. Dịch vị có acid diệt bớt vi khuẩn và enzyme bắt đầu cắt protein.', en: 'The **stomach** churns food with gastric juice. This juice has acid that kills many germs and an enzyme that starts cutting protein.' } }
+          ] },
+          { type: 'callout', kind: 'model', text: { vi: 'Chiếc kéo và chuỗi hạt chỉ là **mô hình**. Enzyme là chất giúp việc cắt xảy ra nhanh. Mỗi enzyme thường chỉ hợp với một loại chất.', en: 'The scissors and bead chains are only a **model**. An enzyme is a substance that makes the cutting fast. Each enzyme usually fits one kind of substance.' } },
           { type: 'check', question: { id: 'c-oil', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Dầu trong món rau xào đi qua miệng và dạ dày mà gần như không đổi, tới ruột non mới bị cắt. Ruột non có gì mà hai chỗ kia không có?', en: 'The oil in stir-fried greens passes the mouth and stomach almost unchanged and is cut only in the small intestine. What does the small intestine have that they lack?' },
             options: [
@@ -392,30 +361,30 @@
               { text: { vi: 'Nhiều nước bọt hơn trong miệng', en: 'More saliva than there is in the mouth' }, feedback: { vi: 'Enzyme nước bọt tác dụng lên tinh bột, không cắt lipid.', en: 'The enzyme in saliva works on starch. It does not cut lipid.' } }
             ],
             explain: { vi: 'Mỗi chất bắt đầu biến đổi ở một chỗ: tinh bột ở miệng, protein ở dạ dày, lipid ở ruột non. Cả ba đều tiêu hoá xong ở ruột non.', en: 'Each nutrient starts in its own place: starch in the mouth, protein in the stomach, lipid in the small intestine. All three finish in the small intestine.' } } },
-          { type: 'chain', title: { vi: 'Vì sao ruột non hấp thụ giỏi?', en: 'Why is the small intestine so good at absorbing?' }, items: [
+          { type: 'chain', title: { vi: 'Ruột non cắt xong và hấp thụ', en: 'The small intestine finishes and absorbs' }, items: [
+            { svg: picSmall, alt: { vi: 'Ruột non sáng lên. Tinh bột thành 6 hạt glucose, protein thành 6 amino acid, lipid tách thành glycerol và 3 acid béo, nhờ dịch tuỵ, dịch ruột và dịch mật.', en: 'The small intestine lights up. Starch becomes 6 glucose units, protein 6 amino acids, lipid splits into glycerol and 3 fatty acids, thanks to pancreatic juice, intestinal juice and bile.' },
+              text: { vi: '**Ruột non** nhận dịch tuỵ, dịch ruột và dịch mật, biến đổi tinh bột thành glucose, protein và lipid thành chất đơn giản.', en: 'The **small intestine** receives pancreatic juice, intestinal juice and bile, turning starch into glucose, and protein and lipid into simple units.' } },
             { svg: picFolds, alt: { vi: 'Bên trái là ruột non cuộn nhiều vòng. Bên phải là lát cắt ngang ruột non phóng to, mặt trong có nhiều nếp gấp phủ đầy lông ruột li ti.', en: 'Left: the small intestine in many coils. Right: an enlarged cross-section, the inner surface has many folds covered in tiny villi.' },
-              text: { vi: 'Ruột non rất dài, cuộn gọn trong bụng. Mặt trong có rất nhiều nếp gấp, trên nếp gấp lại có vô số lông ruột.', en: 'The small intestine is very long and coiled up in the belly. Its inner surface has many folds, covered in countless villi.' } },
+              text: { vi: 'Ruột non rất dài. Mặt trong gấp nếp và phủ đầy **lông ruột** tí hon, nên bề mặt **hấp thụ** rất rộng.', en: 'The small intestine is very long. Its inside is folded and covered in tiny **villi**, so the surface for **absorption** is huge.' } },
             { svg: picVillus, alt: { vi: 'Một lông ruột phóng to, bên trong có mao mạch máu (đỏ tươi và đỏ sẫm) và mạch bạch huyết ở giữa. Glucose, amino acid và glycerol, acid béo đi vào lông ruột.', en: 'One villus enlarged, with a blood capillary (bright and dark red) and a lymph vessel in the middle. Glucose, amino acids, glycerol and fatty acids go into the villus.' },
               text: { vi: 'Trong lông ruột có mao mạch máu và mạch bạch huyết. Glucose, amino acid vào máu; glycerol, acid béo chủ yếu vào bạch huyết.', en: 'A villus holds blood capillaries and a lymph vessel. Glucose and amino acids enter the blood; glycerol and fatty acids mostly enter the lymph.' } },
-            { svg: picSurface, alt: { vi: 'Ở trên là mặt phẳng nên chỉ có 5 hạt chạm vào. Ở dưới cùng bề rộng nhưng có 8 lông ruột nên tới 15 hạt chạm vào.', en: 'Top: a flat surface, only 5 units touch it. Bottom: the same width with 8 villi, 15 units touch it.' },
-              text: { vi: 'So với mặt phẳng, nếp gấp và lông ruột làm mặt hấp thụ rộng hơn rất nhiều, nên nhiều chất thấm vào cùng lúc.', en: 'Compared with a flat surface, folds and villi make the absorbing surface far bigger, so much more can pass in at once.' } }
+            { svg: picLarge, alt: { vi: 'Ruột già sáng lên, hút lại giọt nước từ trong ruột, còn chất xơ và chất bã đi tiếp thành phân.', en: 'The large intestine lights up. Water drops are taken out of the gut; fibre and waste move on as faeces.' },
+              text: { vi: '**Ruột già** hấp thụ thêm nước. Chất xơ và phần không tiêu hoá được tạo thành phân, thải ra qua hậu môn.', en: 'The **large intestine** takes back more water. Fibre and what could not be digested form faeces, which leave through the anus.' } }
           ] },
-          { type: 'chain', title: { vi: 'Ăn thế nào cho đủ và sạch?', en: 'How to eat enough and eat clean' }, items: [
+          { type: 'chain', title: { vi: 'Ăn đủ, ăn sạch', en: 'Eat enough, eat clean' }, items: [
             { svg: picTower, alt: { vi: 'Tháp dinh dưỡng 5 tầng. Đáy rộng nhất: tinh bột (cơm, bánh mì). Rồi rau, quả; chất đạm (cá, trứng); dầu mỡ ăn ít; đỉnh nhỏ nhất: đường, muối hạn chế.', en: 'A food pyramid with 5 levels. Widest base: starchy food (rice, bread). Then vegetables and fruit; protein food (fish, eggs); a little fat; the smallest top: limit sugar and salt.' },
               text: { vi: '**Tháp dinh dưỡng**: tinh bột ăn nhiều nhất, rồi rau quả, chất đạm; dầu mỡ dùng ít; đường, muối nên hạn chế.', en: 'The **food pyramid**: most starchy food, then vegetables and fruit, then protein food; a little fat; limit sugar and salt.' } },
-            { svg: picTrays, alt: { vi: 'Khay 1 có bánh mì, trứng, rau xanh và cam. Khay 2 có thịt, trứng, cá và đậu phụ.', en: 'Tray 1: bread, an egg, greens and an orange. Tray 2: meat, an egg, fish and tofu.' },
-              text: { vi: 'Khay 1 có đủ tinh bột, chất đạm và rau quả. Khay 2 chỉ toàn chất đạm.', en: 'Tray 1 has starchy food, protein food, and vegetables and fruit. Tray 2 has only protein food.' } },
             { svg: picClean, alt: { vi: 'Bốn hình: rửa tay dưới vòi nước, nồi nấu sôi, chiếc răng (nhai kĩ), đồng hồ (ăn đúng giờ).', en: 'Four pictures: hands washed under a tap, a pot boiling, a tooth (chew well), a clock (eat at regular times).' },
               text: { vi: 'Bảo vệ hệ tiêu hoá: rửa tay trước khi ăn, ăn chín uống sôi, nhai kĩ, ăn đúng giờ.', en: 'Look after your digestive system: wash your hands before eating, eat cooked food and boiled water, chew well, eat at regular times.' } }
           ] },
-          { type: 'callout', kind: 'myth', text: { vi: '**"Chỉ cần ăn thật nhiều đạm là khoẻ."** Mỗi nhóm chất làm một việc riêng: tinh bột cho năng lượng, đạm giúp lớn lên, rau quả cho vitamin, chất khoáng, chất xơ. Thiếu nhóm nào cũng không cân đối.', en: '**"Lots of protein is all you need."** Each group has its own job: starchy food for energy, protein to grow, vegetables and fruit for vitamins, minerals and fibre. Missing any group leaves meals unbalanced.' } },
-          { type: 'callout', kind: 'warning', text: { vi: 'Thức ăn ôi thiu, để qua đêm không đậy, rau sống chưa rửa sạch có thể gây ngộ độc. Nếu đau bụng dữ dội hay nôn nhiều, con báo ngay cho bố mẹ hoặc thầy cô.', en: 'Spoiled food, food left uncovered overnight and badly washed raw vegetables can cause food poisoning. If you get a bad stomach ache or keep vomiting, tell a parent or teacher at once.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**“Chỉ cần ăn thật nhiều đạm là khoẻ.”** Tinh bột cho năng lượng, đạm giúp lớn lên, rau quả cho vitamin, chất khoáng và chất xơ.', en: '**“Lots of protein is all you need.”** Starchy food gives energy, protein helps you grow, vegetables and fruit bring vitamins, minerals and fibre.' } },
+          { type: 'callout', kind: 'warning', text: { vi: 'Đồ ăn ôi thiu, để qua đêm không đậy, rau sống chưa rửa sạch dễ gây ngộ độc. Đau bụng dữ dội hay nôn nhiều: báo ngay người lớn.', en: 'Spoiled food, food left uncovered overnight and badly washed raw vegetables can cause food poisoning. If you get a bad stomach ache or keep vomiting, tell an adult at once.' } },
           { type: 'check', question: { id: 'c-tray', type: 'mcq', kind: 'explain',
             prompt: { vi: 'Khay trưa của Lan có cơm, cá kho, canh rau và chuối chín. Vì sao khay ăn này vẫn cân đối dù không có món thịt?', en: 'Lan\'s lunch tray has rice, braised fish, vegetable soup and a banana. Why is her tray balanced even without meat?' },
             options: [
               { text: { vi: 'Cá thay thịt trong nhóm chất đạm', en: 'Fish fills the protein group instead of meat' }, correct: true, feedback: { vi: 'Cá, trứng, đậu phụ đều thuộc nhóm chất đạm như thịt; kết hợp cùng cơm và rau quả giúp bữa ăn đủ nhóm chất.', en: 'Fish, eggs and tofu all belong to the protein group like meat; together with rice, vegetables and fruit, the meal covers every group.' } },
-              { text: { vi: 'Cơm trắng đã có sẵn đủ chất đạm', en: 'White rice already has enough protein' }, feedback: { vi: 'Cơm chủ yếu cung cấp tinh bột cho năng lượng, không thay thế được chất đạm từ cá hay vitamin từ rau quả.', en: 'Rice mainly supplies starch for energy and cannot replace protein from fish or vitamins from vegetables and fruit.' } },
-              { text: { vi: 'Canh rau và chuối thay được chất đạm', en: 'Vegetable soup and banana replace protein' }, feedback: { vi: 'Rau quả giàu vitamin, chất khoáng và chất xơ; bữa ăn vẫn cần tinh bột (cơm) và chất đạm (cá) đi kèm.', en: 'Vegetables and fruit bring vitamins, minerals and fibre, while rice and fish provide main energy and protein.' } }
+              { text: { vi: 'Cơm trắng đã có sẵn đủ chất đạm', en: 'White rice already has enough protein' }, feedback: { vi: 'Cơm chủ yếu cho tinh bột, chỉ có rất ít đạm. Bữa chỉ có cơm vẫn thiếu một nhóm.', en: 'Rice mainly gives starch and only a little protein. A meal of rice alone still misses a group.' } },
+              { text: { vi: 'Canh rau và chuối thay được chất đạm', en: 'Vegetable soup and banana replace protein' }, feedback: { vi: 'Canh rau và chuối cho vitamin, chất khoáng, chất xơ nhưng rất ít đạm.', en: 'Vegetable soup and bananas bring vitamins, minerals and fibre but very little protein.' } }
             ],
             explain: { vi: 'Bữa ăn cân đối phối hợp đa dạng các nhóm chất; mỗi nhóm đều có nhiều món thay thế cho nhau như cá, trứng, đậu phụ hay thịt.', en: 'A balanced meal mixes diverse food groups, and each group can be filled by many options such as fish, eggs, tofu, or meat.' } } }
         ]
@@ -457,7 +426,7 @@
               { text: { vi: 'Ruột già', en: 'Large intestine' } },
               { text: { vi: 'Hậu môn', en: 'Anus' } }
             ],
-            wrongFeedback: { vi: 'Con nhớ lại hành trình đi qua từng cơ quan ở trò Hành trình miếng ăn. Ruột non nằm ngay sau dạ dày, còn ruột già nối với hậu môn.', en: 'Recall the organ-by-organ journey in the lab. The small intestine comes right after the stomach, and the large intestine leads to the anus.' },
+            wrongFeedback: { vi: 'Con lần theo ống trong hình ống tiêu hoá, từ trên xuống, rồi xem đoạn nào nối vào đoạn nào.', en: 'Follow the tube in the picture of the digestive tract from the top down and see which part joins which.' },
             explain: { vi: 'Miệng, hầu, thực quản, dạ dày, ruột non, ruột già, hậu môn. Thức ăn đi một chiều qua ống này.', en: 'Mouth, pharynx, oesophagus, stomach, small intestine, large intestine, anus. Food moves one way along this tube.' } },
 
           { id: 'p-sort', type: 'classify', kind: 'explain',
@@ -467,7 +436,7 @@
               { text: { vi: 'Dạ dày', en: 'Stomach' }, bucket: 'tract', feedback: { vi: 'Thức ăn ở lại dạ dày vài giờ để dạ dày nhào trộn.', en: 'Food stays in the stomach for a few hours to be churned.' } },
               { text: { vi: 'Gan', en: 'Liver' }, bucket: 'gland', feedback: { vi: 'Gan tiết dịch mật đưa vào ruột non. Thức ăn không đi qua gan.', en: 'The liver makes bile for the small intestine. Food never goes through it.' } },
               { text: { vi: 'Thực quản', en: 'Oesophagus' }, bucket: 'tract', feedback: { vi: 'Thực quản là đoạn ống nối hầu với dạ dày.', en: 'The oesophagus is the tube from the pharynx to the stomach.' } },
-              { text: { vi: 'Tuỵ', en: 'Pancreas' }, bucket: 'gland', feedback: { vi: 'Tuỵ nằm dưới dạ dày, đổ dịch tuỵ vào ruột non qua ống dẫn.', en: 'The pancreas lies under the stomach and sends its juice into the small intestine through a duct.' } },
+              { text: { vi: 'Tuỵ', en: 'Pancreas' }, bucket: 'gland', feedback: { vi: 'Tuỵ nằm phía sau dạ dày, đổ dịch tuỵ vào ruột non qua ống dẫn.', en: 'The pancreas lies behind the stomach and sends its juice into the small intestine through a duct.' } },
               { text: { vi: 'Ruột già', en: 'Large intestine' }, bucket: 'tract', feedback: { vi: 'Chất bã đi qua ruột già để thành phân.', en: 'Waste passes through the large intestine to become faeces.' } },
               { text: { vi: 'Tuyến nước bọt', en: 'Salivary glands' }, bucket: 'gland', feedback: { vi: 'Tuyến nước bọt nằm quanh miệng, tiết nước bọt vào khoang miệng.', en: 'Salivary glands sit around the mouth and pour saliva into it.' } },
               { text: { vi: 'Ruột non', en: 'Small intestine' }, bucket: 'tract', feedback: { vi: 'Ruột non là đoạn ống dài nhất, nơi tiêu hoá và hấp thụ chủ yếu.', en: 'The small intestine is the longest part of the tube, where most digestion and absorption happen.' } }
@@ -478,9 +447,9 @@
             prompt: { vi: 'Nam nói: “Ở dạ dày, dịch vị cắt hoàn toàn cả tinh bột, protein và lipid thành chất đơn giản ngay tại chỗ.” Nam nhầm ở đâu?', en: 'Nam says: “In the stomach, gastric juice completely breaks down starch, protein, and lipid right there.” Where is he wrong?' },
             options: [
               { text: { vi: 'Dịch vị mới cắt được một phần protein', en: 'Gastric juice only cuts part of the protein' }, correct: true, feedback: { vi: 'Enzyme dịch vị chỉ bắt đầu cắt một phần protein thành chuỗi ngắn hơn; lipid và phần tinh bột còn lại chờ xuống ruột non.', en: 'Gastric juice only starts cutting protein into shorter chains; lipid and remaining starch are finished in the small intestine.' } },
-              { text: { vi: 'Nam không nhầm, dịch vị cắt được cả ba', en: 'He is not wrong; gastric juice cuts all three' }, feedback: { vi: 'Dịch vị không cắt được lipid hay hoàn tất tinh bột. Ở trò chơi, dầu ăn qua dạ dày vẫn giữ nguyên.', en: 'Gastric juice does not break down lipid or finish starch. In the lab, oil left the stomach unchanged.' } },
+              { text: { vi: 'Nam không nhầm, dịch vị cắt được cả ba', en: 'He is not wrong; gastric juice cuts all three' }, feedback: { vi: 'Mỗi enzyme thường chỉ hợp với một loại chất. Con nhớ lại miếng bơ: nó bắt đầu bị cắt ở đâu?', en: 'Each enzyme usually fits one kind of substance. Think of the piece of butter: where did cutting start?' } },
               { text: { vi: 'Cả ba chất đã được cắt xong ở miệng', en: 'All three were already finished in the mouth' }, feedback: { vi: 'Ở miệng mới chỉ có một phần tinh bột bị cắt thành maltose. Protein và lipid chưa đổi gì.', en: 'In the mouth only part of the starch becomes maltose. Protein and lipid have not changed at all.' } },
-              { text: { vi: 'Dạ dày chỉ chứa, không tiết ra enzyme', en: 'The stomach only stores and makes no enzyme' }, feedback: { vi: 'Dạ dày có cả co bóp nhào trộn lẫn enzyme dịch vị cắt một phần protein.', en: 'The stomach both churns food and uses gastric enzymes to start breaking down protein.' } }
+              { text: { vi: 'Dạ dày chỉ chứa, không tiết ra enzyme', en: 'The stomach only stores and makes no enzyme' }, feedback: { vi: 'Thành dạ dày có tuyến vị, và dịch vị do tuyến này tiết ra có enzyme.', en: 'The stomach wall has gastric glands, and the juice they make contains an enzyme.' } }
             ],
             explain: { vi: 'Dạ dày co bóp nhào trộn và mới bắt đầu cắt một phần protein; cả ba nhóm chất đều tiêu hoá hoàn toàn ở ruột non.', en: 'The stomach churns food and only begins cutting protein; all three main nutrients finish digestion in the small intestine.' } },
 
@@ -502,9 +471,9 @@
               { text: { vi: 'Hấp thụ giảm mạnh vì diện tích tiếp xúc bị thu nhỏ', en: 'Absorption drops sharply as surface area shrinks' }, correct: true,
                 feedback: { vi: 'Nếp gấp và hàng triệu lông ruột làm diện tích tiếp xúc tăng gấp nhiều lần. Mất chúng, rất ít chất dinh dưỡng kịp thấm vào máu.', en: 'Folds and millions of villi multiply surface area. Without them, far fewer nutrients can pass into the blood in time.' } },
               { text: { vi: 'Hấp thụ nhanh hơn vì thức ăn trôi qua không bị vướng', en: 'Absorption speeds up as food slides past smoothly' },
-                feedback: { vi: 'Thức ăn trôi quá nhanh trên thành trơn ít diện tích sẽ không kịp thấm vào mao mạch máu, làm cơ thể thiếu dinh dưỡng.', en: 'Food sliding fast past a small smooth wall leaves too little surface and time for nutrients to enter capillaries.' } },
+                feedback: { vi: 'Trôi nhanh thì chất dinh dưỡng ở cạnh thành ruột ít thời gian hơn. Như vậy có lợi cho việc thấm qua không?', en: 'Sliding fast leaves nutrients less time beside the gut wall. Does that help them pass through?' } },
               { text: { vi: 'Hấp thụ giữ nguyên vì chiều dài ruột non không đổi', en: 'Absorption stays unchanged since length stays the same' },
-                feedback: { vi: 'Chiều dài chỉ là một phần; chính nếp gấp và lông ruột tạo ra diện tích hấp thụ khổng lồ cho ruột non.', en: 'Length alone is not enough; folds and villi create the huge surface area needed for effective absorption.' } }
+                feedback: { vi: 'Dài bằng nhau chưa chắc mặt trong đã rộng bằng nhau. Con so lại hai đoạn ruột trong hình.', en: 'Equal length does not mean equal inner surface. Compare the two pieces of gut in the picture again.' } }
             ],
             explain: { vi: 'Nếp gấp và lông ruột giúp tăng diện tích tiếp xúc của ruột non lên rất nhiều lần; nếu trơn phẳng, khả năng hấp thụ giảm mạnh.', en: "Folds and villi vastly expand the small intestine's surface area; a smooth wall would sharply reduce nutrient absorption." } },
 
@@ -534,8 +503,8 @@
             prompt: { vi: 'Nếu một bạn gần như không ăn rau, quả trong nhiều tuần, điều gì dễ xảy ra nhất?', en: 'If someone eats almost no vegetables or fruit for weeks, what is most likely to happen?' },
             options: [
               { text: { vi: 'Thiếu chất xơ và vitamin, dễ bị táo bón hơn', en: 'Too little fibre and vitamins; constipation is likely' }, correct: true, feedback: { vi: 'Chất xơ giúp ruột già tạo phân mềm, dễ đi. Rau quả còn cho vitamin và chất khoáng.', en: 'Fibre helps the large intestine make soft faeces. Vegetables and fruit also give vitamins and minerals.' } },
-              { text: { vi: 'Không sao vì chất xơ vốn không bị cắt', en: 'No problem at all since fibre is never digested' }, feedback: { vi: 'Cơ thể không hấp thụ chất xơ nhưng chất xơ vẫn có ích vì giúp ruột già hoạt động tốt.', en: 'Fibre is not absorbed, but it is still useful: it keeps the large intestine working well.' } },
-              { text: { vi: 'Ruột non ngừng hấp thụ glucose và amino acid', en: 'The small intestine stops absorbing glucose and amino acids' }, feedback: { vi: 'Ruột non vẫn hấp thụ chất từ cơm, thịt. Vấn đề là thiếu chất xơ, vitamin.', en: 'The small intestine still absorbs what comes from rice and meat. The problem is missing fibre and vitamins.' } }
+              { text: { vi: 'Không sao vì chất xơ vốn không bị cắt', en: 'No problem at all since fibre is never digested' }, feedback: { vi: 'Không bị cắt chưa phải là vô ích. Con nghĩ xem chất xơ đi tiếp tới đoạn ruột nào và làm gì ở đó.', en: 'Not being cut does not mean useless. Think about which part of the gut fibre reaches next and what it does there.' } },
+              { text: { vi: 'Ruột non ngừng hấp thụ glucose và amino acid', en: 'The small intestine stops absorbing glucose and amino acids' }, feedback: { vi: 'Ruột non vẫn hấp thụ glucose, amino acid từ cơm, thịt như thường. Con tìm thứ mà rau, quả có nhiều còn cơm, thịt có ít.', en: 'The small intestine still absorbs glucose and amino acids from rice and meat as usual. Look for what greens and fruit have plenty of and rice and meat lack.' } }
             ],
             explain: { vi: 'Chất xơ không vào máu nhưng giúp ruột làm việc tốt. Vì thế rau quả là một tầng quan trọng của tháp dinh dưỡng.', en: 'Fibre never enters the blood, yet it helps the gut work. That is why vegetables and fruit are a key level of the food pyramid.' } }
         ]
@@ -559,7 +528,7 @@
             prompt: { vi: 'Khay của Minh có cơm, thịt rang, trứng rán và nước ngọt. Minh nên bổ sung và điều chỉnh thế nào để cân đối hơn?', en: 'Minh\'s tray has rice, fried pork, a fried egg and a fizzy drink. How could he balance it better?' },
             options: [
               { text: { vi: 'Thêm rau quả, đổi nước ngọt thành nước lọc', en: 'Add vegetables or fruit; swap the fizzy drink for water' }, correct: true, feedback: { vi: 'Khay đang thiếu rau quả và có đồ uống nhiều đường. Bổ sung rau quả và chọn nước lọc giúp đủ nhóm chất hơn.', en: 'The tray lacks vegetables or fruit and includes a sugary drink. Adding vegetables or fruit and choosing water balances the groups.' } },
-              { text: { vi: 'Thêm một đĩa thịt kho cho nhiều chất đạm', en: 'Add a plate of braised pork for even more protein' }, feedback: { vi: 'Khay đã có hai món đạm. Thêm đạm không bù được phần rau quả đang thiếu.', en: 'There are already two protein dishes. More protein cannot replace the missing vegetables and fruit.' } },
+              { text: { vi: 'Thêm một đĩa thịt kho cho nhiều chất đạm', en: 'Add a plate of braised pork for even more protein' }, feedback: { vi: 'Khay đã có hai món đạm rồi. Con đếm xem nhóm chính nào chưa có món nào.', en: 'There are already two protein dishes. Check which main group has no dish yet.' } },
               { text: { vi: 'Bỏ cơm ra, vì bữa ăn không cần tinh bột', en: 'Take the rice away, as a meal needs no starchy food' }, feedback: { vi: 'Tinh bột là nguồn năng lượng chính, ở tầng rộng nhất của tháp dinh dưỡng.', en: 'Starch is the main source of energy, the widest level of the food pyramid.' } }
             ],
             explain: { vi: 'Xem khay có đủ tinh bột, chất đạm, rau quả chưa, rồi chọn đồ uống ít đường như nước lọc.', en: 'Check for starchy food, protein food and vegetables or fruit, and choose low-sugar drinks like water.' } },
@@ -569,7 +538,7 @@
             options: [
               { text: { vi: 'Enzyme tạo ra chất khác là đường', en: 'Enzymes make a different substance, sugar' }, correct: true, feedback: { vi: 'Glucose là chất khác hẳn tinh bột vì tan trong nước và có vị ngọt. Có chất mới tạo ra nên đây là biến đổi hoá học.', en: 'Glucose is quite different from starch: it dissolves and tastes sweet. A new substance means a chemical change.' } },
               { text: { vi: 'Enzyme cắt cơm thành mẩu nhỏ hơn răng', en: 'Enzymes cut rice into smaller bits than teeth' }, feedback: { vi: 'Mẩu nhỏ đến đâu mà vẫn là cơm thì vẫn là biến đổi vật lí.', en: 'However small the bits, if they are still rice, it is a physical change.' } },
-              { text: { vi: 'Enzyme làm tinh bột tan vào nước bọt', en: 'Enzymes make the starch dissolve in saliva' }, feedback: { vi: 'Hoà tan thì chất vẫn giữ nguyên. Ở đây tinh bột đã thành glucose, một chất khác.', en: 'When something dissolves it stays the same substance. Here starch has become glucose, a different one.' } }
+              { text: { vi: 'Enzyme làm tinh bột tan vào nước bọt', en: 'Enzymes make the starch dissolve in saliva' }, feedback: { vi: 'Hoà tan thì chất vẫn giữ nguyên, như muối tan trong canh. Con thử hỏi: thứ thu được có còn là tinh bột không?', en: 'When something dissolves it stays the same substance, like salt in soup. Ask yourself: is what you get still starch?' } }
             ],
             explain: { vi: 'Tiêu hoá cơ học là biến đổi vật lí, còn tiêu hoá hoá học là biến đổi hoá học vì có chất mới tạo thành.', en: 'Mechanical digestion is a physical change; chemical digestion is a chemical change, because new substances form.' } },
 
@@ -577,8 +546,8 @@
             prompt: { vi: 'Vì sao nên ăn chín, uống nước đã đun sôi?', en: 'Why should you eat cooked food and drink boiled water?' },
             options: [
               { text: { vi: 'Nhiệt diệt phần lớn vi khuẩn, trứng giun sán', en: 'Heat kills most germs and parasite eggs' }, correct: true, feedback: { vi: 'Vi khuẩn, giun sán trong đồ sống, nước lã dễ gây tiêu chảy, ngộ độc. Đun sôi, nấu chín diệt phần lớn mầm bệnh.', en: 'Germs and worms in raw food or unboiled water can cause diarrhoea and poisoning. Boiling and cooking kill most of them.' } },
-              { text: { vi: 'Đồ chín luôn nhiều chất dinh dưỡng hơn đồ sống', en: 'Cooked food always has more nutrients than raw' }, feedback: { vi: 'Nấu chín không thêm chất dinh dưỡng, có khi còn làm mất bớt vitamin. Lí do chính là diệt phần lớn mầm bệnh.', en: 'Cooking adds no nutrients and can even lose some vitamins. The main reason is to kill most germs.' } },
-              { text: { vi: 'Nước sôi giúp enzyme ở ruột non làm việc nhanh', en: 'Boiled water speeds up gut enzymes' }, feedback: { vi: 'Nước nguội rồi mới uống, nên không làm enzyme nhanh hơn. Đun sôi là để diệt phần lớn mầm bệnh.', en: 'You drink the water once it has cooled, so it does not speed up enzymes. Boiling kills most germs.' } }
+              { text: { vi: 'Đồ chín luôn nhiều chất dinh dưỡng hơn đồ sống', en: 'Cooked food always has more nutrients than raw' }, feedback: { vi: 'Nấu chín không thêm chất dinh dưỡng, có khi còn làm mất bớt vitamin.', en: 'Cooking adds no nutrients and can even lose some vitamins.' } },
+              { text: { vi: 'Nước sôi giúp enzyme ở ruột non làm việc nhanh', en: 'Boiled water speeds up gut enzymes' }, feedback: { vi: 'Nước nguội rồi con mới uống, nên nó không làm enzyme chạy nhanh hơn.', en: 'You drink the water once it has cooled, so it does not speed up enzymes.' } }
             ],
             explain: { vi: 'Ăn chín, uống sôi, rửa tay trước khi ăn giúp hạn chế mầm bệnh vào ống tiêu hoá.', en: 'Cooked food, boiled water and clean hands help stop germs from entering the digestive tract.' } },
 
@@ -587,8 +556,8 @@
             prompt: { vi: 'Nối với bài tuần hoàn: sau bữa cơm, glucose từ ruột non tới tế bào cơ ở chân bằng đường nào?', en: 'Link to the circulation lesson: after a meal, how does glucose get from the small intestine to the muscle cells in your leg?' },
             options: [
               { text: { vi: 'Thấm qua lông ruột vào máu, rồi theo máu tới cơ', en: 'Through the villi into the blood, then with the blood to the muscle' }, correct: true, feedback: { vi: 'Ruột non cắt tinh bột thành glucose và hấp thụ qua lông ruột vào mao mạch, rồi hệ tuần hoàn đưa đi khắp cơ thể.', en: 'The small intestine cuts starch into glucose and absorbs it through villi into capillaries, then circulation delivers it.' } },
-              { text: { vi: 'Đi hết ruột già rồi thấm thẳng sang cơ chân', en: 'Along the large intestine, then straight into the leg muscle' }, feedback: { vi: 'Ruột nằm trong bụng, không chạm tới cơ chân. Phải có máu chở chất đi.', en: 'The intestines lie in the belly and do not touch the leg muscles. Blood has to carry the nutrients.' } },
-              { text: { vi: 'Theo các mẩu cơm nhỏ trôi trong máu xuống chân', en: 'Inside tiny bits of rice that float in the blood to the leg' }, feedback: { vi: 'Mảnh cơm quá to không qua được thành ruột. Tinh bột phải cắt thành glucose ở ruột non rồi mới vào máu.', en: 'Rice bits are too big to cross the gut wall. Starch must become glucose in the small intestine before entering blood.' } }
+              { text: { vi: 'Đi hết ruột già rồi thấm thẳng sang cơ chân', en: 'Along the large intestine, then straight into the leg muscle' }, feedback: { vi: 'Ruột nằm trong bụng, không chạm tới cơ chân. Glucose cần có thứ gì chở đi xa.', en: 'The intestines lie in the belly and do not touch the leg muscles. Something has to carry glucose that far.' } },
+              { text: { vi: 'Theo các mẩu cơm nhỏ trôi trong máu xuống chân', en: 'Inside tiny bits of rice that float in the blood to the leg' }, feedback: { vi: 'Mảnh cơm quá to, không qua được thành ruột.', en: 'Bits of rice are too big to cross the gut wall.' } }
             ],
             explain: { vi: 'Hệ tiêu hoá biến thức ăn thành chất nhỏ và hấp thụ ở ruột non, còn hệ tuần hoàn chở chất đó tới từng tế bào.', en: 'Digestion breaks food down and absorbs it in the small intestine; circulation carries those nutrients to every cell.' } }
         ],

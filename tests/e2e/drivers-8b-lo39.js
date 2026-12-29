@@ -1,8 +1,28 @@
-/* Explore drivers for upgraded grade 8 lessons, batch 39: c8-mole, c8-reactions, b8-ecosystem.
+/* Explore drivers for upgraded grade 8 lessons, batch 39: b8-circulation, c8-mole, c8-reactions, b8-ecosystem.
  * Real input only. Each block keeps its own helpers. Loaded by grade89.js and full.js with every drivers-*.js file. */
 'use strict';
 const D = {};
 function add(block) { const m = { exports: {} }; block(m); Object.assign(D, m.exports); }
+
+add(function (module) {
+/* b8-circulation: real clicks only; four right first guesses in each of the four games until all tasks tick. */
+const EX = '.step-body[data-step="explore"] ';
+const tap = (page, role, value) => page.locator(EX + '[data-role="' + role + '"] [data-value="' + value + '"]').first().click();
+module.exports = {
+  'b8-circulation': async function (page) {
+    const play = { lungs: [0, 2, 2, 1], organs: [1, 0, 0, 2], lap: [1, 1, 0, 0], guess: [2, 0, 0, 1] };   // right places of the first four cases
+    for (const g of Object.keys(play)) {
+      await tap(page, 'mode', g);
+      for (let i = 0; i < 4; i++) { await tap(page, g + '-case', i); await tap(page, g + '-pick', play[g][i]); }
+    }
+    for (const id of Object.keys(play)) {
+      let ok = false;
+      for (let k = 0; k < 80 && !ok; k++) { ok = await page.locator('[data-task="' + id + '"]').isChecked(); if (!ok) await page.waitForTimeout(100); }
+      if (!ok) throw new Error('b8-circulation: auto task "' + id + '" never ticked');
+    }
+  }
+};
+});
 
 add(function (module) {
 /* c8-mole: real clicks only; four right first guesses in each of the four games until all tasks tick. */
