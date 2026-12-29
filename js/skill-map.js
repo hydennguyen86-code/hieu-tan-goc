@@ -678,6 +678,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-cq-why', 'b8-crocodile', 'vì sao nhiệt độ ổ trứng quyết định con non là đực hay cái, và điều đó ảnh hưởng gì tới cả đàn', 'why nest temperature decides whether hatchlings are male or female and what that means for the population', 'b8cq-c1 b8cq-p1 b8cq-p2 b8cq-p3 b8cq-a1'),
+    S('b8-cq-act', 'b8-crocodile', 'tính số con sống tới lớn, đọc bảng các ổ trứng và chọn cách giữ nơi làm tổ, cách xử sự khi gặp cá sấu', 'working out survivors, reading nest tables and choosing how to protect nesting places and behave near crocodiles', 'b8cq-c2 b8cq-p4 b8cq-p5 b8cq-p6 b8cq-a2 b8cq-a3'),
     S('b8-bi-concept', 'b8-biosphere', 'khái niệm sinh quyển và các nhóm khu sinh học', 'the biosphere and its biome groups', 'b8bi-a2 b8bi-a3 b8bi-p5 b8bi-a1'),
     S('b8-bi-land', 'b8-biosphere', 'các khu sinh học trên cạn', 'land biomes', 'b8bi-c1 b8bi-p3 b8bi-p6'),
     S('b8-bi-water', 'b8-biosphere', 'khu sinh học nước ngọt và biển', 'freshwater and marine biomes', 'b8bi-p1 b8bi-p2 b8bi-p4')
@@ -766,7 +768,9 @@
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
-    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
+    S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3'),
+    S('p8-sm-why', 'p8-submarine', 'vì sao vỏ tàu không đổi cỡ mà tàu vẫn chìm, nổi hay lơ lửng được nhờ nước trong khoang dằn', 'why a submarine of fixed size can sink, rise or hover by changing the water in its tanks', 'p8sm-c1 p8sm-p1 p8sm-p2 p8sm-p3 p8sm-a1'),
+    S('p8-sm-act', 'p8-submarine', 'tính lượng nước cần lấy vào khoang, đọc bảng các tàu và chọn cách chỉnh khi nước mặn nhạt khác nhau', 'working out ballast water, reading submarine tables and adjusting when the water is saltier or fresher', 'p8sm-c2 p8sm-p4 p8sm-p5 p8sm-p6 p8sm-a2 p8sm-a3')
   ];
   var hoa8 = [
     S('c8-rx-change', 'c8-reactions', 'phân biệt biến đổi vật lí và biến đổi hoá học', 'physical vs chemical changes', 'c-dry p-sort p-signs p-bubbles a-egg-lard c8-rx-whatif-water-soda'),
