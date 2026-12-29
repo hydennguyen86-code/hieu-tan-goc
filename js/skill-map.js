@@ -828,6 +828,11 @@
     'luyen-khoahoc5-tl-mach-dien': T({ 's5-ec-loop': 's5-ec-loop-tt5 s5-ec-loop-tt6 s5-ec-loop-tt7 s5-ec-loop-tt8', 's5-ec-materials-safety': 's5-ec-materials-safety-tt5 s5-ec-materials-safety-tt6 s5-ec-materials-safety-tt7 s5-ec-materials-safety-tt8' }),
     'luyen-khoahoc5-tl-chat-dot': T({ 's5-fu-types': 's5-fu-types-tt5 s5-fu-types-tt6 s5-fu-types-tt7 s5-fu-types-tt8', 's5-fu-save': 's5-fu-save-tt5 s5-fu-save-tt6 s5-fu-save-tt7 s5-fu-save-tt8' }),
     'luyen-khoahoc5-tl-nang-luong-sach': T({ 's5-ce-uses': 's5-ce-uses-tt5 s5-ce-uses-tt6 s5-ce-uses-tt7 s5-ce-uses-tt8', 's5-ce-limits': 's5-ce-limits-tt5 s5-ce-limits-tt6 s5-ce-limits-tt7 s5-ce-limits-tt8' }),
+    /* Bộ luyện Khoa học 5 tìm chỗ nhầm và đổi một dữ kiện, phần 3 (khoahoc5-tim-loi-3.js): mỗi kĩ năng 4 câu. */
+    'luyen-khoahoc5-tl-cay-con': T({ 's5-np-seed': 's5-np-seed-tt5 s5-np-seed-tt6 s5-np-seed-tt7 s5-np-seed-tt8', 's5-np-parts': 's5-np-parts-tt5 s5-np-parts-tt6 s5-np-parts-tt7 s5-np-parts-tt8' }),
+    'luyen-khoahoc5-tl-con-non': T({ 's5-ay-classify': 's5-ay-classify-tt5 s5-ay-classify-tt6 s5-ay-classify-tt7 s5-ay-classify-tt8', 's5-ay-care': 's5-ay-care-tt5 s5-ay-care-tt6 s5-ay-care-tt7 s5-ay-care-tt8' }),
+    'luyen-khoahoc5-tl-vong-doi': T({ 's5-lc-order': 's5-lc-order-tt5 s5-lc-order-tt6 s5-lc-order-tt7 s5-lc-order-tt8', 's5-lc-use': 's5-lc-use-tt5 s5-lc-use-tt6 s5-lc-use-tt7 s5-lc-use-tt8' }),
+    'luyen-khoahoc5-tl-moi-truong': T({ 's5-en-impact': 's5-en-impact-tt5 s5-en-impact-tt6 s5-en-impact-tt7 s5-en-impact-tt8', 's5-en-action': 's5-en-action-tt5 s5-en-action-tt6 s5-en-action-tt7 s5-en-action-tt8' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),
