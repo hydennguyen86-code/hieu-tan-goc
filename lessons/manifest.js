@@ -3294,6 +3294,18 @@ KL.defineManifest({
     { id: 'b12-pangolin', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Quả bóng vảy sư tử chịu thua', en: 'The scaly ball that beat a lion' },
       ref: { vi: 'Sinh học 12 · Bảo tồn: tê tê (mở rộng)', en: 'Biology 12 · Conservation: pangolins (extension)' },
-      prerequisites: ['b12-conservation'], related: ['b12-tree', 'b12-evidence', 'b12-darwin', 'b12-livingfossil'] }
+      prerequisites: ['b12-conservation'], related: ['b12-tree', 'b12-evidence', 'b12-darwin', 'b12-livingfossil'] },
+    { id: 'p10-ladder', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cái thang tuột chân', en: 'The ladder that lost its footing' },
+      ref: { vi: 'Vật lí 10 · Cân bằng của vật rắn: thang dựa tường (mở rộng)', en: 'Physics 10 · Equilibrium of a rigid body: leaning ladders (extension)' },
+      prerequisites: ['p10-moment'], related: ['p10-friction', 'p10-stability', 'p10-bridge', 'm9-right-triangle'] },
+    { id: 'c11-vaseline', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Hũ dưỡng môi không có nước', en: 'The lip balm with no water' },
+      ref: { vi: 'Hoá học 11 · Alkane: vaseline (mở rộng)', en: 'Chemistry 11 · Alkanes: petroleum jelly (extension)' },
+      prerequisites: ['c11-alkane'], related: ['c11-lighter', 'c12-lipstick', 'c12-corrosion', 'b11-blister'] },
+    { id: 'b12-ostrich', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Đôi cánh không để bay', en: 'Wings that are not for flying' },
+      ref: { vi: 'Sinh học 12 · Bằng chứng và cơ chế tiến hoá: đà điểu (mở rộng)', en: 'Biology 12 · Evidence and mechanisms of evolution: ostriches (extension)' },
+      prerequisites: ['b12-evidence'], related: ['b12-darwin', 'b12-synthesis', 'b12-livingfossil', 'b12-pangolin'] }
   ]
 });
