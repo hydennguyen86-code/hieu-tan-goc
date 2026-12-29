@@ -129,4 +129,13 @@ D['s5-clean-energy'] = async function (page) {
   await waitAll(page, 's5-clean-energy', ['t-predict', 't-night-wind', 't-all-lamps']);
 };
 
+// One wrong basket, the clue, the four tricky animals, then a wrong guess about the two eggs
+D['s5-animal-young'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['pick-egg', 'clue-btn', 'pick-live', 'animal-turtle', 'pick-egg', 'animal-penguin', 'pick-egg', 'animal-bat', 'pick-live']);
+  await waitTask(page, 't-tricky-4');
+  await go(['tab-predict', 'pred-both', 'pred-reveal', 'day-7', 'day-21']);
+  await waitAll(page, 's5-animal-young', ['t-sort-4', 't-tricky-4', 't-predict']);
+};
+
 module.exports = D;

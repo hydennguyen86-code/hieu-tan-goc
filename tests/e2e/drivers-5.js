@@ -175,4 +175,15 @@ D['m5-mixed-numbers'] = async function (page) {
   await waitAll(page, 'm5-mixed-numbers', ['t-pack', 't-more', 't-predict']);
 };
 
+// The lid forgotten at the first check, then a tray with no lid, then a wrong guess in Predict
+D['m5-box-surface'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['face-bot', 'face-front', 'face-back', 'face-left', 'face-right', 'check-btn', 'face-top', 'check-btn']);
+  await waitTask(page, 't-wrap-all');
+  await go(['prob-p-chalk', 'face-bot', 'face-front', 'face-back', 'face-left', 'face-right', 'check-btn']);
+  await waitTask(page, 't-wrap-part');
+  await go(['tab-predict', 'pred-2', 'pred-reveal']);
+  await waitAll(page, 'm5-box-surface', ['t-wrap-all', 't-wrap-part', 't-predict']);
+};
+
 module.exports = D;

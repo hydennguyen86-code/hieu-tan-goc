@@ -32,7 +32,7 @@ const cells = (id, cols) => {
 const only = (list, msg) => { assert.equal(list.length, 1, msg); return list[0]; };
 
 test('khung: 3 bộ, mỗi bộ 8–15 câu, phủ mọi kĩ năng m5-* của Toán 5, mỗi kĩ năng 2 câu, xem lại đúng bài', () => {
-  const skills = plain(KL.skillMap.toan5).filter((s) => /^m5-/.test(s.id) && !/^m5-(ci|vo|pc|ta|do|pi|mn)-/.test(s.id));   // Hình tròn, Thể tích, Phần trăm, Tam giác, Phép tính số thập phân: bài mới, chưa có câu luyện
+  const skills = plain(KL.skillMap.toan5).filter((s) => /^m5-/.test(s.id) && !/^m5-(ci|vo|pc|ta|do|pi|mn|bs)-/.test(s.id));   // Hình tròn, Thể tích, Phần trăm, Tam giác, Phép tính số thập phân: bài mới, chưa có câu luyện
   assert.deepEqual(SETS.flatMap((s) => s.levels.map((l) => l.key)).sort(), skills.map((s) => s.id).sort());
   assert.equal(SETS.length, 3);
   assert.equal(new Set(SETS.map((s) => s.id)).size, SETS.length);

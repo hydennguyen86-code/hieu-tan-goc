@@ -128,6 +128,7 @@
         { title: { vi: 'Đơn vị đo diện tích', en: 'Units of area' }, ids: ['m5-area-units'] },
         { title: { vi: 'Hình tam giác, hình thang', en: 'Triangles and trapeziums' }, ids: ['m5-triangle-area'] },
         { title: { vi: 'Hình tròn', en: 'Circles' }, ids: ['m5-circle'] },
+        { title: { vi: 'Diện tích mặt hộp', en: 'Surface area of boxes' }, ids: ['m5-box-surface'] },
         { title: { vi: 'Thể tích', en: 'Volume' }, ids: ['m5-volume'] },
         { title: { vi: 'Tỉ số và các bài toán liên quan', en: 'Ratios and related problems' }, ids: ['m5-difference-ratio', 'm5-map-scale'] },
         { title: { vi: 'Sử dụng máy tính cầm tay', en: 'Using a calculator' }, ids: ['m5-calculator'] },
@@ -140,7 +141,7 @@
       chapters: [
         { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures', 's5-new-substance'] },
         { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s5-circuit', 's5-clean-energy'] },
-        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers'] },
+        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers', 's5-animal-young'] },
         { title: { vi: 'Vi khuẩn', en: 'Bacteria' }, ids: ['s5-bacteria'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] }
       ] },
