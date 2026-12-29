@@ -884,6 +884,12 @@
     /* Bộ luyện lớp 5 tìm chỗ nhầm và đổi một dữ kiện: lặp lại phép thử (toan5-tim-loi-5.js), vi khuẩn (khoahoc5-tim-loi-4.js): mỗi kĩ năng 4 câu. */
     'luyen-toan5-tl-lap-phep-thu': T({ 'm5-rc-ratio': 'm5-rc-ratio-tt5 m5-rc-ratio-tt6 m5-rc-ratio-tt7 m5-rc-ratio-tt8', 'm5-rc-variation': 'm5-rc-variation-tt5 m5-rc-variation-tt6 m5-rc-variation-tt7 m5-rc-variation-tt8' }),
     'luyen-khoahoc5-tl-vi-khuan': T({ 's5-ba-roles': 's5-ba-roles-tt5 s5-ba-roles-tt6 s5-ba-roles-tt7 s5-ba-roles-tt8', 's5-ba-hygiene': 's5-ba-hygiene-tt5 s5-ba-hygiene-tt6 s5-ba-hygiene-tt7 s5-ba-hygiene-tt8' }),
+    /* Bộ luyện thêm cho năm bài Tự nhiên và Xã hội 1, phần 19 (tnxh1-bai-moi-13.js): mỗi kỹ năng thêm 2 câu. */
+    'luyen-tnxh1-bm-cay-con-vat-5': T({ 's1-pa-parts': 's1-pa-parts-tt9 s1-pa-parts-tt10', 's1-pa-care': 's1-pa-care-tt9 s1-pa-care-tt10' }),
+    'luyen-tnxh1-bm-thoi-tiet-5': T({ 's1-we-observe': 's1-we-observe-tt9 s1-we-observe-tt10', 's1-we-prepare': 's1-we-prepare-tt9 s1-we-prepare-tt10' }),
+    'luyen-tnxh1-bm-truong-hoc-5': T({ 's1-sc-places-people': 's1-sc-places-people-tt9 s1-sc-places-people-tt10', 's1-sc-safe-play': 's1-sc-safe-play-tt9 s1-sc-safe-play-tt10' }),
+    'luyen-tnxh1-bm-noi-em-song-5': T({ 's1-cm-places-jobs': 's1-cm-places-jobs-tt9 s1-cm-places-jobs-tt10', 's1-cm-care-customs': 's1-cm-care-customs-tt9 s1-cm-care-customs-tt10' }),
+    'luyen-tnxh1-bm-gia-dinh-5': T({ 's1-fh-care': 's1-fh-care-tt9 s1-fh-care-tt10', 's1-fh-safety': 's1-fh-safety-tt9 s1-fh-safety-tt10' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),

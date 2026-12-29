@@ -311,6 +311,7 @@
       ['tnxh1BaiMoi10Drills', 'tnxh1'],
       ['tnxh1BaiMoi11Drills', 'tnxh1'],
       ['tnxh1BaiMoi12Drills', 'tnxh1'],
+      ['tnxh1BaiMoi13Drills', 'tnxh1'],
       ['toan1BaiMoi9Drills', 'toan1'],
       ['toan1BaiMoi10Drills', 'toan1'],
       ['toan1BaiMoi11Drills', 'toan1'],
