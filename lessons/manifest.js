@@ -3258,6 +3258,18 @@ KL.defineManifest({
     { id: 'b11-owl', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Cái bóng im lặng dưới trăng', en: 'The silent shadow in the moonlight' },
       ref: { vi: 'Sinh học 11 · Cảm ứng ở động vật: cú mèo (mở rộng)', en: 'Biology 11 · Animal responses: owls (extension)' },
-      prerequisites: ['b11-nerve'], related: ['b11-bat', 'b11-vision', 'b11-cateye', 'b8-ecosystem'] }
+      prerequisites: ['b11-nerve'], related: ['b11-bat', 'b11-vision', 'b11-cateye', 'b8-ecosystem'] },
+    { id: 'p10-curveball', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cú sút vòng qua hàng rào', en: 'The shot that went round the wall' },
+      ref: { vi: 'Vật lí 10 · Động lực học: bóng xoáy (mở rộng)', en: 'Physics 10 · Dynamics: spinning balls (extension)' },
+      prerequisites: ['p10-action-reaction'], related: ['p10-lift', 'p10-drag', 'p10-newton-laws', 'p10-boomerang'] },
+    { id: 'c12-karat', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Chiếc nhẫn méo của bà ngoại', en: 'Grandma’s oval ring' },
+      ref: { vi: 'Hoá học 12 · Kim loại và hợp kim: tuổi vàng (mở rộng)', en: 'Chemistry 12 · Metals and alloys: gold karats (extension)' },
+      prerequisites: ['c12-metals'], related: ['c12-corrosion', 'c12-solder', 'c12-titanium', 'c12-patina'] },
+    { id: 'b11-leech', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Vết cắn bé xíu mà chảy hoài', en: 'The tiny bite that keeps bleeding' },
+      ref: { vi: 'Sinh học 11 · Tuần hoàn: con đỉa và sự đông máu (mở rộng)', en: 'Biology 11 · Circulation: leeches and clotting (extension)' },
+      prerequisites: ['b11-clotting'], related: ['b11-nosebleed', 'b11-circulation', 'b11-bruise', 'c12-aspirin'] }
   ]
 });
