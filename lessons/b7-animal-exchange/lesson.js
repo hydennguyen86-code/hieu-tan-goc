@@ -8,14 +8,15 @@
  *   trachea -> bronchi -> lungs; in the lungs O2 diffuses from the alveoli into the blood and on to the cells, CO2 goes
  *   from the cells into the blood, to the lungs, into the alveoli and out on the exhale;
  *   food: mouth -> gut (carbohydrate, protein, lipid broken into simple things) -> absorbed into the blood -> cells, and
- *   the residue leaves as faeces through the anus; water: mostly from food and drink, absorbed along the gut (the large
- *   intestine absorbs the most), into the vessels, to the cells; lost mainly as urine and sweat; urine forms by filtering
+ *   the residue leaves as faeces through the anus; water: mostly from food and drink, absorbed along the gut (the book
+ *   says the large intestine absorbs the most; in fact the small one does, and the lesson says so), into the vessels, to the cells; lost mainly as urine and sweat; urine forms by filtering
  *   the blood in the kidney -> ureter -> bladder -> urethra; a teenager needs about 40 mL of water per kg a day (Vien
  *   Dinh duong Quoc gia, 2012); an elephant drinks 160-300 L a day, a North American kangaroo rat drinks none; transport
  *   is the circulatory system: pulmonary loop heart -> lungs -> heart, body loop heart -> body -> heart; burning coal in
  *   a closed room is dangerous because the smoke is rich in CO2 and CO; hygiene (Bài 31 IV.2): bacteria and fungi in
  *   spoiled food, worms living in the gut harm the digestive tract; eat cooked food, drink boiled water, wash hands.
- * Not claimed: that water enters the blood mainly in the large intestine (the book only says it absorbs the most).
+ * Not claimed: that the large intestine absorbs the most water. The book (trang in 132) says so, but the small intestine
+ *   absorbs most of it; the text states the correct organ and notes what the book prints.
  * Drawing rules: O2 teal, CO2 slate, water blue, nutrients orange, residue brown, oxygen-poor blood violet, oxygen-rich
  *   blood crimson. Every arrow comes from KL.svg.arrow (one head, one direction). Where a substance goes both ways
  *   (air in / air out, blood to cells / blood back) TWO separate one-way arrows are drawn, never a double-headed one.
@@ -179,7 +180,7 @@
     arrow(302, 131, 302, 161, CO2, 5) +
     T(302, 246, 'thải ra ngoài', 'thrown out', { size: 22, weight: 700, fill: INK }), 284);
 
-  /* 8. water coming in (Bài 31, trang in 132): absorbed along the gut (the large intestine takes the most), into the
+  /* 8. water coming in (Bài 31, trang in 132): absorbed along the gut (the small intestine takes the most), into the
    *   vessels, on to the cells */
   var picWaterIn = card(
     bX(96, 50, 'Nước uống', 'Drinking water', null, 150) + bX(96, 148, 'Ống tiêu hoá', 'Gut', BLUE, 164) +
@@ -407,8 +408,8 @@
             { svg: picWaterIn,
               alt: q('Ô Nước uống có mũi tên xanh chỉ xuống ô Ống tiêu hoá, rồi mũi tên chỉ phải sang ô Máu, rồi mũi tên chỉ xuống ô Tế bào. Dưới hình ghi: hấp thụ dọc ống tiêu hoá.',
                 'A Drinking water box with a blue arrow down to a Gut box, then an arrow right into Blood and an arrow down into Body cells. Under the boxes it says: absorbed all along the gut.'),
-              text: q('Nước vào qua thức ăn, nước uống, được hấp thụ dọc ống tiêu hoá (nhiều nhất ở ruột già), theo máu tới tế bào.',
-                'Water comes in with food and drink; it is absorbed all along the gut, most of all in the large intestine, then the blood takes it to the cells.') },
+              text: q('Nước vào qua thức ăn, nước uống, được hấp thụ nhiều nhất ở ruột non, thêm một ít ở ruột già, rồi theo máu tới tế bào. (Sách giáo khoa ghi là ruột già.)',
+                'Water comes in with food and drink; most is absorbed in the small intestine and a little more in the large one, then the blood takes it to the cells. (The textbook says the large intestine.)') },
             { svg: picUrinary,
               alt: q('Cột trái: Máu mũi tên xanh xuống Thận ghi lọc máu, xuống Bàng quang ghi ống dẫn, xuống Ống đái ghi nước tiểu. Bên phải: mũi tên từ Máu chéo xuống Da, rồi mũi tên xuống Mồ hôi.',
                 'Left column: Blood with a blue arrow down to Kidney labelled filters, down to Bladder labelled ureter, down to Urethra labelled urine. On the right an arrow runs from Blood diagonally down to Skin and then down to Sweat.'),
@@ -675,8 +676,8 @@
             back: q('Ba giai đoạn: thức ăn vào miệng; biến đổi trong ống tiêu hoá thành chất đơn giản và hấp thụ vào máu; chất cặn bã thải ra thành phân qua hậu môn.',
               'Three: food in at the mouth; changed in the gut into simple substances and absorbed into the blood; residue passed out as faeces through the anus.') },
           { id: 'water-road', front: q('Nước vào và ra khỏi cơ thể theo đường nào?', 'Which roads does water use going in and coming out?'),
-            back: q('Vào chủ yếu qua thức ăn và nước uống, được hấp thụ dọc ống tiêu hoá (ruột già hấp thụ nhiều nhất), rồi vào mạch máu tới tế bào. Ra chủ yếu qua nước tiểu và mồ hôi.',
-              'In mainly with food and drink; it is absorbed all along the gut (the large intestine takes the most), then enters the vessels and reaches the cells. Out mainly as urine and sweat.') },
+            back: q('Vào chủ yếu qua thức ăn và nước uống, được hấp thụ nhiều nhất ở ruột non, rồi vào mạch máu tới tế bào. Ra chủ yếu qua nước tiểu và mồ hôi. (Sách giáo khoa ghi ruột già hấp thụ nhiều nhất.)',
+              'In mainly with food and drink; most is absorbed in the small intestine, then it enters the vessels and reaches the cells. Out mainly as urine and sweat. (The textbook says the large intestine takes the most.)') },
           { id: 'urine', front: q('Nước tiểu tạo thành như thế nào và ra ngoài bằng đường nào?', 'How is urine formed, and by which road does it leave?'),
             back: q('Nước tiểu tạo nhờ quá trình lọc máu ở thận, xuống bàng quang qua ống dẫn nước tiểu, rồi thải ra ngoài qua ống đái.',
               'It forms by filtering the blood in the kidney, runs down the ureter to the bladder and leaves through the urethra.'),
