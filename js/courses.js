@@ -124,7 +124,7 @@
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 5', en: 'Grade 5 maths' },
       chapters: [
         { title: { vi: 'Hỗn số', en: 'Mixed numbers' }, ids: ['m5-mixed-numbers'] },
-        { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals', 'm5-decimal-ops'] },
+        { title: { vi: 'Số thập phân', en: 'Decimals' }, ids: ['m5-decimals', 'm5-measure-decimals', 'm5-decimal-ops'] },
         { title: { vi: 'Phần trăm', en: 'Percentages' }, ids: ['m5-percent'] },
         { title: { vi: 'Đơn vị đo diện tích', en: 'Units of area' }, ids: ['m5-area-units'] },
         { title: { vi: 'Hình tam giác, hình thang', en: 'Triangles and trapeziums' }, ids: ['m5-triangle-area'] },
@@ -145,7 +145,8 @@
         { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s5-circuit', 's5-clean-energy'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers', 's5-new-plants', 's5-animal-young'] },
         { title: { vi: 'Vi khuẩn', en: 'Bacteria' }, ids: ['s5-bacteria'] },
-        { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] }
+        { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] },
+        { title: { vi: 'Sinh vật và môi trường', en: 'Living things and the environment' }, ids: ['s5-environment'] }
       ] },
     { id: 'toan6', grade: 6, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math6',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 6', en: 'Grade 6 maths' },

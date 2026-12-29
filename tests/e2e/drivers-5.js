@@ -202,4 +202,16 @@ D['m5-repeat-count'] = async function (page) {
   await waitAll(page, 'm5-repeat-count', ['t-coin', 't-spin', 't-predict']);
 };
 
+// 2.6 m first (the zero forgotten), then 2.06 m; a decimal split back into two units; then a wrong guess
+D['m5-measure-decimals'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  const times = (r, n) => Array(n).fill(r);
+  await go([...times('col-inc-0', 2), ...times('col-inc-1', 6), 'col-zero-2', 'check-btn', 'col-zero-1', ...times('col-inc-2', 6), 'check-btn']);
+  await waitTask(page, 't-forward');
+  await go(['prob-4', 'col-inc-0', ...times('col-inc-1', 8), 'col-zero-2', 'check-btn', 'small-8', 'small-80']);
+  await waitTask(page, 't-reverse');
+  await go(['tab-predict', 'pred-equal', 'pred-reveal']);
+  await waitAll(page, 'm5-measure-decimals', ['t-forward', 't-reverse', 't-predict']);
+};
+
 module.exports = D;

@@ -149,4 +149,15 @@ D['s5-new-plants'] = async function (page) {
   await waitAll(page, 's5-new-plants', ['t-seed', 't-other', 't-predict']);
 };
 
+// Two different valleys in the rain; the litter first, which leaves the mud, then the forest; then a wrong guess
+D['s5-environment'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['run-rain', 'exp-factory-bad', 'run-rain']);
+  await waitTask(page, 't-rain');
+  await go(['tab-detective', 'det-litter-good', 'det-rain', 'det-litter-bad', 'det-forest-good', 'det-rain']);
+  await waitTask(page, 't-detective');
+  await go(['tab-predict', 'pred-stay', 'pred-reveal']);
+  await waitAll(page, 's5-environment', ['t-rain', 't-detective', 't-predict']);
+};
+
 module.exports = D;
