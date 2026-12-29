@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 4 (toan4-, toan5-bai-moi-4.js, khoahoc5-bai-moi-3.js): mỗi kỹ năng 4 câu. */
+    'luyen-toan4-bm-bieu-do-cot': T({ 'm4-bc-read': 'm4-bc-read-de1 m4-bc-read-de2 m4-bc-read-tt1 m4-bc-read-tt2', 'm4-bc-compare': 'm4-bc-compare-de1 m4-bc-compare-de2 m4-bc-compare-tt1 m4-bc-compare-tt2' }),
+    'luyen-toan5-bm-hon-so': T({ 'm5-mn-convert': 'm5-mn-convert-de1 m5-mn-convert-de2 m5-mn-convert-tt1 m5-mn-convert-tt2', 'm5-mn-compare': 'm5-mn-compare-de1 m5-mn-compare-de2 m5-mn-compare-tt1 m5-mn-compare-tt2' }),
+    'luyen-khoahoc5-bm-chat-moi': T({ 's5-ns-distinguish': 's5-ns-distinguish-de1 s5-ns-distinguish-de2 s5-ns-distinguish-tt1 s5-ns-distinguish-tt2', 's5-ns-protect': 's5-ns-protect-de1 s5-ns-protect-de2 s5-ns-protect-tt1 s5-ns-protect-tt2' }),
+    'luyen-khoahoc5-bm-nang-gio-nuoc': T({ 's5-ce-uses': 's5-ce-uses-de1 s5-ce-uses-de2 s5-ce-uses-tt1 s5-ce-uses-tt2', 's5-ce-limits': 's5-ce-limits-de1 s5-ce-limits-de2 s5-ce-limits-tt1 s5-ce-limits-tt2' }),
     /* Bộ luyện cho bốn bài lớp 4 mới, phần 3 (toan4-, khoahoc4-bai-moi-3.js): mỗi kỹ năng 4 câu. */
     'luyen-toan4-bm-nhan-phan-so': T({ 'm4-mf-mul': 'm4-mf-mul-de1 m4-mf-mul-de2 m4-mf-mul-tt1 m4-mf-mul-tt2', 'm4-mf-div': 'm4-mf-div-de1 m4-mf-div-de2 m4-mf-div-tt1 m4-mf-div-tt2' }),
     'luyen-khoahoc4-bm-chuoi-thuc-an': T({ 's4-fc-read': 's4-fc-read-de1 s4-fc-read-de2 s4-fc-read-tt1 s4-fc-read-tt2', 's4-fc-balance': 's4-fc-balance-de1 s4-fc-balance-de2 s4-fc-balance-tt1 s4-fc-balance-tt2' }),
