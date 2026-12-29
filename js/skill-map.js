@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4 mới, phần 5 (toan4-bai-moi-5.js, khoahoc4-bai-moi-4.js): mỗi kỹ năng 4 câu. */
+    'luyen-toan4-bm-rut-ve-don-vi': T({ 'm4-ur-solve': 'm4-ur-solve-de1 m4-ur-solve-de2 m4-ur-solve-tt1 m4-ur-solve-tt2', 'm4-ur-reason': 'm4-ur-reason-de1 m4-ur-reason-de2 m4-ur-reason-tt1 m4-ur-reason-tt2' }),
+    'luyen-toan4-bm-tinh-nhanh': T({ 'm4-sc-group': 'm4-sc-group-de1 m4-sc-group-de2 m4-sc-group-tt1 m4-sc-group-tt2', 'm4-sc-split': 'm4-sc-split-de1 m4-sc-split-de2 m4-sc-split-tt1 m4-sc-split-tt2' }),
+    'luyen-toan4-bm-don-vi-dien-tich': T({ 'm4-au-convert': 'm4-au-convert-de1 m4-au-convert-de2 m4-au-convert-tt1 m4-au-convert-tt2', 'm4-au-tile': 'm4-au-tile-de1 m4-au-tile-de2 m4-au-tile-tt1 m4-au-tile-tt2' }),
+    'luyen-khoahoc4-bm-trao-doi': T({ 's4-bx-diagram': 's4-bx-diagram-de1 s4-bx-diagram-de2 s4-bx-diagram-tt1 s4-bx-diagram-tt2', 's4-bx-apply': 's4-bx-apply-de1 s4-bx-apply-de2 s4-bx-apply-tt1 s4-bx-apply-tt2' }),
     /* Bộ luyện cho bốn bài lớp 5 mới, phần 5 (toan5-bai-moi-5.js, khoahoc5-bai-moi-4.js): mỗi kỹ năng 4 câu. */
     'luyen-toan5-bm-goi-hop': T({ 'm5-bs-net': 'm5-bs-net-de1 m5-bs-net-de2 m5-bs-net-tt1 m5-bs-net-tt2', 'm5-bs-area': 'm5-bs-area-de1 m5-bs-area-de2 m5-bs-area-tt1 m5-bs-area-tt2' }),
     'luyen-toan5-bm-tung-nhieu-lan': T({ 'm5-rc-ratio': 'm5-rc-ratio-de1 m5-rc-ratio-de2 m5-rc-ratio-tt1 m5-rc-ratio-tt2', 'm5-rc-variation': 'm5-rc-variation-de1 m5-rc-variation-de2 m5-rc-variation-tt1 m5-rc-variation-tt2' }),
