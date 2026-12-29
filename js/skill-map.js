@@ -790,6 +790,17 @@
     'luyen-khoahoc4-bm-am-thanh': T({ 's4-so-vibrate': 's4-so-vibrate-de1 s4-so-vibrate-de2 s4-so-vibrate-tt1 s4-so-vibrate-tt2', 's4-so-travel': 's4-so-travel-de1 s4-so-travel-de2 s4-so-travel-tt1 s4-so-travel-tt2' }),
     'luyen-toan5-bm-hinh-tron': T({ 'm5-ci-round': 'm5-ci-round-de1 m5-ci-round-de2 m5-ci-round-tt1 m5-ci-round-tt2', 'm5-ci-area': 'm5-ci-area-de1 m5-ci-area-de2 m5-ci-area-tt1 m5-ci-area-tt2' }),
     'luyen-toan5-bm-the-tich': T({ 'm5-vo-count': 'm5-vo-count-de1 m5-vo-count-de2 m5-vo-count-tt1 m5-vo-count-tt2', 'm5-vo-real': 'm5-vo-real-de1 m5-vo-real-de2 m5-vo-real-tt1 m5-vo-real-tt2' }),
+    /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
+    'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
+    'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),
+    'luyen-tnxh1-bm-thoi-tiet-4': T({ 's1-we-observe': 's1-we-observe-tt7 s1-we-observe-tt8', 's1-we-prepare': 's1-we-prepare-tt7 s1-we-prepare-tt8' }),
+    'luyen-tnxh1-bm-truong-hoc-4': T({ 's1-sc-places-people': 's1-sc-places-people-tt7 s1-sc-places-people-tt8', 's1-sc-safe-play': 's1-sc-safe-play-tt7 s1-sc-safe-play-tt8' }),
+    'luyen-tnxh1-bm-di-bo-an-toan-4': T({ 's1-rs-walk': 's1-rs-walk-tt7 s1-rs-walk-tt8', 's1-rs-cross': 's1-rs-cross-tt7 s1-rs-cross-tt8' }),
+    'luyen-tnxh1-bm-gia-dinh-4': T({ 's1-fh-care': 's1-fh-care-tt7 s1-fh-care-tt8', 's1-fh-safety': 's1-fh-safety-tt7 s1-fh-safety-tt8' }),
+    'luyen-tnxh1-bm-co-the-4': T({ 's1-hb-hygiene': 's1-hb-hygiene-tt7 s1-hb-hygiene-tt8', 's1-hb-habits': 's1-hb-habits-tt7 s1-hb-habits-tt8' }),
+    'luyen-tnxh1-bm-noi-em-song-4': T({ 's1-cm-places-jobs': 's1-cm-places-jobs-tt7 s1-cm-places-jobs-tt8', 's1-cm-care-customs': 's1-cm-care-customs-tt7 s1-cm-care-customs-tt8' }),
+    'luyen-tnxh1-bm-bo-phan-4': T({ 's1-bp-parts': 's1-bp-parts-tt7 s1-bp-parts-tt8', 's1-bp-team': 's1-bp-team-tt7 s1-bp-team-tt8' }),
+    'luyen-tnxh1-bm-giac-quan-4': T({ 's1-se-habits': 's1-se-habits-tt7 s1-se-habits-tt8', 's1-se-help': 's1-se-help-tt7 s1-se-help-tt8' }),
     /* Bộ luyện thêm cho tám bài Toán 1, phần 14 (toan1-bai-moi-12.js, toan1-bai-moi-13.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-so-100-4': T({ 'm1-nh-tens': 'm1-nh-tens-tt7 m1-nh-tens-tt8', 'm1-nh-compare': 'm1-nh-compare-tt7 m1-nh-compare-tt8' }),
     'luyen-toan1-bm-cong-tru-100-4': T({ 'm1-ah-add': 'm1-ah-add-tt7 m1-ah-add-tt8', 'm1-ah-sub': 'm1-ah-sub-tt7 m1-ah-sub-tt8' }),
