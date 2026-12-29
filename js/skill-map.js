@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 6 (toan4-bai-moi-6.js, toan5-bai-moi-6.js, khoahoc5-bai-moi-5.js): mỗi kỹ năng 4 câu. */
+    'luyen-toan4-bm-chan-le': T({ 'm4-eo-identify': 'm4-eo-identify-de1 m4-eo-identify-de2 m4-eo-identify-tt1 m4-eo-identify-tt2', 'm4-eo-reason': 'm4-eo-reason-de1 m4-eo-reason-de2 m4-eo-reason-tt1 m4-eo-reason-tt2' }),
+    'luyen-toan5-bm-so-do-thap-phan': T({ 'm5-md-convert': 'm5-md-convert-de1 m5-md-convert-de2 m5-md-convert-tt1 m5-md-convert-tt2', 'm5-md-apply': 'm5-md-apply-de1 m5-md-apply-de2 m5-md-apply-tt1 m5-md-apply-tt2' }),
+    'luyen-khoahoc5-bm-moi-truong': T({ 's5-en-impact': 's5-en-impact-de1 s5-en-impact-de2 s5-en-impact-tt1 s5-en-impact-tt2', 's5-en-action': 's5-en-action-de1 s5-en-action-de2 s5-en-action-tt1 s5-en-action-tt2' }),
+    'luyen-khoahoc5-bm-chat-dot': T({ 's5-fu-types': 's5-fu-types-de1 s5-fu-types-de2 s5-fu-types-tt1 s5-fu-types-tt2', 's5-fu-save': 's5-fu-save-de1 s5-fu-save-de2 s5-fu-save-tt1 s5-fu-save-tt2' }),
     /* Bộ luyện cho bốn bài lớp 4 mới, phần 5 (toan4-bai-moi-5.js, khoahoc4-bai-moi-4.js): mỗi kỹ năng 4 câu. */
     'luyen-toan4-bm-rut-ve-don-vi': T({ 'm4-ur-solve': 'm4-ur-solve-de1 m4-ur-solve-de2 m4-ur-solve-tt1 m4-ur-solve-tt2', 'm4-ur-reason': 'm4-ur-reason-de1 m4-ur-reason-de2 m4-ur-reason-tt1 m4-ur-reason-tt2' }),
     'luyen-toan4-bm-tinh-nhanh': T({ 'm4-sc-group': 'm4-sc-group-de1 m4-sc-group-de2 m4-sc-group-tt1 m4-sc-group-tt2', 'm4-sc-split': 'm4-sc-split-de1 m4-sc-split-de2 m4-sc-split-tt1 m4-sc-split-tt2' }),
