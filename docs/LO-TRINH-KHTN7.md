@@ -8,24 +8,24 @@ Cột: **Câu bài** = câu kiểm tra nhanh / luyện tập / vận dụng củ
 
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
 |---|---|---|---|---|---|---|
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-parts` đếm hạt và giải thích nguyên tử trung hòa | 11 | 2 | HK1×2 | 12 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-mass` khối lượng và mô hình nguyên tử | 3 | 2 | — | 4 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-id` xác định nguyên tố từ số proton và kí hiệu | 11 | 2 | HK1×1 | 12 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-table` đọc thông tin nguyên tố trong bảng tuần hoàn | 4 | 2 | — | 5 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-element` đọc % N, P₂O₅, K₂O quy đổi trên nhãn phân bón và vai trò với cây | 6 | 2 | — | 7 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-mass` tính số kg chất từ phần trăm trên nhãn | 4 | 2 | — | 5 |
-| Chương I · Nguyên tử. Bảng tuần hoàn | c7-periodic-table | `c7-table-layout` đọc ô, nhóm và chu kì | 13 | 2 | — | 14 |
-| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance` phân loại chất và đọc công thức phân tử | 5 | 2 | — | 6 |
-| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-bond-model` phân biệt cho nhận và dùng chung electron | 6 | 2 | HK1×3 | 7 |
-| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance-properties` liên hệ liên kết với tính dẫn điện | 4 | 2 | — | 5 |
-| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-ion` giải thích sự tạo ion và liên kết ion | 6 | 2 | — | 7 |
-| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-share` đọc mô hình liên kết cộng hóa trị | 5 | 2 | — | 6 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-valence-read` xác định hóa trị từ công thức | 4 | 2 | HK1×1 | 5 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-formula-build` lập và kiểm tra công thức theo hóa trị | 7 | 2 | — | 8 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-mass-percent` đọc thành phần và tính phần trăm khối lượng | 5 | 2 | HK1×1 | 6 |
-| Chương II · Phân tử. Liên kết hoá học | c7-valence-read | `c7-valence-from-formula` tìm hoá trị từ công thức | 13 | 2 | — | 14 |
-| Chương II · Phân tử. Liên kết hoá học | c7-formula-write | `c7-formula-write-ratio` chọn tỉ lệ chỉ số và lập công thức | 12 | 2 | — | 13 |
-| Chương II · Phân tử. Liên kết hoá học | c7-formula-check | `c7-formula-check-error` kiểm tra và sửa lỗi công thức | 11 | 2 | — | 12 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-parts` đếm hạt và giải thích nguyên tử trung hòa | 11 | 12 | HK1×2 | 22 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-atom | `c7-atom-mass` khối lượng và mô hình nguyên tử | 3 | 12 | — | 14 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-id` xác định nguyên tố từ số proton và kí hiệu | 11 | 12 | HK1×1 | 22 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-elements | `c7-element-table` đọc thông tin nguyên tố trong bảng tuần hoàn | 4 | 12 | — | 15 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-element` đọc % N, P₂O₅, K₂O quy đổi trên nhãn phân bón và vai trò với cây | 6 | 12 | — | 17 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-npk-label | `c7-npk-mass` tính số kg chất từ phần trăm trên nhãn | 4 | 12 | — | 15 |
+| Chương I · Nguyên tử. Bảng tuần hoàn | c7-periodic-table | `c7-table-layout` đọc ô, nhóm và chu kì | 13 | 12 | — | 24 |
+| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance` phân loại chất và đọc công thức phân tử | 5 | 12 | — | 16 |
+| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-bond-model` phân biệt cho nhận và dùng chung electron | 6 | 12 | HK1×3 | 17 |
+| Chương II · Phân tử. Liên kết hoá học | c7-molecules | `c7-substance-properties` liên hệ liên kết với tính dẫn điện | 4 | 12 | — | 15 |
+| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-ion` giải thích sự tạo ion và liên kết ion | 6 | 12 | — | 17 |
+| Chương II · Phân tử. Liên kết hoá học | c7-bonds | `c7-bond-share` đọc mô hình liên kết cộng hóa trị | 5 | 12 | — | 16 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-valence-read` xác định hóa trị từ công thức | 4 | 12 | HK1×1 | 15 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-formula-build` lập và kiểm tra công thức theo hóa trị | 7 | 12 | — | 18 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence | `c7-mass-percent` đọc thành phần và tính phần trăm khối lượng | 5 | 12 | HK1×1 | 16 |
+| Chương II · Phân tử. Liên kết hoá học | c7-valence-read | `c7-valence-from-formula` tìm hoá trị từ công thức | 13 | 12 | — | 24 |
+| Chương II · Phân tử. Liên kết hoá học | c7-formula-write | `c7-formula-write-ratio` chọn tỉ lệ chỉ số và lập công thức | 12 | 12 | — | 23 |
+| Chương II · Phân tử. Liên kết hoá học | c7-formula-check | `c7-formula-check-error` kiểm tra và sửa lỗi công thức | 11 | 12 | — | 22 |
 
 18 kỹ năng, 130 câu bài đã gắn kỹ năng.
 
@@ -60,42 +60,42 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
 |---|---|---|---|---|---|---|
-| Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-plan` lập và kiểm tra kế hoạch thí nghiệm | 13 | 2 | — | 14 |
-| Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-data` đọc và xử lý số đo | 3 | 2 | — | 4 |
-| Chương III · Tốc độ | p7-speed | `p7-speed-calc` tính tốc độ và đổi đơn vị | 9 | 2 | HK1×2 | 10 |
-| Chương III · Tốc độ | p7-speed | `p7-speed-graph` đọc đồ thị quãng đường–thời gian | 6 | 2 | HK1×1 | 7 |
-| Chương III · Tốc độ | p7-trip-expression | `p7-te-expr` viết và thu gọn biểu thức quãng đường nhiều chặng | 7 | 2 | — | 8 |
-| Chương III · Tốc độ | p7-trip-expression | `p7-te-value` tính giá trị biểu thức quãng đường, đổi phút ra giờ | 3 | 2 | — | 4 |
-| Chương III · Tốc độ | p7-braking | `p7-road-safety` tốc độ và khoảng cách an toàn | 16 | 2 | HK1×1 | 17 |
-| Chương IV · Âm thanh | p7-sound | `p7-sound-travel` nguồn âm và sự truyền âm | 10 | 2 | HK1×2 | 11 |
-| Chương IV · Âm thanh | p7-sound | `p7-sound-pitch` phân biệt độ cao và độ to của âm | 6 | 2 | — | 7 |
-| Chương IV · Âm thanh | p7-tempo-pitch | `p7-tp-scale` đổi BPM ra phách mỗi giây, đọc thang giây và thang mili-giây | 4 | 2 | — | 5 |
-| Chương IV · Âm thanh | p7-tempo-pitch | `p7-tp-independent` nhịp BPM và tần số Hz độc lập: đổi từng biến so với mẫu gốc | 5 | 2 | — | 6 |
-| Chương IV · Âm thanh | p7-sound-reflection | `p7-echo` nhận biết tiếng vang và tính khoảng cách | 7 | 2 | — | 8 |
-| Chương IV · Âm thanh | p7-sound-reflection | `p7-noise` chọn cách giảm tiếng ồn | 9 | 2 | HK1×2 | 10 |
-| Chương IV · Âm thanh | p7-noise-map | `p7-nm-threshold` so mức ồn với mốc so sánh 70 dB, chọn chỗ yên hơn ở các mốc đã đo | 5 | 2 | — | 6 |
-| Chương IV · Âm thanh | p7-noise-map | `p7-nm-graph` đọc biểu đồ đoạn thẳng tiếng ồn: tăng, giảm, hiệu | 5 | 2 | — | 6 |
-| Chương V · Ánh sáng | p7-light-shadow | `p7-light-beam` nhận biết nguồn sáng và đường truyền ánh sáng | 6 | 2 | HK1×1 | 7 |
-| Chương V · Ánh sáng | p7-light-shadow | `p7-shadow` giải thích vùng tối và bóng | 9 | 2 | HK1×1 | 10 |
-| Chương V · Ánh sáng | p7-eratosthenes | `p7-er-angle` góc bóng bằng góc ở tâm nhờ tia nắng song song | 5 | 2 | — | 6 |
-| Chương V · Ánh sáng | p7-eratosthenes | `p7-er-compute` tính chu vi Trái Đất bằng tỉ lệ góc : 360° | 5 | 2 | — | 6 |
-| Chương V · Ánh sáng | p7-reflection | `p7-reflect-law` dùng định luật phản xạ ánh sáng | 9 | 2 | HK1×2 | 10 |
-| Chương V · Ánh sáng | p7-reflection | `p7-mirror` xác định ảnh qua gương phẳng | 6 | 2 | — | 7 |
-| Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-count` đếm số ảnh qua hai gương ghép góc | 6 | 2 | — | 7 |
-| Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-flip` ảnh đảo hay không qua phản xạ chẵn lẻ lần, gương song song | 5 | 2 | — | 6 |
-| Chương V · Ánh sáng | p7-periscope | `p7-ps-path` vẽ đường tia qua kính tiềm vọng hai gương song song | 5 | 2 | — | 6 |
-| Chương V · Ánh sáng | p7-periscope | `p7-ps-tilt` gương lệch x° thì tia lệch 2x° | 5 | 2 | — | 6 |
-| Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-cone` dựng vùng nhìn thấy qua gương từ ảnh của mắt | 4 | 2 | — | 5 |
-| Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-safe` nhận ra vùng mù và chọn chỗ chờ an toàn cạnh xe lớn | 6 | 2 | — | 7 |
-| Chương VI · Từ | p7-magnet | `p7-magnet-poles` cực và vật liệu bị nam châm hút | 8 | 2 | HK1×1, ghk2×1, hk2×1, t1×3 | 9 |
-| Chương VI · Từ | p7-magnet | `p7-magnet-field` đọc từ trường và dùng la bàn | 7 | 2 | HK1×2, ghk2×2, hk2×1, t1×6 | 8 |
-| Chương VI · Từ | p7-compass-walk | `p7-cw-compass` đọc la bàn đúng, tránh sắt và nam châm | 3 | 2 | — | 4 |
-| Chương VI · Từ | p7-compass-walk | `p7-cw-triangle` quan hệ ba cạnh tam giác trên đường đi | 7 | 2 | — | 8 |
-| Chương VI · Từ | p7-electromagnet | `p7-em-design` cấu tạo và độ mạnh của nam châm điện | 12 | 2 | ghk2×3, hk2×2, t1×5 | 13 |
-| Chương VI · Từ | p7-electromagnet | `p7-em-poles` xác định và đổi cực nam châm điện | 4 | 2 | — | 5 |
-| Chương VI · Từ | p7-electromagnet-turns | `p7-et-ratio` số ghim tỉ lệ thuận gần đúng với số vòng dây | 6 | 2 | — | 7 |
-| Chương VI · Từ | p7-electromagnet-turns | `p7-et-limits` giới hạn của tỉ lệ thuận và an toàn khi làm thí nghiệm | 4 | 2 | — | 5 |
-| Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 16 | 2 | — | 17 |
+| Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-plan` lập và kiểm tra kế hoạch thí nghiệm | 13 | 10 | — | 22 |
+| Mở đầu · Phương pháp học KHTN | p7-methods | `p7-method-data` đọc và xử lý số đo | 3 | 10 | — | 12 |
+| Chương III · Tốc độ | p7-speed | `p7-speed-calc` tính tốc độ và đổi đơn vị | 9 | 12 | HK1×2 | 20 |
+| Chương III · Tốc độ | p7-speed | `p7-speed-graph` đọc đồ thị quãng đường–thời gian | 6 | 12 | HK1×1 | 17 |
+| Chương III · Tốc độ | p7-trip-expression | `p7-te-expr` viết và thu gọn biểu thức quãng đường nhiều chặng | 7 | 12 | — | 18 |
+| Chương III · Tốc độ | p7-trip-expression | `p7-te-value` tính giá trị biểu thức quãng đường, đổi phút ra giờ | 3 | 12 | — | 14 |
+| Chương III · Tốc độ | p7-braking | `p7-road-safety` tốc độ và khoảng cách an toàn | 16 | 12 | HK1×1 | 27 |
+| Chương IV · Âm thanh | p7-sound | `p7-sound-travel` nguồn âm và sự truyền âm | 10 | 12 | HK1×2 | 21 |
+| Chương IV · Âm thanh | p7-sound | `p7-sound-pitch` phân biệt độ cao và độ to của âm | 6 | 12 | — | 17 |
+| Chương IV · Âm thanh | p7-tempo-pitch | `p7-tp-scale` đổi BPM ra phách mỗi giây, đọc thang giây và thang mili-giây | 4 | 12 | — | 15 |
+| Chương IV · Âm thanh | p7-tempo-pitch | `p7-tp-independent` nhịp BPM và tần số Hz độc lập: đổi từng biến so với mẫu gốc | 5 | 12 | — | 16 |
+| Chương IV · Âm thanh | p7-sound-reflection | `p7-echo` nhận biết tiếng vang và tính khoảng cách | 7 | 12 | — | 18 |
+| Chương IV · Âm thanh | p7-sound-reflection | `p7-noise` chọn cách giảm tiếng ồn | 9 | 12 | HK1×2 | 20 |
+| Chương IV · Âm thanh | p7-noise-map | `p7-nm-threshold` so mức ồn với mốc so sánh 70 dB, chọn chỗ yên hơn ở các mốc đã đo | 5 | 12 | — | 16 |
+| Chương IV · Âm thanh | p7-noise-map | `p7-nm-graph` đọc biểu đồ đoạn thẳng tiếng ồn: tăng, giảm, hiệu | 5 | 12 | — | 16 |
+| Chương V · Ánh sáng | p7-light-shadow | `p7-light-beam` nhận biết nguồn sáng và đường truyền ánh sáng | 6 | 12 | HK1×1 | 17 |
+| Chương V · Ánh sáng | p7-light-shadow | `p7-shadow` giải thích vùng tối và bóng | 9 | 12 | HK1×1 | 20 |
+| Chương V · Ánh sáng | p7-eratosthenes | `p7-er-angle` góc bóng bằng góc ở tâm nhờ tia nắng song song | 5 | 10 | — | 14 |
+| Chương V · Ánh sáng | p7-eratosthenes | `p7-er-compute` tính chu vi Trái Đất bằng tỉ lệ góc : 360° | 5 | 10 | — | 14 |
+| Chương V · Ánh sáng | p7-reflection | `p7-reflect-law` dùng định luật phản xạ ánh sáng | 9 | 12 | HK1×2 | 20 |
+| Chương V · Ánh sáng | p7-reflection | `p7-mirror` xác định ảnh qua gương phẳng | 6 | 12 | — | 17 |
+| Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-count` đếm số ảnh qua hai gương ghép góc | 6 | 12 | — | 17 |
+| Chương V · Ánh sáng | p7-mirror-angles | `p7-ma-flip` ảnh đảo hay không qua phản xạ chẵn lẻ lần, gương song song | 5 | 12 | — | 16 |
+| Chương V · Ánh sáng | p7-periscope | `p7-ps-path` vẽ đường tia qua kính tiềm vọng hai gương song song | 5 | 12 | — | 16 |
+| Chương V · Ánh sáng | p7-periscope | `p7-ps-tilt` gương lệch x° thì tia lệch 2x° | 5 | 12 | — | 16 |
+| Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-cone` dựng vùng nhìn thấy qua gương từ ảnh của mắt | 4 | 10 | — | 13 |
+| Chương V · Ánh sáng | p7-truck-blindspot | `p7-tb-safe` nhận ra vùng mù và chọn chỗ chờ an toàn cạnh xe lớn | 6 | 10 | — | 15 |
+| Chương VI · Từ | p7-magnet | `p7-magnet-poles` cực và vật liệu bị nam châm hút | 8 | 12 | HK1×1, ghk2×1, hk2×1, t1×3 | 19 |
+| Chương VI · Từ | p7-magnet | `p7-magnet-field` đọc từ trường và dùng la bàn | 7 | 12 | HK1×2, ghk2×2, hk2×1, t1×6 | 18 |
+| Chương VI · Từ | p7-compass-walk | `p7-cw-compass` đọc la bàn đúng, tránh sắt và nam châm | 3 | 12 | — | 14 |
+| Chương VI · Từ | p7-compass-walk | `p7-cw-triangle` quan hệ ba cạnh tam giác trên đường đi | 7 | 12 | — | 18 |
+| Chương VI · Từ | p7-electromagnet | `p7-em-design` cấu tạo và độ mạnh của nam châm điện | 12 | 12 | ghk2×3, hk2×2, t1×5 | 23 |
+| Chương VI · Từ | p7-electromagnet | `p7-em-poles` xác định và đổi cực nam châm điện | 4 | 12 | — | 15 |
+| Chương VI · Từ | p7-electromagnet-turns | `p7-et-ratio` số ghim tỉ lệ thuận gần đúng với số vòng dây | 6 | 12 | — | 17 |
+| Chương VI · Từ | p7-electromagnet-turns | `p7-et-limits` giới hạn của tỉ lệ thuận và an toàn khi làm thí nghiệm | 4 | 12 | — | 15 |
+| Nền tảng từ lớp 6 | p7-friction | `p7-force-friction` nhận biết và vận dụng lực ma sát | 16 | 12 | — | 27 |
 
 36 kỹ năng, 246 câu bài đã gắn kỹ năng.
 
@@ -134,58 +134,58 @@ Hóa học có đường luyện từ đề ôn KHTN 7 học kì 1. Đề tháng
 
 | Chủ đề SGK | Bài | Kỹ năng | Câu bài | Bộ luyện | Câu thi | Ôn biến thể |
 |---|---|---|---|---|---|---|
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-metabolism | `b7-mt-exchange` trao đổi chất: sinh vật lấy gì vào, thải gì ra và vì sao cần nó | 4 | 2 | t1×1 | 5 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-metabolism | `b7-mt-energy` chuyển hoá năng lượng: năng lượng đổi từ dạng này sang dạng khác | 7 | 2 | ghk2×2, hk2×1 | 8 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-equation` nguyên liệu và sản phẩm của quang hợp | 4 | 2 | ghk2×2, hk2×1, t1×3, t2×4 | 5 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-leaf` vì sao lá là nơi quang hợp chính | 3 | 2 | ghk2×2, t1×2 | 4 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-factors` các yếu tố ảnh hưởng đến quang hợp | 10 | 2 | HK1×3, ghk2×1, hk2×1, t1×1, t2×5 | 11 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-process` chất vào, chất ra và nơi diễn ra hô hấp tế bào | 6 | 2 | ghk2×3, hk2×2, t1×1, t2×8 | 7 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-link` quan hệ giữa quang hợp và hô hấp | 5 | 2 | HK1×1, ghk2×1, hk2×1, t2×1 | 6 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-store` dùng hô hấp để giải thích cách bảo quản nông sản | 5 | 2 | HK1×2, ghk2×3, t2×4 | 6 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-water` vai trò của nước với cơ thể | 7 | 2 | hk2×2, t3×3 | 8 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-diet` các nhóm chất dinh dưỡng và bữa ăn đủ chất | 7 | 2 | t3×1 | 8 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-sweat-refill | `b7-sr-calc` tính lượng mồ hôi mất từ hai lần cân và nước đã uống | 6 | 2 | — | 7 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-sweat-refill | `b7-sr-refill` bù nước và muối khoáng sau khi ra mồ hôi một cách an toàn | 5 | 2 | — | 6 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-meal-energy | `b7-me-expr` lập và tính biểu thức năng lượng E = 4p + 4c + 9f | 6 | 2 | — | 7 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-meal-energy | `b7-me-compare` so sánh năng lượng các bữa; chất béo cho nhiều năng lượng nhất mỗi gam | 4 | 2 | — | 5 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-plant-transport | `b7-pt-vessels` đường đi của nước, chất khoáng và chất hữu cơ trong cây | 7 | 2 | hk2×1, t3×5 | 8 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-plant-transport | `b7-pt-stomata` khí khổng và vai trò của thoát hơi nước | 8 | 2 | hk2×1, t3×6 | 9 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-leaf-water | `b7-lw-transpire` lá thoát hơi nước qua khí khổng, nắng gió làm thay đổi | 4 | 2 | — | 5 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-leaf-water | `b7-lw-ratio` lập tỉ lệ thức để ước tính lượng nước | 6 | 2 | — | 7 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-budget | `b7-wb-split` cân cả chậu và chậu đối chứng để tách thoát hơi lá với bay hơi đất | 6 | 2 | — | 7 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-budget | `b7-wb-uptake` nước rễ hút khác nước thoát hơi; giới hạn khi suy luận | 3 | 2 | — | 4 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-animal-exchange | `b7-ae-gas` đường đi của khí oxygen và carbon dioxide trong cơ thể | 8 | 2 | hk2×1, t3×3 | 9 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-animal-exchange | `b7-ae-matter` đường đi của chất dinh dưỡng và chất thải ở động vật | 8 | 2 | t3×4 | 9 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-fish-tank | `b7-ft-volume` thể tích nước và diện tích mặt thoáng của bể | 6 | 2 | — | 7 |
-| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-fish-tank | `b7-ft-gas` cá lấy oxygen hoà tan qua mang | 4 | 2 | — | 5 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-responses | `b7-cu-plant` cảm ứng ở thực vật: hướng sáng, hướng nước, hướng tiếp xúc | 9 | 2 | hk2×1, t4×6 | 10 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-responses | `b7-cu-behaviour` tập tính bẩm sinh với tập tính học được | 5 | 2 | hk2×1, t4×3 | 6 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-light-bend | `b7-lb-angle` đo góc nghiêng thân cây, góc bù với mặt đất | 7 | 2 | — | 8 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-light-bend | `b7-lb-tropism` cây hướng sáng: đọc chiều nghiêng và mức tăng theo ngày | 3 | 2 | — | 4 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-dog-bite | `b7-db-read` đọc tập tính và tín hiệu cơ thể của chó (bảo vệ thức ăn, con, lãnh thổ) để tránh bị cắn | 7 | 2 | — | 8 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-dog-bite | `b7-db-rabies` sau khi bị chó cắn, cào: người lớn rửa vết thương ít nhất 15 phút, đi khám ngay; tiêm phòng dại cho chó hằng năm | 3 | 2 | — | 4 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-sting-insects | `b7-si-beetle` kiến ba khoang: không miết, đập; gạt hoặc thổi đi, rửa xà phòng, phòng tránh mùa rộ bằng cửa lưới, rèm, tắt đèn gần cửa | 5 | 2 | — | 6 |
-| Chương VIII · Cảm ứng ở sinh vật | b7-sting-insects | `b7-si-bee` ong: đứng yên, không đập hay phá tổ, lấy ngòi nhanh, nhận dấu hiệu nặng và gọi 115 hoặc 112 | 5 | 2 | — | 6 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-define` sinh trưởng với phát triển và các giai đoạn của vòng đời | 6 | 2 | hk2×1, t4×5, t5×1 | 7 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-meristem` mô phân sinh làm cây dài ra, to ra ở đâu | 4 | 2 | t4×4 | 5 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-factors` yếu tố môi trường và cách điều khiển sinh trưởng | 6 | 2 | hk2×1, t4×4, t5×1 | 7 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-tree-rings | `b7-tr-read` đọc vòng gỗ để ước tuổi cây | 5 | 2 | — | 6 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-tree-rings | `b7-tr-climate` vòng gỗ rộng hẹp và khí hậu, ước tuổi qua chu vi | 5 | 2 | — | 6 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-height-chart | `b7-hc-graph` vẽ, đọc biểu đồ đoạn thẳng chiều cao, độ dốc, số lạ | 7 | 2 | — | 8 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-height-chart | `b7-hc-puberty` nhịp lớn dậy thì khác nhau và thói quen giúp lớn | 3 | 2 | — | 4 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-seed-germination | `b7-sg-conditions` điều kiện nảy mầm: nước, không khí, nhiệt độ | 4 | 2 | — | 5 |
-| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-seed-germination | `b7-sg-chance` tỉ lệ thực nghiệm và loại biến cố khi gieo hạt | 6 | 2 | — | 7 |
-| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-asexual` vì sao sinh sản vô tính cho con giống hệt mẹ | 6 | 2 | hk2×1, t5×7 | 7 |
-| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-flower` thụ phấn, thụ tinh và tạo quả, hạt ở cây có hoa | 5 | 2 | t5×7 | 6 |
-| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-control` phân biệt vô tính với hữu tính và điều khiển sinh sản | 5 | 2 | hk2×2, t5×4 | 6 |
-| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-stages` các mốc ấp trứng gà 21 ngày: soi trứng, ngừng đảo, ngày nở | 6 | 2 | — | 7 |
-| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-conditions` nhiệt độ, độ ẩm và không khí ảnh hưởng tới phôi gà | 5 | 2 | — | 6 |
-| Chương X · Sinh sản ở sinh vật | b7-dragonfruit-lights | `b7-dl-photoperiod` cảm ứng với ánh sáng: ngắt đoạn tối để thanh long ra hoa | 5 | 2 | — | 6 |
-| Chương X · Sinh sản ở sinh vật | b7-dragonfruit-lights | `b7-dl-schedule` tính số đêm, số giờ chong đèn và điều khiển cây ra hoa trái vụ | 6 | 2 | — | 7 |
-| Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-cutting` giâm cành: giữ lá vừa đủ, cây con giống cây mẹ | 3 | 2 | — | 4 |
-| Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-percent` so tỉ lệ phần trăm ra rễ, chọn biểu đồ, cảnh giác mẫu nhỏ | 7 | 2 | — | 8 |
-| Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-organs` các cơ quan phối hợp khi cơ thể hoạt động | 6 | 2 | hk2×1, t5×1 | 7 |
-| Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-whole` vì sao cơ thể là một thể thống nhất | 5 | 2 | hk2×1, t5×1 | 6 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-metabolism | `b7-mt-exchange` trao đổi chất: sinh vật lấy gì vào, thải gì ra và vì sao cần nó | 4 | 12 | t1×1 | 15 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-metabolism | `b7-mt-energy` chuyển hoá năng lượng: năng lượng đổi từ dạng này sang dạng khác | 7 | 12 | ghk2×2, hk2×1 | 18 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-equation` nguyên liệu và sản phẩm của quang hợp | 4 | 12 | ghk2×2, hk2×1, t1×3, t2×4 | 15 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-leaf` vì sao lá là nơi quang hợp chính | 3 | 12 | ghk2×2, t1×2 | 14 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-photosynthesis | `b7-ps-factors` các yếu tố ảnh hưởng đến quang hợp | 10 | 12 | HK1×3, ghk2×1, hk2×1, t1×1, t2×5 | 21 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-process` chất vào, chất ra và nơi diễn ra hô hấp tế bào | 6 | 12 | ghk2×3, hk2×2, t1×1, t2×8 | 17 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-link` quan hệ giữa quang hợp và hô hấp | 5 | 12 | HK1×1, ghk2×1, hk2×1, t2×1 | 16 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-respiration | `b7-resp-store` dùng hô hấp để giải thích cách bảo quản nông sản | 5 | 12 | HK1×2, ghk2×3, t2×4 | 16 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-water` vai trò của nước với cơ thể | 7 | 12 | hk2×2, t3×3 | 18 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-nutrients | `b7-wn-diet` các nhóm chất dinh dưỡng và bữa ăn đủ chất | 7 | 12 | t3×1 | 18 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-sweat-refill | `b7-sr-calc` tính lượng mồ hôi mất từ hai lần cân và nước đã uống | 6 | 12 | — | 17 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-sweat-refill | `b7-sr-refill` bù nước và muối khoáng sau khi ra mồ hôi một cách an toàn | 5 | 12 | — | 16 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-meal-energy | `b7-me-expr` lập và tính biểu thức năng lượng E = 4p + 4c + 9f | 6 | 12 | — | 17 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-meal-energy | `b7-me-compare` so sánh năng lượng các bữa; chất béo cho nhiều năng lượng nhất mỗi gam | 4 | 12 | — | 15 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-plant-transport | `b7-pt-vessels` đường đi của nước, chất khoáng và chất hữu cơ trong cây | 7 | 12 | hk2×1, t3×5 | 18 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-plant-transport | `b7-pt-stomata` khí khổng và vai trò của thoát hơi nước | 8 | 12 | hk2×1, t3×6 | 19 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-leaf-water | `b7-lw-transpire` lá thoát hơi nước qua khí khổng, nắng gió làm thay đổi | 4 | 12 | — | 15 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-leaf-water | `b7-lw-ratio` lập tỉ lệ thức để ước tính lượng nước | 6 | 12 | — | 17 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-budget | `b7-wb-split` cân cả chậu và chậu đối chứng để tách thoát hơi lá với bay hơi đất | 6 | 12 | — | 17 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-water-budget | `b7-wb-uptake` nước rễ hút khác nước thoát hơi; giới hạn khi suy luận | 3 | 12 | — | 14 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-animal-exchange | `b7-ae-gas` đường đi của khí oxygen và carbon dioxide trong cơ thể | 8 | 12 | hk2×1, t3×3 | 19 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-animal-exchange | `b7-ae-matter` đường đi của chất dinh dưỡng và chất thải ở động vật | 8 | 12 | t3×4 | 19 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-fish-tank | `b7-ft-volume` thể tích nước và diện tích mặt thoáng của bể | 6 | 12 | — | 17 |
+| Chương VII · Trao đổi chất và chuyển hoá năng lượng ở sinh vật | b7-fish-tank | `b7-ft-gas` cá lấy oxygen hoà tan qua mang | 4 | 12 | — | 15 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-responses | `b7-cu-plant` cảm ứng ở thực vật: hướng sáng, hướng nước, hướng tiếp xúc | 9 | 12 | hk2×1, t4×6 | 20 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-responses | `b7-cu-behaviour` tập tính bẩm sinh với tập tính học được | 5 | 12 | hk2×1, t4×3 | 16 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-light-bend | `b7-lb-angle` đo góc nghiêng thân cây, góc bù với mặt đất | 7 | 12 | — | 18 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-light-bend | `b7-lb-tropism` cây hướng sáng: đọc chiều nghiêng và mức tăng theo ngày | 3 | 12 | — | 14 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-dog-bite | `b7-db-read` đọc tập tính và tín hiệu cơ thể của chó (bảo vệ thức ăn, con, lãnh thổ) để tránh bị cắn | 7 | 12 | — | 18 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-dog-bite | `b7-db-rabies` sau khi bị chó cắn, cào: người lớn rửa vết thương ít nhất 15 phút, đi khám ngay; tiêm phòng dại cho chó hằng năm | 3 | 12 | — | 14 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-sting-insects | `b7-si-beetle` kiến ba khoang: không miết, đập; gạt hoặc thổi đi, rửa xà phòng, phòng tránh mùa rộ bằng cửa lưới, rèm, tắt đèn gần cửa | 5 | 12 | — | 16 |
+| Chương VIII · Cảm ứng ở sinh vật | b7-sting-insects | `b7-si-bee` ong: đứng yên, không đập hay phá tổ, lấy ngòi nhanh, nhận dấu hiệu nặng và gọi 115 hoặc 112 | 5 | 12 | — | 16 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-define` sinh trưởng với phát triển và các giai đoạn của vòng đời | 6 | 12 | hk2×1, t4×5, t5×1 | 17 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-meristem` mô phân sinh làm cây dài ra, to ra ở đâu | 4 | 12 | t4×4 | 15 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-growth | `b7-gr-factors` yếu tố môi trường và cách điều khiển sinh trưởng | 6 | 12 | hk2×1, t4×4, t5×1 | 17 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-tree-rings | `b7-tr-read` đọc vòng gỗ để ước tuổi cây | 5 | 12 | — | 16 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-tree-rings | `b7-tr-climate` vòng gỗ rộng hẹp và khí hậu, ước tuổi qua chu vi | 5 | 12 | — | 16 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-height-chart | `b7-hc-graph` vẽ, đọc biểu đồ đoạn thẳng chiều cao, độ dốc, số lạ | 7 | 12 | — | 18 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-height-chart | `b7-hc-puberty` nhịp lớn dậy thì khác nhau và thói quen giúp lớn | 3 | 12 | — | 14 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-seed-germination | `b7-sg-conditions` điều kiện nảy mầm: nước, không khí, nhiệt độ | 4 | 12 | — | 15 |
+| Chương IX · Sinh trưởng và phát triển ở sinh vật | b7-seed-germination | `b7-sg-chance` tỉ lệ thực nghiệm và loại biến cố khi gieo hạt | 6 | 12 | — | 17 |
+| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-asexual` vì sao sinh sản vô tính cho con giống hệt mẹ | 6 | 12 | hk2×1, t5×7 | 17 |
+| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-flower` thụ phấn, thụ tinh và tạo quả, hạt ở cây có hoa | 5 | 12 | t5×7 | 16 |
+| Chương X · Sinh sản ở sinh vật | b7-reproduction | `b7-rp-control` phân biệt vô tính với hữu tính và điều khiển sinh sản | 5 | 12 | hk2×2, t5×4 | 16 |
+| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-stages` các mốc ấp trứng gà 21 ngày: soi trứng, ngừng đảo, ngày nở | 6 | 12 | — | 17 |
+| Chương X · Sinh sản ở sinh vật | b7-egg-incubator | `b7-ei-conditions` nhiệt độ, độ ẩm và không khí ảnh hưởng tới phôi gà | 5 | 12 | — | 16 |
+| Chương X · Sinh sản ở sinh vật | b7-dragonfruit-lights | `b7-dl-photoperiod` cảm ứng với ánh sáng: ngắt đoạn tối để thanh long ra hoa | 5 | 12 | — | 16 |
+| Chương X · Sinh sản ở sinh vật | b7-dragonfruit-lights | `b7-dl-schedule` tính số đêm, số giờ chong đèn và điều khiển cây ra hoa trái vụ | 6 | 12 | — | 17 |
+| Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-cutting` giâm cành: giữ lá vừa đủ, cây con giống cây mẹ | 3 | 12 | — | 14 |
+| Chương X · Sinh sản ở sinh vật | b7-cutting-roots | `b7-cr-percent` so tỉ lệ phần trăm ra rễ, chọn biểu đồ, cảnh giác mẫu nhỏ | 7 | 12 | — | 18 |
+| Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-organs` các cơ quan phối hợp khi cơ thể hoạt động | 6 | 12 | hk2×1, t5×1 | 17 |
+| Chương X · Sinh sản ở sinh vật | b7-whole-body | `b7-wb-whole` vì sao cơ thể là một thể thống nhất | 5 | 12 | hk2×1, t5×1 | 16 |
 
 52 kỹ năng, 288 câu bài đã gắn kỹ năng.
 

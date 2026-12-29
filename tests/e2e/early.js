@@ -21,12 +21,27 @@ const path = require('path');
 const L = require('./lib');
 
 // In unlock order: m1-compare and m1-part-whole need m1-numbers-10, m1-add-sub-10 needs m1-part-whole (Toán 1, đợt 2).
-// Grade 2 (Toán 2, đợt 1): m2-more-less, m2-kg-litre and m2-add-sub-100 need m2-add-sub-20. Each grade runs with its own learner.
+// Grade 2 (Toán 2, đợt 1): m2-more-less, m2-kg-litre, m2-add-sub-100, m2-times-2-5 and m2-numbers-1000 need m2-add-sub-20; m2-lengths and m2-lines-solids need m2-add-sub-100. Each grade runs with its own learner.
 const ALL = [{ id: 'm1-numbers-10', course: 'toan1', grade: 1 }, { id: 's1-senses', course: 'tnxh1', grade: 1 }, { id: 's1-sky', course: 'tnxh1', grade: 1 },
+  { id: 's1-plants-animals', course: 'tnxh1', grade: 1 }, { id: 's1-road-safety', course: 'tnxh1', grade: 1 },
+  { id: 's1-family-home', course: 'tnxh1', grade: 1 }, { id: 's1-school', course: 'tnxh1', grade: 1 },
+  { id: 's1-healthy-body', course: 'tnxh1', grade: 1 }, { id: 's1-community', course: 'tnxh1', grade: 1 },
   { id: 'm1-compare', course: 'toan1', grade: 1 }, { id: 'm1-part-whole', course: 'toan1', grade: 1 }, { id: 'm1-add-sub-10', course: 'toan1', grade: 1 },
+  { id: 'm1-shapes', course: 'toan1', grade: 1 }, { id: 'm1-numbers-100', course: 'toan1', grade: 1 },
+  { id: 'm1-add-sub-100', course: 'toan1', grade: 1 }, { id: 'm1-clock-week', course: 'toan1', grade: 1 },
+  { id: 'm1-length-cm', course: 'toan1', grade: 1 }, { id: 'm1-position', course: 'toan1', grade: 1 },
   { id: 'm2-add-sub-20', course: 'toan2', grade: 2 }, { id: 'm2-more-less', course: 'toan2', grade: 2 },
   { id: 'm2-kg-litre', course: 'toan2', grade: 2 }, { id: 'm2-add-sub-100', course: 'toan2', grade: 2 },
-  { id: 's2-habitats', course: 'tnxh2', grade: 2 }, { id: 's2-seasons', course: 'tnxh2', grade: 2 }];
+  { id: 'm2-times-2-5', course: 'toan2', grade: 2 }, { id: 'm2-numbers-1000', course: 'toan2', grade: 2 },
+  { id: 'm2-clock', course: 'toan2', grade: 2 }, { id: 'm2-lengths', course: 'toan2', grade: 2 }, { id: 'm2-lines-solids', course: 'toan2', grade: 2 },
+  { id: 'm2-pictograph', course: 'toan2', grade: 2 }, { id: 'm2-chance', course: 'toan2', grade: 2 },
+  { id: 'm2-add-sub-1000', course: 'toan2', grade: 2 }, { id: 'm2-money', course: 'toan2', grade: 2 },
+  { id: 's2-habitats', course: 'tnxh2', grade: 2 }, { id: 's2-seasons', course: 'tnxh2', grade: 2 },
+  { id: 's2-floods-landslides', course: 'tnxh2', grade: 2 },
+  { id: 's2-bones-muscles', course: 'tnxh2', grade: 2 }, { id: 's2-breathing', course: 'tnxh2', grade: 2 },
+  { id: 's2-family-work', course: 'tnxh2', grade: 2 }, { id: 's2-traffic-signs', course: 'tnxh2', grade: 2 },
+  { id: 's2-urinary', course: 'tnxh2', grade: 2 }, { id: 's2-shopping', course: 'tnxh2', grade: 2 },
+  { id: 's2-home-safety', course: 'tnxh2', grade: 2 }, { id: 's2-school-events', course: 'tnxh2', grade: 2 }];
 const GRADES = (process.env.GRADES || '1,2').split(',').map(Number);
 const LESSONS = (process.env.LESSONS ? ALL.filter((l) => process.env.LESSONS.split(',').indexOf(l.id) >= 0) : ALL).filter((l) => GRADES.indexOf(l.grade) >= 0);
 const NAME = { 1: 'Bin', 2: 'Na' };
@@ -144,6 +159,10 @@ async function retryAfterWrong(page, box) {
   await box.locator('[data-retry]').waitFor();
 }
 
+/** A wrong tap was marked. The analysis is replaced by the gate after the (scaled-down) reading time: on a busy machine
+ *  the gate may already be there when the test looks. */
+const MARKED = '[data-analysis], [data-gate], [data-retry]';
+
 /** One mcq with big picture buttons (grade 1: two; grade 2: two or three); wrongFirst: a wrong tap, the read-aloud
  *  analysis, "Try again" (grade 1) or the gate (grade 2), then the right one. */
 async function answerEarly(page, box, q, wrongFirst) {
@@ -154,12 +173,12 @@ async function answerEarly(page, box, q, wrongFirst) {
   assert.equal(await box.locator('.opt.opt-big').count(), q.options.length, q.id + ' shows big buttons');
   assert.equal(await box.locator('input, textarea').count(), 0, q.id + ' asks for no typing');
   if (wrongFirst) {
-    for (let i = 0; i < 6 && !(await box.locator('[data-analysis]').count()); i++) {   // a too-quick tap is not marked: tap again, like a child
+    for (let i = 0; i < 6 && !(await box.locator(MARKED).count()); i++) {   // a too-quick tap is not marked: tap again, like a child
       await listen(page);
       await page.waitForTimeout(60);
       await box.locator('.opt[data-opt="' + wrong + '"]').click();
     }
-    await box.locator('[data-analysis]').waitFor();
+    await box.locator(MARKED).first().waitFor();
     await retryAfterWrong(page, box);
   }
   for (let i = 0; i < 6; i++) {
@@ -186,6 +205,59 @@ async function explore(page, id) {
     await tap(page, '[data-role="view-frame"]');
     for (let i = 0; i < 10; i++) if (await page.isEnabled('[data-role="frame-plus"]')) await tap(page, '[data-role="frame-plus"]');
     for (let i = 0; i < 10; i++) if (await page.isEnabled('[data-role="frame-minus"]')) await tap(page, '[data-role="frame-minus"]');
+  } else if (id === 'm1-shapes') {
+    await listen(page);
+    await tap(page, '[data-role="bin-circle"]');   // wrong box: the triangle stays in the tray
+    assert.ok(await page.isEnabled('[data-role="item-triangle"]'));
+    for (const kind of ['triangle', 'circle', 'square', 'rectangle']) await tap(page, '[data-role="bin-' + kind + '"]');
+    await tap(page, '[data-role="tab-rot"]');
+    assert.ok(await page.isDisabled('[data-role="rotate-btn"]'), 'guess before turning');
+    await tap(page, '[data-role="guess-yes"]');
+    await tap(page, '[data-role="rotate-btn"]');
+  } else if (id === 'm1-add-sub-100') {
+    await listen(page);
+    for (let i = 0; i < 3; i++) await tap(page, '[data-role="add-one"]');
+    assert.equal(await page.locator('[data-role="build-svg"] .obj-stick').count(), 25, '2 bundles and 5 loose sticks');
+    await tap(page, '[data-role="sub-ten"]');
+    await tap(page, '[data-role="tab-guess"]');
+    assert.ok(await page.isDisabled('[data-role="reveal-btn"]'), 'guess before looking');
+    await tap(page, '[data-role="pick-tens"]');
+    await tap(page, '[data-role="reveal-btn"]');
+  } else if (id === 'm1-length-cm') {
+    await listen(page);
+    await tap(page, '[data-action="read"]');     // starts at 2: no reading yet
+    assert.match(await page.textContent('.kl-w-ruler .msg'), /chưa ở vạch 0/);
+    for (let i = 0; i < 2; i++) await tap(page, '[data-action="left"]');
+    await tap(page, '[data-action="read"]');
+    await tap(page, '[data-tab="predict"]');
+    await tap(page, '[data-guess="green"]');
+    await tap(page, '[data-action="align"]');
+  } else if (id === 'm1-position') {
+    await listen(page);
+    await tap(page, '[data-cell="0-0"]');        // asked for the top right space
+    assert.match(await page.textContent('.kl-w-shelf .msg'), /tìm lại/);
+    await tap(page, '[data-cell="0-2"]');
+    await tap(page, '[data-cell="2-0"]');
+    await tap(page, '[data-tab="predict"]');
+    await tap(page, '[data-guess="top"]');
+    await tap(page, '[data-action="show"]');
+  } else if (id === 'm1-clock-week') {
+    await listen(page);
+    for (let i = 0; i < 8; i++) await tap(page, '[data-role="hour-inc"]');
+    assert.equal(await page.getAttribute('[data-role="clock-svg"]', 'data-hour'), '9');
+    await tap(page, '[data-role="tab-week"]');
+    await tap(page, '[data-role="pick-mon"]');
+    await tap(page, '[data-role="next-day"]');
+  } else if (id === 'm1-numbers-100') {
+    await listen(page);
+    for (let i = 0; i < 7; i++) await tap(page, '[data-role="add-one"]');
+    await tap(page, '[data-role="bundle-btn"]');
+    await tap(page, '[data-role="add-ten"]');
+    for (let i = 0; i < 6; i++) await tap(page, '[data-role="add-one"]');
+    assert.equal(await page.locator('[data-role="build-svg"] .obj-stick').count(), 36, '3 bundles and 6 loose sticks');
+    await tap(page, '[data-role="tab-guess"]');
+    await tap(page, '[data-role="pick-42"]');
+    await tap(page, '[data-role="reveal-btn"]');
   } else if (id === 'm1-compare') {
     await listen(page);   // a child who listens to the task list before touching the widget
     for (let i = 0; i < 12 && await page.isEnabled('[data-role="pair"]'); i++) await tap(page, '[data-role="pair"]');
@@ -302,6 +374,297 @@ async function explore(page, id) {
     await tap(page, '[data-role="break"]');
     await tap(page, '[data-role="take"]');
     assert.equal(await page.getAttribute(board, 'data-expr'), '52 − 17 = 35');
+  } else if (id === 'm2-lengths') {
+    await listen(page);
+    await tap(page, '[data-role="read-len"]');   // not at 0 yet: no reading
+    assert.match(await page.textContent('[data-role="rl-msg"]'), /chưa chạm vạch 0/);
+    for (let i = 0; i < 3; i++) await tap(page, '[data-role="shift-left"]');
+    await tap(page, '[data-role="read-len"]');
+    assert.match(await page.textContent('[data-role="rl-msg"]'), /7 cm/);
+    await tap(page, '[data-role="tab-meter"]');
+    await tap(page, '[data-role="check-meter"]');   // no guess yet: the strips stay hidden
+    assert.equal(await page.getAttribute('[data-role="rl-board"]', 'data-revealed'), '0');
+    await tap(page, '[data-role="guess-5"]');
+    await tap(page, '[data-role="check-meter"]');
+    assert.equal(await page.getAttribute('[data-role="rl-board"]', 'data-revealed'), '1');
+  } else if (id === 'm2-pictograph') {
+    await listen(page);
+    await tap(page, '[data-role="check-predict"]');   // no guess yet
+    assert.equal(await page.getAttribute('[data-role="pg-board"]', 'data-revealed'), '0');
+    await tap(page, '[data-role="guess-eraser"]');
+    await tap(page, '[data-role="check-predict"]');
+    await tap(page, '[data-role="tab-sort"]');
+    for (let i = 0; i < 10; i++) await tap(page, '[data-role="item-' + i + '"]');
+    await tap(page, '[data-role="item-3"]');          // sorted already: not counted twice
+    assert.equal(await page.getAttribute('[data-role="pg-board"]', 'data-sorted-count'), '10');
+  } else if (id === 'm2-add-sub-1000') {
+    await listen(page);
+    const board = '[data-role="ab-board"]';
+    await tap(page, '[data-role="swap"]');            // not combined yet: nothing to swap
+    assert.equal(await page.getAttribute(board, 'data-phase'), 'split');
+    await tap(page, '[data-role="combine"]');
+    await tap(page, '[data-role="swap"]');
+    assert.equal(await page.getAttribute(board, 'data-phase'), 'swapped');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="calc-predict"]');    // no guess yet
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '0');
+    await tap(page, '[data-role="guess-less"]');
+    await tap(page, '[data-role="calc-predict"]');
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '1');
+  } else if (id === 'm2-money') {
+    await listen(page);
+    const board = '[data-role="mn-board"]';
+    await tap(page, '[data-role="check-build"]');     // empty wallet
+    for (const k of ['500', '200', '100']) await tap(page, '[data-role="add-' + k + '"]');
+    await tap(page, '[data-role="check-build"]');     // 800: too much
+    await tap(page, '[data-role="pop-note"]');
+    assert.equal(await page.getAttribute(board, 'data-total'), '700');
+    await tap(page, '[data-role="check-build"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="count-predict"]');   // no guess yet
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '0');
+    await tap(page, '[data-role="guess-b"]');
+    await tap(page, '[data-role="count-predict"]');
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '1');
+  } else if (id === 'm2-chance') {
+    await listen(page);
+    for (let i = 0; i < 2; i++) await tap(page, '[data-role="sub-yellow"]');
+    await tap(page, '[data-role="pick-sure"]');
+    await tap(page, '[data-role="draw-build"]');
+    for (let i = 0; i < 2; i++) await tap(page, '[data-role="sub-blue"]');
+    await tap(page, '[data-role="pick-never"]');
+    await tap(page, '[data-role="draw-build"]');      // empty box: nothing to draw
+    assert.match(await page.textContent('[data-role="ch-msg"]'), /trống/);
+    await tap(page, '[data-role="add-yellow"]');
+    await tap(page, '[data-role="draw-build"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="pred-maybe"]');
+    for (let i = 0; i < 2; i++) await tap(page, '[data-role="draw-predict"]');
+  } else if (id === 'm2-lines-solids') {
+    await listen(page);
+    for (const p of ['A', 'B', 'C', 'D']) await tap(page, '[data-role="pt-' + p + '"]');
+    await tap(page, '[data-role="pt-B"]');   // finished line: a further tap must not break the game
+    assert.match(await page.textContent('[data-role="ps-msg"]'), /Làm lại/);
+    await tap(page, '[data-role="tab-quad"]');
+    await tap(page, '[data-role="close-quad"]');
+    await tap(page, '[data-role="tab-roll"]');
+    await tap(page, '[data-role="roll-test"]');   // no guess yet
+    assert.equal(await page.getAttribute('[data-role="ps-board"]', 'data-tested'), '0');
+    await tap(page, '[data-role="guess-sphere"]');
+    await tap(page, '[data-role="roll-test"]');
+  } else if (id === 'm2-clock') {
+    await listen(page);
+    const face = '[data-role="ck-svg"]';
+    await tap(page, '[data-role="hour-inc"]');
+    await tap(page, '[data-role="min-pick"][data-min="15"]');
+    assert.equal(await page.getAttribute(face, 'data-h') + ':' + await page.getAttribute(face, 'data-m'), '2:15');
+    await tap(page, '[data-role="tab"][data-tab="predict"]');
+    await tap(page, '[data-role="predict-show"]');   // no guess yet: the hands stay hidden
+    assert.equal(await page.getAttribute(face, 'data-revealed'), 'no');
+    await tap(page, '[data-role="predict-opt"][data-guess="between"]');
+    await tap(page, '[data-role="predict-show"]');
+    assert.equal(await page.getAttribute(face, 'data-revealed'), 'yes');
+    await tap(page, '[data-role="tab"][data-tab="afternoon"]');
+    await tap(page, '[data-role="pm-opt"][data-val="15"]');
+  } else if (id === 's2-bones-muscles') {
+    await listen(page);
+    for (let i = 0; i < 4; i++) await tap(page, '[data-role="bend-arm"]');   // one tap more than needed
+    assert.match(await page.textContent('[data-role="bm-msg"]'), /gập hết cỡ/);
+    await tap(page, '[data-role="tab-guess"]');
+    await tap(page, '[data-role="test-joint"]');   // no guess yet
+    assert.equal(await page.getAttribute('[data-role="bm-board"]', 'data-tested'), '0');
+    await tap(page, '[data-role="guess-yes"]');
+    await tap(page, '[data-role="test-joint"]');
+    assert.equal(await page.getAttribute('[data-role="bm-board"]', 'data-tested'), '1');
+  } else if (id === 's2-urinary') {
+    await listen(page);
+    await tap(page, '[data-role="pick-bladder"]');    // wrong organ first
+    for (const k of ['kidney', 'ureter', 'bladder', 'urethra']) await tap(page, '[data-role="pick-' + k + '"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="check-predict"]');   // no guess yet
+    await tap(page, '[data-role="guess-more"]');
+    await tap(page, '[data-role="check-predict"]');
+  } else if (id === 's2-home-safety') {
+    await listen(page);
+    const board = '[data-role="hs-board"]';
+    await tap(page, '[data-role="put-food"]');        // medicine on the food shelf: not accepted
+    assert.equal(await page.getAttribute(board, 'data-sorted'), '0');
+    for (const k of ['locked', 'locked', 'food', 'locked', 'food', 'food']) await tap(page, '[data-role="put-' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-sorted'), '6');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="ask-grandma"]');     // no guess yet
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '0');
+    await tap(page, '[data-role="guess-unsure"]');
+    await tap(page, '[data-role="ask-grandma"]');
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '1');
+  } else if (id === 's2-school-events') {
+    await listen(page);
+    const board = '[data-role="se-board"]';
+    await tap(page, '[data-role="col-after"]');       // reading together is not an after-task
+    assert.equal(await page.getAttribute(board, 'data-placed'), '0');
+    for (const k of ['during', 'before', 'after', 'during', 'before', 'after']) await tap(page, '[data-role="col-' + k + '"]');
+    assert.equal(await page.getAttribute(board, 'data-placed'), '6');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="reveal-door"]');     // no guess yet
+    assert.equal(await page.getAttribute(board, 'data-revealed'), '0');
+    await tap(page, '[data-role="guess-lines"]');
+    await tap(page, '[data-role="reveal-door"]');
+    assert.equal(await page.getAttribute(board, 'data-revealed'), '1');
+  } else if (id === 's2-shopping') {
+    await listen(page);
+    const board = '[data-role="sh-board"]';
+    await tap(page, '[data-role="pick-b"]');          // nothing checked yet: not accepted
+    assert.equal(await page.getAttribute(board, 'data-done-count'), '0');
+    for (const pick of ['b', 'a', 'a']) {
+      for (const k of ['date', 'pack', 'price']) await tap(page, '[data-role="check-' + k + '"]');
+      await tap(page, '[data-role="pick-' + pick + '"]');
+    }
+    assert.equal(await page.getAttribute(board, 'data-done-count'), '3');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="flip-carton"]');     // no guess yet
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '0');
+    await tap(page, '[data-role="guess-buy"]');
+    await tap(page, '[data-role="flip-carton"]');
+    assert.equal(await page.getAttribute(board, 'data-predict-shown'), '1');
+  } else if (id === 's2-family-work') {
+    await listen(page);
+    await tap(page, '[data-role="row-3"]');           // wrong row first
+    assert.equal(await page.getAttribute('[data-role="fw-board"]', 'data-placed'), '1');
+    for (const r of [1, 2, 3, 3]) await tap(page, '[data-role="row-' + r + '"]');
+    assert.equal(await page.getAttribute('[data-role="fw-board"]', 'data-gens'), '3');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="check-predict"]');   // no guess yet
+    assert.equal(await page.getAttribute('[data-role="fw-board"]', 'data-predict-shown'), '0');
+    await tap(page, '[data-role="guess-4"]');
+    await tap(page, '[data-role="check-predict"]');
+    assert.equal(await page.getAttribute('[data-role="fw-board"]', 'data-predict-shown'), '1');
+  } else if (id === 's2-traffic-signs') {
+    await listen(page);
+    await tap(page, '[data-role="sort-guide"]');      // wrong group first
+    assert.equal(await page.getAttribute('[data-role="ts-board"]', 'data-sorted'), '0');
+    for (const k of ['prohibit', 'warning', 'guide', 'prohibit']) await tap(page, '[data-role="sort-' + k + '"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="reveal-sign"]');     // no guess yet
+    assert.equal(await page.getAttribute('[data-role="ts-board"]', 'data-revealed'), '0');
+    await tap(page, '[data-role="pred-warning"]');
+    await tap(page, '[data-role="reveal-sign"]');
+    assert.equal(await page.getAttribute('[data-role="ts-board"]', 'data-revealed'), '1');
+  } else if (id === 's2-breathing') {
+    await listen(page);
+    await tap(page, '[data-role="btn-in"]');
+    await tap(page, '[data-role="btn-out"]');
+    await tap(page, '[data-role="tab-pace"]');
+    await tap(page, '[data-role="test-pace"]');   // no guess yet
+    assert.equal(await page.getAttribute('[data-role="br-board"]', 'data-tested'), '0');
+    await tap(page, '[data-role="guess-slower"]');
+    await tap(page, '[data-role="test-pace"]');
+    assert.equal(await page.getAttribute('[data-role="br-board"]', 'data-tested'), '1');
+  } else if (id === 's2-floods-landslides') {
+    await listen(page);
+    const hill = '[data-role="fl-svg"]';
+    const rain = async (level, trees) => {
+      await tap(page, '[data-role="rain"][data-rain="' + level + '"]');
+      await tap(page, '[data-role="trees"][data-trees="' + trees + '"]');
+      await tap(page, '[data-role="go-rain"]');
+      return page.locator(hill + ' .obj-soil').count();
+    };
+    const wooded = await rain('heavy', 'yes'), light = await rain('light', 'no'), bare = await rain('heavy', 'no');
+    assert.ok(bare > wooded && wooded > 0 && bare > light, 'bare hill in heavy rain loses the most soil');
+    await tap(page, '[data-role="tab"][data-tab="predict"]');
+    await tap(page, '[data-role="predict-opt"][data-guess="bare"]');
+    assert.equal(await page.locator(hill + ' .obj-soil').count(), 0, 'nothing shown before the rain');
+    await tap(page, '[data-role="predict-go"]');
+    assert.equal(await page.getAttribute(hill, 'data-revealed'), 'yes');
+  } else if (id === 'm2-times-2-5') {
+    await listen(page);
+    const board = '[data-role="pl-board"]';
+    await tap(page, '[data-role="size-5"]');
+    for (let i = 0; i < 3; i++) await tap(page, '[data-role="add-plate"]');
+    assert.equal(await page.getAttribute(board, 'data-total'), '20');
+    await tap(page, '[data-role="view-predict"]');
+    await tap(page, '[data-role="guess-8"]');   // a wrong guess: nothing is shown
+    await tap(page, '[data-role="reveal"]');
+    assert.equal(await page.getAttribute(board, 'data-revealed'), '0');
+    await tap(page, '[data-role="guess-12"]');
+    await tap(page, '[data-role="reveal"]');
+    assert.equal(await page.getAttribute(board, 'data-revealed'), '1');
+    await tap(page, '[data-role="view-share"]');
+    for (let i = 0; i < 5; i++) { await tap(page, '[data-role="deal-0"]'); await tap(page, '[data-role="deal-1"]'); }
+    assert.equal(await page.getAttribute(board, 'data-left'), '0');
+  } else if (id === 'm2-numbers-1000') {
+    await listen(page);
+    const board = '[data-role="bk-board"]';
+    assert.equal(await page.getAttribute(board, 'data-value'), '112');
+    for (let i = 0; i < 8; i++) await tap(page, '[data-role="add-o"]');   // 10 ones -> 1 ten
+    await tap(page, '[data-role="trade"]');
+    assert.equal(await page.getAttribute(board, 'data-value'), '120');
+    await tap(page, '[data-role="add-h"]');
+    for (let i = 0; i < 2; i++) await tap(page, '[data-role="sub-t"]');
+    for (let i = 0; i < 4; i++) await tap(page, '[data-role="add-o"]');
+    assert.equal(await page.getAttribute(board, 'data-value'), '204');
+    await tap(page, '[data-role="view-guess"]');
+    await tap(page, '[data-role="guess-430"]');
+    await tap(page, '[data-role="listen"]');
+    assert.equal(await page.getAttribute(board, 'data-revealed'), '1');
+  } else if (id === 's1-plants-animals') {
+    await listen(page);
+    await tap(page, '[data-role="water-right"]');
+    await tap(page, '[data-role="wait-days"]');
+    assert.match(await page.textContent('[data-role="msg-care"]'), /tươi xanh/);
+    await tap(page, '[data-role="tab-predict"]');
+    assert.ok(await page.isDisabled('[data-role="check-predict"]'), 'guess before checking');
+    await tap(page, '[data-role="guess-pale"]');
+    await tap(page, '[data-role="check-predict"]');
+  } else if (id === 's1-family-home') {
+    await listen(page);
+    await tap(page, '[data-item="bowl"]');
+    await tap(page, '[data-place="bedroom"]');   // wrong place: a hint, nothing put away
+    assert.match(await page.textContent('.kl-w-home .msg'), /Chưa hợp chỗ/);
+    await tap(page, '[data-place="kitchen"]');
+    await tap(page, '[data-item="pillow"]');
+    await tap(page, '[data-place="bedroom"]');
+    await tap(page, '[data-item="knife"]');
+    await tap(page, '[data-place="adult"]');
+    await tap(page, '[data-tab="predict"]');
+    await tap(page, '[data-guess="slow"]');
+    await tap(page, '[data-action="show"]');
+  } else if (id === 's1-healthy-body') {
+    await listen(page);
+    await tap(page, '[data-role="step-dry"]');   // nothing washed yet
+    assert.match(await page.textContent('[data-role="hb-msg"]'), /Tay chưa rửa/);
+    for (const step of ['wet', 'soap', 'rub', 'rinse', 'dry']) await tap(page, '[data-role="step-' + step + '"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="guess-soap"]');
+    await tap(page, '[data-role="pred-check"]');
+  } else if (id === 's1-community') {
+    await listen(page);
+    await tap(page, '[data-role="place-market"]');   // a cough: not the market
+    assert.match(await page.textContent('[data-role="cm-msg"]'), /chưa hợp/);
+    await tap(page, '[data-role="place-clinic"]');
+    await tap(page, '[data-role="next-need"]');
+    await tap(page, '[data-role="place-post"]');
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="guess-messy"]');
+    await tap(page, '[data-role="pred-check"]');
+  } else if (id === 's1-school') {
+    await listen(page);
+    await tap(page, '[data-place="yard"]');      // borrowing a book: not the playground
+    assert.match(await page.textContent('.kl-w-school .msg'), /Chưa đúng chỗ/);
+    await tap(page, '[data-place="library"]');
+    await tap(page, '[data-place="nurse"]');
+    await tap(page, '[data-tab="predict"]');
+    await tap(page, '[data-guess="stairs"]');
+    await tap(page, '[data-action="show"]');
+  } else if (id === 's1-road-safety') {
+    await listen(page);
+    await tap(page, '[data-role="act-cross"]');   // red light: nobody steps onto the road
+    assert.match(await page.textContent('[data-role="msg-cross"]'), /Chưa đi được/);
+    await tap(page, '[data-role="toggle-light"]');
+    await tap(page, '[data-role="act-cross"]');
+    assert.match(await page.textContent('[data-role="msg-cross"]'), /Đúng rồi/);
+    await tap(page, '[data-role="tab-predict"]');
+    await tap(page, '[data-role="guess-wait"]');
+    await tap(page, '[data-role="check-predict"]');
   } else if (id === 's1-sky') {
     await listen(page);
     const board = '[data-role="sky-board"]';
