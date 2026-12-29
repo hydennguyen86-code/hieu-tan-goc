@@ -197,8 +197,8 @@
        o('Thực quản mới là nơi hấp thụ hết tinh bột và thịt cá', 'The oesophagus absorbs all starch and meat', 'Thực quản chỉ là ống dẫn thức ăn từ miệng xuống dạ dày.', 'The oesophagus only carries food down to the stomach.'),
        o('Ruột già hấp thụ toàn bộ chất đạm trước khi thải ra', 'The large intestine absorbs all protein before waste leaves', 'Ruột già chủ yếu hấp thụ nước và tạo phân.', 'The large intestine mainly absorbs water and forms faeces.'),
        o('Tú nói đúng vì thức ăn vào dạ dày là xong tiêu hoá', 'Tu is right because digestion ends in the stomach', 'Thức ăn còn tiếp tục được tiêu hoá và hấp thụ kĩ ở ruột non.', 'Digestion and absorption continue mainly in the small intestine.')],
-      'Chất dinh dưỡng được tiêu hoá hoàn toàn và hấp thụ chủ yếu ở ruột non; ruột già hấp thụ phần lớn nước.',
-      'Nutrients are digested and absorbed mainly in the small intestine; the large intestine absorbs most water.',
+      'Chất dinh dưỡng được tiêu hoá hoàn toàn và hấp thụ chủ yếu ở ruột non; ruột già hấp thụ thêm phần nước còn lại.',
+      'Nutrients are digested and absorbed mainly in the small intestine; the large intestine takes up the water that is left.',
       'Ruột non hấp thụ phần lớn chất dinh dưỡng', 'The small intestine absorbs most nutrients'),
 
     q('sb2-err-fertiliser', 'find-error', 'err', 'b7-water-nutrients',
