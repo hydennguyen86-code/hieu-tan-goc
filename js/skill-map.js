@@ -1351,6 +1351,8 @@
     S('p8-pr-apply', 'p8-pressure', 'tăng, giảm áp suất trong đời sống và nối với khối lượng riêng', 'increasing or reducing pressure in daily life', 'p-sort a-ski a-pin a-density'),
     S('p8-lv-moment', 'p8-lever', 'moment lực và cánh tay đòn làm vật quay', 'moment of a force and lever arm', 'c-arm p-through p-double a-door'),
     S('p8-lv-balance', 'p8-lever', 'cân bằng đòn bẩy và ứng dụng đời sống', 'balancing levers and everyday applications', 'p-balance p-direction a-wheelbarrow p8-lev-whatif-left-closer p8-lev-apply-park-seesaw'),
+    S('p8-mc-why', 'p8-oar', 'vì sao cây chèo là đòn bẩy đổi lực lấy quãng đường và vì sao lưỡi chèo phải to bản', 'why an oar is a lever that trades force for distance and why its blade must be broad', 'p8mc-c1 p8mc-p1 p8mc-p2 p8mc-p3 p8mc-a1'),
+    S('p8-mc-act', 'p8-oar', 'tính lực ở lưỡi chèo, đọc bảng bốn cây chèo và chọn cách chèo cho đúng, an toàn', 'working out the force at the blade, reading a four-oar table and choosing how to row well and safely', 'p8mc-c2 p8mc-p4 p8mc-p5 p8mc-p6 p8mc-a2 p8mc-a3'),
     S('p8-cr-loop', 'p8-circuits', 'mạch điện kín, nguồn điện và công tắc', 'closed circuits, power source and switches', 'check-path one-contact torch power p8-cir-whatif-remove-bulb p8-cir-apply-led-polarity'),
     S('p8-cr-dir', 'p8-circuits', 'chiều dòng điện quy ước, kí hiệu mạch và chiều electron', 'conventional current, circuit symbols and electron flow', 'reverse symbol electrons'),
     S('p8-ch-transfer', 'p8-charges', 'nhiễm điện do cọ xát và sự dịch chuyển electron', 'charging by rubbing and electron transfer', 'p8ch-chk1 p8ch-p1 p8ch-a1 p8ch-a2'),
