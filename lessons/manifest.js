@@ -3318,6 +3318,18 @@ KL.defineManifest({
     { id: 'b11-doubleyolk', grade: 11, subject: 'biology', owner: 'Claude',
       title: { vi: 'Quả trứng có hai mặt trời', en: 'The egg with two suns' },
       ref: { vi: 'Sinh học 11 · Sinh sản ở động vật: trứng hai lòng đỏ (mở rộng)', en: 'Biology 11 · Animal reproduction: double-yolk eggs (extension)' },
-      prerequisites: ['b11-animal-repro'], related: ['b7-egg-incubator', 'b12-twins', 'b11-seahorse', 'b10-saltedegg'] }
+      prerequisites: ['b11-animal-repro'], related: ['b7-egg-incubator', 'b12-twins', 'b11-seahorse', 'b10-saltedegg'] },
+    { id: 'p12-bikepump', grade: 12, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Bơm xe mà phỏng tay', en: 'Burned by a bicycle pump' },
+      ref: { vi: 'Vật lí 12 · Nội năng: bơm xe đạp (mở rộng)', en: 'Physics 12 · Internal energy: the bicycle pump (extension)' },
+      prerequisites: ['p12-internal'], related: ['p12-ideal-gas', 'p12-boyle', 'p12-sparkplug', 'p12-heatpump'] },
+    { id: 'c10-pencil', grade: 10, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Vệt đen trên trang giấy', en: 'A black line on the page' },
+      ref: { vi: 'Hoá học 10 · Liên kết hoá học: than chì (mở rộng)', en: 'Chemistry 10 · Chemical bonds: graphite (extension)' },
+      prerequisites: ['c10-bonding'], related: ['c10-intermolecular', 'c10-hess', 'c11-ink', 'p12-bands'] },
+    { id: 'b11-seacucumber', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Trái dưa biết phụt ruột', en: 'The cucumber that spills its guts' },
+      ref: { vi: 'Sinh học 11 · Sinh trưởng và phát triển: hải sâm tái sinh (mở rộng)', en: 'Biology 11 · Growth and development: sea cucumber regeneration (extension)' },
+      prerequisites: ['b11-animal-growth'], related: ['b10-tail', 'b12-coral', 'b11-octopus', 'b11-digestion'] }
   ]
 });
