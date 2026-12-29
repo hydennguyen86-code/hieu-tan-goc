@@ -790,6 +790,13 @@
     'luyen-khoahoc4-bm-am-thanh': T({ 's4-so-vibrate': 's4-so-vibrate-de1 s4-so-vibrate-de2 s4-so-vibrate-tt1 s4-so-vibrate-tt2', 's4-so-travel': 's4-so-travel-de1 s4-so-travel-de2 s4-so-travel-tt1 s4-so-travel-tt2' }),
     'luyen-toan5-bm-hinh-tron': T({ 'm5-ci-round': 'm5-ci-round-de1 m5-ci-round-de2 m5-ci-round-tt1 m5-ci-round-tt2', 'm5-ci-area': 'm5-ci-area-de1 m5-ci-area-de2 m5-ci-area-tt1 m5-ci-area-tt2' }),
     'luyen-toan5-bm-the-tich': T({ 'm5-vo-count': 'm5-vo-count-de1 m5-vo-count-de2 m5-vo-count-tt1 m5-vo-count-tt2', 'm5-vo-real': 'm5-vo-real-de1 m5-vo-real-de2 m5-vo-real-tt1 m5-vo-real-tt2' }),
+    /* Bộ luyện thêm cho sáu bài Tự nhiên và Xã hội 1, phần 13 (tnxh1-bai-moi-10.js): mỗi kỹ năng thêm 2 câu. */
+    'luyen-tnxh1-bm-di-bo-an-toan-3': T({ 's1-rs-walk': 's1-rs-walk-tt5 s1-rs-walk-tt6', 's1-rs-cross': 's1-rs-cross-tt5 s1-rs-cross-tt6' }),
+    'luyen-tnxh1-bm-gia-dinh-3': T({ 's1-fh-care': 's1-fh-care-tt5 s1-fh-care-tt6', 's1-fh-safety': 's1-fh-safety-tt5 s1-fh-safety-tt6' }),
+    'luyen-tnxh1-bm-co-the-3': T({ 's1-hb-hygiene': 's1-hb-hygiene-tt5 s1-hb-hygiene-tt6', 's1-hb-habits': 's1-hb-habits-tt5 s1-hb-habits-tt6' }),
+    'luyen-tnxh1-bm-noi-em-song-3': T({ 's1-cm-places-jobs': 's1-cm-places-jobs-tt5 s1-cm-places-jobs-tt6', 's1-cm-care-customs': 's1-cm-care-customs-tt5 s1-cm-care-customs-tt6' }),
+    'luyen-tnxh1-bm-bo-phan-3': T({ 's1-bp-parts': 's1-bp-parts-tt5 s1-bp-parts-tt6', 's1-bp-team': 's1-bp-team-tt5 s1-bp-team-tt6' }),
+    'luyen-tnxh1-bm-giac-quan-3': T({ 's1-se-habits': 's1-se-habits-tt5 s1-se-habits-tt6', 's1-se-help': 's1-se-help-tt5 s1-se-help-tt6' }),
     /* Bộ luyện thêm cho bốn bài lớp 1, phần 12 (toan1-bai-moi-11.js, tnxh1-bai-moi-9.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-3': T({ 'm1-ms-fit': 'm1-ms-fit-tt5 m1-ms-fit-tt6', 'm1-ms-make': 'm1-ms-make-tt5 m1-ms-make-tt6' }),
     'luyen-tnxh1-bm-cay-con-vat-3': T({ 's1-pa-parts': 's1-pa-parts-tt5 s1-pa-parts-tt6', 's1-pa-care': 's1-pa-care-tt5 s1-pa-care-tt6' }),
