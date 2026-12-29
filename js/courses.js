@@ -242,7 +242,7 @@
       chapters: [
         { title: { vi: 'Chương 1 · Cấu tạo nguyên tử', en: 'Chapter 1 · Inside the atom' }, ids: ['c10-isotopes', 'c10-orbitals', 'c10-fireworks'] },
         { title: { vi: 'Chương 2 · Bảng tuần hoàn', en: 'Chapter 2 · The periodic table' }, ids: ['c10-periodic-table', 'c10-trends', 'c10-argon'] },
-        { title: { vi: 'Chương 3 · Liên kết hoá học', en: 'Chapter 3 · Chemical bonds' }, ids: ['c10-bonding', 'c10-intermolecular', 'c10-dryice'] },
+        { title: { vi: 'Chương 3 · Liên kết hoá học', en: 'Chapter 3 · Chemical bonds' }, ids: ['c10-bonding', 'c10-pencil', 'c10-intermolecular', 'c10-dryice'] },
         { title: { vi: 'Chương 4 · Phản ứng oxi hoá – khử', en: 'Chapter 4 · Redox reactions' }, ids: ['c10-redox', 'c10-electron-balance', 'c10-iodate', 'c10-whitening', 'c10-match'] },
         { title: { vi: 'Chương 5 · Năng lượng hoá học', en: 'Chapter 5 · Chemical energy' }, ids: ['c10-enthalpy', 'c10-hess', 'c10-glow'] },
         { title: { vi: 'Chương 6 · Tốc độ phản ứng', en: 'Chapter 6 · Reaction rate' }, ids: ['c10-rate', 'c10-catalyst'] },
@@ -292,7 +292,7 @@
       chapters: [
         { title: { vi: 'Chương 1 · Trao đổi chất và chuyển hoá năng lượng', en: 'Chapter 1 · Metabolism and energy' }, ids: ['b11-exchange', 'b11-hibernate', 'b11-plant-water', 'b11-minerals', 'b11-photosynthesis', 'b11-autumn', 'b11-pitcher', 'b11-respiration', 'b11-digestion', 'b11-appendix', 'b11-ulcer', 'b11-breathing', 'b11-asthma', 'b11-altitude', 'b11-circulation', 'b11-penguin', 'b11-ecg', 'b11-whale', 'b11-aed', 'b11-clotting', 'b11-leech', 'b11-nosebleed', 'b11-blood-pressure', 'b11-immunity', 'b11-horseshoecrab', 'b11-milk', 'b11-earwax', 'b11-blister', 'b11-bruise', 'b11-blood-match', 'b11-allergy', 'b11-tattoo', 'b11-excretion', 'b11-bone', 'b11-disc', 'b11-dialysis', 'b11-heatstroke', 'b11-camel'] },
         { title: { vi: 'Chương 2 · Cảm ứng', en: 'Chapter 2 · Responding to stimuli' }, ids: ['b11-plant-response', 'b11-nerve', 'b11-tears', 'b11-wrinkle', 'b11-hiccup', 'b11-synapse', 'b11-numb', 'b11-tickle', 'b11-jellyfish', 'b11-bat', 'b11-owl', 'b11-eel', 'b11-vision', 'b11-cataract', 'b11-cateye', 'b11-muscle', 'b11-goosebumps', 'b11-octopus', 'b11-mantis', 'b11-chameleon', 'b11-sleep', 'b11-sleepwalk', 'b11-yawn', 'b11-pain', 'b11-taste', 'b11-dognose', 'b11-carsick', 'b11-stress', 'b11-behavior', 'b11-migration'] },
-        { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-bamboo', 'b11-animal-growth', 'b11-snakeskin', 'b11-scoliosis', 'b11-acne'] },
+        { title: { vi: 'Chương 3 · Sinh trưởng và phát triển', en: 'Chapter 3 · Growth and development' }, ids: ['b11-plant-growth', 'b11-bamboo', 'b11-animal-growth', 'b11-seacucumber', 'b11-snakeskin', 'b11-scoliosis', 'b11-acne'] },
         { title: { vi: 'Chương 4 · Sinh sản', en: 'Chapter 4 · Reproduction' }, ids: ['b11-plant-repro', 'b11-animal-repro', 'b11-doubleyolk', 'b11-seahorse'] },
         { title: { vi: 'Chương 5 · Cơ thể là một thể thống nhất', en: 'Chapter 5 · The body as one whole' }, ids: ['b11-whole-body'] },
         { title: { vi: 'Chuyên đề · Dịch bệnh và an toàn thực phẩm', en: 'Special topic · Epidemics and food safety' }, ids: ['b11-epidemic', 'b11-food-safety'] }
@@ -300,7 +300,7 @@
     { id: 'vatly12', grade: 12, subjects: ['physics'], color: '#0369a1', soft: '#e0f2fe', icon: 'physics',
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 12', en: 'Grade 12 physics' },
       chapters: [
-        { title: { vi: 'Chương I · Vật lí nhiệt', en: 'Chapter I · Thermal physics' }, ids: ['p12-states', 'p12-internal', 'p12-temperature', 'p12-thermalcam', 'p12-heat-capacity', 'p12-latent', 'p12-cavitation', 'p12-mpemba', 'p12-airfryer', 'p12-geyser', 'p12-leidenfrost', 'p12-freezedry', 'p12-heatpump'] },
+        { title: { vi: 'Chương I · Vật lí nhiệt', en: 'Chapter I · Thermal physics' }, ids: ['p12-states', 'p12-internal', 'p12-bikepump', 'p12-temperature', 'p12-thermalcam', 'p12-heat-capacity', 'p12-latent', 'p12-cavitation', 'p12-mpemba', 'p12-airfryer', 'p12-geyser', 'p12-leidenfrost', 'p12-freezedry', 'p12-heatpump'] },
         { title: { vi: 'Chương II · Khí lí tưởng', en: 'Chapter II · Ideal gases' }, ids: ['p12-boyle', 'p12-charles', 'p12-runlantern', 'p12-balloon', 'p12-ideal-gas', 'p12-popcorn', 'p12-knuckle'] },
         { title: { vi: 'Chương III · Từ trường', en: 'Chapter III · Magnetic fields' }, ids: ['p12-magnetic-field', 'p12-magnetic-force', 'p12-neodymium', 'p12-ricecooker', 'p12-induction', 'p12-pickup', 'p12-eddybrake', 'p12-sparkplug', 'p12-ac', 'p12-transformer', 'p12-wireless', 'p12-metal-detector', 'p12-em-waves'] },
         { title: { vi: 'Chương IV · Vật lí hạt nhân', en: 'Chapter IV · Nuclear physics' }, ids: ['p12-nucleus', 'p12-binding', 'p12-radioactivity', 'p12-smokealarm', 'p12-nuclear-power'] },
