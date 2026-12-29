@@ -3234,6 +3234,18 @@ KL.defineManifest({
     { id: 'b12-cuckoo', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Đứa con to gấp mấy lần mẹ', en: 'The child several times its mother’s size' },
       ref: { vi: 'Sinh học 12 · Quần xã: chim đẻ nhờ (mở rộng)', en: 'Biology 12 · Communities: brood parasites (extension)' },
-      prerequisites: ['b12-community'], related: ['b12-darwin', 'b12-zebra', 'b12-foodweb', 'b11-behavior'] }
+      prerequisites: ['b12-community'], related: ['b12-darwin', 'b12-zebra', 'b12-foodweb', 'b11-behavior'] },
+    { id: 'p11-plasmaball', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Sợi sáng chạy theo ngón tay', en: 'The thread of light that follows a finger' },
+      ref: { vi: 'Vật lí 11 · Điện trường: quả cầu plasma (mở rộng)', en: 'Physics 11 · Electric fields: the plasma ball (extension)' },
+      prerequisites: ['p11-efield'], related: ['p11-lightningrod', 'p11-capacitor', 'p12-aurora', 'c10-argon'] },
+    { id: 'c12-softener', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Cái khăn cứng như bánh tráng', en: 'The towel as stiff as a cracker' },
+      ref: { vi: 'Hoá học 12 · Xà phòng và chất giặt rửa: nước xả vải (mở rộng)', en: 'Chemistry 12 · Soaps and detergents: fabric softener (extension)' },
+      prerequisites: ['c12-soap'], related: ['c12-ester', 'c12-hardwater', 'c12-fireproof', 'p10-surface'] },
+    { id: 'b11-autumn', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Ngọn đuốc giữa sân trường', en: 'The torch in the school yard' },
+      ref: { vi: 'Sinh học 11 · Quang hợp: lá đổi màu, rụng lá (mở rộng)', en: 'Biology 11 · Photosynthesis: autumn leaves (extension)' },
+      prerequisites: ['b11-photosynthesis'], related: ['b11-plant-water', 'b11-plant-growth', 'b11-minerals', 'c12-hydrangea'] }
   ]
 });
