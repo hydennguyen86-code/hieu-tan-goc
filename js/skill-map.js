@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 13 (toan4-bai-moi-13.js, toan5-bai-moi-13.js, khoahoc4-bai-moi-10.js, khoahoc5-bai-moi-10.js): mỗi kỹ năng thêm 4 câu. */
+    'luyen-toan4-bm-so-phan-so-2': T({ 'm4-cf-equal': 'm4-cf-equal-de3 m4-cf-equal-de4 m4-cf-equal-tt3 m4-cf-equal-tt4', 'm4-cf-compare': 'm4-cf-compare-de3 m4-cf-compare-de4 m4-cf-compare-tt3 m4-cf-compare-tt4' }),
+    'luyen-toan5-bm-dien-tich-2': T({ 'm5-ta-triangle': 'm5-ta-triangle-de3 m5-ta-triangle-de4 m5-ta-triangle-tt3 m5-ta-triangle-tt4', 'm5-ta-trapezium': 'm5-ta-trapezium-de3 m5-ta-trapezium-de4 m5-ta-trapezium-tt3 m5-ta-trapezium-tt4' }),
+    'luyen-khoahoc4-bm-trao-doi-2': T({ 's4-bx-diagram': 's4-bx-diagram-de3 s4-bx-diagram-de4 s4-bx-diagram-tt3 s4-bx-diagram-tt4', 's4-bx-apply': 's4-bx-apply-de3 s4-bx-apply-de4 s4-bx-apply-tt3 s4-bx-apply-tt4' }),
+    'luyen-khoahoc5-bm-cay-con-2': T({ 's5-np-seed': 's5-np-seed-de3 s5-np-seed-de4 s5-np-seed-tt3 s5-np-seed-tt4', 's5-np-parts': 's5-np-parts-de3 s5-np-parts-de4 s5-np-parts-tt3 s5-np-parts-tt4' }),
     /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 12 (toan4-bai-moi-12.js, toan5-bai-moi-12.js, khoahoc4-bai-moi-9.js, khoahoc5-bai-moi-9.js): mỗi kỹ năng thêm 4 câu. */
     'luyen-toan4-bm-bieu-do-cot-2': T({ 'm4-bc-read': 'm4-bc-read-de3 m4-bc-read-de4 m4-bc-read-tt3 m4-bc-read-tt4', 'm4-bc-compare': 'm4-bc-compare-de3 m4-bc-compare-de4 m4-bc-compare-tt3 m4-bc-compare-tt4' }),
     'luyen-toan5-bm-goi-hop-2': T({ 'm5-bs-net': 'm5-bs-net-de3 m5-bs-net-de4 m5-bs-net-tt3 m5-bs-net-tt4', 'm5-bs-area': 'm5-bs-area-de3 m5-bs-area-de4 m5-bs-area-tt3 m5-bs-area-tt4' }),
