@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài Toán 2, phần 8 (toan2-bai-moi-8.js): mỗi kỹ năng thêm 4 câu. */
+    'luyen-toan2-bm-tia-so-2': T({ 'm2-nl-read': 'm2-nl-read-de3 m2-nl-read-de4 m2-nl-read-tt3 m2-nl-read-tt4', 'm2-nl-next': 'm2-nl-next-de3 m2-nl-next-de4 m2-nl-next-tt3 m2-nl-next-tt4' }),
+    'luyen-toan2-bm-ten-goi-2': T({ 'm2-sp-sum': 'm2-sp-sum-de3 m2-sp-sum-de4 m2-sp-sum-tt3 m2-sp-sum-tt4', 'm2-sp-diff': 'm2-sp-diff-de3 m2-sp-diff-de4 m2-sp-diff-tt3 m2-sp-diff-tt4' }),
+    'luyen-toan2-bm-nhan-chia-2': T({ 'm2-tm-mul': 'm2-tm-mul-de3 m2-tm-mul-de4 m2-tm-mul-tt3 m2-tm-mul-tt4', 'm2-tm-div': 'm2-tm-div-de3 m2-tm-div-de4 m2-tm-div-tt3 m2-tm-div-tt4' }),
+    'luyen-toan2-bm-so-1000-2': T({ 'm2-nk-read': 'm2-nk-read-de3 m2-nk-read-de4 m2-nk-read-tt3 m2-nk-read-tt4', 'm2-nk-cmp': 'm2-nk-cmp-de3 m2-nk-cmp-de4 m2-nk-cmp-tt3 m2-nk-cmp-tt4' }),
     /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 18 (toan4-bai-moi-18.js, toan5-bai-moi-18.js, khoahoc5-bai-moi-15.js): mỗi kỹ năng thêm 4 câu. */
     'luyen-toan4-bm-giay-2': T({ 'm4-se-convert': 'm4-se-convert-de3 m4-se-convert-de4 m4-se-convert-tt3 m4-se-convert-tt4', 'm4-se-compare': 'm4-se-compare-de3 m4-se-compare-de4 m4-se-compare-tt3 m4-se-compare-tt4' }),
     'luyen-toan5-bm-khai-trien-2': T({ 'm5-ne-cube': 'm5-ne-cube-de3 m5-ne-cube-de4 m5-ne-cube-tt3 m5-ne-cube-tt4', 'm5-ne-box': 'm5-ne-box-de3 m5-ne-box-de4 m5-ne-box-tt3 m5-ne-box-tt4' }),
