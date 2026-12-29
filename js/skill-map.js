@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 9 (toan4-bai-moi-9.js, toan5-bai-moi-9.js): mỗi kỹ năng 4 câu. */
+    'luyen-toan4-bm-day-so-lieu': T({ 'm4-ds-read': 'm4-ds-read-de1 m4-ds-read-de2 m4-ds-read-tt1 m4-ds-read-tt2', 'm4-ds-order': 'm4-ds-order-de1 m4-ds-order-de2 m4-ds-order-tt1 m4-ds-order-tt2' }),
+    'luyen-toan4-bm-giay': T({ 'm4-se-convert': 'm4-se-convert-de1 m4-se-convert-de2 m4-se-convert-tt1 m4-se-convert-tt2', 'm4-se-compare': 'm4-se-compare-de1 m4-se-compare-de2 m4-se-compare-tt1 m4-se-compare-tt2' }),
+    'luyen-toan5-bm-khai-trien': T({ 'm5-ne-cube': 'm5-ne-cube-de1 m5-ne-cube-de2 m5-ne-cube-tt1 m5-ne-cube-tt2', 'm5-ne-box': 'm5-ne-box-de1 m5-ne-box-de2 m5-ne-box-tt1 m5-ne-box-tt2' }),
+    'luyen-toan5-bm-tong-ti': T({ 'm5-sr-solve': 'm5-sr-solve-de1 m5-sr-solve-de2 m5-sr-solve-tt1 m5-sr-solve-tt2', 'm5-sr-reason': 'm5-sr-reason-de1 m5-sr-reason-de2 m5-sr-reason-tt1 m5-sr-reason-tt2' }),
     /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 8 (toan4-bai-moi-8.js, toan5-bai-moi-8.js, khoahoc4-bai-moi-6.js): mỗi kỹ năng thêm 4 câu, tiếp theo phần 1. */
     'luyen-toan4-bm-cong-phan-so-2': T({ 'm4-af-same': 'm4-af-same-de3 m4-af-same-de4 m4-af-same-tt3 m4-af-same-tt4', 'm4-af-diff': 'm4-af-diff-de3 m4-af-diff-de4 m4-af-diff-tt3 m4-af-diff-tt4' }),
     'luyen-toan5-bm-hinh-tron-2': T({ 'm5-ci-round': 'm5-ci-round-de3 m5-ci-round-de4 m5-ci-round-tt3 m5-ci-round-tt4', 'm5-ci-area': 'm5-ci-area-de3 m5-ci-area-de4 m5-ci-area-tt3 m5-ci-area-tt4' }),
