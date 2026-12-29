@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 2, phần 12 (tnxh2-bai-moi-8.js): mỗi kỹ năng thêm 4 câu. */
+    'luyen-tnxh2-bm-xuong-co-2': T({ 's2-bm-structure': 's2-bm-structure-de3 s2-bm-structure-de4 s2-bm-structure-tt3 s2-bm-structure-tt4', 's2-bm-muscles': 's2-bm-muscles-de3 s2-bm-muscles-de4 s2-bm-muscles-tt3 s2-bm-muscles-tt4' }),
+    'luyen-tnxh2-bm-hit-tho-2': T({ 's2-br-air': 's2-br-air-de3 s2-br-air-de4 s2-br-air-tt3 s2-br-air-tt4', 's2-br-care': 's2-br-care-de3 s2-br-care-de4 s2-br-care-tt3 s2-br-care-tt4' }),
+    'luyen-tnxh2-bm-nuoc-tieu-2': T({ 's2-ur-organs': 's2-ur-organs-de3 s2-ur-organs-de4 s2-ur-organs-tt3 s2-ur-organs-tt4', 's2-ur-care': 's2-ur-care-de3 s2-ur-care-de4 s2-ur-care-tt3 s2-ur-care-tt4' }),
+    'luyen-tnxh2-bm-gia-dinh-2': T({ 's2-fw-generations': 's2-fw-generations-de3 s2-fw-generations-de4 s2-fw-generations-tt3 s2-fw-generations-tt4', 's2-fw-work-share': 's2-fw-work-share-de3 s2-fw-work-share-de4 s2-fw-work-share-tt3 s2-fw-work-share-tt4' }),
     /* Bộ luyện cho bốn bài lớp 2, phần 11 (toan2-bai-moi-11.js, tnxh2-bai-moi-7.js): mỗi kỹ năng thêm 4 câu. */
     'luyen-toan2-bm-ten-nhan-chia-2': T({ 'm2-tp-mul': 'm2-tp-mul-de3 m2-tp-mul-de4 m2-tp-mul-tt3 m2-tp-mul-tt4', 'm2-tp-div': 'm2-tp-div-de3 m2-tp-div-de4 m2-tp-div-tt3 m2-tp-div-tt4' }),
     'luyen-toan2-bm-uoc-luong-2': T({ 'm2-et-estimate': 'm2-et-estimate-de3 m2-et-estimate-de4 m2-et-estimate-tt3 m2-et-estimate-tt4', 'm2-et-sense': 'm2-et-sense-de3 m2-et-sense-de4 m2-et-sense-tt3 m2-et-sense-tt4' }),
