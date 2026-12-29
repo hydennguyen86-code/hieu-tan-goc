@@ -159,4 +159,33 @@ D['s4-body-exchange'] = async function (page) {
   await waitAll(page, 's4-body-exchange', ['t-animal', 't-plant', 't-predict']);
 };
 
+// A clumsy order first, the round pairs next; one wrong product at the cut; then a wrong guess about swapping
+D['m4-smart-calc'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['card-0', 'card-1', 'card-0', 'card-1', 'card-0', 'card-1', 'pairs-reset', 'card-0', 'card-2', 'card-1', 'card-2', 'card-0', 'card-1']);
+  await waitTask(page, 't-pairs');
+  const pick = async (side, value) => page.locator('[data-role^="' + side + '-"]', { hasText: new RegExp('^' + value + '$') }).click();
+  await go(['mode-rect']);
+  await pick('left', 36);
+  await pick('right', 54);
+  await pick('left', 30);
+  await waitTask(page, 't-rect');
+  await go(['mode-predict', 'pred-plus']);
+  await waitAll(page, 'm4-smart-calc', ['t-pairs', 't-rect', 't-predict']);
+};
+
+// Ten rows and a wrong total, then the right one; a unit too small, three objects; then a wrong guess
+D['m4-area-units'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['tile-add', 'tile-add', 'tile-fill']);
+  const total = async (value) => page.locator('[data-role^="total-"]', { hasText: new RegExp('^' + value + '$') }).click();
+  await total(20);
+  await total(100);
+  await waitTask(page, 't-tile');
+  await go(['mode-unit', 'unit-3', 'unit-0', 'obj-2', 'unit-2', 'obj-5', 'unit-3']);
+  await waitTask(page, 't-unit');
+  await go(['mode-predict', 'pred-smaller']);
+  await waitAll(page, 'm4-area-units', ['t-tile', 't-unit', 't-predict']);
+};
+
 module.exports = D;
