@@ -634,6 +634,16 @@
     'luyen-sinhhoc6-kh-phan-loai': T({ 'b6-cf-ranks': 'b6-cf-ranks-tt5 b6-cf-ranks-tt6', 'b6-cf-kingdoms': 'b6-cf-kingdoms-tt5 b6-cf-kingdoms-tt6', 'b6-cf-key': 'b6-cf-key-tt5 b6-cf-key-tt6', 'b6-or-cells': 'b6-or-cells-tt5 b6-or-cells-tt6', 'b6-or-levels': 'b6-or-levels-tt5 b6-or-levels-tt6' }),
     'luyen-sinhhoc6-kh-vi-sinh-vat': T({ 'b6-ba-structure': 'b6-ba-structure-tt5 b6-ba-structure-tt6', 'b6-ba-roles': 'b6-ba-roles-tt5 b6-ba-roles-tt6', 'b6-vi-structure': 'b6-vi-structure-tt5 b6-vi-structure-tt6', 'b6-vi-roles': 'b6-vi-roles-tt5 b6-vi-roles-tt6', 'b6-pf-protists': 'b6-pf-protists-tt5 b6-pf-protists-tt6', 'b6-pf-fungi': 'b6-pf-fungi-tt5 b6-pf-fungi-tt6', 'b6-lm-yoghurt': 'b6-lm-yoghurt-tt5 b6-lm-yoghurt-tt6', 'b6-lm-observe': 'b6-lm-observe-tt5 b6-lm-observe-tt6' }),
     'luyen-sinhhoc6-kh-cay-con-vat': T({ 'b6-pl-groups': 'b6-pl-groups-tt5 b6-pl-groups-tt6', 'b6-pl-roles': 'b6-pl-roles-tt5 b6-pl-roles-tt6', 'b6-an-groups': 'b6-an-groups-tt5 b6-an-groups-tt6', 'b6-an-roles': 'b6-an-roles-tt5 b6-an-roles-tt6', 'b6-bd-what': 'b6-bd-what-tt5 b6-bd-what-tt6', 'b6-bd-protect': 'b6-bd-protect-tt5 b6-bd-protect-tt6', 'b6-lf-groups': 'b6-lf-groups-tt5 b6-lf-groups-tt6', 'b6-lf-fieldwork': 'b6-lf-fieldwork-tt5 b6-lf-fieldwork-tt6' }),
+    /* Bộ luyện cho bốn bài lớp 2 mới, phần 6 (toan2-, tnxh2-bai-moi-6.js): mỗi kỹ năng 4 câu. */
+    'luyen-toan2-bm-diem-duong': T({ 'm2-pt-identify': 'm2-pt-identify-de1 m2-pt-identify-de2 m2-pt-identify-tt1 m2-pt-identify-tt2', 'm2-pt-collinear': 'm2-pt-collinear-de1 m2-pt-collinear-de2 m2-pt-collinear-tt1 m2-pt-collinear-tt2' }),
+    'luyen-toan2-bm-ten-nhan-chia': T({ 'm2-tp-mul': 'm2-tp-mul-de1 m2-tp-mul-de2 m2-tp-mul-tt1 m2-tp-mul-tt2', 'm2-tp-div': 'm2-tp-div-de1 m2-tp-div-de2 m2-tp-div-tt1 m2-tp-div-tt2' }),
+    'luyen-tnxh2-bm-giu-noi-song': T({ 's2-hc-impact': 's2-hc-impact-de1 s2-hc-impact-de2 s2-hc-impact-tt1 s2-hc-impact-tt2', 's2-hc-action': 's2-hc-action-de1 s2-hc-action-de2 s2-hc-action-tt1 s2-hc-action-tt2' }),
+    'luyen-tnxh2-bm-giao-thong': T({ 's2-tr-classify': 's2-tr-classify-de1 s2-tr-classify-de2 s2-tr-classify-tt1 s2-tr-classify-tt2', 's2-tr-choose': 's2-tr-choose-de1 s2-tr-choose-de2 s2-tr-choose-tt1 s2-tr-choose-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 2 mới, phần 5 (toan2-, tnxh2-bai-moi-5.js): mỗi kỹ năng 4 câu. */
+    'luyen-toan2-bm-tia-so': T({ 'm2-nl-read': 'm2-nl-read-de1 m2-nl-read-de2 m2-nl-read-tt1 m2-nl-read-tt2', 'm2-nl-next': 'm2-nl-next-de1 m2-nl-next-de2 m2-nl-next-tt1 m2-nl-next-tt2' }),
+    'luyen-toan2-bm-ten-goi': T({ 'm2-sp-sum': 'm2-sp-sum-de1 m2-sp-sum-de2 m2-sp-sum-tt1 m2-sp-sum-tt2', 'm2-sp-diff': 'm2-sp-diff-de1 m2-sp-diff-de2 m2-sp-diff-tt1 m2-sp-diff-tt2' }),
+    'luyen-tnxh2-bm-nha-sach': T({ 's2-hs-poison': 's2-hs-poison-de1 s2-hs-poison-de2 s2-hs-poison-tt1 s2-hs-poison-tt2', 's2-hs-clean': 's2-hs-clean-de1 s2-hs-clean-de2 s2-hs-clean-tt1 s2-hs-clean-tt2' }),
+    'luyen-tnxh2-bm-su-kien': T({ 's2-ev-purpose': 's2-ev-purpose-de1 s2-ev-purpose-de2 s2-ev-purpose-tt1 s2-ev-purpose-tt2', 's2-ev-safety': 's2-ev-safety-de1 s2-ev-safety-de2 s2-ev-safety-tt1 s2-ev-safety-tt2' }),
     /* Bộ luyện cho bốn bài lớp 2 mới, phần 4 (toan2-, tnxh2-bai-moi-4.js): mỗi kỹ năng 4 câu. */
     'luyen-toan2-bm-cong-tru-1000': T({ 'm2-at-add': 'm2-at-add-de1 m2-at-add-de2 m2-at-add-tt1 m2-at-add-tt2', 'm2-at-sub': 'm2-at-sub-de1 m2-at-sub-de2 m2-at-sub-tt1 m2-at-sub-tt2' }),
     'luyen-toan2-bm-tien': T({ 'm2-mo-read': 'm2-mo-read-de1 m2-mo-read-de2 m2-mo-read-tt1 m2-mo-read-tt2', 'm2-mo-count': 'm2-mo-count-de1 m2-mo-count-de2 m2-mo-count-tt1 m2-mo-count-tt2' }),
@@ -644,6 +654,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 1 mới, phần 4 (toan1-, tnxh1-bai-moi-4.js): mỗi kỹ năng 2 câu. */
+    'luyen-toan1-bm-khoi': T({ 'm1-so-identify': 'm1-so-identify-tt1 m1-so-identify-tt2', 'm1-so-count': 'm1-so-count-tt1 m1-so-count-tt2' }),
+    'luyen-toan1-bm-loi-van': T({ 'm1-wp-choose': 'm1-wp-choose-tt1 m1-wp-choose-tt2', 'm1-wp-answer': 'm1-wp-answer-tt1 m1-wp-answer-tt2' }),
+    'luyen-tnxh1-bm-thoi-tiet': T({ 's1-we-observe': 's1-we-observe-tt1 s1-we-observe-tt2', 's1-we-prepare': 's1-we-prepare-tt1 s1-we-prepare-tt2' }),
+    'luyen-tnxh1-bm-bo-phan': T({ 's1-bp-parts': 's1-bp-parts-tt1 s1-bp-parts-tt2', 's1-bp-team': 's1-bp-team-tt1 s1-bp-team-tt2' }),
     /* Bộ luyện cho bốn bài lớp 1 mới, phần 3 (toan1-, tnxh1-bai-moi-3.js): mỗi kỹ năng 2 câu. */
     'luyen-toan1-bm-do-dai': T({ 'm1-lc-compare': 'm1-lc-compare-tt1 m1-lc-compare-tt2', 'm1-lc-ruler': 'm1-lc-ruler-tt1 m1-lc-ruler-tt2' }),
     'luyen-toan1-bm-vi-tri': T({ 'm1-ps-grid': 'm1-ps-grid-tt1 m1-ps-grid-tt2', 'm1-ps-order': 'm1-ps-order-tt1 m1-ps-order-tt2' }),
@@ -2072,7 +2087,11 @@
     S('m1-lc-compare', 'm1-length-cm', 'so sánh độ dài: xếp bằng đầu, dùng cùng đơn vị', 'comparing lengths: line up ends, use the same unit', 'w-align p-whatif p-compare a-box'),
     S('m1-lc-ruler', 'm1-length-cm', 'đo độ dài theo cm từ vạch 0', 'measuring in cm from the 0 mark', 'w-read p-measure p-error a-ruler-edge'),
     S('m1-ps-grid', 'm1-position', 'nói đúng trên, dưới, trái, phải so với một vật', 'saying above, below, left and right of something', 'w-leftright p-above-below p-relative a-desk'),
-    S('m1-ps-order', 'm1-position', 'nói đúng trước, sau, ở giữa trong một hàng', 'saying in front, behind and between in a line', 'w-between p-error p-whatif a-queue')
+    S('m1-ps-order', 'm1-position', 'nói đúng trước, sau, ở giữa trong một hàng', 'saying in front, behind and between in a line', 'w-between p-error p-whatif a-queue'),
+    S('m1-so-identify', 'm1-solids', 'nhận ra khối lập phương, khối hộp chữ nhật', 'recognising cubes and cuboids', 'w-cube-vs-flat w-cuboid-pick p-size-err p-turn-whatif a-gift-box a-pencil-box'),
+    S('m1-so-count', 'm1-solids', 'đếm khối trong hình ghép', 'counting cubes in a stack', 'p-count-cubes p-connect-count'),
+    S('m1-wp-choose', 'm1-word-problems', 'chọn phép cộng hay phép trừ cho bài toán', 'choosing to add or subtract', 'w-what-asked w-pick-op p-trap-word a-books-20'),
+    S('m1-wp-answer', 'm1-word-problems', 'tính và trả lời đúng điều được hỏi', 'working out and answering what is asked', 'p-error-answer p-compute-10 p-connect-bond a-stickers-20')
   ];
   var toan2 = [
     S('m2-a20-add', 'm2-add-sub-20', 'cộng qua 10 bằng cách lấp đủ 10', 'adding across 10 by making 10', 'w-nine p-split p-nine p-teen a-eggs'),
@@ -2100,7 +2119,15 @@
     S('m2-at-add', 'm2-add-sub-1000', 'đặt tính, cộng trong phạm vi 1 000 và ước lượng', 'column addition within 1,000 and estimating', 'w-add p-whatif p-align p-est a-garden'),
     S('m2-at-sub', 'm2-add-sub-1000', 'trừ trong phạm vi 1 000, đổi 1 chục thành 10 đơn vị', 'subtracting within 1,000, swapping 1 ten for 10 ones', 'w-sub p-error a-chairs'),
     S('m2-mo-read', 'm2-money', 'đọc giá trị tờ tiền và so sánh hai nhóm tiền', 'reading note values and comparing two groups of money', 'w-read p-error p-compare a-found'),
-    S('m2-mo-count', 'm2-money', 'cộng và đổi tiền ngang giá trong phạm vi 1 000 đồng', 'adding and swapping equal money within 1,000 dong', 'w-swap p-whatif p-swap2 a-toyshop')
+    S('m2-mo-count', 'm2-money', 'cộng và đổi tiền ngang giá trong phạm vi 1 000 đồng', 'adding and swapping equal money within 1,000 dong', 'w-swap p-whatif p-swap2 a-toyshop'),
+    S('m2-nl-read', 'm2-number-line', 'đọc tia số: xem mỗi vạch hơn nhau mấy, bên phải lớn hơn', 'reading number lines: find the step, right means larger', 'p-step-5 p-connect-10'),
+    S('m2-nl-next', 'm2-number-line', 'tìm số liền trước, số liền sau', 'finding the numbers just before and just after', 'w-prev-basic w-next-basic p-find-err p-whatif-ten a-book-page a-cinema-seat'),
+    S('m2-sp-sum', 'm2-sum-parts', 'dùng đúng tên số hạng và tổng', 'using the names addend and sum', 'w-find-sum p-whatif-addend p-connect-word'),
+    S('m2-sp-diff', 'm2-sum-parts', 'dùng đúng tên số bị trừ, số trừ và hiệu', 'using the names minuend, subtrahend and difference', 'w-pick-diff-expr p-find-err p-compute-diff a-basket-subtrahend a-sticks-diff'),
+    S('m2-pt-identify', 'm2-points-lines', 'phân biệt đoạn thẳng, đường thẳng, đường cong', 'telling segments, straight lines and curves apart', 'w-seg p1 p3 a2'),
+    S('m2-pt-collinear', 'm2-points-lines', 'nhận ra ba điểm thẳng hàng', 'spotting three points in one line', 'w-col p2 p4 a1'),
+    S('m2-tp-mul', 'm2-times-parts', 'dùng đúng tên thừa số và tích', 'using the names factor and product', 'w-mul p1 p4 a2'),
+    S('m2-tp-div', 'm2-times-parts', 'dùng đúng tên số bị chia, số chia và thương', 'using the names dividend, divisor and quotient', 'w-div p2 p3 a1')
   ];
   var tnxh2 = [
     S('s2-hb-home', 's2-habitats', 'con vật, cây hợp với nơi sống', 'how living things fit their homes', 'w-duck-feet p-water-plant p-crab p-both'),
@@ -2124,7 +2151,11 @@
     S('s2-hs-poison', 's2-home-safety', 'phòng tránh ngộ độc trong nhà', 'preventing poisoning at home', 'w-medicine p-whatif p-connect-1 a-swallow'),
     S('s2-hs-clean', 's2-home-safety', 'giữ nhà sạch và ăn uống an toàn', 'keeping home clean and food safe', 'w-clean p-error p-connect-2 a-kitchen'),
     S('s2-ev-purpose', 's2-school-events', 'biết mục đích sự kiện và việc cần chuẩn bị', 'knowing what events are for and what to prepare', 'w-purpose p-connect-1 p-connect-2 a-school-diff'),
-    S('s2-ev-safety', 's2-school-events', 'giữ an toàn khi dự sự kiện đông người', 'staying safe at busy events', 'w-lost p-error p-whatif a-wheelchair')
+    S('s2-ev-safety', 's2-school-events', 'giữ an toàn khi dự sự kiện đông người', 'staying safe at busy events', 'w-lost p-error p-whatif a-wheelchair'),
+    S('s2-hc-impact', 's2-habitat-care', 'nhận ra việc làm hại hay giữ nơi sống', 'telling what harms or helps habitats', 'w-harm w-pesticide p1 p3'),
+    S('s2-hc-action', 's2-habitat-care', 'chọn việc làm đúng cho cây và con vật', 'choosing the right thing to do for plants and animals', 'p2 p4 a1 a2'),
+    S('s2-tr-classify', 's2-transport', 'xếp phương tiện vào đúng loại đường', 'matching vehicles to their routes', 'w-bridge p1 p2'),
+    S('s2-tr-choose', 's2-transport', 'chọn phương tiện, nơi đón khách hợp chuyến đi', 'choosing vehicles and boarding places for a trip', 'w-station p3 p4 a1 a2')
   ];
   var tnxh1 = [
     S('s1-sn-organs', 's1-senses', 'nhận biết năm giác quan và bộ phận tương ứng', 'identifying the five senses and their organs', 'w-bell w-still p-blocked-nose p-covered-ears'),
@@ -2142,7 +2173,11 @@
     S('s1-hb-hygiene', 's1-healthy-body', 'rửa tay bằng xà phòng và đánh răng đúng lúc', 'washing hands with soap and brushing teeth at the right times', 'w-when w-teeth p-error p-brush-time a-eat'),
     S('s1-hb-habits', 's1-healthy-body', 'ăn nhiều loại thức ăn, ngủ đủ, hỏi trước khi ăn món lạ', 'eating varied food, sleeping enough, asking before new food', 'p-food p-whatif a-allergy'),
     S('s1-cm-places-jobs', 's1-community', 'nơi chung quanh nhà và việc của mọi người ở đó', 'shared places near home and the jobs people do there', 'w-place p-jobs p-rural'),
-    S('s1-cm-care-customs', 's1-community', 'giữ sạch nơi chung, đón Tết và cách làm khi bị lạc', 'keeping shared places clean, celebrating Tet and what to do when lost', 'w-clean p-error p-whatif a-lost a-tet')
+    S('s1-cm-care-customs', 's1-community', 'giữ sạch nơi chung, đón Tết và cách làm khi bị lạc', 'keeping shared places clean, celebrating Tet and what to do when lost', 'w-clean p-error p-whatif a-lost a-tet'),
+    S('s1-we-observe', 's1-weather', 'nhận ra thời tiết và lúc thời tiết đổi', 'spotting the weather and when it changes', 'w-wind w-clouds p-change p-forecast'),
+    S('s1-we-prepare', 's1-weather', 'chọn đồ và giữ an toàn theo thời tiết', 'choosing gear and staying safe in the weather', 'p-cloudy-water p-plan a-shade a-thunder'),
+    S('s1-bp-parts', 's1-body-parts', 'gọi đúng tên và việc của từng bộ phận', 'naming body parts and what they do', 'c1 c2 p1 p2'),
+    S('s1-bp-team', 's1-body-parts', 'nhiều bộ phận phối hợp, mỗi người mỗi khác', 'body parts working together, and everyone being different', 'p3 p4 a1 a2')
   ];
   var tnxh3 = [
     S('s3-pp-parts', 's3-plant-parts', 'chức năng của rễ, thân, lá, hoa, quả, hạt', 'jobs of roots, stem, leaves, flowers, fruit and seeds', 'c-roots c-minerals p-jobs p-water-path p-roots'),
