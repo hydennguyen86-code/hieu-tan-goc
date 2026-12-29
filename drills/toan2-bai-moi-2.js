@@ -59,6 +59,11 @@
         var px = d.chang.map(function (c) { return Math.max(low, len(c) / free * w); }), over = px.reduce(function (a, b) { return a + b; }, 0) - w;
         if (over > 0) px = px.map(function (p) { return p === Math.max.apply(null, px) ? p - over : p; });
         s += sw(16, y, d.ten, 'start');
+        if (h.gap) { // đường gấp khúc: các đoạn lên xuống xen kẽ, độ dài vẽ theo số đo
+          px.forEach(function (p, k) { var a = y + (k % 2 ? 48 : 92), b = y + (k % 2 ? 92 : 48), q = x + Math.sqrt(p * p - 44 * 44); s += ln(x, a, q, b, i ? '#d97706' : '#16a34a', 6, ' data-part="leg"') + sw((x + q) / 2, y + 42, d.chang[k]); x = q; });
+          x = 24; s += dot(x, y + 92, 6, '#ffffff'); px.forEach(function (p, k) { x += Math.sqrt(p * p - 44 * 44); s += dot(x, y + (k % 2 ? 92 : 48), 6, '#ffffff'); });
+          y += 128; return;
+        }
         d.chang.forEach(function (c, k) { s += ln(x, y + 48, x + px[k], y + 48, i ? '#d97706' : '#16a34a', 6, ' data-part="leg"') + sw(x + px[k] / 2, y + 36, c); x += px[k]; });
         x = 24; s += dot(x, y + 48, 8, '#ffffff'); px.forEach(function (p, k) { x += p; s += dot(x, y + 48, k === px.length - 1 ? 9 : 6, k === px.length - 1 ? RED : '#ffffff'); });
         y += 92;
@@ -163,7 +168,7 @@
           [{"vi":"20 cm","en":"20 cm","loi":{"vi":"Con nhìn lại hình xem đã cộng đủ cả ba đoạn thẳng hay còn sót đoạn nào.","en":"Check the picture to see whether you added all three segments or missed one."}},
             {"vi":"19 cm","en":"19 cm","loi":{"vi":"Đường gấp khúc trong hình có mấy đoạn nối tiếp? Con cộng từng đoạn một nhé.","en":"How many joined segments are in the picture? Add them one by one."}}],
           {"vi":"Cộng cả ba đoạn thẳng: 9 + 11 + 8 = 28 cm.","en":"Adding all three segments: 9 + 11 + 8 = 28 cm."},
-          {"loai":"duong","duong":[{"ten":{"vi":"Đường gấp khúc","en":"Bent line"},"chang":[{"vi":"9 cm","en":"9 cm"},{"vi":"11 cm","en":"11 cm"},{"vi":"8 cm","en":"8 cm"}]}],"alt":{"vi":"Đường gấp khúc gồm ba đoạn thẳng nối tiếp dài 9 cm, 11 cm và 8 cm.","en":"Bent line of three joined segments: 9 cm, 11 cm and 8 cm."}}),
+          {"loai":"duong","gap":true,"duong":[{"ten":{"vi":"Đường gấp khúc","en":"Bent line"},"chang":[{"vi":"9 cm","en":"9 cm"},{"vi":"11 cm","en":"11 cm"},{"vi":"8 cm","en":"8 cm"}]}],"alt":{"vi":"Đường gấp khúc gồm ba đoạn thẳng nối tiếp dài 9 cm, 11 cm và 8 cm.","en":"Bent line of three joined segments: 9 cm, 11 cm and 8 cm."}}),
         q("m2-ls-lines-de2", "m2-lines-solids", 2,
           {"vi":"Nhìn bảng mô tả các hình, hình nào là hình tứ giác?","en":"Looking at the table of shapes, which one is a quadrilateral?"},
           {"vi":"Hình 3","en":"Shape 3"},
@@ -184,7 +189,7 @@
           [{"vi":"37 cm","en":"37 cm","loi":{"vi":"Bỏ bớt đoạn cuối thì đường gấp khúc chỉ còn lại mấy đoạn thẳng thôi nhỉ?","en":"After removing the last segment, how many segments are left to add?"}},
             {"vi":"21 cm","en":"21 cm","loi":{"vi":"Con nhìn kỹ xem đoạn nào bị bỏ đi và còn lại hai đoạn dài bao nhiêu.","en":"Check carefully which segment is removed and the lengths of the two left."}}],
           {"vi":"Bỏ đoạn cuối 9 cm, còn hai đoạn 16 cm và 12 cm nên dài 16 + 12 = 28 cm.","en":"Removing the 9 cm part leaves 16 cm and 12 cm, so 16 + 12 = 28 cm."},
-          {"loai":"duong","duong":[{"ten":{"vi":"Đoạn dây gấp","en":"Bent wire"},"chang":[{"vi":"16 cm","en":"16 cm"},{"vi":"12 cm","en":"12 cm"},{"vi":"9 cm","en":"9 cm"}]}],"alt":{"vi":"Đường gấp khúc bằng dây gồm ba đoạn dài 16 cm, 12 cm và 9 cm.","en":"Bent wire of three segments: 16 cm, 12 cm and 9 cm."}}),
+          {"loai":"duong","gap":true,"duong":[{"ten":{"vi":"Đoạn dây gấp","en":"Bent wire"},"chang":[{"vi":"16 cm","en":"16 cm"},{"vi":"12 cm","en":"12 cm"},{"vi":"9 cm","en":"9 cm"}]}],"alt":{"vi":"Đường gấp khúc bằng dây gồm ba đoạn dài 16 cm, 12 cm và 9 cm.","en":"Bent wire of three segments: 16 cm, 12 cm and 9 cm."}}),
         q("m2-ls-solids-de1", "m2-lines-solids", 1,
           {"vi":"Nhìn bảng mô tả mặt đáy, đồ vật nào có dạng khối trụ?","en":"Looking at the table of bases, which object is shaped like a cylinder?"},
           {"vi":"Hộp chè","en":"The tea tin"},

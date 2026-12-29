@@ -77,6 +77,11 @@
         var px = d.chang.map(function (c) { return Math.max(low, len(c) / free * w); }), over = px.reduce(function (a, b) { return a + b; }, 0) - w;
         if (over > 0) px = px.map(function (p) { return p === Math.max.apply(null, px) ? p - over : p; });
         s += sw(16, y, d.ten, 'start');
+        if (h.gap) { // đường gấp khúc: các đoạn lên xuống xen kẽ, độ dài vẽ theo số đo
+          px.forEach(function (p, k) { var a = y + (k % 2 ? 48 : 92), b = y + (k % 2 ? 92 : 48), q = x + Math.sqrt(p * p - 44 * 44); s += ln(x, a, q, b, i ? '#d97706' : '#16a34a', 6, ' data-part="leg"') + sw((x + q) / 2, y + 42, d.chang[k]); x = q; });
+          x = 24; s += dot(x, y + 92, 6, '#ffffff'); px.forEach(function (p, k) { x += Math.sqrt(p * p - 44 * 44); s += dot(x, y + (k % 2 ? 92 : 48), 6, '#ffffff'); });
+          y += 128; return;
+        }
         d.chang.forEach(function (c, k) { s += ln(x, y + 48, x + px[k], y + 48, i ? '#d97706' : '#16a34a', 6, ' data-part="leg"') + sw(x + px[k] / 2, y + 36, c); x += px[k]; });
         x = 24; s += dot(x, y + 48, 8, '#ffffff'); px.forEach(function (p, k) { x += p; s += dot(x, y + 48, k === px.length - 1 ? 9 : 6, k === px.length - 1 ? RED : '#ffffff'); });
         y += 92;
@@ -189,14 +194,14 @@
           [{"vi":"11 cm","en":"11 cm","loi":{"vi":"M có thêm một đoạn, nhưng các đoạn khác có dài bằng nhau không?","en":"M has one more part. But are the other parts the same length?"}},
             {"vi":"40 cm","en":"40 cm","loi":{"vi":"Đó là cả đường M. Con so với đường N xem hơn mấy.","en":"That is all of line M. How much more is it than line N?"}}],
           {"vi":"M: 13 + 16 + 11 = 40 cm. N: 22 + 15 = 37 cm. Hơn 40 − 37 = 3 cm.","en":"M: 13 + 16 + 11 = 40 cm. N: 22 + 15 = 37 cm. M is 40 − 37 = 3 cm longer."},
-          {"loai":"duong","duong":[{"ten":{"vi":"Đường M","en":"Line M"},"chang":[{"vi":"13 cm","en":"13 cm"},{"vi":"16 cm","en":"16 cm"},{"vi":"11 cm","en":"11 cm"}]},{"ten":{"vi":"Đường N","en":"Line N"},"chang":[{"vi":"22 cm","en":"22 cm"},{"vi":"15 cm","en":"15 cm"}]}],"alt":{"vi":"Hai đường gấp khúc: M có ba đoạn 13 cm, 16 cm, 11 cm; N có hai đoạn 22 cm, 15 cm.","en":"Two bent lines: M has parts of 13 cm, 16 cm and 11 cm; N has parts of 22 cm and 15 cm."}}),
+          {"loai":"duong","gap":true,"duong":[{"ten":{"vi":"Đường M","en":"Line M"},"chang":[{"vi":"13 cm","en":"13 cm"},{"vi":"16 cm","en":"16 cm"},{"vi":"11 cm","en":"11 cm"}]},{"ten":{"vi":"Đường N","en":"Line N"},"chang":[{"vi":"22 cm","en":"22 cm"},{"vi":"15 cm","en":"15 cm"}]}],"alt":{"vi":"Hai đường gấp khúc: M có ba đoạn 13 cm, 16 cm, 11 cm; N có hai đoạn 22 cm, 15 cm.","en":"Two bent lines: M has parts of 13 cm, 16 cm and 11 cm; N has parts of 22 cm and 15 cm."}}),
         q("m2-ls-lines-de4", "m2-lines-solids", 2,
           {"vi":"Cả đường gấp khúc dài 45 cm. Đoạn ở giữa dài mấy xăng-ti-mét?","en":"The whole bent line is 45 cm long. How long is the middle part?"},
           {"vi":"13 cm","en":"13 cm"},
           [{"vi":"32 cm","en":"32 cm","loi":{"vi":"Đó là hai đoạn đã biết. Đoạn còn lại là phần nào của 45 cm?","en":"Those are the two parts you know. Which part of the 45 cm is left?"}},
             {"vi":"31 cm","en":"31 cm","loi":{"vi":"Con mới bớt một đoạn. Hai bên có mấy đoạn đã biết?","en":"You took away only one part. How many known parts are there?"}}],
           {"vi":"Hai đoạn đã biết: 14 + 18 = 32 cm. Đoạn giữa: 45 − 32 = 13 cm.","en":"The parts you know: 14 + 18 = 32 cm. The middle part: 45 − 32 = 13 cm."},
-          {"loai":"duong","duong":[{"ten":{"vi":"Cả đường: 45 cm","en":"Whole line: 45 cm"},"chang":[{"vi":"14 cm","en":"14 cm"},{"vi":"?","en":"?"},{"vi":"18 cm","en":"18 cm"}]}],"alt":{"vi":"Đường gấp khúc 45 cm có ba đoạn: 14 cm, chưa biết, 18 cm.","en":"A 45 cm bent line with three parts: 14 cm, unknown, 18 cm."}}),
+          {"loai":"duong","gap":true,"duong":[{"ten":{"vi":"Cả đường: 45 cm","en":"Whole line: 45 cm"},"chang":[{"vi":"14 cm","en":"14 cm"},{"vi":"?","en":"?"},{"vi":"18 cm","en":"18 cm"}]}],"alt":{"vi":"Đường gấp khúc 45 cm có ba đoạn: 14 cm, chưa biết, 18 cm.","en":"A 45 cm bent line with three parts: 14 cm, unknown, 18 cm."}}),
         q("m2-ls-lines-tt3", "m2-lines-solids", 0,
           {"vi":"Con xếp ba que như hình. Đặt thêm que nối hai điểm nào thì được hình tứ giác?","en":"You lay three sticks as shown. Which two points should the last stick join to make a four-sided shape?"},
           {"vi":"Nối A với D","en":"Join A and D"},
