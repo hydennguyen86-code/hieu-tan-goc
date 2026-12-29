@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 11 (toan4-bai-moi-11.js, toan5-bai-moi-11.js, khoahoc4-bai-moi-8.js, khoahoc5-bai-moi-8.js): mỗi kỹ năng thêm 4 câu. */
+    'luyen-toan4-bm-song-song-2': T({ 'm4-pl-lines': 'm4-pl-lines-de3 m4-pl-lines-de4 m4-pl-lines-tt3 m4-pl-lines-tt4', 'm4-pl-quads': 'm4-pl-quads-de3 m4-pl-quads-de4 m4-pl-quads-tt3 m4-pl-quads-tt4' }),
+    'luyen-toan5-bm-so-thap-phan-2': T({ 'm5-do-addsub': 'm5-do-addsub-de3 m5-do-addsub-de4 m5-do-addsub-tt3 m5-do-addsub-tt4', 'm5-do-muldiv': 'm5-do-muldiv-de3 m5-do-muldiv-de4 m5-do-muldiv-tt3 m5-do-muldiv-tt4' }),
+    'luyen-khoahoc4-bm-giu-nhiet-2': T({ 's4-kh-conduct': 's4-kh-conduct-de3 s4-kh-conduct-de4 s4-kh-conduct-tt3 s4-kh-conduct-tt4', 's4-kh-insulate': 's4-kh-insulate-de3 s4-kh-insulate-de4 s4-kh-insulate-tt3 s4-kh-insulate-tt4' }),
+    'luyen-khoahoc5-bm-nang-gio-nuoc-2': T({ 's5-ce-uses': 's5-ce-uses-de3 s5-ce-uses-de4 s5-ce-uses-tt3 s5-ce-uses-tt4', 's5-ce-limits': 's5-ce-limits-de3 s5-ce-limits-de4 s5-ce-limits-tt3 s5-ce-limits-tt4' }),
     /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 10 (toan4-bai-moi-10.js, toan5-bai-moi-10.js, khoahoc4-bai-moi-7.js, khoahoc5-bai-moi-7.js): mỗi kỹ năng thêm 4 câu. */
     'luyen-toan4-bm-nhan-phan-so-2': T({ 'm4-mf-mul': 'm4-mf-mul-de3 m4-mf-mul-de4 m4-mf-mul-tt3 m4-mf-mul-tt4', 'm4-mf-div': 'm4-mf-div-de3 m4-mf-div-de4 m4-mf-div-tt3 m4-mf-div-tt4' }),
     'luyen-toan5-bm-phan-tram-2': T({ 'm5-pc-meaning': 'm5-pc-meaning-de3 m5-pc-meaning-de4 m5-pc-meaning-tt3 m5-pc-meaning-tt4', 'm5-pc-apply': 'm5-pc-apply-de3 m5-pc-apply-de4 m5-pc-apply-tt3 m5-pc-apply-tt4' }),
