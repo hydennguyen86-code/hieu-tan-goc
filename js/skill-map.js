@@ -838,6 +838,10 @@
     'luyen-khoahoc4-tl-anh-sang': T({ 's4-li-seeing': 's4-li-seeing-tt5 s4-li-seeing-tt6 s4-li-seeing-tt7 s4-li-seeing-tt8', 's4-li-shadows': 's4-li-shadows-tt5 s4-li-shadows-tt6 s4-li-shadows-tt7 s4-li-shadows-tt8' }),
     'luyen-khoahoc4-tl-giu-nhiet': T({ 's4-kh-conduct': 's4-kh-conduct-tt5 s4-kh-conduct-tt6 s4-kh-conduct-tt7 s4-kh-conduct-tt8', 's4-kh-insulate': 's4-kh-insulate-tt5 s4-kh-insulate-tt6 s4-kh-insulate-tt7 s4-kh-insulate-tt8' }),
     'luyen-khoahoc4-tl-chuoi-thuc-an': T({ 's4-fc-read': 's4-fc-read-tt5 s4-fc-read-tt6 s4-fc-read-tt7 s4-fc-read-tt8', 's4-fc-balance': 's4-fc-balance-tt5 s4-fc-balance-tt6 s4-fc-balance-tt7 s4-fc-balance-tt8' }),
+    /* Bộ luyện Khoa học 4 tìm chỗ nhầm và đổi một dữ kiện, phần 3 (khoahoc4-tim-loi-3.js): mỗi kĩ năng 4 câu. */
+    'luyen-khoahoc4-tl-bua-an': T({ 's4-bm-groups': 's4-bm-groups-tt5 s4-bm-groups-tt6 s4-bm-groups-tt7 s4-bm-groups-tt8', 's4-bm-plan': 's4-bm-plan-tt5 s4-bm-plan-tt6 s4-bm-plan-tt7 s4-bm-plan-tt8' }),
+    'luyen-khoahoc4-tl-trao-doi': T({ 's4-bx-diagram': 's4-bx-diagram-tt5 s4-bx-diagram-tt6 s4-bx-diagram-tt7 s4-bx-diagram-tt8', 's4-bx-apply': 's4-bx-apply-tt5 s4-bx-apply-tt6 s4-bx-apply-tt7 s4-bx-apply-tt8' }),
+    'luyen-khoahoc4-tl-nam': T({ 's4-fu-nature': 's4-fu-nature-tt5 s4-fu-nature-tt6 s4-fu-nature-tt7 s4-fu-nature-tt8', 's4-fu-safety': 's4-fu-safety-tt5 s4-fu-safety-tt6 s4-fu-safety-tt7 s4-fu-safety-tt8' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),
