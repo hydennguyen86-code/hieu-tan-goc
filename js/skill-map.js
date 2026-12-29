@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 5 mới, phần 5 (toan5-bai-moi-5.js, khoahoc5-bai-moi-4.js): mỗi kỹ năng 4 câu. */
+    'luyen-toan5-bm-goi-hop': T({ 'm5-bs-net': 'm5-bs-net-de1 m5-bs-net-de2 m5-bs-net-tt1 m5-bs-net-tt2', 'm5-bs-area': 'm5-bs-area-de1 m5-bs-area-de2 m5-bs-area-tt1 m5-bs-area-tt2' }),
+    'luyen-toan5-bm-tung-nhieu-lan': T({ 'm5-rc-ratio': 'm5-rc-ratio-de1 m5-rc-ratio-de2 m5-rc-ratio-tt1 m5-rc-ratio-tt2', 'm5-rc-variation': 'm5-rc-variation-de1 m5-rc-variation-de2 m5-rc-variation-tt1 m5-rc-variation-tt2' }),
+    'luyen-khoahoc5-bm-dong-vat-sinh-con': T({ 's5-ay-classify': 's5-ay-classify-de1 s5-ay-classify-de2 s5-ay-classify-tt1 s5-ay-classify-tt2', 's5-ay-care': 's5-ay-care-de1 s5-ay-care-de2 s5-ay-care-tt1 s5-ay-care-tt2' }),
+    'luyen-khoahoc5-bm-cay-con': T({ 's5-np-seed': 's5-np-seed-de1 s5-np-seed-de2 s5-np-seed-tt1 s5-np-seed-tt2', 's5-np-parts': 's5-np-parts-de1 s5-np-parts-de2 s5-np-parts-tt1 s5-np-parts-tt2' }),
     /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 4 (toan4-, toan5-bai-moi-4.js, khoahoc5-bai-moi-3.js): mỗi kỹ năng 4 câu. */
     'luyen-toan4-bm-bieu-do-cot': T({ 'm4-bc-read': 'm4-bc-read-de1 m4-bc-read-de2 m4-bc-read-tt1 m4-bc-read-tt2', 'm4-bc-compare': 'm4-bc-compare-de1 m4-bc-compare-de2 m4-bc-compare-tt1 m4-bc-compare-tt2' }),
     'luyen-toan5-bm-hon-so': T({ 'm5-mn-convert': 'm5-mn-convert-de1 m5-mn-convert-de2 m5-mn-convert-tt1 m5-mn-convert-tt2', 'm5-mn-compare': 'm5-mn-compare-de1 m5-mn-compare-de2 m5-mn-compare-tt1 m5-mn-compare-tt2' }),
