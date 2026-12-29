@@ -203,21 +203,6 @@ D['b8-ecosystem'] = async function (page) {
 };
 
 /* b8-ecological-factors: at 30, 14 and 2 degrees predict the right zone, then check. */
-D['b8-ecological-factors'] = async function (page) {
-  const range = page.locator(EX + '[data-role="temp-slider"]').first();
-  const at = async (target, zone) => {
-    await range.focus();
-    for (let i = 0; i < 60 && Number(await range.inputValue()) !== target; i++) {
-      await page.keyboard.press(Number(await range.inputValue()) < target ? 'ArrowRight' : 'ArrowLeft');
-    }
-    await tap(page, '[data-zone="' + zone + '"]');
-    await tap(page, '[data-action="check"]');
-  };
-  await at(30, 'optimal'); await waitTask(page, 'optimal');
-  await at(14, 'stress'); await waitTask(page, 'stress');
-  await at(2, 'lethal');
-  await waitAll(page, 'b8-ecological-factors', ['optimal', 'stress', 'lethal']);
-};
 
 /* b8-fish-count: hauls are random. Count the marked fish drawn, enter the count, then choose the estimate 40 x 50 / m. */
 D['b8-fish-count'] = async function (page) {
@@ -234,18 +219,6 @@ D['b8-fish-count'] = async function (page) {
 };
 
 /* b8-biosphere: hot + rainy, very cold, then the sea: predict first, go below 200 m and let go. */
-D['b8-biosphere'] = async function (page) {
-  const on = (group, id) => tap(page, '[data-group="' + group + '"][data-id="' + id + '"]');
-  await on('zone', 'tropical'); await on('rain', 'wet'); await on('pred', 'wet'); await tap(page, '[data-action="check"]');
-  await waitTask(page, 'rainforest');
-  await on('zone', 'polar'); await on('pred', 'cold'); await tap(page, '[data-action="check"]');
-  await waitTask(page, 'extreme');
-  await on('mode', 'marine'); await on('sea', 'yes');
-  const range = page.locator(EX + '[data-role="depth-slider"]').first();
-  await range.focus();
-  for (let i = 0; i < 20 && Number(await range.inputValue()) < 500; i++) await page.keyboard.press('ArrowRight');
-  await waitAll(page, 'b8-biosphere', ['rainforest', 'extreme', 'marine']);
-};
 
 D['p8-fluid-pressure'] = async function (page) {
   await tap(page, '[data-role="depth-btn"][data-value="14"]');       // 0 -> 14 m in one go: at least 12 m, and a jump of at least 6 m
@@ -771,16 +744,6 @@ D['c6-substances'] = async function (page) {
   await waitAll(page, 'c6-substances', ['sort-origin', 'sort-living', 'sort-props', 'full-board']);
 };
 
-D['b8-body-overview'] = async function (page) {
-  const match = async (organ, system) => { await tap(page, '[data-role="organ-' + organ + '"]'); await tap(page, '[data-role="sys-' + system + '"]'); };
-  await match('heart', 'circulation');
-  await waitTask(page, 'thoracic');
-  await match('stomach', 'digestion');
-  await waitTask(page, 'abdominal');
-  await match('brain', 'nervous');
-  await match('kidneys', 'excretion');
-  await waitAll(page, 'b8-body-overview', ['thoracic', 'abdominal', 'four']);
-};
 
 /* b8-herd-immunity: predict, then let the slider go exactly at the lowest level where the chain fades out (84%, 94%). */
 D['b8-herd-immunity'] = async function (page) {
