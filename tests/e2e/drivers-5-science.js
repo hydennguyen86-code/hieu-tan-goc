@@ -171,4 +171,21 @@ D['s5-fuels'] = async function (page) {
   await waitAll(page, 's5-fuels', ['t-save', 't-sort', 't-predict']);
 };
 
+// Two cards swapped first, then right; a cycle that starts in the middle; one card in the wrong group; then a wrong guess
+D['s5-life-cycles'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  const put = async (list) => { for (let i = 0; i < 4; i++) await go(['card-' + list[i], 'slot-' + i]); };
+  await put(['egg', 'chrysalis', 'caterpillar', 'butterfly']);
+  await go(['check-wheel', 'clear-wheel']);
+  await put(['egg', 'caterpillar', 'chrysalis', 'butterfly']);
+  await go(['check-wheel', 'species-bean']);
+  await put(['seedling', 'flower-pod', 'seed', 'sprout']);
+  await go(['check-wheel']);
+  await waitTask(page, 't-cycles');
+  await go(['tab-young', 'young-tadpole-diff', 'young-chick-same', 'young-caterpillar-diff', 'young-nymph-diff', 'young-wriggler-diff', 'check-young', 'young-nymph-same', 'check-young']);
+  await waitTask(page, 't-young');
+  await go(['tab-predict', 'pred-stay', 'pred-reveal']);
+  await waitAll(page, 's5-life-cycles', ['t-cycles', 't-young', 't-predict']);
+};
+
 module.exports = D;

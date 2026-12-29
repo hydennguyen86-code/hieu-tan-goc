@@ -199,4 +199,15 @@ D['m4-even-odd'] = async function (page) {
   await waitAll(page, 'm4-even-odd', ['t-merge', 't-street', 't-predict']);
 };
 
+// One bar shaded wrongly first; bars checked before the parts match; then a wrong guess
+D['m4-compare-fractions'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['split-2', 'shade-inc', 'shade-inc', 'shade-check', 'shade-inc', 'shade-inc', 'shade-check', 'split-3', ...Array(6).fill('shade-inc'), 'shade-check']);
+  await waitTask(page, 't-equiv');
+  await go(['tab-compare', 'pick-bot', 'cmp-check', 'sa-2', 'cmp-check', 'pair-1', 'sa-3', 'sb-4', 'pick-bot', 'cmp-check', 'pick-top', 'cmp-check']);
+  await waitTask(page, 't-compare');
+  await go(['tab-predict', 'pred-eq', 'pred-reveal']);
+  await waitAll(page, 'm4-compare-fractions', ['t-equiv', 't-compare', 't-predict']);
+};
+
 module.exports = D;

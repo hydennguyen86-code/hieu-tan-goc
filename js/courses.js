@@ -72,7 +72,7 @@
         { title: { vi: 'Biểu đồ cột', en: 'Bar charts' }, ids: ['m4-bar-charts'] },
         { title: { vi: 'Số trung bình cộng', en: 'The mean' }, ids: ['m4-average'] },
         { title: { vi: 'Bài toán rút về đơn vị', en: 'Finding one first' }, ids: ['m4-unit-rate'] },
-        { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions', 'm4-add-fractions', 'm4-multiply-fractions'] }
+        { title: { vi: 'Phân số', en: 'Fractions' }, ids: ['m4-fractions', 'm4-compare-fractions', 'm4-add-fractions', 'm4-multiply-fractions'] }
       ] },
     { id: 'khoahoc4', grade: 4, subjects: ['natsci'], color: '#3f8f29', soft: '#dcfce7', icon: 'science',
       title: { vi: 'Khoa học', en: 'Science' }, full: { vi: 'Khoa học 4', en: 'Grade 4 science' },
@@ -143,7 +143,7 @@
       chapters: [
         { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures', 's5-new-substance'] },
         { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s5-circuit', 's5-fuels', 's5-clean-energy'] },
-        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers', 's5-new-plants', 's5-animal-young'] },
+        { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers', 's5-new-plants', 's5-animal-young', 's5-life-cycles'] },
         { title: { vi: 'Vi khuẩn', en: 'Bacteria' }, ids: ['s5-bacteria'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] },
         { title: { vi: 'Sinh vật và môi trường', en: 'Living things and the environment' }, ids: ['s5-environment'] }
