@@ -808,6 +808,11 @@
     'luyen-toan4-tl-duong-thang': T({ 'm4-pl-lines': 'm4-pl-lines-tt5 m4-pl-lines-tt6 m4-pl-lines-tt7 m4-pl-lines-tt8', 'm4-pl-quads': 'm4-pl-quads-tt5 m4-pl-quads-tt6 m4-pl-quads-tt7 m4-pl-quads-tt8' }),
     'luyen-toan4-tl-don-vi-dien-tich': T({ 'm4-au-convert': 'm4-au-convert-tt5 m4-au-convert-tt6 m4-au-convert-tt7 m4-au-convert-tt8', 'm4-au-tile': 'm4-au-tile-tt5 m4-au-tile-tt6 m4-au-tile-tt7 m4-au-tile-tt8' }),
     'luyen-toan4-tl-giay': T({ 'm4-se-convert': 'm4-se-convert-tt5 m4-se-convert-tt6 m4-se-convert-tt7 m4-se-convert-tt8', 'm4-se-compare': 'm4-se-compare-tt5 m4-se-compare-tt6 m4-se-compare-tt7 m4-se-compare-tt8' }),
+    /* Bộ luyện Toán 5 tìm chỗ nhầm và đổi một dữ kiện, phần 2 (toan5-tim-loi-2.js): mỗi kĩ năng 4 câu. */
+    'luyen-toan5-tl-lam-tron': T({ 'm5-rd-place': 'm5-rd-place-tt5 m5-rd-place-tt6 m5-rd-place-tt7 m5-rd-place-tt8', 'm5-rd-use': 'm5-rd-use-tt5 m5-rd-use-tt6 m5-rd-use-tt7 m5-rd-use-tt8' }),
+    'luyen-toan5-tl-so-do': T({ 'm5-md-convert': 'm5-md-convert-tt5 m5-md-convert-tt6 m5-md-convert-tt7 m5-md-convert-tt8', 'm5-md-apply': 'm5-md-apply-tt5 m5-md-apply-tt6 m5-md-apply-tt7 m5-md-apply-tt8' }),
+    'luyen-toan5-tl-hon-so': T({ 'm5-mn-convert': 'm5-mn-convert-tt5 m5-mn-convert-tt6 m5-mn-convert-tt7 m5-mn-convert-tt8', 'm5-mn-compare': 'm5-mn-compare-tt5 m5-mn-compare-tt6 m5-mn-compare-tt7 m5-mn-compare-tt8' }),
+    'luyen-toan5-tl-phep-tinh': T({ 'm5-do-addsub': 'm5-do-addsub-tt5 m5-do-addsub-tt6 m5-do-addsub-tt7 m5-do-addsub-tt8', 'm5-do-muldiv': 'm5-do-muldiv-tt5 m5-do-muldiv-tt6 m5-do-muldiv-tt7 m5-do-muldiv-tt8' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),
