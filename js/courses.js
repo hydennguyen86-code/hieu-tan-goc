@@ -62,7 +62,7 @@
     { id: 'toan4', grade: 4, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math',
       title: { vi: 'Toán', en: 'Maths' }, full: { vi: 'Toán 4', en: 'Grade 4 maths' },
       chapters: [
-        { title: { vi: 'Ôn tập và bổ sung', en: 'Review and extension' }, ids: ['m4-expressions', 'm4-flag-gaps'] },
+        { title: { vi: 'Ôn tập và bổ sung', en: 'Review and extension' }, ids: ['m4-even-odd', 'm4-expressions', 'm4-flag-gaps'] },
         { title: { vi: 'Góc và đơn vị đo góc', en: 'Angles' }, ids: ['m4-angles'] },
         { title: { vi: 'Đường thẳng vuông góc, song song', en: 'Perpendicular and parallel lines' }, ids: ['m4-parallel-lines'] },
         { title: { vi: 'Số có nhiều chữ số', en: 'Large numbers' }, ids: ['m4-big-numbers', 'm4-compare-round'] },
@@ -142,7 +142,7 @@
       title: { vi: 'Khoa học', en: 'Science' }, full: { vi: 'Khoa học 5', en: 'Grade 5 science' },
       chapters: [
         { title: { vi: 'Chất', en: 'Matter' }, ids: ['s5-soil', 's5-mixtures', 's5-new-substance'] },
-        { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s5-circuit', 's5-clean-energy'] },
+        { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s5-circuit', 's5-fuels', 's5-clean-energy'] },
         { title: { vi: 'Thực vật và động vật', en: 'Plants and animals' }, ids: ['s5-flowers', 's5-new-plants', 's5-animal-young'] },
         { title: { vi: 'Vi khuẩn', en: 'Bacteria' }, ids: ['s5-bacteria'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s5-life-stages', 's5-body-safety'] },

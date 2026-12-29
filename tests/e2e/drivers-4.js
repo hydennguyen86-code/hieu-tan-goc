@@ -188,4 +188,15 @@ D['m4-area-units'] = async function (page) {
   await waitAll(page, 'm4-area-units', ['t-tile', 't-unit', 't-predict']);
 };
 
+// One odd basket first, then two; one house on the wrong side; then a wrong guess
+D['m4-even-odd'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['pair-btn', 'merge-btn', 'b-inc', 'pair-btn', 'merge-btn']);
+  await waitTask(page, 't-merge');
+  await go(['tab-street', 'house-0-odd', 'house-1-even', 'house-2-odd', 'house-3-odd', 'house-4-even', 'street-check', 'house-2-even', 'street-check']);
+  await waitTask(page, 't-street');
+  await go(['tab-predict', 'pred-depends', 'pred-reveal']);
+  await waitAll(page, 'm4-even-odd', ['t-merge', 't-street', 't-predict']);
+};
+
 module.exports = D;

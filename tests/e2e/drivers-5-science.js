@@ -160,4 +160,15 @@ D['s5-environment'] = async function (page) {
   await waitAll(page, 's5-environment', ['t-rain', 't-detective', 't-predict']);
 };
 
+// The closed room is refused, then one change at a time; one card in the wrong group; then a wrong guess
+D['s5-fuels'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['win-closed', 'boil-btn', 'win-open', 'boil-btn', 'lid-on', 'boil-btn', 'flame-fit', 'boil-btn']);
+  await waitTask(page, 't-save');
+  await go(['sort', 'xang-liquid', 'cui-solid', 'khi-ga-liquid', 'than-da-solid', 'biogas-gas', 'dau-hoa-liquid', 'check', 'khi-ga-gas', 'check'].map((r) => (r === 'sort' ? 'tab-sort' : r === 'check' ? 'check-sort' : 'sort-' + r)));
+  await waitTask(page, 't-sort');
+  await go(['tab-predict', 'pred-b', 'pred-reveal']);
+  await waitAll(page, 's5-fuels', ['t-save', 't-sort', 't-predict']);
+};
+
 module.exports = D;
