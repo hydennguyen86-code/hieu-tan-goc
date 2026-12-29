@@ -105,4 +105,24 @@ D['s4-food-chains'] = async function (page) {
   await waitAll(page, 's4-food-chains', ['build-two', 'predict-snake']);
 };
 
+// Cold cups, a wrap changed halfway, a wrong pick, the right pick, then a wrong guess in Predict
+D['s4-keep-heat'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['step-10', 'mode-cold', 'step-10', 'wrapA-foam', 'step-10', 'pick-cold-foil', 'pick-cold-foam']);
+  await waitTask(page, 'keep-cold');
+  await go(['tab-predict', 'pred-faster', 'pred-reveal']);
+  await waitAll(page, 's4-keep-heat', ['keep-cold', 'predict-snowman']);
+};
+
+// Two days, move a mouldy slice, sort six cards with one mistake, then a wrong guess in Predict
+D['s4-fungi'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['add-day', 'add-day', 'slice-1-dry', 'add-day']);
+  await waitTask(page, 'watch-mold');
+  await go(['tab-sort', 'grp-danger', 'grp-food', 'grp-danger', 'grp-spoil', 'grp-spoil', 'grp-food', 'grp-danger']);
+  await waitTask(page, 'sort-fungi');
+  await go(['tab-predict', 'pred-gone', 'pred-reveal']);
+  await waitAll(page, 's4-fungi', ['watch-mold', 'sort-fungi', 'predict-fridge']);
+};
+
 module.exports = D;

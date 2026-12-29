@@ -76,8 +76,8 @@
       title: { vi: 'Khoa học', en: 'Science' }, full: { vi: 'Khoa học 4', en: 'Grade 4 science' },
       chapters: [
         { title: { vi: 'Chất: nước và không khí', en: 'Matter: water and air' }, ids: ['s4-water', 's4-water-cycle', 's4-air', 's4-wind'] },
-        { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s4-be-seen', 's4-hot-car', 's4-sound', 's4-light'] },
-        { title: { vi: 'Sinh vật và môi trường', en: 'Living things and the environment' }, ids: ['s4-food-chains'] },
+        { title: { vi: 'Năng lượng', en: 'Energy' }, ids: ['s4-be-seen', 's4-hot-car', 's4-sound', 's4-light', 's4-keep-heat'] },
+        { title: { vi: 'Sinh vật và môi trường', en: 'Living things and the environment' }, ids: ['s4-food-chains', 's4-fungi'] },
         { title: { vi: 'Con người và sức khoẻ', en: 'Humans and health' }, ids: ['s4-nutrition-diseases', 's4-food-label', 's4-drowning-safety'] }
       ] },
     { id: 'toan8', grade: 8, subjects: ['math'], color: '#7c3aed', soft: '#ede9fe', icon: 'math', exam: 'math8',

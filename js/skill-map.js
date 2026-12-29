@@ -1938,7 +1938,11 @@
     S('s4-li-seeing', 's4-light', 'phân biệt vật tự phát sáng với vật được chiếu sáng, giải thích vì sao ta thấy vật và giữ mắt an toàn', 'telling light sources from lit objects, explaining how we see things, and keeping eyes safe', 'c-light-source c-ray-to-eye p-find-error p-wall-spot a-sunglasses'),
     S('s4-li-shadows', 's4-light', 'dùng ý ánh sáng đi thẳng để giải thích bóng và chọn vật chắn sáng', 'using straight-line light to explain shadows and choose materials that block light', 'p-three-cards p-material-block a-study-lamp'),
     S('s4-fc-read', 's4-food-chains', 'đọc và xếp chuỗi thức ăn theo hướng mũi tên', 'reading and building food chains by the arrows', 'c-plant-food c-arrow-read p-first-link p-arrow-error p-two-chains a-fish-jar'),
-    S('s4-fc-balance', 's4-food-chains', 'đoán điều có thể xảy ra lúc đầu khi một mắt xích thay đổi', 'predicting what may happen at first when one link changes', 'p-whatif-frog a-owl-field')
+    S('s4-fc-balance', 's4-food-chains', 'đoán điều có thể xảy ra lúc đầu khi một mắt xích thay đổi', 'predicting what may happen at first when one link changes', 'p-whatif-frog a-owl-field'),
+    S('s4-kh-conduct', 's4-keep-heat', 'phân biệt vật dẫn nhiệt tốt với vật dẫn nhiệt kém', 'telling good heat conductors from poor ones', 'c-direction c-pot-bottom p-pot-handle p-metal-wood'),
+    S('s4-kh-insulate', 's4-keep-heat', 'giải thích cách giữ nóng và giữ lạnh', 'explaining how to keep things hot or cold', 'p-flask p-whatif-wrap a-picnic-box a-fluff-layers'),
+    S('s4-fu-nature', 's4-fungi', 'nêu đặc điểm và ích lợi của nấm', 'describing what fungi are like and how they help', 'c-yeast c-not-fungi p-dark-room p-forest-help p-no-yeast'),
+    S('s4-fu-safety', 's4-fungi', 'phòng nấm mốc và tránh nấm độc', 'preventing mould and avoiding poisonous mushrooms', 'p-error-mold a-wild-garden a-humid-store')
   ];
   var toan5 = [
     S('m5-dc-place', 'm5-decimals', 'đọc, viết số thập phân và giá trị từng hàng', 'reading, writing decimals and place value', 'c-hundredth c-read p-error p-place p-read'),
