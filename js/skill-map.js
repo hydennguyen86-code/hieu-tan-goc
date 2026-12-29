@@ -823,6 +823,11 @@
     'luyen-toan5-tl-phan-tram': T({ 'm5-pc-meaning': 'm5-pc-meaning-tt5 m5-pc-meaning-tt6 m5-pc-meaning-tt7 m5-pc-meaning-tt8', 'm5-pc-apply': 'm5-pc-apply-tt5 m5-pc-apply-tt6 m5-pc-apply-tt7 m5-pc-apply-tt8' }),
     'luyen-toan5-tl-quat-tron': T({ 'm5-pi-read': 'm5-pi-read-tt5 m5-pi-read-tt6 m5-pi-read-tt7 m5-pi-read-tt8', 'm5-pi-calc': 'm5-pi-calc-tt5 m5-pi-calc-tt6 m5-pi-calc-tt7 m5-pi-calc-tt8' }),
     'luyen-toan5-tl-tong-ti': T({ 'm5-sr-solve': 'm5-sr-solve-tt5 m5-sr-solve-tt6 m5-sr-solve-tt7 m5-sr-solve-tt8', 'm5-sr-reason': 'm5-sr-reason-tt5 m5-sr-reason-tt6 m5-sr-reason-tt7 m5-sr-reason-tt8' }),
+    /* Bộ luyện Khoa học 5 tìm chỗ nhầm và đổi một dữ kiện, phần 2 (khoahoc5-tim-loi-2.js): mỗi kĩ năng 4 câu. */
+    'luyen-khoahoc5-tl-chat-moi': T({ 's5-ns-distinguish': 's5-ns-distinguish-tt5 s5-ns-distinguish-tt6 s5-ns-distinguish-tt7 s5-ns-distinguish-tt8', 's5-ns-protect': 's5-ns-protect-tt5 s5-ns-protect-tt6 s5-ns-protect-tt7 s5-ns-protect-tt8' }),
+    'luyen-khoahoc5-tl-mach-dien': T({ 's5-ec-loop': 's5-ec-loop-tt5 s5-ec-loop-tt6 s5-ec-loop-tt7 s5-ec-loop-tt8', 's5-ec-materials-safety': 's5-ec-materials-safety-tt5 s5-ec-materials-safety-tt6 s5-ec-materials-safety-tt7 s5-ec-materials-safety-tt8' }),
+    'luyen-khoahoc5-tl-chat-dot': T({ 's5-fu-types': 's5-fu-types-tt5 s5-fu-types-tt6 s5-fu-types-tt7 s5-fu-types-tt8', 's5-fu-save': 's5-fu-save-tt5 s5-fu-save-tt6 s5-fu-save-tt7 s5-fu-save-tt8' }),
+    'luyen-khoahoc5-tl-nang-luong-sach': T({ 's5-ce-uses': 's5-ce-uses-tt5 s5-ce-uses-tt6 s5-ce-uses-tt7 s5-ce-uses-tt8', 's5-ce-limits': 's5-ce-limits-tt5 s5-ce-limits-tt6 s5-ce-limits-tt7 s5-ce-limits-tt8' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),

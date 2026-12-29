@@ -266,6 +266,7 @@
       ['toan5TimLoi3Drills', 'toan5'],
       ['toan5TimLoi4Drills', 'toan5'],
       ['khoahoc5TimLoi1Drills', 'khoahoc5'],
+      ['khoahoc5TimLoi2Drills', 'khoahoc5'],
       ['toan6TimLoi1Drills', 'toan6'],
       ['toan6TimLoi2Drills', 'toan6'],
       ['hoahoc6TimLoi1Drills', 'hoahoc6'],
