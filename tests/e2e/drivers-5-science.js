@@ -120,4 +120,13 @@ D['s5-new-substance'] = async function (page) {
   await waitAll(page, 's5-new-substance', ['t-sort-4', 't-sort-all', 't-rust-predict']);
 };
 
+// A wrong guess first, then the two lamp puzzles in the village
+D['s5-clean-energy'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['pred-0', 'tab-sim', 'time-night', 'wind-moderate', 'wind-strong']);
+  await waitTask(page, 't-night-wind');
+  await go(['time-noon']);
+  await waitAll(page, 's5-clean-energy', ['t-predict', 't-night-wind', 't-all-lamps']);
+};
+
 module.exports = D;

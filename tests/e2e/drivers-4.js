@@ -125,4 +125,16 @@ D['s4-fungi'] = async function (page) {
   await waitAll(page, 's4-fungi', ['watch-mold', 'sort-fungi', 'predict-fridge']);
 };
 
+// One bar wrong at the first check, then the steps of 2 and 10, then a wrong guess in Predict
+D['m4-bar-charts'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  const up = async (list) => { for (let i = 0; i < list.length; i++) await taps(page, '[data-role="plus-' + i + '"]', list[i]); };
+  await up([2, 3, 2, 1]); await go(['check-btn', 'plus-3', 'check-btn']);
+  await waitTask(page, 't-build-small');
+  await go(['tab-paper']); await up([2, 3, 2, 2]); await go(['check-btn']);
+  await waitTask(page, 't-build-large');
+  await go(['tab-predict', 'pred-1']);
+  await waitAll(page, 'm4-bar-charts', ['t-build-small', 't-build-large', 't-predict']);
+};
+
 module.exports = D;
