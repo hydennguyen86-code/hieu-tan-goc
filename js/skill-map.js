@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 7 (toan4-bai-moi-7.js, toan5-bai-moi-7.js, khoahoc4-bai-moi-5.js, khoahoc5-bai-moi-6.js): mỗi kỹ năng 4 câu. */
+    'luyen-toan4-bm-so-phan-so': T({ 'm4-cf-equal': 'm4-cf-equal-de1 m4-cf-equal-de2 m4-cf-equal-tt1 m4-cf-equal-tt2', 'm4-cf-compare': 'm4-cf-compare-de1 m4-cf-compare-de2 m4-cf-compare-tt1 m4-cf-compare-tt2' }),
+    'luyen-toan5-bm-lam-tron': T({ 'm5-rd-place': 'm5-rd-place-de1 m5-rd-place-de2 m5-rd-place-tt1 m5-rd-place-tt2', 'm5-rd-use': 'm5-rd-use-de1 m5-rd-use-de2 m5-rd-use-tt1 m5-rd-use-tt2' }),
+    'luyen-khoahoc4-bm-phoi-hop-mon': T({ 's4-bm-groups': 's4-bm-groups-de1 s4-bm-groups-de2 s4-bm-groups-tt1 s4-bm-groups-tt2', 's4-bm-plan': 's4-bm-plan-de1 s4-bm-plan-de2 s4-bm-plan-tt1 s4-bm-plan-tt2' }),
+    'luyen-khoahoc5-bm-vong-doi': T({ 's5-lc-order': 's5-lc-order-de1 s5-lc-order-de2 s5-lc-order-tt1 s5-lc-order-tt2', 's5-lc-use': 's5-lc-use-de1 s5-lc-use-de2 s5-lc-use-tt1 s5-lc-use-tt2' }),
     /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 6 (toan4-bai-moi-6.js, toan5-bai-moi-6.js, khoahoc5-bai-moi-5.js): mỗi kỹ năng 4 câu. */
     'luyen-toan4-bm-chan-le': T({ 'm4-eo-identify': 'm4-eo-identify-de1 m4-eo-identify-de2 m4-eo-identify-tt1 m4-eo-identify-tt2', 'm4-eo-reason': 'm4-eo-reason-de1 m4-eo-reason-de2 m4-eo-reason-tt1 m4-eo-reason-tt2' }),
     'luyen-toan5-bm-so-do-thap-phan': T({ 'm5-md-convert': 'm5-md-convert-de1 m5-md-convert-de2 m5-md-convert-tt1 m5-md-convert-tt2', 'm5-md-apply': 'm5-md-apply-de1 m5-md-apply-de2 m5-md-apply-tt1 m5-md-apply-tt2' }),
