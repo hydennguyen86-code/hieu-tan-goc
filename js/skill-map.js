@@ -871,6 +871,10 @@
     'luyen-tnxh2-tl-an-toan-nha': T({ 's2-hs-poison': 's2-hs-poison-tt5 s2-hs-poison-tt6 s2-hs-poison-tt7 s2-hs-poison-tt8', 's2-hs-clean': 's2-hs-clean-tt5 s2-hs-clean-tt6 s2-hs-clean-tt7 s2-hs-clean-tt8' }),
     'luyen-tnxh2-tl-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-tt5 s2-ts-signs-tt6 s2-ts-signs-tt7 s2-ts-signs-tt8', 's2-ts-safe-travel': 's2-ts-safe-travel-tt5 s2-ts-safe-travel-tt6 s2-ts-safe-travel-tt7 s2-ts-safe-travel-tt8' }),
     'luyen-tnxh2-tl-phuong-tien': T({ 's2-tr-classify': 's2-tr-classify-tt5 s2-tr-classify-tt6 s2-tr-classify-tt7 s2-tr-classify-tt8', 's2-tr-choose': 's2-tr-choose-tt5 s2-tr-choose-tt6 s2-tr-choose-tt7 s2-tr-choose-tt8' }),
+    /* Bộ luyện Tự nhiên và Xã hội 2 tìm chỗ nhầm và đổi một dữ kiện, phần 4 (tnxh2-tim-loi-4.js): mỗi kĩ năng 4 câu. */
+    'luyen-tnxh2-tl-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-tt5 s2-fw-generations-tt6 s2-fw-generations-tt7 s2-fw-generations-tt8', 's2-fw-work-share': 's2-fw-work-share-tt5 s2-fw-work-share-tt6 s2-fw-work-share-tt7 s2-fw-work-share-tt8' }),
+    'luyen-tnxh2-tl-su-kien': T({ 's2-ev-purpose': 's2-ev-purpose-tt5 s2-ev-purpose-tt6 s2-ev-purpose-tt7 s2-ev-purpose-tt8', 's2-ev-safety': 's2-ev-safety-tt5 s2-ev-safety-tt6 s2-ev-safety-tt7 s2-ev-safety-tt8' }),
+    'luyen-tnxh2-tl-giu-noi-song': T({ 's2-hc-impact': 's2-hc-impact-tt5 s2-hc-impact-tt6 s2-hc-impact-tt7 s2-hc-impact-tt8', 's2-hc-action': 's2-hc-action-tt5 s2-hc-action-tt6 s2-hc-action-tt7 s2-hc-action-tt8' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),
