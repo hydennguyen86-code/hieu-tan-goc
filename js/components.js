@@ -17,6 +17,7 @@
       if (v == null || v === false) return;
       if (k.slice(0, 2) === 'on' && typeof v === 'function') el.addEventListener(k.slice(2), v);
       else if (k === 'text') el.textContent = v;
+      else if (k === 'className') el.setAttribute('class', v);   // widgets write both names; an attribute called "className" paints nothing
       else if (v === true) el.setAttribute(k, '');
       else el.setAttribute(k, v);
     });
