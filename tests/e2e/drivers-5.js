@@ -238,4 +238,22 @@ D['m5-nets'] = async function (page) {
   await waitAll(page, 'm5-nets', ['t-two-nets', 't-opposite', 't-predict']);
 };
 
+// Checks empty, then right total with the wrong ratio, then both beds; then a wrong guess
+D['m5-sum-ratio'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  const fill = async (key, a, b) => {
+    await page.locator('[data-role="' + key + '-ans-a"]').first().fill(String(a));
+    await page.locator('[data-role="' + key + '-ans-b"]').first().fill(String(b));
+    await go([key + '-check']);
+  };
+  await go(['ab-check', 'ab-a-p1', 'ab-b-p1', 'ab-b-p1'].concat(Array(7).fill('ab-deal')));
+  await fill('ab', 15, 20); await fill('ab', 14, 21);
+  await waitTask(page, 't-ratio-ab');
+  await go(['tab-frac', 'frac-b-p1', 'frac-b-p1', 'frac-deal', 'frac-reset']);
+  await fill('frac', 8, 16); await fill('frac', 6, 18);
+  await waitTask(page, 't-ratio-frac');
+  await go(['tab-pred', 'run-pred', 'pred-same', 'run-pred']);
+  await waitAll(page, 'm5-sum-ratio', ['t-ratio-ab', 't-ratio-frac', 't-predict']);
+};
+
 module.exports = D;

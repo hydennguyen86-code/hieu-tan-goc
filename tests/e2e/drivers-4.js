@@ -241,4 +241,16 @@ D['m4-data-series'] = async function (page) {
   await waitAll(page, 'm4-data-series', ['t-record', 't-sort', 't-predict']);
 };
 
+// Two quick estimates; a wrong number of ticks first, then both targets; then a wrong guess
+D['m4-seconds'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['est-btn', 'est-btn', 'est-btn', 'est-btn']);
+  await waitTask(page, 't-estimate');
+  await go(['tab-set', 'check-set', 'turn-p1', 'sec-p5', 'check-set', 'sec-p5', 'sec-p5', 'sec-p5', 'sec-p5', 'check-set']);
+  await go(['turn-p1', 'turn-p1', 'sec-p5', 'sec-p5', 'sec-p5', 'sec-p5', 'sec-p5', 'sec-p5', 'sec-m1', 'sec-m1', 'check-set']);
+  await waitTask(page, 't-set-hand');
+  await go(['tab-pred', 'run-pred', 'pred-b', 'run-pred']);
+  await waitAll(page, 'm4-seconds', ['t-estimate', 't-set-hand', 't-predict']);
+};
+
 module.exports = D;
