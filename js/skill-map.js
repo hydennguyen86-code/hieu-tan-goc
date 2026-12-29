@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài Toán 2, phần 10 (toan2-bai-moi-10.js): mỗi kỹ năng thêm 4 câu. */
+    'luyen-toan2-bm-tien-2': T({ 'm2-mo-read': 'm2-mo-read-de3 m2-mo-read-de4 m2-mo-read-tt3 m2-mo-read-tt4', 'm2-mo-count': 'm2-mo-count-de3 m2-mo-count-de4 m2-mo-count-tt3 m2-mo-count-tt4' }),
+    'luyen-toan2-bm-hinh-khoi-2': T({ 'm2-ls-lines': 'm2-ls-lines-de3 m2-ls-lines-de4 m2-ls-lines-tt3 m2-ls-lines-tt4', 'm2-ls-solids': 'm2-ls-solids-de3 m2-ls-solids-de4 m2-ls-solids-tt3 m2-ls-solids-tt4' }),
+    'luyen-toan2-bm-kha-nang-2': T({ 'm2-ch-judge': 'm2-ch-judge-de3 m2-ch-judge-de4 m2-ch-judge-tt3 m2-ch-judge-tt4', 'm2-ch-reason': 'm2-ch-reason-de3 m2-ch-reason-de4 m2-ch-reason-tt3 m2-ch-reason-tt4' }),
+    'luyen-toan2-bm-diem-duong-2': T({ 'm2-pt-identify': 'm2-pt-identify-de3 m2-pt-identify-de4 m2-pt-identify-tt3 m2-pt-identify-tt4', 'm2-pt-collinear': 'm2-pt-collinear-de3 m2-pt-collinear-de4 m2-pt-collinear-tt3 m2-pt-collinear-tt4' }),
     /* Bộ luyện cho bốn bài Toán 2, phần 9 (toan2-bai-moi-9.js): mỗi kỹ năng thêm 4 câu. */
     'luyen-toan2-bm-dong-ho-lich-2': T({ 'm2-ck-time': 'm2-ck-time-de3 m2-ck-time-de4 m2-ck-time-tt3 m2-ck-time-tt4', 'm2-ck-calendar': 'm2-ck-calendar-de3 m2-ck-calendar-de4 m2-ck-calendar-tt3 m2-ck-calendar-tt4' }),
     'luyen-toan2-bm-do-dai-2': T({ 'm2-le-units': 'm2-le-units-de3 m2-le-units-de4 m2-le-units-tt3 m2-le-units-tt4', 'm2-le-measure': 'm2-le-measure-de3 m2-le-measure-de4 m2-le-measure-tt3 m2-le-measure-tt4' }),
