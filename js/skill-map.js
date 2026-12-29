@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 15 (toan4-bai-moi-15.js, toan5-bai-moi-15.js, khoahoc4-bai-moi-12.js, khoahoc5-bai-moi-12.js): mỗi kỹ năng thêm 4 câu. */
+    'luyen-toan4-bm-rut-ve-don-vi-2': T({ 'm4-ur-solve': 'm4-ur-solve-de3 m4-ur-solve-de4 m4-ur-solve-tt3 m4-ur-solve-tt4', 'm4-ur-reason': 'm4-ur-reason-de3 m4-ur-reason-de4 m4-ur-reason-tt3 m4-ur-reason-tt4' }),
+    'luyen-toan5-bm-hon-so-2': T({ 'm5-mn-convert': 'm5-mn-convert-de3 m5-mn-convert-de4 m5-mn-convert-tt3 m5-mn-convert-tt4', 'm5-mn-compare': 'm5-mn-compare-de3 m5-mn-compare-de4 m5-mn-compare-tt3 m5-mn-compare-tt4' }),
+    'luyen-khoahoc4-bm-phoi-hop-mon-2': T({ 's4-bm-groups': 's4-bm-groups-de3 s4-bm-groups-de4 s4-bm-groups-tt3 s4-bm-groups-tt4', 's4-bm-plan': 's4-bm-plan-de3 s4-bm-plan-de4 s4-bm-plan-tt3 s4-bm-plan-tt4' }),
+    'luyen-khoahoc5-bm-vong-doi-2': T({ 's5-lc-order': 's5-lc-order-de3 s5-lc-order-de4 s5-lc-order-tt3 s5-lc-order-tt4', 's5-lc-use': 's5-lc-use-de3 s5-lc-use-de4 s5-lc-use-tt3 s5-lc-use-tt4' }),
     /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 14 (toan4-bai-moi-14.js, toan5-bai-moi-14.js, khoahoc4-bai-moi-11.js, khoahoc5-bai-moi-11.js): mỗi kỹ năng thêm 4 câu. */
     'luyen-toan4-bm-chan-le-2': T({ 'm4-eo-identify': 'm4-eo-identify-de3 m4-eo-identify-de4 m4-eo-identify-tt3 m4-eo-identify-tt4', 'm4-eo-reason': 'm4-eo-reason-de3 m4-eo-reason-de4 m4-eo-reason-tt3 m4-eo-reason-tt4' }),
     'luyen-toan5-bm-lam-tron-2': T({ 'm5-rd-place': 'm5-rd-place-de3 m5-rd-place-de4 m5-rd-place-tt3 m5-rd-place-tt4', 'm5-rd-use': 'm5-rd-use-de3 m5-rd-use-de4 m5-rd-use-tt3 m5-rd-use-tt4' }),
