@@ -1799,7 +1799,9 @@
     S('p11-wc-why', 'p11-windchime', 'biết điều gì làm tiếng chuông cao hay thấp', 'knowing what sets a chime’s note', 'p11wc-c1 p11wc-p1 p11wc-p2 p11wc-p3 p11wc-a1'),
     S('p11-wc-act', 'p11-windchime', 'biết treo chuông gió an toàn', 'hanging a chime safely', 'p11wc-c2 p11wc-p4 p11wc-p5 p11wc-p6 p11wc-a2 p11wc-a3'),
     S('p11-pb-why', 'p11-plasmaball', 'biết điều gì làm tia sáng mạnh hay yếu', 'knowing what makes the streaks brighter', 'p11pb-c1 p11pb-p1 p11pb-p2 p11pb-p3 p11pb-a1'),
-    S('p11-pb-act', 'p11-plasmaball', 'biết chơi an toàn với quả cầu plasma', 'playing safely with a plasma ball', 'p11pb-c2 p11pb-p4 p11pb-p5 p11pb-p6 p11pb-a2 p11pb-a3')
+    S('p11-pb-act', 'p11-plasmaball', 'biết chơi an toàn với quả cầu plasma', 'playing safely with a plasma ball', 'p11pb-c2 p11pb-p4 p11pb-p5 p11pb-p6 p11pb-a2 p11pb-a3'),
+    S('p11-sh-why', 'p11-stethoscope', 'biết điều gì làm tiếng tim rõ hơn hay kém đi', 'knowing what makes a heartbeat clearer or fainter', 'p11sh-c1 p11sh-p1 p11sh-p2 p11sh-p3 p11sh-a1'),
+    S('p11-sh-act', 'p11-stethoscope', 'biết giữ gìn đôi tai', 'looking after ears', 'p11sh-c2 p11sh-p4 p11sh-p5 p11sh-p6 p11sh-a2 p11sh-a3')
   ];
   /* ---------- Hoá học 11 ---------- */
   var hh11 = [
@@ -1878,7 +1880,9 @@
     S('c11-tk-why', 'c11-airbag', 'biết điều gì làm cú va xe nhẹ hay nặng hơn', 'knowing what makes a crash gentler', 'c11tk-c1 c11tk-p1 c11tk-p2 c11tk-p3 c11tk-a1'),
     S('c11-tk-act', 'c11-airbag', 'biết ngồi xe an toàn', 'riding safely in a car', 'c11tk-c2 c11tk-p4 c11tk-p5 c11tk-p6 c11tk-a2 c11tk-a3'),
     S('c11-lt-why', 'c11-lighter', 'biết điều gì làm áp suất trong bật lửa tăng hay giảm', 'knowing what changes the pressure in a lighter', 'c11lt-c1 c11lt-p1 c11lt-p2 c11lt-p3 c11lt-a1'),
-    S('c11-lt-act', 'c11-lighter', 'biết cất bật lửa an toàn', 'keeping lighters safely', 'c11lt-c2 c11lt-p4 c11lt-p5 c11lt-p6 c11lt-a2 c11lt-a3')
+    S('c11-lt-act', 'c11-lighter', 'biết cất bật lửa an toàn', 'keeping lighters safely', 'c11lt-c2 c11lt-p4 c11lt-p5 c11lt-p6 c11lt-a2 c11lt-a3'),
+    S('c11-tr-why', 'c11-betel', 'biết điều gì làm hỗn hợp trầu đỏ hơn hay kém đỏ', 'knowing what makes a betel mixture redder or less red', 'c11tr-c1 c11tr-p1 c11tr-p2 c11tr-p3 c11tr-a1'),
+    S('c11-tr-act', 'c11-betel', 'biết giữ an toàn quanh miếng trầu', 'staying safe around betel quid', 'c11tr-c2 c11tr-p4 c11tr-p5 c11tr-p6 c11tr-a2 c11tr-a3')
   ];
   /* ---------- Sinh học 11 ---------- */
   var sinh11 = [
@@ -2364,7 +2368,9 @@
     S('b12-ck-why', 'b12-cuckoo', 'biết điều gì làm chim chủ nhà dễ hay khó bị lừa', 'knowing what makes a host easy to fool', 'b12ck-c1 b12ck-p1 b12ck-p2 b12ck-p3 b12ck-a1'),
     S('b12-ck-act', 'b12-cuckoo', 'biết cư xử đúng khi gặp tổ chim', 'behaving well around nests', 'b12ck-c2 b12ck-p4 b12ck-p5 b12ck-p6 b12ck-a2 b12ck-a3'),
     S('b12-fl-why', 'b12-flamingo', 'biết điều gì làm hồng hạc hồng hơn hay nhạt đi', 'knowing what makes flamingos pinker or paler', 'b12fl-c1 b12fl-p1 b12fl-p2 b12fl-p3 b12fl-a1'),
-    S('b12-fl-act', 'b12-flamingo', 'biết thăm thú tử tế', 'visiting animals considerately', 'b12fl-c2 b12fl-p4 b12fl-p5 b12fl-p6 b12fl-a2 b12fl-a3')
+    S('b12-fl-act', 'b12-flamingo', 'biết thăm thú tử tế', 'visiting animals considerately', 'b12fl-c2 b12fl-p4 b12fl-p5 b12fl-p6 b12fl-a2 b12fl-a3'),
+    S('b12-pn-why', 'b12-pangolin', 'biết điều gì giúp hay hại tê tê ngoài tự nhiên', 'knowing what helps or harms wild pangolins', 'b12pn-c1 b12pn-p1 b12pn-p2 b12pn-p3 b12pn-a1'),
+    S('b12-pn-act', 'b12-pangolin', 'biết giúp động vật hoang dã đúng cách', 'helping wildlife the right way', 'b12pn-c2 b12pn-p4 b12pn-p5 b12pn-p6 b12pn-a2 b12pn-a3')
   ];
   KL.skillMap = { sinhhoc12: sinh12, hoahoc12: hh12, vatly12: ly12, toan10: toan10, vatly10: ly10, hoahoc10: hh10, sinhhoc10: sinh10, vatly11: ly11, hoahoc11: hh11, sinhhoc11: sinh11, toan1: toan1, tnxh1: tnxh1, toan2: toan2, tnxh2: tnxh2, tnxh3: tnxh3, toan3: toan3, toan4: toan4, toan5: toan5, toan6: toan6, toan8: toan8, toan9: toan9, khoahoc4: kh4, khoahoc5: kh5, vatly6: ly6, hoahoc6: hoa6, vatly7: ly, hoahoc7: hoa, vatly8: ly8, hoahoc8: hoa8, vatly9: ly9, hoahoc9: hoa9, sinhhoc6: sinh6, sinhhoc8: sinh8, sinhhoc9: sinh9, tags: tags, clusters: clusters, yccd: { toan3: yccd3, vatly7: yccdKhtn7.vatly7, hoahoc7: yccdKhtn7.hoahoc7 } };
 })(typeof window !== 'undefined' ? window : globalThis);

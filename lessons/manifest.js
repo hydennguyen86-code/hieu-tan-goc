@@ -3282,6 +3282,18 @@ KL.defineManifest({
     { id: 'b12-flamingo', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Mẹ hồng, con xám', en: 'Pink mother, grey chick' },
       ref: { vi: 'Sinh học 12 · Kiểu gene, môi trường và kiểu hình: hồng hạc (mở rộng)', en: 'Biology 12 · Genotype, surroundings and phenotype: flamingos (extension)' },
-      prerequisites: ['b12-environment'], related: ['c12-shrimp', 'b11-autumn', 'b12-zebra', 'b11-milk'] }
+      prerequisites: ['b12-environment'], related: ['c12-shrimp', 'b11-autumn', 'b12-zebra', 'b11-milk'] },
+    { id: 'p11-stethoscope', grade: 11, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Cuộn giấy của bác sĩ Laennec', en: 'Doctor Laennec’s roll of paper' },
+      ref: { vi: 'Vật lí 11 · Sóng âm: ống nghe (mở rộng)', en: 'Physics 11 · Sound waves: the stethoscope (extension)' },
+      prerequisites: ['p11-waves'], related: ['p11-doppler', 'p11-resonance', 'b11-circulation', 'b11-blood-pressure'] },
+    { id: 'c11-betel', grade: 11, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Miếng trầu của bà cố', en: 'Great-grandma’s betel box' },
+      ref: { vi: 'Hoá học 11 · Phenol: vì sao trầu cau hoá đỏ (mở rộng)', en: 'Chemistry 11 · Phenols: why betel turns red (extension)' },
+      prerequisites: ['c11-phenol'], related: ['c11-tea', 'c11-ink', 'c12-amine', 'b10-cancer'] },
+    { id: 'b12-pangolin', grade: 12, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Quả bóng vảy sư tử chịu thua', en: 'The scaly ball that beat a lion' },
+      ref: { vi: 'Sinh học 12 · Bảo tồn: tê tê (mở rộng)', en: 'Biology 12 · Conservation: pangolins (extension)' },
+      prerequisites: ['b12-conservation'], related: ['b12-tree', 'b12-evidence', 'b12-darwin', 'b12-livingfossil'] }
   ]
 });

@@ -268,7 +268,7 @@
       title: { vi: 'Vật lý', en: 'Physics' }, full: { vi: 'Vật lý 11', en: 'Grade 11 physics' },
       chapters: [
         { title: { vi: 'Chương I · Dao động', en: 'Chapter I · Oscillations' }, ids: ['p11-oscillation', 'p11-resonance', 'p11-shoulderpole', 'p11-quartz'] },
-        { title: { vi: 'Chương II · Sóng', en: 'Chapter II · Waves' }, ids: ['p11-waves', 'p11-interference', 'p11-diffraction', 'p11-bubble', 'p11-oneway', 'p11-hologram', 'p11-standing', 'p11-windchime', 'p11-polarised', 'p11-cinema', 'p11-timbre', 'p11-danbau', 'p11-doppler', 'p11-tsunami'] },
+        { title: { vi: 'Chương II · Sóng', en: 'Chapter II · Waves' }, ids: ['p11-waves', 'p11-interference', 'p11-diffraction', 'p11-bubble', 'p11-oneway', 'p11-hologram', 'p11-standing', 'p11-windchime', 'p11-polarised', 'p11-cinema', 'p11-timbre', 'p11-danbau', 'p11-doppler', 'p11-stethoscope', 'p11-tsunami'] },
         { title: { vi: 'Chương III · Điện trường', en: 'Chapter III · Electric fields' }, ids: ['p11-coulomb', 'p11-efield', 'p11-lightningrod', 'p11-plasmaball', 'p11-dustfilter', 'p11-potential', 'p11-capacitor', 'p11-fingerprint'] },
         { title: { vi: 'Chương IV · Dòng điện, mạch điện', en: 'Chapter IV · Currents and circuits' }, ids: ['p11-current', 'p11-resistance', 'p11-loadcell', 'p11-emf', 'p11-thermocouple', 'p11-electric-power', 'p11-breaker'] },
         { title: { vi: 'Chuyên đề · Trường hấp dẫn', en: 'Special topic · Gravitational fields' }, ids: ['p11-gravity-field', 'p11-black-hole'] },
@@ -282,7 +282,7 @@
         { title: { vi: 'Chương 2 · Nitrogen và sulfur', en: 'Chapter 2 · Nitrogen and sulfur' }, ids: ['c11-nitrogen', 'c11-airbag', 'c11-nox', 'c11-sulfur', 'c11-dried-fruit', 'c11-onion'] },
         { title: { vi: 'Chương 3 · Đại cương về hoá học hữu cơ', en: 'Chapter 3 · Introducing organic chemistry' }, ids: ['c11-functional-groups', 'c11-separation', 'c11-decaf', 'c11-formula', 'c11-isomers', 'c11-mirror'] },
         { title: { vi: 'Chương 4 · Hydrocarbon', en: 'Chapter 4 · Hydrocarbons' }, ids: ['c11-alkane', 'c11-lighter', 'c11-unsaturated', 'c11-arene', 'c11-highlighter'] },
-        { title: { vi: 'Chương 5 · Dẫn xuất halogen, alcohol, phenol', en: 'Chapter 5 · Halogen derivatives, alcohols, phenols' }, ids: ['c11-haloalkane', 'c11-alcohol', 'c11-phenol', 'c11-tea', 'c11-ink'] },
+        { title: { vi: 'Chương 5 · Dẫn xuất halogen, alcohol, phenol', en: 'Chapter 5 · Halogen derivatives, alcohols, phenols' }, ids: ['c11-haloalkane', 'c11-alcohol', 'c11-phenol', 'c11-betel', 'c11-tea', 'c11-ink'] },
         { title: { vi: 'Chương 6 · Hợp chất carbonyl, carboxylic acid', en: 'Chapter 6 · Carbonyl compounds, carboxylic acids' }, ids: ['c11-carbonyl', 'c11-vanilla', 'c11-nailpolish', 'c11-flush', 'c11-carboxylic', 'c11-secretink', 'c11-preservative'] },
         { title: { vi: 'Chuyên đề · Thực hành hoá học hữu cơ', en: 'Special topic · Practical organic chemistry' }, ids: ['c11-essential-oil', 'c11-agarwood'] },
         { title: { vi: 'Chuyên đề · Dầu mỏ và nguồn nhiên liệu', en: 'Special topic · Crude oil and fuel sources' }, ids: ['c11-biofuel'] }
@@ -332,7 +332,7 @@
         { title: { vi: 'Chương 5 · Môi trường và quần thể', en: 'Chapter 5 · Environment and populations' }, ids: ['b12-ecofactors', 'b12-popecology', 'b12-cicada'] },
         { title: { vi: 'Chương 6 · Quần xã', en: 'Chapter 6 · Communities' }, ids: ['b12-community', 'b12-coral', 'b12-cuckoo'] },
         { title: { vi: 'Chương 7 · Hệ sinh thái', en: 'Chapter 7 · Ecosystems' }, ids: ['b12-ecosystem', 'b12-foodweb', 'b12-succession', 'b12-biosphere'] },
-        { title: { vi: 'Chương 8 · Bảo tồn và phục hồi', en: 'Chapter 8 · Conservation and restoration' }, ids: ['b12-conservation'] },
+        { title: { vi: 'Chương 8 · Bảo tồn và phục hồi', en: 'Chapter 8 · Conservation and restoration' }, ids: ['b12-conservation', 'b12-pangolin'] },
         { title: { vi: 'Chuyên đề · Kiểm soát sinh học', en: 'Special topic · Biological control' }, ids: ['b12-biocontrol'] },
         { title: { vi: 'Chuyên đề · Sinh thái nhân văn', en: 'Special topic · Human ecology' }, ids: ['b12-human-ecology'] }
       ] },
