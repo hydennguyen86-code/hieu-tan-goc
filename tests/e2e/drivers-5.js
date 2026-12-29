@@ -164,4 +164,15 @@ D['m5-pie-charts'] = async function (page) {
   await waitAll(page, 'm5-pie-charts', ['build-one', 'build-all', 'predict-schools']);
 };
 
+// One cake too many, one wrong check, then two trays with different slices, then a wrong guess in Predict
+D['m5-mixed-numbers'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['pack-one', 'pack-one', 'pack-one', 'check-btn', 'whole-2', 'rem-3', 'check-btn']);
+  await waitTask(page, 't-pack');
+  await go(['puzzle-1', 'pack-one', 'pack-one', 'pack-one', 'whole-3', 'rem-1', 'check-btn']);
+  await waitTask(page, 't-more');
+  await go(['tab-predict', 'pred-b']);
+  await waitAll(page, 'm5-mixed-numbers', ['t-pack', 't-more', 't-predict']);
+};
+
 module.exports = D;

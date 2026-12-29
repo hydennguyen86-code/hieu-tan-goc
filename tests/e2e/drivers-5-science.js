@@ -109,4 +109,15 @@ D['s5-bacteria'] = async function (page) {
   await waitAll(page, 's5-bacteria', ['compare-places', 'order-boxes', 'predict-warmup']);
 };
 
+// Sort all eight cases with one mistake, then a wrong guess in Predict
+D['s5-new-substance'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['clue-btn', 'pick-new', 'pick-same']);
+  const kinds = ['same', 'new', 'same', 'same', 'new', 'new', 'same', 'new'];
+  for (let i = 1; i < kinds.length; i++) await go(['case-' + i, 'pick-' + kinds[i]]);
+  await waitTask(page, 't-sort-all');
+  await go(['tab-predict', 'nail-A', 'day-20']);
+  await waitAll(page, 's5-new-substance', ['t-sort-4', 't-sort-all', 't-rust-predict']);
+};
+
 module.exports = D;
