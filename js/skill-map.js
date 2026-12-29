@@ -657,6 +657,11 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 2, phần 11 (toan2-bai-moi-11.js, tnxh2-bai-moi-7.js): mỗi kỹ năng thêm 4 câu. */
+    'luyen-toan2-bm-ten-nhan-chia-2': T({ 'm2-tp-mul': 'm2-tp-mul-de3 m2-tp-mul-de4 m2-tp-mul-tt3 m2-tp-mul-tt4', 'm2-tp-div': 'm2-tp-div-de3 m2-tp-div-de4 m2-tp-div-tt3 m2-tp-div-tt4' }),
+    'luyen-toan2-bm-uoc-luong-2': T({ 'm2-et-estimate': 'm2-et-estimate-de3 m2-et-estimate-de4 m2-et-estimate-tt3 m2-et-estimate-tt4', 'm2-et-sense': 'm2-et-sense-de3 m2-et-sense-de4 m2-et-sense-tt3 m2-et-sense-tt4' }),
+    'luyen-toan2-bm-trai-phai-2': T({ 'm2-lr-compute': 'm2-lr-compute-de3 m2-lr-compute-de4 m2-lr-compute-tt3 m2-lr-compute-tt4', 'm2-lr-story': 'm2-lr-story-de3 m2-lr-story-de4 m2-lr-story-tt3 m2-lr-story-tt4' }),
+    'luyen-tnxh2-bm-mua-ban-2': T({ 's2-sh-order': 's2-sh-order-de3 s2-sh-order-de4 s2-sh-order-tt3 s2-sh-order-tt4', 's2-sh-select': 's2-sh-select-de3 s2-sh-select-de4 s2-sh-select-tt3 s2-sh-select-tt4' }),
     /* Bộ luyện cho bốn bài Toán 2, phần 10 (toan2-bai-moi-10.js): mỗi kỹ năng thêm 4 câu. */
     'luyen-toan2-bm-tien-2': T({ 'm2-mo-read': 'm2-mo-read-de3 m2-mo-read-de4 m2-mo-read-tt3 m2-mo-read-tt4', 'm2-mo-count': 'm2-mo-count-de3 m2-mo-count-de4 m2-mo-count-tt3 m2-mo-count-tt4' }),
     'luyen-toan2-bm-hinh-khoi-2': T({ 'm2-ls-lines': 'm2-ls-lines-de3 m2-ls-lines-de4 m2-ls-lines-tt3 m2-ls-lines-tt4', 'm2-ls-solids': 'm2-ls-solids-de3 m2-ls-solids-de4 m2-ls-solids-tt3 m2-ls-solids-tt4' }),
