@@ -1599,7 +1599,9 @@
     S('p10-hj-why', 'p10-highjump', 'biết điều gì giúp qua xà dễ hơn', 'knowing what makes clearing the bar easier', 'p10hj-c1 p10hj-p1 p10hj-p2 p10hj-p3 p10hj-a1'),
     S('p10-hj-act', 'p10-highjump', 'biết tập nhảy cao an toàn', 'practising the high jump safely', 'p10hj-c2 p10hj-p4 p10hj-p5 p10hj-p6 p10hj-a2 p10hj-a3'),
     S('p10-ld-why', 'p10-ladder', 'biết điều gì làm chân thang bám hay trượt', 'knowing what makes a ladder’s foot grip or slide', 'p10ld-c1 p10ld-p1 p10ld-p2 p10ld-p3 p10ld-a1'),
-    S('p10-ld-act', 'p10-ladder', 'biết giữ an toàn quanh cái thang', 'staying safe around ladders', 'p10ld-c2 p10ld-p4 p10ld-p5 p10ld-p6 p10ld-a2 p10ld-a3')
+    S('p10-ld-act', 'p10-ladder', 'biết giữ an toàn quanh cái thang', 'staying safe around ladders', 'p10ld-c2 p10ld-p4 p10ld-p5 p10ld-p6 p10ld-a2 p10ld-a3'),
+    S('p10-sy-why', 'p10-steelyard', 'biết quả cân phải dời ra hay dời vào', 'knowing which way the sliding weight must move', 'p10sy-c1 p10sy-p1 p10sy-p2 p10sy-p3 p10sy-a1'),
+    S('p10-sy-act', 'p10-steelyard', 'biết dùng cân đòn cho đúng', 'using a steelyard well', 'p10sy-c2 p10sy-p4 p10sy-p5 p10sy-p6 p10sy-a2 p10sy-a3')
   ];
 
   var hh10 = [
@@ -2049,7 +2051,9 @@
     S('b11-ow-why', 'b11-owl', 'biết điều gì giúp cú săn bằng tai', 'knowing what helps an owl hunt by ear', 'b11ow-c1 b11ow-p1 b11ow-p2 b11ow-p3 b11ow-a1'),
     S('b11-ow-act', 'b11-owl', 'biết sống an toàn cạnh cú', 'living safely beside owls', 'b11ow-c2 b11ow-p4 b11ow-p5 b11ow-p6 b11ow-a2 b11ow-a3'),
     S('b11-lc-why', 'b11-leech', 'biết điều gì giúp vết đỉa cắn mau cầm máu', 'knowing what helps a leech bite stop bleeding', 'b11lc-c1 b11lc-p1 b11lc-p2 b11lc-p3 b11lc-a1'),
-    S('b11-lc-act', 'b11-leech', 'biết lội ruộng, ao an toàn', 'wading safely in ponds and paddies', 'b11lc-c2 b11lc-p4 b11lc-p5 b11lc-p6 b11lc-a2 b11lc-a3')
+    S('b11-lc-act', 'b11-leech', 'biết lội ruộng, ao an toàn', 'wading safely in ponds and paddies', 'b11lc-c2 b11lc-p4 b11lc-p5 b11lc-p6 b11lc-a2 b11lc-a3'),
+    S('b11-dy-why', 'b11-doubleyolk', 'biết điều gì làm gà đẻ nhiều hay ít', 'knowing what makes hens lay more or less', 'b11dy-c1 b11dy-p1 b11dy-p2 b11dy-p3 b11dy-a1'),
+    S('b11-dy-act', 'b11-doubleyolk', 'biết giữ an toàn khi dùng trứng', 'handling eggs safely', 'b11dy-c2 b11dy-p4 b11dy-p5 b11dy-p6 b11dy-a2 b11dy-a3')
   ];
   /* ---------- Vật lí 12 ---------- */
   var ly12 = [
@@ -2283,7 +2287,9 @@
     S('c12-sf-why', 'c12-softener', 'biết điều gì làm khăn mềm hay cứng', 'knowing what makes a towel soft or stiff', 'c12sf-c1 c12sf-p1 c12sf-p2 c12sf-p3 c12sf-a1'),
     S('c12-sf-act', 'c12-softener', 'biết cất và dùng nước giặt an toàn', 'storing and using laundry liquids safely', 'c12sf-c2 c12sf-p4 c12sf-p5 c12sf-p6 c12sf-a2 c12sf-a3'),
     S('c12-kt-why', 'c12-karat', 'biết điều gì làm vàng cứng hay mềm', 'knowing what makes gold harder or softer', 'c12kt-c1 c12kt-p1 c12kt-p2 c12kt-p3 c12kt-a1'),
-    S('c12-kt-act', 'c12-karat', 'biết đeo và giữ trang sức an toàn', 'wearing jewellery safely', 'c12kt-c2 c12kt-p4 c12kt-p5 c12kt-p6 c12kt-a2 c12kt-a3')
+    S('c12-kt-act', 'c12-karat', 'biết đeo và giữ trang sức an toàn', 'wearing jewellery safely', 'c12kt-c2 c12kt-p4 c12kt-p5 c12kt-p6 c12kt-a2 c12kt-a3'),
+    S('c12-qn-why', 'c12-quinine', 'biết điều gì làm tăng hay giảm nguy cơ sốt rét', 'knowing what raises or lowers the risk of malaria', 'c12qn-c1 c12qn-p1 c12qn-p2 c12qn-p3 c12qn-a1'),
+    S('c12-qn-act', 'c12-quinine', 'biết dùng thuốc cho an toàn', 'using medicines safely', 'c12qn-c2 c12qn-p4 c12qn-p5 c12qn-p6 c12qn-a2 c12qn-a3')
   ];
   /* ---------- Sinh học 12 ---------- */
   var sinh12 = [

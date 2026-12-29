@@ -3306,6 +3306,18 @@ KL.defineManifest({
     { id: 'b12-ostrich', grade: 12, subject: 'biology', owner: 'Claude',
       title: { vi: 'Đôi cánh không để bay', en: 'Wings that are not for flying' },
       ref: { vi: 'Sinh học 12 · Bằng chứng và cơ chế tiến hoá: đà điểu (mở rộng)', en: 'Biology 12 · Evidence and mechanisms of evolution: ostriches (extension)' },
-      prerequisites: ['b12-evidence'], related: ['b12-darwin', 'b12-synthesis', 'b12-livingfossil', 'b12-pangolin'] }
+      prerequisites: ['b12-evidence'], related: ['b12-darwin', 'b12-synthesis', 'b12-livingfossil', 'b12-pangolin'] },
+    { id: 'p10-steelyard', grade: 10, subject: 'physics', owner: 'Claude',
+      title: { vi: 'Quả cân bé, con cá to', en: 'A tiny weight and a big fish' },
+      ref: { vi: 'Vật lí 10 · Moment lực: cân đòn (mở rộng)', en: 'Physics 10 · Moments: the steelyard (extension)' },
+      prerequisites: ['p10-moment'], related: ['p10-stability', 'p10-ladder', 'p11-shoulderpole', 'p11-loadcell'] },
+    { id: 'c12-quinine', grade: 12, subject: 'chemistry', owner: 'Claude',
+      title: { vi: 'Vỏ cây đắng đắt như vàng', en: 'The bitter bark worth gold' },
+      ref: { vi: 'Hoá học 12 · Amine: quinine (mở rộng)', en: 'Chemistry 12 · Amines: quinine (extension)' },
+      prerequisites: ['c12-amine'], related: ['c12-aspirin', 'c11-highlighter', 'b12-darwin', 'b11-taste'] },
+    { id: 'b11-doubleyolk', grade: 11, subject: 'biology', owner: 'Claude',
+      title: { vi: 'Quả trứng có hai mặt trời', en: 'The egg with two suns' },
+      ref: { vi: 'Sinh học 11 · Sinh sản ở động vật: trứng hai lòng đỏ (mở rộng)', en: 'Biology 11 · Animal reproduction: double-yolk eggs (extension)' },
+      prerequisites: ['b11-animal-repro'], related: ['b7-egg-incubator', 'b12-twins', 'b11-seahorse', 'b10-saltedegg'] }
   ]
 });
