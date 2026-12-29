@@ -866,6 +866,11 @@
     'luyen-tnxh2-tl-ho-hap': T({ 's2-br-air': 's2-br-air-tt5 s2-br-air-tt6 s2-br-air-tt7 s2-br-air-tt8', 's2-br-care': 's2-br-care-tt5 s2-br-care-tt6 s2-br-care-tt7 s2-br-care-tt8' }),
     'luyen-tnxh2-tl-bai-tiet': T({ 's2-ur-organs': 's2-ur-organs-tt5 s2-ur-organs-tt6 s2-ur-organs-tt7 s2-ur-organs-tt8', 's2-ur-care': 's2-ur-care-tt5 s2-ur-care-tt6 s2-ur-care-tt7 s2-ur-care-tt8' }),
     'luyen-tnxh2-tl-mua-sam': T({ 's2-sh-order': 's2-sh-order-tt5 s2-sh-order-tt6 s2-sh-order-tt7 s2-sh-order-tt8', 's2-sh-select': 's2-sh-select-tt5 s2-sh-select-tt6 s2-sh-select-tt7 s2-sh-select-tt8' }),
+    /* Bộ luyện Tự nhiên và Xã hội 2 tìm chỗ nhầm và đổi một dữ kiện, phần 3 (tnxh2-tim-loi-3.js): mỗi kĩ năng 4 câu. */
+    'luyen-tnxh2-tl-lu-sat-lo': T({ 's2-fl-cause': 's2-fl-cause-tt5 s2-fl-cause-tt6 s2-fl-cause-tt7 s2-fl-cause-tt8', 's2-fl-safety': 's2-fl-safety-tt5 s2-fl-safety-tt6 s2-fl-safety-tt7 s2-fl-safety-tt8' }),
+    'luyen-tnxh2-tl-an-toan-nha': T({ 's2-hs-poison': 's2-hs-poison-tt5 s2-hs-poison-tt6 s2-hs-poison-tt7 s2-hs-poison-tt8', 's2-hs-clean': 's2-hs-clean-tt5 s2-hs-clean-tt6 s2-hs-clean-tt7 s2-hs-clean-tt8' }),
+    'luyen-tnxh2-tl-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-tt5 s2-ts-signs-tt6 s2-ts-signs-tt7 s2-ts-signs-tt8', 's2-ts-safe-travel': 's2-ts-safe-travel-tt5 s2-ts-safe-travel-tt6 s2-ts-safe-travel-tt7 s2-ts-safe-travel-tt8' }),
+    'luyen-tnxh2-tl-phuong-tien': T({ 's2-tr-classify': 's2-tr-classify-tt5 s2-tr-classify-tt6 s2-tr-classify-tt7 s2-tr-classify-tt8', 's2-tr-choose': 's2-tr-choose-tt5 s2-tr-choose-tt6 s2-tr-choose-tt7 s2-tr-choose-tt8' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),
