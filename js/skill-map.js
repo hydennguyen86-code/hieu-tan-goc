@@ -804,6 +804,10 @@
     'luyen-toan4-tl-nhan-phan-so': T({ 'm4-mf-mul': 'm4-mf-mul-tt5 m4-mf-mul-tt6 m4-mf-mul-tt7 m4-mf-mul-tt8', 'm4-mf-div': 'm4-mf-div-tt5 m4-mf-div-tt6 m4-mf-div-tt7 m4-mf-div-tt8' }),
     'luyen-toan4-tl-tim-mot-phan': T({ 'm4-ur-solve': 'm4-ur-solve-tt5 m4-ur-solve-tt6 m4-ur-solve-tt7 m4-ur-solve-tt8', 'm4-ur-reason': 'm4-ur-reason-tt5 m4-ur-reason-tt6 m4-ur-reason-tt7 m4-ur-reason-tt8' }),
     'luyen-toan4-tl-day-so-lieu': T({ 'm4-ds-read': 'm4-ds-read-tt5 m4-ds-read-tt6 m4-ds-read-tt7 m4-ds-read-tt8', 'm4-ds-order': 'm4-ds-order-tt5 m4-ds-order-tt6 m4-ds-order-tt7 m4-ds-order-tt8' }),
+    /* Bộ luyện Toán 4 tìm chỗ nhầm và đổi một dữ kiện, phần 4 (toan4-tim-loi-4.js): mỗi kĩ năng 4 câu. */
+    'luyen-toan4-tl-duong-thang': T({ 'm4-pl-lines': 'm4-pl-lines-tt5 m4-pl-lines-tt6 m4-pl-lines-tt7 m4-pl-lines-tt8', 'm4-pl-quads': 'm4-pl-quads-tt5 m4-pl-quads-tt6 m4-pl-quads-tt7 m4-pl-quads-tt8' }),
+    'luyen-toan4-tl-don-vi-dien-tich': T({ 'm4-au-convert': 'm4-au-convert-tt5 m4-au-convert-tt6 m4-au-convert-tt7 m4-au-convert-tt8', 'm4-au-tile': 'm4-au-tile-tt5 m4-au-tile-tt6 m4-au-tile-tt7 m4-au-tile-tt8' }),
+    'luyen-toan4-tl-giay': T({ 'm4-se-convert': 'm4-se-convert-tt5 m4-se-convert-tt6 m4-se-convert-tt7 m4-se-convert-tt8', 'm4-se-compare': 'm4-se-compare-tt5 m4-se-compare-tt6 m4-se-compare-tt7 m4-se-compare-tt8' }),
     /* Bộ luyện thêm cho mười bài lớp 1, phần 16 (toan1-bai-moi-14.js, tnxh1-bai-moi-11.js, tnxh1-bai-moi-12.js): mỗi kỹ năng thêm 2 câu. */
     'luyen-toan1-bm-ghep-hinh-4': T({ 'm1-ms-fit': 'm1-ms-fit-tt7 m1-ms-fit-tt8', 'm1-ms-make': 'm1-ms-make-tt7 m1-ms-make-tt8' }),
     'luyen-tnxh1-bm-cay-con-vat-4': T({ 's1-pa-parts': 's1-pa-parts-tt7 s1-pa-parts-tt8', 's1-pa-care': 's1-pa-care-tt7 s1-pa-care-tt8' }),
