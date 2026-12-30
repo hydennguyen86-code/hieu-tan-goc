@@ -409,7 +409,7 @@
       q('đối trọng', 'counterweight')
     ],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'VTV24', verified: '2026-12-27', title: q('Cất vó mùa nước lên', 'Lift-net fishing in flood season (Vietnamese)'), url: 'https://www.youtube.com/watch?v=1qJhH1-_Pws' },
+      { kind: 'video', lang: 'vi', source: 'Quê hương tôi Official', verified: '2026-12-30', title: q('Đẩy côn và cất vó bắt cá mùa nước nổi', 'Fishing with drag bars and lift nets in flood season (Vietnamese)'), url: 'https://www.youtube.com/watch?v=_7kvV_XxlcY' },
       { kind: 'video', lang: 'en', source: 'WildFilmsIndia', verified: '2026-12-27', title: q('Vó lớn ở Kochi hoạt động thế nào (tiếng Anh)', 'How Chinese fishing nets work'), url: 'https://www.youtube.com/watch?v=Ho5FAymktkw' }
     ],
     steps: {

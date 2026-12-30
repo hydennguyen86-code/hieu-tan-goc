@@ -425,7 +425,7 @@
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'Báo Điện tử VOV', verified: '2026-12-27', title: q('Lò nấu đường phèn Quảng Ngãi', 'A rock sugar workshop in Quang Ngai (Vietnamese)'), url: 'https://www.youtube.com/watch?v=OR8bQsY2ZZk' },
-      { kind: 'video', lang: 'en', source: 'Science North', verified: '2026-12-27', title: q('Tự làm kẹo tinh thể (tiếng Anh)', 'Make your own rock candy'), url: 'https://www.youtube.com/watch?v=FHXfdQTjllI' }
+      { kind: 'video', lang: 'en', source: 'SciShow Kids', verified: '2026-12-30', title: q('Tự làm kẹo tinh thể đường, có người lớn đun giúp (tiếng Anh)', 'Make your own rock candy (with a grown-up)'), url: 'https://www.youtube.com/watch?v=jyYrHQvvqy8' }
     ],
     steps: {
       hook: {
