@@ -203,7 +203,7 @@
         addPlainText(svg, 38, 126, n2 + '/' + d2, { size: 22, fill: '#c2410c' });
         drawStrip(svg, 92, d2, n2, '#fb923c', 'strip-b');
 
-        addBiText(svg, 38, 174, 'Kết quả', 'Result', { size: 17, fill: '#15803d' });
+        addBiText(svg, 38, 174, 'Kết quả', 'Result', { size: 18, fill: '#15803d' });
         if (state.joined) {
           var resNum = p.op === '+' ? (n1 + n2) : (n1 - n2);
           drawStrip(svg, 160, state.target, resNum, '#4ade80', 'strip-res');
