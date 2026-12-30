@@ -416,9 +416,9 @@
 
       if (!cells.length) {
         svg.appendChild(KL.svg.biText(200, 92, {
-          vi: 'Bấm vào lưới bên trên để đặt 6 ô vuông',
+          vi: 'Bấm lưới bên trên để đặt 6 ô vuông',
           en: 'Tap squares on the grid above to place 6 tiles'
-        }, { size: 17, weight: 600, fill: '#64748b' }));
+        }, { size: 19, weight: 600, fill: '#64748b' }));
         return svg;
       }
 
@@ -530,7 +530,7 @@
         statusVi = 'Sọc đỏ: ô đè nhau';
         statusEn = 'Red stripes: squares overlap';
       }
-      svg.appendChild(KL.svg.biText(200, 168, { vi: statusVi, en: statusEn }, { size: 17, weight: 600, fill: '#334155' }));
+      svg.appendChild(KL.svg.biText(200, 168, { vi: statusVi, en: statusEn }, { size: 19, weight: 600, fill: '#334155' }));
       return svg;
     }
 
