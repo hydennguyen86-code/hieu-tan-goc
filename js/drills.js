@@ -282,6 +282,8 @@
       ['tnxh1BaiMoi3Drills', 'tnxh1'],
       ['toan1BaiMoi4Drills', 'toan1'],
       ['tnxh1BaiMoi4Drills', 'tnxh1'],
+      ['toan1BaiMoi5Drills', 'toan1'],
+      ['tnxh1BaiMoi5Drills', 'tnxh1'],
       ['toan2BaiMoi3Drills', 'toan2'],
       ['tnxh2BaiMoi3Drills', 'tnxh2'],
       ['toan2BaiMoi4Drills', 'toan2'],
@@ -289,7 +291,11 @@
       ['toan2BaiMoi5Drills', 'toan2'],
       ['tnxh2BaiMoi5Drills', 'tnxh2'],
       ['toan2BaiMoi6Drills', 'toan2'],
-      ['tnxh2BaiMoi6Drills', 'tnxh2']
+      ['tnxh2BaiMoi6Drills', 'tnxh2'],
+      ['toan2BaiMoi7Drills', 'toan2'],
+      ['toan4BaiMoi1Drills', 'toan4'],
+      ['khoahoc4BaiMoi1Drills', 'khoahoc4'],
+      ['toan5BaiMoi1Drills', 'toan5']
     ];
     pairs.forEach(function (pair) {
       var key = pair[0], course = pair[1], arr = KL[key];

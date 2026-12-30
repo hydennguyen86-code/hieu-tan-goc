@@ -634,6 +634,9 @@
     'luyen-sinhhoc6-kh-phan-loai': T({ 'b6-cf-ranks': 'b6-cf-ranks-tt5 b6-cf-ranks-tt6', 'b6-cf-kingdoms': 'b6-cf-kingdoms-tt5 b6-cf-kingdoms-tt6', 'b6-cf-key': 'b6-cf-key-tt5 b6-cf-key-tt6', 'b6-or-cells': 'b6-or-cells-tt5 b6-or-cells-tt6', 'b6-or-levels': 'b6-or-levels-tt5 b6-or-levels-tt6' }),
     'luyen-sinhhoc6-kh-vi-sinh-vat': T({ 'b6-ba-structure': 'b6-ba-structure-tt5 b6-ba-structure-tt6', 'b6-ba-roles': 'b6-ba-roles-tt5 b6-ba-roles-tt6', 'b6-vi-structure': 'b6-vi-structure-tt5 b6-vi-structure-tt6', 'b6-vi-roles': 'b6-vi-roles-tt5 b6-vi-roles-tt6', 'b6-pf-protists': 'b6-pf-protists-tt5 b6-pf-protists-tt6', 'b6-pf-fungi': 'b6-pf-fungi-tt5 b6-pf-fungi-tt6', 'b6-lm-yoghurt': 'b6-lm-yoghurt-tt5 b6-lm-yoghurt-tt6', 'b6-lm-observe': 'b6-lm-observe-tt5 b6-lm-observe-tt6' }),
     'luyen-sinhhoc6-kh-cay-con-vat': T({ 'b6-pl-groups': 'b6-pl-groups-tt5 b6-pl-groups-tt6', 'b6-pl-roles': 'b6-pl-roles-tt5 b6-pl-roles-tt6', 'b6-an-groups': 'b6-an-groups-tt5 b6-an-groups-tt6', 'b6-an-roles': 'b6-an-roles-tt5 b6-an-roles-tt6', 'b6-bd-what': 'b6-bd-what-tt5 b6-bd-what-tt6', 'b6-bd-protect': 'b6-bd-protect-tt5 b6-bd-protect-tt6', 'b6-lf-groups': 'b6-lf-groups-tt5 b6-lf-groups-tt6', 'b6-lf-fieldwork': 'b6-lf-fieldwork-tt5 b6-lf-fieldwork-tt6' }),
+    /* Bộ luyện cho hai bài Toán 2 mới, phần 7 (toan2-bai-moi-7.js): mỗi kỹ năng 4 câu. */
+    'luyen-toan2-bm-uoc-luong': T({ 'm2-et-estimate': 'm2-et-estimate-de1 m2-et-estimate-de2 m2-et-estimate-tt1 m2-et-estimate-tt2', 'm2-et-sense': 'm2-et-sense-de1 m2-et-sense-de2 m2-et-sense-tt1 m2-et-sense-tt2' }),
+    'luyen-toan2-bm-trai-phai': T({ 'm2-lr-compute': 'm2-lr-compute-de1 m2-lr-compute-de2 m2-lr-compute-tt1 m2-lr-compute-tt2', 'm2-lr-story': 'm2-lr-story-de1 m2-lr-story-de2 m2-lr-story-tt1 m2-lr-story-tt2' }),
     /* Bộ luyện cho bốn bài lớp 2 mới, phần 6 (toan2-, tnxh2-bai-moi-6.js): mỗi kỹ năng 4 câu. */
     'luyen-toan2-bm-diem-duong': T({ 'm2-pt-identify': 'm2-pt-identify-de1 m2-pt-identify-de2 m2-pt-identify-tt1 m2-pt-identify-tt2', 'm2-pt-collinear': 'm2-pt-collinear-de1 m2-pt-collinear-de2 m2-pt-collinear-tt1 m2-pt-collinear-tt2' }),
     'luyen-toan2-bm-ten-nhan-chia': T({ 'm2-tp-mul': 'm2-tp-mul-de1 m2-tp-mul-de2 m2-tp-mul-tt1 m2-tp-mul-tt2', 'm2-tp-div': 'm2-tp-div-de1 m2-tp-div-de2 m2-tp-div-tt1 m2-tp-div-tt2' }),
@@ -654,6 +657,14 @@
     'luyen-toan2-bm-kha-nang': T({ 'm2-ch-judge': 'm2-ch-judge-de1 m2-ch-judge-de2 m2-ch-judge-tt1 m2-ch-judge-tt2', 'm2-ch-reason': 'm2-ch-reason-de1 m2-ch-reason-de2 m2-ch-reason-tt1 m2-ch-reason-tt2' }),
     'luyen-tnxh2-bm-gia-dinh': T({ 's2-fw-generations': 's2-fw-generations-de1 s2-fw-generations-de2 s2-fw-generations-tt1 s2-fw-generations-tt2', 's2-fw-work-share': 's2-fw-work-share-de1 s2-fw-work-share-de2 s2-fw-work-share-tt1 s2-fw-work-share-tt2' }),
     'luyen-tnxh2-bm-bien-bao': T({ 's2-ts-signs': 's2-ts-signs-de1 s2-ts-signs-de2 s2-ts-signs-tt1 s2-ts-signs-tt2', 's2-ts-safe-travel': 's2-ts-safe-travel-de1 s2-ts-safe-travel-de2 s2-ts-safe-travel-tt1 s2-ts-safe-travel-tt2' }),
+    /* Bộ luyện cho bốn bài lớp 4, 5 mới, phần 1 (toan4-, khoahoc4-, toan5-bai-moi-1.js): mỗi kỹ năng 4 câu. */
+    'luyen-toan4-bm-cong-phan-so': T({ 'm4-af-same': 'm4-af-same-de1 m4-af-same-de2 m4-af-same-tt1 m4-af-same-tt2', 'm4-af-diff': 'm4-af-diff-de1 m4-af-diff-de2 m4-af-diff-tt1 m4-af-diff-tt2' }),
+    'luyen-khoahoc4-bm-am-thanh': T({ 's4-so-vibrate': 's4-so-vibrate-de1 s4-so-vibrate-de2 s4-so-vibrate-tt1 s4-so-vibrate-tt2', 's4-so-travel': 's4-so-travel-de1 s4-so-travel-de2 s4-so-travel-tt1 s4-so-travel-tt2' }),
+    'luyen-toan5-bm-hinh-tron': T({ 'm5-ci-round': 'm5-ci-round-de1 m5-ci-round-de2 m5-ci-round-tt1 m5-ci-round-tt2', 'm5-ci-area': 'm5-ci-area-de1 m5-ci-area-de2 m5-ci-area-tt1 m5-ci-area-tt2' }),
+    'luyen-toan5-bm-the-tich': T({ 'm5-vo-count': 'm5-vo-count-de1 m5-vo-count-de2 m5-vo-count-tt1 m5-vo-count-tt2', 'm5-vo-real': 'm5-vo-real-de1 m5-vo-real-de2 m5-vo-real-tt1 m5-vo-real-tt2' }),
+    /* Bộ luyện cho hai bài lớp 1 mới, phần 5 (toan1-, tnxh1-bai-moi-5.js): mỗi kỹ năng 2 câu. */
+    'luyen-toan1-bm-ghep-hinh': T({ 'm1-ms-fit': 'm1-ms-fit-tt1 m1-ms-fit-tt2', 'm1-ms-make': 'm1-ms-make-tt1 m1-ms-make-tt2' }),
+    'luyen-tnxh1-bm-giac-quan': T({ 's1-se-habits': 's1-se-habits-tt1 s1-se-habits-tt2', 's1-se-help': 's1-se-help-tt1 s1-se-help-tt2' }),
     /* Bộ luyện cho bốn bài lớp 1 mới, phần 4 (toan1-, tnxh1-bai-moi-4.js): mỗi kỹ năng 2 câu. */
     'luyen-toan1-bm-khoi': T({ 'm1-so-identify': 'm1-so-identify-tt1 m1-so-identify-tt2', 'm1-so-count': 'm1-so-count-tt1 m1-so-count-tt2' }),
     'luyen-toan1-bm-loi-van': T({ 'm1-wp-choose': 'm1-wp-choose-tt1 m1-wp-choose-tt2', 'm1-wp-answer': 'm1-wp-answer-tt1 m1-wp-answer-tt2' }),
@@ -1983,12 +1994,16 @@
     S('m4-fr-def', 'm4-fractions', 'ý nghĩa phân số và phần bằng nhau', 'meaning of fractions and equal parts', 'c-five p-read p-error p-one'),
     S('m4-fr-rel', 'm4-fractions', 'liên hệ phân số với phép chia và một phần mấy', 'fractions as division and unit fractions', 'c-share p-whatif p-order p-divide p-connect m4-fr-whatif-den'),
     S('m4-fr-apply', 'm4-fractions', 'vận dụng phân số vào chia bánh, dây ruy băng', 'applying fractions to sharing food and ribbons', 'a-choco a-bread a-ribbon'),
+    S('m4-af-same', 'm4-add-fractions', 'cộng, trừ phân số cùng mẫu số và so tổng với 1', 'adding and subtracting fractions with the same denominator and comparing a sum with 1', 'c-same-add c-same-sub p-whatif-one'),
+    S('m4-af-diff', 'm4-add-fractions', 'chia lại cho cùng cỡ phần để cộng, trừ phân số khác mẫu số', 'splitting into equal-sized parts to add and subtract fractions with different denominators', 'p-first-step p-diff-sub p-find-error a-book a-ribbon'),
     S('m4-bn-read', 'm4-big-numbers', 'đọc, viết số đến lớp triệu và giá trị chữ số', 'reading, writing numbers to millions and place value', 'c-value c-read p-read p-error p-value m4-bn-whatif-swap'),
     S('m4-bn-build', 'm4-big-numbers', 'phân lớp hàng và tạo số lớn đến lớp triệu', 'grouping periods and building large numbers', 'p-carry p-classify p-order p-build'),
     S('m4-bn-apply', 'm4-big-numbers', 'vận dụng số lớn vào tiền, khoảng cách và giá hàng', 'applying large numbers to money and prices', 'a-money a-sun a-price'),
     S('m4-an-kinds', 'm4-angles', 'phân biệt góc nhọn, góc vuông, góc tù, góc bẹt', 'identifying acute, right, obtuse and straight angles', 'c-sides c-clock p-kinds p-order p-straight m4-ang-whatif-open'),
     S('m4-an-meas', 'm4-angles', 'đọc số đo góc bằng thước đo độ', 'measuring angles with a protractor', 'c-ring p-measure p-error p-whatif p-clock'),
     S('m4-an-apply', 'm4-angles', 'nhận biết các loại góc trong đồ vật quanh ta', 'spotting angles in everyday objects', 'a-book a-laptop a-corner m4-ang-apply-door'),
+    S('m4-pl-lines', 'm4-parallel-lines', 'nhận ra hai đường thẳng vuông góc, song song và cách kiểm tra', 'recognising perpendicular and parallel lines and how to check them', 'c-tilted-parallel p-find-error a-ladder a-shelves'),
+    S('m4-pl-quads', 'm4-parallel-lines', 'nhận ra hình bình hành, hình thoi qua các cạnh', 'recognising parallelograms and rhombuses from their sides', 'c-para-vs-rhom p-fourth-vertex p-whatif-equal p-rhombus-sticks'),
     S('m4-ex-val', 'm4-expressions', 'tính giá trị biểu thức có chứa một, hai, ba chữ', 'evaluating expressions with letters', 'c-value p-abc p-error p-53'),
     S('m4-ex-form', 'm4-expressions', 'lập công thức chu vi, diện tích và thứ tự tính', 'writing perimeter/area formulas and steps', 'c-rect p-whatif p-classify p-steps p-matches m4-ex-whatif-matches'),
     S('m4-ex-apply', 'm4-expressions', 'vận dụng biểu thức chữ vào hàng rào, khung và vé', 'applying expressions to fences, frames and tickets', 'a-fence a-frame a-ticket m4-ex-apply-shop'),
@@ -2032,15 +2047,29 @@
     S('s4-sn-light', 's4-be-seen', 'phân biệt vật phát sáng với vật được chiếu sáng; phản quang chỉ sáng khi có đèn chiếu tới', 'telling light sources from lit objects; reflectors only shine when a light hits them', 's4sn-c1 s4sn-c2 s4sn-p1 s4sn-p2 s4sn-p5'),
     S('s4-sn-safe', 's4-be-seen', 'chọn cách để tài xế thấy mình khi đi bộ lúc trời tối: chỗ đứng, phản quang hai phía, đèn xe đạp', 'choosing how to be seen when walking after dark: where to stand, reflectors on all sides, bike lights', 's4sn-p3 s4sn-p4 s4sn-a1 s4sn-a2 s4sn-a3'),
     S('s4-hc-heat', 's4-hot-car', 'nhiệt truyền từ vật nóng hơn sang vật lạnh hơn: vì sao ô tô đỗ nắng nóng lên và làm cơ thể nóng theo', 'heat flows from hotter to colder: why a car parked in the sun heats up and heats the body', 's4hc-c1 s4hc-p1 s4hc-p3 s4hc-p5 s4hc-a1'),
-    S('s4-hc-act', 's4-hot-car', 'giữ an toàn quanh ô tô: không ngồi chờ trong xe kín, cách cầu cứu khi bị kẹt, báo người lớn và gọi 112', 'staying safe around cars: not waiting in a closed car, signalling for help if trapped, telling adults and calling 112', 's4hc-p2 s4hc-p4 s4hc-a2 s4hc-a3 s4hc-a4')
+    S('s4-hc-act', 's4-hot-car', 'giữ an toàn quanh ô tô: không ngồi chờ trong xe kín, cách cầu cứu khi bị kẹt, báo người lớn và gọi 112', 'staying safe around cars: not waiting in a closed car, signalling for help if trapped, telling adults and calling 112', 's4hc-p2 s4hc-p4 s4hc-a2 s4hc-a3 s4hc-a4'),
+    S('s4-so-vibrate', 's4-sound', 'nhận ra vật rung tạo ra âm thanh và rung mạnh hơn thì tiếng to hơn', 'knowing that vibrating objects make sound and stronger vibration is louder', 'p-find-error p-whatif-film a-box-guitar'),
+    S('s4-so-travel', 's4-sound', 'giải thích âm thanh truyền qua không khí, nước, vật rắn, nhỏ dần khi ra xa và cách giữ tai', 'explaining how sound travels through air, water and solids, fades with distance, and how to protect ears', 'c-media-solid c-near-far p-media-water p-ear-care a-cup-phone'),
+    S('s4-li-seeing', 's4-light', 'phân biệt vật tự phát sáng với vật được chiếu sáng, giải thích vì sao ta thấy vật và giữ mắt an toàn', 'telling light sources from lit objects, explaining how we see things, and keeping eyes safe', 'c-light-source c-ray-to-eye p-find-error p-wall-spot a-sunglasses'),
+    S('s4-li-shadows', 's4-light', 'dùng ý ánh sáng đi thẳng để giải thích bóng và chọn vật chắn sáng', 'using straight-line light to explain shadows and choose materials that block light', 'p-three-cards p-material-block a-study-lamp')
   ];
   var toan5 = [
     S('m5-dc-place', 'm5-decimals', 'đọc, viết số thập phân và giá trị từng hàng', 'reading, writing decimals and place value', 'c-hundredth c-read p-error p-place p-read'),
     S('m5-dc-cmp', 'm5-decimals', 'so sánh số thập phân, chữ số 0 tận cùng và đổi phân số', 'comparing decimals, trailing zeros and conversions', 'c-compare p-zero-end p-zero-inside p-order p-classify p-convert'),
     S('m5-dc-apply', 'm5-decimals', 'vận dụng số thập phân vào cân nặng, chiều cao và thi chạy', 'applying decimals to mass, height and races', 'a-melon a-height a-half a-race'),
+    S('m5-do-addsub', 'm5-decimal-ops', 'đặt thẳng dấu phẩy để cộng, trừ số thập phân', 'lining up decimal points to add and subtract', 'c-sub-whole p-find-error a-fruit a-run'),
+    S('m5-do-muldiv', 'm5-decimal-ops', 'nhân, chia số thập phân với số tự nhiên và ước lượng để đặt dấu phẩy', 'multiplying and dividing decimals by whole numbers and estimating to place the point', 'c-times-int p-estimate p-share p-whatif-ten'),
     S('m5-au-units', 'm5-area-units', 'nhận biết và đổi mét vuông, héc-ta, ki-lô-mét vuông', 'understanding and converting m², ha and km²', 'c-three-m2 c-forest p-error p-whatif p-which-unit'),
     S('m5-au-calc', 'm5-area-units', 'tính và so sánh diện tích với héc-ta và km²', 'computing and comparing areas in ha and km²', 'p-order p-half-ha p-km-ha p-garden m5-au-apply-compare'),
     S('m5-au-apply', 'm5-area-units', 'vận dụng đơn vị diện tích vào ruộng, sân bóng và địa lí', 'applying area units to fields, pitches and districts', 'a-field a-fence a-pitch a-district'),
+    S('m5-ci-round', 'm5-circle', 'nhận ra bán kính, đường kính và tính chu vi hình tròn', 'spotting the radius and diameter and finding the circumference', 'c-rad-diam c-circ-1 p-circ-r a-wheel-turns'),
+    S('m5-ci-area', 'm5-circle', 'tính diện tích hình tròn và biết khi nào cần diện tích, khi nào cần chu vi', 'finding the area of a circle and knowing when a job needs area or circumference', 'p-area-1 p-find-error p-whatif-double p-which-job a-pizza'),
+    S('m5-vo-count', 'm5-volume', 'đếm khối 1 cm³ theo lớp và tính thể tích hình hộp chữ nhật', 'counting 1 cm³ cubes in layers and finding the volume of a cuboid', 'c-cuboid-1 p-height p-composite p-find-error p-whatif-layer'),
+    S('m5-vo-real', 'm5-volume', 'chọn đơn vị thể tích, đổi dm³ ra lít và xếp đồ vào thùng', 'choosing volume units, turning dm³ into litres and packing boxes', 'c-unit-cm2-cm3 a-fish-tank a-carton-pack'),
+    S('m5-pc-meaning', 'm5-percent', 'hiểu phần trăm là mấy phần của 100 và đổi phần trăm ra số thập phân', 'knowing that a percentage is parts out of 100 and turning it into a decimal', 'c-read-grid c-dec-pct p-find-error'),
+    S('m5-pc-apply', 'm5-percent', 'tìm tỉ số phần trăm, tìm a% của một số và dùng khi mua sắm', 'finding a percentage, finding a% of a number and using both when shopping', 'p-pct-ratio p-pct-of p-whatif-club a-two-shops a-battery'),
+    S('m5-ta-triangle', 'm5-triangle-area', 'chỉ ra đường cao và tính diện tích hình tam giác', 'spotting the height and finding the area of a triangle', 'c-height c-tri-area p-tri-units p-whatif-base a-pennant'),
+    S('m5-ta-trapezium', 'm5-triangle-area', 'tính diện tích hình thang và dùng cho thửa ruộng', 'finding the area of a trapezium and using it for a field', 'p-trap-area p-find-error a-rice-field'),
     S('m5-sc-real', 'm5-map-scale', 'từ tỉ lệ bản đồ tính độ dài thật và tìm lại tỉ lệ bị mất', 'using a map scale to find real distances and recover a missing scale', 'm5sc-c1 m5sc-c2 m5sc-p1 m5sc-p2 m5sc-p4 m5sc-a1 m5sc-a4'),
     S('m5-sc-draw', 'm5-map-scale', 'đổi độ dài thật ra độ dài trên giấy và chọn tỉ lệ cho bản đồ vừa trang', 'turning real lengths into map lengths and choosing a scale that fits the page', 'm5sc-p3 m5sc-a2 m5sc-a3'),
     S('m5-dr-solve', 'm5-difference-ratio', 'vẽ sơ đồ, tìm hiệu số phần, giá trị 1 phần rồi tìm hai số khi biết hiệu và tỉ số', 'drawing a bar model, finding the gap in parts, one part and both numbers from difference and ratio', 'm5dr-c1 m5dr-p1 m5dr-p2 m5dr-p4 m5dr-p5'),
@@ -2059,6 +2088,8 @@
     S('s5-mx-kind', 's5-mixtures', 'phân biệt hỗn hợp và dung dịch', 'distinguishing mixtures and solutions', 'c-which-solution p-solution p-sugar-wait p-oil-filter'),
     S('s5-mx-sep', 's5-mixtures', 'chọn cách tách chất: lọc, lắng gạn, nam châm, cô cạn', 'choosing separation methods: filter, magnet, evaporate', 'c-iron p-method p-filter-error p-foil-whatif p-sand-salt-order'),
     S('s5-mx-apply', 's5-mixtures', 'ứng dụng tách chất trong làm muối, lọc nước và tái chế', 'applying separation in salt pans, filtering and recycling', 'a-salt-field a-muddy-well a-soup-fat a-scrapyard'),
+    S('s5-ec-loop', 's5-circuit', 'nhận ra mạch điện kín, mạch hở và việc của công tắc', 'telling closed circuits from open ones and what a switch does', 'c-closed-look c-switch-word p-lit-check p-find-error a-torch-check'),
+    S('s5-ec-materials-safety', 's5-circuit', 'phân biệt vật dẫn điện, vật cách điện và giữ an toàn điện', 'telling conductors from insulators and staying safe with electricity', 'p-whatif-swap p-plier-grip a-frayed-wire'),
     S('s5-fl-parts', 's5-flowers', 'cấu tạo hoa: nhị, nhuỵ, cánh hoa và vai trò', 'flower parts: stamen, pistil, petals and roles', 'c-pollen p-stage p-petal p-both'),
     S('s5-fl-poll', 's5-flowers', 'thụ phấn nhờ côn trùng, thụ tinh và tạo quả hạt', 'insect pollination, fertilisation and fruit/seed', 'p-seed a-pumpkin a-fruit'),
     S('s5-bs-rule', 's5-body-safety', 'quy tắc đồ bơi, bí mật vui và bí mật xấu, nhận ra cái chạm không an toàn kể cả từ người quen', 'the swimsuit rule, good and bad secrets, spotting unsafe touch even from people we know', 's5bs-c1 s5bs-c2 s5bs-p1 s5bs-p2 s5bs-a2'),
@@ -2091,7 +2122,9 @@
     S('m1-so-identify', 'm1-solids', 'nhận ra khối lập phương, khối hộp chữ nhật', 'recognising cubes and cuboids', 'w-cube-vs-flat w-cuboid-pick p-size-err p-turn-whatif a-gift-box a-pencil-box'),
     S('m1-so-count', 'm1-solids', 'đếm khối trong hình ghép', 'counting cubes in a stack', 'p-count-cubes p-connect-count'),
     S('m1-wp-choose', 'm1-word-problems', 'chọn phép cộng hay phép trừ cho bài toán', 'choosing to add or subtract', 'w-what-asked w-pick-op p-trap-word a-books-20'),
-    S('m1-wp-answer', 'm1-word-problems', 'tính và trả lời đúng điều được hỏi', 'working out and answering what is asked', 'p-error-answer p-compute-10 p-connect-bond a-stickers-20')
+    S('m1-wp-answer', 'm1-word-problems', 'tính và trả lời đúng điều được hỏi', 'working out and answering what is asked', 'p-error-answer p-compute-10 p-connect-bond a-stickers-20'),
+    S('m1-ms-fit', 'm1-make-shapes', 'ghép khít và đếm miếng ghép', 'fitting pieces tightly and counting them', 'w-fit-gap w-missing p-count p-error'),
+    S('m1-ms-make', 'm1-make-shapes', 'xếp hình mới, cắt và gấp hình', 'making new shapes, cutting and folding', 'p-rearrange p-cut a-tile a-napkin')
   ];
   var toan2 = [
     S('m2-a20-add', 'm2-add-sub-20', 'cộng qua 10 bằng cách lấp đủ 10', 'adding across 10 by making 10', 'w-nine p-split p-nine p-teen a-eggs'),
@@ -2127,7 +2160,11 @@
     S('m2-pt-identify', 'm2-points-lines', 'phân biệt đoạn thẳng, đường thẳng, đường cong', 'telling segments, straight lines and curves apart', 'w-seg p1 p3 a2'),
     S('m2-pt-collinear', 'm2-points-lines', 'nhận ra ba điểm thẳng hàng', 'spotting three points in one line', 'w-col p2 p4 a1'),
     S('m2-tp-mul', 'm2-times-parts', 'dùng đúng tên thừa số và tích', 'using the names factor and product', 'w-mul p1 p4 a2'),
-    S('m2-tp-div', 'm2-times-parts', 'dùng đúng tên số bị chia, số chia và thương', 'using the names dividend, divisor and quotient', 'w-div p2 p3 a1')
+    S('m2-tp-div', 'm2-times-parts', 'dùng đúng tên số bị chia, số chia và thương', 'using the names dividend, divisor and quotient', 'w-div p2 p3 a1'),
+    S('m2-et-estimate', 'm2-estimate-tens', 'ước lượng số đồ vật theo nhóm chục', 'estimating how many by groups of ten', 'w-shells w-buttons p-connect-tens p-shelves p-add-ten'),
+    S('m2-et-sense', 'm2-estimate-tens', 'kiểm tra nhóm mẫu, nói "khoảng" hay đếm đúng', 'checking the guide group and choosing about or exact', 'p-sample-err a-exact-or-est a-say-about'),
+    S('m2-lr-compute', 'm2-left-to-right', 'tính lần lượt từ trái sang phải', 'working out two steps left to right', 'w-compute-plain p-compute-carry p-find-error p-swap-signs'),
+    S('m2-lr-story', 'm2-left-to-right', 'chọn phép tính và giải chuyện hai chặng', 'matching and solving two-step stories', 'w-story-expr p-story-shelf a-duck-pond a-apples-two')
   ];
   var tnxh2 = [
     S('s2-hb-home', 's2-habitats', 'con vật, cây hợp với nơi sống', 'how living things fit their homes', 'w-duck-feet p-water-plant p-crab p-both'),
@@ -2177,7 +2214,9 @@
     S('s1-we-observe', 's1-weather', 'nhận ra thời tiết và lúc thời tiết đổi', 'spotting the weather and when it changes', 'w-wind w-clouds p-change p-forecast'),
     S('s1-we-prepare', 's1-weather', 'chọn đồ và giữ an toàn theo thời tiết', 'choosing gear and staying safe in the weather', 'p-cloudy-water p-plan a-shade a-thunder'),
     S('s1-bp-parts', 's1-body-parts', 'gọi đúng tên và việc của từng bộ phận', 'naming body parts and what they do', 'c1 c2 p1 p2'),
-    S('s1-bp-team', 's1-body-parts', 'nhiều bộ phận phối hợp, mỗi người mỗi khác', 'body parts working together, and everyone being different', 'p3 p4 a1 a2')
+    S('s1-bp-team', 's1-body-parts', 'nhiều bộ phận phối hợp, mỗi người mỗi khác', 'body parts working together, and everyone being different', 'p3 p4 a1 a2'),
+    S('s1-se-habits', 's1-senses-care', 'thói quen giữ gìn năm giác quan', 'daily habits that look after our senses', 'w-tissue p-glasses p-soup-test p-skin-sun a-eye-rest'),
+    S('s1-se-help', 's1-senses-care', 'tránh nguy hiểm và báo người lớn sớm', 'avoiding harm and telling a grown-up early', 'w-ear-stuck p-ear-why a-blurry')
   ];
   var tnxh3 = [
     S('s3-pp-parts', 's3-plant-parts', 'chức năng của rễ, thân, lá, hoa, quả, hạt', 'jobs of roots, stem, leaves, flowers, fruit and seeds', 'c-roots c-minerals p-jobs p-water-path p-roots'),
