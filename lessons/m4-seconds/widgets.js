@@ -58,7 +58,7 @@
         x: +(cx + nr * Math.cos(na)).toFixed(1),
         y: +(cy + nr * Math.sin(na) + 6).toFixed(1),
         'text-anchor': 'middle',
-        'font-size': 18,
+        'font-size': 19,
         'font-weight': 800,
         fill: '#1e293b',
         text: String(n)
@@ -180,7 +180,7 @@
         : (state.estLast !== null
           ? { vi: 'Lần vừa rồi: ' + state.estLast + ' giây', en: 'Last try: ' + state.estLast + ' s' }
           : { vi: 'Số lần thử: ' + state.estTries + ' / 2', en: 'Tries: ' + state.estTries + ' / 2' });
-      svg.appendChild(KL.svg.biText(200, 210, labelObj, { size: 18, weight: 800, fill: '#1d4ed8' }));
+      svg.appendChild(KL.svg.biText(200, 210, labelObj, { size: 19, weight: 800, fill: '#1d4ed8' }));
       box.appendChild(svg);
 
       var btn = makeBtn(
@@ -250,10 +250,10 @@
       drawClockFace(svg, state.setSec, { cx: 145, cy: 125, r: 92 });
 
       svg.appendChild(el('rect', { x: 258, y: 34, width: 126, height: 176, rx: 12, fill: '#eff6ff', stroke: '#1d4ed8', 'stroke-width': 2 }, []));
-      svg.appendChild(KL.svg.biText(321, 64, { vi: 'Số vòng', en: 'Full turns' }, { size: 17, weight: 800, fill: '#1d4ed8' }));
+      svg.appendChild(KL.svg.biText(321, 64, { vi: 'Số vòng', en: 'Full turns' }, { size: 19, weight: 800, fill: '#1d4ed8' }));
       svg.appendChild(el('text', { x: 321, y: 118, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: '#1e293b', text: String(state.setTurns) }, []));
-      svg.appendChild(KL.svg.biText(321, 152, { vi: 'Vạch lẻ', en: 'Extra ticks' }, { size: 17, weight: 800, fill: '#dc2626' }));
-      svg.appendChild(el('text', { x: 321, y: 198, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 800, fill: '#dc2626', text: String(state.setSec) }, []));
+      svg.appendChild(KL.svg.biText(321, 152, { vi: 'Vạch lẻ', en: 'Extra ticks' }, { size: 19, weight: 800, fill: '#dc2626' }));
+      svg.appendChild(el('text', { x: 321, y: 202, 'text-anchor': 'middle', 'font-size': 28, 'font-weight': 800, fill: '#dc2626', text: String(state.setSec) }, []));
       box.appendChild(svg);
 
       var row1 = document.createElement('div');
@@ -338,15 +338,15 @@
       } else {
         svg.appendChild(el('path', { d: 'M110,' + (base - aH - 28) + ' Q120,' + (base - aH - 12) + ' 110,' + (base - aH - 4) + ' Q100,' + (base - aH - 12) + ' 110,' + (base - aH - 28) + ' Z', fill: '#e2e8f0', stroke: '#64748b', 'stroke-width': 1.5 }, []));
       }
-      svg.appendChild(KL.svg.biText(110, 174, { vi: 'Nến A: 2 phút 5 giây', en: 'Candle A: 2 min 5 s' }, { size: 17, weight: 800, fill: '#b45309' }));
+      svg.appendChild(KL.svg.biText(110, 174, { vi: 'Nến A: 2 phút 5 giây', en: 'Candle A: 2 min 5 s' }, { size: 19, weight: 800, fill: '#b45309' }));
 
       /* Candle B */
       svg.appendChild(el('rect', { x: 266, y: base - bH, width: 48, height: bH, rx: 6, fill: '#bfdbfe', stroke: '#1d4ed8', 'stroke-width': 2.5 }, []));
       svg.appendChild(el('path', { d: 'M290,' + (base - bH - 28) + ' Q300,' + (base - bH - 12) + ' 290,' + (base - bH - 4) + ' Q280,' + (base - bH - 12) + ' 290,' + (base - bH - 28) + ' Z', fill: '#f97316' }, []));
-      svg.appendChild(KL.svg.biText(290, 174, { vi: 'Nến B: 130 giây', en: 'Candle B: 130 s' }, { size: 17, weight: 800, fill: '#1d4ed8' }));
+      svg.appendChild(KL.svg.biText(290, 174, { vi: 'Nến B: 130 giây', en: 'Candle B: 130 s' }, { size: 19, weight: 800, fill: '#1d4ed8' }));
 
       if (state.predRevealed) {
-        svg.appendChild(KL.svg.biText(200, 20, { vi: 'Sau 125 giây: nến A đã tắt', en: 'After 125 s: candle A is off' }, { size: 17, weight: 800, fill: '#15803d' }));
+        svg.appendChild(KL.svg.biText(200, 20, { vi: 'Sau 125 giây: nến A đã tắt', en: 'After 125 s: candle A is off' }, { size: 19, weight: 800, fill: '#15803d' }));
       }
       box.appendChild(svg);
 

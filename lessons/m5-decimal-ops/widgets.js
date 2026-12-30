@@ -259,7 +259,7 @@
           stroke: (state.shift !== 0 && state.computed) ? '#ef4444' : '#cbd5e1',
           'stroke-width': 1.6
         }, svg);
-        svgTextBi(svg, cols[c].x, 72, cols[c].vi, cols[c].en, { size: 15, enSize: 12, dy: 16, fill: '#334155' });
+        svgTextBi(svg, cols[c].x, 72, cols[c].vi, cols[c].en, { size: 16.6, weight: 700, enSize: 13, dy: 16, fill: '#334155' });
       }
       // Decimal point line
       svgEl('line', { x1: 200, y1: 54, x2: 200, y2: 166, stroke: '#0284c7', 'stroke-width': 2.2, 'stroke-dasharray': '4 3' }, svg);
