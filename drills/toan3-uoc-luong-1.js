@@ -729,7 +729,7 @@
           {"vi":"Thử thay ngược: 48 chia cho 288 không thể bằng 6. Muốn tìm số chia, lấy số bị chia chia cho thương: 48 : 6 = 8. Kiên nói sai.","en":"Checking back: 48 ÷ 288 cannot equal 6. To find the divisor, divide the dividend by the quotient: 48 ÷ 6 = 8. Kien is wrong."},
           {"loai":"day","o":[{"vi":"1. Đề: 48 : ? = 6","en":"1. Given: 48 : ? = 6"},{"vi":"2. ? = 48 × 6","en":"2. ? = 48 × 6"},{"vi":"3. ? = 288","en":"3. ? = 288"}],"alt":{"vi":"Sơ đồ ba bước của Kiên: Đề 48 : ? = 6; suy ra ? = 48 × 6; kết quả ? = 288.","en":"Kien's three steps: Given 48 : ? = 6; ? = 48 × 6; ? = 288."}}),
         q("fu-muldiv-tt8", "m3-find-unknown", 2,
-          {"vi":"Có một số quyển vở chia đều cho 7 bạn, mỗi bạn được 9 quyển (? : 7 = 9). Phép tính nào tìm đúng số quyển vở ban đầu?","en":"Some notebooks are shared equally among 7 children, giving 9 each (? : 7 = 9). Which calculation finds the starting total?"},
+          {"vi":"Có một số quyển vở chia đều cho 7 bạn, mỗi bạn được 9 quyển (? : 7 = 9). Phép tính nào tìm đúng số quyển vở ban đầu?","en":"Some notebooks are shared equally among 7 children, giving 9 each (? ÷ 7 = 9). Which calculation finds the starting total?"},
           {"vi":"Lấy 9 × 7","en":"Compute 9 × 7"},
           [{"vi":"Lấy 9 : 7","en":"Compute 9 ÷ 7","loi":{"vi":"Số quyển vở ban đầu là tổng của 7 phần bằng nhau nên phải lớn hơn 9, không thể lấy 9 chia 7.","en":"The starting total combines 7 equal shares, so it must exceed 9 rather than dividing 9 by 7."}},
             {"vi":"Lấy 9 + 7","en":"Compute 9 + 7","loi":{"vi":"7 là số bạn, còn mỗi bạn có 9 quyển. Gộp 7 nhóm bằng nhau dùng phép tính gì?","en":"7 is the number of children, each getting 9 notebooks. Which operation combines 7 equal groups?"}},

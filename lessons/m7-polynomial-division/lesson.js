@@ -474,14 +474,14 @@
             explain: q('Đa thức chia hết cho đơn thức khi MỌI hạng tử chia hết, tức số mũ mỗi hạng tử không nhỏ hơn số mũ của đơn thức.', 'A polynomial divides by a monomial when EVERY term does: no exponent smaller than the monomial\'s.') },
 
           { id: 'p-poly-terms', type: 'classify', kind: 'explain',
-            prompt: q('Hạng tử nào CÓ trong thương (10x⁴ − 5x³ + 15x²) : 5x²?', 'Which terms ARE in the quotient (10x⁴ − 5x³ + 15x²) : 5x²?'),
+            prompt: q('Hạng tử nào CÓ trong thương (10x⁴ − 5x³ + 15x²) : 5x²?', 'Which terms ARE in the quotient (10x⁴ − 5x³ + 15x²) ÷ 5x²?'),
             buckets: [ { id: 'in', label: q('Có trong thương', 'In the quotient') }, { id: 'out', label: q('Không có', 'Not in it') } ],
             items: [
               { text: q('2x²', '2x²'), bucket: 'in', feedback: q('Có: 10x⁴ : 5x² = 2x².', 'Yes: 10x⁴ ÷ 5x² = 2x².') },
               { text: q('−x', '−x'), bucket: 'in', feedback: q('Có: −5x³ : 5x² = −x, dấu trừ giữ nguyên.', 'Yes: −5x³ ÷ 5x² = −x, the minus stays.') },
               { text: q('3', '3'), bucket: 'in', feedback: q('Có: 15x² : 5x² = 3, cùng bậc nên ra một số.', 'Yes: 15x² ÷ 5x² = 3; same degree gives a number.') },
               { text: q('x', 'x'), bucket: 'out', feedback: q('Không: hạng tử này bị mất dấu trừ, phải là −x.', 'No: this lost its minus; it should be −x.') },
-              { text: q('3x²', '3x²'), bucket: 'out', feedback: q('Không: con chia hệ số nhưng quên trừ số mũ 2 − 2 = 0.', 'No: you divided 15 : 5 but forgot the exponent 2 − 2 = 0.') },
+              { text: q('3x²', '3x²'), bucket: 'out', feedback: q('Không: con chia hệ số nhưng quên trừ số mũ 2 − 2 = 0.', 'No: you divided 15 ÷ 5 but forgot the exponent 2 − 2 = 0.') },
               { text: q('2x⁶', '2x⁶'), bucket: 'out', feedback: q('Không: con cộng số mũ 4 + 2. Chia thì trừ: 4 − 2 = 2.', 'No: you added 4 + 2. Dividing subtracts: 4 − 2 = 2.') }
             ],
             explain: q('Thương là 2x² − x + 3. Mỗi hạng tử: hệ số chia, số mũ trừ, dấu đi theo.', 'The quotient is 2x² − x + 3. Each term: divide coefficients, subtract exponents, keep the sign.') },

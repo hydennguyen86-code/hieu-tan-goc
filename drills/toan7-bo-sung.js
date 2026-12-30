@@ -269,7 +269,7 @@
     '2 · 30 = 4 · 15 = 5 · 12 = 10 · 6 = 60. Tích không đổi nên y tỉ lệ nghịch với x theo hệ số 60.', '2 · 30 = 4 · 15 = 5 · 12 = 10 · 6 = 60. The product never changes, so y is inversely proportional to x with constant 60.', FIG.kind),
 
     q('pq-kind-de2', 'real-world', PQ, 0, 'Giả sử một cây nến cao 24 cm, cứ cháy 1 giờ thì ngắn đi 3 cm. Bảng ghi chiều cao còn lại y sau x giờ. Kết luận nào đúng?', 'Suppose a candle is 24 cm high and gets 3 cm shorter every hour it burns. The table shows the height left, y, after x hours. Which statement is true?', [
-      o('y không tỉ lệ thuận, cũng không tỉ lệ nghịch với x', 'y is neither directly nor inversely proportional to x', 'Đúng rồi. Cả y : x lẫn x · y đều thay đổi từ cột này sang cột khác.', 'Right. Both y : x and x · y change from column to column.'),
+      o('y không tỉ lệ thuận, cũng không tỉ lệ nghịch với x', 'y is neither directly nor inversely proportional to x', 'Đúng rồi. Cả y : x lẫn x · y đều thay đổi từ cột này sang cột khác.', 'Right. Both y ÷ x and x · y change from column to column.'),
       // lỗi: cứ một tăng một giảm là tỉ lệ nghịch
       o('y tỉ lệ nghịch với x, vì x tăng thì y giảm', 'y is inversely proportional to x, as x rises and y falls', 'Một tăng một giảm chưa đủ. Tỉ lệ nghịch cần tích x · y không đổi, con thử 1 · 21 và 2 · 18.', 'One rising and one falling is not enough. Inverse proportion needs a fixed product x · y; try 1 · 21 and 2 · 18.'),
       // lỗi: giảm đều là tỉ lệ thuận
@@ -458,7 +458,7 @@
       o('Thương 2x + 3, dư 20', 'Quotient 2x + 3, remainder 20', 'Thương đúng, nhưng 20 là 11 + 9. Bước cuối cũng là phép trừ.', 'The quotient is right, but 20 is 11 + 9. The last step is a subtraction too.'),
       // lỗi: quên trừ 6x
       o('Thương 2x + 9, dư −16', 'Quotient 2x + 9, remainder −16', 'Cách này hạ nguyên 9x xuống mà chưa trừ 6x. Con trừ cả dòng 2x² + 6x.', 'This brings 9x down without taking away 6x. Subtract the whole line 2x² + 6x.')],
-    'Trừ xong còn 3x + 11. Lấy 3x : x = 3, nhân 3(x + 3) = 3x + 9, trừ còn 2. Thử lại: (x + 3)(2x + 3) + 2 = 2x² + 9x + 11.', 'After subtracting, 3x + 11 is left. 3x : x = 3, 3(x + 3) = 3x + 9, and 2 remains. Check: (x + 3)(2x + 3) + 2 = 2x² + 9x + 11.', FIG.long)
+    'Trừ xong còn 3x + 11. Lấy 3x : x = 3, nhân 3(x + 3) = 3x + 9, trừ còn 2. Thử lại: (x + 3)(2x + 3) + 2 = 2x² + 9x + 11.', 'After subtracting, 3x + 11 is left. 3x ÷ x = 3, 3(x + 3) = 3x + 9, and 2 remains. Check: (x + 3)(2x + 3) + 2 = 2x² + 9x + 11.', FIG.long)
   ];
 
   var C = [

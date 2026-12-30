@@ -203,7 +203,7 @@
           { type: 'check', question: { id: 'c-mul', type: 'mcq',
             prompt: q('13 052 × 6 = ?', '13 052 × 6 = ?'),
             options: [
-              opt('78 312', 'Đúng! 2 × 6 = 12 nhớ 1; 5 × 6 = 30 thêm 1 là 31 nhớ 3; 3 × 6 = 18 nhớ 1.', 'Yes! 2 × 6 = 12, carry 1; 5 × 6 = 30, plus 1 is 31, carry 3; 3 × 6 = 18, carry 1.', true),
+              opt('78 312', 'Đúng! 2 × 6 = 12 nhớ 1; 5 × 6 = 30 thêm 1 là 31 nhớ 3; 3 × 6 = 18 thêm 3 là 21 nhớ 2.', 'Yes! 2 × 6 = 12, carry 1; 5 × 6 = 30, plus 1 is 31, carry 3; 3 × 6 = 18, plus 3 is 21, carry 2.', true),
               opt('68 002', 'Con không nhớ lần nào. 2 × 6 = 12 thì viết 2 và nhớ 1 sang hàng chục.', 'You never carried. 2 × 6 = 12: write 2 and carry 1 to the tens.'),
               opt('78 302', 'Con quên cộng 1 đã nhớ vào hàng chục: 5 × 6 = 30, thêm 1 là 31, viết 1.', 'You forgot the carried 1 in the tens: 5 × 6 = 30, plus 1 is 31, write 1.')
             ],

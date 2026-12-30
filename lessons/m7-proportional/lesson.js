@@ -506,8 +506,8 @@
             answer: 50, tolerance: 0, unit: { vi: 'cái', en: 'sweets' },
             commonErrors: [
               { value: 40, feedback: { vi: 'Đó là phần của nhóm A (4 · 10). Câu này hỏi nhóm B có 5 bạn.', en: 'That is group A\'s share (4 · 10). The question asks about group B, with 5 children.' } },
-              { value: 45, feedback: { vi: 'Con chia đều 90 : 2. Nhưng hai nhóm đông khác nhau nên phải chia theo tỉ lệ 4 : 5.', en: 'You split 90 : 2 evenly. The groups differ in size, so share in the ratio 4 : 5.' } },
-              { value: 10, feedback: { vi: '10 là giá trị một phần (90 : 9). Nhóm B có 5 phần nên được 5 · 10.', en: '10 is the value of one part (90 : 9). Group B has 5 parts, so 5 · 10.' } }
+              { value: 45, feedback: { vi: 'Con chia đều 90 : 2. Nhưng hai nhóm đông khác nhau nên phải chia theo tỉ lệ 4 : 5.', en: 'You split 90 ÷ 2 evenly. The groups differ in size, so share in the ratio 4 : 5.' } },
+              { value: 10, feedback: { vi: '10 là giá trị một phần (90 : 9). Nhóm B có 5 phần nên được 5 · 10.', en: '10 is the value of one part (90 ÷ 9). Group B has 5 parts, so 5 · 10.' } }
             ],
             wrongFeedback: { vi: 'Gọi số kẹo là x và y: x/4 = y/5 = (x + y)/(4 + 5) = 90/9 = 10. Vậy y = 5 · 10.', en: 'Call the shares x and y: x/4 = y/5 = (x + y)/(4 + 5) = 90/9 = 10. So y = 5 · 10.' },
             explain: { vi: 'x/4 = y/5 = 90/9 = 10, nên nhóm A được 40 cái, nhóm B được 50 cái.', en: 'x/4 = y/5 = 90/9 = 10, so group A gets 40 and group B gets 50.' } },

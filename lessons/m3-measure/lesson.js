@@ -692,7 +692,7 @@
    },
    {
     "vi": "Không trừ 1 cho 300 vì hai số khác đơn vị đo.",
-    "en": "You cannot do 1 - 300 because the units are different."
+    "en": "You cannot do 1 − 300 because the units are different."
    }
   ],
   "model": {

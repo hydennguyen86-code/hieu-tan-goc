@@ -581,7 +581,7 @@
    "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"76\" y=\"48\" width=\"220\" height=\"104\" rx=\"4\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3.5\"/><text x=\"186\" y=\"36\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">7 cm</text><text x=\"342\" y=\"108\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1e40af\">3 cm</text><rect x=\"92\" y=\"168\" width=\"216\" height=\"40\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><g class=\"bi-svg\"><text class=\"vi\" x=\"200\" y=\"196\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">Chu vi = ? cm</text><text class=\"en en-swap\" x=\"200\" y=\"196\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">Perimeter = ? cm</text></g></svg>",
    "alt": {
     "vi": "Hình chữ nhật 7 cm × 3 cm hỏi chu vi",
-    "en": "Rectangle 7 cm x 3 cm asking perimeter"
+    "en": "Rectangle 7 cm × 3 cm asking perimeter"
    }
   },
   "a-tiles": {

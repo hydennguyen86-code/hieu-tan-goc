@@ -557,7 +557,7 @@
             prompt: q('Trong 20 người, 9 người chọn phở. Góc ở tâm của hình quạt Phở là bao nhiêu độ?', 'Of 20 people, 9 chose pho. What is the centre angle of the pho sector, in degrees?'),
             answer: 162, tolerance: 0.01, unit: q('độ', 'degrees'),
             commonErrors: [
-              { value: 45, feedback: q('45 là tỉ lệ phần trăm (9 : 20 = 45%). Còn phải nhân 3,6.', '45 is the percentage (9 : 20 = 45%). Now multiply by 3.6.') },
+              { value: 45, feedback: q('45 là tỉ lệ phần trăm (9 : 20 = 45%). Còn phải nhân 3,6.', '45 is the percentage (9 ÷ 20 = 45%). Now multiply by 3.6.') },
               { value: 32.4, feedback: q('Con nhân số người (9) với 3,6. Phải nhân tỉ lệ: 45 × 3,6.', 'You multiplied the count (9) by 3.6. Multiply the share: 45 × 3.6.') },
               { value: 9, feedback: q('9 là số người. Đổi ra tỉ lệ 45% rồi nhân 3,6.', '9 is the count. Turn it into 45%, then multiply by 3.6.') }
             ],
