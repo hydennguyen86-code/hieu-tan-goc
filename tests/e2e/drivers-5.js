@@ -152,4 +152,27 @@ D['m5-decimal-ops'] = async function (page) {
   await waitAll(page, 'm5-decimal-ops', ['align-one', 'solve-five', 'predict-times']);
 };
 
+// One wrong check, then four surveys split into slices, then a wrong guess in Predict
+D['m5-pie-charts'] = async function (page) {
+  await tap(page, '[data-role="check-btn"]');
+  for (const steps of [['dec-0', 2, 'inc-1', 2], ['inc-0', 3, 'dec-1', 2, 'dec-2', 1], ['inc-0', 3, 'dec-1', 3], ['dec-0', 2, 'inc-1', 2]]) {
+    for (let i = 0; i < steps.length; i += 2) for (let k = 0; k < steps[i + 1]; k++) await tap(page, '[data-role="' + steps[i] + '"]');
+    await tap(page, '[data-role="check-btn"]'); await tap(page, '[data-role="next-puzzle"]');
+  }
+  await waitTask(page, 'build-all');
+  for (const r of ['tab-predict', 'pred-equal', 'pred-run']) await tap(page, '[data-role="' + r + '"]');
+  await waitAll(page, 'm5-pie-charts', ['build-one', 'build-all', 'predict-schools']);
+};
+
+// One cake too many, one wrong check, then two trays with different slices, then a wrong guess in Predict
+D['m5-mixed-numbers'] = async function (page) {
+  const go = async (list) => { for (const r of list) await tap(page, '[data-role="' + r + '"]'); };
+  await go(['pack-one', 'pack-one', 'pack-one', 'check-btn', 'whole-2', 'rem-3', 'check-btn']);
+  await waitTask(page, 't-pack');
+  await go(['puzzle-1', 'pack-one', 'pack-one', 'pack-one', 'whole-3', 'rem-1', 'check-btn']);
+  await waitTask(page, 't-more');
+  await go(['tab-predict', 'pred-b']);
+  await waitAll(page, 'm5-mixed-numbers', ['t-pack', 't-more', 't-predict']);
+};
+
 module.exports = D;
