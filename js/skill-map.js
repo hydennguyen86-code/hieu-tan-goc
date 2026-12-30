@@ -1336,6 +1336,8 @@
     S('b8-ef-habitat', 'b8-ecological-factors', 'các loại môi trường sống', 'types of habitat', 'b8ef-p1 b8ef-p4 b8ef-p5'),
     S('b8-ef-factors', 'b8-ecological-factors', 'nhân tố sinh thái vô sinh và hữu sinh', 'abiotic and biotic factors', 'b8ef-c1 b8ef-a2 b8ef-a3'),
     S('b8-ef-limits', 'b8-ecological-factors', 'giới hạn sinh thái', 'ecological tolerance limits', 'b8ef-p2 b8ef-p3 b8ef-p6 b8ef-a1'),
+    S('b8-bn-why', 'b8-barnacle', 'vì sao con hà chỉ sống được trong một dải giữa mức nước lớn và nước ròng', 'why barnacles live only in a band between the high and low water marks', 'b8bn-c1 b8bn-p1 b8bn-p2 b8bn-p3 b8bn-a1'),
+    S('b8-bn-act', 'b8-barnacle', 'tính số lượt hà quạt lấy thức ăn, đọc bảng bốn khoảng cọc và chọn cách giữ ghe ít hà, tránh vỏ hà sắc', 'working out how often a barnacle sweeps for food, reading a four-height table and choosing how to keep boats clean and avoid sharp shells', 'b8bn-c2 b8bn-p4 b8bn-p5 b8bn-p6 b8bn-a2 b8bn-a3'),
     S('b8-td-why', 'b8-mudskipper', 'vì sao cá thòi lòi thở được trên bùn mà vẫn phải giữ da ẩm và trữ không khí trong hang', 'why mudskippers can breathe on mud yet must keep moist skin and store air in burrows', 'b8td-c1 b8td-p1 b8td-p2 b8td-p3 b8td-a1'),
     S('b8-td-act', 'b8-mudskipper', 'tính số chuyến ngậm khí, đọc bảng bốn hang và chọn cách giữ bãi bùn cho cá', 'counting trips to carry air, reading a four-burrow table and choosing how to keep mudflats', 'b8td-c2 b8td-p4 b8td-p5 b8td-p6 b8td-a2 b8td-a3'),
     S('b8-cq-why', 'b8-crocodile', 'vì sao nhiệt độ ổ trứng quyết định con non là đực hay cái, và điều đó ảnh hưởng gì tới cả đàn', 'why nest temperature decides whether hatchlings are male or female and what that means for the population', 'b8cq-c1 b8cq-p1 b8cq-p2 b8cq-p3 b8cq-a1'),
