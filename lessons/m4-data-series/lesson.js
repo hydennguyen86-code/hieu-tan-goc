@@ -155,7 +155,7 @@
     for (var i = 0; i < orig.length; i++) {
       var x = 28 + i * 70;
       s.push('<rect x="' + x + '" y="76" width="60" height="72" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>');
-      s.push(T(x + 30, 96, orig[i].vi, orig[i].en, { size: 17, weight: 700, fill: '#475569' }));
+      s.push(T(x + 30, 96, orig[i].vi, orig[i].en, { size: 18, weight: 700, fill: '#475569' }));
       s.push('<text x="' + (x + 30) + '" y="138" text-anchor="middle" font-size="20" font-weight="800" fill="' + INK + '">' + orig[i].v + '</text>');
     }
     s.push(T(200, 174, 'Dãy Mai đã sắp:', 'Mai’s sorted row:', { size: 19, weight: 700, fill: INK }));
@@ -255,7 +255,7 @@
     for (var i = 0; i < days.length; i++) {
       var x = 22 + i * 52;
       s.push('<rect x="' + x + '" y="84" width="46" height="106" rx="8" fill="#ffffff" stroke="#d8b4fe" stroke-width="1.8"/>');
-      s.push(T(x + 23, 108, days[i].vi, days[i].en, { size: 17, weight: 700, fill: '#475569' }));
+      s.push(T(x + 23, 108, days[i].vi, days[i].en, { size: 18, weight: 700, fill: '#475569' }));
       s.push('<text x="' + (x + 23) + '" y="172" text-anchor="middle" font-size="21" font-weight="800" fill="' + INK + '">' + days[i].v + '</text>');
     }
     return card(s.join(''), 224);
