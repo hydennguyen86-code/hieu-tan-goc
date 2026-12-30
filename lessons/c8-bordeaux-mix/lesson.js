@@ -409,7 +409,7 @@
       q('giấy quỳ', 'litmus paper')
     ],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'EDU TIPS', verified: '2026-12-30', title: q('Giới thiệu và pha dung dịch muối đồng sunfat', 'Meet copper sulfate and its blue solution (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=XYbsvc2ROsA' },
+      { kind: 'video', lang: 'vi', source: 'KÊNH VTC16', verified: '2026-12-31', title: q('Chuyên gia hướng dẫn pha thuốc Bordeaux cho cây keo', 'An expert explains how Bordeaux mixture is made (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=mm_rHUQuH2w' },
       { kind: 'video', lang: 'en', source: 'The Catalyst', verified: '2026-12-30', title: q('Đồng sunfat gặp natri hiđroxit: kết tủa xanh (tiếng Anh)', 'Copper Sulfate Reaction with Sodium Hydroxide'), url: 'https://www.youtube.com/watch?v=4Dn5Q9NaNu4' }
     ],
     steps: {
