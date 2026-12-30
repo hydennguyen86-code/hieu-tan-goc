@@ -389,7 +389,7 @@
             prompt: q('Buổi trưa nắng gắt, bãi cát ven biển nóng nhanh hơn mặt biển mát. Đứng trên bãi cát, con thấy gió thổi theo hướng nào?', 'At sunny noon, beach sand warms faster than the cool sea. Standing on the sand, which way does the breeze blow?'),
             options: [
               { text: q('Từ mặt biển mát thổi vào bãi cát nóng', 'From the cool sea onto the warm sand'), correct: true, feedback: q('Chính xác! Không khí trên cát nóng bay lên, không khí mát từ biển tràn vào thế chỗ tạo gió biển.', 'Exactly! Warm air above the sand rises, and cooler air from the sea flows in as a sea breeze.') },
-              { text: q('Từ bãi cát nóng thổi thẳng ra mặt biển', 'From the warm sand straight out to sea'), feedback: q('Ngược chiều rồi: không khí di chuyển từ chỗ mát hơn (biển) sang chỗ nóng hơn (bãi cát).', 'Other way round: air moves from the cooler place (sea) toward the warmer place (sand).') },
+              { text: q('Từ bãi cát nóng thổi thẳng ra mặt biển', 'From the warm sand straight out to sea'), feedback: q('Ngược chiều rồi. Con nhớ lại xem không khí nóng hay mát bay lên, rồi khí bên nào tràn sang.', 'That is the opposite way. Remember whether warm or cool air rises, and which air moves in.') },
               { text: q('Không có gió vì bãi cát không có cây', 'No breeze because sand has no trees'), feedback: q('Gió sinh ra do chênh lệch nóng – lạnh giữa biển và cát, không cần cây tạo ra.', 'Wind forms from the temperature difference between sea and sand, not from trees.') }
             ],
             explain: q('Ban ngày bãi cát nóng hơn mặt biển nên không khí nóng trên cát bay lên, gió mát từ biển thổi vào.', 'By day the sand warms faster than the sea, so warm air rises over land and cool sea air flows in.') },
@@ -412,8 +412,8 @@
             prompt: q('Ở bài trước, úp cốc kín lên nến thì nến tắt. Trong hộp hai ống (người lớn làm), nến vẫn cháy đều. Vì sao?', 'In the last lesson, a candle under a closed jar went out. In the two-chimney box (an adult does it), it stays lit. Why?'),
             options: [
               { text: q('Không khí mới tràn vào, tiếp thêm oxygen', 'Fresh air flows in and brings more oxygen'), correct: true, feedback: q('Đúng lắm. Dòng không khí lạnh hơn tràn vào ống kia, mang khí oxygen mới tới cho nến.', 'Yes. Cooler air keeps flowing in through the other chimney, bringing fresh oxygen to the candle.') },
-              { text: q('Hộp rất to nên lượng oxygen bên trong không cạn', 'The box is huge so oxygen inside never runs out'), feedback: q('Hộp kín thì oxygen cũng sẽ cạn như trong cốc. Nến cháy đều là nhờ không khí mới tràn vào qua ống.', 'In a closed box the oxygen would run low, as in the glass. The candle keeps burning because fresh air comes in.') },
-              { text: q('Nến trong hộp hai ống không cần oxygen', 'A candle in this box needs no oxygen'), feedback: q('Nến nào cháy cũng cần khí oxygen. Ở đây, không khí mới mang oxygen vào liên tục.', 'Every burning candle needs oxygen. Here the fresh air keeps bringing it in.') }
+              { text: q('Hộp rất to nên lượng oxygen bên trong không cạn', 'The box is huge so oxygen inside never runs out'), feedback: q('Nếu hộp đóng kín thì oxygen cũng sẽ cạn như trong cốc. Con nhìn hai ống hở trên nắp hộp xem.', 'If the box were sealed, oxygen would run out like in a jar. Look at the two open tubes on the box.') },
+              { text: q('Nến trong hộp hai ống không cần oxygen', 'A candle in this box needs no oxygen'), feedback: q('Nến nào cháy cũng cần khí oxygen. Con nghĩ xem làm sao nến trong hộp có đủ khí để cháy.', 'Every burning candle needs oxygen. Think about how the candle in the box keeps getting enough gas.') }
             ],
             explain: q('Sự cháy cần khí oxygen. Không khí chuyển động mang oxygen mới tới cho nến.', 'Burning needs oxygen. Moving air keeps bringing fresh oxygen to the candle.') },
 
@@ -421,8 +421,8 @@
             prompt: q('Người lớn đun bếp củi, con đứng xa nhìn thấy tàn tro nhẹ bay lên cao. Vì sao?', 'An adult is cooking on a wood stove. Standing back, you see light ash float up high. Why?'),
             options: [
               { text: q('Không khí nóng bay lên, kéo tro theo', 'Warm air rises and carries the ash up'), correct: true, feedback: q('Đúng rồi, lửa làm không khí phía trên nóng lên. Không khí nóng bay lên, kéo theo tàn tro nhẹ.', 'Yes. The fire warms the air above it. The warm air rises and carries the light ash up.') },
-              { text: q('Gió trên cao thổi xuống đẩy tro bay lên', 'Wind from above blows down and lifts ash'), feedback: q('Gió thổi xuống thì tro phải bị ép xuống chứ. Tro bay lên vì không khí nóng trên bếp bay lên.', 'Wind blowing down would push the ash down. The ash rises because the warm air above the stove rises.') },
-              { text: q('Tro đang nóng thì tự bay, không cần không khí', 'Hot ash flies by itself, with no need for air'), feedback: q('Tro không tự bay. Không khí nóng bay lên đẩy nó đi.', 'Ash cannot fly by itself. The rising warm air carries it.') }
+              { text: q('Gió trên cao thổi xuống đẩy tro bay lên', 'Wind from above blows down and lifts ash'), feedback: q('Gió thổi xuống thì tro phải bị ép xuống chứ. Con nghĩ xem không khí phía trên bếp chuyển động ra sao.', 'Wind blowing down would push ash down. Think about which way the air above the fire moves.') },
+              { text: q('Tro đang nóng thì tự bay, không cần không khí', 'Hot ash flies by itself, with no need for air'), feedback: q('Tro không tự bay được. Con nghĩ xem thứ gì trên bếp đang đẩy tro lên.', 'Ash cannot rise by itself. Think about what above the fire pushes the ash up.') }
             ],
             explain: q('Chỗ có lửa, không khí nóng bay lên và mang theo khói, tro.', 'Above a fire, warm air rises and carries smoke and ash with it.') }
         ]
@@ -456,8 +456,8 @@
             prompt: q('Mẹ phơi quần áo ở chỗ thoáng gió. Vì sao quần áo mau khô hơn?', 'Mum hangs the washing where there is a breeze. Why does it dry faster?'),
             options: [
               { text: q('Gió mang hơi nước bay đi chỗ khác nhanh', 'The breeze carries water vapour away fast'), correct: true, feedback: q('Chuẩn luôn. Gió đưa hơi nước đi, nước trong quần áo bay hơi nhanh hơn.', 'Right. The wind carries the vapour away, so the water in the clothes evaporates faster.') },
-              { text: q('Gió vắt hết giọt nước ra khỏi quần áo', 'The breeze wrings drops out of the cloth'), feedback: q('Gió không vắt được quần áo. Gió đưa hơi nước đi chỗ khác nên nước bay hơi nhanh hơn.', 'Wind cannot wring clothes. It carries the vapour away, so water evaporates faster.') },
-              { text: q('Gió đẩy nước thấm sâu vào trong sợi vải', 'The breeze pushes water deeper into cloth'), feedback: q('Nước không thấm sâu vào vải mà bay hơi ra không khí; gió mang hơi nước đi giúp áo mau khô.', 'Water evaporates into the air rather than sinking in; the breeze carries vapour away.') }
+              { text: q('Gió vắt hết giọt nước ra khỏi quần áo', 'The breeze wrings drops out of the cloth'), feedback: q('Gió không vắt được quần áo. Con nghĩ xem gió làm gì với hơi nước quanh quần áo ẩm.', 'Wind cannot wring out clothes. Think about what wind does to the water vapour around wet clothes.') },
+              { text: q('Gió đẩy nước thấm sâu vào trong sợi vải', 'The breeze pushes water deeper into cloth'), feedback: q('Nước bay hơi ra không khí chứ không thấm sâu thêm. Con nghĩ xem gió giúp gì cho hơi nước đó.', 'Water evaporates into the air rather than soaking deeper. Think about how wind helps with that vapour.') }
             ],
             explain: q('Gió nhẹ giúp nước bay hơi nhanh, nên quần áo phơi chỗ thoáng gió mau khô.', 'A light wind helps water evaporate, so washing dries faster in a breeze.') }
         ],

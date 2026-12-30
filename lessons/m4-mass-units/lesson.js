@@ -330,9 +330,9 @@
             kind: 'what-if',
             prompt: b('Xe rỗng nặng 3 tấn, đang chở 4 tấn 5 tạ trước cầu giới hạn 8 tấn. Nếu chất thêm 7 tạ nữa thì sao?', 'A truck weighs 3 tonnes empty and carries 4 t 5 q. The bridge limit is 8 tonnes. What if 7 more quintals are added?'),
             options: [
-              opt('Qua an toàn, tổng mới 5 tấn 2 tạ', 'Safe, total is only 5 t 2 q', 'Biển cầu tính cả xe rỗng 3 tấn nữa! Tổng là 3 tấn + 5 tấn 2 tạ = 8 tấn 2 tạ > 8 tấn.', 'The bridge limit includes the 3-tonne empty truck! Total is 8 t 2 q > 8 t.'),
+              opt('Qua an toàn, tổng mới 5 tấn 2 tạ', 'Safe, total is only 5 t 2 q', 'Biển giới hạn tính cả xe rỗng 3 tấn nữa! Con cộng thêm khối lượng xe rồi so với 8 tấn xem sao.', 'The bridge limit includes the 3-tonne empty lorry too! Add the lorry\'s mass and compare with 8 tonnes.'),
               opt('Quá tải 2 tạ, không được qua cầu', '2 q over limit, cannot cross', 'Đúng. Tổng khối lượng là 30 + 45 + 7 = 82 tạ (8 tấn 2 tạ), vượt mức 80 tạ nên không được qua.', 'Right. Total is 30 + 45 + 7 = 82 quintals (8 t 2 q), over the 80 q limit.', true),
-              opt('Vừa đúng 8 tấn, qua cầu bình thường', 'Exact 8 tonnes, crosses fine', 'Tính lại theo tạ: 30 + 45 + 7 = 82 tạ, nhiều hơn 80 tạ (8 tấn) mất 2 tạ.', 'Recount in quintals: 30 + 45 + 7 = 82 q, which is 2 q over 80 q.')
+              opt('Vừa đúng 8 tấn, qua cầu bình thường', 'Exact 8 tonnes, crosses fine', 'Con đổi hết ra tạ (30 tạ, 45 tạ, 7 tạ) rồi cộng lại và so với 80 tạ (8 tấn) nhé.', 'Convert everything to quintals (30, 45, and 7), add them up, and compare with 80 quintals (8 tonnes).')
             ],
             explain: b('Tổng khối lượng xe và hàng = 30 tạ + 45 tạ + 7 tạ = 82 tạ = 8 tấn 2 tạ > 8 tấn → quá tải 2 tạ, không được qua cầu.', 'Total truck + cargo = 30 + 45 + 7 = 82 quintals (8 t 2 q) > 8 tonnes, so it is 2 q over and cannot cross.')
           }

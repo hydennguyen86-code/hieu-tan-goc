@@ -320,7 +320,7 @@
               { text: q('Phản quang dán trên vải không hắt sáng được', 'Strips stuck on fabric cannot bounce light'),
                 feedback: q('Dán trên ba lô vẫn hắt sáng tốt nếu có đèn chiếu vào mặt đó.', 'Strips on a backpack work fine whenever headlights shine on that side.') },
               { text: q('Một miếng quá nhỏ nên đèn xe không chiếu tới', 'One strip is too tiny for beams to reach'),
-                feedback: q('Vấn đề chính là hướng chiếu: xe đi từ phía trước không chiếu được vào sau lưng con.', 'The main issue is direction: cars coming from ahead do not light up your back.') }
+                feedback: q('Một miếng nhỏ vẫn hắt sáng tốt nếu đèn chiếu trúng. Con xem lại hướng xe đi tới nhé.', 'Even one small strip reflects well if headlights hit it. Check which direction cars come from.') }
             ],
             explain: q('Cần gắn phản quang cả mặt trước, mặt sau và ở chỗ hay cử động như cổ tay, cổ chân.', 'Wear reflectors on front, back and moving parts like wrists and ankles.') },
 

@@ -364,7 +364,7 @@
             figure: { svg: picFiveEight, alt: q('Hai thanh bánh dài bằng nhau chưa tô màu: thanh trên chia 5 phần bằng nhau, thanh dưới chia 8 phần bằng nhau.', 'Two equal unshaded cake bars: top cut into 5 equal parts, bottom cut into 8 equal parts.') },
             options: [
               { text: q('Ít hơn, vì mỗi phần nhỏ hơn', 'Less, because each part is smaller'), correct: true, feedback: q('Đúng! Chia cùng cái bánh thành 8 phần thì mỗi phần 1/8 nhỏ hơn 1/5, nên 2/8 bé hơn 2/5.', 'Right! Cutting the same cake into 8 makes each 1/8 smaller than 1/5, so 2/8 is less than 2/5.') },
-              { text: q('Nhiều hơn, vì 8 lớn hơn 5', 'More, because 8 is bigger than 5'), feedback: q('Số phần chia càng nhiều thì từng miếng bánh càng nhỏ đi, nên 2 miếng 1/8 ít hơn 2 miếng 1/5.', 'More pieces means each slice is smaller, so 2 slices of 1/8 are less than 2 slices of 1/5.') },
+              { text: q('Nhiều hơn, vì 8 lớn hơn 5', 'More, because 8 is bigger than 5'), feedback: q('Chia cùng một cái bánh thành nhiều phần hơn thì kích thước mỗi miếng sẽ thay đổi thế nào? Con so 1/8 với 1/5 nhé.', 'When you cut the same cake into more equal pieces, what happens to each piece? Compare 1/8 and 1/5.') },
               { text: q('Bằng nhau, vì đều lấy 2 phần', 'The same, because both take 2 pieces'), feedback: q('Cùng lấy 2 miếng nhưng kích thước mỗi miếng khác nhau: miếng 1/8 nhỏ hơn miếng 1/5.', 'Both take 2 slices, but the slices are different sizes: 1/8 is smaller than 1/5.') }
             ],
             explain: q('Cùng một cái bánh, chia nhiều phần bằng nhau hơn (8 phần) thì mỗi phần nhỏ hơn, nên 2/8 < 2/5.', 'For the same cake, cutting into more equal parts (8) makes each part smaller, so 2/8 < 2/5.') }

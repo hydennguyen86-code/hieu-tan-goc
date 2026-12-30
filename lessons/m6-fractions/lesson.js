@@ -317,7 +317,7 @@
             figure: { svg: picEmptyLine, alt: q('Trục số từ −1 đến 0 chia 12 vạch nhỏ, chưa đặt điểm nào.', 'A number line from −1 to 0 in 12 small steps, with no points marked.') },
             options: [
               { text: q('−3/4 < −2/3', '−3/4 < −2/3'), correct: true, feedback: q('Đúng. −3/4 = −9/12 và −2/3 = −8/12. Vì −9 < −8 nên −3/4 < −2/3; trên trục số nó nằm bên trái.', 'Yes. −3/4 = −9/12 and −2/3 = −8/12. As −9 < −8, −3/4 < −2/3; it lies further left.') },
-              { text: q('−3/4 > −2/3', '−3/4 > −2/3'), feedback: q('Con đang so như số dương. Với số âm, −9 < −8, nên −9/12 nằm bên trái và nhỏ hơn.', 'You compared them like positive numbers. For negatives, −9 < −8, so −9/12 lies further left and is smaller.') },
+              { text: q('−3/4 > −2/3', '−3/4 > −2/3'), feedback: q('Con đang so như số dương. Với số âm, con so −9 và −8 rồi xem số nào nằm bên trái trục số.', 'You are comparing like positive numbers. For negative numbers, compare −9 and −8 to see which is further left.') },
               { text: q('−3/4 = −2/3', '−3/4 = −2/3'), feedback: q('Nhân chéo: (−3) · 3 = −9, còn 4 · (−2) = −8. Hai tích khác nhau nên hai phân số không bằng nhau.', 'Cross products: (−3) · 3 = −9 but 4 · (−2) = −8. They differ, so the fractions are not equal.') }
             ],
             explain: q('Quy đồng về cùng một mẫu dương rồi so tử: tử nào lớn hơn thì phân số đó lớn hơn, kể cả khi tử âm.', 'Bring to one positive denominator and compare the tops: the bigger top wins, even when the tops are negative.') } },
@@ -464,7 +464,7 @@
             options: [
               { text: q('1/3 giờ', '1/3 hour'), correct: true, feedback: q('Chuẩn. Một giờ có 60 phút: 20/60 chia cả tử và mẫu cho 20 được 1/3.', 'Right. An hour has 60 minutes: 20/60 divided by 20 on top and bottom is 1/3.') },
               { text: q('1/5 giờ', '1/5 hour'), feedback: q('1/5 giờ là 12 phút, vì con đang coi một giờ là 100 phút. Một giờ chỉ có 60 phút.', '1/5 hour is 12 minutes: that treats an hour as 100 minutes. An hour has 60 minutes.') },
-              { text: q('2/6 giờ', '2/6 hour'), feedback: q('2/6 đúng là bằng 1/3, nhưng chưa tối giản vì 2 và 6 còn ước chung 2.', '2/6 does equal 1/3, but it is not in lowest terms: 2 and 6 still share 2.') }
+              { text: q('2/6 giờ', '2/6 hour'), feedback: q('2/6 đúng giá trị nhưng chưa tối giản vì 2 và 6 còn ước chung là 2.', '2/6 has the right value, but it is not in simplest form because 2 and 6 share a common factor of 2.') }
             ],
             explain: q('Đổi phút ra giờ: số phút/60, rồi rút gọn đến tối giản.', 'Minutes to hours: minutes/60, then simplify to lowest terms.') },
 

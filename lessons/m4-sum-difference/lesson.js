@@ -360,7 +360,7 @@
             options: [
               { text: q('16 quyển', '16 books'), correct: true, feedback: q('Hay lắm! Cả hai kệ cùng tăng 6 quyển nên phần hơn giữa hai kệ không đổi, vẫn là 16 quyển.', 'Great! Both shelves grow by 6 books, so the gap between them stays unchanged at 16 books.') },
               { text: q('22 quyển', '22 books'), feedback: q('Hiệu chỉ tăng 6 nếu chỉ thêm vào kệ trên. Ở đây cả hai kệ đều được thêm 6 quyển.', 'The gap would grow by 6 only if top alone got 6 more. Here both shelves gain 6.') },
-              { text: q('28 quyển', '28 books'), feedback: q('12 là phần tăng của tổng hai kệ (6 + 6), còn hiệu giữa hai kệ thì giữ nguyên 16 quyển.', '12 is how much the total grows (6 + 6); the difference between shelves stays 16.') }
+              { text: q('28 quyển', '28 books'), feedback: q('12 là phần tăng của tổng hai kệ (6 + 6), còn hiệu giữa hai kệ có thay đổi khi cùng thêm 6 không?', '12 is how much the sum rises (6 + 6), but does the difference change when both shelves get 6 more?') }
             ],
             explain: q('Cùng thêm một số như nhau vào cả hai số thì hiệu không đổi: (45 + 6) − (29 + 6) = 16 quyển.', 'Adding the same amount to both numbers keeps the difference unchanged: (45 + 6) − (29 + 6) = 16 books.')
           },
@@ -388,7 +388,7 @@
               { text: q('Anh 50 nghìn, em 34 nghìn', 'Older 50k, younger 34k'), correct: true, feedback: q('Chính xác! Anh cho em 8 nghìn thì bằng nhau nên hiệu là 2 × 8 = 16 nghìn. Anh có (84 + 16) : 2 = 50 nghìn, em có 34 nghìn.', 'Right! Giving 8k makes them equal, so the difference is 2 × 8 = 16k. Older has (84 + 16) ÷ 2 = 50k, younger has 34k.') },
               { text: q('Anh 46 nghìn, em 38 nghìn', 'Older 46k, younger 38k'), feedback: q('Con tính (84 + 8) : 2 = 46 vì quên hiệu là 2 × 8 = 16. Thử lại: 46 − 8 = 38 còn 38 + 8 = 46, vẫn chưa bằng nhau!', 'You computed (84 + 8) ÷ 2 = 46, forgetting the difference is 2 × 8 = 16. Check: 46 − 8 = 38 while 38 + 8 = 46, unequal!') },
               { text: q('Anh 58 nghìn, em 26 nghìn', 'Older 58k, younger 26k'), feedback: q('Con lấy (84 : 2) + 16 = 58 nên hiệu bị gấp đôi thành 32 nghìn. Phải cộng 84 + 16 trước rồi mới chia 2.', 'You did (84 ÷ 2) + 16 = 58, doubling the gap to 32k. Add 84 + 16 first, then divide by 2.') },
-              { text: q('Anh 42 nghìn, em 42 nghìn', 'Older 42k, younger 42k'), feedback: q('42 nghìn là số tiền mỗi người sau khi cho nhau. Lúc đầu anh có 42 + 8 = 50 nghìn, em có 42 − 8 = 34 nghìn.', '42k is each share after giving 8k. At first the older had 42 + 8 = 50k and the younger had 42 − 8 = 34k.') }
+              { text: q('Anh 42 nghìn, em 42 nghìn', 'Older 42k, younger 42k'), feedback: q('42 nghìn là số tiền mỗi người sau khi cho nhau. Con tính lại số tiền lúc đầu của anh và em nhé.', '42 thousand is what each has after the gift. Work backwards to find how much each started with.') }
             ],
             explain: q('Vì anh cho em 8 nghìn thì bằng nhau nên hiệu lúc đầu là 2 × 8 = 16 nghìn. Anh có (84 + 16) : 2 = 50 nghìn, em có 34 nghìn.', 'Since giving 8k makes them equal, the starting difference is 2 × 8 = 16k. Older = (84 + 16) ÷ 2 = 50k, younger = 34k.')
           },
@@ -401,7 +401,7 @@
             prompt: q('Vườn hình chữ nhật có chu vi 116 m, chiều dài hơn chiều rộng 12 m. Chiều rộng mảnh vườn là bao nhiêu?', 'A rectangular garden has perimeter 116 m, with length 12 m more than width. What is its width?'),
             options: [
               { text: q('23 m', '23 m'), correct: true, feedback: q('Chính xác! Nửa chu vi là 116 : 2 = 58 m, nên chiều rộng là (58 − 12) : 2 = 23 m.', 'Right! Half-perimeter is 116 ÷ 2 = 58 m, so width is (58 − 12) ÷ 2 = 23 m.') },
-              { text: q('35 m', '35 m'), feedback: q('35 m là chiều dài (số lớn). Chiều rộng bé hơn chiều dài 12 m, bằng 23 m.', '35 m is the length (bigger). Width is 12 m less than length, so 23 m.') },
+              { text: q('35 m', '35 m'), feedback: q('35 m là chiều dài (số lớn). Chiều rộng bé hơn chiều dài 12 m, con trừ lại nhé.', '35 m is the length (the larger number). The width is 12 m less than the length, so subtract 12.') },
               { text: q('52 m', '52 m'), feedback: q('Con lấy luôn chu vi 116 m làm tổng nên ra (116 − 12) : 2 = 52 m. Phải dùng nửa chu vi 58 m.', 'You used the full perimeter 116 m as the sum. Use the half-perimeter 58 m instead.') },
               { text: q('46 m', '46 m'), feedback: q('46 m mới là 58 − 12 (hai lần chiều rộng). Con cần chia 46 cho 2.', '46 m is 58 − 12 (twice the width). Divide 46 by 2 to get 23 m.') }
             ],

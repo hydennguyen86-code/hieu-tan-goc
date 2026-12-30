@@ -462,7 +462,7 @@
             options: [
               { text: q('Nhặt sắt thép ra khỏi đống phế liệu', 'Picking iron and steel out of the scrap'), correct: true, feedback: q('Chính xác. Nam châm hút sắt thép, để lại nhựa, gỗ, nhôm.', 'Exactly. The magnet picks up iron and steel and leaves plastic, wood and aluminium.') },
               { text: q('Nhặt hết lon nhôm và dây đồng phế liệu ra', 'Picking out aluminium cans and copper wire'), feedback: q('Nam châm không hút nhôm, đồng. Những thứ đó phải tách bằng cách khác.', 'A magnet does not pull aluminium or copper. They need another way.') },
-              { text: q('Làm đống phế liệu khô nhanh hơn', 'Drying the scrap faster'), feedback: q('Nam châm không làm khô được gì. Nam châm chỉ hút vật bằng sắt, thép.', 'A magnet does not dry anything. It only pulls iron and steel.') }
+              { text: q('Làm đống phế liệu khô nhanh hơn', 'Drying the scrap faster'), feedback: q('Nam châm không làm khô được gì. Con nhớ lại nam châm hút được loại vật liệu nào.', 'A magnet cannot dry anything. Remember which materials a magnet attracts.') }
             ],
             explain: q('Tách sắt thép bằng nam châm là cách người ta làm thật để tái chế.', 'Separating iron and steel with magnets is really done for recycling.') }
         ],

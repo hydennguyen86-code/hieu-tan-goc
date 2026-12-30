@@ -230,7 +230,7 @@
             prompt: q('Để tính 42 × 15 bằng cách tách số, cách viết nào đúng?', 'To work out 42 × 15 by splitting, which way is right?'),
             options: [
               { text: q('42 × 10 + 42 × 5', '42 × 10 + 42 × 5'), correct: true, feedback: q('Chính xác! Tách 15 = 10 + 5, lấy 42 nhân lần lượt với 10 và 5 rồi cộng lại.', 'Right! Split 15 = 10 + 5, multiply 42 by 10 and by 5, then add.') },
-              { text: q('42 × 1 + 42 × 5', '42 × 1 + 42 × 5'), feedback: q('Chữ số 1 trong 15 là 1 chục (= 10), không phải 1 đơn vị. Phải là 42 × 10 + 42 × 5.', 'The 1 in 15 is 1 ten (10), not 1 one. Use 42 × 10 + 42 × 5.') },
+              { text: q('42 × 1 + 42 × 5', '42 × 1 + 42 × 5'), feedback: q('Chữ số 1 trong 15 là 1 chục (= 10), không phải 1 đơn vị. Con sửa lại thừa số đầu tiên cho đúng nhé.', 'The digit 1 in 15 stands for 1 ten (10), not 1 one. Fix the first factor accordingly.') },
               { text: q('40 × 10 + 2 × 5', '40 × 10 + 2 × 5'), feedback: q('Cách này bỏ sót hai ô chéo trên lưới diện tích là 40 × 5 và 2 × 10.', 'That misses two diagonal cells on the area grid: 40 × 5 and 2 × 10.') },
               { text: q('40 × 15 + 2 × 5', '40 × 15 + 2 × 5'), feedback: q('2 đơn vị cũng phải nhân đủ với 15 (tức 2 × 15), không chỉ nhân với 5.', 'The 2 ones must also be multiplied by all of 15 (2 × 15), not just 5.') }
             ],
@@ -250,7 +250,7 @@
             prompt: q('Trong 28 × 14, tích riêng thứ hai viết 28 lùi trái một cột. Dòng đó có giá trị mấy?', 'In 28 × 14, the second partial product is 28 shifted one column left. What is its real value?'),
             options: [
               { text: q('280', '280'), correct: true, feedback: q('Đúng rồi! Lùi sang trái một cột nghĩa là 28 chục, tức 28 × 10 = 280.', 'Yes! Shifted one column left means 28 tens, which is 28 × 10 = 280.') },
-              { text: q('28', '28'), feedback: q('Nếu là 28 thì phải viết thẳng hàng đơn vị. Vì lùi trái một cột nên chữ số 8 ở hàng chục (280).', '28 would sit in the ones column. Shifted left, the 8 is in the tens place (280).') },
+              { text: q('28', '28'), feedback: q('Nếu là 28 thì phải viết thẳng hàng đơn vị. Lùi sang trái một cột thì 28 chục có giá trị bao nhiêu?', '28 would sit under the ones column. Shifted one column left, what is the value of 28 tens?') },
               { text: q('2 800', '2 800'), feedback: q('2 800 là lùi sang trái hai cột (nhân với 100). Ở đây chỉ nhân với 1 chục (10).', '2 800 would be shifted two columns left (times 100). Here we multiply by 1 ten (10).') },
               { text: q('112', '112'), feedback: q('112 là tích riêng thứ nhất (28 × 4). Câu hỏi đang chỉ vào dòng thứ hai (28 × 10).', '112 is the first partial product (28 × 4). The arrow points to the second row (28 × 10).') }
             ],
@@ -340,9 +340,9 @@
             prompt: q('Nối bài Hàng và lớp: trên lưới diện tích 57 × 19 = (50 + 7) × (10 + 9), ô có dấu ? bằng bao nhiêu?', 'Connecting to Place Value: on the area grid for 57 × 19 = (50 + 7) × (10 + 9), what number belongs in the ? cell?'),
             options: [
               { text: q('450', '450'), correct: true, feedback: q('Chuẩn xác! Ô đó có chiều ngang 50 và chiều dọc 9, nên 50 × 9 = 450.', 'Right! That cell has width 50 and height 9, so 50 × 9 = 450.') },
-              { text: q('45', '45'), feedback: q('45 là 5 × 9. Nhưng chữ số 5 trong 57 là 5 chục (50), nên phải lấy 50 × 9 = 450.', '45 is 5 × 9. The 5 in 57 is 5 tens (50), so compute 50 × 9 = 450.') },
-              { text: q('4 500', '4 500'), feedback: q('4 500 là 50 × 90. Hàng dưới của 19 chỉ là 9 đơn vị, nên 50 × 9 = 450.', '4 500 is 50 × 90. The bottom row of 19 is only 9 ones, so 50 × 9 = 450.') },
-              { text: q('59', '59'), feedback: q('59 là 50 + 9. Mỗi ô trong lưới diện tích là phép nhân hai cạnh: 50 × 9 = 450.', '59 is 50 + 9. Each cell in an area grid is a product of its sides: 50 × 9 = 450.') }
+              { text: q('45', '45'), feedback: q('45 là 5 × 9. Nhưng chữ số 5 trong 57 là 5 chục (50), con tính lại 50 × 9 nhé.', '45 is 5 × 9. Since the 5 in 57 stands for 5 tens (50), recalculate 50 × 9.') },
+              { text: q('4 500', '4 500'), feedback: q('4 500 là 50 × 90. Hàng dưới của 19 chỉ là 9 đơn vị, con tính lại 50 × 9 nhé.', '4 500 is 50 × 90. The bottom row of 19 is just 9 ones, so recalculate 50 × 9.') },
+              { text: q('59', '59'), feedback: q('59 là 50 + 9. Mỗi ô trong lưới diện tích là phép nhân hai cạnh, con tính 50 × 9 nhé.', '59 is 50 + 9. Each cell in the area grid multiplies its two sides, so work out 50 × 9.') }
             ],
             explain: q('Ô góc dưới bên trái ứng với 5 chục (50) nhân 9 đơn vị: 50 × 9 = 450. Cộng cả 4 ô: 500 + 70 + 450 + 63 = 1 083.', 'The bottom-left cell multiplies 5 tens (50) by 9 ones: 50 × 9 = 450. Total of all 4 cells: 500 + 70 + 450 + 63 = 1 083.')
           }
@@ -384,8 +384,8 @@
             prompt: q('Cửa hàng A giao 17 thùng, mỗi thùng 24 chai nước. Cửa hàng B giao 19 thùng, mỗi thùng 22 chai. Cửa hàng nào giao nhiều hơn?', 'Store A delivers 17 cases of 24 bottles. Store B delivers 19 cases of 22 bottles. Which store delivers more?'),
             options: [
               { text: q('Cửa hàng B hơn 10 chai', 'Store B by 10 bottles'), correct: true, feedback: q('Chính xác! Cửa hàng A có 17 × 24 = 408 chai, cửa hàng B có 19 × 22 = 418 chai, nhiều hơn 10 chai.', 'Right! Store A has 17 × 24 = 408 bottles and Store B has 19 × 22 = 418, which is 10 more.') },
-              { text: q('Cửa hàng A hơn 10 chai', 'Store A by 10 bottles'), feedback: q('Con đổi ngược rồi: 17 × 24 = 408 bé hơn 19 × 22 = 418 đúng 10 chai.', 'Reversed: 17 × 24 = 408 is 10 less than 19 × 22 = 418.') },
-              { text: q('Cửa hàng B hơn 20 chai', 'Store B by 20 bottles'), feedback: q('Tính kỹ lại: 418 − 408 = 10 chai, không phải 20 chai.', 'Check the difference: 418 − 408 = 10 bottles, not 20.') },
+              { text: q('Cửa hàng A hơn 10 chai', 'Store A by 10 bottles'), feedback: q('Con so lại xem 17 × 24 và 19 × 22 bên nào lớn hơn rồi tính hiệu hai số nhé.', 'Compare 17 × 24 and 19 × 22 again to see which is greater, then find the difference.') },
+              { text: q('Cửa hàng B hơn 20 chai', 'Store B by 20 bottles'), feedback: q('Con tính lại hiệu giữa số chai của cửa hàng B (418) và cửa hàng A (408) nhé.', 'Recalculate the difference between Shop B (418) and Shop A (408).') },
               { text: q('Hai cửa hàng giao bằng nhau', 'Both deliver the same'), feedback: q('Tổng số thùng cộng số chai mỗi thùng đều là 41, nhưng tích khác nhau: 408 và 418.', '17 + 24 and 19 + 22 both equal 41, yet the products differ: 408 vs 418.') }
             ],
             explain: q('17 × 24 = 408 chai và 19 × 22 = 418 chai, nên cửa hàng B giao nhiều hơn 10 chai.', '17 × 24 = 408 bottles and 19 × 22 = 418 bottles, so Store B delivers 10 more.')
