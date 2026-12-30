@@ -279,7 +279,7 @@
               x: sec.labelX,
               y: sec.labelY + 6,
               'text-anchor': 'middle',
-              'font-size': 16,
+              'font-size': 19,
               'font-weight': '700',
               fill: '#ffffff'
             }, [pct + '%']));
@@ -305,7 +305,7 @@
         200, 232,
         'Tổng hiện tại: ' + totalPct + '% (mỗi vạch 5%)',
         'Current total: ' + totalPct + '% (each tick 5%)',
-        { viSize: 18, enSize: 13, gap: 18, fill: totalPct === 100 ? '#047857' : '#b45309' }
+        { viSize: 19, enSize: 13, gap: 18, fill: totalPct === 100 ? '#047857' : '#b45309' }
       ));
 
       return svg;
@@ -327,12 +327,12 @@
       svg.appendChild(KL.svg.el('circle', { cx: ax, cy: ay, r: ar, fill: '#e2e8f0', stroke: '#475569', 'stroke-width': 2 }, []));
       var secA = sector(0, 50, ax, ay, ar);
       svg.appendChild(KL.svg.el('path', { d: secA.d, fill: '#2563eb', stroke: '#fff', 'stroke-width': 2 }, []));
-      svg.appendChild(KL.svg.el('text', { x: ax + 22, y: ay + 6, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': '700', fill: '#fff' }, ['50%']));
+      svg.appendChild(KL.svg.el('text', { x: ax + 24, y: ay + 6, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': '700', fill: '#fff' }, ['50%']));
       svg.appendChild(svgBiText(
         ax, 186,
         state.predRan ? 'Trường A: 50 bạn' : 'Trường A (100 bạn)',
         state.predRan ? 'School A: 50 walkers' : 'School A (100 total)',
-        { viSize: 17, enSize: 13, gap: 18, fill: '#1e3a8a' }
+        { viSize: 19, enSize: 13, gap: 18, fill: '#1e3a8a' }
       ));
 
       // School B (right)
@@ -342,12 +342,12 @@
       svg.appendChild(KL.svg.el('circle', { cx: bx, cy: by, r: br, fill: '#e2e8f0', stroke: '#475569', 'stroke-width': 2 }, []));
       var secB = sector(0, 50, bx, by, br);
       svg.appendChild(KL.svg.el('path', { d: secB.d, fill: '#0d9488', stroke: '#fff', 'stroke-width': 2 }, []));
-      svg.appendChild(KL.svg.el('text', { x: bx + 22, y: by + 6, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': '700', fill: '#fff' }, ['50%']));
+      svg.appendChild(KL.svg.el('text', { x: bx + 24, y: by + 6, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': '700', fill: '#fff' }, ['50%']));
       svg.appendChild(svgBiText(
         bx, 186,
         state.predRan ? 'Trường B: 100 bạn' : 'Trường B (200 bạn)',
         state.predRan ? 'School B: 100 walkers' : 'School B (200 total)',
-        { viSize: 17, enSize: 13, gap: 18, fill: '#115e59' }
+        { viSize: 19, enSize: 13, gap: 18, fill: '#115e59' }
       ));
 
       return svg;
