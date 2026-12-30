@@ -104,7 +104,7 @@
       x: fx, y: y + 40, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': '800', fill: '#0f172a', text: String(den)
     }, []));
     if (label) {
-      svg.appendChild(KL.svg.biText(x + w / 2, y - 24, label, { size: 17, weight: '700', fill: '#334155' }));
+      svg.appendChild(KL.svg.biText(x + w / 2, y - 24, label, { size: 18.5, gap: 18, weight: '700', fill: '#334155' }));
     }
   }
 
@@ -152,7 +152,7 @@
       svg.appendChild(KL.svg.el('line', { x1: 274, y1: 82, x2: 314, y2: 82, stroke: '#b45309', 'stroke-width': 3 }, []));
       svg.appendChild(KL.svg.el('text', { x: 294, y: 112, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': '800', fill: '#b45309', text: '6' }, []));
 
-      svg.appendChild(KL.svg.biText(200, 160, { vi: 'Đều thiếu 1 phần. Thanh nào tô nhiều hơn?', en: 'Each is 1 part short. Which has more shaded?' }, { size: 17, weight: '700', fill: '#0f172a' }));
+      svg.appendChild(KL.svg.biText(200, 160, { vi: 'Thanh nào tô nhiều hơn?', en: 'Which has more shaded?' }, { size: 19, weight: '700', fill: '#0f172a' }));
     } else {
       drawBar(svg, 20, 44, 300, 42, 9, 12, '#2563eb', { vi: '3/4 = 9/12 (thiếu 3/12)', en: '3/4 = 9/12 (3/12 left)' });
       drawBar(svg, 20, 138, 300, 42, 10, 12, '#d97706', { vi: '5/6 = 10/12 (thiếu 2/12)', en: '5/6 = 10/12 (2/12 left)' });
