@@ -1021,7 +1021,7 @@
   "h": 225,
   "alt": {
    "vi": "Góc sân nhà có chiếc chum đất nâu đậy nắp gỗ và một lốp xe cũ đang nghiêng đổ nước mưa đọng.",
-   "en": "A Vietnamese backyard corner with a covered brown clay jar and an old black tire tilted to pour out rainwater."
+   "en": "A Vietnamese backyard corner with a covered brown clay jar and an old black tyre tilted to pour out rainwater."
   }
  },
  {

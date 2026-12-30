@@ -223,7 +223,7 @@
           { text: B('Hai góc trong cùng phía phải có tổng 180°, còn 110° + 110° = 220° ≠ 180°', 'Co-interior angles must sum to 180°, but 110° + 110° = 220° ≠ 180°') },
           { text: B('Huy nói đúng vì bất kì cặp góc nào bằng nhau cũng suy ra a // b', 'Huy is right because any pair of equal angles implies a // b'),
             hint: B('Với góc trong cùng phía, nếu một góc là 110° thì góc kề bù (so le trong với góc kia) là 180° − 110° = 70°, có bằng 110° không?',
-              'If one co-interior angle is 110°, its supplement (alternate interior to the other) is 180° - 110° = 70°; does 70° equal 110°?') },
+              'If one co-interior angle is 110°, its supplement (alternate interior to the other) is 180° − 110° = 70°; does 70° equal 110°?') },
           { text: B('Hai góc trong cùng phía phải có tổng 90° mới suy ra song song', 'Co-interior angles must sum to 90° for parallel lines'),
             hint: B('Hai góc kề bù có tổng bằng bao nhiêu độ: 90° hay 180°?',
               'What is the sum of supplementary angles: 90° or 180°?') },
@@ -243,7 +243,7 @@
           { text: B('55°', '55°') },
           { text: B('125°', '125°'),
             hint: B('Đề hỏi góc nhọn (< 90°) kề bù với góc tù 125°. Tính 180° − 125° bằng bao nhiêu độ?',
-              'The question asks for the acute (< 90°) angle supplementary to 125°. What is 180° - 125°?') },
+              'The question asks for the acute (< 90°) angle supplementary to 125°. What is 180° − 125°?') },
           { text: B('65°', '65°'),
             hint: B('Thử cộng ngược lại: 125° + 65° bằng 190°, lớn hơn 180° rồi!',
               'Check by adding back: 125° + 65° = 190°, which exceeds 180°!') },
@@ -253,7 +253,7 @@
         ],
         correct: 0,
         proof: B('Bước 1: Góc nhọn kề bù với góc 125° tại A bằng 180° − 125° = 55°. Bước 2: Vì a // b nên góc nhọn so le trong với nó tại B cũng bằng 55°.',
-          'Step 1: The acute angle supplementary to 125° at A is 180° - 125° = 55°. Step 2: Since a // b, its alternate interior angle at B is also 55°.')
+          'Step 1: The acute angle supplementary to 125° at A is 180° − 125° = 55°. Step 2: Since a // b, its alternate interior angle at B is also 55°.')
       }
     ],
     done: B('Với một cát tuyến cắt hai đường thẳng đồng phẳng: a // b khi và chỉ khi có một cặp góc so le trong hoặc đồng vị bằng nhau (hoặc cặp góc trong cùng phía bù nhau 180°).',

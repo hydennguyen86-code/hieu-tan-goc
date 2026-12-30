@@ -464,7 +464,7 @@
             { via: q('Giữ tỉ số quả cam trên số ly', 'Keep the ratio of oranges to glasses'),
               title: q('Tam suất thuận', 'Direct proportion'),
               body: q('2 : 3 = x : 6. Nhân chéo được 3 × x = 2 × 6. Vậy x = (2 × 6) : 3.',
-                '2 : 3 = x : 6. Cross multiply: 3 × x = 2 × 6. So x = (2 × 6) ÷ 3.'),
+                '2 ÷ 3 = x ÷ 6. Cross multiply: 3 × x = 2 × 6. So x = (2 × 6) ÷ 3.'),
               skill: 'prop-cross' },
             { via: q('Cả hai cách đều cho', 'Both methods give'),
               title: q('4 quả cam', '4 oranges'),
@@ -668,10 +668,10 @@
 (function (root) { root.KL.extendLesson("m7-proportion", {
  "figures": {
   "p-cross": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"122\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">a</text><line x1=\"100\" y1=\"88\" x2=\"144\" y2=\"88\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"122\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">b</text><text x=\"200\" y=\"96\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">=</text><text x=\"278\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">c</text><line x1=\"256\" y1=\"88\" x2=\"300\" y2=\"88\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"278\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">d</text><path d=\"M142,66 Q200,32 258,108\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M142,118 Q200,152 258,76\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\"/><text x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">a · d  =  ? </text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"122\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">3</text><line x1=\"100\" y1=\"88\" x2=\"144\" y2=\"88\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"122\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">5</text><text x=\"200\" y=\"96\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">=</text><text x=\"278\" y=\"74\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#059669\">6</text><line x1=\"256\" y1=\"88\" x2=\"300\" y2=\"88\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"278\" y=\"118\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#2563eb\">10</text><path d=\"M142,66 Q200,32 258,108\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><path d=\"M142,118 Q200,152 258,76\" fill=\"none\" stroke=\"#059669\" stroke-width=\"2.5\"/><text x=\"200\" y=\"188\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ea580c\">? · ? = ? · ?</text></svg>",
    "alt": {
-    "vi": "Tỉ lệ thức 3/5 = 6/10 với hai mũi tên chéo nét đứt nối 3–10 và 5–6.",
-    "en": "Proportion 3/5 = 6/10 with dashed cross arrows linking 3 to 10 and 5 to 6."
+    "vi": "Tỉ lệ thức 3/5 = 6/10 với hai đường chéo nối 3 với 10 và 5 với 6.",
+    "en": "Proportion 3/5 = 6/10 with two cross lines linking 3 to 10 and 5 to 6."
    }
   },
   "p-error": {
@@ -689,10 +689,10 @@
    }
   },
   "p-whatif": {
-   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"116\" y=\"98\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">2</text><line x1=\"94\" y1=\"110\" x2=\"138\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"116\" y=\"138\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">=</text><text x=\"284\" y=\"98\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">6</text><line x1=\"262\" y1=\"110\" x2=\"306\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"284\" y=\"138\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#dc2626\">?</text><path d=\"M120,68 Q200,26 280,68\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><polygon points=\"286,72 274,71 280,61\" fill=\"#ea580c\"/><text x=\"200\" y=\"38\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">× 3</text></svg>",
+   "svg": "<svg viewBox=\"0 0 400 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"220\" rx=\"16\" fill=\"#f8fafc\"/><text x=\"116\" y=\"98\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">2</text><line x1=\"94\" y1=\"110\" x2=\"138\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"116\" y=\"138\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">3</text><text x=\"200\" y=\"118\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#1e293b\">=</text><text x=\"284\" y=\"98\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#1e293b\">4</text><line x1=\"262\" y1=\"110\" x2=\"306\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"2.5\"/><text x=\"284\" y=\"138\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" fill=\"#2563eb\">6</text><path d=\"M124,70 C160,14 350,20 312,122\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><polygon points=\"306,134 305,120 317,124\" fill=\"#ea580c\"/><text x=\"200\" y=\"186\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ea580c\">?</text></svg>",
    "alt": {
-    "vi": "Tỉ lệ thức 2/3 = 4/6 với mũi tên cong đổi chỗ số 2 và 6.",
-    "en": "Proportion 2/3 = 4/6 with curved arrows swapping outer numbers 2 and 6."
+    "vi": "Tỉ lệ thức 2/3 = 4/6 có mũi tên cong từ số 2 tới số 6, kèm dấu hỏi.",
+    "en": "Proportion 2/3 = 4/6 with a curved arrow from 2 to 6 and a question mark."
    }
   }
  },

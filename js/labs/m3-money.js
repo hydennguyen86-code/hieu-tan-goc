@@ -193,7 +193,7 @@
           'To use the fewest notes, repeatedly pick the largest note that does not exceed the remaining change.')
       ],
       limit: B('Công thức tiền trả lại = tiền đưa − giá tiền chỉ dùng khi tiền đưa đủ hoặc nhiều hơn giá, và cùng đơn vị đồng.',
-        'Change = paid - price applies only when the amount paid is at least the price, with both in dong.')
+        'Change = paid − price applies only when the amount paid is at least the price, with both in dong.')
     },
     transfer: [
       {
@@ -234,7 +234,7 @@
         ],
         correct: 0,
         proof: B('Tiền đưa (50 000 đồng) lớn hơn giá quyển truyện (18 000 đồng). Phải lấy 50 000 − 18 000 = 32 000 đồng, không lấy giá trừ tiền đưa và không cộng hai số lại.',
-          'Amount paid (50,000 dong) exceeds the price (18,000 dong). Subtract 50,000 - 18,000 = 32,000 dong instead of reversing the subtraction or adding.')
+          'Amount paid (50,000 dong) exceeds the price (18,000 dong). Subtract 50,000 − 18,000 = 32,000 dong instead of reversing the subtraction or adding.')
       },
       {
         id: 'xp-mo-two',
@@ -254,7 +254,7 @@
         ],
         correct: 0,
         proof: B('Tổng tiền hai món là 9 000 + 17 000 = 26 000 đồng. Tiền trả lại là 50 000 − 26 000 = 24 000 đồng.',
-          'Total cost of both items is 9,000 + 17,000 = 26,000 dong. Change is 50,000 - 26,000 = 24,000 dong.')
+          'Total cost of both items is 9,000 + 17,000 = 26,000 dong. Change is 50,000 − 26,000 = 24,000 dong.')
       }
     ],
     done: B('Tiền trả lại bằng tiền đưa trừ tổng giá tiền các món đã mua, và chỉ có khi tiền đưa đủ hoặc nhiều hơn giá.',

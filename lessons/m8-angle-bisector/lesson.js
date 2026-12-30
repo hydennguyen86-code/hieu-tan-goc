@@ -173,7 +173,7 @@
       explore: {
         intro: {
           vi: 'Kéo đỉnh A sang trái, sang phải và đặt tam giác cân để quan sát mối liên hệ giữa tỉ số AB / AC và DB / DC.',
-          en: 'Drag vertex A left, right, and to the isosceles center to compare AB / AC with DB / DC.'
+          en: 'Drag vertex A left, right, and to the isosceles centre to compare AB / AC with DB / DC.'
         },
         widget: 'm8-angle-bisector/bisector-drag',
         tasks: [

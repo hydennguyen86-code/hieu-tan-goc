@@ -184,7 +184,7 @@
           [{"vi":"105 lít","en":"105 L","loi":{"vi":"Con xem lại tên hai khí trong đề: số này ứng với khí nào?","en":"Look again at the two gases in the question: which one does this number belong to?"}},
             {"vi":"78 lít","en":"78 L","loi":{"vi":"Nếu thùng chỉ có 100 lít không khí thì mới là số này. Thùng này có bao nhiêu lít?","en":"That would be right for 100 L of air. How much air is in this tank?"}},
             {"vi":"395 lít","en":"395 L","loi":{"vi":"Ngoài nitrogen và oxygen, không khí còn khoảng 1% khí khác. Con xem đã tính lẫn phần ấy chưa.","en":"Besides nitrogen and oxygen, air has about 1% other gases. Check whether you counted those too."}}],
-          {"vi":"Nitrogen chiếm 78% thể tích không khí, nên trong 500 lít không khí có 500 · 78 : 100 = 390 lít nitrogen.","en":"Nitrogen makes up 78% of air by volume, so 500 L of air contains 500 · 78 : 100 = 390 L of nitrogen."}),
+          {"vi":"Nitrogen chiếm 78% thể tích không khí, nên trong 500 lít không khí có 500 · 78 : 100 = 390 lít nitrogen.","en":"Nitrogen makes up 78% of air by volume, so 500 L of air contains 500 · 78 ÷ 100 = 390 L of nitrogen."}),
         q("c6-ox-comp-tt2", "c6-oxygen-air", 2,
           {"vi":"Nam nói: “Ngoài nitrogen và oxygen, các khí khác chỉ chiếm khoảng 1% không khí nên chẳng có ích gì.” Điều nào cho thấy Nam sai?","en":"Nam says, “Besides nitrogen and oxygen, the other gases are only about 1% of air, so they are useless.” What shows Nam is wrong?"},
           {"vi":"Trong 1% ấy có carbon dioxide mà cây cần để quang hợp","en":"That 1% includes carbon dioxide, which plants need for photosynthesis"},

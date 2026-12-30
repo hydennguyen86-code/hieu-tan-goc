@@ -15,16 +15,16 @@
     return question;
   }
 
-  var box = m.bases.box.points, cube = m.bases.cube.points, triangle = m.bases.triangle.points, trapezoid = m.bases.trapezoid.points;
+  var box = m.bases.box.points, cube = m.bases.cube.points, triangle = m.bases.triangle.points, trapezium = m.bases.trapezoid.points;
   var figHook = m.solid(box, 5, false, false);
   var figBox = m.solid(box, 5, false, true);
   var figCube = m.solid(cube, 3, false, true);
   var figTri = m.solid(triangle, 4, false, true);
   var figTri7 = m.solid(triangle, 7, false, true);
-  var figTrap = m.solid(trapezoid, 4, false, false);
+  var figTrap = m.solid(trapezium, 4, false, false);
   var figNet = m.net(triangle, 4);
   var figTriBase = m.baseFigure(triangle);
-  var figTrapBase = m.baseFigure(trapezoid);
+  var figTrapBase = m.baseFigure(trapezium);
   var figLayers = m.solid(triangle, 4, true, true);
   var figCubeLayers = m.solid(cube, 3, true, true);
   var figDiagonal = S.card((function () {

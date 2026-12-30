@@ -176,7 +176,7 @@
         kind: 'search',
         lang: 'en',
         source: 'YouTube',
-        title: { vi: 'Quan sát nấm mốc bánh mì dưới kính hiển vi (tiếng Anh)', en: 'Observing bread mold under a microscope' },
+        title: { vi: 'Quan sát nấm mốc bánh mì dưới kính hiển vi (tiếng Anh)', en: 'Observing bread mould under a microscope' },
         url: 'https://www.youtube.com/results?search_query=observing+bread+mold+fungi+under+microscope'
       }
     ],

@@ -177,7 +177,7 @@
         title: { vi: 'Khác biệt bốn mùa miền Bắc và hai mùa miền Nam', en: 'Four northern seasons vs. two southern seasons' },
         url: 'https://www.youtube.com/watch?v=7z5KRAsKkpc' },
       { kind: 'video', lang: 'vi', source: '10 Phút Học Bài TV', verified: '2026-12-16',
-        title: { vi: 'Thực hành chọn quần áo, đồ dùng phù hợp từng mùa', en: 'Practicing how to pick clothes and gear by season' },
+        title: { vi: 'Thực hành chọn quần áo, đồ dùng phù hợp từng mùa', en: 'Practising how to pick clothes and gear by season' },
         url: 'https://www.youtube.com/watch?v=ZtC088pUFxQ' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Bốn mùa bằng tiếng Anh', 'The four seasons for kids'), url: searchUrl('four seasons for kids') }
     ],

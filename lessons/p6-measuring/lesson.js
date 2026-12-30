@@ -359,7 +359,7 @@
         title: { vi: 'Chọn thước theo GHĐ, ĐCNN và 5 bước đo chiều dài', en: 'Picking rulers by range, division, and 5 measuring steps' },
         url: 'https://www.youtube.com/watch?v=iQQWRRlTawc' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Đơn vị mét và cách chọn các loại thước đo chiều dài', en: 'Meter units and choosing rulers to measure length' },
+        title: { vi: 'Đơn vị mét và cách chọn các loại thước đo chiều dài', en: 'Metre units and choosing rulers to measure length' },
         url: 'https://www.youtube.com/watch?v=COxcG7yWrnQ' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
         title: { vi: 'Đơn vị kilôgam và cách dùng cân đo khối lượng vật', en: 'Kilogram units and using scales to measure mass' },

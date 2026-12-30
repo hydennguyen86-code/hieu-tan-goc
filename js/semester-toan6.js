@@ -395,7 +395,7 @@
     {
       title: { vi: 'Phần 4 · Hình phẳng và tính đối xứng (Chương IV–V)', en: 'Part 4 · Plane shapes and symmetry (Chapters IV–V)' },
       recap: [
-        { vi: 'Diện tích: hình bình hành S = a · h; hình thoi S = (m · n)/2; hình thang S = (a + b) · h / 2.', en: 'Areas: parallelogram S = a · h; rhombus S = (m · n)/2; trapezoid S = (a + b) · h / 2.' },
+        { vi: 'Diện tích: hình bình hành S = a · h; hình thoi S = (m · n)/2; hình thang S = (a + b) · h / 2.', en: 'Areas: parallelogram S = a · h; rhombus S = (m · n)/2; trapezium S = (a + b) · h / 2.' },
         { vi: 'Hình vuông, hình chữ nhật, hình thoi, lục giác đều vừa có trục đối xứng vừa có tâm đối xứng.', en: 'Squares, rectangles, rhombuses, and regular hexagons have both line and point symmetry.' }
       ],
       items: [
@@ -476,10 +476,10 @@
           review: 'm6-shapes',
           question: q('m6-p4-6', 'real-world',
             'Một mảnh vườn hình thang cân ở Đồng Tháp có hai đáy 14 m và 10 m, chiều cao 6 m. Diện tích mảnh vườn là bao nhiêu?',
-            'An isosceles-trapezoid garden in Dong Thap has bases 14 m and 10 m and height 6 m. What is its area?',
+            'An isosceles-trapezium garden in Dong Thap has bases 14 m and 10 m and height 6 m. What is its area?',
             [
-              o('72 m²', '72 m²', 'Diện tích hình thang là (14 + 10) · 6 : 2 = 24 · 3 = 72 m².', 'Trapezoid area = (14 + 10) · 6 / 2 = 72 m².', true),
-              o('144 m²', '144 m²', 'Con quên chia cho 2 trong công thức diện tích hình thang.', 'You forgot to divide by 2 in the trapezoid area formula.'),
+              o('72 m²', '72 m²', 'Diện tích hình thang là (14 + 10) · 6 : 2 = 24 · 3 = 72 m².', 'Trapezium area = (14 + 10) · 6 / 2 = 72 m².', true),
+              o('144 m²', '144 m²', 'Con quên chia cho 2 trong công thức diện tích hình thang.', 'You forgot to divide by 2 in the trapezium area formula.'),
               o('30 m²', '30 m²', 'Con cộng cả ba số 14 + 10 + 6 = 30 thay vì áp dụng công thức diện tích.', 'You added 14 + 10 + 6 instead of using the area formula.'),
               o('84 m²', '84 m²', '84 m² là 14 · 6 (chỉ lấy đáy lớn nhân chiều cao), chưa tính đúng hình thang.', '14 · 6 = 84 uses only the longer base, not the average base.')
             ],

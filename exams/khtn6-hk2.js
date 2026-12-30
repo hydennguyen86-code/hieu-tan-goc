@@ -312,7 +312,7 @@
       // q09 · tìm chỗ sai trong lời giải · 2,5 : 10 = 0,25 kg = 250 g, không phải 25 g
       q('q09', 'find-error', 'p6-weight-gravity',
         'Móc túi cam vào lực kế, lực kế chỉ 2,5 N. Lấy trọng lượng bằng 10 lần số kilôgam, Oanh tìm khối lượng túi cam. Bước 1: 2,5 : 10 = 0,25 (kg). Bước 2: 0,25 × 100 = 25 (g). Lời giải sai ở đâu?',
-        'A bag of oranges hung from a spring scale reads 2.5 N. Taking the weight as 10 times the number of kilograms, Oanh looks for the mass. Step 1: 2.5 : 10 = 0.25 (kg). Step 2: 0.25 × 100 = 25 (g). Where is the mistake?',
+        'A bag of oranges hung from a spring scale reads 2.5 N. Taking the weight as 10 times the number of kilograms, Oanh looks for the mass. Step 1: 2.5 ÷ 10 = 0.25 (kg). Step 2: 0.25 × 100 = 25 (g). Where is the mistake?',
         [
           o('Bước 1: phải lấy 2,5 nhân với 10', 'Step 1: 2.5 must be multiplied by 10', 'Nhân với 10 là để đi từ khối lượng ra trọng lượng. Ở đây trọng lượng đã biết, con đi chiều ngược lại.', 'Multiplying by 10 takes you from mass to weight. Here the weight is known, so go the other way.'),
           o('Bước 1: đơn vị phải là niutơn', 'Step 1: the unit must be newtons', 'Bước này đi tìm khối lượng, mà niutơn là đơn vị của trọng lượng. Con xem bước còn lại.', 'This step finds a mass, and newtons measure weight. Check the other step.'),
@@ -510,7 +510,7 @@
           o('Khoảng 30', 'About 30', 'Số này nói về khoảng cách từ Trái Đất tới Mặt Trăng. Đề hỏi về bề rộng của hai thiên thể.', 'This number is about the distance to the Moon. The question is about the widths of the two bodies.'),
           // lỗi: ước lượng quá thô
           o('Khoảng 2', 'About 2', 'Hai Mặt Trăng mới dài khoảng 7 000 km. Con cộng thêm cho tới gần 12 742 km.', 'Two Moons make only about 7 000 km. Keep adding until you are near 12 742 km.'),
-          o('Gần 4', 'Almost 4', '12 742 : 3 474 ≈ 3,7, tức là gần 4.', '12 742 : 3 474 ≈ 3.7, which is almost 4.', true)
+          o('Gần 4', 'Almost 4', '12 742 : 3 474 ≈ 3,7, tức là gần 4.', '12 742 ÷ 3 474 ≈ 3.7, which is almost 4.', true)
         ],
         'Bề rộng Mặt Trăng bằng khoảng 0,27 lần Trái Đất, gần 1/4. Vì vậy phải gần 4 Mặt Trăng mới bằng một Trái Đất.',
         'The Moon is about 0.27 times as wide as the Earth, close to 1/4. So it takes almost 4 Moons to match one Earth.'),

@@ -210,14 +210,14 @@
     terms: [
       { vi: 'trung bình cộng', en: 'average (mean)', note: b('Kết quả khi cộng tổng các số rồi chia đều cho số các số hạng.', 'The equal share found by adding all values and dividing by the count.') },
       { vi: 'số các số hạng', en: 'number of items', note: b('Tổng số lần hoặc số phần tham gia tính, kể cả lần bằng 0.', 'Total count of entries included in the mean, including zeros.') },
-      { vi: 'san đều', en: 'leveling out', note: b('Chuyển phần hơn từ nhóm nhiều sang nhóm ít mà tổng không đổi.', 'Moving extras from larger piles to smaller ones without changing the total.') }
+      { vi: 'san đều', en: 'levelling out', note: b('Chuyển phần hơn từ nhóm nhiều sang nhóm ít mà tổng không đổi.', 'Moving extras from larger piles to smaller ones without changing the total.') }
     ],
     videos: [
       vid('Học trực tuyến OLM', b('Tìm số trung bình cộng Toán 4 (OLM)', 'Finding the average Grade 4 (OLM)'), 'wOiGKO_vri8'),
       vid('VietJack Tiểu học & THCS', b('Toán 4: Tìm số trung bình cộng (VietJack)', 'Grade 4 Math: Average (VietJack)'), 'Kxy4SKvgKe4'),
       vid('VietJack Tiểu học & THCS', b('Luyện tập tìm số trung bình cộng (VietJack)', 'Average practice (VietJack)'), 'L8lJVzuPbjw'),
       search('en', b('Tìm trung bình cộng bằng cách chia đều', 'Finding the mean by sharing equally'), 'finding the mean average sharing equally elementary math'),
-      search('en', b('Hiểu trung bình cộng qua san cột', 'Understanding mean by leveling bars'), 'finding the mean average leveling blocks grade 4 math')
+      search('en', b('Hiểu trung bình cộng qua san cột', 'Understanding mean by levelling bars'), 'finding the mean average leveling blocks grade 4 math')
     ],
     steps: {
       hook: {
@@ -254,9 +254,9 @@
         blocks: [
           {
             type: 'chain',
-            title: b('Từ san đều đến phép chia', 'From leveling to division'),
+            title: b('Từ san đều đến phép chia', 'From levelling to division'),
             items: [
-              { svg: figLevelIdea.svg, alt: figLevelIdea.alt, text: b('San cột cao sang cột thấp giúp mọi cột bằng nhau, tổng giữ nguyên.', 'Leveling tall bars into short ones makes them equal with the same total.') },
+              { svg: figLevelIdea.svg, alt: figLevelIdea.alt, text: b('San cột cao sang cột thấp giúp mọi cột bằng nhau, tổng giữ nguyên.', 'Levelling tall bars into short ones makes them equal with the same total.') },
               { svg: figFormula.svg, alt: figFormula.alt, text: b('Tìm trung bình cộng: cộng tổng các số rồi chia số các số hạng.', 'To find the average: add all values, then divide by how many there are.') }
             ]
           },
@@ -266,13 +266,13 @@
               id: 'm4av-c1',
               type: 'mcq',
               kind: 'explain',
-              prompt: b('Có 3 rổ na đựng 4 quả, 6 quả và 8 quả. Khi san đều cho 3 rổ, điều gì đúng?', 'Three baskets hold 4, 6 and 8 custard apples. When leveled across all 3, what is true?'),
+              prompt: b('Có 3 rổ na đựng 4 quả, 6 quả và 8 quả. Khi san đều cho 3 rổ, điều gì đúng?', 'Three baskets hold 4, 6 and 8 custard apples. When levelled across all 3, what is true?'),
               options: [
                 opt('Tổng còn 12, mỗi rổ 4 quả', 'Total is 12, 4 per basket', 'San từ rổ này sang rổ kia không làm mất quả nào; tổng vẫn giữ 4 + 6 + 8 = 18 quả.', 'Moving fruit between baskets keeps the total at 4 + 6 + 8 = 18.'),
                 opt('Tổng vẫn 18, mỗi rổ 6 quả', 'Total stays 18, 6 a basket', 'Đúng. Chuyển 2 quả từ rổ 8 sang rổ 4: tổng giữ 18 quả, mỗi rổ có 18 : 3 = 6 quả.', 'Right. Move 2 from 8 to 4: total stays 18, and 18 ÷ 3 = 6 per basket.', true),
-                opt('Tổng lên 24, mỗi rổ 8 quả', 'Total hits 24, 8 per basket', 'San đều không tạo thêm quả mới; tổng phải giữ nguyên là 18 quả.', 'Leveling does not create new fruit; the total must stay 18.')
+                opt('Tổng lên 24, mỗi rổ 8 quả', 'Total hits 24, 8 per basket', 'San đều không tạo thêm quả mới; tổng phải giữ nguyên là 18 quả.', 'Levelling does not create new fruit; the total must stay 18.')
               ],
-              explain: b('San đều giữ nguyên tổng (4 + 6 + 8 = 18 quả) rồi chia đều cho 3 rổ nên mỗi rổ có 6 quả.', 'Leveling keeps the total (4 + 6 + 8 = 18) and shares it across 3 baskets, giving 6 each.')
+              explain: b('San đều giữ nguyên tổng (4 + 6 + 8 = 18 quả) rồi chia đều cho 3 rổ nên mỗi rổ có 6 quả.', 'Levelling keeps the total (4 + 6 + 8 = 18) and shares it across 3 baskets, giving 6 each.')
             }
           },
           {
@@ -302,7 +302,7 @@
               answer: 8,
               unit: b('khối', 'blocks'),
               wrongFeedback: b('Con dời khối từ cột cao nhất sang hai cột thấp cho đến khi ba cột bằng nhau.', 'Move blocks from the tallest stack to the two short ones until all three match.'),
-              explain: b('Tổng 3 cột là 6 + 7 + 11 = 24 khối; san đều mỗi cột có 24 : 3 = 8 khối (không trùng số nào trong 6, 7, 11).', 'Total is 6 + 7 + 11 = 24 blocks; leveled height is 24 ÷ 3 = 8 blocks (matching none of 6, 7, 11).')
+              explain: b('Tổng 3 cột là 6 + 7 + 11 = 24 khối; san đều mỗi cột có 24 : 3 = 8 khối (không trùng số nào trong 6, 7, 11).', 'Total is 6 + 7 + 11 = 24 blocks; levelled height is 24 ÷ 3 = 8 blocks (matching none of 6, 7, 11).')
             }
           }
         ]
@@ -310,7 +310,7 @@
       summary: {
         figure: figSummary,
         keyPoints: [
-          { svg: figLevelIdea.svg, alt: figLevelIdea.alt, text: b('San đều không làm đổi tổng.', 'Leveling keeps the total unchanged.') },
+          { svg: figLevelIdea.svg, alt: figLevelIdea.alt, text: b('San đều không làm đổi tổng.', 'Levelling keeps the total unchanged.') },
           { svg: figFormula.svg, alt: figFormula.alt, text: b('Lấy tổng chia số các số hạng.', 'Divide the sum by item count.') },
           { svg: figCompare.svg, alt: figCompare.alt, text: b('So trung bình mỗi người, không so tổng.', 'Compare per person, not totals.') }
         ],

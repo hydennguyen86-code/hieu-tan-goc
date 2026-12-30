@@ -263,8 +263,8 @@
           opt('Trên, dưới, trái, phải', 'Up, down, left, right', 'Trái, phải đổi theo hướng con đứng. Bốn phương chính cố định là đông, tây, nam, bắc.', 'Left and right change when you turn. The four fixed directions are east, west, south, north.'),
           opt('Sáng, trưa, chiều, tối', 'Morning, noon, afternoon, night', 'Sáng, trưa, chiều, tối là các buổi trong ngày. Bốn phương là đông, tây, nam, bắc.', 'Those are times of day. The four directions are east, west, south and north.')
         ], q('Bốn phương chính gồm đông, tây, nam và bắc.', 'The four main directions are east, west, south and north.'),
-          { svg: bridge([['Mặt Trời mọc: đông', 'Sunrise: east'], ['Mặt Trời lặn: tây', 'Sunset: west'], ['Thêm nam, bắc là đủ', 'Add south and north']]),
-            alt: q('Sơ đồ nối bài: Mặt Trời mọc ở phía đông, lặn ở phía tây, thêm nam và bắc là đủ bốn phương.', 'Link diagram: the Sun rises in the east and sets in the west; add south and north for all four directions.') }),
+          { svg: bridge([['Mặt Trời mọc: đông', 'Sunrise: east'], ['Mặt Trời lặn: tây', 'Sunset: west'], ['Còn hai phương nào nữa?', 'Which two are left?']]),
+            alt: q('Sơ đồ nối bài: Mặt Trời mọc ở phía đông, lặn ở phía tây. Còn hai phương nào nữa?', 'Link diagram: the Sun rises in the east and sets in the west. Which two directions are left?') }),
         question('p-an-sunrise', 'find-error', q('Bạn An nói buổi sáng Mặt Trời mọc ở phía tây. Bạn nói đúng hay sai?', 'An says the Sun rises in the west in the morning. Is that right?'), [
           opt('Mặt Trời mọc lên từ phía đông', 'The Sun comes up in the east', 'Buổi sáng Mặt Trời mọc ở phía đông.', 'In the morning the Sun rises in the east.', true),
           opt('Sáng Mặt Trời mọc ở phía tây', 'The Sun rises in the west', 'Mặt Trời lặn ở phía tây vào buổi chiều. Buổi sáng Mặt Trời mọc ở phía đông.', 'The Sun sets in the west in the afternoon. In the morning it rises in the east.'),

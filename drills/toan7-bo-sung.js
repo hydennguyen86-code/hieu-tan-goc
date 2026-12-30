@@ -229,29 +229,29 @@
     'Trong a/b = c/d, hai tích chéo là a · d và b · c. Ở đây 9 · 20 = 12 · 15 = 180, nên 9/12 và 15/20 lập thành tỉ lệ thức.', 'In a/b = c/d the cross products are a · d and b · c. Here 9 · 20 = 12 · 15 = 180, so 9/12 and 15/20 form a proportion.'),
 
     q('prop-cross-de2', 'real-world', PR, 2, 'Cùng một lúc dưới nắng, tỉ số chiều cao : bóng của cọc và của cây bằng nhau. Theo số đo trong hình, cây cao bao nhiêu đề-xi-mét?', 'At the same moment in the sun, the ratio height : shadow is the same for the pole and the tree. Using the measurements in the picture, how many decimetres high is the tree?', [
-      o('27 dm', '27 dm', 'Đúng rồi. 9/12 = x/36 nên x = 9 · 36 : 12.', 'Right. 9/12 = x/36, so x = 9 · 36 : 12.'),
+      o('27 dm', '27 dm', 'Đúng rồi. 9/12 = x/36 nên x = 9 · 36 : 12.', 'Right. 9/12 = x/36, so x = 9 · 36 ÷ 12.'),
       // lỗi: cộng phần chênh 36 − 12 = 24
       o('33 dm', '33 dm', 'Số này là 9 cộng thêm 24. Tỉ số bằng nhau thì nhân cùng một số, không cộng cùng một số.', 'This adds 24 to 9. Equal ratios come from multiplying by the same number, not adding it.'),
       // lỗi: đảo tỉ số
       o('48 dm', '48 dm', 'Số này lớn hơn cả bóng cây. Cọc thấp hơn bóng của nó, vậy con xem lại đã đặt đúng chiều cao ở trên chưa.', 'This is longer than the tree’s shadow. The pole is shorter than its own shadow, so check that you put height on top both times.'),
       // lỗi: chia 36 cho hiệu 12 − 9
       o('12 dm', '12 dm', 'Số này là 36 chia cho hiệu 12 − 9. Tỉ số so sánh bằng phép chia, không bằng phép trừ.', 'This divides 36 by the difference 12 − 9. A ratio compares by division, not subtraction.')],
-    'Bóng cây dài gấp 36 : 12 = 3 lần bóng cọc nên cây cũng cao gấp 3 lần cọc: 9 · 3 = 27 (dm).', 'The tree’s shadow is 36 : 12 = 3 times the pole’s, so the tree is 3 times as high: 9 · 3 = 27 (dm).', FIG.shadow),
+    'Bóng cây dài gấp 36 : 12 = 3 lần bóng cọc nên cây cũng cao gấp 3 lần cọc: 9 · 3 = 27 (dm).', 'The tree’s shadow is 36 ÷ 12 = 3 times the pole’s, so the tree is 3 times as high: 9 · 3 = 27 (dm).', FIG.shadow),
 
     q('prop-share-de1', 'compute', PR, 0, 'Xếp 84 quả trứng vào khay A và khay B theo tỉ lệ 5 : 7. Mỗi phần có bao nhiêu quả trứng?', '84 eggs are put into tray A and tray B in the ratio 5 : 7. How many eggs are in one part?', [
-      o('7 quả', '7 eggs', 'Đúng rồi. Có 12 phần bằng nhau, lấy 84 : 12.', 'Right. There are 12 equal parts, so work out 84 : 12.'),
+      o('7 quả', '7 eggs', 'Đúng rồi. Có 12 phần bằng nhau, lấy 84 : 12.', 'Right. There are 12 equal parts, so work out 84 ÷ 12.'),
       // lỗi: chia cho số khay
       o('42 quả', '42 eggs', 'Số này là 84 chia cho 2 khay. Hai khay không nhận bằng nhau, con đếm tất cả các ô trên thanh.', 'This shares 84 between 2 trays. The trays are not equal; count all the cells on the bar.'),
       // lỗi: chia cho số phần của một khay
       o('12 quả', '12 eggs', 'Số này là 84 chia cho số ô của riêng khay B. Con phải chia cho tổng số ô của cả hai khay.', 'This divides 84 by the cells of tray B only. Divide by the cells of both trays together.'),
       // lỗi: lấy luôn số trứng của khay A
       o('35 quả', '35 eggs', 'Đây là số trứng của cả khay A. Câu hỏi chỉ hỏi một ô.', 'This is the whole of tray A. The question asks about one cell only.')],
-    'Có 5 + 7 = 12 phần nên mỗi phần có 84 : 12 = 7 quả. Khay A có 35 quả, khay B có 49 quả.', 'There are 5 + 7 = 12 parts, so one part is 84 : 12 = 7 eggs. Tray A holds 35 and tray B holds 49.', FIG.eggs),
+    'Có 5 + 7 = 12 phần nên mỗi phần có 84 : 12 = 7 quả. Khay A có 35 quả, khay B có 49 quả.', 'There are 5 + 7 = 12 parts, so one part is 84 ÷ 12 = 7 eggs. Tray A holds 35 and tray B holds 49.', FIG.eggs),
 
     q('prop-share-de2', 'explain', PR, 3, 'Số sách ba đội Một, Hai, Ba góp được tỉ lệ với 2; 5; 6. Biết thêm điều nào thì tính được số sách của mỗi đội?', 'The numbers of books given by Teams One, Two and Three are in the ratio 2; 5; 6. Which extra fact lets you find how many books each team gave?', [
       o('Đội Ba góp nhiều hơn đội Một 48 quyển', 'Team Three gave 48 more books than Team One', 'Đúng rồi. 48 quyển ứng với 6 − 2 = 4 phần nên tìm được một phần.', 'Right. 48 books match 6 − 2 = 4 parts, so one part can be found.'),
       // lỗi: thông tin đã có trong tỉ lệ
-      o('Đội Hai góp gấp 2,5 lần số sách của đội Một', 'Team Two gave 2.5 times as many as Team One', 'Điều này có sẵn trong tỉ lệ vì 5 : 2 = 2,5. Con cần một con số tính bằng quyển.', 'The ratio already says this, since 5 : 2 = 2.5. You need a number counted in books.'),
+      o('Đội Hai góp gấp 2,5 lần số sách của đội Một', 'Team Two gave 2.5 times as many as Team One', 'Điều này có sẵn trong tỉ lệ vì 5 : 2 = 2,5. Con cần một con số tính bằng quyển.', 'The ratio already says this, since 5 ÷ 2 = 2.5. You need a number counted in books.'),
       // lỗi: nhầm số phần với số quyển
       o('Tổng số sách của ba đội ứng với 13 phần', 'The books of the three teams make 13 parts', '13 là số phần, cộng từ 2 + 5 + 6. Chưa biết mỗi phần có bao nhiêu quyển.', '13 is the number of parts, from 2 + 5 + 6. You still do not know how many books are in a part.'),
       // lỗi: chỉ biết thứ tự
@@ -261,15 +261,15 @@
     q('pq-kind-de1', 'compute', PQ, 2, 'Nhìn bảng giá trị. Hai đại lượng x và y liên hệ với nhau theo kiểu nào?', 'Look at the table of values. How are the quantities x and y related?', [
       o('Tỉ lệ nghịch, hệ số 60', 'Inverse proportion, constant 60', 'Đúng rồi. Ở cột nào tích x · y cũng bằng nhau.', 'Right. The product x · y is the same in every column.'),
       // lỗi: chỉ tính y/x ở cột đầu
-      o('Tỉ lệ thuận, hệ số 15', 'Direct proportion, constant 15', '30 : 2 = 15 chỉ là cột đầu. Con tính y : x ở cột tiếp theo xem có còn bằng 15 không.', '30 : 2 = 15 is only the first column. Work out y : x in the next column and see if it is still 15.'),
+      o('Tỉ lệ thuận, hệ số 15', 'Direct proportion, constant 15', '30 : 2 = 15 chỉ là cột đầu. Con tính y : x ở cột tiếp theo xem có còn bằng 15 không.', '30 ÷ 2 = 15 is only the first column. Work out y ÷ x in the next column and see if it is still 15.'),
       // lỗi: dùng tổng x + y
       o('Tỉ lệ nghịch, hệ số 32', 'Inverse proportion, constant 32', '32 là tổng 2 + 30. Với tỉ lệ nghịch, con kiểm tra tích chứ không kiểm tra tổng.', '32 is the sum 2 + 30. For inverse proportion check the product, not the sum.'),
       // lỗi: không kiểm tích
-      o('Không tỉ lệ thuận, không tỉ lệ nghịch', 'Neither direct nor inverse proportion', 'Thương y : x thay đổi nên không phải tỉ lệ thuận. Còn tích x · y thì sao? Con tính ở cả bốn cột.', 'The quotient y : x changes, so it is not direct. What about the product x · y? Work it out in all four columns.')],
+      o('Không tỉ lệ thuận, không tỉ lệ nghịch', 'Neither direct nor inverse proportion', 'Thương y : x thay đổi nên không phải tỉ lệ thuận. Còn tích x · y thì sao? Con tính ở cả bốn cột.', 'The quotient y ÷ x changes, so it is not direct. What about the product x · y? Work it out in all four columns.')],
     '2 · 30 = 4 · 15 = 5 · 12 = 10 · 6 = 60. Tích không đổi nên y tỉ lệ nghịch với x theo hệ số 60.', '2 · 30 = 4 · 15 = 5 · 12 = 10 · 6 = 60. The product never changes, so y is inversely proportional to x with constant 60.', FIG.kind),
 
     q('pq-kind-de2', 'real-world', PQ, 0, 'Giả sử một cây nến cao 24 cm, cứ cháy 1 giờ thì ngắn đi 3 cm. Bảng ghi chiều cao còn lại y sau x giờ. Kết luận nào đúng?', 'Suppose a candle is 24 cm high and gets 3 cm shorter every hour it burns. The table shows the height left, y, after x hours. Which statement is true?', [
-      o('y không tỉ lệ thuận, cũng không tỉ lệ nghịch với x', 'y is neither directly nor inversely proportional to x', 'Đúng rồi. Cả y : x lẫn x · y đều thay đổi từ cột này sang cột khác.', 'Right. Both y : x and x · y change from column to column.'),
+      o('y không tỉ lệ thuận, cũng không tỉ lệ nghịch với x', 'y is neither directly nor inversely proportional to x', 'Đúng rồi. Cả y : x lẫn x · y đều thay đổi từ cột này sang cột khác.', 'Right. Both y ÷ x and x · y change from column to column.'),
       // lỗi: cứ một tăng một giảm là tỉ lệ nghịch
       o('y tỉ lệ nghịch với x, vì x tăng thì y giảm', 'y is inversely proportional to x, as x rises and y falls', 'Một tăng một giảm chưa đủ. Tỉ lệ nghịch cần tích x · y không đổi, con thử 1 · 21 và 2 · 18.', 'One rising and one falling is not enough. Inverse proportion needs a fixed product x · y; try 1 · 21 and 2 · 18.'),
       // lỗi: giảm đều là tỉ lệ thuận
@@ -286,7 +286,7 @@
       o('−25/3', '−25/3', 'Số này đến từ y : x không đổi, tức là tỉ lệ thuận. Đề cho tỉ lệ nghịch nên con giữ tích x · y.', 'This comes from keeping y : x fixed, which is direct proportion. Here it is inverse, so keep the product x · y.'),
       // lỗi: cộng trừ phần chênh
       o('−11', '−11', 'Số này lấy 5 trừ đi 16 vì x tăng thêm 16. Tỉ lệ nghịch đi theo phép nhân và phép chia, không theo phép trừ.', 'This takes 16 from 5 because x went up by 16. Inverse proportion works by multiplying and dividing, not subtracting.')],
-    'Hệ số là (−6) · 5 = −30. Khi x = 10 thì y = −30 : 10 = −3.', 'The constant is (−6) · 5 = −30. When x = 10, y = −30 : 10 = −3.'),
+    'Hệ số là (−6) · 5 = −30. Khi x = 10 thì y = −30 : 10 = −3.', 'The constant is (−6) · 5 = −30. When x = 10, y = −30 ÷ 10 = −3.'),
 
     q('pq-inverse-de2', 'real-world', PQ, 1, 'Lát kín một hành lang bằng gạch vuông cạnh 30 cm thì hết 160 viên. Nếu dùng gạch vuông cạnh 40 cm thì hết bao nhiêu viên (không tính gạch vỡ)?', 'Covering a corridor floor with square tiles of side 30 cm takes 160 tiles. How many square tiles of side 40 cm would it take (ignoring broken tiles)?', [
       o('90 viên', '90 tiles', 'Đúng rồi. Số viên tỉ lệ nghịch với diện tích mỗi viên.', 'Right. The number of tiles is inversely proportional to the area of one tile.'),
@@ -296,7 +296,7 @@
       o('150 viên', '150 tiles', 'Cạnh thêm 10 cm không có nghĩa là bớt 10 viên. Con tìm đại lượng giữ nguyên, đó là diện tích hành lang.', 'A side 10 cm longer does not mean 10 fewer tiles. Look for what stays the same: the area of the corridor.'),
       // lỗi: dùng tỉ lệ thuận
       o('Khoảng 213 viên', 'About 213 tiles', 'Gạch to hơn mà lại cần nhiều viên hơn thì vô lí. Cách này dùng tỉ lệ thuận cho bài tỉ lệ nghịch.', 'Bigger tiles cannot need more tiles. This treats an inverse proportion as a direct one.')],
-    'Diện tích hành lang là 160 · 900 = 144 000 (cm²). Mỗi viên mới rộng 40 · 40 = 1 600 (cm²) nên cần 144 000 : 1 600 = 90 (viên).', 'The corridor’s area is 160 · 900 = 144 000 (cm²). Each new tile covers 40 · 40 = 1 600 (cm²), so 144 000 : 1 600 = 90 tiles are needed.', FIG.tiles),
+    'Diện tích hành lang là 160 · 900 = 144 000 (cm²). Mỗi viên mới rộng 40 · 40 = 1 600 (cm²) nên cần 144 000 : 1 600 = 90 (viên).', 'The corridor’s area is 160 · 900 = 144 000 (cm²). Each new tile covers 40 · 40 = 1 600 (cm²), so 144 000 ÷ 1 600 = 90 tiles are needed.', FIG.tiles),
 
     q('prob-value-de1', 'compute', PB, 2, 'Quay mũi tên ở mỗi vòng quay trong hình. Vòng nào cho mọi ô số cùng xác suất 1/5?', 'The arrow is spun on each spinner in the picture. On which spinner does every sector have probability 1/5?', [
       o('Vòng 3', 'Spinner 3', 'Đúng rồi. Các ô rộng như nhau và số ô khớp với mẫu số.', 'Right. The sectors are equal and their number matches the denominator.'),
@@ -420,7 +420,7 @@
       o('x + 10', 'x + 10', 'Biểu thức này lấy chiều dài cộng 3. Muốn có diện tích thì phải nhân chiều dài với chiều rộng.', 'This adds 3 to the length. To get an area, multiply length by width.')],
     'Phần thêm có diện tích 3(x + 7) = 3x + 21 (m²).', 'The new part has area 3(x + 7) = 3x + 21 (m²).', FIG.yard),
 
-    q('pdiv-mono-de1', 'compute', PD, 1, 'Tính −20x⁷ : 4x³ (với x khác 0).', 'Work out −20x⁷ : 4x³ (with x not equal to 0).', [
+    q('pdiv-mono-de1', 'compute', PD, 1, 'Tính −20x⁷ : 4x³ (với x khác 0).', 'Work out −20x⁷ ÷ 4x³ (with x not equal to 0).', [
       o('−5x⁴', '−5x⁴', 'Đúng rồi. Hệ số chia cho nhau, số mũ trừ cho nhau.', 'Right. Divide the coefficients and subtract the exponents.'),
       // lỗi: mất dấu âm
       o('5x⁴', '5x⁴', 'Số mũ đúng, nhưng con xem lại dấu. Số âm chia cho số dương thì được số gì?', 'The exponent is right, but check the sign. What do you get when a negative is divided by a positive?'),
@@ -428,7 +428,7 @@
       o('−5x¹⁰', '−5x¹⁰', 'Số mũ 10 đến từ 7 + 3, đó là quy tắc của phép nhân. Con thử nhân lại với 4x³ xem có ra đề không.', 'The exponent 10 is 7 + 3, which is the rule for multiplying. Multiply back by 4x³ and see whether you get the question.'),
       // lỗi: trừ hệ số
       o('−16x⁴', '−16x⁴', 'Số −16 đến từ −20 + 4. Hệ số phải chia, chỉ số mũ mới trừ.', 'The −16 comes from −20 + 4. Coefficients are divided; only exponents are subtracted.')],
-    '−20 : 4 = −5 và 7 − 3 = 4, nên thương là −5x⁴. Thử lại: 4x³ · (−5x⁴) = −20x⁷.', '−20 : 4 = −5 and 7 − 3 = 4, so the quotient is −5x⁴. Check: 4x³ · (−5x⁴) = −20x⁷.'),
+    '−20 : 4 = −5 và 7 − 3 = 4, nên thương là −5x⁴. Thử lại: 4x³ · (−5x⁴) = −20x⁷.', '−20 ÷ 4 = −5 and 7 − 3 = 4, so the quotient is −5x⁴. Check: 4x³ · (−5x⁴) = −20x⁷.'),
 
     q('pdiv-mono-de2', 'real-world', PD, 2, 'Một hộp quà hình hộp chữ nhật có thể tích 15x³ + 10x² (cm³), diện tích đáy 5x² (cm²), với x > 0. Chiều cao hộp (cm) là biểu thức nào?', 'A gift box is a rectangular box of volume 15x³ + 10x² (cm³) and base area 5x² (cm²), where x > 0. Which expression gives its height (cm)?', [
       o('3x + 2', '3x + 2', 'Đúng rồi. Lấy thể tích chia cho diện tích đáy, chia từng hạng tử.', 'Right. Divide the volume by the base area, term by term.'),
@@ -438,7 +438,7 @@
       o('3x⁵ + 2x⁴', '3x⁵ + 2x⁴', 'Cách này cộng số mũ như khi nhân. Khi chia thì con làm ngược lại.', 'This adds the exponents, as in multiplication. For division do the opposite.'),
       // lỗi: gộp hai hạng tử khác bậc
       o('5x', '5x', 'Cách này gộp hai hạng tử khác bậc vào một. Một hạng tử có x, một hạng tử không có x thì phải viết riêng.', 'This merges two terms of different degree. A term with x and a term without x must stay separate.')],
-    '(15x³ + 10x²) : 5x² = 15x³ : 5x² + 10x² : 5x² = 3x + 2.', '(15x³ + 10x²) : 5x² = 15x³ : 5x² + 10x² : 5x² = 3x + 2.'),
+    '(15x³ + 10x²) : 5x² = 15x³ : 5x² + 10x² : 5x² = 3x + 2.', '(15x³ + 10x²) ÷ 5x² = 15x³ ÷ 5x² + 10x² ÷ 5x² = 3x + 2.'),
 
     q('pdiv-long-de1', 'explain', PD, 0, 'Chia một đa thức cho x² + 1 và dừng đúng lúc. Đa thức nào sau đây có thể là dư?', 'A polynomial is divided by x² + 1 and the division is stopped at the right moment. Which of these could be the remainder?', [
       o('3x − 4', '3x − 4', 'Đúng rồi. Bậc của dư là 1, nhỏ hơn bậc 2 của đa thức chia.', 'Right. The remainder has degree 1, less than the divisor’s degree 2.'),
@@ -458,7 +458,7 @@
       o('Thương 2x + 3, dư 20', 'Quotient 2x + 3, remainder 20', 'Thương đúng, nhưng 20 là 11 + 9. Bước cuối cũng là phép trừ.', 'The quotient is right, but 20 is 11 + 9. The last step is a subtraction too.'),
       // lỗi: quên trừ 6x
       o('Thương 2x + 9, dư −16', 'Quotient 2x + 9, remainder −16', 'Cách này hạ nguyên 9x xuống mà chưa trừ 6x. Con trừ cả dòng 2x² + 6x.', 'This brings 9x down without taking away 6x. Subtract the whole line 2x² + 6x.')],
-    'Trừ xong còn 3x + 11. Lấy 3x : x = 3, nhân 3(x + 3) = 3x + 9, trừ còn 2. Thử lại: (x + 3)(2x + 3) + 2 = 2x² + 9x + 11.', 'After subtracting, 3x + 11 is left. 3x : x = 3, 3(x + 3) = 3x + 9, and 2 remains. Check: (x + 3)(2x + 3) + 2 = 2x² + 9x + 11.', FIG.long)
+    'Trừ xong còn 3x + 11. Lấy 3x : x = 3, nhân 3(x + 3) = 3x + 9, trừ còn 2. Thử lại: (x + 3)(2x + 3) + 2 = 2x² + 9x + 11.', 'After subtracting, 3x + 11 is left. 3x ÷ x = 3, 3(x + 3) = 3x + 9, and 2 remains. Check: (x + 3)(2x + 3) + 2 = 2x² + 9x + 11.', FIG.long)
   ];
 
   var C = [
@@ -600,7 +600,7 @@
       o('16,5 cm', '16.5 cm', 'Cách này coi GP cũng chiếm 2/3 trung tuyến. P là trung điểm của cạnh, không phải đỉnh.', 'This treats GP as 2/3 of the median as well. P is the midpoint of a side, not a vertex.'),
       // lỗi: chỉ cộng hai đoạn đã cho
       o('11 cm', '11 cm', 'Số này là 8 + 3. Mỗi trung tuyến còn một đoạn nữa ở bên kia điểm G.', 'This is 8 + 3. Each median has another piece on the other side of G.')],
-    'GB = 2/3 BN nên BN = 8 : 2 · 3 = 12 (cm). GP = 1/3 CP nên CP = 3 · 3 = 9 (cm). Tổng là 21 cm.', 'GB = 2/3 BN, so BN = 8 : 2 · 3 = 12 (cm). GP = 1/3 CP, so CP = 3 · 3 = 9 (cm). The total is 21 cm.', FIG.twoMed)
+    'GB = 2/3 BN nên BN = 8 : 2 · 3 = 12 (cm). GP = 1/3 CP nên CP = 3 · 3 = 9 (cm). Tổng là 21 cm.', 'GB = 2/3 BN, so BN = 8 ÷ 2 · 3 = 12 (cm). GP = 1/3 CP, so CP = 3 · 3 = 9 (cm). The total is 21 cm.', FIG.twoMed)
   ];
 
   KL.toan7BoSungDrills = [

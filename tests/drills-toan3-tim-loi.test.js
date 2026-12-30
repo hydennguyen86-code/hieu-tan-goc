@@ -54,7 +54,7 @@ const nums = (s) => (String(s).match(/\d+(?: \d{3})*/g) || []).map((x) => +x.rep
 const D = (id) => byId[id].data;
 const say = (id, re) => assert.match(right(byId[id]).text.vi, re, id);
 /** Mọi đẳng thức "biểu thức = số" trong chuỗi; trả về [chuỗi, vế trái đã tính, vế phải]. */
-const dangThuc = (s) => [...String(s).replace(/(\d) (?=\d{3}(?!\d))/g, '$1').matchAll(/((?:\(?\d+\)? [+−×:] )+\(?\d+\)?) = (\d+)(?! [+−×:/]|[\d/])/g)].map((m) => {
+const dangThuc = (s) => [...String(s).replace(/÷/g, ':').replace(/(\d) (?=\d{3}(?!\d))/g, '$1').matchAll(/((?:\(?\d+\)? [+−×:] )+\(?\d+\)?) = (\d+)(?! [+−×:/]|[\d/])/g)].map((m) => {
   let e = m[1]; while ((e.match(/\(/g) || []).length > (e.match(/\)/g) || []).length) e = e.replace('(', ''); while ((e.match(/\)/g) || []).length > (e.match(/\(/g) || []).length) e = e.replace(/\)(?!.*\))/, '');
   return [m[0], Function('return ' + e.replace(/×/g, '*').replace(/:/g, '/').replace(/−/g, '-'))(), +m[2]];
 });
@@ -71,7 +71,7 @@ test('lời hỏi không báo trước bài làm đúng hay sai; khoảng 1/4 s�
 
 test('mọi phép tính trong lời giải đều đúng, ở cả hai thứ tiếng', () => {
   let n = 0;
-  QS.forEach((q) => ['vi', 'en'].forEach((g) => dangThuc(q.explain[g].replace(/\d+ : \d+ = \d+ \((dư|rem)[^)]*\)/g, '')).forEach(([s, a, b]) => { n++; assert.equal(a, b, q.id + ': ' + s); })));
+  QS.forEach((q) => ['vi', 'en'].forEach((g) => dangThuc(q.explain[g].replace(/\d+ [:÷] \d+ = \d+ \((dư|rem)[^)]*\)/g, '')).forEach(([s, a, b]) => { n++; assert.equal(a, b, q.id + ': ' + s); })));
   assert.ok(n > 120, 'chỉ đọc được ' + n + ' phép tính');
 });
 

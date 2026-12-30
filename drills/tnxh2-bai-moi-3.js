@@ -191,11 +191,11 @@
             {"vi":"Đi, rồi ngồi thật yên","en":"Go and sit very still","loi":{"vi":"Ngồi yên là tốt. Nhưng nếu đò chòng chành thì cái gì giúp mình nổi?","en":"Sitting still is good. But if the boat rocks, what helps you float?"}}],
           {"vi":"Đi đò lúc nào cũng cần mặc áo phao, dù sông rộng hay hẹp. Chờ thêm một chuyến là an toàn.","en":"Always wear a life jacket on a boat, on a wide or narrow river. Waiting is the safe choice."}),
         q("s2-ts-safe-travel-tt2", "s2-traffic-signs", 2,
-          {"vi":"Xe buýt đã dừng hẳn, người trên xe đang xuống. Tú bảo mình lên trước cho nhanh. Tú đúng không?","en":"The bus has stopped and people are getting off. Tú says to get on first to be quick. Is Tú right?"},
+          {"vi":"Xe buýt đã dừng hẳn, người trên xe đang xuống. Tú bảo mình lên trước cho nhanh. Tú đúng không?","en":"The bus has stopped and people are getting off. Tu says to get on first to be quick. Is Tu right?"},
           {"vi":"Sai, chờ mọi người xuống","en":"No, let people off first"},
           [{"vi":"Đúng, vì xe đã dừng","en":"Yes, the bus has stopped","loi":{"vi":"Cửa xe hẹp. Người lên và người xuống cùng lúc thì chuyện gì xảy ra?","en":"The door is narrow. What happens if people get on and off together?"}},
             {"vi":"Đúng, để có chỗ ngồi","en":"Yes, to get a seat","loi":{"vi":"Người trên xe chưa xuống thì ghế đã trống chưa nhỉ?","en":"Are the seats free before people have got off?"}}],
-          {"vi":"Chờ người trên xe xuống hết rồi mình mới lên, không chen lấn nên không ai bị ngã. Tú nói sai.","en":"Let people get off, then get on without pushing, so nobody falls. Tú is wrong."})
+          {"vi":"Chờ người trên xe xuống hết rồi mình mới lên, không chen lấn nên không ai bị ngã. Tú nói sai.","en":"Let people get off, then get on without pushing, so nobody falls. Tu is wrong."})
       ]
     }
   ];

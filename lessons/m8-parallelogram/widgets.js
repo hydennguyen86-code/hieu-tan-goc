@@ -70,7 +70,7 @@
     },
     isoTrap: {
       vi: 'Hình thang cân (bẫy)',
-      en: 'Isosceles trapezoid (trap)',
+      en: 'Isosceles trapezium (trap)',
       pts: [{ x: 135, y: 46 }, { x: 265, y: 46 }, { x: 315, y: 146 }, { x: 85, y: 146 }]
     },
     kite: {
