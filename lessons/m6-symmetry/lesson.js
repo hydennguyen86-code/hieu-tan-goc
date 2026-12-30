@@ -379,7 +379,7 @@
         title: { vi: 'Nhận biết hình có trục đối xứng qua phép gấp hình', en: 'Identifying line symmetry by folding flat shapes' },
         url: 'https://www.youtube.com/watch?v=1ITm9vLtBzo' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Tìm tâm đối xứng bằng cách quay nửa vòng quanh điểm O', en: 'Finding center of symmetry via half-turn rotation' },
+        title: { vi: 'Tìm tâm đối xứng bằng cách quay nửa vòng quanh điểm O', en: 'Finding centre of symmetry via half-turn rotation' },
         url: 'https://www.youtube.com/watch?v=7pxVRzrFgOQ' },
       { kind: 'search', lang: 'en', source: 'YouTube', title: q('Đối xứng trục và đối xứng tâm (tiếng Anh)', 'Line symmetry and point symmetry'),
         url: search('line symmetry and point symmetry for kids') }

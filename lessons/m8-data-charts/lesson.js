@@ -292,7 +292,7 @@
             kind: 'warning',
             text: {
               vi: 'Ba bẫy lớp 8: (1) dùng biểu đồ quạt cho dữ liệu thời gian; (2) kết luận cho cả trường từ mẫu nhỏ bị lệch; (3) tin ngay biểu đồ cắt trục đứng không bắt đầu từ 0.',
-              en: 'Three Grade 8 traps: (1) using a pie chart for time trends; (2) generalizing from a small biased sample; (3) trusting a bar chart whose y-axis does not start at 0.'
+              en: 'Three Grade 8 traps: (1) using a pie chart for time trends; (2) generalising from a small biased sample; (3) trusting a bar chart whose y-axis does not start at 0.'
             }
           },
           {
@@ -615,7 +615,7 @@
           {
             id: 'm8dc-r6',
             front: { vi: 'Thế nào là một mẫu khảo sát có tính đại diện?', en: 'What makes a survey sample representative?' },
-            back: { vi: 'Mẫu đủ lớn và được chọn ngẫu nhiên phủ đều các nhóm trong tổng thể, không thiên lệch về một nhóm nhỏ.', en: 'Large enough and randomly chosen across all subgroups without favoring one narrow group.' }
+            back: { vi: 'Mẫu đủ lớn và được chọn ngẫu nhiên phủ đều các nhóm trong tổng thể, không thiên lệch về một nhóm nhỏ.', en: 'Large enough and randomly chosen across all subgroups without favouring one narrow group.' }
           }
         ]
       }

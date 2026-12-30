@@ -313,7 +313,7 @@
         title: { vi: 'Cách vẽ và vận dụng đồ thị hàm số bậc nhất', en: 'Graphing and applying linear functions on the plane' },
         url: 'https://www.youtube.com/watch?v=m6-8LLJDx1Q' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Nhận biết hàm số bậc nhất y = ax + b qua ví dụ', en: 'Recognize linear functions y = ax + b with examples' },
+        title: { vi: 'Nhận biết hàm số bậc nhất y = ax + b qua ví dụ', en: 'Recognise linear functions y = ax + b with examples' },
         url: 'https://www.youtube.com/watch?v=aRAVAEMuxu0' },
       { kind: 'video', lang: 'vi', source: 'Học Toán Cùng Thầy Kenka - Tiến Sĩ Trần Hoan', verified: '2026-12-16',
         title: { vi: 'Xác định hệ số a, b và tính giá trị hàm số bậc nhất', en: 'Find coefficients a, b and evaluate linear functions' },

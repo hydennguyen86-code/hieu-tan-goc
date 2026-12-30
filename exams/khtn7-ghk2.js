@@ -162,7 +162,7 @@
           'Cấu tạo của một nam châm điện đơn giản gồm các bộ phận chính nào?',
           'What are the main parts of a simple electromagnet?',
           [
-            o('Ống dây dẫn, lõi sắt non và nguồn điện', 'A wire coil, soft iron core, and cell', 'Dòng điện qua ống dây làm lõi sắt non nhiễm từ mạnh.', 'Current in the coil magnetizes the soft iron core strongly.', true),
+            o('Ống dây dẫn, lõi sắt non và nguồn điện', 'A wire coil, soft iron core, and cell', 'Dòng điện qua ống dây làm lõi sắt non nhiễm từ mạnh.', 'Current in the coil magnetises the soft iron core strongly.', true),
             o('Ống nhựa rỗng và hai thanh đồng thẳng', 'A hollow plastic tube and copper rods', 'Thiếu nguồn điện và lõi sắt non nên không tạo được từ trường mạnh.', 'Without current and a soft iron core, it cannot work as an electromagnet.'),
             o('Pin khô và một thanh thuỷ tinh trong', 'A dry cell and a clear glass rod', 'Thuỷ tinh không dẫn điện và không có tính chất từ con nhé.', 'Glass neither conducts electricity nor has magnetic properties.'),
             o('Nam châm vĩnh cửu và bóng đèn dây tóc', 'A permanent magnet and a small bulb', 'Nam châm điện tạo từ trường bằng dòng điện, không dùng nam châm vĩnh cửu.', 'Electromagnets use electric current, not a permanent magnet.')

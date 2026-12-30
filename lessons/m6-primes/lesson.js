@@ -193,7 +193,7 @@
       { vi: 'hợp số', en: 'composite number', note: q('lớn hơn 1, có nhiều hơn hai ước', 'greater than 1, with more than two divisors') },
       { vi: 'ước nguyên tố', en: 'prime divisor', note: q('ước là số nguyên tố, ví dụ 2 là ước nguyên tố của 12', 'a divisor that is prime, e.g. 2 is a prime divisor of 12') },
       { vi: 'thừa số nguyên tố', en: 'prime factor' },
-      { vi: 'phân tích ra thừa số nguyên tố', en: 'prime factorization', note: q('viết một số thành tích các số nguyên tố', 'writing a number as a product of primes') },
+      { vi: 'phân tích ra thừa số nguyên tố', en: 'prime factorisation', note: q('viết một số thành tích các số nguyên tố', 'writing a number as a product of primes') },
       { vi: 'sơ đồ cây', en: 'factor tree' },
       { vi: 'sơ đồ cột', en: 'column method (division ladder)' },
       { vi: 'sàng Eratosthenes', en: 'sieve of Eratosthenes', note: q('gạch dần bội của các số nguyên tố, số còn lại là số nguyên tố', 'cross out multiples of each prime; the numbers left are prime') }
@@ -204,16 +204,16 @@
         title: { vi: 'Phân biệt số nguyên tố, hợp số và trường hợp 0, 1', en: 'Prime vs. composite numbers and why 0, 1 are neither' },
         url: 'https://www.youtube.com/watch?v=3kFgP9K8J6Y' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Phân tích một số ra thừa số nguyên tố bằng sơ đồ cây', en: 'Prime factorization using a factor tree' },
+        title: { vi: 'Phân tích một số ra thừa số nguyên tố bằng sơ đồ cây', en: 'Prime factorisation using a factor tree' },
         url: 'https://www.youtube.com/watch?v=bdg1A87akoU' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Phân tích một số ra thừa số nguyên tố bằng sơ đồ cột', en: 'Prime factorization using division by columns' },
+        title: { vi: 'Phân tích một số ra thừa số nguyên tố bằng sơ đồ cột', en: 'Prime factorisation using division by columns' },
         url: 'https://www.youtube.com/watch?v=tGal-DE-ZDE' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Số nguyên tố và hợp số (tiếng Anh)', 'Prime and composite numbers'),
         url: search('prime and composite numbers for kids') },
       { kind: 'search', lang: 'en', source: 'YouTube',
-        title: q('Sơ đồ cây phân tích thừa số (tiếng Anh)', 'Prime factorization with a factor tree'),
+        title: q('Sơ đồ cây phân tích thừa số (tiếng Anh)', 'Prime factorisation with a factor tree'),
         url: search('prime factorization factor tree') }
     ],
 
@@ -296,7 +296,7 @@
             alt: q('Sơ đồ cột của 60: 60 chia 2 được 30, 30 chia 2 được 15, 15 chia 3 được 5, 5 chia 5 được 1. Vậy 60 = 2² · 3 · 5.', 'Column method for 60: 60 divided by 2 is 30, 30 by 2 is 15, 15 by 3 is 5, 5 by 5 is 1. So 60 = 2² · 3 · 5.'),
             caption: q('Sơ đồ cột: mỗi bước chia cho ước nguyên tố nhỏ nhất, viết bên phải, đến khi còn 1.', 'Column method: each step divides by the smallest prime divisor, written on the right, until 1 is left.') },
           { type: 'callout', kind: 'myth', text: q('**“60 = 4 · 15 là đã phân tích xong.”** Chưa: 4 và 15 là hợp số, còn tách được. Chỉ dừng khi mọi thừa số đều là số nguyên tố: 60 = 2² · 3 · 5.', '**“60 = 4 · 15 is finished.”** Not yet: 4 and 15 are composite and can still be split. Stop only when every factor is prime: 60 = 2² · 3 · 5.') },
-          { type: 'callout', kind: 'tip', text: q('Tách theo cách nào thì kết quả viết gọn cũng chỉ có một. Số nguyên tố không cần tách: dạng phân tích của 7 chính là 7.', 'However you split, the short form of the result is always the same. A prime needs no splitting: the factorization of 7 is just 7.') }
+          { type: 'callout', kind: 'tip', text: q('Tách theo cách nào thì kết quả viết gọn cũng chỉ có một. Số nguyên tố không cần tách: dạng phân tích của 7 chính là 7.', 'However you split, the short form of the result is always the same. A prime needs no splitting: the factorisation of 7 is just 7.') }
         ]
       },
 
@@ -461,7 +461,7 @@
           { id: 'tree-stop', front: q('Khi nào sơ đồ cây dừng lại?', 'When does a factor tree stop?'),
             back: q('Khi mọi lá đều là số nguyên tố. Đếm lá để viết số mũ: 72 = 2³ · 3².', 'When every leaf is prime. Count the leaves for the exponents: 72 = 2³ · 3².'),
             figure: { svg: picTree72, alt: q('Sơ đồ cây của 72 với các lá 2, 2, 2, 3, 3.', 'Factor tree of 72 with leaves 2, 2, 2, 3, 3.') } },
-          { id: 'not-done', front: q('60 = 4 · 15 đã là phân tích ra thừa số nguyên tố chưa?', 'Is 60 = 4 · 15 a prime factorization?'),
+          { id: 'not-done', front: q('60 = 4 · 15 đã là phân tích ra thừa số nguyên tố chưa?', 'Is 60 = 4 · 15 a prime factorisation?'),
             back: q('Chưa. 4 và 15 là hợp số. Tách tiếp được 60 = 2² · 3 · 5.', 'No. 4 and 15 are composite. Splitting further gives 60 = 2² · 3 · 5.') },
           { id: 'same-result', front: q('Hai bạn tách 60 theo hai cây khác nhau. Kết quả có khác không?', 'Two friends split 60 with different trees. Do the results differ?'),
             back: q('Không. Xếp từ bé đến lớn, cả hai đều được 60 = 2² · 3 · 5.', 'No. Written smallest first, both get 60 = 2² · 3 · 5.') },

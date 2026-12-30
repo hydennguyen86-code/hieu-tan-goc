@@ -525,8 +525,8 @@
             { svg: picQ, alt: {
                 vi: 'Hai ô 2(x + y) và −2y(x + y) với dải nhân tử chung 2(x + y), bên dưới là tích và phép kiểm tra',
                 en: 'Two tiles 2(x + y) and ' + MI + '2y(x + y) sharing the strip 2(x + y), below the product and the check' },
-              text: { vi: 'Rút 2(x + y) khỏi 2(x + y) ' + MI + ' 2y(x + y), ô thứ hai còn số 1: 2(x + y)(1 ' + MI + ' y).',
-                en: 'Take 2(x + y) out of 2(x + y) ' + MI + ' 2y(x + y) and the second tile keeps 1: 2(x + y)(1 ' + MI + ' y).' } }
+              text: { vi: 'Rút 2(x + y) khỏi 2(x + y) ' + MI + ' 2y(x + y), ô thứ nhất còn số 1: 2(x + y)(1 ' + MI + ' y).',
+                en: 'Take 2(x + y) out of 2(x + y) ' + MI + ' 2y(x + y) and the first tile keeps 1: 2(x + y)(1 ' + MI + ' y).' } }
           ] },
           { type: 'callout', kind: 'myth', text: {
             vi: '**Ngộ nhận:** rút hết một hạng tử thì hạng tử đó biến mất. Đúng ra nó còn lại 1, vì 2y = 2y' + DOT + '1. Sót số 1 là lỗi hay gặp nhất của cách đặt nhân tử chung.',

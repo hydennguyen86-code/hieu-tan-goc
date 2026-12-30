@@ -136,7 +136,7 @@
           'Hung says: "After switching off an electromagnet, its soft iron core keeps holding paperclips forever." Where is Hung wrong?',
           [
             o('Ngắt dòng điện thì nam châm điện mất từ tính, thả kẹp giấy ra', 'Cutting current turns off its magnetism, releasing the clips', 'Từ trường nam châm điện chỉ tồn tại khi có dòng điện chạy trong ống dây.', 'An electromagnet’s magnetic field exists only while electric current flows.', true),
-            o('Lõi sắt non không bao giờ bị nhiễm từ kể cả khi có điện', 'Soft iron never becomes magnetized even with current', 'Khi có dòng điện, lõi sắt non bị nhiễm từ mạnh và làm tăng từ trường ống dây.', 'When current flows, soft iron magnetizes strongly and boosts the field.'),
+            o('Lõi sắt non không bao giờ bị nhiễm từ kể cả khi có điện', 'Soft iron never becomes magnetised even with current', 'Khi có dòng điện, lõi sắt non bị nhiễm từ mạnh và làm tăng từ trường ống dây.', 'When current flows, soft iron magnetises strongly and boosts the field.'),
             o('Nam châm điện chỉ hút được đồng và nhôm, không hút kẹp giấy sắt', 'Electromagnets attract copper and aluminium, not steel clips', 'Nam châm hút vật liệu từ như sắt, thép; không hút đồng hay nhôm.', 'Magnets attract iron and steel, not copper or aluminium.'),
             o('Phải tăng thêm số pin thì kẹp giấy mới rơi xuống được', 'You must add more batteries to make the clips fall', 'Tăng nguồn điện làm nam châm hút mạnh hơn, không làm rơi kẹp giấy.', 'Adding batteries strengthens the magnet instead of dropping the clips.')
           ],
@@ -340,11 +340,11 @@
           [
             o('Chất dinh dưỡng', 'Nutrients', 'Phân bón cung cấp chất khoáng cần thiết giúp cây lúa sinh trưởng, phát triển tốt.', 'Fertiliser supplies mineral nutrients needed for healthy rice growth.', true),
             o('Từ trường của đất ruộng', 'Magnetic field of the soil', 'Phân bón cung cấp chất dinh dưỡng, không tạo ra từ trường.', 'Fertiliser supplies nutrients, not a magnetic field.'),
-            o('Tập tính bẩm sinh của cây lúa', 'Innate behaviour of rice', 'Thực vật không có tập tính; bón phân tác động vào dinh dưỡng.', 'Plants do not have behaviours; fertilizing adjusts nutrition.'),
-            o('Độ dài ngày và đêm trong năm', 'Day and night length', 'Bón phân không làm thay đổi thời gian chiếu sáng của Mặt Trời.', 'Fertilizing does not change daylight duration.')
+            o('Tập tính bẩm sinh của cây lúa', 'Innate behaviour of rice', 'Thực vật không có tập tính; bón phân tác động vào dinh dưỡng.', 'Plants do not have behaviours; fertilising adjusts nutrition.'),
+            o('Độ dài ngày và đêm trong năm', 'Day and night length', 'Bón phân không làm thay đổi thời gian chiếu sáng của Mặt Trời.', 'Fertilising does not change daylight duration.')
           ],
           'Chất dinh dưỡng là nhân tố chủ yếu ảnh hưởng sinh trưởng và phát triển; bón phân hợp lí giúp tăng năng suất.',
-          'Nutrients strongly affect growth and development; balanced fertilizing raises crop yields.')
+          'Nutrients strongly affect growth and development; balanced fertilising raises crop yields.')
       ]
     },
     {

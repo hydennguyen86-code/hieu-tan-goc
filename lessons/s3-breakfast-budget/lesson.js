@@ -129,7 +129,7 @@
         title: { vi: 'Tiền Việt Nam và tính tiền trả lại (Toán 3)', en: 'Vietnamese money and change (Grade 3 Maths)' },
         url: 'https://www.youtube.com/watch?v=f7qxunZd0IM' },
       { kind: 'video', lang: 'vi', source: 'YouTube', verified: '2026-12-17',
-        title: { vi: 'Thực hành cộng trừ tiền mua hàng lớp 3', en: 'Practicing shopping money math (Grade 3)' },
+        title: { vi: 'Thực hành cộng trừ tiền mua hàng lớp 3', en: 'Practising shopping money math (Grade 3)' },
         url: 'https://www.youtube.com/watch?v=1zdn97D0G1M' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: { vi: 'Các nhóm thực phẩm tốt cho bữa sáng (tiếng Anh)', en: 'Healthy food groups balanced breakfast for kids' },

@@ -113,7 +113,7 @@
         title: { vi: 'Nhận biết nhị, nhụy và các bộ phận sinh sản của hoa', en: 'Identifying stamens, pistils, and flower parts' },
         url: 'https://www.youtube.com/watch?v=aizYjRsfYhQ' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Quá trình thụ phấn, thụ tinh và tạo thành quả, hạt', en: 'Pollination, fertilization, and fruit-seed formation' },
+        title: { vi: 'Quá trình thụ phấn, thụ tinh và tạo thành quả, hạt', en: 'Pollination, fertilisation, and fruit-seed formation' },
         url: 'https://www.youtube.com/watch?v=xOjP-wefAew' },
       search('en', q('Ong, hạt phấn và hạt cây', 'Bees, pollen and seeds'), 'flowering plants reproduction pollination seeds children')
     ],

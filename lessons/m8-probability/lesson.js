@@ -272,7 +272,7 @@
             lesson: 'm7-probability',
             note: {
               vi: 'Ở lớp 7 con đã biết biến cố đồng khả năng có xác suất 1/n cho mỗi kết quả đơn; lớp 8 mở rộng lên m/n cho biến cố gồm m kết quả thuận lợi và thêm xác suất thực nghiệm.',
-              en: 'Grade 7 introduced 1/n for each single equally likely outcome; grade 8 generalizes to m/n for m favourable outcomes and adds experimental probability.'
+              en: 'Grade 7 introduced 1/n for each single equally likely outcome; grade 8 generalises to m/n for m favourable outcomes and adds experimental probability.'
             }
           }
         ]

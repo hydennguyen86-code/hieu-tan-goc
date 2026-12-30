@@ -174,7 +174,7 @@
         title: { vi: 'Nhận biết tử số, mẫu số, đọc và viết phân số', en: 'Numerator, denominator, reading and writing fractions' },
         url: 'https://www.youtube.com/watch?v=csporBAO_N4' },
       { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
-        title: { vi: 'Thực hành đọc, viết phân số qua hình vẽ chia phần', en: 'Practicing reading and writing fractions with models' },
+        title: { vi: 'Thực hành đọc, viết phân số qua hình vẽ chia phần', en: 'Practising reading and writing fractions with models' },
         url: 'https://www.youtube.com/watch?v=Vt2t7BXjO4A' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Tử số và mẫu số (tiếng Anh)', 'Numerator and denominator for kids (English)'),

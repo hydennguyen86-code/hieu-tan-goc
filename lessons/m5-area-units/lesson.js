@@ -189,7 +189,7 @@
         title: { vi: 'Làm quen đơn vị héc-ta và mối đổi 1 ha = 10 000 m²', en: 'Meet the hectare and why 1 ha equals 10 000 m²' },
         url: 'https://www.youtube.com/watch?v=-NZ9WDTQgpI' },
       { kind: 'video', lang: 'vi', source: 'Học trực tuyến OLM', verified: '2026-12-16',
-        title: { vi: 'Nhận biết đơn vị ki-lô-mét vuông và đổi ra héc-ta', en: 'Understanding square kilometers and hectares' },
+        title: { vi: 'Nhận biết đơn vị ki-lô-mét vuông và đổi ra héc-ta', en: 'Understanding square kilometres and hectares' },
         url: 'https://www.youtube.com/watch?v=BkmfgGzGmec' },
       { kind: 'search', lang: 'en', source: 'YouTube',
         title: q('Héc-ta là gì? (tiếng Anh)', 'What is a hectare? (English)'),

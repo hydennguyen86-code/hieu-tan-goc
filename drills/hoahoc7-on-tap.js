@@ -463,7 +463,7 @@
         o("66,7%", "66.7%", "Phải tính theo khối lượng (chia khối lượng 2 O cho cả phân tử), không chia theo số nguyên tử 2 : 3.", "Calculate by mass (divide the mass of 2 O atoms by the molecular mass), not by atom count 2 : 3.")], // lỗi: chia theo số nguyên tử (2 : 3)
       "Khối lượng phân tử CO₂ = 12 + 16 × 2 = 44 amu. %O = (32 : 44) × 100% ≈ 72,7%.",
       "Molecular mass of CO₂ = 44 amu; %O = (32 ÷ 44) × 100% ≈ 72.7%."),
-    q("c7-mass-percent-de2", "real-world", "c7-mass-percent", "c7-valence", "Phân đạm ammonium nitrate có công thức NH₄NO₃ (N = 14, H = 1, O = 16 amu). Phần trăm khối lượng của nguyên tố nitrogen trong phân này là bao nhiêu?", "Ammonium nitrate fertilizer has formula NH₄NO₃ (N = 14, H = 1, O = 16 amu). What is the mass percentage of nitrogen in it?",
+    q("c7-mass-percent-de2", "real-world", "c7-mass-percent", "c7-valence", "Phân đạm ammonium nitrate có công thức NH₄NO₃ (N = 14, H = 1, O = 16 amu). Phần trăm khối lượng của nguyên tố nitrogen trong phân này là bao nhiêu?", "Ammonium nitrate fertiliser has formula NH₄NO₃ (N = 14, H = 1, O = 16 amu). What is the mass percentage of nitrogen in it?",
       [
         o("17,5%", "17.5%", "Công thức NH₄NO₃ có tới 2 nguyên tử N (tổng 28 amu); hãy tính lại phần trăm với 28 amu.", "NH₄NO₃ contains 2 N atoms (28 amu in total); recalculate the percentage using 28 amu."), // lỗi: chỉ tính 1 nguyên tử N thay vì 2
         o("60,0%", "60.0%", "60,0% là phần trăm của oxygen (48 : 80); hãy tính riêng cho 2 nguyên tử nitrogen.", "60.0% is the percentage of oxygen (48 : 80); calculate separately for the 2 nitrogen atoms."), // lỗi: tính phần trăm của oxygen (48 : 80)

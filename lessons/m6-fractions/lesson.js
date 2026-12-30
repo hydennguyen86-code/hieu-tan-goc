@@ -222,7 +222,7 @@
         title: { vi: 'So sánh hai phân số cùng mẫu và khác mẫu dương', en: 'Comparing fractions with like and unlike denominators' },
         url: 'https://www.youtube.com/watch?v=MnYlHFLZvkQ' },
       { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
-        title: { vi: 'Nhận biết hai phân số bằng nhau qua tích chéo', en: 'Recognizing equal fractions using cross products' },
+        title: { vi: 'Nhận biết hai phân số bằng nhau qua tích chéo', en: 'Recognising equal fractions using cross products' },
         url: 'https://www.youtube.com/watch?v=gvt86IlyBD0' },
       { kind: 'video', lang: 'vi', source: 'VietJack Tiểu học & THCS', verified: '2026-12-16',
         title: { vi: 'Tính chất cơ bản và cách rút gọn phân số tối giản', en: 'Basic fraction properties and simplifying fractions' },

@@ -584,7 +584,7 @@
             kind: 'real-world',
             prompt: {
               vi: 'Giả sử một chiếc bánh ít lá gai được mô hình hoá gần đúng như hình chóp tam giác đều có diện tích đáy 30 cm² và chiều cao 6 cm. Thể tích chiếc bánh ước tính bằng bao nhiêu?',
-              en: 'Suppose a pyramid-shaped rice cake is modeled approximately as a regular triangular pyramid with base area 30 cm² and height 6 cm. What is its estimated volume?'
+              en: 'Suppose a pyramid-shaped rice cake is modelled approximately as a regular triangular pyramid with base area 30 cm² and height 6 cm. What is its estimated volume?'
             },
             explain: {
               vi: 'Thể tích hình chóp V = (1/3) · S_đáy · h = (1/3) · 30 · 6 = 60 cm³.',
