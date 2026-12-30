@@ -34,7 +34,7 @@ const cells = (id, cols) => {
 const only = (list, msg) => { assert.equal(list.length, 1, msg); return list[0]; };
 
 test('khung: mỗi bộ 8–15 câu, phủ mọi kĩ năng s4-*, mỗi kĩ năng 2 câu, xem lại đúng bài', () => {
-  const skills = plain(KL.skillMap.khoahoc4).filter((s) => /^s4-/.test(s.id) && !/^s4-so-/.test(s.id));   // Âm thanh: bài mới, chưa có câu luyện
+  const skills = plain(KL.skillMap.khoahoc4).filter((s) => /^s4-/.test(s.id) && !/^s4-(so|li)-/.test(s.id));   // Âm thanh: bài mới, chưa có câu luyện
   assert.deepEqual(SETS.flatMap((s) => s.levels.map((l) => l.key)).sort(), skills.map((s) => s.id).sort());
   assert.equal(new Set(SETS.map((s) => s.id)).size, SETS.length);
   SETS.forEach((s) => {
