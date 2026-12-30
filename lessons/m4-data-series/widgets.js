@@ -114,7 +114,7 @@
       s.appendChild(svg.biText(200, 26, {
         vi: 'Cổng trường — Phút thứ ' + (turnIdx + 1),
         en: 'School gate — Minute ' + (turnIdx + 1)
-      }, { size: 17, weight: '700', fill: '#0c4a6e' }));
+      }, { size: 19, weight: '700', fill: '#0c4a6e' }));
 
       var n = GATE_COUNTS[turnIdx];
       var colors = ['#2563eb', '#dc2626', '#16a34a', '#d97706', '#7c3aed', '#0891b2'];
@@ -122,7 +122,7 @@
         s.appendChild(svg.biText(200, 112, {
           vi: 'Cổng trống (không có bạn nào)',
           en: 'Empty gate (no pupils)'
-        }, { size: 17, weight: '600', fill: '#64748b' }));
+        }, { size: 19, weight: '600', fill: '#64748b' }));
       } else {
         var span = 276;
         var startX = 200 - ((n - 1) * (span / Math.max(n, 6))) / 2;
@@ -146,7 +146,7 @@
       var svg = KL.svg;
       var s = svg.create(400, 178);
       s.appendChild(svg.el('rect', { x: 4, y: 4, width: 392, height: 170, rx: 14, fill: '#fffbeb', stroke: '#f59e0b', 'stroke-width': 1.6 }, []));
-      s.appendChild(svg.biText(200, 26, { vi: 'Dãy ban đầu và khi thêm số 9', en: 'Original series and after adding 9' }, { size: 17, weight: '700', fill: '#0f172a' }));
+      s.appendChild(svg.biText(200, 26, { vi: 'Dãy ban đầu và khi thêm số 9', en: 'Original series and after adding 9' }, { size: 19, weight: '700', fill: '#0f172a' }));
       var base = [4, 7, 9, 5, 9];
       for (var i = 0; i < base.length; i++) {
         var bx = 30 + i * 56;
@@ -162,9 +162,9 @@
       }, []));
       s.appendChild(svg.el('text', { x: nx + 26, y: 102, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': '800', fill: state.predRevealed ? '#15803d' : '#92400e', text: '9' }, []));
       if (state.predRevealed) {
-        s.appendChild(svg.biText(200, 144, { vi: 'Lớn nhất: 9 · Có 6 số liệu', en: 'Largest: 9 · 6 numbers' }, { size: 17, weight: '700', fill: '#15803d' }));
+        s.appendChild(svg.biText(200, 144, { vi: 'Lớn nhất: 9 · Có 6 số liệu', en: 'Largest: 9 · 6 numbers' }, { size: 19, weight: '700', fill: '#15803d' }));
       } else {
-        s.appendChild(svg.biText(200, 144, { vi: 'Điều gì thay đổi?', en: 'What changes?' }, { size: 17, weight: '600', fill: '#92400e' }));
+        s.appendChild(svg.biText(200, 144, { vi: 'Điều gì thay đổi?', en: 'What changes?' }, { size: 19, weight: '600', fill: '#92400e' }));
       }
       return s;
     }
