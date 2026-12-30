@@ -49,8 +49,8 @@
       q('t3-dc-fewest', 'compute', 'dt-calc', 'Bảng số bút màu: Đỏ 12, Xanh 17, Vàng 9, Tím 14. Màu nào có ít bút nhất?', 'Crayons: Red 12, Blue 17, Yellow 9, Purple 14. Which colour has the fewest crayons?', [
         o('Xanh', 'Blue', 'Xanh có 17 cây, là màu nhiều nhất, không phải ít nhất.', 'Blue has 17 crayons, which is the most, not the fewest.'),
         o('Vàng', 'Yellow', 'Đúng rồi. 9 là số bé nhất.', 'Right. 9 is the smallest.', true),
-        o('Đỏ', 'Red', 'Đỏ có 12 cây, vẫn nhiều hơn Vàng (9 cây).', "Red has 12, still more than Yellow's 9."),
-        o('Tím', 'Purple', 'Tím có 14 cây, nhiều hơn Vàng (9 cây).', "Purple has 14, more than Yellow's 9.")
+        o('Đỏ', 'Red', 'Đỏ có 12 cây. Con so 12 với ba số còn lại xem có số nào bé hơn không.', "Red has 12. Compare 12 with the other three numbers: is any of them smaller?"),
+        o('Tím', 'Purple', 'Tím có 14 cây. Con so 14 với ba số còn lại xem có số nào bé hơn không.', "Purple has 14. Compare 14 with the other three numbers: is any of them smaller?")
       ], 'So các số 9 < 12 < 14 < 17, nên màu Vàng ít nhất với 9 cây bút.', 'Comparing 9 < 12 < 14 < 17 shows Yellow has the fewest with 9 crayons.',
         fig(figCrayons, 'Bảng số bút màu: Đỏ 12, Xanh 17, Vàng 9, Tím 14.', 'Crayons: Red 12, Blue 17, Yellow 9, Purple 14.')),
       q('t3-dc-conclude', 'explain', 'dc-conclude', 'Ba tổ gom 18, 22 và 16 chai nhựa. Câu nào không suy ra từ bảng?', 'Plastic bottles collected: Group 1 got 18, Group 2 got 22, Group 3 got 16. Which cannot be concluded?', [
@@ -61,7 +61,7 @@
       ], 'Bảng chỉ ghi số chai nhựa, không ghi số học sinh mỗi tổ.', 'The table only lists bottles collected, not how many students are in each group.'),
       q('t3-dc-savings', 'real-world', 'dt-calc', 'Hoa tiết kiệm ba tuần là 15 000 đ, 20 000 đ và 25 000 đ. Tổng mấy đồng?', "Hoa's savings: Week 1 is 15,000 d, Week 2 is 20,000 d, Week 3 is 25,000 d. What is the total?", [
         o('35 000 đồng', '35,000 dong', '15 000 + 20 000 = 35 000 mới là hai tuần đầu. Con cộng thêm 25 000 nữa.', "35,000 is only the first two weeks. Add Week 3's 25,000 dong."),
-        o('50 000 đồng', '50,000 dong', '15 + 20 + 25 = 60, nên tổng là 60 000 đồng.', '15 + 20 + 25 = 60, so the total is 60,000 dong.'),
+        o('50 000 đồng', '50,000 dong', 'Con cộng thiếu 10 000 đồng. Tính lại 15 + 20 + 25 rồi thêm ba chữ số 0.', 'This is 10,000 dong short. Add 15 + 20 + 25 again, then put back the three zeros.'),
         o('10 000 đồng', '10,000 dong', '25 000 − 15 000 là phần hơn kém. Hỏi tổng thì con cộng cả ba tuần.', 'Subtracting gives the difference. Add all three weeks for the total.'),
         o('60 000 đồng', '60,000 dong', 'Đúng rồi. 15 000 + 20 000 + 25 000 = 60 000.', 'Right. 15,000 + 20,000 + 25,000 = 60,000.', true)
       ], 'Cả ba tuần Hoa tiết kiệm 15 000 + 20 000 + 25 000 = 60 000 đồng.', 'In all three weeks Hoa saved 15,000 + 20,000 + 25,000 = 60,000 dong.')
