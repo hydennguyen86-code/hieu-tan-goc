@@ -618,7 +618,7 @@
               { text: q('Vùi chiếc cốc còn nóng vào tro rơm cho nguội từ từ', 'Bury the hot cup in straw ash to cool slowly') }
             ],
             wrongFeedback: q('Con kiểm từng cặp việc: việc đứng trước đã tạo ra điều kiện mà việc ngay sau cần chưa?', 'Check each pair of steps: does the earlier step create what the next step needs?'),
-            hint: q('Chưa nấu mảnh chai chảy mềm thì có thổi vào khuôn được không, và chưa cắt hơ miệng cốc đã vùi tro nguội chưa?', 'Can you blow glass in a mould before melting it soft, or bury a cup in ash before trimming and smoothing its rim?'),
+            hint: q('Ở mỗi việc, thuỷ tinh đang là mảnh vụn, khối mềm hay chiếc cốc?', 'At each step, is the glass in shards, a soft lump or a cup?'),
             explain: q('Phải phân màu và rửa sạch mảnh chai trước khi nấu chảy mềm. Khi khối thuỷ tinh đã dẻo mới lấy bằng ống thổi vào khuôn, cắt và hơ tròn miệng cốc, rồi vùi vào tro rơm cho nguội dần.',
               'First sort by colour and wash the shards before melting them soft. Once workable, gather glass on a blowpipe to blow in a mould, trim and fire-smooth the rim, and bury the hot cup in straw ash to cool slowly.')
           },

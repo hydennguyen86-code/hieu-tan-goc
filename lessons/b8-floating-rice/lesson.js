@@ -671,8 +671,8 @@
               'No single variety fits every field. Weighing yield and growing time against ecological benefits and local flood patterns helps farmers decide wisely.')
           }
         ],
-        mission: q('Làm cùng người lớn: nhờ người lớn cắt ngang một đoạn cọng rau muống hoặc cọng hành lá để con soi xem bên trong có rỗng không. Nhúng một đầu vào cốc nước sạch rồi thổi nhẹ ở đầu kia xem bọt khí có nổi lên không, và liên hệ với thân rỗng của lúa mùa nổi. Rửa tay sạch sau khi làm.',
-          'With an adult, ask them to slice a piece of water spinach or scallion stem so you can look inside for hollow tubes. Dip one end into a cup of clean water, blow gently into the other end to watch bubbles rise, and compare it with floating rice stems. Wash your hands afterwards.')
+        mission: q('Làm cùng người lớn: nhờ người lớn cắt ngang một đoạn cọng rau muống hoặc cọng hành lá để con soi xem bên trong có rỗng không. Dìm cả đoạn cọng vào cốc nước rồi bóp nhẹ xem bọt khí có thoát ra hai đầu không, và liên hệ với thân rỗng của lúa mùa nổi. Không ngậm cọng rau sống vào miệng. Rửa tay sạch sau khi làm.',
+          'With an adult, ask them to slice a piece of water spinach or scallion stem so you can look inside for hollow tubes. Hold the whole piece under water in a cup, squeeze gently to see whether bubbles leave the ends, and compare it with floating rice stems. Do not put raw stems in your mouth. Wash your hands afterwards.')
       },
       review: {
         cards: [

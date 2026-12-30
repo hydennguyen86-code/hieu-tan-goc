@@ -719,8 +719,8 @@
               { text: q('Quây giếng lọc bằng bao tải và cát sỏi quanh lỗ sủi cho nước chảy chậm lại', 'Build a sandbag and gravel filter ring around the boil so the escaping water slows down') },
               { text: q('Bắc máng dẫn nước đã lắng trong chảy ra xa và tiếp tục canh gác theo dõi', 'Channel the cleared water safely away and keep watching the spot') }
             ],
-            wrongFeedback: q('Con nghĩ xem bước nào phải xong trước thì người lớn mới biết mà mang bao tải, cát sỏi tới làm tiếp.', 'Think about what must happen first so trained adults know and bring sandbags and gravel for the next step.'),
-            hint: q('Chưa báo cho đội hộ đê và chưa có bao tải, cát sỏi thì đã xếp được giếng lọc chưa?', 'Before crews are called and sandbags arrive, can a filter ring be built yet?'),
+            wrongFeedback: q('Con hỏi ở từng việc: người làm việc này cần có sẵn những gì?', 'For each step, ask: what must the person doing it already have?'),
+            hint: q('Ở mỗi việc, ai đang làm, và người ấy đã biết chuyện chưa?', 'At each step, who is acting, and do they already know what happened?'),
             explain: q('Con phải lùi xa giữ an toàn và báo ngay cho người lớn hoặc xã. Sau đó đội hộ đê tới xem chỗ sủi, mang bao tải, cát sỏi đến quây giếng lọc. Cuối cùng họ mới bắc máng thoát nước trong và canh tiếp.',
               'Step back and alert adults or local officials first. Trained crews then arrive with sandbags and gravel to build the filter ring. Finally they channel cleared water away and keep watching.')
           }

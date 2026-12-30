@@ -272,7 +272,7 @@
         intro: q('Con đọc kết quả đo để phân loại và xử lí vài dung dịch quanh nhà.', 'Read measurements to classify and handle everyday solutions.'),
         questions: [
           { id: 'a-garden', type: 'mcq', kind: 'real-world',
-            prompt: q('Giả sử nước rút từ đất vườn có pH 6 (25 °C), còn giống rau cần đất trung tính (pH 7). Đất đang thế nào và nên xử lí ra sao?', 'Suppose water from garden soil has pH 6 (25 °C), while the vegetables need neutral soil (pH 7). What is the soil like, and what should be done?'),
+            prompt: q('Giả sử nước rút từ đất vườn có pH 6 (25 °C), còn loại rau định trồng thì hợp với đất trung tính (pH 7). Đất đang thế nào và nên xử lí ra sao?', 'Suppose water from garden soil has pH 6 (25 °C), while the vegetables need neutral soil (pH 7). What is the soil like, and what should be done?'),
             options: [
               { text: q('Đất hơi acid, người lớn bón ít vôi', 'Slightly acidic; an adult adds a little garden lime'), correct: true, feedback: q('pH 6 nhỏ hơn 7 nên đất hơi acid; vôi có tính base, trung hoà bớt acid.', 'pH 6 is below 7, so the soil is slightly acidic; garden lime is basic and neutralises some of the acid.') },
               { text: q('Đất hơi base, người lớn tưới ít giấm', 'Slightly basic; an adult waters in a little vinegar'), feedback: q('Con xem lại pH 6 nằm phía nào của số 7. Giấm lại là acid, tưới vào thì đất chua thêm.', 'Look again at which side of 7 pH 6 is on. And vinegar is an acid, so it would make the soil sourer.') },

@@ -712,8 +712,8 @@
               { text: q('Nhấc chậm thêm một chút cho lượng nước đọng trong tùng lưới chảy bớt', 'Raise the net slowly a bit higher so trapped water drains from the pocket') },
               { text: q('Buộc giữ chặt đầu dây trên cầu rồi dùng vợt cán dài xúc cá', 'Tie off the rope tightly on the jetty and scoop the fish with a long hand net') }
             ],
-            wrongFeedback: q('Con lần theo hành trình của tấm lưới từ lúc hạ xuống sông, chờ cá, kéo lên khỏi mặt nước tới lúc thu cá.', 'Follow the net from lowering into the river, waiting, lifting out of the water, to scooping the catch.'),
-            hint: q('Lưới chưa lên tới mặt nước thì nước trong tùng lưới đã chảy ráo chưa, và chưa giữ dây đã rảnh tay xúc cá chưa?', 'Can water drain before the net reaches the surface, or can you scoop fish before tying the rope?'),
+            wrongFeedback: q('Con thử tự kể lại một lần cất vó, rồi xem bước nào đang lạc chỗ.', 'Retell one haul of the net in your own words, then see which step is out of place.'),
+            hint: q('Ở mỗi bước, tấm lưới đang ở đâu so với mặt nước?', 'At each step, where is the net compared with the water surface?'),
             explain: q('Một lần cất vó đi từ nới dây hạ lưới xuống sông, chờ vài phút, kéo đầu bờ xuống đưa lưới lên sát mặt nước, nhấc chậm cho ráo bớt nước rồi mới buộc giữ dây và dùng vợt xúc cá.',
               'A cycle runs from slacking the rope to lower the net, waiting a few minutes, pulling the bank end down to surface the net, lifting slowly to drain water, then tying off the rope to scoop fish.')
           },

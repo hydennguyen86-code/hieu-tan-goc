@@ -635,7 +635,7 @@
               { text: q('Nghiêng thùng đổ phần mật lỏng rồi lấy tinh thể phơi', 'Tilt the tub to pour off syrup and dry the crystals') }
             ],
             wrongFeedback: q('Con thử xem từng cặp việc: việc trước đã làm xong điều kiện mà việc ngay sau cần chưa?', 'Check each pair of steps: does the earlier step finish what the next step needs?'),
-            hint: q('Chưa lọc sạch bọt và nhỏ thử độ đặc thì đã đổ vào thùng có vỉ chỉ để yên được chưa?', 'Would you pour syrup into the threaded tub before skimming, straining, and drop-testing it?'),
+            hint: q('Ở mỗi việc, nước đường còn bẩn, đã trong hay đã có tinh thể?', 'At each step, is the syrup still dirty, already clear, or holding crystals?'),
             explain: q('Phải hoà đường đun sôi rồi mới cho trứng, ít nước vôi trong để vớt bọt bẩn và lọc. Nhỏ thử đạt độ đặc mới đổ vào thùng có vỉ chỉ, để yên nhiều ngày cho kết tinh, rồi nghiêng đổ mật lấy tinh thể phơi.',
               'First dissolve and boil the sugar, then clarify with egg and a little limewater, skim foam, and strain. Once drop-tested ready, pour into a threaded tub, leave still for days, then pour off syrup and dry the crystals.')
           },
