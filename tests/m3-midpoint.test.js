@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { load } = require('./helpers');
+const { mountHtmlWidget } = require('./html-widget');
 
 const ID = 'm3-midpoint';
 const WIDGET = 'm3-midpoint/find-midpoint';
@@ -86,7 +87,7 @@ test('m3-midpoint: numeric answers, summary.links, and connect SVG bridges', () 
 test('m3-midpoint: version >= 2 and Rule 91 SVG text fits boxes', () => {
   const { KL } = load({ lessons: [ID] });
   const L = KL.lessons[ID];
-  assert.equal(L.version, 2);
+  assert.equal(L.version, 3);
   function checkSvg(svg) {
     const num = (s, k) => {
       const m = s.match(new RegExp(k + '="([\\d.]+)"'));
@@ -122,4 +123,32 @@ test('m3-midpoint: version >= 2 and Rule 91 SVG text fits boxes', () => {
   })(L);
   assert.ok(svgs.length > 0);
   for (const s of svgs) assert.deepEqual(checkSvg(s), []);
+});
+
+test('m3-midpoint: every explore task reaches ctx.done once, only after the child moves or lifts M', () => {
+  const { KL } = load({ lessons: [ID] });
+  const open = () => mountHtmlWidget(KL.widgets[WIDGET]);
+
+  const w = open();
+  assert.deepEqual(w.calls, [], 'mounting reports nothing, although M starts between A and B');
+  w.press('data-seg', 1).press('data-seg', 2).press('data-seg', 0);
+  assert.deepEqual(w.calls, [], 'changing the segment only is not placing M');
+
+  w.press('data-move', 1);
+  assert.deepEqual(w.calls, ['t-between']);
+  w.press('data-move', 1, 2);
+  assert.deepEqual(w.calls, ['t-between'], 'M at 4 cm is not the midpoint yet');
+  w.press('data-move', 1);
+  assert.deepEqual(w.calls, ['t-between', 't-mid8']);
+  w.press('data-seg', 1).press('data-move', 1, 3);
+  assert.deepEqual(w.calls, ['t-between', 't-mid8'], 'M at 8 cm is not the midpoint of CD');
+  w.press('data-move', 1);
+  assert.deepEqual(w.calls, ['t-between', 't-mid8', 't-mid12']);
+  w.press('data-col', 1);
+  assert.deepEqual(w.calls, ['t-between', 't-mid8', 't-mid12', 't-off']);
+  w.press('data-col', 1).press('data-move', -1).press('data-move', 1);
+  assert.deepEqual(w.calls, Array.from(KL.lessons[ID].steps.explore.tasks, (t) => t.id), 'all lesson tasks, each once');
+
+  assert.deepEqual(open().press('data-move', -1).calls, ['t-off'], 'M on A itself is not between A and B');
+  assert.deepEqual(open().press('data-seg', 2).press('data-move', 1, 2).calls, [], 'EF has no task');
 });
