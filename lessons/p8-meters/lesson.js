@@ -1,4 +1,10 @@
 /* [Gemini] Lô LO-2 — KHTN 8 KNTT, Chương V Bài 24–25 (Cường độ dòng điện và hiệu điện thế). Tự soạn 100%. */
+/* v3 (26/12/2026). Nguồn đã mở đọc ngày 26/12/2026, chỉ lấy ý, viết lại:
+ * - OpenStax, College Physics 2e, §21.4 DC Voltmeters and Ammeters, https://openstax.org/books/college-physics-2e/pages/21-4-dc-voltmeters-and-ammeters
+ *   (vôn kế mắc song song và cản dòng điện nhiều hơn hẳn vật cần đo; ampe kế mắc nối tiếp và cản rất ít; ampe kế mắc song song thì dòng điện lớn hơn, có thể hỏng).
+ * - Wikipedia, Multimeter, https://en.wikipedia.org/wiki/Multimeter (một máy đo cả vôn lẫn ampe; để nhầm chế độ đo ampe rồi nối vào nguồn thì máy dễ hỏng).
+ * - SGK KHTN 8, Bài 1, 24, 25: nguồn dưới 40 V, mức 70 mA, 220 V, dòng điện vào chốt dương ra chốt âm, chọn thang đo.
+ * Số đo trong trò chơi và 0,3 A trong hình là số giả sử. */
 (function (root) {
   'use strict';
   var T = root.KL.svg.t, card = root.KL.svg.card;
@@ -43,20 +49,69 @@
     262
   );
 
-  /* 2. Why chain 1: ammeter in series, voltmeter in parallel with the lamp */
-  var picMeters = card(
-    '<rect x="14" y="14" width="180" height="196" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>' +
-    wire('M95,170 H34 V84 H51 M89,84 H126 M162,84 H176 V170 H113') + symbolMeter(70, 84, 'A', '#1d4ed8') + sign(42, 72, '+') + sign(101, 72, '−') +
-    symbolLamp(144, 84, '#fde68a') + symbolCell(104, 170) + sign(78, 160, '+') + sign(130, 160, '−') +
-    label(104, 238, 'Nối tiếp', 'In series', '#1e3a8a') +
-    '<rect x="206" y="14" width="180" height="196" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
-    wire('M287,170 H226 V104 H278 M314,104 H366 V170 H305') + wire('M246,104 V44 H277 M315,44 H346 V104', 'branch') + symbolMeter(296, 44, 'V', '#047857') + sign(263, 36, '+') + sign(329, 36, '−') +
-    symbolLamp(296, 104, '#fde68a') + symbolCell(296, 170) + sign(270, 160, '+') + sign(322, 160, '−') +
-    label(296, 238, 'Song song', 'In parallel', '#065f46'),
+  /* 2. Why: ammeter in series, voltmeter in parallel. One big loop each; + of the meter toward the + of the cell */
+  function flow(d) { return '<path class="flow" d="' + d + '" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  var picAmmeter = card(
+    wire('M191,180 H50 V70 H101 M139,70 H262 M298,70 H350 V180 H209') + symbolMeter(120, 70, 'A', '#1d4ed8') + sign(84, 60, '+') + sign(156, 60, '−') +
+    symbolLamp(280, 70, '#fde68a') + symbolCell(200, 180) + sign(170, 170, '+') + sign(230, 170, '−') +
+    flow('M44,132 L50,120 L56,132 M200,63 L212,70 L200,77 M344,120 L350,132 L356,120') +
+    label(200, 226, 'Nối tiếp', 'In series', '#1e3a8a'),
+    256
+  );
+  var picVoltmeter = card(
+    wire('M191,190 H50 V110 H182 M218,110 H350 V190 H209') + wire('M130,110 V44 H181 M219,44 H270 V110', 'branch') + symbolMeter(200, 44, 'V', '#047857') + sign(162, 34, '+') + sign(238, 34, '−') +
+    symbolLamp(200, 110, '#fde68a') + symbolCell(200, 190) + sign(170, 180, '+') + sign(230, 180, '−') +
+    node(130, 110) + node(270, 110) + label(200, 236, 'Song song', 'In parallel', '#065f46'),
+    266
+  );
+
+  /* 2b. Voltmeter: beside the lamp it lets almost nothing through; inside the loop the lamp goes dark */
+  var picStrongHold = card(
+    '<rect x="14" y="14" width="180" height="196" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
+    wire('M95,176 H34 V110 H86 M122,110 H174 V176 H113') + wire('M54,110 V50 H85 M123,50 H154 V110', 'branch') + symbolMeter(104, 50, 'V', '#047857') +
+    symbolLamp(104, 110, '#facc15') + symbolCell(104, 176) + label(104, 238, 'Đèn sáng', 'Lamp on', '#065f46') +
+    '<rect x="206" y="14" width="180" height="196" rx="12" fill="#fff" stroke="#b91c1c" stroke-width="2"/>' +
+    wire('M287,176 H226 V80 H241 M279,80 H312 M348,80 H366 V176 H305') + symbolMeter(260, 80, 'V', '#047857') +
+    symbolLamp(330, 80, '#e2e8f0') + symbolCell(296, 176) + label(296, 238, 'Đèn tắt', 'Lamp off', '#b91c1c'),
+    268
+  );
+
+  /* 2c. Ammeter straight across a cell: short circuit, crossed out */
+  var picShort = card(
+    '<rect x="150" y="136" width="96" height="44" rx="6" fill="#fdba74" stroke="#9a3412" stroke-width="3"/><rect x="246" y="148" width="10" height="20" fill="#9a3412"/>' +
+    sign(226, 166, '+') + sign(172, 166, '−') +
+    '<path class="hot" d="M150,158 H80 V62 H181 M219,62 H320 V158 H256" fill="none" stroke="#dc2626" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' + symbolMeter(200, 62, 'A', '#1d4ed8') +
+    '<path class="heat" d="M56,84 q-8,8 0,16 q8,8 0,16 M344,84 q-8,8 0,16 q8,8 0,16 M120,24 q-8,8 0,16 M280,24 q-8,8 0,16" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>' +
+    '<path class="no" d="M182,92 L218,128 M218,92 L182,128" fill="none" stroke="#b91c1c" stroke-width="7" stroke-linecap="round"/>' +
+    label(200, 220, 'Đoản mạch: cấm nối', 'Short circuit: never do this', '#b91c1c'),
+    250
+  );
+
+  /* 2d. Current in at +, out at − */
+  var picTerminals = card(
+    '<rect x="120" y="22" width="160" height="150" rx="14" fill="#fff" stroke="#1d4ed8" stroke-width="3"/>' +
+    '<path d="M148,96 Q200,30 252,96" fill="none" stroke="' + INK + '" stroke-width="3"/><path d="M200,104 L226,66" fill="none" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>' + label(168, 118, 'A', 'A', '#1d4ed8') +
+    wire('M20,146 H146') + wire('M254,146 H380') + '<circle class="post" cx="152" cy="146" r="8" fill="#dc2626"/><circle class="post" cx="248" cy="146" r="8" fill="#0f172a"/>' +
+    sign(180, 154, '+') + sign(220, 154, '−') + flow('M64,138 L78,146 L64,154 M320,138 L334,146 L320,154') +
+    label(66, 208, 'Đi vào', 'In', '#1d4ed8') + label(334, 208, 'Đi ra', 'Out', '#1d4ed8'),
+    240
+  );
+
+  /* 2e. Multimeter: one knob, V or A, and the ranges */
+  function mark(deg) { var c = root.KL.svg.onCircle(200, 158, 44, deg), e = root.KL.svg.onCircle(200, 158, 52, deg); return '<path d="M' + c.x + ',' + c.y + ' L' + e.x + ',' + e.y + '" stroke="#fff" stroke-width="3" fill="none"/>'; }
+  var knob = root.KL.svg.onCircle(200, 158, 30, -45);
+  var picMulti = card(
+    '<rect x="100" y="14" width="200" height="226" rx="18" fill="#334155"/><rect x="124" y="30" width="152" height="50" rx="8" fill="#d9f99d" stroke="#0f172a" stroke-width="2"/>' +
+    label(200, 64, '12 V', '12 V', '#14532d', 26) +
+    '<circle cx="200" cy="158" r="38" fill="#0f172a"/><path class="knob" d="M200,158 L' + knob.x + ',' + knob.y + '" stroke="#facc15" stroke-width="7" stroke-linecap="round" fill="none"/>' + [-45, 45].map(mark).join('') +
+    label(136, 128, 'V', 'V', '#fff', 26) + label(264, 128, 'A', 'A', '#fff', 26) +
+    '<path d="M170,226 Q170,262 60,250 L40,190" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/><path d="M230,226 Q230,262 340,250 L360,190" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M40,190 L30,150" fill="none" stroke="#0f172a" stroke-width="11" stroke-linecap="round"/><path d="M360,190 L370,150" fill="none" stroke="#dc2626" stroke-width="11" stroke-linecap="round"/>' +
+    '<circle cx="170" cy="222" r="7" fill="#0f172a" stroke="#fff" stroke-width="2"/><circle cx="230" cy="222" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"/>',
     272
   );
 
-  /* 3. Why chain 2: the same current everywhere in an unbranched loop */
+  /* 3. Key point 3: the same current everywhere in an unbranched loop */
   var picSameCurrent = card(
     wire('M44,96 V40 H182 M218,40 H356 V176 H44 V114') + wire('M28,96 H60', 'cell') + minusPlate('M35,114 H53') + sign(76, 98, '+') + sign(76, 132, '−') +
     symbolLamp(200, 40, '#fde68a') +
@@ -68,13 +123,15 @@
 
   /* 4. Summary map */
   var picSummary = card(
-    '<rect x="14" y="14" width="180" height="244" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>' +
-    label(104, 44, 'Cường độ', 'Current', '#1e3a8a') + label(104, 102, 'I (A, mA)', 'I (A, mA)', '#1d4ed8') + label(104, 138, '1 A = 1 000 mA', '1 A = 1 000 mA') +
-    label(104, 174, 'Ampe kế', 'Ammeter', '#1e3a8a') + label(104, 224, 'nối tiếp', 'in series', '#1e3a8a') +
-    '<rect x="206" y="14" width="180" height="244" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
-    label(296, 44, 'Hiệu điện thế', 'Voltage', '#065f46') + label(296, 102, 'U (V, mV, kV)', 'U (V, mV, kV)', '#047857') + label(296, 138, '1 kV = 1 000 V', '1 kV = 1 000 V') +
-    label(296, 174, 'Vôn kế', 'Voltmeter', '#065f46') + label(296, 224, 'song song', 'in parallel', '#065f46'),
-    272
+    '<rect x="14" y="14" width="162" height="196" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>' +
+    label(95, 42, 'Cường độ', 'Current', '#1e3a8a') + label(95, 96, 'I (A, mA)', 'I (A, mA)', '#1d4ed8') +
+    label(95, 132, 'Ampe kế', 'Ammeter', '#1e3a8a') + label(95, 180, 'nối tiếp', 'in series', '#1e3a8a') +
+    '<rect x="188" y="14" width="198" height="196" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
+    label(287, 42, 'Hiệu điện thế', 'Voltage', '#065f46') + label(287, 96, 'U (V, mV, kV)', 'U (V, mV, kV)', '#047857') +
+    label(287, 132, 'Vôn kế', 'Voltmeter', '#065f46') + label(287, 180, 'song song', 'in parallel', '#065f46') +
+    '<rect x="60" y="222" width="280" height="152" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>' +
+    label(200, 248, '1 A = 1 000 mA', '1 A = 1,000 mA') + label(200, 295, '1 V = 1 000 mV', '1 V = 1,000 mV') + label(200, 342, '1 kV = 1 000 V', '1 kV = 1,000 V'),
+    388
   );
 
   /* 5. Check: M - lamp 1 - N - lamp 2 - P in one closed loop */
@@ -95,7 +152,7 @@
 
   root.KL.registerLesson({
     id: 'p8-meters',
-    version: 2,
+    version: 3,
     minutes: 25,
     summary: {
       vi: 'Vì sao dùng ampe kế phải mắc nối tiếp, còn vôn kế lại mắc song song, và số ghi trên pin nói lên điều gì?',
@@ -125,42 +182,42 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Một bóng đèn nhỏ ghi 4,5 V. Nối với một pin 1,5 V, đèn chỉ sáng mờ. Nối với bộ ba pin 4,5 V, đèn sáng rõ.',
+          vi: 'Một bóng đèn nhỏ ghi 4,5 V. Nối với một pin 1,5 V, đèn chỉ sáng mờ. Nối với bộ ba pin 4,5 V, đèn sáng rõ.',
           en: 'A small lamp is marked 4.5 V. On one 1.5 V cell it glows dimly. On a 4.5 V pack of three cells it shines brightly.'
         },
         prompt: {
-          vi: 'Khi thay một pin 1,5 V bằng bộ pin 4,5 V, điều gì làm đèn sáng hơn?',
-          en: 'When one 1.5 V cell is replaced by the 4.5 V pack, what makes the lamp brighter?'
+          vi: 'Vẫn là bóng đèn ấy. Vì sao lắp bộ ba pin vào thì đèn sáng hơn?',
+          en: 'It is still the same lamp. Why does it shine brighter with the pack of three cells?'
         },
         figure: {
           svg: picHook,
           alt: {
-            vi: 'Cùng một bóng đèn: sáng mờ với một pin 1,5 V, sáng rõ với ba pin 4,5 V.',
+            vi: 'Cùng một bóng đèn: sáng mờ với một pin 1,5 V, sáng rõ với ba pin 4,5 V.',
             en: 'The same lamp: dim on one 1.5 V cell, bright on three cells giving 4.5 V.'
           }
         },
         options: [
-          { text: { vi: 'Hiệu điện thế tăng làm cường độ dòng điện tăng', en: 'Higher voltage drives a stronger electric current' } },
-          { text: { vi: 'Chỉ hiệu điện thế tăng, dòng điện vẫn như cũ', en: 'Only the voltage rises; the current stays the same' } },
-          { text: { vi: 'Chỉ dòng điện tăng, hiệu điện thế vẫn như cũ', en: 'Only the current rises; the voltage stays the same' } }
+          { text: { vi: 'Bộ ba pin đẩy dòng điện qua đèn mạnh hơn', en: 'The three cells push a stronger current through it' } },
+          { text: { vi: 'Dòng điện vẫn thế, chỉ là pin lâu hết hơn', en: 'The current is the same, the cells just last longer' } },
+          { text: { vi: 'Ba pin thay phiên nhau nên pin nào cũng khoẻ', en: 'The three cells take turns, so each one stays fresh' } }
         ],
         answer: 0,
         reveal: {
-          vi: 'Số vôn (V) cho biết hiệu điện thế, tức khả năng sinh ra dòng điện của nguồn. Với cùng một bóng đèn, hiệu điện thế lớn hơn tạo ra dòng điện lớn hơn nên đèn sáng hơn.',
-          en: 'Volts (V) tell the voltage: the source’s ability to drive a current. For the same lamp, a higher voltage drives a larger current, so the lamp is brighter.'
+          vi: 'Số vôn (V) ghi trên pin là **hiệu điện thế**, còn gọi là điện áp. Nó cho biết nguồn có khả năng sinh ra dòng điện mạnh tới đâu. Cùng một bóng đèn, nguồn 4,5 V tạo ra dòng điện lớn hơn nguồn 1,5 V nên đèn sáng hơn.',
+          en: 'The volts (V) on a cell tell its **voltage**: how strong a current the source can drive. Through the same lamp, 4.5 V drives a larger current than 1.5 V, so the lamp is brighter.'
         }
       },
       explore: {
         intro: {
-          vi: 'Chọn đồng hồ, cách mắc và nguồn điện. Sau đó đóng công tắc, quan sát bóng đèn và kim đồng hồ.',
-          en: 'Choose the meter, the connection and the source. Then close the switch and watch the lamp and the needle.'
+          vi: 'Có hai trò, mỗi trò 6 câu. Mỗi câu chỉ tính lần đoán đầu tiên. Đoán sai thì con đoán đúng một câu mới rồi quay lại. Đúng đủ 4 câu trong một trò thì nhiệm vụ của trò đó mới được tính.',
+          en: 'There are two games with 6 questions each. Only your first guess counts. If you miss, get a new question right, then come back. The tasks of a game count once you have 4 right in that game.'
         },
         widget: 'p8-meters/meter-lab',
         tasks: [
-          { id: 't-ammeter-series', text: { vi: 'Mắc ampe kế (A) nối tiếp, đóng công tắc rồi đọc số.', en: 'Connect the ammeter (A) in series, close the switch and read it.' }, auto: true },
-          { id: 't-voltmeter-parallel', text: { vi: 'Đổi sang vôn kế (V), mắc song song với đèn rồi đóng công tắc.', en: 'Change to the voltmeter (V), connect it in parallel with the lamp, then close the switch.' }, auto: true },
-          { id: 't-voltage-6', text: { vi: 'Khi đồng hồ mắc đúng cách, tăng nguồn lên 4,5 V rồi đóng công tắc.', en: 'With the meter connected properly, raise the source to 4.5 V, then close the switch.' }, auto: true },
-          { id: 't-wrong-place', text: { vi: 'Chỉ trong mô phỏng: mắc sai cách, để vôn kế nối tiếp, rồi đóng công tắc xem bóng đèn.', en: 'Only in the simulator: make a wrong setup with the voltmeter in series, then close the switch and watch the lamp.' }, auto: true }
+          { id: 't-ammeter-series', text: { vi: 'Trò 1: đoán đúng 2 câu đặt ampe kế (Ampe 1, 2, 3).', en: 'Game 1: guess 2 ammeter questions right (Amps 1, 2, 3).' }, auto: true },
+          { id: 't-voltmeter-parallel', text: { vi: 'Trò 1: đoán đúng 2 câu đặt vôn kế (Vôn 1, 2, 3).', en: 'Game 1: guess 2 voltmeter questions right (Volts 1, 2, 3).' }, auto: true },
+          { id: 't-voltage-6', text: { vi: 'Trò 2: đoán đúng 2 câu về kim đồng hồ (Số chỉ 1, 2, 3).', en: 'Game 2: guess 2 needle questions right (Reading 1, 2, 3).' }, auto: true },
+          { id: 't-wrong-place', text: { vi: 'Trò 2: đoán đúng 2 câu mắc nhầm (Nhầm 1, 2, 3). Chỉ xem trong mô phỏng, không thử thật.', en: 'Game 2: guess 2 wrong setups right (Mix-up 1, 2, 3). Simulator only, never for real.' }, auto: true }
         ]
       },
       why: {
@@ -169,39 +226,23 @@
             type: 'chain',
             items: [
               {
-                text: { vi: 'Ampe kế mắc nối tiếp đo cường độ I (A, mA). Vôn kế mắc song song đo hiệu điện thế U (V).', en: 'Ammeter in series measures current I (A, mA). Voltmeter in parallel measures voltage U (V).' },
-                alt: { vi: 'Hai mạch điện: ampe kế nối tiếp với đèn, vôn kế song song với đèn; chốt dương của đồng hồ ở phía cực dương của nguồn.', en: 'Two circuits: an ammeter in series with a lamp, a voltmeter in parallel with a lamp; the plus terminal of each meter faces the plus pole of the source.' },
-                svg: picMeters
+                text: { vi: 'Ampe kế chỉ đo dòng điện chạy qua nó: cường độ I, đơn vị ampe (A). Vì vậy phải mắc **nối tiếp** với đèn.', en: 'An ammeter only measures the current passing through it: I, in amperes (A). So it must stand **in series** with the lamp.' },
+                alt: { vi: 'Một vòng mạch: dòng điện từ cực dương của pin qua ampe kế, qua đèn rồi về cực âm.', en: 'One loop: the current leaves the plus pole of the cell, passes the ammeter, then the lamp, and returns to the minus pole.' },
+                svg: picAmmeter
               },
               {
-                text: { vi: 'Trong mạch nối tiếp không rẽ nhánh, cường độ dòng điện như nhau ở mọi điểm: đèn không "ăn bớt" dòng điện.', en: 'In an unbranched series loop, current is the same at every point: bulbs do not consume current.' },
-                alt: { vi: 'Mạch nối tiếp có mũi tên chiều dòng điện và giá trị 0,3 A như nhau quanh vòng dây.', en: 'Series loop showing current arrows and the same 0.3 A value around the entire wire.' },
-                svg: picSameCurrent
+                text: { vi: 'Vôn kế so hai điểm: hiệu điện thế U, đơn vị vôn (V). Nối hai chốt vào hai đầu đèn là mắc **song song**.', en: 'A voltmeter compares two points: the voltage U, in volts (V). Joining its terminals to both ends of the lamp is **in parallel**.' },
+                alt: { vi: 'Vôn kế nằm trên một nhánh riêng, hai chốt nối vào hai đầu đèn.', en: 'The voltmeter is on its own branch, its terminals joined to the two ends of the lamp.' },
+                svg: picVoltmeter
               }
             ]
           },
           {
             type: 'callout',
-            kind: 'warning',
-            text: {
-              vi: '**An toàn điện:** Chỉ dùng pin dưới 40 V (ở đây 1,5–4,5 V); trên 40 V có thể gây dòng điện quá 70 mA qua cơ thể, cấm thử ổ cắm 220 V và cấm nối ampe kế thẳng vào pin.',
-              en: '**Electrical safety:** Use only batteries under 40 V (here 1.5–4.5 V); over 40 V can send more than 70 mA through the body. Never test 220 V outlets or wire an ammeter across a battery.'
-            }
-          },
-          {
-            type: 'callout',
             kind: 'myth',
             text: {
-              vi: '**Dòng điện chảy qua bóng đèn bị đèn "dùng hết" nên ra khỏi đèn yếu đi.** Sai. Dòng điện trong mạch nối tiếp có cường độ như nhau ở mọi điểm; bóng đèn chỉ chuyển năng lượng điện thành ánh sáng và nhiệt.',
-              en: '**Current gets used up inside the bulb and exits weaker.** Wrong. Current is identical at every point in a series loop; the bulb converts electrical energy into light and heat.'
-            }
-          },
-          {
-            type: 'callout',
-            kind: 'tip',
-            text: {
-              vi: 'Trước khi đo, xem **giới hạn đo** (số lớn nhất trên mặt đồng hồ) và **độ chia nhỏ nhất** (khoảng cách giữa hai vạch liền nhau). Kim không được vượt giới hạn đo.',
-              en: 'Before measuring, check the **range** (the largest value on the scale) and the **smallest division** (the step between neighbouring marks). The needle must never pass the range.'
+              vi: '**Đèn “dùng hết” dòng điện.** Không. Trong mạch không rẽ nhánh, dòng điện trước và sau đèn bằng nhau. Đèn chỉ lấy năng lượng của nó.',
+              en: '**The lamp “uses up” current.** No. In a loop with no branches, the current before and after the lamp is equal. The lamp only takes energy from it.'
             }
           },
           {
@@ -235,6 +276,47 @@
                 }
               ]
             }
+          },
+          {
+            type: 'chain',
+            items: [
+              {
+                text: { vi: 'Vôn kế cản dòng điện rất mạnh. Mắc song song, nó gần như không lấy bớt gì. Chen vào vòng mạch thì đèn tắt.', en: 'A voltmeter holds back current strongly. In parallel, it takes almost none. Put into the loop, it makes the lamp go dark.' },
+                alt: { vi: 'Hai mạch: vôn kế mắc song song thì đèn sáng, vôn kế chen vào vòng mạch thì đèn tắt.', en: 'Two circuits: with the voltmeter in parallel the lamp is on; with the voltmeter inside the loop the lamp is off.' },
+                svg: picStrongHold
+              },
+              {
+                text: { vi: 'Ampe kế thì gần như không cản. Nối thẳng hai cực pin là **đoản mạch**: dòng điện vọt lên, dây nóng, đồng hồ hỏng.', en: 'An ammeter hardly holds back current. Straight across a cell it makes a **short circuit**: huge current, hot wires, a broken meter.' },
+                alt: { vi: 'Ampe kế nối thẳng vào hai cực pin, dây nóng đỏ, có dấu gạch chéo cấm.', en: 'An ammeter wired straight to both poles of a cell, wires glowing hot, with a cross that forbids it.' },
+                svg: picShort
+              },
+              {
+                text: { vi: 'Dòng điện phải đi vào chốt (+) và ra ở chốt (−) của ampe kế. Nối ngược thì kim quay lùi.', en: 'Current must enter an ammeter at (+) and leave at (−). Joined the other way round, the needle turns backwards.' },
+                alt: { vi: 'Mặt ampe kế có hai chốt: dòng điện đi vào chốt cộng màu đỏ, đi ra ở chốt trừ màu đen.', en: 'An ammeter with two terminals: current enters the red plus terminal and leaves the black minus terminal.' },
+                svg: picTerminals
+              },
+              {
+                text: { vi: 'Đồng hồ vạn năng gộp vôn kế và ampe kế. Thợ điện chọn loại đo và giới hạn đo lớn hơn số cần đo.', en: 'A multimeter is a voltmeter and an ammeter in one. An electrician sets what to measure, then a range larger than the value expected.' },
+                alt: { vi: 'Đồng hồ vạn năng có màn hình ghi 12 V, núm vặn đang chỉ chữ V, hai đầu đo màu đen và đỏ.', en: 'A multimeter showing 12 V, its knob on V, with a black and a red probe.' },
+                svg: picMulti
+              }
+            ]
+          },
+          {
+            type: 'callout',
+            kind: 'tip',
+            text: {
+              vi: 'Mặt đồng hồ có hai điều cần xem: **giới hạn đo** là số lớn nhất, **độ chia nhỏ nhất** là khoảng giữa hai vạch liền nhau.',
+              en: 'Check two things on the dial: the **range** is the largest value, the **smallest division** is the step between neighbouring marks.'
+            }
+          },
+          {
+            type: 'callout',
+            kind: 'warning',
+            text: {
+              vi: '**An toàn điện:** Con chỉ thử với pin, nguồn phải dưới 40 V. Trên mức đó, dòng điện qua người có thể quá 70 mA. Không đo ổ cắm 220 V.',
+              en: '**Electrical safety:** Only test with batteries, under 40 V. Above that, more than 70 mA can pass through the body. Never measure a 220 V outlet.'
+            }
           }
         ]
       },
@@ -247,9 +329,9 @@
           }
         },
         keyPoints: [
-          { text: { vi: 'Ampe kế mắc nối tiếp đo cường độ I (đơn vị A, mA).', en: 'Ammeter in series measures current I (in A or mA).' }, svg: picMeters, alt: { vi: 'Sơ đồ mắc ampe kế nối tiếp và vôn kế song song.', en: 'Ammeter in series and voltmeter in parallel.' } },
-          { text: { vi: 'Vôn kế mắc song song đo hiệu điện thế U (V, mV, kV).', en: 'Voltmeter in parallel measures voltage U (V, mV, kV).' }, svg: picHook, alt: { vi: 'Đèn sáng mờ ở 1,5 V và sáng rõ ở 4,5 V.', en: 'Dim lamp at 1.5 V and bright lamp at 4.5 V.' } },
-          { text: { vi: 'Mạch nối tiếp có dòng điện trước và sau đèn bằng nhau.', en: 'In a series loop, current before and after the bulb is equal.' }, svg: picSameCurrent, alt: { vi: 'Mạch nối tiếp có dòng 0,3 A như nhau quanh vòng dây.', en: 'Series loop with uniform 0.3 A current around the wire.' } }
+          { text: { vi: 'Ampe kế mắc nối tiếp đo cường độ I (đơn vị A, mA).', en: 'Ammeter in series measures current I (in A or mA).' }, svg: picAmmeter, alt: { vi: 'Ampe kế và đèn nằm trên cùng một vòng mạch.', en: 'An ammeter and a lamp in one loop.' } },
+          { text: { vi: 'Vôn kế mắc song song đo hiệu điện thế U (V, mV, kV).', en: 'Voltmeter in parallel measures voltage U (V, mV, kV).' }, svg: picVoltmeter, alt: { vi: 'Vôn kế nối vào hai đầu đèn.', en: 'A voltmeter joined to both ends of a lamp.' } },
+          { text: { vi: 'Mạch nối tiếp có dòng điện trước và sau đèn bằng nhau.', en: 'In a series loop, current before and after the bulb is equal.' }, svg: picSameCurrent, alt: { vi: 'Mạch nối tiếp có dòng 0,3 A như nhau quanh vòng dây.', en: 'Series loop with uniform 0.3 A current around the wire.' } }
         ],
         links: [
           {
@@ -304,26 +386,26 @@
             type: 'mcq',
             kind: 'compute',
             prompt: {
-              vi: 'Dòng điện qua một bóng đèn pin có cường độ I = 0,25 A. Đổi sang miliampe (mA) được bao nhiêu?',
+              vi: 'Dòng điện qua một bóng đèn pin có cường độ I = 0,25 A. Đổi sang miliampe (mA) được bao nhiêu?',
               en: 'The current through a flashlight bulb is I = 0.25 A. How much is that in milliamperes (mA)?'
             },
             explain: {
-              vi: 'Vì 1 A = 1 000 mA nên 0,25 A = 0,25 × 1 000 mA = 250 mA.',
-              en: 'Since 1 A = 1 000 mA, 0.25 A = 0.25 × 1 000 mA = 250 mA.'
+              vi: 'Vì 1 A = 1 000 mA nên 0,25 A = 0,25 × 1 000 mA = 250 mA.',
+              en: 'Since 1 A = 1,000 mA, 0.25 A = 0.25 × 1,000 mA = 250 mA.'
             },
             options: [
               {
-                text: { vi: '250 mA', en: '250 mA' },
-                feedback: { vi: 'Chính xác: nhân 0,25 với 1 000 ta được 250 mA.', en: 'Correct: multiplying 0.25 by 1 000 gives 250 mA.' },
+                text: { vi: '250 mA', en: '250 mA' },
+                feedback: { vi: 'Nhân 0,25 với 1 000 ta được 250 mA.', en: 'Multiplying 0.25 by 1,000 gives 250 mA.' },
                 correct: true
               },
               {
-                text: { vi: '25 mA', en: '25 mA' },
-                feedback: { vi: '1 A bằng 1 000 mA chứ không phải 100 mA.', en: '1 A equals 1 000 mA, not 100 mA.' }
+                text: { vi: '25 mA', en: '25 mA' },
+                feedback: { vi: '1 A bằng 1 000 mA chứ không phải 100 mA.', en: '1 A equals 1,000 mA, not 100 mA.' }
               },
               {
-                text: { vi: '2 500 mA', en: '2 500 mA' },
-                feedback: { vi: '2 500 mA bằng 2,5 A, lớn gấp 10 lần 0,25 A.', en: '2 500 mA equals 2.5 A, ten times larger than 0.25 A.' }
+                text: { vi: '2 500 mA', en: '2,500 mA' },
+                feedback: { vi: '2 500 mA bằng 2,5 A, lớn gấp 10 lần 0,25 A.', en: '2,500 mA equals 2.5 A, ten times larger than 0.25 A.' }
               }
             ]
           },
@@ -331,7 +413,7 @@
             id: 'p8me-p3',
             type: 'mcq',
             kind: 'find-error',
-            prompt: { vi: 'Muốn biết pin 9 V còn tốt không, Bình định nối thẳng ampe kế vào hai cực pin. Thầy giáo ngăn lại ngay. Bình cần sửa thế nào?', en: 'To check whether a 9 V battery is still good, Binh is about to wire an ammeter straight across it. The teacher stops him at once. What should he change?' },
+            prompt: { vi: 'Muốn biết pin 9 V còn tốt không, Bình định nối thẳng ampe kế vào hai cực pin. Thầy giáo ngăn lại ngay. Bình cần sửa thế nào?', en: 'To check whether a 9 V battery is still good, Binh is about to wire an ammeter straight across it. The teacher stops him at once. What should he change?' },
             explain: { vi: 'Không bao giờ nối ampe kế thẳng vào hai cực nguồn điện: dòng điện quá lớn làm nóng dây, hỏng ampe kế và pin. Kiểm tra pin thì dùng vôn kế, có thầy cô bên cạnh.', en: 'Never wire an ammeter straight across a source: the huge current heats the wires and damages the meter and the battery. To check a battery use a voltmeter, with a teacher present.' },
             options: [
                 {
@@ -353,20 +435,20 @@
             id: 'p8me-p4',
             type: 'mcq',
             kind: 'what-if',
-            prompt: { vi: 'Hai đèn khác loại mắc nối tiếp, Đ1 sáng hơn Đ2. Ampe kế đặt cạnh Đ1 chỉ 0,4 A. Dời ampe kế sang cạnh Đ2 thì số chỉ thế nào?', en: 'Two different lamps are in series, and L1 is brighter than L2. An ammeter next to L1 reads 0.4 A. What does it read when moved next to L2?' },
+            prompt: { vi: 'Hai đèn khác loại mắc nối tiếp, Đ1 sáng hơn Đ2. Ampe kế đặt cạnh Đ1 chỉ 0,4 A. Dời ampe kế sang cạnh Đ2 thì số chỉ thế nào?', en: 'Two different lamps are in series, and L1 is brighter than L2. An ammeter next to L1 reads 0.4 A. What does it read when moved next to L2?' },
             explain: { vi: 'Trong mạch nối tiếp, cường độ dòng điện như nhau ở mọi chỗ. Độ sáng còn tuỳ loại đèn, nên không suy ra cường độ dòng điện chỉ từ độ sáng.', en: 'In a series circuit the current is the same everywhere. Brightness also depends on the type of lamp, so you cannot judge current from brightness alone.' },
             options: [
                 {
-                  text: { vi: 'Vẫn chỉ 0,4 A', en: 'Still 0.4 A' },
+                  text: { vi: 'Vẫn chỉ 0,4 A', en: 'Still 0.4 A' },
                   feedback: { vi: 'Hai đèn nằm trên cùng một vòng không rẽ nhánh nên dòng điện qua hai đèn như nhau.', en: 'Both lamps are on one loop with no branches, so the same current passes through both.' },
                   correct: true
                 },
                 {
-                  text: { vi: 'Nhỏ hơn 0,4 A', en: 'Below 0.4 A' },
+                  text: { vi: 'Nhỏ hơn 0,4 A', en: 'Below 0.4 A' },
                   feedback: { vi: 'Đ2 sáng yếu hơn vì khác loại đèn, không phải vì dòng điện qua nó nhỏ hơn.', en: 'L2 is dimmer because it is a different type of lamp, not because less current passes through it.' }
                 },
                 {
-                  text: { vi: 'Lớn hơn 0,4 A', en: 'Above 0.4 A' },
+                  text: { vi: 'Lớn hơn 0,4 A', en: 'Above 0.4 A' },
                   feedback: { vi: 'Không có nhánh nào đưa thêm dòng điện vào chỗ Đ2.', en: 'No branch brings extra current to L2.' }
                 }
               ]
@@ -384,23 +466,23 @@
             type: 'mcq',
             kind: 'real-world',
             prompt: {
-              vi: 'Trên củ sạc điện thoại ghi "Output: 5 V – 2 A". Hai con số này cho biết điều gì?',
+              vi: 'Trên củ sạc điện thoại ghi "Output: 5 V – 2 A". Hai con số này cho biết điều gì?',
               en: 'A phone charger label reads "Output: 5 V – 2 A." What do these two numbers indicate?'
             },
-            explain: { vi: '5 V là hiệu điện thế ở đầu ra, 2 A (2 000 mA) là cường độ dòng điện lớn nhất củ sạc cấp được. Phía ổ cắm là 220 V: củ sạc và ổ cắm để người lớn xử lí.', en: '5 V is the output voltage; 2 A (2 000 mA) is the largest current it can supply. The wall side is 220 V, so adults handle the charger and the outlet.' },
+            explain: { vi: '5 V là hiệu điện thế ở đầu ra, 2 A (2 000 mA) là cường độ dòng điện lớn nhất củ sạc cấp được. Phía ổ cắm là 220 V: củ sạc và ổ cắm để người lớn xử lí.', en: '5 V is the output voltage; 2 A (2,000 mA) is the largest current it can supply. The wall side is 220 V, so adults handle the charger and the outlet.' },
             options: [
                 {
-                  text: { vi: 'Hiệu điện thế 5 V, dòng điện tối đa 2 A', en: 'Voltage 5 V, current up to 2 A' },
-                  feedback: { vi: 'V là đơn vị hiệu điện thế, A là đơn vị cường độ dòng điện. 2 A là mức lớn nhất củ sạc cấp được.', en: 'V is the unit of voltage and A the unit of current. 2 A is the most the charger can supply.' },
+                  text: { vi: 'Hiệu điện thế 5 V, dòng điện tối đa 2 A', en: 'Voltage 5 V, current up to 2 A' },
+                  feedback: { vi: 'V là đơn vị hiệu điện thế, A là đơn vị cường độ dòng điện. 2 A là mức lớn nhất củ sạc cấp được.', en: 'V is the unit of voltage and A the unit of current. 2 A is the most the charger can supply.' },
                   correct: true
                 },
                 {
-                  text: { vi: 'Hiệu điện thế 5 V, dòng điện luôn đúng 2 A', en: 'Voltage 5 V, current always 2 A' },
-                  feedback: { vi: '2 A là mức tối đa. Khi pin gần đầy, điện thoại thường nhận dòng điện nhỏ hơn.', en: '2 A is the maximum. A nearly full phone usually draws less current.' }
+                  text: { vi: 'Hiệu điện thế 5 V, dòng điện luôn đúng 2 A', en: 'Voltage 5 V, current always 2 A' },
+                  feedback: { vi: 'Khi pin gần đầy, điện thoại thường nhận dòng điện nhỏ hơn. Vậy chữ “luôn” có còn hợp không?', en: 'A nearly full phone usually draws less current. So does the word “always” still fit?' }
                 },
                 {
-                  text: { vi: 'Dòng điện 5 V, hiệu điện thế tối đa 2 A', en: 'Current 5 V, voltage up to 2 A' },
-                  feedback: { vi: 'Đổi nhầm đơn vị: V đo hiệu điện thế, A đo cường độ dòng điện.', en: 'The units are swapped: V is for voltage and A is for current.' }
+                  text: { vi: 'Dòng điện 5 V, hiệu điện thế tối đa 2 A', en: 'Current 5 V, voltage up to 2 A' },
+                  feedback: { vi: 'Con xem lại hai chữ V và A. Chữ nào là đơn vị ghi trên mặt ampe kế?', en: 'Look again at the letters V and A. Which one is the unit on an ammeter?' }
                 }
               ]
           },
@@ -408,21 +490,21 @@
             id: 'p8me-a2',
             type: 'mcq',
             kind: 'real-world',
-            prompt: { vi: 'Giả sử đèn xe đạp ghi "3,8 V – 0,3 A". Muốn đo dòng điện qua đèn khi sáng bình thường, chọn ampe kế nào?', en: 'Suppose a bicycle lamp is marked "3.8 V – 0.3 A". Which ammeter suits measuring the current when the lamp shines normally?' },
-            explain: { vi: 'Chọn giới hạn đo lớn hơn giá trị cần đo, rồi chọn độ chia đủ nhỏ. Đổi trước: 0,3 A = 300 mA.', en: 'Choose a range larger than the value, then a division small enough. Convert first: 0.3 A = 300 mA.' },
+            prompt: { vi: 'Giả sử đèn xe đạp ghi "3,8 V – 0,3 A". Muốn đo dòng điện qua đèn khi sáng bình thường, chọn ampe kế nào?', en: 'Suppose a bicycle lamp is marked "3.8 V – 0.3 A". Which ammeter suits measuring the current when the lamp shines normally?' },
+            explain: { vi: 'Chọn giới hạn đo lớn hơn giá trị cần đo, rồi chọn độ chia đủ nhỏ. Đổi trước: 0,3 A = 300 mA.', en: 'Choose a range larger than the value, then a division small enough. Convert first: 0.3 A = 300 mA.' },
             options: [
                 {
-                  text: { vi: 'Giới hạn đo 500 mA, độ chia nhỏ nhất 10 mA', en: 'Range 500 mA, smallest division 10 mA' },
-                  feedback: { vi: '0,3 A = 300 mA, nhỏ hơn 500 mA, và vạch chia 10 mA đủ nhỏ để đọc.', en: '0.3 A = 300 mA, below 500 mA, and 10 mA divisions are fine enough to read it.' },
+                  text: { vi: 'Giới hạn đo 500 mA, độ chia nhỏ nhất 10 mA', en: 'Range 500 mA, smallest division 10 mA' },
+                  feedback: { vi: '0,3 A = 300 mA, nhỏ hơn 500 mA, và vạch chia 10 mA đủ nhỏ để đọc.', en: '0.3 A = 300 mA, below 500 mA, and 10 mA divisions are fine enough to read it.' },
                   correct: true
                 },
                 {
-                  text: { vi: 'Giới hạn đo 200 mA, độ chia nhỏ nhất 5 mA', en: 'Range 200 mA, smallest division 5 mA' },
-                  feedback: { vi: 'Vạch chia nhỏ hơn, nhưng 300 mA vượt giới hạn đo 200 mA nên có thể hỏng ampe kế.', en: 'The divisions are finer, but 300 mA is over the 200 mA range and may damage the meter.' }
+                  text: { vi: 'Giới hạn đo 200 mA, độ chia nhỏ nhất 5 mA', en: 'Range 200 mA, smallest division 5 mA' },
+                  feedback: { vi: 'Vạch chia nhỏ hơn, nhưng 300 mA vượt giới hạn đo 200 mA nên có thể hỏng ampe kế.', en: 'The divisions are finer, but 300 mA is over the 200 mA range and may damage the meter.' }
                 },
                 {
-                  text: { vi: 'Giới hạn đo 10 A, độ chia nhỏ nhất 0,5 A', en: 'Range 10 A, smallest division 0.5 A' },
-                  feedback: { vi: 'Không quá giới hạn đo, nhưng 0,3 A còn nhỏ hơn một độ chia nên không đọc được chính xác.', en: 'It is within range, but 0.3 A is less than one division, so it cannot be read accurately.' }
+                  text: { vi: 'Giới hạn đo 10 A, độ chia nhỏ nhất 0,5 A', en: 'Range 10 A, smallest division 0.5 A' },
+                  feedback: { vi: 'Không quá giới hạn đo, nhưng 0,3 A còn nhỏ hơn một độ chia nên không đọc được chính xác.', en: 'It is within range, but 0.3 A is less than one division, so it cannot be read accurately.' }
                 }
               ]
           },
@@ -431,20 +513,20 @@
             type: 'open',
             kind: 'real-world',
             prompt: {
-              vi: 'Vì sao thực hành trên lớp chỉ dùng pin 1,5 V – 4,5 V mà tuyệt đối không dùng ổ cắm điện gia đình 220 V? Hãy nhắc lại ngưỡng điện áp an toàn trong SGK.',
-              en: 'Why do school labs use only 1.5 V – 4.5 V batteries and never 220 V wall outlets? Include the safety voltage threshold from the textbook.'
+              vi: 'Vì sao thực hành trên lớp chỉ dùng pin 1,5 V – 4,5 V mà tuyệt đối không dùng ổ cắm điện gia đình 220 V? Con nêu cả mức điện áp giới hạn khi làm thí nghiệm.',
+              en: 'Why do school labs use only 1.5 V – 4.5 V batteries and never 220 V wall outlets? Include the voltage limit for school experiments.'
             },
             explain: {
-              vi: 'SGK nêu ngưỡng an toàn thực hành là dưới 40 V; tiếp xúc điện áp trên 40 V có thể gây dòng quá 70 mA qua cơ thể, còn lưới điện 220 V dễ gây điện giật chết người. Mọi việc với điện lưới 220 V phải do người lớn xử lí.',
-              en: 'The textbook sets the lab safety limit below 40 V; contact above 40 V can send over 70 mA through the body, making 220 V mains extremely lethal. Adults must handle anything involving 220 V mains.'
+              vi: 'Nguồn dùng để thực hành phải dưới 40 V; tiếp xúc điện áp trên 40 V có thể gây dòng quá 70 mA qua cơ thể, còn lưới điện 220 V dễ gây điện giật chết người. Mọi việc với điện lưới 220 V phải do người lớn xử lí.',
+              en: 'Lab sources must stay below 40 V; contact above 40 V can send over 70 mA through the body, making 220 V mains extremely lethal. Adults must handle anything involving 220 V mains.'
             },
             model: {
-              vi: 'Nguồn thực hành phải dưới 40 V (như pin 1,5 V – 4,5 V) để đảm bảo an toàn. Nếu chạm vào nguồn trên 40 V có thể xuất hiện dòng điện quá 70 mA chạy qua cơ thể gây nguy hiểm; mạng điện gia đình 220 V lớn gấp hơn 5 lần ngưỡng này nên tuyệt đối không thử hay chạm vào ổ cắm.',
+              vi: 'Nguồn thực hành phải dưới 40 V (như pin 1,5 V – 4,5 V) để đảm bảo an toàn. Nếu chạm vào nguồn trên 40 V có thể xuất hiện dòng điện quá 70 mA chạy qua cơ thể gây nguy hiểm; mạng điện gia đình 220 V lớn gấp hơn 5 lần ngưỡng này nên tuyệt đối không thử hay chạm vào ổ cắm.',
               en: 'Lab sources must stay below 40 V (like 1.5 V – 4.5 V batteries) for safety. Touching voltages above 40 V can drive more than 70 mA through the body; 220 V household mains exceed that limit more than fivefold and must never be touched or used for experiments.'
             },
             points: [
-              { vi: 'Nêu đúng ngưỡng an toàn dưới 40 V (và dòng nguy hiểm trên 70 mA)', en: 'States the below-40 V safety limit (and > 70 mA hazard)' },
-              { vi: 'Giải thích điện gia đình 220 V cao hơn nhiều nên tuyệt đối không thử hay chạm vào', en: 'Explains 220 V mains far exceed safe limits and must never be touched or tested' }
+              { vi: 'Nêu đúng ngưỡng an toàn dưới 40 V (và dòng nguy hiểm trên 70 mA)', en: 'States the below-40 V safety limit (and > 70 mA hazard)' },
+              { vi: 'Giải thích điện gia đình 220 V cao hơn nhiều nên tuyệt đối không thử hay chạm vào', en: 'Explains 220 V mains far exceed safe limits and must never be touched or tested' }
             ]
           }
         ]
@@ -453,13 +535,13 @@
         cards: [
           {
             id: 'p8me-r1',
-            front: { vi: 'Đơn vị của cường độ dòng điện là gì? Đổi 1 A sang mA.', en: 'What is the unit of electric current? Convert 1 A to mA.' },
-            back: { vi: 'Đơn vị là ampe (A) hoặc miliampe (mA); 1 A = 1 000 mA.', en: 'Ampere (A) or milliampere (mA); 1 A = 1 000 mA.' }
+            front: { vi: 'Đơn vị của cường độ dòng điện là gì? Đổi 1 A sang mA.', en: 'What is the unit of electric current? Convert 1 A to mA.' },
+            back: { vi: 'Đơn vị là ampe (A) hoặc miliampe (mA); 1 A = 1 000 mA.', en: 'Ampere (A) or milliampere (mA); 1 A = 1,000 mA.' }
           },
           {
             id: 'p8me-r2',
-            front: { vi: 'Đơn vị của hiệu điện thế là gì? Đổi 1 kV sang V và 1 mV sang V.', en: 'What is the unit of voltage? Convert 1 kV and 1 mV to V.' },
-            back: { vi: 'Đơn vị là vôn (V); 1 kV = 1 000 V; 1 mV = 0,001 V.', en: 'Volt (V); 1 kV = 1 000 V; 1 mV = 0.001 V.' }
+            front: { vi: 'Đơn vị của hiệu điện thế là gì? Đổi 1 kV sang V và 1 mV sang V.', en: 'What is the unit of voltage? Convert 1 kV and 1 mV to V.' },
+            back: { vi: 'Đơn vị là vôn (V); 1 kV = 1 000 V; 1 mV = 0,001 V.', en: 'Volt (V); 1 kV = 1,000 V; 1 mV = 0.001 V.' }
           },
           {
             id: 'p8me-r3',

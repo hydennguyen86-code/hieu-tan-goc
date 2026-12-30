@@ -1,104 +1,96 @@
-/* [Gemini] Lô LO-4 — KHTN 8 KNTT, Chương I Bài 6 (Tính theo phương trình hoá học). Tự soạn 100%. */
+/* [Gemini] Lô LO-4 — KHTN 8 KNTT, Chương I Bài 6 (Tính theo phương trình hoá học). Tự soạn 100%.
+ * Version 3 (2026-12-26): new hook, three guess-first games, shorter "why" with one picture per idea.
+ * Sources, opened 2026-12-26:
+ * - Space Shuttle external tank: 616,496 kg liquid oxygen in 541,541 L, 102,619 kg liquid hydrogen in 1,450,063 L (6 : 1 by mass, volumes 1 : 2.7):
+ *   "Space Shuttle External Tank" technical reference, https://rdataspace.github.io/space_shuttle/sts-tech-ext-tank.html ;
+ *   6 : 1 engine mixture ratio: Wikipedia, https://en.wikipedia.org/wiki/Space_Shuttle_external_tank . The equation alone gives 32 : 4 = 8 : 1.
+ * - Older airbags: 2NaN₃ → 2Na + 3N₂, typically 130 g of NaN₃ for about 70 L of nitrogen at 0 °C, 1 atm; most makers have moved to guanidine nitrate; the azide is
+ *   very toxic: American Chemical Society, ChemMatters (April/May 2018), "The story behind defective airbags",
+ *   https://teachchemistry.org/pdf/2021/11/23/14/57/21/53524b03-0cd7-468a-91d5-9688ef155ba7/the-story-behind-defective-airbags.pdf ;
+ *   CDC, "Sodium Azide", https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/sodium-azide.html . The 104 g of this lesson is made up (59.5 L at 25 °C, 1 bar).
+ * - Less product because of spilling or an unfinished reaction, "more than 100%" when the product is wet or impure: LibreTexts, "Other Practical Matters in Reactions",
+ *   https://chem.libretexts.org/Under_Construction/Purgatory/Dependency_Depot/Unit_II%3A_Chemical_Reactions/4%3A_Chemical_Reactions/4.5%3A_Other_Practical_Matters_in_Reactions
+ * All pictures are our own drawings. */
 (function (root) {
   'use strict';
-  var T = root.KL.svg.t, card = root.KL.svg.card;
+  var KL = root.KL, T = KL.svg.t, card = KL.svg.card, arrow = KL.svg.arrow;
+  var INK = '#1e293b', MUTED = '#475569', GREEN = '#15803d', BLUE = '#1d4ed8', ORANGE = '#c2410c';
 
-  function bubbles(list, r) {
-    return list.map(function (p) { return '<circle class="bubble" cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="#ffffff" stroke="#0284c7" stroke-width="1.6"/>'; }).join('');
+  /** no-break space between a number and its unit, in every bilingual text below o */
+  function tie(o) {
+    if (!o || typeof o !== 'object') return o;
+    Object.keys(o).forEach(function (k) {
+      if ((k === 'vi' || k === 'en') && typeof o[k] === 'string') o[k] = o[k].replace(/(\d) (?=(?:g|kg|L|mol|bar|amu|°C|tấn|tonnes)(?![\wÀ-ỹ]))/g, '$1\u00a0');
+      else tie(o[k]);
+    });
+    return o;
   }
-  /* 1. Hook figure: Zn + 2HCl -> ZnCl2 + H2, gas collected over water (tube upside down, mouth below the water of the trough).
-   *    6.5 g Zn = 0.1 mol -> 0.1 mol H2 = 2.479 L at 25 C, 1 bar: the picture only shows "? L H₂". */
-  var picHook = card(
-    '<text x="200" y="32" text-anchor="middle" fill="#0f172a" font-size="23" font-weight="800">Zn + 2HCl → ZnCl₂ + H₂</text>' +
-    /* flask: acid, zinc granules, bubbles, stopper */
-    '<path d="M57,190 L43.5,212.5 H136.5 L123,190 Z" fill="#dbeafe"/>' +
-    '<path d="M82,118 V146 L42,214 H138 L98,146 V118" fill="none" stroke="#475569" stroke-width="3"/>' +
-    [[68, 206], [84, 207], [100, 206], [114, 207]].map(function (p) { return '<circle class="zinc" cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" fill="#64748b"/>'; }).join('') +
-    bubbles([[78, 197], [94, 195], [108, 197]], 3) +
-    '<rect x="80" y="108" width="20" height="16" rx="3" fill="#92400e"/>' +
-    /* delivery tube, trough, collecting tube: gas above, water below */
-    '<path d="M202,160 V216 H338 V160" fill="none" stroke="#475569" stroke-width="3"/>' +
-    '<rect x="204" y="172" width="132" height="42" fill="#bae6fd"/>' +
-    '<rect class="gas" x="243" y="62" width="38" height="66" fill="#fef9c3"/>' +
-    '<rect class="water" x="243" y="128" width="38" height="72" fill="#7dd3fc"/>' +
-    '<path class="collector" d="M241,200 V66 Q241,60 247,60 H277 Q283,60 283,66 V200" fill="none" stroke="#475569" stroke-width="3"/>' +
-    '<path class="delivery" d="M90,120 V84 H219 V207 H262 V192" fill="none" stroke="#0f766e" stroke-width="4"/>' +
-    bubbles([[262, 182], [258, 164], [265, 146]], 3.5) +
-    T(292, 98, '? L H₂', '? L H₂', { size: 23, weight: 800, fill: '#b91c1c', anchor: 'start' }) +
-    T(90, 242, '6,5 g Zn', '6.5 g Zn', { size: 23, weight: 700, fill: '#334155' }) +
-    T(270, 242, '25 °C, 1 bar', '25 °C, 1 bar', { size: 23, weight: 700, fill: '#0f766e' }),
-    276
-  );
-  var HOOK_ALT = {
-    vi: 'Bình đựng 6,5 g kẽm và HCl dư; khí H₂ theo ống dẫn vào ống thu úp ngược trong chậu nước. Thể tích ghi dấu hỏi.',
-    en: 'A flask with 6.5 g of zinc and excess HCl; H₂ gas passes through a tube into an upturned collecting tube in a trough of water. The volume is a question mark.'
-  };
+  function lab(x, y, vi, en, fill, anchor, size) { return T(x, y, vi, en, { size: size || 22, weight: 700, fill: fill || INK, anchor: anchor }); }
+  function same(x, y, s, fill, anchor, size) { return lab(x, y, s, s, fill, anchor, size); }
+  function rect(x, y, w, h, fill, stroke, cls, r) { return '<rect' + (cls ? ' class="' + cls + '"' : '') + ' x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (r == null ? 6 : r) + '" fill="' + fill + '" stroke="' + (stroke || 'none') + '" stroke-width="2"/>'; }
+  function line(d, color, w, fill) { return '<path d="' + d + '" fill="' + (fill || 'none') + '" stroke="' + (color || MUTED) + '" stroke-width="' + (w || 4) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  function dots(list, r, fill, cls) { return list.map(function (p) { return '<circle' + (cls ? ' class="' + cls + '"' : '') + ' cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="' + fill + '" stroke="' + MUTED + '" stroke-width="1.5"/>'; }).join(''); }
+  function row(x, y, w, k, fill, cls) { var s = ''; for (var i = 0; i < k; i++) s += rect(x + i * w, y, w, 24, fill, '#ffffff', cls, 0); return s; }
 
-  /* 2. Why chain 1: 3-step stoichiometry ladder with lab icons */
-  var picSteps = card(
-    /* Step 1: digital balance icon + text */
-    '<rect x="14" y="12" width="372" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    '<rect x="26" y="34" width="34" height="24" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>' +
-    '<line x1="22" y1="34" x2="64" y2="34" stroke="#1d4ed8" stroke-width="2.5"/>' +
-    T(224, 38, '1. Đổi ra mol (m/M, V)', '1. To moles (m/M, V)', { size: 23, weight: 700, fill: '#1d4ed8' }) +
-    /* Step 2: ratio arrows + text */
-    '<rect x="14" y="84" width="372" height="62" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>' +
-    '<path d="M26,115 H58 M50,107 L60,115 L50,123" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>' +
-    T(224, 110, '2. Nhân tỉ lệ hệ số PTHH', '2. Apply equation mole ratio', { size: 23, weight: 700, fill: '#c2410c' }) +
-    /* Step 3: beaker icon + text */
-    '<rect x="14" y="156" width="372" height="62" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
-    '<path d="M28,172 H58 V204 H28 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>' +
-    T(224, 182, '3. Đổi ra m hoặc V khí', '3. Convert to mass or gas V', { size: 23, weight: 700, fill: '#15803d' }),
-    232
-  );
+  /* Hook: the two tanks have the same width, heights 160 : 60 = volumes 1,450 : 541 m³. Masses stay "?". */
+  var picHook = card(same(200, 34, '2H₂ + O₂ → 2H₂O') +
+    rect(24, 52, 112, 160, '#dbeafe', BLUE, 'tank-h', 18) + same(80, 140, '? kg', BLUE) +
+    rect(264, 152, 112, 60, '#fee2e2', '#b91c1c', 'tank-o', 18) + same(320, 190, '? kg', '#b91c1c') +
+    line('M200,58 q24,24 24,56 v66 h-48 v-66 q0,-32 24,-56 Z', MUTED, 3, '#ffffff') + line('M176,150 l-16,30 h16 M224,150 l16,30 h-16', MUTED, 3, '#cbd5e1') + line('M186,184 q-4,20 14,34 q18,-14 14,-34 Z', ORANGE, 3, '#fde68a') +
+    lab(80, 240, 'H₂ lỏng', 'Liquid H₂', BLUE) + lab(320, 240, 'O₂ lỏng', 'Liquid O₂', '#b91c1c'), 276);
 
-  /* 3. Why chain 2: Yield bar using 6.0 g / 10.0 g = 60% (no leak of 75% or 80%).
-   *    Old version of this bar: Single-scale yield bar (SGK p.30: Fe theory 5.6 g = 224 px vs actual 4.2 g = 168 px -> 75%) */
-  var picYield = card(
-    T(200, 28, 'Hiệu suất H = (m′ / m) × 100%', 'Yield H = (actual / theory) × 100%', { size: 23, weight: 800, fill: '#1e293b' }) +
-    /* Theory: 10.0 g -> 190 px */
-    T(118, 94, 'Lí thuyết', 'Theory', { size: 23, weight: 700, fill: '#334155', anchor: 'end' }) +
-    '<rect class="bar-theory" x="128" y="82" width="190" height="26" rx="5" fill="#94a3b8"/>' +
-    '<text x="326" y="102" fill="#334155" font-size="23" font-weight="700">10 g</text>' +
-    /* Actual: 6.0 g -> 114 px (exact 60% of 190 px) */
-    T(118, 152, 'Thực tế', 'Actual', { size: 23, weight: 700, fill: '#15803d', anchor: 'end' }) +
-    '<rect class="bar-actual" x="128" y="140" width="114" height="26" rx="5" fill="#16a34a"/>' +
-    '<text x="250" y="160" fill="#15803d" font-size="23" font-weight="700">6 g</text>' +
-    T(200, 212, 'H = (6 / 10) × 100% = 60%', 'H = (6 / 10) × 100% = 60%', { size: 23, weight: 800, fill: '#b45309' }),
-    264
-  );
+  /* Why 1-3: 104 g NaN₃ = 1.6 mol -> 2.4 mol N₂ -> 59.5 L */
+  var picMol = card(line('M34,84 h112 M90,84 v14', MUTED, 5) + rect(40, 98, 100, 52, '#e2e8f0', MUTED) + same(90, 132, '104 g') + dots([[66, 74], [82, 74], [98, 74], [114, 74], [74, 60], [90, 60], [106, 60], [82, 46], [98, 46]], 8, '#fde68a') +
+    arrow(168, 122, 236, 122, GREEN) + same(202, 100, '/ 65', GREEN) + rect(252, 90, 134, 62, '#dcfce7', GREEN) + lab(319, 118, '1,6 mol', '1.6 mol', GREEN) +
+    lab(200, 188, 'M(NaN₃) = 65 g/mol', 'M(NaN₃) = 65 g per mol'), 226);
+  var picRatio = card(same(200, 34, '2NaN₃ → 2Na + 3N₂') + lab(16, 78, '1,6 mol NaN₃', '1.6 mol NaN₃', BLUE, 'start') + row(16, 112, 100, 2, BLUE, 'part-a') +
+    lab(16, 170, '2,4 mol N₂', '2.4 mol N₂', ORANGE, 'start') + row(16, 204, 100, 3, ORANGE, 'part-b'), 244);
+  var picBag = card('<circle cx="92" cy="96" r="70" fill="none" stroke="' + INK + '" stroke-width="10"/>' + '<ellipse cx="112" cy="96" rx="66" ry="60" fill="#ffffff" stroke="' + MUTED + '" stroke-width="3"/>' + same(112, 104, 'N₂', ORANGE, null, 26) +
+    lab(290, 64, '2,4 × 24,79', '2.4 × 24.79', ORANGE) + lab(290, 124, '≈ 59,5 L', '≈ 59.5 L', ORANGE, null, 26) + lab(200, 200, 'Khí ở 25 °C, 1 bar', 'Gas at 25 °C and 1 bar'), 236);
 
-  /* 4. Summary map: Balance + Flask + Yield bar */
-  var picSummary = card(
-    '<rect x="34" y="12" width="332" height="58" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>' +
-    T(200, 38, 'Cầu nối: Số mol (n)', 'Bridge: Moles (n)', { size: 23, weight: 800, fill: '#1d4ed8' }) +
-    '<rect x="12" y="84" width="182" height="134" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>' +
-    '<path d="M88,96 H118 L128,124 H78 Z" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>' +
-    T(103, 150, 'Theo PTHH', 'Stoichiometry', { size: 23, weight: 700, fill: '#c2410c' }) +
-    '<text x="103" y="206" text-anchor="middle" fill="#334155" font-size="21" font-weight="700">m/V → n → m/V</text>' +
-    '<rect x="206" y="84" width="182" height="134" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>' +
-    '<rect x="248" y="102" width="98" height="10" rx="3" fill="#bbf7d0"/><rect x="248" y="102" width="60" height="10" rx="3" fill="#16a34a"/>' +
-    T(297, 150, 'Hiệu suất H%', 'Yield H%', { size: 23, weight: 700, fill: '#15803d' }) +
-    '<text x="297" y="206" text-anchor="middle" fill="#334155" font-size="21" font-weight="700">H ≤ 100%</text>',
-    232
-  );
+  /* Why 4: 3 bodies and 8 wheels make 2 cars, one body is left */
+  function body(x, y, cls) { return '<path class="' + cls + '" d="M' + x + ',' + (y + 28) + ' v-12 h14 l10,-14 h26 l10,14 h12 v12 Z" fill="#60a5fa" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>'; }
+  function wheels(list, cls) { return list.map(function (p) { return '<circle class="' + cls + '" cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="#334155" stroke="#e2e8f0" stroke-width="3"/>'; }).join(''); }
+  function car(x, y) { return body(x, y, 'built') + wheels([[x + 14, y + 30], [x + 32, y + 30], [x + 44, y + 30], [x + 60, y + 30]], 'on'); }
+  var picCars = card([24, 64, 104].map(function (y) { return body(16, y - 10, 'part'); }).join('') + wheels([[116, 34], [140, 34], [116, 60], [140, 60], [116, 86], [140, 86], [116, 112], [140, 112]], 'loose') +
+    lab(16, 172, '3 thân, 8 bánh', '3 bodies, 8 wheels', INK, 'start') + arrow(172, 74, 222, 74, GREEN) + car(236, 20) + car(236, 82) + body(320, 50, 'left') +
+    lab(276, 172, '2 xe', '2 cars', GREEN) + lab(356, 116, 'dư', 'left', ORANGE), 210);
 
-  /* 5. Connect figure for c8st-p1: 4Li + O2 -> 2Li2O, 0.4 mol Li on the left, "? mol Li₂O" on the right (0.2 mol is never printed) */
-  var picConnect = card(
-    '<text x="200" y="38" text-anchor="middle" fill="#0f172a" font-size="26" font-weight="800">4Li + O₂ → 2Li₂O</text>' +
-    '<rect x="16" y="62" width="150" height="118" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>' +
-    '<path d="M44,92 H138 L128,108 H34 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>' +
-    T(91, 138, '0,4 mol Li', '0.4 mol Li', { size: 23, weight: 700, fill: '#334155' }) +
-    root.KL.svg.arrow(178, 120, 222, 120, '#64748b', 4) +
-    '<rect x="234" y="62" width="150" height="118" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>' +
-    '<path d="M268,110 Q309,76 350,110 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>' +
-    T(309, 142, '? mol Li₂O', '? mol Li₂O', { size: 23, weight: 800, fill: '#c2410c' }),
-    196
-  );
+  /* Why 5: 0.5 / 2 = 0.25 < 0.3 / 1 = 0.3; bars 400 px a mole */
+  var picShare = card(same(200, 34, '2Na + Cl₂ → 2NaCl') + lab(16, 80, '0,5 mol Na', '0.5 mol Na', BLUE, 'start') + rect(176, 62, 200, 22, BLUE, null, 'na', 0) + lab(16, 132, '0,5 / 2 = 0,25 · hết trước', '0.5 / 2 = 0.25 · runs out first', INK, 'start') +
+    lab(16, 194, '0,3 mol Cl₂', '0.3 mol Cl₂', ORANGE, 'start') + rect(176, 176, 120, 22, ORANGE, null, 'cl', 0) + lab(16, 246, '0,3 / 1 = 0,3', '0.3 / 1 = 0.3', INK, 'start'), 282);
 
-  root.KL.registerLesson({
+  /* Why 6: three ways to lose product */
+  var picLoss = card(line('M46,30 V126 q0,20 20,20 q20,0 20,-20 V30', MUTED, 4, '#f1f5f9') + dots([[58, 128], [72, 132], [66, 116], [76, 114]], 6, '#93c5fd') + dots([[57, 104], [70, 98], [62, 84]], 6, '#f97316') +
+    line('M156,44 h88 l-44,66 Z M200,110 v34', MUTED, 4, '#ffffff') + dots([[178, 62], [190, 76], [212, 70], [222, 58], [200, 92]], 6, '#f97316', 'stuck') +
+    line('M292,118 q42,34 84,0 Z', MUTED, 4, '#ffffff') + dots([[322, 110], [334, 106], [346, 110]], 6, '#f97316') + dots([[290, 150], [306, 158], [370, 154]], 6, '#f97316', 'spilt') +
+    lab(66, 196, 'Chưa hết', 'Unfinished') + lab(200, 196, 'Dính lại', 'Stuck') + lab(334, 196, 'Rơi vãi', 'Spilt'), 232);
+
+  /* Why 7: yield bar, 6 g of 10 g = 60%; 30 px a gram */
+  var picYield = card(lab(16, 38, 'm theo lí thuyết: 10 g', 'm in theory: 10 g', MUTED, 'start') + rect(16, 70, 300, 26, '#94a3b8', null, 'bar-theory') +
+    lab(16, 134, 'm′ cân được: 6 g', 'm′ on the balance: 6 g', GREEN, 'start') + rect(16, 166, 180, 26, '#16a34a', null, 'bar-actual') +
+    same(200, 232, 'H = 6 / 10 × 100% = 60%', ORANGE), 252);
+
+  /* Key point: the three steps */
+  var picSteps = card(rect(14, 12, 372, 62, '#eff6ff', BLUE) + line('M28,38 h48 M52,38 v8', BLUE) + rect(34, 46, 36, 18, '#dbeafe', BLUE) + lab(230, 38, '1. Đổi ra mol', '1. Change to moles', BLUE) +
+    rect(14, 84, 372, 62, '#fff7ed', '#ea580c') + row(28, 90, 14, 2, BLUE) + row(28, 118, 14, 3, ORANGE) + lab(230, 110, '2. Nhân tỉ lệ hệ số', '2. Use the mole ratio', ORANGE) +
+    rect(14, 156, 372, 62, '#dcfce7', GREEN) + line('M36,168 v36 h34 v-36', GREEN, 4, '#bbf7d0') + lab(230, 182, '3. Đổi ra g hoặc L', '3. Change to g or L', GREEN), 232);
+
+  /* Summary: what is known -> n -> n -> what is wanted, then the yield */
+  function node(x, y, w, vi, en, fill, stroke) { return rect(x, y, w, 58, fill, stroke) + lab(x + w / 2, y + 26, vi, en, stroke); }
+  var picSummary = card(node(8, 12, 184, 'm, V đã biết', 'known m or V', '#eff6ff', BLUE) + node(208, 12, 184, 'm, V cần tìm', 'wanted m or V', '#dcfce7', GREEN) +
+    arrow(40, 78, 40, 164, BLUE) + same(56, 104, '/ M', BLUE, 'start') + lab(56, 132, '/ 24,79', '/ 24.79', BLUE, 'start') +
+    arrow(360, 164, 360, 78, GREEN) + same(344, 104, '× M', GREEN, 'end') + lab(344, 132, '× 24,79', '× 24.79', GREEN, 'end') +
+    node(8, 172, 144, 'n đã biết', 'known n', '#ffffff', BLUE) + node(248, 172, 144, 'n cần tìm', 'wanted n', '#ffffff', GREEN) + arrow(162, 201, 236, 201, ORANGE) +
+    lab(200, 256, '× tỉ lệ hệ số', '× mole ratio', ORANGE) + rect(8, 292, 384, 62, '#fff7ed', '#ea580c') + lab(200, 318, 'H = thực tế / lí thuyết', 'H = actual / theory', ORANGE), 366);
+
+  /* Connect figure for c8st-p1: 4Li + O₂ → 2Li₂O, 0.4 mol of Li on the left, "? mol Li₂O" on the right (0.2 mol is never printed) */
+  var picConnect = card(same(200, 38, '4Li + O₂ → 2Li₂O', '#0f172a', null, 26) + rect(10, 62, 160, 118, '#f1f5f9', '#64748b') + line('M43,92 h94 l-10,16 h-94 Z', MUTED, 2, '#cbd5e1') + lab(90, 138, '0,4 mol Li', '0.4 mol Li', '#334155') +
+    arrow(180, 120, 220, 120, '#64748b', 4) + rect(230, 62, 160, 118, '#fff7ed', '#ea580c') + line('M269,110 Q310,76 351,110 Z', '#94a3b8', 2, '#ffffff') + same(310, 142, '? mol Li₂O', ORANGE), 196);
+
+  var LESSON = {
     id: 'c8-stoichiometry',
-    version: 2,
+    version: 3,
     minutes: 30,
     summary: {
       vi: 'Biết khối lượng một chất ban đầu, làm sao tính ra lượng sản phẩm và biết phản ứng đạt hiệu suất bao nhiêu phần trăm?',
@@ -128,38 +120,41 @@
     steps: {
       hook: {
         scenario: {
-          vi: 'Trong phòng thí nghiệm, thầy cho hoà tan hết 6,5 g kẽm (Zn, M = 65 g/mol) vào dung dịch hydrochloric acid dư: Zn + 2HCl → ZnCl₂ + H₂.',
-          en: 'In the school lab, a teacher dissolves 6.5 g of zinc (Zn, M = 65 g/mol) completely in excess hydrochloric acid: Zn + 2HCl → ZnCl₂ + H₂.'
+          vi: 'Tên lửa này đốt hydrogen lỏng với oxygen lỏng: 2H₂ + O₂ → 2H₂O. Cứ 2 phân tử H₂ cần 1 phân tử O₂, và bình hydrogen to gấp gần 3 lần bình oxygen.',
+          en: 'This rocket burns liquid hydrogen with liquid oxygen: 2H₂ + O₂ → 2H₂O. Every 2 H₂ molecules need 1 O₂ molecule, and the hydrogen tank is nearly 3 times as big as the oxygen tank.'
         },
         prompt: {
-          vi: 'Ở điều kiện chuẩn (chất khí, 25 °C, 1 bar), thể tích khí hydrogen (H₂) thu được là bao nhiêu?',
-          en: 'At standard conditions (gas, 25 °C, 1 bar), what volume of hydrogen gas (H₂) is produced?'
+          vi: 'Theo con, chất lỏng trong bình nào nặng hơn?',
+          en: 'Which tank do you think holds the heavier liquid?'
         },
         figure: {
           svg: picHook,
-          alt: HOOK_ALT
+          alt: {
+            vi: 'Tên lửa ở giữa. Bên trái là bình H₂ lỏng cao, bên phải là bình O₂ lỏng thấp hơn nhiều. Khối lượng hai bình ghi dấu hỏi.',
+            en: 'A rocket in the middle. On the left a tall tank of liquid H₂, on the right a much shorter tank of liquid O₂. Both masses are question marks.'
+          }
         },
         options: [
-          { text: { vi: '2,479 L khí H₂', en: '2.479 L of H₂ gas' } },
-          { text: { vi: '6,5 L khí H₂', en: '6.5 L of H₂ gas' } },
-          { text: { vi: '24,79 L khí H₂', en: '24.79 L of H₂ gas' } }
+          { text: { vi: 'Bình oxygen', en: 'The oxygen tank' } },
+          { text: { vi: 'Bình hydrogen', en: 'The hydrogen tank' } },
+          { text: { vi: 'Hai bình nặng như nhau', en: 'Both are equally heavy' } }
         ],
         answer: 0,
         reveal: {
-          vi: 'Bước 1: n(Zn) = 6,5 / 65 = 0,1 mol. Bước 2: tỉ lệ 1 : 1 nên n(H₂) = 0,1 mol. Bước 3: ở 25 °C, 1 bar, V(H₂) = 0,1 × 24,79 = 2,479 L.',
-          en: 'Step 1: n(Zn) = 6.5 / 65 = 0.1 mol. Step 2: 1 : 1 ratio gives n(H₂) = 0.1 mol. Step 3: at 25 °C, 1 bar, V(H₂) = 0.1 × 24.79 = 2.479 L.'
+          vi: 'Hai phân tử H₂ chỉ nặng 4 amu, một phân tử O₂ nặng tới 32 amu. Vậy đốt hết 4 kg hydrogen phải có 32 kg oxygen. Hệ số đếm phân tử, không cân khối lượng. Tàu con thoi thật chở oxygen nặng gấp khoảng 6 lần hydrogen, nên hydrogen còn dư.',
+          en: 'Two H₂ molecules weigh only 4 amu, while one O₂ molecule weighs 32 amu. So burning 4 kg of hydrogen takes 32 kg of oxygen. Coefficients count molecules, not mass. The real Space Shuttle carried about 6 times as much oxygen as hydrogen by mass, so some hydrogen is left over.'
         }
       },
       explore: {
         intro: {
-          vi: 'Chọn từng phản ứng mẫu, kéo thanh số mol và hiệu suất H% để xem ba bước: đổi sang mol → nhân tỉ lệ phương trình → tính lượng thực tế.',
-          en: 'Pick each sample reaction and adjust moles and yield H% to watch the three steps: moles → ratio → actual yield.'
+          vi: 'Có ba trò, số liệu đều là giả sử. Ở mỗi câu, con đoán trước rồi mới thấy kết quả. Chỉ lần đoán đầu tiên được tính.',
+          en: 'There are three games, all with made-up numbers. In each case, guess first and then see the result. Only your first guess counts.'
         },
         widget: 'c8-stoichiometry/stoich-calc',
         tasks: [
-          { id: 't-zn', text: { vi: 'Ở phản ứng Zn → H₂, kéo thanh số mol và xem thể tích khí thay đổi (24,79 L/mol, 25 °C, 1 bar).', en: 'In Zn → H₂, drag the moles slider and watch the gas volume (24.79 L/mol, 25 °C, 1 bar).' }, auto: true },
-          { id: 't-fe', text: { vi: 'Chọn Fe₂O₃ → Fe, rồi kéo thanh số mol. So số mol Fe với số mol Fe₂O₃.', en: 'Choose Fe₂O₃ → Fe, then drag the moles slider. Compare the moles of Fe with the moles of Fe₂O₃.' }, auto: true },
-          { id: 't-yield', text: { vi: 'Kéo thanh hiệu suất xuống 85% hoặc thấp hơn rồi thả tay. So lượng thực tế với lí thuyết.', en: 'Drag the yield slider to 85% or lower and let go. Compare the actual amount with the theoretical amount.' }, auto: true }
+          { id: 't-zn', text: { vi: 'Trò **Bao nhiêu mol?**: đoán đúng ngay lần đầu 4 câu về số mol sản phẩm.', en: 'Game **How many moles?**: get 4 cases about moles of product right on the first guess.' }, auto: true },
+          { id: 't-fe', text: { vi: 'Trò **Chất nào hết trước?**: đoán đúng ngay lần đầu 4 câu.', en: 'Game **What runs out first?**: get 4 cases right on the first guess.' }, auto: true },
+          { id: 't-yield', text: { vi: 'Trò **Cân được bao nhiêu?**: đoán đúng ngay lần đầu 4 câu về lượng thu được thật.', en: 'Game **What does it weigh?**: get 4 cases about the real amount right on the first guess.' }, auto: true }
         ]
       },
       why: {
@@ -167,34 +162,15 @@
           {
             type: 'chain',
             items: [
-              {
-                text: { vi: 'Tính theo phương trình luôn qua số mol: đổi sang mol → tỉ lệ hệ số → đổi kết quả.', en: 'Always go through moles: convert to moles → apply ratio → convert to target unit.' },
-                alt: { vi: 'Ba bước tính theo phương trình hoá học qua cầu nối số mol.', en: 'Three-step stoichiometry ladder using moles as the bridge.' },
-                svg: picSteps
-              },
-              {
-                text: { vi: 'Hiệu suất H = (m′ / m) × 100%, luôn so với lượng lí thuyết của chất thiếu (phản ứng hết).', en: 'Yield H = (actual / theory) × 100%, always based on the limiting reactant.' },
-                alt: { vi: 'Thanh so sánh lượng sản phẩm lí thuyết 10 g và thực tế 6 g cho hiệu suất 60%.', en: 'Bar chart comparing 10 g theoretical product vs 6 g actual product giving 60% yield.' },
-                svg: picYield
-              }
+              { text: { vi: 'Hệ số đếm hạt, còn cân chỉ số gam. Vì thế bước 1 là đổi 104 g NaN₃ ra **số mol**.', en: 'Coefficients count particles, but a balance gives grams. So step 1 is to change 104 g of NaN₃ into **moles**.' }, alt: { vi: 'Cân chỉ 104 g NaN₃, chia cho 65 được 1,6 mol.', en: 'A balance shows 104 g of NaN₃; dividing by 65 gives 1.6 mol.' }, svg: picMol },
+              { text: { vi: 'Bước 2, nhân **tỉ lệ hệ số**. Hệ số là 2 và 3, nên có 1,6 × 3 / 2 = 2,4 mol N₂.', en: 'Step 2: use the **mole ratio**. The coefficients are 2 and 3, so there are 1.6 × 3 / 2 = 2.4 mol of N₂.' }, alt: { vi: 'Hai phần bằng nhau của NaN₃ ứng với ba phần như thế của N₂.', en: 'Two equal parts of NaN₃ match three parts of the same size of N₂.' }, svg: picRatio },
+              { text: { vi: 'Bước 3, đổi mol ra lít. Kĩ sư tính như vậy để khí N₂ vừa đủ căng **túi khí** ô tô đời cũ.', en: 'Step 3: change moles into litres. Engineers did this so that the N₂ just filled an older car **airbag**.' }, alt: { vi: 'Túi khí căng trước vô lăng, chứa khoảng 59,5 L khí N₂.', en: 'An inflated airbag in front of a steering wheel, holding about 59.5 L of N₂.' }, svg: picBag },
+              { text: { vi: 'Hết bánh thì không lắp thêm được xe, dù còn thân. Phản ứng cũng vậy, chất **hết trước** quyết định lượng sản phẩm.', en: 'No more toy cars once the wheels run out. In a reaction, the reactant that **runs out first** (the limiting reactant) sets the amount of product.' }, alt: { vi: 'Ba thân xe và tám bánh lắp được hai xe bốn bánh, dư một thân xe.', en: 'Three bodies and eight wheels make two four-wheeled cars, with one body left over.' }, svg: picCars },
+              { text: { vi: 'Muốn biết chất nào hết trước, con lấy số mol từng chất chia cho hệ số của nó rồi so sánh.', en: 'To find which reactant runs out first, divide the moles of each by its coefficient and compare.' }, alt: { vi: '0,5 mol Na chia 2 được 0,25; 0,3 mol Cl₂ chia 1 được 0,3. Na hết trước.', en: '0.5 mol of Na divided by 2 is 0.25; 0.3 mol of Cl₂ divided by 1 is 0.3. Na runs out first.' }, svg: picShare }
             ]
           },
-          {
-            type: 'callout',
-            kind: 'warning',
-            text: {
-              vi: '**An toàn phòng thí nghiệm:** Cho kim loại vào acid (HCl, H₂SO₄) sinh khí H₂ dễ cháy; phản ứng này, phản ứng đốt cháy và nung nóng chỉ thầy cô làm. Con đeo kính, đứng cách xa để quan sát.',
-              en: '**Lab safety:** Metals in acid (HCl, H₂SO₄) give off flammable H₂ gas. Only the teacher does this, burning or strong heating. Wear goggles and watch from a distance.'
-            }
-          },
-          {
-            type: 'callout',
-            kind: 'myth',
-            text: {
-              vi: '**"Cho dư một chất thì hiệu suất vượt 100%."** Sai. Phần lấy dư không sinh thêm sản phẩm nên lượng thu thực tế không bao giờ vượt mức tối đa lí thuyết và H luôn ≤ 100%.',
-              en: '**"Adding extra reactant pushes yield above 100%."** Wrong. Leftover excess reactant creates no extra product, so actual output never beats the theoretical maximum and H ≤ 100%.'
-            }
-          },
+          { type: 'callout', kind: 'warning', text: { vi: '**Không tháo túi khí ô tô.** Túi đời cũ có NaN₃ rất độc. Túi nào cũng có thể bung ra rất mạnh.', en: '**Never take a car airbag apart.** Older bags hold NaN₃, which is very toxic. Any bag can burst out with great force.' } },
+          { type: 'callout', kind: 'myth', text: { vi: '**“Cứ đổ thêm một chất là được thêm sản phẩm.”** Không. Chất kia đã hết thì phần đổ thêm chỉ nằm lại, không thành sản phẩm.', en: '**“Adding more of one reactant always makes more product.”** No. Once the other reactant is used up, the extra just stays there.' } },
           {
             type: 'check',
             question: {
@@ -206,41 +182,51 @@
               options: [
                 {
                   text: { vi: 'Theo Fe, vì Fe hết trước', en: 'Fe, because it runs out first' },
-                  feedback: { vi: 'Đúng: tỉ lệ 1 : 1, mà 0,3 mol ít hơn 0,35 mol, nên Fe hết trước và S còn dư.', en: 'Right: the ratio is 1 : 1 and 0.3 mol is less than 0.35 mol, so Fe runs out first and some S is left.' },
+                  feedback: { vi: 'Tỉ lệ 1 : 1, mà 0,3 mol ít hơn 0,35 mol, nên S còn dư.', en: 'The ratio is 1 : 1 and 0.3 mol is less than 0.35 mol, so some S is left.' },
                   correct: true
                 },
                 {
                   text: { vi: 'Theo S, vì S ít gam hơn', en: 'S, because its mass is smaller' },
-                  feedback: { vi: '11,2 g nhỏ hơn 16,8 g thật, nhưng phản ứng đi theo số mol: S có 0,35 mol, nhiều hơn Fe.', en: '11.2 g is indeed less than 16.8 g, but the reaction goes by moles: there are 0.35 mol of S, more than Fe.' }
+                  feedback: { vi: '11,2 g nhỏ hơn 16,8 g thật, nhưng phản ứng đi theo số mol. Con so số mol của hai chất.', en: '11.2 g is indeed less than 16.8 g, but the reaction goes by moles. Compare the moles of the two.' }
                 },
                 {
                   text: { vi: 'Theo tổng khối lượng Fe và S', en: 'The total mass of Fe and S' },
-                  feedback: { vi: 'Một phần S còn dư không vào FeS, nên cộng cả 28 g là quá nhiều.', en: 'Some S is left over and never becomes FeS, so adding up all 28 g gives too much.' }
+                  feedback: { vi: 'Có một chất còn dư, phần dư không vào FeS, nên cộng cả 28 g là quá nhiều.', en: 'One reactant is left over and that part never becomes FeS, so adding up all 28 g gives too much.' }
                 }
               ]
             }
-          }
+          },
+          {
+            type: 'chain',
+            items: [
+              { text: { vi: 'Ngoài đời thường thu ít hơn tính toán, vì phản ứng chưa hết, sản phẩm dính lại hoặc rơi vãi.', en: 'In real life you usually collect less than calculated: the reaction is unfinished, or product sticks or spills.' }, alt: { vi: 'Ống nghiệm còn chất chưa phản ứng, giấy lọc dính sản phẩm, đĩa cân có hạt rơi ra ngoài.', en: 'A tube with unreacted substance, filter paper with product stuck on it, and a dish with spilt grains.' }, svg: picLoss },
+              { text: { vi: '**Hiệu suất** H = (m′ / m) × 100%. m′ là khối lượng cân được, m là khối lượng tính theo chất hết trước.', en: '**Percent yield** H = (m′ / m) × 100%. m′ is the mass you weigh; m is calculated from the reactant that runs out first.' }, alt: { vi: 'Thanh lí thuyết 10 g và thanh cân được 6 g, hiệu suất 60%.', en: 'A theory bar of 10 g and a weighed bar of 6 g: the yield is 60%.' }, svg: picYield }
+            ]
+          },
+          { type: 'callout', kind: 'myth', text: { vi: '**“Tính ra H = 110% là phản ứng quá tốt.”** Không. H tối đa là 100%. Cân thừa thường do sản phẩm còn ướt hoặc lẫn chất khác.', en: '**“H = 110% means a very good reaction.”** No. H is at most 100%. Extra mass usually means the product is wet or not pure.' } },
+          { type: 'callout', kind: 'warning', text: { vi: '**An toàn:** Kim loại gặp acid sinh khí H₂ dễ cháy. Phản ứng này, đốt và nung chỉ thầy cô làm; con đeo kính, đứng cách xa.', en: '**Lab safety:** Metals in acid give off flammable H₂. Only the teacher does this, burning or strong heating. Wear goggles and watch from a distance.' } }
         ]
       },
       summary: {
         figure: {
           svg: picSummary,
           alt: {
-            vi: 'Sơ đồ cầu nối số mol trong tính toán theo phương trình hoá học và công thức hiệu suất H ≤ 100%.',
-            en: 'Summary map showing moles as the bridge for stoichiometry and yield H ≤ 100%.'
+            vi: 'Từ m, V đã biết đổi ra số mol, nhân tỉ lệ hệ số được số mol cần tìm, rồi đổi ra m, V. Bên dưới là hiệu suất H.',
+            en: 'From a known m or V to moles, times the mole ratio to the wanted moles, then to m or V. The yield H is below.'
           }
         },
         keyPoints: [
           { text: { vi: 'Đổi gam hoặc lít sang mol trước khi dùng tỉ lệ phương trình.', en: 'Convert grams or litres to moles before applying ratios.' }, svg: picSteps, alt: { vi: 'Ba bước tính theo phương trình hoá học.', en: 'Three steps for stoichiometry calculations.' } },
-          { text: { vi: 'Ở 25 °C, 1 bar: 1 mol chất khí chiếm 24,79 L.', en: 'At 25 °C and 1 bar, 1 mol gas is 24.79 L.' }, svg: picHook, alt: HOOK_ALT },
-          { text: { vi: 'Hiệu suất H = (m′ / m) × 100% luôn tính theo chất thiếu.', en: 'Percent yield H = (actual / theory) × 100% uses limiting reactant.' }, svg: picYield, alt: { vi: 'So sánh 6 g thực tế và 10 g lí thuyết đạt hiệu suất 60%.', en: '6 g actual vs 10 g theoretical giving 60% yield.' } }
+          { text: { vi: 'Ở 25 °C, 1 bar, 1 mol chất khí nào cũng chiếm 24,79 L.', en: 'At 25 °C, 1 bar, 1 mol of any gas is 24.79 L.' }, svg: picBag, alt: { vi: 'Túi khí chứa 2,4 mol N₂, khoảng 59,5 L.', en: 'An airbag holding 2.4 mol of N₂, about 59.5 L.' } },
+          { text: { vi: 'Chia số mol cho hệ số, số nhỏ hơn là của chất hết trước.', en: 'Divide moles by coefficient: the smaller result runs out first.' }, svg: picShare, alt: { vi: 'Na có 0,25, Cl₂ có 0,3 nên Na hết trước.', en: 'Na has 0.25 and Cl₂ has 0.3, so Na runs out first.' } },
+          { text: { vi: 'H = (m′ / m) × 100%, với m tính theo chất hết trước.', en: 'H = (m′ / m) × 100%, with m from the limiting reactant.' }, svg: picYield, alt: { vi: 'Cân được 6 g so với 10 g lí thuyết, hiệu suất 60%.', en: '6 g weighed against 10 g in theory: a 60% yield.' } }
         ],
         links: [
           {
             lesson: 'c8-conservation',
             note: {
-              vi: 'Phương trình hoá học cân bằng ở Bài 5 cung cấp đúng tỉ lệ số mol giữa chất tham gia và sản phẩm để tính toán ở Bài 6.',
-              en: 'Balanced equations from Lesson 5 provide the exact mole ratios needed for all calculations in Lesson 6.'
+              vi: 'Phương trình phải cân bằng đúng thì tỉ lệ hệ số mới cho đúng tỉ lệ số mol để tính.',
+              en: 'Only a balanced equation gives the right mole ratio for these calculations.'
             }
           },
           {
@@ -270,7 +256,7 @@
             options: [
               {
                 text: { vi: '0,2 mol Li₂O', en: '0.2 mol of Li₂O' },
-                feedback: { vi: 'Đúng: 4 mol Li cho 2 mol Li₂O, nên số mol Li₂O bằng một nửa số mol Li.', en: 'Right: 4 mol of Li give 2 mol of Li₂O, so there is half as much Li₂O as Li.' },
+                feedback: { vi: '4 mol Li cho 2 mol Li₂O, nên số mol Li₂O bằng một nửa số mol Li.', en: '4 mol of Li give 2 mol of Li₂O, so there is half as much Li₂O as Li.' },
                 correct: true
               },
               {
@@ -298,16 +284,16 @@
             options: [
               {
                 text: { vi: 'Dùng tỉ lệ 2 : 1 cho gam thay vì số mol', en: 'Used the 2 : 1 ratio for grams instead of moles' },
-                feedback: { vi: 'Rất tinh ý: 24 g Mg = 1 mol → 0,5 mol O₂ = 16 g O₂.', en: 'Sharp catch: 24 g Mg = 1 mol → 0.5 mol O₂ = 16 g O₂.' },
+                feedback: { vi: '24 g Mg = 1 mol → 0,5 mol O₂ = 16 g O₂.', en: '24 g Mg = 1 mol → 0.5 mol O₂ = 16 g O₂.' },
                 correct: true
               },
               {
                 text: { vi: 'Cân bằng sai hệ số của Mg và MgO trong PTHH', en: 'Balanced the Mg and MgO coefficients wrongly' },
-                feedback: { vi: 'Phương trình 2Mg + O₂ → 2MgO đã cân bằng đúng; lỗi là áp dụng tỉ lệ hệ số trực tiếp cho gam.', en: '2Mg + O₂ → 2MgO is properly balanced; the error is treating coefficients as gram ratios.' }
+                feedback: { vi: 'Con đếm lại xem, mỗi vế có 2 Mg và 2 O nên phương trình đã cân bằng.', en: 'Count again: each side has 2 Mg and 2 O, so the equation is balanced.' }
               },
               {
                 text: { vi: 'Quên nhân với 24,79 để đổi Mg ra lít', en: 'Forgot to multiply by 24.79 to get litres of Mg' },
-                feedback: { vi: 'Mg là chất rắn nên không dùng 24,79 L/mol; chỉ cần đổi 24 g Mg ra 1 mol.', en: 'Mg is a solid, so 24.79 L/mol does not apply; just convert 24 g of Mg to 1 mol.' }
+                feedback: { vi: '24,79 L/mol chỉ dùng cho chất khí, còn Mg là chất rắn.', en: '24.79 L/mol is only for gases, and Mg is a solid.' }
               }
             ]
           },
@@ -320,7 +306,7 @@
             options: [
               {
                 text: { vi: '3,6 mol khí O₂', en: '3.6 mol of O₂' },
-                feedback: { vi: 'Đúng: hiệu suất giữ nguyên nên lượng O₂ thực tế cũng tăng gấp ba: 1,2 × 3 = 3,6 mol.', en: 'Right: the yield is unchanged, so the actual O₂ triples too: 1.2 × 3 = 3.6 mol.' },
+                feedback: { vi: 'Hiệu suất giữ nguyên nên lượng O₂ thực tế cũng tăng gấp ba: 1,2 × 3 = 3,6 mol.', en: 'The yield is unchanged, so the actual O₂ triples too: 1.2 × 3 = 3.6 mol.' },
                 correct: true
               },
               {
@@ -342,7 +328,7 @@
             options: [
               {
                 text: { vi: '4,958 L khí H₂', en: '4.958 L of H₂' },
-                feedback: { vi: 'Đúng: 0,4 mol HCl chỉ đủ cho 0,2 mol Mg, nên có 0,2 mol H₂.', en: 'Right: 0.4 mol of HCl is only enough for 0.2 mol of Mg, so 0.2 mol of H₂ forms.' },
+                feedback: { vi: '0,4 mol HCl chỉ đủ cho 0,2 mol Mg, nên có 0,2 mol H₂.', en: '0.4 mol of HCl is only enough for 0.2 mol of Mg, so 0.2 mol of H₂ forms.' },
                 correct: true
               },
               {
@@ -372,7 +358,7 @@
             options: [
               {
                 text: { vi: '44,8 g khí SO₂', en: '44.8 g of SO₂ gas' },
-                feedback: { vi: 'Chính xác: 64 g lí thuyết nhân với hiệu suất 70% bằng 44,8 g.', en: 'Spot on: 64 g theoretical times 70% equals 44.8 g.' },
+                feedback: { vi: '64 g lí thuyết nhân với hiệu suất 70% bằng 44,8 g.', en: '64 g in theory times 70% equals 44.8 g.' },
                 correct: true
               },
               {
@@ -394,7 +380,7 @@
             options: [
               {
                 text: { vi: 'Hiệu suất 75%', en: '75% yield' },
-                feedback: { vi: 'Đúng: 0,2 mol CuO cho lí thuyết 0,2 × 64 = 12,8 g Cu, và 9,6 / 12,8 = 75%.', en: 'Right: 0.2 mol of CuO gives 0.2 × 64 = 12.8 g of Cu in theory, and 9.6 / 12.8 = 75%.' },
+                feedback: { vi: '0,2 mol CuO cho lí thuyết 0,2 × 64 = 12,8 g Cu, và 9,6 / 12,8 = 75%.', en: '0.2 mol of CuO gives 0.2 × 64 = 12.8 g of Cu in theory, and 9.6 / 12.8 = 75%.' },
                 correct: true
               },
               {
@@ -460,5 +446,7 @@
         ]
       }
     }
-  });
+  };
+  tie(LESSON.steps);
+  KL.registerLesson(LESSON);
 })(typeof window === 'undefined' ? globalThis : window);

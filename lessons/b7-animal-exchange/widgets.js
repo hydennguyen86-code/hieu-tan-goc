@@ -4,7 +4,7 @@
  *   so the DIRECTION of travel is the thing being learned. A long arrow at the right shows the whole direction.
  *   Five lanes: oxygen (air -> lung -> blood -> cell), carbon dioxide (the way back out), nutrients
  *   (mouth -> small intestine -> blood -> cell), water (mouth -> gut -> blood -> kidney -> bladder -> urethra;
- *   SGK: water is absorbed along the gut, the large intestine taking the most), oxygen for a fish (water -> gill -> blood -> cell).
+ *   SGK: water is absorbed along the gut; the small intestine takes the most, though the book prints the large one), oxygen for a fish (water -> gill -> blood -> cell).
  * The buttons (palette) come in a FIXED shuffled order that is neither the journey nor the journey reversed, with one or
  *   two organs that are not on the lane mixed in (deterministic, no randomness, no network). Feedback never names the
  *   next stop: a right tap only counts, a wrong tap only names the place that is wrong.
