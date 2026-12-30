@@ -19,7 +19,7 @@
       var x = startX + i * (bxW + gap);
       out += '<g class="obj-box"><rect x="' + x + '" y="' + y + '" width="' + bxW + '" height="38" rx="6" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2"/>';
       if (label) {
-        out += '<text x="' + (x + bxW / 2) + '" y="' + (y + 25) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + INK + '">' + label + '</text>';
+        out += '<text x="' + (x + bxW / 2) + '" y="' + (y + 25) + '" text-anchor="middle" font-size="17" font-weight="800" fill="' + INK + '">' + label + '</text>';
       }
       out += '</g>';
     }
