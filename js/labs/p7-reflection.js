@@ -134,7 +134,7 @@
           label: B('Đánh dấu góc so với', 'Mark angle relative to'),
           values: ['normal', 'mirror'], start: 'normal',
           text: function (m) {
-            return m === 'normal' ? B('Pháp tuyến (i)', 'Normal (i)') : B('Mặt gương (90° − i)', 'Mirror (90° - i)');
+            return m === 'normal' ? B('Pháp tuyến (i)', 'Normal (i)') : B('Mặt gương (90° − i)', 'Mirror (90° − i)');
           },
           spec: {
             change: B('cung góc được tô sáng trên hình', 'which angle arc is highlighted on the diagram'),
@@ -192,7 +192,7 @@
         ],
         correct: 0,
         proof: B('Góc tới i = 90° − 50° = 40°. Theo định luật phản xạ ánh sáng, i\' = i = 40°.',
-          'Incident angle i = 90° - 50° = 40°. By the law of reflection, i\' = i = 40°.')
+          'Incident angle i = 90° − 50° = 40°. By the law of reflection, i\' = i = 40°.')
       },
       {
         id: 'xp-rf-total',

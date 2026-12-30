@@ -189,7 +189,7 @@
       title: B('Số proton quyết định tên nguyên tố', 'Proton count defines the element'),
       lines: [
         B('Ba loại hạt có vai trò riêng: proton (+1) quyết định nguyên tố, neutron (0) góp phần vào khối lượng, electron (−1) cân bằng điện tích.',
-          'Each particle has a distinct role: protons (+1) define the element, neutrons (0) add mass, and electrons (-1) balance charge.'),
+          'Each particle has a distinct role: protons (+1) define the element, neutrons (0) add mass, and electrons (−1) balance charge.'),
         B('Thêm neutron không đổi số proton nên vẫn là carbon, chỉ nặng thêm 1 amu và vẫn trung hòa điện.',
           'Adding a neutron keeps the proton count unchanged, so it stays Carbon, becomes 1 amu heavier, and stays neutral.'),
         B('Bớt 1 electron cũng không đổi số proton nên vẫn là nguyên tố đó, nhưng lúc này mang điện tích +1.',
@@ -211,13 +211,13 @@
           { text: B('Magnesium, điện tích +1', 'Magnesium, charge +1'),
             hint: B('Neutron không mang điện và không quyết định tên nguyên tố. Hãy nhìn vào số proton (11).',
               'Neutrons have no charge and do not define the element. Look at the proton count (11).') },
-          { text: B('Sodium, điện tích −1', 'Sodium, charge -1'),
+          { text: B('Sodium, điện tích −1', 'Sodium, charge −1'),
             hint: B('Hạt có 11 điện tích dương (proton) và 10 điện tích âm (electron): dương đang nhiều hơn âm 1 đơn vị.',
               'There are 11 positive charges (protons) and 10 negative charges (electrons), so positive exceeds negative by 1.') }
         ],
         correct: 0,
         proof: B('Có 11 proton nên thuộc nguyên tố sodium; điện tích bằng 11 − 10 = +1.',
-          'With 11 protons, the element is Sodium; net charge is 11 - 10 = +1.')
+          'With 11 protons, the element is Sodium; net charge is 11 − 10 = +1.')
       },
       {
         id: 'xp-at-isotope',
@@ -257,7 +257,7 @@
         ],
         correct: 0,
         proof: B('Nguyên tử hydrogen thường gặp có 1 proton nhưng 0 neutron (0 khác 1), chứng tỏ không phải mọi nguyên tử đều có số neutron bằng số proton.',
-          'Common Hydrogen has 1 proton and 0 neutrons (0 != 1), disproving that every atom has equal protons and neutrons.')
+          'Common Hydrogen has 1 proton and 0 neutrons (0 ≠ 1), disproving that every atom has equal protons and neutrons.')
       }
     ],
     done: B('Số proton định danh nguyên tố, neutron góp vào khối lượng (p + n amu), còn độ lệch giữa proton và electron quyết định điện tích.',

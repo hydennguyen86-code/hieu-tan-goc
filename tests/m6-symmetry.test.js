@@ -98,7 +98,7 @@ test('the model has the 12 shapes, 10 of them on the buttons (no rhombus, no hex
 
 test('names: every shape has a vi and en name matching what it is; letters are named with capitals', () => {
   const names = { tri: ['Tam giác đều', 'Equilateral triangle'], square: ['Hình vuông', 'Square'], rect: ['Hình chữ nhật', 'Rectangle'], rhombus: ['Hình thoi', 'Rhombus'],
-    para: ['Hình bình hành', 'Parallelogram'], trap: ['Hình thang cân', 'Isosceles trapezoid'], hex: ['Lục giác đều', 'Regular hexagon'], circle: ['Hình tròn', 'Circle'] };
+    para: ['Hình bình hành', 'Parallelogram'], trap: ['Hình thang cân', 'Isosceles trapezium'], hex: ['Lục giác đều', 'Regular hexagon'], circle: ['Hình tròn', 'Circle'] };
   Object.keys(names).forEach((k) => { assert.equal(SH[k].name.vi, names[k][0]); assert.equal(SH[k].name.en, names[k][1]); assert.equal(SH[k].group, 'shape'); });
   LETTERS.forEach((k) => { assert.equal(SH[k].name.vi, 'Chữ ' + k); assert.equal(SH[k].name.en, 'Letter ' + k); assert.equal(SH[k].group, 'letter'); });
 });
@@ -530,7 +530,7 @@ test('p-tri: the correct answer says the top vertex points down, no fit; the wro
 
 /** map the option texts of p-multi and p-sort to model shapes */
 const NAME_TO_ID = { 'Hình thoi': 'rhombus', 'Hình lục giác đều': 'hex', 'Hình trái tim cân đối': 'heart', 'Ngôi sao 5 cánh đều': 'star', 'Nửa hình tròn': 'half', 'Hình bình hành': 'para', 'Hình chữ nhật': 'rect', 'Hình tròn': 'circle', 'Tam giác đều': 'tri', 'Hình thang cân': 'trap', 'Hình vuông': 'square', 'Chữ A': 'A', 'Chữ N': 'N' };
-const EN_TO_ID = { 'Rhombus': 'rhombus', 'Regular hexagon': 'hex', 'A balanced heart': 'heart', 'Regular 5-pointed star': 'star', 'Half a circle': 'half', 'Parallelogram': 'para', 'Rectangle': 'rect', 'Circle': 'circle', 'Equilateral triangle': 'tri', 'Isosceles trapezoid': 'trap', 'Square': 'square', 'Letter A': 'A', 'Letter N': 'N' };
+const EN_TO_ID = { 'Rhombus': 'rhombus', 'Regular hexagon': 'hex', 'A balanced heart': 'heart', 'Regular 5-pointed star': 'star', 'Half a circle': 'half', 'Parallelogram': 'para', 'Rectangle': 'rect', 'Circle': 'circle', 'Equilateral triangle': 'tri', 'Isosceles trapezium': 'trap', 'Square': 'square', 'Letter A': 'A', 'Letter N': 'N' };
 /** Shapes that are not in the model, as points on their outline: a star, a half disc, a heart (two half discs on a square corner). */
 const onCircle = (c, r, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return P(c.x + r * Math.cos(a), c.y + r * Math.sin(a)); });
 const OUTLINES = {
@@ -754,7 +754,7 @@ test('language: no decimal points in Vietnamese text and no decimal commas in En
 });
 
 test('language: shape names used in questions agree between Vietnamese and English (same shape in both)', () => {
-  const pairs = [['hình bình hành', 'parallelogram'], ['hình chữ nhật', 'rectangle'], ['hình thoi', 'rhombus'], ['hình thang cân', 'isosceles trapezoid'], ['tam giác đều', 'equilateral triangle'], ['hình tròn', 'circle'], ['lục giác đều', 'regular hexagon']];
+  const pairs = [['hình bình hành', 'parallelogram'], ['hình chữ nhật', 'rectangle'], ['hình thoi', 'rhombus'], ['hình thang cân', 'isosceles trapezium'], ['tam giác đều', 'equilateral triangle'], ['hình tròn', 'circle'], ['lục giác đều', 'regular hexagon']];
   everyText.forEach(({ p, o }) => {
     pairs.forEach(([vi, en]) => {
       if (o.vi.toLowerCase().includes(vi) && /^(Tam giác đều|Hình bình hành|Hình chữ nhật|Hình tròn|Hình thang cân|Hình vuông)$/.test(o.vi)) assert.ok(o.en.toLowerCase().includes(en) || (vi === 'hình vuông'), p);

@@ -156,12 +156,12 @@
         B('Pháp tuyến N là đường thẳng vuông góc với mặt gương tại điểm tới I, tạo với mặt gương góc 90°.',
           'The normal N is perpendicular to the mirror at point I, making 90° with the mirror.'),
         B('Khi tia tới hợp với mặt gương 20°, góc tới i đo với pháp tuyến là 90° − 20° = 70°, khác hẳn 20°.',
-          'When the ray makes 20° with the mirror, the incident angle from the normal is 90° - 20° = 70°, not 20°.'),
+          'When the ray makes 20° with the mirror, the incident angle from the normal is 90° − 20° = 70°, not 20°.'),
         B('Khi chiếu vuông góc mặt gương (90° với gương), tia sáng trùng pháp tuyến nên i = 0°. Vậy định nghĩa của Linh sai.',
           'Aiming straight down (90° to the mirror) aligns with the normal so i = 0°. Thus Linh\'s definition is wrong.')
       ],
       limit: B('Chỉ duy nhất khi tia tới hợp với mặt gương 45° thì hai số đo mới tình cờ bằng nhau (45° = 90° − 45°), nhưng bản chất vẫn phải đo từ pháp tuyến.',
-        'Only at 45° to the mirror do both numbers happen to match (45° = 90° - 45°), yet the definition is still measured from the normal.')
+        'Only at 45° to the mirror do both numbers happen to match (45° = 90° − 45°), yet the definition is still measured from the normal.')
     },
     transfer: [
       {
@@ -192,17 +192,17 @@
           { text: B('45°', '45°') },
           { text: B('30°', '30°'),
             hint: B('Nếu góc với mặt gương là 30° thì góc tới i = 90° − 30° = 60°, hai số khác nhau.',
-              'At 30° to the mirror, i = 90° - 30° = 60°, which do not match.') },
+              'At 30° to the mirror, i = 90° − 30° = 60°, which do not match.') },
           { text: B('60°', '60°'),
             hint: B('Nếu góc với mặt gương là 60° thì góc tới i = 90° − 60° = 30°, hai số khác nhau.',
-              'At 60° to the mirror, i = 90° - 60° = 30°, which do not match.') },
+              'At 60° to the mirror, i = 90° − 60° = 30°, which do not match.') },
           { text: B('90°', '90°'),
             hint: B('Khi tia tới vuông góc mặt gương (90°), tia tới trùng pháp tuyến nên i = 0°.',
               'At 90° to the mirror, the ray lies along the normal so i = 0°.') }
         ],
         correct: 0,
         proof: B('Khi góc với mặt gương là 45°, ta có i = 90° − 45° = 45°.',
-          'At 45° to the mirror, i = 90° - 45° = 45°.')
+          'At 45° to the mirror, i = 90° − 45° = 45°.')
       },
       {
         id: 'xp-tc-rf-angle',
@@ -222,7 +222,7 @@
         ],
         correct: 0,
         proof: B('i = 90° − 35° = 55°, i\' = i = 55°, và góc giữa hai tia là 55° + 55° = 110°.',
-          'i = 90° - 35° = 55°, i\' = i = 55°, and the angle between the rays is 55° + 55° = 110°.')
+          'i = 90° − 35° = 55°, i\' = i = 55°, and the angle between the rays is 55° + 55° = 110°.')
       }
     ],
     done: B('Con đã sửa đúng cho Linh: góc tới và góc phản xạ luôn đo từ tia sáng đến pháp tuyến, nên nhớ lấy 90° trừ góc với mặt gương.',

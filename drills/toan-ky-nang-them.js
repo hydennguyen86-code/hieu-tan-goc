@@ -374,7 +374,7 @@
     s += poly(near.map(P), { fill: WATER });
     s += edges(P, [[near[0], far[0]], [near[1], far[1]], [far[0], far[1]], [near[2], far[2]], [far[1], far[2]]]) + edges(P, [[near[3], far[3]], [far[2], far[3]], [far[3], far[0]]], true);
     s += at(P, [50, 0, 0], '2 m', 0, -12) + at(P, [50, -60, 0], '1 m', 0, 30) + at(P, [0, -30, 0], '1 m', -12, 8, { anchor: 'end' }) + at(P, [100, -60, L / 2], '20 m', 18, 24, { anchor: 'start' });
-    FIG['prism-volume-g3'] = svg(440, 230, s, 'Mương nước dài 20 m, mặt cắt hình thang: miệng 2 m, đáy 1 m, sâu 1 m.', 'A canal 20 m long with a trapezoid cross-section: top 2 m, bottom 1 m, depth 1 m.');
+    FIG['prism-volume-g3'] = svg(440, 230, s, 'Mương nước dài 20 m, mặt cắt hình thang: miệng 2 m, đáy 1 m, sâu 1 m.', 'A canal 20 m long with a trapezium cross-section: top 2 m, bottom 1 m, depth 1 m.');
   })();
   (function () {
     var p = prism(70, 260, [[0, 0], [190, 0], [230, 120], [40, 120]], 160, { bottom: [2, 3], side: [3] }), P = p.P;
@@ -991,11 +991,11 @@
         o("Nam quên chia 2 khi tính diện tích tam giác đáy", "Nam forgot to divide by 2 for the triangular base area", "Đúng rồi. Diện tích tam giác đáy là (10 · 6) : 2 = 30 cm², nên thể tích đúng là 30 · 12 = 360 cm³.", "Correct. Base area is (10 · 6) / 2 = 30 cm², so the true volume is 30 · 12 = 360 cm³.", true)],
       "Diện tích đáy tam giác là 1/2 · 10 · 6 = 30 cm². Do đó V = 30 · 12 = 360 cm³, bằng một nửa kết quả của Nam.",
       "The triangular base area is 1/2 · 10 · 6 = 30 cm², so V = 30 · 12 = 360 cm³, half of Nam's result.", FIG["prism-volume-g2"]),
-    q("prism-volume-g3", "real-world", "prism-volume", "m7-prisms", "Mương nước dài 20 m, mặt cắt hình thang có hai đáy 2 m, 1 m và sâu 1 m. Khi đầy mương, thể tích nước là bao nhiêu m³?", "An irrigation canal is 20 m long with a trapezoid cross-section of bases 2 m and 1 m, and depth 1 m. When full, what is the volume of water in m³?",
+    q("prism-volume-g3", "real-world", "prism-volume", "m7-prisms", "Mương nước dài 20 m, mặt cắt hình thang có hai đáy 2 m, 1 m và sâu 1 m. Khi đầy mương, thể tích nước là bao nhiêu m³?", "An irrigation canal is 20 m long with a trapezium cross-section of bases 2 m and 1 m, and depth 1 m. When full, what is the volume of water in m³?",
       [
         o("30 m³", "30 m³", "Đúng rồi. Mặt cắt (2 + 1) · 1 : 2 = 1,5 m², V = 1,5 · 20 = 30 m³.", "Right. Cross-section (2 + 1) · 1 / 2 = 1.5 m², V = 1.5 · 20 = 30 m³.", true),
-        o("60 m³", "60 m³", "Con quên chia 2 khi tính diện tích hình thang.", "You forgot to halve when finding the trapezoid area."),
-        o("40 m³", "40 m³", "Con chỉ lấy miệng mương 2 m. Mặt cắt là hình thang, không phải hình chữ nhật.", "You used only the 2 m top. The cross-section is a trapezoid, not a rectangle."),
+        o("60 m³", "60 m³", "Con quên chia 2 khi tính diện tích hình thang.", "You forgot to halve when finding the trapezium area."),
+        o("40 m³", "40 m³", "Con chỉ lấy miệng mương 2 m. Mặt cắt là hình thang, không phải hình chữ nhật.", "You used only the 2 m top. The cross-section is a trapezium, not a rectangle."),
         o("1,5 m³", "1.5 m³", "1,5 m² là diện tích mặt cắt. Nhân tiếp với chiều dài 20 m.", "1.5 m² is the cross-section area. Multiply by the length 20 m.")],
       "Diện tích mặt cắt hình thang là (2 + 1) · 1 : 2 = 1,5 m². Thể tích nước là 1,5 · 20 = 30 m³.",
       "Cross-section area is (2 + 1) · 1 / 2 = 1.5 m². Water volume is 1.5 · 20 = 30 m³.", FIG["prism-volume-g3"]),

@@ -99,7 +99,7 @@
     {
       title: { vi: 'Phần 1 · Tìm thành phần chưa biết và tính nhẩm tròn trăm', en: 'Part 1 · Unknown numbers and mental maths' },
       recap: [
-        { vi: 'Số bị trừ = Hiệu + Số trừ; Số chia = Số bị chia : Thương.', en: 'Minuend = Difference + Subtrahend; Divisor = Dividend : Quotient.' },
+        { vi: 'Số bị trừ = Hiệu + Số trừ; Số chia = Số bị chia : Thương.', en: 'Minuend = Difference + Subtrahend; Divisor = Dividend ÷ Quotient.' },
         { vi: 'Cộng, trừ số tròn trăm: nhẩm theo trăm rồi giữ đủ hai chữ số 0.', en: 'Adding hundreds: add the hundreds digits and keep both zeros.' }
       ],
       items: [
@@ -121,15 +121,15 @@
           review: 'm3-find-unknown',
           question: q('m3-p1-2', 'compute',
             'Tìm số chia: 42 : ? = 6.',
-            'Find the divisor: 42 : ? = 6.',
+            'Find the divisor: 42 ÷ ? = 6.',
             [
               o('36', '36', 'Con trừ 42 − 6 rồi. Tìm số chia phải dùng phép chia.', 'You subtracted 42 − 6. Use division to find the divisor.'),
-              o('7', '7', 'Đúng rồi! 42 : 6 = 7.', 'Correct! 42 : 6 = 7.', true),
+              o('7', '7', 'Đúng rồi! 42 : 6 = 7.', 'Correct! 42 ÷ 6 = 7.', true),
               o('8', '8', 'Thử lại: 6 × 8 = 48, không phải 42.', 'Check: 6 × 8 = 48, not 42.'),
               o('48', '48', 'Con cộng 42 + 6 rồi. Số chia phải bé hơn 42.', 'You added 42 + 6. The divisor must be smaller.')
             ],
             'Số chia = Số bị chia : Thương = 42 : 6 = 7.',
-            'Divisor = 42 : 6 = 7.')
+            'Divisor = 42 ÷ 6 = 7.')
         },
         {
           review: 'm3-mental-math',
@@ -152,7 +152,7 @@
       title: { vi: 'Phần 2 · Bảng nhân, bảng chia; gấp, giảm một số lần', en: 'Part 2 · Multiplication, division, times more and less' },
       recap: [
         { vi: 'Trong phép chia có dư, số dư luôn **bé hơn** số chia.', en: 'In division with remainder, the remainder is always **less than** the divisor.' },
-        { vi: 'Gấp lên n lần: nhân n. Giảm đi n lần: chia n. Gấp mấy lần: số lớn : số bé.', en: 'n times more: × n. n times less: : n. How many times: big : small.' }
+        { vi: 'Gấp lên n lần: nhân n. Giảm đi n lần: chia n. Gấp mấy lần: số lớn : số bé.', en: 'n times more: × n. n times less: ÷ n. How many times: big ÷ small.' }
       ],
       items: [
         {
@@ -174,11 +174,11 @@
           review: 'm3-mul-div',
           question: q('m3-p2-2', 'find-error',
             'Nam viết: 29 : 4 = 6 (dư 5). Bạn Nam sai ở đâu?',
-            'Nam wrote: 29 : 4 = 6 (remainder 5). What is Nam\'s mistake?',
+            'Nam wrote: 29 ÷ 4 = 6 (remainder 5). What is Nam\'s mistake?',
             [
               o('Số dư 5 lớn hơn số chia 4', 'Remainder 5 is bigger than divisor 4', 'Đúng rồi! Số dư luôn phải bé hơn số chia. Đúng là 7 (dư 1).', 'Correct! Remainder must be smaller than 4. Answer is 7 r 1.', true),
               o('Thương phải hạ xuống còn 5', 'Quotient should be lowered to 5', 'Hạ thương xuống thì số dư càng lớn hơn nữa.', 'Lowering the quotient makes the remainder even bigger.'),
-              o('29 chia hết cho 4 không dư', '29 divides evenly by 4', '4 × 7 = 28, nên 29 : 4 vẫn dư 1.', '4 × 7 = 28, so 29 : 4 leaves remainder 1.'),
+              o('29 chia hết cho 4 không dư', '29 divides evenly by 4', '4 × 7 = 28, nên 29 : 4 vẫn dư 1.', '4 × 7 = 28, so 29 ÷ 4 leaves remainder 1.'),
               o('Nam làm đúng vì 4 × 6 + 5 = 29', 'Nam is right since 4 × 6 + 5 = 29', 'Thử lại bằng 29 nhưng số dư 5 vẫn chia tiếp cho 4 được.', '5 can still be divided by 4 once more.')
             ],
             'Số dư luôn bé hơn số chia. Vì 5 > 4 nên Nam chia thiếu; đúng là 29 : 4 = 7 (dư 1).',
@@ -205,12 +205,12 @@
             'Mum has a 36 cm string and cuts it 4 times shorter. How long is each piece?',
             [
               o('32 cm', '32 cm', '32 là 36 − 4. "Giảm 4 lần" là chia cho 4.', '32 is 36 − 4. "4 times shorter" means divide by 4.'),
-              o('9 cm', '9 cm', 'Đúng rồi! 36 : 4 = 9 cm.', 'Correct! 36 : 4 = 9 cm.', true),
+              o('9 cm', '9 cm', 'Đúng rồi! 36 : 4 = 9 cm.', 'Correct! 36 ÷ 4 = 9 cm.', true),
               o('8 cm', '8 cm', '4 × 8 = 32, chưa đủ 36 cm.', '4 × 8 = 32, not 36.'),
               o('40 cm', '40 cm', 'Cắt giảm đi thì sợi dây phải ngắn hơn 36 cm.', 'Cutting it shorter makes it less than 36 cm.')
             ],
             'Giảm 36 cm đi 4 lần: 36 : 4 = 9 cm.',
-            'Divide by 4: 36 : 4 = 9 cm.')
+            'Divide by 4: 36 ÷ 4 = 9 cm.')
         },
         {
           review: 'm3-times-more-less',
@@ -218,13 +218,13 @@
             'Nhà bà ngoại nuôi 24 con gà và 6 con vịt. Số gà gấp mấy lần số vịt?',
             'Grandma keeps 24 chickens and 6 ducks. How many times as many chickens as ducks?',
             [
-              o('4 lần', '4 times', 'Chính xác! 24 : 6 = 4 lần.', 'Correct! 24 : 6 = 4 times.', true),
+              o('4 lần', '4 times', 'Chính xác! 24 : 6 = 4 lần.', 'Correct! 24 ÷ 6 = 4 times.', true),
               o('18 lần', '18 times', '18 là số gà nhiều hơn số vịt (24 − 6), không phải số lần.', '18 is 24 − 6 (how many more), not how many times.'),
               o('3 lần', '3 times', '6 × 3 = 18, chưa đủ 24 con gà.', '6 × 3 = 18, not 24.'),
               o('30 lần', '30 times', '30 là tổng số gà và vịt (24 + 6).', '30 is the total number of birds (24 + 6).')
             ],
             'Muốn biết số lớn gấp mấy lần số bé, con chia: 24 : 6 = 4 lần.',
-            'Divide the bigger number by the smaller: 24 : 6 = 4 times.',
+            'Divide the bigger number by the smaller: 24 ÷ 6 = 4 times.',
             { svg: svgBars, alt: { vi: 'Sơ đồ thanh so sánh 24 con gà và 6 con vịt.', en: 'Bar diagram comparing 24 chickens and 6 ducks.' } })
         }
       ]
@@ -351,15 +351,15 @@
           review: 'm3-expressions',
           question: q('m3-p4-4', 'compute',
             'Tính giá trị biểu thức: (36 − 12) : 4.',
-            'Find the value of (36 − 12) : 4.',
+            'Find the value of (36 − 12) ÷ 4.',
             [
               o('33', '33', 'Con chia 12 : 4 trước rồi. Có ngoặc phải tính trong ngoặc trước.', 'You divided first. Calculate inside the brackets first.'),
-              o('9', '9', '9 là 36 : 4, con quên trừ 12 trong ngoặc.', '9 is 36 : 4; you forgot to subtract 12.'),
-              o('6', '6', 'Đúng rồi! 36 − 12 = 24; 24 : 4 = 6.', 'Correct! 36 − 12 = 24; 24 : 4 = 6.', true),
+              o('9', '9', '9 là 36 : 4, con quên trừ 12 trong ngoặc.', '9 is 36 ÷ 4; you forgot to subtract 12.'),
+              o('6', '6', 'Đúng rồi! 36 − 12 = 24; 24 : 4 = 6.', 'Correct! 36 − 12 = 24; 24 ÷ 4 = 6.', true),
               o('8', '8', '4 × 8 = 32, còn trong ngoặc chỉ bằng 24.', '4 × 8 = 32, while 36 − 12 is 24.')
             ],
             'Tính trong ngoặc trước: 36 − 12 = 24. Sau đó lấy 24 : 4 = 6.',
-            'Brackets first: 36 − 12 = 24, then 24 : 4 = 6.')
+            'Brackets first: 36 − 12 = 24, then 24 ÷ 4 = 6.')
         },
         {
           review: 'm3-two-step',

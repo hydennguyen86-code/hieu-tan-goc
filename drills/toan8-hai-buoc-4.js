@@ -106,7 +106,7 @@
       id: "toan8-hb-tu-giac", title: {"vi":"Toán 8 · Hai bước: tứ giác và trung điểm","en":"Maths 8 · Two steps: quadrilaterals and midpoints"}, goal: GOAL,
       levels: [
         lv("m8-qu-angles", "Dùng tổng các góc của tứ giác", "Using the angle sum of a quadrilateral"),
-        lv("m8-qu-isotrap", "Dùng tính chất hình thang cân", "Using properties of an isosceles trapezoid"),
+        lv("m8-qu-isotrap", "Dùng tính chất hình thang cân", "Using properties of an isosceles trapezium"),
         lv("m8-pa-props", "Dùng tính chất hình bình hành", "Using properties of a parallelogram"),
         lv("m8-pa-signs", "Nhận biết hình bình hành", "Recognising a parallelogram"),
         lv("m8-rr-rect", "Nhận biết và dùng hình chữ nhật", "Recognising and using rectangles"),

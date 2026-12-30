@@ -1,7 +1,7 @@
 /* [Opus] m6-symmetry widgets.
  *
  * "m6-symmetry/mirror" (gương và quay): the child picks a shape (triangle, square, rectangle, parallelogram,
- * isosceles trapezoid, circle) or a letter (H, N, S, A), predicts whether folding or turning will fit,
+ * isosceles trapezium, circle) or a letter (H, N, S, A), predicts whether folding or turning will fit,
  * taps one of the ready-made lines to FOLD the shape over it (the machine flips a copy across the line and says whether
  * it lands exactly on the shape), and taps "Half-turn about O" to test the centre (the copy turns 180 degrees about O).
  *
@@ -59,7 +59,7 @@
       lines: [thru(0), thru(90), thru(diagRh), thru(180 - diagRh)] },
     para: { group: 'shape', name: { vi: 'Hình bình hành', en: 'Parallelogram' }, pts: PARA,
       lines: [thru(0), line(P(-0.4, -1), P(0.4, 1)), line(PARA[0], PARA[2]), line(PARA[1], PARA[3])] },
-    trap: { group: 'shape', name: { vi: 'Hình thang cân', en: 'Isosceles trapezoid' }, pts: TRAP,
+    trap: { group: 'shape', name: { vi: 'Hình thang cân', en: 'Isosceles trapezium' }, pts: TRAP,
       lines: [thru(90), thru(0), line(TRAP[0], TRAP[2]), line(TRAP[1], TRAP[3])] },
     hex: { group: 'shape', name: { vi: 'Lục giác đều', en: 'Regular hexagon' }, pts: HEX,
       lines: [thru(0), thru(30), thru(60), thru(90), thru(120), thru(150)] },

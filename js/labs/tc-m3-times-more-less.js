@@ -220,11 +220,11 @@
               '10 is Tuan\'s total (7 + 3). Subtract 10 from Ha\'s total.') },
           { text: B('4 quyển', '4 notebooks'),
             hint: B('Con kiểm tra lại: Hà có 7 × 3 = 21 quyển, Tuấn có 7 + 3 = 10 quyển. Hiệu 21 − 10 bằng mấy?',
-              'Check again: Ha has 7 × 3 = 21 and Tuan has 7 + 3 = 10. What is 21 - 10?') }
+              'Check again: Ha has 7 × 3 = 21 and Tuan has 7 + 3 = 10. What is 21 − 10?') }
         ],
         correct: 0,
         proof: B('Hà có 7 × 3 = 21 quyển, Tuấn có 7 + 3 = 10 quyển. Hà nhiều hơn Tuấn 21 − 10 = 11 quyển.',
-          'Ha has 7 × 3 = 21 notebooks and Tuan has 7 + 3 = 10. Ha has 21 - 10 = 11 more.')
+          'Ha has 7 × 3 = 21 notebooks and Tuan has 7 + 3 = 10. Ha has 21 − 10 = 11 more.')
       }
     ],
     done: B('Con đã giúp Sóc Đỏ phân biệt rõ: gấp lên là nhân thành nhiều nhóm, chỉ riêng 2 × 2 mới tình cờ bằng 2 + 2.',

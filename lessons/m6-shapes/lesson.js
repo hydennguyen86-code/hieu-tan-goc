@@ -52,7 +52,7 @@
   var picRhombus = card('<rect class="box" x="70" y="20" width="220" height="130" fill="#fdba74" stroke="#c2410c" stroke-width="3"/>' + poly([[70, 85], [180, 20], [290, 85], [180, 150]], '#dbeafe', '#1d4ed8', 'rhombus') +
     '<path d="M70,85 H290 M180,20 V150" stroke="#1d4ed8" stroke-width="2.5"/>' + same(180, 182, 'd₁', BLUE) + same(318, 93, 'd₂', RED) + same(200, 220, 'S = d₁ · d₂ : 2', BLUE), 238);
 
-  /* Two equal trapezoids (bases 80 and 150, height 80) make a parallelogram. */
+  /* Two equal trapeziums (bases 80 and 150, height 80) make a parallelogram. */
   var picTrapezoid = card(poly([[50, 100], [200, 100], [165, 20], [85, 20]], '#dbeafe', '#1d4ed8', 'trap') + poly([[200, 100], [280, 100], [315, 20], [165, 20]], '#fed7aa', '#c2410c', 'trap') +
     dash('M85,20 V100') + same(101, 68, 'h', RED) + same(125, 130, 'b', BLUE) + same(240, 130, 'a', AMBER) + same(200, 170, 'S = (a + b) · h : 2', BLUE), 188);
 
@@ -89,7 +89,7 @@
       { vi: 'tam giác đều, hình vuông, lục giác đều', en: 'equilateral triangle, square, regular hexagon' },
       { vi: 'hình bình hành', en: 'parallelogram' },
       { vi: 'hình thoi', en: 'rhombus' },
-      { vi: 'hình thang cân', en: 'isosceles trapezoid' },
+      { vi: 'hình thang cân', en: 'isosceles trapezium' },
       { vi: 'chu vi và diện tích', en: 'perimeter and area' }
     ],
     videos: [
@@ -100,7 +100,7 @@
         lang: 'en',
         kind: 'search',
         source: 'YouTube',
-        title: { vi: 'Area of parallelogram rhombus and trapezoid visual proof', en: 'Area of parallelogram rhombus and trapezoid visual proof' },
+        title: { vi: 'Area of parallelogram rhombus and trapezium visual proof', en: 'Area of parallelogram rhombus and trapezium visual proof' },
         url: 'https://www.youtube.com/results?search_query=area+of+parallelogram+rhombus+trapezoid+visual+proof'
       },
       {
@@ -151,8 +151,8 @@
                 svg: picPara, alt: { vi: 'Hình bình hành được cắt một tam giác rồi ghép thành hình chữ nhật, cạnh a và h.', en: 'A parallelogram loses a triangle on one side and becomes a rectangle with sides a and h.' } },
               { text: { vi: 'Hình thoi chiếm nửa hình chữ nhật bao quanh. Hai đường chéo d₁, d₂: S = d₁ · d₂ : 2.', en: 'A rhombus fills half of the rectangle around it. With diagonals d₁ and d₂, S = d₁ · d₂ : 2.' },
                 svg: picRhombus, alt: { vi: 'Hình thoi nằm trong hình chữ nhật có hai cạnh bằng hai đường chéo.', en: 'A rhombus inside a rectangle whose sides equal the two diagonals.' } },
-              { text: { vi: 'Hai hình thang ghép thành hình bình hành có đáy a + b. Một hình: S = (a + b) · h : 2.', en: 'Two trapezoids make a parallelogram with base a + b. One is S = (a + b) · h : 2.' },
-                svg: picTrapezoid, alt: { vi: 'Hai hình thang cân bằng nhau, một hình lật ngược, ghép thành hình bình hành.', en: 'Two equal isosceles trapezoids, one upside down, joined into a parallelogram.' } },
+              { text: { vi: 'Hai hình thang ghép thành hình bình hành có đáy a + b. Một hình: S = (a + b) · h : 2.', en: 'Two trapeziums make a parallelogram with base a + b. One is S = (a + b) · h : 2.' },
+                svg: picTrapezoid, alt: { vi: 'Hai hình thang cân bằng nhau, một hình lật ngược, ghép thành hình bình hành.', en: 'Two equal isosceles trapeziums, one upside down, joined into a parallelogram.' } },
               { text: { vi: 'Chu vi là tổng các cạnh. Hình bình hành: C = 2 · (a + b). Hình thoi: C = 4 · a.', en: 'The perimeter adds the sides. Parallelogram: C = 2 · (a + b). Rhombus: C = 4 · a.' },
                 svg: picAround, alt: { vi: 'Bốn cạnh a, b, a, b của hình bình hành được trải thành một đoạn thẳng.', en: 'The four sides a, b, a, b of a parallelogram laid out in one line.' } }
             ]
@@ -185,7 +185,7 @@
       summary: {
         figure: {
           svg: picSummary,
-          alt: { vi: 'Bốn hình và công thức diện tích: hình chữ nhật, hình bình hành, hình thoi, hình thang.', en: 'Four shapes with their area formulas: rectangle, parallelogram, rhombus, trapezoid.' }
+          alt: { vi: 'Bốn hình và công thức diện tích: hình chữ nhật, hình bình hành, hình thoi, hình thang.', en: 'Four shapes with their area formulas: rectangle, parallelogram, rhombus, trapezium.' }
         },
         keyPoints: [
           { text: { vi: 'Hình đều: các cạnh bằng nhau, các góc bằng nhau.', en: 'Regular shapes: equal sides and equal angles.' },
@@ -194,13 +194,13 @@
             svg: picPara, alt: { vi: 'Cắt ghép thành hình chữ nhật', en: 'Cut and moved into a rectangle' } },
           { text: { vi: 'Diện tích hình thoi: nửa tích hai đường chéo.', en: 'Rhombus area: half the product of the diagonals.' },
             svg: picRhombus, alt: { vi: 'Nửa hình chữ nhật bao quanh', en: 'Half of the rectangle around it' } },
-          { text: { vi: 'Diện tích hình thang: tổng hai đáy nhân chiều cao rồi chia 2.', en: 'Trapezoid area: sum of the bases times the height, divided by 2.' },
-            svg: picTrapezoid, alt: { vi: 'Hai hình thang ghép lại', en: 'Two trapezoids joined' } },
+          { text: { vi: 'Diện tích hình thang: tổng hai đáy nhân chiều cao rồi chia 2.', en: 'Trapezium area: sum of the bases times the height, divided by 2.' },
+            svg: picTrapezoid, alt: { vi: 'Hai hình thang ghép lại', en: 'Two trapeziums joined' } },
           { text: { vi: 'Chu vi: cộng độ dài các cạnh bao quanh hình.', en: 'Perimeter: add the lengths of the sides around the shape.' },
             svg: picAround, alt: { vi: 'Các cạnh trải thành một đoạn thẳng', en: 'The sides laid out in one line' } }
         ],
         links: [
-          { lesson: 'm6-symmetry', note: { vi: 'Hình vuông, hình thoi, lục giác đều và hình thang cân đều có trục đối xứng.', en: 'Squares, rhombuses, regular hexagons and isosceles trapezoids all have lines of symmetry.' } },
+          { lesson: 'm6-symmetry', note: { vi: 'Hình vuông, hình thoi, lục giác đều và hình thang cân đều có trục đối xứng.', en: 'Squares, rhombuses, regular hexagons and isosceles trapeziums all have lines of symmetry.' } },
           { lesson: 'm5-area-units', note: { vi: 'Bài toán lát nền luôn cần đổi đơn vị diện tích: 1 m² = 10 000 cm².', en: 'Tiling problems always need area units: 1 m² = 10 000 cm².' } }
         ]
       },
@@ -223,13 +223,13 @@
           },
           {
             id: 'm6sh-p2', type: 'mcq', kind: 'find-error',
-            prompt: { vi: 'Nam tính diện tích hình thang có hai đáy 6 cm, 10 cm và chiều cao 4 cm: (6 + 10) · 4 = 64 cm². Nam sai ở đâu?', en: 'Nam finds the area of a trapezoid with bases 6 cm and 10 cm and height 4 cm: (6 + 10) · 4 = 64 cm². Where is the mistake?' },
-            explain: { vi: 'Hình chữ nhật 10 cm và 4 cm chứa trọn hình thang mà chỉ có 40 cm², nên 64 cm² là quá lớn. Đó là diện tích của hai hình thang ghép lại; một hình là 64 : 2 = 32 cm².', en: 'A 10 cm by 4 cm rectangle holds the whole trapezoid and is only 40 cm², so 64 cm² is too big. That is two trapezoids joined; one is 64 : 2 = 32 cm².' },
+            prompt: { vi: 'Nam tính diện tích hình thang có hai đáy 6 cm, 10 cm và chiều cao 4 cm: (6 + 10) · 4 = 64 cm². Nam sai ở đâu?', en: 'Nam finds the area of a trapezium with bases 6 cm and 10 cm and height 4 cm: (6 + 10) · 4 = 64 cm². Where is the mistake?' },
+            explain: { vi: 'Hình chữ nhật 10 cm và 4 cm chứa trọn hình thang mà chỉ có 40 cm², nên 64 cm² là quá lớn. Đó là diện tích của hai hình thang ghép lại; một hình là 64 : 2 = 32 cm².', en: 'A 10 cm by 4 cm rectangle holds the whole trapezium and is only 40 cm², so 64 cm² is too big. That is two trapeziums joined; one is 64 : 2 = 32 cm².' },
             options: [
               { text: { vi: 'Phải nhân hai đáy với nhau chứ không cộng', en: 'The bases should be multiplied, not added' },
-                feedback: { vi: 'Con thử ghép hai hình thang giống nhau: cạnh dưới dài bằng tổng hay tích hai đáy?', en: 'Join two equal trapezoids: is the bottom side the sum or the product of the bases?' } },
-              { text: { vi: '64 cm² là diện tích của hai hình thang như thế', en: '64 cm² is the area of two such trapezoids' }, correct: true,
-                feedback: { vi: 'Đúng. Một hình thang không thể lớn hơn hình chữ nhật chứa nó.', en: 'Right. A trapezoid cannot be larger than a rectangle that holds it.' } },
+                feedback: { vi: 'Con thử ghép hai hình thang giống nhau: cạnh dưới dài bằng tổng hay tích hai đáy?', en: 'Join two equal trapeziums: is the bottom side the sum or the product of the bases?' } },
+              { text: { vi: '64 cm² là diện tích của hai hình thang như thế', en: '64 cm² is the area of two such trapeziums' }, correct: true,
+                feedback: { vi: 'Đúng. Một hình thang không thể lớn hơn hình chữ nhật chứa nó.', en: 'Right. A trapezium cannot be larger than a rectangle that holds it.' } },
               { text: { vi: 'Phải nhân với cạnh bên chứ không nhân chiều cao', en: 'It should use the slanted side, not the height' },
                 feedback: { vi: 'Con nhớ lại lúc kéo nghiêng hình bình hành: diện tích đổi theo cạnh bên hay chiều cao?', en: 'Remember tilting the parallelogram: did the area follow the slanted side or the height?' } }
             ]
@@ -244,7 +244,7 @@
                 feedback: { vi: 'Con nối bốn đầu thanh ở hình bên trái rồi so độ dài bốn cạnh.', en: 'Join the four ends in the left picture and compare the four sides.' } },
               { text: { vi: 'Hình thoi hoặc hình vuông', en: 'A rhombus or a square' }, correct: true,
                 feedback: { vi: 'Đúng. Bốn đầu thanh cho bốn cạnh dài bằng nhau.', en: 'Right. The four ends give four equal sides.' } },
-              { text: { vi: 'Hình thang cân hoặc hình chữ nhật', en: 'An isosceles trapezoid or a rectangle' },
+              { text: { vi: 'Hình thang cân hoặc hình chữ nhật', en: 'An isosceles trapezium or a rectangle' },
                 feedback: { vi: 'Con nối bốn đầu thanh ở hình bên phải. Góc nào của hình là góc vuông, cạnh nào dài hơn?', en: 'Join the four ends in the right picture. Which corners are right angles, and is any side longer?' } }
             ]
           },
@@ -263,7 +263,7 @@
           },
           {
             id: 'm6sh-p5', type: 'mcq', kind: 'compute',
-            prompt: { vi: 'Mảnh vườn hình thang cân có hai đáy 7 m và 13 m, mỗi cạnh bên 5 m, chiều cao 4 m. Chu vi và diện tích là bao nhiêu?', en: 'A garden is an isosceles trapezoid with bases 7 m and 13 m, legs of 5 m each and height 4 m. What are its perimeter and area?' },
+            prompt: { vi: 'Mảnh vườn hình thang cân có hai đáy 7 m và 13 m, mỗi cạnh bên 5 m, chiều cao 4 m. Chu vi và diện tích là bao nhiêu?', en: 'A garden is an isosceles trapezium with bases 7 m and 13 m, legs of 5 m each and height 4 m. What are its perimeter and area?' },
             explain: { vi: 'Chu vi: 7 + 13 + 5 + 5 = 30 m. Diện tích: (7 + 13) · 4 : 2 = 40 m².', en: 'Perimeter: 7 + 13 + 5 + 5 = 30 m. Area: (7 + 13) · 4 : 2 = 40 m².' },
             options: [
               { text: { vi: 'Chu vi 30 m, diện tích 40 m²', en: 'Perimeter 30 m, area 40 m²' }, correct: true,
@@ -342,10 +342,10 @@
             back: { vi: 'C = 2 · (a + b), với a, b là hai cạnh. S = a · h, với h là chiều cao ứng với cạnh a.', en: 'C = 2 · (a + b), where a and b are the sides. S = a · h, where h is the height to side a.' } },
           { id: 'm6sh-r3', front: { vi: 'Tính chu vi và diện tích hình thoi thế nào?', en: 'How do you find the perimeter and area of a rhombus?' },
             back: { vi: 'C = 4 · a, với a là cạnh. S = d₁ · d₂ : 2, với d₁, d₂ là hai đường chéo.', en: 'C = 4 · a, where a is the side. S = d₁ · d₂ : 2, where d₁ and d₂ are the diagonals.' } },
-          { id: 'm6sh-r4', front: { vi: 'Tính diện tích hình thang thế nào?', en: 'How do you find the area of a trapezoid?' },
+          { id: 'm6sh-r4', front: { vi: 'Tính diện tích hình thang thế nào?', en: 'How do you find the area of a trapezium?' },
             back: { vi: 'S = (a + b) · h : 2, với a, b là hai đáy và h là chiều cao.', en: 'S = (a + b) · h : 2, where a and b are the bases and h is the height.' } },
-          { id: 'm6sh-r5', front: { vi: 'Hai đường chéo của hình thoi và của hình thang cân có gì đặc biệt?', en: 'What is special about the diagonals of a rhombus and of an isosceles trapezoid?' },
-            back: { vi: 'Hình thoi: hai đường chéo vuông góc với nhau. Hình thang cân: hai đường chéo bằng nhau.', en: 'Rhombus: the diagonals are at right angles. Isosceles trapezoid: the diagonals are equal.' } },
+          { id: 'm6sh-r5', front: { vi: 'Hai đường chéo của hình thoi và của hình thang cân có gì đặc biệt?', en: 'What is special about the diagonals of a rhombus and of an isosceles trapezium?' },
+            back: { vi: 'Hình thoi: hai đường chéo vuông góc với nhau. Hình thang cân: hai đường chéo bằng nhau.', en: 'Rhombus: the diagonals are at right angles. Isosceles trapezium: the diagonals are equal.' } },
           { id: 'm6sh-r6', front: { vi: '1 m² bằng bao nhiêu xăng-ti-mét vuông, vì sao?', en: 'How many square centimetres is 1 m², and why?' },
             back: { vi: '1 m = 100 cm nên 1 m² = 100 · 100 = 10 000 cm².', en: '1 m = 100 cm, so 1 m² = 100 · 100 = 10 000 cm².' } }
         ]

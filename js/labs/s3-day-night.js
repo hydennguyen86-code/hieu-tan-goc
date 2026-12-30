@@ -139,7 +139,7 @@
             change: B('số giờ Trái Đất đã quay kể từ giữa trưa', 'hours elapsed since noon'),
             unit: B('giờ', 'hours'),
             range: B('0, 6, 12 hoặc 18 giờ', '0, 6, 12, or 18 hours'),
-            keep: B('chiều quay ngược chiều kim đồng hồ khi nhìn từ cực Bắc (một vòng 24 giờ)', 'counter-clockwise spin from North Pole (one turn in 24 h)'),
+            keep: B('chiều quay ngược chiều kim đồng hồ khi nhìn từ cực Bắc (một vòng 24 giờ)', 'anticlockwise spin from North Pole (one turn in 24 h)'),
             rule: B('0 giờ: giữa trưa; 6 giờ: chiều tối; 12 giờ: nửa đêm; 18 giờ: sáng sớm', '0 h: noon; 6 h: evening; 12 h: midnight; 18 h: morning')
           }
         }

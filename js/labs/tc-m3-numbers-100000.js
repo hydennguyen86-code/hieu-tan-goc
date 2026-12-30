@@ -236,11 +236,11 @@
               'Adding 1 to 39 999 reaches 40 000, then adding 120 reaches 40 120. What is 1 + 120?') },
           { text: B('Buổi chiều, nhiều hơn 879 quyển', 'Afternoon, by 879 books'),
             hint: B('39 999 có bốn chữ số 9 nhưng vẫn bé hơn 40 120. Con tính 40 120 − 39 999 nhé.',
-              '39 999 has four 9s but is still smaller than 40 120. Calculate 40 120 - 39 999.') }
+              '39 999 has four 9s but is still smaller than 40 120. Calculate 40 120 − 39 999.') }
         ],
         correct: 0,
         proof: B('Hàng chục nghìn 4 > 3 nên 40 120 > 39 999. Hiệu là 40 120 − 39 999 = 121 quyển.',
-          'Ten-thousands 4 > 3 so 40 120 > 39 999. The difference is 40 120 - 39 999 = 121 books.')
+          'Ten-thousands 4 > 3 so 40 120 > 39 999. The difference is 40 120 − 39 999 = 121 books.')
       }
     ],
     done: B('Con đã chỉ cho Cáo Nhỏ: so số phải xem số chữ số rồi so từ hàng lớn nhất sang phải, không đếm chữ số 9.',

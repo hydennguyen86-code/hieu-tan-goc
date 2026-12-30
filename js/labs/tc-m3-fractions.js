@@ -193,7 +193,7 @@
         ],
         correct: 0,
         proof: B('Đoạn của An dài 30 : 3 = 10 cm, đoạn của Bình dài 30 : 5 = 6 cm. Đoạn của An dài hơn 10 − 6 = 4 cm.',
-          'An\'s piece is 30 ÷ 3 = 10 cm, Binh\'s piece is 30 ÷ 5 = 6 cm. An\'s piece is 10 - 6 = 4 cm longer.')
+          'An\'s piece is 30 ÷ 3 = 10 cm, Binh\'s piece is 30 ÷ 5 = 6 cm. An\'s piece is 10 − 6 = 4 cm longer.')
       }
     ],
     done: B('Con đã chỉ cho Thỏ Nâu: cùng một cái bánh, chia cho nhiều bạn hơn thì mỗi miếng bé đi. Muốn so 1/3 với 1/4, hai cái bánh phải bằng nhau.',

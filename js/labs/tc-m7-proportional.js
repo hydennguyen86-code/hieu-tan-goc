@@ -102,7 +102,7 @@
             unit: B('km/h', 'km/h'),
             range: B('6, 12 hoặc 18 km/h', '6, 12, or 18 km/h'),
             keep: B('tổng thời gian chuyến 2 là 2 giờ và thời gian nghỉ đang chọn', '2 h total time and selected rest duration'),
-            rule: B('quãng đường s = v × (2 − nghỉ)', 'distance s = v × (2 - rest)')
+            rule: B('quãng đường s = v × (2 − nghỉ)', 'distance s = v × (2 − rest)')
           }
         },
         {
@@ -115,7 +115,7 @@
             unit: B('giờ', 'hours'),
             range: B('0 giờ hoặc 1 giờ', '0 h or 1 h'),
             keep: B('tổng thời gian 2 giờ và tốc độ v đang chọn', '2 h total time and selected speed v'),
-            rule: B('thời gian thật sự chạy còn (2 − nghỉ) giờ nên quãng đường giảm tương ứng', 'actual moving time is (2 - rest) h, lowering distance accordingly')
+            rule: B('thời gian thật sự chạy còn (2 − nghỉ) giờ nên quãng đường giảm tương ứng', 'actual moving time is (2 − rest) h, lowering distance accordingly')
           }
         }
       ],
@@ -214,7 +214,7 @@
         ],
         correct: 0,
         proof: B('Chuyến 2 đi được 35 + 15 = 50 km. Mức gấp đôi chuyến 1 là 40 × 2 = 80 km, nên chuyến 2 kém 80 − 50 = 30 km.',
-          'Trip 2 covers 35 + 15 = 50 km. Double trip 1 is 40 × 2 = 80 km, so trip 2 falls short by 80 - 50 = 30 km.')
+          'Trip 2 covers 35 + 15 = 50 km. Double trip 1 is 40 × 2 = 80 km, so trip 2 falls short by 80 − 50 = 30 km.')
       }
     ],
     done: B('Con đã giúp Nam bổ sung đúng điều kiện: đi lâu gấp đôi chỉ đi xa gấp đôi khi cả hai chuyến đi cùng một tốc độ không đổi và không dừng nghỉ.',

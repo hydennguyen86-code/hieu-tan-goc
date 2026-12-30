@@ -149,7 +149,7 @@
         ],
         correct: 0,
         proof: B('Hình vuông: cạnh = chu vi : 4. Cạnh 4 m có 16 ô, cạnh 5 m có 25 ô. Cạnh dài hơn thì nhiều ô hơn.',
-          'Square: side = perimeter : 4. A 4 m side holds 16 squares, a 5 m side holds 25. The longer side holds more.')
+          'Square: side = perimeter ÷ 4. A 4 m side holds 16 squares, a 5 m side holds 25. The longer side holds more.')
       },
       {
         id: 'xp-tc-pa-beds',

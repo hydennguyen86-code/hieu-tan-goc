@@ -64,12 +64,12 @@
     character: {
       name: B('Vy', 'Vy'),
       says: B('“Cây xanh chỉ hô hấp vào ban đêm, còn ban ngày cây chỉ quang hợp.”',
-        '“Green plants only respire at night, and during the day they only photosynthesize.”')
+        '“Green plants only respire at night, and during the day they only photosynthesise.”')
     },
     hero: {
       tag: B('Con thử làm thầy cô', 'You be the teacher'),
       question: B('Vy nói cây xanh chỉ hô hấp vào ban đêm, còn ban ngày cây chỉ quang hợp. Bạn ấy nói đúng không?',
-        'Vy says green plants only respire at night and only photosynthesize during the day. Is Vy right?'),
+        'Vy says green plants only respire at night and only photosynthesise during the day. Is Vy right?'),
       lead: B('Đổi mức ánh sáng rồi nhìn vào thanh hô hấp tế bào xem nó có bao giờ về 0 không nhé.',
         'Switch the light level and watch whether the respiration bar ever drops to 0.')
     },
@@ -84,7 +84,7 @@
       question: B('Vy nói đúng không?', 'Is Vy right?'),
       options: [
         B('Sai: cây hô hấp liên tục cả ngày lẫn đêm, còn quang hợp diễn ra đồng thời khi có ánh sáng', 'Wrong: plants respire day and night, while photosynthesis runs alongside it in light'),
-        B('Đúng: ban ngày cây tắt hô hấp để tập trung quang hợp, tối mới bật lại hô hấp', 'Right: plants switch off respiration in daylight to photosynthesize, turning it back on at night'),
+        B('Đúng: ban ngày cây tắt hô hấp để tập trung quang hợp, tối mới bật lại hô hấp', 'Right: plants switch off respiration in daylight to photosynthesise, turning it back on at night'),
         B('Chỉ đúng với các cây thân thảo có lá mỏng trồng ngoài nắng gắt', 'Only right for thin-leafed herbs grown in bright sunlight')
       ],
       answer: 0
@@ -164,7 +164,7 @@
         ],
         correct: 0,
         proof: B('Trên mô hình ánh sáng mạnh: quang hợp tạo 10 đv O₂, hô hấp dùng 2 đv O₂, nên thải ròng 10 − 2 = 8 đv O₂.',
-          'In bright light on the model: photosynthesis makes 10 u O₂ and respiration uses 2 u, giving a net 10 - 2 = 8 u O₂.')
+          'In bright light on the model: photosynthesis makes 10 u O₂ and respiration uses 2 u, giving a net 10 − 2 = 8 u O₂.')
       },
       {
         id: 'xp-tc-rp-light',

@@ -209,11 +209,11 @@
               '20 km is the distance covered over 2 hours (from 1 h to 3 h). Divide by the elapsed time to get speed.') },
           { text: B('9 km/h', '9 km/h'),
             hint: B('Tính độ tăng quãng đường (28 − 8) rồi chia cho khoảng thời gian (3 − 1).',
-              'Compute the distance change (28 - 8) and divide by the time interval (3 - 1).') }
+              'Compute the distance change (28 − 8) and divide by the time interval (3 − 1).') }
         ],
         correct: 0,
         proof: B('Quãng đường đi thêm là 28 − 8 = 20 km. Thời gian đi là 3 − 1 = 2 giờ. Tốc độ là 20 : 2 = 10 km/h.',
-          'Distance covered is 28 - 8 = 20 km. Time elapsed is 3 - 1 = 2 h. Speed is 20 ÷ 2 = 10 km/h.')
+          'Distance covered is 28 − 8 = 20 km. Time elapsed is 3 − 1 = 2 h. Speed is 20 ÷ 2 = 10 km/h.')
       },
       {
         id: 'xp-sg-flat',
@@ -233,7 +233,7 @@
         ],
         correct: 0,
         proof: B('Từ phút 20 đến phút 35 (15 phút), quãng đường không đổi (4 − 4 = 0 km). Vậy tốc độ bằng 0, người đó đang đứng yên.',
-          'From 20 to 35 min (15 min), distance does not change (4 - 4 = 0 km). Speed is 0, so the cyclist is standing still.')
+          'From 20 to 35 min (15 min), distance does not change (4 − 4 = 0 km). Speed is 0, so the cyclist is standing still.')
       },
       {
         id: 'xp-sg-meet',

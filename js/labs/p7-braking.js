@@ -154,7 +154,7 @@
           'Looking at a phone raises reaction time from 1 s to 2 s (illustrative), doubling the distance before braking even begins.')
       ],
       limit: B('Công thức s = v × t chỉ tính quãng đường xe đi trước khi kịp đạp phanh. Quãng đường dừng hẳn còn phải cộng thêm quãng đường phanh, và phần phanh này dài hơn nhiều khi xe chạy nhanh hoặc đường trơn.',
-        's = v × t covers only the distance traveled before braking starts. Total stopping distance also adds braking distance, which grows much longer at high speeds or on slippery roads.')
+        's = v × t covers only the distance travelled before braking starts. Total stopping distance also adds braking distance, which grows much longer at high speeds or on slippery roads.')
     },
     transfer: [
       {
