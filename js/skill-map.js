@@ -1369,6 +1369,8 @@
     S('p8-tx-use', 'p8-thermal-expansion', 'ứng dụng và tác hại của sự nở vì nhiệt', 'uses and problems of thermal expansion', 'p8tx-p2 p8tx-p3 p8tx-a1 p8tx-a2 p8tx-a3'),
     S('p8-fp-liquid', 'p8-fluid-pressure', 'áp suất chất lỏng và sự truyền áp suất', 'liquid pressure and transmission of pressure', 'p8fp-chk1 p8fp-p1 p8fp-p4 p8fp-p5'),
     S('p8-fp-air', 'p8-fluid-pressure', 'áp suất khí quyển và ứng dụng', 'atmospheric pressure and its uses', 'p8fp-chk2 p8fp-p2 p8fp-p3 p8fp-a1 p8fp-a2 p8fp-a3'),
+    S('p8-gb-why', 'p8-glug-bottle', 'vì sao nước chỉ ra được khỏi can khi không khí vào thế chỗ, và vì sao áp suất trong can lúc giảm lúc tăng làm nước chảy từng đợt', 'why water can leave a jug only as air takes its place, and how the falling and rising pressure inside makes it flow in bursts', 'p8gb-c1 p8gb-p1 p8gb-p2 p8gb-p3 p8gb-a1'),
+    S('p8-gb-act', 'p8-glug-bottle', 'tính áp suất không khí trong can lúc nước ngừng chảy, đọc bảng bốn cách rót và chọn cách mở lối cho không khí vào', 'working out the air pressure in the jug when the flow stops, reading a table of four ways to pour and choosing how to let air in', 'p8gb-c2 p8gb-p4 p8gb-p5 p8gb-p6 p8gb-a2 p8gb-a3'),
     S('p8-bu-force', 'p8-buoyancy', 'tính lực đẩy Archimedes F_A = d·V', 'computing buoyant force F_A = d·V', 'p8bu-chk1 p8bu-p1 p8bu-p2 p8bu-p4'),
     S('p8-bu-float', 'p8-buoyancy', 'điều kiện vật nổi, chìm và ứng dụng', 'floating, sinking and their uses', 'p8bu-chk2 p8bu-p3 p8bu-a1 p8bu-a2 p8bu-a3')
   ];
