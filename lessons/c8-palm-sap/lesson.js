@@ -383,7 +383,7 @@
     ],
     videos: [
       { kind: 'video', lang: 'vi', source: 'KÊNH VTC16', verified: '2026-12-30', title: q('Xứ sở thốt nốt và cách chế biến thành đường', 'Palmyra country and how its sap becomes sugar (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=uZ8RNXwJsNY' },
-      { kind: 'video', lang: 'en', source: 'Joseph Learns The World', verified: '2026-12-30', title: q('Đường thốt nốt ở An Giang (tiếng Anh)', 'Palm sugar from the palmyra palm in An Giang, Vietnam'), url: 'https://www.youtube.com/watch?v=FL2nv9Nb5iE' }
+      { kind: 'video', lang: 'en', source: 'The Hindu', verified: '2026-12-30', title: q('Đường thốt nốt làm ra sao? Nghề ở Tamil Nadu, Ấn Độ (tiếng Anh)', 'How is palm jaggery made?'), url: 'https://www.youtube.com/watch?v=nFd9D6Wl3v4' }
     ],
     steps: {
       hook: {

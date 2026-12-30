@@ -383,7 +383,7 @@
       q('chèn đá', 'tamping')
     ],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'HTV - Đài Hà Nội', verified: '2026-12-30', title: q('Những người đảm bảo an toàn cho chuyến tàu đêm', 'The people who keep night trains safe (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=HcVF7unbMRI' },
+      { kind: 'video', lang: 'vi', source: 'Khóa Vật Lý', verified: '2026-12-30', title: q('Vì sao đường ray lại rải đá thay vì đổ kín bê tông?', 'Why crushed stone under the rails instead of solid concrete? (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=V6H5zfNQap4' },
       { kind: 'video', lang: 'en', source: 'Science ABC', verified: '2026-12-30', title: q('Vì sao dọc đường tàu có đá? (tiếng Anh)', 'Why Are There Stones Along Railway Tracks?'), url: 'https://www.youtube.com/watch?v=TlSOMfDX-yY' }
     ],
     steps: {

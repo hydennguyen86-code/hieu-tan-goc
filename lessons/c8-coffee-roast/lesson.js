@@ -414,7 +414,7 @@
       q('van một chiều', 'one-way valve')
     ],
     videos: [
-      { kind: 'video', lang: 'vi', source: 'Báo Thanh Niên', verified: '2026-12-30', title: q('Nghề rang cà phê bằng củi ở Đắk Lắk', 'Wood-fired coffee roasting in Dak Lak (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=C7QOUPZsS_A' },
+      { kind: 'video', lang: 'vi', source: 'Phía Sau Cỗ Máy', verified: '2026-12-30', title: q('Hạt cà phê sống không thơm. Lò rang đã làm gì?', 'Raw coffee beans have no aroma: what does the roaster do? (in Vietnamese)'), url: 'https://www.youtube.com/watch?v=33tRag71Hk8' },
       { kind: 'video', lang: 'en', source: 'Paper Plane Coffee co', verified: '2026-12-30', title: q('Khoa học của việc rang cà phê (tiếng Anh)', 'Unlocking Coffee’s Secrets: The Science of Roasting'), url: 'https://www.youtube.com/watch?v=VlaSYLegQh8' }
     ],
     steps: {
