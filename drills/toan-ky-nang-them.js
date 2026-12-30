@@ -210,12 +210,12 @@
   FIG['pa-which-g4'] = svg(460, 220, rect(30, 42, 120, 120, '6 cm', '', { fill: '#fde68a', size: 26 }) +
     rect(190, 82, 180, 80, '9 cm', '4 cm', { fill: '#bfdbfe', size: 26 }), 'Hình vuông cạnh 6 cm và hình chữ nhật dài 9 cm, rộng 4 cm.', 'A square with 6 cm sides and a rectangle 9 cm by 4 cm.');
   (function () {
-    var s = '', boxes = [['1 kệ', 60], ['4 ngăn', 165], ['4 hộp', 270], ['4 quyển', 375]];
+    var s = '', boxes = [['4 kệ', 60], ['4 ngăn', 165], ['4 hộp', 270], ['4 quyển', 375]];
     boxes.forEach(function (b, i) {
       s += '<rect x="' + (b[1] - 46) + '" y="40" width="92" height="44" rx="10" fill="' + FILL + '" stroke="' + INK + '" stroke-width="3"/>' + text(b[1], 70, b[0], { size: 21 });
       if (i) s += line(boxes[i - 1][1] + 46, 62, b[1] - 50, 62, { color: BLUE }) + text((boxes[i - 1][1] + b[1]) / 2, 112, '× 4', { size: 21, color: BLUE });
     });
-    FIG['pow-value-g3'] = svg(420, 130, s, 'Một kệ có 4 ngăn, mỗi ngăn 4 hộp, mỗi hộp 4 quyển sách.', 'One bookcase has 4 shelves, each shelf 4 boxes, each box 4 books.');
+    FIG['pow-value-g3'] = svg(436, 130, s, 'Bốn kệ, mỗi kệ 4 ngăn, mỗi ngăn 4 hộp, mỗi hộp 4 quyển sách.', 'Four bookcases, each with 4 shelves, each shelf 4 boxes, each box 4 books.');
   })();
   FIG['real-line-g1'] = numberLine(0, 5, null, 'Trục số có các số 0, 1, 2, 3, 4, 5.', 'A number line with 0, 1, 2, 3, 4, 5.');
   FIG['real-line-g2'] = numberLine(-3, 1, null, 'Trục số có các số −3, −2, −1, 0, 1.', 'A number line with -3, -2, -1, 0, 1.');

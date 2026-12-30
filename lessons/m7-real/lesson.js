@@ -298,6 +298,15 @@
     L(200, 226, '3 < √10 < 4', PURPLE, 30) +
     T(200, 262, 'so bình phương, đừng đoán', 'compare squares, do not guess', { size: 22, weight: 700, fill: MUTED }), 294);
 
+  /* review card: the same picture for √20 */
+  var cardBracket20 = pic(
+    L(200, 66, '√20 = ?', INK, 32) +
+    box(60, 92, 130, 56, '#f0fdf4', GREEN) + L(125, 126, '4² = 16', GREEN, 26) +
+    box(210, 92, 130, 56, '#f0fdf4', GREEN) + L(275, 126, '5² = 25', GREEN, 26) +
+    L(200, 190, '16 < 20 < 25', BLUE, 28) +
+    L(200, 226, '4 < √20 < 5', PURPLE, 30) +
+    T(200, 262, 'so bình phương, đừng đoán', 'compare squares, do not guess', { size: 22, weight: 700, fill: MUTED }), 294);
+
   var keyRound = pic(
     L(200, 64, '2,35 → 2,4', ORANGE, 32) +
     T(115, 118, 'chữ số sau', 'next digit', { size: 22, weight: 800, fill: MUTED }) + L(115, 186, '5', RED, 36) +
@@ -679,7 +688,7 @@
             back: { vi: 'Bằng nhau. 1 : 3 lặp chữ số 3 vô hạn lần mà không để lại dư nào khác, nên 0,(3) = 1/3 đúng. Tương tự 0,(9) = 1.', en: 'They are equal. 1 ÷ 3 repeats the digit 3 for ever and leaves no other remainder, so 0.(3) = 1/3 exactly. Likewise 0.(9) = 1.' } },
           { id: 'est', front: { vi: 'Không bấm máy, hãy nói √20 nằm giữa hai số tự nhiên nào và vì sao.', en: 'Without a calculator, say which two natural numbers bracket √20 and why.' },
             back: { vi: '4 và 5, vì 4² = 16 < 20 < 25 = 5² và a < b thì √a < √b.', en: '4 and 5, because 4² = 16 < 20 < 25 = 5² and a < b implies √a < √b.' },
-            figure: { svg: keyBracket, alt: { vi: 'Hai thẻ 4² = 16 và 5² = 25 vây số 20.', en: 'Two cards 4² = 16 and 5² = 25 bracketing 20.' } } },
+            figure: { svg: cardBracket20, alt: { vi: 'Hai thẻ 4² = 16 và 5² = 25 vây số 20.', en: 'Two cards 4² = 16 and 5² = 25 bracketing 20.' } } },
           { id: 'round-rule', front: { vi: 'Làm tròn đến hàng phần trăm thì nhìn chữ số nào? Độ chính xác là bao nhiêu?', en: 'When rounding to hundredths, which digit do you read? What is the accuracy?' },
             back: { vi: 'Nhìn chữ số ngay bên phải, tức hàng phần nghìn. Từ 5 trở lên thì tăng chữ số phần trăm thêm 1. Độ chính xác là 0,005.', en: 'Read the digit immediately to the right, the thousandths. If it is 5 or more, raise the hundredths digit by 1. The accuracy is 0.005.' } },
           { id: 'myth-infinite', front: { vi: 'Câu sau đúng hay sai? "Mọi số thập phân vô hạn đều là số vô tỉ."', en: 'True or false: "Every infinite decimal is irrational."' },

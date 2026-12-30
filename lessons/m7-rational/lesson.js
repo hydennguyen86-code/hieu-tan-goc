@@ -304,9 +304,9 @@
     s += T(20, 34, 'Mỗi ô là 1/4', 'Each step is 1/4', { size: 18, weight: 800, fill: MUTED, anchor: 'start' });
     s += '<rect x="184" y="10" width="208" height="44" rx="10" fill="#fef2f2" stroke="' + RED + '" stroke-width="2.5"/>' + L(288, 39, '−3/4 + 1/2 ≠ −2/6', RED, 18);
     s += hop(X(a), X(a + 1 / 4), 140, 44, ORANGE) + hop(X(a + 1 / 4), X(c), 140, 44, ORANGE);
-    s += L(200, 94, '+1/2 = +2/4', '#c2410c', 18);
+    s += L(200, 94, '+1/2', '#c2410c', 18);
     s += dot(X(a), 148, 8, BLUE) + '<circle class="result" data-v="' + c + '" cx="' + X(c) + '" cy="148" r="8" fill="' + GREEN + '"/>';
-    s += T(X(c), 214, 'Dừng tại −1/4', 'Lands at -1/4', { size: 18, weight: 800, fill: GREEN });
+    s += T(X(c), 214, 'Dừng ở đâu?', 'Lands where?', { size: 18, weight: 800, fill: GREEN });
     return pic(s, 240);
   })();
 
@@ -491,7 +491,7 @@
           ] },
           { type: 'callout', kind: 'myth', text: { vi: '**"1/2 + 1/3 = 2/5" (cộng tử với tử, mẫu với mẫu).** Sai. Thêm một lượng dương mà 2/5 lại nhỏ hơn 1/2: vô lí. Phải quy đồng mẫu rồi mới cộng tử số. (Nhân mới là tử nhân tử, mẫu nhân mẫu.)', en: '**"1/2 + 1/3 = 2/5" (add top to top, bottom to bottom).** Wrong. You add a positive amount, yet 2/5 is smaller than 1/2: absurd. Use a common denominator, then add the numerators. (Only multiplication is top×top, bottom×bottom.)' } },
           { type: 'check', question: { id: 'm7-rat-err-negfrac', type: 'mcq', kind: 'find-error',
-            figure: { svg: picErrNegFrac, alt: { vi: 'Trục số từ −1 đến 0 chia 4 ô bằng nhau. Từ −3/4, mũi tên cam đi sang phải 2 ô (+2/4) dừng tại −1/4; khung đỏ ghi phép tính sai: −3/4 + 1/2 ≠ −2/6.', en: 'Number line from -1 to 0 in quarters. From -3/4, an orange arrow steps right 2 ticks (+2/4) to -1/4; a red box marks the wrong sum: -3/4 + 1/2 is not -2/6.' } },
+            figure: { svg: picErrNegFrac, alt: { vi: 'Trục số từ −1 đến 0 chia 4 ô bằng nhau. Từ −3/4, mũi tên cam cộng 1/2 đi sang phải 2 ô tới một chấm xanh; khung đỏ ghi phép tính sai: −3/4 + 1/2 ≠ −2/6.', en: 'Number line from -1 to 0 in quarters. From -3/4, an orange arrow adds 1/2, stepping right 2 ticks to a green dot; a red box marks the wrong sum: -3/4 + 1/2 is not -2/6.' } },
             prompt: { vi: 'Bạn Minh tính −3/4 + 1/2 = (−3 + 1)/(4 + 2) = −2/6. Nhìn trục số chia phần tư, Minh sai ở đâu?', en: 'Minh calculates -3/4 + 1/2 = (-3 + 1)/(4 + 2) = -2/6. Looking at the number line in quarters, where did Minh go wrong?' },
             options: [
               { text: { vi: 'Không cộng mẫu với mẫu; quy đồng 1/2 = 2/4 để ra −1/4', en: 'Do not add denominators; use 1/2 = 2/4 to get -1/4' }, correct: true, feedback: { vi: 'Trên trục chia phần tư, từ −3/4 đi sang phải 2 ô (tức 2/4) sẽ dừng tại −1/4.', en: 'On the line in quarters, stepping right 2 ticks (2/4) from -3/4 lands on -1/4.' } },

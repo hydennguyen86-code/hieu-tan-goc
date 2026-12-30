@@ -56,7 +56,7 @@
   /* Connect figure: zoomed ruler 11 cm -> 12 cm (240 px = 10 mm, a mm tick every 24 px), catch mark at 11 cm 3 mm; Eye -> Brain -> Hand */
   var picConnect = card(
     '<rect x="12" y="12" width="376" height="202" rx="12" fill="#fff" stroke="' + BLUE + '" stroke-width="2.2"/>' +
-    B(200, 38, 'Mắt thấy → Não lệnh → Tay bắt', 'Eyes → Brain → Hand catch', 18, BLUE) +
+    B(200, 38, 'Mắt thấy → ? → Tay bắt', 'Eyes → ? → Hand catch', 18, BLUE) +
     '<rect x="44" y="94" width="312" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
     seg(80, 94, 80, 134, '#78350f', 2.5) + seg(320, 94, 320, 134, '#78350f', 2.5) +
     [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (k) { return seg(80 + k * 24, 94, 80 + k * 24, k === 5 ? 120 : 110, '#78350f', 1.8); }).join('') +
@@ -243,7 +243,7 @@
           { id: 's3rc-p1', type: 'mcq', kind: 'connect',
             figure: {
               svg: picConnect,
-              alt: { vi: 'Thước phóng to chỉ vạch 11 cm 3 mm kèm đường truyền mắt → não → tay.', en: 'Zoomed ruler at 11 cm 3 mm with Eyes → Brain → Hand pathway.' }
+              alt: { vi: 'Thước phóng to chỉ vạch 11 cm 3 mm kèm đường truyền mắt → dấu hỏi → tay.', en: 'Zoomed ruler at 11 cm 3 mm with the pathway Eyes → question mark → Hand.' }
             },
             prompt: { vi: 'Nhìn hình nối bài Thần kinh và Đo độ dài (giả sử). Vạch bắt bằng bao nhiêu mm và cơ quan nào ra lệnh cho tay bóp lại?', en: 'Look at the linked diagram (assumed). How many mm is the mark, and which organ orders the hand to pinch?' },
             options: [

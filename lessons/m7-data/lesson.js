@@ -86,12 +86,12 @@
     s += T(297, 280, 'Xếp được thứ tự', 'Can be ordered', { size: 19 }) + T(297, 326, 'Tốt, Khá, Đạt', 'Good, Fair, Pass', { size: 19, fill: MUTED });
     return card(s, 364);
   }
-  function picKinds() {
+  function picKinds(ask) {
     var rows = [
       { t: q('32; 35; 34 (kg)', '32; 35; 34 (kg)'), k: q('Là số', 'Numbers'), c: BLUE },
       { t: q('Huế, Đà Lạt', 'Hue, Da Lat'), k: q('Không là số', 'Not numbers'), c: ORANGE },
       { t: q('Tốt, Khá, Đạt', 'Good, Fair, Pass'), k: q('Có thứ tự', 'Ordered'), c: PURPLE },
-      { t: q('Buýt 01; 02; 12', 'Bus 01; 02; 12'), k: q('Là tên tuyến', 'Route names'), c: RED }
+      { t: q('Buýt 01; 02; 12', 'Bus 01; 02; 12'), k: ask ? q('?', '?') : q('Là tên tuyến', 'Route names'), c: RED }
     ];
     var s = T(200, 30, 'Bốn dãy dữ liệu', 'Four data lists', { size: 22 });
     rows.forEach(function (r, i) {
@@ -104,14 +104,16 @@
     return card(s, 330);
   }
   /* --- Bài 17: representative data --- */
-  function picSample() {
+  function picSample(ask) {
+    /* ask: the same two groups for a question, without the verdict and without red or green */
+    var A = ask ? PURPLE : RED, B = ask ? BLUE : GREEN;
     var s = T(200, 30, 'Ý kiến cả trường: nên hỏi ai?', 'School survey: whom to ask?', { size: 21 });
-    s += '<rect x="14" y="62" width="182" height="112" rx="14" fill="#fee2e2" stroke="' + RED + '" stroke-width="3"/>';
-    s += dots(105, 96, 3, 6, 44, 14, RED);
-    s += '<rect x="204" y="62" width="182" height="112" rx="14" fill="#dcfce7" stroke="' + GREEN + '" stroke-width="3"/>';
+    s += '<rect x="14" y="62" width="182" height="112" rx="14" fill="' + (ask ? '#f8fafc' : '#fee2e2') + '" stroke="' + A + '" stroke-width="3"/>';
+    s += dots(105, 96, 3, 6, 44, 14, A);
+    s += '<rect x="204" y="62" width="182" height="112" rx="14" fill="' + (ask ? '#f8fafc' : '#dcfce7') + '" stroke="' + B + '" stroke-width="3"/>';
     s += dots(295, 88, 4, 12, 36, 11, function (i) { return ['#2563eb', '#16a34a', '#ea580c', '#7c3aed'][i % 4]; });
-    s += T(105, 204, '6 bạn nam tổ 1', '6 boys from team 1', { size: 20, fill: RED }) + T(295, 204, 'chọn ngẫu nhiên', 'random picks', { size: 20, fill: GREEN });
-    s += T(105, 258, 'chưa đại diện', 'not representative', { size: 20, fill: RED }) + T(295, 258, 'từ mọi lớp', 'from every class', { size: 20, fill: GREEN });
+    s += T(105, 204, '6 bạn nam tổ 1', '6 boys from team 1', { size: 20, fill: A }) + T(295, 204, 'chọn ngẫu nhiên', 'random picks', { size: 20, fill: B });
+    s += (ask ? '' : T(105, 258, 'chưa đại diện', 'not representative', { size: 20, fill: RED })) + T(295, 258, 'từ mọi lớp', 'from every class', { size: 20, fill: B });
     return card(s, 296);
   }
   function picClub() {
@@ -124,7 +126,7 @@
     return card(s + T(200, 282, 'CLB cờ vua dĩ nhiên chọn cờ vua', 'A chess club will of course pick chess', { size: 20, fill: RED }), 316);
   }
 
-  /* --- hook card: 40% of 40 is 16, not 40 --- */
+  /* --- hook card: 40% of a class of 40; the child works out how many --- */
   function picHook() {
     var s = '', cx = 86, cy = 128, r = 62;
     sportSlices.forEach(function (x, i) {
@@ -133,8 +135,7 @@
     var m = M.pol(cx, cy, r * 0.6, (sportSlices[0].from + sportSlices[0].to) / 2);
     s += T(m.x, m.y + 8, '40%', '40%', { size: 22, fill: '#ffffff' });
     s += T(270, 54, 'Lớp có 40 bạn', 'The class has 40', { size: 22 });
-    s += T(270, 112, '40% của 40 = 16', '40% of 40 = 16', { size: 22, fill: BLUE });
-    s += T(270, 166, 'không phải 40 bạn', 'not 40 students', { size: 22, fill: RED });
+    s += T(270, 138, '40% là mấy bạn?', '40% is how many?', { size: 22, fill: BLUE });
     return card(s + T(200, 222, 'Mỗi hình quạt là một tỉ lệ', 'Each sector is a share', { size: 20, fill: MUTED }), 252);
   }
   /* --- two classes of different size: a bigger sector is not always more students --- */
@@ -264,7 +265,7 @@
       hook: {
         scenario: q('Cô hỏi 40 bạn lớp 7A thích môn thể thao nào. Kết quả vẽ thành biểu đồ hình quạt tròn, quạt xanh dương ghi 40%. Bạn Sơn bảo: "Vậy là 40 bạn thích bóng đá à?"',
           'The teacher asked 40 students of class 7A about their favourite sport. The result is a pie chart, and the blue sector says 40%. Son says: "So 40 students like football?"'),
-        figure: { svg: picHook(), alt: q('Biểu đồ quạt tròn chia 4 phần, phần lớn nhất ghi 40%; bên cạnh ghi: lớp có 40 bạn, 40% của 40 = 16, không phải 40 bạn.', 'A pie chart in 4 parts, the biggest labelled 40%; beside it: the class has 40, 40% of 40 = 16, not 40 students.') },
+        figure: { svg: picHook(), alt: q('Biểu đồ quạt tròn chia 4 phần, phần lớn nhất ghi 40%; bên cạnh ghi: lớp có 40 bạn, 40% là mấy bạn?', 'A pie chart in 4 parts, the biggest labelled 40%; beside it: the class has 40, 40% is how many?') },
         text: q('40% nghĩa là gì với lớp 40 bạn?', 'What does 40% mean for a class of 40?'),
         prompt: q('Có bao nhiêu bạn chọn bóng đá?', 'How many students picked football?'),
         options: [
@@ -310,7 +311,7 @@
                 { text: q('Là số, vì xếp được 01 < 02 < 12', 'Numerical, because 01 < 02 < 12'), feedback: q('Xếp thứ tự được chưa làm nó thành số liệu; Tốt, Khá, Đạt cũng xếp được.', 'Being orderable does not make it numerical; Good, Fair, Pass can be ordered too.') }
               ],
               explain: q('Dữ liệu là số khi đó là số đo hay số đếm. Số tuyến buýt chỉ là tên gọi.', 'Data is numerical when it is a measurement or a count. A bus route number is only a name.'),
-              figure: { svg: picKinds(), alt: q('Bốn dãy dữ liệu và loại của chúng.', 'Four data lists and their kinds.') }
+              figure: { svg: picKinds(true), alt: q('Bốn dãy dữ liệu. Ba dãy đầu đã ghi loại, dãy số tuyến buýt có dấu hỏi.', 'Four data lists. The first three show their kinds; the bus routes have a question mark.') }
             }
           },
           {
@@ -566,7 +567,7 @@
           {
             id: 'representative', type: 'mcq', kind: 'real-world',
             prompt: q('Trường muốn biết học sinh thích môn thể thao nào. Cách hỏi nào cho dữ liệu có tính đại diện?', 'The school wants to know which sports its students like. Which survey gives representative data?'),
-            figure: { svg: picSample(), alt: q('Trái: 6 bạn nam tổ 1, chưa đại diện. Phải: 12 bạn chọn ngẫu nhiên từ mọi lớp.', 'Left: 6 boys from team 1, not representative. Right: 12 students picked at random from every class.') },
+            figure: { svg: picSample(true), alt: q('Trái: 6 bạn nam tổ 1. Phải: 12 bạn chọn ngẫu nhiên từ mọi lớp.', 'Left: 6 boys from team 1. Right: 12 students picked at random from every class.') },
             options: [
               { text: q('Chọn ngẫu nhiên vài bạn ở mỗi lớp', 'Pick a few random students per class'), correct: true, feedback: q('Đúng: lớp nào cũng có người được hỏi, nên kết quả nói được cho cả trường.', 'Right: every class is asked, so the result speaks for the whole school.') },
               { text: q('Hỏi riêng 6 bạn nam của tổ 1 lớp 7A', 'Ask just the 6 boys in team 1 of 7A'), feedback: q('Chỉ có nam, chỉ một tổ: chưa đại diện cho cả trường.', 'Only boys from one team: not representative of the school.') },

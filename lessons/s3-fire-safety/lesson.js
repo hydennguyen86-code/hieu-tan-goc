@@ -65,6 +65,19 @@
   q('Biển số điện thoại khẩn cấp 114 nối mũi tên tới xe cứu hoả màu đỏ.', 'Emergency number 114 with an arrow pointing to a red fire truck.'),
   q('Thấy khói hay mùi khét, con hô to và gọi ngay 114.', 'If you see smoke or smell burning, shout and call 114.'));
 
+  /* same picture for the question: the number is left out */
+  var callWhichPic = art(S.card(
+    '<rect x="34" y="34" width="128" height="122" rx="18" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>' +
+    '<text x="98" y="106" text-anchor="middle" font-size="44" font-weight="900" fill="#dc2626">?</text>' +
+    S.arrow(174, 96, 224, 96, RED, 5) +
+    '<rect x="236" y="42" width="132" height="106" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>' +
+    '<rect x="256" y="68" width="92" height="44" rx="8" fill="#dc2626"/>' +
+    '<circle cx="276" cy="116" r="12" fill="#1e293b"/><circle cx="328" cy="116" r="12" fill="#1e293b"/>' +
+    '<rect x="314" y="76" width="24" height="18" rx="3" fill="#bae6fd"/>' +
+    label(200, 188, 'Có cháy: gọi số nào?', 'Fire: which number?', { fill: RED }), 236),
+  q('Biển số điện thoại ghi dấu hỏi, có mũi tên tới xe cứu hoả màu đỏ.', 'A phone number sign with a question mark and an arrow to a red fire truck.'),
+  q('Có cháy, ta gọi số nào?', 'In a fire, which number do we call?'));
+
   var smokeLowPic = art(S.card(
     /* upper gray smoke layer */
     '<rect x="16" y="14" width="368" height="72" rx="12" fill="#94a3b8" opacity=".55"/>' +
@@ -106,6 +119,20 @@
     label(297, 198, 'Không thang máy', 'No lift', { fill: RED }), 244),
   q('Bên trái là cầu thang bộ có dấu tích xanh; bên phải là thang máy bị gạch chéo đỏ.', 'Left: stairs with a green tick; right: a lift crossed out in red.'),
   q('Đi cầu thang bộ thoát hiểm, không bao giờ đi thang máy.', 'Take the stairs to escape and never use the lift.'));
+
+  /* same picture for the question: no tick, no cross, no colour hint */
+  var stairsOrLiftAsk = art(S.card(
+    /* left: stairs */
+    '<rect x="20" y="20" width="166" height="148" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>' +
+    '<path d="M44,140 H72 V118 H100 V96 H128 V74 H156" fill="none" stroke="#334155" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
+    label(103, 198, 'Cầu thang bộ', 'Stairs', { fill: '#334155' }) +
+    /* right: lift */
+    '<rect x="214" y="20" width="166" height="148" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>' +
+    '<rect x="260" y="54" width="74" height="96" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>' +
+    '<line x1="297" y1="54" x2="297" y2="150" stroke="#475569" stroke-width="3"/>' +
+    label(297, 198, 'Thang máy', 'Lift', { fill: '#334155' }), 244),
+  q('Bên trái là cầu thang bộ, bên phải là thang máy.', 'Left: stairs; right: a lift.'),
+  q('Có cháy, con chọn lối nào?', 'In a fire, which way do you choose?'));
 
   var outSafePic = art(S.card(
     '<rect x="18" y="132" width="364" height="34" rx="10" fill="#bbf7d0"/>' +
@@ -205,7 +232,7 @@
             right(q('Đi theo lối cầu thang bộ', 'Take the stairs down'), q('Cầu thang bộ luôn an toàn hơn khi có cháy vì không sợ kẹt điện.', 'Stairs are safer in a fire because they do not get stuck if power fails.')),
             wrong(q('Đi thang máy cho nhanh', 'Take the lift'), q('Khi cháy dễ mất điện làm kẹt thang máy và khói tràn vào hố thang.', 'Fires can cut power, trap the lift and fill the shaft with smoke.')),
             wrong(q('Trốn trong tủ chờ người tìm', 'Hide in a closet and wait'), q('Trốn trong tủ làm người cứu hộ khó tìm thấy con và dễ ngạt khói.', 'Hiding in a closet makes you hard to find and puts you in danger from smoke.'))
-          ], q('Luôn đi cầu thang bộ theo biển chỉ dẫn thoát hiểm, không bao giờ đi thang máy.', 'Always follow exit signs down the stairs and never use the lift.'), stairsVsLift) }
+          ], q('Luôn đi cầu thang bộ theo biển chỉ dẫn thoát hiểm, không bao giờ đi thang máy.', 'Always follow exit signs down the stairs and never use the lift.'), stairsOrLiftAsk) }
       ] },
       summary: {
         links: [
@@ -250,7 +277,7 @@
           right(q('Số 114', 'Number 114'), q('114 là số điện thoại của lực lượng Cảnh sát phòng cháy chữa cháy và cứu nạn cứu hộ.', '114 reaches the Fire Prevention and Rescue Police in Vietnam.')),
           wrong(q('Số 115', 'Number 115'), q('115 là số cấp cứu y tế. Số gọi cứu hoả là 114.', '115 is for medical ambulance. Fire rescue is 114.')),
           wrong(q('Số 113', 'Number 113'), q('113 là số công an phản ứng nhanh. Số báo cháy chuyên trách là 114.', '113 is general police. The dedicated fire number is 114.'))
-        ], q('Ghi nhớ số 114 để báo cháy kịp thời cho lực lượng cứu hoả.', 'Remember 114 to alert firefighters right away.'), call114Pic)
+        ], q('Ghi nhớ số 114 để báo cháy kịp thời cho lực lượng cứu hoả.', 'Remember 114 to alert firefighters right away.'), callWhichPic)
       ] },
       apply: {
         intro: q('Áp dụng kỹ năng an toàn cháy nổ vào tình huống thật ở nhà.', 'Apply your fire safety skills to real situations at home.'),

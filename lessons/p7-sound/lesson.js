@@ -270,8 +270,8 @@
     [30, 60, 90, 120].map(function (r) { return front(178, 160, r, fitDeg(r, 40, 60), BLUE, 3); }).join('') +
     fish(300, 136, 1, -18) + fish(318, 184, 1, 16) +
     '<rect x="14" y="170" width="150" height="56" rx="10" fill="#fef3c7" stroke="#78350f" stroke-width="2"/>' +
-    T(89, 192, 'Đất (rắn)', 'Soil (solid)', { size: 18, weight: 800, fill: '#78350f' }) +
-    T(286, 68, 'Nước ao (lỏng)', 'Pond water (liquid)', { size: 18, weight: 800, fill: '#0369a1' }) + T(386, 26, 'Minh hoạ', 'Diagram', DIAG), 240);
+    T(89, 192, 'Đất', 'Soil', { size: 18, weight: 800, fill: '#78350f' }) +
+    T(286, 68, 'Nước ao', 'Pond water', { size: 18, weight: 800, fill: '#0369a1' }) + T(386, 26, 'Minh hoạ', 'Diagram', DIAG), 240);
 
   /* practice: two pebbles tapped together, heard through air and then underwater (same distance) */
   function pebbles(x, cy) {
@@ -280,10 +280,10 @@
   }
   var picPool = pic(
     '<rect x="6" y="8" width="388" height="134" rx="12" fill="#f0f9ff" stroke="#94a3b8" stroke-width="2"/>' +
-    T(18, 34, 'Trong không khí: nhỏ hơn', 'In air: quieter', { size: 18, weight: 800, fill: INK, anchor: 'start' }) + T(386, 34, 'Minh hoạ', 'Diagram', DIAG) +
+    T(18, 34, 'Trong không khí', 'In air', { size: 18, weight: 800, fill: INK, anchor: 'start' }) + T(386, 34, 'Minh hoạ', 'Diagram', DIAG) +
     pebbles(56, 104) + [44, 88, 132, 176, 220].map(function (r, i) { return front(80, 104, r, fitDeg(r, 30, 40), '#7dd3fc', 2.5, '6 6', (1 - i * 0.16).toFixed(2)); }).join('') + earAt(334, 70, 0.62) +
     '<rect x="6" y="152" width="388" height="138" rx="12" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>' +
-    T(18, 178, 'Dưới nước: to, rõ hơn', 'Underwater: louder, clearer', { size: 18, weight: 800, fill: '#0c4a6e', anchor: 'start' }) +
+    T(18, 178, 'Dưới nước', 'Underwater', { size: 18, weight: 800, fill: '#0c4a6e', anchor: 'start' }) +
     [[300, 170], [316, 186], [290, 194]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="none" stroke="#fff" stroke-width="2"/>'; }).join('') +
     pebbles(56, 250) + [44, 88, 132, 176, 220].map(function (r) { return front(80, 250, r, fitDeg(r, 30, 40), ORANGE, 4.5); }).join('') + earAt(334, 216, 0.62), 298);
 
@@ -623,7 +623,7 @@
           { id: 'p7-snd-whatif-water', type: 'mcq', kind: 'what-if',
             prompt: { vi: 'Ở bể bơi, bạn gõ hai viên sỏi vào nhau khi con ở trên mặt nước, rồi gõ lại khi cả hai cùng lặn dưới nước. Con nghe thấy khác gì?', en: 'At a pool, a friend taps two pebbles together while you are above water, then again while you both dive underwater. How does the sound differ?' },
             figure: { svg: picPool,
-              alt: { vi: 'Hình minh hoạ gõ hai viên sỏi: khung trên trong không khí sóng mờ tới tai; khung dưới trong nước bể bơi sóng đậm, tiếng nghe to và rõ hơn.', en: 'Diagram of tapping two pebbles: top panel in air shows faint waves to the ear; bottom panel underwater shows strong waves, sounding louder and clearer.' } },
+              alt: { vi: 'Hình minh hoạ gõ hai viên sỏi: khung trên trong không khí sóng mờ tới tai; khung dưới trong nước bể bơi sóng đậm.', en: 'Diagram of tapping two pebbles: top panel in air shows faint waves to the ear; bottom panel underwater shows strong waves.' } },
             options: [
               { text: { vi: 'Dưới nước nghe tiếng gõ rõ và to hơn hẳn so với trên mặt nước', en: 'Underwater the tapping sounds clearly louder and sharper than above water' }, correct: true, feedback: { vi: 'Nước truyền dao động âm tốt hơn không khí nên khi lặn dưới nước, tai nhận được tiếng gõ sỏi rõ và to hơn.', en: 'Water carries sound vibrations better than air, so underwater your ears hear the pebble tap much louder and clearer.' } },
               { text: { vi: 'Dưới nước hoàn toàn không nghe thấy gì vì nước chặn hết sóng âm', en: 'Underwater you hear nothing at all because water blocks all sound waves' }, feedback: { vi: 'Nước không chặn sóng âm; chất lỏng cũng là môi trường truyền âm rất tốt. Con nghĩ lại xem tiếng gõ ra sao.', en: 'Water does not block sound waves; liquids transmit sound very well. Think again about how the knocking sounds.' } },
@@ -659,7 +659,7 @@
           { id: 'p7-snd-a-fish', type: 'mcq', kind: 'real-world',
             prompt: { vi: 'Khi có người bước mạnh hoặc dậm chân trên bờ đất, đàn cá đang bơi dưới ao giật mình chạy tản ra. Dao động âm đã truyền qua những môi trường nào tới cá?', en: 'When someone stamps hard on the earthen bank, fish in the pond dart away. Which media did the sound vibration travel through to reach the fish?' },
             figure: { svg: picFish,
-              alt: { vi: 'Hình minh hoạ bàn chân dậm trên bờ đất, sóng âm lan qua đất (rắn) rồi sang nước ao (lỏng) tới đàn cá dưới nước.', en: 'Diagram showing a foot stamping on a soil bank, with sound waves travelling through soil (solid) into pond water (liquid) to the fish.' } },
+              alt: { vi: 'Hình minh hoạ bàn chân dậm trên bờ đất, sóng âm lan qua đất rồi sang nước ao tới đàn cá dưới nước.', en: 'Diagram showing a foot stamping on a soil bank, with sound waves travelling through soil into pond water to the fish.' } },
             options: [
               { text: { vi: 'Qua đất (chất rắn) rồi truyền tiếp sang nước ao (chất lỏng)', en: 'Through the soil (solid) and then into the pond water (liquid)' }, correct: true, feedback: { vi: 'Tiếng dậm chân làm bờ đất dao động, dao động truyền từ đất sang nước ao rồi tới cơ quan cảm nhận của cá.', en: 'The stamp vibrates the soil, and that vibration passes into the pond water and reaches the fish.' } },
               { text: { vi: 'Chỉ truyền qua không khí, vì âm thanh không đi được trong nước', en: 'Only through air, because sound cannot travel in water' }, feedback: { vi: 'Nước là chất lỏng truyền âm rất tốt, nhanh khoảng 1 500 m/s, nhanh gấp hơn 4 lần trong không khí.', en: 'Water carries sound very well, at about 1,500 m/s, over four times faster than in air.' } },
